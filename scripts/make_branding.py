@@ -121,9 +121,16 @@ def make_banner(bg: Image.Image, name: str, tagline: str) -> Image.Image:
 
 
 def main():
-    name = sys.argv[1] if len(sys.argv) > 1 else "If Odyssey"
+    name = sys.argv[1] if len(sys.argv) > 1 else "Ifstorm"
     tagline = sys.argv[2] if len(sys.argv) > 2 else "What if…?  Journeys through the possible"
     OUT.mkdir(parents=True, exist_ok=True)
+    raw = os.environ.get("BANNER_RAW")
+    if raw:  # on réutilise une image déjà générée, on ne refait que le texte
+        make_banner(Image.open(OUT / raw).convert("RGB"), name, tagline).save(OUT / "banner_final.jpg", quality=90)
+        for f in OUT.glob("_*.ttf"):
+            f.unlink()
+        print("OK banner_final.jpg")
+        return
 
     avatars = try_sizes(AVATAR_PROMPT, [(2048, 2048), (1024, 1024)], 3)
     for i, img in enumerate(avatars, 1):

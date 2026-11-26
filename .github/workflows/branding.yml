@@ -5,7 +5,7 @@ on:
     inputs:
       name:
         description: "Nom de la chaîne"
-        default: "If Odyssey"
+        default: "Ifstorm"
   push:
     branches: [claude/project-thread-2kqair]
     paths: [scripts/make_branding.py, .github/workflows/branding.yml]
@@ -25,7 +25,8 @@ jobs:
       - name: Générer photo de profil et bannière
         env:
           RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
-        run: python scripts/make_branding.py "${{ inputs.name || 'If Odyssey' }}"
+          BANNER_RAW: banner_raw_3.png
+        run: python scripts/make_branding.py "${{ inputs.name || 'Ifstorm' }}"
       - name: Enregistrer les images
         run: |
           git config user.name "etsi-bot"
