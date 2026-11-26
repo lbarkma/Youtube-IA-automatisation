@@ -2,9 +2,10 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # Tous les jours à 15:00 UTC (16h heure de Paris en hiver, 17h en été).
-    # Pour 2 vidéos/jour, ajoute une 2e ligne cron (ex : "0 9 * * *").
-    - cron: "0 15 * * *"
+    # Une vidéo tous les 2 jours à 15:00 UTC (16h à Paris en hiver, 17h en été) :
+    # ~15 vidéos/mois, ce que permet le forfait ElevenLabs Creator avec la voix Multilingual v2.
+    # Avec le forfait Pro : "0 15 * * *" (tous les jours). Pour 2 vidéos/jour, ajoute une 2e ligne cron.
+    - cron: "0 15 */2 * *"
   workflow_dispatch:
     inputs:
       dry_run:

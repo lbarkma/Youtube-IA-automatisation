@@ -32,6 +32,7 @@ script:
 voice:
   provider: elevenlabs
   voice_id: ""                      # ou secret ELEVENLABS_VOICE_ID (voix du narrateur, fixe)
+  # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
   model_id: eleven_multilingual_v2
   stability: 0.45
   similarity_boost: 0.8

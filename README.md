@@ -1,6 +1,6 @@
 # 🎬 Chaîne YouTube « Et si… ? » 100 % automatisée
 
-Chaque jour, GitHub Actions fabrique et publie une vidéo de scénario hypothétique
+Tous les deux jours (réglable), GitHub Actions fabrique et publie une vidéo de scénario hypothétique
 (« Et si la Terre arrêtait de tourner ? ») **et** son Short vertical, sans intervention.
 
 ```
@@ -13,7 +13,7 @@ Chaque jour, GitHub Actions fabrique et publie une vidéo de scénario hypothét
                  → version longue 16:9 + Short 9:16
  6. Miniature    image IA + gros titre, titre / description avec chapitres / tags
  7. Upload       YouTube Data API v3, flag « contenu synthétique » activé
- 8. Planning     GitHub Actions, 1 vidéo par jour (validation manuelle par défaut)
+ 8. Planning     GitHub Actions, 1 vidéo tous les 2 jours (validation manuelle par défaut)
 ```
 
 ---
@@ -79,7 +79,8 @@ suffisant (voir [Coûts](#9-coûts-estimés)).
 2. Dans « My Voices », clique sur les « … » de la voix > **Copy voice ID**.
 3. Ce sera le secret (ou la variable) `ELEVENLABS_VOICE_ID`. La même voix sera utilisée pour toutes les vidéos.
 
-Le modèle `eleven_multilingual_v2` parle aussi bien français qu'anglais avec la même voix.
+Le modèle `eleven_multilingual_v2` (qualité maximale) parle aussi bien français qu'anglais avec la même voix.
+Ne le remplace pas par Flash ou Turbo : moins chers, mais la voix est nettement moins naturelle.
 
 ---
 
@@ -167,7 +168,7 @@ En mode `review` (par défaut) :
    ⚠️ Avant l'audit API (étape 4), ce passage en public est bloqué par YouTube.
 4. Tu fermes l'issue. Tu peux activer les notifications GitHub pour recevoir l'issue par e-mail.
 
-Ensuite, le workflow tourne tout seul **chaque jour à 15 h UTC** (16 h à Paris en hiver).
+Ensuite, le workflow tourne tout seul **un jour sur deux à 15 h UTC** (16 h à Paris en hiver).
 
 ---
 
@@ -184,7 +185,8 @@ sans issue. Pour revenir en arrière : `PUBLISH_MODE` = `review`.
 
 Tout est dans [`config.yaml`](config.yaml) (commenté). Les plus importants :
 
-- **Fréquence** : la ligne `cron` de [`.github/workflows/video-quotidienne.yml`](.github/workflows/video-quotidienne.yml).
+- **Fréquence** : la ligne `cron` de [`.github/workflows/video-quotidienne.yml`](.github/workflows/video-quotidienne.yml)
+  (`0 15 */2 * *` = un jour sur deux ; `0 15 * * *` = tous les jours, à réserver au forfait ElevenLabs Pro).
 - **Durée** : `script.target_minutes` (7 min par défaut) et `script.short_max_seconds`.
 - **Tes idées** : écris des questions dans [`data/idees.txt`](data/idees.txt), elles passent en priorité.
   La « prochaine vidéo » annoncée en fin d'épisode y est ajoutée automatiquement, pour tenir la promesse.
@@ -227,7 +229,7 @@ Pour une vidéo de 7 min + un Short (ordre de grandeur, à vérifier sur les gri
 | Poste | Estimation |
 |---|---|
 | Claude Opus 5.5 (idées + script) | ~0,20 à 0,50 $ |
-| ElevenLabs (~8 000 caractères) | ~240 000 caractères/mois à 1 vidéo/jour → offre **Pro** (500 k) conseillée ; l'offre Creator (100 k) tient ~12 vidéos/mois |
+| ElevenLabs Multilingual v2 (~8 000 caractères = 8 000 crédits par vidéo) | forfait **Creator** (121 000 crédits/mois) ≈ 15 vidéos/mois, d'où le rythme d'une vidéo tous les 2 jours ; pour une vidéo par jour, passer au **Pro** et changer le cron |
 | Visuels Runware (Seedream 5.5 ~0,02 $/image + 4 à 5 clips MiniMax H3 Lite) | budget visé ~0,70 à 1 $ ; à ajuster avec `clips_long`, `clip_seconds`, `resolution: 480p` et le nombre d'images |
 | GitHub Actions | gratuit pour un dépôt public ; ~15 à 30 min/jour sur un dépôt privé (2 000 min/mois offertes) |
 | YouTube API | gratuit (quota de 10 000 unités/jour, un upload ≈ 1 600) |
