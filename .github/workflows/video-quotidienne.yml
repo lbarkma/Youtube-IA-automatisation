@@ -21,6 +21,14 @@ on:
         type: choice
         options: ["", "manual", "review", "auto"]
         default: ""
+      minutes_longue:
+        description: "Durée de la version longue en minutes (vide = config.yaml). Ex : 3 pour un test économe en crédits ElevenLabs"
+        type: string
+        default: ""
+      secondes_verticale:
+        description: "Durée de l'histoire verticale en secondes (vide = config.yaml, 180 max)"
+        type: string
+        default: ""
 
 permissions:
   contents: write   # pour enregistrer data/history.json
@@ -50,6 +58,8 @@ jobs:
       PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
       VISUALS_PROVIDER: ${{ vars.VISUALS_PROVIDER }}
       ETSI__VISUALS__ANIMATE__ENABLED: ${{ vars.ANIMATE_CLIPS }}
+      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue }}
+      ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale }}
     steps:
       - uses: actions/checkout@v4
 

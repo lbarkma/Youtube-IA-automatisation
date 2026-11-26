@@ -42,8 +42,11 @@ plupart des plans : écris littéralement « the hero » dans le prompt et décr
 Marque highlight=true sur les 3 ou 4 scènes visuellement les plus spectaculaires (hors scène 1) : leur premier
 plan sera animé en vidéo, donc décris dans son prompt une action qui bouge (vague, explosion, nuages, foule…).
 
-SHORT (9:16), {short_words} mots maximum au total, 4 à 7 short_scenes : accroche immédiate dès le premier mot,
-le moment le plus spectaculaire du scénario, et une dernière phrase qui renvoie vers la vidéo complète.
+HISTOIRE VERTICALE (9:16, publiée en Short YouTube et sur TikTok), environ {short_words} mots, en {short_min} à {short_max}
+short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, pas une bande-annonce :
+- la première phrase pose la question « Et si tu… ? » (2 secondes max), puis une action immédiate ;
+- une vraie histoire vécue par « tu » : situations du quotidien, montée en puissance, rebondissement, chute marquante ;
+- dernière phrase : une chute qui donne envie de commenter, puis « Abonne-toi pour la suite ».
 visual_prompt en anglais, cadrage vertical (portrait), avec « the hero » en action.
 
 MÉTADONNÉES (en français) :
@@ -74,9 +77,12 @@ write literally "the hero" in the prompt and describe their pose and action.
 Set highlight=true on the 3 or 4 most visually spectacular scenes (besides scene 1): their first shot will be
 animated as video, so describe motion in that prompt (wave, explosion, clouds, crowd…).
 
-SHORT (9:16), {short_words} words max in total, 4 to 7 short_scenes: instant hook from the first word,
-the most spectacular moment of the scenario, and a last sentence pointing to the full video.
-visual_prompt with vertical (portrait) framing.
+VERTICAL STORY (9:16, published as a YouTube Short and on TikTok), about {short_words} words, in {short_min} to {short_max}
+short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a trailer:
+- the first sentence asks "What if you…?" (2 seconds max), then immediate action;
+- a real story lived by "you": everyday situations, escalation, a twist, a striking ending;
+- last sentence: a punchline that makes people comment, then "Follow for part two".
+visual_prompt with vertical (portrait) framing, with "the hero" in action.
 
 METADATA (in English):
 - youtube_title: 70 characters max, intriguing, starts with "What if".
@@ -94,14 +100,17 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     lang = cfg["channel"]["language"]
     minutes = float(cfg.get_path("script.target_minutes", 7))
     words = int(minutes * WORDS_PER_MINUTE[lang])
-    short_words = int(float(cfg.get_path("script.short_max_seconds", 55)) / 60 * WORDS_PER_MINUTE[lang])
+    short_seconds = float(cfg.get_path("script.short_max_seconds", 150))
+    short_words = int(short_seconds / 60 * WORDS_PER_MINUTE[lang])
+    short_min = max(4, round(short_seconds / 8))   # une image toutes les ~5 à 8 s
+    short_max = max(short_min + 2, round(short_seconds / 5))
     scenes_min = max(5, round(minutes * 1.4))
     scenes_max = scenes_min + 4
     shot_seconds = int(cfg.get_path("script.seconds_per_shot", 15))
     system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""),
                                  channel=cfg.get_path("channel.name", "Ifstorm"))
     prompt = PROMPT[lang].format(
-        question=question, words=words, short_words=short_words, scenes_min=scenes_min, scenes_max=scenes_max,
+        question=question, words=words, short_words=short_words, short_min=short_min, short_max=short_max, scenes_min=scenes_min, scenes_max=scenes_max,
         shot_seconds=shot_seconds, shots=max(scenes_min, round(minutes * 60 / shot_seconds)),
     )
     script = ask_structured(cfg, system, prompt, VideoScript)

@@ -27,7 +27,7 @@ llm:
 
 script:
   target_minutes: 7                 # durée visée de la version longue
-  short_max_seconds: 55             # durée max du Short (YouTube : < 60 s conseillé)
+  short_max_seconds: 150            # histoire verticale complète (Shorts YouTube : 3 min max, TikTok)
   seconds_per_shot: 15              # un plan (= une image) toutes les N s : 7 min ≈ 28 images ≈ 0,56 $
 
 voice:
@@ -52,7 +52,7 @@ visuals:
     model: "minimax:h3@lite"
     resolution: 768p                # 480p (moins cher) ou 768p
     clips_long: 4                   # 3 à 5 conseillé : accroche + moments forts choisis par Claude
-    clips_short: 1                  # l'accroche du Short
+    clips_short: 2                  # accroche + moment fort de l'histoire verticale
     clip_seconds: 6                 # durée de chaque clip (4 à 15 s) ; le reste du plan passe en Ken Burns
     timeout_seconds: 900
   fal_model: fal-ai/flux/schnell

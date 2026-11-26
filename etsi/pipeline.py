@@ -142,8 +142,9 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
                       animated=long_anim)
     short_res = render(cfg, short_audio, [[p] for p in short_imgs], run_dir / "short.mp4", work, vertical=True,
                        animated=short_anim)
-    if short_res["duration"] > 60:
-        log.warning("Le Short dure %.0f s (> 60 s) : réduis script.short_max_seconds.", short_res["duration"])
+    if short_res["duration"] > 180:
+        log.warning("La vidéo verticale dure %.0f s (> 3 min, limite des Shorts) : réduis script.short_max_seconds.",
+                    short_res["duration"])
 
     # 6. Miniature + métadonnées
     tcfg = cfg.section("thumbnail")
@@ -151,7 +152,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
                            tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 150))
     description = build_description(script, long_res["scene_starts"], lang)
     short_desc = (f"{script.question}\n\n" +
-                  ("La vidéo complète est sur la chaîne !" if lang == "fr" else "Full video on the channel!") +
+                  ("La version longue est sur la chaîne Ifstorm !" if lang == "fr" else "Long version on the channel!") +
                   "\n\n#Shorts")
     short_title = script.short_title if "#shorts" in script.short_title.lower() else f"{script.short_title} #Shorts"
     metadata = {
