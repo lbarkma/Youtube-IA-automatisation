@@ -9,8 +9,9 @@ channel:
   language: fr              # fr ou en : langue du script, de la voix et des métadonnées
   # Ton général du narrateur (donné tel quel à Claude)
   narrator_persona: >-
-    Narrateur de documentaire scientifique, captivant, précis et un peu dramatique,
-    qui tutoie le spectateur et vulgarise sans jamais être approximatif.
+    Conteur énergique et complice, style TikTok « Et si… », qui raconte au spectateur sa propre histoire
+    à la deuxième personne (« tu »), avec un débit rapide, des phrases très courtes, des détails du quotidien
+    qui parlent à tout le monde, de l'humour et des rebondissements. Jamais un ton de documentaire.
 
 topics:
   history_file: data/history.json   # historique des sujets déjà traités (anti-doublons)
@@ -34,11 +35,11 @@ voice:
   voice_id: ""                      # ou secret ELEVENLABS_VOICE_ID (voix du narrateur, fixe)
   # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
   model_id: eleven_multilingual_v2
-  stability: 0.45
+  stability: 0.30                   # plus bas = voix plus vivante et expressive
   similarity_boost: 0.8
-  style: 0.35
-  speed: 1.0
-  pause_between_scenes: 0.35        # secondes de silence entre deux scènes
+  style: 0.55                       # plus haut = plus d'énergie et d'intonation
+  speed: 1.15                       # débit ElevenLabs (0.7 à 1.2) : rythme TikTok ~190 mots/min
+  pause_between_scenes: 0.12        # secondes de silence entre deux scènes (quasi rien, rythme nerveux)
 
 visuals:
   provider: runware                 # runware | fal | replicate | placeholder
@@ -56,9 +57,13 @@ visuals:
     timeout_seconds: 900
   fal_model: fal-ai/flux/schnell
   replicate_model: black-forest-labs/flux-schnell
+  # Personnage récurrent présent dans tous les plans (identité de la chaîne, comme les comptes TikTok de référence).
+  character: >-
+    the hero: a faceless stylized stickman character with a perfectly round matte black head,
+    no facial features, slim white limbs, wearing a teal hoodie
   style_suffix: >-
-    cinematic, photorealistic, dramatic lighting, volumetric atmosphere,
-    epic scale, ultra detailed, 35mm film still, no text, no watermark
+    stylized 3D cartoon animation still, clean simple shapes, soft studio lighting, vibrant colors,
+    expressive pose, cinematic composition, no text, no watermark
   max_parallel: 4
 
 video:

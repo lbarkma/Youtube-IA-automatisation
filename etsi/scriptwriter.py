@@ -6,17 +6,21 @@ from .config import Config
 from .llm import ask_structured
 from .models import Scene, ShortScene, VideoScript
 
-WORDS_PER_MINUTE = {"fr": 150, "en": 155}
+WORDS_PER_MINUTE = {"fr": 190, "en": 190}  # rythme TikTok (débit mesuré sur les vidéos de référence : 180-220)
 
 SYSTEM = {
     "fr": """Tu es scénariste pour la chaîne YouTube « {channel} », consacrée aux scénarios « Et si… ? », spécialiste du storytelling de rétention.
 Persona du narrateur : {persona}
-Tu écris pour l'oreille : phrases courtes, rythme, images mentales fortes, chiffres concrets et exacts.
-Tu ne fais jamais d'affirmation scientifique fausse ; quand c'est spéculatif, tu le dis en une demi-phrase.""",
+Tu écris pour l'oreille, au rythme TikTok : phrases de 3 à 12 mots, aucune phrase molle, une idée par phrase.
+Tu racontes une HISTOIRE vécue par le spectateur, à la deuxième personne (« tu »), avec des situations concrètes
+du quotidien (ta mère, ton pote, le prof, ton téléphone…), des rebondissements et une pointe d'humour.
+Jamais de ton de documentaire ni de cours. Les chiffres restent exacts ; quand c'est spéculatif, tu le dis en trois mots.""",
     "en": """You are the scriptwriter for the YouTube channel "{channel}", dedicated to "What if…?" scenarios, an expert in retention storytelling.
 Narrator persona: {persona}
-You write for the ear: short sentences, rhythm, vivid mental images, concrete and accurate numbers.
-You never state false science; when something is speculative, say so in half a sentence.""",
+You write for the ear at TikTok pace: 3 to 12 word sentences, one idea per sentence, nothing flat.
+You tell a STORY lived by the viewer, in the second person ("you"), with concrete everyday situations
+(your mom, your friend, the teacher, your phone…), twists and a touch of humor.
+Never a documentary or lecture tone. Numbers stay accurate; when speculative, say so in three words.""",
 }
 
 PROMPT = {
@@ -33,13 +37,14 @@ VERSION LONGUE (16:9), environ {words} mots de narration au total, en {scenes_mi
    (next_episode_teaser, un autre scénario « Et si… ? » captivant) et invite à s'abonner pour ne pas la rater.
 Pour chaque scène, donne 1 à 3 visual_prompts EN ANGLAIS (un plan toutes les ~{shot_seconds} secondes de narration,
 soit environ {shots} plans au total),
-cinématographiques, descriptifs, sans texte à l'image, sans personne célèbre.
+descriptifs, sans texte à l'image, sans personne célèbre. Le héros de l'histoire (le « tu ») apparaît dans la
+plupart des plans : écris littéralement « the hero » dans le prompt et décris sa pose et son action.
 Marque highlight=true sur les 3 ou 4 scènes visuellement les plus spectaculaires (hors scène 1) : leur premier
 plan sera animé en vidéo, donc décris dans son prompt une action qui bouge (vague, explosion, nuages, foule…).
 
 SHORT (9:16), {short_words} mots maximum au total, 4 à 7 short_scenes : accroche immédiate dès le premier mot,
 le moment le plus spectaculaire du scénario, et une dernière phrase qui renvoie vers la vidéo complète.
-visual_prompt en anglais, cadrage vertical (portrait).
+visual_prompt en anglais, cadrage vertical (portrait), avec « the hero » en action.
 
 MÉTADONNÉES (en français) :
 - youtube_title : 70 caractères max, intrigant, commence par « Et si ».
@@ -64,7 +69,8 @@ LONG VERSION (16:9), about {words} words of narration in total, in {scenes_min} 
    (next_episode_teaser, another gripping "What if…?" scenario) and invite to subscribe so they don't miss it.
 For each scene give 1 to 3 visual_prompts (one shot every ~{shot_seconds} seconds of narration,
 about {shots} shots in total),
-cinematic and descriptive, no text in the image, no famous people.
+descriptive, no text in the image, no famous people. The story's hero (the "you") appears in most shots:
+write literally "the hero" in the prompt and describe their pose and action.
 Set highlight=true on the 3 or 4 most visually spectacular scenes (besides scene 1): their first shot will be
 animated as video, so describe motion in that prompt (wave, explosion, clouds, crowd…).
 
