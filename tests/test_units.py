@@ -74,3 +74,22 @@ def test_oauth_from_client_secret_json():
     assert not youtube_configured({"YOUTUBE_CLIENT_SECRET_JSON": raw})
     assert youtube_configured({"YOUTUBE_CLIENT_SECRET_JSON": raw, "YOUTUBE_REFRESH_TOKEN": "r"})
     assert youtube_configured({"YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "r"})
+
+
+def test_select_shots_hook_then_highlights(tmp_path):
+    from pathlib import Path
+
+    from etsi.models import AudioSegment, Scene
+    from etsi.pipeline import select_shots_to_animate
+
+    cfg = load_config(environ={})
+    script = demo_script(cfg, "Et si ?")
+    script.scenes = [Scene(time_label=str(i), narration="x", visual_prompts=[f"p{i}a", f"p{i}b"],
+                           highlight=i in (5, 7)) for i in range(10)]
+    audio = [AudioSegment(path="a", duration=10, words=[]) for _ in range(10)]
+    images = [[Path(f"{i}a.png"), Path(f"{i}b.png")] for i in range(10)]
+    shots = select_shots_to_animate(script, audio, images, 0.0, 4)
+    names = [s[0].name for s in shots]
+    assert names[:3] == ["0a.png", "5a.png", "7a.png"] and len(names) == 4 and len(set(names)) == 4
+    assert shots[0][2] == 5.0  # durée du plan = durée de scène / nb de plans
+    assert select_shots_to_animate(script, audio, images, 0.0, 0) == []

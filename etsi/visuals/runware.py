@@ -91,16 +91,18 @@ class RunwareProvider(ImageProvider):
         raise RuntimeError("Runware vidéo : délai dépassé")
 
 
-def animate_shots(provider, shots: list[tuple[Path, str, float]], max_clips: int, folder: Path) -> dict[Path, Path]:
-    """Anime les `max_clips` premiers plans (l'accroche en priorité). Renvoie {image: clip}."""
+def animate_shots(provider, shots: list[tuple[Path, str, float]], max_clips: int, folder: Path,
+                  clip_seconds: float = 6) -> dict[Path, Path]:
+    """Anime les `max_clips` premiers plans de la liste (déjà triée par priorité). Renvoie {image: clip}."""
     if not hasattr(provider, "animate") or max_clips <= 0:
         return {}
     clips = {}
     for i, (image, prompt, seconds) in enumerate(shots[:max_clips]):
         out = folder / f"{image.stem}_anim.mp4"
+        duration = int(min(15, max(4, round(min(seconds, clip_seconds)))))
         try:
-            log.info("Animation image→vidéo %d/%d", i + 1, min(max_clips, len(shots)))
-            clips[image] = out if out.exists() else provider.animate(image, prompt, round(seconds + 0.5), out)
+            log.info("Animation image→vidéo %d/%d (%d s)", i + 1, min(max_clips, len(shots)), duration)
+            clips[image] = out if out.exists() else provider.animate(image, prompt, duration, out)
         except Exception as exc:  # une animation ratée ne bloque pas la vidéo : on garde le Ken Burns
             log.warning("Animation ignorée pour %s : %s", image.name, exc)
     return clips

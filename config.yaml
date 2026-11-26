@@ -27,6 +27,7 @@ llm:
 script:
   target_minutes: 7                 # durée visée de la version longue
   short_max_seconds: 55             # durée max du Short (YouTube : < 60 s conseillé)
+  seconds_per_shot: 15              # un plan (= une image) toutes les N s : 7 min ≈ 28 images ≈ 0,56 $
 
 voice:
   provider: elevenlabs
@@ -41,13 +42,16 @@ voice:
 visuals:
   provider: runware                 # runware | fal | replicate | placeholder
   runware_model: "bytedance:seedream@5.5"
-  # Animation image→vidéo (optionnelle, plus chère) : les premiers plans deviennent de vrais clips animés.
+  # Clips animés image→vidéo (MiniMax H3 Lite) pour l'accroche et les moments forts.
+  # Les autres plans restent des images fixes animées au montage (zoom, panoramique, particules).
+  # Budget visé pour les visuels : ~0,70 à 1 $ par vidéo → ajuste clips_long / clip_seconds / resolution.
   animate:
-    enabled: false
+    enabled: true
     model: "minimax:h3@lite"
-    resolution: 768p                # 480p ou 768p
-    max_clips_long: 3               # nb de plans animés dans la version longue (l'accroche d'abord)
-    max_clips_short: 2
+    resolution: 768p                # 480p (moins cher) ou 768p
+    clips_long: 4                   # 3 à 5 conseillé : accroche + moments forts choisis par Claude
+    clips_short: 1                  # l'accroche du Short
+    clip_seconds: 6                 # durée de chaque clip (4 à 15 s) ; le reste du plan passe en Ken Burns
     timeout_seconds: 900
   fal_model: fal-ai/flux/schnell
   replicate_model: black-forest-labs/flux-schnell
@@ -61,6 +65,10 @@ video:
   long:  { width: 1920, height: 1080 }
   short: { width: 1080, height: 1920 }
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
+  particles:                        # poussières lumineuses en surimpression sur les images fixes
+    enabled: true
+    opacity: 0.55
+    count: 70
   crf: 21
   preset: veryfast
   subtitles:

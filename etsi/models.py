@@ -20,6 +20,8 @@ class Scene(BaseModel):
     time_label: str = Field(description="Repère temporel de l'escalade (ex : « 1 seconde après », « 10 ans plus tard »)")
     narration: str = Field(description="Texte lu par le narrateur pour cette scène")
     visual_prompts: list[str] = Field(description="1 à 3 prompts d'image en anglais, un par plan")
+    highlight: bool = Field(default=False, description="true pour les 3 ou 4 scènes les plus spectaculaires "
+                                                       "(elles recevront un vrai clip vidéo animé)")
 
 
 class ShortScene(BaseModel):

@@ -54,6 +54,27 @@ def build_description(script: VideoScript, scene_starts: list[float], lang: str)
     return desc + note
 
 
+def select_shots_to_animate(script: VideoScript, audio: list[AudioSegment], images: list[list[Path]],
+                            pause: float, n: int) -> list[tuple[Path, str, float]]:
+    """Ordre de priorité : plan d'accroche, premiers plans des scènes « highlight », puis plans répartis."""
+    if n <= 0:
+        return []
+    first = []  # (scene_index, image, prompt, durée du plan)
+    for i, (scene, seg, imgs) in enumerate(zip(script.scenes, audio, images)):
+        if imgs:
+            first.append((i, imgs[0], scene.visual_prompts[0], (seg.duration + pause) / len(imgs)))
+    if not first:
+        return []
+    chosen = [first[0]]
+    chosen += [f for f in first[1:] if script.scenes[f[0]].highlight]
+    rest = [f for f in first if f not in chosen]
+    if len(chosen) < n and rest:  # complète avec des scènes réparties sur la vidéo
+        step = len(rest) / (n - len(chosen) + 1)
+        chosen += [rest[min(len(rest) - 1, int(step * (k + 1)))] for k in range(n - len(chosen))]
+    unique = list(dict.fromkeys(chosen))[:n]
+    return [(img, prompt, dur) for _, img, prompt, dur in unique]
+
+
 def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, question: str | None = None,
                  output_root: str = "output") -> dict:
     lang = cfg["channel"]["language"]
@@ -89,18 +110,18 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     short_imgs = generate_all(provider, [s.visual_prompt for s in script.short_scenes], sw, sh, work / "images", "short", par)
     thumb_bg = generate_all(provider, [script.thumbnail_prompt], lw, lh, work / "images", "thumb", 1)[0]
 
-    # 4b. Animation image→vidéo optionnelle (les premiers plans, donc l'accroche, en priorité)
+    # 4b. Clips animés image→vidéo : l'accroche, puis les moments forts, puis des plans répartis
     acfg = cfg.get_path("visuals.animate", {}) or {}
     long_anim, short_anim = {}, {}
     if acfg.get("enabled"):
         pause = float(cfg.get_path("voice.pause_between_scenes", 0.35))
-        long_shots = [(img, prompt, (seg.duration + pause) / len(imgs))
-                      for s, seg, imgs in zip(script.scenes, long_audio, long_images)
-                      for img, prompt in zip(imgs, s.visual_prompts)]
+        clip_s = float(acfg.get("clip_seconds", 6))
+        long_shots = select_shots_to_animate(script, long_audio, long_images, pause,
+                                             int(acfg.get("clips_long", 4)))
         short_shots = [(img, s.visual_prompt, seg.duration + pause)
                        for s, seg, img in zip(script.short_scenes, short_audio, short_imgs)]
-        long_anim = animate_shots(provider, long_shots, int(acfg.get("max_clips_long", 3)), work / "images")
-        short_anim = animate_shots(provider, short_shots, int(acfg.get("max_clips_short", 2)), work / "images")
+        long_anim = animate_shots(provider, long_shots, len(long_shots), work / "images", clip_s)
+        short_anim = animate_shots(provider, short_shots, int(acfg.get("clips_short", 1)), work / "images", clip_s)
 
     # 5. Montage
     long_res = render(cfg, long_audio, long_images, run_dir / "video_longue.mp4", work, vertical=False,

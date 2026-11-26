@@ -31,8 +31,11 @@ VERSION LONGUE (16:9), environ {words} mots de narration au total, en {scenes_mi
    Renseigne time_label pour chaque scène. Relance la curiosité à la fin de chaque scène (boucle ouverte).
 3. FIN : une conclusion marquante, puis un appel à la suite : annonce la prochaine question
    (next_episode_teaser, un autre scénario « Et si… ? » captivant) et invite à s'abonner pour ne pas la rater.
-Pour chaque scène, donne 1 à 3 visual_prompts EN ANGLAIS (un plan toutes les ~8 à 12 secondes de narration),
+Pour chaque scène, donne 1 à 3 visual_prompts EN ANGLAIS (un plan toutes les ~{shot_seconds} secondes de narration,
+soit environ {shots} plans au total),
 cinématographiques, descriptifs, sans texte à l'image, sans personne célèbre.
+Marque highlight=true sur les 3 ou 4 scènes visuellement les plus spectaculaires (hors scène 1) : leur premier
+plan sera animé en vidéo, donc décris dans son prompt une action qui bouge (vague, explosion, nuages, foule…).
 
 SHORT (9:16), {short_words} mots maximum au total, 4 à 7 short_scenes : accroche immédiate dès le premier mot,
 le moment le plus spectaculaire du scénario, et une dernière phrase qui renvoie vers la vidéo complète.
@@ -59,8 +62,11 @@ LONG VERSION (16:9), about {words} words of narration in total, in {scenes_min} 
    Fill time_label for every scene. Reopen curiosity at the end of each scene (open loop).
 3. ENDING: a striking conclusion, then a call to the next one: announce the next question
    (next_episode_teaser, another gripping "What if…?" scenario) and invite to subscribe so they don't miss it.
-For each scene give 1 to 3 visual_prompts (one shot every ~8 to 12 seconds of narration),
+For each scene give 1 to 3 visual_prompts (one shot every ~{shot_seconds} seconds of narration,
+about {shots} shots in total),
 cinematic and descriptive, no text in the image, no famous people.
+Set highlight=true on the 3 or 4 most visually spectacular scenes (besides scene 1): their first shot will be
+animated as video, so describe motion in that prompt (wave, explosion, clouds, crowd…).
 
 SHORT (9:16), {short_words} words max in total, 4 to 7 short_scenes: instant hook from the first word,
 the most spectacular moment of the scenario, and a last sentence pointing to the full video.
@@ -85,9 +91,11 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     short_words = int(float(cfg.get_path("script.short_max_seconds", 55)) / 60 * WORDS_PER_MINUTE[lang])
     scenes_min = max(5, round(minutes * 1.4))
     scenes_max = scenes_min + 4
+    shot_seconds = int(cfg.get_path("script.seconds_per_shot", 15))
     system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""))
     prompt = PROMPT[lang].format(
-        question=question, words=words, short_words=short_words, scenes_min=scenes_min, scenes_max=scenes_max
+        question=question, words=words, short_words=short_words, scenes_min=scenes_min, scenes_max=scenes_max,
+        shot_seconds=shot_seconds, shots=max(scenes_min, round(minutes * 60 / shot_seconds)),
     )
     script = ask_structured(cfg, system, prompt, VideoScript)
     script.question = question
@@ -102,7 +110,7 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
     if lang == "fr":
         scenes = [
             Scene(time_label="0 seconde", narration=f"{question} Dans une seconde, tout ce qui n'est pas attaché au sol serait projeté vers l'est à plus de mille six cents kilomètres à l'heure. Toi y compris.", visual_prompts=["Earth seen from space at sunrise, dramatic", "city street with debris flying sideways, motion blur"]),
-            Scene(time_label="1 heure après", narration="Une heure plus tard, des vents plus violents que n'importe quel ouragan balaient la planète. Les océans, eux, continuent leur course et déferlent sur les continents.", visual_prompts=["gigantic tsunami wave over a coastal city, storm clouds"]),
+            Scene(time_label="1 heure après", highlight=True, narration="Une heure plus tard, des vents plus violents que n'importe quel ouragan balaient la planète. Les océans, eux, continuent leur course et déferlent sur les continents.", visual_prompts=["gigantic tsunami wave over a coastal city, storm clouds"]),
             Scene(time_label="1 an après", narration="Un an après, un jour dure désormais une année entière. Une moitié de la Terre brûle sous un soleil qui ne se couche plus, l'autre gèle dans une nuit de six mois.", visual_prompts=["half of the Earth scorched desert, half frozen ice, split composition"]),
             Scene(time_label="La suite", narration="Et si la Lune disparaissait du jour au lendemain ? C'est le sujet de la prochaine vidéo. Abonne-toi pour ne pas la rater.", visual_prompts=["the Moon fading away in a starry night sky"]),
         ]
@@ -122,7 +130,7 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
     else:
         scenes = [
             Scene(time_label="0 seconds", narration=f"{question} In one second, everything not bolted down would be flung east at over a thousand miles per hour. Including you.", visual_prompts=["Earth seen from space at sunrise, dramatic", "city street with debris flying sideways, motion blur"]),
-            Scene(time_label="1 hour later", narration="One hour later, winds stronger than any hurricane sweep the planet, and the oceans keep moving, crashing over the continents.", visual_prompts=["gigantic tsunami wave over a coastal city, storm clouds"]),
+            Scene(time_label="1 hour later", highlight=True, narration="One hour later, winds stronger than any hurricane sweep the planet, and the oceans keep moving, crashing over the continents.", visual_prompts=["gigantic tsunami wave over a coastal city, storm clouds"]),
             Scene(time_label="1 year later", narration="A year later, a single day lasts a whole year. One half of Earth burns under a sun that never sets, the other freezes in a six month night.", visual_prompts=["half of the Earth scorched desert, half frozen ice, split composition"]),
             Scene(time_label="Next", narration="What if the Moon disappeared overnight? That's the next video. Subscribe so you don't miss it.", visual_prompts=["the Moon fading away in a starry night sky"]),
         ]

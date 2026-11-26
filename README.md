@@ -7,8 +7,9 @@ Chaque jour, GitHub Actions fabrique et publie une vidéo de scénario hypothét
  1. Sujet        idées perso (data/idees.txt) > Claude + tendances Google, sans doublon (data/history.json)
  2. Script       Claude : accroche en 3 s, escalade dans le temps, fin avec la prochaine question
  3. Voix off     ElevenLabs, voix de narrateur fixe, horodatage mot à mot
- 4. Visuels      Runware (Seedream 5.5) · option : plans animés MiniMax H3 Lite · ou fal.ai / Replicate
- 5. Montage      FFmpeg : mouvements de caméra, sous-titres animés, musique avec ducking
+ 4. Visuels      Runware : images Seedream 5.5 + 3 à 5 clips animés MiniMax H3 Lite (accroche, moments forts)
+ 5. Montage      FFmpeg : zoom/panoramique + particules sur les images fixes, sous-titres animés,
+                 musique avec ducking
                  → version longue 16:9 + Short 9:16
  6. Miniature    image IA + gros titre, titre / description avec chapitres / tags
  7. Upload       YouTube Data API v3, flag « contenu synthétique » activé
@@ -143,7 +144,7 @@ Dépôt > **Settings** > **Secrets and variables** > **Actions** :
 | `CHANNEL_LANGUAGE` | `fr` (défaut) / `en` | langue du script, de la voix, des titres |
 | `PUBLISH_MODE` | `review` (défaut) / `auto` | validation manuelle ou publication directe |
 | `VISUALS_PROVIDER` | `runware` (défaut) / `fal` / `replicate` | générateur d'images |
-| `ANIMATE_CLIPS` | `true` / `false` (défaut) | anime les premiers plans avec MiniMax H3 Lite |
+| `ANIMATE_CLIPS` | `true` (défaut) / `false` | clips animés MiniMax H3 Lite pour l'accroche et les moments forts |
 
 Les secrets YouTube peuvent arriver plus tard : sans eux, la vidéo est générée (et téléchargeable
 dans l'onglet Actions) mais pas envoyée.
@@ -190,7 +191,12 @@ Tout est dans [`config.yaml`](config.yaml) (commenté). Les plus importants :
 - **Doublons** : `data/history.json` garde tous les sujets traités ; `topics.similarity_threshold`
   règle la sévérité.
 - **Style visuel** : `visuals.style_suffix` (ajouté à chaque prompt d'image).
-- **Plans animés** : `visuals.animate` (nombre de plans animés, résolution 480p/768p).
+- **Clips animés** : `visuals.animate` : `clips_long` (4 par défaut, 3 à 5 conseillé), `clips_short`,
+  `clip_seconds` (6 s), `resolution` (480p/768p). Le premier plan est toujours animé (accroche), puis
+  les scènes que Claude marque comme « moments forts ». Si un plan dure plus longtemps que le clip,
+  la fin du plan repasse sur l'image fixe en zoom lent.
+- **Images fixes** : zoom lent / panoramique (`video.ken_burns_zoom`) et poussières lumineuses
+  (`video.particles`, opacité et densité réglables).
 - **Musique** : dépose des pistes libres de droits dans [`assets/music/`](assets/music/LISEZMOI.md).
 - **Sous-titres** : police, taille, couleurs dans `video.subtitles`.
 - **Modèle Claude** : `llm.model` (`claude-opus-5-5` par défaut) et `llm.effort`.
@@ -222,8 +228,7 @@ Pour une vidéo de 7 min + un Short (ordre de grandeur, à vérifier sur les gri
 |---|---|
 | Claude Opus 5.5 (idées + script) | ~0,20 à 0,50 $ |
 | ElevenLabs (~8 000 caractères) | ~240 000 caractères/mois à 1 vidéo/jour → offre **Pro** (500 k) conseillée ; l'offre Creator (100 k) tient ~12 vidéos/mois |
-| Runware Seedream 5.5 (~30 images à 0,02 $) | ~0,60 $ |
-| Plans animés MiniMax H3 Lite (option) | selon le tarif Runware par clip × `max_clips_*` |
+| Visuels Runware (Seedream 5.5 ~0,02 $/image + 4 à 5 clips MiniMax H3 Lite) | budget visé ~0,70 à 1 $ ; à ajuster avec `clips_long`, `clip_seconds`, `resolution: 480p` et le nombre d'images |
 | GitHub Actions | gratuit pour un dépôt public ; ~15 à 30 min/jour sur un dépôt privé (2 000 min/mois offertes) |
 | YouTube API | gratuit (quota de 10 000 unités/jour, un upload ≈ 1 600) |
 
