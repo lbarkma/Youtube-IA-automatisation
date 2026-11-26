@@ -1,0 +1,28 @@
+name: Obtenir le refresh token YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Vide = afficher le lien d'autorisation. Sinon : colle l'adresse localhost complète."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Autorisation / échange du code
+        env:
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          AUTH_CODE: ${{ inputs.code }}
+        run: python scripts/youtube_token_ci.py

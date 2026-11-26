@@ -93,3 +93,16 @@ def test_select_shots_hook_then_highlights(tmp_path):
     assert names[:3] == ["0a.png", "5a.png", "7a.png"] and len(names) == 4 and len(set(names)) == 4
     assert shots[0][2] == 5.0  # durée du plan = durée de scène / nb de plans
     assert select_shots_to_animate(script, audio, images, 0.0, 0) == []
+
+
+def test_token_helper_parses_localhost_url():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("tok", Path(__file__).parent.parent / "scripts" / "youtube_token_ci.py")
+    tok = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tok)
+    assert tok.extract_code("http://localhost:8765/?code=4%2F0Abc&scope=x") == "4/0Abc"
+    assert tok.extract_code("4%2F0Abc") == "4/0Abc"
+    url = tok.auth_url("id.apps.googleusercontent.com")
+    assert "access_type=offline" in url and "prompt=consent" in url and "localhost%3A8765" in url

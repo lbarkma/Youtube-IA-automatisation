@@ -95,7 +95,13 @@ Ne le remplace pas par Flash ou Turbo : moins chers, mais la voix est nettement 
    Dans *Audience*, ajoute le compte de la chaîne comme **utilisateur test**.
 4. **Client OAuth** : *Clients* (ou *Identifiants*) > *Créer* > type **Application de bureau**.
    Télécharge le JSON : son contenu complet va dans le secret GitHub **`YOUTUBE_CLIENT_SECRET_JSON`**.
-5. **Refresh token**, sur ton ordinateur :
+5. **Refresh token, sans rien installer (recommandé)** : onglet **Actions** > **Obtenir le refresh token YouTube**
+   > *Run workflow* (champ vide). Le résumé du run donne un lien Google : ouvre-le, choisis la chaîne,
+   accepte. Tu arrives sur une page `localhost` qui ne se charge pas : copie son adresse complète,
+   relance le workflow en la collant dans le champ **code**. Le résumé affiche le refresh token :
+   copie-le dans le secret **`YOUTUBE_REFRESH_TOKEN`**, puis supprime ce run.
+
+   **Ou, sur ton ordinateur** :
    ```bash
    pip install google-auth-oauthlib
    python scripts/get_youtube_token.py --client-secret chemin/vers/client_secret_xxx.json
