@@ -84,34 +84,40 @@ Le modèle `eleven_multilingual_v2` parle aussi bien français qu'anglais avec l
 
 ## 4. Connecter YouTube (OAuth + refresh token)
 
-À faire une seule fois, sur ton ordinateur, avec le compte Google propriétaire de la chaîne.
+À faire avec le compte Google propriétaire de la chaîne.
 
-1. **Projet Google Cloud** : va sur [console.cloud.google.com](https://console.cloud.google.com),
+1. **Projet Google Cloud** : sur [console.cloud.google.com](https://console.cloud.google.com),
    crée un projet (ex : « et-si-youtube »).
 2. **Activer l'API** : *API et services* > *Bibliothèque* > « YouTube Data API v3 » > **Activer**.
-3. **Écran de consentement** (*Google Auth Platform* / *Écran de consentement OAuth*) :
-   type **Externe**, nom de l'appli, ton e-mail. Dans *Audience*, ajoute ton adresse comme
-   **utilisateur test**, puis clique **Publier l'application** (passer en « En production »).
-   ⚠️ En mode « Test », le refresh token expire au bout de 7 jours et l'upload s'arrêterait.
-   Google affichera « application non validée » lors de l'autorisation : clique *Paramètres avancés* > *Continuer*,
-   c'est ta propre application.
-4. **Identifiants** : *Identifiants* > *Créer des identifiants* > *ID client OAuth* > type
-   **Application de bureau**. Télécharge le JSON et renomme-le `client_secret.json` à la racine du dépôt
-   (il est ignoré par git, ne le commite jamais).
-5. **Récupérer le refresh token** :
+3. **Écran de consentement** (*Google Auth Platform*) : type **Externe**, nom de l'appli, ton e-mail.
+   Dans *Audience*, ajoute le compte de la chaîne comme **utilisateur test**.
+4. **Client OAuth** : *Clients* (ou *Identifiants*) > *Créer* > type **Application de bureau**.
+   Télécharge le JSON : son contenu complet va dans le secret GitHub **`YOUTUBE_CLIENT_SECRET_JSON`**.
+5. **Refresh token**, sur ton ordinateur :
    ```bash
    pip install google-auth-oauthlib
-   python scripts/get_youtube_token.py
+   python scripts/get_youtube_token.py --client-secret chemin/vers/client_secret_xxx.json
    ```
-   Un navigateur s'ouvre : connecte-toi, **choisis la chaîne** (si tu as un compte de marque), accepte.
-   Le script affiche `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` et `YOUTUBE_REFRESH_TOKEN`.
-6. **Audit de l'API (important pour la publication publique)** : YouTube verrouille en *privé* les vidéos
-   envoyées par un projet API non audité. Ce n'est pas gênant pendant la phase de validation manuelle,
-   mais avant de passer en automatique, remplis le formulaire
-   [YouTube API Services – Audit and Quota Extension](https://support.google.com/youtube/contact/yt_api_form)
-   (usage : « upload automatisé de mes propres vidéos sur ma chaîne »). Compte quelques jours à quelques semaines.
-7. Pour que la miniature personnalisée soit acceptée, la chaîne doit être **vérifiée par téléphone**
-   ([youtube.com/verify](https://www.youtube.com/verify)).
+   Un navigateur s'ouvre : connecte-toi, **choisis la chaîne**, accepte (clique *Paramètres avancés* >
+   *Continuer* si Google affiche « application non validée » : c'est ta propre appli).
+   Le script affiche la valeur du secret **`YOUTUBE_REFRESH_TOKEN`**.
+
+### ⚠️ Tant que l'application est en mode « Test » et non auditée
+
+C'est la situation de départ, et le pipeline fonctionne quand même, avec deux limites :
+
+| Limite | Conséquence | Comment la lever |
+|---|---|---|
+| **Mode « Test »** : Google invalide le refresh token au bout de **7 jours** | le run échoue avec un message « Refresh token YouTube refusé » | relancer `get_youtube_token.py` chaque semaine et mettre à jour `YOUTUBE_REFRESH_TOKEN`, **ou** cliquer *Publier l'application* (passage « En production », aucune validation Google requise pour ton propre usage) |
+| **Projet API non audité** : YouTube **verrouille en privé** toutes les vidéos envoyées par l'API | les vidéos arrivent bien sur la chaîne mais restent privées, même en mode `auto` ; ni le workflow « Publier » ni YouTube Studio ne peuvent les passer en public | remplir le formulaire [YouTube API Services – Audit and Quota Extension](https://support.google.com/youtube/contact/yt_api_form) (usage : « upload automatisé de mes propres vidéos sur ma propre chaîne ») ; compter de quelques jours à quelques semaines |
+
+En attendant l'audit, la phase de validation reste utile : tu regardes les vidéos privées dans
+YouTube Studio pour juger la qualité. Si tu veux en publier une avant l'audit, télécharge le
+`.mp4` depuis l'onglet Actions et mets-le en ligne à la main dans YouTube Studio
+(coche « contenu altéré ou synthétique » : oui).
+
+Pour que la miniature personnalisée soit acceptée, la chaîne doit être **vérifiée par téléphone**
+([youtube.com/verify](https://www.youtube.com/verify)).
 
 ---
 
@@ -127,7 +133,8 @@ Dépôt > **Settings** > **Secrets and variables** > **Actions** :
 | `ELEVENLABS_API_KEY` | oui |
 | `ELEVENLABS_VOICE_ID` | oui (peut aussi être une variable) |
 | `RUNWARE_API_KEY` | oui (sauf si tu utilises fal / Replicate) |
-| `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` | pour publier |
+| `YOUTUBE_CLIENT_SECRET_JSON` | pour publier : JSON complet du client OAuth « Application de bureau » |
+| `YOUTUBE_REFRESH_TOKEN` | pour publier : donné par `scripts/get_youtube_token.py` |
 
 **Variables** (onglet *Variables*, toutes facultatives) :
 
@@ -155,6 +162,8 @@ En mode `review` (par défaut) :
 3. Tu regardes, puis tu publies :
    - soit dans YouTube Studio (visibilité > Public),
    - soit via **Actions** > **Publier une vidéo validée** > colle les IDs indiqués dans l'issue.
+
+   ⚠️ Avant l'audit API (étape 4), ce passage en public est bloqué par YouTube.
 4. Tu fermes l'issue. Tu peux activer les notifications GitHub pour recevoir l'issue par e-mail.
 
 Ensuite, le workflow tourne tout seul **chaque jour à 15 h UTC** (16 h à Paris en hiver).
@@ -163,7 +172,8 @@ Ensuite, le workflow tourne tout seul **chaque jour à 15 h UTC** (16 h à Paris
 
 ## 7. Passer en publication 100 % automatique
 
-Quand les vidéos te conviennent et que l'audit API YouTube est accepté (étape 4.6) :
+Quand les vidéos te conviennent, que l'audit API YouTube est accepté et que l'application
+OAuth est « En production » (voir étape 4) :
 crée la variable `PUBLISH_MODE` = `auto`. Les vidéos seront publiées directement en public,
 sans issue. Pour revenir en arrière : `PUBLISH_MODE` = `review`.
 
@@ -226,8 +236,9 @@ Pour réduire : baisse `script.target_minutes`, `llm.effort: medium`, ou désact
 | Problème | Solution |
 |---|---|
 | Le run quotidien est en dry-run | `ANTHROPIC_API_KEY` n'est pas défini dans les secrets |
-| `invalid_grant` côté YouTube | refresh token expiré (appli restée en mode « Test ») : publie l'appli puis relance `get_youtube_token.py` |
-| Vidéos bloquées en privé malgré `auto` | projet API pas encore audité (étape 4.6) |
+| « Refresh token YouTube refusé » / `invalid_grant` | appli OAuth en mode « Test » (expiration à 7 jours) : relance `get_youtube_token.py` et mets à jour le secret, ou publie l'appli |
+| Vidéos bloquées en privé malgré `auto` | projet API pas encore audité (étape 4) |
+| `YOUTUBE_CLIENT_SECRET_JSON n'est pas un JSON valide` | colle le contenu entier du fichier téléchargé, accolades comprises |
 | Miniature refusée | chaîne non vérifiée par téléphone |
 | `quotaExceeded` | trop d'uploads dans la journée (quota 10 000 unités) |
 | Le push de l'historique échoue | Settings > Actions > General > *Workflow permissions* : **Read and write** |

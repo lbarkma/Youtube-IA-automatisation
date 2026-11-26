@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import time
 from pathlib import Path
@@ -15,21 +16,52 @@ SCOPES = [
 ]
 
 
+def oauth_client_info(environ: dict | None = None) -> tuple[str | None, str | None]:
+    """Identifiants du client OAuth : JSON complet (YOUTUBE_CLIENT_SECRET_JSON) ou deux secrets séparés."""
+    env = os.environ if environ is None else environ
+    raw = (env.get("YOUTUBE_CLIENT_SECRET_JSON") or "").strip()
+    if raw:
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError("YOUTUBE_CLIENT_SECRET_JSON n'est pas un JSON valide (colle le fichier entier).") from exc
+        client = data.get("installed") or data.get("web") or data
+        return client.get("client_id"), client.get("client_secret")
+    return env.get("YOUTUBE_CLIENT_ID"), env.get("YOUTUBE_CLIENT_SECRET")
+
+
+def youtube_configured(environ: dict | None = None) -> bool:
+    env = os.environ if environ is None else environ
+    cid, secret = oauth_client_info(env)
+    return bool(cid and secret and env.get("YOUTUBE_REFRESH_TOKEN"))
+
+
 def _client():
-    missing = [k for k in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN") if not os.environ.get(k)]
-    if missing:
-        raise RuntimeError(f"Secrets YouTube manquants : {', '.join(missing)} (voir scripts/get_youtube_token.py).")
+    client_id, client_secret = oauth_client_info()
+    if not (client_id and client_secret and os.environ.get("YOUTUBE_REFRESH_TOKEN")):
+        raise RuntimeError("Secrets YouTube manquants : YOUTUBE_CLIENT_SECRET_JSON et YOUTUBE_REFRESH_TOKEN "
+                           "(voir scripts/get_youtube_token.py).")
+    from google.auth.exceptions import RefreshError
+    from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
     creds = Credentials(
         token=None,
         refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
-        client_id=os.environ["YOUTUBE_CLIENT_ID"],
-        client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
+        client_id=client_id,
+        client_secret=client_secret,
         token_uri="https://oauth2.googleapis.com/token",
         scopes=SCOPES,
     )
+    try:
+        creds.refresh(Request())
+    except RefreshError as exc:
+        raise RuntimeError(
+            "Refresh token YouTube refusé (invalid_grant). Si l'application OAuth est en mode « Test », "
+            "Google l'invalide au bout de 7 jours : relance scripts/get_youtube_token.py et mets à jour le secret "
+            "YOUTUBE_REFRESH_TOKEN (ou passe l'application « En production » pour ne plus avoir à le faire)."
+        ) from exc
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
@@ -85,6 +117,11 @@ def upload_video(cfg: Config, video: Path, title: str, description: str, tags: l
             raise
     video_id = response["id"]
     log.info("Vidéo envoyée : https://youtu.be/%s (%s)", video_id, privacy)
+    if privacy == "public":
+        final = (response.get("status") or {}).get("privacyStatus")
+        if final and final != "public":
+            log.warning("YouTube a forcé la vidéo en « %s » : le projet API n'est probablement pas encore audité "
+                        "(voir README, étape 4).", final)
     if thumbnail and thumbnail.exists():
         try:
             yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumbnail), mimetype="image/jpeg")).execute()
@@ -94,6 +131,8 @@ def upload_video(cfg: Config, video: Path, title: str, description: str, tags: l
 
 
 def set_public(video_ids: list[str]) -> None:
+    from googleapiclient.errors import HttpError
+
     yt = _client()
     for vid in video_ids:
         current = yt.videos().list(part="status", id=vid).execute().get("items", [])
@@ -104,5 +143,11 @@ def set_public(video_ids: list[str]) -> None:
         status.pop("uploadStatus", None)
         status.pop("failureReason", None)
         status.pop("rejectionReason", None)
-        yt.videos().update(part="status", body={"id": vid, "status": status}).execute()
+        try:
+            yt.videos().update(part="status", body={"id": vid, "status": status}).execute()
+        except HttpError as exc:
+            raise RuntimeError(
+                f"Impossible de passer {vid} en public : tant que le projet API n'est pas audité, YouTube verrouille "
+                "les vidéos envoyées par l'API en privé (voir README, étape 4)."
+            ) from exc
         log.info("Publiée : https://youtu.be/%s", vid)

@@ -5,7 +5,7 @@ from etsi.scriptwriter import demo_script
 from etsi.subtitles import build_ass, group_words
 from etsi.topics import is_duplicate, similarity
 from etsi.voice import _words_from_alignment, estimate_word_timings
-from etsi.youtube import build_body
+from etsi.youtube import build_body, oauth_client_info, youtube_configured
 
 
 def test_config_env_override():
@@ -66,3 +66,11 @@ def test_youtube_body_flags_synthetic_media():
     assert body["status"]["privacyStatus"] == "private"
     assert len(body["snippet"]["title"]) == 100
     assert sum(len(t) + 1 for t in body["snippet"]["tags"]) <= 480
+
+
+def test_oauth_from_client_secret_json():
+    raw = '{"installed": {"client_id": "abc.apps.googleusercontent.com", "client_secret": "s3cr3t"}}'
+    assert oauth_client_info({"YOUTUBE_CLIENT_SECRET_JSON": raw}) == ("abc.apps.googleusercontent.com", "s3cr3t")
+    assert not youtube_configured({"YOUTUBE_CLIENT_SECRET_JSON": raw})
+    assert youtube_configured({"YOUTUBE_CLIENT_SECRET_JSON": raw, "YOUTUBE_REFRESH_TOKEN": "r"})
+    assert youtube_configured({"YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "r"})
