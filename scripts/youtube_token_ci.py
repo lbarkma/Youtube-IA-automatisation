@@ -90,7 +90,8 @@ def main() -> int:
                 "Le code n'est valable que 10 minutes et une seule fois : relance l'étape 1.")
         return 1
     token = data["refresh_token"]
-    print(f"::add-mask::{token}")  # jamais visible dans les logs
+    # Pas de ::add-mask:: : GitHub masquerait aussi la valeur dans le résumé.
+    # Le token n'est jamais imprimé dans les logs, seulement dans le résumé du run.
     summary("## ✅ Refresh token obtenu\n\n"
             "Copie la valeur ci-dessous dans le secret **YOUTUBE_REFRESH_TOKEN** "
             "(Settings > Secrets and variables > Actions), puis **supprime ce run** "
