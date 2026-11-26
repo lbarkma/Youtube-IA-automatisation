@@ -1,0 +1,9 @@
+anthropic>=2.14,<3
+pydantic>=2.7
+PyYAML>=6.0
+requests>=2.31
+Pillow>=10.0
+google-api-python-client>=2.130
+google-auth>=2.29
+google-auth-oauthlib>=1.2
+pytest>=8.0
