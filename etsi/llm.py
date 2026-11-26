@@ -23,10 +23,11 @@ def ask_structured(cfg: Config, system: str, prompt: str, schema: type[T]) -> T:
     import anthropic
 
     llm = cfg.section("llm")
-    client = anthropic.Anthropic(max_retries=4)
+    # Timeout explicite : les scripts longs (vidéo longue + histoire verticale) demandent de grosses réponses.
+    client = anthropic.Anthropic(max_retries=4, timeout=float(llm.get("timeout_seconds", 1800)))
     response = client.beta.messages.parse(
         model=llm.get("model", "claude-opus-5-5"),
-        max_tokens=int(llm.get("max_tokens", 16000)),
+        max_tokens=int(llm.get("max_tokens", 48000)),
         system=system,
         messages=[{"role": "user", "content": prompt}],
         output_config={"effort": llm.get("effort", "high")},
