@@ -9,11 +9,11 @@ from .models import Scene, ShortScene, VideoScript
 WORDS_PER_MINUTE = {"fr": 150, "en": 155}
 
 SYSTEM = {
-    "fr": """Tu es scénariste pour la chaîne YouTube « Et si… ? », spécialiste du storytelling de rétention.
+    "fr": """Tu es scénariste pour la chaîne YouTube « {channel} », consacrée aux scénarios « Et si… ? », spécialiste du storytelling de rétention.
 Persona du narrateur : {persona}
 Tu écris pour l'oreille : phrases courtes, rythme, images mentales fortes, chiffres concrets et exacts.
 Tu ne fais jamais d'affirmation scientifique fausse ; quand c'est spéculatif, tu le dis en une demi-phrase.""",
-    "en": """You are the scriptwriter for the YouTube channel "What if…?", an expert in retention storytelling.
+    "en": """You are the scriptwriter for the YouTube channel "{channel}", dedicated to "What if…?" scenarios, an expert in retention storytelling.
 Narrator persona: {persona}
 You write for the ear: short sentences, rhythm, vivid mental images, concrete and accurate numbers.
 You never state false science; when something is speculative, say so in half a sentence.""",
@@ -92,7 +92,8 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     scenes_min = max(5, round(minutes * 1.4))
     scenes_max = scenes_min + 4
     shot_seconds = int(cfg.get_path("script.seconds_per_shot", 15))
-    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""))
+    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""),
+                                 channel=cfg.get_path("channel.name", "Ifstorm"))
     prompt = PROMPT[lang].format(
         question=question, words=words, short_words=short_words, scenes_min=scenes_min, scenes_max=scenes_max,
         shot_seconds=shot_seconds, shots=max(scenes_min, round(minutes * 60 / shot_seconds)),

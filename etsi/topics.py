@@ -127,8 +127,8 @@ def fetch_trends(lang: str, limit: int = 20) -> list[str]:
 # --------------------------------------------------------------------------- choix
 
 TOPIC_SYSTEM = {
-    "fr": "Tu es le directeur éditorial d'une chaîne YouTube francophone à succès intitulée « Et si… ? ».",
-    "en": "You are the editorial director of a hit English-language YouTube channel called \"What if…?\".",
+    "fr": "Tu es le directeur éditorial d'une chaîne YouTube francophone à succès intitulée « {channel} », consacrée aux scénarios « Et si… ? ».",
+    "en": "You are the editorial director of a hit English-language YouTube channel called \"{channel}\", dedicated to \"What if…?\" scenarios.",
 }
 
 
@@ -169,7 +169,7 @@ Already covered:
 
 Today's trends (optional inspiration):
 {trend_txt}"""
-    result = ask_structured(cfg, TOPIC_SYSTEM[lang], prompt, TopicIdeas)
+    result = ask_structured(cfg, TOPIC_SYSTEM[lang].format(channel=cfg.get_path("channel.name", "Ifstorm")), prompt, TopicIdeas)
     return result.ideas
 
 

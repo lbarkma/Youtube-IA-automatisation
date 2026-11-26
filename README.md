@@ -1,4 +1,4 @@
-# 🎬 Chaîne YouTube « Et si… ? » 100 % automatisée
+# 🎬 Ifstorm : chaîne YouTube « Et si… ? » 100 % automatisée
 
 Tous les deux jours (réglable), GitHub Actions fabrique et publie une vidéo de scénario hypothétique
 (« Et si la Terre arrêtait de tourner ? ») **et** son Short vertical, sans intervention.

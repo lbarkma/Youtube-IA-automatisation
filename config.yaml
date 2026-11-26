@@ -1,11 +1,11 @@
 # ---------------------------------------------------------------------------
-# Configuration de la chaîne « Et si… ? »
+# Configuration de la chaîne Ifstorm (format « Et si… ? »)
 # Chaque valeur peut être surchargée par une variable d'environnement
 # ETSI__SECTION__CLE (ex : ETSI__CHANNEL__LANGUAGE=en, ETSI__PUBLISH__MODE=auto).
 # ---------------------------------------------------------------------------
 
 channel:
-  name: "Et si… ?"
+  name: "Ifstorm"           # nom de la chaîne (@IfstormOfficial), cité dans les prompts
   language: fr              # fr ou en : langue du script, de la voix et des métadonnées
   # Ton général du narrateur (donné tel quel à Claude)
   narrator_persona: >-
