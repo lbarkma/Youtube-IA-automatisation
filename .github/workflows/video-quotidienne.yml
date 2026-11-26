@@ -1,0 +1,149 @@
+name: Vidéo quotidienne
+
+on:
+  schedule:
+    # Une vidéo tous les 2 jours à 15:00 UTC (16h à Paris en hiver, 17h en été) :
+    # ~15 vidéos/mois, ce que permet le forfait ElevenLabs Creator avec la voix Multilingual v2.
+    # Avec le forfait Pro : "0 15 * * *" (tous les jours). Pour 2 vidéos/jour, ajoute une 2e ligne cron.
+    - cron: "0 15 */2 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry-run (aucune API appelée, aucun upload)"
+        type: boolean
+        default: false
+      question:
+        description: "Imposer un sujet (laisser vide = choix automatique)"
+        type: string
+        default: ""
+      mode:
+        description: "review = privé + validation ; auto = public direct (vide = réglage du dépôt)"
+        type: choice
+        options: ["", "review", "auto"]
+        default: ""
+
+permissions:
+  contents: write   # pour enregistrer data/history.json
+  issues: write     # pour ouvrir l'issue de validation
+
+concurrency:
+  group: video-quotidienne
+  cancel-in-progress: false
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
+      RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+      FAL_KEY: ${{ secrets.FAL_KEY }}
+      REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      # Réglages modifiables sans toucher au code : Settings > Secrets and variables > Actions > Variables
+      CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
+      PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
+      VISUALS_PROVIDER: ${{ vars.VISUALS_PROVIDER }}
+      ETSI__VISUALS__ANIMATE__ENABLED: ${{ vars.ANIMATE_CLIPS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer FFmpeg et les polices
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Choisir le mode (dry-run si les clés ne sont pas encore configurées)
+        id: mode
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ] || [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "args=--dry-run" >> "$GITHUB_OUTPUT"
+            echo "::notice::Exécution en DRY-RUN (option cochée ou ANTHROPIC_API_KEY absent)."
+          elif ! python -c "from etsi.youtube import youtube_configured as c; raise SystemExit(0 if c() else 1)"; then
+            echo "args=--no-upload" >> "$GITHUB_OUTPUT"
+            echo "::notice::Identifiants YouTube absents : la vidéo est générée mais pas envoyée."
+          else
+            echo "args=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Générer la vidéo
+        env:
+          QUESTION: ${{ inputs.question }}
+        run: |
+          if [ -n "$QUESTION" ]; then
+            python -m etsi run ${{ steps.mode.outputs.args }} --question "$QUESTION"
+          else
+            python -m etsi run ${{ steps.mode.outputs.args }}
+          fi
+
+      - name: Garder les fichiers (vidéos, miniature, script) 14 jours
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          path: |
+            output/*/video_longue.mp4
+            output/*/short.mp4
+            output/*/miniature.jpg
+            output/*/script.json
+            output/*/metadata.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Enregistrer l'historique des sujets
+        if: steps.mode.outputs.args != '--dry-run'
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json data/idees.txt
+          git diff --cached --quiet || git commit -m "Historique : nouvelle vidéo $(date -u +%F)"
+          git pull --rebase --autostash && git push
+
+      - name: Ouvrir une issue de validation
+        if: steps.mode.outputs.args == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          m = json.load(open("output/latest.json", encoding="utf-8"))
+          if m.get("status") != "pending_review":
+              raise SystemExit(0)
+          repo, run_id = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"]
+          ids = " ".join(i for i in (m.get("video_id"), m.get("short_id")) if i)
+          body = f"""Nouvelle vidéo prête, envoyée en **privé** sur YouTube.
+
+          **Titre :** {m['title']}
+          **Durées :** {m['durations']['long']} s (longue) / {m['durations']['short']} s (Short)
+
+          - Vidéo longue : https://studio.youtube.com/video/{m.get('video_id')}/edit
+          - Short : https://studio.youtube.com/video/{m.get('short_id')}/edit
+          - Fichiers (vidéos, miniature, script) : https://github.com/{repo}/actions/runs/{run_id}
+
+          ### Pour publier
+          1. Regarde la vidéo dans YouTube Studio.
+          2. Onglet **Actions** > **Publier une vidéo validée** > **Run workflow**, colle : `{ids}`
+             (ou passe-la en public directement dans YouTube Studio).
+          3. Ferme cette issue.
+
+          Si elle ne te plaît pas : supprime-la dans YouTube Studio et ferme l'issue.
+
+          > Tant que le projet API YouTube n'est pas audité, YouTube verrouille ces vidéos en privé :
+          > le passage en public ne marchera qu'après l'audit (voir README, étape 4).
+          """
+          body = "\n".join(l.removeprefix("          ") for l in body.splitlines())
+          subprocess.run(["gh", "issue", "create", "--title", f"À valider : {m['title']}", "--body", body], check=True)
+          PY

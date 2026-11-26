@@ -1,0 +1,102 @@
+# ---------------------------------------------------------------------------
+# Configuration de la chaîne « Et si… ? »
+# Chaque valeur peut être surchargée par une variable d'environnement
+# ETSI__SECTION__CLE (ex : ETSI__CHANNEL__LANGUAGE=en, ETSI__PUBLISH__MODE=auto).
+# ---------------------------------------------------------------------------
+
+channel:
+  name: "Et si… ?"
+  language: fr              # fr ou en : langue du script, de la voix et des métadonnées
+  # Ton général du narrateur (donné tel quel à Claude)
+  narrator_persona: >-
+    Narrateur de documentaire scientifique, captivant, précis et un peu dramatique,
+    qui tutoie le spectateur et vulgarise sans jamais être approximatif.
+
+topics:
+  history_file: data/history.json   # historique des sujets déjà traités (anti-doublons)
+  ideas_file: data/idees.txt        # tes idées prioritaires, une par ligne (utilisées en premier)
+  use_trends: true                  # s'inspirer des tendances Google Trends (RSS public)
+  similarity_threshold: 0.55        # au-delà, un sujet est considéré comme un doublon
+  candidates: 12                    # nombre d'idées demandées à Claude à chaque run
+
+llm:
+  model: claude-opus-5-5
+  effort: high                      # low | medium | high | xhigh | max
+  max_tokens: 16000
+
+script:
+  target_minutes: 7                 # durée visée de la version longue
+  short_max_seconds: 55             # durée max du Short (YouTube : < 60 s conseillé)
+  seconds_per_shot: 15              # un plan (= une image) toutes les N s : 7 min ≈ 28 images ≈ 0,56 $
+
+voice:
+  provider: elevenlabs
+  voice_id: ""                      # ou secret ELEVENLABS_VOICE_ID (voix du narrateur, fixe)
+  # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
+  model_id: eleven_multilingual_v2
+  stability: 0.45
+  similarity_boost: 0.8
+  style: 0.35
+  speed: 1.0
+  pause_between_scenes: 0.35        # secondes de silence entre deux scènes
+
+visuals:
+  provider: runware                 # runware | fal | replicate | placeholder
+  runware_model: "bytedance:seedream@5.5"
+  # Clips animés image→vidéo (MiniMax H3 Lite) pour l'accroche et les moments forts.
+  # Les autres plans restent des images fixes animées au montage (zoom, panoramique, particules).
+  # Budget visé pour les visuels : ~0,70 à 1 $ par vidéo → ajuste clips_long / clip_seconds / resolution.
+  animate:
+    enabled: true
+    model: "minimax:h3@lite"
+    resolution: 768p                # 480p (moins cher) ou 768p
+    clips_long: 4                   # 3 à 5 conseillé : accroche + moments forts choisis par Claude
+    clips_short: 1                  # l'accroche du Short
+    clip_seconds: 6                 # durée de chaque clip (4 à 15 s) ; le reste du plan passe en Ken Burns
+    timeout_seconds: 900
+  fal_model: fal-ai/flux/schnell
+  replicate_model: black-forest-labs/flux-schnell
+  style_suffix: >-
+    cinematic, photorealistic, dramatic lighting, volumetric atmosphere,
+    epic scale, ultra detailed, 35mm film still, no text, no watermark
+  max_parallel: 4
+
+video:
+  fps: 30
+  long:  { width: 1920, height: 1080 }
+  short: { width: 1080, height: 1920 }
+  ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
+  particles:                        # poussières lumineuses en surimpression sur les images fixes
+    enabled: true
+    opacity: 0.55
+    count: 70
+  crf: 21
+  preset: veryfast
+  subtitles:
+    font: DejaVu Sans               # police installée (voir README)
+    long_size: 64
+    short_size: 92
+    words_per_line_long: 6
+    words_per_line_short: 3
+    color: "&H00FFFFFF"             # format ASS (&HAABBGGRR) : blanc
+    highlight: "&H0000E1FF"         # jaune doré pour le mot prononcé
+    outline: 5
+  music:
+    enabled: true
+    folder: assets/music            # dépose ici des pistes libres de droits (.mp3/.wav)
+    volume: 0.18
+    ducking: true                   # baisse la musique quand le narrateur parle
+
+thumbnail:
+  width: 1280
+  height: 720
+  font_size: 150
+
+publish:
+  # review : la vidéo est envoyée en PRIVÉ + une issue GitHub est ouverte pour validation.
+  # auto   : la vidéo est publiée directement en public.
+  mode: review
+  upload_short: true
+  category_id: "28"                 # 28 = Science & Technologie, 27 = Éducation
+  made_for_kids: false
+  contains_synthetic_media: true    # flag « contenu altéré ou synthétique » (obligatoire ici)
