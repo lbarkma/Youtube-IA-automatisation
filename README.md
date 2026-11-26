@@ -149,7 +149,7 @@ Dépôt > **Settings** > **Secrets and variables** > **Actions** :
 | Variable | Valeurs | Effet |
 |---|---|---|
 | `CHANNEL_LANGUAGE` | `fr` (défaut) / `en` | langue du script, de la voix, des titres |
-| `PUBLISH_MODE` | `review` (défaut) / `auto` | validation manuelle ou publication directe |
+| `PUBLISH_MODE` | `manual` (défaut) / `review` / `auto` | mise en ligne à la main, upload privé + validation, ou publication directe |
 | `VISUALS_PROVIDER` | `runware` (défaut) / `fal` / `replicate` | générateur d'images |
 | `ANIMATE_CLIPS` | `true` (défaut) / `false` | clips animés MiniMax H3 Lite pour l'accroche et les moments forts |
 
@@ -163,7 +163,17 @@ dans l'onglet Actions) mais pas envoyée.
 Lance **Actions** > **Vidéo quotidienne** > **Run workflow** (sans cocher dry-run).
 Tu peux imposer un sujet dans le champ « question ».
 
-En mode `review` (par défaut) :
+En mode `manual` (par défaut, tant que l'audit API n'est pas accepté) :
+
+1. Rien n'est envoyé par l'API (les vidéos seraient verrouillées en privé).
+2. Une **issue GitHub « À publier : … »** est ouverte avec le lien vers les fichiers
+   (`video_longue.mp4`, `short.mp4`, `miniature.jpg`, `a_copier.txt`) et le titre,
+   la description et les tags prêts à copier.
+3. Tu importes les vidéos dans YouTube Studio, coches « Contenu modifié ou synthétique : Oui »,
+   publies, puis fermes l'issue.
+
+Une fois l'audit accepté, passe la variable `PUBLISH_MODE` à `review` :
+
 
 1. Les deux vidéos (longue + Short) sont envoyées sur YouTube **en privé**, avec la miniature.
 2. Une **issue GitHub « À valider : … »** est ouverte avec les liens YouTube Studio.

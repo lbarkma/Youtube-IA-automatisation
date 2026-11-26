@@ -16,10 +16,10 @@ def test_config_env_override():
     assert cfg.get_path("script.target_minutes") == 9
 
 
-def test_default_is_french_and_review():
+def test_default_is_french_and_manual():
     cfg = load_config(environ={})
     assert cfg["channel"]["language"] == "fr"
-    assert cfg["publish"]["mode"] == "review"
+    assert cfg["publish"]["mode"] == "manual"
 
 
 def test_duplicates():

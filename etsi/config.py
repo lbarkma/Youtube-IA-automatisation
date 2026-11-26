@@ -80,8 +80,8 @@ def load_config(path: str | os.PathLike | None = None, environ: dict[str, str] |
     data["channel"]["language"] = lang
 
     mode = str(data.get("publish", {}).get("mode", "review")).lower()
-    if mode not in {"review", "auto"}:
-        raise ValueError(f"publish.mode invalide : {mode!r} (attendu : review ou auto)")
+    if mode not in {"review", "auto", "manual"}:
+        raise ValueError(f"publish.mode invalide : {mode!r} (attendu : review, auto ou manual)")
     data["publish"]["mode"] = mode
     return Config(data)
 

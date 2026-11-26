@@ -95,7 +95,9 @@ thumbnail:
 publish:
   # review : la vidéo est envoyée en PRIVÉ + une issue GitHub est ouverte pour validation.
   # auto   : la vidéo est publiée directement en public.
-  mode: review
+  # manual : rien n'est envoyé par l'API ; une issue GitHub donne les fichiers + titre/description/tags
+  #          à copier pour une mise en ligne à la main (en attendant l'audit de l'API YouTube).
+  mode: manual
   upload_short: true
   category_id: "28"                 # 28 = Science & Technologie, 27 = Éducation
   made_for_kids: false
