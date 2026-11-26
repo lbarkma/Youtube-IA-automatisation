@@ -1,3 +1,4 @@
+from pathlib import Path
 """Test de bout en bout sans clé API (nécessite ffmpeg)."""
 
 import json
@@ -29,3 +30,5 @@ def test_full_dry_run(tmp_path, lang, animate):
         assert (tmp_path / "out").exists() and result["files"][key]
     assert abs(media_duration(result["files"]["long"]) - result["durations"]["long"]) < 1.0
     assert not (tmp_path / "history.json").exists()  # le dry-run ne consomme pas de sujet
+    sheet = (Path(result["run_dir"]) / "a_copier.txt").read_text(encoding="utf-8")
+    assert result["title"] in sheet and result["short_title"] in sheet

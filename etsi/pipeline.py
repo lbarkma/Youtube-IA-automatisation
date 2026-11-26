@@ -54,6 +54,20 @@ def build_description(script: VideoScript, scene_starts: list[float], lang: str)
     return desc + note
 
 
+def copy_sheet(m: dict) -> str:
+    """Fiche texte à copier-coller dans YouTube Studio pour une mise en ligne à la main."""
+    sep = "\n" + "-" * 60 + "\n"
+    return (
+        "VIDÉO LONGUE (fichier video_longue.mp4, miniature miniature.jpg)" + sep +
+        f"TITRE :\n{m['title']}\n\nDESCRIPTION :\n{m['description']}\n\n"
+        f"TAGS (séparés par des virgules) :\n{', '.join(m['tags'])}\n\n"
+        "Dans YouTube Studio : coche « Contenu modifié ou synthétique : Oui » "
+        "(voix et images générées par IA).\n\n\n"
+        "SHORT (fichier short.mp4)" + sep +
+        f"TITRE :\n{m['short_title']}\n\nDESCRIPTION :\n{m['short_description']}\n"
+    )
+
+
 def select_shots_to_animate(script: VideoScript, audio: list[AudioSegment], images: list[list[Path]],
                             pause: float, n: int) -> list[tuple[Path, str, float]]:
     """Ordre de priorité : plan d'accroche, premiers plans des scènes « highlight », puis plans répartis."""
@@ -156,7 +170,11 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
 
     # 7. Upload
     result = {"video_id": None, "short_id": None, "status": "generated"}
-    if upload and not dry_run:
+    manual = cfg["publish"]["mode"] == "manual"
+    if manual and not dry_run:
+        result["status"] = "manual_upload"
+        log.info("Mode manual : pas d'upload API, tout est prêt pour une mise en ligne à la main dans %s", run_dir)
+    elif upload and not dry_run:
         from .youtube import upload_video
 
         privacy = "public" if cfg["publish"]["mode"] == "auto" else "private"
@@ -170,6 +188,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
         log.info("Dry-run : aucun upload. Fichiers dans %s", run_dir)
     metadata.update(result)
     write_json(run_dir / "metadata.json", metadata)
+    (run_dir / "a_copier.txt").write_text(copy_sheet(metadata), encoding="utf-8")
 
     # Historique (pas en dry-run, pour ne pas « consommer » de sujet)
     if not dry_run:

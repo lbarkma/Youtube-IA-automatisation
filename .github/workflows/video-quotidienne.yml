@@ -17,9 +17,9 @@ on:
         type: string
         default: ""
       mode:
-        description: "review = privé + validation ; auto = public direct (vide = réglage du dépôt)"
+        description: "manual = fichiers à mettre en ligne à la main ; review = privé + validation ; auto = public direct (vide = réglage du dépôt)"
         type: choice
-        options: ["", "review", "auto"]
+        options: ["", "manual", "review", "auto"]
         default: ""
 
 permissions:
@@ -100,6 +100,7 @@ jobs:
             output/*/miniature.jpg
             output/*/script.json
             output/*/metadata.json
+            output/*/a_copier.txt
           retention-days: 14
           if-no-files-found: ignore
 
@@ -113,16 +114,36 @@ jobs:
           git pull --rebase --autostash && git push
 
       - name: Ouvrir une issue de validation
-        if: steps.mode.outputs.args == ''
+        if: steps.mode.outputs.args != '--dry-run'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import json, os, subprocess
           m = json.load(open("output/latest.json", encoding="utf-8"))
+          repo, run_id = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"]
+          run_url = f"https://github.com/{repo}/actions/runs/{run_id}"
+          if m.get("status") == "manual_upload":
+              tags = ", ".join(m["tags"])
+              body = (
+                  "Nouvelle vidéo prête à mettre en ligne **à la main**.\n\n"
+                  f"**Durées :** {m['durations']['long']} s (longue) / {m['durations']['short']} s (Short)\n\n"
+                  f"### 1. Télécharger les fichiers\n[Page du run]({run_url}), tout en bas, section **Artifacts** : "
+                  f"`video-{os.environ['GITHUB_RUN_NUMBER']}` (zip avec `video_longue.mp4`, `short.mp4`, "
+                  "`miniature.jpg` et `a_copier.txt`).\n\n"
+                  "### 2. Vidéo longue\nYouTube Studio > **Créer** > **Importer** `video_longue.mp4`, "
+                  "miniature `miniature.jpg`, et coche **Contenu modifié ou synthétique : Oui**.\n\n"
+                  f"**Titre**\n```\n{m['title']}\n```\n**Description**\n```\n{m['description']}\n```\n"
+                  f"**Tags**\n```\n{tags}\n```\n\n"
+                  "### 3. Short\nImporter `short.mp4`.\n\n"
+                  f"**Titre**\n```\n{m['short_title']}\n```\n**Description**\n```\n{m['short_description']}\n```\n\n"
+                  "### 4. Fermer cette issue une fois publiée\n\n"
+                  "> Les fichiers sont gardés 14 jours sur GitHub."
+              )
+              subprocess.run(["gh", "issue", "create", "--title", f"À publier : {m['title']}", "--body", body], check=True)
+              raise SystemExit(0)
           if m.get("status") != "pending_review":
               raise SystemExit(0)
-          repo, run_id = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"]
           ids = " ".join(i for i in (m.get("video_id"), m.get("short_id")) if i)
           body = f"""Nouvelle vidéo prête, envoyée en **privé** sur YouTube.
 
@@ -131,7 +152,7 @@ jobs:
 
           - Vidéo longue : https://studio.youtube.com/video/{m.get('video_id')}/edit
           - Short : https://studio.youtube.com/video/{m.get('short_id')}/edit
-          - Fichiers (vidéos, miniature, script) : https://github.com/{repo}/actions/runs/{run_id}
+          - Fichiers (vidéos, miniature, script) : {run_url}
 
           ### Pour publier
           1. Regarde la vidéo dans YouTube Studio.

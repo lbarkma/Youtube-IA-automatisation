@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--no-upload", action="store_true", help="ne pas envoyer sur YouTube")
     p_run.add_argument("--question", help="imposer le sujet")
     p_run.add_argument("--language", choices=["fr", "en"], help="surcharger la langue")
-    p_run.add_argument("--mode", choices=["review", "auto"], help="surcharger publish.mode")
+    p_run.add_argument("--mode", choices=["review", "auto", "manual"], help="surcharger publish.mode")
     p_run.add_argument("--output", default="output")
 
     p_topic = sub.add_parser("topic", help="afficher le prochain sujet")
