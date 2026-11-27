@@ -60,11 +60,12 @@ visuals:
   replicate_model: black-forest-labs/flux-schnell
   # Personnage récurrent présent dans tous les plans (identité de la chaîne, comme les comptes TikTok de référence).
   character: >-
-    the hero: a faceless stylized stickman character with a perfectly round matte black head,
-    no facial features, slim white limbs, wearing a teal hoodie
+    the hero: a cartoon stick figure with a perfectly round solid black head, two big round white cartoon eyes
+    with black pupils and a small simple smile, thin black stick arms and legs, wearing a teal hoodie and dark pants
   style_suffix: >-
-    stylized 3D cartoon animation still, clean simple shapes, soft studio lighting, vibrant colors,
-    expressive pose, cinematic composition, no text, no watermark
+    flat 2D vector cartoon illustration, motion-graphics explainer animation style, clean bold shapes,
+    flat solid colors, minimal soft shading, simple uncluttered everyday background, bright warm colors,
+    thick clean outlines, whole scene readable at a glance, no realism, no 3D render, no text, no watermark
   max_parallel: 4
 
 video:
