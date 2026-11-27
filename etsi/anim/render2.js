@@ -161,7 +161,7 @@ function buildShot(shot, idx) {
 
   // grand chiffre choc, carton, étiquette de coin
   let bigG = null, card = null, tag = null;
-  if (big) { bigG = el('g', {}, overlay); txt(bigG, 0, 0, big.toUpperCase(), Math.min(PORTRAIT ? 560 : 420, (PORTRAIT ? 1500 : 1300) / Math.max(1, big.length * .62)), '#ff2a2a', { filter: 'url(#textglow)', 'dominant-baseline': 'middle' }); }
+  if (big) { bigG = el('g', {}, overlay); txt(bigG, 0, 0, big.toUpperCase(), Math.min(PORTRAIT ? 520 : 420, W * .82 / Math.max(1, big.length * .72)), '#ff2a2a', { filter: 'url(#textglow)', 'dominant-baseline': 'middle' }); }
   if (shot.label) {
     card = el('g', {}, overlay); const lines = String(shot.label).toUpperCase().split(/\s*\/\s*|\n/).slice(0, 3);
     const mx = Math.max(...lines.map(l => l.length)), fs = Math.min(PORTRAIT ? 96 : 78, (W * .8 - 80) / (mx * .78)), wdt = Math.min(W * .9, mx * fs * .78 + 90), hgt = lines.length * fs * 1.12 + 60;
