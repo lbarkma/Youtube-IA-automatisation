@@ -4,42 +4,102 @@ from __future__ import annotations
 
 from .config import Config
 from .llm import ask_structured
-from .models import Scene, ShortScene, VideoScript
+from .models import AnimChar, AnimItem, AnimShot, Scene, ShortScene, VideoScript
 
-WORDS_PER_MINUTE = {"fr": 150, "en": 155}
+WORDS_PER_MINUTE = {"fr": 190, "en": 190}  # rythme TikTok (débit mesuré sur les vidéos de référence : 180-220)
+
+ANIM_GUIDE = """
+ANIMATED SHOTS (2D puppet animation rendered by code, flat vector cartoon like the TikTok account Nexor: characters
+seen in 3/4 profile, detailed everyday sets, tight framings, moody lighting). Every scene/short_scene has a list
+`shots`: consecutive shots splitting its narration, one shot every ~{shot_seconds} seconds (about 6 to 8 spoken words).
+Each shot shows LITERALLY what is said at that moment, as a concrete everyday situation acted out by the characters.
+- bg (the set, drawn in detail): bedroom, bedroom_night, kitchen, living_room, bathroom, street, bus_stop, bus (inside
+  a moving bus), city_night, school (classroom), hallway (lockers), cafeteria, office, hospital, lab, supermarket,
+  party, cinema, stage, dark_room, park, beach, forest, snow, desert, rooftop, road, space, earth, ocean, future_city.
+  Graphic sets, sparingly (max 1 shot in 6): black (with `big`), rays, red_alert, blue_rays, dark, plain.
+- framing: wide (whole set, several characters), medium (character from the knees, cut by the edge of the frame),
+  closeup (face and shoulders: reactions!), extreme (just the eyes: shock, realisation), over_shoulder (we see the
+  other character over the hero's shoulder: dialogues), insert (one object in huge close-up: the phone screen, the
+  broken console, the test paper). focus = index of the character the camera frames.
+- chars (0-4). role "hero" is the viewer ("you", teal hoodie). Others: friend, mom, dad, sister, brother, girl, boy,
+  grandma, grandpa, teacher, boss, doctor, scientist, police, baby, alien, robot, stranger (threatening, red glow), crowd.
+  action: idle, walk, run, sneak, talk, sit_talk, wave, point, jump, celebrate, cheer, shock, scared, laugh, cry, sad,
+  think, angry, love, sit, sleep, lie, fly, fall, float, dance, eat, drink, phone, read, write, type, play (video games,
+  draws the TV and controller), tired, strong, facepalm, shrug, clap, hug, push, look_around, bow, shrink, grow.
+  Sitting actions automatically get a chair, type/write/play a desk. pos: far_left, left, center, right, far_right.
+  facing: auto (characters face each other). move: "", enter_left, enter_right, exit_left, exit_right, cross, approach,
+  drop_in. holding: an item name in hand (phone, controller, book, cup, money, paper, key…) or "".
+- items (0-3): DRAWN objects of the story, never emojis: {{name, place, count, label}}. name: console, console_broken,
+  tv, laptop, phone, phone_cracked, desk, table, chair, bus, car, bike, cat, dog, pizza, burger, fries, bowl, glass, cup,
+  cookie, cake, apple, book, paper, envelope, backpack, school_bag, clock, alarm_clock, calendar, money, coin, wallet,
+  trophy, gift, crown, heart, heart_broken, brain, bulb, star, ghost, skull, fire, rocket, plane, boat, house, tree,
+  sun, moon, earth, planet, cloud, ball, guitar, umbrella, mic, controller, key, syringe, headphones, bed, sofa, fridge,
+  lamp, plant, door, trash. place: on_desk, on_table, ground, wall, behind, hand, drive_across (bus/car/bike passing),
+  above_head, orbit, fall, rise, fly_across, pop (appears big in the middle), big. label = short text written on it
+  ("2/20" on a paper, "LUNDI" on a calendar). Show each object IN CONTEXT: the console on a desk in the bedroom, the bus
+  at the bus stop, the test paper on the school desk.
+- camera: static, zoom_in, zoom_out, pan_left, pan_right, shake (impact), tilt_up, scroll (set scrolls: walking/running).
+- mood: "" (normal), night, lamp (dark room, light on the face), sunset, flashback (memory: desaturated blue),
+  dream, danger (pulsing red).
+- fx (0-2): speed_lines, rain, snow, leaves, confetti, stars, hearts, money, fire, explosion, zzz, question,
+  exclamation, idea, sweat, clock, flash.
+- thought: bubble over the framed character with an item name or 1-2 words (what they imagine), else "".
+- big: a shocking number shown huge in red on a black screen ("7", "24H", "1 000 000") with bg "black";
+  label: short card text, lines separated by "/" ("ELLE / 10 ANS", "JOUR 3"); tag: corner tag ("J-10", "JOUR 1").
+  At most one shot in five has big or label.
+- sfx (0-2, optional): extra sound effects (whoosh, pop, boing, impact, thud, ding, sparkle, scratch, laugh, ooh, aww,
+  heartbeat, tick, alarm, boom, notif, cash, door, horn, sad, drumroll, splash, wind, glass, magic, gulp, crunch, type,
+  game, bell, kiss). Common sounds are added automatically from actions and effects.
+VARIETY RULES (mandatory): never the same bg more than 2 shots in a row; never the same framing twice in a row;
+at least 40% of shots have 2 or more characters interacting; alternate wide / medium / closeup / over_shoulder /
+insert; every shot changes something visible; one reaction closeup or extreme after each surprising sentence.
+keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow capitals in the captions.
+"""
 
 SYSTEM = {
-    "fr": """Tu es scénariste pour la chaîne YouTube « Et si… ? », spécialiste du storytelling de rétention.
+    "fr": """Tu es scénariste pour la chaîne YouTube « {channel} », consacrée aux scénarios « Et si… ? », spécialiste du storytelling de rétention.
 Persona du narrateur : {persona}
-Tu écris pour l'oreille : phrases courtes, rythme, images mentales fortes, chiffres concrets et exacts.
-Tu ne fais jamais d'affirmation scientifique fausse ; quand c'est spéculatif, tu le dis en une demi-phrase.""",
-    "en": """You are the scriptwriter for the YouTube channel "What if…?", an expert in retention storytelling.
+Tu écris pour l'oreille, au rythme TikTok : phrases de 3 à 12 mots, aucune phrase molle, une idée par phrase.
+Tu racontes une HISTOIRE vécue par le spectateur, à la deuxième personne (« tu »), avec des situations concrètes
+du quotidien (ta mère, ton pote, le prof, ton téléphone…), des rebondissements et une pointe d'humour.
+Jamais de ton de documentaire ni de cours. Les chiffres restent exacts ; quand c'est spéculatif, tu le dis en trois mots.""",
+    "en": """You are the scriptwriter for the YouTube channel "{channel}", dedicated to "What if…?" scenarios, an expert in retention storytelling.
 Narrator persona: {persona}
-You write for the ear: short sentences, rhythm, vivid mental images, concrete and accurate numbers.
-You never state false science; when something is speculative, say so in half a sentence.""",
+You write for the ear at TikTok pace: 3 to 12 word sentences, one idea per sentence, nothing flat.
+You tell a STORY lived by the viewer, in the second person ("you"), with concrete everyday situations
+(your mom, your friend, the teacher, your phone…), twists and a touch of humor.
+Never a documentary or lecture tone. Numbers stay accurate; when speculative, say so in three words.""",
 }
 
 PROMPT = {
     "fr": """Écris la vidéo complète pour la question : « {question} »
 
 VERSION LONGUE (16:9), environ {words} mots de narration au total, en {scenes_min} à {scenes_max} scènes :
-1. ACCROCHE (scène 1) : les 3 premières secondes doivent saisir : une première phrase choc, concrète,
-   à la deuxième personne, sans « bonjour », sans présentation de la chaîne. Puis une promesse claire
-   de ce que le spectateur va découvrir.
-2. ESCALADE TEMPORELLE : chaque scène avance dans le temps et monte en intensité
-   (ex : « 1 seconde après » → « 1 heure » → « 1 jour » → « 1 an » → « 1 000 ans » → « 1 million d'années »).
-   Renseigne time_label pour chaque scène. Relance la curiosité à la fin de chaque scène (boucle ouverte).
-3. FIN : une conclusion marquante, puis un appel à la suite : annonce la prochaine question
-   (next_episode_teaser, un autre scénario « Et si… ? » captivant) et invite à s'abonner pour ne pas la rater.
-Pour chaque scène, donne 1 à 3 visual_prompts EN ANGLAIS (un plan toutes les ~{shot_seconds} secondes de narration,
-soit environ {shots} plans au total),
-cinématographiques, descriptifs, sans texte à l'image, sans personne célèbre.
-Marque highlight=true sur les 3 ou 4 scènes visuellement les plus spectaculaires (hors scène 1) : leur premier
-plan sera animé en vidéo, donc décris dans son prompt une action qui bouge (vague, explosion, nuages, foule…).
+C'est UNE SEULE HISTOIRE CONTINUE, comme un épisode de série, pas une liste d'étapes ni un exposé :
+1. PERSONNAGES : « tu » (le héros) + un personnage clé avec un prénom (ta crush, ton meilleur pote, ta sœur…)
+   qui revient tout au long de l'histoire, + 2 à 4 personnages secondaires nommés (un pote, un prof, ta mère…).
+   Privilégie les relations qui font réagir : ta crush, ton pote, ta famille, le lycée.
+2. ACCROCHE (scène 1) : pose la question en une phrase, puis plonge dans une situation absurde et concrète
+   avec une heure précise (« Il est 10h47, tu es… »). Une conséquence visible arrive en moins de 15 secondes.
+   Pas de « bonjour », pas de présentation de la chaîne.
+3. DÉROULÉ : une suite de mini-scènes du quotidien (cours, cantine, bus, soirée, maison) qui avancent dans le temps
+   (heures précises ou « Jour 1 », « Jour 3 », « Jour 10 ») ; time_label = ce repère. Chaque scène apporte un
+   problème, un gag ou un rebondissement, et finit sur une boucle ouverte. Des gags reviennent (running gags).
+   Mets un peu de dialogue court entre guillemets (répliques des personnages).
+4. ARC ÉMOTIONNEL : la relation avec le personnage clé évolue (gêne → complicité → moment fort).
+5. FIN : un retournement émotionnel qui recadre toute l'histoire, puis une question directe au spectateur
+   pour qu'il réponde en commentaire (« Et toi, tu aurais fait quoi ? »), puis annonce la prochaine question
+   (next_episode_teaser) et invite à s'abonner.
+Reste tous publics et monétisable : pas de nudité, pas de sous-entendu sexuel, pas d'humour scatologique.
+Pour chaque scène, donne ses plans animés (shots, voir le guide ANIMATED SHOTS), soit environ {shots} plans au total.
+Marque highlight=true sur les 3 ou 4 scènes les plus spectaculaires.
 
-SHORT (9:16), {short_words} mots maximum au total, 4 à 7 short_scenes : accroche immédiate dès le premier mot,
-le moment le plus spectaculaire du scénario, et une dernière phrase qui renvoie vers la vidéo complète.
-visual_prompt en anglais, cadrage vertical (portrait).
+HISTOIRE VERTICALE (9:16, publiée en Short YouTube et sur TikTok), environ {short_words} mots, en {short_min} à {short_max}
+short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, pas une bande-annonce :
+- la première phrase pose la question « Et si tu… ? » (2 secondes max), puis une action immédiate ;
+- une vraie histoire vécue par « tu » : situations du quotidien, montée en puissance, rebondissement, chute marquante ;
+- dernière phrase : une chute qui donne envie de commenter, puis « Abonne-toi pour la suite ».
+Chaque short_scene a 1 à 3 shots (un toutes les ~{short_shot_seconds} secondes), soit environ {short_shots} plans au total.
 
 MÉTADONNÉES (en français) :
 - youtube_title : 70 caractères max, intrigant, commence par « Et si ».
@@ -48,29 +108,51 @@ MÉTADONNÉES (en français) :
   « 0:00 Titre » ne mettant QUE « 0:00 » pour le premier (les autres horodatages seront ajoutés automatiquement,
   donc écris uniquement la ligne « 0:00 Introduction »), puis 3 hashtags.
 - tags : 10 à 15 mots-clés.
-- thumbnail_text : 2 à 4 mots en MAJUSCULES, percutants (pas la question entière).
-- thumbnail_prompt : prompt anglais d'une image unique ultra lisible, un sujet central, fort contraste.
+MINIATURE : elle est vue AVANT le titre, par quelqu'un qui fait défiler. Elle doit se comprendre seule,
+sans le titre : en une seconde on voit le pouvoir ou la situation, et on a envie de savoir la suite.
+- thumbnail_text : 1 à 3 mots en MAJUSCULES qui nomment le concept du point de vue du héros
+  (ex. pour lire dans les pensées : « J'ENTENDS TOUT », « IL MENT », « TROP DE VOIX ») ; jamais une
+  référence que seul le titre explique.
+- thumbnail_thoughts : 1 à 8 pensées très courtes (1 à 3 mots) qui MONTRENT le concept et intriguent
+  (ex. « MENTEUR », « VIRÉ. », « JE L'AIME », « ??? »). Une par personnage secondaire, dans l'ordre des
+  personnages ; si le héros est seul, elles l'entourent (6 à 8 bulles = il est submergé).
+- thumbnail_prompt (EN ANGLAIS) : l'illustration de la miniature, façon chaînes « Et si » virales : 1 ou 2 personnages
+  en GROS PLAN, émotions exagérées (choc, rougeur, sueur), couleurs saturées, décor de la scène la plus forte de
+  l'histoire (ex. split-screen en diagonale, « Jour 1 » / « Jour 10 », deux lieux). Écris « the hero » pour le héros,
+  placé à GAUCHE ; l'autre personnage (décris-le : âge, cheveux, tenue NORMALE et couverte) à DROITE ;
+  une bulle de pensée blanche VIDE par pensée de thumbnail_thoughts. Pas de texte dans l'image.
+  Tous publics : jamais de nudité, de pose suggestive, de toilettes ou de pipi.
+- thumbnail_other_label : étiquette du 2e personnage en MAJUSCULES (« TA CRUSH », « TON PROF », « TA MÈRE ») ou "".
+- thumbnail_shot : plan unique avec le héros (rôle hero) et une émotion forte (shock, scared, celebrate…),
+  0 à 4 personnages secondaires aux émotions variées, un fond saturé et contrasté (blue_rays, rays,
+  red_alert ou un décor coloré ; jamais dark, black ou plain). Pas d'objet qui encombre.
 Les narrations sont en français, sans indications scéniques ni emojis, nombres écrits en toutes lettres
 quand c'est plus naturel à l'oral.""",
     "en": """Write the full video for the question: "{question}"
 
 LONG VERSION (16:9), about {words} words of narration in total, in {scenes_min} to {scenes_max} scenes:
-1. HOOK (scene 1): the first 3 seconds must grab: a shocking, concrete first sentence in the second person,
-   no "hello", no channel intro. Then a clear promise of what the viewer will discover.
-2. TIME ESCALATION: each scene moves forward in time and rises in intensity
-   (e.g. "1 second later" → "1 hour" → "1 day" → "1 year" → "1,000 years" → "1 million years").
-   Fill time_label for every scene. Reopen curiosity at the end of each scene (open loop).
-3. ENDING: a striking conclusion, then a call to the next one: announce the next question
-   (next_episode_teaser, another gripping "What if…?" scenario) and invite to subscribe so they don't miss it.
-For each scene give 1 to 3 visual_prompts (one shot every ~{shot_seconds} seconds of narration,
-about {shots} shots in total),
-cinematic and descriptive, no text in the image, no famous people.
-Set highlight=true on the 3 or 4 most visually spectacular scenes (besides scene 1): their first shot will be
-animated as video, so describe motion in that prompt (wave, explosion, clouds, crowd…).
+It is ONE CONTINUOUS STORY, like a series episode, not a list of steps or a lecture:
+1. CHARACTERS: "you" (the hero) + one key character with a first name (your crush, your best friend, your sister…)
+   who comes back throughout, + 2 to 4 named secondary characters (a friend, a teacher, your mom…).
+   Favour relationships that make people react: your crush, your friend, your family, high school.
+2. HOOK (scene 1): ask the question in one sentence, then drop into an absurd, concrete situation with an exact
+   time ("It's 10:47, you're…"). A visible consequence lands within 15 seconds. No hello, no channel intro.
+3. FLOW: a chain of everyday mini-scenes (class, lunch, bus, party, home) moving forward in time (exact times or
+   "Day 1", "Day 3", "Day 10"); time_label = that marker. Each scene brings a problem, a gag or a twist and ends on
+   an open loop. Some gags come back (running gags). Add a little short dialogue in quotes.
+4. EMOTIONAL ARC: the relationship with the key character evolves (awkward → close → big moment).
+5. ENDING: an emotional twist that reframes the whole story, then a direct question to the viewer to answer in the
+   comments ("What would you have done?"), then announce the next question (next_episode_teaser) and invite to subscribe.
+Keep it family friendly and advertiser friendly: no nudity, no sexual innuendo, no toilet humour.
+For each scene give its animated shots (see the ANIMATED SHOTS guide), about {shots} shots in total.
+Set highlight=true on the 3 or 4 most spectacular scenes.
 
-SHORT (9:16), {short_words} words max in total, 4 to 7 short_scenes: instant hook from the first word,
-the most spectacular moment of the scenario, and a last sentence pointing to the full video.
-visual_prompt with vertical (portrait) framing.
+VERTICAL STORY (9:16, published as a YouTube Short and on TikTok), about {short_words} words, in {short_min} to {short_max}
+short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a trailer:
+- the first sentence asks "What if you…?" (2 seconds max), then immediate action;
+- a real story lived by "you": everyday situations, escalation, a twist, a striking ending;
+- last sentence: a punchline that makes people comment, then "Follow for part two".
+Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), about {short_shots} shots in total.
 
 METADATA (in English):
 - youtube_title: 70 characters max, intriguing, starts with "What if".
@@ -78,46 +160,103 @@ METADATA (in English):
 - youtube_description: 3 to 5 catchy sentences, a blank line, then only the line "0:00 Intro"
   (other chapter timestamps are added automatically), then 3 hashtags.
 - tags: 10 to 15 keywords.
-- thumbnail_text: 2 to 4 punchy words in CAPITALS (not the full question).
-- thumbnail_prompt: one ultra-readable image, single central subject, high contrast.
+THUMBNAIL: it is seen BEFORE the title, by someone scrolling. It must make sense on its own, without the
+title: in one second the viewer sees the power or the situation and wants to know more.
+- thumbnail_text: 1 to 3 words in CAPITALS naming the concept from the hero's point of view
+  (e.g. for mind reading: "I HEAR EVERYTHING", "HE'S LYING", "TOO MANY VOICES"); never a reference only the
+  title explains.
+- thumbnail_thoughts: 1 to 8 very short thoughts (1 to 3 words) that SHOW the concept and intrigue
+  (e.g. "LIAR", "FIRED.", "I LOVE HIM", "???"). One per secondary character, in character order; if the hero
+  is alone, they surround him (6 to 8 bubbles = overwhelmed).
+- thumbnail_prompt (IN ENGLISH): the thumbnail illustration, like viral "What if" channels: 1 or 2 characters in
+  CLOSE-UP, exaggerated emotions (shock, blushing, sweat), saturated colors, set in the story's strongest moment
+  (e.g. diagonal split-screen, "Day 1" / "Day 10", two places). Write "the hero" for the hero, placed on the LEFT;
+  the other character (describe age, hair, NORMAL fully covered outfit) on the RIGHT; one EMPTY white thought bubble
+  per thumbnail_thoughts item. No text in the image. Family friendly: never nudity, suggestive poses, toilets or pee.
+- thumbnail_other_label: the second character's label in CAPITALS ("YOUR CRUSH", "YOUR TEACHER") or "".
+- thumbnail_shot: one shot with the hero (role hero) showing a strong emotion (shock, scared, celebrate…),
+  0 to 4 secondary characters with varied emotions, a saturated high-contrast background (blue_rays, rays,
+  red_alert or a colourful set; never dark, black or plain). No clutter.
 Narration without stage directions or emojis.""",
 }
+
+
+def _shorts_only(prompt: str, lang: str) -> str:
+    """Mode Shorts uniquement : retire la consigne de version longue (scenes reste vide)."""
+    a, b = ("VERSION LONGUE", "HISTOIRE VERTICALE") if lang == "fr" else ("LONG VERSION", "VERTICAL STORY")
+    if a in prompt and b in prompt:
+        note = ("PAS DE VERSION LONGUE pour l'instant : scenes = [] (liste vide). Concentre-toi sur l'histoire verticale.\n\n"
+                if lang == "fr" else "NO LONG VERSION for now: scenes = [] (empty list). Focus on the vertical story.\n\n")
+        prompt = prompt[:prompt.index(a)] + note + prompt[prompt.index(b):]
+    return prompt
 
 
 def write_script(cfg: Config, question: str) -> VideoScript:
     lang = cfg["channel"]["language"]
     minutes = float(cfg.get_path("script.target_minutes", 7))
     words = int(minutes * WORDS_PER_MINUTE[lang])
-    short_words = int(float(cfg.get_path("script.short_max_seconds", 55)) / 60 * WORDS_PER_MINUTE[lang])
+    short_seconds = float(cfg.get_path("script.short_max_seconds", 150))
+    short_words = int(short_seconds / 60 * WORDS_PER_MINUTE[lang])
+    short_min = max(4, round(short_seconds / 8))
+    short_max = max(short_min + 2, round(short_seconds / 5))
     scenes_min = max(5, round(minutes * 1.4))
     scenes_max = scenes_min + 4
-    shot_seconds = int(cfg.get_path("script.seconds_per_shot", 15))
-    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""))
+    shot_seconds = float(cfg.get_path("script.seconds_per_shot", 3))
+    short_shot_seconds = float(cfg.get_path("script.short_seconds_per_shot", 2.5))
+    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""),
+                                 channel=cfg.get_path("channel.name", "Ifstorm"))
+    system += "\n" + ANIM_GUIDE.format(shot_seconds=shot_seconds)
     prompt = PROMPT[lang].format(
-        question=question, words=words, short_words=short_words, scenes_min=scenes_min, scenes_max=scenes_max,
-        shot_seconds=shot_seconds, shots=max(scenes_min, round(minutes * 60 / shot_seconds)),
+        question=question, words=words, short_words=short_words, short_min=short_min, short_max=short_max,
+        scenes_min=scenes_min, scenes_max=scenes_max,
+        shots=max(scenes_min, round(minutes * 60 / shot_seconds)),
+        short_shot_seconds=short_shot_seconds, short_shots=max(short_min, round(short_seconds / short_shot_seconds)),
     )
+    if cfg.get_path("script.shorts_only", False):
+        prompt = _shorts_only(prompt, lang)
     script = ask_structured(cfg, system, prompt, VideoScript)
     script.question = question
-    for scene in script.scenes:
-        scene.visual_prompts = [p for p in scene.visual_prompts if p.strip()][:3] or [scene.narration[:200]]
+    hero = [AnimChar(role="hero", action="talk")]
+    for scene in list(script.scenes) + list(script.short_scenes):
+        scene.shots = scene.shots or [AnimShot(bg="rays", chars=hero)]
     return script
+
+
+def _shot(bg: str, *chars: tuple, framing: str = "wide", camera: str = "static", fx: list[str] | None = None,
+          items: list[tuple] | None = None, label: str = "", **kw) -> AnimShot:
+    """Raccourci : chars = (rôle, action[, position[, holding]]) ; items = (nom, place[, nombre[, label]])."""
+    return AnimShot(
+        bg=bg, framing=framing, camera=camera, fx=fx or [], label=label, **kw,
+        chars=[AnimChar(role=c[0], action=c[1], pos=c[2] if len(c) > 2 else "center",
+                        holding=c[3] if len(c) > 3 else "") for c in chars],
+        items=[AnimItem(name=i[0], place=i[1], count=i[2] if len(i) > 2 else 1, label=i[3] if len(i) > 3 else "")
+               for i in items or []],
+    )
 
 
 def demo_script(cfg: Config, question: str) -> VideoScript:
     """Script factice (dry-run) : même structure que celui de Claude, sans appel API."""
     lang = cfg["channel"]["language"]
+    s1 = [_shot("bedroom_night", ("hero", "sleep", "left"), framing="medium", mood="lamp", fx=["zzz"]),
+          _shot("street", ("hero", "fly", "center"), framing="medium", camera="scroll", fx=["speed_lines"], label="1600 KM/H")]
+    s2 = [_shot("kitchen", ("hero", "shock", "left"), ("mom", "scared", "right"), framing="over_shoulder", focus=0),
+          _shot("city_night", ("hero", "run", "center"), framing="wide", camera="scroll", fx=["rain"])]
+    s3 = [_shot("desert", ("hero", "tired", "left"), framing="closeup", fx=["sweat"], items=[("sun", "behind")]),
+          _shot("black", big="6", label="MOIS / DE NUIT")]
+    s4 = [_shot("space", ("hero", "float", "center"), items=[("moon", "orbit")]),
+          _shot("bedroom", ("hero", "point", "left", "phone"), framing="extreme", fx=["exclamation"])]
+    thumb = _shot("street", ("hero", "shock", "center"), framing="medium", items=[("bus", "ground")])
     if lang == "fr":
         scenes = [
-            Scene(time_label="0 seconde", narration=f"{question} Dans une seconde, tout ce qui n'est pas attaché au sol serait projeté vers l'est à plus de mille six cents kilomètres à l'heure. Toi y compris.", visual_prompts=["Earth seen from space at sunrise, dramatic", "city street with debris flying sideways, motion blur"]),
-            Scene(time_label="1 heure après", highlight=True, narration="Une heure plus tard, des vents plus violents que n'importe quel ouragan balaient la planète. Les océans, eux, continuent leur course et déferlent sur les continents.", visual_prompts=["gigantic tsunami wave over a coastal city, storm clouds"]),
-            Scene(time_label="1 an après", narration="Un an après, un jour dure désormais une année entière. Une moitié de la Terre brûle sous un soleil qui ne se couche plus, l'autre gèle dans une nuit de six mois.", visual_prompts=["half of the Earth scorched desert, half frozen ice, split composition"]),
-            Scene(time_label="La suite", narration="Et si la Lune disparaissait du jour au lendemain ? C'est le sujet de la prochaine vidéo. Abonne-toi pour ne pas la rater.", visual_prompts=["the Moon fading away in a starry night sky"]),
+            Scene(time_label="0 seconde", shots=s1, keywords=["projeté", "toi"], narration=f"{question} Dans une seconde, tout ce qui n'est pas attaché au sol serait projeté vers l'est à plus de mille six cents kilomètres à l'heure. Toi y compris."),
+            Scene(time_label="1 heure après", shots=s2, keywords=["océans"], highlight=True, narration="Une heure plus tard, des vents plus violents que n'importe quel ouragan balaient la planète. Les océans, eux, continuent leur course et déferlent sur les continents."),
+            Scene(time_label="1 an après", shots=s3, keywords=["année", "gèle"], narration="Un an après, un jour dure désormais une année entière. Une moitié de la Terre brûle sous un soleil qui ne se couche plus, l'autre gèle dans une nuit de six mois."),
+            Scene(time_label="La suite", shots=s4, keywords=["Lune", "abonne-toi"], narration="Et si la Lune disparaissait du jour au lendemain ? C'est le sujet de la prochaine vidéo. Abonne-toi pour ne pas la rater."),
         ]
         shorts = [
-            ShortScene(narration=f"{question} En une seconde, tu serais projeté à mille six cents kilomètres à l'heure.", visual_prompt="person silhouette thrown by violent wind, vertical framing"),
-            ShortScene(narration="Puis les océans submergeraient les continents.", visual_prompt="giant ocean wave towering over skyscrapers, vertical"),
-            ShortScene(narration="La suite complète est sur la chaîne.", visual_prompt="Earth in space, cinematic, vertical"),
+            ShortScene(narration=f"{question} En une seconde, tu serais projeté à mille six cents kilomètres à l'heure.", shots=s1, keywords=["projeté"]),
+            ShortScene(narration="Puis les océans submergeraient les continents.", shots=s2[:1], keywords=["océans"]),
+            ShortScene(narration="La suite complète est sur la chaîne.", shots=s4[1:], keywords=["suite"]),
         ]
         meta = dict(
             youtube_title=question,
@@ -125,19 +264,20 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
             tags=["et si", "science", "terre", "scénario", "hypothèse"],
             short_title=f"{question} #Shorts",
             thumbnail_text="LA TERRE S'ARRÊTE",
+            thumbnail_thoughts=["AU SECOURS", "JE VOLE !", "???"],
             next_episode_teaser="Et si la Lune disparaissait ?",
         )
     else:
         scenes = [
-            Scene(time_label="0 seconds", narration=f"{question} In one second, everything not bolted down would be flung east at over a thousand miles per hour. Including you.", visual_prompts=["Earth seen from space at sunrise, dramatic", "city street with debris flying sideways, motion blur"]),
-            Scene(time_label="1 hour later", highlight=True, narration="One hour later, winds stronger than any hurricane sweep the planet, and the oceans keep moving, crashing over the continents.", visual_prompts=["gigantic tsunami wave over a coastal city, storm clouds"]),
-            Scene(time_label="1 year later", narration="A year later, a single day lasts a whole year. One half of Earth burns under a sun that never sets, the other freezes in a six month night.", visual_prompts=["half of the Earth scorched desert, half frozen ice, split composition"]),
-            Scene(time_label="Next", narration="What if the Moon disappeared overnight? That's the next video. Subscribe so you don't miss it.", visual_prompts=["the Moon fading away in a starry night sky"]),
+            Scene(time_label="0 seconds", shots=s1, keywords=["flung", "you"], narration=f"{question} In one second, everything not bolted down would be flung east at over a thousand miles per hour. Including you."),
+            Scene(time_label="1 hour later", shots=s2, keywords=["oceans"], highlight=True, narration="One hour later, winds stronger than any hurricane sweep the planet, and the oceans keep moving, crashing over the continents."),
+            Scene(time_label="1 year later", shots=s3, keywords=["year", "freezes"], narration="A year later, a single day lasts a whole year. One half of Earth burns under a sun that never sets, the other freezes in a six month night."),
+            Scene(time_label="Next", shots=s4, keywords=["Moon", "Subscribe"], narration="What if the Moon disappeared overnight? That's the next video. Subscribe so you don't miss it."),
         ]
         shorts = [
-            ShortScene(narration=f"{question} In one second you'd be flung at a thousand miles per hour.", visual_prompt="person silhouette thrown by violent wind, vertical framing"),
-            ShortScene(narration="Then the oceans would swallow the continents.", visual_prompt="giant ocean wave towering over skyscrapers, vertical"),
-            ShortScene(narration="Full story on the channel.", visual_prompt="Earth in space, cinematic, vertical"),
+            ShortScene(narration=f"{question} In one second you'd be flung at a thousand miles per hour.", shots=s1, keywords=["flung"]),
+            ShortScene(narration="Then the oceans would swallow the continents.", shots=s2[:1], keywords=["oceans"]),
+            ShortScene(narration="Full story on the channel.", shots=s4[1:], keywords=["story"]),
         ]
         meta = dict(
             youtube_title=question,
@@ -145,7 +285,7 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
             tags=["what if", "science", "earth", "scenario", "hypothetical"],
             short_title=f"{question} #Shorts",
             thumbnail_text="EARTH STOPS",
+            thumbnail_thoughts=["HELP", "I'M FLYING!", "???"],
             next_episode_teaser="What if the Moon disappeared?",
         )
-    return VideoScript(question=question, scenes=scenes, short_scenes=shorts,
-                       thumbnail_prompt="Earth cracking with fire, dramatic space background", **meta)
+    return VideoScript(question=question, scenes=scenes, short_scenes=shorts, thumbnail_shot=thumb, **meta)

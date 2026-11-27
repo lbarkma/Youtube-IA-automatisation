@@ -1,19 +1,19 @@
-"""Orchestration complète : sujet → script → voix → visuels → montage → miniature → upload."""
+"""Orchestration complète : sujet → script → voix → animation 2D → miniature → upload."""
 
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 from . import topics
 from .config import Config, resolve
 from .models import AudioSegment, VideoScript
-from .render import render
+from .render import render_animated
 from .scriptwriter import demo_script, write_script
-from .thumbnail import make_thumbnail
+from .thumbnail import make_concept_thumbnail
 from .utils import log, slugify, write_json
-from .visuals import animate_shots, generate_all, get_provider
 from .voice import get_voice, narrate
 
 
@@ -49,110 +49,114 @@ def build_description(script: VideoScript, scene_starts: list[float], lang: str)
     desc = "\n".join(out_lines).strip()
     if chapter_txt and not replaced:
         desc += "\n\n" + chapter_txt
-    note = ("\n\nVidéo réalisée avec l'aide de l'IA (script, voix et images générés)."
-            if lang == "fr" else "\n\nThis video was made with AI (script, voice and images generated).")
+    note = ("\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme)."
+            if lang == "fr" else "\n\nThis video was made with AI (script and voice generated, programmatic animation).")
     return desc + note
 
 
 def copy_sheet(m: dict) -> str:
     """Fiche texte à copier-coller dans YouTube Studio pour une mise en ligne à la main."""
     sep = "\n" + "-" * 60 + "\n"
+    short = ("SHORT (fichier short.mp4)" + sep +
+             f"TITRE :\n{m['short_title']}\n\nDESCRIPTION :\n{m['short_description']}\n\n"
+             f"TAGS (séparés par des virgules) :\n{', '.join(m['tags'])}\n")
+    if not m.get("files", {}).get("long"):
+        return short
     return (
         "VIDÉO LONGUE (fichier video_longue.mp4, miniature miniature.jpg)" + sep +
         f"TITRE :\n{m['title']}\n\nDESCRIPTION :\n{m['description']}\n\n"
         f"TAGS (séparés par des virgules) :\n{', '.join(m['tags'])}\n\n"
         "Dans YouTube Studio : coche « Contenu modifié ou synthétique : Oui » "
-        "(voix et images générées par IA).\n\n\n"
+        "(voix générée par IA).\n\n\n"
         "SHORT (fichier short.mp4)" + sep +
         f"TITRE :\n{m['short_title']}\n\nDESCRIPTION :\n{m['short_description']}\n"
     )
 
 
-def select_shots_to_animate(script: VideoScript, audio: list[AudioSegment], images: list[list[Path]],
-                            pause: float, n: int) -> list[tuple[Path, str, float]]:
-    """Ordre de priorité : plan d'accroche, premiers plans des scènes « highlight », puis plans répartis."""
-    if n <= 0:
-        return []
-    first = []  # (scene_index, image, prompt, durée du plan)
-    for i, (scene, seg, imgs) in enumerate(zip(script.scenes, audio, images)):
-        if imgs:
-            first.append((i, imgs[0], scene.visual_prompts[0], (seg.duration + pause) / len(imgs)))
-    if not first:
-        return []
-    chosen = [first[0]]
-    chosen += [f for f in first[1:] if script.scenes[f[0]].highlight]
-    rest = [f for f in first if f not in chosen]
-    if len(chosen) < n and rest:  # complète avec des scènes réparties sur la vidéo
-        step = len(rest) / (n - len(chosen) + 1)
-        chosen += [rest[min(len(rest) - 1, int(step * (k + 1)))] for k in range(n - len(chosen))]
-    unique = list(dict.fromkeys(chosen))[:n]
-    return [(img, prompt, dur) for _, img, prompt, dur in unique]
-
-
 def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, question: str | None = None,
-                 output_root: str = "output") -> dict:
+                 output_root: str = "output", resume: str | None = None) -> dict:
+    """resume : dossier d'un run déjà préparé (script, voix, SPEC, rendus) à terminer sans rien repayer."""
     lang = cfg["channel"]["language"]
     started = datetime.now(timezone.utc)
+    prepare = os.environ.get("ETSI_STAGE") == "prepare"
 
     # 1. Sujet
-    question = question or topics.choose_topic(cfg, dry_run=dry_run)
-    run_dir = resolve(output_root) / f"{started:%Y%m%d-%H%M%S}-{slugify(question, 40)}"
+    if resume:
+        run_dir = Path(resume).resolve()
+        question = json.loads((run_dir / "script.json").read_text(encoding="utf-8"))["question"]
+    else:
+        question = question or topics.choose_topic(cfg, dry_run=dry_run)
+        run_dir = resolve(output_root) / f"{started:%Y%m%d-%H%M%S}-{slugify(question, 40)}"
     work = run_dir / "work"
     work.mkdir(parents=True, exist_ok=True)
     log.info("=== %s === (%s)", question, "DRY-RUN" if dry_run else "réel")
 
     # 2. Script
-    script = demo_script(cfg, question) if dry_run else write_script(cfg, question)
-    write_json(run_dir / "script.json", script.model_dump())
+    if resume:
+        script = VideoScript.model_validate_json((run_dir / "script.json").read_text(encoding="utf-8"))
+    else:
+        script = demo_script(cfg, question) if dry_run else write_script(cfg, question)
+        write_json(run_dir / "script.json", script.model_dump())
 
     # 3. Voix off
     voice = get_voice(cfg, dry_run)
-    long_audio: list[AudioSegment] = narrate(voice, [s.narration for s in script.scenes], work / "audio", "long")
+    shorts_only = bool(cfg.get_path("script.shorts_only", False)) or not script.scenes
+    long_audio: list[AudioSegment] = ([] if shorts_only else
+                                      narrate(voice, [s.narration for s in script.scenes], work / "audio", "long"))
     short_audio: list[AudioSegment] = narrate(voice, [s.narration for s in script.short_scenes], work / "audio", "short")
 
-    # 4. Visuels
-    provider = get_provider(cfg, dry_run)
-    par = int(cfg.get_path("visuals.max_parallel", 4))
-    lw, lh = cfg.get_path("video.long.width", 1920), cfg.get_path("video.long.height", 1080)
-    sw, sh = cfg.get_path("video.short.width", 1080), cfg.get_path("video.short.height", 1920)
-    flat = [p for s in script.scenes for p in s.visual_prompts]
-    flat_imgs = generate_all(provider, flat, lw, lh, work / "images", "long", par)
-    long_images, k = [], 0
-    for s in script.scenes:
-        long_images.append(flat_imgs[k:k + len(s.visual_prompts)])
-        k += len(s.visual_prompts)
-    short_imgs = generate_all(provider, [s.visual_prompt for s in script.short_scenes], sw, sh, work / "images", "short", par)
-    thumb_bg = generate_all(provider, [script.thumbnail_prompt], lw, lh, work / "images", "thumb", 1)[0]
-
-    # 4b. Clips animés image→vidéo : l'accroche, puis les moments forts, puis des plans répartis
-    acfg = cfg.get_path("visuals.animate", {}) or {}
-    long_anim, short_anim = {}, {}
-    if acfg.get("enabled"):
-        pause = float(cfg.get_path("voice.pause_between_scenes", 0.35))
-        clip_s = float(acfg.get("clip_seconds", 6))
-        long_shots = select_shots_to_animate(script, long_audio, long_images, pause,
-                                             int(acfg.get("clips_long", 4)))
-        short_shots = [(img, s.visual_prompt, seg.duration + pause)
-                       for s, seg, img in zip(script.short_scenes, short_audio, short_imgs)]
-        long_anim = animate_shots(provider, long_shots, len(long_shots), work / "images", clip_s)
-        short_anim = animate_shots(provider, short_shots, int(acfg.get("clips_short", 1)), work / "images", clip_s)
-
-    # 5. Montage
-    long_res = render(cfg, long_audio, long_images, run_dir / "video_longue.mp4", work, vertical=False,
-                      animated=long_anim)
-    short_res = render(cfg, short_audio, [[p] for p in short_imgs], run_dir / "short.mp4", work, vertical=True,
-                       animated=short_anim)
-    if short_res["duration"] > 60:
-        log.warning("Le Short dure %.0f s (> 60 s) : réduis script.short_max_seconds.", short_res["duration"])
+    # 4. Animation 2D par code (moteur etsi/anim) + mixage voix/musique
+    long_res = None if shorts_only else render_animated(
+        cfg, long_audio, [sc.shots for sc in script.scenes], [sc.keywords for sc in script.scenes],
+        script.question, run_dir / "video_longue.mp4", work, vertical=False)
+    short_res = render_animated(cfg, short_audio, [sc.shots for sc in script.short_scenes],
+                                [sc.keywords for sc in script.short_scenes], script.question,
+                                run_dir / "short.mp4", work, vertical=True)
+    if prepare:
+        write_json(resolve(output_root) / "latest.json", {"run_dir": str(run_dir)})
+        log.info("Préparation terminée (script, voix, SPEC) : %s", run_dir)
+        return {"run_dir": str(run_dir), "title": script.youtube_title, "video_id": None, "short_id": None,
+                "status": "prepared"}
+    if short_res["duration"] > 180:
+        log.warning("La vidéo verticale dure %.0f s (> 3 min, limite des Shorts) : réduis script.short_max_seconds.",
+                    short_res["duration"])
 
     # 6. Miniature + métadonnées
+    from .anim import render_still
+
     tcfg = cfg.section("thumbnail")
-    thumb = make_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
-                           tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 150))
-    description = build_description(script, long_res["scene_starts"], lang)
+    shot = script.thumbnail_shot.model_copy(deep=True)
+    # Miniature « concept » qui se comprend sans le titre : plan large rendu en haute définition,
+    # héros au centre, autres personnages autour avec leurs pensées dans des bulles, 1 à 3 mots en bas.
+    shot.framing, shot.camera, shot.focus = "wide", "static", 0
+    hero = [c for c in shot.chars if c.role == "hero"][:1]
+    shot.chars = (hero + [c for c in shot.chars if c.role != "hero"])[:5]
+    layout = {1: ["center"], 2: ["left", "right"], 3: ["center", "left", "right"],
+              4: ["center", "far_left", "left", "right"], 5: ["center", "far_left", "left", "right", "far_right"]}
+    positions = layout.get(len(shot.chars), ["center"])
+    for c, pos in zip(shot.chars, positions):
+        c.pos = pos
+    shot.label = shot.big = shot.tag = shot.thought = ""
+    thumb_bg = render_still(shot, work / "thumb_bg.jpg", 2560, 1440)
+    thoughts = list(getattr(script, "thumbnail_thoughts", []) or [])
+    thumb = make_concept_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
+                                   positions[:len(shot.chars)], thoughts,
+                                   tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 120))
+    if tcfg.get("mode", "ai") == "ai" and getattr(script, "thumbnail_prompt", "") and os.environ.get("RUNWARE_API_KEY"):
+        try:  # miniature illustrée par IA, la miniature dessinée reste en secours (miniature_moteur.jpg)
+            from .thumbnail_ai import make_ai_thumbnail
+            thumb.replace(run_dir / "miniature_moteur.jpg")
+            thumb = make_ai_thumbnail(script.thumbnail_prompt, thoughts, script.thumbnail_other_label, work,
+                                      run_dir / "miniature.jpg", tcfg.get("width", 1280), tcfg.get("height", 720))
+        except Exception as exc:
+            log.warning("Miniature IA impossible (%s) : on garde la miniature dessinée", exc)
+            if not thumb.exists():
+                (run_dir / "miniature_moteur.jpg").replace(thumb)
+    description = build_description(script, long_res["scene_starts"] if long_res else [], lang)
     short_desc = (f"{script.question}\n\n" +
-                  ("La vidéo complète est sur la chaîne !" if lang == "fr" else "Full video on the channel!") +
-                  "\n\n#Shorts")
+                  ("" if not long_res else
+                   ("La version longue est sur la chaîne Ifstorm !\n\n" if lang == "fr" else "Long version on the channel!\n\n")) +
+                  "#Shorts")
     short_title = script.short_title if "#shorts" in script.short_title.lower() else f"{script.short_title} #Shorts"
     metadata = {
         "question": script.question,
@@ -162,8 +166,8 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
         "short_title": short_title[:100],
         "short_description": short_desc,
         "next_episode": script.next_episode_teaser,
-        "durations": {"long": round(long_res["duration"], 1), "short": round(short_res["duration"], 1)},
-        "files": {"long": long_res["path"], "short": short_res["path"], "thumbnail": str(thumb)},
+        "durations": {"long": round(long_res["duration"], 1) if long_res else 0, "short": round(short_res["duration"], 1)},
+        "files": {"long": long_res["path"] if long_res else None, "short": short_res["path"], "thumbnail": str(thumb)},
         "dry_run": dry_run,
         "mode": cfg["publish"]["mode"],
     }
@@ -178,8 +182,9 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
         from .youtube import upload_video
 
         privacy = "public" if cfg["publish"]["mode"] == "auto" else "private"
-        result["video_id"] = upload_video(cfg, Path(long_res["path"]), script.youtube_title, description,
-                                          script.tags, privacy, thumb)
+        if long_res:
+            result["video_id"] = upload_video(cfg, Path(long_res["path"]), script.youtube_title, description,
+                                              script.tags, privacy, thumb)
         if cfg.get_path("publish.upload_short", True):
             result["short_id"] = upload_video(cfg, Path(short_res["path"]), metadata["short_title"], short_desc,
                                               script.tags, privacy)

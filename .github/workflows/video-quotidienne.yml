@@ -2,10 +2,10 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # Une vidéo tous les 2 jours à 15:00 UTC (16h à Paris en hiver, 17h en été) :
-    # ~15 vidéos/mois, ce que permet le forfait ElevenLabs Creator avec la voix Multilingual v2.
-    # Avec le forfait Pro : "0 15 * * *" (tous les jours). Pour 2 vidéos/jour, ajoute une 2e ligne cron.
-    - cron: "0 15 */2 * *"
+    # 1 Short par jour, généré à 14:00 UTC (15h à Paris en hiver) pour être prêt à mettre en ligne
+    # en fin d'après-midi. La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, dimanche).
+    # Budget ElevenLabs Creator (100 000 crédits/mois) : ~30 Shorts de 90 s (~50 000) + ~4 longues de 7 min (~40 000).
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -21,6 +21,18 @@ on:
         type: choice
         options: ["", "manual", "review", "auto"]
         default: ""
+      minutes_longue:
+        description: "Durée de la version longue en minutes (vide = config.yaml). Ex : 3 pour un test économe en crédits ElevenLabs"
+        type: string
+        default: ""
+      secondes_verticale:
+        description: "Durée de l'histoire verticale en secondes (vide = config.yaml, 180 max)"
+        type: string
+        default: ""
+      voix:
+        description: "Identifiant de voix ElevenLabs pour ce run (vide = secret ELEVENLABS_VOICE_ID)"
+        type: string
+        default: ""
 
 permissions:
   contents: write   # pour enregistrer data/history.json
@@ -33,14 +45,11 @@ concurrency:
 jobs:
   generer:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
-      RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
-      FAL_KEY: ${{ secrets.FAL_KEY }}
-      REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
       YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -48,8 +57,8 @@ jobs:
       # Réglages modifiables sans toucher au code : Settings > Secrets and variables > Actions > Variables
       CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
       PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
-      VISUALS_PROVIDER: ${{ vars.VISUALS_PROVIDER }}
-      ETSI__VISUALS__ANIMATE__ENABLED: ${{ vars.ANIMATE_CLIPS }}
+      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue }}
+      ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale }}
     steps:
       - uses: actions/checkout@v4
 
@@ -61,10 +70,19 @@ jobs:
       - name: Installer FFmpeg et les polices
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
 
       - name: Installer les dépendances
         run: pip install -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Installer le moteur d'animation (Chromium headless)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
 
       - name: Choisir le mode (dry-run si les clés ne sont pas encore configurées)
         id: mode

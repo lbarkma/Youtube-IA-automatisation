@@ -1,0 +1,178 @@
+name: Vidéo longue (rendu réparti)
+
+# Génère une vidéo longue 16:9 (et son Short) avec le moteur d'animation 2D, sans rien publier.
+# 1. prepare : script (Claude) + voix (ElevenLabs) + SPEC d'animation
+# 2. render  : le rendu image par image est réparti sur 14 machines en parallèle
+# 3. finish  : assemblage, bruitages, mixage, miniature, fiche à copier ; résultat enregistré sur la branche
+#    (vidéo longue découpée en morceaux de 45 Mo : limite de taille des fichiers GitHub)
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: "Sujet (vide = choix automatique)"
+        type: string
+        default: ""
+      minutes:
+        description: "Durée visée de la vidéo longue (minutes)"
+        type: string
+        default: "7"
+      voix:
+        description: "Voix ElevenLabs (Hugo par défaut)"
+        type: string
+        default: "3Tp5mYhT9wrfnry9pzvV"
+  schedule:
+    # 1 vidéo longue par semaine, le samedi à 12:00 UTC, prête pour le dimanche
+    - cron: "0 12 * * 6"
+
+permissions:
+  contents: write
+
+env:
+  LONG_SHARDS: 12
+  SHORT_SHARDS: 2
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      run_name: ${{ steps.gen.outputs.run_name }}
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}
+      PUBLISH_MODE: manual
+      ETSI_STAGE: prepare
+      ETSI__SCRIPT__SHORTS_ONLY: "false"
+      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes || '7' }}
+      ETSI__SCRIPT__SHORT_MAX_SECONDS: "90"
+      ETSI__LLM__MAX_TOKENS: "128000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Script, voix et SPEC
+        id: gen
+        env:
+          QUESTION: ${{ inputs.question }}
+        run: |
+          if [ -n "$QUESTION" ]; then python -m etsi run --no-upload --question "$QUESTION"
+          else python -m etsi run --no-upload; fi
+          d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
+          echo "run_name=$(basename "$d")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: output/
+          retention-days: 3
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [L00, L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, S00, S01]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer FFmpeg, polices, Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: output/
+      - name: Rendre la tranche ${{ matrix.shard }}
+        env:
+          SHARD: ${{ matrix.shard }}
+          RUN: ${{ needs.prepare.outputs.run_name }}
+        run: |
+          kind=${SHARD:0:1}; k=$((10#${SHARD:1}))
+          if [ "$kind" = L ]; then spec="output/$RUN/work/long_anim.spec.json"; fps=24; n=$LONG_SHARDS
+          else spec="output/$RUN/work/short_anim.spec.json"; fps=30; n=$SHORT_SHARDS; fi
+          read from to < <(node -e "const s=require('./$spec');const f=Math.ceil(s.duration*$fps);console.log(Math.floor(f*$k/$n),Math.floor(f*($k+1)/$n))")
+          echo "Tranche $SHARD : images $from à $to"
+          mkdir -p parts
+          node etsi/anim/render.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: parts/${{ matrix.shard }}.mp4
+          retention-days: 3
+
+  finish:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}
+      RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+      PUBLISH_MODE: manual
+      ETSI__SCRIPT__SHORTS_ONLY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer FFmpeg, polices, Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
+          pip install -r requirements.txt
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: output/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts/
+          merge-multiple: true
+      - name: Assembler les tranches
+        env:
+          RUN: ${{ needs.prepare.outputs.run_name }}
+        run: |
+          w="output/$RUN/work"
+          ls parts/L*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > long.txt
+          ls parts/S*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > short.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i long.txt -c copy "$w/long_anim.mp4"
+          ffmpeg -y -loglevel error -f concat -safe 0 -i short.txt -c copy "$w/short_anim.mp4"
+      - name: Mixage, miniature, métadonnées
+        env:
+          RUN: ${{ needs.prepare.outputs.run_name }}
+        run: python -m etsi run --no-upload --resume "output/$RUN"
+      - name: Enregistrer le rendu sur la branche
+        env:
+          RUN: ${{ needs.prepare.outputs.run_name }}
+        run: |
+          d="output/$RUN"; o=assets/video_longue_rendu
+          rm -rf "$o"; mkdir -p "$o"
+          split -b 45M -d "$d/video_longue.mp4" "$o/video_longue.mp4.part"
+          cp "$d/short.mp4" "$d"/miniature*.jpg "$d/script.json" "$d/a_copier.txt" "$d/metadata.json" "$o/"
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f "$o"; git add data/history.json data/idees.txt 2>/dev/null || true
+          git commit -m "Vidéo longue : rendu"
+          git pull --rebase --autostash -q && git push

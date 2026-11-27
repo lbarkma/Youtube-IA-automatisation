@@ -1,0 +1,32 @@
+name: Banque de bruitages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-3pt8xl]
+    paths: [scripts/make_sfx.py, .github/workflows/sfx.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  sfx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Générer les sons manquants
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python scripts/make_sfx.py
+      - name: Enregistrer
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sfx
+          git commit -m "Banque de bruitages" || exit 0
+          git pull --rebase -q && git push

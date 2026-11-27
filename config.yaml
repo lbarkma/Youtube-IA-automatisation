@@ -1,16 +1,17 @@
 # ---------------------------------------------------------------------------
-# Configuration de la chaîne « Et si… ? »
+# Configuration de la chaîne Ifstorm (format « Et si… ? »)
 # Chaque valeur peut être surchargée par une variable d'environnement
 # ETSI__SECTION__CLE (ex : ETSI__CHANNEL__LANGUAGE=en, ETSI__PUBLISH__MODE=auto).
 # ---------------------------------------------------------------------------
 
 channel:
-  name: "Et si… ?"
+  name: "Ifstorm"           # nom de la chaîne (@IfstormOfficial), cité dans les prompts
   language: fr              # fr ou en : langue du script, de la voix et des métadonnées
   # Ton général du narrateur (donné tel quel à Claude)
   narrator_persona: >-
-    Narrateur de documentaire scientifique, captivant, précis et un peu dramatique,
-    qui tutoie le spectateur et vulgarise sans jamais être approximatif.
+    Conteur énergique et complice, style TikTok « Et si… », qui raconte au spectateur sa propre histoire
+    à la deuxième personne (« tu »), avec un débit rapide, des phrases très courtes, des détails du quotidien
+    qui parlent à tout le monde, de l'humour et des rebondissements. Jamais un ton de documentaire.
 
 topics:
   history_file: data/history.json   # historique des sujets déjà traités (anti-doublons)
@@ -22,23 +23,26 @@ topics:
 llm:
   model: claude-opus-5-5
   effort: high                      # low | medium | high | xhigh | max
-  max_tokens: 16000
+  max_tokens: 64000                 # réflexion + script long + histoire verticale + plans animés
+  timeout_seconds: 1800
 
 script:
   target_minutes: 7                 # durée visée de la version longue
-  short_max_seconds: 55             # durée max du Short (YouTube : < 60 s conseillé)
-  seconds_per_shot: 15              # un plan (= une image) toutes les N s : 7 min ≈ 28 images ≈ 0,56 $
+  shorts_only: true                 # pour l'instant : uniquement des Shorts (pas de version longue)
+  short_max_seconds: 90             # Short quotidien (~1 600 caractères de voix : tient dans le forfait Creator)
+  seconds_per_shot: 3               # vidéo longue : un plan animé toutes les ~3 s (rythme TikTok)
+  short_seconds_per_shot: 2.5       # vertical : un plan toutes les ~2,5 s
 
 voice:
   provider: elevenlabs
   voice_id: ""                      # ou secret ELEVENLABS_VOICE_ID (voix du narrateur, fixe)
   # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
   model_id: eleven_multilingual_v2
-  stability: 0.45
+  stability: 0.30                   # plus bas = voix plus vivante et expressive
   similarity_boost: 0.8
-  style: 0.35
-  speed: 1.0
-  pause_between_scenes: 0.35        # secondes de silence entre deux scènes
+  style: 0.55                       # plus haut = plus d'énergie et d'intonation
+  speed: 1.15                       # débit ElevenLabs (0.7 à 1.2) : rythme TikTok ~190 mots/min
+  pause_between_scenes: 0.12        # secondes de silence entre deux scènes (quasi rien, rythme nerveux)
 
 visuals:
   provider: runware                 # runware | fal | replicate | placeholder
@@ -51,19 +55,25 @@ visuals:
     model: "minimax:h3@lite"
     resolution: 768p                # 480p (moins cher) ou 768p
     clips_long: 4                   # 3 à 5 conseillé : accroche + moments forts choisis par Claude
-    clips_short: 1                  # l'accroche du Short
+    clips_short: 2                  # accroche + moment fort de l'histoire verticale
     clip_seconds: 6                 # durée de chaque clip (4 à 15 s) ; le reste du plan passe en Ken Burns
     timeout_seconds: 900
   fal_model: fal-ai/flux/schnell
   replicate_model: black-forest-labs/flux-schnell
+  # Personnage récurrent présent dans tous les plans (identité de la chaîne, comme les comptes TikTok de référence).
+  character: >-
+    the hero: a cartoon stick figure with a perfectly round solid black head, two big round white cartoon eyes
+    with black pupils and a small simple smile, thin black stick arms and legs, wearing a teal hoodie and dark pants
   style_suffix: >-
-    cinematic, photorealistic, dramatic lighting, volumetric atmosphere,
-    epic scale, ultra detailed, 35mm film still, no text, no watermark
+    flat 2D vector cartoon illustration, motion-graphics explainer animation style, clean bold shapes,
+    flat solid colors, minimal soft shading, simple uncluttered everyday background, bright warm colors,
+    thick clean outlines, whole scene readable at a glance, no realism, no 3D render, no text, no watermark
   max_parallel: 4
 
 video:
   fps: 30
-  long:  { width: 1920, height: 1080 }
+  sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
+  long:  { width: 1920, height: 1080, fps: 24 }   # 24 i/s : rendu ~20 % plus rapide pour 7 min
   short: { width: 1080, height: 1920 }
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
@@ -88,6 +98,7 @@ video:
     ducking: true                   # baisse la musique quand le narrateur parle
 
 thumbnail:
+  mode: ai                          # ai : illustration Runware retouchée (secours : dessin moteur) | engine
   width: 1280
   height: 720
   font_size: 150

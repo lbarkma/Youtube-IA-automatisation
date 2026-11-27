@@ -19,9 +19,14 @@ class ImageProvider(ABC):
     def __init__(self, cfg):
         self.cfg = cfg
         self.style = str(cfg.get_path("visuals.style_suffix", "")).strip()
+        self.character = " ".join(str(cfg.get_path("visuals.character", "") or "").split())
 
     def full_prompt(self, prompt: str) -> str:
-        return f"{prompt.strip().rstrip('.')}, {self.style}" if self.style else prompt
+        """Ajoute la description fixe du héros (personnage récurrent) et le style de la chaîne."""
+        prompt = prompt.strip().rstrip(".")
+        if self.character and "the hero" in prompt.lower():
+            prompt = f"{prompt}. {self.character[0].upper()}{self.character[1:]}"
+        return f"{prompt}, {self.style}" if self.style else prompt
 
     @abstractmethod
     def generate(self, prompt: str, width: int, height: int, out: Path) -> Path:

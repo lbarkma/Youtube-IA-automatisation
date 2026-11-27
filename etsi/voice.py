@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import json
 import os
 import re
 import shutil
@@ -138,6 +139,14 @@ def narrate(voice, texts: list[str], folder: Path, prefix: str) -> list[AudioSeg
         out = folder / f"{prefix}_{i:02d}.mp3"
         prev_text = texts[i - 1] if i > 0 else ""
         next_text = texts[i + 1] if i + 1 < len(texts) else ""
+        cache = out.with_suffix(".json")
+        if out.exists() and cache.exists():  # reprise : on ne repaie pas une voix déjà générée
+            data = json.loads(cache.read_text(encoding="utf-8"))
+            if data.get("text") == text:
+                segments.append(AudioSegment.model_validate(data["segment"]))
+                continue
         log.info("Voix off %s %d/%d", prefix, i + 1, len(texts))
-        segments.append(voice.synthesize(text, out, prev_text, next_text))
+        seg = voice.synthesize(text, out, prev_text, next_text)
+        cache.write_text(json.dumps({"text": text, "segment": seg.model_dump()}, ensure_ascii=False), encoding="utf-8")
+        segments.append(seg)
     return segments

@@ -76,23 +76,24 @@ def test_oauth_from_client_secret_json():
     assert youtube_configured({"YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "r"})
 
 
-def test_select_shots_hook_then_highlights(tmp_path):
-    from pathlib import Path
-
-    from etsi.models import AudioSegment, Scene
-    from etsi.pipeline import select_shots_to_animate
+def test_anim_spec_splits_shots_on_words():
+    from etsi.anim import build_spec, caption_groups
+    from etsi.models import AudioSegment, WordTiming
 
     cfg = load_config(environ={})
     script = demo_script(cfg, "Et si ?")
-    script.scenes = [Scene(time_label=str(i), narration="x", visual_prompts=[f"p{i}a", f"p{i}b"],
-                           highlight=i in (5, 7)) for i in range(10)]
-    audio = [AudioSegment(path="a", duration=10, words=[]) for _ in range(10)]
-    images = [[Path(f"{i}a.png"), Path(f"{i}b.png")] for i in range(10)]
-    shots = select_shots_to_animate(script, audio, images, 0.0, 4)
-    names = [s[0].name for s in shots]
-    assert names[:3] == ["0a.png", "5a.png", "7a.png"] and len(names) == 4 and len(set(names)) == 4
-    assert shots[0][2] == 5.0  # durée du plan = durée de scène / nb de plans
-    assert select_shots_to_animate(script, audio, images, 0.0, 0) == []
+    words = [WordTiming(word=w, start=i * 0.4, end=i * 0.4 + 0.35) for i, w in enumerate("Tu es projeté à 1600 km/h, toi.".split())]
+    segs = [AudioSegment(path="a", duration=3.0, words=words) for _ in range(2)]
+    spec = build_spec("Et si ?", segs, [0.0, 3.35], 6.7, [script.scenes[0].shots, script.scenes[1].shots],
+                      [["projeté"], []], 1080, 1920)
+    shots = spec["shots"]
+    assert len(shots) == 4 and shots[0]["start"] == 0 and shots[-1]["end"] == 6.7
+    assert all(a["end"] == b["start"] for a, b in zip(shots, shots[1:]))
+    assert shots[2]["start"] == 3.35 and shots[0]["bg"] == "bedroom_night"
+    caps = caption_groups(words, {"projete"})
+    assert caps[0]["w"] == "Tu es projeté" and caps[0]["k"] == [2]  # phrase de 3 mots + mot-clé sans accent
+    assert caps[1]["w"] == "à 1600 km/h," and caps[2]["w"] == "toi."  # coupe sur la ponctuation
+    assert any(c["k"] for c in caps if "1600" in c["w"])  # les chiffres sont toujours surlignés
 
 
 def test_token_helper_parses_localhost_url():

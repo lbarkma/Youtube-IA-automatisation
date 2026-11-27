@@ -1,0 +1,133 @@
+"""Animation 2D par code : construit le SPEC du moteur engine.html et le rend en vidéo (Playwright + ffmpeg).
+
+Chaque scène du script porte une liste de plans (AnimShot). Les plans d'une scène se partagent sa durée,
+coupés sur des frontières de mots ; les sous-titres mot à mot et le titre fixe sont dessinés par le moteur.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import unicodedata
+from pathlib import Path
+
+from ..models import AnimShot, AudioSegment, WordTiming
+from ..utils import log, run
+
+HERE = Path(__file__).parent
+PUNCT_END = (".", "!", "?", ",", ";", ":", "…")
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s.lower())
+    return "".join(c for c in s if c.isalnum())
+
+
+def caption_groups(words: list[WordTiming], keywords: set[str], max_words: int = 3, max_chars: int = 18) -> list[dict]:
+    """Petites phrases de 2-3 mots (casse normale) ; k = index des mots-clés à mettre en jaune et en capitales."""
+    groups, cur = [], []
+
+    def flush():
+        if not cur:
+            return
+        toks = [w.word.replace("...", "…") for w in cur]
+        keys = [i for i, t in enumerate(toks) if _norm(t) in keywords or re.search(r"\d", t)]
+        groups.append({"w": " ".join(toks), "s": round(cur[0].start, 3), "e": round(cur[-1].end, 3), "k": keys})
+        cur.clear()
+
+    for i, w in enumerate(words):
+        if cur and (len(cur) >= max_words or len(" ".join(x.word for x in cur + [w])) > max_chars):
+            flush()
+        cur.append(w)
+        if w.word.endswith(PUNCT_END):
+            flush()
+    flush()
+    for a, b in zip(groups, groups[1:]):  # pas de trou : le sous-titre reste jusqu'au suivant
+        if b["s"] - a["e"] < 0.6:
+            a["e"] = b["s"]
+    return groups
+
+
+FRAMING_CYCLE = ["medium", "closeup", "wide", "over_shoulder", "medium", "extreme", "wide"]
+
+
+def vary_shots(shots: list[dict]) -> list[dict]:
+    """Garde-fou de variété : pas deux cadrages identiques d'affilée, pas plus de 2 fois le même décor de suite."""
+    for i, s in enumerate(shots):
+        if i == 0:
+            continue
+        prev = shots[i - 1]
+        if s.get("big") or s.get("framing") == "insert":
+            continue
+        n = len(s.get("chars") or [])
+        if s.get("framing") == prev.get("framing") or (s.get("bg") == prev.get("bg") and s.get("framing") == "wide"):
+            for k in range(len(FRAMING_CYCLE)):
+                f = FRAMING_CYCLE[(i + k) % len(FRAMING_CYCLE)]
+                if f != prev.get("framing") and (f != "over_shoulder" or n >= 2) and (n or f == "wide"):
+                    s["framing"] = f
+                    break
+        if i >= 2 and s.get("bg") == prev.get("bg") == shots[i - 2].get("bg") and s.get("camera") == prev.get("camera"):
+            s["camera"] = ["zoom_in", "pan_left", "pan_right", "zoom_out"][i % 4]
+    return shots
+
+
+def split_shots(n: int, words: list[WordTiming], start: float, end: float) -> list[tuple[float, float]]:
+    """Découpe [start, end] en n plans de durées proches, coupés juste avant un mot."""
+    n = max(1, n)
+    if n == 1 or not words:
+        return [(start + (end - start) * k / n, start + (end - start) * (k + 1) / n) for k in range(n)]
+    cuts = [start]
+    for k in range(1, n):
+        target = start + (end - start) * k / n
+        w = min(words, key=lambda w: abs(w.start - target))
+        cut = max(cuts[-1] + 0.4, w.start - 0.05)
+        cuts.append(min(cut, end - 0.4 * (n - k)))
+    cuts.append(end)
+    return list(zip(cuts[:-1], cuts[1:]))
+
+
+def build_spec(title: str, segments: list[AudioSegment], starts: list[float], total: float,
+               scene_shots: list[list[AnimShot]], scene_keywords: list[list[str]], width: int, height: int,
+               hide_title: bool = False) -> dict:
+    shots, words = [], []
+    ends = starts[1:] + [total]
+    for seg, s0, s1, plan, kws in zip(segments, starts, ends, scene_shots, scene_keywords):
+        abs_words = [WordTiming(word=w.word, start=w.start + s0, end=w.end + s0) for w in seg.words]
+        plan = plan or [AnimShot(bg="plain", chars=[{"role": "hero", "action": "talk"}])]
+        for shot, (a, b) in zip(plan, split_shots(len(plan), abs_words, s0, s1)):
+            shots.append({"start": round(a, 3), "end": round(b, 3), **shot.model_dump()})
+        words += caption_groups(abs_words, {_norm(k) for kw in kws for k in kw.split()})
+    if shots:
+        shots[0]["start"], shots[-1]["end"] = 0.0, round(total, 3)
+    vary_shots(shots)
+    return {"W": width, "H": height, "title": title, "duration": round(total, 3), "shots": shots, "words": words,
+            "hide_title": hide_title, "title_end": 3.2}
+
+
+def render_spec(spec: dict, out: Path, fps: int = 30, pages: int | None = None) -> Path:
+    """Rend le SPEC en mp4 muet via node etsi/anim/render.js."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    spec_file = out.with_suffix(".spec.json")
+    data = json.dumps(spec, ensure_ascii=False)
+    # Reprise : rendu déjà fait (par exemple par plusieurs machines en parallèle) pour exactement ce SPEC.
+    if out.exists() and spec_file.exists() and spec_file.read_text(encoding="utf-8") == data:
+        log.info("Animation déjà rendue, réutilisée : %s", out.name)
+        return out
+    spec_file.write_text(data, encoding="utf-8")
+    if os.environ.get("ETSI_STAGE") == "prepare":  # étape 1 : on s'arrête au SPEC, le rendu se fait ailleurs
+        log.info("SPEC prêt (rendu différé) : %s", spec_file.name)
+        return out
+    pages = pages or max(1, min(8, os.cpu_count() or 2))
+    log.info("Animation : %d plans, %.1f s, %d i/s, %d pages", len(spec["shots"]), spec["duration"], fps, pages)
+    run(["node", HERE / "render.js", spec_file, out, str(fps), str(pages)])
+    return out
+
+
+def render_still(shot: AnimShot, out: Path, width: int, height: int, t: float = 1.2) -> Path:
+    """Une image fixe d'un plan (pour la miniature) : rend 1,5 s puis extrait l'image à t."""
+    spec = {"W": width, "H": height, "title": "", "duration": 1.5, "hide_title": True, "words": [],
+            "shots": [{"start": 0, "end": 1.5, **shot.model_dump()}]}
+    clip = render_spec(spec, out.with_suffix(".mp4"), fps=10, pages=1)
+    run(["ffmpeg", "-y", "-ss", f"{min(t, 1.4):.2f}", "-i", clip, "-frames:v", "1", "-q:v", "2", out])
+    return out
