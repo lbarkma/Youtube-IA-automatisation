@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+svg{display:block}
+.cap{font-family:Montserrat,sans-serif;font-weight:900;paint-order:stroke;stroke:#000;stroke-width:10px;stroke-linejoin:round}
+</style></head>
+<body>
+<svg id="s" width="540" height="960" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/>
+    <feFlood flood-color="#ff8a1f"/><feComposite in2="d" operator="in" result="o"/>
+    <feGaussianBlur in="o" stdDeviation="3" result="ob"/>
+    <feMerge><feMergeNode in="ob"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2142"/><stop offset="1" stop-color="#3a3f6e"/></linearGradient>
+</defs>
+
+<!-- ===== Plan 1 et 3 : la rue ===== -->
+<g id="street">
+  <rect width="1080" height="1920" fill="#f3d9b1"/>
+  <g id="bgfar"></g>
+  <g id="bgnear"></g>
+  <rect y="1380" width="1080" height="540" fill="#d9d4cc"/>
+  <rect y="1380" width="1080" height="18" fill="#b9b2a8"/>
+  <g id="road"></g>
+  <g id="speed" opacity="0"></g>
+  <g id="flyers"></g>
+</g>
+
+<!-- ===== Plan 2 : gros plan ===== -->
+<g id="close" opacity="0">
+  <rect width="1080" height="1920" fill="#ffcf5a"/>
+  <g id="rays"></g>
+</g>
+
+<!-- ===== Le héros (marionnette vectorielle) ===== -->
+<g id="hero" filter="url(#glow)">
+  <g id="legL"><path d="M0 0 L0 230" stroke="#111" stroke-width="22" stroke-linecap="round"/><ellipse cx="14" cy="236" rx="30" ry="14" fill="#111"/></g>
+  <g id="legR"><path d="M0 0 L0 230" stroke="#111" stroke-width="22" stroke-linecap="round"/><ellipse cx="14" cy="236" rx="30" ry="14" fill="#111"/></g>
+  <g id="armB"><path d="M0 0 L0 170" stroke="#111" stroke-width="20" stroke-linecap="round"/><circle cy="172" r="16" fill="#111"/></g>
+  <path id="body" d="M-80 -250 Q-95 -40 -70 10 L70 10 Q95 -40 80 -250 Q0 -300 -80 -250Z" fill="#1aa59a"/>
+  <path d="M-70 -40 L70 -40" stroke="#13867d" stroke-width="10"/>
+  <g id="armF"><path d="M0 0 L0 170" stroke="#111" stroke-width="20" stroke-linecap="round"/><circle cy="172" r="16" fill="#111"/></g>
+  <g id="head">
+    <path d="M-105 -40 Q-110 -140 0 -150 Q110 -140 105 -40" fill="#1aa59a"/>
+    <circle r="112" fill="#0d0d0d"/>
+    <g id="eyes">
+      <g id="eyeL" transform="translate(-34,-14)"><ellipse rx="30" ry="34" fill="#fff"/><circle id="pupL" r="14" fill="#0d0d0d"/></g>
+      <g id="eyeR" transform="translate(34,-14)"><ellipse rx="30" ry="34" fill="#fff"/><circle id="pupR" r="14" fill="#0d0d0d"/></g>
+    </g>
+    <path id="mouth" d="M-22 52 Q0 66 22 52" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- chat qui double le héros -->
+<g id="cat" opacity="0" filter="url(#glow)">
+  <ellipse cx="0" cy="0" rx="95" ry="45" fill="#f08a24"/>
+  <circle cx="95" cy="-30" r="42" fill="#f08a24"/>
+  <path d="M70 -62 L80 -100 L100 -66Z M110 -64 L128 -98 L132 -58Z" fill="#f08a24"/>
+  <circle cx="108" cy="-34" r="9" fill="#fff"/><circle cx="110" cy="-34" r="4" fill="#111"/>
+  <path d="M-95 -5 Q-150 -40 -175 -10" stroke="#f08a24" stroke-width="16" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- titre fixe + sous-titres -->
+<g id="title" text-anchor="middle">
+  <text class="cap" x="540" y="230" font-size="68" fill="#fff">ET SI LA TERRE</text>
+  <text class="cap" x="540" y="315" font-size="68" fill="#37e0d2">ARRÊTAIT DE TOURNER ?</text>
+</g>
+<text id="sub" class="cap" x="540" y="1130" font-size="96" fill="#fff" text-anchor="middle"></text>
+</svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
+
+// --- décor : immeubles lointains + façades proches (répétés pour défiler à l'infini)
+const far=$('bgfar'), near=$('bgnear'), road=$('road'), speed=$('speed'), flyers=$('flyers'), rays=$('rays');
+const farCols=['#c9a7d9','#a9c4e0','#e8b9a0','#b7d6b5'];
+for(let i=0;i<14;i++){const x=i*420,h=700+((i*137)%300);
+  el('rect',{x,y:1380-h-250,width:380,height:h+250,fill:farCols[i%4]},far);
+  for(let r=0;r<5;r++)for(let c=0;c<3;c++)el('rect',{x:x+40+c*115,y:1380-h-180+r*150,width:70,height:95,fill:'#5d78a8',opacity:.75},far);}
+const shopCols=['#ffffff','#fff4d6'],awn=['#ff8a1f','#e8504a','#3fb6a8','#7a5cd6'];
+for(let i=0;i<10;i++){const x=i*640;
+  el('rect',{x,y:880,width:620,height:500,fill:shopCols[i%2]},near);
+  el('rect',{x:x+40,y:1000,width:540,height:300,fill:'#bfe3ef'},near);
+  el('rect',{x:x+60,y:1150,width:90,height:110,fill:['#e8504a','#3fb6a8','#ffcf5a'][i%3]},near);
+  for(let k=0;k<8;k++)el('rect',{x:x+k*78,y:900,width:78,height:70,fill:k%2?awn[i%4]:'#fff'},near);
+  const sign=el('rect',{x:x+180,y:810,width:260,height:70,rx:8,fill:'#1d2142'},near);
+  const t=el('text',{x:x+310,y:858,'font-size':42,'font-family':'Montserrat','font-weight':900,fill:'#fff','text-anchor':'middle'},near);t.textContent=['CAFÉ','BOULANGERIE','PHARMACIE','LIBRAIRIE'][i%4].slice(0,9);
+  // lampadaire
+  el('rect',{x:x+600,y:700,width:16,height:690,fill:'#2b2b2b'},near);el('rect',{x:x+575,y:680,width:66,height:40,rx:10,fill:'#2b2b2b'},near);}
+for(let i=0;i<30;i++)el('rect',{x:i*260,y:1640,width:150,height:24,fill:'#fff',opacity:.9},road);
+for(let i=0;i<26;i++)el('rect',{x:0,y:400+i*60,width:200+((i*97)%400),height:10,rx:5,fill:'#fff',opacity:.8},speed);
+const flyDefs=[['#7a5cd6','📱'],['#e8504a',''],['#3fb6a8',''],['#ffcf5a','']];
+for(let i=0;i<9;i++){const g=el('g',{},flyers);el('path',{d:'M0 0 Q30 -40 60 0 Q30 40 0 0Z',fill:['#e8742a','#d9a21b','#c2512f'][i%3]},g);}
+for(let i=0;i<16;i++)el('path',{d:'M540 960 L'+(540+1600*Math.cos(i/16*6.283))+' '+(960+1600*Math.sin(i/16*6.283))+' L'+(540+1600*Math.cos((i+.5)/16*6.283))+' '+(960+1600*Math.sin((i+.5)/16*6.283))+'Z',fill:'#ffe08a'},rays);
+
+// --- sous-titres mot à mot
+const WORDS=window.WORDS||[];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+
+window.render=function(t){
+  // ---------- plans ----------
+  const T=window.T||{s2:3.0,s3:5.4,cat:7.6};
+  const shot = t<T.s2?1 : t<T.s3?2 : 3;
+  $('street').setAttribute('opacity', shot===2?0:1);
+  $('close').setAttribute('opacity', shot===2?1:0);
+  const hero=$('hero');
+  let hx=430,hy=1400,hs=1,hr=0, walk=0, armWave=0, surprise=0, fly=0;
+  if(shot===1){ walk=1; hs=1.35; hy=1600; }
+  if(shot===2){ hx=540;hy=1720;hs=2.6; surprise=clamp((t-T.s2-0.25)/0.25,0,1); }
+  if(shot===3){ fly=1; }
+  // défilement du décor
+  let scroll = shot===1 ? t*260 : (t-T.s3)*2600+800;
+  $('bgfar').setAttribute('transform',`translate(${-(scroll*0.35)%1680},0)`);
+  $('bgnear').setAttribute('transform',`translate(${-(scroll)%1280},0)`);
+  $('road').setAttribute('transform',`translate(${-(scroll*1.2)%520},0)`);
+  $('speed').setAttribute('opacity', fly?0.9:0);
+  $('speed').setAttribute('transform',`translate(${1080-((t*5200)%2600)},0)`);
+  // feuilles / objets qui volent
+  [...$('flyers').children].forEach((g,i)=>{
+    if(!fly){g.setAttribute('opacity',0);return;}
+    const p=((t-T.s3)*1.3+i*0.37)%1;
+    g.setAttribute('opacity',1);
+    g.setAttribute('transform',`translate(${1150-p*1400},${500+((i*211)%900)+Math.sin(t*9+i)*40}) rotate(${t*600+i*40}) scale(${1.3+i%3*.4})`);
+  });
+  // ---------- marionnette ----------
+  const w=t*9;
+  let legA = walk? Math.sin(w)*28 : 0, armA = walk? -Math.sin(w)*30 : 0;
+  let bob = walk? -Math.abs(Math.sin(w))*18 : 0;
+  let bodyTilt=0, headTilt = walk? Math.sin(w*.5)*4 : 0;
+  if(fly){ hx=520+Math.sin(t*7)*25; hy=1050+Math.sin(t*11)*30; hr=-78; legA=Math.sin(t*30)*22; armA=150+Math.sin(t*28)*25; }
+  if(shot===2){ armA=-150 - Math.sin(t*40)*10*surprise; legA=0; headTilt=Math.sin(t*60)*3*surprise; bob=-surprise*30; }
+  hero.setAttribute('transform',`translate(${hx},${hy+bob}) rotate(${hr}) scale(${hs})`);
+  $('legL').setAttribute('opacity',shot===2?0:1);$('legR').setAttribute('opacity',shot===2?0:1);
+  $('legL').setAttribute('transform',`translate(-35,0) rotate(${legA})`);
+  $('legR').setAttribute('transform',`translate(35,0) rotate(${-legA})`);
+  $('armF').setAttribute('transform',`translate(-60,-230) rotate(${armA})`);
+  $('armB').setAttribute('transform',`translate(60,-230) rotate(${shot===2? -armA : -armA})`);
+  $('head').setAttribute('transform',`translate(0,-360) rotate(${headTilt})`);
+  // yeux : clignement + surprise
+  const blink = (t%2.7)<0.12 && shot!==2 ? 0.1 : 1;
+  const big = 1+surprise*0.45 + (fly?0.3:0);
+  ['eyeL','eyeR'].forEach((id,i)=>$(id).setAttribute('transform',`translate(${i?34:-34},-14) scale(${big},${big*blink})`));
+  const look = shot===1? 8 : fly? -10 : 0;
+  ['pupL','pupR'].forEach(id=>{$(id).setAttribute('cx',look);$(id).setAttribute('r',surprise||fly?9:14);});
+  $('mouth').setAttribute('d', (surprise||fly) ? 'M-18 50 Q0 20 18 50 Q0 85 -18 50Z' : 'M-22 52 Q0 66 22 52');
+  $('mouth').setAttribute('fill', (surprise||fly)?'#fff':'none');
+  // rayons du gros plan
+  $('rays').setAttribute('transform',`rotate(${t*25} 540 960)`);
+  // le chat double le héros
+  const cat=$('cat');
+  if(t>T.cat){const p=clamp((t-T.cat)/1.6,0,1);cat.setAttribute('opacity',1);cat.setAttribute('transform',`translate(${-200+p*1500},${1150+Math.sin(t*14)*25}) rotate(-8)`);} else cat.setAttribute('opacity',0);
+  // ---------- texte ----------
+  $('title').setAttribute('opacity', 1);
+  const cur=WORDS.find(x=>t>=x.s && t<x.e);
+  const sub=$('sub');
+  sub.textContent = cur? cur.w.toUpperCase() : '';
+  sub.setAttribute('fill', cur && cur.k ? '#ffd23f' : '#fff');
+  const pop = cur? 1+0.18*Math.max(0,1-(t-cur.s)/0.12) : 1;
+  const cy = shot===2 ? 1560 : 820; sub.setAttribute('y', cy);
+  sub.setAttribute('transform',`translate(540,${cy}) scale(${pop}) translate(-540,${-cy})`);
+};
+window.render(0);
+</script>
+</body></html>

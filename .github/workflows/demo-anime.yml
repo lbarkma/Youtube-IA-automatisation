@@ -1,0 +1,37 @@
+name: Démo animation 2D (code)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-3pt8xl]
+    paths: [proto/**, .github/workflows/demo-anime.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install requests && npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Voix + rendu
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python proto/make_demo.py
+      - name: Enregistrer la démo
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f proto/out/demo_anime.mp4 proto/out/words.json
+          git commit -m "Démo animation 2D : rendu" || exit 0
+          git pull --rebase -q || true
+          git push
