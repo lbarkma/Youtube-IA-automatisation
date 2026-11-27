@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--language", choices=["fr", "en"], help="surcharger la langue")
     p_run.add_argument("--mode", choices=["review", "auto", "manual"], help="surcharger publish.mode")
     p_run.add_argument("--output", default="output")
+    p_run.add_argument("--resume", help="terminer un run déjà préparé (dossier output/…)")
 
     p_topic = sub.add_parser("topic", help="afficher le prochain sujet")
     p_topic.add_argument("--dry-run", action="store_true")
@@ -50,7 +51,8 @@ def main(argv: list[str] | None = None) -> int:
         from .pipeline import run_pipeline
 
         result = run_pipeline(cfg, dry_run=args.dry_run, upload=not args.no_upload,
-                              question=args.question, output_root=args.output)
+                              question=args.question, output_root=args.output,
+                              resume=args.resume)
         print(json.dumps({k: result[k] for k in ("run_dir", "title", "video_id", "short_id", "status")},
                          ensure_ascii=False, indent=2))
     elif args.cmd == "topic":

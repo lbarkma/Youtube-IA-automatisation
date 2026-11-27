@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -73,20 +74,29 @@ def copy_sheet(m: dict) -> str:
 
 
 def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, question: str | None = None,
-                 output_root: str = "output") -> dict:
+                 output_root: str = "output", resume: str | None = None) -> dict:
+    """resume : dossier d'un run déjà préparé (script, voix, SPEC, rendus) à terminer sans rien repayer."""
     lang = cfg["channel"]["language"]
     started = datetime.now(timezone.utc)
+    prepare = os.environ.get("ETSI_STAGE") == "prepare"
 
     # 1. Sujet
-    question = question or topics.choose_topic(cfg, dry_run=dry_run)
-    run_dir = resolve(output_root) / f"{started:%Y%m%d-%H%M%S}-{slugify(question, 40)}"
+    if resume:
+        run_dir = Path(resume).resolve()
+        question = json.loads((run_dir / "script.json").read_text(encoding="utf-8"))["question"]
+    else:
+        question = question or topics.choose_topic(cfg, dry_run=dry_run)
+        run_dir = resolve(output_root) / f"{started:%Y%m%d-%H%M%S}-{slugify(question, 40)}"
     work = run_dir / "work"
     work.mkdir(parents=True, exist_ok=True)
     log.info("=== %s === (%s)", question, "DRY-RUN" if dry_run else "réel")
 
     # 2. Script
-    script = demo_script(cfg, question) if dry_run else write_script(cfg, question)
-    write_json(run_dir / "script.json", script.model_dump())
+    if resume:
+        script = VideoScript.model_validate_json((run_dir / "script.json").read_text(encoding="utf-8"))
+    else:
+        script = demo_script(cfg, question) if dry_run else write_script(cfg, question)
+        write_json(run_dir / "script.json", script.model_dump())
 
     # 3. Voix off
     voice = get_voice(cfg, dry_run)
@@ -102,6 +112,11 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     short_res = render_animated(cfg, short_audio, [sc.shots for sc in script.short_scenes],
                                 [sc.keywords for sc in script.short_scenes], script.question,
                                 run_dir / "short.mp4", work, vertical=True)
+    if prepare:
+        write_json(resolve(output_root) / "latest.json", {"run_dir": str(run_dir)})
+        log.info("Préparation terminée (script, voix, SPEC) : %s", run_dir)
+        return {"run_dir": str(run_dir), "title": script.youtube_title, "video_id": None, "short_id": None,
+                "status": "prepared"}
     if short_res["duration"] > 180:
         log.warning("La vidéo verticale dure %.0f s (> 3 min, limite des Shorts) : réduis script.short_max_seconds.",
                     short_res["duration"])

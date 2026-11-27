@@ -29,7 +29,8 @@ def ask_structured(cfg: Config, system: str, prompt: str, schema: type[T]) -> T:
 
     fmt = to_json_output_format(schema)
     _all_required(fmt["schema"])  # l'API limite le nombre de champs optionnels : tout devient obligatoire
-    response = client.beta.messages.create(
+    # Streaming : obligatoire pour les grosses réponses (script de 10 min + plans animés, jusqu'à 128k jetons).
+    with client.beta.messages.stream(
         model=llm.get("model", "claude-opus-5-5"),
         max_tokens=int(llm.get("max_tokens", 48000)),
         system=system,
@@ -39,7 +40,8 @@ def ask_structured(cfg: Config, system: str, prompt: str, schema: type[T]) -> T:
         # sur un modèle de repli adapté (sans liste à maintenir).
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
-    )
+    ) as stream:
+        response = stream.get_final_message()
     if response.stop_reason == "refusal":
         raise LLMError("Claude a refusé la requête (stop_reason=refusal).")
     if response.stop_reason == "max_tokens":

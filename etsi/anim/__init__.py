@@ -109,7 +109,15 @@ def render_spec(spec: dict, out: Path, fps: int = 30, pages: int | None = None) 
     """Rend le SPEC en mp4 muet via node etsi/anim/render.js."""
     out.parent.mkdir(parents=True, exist_ok=True)
     spec_file = out.with_suffix(".spec.json")
-    spec_file.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    data = json.dumps(spec, ensure_ascii=False)
+    # Reprise : rendu déjà fait (par exemple par plusieurs machines en parallèle) pour exactement ce SPEC.
+    if out.exists() and spec_file.exists() and spec_file.read_text(encoding="utf-8") == data:
+        log.info("Animation déjà rendue, réutilisée : %s", out.name)
+        return out
+    spec_file.write_text(data, encoding="utf-8")
+    if os.environ.get("ETSI_STAGE") == "prepare":  # étape 1 : on s'arrête au SPEC, le rendu se fait ailleurs
+        log.info("SPEC prêt (rendu différé) : %s", spec_file.name)
+        return out
     pages = pages or max(1, min(8, os.cpu_count() or 2))
     log.info("Animation : %d plans, %.1f s, %d i/s, %d pages", len(spec["shots"]), spec["duration"], fps, pages)
     run(["node", HERE / "render.js", spec_file, out, str(fps), str(pages)])

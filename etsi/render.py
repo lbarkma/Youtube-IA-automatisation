@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from pathlib import Path
 
 from .config import Config
@@ -215,6 +217,8 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     total = media_duration(voice)
     spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height)
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
+    if os.environ.get("ETSI_STAGE") == "prepare":
+        return {"path": None, "duration": total, "scene_starts": starts}
     if cfg.get_path("video.sfx.enabled", True):
         from .sfx import mix_sfx, sfx_cues
 

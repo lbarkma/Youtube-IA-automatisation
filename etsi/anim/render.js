@@ -1,5 +1,6 @@
 // Rend une vidéo à partir d'un SPEC JSON avec le moteur engine.html.
-// Usage : node render.js spec.json sortie.mp4 [fps] [pages_en_parallèle]
+// Usage : node render.js spec.json sortie.mp4 [fps] [pages_en_parallèle] [image_début image_fin]
+// (image_début/fin : ne rend qu'une tranche, pour répartir une longue vidéo sur plusieurs machines)
 // Chaque page rend une tranche continue d'images, envoyée en JPEG à son propre ffmpeg ; les tranches sont ensuite collées.
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('child_process');
@@ -8,10 +9,13 @@ const path = require('path');
 const os = require('os');
 
 (async () => {
-  const [specFile, out, fpsArg = '30', parArg] = process.argv.slice(2);
+  const [specFile, out, fpsArg = '30', parArg, fromArg, toArg] = process.argv.slice(2);
   const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
   const fps = parseInt(fpsArg, 10);
-  const total = Math.ceil(spec.duration * fps);
+  const frames = Math.ceil(spec.duration * fps);
+  const first = fromArg ? Math.max(0, parseInt(fromArg, 10)) : 0;
+  const last = toArg ? Math.min(frames, parseInt(toArg, 10)) : frames;
+  const total = last - first;
   const par = Math.max(1, Math.min(parseInt(parArg || String(Math.max(1, os.cpus().length)), 10), 8));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anim-'));
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
@@ -20,7 +24,7 @@ const os = require('os');
   const started = Date.now();
   let done = 0;
   const parts = await Promise.all(Array.from({ length: par }, async (_, k) => {
-    const from = k * per, to = Math.min(total, from + per);
+    const from = first + k * per, to = Math.min(last, from + per);
     if (from >= to) return null;
     const page = await browser.newPage({ viewport: { width: spec.W / 2, height: spec.H / 2 }, deviceScaleFactor: 2 });
     await page.addInitScript(s => { window.SPEC = s; }, spec);
