@@ -11,7 +11,8 @@ from .utils import find_font
 
 
 def make_thumbnail(background: Path, text: str, out: Path, width: int = 1280, height: int = 720,
-                   font_size: int = 150) -> Path:
+                   font_size: int = 150, side: str = "bottom") -> Path:
+    """side="left" : texte sur la moitié gauche (le personnage est à droite), sinon en bas, centré."""
     img = Image.open(background).convert("RGB")
     ratio = max(width / img.width, height / img.height)
     img = img.resize((int(img.width * ratio) + 1, int(img.height * ratio) + 1), Image.LANCZOS)
@@ -22,9 +23,14 @@ def make_thumbnail(background: Path, text: str, out: Path, width: int = 1280, he
     # Dégradé sombre en bas pour la lisibilité du texte
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
-    for y in range(height // 3, height):
-        a = int(210 * (y - height / 3) / (height * 2 / 3))
-        od.line([(0, y), (width, y)], fill=(0, 0, 0, a))
+    if side == "left":
+        for x in range(0, int(width * 0.62)):
+            a = int(170 * (1 - x / (width * 0.62)))
+            od.line([(x, 0), (x, height)], fill=(0, 0, 0, a))
+    else:
+        for y in range(height // 3, height):
+            a = int(210 * (y - height / 3) / (height * 2 / 3))
+            od.line([(0, y), (width, y)], fill=(0, 0, 0, a))
     img = Image.alpha_composite(img.convert("RGBA"), overlay)
 
     draw = ImageDraw.Draw(img)
@@ -33,15 +39,21 @@ def make_thumbnail(background: Path, text: str, out: Path, width: int = 1280, he
     size = font_size
     while True:
         font = ImageFont.truetype(font_path, size) if font_path else ImageFont.load_default()
-        lines = textwrap.wrap(text, width=max(6, int(14 * 150 / size)))[:3]
+        box_w, box_h = (width * 0.56, height * 0.85) if side == "left" else (width * 0.9, height * 0.55)
+        chars = int((14 if side != "left" else 8) * 150 / size)
+        lines = textwrap.wrap(text, width=max(5, chars))[:4]
         widths = [draw.textlength(l, font=font) for l in lines]
-        if (max(widths) <= width * 0.9 and len(lines) * size * 1.1 <= height * 0.55) or size < 50 or not font_path:
+        if (max(widths) <= box_w and len(lines) * size * 1.1 <= box_h) or size < 50 or not font_path:
             break
         size -= 8
-    y = height - len(lines) * size * 1.08 - height * 0.07
-    colors = [(255, 225, 0), (255, 255, 255), (255, 255, 255)]
+    if side == "left":
+        y = (height - len(lines) * size * 1.08) / 2
+    else:
+        y = height - len(lines) * size * 1.08 - height * 0.07
+    colors = [(255, 225, 0), (255, 255, 255), (255, 255, 255), (255, 255, 255)]
     for line, w, col in zip(lines, widths, colors):
-        draw.text(((width - w) / 2, y), line, font=font, fill=col, stroke_width=max(4, size // 14),
+        x = width * 0.05 if side == "left" else (width - w) / 2
+        draw.text((x, y), line, font=font, fill=col, stroke_width=max(4, size // 14),
                   stroke_fill=(0, 0, 0))
         y += size * 1.08
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -163,13 +163,22 @@ def render(cfg: Config, segments: list[AudioSegment], images: list[list[Path]], 
         words += [WordTiming(word=w.word, start=w.start + start, end=w.end + start) for w in seg.words]
     ass = build_ass(words, workdir / f"{name}.ass", width, height, vcfg.get("subtitles", {}), vertical)
 
-    # --- musique + mixage
-    music = pick_music(cfg, total, workdir / f"{name}_music.wav")
     font_dir = Path(find_font() or "/usr/share/fonts").parent
-    inputs = ["-i", silent.name, "-i", voice.name]
+    mux(cfg, silent, voice, total, out, workdir, name, f"ass={ass.name}:fontsdir={font_dir}")
+    log.info("Vidéo %s prête : %s (%.1f s)", name, out, total)
+    return {"path": str(out), "duration": total, "scene_starts": starts}
+
+
+def mux(cfg: Config, silent: Path, voice: Path, total: float, out: Path, workdir: Path, name: str,
+        vfilter: str = "null") -> Path:
+    """Assemble l'image muette, la voix et la musique (ducking sous la voix, -14 LUFS)."""
+    vcfg = cfg.section("video")
+    fps = int(vcfg.get("fps", 30))
+    music = pick_music(cfg, total, workdir / f"{name}_music.wav")
+    inputs = ["-i", str(Path(silent).resolve()), "-i", str(Path(voice).resolve())]
     vol = float(cfg.get_path("video.music.volume", 0.18))
     if music:
-        inputs += ["-i", music.name]
+        inputs += ["-i", str(Path(music).resolve())]
         if cfg.get_path("video.music.ducking", True):
             amix = (f"[1:a]aformat=channel_layouts=stereo,asplit=2[vo1][vo2];[2:a]volume={vol}[m];"
                     f"[m][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=600[md];"
@@ -179,11 +188,33 @@ def render(cfg: Config, segments: list[AudioSegment], images: list[list[Path]], 
                     f"[vo][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     else:
         amix = "[1:a]aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
-    filt = f"[0:v]ass={ass.name}:fontsdir={font_dir}[v];{amix}"
-    out = out.resolve()
+    filt = f"[0:v]{vfilter}[v];{amix}"
+    out = Path(out).resolve()
     run(["ffmpeg", "-y", *inputs, "-filter_complex", filt, "-map", "[v]", "-map", "[a]",
          "-c:v", "libx264", "-preset", str(vcfg.get("preset", "veryfast")), "-crf", str(vcfg.get("crf", 21)),
          "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
          "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], cwd=workdir)
+    return out
+
+
+def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list, scene_keywords: list[list[str]],
+                    title: str, out: Path, workdir: Path, vertical: bool) -> dict:
+    """Montage « animation 2D par code » : voix → SPEC du moteur → rendu image par image → mixage."""
+    from .anim import build_spec, render_spec
+
+    require_binary("ffmpeg")
+    require_binary("node")
+    vcfg = cfg.section("video")
+    fmt = vcfg.get("short" if vertical else "long", {})
+    width, height = int(fmt.get("width", 1080 if vertical else 1920)), int(fmt.get("height", 1920 if vertical else 1080))
+    fps = int(fmt.get("fps", vcfg.get("fps", 30)))
+    pause = float(cfg.get_path("voice.pause_between_scenes", 0.35))
+    name = "short" if vertical else "long"
+    workdir.mkdir(parents=True, exist_ok=True)
+    voice, starts = build_voice_track(segments, pause, workdir, name)
+    total = media_duration(voice)
+    spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height)
+    silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
+    mux(cfg, silent, voice, total, out, workdir, name)
     log.info("Vidéo %s prête : %s (%.1f s)", name, out, total)
-    return {"path": str(out), "duration": total, "scene_starts": starts}
+    return {"path": str(Path(out).resolve()), "duration": total, "scene_starts": starts}
