@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 # ---------------------------------------------------------------- animation 2D (moteur etsi/anim/engine.html)
+# Vocabulaire (listé dans le prompt ; les champs restent des str : un schéma tout en enums est refusé par l'API)
 Background = Literal["bedroom", "bedroom_night", "kitchen", "living_room", "street", "bus_stop", "bus", "city_night",
                      "school", "hallway", "cafeteria", "office", "hospital", "lab", "supermarket", "bathroom", "party",
                      "cinema", "stage", "dark_room", "park", "beach", "forest", "snow", "desert", "rooftop", "road",
@@ -41,8 +42,8 @@ Sfx = Literal["whoosh", "whoosh2", "pop", "boing", "impact", "thud", "ding", "sp
 
 
 class AnimChar(BaseModel):
-    role: Role = Field(description="hero = le « tu » de l'histoire (sweat turquoise), présent dans presque tous les plans")
-    action: Action
+    role: str = Field(description="hero = le « tu » de l'histoire (sweat turquoise), présent dans presque tous les plans")
+    action: str
     pos: Position = "center"
     facing: Literal["auto", "right", "left"] = "auto"
     move: Move = ""
@@ -50,8 +51,8 @@ class AnimChar(BaseModel):
 
 
 class AnimItem(BaseModel):
-    name: Item
-    place: Place = "ground"
+    name: str
+    place: str = "ground"
     count: int = Field(default=1, description="1 à 6")
     label: str = Field(default="", description="Texte court écrit dessus (note sur une copie, date d'un calendrier…)")
 
@@ -63,20 +64,19 @@ class AnimProp(BaseModel):
 
 
 class AnimShot(BaseModel):
-    bg: Background
+    bg: str
     framing: Framing = "wide"
     camera: Camera = "static"
     mood: Mood = ""
     chars: list[AnimChar] = Field(default_factory=list, description="0 à 4 personnages")
     focus: int = Field(default=0, description="Index du personnage que la caméra cadre")
     items: list[AnimItem] = Field(default_factory=list, description="0 à 3 objets dessinés, placés dans le décor")
-    fx: list[Effect] = Field(default_factory=list, description="0 à 2 effets")
+    fx: list[str] = Field(default_factory=list, description="0 à 2 effets")
     thought: str = Field(default="", description="Bulle de pensée au-dessus du personnage cadré : un Item ou 1-2 mots")
     big: str = Field(default="", description="Plan choc : grand chiffre rouge sur fond noir (ex : « 7 »)")
     label: str = Field(default="", description="Carton texte court, lignes séparées par « / » (ex : « ELLE / 10 ANS »)")
     tag: str = Field(default="", description="Étiquette de coin (ex : « J-10 »)")
-    sfx: list[Sfx] = Field(default_factory=list, description="0 à 2 bruitages en plus des automatiques")
-    props: list[AnimProp] = Field(default_factory=list, description="Ancien format, laisser vide")
+    sfx: list[str] = Field(default_factory=list, description="0 à 2 bruitages en plus des automatiques")
 
 
 class TopicIdea(BaseModel):
