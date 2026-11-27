@@ -121,6 +121,7 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}
+      RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
       PUBLISH_MODE: manual
       ETSI__SCRIPT__SHORTS_ONLY: "false"
     steps:
@@ -168,7 +169,7 @@ jobs:
           d="output/$RUN"; o=assets/video_longue_rendu
           rm -rf "$o"; mkdir -p "$o"
           split -b 45M -d "$d/video_longue.mp4" "$o/video_longue.mp4.part"
-          cp "$d/short.mp4" "$d/miniature.jpg" "$d/script.json" "$d/a_copier.txt" "$d/metadata.json" "$o/"
+          cp "$d/short.mp4" "$d"/miniature*.jpg "$d/script.json" "$d/a_copier.txt" "$d/metadata.json" "$o/"
           git config user.name "etsi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -f "$o"

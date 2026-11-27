@@ -98,6 +98,7 @@ video:
     ducking: true                   # baisse la musique quand le narrateur parle
 
 thumbnail:
+  mode: ai                          # ai : illustration Runware retouchée (secours : dessin moteur) | engine
   width: 1280
   height: 720
   font_size: 150

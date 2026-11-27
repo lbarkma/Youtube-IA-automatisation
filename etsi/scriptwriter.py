@@ -75,14 +75,22 @@ PROMPT = {
     "fr": """Écris la vidéo complète pour la question : « {question} »
 
 VERSION LONGUE (16:9), environ {words} mots de narration au total, en {scenes_min} à {scenes_max} scènes :
-1. ACCROCHE (scène 1) : les 3 premières secondes doivent saisir : une première phrase choc, concrète,
-   à la deuxième personne, sans « bonjour », sans présentation de la chaîne. Puis une promesse claire
-   de ce que le spectateur va découvrir.
-2. ESCALADE TEMPORELLE : chaque scène avance dans le temps et monte en intensité
-   (ex : « 1 seconde après » → « 1 heure » → « 1 jour » → « 1 an » → « 1 000 ans » → « 1 million d'années »).
-   Renseigne time_label pour chaque scène. Relance la curiosité à la fin de chaque scène (boucle ouverte).
-3. FIN : une conclusion marquante, puis un appel à la suite : annonce la prochaine question
-   (next_episode_teaser, un autre scénario « Et si… ? » captivant) et invite à s'abonner pour ne pas la rater.
+C'est UNE SEULE HISTOIRE CONTINUE, comme un épisode de série, pas une liste d'étapes ni un exposé :
+1. PERSONNAGES : « tu » (le héros) + un personnage clé avec un prénom (ta crush, ton meilleur pote, ta sœur…)
+   qui revient tout au long de l'histoire, + 2 à 4 personnages secondaires nommés (un pote, un prof, ta mère…).
+   Privilégie les relations qui font réagir : ta crush, ton pote, ta famille, le lycée.
+2. ACCROCHE (scène 1) : pose la question en une phrase, puis plonge dans une situation absurde et concrète
+   avec une heure précise (« Il est 10h47, tu es… »). Une conséquence visible arrive en moins de 15 secondes.
+   Pas de « bonjour », pas de présentation de la chaîne.
+3. DÉROULÉ : une suite de mini-scènes du quotidien (cours, cantine, bus, soirée, maison) qui avancent dans le temps
+   (heures précises ou « Jour 1 », « Jour 3 », « Jour 10 ») ; time_label = ce repère. Chaque scène apporte un
+   problème, un gag ou un rebondissement, et finit sur une boucle ouverte. Des gags reviennent (running gags).
+   Mets un peu de dialogue court entre guillemets (répliques des personnages).
+4. ARC ÉMOTIONNEL : la relation avec le personnage clé évolue (gêne → complicité → moment fort).
+5. FIN : un retournement émotionnel qui recadre toute l'histoire, puis une question directe au spectateur
+   pour qu'il réponde en commentaire (« Et toi, tu aurais fait quoi ? »), puis annonce la prochaine question
+   (next_episode_teaser) et invite à s'abonner.
+Reste tous publics et monétisable : pas de nudité, pas de sous-entendu sexuel, pas d'humour scatologique.
 Pour chaque scène, donne ses plans animés (shots, voir le guide ANIMATED SHOTS), soit environ {shots} plans au total.
 Marque highlight=true sur les 3 ou 4 scènes les plus spectaculaires.
 
@@ -108,6 +116,13 @@ sans le titre : en une seconde on voit le pouvoir ou la situation, et on a envie
 - thumbnail_thoughts : 1 à 8 pensées très courtes (1 à 3 mots) qui MONTRENT le concept et intriguent
   (ex. « MENTEUR », « VIRÉ. », « JE L'AIME », « ??? »). Une par personnage secondaire, dans l'ordre des
   personnages ; si le héros est seul, elles l'entourent (6 à 8 bulles = il est submergé).
+- thumbnail_prompt (EN ANGLAIS) : l'illustration de la miniature, façon chaînes « Et si » virales : 1 ou 2 personnages
+  en GROS PLAN, émotions exagérées (choc, rougeur, sueur), couleurs saturées, décor de la scène la plus forte de
+  l'histoire (ex. split-screen en diagonale, « Jour 1 » / « Jour 10 », deux lieux). Écris « the hero » pour le héros,
+  placé à GAUCHE ; l'autre personnage (décris-le : âge, cheveux, tenue NORMALE et couverte) à DROITE ;
+  une bulle de pensée blanche VIDE par pensée de thumbnail_thoughts. Pas de texte dans l'image.
+  Tous publics : jamais de nudité, de pose suggestive, de toilettes ou de pipi.
+- thumbnail_other_label : étiquette du 2e personnage en MAJUSCULES (« TA CRUSH », « TON PROF », « TA MÈRE ») ou "".
 - thumbnail_shot : plan unique avec le héros (rôle hero) et une émotion forte (shock, scared, celebrate…),
   0 à 4 personnages secondaires aux émotions variées, un fond saturé et contrasté (blue_rays, rays,
   red_alert ou un décor coloré ; jamais dark, black ou plain). Pas d'objet qui encombre.
@@ -116,13 +131,19 @@ quand c'est plus naturel à l'oral.""",
     "en": """Write the full video for the question: "{question}"
 
 LONG VERSION (16:9), about {words} words of narration in total, in {scenes_min} to {scenes_max} scenes:
-1. HOOK (scene 1): the first 3 seconds must grab: a shocking, concrete first sentence in the second person,
-   no "hello", no channel intro. Then a clear promise of what the viewer will discover.
-2. TIME ESCALATION: each scene moves forward in time and rises in intensity
-   (e.g. "1 second later" → "1 hour" → "1 day" → "1 year" → "1,000 years" → "1 million years").
-   Fill time_label for every scene. Reopen curiosity at the end of each scene (open loop).
-3. ENDING: a striking conclusion, then a call to the next one: announce the next question
-   (next_episode_teaser, another gripping "What if…?" scenario) and invite to subscribe so they don't miss it.
+It is ONE CONTINUOUS STORY, like a series episode, not a list of steps or a lecture:
+1. CHARACTERS: "you" (the hero) + one key character with a first name (your crush, your best friend, your sister…)
+   who comes back throughout, + 2 to 4 named secondary characters (a friend, a teacher, your mom…).
+   Favour relationships that make people react: your crush, your friend, your family, high school.
+2. HOOK (scene 1): ask the question in one sentence, then drop into an absurd, concrete situation with an exact
+   time ("It's 10:47, you're…"). A visible consequence lands within 15 seconds. No hello, no channel intro.
+3. FLOW: a chain of everyday mini-scenes (class, lunch, bus, party, home) moving forward in time (exact times or
+   "Day 1", "Day 3", "Day 10"); time_label = that marker. Each scene brings a problem, a gag or a twist and ends on
+   an open loop. Some gags come back (running gags). Add a little short dialogue in quotes.
+4. EMOTIONAL ARC: the relationship with the key character evolves (awkward → close → big moment).
+5. ENDING: an emotional twist that reframes the whole story, then a direct question to the viewer to answer in the
+   comments ("What would you have done?"), then announce the next question (next_episode_teaser) and invite to subscribe.
+Keep it family friendly and advertiser friendly: no nudity, no sexual innuendo, no toilet humour.
 For each scene give its animated shots (see the ANIMATED SHOTS guide), about {shots} shots in total.
 Set highlight=true on the 3 or 4 most spectacular scenes.
 
@@ -147,6 +168,12 @@ title: in one second the viewer sees the power or the situation and wants to kno
 - thumbnail_thoughts: 1 to 8 very short thoughts (1 to 3 words) that SHOW the concept and intrigue
   (e.g. "LIAR", "FIRED.", "I LOVE HIM", "???"). One per secondary character, in character order; if the hero
   is alone, they surround him (6 to 8 bubbles = overwhelmed).
+- thumbnail_prompt (IN ENGLISH): the thumbnail illustration, like viral "What if" channels: 1 or 2 characters in
+  CLOSE-UP, exaggerated emotions (shock, blushing, sweat), saturated colors, set in the story's strongest moment
+  (e.g. diagonal split-screen, "Day 1" / "Day 10", two places). Write "the hero" for the hero, placed on the LEFT;
+  the other character (describe age, hair, NORMAL fully covered outfit) on the RIGHT; one EMPTY white thought bubble
+  per thumbnail_thoughts item. No text in the image. Family friendly: never nudity, suggestive poses, toilets or pee.
+- thumbnail_other_label: the second character's label in CAPITALS ("YOUR CRUSH", "YOUR TEACHER") or "".
 - thumbnail_shot: one shot with the hero (role hero) showing a strong emotion (shock, scared, celebrate…),
   0 to 4 secondary characters with varied emotions, a saturated high-contrast background (blue_rays, rays,
   red_alert or a colourful set; never dark, black or plain). No clutter.

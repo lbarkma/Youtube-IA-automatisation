@@ -91,7 +91,7 @@ class TopicIdeas(BaseModel):
 
 
 class Scene(BaseModel):
-    time_label: str = Field(description="Repère temporel de l'escalade (ex : « 1 seconde après », « 10 ans plus tard »)")
+    time_label: str = Field(description="Repère temporel de la scène (heure précise « 10h47 » ou « Jour 3 »), sert aussi de chapitre")
     narration: str = Field(description="Texte lu par le narrateur pour cette scène")
     shots: list[AnimShot] = Field(description="Plans animés successifs de la scène, un toutes les 2 à 4 secondes")
     keywords: list[str] = Field(default_factory=list, description="2 à 4 mots de la narration à surligner en jaune")
@@ -116,6 +116,10 @@ class VideoScript(BaseModel):
     thumbnail_thoughts: list[str] = Field(default_factory=list, description=
         "1 à 8 pensées très courtes (1 à 3 mots) affichées en bulles : une par personnage secondaire, "
         "ou autour du héros s'il est seul")
+    thumbnail_prompt: str = Field("", description=
+        "En anglais : description de l'illustration de miniature (style viral, gros plans, émotions exagérées). "
+        "« the hero » à GAUCHE, l'autre personnage éventuel à DROITE, une bulle de pensée blanche VIDE par pensée")
+    thumbnail_other_label: str = Field("", description="Étiquette du 2e personnage (ex. « TA CRUSH », « TON PROF »), ou vide")
     thumbnail_shot: AnimShot = Field(description="Plan unique, très expressif, servant de fond à la miniature")
     next_episode_teaser: str = Field(description="La prochaine question annoncée en fin de vidéo")
 

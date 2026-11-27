@@ -142,6 +142,16 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     thumb = make_concept_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
                                    positions[:len(shot.chars)], thoughts,
                                    tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 120))
+    if tcfg.get("mode", "ai") == "ai" and getattr(script, "thumbnail_prompt", "") and os.environ.get("RUNWARE_API_KEY"):
+        try:  # miniature illustrée par IA, la miniature dessinée reste en secours (miniature_moteur.jpg)
+            from .thumbnail_ai import make_ai_thumbnail
+            thumb.replace(run_dir / "miniature_moteur.jpg")
+            thumb = make_ai_thumbnail(script.thumbnail_prompt, thoughts, script.thumbnail_other_label, work,
+                                      run_dir / "miniature.jpg", tcfg.get("width", 1280), tcfg.get("height", 720))
+        except Exception as exc:
+            log.warning("Miniature IA impossible (%s) : on garde la miniature dessinée", exc)
+            if not thumb.exists():
+                (run_dir / "miniature_moteur.jpg").replace(thumb)
     description = build_description(script, long_res["scene_starts"] if long_res else [], lang)
     short_desc = (f"{script.question}\n\n" +
                   ("" if not long_res else
