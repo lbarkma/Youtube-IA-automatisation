@@ -1,1647 +1,1504 @@
 {
   "question": "Et si tu pouvais lire dans les pensées pendant 24 heures ?",
-  "scenes": [
+  "scenes": [],
+  "short_scenes": [
     {
-      "time_label": "0 seconde",
-      "narration": "Tu te réveilles. Ta mère te sourit. Mais dans ta tête, tu l'entends penser : encore ces poubelles pas sorties. Pendant vingt-quatre heures, tu entends toutes les pensées. Et tu vas vite le regretter.",
+      "narration": "Et si tu pouvais lire dans les pensées pendant vingt-quatre heures ? Sept heures. Ton réveil sonne.",
       "shots": [
         {
           "bg": "bedroom",
-          "camera": "static",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "lamp",
           "chars": [
             {
               "role": "hero",
-              "action": "sit",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "mom",
-              "action": "talk",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "bedroom",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "shock",
+              "action": "think",
               "pos": "center",
-              "facing": "right",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
+          "focus": 0,
+          "items": [],
           "fx": [
             "question"
           ],
-          "props": [
-            {
-              "emoji": "🗑️",
-              "motion": "above_head",
-              "count": 1
-            }
-          ],
-          "label": ""
+          "thought": "brain",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "magic"
+          ]
         },
         {
-          "bg": "rays",
+          "bg": "black",
+          "framing": "wide",
           "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "shock",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "flash"
-          ],
-          "props": [
-            {
-              "emoji": "🧠",
-              "motion": "pop",
-              "count": 1
-            }
-          ],
-          "label": "24 HEURES"
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "24H",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "tick"
+          ]
         },
         {
-          "bg": "dark",
+          "bg": "bedroom_night",
+          "framing": "insert",
           "camera": "shake",
+          "mood": "lamp",
           "chars": [
             {
               "role": "hero",
-              "action": "scared",
-              "pos": "center",
-              "facing": "right",
+              "action": "sleep",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
-          "fx": [
-            "sweat"
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7:00"
+            }
           ],
-          "props": [],
-          "label": ""
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "07:00",
+          "sfx": [
+            "alarm"
+          ]
         }
       ],
       "keywords": [
         "pensées",
-        "vingt-quatre heures",
-        "regretter"
-      ],
-      "highlight": true
-    },
-    {
-      "time_label": "1 minute après",
-      "narration": "Cuisine. Ton père lit tranquille. Dans sa tête : j'espère qu'il ne verra pas la console cassée. Tu recraches tes céréales. Et ce n'est que le petit-déjeuner.",
-      "shots": [
-        {
-          "bg": "kitchen",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "eat",
-              "pos": "left",
-              "facing": "right",
-              "holding": "🥣"
-            },
-            {
-              "role": "dad",
-              "action": "sit",
-              "pos": "right",
-              "facing": "left",
-              "holding": "☕"
-            }
-          ],
-          "fx": [],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "kitchen",
-          "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "dad",
-              "action": "think",
-              "pos": "center",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "sweat"
-          ],
-          "props": [
-            {
-              "emoji": "🎮",
-              "motion": "shake",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "kitchen",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "shock",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "exclamation"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "console cassée",
-        "céréales"
-      ],
-      "highlight": false
-    },
-    {
-      "time_label": "1 heure plus tard",
-      "narration": "Dans le bus, quarante cerveaux hurlent en même temps. Le chauffeur a faim. Une dame chante dans sa tête. Ton crâne va exploser. Puis tu trouves le bouton volume.",
-      "shots": [
-        {
-          "bg": "street",
-          "camera": "scroll",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "idle",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "crowd",
-              "action": "talk",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "🚌",
-              "motion": "behind",
-              "count": 1
-            }
-          ],
-          "label": "40 VOIX"
-        },
-        {
-          "bg": "street",
-          "camera": "pan_right",
-          "chars": [
-            {
-              "role": "stranger",
-              "action": "think",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "grandma",
-              "action": "dance",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "🍔",
-              "motion": "above_head",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "red_alert",
-          "camera": "shake",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "scared",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "explosion"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "blue_rays",
-          "camera": "zoom_out",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "think",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "idea"
-          ],
-          "props": [
-            {
-              "emoji": "🔊",
-              "motion": "pop",
-              "count": 1
-            }
-          ],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "quarante cerveaux",
-        "exploser",
-        "bouton volume"
-      ],
-      "highlight": true
-    },
-    {
-      "time_label": "3 heures plus tard",
-      "narration": "Interro surprise. Le prof récite les réponses dans sa tête. Tu notes tout. Vingt sur vingt. Mais ton meilleur pote pense un truc qui te glace le sang.",
-      "shots": [
-        {
-          "bg": "school",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "sit",
-              "pos": "left",
-              "facing": "right",
-              "holding": "✏️"
-            },
-            {
-              "role": "teacher",
-              "action": "think",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "clock"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "school",
-          "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "celebrate",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "confetti"
-          ],
-          "props": [],
-          "label": "20/20"
-        },
-        {
-          "bg": "school",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "shock",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "friend",
-              "action": "think",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "exclamation"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "Interro surprise",
-        "Vingt sur vingt",
-        "glace le sang"
-      ],
-      "highlight": false
-    },
-    {
-      "time_label": "6 heures plus tard",
-      "narration": "Il pense : je ne lui ai jamais dit que je déménage. Il part dans un mois. Et juste après, ton crush passe. Elle pense à toi. Pour de vrai.",
-      "shots": [
-        {
-          "bg": "park",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "shock",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "friend",
-              "action": "sad",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "📦",
-              "motion": "above_head",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "park",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "cry",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "rain"
-          ],
-          "props": [],
-          "label": "1 MOIS"
-        },
-        {
-          "bg": "park",
-          "camera": "pan_left",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "love",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "girl",
-              "action": "walk",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "hearts"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "déménage",
-        "un mois",
-        "ton crush"
-      ],
-      "highlight": true
-    },
-    {
-      "time_label": "12 heures plus tard",
-      "narration": "Le soir, tu sais tout de tout le monde. Les faux compliments. Les vrais secrets. Tu pourrais devenir riche. Mais tu te sens terriblement seul.",
-      "shots": [
-        {
-          "bg": "living_room",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "mom",
-              "action": "talk",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "hero",
-              "action": "sit",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "dad",
-              "action": "talk",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "city_night",
-          "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "think",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "money"
-          ],
-          "props": [
-            {
-              "emoji": "💸",
-              "motion": "fall",
-              "count": 4
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "dark",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "sad",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "rain"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "vrais secrets",
-        "riche",
-        "seul"
-      ],
-      "highlight": false
-    },
-    {
-      "time_label": "24 heures plus tard",
-      "narration": "Minuit. Le silence revient. Ta mère demande : ça va ? Pour la première fois, tu ignores ce qu'elle pense. Et c'est génial. Prochain épisode : et si tu revivais la même journée en boucle ? Abonne-toi.",
-      "shots": [
-        {
-          "bg": "bedroom_night",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "lie",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "night"
-          ],
-          "props": [
-            {
-              "emoji": "🌙",
-              "motion": "float",
-              "count": 1
-            }
-          ],
-          "label": "MINUIT"
-        },
-        {
-          "bg": "bedroom_night",
-          "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "love",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "mom",
-              "action": "talk",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "hearts"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "rays",
-          "camera": "zoom_out",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "wave",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "stars"
-          ],
-          "props": [
-            {
-              "emoji": "⏰",
-              "motion": "orbit",
-              "count": 3
-            }
-          ],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "silence",
-        "génial",
-        "en boucle"
-      ],
-      "highlight": true
-    }
-  ],
-  "short_scenes": [
-    {
-      "narration": "Et si tu pouvais lire dans les pensées pendant vingt-quatre heures ? Tu ouvres les yeux. Ta mère te regarde.",
-      "shots": [
-        {
-          "bg": "rays",
-          "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "shock",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "flash"
-          ],
-          "props": [
-            {
-              "emoji": "🧠",
-              "motion": "pop",
-              "count": 1
-            }
-          ],
-          "label": "24 HEURES"
-        },
-        {
-          "bg": "bedroom",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "sit",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "mom",
-              "action": "idle",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "lire dans les pensées"
+        "vingt-quatre heures"
       ]
     },
     {
-      "narration": "Dans sa tête, une voix : encore en retard, celui-là. Mais sa bouche, elle, a dit bonjour mon chéri.",
+      "narration": "Ta mère entre en souriant. Mais tu entends sa voix dans ta tête : « Encore cette chambre en bazar. »",
       "shots": [
         {
           "bg": "bedroom",
-          "camera": "zoom_in",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "day",
           "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "mom",
+              "action": "wave",
+              "pos": "left",
+              "facing": "auto",
+              "move": "enter_left",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "backpack",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "bg": "bedroom",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
             {
               "role": "mom",
               "action": "angry",
-              "pos": "center",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "clock"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "bedroom",
-          "camera": "pan_right",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "idle",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "mom",
-              "action": "talk",
               "pos": "right",
               "facing": "left",
+              "move": "",
               "holding": ""
             }
           ],
-          "fx": [
-            "hearts"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "bedroom",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "shock",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "question"
-          ],
-          "props": [],
-          "label": ""
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "BAZAR",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "boing"
+          ]
         }
       ],
       "keywords": [
-        "encore en retard"
+        "bazar"
       ]
     },
     {
-      "narration": "Tu fixes ton chat. Lui pense uniquement : croquettes, croquettes, croquettes. Tu comprends que c'est réel.",
+      "narration": "Sa bouche n'a pas bougé. Tu n'as pas rêvé. Tu entends vraiment les pensées des gens.",
       "shots": [
-        {
-          "bg": "living_room",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "think",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "🐱",
-              "motion": "ground",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
         {
           "bg": "blue_rays",
-          "camera": "zoom_out",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "laugh",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "idea"
-          ],
-          "props": [
-            {
-              "emoji": "🍪",
-              "motion": "orbit",
-              "count": 3
-            }
-          ],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "croquettes",
-        "réel"
-      ]
-    },
-    {
-      "narration": "Petit-déjeuner. Ton père lit son journal. Dans sa tête : pourvu qu'il ne remarque pas sa console cassée.",
-      "shots": [
-        {
-          "bg": "kitchen",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "eat",
-              "pos": "left",
-              "facing": "right",
-              "holding": "🥣"
-            },
-            {
-              "role": "dad",
-              "action": "sit",
-              "pos": "right",
-              "facing": "left",
-              "holding": "📰"
-            }
-          ],
-          "fx": [],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "kitchen",
+          "framing": "extreme",
           "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "dad",
-              "action": "think",
-              "pos": "center",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "sweat"
-          ],
-          "props": [
-            {
-              "emoji": "🎮",
-              "motion": "shake",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "kitchen",
-          "camera": "closeup",
+          "mood": "",
           "chars": [
             {
               "role": "hero",
               "action": "shock",
               "pos": "center",
-              "facing": "right",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
+          "focus": 0,
+          "items": [],
           "fx": [
             "exclamation"
           ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "console cassée"
-      ]
-    },
-    {
-      "narration": "Tu cours vérifier. Écran fissuré. Tu reviens, tu le regardes. Il transpire. Tu souris. Tu sais tout.",
-      "shots": [
-        {
-          "bg": "bedroom",
-          "camera": "scroll",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "run",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "speed_lines"
-          ],
-          "props": [
-            {
-              "emoji": "🎮",
-              "motion": "pop",
-              "count": 1
-            }
-          ],
-          "label": ""
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "heartbeat"
+          ]
         },
         {
           "bg": "kitchen",
-          "camera": "pan_left",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "day",
           "chars": [
             {
               "role": "hero",
               "action": "point",
               "pos": "left",
-              "facing": "right",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             },
             {
               "role": "dad",
-              "action": "scared",
+              "action": "drink",
               "pos": "right",
-              "facing": "left",
-              "holding": ""
+              "facing": "auto",
+              "move": "",
+              "holding": "cup"
             }
           ],
-          "fx": [
-            "sweat"
+          "focus": 1,
+          "items": [
+            {
+              "name": "cup",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            }
           ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "Tu sais tout"
-      ]
-    },
-    {
-      "narration": "Dans le bus, c'est l'enfer. Quarante voix en même temps. Le chauffeur a faim. Un mec pense à sa copine.",
-      "shots": [
+          "fx": [],
+          "thought": "Café !",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "gulp"
+          ]
+        },
         {
-          "bg": "street",
-          "camera": "scroll",
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "day",
           "chars": [
             {
               "role": "hero",
-              "action": "idle",
-              "pos": "left",
-              "facing": "right",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "idea",
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "sparkle"
+          ]
+        }
+      ],
+      "keywords": [
+        "pas bougé",
+        "pensées"
+      ]
+    },
+    {
+      "narration": "Dans le bus, c'est l'enfer : cinquante voix en même temps. Le chauffeur pense à un burger. Ta voisine pense à son ex.",
+      "shots": [
+        {
+          "bg": "bus",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             },
             {
               "role": "crowd",
               "action": "talk",
               "pos": "right",
-              "facing": "left",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "🚌",
-              "motion": "behind",
-              "count": 1
-            }
-          ],
-          "label": "40 VOIX"
-        },
-        {
-          "bg": "street",
-          "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "stranger",
-              "action": "think",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "🍔",
-              "motion": "above_head",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "street",
-          "camera": "pan_right",
-          "chars": [
-            {
-              "role": "boy",
-              "action": "love",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
+          "focus": 0,
+          "items": [],
           "fx": [
-            "hearts"
+            "sweat",
+            "question"
           ],
-          "props": [],
-          "label": ""
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "bg": "bus",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "grandpa",
+              "action": "sit",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "burger",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "crunch"
+          ]
+        },
+        {
+          "bg": "bus_stop",
+          "framing": "medium",
+          "camera": "pan_left",
+          "mood": "",
+          "chars": [
+            {
+              "role": "girl",
+              "action": "sad",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "phone"
+            },
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bus",
+              "place": "drive_across",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "heart_broken",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "sad"
+          ]
         }
       ],
       "keywords": [
         "l'enfer",
-        "Quarante voix"
+        "cinquante voix"
       ]
     },
     {
-      "narration": "Tu te bouches les oreilles. Ça ne sert à rien. Puis tu respires, et tu apprends à baisser le volume.",
-      "shots": [
-        {
-          "bg": "red_alert",
-          "camera": "shake",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "scared",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "explosion"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "blue_rays",
-          "camera": "zoom_out",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "think",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "idea"
-          ],
-          "props": [
-            {
-              "emoji": "🔇",
-              "motion": "pop",
-              "count": 1
-            }
-          ],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "baisser le volume"
-      ]
-    },
-    {
-      "narration": "Au lycée, interro surprise. Le prof relit le corrigé dans sa tête. Question un : réponse B. Merci, monsieur.",
+      "narration": "Au collège, contrôle surprise de maths. Tu ne sais rien. Mais la première de la classe pense très fort.",
       "shots": [
         {
           "bg": "school",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "sit",
-              "pos": "left",
-              "facing": "right",
-              "holding": "✏️"
-            },
-            {
-              "role": "teacher",
-              "action": "idle",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "clock"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "school",
+          "framing": "wide",
           "camera": "zoom_in",
+          "mood": "",
           "chars": [
+            {
+              "role": "hero",
+              "action": "write",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
             {
               "role": "teacher",
-              "action": "think",
-              "pos": "center",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "📝",
-              "motion": "above_head",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "school",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "laugh",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "idea"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "interro surprise",
-        "réponse B"
-      ]
-    },
-    {
-      "narration": "Vingt sur vingt. Toute la classe est choquée. Toi, tu fais semblant d'être modeste.",
-      "shots": [
-        {
-          "bg": "school",
-          "camera": "shake",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "celebrate",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "crowd",
-              "action": "shock",
+              "action": "point",
               "pos": "right",
-              "facing": "left",
-              "holding": ""
+              "facing": "auto",
+              "move": "",
+              "holding": "paper"
             }
           ],
-          "fx": [
-            "confetti"
-          ],
-          "props": [],
-          "label": "20/20"
-        },
-        {
-          "bg": "school",
-          "camera": "closeup",
-          "chars": [
+          "focus": 0,
+          "items": [
             {
-              "role": "hero",
-              "action": "idle",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "stars"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "Vingt sur vingt",
-        "modeste"
-      ]
-    },
-    {
-      "narration": "À la cantine, ton crush passe. Tu tends l'oreille, en panique. Elle pense : il est mignon quand il mange.",
-      "shots": [
-        {
-          "bg": "school",
-          "camera": "pan_left",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "eat",
-              "pos": "left",
-              "facing": "right",
-              "holding": "🍟"
-            },
-            {
-              "role": "girl",
-              "action": "walk",
-              "pos": "right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "school",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "scared",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
+              "name": "paper",
+              "place": "on_desk",
+              "count": 1,
+              "label": "MATHS"
             }
           ],
           "fx": [
             "sweat"
           ],
-          "props": [],
-          "label": ""
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "08:30",
+          "sfx": [
+            "gulp"
+          ]
         },
         {
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "girl",
+              "action": "write",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "idea"
+          ],
+          "thought": "X = 4",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "contrôle surprise"
+      ]
+    },
+    {
+      "narration": "Tu recopies ses pensées, mot pour mot. Une heure plus tard, ta copie revient : vingt sur vingt.",
+      "shots": [
+        {
           "bg": "rays",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "write",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "scratch"
+          ]
+        },
+        {
+          "bg": "school",
+          "framing": "insert",
           "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "paper"
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "pop",
+              "count": 1,
+              "label": "20/20"
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "mot pour mot",
+        "vingt sur vingt"
+      ]
+    },
+    {
+      "narration": "Le prof te fixe. Dans sa tête : « Comment c'est possible ? »",
+      "shots": [
+        {
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "paper"
+            },
+            {
+              "role": "teacher",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "Comment ?",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "possible"
+      ]
+    },
+    {
+      "narration": "À la cantine, ton crush te regarde. Tu tends l'oreille. Dans sa tête, ton prénom.",
+      "shots": [
+        {
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "auto",
+              "move": "approach",
+              "holding": "burger"
+            },
+            {
+              "role": "girl",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "fries",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12:00",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "bg": "cafeteria",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "sunset",
           "chars": [
             {
               "role": "girl",
               "action": "love",
               "pos": "center",
               "facing": "left",
+              "move": "",
               "holding": ""
             }
           ],
+          "focus": 0,
+          "items": [],
           "fx": [
             "hearts"
           ],
-          "props": [],
-          "label": ""
+          "thought": "heart",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "aww"
+          ]
         }
       ],
       "keywords": [
         "ton crush",
-        "mignon"
+        "ton prénom"
       ]
     },
     {
-      "narration": "Tu t'étouffes avec ta frite. Elle rigole. Elle pense : trop mignon. Meilleure journée de ta vie.",
+      "narration": "Ton cœur explose. Puis la suite arrive : « Il y a de la sauce sur son menton. »",
       "shots": [
         {
-          "bg": "school",
-          "camera": "shake",
+          "bg": "park",
+          "framing": "medium",
+          "camera": "zoom_out",
+          "mood": "dream",
           "chars": [
             {
               "role": "hero",
-              "action": "shock",
-              "pos": "left",
-              "facing": "right",
-              "holding": "🍟"
-            },
-            {
-              "role": "girl",
-              "action": "laugh",
-              "pos": "right",
-              "facing": "left",
+              "action": "love",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
-          "fx": [
-            "exclamation"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "rays",
-          "camera": "zoom_out",
-          "chars": [
+          "focus": 0,
+          "items": [
             {
-              "role": "hero",
-              "action": "dance",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
+              "name": "heart",
+              "place": "rise",
+              "count": 5,
+              "label": ""
             }
           ],
           "fx": [
             "hearts",
             "confetti"
           ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "Meilleure journée"
-      ]
-    },
-    {
-      "narration": "Puis ton meilleur pote s'assoit. Il sourit. Mais dans sa tête : je dois lui dire que je déménage.",
-      "shots": [
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "sparkle"
+          ]
+        },
         {
-          "bg": "park",
+          "bg": "cafeteria",
+          "framing": "over_shoulder",
           "camera": "static",
+          "mood": "",
           "chars": [
             {
               "role": "hero",
-              "action": "sit_talk",
+              "action": "idle",
               "pos": "left",
               "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "girl",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "Sauce !",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "laugh"
+          ]
+        },
+        {
+          "bg": "cafeteria",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "thud"
+          ]
+        }
+      ],
+      "keywords": [
+        "cœur explose",
+        "sauce"
+      ]
+    },
+    {
+      "narration": "Ton meilleur pote rigole avec toi. Mais il pense : « Surtout, ne rien lui dire. »",
+      "shots": [
+        {
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             },
             {
               "role": "friend",
-              "action": "sit",
+              "action": "laugh",
               "pos": "right",
-              "facing": "left",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "backpack",
+              "place": "ground",
+              "count": 2,
+              "label": ""
+            }
+          ],
           "fx": [],
-          "props": [],
-          "label": ""
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "laugh"
+          ]
         },
         {
-          "bg": "park",
+          "bg": "hallway",
+          "framing": "closeup",
           "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "friend",
-              "action": "sad",
-              "pos": "center",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [],
-          "props": [
-            {
-              "emoji": "📦",
-              "motion": "above_head",
-              "count": 1
-            }
-          ],
-          "label": ""
-        },
-        {
-          "bg": "dark",
-          "camera": "closeup",
+          "mood": "danger",
           "chars": [
             {
               "role": "hero",
-              "action": "shock",
-              "pos": "center",
-              "facing": "right",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "look_around",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
+          "focus": 1,
+          "items": [],
           "fx": [
-            "flash"
+            "exclamation"
           ],
-          "props": [],
-          "label": ""
+          "thought": "Chut !",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "heartbeat"
+          ]
         }
       ],
       "keywords": [
         "meilleur pote",
-        "déménage"
+        "ne rien lui dire"
       ]
     },
     {
-      "narration": "Il part dans un mois. Il n'ose pas te le dire. Tu le serres fort dans tes bras. Il ne comprend pas pourquoi.",
+      "narration": "Ne rien te dire ? Toute la journée, il chuchote dans ton dos. Il cache son téléphone dès que tu approches.",
       "shots": [
         {
-          "bg": "park",
-          "camera": "closeup",
+          "bg": "dark",
+          "framing": "extreme",
+          "camera": "zoom_in",
+          "mood": "danger",
           "chars": [
             {
               "role": "hero",
-              "action": "cry",
+              "action": "angry",
               "pos": "center",
-              "facing": "right",
+              "facing": "auto",
+              "move": "",
               "holding": ""
             }
           ],
+          "focus": 0,
+          "items": [],
           "fx": [
-            "rain"
+            "question"
           ],
-          "props": [],
-          "label": "1 MOIS"
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "impact"
+          ]
         },
         {
-          "bg": "park",
-          "camera": "zoom_out",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "pan_left",
+          "mood": "",
           "chars": [
             {
               "role": "hero",
-              "action": "love",
-              "pos": "center_left",
+              "action": "sneak",
+              "pos": "far_left",
               "facing": "right",
+              "move": "",
               "holding": ""
             },
             {
               "role": "friend",
-              "action": "shock",
-              "pos": "center_right",
-              "facing": "left",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "question"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "un mois",
-        "dans tes bras"
-      ]
-    },
-    {
-      "narration": "Le soir, ta famille parle. Tu entends tout. Les inquiétudes de ta mère. Les doutes de ton père. Tu les regardes autrement.",
-      "shots": [
-        {
-          "bg": "living_room",
-          "camera": "static",
-          "chars": [
-            {
-              "role": "mom",
-              "action": "think",
-              "pos": "left",
-              "facing": "right",
-              "holding": ""
-            },
-            {
-              "role": "hero",
-              "action": "sit",
+              "action": "talk",
               "pos": "center",
               "facing": "right",
+              "move": "",
               "holding": ""
             },
             {
-              "role": "dad",
-              "action": "think",
+              "role": "boy",
+              "action": "laugh",
               "pos": "right",
               "facing": "left",
+              "move": "",
               "holding": ""
             }
           ],
-          "fx": [
-            "night"
-          ],
-          "props": [],
-          "label": ""
-        },
-        {
-          "bg": "living_room",
-          "camera": "closeup",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "sad",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
+          "focus": 1,
+          "items": [],
           "fx": [],
-          "props": [
-            {
-              "emoji": "❤️",
-              "motion": "float",
-              "count": 2
-            }
-          ],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "inquiétudes",
-        "autrement"
-      ]
-    },
-    {
-      "narration": "Minuit. Silence total. Le pouvoir disparaît. Et toi, tu as appris qu'on ne dit presque jamais ce qu'on pense.",
-      "shots": [
-        {
-          "bg": "bedroom_night",
-          "camera": "zoom_in",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "lie",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "night"
-          ],
-          "props": [
-            {
-              "emoji": "🌙",
-              "motion": "float",
-              "count": 1
-            }
-          ],
-          "label": "MINUIT"
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "15:00",
+          "sfx": [
+            "ooh"
+          ]
         },
         {
-          "bg": "blue_rays",
-          "camera": "pan_right",
-          "chars": [
-            {
-              "role": "hero",
-              "action": "think",
-              "pos": "center",
-              "facing": "right",
-              "holding": ""
-            }
-          ],
-          "fx": [
-            "stars"
-          ],
-          "props": [],
-          "label": ""
-        }
-      ],
-      "keywords": [
-        "Silence total",
-        "ce qu'on pense"
-      ]
-    },
-    {
-      "narration": "Et toi, tu voudrais entendre les pensées de qui ? Dis-le en commentaire. Abonne-toi pour la suite.",
-      "shots": [
-        {
-          "bg": "rays",
-          "camera": "closeup",
+          "bg": "street",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "sunset",
           "chars": [
             {
               "role": "hero",
               "action": "point",
-              "pos": "center",
-              "facing": "right",
+              "pos": "left",
+              "facing": "auto",
+              "move": "approach",
               "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "run",
+              "pos": "right",
+              "facing": "right",
+              "move": "exit_right",
+              "holding": "phone"
             }
           ],
+          "focus": 1,
+          "items": [],
           "fx": [
-            "question"
+            "speed_lines"
           ],
-          "props": [],
-          "label": ""
-        },
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "chuchote",
+        "téléphone"
+      ]
+    },
+    {
+      "narration": "Le soir, tu débarques chez lui pour enfin savoir. Tu ouvres la porte.",
+      "shots": [
         {
-          "bg": "rays",
-          "camera": "zoom_out",
+          "bg": "city_night",
+          "framing": "medium",
+          "camera": "scroll",
+          "mood": "night",
           "chars": [
             {
               "role": "hero",
-              "action": "wave",
+              "action": "walk",
               "pos": "center",
               "facing": "right",
+              "move": "",
               "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "rain"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "20:00",
+          "sfx": [
+            "wind"
+          ]
+        },
+        {
+          "bg": "city_night",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "push",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "door",
+              "place": "big",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "door",
+            "drumroll"
+          ]
+        }
+      ],
+      "keywords": [
+        "savoir"
+      ]
+    },
+    {
+      "narration": "Surprise ! Tes potes, ta famille, un gâteau géant. C'est ton anniversaire, et tu l'avais oublié.",
+      "shots": [
+        {
+          "bg": "living_room",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "mom",
+              "action": "clap",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "crowd",
+              "action": "cheer",
+              "pos": "far_right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cake",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "gift",
+              "place": "ground",
+              "count": 3,
+              "label": ""
             }
           ],
           "fx": [
             "confetti"
           ],
-          "props": [
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "cheer",
+            "pop"
+          ]
+        },
+        {
+          "bg": "living_room",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "lamp",
+          "chars": [
             {
-              "emoji": "🔔",
-              "motion": "pop",
-              "count": 1
+              "role": "hero",
+              "action": "cry",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "hug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
             }
           ],
-          "label": ""
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "confetti",
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "aww"
+          ]
         }
       ],
       "keywords": [
-        "en commentaire",
+        "Surprise",
+        "anniversaire"
+      ]
+    },
+    {
+      "narration": "Vingt-trois heures cinquante-neuf. Ton pouvoir va s'éteindre. Ton chat te fixe depuis le lit.",
+      "shots": [
+        {
+          "bg": "bedroom_night",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "23:59"
+            },
+            {
+              "name": "cat",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "clock"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "23:59",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "bg": "bedroom_night",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "danger",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cat",
+              "place": "big",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "pouvoir",
+        "ton chat"
+      ]
+    },
+    {
+      "narration": "Dernière pensée captée, la sienne : « Plus que dix secondes. Ensuite, on passe à l'attaque. »",
+      "shots": [
+        {
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "cat",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "gulp"
+          ]
+        },
+        {
+          "bg": "black",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "10",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "bg": "bedroom_night",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "fall",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cat",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation",
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "00:00",
+          "sfx": [
+            "boom"
+          ]
+        }
+      ],
+      "keywords": [
+        "dix secondes",
+        "l'attaque"
+      ]
+    },
+    {
+      "narration": "Toi, tu lirais dans la tête de qui en premier ? Abonne-toi pour la suite.",
+      "shots": [
+        {
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "point",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "brain",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "bg": "street",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "wave",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "wave",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "bell"
+          ]
+        }
+      ],
+      "keywords": [
+        "de qui",
         "Abonne-toi"
       ]
     }
   ],
-  "youtube_title": "Et si tu pouvais lire dans les pensées pendant 24 heures ?",
-  "youtube_description": "Pendant vingt-quatre heures, tu entends tout ce que les gens pensent vraiment. Ta mère, ton père, ton prof, ton crush... et ton meilleur pote qui te cache un secret énorme. Une journée qui commence comme un rêve et qui va tout changer. Et toi, tu voudrais entendre les pensées de qui ?\n\n0:00 Introduction\n\n#EtSi #Telepathie #Ifstorm",
+  "youtube_title": "Et si tu lisais dans les pensées pendant 24 heures ?",
+  "youtube_description": "Un matin, tu entends tout ce que les gens pensent. Ta mère, ton prof, ton crush, ton meilleur pote. Pendant vingt-quatre heures, plus aucun secret ne t'échappe. Mais certaines pensées, tu aurais préféré ne jamais les entendre. Et la dernière va te glacer le sang.\n\n0:00 Introduction\n\n#EtSi #Ifstorm #LireDansLesPensées",
   "tags": [
     "et si",
+    "ifstorm",
     "lire dans les pensées",
     "télépathie",
+    "pouvoir",
     "super pouvoir",
-    "scénario",
-    "what if",
-    "ifstorm",
     "24 heures",
     "histoire",
-    "pouvoir mental",
-    "pensées",
-    "imagination",
+    "scénario",
+    "et si tu pouvais",
+    "shorts",
     "animation",
-    "storytime"
+    "storytime",
+    "collège",
+    "pensées"
   ],
   "short_title": "Et si tu pouvais lire dans les pensées pendant 24h ? #Shorts",
   "thumbnail_text": "J'ENTENDS TOUT",
   "thumbnail_shot": {
-    "bg": "rays",
-    "camera": "closeup",
+    "bg": "school",
+    "framing": "closeup",
+    "camera": "zoom_in",
+    "mood": "danger",
     "chars": [
       {
         "role": "hero",
         "action": "shock",
         "pos": "center",
-        "facing": "right",
+        "facing": "auto",
+        "move": "",
         "holding": ""
+      }
+    ],
+    "focus": 0,
+    "items": [
+      {
+        "name": "brain",
+        "place": "above_head",
+        "count": 1,
+        "label": ""
       }
     ],
     "fx": [
       "flash",
       "exclamation"
     ],
-    "props": [
-      {
-        "emoji": "🧠",
-        "motion": "above_head",
-        "count": 1
-      }
-    ],
-    "label": ""
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "24H",
+    "sfx": []
   },
-  "next_episode_teaser": "Et si tu revivais la même journée en boucle ?"
+  "next_episode_teaser": "Et si tu pouvais remonter le temps de dix minutes, une seule fois ?"
 }
