@@ -138,15 +138,20 @@ def _ask_claude_for_ideas(cfg: Config, history: list[dict], trends: list[str]) -
     done = "\n".join(f"- {h['question']}" for h in history[-200:]) or "(aucun)"
     trend_txt = "\n".join(f"- {t}" for t in trends) or "(aucune)"
     if lang == "fr":
-        prompt = f"""Propose {n} sujets de vidéos au format « Et si… ? » : des scénarios hypothétiques
-scientifiques ou historiques, spectaculaires, plausibles à expliquer, qui donnent envie de cliquer.
+        prompt = f"""Propose {n} sujets de vidéos au format « Et si… ? » vécus par le spectateur (« tu »),
+qui donnent immédiatement envie de cliquer, comme les chaînes « Et si » à succès.
 
 Règles :
-- Chaque question commence par « Et si » et finit par « ? », 12 mots maximum.
-- Varie les domaines : astronomie, géologie, biologie, physique, histoire, technologie, corps humain.
-- Le scénario doit permettre une escalade dans le temps (secondes → heures → années → millénaires).
+- Chaque question commence par « Et si » et finit par « ? », 12 mots maximum, avec « tu », « ta », « ton ».
+- Varie les familles (environ 1 sur 3 chacune) :
+  1. relations : toi + ta crush / ton meilleur pote / ta famille / ton prof (« Et si ta crush entendait tes pensées ? »,
+     « Et si toi et ton pote échangiez de corps pendant 24 h ? ») ;
+  2. défis dans le temps, racontés en « Jour 1 » → « Jour 10 » (« Et si tu vivais 30 jours sans téléphone ? ») ;
+  3. pouvoirs et scénarios fous ou scientifiques dans ta vie de tous les jours (« Et si tu pouvais arrêter le temps ? »).
+- Situations du quotidien d'ado/jeune adulte (lycée, maison, soirée, vacances), tous publics : jamais de nudité,
+  de sous-entendu sexuel, de toilettes, de drame réel ni de personne réelle.
 - N'en propose AUCUN proche de ceux déjà traités.
-- Si une tendance du jour inspire un bon scénario, tu peux t'en servir (pas obligatoire, jamais de drame réel ni de personne réelle).
+- Si une tendance du jour inspire un bon scénario, tu peux t'en servir (facultatif).
 
 Sujets déjà traités :
 {done}
@@ -154,15 +159,19 @@ Sujets déjà traités :
 Tendances du jour (inspiration facultative) :
 {trend_txt}"""
     else:
-        prompt = f"""Suggest {n} "What if…?" video topics: hypothetical scientific or historical scenarios,
-spectacular, explainable, highly clickable.
+        prompt = f"""Suggest {n} "What if…?" video topics lived by the viewer ("you"), instantly clickable,
+like successful "What if" channels.
 
 Rules:
-- Each question starts with "What if" and ends with "?", 12 words max.
-- Vary the fields: astronomy, geology, biology, physics, history, technology, human body.
-- The scenario must allow escalation through time (seconds → hours → years → millennia).
+- Each question starts with "What if" and ends with "?", 12 words max, using "you" / "your".
+- Vary the families (about 1 in 3 each):
+  1. relationships: you + your crush / best friend / family / teacher;
+  2. time challenges told as "Day 1" → "Day 10" ("What if you lived 30 days without a phone?");
+  3. powers and crazy or scientific scenarios in your everyday life ("What if you could stop time?").
+- Everyday teen/young adult situations (school, home, parties, holidays), family friendly: never nudity,
+  sexual innuendo, toilets, real tragedies or real people.
 - Propose NONE close to topics already covered.
-- If a trend of the day inspires a good scenario you may use it (optional; never real tragedies or real people).
+- If a trend of the day inspires a good scenario you may use it (optional).
 
 Already covered:
 {done}

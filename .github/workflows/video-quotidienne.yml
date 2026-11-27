@@ -2,10 +2,10 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # Une vidéo tous les 2 jours à 15:00 UTC (16h à Paris en hiver, 17h en été) :
-    # ~15 vidéos/mois, ce que permet le forfait ElevenLabs Creator avec la voix Multilingual v2.
-    # Avec le forfait Pro : "0 15 * * *" (tous les jours). Pour 2 vidéos/jour, ajoute une 2e ligne cron.
-    - cron: "0 15 */2 * *"
+    # 1 Short par jour, généré à 14:00 UTC (15h à Paris en hiver) pour être prêt à mettre en ligne
+    # en fin d'après-midi. La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, dimanche).
+    # Budget ElevenLabs Creator (100 000 crédits/mois) : ~30 Shorts de 90 s (~50 000) + ~4 longues de 7 min (~40 000).
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

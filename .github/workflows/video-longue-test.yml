@@ -9,20 +9,20 @@ on:
   workflow_dispatch:
     inputs:
       question:
-        description: "Sujet"
+        description: "Sujet (vide = choix automatique)"
         type: string
-        default: "Et si tu pouvais lire dans les pensées de tout le monde ?"
+        default: ""
       minutes:
         description: "Durée visée de la vidéo longue (minutes)"
         type: string
-        default: "10"
+        default: "7"
       voix:
         description: "Voix ElevenLabs (Hugo par défaut)"
         type: string
         default: "3Tp5mYhT9wrfnry9pzvV"
-  push:
-    branches: [claude/project-thread-3pt8xl]
-    paths: [.github/workflows/video-longue-test.yml]
+  schedule:
+    # 1 vidéo longue par semaine, le samedi à 12:00 UTC, prête pour le dimanche
+    - cron: "0 12 * * 6"
 
 permissions:
   contents: write
@@ -44,7 +44,7 @@ jobs:
       PUBLISH_MODE: manual
       ETSI_STAGE: prepare
       ETSI__SCRIPT__SHORTS_ONLY: "false"
-      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes || '10' }}
+      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes || '7' }}
       ETSI__SCRIPT__SHORT_MAX_SECONDS: "90"
       ETSI__LLM__MAX_TOKENS: "128000"
     steps:
@@ -61,9 +61,10 @@ jobs:
       - name: Script, voix et SPEC
         id: gen
         env:
-          QUESTION: ${{ inputs.question || 'Et si tu pouvais lire dans les pensées de tout le monde ?' }}
+          QUESTION: ${{ inputs.question }}
         run: |
-          python -m etsi run --no-upload --question "$QUESTION"
+          if [ -n "$QUESTION" ]; then python -m etsi run --no-upload --question "$QUESTION"
+          else python -m etsi run --no-upload; fi
           d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
           echo "run_name=$(basename "$d")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -172,6 +173,6 @@ jobs:
           cp "$d/short.mp4" "$d"/miniature*.jpg "$d/script.json" "$d/a_copier.txt" "$d/metadata.json" "$o/"
           git config user.name "etsi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -f "$o"
+          git add -A -f "$o"; git add data/history.json data/idees.txt 2>/dev/null || true
           git commit -m "Vidéo longue : rendu"
           git pull --rebase --autostash -q && git push
