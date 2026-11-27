@@ -302,12 +302,14 @@ const titleG = el('g', {}, hud);
 (function buildTitle() {
   const title = (SPEC.title || '').toUpperCase().replace(/\s+([?!:;»])/g, '\u00a0$1').replace(/([«])\s+/g, '$1\u00a0');
   if (!title) return;
-  const maxChars = PORTRAIT ? 20 : 40, words = title.split(' '), lines = [];
-  let cur = '';
-  for (const w of words) { if ((cur + ' ' + w).trim().length > maxChars && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
-  if (cur) lines.push(cur);
-  const fs = PORTRAIT ? 66 : 54, y0 = PORTRAIT ? 190 : 80;
-  lines.slice(0, 3).forEach((l, i) => txt(titleG, W / 2, y0 + i * fs * 1.15, l, fs, i === lines.length - 1 && lines.length > 1 ? '#37e0d2' : '#fff', { class: 'cap', 'stroke-width': 12 }));
+  const wrap = maxChars => { const lines = []; let cur = '';
+    for (const w of title.split(' ')) { if ((cur + ' ' + w).trim().length > maxChars && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
+    if (cur) lines.push(cur); return lines; };
+  // jusqu'à 3 lignes : si le titre est long, on élargit la ligne et on réduit la police
+  let maxChars = PORTRAIT ? 20 : 40, lines = wrap(maxChars);
+  while (lines.length > 3 && maxChars < (PORTRAIT ? 34 : 70)) lines = wrap(++maxChars);
+  const fs = Math.round((PORTRAIT ? 66 : 54) * Math.min(1, (PORTRAIT ? 20 : 40) / maxChars)), y0 = PORTRAIT ? 190 : 80;
+  lines.forEach((l, i) => txt(titleG, W / 2, y0 + i * fs * 1.15, l, fs, i === lines.length - 1 && lines.length > 1 ? '#37e0d2' : '#fff', { class: 'cap', 'stroke-width': 12 }));
 })();
 const sub = txt(hud, W / 2, 0, '', PORTRAIT ? 100 : 80, '#fff', { class: 'cap', 'stroke-width': 16 });
 const WORDS = SPEC.words || [];

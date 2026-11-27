@@ -41,7 +41,7 @@ def make_thumbnail(background: Path, text: str, out: Path, width: int = 1280, he
         font = ImageFont.truetype(font_path, size) if font_path else ImageFont.load_default()
         box_w, box_h = (width * 0.56, height * 0.85) if side == "left" else (width * 0.9, height * 0.55)
         chars = int((14 if side != "left" else 8) * 150 / size)
-        lines = textwrap.wrap(text, width=max(5, chars))[:4]
+        lines = textwrap.wrap(text, width=max(5, chars), break_long_words=False)[:4]
         widths = [draw.textlength(l, font=font) for l in lines]
         if (max(widths) <= box_w and len(lines) * size * 1.1 <= box_h) or size < 50 or not font_path:
             break
