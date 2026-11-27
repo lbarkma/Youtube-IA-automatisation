@@ -100,13 +100,17 @@ MÉTADONNÉES (en français) :
   « 0:00 Titre » ne mettant QUE « 0:00 » pour le premier (les autres horodatages seront ajoutés automatiquement,
   donc écris uniquement la ligne « 0:00 Introduction »), puis 3 hashtags.
 - tags : 10 à 15 mots-clés.
-- thumbnail_text : 1 à 3 mots en MAJUSCULES (jamais plus de 4). Ils complètent le titre sans le répéter et créent
-  une question que seule la vidéo résout (ex. « LUI, RIEN. », « 50 000 € », « ELLE PENSE ÇA ?! »).
-- thumbnail_bubble : ce que révèle (ou cache) une bulle de pensée au-dessus du personnage principal,
-  très court : « ??? », « !!! », « CENSURÉ », un montant… ou "" si la bulle n'apporte rien.
-- thumbnail_shot : un plan unique ultra lisible sur téléphone : le héros avec une émotion forte (action shock,
-  scared ou celebrate), au plus un second personnage qui porte le mystère, un fond saturé et contrasté
-  (red_alert, blue_rays, rays ou un décor coloré ; jamais dark, black ou plain), un seul objet dessiné fort.
+MINIATURE : elle est vue AVANT le titre, par quelqu'un qui fait défiler. Elle doit se comprendre seule,
+sans le titre : en une seconde on voit le pouvoir ou la situation, et on a envie de savoir la suite.
+- thumbnail_text : 1 à 3 mots en MAJUSCULES qui nomment le concept du point de vue du héros
+  (ex. pour lire dans les pensées : « J'ENTENDS TOUT », « IL MENT », « TROP DE VOIX ») ; jamais une
+  référence que seul le titre explique.
+- thumbnail_thoughts : 1 à 8 pensées très courtes (1 à 3 mots) qui MONTRENT le concept et intriguent
+  (ex. « MENTEUR », « VIRÉ. », « JE L'AIME », « ??? »). Une par personnage secondaire, dans l'ordre des
+  personnages ; si le héros est seul, elles l'entourent (6 à 8 bulles = il est submergé).
+- thumbnail_shot : plan unique avec le héros (rôle hero) et une émotion forte (shock, scared, celebrate…),
+  0 à 4 personnages secondaires aux émotions variées, un fond saturé et contrasté (blue_rays, rays,
+  red_alert ou un décor coloré ; jamais dark, black ou plain). Pas d'objet qui encombre.
 Les narrations sont en français, sans indications scéniques ni emojis, nombres écrits en toutes lettres
 quand c'est plus naturel à l'oral.""",
     "en": """Write the full video for the question: "{question}"
@@ -135,13 +139,17 @@ METADATA (in English):
 - youtube_description: 3 to 5 catchy sentences, a blank line, then only the line "0:00 Intro"
   (other chapter timestamps are added automatically), then 3 hashtags.
 - tags: 10 to 15 keywords.
-- thumbnail_text: 1 to 3 words in CAPITALS (never more than 4). They complement the title without repeating it and
-  open a question only the video answers (e.g. "NOT HIM.", "$50,000", "SHE THINKS THAT?!").
-- thumbnail_bubble: what a thought bubble above the main character reveals (or hides), very short: "???", "!!!",
-  "CENSORED", an amount… or "" if a bubble adds nothing.
-- thumbnail_shot: one shot readable on a phone: the hero with a strong emotion (action shock, scared or celebrate),
-  at most one second character carrying the mystery, a saturated high-contrast background (red_alert, blue_rays,
-  rays or a colourful set; never dark, black or plain), one strong drawn object.
+THUMBNAIL: it is seen BEFORE the title, by someone scrolling. It must make sense on its own, without the
+title: in one second the viewer sees the power or the situation and wants to know more.
+- thumbnail_text: 1 to 3 words in CAPITALS naming the concept from the hero's point of view
+  (e.g. for mind reading: "I HEAR EVERYTHING", "HE'S LYING", "TOO MANY VOICES"); never a reference only the
+  title explains.
+- thumbnail_thoughts: 1 to 8 very short thoughts (1 to 3 words) that SHOW the concept and intrigue
+  (e.g. "LIAR", "FIRED.", "I LOVE HIM", "???"). One per secondary character, in character order; if the hero
+  is alone, they surround him (6 to 8 bubbles = overwhelmed).
+- thumbnail_shot: one shot with the hero (role hero) showing a strong emotion (shock, scared, celebrate…),
+  0 to 4 secondary characters with varied emotions, a saturated high-contrast background (blue_rays, rays,
+  red_alert or a colourful set; never dark, black or plain). No clutter.
 Narration without stage directions or emojis.""",
 }
 
@@ -228,8 +236,8 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
             youtube_description="Une seconde, une heure, un an : voici ce qui arriverait vraiment.\n\n0:00 Introduction\n\n#etsi #science #scenario",
             tags=["et si", "science", "terre", "scénario", "hypothèse"],
             short_title=f"{question} #Shorts",
-            thumbnail_text="ELLE S'ARRÊTE",
-            thumbnail_bubble="!!!",
+            thumbnail_text="LA TERRE S'ARRÊTE",
+            thumbnail_thoughts=["AU SECOURS", "JE VOLE !", "???"],
             next_episode_teaser="Et si la Lune disparaissait ?",
         )
     else:
@@ -249,8 +257,8 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
             youtube_description="One second, one hour, one year: here is what would really happen.\n\n0:00 Intro\n\n#whatif #science #scenario",
             tags=["what if", "science", "earth", "scenario", "hypothetical"],
             short_title=f"{question} #Shorts",
-            thumbnail_text="IT STOPS",
-            thumbnail_bubble="!!!",
+            thumbnail_text="EARTH STOPS",
+            thumbnail_thoughts=["HELP", "I'M FLYING!", "???"],
             next_episode_teaser="What if the Moon disappeared?",
         )
     return VideoScript(question=question, scenes=scenes, short_scenes=shorts, thumbnail_shot=thumb, **meta)

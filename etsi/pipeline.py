@@ -12,7 +12,7 @@ from .config import Config, resolve
 from .models import AudioSegment, VideoScript
 from .render import render_animated
 from .scriptwriter import demo_script, write_script
-from .thumbnail import make_thumbnail
+from .thumbnail import make_concept_thumbnail
 from .utils import log, slugify, write_json
 from .voice import get_voice, narrate
 
@@ -126,17 +126,22 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
 
     tcfg = cfg.section("thumbnail")
     shot = script.thumbnail_shot.model_copy(deep=True)
-    # Plan large rendu en haute définition puis recadré : personnages grands à droite, texte à gauche,
-    # bulle de pensée au-dessus du personnage le plus à droite (le second personnage, qui porte le mystère).
+    # Miniature « concept » qui se comprend sans le titre : plan large rendu en haute définition,
+    # héros au centre, autres personnages autour avec leurs pensées dans des bulles, 1 à 3 mots en bas.
     shot.framing, shot.camera, shot.focus = "wide", "static", 0
-    shot.chars = shot.chars[:2]
-    for c, pos in zip(shot.chars, ["far_right"] if len(shot.chars) == 1 else ["right", "far_right"]):
+    hero = [c for c in shot.chars if c.role == "hero"][:1]
+    shot.chars = (hero + [c for c in shot.chars if c.role != "hero"])[:5]
+    layout = {1: ["center"], 2: ["left", "right"], 3: ["center", "left", "right"],
+              4: ["center", "far_left", "left", "right"], 5: ["center", "far_left", "left", "right", "far_right"]}
+    positions = layout.get(len(shot.chars), ["center"])
+    for c, pos in zip(shot.chars, positions):
         c.pos = pos
-    shot.label = shot.big = shot.tag = ""
+    shot.label = shot.big = shot.tag = shot.thought = ""
     thumb_bg = render_still(shot, work / "thumb_bg.jpg", 2560, 1440)
-    thumb = make_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
-                           tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 150), side="left",
-                           bubble=getattr(script, "thumbnail_bubble", ""), crop=(0.30, 0.27, 0.62))
+    thoughts = list(getattr(script, "thumbnail_thoughts", []) or [])
+    thumb = make_concept_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
+                                   positions[:len(shot.chars)], thoughts,
+                                   tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 120))
     description = build_description(script, long_res["scene_starts"] if long_res else [], lang)
     short_desc = (f"{script.question}\n\n" +
                   ("" if not long_res else
