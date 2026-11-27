@@ -19,6 +19,9 @@ on:
         description: "Voix ElevenLabs (Hugo par défaut)"
         type: string
         default: "3Tp5mYhT9wrfnry9pzvV"
+  push:
+    branches: [claude/project-thread-3pt8xl]
+    paths: [.github/workflows/test-short.yml]
 
 permissions:
   contents: write
@@ -30,10 +33,10 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ inputs.voix }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}
       PUBLISH_MODE: manual
-      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue }}
-      ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale }}
+      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue || '1' }}
+      ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale || '90' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,7 +55,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Générer
         env:
-          QUESTION: ${{ inputs.question }}
+          QUESTION: ${{ inputs.question || 'Et si tu pouvais lire dans les pensées pendant 24 heures ?' }}
         run: python -m etsi run --no-upload --question "$QUESTION"
       - name: Enregistrer le rendu sur la branche
         run: |
