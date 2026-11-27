@@ -126,13 +126,17 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
 
     tcfg = cfg.section("thumbnail")
     shot = script.thumbnail_shot.model_copy(deep=True)
-    shot.framing, shot.camera, shot.focus = "medium", "static", 0  # plan moyen : le visage ne passe pas sous le texte
-    for c, pos in zip(shot.chars, ["far_right", "right", "center"]):  # personnages à droite, texte à gauche
+    # Plan large rendu en haute définition puis recadré : personnages grands à droite, texte à gauche,
+    # bulle de pensée au-dessus du personnage le plus à droite (le second personnage, qui porte le mystère).
+    shot.framing, shot.camera, shot.focus = "wide", "static", 0
+    shot.chars = shot.chars[:2]
+    for c, pos in zip(shot.chars, ["far_right"] if len(shot.chars) == 1 else ["right", "far_right"]):
         c.pos = pos
     shot.label = shot.big = shot.tag = ""
-    thumb_bg = render_still(shot, work / "thumb_bg.jpg", 1920, 1080)
+    thumb_bg = render_still(shot, work / "thumb_bg.jpg", 2560, 1440)
     thumb = make_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
-                           tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 150), side="left")
+                           tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 150), side="left",
+                           bubble=getattr(script, "thumbnail_bubble", ""), crop=(0.30, 0.27, 0.62))
     description = build_description(script, long_res["scene_starts"] if long_res else [], lang)
     short_desc = (f"{script.question}\n\n" +
                   ("" if not long_res else

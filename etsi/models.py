@@ -112,7 +112,9 @@ class VideoScript(BaseModel):
     youtube_description: str
     tags: list[str]
     short_title: str
-    thumbnail_text: str = Field(description="2 à 4 mots en MAJUSCULES pour la miniature")
+    thumbnail_text: str = Field(description="1 à 3 mots en MAJUSCULES pour la miniature, qui complètent le titre")
+    thumbnail_bubble: str = Field("", description="Texte très court (1 à 3 caractères ou mots, ex. « ??? ») dans une bulle "
+                                              "de pensée au-dessus du personnage, ou chaîne vide")
     thumbnail_shot: AnimShot = Field(description="Plan unique, très expressif, servant de fond à la miniature")
     next_episode_teaser: str = Field(description="La prochaine question annoncée en fin de vidéo")
 

@@ -100,8 +100,13 @@ MÉTADONNÉES (en français) :
   « 0:00 Titre » ne mettant QUE « 0:00 » pour le premier (les autres horodatages seront ajoutés automatiquement,
   donc écris uniquement la ligne « 0:00 Introduction »), puis 3 hashtags.
 - tags : 10 à 15 mots-clés.
-- thumbnail_text : 2 à 4 mots en MAJUSCULES, percutants (pas la question entière).
-- thumbnail_shot : un plan unique ultra expressif (le héros en gros plan ou en pleine action, un objet dessiné fort).
+- thumbnail_text : 1 à 3 mots en MAJUSCULES (jamais plus de 4). Ils complètent le titre sans le répéter et créent
+  une question que seule la vidéo résout (ex. « LUI, RIEN. », « 50 000 € », « ELLE PENSE ÇA ?! »).
+- thumbnail_bubble : ce que révèle (ou cache) une bulle de pensée au-dessus du personnage principal,
+  très court : « ??? », « !!! », « CENSURÉ », un montant… ou "" si la bulle n'apporte rien.
+- thumbnail_shot : un plan unique ultra lisible sur téléphone : le héros avec une émotion forte (action shock,
+  scared ou celebrate), au plus un second personnage qui porte le mystère, un fond saturé et contrasté
+  (red_alert, blue_rays, rays ou un décor coloré ; jamais dark, black ou plain), un seul objet dessiné fort.
 Les narrations sont en français, sans indications scéniques ni emojis, nombres écrits en toutes lettres
 quand c'est plus naturel à l'oral.""",
     "en": """Write the full video for the question: "{question}"
@@ -130,8 +135,13 @@ METADATA (in English):
 - youtube_description: 3 to 5 catchy sentences, a blank line, then only the line "0:00 Intro"
   (other chapter timestamps are added automatically), then 3 hashtags.
 - tags: 10 to 15 keywords.
-- thumbnail_text: 2 to 4 punchy words in CAPITALS (not the full question).
-- thumbnail_shot: one ultra-expressive shot (hero in closeup or in full action, one strong drawn object).
+- thumbnail_text: 1 to 3 words in CAPITALS (never more than 4). They complement the title without repeating it and
+  open a question only the video answers (e.g. "NOT HIM.", "$50,000", "SHE THINKS THAT?!").
+- thumbnail_bubble: what a thought bubble above the main character reveals (or hides), very short: "???", "!!!",
+  "CENSORED", an amount… or "" if a bubble adds nothing.
+- thumbnail_shot: one shot readable on a phone: the hero with a strong emotion (action shock, scared or celebrate),
+  at most one second character carrying the mystery, a saturated high-contrast background (red_alert, blue_rays,
+  rays or a colourful set; never dark, black or plain), one strong drawn object.
 Narration without stage directions or emojis.""",
 }
 
@@ -218,7 +228,8 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
             youtube_description="Une seconde, une heure, un an : voici ce qui arriverait vraiment.\n\n0:00 Introduction\n\n#etsi #science #scenario",
             tags=["et si", "science", "terre", "scénario", "hypothèse"],
             short_title=f"{question} #Shorts",
-            thumbnail_text="LA TERRE S'ARRÊTE",
+            thumbnail_text="ELLE S'ARRÊTE",
+            thumbnail_bubble="!!!",
             next_episode_teaser="Et si la Lune disparaissait ?",
         )
     else:
@@ -238,7 +249,8 @@ def demo_script(cfg: Config, question: str) -> VideoScript:
             youtube_description="One second, one hour, one year: here is what would really happen.\n\n0:00 Intro\n\n#whatif #science #scenario",
             tags=["what if", "science", "earth", "scenario", "hypothetical"],
             short_title=f"{question} #Shorts",
-            thumbnail_text="EARTH STOPS",
+            thumbnail_text="IT STOPS",
+            thumbnail_bubble="!!!",
             next_episode_teaser="What if the Moon disappeared?",
         )
     return VideoScript(question=question, scenes=scenes, short_scenes=shorts, thumbnail_shot=thumb, **meta)
