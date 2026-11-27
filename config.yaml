@@ -28,6 +28,7 @@ llm:
 
 script:
   target_minutes: 7                 # durée visée de la version longue
+  shorts_only: true                 # pour l'instant : uniquement des Shorts (pas de version longue)
   short_max_seconds: 150            # histoire verticale complète (Shorts YouTube : 3 min max, TikTok)
   seconds_per_shot: 3               # vidéo longue : un plan animé toutes les ~3 s (rythme TikTok)
   short_seconds_per_shot: 2.5       # vertical : un plan toutes les ~2,5 s
@@ -71,6 +72,7 @@ visuals:
 
 video:
   fps: 30
+  sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
   long:  { width: 1920, height: 1080, fps: 24 }   # 24 i/s : rendu ~20 % plus rapide pour 7 min
   short: { width: 1080, height: 1920 }
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image

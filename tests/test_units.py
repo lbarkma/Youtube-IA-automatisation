@@ -91,7 +91,8 @@ def test_anim_spec_splits_shots_on_words():
     assert all(a["end"] == b["start"] for a, b in zip(shots, shots[1:]))
     assert shots[2]["start"] == 3.35 and shots[0]["bg"] == "bedroom_night"
     caps = caption_groups(words, {"projete"})
-    assert caps[0]["w"] == "Tu es" and caps[1]["k"] == 1  # mot court collé + mot-clé sans accent
+    assert caps[0]["w"] == "Tu es projeté" and caps[0]["k"] == [2]  # phrase de 3 mots + mot-clé sans accent
+    assert caps[1]["w"] == "à 1600 km/h," and caps[2]["w"] == "toi."  # coupe sur la ponctuation
     assert any(c["k"] for c in caps if "1600" in c["w"])  # les chiffres sont toujours surlignés
 
 

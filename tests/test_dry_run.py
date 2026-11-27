@@ -12,23 +12,26 @@ from etsi.utils import media_duration
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg requis")
-@pytest.mark.parametrize("lang,animate", [("fr", True), ("en", False)])
-def test_full_dry_run(tmp_path, lang, animate):
+@pytest.mark.parametrize("lang,shorts_only", [("fr", True), ("en", False)])
+def test_full_dry_run(tmp_path, lang, shorts_only):
     cfg = load_config(environ={})
     cfg["channel"]["language"] = lang
     cfg["video"]["long"] = {"width": 640, "height": 360}
     cfg["video"]["short"] = {"width": 360, "height": 640}
     cfg["video"]["fps"] = 15
-    cfg["visuals"]["animate"]["enabled"] = animate
+    cfg["script"]["shorts_only"] = shorts_only
     cfg["topics"]["ideas_file"] = str(tmp_path / "idees.txt")
     cfg["topics"]["history_file"] = str(tmp_path / "history.json")
 
     result = run_pipeline(cfg, dry_run=True, output_root=str(tmp_path / "out"))
     meta = json.loads((tmp_path / "out" / "latest.json").read_text())
     assert meta["status"] == "generated"
-    for key in ("long", "short", "thumbnail"):
-        assert (tmp_path / "out").exists() and result["files"][key]
-    assert abs(media_duration(result["files"]["long"]) - result["durations"]["long"]) < 1.0
+    for key in ("short", "thumbnail") if shorts_only else ("long", "short", "thumbnail"):
+        assert result["files"][key]
+    if shorts_only:
+        assert result["files"]["long"] is None
+    else:
+        assert abs(media_duration(result["files"]["long"]) - result["durations"]["long"]) < 1.0
     assert not (tmp_path / "history.json").exists()  # le dry-run ne consomme pas de sujet
     sheet = (Path(result["run_dir"]) / "a_copier.txt").read_text(encoding="utf-8")
-    assert result["title"] in sheet and result["short_title"] in sheet
+    assert result["short_title"] in sheet and (shorts_only or result["title"] in sheet)

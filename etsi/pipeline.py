@@ -56,6 +56,11 @@ def build_description(script: VideoScript, scene_starts: list[float], lang: str)
 def copy_sheet(m: dict) -> str:
     """Fiche texte à copier-coller dans YouTube Studio pour une mise en ligne à la main."""
     sep = "\n" + "-" * 60 + "\n"
+    short = ("SHORT (fichier short.mp4)" + sep +
+             f"TITRE :\n{m['short_title']}\n\nDESCRIPTION :\n{m['short_description']}\n\n"
+             f"TAGS (séparés par des virgules) :\n{', '.join(m['tags'])}\n")
+    if not m.get("files", {}).get("long"):
+        return short
     return (
         "VIDÉO LONGUE (fichier video_longue.mp4, miniature miniature.jpg)" + sep +
         f"TITRE :\n{m['title']}\n\nDESCRIPTION :\n{m['description']}\n\n"
@@ -85,12 +90,15 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
 
     # 3. Voix off
     voice = get_voice(cfg, dry_run)
-    long_audio: list[AudioSegment] = narrate(voice, [s.narration for s in script.scenes], work / "audio", "long")
+    shorts_only = bool(cfg.get_path("script.shorts_only", False)) or not script.scenes
+    long_audio: list[AudioSegment] = ([] if shorts_only else
+                                      narrate(voice, [s.narration for s in script.scenes], work / "audio", "long"))
     short_audio: list[AudioSegment] = narrate(voice, [s.narration for s in script.short_scenes], work / "audio", "short")
 
     # 4. Animation 2D par code (moteur etsi/anim) + mixage voix/musique
-    long_res = render_animated(cfg, long_audio, [sc.shots for sc in script.scenes], [sc.keywords for sc in script.scenes],
-                               script.question, run_dir / "video_longue.mp4", work, vertical=False)
+    long_res = None if shorts_only else render_animated(
+        cfg, long_audio, [sc.shots for sc in script.scenes], [sc.keywords for sc in script.scenes],
+        script.question, run_dir / "video_longue.mp4", work, vertical=False)
     short_res = render_animated(cfg, short_audio, [sc.shots for sc in script.short_scenes],
                                 [sc.keywords for sc in script.short_scenes], script.question,
                                 run_dir / "short.mp4", work, vertical=True)
@@ -103,17 +111,18 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
 
     tcfg = cfg.section("thumbnail")
     shot = script.thumbnail_shot.model_copy(deep=True)
-    shot.camera = "zoom_in" if shot.camera == "closeup" else shot.camera
-    for c, pos in zip(shot.chars, ["right", "far_right", "center_right"]):  # personnages à droite, texte à gauche
+    shot.framing = "medium" if shot.framing in ("extreme", "insert") else shot.framing
+    for c, pos in zip(shot.chars, ["right", "far_right", "center"]):  # personnages à droite, texte à gauche
         c.pos = pos
-    shot.label = ""
+    shot.label = shot.big = shot.tag = ""
     thumb_bg = render_still(shot, work / "thumb_bg.jpg", 1920, 1080)
     thumb = make_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
                            tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 150), side="left")
-    description = build_description(script, long_res["scene_starts"], lang)
+    description = build_description(script, long_res["scene_starts"] if long_res else [], lang)
     short_desc = (f"{script.question}\n\n" +
-                  ("La version longue est sur la chaîne Ifstorm !" if lang == "fr" else "Long version on the channel!") +
-                  "\n\n#Shorts")
+                  ("" if not long_res else
+                   ("La version longue est sur la chaîne Ifstorm !\n\n" if lang == "fr" else "Long version on the channel!\n\n")) +
+                  "#Shorts")
     short_title = script.short_title if "#shorts" in script.short_title.lower() else f"{script.short_title} #Shorts"
     metadata = {
         "question": script.question,
@@ -123,8 +132,8 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
         "short_title": short_title[:100],
         "short_description": short_desc,
         "next_episode": script.next_episode_teaser,
-        "durations": {"long": round(long_res["duration"], 1), "short": round(short_res["duration"], 1)},
-        "files": {"long": long_res["path"], "short": short_res["path"], "thumbnail": str(thumb)},
+        "durations": {"long": round(long_res["duration"], 1) if long_res else 0, "short": round(short_res["duration"], 1)},
+        "files": {"long": long_res["path"] if long_res else None, "short": short_res["path"], "thumbnail": str(thumb)},
         "dry_run": dry_run,
         "mode": cfg["publish"]["mode"],
     }
@@ -139,8 +148,9 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
         from .youtube import upload_video
 
         privacy = "public" if cfg["publish"]["mode"] == "auto" else "private"
-        result["video_id"] = upload_video(cfg, Path(long_res["path"]), script.youtube_title, description,
-                                          script.tags, privacy, thumb)
+        if long_res:
+            result["video_id"] = upload_video(cfg, Path(long_res["path"]), script.youtube_title, description,
+                                              script.tags, privacy, thumb)
         if cfg.get_path("publish.upload_short", True):
             result["short_id"] = upload_video(cfg, Path(short_res["path"]), metadata["short_title"], short_desc,
                                               script.tags, privacy)

@@ -4,35 +4,56 @@ from __future__ import annotations
 
 from .config import Config
 from .llm import ask_structured
-from .models import AnimChar, AnimProp, AnimShot, Scene, ShortScene, VideoScript
+from .models import AnimChar, AnimItem, AnimShot, Scene, ShortScene, VideoScript
 
 WORDS_PER_MINUTE = {"fr": 190, "en": 190}  # rythme TikTok (débit mesuré sur les vidéos de référence : 180-220)
 
 ANIM_GUIDE = """
-ANIMATED SHOTS (2D puppet animation engine, flat vector style, rendered by code). Every scene/short_scene has a list
-`shots`: consecutive shots that split the narration of that scene, one shot every ~{shot_seconds} seconds of narration
-(about one shot per 7 to 9 spoken words). Each shot MUST illustrate literally what is being said at that moment,
-like a TikTok story animation: a concrete everyday situation, the hero acting it out, an expressive reaction.
-- bg: the setting (bedroom, bedroom_night, kitchen, living_room, street, city_night, school, office, park, beach,
-  desert, snow, ocean, forest, hospital, lab, stage, cinema, space, earth, future_city) or a graphic background for
-  strong emotions/ideas (rays = excitement, red_alert = danger, blue_rays = wonder, dark = fear/mystery, plain).
-- chars: 1 to 4 puppets. role "hero" is the viewer ("you"), in almost every shot. Others: friend, mom, dad, sister,
-  brother, girl, boy, grandma, grandpa, teacher, boss, doctor, scientist, police, baby, alien, robot, stranger, crowd.
-  action: idle, walk, run, talk, wave, point, jump, celebrate, shock, scared, laugh, cry, sad, think, angry, love,
-  sit, sit_talk, sleep, lie, fly, fall, float, dance, eat, phone, tired, strong, shrink, grow.
-  pos: far_left, left, center_left, center, center_right, right, far_right (spread characters, no two on one spot).
-  facing: right/left (make characters face each other when they talk). holding: one emoji in hand or "".
-- camera: static, zoom_in, zoom_out, pan_left, pan_right, closeup (hero's face: reactions!), shake (impact),
-  scroll (the background scrolls: use with walk/run/fly). Vary the camera from one shot to the next.
+ANIMATED SHOTS (2D puppet animation rendered by code, flat vector cartoon like the TikTok account Nexor: characters
+seen in 3/4 profile, detailed everyday sets, tight framings, moody lighting). Every scene/short_scene has a list
+`shots`: consecutive shots splitting its narration, one shot every ~{shot_seconds} seconds (about 6 to 8 spoken words).
+Each shot shows LITERALLY what is said at that moment, as a concrete everyday situation acted out by the characters.
+- bg (the set, drawn in detail): bedroom, bedroom_night, kitchen, living_room, bathroom, street, bus_stop, bus (inside
+  a moving bus), city_night, school (classroom), hallway (lockers), cafeteria, office, hospital, lab, supermarket,
+  party, cinema, stage, dark_room, park, beach, forest, snow, desert, rooftop, road, space, earth, ocean, future_city.
+  Graphic sets, sparingly (max 1 shot in 6): black (with `big`), rays, red_alert, blue_rays, dark, plain.
+- framing: wide (whole set, several characters), medium (character from the knees, cut by the edge of the frame),
+  closeup (face and shoulders: reactions!), extreme (just the eyes: shock, realisation), over_shoulder (we see the
+  other character over the hero's shoulder: dialogues), insert (one object in huge close-up: the phone screen, the
+  broken console, the test paper). focus = index of the character the camera frames.
+- chars (0-4). role "hero" is the viewer ("you", teal hoodie). Others: friend, mom, dad, sister, brother, girl, boy,
+  grandma, grandpa, teacher, boss, doctor, scientist, police, baby, alien, robot, stranger (threatening, red glow), crowd.
+  action: idle, walk, run, sneak, talk, sit_talk, wave, point, jump, celebrate, cheer, shock, scared, laugh, cry, sad,
+  think, angry, love, sit, sleep, lie, fly, fall, float, dance, eat, drink, phone, read, write, type, play (video games,
+  draws the TV and controller), tired, strong, facepalm, shrug, clap, hug, push, look_around, bow, shrink, grow.
+  Sitting actions automatically get a chair, type/write/play a desk. pos: far_left, left, center, right, far_right.
+  facing: auto (characters face each other). move: "", enter_left, enter_right, exit_left, exit_right, cross, approach,
+  drop_in. holding: an item name in hand (phone, controller, book, cup, money, paper, key…) or "".
+- items (0-3): DRAWN objects of the story, never emojis: {{name, place, count, label}}. name: console, console_broken,
+  tv, laptop, phone, phone_cracked, desk, table, chair, bus, car, bike, cat, dog, pizza, burger, fries, bowl, glass, cup,
+  cookie, cake, apple, book, paper, envelope, backpack, school_bag, clock, alarm_clock, calendar, money, coin, wallet,
+  trophy, gift, crown, heart, heart_broken, brain, bulb, star, ghost, skull, fire, rocket, plane, boat, house, tree,
+  sun, moon, earth, planet, cloud, ball, guitar, umbrella, mic, controller, key, syringe, headphones, bed, sofa, fridge,
+  lamp, plant, door, trash. place: on_desk, on_table, ground, wall, behind, hand, drive_across (bus/car/bike passing),
+  above_head, orbit, fall, rise, fly_across, pop (appears big in the middle), big. label = short text written on it
+  ("2/20" on a paper, "LUNDI" on a calendar). Show each object IN CONTEXT: the console on a desk in the bedroom, the bus
+  at the bus stop, the test paper on the school desk.
+- camera: static, zoom_in, zoom_out, pan_left, pan_right, shake (impact), tilt_up, scroll (set scrolls: walking/running).
+- mood: "" (normal), night, lamp (dark room, light on the face), sunset, flashback (memory: desaturated blue),
+  dream, danger (pulsing red).
 - fx (0-2): speed_lines, rain, snow, leaves, confetti, stars, hearts, money, fire, explosion, zzz, question,
-  exclamation, idea, sweat, clock, night, red_alert, flash.
-- props (0-2): animated emoji objects {{emoji, motion, count}}; motion: float, fly_across, fly_across_left, fall,
-  rise, orbit, pop, grow, shake, behind (big, behind the characters, e.g. a planet or a building), ground, above_head.
-  Use them to show the objects of the story (📱 🍕 🚗 🌍 🌙 ☀️ 🏠 🐱 💸 ⏰ 🧠 🚀 …).
-- label: big number or keyword shown on screen when the narration says a striking figure ("1600 KM/H", "6 MOIS"),
-  otherwise "". At most one shot in four has a label.
-Change something visible at every shot (setting, action, camera or framing): nothing must stay still.
-keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow in the captions.
+  exclamation, idea, sweat, clock, flash.
+- thought: bubble over the framed character with an item name or 1-2 words (what they imagine), else "".
+- big: a shocking number shown huge in red on a black screen ("7", "24H", "1 000 000") with bg "black";
+  label: short card text, lines separated by "/" ("ELLE / 10 ANS", "JOUR 3"); tag: corner tag ("J-10", "JOUR 1").
+  At most one shot in five has big or label.
+- sfx (0-2, optional): extra sound effects (whoosh, pop, boing, impact, thud, ding, sparkle, scratch, laugh, ooh, aww,
+  heartbeat, tick, alarm, boom, notif, cash, door, horn, sad, drumroll, splash, wind, glass, magic, gulp, crunch, type,
+  game, bell, kiss). Common sounds are added automatically from actions and effects.
+VARIETY RULES (mandatory): never the same bg more than 2 shots in a row; never the same framing twice in a row;
+at least 40% of shots have 2 or more characters interacting; alternate wide / medium / closeup / over_shoulder /
+insert; every shot changes something visible; one reaction closeup or extreme after each surprising sentence.
+keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow capitals in the captions.
 """
 
 SYSTEM = {
@@ -80,7 +101,7 @@ MÉTADONNÉES (en français) :
   donc écris uniquement la ligne « 0:00 Introduction »), puis 3 hashtags.
 - tags : 10 à 15 mots-clés.
 - thumbnail_text : 2 à 4 mots en MAJUSCULES, percutants (pas la question entière).
-- thumbnail_shot : un plan unique ultra expressif (le héros en gros plan ou en pleine action, un objet emoji fort).
+- thumbnail_shot : un plan unique ultra expressif (le héros en gros plan ou en pleine action, un objet dessiné fort).
 Les narrations sont en français, sans indications scéniques ni emojis, nombres écrits en toutes lettres
 quand c'est plus naturel à l'oral.""",
     "en": """Write the full video for the question: "{question}"
@@ -110,9 +131,19 @@ METADATA (in English):
   (other chapter timestamps are added automatically), then 3 hashtags.
 - tags: 10 to 15 keywords.
 - thumbnail_text: 2 to 4 punchy words in CAPITALS (not the full question).
-- thumbnail_shot: one ultra-expressive shot (hero in closeup or in full action, one strong emoji object).
+- thumbnail_shot: one ultra-expressive shot (hero in closeup or in full action, one strong drawn object).
 Narration without stage directions or emojis.""",
 }
+
+
+def _shorts_only(prompt: str, lang: str) -> str:
+    """Mode Shorts uniquement : retire la consigne de version longue (scenes reste vide)."""
+    a, b = ("VERSION LONGUE", "HISTOIRE VERTICALE") if lang == "fr" else ("LONG VERSION", "VERTICAL STORY")
+    if a in prompt and b in prompt:
+        note = ("PAS DE VERSION LONGUE pour l'instant : scenes = [] (liste vide). Concentre-toi sur l'histoire verticale.\n\n"
+                if lang == "fr" else "NO LONG VERSION for now: scenes = [] (empty list). Focus on the vertical story.\n\n")
+        prompt = prompt[:prompt.index(a)] + note + prompt[prompt.index(b):]
+    return prompt
 
 
 def write_script(cfg: Config, question: str) -> VideoScript:
@@ -136,6 +167,8 @@ def write_script(cfg: Config, question: str) -> VideoScript:
         shots=max(scenes_min, round(minutes * 60 / shot_seconds)),
         short_shot_seconds=short_shot_seconds, short_shots=max(short_min, round(short_seconds / short_shot_seconds)),
     )
+    if cfg.get_path("script.shorts_only", False):
+        prompt = _shorts_only(prompt, lang)
     script = ask_structured(cfg, system, prompt, VideoScript)
     script.question = question
     hero = [AnimChar(role="hero", action="talk")]
@@ -144,29 +177,30 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     return script
 
 
-def _shot(bg: str, *chars: tuple, camera: str = "static", fx: list[str] | None = None,
-          props: list[tuple] | None = None, label: str = "") -> AnimShot:
-    """Raccourci : chars = (rôle, action, position[, facing]) ; props = (emoji, mouvement[, nombre])."""
+def _shot(bg: str, *chars: tuple, framing: str = "wide", camera: str = "static", fx: list[str] | None = None,
+          items: list[tuple] | None = None, label: str = "", **kw) -> AnimShot:
+    """Raccourci : chars = (rôle, action[, position[, holding]]) ; items = (nom, place[, nombre[, label]])."""
     return AnimShot(
-        bg=bg, camera=camera, fx=fx or [], label=label,
+        bg=bg, framing=framing, camera=camera, fx=fx or [], label=label, **kw,
         chars=[AnimChar(role=c[0], action=c[1], pos=c[2] if len(c) > 2 else "center",
-                        facing=c[3] if len(c) > 3 else "right") for c in chars],
-        props=[AnimProp(emoji=p[0], motion=p[1], count=p[2] if len(p) > 2 else 1) for p in props or []],
+                        holding=c[3] if len(c) > 3 else "") for c in chars],
+        items=[AnimItem(name=i[0], place=i[1], count=i[2] if len(i) > 2 else 1, label=i[3] if len(i) > 3 else "")
+               for i in items or []],
     )
 
 
 def demo_script(cfg: Config, question: str) -> VideoScript:
     """Script factice (dry-run) : même structure que celui de Claude, sans appel API."""
     lang = cfg["channel"]["language"]
-    s1 = [_shot("bedroom_night", ("hero", "sleep", "center_left"), fx=["zzz"]),
-          _shot("street", ("hero", "fly", "center"), camera="scroll", fx=["speed_lines", "leaves"], label="1600 KM/H")]
-    s2 = [_shot("ocean", ("hero", "scared", "center"), camera="shake", props=[("🌊", "behind")]),
-          _shot("city_night", ("hero", "run", "center"), camera="scroll", fx=["rain"])]
-    s3 = [_shot("desert", ("hero", "tired", "left"), fx=["sweat"], props=[("☀️", "behind")]),
-          _shot("snow", ("hero", "scared", "center"), camera="zoom_in", fx=["snow"], label="6 MOIS")]
-    s4 = [_shot("space", ("hero", "float", "center"), props=[("🌙", "orbit")]),
-          _shot("rays", ("hero", "point", "center"), camera="closeup", fx=["exclamation"])]
-    thumb = _shot("red_alert", ("hero", "shock", "center"), camera="closeup", props=[("🌍", "behind")])
+    s1 = [_shot("bedroom_night", ("hero", "sleep", "left"), framing="medium", mood="lamp", fx=["zzz"]),
+          _shot("street", ("hero", "fly", "center"), framing="medium", camera="scroll", fx=["speed_lines"], label="1600 KM/H")]
+    s2 = [_shot("kitchen", ("hero", "shock", "left"), ("mom", "scared", "right"), framing="over_shoulder", focus=0),
+          _shot("city_night", ("hero", "run", "center"), framing="wide", camera="scroll", fx=["rain"])]
+    s3 = [_shot("desert", ("hero", "tired", "left"), framing="closeup", fx=["sweat"], items=[("sun", "behind")]),
+          _shot("black", big="6", label="MOIS / DE NUIT")]
+    s4 = [_shot("space", ("hero", "float", "center"), items=[("moon", "orbit")]),
+          _shot("bedroom", ("hero", "point", "left", "phone"), framing="extreme", fx=["exclamation"])]
+    thumb = _shot("street", ("hero", "shock", "center"), framing="medium", items=[("bus", "ground")])
     if lang == "fr":
         scenes = [
             Scene(time_label="0 seconde", shots=s1, keywords=["projeté", "toi"], narration=f"{question} Dans une seconde, tout ce qui n'est pas attaché au sol serait projeté vers l'est à plus de mille six cents kilomètres à l'heure. Toi y compris."),

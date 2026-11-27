@@ -1,7 +1,7 @@
 name: Test Short animé
 
 # Génère une vidéo de test avec le moteur d'animation 2D (sans issue, sans historique)
-# et enregistre le Short, la miniature et la version longue dans assets/test_rendu/ sur la branche.
+# et enregistre le Short et la miniature dans assets/test_rendu/ sur la branche (mode Shorts uniquement).
 on:
   workflow_dispatch:
     inputs:
@@ -9,9 +9,6 @@ on:
         description: "Sujet"
         type: string
         default: "Et si tu pouvais lire dans les pensées pendant 24 heures ?"
-      minutes_longue:
-        type: string
-        default: "1"
       secondes_verticale:
         type: string
         default: "90"
@@ -21,7 +18,7 @@ on:
         default: "3Tp5mYhT9wrfnry9pzvV"
   push:
     branches: [claude/project-thread-3pt8xl]
-    paths: [.github/workflows/test-short.yml]
+    paths: [.github/workflows/test-short.yml, etsi/anim/render2.js]
 
 permissions:
   contents: write
@@ -35,7 +32,7 @@ jobs:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}
       PUBLISH_MODE: manual
-      ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue || '1' }}
+      ETSI__SCRIPT__SHORTS_ONLY: "true"
       ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale || '90' }}
     steps:
       - uses: actions/checkout@v4
@@ -61,9 +58,10 @@ jobs:
         run: |
           d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
           mkdir -p assets/test_rendu
-          cp "$d/short.mp4" "$d/video_longue.mp4" "$d/miniature.jpg" "$d/script.json" "$d/a_copier.txt" assets/test_rendu/
+          rm -f assets/test_rendu/video_longue.mp4
+          cp "$d/short.mp4" "$d/miniature.jpg" "$d/script.json" "$d/a_copier.txt" assets/test_rendu/
           git config user.name "etsi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f assets/test_rendu
+          git add -A -f assets/test_rendu
           git commit -m "Test Short animé : rendu"
           git pull --rebase --autostash -q && git push

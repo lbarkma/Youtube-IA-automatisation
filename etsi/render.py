@@ -215,6 +215,11 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     total = media_duration(voice)
     spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height)
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
+    if cfg.get_path("video.sfx.enabled", True):
+        from .sfx import mix_sfx, sfx_cues
+
+        voice = mix_sfx(voice, sfx_cues(spec), workdir / f"{name}_voice_sfx.wav", workdir,
+                        float(cfg.get_path("video.sfx.volume", 0.55)))
     mux(cfg, silent, voice, total, out, workdir, name)
     log.info("Vidéo %s prête : %s (%.1f s)", name, out, total)
     return {"path": str(Path(out).resolve()), "duration": total, "scene_starts": starts}

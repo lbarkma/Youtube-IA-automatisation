@@ -24,23 +24,52 @@ def _norm(s: str) -> str:
     return "".join(c for c in s if c.isalnum())
 
 
-def caption_groups(words: list[WordTiming], keywords: set[str]) -> list[dict]:
-    """1 ou 2 mots par sous-titre : un mot court (≤ 3 lettres) est collé au suivant, sauf en fin de phrase."""
-    groups, i = [], 0
-    while i < len(words):
-        w = words[i]
-        text, s, e = w.word, w.start, w.end
-        if len(text.strip(".,!?…;:'\"«»")) <= 3 and i + 1 < len(words) and not text.endswith(PUNCT_END):
-            i += 1
-            text, e = f"{text} {words[i].word}", words[i].end
-        text = text.replace("...", "…")
-        key = any(_norm(t) in keywords for t in text.split()) or bool(re.search(r"\d", text))
-        groups.append({"w": text, "s": round(s, 3), "e": round(e, 3), "k": int(key)})
-        i += 1
+def caption_groups(words: list[WordTiming], keywords: set[str], max_words: int = 3, max_chars: int = 18) -> list[dict]:
+    """Petites phrases de 2-3 mots (casse normale) ; k = index des mots-clés à mettre en jaune et en capitales."""
+    groups, cur = [], []
+
+    def flush():
+        if not cur:
+            return
+        toks = [w.word.replace("...", "…") for w in cur]
+        keys = [i for i, t in enumerate(toks) if _norm(t) in keywords or re.search(r"\d", t)]
+        groups.append({"w": " ".join(toks), "s": round(cur[0].start, 3), "e": round(cur[-1].end, 3), "k": keys})
+        cur.clear()
+
+    for i, w in enumerate(words):
+        if cur and (len(cur) >= max_words or len(" ".join(x.word for x in cur + [w])) > max_chars):
+            flush()
+        cur.append(w)
+        if w.word.endswith(PUNCT_END):
+            flush()
+    flush()
     for a, b in zip(groups, groups[1:]):  # pas de trou : le sous-titre reste jusqu'au suivant
         if b["s"] - a["e"] < 0.6:
             a["e"] = b["s"]
     return groups
+
+
+FRAMING_CYCLE = ["medium", "closeup", "wide", "over_shoulder", "medium", "extreme", "wide"]
+
+
+def vary_shots(shots: list[dict]) -> list[dict]:
+    """Garde-fou de variété : pas deux cadrages identiques d'affilée, pas plus de 2 fois le même décor de suite."""
+    for i, s in enumerate(shots):
+        if i == 0:
+            continue
+        prev = shots[i - 1]
+        if s.get("big") or s.get("framing") == "insert":
+            continue
+        n = len(s.get("chars") or [])
+        if s.get("framing") == prev.get("framing") or (s.get("bg") == prev.get("bg") and s.get("framing") == "wide"):
+            for k in range(len(FRAMING_CYCLE)):
+                f = FRAMING_CYCLE[(i + k) % len(FRAMING_CYCLE)]
+                if f != prev.get("framing") and (f != "over_shoulder" or n >= 2) and (n or f == "wide"):
+                    s["framing"] = f
+                    break
+        if i >= 2 and s.get("bg") == prev.get("bg") == shots[i - 2].get("bg") and s.get("camera") == prev.get("camera"):
+            s["camera"] = ["zoom_in", "pan_left", "pan_right", "zoom_out"][i % 4]
+    return shots
 
 
 def split_shots(n: int, words: list[WordTiming], start: float, end: float) -> list[tuple[float, float]]:
@@ -71,8 +100,9 @@ def build_spec(title: str, segments: list[AudioSegment], starts: list[float], to
         words += caption_groups(abs_words, {_norm(k) for kw in kws for k in kw.split()})
     if shots:
         shots[0]["start"], shots[-1]["end"] = 0.0, round(total, 3)
+    vary_shots(shots)
     return {"W": width, "H": height, "title": title, "duration": round(total, 3), "shots": shots, "words": words,
-            "hide_title": hide_title}
+            "hide_title": hide_title, "title_end": 3.2}
 
 
 def render_spec(spec: dict, out: Path, fps: int = 30, pages: int | None = None) -> Path:
