@@ -18,7 +18,7 @@ on:
         default: "3Tp5mYhT9wrfnry9pzvV"
   push:
     branches: [claude/project-thread-3pt8xl]
-    paths: [.github/workflows/test-short.yml, etsi/anim/render2.js, etsi/models.py]
+    paths: [.github/workflows/test-short.yml, etsi/anim/render2.js, etsi/models.py, etsi/llm.py]
 
 permissions:
   contents: write
