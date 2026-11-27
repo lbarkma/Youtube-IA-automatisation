@@ -126,8 +126,8 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
 
     tcfg = cfg.section("thumbnail")
     shot = script.thumbnail_shot.model_copy(deep=True)
-    shot.framing = "medium" if shot.framing in ("extreme", "insert") else shot.framing
-    for c, pos in zip(shot.chars, ["right", "far_right", "center"]):  # personnages à droite, texte à gauche
+    shot.framing, shot.camera, shot.focus = "medium", "static", 0  # plan moyen : le visage ne passe pas sous le texte
+    for c, pos in zip(shot.chars, ["far_right", "right", "center"]):  # personnages à droite, texte à gauche
         c.pos = pos
     shot.label = shot.big = shot.tag = ""
     thumb_bg = render_still(shot, work / "thumb_bg.jpg", 1920, 1080)
