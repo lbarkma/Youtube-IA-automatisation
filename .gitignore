@@ -8,3 +8,4 @@ token*.json
 .pytest_cache/
 proto/out/
 node_modules/
+node_modules
