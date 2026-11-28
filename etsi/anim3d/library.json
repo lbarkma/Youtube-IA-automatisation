@@ -166,7 +166,17 @@
   "sandwich",
   "cards",
   "blanket",
-  "snowman"
+  "snowman",
+  "projector",
+  "button",
+  "speaker",
+  "fishing_rod",
+  "hatch",
+  "bird",
+  "rabbit",
+  "dinosaur",
+  "gratin",
+  "crowbar"
  ],
  "prop_aliases": [
   "telephone",
@@ -183,6 +193,16 @@
   "arbre",
   "bouteille",
   "plaid",
-  "cartes"
+  "cartes",
+  "projecteur",
+  "bouton",
+  "haut_parleur",
+  "interphone",
+  "canne_a_peche",
+  "trappe",
+  "oiseau",
+  "lapin",
+  "dinosaure",
+  "pied_de_biche"
  ]
 }

@@ -16,6 +16,10 @@ on:
         description: "Durée visée de la vidéo longue (minutes)"
         type: string
         default: "7"
+      reprendre:
+        description: "ID d'un run précédent : réutiliser son script + ses voix (aucun crédit dépensé), refaire seulement le rendu"
+        type: string
+        default: ""
       forcer_credits:
         description: "Continuer même si la réserve de crédits des Shorts est entamée"
         type: boolean
@@ -32,6 +36,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 env:
   LONG_SHARDS: 12
@@ -87,14 +92,28 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
+      - name: Reprendre le script et les voix d'un run précédent
+        if: inputs.reprendre != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: output/
+          run-id: ${{ inputs.reprendre }}
+          github-token: ${{ github.token }}
       - name: Crédits ElevenLabs (avant toute dépense)
+        if: inputs.reprendre == ''
         run: python -m etsi.credits --minutes "${ETSI__SCRIPT__TARGET_MINUTES}" ${{ inputs.forcer_credits && '--force' || '' }}
       - name: Script, voix et SPEC
         id: gen
         env:
           QUESTION: ${{ inputs.question }}
+          REPRENDRE: ${{ inputs.reprendre }}
         run: |
-          if [ -n "$QUESTION" ]; then python -m etsi run --no-upload --question "$QUESTION"
+          if [ -n "$REPRENDRE" ]; then
+            d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
+            rm -f "$d"/work/*_a_ajouter_moteur3d.txt
+            python -c "import json,sys;from pathlib import Path;from etsi.anim3d import report_missing;w=Path(sys.argv[1])/'work';[report_missing(json.load(open(f)),f.with_name(f.name.replace('.spec.json','_a_ajouter_moteur3d.txt'))) for f in w.glob('*_anim.spec.json')]" "$d"
+          elif [ -n "$QUESTION" ]; then python -m etsi run --no-upload --question "$QUESTION"
           else python -m etsi run --no-upload; fi
           d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
           echo "run_name=$(basename "$d")" >> "$GITHUB_OUTPUT"
