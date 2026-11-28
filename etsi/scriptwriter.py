@@ -101,6 +101,12 @@ short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, 
 - dernière phrase : une chute qui donne envie de commenter, puis « Abonne-toi pour la suite ».
 Chaque short_scene a 1 à 3 shots (un toutes les ~{short_shot_seconds} secondes), soit environ {short_shots} plans au total.
 
+VOIX DES PERSONNAGES : le narrateur et « tu » (le héros) ont la voix principale. Quand UN AUTRE personnage parle,
+écris sa réplique entre guillemets avec une balise de voix juste après « : « [F] … » fille ou ado, « [FA] … » femme
+adulte (mère, prof), « [G] … » garçon ou ado, « [H] … » homme adulte (père, prof), « [V] … » personne âgée.
+Ex. : Ta mère te sourit : « [FA] Bien dormi, mon chéri ? » Les répliques du héros n'ont pas de balise.
+Répliques courtes (2 à 10 mots), 2 à 5 dans la vidéo.
+
 MÉTADONNÉES (en français) :
 - youtube_title : 70 caractères max, intrigant, commence par « Et si ».
 - short_title : 90 caractères max, finit par « #Shorts ».
@@ -153,6 +159,11 @@ short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a 
 - a real story lived by "you": everyday situations, escalation, a twist, a striking ending;
 - last sentence: a punchline that makes people comment, then "Follow for part two".
 Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), about {short_shots} shots in total.
+
+CHARACTER VOICES: the narrator and "you" (the hero) use the main voice. When ANOTHER character speaks, write the line
+in « » with a voice tag right after «: « [F] … » girl or teen, « [FA] … » adult woman, « [G] … » boy or teen,
+« [H] … » adult man, « [V] … » elderly person. E.g. Your mom smiles: « [FA] Slept well, honey? » The hero's lines have
+no tag. Short lines (2 to 10 words), 2 to 5 per video.
 
 METADATA (in English):
 - youtube_title: 70 characters max, intriguing, starts with "What if".
