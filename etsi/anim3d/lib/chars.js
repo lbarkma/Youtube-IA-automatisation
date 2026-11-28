@@ -67,7 +67,7 @@ function drawFace(tex, e, girl) {
     } else {
       g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.clip();
       g.fillStyle = '#ffffff'; g.fillRect(cx - 80, cy - 60, 160, 120);
-      if (girl) { g.fillStyle = '#f7b7d6'; ell(g, cx + s * 30, cy + 10, 26, 22); }
+      if (girl) { const px = cx + (e.look || 0) * 18, py = cy + 6; g.fillStyle = '#e0709f'; ell(g, px, py, 22, 26); g.fillStyle = '#fff'; ell(g, px + 7, py - 9, 7, 7); }   // pupilles centrées (avec reflet)
       if (e.pupil) { g.fillStyle = '#17171f'; ell(g, cx + (e.look || 0) * 14, cy + 4, 9, 11); }
       const lid = clamp(e.lid || 0);
       g.fillStyle = '#121218'; g.fillRect(cx - 80, cy - 60, 160, 20 + lid * 90 - (wide - 1) * 60);
