@@ -194,7 +194,6 @@ function cameraFor(B, t, u) {
   // jamais de caméra à l'intérieur d'une tête
   for (const c of chars) { const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
     if (d < r) { const out = pos.clone().sub(h); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); pos = h.clone().add(out.normalize().multiplyScalar(r)); } }
-  window.__cam = [pos.toArray().map(v=>+v.toFixed(2)), target.toArray().map(v=>+v.toFixed(2)), +fov.toFixed(1)];
   camera.position.copy(pos); camera.lookAt(target); camera.fov = fov; camera.updateProjectionMatrix();
 }
 
@@ -250,6 +249,7 @@ window.render = function (t) {
   if (!built || built.shot !== shot) buildShot(shot);
   const { u, tShot } = animate(built, t);
   applyMood(built, t);
+  if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
   effect.render(scene, camera);
   let focusScreen = null;
@@ -258,7 +258,7 @@ window.render = function (t) {
     const a = hp.clone().project(camera), b = top.clone().project(camera);
     if (a.z < 1) focusScreen = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)];
   }
-  drawOverlay(overlay, { shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen });
+  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen });
   return true;
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };

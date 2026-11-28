@@ -2,7 +2,7 @@
 // Convention : le décor est centré en (0,0,0), sol y = 0, les personnages regardent vers +z (côté caméra).
 // Chaque décor renvoie : { slots: {far_left..far_right: [x, z]}, seated: bool | {slot: true}, seatY, surfaceY,
 //   room: {w, d, h} (la caméra reste dedans), sky: [matériaux des fenêtres], outdoor, wheel (volant…) }
-import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, patternTex } from './core.js';
+import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, patternTex, rnd } from './core.js';
 import { makeProp } from './props.js';
 
 const SLOT_X = { far_left: -1.5, left: -0.75, center: 0, right: 0.75, far_right: 1.5 };
@@ -94,34 +94,93 @@ export const SETS = {
     return { ...r, slots: { far_left: [-0.9, 0.55], left: [-0.3, 0.5], center: [0, 0.5], right: [0.3, -0.5], far_right: [0.9, -0.5] }, seatY: 0.45, seated: true, surfaceY: 0.76, faceOpp: { right: true, far_right: true } };
   },
   car(g, v) {
-    // intérieur de voiture, vue depuis le pare-brise (comme la vidéo de référence)
-    const w = 1.8, d = 3.0, h = 1.62;
-    const shell = toon('#3a3d4a');
-    mesh(new THREE.PlaneGeometry(w, d), toon('#2a2c36'), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
-    mesh(new THREE.PlaneGeometry(w, d), toon('#5a5d6a'), g, [0, h, 0], [Math.PI / 2, 0, 0]);
-    const sky = [basic('#9fd0ff'), basic('#9fd0ff'), basic('#9fd0ff'), basic('#9fd0ff')];
-    // vitres latérales + lunette arrière + pare-brise (côté caméra)
-    for (const s of [-1, 1]) { mesh(new THREE.PlaneGeometry(d, h * 0.45), sky[s > 0 ? 0 : 1], g, [s * w / 2, h * 0.7, 0], [0, -s * Math.PI / 2, 0]); mesh(new THREE.PlaneGeometry(d, h * 0.5), shell, g, [s * w / 2, h * 0.25, 0], [0, -s * Math.PI / 2, 0]); }
-    mesh(new THREE.PlaneGeometry(w, h * 0.45), sky[2], g, [0, h * 0.72, -d / 2]); mesh(new THREE.PlaneGeometry(w, h * 0.5), shell, g, [0, h * 0.25, -d / 2]);
-    mesh(new THREE.PlaneGeometry(w, h * 0.5), sky[3], g, [0, h * 0.75, d / 2 + 0.2], [0, Math.PI, 0]);
-    // tableau de bord
-    mesh(box(w, 0.35, 0.55, 0.08), toon('#2a2c36'), g, [0, 0.75, 1.15]);
-    textPanel(g, '19:12', 0.16, 0.06, { bg: '#0a0a10', fg: '#7af0ff', pos: [0, 0.86, 0.872], rot: [0, Math.PI, 0], glowing: true });
-    // volant côté conducteur (x = +0.4, siège « right »)
-    const wheel = new THREE.Group(); wheel.position.set(0.4, 0.88, 0.75); wheel.rotation.x = -0.45; g.add(wheel);
-    mesh(new THREE.TorusGeometry(0.17, 0.022, 8, 24), toon('#1a1a22'), wheel); mesh(cyl(0.03, 0.03, 0.34), toon('#1a1a22'), wheel, [0, 0, 0], [0, 0, Math.PI / 2]);
-    mesh(cyl(0.03, 0.03, 0.35), toon('#1a1a22'), g, [0.4, 0.78, 0.92], [1.1, 0, 0]);
-    // sièges avant + banquette arrière
-    const seatM = toon('#2f3240');
-    for (const x of [-0.4, 0.4]) { mesh(box(0.55, 0.15, 0.55, 0.06), seatM, g, [x, 0.32, 0.15]); mesh(box(0.55, 0.75, 0.15, 0.06), seatM, g, [x, 0.7, -0.15], [-0.12, 0, 0]); mesh(box(0.3, 0.2, 0.1, 0.04), seatM, g, [x, 1.18, -0.2]); }
-    mesh(box(1.5, 0.15, 0.5, 0.06), seatM, g, [0, 0.32, -0.95]); mesh(box(1.5, 0.7, 0.15, 0.06), seatM, g, [0, 0.65, -1.25]);
-    put(g, 'backpack', [-0.4, 0.4, -0.95], 0.3, '', 0.8);
-    mesh(box(0.08, 0.06, 0.03), toon('#1a1a22'), g, [0, 1.25, 0.85]);   // rétroviseur
-    // dehors : sapins + neige au loin (visibles par les vitres)
+    // Intérieur de voiture vu depuis le pare-brise (comme la vidéo de référence) : coincés dans la neige.
+    // Repère : avant = +z (tableau de bord, caméra), arrière = -z. Conducteur (héros) à droite, x = +0.4.
+    const w = 1.8, d = 3.0, h = 1.62, W2 = w / 2, sill = 0.86, top = 1.42;
+    const body = toon('#c94a3c'), liner = toon('#d6cab4'), panel = toon('#6e5a4c'), trim = toon('#2b2b33'), dash = toon('#34343d'), dashTop = toon('#26262d');
+    const seatM = toon('#3e4658'), seatIn = toon('#5d6a85'), chrome = toon('#c8ccd6');
+    // sol (moquette) + ciel de toit + plafonnier
+    mesh(new THREE.PlaneGeometry(w, d), toon('#ffffff', { map: patternTex('checker', '#3a3430', '#36302c', [6, 10]), cache: false }), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+    mesh(box(w, 0.06, d, 0.03), liner, g, [0, h, 0]);
+    mesh(box(0.28, 0.03, 0.14, 0.015), glow('#fff3c8'), g, [0, h - 0.04, -0.25]);
+    // flancs : bas de porte, accoudoirs, poignées, bord de vitre, montants (vitres ouvertes sur l'extérieur)
+    for (const s of [-1, 1]) {
+      const x = s * W2;
+      mesh(box(0.06, sill, d, 0.02), panel, g, [x, sill / 2, 0]);
+      mesh(box(0.05, 0.05, d, 0.02), trim, g, [x - s * 0.02, sill + 0.02, 0]);
+      mesh(box(0.06, h - top, d, 0.02), liner, g, [x, (h + top) / 2, 0]);
+      for (const z of [0.25, -0.9]) {
+        mesh(box(0.12, 0.06, 0.5, 0.03), toon('#5a4a3e'), g, [x - s * 0.08, 0.62, z]);
+        mesh(box(0.03, 0.04, 0.12, 0.015), chrome, g, [x - s * 0.04, 0.74, z + 0.3]);
+        mesh(box(0.02, 0.36, 0.7, 0.01), toon('#7c6656'), g, [x - s * 0.035, 0.42, z]);
+      }
+      for (const [z, wd] of [[1.42, 0.16], [-0.42, 0.14], [-1.42, 0.2]]) mesh(box(0.08, top - sill, wd, 0.03), liner, g, [x, (sill + top) / 2, z]);
+      // ceinture de sécurité (sur le montant central)
+      mesh(box(0.015, 0.75, 0.05), toon('#1e1e24'), g, [x - s * 0.06, 0.95, -0.36], [0, 0, s * 0.25]);
+    }
+    // arrière : plage arrière + lunette
+    mesh(box(w, sill, 0.06, 0.02), panel, g, [0, sill / 2, -d / 2]);
+    mesh(box(w, 0.04, 0.3), toon('#2e2a28'), g, [0, sill, -d / 2 + 0.15]);
+    mesh(box(w, h - top, 0.06, 0.02), liner, g, [0, (h + top) / 2, -d / 2]);
+    // tableau de bord (devant, côté caméra)
+    mesh(box(w, 0.5, 0.45, 0.06), dash, g, [0, 0.62, 1.3]);
+    mesh(box(w, 0.1, 0.6, 0.05), dashTop, g, [0, 0.9, 1.25]);
+    mesh(box(0.42, 0.14, 0.2, 0.06), dashTop, g, [0.4, 0.98, 1.12]);                           // casquette des compteurs
+    for (const dx of [-0.09, 0.09]) mesh(cyl(0.065, 0.065, 0.01, 24), glow('#7af0ff'), g, [0.4 + dx, 0.93, 1.03], [Math.PI / 2, 0, 0]);
+    textPanel(g, '19:12', 0.2, 0.08, { bg: '#0a0a10', fg: '#7af0ff', pos: [0, 0.78, 1.065], rot: [0, Math.PI, 0], glowing: true });
+    for (const x of [-0.7, -0.15, 0.15, 0.78]) { mesh(box(0.14, 0.07, 0.02, 0.01), trim, g, [x, 0.84, 1.07]); for (let i = 0; i < 3; i++) mesh(box(0.12, 0.008, 0.01), chrome, g, [x, 0.82 + i * 0.02, 1.06]); }
+    mesh(box(0.5, 0.18, 0.01, 0.01), toon('#3d3d47'), g, [-0.45, 0.6, 1.07]);                  // boîte à gants
+    mesh(new THREE.TorusGeometry(0.07, 0.01, 6, 12), chrome, g, [-0.45, 0.64, 1.065]);
+    // volant (3 branches) + colonne
+    const wheel = new THREE.Group(); wheel.position.set(0.4, 0.88, 0.82); wheel.rotation.x = -0.45; g.add(wheel);
+    const wm = toon('#1c1c22');
+    mesh(new THREE.TorusGeometry(0.18, 0.025, 10, 32), wm, wheel);
+    mesh(cyl(0.05, 0.05, 0.04), wm, wheel, [0, 0, 0], [Math.PI / 2, 0, 0]);
+    mesh(cyl(0.03, 0.03, 0.01), chrome, wheel, [0, 0, -0.022], [Math.PI / 2, 0, 0]);
+    for (const a of [0, Math.PI, -Math.PI / 2]) mesh(box(0.15, 0.03, 0.015), wm, wheel, [Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0], [0, 0, a]);
+    mesh(cyl(0.035, 0.04, 0.3), wm, g, [0.4, 0.8, 0.98], [1.1, 0, 0]);
+    // console centrale : levier de vitesse, porte-gobelets, frein à main
+    mesh(box(0.26, 0.42, 1.2, 0.05), dash, g, [0, 0.21, 0.55]);
+    mesh(cyl(0.012, 0.012, 0.16), chrome, g, [0, 0.5, 0.75]); mesh(sph(0.035), trim, g, [0, 0.59, 0.75]);
+    for (const z of [0.45, 0.3]) mesh(cyl(0.04, 0.04, 0.02), toon('#18181c'), g, [0, 0.42, z]);
+    mesh(box(0.05, 0.04, 0.22, 0.02), trim, g, [0, 0.46, 0.08], [0.25, 0, 0]);
+    put(g, 'bottle', [0, 0.42, 0.3], 0, '', 0.7);
+    // sièges avant (assise, dossier avec insert, appui-tête sur tiges) + banquette arrière
+    const seat = (x, z, wd) => {
+      mesh(box(wd, 0.16, 0.55, 0.07), seatM, g, [x, 0.32, z]);
+      const back = new THREE.Group(); back.position.set(x, 0.4, z - 0.27); back.rotation.x = -0.14; g.add(back);
+      mesh(box(wd, 0.8, 0.16, 0.07), seatM, back, [0, 0.4, 0]);
+      mesh(box(wd * 0.6, 0.62, 0.02, 0.01), seatIn, back, [0, 0.38, 0.08]);
+      for (let i = 0; i < 4; i++) mesh(box(wd * 0.58, 0.01, 0.01), seatM, back, [0, 0.14 + i * 0.15, 0.092]);
+      return back;
+    };
+    for (const x of [-0.4, 0.4]) { const b = seat(x, 0.15, 0.56); for (const dx of [-0.07, 0.07]) mesh(cyl(0.01, 0.01, 0.12), chrome, b, [dx, 0.85, 0]); mesh(box(0.3, 0.2, 0.12, 0.05), seatM, b, [0, 0.98, 0]); }
+    const rb = seat(0, -0.95, 1.55);
+    for (const x of [-0.45, 0.45]) mesh(box(0.28, 0.16, 0.1, 0.04), seatM, rb, [x, 0.88, -0.02]);
+    put(g, 'backpack', [-0.42, 0.4, -0.95], 0.3, '', 0.8);
+    put(g, 'blanket', [0.45, 0.4, -0.95], 0, '', 0.7);
+    // DEHORS : la voiture est bloquée dans la neige (sol, congères contre les portières, sapins, route)
     const out = new THREE.Group(); g.add(out);
-    mesh(new THREE.PlaneGeometry(60, 60), toon(v % 2 ? '#f4f8ff' : '#7a9a6a'), out, [0, -0.2, 0], [-Math.PI / 2, 0, 0]);
-    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; put(out, 'pine', [Math.cos(a) * (6 + (i % 3) * 2), -0.2, Math.sin(a) * (6 + (i % 3) * 2)], 0, '', 1.6); }
-    return { sky, room: { w, d, h }, interior: true, slots: { left: [-0.4, 0.2], right: [0.4, 0.2], far_left: [-0.45, -0.9], far_right: [0.45, -0.9], center: [0, -0.9] }, seated: true, seatY: 0.4, wheel: [0.4, 0.88, 0.75], small: true, charScale: 0.82 };
+    const snowM = toon('#f2f6ff'), snowS = toon('#d6e2f4');
+    mesh(new THREE.PlaneGeometry(80, 80), snowM, out, [0, -0.25, 0], [-Math.PI / 2, 0, 0]);
+    // carrosserie visible par les vitres (bas de caisse, capot arrière)
+    for (const s of [-1, 1]) mesh(box(0.1, 0.9, d + 0.6, 0.04), body, out, [s * (W2 + 0.09), 0.2, 0]);
+    mesh(box(w + 0.3, 0.5, 0.8, 0.1), body, out, [0, 0.55, -d / 2 - 0.4]);
+    mesh(box(w + 0.1, 0.12, 0.7, 0.06), snowM, out, [0, 0.85, -d / 2 - 0.4]);
+    const R = rnd(7);
+    for (let i = 0; i < 18; i++) { const s = i % 2 ? 1 : -1, z = -1.8 + (i >> 1) * 0.45; mesh(sph(0.45 + R() * 0.25, 12, 8), i % 3 ? snowM : snowS, out, [s * (W2 + 0.35 + R() * 0.2), 0.15 + R() * 0.25, z], [0, 0, 0], [1, 0.7, 1.2]); }
+    for (let i = 0; i < 26; i++) { const a = R() * Math.PI * 2, r = 8 + R() * 14; put(out, 'pine', [Math.cos(a) * r, -0.25, Math.sin(a) * r - 3], 0, '', 1.4 + R() * 1.2); }
+    for (let i = 0; i < 10; i++) mesh(sph(1 + R() * 1.5, 12, 8), snowS, out, [(R() - 0.5) * 30, -0.6, -8 - R() * 12], [0, 0, 0], [2, 0.6, 1]);
+    // neige qui tombe dehors (3D, jamais dans l'habitacle)
+    const N = 700, P = new Float32Array(N * 3), base = [];
+    for (let i = 0; i < N; i++) { let x, z; do { x = (R() - 0.5) * 16; z = -R() * 14 + 2; } while (Math.abs(x) < W2 + 0.25 && z > -d / 2 - 0.2); base.push([x, R() * 6, z, R() * 6.28]); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3));
+    const flake = canvasTex(32, 32, (c) => { const gr = c.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 32, 32); });
+    const pm = new THREE.PointsMaterial({ size: 0.07, map: flake, transparent: true, depthWrite: false, color: '#ffffff' }); pm.userData.outlineParameters = { visible: false };
+    const pts = new THREE.Points(geo, pm); pts.frustumCulled = false; out.add(pts);
+    const tick = (t) => { for (let i = 0; i < N; i++) { const b = base[i]; P[i * 3] = b[0] + Math.sin(t * 0.8 + b[3]) * 0.15; P[i * 3 + 1] = ((b[1] - t * 0.6) % 6 + 6) % 6 - 0.2; P[i * 3 + 2] = b[2]; } geo.attributes.position.needsUpdate = true; };
+    tick(0);
+    return { sky: [], room: { w, d, h }, interior: true, tick, slots: { left: [-0.4, 0.2], right: [0.4, 0.2], far_left: [-0.45, -0.9], far_right: [0.45, -0.9], center: [0, -0.9] }, seated: true, seatY: 0.4, wheel: [0.4, 0.88, 0.82], small: true, charScale: 0.82 };
   },
   elevator(g, v) {
     const r = room(g, { w: 3.6, d: 3.4, h: 3.0, wall: '#8c9bb3', floor: ['checker', '#2b2f3d', '#353a4b'], ceiling: '#5d6678', lamp: false });
