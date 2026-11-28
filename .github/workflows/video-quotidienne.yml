@@ -2,10 +2,14 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # 1 Short par jour, lancé à 11:00 UTC (12h à Paris en hiver) : ~40 min de rendu + retard possible
-    # des tâches programmées GitHub, il est prêt bien avant la mise en ligne de 15h. La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, dimanche).
+    # 1 Short par jour, prêt bien avant la mise en ligne de 15h (Paris). GitHub ne garantit pas ses tâches
+    # programmées (il en saute parfois, surtout à l'heure pile) : 3 créneaux hors heure pile, 11h13, 11h43
+    # et 12h13 à Paris en hiver ; le job « verifier » empêche de faire 2 Shorts le même jour.
+    # La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, samedi).
     # Budget ElevenLabs Creator (100 000 crédits/mois) : ~30 Shorts de 90 s (~50 000) + ~4 longues de 7 min (~40 000).
-    - cron: "0 11 * * *"
+    - cron: "13 10 * * *"
+    - cron: "43 10 * * *"
+    - cron: "13 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -43,12 +47,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verifier:
+    # GitHub peut sauter une tâche programmée (surtout à l'heure pile). On en programme plusieurs ;
+    # celle-ci s'arrête si un run lancé avant elle est en cours ou a réussi aujourd'hui.
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u +%Y-%m-%dT00:00:00Z)
+          n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/video-quotidienne.yml/runs" -f created=">=$since" -f per_page=50 \
+                --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }}) | select(.conclusion == null or .conclusion == \"success\")] | length")
+          if [ "$n" -gt 0 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Déjà lancé aujourd'hui : rien à faire."
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   generer:
+    needs: verifier
+    if: needs.verifier.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}   # miniature en illustration IA
       ELEVENLABS_VOICE_ID: ${{ inputs.voix || secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
       YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

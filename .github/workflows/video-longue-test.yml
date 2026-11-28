@@ -21,8 +21,10 @@ on:
         type: string
         default: "3Tp5mYhT9wrfnry9pzvV"
   schedule:
-    # 1 vidéo longue par semaine, le samedi à 12:00 UTC, prête pour le dimanche
-    - cron: "0 12 * * 6"
+    # 1 vidéo longue par semaine, le samedi (13h13 puis 13h43 à Paris en secours : GitHub saute parfois
+    # ses tâches programmées) ; le job « verifier » empêche d'en faire 2.
+    - cron: "13 12 * * 6"
+    - cron: "43 12 * * 6"
 
 permissions:
   contents: write
@@ -32,7 +34,30 @@ env:
   SHORT_SHARDS: 2
 
 jobs:
+  verifier:
+    # GitHub peut sauter une tâche programmée (surtout à l'heure pile). On en programme plusieurs ;
+    # celle-ci s'arrête si un run lancé avant elle est en cours ou a réussi depuis 24 h.
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/video-longue-test.yml/runs" -f created=">=$since" -f per_page=50 \
+                --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }}) | select(.conclusion == null or .conclusion == \"success\")] | length")
+          if [ "$n" -gt 0 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Déjà lancé depuis 24 h : rien à faire."
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   prepare:
+    needs: verifier
+    if: needs.verifier.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
