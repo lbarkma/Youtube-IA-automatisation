@@ -66,7 +66,8 @@ class ElevenLabsVoice:
         if not self.voice_id:
             raise RuntimeError("Aucune voix configurée : renseigne voice.voice_id ou le secret ELEVENLABS_VOICE_ID.")
 
-    def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "") -> AudioSegment:
+    def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
+                   voice_id: str | None = None) -> AudioSegment:
         body = {
             "text": text,
             "model_id": self.cfg.get("model_id", "eleven_multilingual_v2"),
@@ -82,7 +83,7 @@ class ElevenLabsVoice:
             body["previous_text"] = previous_text[-1000:]
         if next_text:
             body["next_text"] = next_text[:1000]
-        url = API.format(voice_id=self.voice_id) + "?output_format=mp3_44100_128"
+        url = API.format(voice_id=voice_id or self.voice_id) + "?output_format=mp3_44100_128"
         headers = {"xi-api-key": self.key, "Content-Type": "application/json"}
         for attempt in range(5):
             resp = requests.post(url, json=body, headers=headers, timeout=180)
@@ -114,7 +115,8 @@ class DryRunVoice:
         self.lang = cfg["channel"]["language"]
         self.espeak = shutil.which("espeak-ng") or shutil.which("espeak")
 
-    def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "") -> AudioSegment:
+    def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
+                   voice_id: str | None = None) -> AudioSegment:
         if self.espeak:
             wav = out.with_suffix(".wav")
             run([self.espeak, "-v", self.lang, "-s", "165", "-w", wav, text])
@@ -132,13 +134,82 @@ def get_voice(cfg: Config, dry_run: bool):
     return DryRunVoice(cfg) if dry_run else ElevenLabsVoice(cfg)
 
 
-def narrate(voice, texts: list[str], folder: Path, prefix: str) -> list[AudioSegment]:
+# Répliques des AUTRES personnages : « [F] texte » (fille/ado), [FA] (femme adulte), [G] (garçon/ado),
+# [H] (homme adulte), [V] (personne âgée). Le narrateur et le héros (« tu ») gardent la voix principale (Hugo).
+SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)\]\s*([^»]*?)\s*»")
+DEFAULT_CHARACTER_VOICES = {
+    "F": "Yx2a8qp2EqI9c5i8MzBo",   # Philippine : jeune, dynamique (dessin animé)
+    "FA": "ZYOBieLaunTiQrTrvNQq",  # Morgane : femme, expressive
+    "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
+    "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
+    "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
+}
+
+
+def strip_speaker_tags(text: str) -> str:
+    """Texte affiché / lu sans les balises de personnage."""
+    return SPEAKER_RE.sub(lambda m: f"« {m.group(2)} »", text)
+
+
+def split_speakers(text: str) -> list[tuple[str | None, str]]:
+    """Découpe une narration en morceaux (voix, texte) : None = voix principale."""
+    parts, pos = [], 0
+    for m in SPEAKER_RE.finditer(text):
+        before = text[pos:m.start()].strip()
+        if before:
+            parts.append((None, before))
+        parts.append((m.group(1), f"« {m.group(2)} »"))
+        pos = m.end()
+    rest = text[pos:].strip()
+    if rest:
+        parts.append((None, rest))
+    return parts or [(None, text)]
+
+
+def _speak(voice, text: str, out: Path, prev: str, nxt: str, voice_id: str | None) -> AudioSegment:
+    try:
+        return voice.synthesize(text, out, prev, nxt, voice_id=voice_id)
+    except RuntimeError as exc:
+        if not voice_id:
+            raise
+        log.warning("Voix de personnage %s indisponible (%s) : voix principale à la place", voice_id, str(exc)[:120])
+        return voice.synthesize(text, out, prev, nxt)
+
+
+def _synthesize_multi(voice, text: str, out: Path, prev_text: str, next_text: str,
+                      character_voices: dict[str, str]) -> AudioSegment:
+    parts = split_speakers(text)
+    if len(parts) == 1 and parts[0][0] is None:
+        return voice.synthesize(parts[0][1], out, prev_text, next_text)
+    segs: list[AudioSegment] = []
+    for k, (spk, chunk) in enumerate(parts):
+        piece = out.with_name(f"{out.stem}_p{k}.mp3")
+        prev = parts[k - 1][1] if k else prev_text
+        nxt = parts[k + 1][1] if k + 1 < len(parts) else next_text
+        segs.append(_speak(voice, chunk, piece, prev, nxt, character_voices.get(spk) if spk else None))
+    inputs = []
+    for sg in segs:
+        inputs += ["-i", sg.path]
+    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex",
+         "".join(f"[{i}:a]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[a]",
+         "-map", "[a]", "-ar", "44100", "-b:a", "128k", out])
+    words, offset = [], 0.0
+    for sg in segs:
+        d = media_duration(sg.path)
+        words += [WordTiming(word=w.word, start=w.start + offset, end=w.end + offset) for w in sg.words]
+        offset += d
+    return AudioSegment(path=str(out), duration=media_duration(out), words=words)
+
+
+def narrate(voice, texts: list[str], folder: Path, prefix: str,
+            character_voices: dict[str, str] | None = None) -> list[AudioSegment]:
     folder.mkdir(parents=True, exist_ok=True)
+    voices = {**DEFAULT_CHARACTER_VOICES, **(character_voices or {})}
     segments = []
     for i, text in enumerate(texts):
         out = folder / f"{prefix}_{i:02d}.mp3"
-        prev_text = texts[i - 1] if i > 0 else ""
-        next_text = texts[i + 1] if i + 1 < len(texts) else ""
+        prev_text = strip_speaker_tags(texts[i - 1]) if i > 0 else ""
+        next_text = strip_speaker_tags(texts[i + 1]) if i + 1 < len(texts) else ""
         cache = out.with_suffix(".json")
         if out.exists() and cache.exists():  # reprise : on ne repaie pas une voix déjà générée
             data = json.loads(cache.read_text(encoding="utf-8"))
@@ -146,7 +217,7 @@ def narrate(voice, texts: list[str], folder: Path, prefix: str) -> list[AudioSeg
                 segments.append(AudioSegment.model_validate(data["segment"]))
                 continue
         log.info("Voix off %s %d/%d", prefix, i + 1, len(texts))
-        seg = voice.synthesize(text, out, prev_text, next_text)
+        seg = _synthesize_multi(voice, text, out, prev_text, next_text, voices)
         cache.write_text(json.dumps({"text": text, "segment": seg.model_dump()}, ensure_ascii=False), encoding="utf-8")
         segments.append(seg)
     return segments

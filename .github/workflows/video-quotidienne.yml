@@ -2,16 +2,16 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # 1 Short par jour, lancé à 11:00 UTC (12h à Paris en hiver) : ~40 min de rendu + retard possible
-    # des tâches programmées GitHub, il est prêt bien avant la mise en ligne de 15h. La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, dimanche).
+    # 1 Short par jour, prêt bien avant la mise en ligne de 15h (Paris). GitHub ne garantit pas ses tâches
+    # programmées (il en saute parfois, surtout à l'heure pile) : 3 créneaux hors heure pile, 11h13, 11h43
+    # et 12h13 à Paris en hiver ; le job « verifier » empêche de faire 2 Shorts le même jour.
+    # La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, samedi).
     # Budget ElevenLabs Creator (100 000 crédits/mois) : ~30 Shorts de 90 s (~50 000) + ~4 longues de 7 min (~40 000).
-    - cron: "0 11 * * *"
+    - cron: "13 10 * * *"
+    - cron: "43 10 * * *"
+    - cron: "13 11 * * *"
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: "Dry-run (aucune API appelée, aucun upload)"
-        type: boolean
-        default: false
       question:
         description: "Imposer un sujet (laisser vide = choix automatique)"
         type: string
@@ -30,7 +30,7 @@ on:
         type: string
         default: ""
       voix:
-        description: "Identifiant de voix ElevenLabs pour ce run (vide = secret ELEVENLABS_VOICE_ID)"
+        description: "Identifiant de voix ElevenLabs pour ce run (vide = Hugo, la voix validée)"
         type: string
         default: ""
 
@@ -42,97 +42,207 @@ concurrency:
   group: video-quotidienne
   cancel-in-progress: false
 
+env:
+  SHORT_SHARDS: 10   # rendu réparti sur 10 machines (gratuit : dépôt public)
+
 jobs:
-  generer:
+  verifier:
+    # GitHub peut sauter une tâche programmée (surtout à l'heure pile). On en programme plusieurs ;
+    # celle-ci s'arrête si un run lancé avant elle est en cours ou a réussi aujourd'hui.
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u +%Y-%m-%dT00:00:00Z)
+          n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/video-quotidienne.yml/runs" -f created=">=$since" -f per_page=50 \
+                --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }}) | select(.conclusion == null or .conclusion == \"success\")] | length")
+          if [ "$n" -gt 0 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Déjà lancé aujourd'hui : rien à faire."
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  prepare:
+    # 1. Sujet, script (Claude), voix (ElevenLabs) et SPEC d'animation : rien n'est rendu ici.
+    needs: verifier
+    if: needs.verifier.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      run_name: ${{ steps.gen.outputs.run_name }}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ inputs.voix || secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
-      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
-      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-      # Réglages modifiables sans toucher au code : Settings > Secrets and variables > Actions > Variables
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}   # Hugo (voix du Short V3 validé)
       CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
       PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
+      ETSI_STAGE: prepare
       ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue }}
       ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
-      - name: Installer FFmpeg et les polices
+      - name: Installer
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
-
-      - name: Installer les dépendances
-        run: pip install -r requirements.txt
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Installer le moteur d'animation (Chromium headless)
-        run: |
-          npm install --no-save --no-package-lock playwright@1.49.1
-          npx playwright install --with-deps chromium
-
-      - name: Choisir le mode (dry-run si les clés ne sont pas encore configurées)
-        id: mode
-        run: |
-          if [ "${{ inputs.dry_run }}" = "true" ] || [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "args=--dry-run" >> "$GITHUB_OUTPUT"
-            echo "::notice::Exécution en DRY-RUN (option cochée ou ANTHROPIC_API_KEY absent)."
-          elif ! python -c "from etsi.youtube import youtube_configured as c; raise SystemExit(0 if c() else 1)"; then
-            echo "args=--no-upload" >> "$GITHUB_OUTPUT"
-            echo "::notice::Identifiants YouTube absents : la vidéo est générée mais pas envoyée."
-          else
-            echo "args=" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Générer la vidéo
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Script, voix et SPEC
+        id: gen
         env:
           QUESTION: ${{ inputs.question }}
         run: |
-          if [ -n "$QUESTION" ]; then
-            python -m etsi run ${{ steps.mode.outputs.args }} --question "$QUESTION"
-          else
-            python -m etsi run ${{ steps.mode.outputs.args }}
-          fi
+          if [ -n "$QUESTION" ]; then python -m etsi run --no-upload --question "$QUESTION"
+          else python -m etsi run --no-upload; fi
+          d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
+          echo "run_name=$(basename "$d")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: output/
+          retention-days: 3
 
-      - name: Garder les fichiers (vidéos, miniature, script) 14 jours
+  render:
+    # 2. Le rendu image par image est réparti sur plusieurs machines en parallèle (~10 min au lieu d'~1 h).
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [S00, S01, S02, S03, S04, S05, S06, S07, S08, S09]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer FFmpeg, polices, Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: output/
+      - name: Rendre la tranche ${{ matrix.shard }}
+        env:
+          SHARD: ${{ matrix.shard }}
+          RUN: ${{ needs.prepare.outputs.run_name }}
+        run: |
+          k=$((10#${SHARD:1})); n=$SHORT_SHARDS
+          spec="output/$RUN/work/short_anim.spec.json"
+          fps=$(python3 -c "import yaml;c=yaml.safe_load(open('config.yaml'));v=c.get('video',{});print(int(v.get('short',{}).get('fps',v.get('fps',30))))")
+          read from to < <(node -e "const s=require('./$spec');const f=Math.ceil(s.duration*$fps);console.log(Math.floor(f*$k/$n),Math.floor(f*($k+1)/$n))")
+          echo "Tranche $SHARD : images $from à $to ($fps i/s)"
+          mkdir -p parts
+          node etsi/anim/render.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: parts/${{ matrix.shard }}.mp4
+          retention-days: 3
+
+  finish:
+    # 3. Assemblage, bruitages, mixage, miniature, fiche à copier, issue « À publier ».
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}   # Hugo (voix du Short V3 validé)
+      RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}   # miniature en illustration IA
+      CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
+      PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer FFmpeg, polices, Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
+          pip install -r requirements.txt
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: output/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts/
+          merge-multiple: true
+      - name: Assembler les tranches
+        env:
+          RUN: ${{ needs.prepare.outputs.run_name }}
+        run: |
+          ls parts/S*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > short.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i short.txt -c copy "output/$RUN/work/short_anim.mp4"
+      - name: Mixage, miniature, métadonnées
+        env:
+          RUN: ${{ needs.prepare.outputs.run_name }}
+        run: python -m etsi run --resume "output/$RUN"
+
+      - name: Garder les fichiers (Short, miniature, script) 14 jours
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ github.run_number }}
           path: |
-            output/*/video_longue.mp4
             output/*/short.mp4
-            output/*/miniature.jpg
+            output/*/miniature*.jpg
             output/*/script.json
             output/*/metadata.json
             output/*/a_copier.txt
           retention-days: 14
           if-no-files-found: ignore
 
-      - name: Enregistrer l'historique des sujets
-        if: steps.mode.outputs.args != '--dry-run'
+      - name: Déposer le Short sur la branche « shorts » (assets/<date>/), lisible sans télécharger d'artefact
+        env:
+          RUN: ${{ needs.prepare.outputs.run_name }}
         run: |
+          d="output/$RUN"; day=$(TZ=Europe/Paris date +%F)
           git config user.name "etsi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/s && mkdir -p /tmp/s
+          if git ls-remote --exit-code --heads origin shorts >/dev/null; then
+            git clone -q --depth 1 --branch shorts "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/s
+          else
+            git init -q -b shorts /tmp/s && git -C /tmp/s remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          fi
+          mkdir -p "/tmp/s/$day"
+          cp "$d/short.mp4" "$d"/miniature*.jpg "$d/a_copier.txt" "$d/metadata.json" "$d/script.json" "$d/work/short_anim.spec.json" "/tmp/s/$day/"
+          git -C /tmp/s config user.name "etsi-bot"
+          git -C /tmp/s config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/s add -A
+          git -C /tmp/s commit -qm "Short $day [skip ci]"
+          git -C /tmp/s push -q origin shorts
+          echo "::notice::Short déposé : branche shorts, dossier $day"
+
+      - name: Enregistrer l'historique des sujets
+        run: |
           git add data/history.json data/idees.txt
           git diff --cached --quiet || git commit -m "Historique : nouvelle vidéo $(date -u +%F)"
           git pull --rebase --autostash && git push
 
       - name: Ouvrir une issue de validation
-        if: steps.mode.outputs.args != '--dry-run'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

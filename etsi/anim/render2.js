@@ -13,7 +13,7 @@ const BG_USES = {};
 const charUnit = ch => ch.scale * U;
 function headWorld(ch) {
   const sc = charUnit(ch), P = ch.P || { dx: 0, dy: 0, rot: 0 }, f = ch.curFace || ch.facing, x0 = ch.curX ?? ch.x;
-  if (P.lie) return [x0 + f * (140 + HIP + NECK) * sc * .9, GY - 140 * sc];
+  if (P.lie) return [x0 - f * (HIP + NECK + 60 - 140) * sc, GY - 140 * sc];   // allongé : la tête est côté -x (rotate(-90))
   const a = P.rot * DEG, hx = 10, hy = -(HIP + NECK + 100);
   return [x0 + f * sc * (P.dx + hx * Math.cos(a) - hy * Math.sin(a)), GY + sc * (P.dy + hx * Math.sin(a) + hy * Math.cos(a))];
 }
@@ -144,7 +144,7 @@ function buildShot(shot, idx) {
   if (mood === 'flashback' || mood === 'memory') { world.setAttribute('filter', 'url(#mono)'); el('rect', { x: 0, y: 0, width: W, height: H, fill: '#3a7bd5', opacity: .22, style: 'mix-blend-mode:screen' }, moodG); el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#whitev)' }, moodG); }
   if (mood === 'dream') { el('rect', { x: 0, y: 0, width: W, height: H, fill: '#b07ad6', opacity: .2, style: 'mix-blend-mode:screen' }, moodG); el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#whitev)' }, moodG); }
   if (mood === 'danger' || fx.has('red_alert')) pulse = el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#redv)' }, moodG);
-  const lampHaloG = mood === 'lamp' ? el('circle', { r: 520, fill: 'url(#halo)', style: 'mix-blend-mode:screen' }, moodG) : null;
+  const lampHaloG = mood === 'lamp' ? el('circle', { r: 520, fill: 'url(#halo)', opacity: .45, style: 'mix-blend-mode:screen' }, moodG) : null;
   let flash = fx.has('flash') ? el('rect', { x: 0, y: 0, width: W, height: H, fill: '#fff' }, overlay) : null;
   el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#vign)', opacity: .55 }, overlay);
 
@@ -250,6 +250,12 @@ window.render = function (t) {
     else if (fr === 'over_shoulder') { const other = B.chars.find(c => c !== F) || F; const so = charUnit(other); fx0 = other.curX - other.curFace * (W / 9) / cs; fy0 = GY - 470 * so;
       if (other !== F) { const fx2 = fx0 - other.curFace * (W * .4) / cs, s2 = sc * 1.7; F.g.setAttribute('transform', `translate(${fx2},${GY + 330 * sc}) scale(${s2 * other.curFace},${s2})`); F.g.setAttribute('filter', 'url(#darken)'); } }
     else if (fr === 'wide') { const xs = B.chars.map(c => c.curX); fx0 = clamp((Math.min(...xs) + Math.max(...xs)) / 2, W * .4, W * .6); fy0 = H / 2 + 20; }
+    // personnage allongé : on cadre le milieu du corps (sinon la tête ou les pieds sortent du champ)
+    // plusieurs personnages en plan moyen / rapproché : on cadre le groupe pour ne couper personne au bord
+    if ((fr === 'medium' || fr === 'closeup') && B.chars.length > 1 && !F.P.lie) {
+      const xs = B.chars.map(c => c.curX), span = Math.max(...xs) - Math.min(...xs), need = span + 640 * sc;
+      if (need * cs > W) { cs = Math.max(FRAMING_CS.wide, W / need); fx0 = (Math.min(...xs) + Math.max(...xs)) / 2; if (fr === 'closeup') fy0 = Math.max(fy0, GY - 520 * sc); } }
+    if (F.P.lie && (fr === 'medium' || fr === 'closeup' || fr === 'extreme')) { const hw = headWorld(F); fx0 = (fx + face * 140 * sc + hw[0]) / 2; fy0 = GY - 260 * sc; if (fr !== 'medium') cs = Math.min(cs, 2.2); }
   }
   const cam = shot.camera || 'static';
   let cx = 0, cy = 0, rot = 0, zoom = 1;
@@ -297,7 +303,7 @@ window.render = function (t) {
       case 'fly_across_left': x = W + 200 - ((lt * 1000 + o * 900 + j * 380) % (W + 400)); y = H * (.3 + .3 * o) + Math.sin(lt * 5 + j) * 40; r = Math.sin(lt * 6 + j) * 20; s = .55; break;
       case 'fall': x = W * (.12 + .76 * (n > 1 ? j / (n - 1) : .5)) + Math.sin(lt * 3 + j) * 30; y = -200 + ((lt * 850 + o * 700) % (H + 400)); r = lt * 160 + j * 40; s = .5; break;
       case 'rise': x = W * (.15 + .7 * (n > 1 ? j / (n - 1) : .5)); y = H + 200 - ((lt * 480 + o * 600) % (H + 400)); s = .5; break;
-      case 'pop': case 'big': { const kk = clamp((lt - j * .12) / .3, 0, 1); x = W / 2 + (n > 1 ? (j / (n - 1) - .5) * W * .55 : 0); y = H * .5 + itemHeight(q.name) * .5; s = easeBack(kk) * (place === 'big' ? 1.5 : 1) * Math.min(1.1, 520 / Math.max(200, itemHeight(q.name))) * (1 + Math.sin(lt * 5 + j) * .03); break; }
+      case 'pop': case 'big': { const kk = clamp((lt - j * .12) / .3, 0, 1); x = W / 2 + (n > 1 ? (j / (n - 1) - .5) * W * .55 : 0); y = (B.chars.length ? H * .3 : H * .5) + itemHeight(q.name) * .5; s = easeBack(kk) * (place === 'big' ? 1.5 : 1) * Math.min(1.1, 520 / Math.max(200, itemHeight(q.name))) * (1 + Math.sin(lt * 5 + j) * .03); break; }
       default: x = W * (.2 + .6 * (n > 1 ? j / (n - 1) : .5)); y = H * (.45 + .06 * Math.sin(lt * 2 + j * 2)); r = Math.sin(lt * 2 + j) * 10; s = .55;   // float
     }
     q.flame.forEach(f => f.setAttribute('transform', `scale(${1 + Math.sin(lt * 14 + j) * .06},${1 + Math.sin(lt * 11 + j) * .1})`));
@@ -321,8 +327,8 @@ window.render = function (t) {
   });
   if (B.thought) { const kk = clamp((lt - .15) / .3, 0, 1); const side = F && F.curFace > 0 ? 1 : -1; B.thought.setAttribute('transform', `translate(${clamp(head[0] + side * 230, 230, W - 230)},${clamp(head[1] - 330, 200, H * .6)}) scale(${easeBack(kk)})`); }
   if (B.pulse) B.pulse.setAttribute('opacity', .55 + .45 * Math.abs(Math.sin(lt * 5)));
-  if (B.flash) B.flash.setAttribute('opacity', Math.max(0, 1 - lt / .25));
-  if (B.lampHaloG) { B.lampHaloG.setAttribute('cx', head[0]); B.lampHaloG.setAttribute('cy', head[1] + 120); }
+  if (B.flash) B.flash.setAttribute('opacity', Math.max(0, .6 * (1 - lt / .18)));
+  if (B.lampHaloG) { B.lampHaloG.setAttribute('cx', clamp(head[0] + 320, 0, W)); B.lampHaloG.setAttribute('cy', head[1] + 260); } // lumière à côté du visage, pas dessus
   if (B.insert) { const kk = clamp(lt / .3, 0, 1); B.insert.setAttribute('transform', `translate(${W / 2},${H * .5 + B.insert._h / 2}) scale(${easeBack(kk) * (1 + .04 * p)}) rotate(${Math.sin(lt * 2) * 3})`); }
   if (B.bigG) { const kk = clamp(lt / .28, 0, 1); B.bigG.setAttribute('transform', `translate(${W / 2},${H * .42}) scale(${easeBack(kk) * (1 + .05 * p)})`); }
   if (B.card) { const kk = clamp((lt - (B.bigG ? .35 : 0)) / .3, 0, 1); B.card.setAttribute('transform', `translate(${W / 2},${B.bigG ? H * .62 : H * .25}) scale(${easeBack(kk)}) rotate(${-3 + Math.sin(lt * 2) * 1})`); }

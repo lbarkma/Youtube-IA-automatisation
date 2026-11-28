@@ -102,8 +102,10 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     voice = get_voice(cfg, dry_run)
     shorts_only = bool(cfg.get_path("script.shorts_only", False)) or not script.scenes
     long_audio: list[AudioSegment] = ([] if shorts_only else
-                                      narrate(voice, [s.narration for s in script.scenes], work / "audio", "long"))
-    short_audio: list[AudioSegment] = narrate(voice, [s.narration for s in script.short_scenes], work / "audio", "short")
+                                      narrate(voice, [s.narration for s in script.scenes], work / "audio", "long",
+                                             cfg.get_path("voice.character_voices", {})))
+    short_audio: list[AudioSegment] = narrate(voice, [s.narration for s in script.short_scenes], work / "audio", "short",
+                                                 cfg.get_path("voice.character_voices", {}))
 
     # 4. Animation 2D par code (moteur etsi/anim) + mixage voix/musique
     long_res = None if shorts_only else render_animated(
