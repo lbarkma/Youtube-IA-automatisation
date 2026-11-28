@@ -1,5 +1,6 @@
 # Tes idées prioritaires : une question par ligne. Elles passent avant les idées de Claude.
 # Les lignes commençant par # sont ignorées. Une idée déjà traitée (voir history.json) est sautée.
 # Le pipeline ajoute automatiquement en tête la « prochaine vidéo » annoncée à la fin de chaque épisode.
+Et si le Soleil s'éteignait pendant une seule minute ?
 Et si la Lune disparaissait du jour au lendemain ?
 Et si la Terre arrêtait de tourner ?
