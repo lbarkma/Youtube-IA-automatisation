@@ -1,0 +1,38 @@
+name: Récupérer un Short (artefact → branche shorts)
+
+# Secours : copie les fichiers d'un run « Vidéo quotidienne » dans le dossier <date>/ de la branche shorts,
+# pour les environnements qui ne peuvent pas télécharger les artefacts GitHub.
+on:
+  push:
+    branches: [claude/project-thread-3pt8xl]
+    paths: [.github/recuperer-short.txt]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read RUN DATE < .github/recuperer-short.txt
+          mkdir -p /tmp/a
+          gh run download "$RUN" -R "${{ github.repository }}" -D /tmp/a
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code --heads origin shorts >/dev/null; then
+            git clone -q --depth 1 --branch shorts "$url" /tmp/s
+          else
+            git init -q -b shorts /tmp/s && git -C /tmp/s remote add origin "$url"
+          fi
+          mkdir -p "/tmp/s/$DATE"
+          find /tmp/a -type f \( -name short.mp4 -o -name 'miniature*.jpg' -o -name a_copier.txt -o -name metadata.json -o -name script.json -o -name short_anim.spec.json \) -exec cp {} "/tmp/s/$DATE/" \;
+          ls -la "/tmp/s/$DATE"
+          git -C /tmp/s config user.name "etsi-bot"
+          git -C /tmp/s config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/s add -A
+          git -C /tmp/s commit -qm "Short $DATE (run $RUN) [skip ci]"
+          git -C /tmp/s push -q origin shorts

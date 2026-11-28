@@ -229,7 +229,11 @@ jobs:
           fi
           mkdir -p "/tmp/s/$day"
           cp "$d/short.mp4" "$d"/miniature*.jpg "$d/a_copier.txt" "$d/metadata.json" "$d/script.json" "$d/work/short_anim.spec.json" "/tmp/s/$day/"
-          git -C /tmp/s add -A && git -C /tmp/s commit -qm "Short $day [skip ci]" && git -C /tmp/s push -q origin shorts
+          git -C /tmp/s config user.name "etsi-bot"
+          git -C /tmp/s config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/s add -A
+          git -C /tmp/s commit -qm "Short $day [skip ci]"
+          git -C /tmp/s push -q origin shorts
           echo "::notice::Short déposé : branche shorts, dossier $day"
 
       - name: Enregistrer l'historique des sujets
