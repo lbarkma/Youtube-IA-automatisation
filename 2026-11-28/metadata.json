@@ -1,0 +1,38 @@
+{
+  "question": "Et si la Lune disparaissait cette nuit ?",
+  "title": "Et si la Lune disparaissait cette nuit ? Voilà ce qui t'arriverait",
+  "description": "Tu fermes tes rideaux, tu lèves les yeux… et la Lune n'est plus là. Ton téléphone explose, ton pote panique, la mer ne bouge presque plus. Des coraux aux tortues jusqu'aux saisons de la Terre, découvre tout ce qui changerait sans notre satellite. Et toi, tu ferais quoi la première nuit sans Lune ?\n\n\n#etsi #lune #espace\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
+  "tags": [
+    "et si",
+    "lune",
+    "la lune disparaît",
+    "sans la lune",
+    "espace",
+    "astronomie",
+    "marées",
+    "science",
+    "scénario",
+    "et si la lune disparaissait",
+    "terre",
+    "ifstorm",
+    "shorts",
+    "fin du monde"
+  ],
+  "short_title": "Et si la Lune disparaissait cette nuit ? La suite va te surprendre #Shorts",
+  "short_description": "Et si la Lune disparaissait cette nuit ?\n\n#Shorts",
+  "next_episode": "Et si le Soleil s'éteignait pendant une seule minute ?",
+  "durations": {
+    "long": 0,
+    "short": 76.6
+  },
+  "files": {
+    "long": null,
+    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-144129-et-si-la-lune-disparaissait-cette-nuit/short.mp4",
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-144129-et-si-la-lune-disparaissait-cette-nuit/miniature.jpg"
+  },
+  "dry_run": false,
+  "mode": "manual",
+  "video_id": null,
+  "short_id": null,
+  "status": "manual_upload"
+}

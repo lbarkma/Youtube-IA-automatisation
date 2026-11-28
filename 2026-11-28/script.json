@@ -1,0 +1,1294 @@
+{
+  "question": "Et si la Lune disparaissait cette nuit ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si la Lune disparaissait cette nuit ? Vingt-trois heures. Tu fermes tes rideaux en bâillant.",
+      "shots": [
+        {
+          "bg": "bedroom_night",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "moon",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "23H00",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "bg": "bedroom_night",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "tired",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "23:00"
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "tick"
+          ]
+        }
+      ],
+      "keywords": [
+        "Lune",
+        "cette nuit"
+      ]
+    },
+    {
+      "narration": "Ta mère crie depuis le salon. Tu regardes dehors. Le ciel est vide.",
+      "shots": [
+        {
+          "bg": "living_room",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "dad",
+              "action": "scared",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cup"
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "impact"
+          ]
+        },
+        {
+          "bg": "bedroom_night",
+          "framing": "extreme",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "moon",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "vide"
+      ]
+    },
+    {
+      "narration": "Plus de Lune. Rien. Juste du noir là où elle brillait. Ton téléphone explose de notifications.",
+      "shots": [
+        {
+          "bg": "space",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "earth",
+              "place": "big",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "PLUS DE / LUNE",
+          "tag": "",
+          "sfx": [
+            "wind"
+          ]
+        },
+        {
+          "bg": "city_night",
+          "framing": "medium",
+          "camera": "tilt_up",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "point",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "dad",
+              "action": "shock",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "bg": "bedroom_night",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "lamp",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "phone",
+              "place": "big",
+              "count": 1,
+              "label": "99+"
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "notif",
+            "notif"
+          ]
+        }
+      ],
+      "keywords": [
+        "Plus de Lune",
+        "explose"
+      ]
+    },
+    {
+      "narration": "Ton pote t'appelle : « Frère, c'est la fin du monde ? » Spoiler : non. Pas tout de suite.",
+      "shots": [
+        {
+          "bg": "living_room",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "phone",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "phone"
+            },
+            {
+              "role": "friend",
+              "action": "scared",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "phone"
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "bell"
+          ]
+        },
+        {
+          "bg": "living_room",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "friend",
+              "action": "cry",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "phone"
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "skull",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "sad"
+          ]
+        },
+        {
+          "bg": "bedroom_night",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "phone"
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "fin du monde",
+        "Pas tout de suite"
+      ]
+    },
+    {
+      "narration": "Dehors, il fait noir comme jamais. Ta rue ressemble à un film d'horreur. Mais les étoiles brillent partout.",
+      "shots": [
+        {
+          "bg": "street",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sneak",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "phone"
+            },
+            {
+              "role": "friend",
+              "action": "scared",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cat",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "ghost",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "bg": "rooftop",
+          "framing": "closeup",
+          "camera": "tilt_up",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "love",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "celebrate",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "sparkle"
+          ]
+        }
+      ],
+      "keywords": [
+        "film d'horreur",
+        "étoiles"
+      ]
+    },
+    {
+      "narration": "Le lendemain matin, tu vas à la plage avec ton pote. Et là, bizarre : la mer bouge à peine.",
+      "shots": [
+        {
+          "bg": "bus",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "sit_talk",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LENDEMAIN",
+          "sfx": [
+            "horn"
+          ]
+        },
+        {
+          "bg": "beach",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "enter_left",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "point",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": []
+        },
+        {
+          "bg": "ocean",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "day",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "boat",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "splash"
+          ]
+        }
+      ],
+      "keywords": [
+        "plage",
+        "bouge à peine"
+      ]
+    },
+    {
+      "narration": "Normal. Les marées, c'est surtout la Lune. Sans elle, elles deviennent trois fois plus petites.",
+      "shots": [
+        {
+          "bg": "beach",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "talk",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "idea"
+          ],
+          "thought": "moon",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "bg": "black",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "÷3",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "boom"
+          ]
+        }
+      ],
+      "keywords": [
+        "marées",
+        "trois fois plus petites"
+      ]
+    },
+    {
+      "narration": "Les pêcheurs paniquent. Les surfeurs pleurent. Ton grand-père râle devant la télé : « De mon temps, y avait une Lune ! »",
+      "shots": [
+        {
+          "bg": "beach",
+          "framing": "wide",
+          "camera": "pan_left",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "dad",
+              "action": "angry",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "boy",
+              "action": "cry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "boat",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "sad"
+          ]
+        },
+        {
+          "bg": "living_room",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "grandpa",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "tv",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "pêcheurs",
+        "grand-père"
+      ]
+    },
+    {
+      "narration": "Une semaine plus tard, les coraux ratent leur rendez-vous. Ils pondaient au rythme de la pleine lune.",
+      "shots": [
+        {
+          "bg": "ocean",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "float",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "calendar",
+              "place": "pop",
+              "count": 1,
+              "label": "PLEINE LUNE ?"
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "J+7",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "bg": "ocean",
+          "framing": "medium",
+          "camera": "tilt_up",
+          "mood": "flashback",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "float",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "moon",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "magic"
+          ]
+        }
+      ],
+      "keywords": [
+        "coraux",
+        "pleine lune"
+      ]
+    },
+    {
+      "narration": "Les bébés tortues se perdent sur la plage. Les animaux de nuit ne savent plus quand chasser.",
+      "shots": [
+        {
+          "bg": "beach",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sad",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "moon",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "aww"
+          ]
+        },
+        {
+          "bg": "forest",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "scared",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cat",
+              "place": "ground",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "wind"
+          ]
+        }
+      ],
+      "keywords": [
+        "bébés tortues",
+        "chasser"
+      ]
+    },
+    {
+      "narration": "Mais le vrai danger arrive tout doucement. La Lune, c'est elle qui stabilisait l'inclinaison de la Terre.",
+      "shots": [
+        {
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "earth",
+              "place": "on_desk",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "bg": "space",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "flashback",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "earth",
+              "place": "big",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "moon",
+              "place": "orbit",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "vrai danger",
+        "inclinaison"
+      ]
+    },
+    {
+      "narration": "Sans elle, sur des millions d'années, la Terre pourrait vaciller. Les saisons deviendraient folles.",
+      "shots": [
+        {
+          "bg": "space",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "earth",
+              "place": "big",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "DES MILLIONS / D'ANNÉES",
+          "tag": "",
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "bg": "school",
+          "framing": "extreme",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "teacher",
+              "action": "shrug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "gulp"
+          ]
+        }
+      ],
+      "keywords": [
+        "vaciller",
+        "saisons"
+      ]
+    },
+    {
+      "narration": "Des étés brûlants. Des hivers interminables. Peut-être. Personne n'en est sûr.",
+      "shots": [
+        {
+          "bg": "desert",
+          "framing": "medium",
+          "camera": "scroll",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "tired",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "sun",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat",
+            "fire"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": []
+        },
+        {
+          "bg": "snow",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "scientist",
+              "action": "shrug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "paper"
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "snow"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "wind"
+          ]
+        }
+      ],
+      "keywords": [
+        "brûlants",
+        "interminables"
+      ]
+    },
+    {
+      "narration": "Bonne nouvelle quand même : plus de loups-garous. Mauvaise nouvelle : plus jamais d'éclipse de Soleil. Jamais.",
+      "shots": [
+        {
+          "bg": "forest",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "stranger",
+              "action": "sad",
+              "pos": "right",
+              "facing": "left",
+              "move": "exit_right",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "confetti"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "laugh"
+          ]
+        },
+        {
+          "bg": "rooftop",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sad",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "sun",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "moon",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "sad"
+          ]
+        }
+      ],
+      "keywords": [
+        "loups-garous",
+        "éclipse"
+      ]
+    },
+    {
+      "narration": "Et toi, tu ferais quoi la première nuit sans Lune ? Dis-le en commentaire. Abonne-toi pour la suite.",
+      "shots": [
+        {
+          "bg": "bedroom_night",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "???",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "bg": "bedroom_night",
+          "framing": "medium",
+          "camera": "zoom_out",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "wave",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "commentaire",
+        "Abonne-toi"
+      ]
+    }
+  ],
+  "youtube_title": "Et si la Lune disparaissait cette nuit ? Voilà ce qui t'arriverait",
+  "youtube_description": "Tu fermes tes rideaux, tu lèves les yeux… et la Lune n'est plus là. Ton téléphone explose, ton pote panique, la mer ne bouge presque plus. Des coraux aux tortues jusqu'aux saisons de la Terre, découvre tout ce qui changerait sans notre satellite. Et toi, tu ferais quoi la première nuit sans Lune ?\n\n0:00 Introduction\n\n#etsi #lune #espace",
+  "tags": [
+    "et si",
+    "lune",
+    "la lune disparaît",
+    "sans la lune",
+    "espace",
+    "astronomie",
+    "marées",
+    "science",
+    "scénario",
+    "et si la lune disparaissait",
+    "terre",
+    "ifstorm",
+    "shorts",
+    "fin du monde"
+  ],
+  "short_title": "Et si la Lune disparaissait cette nuit ? La suite va te surprendre #Shorts",
+  "thumbnail_text": "PLUS DE LUNE",
+  "thumbnail_thoughts": [
+    "OÙ EST LA LUNE ?!"
+  ],
+  "thumbnail_prompt": "Viral 'What if' YouTube thumbnail, flat vector cartoon style, saturated colors. Night scene at a bedroom window opening onto a deep blue starry sky with a dark empty circle where the Moon should be, glowing cracks of light around the empty spot. On the LEFT, the hero, a teenager in a teal hoodie, in extreme close-up, mouth wide open in shock, eyes huge, sweat drops flying, pointing up at the empty sky. On the RIGHT, his mom, a woman in her forties with brown hair in a ponytail, wearing a normal long-sleeve sweater, hands on her cheeks, terrified expression. One empty white thought bubble above the mom. Strong blue and purple rim lighting, high contrast. No text in the image.",
+  "thumbnail_other_label": "TA MÈRE",
+  "thumbnail_shot": {
+    "bg": "blue_rays",
+    "framing": "closeup",
+    "camera": "zoom_in",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": ""
+      },
+      {
+        "role": "mom",
+        "action": "scared",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": ""
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "exclamation"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si le Soleil s'éteignait pendant une seule minute ?"
+}
