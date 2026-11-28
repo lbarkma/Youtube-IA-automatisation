@@ -13,7 +13,7 @@ const BG_USES = {};
 const charUnit = ch => ch.scale * U;
 function headWorld(ch) {
   const sc = charUnit(ch), P = ch.P || { dx: 0, dy: 0, rot: 0 }, f = ch.curFace || ch.facing, x0 = ch.curX ?? ch.x;
-  if (P.lie) return [x0 + f * (140 + HIP + NECK) * sc * .9, GY - 140 * sc];
+  if (P.lie) return [x0 - f * (HIP + NECK + 60 - 140) * sc, GY - 140 * sc];   // allongé : la tête est côté -x (rotate(-90))
   const a = P.rot * DEG, hx = 10, hy = -(HIP + NECK + 100);
   return [x0 + f * sc * (P.dx + hx * Math.cos(a) - hy * Math.sin(a)), GY + sc * (P.dy + hx * Math.sin(a) + hy * Math.cos(a))];
 }
@@ -250,6 +250,8 @@ window.render = function (t) {
     else if (fr === 'over_shoulder') { const other = B.chars.find(c => c !== F) || F; const so = charUnit(other); fx0 = other.curX - other.curFace * (W / 9) / cs; fy0 = GY - 470 * so;
       if (other !== F) { const fx2 = fx0 - other.curFace * (W * .4) / cs, s2 = sc * 1.7; F.g.setAttribute('transform', `translate(${fx2},${GY + 330 * sc}) scale(${s2 * other.curFace},${s2})`); F.g.setAttribute('filter', 'url(#darken)'); } }
     else if (fr === 'wide') { const xs = B.chars.map(c => c.curX); fx0 = clamp((Math.min(...xs) + Math.max(...xs)) / 2, W * .4, W * .6); fy0 = H / 2 + 20; }
+    // personnage allongé : on cadre le milieu du corps (sinon la tête ou les pieds sortent du champ)
+    if (F.P.lie && (fr === 'medium' || fr === 'closeup' || fr === 'extreme')) { const hw = headWorld(F); fx0 = (fx + face * 140 * sc + hw[0]) / 2; fy0 = GY - 260 * sc; if (fr !== 'medium') cs = Math.min(cs, 2.2); }
   }
   const cam = shot.camera || 'static';
   let cx = 0, cy = 0, rot = 0, zoom = 1;
