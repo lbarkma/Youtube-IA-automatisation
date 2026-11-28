@@ -1,0 +1,31 @@
+name: Récupérer un Short (artefact → branche)
+
+# Copie les fichiers d'un run « Vidéo quotidienne » dans assets/shorts/<date>/ sur la branche,
+# pour les environnements qui ne peuvent pas télécharger les artefacts GitHub.
+on:
+  push:
+    branches: [claude/project-thread-3pt8xl]
+    paths: [.github/recuperer-short.txt]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read RUN DATE < .github/recuperer-short.txt
+          mkdir -p "assets/shorts/$DATE" /tmp/a
+          gh run download "$RUN" -R "${{ github.repository }}" -D /tmp/a
+          find /tmp/a -type f \( -name short.mp4 -o -name 'miniature*.jpg' -o -name a_copier.txt -o -name metadata.json \) -exec cp {} "assets/shorts/$DATE/" \;
+          ls -la "assets/shorts/$DATE"
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "assets/shorts/$DATE"
+          git commit -m "Short $DATE (run $RUN) [skip ci]"
+          git pull --rebase && git push
