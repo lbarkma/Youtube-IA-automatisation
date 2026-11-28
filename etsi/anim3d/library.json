@@ -176,6 +176,12 @@
   "rabbit",
   "dinosaur",
   "gratin",
+  "pencil_case",
+  "chewing_gum",
+  "ruler",
+  "photo",
+  "cables",
+  "stairs",
   "crowbar"
  ],
  "prop_aliases": [
@@ -203,6 +209,14 @@
   "oiseau",
   "lapin",
   "dinosaure",
-  "pied_de_biche"
+  "pied_de_biche",
+  "trousse",
+  "chewing_gum_pack",
+  "gum",
+  "regle",
+  "cables_ascenseur",
+  "escalier",
+  "escaliers",
+  "polaroid"
  ]
 }

@@ -6,7 +6,14 @@ const FONT = 'Montserrat, DejaVu Sans, sans-serif';
 const THOUGHT_EMOJI = { heart: '❤️', love: '😍', heart_broken: '💔', broken_heart: '💔', heartbreak: '💔', cookie: '🍪', cookies: '🍪', food: '🍔', pizza: '🍕', burger: '🍔',
   money: '💰', idea: '💡', question: '❓', '?': '❓', '??': '❓', '???': '❓', '!': '❗', '!!!': '‼️', sleep: '💤', zzz: '💤', phone: '📱', battery: '🔋', low_battery: '🪫',
   music: '🎵', flute: '🎶', fire: '🔥', cold: '🥶', hot: '🥵', angry: '😡', sad: '😢', cry: '😭', scared: '😱', fear: '😱', kiss: '💋', ring: '💍', star: '⭐',
-  skull: '💀', dead: '💀', clock: '⏰', time: '⏰', school: '🏫', home: '🏠', fish: '🐟', dinosaur: '🦖', rabbit: '🐰', bird: '🐦', gift: '🎁', cake: '🎂', toilet: '🚽', water: '💧', light: '💡', dark: '🌑' };
+  skull: '💀', dead: '💀', clock: '⏰', time: '⏰', school: '🏫', home: '🏠', fish: '🐟', dinosaur: '🦖', rabbit: '🐰', bird: '🐦', gift: '🎁', cake: '🎂', toilet: '🚽', water: '💧', light: '💡', dark: '🌑',
+  calendar: '📅', boat: '⛵', ship: '🚢', cat: '🐱', dog: '🐶', ghost: '👻', gratin: '🥘', cinema: '🎬', movie: '🎬', 'île': '🏝️', ile: '🏝️', island: '🏝️',
+  ours: '🐻', bear: '🐻', car: '🚗', bus: '🚌', plane: '✈️', rocket: '🚀', book: '📚', controller: '🎮', game: '🎮', tv: '📺', laptop: '💻',
+  key: '🔑', crown: '👑', trophy: '🏆', ball: '⚽', guitar: '🎸', mic: '🎤', apple: '🍎', fries: '🍟', cup: '☕', coffee: '☕', bed: '🛏️',
+  house: '🏠', tree: '🌳', sun: '☀️', moon: '🌙', earth: '🌍', cloud: '☁️', umbrella: '☂️', brain: '🧠', bulb: '💡', envelope: '✉️',
+  letter: '✉️', paper: '📄', photo: '📷', camera: '📷', alarm_clock: '⏰', door: '🚪', elevator: '🛗', stairs: '🪜', sandwich: '🥪', chocolate: '🍫',
+  candy: '🍬', chewing_gum: '🍬', gum: '🍬', bottle: '🍼', ring_box: '💍', flower: '🌹', rose: '🌹', police: '🚓', doctor: '👨‍⚕️', baby: '👶',
+  hug: '🤗', laugh: '😂', shock: '😱', blush: '😳', cool: '😎', sick: '🤢', rain: '🌧️', snow: '❄️', wind: '💨' };
 export function makeOverlay(W, H) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   c.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none`;

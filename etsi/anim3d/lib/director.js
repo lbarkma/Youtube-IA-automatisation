@@ -166,7 +166,7 @@ function cameraFor(B, t, u) {
       pos = V(oh.x * 0.8, oh.y + 0.1, Math.min(oh.z + 0.75, 1.4)); target = hp.clone(); fov = 58; }
     else if (framing === 'extreme') { pos = hp.clone().add(V(0, 0.02, 0.55)); target = hp.clone(); fov = 32; }
     else { pos = V(hp.x * 0.7, hp.y + 0.03, Math.min(hp.z + 1.0, 1.4)); target = hp.clone().add(V(0, -0.08, 0)); fov = 56; }
-  } else if (framing === 'wide' || !focus) {
+  } else if ((framing === 'wide' || !focus) && !(framing === 'insert' && items.length)) {
     const pts = chars.length ? chars.map(c => headPos(c)) : [V(0, 1.2, 0)];
     const c = pts.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
     const spread = Math.max(1.2, ...pts.map(p => Math.abs(p.x - c.x) * 2 + 0.8));
