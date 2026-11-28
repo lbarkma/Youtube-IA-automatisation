@@ -56,6 +56,20 @@ insert; every shot changes something visible; one reaction closeup or extreme af
 keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow capitals in the captions.
 """
 
+GUIDE_3D = """
+LONG VERSION = 3D ANIMATION (toon-shaded 3D sets, characters with black round heads and big white eyes, like the
+successful « TOI » channel videos). These rules OVERRIDE the variety rules above for `scenes` (not for short_scenes):
+- ONE MAIN SET for most of the story (e.g. the whole story stuck in a car, an elevator, a classroom…), with 1 to 3
+  secondary sets for flashbacks or the ending. Repeating the same bg for many shots in a row is GOOD here: variety
+  comes from framing (wide / medium / closeup / over_shoulder / extreme / insert), focus, actions and expressions.
+- 3D sets available: {sets}. Other bg names fall back to a neutral set, so prefer these.
+- 3D roles available: {roles}. The crush is role "girl" (or "boy"). Name characters in the narration only.
+- Extra actions in 3D: drive (hands on the wheel, in bg "car"), nervous (sweat + blush), blush.
+- Objects drawn in 3D: {props}. Prefer them for items/holding.
+- tag = time marker shown in a corner ("JOUR 1", "19h12", "VENDREDI") on the first shot of each scene.
+- A new set, character or object that the story really needs can be used anyway: it will be added to the 3D library.
+"""
+
 SYSTEM = {
     "fr": """Tu es scénariste pour la chaîne YouTube « {channel} », consacrée aux scénarios « Et si… ? », spécialiste du storytelling de rétention.
 Persona du narrateur : {persona}
@@ -214,6 +228,12 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     )
     if cfg.get_path("script.shorts_only", False):
         prompt = _shorts_only(prompt, lang)
+    elif str(cfg.get_path("video.long.engine", "2d")).lower() == "3d":
+        from .anim3d import library
+
+        lib = library()
+        system += "\n" + GUIDE_3D.format(sets=", ".join(lib["sets"]), roles=", ".join(lib["roles"]),
+                                         props=", ".join(lib["props"]))
     script = ask_structured(cfg, system, prompt, VideoScript)
     script.question = question
     hero = [AnimChar(role="hero", action="talk")]

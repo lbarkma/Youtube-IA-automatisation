@@ -67,6 +67,9 @@ jobs:
           else python -m etsi run --no-upload; fi
           d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
           echo "run_name=$(basename "$d")" >> "$GITHUB_OUTPUT"
+          for f in "$d"/work/*_a_ajouter_moteur3d.txt; do
+            [ -f "$f" ] && { echo "### Moteur 3D"; cat "$f"; } >> "$GITHUB_STEP_SUMMARY"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: prep
@@ -90,7 +93,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
-          npm install --no-save --no-package-lock playwright@1.49.1
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0
           npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with:
@@ -107,7 +110,9 @@ jobs:
           read from to < <(node -e "const s=require('./$spec');const f=Math.ceil(s.duration*$fps);console.log(Math.floor(f*$k/$n),Math.floor(f*($k+1)/$n))")
           echo "Tranche $SHARD : images $from à $to"
           mkdir -p parts
-          node etsi/anim/render.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
+          eng=$(node -e "console.log(require('./$spec').engine||'2d')")
+          if [ "$eng" = 3d ]; then node etsi/anim3d/render3d.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
+          else node etsi/anim/render.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to; fi
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.shard }}
@@ -139,7 +144,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
           pip install -r requirements.txt
-          npm install --no-save --no-package-lock playwright@1.49.1
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0
           npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with:

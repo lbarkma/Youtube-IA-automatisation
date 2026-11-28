@@ -215,7 +215,10 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     workdir.mkdir(parents=True, exist_ok=True)
     voice, starts = build_voice_track(segments, pause, workdir, name)
     total = media_duration(voice)
-    spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height)
+    engine = str(fmt.get("engine", "2d")).lower()
+    spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height, engine=engine)
+    if engine == "3d":
+        os.environ.setdefault("RENDER3D_SCALE", str(vcfg.get("render3d_scale", 0.6667)))
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
     if os.environ.get("ETSI_STAGE") == "prepare":
         return {"path": None, "duration": total, "scene_starts": starts}

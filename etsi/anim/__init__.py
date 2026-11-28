@@ -89,7 +89,7 @@ def split_shots(n: int, words: list[WordTiming], start: float, end: float) -> li
 
 def build_spec(title: str, segments: list[AudioSegment], starts: list[float], total: float,
                scene_shots: list[list[AnimShot]], scene_keywords: list[list[str]], width: int, height: int,
-               hide_title: bool = False) -> dict:
+               hide_title: bool = False, engine: str = "2d") -> dict:
     shots, words = [], []
     ends = starts[1:] + [total]
     for seg, s0, s1, plan, kws in zip(segments, starts, ends, scene_shots, scene_keywords):
@@ -102,7 +102,7 @@ def build_spec(title: str, segments: list[AudioSegment], starts: list[float], to
         shots[0]["start"], shots[-1]["end"] = 0.0, round(total, 3)
     vary_shots(shots)
     return {"W": width, "H": height, "title": title, "duration": round(total, 3), "shots": shots, "words": words,
-            "hide_title": hide_title, "title_end": 3.2}
+            "hide_title": hide_title, "title_end": 3.2, "engine": engine}
 
 
 def render_spec(spec: dict, out: Path, fps: int = 30, pages: int | None = None) -> Path:
@@ -115,12 +115,19 @@ def render_spec(spec: dict, out: Path, fps: int = 30, pages: int | None = None) 
         log.info("Animation déjà rendue, réutilisée : %s", out.name)
         return out
     spec_file.write_text(data, encoding="utf-8")
+    if spec.get("engine") == "3d":
+        from ..anim3d import report_missing
+
+        report_missing(spec, out.with_name(out.stem + "_a_ajouter_moteur3d.txt"))
     if os.environ.get("ETSI_STAGE") == "prepare":  # étape 1 : on s'arrête au SPEC, le rendu se fait ailleurs
         log.info("SPEC prêt (rendu différé) : %s", spec_file.name)
         return out
     pages = pages or max(1, min(8, os.cpu_count() or 2))
     log.info("Animation : %d plans, %.1f s, %d i/s, %d pages", len(spec["shots"]), spec["duration"], fps, pages)
-    run(["node", HERE / "render.js", spec_file, out, str(fps), str(pages)])
+    if spec.get("engine") == "3d":
+        run(["node", HERE.parent / "anim3d" / "render3d.js", spec_file, out, str(fps), str(max(1, pages // 2))])
+    else:
+        run(["node", HERE / "render.js", spec_file, out, str(fps), str(pages)])
     return out
 
 

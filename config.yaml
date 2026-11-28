@@ -73,7 +73,8 @@ visuals:
 video:
   fps: 30
   sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
-  long:  { width: 1920, height: 1080, fps: 24 }   # 24 i/s : rendu ~20 % plus rapide pour 7 min
+  long:  { width: 1920, height: 1080, fps: 24, engine: 3d }   # engine 3d : moteur etsi/anim3d (style TOI) ; 2d : etsi/anim
+  render3d_scale: 0.6667            # moteur 3D : rendu WebGL à 2/3 de la taille (1280×720) puis agrandi → ~2× plus rapide
   short: { width: 1080, height: 1920 }
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
