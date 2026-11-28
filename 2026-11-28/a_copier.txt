@@ -1,7 +1,7 @@
 SHORT (fichier short.mp4)
 ------------------------------------------------------------
 TITRE :
-Et si la Lune disparaissait cette nuit ? La suite va te surprendre #Shorts
+Et si la Lune disparaissait cette nuit ? #Shorts
 
 DESCRIPTION :
 Et si la Lune disparaissait cette nuit ?
@@ -9,4 +9,4 @@ Et si la Lune disparaissait cette nuit ?
 #Shorts
 
 TAGS (séparés par des virgules) :
-et si, lune, la lune disparaît, sans la lune, espace, astronomie, marées, science, scénario, et si la lune disparaissait, terre, ifstorm, shorts, fin du monde
+et si, lune, la lune disparait, sans la lune, marées, espace, astronomie, science, scénario, hypothèse, terre, voie lactée, ifstorm, shorts

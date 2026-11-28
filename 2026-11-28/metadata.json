@@ -1,34 +1,34 @@
 {
   "question": "Et si la Lune disparaissait cette nuit ?",
-  "title": "Et si la Lune disparaissait cette nuit ? Voilà ce qui t'arriverait",
-  "description": "Tu fermes tes rideaux, tu lèves les yeux… et la Lune n'est plus là. Ton téléphone explose, ton pote panique, la mer ne bouge presque plus. Des coraux aux tortues jusqu'aux saisons de la Terre, découvre tout ce qui changerait sans notre satellite. Et toi, tu ferais quoi la première nuit sans Lune ?\n\n\n#etsi #lune #espace\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
+  "title": "Et si la Lune disparaissait cette nuit ? Ce qui t'arrive demain",
+  "description": "Tu sors la poubelle, tu lèves la tête… et la Lune n'est plus là. Le monde panique, les marées s'effondrent, ton prof de SVT devient tout pâle. Mais la vraie surprise t'attend sur le toit, le soir même. Une histoire courte, vraie dans ses chiffres, folle dans ses conséquences.\n\n\n#EtSi #Lune #Shorts\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
   "tags": [
     "et si",
     "lune",
-    "la lune disparaît",
+    "la lune disparait",
     "sans la lune",
+    "marées",
     "espace",
     "astronomie",
-    "marées",
     "science",
     "scénario",
-    "et si la lune disparaissait",
+    "hypothèse",
     "terre",
+    "voie lactée",
     "ifstorm",
-    "shorts",
-    "fin du monde"
+    "shorts"
   ],
-  "short_title": "Et si la Lune disparaissait cette nuit ? La suite va te surprendre #Shorts",
+  "short_title": "Et si la Lune disparaissait cette nuit ? #Shorts",
   "short_description": "Et si la Lune disparaissait cette nuit ?\n\n#Shorts",
-  "next_episode": "Et si le Soleil s'éteignait pendant une seule minute ?",
+  "next_episode": "Et si le Soleil s'éteignait pendant huit minutes ?",
   "durations": {
     "long": 0,
-    "short": 76.6
+    "short": 76.2
   },
   "files": {
     "long": null,
-    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-144129-et-si-la-lune-disparaissait-cette-nuit/short.mp4",
-    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-144129-et-si-la-lune-disparaissait-cette-nuit/miniature.jpg"
+    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-150034-et-si-la-lune-disparaissait-cette-nuit/short.mp4",
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-150034-et-si-la-lune-disparaissait-cette-nuit/miniature.jpg"
   },
   "dry_run": false,
   "mode": "manual",
