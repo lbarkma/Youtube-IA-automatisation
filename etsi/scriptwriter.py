@@ -68,6 +68,16 @@ successful « TOI » channel videos). These rules OVERRIDE the variety rules abo
 - Objects drawn in 3D: {props}. Prefer them for items/holding.
 - tag = time marker shown in a corner ("JOUR 1", "19h12", "VENDREDI") on the first shot of each scene.
 - A new set, character or object that the story really needs can be used anyway: it will be added to the 3D library.
+STORY SHAPE of the successful 3D long videos (follow it):
+- ONE situation lived by "you" + your crush (named), stuck together over 3 days (JOUR 1, JOUR 2, JOUR 3), with
+  precise time markers in the narration and in tag ("JOUR 1 · 19h12", "JOUR 2 · 3h04"…).
+- 2 or 3 RUNNING GAGS set up early and paid off several times (an object, a habit, a catchphrase of the crush…).
+- Rising stakes each day (hunger, cold, phone battery, a secret revealed…), small funny conflicts between you two.
+- ONE sincere, quiet moment around two thirds (a confession, a fear shared), shot with closeups, no gag.
+- A false misunderstanding near the end (you think she likes someone else / she thinks you lied), then a final twist
+  that resolves it and lands the last running gag. End on a short punchline, not a moral.
+- New camera angle every 2-3 seconds: alternate wide / medium / closeup / over_shoulder / extreme / insert.
+- The crush and other characters SPEAK (tagged lines « [F] … ») often: real dialogue, not only narration.
 """
 
 SYSTEM = {

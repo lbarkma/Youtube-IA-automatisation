@@ -41,3 +41,12 @@ def test_elements_manquants_et_spec_3d():
     spec = build_spec("Test", [seg], [0.0], 4.0, shots, [[]], 1920, 1080, engine="3d")
     assert spec["engine"] == "3d"
     assert missing_elements(spec) == ["décor : piscine", "personnage : maitre_nageur", "objet : skateboard"]
+
+
+def test_garde_fou_credits():
+    from etsi.credits import check
+    now = 1_000_000.0
+    ok, msg = check(14, {"character_count": 90_000, "character_limit": 100_000, "next_character_count_reset_unix": now + 5 * 86400}, now)
+    assert not ok and "STOP" in msg
+    ok, _ = check(14, {"character_count": 0, "character_limit": 100_000, "next_character_count_reset_unix": now + 5 * 86400}, now)
+    assert ok

@@ -16,6 +16,10 @@ on:
         description: "Durée visée de la vidéo longue (minutes)"
         type: string
         default: "7"
+      forcer_credits:
+        description: "Continuer même si la réserve de crédits des Shorts est entamée"
+        type: boolean
+        default: false
       voix:
         description: "Voix ElevenLabs (Hugo par défaut)"
         type: string
@@ -83,6 +87,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
+      - name: Crédits ElevenLabs (avant toute dépense)
+        run: python -m etsi.credits --minutes "${ETSI__SCRIPT__TARGET_MINUTES}" ${{ inputs.forcer_credits && '--force' || '' }}
       - name: Script, voix et SPEC
         id: gen
         env:
