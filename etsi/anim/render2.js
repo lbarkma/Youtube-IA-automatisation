@@ -303,7 +303,7 @@ window.render = function (t) {
       case 'fly_across_left': x = W + 200 - ((lt * 1000 + o * 900 + j * 380) % (W + 400)); y = H * (.3 + .3 * o) + Math.sin(lt * 5 + j) * 40; r = Math.sin(lt * 6 + j) * 20; s = .55; break;
       case 'fall': x = W * (.12 + .76 * (n > 1 ? j / (n - 1) : .5)) + Math.sin(lt * 3 + j) * 30; y = -200 + ((lt * 850 + o * 700) % (H + 400)); r = lt * 160 + j * 40; s = .5; break;
       case 'rise': x = W * (.15 + .7 * (n > 1 ? j / (n - 1) : .5)); y = H + 200 - ((lt * 480 + o * 600) % (H + 400)); s = .5; break;
-      case 'pop': case 'big': { const kk = clamp((lt - j * .12) / .3, 0, 1); x = W / 2 + (n > 1 ? (j / (n - 1) - .5) * W * .55 : 0); y = H * .5 + itemHeight(q.name) * .5; s = easeBack(kk) * (place === 'big' ? 1.5 : 1) * Math.min(1.1, 520 / Math.max(200, itemHeight(q.name))) * (1 + Math.sin(lt * 5 + j) * .03); break; }
+      case 'pop': case 'big': { const kk = clamp((lt - j * .12) / .3, 0, 1); x = W / 2 + (n > 1 ? (j / (n - 1) - .5) * W * .55 : 0); y = (B.chars.length ? H * .3 : H * .5) + itemHeight(q.name) * .5; s = easeBack(kk) * (place === 'big' ? 1.5 : 1) * Math.min(1.1, 520 / Math.max(200, itemHeight(q.name))) * (1 + Math.sin(lt * 5 + j) * .03); break; }
       default: x = W * (.2 + .6 * (n > 1 ? j / (n - 1) : .5)); y = H * (.45 + .06 * Math.sin(lt * 2 + j * 2)); r = Math.sin(lt * 2 + j) * 10; s = .55;   // float
     }
     q.flame.forEach(f => f.setAttribute('transform', `scale(${1 + Math.sin(lt * 14 + j) * .06},${1 + Math.sin(lt * 11 + j) * .1})`));
