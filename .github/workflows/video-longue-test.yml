@@ -20,6 +20,10 @@ on:
         description: "ID d'un run précédent : réutiliser son script + ses voix (aucun crédit dépensé), refaire seulement le rendu"
         type: string
         default: ""
+      revoir_plans:
+        description: "Avec « reprendre » : réécrire les plans pour montrer tout ce que dit la voix (même narration, mêmes voix)"
+        type: boolean
+        default: false
       forcer_credits:
         description: "Continuer même si la réserve de crédits des Shorts est entamée"
         type: boolean
@@ -108,8 +112,13 @@ jobs:
         env:
           QUESTION: ${{ inputs.question }}
           REPRENDRE: ${{ inputs.reprendre }}
+          REVOIR: ${{ inputs.revoir_plans && '1' || '' }}
         run: |
-          if [ -n "$REPRENDRE" ]; then
+          if [ -n "$REPRENDRE" ] && [ -n "$REVOIR" ]; then
+            d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
+            rm -f "$d"/work/*_a_ajouter_moteur3d.txt
+            ETSI_REVOIR_PLANS=1 python -m etsi run --no-upload --resume "$d"
+          elif [ -n "$REPRENDRE" ]; then
             d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
             rm -f "$d"/work/*_a_ajouter_moteur3d.txt
             python -c "import json,sys;from pathlib import Path;from etsi.anim3d import report_missing;w=Path(sys.argv[1])/'work';[report_missing(json.load(open(f)),f.with_name(f.name.replace('.spec.json','_a_ajouter_moteur3d.txt'))) for f in w.glob('*_anim.spec.json')]" "$d"

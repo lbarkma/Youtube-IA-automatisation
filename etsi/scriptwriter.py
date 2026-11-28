@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from pydantic import BaseModel
+
 from .config import Config
 from .llm import ask_structured
+from .utils import log
 from .models import AnimChar, AnimItem, AnimShot, Scene, ShortScene, VideoScript
 
 WORDS_PER_MINUTE = {"fr": 190, "en": 190}  # rythme TikTok (débit mesuré sur les vidéos de référence : 180-220)
@@ -13,6 +16,16 @@ ANIMATED SHOTS (2D puppet animation rendered by code, flat vector cartoon like t
 seen in 3/4 profile, detailed everyday sets, tight framings, moody lighting). Every scene/short_scene has a list
 `shots`: consecutive shots splitting its narration, one shot every ~{shot_seconds} seconds (about 6 to 8 spoken words).
 Each shot shows LITERALLY what is said at that moment, as a concrete everyday situation acted out by the characters.
+- says (MANDATORY): the 3 to 6 words of the narration this shot starts on, copied EXACTLY in order (same spelling,
+  without the voice tag). The shot appears on screen exactly when the voice says them, so the image and the voice
+  match. Shots follow the narration in order; the first shot of a scene starts on its first words.
+- ONE SHOT PER DETAIL: every concrete thing the voice mentions is SEEN when it is said: an object (the controller he
+  puts down, the 4 cookies, the cracked phone), a gesture (he gets up from his bed, she hangs up), a clothing detail
+  (a yellow sweater → outfit "yellow"), a place (the bedroom, the street at night), another person (your mom calling →
+  show your mom on the phone in her kitchen), a number or time (the clock showing 3:04), a message (insert of the phone
+  screen with its text as label). A dialogue line shows the character who speaks it, in closeup or over_shoulder.
+  A memory is shown in its own set with mood flashback. Never a generic shot (characters just sitting) while the
+  voice describes something visible: max 1 such shot per scene, only for silence or a pause.
 - bg (the set, drawn in detail): bedroom, bedroom_night, kitchen, living_room, bathroom, street, bus_stop, bus (inside
   a moving bus), city_night, school (classroom), hallway (lockers), cafeteria, office, hospital, lab, supermarket,
   party, cinema, stage, dark_room, park, beach, forest, snow, desert, rooftop, road, space, earth, ocean, future_city.
@@ -226,6 +239,21 @@ def _shorts_only(prompt: str, lang: str) -> str:
     return prompt
 
 
+def build_system(cfg: Config, long3d: bool = False) -> str:
+    """Consignes système : persona + guide des plans animés (+ règles 3D des vidéos longues)."""
+    lang = cfg["channel"]["language"]
+    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""),
+                                 channel=cfg.get_path("channel.name", "Ifstorm"))
+    system += "\n" + ANIM_GUIDE.format(shot_seconds=float(cfg.get_path("script.seconds_per_shot", 3)))
+    if long3d and str(cfg.get_path("video.long.engine", "2d")).lower() == "3d":
+        from .anim3d import library
+
+        lib = library()
+        system += "\n" + GUIDE_3D.format(sets=", ".join(lib["sets"]), roles=", ".join(lib["roles"]),
+                                         props=", ".join(lib["props"]))
+    return system
+
+
 def write_script(cfg: Config, question: str) -> VideoScript:
     lang = cfg["channel"]["language"]
     minutes = float(cfg.get_path("script.target_minutes", 7))
@@ -238,9 +266,7 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     scenes_max = scenes_min + 4
     shot_seconds = float(cfg.get_path("script.seconds_per_shot", 3))
     short_shot_seconds = float(cfg.get_path("script.short_seconds_per_shot", 2.5))
-    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""),
-                                 channel=cfg.get_path("channel.name", "Ifstorm"))
-    system += "\n" + ANIM_GUIDE.format(shot_seconds=shot_seconds)
+    system = build_system(cfg)
     prompt = PROMPT[lang].format(
         question=question, words=words, short_words=short_words, short_min=short_min, short_max=short_max,
         scenes_min=scenes_min, scenes_max=scenes_max,
@@ -249,17 +275,67 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     )
     if cfg.get_path("script.shorts_only", False):
         prompt = _shorts_only(prompt, lang)
-    elif str(cfg.get_path("video.long.engine", "2d")).lower() == "3d":
-        from .anim3d import library
-
-        lib = library()
-        system += "\n" + GUIDE_3D.format(sets=", ".join(lib["sets"]), roles=", ".join(lib["roles"]),
-                                         props=", ".join(lib["props"]))
+    else:
+        system = build_system(cfg, long3d=True)
     script = ask_structured(cfg, system, prompt, VideoScript)
     script.question = question
+    if script.scenes and cfg.get_path("script.visual_pass", True):
+        try:
+            revise_shots(cfg, script, system)
+        except Exception as exc:  # la passe visuelle améliore les plans ; sans elle le script reste utilisable
+            log.warning("Passe « on voit ce qu'on entend » impossible (%s) : plans d'origine gardés", exc)
     hero = [AnimChar(role="hero", action="talk")]
     for scene in list(script.scenes) + list(script.short_scenes):
         scene.shots = scene.shots or [AnimShot(bg="rays", chars=hero)]
+    return script
+
+
+VISUAL_PASS = """You are now the STORYBOARD ARTIST of this animated video. The narration is final and recorded:
+never change it. Rewrite the shots of each scene below so that the viewer SEES everything the voice says, at the
+moment it is said (see the ANIMATED SHOTS guide{guide3d}).
+Method, for each scene:
+1. Split the narration into beats: each sentence, and each concrete detail inside a long sentence (object, gesture,
+   place, clothing, person, number, message, sound, dialogue line).
+2. One shot per beat, in order, about one every 2 to 3 seconds (6 to 9 words); a short punchy sentence can get its own
+   reaction shot. `says` = the first 3 to 6 words of the beat, copied EXACTLY from the narration (no voice tag).
+3. Make the detail visible: right set, right characters, items with readable labels (message text, time on a clock,
+   "MATHS" on a book), holding, outfit if a clothing colour is mentioned, insert framing for a small object, fx for
+   sounds or emotions, mood night/lamp for darkness, flashback mood for memories.
+4. Keep the same characters' roles as the original shots (the crush keeps her role) and keep each scene's tag
+   on its first shot. Vary framings as the guide says.
+Return every scene listed, with its index, and its full new list of shots."""
+
+
+class ScenePlan(BaseModel):
+    index: int
+    shots: list[AnimShot]
+
+
+class ScenePlans(BaseModel):
+    scenes: list[ScenePlan]
+
+
+def revise_shots(cfg: Config, script: VideoScript, system: str, batch: int = 4) -> VideoScript:
+    """Passe « on voit ce qu'on entend » : réécrit les plans de chaque scène, un plan par détail cité, calé sur ses mots."""
+    guide3d = " and the 3D rules" if str(cfg.get_path("video.long.engine", "2d")).lower() == "3d" else ""
+    roles = sorted({c.role for sc in script.scenes for sh in sc.shots for c in sh.chars})
+    done = 0
+    for b in range(0, len(script.scenes), batch):
+        part = list(enumerate(script.scenes))[b:b + batch]
+        body = "\n\n".join(
+            f"SCENE {i} — tag « {sc.time_label} »\nNARRATION: {sc.narration}\nORIGINAL SHOTS (bg/roles): " +
+            "; ".join(f"{sh.bg}:" + ",".join(c.role for c in sh.chars) for sh in sc.shots)
+            for i, sc in part)
+        prompt = (VISUAL_PASS.format(guide3d=guide3d) + f"\n\nStory: {script.question}\nRoles used: {', '.join(roles)}\n\n"
+                  + body)
+        plans = ask_structured(cfg, system, prompt, ScenePlans)
+        for p in plans.scenes:
+            if 0 <= p.index < len(script.scenes) and len(p.shots) >= 2:
+                if not p.shots[0].tag:
+                    p.shots[0].tag = script.scenes[p.index].shots[0].tag if script.scenes[p.index].shots else ""
+                script.scenes[p.index].shots = p.shots
+                done += 1
+    log.info("Passe visuelle : plans réécrits pour %d / %d scènes", done, len(script.scenes))
     return script
 
 

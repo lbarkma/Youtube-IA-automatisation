@@ -87,19 +87,78 @@ def split_shots(n: int, words: list[WordTiming], start: float, end: float) -> li
     return list(zip(cuts[:-1], cuts[1:]))
 
 
+def _find_says(says: str, toks: list[str], frm: int) -> int | None:
+    """Index du mot où commence la phrase `says` (3 premiers mots normalisés), à partir de frm."""
+    key = [t for t in (_norm(x) for x in says.split()) if t][:3]
+    if not key:
+        return None
+    for need in (len(key), 2, 1):  # tolère une petite différence de transcription en fin de clé
+        k = key[:need]
+        for i in range(frm, len(toks) - len(k) + 1):
+            if toks[i:i + len(k)] == k:
+                return i
+        if need == 1:
+            break
+    return None
+
+
+def align_shots(plan: list, words: list[WordTiming], start: float, end: float,
+                min_len: float = 0.7, lead: float = 0.12) -> tuple[list[tuple[float, float]], int]:
+    """Chaque plan commence sur les mots de la narration qu'il illustre (champ says) : on VOIT ce que la voix dit.
+
+    Les plans sans says (ou introuvables) se répartissent le temps entre leurs voisins calés.
+    Renvoie (intervalles, nombre de plans calés)."""
+    n = len(plan)
+    if n <= 1 or not words:
+        return split_shots(n, words, start, end), 0
+    toks = [_norm(w.word) for w in words]
+    anchor: list[float | None] = [None] * n
+    frm, found = 0, 0
+    for k, shot in enumerate(plan):
+        i = _find_says(getattr(shot, "says", "") or "", toks, frm)
+        if i is None:
+            continue
+        anchor[k], frm, found = (start if k == 0 else max(start, words[i].start - lead)), i + 1, found + 1
+    if not found:
+        return split_shots(n, words, start, end), 0
+    anchor[0] = start
+    # plans non calés : interpolation entre les ancres voisines
+    k = 0
+    while k < n:
+        if anchor[k] is not None:
+            k += 1
+            continue
+        a = k - 1
+        b = next((j for j in range(k, n) if anchor[j] is not None), None)
+        t0, t1 = anchor[a], (anchor[b] if b is not None else end)
+        span = (b if b is not None else n) - a
+        for j in range(k, b if b is not None else n):
+            anchor[j] = t0 + (t1 - t0) * (j - a) / span
+        k = (b if b is not None else n)
+    # durée minimale : un plan trop court est repoussé (ou raccourci en fin de scène)
+    cuts = [start]
+    for k in range(1, n):
+        cuts.append(min(max(anchor[k], cuts[-1] + min_len), end - min_len * (n - k)))
+    cuts.append(end)
+    return list(zip(cuts[:-1], cuts[1:])), found
+
+
 def build_spec(title: str, segments: list[AudioSegment], starts: list[float], total: float,
                scene_shots: list[list[AnimShot]], scene_keywords: list[list[str]], width: int, height: int,
                hide_title: bool = False, engine: str = "2d") -> dict:
-    shots, words = [], []
+    shots, words, aligned = [], [], 0
     ends = starts[1:] + [total]
     for seg, s0, s1, plan, kws in zip(segments, starts, ends, scene_shots, scene_keywords):
         abs_words = [WordTiming(word=w.word, start=w.start + s0, end=w.end + s0) for w in seg.words]
         plan = plan or [AnimShot(bg="plain", chars=[{"role": "hero", "action": "talk"}])]
-        for shot, (a, b) in zip(plan, split_shots(len(plan), abs_words, s0, s1)):
+        spans, found = align_shots(plan, abs_words, s0, s1)
+        aligned += found
+        for shot, (a, b) in zip(plan, spans):
             shots.append({"start": round(a, 3), "end": round(b, 3), **shot.model_dump()})
         words += caption_groups(abs_words, {_norm(k) for kw in kws for k in kw.split()})
     if shots:
         shots[0]["start"], shots[-1]["end"] = 0.0, round(total, 3)
+        log.info("Plans calés sur la phrase qu'ils illustrent : %d / %d", aligned, len(shots))
     vary_shots(shots)
     return {"W": width, "H": height, "title": title, "duration": round(total, 3), "shots": shots, "words": words,
             "hide_title": hide_title, "title_end": 3.2, "engine": engine}

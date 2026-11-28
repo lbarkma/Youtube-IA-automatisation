@@ -94,6 +94,13 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     # 2. Script
     if resume:
         script = VideoScript.model_validate_json((run_dir / "script.json").read_text(encoding="utf-8"))
+        if os.environ.get("ETSI_REVOIR_PLANS") and script.scenes and not dry_run:
+            # mêmes narration et voix (déjà payées), plans réécrits pour montrer ce que dit la voix
+            from .scriptwriter import build_system, revise_shots
+
+            (run_dir / "script_avant_plans.json").write_text(script.model_dump_json(indent=1), encoding="utf-8")
+            revise_shots(cfg, script, build_system(cfg, long3d=True))
+            write_json(run_dir / "script.json", script.model_dump())
     else:
         script = demo_script(cfg, question) if dry_run else write_script(cfg, question)
         write_json(run_dir / "script.json", script.model_dump())

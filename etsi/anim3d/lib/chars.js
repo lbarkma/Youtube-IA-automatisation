@@ -106,11 +106,18 @@ function limb(parent, pos, len, r, mat, endMat, endR) {
   return { p, end };
 }
 
+// couleur de haut citée par la narration (« un pull jaune ») : nom anglais/français ou #hex
+const OUTFIT = { yellow: '#f2c12e', jaune: '#f2c12e', red: '#d8433a', rouge: '#d8433a', blue: '#2f6bd8', bleu: '#2f6bd8',
+  green: '#3a9a4a', vert: '#3a9a4a', pink: '#f07aa8', rose: '#f07aa8', purple: '#7b4bb3', violet: '#7b4bb3',
+  orange: '#f08a24', black: '#1c1c24', noir: '#1c1c24', white: '#f2f2f2', blanc: '#f2f2f2', grey: '#8a8a94', gray: '#8a8a94',
+  gris: '#8a8a94', brown: '#7a4a2a', marron: '#7a4a2a', beige: '#d8c4a0' };
+export function outfitColor(o) { o = (o || '').trim().toLowerCase(); return /^#[0-9a-f]{6}$/.test(o) ? o : OUTFIT[o.split(/\s+/)[0]]; }
+
 export function makeChar(spec, idx) {
   const role = spec.role || 'stranger';
   const R = roleDef(role);
   const skinMat = charMat(R.skin || SKIN);
-  const topMat = charMat(R.color), pantsMat = charMat(R.pants || '#22263a'), shoeMat = charMat(R.shoes || '#eee');
+  const topMat = charMat(outfitColor(spec.outfit) || R.color), pantsMat = charMat(R.pants || '#22263a'), shoeMat = charMat(R.shoes || '#eee');
   const root = new THREE.Group(); root.name = 'char:' + role;
   const body = new THREE.Group(); root.add(body);       // pivot global (couché, chute…)
   const hips = new THREE.Group(); hips.position.y = 0.55; body.add(hips);
