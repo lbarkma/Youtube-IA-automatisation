@@ -1,0 +1,38 @@
+{
+  "question": "Et si la Lune disparaissait du jour au lendemain ?",
+  "title": "Et si la Lune disparaissait du jour au lendemain ?",
+  "description": "Tu te réveilles à deux heures du matin, et la Lune n'est plus là. Les marées s'effondrent, les nuits deviennent noires, les animaux paniquent. Un scientifique annonce que l'axe de la Terre pourrait vaciller. Mais la vraie question, c'est ta petite sœur qui la pose. Et toi, tu penses que quelqu'un l'a volée ?\n\n\n#EtSi #Lune #Ifstorm\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
+  "tags": [
+    "et si",
+    "lune",
+    "la lune disparait",
+    "sans la lune",
+    "marées",
+    "astronomie",
+    "espace",
+    "science",
+    "scénario",
+    "ifstorm",
+    "what if",
+    "terre",
+    "nuit noire",
+    "shorts"
+  ],
+  "short_title": "Et si la Lune disparaissait cette nuit ? #Shorts",
+  "short_description": "Et si la Lune disparaissait du jour au lendemain ?\n\n#Shorts",
+  "next_episode": "Et si le Soleil s'éteignait pendant une seule minute ?",
+  "durations": {
+    "long": 0,
+    "short": 100.9
+  },
+  "files": {
+    "long": null,
+    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-130625-et-si-la-lune-disparaissait-du-jour-au-l/short.mp4",
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-130625-et-si-la-lune-disparaissait-du-jour-au-l/miniature.jpg"
+  },
+  "dry_run": false,
+  "mode": "manual",
+  "video_id": null,
+  "short_id": null,
+  "status": "manual_upload"
+}
