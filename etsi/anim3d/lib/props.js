@@ -7,7 +7,7 @@ function screen(g, w, h, pos, color = '#3fb6ff', text = '') {
   const tex = canvasTex(256, Math.round(256 * h / w), (c, W, H) => {
     const gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, color); gr.addColorStop(1, '#1a2a6a');
     c.fillStyle = gr; c.fillRect(0, 0, W, H);
-    if (text) { c.fillStyle = '#fff'; c.font = `bold ${H / 4}px DejaVu Sans`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2); }
+    if (text) { c.fillStyle = '#fff'; let fs = H / 4; c.font = `bold ${fs}px DejaVu Sans`; while (fs > 8 && c.measureText(text).width > W * 0.88) { fs *= 0.9; c.font = `bold ${fs}px DejaVu Sans`; } c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2); }
   });
   return mesh(new THREE.PlaneGeometry(w, h), glow('#ffffff', { map: tex }), g, pos);
 }
@@ -85,7 +85,7 @@ export const PROPS = {
   ghost: (g) => { mesh(cap(0.25, 0.4, 8, 14), basic('#f4f4ff', { transparent: true, opacity: 0.85 }), g, [0, 0.6, 0]); for (const s of [-1, 1]) mesh(sph(0.04), basic('#1a1a22'), g, [s * 0.08, 0.75, 0.24]); },
   skull: (g) => { mesh(sph(0.12), T('#f4f0e0'), g, [0, 0.12, 0]); for (const s of [-1, 1]) mesh(sph(0.03), basic('#1a1a22'), g, [s * 0.045, 0.13, 0.1]); },
   brain: (g) => { mesh(sph(0.15), T('#f4a0b8'), g, [0, 0.15, 0], [0, 0, 0], [1.2, 0.85, 1]); },
-  bottle: (g) => { mesh(cyl(0.035, 0.035, 0.2, 14), basic('#bfe6ff', { transparent: true, opacity: 0.7 }), g, [0, 0.1, 0]); mesh(cyl(0.015, 0.015, 0.05), T('#3a7ad8'), g, [0, 0.22, 0]); },
+  bottle: (g) => { mesh(cyl(0.035, 0.035, 0.2, 14), T('#8fd0ff'), g, [0, 0.1, 0]); mesh(cyl(0.015, 0.015, 0.05), T('#3a7ad8'), g, [0, 0.22, 0]); },
   sandwich: (g) => { mesh(box(0.12, 0.012, 0.12), T('#f0d8a0'), g, [0, 0.006, 0]); mesh(box(0.125, 0.012, 0.125), T('#5ac85a', { ov: false }), g, [0, 0.018, 0]); mesh(box(0.12, 0.012, 0.12), T('#f0d8a0'), g, [0, 0.03, 0]); },
   cards: (g) => { for (let i = 0; i < 4; i++) mesh(box(0.06, 0.003, 0.09), T(i % 2 ? '#ffffff' : '#f4e8c8'), g, [i * 0.004, 0.002 + i * 0.003, 0], [0, i * 0.2, 0]); },
   blanket: (g) => { mesh(box(1.4, 0.05, 1.0, 0.02), T('#d8603a'), g, [0, 0.025, 0]); },

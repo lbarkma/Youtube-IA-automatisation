@@ -100,7 +100,7 @@ function buildShot(shot) {
     else ch.seatY = info.seatY ?? 0.47;
     // objet tenu en main
     const holdName = ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
-    if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.02, 0.06); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); }
+    if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.1, 0.03); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); ch.held = p; }
   });
   // objets du plan
   const items = [];
@@ -140,7 +140,8 @@ function clampCam(p, info) {
 }
 function cameraFor(B, t, u) {
   const { shot, chars, info, items } = B;
-  const focus = B.focus; const framing = shot.framing || 'wide';
+  const focus = B.focus; let framing = shot.framing || 'wide';
+  if (framing === 'insert' && !items.length && focus) framing = 'medium';   // objet tenu : plan taille, l'objet levé près du visage
   let pos, target, fov = 40;
   const hp = focus ? headPos(focus) : V(0, 1.4, 0);
   const yaw = focus ? focus.root.rotation.y : 0;
@@ -148,7 +149,15 @@ function cameraFor(B, t, u) {
   const side = V(Math.cos(yaw), 0, -Math.sin(yaw));
   const R = (hash(shot._i + ':' + framing) % 100) / 100 - 0.5;   // variation d'angle propre au plan
   const small = info.key === 'car';
-  if (small && focus && framing !== 'insert') {
+  const lying = (c) => c && ['sleep', 'lie'].includes(c.action);
+  if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
+    // personnage allongé : vue de dessus sur le visage (jamais depuis les pieds)
+    const up = { extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3;
+    target = hp.clone(); pos = hp.clone().add(V(R * 0.4, up, up * 0.45)); fov = 42;
+  } else if (chars.some(lying) && (framing === 'wide' || !focus)) {
+    const pts = chars.map(c => headPos(c)); const c = pts.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
+    target = c.clone().add(V(0, 0, 0.35)); pos = c.clone().add(V(R * 0.6, 2.3, 1.7)); fov = 55;
+  } else if (small && focus && framing !== 'insert') {
     // intérieur de voiture : caméra toujours côté pare-brise (comme la référence), jamais derrière les têtes
     const sx = Math.sign(hp.x) || 1;
     if (framing === 'wide') { pos = V(R * 0.25, 1.32, 1.38); target = V(0, 1.0, 0.0); fov = 66; }
@@ -177,9 +186,15 @@ function cameraFor(B, t, u) {
       pos = oh.clone().add(away.multiplyScalar(0.9)).add(perp.multiplyScalar(0.75)).add(V(0, 0.2, 0)); target = hp.clone().add(V(0, -0.1, 0)); fov = 42; }
     else { target = hp.clone().add(V(0, -0.15, 0)); pos = hp.clone().add(dir.clone().multiplyScalar(2.0)).add(side.clone().multiplyScalar(0.5)).add(V(0, 0.1, 0)); fov = 38; }
   } else if (framing === 'insert') {
-    const it = items[0]; const tp = it ? new THREE.Vector3() : null; if (it) it.getWorldPosition(tp);
-    target = tp ? tp.add(V(0, 0.08, 0)) : (() => { const v = new THREE.Vector3(); focus.arms[1].hand.getWorldPosition(v); return v; })();
-    pos = target.clone().add(V(R * 0.3, 0.45, 0.75)); fov = 38;
+    // gros plan sur l'objet : distance selon sa taille (un chewing-gum ou un dinosaure restent bien cadrés)
+    const it = items[0] || (focus && focus.held);
+    let size = 0.25;
+    if (it) { it.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(it); const sz = bb.getSize(V(0, 0, 0)); size = Math.max(0.06, sz.x, sz.y, sz.z); target = bb.getCenter(V(0, 0, 0)); }
+    else { target = new THREE.Vector3(); (focus ? focus.arms[1].hand : scene).getWorldPosition(target); }
+    const dist = clamp(size * 2.6, 0.32, 3.0);
+    const heldBy = focus && it && it === focus.held;
+    const off = heldBy ? dir.clone().add(side.clone().multiplyScalar(R * 0.6)).add(V(0, 0.45, 0)) : V(R * 0.5, 0.55, 1);
+    pos = target.clone().add(off.normalize().multiplyScalar(heldBy ? Math.max(dist, 0.45) : dist)); fov = 40;
   } else { target = hp; pos = hp.clone().add(dir.multiplyScalar(1.5)); }
   // mouvements de caméra
   const cam = shot.camera || 'static';
@@ -203,6 +218,7 @@ function animate(B, t) {
   const dur = Math.max(0.3, shot.end - shot.start), tShot = t - shot.start, u = clamp(tShot / dur);
   chars.forEach((ch, i) => {
     let action = ch.action; const mv = ch.spec.move || '';
+    if (shot.framing === 'insert' && ch.held && !items.length && ['idle', 'talk', 'shrug', 'point'].includes(action)) action = 'phone';   // montrer l'objet tenu
     let p = ch.base.clone(); let yaw = ch.yaw;
     const W = info.small ? 1.2 : 3.2;
     if (mv === 'enter_left' || mv === 'enter_right') { const s = mv === 'enter_left' ? -1 : 1; const k = easeOut(clamp(tShot / Math.min(1.4, dur * 0.6))); p.x += s * W * (1 - k); if (k < 1) { action = 'walk'; yaw = -s * Math.PI / 2; } }
@@ -213,7 +229,7 @@ function animate(B, t) {
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     const speaking = action === 'talk' || action === 'sit_talk';
     pose(ch, action, t, u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
-      lieY: info.bed && Math.abs(ch.base.x - info.bed[0]) < 1 ? info.bed[1] : 0.12 });
+      lieY: info.bed && Math.abs(ch.base.x - info.bed[0]) < 1 ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
     if (['sleep', 'lie'].includes(action) && info.bed) { ch.root.position.set(info.bed[0], 0, info.bed[2] + 0.55); ch.root.rotation.y = 0; }
   });
   for (const p of items) {

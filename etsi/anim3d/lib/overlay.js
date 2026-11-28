@@ -2,6 +2,11 @@
 import { clamp, ease, easeBack, rnd } from './core.js';
 
 const FONT = 'Montserrat, DejaVu Sans, sans-serif';
+// bulles de pensée : mots-clés (souvent écrits en anglais par le script) → émoji, sinon le texte en majuscules
+const THOUGHT_EMOJI = { heart: '❤️', love: '😍', heart_broken: '💔', broken_heart: '💔', heartbreak: '💔', cookie: '🍪', cookies: '🍪', food: '🍔', pizza: '🍕', burger: '🍔',
+  money: '💰', idea: '💡', question: '❓', '?': '❓', '??': '❓', '???': '❓', '!': '❗', '!!!': '‼️', sleep: '💤', zzz: '💤', phone: '📱', battery: '🔋', low_battery: '🪫',
+  music: '🎵', flute: '🎶', fire: '🔥', cold: '🥶', hot: '🥵', angry: '😡', sad: '😢', cry: '😭', scared: '😱', fear: '😱', kiss: '💋', ring: '💍', star: '⭐',
+  skull: '💀', dead: '💀', clock: '⏰', time: '⏰', school: '🏫', home: '🏠', fish: '🐟', dinosaur: '🦖', rabbit: '🐰', bird: '🐦', gift: '🎁', cake: '🎂', toilet: '🚽', water: '💧', light: '💡', dark: '🌑' };
 export function makeOverlay(W, H) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   c.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none`;
@@ -59,7 +64,8 @@ export function drawOverlay(O, ctx) {
     if (shot.thought) {
       const k = easeBack(clamp(tShot * 2.5)); const bx = clamp(hx + s * 1.6, W * 0.15, W * 0.85), by = clamp(hy - s * 1.7, H * 0.14, H * 0.6);
       g.save(); g.translate(bx, by); g.scale(k, k);
-      const txt = String(shot.thought).replace(/_/g, ' ').toUpperCase(); g.font = `900 ${46 * S}px ${FONT}`;
+      const raw = String(shot.thought).toLowerCase().trim(); const emo = THOUGHT_EMOJI[raw] || THOUGHT_EMOJI[raw.replace(/[ -]/g, '_')];
+      const txt = emo || String(shot.thought).replace(/_/g, ' ').toUpperCase(); g.font = emo ? `${64 * S}px Noto Color Emoji, ${FONT}` : `900 ${46 * S}px ${FONT}`;
       const tw = Math.max(160 * S, g.measureText(txt).width + 80 * S), th = 120 * S;
       g.fillStyle = '#fff'; g.strokeStyle = '#1a1a22'; g.lineWidth = 6 * S;
       g.beginPath(); g.ellipse(0, 0, tw / 2, th / 2, 0, 0, 7); g.fill(); g.stroke();
@@ -103,7 +109,7 @@ export function drawOverlay(O, ctx) {
   if (spec.captions !== false) {
     const cur = (spec.words || []).find(w => t >= w.s && t < w.e);
     if (cur) {
-      const toks = cur.w.split(' '); const size = 64 * S; g.font = `900 ${size}px ${FONT}`;
+      const toks = cur.w.replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').trim().split(' '); const size = 64 * S; g.font = `900 ${size}px ${FONT}`;
       const disp = toks.map((tk, i) => cur.k.includes(i) ? tk.toUpperCase() : tk);
       const widths = disp.map(d => g.measureText(d + ' ').width); const total = widths.reduce((a, b) => a + b, 0);
       let x = W / 2 - total / 2; const pop = easeBack(clamp((t - cur.s) * 8));

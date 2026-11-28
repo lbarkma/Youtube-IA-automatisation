@@ -281,7 +281,7 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'type': case 'write': case 'play': raise(L, 1.0, 0.0, 0.8); raise(Rr, 1.0, 0.0, 0.8); L.fore.rotation.x += Math.sin(k * 15) * 0.05; neck.rotation.x = 0.2; break;
     case 'drive': raise(L, 1.1, 0.1, 0.5); raise(Rr, 1.1, 0.1, 0.5); break;
     case 'tired': neck.rotation.x = 0.25; torso.rotation.x = 0.15; for (const A of arms) A.up.rotation.z = A.s * 0.05; break;
-    case 'sleep': case 'lie': body.rotation.x = -Math.PI / 2; body.position.set(0, opts.lieY ?? 0.2, -0.75); neck.rotation.set(0, 0.3, 0); break;
+    case 'sleep': case 'lie': body.rotation.x = -Math.PI / 2; body.position.set(0, opts.lieY ?? 0.2, opts.lieZ ?? -0.75); neck.rotation.set(0, 0.3, 0); break;
     case 'fall': body.rotation.z = Math.sin(k * 3) * 1.2; body.position.y = Math.max(0, 1.2 - u * 1.4); raise(L, 0.3, 2.2, 0.4); raise(Rr, 0.3, 2.2, 0.4); break;
     case 'fly': body.position.y = 0.6 + Math.sin(k * 2) * 0.1; raise(L, 0.2, 1.4, 0.1); raise(Rr, 0.2, 1.4, 0.1); for (const Lg of legs) Lg.thigh.rotation.x = 0.3; break;
     case 'float': body.position.y = 0.3 + Math.sin(k * 1.5) * 0.12; body.rotation.z = Math.sin(k) * 0.1; break;
