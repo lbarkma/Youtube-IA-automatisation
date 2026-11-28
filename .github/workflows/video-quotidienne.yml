@@ -30,7 +30,7 @@ on:
         type: string
         default: ""
       voix:
-        description: "Identifiant de voix ElevenLabs pour ce run (vide = secret ELEVENLABS_VOICE_ID)"
+        description: "Identifiant de voix ElevenLabs pour ce run (vide = Hugo, la voix validée)"
         type: string
         default: ""
 
@@ -78,7 +78,7 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ inputs.voix || secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}   # Hugo (voix du Short V3 validé)
       CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
       PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
       ETSI_STAGE: prepare
@@ -160,7 +160,7 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ inputs.voix || secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}   # Hugo (voix du Short V3 validé)
       RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}   # miniature en illustration IA
       CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
       PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
@@ -228,7 +228,7 @@ jobs:
             git init -q -b shorts /tmp/s && git -C /tmp/s remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           fi
           mkdir -p "/tmp/s/$day"
-          cp "$d/short.mp4" "$d"/miniature*.jpg "$d/a_copier.txt" "$d/metadata.json" "/tmp/s/$day/"
+          cp "$d/short.mp4" "$d"/miniature*.jpg "$d/a_copier.txt" "$d/metadata.json" "$d/script.json" "$d/work/short_anim.spec.json" "/tmp/s/$day/"
           git -C /tmp/s add -A && git -C /tmp/s commit -qm "Short $day [skip ci]" && git -C /tmp/s push -q origin shorts
           echo "::notice::Short déposé : branche shorts, dossier $day"
 
