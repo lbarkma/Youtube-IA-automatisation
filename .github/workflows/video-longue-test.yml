@@ -36,7 +36,7 @@ env:
 jobs:
   verifier:
     # GitHub peut sauter une tâche programmée (surtout à l'heure pile). On en programme plusieurs ;
-    # celle-ci s'arrête si un run lancé avant elle est en cours ou a réussi depuis 24 h.
+    # celle-ci s'arrête si un run lancé avant elle est en cours ou a réussi dans les 6 derniers jours.
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.check.outputs.go }}
@@ -46,11 +46,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          since=$(date -u -d '6 days ago' +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/video-longue-test.yml/runs" -f created=">=$since" -f per_page=50 \
                 --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }}) | select(.conclusion == null or .conclusion == \"success\")] | length")
           if [ "$n" -gt 0 ]; then
-            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Déjà lancé depuis 24 h : rien à faire."
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Déjà lancée cette semaine : rien à faire."
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
