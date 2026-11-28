@@ -29,9 +29,9 @@ llm:
 script:
   target_minutes: 7                 # durée visée de la version longue
   shorts_only: true                 # pour l'instant : uniquement des Shorts (pas de version longue)
-  short_max_seconds: 90             # Short quotidien (~1 600 caractères de voix : tient dans le forfait Creator)
+  short_max_seconds: 80             # Short quotidien : ~80 s comme le Short V3 validé (rythme plus serré)
   seconds_per_shot: 3               # vidéo longue : un plan animé toutes les ~3 s (rythme TikTok)
-  short_seconds_per_shot: 2.5       # vertical : un plan toutes les ~2,5 s
+  short_seconds_per_shot: 2         # vertical : un plan toutes les ~2 s (V3 : 1 coupe toutes les ~2 s)
 
 voice:
   provider: elevenlabs
