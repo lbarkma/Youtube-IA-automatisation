@@ -124,7 +124,7 @@ def _make_thumbnail(cfg: Config, script: VideoScript, run_dir: Path, work: Path)
     for c, pos in zip(shot.chars, positions):
         c.pos = pos
     shot.label = shot.big = shot.tag = shot.thought = ""
-    thumb_bg = render_still(shot, work / "thumb_bg.jpg", 2560, 1440)
+    thumb_bg = render_still(shot, work / "thumb_bg.jpg", 2560, 1440, lang=str(cfg["channel"]["language"]))
     thoughts = list(getattr(script, "thumbnail_thoughts", []) or [])
     thumb = make_concept_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
                                    positions[:len(shot.chars)], thoughts,

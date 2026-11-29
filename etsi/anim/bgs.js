@@ -70,7 +70,8 @@ const BG = {
   street(far, g, v) {
     el('rect', { x: X0, y: TOP, width: XW, height: GY - TOP, fill: 'url(#skyday)' }, far);
     bldRow(far, GY - 500, 14, 600, ['#c9a7a0', '#a9b4c9', '#d8c29a', '#b7c4a9'], '#6a7fa8', 3 + v);
-    const names = ['CAFÉ', 'BOULANGERIE', 'FLEURISTE', 'PHARMACIE', 'LIBRAIRIE', 'SUPÉRETTE'];
+    const names = SPEC.lang === 'fr' ? ['CAFÉ', 'BOULANGERIE', 'FLEURISTE', 'PHARMACIE', 'LIBRAIRIE', 'SUPÉRETTE']
+      : ['CAFE', 'BAKERY', 'FLORIST', 'PHARMACY', 'BOOKS', 'MARKET'];
     const awns = ['#e8742a', '#7a5cd6', '#e8504a', '#3fb6a8'];
     for (let i = 0; i < 7; i++) shopFront(g, X0 + i * XW / 7, XW / 7 - 30, names[(i + v) % names.length], awns[(i + v) % 4]);
     crosswalk(g); place(g, 'pedestrian_light', W * .58, GY + 20, 1); place(g, 'traffic_light', W * 1.3, GY + 20, 1);
@@ -101,7 +102,7 @@ const BG = {
     wallFloor(g, '#e2c99a', '#c9b8a0', { tiles: false });
     el('rect', { x: X0, y: GY - 1200, width: XW, height: 360, fill: '#f4f1ea' }, g);
     for (let x = X0; x < X0 + XW; x += 360) { place(g, 'table', x + 180, GY, 1); place(g, 'stool', x + 40, GY, 1); place(g, 'stool', x + 320, GY, 1); place(g, 'burger', x + 120, GY - 200, .5); place(g, 'fries', x + 230, GY - 200, .5); }
-    txt(g, W * .5, GY - 1000, 'CANTINE', 90, '#d9463d');
+    txt(g, W * .5, GY - 1000, SPEC.lang === 'fr' ? 'CANTINE' : 'CAFETERIA', 90, '#d9463d');
   },
   office(far, g, v) {
     wallFloor(g, '#dfe6ee', '#9aa5b1', { wainscot: false });

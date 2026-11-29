@@ -24,6 +24,11 @@ def _norm(s: str) -> str:
     return "".join(c for c in s if c.isalnum())
 
 
+def _clean_caption(word: str) -> str:
+    """Les guillemets des répliques n'apparaissent pas dans les sous-titres incrustés (ils tombaient seuls)."""
+    return re.sub(r'[«»"“”]', "", word.replace("...", "…")).strip()
+
+
 def caption_groups(words: list[WordTiming], keywords: set[str], max_words: int = 3, max_chars: int = 18) -> list[dict]:
     """Petites phrases de 2-3 mots (casse normale) ; k = index des mots-clés à mettre en jaune et en capitales."""
     groups, cur = [], []
@@ -31,16 +36,17 @@ def caption_groups(words: list[WordTiming], keywords: set[str], max_words: int =
     def flush():
         if not cur:
             return
-        toks = [w.word.replace("...", "…") for w in cur]
+        toks = [_clean_caption(w.word) for w in cur]
         keys = [i for i, t in enumerate(toks) if _norm(t) in keywords or re.search(r"\d", t)]
         groups.append({"w": " ".join(toks), "s": round(cur[0].start, 3), "e": round(cur[-1].end, 3), "k": keys})
         cur.clear()
 
+    words = [w for w in words if _clean_caption(w.word)]  # « » seuls : rien à afficher
     for i, w in enumerate(words):
         if cur and (len(cur) >= max_words or len(" ".join(x.word for x in cur + [w])) > max_chars):
             flush()
         cur.append(w)
-        if w.word.endswith(PUNCT_END):
+        if _clean_caption(w.word).endswith(PUNCT_END):
             flush()
     flush()
     for a, b in zip(groups, groups[1:]):  # pas de trou : le sous-titre reste jusqu'au suivant
@@ -89,7 +95,7 @@ def split_shots(n: int, words: list[WordTiming], start: float, end: float) -> li
 
 def build_spec(title: str, segments: list[AudioSegment], starts: list[float], total: float,
                scene_shots: list[list[AnimShot]], scene_keywords: list[list[str]], width: int, height: int,
-               hide_title: bool = False) -> dict:
+               hide_title: bool = False, lang: str = "fr") -> dict:
     shots, words = [], []
     ends = starts[1:] + [total]
     for seg, s0, s1, plan, kws in zip(segments, starts, ends, scene_shots, scene_keywords):
@@ -102,7 +108,7 @@ def build_spec(title: str, segments: list[AudioSegment], starts: list[float], to
         shots[0]["start"], shots[-1]["end"] = 0.0, round(total, 3)
     vary_shots(shots)
     return {"W": width, "H": height, "title": title, "duration": round(total, 3), "shots": shots, "words": words,
-            "hide_title": hide_title, "title_end": 3.2}
+            "hide_title": hide_title, "title_end": 3.2, "lang": lang}
 
 
 def render_spec(spec: dict, out: Path, fps: int = 30, pages: int | None = None) -> Path:
@@ -124,9 +130,9 @@ def render_spec(spec: dict, out: Path, fps: int = 30, pages: int | None = None) 
     return out
 
 
-def render_still(shot: AnimShot, out: Path, width: int, height: int, t: float = 1.2) -> Path:
+def render_still(shot: AnimShot, out: Path, width: int, height: int, t: float = 1.2, lang: str = "fr") -> Path:
     """Une image fixe d'un plan (pour la miniature) : rend 1,5 s puis extrait l'image à t."""
-    spec = {"W": width, "H": height, "title": "", "duration": 1.5, "hide_title": True, "words": [],
+    spec = {"W": width, "H": height, "title": "", "duration": 1.5, "hide_title": True, "words": [], "lang": lang,
             "shots": [{"start": 0, "end": 1.5, **shot.model_dump()}]}
     clip = render_spec(spec, out.with_suffix(".mp4"), fps=10, pages=1)
     run(["ffmpeg", "-y", "-ss", f"{min(t, 1.4):.2f}", "-i", clip, "-frames:v", "1", "-q:v", "2", out])

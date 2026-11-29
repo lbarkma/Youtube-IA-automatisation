@@ -238,7 +238,8 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     workdir.mkdir(parents=True, exist_ok=True)
     voice, starts = build_voice_track(segments, pause, workdir, name)
     total = media_duration(voice)
-    spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height)
+    spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height,
+                      lang=str(cfg["channel"]["language"]))
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
     if os.environ.get("ETSI_STAGE") == "prepare":
         return {"path": None, "duration": total, "scene_starts": starts}
