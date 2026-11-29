@@ -224,7 +224,7 @@
     {
      "says": "Tu te lèves",
      "bg": "school",
-     "framing": "medium",
+     "framing": "wide",
      "chars": [
       {
        "role": "hero",
@@ -447,7 +447,7 @@
     {
      "says": "Au foot, tu figes",
      "bg": "park",
-     "framing": "wide",
+     "framing": "medium",
      "chars": [
       {
        "role": "hero",
@@ -496,17 +496,11 @@
     {
      "says": "Tu marques",
      "bg": "park",
-     "framing": "wide",
+     "framing": "closeup",
      "chars": [
       {
        "role": "hero",
        "action": "celebrate"
-      }
-     ],
-     "items": [
-      {
-       "name": "goal",
-       "place": "behind"
       }
      ],
      "fx": [

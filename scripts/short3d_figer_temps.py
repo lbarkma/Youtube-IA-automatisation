@@ -41,7 +41,7 @@ scenes = [
         S("Une mouche est bloquée", "school", "insert", [C("teacher", "talk")], items=[{"name": "fly_insect", "place": "float"}], mood=F),
     ], ["figé", "mouche"]),
     ("Tu te lèves. Tu fais le tour de la classe. Et là, tu vois la copie de Léa, ta crush.", [
-        S("Tu te lèves", "school", "medium", [H("jump")], mood=F),
+        S("Tu te lèves", "school", "wide", [H("jump")], mood=F),
         S("Tu fais le tour", "school", "medium", [H("sneak", pos="left"), C("boy", "write", pos="right")], mood=F),
         S("Et là, tu vois", "school", "closeup", [LEA("write")], mood=F, label="LÉA / TA CRUSH"),
     ], ["Léa"]),
@@ -61,9 +61,9 @@ scenes = [
         S("Personne ne voit rien", "cafeteria", "wide", [H("eat", pos="center"), C("friend", "eat", pos="right"), C("boy", "talk", pos="left")], mood=F),
     ], ["trois flans"]),
     ("Au foot, tu figes le ballon devant la cage. Tu marques. Toute la cour hurle ton nom.", [
-        S("Au foot, tu figes", "park", "wide", [H("run", pos="left"), C("boy", "run", pos="right")], items=[{"name": "goal", "place": "behind"}], tag="16h"),
+        S("Au foot, tu figes", "park", "medium", [H("run", pos="left"), C("boy", "run", pos="right")], items=[{"name": "goal", "place": "behind"}], tag="16h"),
         S("le ballon devant la cage", "park", "wide", [H("run")], items=[{"name": "ball", "place": "float"}, {"name": "goal", "place": "behind"}], mood=F, fx=["freeze"]),
-        S("Tu marques", "park", "wide", [H("celebrate")], items=[{"name": "goal", "place": "behind"}], fx=["confetti"]),
+        S("Tu marques", "park", "closeup", [H("celebrate")], fx=["confetti"]),
         S("Toute la cour hurle", "park", "wide", [C("friend", "cheer", pos="left"), C("boy", "cheer", pos="center"), LEA("clap", pos="right")]),
     ], ["tu marques"]),
     ("Mais ce soir, tu claques des doigts… et tout se fige. Sauf Léa.", [

@@ -52,8 +52,9 @@ def caption_groups(words: list[WordTiming], keywords: set[str], max_words: int =
 FRAMING_CYCLE = ["medium", "closeup", "wide", "over_shoulder", "medium", "extreme", "wide"]
 
 
-def vary_shots(shots: list[dict]) -> list[dict]:
-    """Garde-fou de variété : pas deux cadrages identiques d'affilée, pas plus de 2 fois le même décor de suite."""
+def vary_shots(shots: list[dict], same_set_ok: bool = False) -> list[dict]:
+    """Garde-fou de variété : pas deux cadrages identiques d'affilée, pas plus de 2 fois le même décor de suite.
+    same_set_ok (moteur 3D) : un plan large dans le même décor est voulu (unité de lieu), seul le cadrage identique change."""
     for i, s in enumerate(shots):
         if i == 0:
             continue
@@ -61,7 +62,7 @@ def vary_shots(shots: list[dict]) -> list[dict]:
         if s.get("big") or s.get("framing") == "insert":
             continue
         n = len(s.get("chars") or [])
-        if s.get("framing") == prev.get("framing") or (s.get("bg") == prev.get("bg") and s.get("framing") == "wide"):
+        if s.get("framing") == prev.get("framing") or (not same_set_ok and s.get("bg") == prev.get("bg") and s.get("framing") == "wide"):
             for k in range(len(FRAMING_CYCLE)):
                 f = FRAMING_CYCLE[(i + k) % len(FRAMING_CYCLE)]
                 if f != prev.get("framing") and (f != "over_shoulder" or n >= 2) and (n or f == "wide"):
@@ -159,7 +160,7 @@ def build_spec(title: str, segments: list[AudioSegment], starts: list[float], to
     if shots:
         shots[0]["start"], shots[-1]["end"] = 0.0, round(total, 3)
         log.info("Plans calés sur la phrase qu'ils illustrent : %d / %d", aligned, len(shots))
-    vary_shots(shots)
+    vary_shots(shots, same_set_ok=engine == "3d")
     return {"W": width, "H": height, "title": title, "duration": round(total, 3), "shots": shots, "words": words,
             "hide_title": hide_title, "title_end": 3.2, "engine": engine}
 
