@@ -1,0 +1,861 @@
+{
+  "question": "What If You Gained 1 Pound of Muscle Every Hour?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "What if you gained one pound of muscle every hour? Your alarm rings. You crush it. By accident.",
+      "shots": [
+        {
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "strong",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 1 · +1 LB",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "bg": "bedroom",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "day",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "explosion"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 1 · +1 LB",
+          "sfx": [
+            "crunch"
+          ]
+        },
+        {
+          "bg": "bathroom",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 1 · +1 LB",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "MUSCLE",
+        "CRUSH"
+      ]
+    },
+    {
+      "narration": "Hour eight. You open a pickle jar for your mom. The lid hits the ceiling. « [FA] Since when?! »",
+      "shots": [
+        {
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "glass"
+            },
+            {
+              "role": "mom",
+              "action": "point",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 8 · +8 LB",
+          "sfx": []
+        },
+        {
+          "bg": "rays",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "glass",
+              "place": "rise",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "explosion",
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 8 · +8 LB",
+          "sfx": [
+            "boing"
+          ]
+        },
+        {
+          "bg": "kitchen",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "mom",
+              "action": "shock",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 8 · +8 LB",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "PICKLE",
+        "CEILING"
+      ]
+    },
+    {
+      "narration": "Hour twelve. Your friend wants an arm wrestle. You win. The table loses. It snaps in half.",
+      "shots": [
+        {
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "push",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "friend",
+              "action": "strong",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "table",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 12 · +12 LB",
+          "sfx": []
+        },
+        {
+          "bg": "cafeteria",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "friend",
+              "action": "shock",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "table",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "explosion"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 12 · +12 LB",
+          "sfx": [
+            "impact"
+          ]
+        }
+      ],
+      "keywords": [
+        "ARM WRESTLE",
+        "TABLE"
+      ]
+    },
+    {
+      "narration": "The catch? Each pound costs roughly 2,500 extra calories. Every hour. You eat twelve pizzas before lunch.",
+      "shots": [
+        {
+          "bg": "black",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "2,500",
+          "label": "",
+          "tag": "HOUR 13 · +13 LB",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "eat",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "pizza"
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "pizza",
+              "place": "on_table",
+              "count": 6,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 14 · +14 LB",
+          "sfx": [
+            "crunch"
+          ]
+        },
+        {
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "eat",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "pizza"
+            },
+            {
+              "role": "mom",
+              "action": "facepalm",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "pizza",
+              "place": "on_table",
+              "count": 6,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "HOUR 15 · +15 LB",
+          "sfx": [
+            "gulp"
+          ]
+        }
+      ],
+      "keywords": [
+        "CALORIES",
+        "TWELVE PIZZAS"
+      ]
+    },
+    {
+      "narration": "Day two. Plus forty-eight pounds. Doorways get tight. The bus driver sighs: « [H] Two seats, buddy. »",
+      "shots": [
+        {
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "push",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "school_bag"
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "door",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 2 · +48 LB",
+          "sfx": [
+            "thud"
+          ]
+        },
+        {
+          "bg": "bus",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "crowd",
+              "action": "shock",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 2 · +48 LB",
+          "sfx": []
+        },
+        {
+          "bg": "bus",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sad",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "dad",
+              "action": "talk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "money"
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 2 · +48 LB",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "FORTY-EIGHT",
+        "TWO SEATS"
+      ]
+    },
+    {
+      "narration": "Day seven. Plus 168 pounds. The doctor frowns: « [H] Your heart can't keep up. » Sadly, probably true.",
+      "shots": [
+        {
+          "bg": "hospital",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "doctor",
+              "action": "think",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "paper"
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 7 · +168 LB",
+          "sfx": []
+        },
+        {
+          "bg": "hospital",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "doctor",
+              "action": "talk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "heart_broken",
+          "big": "",
+          "label": "",
+          "tag": "DAY 7 · +168 LB",
+          "sfx": []
+        },
+        {
+          "bg": "red_alert",
+          "framing": "extreme",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 7 · +168 LB",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "168 POUNDS",
+        "HEART"
+      ]
+    },
+    {
+      "narration": "Day thirty. Plus 720 pounds. You can lift a car. But you can't tie your own shoes.",
+      "shots": [
+        {
+          "bg": "street",
+          "framing": "wide",
+          "camera": "tilt_up",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "strong",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "crowd",
+              "action": "cheer",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "car",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 30 · +720 LB",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "bg": "street",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            },
+            {
+              "role": "crowd",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 30 · +720 LB",
+          "sfx": [
+            "sad"
+          ]
+        }
+      ],
+      "keywords": [
+        "720 POUNDS",
+        "SHOES"
+      ]
+    },
+    {
+      "narration": "Would you take this power? YES or NO? Careful. Tomorrow, your alarm rings. And you crush it again.",
+      "shots": [
+        {
+          "bg": "bedroom_night",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "YES?",
+          "big": "",
+          "label": "",
+          "tag": "DAY 30 · +720 LB",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "bg": "bedroom",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "day",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 31 · +721 LB",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "strong",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": ""
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "explosion"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "DAY 31 · +721 LB",
+          "sfx": [
+            "crunch"
+          ]
+        }
+      ],
+      "keywords": [
+        "YES",
+        "NO",
+        "AGAIN"
+      ]
+    }
+  ],
+  "youtube_title": "What If You Gained 1 Pound of Muscle Every Hour?",
+  "youtube_description": "One pound of muscle. Every single hour. At first it's a superpower: pickle jars, arm wrestling, lifting cars. Then the pizzas, the doorways and your heart start to disagree. Would you take this power? Tell us YES or NO in the comments!\n\n0:00 Intro\n#whatif #muscle #shorts",
+  "tags": [
+    "what if",
+    "what if you gained muscle every hour",
+    "muscle growth",
+    "superpower",
+    "gym",
+    "bodybuilding",
+    "what if scenario",
+    "animated story",
+    "ifstorm",
+    "shorts",
+    "calories",
+    "strength",
+    "fitness facts",
+    "hypothetical"
+  ],
+  "short_title": "What if you got STRONGER every hour? 💪 #Shorts",
+  "thumbnail_text": "TOO MUCH MUSCLE",
+  "thumbnail_thoughts": [
+    "MY SON?!"
+  ],
+  "thumbnail_prompt": "Viral What-if style thumbnail, flat vector cartoon, saturated high-contrast colors, blue radiating rays background. On the LEFT, the hero in close-up: a teenager in a teal hoodie stretched and ripping at the seams over absurdly huge cartoon arm muscles, flexing, eyes wide in shock, sweat drops flying, lifting a small red car above his head with one hand. On the RIGHT, his mom in close-up: woman in her forties, brown hair in a bun, wearing a normal fully covered cardigan and long pants, mouth wide open in disbelief, hands on her cheeks. One empty white thought bubble above the mom. No text in the image. Family friendly.",
+  "thumbnail_other_label": "YOUR MOM",
+  "thumbnail_shot": {
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "static",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "auto",
+        "move": "",
+        "holding": ""
+      },
+      {
+        "role": "mom",
+        "action": "scared",
+        "pos": "right",
+        "facing": "auto",
+        "move": "",
+        "holding": ""
+      }
+    ],
+    "focus": 0,
+    "items": [
+      {
+        "name": "car",
+        "place": "above_head",
+        "count": 1,
+        "label": ""
+      }
+    ],
+    "fx": [
+      "speed_lines"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "+720 LB",
+    "sfx": []
+  },
+  "next_episode_teaser": "What if you never needed to sleep again?"
+}
