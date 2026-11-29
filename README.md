@@ -175,7 +175,7 @@ En mode `manual` (par défaut, tant que l'audit API n'est pas accepté) :
 2. Une **issue GitHub « À publier : … »** est ouverte avec le lien vers les fichiers
    (`video_longue.mp4`, `short.mp4`, `miniature.jpg`, `a_copier.txt`) et le titre,
    la description et les tags prêts à copier.
-3. Tu importes les vidéos dans YouTube Studio, coches « Contenu modifié ou synthétique : Oui »,
+3. Tu importes les vidéos dans YouTube Studio, laisses « Contenu modifié ou synthétique » sur Non (animation non réaliste),
    publies, puis fermes l'issue.
 
 Une fois l'audit accepté, passe la variable `PUBLISH_MODE` à `review` :
@@ -275,7 +275,7 @@ Pour réduire : baisse `script.target_minutes`, `llm.effort: medium`, ou désact
 
 ### Règles YouTube à respecter
 
-- Le flag **« contenu altéré ou synthétique »** (`containsSyntheticMedia`) est activé sur chaque upload
+- Le flag **« contenu altéré ou synthétique »** (`containsSyntheticMedia`) est désactivé (animation non réaliste, choix de Bryan) ;
   et la description mentionne l'usage de l'IA.
 - YouTube peut démonétiser le « contenu répétitif ou produit en masse » : garde des scripts soignés,
   varie les sujets, relis au début (mode `review`), et privilégie la qualité au volume.

@@ -236,10 +236,20 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     pause = float(cfg.get_path("voice.pause_between_scenes", 0.35))
     name = "short" if vertical else "long"
     workdir.mkdir(parents=True, exist_ok=True)
+    gap = cfg.get_path("voice.max_pause_short" if vertical else "voice.max_pause_long", None)
+    if gap is not None:  # Shorts : on coupe les blancs entre répliques / dans les répliques
+        from .voice import tighten_segment
+
+        segments = [tighten_segment(sg, workdir / f"{name}_tight_{i:02d}.mp3", float(gap))
+                    for i, sg in enumerate(segments)]
+        pause = min(pause, float(cfg.get_path("voice.pause_between_scenes_short", pause)))
     voice, starts = build_voice_track(segments, pause, workdir, name)
     total = media_duration(voice)
-    spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height,
+    engine = str(fmt.get("engine", "2d")).lower()
+    spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height, engine=engine,
                       lang=str(cfg["channel"]["language"]))
+    if engine == "3d":
+        os.environ.setdefault("RENDER3D_SCALE", str(vcfg.get("render3d_scale", 0.6667)))
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
     if os.environ.get("ETSI_STAGE") == "prepare":
         return {"path": None, "duration": total, "scene_starts": starts}

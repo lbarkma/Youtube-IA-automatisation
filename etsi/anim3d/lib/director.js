@@ -1,0 +1,292 @@
+// Réalisation : transforme le SPEC (mêmes plans AnimShot que le moteur 2D) en images 3D.
+// window.render(t) dessine l'image à l'instant t. window.LIBRARY liste ce que le moteur sait dessiner.
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash } from './core.js';
+import { makeChar, pose, headPos, SITTING, ROLES } from './chars.js';
+import { makeProp, PROPS, PROP_ALIASES } from './props.js';
+import { buildSet, SETS, SET_ALIASES } from './sets.js';
+import { makeOverlay, drawOverlay } from './overlay.js';
+
+const SPEC = window.SPEC || { W: 1280, H: 720, duration: 3, shots: [{ start: 0, end: 3, bg: 'bedroom', chars: [{ role: 'hero', action: 'wave' }] }], words: [] };
+const RW = window.RENDER_W || SPEC.W, RH = window.RENDER_H || SPEC.H;   // taille de rendu (peut être réduite puis agrandie par ffmpeg)
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(RW, RH); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.domElement.style.cssText = 'position:absolute;left:0;top:0';
+document.body.appendChild(renderer.domElement);
+const effect = new OutlineEffect(renderer, { defaultThickness: 0.004, defaultColor: [0.12, 0.08, 0.25] });
+const overlay = makeOverlay(RW, RH);
+const camera = new THREE.PerspectiveCamera(40, RW / RH, 0.03, 200);
+const scene = new THREE.Scene();
+const hemi = new THREE.HemisphereLight('#dfe8ff', '#4a4560', 1.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff4e0', 1.2); sun.position.set(3, 6, 5); scene.add(sun);
+const lamp = new THREE.PointLight('#ffd9a0', 0, 8, 1.5); scene.add(lamp);
+
+const MOODS = {
+  '':       { sky: '#9fd0ff', hemi: 1.05, sun: 1.25, sunCol: '#fff4e0', lamp: 0, bg: '#9fd0ff' },
+  day:      { sky: '#9fd0ff', hemi: 1.1, sun: 1.35, sunCol: '#fff4e0', lamp: 0 },
+  night:    { sky: '#121838', hemi: 0.42, sun: 0.25, sunCol: '#8aa0ff', lamp: 9 },
+  lamp:     { sky: '#0c1028', hemi: 0.3, sun: 0.1, sunCol: '#8aa0ff', lamp: 14 },
+  sunset:   { sky: '#f0907a', hemi: 0.8, sun: 1.2, sunCol: '#ffb070', lamp: 0 },
+  flashback:{ sky: '#c8d8e8', hemi: 1.0, sun: 0.9, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(0.35) sepia(0.35) brightness(1.08)' },
+  dream:    { sky: '#e8c8ff', hemi: 1.1, sun: 1.0, sunCol: '#ffe0ff', lamp: 0, filter: 'saturate(1.2) brightness(1.1) blur(0.6px)' },
+  danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0 },
+  frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
+};
+
+const DEFAULT_POS = [['center'], ['left', 'right'], ['left', 'center', 'right'], ['far_left', 'left', 'right', 'far_right']];
+const shots = SPEC.shots || [];
+const BG_USES = {};
+shots.forEach((s, i) => { s._i = i; const b = s.bg || 'studio'; s._v = BG_USES[b] = (BG_USES[b] ?? -1) + 1; });
+
+let setCache = { key: null }, built = null;
+const missing = new Set();
+
+function getSet(shot) {
+  const name = shot.bg || 'studio';
+  // un même décor garde sa variante pendant toute la vidéo (continuité, comme la voiture de la référence)
+  const key = name;
+  if (setCache.key !== key) {
+    if (setCache.group) scene.remove(setCache.group);
+    const { group, info } = buildSet(name, hash(name) % 2);
+    if (info.missing) missing.add('decor:' + name);
+    scene.add(group); setCache = { key, group, info };
+  }
+  return setCache;
+}
+
+function buildShot(shot) {
+  if (built) { for (const o of built.objects) scene.remove(o); }
+  const { info, group } = getSet(shot);
+  const objects = [];
+  const specs = (shot.chars || []).slice(0, 5);
+  const n = specs.length;
+  // positions : le héros conduit dans la voiture, sinon positions demandées ou réparties
+  const defs = DEFAULT_POS[Math.min(n, 4) - 1] || [];
+  const used = new Set();
+  const chars = specs.map((c, i) => {
+    if (!ROLES[c.role]) missing.add('perso:' + c.role);
+    const ch = makeChar(c, i);
+    let pos = c.pos && c.pos !== 'center' || n === 1 ? (c.pos || 'center') : defs[i] || 'center';
+    if (info.key === 'car') pos = c.role === 'hero' ? 'right' : (i === 0 || !used.has('left') ? 'left' : (used.has('far_left') ? 'far_right' : 'far_left'));
+    if (used.has(pos)) pos = defs.find(p => !used.has(p)) || ['far_left', 'far_right', 'left', 'right', 'center'].find(p => !used.has(p)) || pos;
+    used.add(pos);
+    const [x, z] = (info.slots && info.slots[pos]) || [0, 0];
+    ch.slot = pos; ch.base = new THREE.Vector3(x, 0, z);
+    if (info.charScale) { ch.scale *= info.charScale; ch.root.scale.setScalar(ch.scale); }
+    ch.seated = SITTING.has(c.action) || info.seated === true || (info.seated && info.seated[pos]);
+    ch.action = c.action || 'idle'; ch.spec = c;
+    scene.add(ch.root); objects.push(ch.root);
+    return ch;
+  });
+  // orientation : face caméra (+z), tournés les uns vers les autres
+  chars.forEach((ch, i) => {
+    let yaw = 0;
+    if (info.faceOpp && info.faceOpp[ch.slot]) yaw = Math.PI;
+    else if (n > 1 && ch.spec.facing !== 'front') {
+      const others = chars.filter(o => o !== ch); const mx = others.reduce((a, o) => a + o.base.x, 0) / others.length;
+      const side = Math.sign(mx - ch.base.x) || (i ? -1 : 1);
+      yaw = side * (info.key === 'car' ? 0.35 : 0.55);
+      if (ch.spec.facing === 'right') yaw = 0.6; if (ch.spec.facing === 'left') yaw = -0.6;
+    } else if (ch.spec.facing === 'right') yaw = 0.7; else if (ch.spec.facing === 'left') yaw = -0.7;
+    ch.yaw = yaw;
+    // chaise / bureau pour les actions assises si le décor n'a pas de siège
+    if (ch.seated && !info.seated && !(info.sofa && Math.abs(ch.base.x) < 1.2)) {
+      const chair = makeProp('chair'); chair.position.set(ch.base.x, 0, ch.base.z - 0.05); chair.rotation.y = yaw + Math.PI; scene.add(chair); objects.push(chair);
+      ch.seatY = 0.47;
+      const desk = { type: 'laptop', write: 'paper', play: 'controller' }[ch.action];
+      if (desk && !info.desks) { const d = makeProp('desk'); d.position.set(ch.base.x + Math.sin(yaw) * 0.55, 0, ch.base.z + Math.cos(yaw) * 0.55); d.rotation.y = yaw; d.scale.set(0.6, 1, 0.8); scene.add(d); objects.push(d);
+        if (ch.action !== 'play') { const it = makeProp(desk); it.position.set(d.position.x, 0.77, d.position.z); it.rotation.y = yaw + Math.PI; scene.add(it); objects.push(it); } }
+    } else if (ch.seated && info.sofa && Math.abs(ch.base.x) < 1.2) { ch.base.z = info.sofa.z + 0.25; ch.seatY = info.sofa.y; }
+    else ch.seatY = info.seatY ?? 0.47;
+    // objet tenu en main
+    const holdName = ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
+    if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.1, 0.03); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); ch.held = p; }
+  });
+  // objets du plan
+  const items = [];
+  const focus = chars[clamp(shot.focus || 0, 0, Math.max(0, n - 1))];
+  (shot.items || []).slice(0, 3).forEach((it, j) => {
+    const name = it.name || 'gift';
+    if (!PROPS[name] && !PROP_ALIASES[name]) missing.add('objet:' + name);
+    const count = clamp(it.count || 1, 1, 6);
+    for (let k = 0; k < count; k++) {
+      const p = makeProp(name, it.label || ''); p.userData.place = it.place || 'ground'; p.userData.k = k; p.userData.j = j;
+      const fb = focus ? focus.base : new THREE.Vector3(0, 0, 0);
+      const off = (k - (count - 1) / 2) * 0.35;
+      switch (p.userData.place) {
+        case 'on_desk': case 'on_table': p.position.set(fb.x + 0.35 + off, info.surfaceY ?? 0.77, fb.z + 0.45); if (!info.surfaceY && !info.desks) { const d = makeProp('desk'); d.position.set(fb.x + 0.35, 0, fb.z + 0.5); d.scale.set(0.5, 1, 0.6); scene.add(d); objects.push(d); } break;
+        case 'wall': p.position.set(off + (j - 1) * 0.8, 1.5, -(info.room?.d || 5) / 2 + 0.1); break;
+        case 'behind': p.position.set(fb.x + 0.6 + off, 0, fb.z - 0.9); break;
+        case 'hand': p.position.set(0, -0.02, 0.06); if (focus) focus.arms[0].hand.add(p); break;
+        case 'above_head': case 'float': case 'pop': case 'big': case 'rise': case 'fall': case 'orbit': case 'fly_across': case 'fly_across_left': case 'drive_across':
+          p.position.set(fb.x + off, 0, fb.z); break;
+        default: p.position.set(fb.x + 0.45 + off, info.seated && info.key === 'car' ? 0.4 : 0, fb.z + 0.35);
+      }
+      if (p.userData.place !== 'hand') { scene.add(p); objects.push(p); }
+      p.userData.base = p.position.clone(); items.push(p);
+      { const sz = new THREE.Box3().setFromObject(p).getSize(new THREE.Vector3()); p.userData.flat = sz.y < 0.03 && Math.max(sz.x, sz.z) > 0.1; }
+    }
+  });
+  built = { shot, chars, items, objects, info, focus, setGroup: group };
+  return built;
+}
+
+// ------------------------------------------------------------------ caméra
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function clampCam(p, info) {
+  if (!info.room || info.outdoor) return p;
+  const { w, d, h } = info.room; const m = info.key === 'car' ? 0.05 : 0.15;
+  p.x = clamp(p.x, -w / 2 + m, w / 2 - m); p.z = clamp(p.z, -d / 2 + m, d / 2 - m + (info.key === 'car' ? 0.15 : 0)); p.y = clamp(p.y, 0.3, h - 0.1);
+  return p;
+}
+function cameraFor(B, t, u) {
+  const { shot, chars, info, items } = B;
+  const focus = B.focus; let framing = shot.framing || 'wide';
+  if (framing === 'insert' && !items.length && focus) framing = 'medium';   // objet tenu : plan taille, l'objet levé près du visage
+  let pos, target, fov = 40;
+  const hp = focus ? headPos(focus) : V(0, 1.4, 0);
+  const yaw = focus ? focus.root.rotation.y : 0;
+  const dir = V(Math.sin(yaw), 0, Math.cos(yaw));
+  const side = V(Math.cos(yaw), 0, -Math.sin(yaw));
+  const R = (hash(shot._i + ':' + framing) % 100) / 100 - 0.5;   // variation d'angle propre au plan
+  const small = info.key === 'car';
+  const lying = (c) => c && ['sleep', 'lie'].includes(c.action);
+  if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
+    // personnage allongé : vue de dessus sur le visage (jamais depuis les pieds)
+    const up = { extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3;
+    target = hp.clone(); pos = hp.clone().add(V(R * 0.4, up, up * 0.45)); fov = 42;
+  } else if (chars.some(lying) && (framing === 'wide' || !focus)) {
+    const pts = chars.map(c => headPos(c)); const c = pts.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
+    target = c.clone().add(V(0, 0, 0.35)); pos = c.clone().add(V(R * 0.6, 2.3, 1.7)); fov = 55;
+  } else if (small && focus && framing !== 'insert') {
+    // intérieur de voiture : caméra toujours côté pare-brise (comme la référence), jamais derrière les têtes
+    const sx = Math.sign(hp.x) || 1;
+    if (framing === 'wide') { pos = V(R * 0.25, 1.32, 1.38); target = V(0, 1.0, 0.0); fov = 66; }
+    else if (framing === 'medium') { pos = V(hp.x * 0.4 - sx * 0.15, hp.y + 0.05, 1.38); target = hp.clone().add(V(0, -0.18, 0)); fov = 50; }
+    else if (framing === 'over_shoulder') { const o = chars.find(c => c !== focus); const oh = o ? headPos(o) : V(-hp.x, hp.y, hp.z);
+      pos = V(oh.x * 0.8, oh.y + 0.1, Math.min(oh.z + 0.75, 1.4)); target = hp.clone(); fov = 58; }
+    else if (framing === 'extreme') { pos = hp.clone().add(V(0, 0.02, 0.55)); target = hp.clone(); fov = 32; }
+    else { pos = V(hp.x * 0.7, hp.y + 0.03, Math.min(hp.z + 1.0, 1.4)); target = hp.clone().add(V(0, -0.08, 0)); fov = 56; }
+  } else if ((framing === 'wide' || !focus) && !(framing === 'insert' && items.length)) {
+    const pts = chars.length ? chars.map(c => headPos(c)) : [V(0, 1.2, 0)];
+    const c = pts.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
+    const spread = Math.max(1.2, ...pts.map(p => Math.abs(p.x - c.x) * 2 + 0.8));
+    if (small) { pos = V(R * 0.3, 1.05, 1.25); target = V(c.x * 0.5, 0.85, c.z); fov = 68; }
+    else { const dist = spread * 1.25 + 1.6; pos = V(c.x + R * 1.6, c.y + 0.55, c.z + dist); target = V(c.x, c.y - 0.35, c.z); fov = 52; }
+  } else if (framing === 'medium') {
+    target = hp.clone().add(V(0, -0.35, 0)); pos = target.clone().add(dir.clone().multiplyScalar(small ? 1.0 : 2.7)).add(side.clone().multiplyScalar(R * 0.9)).add(V(0, 0.15, 0)); fov = small ? 55 : 40;
+  } else if (framing === 'closeup') {
+    target = hp.clone().add(V(0, -0.05, 0)); target.y -= 0.12; pos = hp.clone().add(dir.clone().multiplyScalar(small ? 0.8 : 1.85)).add(side.clone().multiplyScalar(R * 0.7)).add(V(0, 0.08, 0)); fov = small ? 45 : 36;
+  } else if (framing === 'extreme') {
+    target = hp.clone().add(V(0, 0.02, 0)); pos = hp.clone().add(dir.clone().multiplyScalar(1.0)).add(V(0, 0.02, 0)); fov = 30;
+  } else if (framing === 'over_shoulder') {
+    const other = chars.find(c => c !== focus);
+    const facesOther = other && dir.dot(headPos(other).sub(hp).setY(0).normalize()) > 0.2;
+    if (other && facesOther) { const oh = headPos(other); const away = oh.clone().sub(hp).setY(0).normalize(); const perp = V(-away.z, 0, away.x);
+      if (perp.dot(dir) < 0) perp.negate();
+      pos = oh.clone().add(away.multiplyScalar(0.9)).add(perp.multiplyScalar(0.75)).add(V(0, 0.2, 0)); target = hp.clone().add(V(0, -0.1, 0)); fov = 42; }
+    else { target = hp.clone().add(V(0, -0.15, 0)); pos = hp.clone().add(dir.clone().multiplyScalar(2.0)).add(side.clone().multiplyScalar(0.5)).add(V(0, 0.1, 0)); fov = 38; }
+  } else if (framing === 'insert') {
+    // gros plan sur l'objet : distance selon sa taille (un chewing-gum ou un dinosaure restent bien cadrés)
+    const it = items[0] || (focus && focus.held);
+    let size = 0.25;
+    if (it) { it.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(it); const sz = bb.getSize(V(0, 0, 0)); size = Math.max(0.06, sz.x, sz.y, sz.z); target = bb.getCenter(V(0, 0, 0)); }
+    else { target = new THREE.Vector3(); (focus ? focus.arms[1].hand : scene).getWorldPosition(target); }
+    const dist = clamp(size * (size > 1 ? 1.6 : 2.6), 0.32, 8.0);   // une voiture ou un arbre reste entier dans le cadre
+    const heldBy = focus && it && it === focus.held;
+    const off = heldBy ? dir.clone().add(side.clone().multiplyScalar(R * 0.6)).add(V(0, 0.45, 0)) : V(R * 0.5, 0.55, 1);
+    pos = target.clone().add(off.normalize().multiplyScalar(heldBy ? Math.max(dist, 0.45) : dist)); fov = 40;
+  } else { target = hp; pos = hp.clone().add(dir.multiplyScalar(1.5)); }
+  // mouvements de caméra
+  const cam = shot.camera || 'static';
+  const k = ease(u);
+  if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
+  else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
+  else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
+  else { const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(1.04, 0.96, k))); }   // léger travelling avant permanent
+  const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
+  pos.add(V(noise(t, 11) * 0.012 + Math.sin(t * 47) * sh, noise(t, 17) * 0.01 + Math.sin(t * 53) * sh, 0));
+  clampCam(pos, info);
+  // jamais de caméra à l'intérieur d'une tête
+  for (const c of chars) { const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
+    if (d < r) { const out = pos.clone().sub(h); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); pos = h.clone().add(out.normalize().multiplyScalar(r)); } }
+  if (RW < RH) {   // vertical 9:16 (Shorts) : champ élargi selon le cadrage pour garder les personnages entiers
+    const k = { wide: 1.7, medium: 1.55, over_shoulder: 1.6, closeup: 1.45, extreme: 1.75, insert: 1.5 }[framing] || 1.6;
+    fov = Math.min(105, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * k) * 180 / Math.PI);
+  }
+  camera.position.copy(pos); camera.lookAt(target); camera.fov = fov; camera.updateProjectionMatrix();
+}
+
+// ------------------------------------------------------------------ animation d'un plan
+function animate(B, t) {
+  const { shot, chars, items, info } = B;
+  const dur = Math.max(0.3, shot.end - shot.start), tShot = t - shot.start, u = clamp(tShot / dur);
+  chars.forEach((ch, i) => {
+    let action = ch.action; const mv = ch.spec.move || '';
+    if (shot.framing === 'insert' && ch.held && !items.length && ['idle', 'talk', 'shrug', 'point'].includes(action)) action = 'phone';   // montrer l'objet tenu
+    let p = ch.base.clone(); let yaw = ch.yaw;
+    const W = info.small ? 1.2 : 3.2;
+    if (mv === 'enter_left' || mv === 'enter_right') { const s = mv === 'enter_left' ? -1 : 1; const k = easeOut(clamp(tShot / Math.min(1.4, dur * 0.6))); p.x += s * W * (1 - k); if (k < 1) { action = 'walk'; yaw = -s * Math.PI / 2; } }
+    if (mv === 'exit_left' || mv === 'exit_right') { const s = mv === 'exit_left' ? -1 : 1; const k = ease(clamp((u - 0.35) / 0.65)); p.x += s * W * k; if (k > 0) { action = 'walk'; yaw = s * Math.PI / 2; } }
+    if (mv === 'cross') { p.x = lerp(-W, W, u); action = action === 'run' ? 'run' : 'walk'; yaw = Math.PI / 2; }
+    if (mv === 'approach') { const k = ease(clamp(u / 0.7)); p.z += 0.8 * k; if (k < 1) action = 'walk'; }
+    if (mv === 'drop_in') { const k = clamp(tShot / 0.5); p.y += (1 - easeBack(k)) * 2.5; }
+    const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
+    if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
+    ch.root.position.copy(p); ch.root.rotation.y = yaw;
+    const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
+    pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
+      lieY: info.bed && Math.abs(ch.base.x - info.bed[0]) < 1 ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
+    if (['sleep', 'lie'].includes(action) && info.bed) { ch.root.position.set(info.bed[0], 0, info.bed[2] + 0.55); ch.root.rotation.y = 0; }
+  });
+  { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
+  for (const p of items) {
+    const b = p.userData.base, k = p.userData.k, pl = p.userData.place;
+    if (pl === 'above_head' || pl === 'float') p.position.set(b.x, 2.2 + Math.sin(T * 2 + k) * 0.06, b.z);
+    else if (pl === 'pop' || pl === 'big') { const s = easeBack(clamp(TS * 3)) * (pl === 'big' ? 3 : 2); p.scale.setScalar(s); p.position.set(b.x, 1.1, b.z + 0.7); p.rotation.y = Math.sin(T * 1.5) * 0.4; if (p.userData.flat) p.rotation.x = 1.3; }   // objet plat (copie, lettre) redressé face caméra
+    else if (pl === 'rise') p.position.set(b.x, lerp(0.2, 2.2, ease(U)), b.z + 0.4);
+    else if (pl === 'fall') p.position.set(b.x, Math.max(0, 3 - TS * 4), b.z + 0.4);
+    else if (pl === 'orbit') { const a = T * 2 + k * 2; p.position.set(b.x + Math.cos(a) * 0.7, 1.6, b.z + Math.sin(a) * 0.7); }
+    else if (pl === 'fly_across' || pl === 'fly_across_left') { const s = pl === 'fly_across' ? 1 : -1; p.position.set(lerp(-4 * s, 4 * s, U), 1.8, b.z - 0.5); }
+    else if (pl === 'drive_across') { p.position.set(lerp(-14, 14, U), 0, (info.outdoor ? -1.7 : b.z - 3)); p.rotation.y = 0; }
+  }
+  }
+  return { u, tShot };
+}
+
+function applyMood(B, t) {
+  const shot = B.shot; const m = MOODS[shot.mood || B.info.mood || ''] || MOODS[''];
+  for (const s of B.info.sky || []) s.color.set(m.sky);
+  hemi.intensity = m.hemi; sun.intensity = m.sun; sun.color.set(m.sunCol);
+  scene.background = new THREE.Color(m.sky);
+  if (m.lamp) { const hp = B.focus ? headPos(B.focus) : V(0, 1.5, 0); lamp.position.set(hp.x + 0.6, hp.y + 0.8, hp.z + 0.8); lamp.intensity = m.lamp; } else lamp.intensity = 0;
+  renderer.domElement.style.filter = m.filter || '';
+}
+
+function shotAt(t) {
+  let lo = 0, hi = shots.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (shots[mid].start <= t) lo = mid; else hi = mid - 1; }
+  return shots[lo];
+}
+
+window.render = function (t) {
+  const shot = shotAt(t);
+  if (!built || built.shot !== shot) buildShot(shot);
+  const { u, tShot } = animate(built, t);
+  applyMood(built, t);
+  if (built.info.tick) built.info.tick(t);
+  cameraFor(built, t, u);
+  effect.render(scene, camera);
+  let focusScreen = null;
+  if (built.focus) {
+    const hp = headPos(built.focus); const top = hp.clone().add(V(0, 0.4 * built.focus.scale, 0));
+    const a = hp.clone().project(camera), b = top.clone().project(camera);
+    if (a.z < 1) focusScreen = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)];
+  }
+  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen });
+  return true;
+};
+window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
+window.MISSING = missing;
+window.ready = true;

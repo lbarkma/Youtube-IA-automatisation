@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from pydantic import BaseModel
+
 from .config import Config
 from .llm import ask_structured
+from .utils import log
 from .models import AnimChar, AnimItem, AnimShot, Scene, ShortScene, VideoScript
 
 WORDS_PER_MINUTE = {"fr": 190, "en": 190}  # rythme TikTok (débit mesuré sur les vidéos de référence : 180-220)
@@ -13,6 +16,16 @@ ANIMATED SHOTS (2D puppet animation rendered by code, flat vector cartoon like t
 seen in 3/4 profile, detailed everyday sets, tight framings, moody lighting). Every scene/short_scene has a list
 `shots`: consecutive shots splitting its narration, one shot every ~{shot_seconds} seconds (about 6 to 8 spoken words).
 Each shot shows LITERALLY what is said at that moment, as a concrete everyday situation acted out by the characters.
+- says (MANDATORY): the 3 to 6 words of the narration this shot starts on, copied EXACTLY in order (same spelling,
+  without the voice tag). The shot appears on screen exactly when the voice says them, so the image and the voice
+  match. Shots follow the narration in order; the first shot of a scene starts on its first words.
+- ONE SHOT PER DETAIL: every concrete thing the voice mentions is SEEN when it is said: an object (the controller he
+  puts down, the 4 cookies, the cracked phone), a gesture (he gets up from his bed, she hangs up), a clothing detail
+  (a yellow sweater → outfit "yellow"), a place (the bedroom, the street at night), another person (your mom calling →
+  show your mom on the phone in her kitchen), a number or time (the clock showing 3:04), a message (insert of the phone
+  screen with its text as label). A dialogue line shows the character who speaks it, in closeup or over_shoulder.
+  A memory is shown in its own set with mood flashback. Never a generic shot (characters just sitting) while the
+  voice describes something visible: max 1 such shot per scene, only for silence or a pause.
 - bg (the set, drawn in detail): bedroom, bedroom_night, kitchen, living_room, bathroom, street, bus_stop, bus (inside
   a moving bus), city_night, school (classroom), hallway (lockers), cafeteria, office, hospital, lab, supermarket,
   party, cinema, stage, dark_room, park, beach, forest, snow, desert, rooftop, road, space, earth, ocean, future_city.
@@ -55,6 +68,44 @@ VARIETY RULES (mandatory): never the same bg more than 2 shots in a row; never t
 at least 40% of shots have 2 or more characters interacting; alternate wide / medium / closeup / over_shoulder /
 insert; every shot changes something visible; one reaction closeup or extreme after each surprising sentence.
 keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow capitals in the captions.
+"""
+
+GUIDE_3D = """
+LONG VERSION = 3D ANIMATION (toon-shaded 3D sets, characters with black round heads and big white eyes, like the
+successful « TOI » channel videos). These rules OVERRIDE the variety rules above for `scenes` (not for short_scenes):
+- ONE MAIN SET for most of the story (e.g. the whole story stuck in a car, an elevator, a classroom…), with 1 to 3
+  secondary sets for flashbacks or the ending. Repeating the same bg for many shots in a row is GOOD here: variety
+  comes from framing (wide / medium / closeup / over_shoulder / extreme / insert), focus, actions and expressions.
+- 3D sets available: {sets}. Other bg names fall back to a neutral set, so prefer these.
+- 3D roles available: {roles}. The crush is role "girl" (or "boy"). Name characters in the narration only.
+- Extra actions in 3D: drive (hands on the wheel, in bg "car"), nervous (sweat + blush), blush.
+- Objects drawn in 3D: {props}. Prefer them for items/holding.
+- tag = time marker shown in a corner ("JOUR 1", "19h12", "VENDREDI") on the first shot of each scene.
+- A new set, character or object that the story really needs can be used anyway: it will be added to the 3D library.
+STORY SHAPE of the successful 3D long videos (follow it):
+- ONE situation lived by "you" + your crush (named), stuck together over 3 days (JOUR 1, JOUR 2, JOUR 3), with
+  precise time markers in the narration and in tag ("JOUR 1 · 19h12", "JOUR 2 · 3h04"…).
+- 2 or 3 RUNNING GAGS set up early and paid off several times (an object, a habit, a catchphrase of the crush…).
+- Rising stakes each day (hunger, cold, phone battery, a secret revealed…), small funny conflicts between you two.
+- ONE sincere, quiet moment around two thirds (a confession, a fear shared), shot with closeups, no gag.
+- A false misunderstanding near the end (you think she likes someone else / she thinks you lied), then a final twist
+  that resolves it and lands the last running gag. End on a short punchline, not a moral.
+- New camera angle every 2-3 seconds: alternate wide / medium / closeup / over_shoulder / extreme / insert.
+- The crush and other characters SPEAK (tagged lines « [F] … ») often: real dialogue, not only narration.
+"""
+
+GUIDE_3D_SHORT = """
+VERTICAL STORY (short_scenes) = 3D ANIMATION (toon-shaded 3D sets, characters with black round heads and big white
+eyes, like the successful « TOI » channel videos), rendered in 9:16. For short_scenes:
+- 3D sets available: {sets}. Other bg names fall back to a neutral set, so use these. bg "black" / "rays" /
+  "red_alert" are flat full-screen cards for a big number (`big`) or a shock beat.
+- 3D roles available: {roles}. Name characters in the narration only.
+- Extra actions in 3D: drive (in bg "car"), nervous (sweat + blush), blush, snap.
+- Objects drawn in 3D: {props}. Use them for items/holding: the viewer must SEE what the voice says.
+- 1 or 2 main sets for the whole Short (variety comes from framing, actions, expressions and fx), plus flat cards.
+- Each shot's `says` = the first 3 to 6 words of the narration it illustrates, copied exactly.
+- All the Short rules still apply: action on frame 1, counter in `tag` on the first shot of each scene, a gag every
+  5-8 seconds, loop ending, "YES or NO?".
 """
 
 SYSTEM = {
@@ -223,6 +274,26 @@ def _shorts_only(prompt: str, lang: str) -> str:
     return prompt
 
 
+def _lib_guide(guide: str) -> str:
+    from .anim3d import library
+
+    lib = library()
+    return "\n" + guide.format(sets=", ".join(lib["sets"]), roles=", ".join(lib["roles"]), props=", ".join(lib["props"]))
+
+
+def build_system(cfg: Config, long3d: bool = False) -> str:
+    """Consignes système : persona + guide des plans animés (+ règles 3D des vidéos longues)."""
+    lang = cfg["channel"]["language"]
+    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""),
+                                 channel=cfg.get_path("channel.name", "Ifstorm"))
+    system += "\n" + ANIM_GUIDE.format(shot_seconds=float(cfg.get_path("script.seconds_per_shot", 3)))
+    if long3d and str(cfg.get_path("video.long.engine", "2d")).lower() == "3d":
+        system += _lib_guide(GUIDE_3D)
+    if str(cfg.get_path("video.short.engine", "2d")).lower() == "3d":  # Shorts en 3D (choix de Bryan, 29/11)
+        system += _lib_guide(GUIDE_3D_SHORT)
+    return system
+
+
 def write_script(cfg: Config, question: str) -> VideoScript:
     lang = cfg["channel"]["language"]
     minutes = float(cfg.get_path("script.target_minutes", 7))
@@ -235,9 +306,7 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     scenes_max = scenes_min + 4
     shot_seconds = float(cfg.get_path("script.seconds_per_shot", 3))
     short_shot_seconds = float(cfg.get_path("script.short_seconds_per_shot", 2.5))
-    system = SYSTEM[lang].format(persona=cfg.get_path("channel.narrator_persona", ""),
-                                 channel=cfg.get_path("channel.name", "Ifstorm"))
-    system += "\n" + ANIM_GUIDE.format(shot_seconds=shot_seconds)
+    system = build_system(cfg)
     prompt = PROMPT[lang].format(
         question=question, words=words, short_words=short_words, short_min=short_min, short_max=short_max,
         scenes_min=scenes_min, scenes_max=scenes_max,
@@ -246,12 +315,68 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     )
     if cfg.get_path("script.shorts_only", False):
         prompt = _shorts_only(prompt, lang)
+    else:
+        system = build_system(cfg, long3d=True)
     script = ask_structured(cfg, system, prompt, VideoScript)
     if lang == "fr" or not script.question.strip():
         script.question = question  # en anglais : la question traduite par Claude (les idées peuvent être en français)
+    if script.scenes and cfg.get_path("script.visual_pass", True):
+        try:
+            revise_shots(cfg, script, system)
+        except Exception as exc:  # la passe visuelle améliore les plans ; sans elle le script reste utilisable
+            log.warning("Passe « on voit ce qu'on entend » impossible (%s) : plans d'origine gardés", exc)
     hero = [AnimChar(role="hero", action="talk")]
     for scene in list(script.scenes) + list(script.short_scenes):
         scene.shots = scene.shots or [AnimShot(bg="rays", chars=hero)]
+    return script
+
+
+VISUAL_PASS = """You are now the STORYBOARD ARTIST of this animated video. The narration is final and recorded:
+never change it. Rewrite the shots of each scene below so that the viewer SEES everything the voice says, at the
+moment it is said (see the ANIMATED SHOTS guide{guide3d}).
+Method, for each scene:
+1. Split the narration into beats: each sentence, and each concrete detail inside a long sentence (object, gesture,
+   place, clothing, person, number, message, sound, dialogue line).
+2. One shot per beat, in order, about one every 2 to 3 seconds (6 to 9 words); a short punchy sentence can get its own
+   reaction shot. `says` = the first 3 to 6 words of the beat, copied EXACTLY from the narration (no voice tag).
+3. Make the detail visible: right set, right characters, items with readable labels (message text, time on a clock,
+   "MATHS" on a book), holding, outfit if a clothing colour is mentioned, insert framing for a small object, fx for
+   sounds or emotions, mood night/lamp for darkness, flashback mood for memories.
+4. Keep the same characters' roles as the original shots (the crush keeps her role) and keep each scene's tag
+   on its first shot. Vary framings as the guide says.
+Return every scene listed, with its index, and its full new list of shots."""
+
+
+class ScenePlan(BaseModel):
+    index: int
+    shots: list[AnimShot]
+
+
+class ScenePlans(BaseModel):
+    scenes: list[ScenePlan]
+
+
+def revise_shots(cfg: Config, script: VideoScript, system: str, batch: int = 4) -> VideoScript:
+    """Passe « on voit ce qu'on entend » : réécrit les plans de chaque scène, un plan par détail cité, calé sur ses mots."""
+    guide3d = " and the 3D rules" if str(cfg.get_path("video.long.engine", "2d")).lower() == "3d" else ""
+    roles = sorted({c.role for sc in script.scenes for sh in sc.shots for c in sh.chars})
+    done = 0
+    for b in range(0, len(script.scenes), batch):
+        part = list(enumerate(script.scenes))[b:b + batch]
+        body = "\n\n".join(
+            f"SCENE {i} — tag « {sc.time_label} »\nNARRATION: {sc.narration}\nORIGINAL SHOTS (bg/roles): " +
+            "; ".join(f"{sh.bg}:" + ",".join(c.role for c in sh.chars) for sh in sc.shots)
+            for i, sc in part)
+        prompt = (VISUAL_PASS.format(guide3d=guide3d) + f"\n\nStory: {script.question}\nRoles used: {', '.join(roles)}\n\n"
+                  + body)
+        plans = ask_structured(cfg, system, prompt, ScenePlans)
+        for p in plans.scenes:
+            if 0 <= p.index < len(script.scenes) and len(p.shots) >= 2:
+                if not p.shots[0].tag:
+                    p.shots[0].tag = script.scenes[p.index].shots[0].tag if script.scenes[p.index].shots else ""
+                script.scenes[p.index].shots = p.shots
+                done += 1
+    log.info("Passe visuelle : plans réécrits pour %d / %d scènes", done, len(script.scenes))
     return script
 
 

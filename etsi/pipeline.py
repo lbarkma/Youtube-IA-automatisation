@@ -163,6 +163,13 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     # 2. Script
     if resume:
         script = VideoScript.model_validate_json((run_dir / "script.json").read_text(encoding="utf-8"))
+        if os.environ.get("ETSI_REVOIR_PLANS") and script.scenes and not dry_run:
+            # mêmes narration et voix (déjà payées), plans réécrits pour montrer ce que dit la voix
+            from .scriptwriter import build_system, revise_shots
+
+            (run_dir / "script_avant_plans.json").write_text(script.model_dump_json(indent=1), encoding="utf-8")
+            revise_shots(cfg, script, build_system(cfg, long3d=True))
+            write_json(run_dir / "script.json", script.model_dump())
     else:
         script = demo_script(cfg, question) if dry_run else write_script(cfg, question)
         write_json(run_dir / "script.json", script.model_dump())
@@ -256,7 +263,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
                                               script.tags, privacy, thumb, localizations=loc_long)
         if cfg.get_path("publish.upload_short", True):
             result["short_id"] = upload_video(cfg, Path(short_res["path"]), metadata["short_title"], short_desc,
-                                              script.tags, privacy, localizations=loc_short)
+                                              script.tags, privacy, short=True, localizations=loc_short)
         result["status"] = "published" if privacy == "public" else "pending_review"
     elif dry_run:
         log.info("Dry-run : aucun upload. Fichiers dans %s", run_dir)

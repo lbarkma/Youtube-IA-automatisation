@@ -233,3 +233,75 @@ def narrate(voice, texts: list[str], folder: Path, prefix: str,
         cache.write_text(json.dumps({"text": text, "segment": seg.model_dump()}, ensure_ascii=False), encoding="utf-8")
         segments.append(seg)
     return segments
+
+
+def _silences(path: str, noise_db: float, min_len: float) -> list[tuple[float, float]]:
+    """Intervalles de silence (début, fin) détectés par ffmpeg silencedetect."""
+    import subprocess
+
+    res = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
+                          f"silencedetect=n={noise_db}dB:d={min_len}", "-f", "null", "-"],
+                         capture_output=True, text=True)
+    out, cur = [], None
+    for line in res.stderr.splitlines():
+        m = re.search(r"silence_start: (-?[0-9.]+)", line)
+        if m:
+            cur = max(0.0, float(m.group(1)))
+        m = re.search(r"silence_end: ([0-9.]+)", line)
+        if m and cur is not None:
+            out.append((cur, float(m.group(1))))
+            cur = None
+    if cur is not None:
+        out.append((cur, media_duration(path)))
+    return out
+
+
+def tighten_segment(seg: AudioSegment, out: Path, max_gap: float = 0.15, edge: float = 0.03,
+                    noise_db: float = -40.0) -> AudioSegment:
+    """Coupe les blancs d'une réplique : silences internes ramenés à `max_gap` s,
+    début/fin rognés à `edge` s. Les horodatages des mots sont recalés.
+    Règle Shorts (Bryan, 29/11) : aucun « moment de blanc »."""
+    dur = seg.duration or media_duration(seg.path)
+    sil = _silences(seg.path, noise_db, max(0.08, max_gap))
+    if sum(b - a for a, b in sil) > 0.8 * dur:  # voix muette (test / dry-run) : on ne touche à rien
+        return seg
+    cuts = []  # (début, fin) des portions retirées
+    for a, b in sil:
+        if a <= 0.01:                      # silence de tête
+            cuts.append((0.0, max(0.0, b - edge)))
+        elif b >= dur - 0.01:              # silence de queue
+            cuts.append((min(dur, a + edge), dur))
+        elif b - a > max_gap:              # pause interne trop longue
+            mid = (a + b) / 2
+            cuts.append((mid - (b - a - max_gap) / 2, mid + (b - a - max_gap) / 2))
+    cuts = [(a, b) for a, b in cuts if b - a > 0.02]
+    if not cuts:
+        return seg
+    keep, t = [], 0.0
+    for a, b in cuts:
+        if a > t:
+            keep.append((t, a))
+        t = b
+    if t < dur:
+        keep.append((t, dur))
+    if not keep:
+        return seg
+    graph = "".join(f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,"
+                    f"afade=t=in:d=0.008,afade=t=out:st={max(0.0, b - a - 0.008):.4f}:d=0.008[k{i}];"
+                    for i, (a, b) in enumerate(keep))
+    graph += "".join(f"[k{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=0:a=1[a]"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", seg.path, "-filter_complex", graph,
+         "-map", "[a]", "-ar", "44100", "-b:a", "128k", str(out)])
+
+    def remap(x: float) -> float:
+        removed = 0.0
+        for a, b in cuts:
+            if x >= b:
+                removed += b - a
+            elif x > a:
+                removed += x - a
+        return max(0.0, x - removed)
+
+    words = [WordTiming(word=w.word, start=remap(w.start), end=max(remap(w.end), remap(w.start) + 0.01))
+             for w in seg.words]
+    return AudioSegment(path=str(out), duration=media_duration(out), words=words)

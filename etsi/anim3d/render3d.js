@@ -1,0 +1,81 @@
+// Rend une vidéo à partir d'un SPEC JSON avec le moteur 3D (engine3d.html), même interface que etsi/anim/render.js :
+//   node render3d.js spec.json sortie.mp4 [fps] [pages_en_parallèle] [image_début image_fin]
+// Rendu WebGL logiciel (SwiftShader) à RENDER3D_SCALE × la taille du SPEC (0.6667 par défaut → 1280×720 pour du 1080p),
+// puis agrandi par ffmpeg. Un petit serveur HTTP local sert le moteur et three.js (les modules ES refusent file://).
+const { chromium } = require('playwright');
+const { spawn, execFileSync } = require('child_process');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
+function serve() {
+  return new Promise(res => {
+    const srv = http.createServer((req, rsp) => {
+      const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+      if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
+      rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(rsp);
+    });
+    srv.listen(0, '127.0.0.1', () => res(srv));
+  });
+}
+
+(async () => {
+  const [specFile, out, fpsArg = '24', parArg, fromArg, toArg] = process.argv.slice(2);
+  const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
+  const fps = parseInt(fpsArg, 10);
+  const scale = parseFloat(process.env.RENDER3D_SCALE || '0.6667');
+  const RW = Math.round(spec.W * scale / 2) * 2, RH = Math.round(spec.H * scale / 2) * 2;
+  const frames = Math.ceil(spec.duration * fps);
+  const first = fromArg ? Math.max(0, parseInt(fromArg, 10)) : 0;
+  const last = toArg ? Math.min(frames, parseInt(toArg, 10)) : frames;
+  const total = last - first;
+  const par = Math.max(1, Math.min(parseInt(parArg || String(Math.max(1, Math.floor(os.cpus().length / 2))), 10), 8));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anim3d-'));
+  const srv = await serve();
+  const url = `http://127.0.0.1:${srv.address().port}/etsi/anim3d/engine3d.html`;
+  const browser = await chromium.launch({
+    ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  });
+  const per = Math.ceil(total / par);
+  const started = Date.now();
+  let done = 0;
+  const missing = new Set();
+  const parts = await Promise.all(Array.from({ length: par }, async (_, k) => {
+    const from = first + k * per, to = Math.min(last, from + per);
+    if (from >= to) return null;
+    const page = await browser.newPage({ viewport: { width: RW, height: RH } });
+    page.on('pageerror', e => console.error('ERREUR moteur 3D :', e.message));
+    await page.addInitScript(([s, w, h]) => { window.SPEC = s; window.RENDER_W = w; window.RENDER_H = h; }, [spec, RW, RH]);
+    await page.goto(url);
+    await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
+    await page.evaluate(() => document.fonts.ready);
+    const seg = path.join(dir, `part${String(k).padStart(2, '0')}.mp4`);
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+      '-vf', `scale=${spec.W}:${spec.H}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
+      '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const closed = new Promise((res, rej) => ff.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));
+    for (let i = from; i < to; i++) {
+      await page.evaluate(t => window.render(t), i / fps);
+      const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
+      if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+      done++;
+      if (done % 240 === 0) console.log(`  ${done}/${total} images (${((Date.now() - started) / 1000).toFixed(0)} s)`);
+    }
+    ff.stdin.end();
+    await closed;
+    for (const m of await page.evaluate(() => [...window.MISSING])) missing.add(m);
+    await page.close();
+    return seg;
+  }));
+  await browser.close(); srv.close();
+  const list = path.join(dir, 'list.txt');
+  fs.writeFileSync(list, parts.filter(Boolean).map(p => `file '${p}'`).join('\n'));
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', out], { stdio: 'inherit' });
+  fs.rmSync(dir, { recursive: true, force: true });
+  if (missing.size) { console.log('A AJOUTER AU MOTEUR 3D : ' + [...missing].join(', ')); fs.writeFileSync(out + '.missing.txt', [...missing].join('\n')); }
+  console.log(`OK ${out} : ${total} images en ${((Date.now() - started) / 1000).toFixed(0)} s`);
+})().catch(e => { console.error(e); process.exit(1); });

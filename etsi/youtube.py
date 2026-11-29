@@ -65,7 +65,8 @@ def _client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def build_body(cfg: Config, title: str, description: str, tags: list[str], privacy: str) -> dict:
+def build_body(cfg: Config, title: str, description: str, tags: list[str], privacy: str,
+               short: bool = False) -> dict:
     lang = cfg["channel"]["language"]
     pub = cfg.section("publish")
     # YouTube : titre ≤ 100 caractères, tags ≤ 500 caractères au total
@@ -87,22 +88,24 @@ def build_body(cfg: Config, title: str, description: str, tags: list[str], priva
         "status": {
             "privacyStatus": privacy,
             "selfDeclaredMadeForKids": bool(pub.get("made_for_kids", False)),
-            # « Contenu modifié ou synthétique » : Non (choix de Bryan, animation non réaliste)
-            "containsSyntheticMedia": bool(pub.get("contains_synthetic_media", False)),
+            # Déclaration « contenu altéré ou synthétique » : exigée pour l'IA réaliste seulement.
+            # Nos vidéos = animation non réaliste -> pas de déclaration (choix de Bryan, 29/11).
+            "containsSyntheticMedia": bool(pub.get("contains_synthetic_media_short", False) if short
+                                           else pub.get("contains_synthetic_media", False)),
             "embeddable": True,
         },
     }
 
 
 def upload_video(cfg: Config, video: Path, title: str, description: str, tags: list[str],
-                 privacy: str, thumbnail: Path | None = None,
+                 privacy: str, thumbnail: Path | None = None, short: bool = False,
                  localizations: dict[str, dict[str, str]] | None = None) -> str:
     """localizations : {"fr": {"title": …, "description": …}} = titre/description traduits (2e langue)."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
     yt = _client()
-    body = build_body(cfg, title, description, tags, privacy)
+    body = build_body(cfg, title, description, tags, privacy, short=short)
     parts = "snippet,status"
     if localizations:
         body["localizations"] = {k: {"title": v["title"][:100], "description": v["description"][:4900]}
