@@ -191,7 +191,7 @@ function cameraFor(B, t, u) {
     let size = 0.25;
     if (it) { it.updateWorldMatrix(true, true); const bb = new THREE.Box3().setFromObject(it); const sz = bb.getSize(V(0, 0, 0)); size = Math.max(0.06, sz.x, sz.y, sz.z); target = bb.getCenter(V(0, 0, 0)); }
     else { target = new THREE.Vector3(); (focus ? focus.arms[1].hand : scene).getWorldPosition(target); }
-    const dist = clamp(size * 2.6, 0.32, 3.0);
+    const dist = clamp(size * (size > 1 ? 1.6 : 2.6), 0.32, 8.0);   // une voiture ou un arbre reste entier dans le cadre
     const heldBy = focus && it && it === focus.held;
     const off = heldBy ? dir.clone().add(side.clone().multiplyScalar(R * 0.6)).add(V(0, 0.45, 0)) : V(R * 0.5, 0.55, 1);
     pos = target.clone().add(off.normalize().multiplyScalar(heldBy ? Math.max(dist, 0.45) : dist)); fov = 40;
