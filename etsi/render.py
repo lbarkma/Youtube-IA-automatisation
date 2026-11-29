@@ -246,8 +246,11 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     voice, starts = build_voice_track(segments, pause, workdir, name)
     total = media_duration(voice)
     engine = str(fmt.get("engine", "2d")).lower()
+    # Shorts (analyse du Short viral du 29/11) : pas de titre incrusté (la 1re phrase énonce la règle),
+    # sous-titres mot à mot ; réglables dans video.short (show_title, caption_words).
     spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height, engine=engine,
-                      lang=str(cfg["channel"]["language"]))
+                      lang=str(cfg["channel"]["language"]), hide_title=not fmt.get("show_title", True),
+                      caption_words=int(fmt.get("caption_words", 3)))
     if engine == "3d":
         os.environ.setdefault("RENDER3D_SCALE", str(vcfg.get("render3d_scale", 0.6667)))
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
