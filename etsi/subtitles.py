@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from .models import WordTiming
@@ -74,4 +75,35 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             intro = r"{\fad(60,0)}" if i == 0 else ""
             lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Main,,0,0,0,,{intro}{' '.join(parts)}")
     out.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
+def _srt_ts(t: float) -> str:
+    ms = int(round(max(0.0, t) * 1000))
+    h, ms = divmod(ms, 3_600_000)
+    m, ms = divmod(ms, 60_000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def build_srt(words: list[WordTiming], out: Path, per_line: int = 7) -> Path:
+    """Sous-titres .srt (à importer dans YouTube Studio > Sous-titres, « avec minutage »)."""
+    merged: list[WordTiming] = []  # guillemets isolés collés au mot voisin (sinon « » seuls sur une ligne)
+    pending = ""
+    for w in words:
+        tok = w.word.strip()
+        if tok == "«":
+            pending += '"'
+            continue
+        if tok == "»" and merged:
+            merged[-1] = merged[-1].model_copy(update={"word": merged[-1].word + '"'})
+            continue
+        merged.append(w.model_copy(update={"word": pending + tok}))
+        pending = ""
+    blocks = []
+    for i, group in enumerate(group_words(merged, per_line), 1):
+        text = " ".join(w.word for w in group)
+        text = re.sub(r"\s*»", '"', re.sub(r"«\s*", '"', text)).strip()
+        blocks.append(f"{i}\n{_srt_ts(group[0].start)} --> {_srt_ts(max(group[-1].end, group[0].start + 0.3))}\n{text}\n")
+    out.write_text("\n".join(blocks), encoding="utf-8")
     return out

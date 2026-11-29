@@ -30,7 +30,7 @@ on:
         type: string
         default: ""
       voix:
-        description: "Identifiant de voix ElevenLabs pour ce run (vide = Hugo, la voix validée)"
+        description: "Identifiant de voix ElevenLabs du narrateur anglais pour ce run (vide = Liam ; la piste française garde Hugo)"
         type: string
         default: ""
 
@@ -78,8 +78,7 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}   # Hugo (voix du Short V3 validé)
-      CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix }}   # vide = config.yaml (Liam en anglais ; Hugo sur la piste française)
       PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
       ETSI_STAGE: prepare
       ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue }}
@@ -160,9 +159,8 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}   # Hugo (voix du Short V3 validé)
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix }}   # vide = config.yaml (Liam en anglais ; Hugo sur la piste française)
       RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}   # miniature en illustration IA
-      CHANNEL_LANGUAGE: ${{ vars.CHANNEL_LANGUAGE }}
       PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
     steps:
       - uses: actions/checkout@v4
@@ -211,6 +209,9 @@ jobs:
             output/*/script.json
             output/*/metadata.json
             output/*/a_copier.txt
+            output/*/audio_*.mp3
+            output/*/sous-titres_*.srt
+            output/*/script_*.json
           retention-days: 14
           if-no-files-found: ignore
 
@@ -229,6 +230,7 @@ jobs:
           fi
           mkdir -p "/tmp/s/$day"
           cp "$d/short.mp4" "$d"/miniature*.jpg "$d/a_copier.txt" "$d/metadata.json" "$d/script.json" "$d/work/short_anim.spec.json" "/tmp/s/$day/"
+          cp "$d"/audio_*.mp3 "$d"/sous-titres_*.srt "$d"/script_*.json "/tmp/s/$day/" 2>/dev/null || echo "::warning::Pas de piste doublée (voir metadata.json, dub_error)"
           git -C /tmp/s config user.name "etsi-bot"
           git -C /tmp/s config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C /tmp/s add -A
@@ -260,12 +262,15 @@ jobs:
                   f"`video-{os.environ['GITHUB_RUN_NUMBER']}` (zip avec `video_longue.mp4`, `short.mp4`, "
                   "`miniature.jpg` et `a_copier.txt`).\n\n"
                   "### 2. Vidéo longue\nYouTube Studio > **Créer** > **Importer** `video_longue.mp4`, "
-                  "miniature `miniature.jpg`, et coche **Contenu modifié ou synthétique : Oui**.\n\n"
+                  "miniature `miniature.jpg`, **Contenu modifié ou synthétique : Non**.\n\n"
                   f"**Titre**\n```\n{m['title']}\n```\n**Description**\n```\n{m['description']}\n```\n"
                   f"**Tags**\n```\n{tags}\n```\n\n"
                   "### 3. Short\nImporter `short.mp4`.\n\n"
                   f"**Titre**\n```\n{m['short_title']}\n```\n**Description**\n```\n{m['short_description']}\n```\n\n"
-                  "### 4. Fermer cette issue une fois publiée\n\n"
+                  + ("### Piste audio française, traduction et sous-titres\n"
+                     "Fichiers `audio_fr_*.mp3` et `sous-titres_*.srt` dans le même zip ; la marche à suivre "
+                     "pas à pas est dans `a_copier.txt` (partie « VERSION FR »).\n\n" if m.get("dub") else "")
+                  + "### 4. Fermer cette issue une fois publiée\n\n"
                   "> Les fichiers sont gardés 14 jours sur GitHub."
               )
               subprocess.run(["gh", "issue", "create", "--title", f"À publier : {m['title']}", "--body", body], check=True)

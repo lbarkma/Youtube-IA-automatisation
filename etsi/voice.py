@@ -137,13 +137,24 @@ def get_voice(cfg: Config, dry_run: bool):
 # Répliques des AUTRES personnages : « [F] texte » (fille/ado), [FA] (femme adulte), [G] (garçon/ado),
 # [H] (homme adulte), [V] (personne âgée). Le narrateur et le héros (« tu ») gardent la voix principale (Hugo).
 SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)\]\s*([^»]*?)\s*»")
-DEFAULT_CHARACTER_VOICES = {
-    "F": "Yx2a8qp2EqI9c5i8MzBo",   # Philippine : jeune, dynamique (dessin animé)
-    "FA": "ZYOBieLaunTiQrTrvNQq",  # Morgane : femme, expressive
-    "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
-    "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
-    "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
+# Voix des autres personnages, par langue de la piste (vidéo anglaise + piste française doublée).
+CHARACTER_VOICES_BY_LANG = {
+    "fr": {
+        "F": "Yx2a8qp2EqI9c5i8MzBo",   # Philippine : jeune, dynamique (dessin animé)
+        "FA": "ZYOBieLaunTiQrTrvNQq",  # Morgane : femme, expressive
+        "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
+        "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
+        "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
+    },
+    "en": {
+        "F": "ofWwoMxOYgLntvYlQLiB",   # Lyra : jeune fille américaine (personnage animé)
+        "FA": "hpp4J3VqNfWAUOO0d1Us",  # Bella : femme adulte américaine, chaleureuse
+        "G": "6IwYbsNENZgAB1dtBZDp",   # Jett : jeune homme américain, énergique
+        "H": "rLl4PSDTzX3VHL4wjSFI",   # Jesse : homme adulte américain, sympathique (animation)
+        "V": "6sFKzaJr574YWVu4UuJF",   # Cornelius : vieil homme
+    },
 }
+DEFAULT_CHARACTER_VOICES = CHARACTER_VOICES_BY_LANG["fr"]
 
 
 def strip_speaker_tags(text: str) -> str:
@@ -202,9 +213,10 @@ def _synthesize_multi(voice, text: str, out: Path, prev_text: str, next_text: st
 
 
 def narrate(voice, texts: list[str], folder: Path, prefix: str,
-            character_voices: dict[str, str] | None = None) -> list[AudioSegment]:
+            character_voices: dict[str, str] | None = None, lang: str | None = None) -> list[AudioSegment]:
     folder.mkdir(parents=True, exist_ok=True)
-    voices = {**DEFAULT_CHARACTER_VOICES, **(character_voices or {})}
+    lang = lang or getattr(voice, "lang", "fr")
+    voices = {**CHARACTER_VOICES_BY_LANG.get(lang, DEFAULT_CHARACTER_VOICES), **(character_voices or {})}
     segments = []
     for i, text in enumerate(texts):
         out = folder / f"{prefix}_{i:02d}.mp3"

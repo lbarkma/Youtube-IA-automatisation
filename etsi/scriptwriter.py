@@ -45,8 +45,9 @@ Each shot shows LITERALLY what is said at that moment, as a concrete everyday si
   exclamation, idea, sweat, clock, flash.
 - thought: bubble over the framed character with an item name or 1-2 words (what they imagine), else "".
 - big: a shocking number shown huge in red on a black screen ("7", "24H", "1 000 000") with bg "black";
-  label: short card text, lines separated by "/" ("ELLE / 10 ANS", "JOUR 3"); tag: corner tag ("J-10", "JOUR 1").
-  At most one shot in five has big or label.
+  label: short card text, lines separated by "/" ("SHE'S / 10", "DAY 3"); tag: corner tag ("DAY 1", "7:02 AM").
+  At most one shot in five has big or label. ALL on-screen text (label, tag, big, thought, item labels) is written
+  in the language of the narration.
 - sfx (0-2, optional): extra sound effects (whoosh, pop, boing, impact, thud, ding, sparkle, scratch, laugh, ooh, aww,
   heartbeat, tick, alarm, boom, notif, cash, door, horn, sad, drumroll, splash, wind, glass, magic, gulp, crunch, type,
   game, bell, kiss). Common sounds are added automatically from actions and effects.
@@ -141,12 +142,21 @@ It is ONE CONTINUOUS STORY, like a series episode, not a list of steps or a lect
 1. CHARACTERS: "you" (the hero) + one key character with a first name (your crush, your best friend, your sister…)
    who comes back throughout, + 2 to 4 named secondary characters (a friend, a teacher, your mom…).
    Favour relationships that make people react: your crush, your friend, your family, high school.
-2. HOOK (scene 1): ask the question in one sentence, then drop into an absurd, concrete situation with an exact
-   time ("It's 10:47, you're…"). A visible consequence lands within 15 seconds. No hello, no channel intro.
+2. HOOK (scene 1, the first 30 seconds decide everything): open INSIDE an everyday scene with a mystery, not on
+   "What if…". Model (820k views): "You walk into the kitchen. Your mom serves pancakes a little too fast.
+   « [FA] Please don't let him bring up the car. » Wait… her lips didn't move. And what car?" The power is only
+   named around 0:20, followed by a promise ("The best power in the world? Let's see how long that lasts.").
+   No hello, no channel intro.
 3. FLOW: a chain of everyday mini-scenes (class, lunch, bus, party, home) moving forward in time (exact times or
    "Day 1", "Day 3", "Day 10"); time_label = that marker. Each scene brings a problem, a gag or a twist and ends on
    an open loop. Some gags come back (running gags). Add a little short dialogue in quotes.
-4. EMOTIONAL ARC: the relationship with the key character evolves (awkward → close → big moment).
+4. STORY ARC (not a timeline, never "1 second later / 10 minutes later" chapters that feel like a documentary):
+   the rules of the power (30 s) → the fun phase (winning everything, the perfect gift for your best friend) →
+   an emotional moment (someone who feels alone) → the power goes wrong (the whole city in your head) → a moving
+   ending with a lesson. The relationship with the key character evolves (awkward → close → big moment).
+   A gag or a surprise every 5 to 8 seconds, with absurd precise details ("a soda can that expired in 1987").
+   Slip in 2 or 3 REAL numbers ("a human has about 6,200 thoughts a day") and one setup line that creates
+   anticipation ("Remember that. It matters later.").
 5. ENDING: an emotional twist that reframes the whole story, then a direct question to the viewer to answer in the
    comments ("What would you have done?"), then announce the next question (next_episode_teaser) and invite to subscribe.
 Keep it family friendly and advertiser friendly: no nudity, no sexual innuendo, no toilet humour.
@@ -155,9 +165,17 @@ Set highlight=true on the 3 or 4 most spectacular scenes.
 
 VERTICAL STORY (9:16, published as a YouTube Short and on TikTok), about {short_words} words, in {short_min} to {short_max}
 short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a trailer:
-- the first sentence asks "What if you…?" (2 seconds max), then immediate action;
-- a real story lived by "you": everyday situations, escalation, a twist, a striking ending;
-- last sentence: a punchline that makes people comment, then "Follow for part two".
+- FRAME 1 IS ACTION, NEVER A TEXT CARD: the first shot already moves (no `big`, no `label`, no black bg in the
+  first 2 short_scenes); the "What if…" title is overlaid on top automatically. Good openings: a before/after,
+  a flash-forward of the craziest moment, or a funny line of dialogue mid-action. The first sentence still asks
+  "What if you…?" in under 2 seconds, while the scene plays;
+- a VISIBLE COUNTER that climbs through the whole video in the `tag` of every shot (time "7:02 AM" → "11:59 PM",
+  "DAY 1" → "DAY 30", thoughts heard, dollars earned, speed…): viewers stay to see where it stops;
+- a real story lived by "you": everyday situations, escalation, a twist; a gag or a surprise every 5 to 8 seconds,
+  fewer explanations, more punchlines;
+- ENDING = a choice to comment ("Would you take this power? YES or NO?"), and the last sentence links back into
+  the first one so the Short LOOPS (the last shot looks like the first). Never "follow for part two" unless a
+  part two already exists.
 Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), about {short_shots} shots in total.
 
 CHARACTER VOICES: the narrator and "you" (the hero) use the main voice. When ANOTHER character speaks, write the line
@@ -166,8 +184,11 @@ in « » with a voice tag right after «: « [F] … » girl or teen, « [FA] �
 no tag. Short lines (2 to 10 words), 2 to 5 per video.
 
 METADATA (in English):
-- youtube_title: 70 characters max, intriguing, starts with "What if".
-- short_title: 90 characters max, ends with "#Shorts".
+- question: the video question in natural English, exactly as people would type it in YouTube search
+  ("What If You Could Read Minds?"). If the question given above is in another language, translate it.
+- youtube_title: 70 characters max, the question as people search it, short, starts with "What if".
+- short_title: 4 to 8 words, one word in CAPITALS, one emoji, ends with "#Shorts"
+  (e.g. "What if you heard EVERY thought? 🧠 #Shorts"); no filler like "for 24 hours".
 - youtube_description: 3 to 5 catchy sentences, a blank line, then only the line "0:00 Intro"
   (other chapter timestamps are added automatically), then 3 hashtags.
 - tags: 10 to 15 keywords.
@@ -226,7 +247,8 @@ def write_script(cfg: Config, question: str) -> VideoScript:
     if cfg.get_path("script.shorts_only", False):
         prompt = _shorts_only(prompt, lang)
     script = ask_structured(cfg, system, prompt, VideoScript)
-    script.question = question
+    if lang == "fr" or not script.question.strip():
+        script.question = question  # en anglais : la question traduite par Claude (les idées peuvent être en français)
     hero = [AnimChar(role="hero", action="talk")]
     for scene in list(script.scenes) + list(script.short_scenes):
         scene.shots = scene.shots or [AnimShot(bg="rays", chars=hero)]

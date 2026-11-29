@@ -171,6 +171,21 @@ def render(cfg: Config, segments: list[AudioSegment], images: list[list[Path]], 
     return {"path": str(out), "duration": total, "scene_starts": starts}
 
 
+def _audio_graph(cfg: Config, voice_idx: int, music_idx: int | None) -> str:
+    """Graphe FFmpeg voix (+ musique avec ducking) → [a], normalisé à -14 LUFS."""
+    vol = float(cfg.get_path("video.music.volume", 0.18))
+    v = f"[{voice_idx}:a]"
+    if music_idx is None:
+        return f"{v}aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+    m = f"[{music_idx}:a]"
+    if cfg.get_path("video.music.ducking", True):
+        return (f"{v}aformat=channel_layouts=stereo,asplit=2[vo1][vo2];{m}volume={vol}[m];"
+                f"[m][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=600[md];"
+                f"[vo2][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    return (f"{v}aformat=channel_layouts=stereo[vo];{m}volume={vol}[m];"
+            f"[vo][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+
+
 def mux(cfg: Config, silent: Path, voice: Path, total: float, out: Path, workdir: Path, name: str,
         vfilter: str = "null") -> Path:
     """Assemble l'image muette, la voix et la musique (ducking sous la voix, -14 LUFS)."""
@@ -178,24 +193,32 @@ def mux(cfg: Config, silent: Path, voice: Path, total: float, out: Path, workdir
     fps = int(vcfg.get("fps", 30))
     music = pick_music(cfg, total, workdir / f"{name}_music.wav")
     inputs = ["-i", str(Path(silent).resolve()), "-i", str(Path(voice).resolve())]
-    vol = float(cfg.get_path("video.music.volume", 0.18))
     if music:
         inputs += ["-i", str(Path(music).resolve())]
-        if cfg.get_path("video.music.ducking", True):
-            amix = (f"[1:a]aformat=channel_layouts=stereo,asplit=2[vo1][vo2];[2:a]volume={vol}[m];"
-                    f"[m][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=600[md];"
-                    f"[vo2][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-        else:
-            amix = (f"[1:a]aformat=channel_layouts=stereo[vo];[2:a]volume={vol}[m];"
-                    f"[vo][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-    else:
-        amix = "[1:a]aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
-    filt = f"[0:v]{vfilter}[v];{amix}"
+    filt = f"[0:v]{vfilter}[v];{_audio_graph(cfg, 1, 2 if music else None)}"
     out = Path(out).resolve()
     run(["ffmpeg", "-y", *inputs, "-filter_complex", filt, "-map", "[v]", "-map", "[a]",
          "-c:v", "libx264", "-preset", str(vcfg.get("preset", "veryfast")), "-crf", str(vcfg.get("crf", 21)),
          "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
          "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], cwd=workdir)
+    return out
+
+
+def mix_audio(cfg: Config, voice: Path, total: float, out: Path, workdir: Path, name: str) -> Path:
+    """Piste audio seule (voix doublée + même musique que la vidéo), exactement de la durée de la vidéo.
+
+    Sert à la piste « audio multilingue » de YouTube : elle remplace tout le son de la vidéo,
+    elle doit donc contenir aussi la musique et les bruitages."""
+    music = workdir / f"{name}_music.wav"  # la musique tirée pour la vidéo (même morceau, même calage)
+    if not music.exists():
+        music = pick_music(cfg, total, music)
+    inputs = ["-i", str(Path(voice).resolve())]
+    if music:
+        inputs += ["-i", str(Path(music).resolve())]
+    out = Path(out).resolve()
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", _audio_graph(cfg, 0, 1 if music else None),
+         "-map", "[a]", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "256k", "-t", f"{total:.3f}", str(out)],
+        cwd=workdir)
     return out
 
 

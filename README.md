@@ -148,10 +148,16 @@ Dépôt > **Settings** > **Secrets and variables** > **Actions** :
 
 | Variable | Valeurs | Effet |
 |---|---|---|
-| `CHANNEL_LANGUAGE` | `fr` (défaut) / `en` | langue du script, de la voix, des titres |
 | `PUBLISH_MODE` | `manual` (défaut) / `review` / `auto` | mise en ligne à la main, upload privé + validation, ou publication directe |
 | `VISUALS_PROVIDER` | `runware` (défaut) / `fal` / `replicate` | générateur d'images |
 | `ANIMATE_CLIPS` | `true` (défaut) / `false` | clips animés MiniMax H3 Lite pour l'accroche et les moments forts |
+
+**Langue** : la chaîne est en anglais (`channel.language: en` dans `config.yaml`), avec une **piste audio
+française doublée** (`voice.dub`) : Claude adapte la narration en français, Hugo la lit, chaque scène est calée
+sur la scène anglaise, et le pipeline livre `audio_fr_short.mp3` (même durée que la vidéo, musique et bruitages
+compris), `sous-titres_en_*.srt`, `sous-titres_fr_*.srt` et, dans `a_copier.txt`, le titre/la description en
+français et la marche à suivre dans YouTube Studio (Langues > Ajouter une langue > Doublage). Coût voix ≈ ×2.
+Pour revenir au tout-français : `language: fr` (la piste doublée est alors ignorée).
 
 Les secrets YouTube peuvent arriver plus tard : sans eux, la vidéo est générée (et téléchargeable
 dans l'onglet Actions) mais pas envoyée.

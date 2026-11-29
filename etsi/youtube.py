@@ -87,22 +87,29 @@ def build_body(cfg: Config, title: str, description: str, tags: list[str], priva
         "status": {
             "privacyStatus": privacy,
             "selfDeclaredMadeForKids": bool(pub.get("made_for_kids", False)),
-            # Déclaration « contenu altéré ou synthétique » exigée par YouTube pour l'IA réaliste
-            "containsSyntheticMedia": bool(pub.get("contains_synthetic_media", True)),
+            # « Contenu modifié ou synthétique » : Non (choix de Bryan, animation non réaliste)
+            "containsSyntheticMedia": bool(pub.get("contains_synthetic_media", False)),
             "embeddable": True,
         },
     }
 
 
 def upload_video(cfg: Config, video: Path, title: str, description: str, tags: list[str],
-                 privacy: str, thumbnail: Path | None = None) -> str:
+                 privacy: str, thumbnail: Path | None = None,
+                 localizations: dict[str, dict[str, str]] | None = None) -> str:
+    """localizations : {"fr": {"title": …, "description": …}} = titre/description traduits (2e langue)."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
     yt = _client()
     body = build_body(cfg, title, description, tags, privacy)
+    parts = "snippet,status"
+    if localizations:
+        body["localizations"] = {k: {"title": v["title"][:100], "description": v["description"][:4900]}
+                                 for k, v in localizations.items()}
+        parts += ",localizations"
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
-    request = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
+    request = yt.videos().insert(part=parts, body=body, media_body=media, notifySubscribers=True)
     response, retries = None, 0
     while response is None:
         try:

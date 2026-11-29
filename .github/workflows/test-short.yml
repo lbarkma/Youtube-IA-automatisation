@@ -30,7 +30,7 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      ELEVENLABS_VOICE_ID: ${{ inputs.voix || '3Tp5mYhT9wrfnry9pzvV' }}
+      ELEVENLABS_VOICE_ID: ${{ inputs.voix }}   # vide = config.yaml
       PUBLISH_MODE: manual
       ETSI__SCRIPT__SHORTS_ONLY: "true"
       ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale || '90' }}
