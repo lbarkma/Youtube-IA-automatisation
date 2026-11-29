@@ -148,10 +148,16 @@ Dépôt > **Settings** > **Secrets and variables** > **Actions** :
 
 | Variable | Valeurs | Effet |
 |---|---|---|
-| `CHANNEL_LANGUAGE` | `fr` (défaut) / `en` | langue du script, de la voix, des titres |
 | `PUBLISH_MODE` | `manual` (défaut) / `review` / `auto` | mise en ligne à la main, upload privé + validation, ou publication directe |
 | `VISUALS_PROVIDER` | `runware` (défaut) / `fal` / `replicate` | générateur d'images |
 | `ANIMATE_CLIPS` | `true` (défaut) / `false` | clips animés MiniMax H3 Lite pour l'accroche et les moments forts |
+
+**Langue** : la chaîne est en anglais (`channel.language: en` dans `config.yaml`), avec une **piste audio
+française doublée** (`voice.dub`) : Claude adapte la narration en français, Hugo la lit, chaque scène est calée
+sur la scène anglaise, et le pipeline livre `audio_fr_short.mp3` (même durée que la vidéo, musique et bruitages
+compris), `sous-titres_en_*.srt`, `sous-titres_fr_*.srt` et, dans `a_copier.txt`, le titre/la description en
+français et la marche à suivre dans YouTube Studio (Langues > Ajouter une langue > Doublage). Coût voix ≈ ×2.
+Pour revenir au tout-français : `language: fr` (la piste doublée est alors ignorée).
 
 Les secrets YouTube peuvent arriver plus tard : sans eux, la vidéo est générée (et téléchargeable
 dans l'onglet Actions) mais pas envoyée.
@@ -169,7 +175,7 @@ En mode `manual` (par défaut, tant que l'audit API n'est pas accepté) :
 2. Une **issue GitHub « À publier : … »** est ouverte avec le lien vers les fichiers
    (`video_longue.mp4`, `short.mp4`, `miniature.jpg`, `a_copier.txt`) et le titre,
    la description et les tags prêts à copier.
-3. Tu importes les vidéos dans YouTube Studio, coches « Contenu modifié ou synthétique : Oui »,
+3. Tu importes les vidéos dans YouTube Studio, laisses « Contenu modifié ou synthétique » sur Non (animation non réaliste),
    publies, puis fermes l'issue.
 
 Une fois l'audit accepté, passe la variable `PUBLISH_MODE` à `review` :
@@ -269,7 +275,7 @@ Pour réduire : baisse `script.target_minutes`, `llm.effort: medium`, ou désact
 
 ### Règles YouTube à respecter
 
-- Le flag **« contenu altéré ou synthétique »** (`containsSyntheticMedia`) est activé sur chaque upload
+- Le flag **« contenu altéré ou synthétique »** (`containsSyntheticMedia`) est désactivé (animation non réaliste, choix de Bryan) ;
   et la description mentionne l'usage de l'IA.
 - YouTube peut démonétiser le « contenu répétitif ou produit en masse » : garde des scripts soignés,
   varie les sujets, relis au début (mode `review`), et privilégie la qualité au volume.

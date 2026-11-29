@@ -16,10 +16,29 @@ def test_config_env_override():
     assert cfg.get_path("script.target_minutes") == 9
 
 
-def test_default_is_french_and_manual():
+def test_default_is_english_with_french_dub_and_manual():
     cfg = load_config(environ={})
-    assert cfg["channel"]["language"] == "fr"
+    assert cfg["channel"]["language"] == "en"
+    assert cfg.get_path("voice.dub.language") == "fr"
+    assert cfg.get_path("voice.dub.voice_id") == "3Tp5mYhT9wrfnry9pzvV"  # Hugo sur la piste française
     assert cfg["publish"]["mode"] == "manual"
+    assert cfg.get_path("publish.contains_synthetic_media") is False
+
+
+def test_character_voices_follow_track_language():
+    from etsi.voice import CHARACTER_VOICES_BY_LANG
+
+    assert set(CHARACTER_VOICES_BY_LANG["en"]) == set(CHARACTER_VOICES_BY_LANG["fr"])
+    assert CHARACTER_VOICES_BY_LANG["en"]["FA"] != CHARACTER_VOICES_BY_LANG["fr"]["FA"]
+
+
+def test_srt_format(tmp_path):
+    from etsi.subtitles import build_srt
+
+    words = [WordTiming(word=w, start=i * 0.5, end=i * 0.5 + 0.4) for i, w in enumerate("Your mom says: « Hi! » Wow.".split())]
+    txt = build_srt(words, tmp_path / "s.srt", per_line=4).read_text(encoding="utf-8")
+    assert txt.startswith("1\n00:00:00,000 --> ")
+    assert '"Hi!"' in txt and "«" not in txt
 
 
 def test_duplicates():
@@ -51,20 +70,25 @@ def test_ass_no_overlap(tmp_path):
     assert len(group_words(words, 3)) == 6  # chaque mot finit une phrase
 
 
-def test_description_chapters_and_ai_note():
+def test_description_chapters_without_ai_note():
     cfg = load_config(environ={})
+    cfg["channel"]["language"] = "fr"
     script = demo_script(cfg, "Et si la Terre arrêtait de tourner ?")
     desc = build_description(script, [0, 15, 40, 70], "fr")
     assert "0:00 Introduction" in desc and "1:10 La suite" in desc
-    assert "IA" in desc
+    assert "IA" not in desc  # Bryan : aucune mention IA
+    fr = build_description(script, [0, 15, 40, 70], "fr", "Texte traduit.\n\n0:00 Intro\n\n#etsi")
+    assert fr.startswith("Texte traduit.") and "0:15" in fr
 
 
-def test_youtube_body_flags_synthetic_media():
+def test_youtube_body_no_synthetic_media_flag():
     cfg = load_config(environ={})
     body = build_body(cfg, "x" * 150, "desc", ["a"] * 300, "private")
-    assert body["status"]["containsSyntheticMedia"] is True
+    assert body["status"]["containsSyntheticMedia"] is False  # « Contenu modifié ou synthétique » = Non
     assert body["status"]["privacyStatus"] == "private"
     assert len(body["snippet"]["title"]) == 100
+    short = build_body(cfg, "x", "desc", ["a"], "private", short=True)
+    assert short["status"]["containsSyntheticMedia"] is False
     assert sum(len(t) + 1 for t in body["snippet"]["tags"]) <= 480
 
 
@@ -107,3 +131,25 @@ def test_token_helper_parses_localhost_url():
     assert tok.extract_code("4%2F0Abc") == "4/0Abc"
     url = tok.auth_url("id.apps.googleusercontent.com")
     assert "access_type=offline" in url and "prompt=consent" in url and "localhost%3A8765" in url
+
+
+def test_dub_fit_track_matches_original_timing(tmp_path):
+    import shutil
+
+    import pytest
+
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg requis")
+    from etsi.dub import fit_track
+    from etsi.models import AudioSegment
+    from etsi.utils import media_duration, run
+
+    segs = []
+    for i, d in enumerate((3.0, 1.0)):  # scène 1 trop longue (accélérée), scène 2 trop courte (silence ajouté)
+        p = tmp_path / f"s{i}.mp3"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=f=440:d={d}", p])
+        segs.append(AudioSegment(path=str(p), duration=media_duration(p),
+                                 words=[WordTiming(word="mot", start=0.0, end=d - 0.1)]))
+    track, words = fit_track(segs, [0.0, 2.5], 4.0, tmp_path, "t")
+    assert abs(media_duration(track) - 4.0) < 0.05
+    assert words[0].end <= 2.5 and words[1].start == 2.5

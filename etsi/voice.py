@@ -137,13 +137,24 @@ def get_voice(cfg: Config, dry_run: bool):
 # Répliques des AUTRES personnages : « [F] texte » (fille/ado), [FA] (femme adulte), [G] (garçon/ado),
 # [H] (homme adulte), [V] (personne âgée). Le narrateur et le héros (« tu ») gardent la voix principale (Hugo).
 SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)\]\s*([^»]*?)\s*»")
-DEFAULT_CHARACTER_VOICES = {
-    "F": "Yx2a8qp2EqI9c5i8MzBo",   # Philippine : jeune, dynamique (dessin animé)
-    "FA": "ZYOBieLaunTiQrTrvNQq",  # Morgane : femme, expressive
-    "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
-    "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
-    "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
+# Voix des autres personnages, par langue de la piste (vidéo anglaise + piste française doublée).
+CHARACTER_VOICES_BY_LANG = {
+    "fr": {
+        "F": "Yx2a8qp2EqI9c5i8MzBo",   # Philippine : jeune, dynamique (dessin animé)
+        "FA": "ZYOBieLaunTiQrTrvNQq",  # Morgane : femme, expressive
+        "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
+        "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
+        "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
+    },
+    "en": {
+        "F": "ofWwoMxOYgLntvYlQLiB",   # Lyra : jeune fille américaine (personnage animé)
+        "FA": "hpp4J3VqNfWAUOO0d1Us",  # Bella : femme adulte américaine, chaleureuse
+        "G": "6IwYbsNENZgAB1dtBZDp",   # Jett : jeune homme américain, énergique
+        "H": "rLl4PSDTzX3VHL4wjSFI",   # Jesse : homme adulte américain, sympathique (animation)
+        "V": "6sFKzaJr574YWVu4UuJF",   # Cornelius : vieil homme
+    },
 }
+DEFAULT_CHARACTER_VOICES = CHARACTER_VOICES_BY_LANG["fr"]
 
 
 def strip_speaker_tags(text: str) -> str:
@@ -202,9 +213,10 @@ def _synthesize_multi(voice, text: str, out: Path, prev_text: str, next_text: st
 
 
 def narrate(voice, texts: list[str], folder: Path, prefix: str,
-            character_voices: dict[str, str] | None = None) -> list[AudioSegment]:
+            character_voices: dict[str, str] | None = None, lang: str | None = None) -> list[AudioSegment]:
     folder.mkdir(parents=True, exist_ok=True)
-    voices = {**DEFAULT_CHARACTER_VOICES, **(character_voices or {})}
+    lang = lang or getattr(voice, "lang", "fr")
+    voices = {**CHARACTER_VOICES_BY_LANG.get(lang, DEFAULT_CHARACTER_VOICES), **(character_voices or {})}
     segments = []
     for i, text in enumerate(texts):
         out = folder / f"{prefix}_{i:02d}.mp3"
@@ -221,3 +233,75 @@ def narrate(voice, texts: list[str], folder: Path, prefix: str,
         cache.write_text(json.dumps({"text": text, "segment": seg.model_dump()}, ensure_ascii=False), encoding="utf-8")
         segments.append(seg)
     return segments
+
+
+def _silences(path: str, noise_db: float, min_len: float) -> list[tuple[float, float]]:
+    """Intervalles de silence (début, fin) détectés par ffmpeg silencedetect."""
+    import subprocess
+
+    res = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
+                          f"silencedetect=n={noise_db}dB:d={min_len}", "-f", "null", "-"],
+                         capture_output=True, text=True)
+    out, cur = [], None
+    for line in res.stderr.splitlines():
+        m = re.search(r"silence_start: (-?[0-9.]+)", line)
+        if m:
+            cur = max(0.0, float(m.group(1)))
+        m = re.search(r"silence_end: ([0-9.]+)", line)
+        if m and cur is not None:
+            out.append((cur, float(m.group(1))))
+            cur = None
+    if cur is not None:
+        out.append((cur, media_duration(path)))
+    return out
+
+
+def tighten_segment(seg: AudioSegment, out: Path, max_gap: float = 0.15, edge: float = 0.03,
+                    noise_db: float = -40.0) -> AudioSegment:
+    """Coupe les blancs d'une réplique : silences internes ramenés à `max_gap` s,
+    début/fin rognés à `edge` s. Les horodatages des mots sont recalés.
+    Règle Shorts (Bryan, 29/11) : aucun « moment de blanc »."""
+    dur = seg.duration or media_duration(seg.path)
+    sil = _silences(seg.path, noise_db, max(0.08, max_gap))
+    if sum(b - a for a, b in sil) > 0.8 * dur:  # voix muette (test / dry-run) : on ne touche à rien
+        return seg
+    cuts = []  # (début, fin) des portions retirées
+    for a, b in sil:
+        if a <= 0.01:                      # silence de tête
+            cuts.append((0.0, max(0.0, b - edge)))
+        elif b >= dur - 0.01:              # silence de queue
+            cuts.append((min(dur, a + edge), dur))
+        elif b - a > max_gap:              # pause interne trop longue
+            mid = (a + b) / 2
+            cuts.append((mid - (b - a - max_gap) / 2, mid + (b - a - max_gap) / 2))
+    cuts = [(a, b) for a, b in cuts if b - a > 0.02]
+    if not cuts:
+        return seg
+    keep, t = [], 0.0
+    for a, b in cuts:
+        if a > t:
+            keep.append((t, a))
+        t = b
+    if t < dur:
+        keep.append((t, dur))
+    if not keep:
+        return seg
+    graph = "".join(f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,"
+                    f"afade=t=in:d=0.008,afade=t=out:st={max(0.0, b - a - 0.008):.4f}:d=0.008[k{i}];"
+                    for i, (a, b) in enumerate(keep))
+    graph += "".join(f"[k{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=0:a=1[a]"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", seg.path, "-filter_complex", graph,
+         "-map", "[a]", "-ar", "44100", "-b:a", "128k", str(out)])
+
+    def remap(x: float) -> float:
+        removed = 0.0
+        for a, b in cuts:
+            if x >= b:
+                removed += b - a
+            elif x > a:
+                removed += x - a
+        return max(0.0, x - removed)
+
+    words = [WordTiming(word=w.word, start=remap(w.start), end=max(remap(w.end), remap(w.start) + 0.01))
+             for w in seg.words]
+    return AudioSegment(path=str(out), duration=media_duration(out), words=words)

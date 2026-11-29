@@ -6,12 +6,14 @@
 
 channel:
   name: "Ifstorm"           # nom de la chaîne (@IfstormOfficial), cité dans les prompts
-  language: fr              # fr ou en : langue du script, de la voix et des métadonnées
+  # en (choix de Bryan, 29/11) : vidéo, titres et sous-titres en anglais + piste audio française doublée
+  # (voir voice.dub). fr = l'ancien fonctionnement tout en français. La variable CHANNEL_LANGUAGE la remplace.
+  language: en
   # Ton général du narrateur (donné tel quel à Claude)
   narrator_persona: >-
-    Conteur énergique et complice, style TikTok « Et si… », qui raconte au spectateur sa propre histoire
-    à la deuxième personne (« tu »), avec un débit rapide, des phrases très courtes, des détails du quotidien
-    qui parlent à tout le monde, de l'humour et des rebondissements. Jamais un ton de documentaire.
+    Energetic, playful storyteller in the TikTok "What if…" style, who tells viewers their own story in the
+    second person ("you"), fast-paced, with very short sentences, everyday details everyone relates to, humor
+    and twists. Never a documentary tone.
 
 topics:
   history_file: data/history.json   # historique des sujets déjà traités (anti-doublons)
@@ -29,13 +31,17 @@ llm:
 script:
   target_minutes: 7                 # durée visée de la version longue
   shorts_only: true                 # pour l'instant : uniquement des Shorts (pas de version longue)
-  short_max_seconds: 80             # Short quotidien : ~80 s comme le Short V3 validé (rythme plus serré)
+  # Short quotidien : 45 s (analyse du 29/11 : les Shorts à succès font 27 à 67 s, un Short court se revoit
+  # en boucle). Compense aussi le doublage : 2 pistes de 45 s ≈ le coût voix d'un ancien Short de 80 s.
+  short_max_seconds: 45
   seconds_per_shot: 3               # vidéo longue : un plan animé toutes les ~3 s (rythme TikTok)
   short_seconds_per_shot: 2         # vertical : un plan toutes les ~2 s (V3 : 1 coupe toutes les ~2 s)
 
 voice:
   provider: elevenlabs
-  voice_id: "3Tp5mYhT9wrfnry9pzvV"  # Hugo : narrateur + héros (voix validée par Bryan) ; ELEVENLABS_VOICE_ID la remplace
+  # Narrateur + héros de la vidéo anglaise : Liam (voix ElevenLabs de base, jeune Américain énergique,
+  # pensée pour les Shorts). ELEVENLABS_VOICE_ID (ou le champ « voix » des workflows) la remplace.
+  voice_id: "TX3LPaxmHKxFdv7VOQHJ"
   # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
   model_id: eleven_multilingual_v2
   stability: 0.30                   # plus bas = voix plus vivante et expressive
@@ -43,9 +49,19 @@ voice:
   style: 0.55                       # plus haut = plus d'énergie et d'intonation
   speed: 1.15                       # débit ElevenLabs (0.7 à 1.2) : rythme TikTok ~190 mots/min
   pause_between_scenes: 0.12        # secondes de silence entre deux scènes (quasi rien, rythme nerveux)
+  max_pause_short: 0.18             # Shorts : tout blanc > 0,18 s dans la voix est raccourci (aucun temps mort)
+  pause_between_scenes_short: 0.05  # Shorts : enchaînement quasi immédiat entre scènes
   # Narrateur et héros = voix principale (Hugo). Répliques des autres personnages « [F] … » etc. : voix dédiées
   # (vide = choix par défaut dans etsi/voice.py ; repli sur la voix principale si une voix est indisponible).
   character_voices: {}
+  # Piste audio doublée (« audio multilingue » de YouTube) : même vidéo, voix dans une 2e langue.
+  # Coût : environ 2 fois les crédits voix (le français est ~10 % plus long que l'anglais).
+  dub:
+    enabled: true
+    language: fr
+    voice_id: "3Tp5mYhT9wrfnry9pzvV"   # Hugo : narrateur + héros de la piste française (voix validée par Bryan)
+    character_voices: {}               # vide = voix françaises par défaut (etsi/voice.py)
+    max_stretch: 1.3                   # accélération max d'une scène française pour tenir dans la scène anglaise
 
 visuals:
   provider: runware                 # runware | fal | replicate | placeholder
@@ -76,8 +92,9 @@ visuals:
 video:
   fps: 30
   sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
-  long:  { width: 1920, height: 1080, fps: 24 }   # 24 i/s : rendu ~20 % plus rapide pour 7 min
-  short: { width: 1080, height: 1920 }
+  long:  { width: 1920, height: 1080, fps: 24, engine: 3d }   # engine 3d : moteur etsi/anim3d (style TOI) ; 2d : etsi/anim
+  render3d_scale: 0.6667            # moteur 3D : rendu WebGL à 2/3 de la taille (1280×720) puis agrandi → ~2× plus rapide
+  short: { width: 1080, height: 1920, engine: 3d }   # Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
     enabled: true
@@ -115,4 +132,5 @@ publish:
   upload_short: true
   category_id: "28"                 # 28 = Science & Technologie, 27 = Éducation
   made_for_kids: false
-  contains_synthetic_media: true    # flag « contenu altéré ou synthétique » (obligatoire ici)
+  contains_synthetic_media: false   # flag « contenu altéré ou synthétique » (vidéos longues) : Non, animation non réaliste
+  contains_synthetic_media_short: false  # Shorts : pas de mention IA (animation non réaliste)

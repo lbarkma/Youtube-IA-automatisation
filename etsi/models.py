@@ -21,7 +21,7 @@ Action = Literal["idle", "walk", "run", "sneak", "talk", "sit_talk", "wave", "po
 Position = Literal["far_left", "left", "center", "right", "far_right"]
 Camera = Literal["static", "zoom_in", "zoom_out", "pan_left", "pan_right", "shake", "tilt_up", "scroll", "scroll_left"]
 Framing = Literal["wide", "medium", "closeup", "extreme", "over_shoulder", "insert"]
-Mood = Literal["", "day", "night", "lamp", "sunset", "flashback", "dream", "danger"]
+Mood = Literal["", "day", "night", "lamp", "sunset", "flashback", "dream", "danger", "frozen"]
 Move = Literal["", "enter_left", "enter_right", "exit_left", "exit_right", "cross", "approach", "drop_in"]
 Effect = Literal["speed_lines", "rain", "snow", "leaves", "confetti", "stars", "hearts", "money", "fire", "explosion",
                  "zzz", "question", "exclamation", "idea", "sweat", "clock", "night", "red_alert", "flash"]
@@ -48,6 +48,8 @@ class AnimChar(BaseModel):
     facing: Literal["auto", "right", "left"] = "auto"
     move: Move = ""
     holding: str = Field(default="", description="Objet tenu en main (nom d'Item : phone, controller, book…) ou vide")
+    outfit: str = Field(default="", description="Couleur du haut si la narration la cite (yellow, red…), sinon vide")
+    moving: bool = Field(default=False, description="Ambiance frozen (temps figé) : ce personnage bouge quand même (le héros bouge toujours)")
 
 
 class AnimItem(BaseModel):
@@ -64,6 +66,7 @@ class AnimProp(BaseModel):
 
 
 class AnimShot(BaseModel):
+    says: str = Field(default="", description="Les 3 à 6 mots de la narration sur lesquels ce plan commence, copiés exactement")
     bg: str
     framing: Framing = "wide"
     camera: Camera = "static"
