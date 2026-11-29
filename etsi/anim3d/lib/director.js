@@ -31,6 +31,7 @@ const MOODS = {
   flashback:{ sky: '#c8d8e8', hemi: 1.0, sun: 0.9, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(0.35) sepia(0.35) brightness(1.08)' },
   dream:    { sky: '#e8c8ff', hemi: 1.1, sun: 1.0, sunCol: '#ffe0ff', lamp: 0, filter: 'saturate(1.2) brightness(1.1) blur(0.6px)' },
   danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0 },
+  frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
 
 const DEFAULT_POS = [['center'], ['left', 'right'], ['left', 'center', 'right'], ['far_left', 'left', 'right', 'far_right']];
@@ -124,6 +125,7 @@ function buildShot(shot) {
       }
       if (p.userData.place !== 'hand') { scene.add(p); objects.push(p); }
       p.userData.base = p.position.clone(); items.push(p);
+      { const sz = new THREE.Box3().setFromObject(p).getSize(new THREE.Vector3()); p.userData.flat = sz.y < 0.03 && Math.max(sz.x, sz.z) > 0.1; }
     }
   });
   built = { shot, chars, items, objects, info, focus, setGroup: group };
@@ -209,6 +211,10 @@ function cameraFor(B, t, u) {
   // jamais de caméra à l'intérieur d'une tête
   for (const c of chars) { const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
     if (d < r) { const out = pos.clone().sub(h); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); pos = h.clone().add(out.normalize().multiplyScalar(r)); } }
+  if (RW < RH) {   // vertical 9:16 (Shorts) : champ élargi selon le cadrage pour garder les personnages entiers
+    const k = { wide: 1.7, medium: 1.55, over_shoulder: 1.6, closeup: 1.45, extreme: 1.75, insert: 1.5 }[framing] || 1.6;
+    fov = Math.min(105, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * k) * 180 / Math.PI);
+  }
   camera.position.copy(pos); camera.lookAt(target); camera.fov = fov; camera.updateProjectionMatrix();
 }
 
@@ -226,21 +232,25 @@ function animate(B, t) {
     if (mv === 'cross') { p.x = lerp(-W, W, u); action = action === 'run' ? 'run' : 'walk'; yaw = Math.PI / 2; }
     if (mv === 'approach') { const k = ease(clamp(u / 0.7)); p.z += 0.8 * k; if (k < 1) action = 'walk'; }
     if (mv === 'drop_in') { const k = clamp(tShot / 0.5); p.y += (1 - easeBack(k)) * 2.5; }
+    const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
+    if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
-    const speaking = action === 'talk' || action === 'sit_talk';
-    pose(ch, action, t, u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
+    const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
+    pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
       lieY: info.bed && Math.abs(ch.base.x - info.bed[0]) < 1 ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
     if (['sleep', 'lie'].includes(action) && info.bed) { ch.root.position.set(info.bed[0], 0, info.bed[2] + 0.55); ch.root.rotation.y = 0; }
   });
+  { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
   for (const p of items) {
     const b = p.userData.base, k = p.userData.k, pl = p.userData.place;
-    if (pl === 'above_head' || pl === 'float') p.position.set(b.x, 2.2 + Math.sin(t * 2 + k) * 0.06, b.z);
-    else if (pl === 'pop' || pl === 'big') { const s = easeBack(clamp(tShot * 3)) * (pl === 'big' ? 3 : 2); p.scale.setScalar(s); p.position.set(b.x, 1.1, b.z + 0.7); p.rotation.y = Math.sin(t * 1.5) * 0.4; }
-    else if (pl === 'rise') p.position.set(b.x, lerp(0.2, 2.2, ease(u)), b.z + 0.4);
-    else if (pl === 'fall') p.position.set(b.x, Math.max(0, 3 - tShot * 4), b.z + 0.4);
-    else if (pl === 'orbit') { const a = t * 2 + k * 2; p.position.set(b.x + Math.cos(a) * 0.7, 1.6, b.z + Math.sin(a) * 0.7); }
-    else if (pl === 'fly_across' || pl === 'fly_across_left') { const s = pl === 'fly_across' ? 1 : -1; p.position.set(lerp(-4 * s, 4 * s, u), 1.8, b.z - 0.5); }
-    else if (pl === 'drive_across') { p.position.set(lerp(-14, 14, u), 0, (info.outdoor ? -1.7 : b.z - 3)); p.rotation.y = 0; }
+    if (pl === 'above_head' || pl === 'float') p.position.set(b.x, 2.2 + Math.sin(T * 2 + k) * 0.06, b.z);
+    else if (pl === 'pop' || pl === 'big') { const s = easeBack(clamp(TS * 3)) * (pl === 'big' ? 3 : 2); p.scale.setScalar(s); p.position.set(b.x, 1.1, b.z + 0.7); p.rotation.y = Math.sin(T * 1.5) * 0.4; if (p.userData.flat) p.rotation.x = 1.3; }   // objet plat (copie, lettre) redressé face caméra
+    else if (pl === 'rise') p.position.set(b.x, lerp(0.2, 2.2, ease(U)), b.z + 0.4);
+    else if (pl === 'fall') p.position.set(b.x, Math.max(0, 3 - TS * 4), b.z + 0.4);
+    else if (pl === 'orbit') { const a = T * 2 + k * 2; p.position.set(b.x + Math.cos(a) * 0.7, 1.6, b.z + Math.sin(a) * 0.7); }
+    else if (pl === 'fly_across' || pl === 'fly_across_left') { const s = pl === 'fly_across' ? 1 : -1; p.position.set(lerp(-4 * s, 4 * s, U), 1.8, b.z - 0.5); }
+    else if (pl === 'drive_across') { p.position.set(lerp(-14, 14, U), 0, (info.outdoor ? -1.7 : b.z - 3)); p.rotation.y = 0; }
+  }
   }
   return { u, tShot };
 }

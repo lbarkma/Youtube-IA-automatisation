@@ -215,7 +215,7 @@ export function makeChar(spec, idx) {
 // ------------------------------------------------------------------ poses
 // Chaque action donne : angles des membres + expression. t = temps absolu, u = avancement du plan (0..1).
 const EXPR = {
-  idle: { mouth: 'line', brow: 0, lid: 0.15 }, talk: { mouth: 'talk', brow: 0.1 }, sit_talk: { mouth: 'talk' },
+  idle: { mouth: 'line', brow: 0, lid: 0.15 }, snap: { eyes: 'happy', mouth: 'grin', brow: -0.3 }, talk: { mouth: 'talk', brow: 0.1 }, sit_talk: { mouth: 'talk' },
   shock: { eyes: 'wide', mouth: 'O', brow: -0.6 }, scared: { eyes: 'wide', mouth: 'wave', brow: -0.9, sweat: 1 },
   laugh: { eyes: 'happy', mouth: 'grin', brow: -0.2 }, celebrate: { eyes: 'happy', mouth: 'grin' }, cheer: { eyes: 'happy', mouth: 'open' },
   cry: { eyes: 'closed', mouth: 'sad', brow: -0.9, tears: 0.9 }, sad: { mouth: 'sad', brow: -0.7, lid: 0.45, lookY: 0.6 },
@@ -263,6 +263,7 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'run': walkCycle(12, 0.9); torso.rotation.x = 0.25; L.fore.rotation.x = -1.4; Rr.fore.rotation.x = -1.4; break;
     case 'talk': case 'sit_talk': { const g = Math.sin(k * 3.1); raise(Rr, 0.6 + g * 0.25, 0.25, 1.1 + g * 0.2); neck.rotation.x += Math.sin(k * 6) * 0.04; break; }
     case 'wave': raise(Rr, 0.3, 2.5, 0.2); Rr.fore.rotation.z = Math.sin(k * 10) * 0.5; break;
+    case 'snap': { const c = clamp(u * 5) < 1 ? ease(clamp(u * 5)) : 1; raise(Rr, 0.9 * c, 0.9 * c, 1.9 * c); Rr.fore.rotation.z = (u > 0.2 && u < 0.26) ? -0.25 : 0; neck.rotation.z = -0.08; break; }   // claquement de doigts, bras levé
     case 'point': raise(Rr, 1.5, 0.15, 0.05); break;
     case 'jump': { const j = Math.abs(Math.sin(k * 4)); body.position.y = j * 0.35; raise(L, 0.2, 2.6, 0.2); raise(Rr, 0.2, 2.6, 0.2); for (const Lg of legs) { Lg.thigh.rotation.x = -0.5 * (1 - j); Lg.shin.rotation.x = 1.0 * (1 - j); } break; }
     case 'celebrate': case 'cheer': { const b = Math.abs(Math.sin(k * 5)); body.position.y = b * 0.12; raise(L, 0.2, 2.7 + b * 0.2, 0.3); raise(Rr, 0.2, 2.7 + b * 0.2, 0.3); break; }

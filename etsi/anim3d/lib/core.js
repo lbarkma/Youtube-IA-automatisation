@@ -64,8 +64,9 @@ export function textPanel(parent, text, w, h, { bg = '#f4efe2', fg = '#222', fon
     g.fillStyle = bg; g.fillRect(0, 0, cw, ch);
     g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
     const lines = String(text).split('/').map(s => s.trim());
-    const fs = Math.min(ch / (lines.length + 0.6), cw / Math.max(...lines.map(l => l.length || 1)) * 1.7) * size * 1.6;
+    let fs = Math.min(ch / (lines.length + 0.6), cw / Math.max(...lines.map(l => l.length || 1)) * 1.7) * size * 1.6;
     g.font = `${font} ${fs}px Montserrat, DejaVu Sans, sans-serif`;
+    while (fs > 6 && Math.max(...lines.map(l => g.measureText(l).width)) > cw * 0.9) { fs *= 0.92; g.font = `${font} ${fs}px Montserrat, DejaVu Sans, sans-serif`; }   // le texte tient toujours en largeur
     lines.forEach((l, i) => g.fillText(l, cw / 2, ch / 2 + (i - (lines.length - 1) / 2) * fs * 1.15));
   });
   const mat = glowing ? glow('#ffffff', { map: tex }) : toon('#ffffff', { map: tex, cache: false, ov: false });
