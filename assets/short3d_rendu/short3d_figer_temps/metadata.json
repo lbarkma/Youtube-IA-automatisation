@@ -1,0 +1,32 @@
+{
+  "question": "Et si tu pouvais figer le temps en claquant des doigts ?",
+  "title": "Et si tu pouvais figer le temps en claquant des doigts ?",
+  "description": "\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
+  "tags": [
+    "et si",
+    "superpouvoir",
+    "figer le temps",
+    "arrêter le temps",
+    "crush",
+    "animation 3D",
+    "histoire",
+    "ifstorm"
+  ],
+  "short_title": "Et si tu pouvais figer le temps ? ⏸️ #Shorts",
+  "short_description": "Et si tu pouvais figer le temps en claquant des doigts ?\n\n#Shorts",
+  "next_episode": "Qui vous a donné ce pouvoir ?",
+  "durations": {
+    "long": 0,
+    "short": 58.3
+  },
+  "files": {
+    "long": null,
+    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/short3d_figer_temps/short.mp4",
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/short3d_figer_temps/miniature.jpg"
+  },
+  "dry_run": false,
+  "mode": "manual",
+  "video_id": null,
+  "short_id": null,
+  "status": "manual_upload"
+}

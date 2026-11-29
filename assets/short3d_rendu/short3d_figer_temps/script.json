@@ -1,0 +1,789 @@
+{
+ "question": "Et si tu pouvais figer le temps en claquant des doigts ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Et si tu pouvais figer le temps, juste en claquant des doigts ?",
+   "shots": [
+    {
+     "says": "",
+     "bg": "school",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "center",
+       "move": "cross"
+      },
+      {
+       "role": "teacher",
+       "action": "talk",
+       "pos": "left"
+      },
+      {
+       "role": "boy",
+       "action": "write",
+       "pos": "right"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "freeze"
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "juste en claquant des doigts",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap"
+      }
+     ],
+     "fx": [
+      "snap"
+     ],
+     "sfx": [
+      "pop"
+     ]
+    }
+   ],
+   "keywords": [
+    "figer le temps"
+   ]
+  },
+  {
+   "narration": "Lundi, huit heures douze. « [H] Sortez une feuille. Contrôle surprise ! »",
+   "shots": [
+    {
+     "says": "Lundi, huit heures douze",
+     "bg": "school",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "teacher",
+       "action": "talk",
+       "pos": "left"
+      },
+      {
+       "role": "hero",
+       "action": "sit",
+       "pos": "center"
+      },
+      {
+       "role": "girl",
+       "action": "sit",
+       "pos": "right"
+      }
+     ],
+     "tag": "LUNDI 8h12"
+    },
+    {
+     "says": "Sortez une feuille",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "teacher",
+       "action": "point"
+      }
+     ],
+     "camera": "zoom_in",
+     "fx": [
+      "exclamation"
+     ]
+    }
+   ],
+   "keywords": [
+    "Contrôle surprise"
+   ]
+  },
+  {
+   "narration": "Tu paniques. T'as rien révisé. Alors tu claques des doigts.",
+   "shots": [
+    {
+     "says": "Tu paniques",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake"
+    },
+    {
+     "says": "T'as rien révisé",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "paper",
+       "place": "big",
+       "label": "CONTRÔLE / ???"
+      }
+     ]
+    },
+    {
+     "says": "Alors tu claques des doigts",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap"
+      }
+     ],
+     "fx": [
+      "snap",
+      "freeze"
+     ],
+     "sfx": [
+      "whoosh"
+     ]
+    }
+   ],
+   "keywords": [
+    "claques"
+   ]
+  },
+  {
+   "narration": "Silence total. Le prof est figé, la bouche ouverte. Une mouche est bloquée en plein vol.",
+   "shots": [
+    {
+     "says": "Silence total",
+     "bg": "school",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "teacher",
+       "action": "talk",
+       "pos": "left"
+      },
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "center"
+      },
+      {
+       "role": "girl",
+       "action": "write",
+       "pos": "right"
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Le prof est figé",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "teacher",
+       "action": "talk"
+      }
+     ],
+     "mood": "frozen",
+     "camera": "zoom_in"
+    },
+    {
+     "says": "Une mouche est bloquée",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [
+      {
+       "role": "teacher",
+       "action": "talk"
+      }
+     ],
+     "items": [
+      {
+       "name": "fly_insect",
+       "place": "float"
+      }
+     ],
+     "mood": "frozen"
+    }
+   ],
+   "keywords": [
+    "figé",
+    "mouche"
+   ]
+  },
+  {
+   "narration": "Tu te lèves. Tu fais le tour de la classe. Et là, tu vois la copie de Léa, ta crush.",
+   "shots": [
+    {
+     "says": "Tu te lèves",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "jump"
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Tu fais le tour",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "sneak",
+       "pos": "left"
+      },
+      {
+       "role": "boy",
+       "action": "write",
+       "pos": "right"
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Et là, tu vois",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "write"
+      }
+     ],
+     "mood": "frozen",
+     "label": "LÉA / TA CRUSH"
+    }
+   ],
+   "keywords": [
+    "Léa"
+   ]
+  },
+  {
+   "narration": "Au lieu de répondre, elle a dessiné un cœur. Avec tes initiales dedans.",
+   "shots": [
+    {
+     "says": "Au lieu de répondre",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "paper",
+       "place": "big",
+       "label": "♥ / TOI"
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Avec tes initiales dedans",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "love"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "mood": "frozen"
+    }
+   ],
+   "keywords": [
+    "cœur"
+   ]
+  },
+  {
+   "narration": "Tu reclaques des doigts. Le temps repart. « [F] Euh… pourquoi tu me regardes comme ça, toi ? »",
+   "shots": [
+    {
+     "says": "Tu reclaques des doigts",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap"
+      }
+     ],
+     "fx": [
+      "snap",
+      "unfreeze"
+     ]
+    },
+    {
+     "says": "Euh… pourquoi tu me",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "talk"
+      }
+     ],
+     "fx": [
+      "question"
+     ]
+    },
+    {
+     "says": "comme ça, toi",
+     "bg": "school",
+     "framing": "extreme",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "nervous"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "keywords": [
+    "repart"
+   ]
+  },
+  {
+   "narration": "À midi, la cantine devient ton terrain de jeu. Temps figé. Tu prends trois flans. Personne ne voit rien.",
+   "shots": [
+    {
+     "says": "À midi, la cantine",
+     "bg": "cafeteria",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "walk",
+       "move": "enter_left"
+      },
+      {
+       "role": "friend",
+       "action": "eat",
+       "pos": "right"
+      },
+      {
+       "role": "boy",
+       "action": "talk",
+       "pos": "left"
+      }
+     ],
+     "tag": "12h30"
+    },
+    {
+     "says": "Temps figé",
+     "bg": "cafeteria",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap"
+      }
+     ],
+     "fx": [
+      "snap",
+      "freeze"
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Tu prends trois flans",
+     "bg": "cafeteria",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "flan",
+       "place": "pop",
+       "count": 3
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Personne ne voit rien",
+     "bg": "cafeteria",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "eat",
+       "pos": "center"
+      },
+      {
+       "role": "friend",
+       "action": "eat",
+       "pos": "right"
+      },
+      {
+       "role": "boy",
+       "action": "talk",
+       "pos": "left"
+      }
+     ],
+     "mood": "frozen"
+    }
+   ],
+   "keywords": [
+    "trois flans"
+   ]
+  },
+  {
+   "narration": "Au foot, tu figes le ballon devant la cage. Tu marques. Toute la cour hurle ton nom.",
+   "shots": [
+    {
+     "says": "Au foot, tu figes",
+     "bg": "park",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run",
+       "pos": "left"
+      },
+      {
+       "role": "boy",
+       "action": "run",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "goal",
+       "place": "behind"
+      }
+     ],
+     "tag": "16h"
+    },
+    {
+     "says": "le ballon devant la cage",
+     "bg": "park",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run"
+      }
+     ],
+     "items": [
+      {
+       "name": "ball",
+       "place": "float"
+      },
+      {
+       "name": "goal",
+       "place": "behind"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "freeze"
+     ]
+    },
+    {
+     "says": "Tu marques",
+     "bg": "park",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "celebrate"
+      }
+     ],
+     "items": [
+      {
+       "name": "goal",
+       "place": "behind"
+      }
+     ],
+     "fx": [
+      "confetti"
+     ]
+    },
+    {
+     "says": "Toute la cour hurle",
+     "bg": "park",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "friend",
+       "action": "cheer",
+       "pos": "left"
+      },
+      {
+       "role": "boy",
+       "action": "cheer",
+       "pos": "center"
+      },
+      {
+       "role": "girl",
+       "action": "clap",
+       "pos": "right"
+      }
+     ]
+    }
+   ],
+   "keywords": [
+    "tu marques"
+   ]
+  },
+  {
+   "narration": "Mais ce soir, tu claques des doigts… et tout se fige. Sauf Léa.",
+   "shots": [
+    {
+     "says": "Mais ce soir",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap"
+      }
+     ],
+     "fx": [
+      "snap",
+      "freeze"
+     ],
+     "mood": "frozen",
+     "tag": "18h04"
+    },
+    {
+     "says": "et tout se fige",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "neighbor",
+       "action": "walk",
+       "pos": "left"
+      },
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "center"
+      },
+      {
+       "role": "stranger",
+       "action": "walk",
+       "pos": "right"
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Sauf Léa",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "shock",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "camera": "zoom_in",
+     "sfx": [
+      "impact"
+     ]
+    }
+   ],
+   "keywords": [
+    "Sauf Léa"
+   ]
+  },
+  {
+   "narration": "Elle bouge. Elle te regarde. « [F] Attends… toi aussi, tu peux le faire ? »",
+   "shots": [
+    {
+     "says": "Elle bouge",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "walk",
+       "move": "approach",
+       "moving": true
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Elle te regarde",
+     "bg": "street",
+     "framing": "extreme",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Attends… toi aussi",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "talk",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "question"
+     ]
+    }
+   ],
+   "keywords": [
+    "toi aussi"
+   ]
+  },
+  {
+   "narration": "Vous êtes deux. Et elle sait pour les trois flans.",
+   "shots": [
+    {
+     "says": "Vous êtes deux",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "point",
+       "pos": "right",
+       "moving": true
+      },
+      {
+       "role": "stranger",
+       "action": "walk",
+       "pos": "far_right"
+      }
+     ],
+     "mood": "frozen"
+    },
+    {
+     "says": "Et elle sait",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "facepalm"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "keywords": [
+    "deux"
+   ]
+  },
+  {
+   "narration": "Abonne-toi : dans la partie deux, tu découvres qui vous a donné ce pouvoir.",
+   "shots": [
+    {
+     "says": "Abonne-toi",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "wave",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "wave",
+       "pos": "right",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "label": "PARTIE 2 / BIENTÔT"
+    },
+    {
+     "says": "qui vous a donné",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "mood": "frozen",
+     "thought": "?"
+    }
+   ],
+   "keywords": [
+    "Abonne-toi",
+    "partie deux"
+   ]
+  }
+ ],
+ "youtube_title": "Et si tu pouvais figer le temps en claquant des doigts ?",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "superpouvoir",
+  "figer le temps",
+  "arrêter le temps",
+  "crush",
+  "animation 3D",
+  "histoire",
+  "ifstorm"
+ ],
+ "short_title": "Et si tu pouvais figer le temps ? ⏸️ #Shorts",
+ "thumbnail_text": "TEMPS FIGÉ",
+ "thumbnail_thoughts": [
+  "TOI AUSSI ?!"
+ ],
+ "thumbnail_prompt": "Viral 'what if' YouTube thumbnail in toon-shaded 3D style, a high-school classroom where time is frozen: sheets of paper and a pencil suspended in mid-air, classmates frozen mid-gesture, a pale blue icy tint and a glowing cyan shockwave ring. The hero on the LEFT in big close-up: blue hoodie, round black head with huge white eyes, raising his hand mid finger-snap with a small yellow spark, cocky grin. On the RIGHT, a 16-year-old girl with long auburn hair and a green jacket, the only other one still moving, shocked wide eyes, pointing at him. One empty white thought bubble above the girl. Highly saturated colors, strong contrast, no text in the image.",
+ "thumbnail_other_label": "TA CRUSH",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "school",
+  "framing": "medium",
+  "chars": [
+   {
+    "role": "hero",
+    "action": "snap",
+    "pos": "left"
+   },
+   {
+    "role": "girl",
+    "action": "shock",
+    "pos": "right"
+   }
+  ],
+  "mood": "frozen",
+  "fx": [
+   "freeze"
+  ]
+ },
+ "next_episode_teaser": "Qui vous a donné ce pouvoir ?"
+}
