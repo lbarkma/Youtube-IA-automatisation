@@ -62,7 +62,7 @@ def test_description_chapters_and_ai_note():
 def test_youtube_body_flags_synthetic_media():
     cfg = load_config(environ={})
     body = build_body(cfg, "x" * 150, "desc", ["a"] * 300, "private")
-    assert body["status"]["containsSyntheticMedia"] is True
+    assert body["status"]["containsSyntheticMedia"] is False
     assert body["status"]["privacyStatus"] == "private"
     assert len(body["snippet"]["title"]) == 100
     short = build_body(cfg, "x", "desc", ["a"], "private", short=True)

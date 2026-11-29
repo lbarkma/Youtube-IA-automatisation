@@ -89,9 +89,9 @@ def build_body(cfg: Config, title: str, description: str, tags: list[str], priva
             "privacyStatus": privacy,
             "selfDeclaredMadeForKids": bool(pub.get("made_for_kids", False)),
             # Déclaration « contenu altéré ou synthétique » : exigée pour l'IA réaliste seulement.
-            # Shorts = animation non réaliste -> pas de déclaration (choix de Bryan, 29/11).
+            # Nos vidéos = animation non réaliste -> pas de déclaration (choix de Bryan, 29/11).
             "containsSyntheticMedia": bool(pub.get("contains_synthetic_media_short", False) if short
-                                           else pub.get("contains_synthetic_media", True)),
+                                           else pub.get("contains_synthetic_media", False)),
             "embeddable": True,
         },
     }

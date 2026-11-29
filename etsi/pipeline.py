@@ -66,8 +66,8 @@ def copy_sheet(m: dict) -> str:
         "VIDÉO LONGUE (fichier video_longue.mp4, miniature miniature.jpg)" + sep +
         f"TITRE :\n{m['title']}\n\nDESCRIPTION :\n{m['description']}\n\n"
         f"TAGS (séparés par des virgules) :\n{', '.join(m['tags'])}\n\n"
-        "Dans YouTube Studio : coche « Contenu modifié ou synthétique : Oui » "
-        "(voix générée par IA).\n\n\n"
+        "Dans YouTube Studio : « Contenu modifié ou synthétique » = Non "
+        "(animation non réaliste).\n\n\n"
         "SHORT (fichier short.mp4)" + sep +
         f"TITRE :\n{m['short_title']}\n\nDESCRIPTION :\n{m['short_description']}\n\n"
         "Short : « Contenu modifié ou synthétique » = Non.\n"
