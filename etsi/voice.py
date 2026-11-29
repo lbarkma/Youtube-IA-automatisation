@@ -251,6 +251,8 @@ def tighten_segment(seg: AudioSegment, out: Path, max_gap: float = 0.15, edge: f
     Règle Shorts (Bryan, 29/11) : aucun « moment de blanc »."""
     dur = seg.duration or media_duration(seg.path)
     sil = _silences(seg.path, noise_db, max(0.08, max_gap))
+    if sum(b - a for a, b in sil) > 0.8 * dur:  # voix muette (test / dry-run) : on ne touche à rien
+        return seg
     cuts = []  # (début, fin) des portions retirées
     for a, b in sil:
         if a <= 0.01:                      # silence de tête
