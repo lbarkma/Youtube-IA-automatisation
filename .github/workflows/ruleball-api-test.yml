@@ -1,0 +1,29 @@
+name: Test envoi API RuleBall
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ri9bdj]
+    paths: [.github/workflows/ruleball-api-test.yml, scripts/ruleball_api_test.py]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config
+      - run: pip install -r requirements.txt -r simu/requirements.txt
+      - name: Rendu de l'épisode 1 (vidéo de test)
+        run: python -m simu.balle_chrono --seed 2384 --out out/test.mp4
+      - name: Envoi de test sur RuleBall
+        env:
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          RULEBALL_YOUTUBE_REFRESH_TOKEN: ${{ secrets.RULEBALL_YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/ruleball_api_test.py out/test.mp4
