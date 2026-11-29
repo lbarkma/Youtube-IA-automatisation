@@ -33,6 +33,11 @@ on:
         description: "Identifiant de voix ElevenLabs du narrateur anglais pour ce run (vide = Liam ; la piste française garde Hugo)"
         type: string
         default: ""
+      style_3d:
+        description: "Style des personnages 3D du Short (vide = config.yaml) : toon = boule noire, blocks = en cubes"
+        type: choice
+        options: ["", "toon", "blocks"]
+        default: ""
 
 permissions:
   contents: write   # pour enregistrer data/history.json
@@ -84,6 +89,7 @@ jobs:
       ETSI_STAGE: prepare
       ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue }}
       ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale }}
+      ETSI__VIDEO__SHORT__STYLE: ${{ inputs.style_3d }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

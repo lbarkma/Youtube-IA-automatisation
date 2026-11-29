@@ -98,7 +98,8 @@ video:
   # Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim.
   # show_title false + caption_words 1 : comme le Short viral analysé le 29/11 (aucun titre à l'écran,
   # la 1re phrase énonce la règle ; un seul mot à la fois au centre, qui « saute »).
-  short: { width: 1080, height: 1920, engine: 3d, show_title: false, caption_words: 1 }
+  # style (3D) : toon = nos persos boule noire ; blocks = persos en cubes (test du 30/11, comparer la rétention).
+  short: { width: 1080, height: 1920, engine: 3d, show_title: false, caption_words: 1, style: toon }
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
     enabled: true

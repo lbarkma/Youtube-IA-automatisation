@@ -251,6 +251,7 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height, engine=engine,
                       lang=str(cfg["channel"]["language"]), hide_title=not fmt.get("show_title", True),
                       caption_words=int(fmt.get("caption_words", 3)))
+    spec["style"] = str(fmt.get("style", "toon")).lower()   # 3D : toon (boule noire) | blocks (personnages en cubes)
     if engine == "3d":
         os.environ.setdefault("RENDER3D_SCALE", str(vcfg.get("render3d_scale", 0.6667)))
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
