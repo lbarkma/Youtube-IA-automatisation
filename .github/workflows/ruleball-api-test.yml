@@ -26,4 +26,4 @@ jobs:
         env:
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           RULEBALL_YOUTUBE_REFRESH_TOKEN: ${{ secrets.RULEBALL_YOUTUBE_REFRESH_TOKEN }}
-        run: python scripts/ruleball_api_test.py out/test.mp4
+        run: PYTHONPATH=. python scripts/ruleball_api_test.py out/test.mp4
