@@ -59,7 +59,7 @@ jobs:
           d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
           mkdir -p assets/test_rendu
           rm -f assets/test_rendu/video_longue.mp4
-          cp "$d/short.mp4" "$d/miniature.jpg" "$d/script.json" "$d/a_copier.txt" assets/test_rendu/
+          cp "$d/short.mp4" "$d/script.json" "$d/a_copier.txt" assets/test_rendu/
           git config user.name "etsi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -f assets/test_rendu

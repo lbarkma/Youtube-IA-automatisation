@@ -26,10 +26,10 @@ def test_full_dry_run(tmp_path, lang, shorts_only):
     result = run_pipeline(cfg, dry_run=True, output_root=str(tmp_path / "out"))
     meta = json.loads((tmp_path / "out" / "latest.json").read_text())
     assert meta["status"] == "generated"
-    for key in ("short", "thumbnail") if shorts_only else ("long", "short", "thumbnail"):
+    for key in ("short",) if shorts_only else ("long", "short", "thumbnail"):
         assert result["files"][key]
-    if shorts_only:
-        assert result["files"]["long"] is None
+    if shorts_only:  # pas de miniature pour les Shorts (Bryan, 29/11)
+        assert result["files"]["long"] is None and result["files"]["thumbnail"] is None
     else:
         assert abs(media_duration(result["files"]["long"]) - result["durations"]["long"]) < 1.0
     assert not (tmp_path / "history.json").exists()  # le dry-run ne consomme pas de sujet

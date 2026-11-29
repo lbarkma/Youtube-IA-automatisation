@@ -230,7 +230,7 @@ jobs:
             git init -q -b shorts /tmp/s && git -C /tmp/s remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           fi
           mkdir -p "/tmp/s/$day"
-          cp "$d/short.mp4" "$d"/miniature*.jpg "$d/a_copier.txt" "$d/metadata.json" "$d/script.json" "$d/work/short_anim.spec.json" "/tmp/s/$day/"
+          cp "$d/short.mp4" "$d/a_copier.txt" "$d/metadata.json" "$d/script.json" "$d/work/short_anim.spec.json" "/tmp/s/$day/"
           cp "$d"/audio_*.mp3 "$d"/sous-titres_*.srt "$d"/script_*.json "/tmp/s/$day/" 2>/dev/null || echo "::warning::Pas de piste doublée (voir metadata.json, dub_error)"
           git -C /tmp/s config user.name "etsi-bot"
           git -C /tmp/s config user.email "41898282+github-actions[bot]@users.noreply.github.com"

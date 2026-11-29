@@ -107,6 +107,41 @@ def copy_sheet(m: dict) -> str:
     )
 
 
+def _make_thumbnail(cfg: Config, script: VideoScript, run_dir: Path, work: Path) -> Path:
+    """Miniature de la vidéo longue (illustration IA, miniature dessinée en secours)."""
+    from .anim import render_still
+
+    tcfg = cfg.section("thumbnail")
+    shot = script.thumbnail_shot.model_copy(deep=True)
+    # Miniature « concept » qui se comprend sans le titre : plan large rendu en haute définition,
+    # héros au centre, autres personnages autour avec leurs pensées dans des bulles, 1 à 3 mots en bas.
+    shot.framing, shot.camera, shot.focus = "wide", "static", 0
+    hero = [c for c in shot.chars if c.role == "hero"][:1]
+    shot.chars = (hero + [c for c in shot.chars if c.role != "hero"])[:5]
+    layout = {1: ["center"], 2: ["left", "right"], 3: ["center", "left", "right"],
+              4: ["center", "far_left", "left", "right"], 5: ["center", "far_left", "left", "right", "far_right"]}
+    positions = layout.get(len(shot.chars), ["center"])
+    for c, pos in zip(shot.chars, positions):
+        c.pos = pos
+    shot.label = shot.big = shot.tag = shot.thought = ""
+    thumb_bg = render_still(shot, work / "thumb_bg.jpg", 2560, 1440)
+    thoughts = list(getattr(script, "thumbnail_thoughts", []) or [])
+    thumb = make_concept_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
+                                   positions[:len(shot.chars)], thoughts,
+                                   tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 120))
+    if tcfg.get("mode", "ai") == "ai" and getattr(script, "thumbnail_prompt", "") and os.environ.get("RUNWARE_API_KEY"):
+        try:  # miniature illustrée par IA, la miniature dessinée reste en secours (miniature_moteur.jpg)
+            from .thumbnail_ai import make_ai_thumbnail
+            thumb.replace(run_dir / "miniature_moteur.jpg")
+            thumb = make_ai_thumbnail(script.thumbnail_prompt, thoughts, script.thumbnail_other_label, work,
+                                      run_dir / "miniature.jpg", tcfg.get("width", 1280), tcfg.get("height", 720))
+        except Exception as exc:
+            log.warning("Miniature IA impossible (%s) : on garde la miniature dessinée", exc)
+            if not thumb.exists():
+                (run_dir / "miniature_moteur.jpg").replace(thumb)
+    return thumb
+
+
 def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, question: str | None = None,
                  output_root: str = "output", resume: str | None = None) -> dict:
     """resume : dossier d'un run déjà préparé (script, voix, SPEC, rendus) à terminer sans rien repayer."""
@@ -157,37 +192,8 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
         log.warning("La vidéo verticale dure %.0f s (> 3 min, limite des Shorts) : réduis script.short_max_seconds.",
                     short_res["duration"])
 
-    # 6. Miniature + métadonnées
-    from .anim import render_still
-
-    tcfg = cfg.section("thumbnail")
-    shot = script.thumbnail_shot.model_copy(deep=True)
-    # Miniature « concept » qui se comprend sans le titre : plan large rendu en haute définition,
-    # héros au centre, autres personnages autour avec leurs pensées dans des bulles, 1 à 3 mots en bas.
-    shot.framing, shot.camera, shot.focus = "wide", "static", 0
-    hero = [c for c in shot.chars if c.role == "hero"][:1]
-    shot.chars = (hero + [c for c in shot.chars if c.role != "hero"])[:5]
-    layout = {1: ["center"], 2: ["left", "right"], 3: ["center", "left", "right"],
-              4: ["center", "far_left", "left", "right"], 5: ["center", "far_left", "left", "right", "far_right"]}
-    positions = layout.get(len(shot.chars), ["center"])
-    for c, pos in zip(shot.chars, positions):
-        c.pos = pos
-    shot.label = shot.big = shot.tag = shot.thought = ""
-    thumb_bg = render_still(shot, work / "thumb_bg.jpg", 2560, 1440)
-    thoughts = list(getattr(script, "thumbnail_thoughts", []) or [])
-    thumb = make_concept_thumbnail(thumb_bg, script.thumbnail_text, run_dir / "miniature.jpg",
-                                   positions[:len(shot.chars)], thoughts,
-                                   tcfg.get("width", 1280), tcfg.get("height", 720), tcfg.get("font_size", 120))
-    if tcfg.get("mode", "ai") == "ai" and getattr(script, "thumbnail_prompt", "") and os.environ.get("RUNWARE_API_KEY"):
-        try:  # miniature illustrée par IA, la miniature dessinée reste en secours (miniature_moteur.jpg)
-            from .thumbnail_ai import make_ai_thumbnail
-            thumb.replace(run_dir / "miniature_moteur.jpg")
-            thumb = make_ai_thumbnail(script.thumbnail_prompt, thoughts, script.thumbnail_other_label, work,
-                                      run_dir / "miniature.jpg", tcfg.get("width", 1280), tcfg.get("height", 720))
-        except Exception as exc:
-            log.warning("Miniature IA impossible (%s) : on garde la miniature dessinée", exc)
-            if not thumb.exists():
-                (run_dir / "miniature_moteur.jpg").replace(thumb)
+    # 6. Miniature (vidéo longue seulement : Bryan, 29/11, pas de miniature pour les Shorts) + métadonnées
+    thumb = _make_thumbnail(cfg, script, run_dir, work) if long_res else None
     long_starts = long_res["scene_starts"] if long_res else []
     description = build_description(script, long_starts, lang)
     short_desc = (f"{script.question}\n\n" +
@@ -204,7 +210,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
         "short_description": short_desc,
         "next_episode": script.next_episode_teaser,
         "durations": {"long": round(long_res["duration"], 1) if long_res else 0, "short": round(short_res["duration"], 1)},
-        "files": {"long": long_res["path"] if long_res else None, "short": short_res["path"], "thumbnail": str(thumb)},
+        "files": {"long": long_res["path"] if long_res else None, "short": short_res["path"], "thumbnail": str(thumb) if thumb else None},
         "dry_run": dry_run,
         "mode": cfg["publish"]["mode"],
         "language": lang,
