@@ -37,6 +37,7 @@ on:
 permissions:
   contents: write   # pour enregistrer data/history.json
   issues: write     # pour ouvrir l'issue de validation
+  actions: read     # pour que « verifier » liste les runs du jour (sinon 403 et le Short programmé échoue)
 
 concurrency:
   group: video-quotidienne
