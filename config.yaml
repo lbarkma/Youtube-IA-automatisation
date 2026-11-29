@@ -43,6 +43,8 @@ voice:
   style: 0.55                       # plus haut = plus d'énergie et d'intonation
   speed: 1.15                       # débit ElevenLabs (0.7 à 1.2) : rythme TikTok ~190 mots/min
   pause_between_scenes: 0.12        # secondes de silence entre deux scènes (quasi rien, rythme nerveux)
+  max_pause_short: 0.18             # Shorts : tout blanc > 0,18 s dans la voix est raccourci (aucun temps mort)
+  pause_between_scenes_short: 0.05  # Shorts : enchaînement quasi immédiat entre scènes
   # Narrateur et héros = voix principale (Hugo). Répliques des autres personnages « [F] … » etc. : voix dédiées
   # (vide = choix par défaut dans etsi/voice.py ; repli sur la voix principale si une voix est indisponible).
   character_voices: {}
@@ -116,4 +118,5 @@ publish:
   upload_short: true
   category_id: "28"                 # 28 = Science & Technologie, 27 = Éducation
   made_for_kids: false
-  contains_synthetic_media: true    # flag « contenu altéré ou synthétique » (obligatoire ici)
+  contains_synthetic_media: false   # flag « contenu altéré ou synthétique » (vidéos longues) : Non, animation non réaliste
+  contains_synthetic_media_short: false  # Shorts : pas de mention IA (animation non réaliste)

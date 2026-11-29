@@ -1,0 +1,68 @@
+name: Short 3D (test de comparaison)
+
+# Short vertical rendu avec le moteur 3D des vidéos longues (etsi/anim3d), pour le comparer aux Shorts 2D.
+# Script écrit à la main dans scripts/short3d_*.py ; ce workflow fait la voix (Hugo + voix des personnages),
+# le rendu 3D, les bruitages, la miniature, puis enregistre tout sur la branche (assets/short3d_rendu/),
+# y compris les voix et le SPEC : on peut refaire le rendu en local sans repayer la voix.
+# Indépendant du Short quotidien (aucune file d'attente commune). Lancé en modifiant .github/short3d.txt
+# (une ligne : le nom du script, ex. short3d_figer_temps).
+on:
+  push:
+    paths: [".github/short3d.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: short-3d
+  cancel-in-progress: false
+
+jobs:
+  short3d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: "3Tp5mYhT9wrfnry9pzvV"   # Hugo
+      RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+      PUBLISH_MODE: manual
+      ETSI__SCRIPT__SHORTS_ONLY: "true"
+      ETSI__VIDEO__SHORT__ENGINE: "3d"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat
+          pip install -r requirements.txt
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0
+          npx playwright install --with-deps chromium
+      - name: Crédits ElevenLabs (avant toute dépense)
+        run: python -m etsi.credits --minutes 1.2
+      - name: Script, voix, rendu 3D, mixage, miniature
+        run: |
+          name=$(head -1 .github/short3d.txt | tr -d '[:space:]')
+          python scripts/$name.py "output/$name"
+          python -m etsi run --no-upload --resume "output/$name"
+          echo "NAME=$name" >> "$GITHUB_ENV"
+      - name: Enregistrer le rendu sur la branche
+        run: |
+          d="output/$NAME"; o="assets/short3d_rendu/$NAME"
+          rm -rf "$o"; mkdir -p "$o/work"
+          cp "$d/short.mp4" "$d"/miniature*.jpg "$d/script.json" "$d/a_copier.txt" "$d/metadata.json" "$o/" 2>/dev/null || true
+          cp "$d"/work/short_anim.spec.json "$o/work/" 2>/dev/null || true
+          cp -r "$d/work/audio" "$o/work/" 2>/dev/null || true
+          cp "$d"/work/short_voice*.wav "$o/work/" 2>/dev/null || true
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f "$o"
+          git commit -m "Short 3D : rendu $NAME"
+          git pull --rebase --autostash -q && git push

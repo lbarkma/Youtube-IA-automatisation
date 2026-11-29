@@ -109,7 +109,27 @@ export const PROPS = {
   stairs: (g) => { for (let i = 0; i < 8; i++) { mesh(box(1.2, 0.17, 0.3), T(i % 2 ? '#c8bfae' : '#d6cdbc'), g, [0, 0.085 + i * 0.17, -i * 0.28]); } mesh(box(0.05, 1.4, 0.05), T('#5d6678'), g, [0.62, 0.9, -1.0], [0.55, 0, 0]); },
   crowbar: (g) => { const m = T('#d8433a'); mesh(cyl(0.015, 0.015, 0.7, 8), m, g, [0, 0.35, 0]); mesh(new THREE.TorusGeometry(0.05, 0.015, 6, 12, Math.PI), m, g, [0.05, 0.7, 0]); mesh(box(0.06, 0.015, 0.02), m, g, [-0.025, 0.005, 0], [0, 0, 0.3]); },
 };
-export const PROP_ALIASES = { telephone: 'phone', livre: 'book', copie: 'paper', gateau: 'cake', tasse: 'cup', sac: 'backpack', chat: 'cat', chien: 'dog', lit: 'bed', canape: 'sofa', voiture: 'car', arbre: 'tree', bouteille: 'bottle', plaid: 'blanket', cartes: 'cards', projecteur: 'projector', bouton: 'button', haut_parleur: 'speaker', interphone: 'speaker', canne_a_peche: 'fishing_rod', trappe: 'hatch', oiseau: 'bird', lapin: 'rabbit', dinosaure: 'dinosaur', pied_de_biche: 'crowbar', trousse: 'pencil_case', chewing_gum_pack: 'chewing_gum', gum: 'chewing_gum', regle: 'ruler', cables_ascenseur: 'cables', escalier: 'stairs', escaliers: 'stairs', polaroid: 'photo' };
+// ajoutés pour le Short 3D « figer le temps » (29/11)
+PROPS.fly_insect = (g) => {   // mouche (figée en plein vol quand le temps s'arrête) : agrandie pour rester lisible
+  const f = new THREE.Group(); f.position.y = 0.05; f.scale.setScalar(2.2); g.add(f);
+  mesh(sph(0.012, 12, 8), T('#22242c'), f, [0, 0, 0], [0, 0, 0], [1, 0.8, 1.4]); mesh(sph(0.008, 10, 8), T('#22242c'), f, [0, 0.002, 0.016]);
+  for (const s of [-1, 1]) { mesh(sph(0.004, 8, 6), basic('#d8302a'), f, [s * 0.006, 0.006, 0.021]);
+    mesh(new THREE.CircleGeometry(0.014, 14), basic('#cfe8ff', { transparent: true, opacity: 0.7, side: THREE.DoubleSide }), f, [s * 0.014, 0.01, -0.004], [-1.2, s * 0.5, 0], [1, 0.55, 1]); }
+};
+PROPS.flan = (g) => {   // dessert de cantine (flan caramel dans sa coupelle)
+  mesh(cyl(0.06, 0.05, 0.02, 20), T('#f4f4f4'), g, [0, 0.01, 0]);
+  mesh(cyl(0.035, 0.045, 0.045, 20), T('#f6d27a'), g, [0, 0.042, 0]); mesh(cyl(0.035, 0.035, 0.008, 20), T('#a8641a', { ov: false }), g, [0, 0.067, 0]);
+};
+PROPS.goal = (g) => {   // cage de foot avec filet
+  const W = 3, H = 1.6, D = 1.0, m = T('#f4f4f4');
+  for (const x of [-W / 2, W / 2]) mesh(cyl(0.05, 0.05, H, 10), m, g, [x, H / 2, 0]);
+  mesh(cyl(0.05, 0.05, W + 0.1, 10), m, g, [0, H, 0], [0, 0, Math.PI / 2]);
+  const net = basic('#ffffff', { wireframe: true, transparent: true, opacity: 0.5 });
+  mesh(new THREE.PlaneGeometry(W, H, 14, 8), net, g, [0, H / 2, -D]); mesh(new THREE.PlaneGeometry(W, D, 14, 5), net, g, [0, H, -D / 2], [Math.PI / 2, 0, 0]);
+  for (const x of [-W / 2, W / 2]) mesh(new THREE.PlaneGeometry(D, H, 5, 8), net, g, [x, H / 2, -D / 2], [0, Math.PI / 2, 0]);
+};
+
+export const PROP_ALIASES = { telephone: 'phone', livre: 'book', copie: 'paper', gateau: 'cake', tasse: 'cup', sac: 'backpack', chat: 'cat', chien: 'dog', lit: 'bed', canape: 'sofa', voiture: 'car', arbre: 'tree', bouteille: 'bottle', plaid: 'blanket', cartes: 'cards', projecteur: 'projector', bouton: 'button', haut_parleur: 'speaker', interphone: 'speaker', canne_a_peche: 'fishing_rod', trappe: 'hatch', oiseau: 'bird', lapin: 'rabbit', dinosaure: 'dinosaur', pied_de_biche: 'crowbar', trousse: 'pencil_case', chewing_gum_pack: 'chewing_gum', gum: 'chewing_gum', regle: 'ruler', cables_ascenseur: 'cables', escalier: 'stairs', escaliers: 'stairs', polaroid: 'photo', mouche: 'fly_insect', insect: 'fly_insect', dessert: 'flan', pudding: 'flan', but: 'goal', cage: 'goal' };
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */
 export function makeProp(name, label = '') {

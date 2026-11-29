@@ -24,3 +24,13 @@ Après un ajout : `node etsi/anim3d/catalog.mjs` (met à jour `library.json`, qu
 Quand un script demande un décor, un personnage ou un objet inconnu, le rendu utilise un repli (décor neutre,
 passant, paquet-cadeau) et la liste est écrite dans `work/long_anim_a_ajouter_moteur3d.txt` (et dans le résumé
 du workflow GitHub). On l'ajoute à la bibliothèque, puis on relance le rendu : il sert ensuite pour toujours.
+
+## Shorts verticaux (9:16)
+
+Le moteur rend aussi du vertical (`video.short.engine: 3d` ou `ETSI__VIDEO__SHORT__ENGINE=3d`) : champ de caméra élargi
+selon le cadrage, titre sur 2-3 lignes en haut, sous-titres à 70 % de la hauteur (au-dessus des boutons des Shorts).
+Test de comparaison 3D/2D : `scripts/short3d_*.py` + workflow `short-3d.yml` (rendu dans `assets/short3d_rendu/`).
+
+Ajouts du 29/11 : ambiance `mood: frozen` (temps figé : seuls le héros et les persos `moving: true` bougent, objets en
+suspens), effets `freeze` / `unfreeze` / `snap`, action `snap` (claquement de doigts), objets `fly_insect` (mouche),
+`flan`, `goal` (cage de foot) ; les objets plats (copie, lettre) en `place: big` sont redressés face caméra.

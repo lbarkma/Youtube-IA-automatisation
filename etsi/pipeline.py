@@ -66,10 +66,11 @@ def copy_sheet(m: dict) -> str:
         "VIDÉO LONGUE (fichier video_longue.mp4, miniature miniature.jpg)" + sep +
         f"TITRE :\n{m['title']}\n\nDESCRIPTION :\n{m['description']}\n\n"
         f"TAGS (séparés par des virgules) :\n{', '.join(m['tags'])}\n\n"
-        "Dans YouTube Studio : coche « Contenu modifié ou synthétique : Oui » "
-        "(voix générée par IA).\n\n\n"
+        "Dans YouTube Studio : « Contenu modifié ou synthétique » = Non "
+        "(animation non réaliste).\n\n\n"
         "SHORT (fichier short.mp4)" + sep +
-        f"TITRE :\n{m['short_title']}\n\nDESCRIPTION :\n{m['short_description']}\n"
+        f"TITRE :\n{m['short_title']}\n\nDESCRIPTION :\n{m['short_description']}\n\n"
+        "Short : « Contenu modifié ou synthétique » = Non.\n"
     )
 
 
@@ -196,7 +197,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
                                               script.tags, privacy, thumb)
         if cfg.get_path("publish.upload_short", True):
             result["short_id"] = upload_video(cfg, Path(short_res["path"]), metadata["short_title"], short_desc,
-                                              script.tags, privacy)
+                                              script.tags, privacy, short=True)
         result["status"] = "published" if privacy == "public" else "pending_review"
     elif dry_run:
         log.info("Dry-run : aucun upload. Fichiers dans %s", run_dir)

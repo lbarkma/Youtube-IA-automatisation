@@ -182,7 +182,10 @@
   "photo",
   "cables",
   "stairs",
-  "crowbar"
+  "crowbar",
+  "fly_insect",
+  "flan",
+  "goal"
  ],
  "prop_aliases": [
   "telephone",
@@ -217,6 +220,12 @@
   "cables_ascenseur",
   "escalier",
   "escaliers",
-  "polaroid"
+  "polaroid",
+  "mouche",
+  "insect",
+  "dessert",
+  "pudding",
+  "but",
+  "cage"
  ]
 }

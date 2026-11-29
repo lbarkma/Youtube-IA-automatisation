@@ -52,10 +52,10 @@ ACTION_SFX = {"shock": "pop", "surprised": "pop", "scared": "heartbeat", "laugh"
               "celebrate": "sparkle", "cheer": "sparkle", "fall": "fall", "run": "run", "walk": "footsteps",
               "fly": "wind", "float": "magic", "phone": "notif", "type": "type", "play": "game", "eat": "crunch",
               "drink": "gulp", "cry": "sad", "sad": "sad", "angry": "impact", "love": "kiss", "facepalm": "thud",
-              "push": "thud", "clap": "pop", "shrink": "fall", "grow": "rise", "sneak": "tick", "idea": "ding"}
+              "push": "thud", "clap": "pop", "shrink": "fall", "grow": "rise", "sneak": "tick", "idea": "ding", "snap": "pop"}
 FX_SFX = {"explosion": "boom", "idea": "ding", "clock": "tick", "money": "cash", "exclamation": "pop",
           "question": "boing", "flash": "impact", "red_alert": "alarm", "stars": "sparkle", "confetti": "sparkle",
-          "hearts": "kiss", "fire": "whoosh", "rain": "splash", "speed_lines": "whoosh2", "zzz": "magic"}
+          "hearts": "kiss", "fire": "whoosh", "rain": "splash", "speed_lines": "whoosh2", "zzz": "magic", "freeze": "magic", "unfreeze": "whoosh", "snap": "pop"}
 ITEM_SFX = {"bus": "horn", "car": "horn", "money": "cash", "coin": "cash", "phone": "notif", "phone_cracked": "glass",
             "console_broken": "glass", "door": "door", "alarm_clock": "alarm", "bell": "bell", "trophy": "sparkle",
             "gift": "sparkle", "heart_broken": "glass", "rocket": "boom"}
