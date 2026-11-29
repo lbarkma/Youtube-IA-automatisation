@@ -163,7 +163,8 @@ Shorts viraux « Dans cette ville… » (1 M de vues en 19 h, 107 s regardées j
    enquêtes en 2 ou 3 étapes, chacune fait monter l'enjeu (un endroit interdit, un secret, un compte à rebours).
 4. RÉVÉLATION (~70 % de la vidéo) : un retournement qui change tout le monde, MONTRÉ dans un grand plan large.
 5. FIN = conséquence + suspense, puis une question directe au spectateur qui l'invite à choisir (« Tu t'enfuirais avec
-   moi ? », « Tu acceptes ? OUI ou NON ? »). On peut annoncer une partie 2 : le même monde peut devenir une série.
+   moi ? », « Tu acceptes ? OUI ou NON ? »). Chaque Short reste complet : jamais « partie 2 » dans le titre (sur la
+   chaîne modèle, la partie 2 d'un Short à 2,2 M de vues a fait 36 k), une suite = une nouvelle règle autonome.
 - Toujours « tu », phrases de 3 à 10 mots, aucune explication de plus d'une phrase, aucun temps mort.
 - Compteur dans `tag` facultatif : seulement s'il fait partie de la règle (heures, kilos, jours restants).
 Chaque short_scene a 1 à 3 shots (un toutes les ~{short_shot_seconds} secondes), soit environ {short_shots} plans au total.
@@ -243,8 +244,9 @@ viral "In this town…" Shorts (1M views in 19 h, 107 s watched to the end):
    investigate in 2 or 3 steps, each step raises the stakes (something forbidden, a hidden place, a countdown).
 4. REVEAL (~70 % of the video): a twist that changes how we see the whole world, SHOWN in one spectacular wide shot.
 5. ENDING = consequence + cliffhanger, then a direct question to the viewer that invites a choice
-   ("Would you run away with me?", "Would you take this deal? YES or NO?"). Part 2 can be teased: the same world
-   can become a series.
+   ("Would you run away with me?", "Would you take this deal? YES or NO?"). Every Short stays complete on its own:
+   never "part 2" in a title (on the model channel the part 2 of a 2.2M-view Short got 36k); a sequel is a new
+   standalone rule.
 - Narration stays in "you", 3 to 10 word sentences, no explanation longer than one sentence, no dead time.
 - A `tag` counter is optional: only when it is part of the rule (hours, pounds, days left).
 Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), about {short_shots} shots in total.
