@@ -263,7 +263,7 @@ jobs:
                   "miniature `miniature.jpg`, et coche **Contenu modifié ou synthétique : Oui**.\n\n"
                   f"**Titre**\n```\n{m['title']}\n```\n**Description**\n```\n{m['description']}\n```\n"
                   f"**Tags**\n```\n{tags}\n```\n\n"
-                  "### 3. Short\nImporter `short.mp4`.\n\n"
+                  "### 3. Short\nImporter `short.mp4` (Contenu modifié ou synthétique : **Non**).\n\n"
                   f"**Titre**\n```\n{m['short_title']}\n```\n**Description**\n```\n{m['short_description']}\n```\n\n"
                   "### 4. Fermer cette issue une fois publiée\n\n"
                   "> Les fichiers sont gardés 14 jours sur GitHub."

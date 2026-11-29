@@ -65,6 +65,8 @@ def test_youtube_body_flags_synthetic_media():
     assert body["status"]["containsSyntheticMedia"] is True
     assert body["status"]["privacyStatus"] == "private"
     assert len(body["snippet"]["title"]) == 100
+    short = build_body(cfg, "x", "desc", ["a"], "private", short=True)
+    assert short["status"]["containsSyntheticMedia"] is False
     assert sum(len(t) + 1 for t in body["snippet"]["tags"]) <= 480
 
 

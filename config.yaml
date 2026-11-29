@@ -116,4 +116,5 @@ publish:
   upload_short: true
   category_id: "28"                 # 28 = Science & Technologie, 27 = Éducation
   made_for_kids: false
-  contains_synthetic_media: true    # flag « contenu altéré ou synthétique » (obligatoire ici)
+  contains_synthetic_media: true    # flag « contenu altéré ou synthétique » pour les vidéos longues
+  contains_synthetic_media_short: false  # Shorts : pas de mention IA (animation non réaliste)
