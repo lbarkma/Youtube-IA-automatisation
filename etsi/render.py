@@ -213,6 +213,13 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     pause = float(cfg.get_path("voice.pause_between_scenes", 0.35))
     name = "short" if vertical else "long"
     workdir.mkdir(parents=True, exist_ok=True)
+    gap = cfg.get_path("voice.max_pause_short" if vertical else "voice.max_pause_long", None)
+    if gap is not None:  # Shorts : on coupe les blancs entre répliques / dans les répliques
+        from .voice import tighten_segment
+
+        segments = [tighten_segment(sg, workdir / f"{name}_tight_{i:02d}.mp3", float(gap))
+                    for i, sg in enumerate(segments)]
+        pause = min(pause, float(cfg.get_path("voice.pause_between_scenes_short", pause)))
     voice, starts = build_voice_track(segments, pause, workdir, name)
     total = media_duration(voice)
     engine = str(fmt.get("engine", "2d")).lower()
