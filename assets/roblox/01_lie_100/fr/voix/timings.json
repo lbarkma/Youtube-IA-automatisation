@@ -1,0 +1,901 @@
+{
+ "01": {
+  "perso": "LEO",
+  "texte": "J'adore ta nouvelle coupe !",
+  "duree": 1.300317,
+  "mots": [
+   {
+    "mot": "J'adore",
+    "debut": 0.0,
+    "fin": 0.383
+   },
+   {
+    "mot": "ta",
+    "debut": 0.418,
+    "fin": 0.488
+   },
+   {
+    "mot": "nouvelle",
+    "debut": 0.534,
+    "fin": 0.778
+   },
+   {
+    "mot": "coupe",
+    "debut": 0.813,
+    "fin": 1.045
+   },
+   {
+    "mot": "!",
+    "debut": 1.068,
+    "fin": 1.3
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, chaque mensonge te coûte cent dollars. Direct.",
+  "duree": 3.297234,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "cette",
+    "debut": 0.209,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.406,
+    "fin": 0.685
+   },
+   {
+    "mot": "chaque",
+    "debut": 0.789,
+    "fin": 1.091
+   },
+   {
+    "mot": "mensonge",
+    "debut": 1.126,
+    "fin": 1.509
+   },
+   {
+    "mot": "te",
+    "debut": 1.533,
+    "fin": 1.591
+   },
+   {
+    "mot": "coûte",
+    "debut": 1.625,
+    "fin": 1.823
+   },
+   {
+    "mot": "cent",
+    "debut": 1.858,
+    "fin": 2.043
+   },
+   {
+    "mot": "dollars.",
+    "debut": 2.078,
+    "fin": 2.461
+   },
+   {
+    "mot": "Direct.",
+    "debut": 2.647,
+    "fin": 3.297
+   }
+  ]
+ },
+ "03": {
+  "perso": "SAM",
+  "texte": "Mon pire défaut ? Je travaille trop.",
+  "duree": 1.996916,
+  "mots": [
+   {
+    "mot": "Mon",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "pire",
+    "debut": 0.232,
+    "fin": 0.395
+   },
+   {
+    "mot": "défaut",
+    "debut": 0.43,
+    "fin": 0.743
+   },
+   {
+    "mot": "?",
+    "debut": 0.813,
+    "fin": 0.848
+   },
+   {
+    "mot": "Je",
+    "debut": 1.057,
+    "fin": 1.161
+   },
+   {
+    "mot": "travaille",
+    "debut": 1.196,
+    "fin": 1.486
+   },
+   {
+    "mot": "trop.",
+    "debut": 1.509,
+    "fin": 1.997
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Les entretiens sont devenus... courts.",
+  "duree": 1.857596,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "entretiens",
+    "debut": 0.186,
+    "fin": 0.546
+   },
+   {
+    "mot": "sont",
+    "debut": 0.569,
+    "fin": 0.697
+   },
+   {
+    "mot": "devenus...",
+    "debut": 0.72,
+    "fin": 1.219
+   },
+   {
+    "mot": "courts.",
+    "debut": 1.347,
+    "fin": 1.858
+   }
+  ]
+ },
+ "05": {
+  "perso": "KID",
+  "texte": "C'est pas moi !",
+  "duree": 0.928798,
+  "mots": [
+   {
+    "mot": "C'est",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "pas",
+    "debut": 0.232,
+    "fin": 0.36
+   },
+   {
+    "mot": "moi",
+    "debut": 0.395,
+    "fin": 0.627
+   },
+   {
+    "mot": "!",
+    "debut": 0.708,
+    "fin": 0.929
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Les enfants étaient ruinés avant midi.",
+  "duree": 1.857596,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "enfants",
+    "debut": 0.186,
+    "fin": 0.418
+   },
+   {
+    "mot": "étaient",
+    "debut": 0.441,
+    "fin": 0.65
+   },
+   {
+    "mot": "ruinés",
+    "debut": 0.697,
+    "fin": 1.08
+   },
+   {
+    "mot": "avant",
+    "debut": 1.115,
+    "fin": 1.289
+   },
+   {
+    "mot": "midi.",
+    "debut": 1.312,
+    "fin": 1.858
+   }
+  ]
+ },
+ "07": {
+  "perso": "MIA",
+  "texte": "Oui, je fais un mètre quatre-vingt.",
+  "duree": 2.136236,
+  "mots": [
+   {
+    "mot": "Oui,",
+    "debut": 0.0,
+    "fin": 0.395
+   },
+   {
+    "mot": "je",
+    "debut": 0.836,
+    "fin": 0.906
+   },
+   {
+    "mot": "fais",
+    "debut": 0.94,
+    "fin": 1.068
+   },
+   {
+    "mot": "un",
+    "debut": 1.103,
+    "fin": 1.149
+   },
+   {
+    "mot": "mètre",
+    "debut": 1.173,
+    "fin": 1.347
+   },
+   {
+    "mot": "quatre-vingt.",
+    "debut": 1.393,
+    "fin": 2.136
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Les applis de rencontre se sont tues. Bientôt, plus personne n'osait rien dire.",
+  "duree": 3.947392,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "applis",
+    "debut": 0.174,
+    "fin": 0.383
+   },
+   {
+    "mot": "de",
+    "debut": 0.406,
+    "fin": 0.464
+   },
+   {
+    "mot": "rencontre",
+    "debut": 0.499,
+    "fin": 0.906
+   },
+   {
+    "mot": "se",
+    "debut": 0.94,
+    "fin": 1.01
+   },
+   {
+    "mot": "sont",
+    "debut": 1.057,
+    "fin": 1.207
+   },
+   {
+    "mot": "tues.",
+    "debut": 1.231,
+    "fin": 1.533
+   },
+   {
+    "mot": "Bientôt,",
+    "debut": 1.683,
+    "fin": 2.183
+   },
+   {
+    "mot": "plus",
+    "debut": 2.368,
+    "fin": 2.543
+   },
+   {
+    "mot": "personne",
+    "debut": 2.566,
+    "fin": 2.961
+   },
+   {
+    "mot": "n'osait",
+    "debut": 2.995,
+    "fin": 3.228
+   },
+   {
+    "mot": "rien",
+    "debut": 3.251,
+    "fin": 3.425
+   },
+   {
+    "mot": "dire.",
+    "debut": 3.46,
+    "fin": 3.947
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Sauf un homme. Monsieur Bloc. L'homme le plus riche de la ville.",
+  "duree": 3.529433,
+  "mots": [
+   {
+    "mot": "Sauf",
+    "debut": 0.0,
+    "fin": 0.29
+   },
+   {
+    "mot": "un",
+    "debut": 0.395,
+    "fin": 0.499
+   },
+   {
+    "mot": "homme.",
+    "debut": 0.546,
+    "fin": 0.813
+   },
+   {
+    "mot": "Monsieur",
+    "debut": 0.964,
+    "fin": 1.277
+   },
+   {
+    "mot": "Bloc.",
+    "debut": 1.324,
+    "fin": 1.66
+   },
+   {
+    "mot": "L'homme",
+    "debut": 1.939,
+    "fin": 2.229
+   },
+   {
+    "mot": "le",
+    "debut": 2.264,
+    "fin": 2.334
+   },
+   {
+    "mot": "plus",
+    "debut": 2.392,
+    "fin": 2.601
+   },
+   {
+    "mot": "riche",
+    "debut": 2.635,
+    "fin": 2.833
+   },
+   {
+    "mot": "de",
+    "debut": 2.856,
+    "fin": 2.926
+   },
+   {
+    "mot": "la",
+    "debut": 2.961,
+    "fin": 3.03
+   },
+   {
+    "mot": "ville.",
+    "debut": 3.065,
+    "fin": 3.529
+   }
+  ]
+ },
+ "10": {
+  "perso": "BLOC",
+  "texte": "Je n'ai jamais menti. Pas une seule fois.",
+  "duree": 2.972154,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "n'ai",
+    "debut": 0.255,
+    "fin": 0.383
+   },
+   {
+    "mot": "jamais",
+    "debut": 0.511,
+    "fin": 0.894
+   },
+   {
+    "mot": "menti.",
+    "debut": 0.929,
+    "fin": 1.405
+   },
+   {
+    "mot": "Pas",
+    "debut": 1.649,
+    "fin": 1.916
+   },
+   {
+    "mot": "une",
+    "debut": 2.02,
+    "fin": 2.125
+   },
+   {
+    "mot": "seule",
+    "debut": 2.159,
+    "fin": 2.368
+   },
+   {
+    "mot": "fois.",
+    "debut": 2.403,
+    "fin": 2.972
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Son compteur ne bougeait jamais. Mais Léo se posait une question. Où part tout cet argent ?",
+  "duree": 4.643991,
+  "mots": [
+   {
+    "mot": "Son",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "compteur",
+    "debut": 0.221,
+    "fin": 0.511
+   },
+   {
+    "mot": "ne",
+    "debut": 0.546,
+    "fin": 0.615
+   },
+   {
+    "mot": "bougeait",
+    "debut": 0.662,
+    "fin": 0.917
+   },
+   {
+    "mot": "jamais.",
+    "debut": 0.998,
+    "fin": 1.347
+   },
+   {
+    "mot": "Mais",
+    "debut": 1.625,
+    "fin": 1.765
+   },
+   {
+    "mot": "Léo",
+    "debut": 1.788,
+    "fin": 2.032
+   },
+   {
+    "mot": "se",
+    "debut": 2.113,
+    "fin": 2.194
+   },
+   {
+    "mot": "posait",
+    "debut": 2.241,
+    "fin": 2.461
+   },
+   {
+    "mot": "une",
+    "debut": 2.531,
+    "fin": 2.612
+   },
+   {
+    "mot": "question.",
+    "debut": 2.635,
+    "fin": 3.053
+   },
+   {
+    "mot": "Où",
+    "debut": 3.297,
+    "fin": 3.448
+   },
+   {
+    "mot": "part",
+    "debut": 3.518,
+    "fin": 3.773
+   },
+   {
+    "mot": "tout",
+    "debut": 3.796,
+    "fin": 3.924
+   },
+   {
+    "mot": "cet",
+    "debut": 3.947,
+    "fin": 4.098
+   },
+   {
+    "mot": "argent",
+    "debut": 4.156,
+    "fin": 4.4
+   },
+   {
+    "mot": "?",
+    "debut": 4.458,
+    "fin": 4.644
+   }
+  ]
+ },
+ "12": {
+  "perso": "MIA",
+  "texte": "Suivons l'argent.",
+  "duree": 1.021678,
+  "mots": [
+   {
+    "mot": "Suivons",
+    "debut": 0.0,
+    "fin": 0.36
+   },
+   {
+    "mot": "l'argent.",
+    "debut": 0.383,
+    "fin": 1.022
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Chaque dollar de la ville... finissait au même endroit.",
+  "duree": 2.647075,
+  "mots": [
+   {
+    "mot": "Chaque",
+    "debut": 0.0,
+    "fin": 0.313
+   },
+   {
+    "mot": "dollar",
+    "debut": 0.337,
+    "fin": 0.557
+   },
+   {
+    "mot": "de",
+    "debut": 0.604,
+    "fin": 0.662
+   },
+   {
+    "mot": "la",
+    "debut": 0.697,
+    "fin": 0.766
+   },
+   {
+    "mot": "ville...",
+    "debut": 0.813,
+    "fin": 1.196
+   },
+   {
+    "mot": "finissait",
+    "debut": 1.382,
+    "fin": 1.8
+   },
+   {
+    "mot": "au",
+    "debut": 1.834,
+    "fin": 1.916
+   },
+   {
+    "mot": "même",
+    "debut": 1.985,
+    "fin": 2.159
+   },
+   {
+    "mot": "endroit.",
+    "debut": 2.183,
+    "fin": 2.647
+   }
+  ]
+ },
+ "14": {
+  "perso": "BLOC",
+  "texte": "L'honnêteté... ça rapporte gros.",
+  "duree": 2.600635,
+  "mots": [
+   {
+    "mot": "L'honnêteté...",
+    "debut": 0.0,
+    "fin": 0.859
+   },
+   {
+    "mot": "ça",
+    "debut": 1.242,
+    "fin": 1.428
+   },
+   {
+    "mot": "rapporte",
+    "debut": 1.498,
+    "fin": 1.95
+   },
+   {
+    "mot": "gros.",
+    "debut": 2.009,
+    "fin": 2.601
+   }
+  ]
+ },
+ "15": {
+  "perso": "MIA",
+  "texte": "C'est toi qui as construit cette machine ?",
+  "duree": 1.811156,
+  "mots": [
+   {
+    "mot": "C'est",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "toi",
+    "debut": 0.255,
+    "fin": 0.383
+   },
+   {
+    "mot": "qui",
+    "debut": 0.418,
+    "fin": 0.511
+   },
+   {
+    "mot": "as",
+    "debut": 0.557,
+    "fin": 0.604
+   },
+   {
+    "mot": "construit",
+    "debut": 0.627,
+    "fin": 0.94
+   },
+   {
+    "mot": "cette",
+    "debut": 0.964,
+    "fin": 1.138
+   },
+   {
+    "mot": "machine",
+    "debut": 1.173,
+    "fin": 1.509
+   },
+   {
+    "mot": "?",
+    "debut": 1.579,
+    "fin": 1.811
+   }
+  ]
+ },
+ "16": {
+  "perso": "BLOC",
+  "texte": "Non.",
+  "duree": 0.650159,
+  "mots": [
+   {
+    "mot": "Non.",
+    "debut": 0.0,
+    "fin": 0.65
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Et pour la première fois... son compteur s'est mis à tourner. Mais il ne s'est pas arrêté. Ni pour lui... ni pour personne. Tu survivrais un jour dans cette ville ? Dis-moi le dernier mensonge que tu as dit.",
+  "duree": 9.613061,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "pour",
+    "debut": 0.139,
+    "fin": 0.267
+   },
+   {
+    "mot": "la",
+    "debut": 0.302,
+    "fin": 0.36
+   },
+   {
+    "mot": "première",
+    "debut": 0.418,
+    "fin": 0.778
+   },
+   {
+    "mot": "fois...",
+    "debut": 0.813,
+    "fin": 1.184
+   },
+   {
+    "mot": "son",
+    "debut": 1.335,
+    "fin": 1.474
+   },
+   {
+    "mot": "compteur",
+    "debut": 1.544,
+    "fin": 1.858
+   },
+   {
+    "mot": "s'est",
+    "debut": 1.916,
+    "fin": 2.067
+   },
+   {
+    "mot": "mis",
+    "debut": 2.101,
+    "fin": 2.229
+   },
+   {
+    "mot": "à",
+    "debut": 2.264,
+    "fin": 2.287
+   },
+   {
+    "mot": "tourner.",
+    "debut": 2.334,
+    "fin": 2.682
+   },
+   {
+    "mot": "Mais",
+    "debut": 2.961,
+    "fin": 3.088
+   },
+   {
+    "mot": "il",
+    "debut": 3.158,
+    "fin": 3.216
+   },
+   {
+    "mot": "ne",
+    "debut": 3.251,
+    "fin": 3.32
+   },
+   {
+    "mot": "s'est",
+    "debut": 3.355,
+    "fin": 3.506
+   },
+   {
+    "mot": "pas",
+    "debut": 3.553,
+    "fin": 3.704
+   },
+   {
+    "mot": "arrêté.",
+    "debut": 3.727,
+    "fin": 4.203
+   },
+   {
+    "mot": "Ni",
+    "debut": 4.354,
+    "fin": 4.481
+   },
+   {
+    "mot": "pour",
+    "debut": 4.516,
+    "fin": 4.644
+   },
+   {
+    "mot": "lui...",
+    "debut": 4.679,
+    "fin": 5.004
+   },
+   {
+    "mot": "ni",
+    "debut": 5.132,
+    "fin": 5.236
+   },
+   {
+    "mot": "pour",
+    "debut": 5.271,
+    "fin": 5.387
+   },
+   {
+    "mot": "personne.",
+    "debut": 5.422,
+    "fin": 5.909
+   },
+   {
+    "mot": "Tu",
+    "debut": 6.118,
+    "fin": 6.235
+   },
+   {
+    "mot": "survivrais",
+    "debut": 6.281,
+    "fin": 6.687
+   },
+   {
+    "mot": "un",
+    "debut": 6.722,
+    "fin": 6.78
+   },
+   {
+    "mot": "jour",
+    "debut": 6.838,
+    "fin": 6.978
+   },
+   {
+    "mot": "dans",
+    "debut": 7.012,
+    "fin": 7.129
+   },
+   {
+    "mot": "cette",
+    "debut": 7.152,
+    "fin": 7.303
+   },
+   {
+    "mot": "ville",
+    "debut": 7.326,
+    "fin": 7.546
+   },
+   {
+    "mot": "?",
+    "debut": 7.605,
+    "fin": 7.639
+   },
+   {
+    "mot": "Dis-moi",
+    "debut": 7.848,
+    "fin": 8.127
+   },
+   {
+    "mot": "le",
+    "debut": 8.162,
+    "fin": 8.22
+   },
+   {
+    "mot": "dernier",
+    "debut": 8.255,
+    "fin": 8.487
+   },
+   {
+    "mot": "mensonge",
+    "debut": 8.522,
+    "fin": 8.824
+   },
+   {
+    "mot": "que",
+    "debut": 8.858,
+    "fin": 8.94
+   },
+   {
+    "mot": "tu",
+    "debut": 8.975,
+    "fin": 9.044
+   },
+   {
+    "mot": "as",
+    "debut": 9.102,
+    "fin": 9.149
+   },
+   {
+    "mot": "dit.",
+    "debut": 9.172,
+    "fin": 9.613
+   }
+  ]
+ }
+}
