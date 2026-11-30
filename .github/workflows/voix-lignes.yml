@@ -1,0 +1,47 @@
+name: Voix ligne par ligne (Short Roblox)
+
+# Génère les voix (Liam + voix des persos) d'un Short tourné dans Roblox Studio, ligne par ligne avec
+# l'horodatage mot à mot pour les sous-titres, puis les enregistre sur la branche (le PC de Bryan les récupère).
+# Lancé en modifiant .github/voix-lignes.txt (une ligne : chemin du lignes.json).
+on:
+  push:
+    paths: [".github/voix-lignes.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voix-lignes
+  cancel-in-progress: false
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Crédits ElevenLabs (avant toute dépense)
+        run: python -m etsi.credits --minutes 1.2
+      - name: Voix
+        run: |
+          f=$(head -1 .github/voix-lignes.txt | tr -d '[:space:]')
+          python scripts/voix_lignes.py "$f"
+          echo "DIR=$(dirname "$f")" >> "$GITHUB_ENV"
+      - name: Enregistrer sur la branche
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f "$DIR/voix" "$DIR/sfx"
+          git commit -m "Voix et sons Short Roblox : $DIR" || exit 0
+          git pull --rebase --autostash -q && git push

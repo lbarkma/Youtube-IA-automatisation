@@ -3,6 +3,7 @@
 import { THREE, toon, charMat, basic, mesh, box, cyl, sph, cap, canvasTex, clamp, lerp, ease, noise } from './core.js';
 
 const SKIN = '#17171f';
+const OUTLINE_BLOCK = [0.08, 0.06, 0.1];   // contour sombre neutre (style cubes)
 // hair : long | ponytail | bun | pigtails | short | curly | bald | none ; top : hoodie | jacket | shirt | cardigan | coat | suit | dress | tee
 // acc : glasses, cap, hat, party_hat, beard, tie, badge, bow, headphones, crown, antenna
 export const ROLES = {
@@ -45,7 +46,7 @@ export function roleDef(role) {
 
 // ------------------------------------------------------------------ visage (texture canvas sur une calotte de sphère)
 function ell(g, x, y, rx, ry, rot = 0) { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); g.fill(); }
-function drawFace(tex, e, girl) {
+function drawFace(tex, e, girl, ink = '#fff', lidColor = '#121218') {
   const { g, c } = tex.userData; const w = c.width, h = c.height;
   g.clearRect(0, 0, w, h);
   const lx = (e.look || 0) * 46, ly = (e.lookY || 0) * 24;
@@ -53,13 +54,13 @@ function drawFace(tex, e, girl) {
     const cx = w / 2 + s * 92 + lx, cy = h * 0.47 + ly;
     const wide = e.eyes === 'wide' ? 1.25 : 1, ry = 40 * wide, rx = 60 * wide;
     if (e.eyes === 'happy') {                     // yeux fermés en arc ^ ^
-      g.strokeStyle = '#fff'; g.lineWidth = 16; g.lineCap = 'round';
+      g.strokeStyle = ink; g.lineWidth = 16; g.lineCap = 'round';
       g.beginPath(); g.arc(cx, cy + 14, 40, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke();
     } else if (e.eyes === 'closed') {
-      g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineCap = 'round';
+      g.strokeStyle = ink; g.lineWidth = 14; g.lineCap = 'round';
       g.beginPath(); g.arc(cx, cy - 6, 40, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
     } else if (e.eyes === 'x') {
-      g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineCap = 'round';
+      g.strokeStyle = ink; g.lineWidth = 14; g.lineCap = 'round';
       g.beginPath(); g.moveTo(cx - 30, cy - 30); g.lineTo(cx + 30, cy + 30); g.moveTo(cx + 30, cy - 30); g.lineTo(cx - 30, cy + 30); g.stroke();
     } else if (e.eyes === 'heart') {
       g.fillStyle = '#ff5a8c';
@@ -70,18 +71,18 @@ function drawFace(tex, e, girl) {
       if (girl) { const px = cx + (e.look || 0) * 18, py = cy + 6; g.fillStyle = '#e0709f'; ell(g, px, py, 22, 26); g.fillStyle = '#fff'; ell(g, px + 7, py - 9, 7, 7); }   // pupilles centrées (avec reflet)
       if (e.pupil) { g.fillStyle = '#17171f'; ell(g, cx + (e.look || 0) * 14, cy + 4, 9, 11); }
       const lid = clamp(e.lid || 0);
-      g.fillStyle = '#121218'; g.fillRect(cx - 80, cy - 60, 160, 20 + lid * 90 - (wide - 1) * 60);
+      g.fillStyle = lidColor; g.fillRect(cx - 80, cy - 60, 160, 20 + lid * 90 - (wide - 1) * 60);
       g.restore();
       if (girl) { g.fillStyle = '#fff'; for (let k = 0; k < 3; k++) g.fillRect(cx + s * (44 + k * 6) - 3, cy - 38 + k * 10 - lid * 20, 14, 5); }
     }
     // sourcil
-    g.fillStyle = '#ffffff'; g.save(); g.translate(cx, cy - 78 - (e.eyes === 'wide' ? 18 : 0) + (e.browY || 0));
+    g.fillStyle = ink; g.save(); g.translate(cx, cy - 78 - (e.eyes === 'wide' ? 18 : 0) + (e.browY || 0));
     g.rotate(-s * ((e.brow || 0) * 0.38)); g.beginPath(); g.roundRect(-56, -10, 112, 20, 10); g.fill(); g.restore();
     if (e.blush > 0) { g.fillStyle = `rgba(255,90,140,${0.6 * e.blush})`; ell(g, cx + s * 18, cy + 64, 46, 18); }
     if (e.tears > 0) { g.fillStyle = `rgba(120,200,255,${e.tears})`; g.fillRect(cx - 12, cy + 30, 24, 60 + e.tears * 30); }
   }
   // bouche
-  g.strokeStyle = '#ffffff'; g.fillStyle = '#ffffff'; g.lineWidth = 12; g.lineCap = 'round';
+  g.strokeStyle = ink; g.fillStyle = ink; g.lineWidth = 12; g.lineCap = 'round';
   const mx = w / 2 + lx * 0.8, my = h * 0.80 + ly;
   const m = e.mouth || 'line';
   g.beginPath();
@@ -114,6 +115,7 @@ const OUTFIT = { yellow: '#f2c12e', jaune: '#f2c12e', red: '#d8433a', rouge: '#d
 export function outfitColor(o) { o = (o || '').trim().toLowerCase(); return /^#[0-9a-f]{6}$/.test(o) ? o : OUTFIT[o.split(/\s+/)[0]]; }
 
 export function makeChar(spec, idx) {
+  if ((window.SPEC || {}).style === 'blocks') return makeBlockChar(spec, idx);
   const role = spec.role || 'stranger';
   const R = roleDef(role);
   const skinMat = charMat(R.skin || SKIN);
@@ -212,6 +214,84 @@ export function makeChar(spec, idx) {
     seed: idx * 1.37 + (role.length * 0.31), girl: !!R.girl };
 }
 
+
+// ------------------------------------------------------------------ style « cubes » (SPEC.style = 'blocks')
+// Personnages en blocs (tête cube, corps et membres rectangulaires, couleurs vives), notre propre design :
+// pas d'avatar ni de logo d'un jeu existant. Même squelette que makeChar : toutes les poses marchent.
+const BLOCK_SKINS = ['#f2c9a0', '#d9a273', '#a8693f', '#6e4428', '#f6d9b8', '#c68a5a'];
+function blockLimb(parent, pos, len, w, mat, endMat) {
+  const p = new THREE.Group(); p.position.set(...pos); parent.add(p);
+  mesh(box(w, len, w, 0.015), mat, p, [0, -len / 2, 0]);
+  const end = new THREE.Group(); end.position.y = -len; p.add(end);
+  if (endMat) mesh(box(w * 0.92, w * 0.8, w * 0.92, 0.015), endMat, end, [0, w * 0.1, 0]);
+  return { p, end };
+}
+function makeBlockChar(spec, idx) {
+  const role = spec.role || 'stranger';
+  const R = roleDef(role);
+  const skinCol = R.skin && R.skin !== SKIN ? R.skin : BLOCK_SKINS[(idx * 7 + role.length * 3) % BLOCK_SKINS.length];
+  const skinMat = charMat(skinCol, { oc: OUTLINE_BLOCK });
+  const topMat = charMat(outfitColor(spec.outfit) || R.color, { oc: OUTLINE_BLOCK });
+  const pantsMat = charMat(R.pants || '#22263a', { oc: OUTLINE_BLOCK }), shoeMat = charMat(R.shoes || '#eee', { oc: OUTLINE_BLOCK });
+  const root = new THREE.Group(); root.name = 'char:' + role;
+  const body = new THREE.Group(); root.add(body);
+  const hips = new THREE.Group(); hips.position.y = 0.55; body.add(hips);
+  const scale = R.baby ? 0.5 : R.kid ? 0.78 : 1;
+  root.scale.setScalar(scale);
+  const legs = [-1, 1].map(s => {
+    const th = blockLimb(hips, [s * 0.1, 0, 0], 0.28, 0.17, pantsMat);
+    const sh = blockLimb(th.end, [0, 0, 0], 0.26, 0.17, pantsMat);
+    mesh(box(0.18, 0.08, 0.24, 0.015), shoeMat, sh.end, [0, -0.0, 0.03]);
+    return { thigh: th.p, shin: sh.p };
+  });
+  const torso = new THREE.Group(); hips.add(torso);
+  mesh(box(0.46, 0.6, 0.26, 0.02), topMat, torso, [0, 0.3, 0]);
+  if (R.top === 'dress') mesh(box(0.52, 0.3, 0.32, 0.02), topMat, torso, [0, -0.05, 0]);
+  if (R.top === 'coat') mesh(box(0.14, 0.5, 0.02), charMat(R.inner || '#5fb3c9', { ov: false }), torso, [0, 0.32, 0.135]);
+  if (R.top === 'hoodie') mesh(box(0.3, 0.12, 0.02), charMat(R.color, { ov: false }), torso, [0, 0.14, 0.135]);
+  if (R.top === 'jacket' || R.top === 'suit' || R.top === 'cardigan') mesh(box(0.03, 0.58, 0.02), toon(R.top === 'suit' ? '#f4f4f4' : '#c9a04a', { ov: false }), torso, [0, 0.3, 0.135]);
+  if (R.top === 'tee') for (let k = 0; k < 3; k++) mesh(box(0.465, 0.04, 0.265), toon('#ffffff', { ov: false }), torso, [0, 0.12 + k * 0.16, 0]);   // marinière
+  for (const a of R.acc || []) {
+    if (a === 'tie') mesh(box(0.06, 0.28, 0.02), toon('#c8302a'), torso, [0, 0.4, 0.14]);
+    if (a === 'badge') mesh(box(0.07, 0.05, 0.01), toon('#e8c23a'), torso, [-0.13, 0.45, 0.14]);
+    if (a === 'bow') mesh(box(0.12, 0.05, 0.03), toon('#1a1a1a'), torso, [0, 0.58, 0.14]);
+  }
+  const arms = [-1, 1].map(s => {
+    const up = blockLimb(torso, [s * 0.31, 0.56, 0], 0.26, 0.15, topMat);
+    const fo = blockLimb(up.end, [0, 0, 0], 0.22, 0.15, skinMat, skinMat);
+    up.p.rotation.z = s * 0.06;
+    return { up: up.p, fore: fo.p, hand: fo.end, s };
+  });
+  const neck = new THREE.Group(); neck.position.y = 0.6; torso.add(neck);
+  const head = new THREE.Group(); const HR = R.baby ? 0.3 : 0.25; head.position.y = HR; head.scale.setScalar(HR); neck.add(head);
+  mesh(box(2, 2, 2, 0.12), skinMat, head);
+  const faceTex = canvasTex(512, 384);
+  const face = mesh(new THREE.PlaneGeometry(1.9, 1.42), basic('#ffffff', { map: faceTex, transparent: true, depthWrite: false }), head, [0, -0.12, 1.012]);
+  face.renderOrder = 2;
+  const hairMat = charMat(R.hairColor || '#3a2416', { oc: OUTLINE_BLOCK });
+  const H = R.hair;
+  if (H && H !== 'none' && H !== 'bald') {
+    mesh(box(2.12, H === 'short' ? 0.5 : 0.62, 2.12, 0.08), hairMat, head, [0, 0.86, -0.02]);        // dessus
+    mesh(box(2.12, 1.5, 0.4, 0.06), hairMat, head, [0, 0.2, -0.9]);                                   // arrière
+    if (H === 'curly') for (let k = 0; k < 6; k++) mesh(box(0.5, 0.5, 0.5, 0.08), hairMat, head, [-0.8 + (k % 3) * 0.8, 1.2, -0.6 + Math.floor(k / 3) * 0.8]);
+    if (H === 'long' || H === 'pigtails') for (const s2 of [-1, 1]) mesh(box(0.4, 1.9, 1.6, 0.06), hairMat, head, [s2 * 1.1, -0.3, -0.25]);
+    if (H === 'ponytail') mesh(box(0.5, 1.3, 0.5, 0.08), hairMat, head, [0, -0.2, -1.3]);
+    if (H === 'bun') mesh(box(0.8, 0.7, 0.8, 0.1), hairMat, head, [0, 1.35, -0.5]);
+  }
+  if (R.hood) mesh(box(2.3, 2.3, 2.2, 0.15), topMat, head, [0, 0.1, -0.15]);
+  for (const a of R.acc || []) {
+    if (a === 'glasses') { const gm = toon('#1c1c24', { ov: false }); for (const s2 of [-1, 1]) mesh(new THREE.TorusGeometry(0.24, 0.04, 6, 4), gm, head, [s2 * 0.4, 0.02, 1.04], [0, 0, Math.PI / 4]); }
+    if (a === 'cap') { const cm = charMat(R.accColor || '#1c1c28', { oc: OUTLINE_BLOCK }); mesh(box(2.16, 0.5, 2.16, 0.06), cm, head, [0, 1.1, 0]); mesh(box(1.8, 0.1, 0.9), cm, head, [0, 0.9, 1.4]); }
+    if (a === 'hat') { const hm = charMat(R.hatColor || '#1f2a4a', { oc: OUTLINE_BLOCK }); mesh(box(1.7, 1.3, 1.7), hm, head, [0, 1.65, 0]); mesh(box(2.6, 0.12, 2.6), hm, head, [0, 1.05, 0]); }
+    if (a === 'beard') mesh(box(2.04, 0.7, 0.3, 0.05), charMat(R.beardColor || R.hairColor || '#2a1d14', { oc: OUTLINE_BLOCK }), head, [0, -0.7, 0.92]);
+    if (a === 'antenna') { mesh(box(0.1, 0.7, 0.1), toon('#ccc'), head, [0, 1.35, 0]); mesh(box(0.3, 0.3, 0.3), basic('#ff4a4a'), head, [0, 1.75, 0]); }
+    if (a === 'crown') mesh(box(1.6, 0.5, 1.6), charMat('#f0c23a'), head, [0, 1.3, 0]);
+  }
+  if (spec.hat === 'party') mesh(new THREE.ConeGeometry(0.4, 1.0, 4), charMat('#f0c23a'), head, [0.5, 1.4, 0.1], [0, 0, -0.4]);
+  return { root, body, hips, torso, neck, head, legs, arms, faceTex, R, role, idx, scale,
+    seed: idx * 1.37 + (role.length * 0.31), girl: !!R.girl, blocks: true, skinCol };
+}
+
 // ------------------------------------------------------------------ poses
 // Chaque action donne : angles des membres + expression. t = temps absolu, u = avancement du plan (0..1).
 const EXPR = {
@@ -307,7 +387,8 @@ export function pose(ch, action, t, u, opts = {}) {
     const p = (k * 1.0) % 3.3; if (p < 0.13) e.lid = Math.max(e.lid, Math.sin(p / 0.13 * Math.PI));
   }
   if (opts.look !== undefined) e.look = opts.look;
-  drawFace(ch.faceTex, e, ch.girl);
+  if (ch.blocks) { if (e.pupil === undefined) e.pupil = true; drawFace(ch.faceTex, e, false, '#1c1c24', ch.skinCol); }
+  else drawFace(ch.faceTex, e, ch.girl);
   return e;
 }
 

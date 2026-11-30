@@ -118,6 +118,11 @@ def test_anim_spec_splits_shots_on_words():
     assert caps[0]["w"] == "Tu es projeté" and caps[0]["k"] == [2]  # phrase de 3 mots + mot-clé sans accent
     assert caps[1]["w"] == "à 1600 km/h," and caps[2]["w"] == "toi."  # coupe sur la ponctuation
     assert any(c["k"] for c in caps if "1600" in c["w"])  # les chiffres sont toujours surlignés
+    # Shorts façon Short viral : un mot à la fois, pas de titre incrusté
+    spec1 = build_spec("Et si ?", segs, [0.0, 3.35], 6.7, [script.scenes[0].shots, script.scenes[1].shots],
+                       [["projeté"], []], 1080, 1920, hide_title=True, caption_words=1)
+    assert spec1["hide_title"] and all(" " not in c["w"] for c in spec1["words"])
+    assert len(spec1["words"]) == 2 * len(words)
 
 
 def test_token_helper_parses_localhost_url():

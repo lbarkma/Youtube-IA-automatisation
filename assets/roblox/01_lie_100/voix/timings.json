@@ -1,0 +1,836 @@
+{
+ "01": {
+  "perso": "LEO",
+  "texte": "I love your new haircut!",
+  "duree": 1.346757,
+  "mots": [
+   {
+    "mot": "I",
+    "debut": 0.0,
+    "fin": 0.081
+   },
+   {
+    "mot": "love",
+    "debut": 0.209,
+    "fin": 0.395
+   },
+   {
+    "mot": "your",
+    "debut": 0.43,
+    "fin": 0.522
+   },
+   {
+    "mot": "new",
+    "debut": 0.557,
+    "fin": 0.662
+   },
+   {
+    "mot": "haircut!",
+    "debut": 0.708,
+    "fin": 1.347
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "In this city, every lie costs you one hundred dollars. Instantly.",
+  "duree": 3.900952,
+  "mots": [
+   {
+    "mot": "In",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "this",
+    "debut": 0.163,
+    "fin": 0.29
+   },
+   {
+    "mot": "city,",
+    "debut": 0.325,
+    "fin": 0.639
+   },
+   {
+    "mot": "every",
+    "debut": 0.824,
+    "fin": 1.091
+   },
+   {
+    "mot": "lie",
+    "debut": 1.149,
+    "fin": 1.312
+   },
+   {
+    "mot": "costs",
+    "debut": 1.347,
+    "fin": 1.602
+   },
+   {
+    "mot": "you",
+    "debut": 1.637,
+    "fin": 1.73
+   },
+   {
+    "mot": "one",
+    "debut": 1.834,
+    "fin": 1.974
+   },
+   {
+    "mot": "hundred",
+    "debut": 2.009,
+    "fin": 2.229
+   },
+   {
+    "mot": "dollars.",
+    "debut": 2.264,
+    "fin": 2.74
+   },
+   {
+    "mot": "Instantly.",
+    "debut": 3.181,
+    "fin": 3.901
+   }
+  ]
+ },
+ "03": {
+  "perso": "SAM",
+  "texte": "My biggest flaw? I work too hard.",
+  "duree": 1.857596,
+  "mots": [
+   {
+    "mot": "My",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "biggest",
+    "debut": 0.174,
+    "fin": 0.43
+   },
+   {
+    "mot": "flaw?",
+    "debut": 0.464,
+    "fin": 0.824
+   },
+   {
+    "mot": "I",
+    "debut": 0.94,
+    "fin": 0.987
+   },
+   {
+    "mot": "work",
+    "debut": 1.057,
+    "fin": 1.207
+   },
+   {
+    "mot": "too",
+    "debut": 1.242,
+    "fin": 1.347
+   },
+   {
+    "mot": "hard.",
+    "debut": 1.393,
+    "fin": 1.858
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Job interviews got... short.",
+  "duree": 1.625397,
+  "mots": [
+   {
+    "mot": "Job",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "interviews",
+    "debut": 0.267,
+    "fin": 0.592
+   },
+   {
+    "mot": "got...",
+    "debut": 0.639,
+    "fin": 0.929
+   },
+   {
+    "mot": "short.",
+    "debut": 1.033,
+    "fin": 1.625
+   }
+  ]
+ },
+ "05": {
+  "perso": "KID",
+  "texte": "It wasn't me!",
+  "duree": 0.975238,
+  "mots": [
+   {
+    "mot": "It",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "wasn't",
+    "debut": 0.128,
+    "fin": 0.337
+   },
+   {
+    "mot": "me!",
+    "debut": 0.372,
+    "fin": 0.975
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Kids went broke before lunch.",
+  "duree": 1.393197,
+  "mots": [
+   {
+    "mot": "Kids",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "went",
+    "debut": 0.255,
+    "fin": 0.383
+   },
+   {
+    "mot": "broke",
+    "debut": 0.406,
+    "fin": 0.569
+   },
+   {
+    "mot": "before",
+    "debut": 0.592,
+    "fin": 0.789
+   },
+   {
+    "mot": "lunch.",
+    "debut": 0.824,
+    "fin": 1.393
+   }
+  ]
+ },
+ "07": {
+  "perso": "MIA",
+  "texte": "Yes, I'm six feet tall.",
+  "duree": 1.207438,
+  "mots": [
+   {
+    "mot": "Yes,",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "I'm",
+    "debut": 0.232,
+    "fin": 0.337
+   },
+   {
+    "mot": "six",
+    "debut": 0.372,
+    "fin": 0.499
+   },
+   {
+    "mot": "feet",
+    "debut": 0.534,
+    "fin": 0.673
+   },
+   {
+    "mot": "tall.",
+    "debut": 0.697,
+    "fin": 1.207
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Dating apps went silent. Soon, nobody dared to say anything at all.",
+  "duree": 4.040272,
+  "mots": [
+   {
+    "mot": "Dating",
+    "debut": 0.0,
+    "fin": 0.313
+   },
+   {
+    "mot": "apps",
+    "debut": 0.36,
+    "fin": 0.522
+   },
+   {
+    "mot": "went",
+    "debut": 0.557,
+    "fin": 0.72
+   },
+   {
+    "mot": "silent.",
+    "debut": 0.766,
+    "fin": 1.277
+   },
+   {
+    "mot": "Soon,",
+    "debut": 1.881,
+    "fin": 2.229
+   },
+   {
+    "mot": "nobody",
+    "debut": 2.334,
+    "fin": 2.601
+   },
+   {
+    "mot": "dared",
+    "debut": 2.647,
+    "fin": 2.833
+   },
+   {
+    "mot": "to",
+    "debut": 2.868,
+    "fin": 2.914
+   },
+   {
+    "mot": "say",
+    "debut": 2.949,
+    "fin": 3.088
+   },
+   {
+    "mot": "anything",
+    "debut": 3.135,
+    "fin": 3.437
+   },
+   {
+    "mot": "at",
+    "debut": 3.471,
+    "fin": 3.529
+   },
+   {
+    "mot": "all.",
+    "debut": 3.564,
+    "fin": 4.04
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Except one man. Mister Bloc. The richest man in town.",
+  "duree": 3.854512,
+  "mots": [
+   {
+    "mot": "Except",
+    "debut": 0.0,
+    "fin": 0.325
+   },
+   {
+    "mot": "one",
+    "debut": 0.383,
+    "fin": 0.546
+   },
+   {
+    "mot": "man.",
+    "debut": 0.58,
+    "fin": 0.894
+   },
+   {
+    "mot": "Mister",
+    "debut": 1.416,
+    "fin": 1.66
+   },
+   {
+    "mot": "Bloc.",
+    "debut": 1.707,
+    "fin": 2.136
+   },
+   {
+    "mot": "The",
+    "debut": 2.473,
+    "fin": 2.589
+   },
+   {
+    "mot": "richest",
+    "debut": 2.694,
+    "fin": 2.961
+   },
+   {
+    "mot": "man",
+    "debut": 3.019,
+    "fin": 3.158
+   },
+   {
+    "mot": "in",
+    "debut": 3.204,
+    "fin": 3.262
+   },
+   {
+    "mot": "town.",
+    "debut": 3.309,
+    "fin": 3.855
+   }
+  ]
+ },
+ "10": {
+  "perso": "BLOC",
+  "texte": "I have never told a lie. Not once.",
+  "duree": 3.204354,
+  "mots": [
+   {
+    "mot": "I",
+    "debut": 0.0,
+    "fin": 0.07
+   },
+   {
+    "mot": "have",
+    "debut": 0.139,
+    "fin": 0.279
+   },
+   {
+    "mot": "never",
+    "debut": 0.337,
+    "fin": 0.592
+   },
+   {
+    "mot": "told",
+    "debut": 0.65,
+    "fin": 1.01
+   },
+   {
+    "mot": "a",
+    "debut": 1.08,
+    "fin": 1.115
+   },
+   {
+    "mot": "lie.",
+    "debut": 1.184,
+    "fin": 1.695
+   },
+   {
+    "mot": "Not",
+    "debut": 2.218,
+    "fin": 2.415
+   },
+   {
+    "mot": "once.",
+    "debut": 2.485,
+    "fin": 3.204
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "His counter never moved. But Leo had one question. Where does all the money go?",
+  "duree": 5.10839,
+  "mots": [
+   {
+    "mot": "His",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "counter",
+    "debut": 0.221,
+    "fin": 0.476
+   },
+   {
+    "mot": "never",
+    "debut": 0.511,
+    "fin": 0.673
+   },
+   {
+    "mot": "moved.",
+    "debut": 0.72,
+    "fin": 1.08
+   },
+   {
+    "mot": "But",
+    "debut": 1.904,
+    "fin": 2.055
+   },
+   {
+    "mot": "Leo",
+    "debut": 2.09,
+    "fin": 2.276
+   },
+   {
+    "mot": "had",
+    "debut": 2.334,
+    "fin": 2.426
+   },
+   {
+    "mot": "one",
+    "debut": 2.485,
+    "fin": 2.647
+   },
+   {
+    "mot": "question.",
+    "debut": 2.682,
+    "fin": 3.181
+   },
+   {
+    "mot": "Where",
+    "debut": 3.704,
+    "fin": 3.901
+   },
+   {
+    "mot": "does",
+    "debut": 3.936,
+    "fin": 4.063
+   },
+   {
+    "mot": "all",
+    "debut": 4.122,
+    "fin": 4.272
+   },
+   {
+    "mot": "the",
+    "debut": 4.307,
+    "fin": 4.377
+   },
+   {
+    "mot": "money",
+    "debut": 4.4,
+    "fin": 4.574
+   },
+   {
+    "mot": "go?",
+    "debut": 4.621,
+    "fin": 5.108
+   }
+  ]
+ },
+ "12": {
+  "perso": "MIA",
+  "texte": "Follow the money.",
+  "duree": 0.975238,
+  "mots": [
+   {
+    "mot": "Follow",
+    "debut": 0.0,
+    "fin": 0.302
+   },
+   {
+    "mot": "the",
+    "debut": 0.337,
+    "fin": 0.406
+   },
+   {
+    "mot": "money.",
+    "debut": 0.441,
+    "fin": 0.975
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Every dollar in the city... ended up in one place.",
+  "duree": 2.693515,
+  "mots": [
+   {
+    "mot": "Every",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "dollar",
+    "debut": 0.244,
+    "fin": 0.453
+   },
+   {
+    "mot": "in",
+    "debut": 0.476,
+    "fin": 0.522
+   },
+   {
+    "mot": "the",
+    "debut": 0.557,
+    "fin": 0.627
+   },
+   {
+    "mot": "city...",
+    "debut": 0.662,
+    "fin": 1.033
+   },
+   {
+    "mot": "ended",
+    "debut": 1.474,
+    "fin": 1.672
+   },
+   {
+    "mot": "up",
+    "debut": 1.707,
+    "fin": 1.776
+   },
+   {
+    "mot": "in",
+    "debut": 1.823,
+    "fin": 1.881
+   },
+   {
+    "mot": "one",
+    "debut": 1.939,
+    "fin": 2.055
+   },
+   {
+    "mot": "place.",
+    "debut": 2.09,
+    "fin": 2.694
+   }
+  ]
+ },
+ "14": {
+  "perso": "BLOC",
+  "texte": "Honesty... is very profitable.",
+  "duree": 2.089796,
+  "mots": [
+   {
+    "mot": "Honesty...",
+    "debut": 0.0,
+    "fin": 0.685
+   },
+   {
+    "mot": "is",
+    "debut": 0.964,
+    "fin": 1.103
+   },
+   {
+    "mot": "very",
+    "debut": 1.161,
+    "fin": 1.358
+   },
+   {
+    "mot": "profitable.",
+    "debut": 1.405,
+    "fin": 2.09
+   }
+  ]
+ },
+ "15": {
+  "perso": "MIA",
+  "texte": "Did you build this machine?",
+  "duree": 1.160998,
+  "mots": [
+   {
+    "mot": "Did",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "you",
+    "debut": 0.186,
+    "fin": 0.255
+   },
+   {
+    "mot": "build",
+    "debut": 0.29,
+    "fin": 0.453
+   },
+   {
+    "mot": "this",
+    "debut": 0.488,
+    "fin": 0.604
+   },
+   {
+    "mot": "machine?",
+    "debut": 0.65,
+    "fin": 1.161
+   }
+  ]
+ },
+ "16": {
+  "perso": "BLOC",
+  "texte": "No.",
+  "duree": 0.510839,
+  "mots": [
+   {
+    "mot": "No.",
+    "debut": 0.0,
+    "fin": 0.511
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "And for the first time... his counter started moving. But it didn't stop. Not for him... and not for anyone. Would you survive one day in this city? Tell me the last lie you told.",
+  "duree": 13.235374,
+  "mots": [
+   {
+    "mot": "And",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "for",
+    "debut": 0.163,
+    "fin": 0.244
+   },
+   {
+    "mot": "the",
+    "debut": 0.279,
+    "fin": 0.348
+   },
+   {
+    "mot": "first",
+    "debut": 0.383,
+    "fin": 0.569
+   },
+   {
+    "mot": "time...",
+    "debut": 0.604,
+    "fin": 1.01
+   },
+   {
+    "mot": "his",
+    "debut": 1.974,
+    "fin": 2.078
+   },
+   {
+    "mot": "counter",
+    "debut": 2.125,
+    "fin": 2.368
+   },
+   {
+    "mot": "started",
+    "debut": 2.403,
+    "fin": 2.624
+   },
+   {
+    "mot": "moving.",
+    "debut": 2.67,
+    "fin": 3.077
+   },
+   {
+    "mot": "But",
+    "debut": 3.785,
+    "fin": 3.913
+   },
+   {
+    "mot": "it",
+    "debut": 3.947,
+    "fin": 3.994
+   },
+   {
+    "mot": "didn't",
+    "debut": 4.029,
+    "fin": 4.214
+   },
+   {
+    "mot": "stop.",
+    "debut": 4.249,
+    "fin": 4.656
+   },
+   {
+    "mot": "Not",
+    "debut": 5.364,
+    "fin": 5.503
+   },
+   {
+    "mot": "for",
+    "debut": 5.538,
+    "fin": 5.631
+   },
+   {
+    "mot": "him...",
+    "debut": 5.677,
+    "fin": 6.037
+   },
+   {
+    "mot": "and",
+    "debut": 6.861,
+    "fin": 6.989
+   },
+   {
+    "mot": "not",
+    "debut": 7.047,
+    "fin": 7.175
+   },
+   {
+    "mot": "for",
+    "debut": 7.21,
+    "fin": 7.303
+   },
+   {
+    "mot": "anyone.",
+    "debut": 7.349,
+    "fin": 7.837
+   },
+   {
+    "mot": "Would",
+    "debut": 8.8,
+    "fin": 8.975
+   },
+   {
+    "mot": "you",
+    "debut": 9.021,
+    "fin": 9.102
+   },
+   {
+    "mot": "survive",
+    "debut": 9.172,
+    "fin": 9.509
+   },
+   {
+    "mot": "one",
+    "debut": 9.555,
+    "fin": 9.694
+   },
+   {
+    "mot": "day",
+    "debut": 9.729,
+    "fin": 9.834
+   },
+   {
+    "mot": "in",
+    "debut": 9.868,
+    "fin": 9.927
+   },
+   {
+    "mot": "this",
+    "debut": 9.961,
+    "fin": 10.066
+   },
+   {
+    "mot": "city?",
+    "debut": 10.101,
+    "fin": 10.472
+   },
+   {
+    "mot": "Tell",
+    "debut": 11.784,
+    "fin": 11.947
+   },
+   {
+    "mot": "me",
+    "debut": 11.981,
+    "fin": 12.051
+   },
+   {
+    "mot": "the",
+    "debut": 12.086,
+    "fin": 12.156
+   },
+   {
+    "mot": "last",
+    "debut": 12.19,
+    "fin": 12.365
+   },
+   {
+    "mot": "lie",
+    "debut": 12.423,
+    "fin": 12.585
+   },
+   {
+    "mot": "you",
+    "debut": 12.608,
+    "fin": 12.69
+   },
+   {
+    "mot": "told.",
+    "debut": 12.748,
+    "fin": 13.235
+   }
+  ]
+ }
+}

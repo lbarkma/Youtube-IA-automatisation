@@ -1,0 +1,133 @@
+{
+  "dossier": "assets/roblox/01_lie_100",
+  "voix": {
+    "NARR": "TX3LPaxmHKxFdv7VOQHJ",
+    "LEO": "6IwYbsNENZgAB1dtBZDp",
+    "MIA": "ofWwoMxOYgLntvYlQLiB",
+    "SAM": "rLl4PSDTzX3VHL4wjSFI",
+    "KID": "ofWwoMxOYgLntvYlQLiB",
+    "BLOC": "6sFKzaJr574YWVu4UuJF"
+  },
+  "lignes": [
+    [
+      "01",
+      "LEO",
+      "I love your new haircut!"
+    ],
+    [
+      "02",
+      "NARR",
+      "In this city, every lie costs you one hundred dollars. Instantly."
+    ],
+    [
+      "03",
+      "SAM",
+      "My biggest flaw? I work too hard."
+    ],
+    [
+      "04",
+      "NARR",
+      "Job interviews got... short."
+    ],
+    [
+      "05",
+      "KID",
+      "It wasn't me!"
+    ],
+    [
+      "06",
+      "NARR",
+      "Kids went broke before lunch."
+    ],
+    [
+      "07",
+      "MIA",
+      "Yes, I'm six feet tall."
+    ],
+    [
+      "08",
+      "NARR",
+      "Dating apps went silent. Soon, nobody dared to say anything at all."
+    ],
+    [
+      "09",
+      "NARR",
+      "Except one man. Mister Bloc. The richest man in town."
+    ],
+    [
+      "10",
+      "BLOC",
+      "I have never told a lie. Not once."
+    ],
+    [
+      "11",
+      "NARR",
+      "His counter never moved. But Leo had one question. Where does all the money go?"
+    ],
+    [
+      "12",
+      "MIA",
+      "Follow the money."
+    ],
+    [
+      "13",
+      "NARR",
+      "Every dollar in the city... ended up in one place."
+    ],
+    [
+      "14",
+      "BLOC",
+      "Honesty... is very profitable."
+    ],
+    [
+      "15",
+      "MIA",
+      "Did you build this machine?"
+    ],
+    [
+      "16",
+      "BLOC",
+      "No."
+    ],
+    [
+      "17",
+      "NARR",
+      "And for the first time... his counter started moving. But it didn't stop. Not for him... and not for anyone. Would you survive one day in this city? Tell me the last lie you told."
+    ]
+  ],
+  "sfx": {
+    "kaching": [
+      "cash register cha-ching, bright cartoon",
+      0.8
+    ],
+    "whoosh": [
+      "paper bill ripped out of a pocket, quick cartoon whoosh",
+      0.5
+    ],
+    "flutter": [
+      "many paper banknotes fluttering in the wind",
+      3.0
+    ],
+    "crash": [
+      "ceramic piggy bank smashing, coins scattering on floor",
+      1.5
+    ],
+    "applause": [
+      "small crowd applauding happily",
+      2.0
+    ],
+    "gasp": [
+      "small crowd gasping in surprise",
+      1.0
+    ],
+    "vortex": [
+      "wind vortex with swirling paper money",
+      4.0
+    ]
+  },
+  "musique": {
+    "fichier": "musique.mp3",
+    "prompt": "playful comedic pizzicato strings and light percussion, bouncy cartoon background music for a funny short video, instrumental, no vocals, loopable",
+    "secondes": 60
+  }
+}

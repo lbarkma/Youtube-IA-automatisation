@@ -31,9 +31,10 @@ llm:
 script:
   target_minutes: 7                 # durée visée de la version longue
   shorts_only: true                 # pour l'instant : uniquement des Shorts (pas de version longue)
-  # Short quotidien : 45 s (analyse du 29/11 : les Shorts à succès font 27 à 67 s, un Short court se revoit
-  # en boucle). Compense aussi le doublage : 2 pistes de 45 s ≈ le coût voix d'un ancien Short de 80 s.
-  short_max_seconds: 45
+  # 29/11 soir : 60 s. Le Short viral analysé (1 M de vues) dure 107 s et notre meilleur Short (pensées, 83 s)
+  # garde 70 % des gens : la durée n'est pas le frein, il faut le temps d'un monde + un mystère + une révélation.
+  # Coût voix (anglais + piste FR) : ~2 300 crédits ElevenLabs par Short (contre ~1 700 à 45 s).
+  short_max_seconds: 60
   seconds_per_shot: 3               # vidéo longue : un plan animé toutes les ~3 s (rythme TikTok)
   short_seconds_per_shot: 2         # vertical : un plan toutes les ~2 s (V3 : 1 coupe toutes les ~2 s)
 
@@ -94,7 +95,11 @@ video:
   sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
   long:  { width: 1920, height: 1080, fps: 24, engine: 3d }   # engine 3d : moteur etsi/anim3d (style TOI) ; 2d : etsi/anim
   render3d_scale: 0.6667            # moteur 3D : rendu WebGL à 2/3 de la taille (1280×720) puis agrandi → ~2× plus rapide
-  short: { width: 1080, height: 1920, engine: 3d }   # Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim
+  # Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim.
+  # show_title false + caption_words 1 : comme le Short viral analysé le 29/11 (aucun titre à l'écran,
+  # la 1re phrase énonce la règle ; un seul mot à la fois au centre, qui « saute »).
+  # style (3D) : toon = nos persos boule noire ; blocks = persos en cubes (test du 30/11, comparer la rétention).
+  short: { width: 1080, height: 1920, engine: 3d, show_title: false, caption_words: 1, style: toon }
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
     enabled: true
