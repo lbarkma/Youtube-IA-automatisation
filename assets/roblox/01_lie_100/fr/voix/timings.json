@@ -695,5 +695,267 @@
     "fin": 0.65
    }
   ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Et pour la toute première fois... son compteur s'est mis à tourner, de plus en plus vite. Mais il ne s'est jamais arrêté. Ni pour lui... ni pour personne dans cette ville. Et toi, tu survivrais une seule journée ici ? Dis-moi en commentaire le dernier mensonge que tu as dit.",
+  "duree": 12.678095,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "pour",
+    "debut": 0.139,
+    "fin": 0.255
+   },
+   {
+    "mot": "la",
+    "debut": 0.29,
+    "fin": 0.348
+   },
+   {
+    "mot": "toute",
+    "debut": 0.453,
+    "fin": 0.685
+   },
+   {
+    "mot": "première",
+    "debut": 0.72,
+    "fin": 1.033
+   },
+   {
+    "mot": "fois...",
+    "debut": 1.057,
+    "fin": 1.416
+   },
+   {
+    "mot": "son",
+    "debut": 1.602,
+    "fin": 1.73
+   },
+   {
+    "mot": "compteur",
+    "debut": 1.776,
+    "fin": 2.043
+   },
+   {
+    "mot": "s'est",
+    "debut": 2.09,
+    "fin": 2.229
+   },
+   {
+    "mot": "mis",
+    "debut": 2.252,
+    "fin": 2.345
+   },
+   {
+    "mot": "à",
+    "debut": 2.38,
+    "fin": 2.403
+   },
+   {
+    "mot": "tourner,",
+    "debut": 2.45,
+    "fin": 2.81
+   },
+   {
+    "mot": "de",
+    "debut": 2.914,
+    "fin": 2.984
+   },
+   {
+    "mot": "plus",
+    "debut": 3.053,
+    "fin": 3.262
+   },
+   {
+    "mot": "en",
+    "debut": 3.309,
+    "fin": 3.355
+   },
+   {
+    "mot": "plus",
+    "debut": 3.39,
+    "fin": 3.518
+   },
+   {
+    "mot": "vite.",
+    "debut": 3.541,
+    "fin": 3.959
+   },
+   {
+    "mot": "Mais",
+    "debut": 4.11,
+    "fin": 4.226
+   },
+   {
+    "mot": "il",
+    "debut": 4.284,
+    "fin": 4.331
+   },
+   {
+    "mot": "ne",
+    "debut": 4.365,
+    "fin": 4.423
+   },
+   {
+    "mot": "s'est",
+    "debut": 4.458,
+    "fin": 4.598
+   },
+   {
+    "mot": "jamais",
+    "debut": 4.656,
+    "fin": 4.923
+   },
+   {
+    "mot": "arrêté.",
+    "debut": 4.946,
+    "fin": 5.433
+   },
+   {
+    "mot": "Ni",
+    "debut": 5.561,
+    "fin": 5.689
+   },
+   {
+    "mot": "pour",
+    "debut": 5.724,
+    "fin": 5.851
+   },
+   {
+    "mot": "lui...",
+    "debut": 5.886,
+    "fin": 6.177
+   },
+   {
+    "mot": "ni",
+    "debut": 6.304,
+    "fin": 6.409
+   },
+   {
+    "mot": "pour",
+    "debut": 6.444,
+    "fin": 6.571
+   },
+   {
+    "mot": "personne",
+    "debut": 6.629,
+    "fin": 7.001
+   },
+   {
+    "mot": "dans",
+    "debut": 7.024,
+    "fin": 7.14
+   },
+   {
+    "mot": "cette",
+    "debut": 7.163,
+    "fin": 7.314
+   },
+   {
+    "mot": "ville.",
+    "debut": 7.338,
+    "fin": 7.686
+   },
+   {
+    "mot": "Et",
+    "debut": 7.93,
+    "fin": 8.069
+   },
+   {
+    "mot": "toi,",
+    "debut": 8.104,
+    "fin": 8.382
+   },
+   {
+    "mot": "tu",
+    "debut": 8.533,
+    "fin": 8.626
+   },
+   {
+    "mot": "survivrais",
+    "debut": 8.673,
+    "fin": 9.067
+   },
+   {
+    "mot": "une",
+    "debut": 9.172,
+    "fin": 9.265
+   },
+   {
+    "mot": "seule",
+    "debut": 9.3,
+    "fin": 9.462
+   },
+   {
+    "mot": "journée",
+    "debut": 9.485,
+    "fin": 9.741
+   },
+   {
+    "mot": "ici",
+    "debut": 9.764,
+    "fin": 10.019
+   },
+   {
+    "mot": "?",
+    "debut": 10.147,
+    "fin": 10.182
+   },
+   {
+    "mot": "Dis-moi",
+    "debut": 10.391,
+    "fin": 10.681
+   },
+   {
+    "mot": "en",
+    "debut": 10.704,
+    "fin": 10.762
+   },
+   {
+    "mot": "commentaire",
+    "debut": 10.797,
+    "fin": 11.204
+   },
+   {
+    "mot": "le",
+    "debut": 11.227,
+    "fin": 11.285
+   },
+   {
+    "mot": "dernier",
+    "debut": 11.331,
+    "fin": 11.61
+   },
+   {
+    "mot": "mensonge",
+    "debut": 11.645,
+    "fin": 11.958
+   },
+   {
+    "mot": "que",
+    "debut": 11.993,
+    "fin": 12.074
+   },
+   {
+    "mot": "tu",
+    "debut": 12.109,
+    "fin": 12.202
+   },
+   {
+    "mot": "as",
+    "debut": 12.249,
+    "fin": 12.295
+   },
+   {
+    "mot": "dit.",
+    "debut": 12.318,
+    "fin": 12.678
+   }
+  ]
  }
 }
