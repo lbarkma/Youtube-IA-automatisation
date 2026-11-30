@@ -180,7 +180,7 @@ def upload(path: Path, title: str, desc: str) -> str:
         raise RuntimeError("le jeton RULEBALL_YOUTUBE_REFRESH_TOKEN n'est pas celui de RuleBall")
     body = {
         "snippet": {"title": title, "description": desc, "tags": TAGS, "categoryId": "24",
-                    "defaultLanguage": "en", "defaultAudioLanguage": "zxx"},
+                    "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False, "embeddable": True},
     }
