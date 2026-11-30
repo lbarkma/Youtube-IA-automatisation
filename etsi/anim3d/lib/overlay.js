@@ -63,6 +63,8 @@ export function drawOverlay(O, ctx) {
         g.strokeStyle = `rgba(160,230,255,${(1 - p) * 0.9})`; g.lineWidth = (26 - i * 6) * S * (1 - p * 0.5); g.beginPath(); g.arc(W / 2, H * 0.45, r, 0, 7); g.stroke(); }
       const a = clamp(1 - tShot * 2.5); if (a > 0) { g.fillStyle = `rgba(200,240,255,${a * 0.6})`; g.fillRect(0, 0, W, H); } }
     else if (f === 'unfreeze') { const a = clamp(1 - tShot * 3); if (a > 0) { g.fillStyle = `rgba(255,255,255,${a * 0.5})`; g.fillRect(0, 0, W, H); } }
+    else if (f === 'steam') { for (let i = 0; i < 7; i++) { const p = (tShot * 0.45 + i / 7) % 1; g.strokeStyle = `rgba(255,255,255,${0.55 * (1 - p)})`; g.lineWidth = 14 * S; g.lineCap = 'round'; const x0 = W * (0.32 + (i % 4) * 0.12); g.beginPath(); for (let k = 0; k <= 8; k++) { const y = H * (0.62 - p * 0.35 - k * 0.025); const x = x0 + Math.sin(k * 0.9 + t * 3 + i) * 18 * S; k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }
+    else if (f === 'buzz') { const a = Math.abs(Math.sin(t * 30)); g.strokeStyle = `rgba(255,255,255,${0.5 + a * 0.5})`; g.lineWidth = 8 * S; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(W / 2, H * 0.5, (120 + i * 50) * S, sd > 0 ? -0.5 : Math.PI - 0.5, sd > 0 ? 0.5 : Math.PI + 0.5); g.stroke(); } stroked(g, 'BZZZ', W / 2, H * 0.3 + Math.sin(t * 40) * 4 * S, 70 * S, '#fff', '#1a1a22'); }
     else if (f === 'night') { g.fillStyle = 'rgba(10,15,50,0.35)'; g.fillRect(0, 0, W, H); }
   }
   // effets accrochés à la tête du personnage cadré
@@ -73,6 +75,7 @@ export function drawOverlay(O, ctx) {
       if (f === 'snap') { const p = clamp((tShot - 0.18) / 0.35); if (p > 0 && p < 1) { const cx = hx + s * 1.05, cy = hy - s * 0.15; g.strokeStyle = `rgba(255,230,80,${1 - p})`; g.lineWidth = 7 * S;
         for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2, r0 = s * (0.15 + p * 0.35), r1 = s * (0.35 + p * 0.6); g.beginPath(); g.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); g.lineTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); g.stroke(); }
         stroked(g, tr('CLAC', 'SNAP'), cx, cy - s * 0.9, s * 0.45 * easeBack(clamp(p * 3)), '#ffe03a', '#1a1a22'); } }
+      if (f === 'growl') { const k = easeBack(clamp(tShot * 3)); stroked(g, 'GRRROOUU…', hx, hy + s * 2.2 + Math.sin(t * 20) * 4 * S, s * 0.42 * k, '#ffd84a', '#1a1a22'); }
       if (f === 'zzz') for (let i = 0; i < 3; i++) { const p = (tShot * 0.5 + i / 3) % 1; stroked(g, 'Z', hx + s * (0.6 + p * 0.8), hy - s * (0.6 + p * 1.2), s * (0.25 + p * 0.25), '#fff', '#1a1a3a'); }
       if (f === 'question' || f === 'exclamation') { const k = easeBack(clamp(tShot * 3)); stroked(g, f === 'question' ? '?' : '!', hx + s * 0.8, hy - s * 1.1 + Math.sin(t * 6) * 6 * S, s * 0.9 * k, f === 'question' ? '#ffd84a' : '#ff4a4a', '#1a1a22'); }
       if (f === 'idea') { const k = easeBack(clamp(tShot * 3)); g.save(); g.translate(hx, hy - s * 1.5); g.scale(k, k); const gr = g.createRadialGradient(0, 0, 0, 0, 0, s * 0.6); gr.addColorStop(0, 'rgba(255,240,140,0.9)'); gr.addColorStop(1, 'rgba(255,240,140,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, s * 0.6, 0, 7); g.fill(); g.fillStyle = '#ffe75a'; g.beginPath(); g.arc(0, 0, s * 0.25, 0, 7); g.fill(); g.restore(); }

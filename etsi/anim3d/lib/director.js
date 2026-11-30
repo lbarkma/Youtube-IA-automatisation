@@ -31,6 +31,8 @@ const MOODS = {
   flashback:{ sky: '#c8d8e8', hemi: 1.0, sun: 0.9, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(0.35) sepia(0.35) brightness(1.08)' },
   dream:    { sky: '#e8c8ff', hemi: 1.1, sun: 1.0, sunCol: '#ffe0ff', lamp: 0, filter: 'saturate(1.2) brightness(1.1) blur(0.6px)' },
   danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0 },
+  gloomy:   { sky: '#3a4050', hemi: 0.78, sun: 0.75, sunCol: '#ffd8a0', lamp: 0, filter: 'saturate(0.72) contrast(1.06) brightness(0.97)' },   // taudis : lumière d'ampoule, couleurs ternes
+  hope:     { sky: '#ffd8a0', hemi: 1.0, sun: 1.2, sunCol: '#ffe6b0', lamp: 0, filter: 'saturate(1.05) brightness(1.04)' },
   frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
 
@@ -237,8 +239,10 @@ function animate(B, t) {
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
     pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
-      lieY: info.bed && Math.abs(ch.base.x - info.bed[0]) < 1 ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
-    if (['sleep', 'lie'].includes(action) && info.bed) { ch.root.position.set(info.bed[0], 0, info.bed[2] + 0.55); ch.root.rotation.y = 0; }
+      lieY: info.bed && (['sleep', 'lie'].includes(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
+    if (['sleep', 'lie'].includes(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit
+      const ly = chars.filter(c => ['sleep', 'lie'].includes(c.spec.action)); const li = ly.indexOf(ch);
+      ch.root.position.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + 0.55); ch.root.rotation.y = 0; }
   });
   { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
   for (const p of items) {

@@ -35,6 +35,13 @@ export const ROLES = {
   coach:    { top: 'jacket', color: '#c8302a', pants: '#1f2a4a', shoes: '#fff', hair: 'bald', hairColor: '#2a1d14', acc: ['cap'], accColor: '#c8302a' },
   waiter:   { top: 'shirt', color: '#f4f4f4', pants: '#1a1a1a', shoes: '#111', hair: 'short', hairColor: '#1a1a1a', acc: ['bow'] },
   driver:   { top: 'shirt', color: '#5a7a4a', pants: '#2b2b33', shoes: '#222', hair: 'short', hairColor: '#3a2416', acc: ['cap'], accColor: '#3a4a2a' },
+  // série « Le monstre » (01/12) : père négligé (le héros réincarné), mère épuisée et amaigrie, petite fille très maigre
+  wreck:    { top: 'tee', color: '#e2d8bc', pants: '#4a4a52', shoes: '#5a4a3a', hair: 'messy', hairColor: '#2a1d14', acc: ['stubble'], stains: true, bags: true, redEyes: true },
+  wreck_clean: { top: 'shirt', color: '#e8eef4', pants: '#2f3a52', shoes: '#3a2a1f', hair: 'short', hairColor: '#2a1d14', acc: ['stubble'] },
+  poor_mom: { top: 'cardigan', color: '#8a8494', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'bun', hairColor: '#4a2a18', girl: true, thin: 0.75, bags: true, holes: true },
+  thin_girl:{ top: 'tee', color: '#d8a0b4', pants: '#4a5470', shoes: '#c8c0b8', hair: 'pigtails', hairColor: '#6a3a1a', girl: true, kid: true, thin: 0.55, holes: true },
+  creditor: { top: 'jacket', color: '#1a1a1e', pants: '#1a1a1e', shoes: '#111', hair: 'bald', hairColor: '#1a1a1a', acc: ['chain'] },
+  cashier:  { top: 'shirt', color: '#3aa85a', pants: '#2b2b33', shoes: '#222', hair: 'ponytail', hairColor: '#e8c23a', girl: true, acc: ['badge'] },
   snowplow: { top: 'jacket', color: '#f08a24', pants: '#2b2b33', shoes: '#222', hair: 'none', acc: ['hat'], hatColor: '#d8433a' },
 };
 export function roleDef(role) {
@@ -45,7 +52,7 @@ export function roleDef(role) {
 
 // ------------------------------------------------------------------ visage (texture canvas sur une calotte de sphère)
 function ell(g, x, y, rx, ry, rot = 0) { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); g.fill(); }
-function drawFace(tex, e, girl) {
+function drawFace(tex, e, girl, R = {}) {
   const { g, c } = tex.userData; const w = c.width, h = c.height;
   g.clearRect(0, 0, w, h);
   const lx = (e.look || 0) * 46, ly = (e.lookY || 0) * 24;
@@ -66,7 +73,8 @@ function drawFace(tex, e, girl) {
       g.beginPath(); g.moveTo(cx, cy + 34); g.bezierCurveTo(cx - 70, cy - 10, cx - 30, cy - 60, cx, cy - 22); g.bezierCurveTo(cx + 30, cy - 60, cx + 70, cy - 10, cx, cy + 34); g.fill();
     } else {
       g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.clip();
-      g.fillStyle = '#ffffff'; g.fillRect(cx - 80, cy - 60, 160, 120);
+      g.fillStyle = R.redEyes ? '#ffe4e0' : '#ffffff'; g.fillRect(cx - 80, cy - 60, 160, 120);
+      if (R.redEyes) { g.strokeStyle = '#e0505a'; g.lineWidth = 3; for (const [a, b] of [[-55, -8], [52, 10], [-40, 22]]) { g.beginPath(); g.moveTo(cx + a, cy + b); g.lineTo(cx + a * 0.6, cy + b * 0.3); g.lineTo(cx + a * 0.45, cy + b + 6); g.stroke(); } }
       if (girl) { const px = cx + (e.look || 0) * 18, py = cy + 6; g.fillStyle = '#e0709f'; ell(g, px, py, 22, 26); g.fillStyle = '#fff'; ell(g, px + 7, py - 9, 7, 7); }   // pupilles centrées (avec reflet)
       if (e.pupil) { g.fillStyle = '#17171f'; ell(g, cx + (e.look || 0) * 14, cy + 4, 9, 11); }
       const lid = clamp(e.lid || 0);
@@ -77,6 +85,7 @@ function drawFace(tex, e, girl) {
     // sourcil
     g.fillStyle = '#ffffff'; g.save(); g.translate(cx, cy - 78 - (e.eyes === 'wide' ? 18 : 0) + (e.browY || 0));
     g.rotate(-s * ((e.brow || 0) * 0.38)); g.beginPath(); g.roundRect(-56, -10, 112, 20, 10); g.fill(); g.restore();
+    if (R.bags) { g.strokeStyle = 'rgba(150,120,190,0.9)'; g.lineWidth = 7; g.lineCap = 'round'; for (const d of [50, 62]) { g.beginPath(); g.arc(cx, cy + d - 40, 44, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); } }
     if (e.blush > 0) { g.fillStyle = `rgba(255,90,140,${0.6 * e.blush})`; ell(g, cx + s * 18, cy + 64, 46, 18); }
     if (e.tears > 0) { g.fillStyle = `rgba(120,200,255,${e.tears})`; g.fillRect(cx - 12, cy + 30, 24, 60 + e.tears * 30); }
   }
@@ -121,20 +130,24 @@ export function makeChar(spec, idx) {
   const root = new THREE.Group(); root.name = 'char:' + role;
   const body = new THREE.Group(); root.add(body);       // pivot global (couché, chute…)
   const hips = new THREE.Group(); hips.position.y = 0.55; body.add(hips);
-  const scale = R.baby ? 0.5 : R.kid ? 0.78 : 1;
+  const scale = R.baby ? 0.5 : R.kid ? 0.78 : 1; const TH = R.thin || 1;
   root.scale.setScalar(scale);
 
   // jambes : cuisse + tibia + chaussure
   const legs = [-1, 1].map(s => {
-    const th = limb(hips, [s * 0.11, 0, 0], 0.27, 0.085, pantsMat);
-    const sh = limb(th.end, [0, 0, 0], 0.27, 0.08, pantsMat);
+    const th = limb(hips, [s * 0.11, 0, 0], 0.27, 0.085 * TH, pantsMat);
+    const sh = limb(th.end, [0, 0, 0], 0.27, 0.08 * TH, pantsMat);
     mesh(sph(0.1, 14, 10), shoeMat, sh.end, [0, -0.0, 0.05], [0, 0, 0], [1, 0.62, 1.55]);
     return { thigh: th.p, shin: sh.p };
   });
   // torse
   const torso = new THREE.Group(); hips.add(torso);
   const dress = R.top === 'dress';
-  mesh(cap(0.24, 0.3, 8, 18), topMat, torso, [0, 0.27, 0], [0, 0, 0], [1.08, 1, 0.82]);
+  mesh(cap(0.24, 0.3, 8, 18), topMat, torso, [0, 0.27, 0], [0, 0, 0], [1.08 * (R.thin && !R.kid ? 0.88 : 1), 1, 0.82]);
+  if (R.stains) for (const [x, y, r, c] of [[-0.08, 0.32, 0.07, '#a89060'], [0.1, 0.18, 0.05, '#8a7448'], [0.02, 0.45, 0.035, '#b8a070'], [-0.12, 0.08, 0.04, '#9a8458']])
+    mesh(new THREE.CircleGeometry(r, 14), basic(c, { transparent: true, opacity: 0.75, depthWrite: false }), torso, [x, y, 0.203], [0, x * 1.2, 0]);
+  if (R.holes) for (const [x, y, r] of [[0.11, 0.3, 0.03], [-0.06, 0.12, 0.022], [-0.14, 0.4, 0.018]])
+    mesh(new THREE.CircleGeometry(r, 10), basic('#15151a'), torso, [x, y, 0.205], [0, x * 1.2, 0]);
   if (R.top === 'coat') {
     mesh(cyl(0.25, 0.33, 0.42, 18), topMat, torso, [0, -0.05, 0]);
     mesh(box(0.16, 0.42, 0.02), charMat(R.inner || '#5fb3c9', { ov: false }), torso, [0, 0.3, 0.2]);
@@ -161,11 +174,12 @@ export function makeChar(spec, idx) {
     if (a === 'tie') mesh(box(0.06, 0.26, 0.02), toon('#c8302a'), torso, [0, 0.38, 0.215]);
     if (a === 'badge') mesh(box(0.07, 0.05, 0.01), toon('#e8c23a'), torso, [-0.12, 0.42, 0.21]);
     if (a === 'bow') mesh(box(0.12, 0.05, 0.03), toon('#1a1a1a'), torso, [0, 0.56, 0.17]);
+    if (a === 'chain') mesh(new THREE.TorusGeometry(0.15, 0.018, 6, 20), toon('#e8c23a'), torso, [0, 0.5, 0.06], [Math.PI / 2.4, 0, 0]);
   }
   // bras : bras + avant-bras + main
   const arms = [-1, 1].map(s => {
-    const up = limb(torso, [s * 0.29, 0.5, 0], 0.22, 0.07, topMat);
-    const fo = limb(up.end, [0, 0, 0], 0.2, 0.065, topMat, skinMat, 0.075);
+    const up = limb(torso, [s * 0.29, 0.5, 0], 0.22, 0.07 * Math.max(TH, 0.7), topMat);
+    const fo = limb(up.end, [0, 0, 0], 0.2, 0.065 * TH, TH < 1 ? skinMat : topMat, skinMat, 0.075 * Math.max(TH, 0.8));
     up.p.rotation.z = s * 0.12;
     return { up: up.p, fore: fo.p, hand: fo.end, s };
   });
@@ -187,7 +201,12 @@ export function makeChar(spec, idx) {
     mesh(cap(0.55, 1.4, 8, 16), hairMat, head, [0, -0.9, -0.55], [0.15, 0, 0], [1.55, 1, 0.6]);
     for (const s of [-1, 1]) mesh(cap(0.2, 1.2, 6, 12), hairMat, head, [s * 0.9, -0.62, 0.05], [0, 0, s * 0.08]);
     for (const [x, rz] of [[-0.45, 0.5], [-0.15, 0.25], [0.2, -0.2]]) mesh(cap(0.13, 0.32, 6, 10), hairMat, head, [x, 0.8, 0.55], [0.7, 0, rz], [1, 1, 0.55]);
-  } else if (H === 'ponytail') {
+  }
+  if (H === 'bun' || H === 'pigtails' || H === 'ponytail') {   // mèches sur le front (évite l'effet « bonnet »)
+    for (const [x, rz] of [[-0.5, 0.55], [-0.2, 0.3], [0.15, -0.15], [0.45, -0.45]]) mesh(cap(0.12, 0.28, 6, 10), hairMat, head, [x, 0.78, 0.58], [0.75, 0, rz], [1, 1, 0.5]);
+    for (const s2 of [-1, 1]) mesh(cap(0.12, 0.5, 6, 10), hairMat, head, [s2 * 0.92, 0.1, 0.25], [0.1, 0, s2 * 0.1]);
+  }
+  if (H === 'ponytail') {
     mesh(cap(0.22, 0.9, 6, 12), hairMat, head, [0, -0.2, -1.05], [0.5, 0, 0]);
   } else if (H === 'pigtails') {
     for (const s of [-1, 1]) mesh(cap(0.2, 0.55, 6, 12), hairMat, head, [s * 1.0, -0.25, -0.2], [0, 0, s * 0.5]);
@@ -195,6 +214,9 @@ export function makeChar(spec, idx) {
     mesh(sph(0.42, 20, 14), hairMat, head, [0, 1.0, -0.45]);
   } else if (H === 'curly') {
     for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2; mesh(sph(0.32, 12, 10), hairMat, head, [Math.cos(a) * 0.75, 0.75 + Math.sin(k * 1.7) * 0.08, Math.sin(a) * 0.75 - 0.15]); }
+  } else if (H === 'messy') {   // cheveux en bataille, gras
+    mesh(new THREE.SphereGeometry(1.07, 40, 24, 0, Math.PI * 2, 0, 1.0), hairMat, head, [0, 0.04, -0.07], [-0.35, 0, 0]);
+    for (let k = 0; k < 11; k++) { const a = k / 11 * Math.PI * 2; mesh(new THREE.ConeGeometry(0.2, 0.55, 6), hairMat, head, [Math.cos(a) * 0.62, 0.82 + Math.sin(k * 2.3) * 0.08, Math.sin(a) * 0.62 - 0.12], [Math.sin(a) * 0.9 + 0.2, 0, -Math.cos(a) * 0.9 + Math.sin(k) * 0.4]); }
   } else if (H === 'bald') {
     for (const s of [-1, 1]) mesh(sph(0.32, 12, 10), hairMat, head, [s * 0.95, 0.0, -0.25], [0, 0, 0], [0.5, 0.9, 1]);
   }
@@ -203,6 +225,8 @@ export function makeChar(spec, idx) {
     if (a === 'cap') { const cm = charMat(R.accColor || '#1c1c28'); mesh(new THREE.SphereGeometry(1.06, 32, 16, 0, Math.PI * 2, 0, 1.15), cm, head, [0, 0.08, 0], [-0.25, 0, 0]); mesh(cyl(0.7, 0.7, 0.06, 24), cm, head, [0, 0.62, 0.75], [0.35, 0, 0], [1, 1, 0.6]); }
     if (a === 'hat') { const hm = charMat(R.hatColor || '#1f2a4a'); mesh(cyl(0.75, 0.85, 0.5, 24), hm, head, [0, 0.95, 0]); mesh(cyl(1.15, 1.15, 0.07, 24), hm, head, [0, 0.72, 0.15]); }
     if (a === 'beard') mesh(new THREE.SphereGeometry(1.03, 32, 16, 0, Math.PI * 2, 2.1, 1.0), charMat(R.beardColor || R.hairColor || '#2a1d14'), head, [0, -0.02, 0.05]);
+    if (a === 'stubble') { const st = basic('#2c2420'); for (let k = 0; k < 160; k++) { const th = 2.1 + (k % 9) / 9 * 0.8, ph = (k * 0.618) % 1 * 2.3 - 1.15 + Math.PI / 2; mesh(sph(0.017, 4, 3), st, head, [Math.cos(ph) * Math.sin(th) * 1.01, Math.cos(th) * 1.01, Math.sin(ph) * Math.sin(th) * 1.01]); } }
+    if (a === 'chain') { const cm = toon('#e8c23a', { ov: false }); }
     if (a === 'antenna') { mesh(cyl(0.04, 0.04, 0.6), toon('#ccc'), head, [0, 1.25, 0]); mesh(sph(0.12), basic('#ff4a4a'), head, [0, 1.58, 0]); }
     if (a === 'party_hat') mesh(new THREE.ConeGeometry(0.3, 0.75, 20), charMat('#f0c23a'), head, [0.55, 1.05, 0.1], [0, 0, -0.5]);
   }
@@ -229,9 +253,10 @@ const EXPR = {
   run: { mouth: 'open', brow: 0.4 }, walk: { mouth: 'line' }, clap: { eyes: 'happy', mouth: 'grin' }, hug: { eyes: 'happy', mouth: 'smile', blush: 0.6 },
   push: { mouth: 'wave', brow: 0.8 }, look_around: { mouth: 'o' }, bow: { eyes: 'closed', mouth: 'smile' }, strong: { mouth: 'grin', brow: 0.6 },
   fall: { eyes: 'x', mouth: 'O' }, fly: { eyes: 'happy', mouth: 'open' }, float: { mouth: 'o' }, shrink: { eyes: 'wide', mouth: 'o' }, grow: { mouth: 'grin' },
-  sit: { mouth: 'line', lid: 0.2 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
+  sit: { mouth: 'line', lid: 0.2 }, cower: { eyes: 'wide', mouth: 'wave', brow: -0.9, look: -0.3 }, cook: { mouth: 'line', lookY: 0.6, lid: 0.25 },
+  devour: { mouth: 'chew', eyes: 'happy' }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
 };
-export const SITTING = new Set(['sit', 'sit_talk', 'write', 'type', 'play', 'eat_sit', 'drive']);
+export const SITTING = new Set(['sit', 'sit_talk', 'devour', 'write', 'type', 'play', 'eat_sit', 'drive']);
 
 /** Applique la pose de l'action à l'instant t. Renvoie {mouth…} pour le visage et des infos (lying…). */
 export function pose(ch, action, t, u, opts = {}) {
@@ -287,6 +312,12 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'read': raise(L, 0.9, -0.25, 1.3); raise(Rr, 0.9, -0.25, 1.3); neck.rotation.x = 0.3; break;
     case 'eat': case 'drink': { const b = (Math.sin(k * 4) + 1) / 2; raise(Rr, 0.8 + b * 0.4, -0.1, 1.6 + b * 0.8); break; }
     case 'type': case 'write': case 'play': raise(L, 1.0, 0.0, 0.8); raise(Rr, 1.0, 0.0, 0.8); L.fore.rotation.x += Math.sin(k * 15) * 0.05; neck.rotation.x = 0.2; break;
+    case 'cower': hips.position.y = 0.4; for (const Lg of legs) { Lg.thigh.rotation.x = -0.9; Lg.shin.rotation.x = 1.5; } torso.rotation.x = 0.35; raise(L, 2.3, 0.3, 1.9); raise(Rr, 2.3, 0.3, 1.9); body.position.x = Math.sin(k * 40) * 0.006; break;
+    case 'shield': raise(L, 1.2, -0.4, 1.0); raise(Rr, 1.2, -0.4, 1.0); torso.rotation.x = 0.15; body.position.x = Math.sin(k * 40) * 0.005; break;
+    case 'tremble': neck.rotation.x = 0.3; torso.rotation.x = 0.1; raise(L, 0.5, -0.1, 1.4); raise(Rr, 0.5, -0.1, 1.4); body.position.x = Math.sin(k * 45) * 0.006; break;
+    case 'cook': { const c = k * 5; raise(Rr, 0.9 + Math.sin(c) * 0.1, 0.1, 0.9 + Math.cos(c) * 0.15); raise(L, 0.8, 0.0, 0.7); neck.rotation.x = 0.35; break; }
+    case 'devour': { const b = Math.abs(Math.sin(k * 9)); raise(Rr, 1.0 + b * 0.5, -0.1, 1.7 + b * 0.6); raise(L, 0.9, -0.2, 1.2); neck.rotation.x = 0.25 - b * 0.1; break; }
+    case 'whisper': raise(Rr, 1.2, -0.2, 2.4); neck.rotation.z = -0.15; torso.rotation.z = -0.08; break;
     case 'drive': raise(L, 1.1, 0.1, 0.5); raise(Rr, 1.1, 0.1, 0.5); break;
     case 'tired': neck.rotation.x = 0.25; torso.rotation.x = 0.15; for (const A of arms) A.up.rotation.z = A.s * 0.05; break;
     case 'sleep': case 'lie': body.rotation.x = -Math.PI / 2; body.position.set(0, opts.lieY ?? 0.2, opts.lieZ ?? -0.75); neck.rotation.set(0, 0.3, 0); break;
@@ -307,7 +338,7 @@ export function pose(ch, action, t, u, opts = {}) {
     const p = (k * 1.0) % 3.3; if (p < 0.13) e.lid = Math.max(e.lid, Math.sin(p / 0.13 * Math.PI));
   }
   if (opts.look !== undefined) e.look = opts.look;
-  drawFace(ch.faceTex, e, ch.girl);
+  drawFace(ch.faceTex, e, ch.girl, ch.R);
   return e;
 }
 
