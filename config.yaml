@@ -6,14 +6,14 @@
 
 channel:
   name: "Ifstorm"           # nom de la chaîne (@IfstormOfficial), cité dans les prompts
-  # en (choix de Bryan, 29/11) : vidéo, titres et sous-titres en anglais + piste audio française doublée
-  # (voir voice.dub). fr = l'ancien fonctionnement tout en français. La variable CHANNEL_LANGUAGE la remplace.
-  language: en
+  # fr (choix de Bryan, 30/11, après le bilan stats : le public est français). en = vidéo en anglais + piste FR
+  # doublée (voir voice.dub), testé les 29-30/11.
+  language: fr
   # Ton général du narrateur (donné tel quel à Claude)
   narrator_persona: >-
-    Energetic, playful storyteller in the TikTok "What if…" style, who tells viewers their own story in the
-    second person ("you"), fast-paced, with very short sentences, everyday details everyone relates to, humor
-    and twists. Never a documentary tone.
+    Conteur énergique et drôle façon TikTok « Et si… », qui raconte au spectateur sa propre histoire en le
+    tutoyant (« tu »), à toute vitesse, phrases très courtes, détails du quotidien d'ado, humour et rebondissements.
+    Jamais de ton documentaire.
 
 topics:
   history_file: data/history.json   # historique des sujets déjà traités (anti-doublons)
@@ -41,7 +41,7 @@ voice:
   provider: elevenlabs
   # Narrateur + héros de la vidéo anglaise : Liam (voix ElevenLabs de base, jeune Américain énergique,
   # pensée pour les Shorts). ELEVENLABS_VOICE_ID (ou le champ « voix » des workflows) la remplace.
-  voice_id: "TX3LPaxmHKxFdv7VOQHJ"
+  voice_id: "3Tp5mYhT9wrfnry9pzvV"   # Hugo (narrateur + héros). Liam TX3LPaxmHKxFdv7VOQHJ pour l'anglais
   # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
   model_id: eleven_multilingual_v2
   stability: 0.30                   # plus bas = voix plus vivante et expressive
@@ -57,7 +57,7 @@ voice:
   # Piste audio doublée (« audio multilingue » de YouTube) : même vidéo, voix dans une 2e langue.
   # Coût : environ 2 fois les crédits voix (le français est ~10 % plus long que l'anglais).
   dub:
-    enabled: true
+    enabled: false                     # pas de piste doublée tant que la chaîne est en français
     language: fr
     voice_id: "3Tp5mYhT9wrfnry9pzvV"   # Hugo : narrateur + héros de la piste française (voix validée par Bryan)
     character_voices: {}               # vide = voix françaises par défaut (etsi/voice.py)

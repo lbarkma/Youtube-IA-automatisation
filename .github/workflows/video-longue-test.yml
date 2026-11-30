@@ -32,11 +32,12 @@ on:
         description: "Voix ElevenLabs (Hugo par défaut)"
         type: string
         default: "3Tp5mYhT9wrfnry9pzvV"
-  schedule:
+  # schedule:
     # 1 vidéo longue par semaine, le samedi (13h13 puis 13h43 à Paris en secours : GitHub saute parfois
     # ses tâches programmées) ; le job « verifier » empêche d'en faire 2.
-    - cron: "13 12 * * 6"
-    - cron: "43 12 * * 6"
+    # EN PAUSE (choix de Bryan, 30/11 : on se concentre sur les Shorts). Pour reprendre : décommenter.
+    # - cron: "13 12 * * 6"
+    # - cron: "43 12 * * 6"
 
 permissions:
   contents: write

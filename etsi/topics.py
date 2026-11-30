@@ -143,11 +143,11 @@ qui donnent immédiatement envie de cliquer, comme les chaînes « Et si » à s
 
 Règles :
 - Chaque question commence par « Et si » et finit par « ? », 12 mots maximum, avec « tu », « ta », « ton ».
-- Varie les familles (environ 1 sur 3 chacune) :
-  1. relations : toi + ta crush / ton meilleur pote / ta famille / ton prof (« Et si ta crush entendait tes pensées ? »,
-     « Et si toi et ton pote échangiez de corps pendant 24 h ? ») ;
-  2. défis dans le temps, racontés en « Jour 1 » → « Jour 10 » (« Et si tu vivais 30 jours sans téléphone ? ») ;
-  3. pouvoirs et scénarios fous ou scientifiques dans ta vie de tous les jours (« Et si tu pouvais arrêter le temps ? »).
+- UNIQUEMENT deux familles (ce sont elles qui marchent sur la chaîne, les sujets scientifiques sont interdits) :
+  1. toi + un POUVOIR dans ta vie de tous les jours (« Et si tu pouvais figer le temps ? », « Et si tu entendais
+     les pensées de tout le monde ? ») ;
+  2. toi + ta CRUSH (« Et si ta crush entendait tes pensées ? », « Et si tu te réveillais dans le corps de ta crush ? »).
+  Les deux peuvent se mélanger (un pouvoir qui change tout avec ta crush).
 - Situations du quotidien d'ado/jeune adulte (lycée, maison, soirée, vacances), tous publics : jamais de nudité,
   de sous-entendu sexuel, de toilettes, de drame réel ni de personne réelle.
 - N'en propose AUCUN proche de ceux déjà traités.

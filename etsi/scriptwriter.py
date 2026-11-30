@@ -148,9 +148,17 @@ Marque highlight=true sur les 3 ou 4 scènes les plus spectaculaires.
 
 HISTOIRE VERTICALE (9:16, publiée en Short YouTube et sur TikTok), environ {short_words} mots, en {short_min} à {short_max}
 short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, pas une bande-annonce :
-- la première phrase pose la question « Et si tu… ? » (2 secondes max), puis une action immédiate ;
-- une vraie histoire vécue par « tu » : situations du quotidien, montée en puissance, rebondissement, chute marquante ;
-- dernière phrase : une chute qui donne envie de commenter, puis « Abonne-toi pour la suite ».
+- LA QUESTION DÈS LA 1re SECONDE : la toute première phrase est exactement la question « Et si tu… ? » (moins
+  d'une seconde et demie à l'oral, aucun mot avant), pendant que l'image bouge déjà ;
+- L'IMAGE 1 EST DE L'ACTION, JAMAIS UN CARTON : le premier plan bouge déjà (pas de `big`, pas de `label`, pas de fond
+  noir dans les 2 premières short_scenes) ; le titre « Et si… » est incrusté automatiquement par-dessus ;
+- un COMPTEUR VISIBLE qui monte pendant toute la vidéo dans le `tag` de chaque plan (heure « 7h02 » → « 23h59 »,
+  « JOUR 1 » → « JOUR 30 », pensées entendues, euros gagnés…) : on reste pour voir où il s'arrête ;
+- une vraie histoire vécue par « tu » (toi + ton pouvoir, ou toi + ta crush) : situations du quotidien, montée en
+  puissance, rebondissement ; un gag ou une surprise toutes les 5 à 8 secondes, moins d'explications, plus de chutes ;
+- FIN = un choix à commenter (« Tu prendrais ce pouvoir ? OUI ou NON ? »), et la dernière phrase se raccroche à la
+  première pour que le Short BOUCLE (le dernier plan ressemble au premier). Jamais « abonne-toi pour la partie 2 »
+  si cette partie 2 n'existe pas.
 Chaque short_scene a 1 à 3 shots (un toutes les ~{short_shot_seconds} secondes), soit environ {short_shots} plans au total.
 
 VOIX DES PERSONNAGES : le narrateur et « tu » (le héros) ont la voix principale. Quand UN AUTRE personnage parle,
@@ -161,7 +169,8 @@ Répliques courtes (2 à 10 mots), 2 à 5 dans la vidéo.
 
 MÉTADONNÉES (en français) :
 - youtube_title : 70 caractères max, intrigant, commence par « Et si ».
-- short_title : 90 caractères max, finit par « #Shorts ».
+- short_title : 4 à 8 mots, un mot en MAJUSCULES, un emoji, finit par « #Shorts »
+  (ex. « Et si tu entendais TOUTES les pensées ? 🧠 #Shorts ») ; pas de remplissage du type « pendant 24 h ».
 - youtube_description : 3 à 5 phrases accrocheuses, puis une ligne vide, puis des chapitres au format
   « 0:00 Titre » ne mettant QUE « 0:00 » pour le premier (les autres horodatages seront ajoutés automatiquement,
   donc écris uniquement la ligne « 0:00 Introduction »), puis 3 hashtags.
