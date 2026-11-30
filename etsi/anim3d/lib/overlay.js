@@ -105,17 +105,19 @@ export function drawOverlay(O, ctx) {
     const lines = String(shot.label).split('/').map(s => s.trim());
     const k = easeBack(clamp(tShot * 3.5));
     g.save(); g.translate(W / 2, H * 0.17 + lines.length * 40 * S); g.scale(k, k); g.rotate(-0.03);
-    const size = 80 * S; g.font = `900 ${size}px ${FONT}`;
+    let size = 80 * S; g.font = `900 ${size}px ${FONT}`;
+    const tw = Math.max(...lines.map(l => g.measureText(l).width));
+    if (tw + 90 * S > W * 0.92) { size *= (W * 0.92 - 90 * S) / tw; g.font = `900 ${size}px ${FONT}`; }  // carton toujours dans l'écran
     const w = Math.max(...lines.map(l => g.measureText(l).width)) + 90 * S, h = lines.length * size * 1.15 + 50 * S;
     g.fillStyle = '#ffd84a'; g.strokeStyle = '#1a1a22'; g.lineWidth = 8 * S; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 24 * S); g.fill(); g.stroke();
     lines.forEach((l, i) => { g.fillStyle = '#1a1a22'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, 0, (i - (lines.length - 1) / 2) * size * 1.15); });
     g.restore();
   }
   // étiquette de coin (« JOUR 3 », « 19h12 »)
-  if (shot.tag) {
+  if (shot.tag && !(P && shot.label)) {  // vertical : le carton prend la place de l'étiquette
     const size = 54 * S; g.font = `900 ${size}px ${FONT}`; const w = g.measureText(shot.tag).width + 50 * S;
     const x0 = W - 40 * S - w;
-    g.fillStyle = '#ffffff'; g.strokeStyle = '#1a1a22'; g.lineWidth = 6 * S; const TY = P ? H * 0.25 : 40 * S; g.beginPath(); g.roundRect(x0, TY, w, size * 1.5, 16 * S); g.fill(); g.stroke();
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#1a1a22'; g.lineWidth = 6 * S; const TY = P ? H * 0.275 : 40 * S; /* sous un titre de 3 lignes */ g.beginPath(); g.roundRect(x0, TY, w, size * 1.5, 16 * S); g.fill(); g.stroke();
     g.fillStyle = '#d8302a'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(shot.tag, x0 + 25 * S, TY + size * 0.78);
   }
   // titre au début

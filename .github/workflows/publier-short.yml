@@ -1,0 +1,57 @@
+name: Publier un Short Ifstorm (API)
+
+# Met en ligne, par l'API YouTube, un Short déjà généré ET vérifié image par image (branche shorts, dossier du jour) :
+# public, langue de la chaîne (config.yaml), « contenu modifié ou synthétique » = Non, titre/description traduits
+# et sous-titres si une piste doublée existe.
+# Lancé en écrivant le dossier (ex. 2026-11-30) dans .github/publier_short.txt, ou à la main.
+# Garde-fous : jeton vérifié sur la chaîne Ifstorm ; un dossier déjà publié (video_id.txt) n'est jamais renvoyé.
+on:
+  push:
+    paths: [".github/publier_short.txt"]
+  workflow_dispatch:
+    inputs:
+      dossier:
+        description: "Dossier de la branche shorts (ex. 2026-11-30)"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier-short
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Récupérer le Short (branche shorts)
+        run: |
+          d="${{ inputs.dossier }}"; [ -n "$d" ] || d=$(head -1 .github/publier_short.txt | tr -d '[:space:]')
+          echo "DOSSIER=$d" >> "$GITHUB_ENV"
+          git fetch -q origin shorts
+          git worktree add -q sh origin/shorts
+          test -f "sh/$d/short.mp4"
+          if [ -f "sh/$d/video_id.txt" ]; then echo "::error::Déjà publié : $(cat sh/$d/video_id.txt)"; exit 1; fi
+      - name: Envoyer sur YouTube
+        run: python scripts/publier_short.py "sh/$DOSSIER"
+      - name: Noter l'identifiant sur la branche shorts
+        run: |
+          cd sh
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B shorts origin/shorts
+          git add "$DOSSIER/video_id.txt"
+          git commit -qm "Short $DOSSIER publié : $(cat $DOSSIER/video_id.txt)"
+          git push -q origin shorts
