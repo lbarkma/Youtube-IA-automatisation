@@ -55,7 +55,7 @@ scenes = [
     ], ["Quarante ans"]),
     ("« [V] Une seule règle : au centième claquement, le temps ne repart plus. Jamais. »", [
         S("Une seule règle", "hallway", "closeup", [C("grandpa", "talk", moving=True)], mood=F, tag="8h01 · 98"),
-        S("au centième claquement", "black", "wide", [], big="100", label="LE TEMPS NE REPART PLUS", tag="8h01 · 98"),
+        S("au centième claquement", "black", "wide", [], big="100", label="LE TEMPS / NE REPART PLUS", tag="8h01 · 98"),
     ], ["centième"]),
     ("Tu regardes ton compteur. Quatre-vingt-dix-neuf.", [
         S("Tu regardes ton compteur", "hallway", "insert", [], items=[{"name": "clock", "place": "big", "label": "99"}], mood=F, tag="CLAQUEMENTS : 99"),
