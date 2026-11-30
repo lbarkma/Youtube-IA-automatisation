@@ -1,0 +1,39 @@
+from simu import color_wars, multiplication
+from simu.balle_chrono import Rules as EscapeRules, simulate as escape_sim
+from simu.ruleball import RULES, metadata, pick_rule
+
+
+def test_regle_differente_de_l_episode_precedent():
+    h = {"episodes": [{"format": "escape", "rule": "clock"}]}
+    assert pick_rule("escape", h) != "clock"
+    h["episodes"].append({"format": "escape", "rule": pick_rule("escape", h)})
+    # tourne sur toutes les règles avant de revenir à une ancienne
+    h["episodes"].append({"format": "escape", "rule": pick_rule("escape", h)})
+    assert {e["rule"] for e in h["episodes"]} == set(RULES["escape"])
+
+
+def test_modes_escape_deterministes():
+    for mode in ("grow", "gap"):
+        a = escape_sim(7, EscapeRules(mode=mode), record=False)
+        b = escape_sim(7, EscapeRules(mode=mode), record=False)
+        assert (a.outcome, round(a.end_t, 4)) == (b.outcome, round(b.end_t, 4))
+
+
+def test_multiplication_deterministe():
+    r = multiplication.rules_for("one", "gap")
+    a = multiplication.simulate(3, r, record=False)
+    b = multiplication.simulate(3, r, record=False)
+    assert a.counts == b.counts
+
+
+def test_color_wars_conserve_les_cases():
+    res = color_wars.simulate(5, color_wars.Rules(teams=3, twist="speed", duration=5), record=False)
+    assert abs(sum(res.shares) - 1) < 1e-9
+
+
+def test_titres_sans_mention_ia():
+    for fmt, rules in RULES.items():
+        for key in rules:
+            title, desc = metadata(fmt, key, 9, {"target": 120})
+            assert len(title) <= 100
+            assert "AI" not in title.split() and "IA" not in desc.split()
