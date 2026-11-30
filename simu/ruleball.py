@@ -1,0 +1,246 @@
+"""RuleBall : production quotidienne automatique (3 Shorts par jour, un par format).
+
+Créneau 0 = « Can it escape? » (simu.balle_chrono), 1 = « Every bounce = +1 ball »
+(simu.multiplication), 2 = « Which color wins? » (simu.color_wars).
+
+À chaque épisode : on choisit la règle la moins récemment utilisée du format (jamais la même que
+l'épisode précédent du format), on cherche la graine qui donne la fin la plus serrée, on rend la
+vidéo, on la vérifie automatiquement (durée, format, son, mouvement), puis on l'envoie en public
+sur la chaîne RuleBall par l'API YouTube (contenu synthétique = Non, pas de miniature).
+Tout est déterministe : `--dry-run` produit exactement la vidéo qui serait publiée.
+
+Usage :
+  python -m simu.ruleball --slot 1 --dry-run --out out/   # rend sans publier
+  python -m simu.ruleball --slot auto                     # créneau selon l'heure UTC, puis publie
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+HISTORY = Path(__file__).with_name("ruleball_history.json")
+RULEBALL_ID = "UCi-BVy11hPCs3LP7rciG7wQ"
+FORMATS = ["escape", "multiply", "colors"]
+SLOT_HOURS_UTC = {11: 0, 16: 1, 19: 2}  # 12 h, 17 h, 20 h à Paris (heure d'hiver)
+
+# catalogue des règles par format (clé -> paramètres)
+RULES = {
+    "escape": {
+        "clock": {"mode": "clock"},
+        "grow": {"mode": "grow"},
+        "gap": {"mode": "gap"},
+    },
+    "multiply": {f"{c}-{p}": {"clone": c, "pressure": p}
+                 for c in ("one", "two", "half") for p in ("gap", "gravity")},
+    "colors": {f"{n}-{tw}": {"teams": n, "twist": tw}
+               for n in (4, 3, 2) for tw in ("split", "underdog", "speed")},
+}
+
+TAGS = ["satisfying", "simulation", "ball", "physics", "bouncing ball", "ruleball", "shorts"]
+
+
+def load_history() -> dict:
+    if HISTORY.exists():
+        return json.loads(HISTORY.read_text())
+    return {"episodes": []}
+
+
+def save_history(h: dict) -> None:
+    HISTORY.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n")
+
+
+def pick_rule(fmt: str, history: dict) -> str:
+    keys = list(RULES[fmt])
+    used = [e["rule"] for e in history["episodes"] if e["format"] == fmt]
+    last = used[-1] if used else None
+
+    def last_use(k):
+        return max((i for i, u in enumerate(used) if u == k), default=-1)
+
+    order = sorted(keys, key=lambda k: (last_use(k), keys.index(k)))
+    return next(k for k in order if k != last) if len(keys) > 1 else keys[0]
+
+
+def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
+    """Cherche la meilleure graine et rend la vidéo. Renvoie les infos pour le titre."""
+    params = RULES[fmt][rule_key]
+    start = episode * 1000  # graines différentes à chaque épisode
+    if fmt == "escape":
+        from simu import balle_chrono as m
+        rules = m.Rules(**params)
+        found = m.search(700, rules, start=start)
+        if not found:
+            raise RuntimeError(f"aucune graine pour {rule_key}")
+        seed = found[0][1]
+        res = m.simulate(seed, rules)
+        video = m.render(res, rules, out, episode)
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            wav = Path(td) / "a.wav"
+            m.build_audio(res, wav)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(wav), "-c:v", "copy",
+                            "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                            "-shortest", str(out)], check=True)
+        video.unlink()
+        return {"seed": seed, "outcome": res.outcome, "mode": rules.mode}
+    if fmt == "multiply":
+        from simu import multiplication as m
+        rules = m.rules_for(params["clone"], params["pressure"])
+        want = "win" if episode % 2 == 0 else "lose"
+        found = m.search(220, rules, want, start=start) or m.search(220, rules, "lose" if want == "win" else "win",
+                                                                    start=start)
+        if not found:
+            raise RuntimeError(f"aucune graine pour {rule_key}")
+        seed, rules.target = found[0][1], found[0][2]
+        res = m.make(rules, seed, out, episode)
+        return {"seed": seed, "outcome": res.outcome, "target": rules.target}
+    from simu import color_wars as m
+    rules = m.Rules(**params)
+    found = m.search(400, rules, start=start)
+    if not found:
+        raise RuntimeError(f"aucune graine pour {rule_key}")
+    seed = found[0][1]
+    res = m.make(rules, seed, out, episode)
+    return {"seed": seed, "winner": m.COLORS[res.winner][0]}
+
+
+def metadata(fmt: str, rule_key: str, episode: int, info: dict) -> tuple[str, str]:
+    params = RULES[fmt][rule_key]
+    if fmt == "escape":
+        title, rule = {
+            "clock": ("Can It Escape Before 0?", "Every bounce costs time, every ring gives time back."),
+            "grow": ("Can It Escape Before It's Too Big?", "Every bounce makes the ball bigger, every ring makes it smaller."),
+            "gap": ("Can It Escape Before The Gaps Close?", "Every bounce shrinks the gaps, every ring widens them."),
+        }[params["mode"]]
+    elif fmt == "multiply":
+        from simu.multiplication import CLONES, PRESSURES
+        title = f"Every Bounce Makes A New Ball... Can It Reach {info['target']}?"
+        rule = f"{CLONES[params['clone']].capitalize()}. {PRESSURES[params['pressure']].capitalize()}."
+    else:
+        from simu.color_wars import TWISTS
+        title = f"Which Color Wins? {params['teams']} Colors Battle"
+        rule = f"Each ball paints the tiles it touches. Twist: {TWISTS[params['twist']].lower()}."
+    desc = (f"RuleBall episode {episode}. {rule}\n\n"
+            "A brand new rule every episode. Guess the ending in the comments, and subscribe so you "
+            "don't miss tomorrow's rule!\n\n#shorts #satisfying #simulation")
+    return f"{title} | RuleBall Ep. {episode}"[:100], desc
+
+
+def check_video(path: Path) -> list[str]:
+    """Vérifications automatiques ; renvoie la liste des problèmes (vide = OK)."""
+    problems = []
+    pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
+                         "-of", "json", str(path)], capture_output=True, text=True, check=True)
+    info = json.loads(pr.stdout)
+    dur = float(info["format"]["duration"])
+    if not 15 <= dur <= 59:
+        problems.append(f"durée {dur:.1f}s hors 15-59 s")
+    v = [s for s in info["streams"] if s["codec_type"] == "video"]
+    if not v or (v[0]["width"], v[0]["height"]) != (1080, 1920):
+        problems.append("pas en 1080x1920")
+    if not any(s["codec_type"] == "audio" for s in info["streams"]):
+        problems.append("pas de son")
+    vol = subprocess.run(["ffmpeg", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    mean = next((float(l.split("mean_volume:")[1].split()[0]) for l in vol.splitlines() if "mean_volume" in l), -99)
+    if not -24 <= mean <= -8:
+        problems.append(f"volume moyen {mean} dB anormal")
+    # mouvement : les images à 25 %, 50 % et 75 % doivent différer
+    import numpy as np
+    frames = []
+    for f in (0.25, 0.5, 0.75):
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(dur * f), "-i", str(path), "-frames:v", "1",
+                              "-vf", "scale=108:192", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                             capture_output=True, check=True).stdout
+        frames.append(np.frombuffer(raw, np.uint8).astype(float))
+    if min(np.abs(frames[0] - frames[1]).mean(), np.abs(frames[1] - frames[2]).mean()) < 0.5:
+        problems.append("image figée")
+    return problems
+
+
+def contact_sheet(path: Path, out: Path) -> None:
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf",
+                    "fps=1/3,scale=270:-1,tile=6x3", "-frames:v", "1", str(out)], check=True)
+
+
+def upload(path: Path, title: str, desc: str) -> str:
+    os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("RULEBALL_YOUTUBE_REFRESH_TOKEN", "")
+    from googleapiclient.http import MediaFileUpload
+    from etsi.youtube import _client
+    yt = _client()
+    chans = yt.channels().list(part="id", mine=True).execute().get("items", [])
+    if not any(c["id"] == RULEBALL_ID for c in chans):
+        raise RuntimeError("le jeton RULEBALL_YOUTUBE_REFRESH_TOKEN n'est pas celui de RuleBall")
+    body = {
+        "snippet": {"title": title, "description": desc, "tags": TAGS, "categoryId": "24",
+                    "defaultLanguage": "en", "defaultAudioLanguage": "zxx"},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": False, "embeddable": True},
+    }
+    media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    return resp["id"]
+
+
+def summary(text: str) -> None:
+    print(text)
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if p:
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slot", default="auto", help="0, 1, 2 ou auto (selon l'heure UTC)")
+    ap.add_argument("--dry-run", action="store_true", help="rendre et vérifier sans publier")
+    ap.add_argument("--out", type=Path, default=Path("out/ruleball"))
+    ap.add_argument("--episode", type=int, help="forcer le numéro d'épisode (vérification avec --dry-run)")
+    a = ap.parse_args()
+    now = dt.datetime.now(dt.timezone.utc)
+    if a.slot == "auto":
+        slot = SLOT_HOURS_UTC.get(now.hour, min(SLOT_HOURS_UTC.items(), key=lambda kv: abs(kv[0] - now.hour))[1])
+    else:
+        slot = int(a.slot)
+    fmt = FORMATS[slot]
+    history = load_history()
+    today = now.date().isoformat()
+    if not a.dry_run and any(e.get("date") == today and e.get("slot") == slot for e in history["episodes"]):
+        summary(f"Créneau {slot} déjà publié aujourd'hui : rien à faire.")
+        return 0
+    episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
+    rule_key = pick_rule(fmt, history)
+    a.out.mkdir(parents=True, exist_ok=True)
+    video = a.out / f"ep{episode}_{fmt}_{rule_key}.mp4"
+    summary(f"## RuleBall ép. {episode} : {fmt} / règle {rule_key}")
+    info = produce(fmt, rule_key, episode, video)
+    title, desc = metadata(fmt, rule_key, episode, info)
+    problems = check_video(video)
+    contact_sheet(video, video.with_suffix(".jpg"))
+    summary(f"Titre : {title}\n\nInfos : {info}")
+    if problems:
+        summary("❌ Vérification échouée : " + " ; ".join(problems))
+        return 1
+    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
+    if a.dry_run:
+        return 0
+    vid = upload(video, title, desc)
+    summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
+    history["episodes"].append({"ep": episode, "date": today, "slot": slot, "format": fmt, "rule": rule_key,
+                                "seed": info["seed"], "video_id": vid, "title": title})
+    save_history(history)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

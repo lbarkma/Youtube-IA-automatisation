@@ -1,0 +1,74 @@
+name: RuleBall quotidien (3 Shorts/jour)
+
+# 3 créneaux par jour (heure de Paris en hiver) : 12 h « Can it escape? », 17 h « Every bounce = +1 ball »,
+# 20 h « Which color wins? ». Chaque créneau a un cron de secours 40 min plus tard (GitHub saute parfois
+# un cron) : l'historique empêche toute double publication.
+on:
+  schedule:
+    - cron: "0 11 * * *"
+    - cron: "40 11 * * *"
+    - cron: "0 16 * * *"
+    - cron: "40 16 * * *"
+    - cron: "0 19 * * *"
+    - cron: "40 19 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "0 = escape, 1 = multiply, 2 = colors"
+        required: true
+        default: "0"
+      dry_run:
+        description: "Rendre sans publier"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ruleball
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-inter
+      - run: pip install -r requirements.txt -r simu/requirements.txt
+      - name: Créneau
+        id: slot
+        run: |
+          case "${{ github.event.schedule }}" in
+            "0 11 * * *"|"40 11 * * *") echo "slot=0" >> "$GITHUB_OUTPUT" ;;
+            "0 16 * * *"|"40 16 * * *") echo "slot=1" >> "$GITHUB_OUTPUT" ;;
+            "0 19 * * *"|"40 19 * * *") echo "slot=2" >> "$GITHUB_OUTPUT" ;;
+            *) echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - name: Rendu, vérification et publication
+        env:
+          PYTHONPATH: .
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          RULEBALL_YOUTUBE_REFRESH_TOKEN: ${{ secrets.RULEBALL_YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python -m simu.ruleball --slot ${{ steps.slot.outputs.slot }} ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ruleball-${{ github.run_id }}
+          path: out/ruleball/
+          retention-days: 7
+      - name: Enregistrer l'historique
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add simu/ruleball_history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "RuleBall : historique des épisodes"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((i * 5)); done

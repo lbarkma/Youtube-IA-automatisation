@@ -51,6 +51,12 @@ class Rules:
     bounce_cost: float = 0.25
     escape_bonus: float = 3.0
     max_time: float = 75.0
+    # règle de l'épisode : clock = chrono ; grow = la balle grossit ; gap = les ouvertures rétrécissent
+    mode: str = "clock"
+    grow_step: float = 1.8     # px de rayon par rebond (grow)
+    grow_back: float = 14.0    # px rendus à chaque anneau franchi (grow)
+    gap_step: float = 1.0      # degrés perdus par rebond (gap)
+    gap_back: float = 12.0     # degrés rendus à chaque anneau franchi (gap)
 
 
 @dataclass
@@ -67,11 +73,16 @@ class Event:
 class Result:
     seed: int
     events: list = field(default_factory=list)
-    frames: list = field(default_factory=list)  # (x, y, clock, broken, angles)
+    frames: list = field(default_factory=list)  # (x, y, clock, broken, angles, ball_r, gap)
     outcome: str = "lose"
     end_t: float = 0.0
     min_clock: float = 99.0
     final_clock: float = 0.0
+
+
+def slack_deg(br: float, gap: float, R: float) -> float:
+    """Marge (degrés) entre l'ouverture et la taille de la balle : <= 0 = la balle ne passe plus."""
+    return math.degrees(gap / 2 - math.asin(min(1.0, br / R)) * 0.6)
 
 
 def simulate(seed: int, rules: Rules, record: bool = True) -> Result:
@@ -82,6 +93,8 @@ def simulate(seed: int, rules: Rules, record: bool = True) -> Result:
     angle = [rng.uniform(0, 2 * math.pi) for _ in range(n)]
     omega = [(1 if i % 2 == 0 else -1) * rng.uniform(0.9, 1.6) for i in range(n)]
     gap = math.radians(rules.gap_deg)
+    br = rules.ball_r
+    clocked = rules.mode == "clock"
     x, y = CX + rng.uniform(-20, 20), CY - 20
     a = rng.uniform(0, 2 * math.pi)
     sp = rng.uniform(rules.speed_min, rules.speed_max) * 0.8
@@ -98,7 +111,7 @@ def simulate(seed: int, rules: Rules, record: bool = True) -> Result:
             pass
         for _ in range(SUB):
             t += dt
-            if ended_at is None:
+            if ended_at is None and clocked:
                 clock -= dt
             for i in range(n):
                 angle[i] = (angle[i] + omega[i] * dt) % (2 * math.pi)
@@ -115,23 +128,28 @@ def simulate(seed: int, rules: Rules, record: bool = True) -> Result:
                 R = radii[broken]
                 dx, dy = x - CX, y - CY
                 d = math.hypot(dx, dy) or 1e-6
-                if d + rules.ball_r >= R - rules.thickness / 2:
+                if d + br >= R - rules.thickness / 2:
                     th = math.atan2(dy, dx) % (2 * math.pi)
                     rel = (th - angle[broken] + math.pi) % (2 * math.pi) - math.pi
-                    ang_ball = math.asin(min(1.0, rules.ball_r / R))
+                    ang_ball = math.asin(min(1.0, br / R))
                     in_gap = abs(rel) < gap / 2 - ang_ball * 0.6
                     if in_gap:
-                        if d - rules.ball_r > R + rules.thickness / 2:
+                        if d - br > R + rules.thickness / 2:
                             last = broken == n - 1  # le dernier anneau = victoire, pas de bonus
                             res.events.append(Event(t, "escape", broken, x, y, 0 if last else rules.escape_bonus))
                             if not last:
-                                clock += rules.escape_bonus
-                                next_tick = math.floor(clock)
+                                if rules.mode == "clock":
+                                    clock += rules.escape_bonus
+                                    next_tick = math.floor(clock)
+                                elif rules.mode == "grow":
+                                    br = max(rules.ball_r, br - rules.grow_back)
+                                else:
+                                    gap = min(math.radians(rules.gap_deg), gap + math.radians(rules.gap_back))
                             broken += 1
                             if broken == n:
                                 res.events.append(Event(t, "win", broken, x, y, clock))
                                 res.outcome = "win"
-                                res.final_clock = clock
+                                res.final_clock = clock if clocked else slack_deg(br, gap, radii[-1])
                                 ended_at = t
                     else:
                         nx, ny = dx / d, dy / d
@@ -147,12 +165,25 @@ def simulate(seed: int, rules: Rules, record: bool = True) -> Result:
                             s = math.hypot(vx, vy)
                             target = min(max(s, rules.speed_min), rules.speed_max)
                             vx, vy = vx / s * target, vy / s * target
-                            clock -= rules.bounce_cost
+                            if rules.mode == "clock":
+                                clock -= rules.bounce_cost
+                            elif rules.mode == "grow":
+                                br += rules.grow_step
+                            else:
+                                gap = max(0.0, gap - math.radians(rules.gap_step))
                             res.events.append(Event(t, "bounce", broken, x, y, rules.bounce_cost))
-                        pen = d + rules.ball_r - (R - rules.thickness / 2)
+                        pen = d + br - (R - rules.thickness / 2)
                         x -= nx * pen
                         y -= ny * pen
-            if ended_at is None:
+            if ended_at is None and not clocked and broken < n:
+                sl = slack_deg(br, gap, radii[broken])
+                full = slack_deg(rules.ball_r, math.radians(rules.gap_deg), radii[broken])
+                res.min_clock = min(res.min_clock, sl / full)  # marge relative (1 = pleine, 0 = bloquée)
+                if sl <= 0:
+                    res.events.append(Event(t, "lose", broken, x, y, 0))
+                    res.outcome = "lose"
+                    ended_at = t
+            if ended_at is None and clocked:
                 while clock < next_tick and next_tick >= 0:
                     if next_tick <= 5:
                         res.events.append(Event(t, "tick", value=next_tick))
@@ -165,7 +196,7 @@ def simulate(seed: int, rules: Rules, record: bool = True) -> Result:
                     ended_at = t
         frame += 1
         if record:
-            res.frames.append((x, y, clock, broken, list(angle)))
+            res.frames.append((x, y, clock, broken, list(angle), br, gap))
         if ended_at is not None and t - ended_at > 2.8:
             break
         if t > rules.max_time:
@@ -175,12 +206,17 @@ def simulate(seed: int, rules: Rules, record: bool = True) -> Result:
     return res
 
 
-def score(res: Result) -> float:
+def score(res: Result, rules: Rules | None = None) -> float:
     """Plus c'est haut, meilleur est le Short : victoire serrée, durée 28-45 s, frayeur au milieu."""
     if res.outcome != "win":
         return -1
     s = 0.0
-    if 0.05 < res.final_clock < 1.0:
+    if rules is not None and rules.mode != "clock":
+        # grow / gap : il faut une frayeur (jauge « ROOM LEFT » descendue sous 60 %)
+        if res.min_clock > 0.6:
+            return -1
+        s += 10 - res.min_clock * 10
+    elif 0.05 < res.final_clock < 1.0:
         s += 10 - res.final_clock * 5
     else:
         return -1
@@ -188,10 +224,11 @@ def score(res: Result) -> float:
         s += 5
     elif res.end_t < 22 or res.end_t > 50:
         return -1
-    s += max(0, 3 - res.min_clock) * 2  # frayeurs : le chrono est descendu très bas
+    if rules is None or rules.mode == "clock":
+        s += max(0, 3 - res.min_clock) * 2  # frayeurs : le chrono est descendu très bas
     esc = [0.0] + [e.t for e in res.events if e.kind == "escape"]
     longest = max(b - a for a, b in zip(esc, esc[1:]))
-    if longest > 7:  # pas de long passage sans anneau cassé
+    if longest > (7 if rules is None or rules.mode == "clock" else 9):  # pas de long passage sans anneau cassé
         return -1
     s -= max(0, longest - 4)
     return s
@@ -201,7 +238,7 @@ def search(n: int, rules: Rules, start: int = 1):
     out = []
     for seed in range(start, start + n):
         r = simulate(seed, rules, record=False)
-        sc = score(r)
+        sc = score(r, rules)
         if sc > 0:
             out.append((sc, seed, r.end_t, r.final_clock, r.min_clock))
     out.sort(reverse=True)
@@ -270,7 +307,8 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
     flash = 0.0
     shake = 0.0
     end_frame = None
-    for fi, (x, y, clock, broken, angles) in enumerate(res.frames):
+    clocked = rules.mode == "clock"
+    for fi, (x, y, clock, broken, angles, br, gap) in enumerate(res.frames):
         t = fi / FPS
         for e in ev_by_frame.get(fi, []):
             if e.kind == "escape":
@@ -284,11 +322,12 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
                     parts.append([CX + R * math.cos(th), CY + R * math.sin(th),
                                   math.cos(th) * spd + rng.uniform(-80, 80), math.sin(th) * spd - 200,
                                   1.0, *col, rng.uniform(4, 10)])
-                if e.value:
-                    pops.append([t, CX, CY - radii[-1] - 45, f"+{e.value:g}s", (0.3, 1, 0.5)])
+                if e.value and e.ring < n - 1:
+                    label = {"clock": f"+{e.value:g}s", "grow": "SHRINK!", "gap": "WIDER!"}[rules.mode]
+                    pops.append([t, CX, CY - radii[-1] - 45, label, (0.3, 1, 0.5)])
                 flash = 0.35
                 shake = 10
-            elif e.kind == "bounce":
+            elif e.kind == "bounce" and clocked:
                 pops.append([t, e.x, e.y - 50, f"-{rules.bounce_cost:g}s", (1, 0.35, 0.35)])
             elif e.kind in ("win", "lose"):
                 end_frame = fi
@@ -299,7 +338,11 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
         sy = rng.uniform(-shake, shake) if shake > 0.5 else 0
         shake *= 0.85
         grad = cairo.RadialGradient(CX, CY, 50, CX, CY, 1100)
-        danger = max(0.0, min(1.0, (3.0 - clock) / 3.0)) if end_frame is None else 0
+        if clocked:
+            danger = max(0.0, min(1.0, (3.0 - clock) / 3.0)) if end_frame is None else 0
+        else:
+            sl = slack_deg(br, gap, radii[min(broken, n - 1)])
+            danger = max(0.0, min(1.0, (6.0 - sl) / 6.0)) if end_frame is None else 0
         grad.add_color_stop_rgb(0, 0.07 + 0.25 * danger, 0.06, 0.13 - 0.05 * danger)
         grad.add_color_stop_rgb(1, 0.01, 0.01, 0.03)
         ctx.set_source(grad)
@@ -341,13 +384,13 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
         for k, (tx_, ty_) in enumerate(trail[:-1]):
             al = (k + 1) / len(trail) * 0.35
             ctx.set_source_rgba(1, 1, 1, al)
-            ctx.new_sub_path(); ctx.arc(tx_, ty_, rules.ball_r * (0.4 + 0.6 * (k + 1) / len(trail)), 0, 2 * math.pi)
+            ctx.new_sub_path(); ctx.arc(tx_, ty_, br * (0.4 + 0.6 * (k + 1) / len(trail)), 0, 2 * math.pi)
             ctx.fill()
-        g2 = cairo.RadialGradient(x - 6, y - 6, 2, x, y, rules.ball_r)
+        g2 = cairo.RadialGradient(x - 6, y - 6, 2, x, y, br)
         g2.add_color_stop_rgb(0, 1, 1, 1)
         g2.add_color_stop_rgb(1, 0.82, 0.86, 1)
         ctx.set_source(g2)
-        ctx.new_sub_path(); ctx.arc(x, y, rules.ball_r, 0, 2 * math.pi)
+        ctx.new_sub_path(); ctx.arc(x, y, br, 0, 2 * math.pi)
         ctx.fill()
         ctx.restore()
         # pop-ups
@@ -362,32 +405,52 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
         pops = keep
         # interface
         text(ctx, "CAN IT ESCAPE", W / 2, 205, 84, outline=10)
-        text(ctx, "BEFORE 0?", W / 2, 300, 84, (1, 0.85, 0.2), outline=10)
-        text(ctx, f"BOUNCE  -{rules.bounce_cost:g}s", W / 2 - 230, 385, 40, (1, 0.45, 0.45), outline=6)
-        text(ctx, f"ESCAPE  +{rules.escape_bonus:g}s", W / 2 + 230, 385, 40, (0.4, 1, 0.55), outline=6)
-        # chrono
-        c = max(0.0, clock)
-        if c > 5:
-            ccol = (1, 1, 1)
-        elif c > 2:
-            ccol = (1, 0.8, 0.2)
+        if clocked:
+            text(ctx, "BEFORE 0?", W / 2, 300, 84, (1, 0.85, 0.2), outline=10)
+            text(ctx, f"BOUNCE  -{rules.bounce_cost:g}s", W / 2 - 230, 385, 40, (1, 0.45, 0.45), outline=6)
+            text(ctx, f"ESCAPE  +{rules.escape_bonus:g}s", W / 2 + 230, 385, 40, (0.4, 1, 0.55), outline=6)
+            c = max(0.0, clock)
+            if c > 5:
+                ccol = (1, 1, 1)
+            elif c > 2:
+                ccol = (1, 0.8, 0.2)
+            else:
+                ccol = (1, 0.25, 0.25)
+            pulse = 1.0
+            if c <= 3 and end_frame is None:
+                pulse = 1 + 0.08 * abs(math.sin(t * math.pi * 4))
+            text(ctx, f"{c:0.2f}" if c < 1 else f"{c:0.1f}", W / 2, 1600, 190 * pulse, ccol, outline=12)
         else:
-            ccol = (1, 0.25, 0.25)
-        pulse = 1.0
-        if c <= 3 and end_frame is None:
-            pulse = 1 + 0.08 * abs(math.sin(t * math.pi * 4))
-        text(ctx, f"{c:0.2f}" if c < 1 else f"{c:0.1f}", W / 2, 1600, 190 * pulse, ccol, outline=12)
+            q = "BEFORE IT'S TOO BIG?" if rules.mode == "grow" else "BEFORE THE GAPS CLOSE?"
+            l1 = "BOUNCE = BIGGER" if rules.mode == "grow" else "BOUNCE = GAPS SHRINK"
+            l2 = "ESCAPE = SMALLER" if rules.mode == "grow" else "ESCAPE = GAPS WIDEN"
+            text(ctx, q, W / 2, 300, 74, (1, 0.85, 0.2), outline=10)
+            text(ctx, l1, W / 2 - 240, 385, 38, (1, 0.45, 0.45), outline=6)
+            text(ctx, l2, W / 2 + 240, 385, 38, (0.4, 1, 0.55), outline=6)
+            # jauge « ROOM LEFT » : marge entre la balle et l'ouverture
+            sl = max(0.0, slack_deg(br, gap, radii[min(broken, n - 1)]))
+            full = slack_deg(rules.ball_r, math.radians(rules.gap_deg), radii[min(broken, n - 1)])
+            frac = max(0.0, min(1.0, sl / full)) if full > 0 else 0
+            bx, by, bw, bh = W / 2 - 330, 1505, 660, 46
+            ctx.set_source_rgba(1, 1, 1, 0.15); ctx.rectangle(bx, by, bw, bh); ctx.fill()
+            gcol = (0.4, 1, 0.55) if frac > 0.5 else (1, 0.8, 0.2) if frac > 0.2 else (1, 0.25, 0.25)
+            ctx.set_source_rgb(*gcol); ctx.rectangle(bx, by, bw * frac, bh); ctx.fill()
+            text(ctx, "ROOM LEFT", W / 2, 1610, 64, gcol, outline=8)
         text(ctx, f"RINGS LEFT: {n - broken}", W / 2, 1700, 48, (0.85, 0.85, 0.95), outline=6)
         if end_frame is not None and fi >= end_frame:
             age = (fi - end_frame) / FPS
             if res.outcome == "win":
                 s = min(1.0, age * 4)
                 text(ctx, "ESCAPED!", W / 2, CY + 40, 150 * (0.6 + 0.4 * s), (0.4, 1, 0.55), outline=14)
-                text(ctx, f"with {res.final_clock:0.2f}s left", W / 2, CY + 140, 60, outline=8)
+                if clocked:
+                    text(ctx, f"with {res.final_clock:0.2f}s left", W / 2, CY + 140, 60, outline=8)
+                else:
+                    text(ctx, "just in time!", W / 2, CY + 140, 60, outline=8)
                 if age > 1.2:
                     text(ctx, "Next episode: new rule", W / 2, 1810, 46, (1, 0.85, 0.2), outline=6)
             else:
-                text(ctx, "TIME'S UP", W / 2, CY + 40, 150, (1, 0.3, 0.3), outline=14)
+                lose = {"clock": "TIME'S UP", "grow": "TOO BIG!", "gap": "STUCK!"}[rules.mode]
+                text(ctx, lose, W / 2, CY + 40, 150, (1, 0.3, 0.3), outline=14)
         text(ctx, f"EP. {episode}", 70, 110, 38, (0.75, 0.75, 0.85), align="left", outline=5)
         if flash > 0.01:
             ctx.set_source_rgba(1, 1, 1, flash)
