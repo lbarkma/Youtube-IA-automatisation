@@ -1,0 +1,32 @@
+SHORT (fichier short.mp4)
+------------------------------------------------------------
+TITRE :
+What if you NEVER slept again? 😳 #Shorts
+
+DESCRIPTION :
+What If You Never Needed to Sleep Again?
+
+#Shorts
+
+TAGS (séparés par des virgules) :
+what if, what if you never slept, never sleep again, no sleep, sleep, insomnia, what if scenario, hypothetical, superpower, 3 AM, storytime, animation, shorts, ifstorm
+
+« Contenu modifié ou synthétique » = Non (animation non réaliste).
+
+>>> VERSION FR (même vidéo, 2e langue)
+
+TITRE FR :
+Et si tu ne dormais PLUS JAMAIS ? #Shorts
+
+DESCRIPTION FR :
+Et si tu ne dormais plus jamais ?
+
+#Shorts
+
+À FAIRE DANS YOUTUBE STUDIO, une fois la vidéo importée (en privé ou programmée, avant de publier) :
+1. Détails : « Langue de la vidéo » = Anglais. « Contenu modifié ou synthétique » = Non.
+2. Menu de gauche « Langues » > « Ajouter une langue » > Français.
+3. Ligne Français, colonne « Titre et description » > « Ajouter » : colle TITRE FR et DESCRIPTION FR ci-dessus > Publier.
+4. Ligne Français, colonne « Doublage » (ou « Audio ») > « Ajouter » > importe audio_fr_short.mp3 > Publier. Le fichier dure exactement comme la vidéo (voix, musique et bruitages compris).
+5. Ligne Français, colonne « Sous-titres » > « Ajouter » > « Importer un fichier » > « Avec minutage » > sous-titres_fr_short.srt. Fais de même pour la langue Anglais avec sous-titres_en_short.srt.
+Si la colonne « Doublage » n'apparaît pas, la fonction audio multilingue n'est pas encore ouverte sur la chaîne (Studio > Paramètres > Chaîne > Éligibilité aux fonctionnalités : activer les fonctionnalités avancées) : publie quand même, la piste pourra être ajoutée plus tard.

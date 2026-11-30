@@ -1,0 +1,1055 @@
+{
+  "question": "What If You Never Needed to Sleep Again?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "What if you never needed to sleep again? It's 3 AM, and you just cleaned your entire room.",
+      "shots": [
+        {
+          "says": "What if you never needed",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "trash",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "3:00 AM"
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 19H",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "It's 3 AM, and you",
+          "bg": "bedroom",
+          "framing": "insert",
+          "camera": "static",
+          "mood": "night",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "pop",
+              "count": 1,
+              "label": "3:00 AM"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 20H",
+          "sfx": [
+            "tick"
+          ]
+        }
+      ],
+      "keywords": [
+        "sleep",
+        "3 AM"
+      ]
+    },
+    {
+      "narration": "Your mom walks in, frozen: « [FA] Who are you? Where's my kid? »",
+      "shots": [
+        {
+          "says": "Your mom walks in, frozen:",
+          "bg": "living_room",
+          "framing": "medium",
+          "camera": "pan_left",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "shock",
+              "pos": "right",
+              "facing": "auto",
+              "move": "enter_right",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "lamp",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 21H",
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "says": "Who are you? Where's my",
+          "bg": "bedroom",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "shock",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 22H",
+          "sfx": [
+            "ooh"
+          ]
+        }
+      ],
+      "keywords": [
+        "frozen"
+      ]
+    },
+    {
+      "narration": "Night one, you finish all your homework. Night two, a whole series. Night three, you learn guitar.",
+      "shots": [
+        {
+          "says": "Night one, you finish all",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "write",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "on_desk",
+              "count": 3,
+              "label": "DONE"
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 40H",
+          "sfx": [
+            "type"
+          ]
+        },
+        {
+          "says": "Night two, a whole series.",
+          "bg": "living_room",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "sister",
+              "action": "sleep",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "tv",
+              "place": "wall",
+              "count": 1,
+              "label": "EP. 64"
+            },
+            {
+              "name": "sofa",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 64H",
+          "sfx": [
+            "crunch"
+          ]
+        },
+        {
+          "says": "Night three, you learn guitar.",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "guitar",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 88H",
+          "sfx": [
+            "impact"
+          ]
+        }
+      ],
+      "keywords": [
+        "homework",
+        "guitar"
+      ]
+    },
+    {
+      "narration": "At school, you answer everything. Your teacher squints: « [H] Did you... actually study? » Yes. You studied everything.",
+      "shots": [
+        {
+          "says": "At school, you answer everything.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "point",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "girl",
+              "action": "shock",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "shock",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "on_desk",
+              "count": 1,
+              "label": "20/20"
+            }
+          ],
+          "fx": [
+            "idea"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 100H",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "says": "Your teacher squints:",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "think",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 101H",
+          "sfx": []
+        },
+        {
+          "says": "Yes. You studied everything.",
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "friend",
+              "action": "shock",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 102H",
+          "sfx": [
+            "sparkle"
+          ]
+        }
+      ],
+      "keywords": [
+        "everything"
+      ]
+    },
+    {
+      "narration": "Day ten. You've gained eighty hours. Eight per day... that's four extra months a year!",
+      "shots": [
+        {
+          "says": "Day ten. You've gained eighty",
+          "bg": "black",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "80H",
+          "label": "",
+          "tag": "AWAKE: 240H",
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "says": "Eight per day... that's four",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "shrug",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "calendar",
+              "place": "wall",
+              "count": 1,
+              "label": "+4 MONTHS"
+            }
+          ],
+          "fx": [
+            "confetti"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 241H",
+          "sfx": [
+            "cash"
+          ]
+        }
+      ],
+      "keywords": [
+        "eighty hours",
+        "four extra months"
+      ]
+    },
+    {
+      "narration": "But here's the twist. Nights get lonely. Everyone's asleep. Even your cat snores. No one to talk to.",
+      "shots": [
+        {
+          "says": "But here's the twist.",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 300H",
+          "sfx": [
+            "scratch"
+          ]
+        },
+        {
+          "says": "Nights get lonely. Everyone's asleep.",
+          "bg": "living_room",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sad",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "sleep",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "sleep",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "sofa",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 310H",
+          "sfx": [
+            "wind"
+          ]
+        },
+        {
+          "says": "Even your cat snores.",
+          "bg": "living_room",
+          "framing": "insert",
+          "camera": "static",
+          "mood": "night",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cat",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 311H",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "twist",
+        "lonely"
+      ]
+    },
+    {
+      "narration": "You text your best friend at 4 AM. « [G] Bro. Go. To. Sleep. » You literally can't.",
+      "shots": [
+        {
+          "says": "You text your best friend",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "phone",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "phone",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "4:00 AM"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 400H",
+          "sfx": [
+            "notif"
+          ]
+        },
+        {
+          "says": "Bro. Go. To. Sleep.",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "friend",
+              "action": "angry",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "phone",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 401H",
+          "sfx": [
+            "notif"
+          ]
+        },
+        {
+          "says": "You literally can't.",
+          "bg": "kitchen",
+          "framing": "extreme",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "tired",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 402H",
+          "sfx": [
+            "tick"
+          ]
+        }
+      ],
+      "keywords": [
+        "4 AM",
+        "can't"
+      ]
+    },
+    {
+      "narration": "Day thirty. So bored, you walk the empty streets at night. The neighbor screams.",
+      "shots": [
+        {
+          "says": "Day thirty. So bored, you",
+          "bg": "street",
+          "framing": "medium",
+          "camera": "scroll",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "neighbor",
+              "action": "idle",
+              "pos": "far_right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 720H",
+          "sfx": [
+            "wind"
+          ]
+        },
+        {
+          "says": "The neighbor screams.",
+          "bg": "street",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "wave",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "neighbor",
+              "action": "scared",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 721H",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "screams"
+      ]
+    },
+    {
+      "narration": "Would you take this power? YES or NO? Because it's 3 AM... and you just cleaned your room. Again.",
+      "shots": [
+        {
+          "says": "Would you take this power?",
+          "bg": "living_room",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 722H",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Because it's 3 AM...",
+          "bg": "bedroom",
+          "framing": "insert",
+          "camera": "static",
+          "mood": "night",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "pop",
+              "count": 1,
+              "label": "3:00 AM"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 723H",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "and you just cleaned your",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "trash",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "3:00 AM"
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "AWAKE: 724H",
+          "sfx": [
+            "sparkle"
+          ]
+        }
+      ],
+      "keywords": [
+        "YES",
+        "NO",
+        "Again"
+      ]
+    }
+  ],
+  "youtube_title": "What If You Never Needed to Sleep Again?",
+  "youtube_description": "You stop sleeping. Forever. At first it's pure genius mode: homework, a whole series and guitar, all done by 3 AM. Then the nights get very, very lonely. Would you take this power?\n\n0:00 Intro\n#whatif #sleep #shorts",
+  "tags": [
+    "what if",
+    "what if you never slept",
+    "never sleep again",
+    "no sleep",
+    "sleep",
+    "insomnia",
+    "what if scenario",
+    "hypothetical",
+    "superpower",
+    "3 AM",
+    "storytime",
+    "animation",
+    "shorts",
+    "ifstorm"
+  ],
+  "short_title": "What if you NEVER slept again? 😳 #Shorts",
+  "thumbnail_text": "I NEVER SLEEP",
+  "thumbnail_thoughts": [
+    "WHO ARE YOU?"
+  ],
+  "thumbnail_prompt": "Viral 'What if' cartoon thumbnail, saturated colors, high contrast. On the LEFT, the hero in close-up, a teen in a teal hoodie, huge wide-open bloodshot eyes, giant grin, sweat drops, standing in a sparkling spotless bedroom at night, a glowing alarm clock beside him. On the RIGHT, his mom in close-up, a woman in her forties with messy brown hair in a bun, wearing a fully covered fluffy blue bathrobe over pajamas, holding a mug, jaw dropped in exaggerated shock. One empty white thought bubble above the mom. Dramatic blue moonlight, glowing sparkles around the clean room. No text in the image.",
+  "thumbnail_other_label": "YOUR MOM",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "static",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "celebrate",
+        "pos": "left",
+        "facing": "auto",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "mom",
+        "action": "shock",
+        "pos": "right",
+        "facing": "auto",
+        "move": "",
+        "holding": "cup",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [
+      {
+        "name": "alarm_clock",
+        "place": "pop",
+        "count": 1,
+        "label": "3:00 AM"
+      }
+    ],
+    "fx": [
+      "stars"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "What if you could hear everyone's thoughts?"
+}
