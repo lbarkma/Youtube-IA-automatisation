@@ -7,6 +7,19 @@
    "shots": [
     {
      "says": "",
+     "bg": "black",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "heart_monitor",
+       "place": "big"
+      }
+     ],
+     "mood": "night"
+    },
+    {
+     "says": "Ce matin",
      "bg": "slum_bedroom",
      "framing": "closeup",
      "chars": [
@@ -18,26 +31,23 @@
      "fx": [
       "zzz"
      ],
-     "camera": "zoom_in",
+     "camera": "zoom_out",
      "tag": "JOUR 1 · 7h12"
     },
     {
-     "says": "Ce matin",
+     "says": "tu te réveilles",
      "bg": "slum_bedroom",
-     "framing": "wide",
+     "framing": "closeup",
      "chars": [
       {
        "role": "wreck",
-       "action": "sleep"
+       "action": "lie_awake"
       }
      ],
-     "items": [
-      {
-       "name": "beer_cans",
-       "place": "ground"
-      }
+     "fx": [
+      "exclamation"
      ],
-     "camera": "zoom_out",
+     "camera": "shake",
      "tag": "JOUR 1 · 7h12"
     },
     {
@@ -234,17 +244,24 @@
     {
      "says": "le ventre",
      "bg": "slum_bedroom",
-     "framing": "medium",
+     "framing": "wide",
      "chars": [
       {
        "role": "poor_mom",
-       "action": "tremble"
+       "action": "tremble",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "sad",
+       "pos": "right"
       }
      ],
      "fx": [
       "growl"
      ],
-     "tag": "JOUR 1 · 7h12"
+     "tag": "JOUR 1 · 7h12",
+     "focus": 0
     },
     {
      "says": "gargouille",
@@ -421,7 +438,7 @@
    ]
   },
   {
-   "narration": "« [FA] Il va encore acheter ses bières… Tout va bien, mon cœur. » Dans sa tête : « [FA] Demain matin, on part. Même pour dormir dans la rue. »",
+   "narration": "« [FA] Il va encore acheter ses bières… Tout va bien, mon cœur. » Dans sa tête : « [FA] Demain matin, on s'en va. Même s'il faut dormir dans la rue. »",
    "shots": [
     {
      "says": "Il va encore",
@@ -464,7 +481,7 @@
        "action": "think"
       }
      ],
-     "thought": "ON PART",
+     "thought": "ON S'EN VA",
      "tag": "POCHE : 4,20 €"
     },
     {
@@ -535,7 +552,7 @@
      "items": [
       {
        "name": "bread_basket",
-       "place": "big"
+       "place": "ground"
       }
      ],
      "tag": "POCHE : 4,20 €"
@@ -610,12 +627,13 @@
        "place": "hand"
       }
      ],
-     "tag": "POCHE : 1,10 €"
+     "tag": "POCHE : 1,10 €",
+     "focus": 1
     },
     {
      "says": "Vite, fais semblant",
      "bg": "slum_bedroom",
-     "framing": "medium",
+     "framing": "wide",
      "chars": [
       {
        "role": "poor_mom",
@@ -641,9 +659,10 @@
      "chars": [
       {
        "role": "thin_girl",
-       "action": "lie"
+       "action": "lie_sad"
       }
      ],
+     "camera": "zoom_in",
      "tag": "POCHE : 1,10 €"
     },
     {
@@ -653,7 +672,7 @@
      "chars": [
       {
        "role": "poor_mom",
-       "action": "lie"
+       "action": "lie_sad"
       }
      ],
      "tag": "POCHE : 1,10 €"
@@ -665,7 +684,7 @@
      "chars": [
       {
        "role": "poor_mom",
-       "action": "cry"
+       "action": "lie_cry"
       }
      ],
      "camera": "zoom_in",
@@ -853,7 +872,7 @@
      "items": [
       {
        "name": "duffel_bag",
-       "place": "big"
+       "place": "ground"
       }
      ],
      "camera": "zoom_in",
@@ -876,7 +895,7 @@
      "items": [
       {
        "name": "duffel_bag",
-       "place": "big"
+       "place": "ground"
       }
      ],
      "label": "DEMAIN / À L'AUBE",
