@@ -1,7 +1,7 @@
 {
   "question": "Et si tu pouvais figer le temps en claquant des doigts ?",
   "title": "Et si tu pouvais figer le temps en claquant des doigts ?",
-  "description": "",
+  "description": "\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
   "tags": [
     "et si",
     "superpouvoir",
@@ -17,17 +17,15 @@
   "next_episode": "Qui vous a donné ce pouvoir ?",
   "durations": {
     "long": 0,
-    "short": 46.3
+    "short": 58.3
   },
   "files": {
     "long": null,
     "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/short3d_figer_temps/short.mp4",
-    "thumbnail": null
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/short3d_figer_temps/miniature.jpg"
   },
   "dry_run": false,
   "mode": "manual",
-  "language": "en",
-  "dub_error": "ANTHROPIC_API_KEY manquant (ou lance avec --dry-run).",
   "video_id": null,
   "short_id": null,
   "status": "manual_upload"

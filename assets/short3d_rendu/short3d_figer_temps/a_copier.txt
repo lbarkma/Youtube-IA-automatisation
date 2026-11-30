@@ -1,14 +1,16 @@
-SHORT (fichier short.mp4)
+SHORT 3D (fichier short-3d-figer-le-temps.mp4) — test de comparaison avec les Shorts 2D
 ------------------------------------------------------------
 TITRE :
 Et si tu pouvais figer le temps ? ⏸️ #Shorts
 
 DESCRIPTION :
-Et si tu pouvais figer le temps en claquant des doigts ?
+Et si tu pouvais figer le temps en claquant des doigts… et que ta crush pouvait le faire aussi ? 😳
+Abonne-toi pour la partie 2 : qui vous a donné ce pouvoir ?
 
-#Shorts
+#Shorts #EtSi #superpouvoir #crush #animation
 
 TAGS (séparés par des virgules) :
 et si, superpouvoir, figer le temps, arrêter le temps, crush, animation 3D, histoire, ifstorm
 
-« Contenu modifié ou synthétique » = Non (animation non réaliste).
+MINIATURE : miniature.jpg (ou miniature_b.jpg)
+Contenu modifié/synthétique (IA) : Oui. Public : pas pour les enfants. Langue : Français.
