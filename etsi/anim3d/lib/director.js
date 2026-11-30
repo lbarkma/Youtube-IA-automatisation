@@ -75,6 +75,9 @@ function buildShot(shot) {
     used.add(pos);
     const [x, z] = (info.slots && info.slots[pos]) || [0, 0];
     ch.slot = pos; ch.base = new THREE.Vector3(x, 0, z);
+    if (['sleep', 'lie'].includes(c.action) && info.bed) {   // couché : la position de base est sur le lit (caméra comprise)
+      const ly = specs.filter(o => ['sleep', 'lie'].includes(o.action)); const li = ly.indexOf(c);
+      ch.base.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + 0.55); }
     if (info.charScale) { ch.scale *= info.charScale; ch.root.scale.setScalar(ch.scale); }
     ch.seated = SITTING.has(c.action) || info.seated === true || (info.seated && info.seated[pos]);
     ch.action = c.action || 'idle'; ch.spec = c;

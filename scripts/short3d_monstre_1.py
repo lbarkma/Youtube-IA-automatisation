@@ -45,7 +45,7 @@ scenes = [
     ], ["Pardon papa"]),
     ("Ses bras sont si fins qu'on voit ses os. Et dans le silence, le ventre de ta femme gargouille.", [
         S("Ses bras", "slum_bedroom", "medium", [KID("sad")], camera="tilt_up", tag=J1),
-        S("le ventre", "slum_bedroom", "medium", [MOM("tremble")], fx=["growl"], tag=J1),
+        S("le ventre", "slum_bedroom", "wide", [MOM("tremble", pos="left"), KID("sad", pos="right")], fx=["growl"], tag=J1, focus=0),
         S("gargouille", "slum_bedroom", "closeup", [MOM("blush")], tag=J1),
     ], ["si fins", "gargouille"]),
     ("Tu ouvres le frigo. Vide. Juste des bières. Sous un torchon, un bout de pain dur, gardé pour quand tu dormirais.", [
@@ -72,16 +72,16 @@ scenes = [
     ("Au magasin, tu passes devant les bières. Du pain, des œufs, des tomates. Il te reste un euro dix.", [
         S("Au magasin", "grocery", "wide", [ME("walk", pos="right", move="enter_left")], camera="pan_left", tag=E420),
         S("devant les bières", "grocery", "insert", [], items=[{"name": "beer_fridge", "place": "ground"}], tag=E420),
-        S("Du pain", "grocery", "insert", [], items=[{"name": "bread_basket", "place": "big"}], tag=E420),
+        S("Du pain", "grocery", "insert", [], items=[{"name": "bread_basket", "place": "ground"}], tag=E420),
         S("des œufs", "grocery", "insert", [], items=[{"name": "egg_carton", "place": "big"}], tag=E420),
         S("des tomates", "grocery", "insert", [], items=[{"name": "tomatoes", "place": "big"}], tag=E420),
         S("Il te reste", "black", "wide", [], big="1,10 €", tag=E110),
     ], ["bières", "un euro dix"]),
     ("Tu rentres. « [FA] Vite, fais semblant de dormir. » « [F] Maman… j'ai trop faim… » « [FA] Dors, tu sentiras plus la faim. » Elle pleure en silence.", [
-        S("Tu rentres", "slum_bedroom", "wide", [ME("walk", move="enter_right"), MOM("shield", pos="left"), KID("cower", pos="far_left")], items=[{"name": "shopping_bag", "place": "hand"}], tag=E110),
-        S("Vite, fais semblant", "slum_bedroom", "medium", [MOM("lie", pos="left"), KID("lie", pos="right")], fx=["zzz"], tag=E110, focus=1),
-        S("Maman", "slum_bedroom", "closeup", [KID("lie")], tag=E110),
-        S("Dors, tu sentiras", "slum_bedroom", "closeup", [MOM("lie")], tag=E110),
+        S("Tu rentres", "slum_bedroom", "wide", [ME("walk", move="enter_right"), MOM("shield", pos="left"), KID("cower", pos="far_left")], items=[{"name": "shopping_bag", "place": "hand"}], tag=E110, focus=1),
+        S("Vite, fais semblant", "slum_bedroom", "wide", [MOM("lie", pos="left"), KID("lie", pos="right")], fx=["zzz"], tag=E110, focus=1),
+        S("Maman", "slum_bedroom", "closeup", [KID("sad")], camera="zoom_in", tag=E110),
+        S("Dors, tu sentiras", "slum_bedroom", "closeup", [MOM("sad")], tag=E110),
         S("Elle pleure", "slum_bedroom", "closeup", [MOM("cry")], camera="zoom_in", tag=E110),
     ], ["trop faim", "pleure en silence"]),
     ("Mais dans la cuisine, la poêle grésille. Une odeur d'œufs chauds envahit l'appartement.", [
@@ -98,10 +98,10 @@ scenes = [
     ("Derrière la vitre, la petite dévore. Ta femme te fixe sans comprendre… et prépare un sac en cachette.", [
         S("Derrière la vitre", "slum_living", "medium", [KID("devour")], items=[{"name": "plate_eggs", "place": "on_table"}], fx=["sparkle"], tag=E110),
         S("Ta femme te fixe", "slum_living", "closeup", [MOM("tremble")], thought="?", tag=E110),
-        S("et prépare un sac", "slum_bedroom", "insert", [], items=[{"name": "duffel_bag", "place": "big"}], camera="zoom_in", tag=E110),
+        S("et prépare un sac", "slum_bedroom", "insert", [], items=[{"name": "duffel_bag", "place": "ground"}], camera="zoom_in", tag=E110),
     ], ["dévore", "en cachette"]),
     ("Elle part demain à l'aube. Et toi, tu n'en sais rien. Elle doit partir… ou te laisser une chance ? Et vous, quel choix feriez-vous ?", [
-        S("Elle part demain", "slum_bedroom", "insert", [], items=[{"name": "duffel_bag", "place": "big"}], label="DEMAIN / À L'AUBE", tag=E110),
+        S("Elle part demain", "slum_bedroom", "insert", [], items=[{"name": "duffel_bag", "place": "ground"}], label="DEMAIN / À L'AUBE", tag=E110),
         S("Et toi", "balcony", "closeup", [ME("sad")], camera="zoom_out", tag=E110),
         S("Elle doit partir", "slum_living", "closeup", [MOM("sad")], camera="zoom_in", tag=E110),
         S("Et vous", "slum_living", "wide", [MOM("tremble", pos="left"), KID("devour", pos="right")], thought="?", tag=E110, focus=0),
