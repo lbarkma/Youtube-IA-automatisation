@@ -38,8 +38,10 @@ export const ROLES = {
   // série « Le monstre » (01/12) : père négligé (le héros réincarné), mère épuisée et amaigrie, petite fille très maigre
   wreck:    { top: 'tee', color: '#e2d8bc', pants: '#4a4a52', shoes: '#5a4a3a', hair: 'messy', hairColor: '#2a1d14', acc: ['stubble'], stains: true, bags: true, redEyes: true },
   wreck_clean: { top: 'shirt', color: '#e8eef4', pants: '#2f3a52', shoes: '#3a2a1f', hair: 'short', hairColor: '#2a1d14', acc: ['stubble'] },
-  poor_mom: { top: 'cardigan', color: '#8a8494', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'bun', hairColor: '#4a2a18', girl: true, thin: 0.75, bags: true, holes: true },
-  thin_girl:{ top: 'tee', color: '#d8a0b4', pants: '#4a5470', shoes: '#c8c0b8', hair: 'pigtails', hairColor: '#6a3a1a', girl: true, kid: true, thin: 0.55, holes: true },
+  // identités bien distinctes (retour de Bryan, 01/12) : mère = longs cheveux NOIRS + foulard bordeaux + gilet vert-gris ;
+  // fille = couettes CHÂTAIN CLAIR + gros nœuds rouges + t-shirt jaune moutarde, petite et très maigre
+  poor_mom: { top: 'cardigan', color: '#4f6f66', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'long', hairColor: '#120c0a', girl: true, thin: 0.75, bags: true, holes: true, acc: ['headscarf'], accColor: '#8a2a3a' },
+  thin_girl:{ top: 'tee', color: '#e8b23a', pants: '#4a5470', shoes: '#c8c0b8', hair: 'pigtails', hairColor: '#a8642a', girl: true, kid: true, thin: 0.55, holes: true, acc: ['bows'], accColor: '#e83a3a' },
   creditor: { top: 'jacket', color: '#1a1a1e', pants: '#1a1a1e', shoes: '#111', hair: 'bald', hairColor: '#1a1a1a', acc: ['chain'] },
   cashier:  { top: 'shirt', color: '#3aa85a', pants: '#2b2b33', shoes: '#222', hair: 'ponytail', hairColor: '#e8c23a', girl: true, acc: ['badge'] },
   snowplow: { top: 'jacket', color: '#f08a24', pants: '#2b2b33', shoes: '#222', hair: 'none', acc: ['hat'], hatColor: '#d8433a' },
@@ -221,6 +223,8 @@ export function makeChar(spec, idx) {
     for (const s of [-1, 1]) mesh(sph(0.32, 12, 10), hairMat, head, [s * 0.95, 0.0, -0.25], [0, 0, 0], [0.5, 0.9, 1]);
   }
   for (const a of R.acc || []) {
+    if (a === 'bows') { const bm = charMat(R.accColor || '#e83a3a'); for (const s of [-1, 1]) { mesh(sph(0.13, 12, 10), bm, head, [s * 0.98, 0.08, -0.2]); for (const t of [-1, 1]) mesh(new THREE.ConeGeometry(0.16, 0.3, 10), bm, head, [s * 0.98, 0.08 + t * 0.2, -0.2], [t > 0 ? 0 : Math.PI, 0, s * 0.3]); } }
+    if (a === 'headscarf') { const hm = charMat(R.accColor || '#8a2a3a'); mesh(new THREE.TorusGeometry(1.02, 0.12, 10, 32, Math.PI * 1.15), hm, head, [0, 0.12, -0.05], [-1.2, 0, Math.PI * -0.075 + Math.PI / 2 - Math.PI * 0.5]); mesh(sph(0.2, 12, 10), hm, head, [0, 0.35, -1.0]); mesh(cap(0.08, 0.35, 6, 8), hm, head, [0.1, 0.0, -1.1], [0.4, 0, -0.3]); }
     if (a === 'glasses') { const gm = toon('#e8e8ee', { ov: false }); for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(0.27, 0.035, 8, 20), gm, head, [s * 0.36, 0.06, 0.95]); mesh(box(0.2, 0.04, 0.04), gm, head, [0, 0.08, 1.0]); }
     if (a === 'cap') { const cm = charMat(R.accColor || '#1c1c28'); mesh(new THREE.SphereGeometry(1.06, 32, 16, 0, Math.PI * 2, 0, 1.15), cm, head, [0, 0.08, 0], [-0.25, 0, 0]); mesh(cyl(0.7, 0.7, 0.06, 24), cm, head, [0, 0.62, 0.75], [0.35, 0, 0], [1, 1, 0.6]); }
     if (a === 'hat') { const hm = charMat(R.hatColor || '#1f2a4a'); mesh(cyl(0.75, 0.85, 0.5, 24), hm, head, [0, 0.95, 0]); mesh(cyl(1.15, 1.15, 0.07, 24), hm, head, [0, 0.72, 0.15]); }
@@ -245,6 +249,8 @@ const EXPR = {
   cry: { eyes: 'closed', mouth: 'sad', brow: -0.9, tears: 0.9 }, sad: { mouth: 'sad', brow: -0.7, lid: 0.45, lookY: 0.6 },
   think: { mouth: 'smirk', brow: 0.3, look: 0.6, lookY: -0.6 }, angry: { mouth: 'wave', brow: 0.9, lid: 0.25 },
   love: { eyes: 'heart', mouth: 'smile', blush: 1 }, sleep: { eyes: 'closed', mouth: 'o' }, lie: { eyes: 'closed', mouth: 'line' },
+  // couché mais : en larmes / qui se réveille en sursaut / triste qui chuchote (01/12)
+  lie_cry: { eyes: 'closed', mouth: 'sad', brow: -0.9, tears: 0.9 }, lie_awake: { eyes: 'wide', mouth: 'O', brow: -0.6 }, lie_sad: { mouth: 'sad', brow: -0.7, lid: 0.4 },
   tired: { lid: 0.65, mouth: 'wave', brow: -0.4 }, facepalm: { eyes: 'closed', mouth: 'wave', brow: -0.6 }, shrug: { mouth: 'smirk', brow: -0.5 },
   wave: { mouth: 'smile', eyes: 'happy' }, point: { mouth: 'open', brow: 0.2 }, jump: { eyes: 'happy', mouth: 'grin' },
   dance: { eyes: 'happy', mouth: 'grin' }, eat: { mouth: 'chew', eyes: 'happy' }, drink: { mouth: 'o', lid: 0.3 },
@@ -320,7 +326,7 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'whisper': raise(Rr, 1.2, -0.2, 2.4); neck.rotation.z = -0.15; torso.rotation.z = -0.08; break;
     case 'drive': raise(L, 1.1, 0.1, 0.5); raise(Rr, 1.1, 0.1, 0.5); break;
     case 'tired': neck.rotation.x = 0.25; torso.rotation.x = 0.15; for (const A of arms) A.up.rotation.z = A.s * 0.05; break;
-    case 'sleep': case 'lie': body.rotation.x = -Math.PI / 2; body.position.set(0, opts.lieY ?? 0.2, opts.lieZ ?? -0.75); neck.rotation.set(0, 0.3, 0); break;
+    case 'sleep': case 'lie': case 'lie_cry': case 'lie_awake': case 'lie_sad': body.rotation.x = -Math.PI / 2; body.position.set(0, opts.lieY ?? 0.2, opts.lieZ ?? -0.75); neck.rotation.set(0, 0.3, 0); break;
     case 'fall': body.rotation.z = Math.sin(k * 3) * 1.2; body.position.y = Math.max(0, 1.2 - u * 1.4); raise(L, 0.3, 2.2, 0.4); raise(Rr, 0.3, 2.2, 0.4); break;
     case 'fly': body.position.y = 0.6 + Math.sin(k * 2) * 0.1; raise(L, 0.2, 1.4, 0.1); raise(Rr, 0.2, 1.4, 0.1); for (const Lg of legs) Lg.thigh.rotation.x = 0.3; break;
     case 'float': body.position.y = 0.3 + Math.sin(k * 1.5) * 0.12; body.rotation.z = Math.sin(k) * 0.1; break;
@@ -345,3 +351,5 @@ export function pose(ch, action, t, u, opts = {}) {
 /** Point du monde de la tête (pour la caméra / bulles). */
 export function headPos(ch) { const v = new THREE.Vector3(); ch.head.getWorldPosition(v); return v; }
 export function handOf(ch, side = 1) { return ch.arms[side > 0 ? 1 : 0].hand; }
+
+export const isLying = (a) => a === 'sleep' || a === 'lie' || (a || '').startsWith('lie_');

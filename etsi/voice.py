@@ -141,7 +141,7 @@ SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)\]\s*([^»]*?)\s*»")
 CHARACTER_VOICES_BY_LANG = {
     "fr": {
         "F": "Yx2a8qp2EqI9c5i8MzBo",   # Philippine : jeune, dynamique (dessin animé)
-        "FA": "ZYOBieLaunTiQrTrvNQq",  # Morgane : femme, expressive
+        "FA": "PSVUmed8NvS8aUA3d5oO",  # Anna : femme, chaleureuse et expressive (Morgane chuchotait : -44 LUFS, inaudible)
         "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
         "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
         "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
@@ -201,8 +201,10 @@ def _synthesize_multi(voice, text: str, out: Path, prev_text: str, next_text: st
     inputs = []
     for sg in segs:
         inputs += ["-i", sg.path]
+    # chaque voix ramenée au même volume (une voix de personnage trop basse = inaudible, retour de Bryan 01/12)
+    norm = "".join(f"[{i}:a]loudnorm=I=-17:TP=-1.5:LRA=11,aresample=44100[n{i}];" for i in range(len(segs)))
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex",
-         "".join(f"[{i}:a]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[a]",
+         norm + "".join(f"[n{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[a]",
          "-map", "[a]", "-ar", "44100", "-b:a", "128k", out])
     words, offset = [], 0.0
     for sg in segs:

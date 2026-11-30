@@ -259,7 +259,7 @@ export const SETS = {
     put(g, 'bare_bulb', [0, 2.1, -0.3]);
     put(g, 'door', [2.74, 0, 0.6], -Math.PI / 2);
     mesh(box(1.0, 0.7, 0.03), toon('#3a3024'), g, [-1.3, 0.35, -2.28]);   // vieille caisse en guise de table de nuit
-    return { ...r, slots: slots(0.1, 1, { far_left: -0.6 }), surfaceY: 0.2, bed: [-1.3, 0.2, -1.1], mood: 'gloomy' };
+    return { ...r, slots: slots(0.1, 1, { far_left: -0.6 }), surfaceY: 0.2, bed: [-1.3, 0.2, -1.1], bedZ: 1.4, mood: 'gloomy' };
   },
   slum_kitchen(g, v) {
     const r = room(g, { w: 5.5, d: 4.6, h: 2.6, wall: '#c8bc90', floor: ['checker', '#bab4a0', '#8a8474'], windows: [{ wall: 'back', x: -0.6, y: 1.7, w: 0.9, h: 0.7 }], lamp: false });

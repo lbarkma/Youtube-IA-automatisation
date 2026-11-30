@@ -25,8 +25,9 @@ E420, E110 = "POCHE : 4,20 €", "POCHE : 1,10 €"
 
 scenes = [
     ("Hier, tu es mort. Ce matin… tu te réveilles dans le corps d'un autre.", [
-        S("", "slum_bedroom", "closeup", [ME("sleep")], fx=["zzz"], camera="zoom_in", tag=J1),
-        S("Ce matin", "slum_bedroom", "wide", [ME("sleep")], items=[{"name": "beer_cans", "place": "ground"}], camera="zoom_out", tag=J1),
+        S("", "black", "insert", [], items=[{"name": "heart_monitor", "place": "big"}], mood="night"),
+        S("Ce matin", "slum_bedroom", "closeup", [ME("sleep")], fx=["zzz"], camera="zoom_out", tag=J1),
+        S("tu te réveilles", "slum_bedroom", "closeup", [ME("lie_awake")], fx=["exclamation"], camera="shake", tag=J1),
         S("dans le corps", "slum_bedroom", "closeup", [ME("shock")], fx=["exclamation"], camera="shake", tag=J1),
     ], ["mort", "corps d'un autre"]),
     ("Dans le miroir fêlé : des yeux rouges, une barbe sale. Ce n'est pas toi.", [
@@ -63,10 +64,10 @@ scenes = [
         S("Mais quel monstre", "slum_kitchen", "closeup", [ME("angry")], camera="zoom_in", tag=E420),
         S("Tu t'habilles", "slum_bedroom", "wide", [ME("walk", move="exit_right"), MOM("shield", pos="left"), KID("cower", pos="far_left")], focus=0, tag=E420),
     ], ["monstre"]),
-    ("« [FA] Il va encore acheter ses bières… Tout va bien, mon cœur. » Dans sa tête : « [FA] Demain matin, on part. Même pour dormir dans la rue. »", [
+    ("« [FA] Il va encore acheter ses bières… Tout va bien, mon cœur. » Dans sa tête : « [FA] Demain matin, on s'en va. Même s'il faut dormir dans la rue. »", [
         S("Il va encore", "slum_bedroom", "medium", [MOM("hug", pos="left"), KID("cry", pos="right")], tag=E420),
         S("Tout va bien", "slum_bedroom", "closeup", [MOM("sad")], camera="zoom_in", tag=E420),
-        S("Demain matin", "slum_bedroom", "closeup", [MOM("think")], thought="ON PART", tag=E420),
+        S("Demain matin", "slum_bedroom", "closeup", [MOM("think")], thought="ON S'EN VA", tag=E420),
         S("dormir dans la rue", "street", "wide", [MOM("walk", pos="left", moving=True), KID("walk", pos="right")], mood="night", fx=["rain"], tag=E420),
     ], ["Demain matin", "dans la rue"]),
     ("Au magasin, tu passes devant les bières. Du pain, des œufs, des tomates. Il te reste un euro dix.", [
@@ -80,9 +81,9 @@ scenes = [
     ("Tu rentres. « [FA] Vite, fais semblant de dormir. » « [F] Maman… j'ai trop faim… » « [FA] Dors, tu sentiras plus la faim. » Elle pleure en silence.", [
         S("Tu rentres", "slum_bedroom", "wide", [ME("walk", move="enter_right"), MOM("shield", pos="left"), KID("cower", pos="far_left")], items=[{"name": "shopping_bag", "place": "hand"}], tag=E110, focus=1),
         S("Vite, fais semblant", "slum_bedroom", "wide", [MOM("lie", pos="left"), KID("lie", pos="right")], fx=["zzz"], tag=E110, focus=1),
-        S("Maman", "slum_bedroom", "closeup", [KID("sad")], camera="zoom_in", tag=E110),
-        S("Dors, tu sentiras", "slum_bedroom", "closeup", [MOM("sad")], tag=E110),
-        S("Elle pleure", "slum_bedroom", "closeup", [MOM("cry")], camera="zoom_in", tag=E110),
+        S("Maman", "slum_bedroom", "closeup", [KID("lie_sad")], camera="zoom_in", tag=E110),
+        S("Dors, tu sentiras", "slum_bedroom", "closeup", [MOM("lie_sad")], tag=E110),
+        S("Elle pleure", "slum_bedroom", "closeup", [MOM("lie_cry")], camera="zoom_in", tag=E110),
     ], ["trop faim", "pleure en silence"]),
     ("Mais dans la cuisine, la poêle grésille. Une odeur d'œufs chauds envahit l'appartement.", [
         S("Mais dans la cuisine", "slum_kitchen", "medium", [ME("cook")], items=[{"name": "frying_pan", "place": "on_table"}], fx=["steam"], tag=E110),

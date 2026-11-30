@@ -39,6 +39,24 @@ const towelTex = () => tex('towel', 128, 128, (c, W) => {
   for (let i = 0; i < 8; i += 2) { c.fillRect(i * 16, 0, 16, W); c.fillRect(0, i * 16, W, 16); }
   c.fillStyle = 'rgba(90,70,40,0.35)'; c.beginPath(); c.arc(80, 50, 22, 0, 7); c.fill();
 });
+const crustTex = () => tex('crust', 256, 128, (c, W, H) => {
+  c.fillStyle = '#c07a30'; c.fillRect(0, 0, W, H); const R = rnd(7);
+  for (let i = 0; i < 260; i++) { c.fillStyle = R() < 0.5 ? 'rgba(120,60,20,0.35)' : 'rgba(240,200,120,0.35)'; c.fillRect(R() * W, R() * H, 2 + R() * 4, 1 + R() * 3); }
+  c.fillStyle = 'rgba(90,45,15,0.5)'; for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(30 + i * 48, H / 2, 6, 26, 0.5, 0, 6.3); c.fill(); }
+});
+const crumbTex = () => tex('crumb', 128, 128, (c, W, H) => {
+  c.fillStyle = '#b8742c'; c.beginPath(); c.arc(W / 2, H / 2, W / 2, 0, 6.3); c.fill(); c.fillStyle = '#eedcb0'; c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 9, 0, 6.3); c.fill();
+  const R = rnd(11); c.fillStyle = '#c8aa78'; for (let i = 0; i < 26; i++) { c.beginPath(); c.ellipse(20 + R() * 88, 20 + R() * 88, 2 + R() * 6, 2 + R() * 4, R() * 3, 0, 6.3); c.fill(); }
+  c.strokeStyle = '#a88a58'; c.lineWidth = 2; c.beginPath(); c.moveTo(40, 30); c.lineTo(60, 64); c.lineTo(52, 96); c.stroke();
+});
+const ecgTex = () => tex('ecg', 512, 320, (c, W, H) => {
+  c.fillStyle = '#06140e'; c.fillRect(0, 0, W, H);
+  c.strokeStyle = 'rgba(40,120,80,0.25)'; c.lineWidth = 1; for (let x = 0; x < W; x += 32) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  c.strokeStyle = '#3cff8a'; c.lineWidth = 6; c.shadowColor = '#3cff8a'; c.shadowBlur = 14; c.beginPath(); c.moveTo(0, 170);
+  const pts = [[40, 170], [60, 170], [72, 120], [84, 230], [96, 150], [110, 170], [170, 170], [182, 150], [194, 190], [206, 170]]; for (const [x, y] of pts) c.lineTo(x, y); c.lineTo(W, 170); c.stroke();
+  c.shadowBlur = 0; c.fillStyle = '#ff4a4a'; c.font = '900 64px sans-serif'; c.textAlign = 'right'; c.fillText('0', W - 24, 76); c.font = '900 26px sans-serif'; c.fillText('BPM', W - 24, 108);
+  c.fillStyle = '#3cff8a'; c.textAlign = 'left'; c.font = '900 26px sans-serif'; c.fillText('ECG  II', 20, 40);
+});
 const mirrorTex = () => tex('mirror_cracked', 256, 320, (c, W, H) => {
   const gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#dfeef6'); gr.addColorStop(0.5, '#b8cfdc'); gr.addColorStop(1, '#8fa8b8');
   c.fillStyle = gr; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,0.5)'; c.save(); c.translate(W * 0.25, 0); c.rotate(0.5); c.fillRect(0, 0, 18, H * 1.4); c.fillRect(34, 0, 8, H * 1.4); c.restore();
@@ -65,10 +83,29 @@ export const PROPS2 = {
   beer_cans: (g) => { const R = rnd(3); for (let i = 0; i < 9; i++) { const a = R() * 6.28, d = 0.08 + R() * 0.38; const lying = i % 3 !== 0; can(g, [Math.cos(a) * d, lying ? 0.033 : 0, Math.sin(a) * d], lying ? [Math.PI / 2, 0, R() * 6.28] : [0, R() * 6, 0], lying ? 0.6 + R() * 0.4 : 0); } },
   beer_bottle: (g) => { const m = T('#6a3a12'); mesh(cyl(0.035, 0.035, 0.16, 16), m, g, [0, 0.08, 0]); mesh(cyl(0.014, 0.035, 0.06, 16), m, g, [0, 0.19, 0]); mesh(cyl(0.014, 0.014, 0.04, 12), m, g, [0, 0.24, 0]); mesh(cyl(0.017, 0.017, 0.01, 12), T('#e8c23a'), g, [0, 0.265, 0]); mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.06, 16, 1, true), T('#f4e8c8', { ov: false }), g, [0, 0.08, 0]); },
   bread_loaf: (g) => { mesh(cap(0.045, 0.5, 8, 16), T('#e0a050'), g, [0, 0.045, 0], [0, 0, Math.PI / 2], [1, 1, 0.85]); for (let i = 0; i < 4; i++) mesh(box(0.06, 0.008, 0.02), T('#f4d08a', { ov: false }), g, [-0.18 + i * 0.12, 0.085, 0], [0, 0.5, 0]); },
-  // bout de pain dur (grisâtre, miettes)
-  bread_stale: (g) => { mesh(cap(0.04, 0.06, 6, 12), T('#c8a870'), g, [0, 0.035, 0], [0, 0, Math.PI / 2], [1, 1, 0.8]); mesh(cyl(0.036, 0.036, 0.004, 14), T('#e8dcc0', { ov: false }), g, [0.07, 0.035, 0], [0, 0, Math.PI / 2]); for (let i = 0; i < 6; i++) mesh(sph(0.006, 6, 4), T('#c8a870', { ov: false }), g, [-0.08 + i * 0.03, 0.004, 0.05 - (i % 2) * 0.09]); },
-  // pain caché sous un torchon à carreaux
-  towel_bread: (g) => { PROPS2.bread_stale(g); mesh(new THREE.SphereGeometry(0.13, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), T('#ffffff', { map: towelTex(), side: THREE.DoubleSide }), g, [-0.04, 0, 0], [0, 0.4, 0], [1.2, 0.45, 0.9]); },
+  // bout de baguette rassis : croûte dorée texturée, grignes, tranche de mie trouée et sèche, miettes
+  bread_stale: (g) => {
+    const crust = T('#ffffff', { map: crustTex() });
+    mesh(cap(0.055, 0.2, 10, 20), crust, g, [0, 0.05, 0], [0, 0, Math.PI / 2], [1, 1, 0.82]);
+    for (let i = 0; i < 3; i++) mesh(box(0.07, 0.004, 0.022, 0.002), T('#e8b868', { ov: false }), g, [-0.08 + i * 0.075, 0.0915, 0], [0, 0.6, 0]);
+    mesh(cyl(0.05, 0.05, 0.006, 22), T('#ffffff', { map: crumbTex(), ov: false }), g, [0.128, 0.05, 0], [0, 0, Math.PI / 2], [1, 1, 0.82]);
+    for (const [x, z, r] of [[0.2, 0.06, 0.008], [0.17, -0.07, 0.006], [0.24, -0.02, 0.01], [-0.05, 0.08, 0.006], [0.1, 0.09, 0.007]]) mesh(sph(r, 6, 5), T('#d8a860', { ov: false }), g, [x, r * 0.6, z]);
+  },
+  // pain caché sous un torchon à carreaux, sur une assiette ébréchée : le torchon est replié, le bout de pain dépasse
+  towel_bread: (g) => {
+    mesh(cyl(0.24, 0.2, 0.025, 28), T('#e8e4da'), g, [0, 0.012, 0]); mesh(cyl(0.17, 0.17, 0.002, 28), T('#d8d2c4', { ov: false }), g, [0, 0.026, 0]);
+    const b = new THREE.Group(); b.position.set(0.02, 0.026, 0); b.rotation.y = 0.25; g.add(b); PROPS2.bread_stale(b);
+    const cloth = T('#ffffff', { map: towelTex(), side: THREE.DoubleSide });
+    mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.26, 18, 1, true, -Math.PI / 2, Math.PI), cloth, g, [-0.07, 0.07, 0.01], [Math.PI / 2, 0, Math.PI / 2 + 0.25]);   // pan qui recouvre la moitié du pain
+    mesh(box(0.3, 0.006, 0.26), cloth, g, [-0.12, 0.03, 0.04], [0, 0.25, 0.04]);   // reste du torchon à plat
+    mesh(box(0.12, 0.006, 0.26), cloth, g, [-0.24, 0.06, 0.02], [0, 0.25, -0.5]);   // bord relevé
+  },
+  // moniteur cardiaque d'hôpital : ligne plate, 0 BPM (la mort du héros)
+  heart_monitor: (g) => {   // compact (posé / « big ») : écran + poignée + câbles
+    mesh(box(0.5, 0.36, 0.14, 0.03), T('#d8dce2'), g, [0, 0.2, 0]); mesh(box(0.44, 0.28, 0.01), basic('#ffffff', { map: ecgTex() }), g, [0, 0.21, 0.071]);
+    mesh(box(0.3, 0.03, 0.03, 0.01), T('#9aa0a8'), g, [0, 0.4, 0]); mesh(box(0.36, 0.02, 0.18), T('#6a7078'), g, [0, 0.01, 0]);
+    mesh(sph(0.018, 10, 8), glow('#ff3030'), g, [0.2, 0.05, 0.072]); for (let i = 0; i < 3; i++) mesh(box(0.04, 0.02, 0.01), T('#4a5058', { ov: false }), g, [-0.16 + i * 0.06, 0.05, 0.072]);
+  },
   egg: (g) => { mesh(sph(0.025, 14, 10), T('#f6efe2'), g, [0, 0.03, 0], [0, 0, 0], [0.85, 1.15, 0.85]); },
   egg_carton: (g) => { mesh(box(0.2, 0.05, 0.13, 0.01), T('#c8b48a'), g, [0, 0.025, 0]); for (let i = 0; i < 6; i++) mesh(sph(0.026, 12, 8), T('#f6efe2'), g, [-0.065 + (i % 3) * 0.065, 0.055, i < 3 ? -0.032 : 0.032], [0, 0, 0], [0.85, 1.1, 0.85]); const lid = new THREE.Group(); lid.position.set(0, 0.05, -0.065); lid.rotation.x = -1.9; g.add(lid); mesh(box(0.2, 0.012, 0.13), T('#c8b48a'), lid, [0, 0, 0.065]); },
   tomato: (g) => { mesh(sph(0.04, 16, 12), T('#e0342a'), g, [0, 0.036, 0], [0, 0, 0], [1, 0.85, 1]); for (let i = 0; i < 5; i++) mesh(box(0.03, 0.004, 0.008), T('#3a9a3a', { ov: false }), g, [Math.cos(i * 1.26) * 0.012, 0.07, Math.sin(i * 1.26) * 0.012], [0, -i * 1.26, 0]); mesh(cyl(0.004, 0.004, 0.015), T('#3a7a3a'), g, [0, 0.078, 0]); },
@@ -116,6 +153,6 @@ export const PROP_ALIASES2 = {
   canette: 'beer_can', canettes: 'beer_cans', biere: 'beer_bottle', bieres: 'beer_cans', beer: 'beer_can', pain: 'bread_loaf', baguette: 'bread_loaf',
   pain_dur: 'bread_stale', torchon: 'towel_bread', oeuf: 'egg', oeufs: 'egg_carton', eggs: 'egg_carton', tomate: 'tomato', poele: 'frying_pan', pan: 'frying_pan',
   assiette: 'plate_eggs', plate: 'plate_eggs', lettre_rouge: 'red_letter', facture: 'red_letter', bill: 'red_letter', miroir: 'mirror_cracked', mirror: 'mirror_cracked',
-  matelas: 'mattress', sac_poubelle: 'trash_bag', sac_courses: 'shopping_bag', groceries: 'shopping_bag', moutarde: 'mustard_jar', frigo_vide: 'fridge_empty',
+  moniteur: 'heart_monitor', ecg: 'heart_monitor', monitor: 'heart_monitor', matelas: 'mattress', sac_poubelle: 'trash_bag', sac_courses: 'shopping_bag', groceries: 'shopping_bag', moutarde: 'mustard_jar', frigo_vide: 'fridge_empty',
   ampoule: 'bare_bulb', sac_voyage: 'duffel_bag', valise: 'duffel_bag', pieces: 'coins',
 };

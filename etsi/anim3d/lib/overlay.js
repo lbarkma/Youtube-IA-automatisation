@@ -118,9 +118,9 @@ export function drawOverlay(O, ctx) {
   }
   // étiquette de coin (« JOUR 3 », « 19h12 »)
   if (shot.tag && !(P && shot.label)) {  // vertical : le carton prend la place de l'étiquette
-    const size = 54 * S; g.font = `900 ${size}px ${FONT}`; const w = g.measureText(shot.tag).width + 50 * S;
-    const x0 = W - 40 * S - w;
-    g.fillStyle = '#ffffff'; g.strokeStyle = '#1a1a22'; g.lineWidth = 6 * S; const TY = P ? H * 0.275 : 40 * S; /* sous un titre de 3 lignes */ g.beginPath(); g.roundRect(x0, TY, w, size * 1.5, 16 * S); g.fill(); g.stroke();
+    const size = (P ? 38 : 54) * S; g.font = `900 ${size}px ${FONT}`; const w = g.measureText(shot.tag).width + 50 * S;
+    const x0 = W - (P ? 28 : 40) * S - w;
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#1a1a22'; g.lineWidth = 5 * S; const TY = P ? 26 * S : 40 * S; /* vertical : petit, coin haut droit (ne cache pas l'histoire) */ g.beginPath(); g.roundRect(x0, TY, w, size * 1.5, 16 * S); g.fill(); g.stroke();
     g.fillStyle = '#d8302a'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(shot.tag, x0 + 25 * S, TY + size * 0.78);
   }
   // titre au début
