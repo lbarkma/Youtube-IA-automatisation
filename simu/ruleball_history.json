@@ -39,6 +39,16 @@
    "seed": 4209,
    "video_id": "O0xZz4Xsyck",
    "title": "Which Color Wins? 4 Colors Battle | RuleBall Ep. 4"
+  },
+  {
+   "ep": 5,
+   "date": "2026-12-01",
+   "slot": 1,
+   "format": "multiply",
+   "rule": "one-gravity",
+   "seed": 5070,
+   "video_id": "9JhmkbaIKsU",
+   "title": "Every Bounce Makes A New Ball... Can It Reach 95? | RuleBall Ep. 5"
   }
  ]
 }
