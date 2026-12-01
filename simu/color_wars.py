@@ -24,6 +24,8 @@ import numpy as np
 
 from simu.balle_chrono import FPS, SR, H, W, chord, note_freq, pluck, text, tick
 BG = (0.07, 0.06, 0.13)  # teinte du fond, changée à chaque épisode par simu.ruleball
+MELODY = None  # clé de simu.melodies (choisie par simu.ruleball)
+HOOK = "PICK YOUR COLOR IN THE COMMENTS!"
 
 SUB = 4
 CELL = 32
@@ -237,7 +239,7 @@ def render(res: Result, rules: Rules, out: Path, episode: int):
         text(ctx, "WHICH COLOR WINS?", W / 2, 200, 84, outline=10)
         text(ctx, rules.title(), W / 2, 280, 44, (1, 0.85, 0.2), outline=6)
         if t < 6:
-            text(ctx, "PICK YOUR COLOR IN THE COMMENTS!", W / 2, 362, 46, (1, 1, 1), outline=7)
+            text(ctx, HOOK, W / 2, 362, 46, (1, 1, 1), outline=7)
         else:
             left = max(0.0, rules.duration - t)
             text(ctx, f"{left:0.1f}s", W / 2, 375, 70, (1, 0.35, 0.35) if left <= 5 else (1, 1, 1), outline=8)
@@ -284,8 +286,17 @@ def build_audio(res: Result, rules: Rules, path: Path, total: float):
 
     last = [-1.0] * 4
     base = [0, 2, 4, 7]
+    step, last_any = 0, -1.0
+    if MELODY:
+        from simu.melodies import MELODIES, midi_freq, music_box
+        notes = MELODIES[MELODY]["notes"]
     for t, kind, k in res.events:
-        if kind == "flip" and t - last[k] > 0.09:
+        if kind == "flip" and MELODY:
+            if t - last_any > 0.2:
+                add(music_box(midi_freq(notes[step % len(notes)]), SR, amp=0.28), t)
+                step += 1
+                last_any = t
+        elif kind == "flip" and t - last[k] > 0.09:
             add(pluck(note_freq(base[k] + 5 + int(t * 3) % 5), 0.2, 0.16), t)
             last[k] = t
         elif kind == "split":

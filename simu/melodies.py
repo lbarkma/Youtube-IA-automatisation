@@ -1,7 +1,10 @@
-"""Mélodies du domaine public jouées note par note : chaque rebond joue la note suivante.
+"""Mélodies connues jouées note par note : chaque rebond joue la note suivante.
 
-Uniquement des airs libres de droits (traditionnels ou compositeurs morts depuis plus de 70 ans), pour éviter
-les réclamations Content ID. Les notes sont des numéros MIDI (60 = do central).
+Saison "christmas"/"any" : airs libres de droits (traditionnels, compositeurs morts depuis plus de 70 ans).
+Saison "pop" : airs connus récents (jeux, films), demandés par Bryan le 01/12 comme ZenShapes. Ils restent
+protégés même joués note par note : risque de réclamation Content ID (revenus reversés à l'ayant droit), rarement
+d'avertissement. Surveiller les réclamations dans YouTube Studio et prévenir Bryan de tout avertissement.
+Les notes sont des numéros MIDI (60 = do central).
 """
 
 from __future__ import annotations
@@ -56,6 +59,32 @@ MELODIES = {
         "name": "Korobeiniki", "season": "any",
         "notes": [76, 71, 72, 74, 72, 71, 69, 69, 72, 76, 74, 72, 71, 72, 74, 76, 72, 69, 69,
                   74, 77, 81, 79, 77, 76, 72, 76, 74, 72, 71, 71, 72, 74, 76, 72, 69, 69],
+    },
+    # Francisco Tárrega, Gran Vals (1902) = sonnerie Nokia : libre de droits
+    "nokia": {
+        "name": "Nokia ringtone (Gran Vals)", "season": "pop",
+        "notes": [76, 74, 66, 68, 73, 71, 62, 64, 71, 69, 61, 64, 69] * 2,
+    },
+    # --- airs récents (protégés) ---
+    "mario": {
+        "name": "Super Mario Bros. theme", "season": "pop",
+        "notes": [76, 76, 76, 72, 76, 79, 67, 72, 67, 64, 69, 71, 70, 69, 67, 76, 79, 81, 77, 79, 76, 72, 74, 71,
+                  72, 67, 64, 69, 71, 70, 69, 67, 76, 79, 81, 77, 79, 76, 72, 74, 71],
+    },
+    "megalovania": {
+        "name": "Megalovania", "season": "pop",
+        "notes": [62, 62, 74, 69, 68, 67, 65, 62, 65, 67, 60, 60, 74, 69, 68, 67, 65, 62, 65, 67,
+                  59, 59, 74, 69, 68, 67, 65, 62, 65, 67, 58, 58, 74, 69, 68, 67, 65, 62, 65, 67],
+    },
+    "hedwig": {
+        "name": "Hedwig's Theme", "season": "pop",
+        "notes": [71, 76, 79, 78, 76, 83, 81, 78, 76, 79, 78, 75, 77, 71, 71, 76, 79, 78, 76, 83, 86, 85, 84, 80,
+                  84, 83, 82, 70, 79, 76],
+    },
+    "pirates": {
+        "name": "He's a Pirate", "season": "pop",
+        "notes": [57, 60, 62, 62, 62, 64, 65, 65, 65, 67, 64, 64, 62, 60, 60, 62, 57, 60, 62, 62, 62, 64, 65, 65,
+                  65, 67, 64, 64, 62, 60, 62],
     },
 }
 

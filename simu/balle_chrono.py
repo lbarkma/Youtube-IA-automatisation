@@ -31,6 +31,8 @@ import numpy as np
 
 W, H = 1080, 1920
 BG = (0.07, 0.06, 0.13)  # teinte du fond, changée à chaque épisode par simu.ruleball
+MELODY = None  # clé de simu.melodies : chaque rebond joue la note suivante (choisie par simu.ruleball)
+HOOK = "GUESS IN THE COMMENTS!"  # texte affiché les 3,5 premières secondes
 FPS = 60
 SUB = 8  # sous-pas physiques par image
 CX, CY = W / 2, H / 2 + 60
@@ -453,7 +455,7 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
                 lose = {"clock": "TIME'S UP", "grow": "TOO BIG!", "gap": "STUCK!"}[rules.mode]
                 text(ctx, lose, W / 2, CY + 40, 150, (1, 0.3, 0.3), outline=14)
         if t < 3.5:
-            text(ctx, "GUESS IN THE COMMENTS!", W / 2, 470, 50, (1, 0.85, 0.2), outline=7)
+            text(ctx, HOOK, W / 2, 470, 50, (1, 0.85, 0.2), outline=7)
         text(ctx, f"EP. {episode}", 70, 110, 38, (0.75, 0.75, 0.85), align="left", outline=5)
         if flash > 0.01:
             ctx.set_source_rgba(1, 1, 1, flash)
@@ -506,6 +508,7 @@ def buzzer(amp=0.35):
 
 
 def build_audio(res: Result, path: Path, melody: str | None = None):
+    melody = melody or MELODY
     total = len(res.frames) / FPS + 0.5
     buf = np.zeros(int(SR * total))
 

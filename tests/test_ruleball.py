@@ -59,3 +59,16 @@ def test_titres_jamais_reutilises():
         t, _ = metadata("colors", "4-split", ep, {"winner": "PINK"}, used)
         assert t.split(" | ")[0].lower() not in {u.split(" | ")[0].lower() for u in used}
         used.add(t)
+
+
+def test_melodie_tournante_et_titre():
+    import datetime as dt
+    from simu.ruleball import metadata, pick_melody
+    now = dt.datetime(2026, 12, 2, 11, tzinfo=dt.timezone.utc)
+    h = {"episodes": [{"melody": "jingle_bells"}]}
+    m = pick_melody(h, now)
+    assert m != "jingle_bells"
+    t, d = metadata("escape", "grow", 9, {"rings": 10, "melody": m}, set())
+    assert "Answer:" in d and t.endswith("RuleBall Ep. 9")
+    from simu.melodies import MELODIES
+    assert MELODIES[m]["name"].lower() not in t.lower()  # le titre ne dévoile pas l'air
