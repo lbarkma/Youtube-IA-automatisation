@@ -249,6 +249,7 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height, engine=engine,
                       lang=str(cfg["channel"]["language"]))
     if engine == "3d":
+        spec["skin"] = str(fmt.get("skin", "black"))   # black = tête-boule noire (style d'origine) ; beige = peau claire, traits foncés
         os.environ.setdefault("RENDER3D_SCALE", str(vcfg.get("render3d_scale", 0.6667)))
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
     if os.environ.get("ETSI_STAGE") == "prepare":

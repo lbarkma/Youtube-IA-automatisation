@@ -3,6 +3,10 @@
 import { THREE, toon, charMat, basic, mesh, box, cyl, sph, cap, canvasTex, clamp, lerp, ease, noise } from './core.js';
 
 const SKIN = '#17171f';
+// peau beige (choix de Bryan, 01/12) : SPEC.skin = 'beige' → peau claire par rôle (skinTone), traits du visage foncés
+const BEIGE = () => (globalThis.SPEC || {}).skin === 'beige';
+const LINE = () => (BEIGE() ? '#2a1a14' : '#ffffff');
+const skinOf = (R) => R.skin || (BEIGE() ? (R.skinTone || '#f6d2b0') : SKIN);
 // hair : long | ponytail | bun | pigtails | short | curly | bald | none ; top : hoodie | jacket | shirt | cardigan | coat | suit | dress | tee
 // acc : glasses, cap, hat, party_hat, beard, tie, badge, bow, headphones, crown, antenna
 export const ROLES = {
@@ -36,12 +40,12 @@ export const ROLES = {
   waiter:   { top: 'shirt', color: '#f4f4f4', pants: '#1a1a1a', shoes: '#111', hair: 'short', hairColor: '#1a1a1a', acc: ['bow'] },
   driver:   { top: 'shirt', color: '#5a7a4a', pants: '#2b2b33', shoes: '#222', hair: 'short', hairColor: '#3a2416', acc: ['cap'], accColor: '#3a4a2a' },
   // série « Le monstre » (01/12) : père négligé (le héros réincarné), mère épuisée et amaigrie, petite fille très maigre
-  wreck:    { top: 'tee', color: '#e2d8bc', pants: '#4a4a52', shoes: '#5a4a3a', hair: 'messy', hairColor: '#2a1d14', acc: ['stubble'], stains: true, bags: true, redEyes: true },
-  wreck_clean: { top: 'shirt', color: '#e8eef4', pants: '#2f3a52', shoes: '#3a2a1f', hair: 'short', hairColor: '#2a1d14', acc: ['stubble'] },
+  wreck:    { top: 'tee', color: '#e2d8bc', pants: '#4a4a52', shoes: '#5a4a3a', hair: 'messy', hairColor: '#2a1d14', acc: ['stubble'], stains: true, bags: true, redEyes: true, skinTone: '#f0c4a0' },
+  wreck_clean: { top: 'shirt', color: '#e8eef4', pants: '#2f3a52', shoes: '#3a2a1f', hair: 'short', hairColor: '#2a1d14', acc: ['stubble'], skinTone: '#f0c4a0' },
   // identités bien distinctes (retour de Bryan, 01/12) : mère = longs cheveux NOIRS + foulard bordeaux + gilet vert-gris ;
   // fille = couettes CHÂTAIN CLAIR + gros nœuds rouges + t-shirt jaune moutarde, petite et très maigre
-  poor_mom: { top: 'cardigan', color: '#4f6f66', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'long', hairColor: '#120c0a', girl: true, thin: 0.75, bags: true, holes: true, acc: ['headscarf'], accColor: '#8a2a3a' },
-  thin_girl:{ top: 'tee', color: '#e8b23a', pants: '#4a5470', shoes: '#c8c0b8', hair: 'pigtails', hairColor: '#a8642a', girl: true, kid: true, thin: 0.55, holes: true, acc: ['bows'], accColor: '#e83a3a' },
+  poor_mom: { top: 'cardigan', color: '#4f6f66', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'long', hairColor: '#120c0a', girl: true, thin: 0.75, bags: true, holes: true, acc: ['headscarf'], accColor: '#8a2a3a', skinTone: '#f6d4b4' },
+  thin_girl:{ top: 'tee', color: '#e8b23a', pants: '#4a5470', shoes: '#c8c0b8', hair: 'pigtails', hairColor: '#a8642a', girl: true, kid: true, thin: 0.55, holes: true, acc: ['bows'], accColor: '#e83a3a', skinTone: '#fbe0c8' },
   creditor: { top: 'jacket', color: '#1a1a1e', pants: '#1a1a1e', shoes: '#111', hair: 'bald', hairColor: '#1a1a1a', acc: ['chain'] },
   cashier:  { top: 'shirt', color: '#3aa85a', pants: '#2b2b33', shoes: '#222', hair: 'ponytail', hairColor: '#e8c23a', girl: true, acc: ['badge'] },
   snowplow: { top: 'jacket', color: '#f08a24', pants: '#2b2b33', shoes: '#222', hair: 'none', acc: ['hat'], hatColor: '#d8433a' },
@@ -62,13 +66,13 @@ function drawFace(tex, e, girl, R = {}) {
     const cx = w / 2 + s * 92 + lx, cy = h * 0.47 + ly;
     const wide = e.eyes === 'wide' ? 1.25 : 1, ry = 40 * wide, rx = 60 * wide;
     if (e.eyes === 'happy') {                     // yeux fermés en arc ^ ^
-      g.strokeStyle = '#fff'; g.lineWidth = 16; g.lineCap = 'round';
+      g.strokeStyle = LINE(); g.lineWidth = 16; g.lineCap = 'round';
       g.beginPath(); g.arc(cx, cy + 14, 40, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke();
     } else if (e.eyes === 'closed') {
-      g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineCap = 'round';
+      g.strokeStyle = LINE(); g.lineWidth = 14; g.lineCap = 'round';
       g.beginPath(); g.arc(cx, cy - 6, 40, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
     } else if (e.eyes === 'x') {
-      g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineCap = 'round';
+      g.strokeStyle = LINE(); g.lineWidth = 14; g.lineCap = 'round';
       g.beginPath(); g.moveTo(cx - 30, cy - 30); g.lineTo(cx + 30, cy + 30); g.moveTo(cx + 30, cy - 30); g.lineTo(cx - 30, cy + 30); g.stroke();
     } else if (e.eyes === 'heart') {
       g.fillStyle = '#ff5a8c';
@@ -78,21 +82,22 @@ function drawFace(tex, e, girl, R = {}) {
       g.fillStyle = R.redEyes ? '#ffe4e0' : '#ffffff'; g.fillRect(cx - 80, cy - 60, 160, 120);
       if (R.redEyes) { g.strokeStyle = '#e0505a'; g.lineWidth = 3; for (const [a, b] of [[-55, -8], [52, 10], [-40, 22]]) { g.beginPath(); g.moveTo(cx + a, cy + b); g.lineTo(cx + a * 0.6, cy + b * 0.3); g.lineTo(cx + a * 0.45, cy + b + 6); g.stroke(); } }
       if (girl) { const px = cx + (e.look || 0) * 18, py = cy + 6; g.fillStyle = '#e0709f'; ell(g, px, py, 22, 26); g.fillStyle = '#fff'; ell(g, px + 7, py - 9, 7, 7); }   // pupilles centrées (avec reflet)
-      if (e.pupil) { g.fillStyle = '#17171f'; ell(g, cx + (e.look || 0) * 14, cy + 4, 9, 11); }
+      if (e.pupil || (BEIGE() && !girl)) { const pr = BEIGE() ? 1.9 : 1; g.fillStyle = BEIGE() ? '#3a2416' : '#17171f'; ell(g, cx + (e.look || 0) * 14, cy + 4, 9 * pr, 11 * pr); if (BEIGE()) { g.fillStyle = '#fff'; ell(g, cx + (e.look || 0) * 14 + 6, cy - 6, 5, 5); } }
       const lid = clamp(e.lid || 0);
-      g.fillStyle = '#121218'; g.fillRect(cx - 80, cy - 60, 160, 20 + lid * 90 - (wide - 1) * 60);
+      g.fillStyle = BEIGE() ? (R.skin || R.skinTone || '#f6d2b0') : '#121218'; g.fillRect(cx - 80, cy - 60, 160, 20 + lid * 90 - (wide - 1) * 60);
+      if (BEIGE()) { g.strokeStyle = '#2a1a14'; g.lineWidth = 6; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.stroke(); }
       g.restore();
-      if (girl) { g.fillStyle = '#fff'; for (let k = 0; k < 3; k++) g.fillRect(cx + s * (44 + k * 6) - 3, cy - 38 + k * 10 - lid * 20, 14, 5); }
+      if (girl) { g.fillStyle = LINE(); for (let k = 0; k < 3; k++) g.fillRect(cx + s * (44 + k * 6) - 3, cy - 38 + k * 10 - lid * 20, 14, 5); }
     }
     // sourcil
-    g.fillStyle = '#ffffff'; g.save(); g.translate(cx, cy - 78 - (e.eyes === 'wide' ? 18 : 0) + (e.browY || 0));
+    g.fillStyle = BEIGE() ? (R.hairColor || '#3a2416') : '#ffffff'; g.save(); g.translate(cx, cy - 78 - (e.eyes === 'wide' ? 18 : 0) + (e.browY || 0));
     g.rotate(-s * ((e.brow || 0) * 0.38)); g.beginPath(); g.roundRect(-56, -10, 112, 20, 10); g.fill(); g.restore();
     if (R.bags) { g.strokeStyle = 'rgba(150,120,190,0.9)'; g.lineWidth = 7; g.lineCap = 'round'; for (const d of [50, 62]) { g.beginPath(); g.arc(cx, cy + d - 40, 44, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); } }
     if (e.blush > 0) { g.fillStyle = `rgba(255,90,140,${0.6 * e.blush})`; ell(g, cx + s * 18, cy + 64, 46, 18); }
     if (e.tears > 0) { g.fillStyle = `rgba(120,200,255,${e.tears})`; g.fillRect(cx - 12, cy + 30, 24, 60 + e.tears * 30); }
   }
   // bouche
-  g.strokeStyle = '#ffffff'; g.fillStyle = '#ffffff'; g.lineWidth = 12; g.lineCap = 'round';
+  g.strokeStyle = BEIGE() ? '#6a2a24' : '#ffffff'; g.fillStyle = BEIGE() ? '#6a2a24' : '#ffffff'; g.lineWidth = 12; g.lineCap = 'round';
   const mx = w / 2 + lx * 0.8, my = h * 0.80 + ly;
   const m = e.mouth || 'line';
   g.beginPath();
@@ -127,7 +132,7 @@ export function outfitColor(o) { o = (o || '').trim().toLowerCase(); return /^#[
 export function makeChar(spec, idx) {
   const role = spec.role || 'stranger';
   const R = roleDef(role);
-  const skinMat = charMat(R.skin || SKIN);
+  const skinMat = charMat(skinOf(R));
   const topMat = charMat(outfitColor(spec.outfit) || R.color), pantsMat = charMat(R.pants || '#22263a'), shoeMat = charMat(R.shoes || '#eee');
   const root = new THREE.Group(); root.name = 'char:' + role;
   const body = new THREE.Group(); root.add(body);       // pivot global (couché, chute…)
@@ -188,8 +193,8 @@ export function makeChar(spec, idx) {
   // tête
   const neck = new THREE.Group(); neck.position.y = 0.62; torso.add(neck);
   const head = new THREE.Group(); const HR = R.baby ? 0.46 : 0.4; head.position.y = HR * 0.88; head.scale.setScalar(HR); neck.add(head);
-  mesh(sph(1, 48, 32), charMat(R.skin || SKIN, { ot: 0.011 / HR * 0.4 }), head);
-  mesh(sph(0.22, 16, 12), basic('#ffffff', { transparent: true, opacity: 0.32, depthWrite: false }), head, [-0.42, 0.55, 0.62], [0, 0, 0.6], [1.3, 0.5, 0.3]);
+  mesh(sph(1, 48, 32), charMat(skinOf(R), { ot: 0.011 / HR * 0.4 }), head);
+  mesh(sph(0.22, 16, 12), basic('#ffffff', { transparent: true, opacity: BEIGE() ? 0.12 : 0.32, depthWrite: false }), head, [-0.42, 0.55, 0.62], [0, 0, 0.6], [1.3, 0.5, 0.3]);
   const faceTex = canvasTex(512, 384);
   const face = mesh(new THREE.SphereGeometry(1.012, 48, 32, Math.PI / 2 - 0.95, 1.9, Math.PI / 2 - 0.62, 1.3),
     basic('#ffffff', { map: faceTex, transparent: true, depthWrite: false }), head);
