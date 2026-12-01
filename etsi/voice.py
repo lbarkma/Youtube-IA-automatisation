@@ -67,16 +67,17 @@ class ElevenLabsVoice:
             raise RuntimeError("Aucune voix configurée : renseigne voice.voice_id ou le secret ELEVENLABS_VOICE_ID.")
 
     def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
-                   voice_id: str | None = None) -> AudioSegment:
+                   voice_id: str | None = None, emotion: dict | None = None) -> AudioSegment:
+        emo = emotion or {}
         body = {
             "text": text,
-            "model_id": self.cfg.get("model_id", "eleven_multilingual_v2"),
+            "model_id": emo.get("model_id", self.cfg.get("model_id", "eleven_multilingual_v2")),
             "voice_settings": {
-                "stability": self.cfg.get("stability", 0.45),
+                "stability": emo.get("stability", self.cfg.get("stability", 0.45)),
                 "similarity_boost": self.cfg.get("similarity_boost", 0.8),
-                "style": self.cfg.get("style", 0.35),
+                "style": emo.get("style", self.cfg.get("style", 0.35)),
                 "use_speaker_boost": True,
-                "speed": self.cfg.get("speed", 1.0),
+                "speed": emo.get("speed", self.cfg.get("speed", 1.0)),
             },
         }
         if previous_text:
@@ -116,7 +117,7 @@ class DryRunVoice:
         self.espeak = shutil.which("espeak-ng") or shutil.which("espeak")
 
     def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
-                   voice_id: str | None = None) -> AudioSegment:
+                   voice_id: str | None = None, emotion: dict | None = None) -> AudioSegment:
         if self.espeak:
             wav = out.with_suffix(".wav")
             run([self.espeak, "-v", self.lang, "-s", "165", "-w", wav, text])
@@ -136,7 +137,16 @@ def get_voice(cfg: Config, dry_run: bool):
 
 # Répliques des AUTRES personnages : « [F] texte » (fille/ado), [FA] (femme adulte), [G] (garçon/ado),
 # [H] (homme adulte), [V] (personne âgée). Le narrateur et le héros (« tu ») gardent la voix principale (Hugo).
-SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)\]\s*([^»]*?)\s*»")
+# Émotion facultative après la balise : « [FA:triste] … » (retour de Bryan 01/12 : la mère malheureuse sonnait joyeuse).
+SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)(?::([a-zé]+))?\]\s*([^»]*?)\s*»")
+# Réglages par émotion : voix plus posée, moins d'énergie, débit lent, et un contexte (previous_text) qui guide l'intonation.
+EMOTIONS = {
+    "triste": {"stability": 0.55, "style": 0.1, "speed": 0.9,
+               "context": {"fr": "Elle murmure, épuisée, la voix brisée, au bord des larmes :",
+                           "en": "She whispers, exhausted, her voice breaking, close to tears:"}},
+    "peur": {"stability": 0.4, "style": 0.3, "speed": 0.95,
+             "context": {"fr": "Elle chuchote, terrifiée, la voix tremblante :", "en": "She whispers, terrified, her voice trembling:"}},
+}
 # Voix des autres personnages, par langue de la piste (vidéo anglaise + piste française doublée).
 CHARACTER_VOICES_BY_LANG = {
     "fr": {
@@ -159,17 +169,17 @@ DEFAULT_CHARACTER_VOICES = CHARACTER_VOICES_BY_LANG["fr"]
 
 def strip_speaker_tags(text: str) -> str:
     """Texte affiché / lu sans les balises de personnage."""
-    return SPEAKER_RE.sub(lambda m: f"« {m.group(2)} »", text)
+    return SPEAKER_RE.sub(lambda m: f"« {m.group(3)} »", text)
 
 
 def split_speakers(text: str) -> list[tuple[str | None, str]]:
-    """Découpe une narration en morceaux (voix, texte) : None = voix principale."""
+    """Découpe une narration en morceaux (voix, texte) : None = voix principale. Voix « FA:triste » si émotion."""
     parts, pos = [], 0
     for m in SPEAKER_RE.finditer(text):
         before = text[pos:m.start()].strip()
         if before:
             parts.append((None, before))
-        parts.append((m.group(1), f"« {m.group(2)} »"))
+        parts.append((m.group(1) + (f":{m.group(2)}" if m.group(2) else ""), f"« {m.group(3)} »"))
         pos = m.end()
     rest = text[pos:].strip()
     if rest:
@@ -177,8 +187,10 @@ def split_speakers(text: str) -> list[tuple[str | None, str]]:
     return parts or [(None, text)]
 
 
-def _speak(voice, text: str, out: Path, prev: str, nxt: str, voice_id: str | None) -> AudioSegment:
+def _speak(voice, text: str, out: Path, prev: str, nxt: str, voice_id: str | None, emotion: dict | None = None) -> AudioSegment:
     try:
+        if emotion:
+            return voice.synthesize(text, out, prev, nxt, voice_id=voice_id, emotion=emotion)
         return voice.synthesize(text, out, prev, nxt, voice_id=voice_id)
     except RuntimeError as exc:
         if not voice_id:
@@ -197,7 +209,11 @@ def _synthesize_multi(voice, text: str, out: Path, prev_text: str, next_text: st
         piece = out.with_name(f"{out.stem}_p{k}.mp3")
         prev = parts[k - 1][1] if k else prev_text
         nxt = parts[k + 1][1] if k + 1 < len(parts) else next_text
-        segs.append(_speak(voice, chunk, piece, prev, nxt, character_voices.get(spk) if spk else None))
+        who, _, emo_name = (spk or "").partition(":")
+        emo = EMOTIONS.get(emo_name)
+        if emo:   # le contexte donné au modèle remplace la phrase du narrateur (qui, elle, est énergique)
+            prev = emo["context"].get(getattr(voice, "lang", "fr"), emo["context"]["fr"])
+        segs.append(_speak(voice, chunk, piece, prev, nxt, character_voices.get(who) if who else None, emo))
     inputs = []
     for sg in segs:
         inputs += ["-i", sg.path]

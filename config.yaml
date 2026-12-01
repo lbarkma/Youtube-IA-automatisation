@@ -94,7 +94,7 @@ video:
   sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
   long:  { width: 1920, height: 1080, fps: 24, engine: 3d, skin: beige }   # skin beige (Bryan 01/12) ou black ; engine 3d : moteur etsi/anim3d (style TOI) ; 2d : etsi/anim
   render3d_scale: 0.6667            # moteur 3D : rendu WebGL à 2/3 de la taille (1280×720) puis agrandi → ~2× plus rapide
-  short: { width: 1080, height: 1920, engine: 3d, skin: beige }   # peau beige partout (Bryan, 01/12) ; Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim
+  short: { width: 1080, height: 1920, engine: 3d, skin: beige, show_title: false }   # peau beige partout (Bryan, 01/12) ; pas de titre incrusté sur l'accroche (01/12) ; Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
     enabled: true

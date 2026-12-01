@@ -94,11 +94,18 @@ function drawFace(tex, e, girl, R = {}) {
     g.rotate(-s * ((e.brow || 0) * 0.38)); g.beginPath(); g.roundRect(-56, -10, 112, 20, 10); g.fill(); g.restore();
     if (R.bags) { g.strokeStyle = 'rgba(150,120,190,0.9)'; g.lineWidth = 7; g.lineCap = 'round'; for (const d of [50, 62]) { g.beginPath(); g.arc(cx, cy + d - 40, 44, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); } }
     if (e.blush > 0) { g.fillStyle = `rgba(255,90,140,${0.6 * e.blush})`; ell(g, cx + s * 18, cy + 64, 46, 18); }
-    if (e.tears > 0) { g.fillStyle = `rgba(120,200,255,${e.tears})`; g.fillRect(cx - 12, cy + 30, 24, 60 + e.tears * 30); }
+    if (e.tears > 0) {   // larmes qui COULENT (01/12 : émotions lisibles sur un petit écran) : traînée + gouttes qui descendent
+      const T = e.t || 0, len = 70 + e.tears * 60;
+      const gr = g.createLinearGradient(0, cy + 28, 0, cy + 28 + len); gr.addColorStop(0, `rgba(110,195,255,${0.95 * e.tears})`); gr.addColorStop(1, 'rgba(110,195,255,0.15)');
+      g.fillStyle = gr; g.beginPath(); g.roundRect(cx - 10 + s * 8, cy + 28, 20, len, 10); g.fill();
+      for (let i = 0; i < 2; i++) { const yy = cy + 34 + ((T * 70 + i * 55 + (s > 0 ? 25 : 0)) % len); g.fillStyle = `rgba(150,215,255,${e.tears})`; ell(g, cx + s * 8, yy, 13, 17); g.fillStyle = 'rgba(255,255,255,0.9)'; ell(g, cx + s * 8 - 4, yy - 5, 4, 5); }
+      g.fillStyle = `rgba(200,235,255,${0.8 * e.tears})`; ell(g, cx + s * 4, cy + 30, 30, 9);   // œil embué
+    }
   }
   // bouche
   g.strokeStyle = BEIGE() ? '#6a2a24' : '#ffffff'; g.fillStyle = BEIGE() ? '#6a2a24' : '#ffffff'; g.lineWidth = 12; g.lineCap = 'round';
-  const mx = w / 2 + lx * 0.8, my = h * 0.80 + ly;
+  const tr0 = e.tremble ? Math.sin((e.t || 0) * 55) * 4 * e.tremble : 0;   // lèvres qui tremblent (tristesse, peur)
+  const mx = w / 2 + lx * 0.8 + tr0 * 0.5, my = h * 0.80 + ly + tr0;
   const m = e.mouth || 'line';
   g.beginPath();
   if (m === 'o') ell(g, mx, my, 16, 20);
@@ -249,13 +256,13 @@ export function makeChar(spec, idx) {
 // Chaque action donne : angles des membres + expression. t = temps absolu, u = avancement du plan (0..1).
 const EXPR = {
   idle: { mouth: 'line', brow: 0, lid: 0.15 }, snap: { eyes: 'happy', mouth: 'grin', brow: -0.3 }, talk: { mouth: 'talk', brow: 0.1 }, sit_talk: { mouth: 'talk' },
-  shock: { eyes: 'wide', mouth: 'O', brow: -0.6 }, scared: { eyes: 'wide', mouth: 'wave', brow: -0.9, sweat: 1 },
+  shock: { eyes: 'wide', mouth: 'O', brow: -0.6 }, scared: { eyes: 'wide', mouth: 'wave', brow: -0.9, sweat: 1, tremble: 0.8 },
   laugh: { eyes: 'happy', mouth: 'grin', brow: -0.2 }, celebrate: { eyes: 'happy', mouth: 'grin' }, cheer: { eyes: 'happy', mouth: 'open' },
-  cry: { eyes: 'closed', mouth: 'sad', brow: -0.9, tears: 0.9 }, sad: { mouth: 'sad', brow: -0.7, lid: 0.45, lookY: 0.6 },
+  cry: { eyes: 'closed', mouth: 'sad', brow: -1.0, tears: 1, tremble: 1 }, sad: { mouth: 'sad', brow: -0.9, lid: 0.45, lookY: 0.6, tears: 0.45, tremble: 0.6 },
   think: { mouth: 'smirk', brow: 0.3, look: 0.6, lookY: -0.6 }, angry: { mouth: 'wave', brow: 0.9, lid: 0.25 },
   love: { eyes: 'heart', mouth: 'smile', blush: 1 }, sleep: { eyes: 'closed', mouth: 'o' }, lie: { eyes: 'closed', mouth: 'line' },
   // couché mais : en larmes / qui se réveille en sursaut / triste qui chuchote (01/12)
-  lie_cry: { eyes: 'closed', mouth: 'sad', brow: -0.9, tears: 0.9 }, lie_awake: { eyes: 'wide', mouth: 'O', brow: -0.6 }, lie_sad: { mouth: 'sad', brow: -0.7, lid: 0.4 },
+  lie_cry: { eyes: 'closed', mouth: 'sad', brow: -1.0, tears: 1, tremble: 1 }, lie_awake: { eyes: 'wide', mouth: 'O', brow: -0.6 }, lie_sad: { mouth: 'sad', brow: -0.8, lid: 0.4, tears: 0.4, tremble: 0.5 },
   tired: { lid: 0.65, mouth: 'wave', brow: -0.4 }, facepalm: { eyes: 'closed', mouth: 'wave', brow: -0.6 }, shrug: { mouth: 'smirk', brow: -0.5 },
   wave: { mouth: 'smile', eyes: 'happy' }, point: { mouth: 'open', brow: 0.2 }, jump: { eyes: 'happy', mouth: 'grin' },
   dance: { eyes: 'happy', mouth: 'grin' }, eat: { mouth: 'chew', eyes: 'happy' }, drink: { mouth: 'o', lid: 0.3 },
@@ -264,8 +271,8 @@ const EXPR = {
   run: { mouth: 'open', brow: 0.4 }, walk: { mouth: 'line' }, clap: { eyes: 'happy', mouth: 'grin' }, hug: { eyes: 'happy', mouth: 'smile', blush: 0.6 },
   push: { mouth: 'wave', brow: 0.8 }, look_around: { mouth: 'o' }, bow: { eyes: 'closed', mouth: 'smile' }, strong: { mouth: 'grin', brow: 0.6 },
   fall: { eyes: 'x', mouth: 'O' }, fly: { eyes: 'happy', mouth: 'open' }, float: { mouth: 'o' }, shrink: { eyes: 'wide', mouth: 'o' }, grow: { mouth: 'grin' },
-  sit: { mouth: 'line', lid: 0.2 }, cower: { eyes: 'wide', mouth: 'wave', brow: -0.9, look: -0.3 }, cook: { mouth: 'line', lookY: 0.6, lid: 0.25 },
-  devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
+  sit: { mouth: 'line', lid: 0.2 }, cower: { eyes: 'wide', mouth: 'wave', brow: -0.9, look: -0.3, tremble: 0.8 }, cook: { mouth: 'line', lookY: 0.6, lid: 0.25 },
+  devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5, tremble: 1, tears: 0.3 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, kiss: { eyes: 'closed', mouth: 'o', blush: 1 }, give: { mouth: 'smile', eyes: 'happy', blush: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
 };
 export const SITTING = new Set(['sit', 'sit_talk', 'devour', 'write', 'type', 'play', 'eat_sit', 'drive']);
 
@@ -313,6 +320,9 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'facepalm': raise(Rr, 1.4, -0.1, 2.3); neck.rotation.x = 0.3; break;
     case 'shrug': raise(L, 0.3, 0.9, 1.5); raise(Rr, 0.3, 0.9, 1.5); torso.position.y = 0.02; break;
     case 'clap': { const c = Math.abs(Math.sin(k * 12)); raise(L, 1.2, -0.3 + c * 0.25, 1.0); raise(Rr, 1.2, -0.3 + c * 0.25, 1.0); break; }
+    // série « TA crush » (01/12) : baiser (yeux fermés, penché en avant), tendre un objet (le mot)
+    case 'kiss': raise(L, 0.5, -0.1, 0.6); raise(Rr, 0.5, -0.1, 0.6); torso.rotation.x = 0.14; neck.rotation.x = -0.12; break;
+    case 'give': raise(Rr, 1.3, 0.0, 0.25); raise(L, 0.2, 0, 0.2); torso.rotation.x = 0.06; break;
     case 'hug': case 'comfort': raise(L, 1.4, 0.1, 0.8); raise(Rr, 1.4, 0.1, 0.8); if (action === 'comfort') { neck.rotation.x = 0.3; torso.rotation.x = 0.1; } break;
     // gestes visibles (01/12) : porter le sac, casser un œuf, poser une assiette, préparer un sac en cachette
     case 'carry': raise(L, 0.9, -0.15, 1.4); raise(Rr, 0.9, -0.15, 1.4); torso.rotation.x = -0.05; break;
@@ -354,6 +364,7 @@ export function pose(ch, action, t, u, opts = {}) {
     const p = (k * 1.0) % 3.3; if (p < 0.13) e.lid = Math.max(e.lid, Math.sin(p / 0.13 * Math.PI));
   }
   if (opts.look !== undefined) e.look = opts.look;
+  e.t = k;
   drawFace(ch.faceTex, e, ch.girl, ch.R);
   return e;
 }

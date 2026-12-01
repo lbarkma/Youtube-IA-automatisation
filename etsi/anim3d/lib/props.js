@@ -1,6 +1,8 @@
 // Objets 3D (props) en primitives toon. BIBLIOTHÈQUE : ajouter ici chaque nouvel objet (et son nom dans library.json).
 // Chaque fonction reçoit (g = groupe parent, label) et construit l'objet posé sur y = 0, taille réelle en mètres.
 import { PROPS2, PROP_ALIASES2 } from './props2.js';
+import { PROPS3, PROP_ALIASES3 } from './props3.js';
+import { PROPS4, PROP_ALIASES4 } from './props4.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -168,6 +170,8 @@ PROPS.goal = (g) => {   // cage de foot avec filet
 
 export const PROP_ALIASES = { telephone: 'phone', livre: 'book', copie: 'paper', gateau: 'cake', tasse: 'cup', sac: 'backpack', chat: 'cat', chien: 'dog', lit: 'bed', canape: 'sofa', voiture: 'car', arbre: 'tree', bouteille: 'bottle', plaid: 'blanket', cartes: 'cards', projecteur: 'projector', bouton: 'button', haut_parleur: 'speaker', interphone: 'speaker', canne_a_peche: 'fishing_rod', trappe: 'hatch', oiseau: 'bird', lapin: 'rabbit', dinosaure: 'dinosaur', pied_de_biche: 'crowbar', trousse: 'pencil_case', chewing_gum_pack: 'chewing_gum', gum: 'chewing_gum', regle: 'ruler', cables_ascenseur: 'cables', escalier: 'stairs', escaliers: 'stairs', horloge: 'clock', pendule: 'clock', montre: 'watch', wristwatch: 'watch', polaroid: 'photo', mouche: 'fly_insect', insect: 'fly_insect', dessert: 'flan', pudding: 'flan', but: 'goal', cage: 'goal' };
 Object.assign(PROPS, PROPS2); Object.assign(PROP_ALIASES, PROP_ALIASES2);   // série « Le monstre » (01/12)
+Object.assign(PROPS, PROPS3); Object.assign(PROP_ALIASES, PROP_ALIASES3);   // série « TA crush » (01/12)
+Object.assign(PROPS, PROPS4); Object.assign(PROP_ALIASES, PROP_ALIASES4);   // « Le monstre » partie 2 (01/12)
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */
 export function makeProp(name, label = '') {

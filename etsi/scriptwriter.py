@@ -53,7 +53,7 @@ Each shot shows LITERALLY what is said at that moment, as a concrete everyday si
   at the bus stop, the test paper on the school desk.
 - camera: static, zoom_in, zoom_out, pan_left, pan_right, shake (impact), tilt_up, scroll (set scrolls: walking/running).
 - mood: "" (normal), night, lamp (dark room, light on the face), sunset, flashback (memory: desaturated blue),
-  dream, danger (pulsing red).
+  dream, danger (pulsing red), gloomy (misery: cold blue), warm (tenderness: golden), morning (cold dawn), hope.
 - fx (0-2): speed_lines, rain, snow, leaves, confetti, stars, hearts, money, fire, explosion, zzz, question,
   exclamation, idea, sweat, clock, flash.
 - thought: bubble over the framed character with an item name or 1-2 words (what they imagine), else "".
@@ -67,6 +67,12 @@ Each shot shows LITERALLY what is said at that moment, as a concrete everyday si
 VARIETY RULES (mandatory): never the same bg more than 2 shots in a row; never the same framing twice in a row;
 at least 40% of shots have 2 or more characters interacting; alternate wide / medium / closeup / over_shoulder /
 insert; every shot changes something visible; one reaction closeup or extreme after each surprising sentence.
+SHORTS THAT GO VIRAL (Bryan, 01/12, mandatory): (1) the very first shot is ACTION, never a title card or a still face;
+(2) the stake stays on screen: every tag carries the countdown or the stake ("5:00 AM · 5 H LEFT", "€4.20 LEFT");
+(3) at most ONE closeup or extreme in four shots: prefer wide and medium shots where characters DO something;
+(4) mood carries the emotion with clear colours: misery or fear = gloomy or night, tenderness =
+warm or sunset, joy = normal day; (5) emotions must read on a phone: sad characters use cry / sad / tremble (tears
+are drawn), scared ones cower / scared / shield, and their dialogue tag carries the emotion (« [FA:triste] … »).
 keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow capitals in the captions.
 """
 
@@ -165,6 +171,7 @@ VOIX DES PERSONNAGES : le narrateur et « tu » (le héros) ont la voix principa
 écris sa réplique entre guillemets avec une balise de voix juste après « : « [F] … » fille ou ado, « [FA] … » femme
 adulte (mère, prof), « [G] … » garçon ou ado, « [H] … » homme adulte (père, prof), « [V] … » personne âgée.
 Ex. : Ta mère te sourit : « [FA] Bien dormi, mon chéri ? » Les répliques du héros n'ont pas de balise.
+Personnage triste, épuisé ou qui pleure : ajoute « :triste » (« [FA:triste] … ») ; apeuré : « :peur ».
 Répliques courtes (2 à 10 mots), 2 à 5 dans la vidéo.
 
 MÉTADONNÉES (en français) :
@@ -241,7 +248,7 @@ Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), abo
 CHARACTER VOICES: the narrator and "you" (the hero) use the main voice. When ANOTHER character speaks, write the line
 in « » with a voice tag right after «: « [F] … » girl or teen, « [FA] … » adult woman, « [G] … » boy or teen,
 « [H] … » adult man, « [V] … » elderly person. E.g. Your mom smiles: « [FA] Slept well, honey? » The hero's lines have
-no tag. Short lines (2 to 10 words), 2 to 5 per video.
+no tag. Sad, exhausted or crying character: add ":triste" (« [FA:triste] … »); frightened: ":peur". Short lines (2 to 10 words), 2 to 5 per video.
 
 METADATA (in English):
 - question: the video question in natural English, exactly as people would type it in YouTube search

@@ -1,0 +1,800 @@
+{
+ "question": "Et si ta crush lisait TOUS tes messages ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Ta crush est dans ton corps… et elle vient de lire TOUS tes messages.",
+   "shots": [
+    {
+     "says": "Ta crush",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "phone",
+       "holding": "phone_notes"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "JOUR 2 · 7h02",
+     "mood": "morning"
+    },
+    {
+     "says": "et elle vient",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_notes",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 2 · 7h02",
+     "mood": "morning"
+    },
+    {
+     "says": "TOUS tes messages",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "JOUR 2 · 7h02",
+     "mood": "morning"
+    }
+   ],
+   "keywords": [
+    "ton corps",
+    "TOUS tes messages"
+   ]
+  },
+  {
+   "narration": "Jour deux. Tu es toujours dans le corps de Léa. Ton téléphone vibre : « [F] Pourquoi j'aime Léa… quarante-sept raisons ?! »",
+   "shots": [
+    {
+     "says": "Jour deux",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "question"
+     ],
+     "tag": "JOUR 2 · 7h02",
+     "mood": "morning"
+    },
+    {
+     "says": "Ton téléphone vibre",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "phone"
+      }
+     ],
+     "fx": [
+      "buzz"
+     ],
+     "tag": "JOUR 2 · 7h02",
+     "mood": "morning"
+    },
+    {
+     "says": "Pourquoi j'aime",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_notes",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 2 · 7h02",
+     "mood": "morning"
+    },
+    {
+     "says": "quarante-sept",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "47",
+     "tag": "JOUR 2 · 7h02"
+    }
+   ],
+   "keywords": [
+    "Pourquoi j'aime Léa",
+    "quarante-sept"
+   ]
+  },
+  {
+   "narration": "Tu veux disparaître. Au lycée, Théo, le plus populaire, t'attend devant ton casier.",
+   "shots": [
+    {
+     "says": "Tu veux disparaître",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "facepalm"
+      }
+     ],
+     "tag": "JOUR 2 · 7h02",
+     "mood": "morning"
+    },
+    {
+     "says": "Au lycée",
+     "bg": "hallway",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "walk",
+       "pos": "left",
+       "move": "enter_left"
+      },
+      {
+       "role": "rival",
+       "action": "wave",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_right",
+     "tag": "JOUR 2 · 8h05",
+     "focus": 1
+    },
+    {
+     "says": "le plus populaire",
+     "bg": "hallway",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "rival",
+       "action": "point"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "tag": "JOUR 2 · 8h05"
+    }
+   ],
+   "keywords": [
+    "Théo",
+    "casier"
+   ]
+  },
+  {
+   "narration": "« [G] Léa… tu viens à ma soirée ce soir ? »",
+   "shots": [
+    {
+     "says": "Léa",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "rival",
+       "action": "love"
+      }
+     ],
+     "tag": "JOUR 2 · 8h05"
+    },
+    {
+     "says": "tu viens",
+     "bg": "hallway",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "party_flyer",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 2 · 8h05"
+    }
+   ],
+   "keywords": [
+    "ma soirée"
+   ]
+  },
+  {
+   "narration": "Tu bégaies, avec la voix de Léa : « [F] Euh… non… merci. » Tout le couloir se retourne.",
+   "shots": [
+    {
+     "says": "Tu bégaies",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "nervous"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "tag": "JOUR 2 · 8h05"
+    },
+    {
+     "says": "Euh",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "blush"
+      }
+     ],
+     "tag": "JOUR 2 · 8h05"
+    },
+    {
+     "says": "Tout le couloir",
+     "bg": "hallway",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "crowd",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "rival",
+       "action": "shock",
+       "pos": "center"
+      },
+      {
+       "role": "friend",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "JOUR 2 · 8h05",
+     "focus": 1
+    }
+   ],
+   "keywords": [
+    "non merci",
+    "se retourne"
+   ]
+  },
+  {
+   "narration": "En sport, Léa joue au foot… avec ton corps. Elle dribble. Elle marque. Toute la classe l'applaudit.",
+   "shots": [
+    {
+     "says": "En sport",
+     "bg": "pitch",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run",
+       "pos": "center",
+       "moving": true
+      }
+     ],
+     "items": [
+      {
+       "name": "football",
+       "place": "ground"
+      }
+     ],
+     "camera": "pan_left",
+     "tag": "JOUR 2 · 10h15"
+    },
+    {
+     "says": "Elle dribble",
+     "bg": "pitch",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run",
+       "moving": true
+      },
+      {
+       "role": "rival",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "football",
+       "place": "ground"
+      }
+     ],
+     "fx": [
+      "speed_lines"
+     ],
+     "tag": "JOUR 2 · 10h15",
+     "focus": 0
+    },
+    {
+     "says": "Elle marque",
+     "bg": "pitch",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "goal",
+       "place": "ground"
+      },
+      {
+       "name": "football",
+       "place": "ground"
+      }
+     ],
+     "camera": "zoom_in",
+     "fx": [
+      "flash"
+     ],
+     "tag": "JOUR 2 · 10h15"
+    },
+    {
+     "says": "Toute la classe",
+     "bg": "pitch",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "celebrate",
+       "pos": "center"
+      },
+      {
+       "role": "friend",
+       "action": "cheer",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "confetti"
+     ],
+     "tag": "JOUR 2 · 10h15",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "foot",
+    "marque"
+   ]
+  },
+  {
+   "narration": "Pour la première fois de ta vie, ton corps est populaire.",
+   "shots": [
+    {
+     "says": "Pour la première fois",
+     "bg": "pitch",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "shock"
+      }
+     ],
+     "thought": "?!",
+     "tag": "JOUR 2 · 10h15"
+    },
+    {
+     "says": "ton corps est populaire",
+     "bg": "pitch",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "cheer"
+      }
+     ],
+     "fx": [
+      "stars"
+     ],
+     "tag": "JOUR 2 · 10h15"
+    }
+   ],
+   "keywords": [
+    "populaire"
+   ]
+  },
+  {
+   "narration": "À midi, elle te glisse un mot : « [F] Minuit. Le pont. Il faut que… » La suite est déchirée.",
+   "shots": [
+    {
+     "says": "À midi",
+     "bg": "cafeteria",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "give",
+       "pos": "left",
+       "holding": "torn_note"
+      },
+      {
+       "role": "girl",
+       "action": "sit",
+       "pos": "center"
+      }
+     ],
+     "tag": "JOUR 2 · 12h30",
+     "focus": 0
+    },
+    {
+     "says": "Minuit",
+     "bg": "cafeteria",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "torn_note",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 2 · 12h30"
+    },
+    {
+     "says": "La suite est déchirée",
+     "bg": "cafeteria",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "question"
+     ],
+     "tag": "JOUR 2 · 12h30"
+    }
+   ],
+   "keywords": [
+    "Minuit",
+    "déchirée"
+   ]
+  },
+  {
+   "narration": "Le soir, elle sonne chez Léa. Donc chez toi. Sa mère ouvre : « [FA] C'est ton nouveau copain ? »",
+   "shots": [
+    {
+     "says": "Le soir",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "wave",
+       "pos": "center"
+      },
+      {
+       "role": "girl",
+       "action": "shock",
+       "pos": "far_left"
+      }
+     ],
+     "sfx": [
+      "doorbell"
+     ],
+     "tag": "JOUR 2 · 21h",
+     "focus": 0,
+     "mood": "night"
+    },
+    {
+     "says": "Sa mère ouvre",
+     "bg": "front_door",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "shock",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "wave",
+       "pos": "center"
+      }
+     ],
+     "tag": "JOUR 2 · 21h",
+     "focus": 0,
+     "mood": "night"
+    },
+    {
+     "says": "C'est ton nouveau",
+     "bg": "front_door",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "laugh"
+      }
+     ],
+     "tag": "JOUR 2 · 21h",
+     "mood": "night"
+    },
+    {
+     "says": "copain",
+     "bg": "front_door",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "blush"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "JOUR 2 · 21h",
+     "mood": "night"
+    }
+   ],
+   "keywords": [
+    "sonne",
+    "nouveau copain"
+   ]
+  },
+  {
+   "narration": "Vingt-trois heures cinquante-huit. Le pont. Elle te prend la main : « [F] Il faut qu'on s'embrasse. »",
+   "shots": [
+    {
+     "says": "Vingt-trois",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "23h58",
+     "tag": "JOUR 2 · 23h58"
+    },
+    {
+     "says": "Le pont",
+     "bg": "bridge",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "nervous",
+       "pos": "right"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 2 · 23h58",
+     "focus": 1,
+     "mood": "night"
+    },
+    {
+     "says": "Elle te prend",
+     "bg": "bridge",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "hug",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "tag": "JOUR 2 · 23h58",
+     "focus": 1,
+     "mood": "night"
+    },
+    {
+     "says": "Il faut qu'on",
+     "bg": "bridge",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "love"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "tag": "JOUR 2 · 23h58",
+     "mood": "night"
+    }
+   ],
+   "keywords": [
+    "Le pont",
+    "embrasse"
+   ]
+  },
+  {
+   "narration": "Tu fermes les yeux… Flash. Quelqu'un vous filme. C'est Théo.",
+   "shots": [
+    {
+     "says": "Tu fermes les yeux",
+     "bg": "bridge",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "kiss"
+      }
+     ],
+     "camera": "zoom_in",
+     "fx": [
+      "hearts"
+     ],
+     "tag": "JOUR 2 · 23h58",
+     "mood": "night"
+    },
+    {
+     "says": "Flash",
+     "bg": "bridge",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_rec",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "camera": "shake",
+     "tag": "JOUR 2 · 23h58",
+     "mood": "night"
+    },
+    {
+     "says": "C'est Théo",
+     "bg": "bridge",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "rival",
+       "action": "laugh",
+       "holding": "phone_rec"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 2 · 23h58",
+     "mood": "night"
+    }
+   ],
+   "keywords": [
+    "Flash",
+    "Théo"
+   ]
+  },
+  {
+   "narration": "Tu l'embrasses quand même… ou tu cours après Théo ? Dis-le en commentaire !",
+   "shots": [
+    {
+     "says": "Tu l'embrasses",
+     "bg": "bridge",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "kiss",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "thought": "?",
+     "tag": "JOUR 2 · 23h58",
+     "focus": 1,
+     "mood": "night"
+    },
+    {
+     "says": "ou tu cours",
+     "bg": "bridge",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "rival",
+       "action": "run",
+       "pos": "right",
+       "move": "exit_right"
+      },
+      {
+       "role": "girl",
+       "action": "point",
+       "pos": "left"
+      }
+     ],
+     "tag": "JOUR 2 · 23h58",
+     "focus": 0,
+     "mood": "night"
+    },
+    {
+     "says": "Dis-le",
+     "bg": "bridge",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "think"
+      }
+     ],
+     "thought": "?",
+     "tag": "JOUR 2 · 23h58",
+     "mood": "night"
+    }
+   ],
+   "keywords": [
+    "quand même",
+    "commentaire"
+   ]
+  }
+ ],
+ "youtube_title": "Ta crush est dans ton corps… et elle a lu tes messages (partie 2)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "crush",
+  "échange de corps",
+  "lycée",
+  "histoire",
+  "amour",
+  "partie 2",
+  "animation 3D",
+  "ifstorm"
+ ],
+ "short_title": "Ta crush a lu TOUS tes messages 😳 (partie 2) #Shorts",
+ "thumbnail_text": "47 RAISONS",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D teen bedroom, shocked girl holding a phone, no text.",
+ "thumbnail_other_label": "TA CRUSH",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "bedroom",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "girl",
+    "action": "shock",
+    "pos": "left"
+   },
+   {
+    "role": "hero",
+    "action": "phone",
+    "pos": "right"
+   }
+  ]
+ },
+ "next_episode_teaser": "La vidéo de Théo"
+}
