@@ -265,7 +265,7 @@ const EXPR = {
   push: { mouth: 'wave', brow: 0.8 }, look_around: { mouth: 'o' }, bow: { eyes: 'closed', mouth: 'smile' }, strong: { mouth: 'grin', brow: 0.6 },
   fall: { eyes: 'x', mouth: 'O' }, fly: { eyes: 'happy', mouth: 'open' }, float: { mouth: 'o' }, shrink: { eyes: 'wide', mouth: 'o' }, grow: { mouth: 'grin' },
   sit: { mouth: 'line', lid: 0.2 }, cower: { eyes: 'wide', mouth: 'wave', brow: -0.9, look: -0.3 }, cook: { mouth: 'line', lookY: 0.6, lid: 0.25 },
-  devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
+  devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, kiss: { eyes: 'closed', mouth: 'o', blush: 1 }, give: { mouth: 'smile', eyes: 'happy', blush: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
 };
 export const SITTING = new Set(['sit', 'sit_talk', 'devour', 'write', 'type', 'play', 'eat_sit', 'drive']);
 
@@ -313,6 +313,9 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'facepalm': raise(Rr, 1.4, -0.1, 2.3); neck.rotation.x = 0.3; break;
     case 'shrug': raise(L, 0.3, 0.9, 1.5); raise(Rr, 0.3, 0.9, 1.5); torso.position.y = 0.02; break;
     case 'clap': { const c = Math.abs(Math.sin(k * 12)); raise(L, 1.2, -0.3 + c * 0.25, 1.0); raise(Rr, 1.2, -0.3 + c * 0.25, 1.0); break; }
+    // série « TA crush » (01/12) : baiser (yeux fermés, penché en avant), tendre un objet (le mot)
+    case 'kiss': raise(L, 0.5, -0.1, 0.6); raise(Rr, 0.5, -0.1, 0.6); torso.rotation.x = 0.14; neck.rotation.x = -0.12; break;
+    case 'give': raise(Rr, 1.3, 0.0, 0.25); raise(L, 0.2, 0, 0.2); torso.rotation.x = 0.06; break;
     case 'hug': case 'comfort': raise(L, 1.4, 0.1, 0.8); raise(Rr, 1.4, 0.1, 0.8); if (action === 'comfort') { neck.rotation.x = 0.3; torso.rotation.x = 0.1; } break;
     // gestes visibles (01/12) : porter le sac, casser un œuf, poser une assiette, préparer un sac en cachette
     case 'carry': raise(L, 0.9, -0.15, 1.4); raise(Rr, 0.9, -0.15, 1.4); torso.rotation.x = -0.05; break;

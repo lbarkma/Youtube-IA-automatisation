@@ -18,7 +18,10 @@
   "slum_living",
   "balcony",
   "grocery",
-  "bathroom"
+  "bathroom",
+  "pitch",
+  "front_door",
+  "bridge"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -68,7 +71,14 @@
   "epicerie",
   "magasin",
   "shop",
-  "store"
+  "store",
+  "pont",
+  "terrain",
+  "foot",
+  "stade",
+  "porche",
+  "porte_maison",
+  "perron"
  ],
  "roles": [
   "hero",
@@ -235,7 +245,12 @@
   "bread_basket",
   "beer_fridge",
   "shop_shelf",
-  "cash_register"
+  "cash_register",
+  "phone_notes",
+  "phone_rec",
+  "torn_note",
+  "party_flyer",
+  "football"
  ],
  "prop_aliases": [
   "telephone",
@@ -315,6 +330,19 @@
   "ampoule",
   "sac_voyage",
   "valise",
-  "pieces"
+  "pieces",
+  "note_47",
+  "notes",
+  "telephone_note",
+  "mot",
+  "mot_dechire",
+  "note",
+  "rec",
+  "filme",
+  "camera_phone",
+  "affiche",
+  "flyer",
+  "ballon",
+  "soccer_ball"
  ]
 }
