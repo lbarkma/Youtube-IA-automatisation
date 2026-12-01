@@ -309,22 +309,29 @@ def describe(ep: Episode) -> dict:
                         "odd_index": lv.odd_index, "label": lv.label} for lv in ep.levels]}
 
 
+def produce(ep: Episode, out: Path) -> Path:
+    """Rend la vidéo finale (image + son normalisé) et écrit la description JSON à côté."""
+    vid = render(ep, out)
+    wav = out.with_suffix(".wav")
+    build_audio(ep, wav, ep.seed)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(wav), "-c:v", "copy",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", str(out)], check=True)
+    vid.unlink()
+    wav.unlink()
+    out.with_suffix(".json").write_text(json.dumps(describe(ep), indent=2, ensure_ascii=False))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=int, default=1)
-    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", type=Path, default=Path("out/intrus.mp4"))
     a = ap.parse_args()
     a.out.parent.mkdir(parents=True, exist_ok=True)
     ep = build(a.episode, a.seed)
-    vid = render(ep, a.out)
-    wav = a.out.with_suffix(".wav")
-    build_audio(ep, wav, a.seed)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(wav), "-c:v", "copy",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
-                    "-c:a", "aac", "-b:a", "160k", "-shortest", str(a.out)], check=True)
-    vid.unlink(); wav.unlink()
-    a.out.with_suffix(".json").write_text(json.dumps(describe(ep), indent=2, ensure_ascii=False))
+    produce(ep, a.out)
     print(json.dumps(describe(ep), ensure_ascii=False))
 
 
