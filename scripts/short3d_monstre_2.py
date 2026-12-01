@@ -37,8 +37,8 @@ scenes = [
     ], ["Cinq heures plus tôt", "sauf toi"]),
     ("Tu ramasses quarante canettes. Tu frottes le sol jusqu'à ce qu'il brille.", [
         S("Tu ramasses", "slum_living", "medium", [ME("carry", holding="trash_bag")], items=[{"name": "beer_cans", "place": "ground"}], tag=H5),
-        S("Tu frottes le sol", "slum_living_clean", "medium", [ME("push", holding="mop")], items=[{"name": "mop_bucket", "place": "ground"}], tag=H5),
-        S("jusqu'à ce qu'il brille", "slum_living_clean", "wide", [ME("tired", pos="right")], fx=["sparkle"], tag=H5),
+        S("Tu frottes le sol", "slum_living_clean", "wide", [ME("push", holding="mop")], items=[{"name": "mop_bucket", "place": "ground"}], tag=H5),
+        S("jusqu'à ce qu'il brille", "slum_living_clean", "wide", [], fx=["sparkle"], camera="pan_left", tag=H5),
     ], ["quarante canettes", "brille"]),
     ("Puis la douche. L'eau qui coule de toi est noire.", [
         S("Puis la douche", "slum_bathroom_shower", "medium", [ME("shock")], fx=["steam"], tag=H5),
