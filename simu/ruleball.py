@@ -44,6 +44,28 @@ RULES = {
                for n in (4, 3, 2) for tw in ("split", "underdog", "speed")},
 }
 
+# teinte du fond : change à chaque épisode pour que deux Shorts ne se ressemblent jamais
+BG_PALETTE = [(0.07, 0.06, 0.13), (0.02, 0.10, 0.11), (0.12, 0.04, 0.07), (0.03, 0.09, 0.05),
+              (0.03, 0.05, 0.14), (0.10, 0.04, 0.12), (0.11, 0.07, 0.02), (0.06, 0.06, 0.06)]
+
+# titres : plusieurs formulations par format ; on n'en réutilise jamais une déjà publiée
+TITLES = {
+    "escape": {
+        "clock": ["Can It Escape Before 0?", "Every Bounce Costs 1 Second... Can It Get Out?",
+                  "{rings} Rings, One Clock: Will It Escape?", "Time Is Running Out... Escape Or Not?"],
+        "grow": ["Can It Escape Before It's Too Big?", "It Grows Every Bounce... Can It Still Get Out?",
+                 "Too Big To Escape? {rings} Rings Left", "Every Bounce = Bigger. Will It Get Stuck?"],
+        "gap": ["Can It Escape Before The Gaps Close?", "The Exits Shrink Every Bounce... Escape Or Not?",
+                "{rings} Rings And The Gaps Keep Closing", "Will The Doors Close Before It Escapes?"],
+    },
+    "multiply": ["Every Bounce Makes A New Ball... Can It Reach {target}?", "1 Bounce = 1 New Ball. {target} Before They Escape?",
+                 "Can {target} Balls Fit In This Circle?", "They Multiply Every Bounce... Will They Hit {target}?",
+                 "From 3 Balls To {target}? Every Bounce Clones", "Clone Or Escape: Race To {target} Balls"],
+    "colors": ["Which Color Wins? {teams} Colors Battle", "{teams} Colors, 40 Seconds: Who Takes The Board?",
+               "Pick A Color Before It Starts: {teams}-Way Battle", "{winner_hint}Color War: Who Paints The Most?",
+               "Only One Color Can Win This Board", "{teams} Colors Fight For Every Tile"],
+}
+
 TAGS = ["satisfying", "simulation", "ball", "physics", "bouncing ball", "ruleball", "shorts"]
 
 
@@ -84,6 +106,10 @@ def pick_rule(fmt: str, history: dict) -> str:
 def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
     """Cherche la meilleure graine et rend la vidéo. Renvoie les infos pour le titre."""
     params = RULES[fmt][rule_key]
+    bg = BG_PALETTE[episode % len(BG_PALETTE)]
+    import simu.balle_chrono, simu.multiplication, simu.color_wars
+    for mod in (simu.balle_chrono, simu.multiplication, simu.color_wars):
+        mod.BG = bg
     start = episode * 1000  # graines différentes à chaque épisode
     if fmt == "escape":
         from simu import balle_chrono as m
@@ -102,7 +128,7 @@ def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
                             "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                             "-shortest", str(out)], check=True)
         video.unlink()
-        return {"seed": seed, "outcome": res.outcome, "mode": rules.mode}
+        return {"seed": seed, "outcome": res.outcome, "mode": rules.mode, "rings": rules.rings}
     if fmt == "multiply":
         from simu import multiplication as m
         rules = m.rules_for(params["clone"], params["pressure"])
@@ -124,24 +150,33 @@ def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
     return {"seed": seed, "winner": m.COLORS[res.winner][0]}
 
 
-def metadata(fmt: str, rule_key: str, episode: int, info: dict) -> tuple[str, str]:
+def metadata(fmt: str, rule_key: str, episode: int, info: dict, used: set[str] | None = None) -> tuple[str, str]:
     params = RULES[fmt][rule_key]
+    used = {u.split(" | ")[0].lower() for u in (used or set())}
     if fmt == "escape":
-        title, rule = {
-            "clock": ("Can It Escape Before 0?", "Every bounce costs time, every ring gives time back."),
-            "grow": ("Can It Escape Before It's Too Big?", "Every bounce makes the ball bigger, every ring makes it smaller."),
-            "gap": ("Can It Escape Before The Gaps Close?", "Every bounce shrinks the gaps, every ring widens them."),
+        pool = TITLES["escape"][params["mode"]]
+        rule = {
+            "clock": "Every bounce costs time, every ring gives time back.",
+            "grow": "Every bounce makes the ball bigger, every ring makes it smaller.",
+            "gap": "Every bounce shrinks the gaps, every ring widens them.",
         }[params["mode"]]
     elif fmt == "multiply":
         from simu.multiplication import CLONES, PRESSURES
-        title = f"Every Bounce Makes A New Ball... Can It Reach {info['target']}?"
+        pool = TITLES["multiply"]
         rule = f"{CLONES[params['clone']].capitalize()}. {PRESSURES[params['pressure']].capitalize()}."
     else:
         from simu.color_wars import TWISTS
-        title = f"Which Color Wins? {params['teams']} Colors Battle"
+        pool = TITLES["colors"]
         rule = f"Each ball paints the tiles it touches. Twist: {TWISTS[params['twist']].lower()}."
+    fields = {"rings": info.get("rings", 30), "target": info.get("target", ""), "teams": params.get("teams", ""),
+              "winner_hint": ""}
+    cands = [t.format(**fields) for t in pool]
+    start = episode % len(cands)
+    title = next((c for c in cands[start:] + cands[:start] if c.lower() not in used), None)
+    if title is None:  # toutes déjà prises : on ajoute un détail unique
+        title = f"{cands[start]} (Rule #{episode})"
     desc = (f"RuleBall episode {episode}. {rule}\n\n"
-            "A brand new rule every episode. Guess the ending in the comments, and subscribe so you "
+            "Comment your guess BEFORE the end! A brand new rule every episode, subscribe so you "
             "don't miss tomorrow's rule!\n\n#shorts #satisfying #simulation")
     return f"{title} | RuleBall Ep. {episode}"[:100], desc
 
@@ -242,7 +277,7 @@ def main() -> int:
     video = a.out / f"ep{episode}_{fmt}_{rule_key}.mp4"
     summary(f"## RuleBall ép. {episode} : {fmt} / règle {rule_key}")
     info = produce(fmt, rule_key, episode, video)
-    title, desc = metadata(fmt, rule_key, episode, info)
+    title, desc = metadata(fmt, rule_key, episode, info, {e.get("title", "") for e in history["episodes"]})
     problems = check_video(video)
     contact_sheet(video, video.with_suffix(".jpg"))
     summary(f"Titre : {title}\n\nInfos : {info}")

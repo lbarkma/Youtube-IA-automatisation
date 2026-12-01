@@ -50,3 +50,12 @@ def test_due_slot_suit_l_heure_reelle():
     assert due_slot(h, t(16)) == 1
     assert due_slot(h, t(20)) == 2                        # créneau 1 raté depuis plus de 3 h : abandonné
     assert due_slot(h, t(22)) is None
+
+
+def test_titres_jamais_reutilises():
+    from simu.ruleball import metadata
+    used = set()
+    for ep in range(10, 22):
+        t, _ = metadata("colors", "4-split", ep, {"winner": "PINK"}, used)
+        assert t.split(" | ")[0].lower() not in {u.split(" | ")[0].lower() for u in used}
+        used.add(t)
