@@ -1,0 +1,154 @@
+"""3e chaîne « Find the odd one out » : 1 Short par jour publié automatiquement.
+
+Chaque jour : nouvel épisode (graine différente, objets différents de la veille), rendu, vérifications
+automatiques (durée, format, son, mouvement), puis envoi PUBLIC par l'API YouTube sur la chaîne de
+l'intrus (contenu synthétique = Non, pas de miniature). `--dry-run` rend exactement ce qui serait publié.
+
+Usage :
+  python -m intrus.quotidien --dry-run --episode 2   # rendre sans publier
+  python -m intrus.quotidien --due                   # « yes » si l'épisode du jour est à publier maintenant
+  python -m intrus.quotidien                         # rendre, vérifier, publier
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+HISTORY = Path(__file__).with_name("historique.json")
+# ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
+CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  # Odd Hunt (@OddHuntDaily)
+PUBLISH_HOUR_UTC = 17   # 18 h à Paris (heure d'hiver), midi sur la côte Est des États-Unis
+WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on accepte 4 h après l'heure
+
+TITLES = [
+    "Find The Odd One Out! Only 1% Find All 5",
+    "Can You Spot The Odd One? Level 5 Is Impossible",
+    "Find The Different One In 5 Seconds!",
+    "Spot The Odd One Out... If You Can",
+    "99% Fail Level 5! Find The Odd One",
+    "Only Geniuses Find All 5 Odd Ones",
+    "How Fast Can You Find The Odd One?",
+]
+TAGS = ["find the odd one out", "odd one out", "spot the difference", "puzzle", "brain teaser",
+        "find the difference", "eye test", "quiz", "shorts"]
+
+
+def load_history() -> dict:
+    return json.loads(HISTORY.read_text()) if HISTORY.exists() else {"episodes": []}
+
+
+def save_history(h: dict) -> None:
+    HISTORY.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n")
+
+
+def is_due(history: dict, now: dt.datetime) -> bool:
+    today = now.date().isoformat()
+    if any(e.get("date") == today for e in history["episodes"]):
+        return False
+    return PUBLISH_HOUR_UTC <= now.hour < PUBLISH_HOUR_UTC + WINDOW_H
+
+
+def seed_for(episode: int) -> int:
+    return 7 if episode == 1 else episode * 1000 + 7  # ép. 1 = graine validée par Bryan le 01/12
+
+
+def metadata(episode: int, ep) -> tuple[str, str]:
+    title = f"{TITLES[(episode - 1) % len(TITLES)]} #{episode}"
+    names = ", ".join(lv.obj for lv in ep.levels)
+    desc = ("5 levels, 5 seconds each. Can you find the odd one out before the timer hits 0?\n"
+            f"Today: {names}.\n\n"
+            "Comment your score out of 5 and follow for a new puzzle every day!\n\n"
+            "#shorts #puzzle #oddoneout #braintest")
+    return title[:100], desc
+
+
+def check_video(path: Path) -> list[str]:
+    from simu.ruleball import check_video as rb_check  # mêmes contrôles que RuleBall
+    return rb_check(path)
+
+
+def upload(path: Path, title: str, desc: str) -> str:
+    os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN", "")
+    from googleapiclient.http import MediaFileUpload
+    from etsi.youtube import _client
+    yt = _client()
+    chans = [c["id"] for c in yt.channels().list(part="id", mine=True).execute().get("items", [])]
+    if not CHANNEL_ID or CHANNEL_ID not in chans:
+        raise RuntimeError(f"le jeton INTRUS_YOUTUBE_REFRESH_TOKEN n'est pas celui de la chaîne attendue ({chans})")
+    body = {
+        "snippet": {"title": title, "description": desc, "tags": TAGS, "categoryId": "24",
+                    "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": False, "embeddable": True},
+    }
+    media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    return resp["id"]
+
+
+def summary(text: str) -> None:
+    print(text)
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if p:
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--due", action="store_true")
+    ap.add_argument("--force", action="store_true", help="publier même hors créneau (lancement manuel)")
+    ap.add_argument("--episode", type=int)
+    ap.add_argument("--out", type=Path, default=Path("out/intrus"))
+    a = ap.parse_args()
+    now = dt.datetime.now(dt.timezone.utc)
+    history = load_history()
+    if a.due:
+        print("yes" if is_due(history, now) else "no")
+        return 0
+    today = now.date().isoformat()
+    if not a.dry_run and any(e.get("date") == today for e in history["episodes"]):
+        summary("Épisode du jour déjà publié : rien à faire.")
+        return 0
+    if not a.dry_run and not a.force and not is_due(history, now):
+        summary("Hors créneau de publication : rien à faire.")
+        return 0
+    episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
+    from intrus import short  # numpy/cairo : seulement pour le rendu
+    avoid = history["episodes"][-1]["objects"] if history["episodes"] else []
+    seed = seed_for(episode)
+    ep = short.build(episode, seed, avoid)
+    a.out.mkdir(parents=True, exist_ok=True)
+    video = a.out / f"ep{episode}.mp4"
+    short.produce(ep, video)
+    title, desc = metadata(episode, ep)
+    summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps(short.describe(ep), ensure_ascii=False)}")
+    problems = check_video(video)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/2,scale=216:-1,tile=10x2",
+                    "-frames:v", "1", str(video.with_suffix(".jpg"))], check=False)
+    if problems:
+        summary("❌ Vérification échouée : " + " ; ".join(problems))
+        return 1
+    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
+    if a.dry_run:
+        return 0
+    vid = upload(video, title, desc)
+    summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
+    history["episodes"].append({"ep": episode, "date": today, "seed": seed, "video_id": vid, "title": title,
+                                "objects": [lv.obj for lv in ep.levels]})
+    save_history(history)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

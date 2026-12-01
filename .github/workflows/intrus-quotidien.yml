@@ -1,0 +1,67 @@
+name: Odd Hunt quotidien (1 Short/jour)
+
+# 3e chaîne « Odd Hunt » : un Short « Find the odd one out » par jour, publié vers 18 h (Paris).
+# Les crons de ce dépôt arrivent en retard ou pas du tout : on vérifie toutes les 20 min entre 17 h et
+# 21 h UTC et c'est l'heure réelle + l'historique (intrus/historique.json) qui décident (une fois par jour).
+on:
+  schedule:
+    - cron: "*/20 17-20 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Rendre sans publier"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oddhunt
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Épisode à publier maintenant ?
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=$(PYTHONPATH=. python3 -c 'import datetime as d,sys;sys.argv=[""];from intrus.quotidien import is_due,load_history;print("yes" if is_due(load_history(),d.datetime.now(d.timezone.utc)) else "no")')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.go == 'yes'
+        with:
+          python-version: "3.12"
+      - if: steps.due.outputs.go == 'yes'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-inter
+      - if: steps.due.outputs.go == 'yes'
+        run: pip install -r requirements.txt -r simu/requirements.txt
+      - name: Rendu, vérification et publication
+        if: steps.due.outputs.go == 'yes'
+        env:
+          PYTHONPATH: .
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          INTRUS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.INTRUS_YOUTUBE_REFRESH_TOKEN }}
+          INTRUS_CHANNEL_ID: ${{ vars.INTRUS_CHANNEL_ID }}
+        run: |
+          python -m intrus.quotidien ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && '--dry-run' || '--force') || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.due.outputs.go == 'yes'
+        with:
+          name: oddhunt-${{ github.run_id }}
+          path: out/intrus/
+          retention-days: 7
+      - name: Enregistrer l'historique
+        if: steps.due.outputs.go == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intrus/historique.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Odd Hunt : historique des épisodes"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((i * 5)); done
