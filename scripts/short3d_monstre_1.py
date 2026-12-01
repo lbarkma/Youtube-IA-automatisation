@@ -27,7 +27,7 @@ scenes = [
     ("Hier, tu es mort. Ce matin… tu te réveilles dans le corps d'un autre.", [
         S("", "black", "insert", [], items=[{"name": "heart_monitor", "place": "big"}], mood="night"),
         S("Ce matin", "slum_bedroom", "closeup", [ME("sleep")], fx=["zzz"], camera="zoom_out", tag=J1),
-        S("tu te réveilles", "slum_bedroom", "closeup", [ME("lie_awake")], fx=["exclamation"], camera="shake", tag=J1),
+        S("tu te réveilles", "slum_bedroom", "medium", [ME("lie_awake")], fx=["exclamation"], camera="shake", tag=J1),
         S("dans le corps", "slum_bedroom", "closeup", [ME("shock")], fx=["exclamation"], camera="shake", tag=J1),
     ], ["mort", "corps d'un autre"]),
     ("Dans le miroir fêlé : des yeux rouges, une barbe sale. Ce n'est pas toi.", [
@@ -46,7 +46,7 @@ scenes = [
     ], ["Pardon papa"]),
     ("Ses bras sont si fins qu'on voit ses os. Et dans le silence, le ventre de ta femme gargouille.", [
         S("Ses bras", "slum_bedroom", "medium", [KID("sad")], camera="tilt_up", tag=J1),
-        S("le ventre", "slum_bedroom", "wide", [MOM("tremble", pos="left"), KID("sad", pos="right")], fx=["growl"], tag=J1, focus=0),
+        S("le ventre", "slum_bedroom", "medium", [MOM("tremble", pos="center"), KID("sad", pos="right")], fx=["growl"], tag=J1, focus=0),
         S("gargouille", "slum_bedroom", "closeup", [MOM("blush")], tag=J1),
     ], ["si fins", "gargouille"]),
     ("Tu ouvres le frigo. Vide. Juste des bières. Sous un torchon, un bout de pain dur, gardé pour quand tu dormirais.", [
@@ -67,7 +67,7 @@ scenes = [
     ("« [FA] Il va encore acheter ses bières… Tout va bien, mon cœur. » Dans sa tête : « [FA] Demain matin, on s'en va. Même s'il faut dormir dans la rue. »", [
         S("Il va encore", "slum_bedroom", "medium", [MOM("hug", pos="left"), KID("cry", pos="right")], tag=E420),
         S("Tout va bien", "slum_bedroom", "closeup", [MOM("sad")], camera="zoom_in", tag=E420),
-        S("Demain matin", "slum_bedroom", "closeup", [MOM("think")], thought="ON S'EN VA", tag=E420),
+        S("Demain matin", "slum_bedroom", "closeup", [MOM("think")], tag=E420),
         S("dormir dans la rue", "street", "wide", [MOM("walk", pos="left", moving=True), KID("walk", pos="right")], mood="night", fx=["rain"], tag=E420),
     ], ["Demain matin", "dans la rue"]),
     ("Au magasin, tu passes devant les bières. Du pain, des œufs, des tomates. Il te reste un euro dix.", [
@@ -82,7 +82,7 @@ scenes = [
         S("Tu rentres", "slum_bedroom", "wide", [ME("walk", move="enter_right"), MOM("shield", pos="left"), KID("cower", pos="far_left")], items=[{"name": "shopping_bag", "place": "hand"}], tag=E110, focus=1),
         S("Vite, fais semblant", "slum_bedroom", "wide", [MOM("lie", pos="left"), KID("lie", pos="right")], fx=["zzz"], tag=E110, focus=1),
         S("Maman", "slum_bedroom", "closeup", [KID("lie_sad")], camera="zoom_in", tag=E110),
-        S("Dors, tu sentiras", "slum_bedroom", "closeup", [MOM("lie_sad")], tag=E110),
+        S("Dors, tu sentiras", "slum_bedroom", "medium", [MOM("lie_sad")], tag=E110),
         S("Elle pleure", "slum_bedroom", "closeup", [MOM("lie_cry")], camera="zoom_in", tag=E110),
     ], ["trop faim", "pleure en silence"]),
     ("Mais dans la cuisine, la poêle grésille. Une odeur d'œufs chauds envahit l'appartement.", [
@@ -104,7 +104,7 @@ scenes = [
     ("Elle part demain à l'aube. Et toi, tu n'en sais rien. Elle doit partir… ou te laisser une chance ? Et vous, quel choix feriez-vous ?", [
         S("Elle part demain", "slum_bedroom", "insert", [], items=[{"name": "duffel_bag", "place": "ground"}], label="DEMAIN / À L'AUBE", tag=E110),
         S("Et toi", "balcony", "closeup", [ME("sad")], camera="zoom_out", tag=E110),
-        S("Elle doit partir", "slum_living", "closeup", [MOM("sad")], camera="zoom_in", tag=E110),
+        S("Elle doit partir", "slum_living", "medium", [MOM("sad")], tag=E110),
         S("Et vous", "slum_living", "wide", [MOM("tremble", pos="left"), KID("devour", pos="right")], thought="?", tag=E110, focus=0),
     ], ["une chance", "quel choix"]),
 ]
