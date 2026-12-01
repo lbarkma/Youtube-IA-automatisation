@@ -17,7 +17,7 @@
       "exclamation"
      ],
      "camera": "shake",
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     },
     {
      "says": "Un homme veut",
@@ -34,7 +34,7 @@
       "exclamation"
      ],
      "camera": "shake",
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     },
     {
      "says": "trois mille euros",
@@ -42,7 +42,7 @@
      "framing": "wide",
      "chars": [],
      "big": "3 000 €",
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     }
    ],
    "keywords": [
@@ -59,7 +59,7 @@
      "framing": "wide",
      "chars": [],
      "big": "5h00",
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     },
     {
      "says": "Il fait nuit",
@@ -81,7 +81,7 @@
       "zzz"
      ],
      "mood": "night",
-     "tag": "JOUR 2 · 5h00",
+     "tag": "5h00 · PLUS QUE 5 H",
      "focus": 1
     },
     {
@@ -94,7 +94,7 @@
        "action": "look_around"
       }
      ],
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     }
    ],
    "keywords": [
@@ -122,7 +122,7 @@
        "place": "ground"
       }
      ],
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     },
     {
      "says": "Tu frottes le sol",
@@ -141,7 +141,7 @@
        "place": "ground"
       }
      ],
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     },
     {
      "says": "jusqu'à ce qu'il brille",
@@ -152,7 +152,7 @@
       "sparkle"
      ],
      "camera": "pan_left",
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     }
    ],
    "keywords": [
@@ -176,7 +176,7 @@
      "fx": [
       "steam"
      ],
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     },
     {
      "says": "L'eau qui coule",
@@ -190,7 +190,7 @@
       }
      ],
      "camera": "zoom_in",
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     },
     {
      "says": "est noire",
@@ -205,7 +205,7 @@
      "fx": [
       "steam"
      ],
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     }
    ],
    "keywords": [
@@ -228,7 +228,7 @@
       }
      ],
      "camera": "zoom_in",
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     },
     {
      "says": "Dans le miroir",
@@ -241,7 +241,7 @@
        "place": "big"
       }
      ],
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     },
     {
      "says": "un homme normal",
@@ -258,7 +258,7 @@
       "sparkle"
      ],
      "camera": "zoom_in",
-     "tag": "JOUR 2 · 5h00"
+     "tag": "5h00 · PLUS QUE 5 H"
     }
    ],
    "keywords": [
@@ -281,7 +281,7 @@
        "move": "enter_left"
       }
      ],
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     },
     {
      "says": "un dessin",
@@ -295,7 +295,7 @@
       }
      ],
      "camera": "zoom_in",
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     },
     {
      "says": "avec écrit",
@@ -308,7 +308,7 @@
       }
      ],
      "camera": "zoom_in",
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     }
    ],
    "keywords": [
@@ -331,7 +331,7 @@
        "holding": "duffel_bag"
       }
      ],
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     },
     {
      "says": "et s'arrête net",
@@ -346,7 +346,7 @@
      "fx": [
       "exclamation"
      ],
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     },
     {
      "says": "L'appartement brille",
@@ -364,7 +364,7 @@
      ],
      "camera": "pan_left",
      "mood": "morning",
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     }
    ],
    "keywords": [
@@ -373,7 +373,7 @@
    ]
   },
   {
-   "narration": "Elle pose le sac. La petite te regarde : « [F] Papa… t'es malade ? »",
+   "narration": "Elle pose le sac. La petite te regarde : « [F:peur] Papa… t'es malade ? »",
    "shots": [
     {
      "says": "Elle pose le sac",
@@ -386,7 +386,7 @@
        "place": "ground"
       }
      ],
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     },
     {
      "says": "La petite",
@@ -405,7 +405,7 @@
       }
      ],
      "mood": "morning",
-     "tag": "JOUR 2 · 6h40",
+     "tag": "6h40 · PLUS QUE 3 H 20",
      "focus": 0
     },
     {
@@ -421,7 +421,7 @@
      "thought": "?",
      "camera": "zoom_in",
      "mood": "morning",
-     "tag": "JOUR 2 · 6h40"
+     "tag": "6h40 · PLUS QUE 3 H 20"
     }
    ],
    "keywords": [
@@ -445,7 +445,7 @@
      ],
      "camera": "zoom_in",
      "mood": "morning",
-     "tag": "JOUR 2 · 7h15"
+     "tag": "7h15 · PLUS QUE 2 H 45"
     },
     {
      "says": "Tu la coupes",
@@ -459,7 +459,7 @@
       }
      ],
      "mood": "morning",
-     "tag": "JOUR 2 · 7h15"
+     "tag": "7h15 · PLUS QUE 2 H 45"
     },
     {
      "says": "et tu donnes tout",
@@ -484,7 +484,7 @@
       }
      ],
      "mood": "warm",
-     "tag": "JOUR 2 · 7h15",
+     "tag": "7h15 · PLUS QUE 2 H 45",
      "focus": 0
     }
    ],
@@ -508,7 +508,7 @@
       }
      ],
      "mood": "warm",
-     "tag": "JOUR 2 · 7h15"
+     "tag": "7h15 · PLUS QUE 2 H 45"
     },
     {
      "says": "Sans un mot",
@@ -533,7 +533,7 @@
       }
      ],
      "mood": "warm",
-     "tag": "JOUR 2 · 7h15",
+     "tag": "7h15 · PLUS QUE 2 H 45",
      "focus": 0
     },
     {
@@ -547,7 +547,7 @@
       }
      ],
      "mood": "warm",
-     "tag": "JOUR 2 · 7h15"
+     "tag": "7h15 · PLUS QUE 2 H 45"
     }
    ],
    "keywords": [
@@ -575,7 +575,7 @@
       }
      ],
      "mood": "morning",
-     "tag": "JOUR 2 · 9h20"
+     "tag": "9h20 · PLUS QUE 40 MIN"
     },
     {
      "says": "tu trouves un carnet",
@@ -590,7 +590,7 @@
      ],
      "camera": "zoom_in",
      "mood": "morning",
-     "tag": "JOUR 2 · 9h20"
+     "tag": "9h20 · PLUS QUE 40 MIN"
     },
     {
      "says": "Mardi, dix heures",
@@ -598,7 +598,7 @@
      "framing": "wide",
      "chars": [],
      "big": "MARDI 10H",
-     "tag": "JOUR 2 · 9h20"
+     "tag": "9h20 · PLUS QUE 40 MIN"
     },
     {
      "says": "On est mardi",
@@ -615,7 +615,7 @@
      ],
      "camera": "shake",
      "mood": "morning",
-     "tag": "JOUR 2 · 9h20"
+     "tag": "9h20 · PLUS QUE 40 MIN"
     }
    ],
    "keywords": [
@@ -635,7 +635,7 @@
      "sfx": [
       "tick"
      ],
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     },
     {
      "says": "BOUM",
@@ -646,7 +646,7 @@
       "pound"
      ],
      "camera": "shake",
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     },
     {
      "says": "Ta femme cache",
@@ -669,7 +669,7 @@
      ],
      "camera": "shake",
      "mood": "morning",
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     }
    ],
    "keywords": [
@@ -692,7 +692,7 @@
       }
      ],
      "thought": "?",
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     },
     {
      "says": "ou tu caches",
@@ -716,7 +716,7 @@
       }
      ],
      "mood": "morning",
-     "tag": "JOUR 2 · 10h00",
+     "tag": "10h00 · IL EST LÀ",
      "focus": 0
     },
     {
@@ -732,7 +732,7 @@
      ],
      "thought": "?",
      "camera": "zoom_in",
-     "tag": "JOUR 2 · 10h00"
+     "tag": "10h00 · IL EST LÀ"
     }
    ],
    "keywords": [
