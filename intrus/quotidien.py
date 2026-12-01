@@ -22,7 +22,7 @@ from pathlib import Path
 
 HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
-CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID", "")
+CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  # Odd Hunt (@OddHuntDaily)
 PUBLISH_HOUR_UTC = 17   # 18 h à Paris (heure d'hiver), midi sur la côte Est des États-Unis
 WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on accepte 4 h après l'heure
 
