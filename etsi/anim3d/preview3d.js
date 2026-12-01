@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
   const RW = parseInt(width, 10), RH = Math.round(RW * spec.H / spec.W / 2) * 2;
   const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': p.endsWith('.html') ? 'text/html' : 'text/javascript' }); fs.createReadStream(p).pipe(r); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
-  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: RW, height: RH } });
   page.on('pageerror', e => console.error('ERREUR :', e.message)); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.error('console:', m.text()); });
   await page.addInitScript(([s, w, h]) => { window.SPEC = s; window.RENDER_W = w; window.RENDER_H = h; }, [spec, RW, RH]);

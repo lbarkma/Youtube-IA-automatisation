@@ -65,7 +65,7 @@ def vary_shots(shots: list[dict], same_set_ok: bool = False) -> list[dict]:
         if i == 0:
             continue
         prev = shots[i - 1]
-        if s.get("big") or s.get("framing") == "insert":
+        if s.get("big") or s.get("framing") == "insert" or prev.get("big") or prev.get("framing") == "insert":
             continue
         n = len(s.get("chars") or [])
         if s.get("framing") == prev.get("framing") or (not same_set_ok and s.get("bg") == prev.get("bg") and s.get("framing") == "wide"):

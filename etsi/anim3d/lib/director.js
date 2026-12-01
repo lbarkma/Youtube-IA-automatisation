@@ -2,7 +2,7 @@
 // window.render(t) dessine l'image à l'instant t. window.LIBRARY liste ce que le moteur sait dessiner.
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash } from './core.js';
-import { makeChar, pose, headPos, SITTING, ROLES } from './chars.js';
+import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
 import { makeProp, PROPS, PROP_ALIASES } from './props.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
 import { makeOverlay, drawOverlay } from './overlay.js';
@@ -31,6 +31,10 @@ const MOODS = {
   flashback:{ sky: '#c8d8e8', hemi: 1.0, sun: 0.9, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(0.35) sepia(0.35) brightness(1.08)' },
   dream:    { sky: '#e8c8ff', hemi: 1.1, sun: 1.0, sunCol: '#ffe0ff', lamp: 0, filter: 'saturate(1.2) brightness(1.1) blur(0.6px)' },
   danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0 },
+  gloomy:   { sky: '#8a8070', hemi: 1.1, sun: 1.0, sunCol: '#ffdcaa', lamp: 0, filter: 'saturate(0.9) contrast(1.04) brightness(1.04)' },   // taudis : lumière d'ampoule, couleurs ternes
+  morning:  { sky: '#dfe6f0', hemi: 1.3, sun: 1.25, sunCol: '#fff4e8', lamp: 0, filter: 'saturate(1.0) contrast(1.02) brightness(1.07)' },   // matin froid (sans griser la peau), gris-bleu (le choc)
+  warm:     { sky: '#ffcf9a', hemi: 1.0, sun: 1.15, sunCol: '#ffc070', lamp: 4, filter: 'saturate(1.08) sepia(0.14) brightness(1.04)' },   // lumière chaude (il cuisine, elles mangent)
+  hope:     { sky: '#ffd8a0', hemi: 1.0, sun: 1.2, sunCol: '#ffe6b0', lamp: 0, filter: 'saturate(1.05) brightness(1.04)' },
   frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
 
@@ -73,6 +77,9 @@ function buildShot(shot) {
     used.add(pos);
     const [x, z] = (info.slots && info.slots[pos]) || [0, 0];
     ch.slot = pos; ch.base = new THREE.Vector3(x, 0, z);
+    if (isLying(c.action) && info.bed) {   // couché : la position de base est sur le lit (caméra comprise)
+      const ly = specs.filter(o => isLying(o.action)); const li = ly.indexOf(c);
+      ch.base.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); }
     if (info.charScale) { ch.scale *= info.charScale; ch.root.scale.setScalar(ch.scale); }
     ch.seated = SITTING.has(c.action) || info.seated === true || (info.seated && info.seated[pos]);
     ch.action = c.action || 'idle'; ch.spec = c;
@@ -92,7 +99,7 @@ function buildShot(shot) {
     ch.yaw = yaw;
     // chaise / bureau pour les actions assises si le décor n'a pas de siège
     if (ch.seated && !info.seated && !(info.sofa && Math.abs(ch.base.x) < 1.2)) {
-      const chair = makeProp('chair'); chair.position.set(ch.base.x, 0, ch.base.z - 0.05); chair.rotation.y = yaw + Math.PI; scene.add(chair); objects.push(chair);
+      const chair = makeProp('chair'); chair.position.set(ch.base.x, 0, ch.base.z - 0.05); chair.rotation.y = yaw;   /* dossier DERRIÈRE le perso */ scene.add(chair); objects.push(chair);
       ch.seatY = 0.47;
       const desk = { type: 'laptop', write: 'paper', play: 'controller' }[ch.action];
       if (desk && !info.desks) { const d = makeProp('desk'); d.position.set(ch.base.x + Math.sin(yaw) * 0.55, 0, ch.base.z + Math.cos(yaw) * 0.55); d.rotation.y = yaw; d.scale.set(0.6, 1, 0.8); scene.add(d); objects.push(d);
@@ -151,11 +158,12 @@ function cameraFor(B, t, u) {
   const side = V(Math.cos(yaw), 0, -Math.sin(yaw));
   const R = (hash(shot._i + ':' + framing) % 100) / 100 - 0.5;   // variation d'angle propre au plan
   const small = info.key === 'car';
-  const lying = (c) => c && ['sleep', 'lie'].includes(c.action);
+  const lying = (c) => c && isLying(c.action);
   if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
     // personnage allongé : vue de dessus sur le visage (jamais depuis les pieds)
-    const up = { extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3;
-    target = hp.clone(); pos = hp.clone().add(V(R * 0.4, up, up * 0.45)); fov = 42;
+    // (adulte : tête plus grosse → caméra plus haute, presque à la verticale, front en haut de l'image)
+    const up = ({ extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3) * (focus.scale < 0.9 ? 1 : 1.55);
+    target = hp.clone(); pos = hp.clone().add(V(R * 0.3, up, up * 0.2)); fov = 42;
   } else if (chars.some(lying) && (framing === 'wide' || !focus)) {
     const pts = chars.map(c => headPos(c)); const c = pts.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
     target = c.clone().add(V(0, 0, 0.35)); pos = c.clone().add(V(R * 0.6, 2.3, 1.7)); fov = 55;
@@ -237,8 +245,10 @@ function animate(B, t) {
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
     pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
-      lieY: info.bed && Math.abs(ch.base.x - info.bed[0]) < 1 ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
-    if (['sleep', 'lie'].includes(action) && info.bed) { ch.root.position.set(info.bed[0], 0, info.bed[2] + 0.55); ch.root.rotation.y = 0; }
+      lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
+    if (isLying(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit
+      const ly = chars.filter(c => isLying(c.spec.action)); const li = ly.indexOf(ch);
+      ch.root.position.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); ch.root.rotation.y = 0; }
   });
   { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
   for (const p of items) {

@@ -9,6 +9,7 @@ blanche ou noire plus de 1,5 s (hors cartons noirs voulus : on tolère le noir s
 from __future__ import annotations
 
 import re
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,8 +20,9 @@ def main(folder: Path) -> int:
     problems = []
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(v)],
                                capture_output=True, text=True, check=True).stdout.strip())
-    if not 15 <= dur <= 60:
-        problems.append(f"durée {dur:.1f} s hors de 15-60 s")
+    mx = float(os.environ.get("CONTROLE_MAX_S", "60"))   # histoires en plusieurs parties : jusqu'à 3 min (Shorts)
+    if not 15 <= dur <= mx:
+        problems.append(f"durée {dur:.1f} s hors de 15-{mx:.0f} s")
     streams = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(v)],
                              capture_output=True, text=True).stdout
     if "audio" not in streams:

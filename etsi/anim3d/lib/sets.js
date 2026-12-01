@@ -37,6 +37,20 @@ function room(g, { w = 6, d = 5, h = 2.8, wall = '#e8d8c0', wall2, floor = ['pla
   return { sky, room: { w, d, h } };
 }
 
+/** Saleté : taches d'humidité, papier peint décollé, fissure, moisissure dans les coins (logements insalubres). */
+function grime(g, R, seed = 1) {
+  const r = rnd(seed); const { w, d, h } = R;
+  const stainTex = canvasTex(128, 128, (c) => { const gr = c.createRadialGradient(64, 64, 8, 64, 64, 64); gr.addColorStop(0, 'rgba(90,72,40,0.65)'); gr.addColorStop(0.7, 'rgba(110,90,50,0.35)'); gr.addColorStop(1, 'rgba(110,90,50,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); });
+  const sm = basic('#fff', { map: stainTex, transparent: true, depthWrite: false });
+  for (let i = 0; i < 9; i++) { const s = 0.4 + r() * 0.9; mesh(new THREE.PlaneGeometry(s, s * (0.7 + r() * 0.8)), sm, g, [-w / 2 + 0.4 + r() * (w - 0.8), 0.4 + r() * (h - 0.6), -d / 2 + 0.012]); }
+  for (let i = 0; i < 4; i++) { const s = 0.5 + r() * 0.6; mesh(new THREE.PlaneGeometry(s, s), sm, g, [-w / 2 + 0.012, h - 0.3 - r() * 0.4, -d / 2 + 0.4 + r() * (d - 0.8)], [0, Math.PI / 2, 0]); mesh(new THREE.PlaneGeometry(s, s), sm, g, [w / 2 - 0.012, 0.3 + r() * (h - 0.6), -d / 2 + 0.4 + r() * (d - 0.8)], [0, -Math.PI / 2, 0]); }
+  for (let i = 0; i < 3; i++) mesh(new THREE.PlaneGeometry(0.35 + r() * 0.3, 0.25 + r() * 0.3), basic('#d8cfa8'), g, [-w / 2 + 0.5 + r() * (w - 1), 1.4 + r() * 0.8, -d / 2 + 0.015], [0, 0, r() - 0.5]);   // papier peint décollé
+  const crack = canvasTex(64, 256, (c) => { c.strokeStyle = '#3a3024'; c.lineWidth = 3; c.beginPath(); let x = 32; c.moveTo(x, 0); for (let y = 16; y <= 256; y += 16) { x += (Math.sin(y * 0.7) * 12); c.lineTo(x, y); } c.stroke(); });
+  mesh(new THREE.PlaneGeometry(0.25, 1.0), basic('#fff', { map: crack, transparent: true, depthWrite: false }), g, [-w / 2 + 1 + r() * 2, h - 0.55, -d / 2 + 0.014]);
+  const mould = canvasTex(64, 64, (c) => { for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(30,40,30,${0.2 + Math.random() * 0.4})`; c.beginPath(); c.arc(Math.random() * 64, Math.random() * 64, 2 + Math.random() * 5, 0, 7); c.fill(); } });
+  mesh(new THREE.PlaneGeometry(0.8, 0.6), basic('#fff', { map: mould, transparent: true, depthWrite: false }), g, [-w / 2 + 0.45, h - 0.3, -d / 2 + 0.016]);
+}
+
 export const SETS = {
   bedroom(g, v) {
     const r = room(g, { w: 6, d: 5, wall: v % 2 ? '#a8c8e8' : '#c8b8e8', windows: [{ wall: 'back', x: 1.2, y: 1.6 }] });
@@ -235,6 +249,72 @@ export const SETS = {
     put(g, 'cake', [0, 0.4, -0.6], 0, tr('BRAVO', 'WELL DONE'));
     return { ...info, party: true };
   },
+  // ---- série « Le monstre » (01/12) : logement insalubre, magasin, balcon de nuit ----
+  slum_bedroom(g, v) {
+    const r = room(g, { w: 5.5, d: 4.6, h: 2.6, wall: '#b8ae8a', wall2: '#a89e7a', floor: ['planks', '#6a5038', '#54402c'], ceiling: '#a8a088', windows: [{ wall: 'left', x: -0.6, y: 1.55, w: 1.0, h: 0.9 }], lamp: false });
+    grime(g, r.room, 3);
+    put(g, 'mattress', [-1.3, 0, -1.1], 0.1);
+    put(g, 'beer_cans', [-0.2, 0, -0.4]); put(g, 'beer_cans', [-2.1, 0, 0.3], 1.3); put(g, 'beer_bottle', [-0.5, 0, -1.8]); put(g, 'beer_bottle', [0.4, 0, 0.6], 0, '', 1); put(g, 'beer_can_crushed', [1.1, 0, 0.9]);
+    put(g, 'mirror_cracked', [1.4, 1.0, -2.28]); put(g, 'trash_bag', [2.3, 0, -1.7]); put(g, 'trash_bag', [2.5, 0, -1.2], 1, '', 0.8);
+    put(g, 'bare_bulb', [0, 2.1, -0.3]);
+    put(g, 'door', [2.74, 0, 0.6], -Math.PI / 2);
+    mesh(box(1.0, 0.7, 0.03), toon('#3a3024'), g, [-1.3, 0.35, -2.28]);   // vieille caisse en guise de table de nuit
+    return { ...r, slots: slots(0.1, 1, { far_left: -0.6 }), surfaceY: 0.2, bed: [-1.3, 0.2, -1.1], bedZ: 1.4, mood: 'gloomy' };
+  },
+  slum_kitchen(g, v) {
+    const r = room(g, { w: 5.5, d: 4.6, h: 2.6, wall: '#c8bc90', floor: ['checker', '#bab4a0', '#8a8474'], windows: [{ wall: 'back', x: -0.6, y: 1.7, w: 0.9, h: 0.7 }], lamp: false });
+    grime(g, r.room, 5);
+    mesh(box(3.4, 0.9, 0.62, 0.02), toon('#7a6a52'), g, [-0.6, 0.45, -1.98]); mesh(box(3.45, 0.05, 0.66), toon('#9a9488'), g, [-0.6, 0.92, -1.98]);
+    for (const x of [-2.0, -1.3, 0.1]) mesh(box(0.6, 0.7, 0.02), toon('#6a5a44'), g, [x, 0.45, -1.66]);
+    mesh(box(0.7, 0.12, 0.45), toon('#c8ccd4'), g, [-0.9, 0.9, -1.98]); for (let i = 0; i < 4; i++) mesh(cyl(0.11, 0.09, 0.02, 16), toon(i % 2 ? '#e8e8e0' : '#d8d0b8'), g, [-1.0 + i * 0.05, 0.98 + i * 0.022, -1.98]);   // évier plein de vaisselle
+    put(g, 'fridge', [1.8, 0, -1.95]); put(g, 'red_letter', [1.8, 1.35, -1.6]); g.children[g.children.length - 1].rotation.x = Math.PI / 2;
+    put(g, 'beer_cans', [0.6, 0.95, -2.0], 0, '', 0.6);
+    mesh(box(0.6, 0.04, 0.5), toon('#2a2a30'), g, [-0.1, 0.96, -1.98]); for (const [x, z] of [[-0.24, -2.08], [0.04, -2.08], [-0.24, -1.88], [0.04, -1.88]]) mesh(new THREE.TorusGeometry(0.07, 0.012, 6, 16), toon('#5a5a60', { ov: false }), g, [x, 0.985, z], [Math.PI / 2, 0, 0]);   // gazinière
+    mesh(box(1.2, 0.05, 0.8, 0.02), toon('#8a6a48'), g, [-0.4, 0.75, 0.5]); for (const [x, z] of [[-0.95, 0.15], [0.15, 0.15], [-0.95, 0.85], [0.15, 0.85]]) mesh(box(0.05, 0.74, 0.05), toon('#6a4a30'), g, [x, 0.37, z]);
+    put(g, 'towel_bread', [-0.6, 0.78, 0.5]); put(g, 'beer_bottle', [-0.1, 0.78, 0.35]);
+    put(g, 'bare_bulb', [0, 2.1, 0]); put(g, 'trash_bag', [2.4, 0, -0.6]);
+    return { ...r, slots: slots(-0.3, 0.9, { left: -0.4, right: -0.4 }), surfaceY: 0.78, mood: 'gloomy' };
+  },
+  slum_living(g, v) {
+    const r = room(g, { w: 6, d: 4.8, h: 2.6, wall: '#b4aa88', floor: ['planks', '#6a5038', '#54402c'], windows: [], lamp: false });
+    grime(g, r.room, 7);
+    // baie vitrée vers le balcon (fond), ville de nuit derrière
+    const night = glow('#1a2442'); mesh(new THREE.PlaneGeometry(1.8, 2.0), night, g, [1.3, 1.0, -2.39]); for (let i = 0; i < 14; i++) mesh(box(0.08, 0.1, 0.01), glow('#ffd86a'), g, [0.5 + (i * 0.37) % 1.6, 0.6 + ((i * 0.53) % 1.2), -2.38]);
+    for (const [x, w2] of [[1.3, 0.05], [0.4, 0.06], [2.2, 0.06]]) mesh(box(w2, 2.05, 0.06), toon('#d8d8d0'), g, [x, 1.0, -2.36]);
+    mesh(box(1.86, 0.06, 0.06), toon('#d8d8d0'), g, [1.3, 2.02, -2.36]); mesh(box(1.6, 0.05, 0.03), toon('#9a9aa0'), g, [1.3, 0.55, -2.34]);
+    // vieux canapé troué
+    mesh(box(1.8, 0.4, 0.8, 0.08), toon('#6a5a4a'), g, [-1.6, 0.25, -1.7]); mesh(box(1.8, 0.5, 0.2, 0.08), toon('#6a5a4a'), g, [-1.6, 0.65, -2.02]);
+    for (const [x, y, z] of [[-1.9, 0.46, -1.5], [-1.2, 0.71, -1.91]]) mesh(new THREE.CircleGeometry(0.07, 10), basic('#e8dcc0'), g, [x, y, z], y < 0.5 ? [-Math.PI / 2, 0, 0] : [0, 0, 0]);
+    // table du salon avec 3 assiettes
+    mesh(box(1.4, 0.05, 0.8, 0.02), toon('#8a6a48'), g, [0, 0.72, 0.2]); for (const [x, z] of [[-0.62, -0.15], [0.62, -0.15], [-0.62, 0.55], [0.62, 0.55]]) mesh(box(0.05, 0.71, 0.05), toon('#6a4a30'), g, [x, 0.36, z]);
+    put(g, 'beer_cans', [-1.4, 0, 0.6], 0.5, '', 0.8); put(g, 'trash_bag', [-2.6, 0, -0.4]); put(g, 'bare_bulb', [0, 2.1, 0.2]);
+    return { ...r, slots: slots(0.9, 0.9), surfaceY: 0.75, table: [0, 0.75, 0.2], mood: 'gloomy' };
+  },
+  balcony(g, v) {
+    mesh(new THREE.PlaneGeometry(4, 1.6), toon('#8a8a90'), g, [0, 0, 0.2], [-Math.PI / 2, 0, 0]);
+    mesh(new THREE.PlaneGeometry(14, 24), toon('#8a8270'), g, [0, -9, -0.6]);   // façade (descend jusqu'en bas)
+    mesh(box(4, 0.15, 1.7), toon('#7a7a80'), g, [0, -0.075, 0.2]);   // dalle du balcon
+    mesh(new THREE.PlaneGeometry(1.6, 2.0), glow('#ffe2a0'), g, [0.2, 1.0, -0.59]);   // porte-fenêtre éclairée
+    for (const x of [-0.6, 0.2, 1.0]) mesh(box(0.06, 2.05, 0.06), toon('#d8d8d0'), g, [x, 1.0, -0.56]);
+    for (let i = -10; i <= 10; i++) mesh(box(0.025, 1.0, 0.025), toon('#2a2a30'), g, [i * 0.18, 0.5, 0.98]);
+    mesh(box(3.8, 0.05, 0.06), toon('#2a2a30'), g, [0, 1.0, 0.98]);
+    // ville de nuit en contrebas
+    for (let i = -8; i <= 8; i++) { const h = 3 + ((i * 7 + 30) % 5); const b = new THREE.Group(); b.position.set(i * 2.4, -6 + h / 2, 9 + (i % 3) * 3); g.add(b);
+      mesh(box(2.0, h, 2.0), toon('#2a3048'), b); for (let k = 0; k < 6; k++) if ((i * 3 + k) % 3) mesh(box(0.3, 0.35, 0.02), glow('#ffd86a'), b, [-0.6 + (k % 3) * 0.6, -h / 2 + 1 + Math.floor(k / 3) * 1.2, -1.01]); }
+    const sky = [basic('#1a2240', { side: THREE.BackSide })]; mesh(sph(40, 16, 10), sky[0], g);
+    for (let i = 0; i < 30; i++) mesh(sph(0.05, 4, 3), glow('#ffffff'), g, [Math.sin(i * 7) * 25, 8 + (i * 3) % 10, 20 + Math.cos(i * 5) * 8]);
+    return { sky, room: { w: 3.8, d: 1.6, h: 3 }, outdoor: true, slots: slots(0.45, 0.6), mood: 'night' };
+  },
+  grocery(g, v) {
+    const r = room(g, { w: 7, d: 6, h: 3, wall: '#f4f0e6', floor: ['tiles', '#e8e4dc', '#c8c4bc'], windows: [{ wall: 'left', x: 0.8, y: 1.4, w: 2.0, h: 1.6 }] });
+    put(g, 'shop_shelf', [-1.9, 0, -2.6]); put(g, 'shop_shelf', [-0.4, 0, -2.6]); put(g, 'beer_fridge', [1.6, 0, -2.6]); put(g, 'beer_fridge', [2.85, 0, -2.6]);
+    put(g, 'bread_basket', [-2.8, 0.75, -0.9]); mesh(box(0.9, 0.75, 0.7, 0.02), toon('#a8783a'), g, [-2.8, 0.375, -0.9]);
+    put(g, 'tomato_crate', [-2.8, 0.85, 0.2]); mesh(box(0.9, 0.85, 0.7, 0.02), toon('#a8783a'), g, [-2.8, 0.425, 0.2]);
+    put(g, 'egg_carton', [-2.6, 0.86, 0.05], 0.3); put(g, 'cash_register', [2.2, 0, 1.2], -Math.PI / 2);
+    for (let i = 0; i < 4; i++) mesh(box(1.0, 0.04, 0.3), glow('#ffffff'), g, [-2 + i * 1.4, 2.96, 0]);
+    textPanel(g, tr('ÉPICERIE', 'GROCERY'), 1.6, 0.4, { bg: '#d8302a', fg: '#fff', pos: [0, 2.55, -2.97] });
+    return { ...r, slots: slots(0.4, 1) };
+  },
   bathroom(g, v) {
     const r = room(g, { w: 4, d: 4, wall: '#d8f0f4', floor: ['tiles', '#f4f4f4', '#c8d8e0'] });
     mesh(box(1.0, 0.85, 0.5, 0.04), toon('#f4f4f4'), g, [0.6, 0.43, -1.75]); mesh(box(0.8, 0.9, 0.02), basic('#bfe6ff'), g, [0.6, 1.55, -1.98]);
@@ -249,11 +329,12 @@ export const SETS = {
 };
 export const SET_ALIASES = {
   bedroom_night: 'bedroom', classroom: 'school', city: 'street', city_night: 'street', road: 'street', bus_stop: 'street',
-  forest: 'park', snow: 'park', beach: 'park', rooftop: 'street', hospital: 'office', lab: 'office', supermarket: 'cafeteria',
+  forest: 'park', snow: 'park', beach: 'park', rooftop: 'street', hospital: 'office', lab: 'office', supermarket: 'grocery',
   cinema: 'living_room', stage: 'party', voiture: 'car', ascenseur: 'elevator', chambre: 'bedroom', cuisine: 'kitchen', salon: 'living_room',
   ecole: 'school', classe: 'school', couloir: 'hallway', cantine: 'cafeteria', rue: 'street', parc: 'park', bureau: 'office',
   plain: 'studio', black: 'studio', rays: 'studio', red_alert: 'studio', blue_rays: 'studio', dark: 'studio', dark_room: 'bedroom',
   space: 'studio', earth: 'studio', ocean: 'studio', desert: 'park', future_city: 'street',
+  taudis: 'slum_bedroom', chambre_sale: 'slum_bedroom', cuisine_sale: 'slum_kitchen', salon_sale: 'slum_living', balcon: 'balcony', epicerie: 'grocery', magasin: 'grocery', shop: 'grocery', store: 'grocery',
 };
 /** Variante imposée par l'alias (ex. snow → parc enneigé, city_night → rue de nuit). */
 export const ALIAS_VARIANT = { snow: 1, beach: 2, forest: 3, city_night: 2, bedroom_night: 1 };
@@ -265,7 +346,7 @@ export function buildSet(name, variant) {
   const key = SETS[name] ? name : (SET_ALIASES[name] || 'studio');
   const v = ALIAS_VARIANT[name] ?? variant;
   const info = key === 'studio' ? SETS.studio(g, v, STUDIO_COLOR[name] || '#5a6ad8') : SETS[key](g, v);
-  info.key = key; info.missing = !SETS[name] && !SET_ALIASES[name]; info.mood = ALIAS_MOOD[name] || '';
+  info.key = key; info.missing = !SETS[name] && !SET_ALIASES[name]; info.mood = ALIAS_MOOD[name] || info.mood || '';
   if (name === 'snow') info.snow = true;
   return { group: g, info };
 }

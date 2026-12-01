@@ -1,0 +1,995 @@
+{
+ "question": "Et si tu te réveillais dans le corps d'un monstre ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Hier, tu es mort. Ce matin… tu te réveilles dans le corps d'un autre.",
+   "shots": [
+    {
+     "says": "",
+     "bg": "black",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "heart_monitor",
+       "place": "big"
+      }
+     ],
+     "mood": "night"
+    },
+    {
+     "says": "Ce matin",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "sleep"
+      }
+     ],
+     "fx": [
+      "zzz"
+     ],
+     "camera": "zoom_out",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "tu te réveilles",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "dans le corps",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "JOUR 1 · 7h12"
+    }
+   ],
+   "keywords": [
+    "mort",
+    "corps d'un autre"
+   ]
+  },
+  {
+   "narration": "Dans le miroir fêlé : des yeux rouges, une barbe sale. Ce n'est pas toi.",
+   "shots": [
+    {
+     "says": "Dans le miroir",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "mirror_cracked",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "des yeux rouges",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "shock"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "Ce n'est pas toi",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "facepalm"
+      }
+     ],
+     "tag": "JOUR 1 · 7h12"
+    }
+   ],
+   "keywords": [
+    "miroir",
+    "pas toi"
+   ]
+  },
+  {
+   "narration": "Un bruit. Une femme serre une petite fille contre le mur. Dès que tu bouges, elles reculent.",
+   "shots": [
+    {
+     "says": "Un bruit",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "look_around"
+      }
+     ],
+     "fx": [
+      "question"
+     ],
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "Une femme serre",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "poor_mom",
+       "action": "shield",
+       "pos": "right"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "far_right"
+      }
+     ],
+     "camera": "pan_right",
+     "tag": "JOUR 1 · 7h12",
+     "focus": 1
+    },
+    {
+     "says": "Dès que tu bouges",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "cower",
+       "pos": "center"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "tag": "JOUR 1 · 7h12"
+    }
+   ],
+   "keywords": [
+    "petite fille",
+    "reculent"
+   ]
+  },
+  {
+   "narration": "« [F] Pardon papa… on a pas fait de bruit… »",
+   "shots": [
+    {
+     "says": "Pardon papa",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "cower"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "on a pas fait",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "sad"
+      }
+     ],
+     "thought": "?",
+     "tag": "JOUR 1 · 7h12"
+    }
+   ],
+   "keywords": [
+    "Pardon papa"
+   ]
+  },
+  {
+   "narration": "Ses bras sont si fins qu'on voit ses os. Et dans le silence, le ventre de ta femme gargouille.",
+   "shots": [
+    {
+     "says": "Ses bras",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "sad"
+      }
+     ],
+     "camera": "tilt_up",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "le ventre",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "tremble",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "sad",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "growl"
+     ],
+     "tag": "JOUR 1 · 7h12",
+     "focus": 0
+    },
+    {
+     "says": "gargouille",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "blush"
+      }
+     ],
+     "tag": "JOUR 1 · 7h12"
+    }
+   ],
+   "keywords": [
+    "si fins",
+    "gargouille"
+   ]
+  },
+  {
+   "narration": "Tu ouvres le frigo. Vide. Juste des bières. Sous un torchon, un bout de pain dur, gardé pour quand tu dormirais.",
+   "shots": [
+    {
+     "says": "Tu ouvres le frigo",
+     "bg": "slum_kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "fridge_empty",
+       "place": "ground"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "Juste des bières",
+     "bg": "slum_kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "beer_cans",
+       "place": "ground"
+      }
+     ],
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "Sous un torchon",
+     "bg": "slum_kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "towel_bread",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "gardé pour quand",
+     "bg": "slum_kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "sad"
+      }
+     ],
+     "tag": "JOUR 1 · 7h12"
+    }
+   ],
+   "keywords": [
+    "Vide",
+    "pain dur"
+   ]
+  },
+  {
+   "narration": "Sur le frigo, une lettre rouge. Dans ta poche : quatre euros vingt.",
+   "shots": [
+    {
+     "says": "Sur le frigo",
+     "bg": "slum_kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "red_letter",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "JOUR 1 · 7h12"
+    },
+    {
+     "says": "Dans ta poche",
+     "bg": "slum_kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "shock"
+      }
+     ],
+     "items": [
+      {
+       "name": "coins",
+       "place": "hand"
+      }
+     ],
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "quatre euros vingt",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "4,20 €",
+     "tag": "POCHE : 4,20 €"
+    }
+   ],
+   "keywords": [
+    "lettre rouge",
+    "quatre euros vingt"
+   ]
+  },
+  {
+   "narration": "Mais quel monstre vivait dans ce corps ? Tu t'habilles, et tu sors sans un mot.",
+   "shots": [
+    {
+     "says": "Mais quel monstre",
+     "bg": "slum_kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "angry"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "Tu t'habilles",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "walk",
+       "move": "exit_right"
+      },
+      {
+       "role": "poor_mom",
+       "action": "shield",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "far_left"
+      }
+     ],
+     "focus": 0,
+     "tag": "POCHE : 4,20 €"
+    }
+   ],
+   "keywords": [
+    "monstre"
+   ]
+  },
+  {
+   "narration": "« [FA] Il va encore acheter ses bières… Tout va bien, mon cœur. » Dans sa tête : « [FA] Demain matin, on s'en va. Même s'il faut dormir dans la rue. »",
+   "shots": [
+    {
+     "says": "Il va encore",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "hug",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cry",
+       "pos": "right"
+      }
+     ],
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "Tout va bien",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "sad"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "Demain matin",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "think"
+      }
+     ],
+     "thought": "ON S'EN VA",
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "dormir dans la rue",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "walk",
+       "pos": "left",
+       "moving": true
+      },
+      {
+       "role": "thin_girl",
+       "action": "walk",
+       "pos": "right"
+      }
+     ],
+     "mood": "night",
+     "fx": [
+      "rain"
+     ],
+     "tag": "POCHE : 4,20 €"
+    }
+   ],
+   "keywords": [
+    "Demain matin",
+    "dans la rue"
+   ]
+  },
+  {
+   "narration": "Au magasin, tu passes devant les bières. Du pain, des œufs, des tomates. Il te reste un euro dix.",
+   "shots": [
+    {
+     "says": "Au magasin",
+     "bg": "grocery",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "walk",
+       "pos": "right",
+       "move": "enter_left"
+      }
+     ],
+     "camera": "pan_left",
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "devant les bières",
+     "bg": "grocery",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "beer_fridge",
+       "place": "ground"
+      }
+     ],
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "Du pain",
+     "bg": "grocery",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "bread_basket",
+       "place": "ground"
+      }
+     ],
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "des œufs",
+     "bg": "grocery",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "egg_carton",
+       "place": "big"
+      }
+     ],
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "des tomates",
+     "bg": "grocery",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "tomatoes",
+       "place": "big"
+      }
+     ],
+     "tag": "POCHE : 4,20 €"
+    },
+    {
+     "says": "Il te reste",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "1,10 €",
+     "tag": "POCHE : 1,10 €"
+    }
+   ],
+   "keywords": [
+    "bières",
+    "un euro dix"
+   ]
+  },
+  {
+   "narration": "Tu rentres. « [FA] Vite, fais semblant de dormir. » « [F] Maman… j'ai trop faim… » « [FA] Dors, tu sentiras plus la faim. » Elle pleure en silence.",
+   "shots": [
+    {
+     "says": "Tu rentres",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "walk",
+       "move": "enter_right"
+      },
+      {
+       "role": "poor_mom",
+       "action": "shield",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "far_left"
+      }
+     ],
+     "items": [
+      {
+       "name": "shopping_bag",
+       "place": "hand"
+      }
+     ],
+     "tag": "POCHE : 1,10 €",
+     "focus": 1
+    },
+    {
+     "says": "Vite, fais semblant",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "lie",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "lie",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "zzz"
+     ],
+     "tag": "POCHE : 1,10 €",
+     "focus": 1
+    },
+    {
+     "says": "Maman",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "lie_sad"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Dors, tu sentiras",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "lie_sad"
+      }
+     ],
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Elle pleure",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "lie_cry"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "POCHE : 1,10 €"
+    }
+   ],
+   "keywords": [
+    "trop faim",
+    "pleure en silence"
+   ]
+  },
+  {
+   "narration": "Mais dans la cuisine, la poêle grésille. Une odeur d'œufs chauds envahit l'appartement.",
+   "shots": [
+    {
+     "says": "Mais dans la cuisine",
+     "bg": "slum_kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "cook"
+      }
+     ],
+     "items": [
+      {
+       "name": "frying_pan",
+       "place": "on_table"
+      }
+     ],
+     "fx": [
+      "steam"
+     ],
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "la poêle grésille",
+     "bg": "slum_kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "frying_pan",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "steam"
+     ],
+     "camera": "zoom_in",
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Une odeur",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "POCHE : 1,10 €"
+    }
+   ],
+   "keywords": [
+    "œufs chauds"
+   ]
+  },
+  {
+   "narration": "Trois assiettes sur la table. La plus grosse pour la petite. Puis tu sors sur le balcon, pour qu'elles mangent sans peur.",
+   "shots": [
+    {
+     "says": "Trois assiettes",
+     "bg": "slum_living",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "plate_eggs",
+       "place": "on_table",
+       "count": 3
+      }
+     ],
+     "fx": [
+      "steam"
+     ],
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "La plus grosse",
+     "bg": "slum_living",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Puis tu sors",
+     "bg": "balcony",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "walk",
+       "moving": true
+      }
+     ],
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "mangent sans peur",
+     "bg": "balcony",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "sad"
+      }
+     ],
+     "tag": "POCHE : 1,10 €"
+    }
+   ],
+   "keywords": [
+    "Trois assiettes",
+    "sans peur"
+   ]
+  },
+  {
+   "narration": "Derrière la vitre, la petite dévore. Ta femme te fixe sans comprendre… et prépare un sac en cachette.",
+   "shots": [
+    {
+     "says": "Derrière la vitre",
+     "bg": "slum_living",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "devour"
+      }
+     ],
+     "items": [
+      {
+       "name": "plate_eggs",
+       "place": "on_table"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Ta femme te fixe",
+     "bg": "slum_living",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "tremble"
+      }
+     ],
+     "thought": "?",
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "et prépare un sac",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "duffel_bag",
+       "place": "ground"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "POCHE : 1,10 €"
+    }
+   ],
+   "keywords": [
+    "dévore",
+    "en cachette"
+   ]
+  },
+  {
+   "narration": "Elle part demain à l'aube. Et toi, tu n'en sais rien. Elle doit partir… ou te laisser une chance ? Et vous, quel choix feriez-vous ?",
+   "shots": [
+    {
+     "says": "Elle part demain",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "duffel_bag",
+       "place": "ground"
+      }
+     ],
+     "label": "DEMAIN / À L'AUBE",
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Et toi",
+     "bg": "balcony",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "sad"
+      }
+     ],
+     "camera": "zoom_out",
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Elle doit partir",
+     "bg": "slum_living",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "sad"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "POCHE : 1,10 €"
+    },
+    {
+     "says": "Et vous",
+     "bg": "slum_living",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "tremble",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "devour",
+       "pos": "right"
+      }
+     ],
+     "thought": "?",
+     "tag": "POCHE : 1,10 €",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "une chance",
+    "quel choix"
+   ]
+  }
+ ],
+ "youtube_title": "Tu te réveilles dans le corps d'un monstre (partie 1)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "réincarnation",
+  "deuxième chance",
+  "histoire",
+  "émotion",
+  "famille",
+  "partie 1",
+  "animation 3D",
+  "ifstorm"
+ ],
+ "short_title": "Tu te réveilles dans le corps d'un MONSTRE 🍺 (partie 1) #Shorts",
+ "thumbnail_text": "4,20 €",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D run-down apartment, scared mother holding a thin little girl, no text.",
+ "thumbnail_other_label": "TA FEMME",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "slum_bedroom",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "wreck",
+    "action": "shock",
+    "pos": "left"
+   },
+   {
+    "role": "poor_mom",
+    "action": "shield",
+    "pos": "right"
+   }
+  ]
+ },
+ "next_episode_teaser": "Le lendemain matin"
+}

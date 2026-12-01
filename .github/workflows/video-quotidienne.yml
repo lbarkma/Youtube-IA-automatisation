@@ -62,8 +62,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # créneau du matin (avant 14h UTC) ou du soir : un seul Short par créneau
-          if [ "$(date -u +%H)" -lt 14 ]; then since=$(date -u +%Y-%m-%dT00:00:00Z); else since=$(date -u +%Y-%m-%dT14:00:00Z); fi
+          # un seul Short par créneau : rien si un Short a déjà été lancé dans les 4 dernières heures
+          # (fenêtre glissante : un créneau du soir que GitHub lance en retard après minuit ne bloque plus celui de midi)
+          since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/video-quotidienne.yml/runs" -f created=">=$since" -f per_page=50 \
                 --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }}) | select(.conclusion == null or .conclusion == \"success\")] | length")
           if [ "$n" -gt 0 ]; then

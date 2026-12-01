@@ -51,6 +51,18 @@ jobs:
         run: |
           name=$(head -1 .github/short3d.txt | tr -d '[:space:]')
           python scripts/$name.py "output/$name"
+          # voix déjà payées (rendu précédent enregistré sur la branche) : réutilisées, seules les phrases modifiées sont refaites
+          if [ -d "assets/short3d_rendu/$name/work/audio" ]; then
+            mkdir -p "output/$name/work" && cp -r "assets/short3d_rendu/$name/work/audio" "output/$name/work/"
+            python - "output/$name/work/audio" <<'PY'
+          import json, sys, pathlib
+          d = pathlib.Path(sys.argv[1]).resolve()
+          for f in d.glob("*.json"):
+              j = json.loads(f.read_text(encoding="utf-8")); seg = j.get("segment") or {}
+              if seg.get("path"): seg["path"] = str(d / pathlib.Path(seg["path"]).name)
+              f.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+          PY
+          fi
           python -m etsi run --no-upload --resume "output/$name"
           echo "NAME=$name" >> "$GITHUB_ENV"
       - name: Enregistrer le rendu sur la branche
