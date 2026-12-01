@@ -1,2 +1,2 @@
-short3d_crush_2
-# 01/12 TA crush partie 2 (validée par Bryan)
+short3d_monstre_2
+# 01/12 Le monstre partie 2 (contenu validé par Bryan le 30/11)

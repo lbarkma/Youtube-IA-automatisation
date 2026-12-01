@@ -19,6 +19,8 @@
   "balcony",
   "grocery",
   "bathroom",
+  "slum_bathroom",
+  "slum_entry",
   "pitch",
   "front_door",
   "bridge"
@@ -63,6 +65,13 @@
   "ocean",
   "desert",
   "future_city",
+  "slum_living_clean",
+  "slum_kitchen_clean",
+  "slum_bathroom_shower",
+  "slum_entry_empty",
+  "salle_de_bain_sale",
+  "entree",
+  "porte_entree",
   "taudis",
   "chambre_sale",
   "cuisine_sale",
@@ -250,7 +259,15 @@
   "phone_rec",
   "torn_note",
   "party_flyer",
-  "football"
+  "football",
+  "drain_black",
+  "razor_foam",
+  "kid_drawing",
+  "debt_notebook",
+  "mop_bucket",
+  "mop",
+  "plate_tomato",
+  "plate_empty"
  ],
  "prop_aliases": [
   "telephone",
@@ -343,6 +360,22 @@
   "affiche",
   "flyer",
   "ballon",
-  "soccer_ball"
+  "soccer_ball",
+  "douche",
+  "bonde",
+  "eau_noire",
+  "rasoir",
+  "razor",
+  "mousse",
+  "dessin",
+  "drawing",
+  "carnet",
+  "dettes",
+  "notebook",
+  "seau",
+  "bucket",
+  "serpilliere",
+  "tomate_coupee",
+  "assiette_vide"
  ]
 }

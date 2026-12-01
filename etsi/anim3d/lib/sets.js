@@ -271,8 +271,11 @@ export const SETS = {
     put(g, 'beer_cans', [0.6, 0.95, -2.0], 0, '', 0.6);
     mesh(box(0.6, 0.04, 0.5), toon('#2a2a30'), g, [-0.1, 0.96, -1.98]); for (const [x, z] of [[-0.24, -2.08], [0.04, -2.08], [-0.24, -1.88], [0.04, -1.88]]) mesh(new THREE.TorusGeometry(0.07, 0.012, 6, 16), toon('#5a5a60', { ov: false }), g, [x, 0.985, z], [Math.PI / 2, 0, 0]);   // gazinière
     mesh(box(1.2, 0.05, 0.8, 0.02), toon('#8a6a48'), g, [-0.4, 0.75, 0.5]); for (const [x, z] of [[-0.95, 0.15], [0.15, 0.15], [-0.95, 0.85], [0.15, 0.85]]) mesh(box(0.05, 0.74, 0.05), toon('#6a4a30'), g, [x, 0.37, z]);
-    put(g, 'towel_bread', [-0.6, 0.78, 0.5]); put(g, 'beer_bottle', [-0.1, 0.78, 0.35]);
-    put(g, 'bare_bulb', [0, 2.1, 0]); put(g, 'trash_bag', [2.4, 0, -0.6]);
+    if (v === 5) {   // cuisine nettoyée (partie 2) : plus de bières ni de sacs, dessin de la petite sur le frigo
+      const d = put(g, 'kid_drawing', [1.8, 1.0, -1.585]); d.rotation.x = Math.PI / 2;
+      for (let i = 0; i < 6; i++) mesh(sph(0.03, 6, 4), glow('#ffffff', { transparent: true, opacity: 0.7 }), g, [-1.5 + i * 0.6, 0.02, 0.8 - (i % 2) * 0.9]);
+    } else { put(g, 'towel_bread', [-0.6, 0.78, 0.5]); put(g, 'beer_bottle', [-0.1, 0.78, 0.35]); put(g, 'trash_bag', [2.4, 0, -0.6]); }
+    put(g, 'bare_bulb', [0, 2.1, 0]);
     return { ...r, slots: slots(-0.3, 0.9, { left: -0.4, right: -0.4 }), surfaceY: 0.78, mood: 'gloomy' };
   },
   slum_living(g, v) {
@@ -287,7 +290,11 @@ export const SETS = {
     for (const [x, y, z] of [[-1.9, 0.46, -1.5], [-1.2, 0.71, -1.91]]) mesh(new THREE.CircleGeometry(0.07, 10), basic('#e8dcc0'), g, [x, y, z], y < 0.5 ? [-Math.PI / 2, 0, 0] : [0, 0, 0]);
     // table du salon avec 3 assiettes
     mesh(box(1.4, 0.05, 0.8, 0.02), toon('#8a6a48'), g, [0, 0.72, 0.2]); for (const [x, z] of [[-0.62, -0.15], [0.62, -0.15], [-0.62, 0.55], [0.62, 0.55]]) mesh(box(0.05, 0.71, 0.05), toon('#6a4a30'), g, [x, 0.36, z]);
-    put(g, 'beer_cans', [-1.4, 0, 0.6], 0.5, '', 0.8); put(g, 'trash_bag', [-2.6, 0, -0.4]); put(g, 'bare_bulb', [0, 2.1, 0.2]);
+    if (v === 5) {   // salon nettoyé (partie 2) : sol qui brille, seau + serpillière, sacs fermés près de la porte
+      put(g, 'mop_bucket', [-2.4, 0, 0.5], 0.4); put(g, 'trash_bag', [2.6, 0, 1.6]); put(g, 'trash_bag', [2.3, 0, 1.9], 1, '', 0.85); put(g, 'trash_bag', [2.7, 0, 2.0], 2, '', 0.9);
+      const sh = basic('#ffffff', { transparent: true, opacity: 0.18, depthWrite: false }); for (let i = 0; i < 5; i++) mesh(new THREE.PlaneGeometry(0.9, 0.12), sh, g, [-1.8 + i * 0.9, 0.004, 1.2 - (i % 2) * 0.7], [-Math.PI / 2, 0, 0.5]);   // reflets du sol propre
+    } else { put(g, 'beer_cans', [-1.4, 0, 0.6], 0.5, '', 0.8); put(g, 'trash_bag', [-2.6, 0, -0.4]); }
+    put(g, 'bare_bulb', [0, 2.1, 0.2]);
     return { ...r, slots: slots(0.9, 0.9), surfaceY: 0.75, table: [0, 0.75, 0.2], mood: 'gloomy' };
   },
   balcony(g, v) {
@@ -320,6 +327,53 @@ export const SETS = {
     mesh(box(1.0, 0.85, 0.5, 0.04), toon('#f4f4f4'), g, [0.6, 0.43, -1.75]); mesh(box(0.8, 0.9, 0.02), basic('#bfe6ff'), g, [0.6, 1.55, -1.98]);
     mesh(box(1.6, 0.6, 0.8, 0.1), toon('#f4f4f4'), g, [-1.1, 0.3, -1.5]);
     return { ...r, slots: slots(0.2, 0.8) };
+  },
+  // ---- « Le monstre » partie 2 (01/12) : salle de bain insalubre (douche à l'eau noire), entrée avec la porte d'entrée ----
+  slum_bathroom(g, v) {   // v = 5 : la douche coule (filets d'eau noire sur le perso au centre)
+    const r = room(g, { w: 3.6, d: 3.2, h: 2.5, wall: '#c8c4a8', floor: ['tiles', '#b8b4a4', '#8a8678'], ceiling: '#a8a490', lamp: false });
+    const tiles = patternTex('tiles', '#d8dcc8', '#a8ac98', [5, 3]);
+    mesh(new THREE.PlaneGeometry(3.6, 1.6), toon('#ffffff', { map: tiles, cache: false }), g, [0, 0.8, -1.585]);
+    mesh(new THREE.PlaneGeometry(3.2, 1.6), toon('#ffffff', { map: tiles, cache: false }), g, [-1.785, 0.8, 0], [0, Math.PI / 2, 0]);
+    grime(g, r.room, 11);
+    // bac de douche + barre + rideau déchiré à pois, pommeau au-dessus du centre (z = -1.05)
+    const SZ = -1.05;
+    mesh(box(1.0, 0.08, 0.9, 0.02), toon('#e8e4da'), g, [0, 0.04, SZ]); mesh(new THREE.CircleGeometry(0.42, 24), basic('#3a322a', { transparent: true, opacity: 0.65 }), g, [0, 0.085, SZ], [-Math.PI / 2, 0, 0]);
+    mesh(cyl(0.018, 0.018, 2.0, 8), toon('#c8ccd4'), g, [0.0, 1.0, -1.56]); mesh(cyl(0.018, 0.018, 0.5, 8), toon('#c8ccd4'), g, [0, 2.0, -1.33], [Math.PI / 2, 0, 0]);
+    mesh(cyl(0.08, 0.04, 0.06, 16), toon('#c8ccd4'), g, [0, 1.96, SZ]); mesh(cyl(0.07, 0.07, 0.005, 16), toon('#5a5a60', { ov: false }), g, [0, 1.93, SZ]);
+    mesh(cyl(0.012, 0.012, 1.0, 8), toon('#c8ccd4'), g, [0.55, 2.15, SZ], [Math.PI / 2, 0, 0]);
+    const dots = canvasTex(64, 64, (c) => { c.fillStyle = '#e8eef4'; c.fillRect(0, 0, 64, 64); c.fillStyle = '#5a9ad8'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc((i * 23) % 64, (i * 37) % 64, 5, 0, 7); c.fill(); } c.fillStyle = 'rgba(110,90,50,0.35)'; c.fillRect(0, 48, 64, 16); }, [3, 3]);
+    for (let i = 0; i < 5; i++) mesh(new THREE.PlaneGeometry(0.2, 1.5 - (i === 3 ? 0.5 : 0)), toon('#ffffff', { map: dots, cache: false, side: THREE.DoubleSide }), g, [0.55, 1.4 + (i === 3 ? 0.25 : 0), SZ - 0.4 + i * 0.19], [0, Math.PI / 2 + (i % 2 ? 0.25 : -0.25), 0]);
+    if (v === 5) {   // filets d'eau noire + vapeur
+      const wm = basic('#2a241e', { transparent: true, opacity: 0.55, depthWrite: false });
+      for (let i = 0; i < 12; i++) { const a = i * 2.39, rr = 0.05 + (i % 4) * 0.06; mesh(cyl(0.006, 0.006, 1.85, 5), wm, g, [Math.cos(a) * rr, 1.0, SZ + Math.sin(a) * rr * 0.8]); }
+      for (let i = 0; i < 10; i++) mesh(sph(0.04 + (i % 3) * 0.02, 8, 6), basic('#ffffff', { transparent: true, opacity: 0.18, depthWrite: false }), g, [Math.sin(i * 3) * 0.6, 1.4 + (i % 4) * 0.25, SZ + 0.3 + Math.cos(i * 2) * 0.3]);
+    }
+    // lavabo + miroir fêlé + rasoir, WC au fond à droite, ampoule nue
+    mesh(box(0.6, 0.12, 0.42, 0.04), toon('#f0eee6'), g, [-1.3, 0.82, -1.35]); mesh(cyl(0.07, 0.09, 0.76, 12), toon('#f0eee6'), g, [-1.3, 0.38, -1.4]);
+    mesh(cyl(0.012, 0.012, 0.14, 8), toon('#c8ccd4'), g, [-1.3, 0.95, -1.52]); put(g, 'mirror_cracked', [-1.3, 1.15, -1.57]); put(g, 'razor_foam', [-1.15, 0.88, -1.3], 0, '', 0.9);
+    mesh(box(0.42, 0.42, 0.55, 0.12), toon('#f0eee6'), g, [1.3, 0.21, -1.25]); mesh(box(0.42, 0.42, 0.14, 0.04), toon('#f0eee6'), g, [1.3, 0.62, -1.5]); mesh(cyl(0.2, 0.2, 0.03, 18), toon('#e0dccc'), g, [1.3, 0.44, -1.15]);
+    put(g, 'bare_bulb', [0.6, 2.0, 0.6]);
+    return { ...r, slots: { far_left: [-1.2, 0.2], left: [-0.6, 0.2], center: [0, -1.05], right: [0.6, 0.3], far_right: [1.2, 0.3] }, surfaceY: 0.88, mood: 'gloomy' };
+  },
+  slum_entry(g, v) {   // entrée : porte d'entrée blindée (judas, chaîne, verrou), patères, chaussures, compteur, sac de voyage
+    const r = room(g, { w: 3.6, d: 3.4, h: 2.6, wall: '#b8ae8a', floor: ['planks', '#6a5038', '#54402c'], ceiling: '#a8a088', lamp: false });
+    grime(g, r.room, 13);
+    const dg = new THREE.Group(); dg.position.set(0, 0, -1.68); g.add(dg);
+    mesh(box(1.12, 2.18, 0.08, 0.01), toon('#5a3a26'), dg, [0, 1.09, 0]); for (const y of [0.55, 1.5]) mesh(box(0.8, 0.7, 0.02), toon('#4e3220'), dg, [0, y, 0.045]);
+    for (const [x, y, w, h] of [[-0.62, 1.12, 0.1, 2.3], [0.62, 1.12, 0.1, 2.3], [0, 2.26, 1.34, 0.1]]) mesh(box(w, h, 0.1), toon('#e8e0cc'), dg, [x, y, 0.02]);
+    mesh(cyl(0.022, 0.022, 0.02, 14), toon('#c8a83a'), dg, [0, 1.55, 0.05], [Math.PI / 2, 0, 0]); mesh(cyl(0.01, 0.01, 0.022, 10), basic('#0a0a10'), dg, [0, 1.55, 0.052], [Math.PI / 2, 0, 0]);   // judas
+    mesh(box(0.06, 0.18, 0.04), toon('#c8a83a'), dg, [0.42, 1.0, 0.06]); mesh(sph(0.035, 10, 8), toon('#c8a83a'), dg, [0.42, 1.0, 0.1]);   // poignée
+    mesh(box(0.1, 0.08, 0.05), toon('#9aa0aa'), dg, [0.42, 1.25, 0.06]); mesh(box(0.06, 0.04, 0.05), toon('#9aa0aa'), dg, [0.6, 1.35, 0.06]);   // verrou
+    for (let i = 0; i < 7; i++) mesh(new THREE.TorusGeometry(0.018, 0.005, 6, 10), toon('#c8ccd4'), dg, [0.47 + i * 0.022, 1.36 - Math.sin(i / 6 * Math.PI) * 0.06, 0.08], [0, Math.PI / 2 * (i % 2), 0]);   // chaîne
+    mesh(box(0.8, 0.02, 0.5), toon('#6a2a2a'), g, [0, 0.01, -1.3]); textPanel(g, tr('BIENVENUE', 'WELCOME'), 0.6, 0.16, { bg: '#6a2a2a', fg: '#c8a080', pos: [0, 0.022, -1.3], rot: [-Math.PI / 2, 0, 0] });
+    // patères + vieux blouson, chaussures, compteur électrique, sac de voyage
+    mesh(box(0.9, 0.06, 0.04), toon('#6a4a30'), g, [-1.79, 1.7, -0.6], [0, Math.PI / 2, 0]); for (let i = 0; i < 3; i++) mesh(cyl(0.012, 0.012, 0.08, 8), toon('#c8a83a'), g, [-1.74, 1.68, -0.9 + i * 0.3], [0, 0, Math.PI / 2]);
+    mesh(box(0.12, 0.6, 0.45, 0.04), toon('#2a3a5a'), g, [-1.72, 1.35, -0.6]); mesh(box(0.12, 0.6, 0.35, 0.04), toon('#7a2a3a'), g, [-1.72, 1.4, -0.0]);
+    for (let i = 0; i < 4; i++) mesh(box(0.11, 0.08, 0.26, 0.03), toon(['#3a2a1f', '#e8e4dc', '#c8302a', '#3a2a1f'][i]), g, [-1.6 + (i % 2) * 0.14, 0.04, 0.4 + Math.floor(i / 2) * 0.3], [0, 0.3 * (i % 3), 0]);
+    mesh(box(0.4, 0.5, 0.14, 0.02), toon('#d8d4c4'), g, [1.4, 1.9, -1.64]); mesh(box(0.2, 0.08, 0.02), glow('#8acf8a'), g, [1.4, 1.98, -1.56]);
+    if (v !== 6) put(g, 'duffel_bag', [0.95, 0, -1.2], -0.3);
+    put(g, 'bare_bulb', [0, 2.15, -0.2]);
+    return { ...r, slots: { far_left: [-1.1, 0.2], left: [-0.55, 0.1], center: [0, -0.3], right: [0.55, 0.1], far_right: [1.1, 0.2] }, mood: 'gloomy' };
   },
   // ---- série « TA crush » (01/12) : terrain de foot du lycée, porche de maison le soir, pont de nuit ----
   pitch(g, v) {   // terrain de foot du lycée : pelouse rayée, lignes, but, tribune avec élèves, grillage, bâtiment
@@ -407,11 +461,12 @@ export const SET_ALIASES = {
   ecole: 'school', classe: 'school', couloir: 'hallway', cantine: 'cafeteria', rue: 'street', parc: 'park', bureau: 'office',
   plain: 'studio', black: 'studio', rays: 'studio', red_alert: 'studio', blue_rays: 'studio', dark: 'studio', dark_room: 'bedroom',
   space: 'studio', earth: 'studio', ocean: 'studio', desert: 'park', future_city: 'street',
+  slum_living_clean: 'slum_living', slum_kitchen_clean: 'slum_kitchen', slum_bathroom_shower: 'slum_bathroom', slum_entry_empty: 'slum_entry', salle_de_bain_sale: 'slum_bathroom', entree: 'slum_entry', porte_entree: 'slum_entry',
   taudis: 'slum_bedroom', chambre_sale: 'slum_bedroom', cuisine_sale: 'slum_kitchen', salon_sale: 'slum_living', balcon: 'balcony', epicerie: 'grocery', magasin: 'grocery', shop: 'grocery', store: 'grocery',
   pont: 'bridge', terrain: 'pitch', foot: 'pitch', stade: 'pitch', porche: 'front_door', porte_maison: 'front_door', perron: 'front_door',
 };
 /** Variante imposée par l'alias (ex. snow → parc enneigé, city_night → rue de nuit). */
-export const ALIAS_VARIANT = { snow: 1, beach: 2, forest: 3, city_night: 2, bedroom_night: 1 };
+export const ALIAS_VARIANT = { slum_living_clean: 5, slum_kitchen_clean: 5, slum_bathroom_shower: 5, slum_entry_empty: 6, snow: 1, beach: 2, forest: 3, city_night: 2, bedroom_night: 1 };
 export const ALIAS_MOOD = { city_night: 'night', bedroom_night: 'night', dark_room: 'lamp', red_alert: 'danger', dark: 'night' };
 export const STUDIO_COLOR = { black: '#0a0a10', red_alert: '#7a0a0a', blue_rays: '#1a3a9a', rays: '#e8a01a', dark: '#1a1a2a', plain: '#5a6ad8', space: '#0a0a24', earth: '#0a0a24', ocean: '#1a5aa8' };
 
