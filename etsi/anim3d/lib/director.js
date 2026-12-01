@@ -22,19 +22,23 @@ const hemi = new THREE.HemisphereLight('#dfe8ff', '#4a4560', 1.0); scene.add(hem
 const sun = new THREE.DirectionalLight('#fff4e0', 1.2); sun.position.set(3, 6, 5); scene.add(sun);
 const lamp = new THREE.PointLight('#ffd9a0', 0, 8, 1.5); scene.add(lamp);
 
+// Ambiances (01/12, retour de Bryan : couleurs franches, contraste froid / chaud lisible sur un petit écran).
+// hemiCol/groundCol teintent la lumière d'ambiance ; filter = étalonnage final.
 const MOODS = {
-  '':       { sky: '#9fd0ff', hemi: 1.05, sun: 1.25, sunCol: '#fff4e0', lamp: 0, bg: '#9fd0ff' },
-  day:      { sky: '#9fd0ff', hemi: 1.1, sun: 1.35, sunCol: '#fff4e0', lamp: 0 },
-  night:    { sky: '#121838', hemi: 0.42, sun: 0.25, sunCol: '#8aa0ff', lamp: 9 },
-  lamp:     { sky: '#0c1028', hemi: 0.3, sun: 0.1, sunCol: '#8aa0ff', lamp: 14 },
-  sunset:   { sky: '#f0907a', hemi: 0.8, sun: 1.2, sunCol: '#ffb070', lamp: 0 },
+  '':       { sky: '#9fd0ff', hemi: 1.05, sun: 1.25, sunCol: '#fff4e0', lamp: 0, bg: '#9fd0ff', filter: 'saturate(1.18) contrast(1.05)' },
+  day:      { sky: '#9fd0ff', hemi: 1.1, sun: 1.35, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(1.2) contrast(1.05)' },
+  night:    { sky: '#101a48', hemi: 0.5, sun: 0.3, sunCol: '#7a98ff', lamp: 8, hemiCol: '#8aa4ff', groundCol: '#1a1a40', filter: 'saturate(1.25) contrast(1.08)' },
+  lamp:     { sky: '#0c1028', hemi: 0.3, sun: 0.1, sunCol: '#8aa0ff', lamp: 14, filter: 'saturate(1.2) contrast(1.08)' },
+  sunset:   { sky: '#f0907a', hemi: 0.8, sun: 1.2, sunCol: '#ffb070', lamp: 0, filter: 'saturate(1.25) contrast(1.05)' },
   flashback:{ sky: '#c8d8e8', hemi: 1.0, sun: 0.9, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(0.35) sepia(0.35) brightness(1.08)' },
   dream:    { sky: '#e8c8ff', hemi: 1.1, sun: 1.0, sunCol: '#ffe0ff', lamp: 0, filter: 'saturate(1.2) brightness(1.1) blur(0.6px)' },
-  danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0 },
-  gloomy:   { sky: '#8a8070', hemi: 1.1, sun: 1.0, sunCol: '#ffdcaa', lamp: 0, filter: 'saturate(0.9) contrast(1.04) brightness(1.04)' },   // taudis : lumière d'ampoule, couleurs ternes
-  morning:  { sky: '#dfe6f0', hemi: 1.3, sun: 1.25, sunCol: '#fff4e8', lamp: 0, filter: 'saturate(1.0) contrast(1.02) brightness(1.07)' },   // matin froid (sans griser la peau), gris-bleu (le choc)
-  warm:     { sky: '#ffcf9a', hemi: 1.0, sun: 1.15, sunCol: '#ffc070', lamp: 4, filter: 'saturate(1.08) sepia(0.14) brightness(1.04)' },   // lumière chaude (il cuisine, elles mangent)
-  hope:     { sky: '#ffd8a0', hemi: 1.0, sun: 1.2, sunCol: '#ffe6b0', lamp: 0, filter: 'saturate(1.05) brightness(1.04)' },
+  danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0, filter: 'saturate(1.3) contrast(1.1)' },
+  // misère : bleu froid franc (plus de brun terne), la peau reste lisible
+  gloomy:   { sky: '#5a6a8a', hemi: 1.2, sun: 1.1, sunCol: '#e8eeff', lamp: 0, hemiCol: '#d4def8', groundCol: '#4a5070', filter: 'saturate(1.22) contrast(1.08) brightness(1.06)' },
+  morning:  { sky: '#cfe0f4', hemi: 1.3, sun: 1.25, sunCol: '#eef4ff', lamp: 0, hemiCol: '#e4ecff', filter: 'saturate(1.15) contrast(1.06) brightness(1.06)' },
+  // tendresse : doré franc
+  warm:     { sky: '#ffc880', hemi: 1.05, sun: 1.15, sunCol: '#ffd49a', lamp: 0.8, hemiCol: '#fff0d8', groundCol: '#6a4a30', filter: 'saturate(1.18) sepia(0.06) contrast(1.05) brightness(1.04)' },
+  hope:     { sky: '#ffd8a0', hemi: 1.0, sun: 1.2, sunCol: '#ffe6b0', lamp: 0, filter: 'saturate(1.2) brightness(1.04)' },
   frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
 
@@ -212,15 +216,17 @@ function cameraFor(B, t, u) {
   if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
-  else { const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(1.04, 0.96, k))); }   // léger travelling avant permanent
+  else { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.06, 0.06, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.08, 0.93, k))); }   // travelling avant + léger arc : chaque plan bouge (01/12)
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
   pos.add(V(noise(t, 11) * 0.012 + Math.sin(t * 47) * sh, noise(t, 17) * 0.01 + Math.sin(t * 53) * sh, 0));
+  const d0 = pos.distanceTo(target);
   clampCam(pos, info);
+  { const d1 = pos.distanceTo(target); if (d1 > 0.05 && d1 < d0 * 0.97) fov = Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * d0 / d1) * 180 / Math.PI); }   // caméra bloquée par un mur : on élargit le champ au lieu de coller la tête (01/12)
   // jamais de caméra à l'intérieur d'une tête
   for (const c of chars) { const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
     if (d < r) { const out = pos.clone().sub(h); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); pos = h.clone().add(out.normalize().multiplyScalar(r)); } }
   if (RW < RH) {   // vertical 9:16 (Shorts) : champ élargi selon le cadrage pour garder les personnages entiers
-    const k = { wide: 1.7, medium: 1.55, over_shoulder: 1.6, closeup: 1.45, extreme: 1.75, insert: 1.5 }[framing] || 1.6;
+    const k = { wide: 1.7, medium: 1.6, over_shoulder: 1.6, closeup: 1.6, extreme: 1.75, insert: 1.5 }[framing] || 1.6;   // gros plan : on garde les épaules (moins de « grosse tête »)
     fov = Math.min(105, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * k) * 180 / Math.PI);
   }
   camera.position.copy(pos); camera.lookAt(target); camera.fov = fov; camera.updateProjectionMatrix();
@@ -269,6 +275,7 @@ function applyMood(B, t) {
   const shot = B.shot; const m = MOODS[shot.mood || B.info.mood || ''] || MOODS[''];
   for (const s of B.info.sky || []) s.color.set(m.sky);
   hemi.intensity = m.hemi; sun.intensity = m.sun; sun.color.set(m.sunCol);
+  hemi.color.set(m.hemiCol || '#dfe8ff'); hemi.groundColor.set(m.groundCol || '#4a4560');
   scene.background = new THREE.Color(m.sky);
   if (m.lamp) { const hp = B.focus ? headPos(B.focus) : V(0, 1.5, 0); lamp.position.set(hp.x + 0.6, hp.y + 0.8, hp.z + 0.8); lamp.intensity = m.lamp; } else lamp.intensity = 0;
   renderer.domElement.style.filter = m.filter || '';

@@ -53,7 +53,7 @@ Each shot shows LITERALLY what is said at that moment, as a concrete everyday si
   at the bus stop, the test paper on the school desk.
 - camera: static, zoom_in, zoom_out, pan_left, pan_right, shake (impact), tilt_up, scroll (set scrolls: walking/running).
 - mood: "" (normal), night, lamp (dark room, light on the face), sunset, flashback (memory: desaturated blue),
-  dream, danger (pulsing red).
+  dream, danger (pulsing red), gloomy (misery: cold blue), warm (tenderness: golden), morning (cold dawn), hope.
 - fx (0-2): speed_lines, rain, snow, leaves, confetti, stars, hearts, money, fire, explosion, zzz, question,
   exclamation, idea, sweat, clock, flash.
 - thought: bubble over the framed character with an item name or 1-2 words (what they imagine), else "".
@@ -67,6 +67,12 @@ Each shot shows LITERALLY what is said at that moment, as a concrete everyday si
 VARIETY RULES (mandatory): never the same bg more than 2 shots in a row; never the same framing twice in a row;
 at least 40% of shots have 2 or more characters interacting; alternate wide / medium / closeup / over_shoulder /
 insert; every shot changes something visible; one reaction closeup or extreme after each surprising sentence.
+SHORTS THAT GO VIRAL (Bryan, 01/12, mandatory): (1) the very first shot is ACTION, never a title card or a still face;
+(2) the stake stays on screen: every tag carries the countdown or the stake ("5:00 AM · 5 H LEFT", "€4.20 LEFT");
+(3) at most ONE closeup or extreme in four shots: prefer wide and medium shots where characters DO something;
+(4) mood carries the emotion with clear colours: misery or fear = gloomy or night, tenderness =
+warm or sunset, joy = normal day; (5) emotions must read on a phone: sad characters use cry / sad / tremble (tears
+are drawn), scared ones cower / scared / shield, and their dialogue tag carries the emotion (« [FA:triste] … »).
 keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow capitals in the captions.
 """
 
