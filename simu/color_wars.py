@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 
 from simu.balle_chrono import FPS, SR, H, W, chord, note_freq, pluck, text, tick
+BG = (0.07, 0.06, 0.13)  # teinte du fond, changée à chaque épisode par simu.ruleball
 
 SUB = 4
 CELL = 32
@@ -210,7 +211,7 @@ def render(res: Result, rules: Rules, out: Path, episode: int):
         if fi == end_frame:
             flash = 0.5
         grad = cairo.RadialGradient(W / 2, H / 2, 50, W / 2, H / 2, 1100)
-        grad.add_color_stop_rgb(0, 0.07, 0.06, 0.13)
+        grad.add_color_stop_rgb(0, BG[0], BG[1], BG[2])
         grad.add_color_stop_rgb(1, 0.01, 0.01, 0.03)
         ctx.set_source(grad); ctx.paint()
         # cases
@@ -236,7 +237,7 @@ def render(res: Result, rules: Rules, out: Path, episode: int):
         text(ctx, "WHICH COLOR WINS?", W / 2, 200, 84, outline=10)
         text(ctx, rules.title(), W / 2, 280, 44, (1, 0.85, 0.2), outline=6)
         if t < 6:
-            text(ctx, "Pick yours in the comments!", W / 2, 360, 44, (0.85, 0.85, 0.95), outline=6)
+            text(ctx, "PICK YOUR COLOR IN THE COMMENTS!", W / 2, 362, 46, (1, 1, 1), outline=7)
         else:
             left = max(0.0, rules.duration - t)
             text(ctx, f"{left:0.1f}s", W / 2, 375, 70, (1, 0.35, 0.35) if left <= 5 else (1, 1, 1), outline=8)

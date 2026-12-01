@@ -30,6 +30,7 @@ from pathlib import Path
 import numpy as np
 
 W, H = 1080, 1920
+BG = (0.07, 0.06, 0.13)  # teinte du fond, changée à chaque épisode par simu.ruleball
 FPS = 60
 SUB = 8  # sous-pas physiques par image
 CX, CY = W / 2, H / 2 + 60
@@ -343,7 +344,7 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
         else:
             sl = slack_deg(br, gap, radii[min(broken, n - 1)])
             danger = max(0.0, min(1.0, (6.0 - sl) / 6.0)) if end_frame is None else 0
-        grad.add_color_stop_rgb(0, 0.07 + 0.25 * danger, 0.06, 0.13 - 0.05 * danger)
+        grad.add_color_stop_rgb(0, BG[0] + 0.25 * danger, BG[1], BG[2] - 0.05 * danger)
         grad.add_color_stop_rgb(1, 0.01, 0.01, 0.03)
         ctx.set_source(grad)
         ctx.paint()
@@ -451,6 +452,8 @@ def render(res: Result, rules: Rules, out: Path, episode: int = 1):
             else:
                 lose = {"clock": "TIME'S UP", "grow": "TOO BIG!", "gap": "STUCK!"}[rules.mode]
                 text(ctx, lose, W / 2, CY + 40, 150, (1, 0.3, 0.3), outline=14)
+        if t < 3.5:
+            text(ctx, "GUESS IN THE COMMENTS!", W / 2, 470, 50, (1, 0.85, 0.2), outline=7)
         text(ctx, f"EP. {episode}", 70, 110, 38, (0.75, 0.75, 0.85), align="left", outline=5)
         if flash > 0.01:
             ctx.set_source_rgba(1, 1, 1, flash)
