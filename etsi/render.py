@@ -248,6 +248,8 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     engine = str(fmt.get("engine", "2d")).lower()
     spec = build_spec(title, segments, starts, total, scene_shots, scene_keywords, width, height, engine=engine,
                       lang=str(cfg["channel"]["language"]))
+    if not fmt.get("show_title", True):   # pas de titre incrusté sur l'accroche : l'action dès l'image 1 (Shorts à succès)
+        spec["hide_title"] = True
     if engine == "3d":
         spec["skin"] = str(fmt.get("skin", "black"))   # black = tête-boule noire (style d'origine) ; beige = peau claire, traits foncés
         os.environ.setdefault("RENDER3D_SCALE", str(vcfg.get("render3d_scale", 0.6667)))

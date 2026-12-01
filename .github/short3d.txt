@@ -1,2 +1,2 @@
 short3d_monstre_2
-# 01/12 Le monstre partie 2 : réplique de la petite avec la voix apeurée
+# 01/12 Le monstre partie 2 : voix apeurée, sans titre incrusté, compte à rebours

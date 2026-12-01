@@ -22,7 +22,8 @@ ME = lambda a="idle", **k: C("wreck", a, **k)  # noqa: E731       toi, encore sa
 NEW = lambda a="idle", **k: C("wreck_clean", a, **k)  # noqa: E731  toi, lavé et rasé
 MOM = lambda a="idle", **k: C("poor_mom", a, **k)  # noqa: E731
 KID = lambda a="idle", **k: C("thin_girl", a, **k)  # noqa: E731
-H10, H5, H6, H7, H9 = "JOUR 2 · 10h00", "JOUR 2 · 5h00", "JOUR 2 · 6h40", "JOUR 2 · 7h15", "JOUR 2 · 9h20"
+# compte à rebours visible en permanence (enjeu à l'écran, comme les Shorts à succès)
+H10, H5, H6, H7, H9 = "10h00 · IL EST LÀ", "5h00 · PLUS QUE 5 H", "6h40 · PLUS QUE 3 H 20", "7h15 · PLUS QUE 2 H 45", "9h20 · PLUS QUE 40 MIN"
 
 scenes = [
     ("BOUM. BOUM. BOUM. Un homme veut défoncer ta porte… pour trois mille euros que tu n'as pas.", [
