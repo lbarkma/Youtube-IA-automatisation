@@ -1,0 +1,1047 @@
+{
+  "question": "Et si tu te réveillais dans le corps de ta crush ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu te réveillais dans le corps de ta crush ? Tu ouvres les yeux. Rose partout. Peluches partout.",
+      "shots": [
+        {
+          "says": "Et si tu te réveillais",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "jump",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7:02"
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "says": "Tu ouvres les yeux.",
+          "bg": "bedroom",
+          "framing": "extreme",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h03",
+          "sfx": [
+            "gulp"
+          ]
+        },
+        {
+          "says": "Rose partout. Peluches partout.",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "rabbit",
+              "place": "ground",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "name": "heart",
+              "place": "wall",
+              "count": 3,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h04",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "crush",
+        "Rose"
+      ]
+    },
+    {
+      "narration": "Le miroir. Cheveux longs. C'est elle. C'est toi. Sa mère crie : « [FA] Léa, t'es en retard ! »",
+      "shots": [
+        {
+          "says": "Le miroir. Cheveux longs.",
+          "bg": "bedroom",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "girl",
+              "action": "shock",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h10",
+          "sfx": [
+            "glass"
+          ]
+        },
+        {
+          "says": "C'est elle. C'est toi.",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "girl",
+              "action": "scared",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "MOI ?!",
+          "big": "",
+          "label": "",
+          "tag": "7h11",
+          "sfx": [
+            "impact"
+          ]
+        },
+        {
+          "says": "Sa mère crie",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "right",
+              "facing": "auto",
+              "move": "enter_right",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "door",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "clock"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h12",
+          "sfx": [
+            "door"
+          ]
+        }
+      ],
+      "keywords": [
+        "miroir",
+        "retard"
+      ]
+    },
+    {
+      "narration": "Au collège, tout le monde te dit bonjour. D'habitude, personne ne te voit. Son téléphone explose.",
+      "shots": [
+        {
+          "says": "Au collège, tout le monde",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "center",
+              "facing": "right",
+              "move": "cross",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "friend",
+              "action": "wave",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boy",
+              "action": "wave",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h05",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "says": "D'habitude, personne ne te",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "flashback",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sad",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "crowd",
+              "action": "talk",
+              "pos": "far_right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h06",
+          "sfx": [
+            "sad"
+          ]
+        },
+        {
+          "says": "Son téléphone explose.",
+          "bg": "hallway",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "phone",
+              "place": "big",
+              "count": 1,
+              "label": "47 MESSAGES"
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h07",
+          "sfx": [
+            "notif",
+            "notif"
+          ]
+        }
+      ],
+      "keywords": [
+        "bonjour",
+        "explose"
+      ]
+    },
+    {
+      "narration": "Sa meilleure amie chuchote : « [F] Avoue, il te plaît, lui ! » Elle montre une photo. Ta photo.",
+      "shots": [
+        {
+          "says": "Sa meilleure amie chuchote",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "friend",
+              "action": "talk",
+              "pos": "right",
+              "facing": "left",
+              "move": "approach",
+              "holding": "phone",
+              "outfit": "pink",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "says": "Elle montre une photo.",
+          "bg": "hallway",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "photo",
+              "place": "pop",
+              "count": 1,
+              "label": "TOI"
+            }
+          ],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "says": "Ta photo.",
+          "bg": "hallway",
+          "framing": "extreme",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h16",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "plaît",
+        "photo"
+      ]
+    },
+    {
+      "narration": "Ta crush. Te trouve. Mignon. Tu t'étouffes avec ta compote.",
+      "shots": [
+        {
+          "says": "Ta crush. Te trouve.",
+          "bg": "cafeteria",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "blush",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "MIGNON ?!",
+          "big": "",
+          "label": "",
+          "tag": "10h30",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "Tu t'étouffes avec ta",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "friend",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "pink",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 1,
+              "label": "COMPOTE"
+            },
+            {
+              "name": "table",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h31",
+          "sfx": [
+            "gulp",
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "Mignon",
+        "compote"
+      ]
+    },
+    {
+      "narration": "Problème. Ton ancien corps arrive. Avec elle dedans. Elle te fixe : « [F] Rends-moi ma vie ! »",
+      "shots": [
+        {
+          "says": "Problème. Ton ancien corps arrive.",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boy",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "",
+              "outfit": "teal",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Elle te fixe",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boy",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "teal",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "fire"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30",
+          "sfx": [
+            "impact"
+          ]
+        }
+      ],
+      "keywords": [
+        "corps",
+        "vie"
+      ]
+    },
+    {
+      "narration": "Tu paniques. Tu avoues tout. Même que tu l'aimes. Elle rougit… avec ta tête.",
+      "shots": [
+        {
+          "says": "Tu paniques. Tu avoues tout.",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boy",
+              "action": "shock",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "teal",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat",
+            "heart"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Elle rougit… avec ta tête.",
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "boy",
+              "action": "blush",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "teal",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h32",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "l'aimes",
+        "rougit"
+      ]
+    },
+    {
+      "narration": "Elle sourit : « [F] Moi aussi. Mais rends-moi mes cheveux. » Le soir, tu fixes son plafond.",
+      "shots": [
+        {
+          "says": "Elle sourit",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boy",
+              "action": "love",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "teal",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h33",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "Le soir, tu fixes son",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "lie",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "moon",
+              "place": "wall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "22h47",
+          "sfx": [
+            "tick"
+          ]
+        }
+      ],
+      "keywords": [
+        "aussi",
+        "cheveux"
+      ]
+    },
+    {
+      "narration": "Tu ferais l'échange ? OUI ou NON ? Minuit sonne. Tu t'endors. Et demain…",
+      "shots": [
+        {
+          "says": "Tu ferais l'échange ?",
+          "bg": "rays",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "OUI / NON ?",
+          "tag": "23h59",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Minuit sonne. Tu t'endors.",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sleep",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "00:00"
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "0h00",
+          "sfx": [
+            "bell"
+          ]
+        },
+        {
+          "says": "Et demain…",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "jump",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7:02"
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02",
+          "sfx": [
+            "alarm"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI",
+        "NON",
+        "demain"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu te réveillais dans le corps de ta crush ?",
+  "youtube_description": "Tu ouvres les yeux… et tu es dans le corps de ta crush. Sa chambre, sa mère, ses copines, son téléphone qui explose. Et là, tu découvres un secret énorme sur toi. Jusqu'où tu irais pour récupérer ta vie ? Dis-nous en commentaire : OUI ou NON, tu ferais l'échange ?\n\n0:00 Introduction\n\n#EtSi #Crush #Shorts",
+  "tags": [
+    "et si",
+    "et si tu",
+    "crush",
+    "échange de corps",
+    "body swap",
+    "histoire animée",
+    "ifstorm",
+    "scénario",
+    "collège",
+    "amour ado",
+    "short animé",
+    "storytime",
+    "toi",
+    "imagine"
+  ],
+  "short_title": "Et si tu devenais TA crush ? 💘 #Shorts",
+  "thumbnail_text": "JE SUIS ELLE",
+  "thumbnail_thoughts": [
+    "RENDS-MOI ÇA !"
+  ],
+  "thumbnail_prompt": "Viral 'What if' YouTube thumbnail, saturated colors, diagonal split-screen: on the LEFT, the hero in extreme close-up in a pink girly bedroom full of plush toys, holding a hand mirror, face frozen in exaggerated shock, wide eyes, sweat drops, blushing cheeks; on the RIGHT, a teenage girl around 14 with long brown hair in a ponytail, wearing a normal oversized teal hoodie and jeans, in a school hallway with lockers, pointing angrily at the hero with an outraged, furious expression. One empty white thought bubble above the girl. Bright rim lighting, bold outlines, flat vector cartoon style, high contrast, no text in the image, all ages, fully clothed.",
+  "thumbnail_other_label": "TA CRUSH",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "rays",
+    "framing": "medium",
+    "camera": "static",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "girl",
+        "action": "angry",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "exclamation",
+      "sweat"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu entendais toutes les pensées de ta crush ?"
+}
