@@ -66,7 +66,23 @@ TITLES = {
                "Only One Color Can Win This Board", "{teams} Colors Fight For Every Tile"],
 }
 
-TAGS = ["satisfying", "simulation", "ball", "physics", "bouncing ball", "ruleball", "shorts"]
+# format « mélodie » (01/12, choix de Bryan) : titres façon nostalgie/communauté, sans dévoiler l'air
+MELODY_TITLES = {
+    "christmas": ["Is It Too Early For This Song? 🎄", "Only Real Ones Know This Christmas Song 🎄",
+                  "Every Bounce Plays A Note... Name The Song! 🎵", "Guess The Song Before It Ends 🎄",
+                  "This Sound Means Christmas Is Coming ❄️", "Comment The Song Before The Last Note 🎵",
+                  "POV: December 1st Hits Different 🎄", "Your Childhood Called... Name This Song 🎵"],
+    "pop": ["Only Real Ones Know This Song 🎵", "Your Childhood Called... Name This Song 🎮",
+            "If You Know This Song, You're Old 💀", "Every Bounce Plays A Note... Name The Song!",
+            "REAL Gamers Know This Sound 🎮", "Comment The Song Before The Last Note 🎵",
+            "This Melody Lives In Your Head Rent Free", "Name It In 3 Notes Or Less 🎵"],
+    "any": ["Only Real Ones Know This Song 🎵", "Every Bounce Plays A Note... Name The Song!",
+            "Guess The Song Before It Ends 🎵", "You've Heard This A Million Times... Name It",
+            "Comment The Song Before The Last Note 🎵", "This Melody Lives In Your Head Rent Free"],
+}
+
+TAGS = ["satisfying", "simulation", "ball", "physics", "bouncing ball", "guess the song", "christmas song",
+        "melody", "ruleball", "shorts"]
 
 
 def load_history() -> dict:
@@ -91,6 +107,22 @@ def due_slot(history: dict, now: dt.datetime) -> int | None:
     return None
 
 
+def pick_melody(history: dict, now: dt.datetime) -> str:
+    """Air le moins récemment joué (Noël en décembre, sinon classique/traditionnel), jamais le même que la veille."""
+    from simu.melodies import MELODIES
+    season = "christmas" if now.month == 12 else "any"
+    # airs de saison + airs connus (jeux, films) en alternance, comme ZenShapes
+    keys = [k for k, m in MELODIES.items() if m["season"] in (season, "pop")] or list(MELODIES)
+    used = [e.get("melody") for e in history["episodes"] if e.get("melody")]
+
+    def last_use(k):
+        return max((i for i, u in enumerate(used) if u == k), default=-1)
+
+    last_season = MELODIES[used[-1]]["season"] if used and used[-1] in MELODIES else None
+    # alterne air de saison / air connu, puis le moins récemment joué
+    return sorted(keys, key=lambda k: (MELODIES[k]["season"] == last_season, last_use(k), keys.index(k)))[0]
+
+
 def pick_rule(fmt: str, history: dict) -> str:
     keys = list(RULES[fmt])
     used = [e["rule"] for e in history["episodes"] if e["format"] == fmt]
@@ -103,13 +135,17 @@ def pick_rule(fmt: str, history: dict) -> str:
     return next(k for k in order if k != last) if len(keys) > 1 else keys[0]
 
 
-def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
+def produce(fmt: str, rule_key: str, episode: int, out: Path, melody: str | None = None) -> dict:
     """Cherche la meilleure graine et rend la vidéo. Renvoie les infos pour le titre."""
     params = RULES[fmt][rule_key]
     bg = BG_PALETTE[episode % len(BG_PALETTE)]
     import simu.balle_chrono, simu.multiplication, simu.color_wars
     for mod in (simu.balle_chrono, simu.multiplication, simu.color_wars):
         mod.BG = bg
+        mod.MELODY = melody
+    if melody:  # appât commentaire : deviner la chanson
+        simu.balle_chrono.HOOK = simu.multiplication.HOOK = "NAME THIS SONG IN THE COMMENTS!"
+        simu.color_wars.HOOK = "PICK A COLOR + NAME THE SONG!"
     start = episode * 1000  # graines différentes à chaque épisode
     if fmt == "escape":
         from simu import balle_chrono as m
@@ -168,6 +204,11 @@ def metadata(fmt: str, rule_key: str, episode: int, info: dict, used: set[str] |
         from simu.color_wars import TWISTS
         pool = TITLES["colors"]
         rule = f"Each ball paints the tiles it touches. Twist: {TWISTS[params['twist']].lower()}."
+    if info.get("melody"):
+        from simu.melodies import MELODIES
+        season = MELODIES[info["melody"]]["season"]
+        pool = MELODY_TITLES.get(season, MELODY_TITLES["any"])
+        rule += " Every bounce plays the next note of a song you know."
     fields = {"rings": info.get("rings", 30), "target": info.get("target", ""), "teams": params.get("teams", ""),
               "winner_hint": ""}
     cands = [t.format(**fields) for t in pool]
@@ -176,8 +217,11 @@ def metadata(fmt: str, rule_key: str, episode: int, info: dict, used: set[str] |
     if title is None:  # toutes déjà prises : on ajoute un détail unique
         title = f"{cands[start]} (Rule #{episode})"
     desc = (f"RuleBall episode {episode}. {rule}\n\n"
-            "Comment your guess BEFORE the end! A brand new rule every episode, subscribe so you "
+            "Comment the song (and your guess) BEFORE the end! A brand new rule every episode, subscribe so you "
             "don't miss tomorrow's rule!\n\n#shorts #satisfying #simulation")
+    if info.get("melody"):
+        from simu.melodies import MELODIES
+        desc += f"\n\n(Answer: {MELODIES[info['melody']]['name']}, public domain melody)"
     return f"{title} | RuleBall Ep. {episode}"[:100], desc
 
 
@@ -276,7 +320,9 @@ def main() -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}_{fmt}_{rule_key}.mp4"
     summary(f"## RuleBall ép. {episode} : {fmt} / règle {rule_key}")
-    info = produce(fmt, rule_key, episode, video)
+    melody = pick_melody(history, now)
+    info = produce(fmt, rule_key, episode, video, melody)
+    info["melody"] = melody
     title, desc = metadata(fmt, rule_key, episode, info, {e.get("title", "") for e in history["episodes"]})
     problems = check_video(video)
     contact_sheet(video, video.with_suffix(".jpg"))
@@ -290,7 +336,8 @@ def main() -> int:
     vid = upload(video, title, desc)
     summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
     history["episodes"].append({"ep": episode, "date": today, "slot": slot, "format": fmt, "rule": rule_key,
-                                "seed": info["seed"], "video_id": vid, "title": title})
+                                "seed": info["seed"], "video_id": vid, "title": title,
+                                "melody": melody})
     save_history(history)
     return 0
 
