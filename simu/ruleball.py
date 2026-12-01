@@ -29,6 +29,7 @@ HISTORY = Path(__file__).with_name("ruleball_history.json")
 RULEBALL_ID = "UCi-BVy11hPCs3LP7rciG7wQ"
 FORMATS = ["escape", "multiply", "colors"]
 SLOT_HOURS_UTC = {11: 0, 16: 1, 19: 2}  # 12 h, 17 h, 20 h à Paris (heure d'hiver)
+SLOT_WINDOW_H = 3  # un créneau peut encore être publié jusqu'à 3 h après son heure, jamais avant
 
 # catalogue des règles par format (clé -> paramètres)
 RULES = {
@@ -54,6 +55,18 @@ def load_history() -> dict:
 
 def save_history(h: dict) -> None:
     HISTORY.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n")
+
+
+def due_slot(history: dict, now: dt.datetime) -> int | None:
+    """Créneau à publier maintenant : son heure est passée de moins de SLOT_WINDOW_H heures et il n'a pas
+    encore été publié aujourd'hui. Les crons GitHub arrivent parfois avec des heures de retard (ou pas du
+    tout) : on ne se fie donc qu'à l'heure réelle, pas à l'horaire du cron qui a lancé le run."""
+    today = now.date().isoformat()
+    done = {e.get("slot") for e in history["episodes"] if e.get("date") == today}
+    for hour, slot in sorted(SLOT_HOURS_UTC.items()):
+        if hour <= now.hour < hour + SLOT_WINDOW_H and slot not in done:
+            return slot
+    return None
 
 
 def pick_rule(fmt: str, history: dict) -> str:
@@ -206,8 +219,13 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="rendre et vérifier sans publier")
     ap.add_argument("--out", type=Path, default=Path("out/ruleball"))
     ap.add_argument("--episode", type=int, help="forcer le numéro d'épisode (vérification avec --dry-run)")
+    ap.add_argument("--due", action="store_true", help="afficher le créneau à publier maintenant (ou none) et quitter")
     a = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
+    if a.due:
+        slot = due_slot(load_history(), now)
+        print("none" if slot is None else slot)
+        return 0
     if a.slot == "auto":
         slot = SLOT_HOURS_UTC.get(now.hour, min(SLOT_HOURS_UTC.items(), key=lambda kv: abs(kv[0] - now.hour))[1])
     else:

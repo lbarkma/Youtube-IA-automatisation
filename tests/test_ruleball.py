@@ -37,3 +37,16 @@ def test_titres_sans_mention_ia():
             title, desc = metadata(fmt, key, 9, {"target": 120})
             assert len(title) <= 100
             assert "AI" not in title.split() and "IA" not in desc.split()
+
+
+def test_due_slot_suit_l_heure_reelle():
+    import datetime as dt
+    from simu.ruleball import due_slot
+    h = {"episodes": [{"date": "2026-12-01", "slot": 0}]}
+    t = lambda hh: dt.datetime(2026, 12, 1, hh, 10, tzinfo=dt.timezone.utc)
+    assert due_slot({"episodes": []}, t(9)) is None      # cron en avance/en retard du matin : rien
+    assert due_slot({"episodes": []}, t(11)) == 0
+    assert due_slot(h, t(12)) is None                    # déjà publié
+    assert due_slot(h, t(16)) == 1
+    assert due_slot(h, t(20)) == 2                        # créneau 1 raté depuis plus de 3 h : abandonné
+    assert due_slot(h, t(22)) is None
