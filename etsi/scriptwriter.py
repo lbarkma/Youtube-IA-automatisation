@@ -165,6 +165,7 @@ VOIX DES PERSONNAGES : le narrateur et « tu » (le héros) ont la voix principa
 écris sa réplique entre guillemets avec une balise de voix juste après « : « [F] … » fille ou ado, « [FA] … » femme
 adulte (mère, prof), « [G] … » garçon ou ado, « [H] … » homme adulte (père, prof), « [V] … » personne âgée.
 Ex. : Ta mère te sourit : « [FA] Bien dormi, mon chéri ? » Les répliques du héros n'ont pas de balise.
+Personnage triste, épuisé ou qui pleure : ajoute « :triste » (« [FA:triste] … ») ; apeuré : « :peur ».
 Répliques courtes (2 à 10 mots), 2 à 5 dans la vidéo.
 
 MÉTADONNÉES (en français) :
@@ -241,7 +242,7 @@ Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), abo
 CHARACTER VOICES: the narrator and "you" (the hero) use the main voice. When ANOTHER character speaks, write the line
 in « » with a voice tag right after «: « [F] … » girl or teen, « [FA] … » adult woman, « [G] … » boy or teen,
 « [H] … » adult man, « [V] … » elderly person. E.g. Your mom smiles: « [FA] Slept well, honey? » The hero's lines have
-no tag. Short lines (2 to 10 words), 2 to 5 per video.
+no tag. Sad, exhausted or crying character: add ":triste" (« [FA:triste] … »); frightened: ":peur". Short lines (2 to 10 words), 2 to 5 per video.
 
 METADATA (in English):
 - question: the video question in natural English, exactly as people would type it in YouTube search

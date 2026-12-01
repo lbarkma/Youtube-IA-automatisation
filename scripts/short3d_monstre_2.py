@@ -60,7 +60,7 @@ scenes = [
         S("et s'arrête net", "slum_entry", "closeup", [MOM("shock")], fx=["exclamation"], tag=H6),
         S("L'appartement brille", "slum_living_clean", "wide", [MOM("shock", pos="right")], fx=["sparkle"], camera="pan_left", mood="morning", tag=H6),
     ], ["son sac", "brille"]),
-    ("Elle pose le sac. La petite te regarde : « [F] Papa… t'es malade ? »", [
+    ("Elle pose le sac. La petite te regarde : « [F:peur] Papa… t'es malade ? »", [
         S("Elle pose le sac", "slum_entry", "insert", [], items=[{"name": "duffel_bag", "place": "ground"}], tag=H6),
         S("La petite", "slum_kitchen_clean", "medium", [KID("cower", pos="right"), NEW("idle", pos="left")], mood="morning", tag=H6, focus=0),
         S("Papa", "slum_kitchen_clean", "closeup", [KID("cower")], thought="?", camera="zoom_in", mood="morning", tag=H6),
