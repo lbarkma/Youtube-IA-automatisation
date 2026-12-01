@@ -20,8 +20,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from intrus import short
-
 HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
 CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID", "")
@@ -60,7 +58,7 @@ def seed_for(episode: int) -> int:
     return 7 if episode == 1 else episode * 1000 + 7  # ép. 1 = graine validée par Bryan le 01/12
 
 
-def metadata(episode: int, ep: short.Episode) -> tuple[str, str]:
+def metadata(episode: int, ep) -> tuple[str, str]:
     title = f"{TITLES[(episode - 1) % len(TITLES)]} #{episode}"
     names = ", ".join(lv.obj for lv in ep.levels)
     desc = ("5 levels, 5 seconds each. Can you find the odd one out before the timer hits 0?\n"
@@ -126,6 +124,7 @@ def main() -> int:
         summary("Hors créneau de publication : rien à faire.")
         return 0
     episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
+    from intrus import short  # numpy/cairo : seulement pour le rendu
     avoid = history["episodes"][-1]["objects"] if history["episodes"] else []
     seed = seed_for(episode)
     ep = short.build(episode, seed, avoid)
