@@ -505,7 +505,7 @@ def buzzer(amp=0.35):
     return np.sign(np.sin(2 * np.pi * 110 * t)) * np.exp(-t * 2) * amp
 
 
-def build_audio(res: Result, path: Path):
+def build_audio(res: Result, path: Path, melody: str | None = None):
     total = len(res.frames) / FPS + 0.5
     buf = np.zeros(int(SR * total))
 
@@ -516,14 +516,25 @@ def build_audio(res: Result, path: Path):
             buf[i:j] += sig[: j - i]
 
     step = 0
+    if melody:
+        from simu.melodies import MELODIES, midi_freq, music_box
+        notes = MELODIES[melody]["notes"]
+    last_note = -1.0
     for e in res.events:
         if e.kind == "bounce":
-            k = (step % 10) + e.ring  # la mélodie monte avec les anneaux franchis
-            add(pluck(note_freq(k)), e.t)
-            step += 1
+            if melody:
+                if e.t - last_note > 0.06:  # deux rebonds collés = une seule note
+                    add(music_box(midi_freq(notes[step % len(notes)]), SR), e.t)
+                    step += 1
+                    last_note = e.t
+            else:
+                k = (step % 10) + e.ring  # la mélodie monte avec les anneaux franchis
+                add(pluck(note_freq(k)), e.t)
+                step += 1
         elif e.kind == "escape":
             add(shatter(), e.t)
-            add(pluck(note_freq(e.ring + 10), 0.6, 0.3), e.t)
+            if not melody:
+                add(pluck(note_freq(e.ring + 10), 0.6, 0.3), e.t)
         elif e.kind == "tick":
             add(tick(), e.t)
         elif e.kind == "win":
