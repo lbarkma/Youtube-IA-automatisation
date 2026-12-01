@@ -21,7 +21,7 @@ Action = Literal["idle", "walk", "run", "sneak", "talk", "sit_talk", "wave", "po
 Position = Literal["far_left", "left", "center", "right", "far_right"]
 Camera = Literal["static", "zoom_in", "zoom_out", "pan_left", "pan_right", "shake", "tilt_up", "scroll", "scroll_left"]
 Framing = Literal["wide", "medium", "closeup", "extreme", "over_shoulder", "insert"]
-Mood = Literal["", "day", "night", "lamp", "sunset", "flashback", "dream", "danger", "frozen"]
+Mood = Literal["", "day", "night", "lamp", "sunset", "flashback", "dream", "danger", "frozen", "gloomy", "hope", "morning", "warm"]
 Move = Literal["", "enter_left", "enter_right", "exit_left", "exit_right", "cross", "approach", "drop_in"]
 Effect = Literal["speed_lines", "rain", "snow", "leaves", "confetti", "stars", "hearts", "money", "fire", "explosion",
                  "zzz", "question", "exclamation", "idea", "sweat", "clock", "night", "red_alert", "flash"]

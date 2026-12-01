@@ -65,7 +65,7 @@ scenes = [
         S("Tu t'habilles", "slum_bedroom", "wide", [ME("walk", move="exit_right"), MOM("shield", pos="left"), KID("cower", pos="far_left")], focus=0, tag=E420),
     ], ["monstre"]),
     ("« [FA] Il va encore acheter ses bières… Tout va bien, mon cœur. » Dans sa tête : « [FA] Demain matin, on s'en va. Même s'il faut dormir dans la rue. »", [
-        S("Il va encore", "slum_bedroom", "medium", [MOM("hug", pos="left"), KID("cry", pos="right")], tag=E420),
+        S("Il va encore", "slum_bedroom", "medium", [MOM("comfort", pos="left"), KID("cry", pos="right")], tag=E420),
         S("Tout va bien", "slum_bedroom", "closeup", [MOM("sad")], camera="zoom_in", tag=E420),
         S("Demain matin", "slum_bedroom", "closeup", [MOM("think")], tag=E420),
         S("dormir dans la rue", "street", "wide", [MOM("walk", pos="left", moving=True), KID("walk", pos="right")], mood="night", fx=["rain"], tag=E420),
@@ -79,27 +79,27 @@ scenes = [
         S("Il te reste", "black", "wide", [], big="1,10 €", tag=E110),
     ], ["bières", "un euro dix"]),
     ("Tu rentres. « [FA] Vite, fais semblant de dormir. » « [F] Maman… j'ai trop faim… » « [FA] Dors, tu sentiras plus la faim. » Elle pleure en silence.", [
-        S("Tu rentres", "slum_bedroom", "wide", [ME("walk", move="enter_right"), MOM("shield", pos="left"), KID("cower", pos="far_left")], items=[{"name": "shopping_bag", "place": "hand"}], tag=E110, focus=1),
+        S("Tu rentres", "slum_bedroom", "wide", [ME("carry", move="enter_right", holding="shopping_bag"), MOM("shield", pos="left"), KID("cower", pos="far_left")], tag=E110, focus=0),
         S("Vite, fais semblant", "slum_bedroom", "wide", [MOM("lie", pos="left"), KID("lie", pos="right")], fx=["zzz"], tag=E110, focus=1),
         S("Maman", "slum_bedroom", "closeup", [KID("lie_sad")], camera="zoom_in", tag=E110),
         S("Dors, tu sentiras", "slum_bedroom", "medium", [MOM("lie_sad")], tag=E110),
         S("Elle pleure", "slum_bedroom", "closeup", [MOM("lie_cry")], camera="zoom_in", tag=E110),
     ], ["trop faim", "pleure en silence"]),
     ("Mais dans la cuisine, la poêle grésille. Une odeur d'œufs chauds envahit l'appartement.", [
-        S("Mais dans la cuisine", "slum_kitchen", "medium", [ME("cook")], items=[{"name": "frying_pan", "place": "on_table"}], fx=["steam"], tag=E110),
+        S("Mais dans la cuisine", "slum_kitchen", "medium", [ME("crack", holding="egg")], items=[{"name": "frying_pan", "place": "on_table"}], fx=["steam"], tag=E110),
         S("la poêle grésille", "slum_kitchen", "insert", [], items=[{"name": "frying_pan", "place": "big"}], fx=["steam"], camera="zoom_in", tag=E110),
         S("Une odeur", "slum_bedroom", "closeup", [MOM("shock")], fx=["exclamation"], tag=E110),
     ], ["œufs chauds"]),
     ("Trois assiettes sur la table. La plus grosse pour la petite. Puis tu sors sur le balcon, pour qu'elles mangent sans peur.", [
         S("Trois assiettes", "slum_living", "insert", [], items=[{"name": "plate_eggs", "place": "on_table", "count": 3}], fx=["steam"], tag=E110),
-        S("La plus grosse", "slum_living", "medium", [ME("idle", pos="left"), KID("shock", pos="right")], focus=1, tag=E110),
+        S("La plus grosse", "slum_living", "medium", [ME("place", pos="left"), KID("shock", pos="right")], items=[{"name": "plate_eggs", "place": "on_table"}], focus=0, tag=E110),
         S("Puis tu sors", "balcony", "medium", [ME("walk", moving=True)], tag=E110),
         S("mangent sans peur", "balcony", "closeup", [ME("sad")], tag=E110),
     ], ["Trois assiettes", "sans peur"]),
     ("Derrière la vitre, la petite dévore. Ta femme te fixe sans comprendre… et prépare un sac en cachette.", [
         S("Derrière la vitre", "slum_living", "medium", [KID("devour")], items=[{"name": "plate_eggs", "place": "on_table"}], fx=["sparkle"], tag=E110),
         S("Ta femme te fixe", "slum_living", "closeup", [MOM("tremble")], thought="?", tag=E110),
-        S("et prépare un sac", "slum_bedroom", "insert", [], items=[{"name": "duffel_bag", "place": "ground"}], camera="zoom_in", tag=E110),
+        S("et prépare un sac", "slum_bedroom", "medium", [MOM("pack")], items=[{"name": "duffel_bag", "place": "ground"}], tag=E110),
     ], ["dévore", "en cachette"]),
     ("Elle part demain à l'aube. Et toi, tu n'en sais rien. Elle doit partir… ou te laisser une chance ? Et vous, quel choix feriez-vous ?", [
         S("Elle part demain", "slum_bedroom", "insert", [], items=[{"name": "duffel_bag", "place": "ground"}], label="DEMAIN / À L'AUBE", tag=E110),
@@ -108,6 +108,16 @@ scenes = [
         S("Et vous", "slum_living", "wide", [MOM("tremble", pos="left"), KID("devour", pos="right")], thought="?", tag=E110, focus=0),
     ], ["une chance", "quel choix"]),
 ]
+
+# lumière qui suit l'histoire : matin froid (le choc), lumière chaude quand il cuisine et qu'elles mangent
+for k, (_, shots, _) in enumerate(scenes):
+    for sh in shots:
+        if sh.get("mood") or sh["bg"] in ("black", "street", "grocery", "balcony"):
+            continue
+        if k <= 8:
+            sh["mood"] = "morning"
+        elif k in (11, 12) or (k == 13 and sh["bg"] == "slum_living"):
+            sh["mood"] = "warm"
 
 question = "Et si tu te réveillais dans le corps d'un monstre ?"
 script = {
@@ -128,6 +138,7 @@ script = {
 VideoScript.model_validate(script)
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "output/short3d_monstre_1")
 out.mkdir(parents=True, exist_ok=True)
+(out / "music_style.txt").write_text("sad_piano\n", encoding="utf-8")   # piano triste synthétisé
 (out / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
 words = sum(len(n.split()) for n, _, _ in scenes)
 print(f"{out}/script.json : {len(scenes)} scènes, {sum(len(s) for _, s, _ in scenes)} plans, {words} mots, "

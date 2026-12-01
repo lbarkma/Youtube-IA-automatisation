@@ -265,7 +265,7 @@ const EXPR = {
   push: { mouth: 'wave', brow: 0.8 }, look_around: { mouth: 'o' }, bow: { eyes: 'closed', mouth: 'smile' }, strong: { mouth: 'grin', brow: 0.6 },
   fall: { eyes: 'x', mouth: 'O' }, fly: { eyes: 'happy', mouth: 'open' }, float: { mouth: 'o' }, shrink: { eyes: 'wide', mouth: 'o' }, grow: { mouth: 'grin' },
   sit: { mouth: 'line', lid: 0.2 }, cower: { eyes: 'wide', mouth: 'wave', brow: -0.9, look: -0.3 }, cook: { mouth: 'line', lookY: 0.6, lid: 0.25 },
-  devour: { mouth: 'chew', eyes: 'happy' }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
+  devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
 };
 export const SITTING = new Set(['sit', 'sit_talk', 'devour', 'write', 'type', 'play', 'eat_sit', 'drive']);
 
@@ -313,7 +313,12 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'facepalm': raise(Rr, 1.4, -0.1, 2.3); neck.rotation.x = 0.3; break;
     case 'shrug': raise(L, 0.3, 0.9, 1.5); raise(Rr, 0.3, 0.9, 1.5); torso.position.y = 0.02; break;
     case 'clap': { const c = Math.abs(Math.sin(k * 12)); raise(L, 1.2, -0.3 + c * 0.25, 1.0); raise(Rr, 1.2, -0.3 + c * 0.25, 1.0); break; }
-    case 'hug': raise(L, 1.4, 0.1, 0.8); raise(Rr, 1.4, 0.1, 0.8); break;
+    case 'hug': case 'comfort': raise(L, 1.4, 0.1, 0.8); raise(Rr, 1.4, 0.1, 0.8); if (action === 'comfort') { neck.rotation.x = 0.3; torso.rotation.x = 0.1; } break;
+    // gestes visibles (01/12) : porter le sac, casser un œuf, poser une assiette, préparer un sac en cachette
+    case 'carry': raise(L, 0.9, -0.15, 1.4); raise(Rr, 0.9, -0.15, 1.4); torso.rotation.x = -0.05; break;
+    case 'crack': { const tap = Math.max(0, Math.sin(k * 7)); raise(Rr, 1.0 + tap * 0.25, 0.05, 1.3 - tap * 0.4); raise(L, 0.95, -0.05, 1.2); neck.rotation.x = 0.4; break; }
+    case 'place': { const d = 0.5 + 0.5 * Math.sin(k * 2.5); raise(L, 0.9 + d * 0.5, 0.05, 0.5); raise(Rr, 0.9 + d * 0.5, 0.05, 0.5); torso.rotation.x = 0.1 + d * 0.25; neck.rotation.x = 0.3; break; }
+    case 'pack': { const d = Math.sin(k * 3); torso.rotation.x = 0.55; raise(L, 1.3 + d * 0.15, 0.1, 0.3); raise(Rr, 1.3 - d * 0.15, 0.1, 0.3); neck.rotation.y = Math.sin(k * 0.9) > 0.6 ? 0.7 : 0; break; }
     case 'push': raise(L, 1.5, 0.15, 0.2); raise(Rr, 1.5, 0.15, 0.2); torso.rotation.x = 0.3; break;
     case 'look_around': neck.rotation.y = Math.sin(k * 2.2) * 0.8; break;
     case 'bow': torso.rotation.x = 0.7 * ease(u * 3); break;

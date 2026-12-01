@@ -31,7 +31,9 @@ const MOODS = {
   flashback:{ sky: '#c8d8e8', hemi: 1.0, sun: 0.9, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(0.35) sepia(0.35) brightness(1.08)' },
   dream:    { sky: '#e8c8ff', hemi: 1.1, sun: 1.0, sunCol: '#ffe0ff', lamp: 0, filter: 'saturate(1.2) brightness(1.1) blur(0.6px)' },
   danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0 },
-  gloomy:   { sky: '#3a4050', hemi: 0.78, sun: 0.75, sunCol: '#ffd8a0', lamp: 0, filter: 'saturate(0.72) contrast(1.06) brightness(0.97)' },   // taudis : lumière d'ampoule, couleurs ternes
+  gloomy:   { sky: '#8a8070', hemi: 1.1, sun: 1.0, sunCol: '#ffdcaa', lamp: 0, filter: 'saturate(0.9) contrast(1.04) brightness(1.04)' },   // taudis : lumière d'ampoule, couleurs ternes
+  morning:  { sky: '#dfe6f0', hemi: 1.3, sun: 1.25, sunCol: '#fff4e8', lamp: 0, filter: 'saturate(1.0) contrast(1.02) brightness(1.07)' },   // matin froid (sans griser la peau), gris-bleu (le choc)
+  warm:     { sky: '#ffcf9a', hemi: 1.0, sun: 1.15, sunCol: '#ffc070', lamp: 4, filter: 'saturate(1.08) sepia(0.14) brightness(1.04)' },   // lumière chaude (il cuisine, elles mangent)
   hope:     { sky: '#ffd8a0', hemi: 1.0, sun: 1.2, sunCol: '#ffe6b0', lamp: 0, filter: 'saturate(1.05) brightness(1.04)' },
   frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
