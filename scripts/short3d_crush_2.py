@@ -33,8 +33,8 @@ scenes = [
         S("TOUS tes messages", "bedroom", "closeup", [ME("shock")], fx=["exclamation"], camera="shake", tag=T7),
     ], ["ton corps", "TOUS tes messages"]),
     ("Jour deux. Tu es toujours dans le corps de Léa. Ton téléphone vibre : « [F] Pourquoi j'aime Léa… quarante-sept raisons ?! »", [
-        S("Jour deux", "bedroom", "medium", [ME("lie_awake")], fx=["question"], tag=T7),
-        S("Ton téléphone vibre", "bedroom", "medium", [ME("phone")], fx=["buzz"], tag=T7),
+        S("Jour deux", "bedroom", "medium", [ME("look_around")], fx=["question"], tag=T7),
+        S("Ton téléphone vibre", "bedroom", "closeup", [ME("shock")], fx=["buzz"], camera="shake", tag=T7),
         S("Pourquoi j'aime", "bedroom", "insert", [], items=[{"name": "phone_notes", "place": "big"}], camera="zoom_in", tag=T7),
         S("quarante-sept", "black", "wide", [], big="47", tag=T7),
     ], ["Pourquoi j'aime Léa", "quarante-sept"]),
@@ -69,7 +69,7 @@ scenes = [
     ], ["Minuit", "déchirée"]),
     ("Le soir, elle sonne chez Léa. Donc chez toi. Sa mère ouvre : « [FA] C'est ton nouveau copain ? »", [
         S("Le soir", "front_door", "wide", [LEA("wave", pos="center"), ME("shock", pos="far_left")], sfx=["doorbell"], tag=T21, focus=0),
-        S("Sa mère ouvre", "front_door", "medium", [MERE("shock", pos="right"), LEA("wave", pos="center")], tag=T21, focus=0),
+        S("Sa mère ouvre", "front_door", "medium", [MERE("shock", pos="center")], tag=T21),
         S("C'est ton nouveau", "front_door", "closeup", [MERE("laugh")], tag=T21),
         S("copain", "front_door", "closeup", [ME("blush")], fx=["exclamation"], tag=T21),
     ], ["sonne", "nouveau copain"]),
