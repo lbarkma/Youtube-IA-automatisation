@@ -69,6 +69,17 @@
    "seed": 7180,
    "video_id": "ftRaZRA9glI",
    "title": "Can It Escape Before The Gaps Close? | RuleBall Ep. 7"
+  },
+  {
+   "ep": 8,
+   "date": "2026-12-02",
+   "slot": 0,
+   "format": "escape",
+   "rule": "clock",
+   "seed": 8646,
+   "video_id": "IVGaJaarxdg",
+   "title": "Is It Too Early For This Song? 🎄 | RuleBall Ep. 8",
+   "melody": "jingle_bells"
   }
  ]
 }
