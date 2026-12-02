@@ -45,7 +45,6 @@ scenes = [
     ("Sur ton téléphone : quarante-sept messages. « Ordure. » Et lui a répondu : « Joyeux Noël à toi aussi. »", [
         S("Sur ton téléphone", "penthouse", "medium", [ME("phone", holding="phone_hate")], sfx=["vibrate"], tag=NOEL),
         S("quarante-sept messages", "penthouse", "insert", [], items=BIG("phone_hate"), camera="zoom_in", tag=NOEL),
-        S("Ordure", "penthouse", "insert", [], items=BIG("phone_hate"), camera="zoom_in", tag=NOEL),
         S("Joyeux Noël", "penthouse", "closeup", [ME("facepalm")], tag=NOEL),
     ], ["quarante-sept", "Ordure", "Joyeux Noël"]),
     ("Hier soir, à vingt-trois heures, il a viré quarante personnes. Par mail. À cinq jours de Noël.", [
@@ -101,7 +100,7 @@ scenes = [
         S("ce que vous avez fait", "landing", "medium", [LINA("cower", pos="left"), JUL("cry", pos="center")], focus=1, camera="zoom_in", tag=EXP71),
     ], ["Julien", "ce que vous avez fait"]),
     ("Toi : « Je viens te rendre ton poste. »", [
-        S("Je viens", "landing", "medium", [JUL("sad", pos="center"), ME("talk", pos="right")], focus=1, tag=EXP71),
+        S("Je viens", "landing", "medium", [ME("talk", pos="right")], camera="zoom_in", tag=EXP71),
     ], ["ton poste"]),
     ("« [H:amer] Et les trente-neuf autres ? »", [
         S("Et les", "landing", "closeup", [JUL("angry", pos="center")], tag=EXP71),

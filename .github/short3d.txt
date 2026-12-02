@@ -1,2 +1,2 @@
 short3d_patron_1
-# 02/12 Le patron tyran partie 1 : v2 (ascenseur en panne visible, escalier, Julien moins statique, raie retirée)
+# 02/12 Le patron tyran partie 1 : v3 (plan « Je viens te rendre ton poste » refait, téléphone sans double apparition)
