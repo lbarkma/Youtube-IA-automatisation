@@ -54,7 +54,7 @@ scenes = [
         S("Des vieux", "school", "medium", [LU("cry", pos="center")], camera="zoom_in", mood="gloomy", tag=T56),
     ], ["couvert de bleus", "tout neufs"]),
     ("Dans son sac, un mot pour sa mère, jamais donné. Maman, je veux plus y aller.", [
-        S("Dans son sac", "school", "medium", [LU("pack", pos="center")], items=[{"name": "school_bag", "place": "ground"}], mood="gloomy", tag=T56),
+        S("Dans son sac", "school", "wide", [LU("pack", pos="center")], items=[{"name": "school_bag", "place": "ground"}], mood="gloomy", tag=T56),
         S("un mot pour sa mère", "school", "insert", [], items=[{"name": "mom_note", "place": "big"}], camera="zoom_in", mood="gloomy", tag=T56),
     ], ["jamais donné", "je veux plus y aller"]),
     ("Sa mère est infirmière de nuit. Ce matin, épuisée, elle lui a demandé : « [FA:doux] Ça va, l'école, mon cœur ? » "
@@ -65,8 +65,8 @@ scenes = [
     ], ["infirmière de nuit", "Comme tous les matins"]),
     ("Dring. Dans le couloir, Dylan, le chef, te plaque contre un casier : « [G:menace] Dix heures. Oublie pas. »", [
         S("Dring", "hallway", "wide", [LU("walk", pos="left", move="enter_left")], sfx=["bell"], mood="gloomy", tag=T58),
-        S("te plaque", "hallway", "wide", [LU("cower", pos="left"), DY("push", pos="right")], items=[{"name": "locker_dented", "place": "ground"}], camera="shake", mood="gloomy", tag=T58, focus=1),
-        S("Dix heures", "hallway", "closeup", [DY("angry")], camera="zoom_in", mood="gloomy", tag=T58),
+        S("te plaque", "hallway", "wide", [LU("cower", pos="left"), DY("push", pos="right")], camera="shake", mood="gloomy", tag=T58, focus=0),
+        S("Dix heures", "hallway", "medium", [DY("angry")], camera="zoom_in", mood="gloomy", tag=T58),
     ], ["Dylan", "Oublie pas"]),
     ("Tout le monde regarde. Personne ne bouge.", [
         S("Tout le monde regarde", "hallway", "wide", [C("stranger", "idle", pos="far_left"), C("girl", "shock", pos="left"), LU("cower", pos="center"),
@@ -78,14 +78,13 @@ scenes = [
         S("tu pousses la porte", TOI, "wide", [LU("walk", pos="center", move="enter_left")], sfx=["door"], camera="zoom_in", tag=T00),
     ], ["l'enregistrement", "la porte des toilettes"]),
     ("Ils sont trois. Dylan ferme le verrou : « [G:menace] Alors… t'es venu, en fait. »", [
-        S("Ils sont trois", TOI, "wide", [DY("angry", pos="left"), KE("laugh", pos="center"), SA("laugh", pos="right")], camera="zoom_in", tag=T00),
+        S("Ils sont trois", TOI, "wide", [DY("angry", pos="left"), KE("laugh", pos="center"), SA("laugh", pos="right")], tag=T00, focus=1),
         S("ferme le verrou", TOI, "medium", [DY("talk", pos="center")], sfx=["door"], tag=T00),
     ], ["trois", "t'es venu"]),
     ("Tu frappes le premier… ou tu leur montres ce que ton téléphone filme ? Et vous, quel choix feriez-vous ?", [
         S("Tu frappes le premier", TOI, "wide", [LU("angry", pos="left"), DY("laugh", pos="right")], camera="shake", tag=T00, focus=0),
         S("ce que ton téléphone filme", TOI, "insert", [], items=[{"name": "phone_rec_toilets", "place": "big"}], camera="zoom_in", tag=T00),
-        S("Et vous", TOI, "wide", [DY("angry", pos="left"), LU("think", pos="center"), KE("angry", pos="right")],
-          thought="?", camera="zoom_in", tag=T00, focus=1),
+        S("Et vous", TOI, "medium", [LU("nervous", pos="center")], thought="?", camera="zoom_in", tag=T00),
     ], ["le premier", "quel choix"]),
 ]
 
@@ -97,7 +96,7 @@ script = {
     "youtube_title": "Tu te réveilles dans le corps d'un collégien harcelé",
     "youtube_description": "",
     "tags": ["et si", "tu te réveilles dans le corps de", "harcèlement", "collège", "histoire", "émotion", "animation 3D", "ifstorm"],
-    "short_title": "Tu te réveilles dans le corps d'un collégien harcelé 😨 #Shorts",
+    "short_title": "Dans 6 minutes, ils vont te frapper 😨 (Tu te réveilles dans le corps de… #1) #Shorts",
     "thumbnail_text": "10H",
     "thumbnail_thoughts": ["?!"],
     "thumbnail_prompt": "Toon-shaded 3D school toilets, three bullies waiting, no text.",
