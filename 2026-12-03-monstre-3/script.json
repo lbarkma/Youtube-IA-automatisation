@@ -3,6 +3,113 @@
  "scenes": [],
  "short_scenes": [
   {
+   "narration": "Tu t'es réveillé dans le corps d'un père violent. Ta fille te dessine en monstre. Tu dois trois mille euros… et ce matin, on frappe à ta porte.",
+   "shots": [
+    {
+     "says": "Tu t'es réveillé",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "un père violent",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "angry",
+       "pos": "left"
+      },
+      {
+       "role": "poor_mom",
+       "action": "shield",
+       "pos": "right"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "far_right"
+      }
+     ],
+     "items": [
+      {
+       "name": "beer_cans",
+       "place": "ground"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 0
+    },
+    {
+     "says": "Ta fille te dessine",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "kid_drawing",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "trois mille euros",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "debt_notebook",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "on frappe à ta porte",
+     "bg": "slum_entry_empty",
+     "framing": "closeup",
+     "chars": [],
+     "sfx": [
+      "pound"
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "père violent",
+    "monstre",
+    "trois mille euros"
+   ]
+  },
+  {
    "narration": "Tu ouvres. Trois hommes. Le plus grand tient une batte.",
    "shots": [
     {
@@ -167,7 +274,7 @@
     {
      "says": "Avant, ce corps",
      "bg": "slum_living",
-     "framing": "wide",
+     "framing": "medium",
      "chars": [
       {
        "role": "wreck",
@@ -637,6 +744,7 @@
       }
      ],
      "mood": "sunset",
+     "camera": "zoom_out",
      "tag": "JOUR 1 · 3 000 €"
     }
    ],
@@ -1006,7 +1114,7 @@
    ]
   }
  ],
- "youtube_title": "Tu te réveilles dans le corps d'un monstre (partie 3)",
+ "youtube_title": "Le monstre, partie 3 : tu te réveilles dans le corps d'un monstre",
  "youtube_description": "",
  "tags": [
   "et si",
@@ -1019,7 +1127,7 @@
   "animation 3D",
   "ifstorm"
  ],
- "short_title": "Il lève sa batte sur toi 😨 (Le monstre, partie 3) #Shorts",
+ "short_title": "Le monstre, partie 3 : il lève sa batte sur toi 😨 #Shorts",
  "thumbnail_text": "7 JOURS",
  "thumbnail_thoughts": [
   "?!"
