@@ -42,13 +42,13 @@ scenes = [
         S("surpris", "slum_living_clean", "closeup", [KARIM("shock")], thought="?", mood="gloomy", tag=K),
     ], ["qui brille", "surpris"]),
     ("Ta femme serre la petite contre elle. Avant, ce corps aurait hurlé, frappé, tout cassé.", [
-        S("Ta femme serre", "slum_living_clean", "medium", [MOM("shield", pos="left"), KID("cower", pos="right")], fx=["sweat"], mood="gloomy", tag=K, focus=1),
-        S("Avant, ce corps", "slum_living", "wide", [C("wreck", "angry", pos="center")], items=[{"name": "beer_cans", "place": "ground"}], fx=["exclamation"], camera="shake", mood="night", tag=K),
+        S("Ta femme serre", "slum_kitchen_clean", "wide", [MOM("shield", pos="left"), KID("cower", pos="right")], fx=["sweat"], mood="gloomy", tag=K, focus=1),
+        S("Avant, ce corps", "slum_living", "wide", [C("wreck", "angry", pos="center")], items=[{"name": "beer_cans", "place": "ground"}], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
     ], ["serre la petite", "tout cassé"]),
     ("Toi, tu te mets devant elles et tu dis calmement : « Je n'ai pas l'argent. Mais je te rendrai tout. Jusqu'au dernier euro. »", [
-        S("tu te mets devant elles", "slum_living_clean", "wide", [MOM("cower", pos="far_left"), KID("cower", pos="left"), ME("shield", pos="center"), KARIM("angry", pos="right")], mood="gloomy", tag=K, focus=2),
+        S("tu te mets devant elles", "slum_kitchen_clean", "wide", [MOM("cower", pos="far_left"), KID("cower", pos="left"), ME("shield", pos="center"), KARIM("angry", pos="right")], mood="gloomy", tag=K, focus=2),
         S("Je n'ai pas l'argent", "slum_living_clean", "closeup", [ME("talk")], camera="zoom_in", mood="gloomy", tag=K),
-        S("Jusqu'au dernier euro", "slum_living_clean", "wide", [ME("strong", pos="left"), KARIM("think", pos="right")], mood="gloomy", tag=K, focus=0),
+        S("Jusqu'au dernier euro", "slum_kitchen_clean", "wide", [ME("strong", pos="left"), KARIM("think", pos="far_right")], mood="gloomy", tag=K, focus=0),
     ], ["Je n'ai pas l'argent", "dernier euro"]),
     ("Karim lève la batte… elle s'arrête à un centimètre de ton visage. Tu ne bouges pas.", [
         S("Karim lève la batte", "slum_living_clean", "medium", [KARIM("point", pos="right", holding="baseball_bat"), ME("idle", pos="left")], fx=["exclamation"], camera="shake", mood="gloomy", tag=K, focus=0),
@@ -56,12 +56,12 @@ scenes = [
     ], ["la batte", "ne bouges pas"]),
     ("« [H] Sept jours. Pas un de plus. » Il frappe la batte contre la porte… et s'en va.", [
         S("Sept jours", "black", "wide", [], big="7 JOURS", sfx=["tick"], tag=J7),
-        S("Il frappe la batte", "slum_entry", "medium", [KARIM("angry", pos="center", holding="baseball_bat")], sfx=["pound"], camera="shake", mood="gloomy", tag=J7),
+        S("Il frappe la batte", "slum_entry", "wide", [KARIM("angry", pos="center", holding="baseball_bat")], sfx=["pound"], camera="shake", mood="gloomy", tag=J7),
     ], ["Sept jours", "s'en va"]),
     ("La porte claque. La petite sort de derrière sa mère… et prend ta main.", [
-        S("La porte claque", "slum_entry_empty", "wide", [], sfx=["pound"], camera="shake", mood="gloomy", tag=J7),
-        S("La petite sort", "slum_living_clean", "wide", [KID("walk", pos="right", move="enter_right"), ME("idle", pos="left")], mood="warm", tag=J7, focus=0),
-        S("et prend ta main", "slum_living_clean", "medium", [KID("hug", pos="right"), ME("cry", pos="left")], fx=["hearts"], mood="warm", tag=J7, focus=1),
+        S("La porte claque", "slum_entry_empty", "medium", [], sfx=["pound"], camera="shake", mood="gloomy", tag=J7),
+        S("La petite sort", "slum_kitchen_clean", "wide", [MOM("idle", pos="far_right"), KID("walk", pos="right", move="enter_right"), ME("idle", pos="left")], mood="warm", tag=J7, focus=0),
+        S("et prend ta main", "slum_kitchen_clean", "medium", [KID("hug", pos="right"), ME("cry", pos="left")], fx=["hearts"], mood="warm", tag=J7, focus=1),
     ], ["claque", "ta main"]),
     ("Le lendemain, cinq heures. Il fait froid. Tu fais la queue avec les journaliers devant un chantier.", [
         S("Le lendemain, cinq heures", "black", "wide", [], big="5h00", tag=J1),
@@ -97,20 +97,20 @@ scenes = [
     ], ["tes mains", "plus peur"]),
     ("Jour deux. En rentrant du chantier, tu passes devant le bar, Chez Momo.", [
         S("Jour deux", "black", "wide", [], big="JOUR 2", tag=J2),
-        S("tu passes devant le bar", "bar_front", "wide", [WORK("walk", pos="left", move="enter_left")], camera="pan_left", mood="night", tag=J2),
+        S("tu passes devant le bar", "bar_front", "medium", [WORK("walk", pos="left", move="enter_left")], camera="pan_left", mood="gloomy", tag=J2),
     ], ["Jour deux", "Chez Momo"]),
     ("Les anciens potes du monstre crient : « [H] Hé ! Ta tournée, comme d'hab ! » Un verre plein t'attend.", [
-        S("Les anciens potes", "bar_front", "wide", [C("barfly", "cheer", pos="left", holding="beer_glass"), C("barfly2", "laugh", pos="right", holding="beer_glass")], mood="night", tag=J2, focus=0),
-        S("Un verre plein", "bar_front", "insert", [], items=[{"name": "beer_glass", "place": "big"}], camera="zoom_in", mood="night", tag=J2),
+        S("Les anciens potes", "bar_front", "wide", [C("barfly", "cheer", pos="left", holding="beer_glass"), C("barfly2", "laugh", pos="center", holding="beer_glass")], mood="gloomy", tag=J2, focus=0),
+        S("Un verre plein", "bar_front", "insert", [], items=[{"name": "beer_glass", "place": "big"}], camera="zoom_in", mood="gloomy", tag=J2),
     ], ["anciens potes", "verre plein"]),
     ("Ton corps hurle. Tes mains tremblent. Juste une gorgée…", [
-        S("Ton corps hurle", "bar_front", "closeup", [WORK("tremble")], fx=["sweat"], camera="shake", mood="night", tag=J2),
-        S("Juste une gorgée", "bar_front", "wide", [WORK("tremble", pos="left"), C("barfly", "give", pos="right", holding="beer_glass")], mood="night", tag=J2, focus=0),
+        S("Ton corps hurle", "bar_front", "closeup", [WORK("tremble")], fx=["sweat"], camera="shake", mood="gloomy", tag=J2),
+        S("Juste une gorgée", "bar_front", "wide", [WORK("tremble", pos="left"), C("barfly", "give", pos="right", holding="beer_glass")], mood="gloomy", tag=J2, focus=0),
     ], ["hurle", "une gorgée"]),
     ("Ta main s'approche du verre… Tu bois, ou tu rentres ? Et vous, quel choix feriez-vous ?", [
-        S("Ta main s'approche", "bar_front", "insert", [], items=[{"name": "beer_glass", "place": "big"}], camera="zoom_in", mood="night", tag=J2),
-        S("Tu bois, ou tu rentres", "bar_front", "closeup", [WORK("think")], thought="?", mood="night", tag=J2),
-        S("Et vous", "bar_front", "wide", [WORK("idle", pos="center"), C("barfly", "cheer", pos="far_right", holding="beer_glass")], thought="?", camera="zoom_in", mood="night", tag=J2),
+        S("Ta main s'approche", "bar_front", "insert", [], items=[{"name": "beer_glass", "place": "big"}], camera="zoom_in", mood="gloomy", tag=J2),
+        S("Tu bois, ou tu rentres", "bar_front", "closeup", [WORK("think")], thought="?", mood="gloomy", tag=J2),
+        S("Et vous", "bar_front", "wide", [WORK("idle", pos="center"), C("barfly", "cheer", pos="far_right", holding="beer_glass")], thought="?", camera="zoom_in", mood="gloomy", tag=J2),
     ], ["Tu bois", "quel choix"]),
 ]
 
