@@ -3,6 +3,7 @@
 import { PROPS2, PROP_ALIASES2 } from './props2.js';
 import { PROPS3, PROP_ALIASES3 } from './props3.js';
 import { PROPS4, PROP_ALIASES4 } from './props4.js';
+import { PROPS5, PROP_ALIASES5 } from './props5.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -181,3 +182,4 @@ export function makeProp(name, label = '') {
   else { PROPS.gift(g, label || name); g.userData.missing = true; }
   return g;
 }
+Object.assign(PROPS, PROPS5); Object.assign(PROP_ALIASES, PROP_ALIASES5);   // « Le monstre » partie 3 (02/12)

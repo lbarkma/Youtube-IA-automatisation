@@ -23,7 +23,9 @@
   "slum_entry",
   "pitch",
   "front_door",
-  "bridge"
+  "bridge",
+  "construction_site",
+  "bar_front"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -81,6 +83,12 @@
   "magasin",
   "shop",
   "store",
+  "chantier",
+  "construction",
+  "bar",
+  "chez_momo",
+  "bakery",
+  "boulangerie",
   "pont",
   "terrain",
   "foot",
@@ -119,6 +127,14 @@
   "wreck_clean",
   "poor_mom",
   "thin_girl",
+  "thug",
+  "thug2",
+  "foreman",
+  "worker",
+  "old_worker",
+  "hero_work",
+  "barfly",
+  "barfly2",
   "creditor",
   "cashier",
   "snowplow"
@@ -267,7 +283,17 @@
   "mop_bucket",
   "mop",
   "plate_tomato",
-  "plate_empty"
+  "plate_empty",
+  "baseball_bat",
+  "cement_bag",
+  "cement_pile",
+  "hands_blood",
+  "money_80",
+  "brioche",
+  "water_basin",
+  "beer_glass",
+  "canteen",
+  "hard_hat"
  ],
  "prop_aliases": [
   "telephone",
@@ -376,6 +402,22 @@
   "bucket",
   "serpilliere",
   "tomate_coupee",
-  "assiette_vide"
+  "assiette_vide",
+  "batte",
+  "bat",
+  "ciment",
+  "sac_ciment",
+  "sacs_ciment",
+  "mains",
+  "mains_sang",
+  "billets",
+  "paie",
+  "viennoiserie",
+  "bassine",
+  "basin",
+  "pinte",
+  "verre_biere",
+  "gourde",
+  "casque"
  ]
 }

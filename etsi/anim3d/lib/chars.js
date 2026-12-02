@@ -46,6 +46,15 @@ export const ROLES = {
   // fille = couettes CHÂTAIN CLAIR + gros nœuds rouges + t-shirt jaune moutarde, petite et très maigre
   poor_mom: { top: 'cardigan', color: '#4f6f66', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'long', hairColor: '#120c0a', girl: true, thin: 0.75, bags: true, holes: true, acc: ['headscarf'], accColor: '#8a2a3a', skinTone: '#f6d4b4' },
   thin_girl:{ top: 'tee', color: '#e8b23a', pants: '#4a5470', shoes: '#c8c0b8', hair: 'pigtails', hairColor: '#a8642a', girl: true, kid: true, thin: 0.55, holes: true, acc: ['bows'], accColor: '#e83a3a', skinTone: '#fbe0c8' },
+  // « Le monstre » partie 3 (02/12) : hommes de main de Karim, chef de chantier, journaliers, vieux collègue, piliers de bar
+  thug:     { top: 'hoodie', color: '#2a2a30', pants: '#1a1a1e', shoes: '#111', hair: 'bald', hairColor: '#1a1a1a', acc: ['stubble'] },
+  thug2:    { top: 'jacket', color: '#3a1a1a', pants: '#1a1a1e', shoes: '#111', hair: 'short', hairColor: '#1a1a1a', acc: ['beard'] },
+  foreman:  { top: 'jacket', color: '#f08a24', pants: '#3a4a6a', shoes: '#5a3a1a', hair: 'short', hairColor: '#3a2416', acc: ['hardhat', 'beard'], hatColor: '#e8482a' },
+  worker:   { top: 'tee', color: '#c8a83a', pants: '#4a4a52', shoes: '#5a3a1a', hair: 'short', hairColor: '#1a1a1a', acc: ['hardhat'], hatColor: '#f2c12e' },
+  old_worker: { top: 'jacket', color: '#5a7a9a', pants: '#3a3a3a', shoes: '#3a2a1a', hair: 'short', hairColor: '#e8e8ee', acc: ['hardhat', 'beard'], beardColor: '#e8e8ee', hatColor: '#f2c12e' },
+  hero_work: { top: 'tee', color: '#9aa0a8', pants: '#2f3a52', shoes: '#3a2a1f', hair: 'short', hairColor: '#2a1d14', acc: ['stubble', 'hardhat'], hatColor: '#f2c12e', stains: true, skinTone: '#f0c4a0' },
+  barfly:   { top: 'tee', color: '#c84a3a', pants: '#3a3a44', shoes: '#3a2a1f', hair: 'messy', hairColor: '#4a3a2a', acc: ['stubble'], stains: true, bags: true, redEyes: true },
+  barfly2:  { top: 'jacket', color: '#3a5a3a', pants: '#2b2b33', shoes: '#222', hair: 'bald', hairColor: '#1a1a1a', acc: ['beard'], beardColor: '#6a5a4a', bags: true, redEyes: true },
   creditor: { top: 'jacket', color: '#1a1a1e', pants: '#1a1a1e', shoes: '#111', hair: 'bald', hairColor: '#1a1a1a', acc: ['chain'] },
   cashier:  { top: 'shirt', color: '#3aa85a', pants: '#2b2b33', shoes: '#222', hair: 'ponytail', hairColor: '#e8c23a', girl: true, acc: ['badge'] },
   snowplow: { top: 'jacket', color: '#f08a24', pants: '#2b2b33', shoes: '#222', hair: 'none', acc: ['hat'], hatColor: '#d8433a' },
@@ -239,6 +248,7 @@ export function makeChar(spec, idx) {
     if (a === 'headscarf') { const hm = charMat(R.accColor || '#8a2a3a'); mesh(new THREE.TorusGeometry(1.02, 0.12, 10, 32, Math.PI * 1.15), hm, head, [0, 0.12, -0.05], [-1.2, 0, Math.PI * -0.075 + Math.PI / 2 - Math.PI * 0.5]); mesh(sph(0.2, 12, 10), hm, head, [0, 0.35, -1.0]); mesh(cap(0.08, 0.35, 6, 8), hm, head, [0.1, 0.0, -1.1], [0.4, 0, -0.3]); }
     if (a === 'glasses') { const gm = toon('#e8e8ee', { ov: false }); for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(0.27, 0.035, 8, 20), gm, head, [s * 0.36, 0.06, 0.95]); mesh(box(0.2, 0.04, 0.04), gm, head, [0, 0.08, 1.0]); }
     if (a === 'cap') { const cm = charMat(R.accColor || '#1c1c28'); mesh(new THREE.SphereGeometry(1.06, 32, 16, 0, Math.PI * 2, 0, 1.15), cm, head, [0, 0.08, 0], [-0.25, 0, 0]); mesh(cyl(0.7, 0.7, 0.06, 24), cm, head, [0, 0.62, 0.75], [0.35, 0, 0], [1, 1, 0.6]); }
+    if (a === 'hardhat') { const hm = charMat(R.hatColor || '#f2c12e'); mesh(new THREE.SphereGeometry(1.12, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), hm, head, [0, 0.3, -0.02]); mesh(cyl(1.28, 1.28, 0.07, 28), hm, head, [0, 0.32, 0.1], [0, 0, 0], [1, 1, 1.08]); mesh(box(0.2, 0.16, 1.7, 0.05), hm, head, [0, 1.38, -0.02]); }
     if (a === 'hat') { const hm = charMat(R.hatColor || '#1f2a4a'); mesh(cyl(0.75, 0.85, 0.5, 24), hm, head, [0, 0.95, 0]); mesh(cyl(1.15, 1.15, 0.07, 24), hm, head, [0, 0.72, 0.15]); }
     if (a === 'beard') mesh(new THREE.SphereGeometry(1.03, 32, 16, 0, Math.PI * 2, 2.1, 1.0), charMat(R.beardColor || R.hairColor || '#2a1d14'), head, [0, -0.02, 0.05]);
     if (a === 'stubble') { const st = basic('#2c2420'); for (let k = 0; k < 160; k++) { const th = 2.1 + (k % 9) / 9 * 0.8, ph = (k * 0.618) % 1 * 2.3 - 1.15 + Math.PI / 2; mesh(sph(0.017, 4, 3), st, head, [Math.cos(ph) * Math.sin(th) * 1.01, Math.cos(th) * 1.01, Math.sin(ph) * Math.sin(th) * 1.01]); } }
