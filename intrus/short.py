@@ -30,9 +30,12 @@ FONT = "Inter"
 GRID_TOP, GRID_BOT = 320, 1390
 GRID_W, GRID_CX = 880, 500  # à gauche des boutons YouTube (like, commentaires)
 # (colonnes, lignes, difficulté, secondes de recherche, étiquette)
-LEVELS = [(4, 5, 1, 4.0, "EASY"), (5, 7, 1, 5.0, "EASY"), (6, 8, 2, 5.5, "MEDIUM"),
-          (7, 9, 2, 6.0, "HARD"), (8, 11, 3, 7.0, "IMPOSSIBLE")]
-REVEAL, SWIPE, END = 1.5, 0.35, 2.6
+# (colonnes, lignes, difficulté, secondes de recherche, « % qui réussissent »)
+# V2 (02/12, d'après les Shorts concurrents qui marchent) : ~20 s au total, niveau 1 évident (couleur)
+# pour accrocher tout de suite, difficulté qui monte vite, puis boucle sur la grille du niveau 1.
+LEVELS = [(3, 4, 0, 2.5, "90%"), (5, 7, 1, 3.0, "50%"), (6, 9, 2, 3.2, "20%"),
+          (7, 10, 2, 3.4, "5%"), (8, 12, 3, 3.8, "1%")]
+REVEAL, SWIPE, END = 0.8, 0.2, 1.6
 
 
 @dataclass
@@ -131,26 +134,34 @@ def draw_level(ctx, lv: Level, t_local: float, xoff: float = 0.0, cascade: bool 
         ctx.set_source_rgba(0.08, 0.06, 0.12, 0.55 * ease(reveal * 4))
         ctx.rectangle(0, GRID_TOP - 20, W, GRID_BOT - GRID_TOP + 40); ctx.fill()
         zmax = max(1.9, 330 / cs)  # la pièce révélée fait au moins ~330 px
-        z = 1 + (zmax - 1) * ease(reveal * 3.5) + 0.06 * math.sin(reveal * 14)
+        z = 1 + (zmax - 1) * ease(reveal * 6) + 0.06 * math.sin(reveal * 14)
         zc = cs * 0.62 * (zmax + 0.06)  # rayon max du zoom : on le garde dans la grille
         zx = min(max(ox, x0 + zc), x0 + cs * lv.cols - zc) if cs * lv.cols > 2 * zc else GRID_CX
         zy = min(max(oy, GRID_TOP + zc), GRID_BOT - zc)
-        m = ease(reveal * 3.5)
+        m = ease(reveal * 6)
         ctx.save(); ctx.translate(ox + (zx - ox) * m, oy + (zy - oy) * m); ctx.scale(z, z)
         rrect(ctx, -cs * 0.46, -cs * 0.46, cs * 0.92, cs * 0.92, cs * 0.14)
         ctx.set_source_rgb(1, 1, 1); ctx.fill()
         draw(ctx, cs * 0.8, lv.odd)
         ctx.new_path()
-        ctx.arc(0, 0, cs * 0.62, -math.pi / 2, -math.pi / 2 + 2 * math.pi * ease(reveal * 3))
+        ctx.arc(0, 0, cs * 0.62, -math.pi / 2, -math.pi / 2 + 2 * math.pi * ease(reveal * 5))
         ctx.set_source_rgb(1, 0.2, 0.25); ctx.set_line_width(cs * 0.09); ctx.stroke()
         ctx.restore()
 
 
+LEVEL_COLS = [(0.45, 1, 0.5), (1, 0.85, 0.25), (1, 0.6, 0.2), (1, 0.4, 0.3), (1, 0.25, 0.35)]
+
+
 def header(ctx, ep: Episode, i: int, lv: Level, t: float):
-    text(ctx, "FIND THE ODD ONE", W / 2, 150, 92, (1, 1, 1), outline=16)
-    col = {"EASY": (0.45, 1, 0.5), "MEDIUM": (1, 0.85, 0.25), "HARD": (1, 0.55, 0.2), "IMPOSSIBLE": (1, 0.3, 0.35)}[lv.label]
-    text(ctx, f"LEVEL {i + 1}/{len(ep.levels)} · {lv.label}", W / 2, 250, 62, col, outline=12)
-    text(ctx, f"#{ep.number}", W - 70, 80, 34, (1, 1, 1), outline=6, alpha=0.85)
+    text(ctx, "FIND THE ODD ONE", W / 2, 118, 88, (1, 1, 1), outline=16)
+    text(ctx, "ONLY 1% FIND ALL 5", W / 2, 186, 50, (1, 0.88, 0.2), outline=10)
+    text(ctx, f"LEVEL {i + 1} · {lv.label} PASS", W / 2, 262, 60, LEVEL_COLS[i], outline=12)
+    n = len(ep.levels)
+    for k in range(n):  # points de progression
+        x = W / 2 + (k - (n - 1) / 2) * 34
+        ctx.new_sub_path(); ctx.arc(x, 296, 9, 0, 2 * math.pi)
+        ctx.set_source_rgba(*(LEVEL_COLS[k] if k <= i else (1, 1, 1)), 1 if k <= i else 0.45); ctx.fill()
+    text(ctx, f"#{ep.number}", W - 70, 60, 30, (1, 1, 1), outline=6, alpha=0.85)
 
 
 def footer(ctx, lv: Level, t_local: float):
@@ -163,12 +174,20 @@ def footer(ctx, lv: Level, t_local: float):
         if bw * frac > 40:
             rrect(ctx, bx, by, bw * frac, bh, 20); ctx.set_source_rgb(*col); ctx.fill()
         n = math.ceil(left)
-        pulse = 1 + 0.25 * max(0, 1 - (n - left) * 5)
-        text(ctx, str(n), GRID_CX, 1580, 130 * pulse, col, outline=16)
+        pulse = 1 + 0.2 * max(0, 1 - (n - left) * 5)
+        text(ctx, str(n), GRID_CX, 1545, 90 * pulse, col, outline=12)
     else:
-        rv = t_local - lv.secs
-        s = ease(rv * 4)
-        text(ctx, "FOUND IT?", GRID_CX, 1560, 110 * (0.5 + 0.5 * s), (1, 1, 1), outline=16, alpha=s)
+        s = ease((t_local - lv.secs) * 6)
+        text(ctx, "FOUND IT?", GRID_CX, 1545, 90 * (0.6 + 0.4 * s), (1, 1, 1), outline=14, alpha=s)
+
+
+def background(ctx, rgb):
+    ctx.set_source_rgb(*rgb); ctx.paint()
+    ctx.set_source_rgba(1, 1, 1, 0.18)
+    for yy in range(0, H, 90):
+        for xx in range((yy // 90 % 2) * 45, W, 90):
+            ctx.arc(xx, yy, 6, 0, 2 * math.pi); ctx.new_sub_path()
+    ctx.fill()
 
 
 def render(ep: Episode, out: Path):
@@ -189,13 +208,7 @@ def render(ep: Episode, out: Path):
         tl = t - lv.t0
         if t >= end_t:
             i, lv, tl = len(ep.levels) - 1, ep.levels[-1], lv.secs + REVEAL - 0.001
-        ctx.set_source_rgb(*lv.bg); ctx.paint()
-        # fond : léger motif de points
-        ctx.set_source_rgba(1, 1, 1, 0.18)
-        for yy in range(0, H, 90):
-            for xx in range((yy // 90 % 2) * 45, W, 90):
-                ctx.arc(xx, yy, 6, 0, 2 * math.pi); ctx.new_sub_path()
-        ctx.fill()
+        background(ctx, (ep.levels[0] if t >= end_t else lv).bg)
         swipe_t = tl - lv.secs - REVEAL
         if t < end_t and swipe_t > 0 and i + 1 < len(ep.levels):
             # glissement vers le niveau suivant
@@ -205,24 +218,25 @@ def render(ep: Episode, out: Path):
             draw_level(ctx, nxt, 0.0, (1 - a) * W)
             header(ctx, ep, i, lv, t)
         else:
-            draw_level(ctx, lv, tl, cascade=(i == 0))
+            draw_level(ctx, lv, tl)
             header(ctx, ep, i, lv, t)
             if t < end_t:
                 footer(ctx, lv, tl)
-        if t < 2.2:  # accroche
-            a = 1 - ease((t - 1.7) * 2) if t > 1.7 else ease(t * 5)
-            ctx.save(); ctx.translate(GRID_CX, 860); ctx.rotate(-0.05); ctx.scale(0.7 + 0.3 * a, 0.7 + 0.3 * a)
-            rrect(ctx, -440, -95, 880, 160, 30); ctx.set_source_rgba(1, 0.85, 0.15, a); ctx.fill()
-            text(ctx, "ONLY 1% FIND ALL 5", 0, 18, 76, (0.12, 0.1, 0.18), alpha=a)
-            ctx.restore()
         if t >= end_t:
+            # fin : on revient sur la grille du niveau 1 (boucle sans coupure) avec l'appel à commenter
             e = t - end_t
-            a = ease(e * 3)
-            ctx.set_source_rgba(0.08, 0.06, 0.12, 0.75 * a); ctx.paint()
-            text(ctx, "HOW MANY", W / 2, 720, 120, (1, 1, 1), outline=16, alpha=a)
-            text(ctx, "DID YOU FIND?", W / 2, 850, 110, (1, 1, 1), outline=16, alpha=a)
-            text(ctx, "Comment your score /5", W / 2, 1000, 62, (1, 0.85, 0.2), outline=10, alpha=a)
-            text(ctx, "New puzzle every day", W / 2, 1120, 54, (0.8, 0.95, 1), outline=8, alpha=ease((e - 0.6) * 3))
+            a = ease(e * 5)
+            ctx.set_operator(0); ctx.paint(); ctx.set_operator(2)
+            background(ctx, ep.levels[0].bg)
+            draw_level(ctx, ep.levels[0], 0.0)
+            header(ctx, ep, 0, ep.levels[0], t)
+            ctx.set_source_rgba(0.08, 0.06, 0.12, 0.6 * a)
+            ctx.rectangle(0, GRID_TOP - 20, W, GRID_BOT - GRID_TOP + 40); ctx.fill()
+            text(ctx, "COMMENT", GRID_CX, 800, 130, (1, 0.88, 0.2), outline=18, alpha=a)
+            text(ctx, "YOUR LEVEL", GRID_CX, 940, 120, (1, 0.88, 0.2), outline=18, alpha=a)
+            dy = 12 * math.sin(e * 9)
+            ctx.move_to(GRID_CX - 60, 1010 + dy); ctx.line_to(GRID_CX + 60, 1010 + dy); ctx.line_to(GRID_CX, 1100 + dy)
+            ctx.close_path(); ctx.set_source_rgba(1, 0.88, 0.2, a); ctx.fill()
         proc.stdin.write(surf.get_data())
     proc.stdin.close()
     proc.wait()

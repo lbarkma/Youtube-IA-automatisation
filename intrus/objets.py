@@ -478,6 +478,11 @@ def make_pair(name: str, difficulty: int, rng: random.Random):
     """Renvoie (params normaux, params intrus, nom de la différence)."""
     base, _, muts = OBJETS[name]
     p = base(rng)
+    if difficulty == 0:  # niveau d'accroche : couleur franchement différente, repérable en 1 s
+        import colorsys
+        h, sat, v = colorsys.rgb_to_hsv(*p["col"])
+        h = (h + rng.choice([0.33, 0.5, 0.66])) % 1 if sat > 0.3 else rng.random()
+        return p, _set(p, col=colorsys.hsv_to_rgb(h, max(sat, 0.75), max(v, 0.85))), "autre couleur"
     cands = [m for m in muts if m[1] == difficulty] or sorted(muts, key=lambda m: abs(m[1] - difficulty))[:1]
     label, _, f = rng.choice(cands)
     return p, f(p, rng), label
