@@ -502,13 +502,8 @@
      "says": "L'ascenseur",
      "bg": "stairwell",
      "framing": "wide",
-     "chars": [
-      {
-       "role": "ceo",
-       "action": "shock",
-       "pos": "far_left"
-      }
-     ],
+     "chars": [],
+     "camera": "pan_left",
      "tag": "EXPULSION DANS 71 H"
     },
     {
@@ -518,13 +513,14 @@
      "chars": [
       {
        "role": "ceo",
-       "action": "run",
-       "pos": "right"
+       "action": "tired",
+       "pos": "center"
       }
      ],
      "fx": [
       "sweat"
      ],
+     "camera": "zoom_out",
      "tag": "EXPULSION DANS 71 H"
     }
    ],
@@ -683,6 +679,26 @@
        "pos": "center"
       }
      ],
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "ce que vous avez fait",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lina",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "laid_off",
+       "action": "cry",
+       "pos": "center"
+      }
+     ],
+     "focus": 1,
+     "camera": "zoom_in",
      "tag": "EXPULSION DANS 71 H"
     }
    ],
