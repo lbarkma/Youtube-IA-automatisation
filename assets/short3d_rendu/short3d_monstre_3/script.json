@@ -3,6 +3,110 @@
  "scenes": [],
  "short_scenes": [
   {
+   "narration": "Tu t'es réveillé dans le corps d'un père violent. Ta fille te dessine en monstre. Tu dois trois mille euros… et ce matin, on frappe à ta porte.",
+   "shots": [
+    {
+     "says": "Tu t'es réveillé",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "un père violent",
+     "bg": "slum_living",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "cower",
+       "pos": "far_left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "wreck",
+       "action": "angry",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "beer_cans",
+       "place": "ground"
+      }
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 2
+    },
+    {
+     "says": "Ta fille te dessine",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "kid_drawing",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "trois mille euros",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "debt_notebook",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "on frappe à ta porte",
+     "bg": "slum_entry_empty",
+     "framing": "closeup",
+     "chars": [],
+     "sfx": [
+      "pound"
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "père violent",
+    "monstre",
+    "trois mille euros"
+   ]
+  },
+  {
    "narration": "Tu ouvres. Trois hommes. Le plus grand tient une batte.",
    "shots": [
     {
@@ -143,8 +247,8 @@
    "shots": [
     {
      "says": "Ta femme serre",
-     "bg": "slum_living_clean",
-     "framing": "medium",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
      "chars": [
       {
        "role": "poor_mom",
@@ -185,7 +289,7 @@
       "exclamation"
      ],
      "camera": "shake",
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "10h00 · KARIM EST LÀ"
     }
    ],
@@ -199,7 +303,7 @@
    "shots": [
     {
      "says": "tu te mets devant elles",
-     "bg": "slum_living_clean",
+     "bg": "slum_kitchen_clean",
      "framing": "wide",
      "chars": [
       {
@@ -243,7 +347,7 @@
     },
     {
      "says": "Jusqu'au dernier euro",
-     "bg": "slum_living_clean",
+     "bg": "slum_kitchen_clean",
      "framing": "wide",
      "chars": [
       {
@@ -254,7 +358,7 @@
       {
        "role": "creditor",
        "action": "think",
-       "pos": "right"
+       "pos": "far_right"
       }
      ],
      "mood": "gloomy",
@@ -332,7 +436,7 @@
     {
      "says": "Il frappe la batte",
      "bg": "slum_entry",
-     "framing": "medium",
+     "framing": "wide",
      "chars": [
       {
        "role": "creditor",
@@ -360,7 +464,7 @@
     {
      "says": "La porte claque",
      "bg": "slum_entry_empty",
-     "framing": "wide",
+     "framing": "medium",
      "chars": [],
      "sfx": [
       "pound"
@@ -371,9 +475,14 @@
     },
     {
      "says": "La petite sort",
-     "bg": "slum_living_clean",
+     "bg": "slum_kitchen_clean",
      "framing": "wide",
      "chars": [
+      {
+       "role": "poor_mom",
+       "action": "idle",
+       "pos": "far_right"
+      },
       {
        "role": "thin_girl",
        "action": "walk",
@@ -392,7 +501,7 @@
     },
     {
      "says": "et prend ta main",
-     "bg": "slum_living_clean",
+     "bg": "slum_kitchen_clean",
      "framing": "medium",
      "chars": [
       {
@@ -828,7 +937,7 @@
     {
      "says": "tu passes devant le bar",
      "bg": "bar_front",
-     "framing": "wide",
+     "framing": "medium",
      "chars": [
       {
        "role": "hero_work",
@@ -838,7 +947,7 @@
       }
      ],
      "camera": "pan_left",
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €"
     }
    ],
@@ -864,11 +973,11 @@
       {
        "role": "barfly2",
        "action": "laugh",
-       "pos": "right",
+       "pos": "center",
        "holding": "beer_glass"
       }
      ],
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €",
      "focus": 0
     },
@@ -884,7 +993,7 @@
       }
      ],
      "camera": "zoom_in",
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €"
     }
    ],
@@ -910,7 +1019,7 @@
       "sweat"
      ],
      "camera": "shake",
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €"
     },
     {
@@ -930,7 +1039,7 @@
        "holding": "beer_glass"
       }
      ],
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €",
      "focus": 0
     }
@@ -955,7 +1064,7 @@
       }
      ],
      "camera": "zoom_in",
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €"
     },
     {
@@ -969,7 +1078,7 @@
       }
      ],
      "thought": "?",
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €"
     },
     {
@@ -991,7 +1100,7 @@
      ],
      "thought": "?",
      "camera": "zoom_in",
-     "mood": "night",
+     "mood": "gloomy",
      "tag": "JOUR 2 · 2 844 €"
     }
    ],
@@ -1001,7 +1110,7 @@
    ]
   }
  ],
- "youtube_title": "Tu te réveilles dans le corps d'un monstre (partie 3)",
+ "youtube_title": "Le monstre, partie 3 : tu te réveilles dans le corps d'un monstre",
  "youtube_description": "",
  "tags": [
   "et si",
@@ -1014,7 +1123,7 @@
   "animation 3D",
   "ifstorm"
  ],
- "short_title": "Il lève sa batte sur toi 😨 (Le monstre, partie 3) #Shorts",
+ "short_title": "Le monstre, partie 3 : il lève sa batte sur toi 😨 #Shorts",
  "thumbnail_text": "7 JOURS",
  "thumbnail_thoughts": [
   "?!"
