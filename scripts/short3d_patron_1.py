@@ -100,7 +100,7 @@ scenes = [
         S("ce que vous avez fait", "landing", "medium", [LINA("cower", pos="left"), JUL("cry", pos="center")], focus=1, camera="zoom_in", tag=EXP71),
     ], ["Julien", "ce que vous avez fait"]),
     ("Toi : « Je viens te rendre ton poste. »", [
-        S("Je viens", "landing", "medium", [ME("talk", pos="right")], camera="zoom_in", tag=EXP71),
+        S("Je viens", "landing", "wide", [ME("talk", pos="right")], camera="zoom_in", tag=EXP71),
     ], ["ton poste"]),
     ("« [H:amer] Et les trente-neuf autres ? »", [
         S("Et les", "landing", "closeup", [JUL("angry", pos="center")], tag=EXP71),
