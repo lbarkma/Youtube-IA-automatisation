@@ -1,2 +1,2 @@
-short3d_monstre_2
-# 01/12 Le monstre partie 2 : voix apeurée, sans titre incrusté, compte à rebours
+short3d_patron_1
+# 02/12 Le patron tyran partie 1 : tu es mort, réveillé dans le corps du patron qui a viré 40 personnes avant Noël

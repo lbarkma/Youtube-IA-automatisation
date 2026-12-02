@@ -4,13 +4,14 @@
 //   room: {w, d, h} (la caméra reste dedans), sky: [matériaux des fenêtres], outdoor, wheel (volant…) }
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, patternTex, rnd, tr } from './core.js';
 import { makeProp } from './props.js';
+import { SETS_PATRON, SET_ALIASES_PATRON, ALIAS_VARIANT_PATRON } from './sets_patron.js';
 
 const SLOT_X = { far_left: -1.5, left: -0.75, center: 0, right: 0.75, far_right: 1.5 };
-function slots(z = 0, spread = 1, zs = {}) { const o = {}; for (const k in SLOT_X) o[k] = [SLOT_X[k] * spread, zs[k] ?? z]; return o; }
-function put(g, name, pos, rotY = 0, label = '', scale = 1) { const p = makeProp(name, label); p.position.set(...pos); p.rotation.y = rotY; p.scale.setScalar(scale); g.add(p); return p; }
+export function slots(z = 0, spread = 1, zs = {}) { const o = {}; for (const k in SLOT_X) o[k] = [SLOT_X[k] * spread, zs[k] ?? z]; return o; }
+export function put(g, name, pos, rotY = 0, label = '', scale = 1) { const p = makeProp(name, label); p.position.set(...pos); p.rotation.y = rotY; p.scale.setScalar(scale); g.add(p); return p; }
 
 /** Pièce fermée : sol, 4 murs, plafond, fenêtres (ciel selon l'ambiance), plinthes. */
-function room(g, { w = 6, d = 5, h = 2.8, wall = '#e8d8c0', wall2, floor = ['planks', '#b8885a', '#9a6e46'], ceiling = '#f4f0e8', windows = [], lamp = true } = {}) {
+export function room(g, { w = 6, d = 5, h = 2.8, wall = '#e8d8c0', wall2, floor = ['planks', '#b8885a', '#9a6e46'], ceiling = '#f4f0e8', windows = [], lamp = true } = {}) {
   const fl = patternTex(floor[0], floor[1], floor[2], [w / 1.5, d / 1.5]);
   mesh(new THREE.PlaneGeometry(w, d), toon('#ffffff', { map: fl, cache: false }), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
   mesh(new THREE.PlaneGeometry(w, d), toon(ceiling), g, [0, h, 0], [Math.PI / 2, 0, 0]);
@@ -38,7 +39,7 @@ function room(g, { w = 6, d = 5, h = 2.8, wall = '#e8d8c0', wall2, floor = ['pla
 }
 
 /** Saleté : taches d'humidité, papier peint décollé, fissure, moisissure dans les coins (logements insalubres). */
-function grime(g, R, seed = 1) {
+export function grime(g, R, seed = 1) {
   const r = rnd(seed); const { w, d, h } = R;
   const stainTex = canvasTex(128, 128, (c) => { const gr = c.createRadialGradient(64, 64, 8, 64, 64, 64); gr.addColorStop(0, 'rgba(90,72,40,0.65)'); gr.addColorStop(0.7, 'rgba(110,90,50,0.35)'); gr.addColorStop(1, 'rgba(110,90,50,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); });
   const sm = basic('#fff', { map: stainTex, transparent: true, depthWrite: false });
@@ -469,6 +470,8 @@ export const SET_ALIASES = {
 export const ALIAS_VARIANT = { slum_living_clean: 5, slum_kitchen_clean: 5, slum_bathroom_shower: 5, slum_entry_empty: 6, snow: 1, beach: 2, forest: 3, city_night: 2, bedroom_night: 1 };
 export const ALIAS_MOOD = { city_night: 'night', bedroom_night: 'night', dark_room: 'lamp', red_alert: 'danger', dark: 'night' };
 export const STUDIO_COLOR = { black: '#0a0a10', red_alert: '#7a0a0a', blue_rays: '#1a3a9a', rays: '#e8a01a', dark: '#1a1a2a', plain: '#5a6ad8', space: '#0a0a24', earth: '#0a0a24', ocean: '#1a5aa8' };
+
+Object.assign(SETS, SETS_PATRON); Object.assign(SET_ALIASES, SET_ALIASES_PATRON); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_PATRON);   // série « Le patron tyran » (02/12)
 
 export function buildSet(name, variant) {
   const g = new THREE.Group();

@@ -23,7 +23,13 @@
   "slum_entry",
   "pitch",
   "front_door",
-  "bridge"
+  "bridge",
+  "penthouse",
+  "open_office",
+  "cite",
+  "stairwell",
+  "landing",
+  "flat_moving"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -87,7 +93,15 @@
   "stade",
   "porche",
   "porte_maison",
-  "perron"
+  "perron",
+  "penthouse_dawn",
+  "open_office_nadia",
+  "open_space",
+  "stairwell_top",
+  "palier",
+  "appartement_cartons",
+  "flat_moving_tree",
+  "cite_nuit"
  ],
  "roles": [
   "hero",
@@ -121,7 +135,11 @@
   "thin_girl",
   "creditor",
   "cashier",
-  "snowplow"
+  "snowplow",
+  "ceo",
+  "assistant",
+  "laid_off",
+  "lina"
  ],
  "role_aliases": [
   "crush",
@@ -267,7 +285,20 @@
   "mop_bucket",
   "mop",
   "plate_tomato",
-  "plate_empty"
+  "plate_empty",
+  "phone_hate",
+  "phone_board",
+  "laptop_mail",
+  "julien_letter",
+  "eviction_notice",
+  "letter_stack",
+  "office_box",
+  "family_photo",
+  "tree_drawing",
+  "xmas_tree_bare",
+  "moving_boxes",
+  "gold_watch",
+  "champagne"
  ],
  "prop_aliases": [
   "telephone",
@@ -376,6 +407,26 @@
   "bucket",
   "serpilliere",
   "tomate_coupee",
-  "assiette_vide"
+  "assiette_vide",
+  "messages",
+  "telephone_haine",
+  "sms_conseil",
+  "conseil",
+  "mail",
+  "email",
+  "lettre_julien",
+  "lettre_froissee",
+  "expulsion",
+  "avis_expulsion",
+  "lettres",
+  "carton_bureau",
+  "photo_famille",
+  "dessin_sapin",
+  "sapin",
+  "christmas_tree",
+  "cartons",
+  "demenagement",
+  "montre_or",
+  "rolex"
  ]
 }

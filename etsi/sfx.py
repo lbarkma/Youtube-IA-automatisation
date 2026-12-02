@@ -60,13 +60,14 @@ SYNTH = { # name: (duration, expression)  t=time
  'shower': (2.5, "(random(0)*2-1)*0.55*(0.85+0.15*sin(2*PI*3*t))"),   # douche qui coule (01/12)
  'scrape': (0.9, "(random(0)*2-1)*0.7*gt(sin(2*PI*2.2*t),0.2)*sin(PI*t/0.9)"),   # rasoir sur la barbe
  'pound': (1.3, "(sin(2*PI*(70-30*mod(t,0.42))*t)*0.9+(random(0)*2-1)*0.5)*exp(-mod(t,0.42)*16)*lt(t,1.26)"),   # 3 gros coups dans la porte
+ 'vibrate': (1.0, "sin(2*PI*150*t)*0.7*(0.6+0.4*sin(2*PI*30*t))*lt(mod(t,0.5),0.38)"),   # téléphone qui vibre (02/12)
  'crunch': (0.35, "(random(0)*2-1)*(0.5+0.5*(2*gt(sin(2*PI*40*t),0)-1))*exp(-t*6)"),
 }
 FILTERS = {"whoosh": "highpass=f=400,lowpass=f=4000", "wind": "lowpass=f=900", "splash": "highpass=f=800",
            "boom": "lowpass=f=600", "sizzle": "highpass=f=2500,lowpass=f=9000", "rain_amb": "highpass=f=300,lowpass=f=3000", "fridge": "lowpass=f=300", "crack": "bandpass=f=2000", "rustle": "bandpass=f=3000", "growl": "lowpass=f=400", "scratch": "bandpass=f=2500", "drumroll": "lowpass=f=1500", "crunch": "bandpass=f=1800", "shutter": "highpass=f=1500", "cheer_crowd": "bandpass=f=1200", "doorbell": "lowpass=f=4000", "shower": "highpass=f=600,lowpass=f=6000", "scrape": "bandpass=f=3500", "pound": "lowpass=f=500"}
 
 ACTION_SFX = {"shock": "pop", "surprised": "pop", "scared": "heartbeat", "laugh": "laugh", "jump": "boing",
-              "celebrate": "sparkle", "cheer": "cheer_crowd", "kiss": "kiss", "give": "rustle", "fall": "fall", "run": "run", "walk": "footsteps",
+              "celebrate": "sparkle", "cheer": "cheer_crowd", "kiss": "kiss", "give": "rustle", "give_cold": "rustle", "fall": "fall", "run": "run", "walk": "footsteps",
               "fly": "wind", "float": "magic", "phone": "notif", "type": "type", "play": "game", "eat": "crunch",
               "drink": "gulp", "cry": "sad", "sad": "sad", "angry": "impact", "love": "kiss", "facepalm": "thud",
               "push": "thud", "clap": "pop", "shrink": "fall", "grow": "rise", "sneak": "tick", "idea": "ding", "snap": "pop", "cook": "sizzle", "crack": "crack", "place": "clink", "devour": "clink", "carry": "rustle", "pack": "rustle"}
@@ -80,7 +81,9 @@ ITEM_SFX = {"bus": "horn", "car": "horn", "money": "cash", "coin": "cash", "phon
             "shopping_bag": "rustle", "duffel_bag": "rustle", "coins": "cash",
             "phone_notes": "notif", "phone_rec": "shutter", "torn_note": "rustle", "party_flyer": "rustle", "football": "thud",
             "drain_black": "shower", "razor_foam": "scrape", "kid_drawing": "rustle", "debt_notebook": "rustle", "mop_bucket": "splash",
-            "plate_tomato": "clink", "plate_empty": "clink"}
+            "plate_tomato": "clink", "plate_empty": "clink",
+            "phone_hate": "vibrate", "phone_board": "vibrate", "laptop_mail": "type", "julien_letter": "rustle", "eviction_notice": "rustle",
+            "letter_stack": "rustle", "office_box": "thud", "tree_drawing": "rustle", "gold_watch": "tick", "moving_boxes": "thud", "family_photo": "rustle"}
 VOL = {"whoosh": .35, "whoosh2": .3, "footsteps": .35, "run": .4, "wind": .35, "tick": .5, "heartbeat": .6,
        "type": .4, "alarm": .35, "boom": .55, "impact": .55, "horn": .4,
        "flatline": .5, "sizzle": .35, "rain_amb": .3, "fridge": .35, "growl": .7, "rustle": .35, "shower": .35, "pound": .8}
