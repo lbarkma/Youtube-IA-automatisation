@@ -91,6 +91,17 @@
    "video_id": "gWfTLtrOGAQ",
    "title": "Your Childhood Called... Name This Song 🎮 | RuleBall Ep. 9",
    "melody": "nokia"
+  },
+  {
+   "ep": 10,
+   "date": "2026-12-02",
+   "slot": 2,
+   "format": "colors",
+   "rule": "4-speed",
+   "seed": 10089,
+   "video_id": "VtRaoOF6WZ0",
+   "title": "Every Bounce Plays A Note... Name The Song! 🎵 | RuleBall Ep. 10",
+   "melody": "we_wish_you"
   }
  ]
 }
