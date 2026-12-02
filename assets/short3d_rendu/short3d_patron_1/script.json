@@ -149,20 +149,6 @@
      "tag": "NOËL DANS 5 JOURS"
     },
     {
-     "says": "Ordure",
-     "bg": "penthouse",
-     "framing": "insert",
-     "chars": [],
-     "items": [
-      {
-       "name": "phone_hate",
-       "place": "big"
-      }
-     ],
-     "camera": "zoom_in",
-     "tag": "NOËL DANS 5 JOURS"
-    },
-    {
      "says": "Joyeux Noël",
      "bg": "penthouse",
      "framing": "closeup",
@@ -716,17 +702,12 @@
      "framing": "medium",
      "chars": [
       {
-       "role": "laid_off",
-       "action": "sad",
-       "pos": "center"
-      },
-      {
        "role": "ceo",
        "action": "talk",
        "pos": "right"
       }
      ],
-     "focus": 1,
+     "camera": "zoom_in",
      "tag": "EXPULSION DANS 71 H"
     }
    ],
