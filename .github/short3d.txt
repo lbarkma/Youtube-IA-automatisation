@@ -1,2 +1,2 @@
 short3d_monstre_3
-# 02/12 : rappel de début + titre « partie 3 »
+# 02/12 : rappel + cadrages figés (le décalage changeait les plans)

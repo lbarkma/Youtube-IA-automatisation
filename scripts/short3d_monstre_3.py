@@ -34,7 +34,7 @@ scenes = [
     # RAPPEL (retour de Bryan 02/12) : qui tombe sur la partie 3 sans avoir vu la 1 et la 2 doit comprendre en 8 s.
     ("Tu t'es réveillé dans le corps d'un père violent. Ta fille te dessine en monstre. Tu dois trois mille euros… et ce matin, on frappe à ta porte.", [
         S("Tu t'es réveillé", "slum_bedroom", "medium", [OLD("lie_awake")], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
-        S("un père violent", "slum_living", "wide", [MOM("cower", pos="far_left"), KID("cower", pos="left"), OLD("angry", pos="right")], items=[{"name": "beer_cans", "place": "ground"}], camera="shake", mood="gloomy", tag=K, focus=2),
+        S("un père violent", "slum_bedroom", "wide", [OLD("angry", pos="left"), MOM("shield", pos="right"), KID("cower", pos="far_right")], items=[{"name": "beer_cans", "place": "ground"}], fx=["exclamation"], camera="shake", mood="gloomy", tag=K, focus=0),
         S("Ta fille te dessine", "slum_kitchen_clean", "insert", [], items=[{"name": "kid_drawing", "place": "big"}], camera="zoom_in", mood="gloomy", tag=K),
         S("trois mille euros", "slum_bedroom", "insert", [], items=[{"name": "debt_notebook", "place": "big"}], camera="zoom_in", mood="gloomy", tag=K),
         S("on frappe à ta porte", "slum_entry_empty", "closeup", [], sfx=["pound"], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
@@ -53,7 +53,7 @@ scenes = [
     ], ["qui brille", "surpris"]),
     ("Ta femme serre la petite contre elle. Avant, ce corps aurait hurlé, frappé, tout cassé.", [
         S("Ta femme serre", "slum_kitchen_clean", "wide", [MOM("shield", pos="left"), KID("cower", pos="right")], fx=["sweat"], mood="gloomy", tag=K, focus=1),
-        S("Avant, ce corps", "slum_living", "wide", [C("wreck", "angry", pos="center")], items=[{"name": "beer_cans", "place": "ground"}], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
+        S("Avant, ce corps", "slum_living", "medium", [C("wreck", "angry", pos="center")], items=[{"name": "beer_cans", "place": "ground"}], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
     ], ["serre la petite", "tout cassé"]),
     ("Toi, tu te mets devant elles et tu dis calmement : « Je n'ai pas l'argent. Mais je te rendrai tout. Jusqu'au dernier euro. »", [
         S("tu te mets devant elles", "slum_kitchen_clean", "wide", [MOM("cower", pos="far_left"), KID("cower", pos="left"), ME("shield", pos="center"), KARIM("angry", pos="right")], mood="gloomy", tag=K, focus=2),
@@ -89,7 +89,7 @@ scenes = [
     ("Le soir, tes mains sont en sang. Un vieux collègue te tend sa gourde : « [V] Tiens bon, mon grand. »", [
         S("tes mains sont en sang", "construction_site", "insert", [], items=[{"name": "hands_blood", "place": "big"}], camera="zoom_in", mood="sunset", tag=J1),
         S("Un vieux collègue", "construction_site", "wide", [C("old_worker", "give", pos="right", holding="canteen"), WORK("sad", pos="left")], mood="sunset", tag=J1, focus=0),
-        S("Tiens bon", "construction_site", "closeup", [C("old_worker", "idle")], mood="sunset", tag=J1),
+        S("Tiens bon", "construction_site", "closeup", [C("old_worker", "idle")], mood="sunset", camera="zoom_out", tag=J1),
     ], ["en sang", "Tiens bon"]),
     ("Quatre-vingts euros. Tu en gardes deux… pour une petite brioche dorée.", [
         S("Quatre-vingts euros", "construction_site", "insert", [], items=[{"name": "money_80", "place": "big"}], camera="zoom_in", mood="sunset", tag=J1B),
