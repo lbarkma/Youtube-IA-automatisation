@@ -28,7 +28,17 @@ TH2 = lambda a="idle", **k: C("thug2", a, **k)  # noqa: E731
 # compteur d'enjeu visible en permanence
 K, J7, J1, J1B, J2 = "10h00 · KARIM EST LÀ", "7 JOURS · 3 000 €", "JOUR 1 · 3 000 €", "JOUR 1 · 2 922 €", "JOUR 2 · 2 844 €"
 
+OLD = lambda a="idle", **k: C("wreck", a, **k)  # noqa: E731  le monstre d'avant (sale)
+
 scenes = [
+    # RAPPEL (retour de Bryan 02/12) : qui tombe sur la partie 3 sans avoir vu la 1 et la 2 doit comprendre en 8 s.
+    ("Tu t'es réveillé dans le corps d'un père violent. Ta fille te dessine en monstre. Tu dois trois mille euros… et ce matin, on frappe à ta porte.", [
+        S("Tu t'es réveillé", "slum_bedroom", "medium", [OLD("lie_awake")], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
+        S("un père violent", "slum_living", "wide", [MOM("cower", pos="far_left"), KID("cower", pos="left"), OLD("angry", pos="right")], items=[{"name": "beer_cans", "place": "ground"}], camera="shake", mood="gloomy", tag=K, focus=2),
+        S("Ta fille te dessine", "slum_kitchen_clean", "insert", [], items=[{"name": "kid_drawing", "place": "big"}], camera="zoom_in", mood="gloomy", tag=K),
+        S("trois mille euros", "slum_bedroom", "insert", [], items=[{"name": "debt_notebook", "place": "big"}], camera="zoom_in", mood="gloomy", tag=K),
+        S("on frappe à ta porte", "slum_entry_empty", "closeup", [], sfx=["pound"], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
+    ], ["père violent", "monstre", "trois mille euros"]),
     ("Tu ouvres. Trois hommes. Le plus grand tient une batte.", [
         S("Tu ouvres", "slum_entry_empty", "wide", [TH1("point", pos="left", holding="baseball_bat"), KARIM("angry", pos="center"), TH2("angry", pos="right")], sfx=["pound"], camera="shake", mood="gloomy", tag=K, focus=0),
         S("Le plus grand", "slum_entry_empty", "medium", [TH1("point", holding="baseball_bat")], fx=["exclamation"], camera="zoom_in", mood="gloomy", tag=K),
@@ -119,10 +129,10 @@ script = {
     "question": question,
     "scenes": [],
     "short_scenes": [{"narration": n, "shots": sh, "keywords": kw} for n, sh, kw in scenes],
-    "youtube_title": "Tu te réveilles dans le corps d'un monstre (partie 3)",
+    "youtube_title": "Le monstre, partie 3 : tu te réveilles dans le corps d'un monstre",
     "youtube_description": "",
     "tags": ["et si", "réincarnation", "deuxième chance", "histoire", "émotion", "famille", "partie 3", "animation 3D", "ifstorm"],
-    "short_title": "Il lève sa batte sur toi 😨 (Le monstre, partie 3) #Shorts",
+    "short_title": "Le monstre, partie 3 : il lève sa batte sur toi 😨 #Shorts",
     "thumbnail_text": "7 JOURS",
     "thumbnail_thoughts": ["?!"],
     "thumbnail_prompt": "Toon-shaded 3D night street in front of a bar with a pink neon sign, no text.",
