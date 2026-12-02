@@ -80,6 +80,17 @@
    "video_id": "IVGaJaarxdg",
    "title": "Is It Too Early For This Song? 🎄 | RuleBall Ep. 8",
    "melody": "jingle_bells"
+  },
+  {
+   "ep": 9,
+   "date": "2026-12-02",
+   "slot": 1,
+   "format": "multiply",
+   "rule": "two-gap",
+   "seed": 9135,
+   "video_id": "gWfTLtrOGAQ",
+   "title": "Your Childhood Called... Name This Song 🎮 | RuleBall Ep. 9",
+   "melody": "nokia"
   }
  ]
 }
