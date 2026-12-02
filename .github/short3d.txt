@@ -1,2 +1,2 @@
 short3d_patron_1
-# 02/12 Le patron tyran partie 1 : tu es mort, réveillé dans le corps du patron qui a viré 40 personnes avant Noël
+# 02/12 Le patron tyran partie 1 : v2 (ascenseur en panne visible, escalier, Julien moins statique, raie retirée)

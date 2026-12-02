@@ -246,7 +246,6 @@ export function makeChar(spec, idx) {
     mesh(new THREE.SphereGeometry(1.06, 40, 24, 0, Math.PI * 2, 0, 1.0), hairMat, head, [0, 0.06, -0.1], [-0.45, 0, 0]);
     mesh(cap(0.22, 0.6, 6, 12), hairMat, head, [0.05, 0.9, 0.3], [Math.PI / 2 - 0.25, 0, -0.1], [1.7, 1, 0.45]);   // houppe vers l'arrière
     for (const s2 of [-1, 1]) mesh(sph(0.3, 12, 10), charMat(R.templeColor || R.hairColor), head, [s2 * 0.93, 0.25, -0.15], [0, 0, 0], [0.45, 0.8, 1]);   // tempes grises
-    mesh(box(0.04, 0.02, 0.6), basic('#d8c8b0'), head, [-0.35, 1.0, 0.2], [0.35, 0, 0]);   // raie
   } else if (H === 'bald') {
     for (const s of [-1, 1]) mesh(sph(0.32, 12, 10), hairMat, head, [s * 0.95, 0.0, -0.25], [0, 0, 0], [0.5, 0.9, 1]);
   }

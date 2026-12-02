@@ -80,8 +80,8 @@ scenes = [
     ], ["avis d'expulsion", "à midi"]),
     ("Tu cours jusqu'à sa cité. L'ascenseur est en panne. Neuf étages.", [
         S("Tu cours", "cite", "wide", [ME("run", pos="center", move="enter_left")], fx=["snow"], tag=EXP71),
-        S("L'ascenseur", "stairwell", "wide", [ME("shock", pos="far_left")], tag=EXP71),
-        S("Neuf étages", "stairwell_top", "medium", [ME("run", pos="right")], fx=["sweat"], tag=EXP71),
+        S("L'ascenseur", "stairwell", "wide", [], camera="pan_left", tag=EXP71),
+        S("Neuf étages", "stairwell_top", "medium", [ME("tired", pos="center")], fx=["sweat"], camera="zoom_out", tag=EXP71),
     ], ["cité", "Neuf étages"]),
     ("Une petite fille ouvre, un dessin de sapin à la main.", [
         S("Une petite fille", "landing", "wide", [LINA("idle", pos="center"), ME("tired", pos="right")], sfx=["door"], focus=0, tag=EXP71),
@@ -98,6 +98,7 @@ scenes = [
     ("Julien arrive : « [H:brise] Vous êtes venu voir ce que vous avez fait ? »", [
         S("Julien arrive", "landing", "wide", [JUL("walk", pos="center"), LINA("cower", pos="left"), ME("idle", pos="right")], focus=0, tag=EXP71),
         S("Vous êtes venu", "landing", "closeup", [JUL("cry", pos="center")], tag=EXP71),
+        S("ce que vous avez fait", "landing", "medium", [LINA("cower", pos="left"), JUL("cry", pos="center")], focus=1, camera="zoom_in", tag=EXP71),
     ], ["Julien", "ce que vous avez fait"]),
     ("Toi : « Je viens te rendre ton poste. »", [
         S("Je viens", "landing", "medium", [JUL("sad", pos="center"), ME("talk", pos="right")], focus=1, tag=EXP71),
