@@ -23,7 +23,8 @@
   "slum_entry",
   "pitch",
   "front_door",
-  "bridge"
+  "bridge",
+  "school_toilets"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -81,6 +82,9 @@
   "magasin",
   "shop",
   "store",
+  "toilettes",
+  "toilets",
+  "wc_college",
   "pont",
   "terrain",
   "foot",
@@ -121,7 +125,12 @@
   "thin_girl",
   "creditor",
   "cashier",
-  "snowplow"
+  "snowplow",
+  "lucas",
+  "dylan",
+  "kevin",
+  "sami",
+  "nurse_mom"
  ],
  "role_aliases": [
   "crush",
@@ -267,7 +276,13 @@
   "mop_bucket",
   "mop",
   "plate_tomato",
-  "plate_empty"
+  "plate_empty",
+  "phone_threats",
+  "desk_carved",
+  "arm_bruises",
+  "mom_note",
+  "phone_rec_toilets",
+  "locker_dented"
  ],
  "prop_aliases": [
   "telephone",
@@ -376,6 +391,19 @@
   "bucket",
   "serpilliere",
   "tomate_coupee",
-  "assiette_vide"
+  "assiette_vide",
+  "menaces",
+  "messages",
+  "threats",
+  "table_gravee",
+  "gravure",
+  "bleus",
+  "bruises",
+  "bras",
+  "mot_maman",
+  "lettre_maman",
+  "filme_toilettes",
+  "casier",
+  "locker"
  ]
 }

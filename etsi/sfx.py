@@ -80,7 +80,8 @@ ITEM_SFX = {"bus": "horn", "car": "horn", "money": "cash", "coin": "cash", "phon
             "shopping_bag": "rustle", "duffel_bag": "rustle", "coins": "cash",
             "phone_notes": "notif", "phone_rec": "shutter", "torn_note": "rustle", "party_flyer": "rustle", "football": "thud",
             "drain_black": "shower", "razor_foam": "scrape", "kid_drawing": "rustle", "debt_notebook": "rustle", "mop_bucket": "splash",
-            "plate_tomato": "clink", "plate_empty": "clink"}
+            "plate_tomato": "clink", "plate_empty": "clink",
+            "phone_threats": "notif", "phone_rec_toilets": "shutter", "mom_note": "rustle", "desk_carved": "scratch", "locker_dented": "thud"}
 VOL = {"whoosh": .35, "whoosh2": .3, "footsteps": .35, "run": .4, "wind": .35, "tick": .5, "heartbeat": .6,
        "type": .4, "alarm": .35, "boom": .55, "impact": .55, "horn": .4,
        "flatline": .5, "sizzle": .35, "rain_amb": .3, "fridge": .35, "growl": .7, "rustle": .35, "shower": .35, "pound": .8}

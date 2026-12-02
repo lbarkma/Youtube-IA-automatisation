@@ -260,7 +260,7 @@ function animate(B, t) {
   for (const p of items) {
     const b = p.userData.base, k = p.userData.k, pl = p.userData.place;
     if (pl === 'above_head' || pl === 'float') p.position.set(b.x, 2.2 + Math.sin(T * 2 + k) * 0.06, b.z);
-    else if (pl === 'pop' || pl === 'big') { const s = easeBack(clamp(TS * 3)) * (pl === 'big' ? 3 : 2); p.scale.setScalar(s); p.position.set(b.x, 1.1, b.z + 0.7); p.rotation.y = Math.sin(T * 1.5) * 0.4; if (p.userData.flat) p.rotation.x = 1.3; }   // objet plat (copie, lettre) redressé face caméra
+    else if (pl === 'pop' || pl === 'big') { const s = easeBack(clamp(TS * 3)) * (pl === 'big' ? 3 * (p.userData.bigScale || 1) : 2); p.scale.setScalar(s); p.position.set(b.x, 1.1 - (pl === 'big' ? (p.userData.bigDrop || 0) : 0), b.z + 0.7); p.rotation.y = Math.sin(T * 1.5) * (p.userData.bigSwing ?? 0.4); if (p.userData.flat) p.rotation.x = 1.3; }   // objet plat (copie, lettre) redressé face caméra
     else if (pl === 'rise') p.position.set(b.x, lerp(0.2, 2.2, ease(U)), b.z + 0.4);
     else if (pl === 'fall') p.position.set(b.x, Math.max(0, 3 - TS * 4), b.z + 0.4);
     else if (pl === 'orbit') { const a = T * 2 + k * 2; p.position.set(b.x + Math.cos(a) * 0.7, 1.6, b.z + Math.sin(a) * 0.7); }
