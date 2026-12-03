@@ -26,14 +26,14 @@ CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  
 PUBLISH_HOUR_UTC = 17   # 18 h à Paris (heure d'hiver), midi sur la côte Est des États-Unis
 WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on accepte 4 h après l'heure
 
-TITLES = [
-    "Find The Odd One Out! Only 1% Find All 5",
+TITLES = [  # titres « défi » : le meilleur épisode (ép. 2, 63 % regardé) = « Level 5 Is Impossible »
     "Can You Spot The Odd One? Level 5 Is Impossible",
-    "Find The Different One In 5 Seconds!",
-    "Spot The Odd One Out... If You Can",
-    "99% Fail Level 5! Find The Odd One",
-    "Only Geniuses Find All 5 Odd Ones",
-    "How Fast Can You Find The Odd One?",
+    "Level 5 Is Impossible! Find The Odd One Out",
+    "Nobody Passes Level 5... Can You?",
+    "Can You Beat Level 5? Find The Odd One",
+    "Level 5 Broke My Brain! Spot The Odd One",
+    "I Bet You Can't Pass Level 5",
+    "Only 1% Reach Level 5! Find The Odd One",
 ]
 TAGS = ["find the odd one out", "odd one out", "spot the difference", "puzzle", "brain teaser",
         "find the difference", "eye test", "quiz", "shorts"]
@@ -61,9 +61,9 @@ def seed_for(episode: int) -> int:
 def metadata(episode: int, ep) -> tuple[str, str]:
     title = f"{TITLES[(episode - 1) % len(TITLES)]} #{episode}"
     names = ", ".join(lv.obj for lv in ep.levels)
-    desc = ("5 levels, 5 seconds each. Can you find the odd one out before the timer hits 0?\n"
+    desc = ("5 levels, each one harder. Level 5 is impossible... can you beat it?\n"
             f"Today: {names}.\n\n"
-            "Comment your score out of 5 and follow for a new puzzle every day!\n\n"
+            "Comment your level and follow for a new puzzle every day!\n\n"
             "#shorts #puzzle #oddoneout #braintest")
     return title[:100], desc
 
