@@ -104,7 +104,7 @@ def search(episode: int, out: Path, py: str, tries: int = 8) -> dict:
     r = best[0]
     plan = dict(r["plan"], outcomes=r["outcomes"], hits=r["hits"], episode=episode)
     (out / "plan.json").write_text(json.dumps(plan))
-    return plan
+    return json.loads((out / "plan.json").read_text())  # clés en texte, comme lu plus tard par les autres étapes
 
 
 RES = 540
