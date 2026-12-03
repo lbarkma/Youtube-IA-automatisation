@@ -1,7 +1,8 @@
 // Réalisation : transforme le SPEC (mêmes plans AnimShot que le moteur 2D) en images 3D.
 // window.render(t) dessine l'image à l'instant t. window.LIBRARY liste ce que le moteur sait dessiner.
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
-import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash } from './core.js';
+import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
+import { makePost, DOF } from './post.js';
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
 import { makeProp, PROPS, PROP_ALIASES } from './props.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
@@ -16,6 +17,12 @@ renderer.domElement.style.cssText = 'position:absolute;left:0;top:0';
 document.body.appendChild(renderer.domElement);
 const effect = new OutlineEffect(renderer, { defaultThickness: 0.004, defaultColor: [0.12, 0.08, 0.25] });
 const overlay = makeOverlay(RW, RH);
+const post = POST_ON() ? makePost(renderer, RW, RH) : null;   // encre + flou d'objectif + étalonnage (03/12, cf. post.js)
+const mesh2 = (g, m) => new THREE.Mesh(g, m);
+const SHADOW_MAT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(30,20,60,0.55)'); gr.addColorStop(0.55, 'rgba(30,20,60,0.32)'); gr.addColorStop(1, 'rgba(30,20,60,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c);
+  const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }); m.userData.outlineParameters = { visible: false }; return m; })();
 const camera = new THREE.PerspectiveCamera(40, RW / RH, 0.03, 200);
 const scene = new THREE.Scene();
 const hemi = new THREE.HemisphereLight('#dfe8ff', '#4a4560', 1.0); scene.add(hemi);
@@ -87,6 +94,8 @@ function buildShot(shot) {
     if (info.charScale) { ch.scale *= info.charScale; ch.root.scale.setScalar(ch.scale); }
     ch.seated = SITTING.has(c.action) || info.seated === true || (info.seated && info.seated[pos]);
     ch.action = c.action || 'idle'; ch.spec = c;
+    ch.root.traverse(o => { o.userData.char = true; });   // encre prune des persos (post.js)
+    if (post && !isLying(c.action)) { const b = mesh2(new THREE.CircleGeometry(0.42, 28), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; ch.root.add(b); }   // ombre de contact sous les pieds (03/12)
     scene.add(ch.root); objects.push(ch.root);
     return ch;
   });
@@ -217,6 +226,10 @@ function cameraFor(B, t, u) {
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
   else { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.06, 0.06, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.08, 0.93, k))); }   // travelling avant + léger arc : chaque plan bouge (01/12)
+  if (post) {   // arrivée du plan en « coup de caméra » qui se pose (ease-out ~8 images, mesuré sur la référence)
+    const ts = t - shot.start, kk = 1 - easeOut(clamp(ts / 0.34));
+    if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
+  }
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
   pos.add(V(noise(t, 11) * 0.012 + Math.sin(t * 47) * sh, noise(t, 17) * 0.01 + Math.sin(t * 53) * sh, 0));
   const d0 = pos.distanceTo(target);
@@ -230,6 +243,11 @@ function cameraFor(B, t, u) {
     fov = Math.min(105, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * k) * 180 / Math.PI);
   }
   camera.position.copy(pos); camera.lookAt(target); camera.fov = fov; camera.updateProjectionMatrix();
+  if (post) {   // inclinaison légère (2-4°) sur les plans serrés ou dramatiques, comme la référence (rolls 4-5°)
+    const drama = ['danger', 'gloomy', 'night'].includes(shot.mood || '') || cam === 'shake';
+    const tight = ['closeup', 'extreme', 'over_shoulder'].includes(framing);
+    if (drama || (tight && Math.abs(R) > 0.2)) camera.rotateZ((R >= 0 ? 1 : -1) * (drama ? 0.065 : 0.042) * (0.7 + 0.3 * ease(u)));
+  }
 }
 
 // ------------------------------------------------------------------ animation d'un plan
@@ -294,7 +312,16 @@ window.render = function (t) {
   applyMood(built, t);
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
-  effect.render(scene, camera);
+  if (post) {
+    // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
+    let fr = built.shot.framing || 'wide'; let focusD = 3;
+    if (fr === 'insert' && built.items.length) { const bb = new THREE.Box3().setFromObject(built.items[0]); focusD = camera.position.distanceTo(bb.getCenter(V(0, 0, 0))); }
+    else if (built.focus) focusD = camera.position.distanceTo(headPos(built.focus));
+    else fr = 'wide';
+    if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
+    if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
+    post.render(scene, camera, { focus: Math.max(0.2, focusD), cInf: built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0) });
+  } else effect.render(scene, camera);
   let focusScreen = null;
   if (built.focus) {
     const hp = headPos(built.focus); const top = hp.clone().add(V(0, 0.4 * built.focus.scale, 0));
