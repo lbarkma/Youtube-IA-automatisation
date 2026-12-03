@@ -1,0 +1,1504 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, chaque lundi, le dernier de la classe devient directeur de l'école. Pendant une semaine.",
+  "duree": 4.96907,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "cette",
+    "debut": 0.209,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.395,
+    "fin": 0.685
+   },
+   {
+    "mot": "chaque",
+    "debut": 0.72,
+    "fin": 0.975
+   },
+   {
+    "mot": "lundi,",
+    "debut": 1.01,
+    "fin": 1.347
+   },
+   {
+    "mot": "le",
+    "debut": 1.405,
+    "fin": 1.486
+   },
+   {
+    "mot": "dernier",
+    "debut": 1.533,
+    "fin": 1.823
+   },
+   {
+    "mot": "de",
+    "debut": 1.846,
+    "fin": 1.892
+   },
+   {
+    "mot": "la",
+    "debut": 1.916,
+    "fin": 1.985
+   },
+   {
+    "mot": "classe",
+    "debut": 2.032,
+    "fin": 2.287
+   },
+   {
+    "mot": "devient",
+    "debut": 2.31,
+    "fin": 2.566
+   },
+   {
+    "mot": "directeur",
+    "debut": 2.601,
+    "fin": 2.995
+   },
+   {
+    "mot": "de",
+    "debut": 3.042,
+    "fin": 3.1
+   },
+   {
+    "mot": "l'école.",
+    "debut": 3.135,
+    "fin": 3.564
+   },
+   {
+    "mot": "Pendant",
+    "debut": 3.75,
+    "fin": 4.098
+   },
+   {
+    "mot": "une",
+    "debut": 4.156,
+    "fin": 4.331
+   },
+   {
+    "mot": "semaine.",
+    "debut": 4.354,
+    "fin": 4.969
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Léa, zéro en maths, a remplacé la cantine par un buffet de bonbons.",
+  "duree": 3.668753,
+  "mots": [
+   {
+    "mot": "Léa,",
+    "debut": 0.0,
+    "fin": 0.406
+   },
+   {
+    "mot": "zéro",
+    "debut": 0.511,
+    "fin": 0.859
+   },
+   {
+    "mot": "en",
+    "debut": 0.894,
+    "fin": 0.94
+   },
+   {
+    "mot": "maths,",
+    "debut": 0.975,
+    "fin": 1.312
+   },
+   {
+    "mot": "a",
+    "debut": 1.44,
+    "fin": 1.509
+   },
+   {
+    "mot": "remplacé",
+    "debut": 1.556,
+    "fin": 1.892
+   },
+   {
+    "mot": "la",
+    "debut": 1.927,
+    "fin": 1.985
+   },
+   {
+    "mot": "cantine",
+    "debut": 2.032,
+    "fin": 2.415
+   },
+   {
+    "mot": "par",
+    "debut": 2.45,
+    "fin": 2.566
+   },
+   {
+    "mot": "un",
+    "debut": 2.612,
+    "fin": 2.659
+   },
+   {
+    "mot": "buffet",
+    "debut": 2.705,
+    "fin": 3.007
+   },
+   {
+    "mot": "de",
+    "debut": 3.042,
+    "fin": 3.111
+   },
+   {
+    "mot": "bonbons.",
+    "debut": 3.17,
+    "fin": 3.669
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Tom, zéro en dictée, a mis la récré de huit heures à quatre heures.",
+  "duree": 3.668753,
+  "mots": [
+   {
+    "mot": "Tom,",
+    "debut": 0.0,
+    "fin": 0.406
+   },
+   {
+    "mot": "zéro",
+    "debut": 0.534,
+    "fin": 0.848
+   },
+   {
+    "mot": "en",
+    "debut": 0.871,
+    "fin": 0.929
+   },
+   {
+    "mot": "dictée,",
+    "debut": 0.975,
+    "fin": 1.405
+   },
+   {
+    "mot": "a",
+    "debut": 1.556,
+    "fin": 1.614
+   },
+   {
+    "mot": "mis",
+    "debut": 1.672,
+    "fin": 1.776
+   },
+   {
+    "mot": "la",
+    "debut": 1.8,
+    "fin": 1.858
+   },
+   {
+    "mot": "récré",
+    "debut": 1.904,
+    "fin": 2.159
+   },
+   {
+    "mot": "de",
+    "debut": 2.206,
+    "fin": 2.276
+   },
+   {
+    "mot": "huit",
+    "debut": 2.31,
+    "fin": 2.589
+   },
+   {
+    "mot": "heures",
+    "debut": 2.612,
+    "fin": 2.798
+   },
+   {
+    "mot": "à",
+    "debut": 2.844,
+    "fin": 2.891
+   },
+   {
+    "mot": "quatre",
+    "debut": 2.995,
+    "fin": 3.262
+   },
+   {
+    "mot": "heures.",
+    "debut": 3.286,
+    "fin": 3.669
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Et le petit Noé a interdit les devoirs. Pour toujours. Enfin... pour une semaine.",
+  "duree": 4.411791,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "le",
+    "debut": 0.174,
+    "fin": 0.232
+   },
+   {
+    "mot": "petit",
+    "debut": 0.279,
+    "fin": 0.511
+   },
+   {
+    "mot": "Noé",
+    "debut": 0.534,
+    "fin": 0.766
+   },
+   {
+    "mot": "a",
+    "debut": 0.836,
+    "fin": 0.917
+   },
+   {
+    "mot": "interdit",
+    "debut": 0.975,
+    "fin": 1.405
+   },
+   {
+    "mot": "les",
+    "debut": 1.428,
+    "fin": 1.509
+   },
+   {
+    "mot": "devoirs.",
+    "debut": 1.544,
+    "fin": 1.974
+   },
+   {
+    "mot": "Pour",
+    "debut": 2.183,
+    "fin": 2.357
+   },
+   {
+    "mot": "toujours.",
+    "debut": 2.415,
+    "fin": 2.81
+   },
+   {
+    "mot": "Enfin...",
+    "debut": 2.856,
+    "fin": 3.332
+   },
+   {
+    "mot": "pour",
+    "debut": 3.518,
+    "fin": 3.68
+   },
+   {
+    "mot": "une",
+    "debut": 3.715,
+    "fin": 3.808
+   },
+   {
+    "mot": "semaine.",
+    "debut": 3.831,
+    "fin": 4.412
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Moi ? Premier de la classe depuis la maternelle. Je n'avais jamais été directeur.",
+  "duree": 3.900952,
+  "mots": [
+   {
+    "mot": "Moi",
+    "debut": 0.0,
+    "fin": 0.29
+   },
+   {
+    "mot": "?",
+    "debut": 0.372,
+    "fin": 0.406
+   },
+   {
+    "mot": "Premier",
+    "debut": 0.65,
+    "fin": 0.952
+   },
+   {
+    "mot": "de",
+    "debut": 0.987,
+    "fin": 1.033
+   },
+   {
+    "mot": "la",
+    "debut": 1.068,
+    "fin": 1.126
+   },
+   {
+    "mot": "classe",
+    "debut": 1.161,
+    "fin": 1.405
+   },
+   {
+    "mot": "depuis",
+    "debut": 1.428,
+    "fin": 1.637
+   },
+   {
+    "mot": "la",
+    "debut": 1.66,
+    "fin": 1.707
+   },
+   {
+    "mot": "maternelle.",
+    "debut": 1.753,
+    "fin": 2.287
+   },
+   {
+    "mot": "Je",
+    "debut": 2.403,
+    "fin": 2.485
+   },
+   {
+    "mot": "n'avais",
+    "debut": 2.508,
+    "fin": 2.705
+   },
+   {
+    "mot": "jamais",
+    "debut": 2.763,
+    "fin": 3.03
+   },
+   {
+    "mot": "été",
+    "debut": 3.053,
+    "fin": 3.17
+   },
+   {
+    "mot": "directeur.",
+    "debut": 3.204,
+    "fin": 3.901
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Jusqu'au lundi où Kévin a eu zéro partout. Exprès.",
+  "duree": 3.157914,
+  "mots": [
+   {
+    "mot": "Jusqu'au",
+    "debut": 0.0,
+    "fin": 0.313
+   },
+   {
+    "mot": "lundi",
+    "debut": 0.36,
+    "fin": 0.65
+   },
+   {
+    "mot": "où",
+    "debut": 0.755,
+    "fin": 0.824
+   },
+   {
+    "mot": "Kévin",
+    "debut": 0.871,
+    "fin": 1.207
+   },
+   {
+    "mot": "a",
+    "debut": 1.277,
+    "fin": 1.382
+   },
+   {
+    "mot": "eu",
+    "debut": 1.405,
+    "fin": 1.509
+   },
+   {
+    "mot": "zéro",
+    "debut": 1.614,
+    "fin": 1.858
+   },
+   {
+    "mot": "partout.",
+    "debut": 1.904,
+    "fin": 2.264
+   },
+   {
+    "mot": "Exprès.",
+    "debut": 2.473,
+    "fin": 3.158
+   }
+  ]
+ },
+ "07": {
+  "perso": "KEVIN",
+  "texte": "Première loi du directeur : les intellos nettoient les toilettes !",
+  "duree": 3.482993,
+  "mots": [
+   {
+    "mot": "Première",
+    "debut": 0.0,
+    "fin": 0.441
+   },
+   {
+    "mot": "loi",
+    "debut": 0.476,
+    "fin": 0.615
+   },
+   {
+    "mot": "du",
+    "debut": 0.65,
+    "fin": 0.72
+   },
+   {
+    "mot": "directeur",
+    "debut": 0.755,
+    "fin": 1.3
+   },
+   {
+    "mot": ":",
+    "debut": 1.382,
+    "fin": 1.405
+   },
+   {
+    "mot": "les",
+    "debut": 1.533,
+    "fin": 1.683
+   },
+   {
+    "mot": "intellos",
+    "debut": 1.741,
+    "fin": 2.125
+   },
+   {
+    "mot": "nettoient",
+    "debut": 2.183,
+    "fin": 2.647
+   },
+   {
+    "mot": "les",
+    "debut": 2.67,
+    "fin": 2.763
+   },
+   {
+    "mot": "toilettes",
+    "debut": 2.81,
+    "fin": 3.239
+   },
+   {
+    "mot": "!",
+    "debut": 3.274,
+    "fin": 3.483
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Deuxième loi : il a confisqué tous les téléphones. Sauf le sien.",
+  "duree": 3.111474,
+  "mots": [
+   {
+    "mot": "Deuxième",
+    "debut": 0.0,
+    "fin": 0.325
+   },
+   {
+    "mot": "loi",
+    "debut": 0.348,
+    "fin": 0.546
+   },
+   {
+    "mot": ":",
+    "debut": 0.569,
+    "fin": 0.604
+   },
+   {
+    "mot": "il",
+    "debut": 0.685,
+    "fin": 0.801
+   },
+   {
+    "mot": "a",
+    "debut": 0.848,
+    "fin": 0.871
+   },
+   {
+    "mot": "confisqué",
+    "debut": 0.917,
+    "fin": 1.358
+   },
+   {
+    "mot": "tous",
+    "debut": 1.463,
+    "fin": 1.625
+   },
+   {
+    "mot": "les",
+    "debut": 1.649,
+    "fin": 1.741
+   },
+   {
+    "mot": "téléphones.",
+    "debut": 1.765,
+    "fin": 2.241
+   },
+   {
+    "mot": "Sauf",
+    "debut": 2.357,
+    "fin": 2.566
+   },
+   {
+    "mot": "le",
+    "debut": 2.612,
+    "fin": 2.67
+   },
+   {
+    "mot": "sien.",
+    "debut": 2.705,
+    "fin": 3.111
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Troisième loi : la meilleure note fait les devoirs de toute la classe. C'était moi. Trente devoirs par soir.",
+  "duree": 5.24771,
+  "mots": [
+   {
+    "mot": "Troisième",
+    "debut": 0.0,
+    "fin": 0.43
+   },
+   {
+    "mot": "loi",
+    "debut": 0.453,
+    "fin": 0.65
+   },
+   {
+    "mot": ":",
+    "debut": 0.72,
+    "fin": 0.755
+   },
+   {
+    "mot": "la",
+    "debut": 0.882,
+    "fin": 0.952
+   },
+   {
+    "mot": "meilleure",
+    "debut": 1.033,
+    "fin": 1.347
+   },
+   {
+    "mot": "note",
+    "debut": 1.37,
+    "fin": 1.579
+   },
+   {
+    "mot": "fait",
+    "debut": 1.614,
+    "fin": 1.718
+   },
+   {
+    "mot": "les",
+    "debut": 1.741,
+    "fin": 1.823
+   },
+   {
+    "mot": "devoirs",
+    "debut": 1.858,
+    "fin": 2.171
+   },
+   {
+    "mot": "de",
+    "debut": 2.194,
+    "fin": 2.264
+   },
+   {
+    "mot": "toute",
+    "debut": 2.334,
+    "fin": 2.519
+   },
+   {
+    "mot": "la",
+    "debut": 2.543,
+    "fin": 2.612
+   },
+   {
+    "mot": "classe.",
+    "debut": 2.647,
+    "fin": 3.053
+   },
+   {
+    "mot": "C'était",
+    "debut": 3.135,
+    "fin": 3.483
+   },
+   {
+    "mot": "moi.",
+    "debut": 3.529,
+    "fin": 3.855
+   },
+   {
+    "mot": "Trente",
+    "debut": 4.005,
+    "fin": 4.261
+   },
+   {
+    "mot": "devoirs",
+    "debut": 4.284,
+    "fin": 4.551
+   },
+   {
+    "mot": "par",
+    "debut": 4.574,
+    "fin": 4.69
+   },
+   {
+    "mot": "soir.",
+    "debut": 4.725,
+    "fin": 5.248
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "Il fallait que je sois dernier. Juste une fois.",
+  "duree": 2.182676,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "fallait",
+    "debut": 0.209,
+    "fin": 0.43
+   },
+   {
+    "mot": "que",
+    "debut": 0.453,
+    "fin": 0.534
+   },
+   {
+    "mot": "je",
+    "debut": 0.557,
+    "fin": 0.604
+   },
+   {
+    "mot": "sois",
+    "debut": 0.627,
+    "fin": 0.789
+   },
+   {
+    "mot": "dernier.",
+    "debut": 0.813,
+    "fin": 1.149
+   },
+   {
+    "mot": "Juste",
+    "debut": 1.358,
+    "fin": 1.625
+   },
+   {
+    "mot": "une",
+    "debut": 1.649,
+    "fin": 1.73
+   },
+   {
+    "mot": "fois.",
+    "debut": 1.765,
+    "fin": 2.183
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Mardi, j'ai répondu n'importe quoi à l'interro. Dix-neuf sur vingt. La prof a trouvé ça... poétique.",
+  "duree": 5.34059,
+  "mots": [
+   {
+    "mot": "Mardi,",
+    "debut": 0.0,
+    "fin": 0.43
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.534,
+    "fin": 0.662
+   },
+   {
+    "mot": "répondu",
+    "debut": 0.697,
+    "fin": 1.01
+   },
+   {
+    "mot": "n'importe",
+    "debut": 1.115,
+    "fin": 1.509
+   },
+   {
+    "mot": "quoi",
+    "debut": 1.556,
+    "fin": 1.695
+   },
+   {
+    "mot": "à",
+    "debut": 1.718,
+    "fin": 1.741
+   },
+   {
+    "mot": "l'interro.",
+    "debut": 1.765,
+    "fin": 2.229
+   },
+   {
+    "mot": "Dix-neuf",
+    "debut": 2.38,
+    "fin": 2.763
+   },
+   {
+    "mot": "sur",
+    "debut": 2.798,
+    "fin": 2.949
+   },
+   {
+    "mot": "vingt.",
+    "debut": 2.995,
+    "fin": 3.228
+   },
+   {
+    "mot": "La",
+    "debut": 3.344,
+    "fin": 3.437
+   },
+   {
+    "mot": "prof",
+    "debut": 3.495,
+    "fin": 3.68
+   },
+   {
+    "mot": "a",
+    "debut": 3.738,
+    "fin": 3.762
+   },
+   {
+    "mot": "trouvé",
+    "debut": 3.796,
+    "fin": 4.017
+   },
+   {
+    "mot": "ça...",
+    "debut": 4.052,
+    "fin": 4.354
+   },
+   {
+    "mot": "poétique.",
+    "debut": 4.54,
+    "fin": 5.341
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Mercredi, copie blanche. Mais Kévin aussi. Égalité à zéro.",
+  "duree": 3.390113,
+  "mots": [
+   {
+    "mot": "Mercredi,",
+    "debut": 0.0,
+    "fin": 0.546
+   },
+   {
+    "mot": "copie",
+    "debut": 0.58,
+    "fin": 0.824
+   },
+   {
+    "mot": "blanche.",
+    "debut": 0.848,
+    "fin": 1.254
+   },
+   {
+    "mot": "Mais",
+    "debut": 1.44,
+    "fin": 1.567
+   },
+   {
+    "mot": "Kévin",
+    "debut": 1.591,
+    "fin": 1.846
+   },
+   {
+    "mot": "aussi.",
+    "debut": 1.881,
+    "fin": 2.218
+   },
+   {
+    "mot": "Égalité",
+    "debut": 2.345,
+    "fin": 2.775
+   },
+   {
+    "mot": "à",
+    "debut": 2.81,
+    "fin": 2.833
+   },
+   {
+    "mot": "zéro.",
+    "debut": 2.879,
+    "fin": 3.39
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Alors jeudi, j'ai visé encore plus bas que zéro.",
+  "duree": 2.507755,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.302
+   },
+   {
+    "mot": "jeudi,",
+    "debut": 0.337,
+    "fin": 0.72
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.789,
+    "fin": 0.906
+   },
+   {
+    "mot": "visé",
+    "debut": 0.94,
+    "fin": 1.173
+   },
+   {
+    "mot": "encore",
+    "debut": 1.231,
+    "fin": 1.591
+   },
+   {
+    "mot": "plus",
+    "debut": 1.614,
+    "fin": 1.765
+   },
+   {
+    "mot": "bas",
+    "debut": 1.788,
+    "fin": 1.881
+   },
+   {
+    "mot": "que",
+    "debut": 1.904,
+    "fin": 1.985
+   },
+   {
+    "mot": "zéro.",
+    "debut": 2.02,
+    "fin": 2.508
+   }
+  ]
+ },
+ "14": {
+  "perso": "PROF",
+  "texte": "Ton nom à l'envers, la date en chinois... et tu as mangé la feuille ?! Moins deux.",
+  "duree": 3.947392,
+  "mots": [
+   {
+    "mot": "Ton",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "nom",
+    "debut": 0.244,
+    "fin": 0.36
+   },
+   {
+    "mot": "à",
+    "debut": 0.406,
+    "fin": 0.441
+   },
+   {
+    "mot": "l'envers,",
+    "debut": 0.476,
+    "fin": 0.917
+   },
+   {
+    "mot": "la",
+    "debut": 1.022,
+    "fin": 1.091
+   },
+   {
+    "mot": "date",
+    "debut": 1.126,
+    "fin": 1.3
+   },
+   {
+    "mot": "en",
+    "debut": 1.324,
+    "fin": 1.37
+   },
+   {
+    "mot": "chinois...",
+    "debut": 1.405,
+    "fin": 1.811
+   },
+   {
+    "mot": "et",
+    "debut": 2.02,
+    "fin": 2.148
+   },
+   {
+    "mot": "tu",
+    "debut": 2.171,
+    "fin": 2.241
+   },
+   {
+    "mot": "as",
+    "debut": 2.276,
+    "fin": 2.322
+   },
+   {
+    "mot": "mangé",
+    "debut": 2.345,
+    "fin": 2.554
+   },
+   {
+    "mot": "la",
+    "debut": 2.589,
+    "fin": 2.647
+   },
+   {
+    "mot": "feuille",
+    "debut": 2.705,
+    "fin": 2.984
+   },
+   {
+    "mot": "?!",
+    "debut": 3.019,
+    "fin": 3.088
+   },
+   {
+    "mot": "Moins",
+    "debut": 3.17,
+    "fin": 3.367
+   },
+   {
+    "mot": "deux.",
+    "debut": 3.413,
+    "fin": 3.947
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Moins deux. Dernier de la classe. Directeur.",
+  "duree": 2.739955,
+  "mots": [
+   {
+    "mot": "Moins",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "deux.",
+    "debut": 0.29,
+    "fin": 0.488
+   },
+   {
+    "mot": "Dernier",
+    "debut": 1.01,
+    "fin": 1.3
+   },
+   {
+    "mot": "de",
+    "debut": 1.324,
+    "fin": 1.37
+   },
+   {
+    "mot": "la",
+    "debut": 1.405,
+    "fin": 1.463
+   },
+   {
+    "mot": "classe.",
+    "debut": 1.498,
+    "fin": 1.881
+   },
+   {
+    "mot": "Directeur.",
+    "debut": 2.067,
+    "fin": 2.74
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Ma première loi : les toilettes, c'est pour celui qui les a le plus salies. Kévin.",
+  "duree": 4.086712,
+  "mots": [
+   {
+    "mot": "Ma",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "première",
+    "debut": 0.174,
+    "fin": 0.464
+   },
+   {
+    "mot": "loi",
+    "debut": 0.488,
+    "fin": 0.685
+   },
+   {
+    "mot": ":",
+    "debut": 0.789,
+    "fin": 0.848
+   },
+   {
+    "mot": "les",
+    "debut": 0.998,
+    "fin": 1.091
+   },
+   {
+    "mot": "toilettes,",
+    "debut": 1.126,
+    "fin": 1.556
+   },
+   {
+    "mot": "c'est",
+    "debut": 1.579,
+    "fin": 1.741
+   },
+   {
+    "mot": "pour",
+    "debut": 1.765,
+    "fin": 1.892
+   },
+   {
+    "mot": "celui",
+    "debut": 1.927,
+    "fin": 2.171
+   },
+   {
+    "mot": "qui",
+    "debut": 2.206,
+    "fin": 2.299
+   },
+   {
+    "mot": "les",
+    "debut": 2.334,
+    "fin": 2.438
+   },
+   {
+    "mot": "a",
+    "debut": 2.496,
+    "fin": 2.519
+   },
+   {
+    "mot": "le",
+    "debut": 2.554,
+    "fin": 2.612
+   },
+   {
+    "mot": "plus",
+    "debut": 2.659,
+    "fin": 2.844
+   },
+   {
+    "mot": "salies.",
+    "debut": 2.879,
+    "fin": 3.228
+   },
+   {
+    "mot": "Kévin.",
+    "debut": 3.437,
+    "fin": 4.087
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Deuxième loi : chacun récupère son téléphone. Et chacun fait ses propres devoirs.",
+  "duree": 4.365351,
+  "mots": [
+   {
+    "mot": "Deuxième",
+    "debut": 0.0,
+    "fin": 0.337
+   },
+   {
+    "mot": "loi",
+    "debut": 0.36,
+    "fin": 0.546
+   },
+   {
+    "mot": ":",
+    "debut": 0.615,
+    "fin": 0.662
+   },
+   {
+    "mot": "chacun",
+    "debut": 0.813,
+    "fin": 1.161
+   },
+   {
+    "mot": "récupère",
+    "debut": 1.207,
+    "fin": 1.579
+   },
+   {
+    "mot": "son",
+    "debut": 1.602,
+    "fin": 1.695
+   },
+   {
+    "mot": "téléphone.",
+    "debut": 1.73,
+    "fin": 2.276
+   },
+   {
+    "mot": "Et",
+    "debut": 2.403,
+    "fin": 2.508
+   },
+   {
+    "mot": "chacun",
+    "debut": 2.543,
+    "fin": 2.891
+   },
+   {
+    "mot": "fait",
+    "debut": 2.995,
+    "fin": 3.17
+   },
+   {
+    "mot": "ses",
+    "debut": 3.204,
+    "fin": 3.32
+   },
+   {
+    "mot": "propres",
+    "debut": 3.355,
+    "fin": 3.68
+   },
+   {
+    "mot": "devoirs.",
+    "debut": 3.704,
+    "fin": 4.365
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "Toute l'école m'a porté en triomphe.",
+  "duree": 1.904036,
+  "mots": [
+   {
+    "mot": "Toute",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "l'école",
+    "debut": 0.279,
+    "fin": 0.662
+   },
+   {
+    "mot": "m'a",
+    "debut": 0.697,
+    "fin": 0.813
+   },
+   {
+    "mot": "porté",
+    "debut": 0.871,
+    "fin": 1.126
+   },
+   {
+    "mot": "en",
+    "debut": 1.161,
+    "fin": 1.207
+   },
+   {
+    "mot": "triomphe.",
+    "debut": 1.242,
+    "fin": 1.904
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "Mais vendredi matin, une enveloppe noire m'attendait sur le bureau. Signée : le vrai directeur. Celui que personne n'a jamais vu.",
+  "duree": 7.012426,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "vendredi",
+    "debut": 0.232,
+    "fin": 0.534
+   },
+   {
+    "mot": "matin,",
+    "debut": 0.569,
+    "fin": 0.929
+   },
+   {
+    "mot": "une",
+    "debut": 1.033,
+    "fin": 1.196
+   },
+   {
+    "mot": "enveloppe",
+    "debut": 1.231,
+    "fin": 1.683
+   },
+   {
+    "mot": "noire",
+    "debut": 1.707,
+    "fin": 2.043
+   },
+   {
+    "mot": "m'attendait",
+    "debut": 2.078,
+    "fin": 2.473
+   },
+   {
+    "mot": "sur",
+    "debut": 2.496,
+    "fin": 2.624
+   },
+   {
+    "mot": "le",
+    "debut": 2.647,
+    "fin": 2.705
+   },
+   {
+    "mot": "bureau.",
+    "debut": 2.74,
+    "fin": 3.123
+   },
+   {
+    "mot": "Signée",
+    "debut": 3.332,
+    "fin": 3.796
+   },
+   {
+    "mot": ":",
+    "debut": 3.843,
+    "fin": 3.913
+   },
+   {
+    "mot": "le",
+    "debut": 4.063,
+    "fin": 4.145
+   },
+   {
+    "mot": "vrai",
+    "debut": 4.191,
+    "fin": 4.435
+   },
+   {
+    "mot": "directeur.",
+    "debut": 4.47,
+    "fin": 5.05
+   },
+   {
+    "mot": "Celui",
+    "debut": 5.201,
+    "fin": 5.433
+   },
+   {
+    "mot": "que",
+    "debut": 5.468,
+    "fin": 5.55
+   },
+   {
+    "mot": "personne",
+    "debut": 5.608,
+    "fin": 6.072
+   },
+   {
+    "mot": "n'a",
+    "debut": 6.095,
+    "fin": 6.188
+   },
+   {
+    "mot": "jamais",
+    "debut": 6.304,
+    "fin": 6.594
+   },
+   {
+    "mot": "vu.",
+    "debut": 6.629,
+    "fin": 7.012
+   }
+  ]
+ },
+ "20": {
+  "perso": "DIRECTEUR",
+  "texte": "Bravo, petit tricheur. À partir de maintenant... tu travailles pour moi.",
+  "duree": 5.01551,
+  "mots": [
+   {
+    "mot": "Bravo,",
+    "debut": 0.0,
+    "fin": 0.58
+   },
+   {
+    "mot": "petit",
+    "debut": 0.615,
+    "fin": 0.917
+   },
+   {
+    "mot": "tricheur.",
+    "debut": 0.94,
+    "fin": 1.672
+   },
+   {
+    "mot": "À",
+    "debut": 1.962,
+    "fin": 2.032
+   },
+   {
+    "mot": "partir",
+    "debut": 2.113,
+    "fin": 2.438
+   },
+   {
+    "mot": "de",
+    "debut": 2.496,
+    "fin": 2.566
+   },
+   {
+    "mot": "maintenant...",
+    "debut": 2.624,
+    "fin": 3.216
+   },
+   {
+    "mot": "tu",
+    "debut": 3.553,
+    "fin": 3.692
+   },
+   {
+    "mot": "travailles",
+    "debut": 3.75,
+    "fin": 4.238
+   },
+   {
+    "mot": "pour",
+    "debut": 4.272,
+    "fin": 4.447
+   },
+   {
+    "mot": "moi.",
+    "debut": 4.493,
+    "fin": 5.016
+   }
+  ]
+ },
+ "21": {
+  "perso": "NARR",
+  "texte": "Et toi, ce serait quoi, ta première loi de directeur ? Dis-le en commentaire.",
+  "duree": 3.854512,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.197,
+    "fin": 0.488
+   },
+   {
+    "mot": "ce",
+    "debut": 0.731,
+    "fin": 0.836
+   },
+   {
+    "mot": "serait",
+    "debut": 0.871,
+    "fin": 1.045
+   },
+   {
+    "mot": "quoi,",
+    "debut": 1.08,
+    "fin": 1.277
+   },
+   {
+    "mot": "ta",
+    "debut": 1.335,
+    "fin": 1.428
+   },
+   {
+    "mot": "première",
+    "debut": 1.474,
+    "fin": 1.788
+   },
+   {
+    "mot": "loi",
+    "debut": 1.811,
+    "fin": 1.95
+   },
+   {
+    "mot": "de",
+    "debut": 1.985,
+    "fin": 2.043
+   },
+   {
+    "mot": "directeur",
+    "debut": 2.078,
+    "fin": 2.45
+   },
+   {
+    "mot": "?",
+    "debut": 2.554,
+    "fin": 2.589
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.833,
+    "fin": 3.053
+   },
+   {
+    "mot": "en",
+    "debut": 3.088,
+    "fin": 3.146
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 3.181,
+    "fin": 3.855
+   }
+  ]
+ }
+}
