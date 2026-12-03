@@ -1,0 +1,1523 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, le jour de tes douze ans, tu reçois un pouvoir. Au hasard.",
+  "duree": 3.761633,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "cette",
+    "debut": 0.197,
+    "fin": 0.36
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.395,
+    "fin": 0.685
+   },
+   {
+    "mot": "le",
+    "debut": 0.789,
+    "fin": 0.871
+   },
+   {
+    "mot": "jour",
+    "debut": 0.94,
+    "fin": 1.115
+   },
+   {
+    "mot": "de",
+    "debut": 1.161,
+    "fin": 1.219
+   },
+   {
+    "mot": "tes",
+    "debut": 1.254,
+    "fin": 1.347
+   },
+   {
+    "mot": "douze",
+    "debut": 1.382,
+    "fin": 1.591
+   },
+   {
+    "mot": "ans,",
+    "debut": 1.614,
+    "fin": 1.788
+   },
+   {
+    "mot": "tu",
+    "debut": 1.823,
+    "fin": 1.95
+   },
+   {
+    "mot": "reçois",
+    "debut": 1.997,
+    "fin": 2.276
+   },
+   {
+    "mot": "un",
+    "debut": 2.31,
+    "fin": 2.357
+   },
+   {
+    "mot": "pouvoir.",
+    "debut": 2.392,
+    "fin": 2.868
+   },
+   {
+    "mot": "Au",
+    "debut": 2.995,
+    "fin": 3.135
+   },
+   {
+    "mot": "hasard.",
+    "debut": 3.17,
+    "fin": 3.762
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "La boulangère a eu dix bras. Mille croissants par heure.",
+  "duree": 2.925714,
+  "mots": [
+   {
+    "mot": "La",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "boulangère",
+    "debut": 0.163,
+    "fin": 0.569
+   },
+   {
+    "mot": "a",
+    "debut": 0.592,
+    "fin": 0.615
+   },
+   {
+    "mot": "eu",
+    "debut": 0.65,
+    "fin": 0.72
+   },
+   {
+    "mot": "dix",
+    "debut": 0.801,
+    "fin": 0.94
+   },
+   {
+    "mot": "bras.",
+    "debut": 0.964,
+    "fin": 1.242
+   },
+   {
+    "mot": "Mille",
+    "debut": 1.521,
+    "fin": 1.788
+   },
+   {
+    "mot": "croissants",
+    "debut": 1.811,
+    "fin": 2.194
+   },
+   {
+    "mot": "par",
+    "debut": 2.241,
+    "fin": 2.426
+   },
+   {
+    "mot": "heure.",
+    "debut": 2.461,
+    "fin": 2.926
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Le facteur se téléporte. Il livre ton colis avant que tu le commandes.",
+  "duree": 3.482993,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "facteur",
+    "debut": 0.151,
+    "fin": 0.488
+   },
+   {
+    "mot": "se",
+    "debut": 0.546,
+    "fin": 0.627
+   },
+   {
+    "mot": "téléporte.",
+    "debut": 0.685,
+    "fin": 1.231
+   },
+   {
+    "mot": "Il",
+    "debut": 1.382,
+    "fin": 1.521
+   },
+   {
+    "mot": "livre",
+    "debut": 1.579,
+    "fin": 1.823
+   },
+   {
+    "mot": "ton",
+    "debut": 1.858,
+    "fin": 1.95
+   },
+   {
+    "mot": "colis",
+    "debut": 1.985,
+    "fin": 2.276
+   },
+   {
+    "mot": "avant",
+    "debut": 2.334,
+    "fin": 2.647
+   },
+   {
+    "mot": "que",
+    "debut": 2.67,
+    "fin": 2.74
+   },
+   {
+    "mot": "tu",
+    "debut": 2.775,
+    "fin": 2.844
+   },
+   {
+    "mot": "le",
+    "debut": 2.879,
+    "fin": 2.926
+   },
+   {
+    "mot": "commandes.",
+    "debut": 2.949,
+    "fin": 3.483
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Papi Marcel a eu la super-force. Il a soulevé sa maison pour retrouver sa télécommande.",
+  "duree": 4.086712,
+  "mots": [
+   {
+    "mot": "Papi",
+    "debut": 0.0,
+    "fin": 0.279
+   },
+   {
+    "mot": "Marcel",
+    "debut": 0.313,
+    "fin": 0.639
+   },
+   {
+    "mot": "a",
+    "debut": 0.697,
+    "fin": 0.743
+   },
+   {
+    "mot": "eu",
+    "debut": 0.766,
+    "fin": 0.848
+   },
+   {
+    "mot": "la",
+    "debut": 0.882,
+    "fin": 0.94
+   },
+   {
+    "mot": "super-force.",
+    "debut": 0.975,
+    "fin": 1.707
+   },
+   {
+    "mot": "Il",
+    "debut": 1.858,
+    "fin": 1.95
+   },
+   {
+    "mot": "a",
+    "debut": 1.997,
+    "fin": 2.02
+   },
+   {
+    "mot": "soulevé",
+    "debut": 2.067,
+    "fin": 2.334
+   },
+   {
+    "mot": "sa",
+    "debut": 2.368,
+    "fin": 2.438
+   },
+   {
+    "mot": "maison",
+    "debut": 2.473,
+    "fin": 2.705
+   },
+   {
+    "mot": "pour",
+    "debut": 2.752,
+    "fin": 2.879
+   },
+   {
+    "mot": "retrouver",
+    "debut": 2.902,
+    "fin": 3.239
+   },
+   {
+    "mot": "sa",
+    "debut": 3.262,
+    "fin": 3.332
+   },
+   {
+    "mot": "télécommande.",
+    "debut": 3.367,
+    "fin": 4.087
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Et Kévin, le caïd du collège, a eu la super-vitesse. Il vole le goûter de toute la classe en une seconde.",
+  "duree": 5.526349,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "Kévin,",
+    "debut": 0.163,
+    "fin": 0.58
+   },
+   {
+    "mot": "le",
+    "debut": 0.697,
+    "fin": 0.778
+   },
+   {
+    "mot": "caïd",
+    "debut": 0.813,
+    "fin": 1.068
+   },
+   {
+    "mot": "du",
+    "debut": 1.103,
+    "fin": 1.173
+   },
+   {
+    "mot": "collège,",
+    "debut": 1.219,
+    "fin": 1.602
+   },
+   {
+    "mot": "a",
+    "debut": 1.637,
+    "fin": 1.695
+   },
+   {
+    "mot": "eu",
+    "debut": 1.73,
+    "fin": 1.788
+   },
+   {
+    "mot": "la",
+    "debut": 1.834,
+    "fin": 1.892
+   },
+   {
+    "mot": "super-vitesse.",
+    "debut": 1.962,
+    "fin": 2.833
+   },
+   {
+    "mot": "Il",
+    "debut": 2.984,
+    "fin": 3.135
+   },
+   {
+    "mot": "vole",
+    "debut": 3.239,
+    "fin": 3.46
+   },
+   {
+    "mot": "le",
+    "debut": 3.483,
+    "fin": 3.553
+   },
+   {
+    "mot": "goûter",
+    "debut": 3.587,
+    "fin": 3.82
+   },
+   {
+    "mot": "de",
+    "debut": 3.855,
+    "fin": 3.924
+   },
+   {
+    "mot": "toute",
+    "debut": 4.005,
+    "fin": 4.249
+   },
+   {
+    "mot": "la",
+    "debut": 4.272,
+    "fin": 4.342
+   },
+   {
+    "mot": "classe",
+    "debut": 4.377,
+    "fin": 4.632
+   },
+   {
+    "mot": "en",
+    "debut": 4.656,
+    "fin": 4.725
+   },
+   {
+    "mot": "une",
+    "debut": 4.83,
+    "fin": 4.911
+   },
+   {
+    "mot": "seconde.",
+    "debut": 4.934,
+    "fin": 5.526
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Moi, le jour de mes douze ans, toute l'école était là. La roue a tourné... et elle s'est arrêtée sur : parler aux pigeons.",
+  "duree": 5.990748,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.325
+   },
+   {
+    "mot": "le",
+    "debut": 0.395,
+    "fin": 0.464
+   },
+   {
+    "mot": "jour",
+    "debut": 0.511,
+    "fin": 0.627
+   },
+   {
+    "mot": "de",
+    "debut": 0.662,
+    "fin": 0.72
+   },
+   {
+    "mot": "mes",
+    "debut": 0.755,
+    "fin": 0.836
+   },
+   {
+    "mot": "douze",
+    "debut": 0.871,
+    "fin": 1.103
+   },
+   {
+    "mot": "ans,",
+    "debut": 1.126,
+    "fin": 1.277
+   },
+   {
+    "mot": "toute",
+    "debut": 1.382,
+    "fin": 1.625
+   },
+   {
+    "mot": "l'école",
+    "debut": 1.649,
+    "fin": 1.939
+   },
+   {
+    "mot": "était",
+    "debut": 1.962,
+    "fin": 2.113
+   },
+   {
+    "mot": "là.",
+    "debut": 2.136,
+    "fin": 2.322
+   },
+   {
+    "mot": "La",
+    "debut": 2.508,
+    "fin": 2.601
+   },
+   {
+    "mot": "roue",
+    "debut": 2.647,
+    "fin": 2.798
+   },
+   {
+    "mot": "a",
+    "debut": 2.833,
+    "fin": 2.868
+   },
+   {
+    "mot": "tourné...",
+    "debut": 2.914,
+    "fin": 3.344
+   },
+   {
+    "mot": "et",
+    "debut": 3.46,
+    "fin": 3.553
+   },
+   {
+    "mot": "elle",
+    "debut": 3.587,
+    "fin": 3.692
+   },
+   {
+    "mot": "s'est",
+    "debut": 3.715,
+    "fin": 3.855
+   },
+   {
+    "mot": "arrêtée",
+    "debut": 3.913,
+    "fin": 4.18
+   },
+   {
+    "mot": "sur",
+    "debut": 4.203,
+    "fin": 4.493
+   },
+   {
+    "mot": ":",
+    "debut": 4.551,
+    "fin": 4.632
+   },
+   {
+    "mot": "parler",
+    "debut": 4.748,
+    "fin": 5.12
+   },
+   {
+    "mot": "aux",
+    "debut": 5.166,
+    "fin": 5.294
+   },
+   {
+    "mot": "pigeons.",
+    "debut": 5.341,
+    "fin": 5.991
+   }
+  ]
+ },
+ "07": {
+  "perso": "AMIE",
+  "texte": "Aux pigeons ?!",
+  "duree": 0.882358,
+  "mots": [
+   {
+    "mot": "Aux",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "pigeons",
+    "debut": 0.232,
+    "fin": 0.604
+   },
+   {
+    "mot": "?!",
+    "debut": 0.627,
+    "fin": 0.882
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Toute la ville s'est moquée de moi. Même mon prof.",
+  "duree": 2.507755,
+  "mots": [
+   {
+    "mot": "Toute",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "la",
+    "debut": 0.255,
+    "fin": 0.325
+   },
+   {
+    "mot": "ville",
+    "debut": 0.372,
+    "fin": 0.534
+   },
+   {
+    "mot": "s'est",
+    "debut": 0.569,
+    "fin": 0.708
+   },
+   {
+    "mot": "moquée",
+    "debut": 0.743,
+    "fin": 1.01
+   },
+   {
+    "mot": "de",
+    "debut": 1.033,
+    "fin": 1.103
+   },
+   {
+    "mot": "moi.",
+    "debut": 1.138,
+    "fin": 1.382
+   },
+   {
+    "mot": "Même",
+    "debut": 1.533,
+    "fin": 1.765
+   },
+   {
+    "mot": "mon",
+    "debut": 1.788,
+    "fin": 1.892
+   },
+   {
+    "mot": "prof.",
+    "debut": 1.95,
+    "fin": 2.508
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Ma seule fan, c'était ma petite sœur, Lily. Et son vélo rose, c'était toute sa vie.",
+  "duree": 4.040272,
+  "mots": [
+   {
+    "mot": "Ma",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "seule",
+    "debut": 0.197,
+    "fin": 0.406
+   },
+   {
+    "mot": "fan,",
+    "debut": 0.441,
+    "fin": 0.755
+   },
+   {
+    "mot": "c'était",
+    "debut": 0.789,
+    "fin": 1.033
+   },
+   {
+    "mot": "ma",
+    "debut": 1.057,
+    "fin": 1.115
+   },
+   {
+    "mot": "petite",
+    "debut": 1.149,
+    "fin": 1.393
+   },
+   {
+    "mot": "sœur,",
+    "debut": 1.416,
+    "fin": 1.683
+   },
+   {
+    "mot": "Lily.",
+    "debut": 1.765,
+    "fin": 2.148
+   },
+   {
+    "mot": "Et",
+    "debut": 2.252,
+    "fin": 2.368
+   },
+   {
+    "mot": "son",
+    "debut": 2.403,
+    "fin": 2.508
+   },
+   {
+    "mot": "vélo",
+    "debut": 2.543,
+    "fin": 2.694
+   },
+   {
+    "mot": "rose,",
+    "debut": 2.74,
+    "fin": 3.03
+   },
+   {
+    "mot": "c'était",
+    "debut": 3.065,
+    "fin": 3.309
+   },
+   {
+    "mot": "toute",
+    "debut": 3.344,
+    "fin": 3.506
+   },
+   {
+    "mot": "sa",
+    "debut": 3.529,
+    "fin": 3.611
+   },
+   {
+    "mot": "vie.",
+    "debut": 3.657,
+    "fin": 4.04
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "Jusqu'au jour où Kévin est passé devant chez nous. En une seconde, le vélo avait disparu.",
+  "duree": 4.365351,
+  "mots": [
+   {
+    "mot": "Jusqu'au",
+    "debut": 0.0,
+    "fin": 0.383
+   },
+   {
+    "mot": "jour",
+    "debut": 0.418,
+    "fin": 0.58
+   },
+   {
+    "mot": "où",
+    "debut": 0.604,
+    "fin": 0.662
+   },
+   {
+    "mot": "Kévin",
+    "debut": 0.708,
+    "fin": 0.987
+   },
+   {
+    "mot": "est",
+    "debut": 1.022,
+    "fin": 1.091
+   },
+   {
+    "mot": "passé",
+    "debut": 1.149,
+    "fin": 1.416
+   },
+   {
+    "mot": "devant",
+    "debut": 1.451,
+    "fin": 1.625
+   },
+   {
+    "mot": "chez",
+    "debut": 1.649,
+    "fin": 1.776
+   },
+   {
+    "mot": "nous.",
+    "debut": 1.811,
+    "fin": 2.009
+   },
+   {
+    "mot": "En",
+    "debut": 2.159,
+    "fin": 2.345
+   },
+   {
+    "mot": "une",
+    "debut": 2.473,
+    "fin": 2.566
+   },
+   {
+    "mot": "seconde,",
+    "debut": 2.601,
+    "fin": 3.053
+   },
+   {
+    "mot": "le",
+    "debut": 3.158,
+    "fin": 3.239
+   },
+   {
+    "mot": "vélo",
+    "debut": 3.297,
+    "fin": 3.541
+   },
+   {
+    "mot": "avait",
+    "debut": 3.576,
+    "fin": 3.715
+   },
+   {
+    "mot": "disparu.",
+    "debut": 3.738,
+    "fin": 4.365
+   }
+  ]
+ },
+ "11": {
+  "perso": "LILY",
+  "texte": "Mon vélo... Rends-le-moi !",
+  "duree": 1.811156,
+  "mots": [
+   {
+    "mot": "Mon",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "vélo...",
+    "debut": 0.197,
+    "fin": 0.569
+   },
+   {
+    "mot": "Rends-le-moi",
+    "debut": 0.906,
+    "fin": 1.451
+   },
+   {
+    "mot": "!",
+    "debut": 1.556,
+    "fin": 1.811
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "La police ? Trop lente. Personne ne peut rattraper Kévin.",
+  "duree": 3.390113,
+  "mots": [
+   {
+    "mot": "La",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "police",
+    "debut": 0.186,
+    "fin": 0.546
+   },
+   {
+    "mot": "?",
+    "debut": 0.569,
+    "fin": 0.604
+   },
+   {
+    "mot": "Trop",
+    "debut": 0.94,
+    "fin": 1.196
+   },
+   {
+    "mot": "lente.",
+    "debut": 1.231,
+    "fin": 1.625
+   },
+   {
+    "mot": "Personne",
+    "debut": 1.811,
+    "fin": 2.206
+   },
+   {
+    "mot": "ne",
+    "debut": 2.229,
+    "fin": 2.299
+   },
+   {
+    "mot": "peut",
+    "debut": 2.334,
+    "fin": 2.461
+   },
+   {
+    "mot": "rattraper",
+    "debut": 2.485,
+    "fin": 2.821
+   },
+   {
+    "mot": "Kévin.",
+    "debut": 2.856,
+    "fin": 3.39
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Alors j'ai fait le truc le plus nul de ma vie. J'ai demandé de l'aide à un pigeon.",
+  "duree": 3.622313,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.267
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.29,
+    "fin": 0.383
+   },
+   {
+    "mot": "fait",
+    "debut": 0.418,
+    "fin": 0.522
+   },
+   {
+    "mot": "le",
+    "debut": 0.546,
+    "fin": 0.604
+   },
+   {
+    "mot": "truc",
+    "debut": 0.639,
+    "fin": 0.789
+   },
+   {
+    "mot": "le",
+    "debut": 0.848,
+    "fin": 0.906
+   },
+   {
+    "mot": "plus",
+    "debut": 0.964,
+    "fin": 1.138
+   },
+   {
+    "mot": "nul",
+    "debut": 1.173,
+    "fin": 1.37
+   },
+   {
+    "mot": "de",
+    "debut": 1.405,
+    "fin": 1.474
+   },
+   {
+    "mot": "ma",
+    "debut": 1.509,
+    "fin": 1.579
+   },
+   {
+    "mot": "vie.",
+    "debut": 1.625,
+    "fin": 1.823
+   },
+   {
+    "mot": "J'ai",
+    "debut": 2.032,
+    "fin": 2.171
+   },
+   {
+    "mot": "demandé",
+    "debut": 2.206,
+    "fin": 2.508
+   },
+   {
+    "mot": "de",
+    "debut": 2.543,
+    "fin": 2.601
+   },
+   {
+    "mot": "l'aide",
+    "debut": 2.635,
+    "fin": 2.833
+   },
+   {
+    "mot": "à",
+    "debut": 2.868,
+    "fin": 2.902
+   },
+   {
+    "mot": "un",
+    "debut": 2.961,
+    "fin": 3.019
+   },
+   {
+    "mot": "pigeon.",
+    "debut": 3.053,
+    "fin": 3.622
+   }
+  ]
+ },
+ "14": {
+  "perso": "PIGEON",
+  "texte": "Un vélo rose ? On s'en occupe.",
+  "duree": 1.950476,
+  "mots": [
+   {
+    "mot": "Un",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "vélo",
+    "debut": 0.151,
+    "fin": 0.325
+   },
+   {
+    "mot": "rose",
+    "debut": 0.372,
+    "fin": 0.627
+   },
+   {
+    "mot": "?",
+    "debut": 0.65,
+    "fin": 0.685
+   },
+   {
+    "mot": "On",
+    "debut": 1.022,
+    "fin": 1.138
+   },
+   {
+    "mot": "s'en",
+    "debut": 1.173,
+    "fin": 1.3
+   },
+   {
+    "mot": "occupe.",
+    "debut": 1.347,
+    "fin": 1.95
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Une heure plus tard, ils étaient cinquante. Le soir, trois mille. Ils fouillaient chaque toit, chaque parking, chaque cachette.",
+  "duree": 6.780227,
+  "mots": [
+   {
+    "mot": "Une",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "heure",
+    "debut": 0.221,
+    "fin": 0.348
+   },
+   {
+    "mot": "plus",
+    "debut": 0.372,
+    "fin": 0.511
+   },
+   {
+    "mot": "tard,",
+    "debut": 0.546,
+    "fin": 0.894
+   },
+   {
+    "mot": "ils",
+    "debut": 1.022,
+    "fin": 1.231
+   },
+   {
+    "mot": "étaient",
+    "debut": 1.277,
+    "fin": 1.474
+   },
+   {
+    "mot": "cinquante.",
+    "debut": 1.509,
+    "fin": 2.02
+   },
+   {
+    "mot": "Le",
+    "debut": 2.171,
+    "fin": 2.287
+   },
+   {
+    "mot": "soir,",
+    "debut": 2.334,
+    "fin": 2.74
+   },
+   {
+    "mot": "trois",
+    "debut": 2.891,
+    "fin": 3.17
+   },
+   {
+    "mot": "mille.",
+    "debut": 3.204,
+    "fin": 3.564
+   },
+   {
+    "mot": "Ils",
+    "debut": 3.773,
+    "fin": 3.959
+   },
+   {
+    "mot": "fouillaient",
+    "debut": 3.982,
+    "fin": 4.284
+   },
+   {
+    "mot": "chaque",
+    "debut": 4.319,
+    "fin": 4.598
+   },
+   {
+    "mot": "toit,",
+    "debut": 4.632,
+    "fin": 5.004
+   },
+   {
+    "mot": "chaque",
+    "debut": 5.062,
+    "fin": 5.306
+   },
+   {
+    "mot": "parking,",
+    "debut": 5.329,
+    "fin": 5.84
+   },
+   {
+    "mot": "chaque",
+    "debut": 5.875,
+    "fin": 6.13
+   },
+   {
+    "mot": "cachette.",
+    "debut": 6.165,
+    "fin": 6.78
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Et ils l'ont trouvé. Derrière le vieux stade.",
+  "duree": 2.182676,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "ils",
+    "debut": 0.174,
+    "fin": 0.255
+   },
+   {
+    "mot": "l'ont",
+    "debut": 0.279,
+    "fin": 0.441
+   },
+   {
+    "mot": "trouvé.",
+    "debut": 0.464,
+    "fin": 0.848
+   },
+   {
+    "mot": "Derrière",
+    "debut": 0.998,
+    "fin": 1.324
+   },
+   {
+    "mot": "le",
+    "debut": 1.347,
+    "fin": 1.416
+   },
+   {
+    "mot": "vieux",
+    "debut": 1.451,
+    "fin": 1.602
+   },
+   {
+    "mot": "stade.",
+    "debut": 1.625,
+    "fin": 2.183
+   }
+  ]
+ },
+ "17": {
+  "perso": "KEVIN",
+  "texte": "Personne peut m'attraper !",
+  "duree": 1.300317,
+  "mots": [
+   {
+    "mot": "Personne",
+    "debut": 0.0,
+    "fin": 0.406
+   },
+   {
+    "mot": "peut",
+    "debut": 0.441,
+    "fin": 0.569
+   },
+   {
+    "mot": "m'attraper",
+    "debut": 0.592,
+    "fin": 0.998
+   },
+   {
+    "mot": "!",
+    "debut": 1.033,
+    "fin": 1.3
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "Un humain, non. Trois mille pigeons, si.",
+  "duree": 2.368435,
+  "mots": [
+   {
+    "mot": "Un",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "humain,",
+    "debut": 0.232,
+    "fin": 0.546
+   },
+   {
+    "mot": "non.",
+    "debut": 0.673,
+    "fin": 0.848
+   },
+   {
+    "mot": "Trois",
+    "debut": 1.057,
+    "fin": 1.335
+   },
+   {
+    "mot": "mille",
+    "debut": 1.358,
+    "fin": 1.509
+   },
+   {
+    "mot": "pigeons,",
+    "debut": 1.533,
+    "fin": 1.858
+   },
+   {
+    "mot": "si.",
+    "debut": 1.916,
+    "fin": 2.368
+   }
+  ]
+ },
+ "19": {
+  "perso": "KEVIN",
+  "texte": "D'accord, d'accord ! Je le rends !",
+  "duree": 1.671837,
+  "mots": [
+   {
+    "mot": "D'accord,",
+    "debut": 0.0,
+    "fin": 0.348
+   },
+   {
+    "mot": "d'accord",
+    "debut": 0.383,
+    "fin": 0.673
+   },
+   {
+    "mot": "!",
+    "debut": 0.697,
+    "fin": 0.72
+   },
+   {
+    "mot": "Je",
+    "debut": 0.848,
+    "fin": 0.929
+   },
+   {
+    "mot": "le",
+    "debut": 0.964,
+    "fin": 1.033
+   },
+   {
+    "mot": "rends",
+    "debut": 1.115,
+    "fin": 1.277
+   },
+   {
+    "mot": "!",
+    "debut": 1.405,
+    "fin": 1.672
+   }
+  ]
+ },
+ "20": {
+  "perso": "NARR",
+  "texte": "Ce soir-là, Lily a retrouvé son vélo. Et pour la première fois, toute la ville m'a applaudi.",
+  "duree": 4.133152,
+  "mots": [
+   {
+    "mot": "Ce",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "soir-là,",
+    "debut": 0.209,
+    "fin": 0.604
+   },
+   {
+    "mot": "Lily",
+    "debut": 0.662,
+    "fin": 0.929
+   },
+   {
+    "mot": "a",
+    "debut": 0.964,
+    "fin": 0.987
+   },
+   {
+    "mot": "retrouvé",
+    "debut": 1.022,
+    "fin": 1.312
+   },
+   {
+    "mot": "son",
+    "debut": 1.347,
+    "fin": 1.44
+   },
+   {
+    "mot": "vélo.",
+    "debut": 1.474,
+    "fin": 1.741
+   },
+   {
+    "mot": "Et",
+    "debut": 1.823,
+    "fin": 1.927
+   },
+   {
+    "mot": "pour",
+    "debut": 1.962,
+    "fin": 2.078
+   },
+   {
+    "mot": "la",
+    "debut": 2.101,
+    "fin": 2.159
+   },
+   {
+    "mot": "première",
+    "debut": 2.206,
+    "fin": 2.485
+   },
+   {
+    "mot": "fois,",
+    "debut": 2.508,
+    "fin": 2.786
+   },
+   {
+    "mot": "toute",
+    "debut": 2.891,
+    "fin": 3.135
+   },
+   {
+    "mot": "la",
+    "debut": 3.158,
+    "fin": 3.228
+   },
+   {
+    "mot": "ville",
+    "debut": 3.262,
+    "fin": 3.425
+   },
+   {
+    "mot": "m'a",
+    "debut": 3.448,
+    "fin": 3.529
+   },
+   {
+    "mot": "applaudi.",
+    "debut": 3.576,
+    "fin": 4.133
+   }
+  ]
+ },
+ "21": {
+  "perso": "NARR",
+  "texte": "Mais en rentrant, un énorme pigeon m'attendait sur ma fenêtre.",
+  "duree": 2.972154,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "en",
+    "debut": 0.186,
+    "fin": 0.244
+   },
+   {
+    "mot": "rentrant,",
+    "debut": 0.279,
+    "fin": 0.708
+   },
+   {
+    "mot": "un",
+    "debut": 0.859,
+    "fin": 0.964
+   },
+   {
+    "mot": "énorme",
+    "debut": 1.068,
+    "fin": 1.463
+   },
+   {
+    "mot": "pigeon",
+    "debut": 1.498,
+    "fin": 1.753
+   },
+   {
+    "mot": "m'attendait",
+    "debut": 1.788,
+    "fin": 2.148
+   },
+   {
+    "mot": "sur",
+    "debut": 2.171,
+    "fin": 2.276
+   },
+   {
+    "mot": "ma",
+    "debut": 2.31,
+    "fin": 2.38
+   },
+   {
+    "mot": "fenêtre.",
+    "debut": 2.426,
+    "fin": 2.972
+   }
+  ]
+ },
+ "22": {
+  "perso": "GRAND_PIGEON",
+  "texte": "Maintenant, petit... tu nous dois un service.",
+  "duree": 2.693515,
+  "mots": [
+   {
+    "mot": "Maintenant,",
+    "debut": 0.0,
+    "fin": 0.569
+   },
+   {
+    "mot": "petit...",
+    "debut": 0.604,
+    "fin": 1.103
+   },
+   {
+    "mot": "tu",
+    "debut": 1.382,
+    "fin": 1.521
+   },
+   {
+    "mot": "nous",
+    "debut": 1.579,
+    "fin": 1.695
+   },
+   {
+    "mot": "dois",
+    "debut": 1.718,
+    "fin": 1.927
+   },
+   {
+    "mot": "un",
+    "debut": 1.95,
+    "fin": 1.997
+   },
+   {
+    "mot": "service.",
+    "debut": 2.043,
+    "fin": 2.694
+   }
+  ]
+ },
+ "23": {
+  "perso": "NARR",
+  "texte": "Et toi, quel pouvoir tu voudrais tirer ? Dis-le en commentaire.",
+  "duree": 3.018594,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.197,
+    "fin": 0.464
+   },
+   {
+    "mot": "quel",
+    "debut": 0.615,
+    "fin": 0.778
+   },
+   {
+    "mot": "pouvoir",
+    "debut": 0.836,
+    "fin": 1.103
+   },
+   {
+    "mot": "tu",
+    "debut": 1.138,
+    "fin": 1.207
+   },
+   {
+    "mot": "voudrais",
+    "debut": 1.242,
+    "fin": 1.509
+   },
+   {
+    "mot": "tirer",
+    "debut": 1.533,
+    "fin": 1.753
+   },
+   {
+    "mot": "?",
+    "debut": 1.823,
+    "fin": 1.846
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.032,
+    "fin": 2.229
+   },
+   {
+    "mot": "en",
+    "debut": 2.276,
+    "fin": 2.334
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.368,
+    "fin": 3.019
+   }
+  ]
+ }
+}
