@@ -5,6 +5,7 @@ import { PROPS3, PROP_ALIASES3 } from './props3.js';
 import { PROPS4, PROP_ALIASES4 } from './props4.js';
 import { PROPS6, PROP_ALIASES6 } from './props6.js';
 import { PROPS_FOREST, PROP_ALIASES_FOREST } from './props_forest.js';
+import { PROPS_FOREST_EXTRA, PROP_ALIASES_FOREST_EXTRA } from './props_forest_extra.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -176,6 +177,7 @@ Object.assign(PROPS, PROPS3); Object.assign(PROP_ALIASES, PROP_ALIASES3);   // s
 Object.assign(PROPS, PROPS4); Object.assign(PROP_ALIASES, PROP_ALIASES4);   // « Le monstre » partie 2 (01/12)
 Object.assign(PROPS, PROPS6); Object.assign(PROP_ALIASES, PROP_ALIASES6);   // série « Le patron tyran » (02/12)
 Object.assign(PROPS, PROPS_FOREST); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST);   // forêt (03/12)
+Object.assign(PROPS, PROPS_FOREST_EXTRA); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST_EXTRA);   // vidéo longue « perdus dans la forêt » (03/12)
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */
 export function makeProp(name, label = '') {
