@@ -82,6 +82,7 @@ ITEM_SFX = {"bus": "horn", "car": "horn", "money": "cash", "coin": "cash", "phon
             "phone_notes": "notif", "phone_rec": "shutter", "torn_note": "rustle", "party_flyer": "rustle", "football": "thud",
             "drain_black": "shower", "razor_foam": "scrape", "kid_drawing": "rustle", "debt_notebook": "rustle", "mop_bucket": "splash",
             "plate_tomato": "clink", "plate_empty": "clink",
+            "phone_threats": "notif", "phone_rec_toilets": "shutter", "mom_note": "rustle", "desk_carved": "scratch", "locker_dented": "thud",
             "phone_hate": "vibrate", "phone_board": "vibrate", "laptop_mail": "type", "julien_letter": "rustle", "eviction_notice": "rustle",
             "letter_stack": "rustle", "office_box": "thud", "tree_drawing": "rustle", "gold_watch": "tick", "moving_boxes": "thud", "family_photo": "rustle"}
 VOL = {"whoosh": .35, "whoosh2": .3, "footsteps": .35, "run": .4, "wind": .35, "tick": .5, "heartbeat": .6,

@@ -1,0 +1,27 @@
+name: Retirer un Short Ifstorm (passer en privé)
+
+# Passe en privé (réversible) les Shorts listés dans .github/retirer_short.json (voir scripts/retirer_short.py).
+on:
+  push:
+    paths: [".github/retirer_short.json"]
+  workflow_dispatch:
+
+concurrency:
+  group: retirer-short
+  cancel-in-progress: false
+
+jobs:
+  retirer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/retirer_short.py .github/retirer_short.json
