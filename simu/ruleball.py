@@ -28,7 +28,9 @@ from pathlib import Path
 HISTORY = Path(__file__).with_name("ruleball_history.json")
 RULEBALL_ID = "UCi-BVy11hPCs3LP7rciG7wQ"
 FORMATS = ["escape", "multiply", "colors"]
-SLOT_HOURS_UTC = {11: 0, 16: 1, 19: 2}  # 12 h, 17 h, 20 h à Paris (heure d'hiver)
+# 03/12 : les 3 formats 2D plafonnent à ~1 200 vues. Nouveau format « 0 vs 100 Soft » (simu.softbody, 3D
+# Blender) sur 2 créneaux par jour : 12 h et 20 h à Paris. Le créneau 1 (17 h) n'est plus publié.
+SLOT_HOURS_UTC = {11: 0, 19: 2}  # 12 h, 20 h à Paris (heure d'hiver)
 SLOT_WINDOW_H = 3  # un créneau peut encore être publié jusqu'à 3 h après son heure, jamais avant
 
 # catalogue des règles par format (clé -> paramètres)
@@ -83,6 +85,23 @@ MELODY_TITLES = {
 
 TAGS = ["satisfying", "simulation", "ball", "physics", "bouncing ball", "guess the song", "christmas song",
         "melody", "ruleball", "shorts"]
+SOFT_TAGS = ["soft body", "soft body simulation", "3d simulation", "satisfying", "blender", "0 vs 100",
+             "softness", "oddly satisfying", "asmr", "physics", "shorts"]
+
+OBJ_NAMES = {"sphere": "Sphere", "cylinder": "Cylinder", "capsule": "Capsule"}
+STAGE_NAMES = {"ring": "Rings", "plate": "Holes", "funnel": "Funnels", "pipe": "Pipes"}
+SOFT_TITLES = [
+    "0 vs 100 Soft {obj} Through {n} Tight {stage}",
+    "How Soft Does It Need To Be? 0% vs 100% {obj}",
+    "Which Softness Makes It To The Bottom? 🫠",
+    "0% vs 100% Soft {obj}... Only The Softest Gets Through",
+    "Soft {obj} vs {n} Shrinking {stage} | 0 vs 100",
+    "Satisfying Squeeze: 0 to 100% Soft {obj}",
+    "Can A Soft {obj} Squeeze Through? 0% vs 100%",
+    "{n} Holes, 5 Softness Levels... Who Reaches The Bottom?",
+    "Too Hard To Fit? 0 vs 100 Soft {obj} 🫠",
+    "0 vs 100 Soft {obj} Falling Into {stage}",
+]
 
 
 def load_history() -> dict:
@@ -225,6 +244,23 @@ def metadata(fmt: str, rule_key: str, episode: int, info: dict, used: set[str] |
     return f"{title} | RuleBall Ep. {episode}"[:100], desc
 
 
+def soft_metadata(plan: dict, used: set[str]) -> tuple[str, str]:
+    used = {u.lower() for u in used}
+    kinds = [k for k, _ in plan["stages"]]
+    main_stage = max(set(kinds), key=kinds.count)
+    fields = {"obj": OBJ_NAMES[plan["object"]], "n": len(kinds), "stage": STAGE_NAMES[main_stage]}
+    cands = [t.format(**fields) for t in SOFT_TITLES]
+    start = plan["episode"] % len(cands)
+    title = next((c for c in cands[start:] + cands[:start] if c.lower() not in used), None)
+    if title is None:
+        title = f"{cands[start]} #{plan['episode']}"
+    desc = (f"The same {fields['obj'].lower()} drops through {len(kinds)} holes that keep getting tighter. "
+            "Each round it gets softer: 0%, 25%, 50%, 75%, 100%. How far does each one go?\n\n"
+            "Which % would you bet on? Tell me in the comments, and subscribe for a new soft body simulation "
+            "every day!\n\n#shorts #satisfying #softbody #3d #simulation")
+    return title[:100], desc
+
+
 def check_video(path: Path) -> list[str]:
     """Vérifications automatiques ; renvoie la liste des problèmes (vide = OK)."""
     problems = []
@@ -262,7 +298,7 @@ def contact_sheet(path: Path, out: Path) -> None:
                     "fps=1/3,scale=270:-1,tile=6x3", "-frames:v", "1", str(out)], check=True)
 
 
-def upload(path: Path, title: str, desc: str) -> str:
+def upload(path: Path, title: str, desc: str, tags: list[str] | None = None) -> str:
     os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("RULEBALL_YOUTUBE_REFRESH_TOKEN", "")
     from googleapiclient.http import MediaFileUpload
     from etsi.youtube import _client
@@ -271,7 +307,7 @@ def upload(path: Path, title: str, desc: str) -> str:
     if not any(c["id"] == RULEBALL_ID for c in chans):
         raise RuntimeError("le jeton RULEBALL_YOUTUBE_REFRESH_TOKEN n'est pas celui de RuleBall")
     body = {
-        "snippet": {"title": title, "description": desc, "tags": TAGS, "categoryId": "24",
+        "snippet": {"title": title, "description": desc, "tags": tags or TAGS, "categoryId": "24",
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False, "embeddable": True},
@@ -299,7 +335,12 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path("out/ruleball"))
     ap.add_argument("--episode", type=int, help="forcer le numéro d'épisode (vérification avec --dry-run)")
     ap.add_argument("--due", action="store_true", help="afficher le créneau à publier maintenant (ou none) et quitter")
+    ap.add_argument("--soft-plan", action="store_true", help="format 0 vs 100 Soft : chercher le parcours de l'épisode")
+    ap.add_argument("--soft-publish", action="store_true", help="format 0 vs 100 Soft : assembler, vérifier, publier")
+    ap.add_argument("--py", default=sys.executable, help="Python qui a le module bpy")
     a = ap.parse_args()
+    if a.soft_plan or a.soft_publish:
+        return soft_main(a)
     now = dt.datetime.now(dt.timezone.utc)
     if a.due:
         slot = due_slot(load_history(), now)
@@ -338,6 +379,44 @@ def main() -> int:
     history["episodes"].append({"ep": episode, "date": today, "slot": slot, "format": fmt, "rule": rule_key,
                                 "seed": info["seed"], "video_id": vid, "title": title,
                                 "melody": melody})
+    save_history(history)
+    return 0
+
+
+def soft_main(a) -> int:
+    from simu import softbody
+    now = dt.datetime.now(dt.timezone.utc)
+    history = load_history()
+    today = now.date().isoformat()
+    slot = int(a.slot) if a.slot != "auto" else due_slot(history, now)
+    a.out.mkdir(parents=True, exist_ok=True)
+    if a.soft_plan:
+        episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
+        plan = softbody.search(episode, a.out, a.py)
+        summary(f"## RuleBall ép. {episode} : 0 vs 100 Soft\n\nParcours : {plan['stages']} ({plan['object']}), "
+                f"obstacles franchis par niveau : {[plan['outcomes'][str(s)]['passed'] for s in softbody.LEVELS]}")
+        return 0
+    plan_path = a.out / "plan.json"
+    plan = json.loads(plan_path.read_text())
+    if not a.dry_run and any(e.get("date") == today and e.get("slot") == slot for e in history["episodes"]):
+        summary(f"Créneau {slot} déjà publié aujourd'hui : rien à faire.")
+        return 0
+    video = softbody.assemble(plan_path, a.out)
+    title, desc = soft_metadata(plan, {e.get("title", "") for e in history["episodes"]})
+    problems = check_video(video)
+    contact_sheet(video, video.with_suffix(".jpg"))
+    summary(f"Titre : {title}")
+    if problems:
+        summary("❌ Vérification échouée : " + " ; ".join(problems))
+        return 1
+    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
+    if a.dry_run:
+        return 0
+    vid = upload(video, title, desc, SOFT_TAGS)
+    summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
+    history["episodes"].append({"ep": plan["episode"], "date": today, "slot": slot, "format": "soft",
+                                "rule": "+".join(k for k, _ in plan["stages"]), "seed": plan["seed"],
+                                "video_id": vid, "title": title})
     save_history(history)
     return 0
 
