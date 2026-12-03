@@ -278,7 +278,7 @@ def assemble(plan_path: Path, out: Path, hook: str = "WHICH ONE MAKES IT TO THE 
     # aperçu d'ouverture : l'écrasement à 100 % dès la première image
     top = LEVELS[-1]
     h100 = [f for f, _ in plan["hits"].get(str(top), [])]
-    t_off = max(0, min(h100[len(h100) // 2] - TEASER // 2 if h100 else 20, ns[top] - TEASER))
+    t_off = max(0, min(h100[-1] - TEASER // 2 if h100 else 40, ns[top] - TEASER))  # dernier contact : objet déjà écrasé
     segs, start = [(top, 0, TEASER, t_off)], TEASER
     for soft in LEVELS:
         n = ns[soft]
