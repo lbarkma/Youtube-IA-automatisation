@@ -17,8 +17,9 @@ const FS_VERT = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position 
 // normales vues + drapeau perso (a = 1 décor, 0.5 personnage)
 const NORMAL_VERT = /* glsl */`
 #include <common>
-varying vec3 vN; varying vec3 vV;
+varying vec3 vN; varying vec3 vV; varying vec2 vCut;
 void main() {
+  vCut = uv;
   #include <beginnormal_vertex>
   #include <defaultnormal_vertex>
   vN = transformedNormal;
@@ -27,13 +28,14 @@ void main() {
   vV = mvPosition.xyz;
 }`;
 const NORMAL_FRAG = /* glsl */`
-uniform float isChar;
-varying vec3 vN; varying vec3 vV;
+uniform float isChar; uniform sampler2D tCut; uniform float cut;
+varying vec3 vN; varying vec3 vV; varying vec2 vCut;
 void main() {
+  if (cut > 0.0 && texture2D(tCut, vCut).a < cut) discard;   // persos 2D : seule la silhouette dessinée compte
   vec3 n;
   if (dot(vN, vN) < 1e-8) n = normalize(cross(dFdx(vV), dFdy(vV)));
   else n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0);
-  gl_FragColor = vec4(n, isChar > 0.5 ? 0.5 : 1.0);
+  gl_FragColor = vec4(n, isChar > 1.5 ? 0.3 : isChar > 0.5 ? 0.5 : 1.0);   // 1 décor, 0.5 perso 3D, 0.3 perso 2D
 }`;
 
 // masque d'encre (r = couverture, g = la ligne appartient à un perso)
@@ -58,7 +60,7 @@ float crease(vec3 n0, vec3 P0, float zc, vec2 uq, float zq) {
 }
 void main() {
   vec4 nc = textureLod(tNormal, vUv, 0.0);
-  if (nc.a < 0.25) { gl_FragColor = vec4(0.0); return; }
+  if (nc.a < 0.25 || nc.a < 0.4) { gl_FragColor = vec4(0.0); return; }   // ciel, ou perso 2D (il a déjà son propre trait)
   float zc = dist(vUv);
   float t = clamp(log(zc / dNear) / log(dFar / dNear), 0.0, 1.0);
   float w = mix(wNear, wFar, t) * pxScale;
@@ -155,8 +157,12 @@ export function makePost(renderer, W, H) {
     depthTexture: new THREE.DepthTexture(W, H, THREE.UnsignedIntType) });
   const maskRT = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
   const texel = new THREE.Vector2(1 / W, 1 / H);
-  const normalMat = new THREE.ShaderMaterial({ vertexShader: NORMAL_VERT, fragmentShader: NORMAL_FRAG, side: THREE.DoubleSide, uniforms: { isChar: { value: 0 } } });
-  normalMat.onBeforeRender = (_r, _s, _c, _g, obj) => { normalMat.uniforms.isChar.value = obj.userData.char ? 1 : 0; normalMat.uniformsNeedUpdate = true; };
+  const normalMat = new THREE.ShaderMaterial({ vertexShader: NORMAL_VERT, fragmentShader: NORMAL_FRAG, side: THREE.DoubleSide, uniforms: { isChar: { value: 0 }, tCut: { value: null }, cut: { value: 0 } } });
+  normalMat.onBeforeRender = (_r, _s, _c, _g, obj) => {
+    const m = Array.isArray(obj.material) ? obj.material[0] : obj.material, u = normalMat.uniforms;
+    u.isChar.value = obj.userData.card ? 2 : obj.userData.char ? 1 : 0;
+    const map = m && m.alphaTest > 0 ? m.map : null; u.tCut.value = map; u.cut.value = map ? m.alphaTest : 0;
+    normalMat.uniformsNeedUpdate = true; };
   const fs = (frag, uniforms) => new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false });
   const deg = (a) => Math.cos(a * Math.PI / 180);
   const maskMat = fs(MASK_FRAG, {

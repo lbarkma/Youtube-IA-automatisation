@@ -3,6 +3,8 @@
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
 import { makePost, DOF } from './post.js';
+import { makeChar2d, pose2d, draw2d } from './chars2d.js';
+const STYLE2D = (window.SPEC || {}).char_style === '2d';   // persos 2D dessinés (03/12, essai style Mr omi)
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
 import { makeProp, PROPS, PROP_ALIASES } from './props.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
@@ -20,7 +22,7 @@ const overlay = makeOverlay(RW, RH);
 const post = POST_ON() ? makePost(renderer, RW, RH) : null;   // encre + flou d'objectif + étalonnage (03/12, cf. post.js)
 const mesh2 = (g, m) => new THREE.Mesh(g, m);
 const SHADOW_MAT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
-  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(30,20,60,0.55)'); gr.addColorStop(0.55, 'rgba(30,20,60,0.32)'); gr.addColorStop(1, 'rgba(30,20,60,0)');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(25,18,30,0.6)'); gr.addColorStop(0.55, 'rgba(25,18,30,0.35)'); gr.addColorStop(1, 'rgba(25,18,30,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c);
   const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }); m.userData.outlineParameters = { visible: false }; return m; })();
 const camera = new THREE.PerspectiveCamera(40, RW / RH, 0.03, 200);
@@ -81,7 +83,7 @@ function buildShot(shot) {
   const used = new Set();
   const chars = specs.map((c, i) => {
     if (!ROLES[c.role]) missing.add('perso:' + c.role);
-    const ch = makeChar(c, i);
+    const ch = STYLE2D ? makeChar2d(c, i) : makeChar(c, i);
     let pos = c.pos && c.pos !== 'center' || n === 1 ? (c.pos || 'center') : defs[i] || 'center';
     if (info.key === 'car') pos = c.role === 'hero' ? 'right' : (i === 0 || !used.has('left') ? 'left' : (used.has('far_left') ? 'far_right' : 'far_left'));
     if (used.has(pos)) pos = defs.find(p => !used.has(p)) || ['far_left', 'far_right', 'left', 'right', 'center'].find(p => !used.has(p)) || pos;
@@ -268,7 +270,7 @@ function animate(B, t) {
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
-    pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
+    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
     if (isLying(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit
       const ly = chars.filter(c => isLying(c.spec.action)); const li = ly.indexOf(ch);
@@ -312,6 +314,8 @@ window.render = function (t) {
   applyMood(built, t);
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
+  if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
+    for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint); }
   if (post) {
     // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
     let fr = built.shot.framing || 'wide'; let focusD = 3;
