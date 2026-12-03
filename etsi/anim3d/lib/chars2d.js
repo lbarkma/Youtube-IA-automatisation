@@ -25,7 +25,7 @@ function outfitOf(role) {
   if (acc.includes('cap') || acc.includes('hat')) { o.hat = 'cap'; o.cap = R.accColor || R.hatColor || '#3a4a6a'; }
   if (R.girl && R.kid) o.dress = R.pants || '#e87aa8';   // petite fille : robe (lisible de loin)
   const x = { ...(EXTRA[role] || {}) };
-  if (R.girl) { x.lashes = true; if (hair === 'bun') x.bun = true; else x.longHair = true;
+  if (R.girl) { x.lashes = true; if (hair === 'bun') x.bun = true; else if (hair === 'ponytail') x.ponytail = true; else x.longHair = true;
     if (hair === 'pigtails' || (R.kid && !x.bun)) x.pigtails = true; }
   if (hair === 'curly' && !R.girl) x.curls = true;
   if (acc.includes('glasses')) x.glasses = true;
@@ -36,6 +36,7 @@ function outfitOf(role) {
   if (R.top === 'cardigan') x.cardigan = true;
   if (acc.includes('headscarf')) x.scarf = R.accColor || '#8a2a3a';
   if (acc.includes('antenna')) x.antenna = true;
+  if (acc.includes('backpack')) x.backpack = R.packColor || '#c8502a';
   return { o, x, R };
 }
 
@@ -74,11 +75,82 @@ function look(action, t, seed) {
     case 'lie_cry': P.expr = 'cry'; P.tears = 1; break;
     case 'lie_sad': P.expr = 'sad'; break;
     case 'drive': case 'type': case 'write': case 'play': case 'read': case 'cook': case 'crack': case 'place': case 'pack': case 'carry': P.expr = 'neutral'; P.look = 0.3; break;
+    case 'sneak': P.mode = 'stroll'; P.phase = (t * 0.9) % 1; P.expr = 'nervous'; P.tilt = 6; break;
+    case 'carry_back': P.expr = 'tired'; P.tilt = 7; P.mode = 'stroll'; P.phase = (t * 1.2) % 1; break;
+    case 'carried': P.expr = 'pained'; P.headTilt = 8; break;
+    case 'back_away': P.expr = 'scared'; P.mode = 'stroll'; P.phase = 1 - (t * 1.2) % 1; P.tilt = -5; break;
+    case 'shiver': P.expr = 'tired'; P.tilt = Math.sin(t * 45) * 1.5; P.headTilt = 4; break;
+    case 'wrap_blanket': P.expr = 'smile_closed'; P.blanket = true; P.tilt = Math.sin(t * 40) * 0.8; break;
+    case 'sit_fire': case 'crouch': P.expr = 'neutral'; P.look = 0.2; break;
+    case 'blow_fire': P.expr = 'whistle'; P.tilt = 6; break;
+    case 'write_ground': P.expr = 'think'; P.headTilt = 8; break;
+    case 'hold_hands_walk': P.mode = 'stroll'; P.phase = (t * 1.7) % 1; P.expr = 'smile'; break;
     case 'nervous': case 'look_around': P.expr = 'nervous'; P.look = Math.sin(t * 2.2); break;
     default: break;
   }
   return P;
 }
+// GESTES (03/12, Bryan : « trouve un moyen pour les gestes ») : bras dessinés par pose, [coudeX, coudeY, mainX, mainY, devant]
+// en hauteur de tête (HH) depuis l'épaule, X vers l'extérieur, Y vers le bas. Bras pendant ≈ [0.12, 0.48, 0.14, 0.92].
+const G = {
+  hang: [0.12, 0.48, 0.14, 0.92], point: [0.34, -0.02, 0.78, -0.12], hips: [0.42, 0.32, 0.12, 0.66], head: [0.46, -0.34, 0.1, -0.66],
+  face: [0.3, 0.3, -0.1, -0.5], cheek: [0.32, 0.18, 0.08, -0.48], reach: [0.32, 0.22, 0.62, 0.18], carry: [0.3, 0.42, -0.02, 0.58],
+  up: [0.3, -0.32, 0.4, -0.8], open: [0.46, 0.14, 0.78, 0.02], shrug: [0.38, 0.28, 0.6, 0.02], chin: [0.3, 0.38, 0.0, -0.2],
+  cross: [0.22, 0.44, -0.26, 0.4], ear: [0.32, 0.3, 0.26, -0.52], warm: [0.24, 0.38, 0.06, 0.34], defend: [0.3, 0.16, 0.16, -0.22],
+  mouth: [0.3, 0.32, 0.02, -0.3], chest: [0.24, 0.42, -0.04, 0.22], palm: [0.32, 0.3, 0.5, 0.12], fist: [0.34, -0.1, 0.36, -0.52],
+  book: [0.26, 0.4, 0.02, 0.36], wipe: [0.3, 0.26, -0.02, -0.4],
+};
+const lerpA = (a, b, k) => a.map((v, i) => i < 4 ? v + (b[i] - v) * k : (k < 0.5 ? a[i] : b[i]));
+const wob = (g, t, f, amp) => [g[0], g[1] + Math.sin(t * f) * amp, g[2] + Math.sin(t * f + 1) * amp * 0.6, g[3] + Math.sin(t * f) * amp, g[4]];
+// geste -> [bras gauche, bras droit] (null = bras normal)
+function gesture(name, t, seed) {
+  const k = 0.5 + 0.5 * Math.sin(t * 7);
+  switch (name) {
+    case 'talk': {   // gestes de la parole : change de geste toutes les ~1,6 s (main ouverte, montrer, mains sur les hanches…)
+      const seq = ['palm', 'open', 'point', 'hips', 'chest', 'shrug', 'palm'], i = Math.floor(t / 1.6 + seed) % seq.length, n = seq[i];
+      const R = wob(G[n], t, 5, 0.035), L = n === 'open' || n === 'shrug' || n === 'hips' ? wob(G[n], t + 0.4, 5, 0.03) : null;
+      return [L, R];
+    }
+    case 'point': return [null, G.point];
+    case 'hips': case 'angry': return [G.hips, G.hips];
+    case 'head': case 'panic': return [wob(G.head, t, 9, 0.02), wob(G.head, t + 1, 9, 0.02)];
+    case 'shock': return [G.cheek, G.cheek];
+    case 'cry': return Math.sin(t * 0.9 + seed) > -0.2 ? [G.face, G.face] : [null, G.wipe];
+    case 'facepalm': return [null, G.face];
+    case 'scared': case 'cower': case 'shield': return [wob(G.defend, t, 30, 0.01), wob(G.defend, t + 2, 30, 0.01)];
+    case 'tremble': return [wob(G.cross, t, 40, 0.01), wob(G.cross, t, 40, 0.01)];
+    case 'cheer': case 'celebrate': case 'jump': case 'strong': return [wob(G.up, t, 9, 0.06), wob(G.up, t + 1.5, 9, 0.06)];
+    case 'dance': return [wob(G.up, t, 6, 0.12), wob(G.open, t + 1, 6, 0.1)];
+    case 'shrug': return [G.shrug, G.shrug];
+    case 'think': return [G.cross, G.chin];
+    case 'carry': case 'pack': case 'place': case 'cook': return [G.carry, G.carry];
+    case 'give': case 'give_cold': return [null, G.reach];
+    case 'push': return [G.reach, G.reach];
+    case 'hug': return [G.open, G.open];
+    case 'comfort': return [null, G.reach];
+    case 'love': case 'kiss': return [G.chest, G.chest];
+    case 'phone': return [null, G.ear];
+    case 'read': case 'type': case 'write': case 'play': return [G.book, G.book];
+    case 'eat': case 'drink': case 'devour': case 'eat_sit': return [null, lerpA(G.carry, G.mouth, k)];
+    case 'clap': { const c = Math.abs(Math.sin(t * 10)); return [[0.28, 0.32, 0.06 + 0.12 * c, 0.2, 1], [0.28, 0.32, 0.06 + 0.12 * c, 0.2, 1]]; }
+    case 'warm': return [wob(G.warm, t, 3, 0.02), wob(G.warm, t + 1, 3, 0.02)];
+    case 'arms_crossed': case 'cross': case 'sulk': return [G.cross, G.cross];
+    case 'fist': return [null, wob(G.fist, t, 12, 0.03)];
+    case 'carry_back': return [[0.3, 0.42, 0.1, 0.78], [0.3, 0.42, 0.1, 0.78]];
+    case 'sneak': return [[0.3, 0.3, 0.32, 0.5], [0.3, 0.2, 0.1, -0.3]];
+    case 'carried': return [[0.3, 0.1, -0.1, 0.3, 1], [0.3, 0.1, -0.1, 0.3, 1]];
+    case 'back_away': return [G.defend, G.open];
+    case 'shiver': case 'wrap_blanket': return [wob(G.cross, t, 40, 0.012), wob(G.cross, t + 1, 40, 0.012)];
+    case 'sit_fire': case 'crouch': return [G.warm, G.warm];
+    case 'blow_fire': return [[0.24, 0.3, 0.05, 0.12, 1], [0.24, 0.3, 0.05, 0.12, 1]];
+    case 'write_ground': return [null, [0.32, 0.4, 0.5, 0.7 + Math.sin(t * 6) * 0.04]];
+    case 'hold_hands_walk': return [null, [0.2, 0.45, 0.42, 0.72]];
+    case 'wave': return null;
+    case 'tired': return [G.hang, G.hang];
+    default: return null;
+  }
+}
+
 // clignement : toutes les 0,5-2,3 s, 4 images (mesures de la référence)
 function blink(t, seed) {
   let tt = 0.3 + (seed % 7) * 0.13, k = 1;
@@ -94,10 +166,15 @@ function drawExtras(o, x, P, t) {
         p.poly([[tcx - 13 * u, chin + 2 * u], [tcx + 13 * u, chin + 2 * u], [tcx, chin + 0.42 * HH]], x.shirt, 2.2 * u);
         p.poly([[tcx - 4 * u, chin + 5 * u], [tcx + 4 * u, chin + 5 * u], [tcx + 5 * u, chin + 0.36 * HH], [tcx, chin + 0.42 * HH], [tcx - 5 * u, chin + 0.36 * HH]], x.tie, 2 * u);
       }
+      if (x.backpack) for (const sd of [-1, 1]) p.line([[tcx + sd * 14 * u, chin + 2 * u], [tcx + sd * 18 * u, chin + 0.5 * HH]], mix(x.backpack, INK, 0.35), 5 * u, false);
+      if (P.blanket) { const T2 = b.T || { a: 0.3 * b.W }; p.poly([[tcx - 1.25 * T2.a, chin - 0.05 * HH], [tcx + 1.25 * T2.a, chin - 0.05 * HH], [tcx + 1.4 * T2.a, chin + 1.2 * HH], [tcx - 1.4 * T2.a, chin + 1.2 * HH]], '#e8b830', 3 * u);
+        for (let i = 0; i < 5; i++) p.line([[tcx - T2.a + i * 0.5 * T2.a, chin + 0.1 * HH], [tcx - T2.a + i * 0.5 * T2.a + 6 * u, chin + 1.1 * HH]], 'rgba(255,250,200,0.8)', 2 * u, false); }
       if (x.cardigan) for (let i = 0; i < 3; i++) p.dot(tcx + 9 * u, chin + 0.2 * HH + i * 0.16 * HH, 2.4 * u, '#d8d0c0');
       if (x.pearls) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * i / 8); p.dot(tcx + Math.cos(a) * 16 * u, chin + 3 * u + Math.sin(a) * 9 * u, 2.6 * u, '#fbf6ec'); }
     },
     behindHead: (p, b) => {   // cheveux longs derrière la tête (filles) : masse jusqu'aux épaules + deux couettes
+      if (x.ponytail) { const { hc, u, H, facing } = b, s = facing || 1, sw = Math.sin(t * 4) * 4 * u, bx = 300 - s * H.a * 0.7, by = hc - H.b * 0.55;
+        p.poly([[bx, by - 12 * u], [bx - s * 40 * u + sw, by + 10 * u], [bx - s * 46 * u + sw, by + 70 * u], [bx - s * 26 * u + sw, by + 110 * u], [bx - s * 14 * u, by + 50 * u], [bx + s * 6 * u, by + 6 * u]], o.hair, 2.6 * u); }
       if (!x.longHair) return;
       const { hc, u, H, facing } = b, col = o.hair, sx = 300 + 3 * u * facing;
       const pts = [];
@@ -144,12 +221,21 @@ export function makeChar2d(spec, idx) {
   // repères pour director.js : tête (cadrage) et mains (objets tenus)
   const kid = o.build === 'kid';
   const head = new THREE.Object3D(); head.position.set(0, kid ? 1.07 : 1.44, 0.02); root.add(head);
-  const hand = (s) => { const h = new THREE.Object3D(); h.position.set(s * (kid ? 0.28 : 0.34), kid ? 0.62 : 0.86, 0.06); root.add(h); return { hand: h }; };
-  return { is2d: true, root, body: card, card, head, arms: [hand(-1), hand(1)], R, role, idx, scale: 1, o, x, seed, cv, tex, mat, P: look('idle', 0, seed), t: 0 };
+  const hand = (s) => { const h = new THREE.Object3D(); h.position.set(s * (kid ? 0.28 : 0.34), kid ? 0.62 : 0.86, 0.06); card.add(h); return { hand: h }; };   // suit la main dessinée (draw2d)
+  // porté sur le dos (03/12) : spec.carrying = rôle porté (ou holding « <rôle>_back ») → 2e perso dessiné derrière, action carried
+  const carrying = spec.carrying || (/_back$/.test(spec.holding || '') ? spec.holding.replace(/_back$/, '') : null);
+  let passenger = null;
+  if (carrying) { passenger = makeChar2d({ role: carrying }, idx + 50); passenger.root.position.set(0.04, 0, -0.06); root.add(passenger.root); }
+  return { is2d: true, gesture: spec.gesture, passenger, root, body: card, card, head, arms: [hand(-1), hand(1)], R, role, idx, scale: 1, o, x, seed, cv, tex, mat, P: look('idle', 0, seed), t: 0 };
 }
 
 export function pose2d(ch, action, t, opts = {}) {
-  const P = ch.P = look(action, t, ch.seed); ch.t = t; if (ch.held) ch.held.visible = !P.phone;
+  if (ch.passenger) { if (action === 'idle' || action === 'walk' || action === 'carry') action = 'carry_back'; pose2d(ch.passenger, 'carried', t + 0.7); }
+  const P = ch.P = look(action, t, ch.seed); ch.t = t;
+  const gname = ch.gesture || (action === 'sit_talk' ? 'talk' : action);
+  P.arms = gesture(gname, t, ch.seed);
+  if (P.arms && gname !== 'wave') P.wave = undefined;
+  if (ch.held) { ch.held.visible = !P.phone; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
   if ((opts.seated || SITTING.has(a)) && a !== 'walk' && a !== 'run') P.mode = 'sit';
@@ -161,12 +247,15 @@ export function pose2d(ch, action, t, opts = {}) {
   else if (a === 'shrink') card.scale.setScalar(1 - 0.6 * Math.min(1, (opts.u || 0) * 2));
   else if (a === 'grow') card.scale.setScalar(1 + 0.6 * Math.min(1, (opts.u || 0) * 2));
   else if (a === 'fall') card.position.y = Math.max(0, 1.2 - (opts.u || 0) * 1.4);
+  else if (a === 'carried') { card.position.set(0, 0.55, -0.12); card.scale.setScalar(0.92); }
+  else if (a === 'shiver') card.position.x = Math.sin(k * 40) * 0.008;
   if (ch.lying) {   // couché : carte à plat, tête vers le haut de l'image (la caméra regarde d'au-dessus)
     card.rotation.set(-Math.PI / 2, 0, 0); card.position.set(0, (opts.lieY ?? 0.12) + 0.22, -0.2); card.scale.setScalar(0.85); }
 }
 
 /** Tourne la carte vers la caméra et redessine le perso (appelé après le placement de la caméra). */
 export function draw2d(ch, camera, tint) {
+  if (ch.passenger) draw2d(ch.passenger, camera, tint);
   const wp = new THREE.Vector3(); ch.root.getWorldPosition(wp);
   const a = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
   if (!ch.lying) ch.card.rotation.y = a - ch.root.rotation.y;
@@ -175,7 +264,9 @@ export function draw2d(ch, camera, tint) {
   const P = ch.P, g = ch.cv.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, 0, 0);
   bodyFront(new Pen(g), ch.o, { phase: P.phase || 0, expr: P.expr, mode: P.mode, look: P.look * (facing || 1), blink: P.sleep ? 1 : blink(ch.t, ch.seed), tilt: P.tilt, headTilt: P.headTilt,
-    wave: P.wave, facing, seed: ch.seed, light: -2.2, ...drawExtras(ch.o, ch.x, P, ch.t) });
+    wave: P.wave, facing, seed: ch.seed, light: -2.2, ...drawExtras(ch.o, ch.x, P, ch.t),
+    armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
+    onArms: (arms) => arms.forEach((a, i) => { const [hx, hy] = a.pts[2], hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
   ch.tex.needsUpdate = true;
   if (tint) ch.mat.color.copy(tint);
 }

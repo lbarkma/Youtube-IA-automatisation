@@ -48,6 +48,10 @@ const MOODS = {
   // tendresse : doré franc
   warm:     { sky: '#ffc880', hemi: 1.05, sun: 1.15, sunCol: '#ffd49a', lamp: 0.8, hemiCol: '#fff0d8', groundCol: '#6a4a30', filter: 'saturate(1.18) sepia(0.06) contrast(1.05) brightness(1.04)' },
   hope:     { sky: '#ffd8a0', hemi: 1.0, sun: 1.2, sunCol: '#ffe6b0', lamp: 0, filter: 'saturate(1.2) brightness(1.04)' },
+  // forêt (03/12) : brouillard, crépuscule, orage (éclairs via fx lightning)
+  fog:      { sky: '#c8d0d0', hemi: 1.15, sun: 0.7, sunCol: '#e8eef0', lamp: 0, hemiCol: '#e4ecec', groundCol: '#5a6a5a', fog: ['#c8d0d0', 4, 22], filter: 'saturate(0.95) contrast(1.02) brightness(1.04)' },
+  dusk:     { sky: '#e89a6a', hemi: 0.85, sun: 1.0, sunCol: '#ffa060', lamp: 0, hemiCol: '#ffd0b0', groundCol: '#4a3a40', fog: ['#c88a7a', 12, 40], filter: 'saturate(1.2) contrast(1.06)' },
+  storm:    { sky: '#1a2030', hemi: 0.55, sun: 0.35, sunCol: '#9ab0d8', lamp: 4, hemiCol: '#8a9ac8', groundCol: '#1a1a28', fog: ['#1a2030', 6, 26], filter: 'saturate(1.1) contrast(1.12) brightness(0.98)' },
   frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
 
@@ -122,7 +126,7 @@ function buildShot(shot) {
     } else if (ch.seated && info.sofa && Math.abs(ch.base.x) < 1.2) { ch.base.z = info.sofa.z + 0.25; ch.seatY = info.sofa.y; }
     else ch.seatY = info.seatY ?? 0.47;
     // objet tenu en main
-    const holdName = ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
+    const holdName = (ch.is2d && /_back$/.test(ch.spec.holding || '')) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
     if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.1, 0.03); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); ch.held = p; }
   });
   // objets du plan
@@ -287,6 +291,7 @@ function animate(B, t) {
     else if (pl === 'orbit') { const a = T * 2 + k * 2; p.position.set(b.x + Math.cos(a) * 0.7, 1.6, b.z + Math.sin(a) * 0.7); }
     else if (pl === 'fly_across' || pl === 'fly_across_left') { const s = pl === 'fly_across' ? 1 : -1; p.position.set(lerp(-4 * s, 4 * s, U), 1.8, b.z - 0.5); }
     else if (pl === 'drive_across') { p.position.set(lerp(-14, 14, U), 0, (info.outdoor ? -1.7 : b.z - 3)); p.rotation.y = 0; }
+    if (p.userData.tick) p.userData.tick(T);   // objets animés (feu de camp, hélico…)
   }
   }
   return { u, tShot };
@@ -298,6 +303,7 @@ function applyMood(B, t) {
   hemi.intensity = m.hemi; sun.intensity = m.sun; sun.color.set(m.sunCol);
   hemi.color.set(m.hemiCol || '#dfe8ff'); hemi.groundColor.set(m.groundCol || '#4a4560');
   scene.background = new THREE.Color(m.sky);
+  scene.fog = m.fog ? new THREE.Fog(m.fog[0], m.fog[1], m.fog[2]) : (m === MOODS.night && B.info.outdoor ? new THREE.Fog('#101a48', 10, 34) : null);
   if (m.lamp) { const hp = B.focus ? headPos(B.focus) : V(0, 1.5, 0); lamp.position.set(hp.x + 0.6, hp.y + 0.8, hp.z + 0.8); lamp.intensity = m.lamp; } else lamp.intensity = 0;
   renderer.domElement.style.filter = m.filter || '';
 }
