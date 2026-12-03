@@ -87,10 +87,10 @@ def good(r: dict) -> tuple[bool, float]:
     if min(p) < 0 or any(b < a for a, b in zip(p, p[1:])):
         return False, 0
     score = len(set(p)) + (2 if p[-1] == n else 0) + (1 if p[0] <= 1 else 0)
-    return score >= 4, score
+    return score >= 4 and p[-1] == n, score
 
 
-def search(episode: int, out: Path, py: str, tries: int = 8) -> dict:
+def search(episode: int, out: Path, py: str, tries: int = 5) -> dict:
     best = None
     for k in range(tries):
         seed = episode * 100 + k
@@ -114,7 +114,7 @@ TAIL = 40  # images gardées après l'arrêt de l'objet
 
 def seg_frames(plan: dict, soft: int) -> int:
     o = plan["outcomes"][str(soft)] if str(soft) in plan["outcomes"] else plan["outcomes"][soft]
-    return int(min(SIM_FRAMES, max(75, o["stop"] + TAIL)))
+    return int(min(SIM_FRAMES, max(96, o["stop"] + TAIL)))  # au moins 3,2 s par niveau = 16 s au total
 
 
 def render(plan_path: Path, soft: int, out: Path, py: str) -> Path:

@@ -1,0 +1,79 @@
+name: Absurville quotidien (1 Short/jour)
+
+# 4e chaîne « Absurville » : publie vers 18 h (Paris) le plus ancien épisode non publié de la branche
+# « absurville » (episodes/<NN>_<slug>/short.mp4 + meta.json), au plus un par jour.
+# Les crons de ce dépôt arrivent en retard : vérification toutes les 20 min entre 17 h et 21 h UTC, et un
+# relais (absurville-relais.yml) lance ce workflow à 17 h 04 UTC.
+# Test du jeton sans rien publier : pousser .github/absurville-test.txt, ou lancer à la main avec mode=check.
+on:
+  schedule:
+    - cron: "*/20 17-20 * * *"
+  push:
+    paths: [".github/absurville-test.txt"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = vérifier le jeton ; auto = publier si c'est l'heure ; force = publier maintenant"
+        type: choice
+        options: [auto, check, force]
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: absurville
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: .
+      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+      ABSURVILLE_YOUTUBE_REFRESH_TOKEN: ${{ secrets.ABSURVILLE_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraire la file d'épisodes (branche absurville)
+        run: |
+          if git ls-remote --exit-code --heads origin absurville >/dev/null; then
+            git fetch -q origin absurville && git worktree add -q ab origin/absurville
+          else
+            mkdir -p ab/episodes
+          fi
+      - name: Mode
+        id: m
+        run: |
+          mode="${{ inputs.mode }}"
+          [ "${{ github.event_name }}" = "push" ] && mode=check
+          [ -n "$mode" ] || mode=auto
+          if [ "$mode" = auto ]; then
+            mode=$(python3 -c 'import datetime as d;from pathlib import Path;from absurville.publier import is_due;print("auto" if is_due(Path("ab"),d.datetime.now(d.timezone.utc)) else "skip")')
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"; echo "Mode : $mode"
+      - uses: actions/setup-python@v5
+        if: steps.m.outputs.mode != 'skip'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: steps.m.outputs.mode != 'skip'
+        run: pip install -r requirements.txt
+      - name: Vérifier / publier
+        if: steps.m.outputs.mode != 'skip'
+        run: |
+          case "${{ steps.m.outputs.mode }}" in
+            check) python -m absurville.publier --racine ab --check ;;
+            force) python -m absurville.publier --racine ab --force ;;
+            *) python -m absurville.publier --racine ab ;;
+          esac
+      - name: Noter la publication sur la branche absurville
+        if: steps.m.outputs.mode == 'auto' || steps.m.outputs.mode == 'force'
+        run: |
+          cd ab
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes/*/video_id.txt 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -qm "Absurville : épisode publié"
+          for i in 1 2 3 4; do git pull -q --rebase origin absurville && git push -q origin HEAD:absurville && break; sleep $((i * 5)); done
