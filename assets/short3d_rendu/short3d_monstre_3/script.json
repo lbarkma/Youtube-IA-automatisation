@@ -12,7 +12,8 @@
      "chars": [
       {
        "role": "wreck",
-       "action": "lie_awake"
+       "action": "shock",
+       "pos": "center"
       }
      ],
      "fx": [
@@ -24,7 +25,7 @@
     },
     {
      "says": "un père violent",
-     "bg": "slum_bedroom",
+     "bg": "slum_living",
      "framing": "wide",
      "chars": [
       {
@@ -34,13 +35,8 @@
       },
       {
        "role": "poor_mom",
-       "action": "shield",
-       "pos": "right"
-      },
-      {
-       "role": "thin_girl",
        "action": "cower",
-       "pos": "far_right"
+       "pos": "right"
       }
      ],
      "items": [
