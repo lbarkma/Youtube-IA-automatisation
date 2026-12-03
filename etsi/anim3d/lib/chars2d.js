@@ -247,6 +247,10 @@ export function pose2d(ch, action, t, opts = {}) {
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
   if ((opts.seated || SITTING.has(a)) && a !== 'walk' && a !== 'run') P.mode = 'sit';
+  {   // repère de tête (cadrage) : assis, le dessin descend de (jambes - 0,2) hauteurs de tête -> la caméra suit (03/12, gros plans assis coupés)
+    const B = { adult: [1.1, 1.4], stout: [1.15, 1.32], kid: [0.85, 1] }[ch.o.build || 'adult'] || [1.1, 1.4];
+    if (ch.headY0 === undefined) ch.headY0 = ch.head.position.y;
+    ch.head.position.y = P.mode === 'sit' ? ch.headY0 * (1 - (B[1] - 0.2) / (B[0] + B[1] + 0.5)) : ch.headY0; }
   card.position.set(0, 0, 0); card.scale.setScalar(1); card.rotation.set(0, card.rotation.y, 0);
   if (a === 'jump') card.position.y = Math.abs(Math.sin(k * 4)) * 0.35;
   else if (a === 'celebrate' || a === 'cheer' || a === 'dance') card.position.y = Math.abs(Math.sin(k * 5)) * 0.1;
