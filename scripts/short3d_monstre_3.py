@@ -33,8 +33,8 @@ OLD = lambda a="idle", **k: C("wreck", a, **k)  # noqa: E731  le monstre d'avant
 scenes = [
     # RAPPEL (retour de Bryan 02/12) : qui tombe sur la partie 3 sans avoir vu la 1 et la 2 doit comprendre en 8 s.
     ("Tu t'es réveillé dans le corps d'un père violent. Ta fille te dessine en monstre. Tu dois trois mille euros… et ce matin, on frappe à ta porte.", [
-        S("Tu t'es réveillé", "slum_bedroom", "medium", [OLD("lie_awake")], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
-        S("un père violent", "slum_bedroom", "wide", [OLD("angry", pos="left"), MOM("shield", pos="right"), KID("cower", pos="far_right")], items=[{"name": "beer_cans", "place": "ground"}], fx=["exclamation"], camera="shake", mood="gloomy", tag=K, focus=0),
+        S("Tu t'es réveillé", "slum_bedroom", "medium", [OLD("shock", pos="center")], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
+        S("un père violent", "slum_living", "wide", [OLD("angry", pos="left"), MOM("cower", pos="right")], items=[{"name": "beer_cans", "place": "ground"}], fx=["exclamation"], camera="shake", mood="gloomy", tag=K, focus=0),
         S("Ta fille te dessine", "slum_kitchen_clean", "insert", [], items=[{"name": "kid_drawing", "place": "big"}], camera="zoom_in", mood="gloomy", tag=K),
         S("trois mille euros", "slum_bedroom", "insert", [], items=[{"name": "debt_notebook", "place": "big"}], camera="zoom_in", mood="gloomy", tag=K),
         S("on frappe à ta porte", "slum_entry_empty", "closeup", [], sfx=["pound"], fx=["exclamation"], camera="shake", mood="gloomy", tag=K),
