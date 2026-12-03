@@ -2,10 +2,12 @@
 // Convention : le décor est centré en (0,0,0), sol y = 0, les personnages regardent vers +z (côté caméra).
 // Chaque décor renvoie : { slots: {far_left..far_right: [x, z]}, seated: bool | {slot: true}, seatY, surfaceY,
 //   room: {w, d, h} (la caméra reste dedans), sky: [matériaux des fenêtres], outdoor, wheel (volant…) }
-import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, patternTex, rnd, tr } from './core.js';
+import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, patternTex, rnd, tr, POST_ON } from './core.js';
+import { wallTex, floorTex, plankTex } from './paint.js';
 import { makeProp } from './props.js';
 import { SETS_PATRON, SET_ALIASES_PATRON, ALIAS_VARIANT_PATRON } from './sets_patron.js';
 import { SETS_PAINT } from './sets_paint.js';
+import { SETS_FOREST, SET_ALIASES_FOREST, ALIAS_VARIANT_FOREST, ALIAS_MOOD_FOREST } from './sets_forest.js';
 
 const SLOT_X = { far_left: -1.5, left: -0.75, center: 0, right: 0.75, far_right: 1.5 };
 export function slots(z = 0, spread = 1, zs = {}) { const o = {}; for (const k in SLOT_X) o[k] = [SLOT_X[k] * spread, zs[k] ?? z]; return o; }
@@ -13,12 +15,22 @@ export function put(g, name, pos, rotY = 0, label = '', scale = 1) { const p = m
 
 /** Pièce fermée : sol, 4 murs, plafond, fenêtres (ciel selon l'ambiance), plinthes. */
 export function room(g, { w = 6, d = 5, h = 2.8, wall = '#e8d8c0', wall2, floor = ['planks', '#b8885a', '#9a6e46'], ceiling = '#f4f0e8', windows = [], lamp = true } = {}) {
-  const fl = patternTex(floor[0], floor[1], floor[2], [w / 1.5, d / 1.5]);
+  // décors « peints » (03/12, style validé par Bryan) : murs et sols dessinés avec usure, joints sombres et flaques de lumière
+  const painted = POST_ON(), seed = Math.round(w * 13 + d * 7 + parseInt(wall.slice(1, 4), 16));
+  const SUN = 'rgba(255,236,190,A)', LAMP = 'rgba(255,214,150,A)';
+  const pools = windows.map((o) => o.wall === 'back' ? { x: w / 2 + (o.x || 0), z: 0.9, r: (o.w || 1.2) * 0.9, sy: 1.4, col: SUN, a: 0.3 }
+    : { x: o.wall === 'left' ? 0.9 : w - 0.9, z: d / 2 + (o.x || 0), r: (o.w || 1.2) * 0.9, sx: 1.4, col: SUN, a: 0.3 });
+  if (lamp) pools.push({ x: w / 2, z: d / 2, r: Math.min(w, d) * 0.45, col: LAMP, a: 0.22 });
+  const fl = !painted ? patternTex(floor[0], floor[1], floor[2], [w / 1.5, d / 1.5])
+    : floor[0] === 'planks' ? plankTex(w, d, { c1: floor[1], c2: floor[2], seed, pools })
+    : floorTex(w, d, { c1: floor[1], c2: floor[2], tile: floor[0] === 'tiles' ? 0.5 : 0.4, seed, pools });
   mesh(new THREE.PlaneGeometry(w, d), toon('#ffffff', { map: fl, cache: false }), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
   mesh(new THREE.PlaneGeometry(w, d), toon(ceiling), g, [0, h, 0], [Math.PI / 2, 0, 0]);
-  const wm = toon(wall), wm2 = toon(wall2 || wall);
+  const wl = (len, col, s, lights) => toon('#ffffff', { map: wallTex(len, h, { top: col, dado: null, seed: s, cracks: 0, damp: 1, dark: 0.26, lights }), cache: false });
+  const wlights = windows.filter(o => o.wall === 'back').map(o => ({ x: w / 2 + (o.x || 0), y: (o.y || 1.5) - 0.2, r: (o.w || 1.2) * 1.1, col: SUN, a: 0.18 }));
+  const wm = painted ? wl(w, wall, seed + 1, wlights) : toon(wall), wm2 = painted ? wl(d, wall2 || wall, seed + 2, []) : toon(wall2 || wall);
   mesh(new THREE.PlaneGeometry(w, h), wm, g, [0, h / 2, -d / 2]);
-  mesh(new THREE.PlaneGeometry(w, h), wm, g, [0, h / 2, d / 2], [0, Math.PI, 0]);
+  mesh(new THREE.PlaneGeometry(w, h), painted ? wl(w, wall, seed + 3, []) : wm, g, [0, h / 2, d / 2], [0, Math.PI, 0]);
   mesh(new THREE.PlaneGeometry(d, h), wm2, g, [-w / 2, h / 2, 0], [0, Math.PI / 2, 0]);
   mesh(new THREE.PlaneGeometry(d, h), wm2, g, [w / 2, h / 2, 0], [0, -Math.PI / 2, 0]);
   const pl = toon('#ffffff');
@@ -458,7 +470,7 @@ export const SETS = {
 };
 export const SET_ALIASES = {
   bedroom_night: 'bedroom', classroom: 'school', city: 'street', city_night: 'street', road: 'street', bus_stop: 'street',
-  forest: 'park', snow: 'park', beach: 'park', rooftop: 'street', hospital: 'office', lab: 'office', supermarket: 'grocery',
+  snow: 'park', beach: 'park', rooftop: 'street', hospital: 'office', lab: 'office', supermarket: 'grocery',
   cinema: 'living_room', stage: 'party', voiture: 'car', ascenseur: 'elevator', chambre: 'bedroom', cuisine: 'kitchen', salon: 'living_room',
   ecole: 'school', classe: 'school', couloir: 'hallway', cantine: 'cafeteria', rue: 'street', parc: 'park', bureau: 'office',
   plain: 'studio', black: 'studio', rays: 'studio', red_alert: 'studio', blue_rays: 'studio', dark: 'studio', dark_room: 'bedroom',
@@ -468,11 +480,12 @@ export const SET_ALIASES = {
   pont: 'bridge', terrain: 'pitch', foot: 'pitch', stade: 'pitch', porche: 'front_door', porte_maison: 'front_door', perron: 'front_door',
 };
 /** Variante imposée par l'alias (ex. snow → parc enneigé, city_night → rue de nuit). */
-export const ALIAS_VARIANT = { slum_living_clean: 5, slum_kitchen_clean: 5, slum_bathroom_shower: 5, slum_entry_empty: 6, snow: 1, beach: 2, forest: 3, city_night: 2, bedroom_night: 1 };
+export const ALIAS_VARIANT = { slum_living_clean: 5, slum_kitchen_clean: 5, slum_bathroom_shower: 5, slum_entry_empty: 6, snow: 1, beach: 2, city_night: 2, bedroom_night: 1 };
 export const ALIAS_MOOD = { city_night: 'night', bedroom_night: 'night', dark_room: 'lamp', red_alert: 'danger', dark: 'night' };
 export const STUDIO_COLOR = { black: '#0a0a10', red_alert: '#7a0a0a', blue_rays: '#1a3a9a', rays: '#e8a01a', dark: '#1a1a2a', plain: '#5a6ad8', space: '#0a0a24', earth: '#0a0a24', ocean: '#1a5aa8' };
 
-Object.assign(SETS, SETS_PATRON, SETS_PAINT); Object.assign(SET_ALIASES, SET_ALIASES_PATRON); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_PATRON);   // série « Le patron tyran » (02/12)
+Object.assign(SETS, SETS_PATRON, SETS_PAINT, SETS_FOREST); Object.assign(SET_ALIASES, SET_ALIASES_FOREST); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_FOREST); Object.assign(ALIAS_MOOD, ALIAS_MOOD_FOREST);   // forêt (03/12)
+ Object.assign(SET_ALIASES, SET_ALIASES_PATRON); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_PATRON);   // série « Le patron tyran » (02/12)
 
 export function buildSet(name, variant) {
   const g = new THREE.Group();

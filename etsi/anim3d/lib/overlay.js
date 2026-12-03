@@ -65,6 +65,9 @@ export function drawOverlay(O, ctx) {
     else if (f === 'unfreeze') { const a = clamp(1 - tShot * 3); if (a > 0) { g.fillStyle = `rgba(255,255,255,${a * 0.5})`; g.fillRect(0, 0, W, H); } }
     else if (f === 'steam') { for (let i = 0; i < 7; i++) { const p = (tShot * 0.45 + i / 7) % 1; g.strokeStyle = `rgba(255,255,255,${0.55 * (1 - p)})`; g.lineWidth = 14 * S; g.lineCap = 'round'; const x0 = W * (0.32 + (i % 4) * 0.12); g.beginPath(); for (let k = 0; k <= 8; k++) { const y = H * (0.62 - p * 0.35 - k * 0.025); const x = x0 + Math.sin(k * 0.9 + t * 3 + i) * 18 * S; k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }
     else if (f === 'buzz') { const a = Math.abs(Math.sin(t * 30)); g.strokeStyle = `rgba(255,255,255,${0.5 + a * 0.5})`; g.lineWidth = 8 * S; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(W / 2, H * 0.5, (120 + i * 50) * S, sd > 0 ? -0.5 : Math.PI - 0.5, sd > 0 ? 0.5 : Math.PI + 0.5); g.stroke(); } stroked(g, 'BZZZ', W / 2, H * 0.3 + Math.sin(t * 40) * 4 * S, 70 * S, '#fff', '#1a1a22'); }
+    else if (f === 'lightning') {   // éclairs : 2 flashs blancs bleutés irréguliers par seconde environ + zigzag
+      const ph = (t * 0.9) % 1.7, a = ph < 0.06 ? 0.85 : ph > 0.12 && ph < 0.16 ? 0.55 : 0; if (a) { g.fillStyle = `rgba(220,230,255,${a})`; g.fillRect(0, 0, W, H);
+        g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 6 * S; g.beginPath(); let x = W * (0.2 + ((Math.floor(t * 0.9 / 1.7) * 0.37) % 0.6)), y = 0; g.moveTo(x, y); while (y < H * 0.45) { x += (R() - 0.5) * 80 * S; y += 40 * S; g.lineTo(x, y); } g.stroke(); } }
     else if (f === 'night') { g.fillStyle = 'rgba(10,15,50,0.35)'; g.fillRect(0, 0, W, H); }
   }
   // effets accrochés à la tête du personnage cadré
