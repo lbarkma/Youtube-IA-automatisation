@@ -1,8 +1,11 @@
 // Réalisation : transforme le SPEC (mêmes plans AnimShot que le moteur 2D) en images 3D.
 // window.render(t) dessine l'image à l'instant t. window.LIBRARY liste ce que le moteur sait dessiner.
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
-import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash } from './core.js';
-import { makeChar, pose, headPos, SITTING, ROLES } from './chars.js';
+import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
+import { makePost, DOF } from './post.js';
+import { makeChar2d, pose2d, draw2d } from './chars2d.js';
+const STYLE2D = (window.SPEC || {}).char_style !== '3d'   // persos 2D dessinés par défaut (validé par Bryan le 03/12);   // persos 2D dessinés (03/12, essai style Mr omi)
+import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
 import { makeProp, PROPS, PROP_ALIASES } from './props.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
 import { makeOverlay, drawOverlay } from './overlay.js';
@@ -16,21 +19,39 @@ renderer.domElement.style.cssText = 'position:absolute;left:0;top:0';
 document.body.appendChild(renderer.domElement);
 const effect = new OutlineEffect(renderer, { defaultThickness: 0.004, defaultColor: [0.12, 0.08, 0.25] });
 const overlay = makeOverlay(RW, RH);
+const post = POST_ON() ? makePost(renderer, RW, RH) : null;   // encre + flou d'objectif + étalonnage (03/12, cf. post.js)
+const mesh2 = (g, m) => new THREE.Mesh(g, m);
+const SHADOW_MAT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(25,18,30,0.6)'); gr.addColorStop(0.55, 'rgba(25,18,30,0.35)'); gr.addColorStop(1, 'rgba(25,18,30,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c);
+  const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }); m.userData.outlineParameters = { visible: false }; return m; })();
 const camera = new THREE.PerspectiveCamera(40, RW / RH, 0.03, 200);
 const scene = new THREE.Scene();
 const hemi = new THREE.HemisphereLight('#dfe8ff', '#4a4560', 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff4e0', 1.2); sun.position.set(3, 6, 5); scene.add(sun);
 const lamp = new THREE.PointLight('#ffd9a0', 0, 8, 1.5); scene.add(lamp);
 
+// Ambiances (01/12, retour de Bryan : couleurs franches, contraste froid / chaud lisible sur un petit écran).
+// hemiCol/groundCol teintent la lumière d'ambiance ; filter = étalonnage final.
 const MOODS = {
-  '':       { sky: '#9fd0ff', hemi: 1.05, sun: 1.25, sunCol: '#fff4e0', lamp: 0, bg: '#9fd0ff' },
-  day:      { sky: '#9fd0ff', hemi: 1.1, sun: 1.35, sunCol: '#fff4e0', lamp: 0 },
-  night:    { sky: '#121838', hemi: 0.42, sun: 0.25, sunCol: '#8aa0ff', lamp: 9 },
-  lamp:     { sky: '#0c1028', hemi: 0.3, sun: 0.1, sunCol: '#8aa0ff', lamp: 14 },
-  sunset:   { sky: '#f0907a', hemi: 0.8, sun: 1.2, sunCol: '#ffb070', lamp: 0 },
+  '':       { sky: '#9fd0ff', hemi: 1.05, sun: 1.25, sunCol: '#fff4e0', lamp: 0, bg: '#9fd0ff', filter: 'saturate(1.18) contrast(1.05)' },
+  day:      { sky: '#9fd0ff', hemi: 1.1, sun: 1.35, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(1.2) contrast(1.05)' },
+  night:    { sky: '#101a48', hemi: 0.5, sun: 0.3, sunCol: '#7a98ff', lamp: 8, hemiCol: '#8aa4ff', groundCol: '#1a1a40', filter: 'saturate(1.25) contrast(1.08)' },
+  lamp:     { sky: '#0c1028', hemi: 0.3, sun: 0.1, sunCol: '#8aa0ff', lamp: 14, filter: 'saturate(1.2) contrast(1.08)' },
+  sunset:   { sky: '#f0907a', hemi: 0.8, sun: 1.2, sunCol: '#ffb070', lamp: 0, filter: 'saturate(1.25) contrast(1.05)' },
   flashback:{ sky: '#c8d8e8', hemi: 1.0, sun: 0.9, sunCol: '#fff4e0', lamp: 0, filter: 'saturate(0.35) sepia(0.35) brightness(1.08)' },
   dream:    { sky: '#e8c8ff', hemi: 1.1, sun: 1.0, sunCol: '#ffe0ff', lamp: 0, filter: 'saturate(1.2) brightness(1.1) blur(0.6px)' },
-  danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0 },
+  danger:   { sky: '#3a0a0a', hemi: 0.6, sun: 0.8, sunCol: '#ff5a4a', lamp: 0, filter: 'saturate(1.3) contrast(1.1)' },
+  // misère : bleu froid franc (plus de brun terne), la peau reste lisible
+  gloomy:   { sky: '#5a6a8a', hemi: 1.2, sun: 1.1, sunCol: '#e8eeff', lamp: 0, hemiCol: '#d4def8', groundCol: '#4a5070', filter: 'saturate(1.22) contrast(1.08) brightness(1.06)' },
+  morning:  { sky: '#cfe0f4', hemi: 1.3, sun: 1.25, sunCol: '#eef4ff', lamp: 0, hemiCol: '#e4ecff', filter: 'saturate(1.15) contrast(1.06) brightness(1.06)' },
+  // tendresse : doré franc
+  warm:     { sky: '#ffc880', hemi: 1.05, sun: 1.15, sunCol: '#ffd49a', lamp: 0.8, hemiCol: '#fff0d8', groundCol: '#6a4a30', filter: 'saturate(1.18) sepia(0.06) contrast(1.05) brightness(1.04)' },
+  hope:     { sky: '#ffd8a0', hemi: 1.0, sun: 1.2, sunCol: '#ffe6b0', lamp: 0, filter: 'saturate(1.2) brightness(1.04)' },
+  // forêt (03/12) : brouillard, crépuscule, orage (éclairs via fx lightning)
+  fog:      { sky: '#c8d0d0', hemi: 1.15, sun: 0.7, sunCol: '#e8eef0', lamp: 0, hemiCol: '#e4ecec', groundCol: '#5a6a5a', fog: ['#c8d0d0', 4, 22], filter: 'saturate(0.95) contrast(1.02) brightness(1.04)' },
+  dusk:     { sky: '#e89a6a', hemi: 0.85, sun: 1.0, sunCol: '#ffa060', lamp: 0, hemiCol: '#ffd0b0', groundCol: '#4a3a40', fog: ['#c88a7a', 12, 40], filter: 'saturate(1.2) contrast(1.06)' },
+  storm:    { sky: '#1a2030', hemi: 0.55, sun: 0.35, sunCol: '#9ab0d8', lamp: 4, hemiCol: '#8a9ac8', groundCol: '#1a1a28', fog: ['#1a2030', 6, 26], filter: 'saturate(1.1) contrast(1.12) brightness(0.98)' },
   frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
 
@@ -66,16 +87,21 @@ function buildShot(shot) {
   const used = new Set();
   const chars = specs.map((c, i) => {
     if (!ROLES[c.role]) missing.add('perso:' + c.role);
-    const ch = makeChar(c, i);
+    const ch = STYLE2D ? makeChar2d(c, i) : makeChar(c, i);
     let pos = c.pos && c.pos !== 'center' || n === 1 ? (c.pos || 'center') : defs[i] || 'center';
     if (info.key === 'car') pos = c.role === 'hero' ? 'right' : (i === 0 || !used.has('left') ? 'left' : (used.has('far_left') ? 'far_right' : 'far_left'));
     if (used.has(pos)) pos = defs.find(p => !used.has(p)) || ['far_left', 'far_right', 'left', 'right', 'center'].find(p => !used.has(p)) || pos;
     used.add(pos);
     const [x, z] = (info.slots && info.slots[pos]) || [0, 0];
     ch.slot = pos; ch.base = new THREE.Vector3(x, 0, z);
+    if (isLying(c.action) && info.bed) {   // couché : la position de base est sur le lit (caméra comprise)
+      const ly = specs.filter(o => isLying(o.action)); const li = ly.indexOf(c);
+      ch.base.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); }
     if (info.charScale) { ch.scale *= info.charScale; ch.root.scale.setScalar(ch.scale); }
     ch.seated = SITTING.has(c.action) || info.seated === true || (info.seated && info.seated[pos]);
     ch.action = c.action || 'idle'; ch.spec = c;
+    ch.root.traverse(o => { o.userData.char = true; });   // encre prune des persos (post.js)
+    if (post && !isLying(c.action)) { const b = mesh2(new THREE.CircleGeometry(0.42, 28), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; ch.root.add(b); }   // ombre de contact sous les pieds (03/12)
     scene.add(ch.root); objects.push(ch.root);
     return ch;
   });
@@ -92,7 +118,7 @@ function buildShot(shot) {
     ch.yaw = yaw;
     // chaise / bureau pour les actions assises si le décor n'a pas de siège
     if (ch.seated && !info.seated && !(info.sofa && Math.abs(ch.base.x) < 1.2)) {
-      const chair = makeProp('chair'); chair.position.set(ch.base.x, 0, ch.base.z - 0.05); chair.rotation.y = yaw + Math.PI; scene.add(chair); objects.push(chair);
+      const chair = makeProp('chair'); chair.position.set(ch.base.x, 0, ch.base.z - 0.05); chair.rotation.y = yaw;   /* dossier DERRIÈRE le perso */ scene.add(chair); objects.push(chair);
       ch.seatY = 0.47;
       const desk = { type: 'laptop', write: 'paper', play: 'controller' }[ch.action];
       if (desk && !info.desks) { const d = makeProp('desk'); d.position.set(ch.base.x + Math.sin(yaw) * 0.55, 0, ch.base.z + Math.cos(yaw) * 0.55); d.rotation.y = yaw; d.scale.set(0.6, 1, 0.8); scene.add(d); objects.push(d);
@@ -100,7 +126,7 @@ function buildShot(shot) {
     } else if (ch.seated && info.sofa && Math.abs(ch.base.x) < 1.2) { ch.base.z = info.sofa.z + 0.25; ch.seatY = info.sofa.y; }
     else ch.seatY = info.seatY ?? 0.47;
     // objet tenu en main
-    const holdName = ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
+    const holdName = (ch.is2d && /_back$/.test(ch.spec.holding || '')) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
     if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.1, 0.03); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); ch.held = p; }
   });
   // objets du plan
@@ -151,11 +177,12 @@ function cameraFor(B, t, u) {
   const side = V(Math.cos(yaw), 0, -Math.sin(yaw));
   const R = (hash(shot._i + ':' + framing) % 100) / 100 - 0.5;   // variation d'angle propre au plan
   const small = info.key === 'car';
-  const lying = (c) => c && ['sleep', 'lie'].includes(c.action);
+  const lying = (c) => c && isLying(c.action);
   if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
     // personnage allongé : vue de dessus sur le visage (jamais depuis les pieds)
-    const up = { extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3;
-    target = hp.clone(); pos = hp.clone().add(V(R * 0.4, up, up * 0.45)); fov = 42;
+    // (adulte : tête plus grosse → caméra plus haute, presque à la verticale, front en haut de l'image)
+    const up = ({ extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3) * (focus.scale < 0.9 ? 1 : 1.55);
+    target = hp.clone(); pos = hp.clone().add(V(R * 0.3, up, up * 0.2)); fov = 42;
   } else if (chars.some(lying) && (framing === 'wide' || !focus)) {
     const pts = chars.map(c => headPos(c)); const c = pts.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
     target = c.clone().add(V(0, 0, 0.35)); pos = c.clone().add(V(R * 0.6, 2.3, 1.7)); fov = 55;
@@ -204,18 +231,29 @@ function cameraFor(B, t, u) {
   if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
-  else { const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(1.04, 0.96, k))); }   // léger travelling avant permanent
+  else { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.06, 0.06, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.08, 0.93, k))); }   // travelling avant + léger arc : chaque plan bouge (01/12)
+  if (post) {   // arrivée du plan en « coup de caméra » qui se pose (ease-out ~8 images, mesuré sur la référence)
+    const ts = t - shot.start, kk = 1 - easeOut(clamp(ts / 0.34));
+    if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
+  }
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
   pos.add(V(noise(t, 11) * 0.012 + Math.sin(t * 47) * sh, noise(t, 17) * 0.01 + Math.sin(t * 53) * sh, 0));
+  const d0 = pos.distanceTo(target);
   clampCam(pos, info);
+  { const d1 = pos.distanceTo(target); if (d1 > 0.05 && d1 < d0 * 0.97) fov = Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * d0 / d1) * 180 / Math.PI); }   // caméra bloquée par un mur : on élargit le champ au lieu de coller la tête (01/12)
   // jamais de caméra à l'intérieur d'une tête
   for (const c of chars) { const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
     if (d < r) { const out = pos.clone().sub(h); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); pos = h.clone().add(out.normalize().multiplyScalar(r)); } }
   if (RW < RH) {   // vertical 9:16 (Shorts) : champ élargi selon le cadrage pour garder les personnages entiers
-    const k = { wide: 1.7, medium: 1.55, over_shoulder: 1.6, closeup: 1.45, extreme: 1.75, insert: 1.5 }[framing] || 1.6;
+    const k = { wide: 1.7, medium: 1.6, over_shoulder: 1.6, closeup: 1.6, extreme: 1.75, insert: 1.5 }[framing] || 1.6;   // gros plan : on garde les épaules (moins de « grosse tête »)
     fov = Math.min(105, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * k) * 180 / Math.PI);
   }
   camera.position.copy(pos); camera.lookAt(target); camera.fov = fov; camera.updateProjectionMatrix();
+  if (post) {   // inclinaison légère (2-4°) sur les plans serrés ou dramatiques, comme la référence (rolls 4-5°)
+    const drama = ['danger', 'gloomy', 'night'].includes(shot.mood || '') || cam === 'shake';
+    const tight = ['closeup', 'extreme', 'over_shoulder'].includes(framing);
+    if (drama || (tight && Math.abs(R) > 0.2)) camera.rotateZ((R >= 0 ? 1 : -1) * (drama ? 0.065 : 0.042) * (0.7 + 0.3 * ease(u)));
+  }
 }
 
 // ------------------------------------------------------------------ animation d'un plan
@@ -236,9 +274,12 @@ function animate(B, t) {
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
-    pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
-      lieY: info.bed && Math.abs(ch.base.x - info.bed[0]) < 1 ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
-    if (['sleep', 'lie'].includes(action) && info.bed) { ch.root.position.set(info.bed[0], 0, info.bed[2] + 0.55); ch.root.rotation.y = 0; }
+    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
+      lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12 }); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
+      lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
+    if (isLying(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit
+      const ly = chars.filter(c => isLying(c.spec.action)); const li = ly.indexOf(ch);
+      ch.root.position.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); ch.root.rotation.y = 0; }
   });
   { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
   for (const p of items) {
@@ -250,6 +291,7 @@ function animate(B, t) {
     else if (pl === 'orbit') { const a = T * 2 + k * 2; p.position.set(b.x + Math.cos(a) * 0.7, 1.6, b.z + Math.sin(a) * 0.7); }
     else if (pl === 'fly_across' || pl === 'fly_across_left') { const s = pl === 'fly_across' ? 1 : -1; p.position.set(lerp(-4 * s, 4 * s, U), 1.8, b.z - 0.5); }
     else if (pl === 'drive_across') { p.position.set(lerp(-14, 14, U), 0, (info.outdoor ? -1.7 : b.z - 3)); p.rotation.y = 0; }
+    if (p.userData.tick) p.userData.tick(T);   // objets animés (feu de camp, hélico…)
   }
   }
   return { u, tShot };
@@ -259,7 +301,9 @@ function applyMood(B, t) {
   const shot = B.shot; const m = MOODS[shot.mood || B.info.mood || ''] || MOODS[''];
   for (const s of B.info.sky || []) s.color.set(m.sky);
   hemi.intensity = m.hemi; sun.intensity = m.sun; sun.color.set(m.sunCol);
+  hemi.color.set(m.hemiCol || '#dfe8ff'); hemi.groundColor.set(m.groundCol || '#4a4560');
   scene.background = new THREE.Color(m.sky);
+  scene.fog = m.fog ? new THREE.Fog(m.fog[0], m.fog[1], m.fog[2]) : (m === MOODS.night && B.info.outdoor ? new THREE.Fog('#101a48', 10, 34) : null);
   if (m.lamp) { const hp = B.focus ? headPos(B.focus) : V(0, 1.5, 0); lamp.position.set(hp.x + 0.6, hp.y + 0.8, hp.z + 0.8); lamp.intensity = m.lamp; } else lamp.intensity = 0;
   renderer.domElement.style.filter = m.filter || '';
 }
@@ -277,7 +321,18 @@ window.render = function (t) {
   applyMood(built, t);
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
-  effect.render(scene, camera);
+  if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
+    for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint); }
+  if (post) {
+    // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
+    let fr = built.shot.framing || 'wide'; let focusD = 3;
+    if (fr === 'insert' && built.items.length) { const bb = new THREE.Box3().setFromObject(built.items[0]); focusD = camera.position.distanceTo(bb.getCenter(V(0, 0, 0))); }
+    else if (built.focus) focusD = camera.position.distanceTo(headPos(built.focus));
+    else fr = 'wide';
+    if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
+    if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
+    post.render(scene, camera, { focus: Math.max(0.2, focusD), cInf: built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0) });
+  } else effect.render(scene, camera);
   let focusScreen = null;
   if (built.focus) {
     const hp = headPos(built.focus); const top = hp.clone().add(V(0, 0.4 * built.focus.scale, 0));

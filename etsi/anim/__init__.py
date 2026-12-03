@@ -65,7 +65,7 @@ def vary_shots(shots: list[dict], same_set_ok: bool = False) -> list[dict]:
         if i == 0:
             continue
         prev = shots[i - 1]
-        if s.get("big") or s.get("framing") == "insert":
+        if s.get("big") or s.get("framing") == "insert" or prev.get("big") or prev.get("framing") == "insert":
             continue
         n = len(s.get("chars") or [])
         if s.get("framing") == prev.get("framing") or (not same_set_ok and s.get("bg") == prev.get("bg") and s.get("framing") == "wide"):
@@ -152,7 +152,7 @@ def align_shots(plan: list, words: list[WordTiming], start: float, end: float,
 
 def build_spec(title: str, segments: list[AudioSegment], starts: list[float], total: float,
                scene_shots: list[list[AnimShot]], scene_keywords: list[list[str]], width: int, height: int,
-               hide_title: bool = False, engine: str = "2d", lang: str = "fr", caption_words: int = 3) -> dict:
+               hide_title: bool = False, engine: str = "2d", lang: str = "fr") -> dict:
     shots, words, aligned = [], [], 0
     ends = starts[1:] + [total]
     for seg, s0, s1, plan, kws in zip(segments, starts, ends, scene_shots, scene_keywords):
@@ -162,7 +162,7 @@ def build_spec(title: str, segments: list[AudioSegment], starts: list[float], to
         aligned += found
         for shot, (a, b) in zip(plan, spans):
             shots.append({"start": round(a, 3), "end": round(b, 3), **shot.model_dump()})
-        words += caption_groups(abs_words, {_norm(k) for kw in kws for k in kw.split()}, max_words=caption_words)
+        words += caption_groups(abs_words, {_norm(k) for kw in kws for k in kw.split()})
     if shots:
         shots[0]["start"], shots[-1]["end"] = 0.0, round(total, 3)
         log.info("Plans calés sur la phrase qu'ils illustrent : %d / %d", aligned, len(shots))

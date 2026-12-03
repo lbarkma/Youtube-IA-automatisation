@@ -1,0 +1,107 @@
+{
+ "episodes": [
+  {
+   "ep": 1,
+   "date": "2026-11-29",
+   "slot": 0,
+   "format": "escape",
+   "rule": "clock",
+   "seed": 2384,
+   "video_id": "uRefpUjf-Fs",
+   "title": "Can It Escape Before 0? (manual upload)"
+  },
+  {
+   "ep": 2,
+   "date": "2026-11-30",
+   "slot": 0,
+   "format": "escape",
+   "rule": "grow",
+   "seed": 2496,
+   "video_id": "ZJc2_qfXCTU",
+   "title": "Can It Escape Before It's Too Big? | RuleBall Ep. 2"
+  },
+  {
+   "ep": 3,
+   "date": "2026-11-30",
+   "slot": 1,
+   "format": "multiply",
+   "rule": "one-gap",
+   "seed": 3209,
+   "video_id": "ErT844K96eQ",
+   "title": "Every Bounce Makes A New Ball... Can It Reach 100? | RuleBall Ep. 3"
+  },
+  {
+   "ep": 4,
+   "date": "2026-11-30",
+   "slot": 2,
+   "format": "colors",
+   "rule": "4-split",
+   "seed": 4209,
+   "video_id": "O0xZz4Xsyck",
+   "title": "Which Color Wins? 4 Colors Battle | RuleBall Ep. 4"
+  },
+  {
+   "ep": 5,
+   "date": "2026-12-01",
+   "slot": 1,
+   "format": "multiply",
+   "rule": "one-gravity",
+   "seed": 5070,
+   "video_id": "9JhmkbaIKsU",
+   "title": "Every Bounce Makes A New Ball... Can It Reach 95? | RuleBall Ep. 5"
+  },
+  {
+   "ep": 6,
+   "date": "2026-12-01",
+   "slot": 2,
+   "format": "colors",
+   "rule": "4-underdog",
+   "seed": 6292,
+   "video_id": "tr69elKkxZI",
+   "title": "Which Color Wins? 4 Colors Battle | RuleBall Ep. 6"
+  },
+  {
+   "ep": 7,
+   "date": "2026-12-01",
+   "slot": 0,
+   "format": "escape",
+   "rule": "gap",
+   "seed": 7180,
+   "video_id": "ftRaZRA9glI",
+   "title": "Can It Escape Before The Gaps Close? | RuleBall Ep. 7"
+  },
+  {
+   "ep": 8,
+   "date": "2026-12-02",
+   "slot": 0,
+   "format": "escape",
+   "rule": "clock",
+   "seed": 8646,
+   "video_id": "IVGaJaarxdg",
+   "title": "Is It Too Early For This Song? 🎄 | RuleBall Ep. 8",
+   "melody": "jingle_bells"
+  },
+  {
+   "ep": 9,
+   "date": "2026-12-02",
+   "slot": 1,
+   "format": "multiply",
+   "rule": "two-gap",
+   "seed": 9135,
+   "video_id": "gWfTLtrOGAQ",
+   "title": "Your Childhood Called... Name This Song 🎮 | RuleBall Ep. 9",
+   "melody": "nokia"
+  },
+  {
+   "ep": 10,
+   "date": "2026-12-02",
+   "slot": 2,
+   "format": "colors",
+   "rule": "4-speed",
+   "seed": 10089,
+   "video_id": "VtRaoOF6WZ0",
+   "title": "Every Bounce Plays A Note... Name The Song! 🎵 | RuleBall Ep. 10",
+   "melody": "we_wish_you"
+  }
+ ]
+}

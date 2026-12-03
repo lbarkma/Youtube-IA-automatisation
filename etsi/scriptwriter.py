@@ -53,7 +53,7 @@ Each shot shows LITERALLY what is said at that moment, as a concrete everyday si
   at the bus stop, the test paper on the school desk.
 - camera: static, zoom_in, zoom_out, pan_left, pan_right, shake (impact), tilt_up, scroll (set scrolls: walking/running).
 - mood: "" (normal), night, lamp (dark room, light on the face), sunset, flashback (memory: desaturated blue),
-  dream, danger (pulsing red).
+  dream, danger (pulsing red), gloomy (misery: cold blue), warm (tenderness: golden), morning (cold dawn), hope.
 - fx (0-2): speed_lines, rain, snow, leaves, confetti, stars, hearts, money, fire, explosion, zzz, question,
   exclamation, idea, sweat, clock, flash.
 - thought: bubble over the framed character with an item name or 1-2 words (what they imagine), else "".
@@ -67,6 +67,12 @@ Each shot shows LITERALLY what is said at that moment, as a concrete everyday si
 VARIETY RULES (mandatory): never the same bg more than 2 shots in a row; never the same framing twice in a row;
 at least 40% of shots have 2 or more characters interacting; alternate wide / medium / closeup / over_shoulder /
 insert; every shot changes something visible; one reaction closeup or extreme after each surprising sentence.
+SHORTS THAT GO VIRAL (Bryan, 01/12, mandatory): (1) the very first shot is ACTION, never a title card or a still face;
+(2) the stake stays on screen: every tag carries the countdown or the stake ("5:00 AM · 5 H LEFT", "€4.20 LEFT");
+(3) at most ONE closeup or extreme in four shots: prefer wide and medium shots where characters DO something;
+(4) mood carries the emotion with clear colours: misery or fear = gloomy or night, tenderness =
+warm or sunset, joy = normal day; (5) emotions must read on a phone: sad characters use cry / sad / tremble (tears
+are drawn), scared ones cower / scared / shield, and their dialogue tag carries the emotion (« [FA:triste] … »).
 keywords: 1 to 4 words copied exactly from the narration, highlighted in yellow capitals in the captions.
 """
 
@@ -103,12 +109,9 @@ eyes, like the successful « TOI » channel videos), rendered in 9:16. For short
 - Extra actions in 3D: drive (in bg "car"), nervous (sweat + blush), blush, snap.
 - Objects drawn in 3D: {props}. Use them for items/holding: the viewer must SEE what the voice says.
 - 1 or 2 main sets for the whole Short (variety comes from framing, actions, expressions and fx), plus flat cards.
-- SCALE AND LIFE (what makes the viral 3D Shorts look rich): open and reveal on a `wide` shot of the whole place
-  seen from above; at least 1 shot in 3 is `wide` with 4 or more characters (crowd, neighbors, strangers) all moving;
-  bright daylight sets (street, park, school, beach), never a dark or empty room; the hero alone in close-up is at
-  most 1 shot in 3.
-- All the Short rules still apply: the rule shown on frame 1, a gag every 3-5 seconds in the world montage, mystery,
-  reveal in a wide shot, cliffhanger + question to the viewer.
+- Each shot's `says` = the first 3 to 6 words of the narration it illustrates, copied exactly.
+- All the Short rules still apply: action on frame 1, counter in `tag` on the first shot of each scene, a gag every
+  5-8 seconds, loop ending, "YES or NO?".
 """
 
 SYSTEM = {
@@ -150,34 +153,31 @@ Pour chaque scène, donne ses plans animés (shots, voir le guide ANIMATED SHOTS
 Marque highlight=true sur les 3 ou 4 scènes les plus spectaculaires.
 
 HISTOIRE VERTICALE (9:16, publiée en Short YouTube et sur TikTok), environ {short_words} mots, en {short_min} à {short_max}
-short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, pas une bande-annonce. Suis la forme des
-Shorts viraux « Dans cette ville… » (1 M de vues en 19 h, 107 s regardées jusqu'au bout) :
-1. ACCROCHE = LA RÈGLE (0-3 s) : la première phrase énonce la règle absurde du monde comme un fait, avec sa sanction,
-   jamais une question (« Dès aujourd'hui, tu prends un kilo de muscle par heure. Saute un repas et tu t'écroules. »).
-   Le premier plan MONTRE la sanction qui arrive à quelqu'un (jamais de carton texte, ni `big`, ni `label`, ni fond
-   noir dans les 2 premières short_scenes). Pas de phrase « Et si », pas de titre lu.
-2. TOUR DU MONDE (3-20 s) : 4 à 6 vignettes rapides de personnes DIFFÉRENTES qui vivent avec la règle, une phrase et
-   un plan chacune, chacune un gag (le boulanger, la mamie au déambulateur, un mariage, le prof, le maire…). Des foules
-   et des lieux du quotidien : on comprend la règle en la voyant partout, pas par des explications.
-3. FIL MYSTÈRE (dès ~20 s) : « tu » as une question à laquelle personne ne répond (« Pourquoi personne ne… ? »). Tu
-   enquêtes en 2 ou 3 étapes, chacune fait monter l'enjeu (un endroit interdit, un secret, un compte à rebours).
-4. RÉVÉLATION (~70 % de la vidéo) : un retournement qui change tout le monde, MONTRÉ dans un grand plan large.
-5. FIN = conséquence + suspense, puis une question directe au spectateur qui l'invite à choisir (« Tu t'enfuirais avec
-   moi ? », « Tu acceptes ? OUI ou NON ? »). Chaque Short reste complet : jamais « partie 2 » dans le titre (sur la
-   chaîne modèle, la partie 2 d'un Short à 2,2 M de vues a fait 36 k), une suite = une nouvelle règle autonome.
-- Toujours « tu », phrases de 3 à 10 mots, aucune explication de plus d'une phrase, aucun temps mort.
-- Compteur dans `tag` facultatif : seulement s'il fait partie de la règle (heures, kilos, jours restants).
+short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, pas une bande-annonce :
+- LA QUESTION DÈS LA 1re SECONDE : la toute première phrase est exactement la question « Et si tu… ? » (moins
+  d'une seconde et demie à l'oral, aucun mot avant), pendant que l'image bouge déjà ;
+- L'IMAGE 1 EST DE L'ACTION, JAMAIS UN CARTON : le premier plan bouge déjà (pas de `big`, pas de `label`, pas de fond
+  noir dans les 2 premières short_scenes) ; le titre « Et si… » est incrusté automatiquement par-dessus ;
+- un COMPTEUR VISIBLE qui monte pendant toute la vidéo dans le `tag` de chaque plan (heure « 7h02 » → « 23h59 »,
+  « JOUR 1 » → « JOUR 30 », pensées entendues, euros gagnés…) : on reste pour voir où il s'arrête ;
+- une vraie histoire vécue par « tu » (toi + ton pouvoir, ou toi + ta crush) : situations du quotidien, montée en
+  puissance, rebondissement ; un gag ou une surprise toutes les 5 à 8 secondes, moins d'explications, plus de chutes ;
+- FIN = un choix à commenter (« Tu prendrais ce pouvoir ? OUI ou NON ? »), et la dernière phrase se raccroche à la
+  première pour que le Short BOUCLE (le dernier plan ressemble au premier). Jamais « abonne-toi pour la partie 2 »
+  si cette partie 2 n'existe pas.
 Chaque short_scene a 1 à 3 shots (un toutes les ~{short_shot_seconds} secondes), soit environ {short_shots} plans au total.
 
 VOIX DES PERSONNAGES : le narrateur et « tu » (le héros) ont la voix principale. Quand UN AUTRE personnage parle,
 écris sa réplique entre guillemets avec une balise de voix juste après « : « [F] … » fille ou ado, « [FA] … » femme
 adulte (mère, prof), « [G] … » garçon ou ado, « [H] … » homme adulte (père, prof), « [V] … » personne âgée.
 Ex. : Ta mère te sourit : « [FA] Bien dormi, mon chéri ? » Les répliques du héros n'ont pas de balise.
+Personnage triste, épuisé ou qui pleure : ajoute « :triste » (« [FA:triste] … ») ; apeuré : « :peur ».
 Répliques courtes (2 à 10 mots), 2 à 5 dans la vidéo.
 
 MÉTADONNÉES (en français) :
 - youtube_title : 70 caractères max, intrigant, commence par « Et si ».
-- short_title : 90 caractères max, finit par « #Shorts ».
+- short_title : 4 à 8 mots, un mot en MAJUSCULES, un emoji, finit par « #Shorts »
+  (ex. « Et si tu entendais TOUTES les pensées ? 🧠 #Shorts ») ; pas de remplissage du type « pendant 24 h ».
 - youtube_description : 3 à 5 phrases accrocheuses, puis une ligne vide, puis des chapitres au format
   « 0:00 Titre » ne mettant QUE « 0:00 » pour le premier (les autres horodatages seront ajoutés automatiquement,
   donc écris uniquement la ligne « 0:00 Introduction »), puis 3 hashtags.
@@ -231,30 +231,24 @@ For each scene give its animated shots (see the ANIMATED SHOTS guide), about {sh
 Set highlight=true on the 3 or 4 most spectacular scenes.
 
 VERTICAL STORY (9:16, published as a YouTube Short and on TikTok), about {short_words} words, in {short_min} to {short_max}
-short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a trailer. Follow the shape of the
-viral "In this town…" Shorts (1M views in 19 h, 107 s watched to the end):
-1. RULE HOOK (0-3 s): the first sentence states the absurd RULE of this world as a fact, with its penalty, never a
-   question: "From today, you gain one pound of muscle every hour. Skip a meal and you pass out." The first shot
-   SHOWS the penalty happening to someone (frame 1 is action, never a text card: no `big`, no `label`, no black bg
-   in the first 2 short_scenes). No "What if" sentence, no title read aloud.
-2. WORLD MONTAGE (3-20 s): 4 to 6 quick vignettes of DIFFERENT people living with the rule, one sentence and one
-   shot each, each one a gag (the baker, grandma with her walker, a wedding, the teacher, the mayor…). Show
-   crowds and everyday places: the viewer understands the rule by seeing it everywhere, not by explanations.
-3. MYSTERY THREAD (from ~20 s): "you" have one question nobody answers ("Why does nobody ever…?"). You
-   investigate in 2 or 3 steps, each step raises the stakes (something forbidden, a hidden place, a countdown).
-4. REVEAL (~70 % of the video): a twist that changes how we see the whole world, SHOWN in one spectacular wide shot.
-5. ENDING = consequence + cliffhanger, then a direct question to the viewer that invites a choice
-   ("Would you run away with me?", "Would you take this deal? YES or NO?"). Every Short stays complete on its own:
-   never "part 2" in a title (on the model channel the part 2 of a 2.2M-view Short got 36k); a sequel is a new
-   standalone rule.
-- Narration stays in "you", 3 to 10 word sentences, no explanation longer than one sentence, no dead time.
-- A `tag` counter is optional: only when it is part of the rule (hours, pounds, days left).
+short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a trailer:
+- FRAME 1 IS ACTION, NEVER A TEXT CARD: the first shot already moves (no `big`, no `label`, no black bg in the
+  first 2 short_scenes); the "What if…" title is overlaid on top automatically. Good openings: a before/after,
+  a flash-forward of the craziest moment, or a funny line of dialogue mid-action. The first sentence still asks
+  "What if you…?" in under 2 seconds, while the scene plays;
+- a VISIBLE COUNTER that climbs through the whole video in the `tag` of every shot (time "7:02 AM" → "11:59 PM",
+  "DAY 1" → "DAY 30", thoughts heard, dollars earned, speed…): viewers stay to see where it stops;
+- a real story lived by "you": everyday situations, escalation, a twist; a gag or a surprise every 5 to 8 seconds,
+  fewer explanations, more punchlines;
+- ENDING = a choice to comment ("Would you take this power? YES or NO?"), and the last sentence links back into
+  the first one so the Short LOOPS (the last shot looks like the first). Never "follow for part two" unless a
+  part two already exists.
 Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), about {short_shots} shots in total.
 
 CHARACTER VOICES: the narrator and "you" (the hero) use the main voice. When ANOTHER character speaks, write the line
 in « » with a voice tag right after «: « [F] … » girl or teen, « [FA] … » adult woman, « [G] … » boy or teen,
 « [H] … » adult man, « [V] … » elderly person. E.g. Your mom smiles: « [FA] Slept well, honey? » The hero's lines have
-no tag. Short lines (2 to 10 words), 2 to 5 per video.
+no tag. Sad, exhausted or crying character: add ":triste" (« [FA:triste] … »); frightened: ":peur". Short lines (2 to 10 words), 2 to 5 per video.
 
 METADATA (in English):
 - question: the video question in natural English, exactly as people would type it in YouTube search

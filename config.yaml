@@ -6,14 +6,14 @@
 
 channel:
   name: "Ifstorm"           # nom de la chaîne (@IfstormOfficial), cité dans les prompts
-  # en (choix de Bryan, 29/11) : vidéo, titres et sous-titres en anglais + piste audio française doublée
-  # (voir voice.dub). fr = l'ancien fonctionnement tout en français. La variable CHANNEL_LANGUAGE la remplace.
-  language: en
+  # fr (choix de Bryan, 30/11, après le bilan stats : le public est français). en = vidéo en anglais + piste FR
+  # doublée (voir voice.dub), testé les 29-30/11.
+  language: fr
   # Ton général du narrateur (donné tel quel à Claude)
   narrator_persona: >-
-    Energetic, playful storyteller in the TikTok "What if…" style, who tells viewers their own story in the
-    second person ("you"), fast-paced, with very short sentences, everyday details everyone relates to, humor
-    and twists. Never a documentary tone.
+    Conteur énergique et drôle façon TikTok « Et si… », qui raconte au spectateur sa propre histoire en le
+    tutoyant (« tu »), à toute vitesse, phrases très courtes, détails du quotidien d'ado, humour et rebondissements.
+    Jamais de ton documentaire.
 
 topics:
   history_file: data/history.json   # historique des sujets déjà traités (anti-doublons)
@@ -31,10 +31,9 @@ llm:
 script:
   target_minutes: 7                 # durée visée de la version longue
   shorts_only: true                 # pour l'instant : uniquement des Shorts (pas de version longue)
-  # 29/11 soir : 60 s. Le Short viral analysé (1 M de vues) dure 107 s et notre meilleur Short (pensées, 83 s)
-  # garde 70 % des gens : la durée n'est pas le frein, il faut le temps d'un monde + un mystère + une révélation.
-  # Coût voix (anglais + piste FR) : ~2 300 crédits ElevenLabs par Short (contre ~1 700 à 45 s).
-  short_max_seconds: 60
+  # Short quotidien : 45 s (analyse du 29/11 : les Shorts à succès font 27 à 67 s, un Short court se revoit
+  # en boucle). Compense aussi le doublage : 2 pistes de 45 s ≈ le coût voix d'un ancien Short de 80 s.
+  short_max_seconds: 45
   seconds_per_shot: 3               # vidéo longue : un plan animé toutes les ~3 s (rythme TikTok)
   short_seconds_per_shot: 2         # vertical : un plan toutes les ~2 s (V3 : 1 coupe toutes les ~2 s)
 
@@ -42,7 +41,7 @@ voice:
   provider: elevenlabs
   # Narrateur + héros de la vidéo anglaise : Liam (voix ElevenLabs de base, jeune Américain énergique,
   # pensée pour les Shorts). ELEVENLABS_VOICE_ID (ou le champ « voix » des workflows) la remplace.
-  voice_id: "TX3LPaxmHKxFdv7VOQHJ"
+  voice_id: "3Tp5mYhT9wrfnry9pzvV"   # Hugo (narrateur + héros). Liam TX3LPaxmHKxFdv7VOQHJ pour l'anglais
   # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
   model_id: eleven_multilingual_v2
   stability: 0.30                   # plus bas = voix plus vivante et expressive
@@ -58,7 +57,7 @@ voice:
   # Piste audio doublée (« audio multilingue » de YouTube) : même vidéo, voix dans une 2e langue.
   # Coût : environ 2 fois les crédits voix (le français est ~10 % plus long que l'anglais).
   dub:
-    enabled: true
+    enabled: false                     # pas de piste doublée tant que la chaîne est en français
     language: fr
     voice_id: "3Tp5mYhT9wrfnry9pzvV"   # Hugo : narrateur + héros de la piste française (voix validée par Bryan)
     character_voices: {}               # vide = voix françaises par défaut (etsi/voice.py)
@@ -93,13 +92,9 @@ visuals:
 video:
   fps: 30
   sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
-  long:  { width: 1920, height: 1080, fps: 24, engine: 3d }   # engine 3d : moteur etsi/anim3d (style TOI) ; 2d : etsi/anim
+  long:  { width: 1920, height: 1080, fps: 24, engine: 3d, skin: beige }   # skin beige (Bryan 01/12) ou black ; engine 3d : moteur etsi/anim3d (style TOI) ; 2d : etsi/anim
   render3d_scale: 0.6667            # moteur 3D : rendu WebGL à 2/3 de la taille (1280×720) puis agrandi → ~2× plus rapide
-  # Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim.
-  # show_title false + caption_words 1 : comme le Short viral analysé le 29/11 (aucun titre à l'écran,
-  # la 1re phrase énonce la règle ; un seul mot à la fois au centre, qui « saute »).
-  # style (3D) : toon = nos persos boule noire ; blocks = persos en cubes (test du 30/11, comparer la rétention).
-  short: { width: 1080, height: 1920, engine: 3d, show_title: false, caption_words: 1, style: toon }
+  short: { width: 1080, height: 1920, engine: 3d, skin: beige, show_title: false }   # peau beige partout (Bryan, 01/12) ; pas de titre incrusté sur l'accroche (01/12) ; Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
     enabled: true

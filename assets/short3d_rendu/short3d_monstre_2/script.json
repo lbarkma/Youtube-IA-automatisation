@@ -1,0 +1,777 @@
+{
+ "question": "Et si tu te réveillais dans le corps d'un monstre ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "BOUM. BOUM. BOUM. Un homme veut défoncer ta porte… pour trois mille euros que tu n'as pas.",
+   "shots": [
+    {
+     "says": "BOUM",
+     "bg": "slum_entry_empty",
+     "framing": "closeup",
+     "chars": [],
+     "sfx": [
+      "pound"
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "10h00 · IL EST LÀ"
+    },
+    {
+     "says": "Un homme veut",
+     "bg": "slum_entry_empty",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "10h00 · IL EST LÀ"
+    },
+    {
+     "says": "trois mille euros",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "3 000 €",
+     "tag": "10h00 · IL EST LÀ"
+    }
+   ],
+   "keywords": [
+    "défoncer ta porte",
+    "trois mille euros"
+   ]
+  },
+  {
+   "narration": "Cinq heures plus tôt. Il fait nuit. Tout le monde dort… sauf toi.",
+   "shots": [
+    {
+     "says": "Cinq heures plus tôt",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "5h00",
+     "tag": "5h00 · PLUS QUE 5 H"
+    },
+    {
+     "says": "Il fait nuit",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "lie",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "lie",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "zzz"
+     ],
+     "mood": "night",
+     "tag": "5h00 · PLUS QUE 5 H",
+     "focus": 1
+    },
+    {
+     "says": "sauf toi",
+     "bg": "slum_living",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "look_around"
+      }
+     ],
+     "tag": "5h00 · PLUS QUE 5 H"
+    }
+   ],
+   "keywords": [
+    "Cinq heures plus tôt",
+    "sauf toi"
+   ]
+  },
+  {
+   "narration": "Tu ramasses quarante canettes. Tu frottes le sol jusqu'à ce qu'il brille.",
+   "shots": [
+    {
+     "says": "Tu ramasses",
+     "bg": "slum_living",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "carry",
+       "holding": "trash_bag"
+      }
+     ],
+     "items": [
+      {
+       "name": "beer_cans",
+       "place": "ground"
+      }
+     ],
+     "tag": "5h00 · PLUS QUE 5 H"
+    },
+    {
+     "says": "Tu frottes le sol",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "push",
+       "holding": "mop"
+      }
+     ],
+     "items": [
+      {
+       "name": "mop_bucket",
+       "place": "ground"
+      }
+     ],
+     "tag": "5h00 · PLUS QUE 5 H"
+    },
+    {
+     "says": "jusqu'à ce qu'il brille",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "sparkle"
+     ],
+     "camera": "pan_left",
+     "tag": "5h00 · PLUS QUE 5 H"
+    }
+   ],
+   "keywords": [
+    "quarante canettes",
+    "brille"
+   ]
+  },
+  {
+   "narration": "Puis la douche. L'eau qui coule de toi est noire.",
+   "shots": [
+    {
+     "says": "Puis la douche",
+     "bg": "slum_bathroom_shower",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "steam"
+     ],
+     "tag": "5h00 · PLUS QUE 5 H"
+    },
+    {
+     "says": "L'eau qui coule",
+     "bg": "slum_bathroom_shower",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "drain_black",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "5h00 · PLUS QUE 5 H"
+    },
+    {
+     "says": "est noire",
+     "bg": "slum_bathroom_shower",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "facepalm"
+      }
+     ],
+     "fx": [
+      "steam"
+     ],
+     "tag": "5h00 · PLUS QUE 5 H"
+    }
+   ],
+   "keywords": [
+    "douche",
+    "noire"
+   ]
+  },
+  {
+   "narration": "Tu rases cette barbe sale. Dans le miroir fêlé… un homme normal te regarde enfin.",
+   "shots": [
+    {
+     "says": "Tu rases",
+     "bg": "slum_bathroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "razor_foam",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "5h00 · PLUS QUE 5 H"
+    },
+    {
+     "says": "Dans le miroir",
+     "bg": "slum_bathroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "mirror_cracked",
+       "place": "big"
+      }
+     ],
+     "tag": "5h00 · PLUS QUE 5 H"
+    },
+    {
+     "says": "un homme normal",
+     "bg": "slum_bathroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "camera": "zoom_in",
+     "tag": "5h00 · PLUS QUE 5 H"
+    }
+   ],
+   "keywords": [
+    "barbe sale",
+    "homme normal"
+   ]
+  },
+  {
+   "narration": "Sur le frigo, un dessin de la petite. Un monstre noir, avec écrit : PAPA.",
+   "shots": [
+    {
+     "says": "Sur le frigo",
+     "bg": "slum_kitchen_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "walk",
+       "pos": "left",
+       "move": "enter_left"
+      }
+     ],
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    },
+    {
+     "says": "un dessin",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "kid_drawing",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    },
+    {
+     "says": "avec écrit",
+     "bg": "slum_kitchen_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "sad"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    }
+   ],
+   "keywords": [
+    "un monstre noir",
+    "PAPA"
+   ]
+  },
+  {
+   "narration": "À l'aube, ta femme se lève, son sac à la main… et s'arrête net. L'appartement brille.",
+   "shots": [
+    {
+     "says": "À l'aube",
+     "bg": "slum_entry",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "sneak",
+       "pos": "center",
+       "holding": "duffel_bag"
+      }
+     ],
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    },
+    {
+     "says": "et s'arrête net",
+     "bg": "slum_entry",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    },
+    {
+     "says": "L'appartement brille",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "camera": "pan_left",
+     "mood": "morning",
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    }
+   ],
+   "keywords": [
+    "son sac",
+    "brille"
+   ]
+  },
+  {
+   "narration": "Elle pose le sac. La petite te regarde : « [F:peur] Papa… t'es malade ? »",
+   "shots": [
+    {
+     "says": "Elle pose le sac",
+     "bg": "slum_entry",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "duffel_bag",
+       "place": "ground"
+      }
+     ],
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    },
+    {
+     "says": "La petite",
+     "bg": "slum_kitchen_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "mood": "morning",
+     "tag": "6h40 · PLUS QUE 3 H 20",
+     "focus": 0
+    },
+    {
+     "says": "Papa",
+     "bg": "slum_kitchen_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "cower"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "6h40 · PLUS QUE 3 H 20"
+    }
+   ],
+   "keywords": [
+    "pose le sac",
+    "t'es malade"
+   ]
+  },
+  {
+   "narration": "Au petit déjeuner, il reste une seule tomate. Tu la coupes… et tu donnes tout à la petite.",
+   "shots": [
+    {
+     "says": "Au petit déjeuner",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "tomato",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "7h15 · PLUS QUE 2 H 45"
+    },
+    {
+     "says": "Tu la coupes",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "plate_tomato",
+       "place": "big"
+      }
+     ],
+     "mood": "morning",
+     "tag": "7h15 · PLUS QUE 2 H 45"
+    },
+    {
+     "says": "et tu donnes tout",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "give",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "devour",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "plate_tomato",
+       "place": "on_table"
+      }
+     ],
+     "mood": "warm",
+     "tag": "7h15 · PLUS QUE 2 H 45",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "une seule tomate",
+    "à la petite"
+   ]
+  },
+  {
+   "narration": "Ton assiette est vide. Sans un mot, ta femme pousse la moitié de la sienne vers toi.",
+   "shots": [
+    {
+     "says": "Ton assiette",
+     "bg": "slum_living_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "plate_empty",
+       "place": "big"
+      }
+     ],
+     "mood": "warm",
+     "tag": "7h15 · PLUS QUE 2 H 45"
+    },
+    {
+     "says": "Sans un mot",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "give",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "shock",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "plate_eggs",
+       "place": "on_table"
+      }
+     ],
+     "mood": "warm",
+     "tag": "7h15 · PLUS QUE 2 H 45",
+     "focus": 0
+    },
+    {
+     "says": "vers toi",
+     "bg": "slum_living_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "cry"
+      }
+     ],
+     "mood": "warm",
+     "tag": "7h15 · PLUS QUE 2 H 45"
+    }
+   ],
+   "keywords": [
+    "vide",
+    "la moitié"
+   ]
+  },
+  {
+   "narration": "Puis, sous le matelas, tu trouves un carnet. Karim. Trois mille euros. Mardi, dix heures. On est mardi.",
+   "shots": [
+    {
+     "says": "sous le matelas",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "look_around"
+      }
+     ],
+     "items": [
+      {
+       "name": "mattress",
+       "place": "ground"
+      }
+     ],
+     "mood": "morning",
+     "tag": "9h20 · PLUS QUE 40 MIN"
+    },
+    {
+     "says": "tu trouves un carnet",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "debt_notebook",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "9h20 · PLUS QUE 40 MIN"
+    },
+    {
+     "says": "Mardi, dix heures",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "MARDI 10H",
+     "tag": "9h20 · PLUS QUE 40 MIN"
+    },
+    {
+     "says": "On est mardi",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "morning",
+     "tag": "9h20 · PLUS QUE 40 MIN"
+    }
+   ],
+   "keywords": [
+    "Karim",
+    "On est mardi"
+   ]
+  },
+  {
+   "narration": "Dix heures pile. BOUM. BOUM. BOUM. Ta femme cache la petite derrière elle.",
+   "shots": [
+    {
+     "says": "Dix heures pile",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "10h00",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "10h00 · IL EST LÀ"
+    },
+    {
+     "says": "BOUM",
+     "bg": "slum_entry_empty",
+     "framing": "medium",
+     "chars": [],
+     "sfx": [
+      "pound"
+     ],
+     "camera": "shake",
+     "tag": "10h00 · IL EST LÀ"
+    },
+    {
+     "says": "Ta femme cache",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "shield",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "morning",
+     "tag": "10h00 · IL EST LÀ"
+    }
+   ],
+   "keywords": [
+    "Dix heures pile",
+    "cache la petite"
+   ]
+  },
+  {
+   "narration": "Tu ouvres à Karim… ou tu caches ta famille ? Et vous, quel choix feriez-vous ?",
+   "shots": [
+    {
+     "says": "Tu ouvres",
+     "bg": "slum_entry_empty",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "tag": "10h00 · IL EST LÀ"
+    },
+    {
+     "says": "ou tu caches",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "shield",
+       "pos": "left"
+      },
+      {
+       "role": "poor_mom",
+       "action": "shield",
+       "pos": "right"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "far_right"
+      }
+     ],
+     "mood": "morning",
+     "tag": "10h00 · IL EST LÀ",
+     "focus": 0
+    },
+    {
+     "says": "Et vous",
+     "bg": "slum_entry_empty",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "idle",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "tag": "10h00 · IL EST LÀ"
+    }
+   ],
+   "keywords": [
+    "Karim",
+    "quel choix"
+   ]
+  }
+ ],
+ "youtube_title": "Tu te réveilles dans le corps d'un monstre (partie 2)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "réincarnation",
+  "deuxième chance",
+  "histoire",
+  "émotion",
+  "famille",
+  "partie 2",
+  "animation 3D",
+  "ifstorm"
+ ],
+ "short_title": "Il frappe à ta porte pour 3 000 € 😨 (Le monstre, partie 2) #Shorts",
+ "thumbnail_text": "3 000 €",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D run-down apartment entrance, shaking front door, no text.",
+ "thumbnail_other_label": "KARIM",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "slum_entry",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "wreck_clean",
+    "action": "shock",
+    "pos": "center"
+   }
+  ]
+ },
+ "next_episode_teaser": "Karim"
+}

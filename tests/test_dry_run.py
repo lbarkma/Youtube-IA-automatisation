@@ -16,6 +16,7 @@ from etsi.utils import media_duration
 def test_full_dry_run(tmp_path, lang, shorts_only):
     cfg = load_config(environ={})
     cfg["channel"]["language"] = lang
+    cfg["voice"]["dub"]["enabled"] = True  # piste doublée testée quand la vidéo est en anglais
     cfg["video"]["long"] = {"width": 640, "height": 360}
     cfg["video"]["short"] = {"width": 360, "height": 640}
     cfg["video"]["fps"] = 15

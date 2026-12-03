@@ -1,5 +1,10 @@
 // Objets 3D (props) en primitives toon. BIBLIOTHÈQUE : ajouter ici chaque nouvel objet (et son nom dans library.json).
 // Chaque fonction reçoit (g = groupe parent, label) et construit l'objet posé sur y = 0, taille réelle en mètres.
+import { PROPS2, PROP_ALIASES2 } from './props2.js';
+import { PROPS3, PROP_ALIASES3 } from './props3.js';
+import { PROPS4, PROP_ALIASES4 } from './props4.js';
+import { PROPS6, PROP_ALIASES6 } from './props6.js';
+import { PROPS_FOREST, PROP_ALIASES_FOREST } from './props_forest.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -10,6 +15,22 @@ function screen(g, w, h, pos, color = '#3fb6ff', text = '') {
     if (text) { c.fillStyle = '#fff'; let fs = H / 4; c.font = `bold ${fs}px DejaVu Sans`; while (fs > 8 && c.measureText(text).width > W * 0.88) { fs *= 0.9; c.font = `bold ${fs}px DejaVu Sans`; } c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2); }
   });
   return mesh(new THREE.PlaneGeometry(w, h), glow('#ffffff', { map: tex }), g, pos);
+}
+
+// Cadran d'horloge dessiné (texture) : graduations, chiffres 12/3/6/9, aiguilles dessinées à part en 3D.
+const _faces = new Map();
+function clockFace(label = '') {
+  if (_faces.has(label)) return _faces.get(label);
+  const t = canvasTex(512, 512, (c, W) => {
+    const r = W / 2; c.fillStyle = '#fffaf0'; c.fillRect(0, 0, W, W);
+    const gr = c.createRadialGradient(r, r, r * 0.2, r, r, r); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#efe4cc'); c.fillStyle = gr; c.beginPath(); c.arc(r, r, r, 0, 7); c.fill();
+    c.strokeStyle = '#1a1a22'; c.lineWidth = 14; c.beginPath(); c.arc(r, r, r - 8, 0, 7); c.stroke();
+    for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, big = i % 5 === 0; c.lineWidth = big ? 9 : 3; c.beginPath(); c.moveTo(r + Math.sin(a) * (r - 22), r - Math.cos(a) * (r - 22)); c.lineTo(r + Math.sin(a) * (r - (big ? 58 : 38)), r - Math.cos(a) * (r - (big ? 58 : 38))); c.stroke(); }
+    c.fillStyle = '#1a1a22'; c.font = 'bold 84px Montserrat, DejaVu Sans'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (const [n, a] of [[12, 0], [3, 1], [6, 2], [9, 3]]) { const ang = a * Math.PI / 2; c.fillText(String(n), r + Math.sin(ang) * (r - 110), r - Math.cos(ang) * (r - 110) + 4); }
+    if (label) { c.fillStyle = '#d8302a'; c.font = 'bold 40px Montserrat, DejaVu Sans'; c.fillText(String(label).slice(0, 12), r, r + r * 0.42); }
+  });
+  _faces.set(label, t); return t;
 }
 
 export const PROPS = {
@@ -42,7 +63,27 @@ export const PROPS = {
   coin: (g) => { mesh(cyl(0.025, 0.025, 0.006, 20), T('#f0c23a'), g, [0, 0.003, 0]); },
   wallet: (g) => { mesh(box(0.11, 0.02, 0.09, 0.008), T('#6a3a1a'), g, [0, 0.01, 0]); },
   key: (g) => { mesh(new THREE.TorusGeometry(0.02, 0.006, 6, 14), T('#e8c23a'), g, [0, 0.006, 0], [Math.PI / 2, 0, 0]); mesh(box(0.06, 0.008, 0.01), T('#e8c23a'), g, [0.045, 0.006, 0]); },
-  clock: (g) => { mesh(cyl(0.16, 0.16, 0.04, 28), T('#f4f4f4'), g, [0, 0.16, 0], [Math.PI / 2, 0, 0]); for (const [l, r] of [[0.1, 0.4], [0.07, 2]]) mesh(box(0.008, l, 0.01), T('#1a1a22', { ov: false }), g, [0, 0.16, 0.025], [0, 0, r]); },
+  // Horloge refaite (30/11, retour de Bryan) : cadran dessiné (chiffres, graduations), aiguilles à 10h10, trotteuse rouge,
+  // cerclage doré épais, vitre brillante, anneau + 2 cloches en haut ; lisible même en gros plan.
+  clock: (g, l) => {
+    const R = 0.16, c = [0, R + 0.02, 0];
+    mesh(cyl(R + 0.025, R + 0.025, 0.06, 40), T('#d8a83a'), g, c, [Math.PI / 2, 0, 0]);
+    mesh(new THREE.TorusGeometry(R + 0.012, 0.012, 10, 40), T('#f4d06a'), g, [0, c[1], 0.032]);
+    mesh(new THREE.CircleGeometry(R, 48), basic('#fff', { map: clockFace(l) }), g, [0, c[1], 0.031]);
+    const H = (len, w, ang, col, z) => { const p = new THREE.Group(); p.position.set(0, c[1], z); p.rotation.z = -ang; g.add(p); mesh(box(w, len, 0.006), T(col, { ov: false }), p, [0, len / 2 - 0.015, 0]); return p; };
+    H(R * 0.55, 0.016, -Math.PI / 3, '#1a1a22', 0.036); H(R * 0.8, 0.011, Math.PI / 3, '#1a1a22', 0.04); H(R * 0.85, 0.004, Math.PI * 0.9, '#d8302a', 0.044);
+    mesh(cyl(0.012, 0.012, 0.012, 16), T('#d8302a'), g, [0, c[1], 0.046], [Math.PI / 2, 0, 0]);
+    mesh(new THREE.SphereGeometry(R, 32, 12, 0, Math.PI * 2, 0, 0.5), basic('#cfe8ff', { transparent: true, opacity: 0.18 }), g, [0, c[1], 0.0], [Math.PI / 2, 0, 0], [1, 0.25, 1]);
+    for (const sgn of [-1, 1]) { mesh(sph(0.045, 16, 10), T('#d8a83a'), g, [sgn * 0.12, c[1] + R + 0.02, -0.005], [0, 0, 0], [1, 0.7, 1]); mesh(box(0.012, 0.05, 0.012), T('#b8882a'), g, [sgn * 0.09, c[1] + R + 0.01, 0], [0, 0, sgn * 0.6]); }
+    mesh(new THREE.TorusGeometry(0.025, 0.007, 8, 16), T('#b8882a'), g, [0, c[1] + R + 0.045, 0]);
+  },
+  // Montre de poignet (bracelet + boîtier rond), pour « montres », « horloge sur la paume », etc.
+  watch: (g, l) => {
+    mesh(box(0.024, 0.006, 0.2, 0.003), T('#3a2a22'), g, [0, 0.003, 0]);
+    mesh(cyl(0.024, 0.024, 0.012, 32), T('#c8ccd4'), g, [0, 0.012, 0]);
+    mesh(new THREE.CircleGeometry(0.02, 32), basic('#fff', { map: clockFace(l) }), g, [0, 0.0185, 0], [-Math.PI / 2, 0, 0]);
+    mesh(box(0.006, 0.006, 0.006), T('#c8ccd4'), g, [0.026, 0.012, 0]);
+  },
   alarm_clock: (g) => { mesh(cyl(0.07, 0.07, 0.05, 20), T('#d8433a'), g, [0, 0.08, 0], [Math.PI / 2, 0, 0]); for (const s of [-1, 1]) mesh(sph(0.025), T('#f0c23a'), g, [s * 0.05, 0.15, 0]); mesh(cyl(0.055, 0.055, 0.01, 20), T('#fff', { ov: false }), g, [0, 0.08, 0.026], [Math.PI / 2, 0, 0]); },
   calendar: (g, l) => { mesh(box(0.26, 0.3, 0.01), T('#ffffff'), g, [0, 0.15, 0]); textPanel(g, l || tr('LUNDI', 'MONDAY'), 0.24, 0.24, { bg: '#fff', fg: '#d8302a', pos: [0, 0.13, 0.006] }); mesh(box(0.26, 0.06, 0.012), T('#d8302a', { ov: false }), g, [0, 0.28, 0.001]); },
   trophy: (g) => { mesh(cyl(0.08, 0.03, 0.12, 20), T('#f0c23a'), g, [0, 0.2, 0]); mesh(cyl(0.015, 0.015, 0.08), T('#f0c23a'), g, [0, 0.1, 0]); mesh(box(0.1, 0.04, 0.1), T('#5a3a1a'), g, [0, 0.02, 0]); },
@@ -129,7 +170,12 @@ PROPS.goal = (g) => {   // cage de foot avec filet
   for (const x of [-W / 2, W / 2]) mesh(new THREE.PlaneGeometry(D, H, 5, 8), net, g, [x, H / 2, -D / 2], [0, Math.PI / 2, 0]);
 };
 
-export const PROP_ALIASES = { telephone: 'phone', livre: 'book', copie: 'paper', gateau: 'cake', tasse: 'cup', sac: 'backpack', chat: 'cat', chien: 'dog', lit: 'bed', canape: 'sofa', voiture: 'car', arbre: 'tree', bouteille: 'bottle', plaid: 'blanket', cartes: 'cards', projecteur: 'projector', bouton: 'button', haut_parleur: 'speaker', interphone: 'speaker', canne_a_peche: 'fishing_rod', trappe: 'hatch', oiseau: 'bird', lapin: 'rabbit', dinosaure: 'dinosaur', pied_de_biche: 'crowbar', trousse: 'pencil_case', chewing_gum_pack: 'chewing_gum', gum: 'chewing_gum', regle: 'ruler', cables_ascenseur: 'cables', escalier: 'stairs', escaliers: 'stairs', polaroid: 'photo', mouche: 'fly_insect', insect: 'fly_insect', dessert: 'flan', pudding: 'flan', but: 'goal', cage: 'goal' };
+export const PROP_ALIASES = { telephone: 'phone', livre: 'book', copie: 'paper', gateau: 'cake', tasse: 'cup', sac: 'backpack', chat: 'cat', chien: 'dog', lit: 'bed', canape: 'sofa', voiture: 'car', arbre: 'tree', bouteille: 'bottle', plaid: 'blanket', cartes: 'cards', projecteur: 'projector', bouton: 'button', haut_parleur: 'speaker', interphone: 'speaker', canne_a_peche: 'fishing_rod', trappe: 'hatch', oiseau: 'bird', lapin: 'rabbit', dinosaure: 'dinosaur', pied_de_biche: 'crowbar', trousse: 'pencil_case', chewing_gum_pack: 'chewing_gum', gum: 'chewing_gum', regle: 'ruler', cables_ascenseur: 'cables', escalier: 'stairs', escaliers: 'stairs', horloge: 'clock', pendule: 'clock', montre: 'watch', wristwatch: 'watch', polaroid: 'photo', mouche: 'fly_insect', insect: 'fly_insect', dessert: 'flan', pudding: 'flan', but: 'goal', cage: 'goal' };
+Object.assign(PROPS, PROPS2); Object.assign(PROP_ALIASES, PROP_ALIASES2);   // série « Le monstre » (01/12)
+Object.assign(PROPS, PROPS3); Object.assign(PROP_ALIASES, PROP_ALIASES3);   // série « TA crush » (01/12)
+Object.assign(PROPS, PROPS4); Object.assign(PROP_ALIASES, PROP_ALIASES4);   // « Le monstre » partie 2 (01/12)
+Object.assign(PROPS, PROPS6); Object.assign(PROP_ALIASES, PROP_ALIASES6);   // série « Le patron tyran » (02/12)
+Object.assign(PROPS, PROPS_FOREST); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST);   // forêt (03/12)
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */
 export function makeProp(name, label = '') {

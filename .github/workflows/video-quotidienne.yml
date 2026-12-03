@@ -2,14 +2,17 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # 1 Short par jour, prêt bien avant la mise en ligne de 15h (Paris). GitHub ne garantit pas ses tâches
-    # programmées (il en saute parfois, surtout à l'heure pile) : 3 créneaux hors heure pile, 11h13, 11h43
-    # et 12h13 à Paris en hiver ; le job « verifier » empêche de faire 2 Shorts le même jour.
+    # 2 Shorts par jour (choix de Bryan, 30/11), publiés automatiquement vers 12h et 18h (Paris). GitHub saute
+    # parfois ses tâches programmées : 3 créneaux de secours par Short (11h13/11h43/12h13 puis 17h13/17h43/18h13
+    # à Paris en hiver) ; le job « verifier » empêche de faire 2 Shorts dans le même créneau.
     # La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, samedi).
     # Budget ElevenLabs Creator (100 000 crédits/mois) : ~30 Shorts de 90 s (~50 000) + ~4 longues de 7 min (~40 000).
     - cron: "13 10 * * *"
     - cron: "43 10 * * *"
     - cron: "13 11 * * *"
+    - cron: "13 16 * * *"
+    - cron: "43 16 * * *"
+    - cron: "13 17 * * *"
   workflow_dispatch:
     inputs:
       question:
@@ -17,7 +20,7 @@ on:
         type: string
         default: ""
       mode:
-        description: "manual = fichiers à mettre en ligne à la main ; review = privé + validation ; auto = public direct (vide = réglage du dépôt)"
+        description: "manual = fichiers seulement (pas de mise en ligne) ; vide ou autre = contrôles automatiques puis publication publique par l'API"
         type: choice
         options: ["", "manual", "review", "auto"]
         default: ""
@@ -32,11 +35,6 @@ on:
       voix:
         description: "Identifiant de voix ElevenLabs du narrateur anglais pour ce run (vide = Liam ; la piste française garde Hugo)"
         type: string
-        default: ""
-      style_3d:
-        description: "Style des personnages 3D du Short (vide = config.yaml) : toon = boule noire, blocks = en cubes"
-        type: choice
-        options: ["", "toon", "blocks"]
         default: ""
 
 permissions:
@@ -64,11 +62,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          since=$(date -u +%Y-%m-%dT00:00:00Z)
+          # un seul Short par créneau : rien si un Short a déjà été lancé dans les 4 dernières heures
+          # (fenêtre glissante : un créneau du soir que GitHub lance en retard après minuit ne bloque plus celui de midi)
+          since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/video-quotidienne.yml/runs" -f created=">=$since" -f per_page=50 \
                 --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }}) | select(.conclusion == null or .conclusion == \"success\")] | length")
           if [ "$n" -gt 0 ]; then
-            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Déjà lancé aujourd'hui : rien à faire."
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Short de ce créneau déjà lancé : rien à faire."
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
@@ -85,11 +85,10 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ inputs.voix }}   # vide = config.yaml (Liam en anglais ; Hugo sur la piste française)
-      PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
+      PUBLISH_MODE: manual   # le pipeline prépare seulement ; la mise en ligne est faite par l'étape « Contrôles automatiques »
       ETSI_STAGE: prepare
       ETSI__SCRIPT__TARGET_MINUTES: ${{ inputs.minutes_longue }}
       ETSI__SCRIPT__SHORT_MAX_SECONDS: ${{ inputs.secondes_verticale }}
-      ETSI__VIDEO__SHORT__STYLE: ${{ inputs.style_3d }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -174,7 +173,7 @@ jobs:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ inputs.voix }}   # vide = config.yaml (Liam en anglais ; Hugo sur la piste française)
       RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}   # miniature en illustration IA
-      PUBLISH_MODE: ${{ inputs.mode || vars.PUBLISH_MODE }}
+      PUBLISH_MODE: manual   # le pipeline prépare seulement ; la mise en ligne est faite par l'étape « Contrôles automatiques »
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -241,6 +240,9 @@ jobs:
           else
             git init -q -b shorts /tmp/s && git -C /tmp/s remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           fi
+          [ -e "/tmp/s/$day" ] && day="$day-2"   # 2e Short du jour
+          [ -e "/tmp/s/$day" ] && day="$(TZ=Europe/Paris date +%F-%Hh%M)"
+          echo "DOSSIER=$day" >> "$GITHUB_ENV"
           mkdir -p "/tmp/s/$day"
           cp "$d/short.mp4" "$d/a_copier.txt" "$d/metadata.json" "$d/script.json" "$d/work/short_anim.spec.json" "/tmp/s/$day/"
           cp "$d"/audio_*.mp3 "$d"/sous-titres_*.srt "$d"/script_*.json "/tmp/s/$day/" 2>/dev/null || echo "::warning::Pas de piste doublée (voir metadata.json, dub_error)"
@@ -251,6 +253,24 @@ jobs:
           git -C /tmp/s push -q origin shorts
           echo "::notice::Short déposé : branche shorts, dossier $day"
 
+      - name: Contrôles automatiques puis mise en ligne publique (API)
+        id: pub
+        if: inputs.mode != 'manual'
+        env:
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          f="/tmp/s/$DOSSIER"
+          if ! python scripts/controle_short.py "$f"; then
+            echo "::error::Contrôles automatiques non passés : Short NON publié (fichiers sur la branche shorts, $DOSSIER)"
+            exit 0
+          fi
+          python scripts/publier_short.py "$f"
+          echo "published=$(cat "$f/video_id.txt")" >> "$GITHUB_OUTPUT"
+          git -C /tmp/s add "$DOSSIER/video_id.txt"
+          git -C /tmp/s commit -qm "Short $DOSSIER publié : $(cat "$f/video_id.txt") [skip ci]"
+          git -C /tmp/s push -q origin shorts
+
       - name: Enregistrer l'historique des sujets
         run: |
           git add data/history.json data/idees.txt
@@ -258,6 +278,7 @@ jobs:
           git pull --rebase --autostash && git push
 
       - name: Ouvrir une issue de validation
+        if: steps.pub.outputs.published == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

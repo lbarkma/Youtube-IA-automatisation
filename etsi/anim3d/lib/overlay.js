@@ -63,6 +63,11 @@ export function drawOverlay(O, ctx) {
         g.strokeStyle = `rgba(160,230,255,${(1 - p) * 0.9})`; g.lineWidth = (26 - i * 6) * S * (1 - p * 0.5); g.beginPath(); g.arc(W / 2, H * 0.45, r, 0, 7); g.stroke(); }
       const a = clamp(1 - tShot * 2.5); if (a > 0) { g.fillStyle = `rgba(200,240,255,${a * 0.6})`; g.fillRect(0, 0, W, H); } }
     else if (f === 'unfreeze') { const a = clamp(1 - tShot * 3); if (a > 0) { g.fillStyle = `rgba(255,255,255,${a * 0.5})`; g.fillRect(0, 0, W, H); } }
+    else if (f === 'steam') { for (let i = 0; i < 7; i++) { const p = (tShot * 0.45 + i / 7) % 1; g.strokeStyle = `rgba(255,255,255,${0.55 * (1 - p)})`; g.lineWidth = 14 * S; g.lineCap = 'round'; const x0 = W * (0.32 + (i % 4) * 0.12); g.beginPath(); for (let k = 0; k <= 8; k++) { const y = H * (0.62 - p * 0.35 - k * 0.025); const x = x0 + Math.sin(k * 0.9 + t * 3 + i) * 18 * S; k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }
+    else if (f === 'buzz') { const a = Math.abs(Math.sin(t * 30)); g.strokeStyle = `rgba(255,255,255,${0.5 + a * 0.5})`; g.lineWidth = 8 * S; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(W / 2, H * 0.5, (120 + i * 50) * S, sd > 0 ? -0.5 : Math.PI - 0.5, sd > 0 ? 0.5 : Math.PI + 0.5); g.stroke(); } stroked(g, 'BZZZ', W / 2, H * 0.3 + Math.sin(t * 40) * 4 * S, 70 * S, '#fff', '#1a1a22'); }
+    else if (f === 'lightning') {   // éclairs : 2 flashs blancs bleutés irréguliers par seconde environ + zigzag
+      const ph = (t * 0.9) % 1.7, a = ph < 0.06 ? 0.85 : ph > 0.12 && ph < 0.16 ? 0.55 : 0; if (a) { g.fillStyle = `rgba(220,230,255,${a})`; g.fillRect(0, 0, W, H);
+        g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 6 * S; g.beginPath(); let x = W * (0.2 + ((Math.floor(t * 0.9 / 1.7) * 0.37) % 0.6)), y = 0; g.moveTo(x, y); while (y < H * 0.45) { x += (R() - 0.5) * 80 * S; y += 40 * S; g.lineTo(x, y); } g.stroke(); } }
     else if (f === 'night') { g.fillStyle = 'rgba(10,15,50,0.35)'; g.fillRect(0, 0, W, H); }
   }
   // effets accrochés à la tête du personnage cadré
@@ -73,6 +78,7 @@ export function drawOverlay(O, ctx) {
       if (f === 'snap') { const p = clamp((tShot - 0.18) / 0.35); if (p > 0 && p < 1) { const cx = hx + s * 1.05, cy = hy - s * 0.15; g.strokeStyle = `rgba(255,230,80,${1 - p})`; g.lineWidth = 7 * S;
         for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2, r0 = s * (0.15 + p * 0.35), r1 = s * (0.35 + p * 0.6); g.beginPath(); g.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); g.lineTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); g.stroke(); }
         stroked(g, tr('CLAC', 'SNAP'), cx, cy - s * 0.9, s * 0.45 * easeBack(clamp(p * 3)), '#ffe03a', '#1a1a22'); } }
+      if (f === 'growl') { const k = easeBack(clamp(tShot * 3)); stroked(g, 'GRRROOUU…', clamp(hx / W, 0.3, 0.7) * W, Math.max(H * 0.2, hy - s * 1.5) + Math.sin(t * 20) * 4 * S, Math.min(s * 0.42, W * 0.08) * k, '#ffd84a', '#1a1a22'); }   /* au-dessus de la tête : jamais sur les sous-titres */
       if (f === 'zzz') for (let i = 0; i < 3; i++) { const p = (tShot * 0.5 + i / 3) % 1; stroked(g, 'Z', hx + s * (0.6 + p * 0.8), hy - s * (0.6 + p * 1.2), s * (0.25 + p * 0.25), '#fff', '#1a1a3a'); }
       if (f === 'question' || f === 'exclamation') { const k = easeBack(clamp(tShot * 3)); stroked(g, f === 'question' ? '?' : '!', hx + s * 0.8, hy - s * 1.1 + Math.sin(t * 6) * 6 * S, s * 0.9 * k, f === 'question' ? '#ffd84a' : '#ff4a4a', '#1a1a22'); }
       if (f === 'idea') { const k = easeBack(clamp(tShot * 3)); g.save(); g.translate(hx, hy - s * 1.5); g.scale(k, k); const gr = g.createRadialGradient(0, 0, 0, 0, 0, s * 0.6); gr.addColorStop(0, 'rgba(255,240,140,0.9)'); gr.addColorStop(1, 'rgba(255,240,140,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, s * 0.6, 0, 7); g.fill(); g.fillStyle = '#ffe75a'; g.beginPath(); g.arc(0, 0, s * 0.25, 0, 7); g.fill(); g.restore(); }
@@ -105,17 +111,19 @@ export function drawOverlay(O, ctx) {
     const lines = String(shot.label).split('/').map(s => s.trim());
     const k = easeBack(clamp(tShot * 3.5));
     g.save(); g.translate(W / 2, H * 0.17 + lines.length * 40 * S); g.scale(k, k); g.rotate(-0.03);
-    const size = 80 * S; g.font = `900 ${size}px ${FONT}`;
+    let size = 80 * S; g.font = `900 ${size}px ${FONT}`;
+    const tw = Math.max(...lines.map(l => g.measureText(l).width));
+    if (tw + 90 * S > W * 0.92) { size *= (W * 0.92 - 90 * S) / tw; g.font = `900 ${size}px ${FONT}`; }  // carton toujours dans l'écran
     const w = Math.max(...lines.map(l => g.measureText(l).width)) + 90 * S, h = lines.length * size * 1.15 + 50 * S;
     g.fillStyle = '#ffd84a'; g.strokeStyle = '#1a1a22'; g.lineWidth = 8 * S; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 24 * S); g.fill(); g.stroke();
     lines.forEach((l, i) => { g.fillStyle = '#1a1a22'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, 0, (i - (lines.length - 1) / 2) * size * 1.15); });
     g.restore();
   }
   // étiquette de coin (« JOUR 3 », « 19h12 »)
-  if (shot.tag) {
-    const size = 54 * S; g.font = `900 ${size}px ${FONT}`; const w = g.measureText(shot.tag).width + 50 * S;
-    const x0 = W - 40 * S - w;
-    g.fillStyle = '#ffffff'; g.strokeStyle = '#1a1a22'; g.lineWidth = 6 * S; const TY = P ? H * 0.25 : 40 * S; g.beginPath(); g.roundRect(x0, TY, w, size * 1.5, 16 * S); g.fill(); g.stroke();
+  if (shot.tag && !(P && shot.label)) {  // vertical : le carton prend la place de l'étiquette
+    const size = (P ? 38 : 54) * S; g.font = `900 ${size}px ${FONT}`; const w = g.measureText(shot.tag).width + 50 * S;
+    const x0 = W - (P ? 28 : 40) * S - w;
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#1a1a22'; g.lineWidth = 5 * S; const TY = P ? 26 * S : 40 * S; /* vertical : petit, coin haut droit (ne cache pas l'histoire) */ g.beginPath(); g.roundRect(x0, TY, w, size * 1.5, 16 * S); g.fill(); g.stroke();
     g.fillStyle = '#d8302a'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(shot.tag, x0 + 25 * S, TY + size * 0.78);
   }
   // titre au début

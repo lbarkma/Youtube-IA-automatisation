@@ -143,15 +143,11 @@ qui donnent immédiatement envie de cliquer, comme les chaînes « Et si » à s
 
 Règles :
 - Chaque question commence par « Et si » et finit par « ? », 12 mots maximum, avec « tu », « ta », « ton ».
-- Varie les familles (environ 1 sur 4 chacune) :
-  1. relations : toi + ta crush / ton meilleur pote / ta famille / ton prof (« Et si ta crush entendait tes pensées ? »,
-     « Et si toi et ton pote échangiez de corps pendant 24 h ? ») ;
-  2. défis dans le temps, racontés en « Jour 1 » → « Jour 10 » (« Et si tu vivais 30 jours sans téléphone ? ») ;
-  3. pouvoirs et scénarios fous ou scientifiques dans ta vie de tous les jours (« Et si tu pouvais arrêter le temps ? ») ;
-  4. un monde avec UNE règle absurde et un enjeu concret pour toi : argent, survie, ne pas pouvoir mourir, retour à zéro
-     (« Et si tu ne pouvais jamais arrêter de courir ? », « Et si chaque mensonge te coûtait 100 € ? »). Modèle :
-     les Shorts « Dans cette ville… » (2,2 M de vues pour « tu reçois 1 milliard »). Évite les règles vagues ou
-     sans enjeu (« tout est presque normal » y fait 44 k) et les références à un produit ou un jeu.
+- UNIQUEMENT deux familles (ce sont elles qui marchent sur la chaîne, les sujets scientifiques sont interdits) :
+  1. toi + un POUVOIR dans ta vie de tous les jours (« Et si tu pouvais figer le temps ? », « Et si tu entendais
+     les pensées de tout le monde ? ») ;
+  2. toi + ta CRUSH (« Et si ta crush entendait tes pensées ? », « Et si tu te réveillais dans le corps de ta crush ? »).
+  Les deux peuvent se mélanger (un pouvoir qui change tout avec ta crush).
 - Situations du quotidien d'ado/jeune adulte (lycée, maison, soirée, vacances), tous publics : jamais de nudité,
   de sous-entendu sexuel, de toilettes, de drame réel ni de personne réelle.
 - N'en propose AUCUN proche de ceux déjà traités.
@@ -168,14 +164,10 @@ like successful "What if" channels.
 
 Rules:
 - Each question starts with "What if" and ends with "?", 12 words max, using "you" / "your".
-- Vary the families (about 1 in 4 each):
+- Vary the families (about 1 in 3 each):
   1. relationships: you + your crush / best friend / family / teacher;
   2. time challenges told as "Day 1" → "Day 10" ("What if you lived 30 days without a phone?");
-  3. powers and crazy or scientific scenarios in your everyday life ("What if you could stop time?");
-  4. a world with ONE absurd rule and a concrete stake for you: money, survival, you can't die, you reset every night
-     ("What if you could never stop running?", "What if every lie cost you $100?"). Model: the "In this town…"
-     Shorts (2.2M views for "you get 1 billion"). Avoid vague rules with no stake ("everything is almost normal"
-     got 44k there) and references to a product or a game.
+  3. powers and crazy or scientific scenarios in your everyday life ("What if you could stop time?").
 - Everyday teen/young adult situations (school, home, parties, holidays), family friendly: never nudity,
   sexual innuendo, toilets, real tragedies or real people.
 - Propose NONE close to topics already covered.

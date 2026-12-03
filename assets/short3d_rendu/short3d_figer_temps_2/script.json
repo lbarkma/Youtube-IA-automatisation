@@ -1,0 +1,577 @@
+{
+ "question": "Et si tu n'étais pas le seul à pouvoir figer le temps ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Et si tu n'étais pas le seul à pouvoir figer le temps ?",
+   "shots": [
+    {
+     "says": "",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "walk",
+       "pos": "right",
+       "moving": true
+      },
+      {
+       "role": "stranger",
+       "action": "walk",
+       "pos": "center"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "freeze"
+     ],
+     "camera": "zoom_in",
+     "tag": "CLAQUEMENTS : 97"
+    },
+    {
+     "says": "le seul à pouvoir",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "point",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "CLAQUEMENTS : 97"
+    }
+   ],
+   "keywords": [
+    "figer le temps"
+   ]
+  },
+  {
+   "narration": "Ce matin, Léa t'attend devant le lycée. « [F] Montre-moi ta main. »",
+   "shots": [
+    {
+     "says": "Ce matin, Léa t'attend",
+     "bg": "school",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "idle",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "left",
+       "move": "enter_left"
+      }
+     ],
+     "tag": "MARDI 7h58 · 97"
+    },
+    {
+     "says": "Montre-moi ta main",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "talk"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "MARDI 7h58 · 97"
+    }
+   ],
+   "keywords": [
+    "Léa"
+   ]
+  },
+  {
+   "narration": "Sur ta paume, une petite horloge brille. Sur la sienne aussi.",
+   "shots": [
+    {
+     "says": "Sur ta paume",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "clock",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "tag": "MARDI 7h59 · 97"
+    },
+    {
+     "says": "Sur la sienne aussi",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "MARDI 7h59 · 97"
+    }
+   ],
+   "keywords": [
+    "horloge"
+   ]
+  },
+  {
+   "narration": "Vous claquez des doigts en même temps. Tout le lycée se fige.",
+   "shots": [
+    {
+     "says": "Vous claquez des doigts",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "snap",
+       "pos": "right",
+       "moving": true
+      }
+     ],
+     "fx": [
+      "snap"
+     ],
+     "sfx": [
+      "pop"
+     ],
+     "tag": "8h00 · 98"
+    },
+    {
+     "says": "Tout le lycée se fige",
+     "bg": "school",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "teacher",
+       "action": "talk",
+       "pos": "left"
+      },
+      {
+       "role": "boy",
+       "action": "write",
+       "pos": "center"
+      },
+      {
+       "role": "friend",
+       "action": "laugh",
+       "pos": "right"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "freeze"
+     ],
+     "sfx": [
+      "whoosh"
+     ],
+     "tag": "8h00 · 98"
+    }
+   ],
+   "keywords": [
+    "se fige"
+   ]
+  },
+  {
+   "narration": "Vous fouillez partout. Le bureau du proviseur. La salle des profs. Rien.",
+   "shots": [
+    {
+     "says": "Vous fouillez partout",
+     "bg": "hallway",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "sneak",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "sneak",
+       "pos": "right",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "tag": "8h00 · 98"
+    },
+    {
+     "says": "Le bureau du proviseur",
+     "bg": "office",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "think",
+       "pos": "right",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "tag": "8h00 · 98"
+    },
+    {
+     "says": "Rien",
+     "bg": "office",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "facepalm"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "sweat"
+     ],
+     "tag": "8h00 · 98"
+    }
+   ],
+   "keywords": [
+    "partout"
+   ]
+  },
+  {
+   "narration": "Puis tu remarques un truc. Le vieux concierge… a cligné des yeux.",
+   "shots": [
+    {
+     "says": "Puis tu remarques",
+     "bg": "hallway",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think",
+       "pos": "left"
+      },
+      {
+       "role": "grandpa",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "mood": "frozen",
+     "tag": "8h00 · 98"
+    },
+    {
+     "says": "Le vieux concierge",
+     "bg": "hallway",
+     "framing": "extreme",
+     "chars": [
+      {
+       "role": "grandpa",
+       "action": "laugh",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "camera": "zoom_in",
+     "sfx": [
+      "impact"
+     ],
+     "tag": "8h00 · 98"
+    }
+   ],
+   "keywords": [
+    "concierge"
+   ]
+  },
+  {
+   "narration": "« [V] Quarante ans que je fige le temps, les jeunes. Et vous avez trouvé mes montres. »",
+   "shots": [
+    {
+     "says": "Quarante ans que je",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "grandpa",
+       "action": "talk",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "tag": "8h00 · 98"
+    },
+    {
+     "says": "Et vous avez trouvé",
+     "bg": "hallway",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "grandpa",
+       "action": "point",
+       "pos": "center",
+       "moving": true
+      },
+      {
+       "role": "girl",
+       "action": "shock",
+       "pos": "right",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "items": [
+      {
+       "name": "clock",
+       "place": "float",
+       "count": 2
+      }
+     ],
+     "tag": "8h00 · 98"
+    }
+   ],
+   "keywords": [
+    "Quarante ans"
+   ]
+  },
+  {
+   "narration": "« [V] Une seule règle : au centième claquement, le temps ne repart plus. Jamais. »",
+   "shots": [
+    {
+     "says": "Une seule règle",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "grandpa",
+       "action": "talk",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "tag": "8h01 · 98"
+    },
+    {
+     "says": "au centième claquement",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "100",
+     "label": "LE TEMPS / NE REPART PLUS",
+     "tag": "8h01 · 98"
+    }
+   ],
+   "keywords": [
+    "centième"
+   ]
+  },
+  {
+   "narration": "Tu regardes ton compteur. Quatre-vingt-dix-neuf.",
+   "shots": [
+    {
+     "says": "Tu regardes ton compteur",
+     "bg": "hallway",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "clock",
+       "place": "big",
+       "label": "99"
+      }
+     ],
+     "mood": "frozen",
+     "tag": "CLAQUEMENTS : 99"
+    },
+    {
+     "says": "Quatre-vingt-dix-neuf",
+     "bg": "hallway",
+     "framing": "extreme",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "tag": "CLAQUEMENTS : 99"
+    }
+   ],
+   "keywords": [
+    "Quatre-vingt-dix-neuf"
+   ]
+  },
+  {
+   "narration": "Léa, elle, en est à zéro. Elle te sourit… et lève la main.",
+   "shots": [
+    {
+     "says": "Léa, elle, en est",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "girl",
+       "action": "laugh",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "tag": "CLAQUEMENTS : 99"
+    },
+    {
+     "says": "et lève la main",
+     "bg": "hallway",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "snap",
+       "pos": "right",
+       "moving": true
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "CLAQUEMENTS : 99"
+    }
+   ],
+   "keywords": [
+    "zéro"
+   ]
+  },
+  {
+   "narration": "Tu rendrais la montre, ou tu claques une dernière fois ? Dis-le en commentaire.",
+   "shots": [
+    {
+     "says": "Tu rendrais la montre",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "walk",
+       "pos": "right",
+       "moving": true
+      },
+      {
+       "role": "stranger",
+       "action": "walk",
+       "pos": "center"
+      }
+     ],
+     "mood": "frozen",
+     "fx": [
+      "freeze"
+     ],
+     "tag": "CLAQUEMENTS : 99"
+    },
+    {
+     "says": "Dis-le en commentaire",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "mood": "frozen",
+     "thought": "?",
+     "tag": "CLAQUEMENTS : 99"
+    }
+   ],
+   "keywords": [
+    "commentaire"
+   ]
+  }
+ ],
+ "youtube_title": "Et si tu pouvais figer le temps ? (partie 2)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "superpouvoir",
+  "figer le temps",
+  "arrêter le temps",
+  "crush",
+  "partie 2",
+  "animation 3D",
+  "histoire",
+  "ifstorm"
+ ],
+ "short_title": "Figer le temps : la RÈGLE secrète ⏸️ (partie 2) #Shorts",
+ "thumbnail_text": "99 / 100",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D school hallway with time frozen, an old janitor winking, no text.",
+ "thumbnail_other_label": "LE CONCIERGE",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "hallway",
+  "framing": "medium",
+  "chars": [
+   {
+    "role": "hero",
+    "action": "shock",
+    "pos": "left"
+   },
+   {
+    "role": "grandpa",
+    "action": "point",
+    "pos": "right"
+   }
+  ],
+  "mood": "frozen"
+ },
+ "next_episode_teaser": "Le centième claquement"
+}

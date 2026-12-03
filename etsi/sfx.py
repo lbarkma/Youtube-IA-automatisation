@@ -43,24 +43,50 @@ SYNTH = { # name: (duration, expression)  t=time
  'horn': (0.7, "((2*gt(sin(2*PI*370*t),0)-1)*0.25+(2*gt(sin(2*PI*466*t),0)-1)*0.25)*lt(t,0.6)"),
  'game': (0.5, "(2*gt(sin(2*PI*(523*lt(t,0.12)+659*gte(t,0.12)*lt(t,0.24)+784*gte(t,0.24))*t),0)-1)*0.3*exp(-t*2)"),
  'kiss': (0.2, "sin(2*PI*(1800-6000*t)*t)*exp(-t*30)"),
+ # ambiance d'histoire (01/12) : moniteur, cuisine, pluie, frigo, gestes
+ 'flatline': (3.0, "sin(2*PI*1000*t)*0.5*(lt(mod(t,0.75),0.12)*lt(t,1.5)+gte(t,1.5))"),
+ 'beep': (0.2, "sin(2*PI*1000*t)*0.5*lt(t,0.12)"),
+ 'sizzle': (2.5, "(random(0)*2-1)*0.6*(0.6+0.4*random(0))"),
+ 'rain_amb': (3.0, "(random(0)*2-1)*0.5"),
+ 'fridge': (2.5, "(sin(2*PI*50*t)*0.5+sin(2*PI*100*t)*0.3+sin(2*PI*150*t)*0.12)*0.7"),
+ 'crack': (0.25, "(random(0)*2-1)*exp(-t*35)*0.9+sin(2*PI*1800*t)*exp(-t*60)*0.4"),
+ 'clink': (0.5, "(sin(2*PI*2400*t)+0.6*sin(2*PI*3720*t))*0.4*exp(-t*9)"),
+ 'shutter': (0.35, "(random(0)*2-1)*(exp(-t*90)+0.8*exp(-abs(t-0.12)*120))*0.9"),   # déclic d'appareil photo (flash)
+ 'cheer_crowd': (1.6, "(random(0)*2-1)*0.5*(1-exp(-t*6))*exp(-t*1.2)*(0.7+0.3*sin(2*PI*5*t))"),   # tribune qui applaudit
+ 'doorbell': (1.2, "(sin(2*PI*660*t)*lt(t,0.5)+sin(2*PI*523*t)*gte(t,0.5))*exp(-mod(t,0.5)*4)*0.5"),
+ 'knock': (0.7, "sin(2*PI*120*t)*exp(-mod(t,0.22)*30)*lt(t,0.66)"),
+ 'rustle': (0.6, "(random(0)*2-1)*0.6*(0.5+0.5*sin(2*PI*9*t))"),
+ 'growl': (1.2, "sin(2*PI*(70+30*sin(2*PI*3*t))*t)*0.8*sin(PI*t/1.2)+(random(0)*2-1)*0.15*sin(PI*t/1.2)"),
+ 'shower': (2.5, "(random(0)*2-1)*0.55*(0.85+0.15*sin(2*PI*3*t))"),   # douche qui coule (01/12)
+ 'scrape': (0.9, "(random(0)*2-1)*0.7*gt(sin(2*PI*2.2*t),0.2)*sin(PI*t/0.9)"),   # rasoir sur la barbe
+ 'pound': (1.3, "(sin(2*PI*(70-30*mod(t,0.42))*t)*0.9+(random(0)*2-1)*0.5)*exp(-mod(t,0.42)*16)*lt(t,1.26)"),   # 3 gros coups dans la porte
+ 'vibrate': (1.0, "sin(2*PI*150*t)*0.7*(0.6+0.4*sin(2*PI*30*t))*lt(mod(t,0.5),0.38)"),   # téléphone qui vibre (02/12)
  'crunch': (0.35, "(random(0)*2-1)*(0.5+0.5*(2*gt(sin(2*PI*40*t),0)-1))*exp(-t*6)"),
 }
 FILTERS = {"whoosh": "highpass=f=400,lowpass=f=4000", "wind": "lowpass=f=900", "splash": "highpass=f=800",
-           "boom": "lowpass=f=600", "scratch": "bandpass=f=2500", "drumroll": "lowpass=f=1500", "crunch": "bandpass=f=1800"}
+           "boom": "lowpass=f=600", "sizzle": "highpass=f=2500,lowpass=f=9000", "rain_amb": "highpass=f=300,lowpass=f=3000", "fridge": "lowpass=f=300", "crack": "bandpass=f=2000", "rustle": "bandpass=f=3000", "growl": "lowpass=f=400", "scratch": "bandpass=f=2500", "drumroll": "lowpass=f=1500", "crunch": "bandpass=f=1800", "shutter": "highpass=f=1500", "cheer_crowd": "bandpass=f=1200", "doorbell": "lowpass=f=4000", "shower": "highpass=f=600,lowpass=f=6000", "scrape": "bandpass=f=3500", "pound": "lowpass=f=500"}
 
 ACTION_SFX = {"shock": "pop", "surprised": "pop", "scared": "heartbeat", "laugh": "laugh", "jump": "boing",
-              "celebrate": "sparkle", "cheer": "sparkle", "fall": "fall", "run": "run", "walk": "footsteps",
+              "celebrate": "sparkle", "cheer": "cheer_crowd", "kiss": "kiss", "give": "rustle", "give_cold": "rustle", "fall": "fall", "run": "run", "walk": "footsteps",
               "fly": "wind", "float": "magic", "phone": "notif", "type": "type", "play": "game", "eat": "crunch",
               "drink": "gulp", "cry": "sad", "sad": "sad", "angry": "impact", "love": "kiss", "facepalm": "thud",
-              "push": "thud", "clap": "pop", "shrink": "fall", "grow": "rise", "sneak": "tick", "idea": "ding", "snap": "pop"}
+              "push": "thud", "clap": "pop", "shrink": "fall", "grow": "rise", "sneak": "tick", "idea": "ding", "snap": "pop", "cook": "sizzle", "crack": "crack", "place": "clink", "devour": "clink", "carry": "rustle", "pack": "rustle"}
 FX_SFX = {"explosion": "boom", "idea": "ding", "clock": "tick", "money": "cash", "exclamation": "pop",
-          "question": "boing", "flash": "impact", "red_alert": "alarm", "stars": "sparkle", "confetti": "sparkle",
-          "hearts": "kiss", "fire": "whoosh", "rain": "splash", "speed_lines": "whoosh2", "zzz": "magic", "freeze": "magic", "unfreeze": "whoosh", "snap": "pop"}
+          "question": "boing", "flash": "shutter", "red_alert": "alarm", "stars": "sparkle", "confetti": "sparkle",
+          "hearts": "kiss", "fire": "whoosh", "rain": "rain_amb", "growl": "growl", "steam": "sizzle", "buzz": "notif", "speed_lines": "whoosh2", "freeze": "magic", "unfreeze": "whoosh", "snap": "pop"}
 ITEM_SFX = {"bus": "horn", "car": "horn", "money": "cash", "coin": "cash", "phone": "notif", "phone_cracked": "glass",
             "console_broken": "glass", "door": "door", "alarm_clock": "alarm", "bell": "bell", "trophy": "sparkle",
-            "gift": "sparkle", "heart_broken": "glass", "rocket": "boom"}
+            "gift": "sparkle", "heart_broken": "glass", "rocket": "boom", "heart_monitor": "flatline",
+            "fridge_empty": "fridge", "beer_fridge": "fridge", "frying_pan": "sizzle", "plate_eggs": "clink", "egg_carton": "crack",
+            "shopping_bag": "rustle", "duffel_bag": "rustle", "coins": "cash",
+            "phone_notes": "notif", "phone_rec": "shutter", "torn_note": "rustle", "party_flyer": "rustle", "football": "thud",
+            "drain_black": "shower", "razor_foam": "scrape", "kid_drawing": "rustle", "debt_notebook": "rustle", "mop_bucket": "splash",
+            "plate_tomato": "clink", "plate_empty": "clink",
+            "phone_hate": "vibrate", "phone_board": "vibrate", "laptop_mail": "type", "julien_letter": "rustle", "eviction_notice": "rustle",
+            "letter_stack": "rustle", "office_box": "thud", "tree_drawing": "rustle", "gold_watch": "tick", "moving_boxes": "thud", "family_photo": "rustle"}
 VOL = {"whoosh": .35, "whoosh2": .3, "footsteps": .35, "run": .4, "wind": .35, "tick": .5, "heartbeat": .6,
-       "type": .4, "alarm": .35, "boom": .55, "impact": .55, "horn": .4}
+       "type": .4, "alarm": .35, "boom": .55, "impact": .55, "horn": .4,
+       "flatline": .5, "sizzle": .35, "rain_amb": .3, "fridge": .35, "growl": .7, "rustle": .35, "shower": .35, "pound": .8}
 
 
 def sfx_cues(spec: dict, min_gap: float = 0.7) -> list[tuple[float, str, float]]:
