@@ -1,0 +1,32 @@
+{
+ "dossier": "assets/roblox/abs_02_directeur",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "KEVIN": "mQS95w8LbLFsF6QihxDH",
+  "PROF": "PSVUmed8NvS8aUA3d5oO",
+  "DIRECTEUR": "GFj5Qf6cNQ3Lgp8VKBwc"
+ },
+ "lignes": [
+  ["01", "NARR", "Dans cette ville, chaque lundi, le dernier de la classe devient directeur de l'école. Pendant une semaine."],
+  ["02", "NARR", "Léa, zéro en maths, a remplacé la cantine par un buffet de bonbons."],
+  ["03", "NARR", "Tom, zéro en dictée, a mis la récré de huit heures à quatre heures."],
+  ["04", "NARR", "Et le petit Noé a interdit les devoirs. Pour toujours. Enfin... pour une semaine."],
+  ["05", "NARR", "Moi ? Premier de la classe depuis la maternelle. Je n'avais jamais été directeur."],
+  ["06", "NARR", "Jusqu'au lundi où Kévin a eu zéro partout. Exprès."],
+  ["07", "KEVIN", "Première loi du directeur : les intellos nettoient les toilettes !"],
+  ["08", "NARR", "Deuxième loi : il a confisqué tous les téléphones. Sauf le sien."],
+  ["09", "NARR", "Troisième loi : la meilleure note fait les devoirs de toute la classe. C'était moi. Trente devoirs par soir."],
+  ["10", "NARR", "Il fallait que je sois dernier. Juste une fois."],
+  ["11", "NARR", "Mardi, j'ai répondu n'importe quoi à l'interro. Dix-neuf sur vingt. La prof a trouvé ça... poétique."],
+  ["12", "NARR", "Mercredi, copie blanche. Mais Kévin aussi. Égalité à zéro."],
+  ["13", "NARR", "Alors jeudi, j'ai visé encore plus bas que zéro."],
+  ["14", "PROF", "Ton nom à l'envers, la date en chinois... et tu as mangé la feuille ?! Moins deux."],
+  ["15", "NARR", "Moins deux. Dernier de la classe. Directeur."],
+  ["16", "NARR", "Ma première loi : les toilettes, c'est pour celui qui les a le plus salies. Kévin."],
+  ["17", "NARR", "Deuxième loi : chacun récupère son téléphone. Et chacun fait ses propres devoirs."],
+  ["18", "NARR", "Toute l'école m'a porté en triomphe."],
+  ["19", "NARR", "Mais vendredi matin, une enveloppe noire m'attendait sur le bureau. Signée : le vrai directeur. Celui que personne n'a jamais vu."],
+  ["20", "DIRECTEUR", "Bravo, petit tricheur. À partir de maintenant... tu travailles pour moi.", "froid"],
+  ["21", "NARR", "Et toi, ce serait quoi, ta première loi de directeur ? Dis-le en commentaire."]
+ ]
+}
