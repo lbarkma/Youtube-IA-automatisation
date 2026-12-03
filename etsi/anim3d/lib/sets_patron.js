@@ -44,7 +44,7 @@ export const SETS_PATRON = {
     mesh(box(0.8, 0.45, 0.8, 0.1), toon('#8a2a3a'), g, [2.9, 0.22, 0.3]); mesh(box(0.8, 0.5, 0.18, 0.08), toon('#8a2a3a'), g, [2.9, 0.65, -0.02]);
     put(g, 'plant', [3.4, 0, -2.4], 0, '', 1.6);
     for (let i = 0; i < 6; i++) mesh(cyl(0.05, 0.05, 0.02, 12), glow('#fff6dc'), g, [-3 + i * 1.2, 3.18, 0.3]);   // spots encastrés
-    return { ...r, sky: [], slots: slots(0.4), bed: [0, 0.52, -1.75], bedZ: 1.65, surfaceY: 0.5, mood: v === 1 ? 'morning' : 'night' };
+    return { ...r, sky: [], slots: slots(0.4), bed: [0, 0.52, -1.75], bedZ: 2.15, surfaceY: 0.5, mood: v === 1 ? 'morning' : 'night' };
   },
   // open space vidé : 12 bureaux, écrans éteints, cartons, chaises de travers, logo DELORME INDUSTRIES, guirlande décrochée
   open_office(g, v) {
