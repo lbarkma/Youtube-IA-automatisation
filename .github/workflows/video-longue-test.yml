@@ -28,6 +28,10 @@ on:
         description: "Continuer même si la réserve de crédits des Shorts est entamée"
         type: boolean
         default: false
+      script:
+        description: "Script écrit à la main : nom d'un fichier scripts/*.py (ex. longue_foret), sans Claude"
+        type: string
+        default: ""
       voix:
         description: "Voix ElevenLabs (Hugo par défaut)"
         type: string
@@ -114,8 +118,12 @@ jobs:
           QUESTION: ${{ inputs.question }}
           REPRENDRE: ${{ inputs.reprendre }}
           REVOIR: ${{ inputs.revoir_plans && '1' || '' }}
+          SCRIPT: ${{ inputs.script }}
         run: |
-          if [ -n "$REPRENDRE" ] && [ -n "$REVOIR" ]; then
+          if [ -n "$SCRIPT" ] && [ -z "$REPRENDRE" ]; then
+            python "scripts/$SCRIPT.py" "output/$SCRIPT"
+            python -m etsi run --no-upload --resume "output/$SCRIPT"
+          elif [ -n "$REPRENDRE" ] && [ -n "$REVOIR" ]; then
             d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
             rm -f "$d"/work/*_a_ajouter_moteur3d.txt
             ETSI_REVOIR_PLANS=1 python -m etsi run --no-upload --resume "$d"
