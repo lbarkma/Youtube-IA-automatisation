@@ -53,6 +53,8 @@ export const ROLES = {
   ceo:      { top: 'suit', color: '#1c2236', pants: '#1c2236', shoes: '#0c0c10', hair: 'slick', hairColor: '#2a2420', templeColor: '#b8b4ae', acc: ['tie', 'gold_watch', 'pocket'], tieColor: '#8a1a2a', skinTone: '#f0c8a4' },
   assistant:{ top: 'jacket', color: '#6a2a52', pants: '#22222c', shoes: '#1a1a1a', hair: 'bun', hairColor: '#141010', girl: true, acc: ['glasses', 'pearls'], skinTone: '#d8a47a' },
   laid_off: { top: 'cardigan', color: '#6a6f78', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'short', hairColor: '#4a3626', acc: ['stubble'], bags: true, holes: true, skinTone: '#f2caa8' },
+  // longue « perdus dans la forêt » (03/12) : Inès, la crush sportive (queue de cheval, veste de rando, sac à dos)
+  ines:     { top: 'jacket', color: '#2f8a6a', pants: '#2a2f45', shoes: '#c8502a', hair: 'ponytail', hairColor: '#4a2a18', girl: true, acc: ['backpack'], skinTone: '#e8bc94' },
   lina:     { top: 'tee', color: '#9a7ae8', pants: '#e87aa8', shoes: '#ffffff', hair: 'curly', hairColor: '#2a1810', girl: true, kid: true, acc: ['bows'], accColor: '#f2c12e', skinTone: '#e8b890' },
 };
 export function roleDef(role) {
@@ -289,7 +291,7 @@ const EXPR = {
   sit: { mouth: 'line', lid: 0.2 }, cower: { eyes: 'wide', mouth: 'wave', brow: -0.9, look: -0.3, tremble: 0.8 }, cook: { mouth: 'line', lookY: 0.6, lid: 0.25 },
   devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5, tremble: 1, tears: 0.3 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, kiss: { eyes: 'closed', mouth: 'o', blush: 1 }, give: { mouth: 'smile', eyes: 'happy', blush: 0.4 }, give_cold: { mouth: 'wave', brow: 0.75, lid: 0.35, look: -0.5 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
 };
-export const SITTING = new Set(['sit', 'sit_talk', 'devour', 'write', 'type', 'play', 'eat_sit', 'drive']);
+export const SITTING = new Set(['sit', 'sit_talk', 'devour', 'write', 'type', 'play', 'eat_sit', 'drive', 'sit_fire', 'crouch', 'blow_fire', 'write_ground', 'wrap_blanket']);
 
 /** Applique la pose de l'action à l'instant t. Renvoie {mouth…} pour le visage et des infos (lying…). */
 export function pose(ch, action, t, u, opts = {}) {

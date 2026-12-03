@@ -629,6 +629,12 @@ const bodyFront = (p, o, opts) => {
       arms.push({ pts: [S, E, Hd], front: true });
     } else arms.push({ pts: hang(1, sw), front: false });
   }
+  if (opts.armPose && mode !== "fall") for (const side of [-1, 1]) {   // gestes (chars2d.js) : coude et main en HH depuis l'épaule
+    const ap = opts.armPose(side); if (!ap) continue;
+    const S = sh(side), [ex, ey, hx, hy, front] = ap;
+    arms[side < 0 ? 0 : 1] = { pts: [S, [S[0] + side * ex * HH, S[1] + ey * HH], [S[0] + side * hx * HH, S[1] + hy * HH]], front: !!front };
+  }
+  if (opts.onArms) opts.onArms(arms);
   const drawArm = (a) => {
     p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
     p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
