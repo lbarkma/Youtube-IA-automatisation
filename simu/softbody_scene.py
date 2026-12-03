@@ -200,7 +200,13 @@ def build_stage(kind, z, size, frac, mats):
     st, trim, glass = mats["struct"], mats["trim"], mats["glass"]
     hole = size * frac
     if kind == "ring":
-        torus(z, hole + 0.17, 0.17, st, trim)
+        # anneau large et aplati : il touche presque la colonne, l'objet ne peut pas passer à côté
+        minor = max(0.17, (0.9 - hole) / 2)
+        o = torus(z, hole + minor, minor, st, None)
+        o.scale.z = 0.17 / minor
+        bpy.ops.mesh.primitive_torus_add(major_radius=hole + 2 * minor - 0.02, minor_radius=0.025, major_segments=64,
+                                         minor_segments=10, location=(0, 0, z))
+        _active().data.materials.append(trim)
         return 0.34
     if kind == "plate":
         plate_with_hole(z, 0.85, hole, 0.22, st, trim)
@@ -210,6 +216,8 @@ def build_stage(kind, z, size, frac, mats):
         return 0.8
     if kind == "pipe":
         pipe(z - 0.35, hole, 0.9, glass, trim)
+        # dalle autour de l'entrée du tube : on ne peut pas passer à côté
+        plate_with_hole(z + 0.04, 0.85, hole + 0.04, 0.12, st, trim)
         return 0.9
     if kind == "wedges":
         for sgn in (-1, 1):
