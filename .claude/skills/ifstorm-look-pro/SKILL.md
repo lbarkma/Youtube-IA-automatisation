@@ -25,6 +25,15 @@ Using Claude »). Sa chaîne est en Remotion + React ; la nôtre est en three.js
 
 Coût : rendu ~3× plus lent (≈ 2,5 img/s sur 2 pages au lieu de 7). Un Short de 65 s ≈ 12 min sur GitHub.
 
+## Persos 2D dessinés = style PAR DÉFAUT (validé par Bryan le 03/12, Shorts ET longues)
+`lib/chars2d.js` + `lib/toon2d.js` : persos « cartes » dessinées (tête haricot, encre prune) posées dans le décor 3D,
+tournées vers la caméra, redessinées à chaque image (expression, clignement, larmes, téléphone). `"char_style": "3d"`
+dans le SPEC pour revenir aux persos 3D. Tenue/coiffure tirées de `ROLES` (chars.js).
+- Une FILLE doit se lire fille de loin (retour Bryan) : cheveux longs ou couettes, cils, robe pour les petites.
+- Couchés (`sleep`, `lie*`) : carte à plat sur le lit ; assis : pose `sit` ; saut/vol/flottement : carte décalée.
+- Nouveau perso récurrent : ajouter son rôle dans `ROLES` (chars.js) et ses détails dessinés dans `EXTRA` (chars2d.js).
+- Décors : `sets_paint.js` (textures peintes) ; seul `landing_paint` existe, repeindre les autres au fil des vidéos.
+
 ## Règles de la référence à respecter en écrivant les plans
 - Caméra jamais figée plus de 4 images ; glissés en ease-out ; coupes franches seulement sur un vrai changement.
 - Chaque phrase illustrée littéralement (déjà une règle de Bryan) ; un objet porte la blague.

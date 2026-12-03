@@ -697,6 +697,7 @@ const bodyFront = (p, o, opts) => {
   }
   const Ah = A + headTilt, [cpx, cpy] = rotAbout([300, chin], rad(A), [300, hipY]);
   p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
+  if (opts.behindHead) opts.behindHead(p, { hc, W, HH, u, H, facing, chin });
   hatBehind(p, o, H, 300, hc, light, thick, ow, false);
   const hp = blobPts(300, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
