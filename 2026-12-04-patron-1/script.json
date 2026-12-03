@@ -1,0 +1,910 @@
+{
+ "question": "Et si tu te réveillais dans le corps du patron le plus détesté ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu es mort cette nuit.",
+   "shots": [
+    {
+     "says": "Tu es mort",
+     "bg": "black",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "heart_monitor",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "lamp",
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "mort"
+   ]
+  },
+  {
+   "narration": "Et tu t'es réveillé dans le corps d'un autre.",
+   "shots": [
+    {
+     "says": "Et tu t'es réveillé",
+     "bg": "penthouse",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "dans le corps d'un autre",
+     "bg": "penthouse",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "réveillé",
+    "un autre"
+   ]
+  },
+  {
+   "narration": "Marc Delorme. Le patron le plus détesté de la ville.",
+   "shots": [
+    {
+     "says": "Marc Delorme",
+     "bg": "penthouse",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "gold_watch",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Le patron",
+     "bg": "penthouse",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "look_around",
+       "pos": "center"
+      }
+     ],
+     "camera": "pan_left",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "le plus détesté",
+     "bg": "penthouse",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "idle"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "Marc Delorme",
+    "détesté"
+   ]
+  },
+  {
+   "narration": "Sur ton téléphone : quarante-sept messages. « Ordure. » Et lui a répondu : « Joyeux Noël à toi aussi. »",
+   "shots": [
+    {
+     "says": "Sur ton téléphone",
+     "bg": "penthouse",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "phone",
+       "holding": "phone_hate"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "quarante-sept messages",
+     "bg": "penthouse",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_hate",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Joyeux Noël",
+     "bg": "penthouse",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "facepalm"
+      }
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "quarante-sept",
+    "Ordure",
+    "Joyeux Noël"
+   ]
+  },
+  {
+   "narration": "Hier soir, à vingt-trois heures, il a viré quarante personnes. Par mail. À cinq jours de Noël.",
+   "shots": [
+    {
+     "says": "Hier soir",
+     "bg": "penthouse",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "laptop_mail",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "quarante personnes",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "40 VIRÉS",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Par mail",
+     "bg": "penthouse",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "laptop_mail",
+       "place": "big"
+      }
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "cinq jours de Noël",
+     "bg": "cite",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "snow"
+     ],
+     "camera": "tilt_up",
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "quarante personnes",
+    "Par mail"
+   ]
+  },
+  {
+   "narration": "Au bureau : quarante postes vides, des cartons, des photos d'enfants oubliées.",
+   "shots": [
+    {
+     "says": "Au bureau",
+     "bg": "open_office",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "walk",
+       "pos": "center",
+       "move": "enter_left"
+      }
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "quarante postes vides",
+     "bg": "open_office",
+     "framing": "wide",
+     "chars": [],
+     "camera": "pan_right",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "des photos d'enfants",
+     "bg": "open_office",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "office_box",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "vides",
+    "photos d'enfants"
+   ]
+  },
+  {
+   "narration": "Seule ton assistante, Nadia, est restée. Elle ne te regarde même pas.",
+   "shots": [
+    {
+     "says": "Seule ton assistante",
+     "bg": "open_office_nadia",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "assistant",
+       "action": "angry",
+       "pos": "right",
+       "facing": "left"
+      }
+     ],
+     "focus": 1,
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Elle ne te regarde",
+     "bg": "open_office_nadia",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "assistant",
+       "action": "angry",
+       "facing": "right"
+      }
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "Nadia",
+    "même pas"
+   ]
+  },
+  {
+   "narration": "Elle pose une lettre froissée : « [FA:froid] Celle-là, vous l'avez jetée sans la lire. »",
+   "shots": [
+    {
+     "says": "Elle pose",
+     "bg": "open_office_nadia",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "assistant",
+       "action": "give_cold",
+       "pos": "right",
+       "holding": "julien_letter"
+      }
+     ],
+     "focus": 1,
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Celle-là",
+     "bg": "open_office_nadia",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "assistant",
+       "action": "angry"
+      }
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "lettre froissée",
+    "sans la lire"
+   ]
+  },
+  {
+   "narration": "Julien. Quatorze ans dans l'entreprise. « [H:brise] Si je perds ce travail, on perd l'appartement. J'ai deux filles. »",
+   "shots": [
+    {
+     "says": "Julien",
+     "bg": "open_office_nadia",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "julien_letter",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Quatorze ans",
+     "bg": "open_office_nadia",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "family_photo",
+       "place": "big"
+      }
+     ],
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Si je perds",
+     "bg": "open_office_nadia",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "julien_letter",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "deux filles",
+     "bg": "open_office_nadia",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "family_photo",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    }
+   ],
+   "keywords": [
+    "Quatorze ans",
+    "deux filles"
+   ]
+  },
+  {
+   "narration": "Agrafé derrière : un avis d'expulsion. Le vingt-quatre décembre, à midi.",
+   "shots": [
+    {
+     "says": "Agrafé derrière",
+     "bg": "open_office_nadia",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "eviction_notice",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "NOËL DANS 5 JOURS"
+    },
+    {
+     "says": "Le vingt-quatre décembre",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "24/12 · 12H",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "à midi",
+     "bg": "open_office_nadia",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "avis d'expulsion",
+    "à midi"
+   ]
+  },
+  {
+   "narration": "Tu cours jusqu'à sa cité. L'ascenseur est en panne. Neuf étages.",
+   "shots": [
+    {
+     "says": "Tu cours",
+     "bg": "cite",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "run",
+       "pos": "center",
+       "move": "enter_left"
+      }
+     ],
+     "fx": [
+      "snow"
+     ],
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "L'ascenseur",
+     "bg": "stairwell",
+     "framing": "wide",
+     "chars": [],
+     "camera": "pan_left",
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "Neuf étages",
+     "bg": "stairwell_top",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "tired",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_out",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "cité",
+    "Neuf étages"
+   ]
+  },
+  {
+   "narration": "Une petite fille ouvre, un dessin de sapin à la main.",
+   "shots": [
+    {
+     "says": "Une petite fille",
+     "bg": "landing",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "lina",
+       "action": "idle",
+       "pos": "center"
+      },
+      {
+       "role": "ceo",
+       "action": "tired",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "focus": 0,
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "un dessin de sapin",
+     "bg": "landing",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "tree_drawing",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "petite fille",
+    "dessin de sapin"
+   ]
+  },
+  {
+   "narration": "Elle recule : « [F:peur] Papa… c'est le monsieur méchant de ton travail. »",
+   "shots": [
+    {
+     "says": "Elle recule",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lina",
+       "action": "cower",
+       "pos": "center"
+      }
+     ],
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "Papa",
+     "bg": "landing",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "lina",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "recule",
+    "méchant"
+   ]
+  },
+  {
+   "narration": "Derrière elle : des cartons de déménagement, et un sapin… sans aucun cadeau.",
+   "shots": [
+    {
+     "says": "Derrière elle",
+     "bg": "flat_moving",
+     "framing": "wide",
+     "chars": [],
+     "camera": "pan_left",
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "un sapin",
+     "bg": "flat_moving_tree",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "xmas_tree_bare",
+       "place": "ground"
+      }
+     ],
+     "camera": "zoom_out",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "cartons",
+    "aucun cadeau"
+   ]
+  },
+  {
+   "narration": "Julien arrive : « [H:brise] Vous êtes venu voir ce que vous avez fait ? »",
+   "shots": [
+    {
+     "says": "Julien arrive",
+     "bg": "landing",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "laid_off",
+       "action": "walk",
+       "pos": "center"
+      },
+      {
+       "role": "lina",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "ceo",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "Vous êtes venu",
+     "bg": "landing",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "laid_off",
+       "action": "cry",
+       "pos": "center"
+      }
+     ],
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "ce que vous avez fait",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lina",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "laid_off",
+       "action": "cry",
+       "pos": "center"
+      }
+     ],
+     "focus": 1,
+     "camera": "zoom_in",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "Julien",
+    "ce que vous avez fait"
+   ]
+  },
+  {
+   "narration": "Toi : « Je viens te rendre ton poste. »",
+   "shots": [
+    {
+     "says": "Je viens",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "talk",
+       "pos": "right"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "ton poste"
+   ]
+  },
+  {
+   "narration": "« [H:amer] Et les trente-neuf autres ? »",
+   "shots": [
+    {
+     "says": "Et les",
+     "bg": "landing",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "laid_off",
+       "action": "angry",
+       "pos": "center"
+      }
+     ],
+     "tag": "EXPULSION DANS 71 H"
+    },
+    {
+     "says": "trente-neuf",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "+39",
+     "tag": "EXPULSION DANS 71 H"
+    }
+   ],
+   "keywords": [
+    "trente-neuf autres"
+   ]
+  },
+  {
+   "narration": "Ton téléphone vibre. Le conseil d'administration : « Si tu réembauches un seul employé, on te vire… et on ferme l'usine. »",
+   "shots": [
+    {
+     "says": "Ton téléphone vibre",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "phone",
+       "pos": "right",
+       "holding": "phone_board"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "tag": "EXPULSION DANS 70 H"
+    },
+    {
+     "says": "Le conseil",
+     "bg": "landing",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_board",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "EXPULSION DANS 70 H"
+    },
+    {
+     "says": "on te vire",
+     "bg": "landing",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "EXPULSION DANS 70 H"
+    },
+    {
+     "says": "on ferme l'usine",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "USINE FERMÉE",
+     "tag": "EXPULSION DANS 70 H"
+    }
+   ],
+   "keywords": [
+    "un seul employé",
+    "ferme l'usine"
+   ]
+  },
+  {
+   "narration": "Sauver Julien… ou risquer tout pour les quarante ? Et vous, vous feriez quoi ?",
+   "shots": [
+    {
+     "says": "Sauver Julien",
+     "bg": "landing",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "lina",
+       "action": "sad",
+       "pos": "left"
+      },
+      {
+       "role": "laid_off",
+       "action": "sad",
+       "pos": "center"
+      },
+      {
+       "role": "ceo",
+       "action": "think",
+       "pos": "right"
+      }
+     ],
+     "focus": 2,
+     "thought": "?",
+     "tag": "EXPULSION DANS 70 H"
+    },
+    {
+     "says": "ou risquer tout",
+     "bg": "landing",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "lina",
+       "action": "sad",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "EXPULSION DANS 70 H"
+    },
+    {
+     "says": "Et vous",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "ceo",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "tag": "EXPULSION DANS 70 H"
+    }
+   ],
+   "keywords": [
+    "Sauver Julien",
+    "les quarante"
+   ]
+  }
+ ],
+ "youtube_title": "Tu te réveilles dans le corps du patron le plus détesté (partie 1)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "réincarnation",
+  "deuxième chance",
+  "histoire",
+  "émotion",
+  "noël",
+  "patron",
+  "partie 1",
+  "animation 3D",
+  "ifstorm"
+ ],
+ "short_title": "Il a viré 40 personnes avant Noël… et tu es dans son corps 😨 (Partie 1) #Shorts",
+ "thumbnail_text": "40 VIRÉS",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D empty open-space office with cardboard boxes, no text.",
+ "thumbnail_other_label": "JULIEN",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "open_office",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "ceo",
+    "action": "shock",
+    "pos": "center"
+   }
+  ]
+ },
+ "next_episode_teaser": "Julien"
+}
