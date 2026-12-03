@@ -1,7 +1,6 @@
-name: RuleBall quotidien (3 Shorts/jour)
+name: RuleBall quotidien (2 Shorts/jour, 0 vs 100 Soft)
 
-# 3 créneaux par jour (heure de Paris en hiver) : 12 h « Can it escape? », 17 h « Every bounce = +1 ball »,
-# 20 h « Which color wins? ». L'historique (simu/ruleball_history.json) empêche toute double publication.
+# 2 créneaux par jour (heure de Paris en hiver) : 12 h et 20 h, format « 0 vs 100 Soft » (simu/softbody.py). L'historique (simu/ruleball_history.json) empêche toute double publication.
 on:
   schedule:
     # Les crons GitHub de ce dépôt arrivent avec des heures de retard ou pas du tout : on vérifie toutes les
@@ -11,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "0 = escape, 1 = multiply, 2 = colors"
+        description: "0 = 12 h, 2 = 20 h"
         required: true
         default: "0"
       dry_run:
@@ -47,11 +46,67 @@ jobs:
             echo "slot=$slot" >> "$GITHUB_OUTPUT"
           fi
 
-  short:
+  # Format « 0 vs 100 Soft » (3D Blender) : 1) on cherche un parcours dont les 5 niveaux donnent une belle
+  # progression ; 2) chaque niveau de mollesse est rendu sur sa propre machine ; 3) on assemble, vérifie, publie.
+  plan:
     needs: gate
     if: needs.gate.outputs.slot != 'none'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install bpy==5.3.0 numpy
+      - name: Recherche du parcours
+        env:
+          PYTHONPATH: .
+        run: python -u -m simu.ruleball --soft-plan --slot ${{ needs.gate.outputs.slot }} --out out/soft
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soft-plan-${{ github.run_id }}
+          path: out/soft/plan.json
+          retention-days: 3
+
+  render:
+    needs: [gate, plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      matrix:
+        soft: [0, 25, 50, 75, 100]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install bpy==5.3.0 numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: soft-plan-${{ github.run_id }}
+          path: out/soft
+      - name: Rendu du niveau ${{ matrix.soft }} %
+        env:
+          PYTHONPATH: .
+        run: python -u -m simu.softbody render --plan out/soft/plan.json --soft ${{ matrix.soft }} --out out/soft
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soft-lvl${{ matrix.soft }}-${{ github.run_id }}
+          path: |
+            out/soft/lvl${{ matrix.soft }}.mp4
+            out/soft/lvl${{ matrix.soft }}.json
+          retention-days: 3
+
+  short:
+    needs: [gate, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,20 +114,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-inter
-      - run: pip install -r requirements.txt -r simu/requirements.txt
-      - name: Rendu, vérification et publication
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt numpy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: soft-*-${{ github.run_id }}
+          path: out/soft
+          merge-multiple: true
+      - name: Assemblage, vérification et publication
         env:
           PYTHONPATH: .
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           RULEBALL_YOUTUBE_REFRESH_TOKEN: ${{ secrets.RULEBALL_YOUTUBE_REFRESH_TOKEN }}
         run: |
-          python -m simu.ruleball --slot ${{ needs.gate.outputs.slot }} ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+          python -m simu.ruleball --soft-publish --slot ${{ needs.gate.outputs.slot }} --out out/soft ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ruleball-${{ github.run_id }}
-          path: out/ruleball/
+          path: |
+            out/soft/short.mp4
+            out/soft/short.jpg
           retention-days: 7
       - name: Enregistrer l'historique
         run: |
