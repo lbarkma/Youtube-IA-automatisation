@@ -24,6 +24,9 @@ from pathlib import Path
 import numpy as np
 
 from simu.balle_chrono import FPS, SR, SUB, H, W, chord, hsv, note_freq, pluck, text, buzzer
+BG = (0.07, 0.06, 0.13)  # teinte du fond, changée à chaque épisode par simu.ruleball
+MELODY = None  # clé de simu.melodies (choisie par simu.ruleball)
+HOOK = "WILL IT MAKE IT? COMMENT NOW!"
 
 CX, CY = W / 2, H / 2 + 40
 CAP = 420  # balles max (dans l'anneau)
@@ -275,7 +278,7 @@ def render(res: Result, rules: Rules, out: Path, episode: int):
         cnt = int(np.count_nonzero(ins))
         grad = cairo.RadialGradient(CX, CY, 50, CX, CY, 1100)
         heat = min(1.0, cnt / rules.target)
-        grad.add_color_stop_rgb(0, 0.07 + 0.05 * heat, 0.06, 0.13 + 0.08 * heat)
+        grad.add_color_stop_rgb(0, BG[0] + 0.05 * heat, BG[1], BG[2] + 0.08 * heat)
         grad.add_color_stop_rgb(1, 0.01, 0.01, 0.03)
         ctx.set_source(grad); ctx.paint()
         # anneau
@@ -312,6 +315,8 @@ def render(res: Result, rules: Rules, out: Path, episode: int):
                 text(ctx, f"best: {res.peak} / {rules.target}", W / 2, CY + 110, 58, outline=8)
             if age > 1.2:
                 text(ctx, "Next episode: new rule", W / 2, 1820, 46, (1, 0.85, 0.2), outline=6)
+        if t < 3.5:
+            text(ctx, HOOK, W / 2, 455, 48, (1, 0.85, 0.2), outline=7)
         text(ctx, f"EP. {episode}", 70, 110, 38, (0.75, 0.75, 0.85), align="left", outline=5)
         if flash > 0.01:
             ctx.set_source_rgba(1, 1, 1, flash); ctx.paint(); flash *= 0.8
@@ -329,8 +334,17 @@ def build_audio(res: Result, path: Path, total: float):
             buf[i:j] += sig[: j - i] * gain
 
     last = -1.0
+    step = 0
+    if MELODY:
+        from simu.melodies import MELODIES, midi_freq, music_box
+        notes = MELODIES[MELODY]["notes"]
     for t, kind, val in res.events:
-        if kind == "spawn" and t - last > 0.045:  # pas plus de ~22 notes/s
+        if kind == "spawn" and MELODY:
+            if t - last > 0.17:  # la mélodie reste reconnaissable : ~6 notes/s au plus
+                add(music_box(midi_freq(notes[step % len(notes)]), SR), t)
+                step += 1
+                last = t
+        elif kind == "spawn" and t - last > 0.045:  # pas plus de ~22 notes/s
             add(pluck(note_freq(val % 15), 0.25, 0.22), t)
             last = t
         elif kind == "escape":

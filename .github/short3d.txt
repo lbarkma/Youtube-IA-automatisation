@@ -1,2 +1,2 @@
 short3d_monstre_3
-# 02/12 : rappel + cadrages figés (le décalage changeait les plans)
+# 03/12 : rendu dans le nouveau style 2D (persos dessinés + encre + étalonnage)

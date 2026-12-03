@@ -47,6 +47,47 @@ def test_due_slot_suit_l_heure_reelle():
     assert due_slot({"episodes": []}, t(9)) is None      # cron en avance/en retard du matin : rien
     assert due_slot({"episodes": []}, t(11)) == 0
     assert due_slot(h, t(12)) is None                    # déjà publié
-    assert due_slot(h, t(16)) == 1
-    assert due_slot(h, t(20)) == 2                        # créneau 1 raté depuis plus de 3 h : abandonné
-    assert due_slot(h, t(22)) is None
+    assert due_slot(h, t(16)) is None                     # plus de créneau à 17 h depuis le format Soft
+    assert due_slot(h, t(20)) == 2
+    assert due_slot(h, t(23)) is None                     # raté depuis plus de 3 h : abandonné
+
+
+def test_soft_titres_uniques_et_resultats():
+    from simu.ruleball import soft_metadata
+    from simu.softbody import outcome, tops_of
+    plan = {"episode": 11, "object": "capsule", "size": 0.5,
+            "stages": [["ring", 0.82], ["plate", 0.6], ["pipe", 0.45], ["ring", 0.3]]}
+    used = set()
+    for ep in range(11, 21):
+        title, desc = soft_metadata(dict(plan, episode=ep), used)
+        assert title not in used and len(title) <= 100 and "0%" in desc
+        used.add(title)
+    tops, base = tops_of(plan)
+    still = [[0, 0, tops[0] + 0.4, 1]] * 30                  # posé sur le 1er anneau
+    assert outcome(plan, still)["passed"] == 0
+    bottom = [[0, 0, base + 0.4, 1]] * 30                    # arrivé sur le socle
+    assert outcome(plan, bottom)["passed"] == 4
+    out = [[2.0, 0, base, 1]] * 30                           # sorti du parcours
+    assert outcome(plan, out)["passed"] == -1
+
+
+def test_titres_jamais_reutilises():
+    from simu.ruleball import metadata
+    used = set()
+    for ep in range(10, 22):
+        t, _ = metadata("colors", "4-split", ep, {"winner": "PINK"}, used)
+        assert t.split(" | ")[0].lower() not in {u.split(" | ")[0].lower() for u in used}
+        used.add(t)
+
+
+def test_melodie_tournante_et_titre():
+    import datetime as dt
+    from simu.ruleball import metadata, pick_melody
+    now = dt.datetime(2026, 12, 2, 11, tzinfo=dt.timezone.utc)
+    h = {"episodes": [{"melody": "jingle_bells"}]}
+    m = pick_melody(h, now)
+    assert m != "jingle_bells"
+    t, d = metadata("escape", "grow", 9, {"rings": 10, "melody": m}, set())
+    assert "Answer:" in d and t.endswith("RuleBall Ep. 9")
+    from simu.melodies import MELODIES
+    assert MELODIES[m]["name"].lower() not in t.lower()  # le titre ne dévoile pas l'air

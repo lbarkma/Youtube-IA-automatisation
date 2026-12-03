@@ -28,7 +28,9 @@ from pathlib import Path
 HISTORY = Path(__file__).with_name("ruleball_history.json")
 RULEBALL_ID = "UCi-BVy11hPCs3LP7rciG7wQ"
 FORMATS = ["escape", "multiply", "colors"]
-SLOT_HOURS_UTC = {11: 0, 16: 1, 19: 2}  # 12 h, 17 h, 20 h à Paris (heure d'hiver)
+# 03/12 : les 3 formats 2D plafonnent à ~1 200 vues. Nouveau format « 0 vs 100 Soft » (simu.softbody, 3D
+# Blender) sur 2 créneaux par jour : 12 h et 20 h à Paris. Le créneau 1 (17 h) n'est plus publié.
+SLOT_HOURS_UTC = {11: 0, 19: 2}  # 12 h, 20 h à Paris (heure d'hiver)
 SLOT_WINDOW_H = 3  # un créneau peut encore être publié jusqu'à 3 h après son heure, jamais avant
 
 # catalogue des règles par format (clé -> paramètres)
@@ -44,7 +46,62 @@ RULES = {
                for n in (4, 3, 2) for tw in ("split", "underdog", "speed")},
 }
 
-TAGS = ["satisfying", "simulation", "ball", "physics", "bouncing ball", "ruleball", "shorts"]
+# teinte du fond : change à chaque épisode pour que deux Shorts ne se ressemblent jamais
+BG_PALETTE = [(0.07, 0.06, 0.13), (0.02, 0.10, 0.11), (0.12, 0.04, 0.07), (0.03, 0.09, 0.05),
+              (0.03, 0.05, 0.14), (0.10, 0.04, 0.12), (0.11, 0.07, 0.02), (0.06, 0.06, 0.06)]
+
+# titres : plusieurs formulations par format ; on n'en réutilise jamais une déjà publiée
+TITLES = {
+    "escape": {
+        "clock": ["Can It Escape Before 0?", "Every Bounce Costs 1 Second... Can It Get Out?",
+                  "{rings} Rings, One Clock: Will It Escape?", "Time Is Running Out... Escape Or Not?"],
+        "grow": ["Can It Escape Before It's Too Big?", "It Grows Every Bounce... Can It Still Get Out?",
+                 "Too Big To Escape? {rings} Rings Left", "Every Bounce = Bigger. Will It Get Stuck?"],
+        "gap": ["Can It Escape Before The Gaps Close?", "The Exits Shrink Every Bounce... Escape Or Not?",
+                "{rings} Rings And The Gaps Keep Closing", "Will The Doors Close Before It Escapes?"],
+    },
+    "multiply": ["Every Bounce Makes A New Ball... Can It Reach {target}?", "1 Bounce = 1 New Ball. {target} Before They Escape?",
+                 "Can {target} Balls Fit In This Circle?", "They Multiply Every Bounce... Will They Hit {target}?",
+                 "From 3 Balls To {target}? Every Bounce Clones", "Clone Or Escape: Race To {target} Balls"],
+    "colors": ["Which Color Wins? {teams} Colors Battle", "{teams} Colors, 40 Seconds: Who Takes The Board?",
+               "Pick A Color Before It Starts: {teams}-Way Battle", "{winner_hint}Color War: Who Paints The Most?",
+               "Only One Color Can Win This Board", "{teams} Colors Fight For Every Tile"],
+}
+
+# format « mélodie » (01/12, choix de Bryan) : titres façon nostalgie/communauté, sans dévoiler l'air
+MELODY_TITLES = {
+    "christmas": ["Is It Too Early For This Song? 🎄", "Only Real Ones Know This Christmas Song 🎄",
+                  "Every Bounce Plays A Note... Name The Song! 🎵", "Guess The Song Before It Ends 🎄",
+                  "This Sound Means Christmas Is Coming ❄️", "Comment The Song Before The Last Note 🎵",
+                  "POV: December 1st Hits Different 🎄", "Your Childhood Called... Name This Song 🎵"],
+    "pop": ["Only Real Ones Know This Song 🎵", "Your Childhood Called... Name This Song 🎮",
+            "If You Know This Song, You're Old 💀", "Every Bounce Plays A Note... Name The Song!",
+            "REAL Gamers Know This Sound 🎮", "Comment The Song Before The Last Note 🎵",
+            "This Melody Lives In Your Head Rent Free", "Name It In 3 Notes Or Less 🎵"],
+    "any": ["Only Real Ones Know This Song 🎵", "Every Bounce Plays A Note... Name The Song!",
+            "Guess The Song Before It Ends 🎵", "You've Heard This A Million Times... Name It",
+            "Comment The Song Before The Last Note 🎵", "This Melody Lives In Your Head Rent Free"],
+}
+
+TAGS = ["satisfying", "simulation", "ball", "physics", "bouncing ball", "guess the song", "christmas song",
+        "melody", "ruleball", "shorts"]
+SOFT_TAGS = ["soft body", "soft body simulation", "3d simulation", "satisfying", "blender", "0 vs 100",
+             "softness", "oddly satisfying", "asmr", "physics", "shorts"]
+
+OBJ_NAMES = {"sphere": "Sphere", "cylinder": "Cylinder", "capsule": "Capsule"}
+STAGE_NAMES = {"ring": "Rings", "plate": "Holes", "funnel": "Funnels", "pipe": "Pipes"}
+SOFT_TITLES = [
+    "0 vs 100 Soft {obj} Through {n} Tight {stage}",
+    "How Soft Does It Need To Be? 0% vs 100% {obj}",
+    "Which Softness Makes It To The Bottom? 🫠",
+    "0% vs 100% Soft {obj}... Only The Softest Gets Through",
+    "Soft {obj} vs {n} Shrinking {stage} | 0 vs 100",
+    "Satisfying Squeeze: 0 to 100% Soft {obj}",
+    "Can A Soft {obj} Squeeze Through? 0% vs 100%",
+    "{n} Holes, 5 Softness Levels... Who Reaches The Bottom?",
+    "Too Hard To Fit? 0 vs 100 Soft {obj} 🫠",
+    "0 vs 100 Soft {obj} Falling Into {stage}",
+]
 
 
 def load_history() -> dict:
@@ -69,6 +126,22 @@ def due_slot(history: dict, now: dt.datetime) -> int | None:
     return None
 
 
+def pick_melody(history: dict, now: dt.datetime) -> str:
+    """Air le moins récemment joué (Noël en décembre, sinon classique/traditionnel), jamais le même que la veille."""
+    from simu.melodies import MELODIES
+    season = "christmas" if now.month == 12 else "any"
+    # airs de saison + airs connus (jeux, films) en alternance, comme ZenShapes
+    keys = [k for k, m in MELODIES.items() if m["season"] in (season, "pop")] or list(MELODIES)
+    used = [e.get("melody") for e in history["episodes"] if e.get("melody")]
+
+    def last_use(k):
+        return max((i for i, u in enumerate(used) if u == k), default=-1)
+
+    last_season = MELODIES[used[-1]]["season"] if used and used[-1] in MELODIES else None
+    # alterne air de saison / air connu, puis le moins récemment joué
+    return sorted(keys, key=lambda k: (MELODIES[k]["season"] == last_season, last_use(k), keys.index(k)))[0]
+
+
 def pick_rule(fmt: str, history: dict) -> str:
     keys = list(RULES[fmt])
     used = [e["rule"] for e in history["episodes"] if e["format"] == fmt]
@@ -81,9 +154,17 @@ def pick_rule(fmt: str, history: dict) -> str:
     return next(k for k in order if k != last) if len(keys) > 1 else keys[0]
 
 
-def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
+def produce(fmt: str, rule_key: str, episode: int, out: Path, melody: str | None = None) -> dict:
     """Cherche la meilleure graine et rend la vidéo. Renvoie les infos pour le titre."""
     params = RULES[fmt][rule_key]
+    bg = BG_PALETTE[episode % len(BG_PALETTE)]
+    import simu.balle_chrono, simu.multiplication, simu.color_wars
+    for mod in (simu.balle_chrono, simu.multiplication, simu.color_wars):
+        mod.BG = bg
+        mod.MELODY = melody
+    if melody:  # appât commentaire : deviner la chanson
+        simu.balle_chrono.HOOK = simu.multiplication.HOOK = "NAME THIS SONG IN THE COMMENTS!"
+        simu.color_wars.HOOK = "PICK A COLOR + NAME THE SONG!"
     start = episode * 1000  # graines différentes à chaque épisode
     if fmt == "escape":
         from simu import balle_chrono as m
@@ -102,7 +183,7 @@ def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
                             "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                             "-shortest", str(out)], check=True)
         video.unlink()
-        return {"seed": seed, "outcome": res.outcome, "mode": rules.mode}
+        return {"seed": seed, "outcome": res.outcome, "mode": rules.mode, "rings": rules.rings}
     if fmt == "multiply":
         from simu import multiplication as m
         rules = m.rules_for(params["clone"], params["pressure"])
@@ -124,26 +205,60 @@ def produce(fmt: str, rule_key: str, episode: int, out: Path) -> dict:
     return {"seed": seed, "winner": m.COLORS[res.winner][0]}
 
 
-def metadata(fmt: str, rule_key: str, episode: int, info: dict) -> tuple[str, str]:
+def metadata(fmt: str, rule_key: str, episode: int, info: dict, used: set[str] | None = None) -> tuple[str, str]:
     params = RULES[fmt][rule_key]
+    used = {u.split(" | ")[0].lower() for u in (used or set())}
     if fmt == "escape":
-        title, rule = {
-            "clock": ("Can It Escape Before 0?", "Every bounce costs time, every ring gives time back."),
-            "grow": ("Can It Escape Before It's Too Big?", "Every bounce makes the ball bigger, every ring makes it smaller."),
-            "gap": ("Can It Escape Before The Gaps Close?", "Every bounce shrinks the gaps, every ring widens them."),
+        pool = TITLES["escape"][params["mode"]]
+        rule = {
+            "clock": "Every bounce costs time, every ring gives time back.",
+            "grow": "Every bounce makes the ball bigger, every ring makes it smaller.",
+            "gap": "Every bounce shrinks the gaps, every ring widens them.",
         }[params["mode"]]
     elif fmt == "multiply":
         from simu.multiplication import CLONES, PRESSURES
-        title = f"Every Bounce Makes A New Ball... Can It Reach {info['target']}?"
+        pool = TITLES["multiply"]
         rule = f"{CLONES[params['clone']].capitalize()}. {PRESSURES[params['pressure']].capitalize()}."
     else:
         from simu.color_wars import TWISTS
-        title = f"Which Color Wins? {params['teams']} Colors Battle"
+        pool = TITLES["colors"]
         rule = f"Each ball paints the tiles it touches. Twist: {TWISTS[params['twist']].lower()}."
+    if info.get("melody"):
+        from simu.melodies import MELODIES
+        season = MELODIES[info["melody"]]["season"]
+        pool = MELODY_TITLES.get(season, MELODY_TITLES["any"])
+        rule += " Every bounce plays the next note of a song you know."
+    fields = {"rings": info.get("rings", 30), "target": info.get("target", ""), "teams": params.get("teams", ""),
+              "winner_hint": ""}
+    cands = [t.format(**fields) for t in pool]
+    start = episode % len(cands)
+    title = next((c for c in cands[start:] + cands[:start] if c.lower() not in used), None)
+    if title is None:  # toutes déjà prises : on ajoute un détail unique
+        title = f"{cands[start]} (Rule #{episode})"
     desc = (f"RuleBall episode {episode}. {rule}\n\n"
-            "A brand new rule every episode. Guess the ending in the comments, and subscribe so you "
+            "Comment the song (and your guess) BEFORE the end! A brand new rule every episode, subscribe so you "
             "don't miss tomorrow's rule!\n\n#shorts #satisfying #simulation")
+    if info.get("melody"):
+        from simu.melodies import MELODIES
+        desc += f"\n\n(Answer: {MELODIES[info['melody']]['name']}, public domain melody)"
     return f"{title} | RuleBall Ep. {episode}"[:100], desc
+
+
+def soft_metadata(plan: dict, used: set[str]) -> tuple[str, str]:
+    used = {u.lower() for u in used}
+    kinds = [k for k, _ in plan["stages"]]
+    main_stage = max(set(kinds), key=kinds.count)
+    fields = {"obj": OBJ_NAMES[plan["object"]], "n": len(kinds), "stage": STAGE_NAMES[main_stage]}
+    cands = [t.format(**fields) for t in SOFT_TITLES]
+    start = plan["episode"] % len(cands)
+    title = next((c for c in cands[start:] + cands[:start] if c.lower() not in used), None)
+    if title is None:
+        title = f"{cands[start]} #{plan['episode']}"
+    desc = (f"The same {fields['obj'].lower()} drops through {len(kinds)} holes that keep getting tighter. "
+            "Each round it gets softer: 0%, 25%, 50%, 75%, 100%. How far does each one go?\n\n"
+            "Which % would you bet on? Tell me in the comments, and subscribe for a new soft body simulation "
+            "every day!\n\n#shorts #satisfying #softbody #3d #simulation")
+    return title[:100], desc
 
 
 def check_video(path: Path) -> list[str]:
@@ -183,7 +298,7 @@ def contact_sheet(path: Path, out: Path) -> None:
                     "fps=1/3,scale=270:-1,tile=6x3", "-frames:v", "1", str(out)], check=True)
 
 
-def upload(path: Path, title: str, desc: str) -> str:
+def upload(path: Path, title: str, desc: str, tags: list[str] | None = None) -> str:
     os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("RULEBALL_YOUTUBE_REFRESH_TOKEN", "")
     from googleapiclient.http import MediaFileUpload
     from etsi.youtube import _client
@@ -192,7 +307,7 @@ def upload(path: Path, title: str, desc: str) -> str:
     if not any(c["id"] == RULEBALL_ID for c in chans):
         raise RuntimeError("le jeton RULEBALL_YOUTUBE_REFRESH_TOKEN n'est pas celui de RuleBall")
     body = {
-        "snippet": {"title": title, "description": desc, "tags": TAGS, "categoryId": "24",
+        "snippet": {"title": title, "description": desc, "tags": tags or TAGS, "categoryId": "24",
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False, "embeddable": True},
@@ -220,7 +335,12 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path("out/ruleball"))
     ap.add_argument("--episode", type=int, help="forcer le numéro d'épisode (vérification avec --dry-run)")
     ap.add_argument("--due", action="store_true", help="afficher le créneau à publier maintenant (ou none) et quitter")
+    ap.add_argument("--soft-plan", action="store_true", help="format 0 vs 100 Soft : chercher le parcours de l'épisode")
+    ap.add_argument("--soft-publish", action="store_true", help="format 0 vs 100 Soft : assembler, vérifier, publier")
+    ap.add_argument("--py", default=sys.executable, help="Python qui a le module bpy")
     a = ap.parse_args()
+    if a.soft_plan or a.soft_publish:
+        return soft_main(a)
     now = dt.datetime.now(dt.timezone.utc)
     if a.due:
         slot = due_slot(load_history(), now)
@@ -241,8 +361,10 @@ def main() -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}_{fmt}_{rule_key}.mp4"
     summary(f"## RuleBall ép. {episode} : {fmt} / règle {rule_key}")
-    info = produce(fmt, rule_key, episode, video)
-    title, desc = metadata(fmt, rule_key, episode, info)
+    melody = pick_melody(history, now)
+    info = produce(fmt, rule_key, episode, video, melody)
+    info["melody"] = melody
+    title, desc = metadata(fmt, rule_key, episode, info, {e.get("title", "") for e in history["episodes"]})
     problems = check_video(video)
     contact_sheet(video, video.with_suffix(".jpg"))
     summary(f"Titre : {title}\n\nInfos : {info}")
@@ -255,7 +377,46 @@ def main() -> int:
     vid = upload(video, title, desc)
     summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
     history["episodes"].append({"ep": episode, "date": today, "slot": slot, "format": fmt, "rule": rule_key,
-                                "seed": info["seed"], "video_id": vid, "title": title})
+                                "seed": info["seed"], "video_id": vid, "title": title,
+                                "melody": melody})
+    save_history(history)
+    return 0
+
+
+def soft_main(a) -> int:
+    from simu import softbody
+    now = dt.datetime.now(dt.timezone.utc)
+    history = load_history()
+    today = now.date().isoformat()
+    slot = int(a.slot) if a.slot != "auto" else due_slot(history, now)
+    a.out.mkdir(parents=True, exist_ok=True)
+    if a.soft_plan:
+        episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
+        plan = softbody.search(episode, a.out, a.py)
+        summary(f"## RuleBall ép. {episode} : 0 vs 100 Soft\n\nParcours : {plan['stages']} ({plan['object']}), "
+                f"obstacles franchis par niveau : {[plan['outcomes'][str(s)]['passed'] for s in softbody.LEVELS]}")
+        return 0
+    plan_path = a.out / "plan.json"
+    plan = json.loads(plan_path.read_text())
+    if not a.dry_run and any(e.get("date") == today and e.get("slot") == slot for e in history["episodes"]):
+        summary(f"Créneau {slot} déjà publié aujourd'hui : rien à faire.")
+        return 0
+    video = softbody.assemble(plan_path, a.out)
+    title, desc = soft_metadata(plan, {e.get("title", "") for e in history["episodes"]})
+    problems = check_video(video)
+    contact_sheet(video, video.with_suffix(".jpg"))
+    summary(f"Titre : {title}")
+    if problems:
+        summary("❌ Vérification échouée : " + " ; ".join(problems))
+        return 1
+    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
+    if a.dry_run:
+        return 0
+    vid = upload(video, title, desc, SOFT_TAGS)
+    summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
+    history["episodes"].append({"ep": plan["episode"], "date": today, "slot": slot, "format": "soft",
+                                "rule": "+".join(k for k, _ in plan["stages"]), "seed": plan["seed"],
+                                "video_id": vid, "title": title})
     save_history(history)
     return 0
 

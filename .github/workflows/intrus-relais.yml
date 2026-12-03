@@ -1,0 +1,61 @@
+name: Odd Hunt relais (lance le Short du jour à l'heure)
+
+# Même mécanisme que ruleball-relais.yml : les crons GitHub de ce dépôt arrivent en retard ou pas du tout
+# (ép. 1 et 2 d'Odd Hunt lancés à la main). Ce relais attend dans un job (au plus ~5 h 20), lance
+# intrus-quotidien.yml à 17 h 02 UTC (18 h à Paris en hiver), puis se relance lui-même.
+# intrus.quotidien ne publie jamais deux fois le même jour (historique), donc un lancement en double est sans effet.
+# Le cron ci-dessous ne sert qu'à redémarrer la chaîne si elle s'est arrêtée.
+on:
+  workflow_dispatch:
+    inputs:
+      chained:
+        description: "Relancé par le relais lui-même"
+        default: "false"
+  schedule:
+    - cron: "47 */6 * * *"
+
+permissions:
+  actions: write
+
+concurrency:
+  group: intrus-relais
+  cancel-in-progress: true
+
+jobs:
+  relais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Attendre le créneau puis le lancer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          CHAINED: ${{ inputs.chained || 'false' }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, subprocess, time
+          HOUR = 17  # UTC
+          MAX_WAIT = 5 * 3600 + 20 * 60
+          now = dt.datetime.now(dt.timezone.utc)
+          grace = dt.timedelta(minutes=0 if os.environ["CHAINED"] == "true" else 50)
+          cands = [dt.datetime(d.year, d.month, d.day, HOUR, 2, tzinfo=dt.timezone.utc)
+                   for d in ((now + dt.timedelta(days=k)).date() for k in (0, 1))]
+          t = min(c for c in cands if c > now - grace)
+          wait = (t - now).total_seconds()
+          print(f"Prochain créneau à {t:%Y-%m-%d %H:%M} UTC, attente {max(0, wait) / 60:.0f} min")
+
+          def dispatch(workflow, inputs):
+              body = {"ref": "main", "inputs": inputs}
+              subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['REPO']}/actions/workflows/{workflow}/dispatches",
+                              "--input", "-"], input=json.dumps(body), text=True, check=True)
+
+          if wait > MAX_WAIT:
+              time.sleep(MAX_WAIT)
+          else:
+              time.sleep(max(0, wait))
+              dispatch("intrus-quotidien.yml", {"dry_run": "false"})
+              print("Short Odd Hunt lancé")
+              time.sleep(90)
+          dispatch("intrus-relais.yml", {"chained": "true"})
+          print("Relais relancé")
+          PY

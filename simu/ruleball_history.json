@@ -69,6 +69,39 @@
    "seed": 7180,
    "video_id": "ftRaZRA9glI",
    "title": "Can It Escape Before The Gaps Close? | RuleBall Ep. 7"
+  },
+  {
+   "ep": 8,
+   "date": "2026-12-02",
+   "slot": 0,
+   "format": "escape",
+   "rule": "clock",
+   "seed": 8646,
+   "video_id": "IVGaJaarxdg",
+   "title": "Is It Too Early For This Song? 🎄 | RuleBall Ep. 8",
+   "melody": "jingle_bells"
+  },
+  {
+   "ep": 9,
+   "date": "2026-12-02",
+   "slot": 1,
+   "format": "multiply",
+   "rule": "two-gap",
+   "seed": 9135,
+   "video_id": "gWfTLtrOGAQ",
+   "title": "Your Childhood Called... Name This Song 🎮 | RuleBall Ep. 9",
+   "melody": "nokia"
+  },
+  {
+   "ep": 10,
+   "date": "2026-12-02",
+   "slot": 2,
+   "format": "colors",
+   "rule": "4-speed",
+   "seed": 10089,
+   "video_id": "VtRaoOF6WZ0",
+   "title": "Every Bounce Plays A Note... Name The Song! 🎵 | RuleBall Ep. 10",
+   "melody": "we_wish_you"
   }
  ]
 }

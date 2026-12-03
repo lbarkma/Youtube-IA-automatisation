@@ -34,3 +34,11 @@ Test de comparaison 3D/2D : `scripts/short3d_*.py` + workflow `short-3d.yml` (re
 Ajouts du 29/11 : ambiance `mood: frozen` (temps figé : seuls le héros et les persos `moving: true` bougent, objets en
 suspens), effets `freeze` / `unfreeze` / `snap`, action `snap` (claquement de doigts), objets `fly_insect` (mouche),
 `flan`, `goal` (cage de foot) ; les objets plats (copie, lettre) en `place: big` sont redressés face caméra.
+
+## Rendu « pro » (03/12) : encre, flou d'objectif, étalonnage
+
+`lib/post.js` (d'après le skill libre de Mr omi, copié dans `.claude/skills/cartoon-3d-short/`, adapté dans
+`.claude/skills/ifstorm-look-pro/`) : lignes d'encre calculées à l'écran, flou d'arrière-plan sur les plans serrés,
+étalonnage (ombres bleu-violet, lumières chaudes), surfaces « peintes », ombres de contact, caméra qui arrive en
+glissé et s'incline sur les plans serrés. Actif par défaut ; `"post": false` dans le SPEC rend l'ancien look.
+Rendu environ 3 fois plus lent.
