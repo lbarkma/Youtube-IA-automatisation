@@ -1,0 +1,36 @@
+name: Identité visuelle de la chaîne
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Nom de la chaîne"
+        default: "Ifstorm"
+  push:
+    branches: [claude/project-thread-2kqair]
+    paths: [scripts/make_branding.py, .github/workflows/branding.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  branding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests Pillow
+      - name: Générer photo de profil et bannière
+        env:
+          RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+          BANNER_RAW: banner_raw_3.png
+        run: python scripts/make_branding.py "${{ inputs.name || 'Ifstorm' }}"
+      - name: Enregistrer les images
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/branding
+          git commit -m "Identité visuelle : photo de profil et bannière"
+          git push
