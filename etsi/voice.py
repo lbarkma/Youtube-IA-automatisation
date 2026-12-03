@@ -152,6 +152,13 @@ EMOTIONS = {
     "doux": {"stability": 0.6, "style": 0.15, "speed": 0.92,
              "context": {"fr": "Elle demande doucement, épuisée après sa nuit de travail, pleine de tendresse :",
                          "en": "She asks softly, exhausted after her night shift, full of tenderness:"}},
+    # série « Le patron tyran » (02/12) : assistante glaciale, employé viré à bout, rire amer
+    "froid": {"stability": 0.7, "style": 0.15, "speed": 0.95,
+              "context": {"fr": "Elle dit d'une voix glaciale, sèche, pleine de mépris :", "en": "She says in an icy, curt voice, full of contempt:"}},
+    "brise": {"stability": 0.5, "style": 0.2, "speed": 0.92,
+              "context": {"fr": "Il dit, épuisé, la voix brisée, au bord des larmes :", "en": "He says, exhausted, his voice breaking, close to tears:"}},
+    "amer": {"stability": 0.45, "style": 0.35, "speed": 0.95,
+             "context": {"fr": "Il lâche avec un petit rire amer, plein de colère :", "en": "He scoffs with a bitter laugh, full of anger:"}},
 }
 # Voix des autres personnages, par langue de la piste (vidéo anglaise + piste française doublée).
 CHARACTER_VOICES_BY_LANG = {

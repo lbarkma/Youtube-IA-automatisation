@@ -3,6 +3,10 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export { THREE, RoundedBoxGeometry };
+import { paintify } from './post.js';
+/** Rendu « pro » (encre, flou, étalonnage, peinture) actif sauf SPEC.post === false. */
+export const POST_ON = () => (window.SPEC || {}).post !== false && window.POST !== false;
+const PAINT = POST_ON;
 
 // Textes dessinés dans la langue de la vidéo (SPEC.lang ; ancien SPEC sans lang = français)
 export const tr = (fr, en) => ((window.SPEC || {}).lang === 'en' ? en : fr);
@@ -25,15 +29,16 @@ export const OUTLINE_CHAR = [0.23, 0.17, 0.85];   // contour bleu-violet des per
 const matCache = new Map();
 /** Matériau toon. opts : {ot (épaisseur contour), oc (couleur contour), ov (contour visible), map, emissive…} */
 export function toon(color, opts = {}) {
-  const { ot, oc, ov, cache = true, ...rest } = opts;
-  const key = cache && !rest.map ? `${color}|${ot}|${oc}|${ov}|${JSON.stringify(rest)}` : null;
+  const { ot, oc, ov, cache = true, nopaint, ...rest } = opts;
+  const key = cache && !rest.map ? `${color}|${ot}|${oc}|${ov}|${nopaint}|${JSON.stringify(rest)}` : null;
   if (key && matCache.has(key)) return matCache.get(key);
   const m = new THREE.MeshToonMaterial({ color, gradientMap: grad, ...rest });
+  if (!nopaint && !rest.map && PAINT()) paintify(m);   // surfaces du décor « peintes » (03/12)
   m.userData.outlineParameters = { thickness: ot ?? 0.004, color: oc ?? OUTLINE_SET, visible: ov ?? true };
   if (key) matCache.set(key, m);
   return m;
 }
-export const charMat = (color, extra = {}) => toon(color, { ot: 0.011, oc: OUTLINE_CHAR, ...extra });
+export const charMat = (color, extra = {}) => toon(color, { ot: 0.011, oc: OUTLINE_CHAR, nopaint: true, ...extra });
 export function basic(color, opts = {}) {
   const m = new THREE.MeshBasicMaterial({ color, ...opts });
   m.userData.outlineParameters = { visible: false }; return m;
