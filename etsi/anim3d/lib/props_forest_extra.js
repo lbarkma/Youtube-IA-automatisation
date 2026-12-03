@@ -38,7 +38,7 @@ const dialTex = (spin) => tex('dial_' + spin, 512, 512, (c, W, H) => {
 });
 const dirtTex = () => tex('dirt3333', 512, 256, (c, W, H) => {
   c.fillStyle = '#6a4a2e'; c.fillRect(0, 0, W, H); for (let i = 0; i < 400; i++) { c.fillStyle = i % 3 ? '#5a3e26' : '#7a5838'; c.fillRect((i * 37) % W, (i * 91) % H, 4, 4); }
-  c.strokeStyle = '#2a1a0e'; c.lineWidth = 14; c.lineCap = 'round'; c.font = `900 150px ${HAND}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#2a1a0e';
+  c.strokeStyle = '#2a1a0e'; c.lineWidth = 14; c.lineCap = 'round'; c.font = `900 150px "Comic Sans MS", "Patrick Hand", cursive`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#2a1a0e';
   c.fillText('3  3  3  3', W / 2, H / 2 + 6);
 });
 const signTex = (label) => tex('sign_' + label, 512, 256, (c, W, H) => {
