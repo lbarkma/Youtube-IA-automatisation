@@ -1,0 +1,1315 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, le jour de ton anniversaire, tout ce que tu demandes est gratuit. Tout.",
+  "duree": 4.179592,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "cette",
+    "debut": 0.221,
+    "fin": 0.383
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.418,
+    "fin": 0.731
+   },
+   {
+    "mot": "le",
+    "debut": 0.859,
+    "fin": 0.94
+   },
+   {
+    "mot": "jour",
+    "debut": 1.01,
+    "fin": 1.161
+   },
+   {
+    "mot": "de",
+    "debut": 1.196,
+    "fin": 1.265
+   },
+   {
+    "mot": "ton",
+    "debut": 1.3,
+    "fin": 1.416
+   },
+   {
+    "mot": "anniversaire,",
+    "debut": 1.451,
+    "fin": 2.055
+   },
+   {
+    "mot": "tout",
+    "debut": 2.125,
+    "fin": 2.276
+   },
+   {
+    "mot": "ce",
+    "debut": 2.299,
+    "fin": 2.345
+   },
+   {
+    "mot": "que",
+    "debut": 2.368,
+    "fin": 2.45
+   },
+   {
+    "mot": "tu",
+    "debut": 2.485,
+    "fin": 2.566
+   },
+   {
+    "mot": "demandes",
+    "debut": 2.601,
+    "fin": 2.914
+   },
+   {
+    "mot": "est",
+    "debut": 2.949,
+    "fin": 3.019
+   },
+   {
+    "mot": "gratuit.",
+    "debut": 3.053,
+    "fin": 3.518
+   },
+   {
+    "mot": "Tout.",
+    "debut": 3.727,
+    "fin": 4.18
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Sami a demandé une piscine. Le soir même, elle était dans son salon.",
+  "duree": 3.065034,
+  "mots": [
+   {
+    "mot": "Sami",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "a",
+    "debut": 0.302,
+    "fin": 0.325
+   },
+   {
+    "mot": "demandé",
+    "debut": 0.348,
+    "fin": 0.58
+   },
+   {
+    "mot": "une",
+    "debut": 0.604,
+    "fin": 0.697
+   },
+   {
+    "mot": "piscine.",
+    "debut": 0.72,
+    "fin": 1.161
+   },
+   {
+    "mot": "Le",
+    "debut": 1.37,
+    "fin": 1.463
+   },
+   {
+    "mot": "soir",
+    "debut": 1.498,
+    "fin": 1.683
+   },
+   {
+    "mot": "même,",
+    "debut": 1.718,
+    "fin": 1.997
+   },
+   {
+    "mot": "elle",
+    "debut": 2.043,
+    "fin": 2.206
+   },
+   {
+    "mot": "était",
+    "debut": 2.229,
+    "fin": 2.38
+   },
+   {
+    "mot": "dans",
+    "debut": 2.403,
+    "fin": 2.519
+   },
+   {
+    "mot": "son",
+    "debut": 2.543,
+    "fin": 2.647
+   },
+   {
+    "mot": "salon.",
+    "debut": 2.682,
+    "fin": 3.065
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Inès a demandé un poney. Elle en a reçu trois, parce qu'elle a dit poney trois fois.",
+  "duree": 3.993832,
+  "mots": [
+   {
+    "mot": "Inès",
+    "debut": 0.0,
+    "fin": 0.36
+   },
+   {
+    "mot": "a",
+    "debut": 0.418,
+    "fin": 0.441
+   },
+   {
+    "mot": "demandé",
+    "debut": 0.476,
+    "fin": 0.731
+   },
+   {
+    "mot": "un",
+    "debut": 0.766,
+    "fin": 0.813
+   },
+   {
+    "mot": "poney.",
+    "debut": 0.848,
+    "fin": 1.196
+   },
+   {
+    "mot": "Elle",
+    "debut": 1.347,
+    "fin": 1.498
+   },
+   {
+    "mot": "en",
+    "debut": 1.521,
+    "fin": 1.567
+   },
+   {
+    "mot": "a",
+    "debut": 1.637,
+    "fin": 1.66
+   },
+   {
+    "mot": "reçu",
+    "debut": 1.695,
+    "fin": 1.904
+   },
+   {
+    "mot": "trois,",
+    "debut": 1.962,
+    "fin": 2.287
+   },
+   {
+    "mot": "parce",
+    "debut": 2.322,
+    "fin": 2.485
+   },
+   {
+    "mot": "qu'elle",
+    "debut": 2.508,
+    "fin": 2.682
+   },
+   {
+    "mot": "a",
+    "debut": 2.705,
+    "fin": 2.728
+   },
+   {
+    "mot": "dit",
+    "debut": 2.775,
+    "fin": 2.914
+   },
+   {
+    "mot": "poney",
+    "debut": 2.949,
+    "fin": 3.239
+   },
+   {
+    "mot": "trois",
+    "debut": 3.297,
+    "fin": 3.518
+   },
+   {
+    "mot": "fois.",
+    "debut": 3.541,
+    "fin": 3.994
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Papi Marcel a demandé d'avoir vingt ans. Ça, ça n'a pas marché. Alors on lui a offert un skate.",
+  "duree": 5.06195,
+  "mots": [
+   {
+    "mot": "Papi",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "Marcel",
+    "debut": 0.29,
+    "fin": 0.522
+   },
+   {
+    "mot": "a",
+    "debut": 0.557,
+    "fin": 0.58
+   },
+   {
+    "mot": "demandé",
+    "debut": 0.615,
+    "fin": 0.906
+   },
+   {
+    "mot": "d'avoir",
+    "debut": 0.94,
+    "fin": 1.161
+   },
+   {
+    "mot": "vingt",
+    "debut": 1.207,
+    "fin": 1.405
+   },
+   {
+    "mot": "ans.",
+    "debut": 1.44,
+    "fin": 1.614
+   },
+   {
+    "mot": "Ça,",
+    "debut": 1.997,
+    "fin": 2.218
+   },
+   {
+    "mot": "ça",
+    "debut": 2.334,
+    "fin": 2.426
+   },
+   {
+    "mot": "n'a",
+    "debut": 2.473,
+    "fin": 2.543
+   },
+   {
+    "mot": "pas",
+    "debut": 2.577,
+    "fin": 2.67
+   },
+   {
+    "mot": "marché.",
+    "debut": 2.705,
+    "fin": 3.065
+   },
+   {
+    "mot": "Alors",
+    "debut": 3.251,
+    "fin": 3.599
+   },
+   {
+    "mot": "on",
+    "debut": 3.704,
+    "fin": 3.855
+   },
+   {
+    "mot": "lui",
+    "debut": 3.889,
+    "fin": 3.994
+   },
+   {
+    "mot": "a",
+    "debut": 4.029,
+    "fin": 4.052
+   },
+   {
+    "mot": "offert",
+    "debut": 4.098,
+    "fin": 4.365
+   },
+   {
+    "mot": "un",
+    "debut": 4.389,
+    "fin": 4.447
+   },
+   {
+    "mot": "skate.",
+    "debut": 4.481,
+    "fin": 5.062
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Moi, je suis né un vingt-neuf février. Mon anniversaire ne tombe que tous les quatre ans.",
+  "duree": 4.272472,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "je",
+    "debut": 0.337,
+    "fin": 0.441
+   },
+   {
+    "mot": "suis",
+    "debut": 0.476,
+    "fin": 0.639
+   },
+   {
+    "mot": "né",
+    "debut": 0.673,
+    "fin": 0.766
+   },
+   {
+    "mot": "un",
+    "debut": 0.871,
+    "fin": 1.01
+   },
+   {
+    "mot": "vingt-neuf",
+    "debut": 1.08,
+    "fin": 1.474
+   },
+   {
+    "mot": "février.",
+    "debut": 1.533,
+    "fin": 2.02
+   },
+   {
+    "mot": "Mon",
+    "debut": 2.299,
+    "fin": 2.415
+   },
+   {
+    "mot": "anniversaire",
+    "debut": 2.461,
+    "fin": 2.914
+   },
+   {
+    "mot": "ne",
+    "debut": 2.937,
+    "fin": 3.007
+   },
+   {
+    "mot": "tombe",
+    "debut": 3.042,
+    "fin": 3.228
+   },
+   {
+    "mot": "que",
+    "debut": 3.262,
+    "fin": 3.367
+   },
+   {
+    "mot": "tous",
+    "debut": 3.437,
+    "fin": 3.553
+   },
+   {
+    "mot": "les",
+    "debut": 3.576,
+    "fin": 3.669
+   },
+   {
+    "mot": "quatre",
+    "debut": 3.704,
+    "fin": 3.924
+   },
+   {
+    "mot": "ans.",
+    "debut": 3.947,
+    "fin": 4.272
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Et cette année, je savais exactement quoi demander.",
+  "duree": 2.693515,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "cette",
+    "debut": 0.197,
+    "fin": 0.395
+   },
+   {
+    "mot": "année,",
+    "debut": 0.418,
+    "fin": 0.697
+   },
+   {
+    "mot": "je",
+    "debut": 0.824,
+    "fin": 0.929
+   },
+   {
+    "mot": "savais",
+    "debut": 0.964,
+    "fin": 1.231
+   },
+   {
+    "mot": "exactement",
+    "debut": 1.289,
+    "fin": 2.009
+   },
+   {
+    "mot": "quoi",
+    "debut": 2.043,
+    "fin": 2.159
+   },
+   {
+    "mot": "demander.",
+    "debut": 2.183,
+    "fin": 2.694
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "Mamie Rose tenait la boulangerie du quartier depuis cinquante ans. Les meilleurs croissants de la ville.",
+  "duree": 4.365351,
+  "mots": [
+   {
+    "mot": "Mamie",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "Rose",
+    "debut": 0.29,
+    "fin": 0.511
+   },
+   {
+    "mot": "tenait",
+    "debut": 0.546,
+    "fin": 0.766
+   },
+   {
+    "mot": "la",
+    "debut": 0.789,
+    "fin": 0.836
+   },
+   {
+    "mot": "boulangerie",
+    "debut": 0.882,
+    "fin": 1.289
+   },
+   {
+    "mot": "du",
+    "debut": 1.312,
+    "fin": 1.382
+   },
+   {
+    "mot": "quartier",
+    "debut": 1.416,
+    "fin": 1.741
+   },
+   {
+    "mot": "depuis",
+    "debut": 1.776,
+    "fin": 2.02
+   },
+   {
+    "mot": "cinquante",
+    "debut": 2.043,
+    "fin": 2.426
+   },
+   {
+    "mot": "ans.",
+    "debut": 2.45,
+    "fin": 2.612
+   },
+   {
+    "mot": "Les",
+    "debut": 2.798,
+    "fin": 2.914
+   },
+   {
+    "mot": "meilleurs",
+    "debut": 2.961,
+    "fin": 3.286
+   },
+   {
+    "mot": "croissants",
+    "debut": 3.309,
+    "fin": 3.657
+   },
+   {
+    "mot": "de",
+    "debut": 3.68,
+    "fin": 3.738
+   },
+   {
+    "mot": "la",
+    "debut": 3.773,
+    "fin": 3.82
+   },
+   {
+    "mot": "ville.",
+    "debut": 3.878,
+    "fin": 4.365
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Mais monsieur Grisard, l'homme le plus riche du quartier, voulait la raser pour construire un parking.",
+  "duree": 4.504671,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "monsieur",
+    "debut": 0.209,
+    "fin": 0.511
+   },
+   {
+    "mot": "Grisard,",
+    "debut": 0.546,
+    "fin": 1.022
+   },
+   {
+    "mot": "l'homme",
+    "debut": 1.126,
+    "fin": 1.335
+   },
+   {
+    "mot": "le",
+    "debut": 1.358,
+    "fin": 1.428
+   },
+   {
+    "mot": "plus",
+    "debut": 1.463,
+    "fin": 1.625
+   },
+   {
+    "mot": "riche",
+    "debut": 1.649,
+    "fin": 1.846
+   },
+   {
+    "mot": "du",
+    "debut": 1.869,
+    "fin": 1.939
+   },
+   {
+    "mot": "quartier,",
+    "debut": 1.974,
+    "fin": 2.403
+   },
+   {
+    "mot": "voulait",
+    "debut": 2.612,
+    "fin": 2.844
+   },
+   {
+    "mot": "la",
+    "debut": 2.868,
+    "fin": 2.937
+   },
+   {
+    "mot": "raser",
+    "debut": 2.984,
+    "fin": 3.262
+   },
+   {
+    "mot": "pour",
+    "debut": 3.297,
+    "fin": 3.402
+   },
+   {
+    "mot": "construire",
+    "debut": 3.437,
+    "fin": 3.796
+   },
+   {
+    "mot": "un",
+    "debut": 3.82,
+    "fin": 3.866
+   },
+   {
+    "mot": "parking.",
+    "debut": 3.901,
+    "fin": 4.505
+   }
+  ]
+ },
+ "09": {
+  "perso": "GRISARD",
+  "texte": "Vendredi, je rase tout !",
+  "duree": 1.393197,
+  "mots": [
+   {
+    "mot": "Vendredi,",
+    "debut": 0.0,
+    "fin": 0.511
+   },
+   {
+    "mot": "je",
+    "debut": 0.546,
+    "fin": 0.65
+   },
+   {
+    "mot": "rase",
+    "debut": 0.697,
+    "fin": 0.894
+   },
+   {
+    "mot": "tout",
+    "debut": 0.929,
+    "fin": 1.126
+   },
+   {
+    "mot": "!",
+    "debut": 1.173,
+    "fin": 1.393
+   }
+  ]
+ },
+ "10": {
+  "perso": "MAMIE",
+  "texte": "Cinquante ans de croissants... et il me reste trois jours.",
+  "duree": 3.065034,
+  "mots": [
+   {
+    "mot": "Cinquante",
+    "debut": 0.0,
+    "fin": 0.534
+   },
+   {
+    "mot": "ans",
+    "debut": 0.557,
+    "fin": 0.627
+   },
+   {
+    "mot": "de",
+    "debut": 0.662,
+    "fin": 0.72
+   },
+   {
+    "mot": "croissants...",
+    "debut": 0.766,
+    "fin": 1.335
+   },
+   {
+    "mot": "et",
+    "debut": 1.44,
+    "fin": 1.567
+   },
+   {
+    "mot": "il",
+    "debut": 1.591,
+    "fin": 1.66
+   },
+   {
+    "mot": "me",
+    "debut": 1.741,
+    "fin": 1.811
+   },
+   {
+    "mot": "reste",
+    "debut": 1.858,
+    "fin": 2.148
+   },
+   {
+    "mot": "trois",
+    "debut": 2.183,
+    "fin": 2.392
+   },
+   {
+    "mot": "jours.",
+    "debut": 2.426,
+    "fin": 3.065
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Le vingt-neuf février, à minuit pile, j'ai couru à la mairie. En pyjama.",
+  "duree": 3.854512,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "vingt-neuf",
+    "debut": 0.163,
+    "fin": 0.511
+   },
+   {
+    "mot": "février,",
+    "debut": 0.546,
+    "fin": 1.022
+   },
+   {
+    "mot": "à",
+    "debut": 1.08,
+    "fin": 1.115
+   },
+   {
+    "mot": "minuit",
+    "debut": 1.184,
+    "fin": 1.44
+   },
+   {
+    "mot": "pile,",
+    "debut": 1.474,
+    "fin": 1.788
+   },
+   {
+    "mot": "j'ai",
+    "debut": 1.892,
+    "fin": 2.02
+   },
+   {
+    "mot": "couru",
+    "debut": 2.055,
+    "fin": 2.264
+   },
+   {
+    "mot": "à",
+    "debut": 2.31,
+    "fin": 2.334
+   },
+   {
+    "mot": "la",
+    "debut": 2.368,
+    "fin": 2.426
+   },
+   {
+    "mot": "mairie.",
+    "debut": 2.473,
+    "fin": 2.798
+   },
+   {
+    "mot": "En",
+    "debut": 3.042,
+    "fin": 3.181
+   },
+   {
+    "mot": "pyjama.",
+    "debut": 3.216,
+    "fin": 3.855
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Toute la ville attendait ma demande. Une console ? Un jet privé ?",
+  "duree": 3.343673,
+  "mots": [
+   {
+    "mot": "Toute",
+    "debut": 0.0,
+    "fin": 0.279
+   },
+   {
+    "mot": "la",
+    "debut": 0.313,
+    "fin": 0.395
+   },
+   {
+    "mot": "ville",
+    "debut": 0.453,
+    "fin": 0.697
+   },
+   {
+    "mot": "attendait",
+    "debut": 0.731,
+    "fin": 1.091
+   },
+   {
+    "mot": "ma",
+    "debut": 1.115,
+    "fin": 1.184
+   },
+   {
+    "mot": "demande.",
+    "debut": 1.231,
+    "fin": 1.625
+   },
+   {
+    "mot": "Une",
+    "debut": 1.695,
+    "fin": 1.846
+   },
+   {
+    "mot": "console",
+    "debut": 1.881,
+    "fin": 2.264
+   },
+   {
+    "mot": "?",
+    "debut": 2.31,
+    "fin": 2.345
+   },
+   {
+    "mot": "Un",
+    "debut": 2.496,
+    "fin": 2.601
+   },
+   {
+    "mot": "jet",
+    "debut": 2.647,
+    "fin": 2.752
+   },
+   {
+    "mot": "privé",
+    "debut": 2.775,
+    "fin": 3.077
+   },
+   {
+    "mot": "?",
+    "debut": 3.181,
+    "fin": 3.344
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "J'ai demandé la boulangerie de Mamie Rose. À elle. Pour toujours.",
+  "duree": 3.250794,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "demandé",
+    "debut": 0.174,
+    "fin": 0.441
+   },
+   {
+    "mot": "la",
+    "debut": 0.476,
+    "fin": 0.534
+   },
+   {
+    "mot": "boulangerie",
+    "debut": 0.58,
+    "fin": 0.964
+   },
+   {
+    "mot": "de",
+    "debut": 0.987,
+    "fin": 1.057
+   },
+   {
+    "mot": "Mamie",
+    "debut": 1.091,
+    "fin": 1.289
+   },
+   {
+    "mot": "Rose.",
+    "debut": 1.324,
+    "fin": 1.66
+   },
+   {
+    "mot": "À",
+    "debut": 1.811,
+    "fin": 1.916
+   },
+   {
+    "mot": "elle.",
+    "debut": 2.02,
+    "fin": 2.287
+   },
+   {
+    "mot": "Pour",
+    "debut": 2.403,
+    "fin": 2.566
+   },
+   {
+    "mot": "toujours.",
+    "debut": 2.624,
+    "fin": 3.251
+   }
+  ]
+ },
+ "14": {
+  "perso": "MAIRE",
+  "texte": "Accordé !",
+  "duree": 0.789478,
+  "mots": [
+   {
+    "mot": "Accordé",
+    "debut": 0.0,
+    "fin": 0.522
+   },
+   {
+    "mot": "!",
+    "debut": 0.592,
+    "fin": 0.789
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Grisard est devenu tout rouge. Ses bulldozers sont repartis à vide.",
+  "duree": 3.343673,
+  "mots": [
+   {
+    "mot": "Grisard",
+    "debut": 0.0,
+    "fin": 0.43
+   },
+   {
+    "mot": "est",
+    "debut": 0.453,
+    "fin": 0.522
+   },
+   {
+    "mot": "devenu",
+    "debut": 0.546,
+    "fin": 0.801
+   },
+   {
+    "mot": "tout",
+    "debut": 0.859,
+    "fin": 1.022
+   },
+   {
+    "mot": "rouge.",
+    "debut": 1.045,
+    "fin": 1.382
+   },
+   {
+    "mot": "Ses",
+    "debut": 1.533,
+    "fin": 1.672
+   },
+   {
+    "mot": "bulldozers",
+    "debut": 1.695,
+    "fin": 2.171
+   },
+   {
+    "mot": "sont",
+    "debut": 2.194,
+    "fin": 2.345
+   },
+   {
+    "mot": "repartis",
+    "debut": 2.38,
+    "fin": 2.775
+   },
+   {
+    "mot": "à",
+    "debut": 2.798,
+    "fin": 2.821
+   },
+   {
+    "mot": "vide.",
+    "debut": 2.868,
+    "fin": 3.344
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Mamie Rose a pleuré dans son tablier. Et toute la ville a mangé des croissants gratuits.",
+  "duree": 3.854512,
+  "mots": [
+   {
+    "mot": "Mamie",
+    "debut": 0.0,
+    "fin": 0.244
+   },
+   {
+    "mot": "Rose",
+    "debut": 0.279,
+    "fin": 0.441
+   },
+   {
+    "mot": "a",
+    "debut": 0.464,
+    "fin": 0.488
+   },
+   {
+    "mot": "pleuré",
+    "debut": 0.522,
+    "fin": 0.824
+   },
+   {
+    "mot": "dans",
+    "debut": 0.859,
+    "fin": 0.987
+   },
+   {
+    "mot": "son",
+    "debut": 1.01,
+    "fin": 1.103
+   },
+   {
+    "mot": "tablier.",
+    "debut": 1.138,
+    "fin": 1.602
+   },
+   {
+    "mot": "Et",
+    "debut": 1.788,
+    "fin": 1.916
+   },
+   {
+    "mot": "toute",
+    "debut": 1.95,
+    "fin": 2.125
+   },
+   {
+    "mot": "la",
+    "debut": 2.148,
+    "fin": 2.218
+   },
+   {
+    "mot": "ville",
+    "debut": 2.276,
+    "fin": 2.473
+   },
+   {
+    "mot": "a",
+    "debut": 2.519,
+    "fin": 2.554
+   },
+   {
+    "mot": "mangé",
+    "debut": 2.612,
+    "fin": 2.821
+   },
+   {
+    "mot": "des",
+    "debut": 2.856,
+    "fin": 2.937
+   },
+   {
+    "mot": "croissants",
+    "debut": 2.961,
+    "fin": 3.297
+   },
+   {
+    "mot": "gratuits.",
+    "debut": 3.32,
+    "fin": 3.855
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Mais en partant, Grisard m'a glissé un petit papier dans la main.",
+  "duree": 2.739955,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "en",
+    "debut": 0.151,
+    "fin": 0.197
+   },
+   {
+    "mot": "partant,",
+    "debut": 0.232,
+    "fin": 0.615
+   },
+   {
+    "mot": "Grisard",
+    "debut": 0.743,
+    "fin": 1.103
+   },
+   {
+    "mot": "m'a",
+    "debut": 1.138,
+    "fin": 1.219
+   },
+   {
+    "mot": "glissé",
+    "debut": 1.265,
+    "fin": 1.567
+   },
+   {
+    "mot": "un",
+    "debut": 1.602,
+    "fin": 1.649
+   },
+   {
+    "mot": "petit",
+    "debut": 1.683,
+    "fin": 1.881
+   },
+   {
+    "mot": "papier",
+    "debut": 1.904,
+    "fin": 2.125
+   },
+   {
+    "mot": "dans",
+    "debut": 2.148,
+    "fin": 2.252
+   },
+   {
+    "mot": "la",
+    "debut": 2.276,
+    "fin": 2.322
+   },
+   {
+    "mot": "main.",
+    "debut": 2.368,
+    "fin": 2.74
+   }
+  ]
+ },
+ "18": {
+  "perso": "GRISARD",
+  "texte": "Joyeux anniversaire, petit. Le mien... c'est demain.",
+  "duree": 3.947392,
+  "mots": [
+   {
+    "mot": "Joyeux",
+    "debut": 0.0,
+    "fin": 0.476
+   },
+   {
+    "mot": "anniversaire,",
+    "debut": 0.546,
+    "fin": 1.335
+   },
+   {
+    "mot": "petit.",
+    "debut": 1.358,
+    "fin": 1.892
+   },
+   {
+    "mot": "Le",
+    "debut": 2.299,
+    "fin": 2.438
+   },
+   {
+    "mot": "mien...",
+    "debut": 2.496,
+    "fin": 2.891
+   },
+   {
+    "mot": "c'est",
+    "debut": 3.077,
+    "fin": 3.286
+   },
+   {
+    "mot": "demain.",
+    "debut": 3.332,
+    "fin": 3.947
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "Et toi, qu'est-ce que tu demanderais le jour de ton anniversaire ? Dis-le en commentaire.",
+  "duree": 4.318912,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.221,
+    "fin": 0.592
+   },
+   {
+    "mot": "qu'est-ce",
+    "debut": 0.871,
+    "fin": 1.115
+   },
+   {
+    "mot": "que",
+    "debut": 1.149,
+    "fin": 1.231
+   },
+   {
+    "mot": "tu",
+    "debut": 1.265,
+    "fin": 1.347
+   },
+   {
+    "mot": "demanderais",
+    "debut": 1.393,
+    "fin": 1.776
+   },
+   {
+    "mot": "le",
+    "debut": 1.8,
+    "fin": 1.858
+   },
+   {
+    "mot": "jour",
+    "debut": 1.904,
+    "fin": 2.02
+   },
+   {
+    "mot": "de",
+    "debut": 2.055,
+    "fin": 2.113
+   },
+   {
+    "mot": "ton",
+    "debut": 2.148,
+    "fin": 2.252
+   },
+   {
+    "mot": "anniversaire",
+    "debut": 2.299,
+    "fin": 2.868
+   },
+   {
+    "mot": "?",
+    "debut": 2.902,
+    "fin": 2.972
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 3.216,
+    "fin": 3.46
+   },
+   {
+    "mot": "en",
+    "debut": 3.495,
+    "fin": 3.541
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 3.587,
+    "fin": 4.319
+   }
+  ]
+ }
+}
