@@ -1,6 +1,6 @@
 // Personnages 3D « boule noire + gros yeux blancs » (style des vidéos TOI) : rôles, squelette simple, poses, visages.
 // BIBLIOTHÈQUE : pour un nouveau personnage, ajouter une entrée dans ROLES (et son nom dans etsi/anim3d/library.json).
-import { THREE, toon, charMat, basic, mesh, box, cyl, sph, cap, canvasTex, clamp, lerp, ease, noise } from './core.js';
+import { THREE, toon, charMat, basic, glow, mesh, box, cyl, sph, cap, canvasTex, clamp, lerp, ease, noise } from './core.js';
 
 const SKIN = '#17171f';
 // peau beige (choix de Bryan, 01/12) : SPEC.skin = 'beige' → peau claire par rôle (skinTone), traits du visage foncés
@@ -49,6 +49,11 @@ export const ROLES = {
   creditor: { top: 'jacket', color: '#1a1a1e', pants: '#1a1a1e', shoes: '#111', hair: 'bald', hairColor: '#1a1a1a', acc: ['chain'] },
   cashier:  { top: 'shirt', color: '#3aa85a', pants: '#2b2b33', shoes: '#222', hair: 'ponytail', hairColor: '#e8c23a', girl: true, acc: ['badge'] },
   snowplow: { top: 'jacket', color: '#f08a24', pants: '#2b2b33', shoes: '#222', hair: 'none', acc: ['hat'], hatColor: '#d8433a' },
+  // série « Le patron tyran » (02/12) : le patron riche (héros réincarné), son assistante, l'employé viré et sa petite fille
+  ceo:      { top: 'suit', color: '#1c2236', pants: '#1c2236', shoes: '#0c0c10', hair: 'slick', hairColor: '#2a2420', templeColor: '#b8b4ae', acc: ['tie', 'gold_watch', 'pocket'], tieColor: '#8a1a2a', skinTone: '#f0c8a4' },
+  assistant:{ top: 'jacket', color: '#6a2a52', pants: '#22222c', shoes: '#1a1a1a', hair: 'bun', hairColor: '#141010', girl: true, acc: ['glasses', 'pearls'], skinTone: '#d8a47a' },
+  laid_off: { top: 'cardigan', color: '#6a6f78', pants: '#3a3a44', shoes: '#4a3a2a', hair: 'short', hairColor: '#4a3626', acc: ['stubble'], bags: true, holes: true, skinTone: '#f2caa8' },
+  lina:     { top: 'tee', color: '#9a7ae8', pants: '#e87aa8', shoes: '#ffffff', hair: 'curly', hairColor: '#2a1810', girl: true, kid: true, acc: ['bows'], accColor: '#f2c12e', skinTone: '#e8b890' },
 };
 export function roleDef(role) {
   let r = ROLES[role] || ROLES.boy; let n = 0;   // rôle inconnu : passant neutre (listé « à ajouter »)
@@ -185,7 +190,9 @@ export function makeChar(spec, idx) {
     for (let k = 0; k < 2; k++) mesh(new THREE.TorusGeometry(0.165, 0.02, 6, 22, Math.PI), toon('#d8433a', { ov: false }), torso, [0, 0.53 + k * 0.04, 0.02], [Math.PI / 2.2, 0, 0]);
   }
   for (const a of R.acc || []) {
-    if (a === 'tie') mesh(box(0.06, 0.26, 0.02), toon('#c8302a'), torso, [0, 0.38, 0.215]);
+    if (a === 'tie') { mesh(box(0.06, 0.26, 0.02), toon(R.tieColor || '#c8302a'), torso, [0, 0.38, 0.215]); if (R.tieColor) mesh(box(0.05, 0.04, 0.03), toon(R.tieColor), torso, [0, 0.53, 0.21]); }
+    if (a === 'pocket') { mesh(box(0.08, 0.035, 0.012), toon('#f4f4f4', { ov: false }), torso, [-0.15, 0.47, 0.214]); for (const x of [-0.17, -0.13]) mesh(new THREE.ConeGeometry(0.018, 0.04, 4), toon('#f4f4f4', { ov: false }), torso, [x, 0.5, 0.214]); }
+    if (a === 'pearls') for (let k = 0; k < 11; k++) { const a2 = Math.PI * (0.15 + 0.7 * k / 10); mesh(sph(0.018, 8, 6), toon('#fbf6ec', { ov: false }), torso, [Math.cos(a2) * 0.13, 0.6 - Math.sin(a2) * 0.1, 0.2 - Math.abs(Math.cos(a2)) * 0.06]); }
     if (a === 'badge') mesh(box(0.07, 0.05, 0.01), toon('#e8c23a'), torso, [-0.12, 0.42, 0.21]);
     if (a === 'bow') mesh(box(0.12, 0.05, 0.03), toon('#1a1a1a'), torso, [0, 0.56, 0.17]);
     if (a === 'chain') mesh(new THREE.TorusGeometry(0.15, 0.018, 6, 20), toon('#e8c23a'), torso, [0, 0.5, 0.06], [Math.PI / 2.4, 0, 0]);
@@ -197,6 +204,10 @@ export function makeChar(spec, idx) {
     up.p.rotation.z = s * 0.12;
     return { up: up.p, fore: fo.p, hand: fo.end, s };
   });
+  if ((R.acc || []).includes('gold_watch')) {   // montre en or au poignet gauche (patron)
+    const wr = arms[0].hand; mesh(new THREE.TorusGeometry(0.072, 0.022, 8, 20), toon('#e8b830'), wr, [0, 0.07, 0], [Math.PI / 2, 0, 0]);
+    mesh(cyl(0.04, 0.04, 0.02, 16), toon('#e8b830'), wr, [0, 0.07, 0.075], [Math.PI / 2, 0, 0]); mesh(cyl(0.03, 0.03, 0.005, 16), glow('#fff8e0'), wr, [0, 0.07, 0.087], [Math.PI / 2, 0, 0]);
+  }
   // tête
   const neck = new THREE.Group(); neck.position.y = 0.62; torso.add(neck);
   const head = new THREE.Group(); const HR = R.baby ? 0.46 : 0.4; head.position.y = HR * 0.88; head.scale.setScalar(HR); neck.add(head);
@@ -231,6 +242,10 @@ export function makeChar(spec, idx) {
   } else if (H === 'messy') {   // cheveux en bataille, gras
     mesh(new THREE.SphereGeometry(1.07, 40, 24, 0, Math.PI * 2, 0, 1.0), hairMat, head, [0, 0.04, -0.07], [-0.35, 0, 0]);
     for (let k = 0; k < 11; k++) { const a = k / 11 * Math.PI * 2; mesh(new THREE.ConeGeometry(0.2, 0.55, 6), hairMat, head, [Math.cos(a) * 0.62, 0.82 + Math.sin(k * 2.3) * 0.08, Math.sin(a) * 0.62 - 0.12], [Math.sin(a) * 0.9 + 0.2, 0, -Math.cos(a) * 0.9 + Math.sin(k) * 0.4]); }
+  } else if (H === 'slick') {   // cheveux plaqués en arrière, raie sur le côté, tempes grises (patron)
+    mesh(new THREE.SphereGeometry(1.06, 40, 24, 0, Math.PI * 2, 0, 1.0), hairMat, head, [0, 0.06, -0.1], [-0.45, 0, 0]);
+    mesh(cap(0.22, 0.6, 6, 12), hairMat, head, [0.05, 0.9, 0.3], [Math.PI / 2 - 0.25, 0, -0.1], [1.7, 1, 0.45]);   // houppe vers l'arrière
+    for (const s2 of [-1, 1]) mesh(sph(0.3, 12, 10), charMat(R.templeColor || R.hairColor), head, [s2 * 0.93, 0.25, -0.15], [0, 0, 0], [0.45, 0.8, 1]);   // tempes grises
   } else if (H === 'bald') {
     for (const s of [-1, 1]) mesh(sph(0.32, 12, 10), hairMat, head, [s * 0.95, 0.0, -0.25], [0, 0, 0], [0.5, 0.9, 1]);
   }
@@ -272,7 +287,7 @@ const EXPR = {
   push: { mouth: 'wave', brow: 0.8 }, look_around: { mouth: 'o' }, bow: { eyes: 'closed', mouth: 'smile' }, strong: { mouth: 'grin', brow: 0.6 },
   fall: { eyes: 'x', mouth: 'O' }, fly: { eyes: 'happy', mouth: 'open' }, float: { mouth: 'o' }, shrink: { eyes: 'wide', mouth: 'o' }, grow: { mouth: 'grin' },
   sit: { mouth: 'line', lid: 0.2 }, cower: { eyes: 'wide', mouth: 'wave', brow: -0.9, look: -0.3, tremble: 0.8 }, cook: { mouth: 'line', lookY: 0.6, lid: 0.25 },
-  devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5, tremble: 1, tears: 0.3 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, kiss: { eyes: 'closed', mouth: 'o', blush: 1 }, give: { mouth: 'smile', eyes: 'happy', blush: 0.4 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
+  devour: { mouth: 'chew', eyes: 'happy' }, comfort: { mouth: 'sad', brow: -0.6, lid: 0.35, lookY: 0.5 }, carry: { mouth: 'line', lid: 0.25 }, crack: { mouth: 'line', lookY: 0.7, lid: 0.3 }, place: { mouth: 'line', lookY: 0.6, lid: 0.2, brow: -0.2 }, pack: { mouth: 'wave', brow: -0.8, look: 0.6, sweat: 1 }, tremble: { mouth: 'wave', brow: -0.8, lid: 0.3, lookY: 0.5, tremble: 1, tears: 0.3 }, whisper: { mouth: 'o', brow: -0.5, look: 0.5 }, shield: { eyes: 'wide', mouth: 'wave', brow: -0.9 }, blush: { mouth: 'wave', blush: 1, look: -0.4, lookY: 0.4 }, kiss: { eyes: 'closed', mouth: 'o', blush: 1 }, give: { mouth: 'smile', eyes: 'happy', blush: 0.4 }, give_cold: { mouth: 'wave', brow: 0.75, lid: 0.35, look: -0.5 }, nervous: { mouth: 'wave', brow: -0.6, sweat: 1, blush: 0.4 },
 };
 export const SITTING = new Set(['sit', 'sit_talk', 'devour', 'write', 'type', 'play', 'eat_sit', 'drive']);
 
@@ -322,7 +337,7 @@ export function pose(ch, action, t, u, opts = {}) {
     case 'clap': { const c = Math.abs(Math.sin(k * 12)); raise(L, 1.2, -0.3 + c * 0.25, 1.0); raise(Rr, 1.2, -0.3 + c * 0.25, 1.0); break; }
     // série « TA crush » (01/12) : baiser (yeux fermés, penché en avant), tendre un objet (le mot)
     case 'kiss': raise(L, 0.5, -0.1, 0.6); raise(Rr, 0.5, -0.1, 0.6); torso.rotation.x = 0.14; neck.rotation.x = -0.12; break;
-    case 'give': raise(Rr, 1.3, 0.0, 0.25); raise(L, 0.2, 0, 0.2); torso.rotation.x = 0.06; break;
+    case 'give': case 'give_cold': raise(Rr, 1.3, 0.0, 0.25); raise(L, 0.2, 0, 0.2); torso.rotation.x = 0.06; break;
     case 'hug': case 'comfort': raise(L, 1.4, 0.1, 0.8); raise(Rr, 1.4, 0.1, 0.8); if (action === 'comfort') { neck.rotation.x = 0.3; torso.rotation.x = 0.1; } break;
     // gestes visibles (01/12) : porter le sac, casser un œuf, poser une assiette, préparer un sac en cachette
     case 'carry': raise(L, 0.9, -0.15, 1.4); raise(Rr, 0.9, -0.15, 1.4); torso.rotation.x = -0.05; break;
