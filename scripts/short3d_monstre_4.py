@@ -65,7 +65,7 @@ scenes = [
     ], ["t'attendait", "pas la bière"]),
     ("Jour trois, quatre, cinq, six. Le chantier à l'aube. Les sacs de ciment. Les mains en sang.", [
         S("Jour trois", "black", "wide", [], big="JOUR 6", sfx=["tick"], tag=J6),
-        S("Le chantier à l'aube", "construction_site", "wide", [WORK("carry", pos="center", holding="cement_bag")], items=[{"name": "cement_pile", "place": "ground"}], camera="pan_left", mood="gloomy", tag=J6),
+        S("cinq", "construction_site", "wide", [WORK("carry", pos="center", holding="cement_bag")], items=[{"name": "cement_pile", "place": "ground"}], camera="pan_left", mood="gloomy", tag=J6),
         S("Les mains en sang", "construction_site", "insert", [], items=[{"name": "hands_blood", "place": "big"}], camera="zoom_in", mood="sunset", tag=J6),
     ], ["chantier", "en sang"]),
     ("Le sixième soir, tu comptes tout. Quatre cent soixante-huit euros. Il en manque plus de deux mille.", [
@@ -83,17 +83,18 @@ scenes = [
     ], ["Deux cents euros", "pas de mal"]),
     ("Toujours pas assez. Et demain, à dix heures… Karim revient avec sa batte.", [
         S("Toujours pas assez", "black", "wide", [], big="2 332 €", sfx=["tick"], tag=J7),
-        S("Karim revient", "slum_entry_empty", "medium", [KARIM("angry", pos="center", holding="baseball_bat")], fx=["exclamation"], camera="shake", mood="gloomy", tag=J7),
+        S("Et demain", "slum_entry_empty", "medium", [KARIM("angry", pos="center", holding="baseball_bat")], fx=["exclamation"], camera="shake", mood="gloomy", tag=J7),
     ], ["pas assez", "sa batte"]),
     ("Minuit. Ton téléphone vibre. Momo, le patron du bar : « [H] J'ai un boulot pour toi. Mille euros. Une nuit. Pas de questions. »", [
         S("Ton téléphone vibre", "slum_bedroom", "insert", [], items=[{"name": "phone", "place": "big"}], sfx=["vibrate"], camera="zoom_in", mood="night", tag=J7),
         S("Momo, le patron", "bar_front", "medium", [C("barfly", "phone", pos="center")], mood="night", tag=J7),
         S("Mille euros", "black", "wide", [], big="1 000 €", tag=J7),
+        S("Pas de questions", "bar_front", "closeup", [C("barfly", "whisper")], camera="zoom_in", mood="night", tag=J7),
     ], ["téléphone vibre", "Mille euros"]),
     ("Mille euros en une nuit… ou Karim demain matin. Tu acceptes ou tu refuses ? Et vous, quel choix feriez-vous ?", [
         S("Mille euros en une nuit", "slum_bedroom", "medium", [ME("think", holding="phone")], thought="?", mood="night", tag=J7),
         S("Tu acceptes ou tu refuses", "slum_bedroom", "closeup", [ME("nervous")], fx=["sweat"], camera="zoom_in", mood="night", tag=J7),
-        S("Et vous", "slum_bedroom", "wide", [ME("idle", pos="left"), MOM("sleep", pos="right")], thought="?", camera="zoom_out", mood="night", tag=J7, focus=0),
+        S("Et vous", "slum_bedroom", "wide", [ME("think", pos="center", holding="phone")], thought="?", camera="zoom_out", mood="night", tag=J7),
     ], ["une nuit", "quel choix"]),
 ]
 
