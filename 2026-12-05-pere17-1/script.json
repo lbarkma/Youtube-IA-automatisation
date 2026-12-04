@@ -1,0 +1,737 @@
+{
+ "question": "Et si tu te réveillais dans la chambre de ton père quand il avait 17 ans ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu t'es endormi en 2026. Tu te réveilles le 14 juin 2007… dans la chambre de ton père.",
+   "shots": [
+    {
+     "says": "Tu t'es endormi",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "ACCIDENT DANS 6 H"
+    },
+    {
+     "says": "le 14 juin 2007",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "14 JUIN 2007",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "ACCIDENT DANS 6 H"
+    },
+    {
+     "says": "dans la chambre de ton père",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "look_around",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_out",
+     "tag": "ACCIDENT DANS 6 H"
+    }
+   ],
+   "keywords": [
+    "2007",
+    "ton père"
+   ]
+  },
+  {
+   "narration": "La porte s'ouvre. Ton père. Dix-sept ans. « [G] T'es qui, toi ?! Dégage de ma chambre ! »",
+   "shots": [
+    {
+     "says": "La porte s'ouvre",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "angry",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "sfx": [
+      "door"
+     ],
+     "tag": "ACCIDENT DANS 6 H"
+    },
+    {
+     "says": "Dix-sept ans",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "angry",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 6 H"
+    },
+    {
+     "says": "Dégage de ma chambre",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "point",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "shield",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "camera": "shake",
+     "tag": "ACCIDENT DANS 6 H"
+    }
+   ],
+   "keywords": [
+    "ton père",
+    "dix-sept ans"
+   ]
+  },
+  {
+   "narration": "Cette date, tu la connais par cœur. Ce soir, la voiture de Kevin finit dans un poteau. Et ton père ne rejouera plus jamais au foot.",
+   "shots": [
+    {
+     "says": "Cette date",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "calendar",
+       "place": "big",
+       "label": "14 JUIN"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 6 H"
+    },
+    {
+     "says": "la voiture de Kevin",
+     "bg": "car",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "kevin",
+       "action": "drive",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "explosion"
+     ],
+     "sfx": [
+      "impact"
+     ],
+     "camera": "shake",
+     "mood": "night",
+     "tag": "ACCIDENT DANS 6 H"
+    },
+    {
+     "says": "plus jamais au foot",
+     "bg": "pitch",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "sad",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "football",
+       "place": "ground"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "ACCIDENT DANS 6 H"
+    }
+   ],
+   "keywords": [
+    "par cœur",
+    "poteau",
+    "plus jamais"
+   ]
+  },
+  {
+   "narration": "« Ce soir, tu montes pas dans la voiture de Kevin ! » Il éclate de rire. « [G] T'es complètement fou, toi. »",
+   "shots": [
+    {
+     "says": "tu montes pas",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "point",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 5 H"
+    },
+    {
+     "says": "Il éclate de rire",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "laugh",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "sad",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "tag": "ACCIDENT DANS 5 H"
+    },
+    {
+     "says": "complètement fou",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "laugh"
+      }
+     ],
+     "tag": "ACCIDENT DANS 5 H"
+    }
+   ],
+   "keywords": [
+    "voiture de Kevin",
+    "fou"
+   ]
+  },
+  {
+   "narration": "Alors tu lui dis ce que personne ne sait : sous son lit, il cache encore le dernier mot de sa mère.",
+   "shots": [
+    {
+     "says": "Alors tu lui dis",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "whisper",
+       "pos": "right"
+      },
+      {
+       "role": "papa17",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "focus": 1,
+     "tag": "ACCIDENT DANS 5 H"
+    },
+    {
+     "says": "le dernier mot de sa mère",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "last_note",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "rustle"
+     ],
+     "tag": "ACCIDENT DANS 5 H"
+    },
+    {
+     "says": "personne ne sait",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "ACCIDENT DANS 5 H"
+    }
+   ],
+   "keywords": [
+    "personne ne sait",
+    "sa mère"
+   ]
+  },
+  {
+   "narration": "« [G:peur] Comment tu sais ça ?! » Tu lui montres une photo : lui, à quarante ans. Et toi, dans ses bras.",
+   "shots": [
+    {
+     "says": "Comment tu sais ça",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 3 H"
+    },
+    {
+     "says": "Tu lui montres",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "phone",
+       "pos": "center",
+       "holding": "phone"
+      }
+     ],
+     "sfx": [
+      "notif"
+     ],
+     "tag": "ACCIDENT DANS 3 H"
+    },
+    {
+     "says": "lui, à quarante ans",
+     "bg": "black",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "family_photo",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 3 H"
+    }
+   ],
+   "keywords": [
+    "photo",
+    "quarante ans",
+    "dans ses bras"
+   ]
+  },
+  {
+   "narration": "« [G:brise] T'es… mon fils ? » Il te jure de rester ici ce soir. Tu as réussi.",
+   "shots": [
+    {
+     "says": "T'es mon fils",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "cry"
+      }
+     ],
+     "mood": "warm",
+     "tag": "ACCIDENT DANS 3 H"
+    },
+    {
+     "says": "Il te jure",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "hug",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "hug",
+       "pos": "right"
+      }
+     ],
+     "mood": "warm",
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 3 H"
+    },
+    {
+     "says": "Tu as réussi",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "celebrate",
+       "pos": "center"
+      }
+     ],
+     "mood": "warm",
+     "tag": "ACCIDENT DANS 3 H"
+    }
+   ],
+   "keywords": [
+    "mon fils",
+    "rester ici"
+   ]
+  },
+  {
+   "narration": "Mais il sort un flyer de sa poche. La fête de ce soir. Et un prénom écrit au stylo : Sarah.",
+   "shots": [
+    {
+     "says": "il sort un flyer",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "give",
+       "pos": "left",
+       "holding": "party_flyer"
+      },
+      {
+       "role": "nathan",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "tag": "ACCIDENT DANS 1 H"
+    },
+    {
+     "says": "La fête de ce soir",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "party_flyer",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 1 H"
+    },
+    {
+     "says": "Sarah",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "SARAH",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "ACCIDENT DANS 1 H"
+    }
+   ],
+   "keywords": [
+    "flyer",
+    "Sarah"
+   ]
+  },
+  {
+   "narration": "Sarah. Ta mère. Ce soir-là, c'est elle qui a appelé les secours. C'est comme ça qu'ils se sont rencontrés.",
+   "shots": [
+    {
+     "says": "Ta mère",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "ACCIDENT DANS 1 H"
+    },
+    {
+     "says": "appelé les secours",
+     "bg": "city_night",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "sarah",
+       "action": "phone",
+       "pos": "center",
+       "holding": "phone"
+      }
+     ],
+     "mood": "night",
+     "camera": "zoom_in",
+     "tag": "ACCIDENT DANS 1 H"
+    },
+    {
+     "says": "ils se sont rencontrés",
+     "bg": "city_night",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "sarah",
+       "action": "comfort",
+       "pos": "right"
+      },
+      {
+       "role": "papa17",
+       "action": "tired",
+       "pos": "left"
+      }
+     ],
+     "focus": 1,
+     "mood": "night",
+     "tag": "ACCIDENT DANS 1 H"
+    }
+   ],
+   "keywords": [
+    "Ta mère",
+    "rencontrés"
+   ]
+  },
+  {
+   "narration": "Pas d'accident… pas de rencontre. Et pas de toi.",
+   "shots": [
+    {
+     "says": "Pas d'accident",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "ACCIDENT DANS 1 H"
+    },
+    {
+     "says": "Et pas de toi",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "PAS DE TOI",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "ACCIDENT DANS 1 H"
+    }
+   ],
+   "keywords": [
+    "pas de rencontre",
+    "pas de toi"
+   ]
+  },
+  {
+   "narration": "Dehors, un klaxon. C'est Kevin.",
+   "shots": [
+    {
+     "says": "Dehors, un klaxon",
+     "bg": "car",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "kevin",
+       "action": "drive",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "horn"
+     ],
+     "mood": "night",
+     "camera": "zoom_in",
+     "tag": "KEVIN EST LÀ"
+    },
+    {
+     "says": "C'est Kevin",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "look_around",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "scared",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "mood": "night",
+     "tag": "KEVIN EST LÀ"
+    }
+   ],
+   "keywords": [
+    "klaxon",
+    "Kevin"
+   ]
+  },
+  {
+   "narration": "Tu le laisses monter… ou tu effaces ta propre vie ? Dis-le en commentaire. Abonne-toi, la partie deux arrive.",
+   "shots": [
+    {
+     "says": "Tu le laisses monter",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nathan",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "KEVIN EST LÀ"
+    },
+    {
+     "says": "ou tu effaces",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "tremble",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "mood": "night",
+     "tag": "KEVIN EST LÀ"
+    },
+    {
+     "says": "Dis-le en commentaire",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "think"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "KEVIN EST LÀ"
+    },
+    {
+     "says": "Abonne-toi",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "papa17",
+       "action": "walk",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "scared",
+       "pos": "right"
+      }
+     ],
+     "camera": "zoom_out",
+     "mood": "night",
+     "sfx": [
+      "horn"
+     ],
+     "tag": "KEVIN EST LÀ"
+    }
+   ],
+   "keywords": [
+    "monter",
+    "ta propre vie",
+    "partie deux"
+   ]
+  }
+ ],
+ "youtube_title": "Tu te réveilles en 2007… ton père a 17 ans (Partie 1)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "voyage dans le temps",
+  "père",
+  "papa",
+  "histoire",
+  "émotion",
+  "2007",
+  "partie 1",
+  "animation",
+  "ifstorm"
+ ],
+ "short_title": "Tu te réveilles en 2007… ton PÈRE a 17 ans 😳 (Partie 1) #Shorts",
+ "thumbnail_text": "2007",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D teenage bedroom in 2007, evening, no text.",
+ "thumbnail_other_label": "PAPA",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "bedroom",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "papa17",
+    "action": "angry",
+    "pos": "left"
+   },
+   {
+    "role": "nathan",
+    "action": "shock",
+    "pos": "right"
+   }
+  ]
+ },
+ "next_episode_teaser": "Kevin"
+}
