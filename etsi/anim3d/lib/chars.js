@@ -64,6 +64,17 @@ export const ROLES = {
   // longue « perdus dans la forêt » (03/12) : Inès, la crush sportive (queue de cheval, veste de rando, sac à dos)
   ines:     { top: 'jacket', color: '#2f8a6a', pants: '#2a2f45', shoes: '#c8502a', hair: 'ponytail', hairColor: '#4a2a18', girl: true, acc: ['backpack'], skinTone: '#e8bc94' },
   lina:     { top: 'tee', color: '#9a7ae8', pants: '#e87aa8', shoes: '#ffffff', hair: 'curly', hairColor: '#2a1810', girl: true, kid: true, acc: ['bows'], accColor: '#f2c12e', skinTone: '#e8b890' },
+  // série « Le pire petit-fils » (03/12) : Théo, 20 ans (le héros réincarné : sweat bordeaux, jogging gris, casquette blanche, chaîne en or),
+  // mamie Jeanne (gilet bleu passé, chignon blanc, lunettes, amaigrie, gilet troué)
+  theo:     { top: 'hoodie', color: '#9a1f2e', pants: '#6a6a74', shoes: '#f4f4f4', hair: 'short', hairColor: '#2a1d14', acc: ['cap', 'chain', 'stubble'], accColor: '#f2f2f2', skinTone: '#f0c8a4' },
+  jeanne:   { top: 'cardigan', color: '#7a8ab8', pants: '#5a4a5a', shoes: '#3a2a2a', hair: 'bun', hairColor: '#eeeef2', girl: true, thin: 0.8, holes: true, acc: ['glasses'], skinTone: '#f6dcc6' },
+  // série « Ton père a 17 ans » (04/12) : toi (Nathan, 17 ans en 2026 : sweat moutarde, cheveux en bataille), ton père en 2007
+  // (maillot de foot bleu, cheveux noirs courts), Sarah (ta future mère, 2007 : veste rose, longs cheveux roux)
+  nathan:   { top: 'hoodie', color: '#e8a21b', pants: '#2c3a5a', shoes: '#f4f4f4', hair: 'messy', hairColor: '#5a3a1e', skinTone: '#f0c8a4' },
+  papa17:   { top: 'tee', color: '#1e6fd9', pants: '#f4f4f4', shoes: '#1a1a1a', hair: 'short', hairColor: '#141010', skinTone: '#ecc29c' },
+  sarah:    { top: 'jacket', color: '#e87aa8', pants: '#2a2f45', shoes: '#ffffff', hair: 'long', hairColor: '#b0441e', girl: true, skinTone: '#f6d8c0' },
+  // série « Ta mère, 1 an avant » (04/12) : toi (Enzo, 16 ans : sweat violet, cheveux courts châtain foncé) ; la mère = nurse_mom
+  enzo:     { top: 'hoodie', color: '#7a4ab8', pants: '#22263a', shoes: '#f4f4f4', hair: 'short', hairColor: '#3a2416', skinTone: '#f0c8a4' },
 };
 export function roleDef(role) {
   let r = ROLES[role] || ROLES.boy; let n = 0;   // rôle inconnu : passant neutre (listé « à ajouter »)

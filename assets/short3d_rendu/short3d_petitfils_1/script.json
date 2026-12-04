@@ -1,0 +1,941 @@
+{
+ "question": "Et si tu te réveillais dans le corps du pire petit-fils ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu es mort cette nuit. Et tu t'es réveillé dans le corps de Théo, vingt ans.",
+   "shots": [
+    {
+     "says": "Tu es mort",
+     "bg": "black",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "heart_monitor",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "lamp",
+     "sfx": [
+      "flatline"
+     ],
+     "tag": "800 € · AVANT 20H"
+    },
+    {
+     "says": "Et tu t'es réveillé",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "tag": "800 € · AVANT 20H"
+    },
+    {
+     "says": "dans le corps de Théo",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_out",
+     "tag": "800 € · AVANT 20H"
+    }
+   ],
+   "keywords": [
+    "mort",
+    "Théo"
+   ]
+  },
+  {
+   "narration": "Dans sa poche : un porte-monnaie de vieille dame. Brodé dessus : Jeanne. Sa grand-mère.",
+   "shots": [
+    {
+     "says": "Dans sa poche",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "look_around",
+       "pos": "center",
+       "holding": "granny_purse"
+      }
+     ],
+     "tag": "800 € · AVANT 20H"
+    },
+    {
+     "says": "un porte-monnaie",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "granny_purse",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "800 € · AVANT 20H"
+    },
+    {
+     "says": "Sa grand-mère",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "tag": "800 € · AVANT 20H"
+    }
+   ],
+   "keywords": [
+    "vieille dame",
+    "Jeanne"
+   ]
+  },
+  {
+   "narration": "Son téléphone vibre. « [H:menace] T'as l'argent de la vieille ? Huit cents euros, ce soir vingt heures. Sinon on monte chez elle. »",
+   "shots": [
+    {
+     "says": "Son téléphone vibre",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "phone",
+       "pos": "center",
+       "holding": "phone_debt"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "tag": "800 € · AVANT 20H"
+    },
+    {
+     "says": "T'as l'argent",
+     "bg": "black",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_debt",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "800 € · AVANT 20H"
+    },
+    {
+     "says": "Huit cents euros",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "800 €",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "Sinon on monte",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "scared"
+      }
+     ],
+     "camera": "shake",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "la vieille",
+    "vingt heures",
+    "chez elle"
+   ]
+  },
+  {
+   "narration": "Tu cours chez elle. Elle ouvre… et cache aussitôt son sac derrière son dos.",
+   "shots": [
+    {
+     "says": "Tu cours",
+     "bg": "cite",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "run",
+       "pos": "center",
+       "move": "enter_left"
+      }
+     ],
+     "sfx": [
+      "run"
+     ],
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "Elle ouvre",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "scared",
+       "pos": "center"
+      },
+      {
+       "role": "theo",
+       "action": "tired",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "focus": 0,
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "cache aussitôt son sac",
+     "bg": "landing",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "shield",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "camera": "zoom_in",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "cours",
+    "cache"
+   ]
+  },
+  {
+   "narration": "« [VF:peur] Théo… j'ai plus rien, mon grand. Tu as tout pris lundi. »",
+   "shots": [
+    {
+     "says": "Théo",
+     "bg": "landing",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "tremble"
+      }
+     ],
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "j'ai plus rien",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "camera": "zoom_in",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "plus rien",
+    "tout pris"
+   ]
+  },
+  {
+   "narration": "Dans sa cuisine, le frigo est vide. Sur la table : du pain dur trempé dans de l'eau chaude. C'est son dîner.",
+   "shots": [
+    {
+     "says": "Dans sa cuisine",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "look_around",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_left",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "le frigo est vide",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "fridge_empty",
+       "place": "ground"
+      }
+     ],
+     "sfx": [
+      "fridge"
+     ],
+     "camera": "zoom_out",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "du pain dur",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "bread_water",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "C'est son dîner",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "sad",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "sad",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "tag": "ILS ARRIVENT DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "frigo est vide",
+    "pain dur",
+    "dîner"
+   ]
+  },
+  {
+   "narration": "À côté : ses médicaments pour le cœur. La boîte est vide depuis deux semaines.",
+   "shots": [
+    {
+     "says": "ses médicaments",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "pill_box_empty",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "deux semaines",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "14 JOURS",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "ILS ARRIVENT DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "cœur",
+    "vide"
+   ]
+  },
+  {
+   "narration": "Elle a arrêté de se soigner… pour te donner son argent.",
+   "shots": [
+    {
+     "says": "Elle a arrêté",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "tired",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    },
+    {
+     "says": "pour te donner",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "cry"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "ILS ARRIVENT DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "arrêté",
+    "son argent"
+   ]
+  },
+  {
+   "narration": "Elle sort une enveloppe de sous son matelas : « [VF:triste] C'était pour l'enterrement de Papi… Prends-la. Mais ne crie pas. »",
+   "shots": [
+    {
+     "says": "Elle sort une enveloppe",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "give",
+       "pos": "left",
+       "holding": "funeral_envelope"
+      },
+      {
+       "role": "theo",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "sfx": [
+      "rustle"
+     ],
+     "tag": "ILS ARRIVENT DANS 8 H"
+    },
+    {
+     "says": "l'enterrement de Papi",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "funeral_envelope",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ILS ARRIVENT DANS 8 H"
+    },
+    {
+     "says": "Prends-la",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "cry",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "ILS ARRIVENT DANS 8 H"
+    },
+    {
+     "says": "ne crie pas",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "sad",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "tag": "ILS ARRIVENT DANS 8 H"
+    }
+   ],
+   "keywords": [
+    "enveloppe",
+    "Papi",
+    "ne crie pas"
+   ]
+  },
+  {
+   "narration": "Tu reposes l'enveloppe. Et tu ressors sans un mot.",
+   "shots": [
+    {
+     "says": "Tu reposes",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "place",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "funeral_envelope",
+       "place": "ground"
+      }
+     ],
+     "tag": "ILS ARRIVENT DANS 8 H"
+    },
+    {
+     "says": "sans un mot",
+     "bg": "landing",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "walk",
+       "pos": "center",
+       "move": "exit_left"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "camera": "pan_left",
+     "tag": "ILS ARRIVENT DANS 8 H"
+    }
+   ],
+   "keywords": [
+    "reposes",
+    "sans un mot"
+   ]
+  },
+  {
+   "narration": "Tu vends ta console. Ta chaîne en or. Avec l'argent : ses médicaments, et un vrai repas.",
+   "shots": [
+    {
+     "says": "Tu vends ta console",
+     "bg": "grocery",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "give",
+       "pos": "right",
+       "holding": "console"
+      },
+      {
+       "role": "cashier",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "focus": 0,
+     "sfx": [
+      "cash"
+     ],
+     "tag": "ILS ARRIVENT DANS 4 H"
+    },
+    {
+     "says": "Ta chaîne en or",
+     "bg": "grocery",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "gold_chain",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "clink"
+     ],
+     "tag": "ILS ARRIVENT DANS 4 H"
+    },
+    {
+     "says": "ses médicaments",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "pharmacy_bag",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_out",
+     "tag": "ILS ARRIVENT DANS 4 H"
+    },
+    {
+     "says": "un vrai repas",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "cook",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "sizzle"
+     ],
+     "mood": "warm",
+     "tag": "ILS ARRIVENT DANS 4 H"
+    }
+   ],
+   "keywords": [
+    "console",
+    "chaîne en or",
+    "vrai repas"
+   ]
+  },
+  {
+   "narration": "Quand tu reviens, elle n'ose pas toucher l'assiette. « [VF:triste] C'est… pour moi ? »",
+   "shots": [
+    {
+     "says": "elle n'ose pas",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "hot_meal",
+       "place": "on_table"
+      }
+     ],
+     "focus": 0,
+     "mood": "warm",
+     "tag": "ILS ARRIVENT DANS 4 H"
+    },
+    {
+     "says": "l'assiette",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "hot_meal",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "ILS ARRIVENT DANS 4 H"
+    },
+    {
+     "says": "pour moi",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "cry"
+      }
+     ],
+     "mood": "warm",
+     "tag": "ILS ARRIVENT DANS 4 H"
+    }
+   ],
+   "keywords": [
+    "n'ose pas",
+    "pour moi"
+   ]
+  },
+  {
+   "narration": "Elle mange en pleurant. Et toi, tu regardes l'horloge : dix-neuf heures cinquante-huit.",
+   "shots": [
+    {
+     "says": "Elle mange en pleurant",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "eat_sit",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "comfort",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "mood": "warm",
+     "tag": "ILS ARRIVENT DANS 4 H"
+    },
+    {
+     "says": "l'horloge",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "clock",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "tick"
+     ],
+     "mood": "night",
+     "tag": "ILS ARRIVENT DANS 2 MIN"
+    },
+    {
+     "says": "dix-neuf heures",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "19:58",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "ILS ARRIVENT DANS 2 MIN"
+    }
+   ],
+   "keywords": [
+    "pleurant",
+    "dix-neuf heures cinquante-huit"
+   ]
+  },
+  {
+   "narration": "On frappe à la porte. Ils sont là. Et il te manque huit cents euros.",
+   "shots": [
+    {
+     "says": "On frappe",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "pound"
+     ],
+     "camera": "shake",
+     "mood": "night",
+     "tag": "ILS SONT LÀ"
+    },
+    {
+     "says": "Ils sont là",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "scared",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "mood": "night",
+     "tag": "ILS SONT LÀ"
+    },
+    {
+     "says": "huit cents euros",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "0 €",
+     "tag": "ILS SONT LÀ"
+    }
+   ],
+   "keywords": [
+    "frappe",
+    "huit cents euros"
+   ]
+  },
+  {
+   "narration": "Tu ouvres… ou tu caches ta grand-mère ? Et vous, vous feriez quoi ? Abonne-toi, la partie deux arrive.",
+   "shots": [
+    {
+     "says": "Tu ouvres",
+     "bg": "landing",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "ILS SONT LÀ"
+    },
+    {
+     "says": "ou tu caches",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "theo",
+       "action": "shield",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "mood": "night",
+     "tag": "ILS SONT LÀ"
+    },
+    {
+     "says": "Et vous",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "jeanne",
+       "action": "tremble"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "ILS SONT LÀ"
+    },
+    {
+     "says": "Abonne-toi",
+     "bg": "landing",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "theo",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_out",
+     "mood": "night",
+     "sfx": [
+      "pound"
+     ],
+     "tag": "ILS SONT LÀ"
+    }
+   ],
+   "keywords": [
+    "Tu ouvres",
+    "grand-mère",
+    "partie deux"
+   ]
+  }
+ ],
+ "youtube_title": "Tu te réveilles dans le corps du pire petit-fils (Partie 1)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "réincarnation",
+  "deuxième chance",
+  "histoire",
+  "émotion",
+  "grand-mère",
+  "mamie",
+  "partie 1",
+  "animation",
+  "ifstorm"
+ ],
+ "short_title": "Tu te réveilles dans le corps du PIRE petit-fils 👵 (Partie 1) #Shorts",
+ "thumbnail_text": "800 €",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D small old lady kitchen at night, no text.",
+ "thumbnail_other_label": "MAMIE",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "kitchen",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "jeanne",
+    "action": "scared",
+    "pos": "left"
+   },
+   {
+    "role": "theo",
+    "action": "shock",
+    "pos": "right"
+   }
+  ]
+ },
+ "next_episode_teaser": "Steve"
+}

@@ -1,0 +1,638 @@
+{
+ "question": "Et si tu te réveillais un an avant la mort de ta mère ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Hier, tu as enterré ta mère. Ce matin, ton réveil sonne… un an plus tôt.",
+   "shots": [
+    {
+     "says": "Hier",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "sfx": [
+      "alarm"
+     ],
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "un an plus tôt",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "calendar",
+       "place": "big",
+       "label": "DÉC. 2025"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "ton réveil sonne",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_out",
+     "tag": "IL LUI RESTE 1 AN"
+    }
+   ],
+   "keywords": [
+    "enterré",
+    "un an plus tôt"
+   ]
+  },
+  {
+   "narration": "On frappe. « [FA:doux] Mon cœur, je t'ai fait ton petit-déj avant de partir. » Il y a un an, tu lui avais claqué la porte au nez.",
+   "shots": [
+    {
+     "says": "On frappe",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "idle",
+       "pos": "left",
+       "holding": "plate_eggs"
+      },
+      {
+       "role": "enzo",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "sfx": [
+      "knock"
+     ],
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "ton petit-déj",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "plate_eggs",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "claqué la porte au nez",
+     "bg": "living_room",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "sad",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "mood": "gloomy",
+     "camera": "zoom_in",
+     "tag": "IL LUI RESTE 1 AN"
+    }
+   ],
+   "keywords": [
+    "Mon cœur",
+    "claqué la porte"
+   ]
+  },
+  {
+   "narration": "Ce matin, tu la serres dans tes bras. Elle ne bouge plus. Ça fait trois ans que tu ne l'as pas touchée.",
+   "shots": [
+    {
+     "says": "tu la serres",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "hug",
+       "pos": "left"
+      },
+      {
+       "role": "enzo",
+       "action": "hug",
+       "pos": "right"
+      }
+     ],
+     "mood": "warm",
+     "camera": "zoom_in",
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "Elle ne bouge plus",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "mood": "warm",
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "trois ans",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "3 ANS",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "IL LUI RESTE 1 AN"
+    }
+   ],
+   "keywords": [
+    "dans tes bras",
+    "trois ans"
+   ]
+  },
+  {
+   "narration": "Sur ton téléphone : quarante-sept messages d'elle. Tu n'en as jamais ouvert un seul.",
+   "shots": [
+    {
+     "says": "Sur ton téléphone",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "phone",
+       "pos": "center",
+       "holding": "phone"
+      }
+     ],
+     "sfx": [
+      "notif"
+     ],
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "quarante-sept messages",
+     "bg": "black",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_mom",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "jamais ouvert",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "cry"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "IL LUI RESTE 1 AN"
+    }
+   ],
+   "keywords": [
+    "quarante-sept",
+    "jamais"
+   ]
+  },
+  {
+   "narration": "Dans la cuisine, une lettre de l'hôpital, cachée sous le sucrier : prise de sang à faire en urgence.",
+   "shots": [
+    {
+     "says": "Dans la cuisine",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "look_around",
+       "pos": "center"
+      }
+     ],
+     "camera": "pan_left",
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "une lettre de l'hôpital",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "hospital_letter",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "rustle"
+     ],
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "en urgence",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "URGENT",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "IL LUI RESTE 1 AN"
+    }
+   ],
+   "keywords": [
+    "lettre de l'hôpital",
+    "urgence"
+   ]
+  },
+  {
+   "narration": "Ce qu'ils trouveront dans un an, tu le sais. Mais aujourd'hui… ça se soigne encore.",
+   "shots": [
+    {
+     "says": "Ce qu'ils trouveront",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "!",
+     "mood": "gloomy",
+     "tag": "IL LUI RESTE 1 AN"
+    },
+    {
+     "says": "ça se soigne encore",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "idea"
+     ],
+     "mood": "warm",
+     "tag": "IL LUI RESTE 1 AN"
+    }
+   ],
+   "keywords": [
+    "tu le sais",
+    "se soigne encore"
+   ]
+  },
+  {
+   "narration": "« Maman, demain matin, tu vas faire cette prise de sang. » « [FA:triste] Pas le temps, mon cœur. Je fais la nuit, sinon on paie pas le loyer. »",
+   "shots": [
+    {
+     "says": "Maman, demain matin",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "tired",
+       "pos": "left"
+      },
+      {
+       "role": "enzo",
+       "action": "point",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "tag": "RENDEZ-VOUS DANS 14 H"
+    },
+    {
+     "says": "Pas le temps",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "tired"
+      }
+     ],
+     "tag": "RENDEZ-VOUS DANS 14 H"
+    },
+    {
+     "says": "le loyer",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "red_letter",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "RENDEZ-VOUS DANS 14 H"
+    }
+   ],
+   "keywords": [
+    "prise de sang",
+    "loyer"
+   ]
+  },
+  {
+   "narration": "Le rendez-vous est demain, sept heures. Sa garde de nuit finit à huit heures.",
+   "shots": [
+    {
+     "says": "Le rendez-vous",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "clock",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "RENDEZ-VOUS DANS 12 H"
+    },
+    {
+     "says": "sept heures",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "7:00",
+     "tag": "RENDEZ-VOUS DANS 12 H"
+    },
+    {
+     "says": "finit à huit heures",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "8:00",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "RENDEZ-VOUS DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "sept heures",
+    "huit heures"
+   ]
+  },
+  {
+   "narration": "Si elle le rate, le prochain, c'est dans trois mois. Trop tard.",
+   "shots": [
+    {
+     "says": "Si elle le rate",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "RENDEZ-VOUS DANS 12 H"
+    },
+    {
+     "says": "trois mois",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "3 MOIS",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "RENDEZ-VOUS DANS 12 H"
+    }
+   ],
+   "keywords": [
+    "trois mois",
+    "trop tard"
+   ]
+  },
+  {
+   "narration": "Le soir, elle enfile sa blouse et prend son sac. Elle t'embrasse sur le front. Elle va partir.",
+   "shots": [
+    {
+     "says": "elle enfile sa blouse",
+     "bg": "living_room",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "pack",
+       "pos": "center",
+       "holding": "duffel_bag"
+      }
+     ],
+     "mood": "night",
+     "tag": "RENDEZ-VOUS DANS 10 H"
+    },
+    {
+     "says": "Elle t'embrasse",
+     "bg": "living_room",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "comfort",
+       "pos": "left"
+      },
+      {
+       "role": "enzo",
+       "action": "sad",
+       "pos": "right"
+      }
+     ],
+     "focus": 0,
+     "mood": "night",
+     "tag": "RENDEZ-VOUS DANS 10 H"
+    },
+    {
+     "says": "Elle va partir",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "walk",
+       "pos": "center",
+       "move": "exit_left"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "mood": "night",
+     "tag": "RENDEZ-VOUS DANS 10 H"
+    }
+   ],
+   "keywords": [
+    "blouse",
+    "partir"
+   ]
+  },
+  {
+   "narration": "Tu la laisses partir… ou tu l'en empêches, quitte à ce qu'elle te déteste ? Dis-moi en commentaire. Abonne-toi, la partie deux arrive.",
+   "shots": [
+    {
+     "says": "Tu la laisses partir",
+     "bg": "living_room",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "RENDEZ-VOUS DANS 10 H"
+    },
+    {
+     "says": "ou tu l'en empêches",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "enzo",
+       "action": "shield",
+       "pos": "right"
+      }
+     ],
+     "focus": 1,
+     "mood": "night",
+     "tag": "RENDEZ-VOUS DANS 10 H"
+    },
+    {
+     "says": "Dis-moi en commentaire",
+     "bg": "front_door",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "tired"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "RENDEZ-VOUS DANS 10 H"
+    },
+    {
+     "says": "Abonne-toi",
+     "bg": "living_room",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "enzo",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_out",
+     "mood": "night",
+     "tag": "RENDEZ-VOUS DANS 10 H"
+    }
+   ],
+   "keywords": [
+    "partir",
+    "te déteste",
+    "partie deux"
+   ]
+  }
+ ],
+ "youtube_title": "Tu te réveilles un an avant la mort de ta mère (Partie 1)",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "deuxième chance",
+  "maman",
+  "mère",
+  "histoire",
+  "émotion",
+  "regret",
+  "partie 1",
+  "animation",
+  "ifstorm"
+ ],
+ "short_title": "Tu te réveilles 1 AN avant la mort de ta mère 💔 (Partie 1) #Shorts",
+ "thumbnail_text": "1 AN",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D family kitchen at night, no text.",
+ "thumbnail_other_label": "MAMAN",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "kitchen",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "nurse_mom",
+    "action": "tired",
+    "pos": "left"
+   },
+   {
+    "role": "enzo",
+    "action": "shock",
+    "pos": "right"
+   }
+  ]
+ },
+ "next_episode_teaser": "7:00"
+}
