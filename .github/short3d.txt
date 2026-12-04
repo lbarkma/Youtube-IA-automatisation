@@ -1,2 +1,2 @@
-short3d_monstre_3
-# 03/12 : 2D, accroche plus lisible (père debout, colère)
+short3d_monstre_4
+# 04/12 : Le monstre partie 4 (2D, rappel, Partie 4 dans le titre)
