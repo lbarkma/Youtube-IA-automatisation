@@ -36,13 +36,13 @@ scenes = [
         S("dans la chambre de ton père", "bedroom", "wide", [ME("look_around", pos="center")], camera="zoom_out", tag=H6),
     ], ["2007", "ton père"]),
     ("La porte s'ouvre. Ton père. Dix-sept ans. « [G] T'es qui, toi ?! Dégage de ma chambre ! »", [
-        S("La porte s'ouvre", "bedroom", "wide", [PAPA("walk", pos="left", move="enter_left"), ME("shock", pos="right")], focus=0, sfx=["door"], tag=H6),
+        S("La porte s'ouvre", "bedroom", "wide", [PAPA("angry", pos="left"), ME("shock", pos="right")], focus=0, sfx=["door"], tag=H6),
         S("Dix-sept ans", "bedroom", "medium", [PAPA("angry", pos="center")], camera="zoom_in", tag=H6),
         S("Dégage de ma chambre", "bedroom", "wide", [PAPA("point", pos="left"), ME("shield", pos="right")], focus=0, camera="shake", tag=H6),
     ], ["ton père", "dix-sept ans"]),
     ("Cette date, tu la connais par cœur. Ce soir, la voiture de Kevin finit dans un poteau. Et ton père ne rejouera plus jamais au foot.", [
         S("Cette date", "bedroom", "insert", [], items=[{"name": "calendar", "place": "big", "label": "14 JUIN"}], camera="zoom_in", tag=H6),
-        S("la voiture de Kevin", "city_night", "wide", [], items=[{"name": "car", "place": "ground"}], sfx=["impact"], camera="shake", mood="night", tag=H6),
+        S("la voiture de Kevin", "car", "medium", [C("kevin", "drive", pos="center")], fx=["explosion"], sfx=["impact"], camera="shake", mood="night", tag=H6),
         S("plus jamais au foot", "pitch", "wide", [PAPA("sad", pos="center")], items=[{"name": "football", "place": "ground"}], camera="zoom_in", mood="gloomy", tag=H6),
     ], ["par cœur", "poteau", "plus jamais"]),
     ("« Ce soir, tu montes pas dans la voiture de Kevin ! » Il éclate de rire. « [G] T'es complètement fou, toi. »", [
@@ -52,7 +52,7 @@ scenes = [
     ], ["voiture de Kevin", "fou"]),
     ("Alors tu lui dis ce que personne ne sait : sous son lit, il cache encore le dernier mot de sa mère.", [
         S("Alors tu lui dis", "bedroom", "medium", [ME("whisper", pos="right"), PAPA("idle", pos="left")], focus=1, tag=H5),
-        S("le dernier mot de sa mère", "bedroom", "insert", [], items=BIG("mom_note"), camera="zoom_in", sfx=["rustle"], tag=H5),
+        S("le dernier mot de sa mère", "bedroom", "insert", [], items=BIG("last_note"), camera="zoom_in", sfx=["rustle"], tag=H5),
         S("personne ne sait", "bedroom", "closeup", [PAPA("shock")], fx=["exclamation"], tag=H5),
     ], ["personne ne sait", "sa mère"]),
     ("« [G:peur] Comment tu sais ça ?! » Tu lui montres une photo : lui, à quarante ans. Et toi, dans ses bras.", [
@@ -80,14 +80,14 @@ scenes = [
         S("Et pas de toi", "black", "wide", [], big="PAS DE TOI", sfx=["heartbeat"], tag=H1),
     ], ["pas de rencontre", "pas de toi"]),
     ("Dehors, un klaxon. C'est Kevin.", [
-        S("Dehors, un klaxon", "city_night", "wide", [], items=[{"name": "car", "place": "ground"}], sfx=["horn"], mood="night", camera="pan_left", tag=LA),
+        S("Dehors, un klaxon", "car", "medium", [C("kevin", "drive", pos="center")], sfx=["horn"], mood="night", camera="zoom_in", tag=LA),
         S("C'est Kevin", "bedroom", "wide", [PAPA("look_around", pos="left"), ME("scared", pos="right")], focus=1, mood="night", tag=LA),
     ], ["klaxon", "Kevin"]),
     ("Tu le laisses monter… ou tu effaces ta propre vie ? Dis-le en commentaire. Abonne-toi, la partie deux arrive.", [
         S("Tu le laisses monter", "bedroom", "medium", [ME("think", pos="center")], thought="?", camera="zoom_in", mood="night", tag=LA),
         S("ou tu effaces", "bedroom", "wide", [PAPA("idle", pos="left"), ME("tremble", pos="right")], focus=1, mood="night", tag=LA),
         S("Dis-le en commentaire", "bedroom", "closeup", [PAPA("think")], camera="zoom_in", mood="night", tag=LA),
-        S("Abonne-toi", "city_night", "wide", [], items=[{"name": "car", "place": "ground"}], camera="zoom_out", mood="night", sfx=["horn"], tag=LA),
+        S("Abonne-toi", "bedroom", "wide", [PAPA("walk", pos="left"), ME("scared", pos="right")], camera="zoom_out", mood="night", sfx=["horn"], tag=LA),
     ], ["monter", "ta propre vie", "partie deux"]),
 ]
 

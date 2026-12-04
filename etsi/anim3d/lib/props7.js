@@ -59,7 +59,21 @@ const pharmaTex = () => tex('pharma_bag', 240, 300, (c, W, H) => {
   c.fillStyle = '#1a7a3a'; c.font = `900 34px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tr('PHARMACIE', 'PHARMACY'), W / 2, 240);
 });
 
+// série « Ton père a 17 ans » (04/12) : le dernier mot d'une mère à son fils, plié et un peu froissé
+const lastNoteTex = () => tex('last_note', 320, 260, (c, W, H) => {
+  c.fillStyle = '#fbf6e6'; c.fillRect(0, 0, W, H);
+  c.strokeStyle = 'rgba(160,130,90,0.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.stroke();
+  c.fillStyle = '#2a3a8a'; c.font = `italic 700 30px ${F}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  tr(['Mon petit lion,', 'je suis fière', 'de toi. Maman'], ['My little lion,', "I'm so proud", 'of you. Mom']).forEach((l, i) => c.fillText(l, 24, 56 + i * 52));
+  c.fillStyle = '#d8302a'; c.font = `900 34px ${F}`; c.fillText('♥', 250, 228);
+});
+
 export const PROPS7 = {
+  // dernier mot d'une mère (posé à plat ; redressé en « big »)
+  last_note: (g) => {
+    mesh(box(0.16, 0.002, 0.13), T('#fbf6e6', { ov: false }), g, [0, 0.001, 0]);
+    mesh(new THREE.PlaneGeometry(0.16, 0.13), basic('#ffffff', { map: lastNoteTex() }), g, [0, 0.0025, 0], [-Math.PI / 2, 0, 0]);
+  },
   // téléphone : SMS de Steve (la dette de 800 €, ce soir 20h, « sinon on monte chez elle »)
   phone_debt: (g) => { g.userData.bigScale = 2.3; g.userData.bigSwing = 0.12; g.userData.bigDrop = 0.35; phoneBody(g); mesh(new THREE.PlaneGeometry(0.068, 0.15), glow('#ffffff', { map: debtTex() }), g, [0, 0.08, 0.0068]); },
   // porte-monnaie à fermoir de mamie Jeanne (brodé de fleurs), entrouvert, quelques pièces
@@ -113,6 +127,7 @@ export const PROPS7 = {
   },
 };
 export const PROP_ALIASES7 = {
+  dernier_mot: 'last_note', mot_mere: 'last_note',
   sms_dette: 'phone_debt', dette: 'phone_debt', porte_monnaie_mamie: 'granny_purse', porte_monnaie: 'granny_purse', purse: 'granny_purse',
   medicaments: 'pill_box_empty', boite_medicaments: 'pill_box_empty', pain_trempe: 'bread_water', enveloppe_papi: 'funeral_envelope',
   chaine_or: 'gold_chain', pharmacie: 'pharmacy_bag', repas: 'hot_meal', assiette_chaude: 'hot_meal',
