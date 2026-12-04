@@ -68,6 +68,11 @@ export const ROLES = {
   // mamie Jeanne (gilet bleu passé, chignon blanc, lunettes, amaigrie, gilet troué)
   theo:     { top: 'hoodie', color: '#9a1f2e', pants: '#6a6a74', shoes: '#f4f4f4', hair: 'short', hairColor: '#2a1d14', acc: ['cap', 'chain', 'stubble'], accColor: '#f2f2f2', skinTone: '#f0c8a4' },
   jeanne:   { top: 'cardigan', color: '#7a8ab8', pants: '#5a4a5a', shoes: '#3a2a2a', hair: 'bun', hairColor: '#eeeef2', girl: true, thin: 0.8, holes: true, acc: ['glasses'], skinTone: '#f6dcc6' },
+  // série « Ton père a 17 ans » (04/12) : toi (Nathan, 17 ans en 2026 : sweat moutarde, cheveux en bataille), ton père en 2007
+  // (maillot de foot bleu, cheveux noirs courts), Sarah (ta future mère, 2007 : veste rose, longs cheveux roux)
+  nathan:   { top: 'hoodie', color: '#e8a21b', pants: '#2c3a5a', shoes: '#f4f4f4', hair: 'messy', hairColor: '#5a3a1e', skinTone: '#f0c8a4' },
+  papa17:   { top: 'tee', color: '#1e6fd9', pants: '#f4f4f4', shoes: '#1a1a1a', hair: 'short', hairColor: '#141010', skinTone: '#ecc29c' },
+  sarah:    { top: 'jacket', color: '#e87aa8', pants: '#2a2f45', shoes: '#ffffff', hair: 'long', hairColor: '#b0441e', girl: true, skinTone: '#f6d8c0' },
 };
 export function roleDef(role) {
   let r = ROLES[role] || ROLES.boy; let n = 0;   // rôle inconnu : passant neutre (listé « à ajouter »)
