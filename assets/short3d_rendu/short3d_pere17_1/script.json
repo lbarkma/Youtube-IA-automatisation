@@ -62,9 +62,8 @@
      "chars": [
       {
        "role": "papa17",
-       "action": "walk",
-       "pos": "left",
-       "move": "enter_left"
+       "action": "angry",
+       "pos": "left"
       },
       {
        "role": "nathan",
@@ -138,14 +137,17 @@
     },
     {
      "says": "la voiture de Kevin",
-     "bg": "city_night",
-     "framing": "wide",
-     "chars": [],
-     "items": [
+     "bg": "car",
+     "framing": "medium",
+     "chars": [
       {
-       "name": "car",
-       "place": "ground"
+       "role": "kevin",
+       "action": "drive",
+       "pos": "center"
       }
+     ],
+     "fx": [
+      "explosion"
      ],
      "sfx": [
       "impact"
@@ -265,7 +267,7 @@
      "chars": [],
      "items": [
       {
-       "name": "mom_note",
+       "name": "last_note",
        "place": "big"
       }
      ],
@@ -567,20 +569,20 @@
    "shots": [
     {
      "says": "Dehors, un klaxon",
-     "bg": "city_night",
-     "framing": "wide",
-     "chars": [],
-     "items": [
+     "bg": "car",
+     "framing": "medium",
+     "chars": [
       {
-       "name": "car",
-       "place": "ground"
+       "role": "kevin",
+       "action": "drive",
+       "pos": "center"
       }
      ],
      "sfx": [
       "horn"
      ],
      "mood": "night",
-     "camera": "pan_left",
+     "camera": "zoom_in",
      "tag": "KEVIN EST LÀ"
     },
     {
@@ -664,13 +666,18 @@
     },
     {
      "says": "Abonne-toi",
-     "bg": "city_night",
+     "bg": "bedroom",
      "framing": "wide",
-     "chars": [],
-     "items": [
+     "chars": [
       {
-       "name": "car",
-       "place": "ground"
+       "role": "papa17",
+       "action": "walk",
+       "pos": "left"
+      },
+      {
+       "role": "nathan",
+       "action": "scared",
+       "pos": "right"
       }
      ],
      "camera": "zoom_out",
