@@ -37,6 +37,8 @@ function outfitOf(role) {
   if (acc.includes('headscarf')) x.scarf = R.accColor || '#8a2a3a';
   if (acc.includes('antenna')) x.antenna = true;
   if (acc.includes('backpack')) x.backpack = R.packColor || '#c8502a';
+  if (R.bruise) x.bruise = true;              // série « corps » ép. 1 : œil au beurre noir (Lucas)
+  if (acc.includes('bandage')) x.bandage = true;
   return { o, x, R };
 }
 
@@ -195,6 +197,12 @@ function drawExtras(o, x, P, t) {
       if (x.scarf) p.poly([[300 - H.a * 1.02, hc - 0.1 * H.b], [300 - H.a * 0.8, hc - 0.95 * H.b], [300, hc - 1.12 * H.b], [300 + H.a * 0.8, hc - 0.95 * H.b], [300 + H.a * 1.02, hc - 0.1 * H.b], [300 + H.a * 0.7, hc - 0.6 * H.b], [300 - H.a * 0.7, hc - 0.6 * H.b]], x.scarf, 2.6 * u);
       if (x.antenna) { p.line([[300, hc - H.b], [300, hc - H.b - 30 * u]], INK, 3 * u, false); p.ell(300, hc - H.b - 34 * u, 7 * u, 7 * u, '#ff5a5a', 2.4 * u); }
       if (x.lashes) for (const s of [-1, 1]) { const ex = fx + s * 13 * u, ey = hc - 5 * u; for (const k of [-1, 0, 1]) p.line([[ex + s * (4 + 3 * k) * u, ey], [ex + s * (7 + 4 * k) * u, ey - 6 * u]], INK, 1.8 * u, false); }
+      if (x.bruise) {   // œil au beurre noir (violet) autour de l'œil gauche + vieux bleu jaunâtre sur la pommette
+        const ex = fx - 13 * u; p.ell(ex, hc + 2 * u, 19 * u, 16 * u, 'rgba(150,80,190,0.32)', 0); p.ell(ex, hc + 4 * u, 14 * u, 11 * u, 'rgba(110,40,150,0.38)', 0);
+        p.dot(ex - 6 * u, hc + 22 * u, 7 * u, 'rgba(190,170,60,0.55)');
+      }
+      if (x.bandage) { const bx = fx + 16 * u, by = hc - 0.62 * H.b, c = Math.cos(-0.5), s2 = Math.sin(-0.5), q = (dx, dy) => [bx + dx * c - dy * s2, by + dx * s2 + dy * c];
+        p.poly([q(-20 * u, -6 * u), q(20 * u, -6 * u), q(20 * u, 6 * u), q(-20 * u, 6 * u)], '#f2cfa6', 2 * u); p.poly([q(-6 * u, -5 * u), q(6 * u, -5 * u), q(6 * u, 5 * u), q(-6 * u, 5 * u)], '#fbe8d6', 1.2 * u); }
       if (x.glasses) for (const s of [-1, 1]) p.ell(fx + s * 13 * u, hc, 10 * u, 9 * u, null, 2.4 * u);
       if (P.tears) {   // deux rigoles de larmes qui coulent + gouttes qui tombent
         for (const s of [-1, 1]) {

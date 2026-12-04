@@ -523,6 +523,52 @@ export const SETS = {
     const sky = [basic('#121a38', { side: THREE.BackSide })]; mesh(sph(45, 16, 10), sky[0], g);
     return { sky, room: { w: 8, d: 5, h: 6 }, outdoor: true, slots: { far_left: [-2.2, 0.9], left: [-1.1, 0.9], center: [0, 0.9], right: [1.1, 0.9], far_right: [2.2, 0.9] }, mood: 'night' };
   },
+  // ---- série « Tu te réveilles dans le corps de… » ép. 1 (02/12) : toilettes des garçons du collège ----
+  school_toilets(g, v) {   // carrelage vert, 3 cabines (porte du milieu taguée), lavabos + long miroir, néon qui grésille, flaque, poubelle qui déborde
+    const r = room(g, { w: 5, d: 4.2, h: 2.8, wall: '#cfd8cc', floor: ['tiles', '#c8ccc4', '#9aa098'], ceiling: '#d8dcd4', lamp: false });
+    const tiles = patternTex('tiles', '#7fb89a', '#5a9478', [8, 2.4]);
+    mesh(new THREE.PlaneGeometry(5, 1.5), toon('#ffffff', { map: tiles, cache: false }), g, [0, 0.75, -2.085]);
+    for (const s of [-1, 1]) mesh(new THREE.PlaneGeometry(4.2, 1.5), toon('#ffffff', { map: tiles, cache: false }), g, [s * 2.485, 0.75, 0], [0, -s * Math.PI / 2, 0]);
+    mesh(box(5, 0.06, 0.03), toon('#3a7a5a'), g, [0, 1.52, -2.08]);
+    // trois cabines contre le mur du fond : cloisons, portes (celle du milieu fermée, taguée)
+    const cab = toon('#d84a3a'), part = toon('#c8402f');
+    for (let i = 0; i < 4; i++) mesh(box(0.04, 1.9, 1.2), part, g, [-2.4 + i * 1.0, 1.05, -1.5]);
+    const graf = canvasTex(256, 380, (c, W, H) => {
+      c.fillStyle = '#d84a3a'; c.fillRect(0, 0, W, H);
+      c.font = '900 58px Montserrat, DejaVu Sans'; c.textAlign = 'center'; c.lineWidth = 3;
+      c.fillStyle = '#1a1a22'; c.save(); c.translate(W / 2, 110); c.rotate(-0.12); c.fillText('LUCAS', 0, 0); c.restore();
+      c.fillStyle = '#f4f4f4'; c.save(); c.translate(W / 2, 190); c.rotate(0.08); c.fillText('= 0', 0, 0); c.restore();
+      c.strokeStyle = '#1a1a22'; c.lineWidth = 6; c.beginPath(); c.arc(W / 2, 290, 40, 0, 7); c.stroke(); c.beginPath(); c.arc(W / 2, 312, 18, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+      c.fillStyle = '#1a1a22'; for (const s of [-1, 1]) { c.beginPath(); c.arc(W / 2 + s * 14, 278, 5, 0, 7); c.fill(); }
+      c.fillStyle = '#2f6bd8'; c.font = '700 26px Montserrat, DejaVu Sans'; c.fillText('Dylan ★', 70, 360);
+    });
+    for (let i = 0; i < 3; i++) {
+      const x = -1.9 + i * 1.0, open = i !== 1;
+      const dg = new THREE.Group(); dg.position.set(x - 0.45, 0, -0.9); dg.rotation.y = open ? -1.1 : 0; g.add(dg);
+      mesh(box(0.9, 1.75, 0.04, 0.01), cab, dg, [0.45, 1.0, 0]);
+      if (!open) { mesh(new THREE.PlaneGeometry(0.86, 1.3), basic('#ffffff', { map: graf }), dg, [0.45, 1.05, 0.022]); mesh(box(0.06, 0.04, 0.03), toon('#c8ccd4'), dg, [0.8, 1.0, 0.03]); mesh(box(0.03, 0.03, 0.02), basic('#e8302a'), dg, [0.8, 1.06, 0.04]); }
+      // cuvette au fond de la cabine
+      mesh(box(0.38, 0.4, 0.5, 0.12), toon('#f4f4f0'), g, [x, 0.2, -1.8]); mesh(box(0.38, 0.4, 0.14, 0.04), toon('#f4f4f0'), g, [x, 0.6, -2.0]);
+    }
+    // lavabos + long miroir sur le mur de droite
+    for (let i = 0; i < 2; i++) {
+      const z = -0.5 + i * 1.1;
+      mesh(box(0.42, 0.14, 0.55, 0.04), toon('#f4f4f0'), g, [2.25, 0.85, z]); mesh(cyl(0.06, 0.08, 0.78, 12), toon('#f4f4f0'), g, [2.3, 0.39, z]);
+      mesh(cyl(0.012, 0.012, 0.16, 8), toon('#c8ccd4'), g, [2.4, 0.98, z], [0, 0, 0.6]);
+    }
+    mesh(box(0.03, 0.8, 2.2), toon('#a8acb4'), g, [2.48, 1.6, 0.05]); mesh(new THREE.PlaneGeometry(2.1, 0.72), basic('#cfe8ec'), g, [2.465, 1.6, 0.05], [0, -Math.PI / 2, 0]);
+    const crack = canvasTex(128, 64, (c) => { c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.moveTo(64, 32); for (const [a, b] of [[10, 4], [120, 10], [30, 60], [110, 58], [64, 0]]) { c.moveTo(64, 32); c.lineTo(a, b); } c.stroke(); });
+    mesh(new THREE.PlaneGeometry(0.5, 0.25), basic('#fff', { map: crack, transparent: true, depthWrite: false }), g, [2.46, 1.7, -0.4], [0, -Math.PI / 2, 0]);
+    // sèche-mains, fenêtre dépolie en hauteur, panneau, néon qui grésille, flaque, poubelle qui déborde, rouleaux par terre
+    mesh(box(0.1, 0.3, 0.28, 0.04), toon('#e8e8ec'), g, [-2.44, 1.3, 0.2]);
+    mesh(new THREE.PlaneGeometry(1.0, 0.4), basic('#e8f0f4'), g, [-2.48, 2.35, -0.6], [0, Math.PI / 2, 0]);
+    textPanel(g, tr('GARÇONS', 'BOYS'), 0.6, 0.2, { bg: '#2f6bd8', fg: '#fff', pos: [-2.47, 2.0, 1.2], rot: [0, Math.PI / 2, 0] });
+    for (let i = 0; i < 2; i++) { mesh(box(1.2, 0.05, 0.12), glow(v === 1 && i === 1 ? '#c8e8c8' : '#e8fff0'), g, [-0.6 + i * 1.6, 2.77, -0.3 + i * 0.6]); }
+    mesh(new THREE.CircleGeometry(0.55, 24), basic('#b8d8e8', { transparent: true, opacity: 0.55, depthWrite: false }), g, [0.6, 0.004, 0.3], [-Math.PI / 2, 0, 0], [1.4, 1, 1]);
+    mesh(cyl(0.18, 0.15, 0.5, 16), toon('#5a6a7a'), g, [1.9, 0.25, 1.3]); for (let i = 0; i < 5; i++) mesh(sph(0.07, 8, 6), toon('#f4f4f4'), g, [1.85 + (i % 3) * 0.06, 0.52 + (i % 2) * 0.05, 1.28 + (i % 2) * 0.05]);
+    for (let i = 0; i < 3; i++) mesh(sph(0.06, 8, 6), toon('#f4f4f4'), g, [1.5 - i * 0.25, 0.05, 1.5 + (i % 2) * 0.2]);
+    return { ...r, slots: { far_left: [-1.4, 0.4], left: [-0.7, 0.3], center: [0, 0.2], right: [0.7, 0.3], far_right: [1.4, 0.4] }, mood: 'gloomy' };
+  },
   studio(g, v, color = '#5a6ad8') {   // décor neutre de repli / plans graphiques
     mesh(new THREE.PlaneGeometry(40, 40), toon(color), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
     const sky = [basic(color, { side: THREE.BackSide })]; mesh(sph(20, 16, 10), sky[0], g);
@@ -539,6 +585,7 @@ export const SET_ALIASES = {
   slum_living_clean: 'slum_living', slum_kitchen_clean: 'slum_kitchen', slum_bathroom_shower: 'slum_bathroom', slum_entry_empty: 'slum_entry', salle_de_bain_sale: 'slum_bathroom', entree: 'slum_entry', porte_entree: 'slum_entry',
   taudis: 'slum_bedroom', chambre_sale: 'slum_bedroom', cuisine_sale: 'slum_kitchen', salon_sale: 'slum_living', balcon: 'balcony', epicerie: 'grocery', magasin: 'grocery', shop: 'grocery', store: 'grocery',
   chantier: 'construction_site', construction: 'construction_site', bar: 'bar_front', chez_momo: 'bar_front', bakery: 'grocery', boulangerie: 'grocery',
+  toilettes: 'school_toilets', toilets: 'school_toilets', wc_college: 'school_toilets',
   pont: 'bridge', terrain: 'pitch', foot: 'pitch', stade: 'pitch', porche: 'front_door', porte_maison: 'front_door', perron: 'front_door',
 };
 /** Variante imposée par l'alias (ex. snow → parc enneigé, city_night → rue de nuit). */

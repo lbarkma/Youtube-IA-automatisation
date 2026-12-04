@@ -39,7 +39,13 @@ jobs:
         id: due
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+            slot="${{ inputs.slot }}"
+            # relance manuelle ou du relais : inutile de rendre 45 min si ce créneau est déjà publié aujourd'hui
+            if [ "${{ inputs.dry_run }}" != "true" ] && python3 -c "import json,sys,datetime as d;h=json.load(open('simu/ruleball_history.json'));t=d.datetime.now(d.timezone.utc).date().isoformat();sys.exit(0 if any(e.get('date')==t and str(e.get('slot'))=='$slot' for e in h['episodes']) else 1)"; then
+              echo "Créneau $slot déjà publié aujourd'hui : rien à faire." >> "$GITHUB_STEP_SUMMARY"
+              slot=none
+            fi
+            echo "slot=$slot" >> "$GITHUB_OUTPUT"
           else
             slot=$(PYTHONPATH=. python3 -m simu.ruleball --due)
             echo "Créneau dû : $slot" >> "$GITHUB_STEP_SUMMARY"

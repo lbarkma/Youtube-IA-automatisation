@@ -58,6 +58,14 @@ export const ROLES = {
   creditor: { top: 'jacket', color: '#1a1a1e', pants: '#1a1a1e', shoes: '#111', hair: 'bald', hairColor: '#1a1a1a', acc: ['chain'] },
   cashier:  { top: 'shirt', color: '#3aa85a', pants: '#2b2b33', shoes: '#222', hair: 'ponytail', hairColor: '#e8c23a', girl: true, acc: ['badge'] },
   snowplow: { top: 'jacket', color: '#f08a24', pants: '#2b2b33', shoes: '#222', hair: 'none', acc: ['hat'], hatColor: '#d8433a' },
+  // série « Tu te réveilles dans le corps de… » ép. 1 (02/12) : Lucas, 12 ans, harcelé (le héros, bleus + pansement) ;
+  // les 3 harceleurs bien distincts : Dylan le chef (survêt ROUGE, casquette noire, chaîne, plus grand), Kevin (sweat VERT, cheveux
+  // bouclés noirs), Sami (t-shirt gris, cheveux BLONDS en bataille) ; sa mère infirmière de nuit (blouse turquoise, cernes)
+  lucas:    { top: 'hoodie', color: '#5a6a8a', pants: '#2c3a5a', shoes: '#c8c8c8', hair: 'short', hairColor: '#6a4024', kid: true, thin: 0.85, bruise: true, acc: ['bandage'], skinTone: '#f6d2b0' },
+  dylan:    { top: 'jacket', color: '#c8302a', pants: '#1a1a22', shoes: '#ffffff', hair: 'short', hairColor: '#1a1a1a', acc: ['cap', 'chain'], accColor: '#1a1a1a', big: 1.12, skinTone: '#e8b890' },
+  kevin:    { top: 'hoodie', color: '#2f8a4a', pants: '#2b2b33', shoes: '#1a1a1a', hair: 'curly', hairColor: '#1a1a1a', big: 1.05, skinTone: '#c8906a' },
+  sami:     { top: 'tee', color: '#7a7a84', pants: '#3a4a6a', shoes: '#e8e8e8', hair: 'messy', hairColor: '#e8c23a', big: 0.95, skinTone: '#f8d8b8' },
+  nurse_mom:{ top: 'tee', color: '#4ab0a8', pants: '#4ab0a8', shoes: '#ffffff', hair: 'ponytail', hairColor: '#5a3218', girl: true, bags: true, acc: ['badge'], skinTone: '#f6d4b4' },
   // série « Le patron tyran » (02/12) : le patron riche (héros réincarné), son assistante, l'employé viré et sa petite fille
   ceo:      { top: 'suit', color: '#1c2236', pants: '#1c2236', shoes: '#0c0c10', hair: 'slick', hairColor: '#2a2420', templeColor: '#b8b4ae', acc: ['tie', 'gold_watch', 'pocket'], tieColor: '#8a1a2a', skinTone: '#f0c8a4' },
   assistant:{ top: 'jacket', color: '#6a2a52', pants: '#22222c', shoes: '#1a1a1a', hair: 'bun', hairColor: '#141010', girl: true, acc: ['glasses', 'pearls'], skinTone: '#d8a47a' },
@@ -109,6 +117,11 @@ function drawFace(tex, e, girl, R = {}) {
     g.fillStyle = BEIGE() ? (R.hairColor || '#3a2416') : '#ffffff'; g.save(); g.translate(cx, cy - 78 - (e.eyes === 'wide' ? 18 : 0) + (e.browY || 0));
     g.rotate(-s * ((e.brow || 0) * 0.38)); g.beginPath(); g.roundRect(-56, -10, 112, 20, 10); g.fill(); g.restore();
     if (R.bags) { g.strokeStyle = 'rgba(150,120,190,0.9)'; g.lineWidth = 7; g.lineCap = 'round'; for (const d of [50, 62]) { g.beginPath(); g.arc(cx, cy + d - 40, 44, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); } }
+    if (R.bruise && s < 0) {   // œil au beurre noir (violet) + vieux bleu jaunâtre sur la pommette
+      const gr = g.createRadialGradient(cx, cy + 6, 48, cx, cy + 6, 100); gr.addColorStop(0, 'rgba(100,40,135,0.9)'); gr.addColorStop(0.5, 'rgba(130,70,160,0.6)'); gr.addColorStop(1, 'rgba(130,70,160,0)');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy + 6, 100, 84, 0, 0, Math.PI * 2); g.ellipse(cx, cy, 58, 38, 0, 0, Math.PI * 2, true); g.fill('evenodd');
+      const g2 = g.createRadialGradient(cx - 30, cy + 110, 4, cx - 30, cy + 110, 40); g2.addColorStop(0, 'rgba(170,160,60,0.7)'); g2.addColorStop(1, 'rgba(170,160,60,0)'); g.fillStyle = g2; ell(g, cx - 30, cy + 110, 44, 30);
+    }
     if (e.blush > 0) { g.fillStyle = `rgba(255,90,140,${0.6 * e.blush})`; ell(g, cx + s * 18, cy + 64, 46, 18); }
     if (e.tears > 0) {   // larmes qui COULENT (01/12 : émotions lisibles sur un petit écran) : traînée + gouttes qui descendent
       const T = e.t || 0, len = 70 + e.tears * 60;
@@ -160,7 +173,7 @@ export function makeChar(spec, idx) {
   const root = new THREE.Group(); root.name = 'char:' + role;
   const body = new THREE.Group(); root.add(body);       // pivot global (couché, chute…)
   const hips = new THREE.Group(); hips.position.y = 0.55; body.add(hips);
-  const scale = R.baby ? 0.5 : R.kid ? 0.78 : 1; const TH = R.thin || 1;
+  const scale = R.baby ? 0.5 : R.kid ? 0.78 : (R.big || 1); const TH = R.thin || 1;
   root.scale.setScalar(scale);
 
   // jambes : cuisse + tibia + chaussure
@@ -271,6 +284,7 @@ export function makeChar(spec, idx) {
     if (a === 'stubble') { const st = basic('#2c2420'); for (let k = 0; k < 160; k++) { const th = 2.1 + (k % 9) / 9 * 0.8, ph = (k * 0.618) % 1 * 2.3 - 1.15 + Math.PI / 2; mesh(sph(0.017, 4, 3), st, head, [Math.cos(ph) * Math.sin(th) * 1.01, Math.cos(th) * 1.01, Math.sin(ph) * Math.sin(th) * 1.01]); } }
     if (a === 'chain') { const cm = toon('#e8c23a', { ov: false }); }
     if (a === 'antenna') { mesh(cyl(0.04, 0.04, 0.6), toon('#ccc'), head, [0, 1.25, 0]); mesh(sph(0.12), basic('#ff4a4a'), head, [0, 1.58, 0]); }
+    if (a === 'bandage') { const bm = toon('#f0c8a0', { ov: false }); const b = mesh(box(0.55, 0.16, 0.06, 0.05), bm, head, [0.38, 0.62, 0.72], [0, 0.45, -0.35]); mesh(box(0.18, 0.12, 0.065, 0.03), toon('#f8e8d8', { ov: false }), b, [0, 0, 0.01]); }
     if (a === 'party_hat') mesh(new THREE.ConeGeometry(0.3, 0.75, 20), charMat('#f0c23a'), head, [0.55, 1.05, 0.1], [0, 0, -0.5]);
   }
   if (spec.hat === 'party') mesh(new THREE.ConeGeometry(0.3, 0.75, 20), charMat('#f0c23a'), head, [0.55, 1.05, 0.1], [0, 0, -0.5]);

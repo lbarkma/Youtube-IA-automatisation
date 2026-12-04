@@ -2,7 +2,7 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # 2 Shorts par jour (choix de Bryan, 30/11), publiés automatiquement vers 12h et 18h (Paris). GitHub saute
+    # Short automatique de midi (Paris) ; 18h = séries faites à la main (03/12). GitHub saute
     # parfois ses tâches programmées : 3 créneaux de secours par Short (11h13/11h43/12h13 puis 17h13/17h43/18h13
     # à Paris en hiver) ; le job « verifier » empêche de faire 2 Shorts dans le même créneau.
     # La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, samedi).
@@ -10,9 +10,9 @@ on:
     - cron: "13 10 * * *"
     - cron: "43 10 * * *"
     - cron: "13 11 * * *"
-    - cron: "13 16 * * *"
-    - cron: "43 16 * * *"
-    - cron: "13 17 * * *"
+    # 03/12 : le créneau de 18h est réservé aux séries faites à la main (« Le monstre », « Tu te réveilles dans le corps de… ») :
+    # plus de Short automatique le soir. Les crons GitHub de ce dépôt ne partent plus de façon fiable : ifstorm-relais.yml
+    # lance ce workflow chaque jour à 10h13 UTC (Short auto de midi).
   workflow_dispatch:
     inputs:
       question:

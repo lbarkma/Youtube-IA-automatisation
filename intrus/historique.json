@@ -27,6 +27,50 @@
     "mushroom",
     "rocket"
    ]
+  },
+  {
+   "ep": 3,
+   "date": "2026-12-03",
+   "seed": 3007,
+   "video_id": "tVj50sgFA9k",
+   "title": "Find The Different One In 5 Seconds! #3",
+   "objects": [
+    "cupcake",
+    "star",
+    "house",
+    "cat",
+    "smiley"
+   ]
+  },
+  {
+   "ep": 4,
+   "date": "2026-12-04",
+   "slot": 11,
+   "seed": 4007,
+   "video_id": "fgMG1BhTg18",
+   "title": "Can You Beat Level 5? Find The Odd One #4",
+   "objects": [
+    "clock",
+    "fish",
+    "rocket",
+    "apple",
+    "mushroom"
+   ]
+  },
+  {
+   "ep": 5,
+   "date": "2026-12-04",
+   "slot": 17,
+   "seed": 5007,
+   "video_id": "ePMVoKH8fAw",
+   "title": "Level 5 Broke My Brain! Spot The Odd One #5",
+   "objects": [
+    "star",
+    "house",
+    "umbrella",
+    "cupcake",
+    "smiley"
+   ]
   }
  ]
 }

@@ -1,11 +1,11 @@
-name: Odd Hunt quotidien (1 Short/jour)
+name: Odd Hunt quotidien (2 Shorts/jour)
 
-# 3e chaîne « Odd Hunt » : un Short « Find the odd one out » par jour, publié vers 18 h (Paris).
-# Les crons de ce dépôt arrivent en retard ou pas du tout : on vérifie toutes les 20 min entre 17 h et
-# 21 h UTC et c'est l'heure réelle + l'historique (intrus/historique.json) qui décident (une fois par jour).
+# 3e chaîne « Odd Hunt » : deux Shorts « Find the odd one out » par jour, vers 12 h et 18 h (Paris).
+# Les crons de ce dépôt arrivent en retard ou pas du tout : on vérifie toutes les 20 min après 11 h et
+# 17 h UTC et c'est l'heure réelle + l'historique (intrus/historique.json) qui décident (une fois par créneau).
 on:
   schedule:
-    - cron: "*/20 17-20 * * *"
+    - cron: "*/20 11-14,17-20 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

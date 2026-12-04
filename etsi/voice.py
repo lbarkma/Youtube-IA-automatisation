@@ -146,6 +146,12 @@ EMOTIONS = {
                            "en": "She whispers, exhausted, her voice breaking, close to tears:"}},
     "peur": {"stability": 0.4, "style": 0.3, "speed": 0.95,
              "context": {"fr": "Elle chuchote, terrifiée, la voix tremblante :", "en": "She whispers, terrified, her voice trembling:"}},
+    # 02/12 (série « Tu te réveilles dans le corps de… ») : harceleur qui menace à voix basse ; mère épuisée mais tendre
+    "menace": {"stability": 0.45, "style": 0.45, "speed": 0.95,
+               "context": {"fr": "Il ricane, menaçant, à voix basse, sûr de lui :", "en": "He sneers, threatening, in a low cocky voice:"}},
+    "doux": {"stability": 0.6, "style": 0.15, "speed": 0.92,
+             "context": {"fr": "Elle demande doucement, épuisée après sa nuit de travail, pleine de tendresse :",
+                         "en": "She asks softly, exhausted after her night shift, full of tenderness:"}},
     # série « Le patron tyran » (02/12) : assistante glaciale, employé viré à bout, rire amer
     "froid": {"stability": 0.7, "style": 0.15, "speed": 0.95,
               "context": {"fr": "Elle dit d'une voix glaciale, sèche, pleine de mépris :", "en": "She says in an icy, curt voice, full of contempt:"}},

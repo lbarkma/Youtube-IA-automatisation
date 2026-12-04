@@ -110,6 +110,7 @@ def search(episode: int, out: Path, py: str, tries: int = 5) -> dict:
 RES = 540
 SAMPLES = 12
 TAIL = 40  # images gardées après l'arrêt de l'objet
+TEASER = 36  # images de l'aperçu d'ouverture (1,2 s)
 
 
 def seg_frames(plan: dict, soft: int) -> int:
@@ -181,9 +182,10 @@ def pad(total: float) -> np.ndarray:
 
 
 def build_audio(plan: dict, segs: list[tuple[int, int, int]], path: Path) -> None:
-    """segs = [(niveau, image de début dans la vidéo, nombre d'images)]."""
+    """segs = [(niveau, image de début dans la vidéo, nombre d'images[, décalage dans le rendu])].
+    Un segment avec décalage est l'aperçu d'ouverture (pas de cloche de fin)."""
     import wave
-    total = sum(n for _, _, n in segs) / FPS + 0.3
+    total = sum(s[2] for s in segs) / FPS + 0.3
     buf = pad(total)
 
     def add(sig, t0):
@@ -194,13 +196,18 @@ def build_audio(plan: dict, segs: list[tuple[int, int, int]], path: Path) -> Non
 
     hits = plan["hits"]
     n_st = len(plan["stages"])
-    for soft, start, n in segs:
+    for seg in segs:
+        soft, start, n = seg[:3]
+        off = seg[3] if len(seg) > 3 else None
         last = -1.0
         for f, st in hits.get(str(soft), hits.get(soft, [])):
-            if f > n or f / FPS - last < 0.12:
+            f -= off or 0
+            if f < 0 or f > n or f / FPS - last < 0.12:
                 continue
             add(squish(st, soft), (start + f) / FPS)
             last = f / FPS
+        if off is not None:
+            continue
         o = plan["outcomes"][str(soft)] if str(soft) in plan["outcomes"] else plan["outcomes"][soft]
         t_end = (start + min(n - 1, o["stop"])) / FPS
         if o["passed"] >= n_st:
@@ -217,19 +224,36 @@ def build_audio(plan: dict, segs: list[tuple[int, int, int]], path: Path) -> Non
 
 # ---------------------------------------------------------------- assemblage
 
-def overlay_png(text: str, path: Path, size=(1080, 1920)) -> None:
-    """Accroche des 2,5 premières secondes, sur deux lignes, sous le parcours."""
-    from PIL import Image, ImageDraw, ImageFont
-    im = Image.new("RGBA", size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    font = None
+def _font(px):
+    from PIL import ImageFont
     for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "DejaVuSans-Bold.ttf"):
         try:
-            font = ImageFont.truetype(f, 70)
-            break
+            return ImageFont.truetype(f, px)
         except OSError:
             pass
-    font = font or ImageFont.load_default()
+    return ImageFont.load_default()
+
+
+def teaser_png(path: Path, size=(1080, 1920)) -> None:
+    """Grand « 0% → 100% » de l'aperçu d'ouverture (écrasement à 100 % dès la 1re image)."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    font = _font(150)
+    text = "0% → 100%"
+    w = d.textlength(text, font=font)
+    x, y = (size[0] - w) / 2, 210
+    d.rounded_rectangle((x - 40, y - 20, x + w + 40, y + 190), 40, fill=(0, 0, 0, 170))
+    d.text((x, y), text, font=font, fill=(255, 230, 90, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+    im.save(path)
+
+
+def overlay_png(text: str, path: Path, size=(1080, 1920)) -> None:
+    """Accroche des 2,5 premières secondes, sur deux lignes, sous le parcours."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    font = _font(70)
     words = text.split()
     lines = [" ".join(words[: (len(words) + 1) // 2]), " ".join(words[(len(words) + 1) // 2:])]
     y = 1500
@@ -251,7 +275,11 @@ def assemble(plan_path: Path, out: Path, hook: str = "WHICH ONE MAKES IT TO THE 
             d = json.loads(lj.read_text())
             plan["outcomes"][str(soft)] = dict(d["outcome"], stop=min(d["outcome"]["stop"], ns[soft]))
             plan["hits"][str(soft)] = d["hits"]
-    segs, start = [], 0
+    # aperçu d'ouverture : l'écrasement à 100 % dès la première image
+    top = LEVELS[-1]
+    h100 = [f for f, _ in plan["hits"].get(str(top), [])]
+    t_off = max(0, min(h100[-1] - TEASER // 2 if h100 else 40, ns[top] - TEASER))  # dernier contact : objet déjà écrasé
+    segs, start = [(top, 0, TEASER, t_off)], TEASER
     for soft in LEVELS:
         n = ns[soft]
         if not (out / f"lvl{soft}.mp4").exists():
@@ -260,18 +288,23 @@ def assemble(plan_path: Path, out: Path, hook: str = "WHICH ONE MAKES IT TO THE 
         start += n
     wav = out / "audio.wav"
     build_audio(plan, segs, wav)
-    ov = out / "hook.png"
+    ov, tz = out / "hook.png", out / "teaser.png"
     overlay_png(hook, ov)
+    teaser_png(tz)
     video = out / "short.mp4"
     inputs, parts = [], []
-    for i, (soft, _, n) in enumerate(segs):
+    for i, seg in enumerate(segs):
+        soft, _, n = seg[:3]
+        off = seg[3] if len(seg) > 3 else 0
         inputs += ["-i", str(out / f"lvl{soft}.mp4")]
-        parts.append(f"[{i}:v]trim=end_frame={n},setpts=PTS-STARTPTS,fps={FPS},format=yuv420p[s{i}]")
+        parts.append(f"[{i}:v]trim=start_frame={off}:end_frame={off + n},setpts=PTS-STARTPTS,fps={FPS},format=yuv420p[s{i}]")
     k = len(segs)
+    t0 = TEASER / FPS
     fc = ";".join(parts) + ";" + "".join(f"[s{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[c];" \
-        + f"[c][{k}:v]overlay=enable='lt(t,2.5)'[v]"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-i", str(ov), "-i", str(wav),
-                    "-filter_complex", fc, "-map", "[v]", "-map", f"{k + 1}:a", "-c:v", "libx264", "-preset", "medium",
+        + f"[c][{k + 1}:v]overlay=enable='lt(t,{t0:.3f})'[c2];" \
+        + f"[c2][{k}:v]overlay=enable='between(t,{t0:.3f},{t0 + 2.2:.3f})'[v]"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-i", str(ov), "-i", str(tz), "-i", str(wav),
+                    "-filter_complex", fc, "-map", "[v]", "-map", f"{k + 2}:a", "-c:v", "libx264", "-preset", "medium",
                     "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                     "-af", "loudnorm=I=-14:TP=-1.5", "-shortest", str(video)], check=True)
     return video
