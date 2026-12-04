@@ -378,7 +378,7 @@
      "tag": "JOUR 6 · 2 532 €"
     },
     {
-     "says": "Le chantier à l'aube",
+     "says": "cinq",
      "bg": "construction_site",
      "framing": "wide",
      "chars": [
@@ -584,7 +584,7 @@
      "tag": "DEMAIN 10h · 2 332 €"
     },
     {
-     "says": "Karim revient",
+     "says": "Et demain",
      "bg": "slum_entry_empty",
      "framing": "medium",
      "chars": [
@@ -650,6 +650,20 @@
      "chars": [],
      "big": "1 000 €",
      "tag": "DEMAIN 10h · 2 332 €"
+    },
+    {
+     "says": "Pas de questions",
+     "bg": "bar_front",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "barfly",
+       "action": "whisper"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "DEMAIN 10h · 2 332 €"
     }
    ],
    "keywords": [
@@ -699,20 +713,15 @@
      "chars": [
       {
        "role": "wreck_clean",
-       "action": "idle",
-       "pos": "left"
-      },
-      {
-       "role": "poor_mom",
-       "action": "sleep",
-       "pos": "right"
+       "action": "think",
+       "pos": "center",
+       "holding": "phone"
       }
      ],
      "thought": "?",
      "camera": "zoom_out",
      "mood": "night",
-     "tag": "DEMAIN 10h · 2 332 €",
-     "focus": 0
+     "tag": "DEMAIN 10h · 2 332 €"
     }
    ],
    "keywords": [
