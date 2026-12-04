@@ -64,6 +64,10 @@ export const ROLES = {
   // longue « perdus dans la forêt » (03/12) : Inès, la crush sportive (queue de cheval, veste de rando, sac à dos)
   ines:     { top: 'jacket', color: '#2f8a6a', pants: '#2a2f45', shoes: '#c8502a', hair: 'ponytail', hairColor: '#4a2a18', girl: true, acc: ['backpack'], skinTone: '#e8bc94' },
   lina:     { top: 'tee', color: '#9a7ae8', pants: '#e87aa8', shoes: '#ffffff', hair: 'curly', hairColor: '#2a1810', girl: true, kid: true, acc: ['bows'], accColor: '#f2c12e', skinTone: '#e8b890' },
+  // série « Le pire petit-fils » (03/12) : Théo, 20 ans (le héros réincarné : sweat bordeaux, jogging gris, casquette blanche, chaîne en or),
+  // mamie Jeanne (gilet bleu passé, chignon blanc, lunettes, amaigrie, gilet troué)
+  theo:     { top: 'hoodie', color: '#9a1f2e', pants: '#6a6a74', shoes: '#f4f4f4', hair: 'short', hairColor: '#2a1d14', acc: ['cap', 'chain', 'stubble'], accColor: '#f2f2f2', skinTone: '#f0c8a4' },
+  jeanne:   { top: 'cardigan', color: '#7a8ab8', pants: '#5a4a5a', shoes: '#3a2a2a', hair: 'bun', hairColor: '#eeeef2', girl: true, thin: 0.8, holes: true, acc: ['glasses'], skinTone: '#f6dcc6' },
 };
 export function roleDef(role) {
   let r = ROLES[role] || ROLES.boy; let n = 0;   // rôle inconnu : passant neutre (listé « à ajouter »)
