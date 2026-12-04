@@ -1,0 +1,30 @@
+{
+ "seed": 15030,
+ "countries": [
+  "ITALY",
+  "COLOMBIA",
+  "GERMANY",
+  "PORTUGAL",
+  "UKRAINE",
+  "MOROCCO",
+  "PAKISTAN",
+  "FRANCE",
+  "POLAND",
+  "PERU"
+ ],
+ "winner": "PERU",
+ "order": [
+  "POLAND",
+  "UKRAINE",
+  "ITALY",
+  "PAKISTAN",
+  "COLOMBIA",
+  "GERMANY",
+  "FRANCE",
+  "PORTUGAL",
+  "MOROCCO"
+ ],
+ "end_t": 33.5,
+ "score": 2.13,
+ "episode": 15
+}
