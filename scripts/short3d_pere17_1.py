@@ -41,7 +41,7 @@ scenes = [
         S("Dégage de ma chambre", "bedroom", "wide", [PAPA("point", pos="left"), ME("shield", pos="right")], focus=0, camera="shake", tag=H6),
     ], ["ton père", "dix-sept ans"]),
     ("Cette date, tu la connais par cœur. Ce soir, la voiture de Kevin finit dans un poteau. Et ton père ne rejouera plus jamais au foot.", [
-        S("Cette date", "bedroom", "insert", [], items=BIG("calendar"), camera="zoom_in", tag=H6),
+        S("Cette date", "bedroom", "insert", [], items=[{"name": "calendar", "place": "big", "label": "14 JUIN"}], camera="zoom_in", tag=H6),
         S("la voiture de Kevin", "city_night", "wide", [], items=[{"name": "car", "place": "ground"}], sfx=["impact"], camera="shake", mood="night", tag=H6),
         S("plus jamais au foot", "pitch", "wide", [PAPA("sad", pos="center")], items=[{"name": "football", "place": "ground"}], camera="zoom_in", mood="gloomy", tag=H6),
     ], ["par cœur", "poteau", "plus jamais"]),
