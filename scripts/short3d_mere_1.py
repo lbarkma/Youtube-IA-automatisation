@@ -7,7 +7,7 @@ rendez-vous est demain 7 h et sa garde de nuit finit à 8 h. Fin : elle part tra
 l'en empêches ? ».
 Règles de Bryan : action dès l'image 1, enjeu visible en permanence (compte à rebours), chaque phrase illustrée, voix
 adaptée et émotion par réplique (maman = [FA:doux]), vrais bruitages, fin suspense + question + abonnement.
-Toi = enzo (sweat bleu canard), ta mère = nurse_mom (aide-soignante, tenue turquoise, cernes)."""
+Toi = enzo (sweat violet), ta mère = nurse_mom (aide-soignante, tenue turquoise, cernes)."""
 import json
 import sys
 from pathlib import Path
@@ -38,21 +38,21 @@ scenes = [
     ("On frappe. « [FA:doux] Mon cœur, je t'ai fait ton petit-déj avant de partir. » Il y a un an, tu lui avais claqué la porte au nez.", [
         S("On frappe", "bedroom", "wide", [MAMAN("idle", pos="left", holding="plate_eggs"), ME("idle", pos="right")], focus=0, sfx=["knock"], tag=AN),
         S("ton petit-déj", "bedroom", "insert", [], items=BIG("plate_eggs"), camera="zoom_in", tag=AN),
-        S("claqué la porte au nez", "hallway", "medium", [MAMAN("sad", pos="center")], sfx=["door"], mood="gloomy", camera="zoom_in", tag=AN),
+        S("claqué la porte au nez", "living_room", "medium", [MAMAN("sad", pos="center")], sfx=["door"], mood="gloomy", camera="zoom_in", tag=AN),
     ], ["Mon cœur", "claqué la porte"]),
     ("Ce matin, tu la serres dans tes bras. Elle ne bouge plus. Ça fait trois ans que tu ne l'as pas touchée.", [
-        S("tu la serres", "bedroom", "wide", [MAMAN("hug", pos="left"), ME("hug", pos="right")], mood="warm", camera="zoom_in", tag=AN),
+        S("tu la serres", "bedroom", "medium", [MAMAN("hug", pos="left"), ME("hug", pos="right")], mood="warm", camera="zoom_in", tag=AN),
         S("Elle ne bouge plus", "bedroom", "closeup", [MAMAN("shock")], fx=["exclamation"], mood="warm", tag=AN),
         S("trois ans", "black", "wide", [], big="3 ANS", sfx=["heartbeat"], tag=AN),
     ], ["dans tes bras", "trois ans"]),
     ("Sur ton téléphone : quarante-sept messages d'elle. Tu n'en as jamais ouvert un seul.", [
         S("Sur ton téléphone", "bedroom", "medium", [ME("phone", pos="center", holding="phone")], sfx=["notif"], tag=AN),
-        S("quarante-sept messages", "black", "insert", [], items=BIG("phone_notes"), camera="zoom_in", tag=AN),
+        S("quarante-sept messages", "black", "insert", [], items=BIG("phone_mom"), camera="zoom_in", tag=AN),
         S("jamais ouvert", "bedroom", "closeup", [ME("cry")], mood="gloomy", tag=AN),
     ], ["quarante-sept", "jamais"]),
     ("Dans la cuisine, une lettre de l'hôpital, cachée sous le sucrier : prise de sang à faire en urgence.", [
         S("Dans la cuisine", "kitchen", "wide", [ME("look_around", pos="center")], camera="pan_left", tag=AN),
-        S("une lettre de l'hôpital", "kitchen", "insert", [], items=BIG("red_letter"), camera="zoom_in", sfx=["rustle"], tag=AN),
+        S("une lettre de l'hôpital", "kitchen", "insert", [], items=BIG("hospital_letter"), camera="zoom_in", sfx=["rustle"], tag=AN),
         S("en urgence", "black", "wide", [], big="URGENT", sfx=["heartbeat"], tag=AN),
     ], ["lettre de l'hôpital", "urgence"]),
     ("Ce qu'ils trouveront dans un an, tu le sais. Mais aujourd'hui… ça se soigne encore.", [
@@ -62,7 +62,7 @@ scenes = [
     ("« Maman, demain matin, tu vas faire cette prise de sang. » « [FA:triste] Pas le temps, mon cœur. Je fais la nuit, sinon on paie pas le loyer. »", [
         S("Maman, demain matin", "kitchen", "wide", [MAMAN("tired", pos="left"), ME("point", pos="right")], focus=1, tag=RDV14),
         S("Pas le temps", "kitchen", "closeup", [MAMAN("tired")], tag=RDV14),
-        S("le loyer", "kitchen", "insert", [], items=BIG("eviction_notice"), camera="zoom_in", tag=RDV14),
+        S("le loyer", "kitchen", "insert", [], items=BIG("red_letter"), camera="zoom_in", tag=RDV14),
     ], ["prise de sang", "loyer"]),
     ("Le rendez-vous est demain, sept heures. Sa garde de nuit finit à huit heures.", [
         S("Le rendez-vous", "kitchen", "insert", [], items=BIG("clock"), camera="zoom_in", sfx=["tick"], tag=RDV12),
@@ -74,15 +74,15 @@ scenes = [
         S("trois mois", "black", "wide", [], big="3 MOIS", sfx=["heartbeat"], tag=RDV12),
     ], ["trois mois", "trop tard"]),
     ("Le soir, elle enfile sa blouse et prend son sac. Elle t'embrasse sur le front. Elle va partir.", [
-        S("elle enfile sa blouse", "hallway", "medium", [MAMAN("pack", pos="center", holding="duffel_bag")], mood="night", tag=RDV10),
-        S("Elle t'embrasse", "hallway", "wide", [MAMAN("comfort", pos="left"), ME("sad", pos="right")], focus=0, mood="night", tag=RDV10),
+        S("elle enfile sa blouse", "living_room", "medium", [MAMAN("pack", pos="center", holding="duffel_bag")], mood="night", tag=RDV10),
+        S("Elle t'embrasse", "living_room", "wide", [MAMAN("comfort", pos="left"), ME("sad", pos="right")], focus=0, mood="night", tag=RDV10),
         S("Elle va partir", "front_door", "wide", [MAMAN("walk", pos="center", move="exit_left")], sfx=["door"], mood="night", tag=RDV10),
     ], ["blouse", "partir"]),
     ("Tu la laisses partir… ou tu l'en empêches, quitte à ce qu'elle te déteste ? Dis-moi en commentaire. Abonne-toi, la partie deux arrive.", [
-        S("Tu la laisses partir", "hallway", "medium", [ME("think", pos="center")], thought="?", camera="zoom_in", mood="night", tag=RDV10),
+        S("Tu la laisses partir", "living_room", "medium", [ME("think", pos="center")], thought="?", camera="zoom_in", mood="night", tag=RDV10),
         S("ou tu l'en empêches", "front_door", "wide", [MAMAN("idle", pos="left"), ME("shield", pos="right")], focus=1, mood="night", tag=RDV10),
         S("Dis-moi en commentaire", "front_door", "closeup", [MAMAN("tired")], camera="zoom_in", mood="night", tag=RDV10),
-        S("Abonne-toi", "hallway", "wide", [ME("think", pos="center")], thought="?", camera="zoom_out", mood="night", tag=RDV10),
+        S("Abonne-toi", "living_room", "wide", [ME("think", pos="center")], thought="?", camera="zoom_out", mood="night", tag=RDV10),
     ], ["partir", "te déteste", "partie deux"]),
 ]
 

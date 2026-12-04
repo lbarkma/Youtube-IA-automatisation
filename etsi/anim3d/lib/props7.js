@@ -68,12 +68,38 @@ const lastNoteTex = () => tex('last_note', 320, 260, (c, W, H) => {
   c.fillStyle = '#d8302a'; c.font = `900 34px ${F}`; c.fillText('♥', 250, 228);
 });
 
+
+// série « Ta mère, un an avant » (04/12) : écran « Maman ❤️ » avec 47 messages non lus
+const momMsgsTex = () => tex('mom_msgs', 300, 600, (c, W, H) => {
+  c.fillStyle = '#121218'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#1e1e26'; c.fillRect(0, 0, W, 86);
+  c.fillStyle = '#e85a8a'; c.beginPath(); c.arc(40, 44, 24, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = `900 22px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M', 40, 45);
+  c.textAlign = 'left'; c.fillStyle = '#f2f2f6'; c.font = `800 24px ${F}`; c.fillText(tr('Maman ❤️', 'Mom ❤️'), 76, 44);
+  c.fillStyle = '#e8262a'; c.beginPath(); c.roundRect(214, 26, 70, 36, 18); c.fill(); c.fillStyle = '#fff'; c.font = `900 24px ${F}`; c.textAlign = 'center'; c.fillText('47', 249, 45);
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = `600 21px ${F}`;
+  const msgs = tr(['Tu rentres manger ?', 'Je t\'ai laissé une assiette', 'Bonne nuit mon cœur', 'Tu me manques', 'Réponds-moi stp ❤️'], ['Coming home for dinner?', 'I left you a plate', 'Good night sweetie', 'I miss you', 'Please answer ❤️']);
+  let y = 110; for (const m of msgs) { bubble(c, 16, y, 250, 70, '#2e2e3a'); c.fillStyle = '#f2f2f6'; wrap(c, m, 32, y + 42, 220, 26); y += 88; }
+  c.fillStyle = '#8a8a96'; c.font = `600 18px ${F}`; c.fillText(tr('Non lu', 'Unread'), 200, H - 22);
+});
+// lettre de l'hôpital : prise de sang URGENTE, jamais faite
+const hospLetterTex = () => tex('hosp_letter', 256, 360, (c, W, H) => {
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#1f6fd0'; c.fillRect(0, 0, W, 56); c.fillStyle = '#fff'; c.font = `900 30px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('+', 26, 29); c.font = `900 22px ${F}`; c.fillText(tr('HÔPITAL', 'HOSPITAL'), W / 2 + 10, 29);
+  c.fillStyle = '#1a1a22'; c.font = `800 20px ${F}`; c.fillText(tr('Prise de sang', 'Blood test'), W / 2, 96);
+  c.fillStyle = '#b8b8c0'; for (let i = 0; i < 6; i++) c.fillRect(24, 130 + i * 22, W - 48 - (i % 2) * 40, 8);
+  c.save(); c.translate(W / 2, 290); c.rotate(-0.18); c.strokeStyle = '#e8262a'; c.lineWidth = 5; c.strokeRect(-92, -26, 184, 52); c.fillStyle = '#e8262a'; c.font = `900 30px ${F}`; c.fillText(tr('URGENT', 'URGENT'), 0, 2); c.restore();
+});
+
 export const PROPS7 = {
   // dernier mot d'une mère (posé à plat ; redressé en « big »)
   last_note: (g) => {
     mesh(box(0.16, 0.002, 0.13), T('#fbf6e6', { ov: false }), g, [0, 0.001, 0]);
     mesh(new THREE.PlaneGeometry(0.16, 0.13), basic('#ffffff', { map: lastNoteTex() }), g, [0, 0.0025, 0], [-Math.PI / 2, 0, 0]);
   },
+  // téléphone : 47 messages non lus de « Maman ❤️ »
+  phone_mom: (g) => { g.userData.bigScale = 2.3; g.userData.bigSwing = 0.12; g.userData.bigDrop = 0.35; phoneBody(g); mesh(new THREE.PlaneGeometry(0.068, 0.15), glow('#ffffff', { map: momMsgsTex() }), g, [0, 0.08, 0.0068]); },
+  // lettre de l'hôpital (posée à plat ; redressée en « big »)
+  hospital_letter: (g) => { mesh(new THREE.PlaneGeometry(0.21, 0.297), basic('#fff', { map: hospLetterTex(), side: THREE.DoubleSide }), g, [0, 0.003, 0], [-Math.PI / 2, 0, 0]); mesh(box(0.215, 0.002, 0.3), T('#e8e4da'), g, [0, 0.001, 0]); },
   // téléphone : SMS de Steve (la dette de 800 €, ce soir 20h, « sinon on monte chez elle »)
   phone_debt: (g) => { g.userData.bigScale = 2.3; g.userData.bigSwing = 0.12; g.userData.bigDrop = 0.35; phoneBody(g); mesh(new THREE.PlaneGeometry(0.068, 0.15), glow('#ffffff', { map: debtTex() }), g, [0, 0.08, 0.0068]); },
   // porte-monnaie à fermoir de mamie Jeanne (brodé de fleurs), entrouvert, quelques pièces
@@ -127,7 +153,7 @@ export const PROPS7 = {
   },
 };
 export const PROP_ALIASES7 = {
-  dernier_mot: 'last_note', mot_mere: 'last_note',
+  dernier_mot: 'last_note', messages_maman: 'phone_mom', lettre_hopital: 'hospital_letter', prise_de_sang: 'hospital_letter', mot_mere: 'last_note',
   sms_dette: 'phone_debt', dette: 'phone_debt', porte_monnaie_mamie: 'granny_purse', porte_monnaie: 'granny_purse', purse: 'granny_purse',
   medicaments: 'pill_box_empty', boite_medicaments: 'pill_box_empty', pain_trempe: 'bread_water', enveloppe_papi: 'funeral_envelope',
   chaine_or: 'gold_chain', pharmacie: 'pharmacy_bag', repas: 'hot_meal', assiette_chaude: 'hot_meal',

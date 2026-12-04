@@ -73,8 +73,8 @@ export const ROLES = {
   nathan:   { top: 'hoodie', color: '#e8a21b', pants: '#2c3a5a', shoes: '#f4f4f4', hair: 'messy', hairColor: '#5a3a1e', skinTone: '#f0c8a4' },
   papa17:   { top: 'tee', color: '#1e6fd9', pants: '#f4f4f4', shoes: '#1a1a1a', hair: 'short', hairColor: '#141010', skinTone: '#ecc29c' },
   sarah:    { top: 'jacket', color: '#e87aa8', pants: '#2a2f45', shoes: '#ffffff', hair: 'long', hairColor: '#b0441e', girl: true, skinTone: '#f6d8c0' },
-  // série « Ta mère, 1 an avant » (04/12) : toi (Enzo, 16 ans : sweat bleu canard, cheveux courts châtain foncé) ; la mère = nurse_mom
-  enzo:     { top: 'hoodie', color: '#1f8a96', pants: '#22263a', shoes: '#f4f4f4', hair: 'short', hairColor: '#3a2416', skinTone: '#f0c8a4' },
+  // série « Ta mère, 1 an avant » (04/12) : toi (Enzo, 16 ans : sweat violet, cheveux courts châtain foncé) ; la mère = nurse_mom
+  enzo:     { top: 'hoodie', color: '#7a4ab8', pants: '#22263a', shoes: '#f4f4f4', hair: 'short', hairColor: '#3a2416', skinTone: '#f0c8a4' },
 };
 export function roleDef(role) {
   let r = ROLES[role] || ROLES.boy; let n = 0;   // rôle inconnu : passant neutre (listé « à ajouter »)
