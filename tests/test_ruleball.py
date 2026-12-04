@@ -91,3 +91,17 @@ def test_melodie_tournante_et_titre():
     assert "Answer:" in d and t.endswith("RuleBall Ep. 9")
     from simu.melodies import MELODIES
     assert MELODIES[m]["name"].lower() not in t.lower()  # le titre ne dévoile pas l'air
+
+
+def test_country_battle_un_seul_vainqueur_et_titres():
+    from simu import country_battle as cb
+    from simu.ruleball import country_metadata
+    c = cb.pick_countries(14, 14000)
+    assert len(set(c)) == cb.N_BALLS and all(n in cb.FLAGS for n in c)
+    r = cb.simulate(14000, c, record=False)
+    assert r.winner >= 0 and len(r.order) == cb.N_BALLS - 1
+    assert r.winner not in [i for _, i in r.order]
+    info = {"countries": c}
+    t1, d = country_metadata(info, 14, set())
+    t2, _ = country_metadata(info, 14, {t1})
+    assert t1 != t2 and len(t1) <= 100 and c[0] in d
