@@ -1,0 +1,757 @@
+{
+ "question": "Et si tu te réveillais dans le corps d'un monstre ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu t'es réveillé dans le corps d'un père alcoolique. Tu dois trois mille euros à Karim… et ce soir, tes anciens potes te tendent un verre.",
+   "shots": [
+    {
+     "says": "Tu t'es réveillé",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "trois mille euros",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "debt_notebook",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "tes anciens potes",
+     "bg": "bar_front",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "tremble",
+       "pos": "left"
+      },
+      {
+       "role": "barfly",
+       "action": "give",
+       "pos": "right",
+       "holding": "beer_glass"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €",
+     "focus": 1
+    }
+   ],
+   "keywords": [
+    "père alcoolique",
+    "trois mille euros",
+    "un verre"
+   ]
+  },
+  {
+   "narration": "Le verre touche tes lèvres. L'odeur. Ton corps tremble de partout.",
+   "shots": [
+    {
+     "says": "Le verre touche",
+     "bg": "bar_front",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "drink",
+       "holding": "beer_glass"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "Ton corps tremble",
+     "bg": "bar_front",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "tremble"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "tes lèvres",
+    "tremble"
+   ]
+  },
+  {
+   "narration": "Dans la mousse, tu revois le dessin de ta fille. Un monstre noir. Avec écrit : PAPA.",
+   "shots": [
+    {
+     "says": "Dans la mousse",
+     "bg": "bar_front",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "beer_glass",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "le dessin de ta fille",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "kid_drawing",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "dessin",
+    "PAPA"
+   ]
+  },
+  {
+   "narration": "Tu reposes le verre. Non.",
+   "shots": [
+    {
+     "says": "Tu reposes le verre",
+     "bg": "bar_front",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "place",
+       "pos": "left"
+      },
+      {
+       "role": "barfly",
+       "action": "shock",
+       "pos": "center"
+      },
+      {
+       "role": "barfly2",
+       "action": "shock",
+       "pos": "right"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €",
+     "focus": 0
+    },
+    {
+     "says": "Non",
+     "bg": "bar_front",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "strong"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "reposes",
+    "Non"
+   ]
+  },
+  {
+   "narration": "Ils éclatent de rire : « [H] Alors le monstre, t'es devenu une fillette ? »",
+   "shots": [
+    {
+     "says": "Ils éclatent de rire",
+     "bg": "bar_front",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "barfly",
+       "action": "laugh",
+       "pos": "left",
+       "holding": "beer_glass"
+      },
+      {
+       "role": "barfly2",
+       "action": "laugh",
+       "pos": "right",
+       "holding": "beer_glass"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "une fillette",
+     "bg": "bar_front",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "barfly2",
+       "action": "point",
+       "holding": "beer_glass"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "éclatent de rire",
+    "fillette"
+   ]
+  },
+  {
+   "narration": "Tu ne réponds rien. Tu rentres à pied, sous la pluie.",
+   "shots": [
+    {
+     "says": "Tu ne réponds rien",
+     "bg": "bar_front",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "walk",
+       "pos": "center",
+       "move": "enter_left"
+      }
+     ],
+     "fx": [
+      "rain"
+     ],
+     "sfx": [
+      "rain_amb"
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "sous la pluie",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "walk",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "rain"
+     ],
+     "sfx": [
+      "rain_amb"
+     ],
+     "camera": "pan_right",
+     "mood": "night",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "rentres à pied",
+    "la pluie"
+   ]
+  },
+  {
+   "narration": "Derrière la porte, la petite t'attendait. Elle te serre fort… et murmure : « [F] Tu sens pas la bière, papa. »",
+   "shots": [
+    {
+     "says": "la petite t'attendait",
+     "bg": "slum_entry",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "walk",
+       "pos": "right",
+       "move": "enter_right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "mood": "warm",
+     "tag": "JOUR 2 · 2 844 €",
+     "focus": 0
+    },
+    {
+     "says": "Elle te serre fort",
+     "bg": "slum_entry",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "hug",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "cry",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "mood": "warm",
+     "tag": "JOUR 2 · 2 844 €",
+     "focus": 1
+    },
+    {
+     "says": "Tu sens pas la bière",
+     "bg": "slum_entry",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "love"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "t'attendait",
+    "pas la bière"
+   ]
+  },
+  {
+   "narration": "Jour trois, quatre, cinq, six. Le chantier à l'aube. Les sacs de ciment. Les mains en sang.",
+   "shots": [
+    {
+     "says": "Jour trois",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "JOUR 6",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "JOUR 6 · 2 532 €"
+    },
+    {
+     "says": "Le chantier à l'aube",
+     "bg": "construction_site",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "carry",
+       "pos": "center",
+       "holding": "cement_bag"
+      }
+     ],
+     "items": [
+      {
+       "name": "cement_pile",
+       "place": "ground"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "JOUR 6 · 2 532 €"
+    },
+    {
+     "says": "Les mains en sang",
+     "bg": "construction_site",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "hands_blood",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "sunset",
+     "tag": "JOUR 6 · 2 532 €"
+    }
+   ],
+   "keywords": [
+    "chantier",
+    "en sang"
+   ]
+  },
+  {
+   "narration": "Le sixième soir, tu comptes tout. Quatre cent soixante-huit euros. Il en manque plus de deux mille.",
+   "shots": [
+    {
+     "says": "tu comptes tout",
+     "bg": "slum_kitchen_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "think",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "coins",
+       "place": "on_table"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 6 · 2 532 €"
+    },
+    {
+     "says": "Quatre cent soixante-huit",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "468 €",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "JOUR 6 · 2 532 €"
+    },
+    {
+     "says": "Il en manque",
+     "bg": "slum_kitchen_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "facepalm"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 6 · 2 532 €"
+    }
+   ],
+   "keywords": [
+    "468 €",
+    "deux mille"
+   ]
+  },
+  {
+   "narration": "Ta femme pose une enveloppe sur la table. Ses économies, cachées depuis des années.",
+   "shots": [
+    {
+     "says": "Ta femme pose",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "give",
+       "pos": "right",
+       "holding": "envelope"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "shock",
+       "pos": "left"
+      }
+     ],
+     "mood": "warm",
+     "tag": "JOUR 6 · 2 532 €",
+     "focus": 0
+    },
+    {
+     "says": "Ses économies",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "envelope",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "JOUR 6 · 2 332 €"
+    }
+   ],
+   "keywords": [
+    "une enveloppe",
+    "économies"
+   ]
+  },
+  {
+   "narration": "« [FA:triste] Deux cents euros. C'est tout ce que j'ai. Pour qu'il ne te fasse pas de mal. »",
+   "shots": [
+    {
+     "says": "Deux cents euros",
+     "bg": "slum_kitchen_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "cry"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "mood": "warm",
+     "tag": "JOUR 6 · 2 332 €"
+    },
+    {
+     "says": "Pour qu'il ne te fasse",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "comfort",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "cry",
+       "pos": "left"
+      }
+     ],
+     "mood": "warm",
+     "tag": "JOUR 6 · 2 332 €",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "Deux cents euros",
+    "pas de mal"
+   ]
+  },
+  {
+   "narration": "Toujours pas assez. Et demain, à dix heures… Karim revient avec sa batte.",
+   "shots": [
+    {
+     "says": "Toujours pas assez",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "2 332 €",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "DEMAIN 10h · 2 332 €"
+    },
+    {
+     "says": "Karim revient",
+     "bg": "slum_entry_empty",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "creditor",
+       "action": "angry",
+       "pos": "center",
+       "holding": "baseball_bat"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "DEMAIN 10h · 2 332 €"
+    }
+   ],
+   "keywords": [
+    "pas assez",
+    "sa batte"
+   ]
+  },
+  {
+   "narration": "Minuit. Ton téléphone vibre. Momo, le patron du bar : « [H] J'ai un boulot pour toi. Mille euros. Une nuit. Pas de questions. »",
+   "shots": [
+    {
+     "says": "Ton téléphone vibre",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone",
+       "place": "big"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "DEMAIN 10h · 2 332 €"
+    },
+    {
+     "says": "Momo, le patron",
+     "bg": "bar_front",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "barfly",
+       "action": "phone",
+       "pos": "center"
+      }
+     ],
+     "mood": "night",
+     "tag": "DEMAIN 10h · 2 332 €"
+    },
+    {
+     "says": "Mille euros",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "1 000 €",
+     "tag": "DEMAIN 10h · 2 332 €"
+    }
+   ],
+   "keywords": [
+    "téléphone vibre",
+    "Mille euros"
+   ]
+  },
+  {
+   "narration": "Mille euros en une nuit… ou Karim demain matin. Tu acceptes ou tu refuses ? Et vous, quel choix feriez-vous ?",
+   "shots": [
+    {
+     "says": "Mille euros en une nuit",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "think",
+       "holding": "phone"
+      }
+     ],
+     "thought": "?",
+     "mood": "night",
+     "tag": "DEMAIN 10h · 2 332 €"
+    },
+    {
+     "says": "Tu acceptes ou tu refuses",
+     "bg": "slum_bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "nervous"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "DEMAIN 10h · 2 332 €"
+    },
+    {
+     "says": "Et vous",
+     "bg": "slum_bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "poor_mom",
+       "action": "sleep",
+       "pos": "right"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_out",
+     "mood": "night",
+     "tag": "DEMAIN 10h · 2 332 €",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "une nuit",
+    "quel choix"
+   ]
+  }
+ ],
+ "youtube_title": "Le monstre, partie 4 : tu te réveilles dans le corps d'un monstre",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "réincarnation",
+  "deuxième chance",
+  "histoire",
+  "émotion",
+  "famille",
+  "partie 4",
+  "animation",
+  "ifstorm"
+ ],
+ "short_title": "Le monstre, partie 4 : 1 000 € pour une nuit… 😨 #Shorts",
+ "thumbnail_text": "1 000 €",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded night bedroom lit by a phone screen, no text.",
+ "thumbnail_other_label": "MOMO",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "slum_bedroom",
+  "framing": "medium",
+  "chars": [
+   {
+    "role": "wreck_clean",
+    "action": "think",
+    "holding": "phone"
+   }
+  ]
+ },
+ "next_episode_teaser": "la nuit de Momo"
+}
