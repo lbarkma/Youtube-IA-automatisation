@@ -1,9 +1,9 @@
-name: Odd Hunt relais (lance le Short du jour à l'heure)
+name: Odd Hunt relais (lance les Shorts du jour à l'heure)
 
 # Même mécanisme que ruleball-relais.yml : les crons GitHub de ce dépôt arrivent en retard ou pas du tout
 # (ép. 1 et 2 d'Odd Hunt lancés à la main). Ce relais attend dans un job (au plus ~5 h 20), lance
-# intrus-quotidien.yml à 17 h 02 UTC (18 h à Paris en hiver), puis se relance lui-même.
-# intrus.quotidien ne publie jamais deux fois le même jour (historique), donc un lancement en double est sans effet.
+# intrus-quotidien.yml à 11 h 02 et 17 h 02 UTC (12 h et 18 h à Paris en hiver), puis se relance lui-même.
+# intrus.quotidien ne publie jamais deux fois le même créneau (historique), donc un lancement en double est sans effet.
 # Le cron ci-dessous ne sert qu'à redémarrer la chaîne si elle s'est arrêtée.
 on:
   workflow_dispatch:
@@ -34,12 +34,12 @@ jobs:
         run: |
           python3 - <<'PY'
           import datetime as dt, json, os, subprocess, time
-          HOUR = 17  # UTC
+          HOURS = (11, 17)  # UTC
           MAX_WAIT = 5 * 3600 + 20 * 60
           now = dt.datetime.now(dt.timezone.utc)
           grace = dt.timedelta(minutes=0 if os.environ["CHAINED"] == "true" else 50)
-          cands = [dt.datetime(d.year, d.month, d.day, HOUR, 2, tzinfo=dt.timezone.utc)
-                   for d in ((now + dt.timedelta(days=k)).date() for k in (0, 1))]
+          cands = [dt.datetime(d.year, d.month, d.day, h, 2, tzinfo=dt.timezone.utc)
+                   for d in ((now + dt.timedelta(days=k)).date() for k in (0, 1)) for h in HOURS]
           t = min(c for c in cands if c > now - grace)
           wait = (t - now).total_seconds()
           print(f"Prochain créneau à {t:%Y-%m-%d %H:%M} UTC, attente {max(0, wait) / 60:.0f} min")
