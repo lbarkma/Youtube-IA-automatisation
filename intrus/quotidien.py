@@ -1,4 +1,4 @@
-"""3e chaîne « Find the odd one out » : 1 Short par jour publié automatiquement.
+"""3e chaîne « Find the odd one out » : 2 Shorts par jour (12 h et 18 h Paris) publiés automatiquement.
 
 Chaque jour : nouvel épisode (graine différente, objets différents de la veille), rendu, vérifications
 automatiques (durée, format, son, mouvement), puis envoi PUBLIC par l'API YouTube sur la chaîne de
@@ -23,7 +23,8 @@ from pathlib import Path
 HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
 CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  # Odd Hunt (@OddHuntDaily)
-PUBLISH_HOUR_UTC = 17   # 18 h à Paris (heure d'hiver), midi sur la côte Est des États-Unis
+SLOTS_UTC = (11, 17)    # 12 h et 18 h à Paris (heure d'hiver) ; 18 h = midi sur la côte Est des États-Unis
+PUBLISH_HOUR_UTC = SLOTS_UTC[-1]  # créneau des épisodes enregistrés avant le passage à 2/jour
 WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on accepte 4 h après l'heure
 
 TITLES = [  # titres « défi » : le meilleur épisode (ép. 2, 63 % regardé) = « Level 5 Is Impossible »
@@ -47,11 +48,22 @@ def save_history(h: dict) -> None:
     HISTORY.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n")
 
 
+def current_slot(now: dt.datetime) -> int:
+    """Dernier créneau commencé aujourd'hui (le premier avant son heure, pour un lancement manuel)."""
+    started = [s for s in SLOTS_UTC if s <= now.hour]
+    return started[-1] if started else SLOTS_UTC[0]
+
+
+def already_published(history: dict, now: dt.datetime) -> bool:
+    today, slot = now.date().isoformat(), current_slot(now)
+    return any(e.get("date") == today and e.get("slot", PUBLISH_HOUR_UTC) == slot for e in history["episodes"])
+
+
 def is_due(history: dict, now: dt.datetime) -> bool:
-    today = now.date().isoformat()
-    if any(e.get("date") == today for e in history["episodes"]):
+    if already_published(history, now):
         return False
-    return PUBLISH_HOUR_UTC <= now.hour < PUBLISH_HOUR_UTC + WINDOW_H
+    slot = current_slot(now)
+    return slot <= now.hour < slot + WINDOW_H
 
 
 def seed_for(episode: int) -> int:
@@ -63,7 +75,7 @@ def metadata(episode: int, ep) -> tuple[str, str]:
     names = ", ".join(lv.obj for lv in ep.levels)
     desc = ("5 levels, each one harder. Level 5 is impossible... can you beat it?\n"
             f"Today: {names}.\n\n"
-            "Comment your level and follow for a new puzzle every day!\n\n"
+            "Comment your level and follow for a new puzzle twice a day!\n\n"
             "#shorts #puzzle #oddoneout #braintest")
     return title[:100], desc
 
@@ -117,8 +129,8 @@ def main() -> int:
         print("yes" if is_due(history, now) else "no")
         return 0
     today = now.date().isoformat()
-    if not a.dry_run and any(e.get("date") == today for e in history["episodes"]):
-        summary("Épisode du jour déjà publié : rien à faire.")
+    if not a.dry_run and already_published(history, now):
+        summary("Épisode de ce créneau déjà publié : rien à faire.")
         return 0
     if not a.dry_run and not a.force and not is_due(history, now):
         summary("Hors créneau de publication : rien à faire.")
@@ -144,7 +156,7 @@ def main() -> int:
         return 0
     vid = upload(video, title, desc)
     summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
-    history["episodes"].append({"ep": episode, "date": today, "seed": seed, "video_id": vid, "title": title,
+    history["episodes"].append({"ep": episode, "date": today, "slot": current_slot(now), "seed": seed, "video_id": vid, "title": title,
                                 "objects": [lv.obj for lv in ep.levels]})
     save_history(history)
     return 0
