@@ -101,7 +101,7 @@
     },
     {
      "says": "claqué la porte au nez",
-     "bg": "hallway",
+     "bg": "living_room",
      "framing": "medium",
      "chars": [
       {
@@ -129,7 +129,7 @@
     {
      "says": "tu la serres",
      "bg": "bedroom",
-     "framing": "wide",
+     "framing": "medium",
      "chars": [
       {
        "role": "nurse_mom",
@@ -206,7 +206,7 @@
      "chars": [],
      "items": [
       {
-       "name": "phone_notes",
+       "name": "phone_mom",
        "place": "big"
       }
      ],
@@ -256,7 +256,7 @@
      "chars": [],
      "items": [
       {
-       "name": "red_letter",
+       "name": "hospital_letter",
        "place": "big"
       }
      ],
@@ -364,7 +364,7 @@
      "chars": [],
      "items": [
       {
-       "name": "eviction_notice",
+       "name": "red_letter",
        "place": "big"
       }
      ],
@@ -462,7 +462,7 @@
    "shots": [
     {
      "says": "elle enfile sa blouse",
-     "bg": "hallway",
+     "bg": "living_room",
      "framing": "medium",
      "chars": [
       {
@@ -477,7 +477,7 @@
     },
     {
      "says": "Elle t'embrasse",
-     "bg": "hallway",
+     "bg": "living_room",
      "framing": "wide",
      "chars": [
       {
@@ -524,7 +524,7 @@
    "shots": [
     {
      "says": "Tu la laisses partir",
-     "bg": "hallway",
+     "bg": "living_room",
      "framing": "medium",
      "chars": [
       {
@@ -574,7 +574,7 @@
     },
     {
      "says": "Abonne-toi",
-     "bg": "hallway",
+     "bg": "living_room",
      "framing": "wide",
      "chars": [
       {
