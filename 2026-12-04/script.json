@@ -1,0 +1,1067 @@
+{
+  "question": "Et si tu entendais toutes les pensées de ta crush ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu entendais toutes les pensées de ta crush ? Lundi, huit heures. Inès passe devant ton casier.",
+      "shots": [
+        {
+          "says": "Et si tu entendais toutes",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "cross",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 8h00 · 0 PENSÉE",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Lundi, huit heures. Inès passe",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "blush",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": "8h00"
+            }
+          ],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 8h01 · 0 PENSÉE",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "toutes les pensées",
+        "Inès"
+      ]
+    },
+    {
+      "narration": "Et dans ta tête, sa voix : « [F] Encore ce sweat turquoise… » Tu l'enlèves direct. Dessous : ton tee-shirt Pikachu.",
+      "shots": [
+        {
+          "says": "Et dans ta tête, sa",
+          "bg": "rays",
+          "framing": "extreme",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash",
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 8h01 · 1 PENSÉE",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Encore ce sweat turquoise",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "SWEAT ?",
+          "big": "",
+          "label": "",
+          "tag": "LUN 8h01 · 2 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Tu l'enlèves direct. Dessous",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "zoom_out",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "yellow",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 8h02 · 3 PENSÉES",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "turquoise",
+        "Pikachu"
+      ]
+    },
+    {
+      "narration": "En maths, elle pense : « [F] Il est mignon quand il galère. » Alors tu galères exprès. Le prof te met deux sur vingt.",
+      "shots": [
+        {
+          "says": "En maths, elle pense",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 2,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "MIGNON",
+          "big": "",
+          "label": "",
+          "tag": "LUN 10h00 · 58 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Alors tu galères exprès",
+          "bg": "school",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "blush",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat",
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 10h05 · 74 PENSÉES",
+          "sfx": [
+            "scratch"
+          ]
+        },
+        {
+          "says": "Le prof te met deux",
+          "bg": "black",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "2/20",
+          "label": "",
+          "tag": "LUN 11h00 · 212 PENSÉES",
+          "sfx": [
+            "impact"
+          ]
+        }
+      ],
+      "keywords": [
+        "mignon",
+        "exprès",
+        "deux sur vingt"
+      ]
+    },
+    {
+      "narration": "À la cantine, tu entends tout. Elle déteste les épinards. Elle a peur des pigeons. Elle adore les cookies.",
+      "shots": [
+        {
+          "says": "À la cantine, tu entends",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "pan_left",
+          "mood": "",
+          "chars": [
+            {
+              "role": "friend",
+              "action": "eat",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "eat",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 12h30 · 480 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Elle déteste les épinards",
+          "bg": "cafeteria",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 1,
+              "label": "ÉPINARDS"
+            }
+          ],
+          "fx": [],
+          "thought": "BEURK",
+          "big": "",
+          "label": "",
+          "tag": "LUN 12h31 · 495 PENSÉES",
+          "sfx": [
+            "crunch"
+          ]
+        },
+        {
+          "says": "Elle a peur des pigeons",
+          "bg": "park",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "ines",
+              "action": "scared",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bird",
+              "place": "fly_across",
+              "count": 3,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "cookie",
+          "big": "",
+          "label": "",
+          "tag": "LUN 12h33 · 530 PENSÉES",
+          "sfx": [
+            "wind"
+          ]
+        }
+      ],
+      "keywords": [
+        "épinards",
+        "pigeons",
+        "cookies"
+      ]
+    },
+    {
+      "narration": "Le lendemain, tu débarques avec quatre cookies. Elle pense : « [F] Comment il sait ça ?! » Tu souris. Trop facile.",
+      "shots": [
+        {
+          "says": "Le lendemain, tu débarques avec",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "enter_left",
+              "holding": "cookie",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cookie",
+              "place": "hand",
+              "count": 4,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "MAR 8h00 · 1 240 PENSÉES",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "Elle pense : « Comment il sait",
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "ines",
+              "action": "shock",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "cookie",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "MAR 8h01 · 1 241 PENSÉES",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "says": "Tu souris. Trop facile",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "eat",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cookie",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "confetti"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "MAR 9h00 · 1 250 PENSÉES",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "quatre cookies",
+        "Trop facile"
+      ]
+    },
+    {
+      "narration": "Mercredi, seize heures. Elle te fixe. Et tu entends : « [F] Moi aussi, j'entends les tiennes. »",
+      "shots": [
+        {
+          "says": "Mercredi, seize heures. Elle te",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": "16h00"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "MER 16h00 · 2 847 PENSÉES",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Et tu entends : « Moi",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "snap",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "MER 16h00 · 2 848 PENSÉES",
+          "sfx": [
+            "drumroll"
+          ]
+        }
+      ],
+      "keywords": [
+        "Moi aussi",
+        "les tiennes"
+      ]
+    },
+    {
+      "narration": "Ton cerveau panique. Pense pas au Pikachu. Pense pas au deux sur vingt. Trop tard. Elle éclate de rire.",
+      "shots": [
+        {
+          "says": "Ton cerveau panique. Pense pas",
+          "bg": "red_alert",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "brain",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "PIKACHU",
+          "big": "",
+          "label": "",
+          "tag": "MER 16h01 · 2 849 PENSÉES",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "says": "Pense pas au deux sur",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "2/20",
+          "big": "",
+          "label": "",
+          "tag": "MER 16h01 · 2 850 PENSÉES",
+          "sfx": [
+            "gulp"
+          ]
+        },
+        {
+          "says": "Trop tard. Elle éclate de",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "laugh",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "friend",
+              "action": "laugh",
+              "pos": "far_right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "MER 16h02 · 2 851 PENSÉES",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "panique",
+        "Trop tard"
+      ]
+    },
+    {
+      "narration": "Tu prendrais ce pouvoir ? OUI ou NON ? Parce que lundi, huit heures, Inès repasse devant ton casier.",
+      "shots": [
+        {
+          "says": "Tu prendrais ce pouvoir ?",
+          "bg": "rays",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "OUI / NON ?",
+          "tag": "LUN 7h59 · 9 998 PENSÉES",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "says": "Parce que lundi, huit heures,",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "cross",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 8h00 · 9 999 PENSÉES",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Inès repasse devant ton casier",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "blush",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": "8h00"
+            }
+          ],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "LUN 8h01 · 10 000 PENSÉES",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI ou NON",
+        "casier"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu entendais toutes les pensées de ta crush ?",
+  "youtube_description": "Un lundi matin, tu entends soudain chaque pensée de ta crush. Ses secrets, ses peurs, ce qu'elle pense de ton sweat. Tu crois avoir gagné la partie… jusqu'au retournement de mercredi. Et toi, tu prendrais ce pouvoir ? OUI ou NON en commentaire !\n\n0:00 Introduction\n\n#etsi #crush #shorts",
+  "tags": [
+    "et si",
+    "crush",
+    "lire dans les pensées",
+    "pouvoir",
+    "histoire",
+    "ado",
+    "collège",
+    "lycée",
+    "amour",
+    "telepathie",
+    "scénario",
+    "et si tu",
+    "shorts",
+    "ifstorm"
+  ],
+  "short_title": "Et si tu entendais TOUTES ses pensées ? 💘 #Shorts",
+  "thumbnail_text": "J'ENTENDS TOUT",
+  "thumbnail_thoughts": [
+    "IL EST MIGNON"
+  ],
+  "thumbnail_prompt": "Viral 'What if' YouTube thumbnail, saturated colors, school hallway with bright blue lockers in the background. On the LEFT, the hero, a teenage boy in a teal hoodie, extreme close-up, eyes wide in shock, bright red blush on his cheeks, sweat drops, hands pressed to his ears as glowing sound waves enter his head. On the RIGHT, his crush, a 15-year-old girl with long dark brown hair in a ponytail, wearing a normal cream sweater and jeans, holding books against her chest, glancing sideways with a sly little smile. One empty white thought bubble floating above the girl's head. Dramatic rim lighting, high contrast, cartoon style, no text in the image.",
+  "thumbnail_other_label": "TA CRUSH",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "static",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "ines",
+        "action": "love",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "hearts",
+      "exclamation"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu pouvais rembobiner ta journée de dix secondes ?"
+}
