@@ -71,6 +71,21 @@
     "cupcake",
     "smiley"
    ]
+  },
+  {
+   "ep": 6,
+   "date": "2026-12-05",
+   "slot": 11,
+   "seed": 6007,
+   "video_id": "oH7S-e6dlyQ",
+   "title": "I Bet You Can't Pass Level 5 #6",
+   "objects": [
+    "fish",
+    "rocket",
+    "cat",
+    "clock",
+    "mushroom"
+   ]
   }
  ]
 }
