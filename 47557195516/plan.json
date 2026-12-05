@@ -1,0 +1,30 @@
+{
+ "seed": 16037,
+ "countries": [
+  "THAILAND",
+  "CANADA",
+  "PHILIPPINES",
+  "ITALY",
+  "TURKEY",
+  "MEXICO",
+  "FRANCE",
+  "MOROCCO",
+  "NORWAY",
+  "CHILE"
+ ],
+ "winner": "PHILIPPINES",
+ "order": [
+  "MEXICO",
+  "NORWAY",
+  "ITALY",
+  "CANADA",
+  "THAILAND",
+  "MOROCCO",
+  "TURKEY",
+  "CHILE",
+  "FRANCE"
+ ],
+ "end_t": 24.9,
+ "score": 2.61,
+ "episode": 16
+}
