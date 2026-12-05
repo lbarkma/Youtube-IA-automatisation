@@ -164,6 +164,28 @@
     "POLAND",
     "PERU"
    ]
+  },
+  {
+   "ep": 16,
+   "date": "2026-12-05",
+   "slot": 2,
+   "format": "country",
+   "rule": "PHILIPPINES",
+   "seed": 16037,
+   "video_id": "9knoWNXmjeM",
+   "title": "Last Country Standing Wins 🏆",
+   "countries": [
+    "THAILAND",
+    "CANADA",
+    "PHILIPPINES",
+    "ITALY",
+    "TURKEY",
+    "MEXICO",
+    "FRANCE",
+    "MOROCCO",
+    "NORWAY",
+    "CHILE"
+   ]
   }
  ]
 }
