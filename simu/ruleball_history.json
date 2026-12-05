@@ -142,6 +142,28 @@
    "seed": 1401,
    "video_id": "_DhEJpgVHg8",
    "title": "Soft Capsule vs 4 Shrinking Holes | 0 vs 100"
+  },
+  {
+   "ep": 15,
+   "date": "2026-12-05",
+   "slot": 0,
+   "format": "country",
+   "rule": "PERU",
+   "seed": 15030,
+   "video_id": "U7YxXXcnb5s",
+   "title": "Will Your Country Make It To The End? 🌍",
+   "countries": [
+    "ITALY",
+    "COLOMBIA",
+    "GERMANY",
+    "PORTUGAL",
+    "UKRAINE",
+    "MOROCCO",
+    "PAKISTAN",
+    "FRANCE",
+    "POLAND",
+    "PERU"
+   ]
   }
  ]
 }
