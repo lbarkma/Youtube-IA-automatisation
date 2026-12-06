@@ -30,7 +30,7 @@
      "chars": [],
      "items": [
       {
-       "name": "white_van",
+       "name": "bakery_front",
        "place": "ground"
       }
      ],
@@ -41,25 +41,19 @@
     {
      "says": "Dans ton dos",
      "bg": "car",
-     "framing": "wide",
+     "framing": "medium",
      "chars": [
       {
        "role": "wreck_clean",
-       "action": "nervous",
-       "pos": "left"
-      },
-      {
-       "role": "stranger",
-       "action": "sneak",
-       "pos": "right"
+       "action": "look_around",
+       "pos": "center"
       }
      ],
      "mood": "night",
      "fx": [
       "sweat"
      ],
-     "tag": "3h12 · MOMO : 1 000 €",
-     "focus": 0
+     "tag": "3h12 · MOMO : 1 000 €"
     },
     {
      "says": "Le premier sort un",
@@ -258,13 +252,20 @@
    "shots": [
     {
      "says": "Hier, tu es mort",
-     "bg": "black",
+     "bg": "slum_bedroom",
      "framing": "wide",
-     "chars": [],
-     "big": "HIER, TU ES MORT",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "lie",
+       "pos": "center"
+      }
+     ],
+     "mood": "flashback",
      "sfx": [
       "flatline"
-     ]
+     ],
+     "camera": "zoom_in"
     },
     {
      "says": "Et ce matin",
@@ -571,7 +572,7 @@
      "tag": "LUNDI · 4,20 €"
     },
     {
-     "says": "Papa",
+     "says": "Papa. Tu es",
      "bg": "black",
      "framing": "wide",
      "chars": [],
@@ -686,7 +687,7 @@
      "chars": [],
      "items": [
       {
-       "name": "beer_fridge",
+       "name": "beer_cans",
        "place": "big"
       }
      ],
@@ -1059,7 +1060,7 @@
        "place": "big"
       }
      ],
-     "mood": "flashback",
+     "mood": "warm",
      "tag": "LUNDI · 4,20 €"
     },
     {
@@ -1410,18 +1411,11 @@
     {
      "says": "la petite dévore",
      "bg": "slum_kitchen",
-     "framing": "medium",
+     "framing": "closeup",
      "chars": [
       {
        "role": "thin_girl",
-       "action": "devour",
-       "pos": "center"
-      }
-     ],
-     "items": [
-      {
-       "name": "plate_eggs",
-       "place": "on_table"
+       "action": "devour"
       }
      ],
      "mood": "warm",
@@ -1861,7 +1855,7 @@
      "chars": [
       {
        "role": "wreck_clean",
-       "action": "sleep",
+       "action": "tired",
        "pos": "center"
       }
      ],
@@ -1908,7 +1902,7 @@
       },
       {
        "role": "wreck_clean",
-       "action": "sleep",
+       "action": "tired",
        "pos": "left"
       }
      ],
@@ -2356,12 +2350,12 @@
     {
      "says": "Le plus grand tient",
      "bg": "slum_entry",
-     "framing": "insert",
-     "chars": [],
-     "items": [
+     "framing": "medium",
+     "chars": [
       {
-       "name": "baseball_bat",
-       "place": "big"
+       "role": "creditor",
+       "action": "stern",
+       "holding": "baseball_bat"
       }
      ],
      "mood": "danger",
@@ -2684,6 +2678,20 @@
      "sfx": [
       "tick"
      ]
+    },
+    {
+     "says": "Mardi prochain",
+     "bg": "slum_entry",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "creditor",
+       "action": "angry",
+       "holding": "baseball_bat"
+      }
+     ],
+     "mood": "danger",
+     "tag": "KARIM : 7 JOURS · 3 000 €"
     },
     {
      "says": "Il frappe la batte",
@@ -3333,7 +3341,6 @@
      ],
      "mood": "night",
      "camera": "zoom_in",
-     "label": "CHEZ MOMO",
      "tag": "KARIM : 5 JOURS · 2 920 €"
     },
     {
@@ -4182,13 +4189,13 @@
     },
     {
      "says": "Tu conduis une camionnette",
-     "bg": "street",
-     "framing": "wide",
-     "chars": [],
-     "items": [
+     "bg": "car",
+     "framing": "medium",
+     "chars": [
       {
-       "name": "white_van",
-       "place": "ground"
+       "role": "wreck_clean",
+       "action": "drive",
+       "pos": "center"
       }
      ],
      "mood": "night",
@@ -4226,15 +4233,21 @@
     {
      "says": "Tu regardes la porte",
      "bg": "slum_bedroom",
-     "framing": "medium",
+     "framing": "wide",
      "chars": [
+      {
+       "role": "poor_mom",
+       "action": "sleep",
+       "pos": "right"
+      },
       {
        "role": "thin_girl",
        "action": "sleep",
-       "pos": "center"
+       "pos": "right"
       }
      ],
      "mood": "night",
+     "camera": "zoom_in",
      "tag": "MINUIT"
     },
     {
@@ -4352,12 +4365,6 @@
        "role": "thug2",
        "action": "sneak",
        "pos": "center"
-      }
-     ],
-     "items": [
-      {
-       "name": "white_van",
-       "place": "ground"
       }
      ],
      "mood": "night",
@@ -4569,17 +4576,29 @@
      "says": "Un long cri de",
      "bg": "street",
      "framing": "wide",
-     "chars": [],
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "cower",
+       "pos": "left",
+       "holding": "crowbar"
+      },
+      {
+       "role": "thug2",
+       "action": "cower",
+       "pos": "right"
+      }
+     ],
      "items": [
       {
-       "name": "white_van",
+       "name": "bakery_front",
        "place": "ground"
       }
      ],
      "sfx": [
       "horn"
      ],
-     "mood": "night",
+     "mood": "lamp",
      "camera": "shake",
      "tag": "3h12 · MOMO : 1 000 €"
     },
@@ -4601,15 +4620,16 @@
     {
      "says": "Un chien aboie",
      "bg": "street",
-     "framing": "insert",
+     "framing": "wide",
      "chars": [],
      "items": [
       {
-       "name": "dog",
-       "place": "big"
+       "name": "bakery_front",
+       "place": "ground"
       }
      ],
-     "mood": "night",
+     "mood": "lamp",
+     "camera": "zoom_out",
      "sfx": [
       "growl"
      ],
@@ -4706,11 +4726,11 @@
      "tag": "MOMO : 0 €"
     },
     {
-     "says": "Tu viens de perdre",
+     "says": "tu viens de te",
      "bg": "black",
      "framing": "wide",
      "chars": [],
-     "big": "« TU VIENS DE TE FAIRE UN ENNEMI. »",
+     "big": "UN ENNEMI",
      "sfx": [
       "impact"
      ]
@@ -5205,18 +5225,25 @@
      "says": "Une camionnette volée",
      "bg": "street",
      "framing": "wide",
-     "chars": [],
-     "items": [
+     "chars": [
       {
-       "name": "white_van",
-       "place": "ground"
+       "role": "stranger",
+       "action": "run",
+       "pos": "left"
       },
       {
-       "name": "police_van",
+       "role": "thug2",
+       "action": "run",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "bakery_front",
        "place": "ground"
       }
      ],
-     "mood": "morning",
+     "mood": "flashback",
      "camera": "pan_right",
      "tag": "10h17"
     },
@@ -5421,10 +5448,31 @@
     },
     {
      "says": "Abonne-toi",
-     "bg": "black",
+     "bg": "slum_kitchen_clean",
      "framing": "wide",
-     "chars": [],
-     "big": "ABONNE-TOI 🔔",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "hug",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "hug",
+       "pos": "center"
+      },
+      {
+       "role": "poor_mom",
+       "action": "smile",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "mood": "hope",
+     "camera": "zoom_out",
+     "label": "ABONNE-TOI 🔔 / PARTIE 5 BIENTÔT",
      "sfx": [
       "ding"
      ]
