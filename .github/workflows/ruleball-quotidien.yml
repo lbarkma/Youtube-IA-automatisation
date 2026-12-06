@@ -1,4 +1,4 @@
-name: RuleBall quotidien (2 Shorts/jour, Only 1 Country Survives)
+name: RuleBall quotidien (4 quiz/jour)
 
 # 2 créneaux par jour (heure de Paris en hiver) : 12 h et 20 h, format « Only 1 Country Survives » (simu/country_battle.py ; ancien format Soft : simu/softbody.py). L'historique (simu/ruleball_history.json) empêche toute double publication.
 on:
@@ -6,17 +6,21 @@ on:
     # Les crons GitHub de ce dépôt arrivent avec des heures de retard ou pas du tout : on vérifie toutes les
     # 20 min entre 11 h et 22 h UTC, et c'est l'heure réelle qui décide (simu.ruleball --due) : chaque créneau
     # ne part qu'entre son heure et 3 h après, une seule fois par jour.
-    - cron: "*/20 11-21 * * *"
+    - cron: "*/20 9-21 * * *"
   workflow_dispatch:
     inputs:
       slot:
-        description: "0 = 12 h, 2 = 20 h"
+        description: "0 = 10 h, 1 = 13 h, 2 = 17 h, 3 = 20 h"
         required: true
         default: "0"
       dry_run:
         description: "Rendre sans publier"
         type: boolean
         default: true
+      concept:
+        description: "forcer un concept (guess, higherlower, wouldrather, spotdiff) ; vide = rotation"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -73,7 +77,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           RULEBALL_YOUTUBE_REFRESH_TOKEN: ${{ secrets.RULEBALL_YOUTUBE_REFRESH_TOKEN }}
         run: |
-          python -u -m simu.ruleball --country --slot ${{ needs.gate.outputs.slot }} --out out/country ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+          python -u -m simu.ruleball --quiz --slot ${{ needs.gate.outputs.slot }} --out out/country ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }} ${{ (github.event_name == 'workflow_dispatch' && inputs.concept != '') && format('--concept {0}', inputs.concept) || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
