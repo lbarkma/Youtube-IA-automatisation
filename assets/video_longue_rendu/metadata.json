@@ -1,37 +1,34 @@
 {
-  "question": "Et si toi et ta crush restiez coincés 3 jours dans un ascenseur ?",
-  "title": "Et si toi et ta crush restiez coincés 3 jours dans un ascenseur ?",
-  "description": "Mercredi, 18h47 : l'ascenseur du lycée s'arrête entre deux étages. Avec toi dedans. Et avec Inès, ta crush. Pas de réseau, un pont de trois jours, quatre cookies et une musique de flûte de pan en boucle. Qui va craquer en premier ?\n\n0:00 Introduction\n0:32 JOUR 1 · 18h49\n1:04 JOUR 1 · 18h55\n1:37 JOUR 1 · 19h12\n2:10 JOUR 1 · 20h30\n2:43 JOUR 1 · 23h10\n3:15 JOUR 2 · 7h03\n3:48 JOUR 2 · 9h40\n4:19 JOUR 2 · 11h15\n4:52 JOUR 2 · 14h22\n5:21 JOUR 2 · 17h00\n5:51 JOUR 2 · 20h48\n6:21 JOUR 2 · 3h04\n6:55 JOUR 3 · 8h10\n7:30 JOUR 3 · 10h30\n8:00 JOUR 3 · 12h00\n8:31 JOUR 3 · 14h37\n9:03 JOUR 3 · 15h10\n9:33 JOUR 3 · 15h12\n10:08 JOUR 3 · 18h20\n10:39 JOUR 3 · 18h47\n11:12 LUNDI · 8h00\n\n#etsi #crush #histoire\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
+  "question": "Et si toi et ta crush étiez perdus dans la forêt ?",
+  "title": "Et si toi et ta crush étiez perdus dans la forêt ?",
+  "description": "Une sortie de classe dans les Vosges. Une course d'orientation par deux. Et le tirage au sort te met avec Inès, la fille qui ne t'a jamais dit plus de quatre mots. Un raccourci, du brouillard, un téléphone à 0 %… et trois jours pour survivre ensemble. Mais pourquoi Inès avait-elle peur qu'on vous retrouve ?\n\nEt toi, tu ferais quoi à la fin ? Dis-le en commentaire 👇\n\n0:00 Introduction\n0:31 Jour 1 · Le tirage au sort\n1:10 Jour 1 · Le raccourci\n1:43 Jour 1 · Perdus\n2:16 Jour 1 · La règle des trois\n2:54 Jour 1 · L'abri\n3:26 Nuit 1 · Le feu qui ne prend pas\n3:59 Nuit 1 · Action ou vérité\n4:35 Nuit 1 · Le sanglier\n5:11 Jour 2 · Suivre l'eau\n5:43 Jour 2 · Le carnet\n6:15 Jour 2 · L'hélicoptère\n6:49 Jour 2 · La laie\n7:23 Jour 2 · Devant elle\n7:54 Jour 2 · La cheville\n8:24 Nuit 2 · Vérité\n8:59 Nuit 2 · L'arbre\n9:29 Jour 3 · La boussole folle\n10:01 Jour 3 · L'aimant\n10:31 Jour 3 · Le secret\n11:19 Jour 3 · Ta vérité\n11:49 Jour 3 · La route\n12:16 Lundi · La lettre\n12:48 La suite\n\n#EtSi #Crush #Survie #Histoire #Ifstorm",
   "tags": [
     "et si",
-    "et si toi",
-    "coincé dans un ascenseur",
-    "ascenseur",
     "crush",
-    "ta crush",
-    "histoire animée",
-    "histoire d'amour",
-    "lycée",
-    "3 jours",
-    "scénario",
-    "storytime",
-    "animation 3D",
-    "Ifstorm"
+    "perdus dans la forêt",
+    "survie",
+    "histoire",
+    "animation",
+    "action ou vérité",
+    "boussole",
+    "ifstorm",
+    "toi et ta crush"
   ],
-  "short_title": "Et si tu restais coincé 3 jours dans un ascenseur avec ta crush ? #Shorts",
-  "short_description": "Et si toi et ta crush restiez coincés 3 jours dans un ascenseur ?\n\nLa version longue est sur la chaîne Ifstorm !\n\n#Shorts",
-  "next_episode": "Et si tu te réveillais dans le corps de ta crush ?",
+  "short_title": "Elle avait peur qu'on nous retrouve… 😨 #Shorts",
+  "short_description": "Et si toi et ta crush étiez perdus dans la forêt ?\n\nLa version longue est sur la chaîne Ifstorm !\n\n#Shorts",
+  "next_episode": "Tu dois traverser la France pour la retrouver",
   "durations": {
-    "long": 703.7,
-    "short": 79.0
+    "long": 784.5,
+    "short": 14.2
   },
   "files": {
-    "long": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-170323-et-si-toi-et-ta-crush-restiez-coinces-3/video_longue.mp4",
-    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-170323-et-si-toi-et-ta-crush-restiez-coinces-3/short.mp4",
-    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-170323-et-si-toi-et-ta-crush-restiez-coinces-3/miniature.jpg"
+    "long": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_foret/video_longue.mp4",
+    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_foret/short.mp4",
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_foret/miniature.jpg"
   },
   "dry_run": false,
   "mode": "manual",
+  "language": "fr",
   "video_id": null,
   "short_id": null,
   "status": "manual_upload"
