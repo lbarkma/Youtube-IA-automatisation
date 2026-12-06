@@ -136,9 +136,9 @@ def get_voice(cfg: Config, dry_run: bool):
 
 
 # Répliques des AUTRES personnages : « [F] texte » (fille/ado), [FA] (femme adulte), [G] (garçon/ado),
-# [H] (homme adulte), [V] (personne âgée). Le narrateur et le héros (« tu ») gardent la voix principale (Hugo).
+# [H] (homme adulte), [V] (vieil homme), [VF] (vieille femme, 03/12 : mamie Jeanne). Le narrateur et le héros (« tu ») gardent la voix principale (Hugo).
 # Émotion facultative après la balise : « [FA:triste] … » (retour de Bryan 01/12 : la mère malheureuse sonnait joyeuse).
-SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)(?::([a-zé]+))?\]\s*([^»]*?)\s*»")
+SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|VF|V)(?::([a-zé]+))?\]\s*([^»]*?)\s*»")
 # Réglages par émotion : voix plus posée, moins d'énergie, débit lent, et un contexte (previous_text) qui guide l'intonation.
 EMOTIONS = {
     "triste": {"stability": 0.55, "style": 0.1, "speed": 0.9,
@@ -168,6 +168,7 @@ CHARACTER_VOICES_BY_LANG = {
         "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
         "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
         "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
+        "VF": "EMuO6fFLrXKOryHzij6K",  # Grandma Clo : grand-mère douce et fragile (série « Le pire petit-fils »)
     },
     "en": {
         "F": "ofWwoMxOYgLntvYlQLiB",   # Lyra : jeune fille américaine (personnage animé)
@@ -175,6 +176,7 @@ CHARACTER_VOICES_BY_LANG = {
         "G": "6IwYbsNENZgAB1dtBZDp",   # Jett : jeune homme américain, énergique
         "H": "rLl4PSDTzX3VHL4wjSFI",   # Jesse : homme adulte américain, sympathique (animation)
         "V": "6sFKzaJr574YWVu4UuJF",   # Cornelius : vieil homme
+        "VF": "nyQ6Ftl3gFwx4EgtQvN1",  # Dolly : grand-mère chaleureuse
     },
 }
 DEFAULT_CHARACTER_VOICES = CHARACTER_VOICES_BY_LANG["fr"]
