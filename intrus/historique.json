@@ -101,6 +101,21 @@
     "smiley",
     "apple"
    ]
+  },
+  {
+   "ep": 8,
+   "date": "2026-12-06",
+   "slot": 11,
+   "seed": 8007,
+   "video_id": "ui67h49Zvaw",
+   "title": "Can You Spot The Odd One? Level 5 Is Impossible #8",
+   "objects": [
+    "house",
+    "clock",
+    "fish",
+    "mushroom",
+    "rocket"
+   ]
   }
  ]
 }
