@@ -42,6 +42,19 @@ def main(folder: Path, publish_at: str) -> None:
     chans = [c["id"] for c in yt.channels().list(part="id", mine=True).execute().get("items", [])]
     if IFSTORM_ID not in chans:
         raise SystemExit(f"Le jeton YOUTUBE_REFRESH_TOKEN n'est pas celui d'Ifstorm (chaînes : {chans}) : rien envoyé.")
+    old_id = (folder / "video_id.txt").read_text(encoding="utf-8").strip() if (folder / "video_id.txt").exists() else ""
+    if old_id:   # nouvelle version d'une vidéo déjà envoyée : l'ancienne reste privée, sans date de sortie
+        items = yt.videos().list(part="snippet,status", id=old_id).execute().get("items", [])
+        if items and items[0]["status"].get("privacyStatus") == "private":
+            old = items[0]
+            sn = {k: old["snippet"][k] for k in ("title", "description", "categoryId") if k in old["snippet"]}
+            sn["title"] = ("[ANCIENNE VERSION] " + sn["title"])[:100]
+            yt.videos().update(part="snippet,status", body={"id": old_id, "snippet": sn, "status": {
+                "privacyStatus": "private", "selfDeclaredMadeForKids": old["status"].get("selfDeclaredMadeForKids", False)}}).execute()
+            st = yt.videos().list(part="status", id=old_id).execute()["items"][0]["status"]
+            summary(f"Ancienne version {old_id} déprogrammée (statut : {st.get('privacyStatus')}, publishAt : {st.get('publishAt')})")
+        elif items:
+            raise SystemExit(f"L'ancienne version {old_id} est déjà {items[0]['status'].get('privacyStatus')} : rien envoyé.")
     cfg = load_config()
     body = build_body(cfg, m["title"], m["description"], m.get("tags") or [], "private")
     body["status"]["publishAt"] = publish_at
