@@ -208,6 +208,28 @@
     "BANGLADESH",
     "JAPAN"
    ]
+  },
+  {
+   "ep": 18,
+   "date": "2026-12-06",
+   "slot": 2,
+   "format": "country",
+   "rule": "NORWAY",
+   "seed": 18007,
+   "video_id": "nupvqqpP7S4",
+   "title": "Which Country Survives The Ring? 🌍",
+   "countries": [
+    "PORTUGAL",
+    "EGYPT",
+    "VIETNAM",
+    "NIGERIA",
+    "UK",
+    "POLAND",
+    "NORWAY",
+    "BANGLADESH",
+    "ITALY",
+    "CANADA"
+   ]
   }
  ]
 }
