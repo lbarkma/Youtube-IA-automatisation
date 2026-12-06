@@ -33,7 +33,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           import datetime as dt, json, os, subprocess, time
-          SLOTS = {11: 0, 19: 2}  # heures UTC (12 h et 20 h à Paris en hiver)
+          SLOTS = {9: 0, 12: 1, 16: 2, 19: 3}  # heures UTC (10 h, 13 h, 17 h, 20 h à Paris en hiver)
           MAX_WAIT = 5 * 3600 + 20 * 60
           now = dt.datetime.now(dt.timezone.utc)
           cands = []
