@@ -186,6 +186,28 @@
     "NORWAY",
     "CHILE"
    ]
+  },
+  {
+   "ep": 17,
+   "date": "2026-12-06",
+   "slot": 0,
+   "format": "country",
+   "rule": "BANGLADESH",
+   "seed": 17034,
+   "video_id": "nna2jhqKhmU",
+   "title": "Find Your Country Before It's Eliminated! 🌍",
+   "countries": [
+    "ITALY",
+    "MOROCCO",
+    "SWITZERLAND",
+    "TURKEY",
+    "USA",
+    "IRELAND",
+    "EGYPT",
+    "CHILE",
+    "BANGLADESH",
+    "JAPAN"
+   ]
   }
  ]
 }
