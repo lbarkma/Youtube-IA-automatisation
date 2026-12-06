@@ -128,6 +128,12 @@ jobs:
           if [ -n "$SCRIPT" ] && [ -z "$REPRENDRE" ]; then
             python "scripts/$SCRIPT.py" "output/$SCRIPT"
             python -m etsi run --no-upload --resume "output/$SCRIPT"
+          elif [ -n "$SCRIPT" ] && [ -n "$REPRENDRE" ]; then
+            # plans corrigés dans le script écrit à la main, mêmes narrations : les voix en cache sont réutilisées (0 crédit)
+            d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
+            rm -f "$d"/work/*_a_ajouter_moteur3d.txt "$d"/work/*_anim.spec.json
+            python "scripts/$SCRIPT.py" "$d"
+            python -m etsi run --no-upload --resume "$d"
           elif [ -n "$REPRENDRE" ] && [ -n "$REVOIR" ]; then
             d=$(python -c "import json;print(json.load(open('output/latest.json'))['run_dir'])")
             rm -f "$d"/work/*_a_ajouter_moteur3d.txt
