@@ -1,0 +1,27 @@
+{
+ "dilemmas": [
+  [
+   "Eat only pizza forever",
+   "Eat only burgers forever"
+  ],
+  [
+   "Be able to fly",
+   "Be invisible"
+  ],
+  [
+   "Be stuck in an elevator",
+   "Be stuck on a ski lift"
+  ],
+  [
+   "Have a robot butler",
+   "Have a self-driving car"
+  ],
+  [
+   "Have $1M now",
+   "Have $10K every month"
+  ]
+ ],
+ "seed": 1,
+ "episode": 19,
+ "concept": "wouldrather"
+}
