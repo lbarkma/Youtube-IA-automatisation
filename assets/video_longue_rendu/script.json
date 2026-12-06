@@ -1415,7 +1415,8 @@
      "chars": [
       {
        "role": "thin_girl",
-       "action": "devour"
+       "action": "eat",
+       "holding": "bread_loaf"
       }
      ],
      "mood": "warm",
@@ -1465,8 +1466,9 @@
       },
       {
        "role": "thin_girl",
-       "action": "eat_sit",
-       "pos": "left"
+       "action": "eat",
+       "pos": "left",
+       "holding": "bread_loaf"
       }
      ],
      "mood": "gloomy",
@@ -1630,7 +1632,7 @@
      "chars": [
       {
        "role": "wreck",
-       "action": "crouch",
+       "action": "push",
        "pos": "center",
        "holding": "mop"
       }
@@ -1966,17 +1968,17 @@
      "chars": [
       {
        "role": "wreck_clean",
-       "action": "sit",
+       "action": "idle",
        "pos": "left"
       },
       {
        "role": "poor_mom",
-       "action": "sit",
+       "action": "idle",
        "pos": "right"
       },
       {
        "role": "thin_girl",
-       "action": "sit",
+       "action": "smile",
        "pos": "center"
       }
      ],
@@ -2066,8 +2068,9 @@
      "chars": [
       {
        "role": "thin_girl",
-       "action": "eat_sit",
-       "pos": "center"
+       "action": "eat",
+       "pos": "center",
+       "holding": "tomato"
       }
      ],
      "mood": "warm",
@@ -2142,7 +2145,7 @@
      "chars": [
       {
        "role": "wreck_clean",
-       "action": "crouch",
+       "action": "push",
        "pos": "center"
       }
      ],
@@ -3259,7 +3262,7 @@
       },
       {
        "role": "wreck_clean",
-       "action": "sit",
+       "action": "tired",
        "pos": "left"
       }
      ],
@@ -3806,7 +3809,7 @@
      "chars": [
       {
        "role": "wreck_clean",
-       "action": "sleep",
+       "action": "tired",
        "pos": "center"
       }
      ],
@@ -3820,13 +3823,13 @@
      "chars": [
       {
        "role": "thin_girl",
-       "action": "place",
+       "action": "give",
        "pos": "right",
        "holding": "blanket"
       },
       {
        "role": "wreck_clean",
-       "action": "sleep",
+       "action": "tired",
        "pos": "left"
       }
      ],
@@ -4425,16 +4428,17 @@
     },
     {
      "says": "Mme Rose dort là-haut",
-     "bg": "bakery",
-     "framing": "medium",
-     "chars": [
+     "bg": "street",
+     "framing": "wide",
+     "chars": [],
+     "items": [
       {
-       "role": "grandma",
-       "action": "sleep",
-       "pos": "center"
+       "name": "bakery_front",
+       "place": "ground"
       }
      ],
-     "mood": "night",
+     "mood": "lamp",
+     "camera": "tilt_up",
      "tag": "3h12 · MOMO : 1 000 €"
     },
     {
