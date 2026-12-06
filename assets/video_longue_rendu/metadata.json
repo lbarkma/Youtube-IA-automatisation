@@ -1,30 +1,31 @@
 {
-  "question": "Et si toi et ta crush étiez perdus dans la forêt ?",
-  "title": "Et si toi et ta crush étiez perdus dans la forêt ?",
-  "description": "Une sortie de classe dans les Vosges. Une course d'orientation par deux. Et le tirage au sort te met avec Inès, la fille qui ne t'a jamais dit plus de quatre mots. Un raccourci, du brouillard, un téléphone à 0 %… et trois jours pour survivre ensemble. Mais pourquoi Inès avait-elle peur qu'on vous retrouve ?\n\nEt toi, tu ferais quoi à la fin ? Dis-le en commentaire 👇\n\n0:00 Introduction\n0:31 Jour 1 · Le tirage au sort\n1:10 Jour 1 · Le raccourci\n1:43 Jour 1 · Perdus\n2:16 Jour 1 · La règle des trois\n2:54 Jour 1 · L'abri\n3:26 Nuit 1 · Le feu qui ne prend pas\n3:59 Nuit 1 · Action ou vérité\n4:35 Nuit 1 · Le sanglier\n5:11 Jour 2 · Suivre l'eau\n5:43 Jour 2 · Le carnet\n6:15 Jour 2 · L'hélicoptère\n6:49 Jour 2 · La laie\n7:23 Jour 2 · Devant elle\n7:54 Jour 2 · La cheville\n8:24 Nuit 2 · Vérité\n8:59 Nuit 2 · L'arbre\n9:29 Jour 3 · La boussole folle\n10:01 Jour 3 · L'aimant\n10:31 Jour 3 · Le secret\n11:19 Jour 3 · Ta vérité\n11:49 Jour 3 · La route\n12:16 Lundi · La lettre\n12:48 La suite\n\n#EtSi #Crush #Survie #Histoire #Ifstorm",
+  "question": "Et si tu te réveillais dans le corps d'un monstre ?",
+  "title": "Tu te réveilles dans le corps d'un monstre (l'histoire complète + la suite)",
+  "description": "Hier, tu es mort. Ce matin, tu te réveilles dans le corps d'un père que sa femme et sa fille appellent le monstre. Un frigo vide, 4,20 € en poche, 3 000 € de dettes… et un homme avec une batte qui revient dans 7 jours. Toute l'histoire de la série « Le monstre », plus la suite inédite : la nuit où Momo t'a proposé 1 000 €.\n\nTu aurais fait quoi à la fin ? Dis-le en commentaire 👇 La partie 5 arrive bientôt.\n\n#LeMonstre #Histoire #DeuxièmeChance #Ifstorm\n\n0:00 Introduction\n0:32 Lundi · Le réveil\n0:58 Lundi · Elles ont peur\n1:28 Lundi · Le frigo vide\n2:07 Lundi · Mme Rose\n2:43 Lundi · Les œufs\n3:11 Lundi soir · Le sac\n3:35 Lundi nuit · Le grand ménage\n4:08 Mardi 6h · Elle pose le sac\n4:33 Mardi · La dernière tomate\n4:53 Mardi · Le carnet\n5:18 Mardi 10h · Karim\n5:46 Mardi 10h · La batte\n6:21 Mercredi · Le chantier\n6:51 Mercredi soir · La brioche\n7:29 Jeudi · Chez Momo\n8:03 Jeudi · Le verre\n8:31 Vendredi à lundi · Les mains en sang\n8:52 Lundi soir · L'enveloppe\n9:19 Minuit · L'offre de Momo\n9:54 Mardi 3h · La boulangerie\n10:18 Mardi 3h · Les phares\n10:45 Mardi 10h · Karim\n11:16 Mardi 10h · Nour\n11:42 Mardi 10h17 · On frappe encore\n12:07 La suite",
   "tags": [
-    "et si",
-    "crush",
-    "perdus dans la forêt",
-    "survie",
+    "le monstre",
+    "tu te réveilles dans le corps",
+    "réincarnation",
+    "deuxième chance",
     "histoire",
+    "émotion",
+    "famille",
+    "père",
     "animation",
-    "action ou vérité",
-    "boussole",
     "ifstorm",
-    "toi et ta crush"
+    "et si"
   ],
-  "short_title": "Elle avait peur qu'on nous retrouve… 😨 #Shorts",
-  "short_description": "Et si toi et ta crush étiez perdus dans la forêt ?\n\nLa version longue est sur la chaîne Ifstorm !\n\n#Shorts",
-  "next_episode": "Tu dois traverser la France pour la retrouver",
+  "short_title": "Mille euros pour attendre dans une camionnette… 😨 #Shorts",
+  "short_description": "Et si tu te réveillais dans le corps d'un monstre ?\n\nLa version longue est sur la chaîne Ifstorm !\n\n#Shorts",
+  "next_episode": "Vérité ou silence : la police t'emmène",
   "durations": {
-    "long": 784.5,
-    "short": 14.2
+    "long": 744.8,
+    "short": 11.2
   },
   "files": {
-    "long": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_foret/video_longue.mp4",
-    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_foret/short.mp4",
-    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_foret/miniature.jpg"
+    "long": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_monstre/video_longue.mp4",
+    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_monstre/short.mp4",
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_monstre/miniature.jpg"
   },
   "dry_run": false,
   "mode": "manual",
