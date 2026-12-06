@@ -116,6 +116,21 @@
     "mushroom",
     "rocket"
    ]
+  },
+  {
+   "ep": 9,
+   "date": "2026-12-06",
+   "slot": 17,
+   "seed": 9007,
+   "video_id": "p2MJYh8pxL0",
+   "title": "Level 5 Is Impossible! Find The Odd One Out #9",
+   "objects": [
+    "star",
+    "apple",
+    "smiley",
+    "cupcake",
+    "umbrella"
+   ]
   }
  ]
 }
