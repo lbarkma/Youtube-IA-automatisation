@@ -37,6 +37,8 @@ SYNTH = { # name: (duration, expression)  t=time
  'footsteps': (0.8, "sin(2*PI*90*t)*(exp(-(mod(t,0.4)*25)))*0.8"),
  'run': (0.8, "sin(2*PI*100*t)*(exp(-(mod(t,0.2)*30)))*0.8"),
  'drumroll': (1.2, "(random(0)*2-1)*0.5*(0.5+0.5*sin(2*PI*28*t))"),
+ 'siren': (3.0, "sin(2*PI*(760+200*gt(sin(2*PI*0.8*t),0))*t)*0.35*(0.6+0.4*sin(2*PI*0.4*t))"),
+ 'engine': (2.0, "(sin(2*PI*48*t)+0.6*sin(2*PI*96*t)+0.3*(random(0)*2-1))*0.35*(1+0.2*sin(2*PI*7*t))"),
  'glass': (0.6, "(sin(2*PI*3100*t)+sin(2*PI*4700*t))*0.3*exp(-t*8)+(random(0)*2-1)*exp(-t*25)*0.5"),
  'splash': (0.7, "(random(0)*2-1)*exp(-t*5)*0.8"),
  'door': (0.6, "sin(2*PI*(140+30*sin(2*PI*20*t))*t)*0.5*exp(-t*3)+sin(2*PI*60*t)*exp(-(t-0.45)*30)*gte(t,0.45)"),
