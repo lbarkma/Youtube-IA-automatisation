@@ -1,0 +1,30 @@
+{
+ "seed": 18007,
+ "countries": [
+  "PORTUGAL",
+  "EGYPT",
+  "VIETNAM",
+  "NIGERIA",
+  "UK",
+  "POLAND",
+  "NORWAY",
+  "BANGLADESH",
+  "ITALY",
+  "CANADA"
+ ],
+ "winner": "NORWAY",
+ "order": [
+  "POLAND",
+  "ITALY",
+  "NIGERIA",
+  "CANADA",
+  "EGYPT",
+  "BANGLADESH",
+  "VIETNAM",
+  "PORTUGAL",
+  "UK"
+ ],
+ "end_t": 29.2,
+ "score": 2.86,
+ "episode": 18
+}
