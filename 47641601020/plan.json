@@ -1,0 +1,30 @@
+{
+ "seed": 17034,
+ "countries": [
+  "ITALY",
+  "MOROCCO",
+  "SWITZERLAND",
+  "TURKEY",
+  "USA",
+  "IRELAND",
+  "EGYPT",
+  "CHILE",
+  "BANGLADESH",
+  "JAPAN"
+ ],
+ "winner": "BANGLADESH",
+ "order": [
+  "EGYPT",
+  "TURKEY",
+  "CHILE",
+  "IRELAND",
+  "ITALY",
+  "USA",
+  "MOROCCO",
+  "JAPAN",
+  "SWITZERLAND"
+ ],
+ "end_t": 38.5,
+ "score": 2.93,
+ "episode": 17
+}
