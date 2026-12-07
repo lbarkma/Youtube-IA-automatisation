@@ -63,6 +63,10 @@ def main(path: Path) -> None:
             yt.commentThreads().insert(part="snippet", body={"snippet": {
                 "videoId": vid, "topLevelComment": {"snippet": {"textOriginal": t["comment"]}}}}).execute()
             summary(f"{vid} : commentaire publié (à épingler dans Studio)")
+        if t.get("miniature"):
+            from googleapiclient.http import MediaFileUpload
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(t["miniature"], mimetype="image/jpeg")).execute()
+            summary(f"{vid} : miniature remplacée par {t['miniature']}")
         if t.get("deprogrammer"):
             st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
             if st.get("privacyStatus") != "private":

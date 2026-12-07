@@ -1,8 +1,3 @@
 [
- {"video_id": "yZ7ZAM4d2kY", "doit_etre": "public"},
- {"video_id": "LEKdR3Xmfao", "doit_etre": "private"},
- {"video_id": "Cbsxavqow9s", "description_prefix": "🎬 L'histoire complète + la suite inédite : https://youtu.be/yZ7ZAM4d2kY"},
- {"video_id": "D_u6S0YGvyE", "description_prefix": "🎬 L'histoire complète + la suite inédite : https://youtu.be/yZ7ZAM4d2kY"},
- {"video_id": "v4rx9TexjTk", "description_prefix": "🎬 L'histoire complète + la suite inédite : https://youtu.be/yZ7ZAM4d2kY"},
- {"video_id": "a2ZLof5t5Q8", "description_prefix": "🎬 L'histoire complète + la suite inédite : https://youtu.be/yZ7ZAM4d2kY"}
+ {"video_id": "yZ7ZAM4d2kY", "doit_etre": "public", "miniature": "assets/video_longue_rendu/miniature_ia3.jpg"}
 ]
