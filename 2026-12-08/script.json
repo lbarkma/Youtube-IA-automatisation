@@ -1,0 +1,1012 @@
+{
+  "question": "Et si tu pouvais mettre ta vie sur pause ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu pouvais mettre ta vie sur pause ? Ton réveil hurle à sept heures. Tu claques des doigts. Tout se fige.",
+      "shots": [
+        {
+          "says": "Et si tu pouvais mettre",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "jump",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 0",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Ton réveil hurle à sept",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7H00"
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 0",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "says": "Tu claques des doigts. Tout",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 1",
+          "sfx": [
+            "magic"
+          ]
+        }
+      ],
+      "keywords": [
+        "pause"
+      ]
+    },
+    {
+      "narration": "Ta mère est figée, bouche ouverte, en plein cri. Toi, tu te rendors trois heures.",
+      "shots": [
+        {
+          "says": "Ta mère est figée, bouche",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sneak",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 1",
+          "sfx": [
+            "boing"
+          ]
+        },
+        {
+          "says": "Toi, tu te rendors trois",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sleep",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7H00"
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 1",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "trois heures"
+      ]
+    },
+    {
+      "narration": "Contrôle surprise de maths. Pause. Tu copies tranquille sur le premier de la classe. Vingt sur vingt.",
+      "shots": [
+        {
+          "says": "Contrôle surprise de maths. Pause.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "paper",
+              "place": "on_desk",
+              "count": 1,
+              "label": "CONTRÔLE"
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 1",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "says": "Tu copies tranquille sur le",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sneak",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boy",
+              "action": "write",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "on_desk",
+              "count": 1,
+              "label": "20/20"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 2",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Vingt sur vingt.",
+          "bg": "school",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "pop",
+              "count": 1,
+              "label": "20/20"
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 2",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "Vingt sur vingt"
+      ]
+    },
+    {
+      "narration": "À la cantine, Sami te lance une frite. Pause. Tu la replantes dans son nez.",
+      "shots": [
+        {
+          "says": "À la cantine, Sami te",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "sami",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "fries",
+              "place": "fly_across",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 2",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Pause. Tu la replantes",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sneak",
+              "pos": "left",
+              "facing": "right",
+              "move": "approach",
+              "holding": "fries",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "sami",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 3",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "dans son nez.",
+          "bg": "cafeteria",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "sami",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 3",
+          "sfx": [
+            "boing",
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "frite"
+      ]
+    },
+    {
+      "narration": "Ta crush Inès passe. Pause. Tu répètes ta phrase cinquante fois. Tu dis : « Salut. » Elle sourit : « [F] T'as du ketchup sur le nez. »",
+      "shots": [
+        {
+          "says": "Ta crush Inès passe. Pause.",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "pan_left",
+          "mood": "",
+          "chars": [
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "cross",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "love",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 4",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Tu répètes ta phrase cinquante",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "Salut ?",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 54",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Tu dis : « Salut. »",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 54",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "ketchup"
+      ]
+    },
+    {
+      "narration": "Alors tu mets pause partout. Les devoirs. Les disputes. Les lundis.",
+      "shots": [
+        {
+          "says": "Alors tu mets pause partout.",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "book",
+              "place": "on_desk",
+              "count": 3,
+              "label": "DEVOIRS"
+            },
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 500",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Les disputes. Les lundis.",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "center",
+              "facing": "right",
+              "move": "exit_right",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 2,
+          "items": [
+            {
+              "name": "calendar",
+              "place": "wall",
+              "count": 1,
+              "label": "LUNDI"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 9 999",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "partout"
+      ]
+    },
+    {
+      "narration": "Mais un matin, ton miroir te choque. Tu as trois ans de plus que tes potes.",
+      "shots": [
+        {
+          "says": "Mais un matin, ton miroir",
+          "bg": "bathroom",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "mirror_cracked",
+              "place": "wall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 50 000",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Tu as trois ans de",
+          "bg": "black",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "+3 ANS",
+          "label": "",
+          "tag": "PAUSES : 50 000",
+          "sfx": [
+            "impact"
+          ]
+        }
+      ],
+      "keywords": [
+        "trois ans"
+      ]
+    },
+    {
+      "narration": "Ta mère te serre fort : « [FA:triste] Tu as grandi sans moi. »",
+      "shots": [
+        {
+          "says": "Ta mère te serre fort",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "hug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "hug",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 50 000",
+          "sfx": [
+            "aww"
+          ]
+        },
+        {
+          "says": "Tu as grandi sans moi.",
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "cry",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 50 000",
+          "sfx": [
+            "sad"
+          ]
+        }
+      ],
+      "keywords": [
+        "grandi"
+      ]
+    },
+    {
+      "narration": "Tu prendrais ce pouvoir ? OUI ou NON ? Réfléchis bien avant de mettre ta vie sur pause.",
+      "shots": [
+        {
+          "says": "Tu prendrais ce pouvoir ?",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7H00"
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "OUI ou NON",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 50 000",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Réfléchis bien avant de mettre",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSES : 50 001",
+          "sfx": [
+            "magic"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI ou NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu pouvais mettre ta vie sur pause ? (ça tourne mal)",
+  "youtube_description": "Un claquement de doigts, et le monde entier se fige. Tu dors trois heures de plus, tu as vingt sur vingt, tu prépares ta phrase pour ta crush. Le pouvoir parfait… jusqu'au matin où ton miroir te montre la vérité. Toi, tu le prendrais, ce pouvoir ?\n\n0:00 Introduction\n\n#etsi #pause #histoire",
+  "tags": [
+    "et si",
+    "ifstorm",
+    "mettre sa vie sur pause",
+    "arrêter le temps",
+    "pouvoir",
+    "superpouvoir",
+    "histoire",
+    "scénario",
+    "et si tu pouvais",
+    "temps figé",
+    "crush",
+    "collège",
+    "shorts",
+    "animation",
+    "dilemme"
+  ],
+  "short_title": "Et si tu mettais ta vie sur PAUSE ? ⏸️ #Shorts",
+  "thumbnail_text": "TOUT EST FIGÉ",
+  "thumbnail_thoughts": [
+    "IL A BOUGÉ ?!"
+  ],
+  "thumbnail_prompt": "Viral 'What if' YouTube thumbnail, saturated colors, close-up shot. On the LEFT, the hero, a teenager in a teal hoodie, snapping his fingers with a huge mischievous grin, wide eyes, glowing blue magic sparks around his hand. On the RIGHT, his mother, a woman in her forties with brown hair in a bun, wearing a normal cardigan and jeans, frozen mid-scream with her mouth wide open and a finger pointing, her whole body tinted icy blue with frost cracks floating in the air like time is stopped. Background: a bright morning bedroom with an alarm clock frozen in mid-air, dramatic blue light rays. One empty white thought bubble above the mother. Exaggerated emotions, bold outlines, no text in the image, family friendly.",
+  "thumbnail_other_label": "TA MÈRE",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "zoom_in",
+    "mood": "frozen",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "celebrate",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": true
+      },
+      {
+        "role": "mom",
+        "action": "angry",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "flash"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu pouvais revenir dix secondes en arrière ?"
+}
