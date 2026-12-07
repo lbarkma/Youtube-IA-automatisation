@@ -1,0 +1,30 @@
+{
+ "dossier": "assets/roblox/abs_07_annees",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPI": "GFj5Qf6cNQ3Lgp8VKBwc",
+  "GUICHET": "PSVUmed8NvS8aUA3d5oO"
+ },
+ "lignes": [
+  ["01", "NARR", "Dans cette ville, tout le monde a un compteur au-dessus de la tête. Les années qu'il te reste à vivre. Et tu peux en donner à qui tu veux."],
+  ["02", "NARR", "Le boulanger en a donné dix à sa femme, le jour de leur mariage. Le voisin en a vendu trois, pour payer sa voiture."],
+  ["03", "NARR", "Moi, j'avais soixante-huit ans au compteur. Papi Jean, lui... il lui restait un jour."],
+  ["04", "PAPI", "Un jour, c'est parfait. Juste le temps de te faire un dernier gâteau."],
+  ["05", "NARR", "J'ai couru à la mairie. Je voulais lui en donner dix. Vingt. Tout ce qu'il fallait."],
+  ["06", "GUICHET", "Désolée. Ton grand-père a signé un papier. Il refuse toutes les années qu'on lui donne."],
+  ["07", "NARR", "Je ne comprenais pas. Pourquoi est-ce qu'on refuserait de vivre ?"],
+  ["08", "NARR", "Ce soir-là, j'ai fouillé son garage. Sous son vieil établi, il y avait une boîte en fer. Et un carnet."],
+  ["09", "NARR", "Première page. La date de ma naissance. Et une seule ligne : le bébé est né avec deux ans au compteur. Je lui en donne cinq."],
+  ["10", "NARR", "Page suivante. Il a de la fièvre. Je lui en donne dix."],
+  ["11", "NARR", "Et encore. Et encore. Toute ma vie, Papi m'avait donné ses années. En cachette."],
+  ["12", "NARR", "Soixante ans. Il m'avait donné soixante ans."],
+  ["13", "NARR", "Je suis rentré en courant. Papi était dans la cuisine, avec un gâteau un peu brûlé."],
+  ["14", "NARR", "Pourquoi tu ne me l'as jamais dit ?", "brise"],
+  ["15", "PAPI", "Parce que tu me les aurais rendues. Et moi, je voulais te regarder grandir. Pas compter.", "triste"],
+  ["16", "NARR", "Son compteur affichait une heure. Alors je ne lui ai pas donné d'années. Je lui ai donné ma soirée. Toute entière."],
+  ["17", "NARR", "On a mangé le gâteau brûlé. Il m'a appris à faire un nœud de pêcheur. Il a ri comme un enfant."],
+  ["18", "NARR", "À minuit, je me suis endormi sur son épaule. Persuadé que c'était fini."],
+  ["19", "NARR", "Mais le matin, son compteur affichait un an. Quelqu'un lui en avait donné un. Et ce n'était pas moi."],
+  ["20", "NARR", "Et toi, tu donnerais combien d'années à quelqu'un que tu aimes ? Dis-le en commentaire."]
+ ]
+}
