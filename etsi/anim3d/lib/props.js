@@ -6,6 +6,9 @@ import { PROPS4, PROP_ALIASES4 } from './props4.js';
 import { PROPS5, PROP_ALIASES5 } from './props5.js';
 import { PROPS6, PROP_ALIASES6 } from './props6.js';
 import { PROPS_FOREST, PROP_ALIASES_FOREST } from './props_forest.js';
+import { PROPS_MONSTRE, PROP_ALIASES_MONSTRE } from './props_monstre.js';
+import { PROPS_MONSTRE_FILM, PROP_ALIASES_MONSTRE_FILM } from './props_monstre_film.js';
+import { PROPS_FOREST_EXTRA, PROP_ALIASES_FOREST_EXTRA } from './props_forest_extra.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -178,6 +181,9 @@ Object.assign(PROPS, PROPS4); Object.assign(PROP_ALIASES, PROP_ALIASES4);   // �
 Object.assign(PROPS, PROPS5); Object.assign(PROP_ALIASES, PROP_ALIASES5);   // « Tu te réveilles dans le corps de… » ép. 1 (02/12)
 Object.assign(PROPS, PROPS6); Object.assign(PROP_ALIASES, PROP_ALIASES6);   // série « Le patron tyran » (02/12)
 Object.assign(PROPS, PROPS_FOREST); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST);   // forêt (03/12)
+Object.assign(PROPS, PROPS_MONSTRE); Object.assign(PROP_ALIASES, PROP_ALIASES_MONSTRE);   // « Le monstre » P3 (02/12)
+Object.assign(PROPS, PROPS_MONSTRE_FILM); Object.assign(PROP_ALIASES, PROP_ALIASES_MONSTRE_FILM);   // vidéo longue « Le monstre » (06/12)
+Object.assign(PROPS, PROPS_FOREST_EXTRA); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST_EXTRA);   // vidéo longue « perdus dans la forêt » (03/12)
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */
 export function makeProp(name, label = '') {
@@ -187,3 +193,4 @@ export function makeProp(name, label = '') {
   else { PROPS.gift(g, label || name); g.userData.missing = true; }
   return g;
 }
+Object.assign(PROPS, PROPS5); Object.assign(PROP_ALIASES, PROP_ALIASES5);   // « Le monstre » partie 3 (02/12)
