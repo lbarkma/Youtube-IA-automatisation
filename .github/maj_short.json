@@ -1,5 +1,5 @@
 [
  {"video_id": "LEKdR3Xmfao",
   "title": "[ANCIENNE VERSION] Le monstre",
-  "deprogrammer": true}
+  "deprogrammer": true, "supprimer_si_programmee": true}
 ]

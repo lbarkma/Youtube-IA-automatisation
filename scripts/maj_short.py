@@ -62,11 +62,17 @@ def main(path: Path) -> None:
             st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
             if st.get("privacyStatus") != "private":
                 raise SystemExit(f"{vid} n'est pas privée ({st.get('privacyStatus')}) : pas touchée")
-            st.pop("publishAt", None)
             body_st = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable",
                                           "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+            body_st["publishAt"] = None
             yt.videos().update(part="status", body={"id": vid, "status": body_st}).execute()
             st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            if st.get("publishAt") and t.get("supprimer_si_programmee"):
+                yt.videos().delete(id=vid).execute()
+                left = yt.videos().list(part="id", id=vid).execute().get("items", [])
+                summary(f"{vid} : publication programmée impossible à retirer, vidéo privée SUPPRIMÉE"
+                        + (" (encore listée !)" if left else ""))
+                continue
             summary(f"{vid} : déprogrammée (statut {st.get('privacyStatus')}, publishAt = {st.get('publishAt', 'vide')})")
 
 
