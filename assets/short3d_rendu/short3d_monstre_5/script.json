@@ -462,13 +462,21 @@
     },
     {
      "says": "BALANCE",
-     "bg": "black",
-     "framing": "wide",
+     "bg": "front_door",
+     "framing": "insert",
      "chars": [],
-     "big": "BALANCE",
+     "items": [
+      {
+       "name": "paper",
+       "place": "big",
+       "label": "BALANCE"
+      }
+     ],
      "sfx": [
       "tick"
      ],
+     "camera": "shake",
+     "mood": "night",
      "tag": "MOMO SAIT"
     }
    ],
