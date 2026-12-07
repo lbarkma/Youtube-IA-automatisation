@@ -2,6 +2,7 @@
 
 Lancé par le workflow maj-short.yml quand .github/maj_short.json change. Format : liste de
 {"video_id": "...", "title": "...", "description_prefix": "...", "comment": "..."} (champs facultatifs sauf video_id).
+"deprogrammer": true retire la publication programmée d'une vidéo privée (elle reste privée).
 Le préfixe de description n'est ajouté qu'une fois (rien n'est fait s'il est déjà présent).
 """
 
@@ -57,6 +58,16 @@ def main(path: Path) -> None:
             yt.commentThreads().insert(part="snippet", body={"snippet": {
                 "videoId": vid, "topLevelComment": {"snippet": {"textOriginal": t["comment"]}}}}).execute()
             summary(f"{vid} : commentaire publié (à épingler dans Studio)")
+        if t.get("deprogrammer"):
+            st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            if st.get("privacyStatus") != "private":
+                raise SystemExit(f"{vid} n'est pas privée ({st.get('privacyStatus')}) : pas touchée")
+            st.pop("publishAt", None)
+            body_st = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable",
+                                          "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+            yt.videos().update(part="status", body={"id": vid, "status": body_st}).execute()
+            st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            summary(f"{vid} : déprogrammée (statut {st.get('privacyStatus')}, publishAt = {st.get('publishAt', 'vide')})")
 
 
 if __name__ == "__main__":
