@@ -1,0 +1,965 @@
+{
+  "question": "Et si tu pouvais rembobiner ta journée de dix secondes ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu pouvais rembobiner ta journée de dix secondes ? Sept heures deux. Tu renverses ton bol sur ton jean. Tu claques des doigts. Le bol est plein.",
+      "shots": [
+        {
+          "says": "Et si tu pouvais rembobiner",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "enter_left",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "idle",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "table",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · 0 CLAC",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Tu renverses ton bol",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · 0 CLAC",
+          "sfx": [
+            "splash"
+          ]
+        },
+        {
+          "says": "Tu claques des doigts.",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "idle",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · 1 CLAC",
+          "sfx": [
+            "magic"
+          ]
+        }
+      ],
+      "keywords": [
+        "rembobiner",
+        "dix secondes"
+      ]
+    },
+    {
+      "narration": "Ta mère fronce les sourcils : « [FA] Pourquoi tu souris comme ça ? » Parce que t'as dix secondes d'avance.",
+      "shots": [
+        {
+          "says": "Ta mère fronce les sourcils",
+          "bg": "kitchen",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "talk",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h03 · 1 CLAC",
+          "sfx": []
+        },
+        {
+          "says": "Parce que t'as dix",
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h03 · 1 CLAC",
+          "sfx": [
+            "sparkle"
+          ]
+        }
+      ],
+      "keywords": [
+        "d'avance"
+      ]
+    },
+    {
+      "narration": "Le bus démarre sous ton nez. Clac. Tu reviens, tu sprintes, tu montes dedans.",
+      "shots": [
+        {
+          "says": "Le bus démarre sous",
+          "bg": "street",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "run",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bus",
+              "place": "drive_across",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h40 · 1 CLAC",
+          "sfx": [
+            "horn"
+          ]
+        },
+        {
+          "says": "Clac. Tu reviens, tu",
+          "bg": "street",
+          "framing": "medium",
+          "camera": "scroll",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "run",
+              "pos": "center",
+              "facing": "right",
+              "move": "cross",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash",
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h40 · 2 CLACS",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "tu montes dedans.",
+          "bg": "bus",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "enter_left",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "driver",
+              "action": "shrug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h41 · 2 CLACS",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "Clac",
+        "sprintes"
+      ]
+    },
+    {
+      "narration": "En cours, le prof rend le contrôle. Deux sur vingt. Clac. Raté : le contrôle, c'était la semaine dernière.",
+      "shots": [
+        {
+          "says": "En cours, le prof",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "approach",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · 9 CLACS",
+          "sfx": []
+        },
+        {
+          "says": "Deux sur vingt. Clac.",
+          "bg": "school",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "on_desk",
+              "count": 1,
+              "label": "2/20"
+            }
+          ],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · 10 CLACS",
+          "sfx": [
+            "impact"
+          ]
+        },
+        {
+          "says": "Raté : le contrôle, c'était",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "friend",
+              "action": "laugh",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "shrug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h16 · 10 CLACS",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "Deux sur vingt",
+        "semaine dernière"
+      ]
+    },
+    {
+      "narration": "Dans le couloir, ta crush passe. Ta voix déraille. Clac. Tu bégaies. Clac. Troisième essai. Elle rit : « [F] T'es trop drôle, toi ! »",
+      "shots": [
+        {
+          "says": "Dans le couloir, ta",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "pan_left",
+          "mood": "",
+          "chars": [
+            {
+              "role": "girl",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "book",
+              "outfit": "yellow",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "wave",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · 19 CLACS",
+          "sfx": []
+        },
+        {
+          "says": "Ta voix déraille. Clac.",
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat",
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · 20 CLACS",
+          "sfx": [
+            "boing"
+          ]
+        },
+        {
+          "says": "Tu bégaies. Clac.",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "girl",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "book",
+              "outfit": "yellow",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · 21 CLACS",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Troisième essai. Elle rit",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "blush",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "girl",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "book",
+              "outfit": "yellow",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · 22 CLACS",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "crush",
+        "Troisième essai"
+      ]
+    },
+    {
+      "narration": "Mais chaque clac, tu le revis vraiment. Quarante-sept clacs aujourd'hui. Huit minutes en plus. Tu t'endors à vingt heures.",
+      "shots": [
+        {
+          "says": "Mais chaque clac, tu",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "tired",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": "19h50"
+            }
+          ],
+          "fx": [
+            "clock"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "19h50 · 47 CLACS",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Quarante-sept clacs aujourd'hui.",
+          "bg": "black",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "47",
+          "label": "",
+          "tag": "19h50 · 47 CLACS",
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "says": "Tu t'endors à vingt",
+          "bg": "bedroom",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sleep",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "20h00"
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "20h00 · 47 CLACS",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "Quarante-sept",
+        "vingt heures"
+      ]
+    },
+    {
+      "narration": "Ton téléphone vibre. Ta crush : « [F] On se voit demain ? » Tu le lâches. Sur ton nez. Clac.",
+      "shots": [
+        {
+          "says": "Ton téléphone vibre. Ta",
+          "bg": "bedroom",
+          "framing": "insert",
+          "camera": "shake",
+          "mood": "night",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "phone",
+              "place": "big",
+              "count": 1,
+              "label": "On se voit demain ?"
+            }
+          ],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "22h14 · 47 CLACS",
+          "sfx": [
+            "notif"
+          ]
+        },
+        {
+          "says": "Tu le lâches. Sur",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "lie",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "phone",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation",
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "22h14 · 48 CLACS",
+          "sfx": [
+            "thud",
+            "magic"
+          ]
+        }
+      ],
+      "keywords": [
+        "demain",
+        "Sur ton nez"
+      ]
+    },
+    {
+      "narration": "Tu prendrais ce pouvoir ? OUI ou NON ? Réfléchis bien, parce que si tu pouvais rembobiner…",
+      "shots": [
+        {
+          "says": "Tu prendrais ce pouvoir",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "phone",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "OUI / NON",
+          "big": "",
+          "label": "",
+          "tag": "22h15 · 48 CLACS",
+          "sfx": []
+        },
+        {
+          "says": "Réfléchis bien, parce que",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "enter_left",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "idle",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "table",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · 0 CLAC",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI",
+        "NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu pouvais rembobiner ta journée de dix secondes ?",
+  "youtube_description": "Un claquement de doigts, et tu reviens dix secondes en arrière. Le bol renversé, le bus raté, ta crush dans le couloir : tout se rattrape. Mais chaque retour en arrière, tu le revis vraiment. Jusqu'où tu irais avec ce pouvoir ? Dis-nous en commentaire : OUI ou NON ?\n\n0:00 Introduction\n\n#etsi #shorts #superpouvoir",
+  "tags": [
+    "et si",
+    "rembobiner le temps",
+    "dix secondes",
+    "superpouvoir",
+    "voyage dans le temps",
+    "histoire",
+    "crush",
+    "ado",
+    "shorts",
+    "tiktok",
+    "ifstorm",
+    "scénario",
+    "et si tu pouvais",
+    "pouvoir"
+  ],
+  "short_title": "Et si tu pouvais REMBOBINER le temps ? ⏪ #Shorts",
+  "thumbnail_text": "JE REMBOBINE",
+  "thumbnail_thoughts": [
+    "DÉJÀ VU ?"
+  ],
+  "thumbnail_prompt": "Viral 'What if' style cartoon thumbnail, saturated colors, school hallway with lockers glowing with an electric blue rewind light, motion blur streaks going backwards. On the LEFT, the hero in close-up, teal hoodie, snapping his fingers with a bright blue flash, eyes wide in exaggerated shock, sweat drops, a giant clock behind him with hands spinning backwards. On the RIGHT, a teenage girl about 15, long brown hair, wearing a cozy yellow sweater and jeans, holding a book, tilting her head, confused and slightly amused. One empty white thought bubble above the girl. Strong contrast, dramatic lighting, no text in the image.",
+  "thumbnail_other_label": "TA CRUSH",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "zoom_in",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "girl",
+        "action": "think",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "yellow",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "flash"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu pouvais mettre ta vie sur pause ?"
+}
