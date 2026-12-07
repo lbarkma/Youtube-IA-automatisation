@@ -66,7 +66,7 @@ scenes = [
     ], ["libre", "soulagement"]),
     ("Mais sur ta porte, quelqu'un a écrit en rouge : BALANCE.", [
         S("Mais sur ta porte", "front_door", "wide", [ME("shock", pos="center")], camera="zoom_in", mood="night", tag=T4),
-        S("BALANCE", "black", "wide", [], big="BALANCE", sfx=["tick"], tag=T4),
+        S("BALANCE", "front_door", "insert", [], items=[{"name": "paper", "place": "big", "label": "BALANCE"}], sfx=["tick"], camera="shake", mood="night", tag=T4),
     ], ["ta porte", "BALANCE"]),
     ("Ton téléphone vibre. Un message de Momo : « Belle famille. » Momo sait où tu habites. Il va se venger ? Dis-le en commentaire.", [
         S("Ton téléphone vibre", "slum_bedroom", "insert", [], items=[{"name": "phone", "place": "big"}], sfx=["vibrate"], camera="zoom_in", mood="night", tag=T4),

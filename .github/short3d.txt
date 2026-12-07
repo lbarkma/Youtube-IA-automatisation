@@ -1,2 +1,2 @@
 short3d_monstre_5
-# 07/12 : P5 du Monstre (suite de la longue)
+# 07/12 : P5, carton BALANCE trop large remplacé
