@@ -40,6 +40,11 @@ def main(path: Path) -> None:
         if not items or items[0]["snippet"]["channelId"] != IFSTORM_ID:
             raise SystemExit(f"{vid} introuvable sur Ifstorm")
         sn = items[0]["snippet"]
+        if t.get("doit_etre"):
+            st = yt.videos().list(part="status,statistics", id=vid).execute()["items"][0]
+            summary(f"{vid} : statut {st['status'].get('privacyStatus')}, {st.get('statistics', {}).get('viewCount', '?')} vues")
+            if st["status"].get("privacyStatus") != t["doit_etre"]:
+                raise SystemExit(f"{vid} n'est pas {t['doit_etre']} : arrêt, rien d'autre modifié.")
         body = {k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage",
                                    "defaultAudioLanguage") if k in sn}
         changed = False
