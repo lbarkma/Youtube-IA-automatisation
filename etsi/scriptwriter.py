@@ -160,8 +160,10 @@ short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, 
   noir dans les 2 premières short_scenes) ; le titre « Et si… » est incrusté automatiquement par-dessus ;
 - un COMPTEUR VISIBLE qui monte pendant toute la vidéo dans le `tag` de chaque plan (heure « 7h02 » → « 23h59 »,
   « JOUR 1 » → « JOUR 30 », pensées entendues, euros gagnés…) : on reste pour voir où il s'arrête ;
-- une vraie histoire vécue par « tu » (toi + ton pouvoir, ou toi + ta crush) : situations du quotidien, montée en
+- une vraie histoire vécue par « tu » (toi + ton pouvoir, ta crush ou ta famille) : situations du quotidien, montée en
   puissance, rebondissement ; un gag ou une surprise toutes les 5 à 8 secondes, moins d'explications, plus de chutes ;
+- un ENJEU CONCRET dès la 1re phrase (quelqu'un que tu aimes, une heure limite), PROUVÉ à l'image avant 15 secondes
+  (la chose annoncée arrive vraiment), puis une escalade toutes les 10 secondes et un retournement juste avant la fin ;
 - FIN = un choix à commenter (« Tu prendrais ce pouvoir ? OUI ou NON ? »), et la dernière phrase se raccroche à la
   première pour que le Short BOUCLE (le dernier plan ressemble au premier). Jamais « abonne-toi pour la partie 2 »
   si cette partie 2 n'existe pas.
