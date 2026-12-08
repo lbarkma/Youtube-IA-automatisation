@@ -21,8 +21,12 @@ def pick_music(cfg: Config, duration: float, out: Path) -> Path | None:
         style = sf.read_text(encoding="utf-8").strip()
     if style == "sad_piano":
         return sad_piano(duration, out)
-    if style == "suspense":
-        return suspense(duration, out)
+    named = resolve(mcfg.get("folder", "assets/music")) / f"{style}.mp3" if style else None
+    if named is not None and named.exists():   # piste choisie par Bryan pour ce style (ex. assets/music/suspense.mp3)
+        log.info("Musique : %s", named.name)
+        run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", named, "-t", f"{duration:.2f}",
+             "-af", f"afade=t=in:d=0.5,afade=t=out:st={max(0, duration - 2):.2f}:d=2", "-ar", "44100", "-ac", "2", out])
+        return out
     folder = resolve(mcfg.get("folder", "assets/music"))
     tracks = sorted(p for p in folder.glob("*") if p.suffix.lower() in AUDIO_EXT) if folder.exists() else []
     if tracks:
@@ -96,61 +100,3 @@ def sad_piano(duration: float, out: Path, bpm: float = 66.0, seed: int = 7) -> P
     log.info("Musique : piano triste synthétisé (%.0f s)", duration)
     return out
 
-
-def suspense(duration: float, out: Path, bpm: float = 92.0, seed: int = 3) -> Path:
-    """Nappe de SUSPENSE synthétisée (08/12, modèle @Comment_survivre : musique continue jamais coupée, ~15 dB
-    sous la voix, basses qui cognent) : pulsation grave type battement de cœur, ostinato aigu en ré mineur
-    (ré-fa-la-do#), nappe de cordes tendue qui monte doucement en intensité, coup sourd toutes les 4 mesures."""
-    import wave
-
-    import numpy as np
-
-    sr = 44100
-    n = int((duration + 2) * sr)
-    buf = np.zeros(n)
-    beat = 60.0 / bpm
-    hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)  # noqa: E731
-    rng = np.random.default_rng(seed)
-    tt = np.arange(n) / sr
-    ramp = 0.55 + 0.45 * np.minimum(1, tt / max(1.0, duration))            # la tension monte jusqu'à la fin
-
-    def add(t0: float, sig: np.ndarray, vel: float) -> None:
-        i0 = int(t0 * sr)
-        if i0 >= n:
-            return
-        k = min(n - i0, len(sig))
-        buf[i0:i0 + k] += vel * sig[:k] * ramp[i0:i0 + k]
-
-    def tone(f: float, length: float, decay: float, harm=((1, 1.0), (2, 0.3), (3, 0.12))) -> np.ndarray:
-        t = np.arange(int(length * sr)) / sr
-        return sum(a * np.sin(2 * np.pi * f * h * t) for h, a in harm) * np.exp(-t * decay) * np.minimum(1, t / 0.005)
-
-    thump = tone(52, 0.35, 11, ((1, 1.0), (2, 0.4)))
-    hit = tone(38, 2.2, 1.6, ((1, 1.0), (1.5, 0.3), (2, 0.25))) + rng.normal(0, 0.15, int(2.2 * sr)) * np.exp(-np.arange(int(2.2 * sr)) / sr * 9)
-    osti = [62, 65, 69, 73, 69, 65, 62, 61]                                 # ré mineur + do# (tension)
-    pad_f = [hz(50), hz(57), hz(62), hz(63)]                                 # quinte + seconde mineure aiguë
-    pad = sum(np.sin(2 * np.pi * f * tt * (1 + 0.002 * np.sin(2 * np.pi * 0.2 * tt + i))) for i, f in enumerate(pad_f))
-    buf += 0.05 * pad * (0.6 + 0.4 * np.sin(2 * np.pi * 0.08 * tt)) * ramp
-    t, i = 0.0, 0
-    while t < duration + 1:
-        add(t, thump, 0.55)                                                  # battement « boum-boum »
-        add(t + beat * 0.32, thump, 0.35)
-        for j in range(2):                                                   # ostinato en croches
-            add(t + j * beat / 2, tone(hz(osti[(i * 2 + j) % 8]), 0.5, 7), 0.12)
-        if i % 16 == 0 and i:
-            add(t, hit, 0.6)                                                 # coup sourd toutes les 4 mesures
-        t += beat
-        i += 1
-    buf = buf[: int(duration * sr)]
-    buf /= max(1e-6, np.abs(buf).max()) / 0.85
-    raw = out.with_suffix(".raw.wav")
-    with wave.open(str(raw), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(sr)
-        w.writeframes((buf * 32767).astype("<i2").tobytes())
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
-         f"aecho=0.8:0.5:70|140:0.3|0.2,lowpass=f=6000,loudnorm=I=-12:TP=-1:LRA=7,afade=t=in:d=0.3,afade=t=out:st={max(0, duration - 2):.2f}:d=2",
-         "-ac", "2", "-ar", "44100", out])
-    log.info("Musique : suspense synthétisé (%.0f s)", duration)
-    return out
