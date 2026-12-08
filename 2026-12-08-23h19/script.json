@@ -1,0 +1,1005 @@
+{
+  "question": "Et si tu pouvais mettre le monde entier sur pause ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu pouvais mettre le monde entier sur pause ? Ta mère hurle depuis la cuisine. Tu claques des doigts. Silence total.",
+      "shots": [
+        {
+          "says": "Et si tu pouvais mettre",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "run",
+              "pos": "center",
+              "facing": "right",
+              "move": "cross",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7h58"
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · PAUSE : 0 s",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "says": "Ta mère hurle depuis la",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "eat",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "table",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · PAUSE : 0 s",
+          "sfx": []
+        },
+        {
+          "says": "Tu claques des doigts.",
+          "bg": "bedroom",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 1 s",
+          "sfx": [
+            "magic"
+          ]
+        }
+      ],
+      "keywords": [
+        "pause"
+      ]
+    },
+    {
+      "narration": "Sa tasse de café flotte en l'air. Le chat est figé en plein saut. Toi seul bouges.",
+      "shots": [
+        {
+          "says": "Sa tasse de café flotte",
+          "bg": "kitchen",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cup",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 10 s",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "Le chat est figé en",
+          "bg": "living_room",
+          "framing": "medium",
+          "camera": "pan_right",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "point",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cat",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "name": "sofa",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 30 s",
+          "sfx": [
+            "boing"
+          ]
+        },
+        {
+          "says": "Toi seul bouges.",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "dance",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "dad",
+              "action": "eat",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 1 min",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "figé"
+      ]
+    },
+    {
+      "narration": "Contrôle de maths dans dix minutes ? Pause. Tu révises trois heures. Résultat : dix-neuf sur vingt.",
+      "shots": [
+        {
+          "says": "Contrôle de maths dans dix",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "friend",
+              "action": "talk",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h50 · PAUSE : 1 min",
+          "sfx": [
+            "gulp"
+          ]
+        },
+        {
+          "says": "Pause. Tu révises trois heures.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "read",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "book",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "boy",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "clock"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 3 H",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Résultat : dix-neuf sur vingt.",
+          "bg": "rays",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "pop",
+              "count": 1,
+              "label": "19/20"
+            }
+          ],
+          "fx": [
+            "confetti"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 3 H",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "dix-neuf sur vingt"
+      ]
+    },
+    {
+      "narration": "Le prof te fixe : « [H] Toi, tu as triché ! » Impossible à prouver, mon gars.",
+      "shots": [
+        {
+          "says": "Le prof te fixe",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "teacher",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 3 H",
+          "sfx": [
+            "impact"
+          ]
+        },
+        {
+          "says": "Impossible à prouver, mon gars.",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "teacher",
+              "action": "facepalm",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 3 H",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "triché"
+      ]
+    },
+    {
+      "narration": "Inès s'approche de toi au couloir. Pause. Tu répètes ta phrase deux cents fois. Elle éclate de rire : « [F] T'es trop naturel, toi ! »",
+      "shots": [
+        {
+          "says": "Inès s'approche de toi au",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 3 H",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Pause. Tu répètes ta phrase",
+          "bg": "bathroom",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "clock"
+          ],
+          "thought": "Inès",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 2 JOURS",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Elle éclate de rire",
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "blush",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "ines",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 2 JOURS",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "deux cents fois"
+      ]
+    },
+    {
+      "narration": "Alors tu abuses. Une heure par-ci, une semaine par-là. Au total, deux ans passés en pause.",
+      "shots": [
+        {
+          "says": "Alors tu abuses.",
+          "bg": "living_room",
+          "framing": "wide",
+          "camera": "pan_left",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sleep",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "dad",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "sofa",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 1 MOIS",
+          "sfx": []
+        },
+        {
+          "says": "Une heure par-ci, une semaine",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "frozen",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "play",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "controller",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "calendar",
+              "place": "wall",
+              "count": 1,
+              "label": "JOUR 250"
+            }
+          ],
+          "fx": [
+            "clock"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 8 MOIS",
+          "sfx": [
+            "game"
+          ]
+        },
+        {
+          "says": "Au total, deux ans passés",
+          "bg": "black",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "2 ANS",
+          "label": "",
+          "tag": "PAUSE : 2 ANS",
+          "sfx": [
+            "boom"
+          ]
+        }
+      ],
+      "keywords": [
+        "deux ans"
+      ]
+    },
+    {
+      "narration": "Ta mère pâlit : « [FA:peur] Pourquoi t'as une barbe ? » Ton corps vieillit. Pas le monde.",
+      "shots": [
+        {
+          "says": "Ta mère pâlit :",
+          "bg": "kitchen",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "mom",
+              "action": "scared",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 2 ANS",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "says": "Ton corps vieillit. Pas le",
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            },
+            {
+              "role": "mom",
+              "action": "scared",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PAUSE : 2 ANS",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "barbe"
+      ]
+    },
+    {
+      "narration": "Tu prendrais ce pouvoir ? OUI ou NON ? Réfléchis vite : ta mère hurle déjà depuis la cuisine.",
+      "shots": [
+        {
+          "says": "Tu prendrais ce pouvoir ?",
+          "bg": "rays",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "OUI / NON",
+          "tag": "PAUSE : 2 ANS",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Réfléchis vite : ta mère",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "eat",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "table",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · PAUSE : 2 ANS",
+          "sfx": []
+        },
+        {
+          "says": "hurle déjà depuis la cuisine.",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "run",
+              "pos": "center",
+              "facing": "right",
+              "move": "cross",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": true
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "7h58"
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · PAUSE : 2 ANS",
+          "sfx": [
+            "alarm"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI ou NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu pouvais mettre le monde entier sur pause ?",
+  "youtube_description": "Un claquement de doigts et tout s'arrête : ta mère, le chat, le prof, même ta crush. Tu révises trois heures en dix secondes et tu répètes ta phrase deux cents fois. Mais chaque pause a un prix que personne ne voit venir. Jusqu'au jour où ta mère remarque un détail terrifiant. Et toi, tu prendrais ce pouvoir ?\n\n0:00 Introduction\n\n#etsi #pouvoir #histoire",
+  "tags": [
+    "et si",
+    "et si tu pouvais",
+    "arrêter le temps",
+    "mettre le monde sur pause",
+    "super pouvoir",
+    "pouvoir magique",
+    "histoire animée",
+    "ifstorm",
+    "scénario et si",
+    "temps figé",
+    "short animé",
+    "histoire ado",
+    "toi animation",
+    "que ferais-tu"
+  ],
+  "short_title": "Et si tu mettais le monde sur PAUSE ? ⏸️ #Shorts",
+  "thumbnail_text": "J'AI TOUT FIGÉ",
+  "thumbnail_thoughts": [
+    "FIGÉE ?!"
+  ],
+  "thumbnail_prompt": "Viral 'What if' style thumbnail, saturated colors, bright morning kitchen with an icy blue frozen tint. On the LEFT, close-up of the hero, a teenager in a teal hoodie, snapping his fingers with a huge mischievous grin and wide shocked eyes, glowing blue energy sparks around his hand. On the RIGHT, close-up of his mother, a woman in her forties with brown hair in a bun, wearing a normal long-sleeved cardigan, frozen mid-yell with her mouth open, motionless, a coffee cup and splashing coffee drops floating still in the air beside her, a cat frozen mid-jump in the background. One empty white thought bubble above the mother. Strong contrast, exaggerated expressions, no text in the image.",
+  "thumbnail_other_label": "TA MÈRE",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "zoom_in",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "snap",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": true
+      },
+      {
+        "role": "mom",
+        "action": "shock",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "cup",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "flash"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu pouvais revenir dix secondes en arrière ?"
+}
