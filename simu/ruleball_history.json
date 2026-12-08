@@ -297,6 +297,23 @@
    "seed": 2,
    "video_id": "uHLCBf50IMQ",
    "title": "Spot 3 Differences Before Time Runs Out ⏱️"
+  },
+  {
+   "ep": 25,
+   "date": "2026-12-08",
+   "slot": 2,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 2,
+   "video_id": "dQSxmspaClA",
+   "title": "Guess The Country... Level 5 Is Impossible",
+   "answers": [
+    "United Kingdom",
+    "Germany",
+    "Poland",
+    "Kenya",
+    "Paraguay"
+   ]
   }
  ]
 }
