@@ -7,19 +7,19 @@
    "shots": [
     {
      "says": "Quelqu'un marche",
-     "bg": "living_room",
+     "bg": "slum_entry",
      "framing": "wide",
      "chars": [
       {
        "role": "stranger",
        "action": "sneak",
-       "pos": "center"
+       "pos": "right"
       }
      ],
      "sfx": [
       "footsteps"
      ],
-     "camera": "pan_right",
+     "camera": "pan_left",
      "mood": "night",
      "tag": "03h12"
     },
@@ -284,7 +284,7 @@
    "shots": [
     {
      "says": "Derrière la grille",
-     "bg": "school",
+     "bg": "cite",
      "framing": "wide",
      "chars": [
       {
@@ -305,7 +305,7 @@
     },
     {
      "says": "Le même",
-     "bg": "school",
+     "bg": "cite",
      "framing": "medium",
      "chars": [
       {
@@ -514,7 +514,7 @@
      "chars": [
       {
        "role": "hero",
-       "action": "think"
+       "action": "scared"
       }
      ],
      "thought": "?",
