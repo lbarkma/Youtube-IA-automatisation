@@ -61,7 +61,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.slot != 'none'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,7 +69,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-inter
+      # 08/12 : un miroir Ubuntu très lent a bloqué l'installation 40 min (créneau 17 h perdu) : essais limités à 8 min, 3 fois
+      - run: |
+          for i in 1 2 3; do
+            timeout 480 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 update && \
+            timeout 480 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 install -y --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-inter && exit 0
+            echo "apt essai $i raté, on recommence"; sleep 10
+          done
+          exit 1
       - run: pip install -r requirements.txt -r simu/requirements.txt
       - name: Simulation, rendu, vérification et publication
         env:
