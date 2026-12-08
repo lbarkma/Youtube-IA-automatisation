@@ -1,0 +1,1054 @@
+{
+  "question": "Et si tu pouvais revenir dix secondes en arrière ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu pouvais revenir dix secondes en arrière ? Sept heures deux. Ton bol de céréales s'écrase par terre.",
+      "shots": [
+        {
+          "says": "Et si tu pouvais revenir",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "enter_left",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "fridge",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · RETOURS : 0",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Sept heures deux.",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "tired",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": "7h02"
+            }
+          ],
+          "fx": [
+            "zzz"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · RETOURS : 0",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Ton bol de céréales s'écrase",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · RETOURS : 0",
+          "sfx": [
+            "glass"
+          ]
+        }
+      ],
+      "keywords": [
+        "dix secondes"
+      ]
+    },
+    {
+      "narration": "Tu claques des doigts. Le bol est de nouveau dans ta main. Ta mère n'a rien vu. Trop facile.",
+      "shots": [
+        {
+          "says": "Tu claques des doigts.",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "flash",
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · RETOURS : 1",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Le bol est de nouveau",
+          "bg": "kitchen",
+          "framing": "insert",
+          "camera": "static",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · RETOURS : 1",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "Ta mère n'a rien",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "phone",
+              "pos": "right",
+              "facing": "auto",
+              "move": "enter_right",
+              "holding": "phone",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · RETOURS : 1",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "claques des doigts"
+      ]
+    },
+    {
+      "narration": "En maths, le prof t'interroge : « [H] Combien font sept fois huit ? » Tu dis cinquante-quatre. Toute la classe rigole.",
+      "shots": [
+        {
+          "says": "En maths, le prof t'interroge",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · RETOURS : 1",
+          "sfx": []
+        },
+        {
+          "says": "Tu dis cinquante-quatre.",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "54",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · RETOURS : 1",
+          "sfx": []
+        },
+        {
+          "says": "Toute la classe rigole.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "boy",
+              "action": "laugh",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "shrink",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "girl",
+              "action": "laugh",
+              "pos": "far_right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · RETOURS : 1",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "cinquante-quatre"
+      ]
+    },
+    {
+      "narration": "Clac. Retour. « [H] Sept fois huit ? » Cinquante-six. Le prof t'applaudit presque.",
+      "shots": [
+        {
+          "says": "Clac. Retour.",
+          "bg": "rays",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash",
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · RETOURS : 2",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Sept fois huit ? Cinquante-six.",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "shock",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · RETOURS : 2",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "says": "Le prof t'applaudit presque.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "clap",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "confetti"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h16 · RETOURS : 2",
+          "sfx": [
+            "ooh"
+          ]
+        }
+      ],
+      "keywords": [
+        "Cinquante-six"
+      ]
+    },
+    {
+      "narration": "À la cantine, Inès s'assoit en face de toi. Tu sors : « T'as de jolis yeux… comme ma purée. »",
+      "shots": [
+        {
+          "says": "À la cantine, Inès s'assoit",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "sit",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · RETOURS : 2",
+          "sfx": []
+        },
+        {
+          "says": "T'as de jolis yeux",
+          "bg": "cafeteria",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "blush",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · RETOURS : 2",
+          "sfx": []
+        },
+        {
+          "says": "comme ma purée.",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 1,
+              "label": "PURÉE"
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · RETOURS : 2",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "Inès",
+        "purée"
+      ]
+    },
+    {
+      "narration": "Clac. Tu recommences. Encore. Et encore. Douze retours. Ton cerveau surchauffe.",
+      "shots": [
+        {
+          "says": "Clac. Tu recommences.",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · RETOURS : 3",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Encore. Et encore.",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "shrug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": "12h31"
+            }
+          ],
+          "fx": [
+            "speed_lines",
+            "clock"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · RETOURS : 9",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Douze retours.",
+          "bg": "black",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "12",
+          "label": "",
+          "tag": "12h31 · RETOURS : 14",
+          "sfx": [
+            "impact"
+          ]
+        },
+        {
+          "says": "Ton cerveau surchauffe.",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "tired",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "brain",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat",
+            "fire"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · RETOURS : 14",
+          "sfx": [
+            "alarm"
+          ]
+        }
+      ],
+      "keywords": [
+        "Douze retours"
+      ]
+    },
+    {
+      "narration": "Enfin, la phrase parfaite. Inès soupire : « [F] Arrête, c'est la treizième fois. » Elle aussi, elle rembobine.",
+      "shots": [
+        {
+          "says": "Enfin, la phrase parfaite.",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h32 · RETOURS : 14",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "Inès soupire : Arrête, c'est",
+          "bg": "cafeteria",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "tired",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h32 · RETOURS : 14",
+          "sfx": []
+        },
+        {
+          "says": "Elle aussi, elle rembobine.",
+          "bg": "cafeteria",
+          "framing": "extreme",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h32 · RETOURS : 14",
+          "sfx": [
+            "boom"
+          ]
+        }
+      ],
+      "keywords": [
+        "treizième fois",
+        "rembobine"
+      ]
+    },
+    {
+      "narration": "Tu prendrais ce pouvoir ? OUI ou NON ? Si tu te trompes… reviens dix secondes en arrière.",
+      "shots": [
+        {
+          "says": "Tu prendrais ce pouvoir ?",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "snap",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "OUI / NON ?",
+          "tag": "12h32 · RETOURS : 15",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Si tu te trompes…",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "enter_left",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "fridge",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h02 · RETOURS : 0",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI ou NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu pouvais revenir 10 secondes en arrière ? (ta crush aussi…)",
+  "youtube_description": "Tu peux revenir dix secondes en arrière. Un claquement de doigts et ton erreur disparaît. Le bol cassé, la mauvaise réponse en maths, la phrase gênante devant ta crush… tout s'efface. Mais au treizième essai, Inès te regarde bizarrement. Et toi, tu prendrais ce pouvoir ? OUI ou NON ?\n\n0:00 Introduction\n\n#EtSi #Pouvoir #Shorts",
+  "tags": [
+    "et si",
+    "et si tu pouvais",
+    "revenir en arrière",
+    "10 secondes",
+    "remonter le temps",
+    "super pouvoir",
+    "voyage dans le temps",
+    "crush",
+    "histoire",
+    "storytime",
+    "ifstorm",
+    "shorts",
+    "scénario",
+    "pouvoir magique"
+  ],
+  "short_title": "Et si tu pouvais REMBOBINER 10 secondes ? ⏪ #Shorts",
+  "thumbnail_text": "JE REMBOBINE",
+  "thumbnail_thoughts": [
+    "13e FOIS ?!"
+  ],
+  "thumbnail_prompt": "Viral 'What if' cartoon thumbnail, saturated colors, school cafeteria background with glowing rewind arrows and speed lines. On the LEFT, the hero in a teal hoodie in big close-up, snapping his fingers, sweating, wide shocked eyes, red cheeks, a swirling blue rewind glow around his hand. On the RIGHT, a teenage girl about 15 with long brown hair in a ponytail, wearing a normal covered red sweater, arms crossed, eyebrow raised, annoyed knowing smirk. One empty white thought bubble above the girl. Strong contrast, dramatic lighting, no text in the image.",
+  "thumbnail_other_label": "TA CRUSH",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "zoom_in",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "ines",
+        "action": "angry",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "flash",
+      "sweat"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "RETOURS : 13",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu pouvais mettre le monde entier sur pause ?"
+}
