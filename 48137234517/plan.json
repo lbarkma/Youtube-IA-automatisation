@@ -1,0 +1,15 @@
+{
+ "stat": "pop",
+ "chain": [
+  "Russia",
+  "Dem. Rep. Congo",
+  "Argentina",
+  "Uzbekistan",
+  "Kenya",
+  "Ecuador",
+  "Madagascar"
+ ],
+ "seed": 2,
+ "episode": 26,
+ "concept": "higherlower"
+}
