@@ -1,0 +1,1954 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, on vit dans un sablier géant. Et chaque jour, il faut le retourner. Sinon, tout le monde est enterré.",
+  "duree": 5.851429,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "cette",
+    "debut": 0.197,
+    "fin": 0.36
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.383,
+    "fin": 0.697
+   },
+   {
+    "mot": "on",
+    "debut": 0.801,
+    "fin": 0.906
+   },
+   {
+    "mot": "vit",
+    "debut": 0.94,
+    "fin": 1.068
+   },
+   {
+    "mot": "dans",
+    "debut": 1.091,
+    "fin": 1.231
+   },
+   {
+    "mot": "un",
+    "debut": 1.277,
+    "fin": 1.335
+   },
+   {
+    "mot": "sablier",
+    "debut": 1.405,
+    "fin": 1.788
+   },
+   {
+    "mot": "géant.",
+    "debut": 1.858,
+    "fin": 2.229
+   },
+   {
+    "mot": "Et",
+    "debut": 2.473,
+    "fin": 2.589
+   },
+   {
+    "mot": "chaque",
+    "debut": 2.624,
+    "fin": 2.844
+   },
+   {
+    "mot": "jour,",
+    "debut": 2.868,
+    "fin": 3.135
+   },
+   {
+    "mot": "il",
+    "debut": 3.17,
+    "fin": 3.274
+   },
+   {
+    "mot": "faut",
+    "debut": 3.344,
+    "fin": 3.471
+   },
+   {
+    "mot": "le",
+    "debut": 3.495,
+    "fin": 3.564
+   },
+   {
+    "mot": "retourner.",
+    "debut": 3.611,
+    "fin": 4.11
+   },
+   {
+    "mot": "Sinon,",
+    "debut": 4.296,
+    "fin": 4.69
+   },
+   {
+    "mot": "tout",
+    "debut": 4.725,
+    "fin": 4.853
+   },
+   {
+    "mot": "le",
+    "debut": 4.876,
+    "fin": 4.923
+   },
+   {
+    "mot": "monde",
+    "debut": 4.957,
+    "fin": 5.143
+   },
+   {
+    "mot": "est",
+    "debut": 5.19,
+    "fin": 5.283
+   },
+   {
+    "mot": "enterré.",
+    "debut": 5.329,
+    "fin": 5.851
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Le matin, on vit en haut. Le sable coule sous nos pieds, et la ville du dessous disparaît petit à petit.",
+  "duree": 4.96907,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "matin,",
+    "debut": 0.139,
+    "fin": 0.522
+   },
+   {
+    "mot": "on",
+    "debut": 0.604,
+    "fin": 0.697
+   },
+   {
+    "mot": "vit",
+    "debut": 0.755,
+    "fin": 0.882
+   },
+   {
+    "mot": "en",
+    "debut": 0.929,
+    "fin": 0.987
+   },
+   {
+    "mot": "haut.",
+    "debut": 1.01,
+    "fin": 1.254
+   },
+   {
+    "mot": "Le",
+    "debut": 1.405,
+    "fin": 1.498
+   },
+   {
+    "mot": "sable",
+    "debut": 1.544,
+    "fin": 1.8
+   },
+   {
+    "mot": "coule",
+    "debut": 1.881,
+    "fin": 2.078
+   },
+   {
+    "mot": "sous",
+    "debut": 2.113,
+    "fin": 2.229
+   },
+   {
+    "mot": "nos",
+    "debut": 2.252,
+    "fin": 2.357
+   },
+   {
+    "mot": "pieds,",
+    "debut": 2.38,
+    "fin": 2.682
+   },
+   {
+    "mot": "et",
+    "debut": 2.798,
+    "fin": 2.914
+   },
+   {
+    "mot": "la",
+    "debut": 2.949,
+    "fin": 3.007
+   },
+   {
+    "mot": "ville",
+    "debut": 3.065,
+    "fin": 3.216
+   },
+   {
+    "mot": "du",
+    "debut": 3.239,
+    "fin": 3.309
+   },
+   {
+    "mot": "dessous",
+    "debut": 3.355,
+    "fin": 3.634
+   },
+   {
+    "mot": "disparaît",
+    "debut": 3.669,
+    "fin": 4.087
+   },
+   {
+    "mot": "petit",
+    "debut": 4.133,
+    "fin": 4.423
+   },
+   {
+    "mot": "à",
+    "debut": 4.481,
+    "fin": 4.505
+   },
+   {
+    "mot": "petit.",
+    "debut": 4.539,
+    "fin": 4.969
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Le boulanger vend des croissants qui glissent. L'école a des toboggans à la place des escaliers. Et le facteur livre le courrier en luge.",
+  "duree": 6.640907,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "boulanger",
+    "debut": 0.139,
+    "fin": 0.488
+   },
+   {
+    "mot": "vend",
+    "debut": 0.522,
+    "fin": 0.639
+   },
+   {
+    "mot": "des",
+    "debut": 0.662,
+    "fin": 0.743
+   },
+   {
+    "mot": "croissants",
+    "debut": 0.766,
+    "fin": 1.103
+   },
+   {
+    "mot": "qui",
+    "debut": 1.126,
+    "fin": 1.219
+   },
+   {
+    "mot": "glissent.",
+    "debut": 1.265,
+    "fin": 1.718
+   },
+   {
+    "mot": "L'école",
+    "debut": 1.904,
+    "fin": 2.287
+   },
+   {
+    "mot": "a",
+    "debut": 2.357,
+    "fin": 2.392
+   },
+   {
+    "mot": "des",
+    "debut": 2.45,
+    "fin": 2.531
+   },
+   {
+    "mot": "toboggans",
+    "debut": 2.566,
+    "fin": 3.03
+   },
+   {
+    "mot": "à",
+    "debut": 3.077,
+    "fin": 3.111
+   },
+   {
+    "mot": "la",
+    "debut": 3.17,
+    "fin": 3.228
+   },
+   {
+    "mot": "place",
+    "debut": 3.274,
+    "fin": 3.483
+   },
+   {
+    "mot": "des",
+    "debut": 3.506,
+    "fin": 3.611
+   },
+   {
+    "mot": "escaliers.",
+    "debut": 3.669,
+    "fin": 4.133
+   },
+   {
+    "mot": "Et",
+    "debut": 4.342,
+    "fin": 4.435
+   },
+   {
+    "mot": "le",
+    "debut": 4.47,
+    "fin": 4.528
+   },
+   {
+    "mot": "facteur",
+    "debut": 4.586,
+    "fin": 4.981
+   },
+   {
+    "mot": "livre",
+    "debut": 5.097,
+    "fin": 5.375
+   },
+   {
+    "mot": "le",
+    "debut": 5.41,
+    "fin": 5.48
+   },
+   {
+    "mot": "courrier",
+    "debut": 5.515,
+    "fin": 5.84
+   },
+   {
+    "mot": "en",
+    "debut": 5.886,
+    "fin": 6.026
+   },
+   {
+    "mot": "luge.",
+    "debut": 6.072,
+    "fin": 6.641
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Mamie Odette a un aspirateur à sable. Elle l'appelle Gérard. Il est plein depuis mille neuf cent quatre-vingt-sept.",
+  "duree": 5.712109,
+  "mots": [
+   {
+    "mot": "Mamie",
+    "debut": 0.0,
+    "fin": 0.244
+   },
+   {
+    "mot": "Odette",
+    "debut": 0.267,
+    "fin": 0.546
+   },
+   {
+    "mot": "a",
+    "debut": 0.615,
+    "fin": 0.673
+   },
+   {
+    "mot": "un",
+    "debut": 0.697,
+    "fin": 0.766
+   },
+   {
+    "mot": "aspirateur",
+    "debut": 0.824,
+    "fin": 1.289
+   },
+   {
+    "mot": "à",
+    "debut": 1.335,
+    "fin": 1.358
+   },
+   {
+    "mot": "sable.",
+    "debut": 1.416,
+    "fin": 1.741
+   },
+   {
+    "mot": "Elle",
+    "debut": 1.869,
+    "fin": 2.032
+   },
+   {
+    "mot": "l'appelle",
+    "debut": 2.055,
+    "fin": 2.368
+   },
+   {
+    "mot": "Gérard.",
+    "debut": 2.438,
+    "fin": 2.949
+   },
+   {
+    "mot": "Il",
+    "debut": 3.158,
+    "fin": 3.262
+   },
+   {
+    "mot": "est",
+    "debut": 3.32,
+    "fin": 3.39
+   },
+   {
+    "mot": "plein",
+    "debut": 3.413,
+    "fin": 3.68
+   },
+   {
+    "mot": "depuis",
+    "debut": 3.715,
+    "fin": 4.029
+   },
+   {
+    "mot": "mille",
+    "debut": 4.052,
+    "fin": 4.354
+   },
+   {
+    "mot": "neuf",
+    "debut": 4.412,
+    "fin": 4.586
+   },
+   {
+    "mot": "cent",
+    "debut": 4.644,
+    "fin": 4.795
+   },
+   {
+    "mot": "quatre-vingt-sept.",
+    "debut": 4.83,
+    "fin": 5.712
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Et chaque nuit, à minuit pile, le sablier se retourne tout seul. Tout le monde s'accroche. Et la ville du dessous redevient celle du dessus.",
+  "duree": 6.919546,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "chaque",
+    "debut": 0.174,
+    "fin": 0.441
+   },
+   {
+    "mot": "nuit,",
+    "debut": 0.476,
+    "fin": 0.708
+   },
+   {
+    "mot": "à",
+    "debut": 0.755,
+    "fin": 0.789
+   },
+   {
+    "mot": "minuit",
+    "debut": 0.894,
+    "fin": 1.196
+   },
+   {
+    "mot": "pile,",
+    "debut": 1.231,
+    "fin": 1.602
+   },
+   {
+    "mot": "le",
+    "debut": 1.73,
+    "fin": 1.811
+   },
+   {
+    "mot": "sablier",
+    "debut": 1.869,
+    "fin": 2.183
+   },
+   {
+    "mot": "se",
+    "debut": 2.218,
+    "fin": 2.299
+   },
+   {
+    "mot": "retourne",
+    "debut": 2.334,
+    "fin": 2.717
+   },
+   {
+    "mot": "tout",
+    "debut": 2.786,
+    "fin": 2.937
+   },
+   {
+    "mot": "seul.",
+    "debut": 2.961,
+    "fin": 3.297
+   },
+   {
+    "mot": "Tout",
+    "debut": 3.483,
+    "fin": 3.657
+   },
+   {
+    "mot": "le",
+    "debut": 3.692,
+    "fin": 3.75
+   },
+   {
+    "mot": "monde",
+    "debut": 3.796,
+    "fin": 3.959
+   },
+   {
+    "mot": "s'accroche.",
+    "debut": 3.982,
+    "fin": 4.505
+   },
+   {
+    "mot": "Et",
+    "debut": 4.656,
+    "fin": 4.772
+   },
+   {
+    "mot": "la",
+    "debut": 4.807,
+    "fin": 4.876
+   },
+   {
+    "mot": "ville",
+    "debut": 4.934,
+    "fin": 5.12
+   },
+   {
+    "mot": "du",
+    "debut": 5.143,
+    "fin": 5.213
+   },
+   {
+    "mot": "dessous",
+    "debut": 5.248,
+    "fin": 5.573
+   },
+   {
+    "mot": "redevient",
+    "debut": 5.677,
+    "fin": 6.06
+   },
+   {
+    "mot": "celle",
+    "debut": 6.095,
+    "fin": 6.281
+   },
+   {
+    "mot": "du",
+    "debut": 6.304,
+    "fin": 6.374
+   },
+   {
+    "mot": "dessus.",
+    "debut": 6.409,
+    "fin": 6.92
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Personne ne sait comment. On dit juste : c'est la magie de la ville.",
+  "duree": 3.297234,
+  "mots": [
+   {
+    "mot": "Personne",
+    "debut": 0.0,
+    "fin": 0.418
+   },
+   {
+    "mot": "ne",
+    "debut": 0.441,
+    "fin": 0.511
+   },
+   {
+    "mot": "sait",
+    "debut": 0.546,
+    "fin": 0.662
+   },
+   {
+    "mot": "comment.",
+    "debut": 0.685,
+    "fin": 1.01
+   },
+   {
+    "mot": "On",
+    "debut": 1.196,
+    "fin": 1.335
+   },
+   {
+    "mot": "dit",
+    "debut": 1.37,
+    "fin": 1.474
+   },
+   {
+    "mot": "juste",
+    "debut": 1.509,
+    "fin": 1.858
+   },
+   {
+    "mot": ":",
+    "debut": 1.892,
+    "fin": 1.95
+   },
+   {
+    "mot": "c'est",
+    "debut": 2.055,
+    "fin": 2.206
+   },
+   {
+    "mot": "la",
+    "debut": 2.229,
+    "fin": 2.287
+   },
+   {
+    "mot": "magie",
+    "debut": 2.368,
+    "fin": 2.624
+   },
+   {
+    "mot": "de",
+    "debut": 2.647,
+    "fin": 2.694
+   },
+   {
+    "mot": "la",
+    "debut": 2.728,
+    "fin": 2.798
+   },
+   {
+    "mot": "ville.",
+    "debut": 2.844,
+    "fin": 3.297
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "Moi, je voulais savoir. Alors cette nuit-là, je ne me suis pas accroché. Je suis monté.",
+  "duree": 4.318912,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "je",
+    "debut": 0.29,
+    "fin": 0.372
+   },
+   {
+    "mot": "voulais",
+    "debut": 0.406,
+    "fin": 0.604
+   },
+   {
+    "mot": "savoir.",
+    "debut": 0.627,
+    "fin": 1.057
+   },
+   {
+    "mot": "Alors",
+    "debut": 1.184,
+    "fin": 1.451
+   },
+   {
+    "mot": "cette",
+    "debut": 1.474,
+    "fin": 1.66
+   },
+   {
+    "mot": "nuit-là,",
+    "debut": 1.683,
+    "fin": 1.962
+   },
+   {
+    "mot": "je",
+    "debut": 2.02,
+    "fin": 2.101
+   },
+   {
+    "mot": "ne",
+    "debut": 2.136,
+    "fin": 2.194
+   },
+   {
+    "mot": "me",
+    "debut": 2.229,
+    "fin": 2.287
+   },
+   {
+    "mot": "suis",
+    "debut": 2.322,
+    "fin": 2.461
+   },
+   {
+    "mot": "pas",
+    "debut": 2.519,
+    "fin": 2.647
+   },
+   {
+    "mot": "accroché.",
+    "debut": 2.67,
+    "fin": 3.181
+   },
+   {
+    "mot": "Je",
+    "debut": 3.46,
+    "fin": 3.553
+   },
+   {
+    "mot": "suis",
+    "debut": 3.587,
+    "fin": 3.762
+   },
+   {
+    "mot": "monté.",
+    "debut": 3.785,
+    "fin": 4.319
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Tout en haut du verre, il y avait une porte. Et derrière la porte, une manivelle. Énorme.",
+  "duree": 5.10839,
+  "mots": [
+   {
+    "mot": "Tout",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "en",
+    "debut": 0.244,
+    "fin": 0.29
+   },
+   {
+    "mot": "haut",
+    "debut": 0.325,
+    "fin": 0.43
+   },
+   {
+    "mot": "du",
+    "debut": 0.453,
+    "fin": 0.522
+   },
+   {
+    "mot": "verre,",
+    "debut": 0.557,
+    "fin": 0.859
+   },
+   {
+    "mot": "il",
+    "debut": 0.894,
+    "fin": 1.033
+   },
+   {
+    "mot": "y",
+    "debut": 1.103,
+    "fin": 1.126
+   },
+   {
+    "mot": "avait",
+    "debut": 1.161,
+    "fin": 1.37
+   },
+   {
+    "mot": "une",
+    "debut": 1.416,
+    "fin": 1.544
+   },
+   {
+    "mot": "porte.",
+    "debut": 1.591,
+    "fin": 2.043
+   },
+   {
+    "mot": "Et",
+    "debut": 2.194,
+    "fin": 2.31
+   },
+   {
+    "mot": "derrière",
+    "debut": 2.357,
+    "fin": 2.635
+   },
+   {
+    "mot": "la",
+    "debut": 2.659,
+    "fin": 2.728
+   },
+   {
+    "mot": "porte,",
+    "debut": 2.775,
+    "fin": 3.158
+   },
+   {
+    "mot": "une",
+    "debut": 3.193,
+    "fin": 3.32
+   },
+   {
+    "mot": "manivelle.",
+    "debut": 3.367,
+    "fin": 4.063
+   },
+   {
+    "mot": "Énorme.",
+    "debut": 4.249,
+    "fin": 5.108
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Et accroché à la manivelle, un vieux monsieur. Tout petit. Tout seul. Les mains en sang.",
+  "duree": 4.504671,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "accroché",
+    "debut": 0.163,
+    "fin": 0.522
+   },
+   {
+    "mot": "à",
+    "debut": 0.546,
+    "fin": 0.569
+   },
+   {
+    "mot": "la",
+    "debut": 0.592,
+    "fin": 0.639
+   },
+   {
+    "mot": "manivelle,",
+    "debut": 0.673,
+    "fin": 1.219
+   },
+   {
+    "mot": "un",
+    "debut": 1.265,
+    "fin": 1.393
+   },
+   {
+    "mot": "vieux",
+    "debut": 1.44,
+    "fin": 1.637
+   },
+   {
+    "mot": "monsieur.",
+    "debut": 1.66,
+    "fin": 2.055
+   },
+   {
+    "mot": "Tout",
+    "debut": 2.171,
+    "fin": 2.403
+   },
+   {
+    "mot": "petit.",
+    "debut": 2.426,
+    "fin": 2.775
+   },
+   {
+    "mot": "Tout",
+    "debut": 2.891,
+    "fin": 3.077
+   },
+   {
+    "mot": "seul.",
+    "debut": 3.1,
+    "fin": 3.367
+   },
+   {
+    "mot": "Les",
+    "debut": 3.518,
+    "fin": 3.646
+   },
+   {
+    "mot": "mains",
+    "debut": 3.68,
+    "fin": 3.82
+   },
+   {
+    "mot": "en",
+    "debut": 3.855,
+    "fin": 3.982
+   },
+   {
+    "mot": "sang.",
+    "debut": 4.063,
+    "fin": 4.505
+   }
+  ]
+ },
+ "10": {
+  "perso": "GARDIEN",
+  "texte": "Ne dis rien à personne, petit. Ça fait soixante ans que je la tourne. Chaque nuit.",
+  "duree": 6.037188,
+  "mots": [
+   {
+    "mot": "Ne",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "dis",
+    "debut": 0.267,
+    "fin": 0.441
+   },
+   {
+    "mot": "rien",
+    "debut": 0.464,
+    "fin": 0.72
+   },
+   {
+    "mot": "à",
+    "debut": 0.813,
+    "fin": 0.836
+   },
+   {
+    "mot": "personne,",
+    "debut": 0.894,
+    "fin": 1.533
+   },
+   {
+    "mot": "petit.",
+    "debut": 1.567,
+    "fin": 2.125
+   },
+   {
+    "mot": "Ça",
+    "debut": 2.392,
+    "fin": 2.577
+   },
+   {
+    "mot": "fait",
+    "debut": 2.635,
+    "fin": 2.81
+   },
+   {
+    "mot": "soixante",
+    "debut": 2.844,
+    "fin": 3.448
+   },
+   {
+    "mot": "ans",
+    "debut": 3.483,
+    "fin": 3.564
+   },
+   {
+    "mot": "que",
+    "debut": 3.611,
+    "fin": 3.704
+   },
+   {
+    "mot": "je",
+    "debut": 3.75,
+    "fin": 3.796
+   },
+   {
+    "mot": "la",
+    "debut": 3.843,
+    "fin": 3.924
+   },
+   {
+    "mot": "tourne.",
+    "debut": 4.005,
+    "fin": 4.632
+   },
+   {
+    "mot": "Chaque",
+    "debut": 4.981,
+    "fin": 5.445
+   },
+   {
+    "mot": "nuit.",
+    "debut": 5.48,
+    "fin": 6.037
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Soixante ans. Sans un seul jour de congé. Personne ne lui avait jamais dit merci. Personne ne savait qu'il existait.",
+  "duree": 6.083628,
+  "mots": [
+   {
+    "mot": "Soixante",
+    "debut": 0.0,
+    "fin": 0.534
+   },
+   {
+    "mot": "ans.",
+    "debut": 0.557,
+    "fin": 0.766
+   },
+   {
+    "mot": "Sans",
+    "debut": 0.975,
+    "fin": 1.184
+   },
+   {
+    "mot": "un",
+    "debut": 1.254,
+    "fin": 1.312
+   },
+   {
+    "mot": "seul",
+    "debut": 1.358,
+    "fin": 1.509
+   },
+   {
+    "mot": "jour",
+    "debut": 1.544,
+    "fin": 1.66
+   },
+   {
+    "mot": "de",
+    "debut": 1.707,
+    "fin": 1.765
+   },
+   {
+    "mot": "congé.",
+    "debut": 1.8,
+    "fin": 2.218
+   },
+   {
+    "mot": "Personne",
+    "debut": 2.554,
+    "fin": 2.949
+   },
+   {
+    "mot": "ne",
+    "debut": 2.972,
+    "fin": 3.042
+   },
+   {
+    "mot": "lui",
+    "debut": 3.077,
+    "fin": 3.17
+   },
+   {
+    "mot": "avait",
+    "debut": 3.204,
+    "fin": 3.367
+   },
+   {
+    "mot": "jamais",
+    "debut": 3.402,
+    "fin": 3.669
+   },
+   {
+    "mot": "dit",
+    "debut": 3.692,
+    "fin": 3.796
+   },
+   {
+    "mot": "merci.",
+    "debut": 3.82,
+    "fin": 4.272
+   },
+   {
+    "mot": "Personne",
+    "debut": 4.423,
+    "fin": 4.911
+   },
+   {
+    "mot": "ne",
+    "debut": 4.934,
+    "fin": 4.992
+   },
+   {
+    "mot": "savait",
+    "debut": 5.027,
+    "fin": 5.271
+   },
+   {
+    "mot": "qu'il",
+    "debut": 5.306,
+    "fin": 5.445
+   },
+   {
+    "mot": "existait.",
+    "debut": 5.48,
+    "fin": 6.084
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Mais ce soir-là, la manivelle s'est bloquée. Il était trop vieux. Plus assez fort.",
+  "duree": 4.133152,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "ce",
+    "debut": 0.186,
+    "fin": 0.267
+   },
+   {
+    "mot": "soir-là,",
+    "debut": 0.302,
+    "fin": 0.743
+   },
+   {
+    "mot": "la",
+    "debut": 0.824,
+    "fin": 0.917
+   },
+   {
+    "mot": "manivelle",
+    "debut": 0.975,
+    "fin": 1.347
+   },
+   {
+    "mot": "s'est",
+    "debut": 1.382,
+    "fin": 1.521
+   },
+   {
+    "mot": "bloquée.",
+    "debut": 1.556,
+    "fin": 1.95
+   },
+   {
+    "mot": "Il",
+    "debut": 2.136,
+    "fin": 2.241
+   },
+   {
+    "mot": "était",
+    "debut": 2.299,
+    "fin": 2.461
+   },
+   {
+    "mot": "trop",
+    "debut": 2.519,
+    "fin": 2.682
+   },
+   {
+    "mot": "vieux.",
+    "debut": 2.717,
+    "fin": 2.961
+   },
+   {
+    "mot": "Plus",
+    "debut": 3.088,
+    "fin": 3.344
+   },
+   {
+    "mot": "assez",
+    "debut": 3.402,
+    "fin": 3.576
+   },
+   {
+    "mot": "fort.",
+    "debut": 3.622,
+    "fin": 4.133
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Minuit et une minute. Le sable continuait de tomber. En bas, il ne restait plus que les toits.",
+  "duree": 4.736871,
+  "mots": [
+   {
+    "mot": "Minuit",
+    "debut": 0.0,
+    "fin": 0.395
+   },
+   {
+    "mot": "et",
+    "debut": 0.43,
+    "fin": 0.557
+   },
+   {
+    "mot": "une",
+    "debut": 0.662,
+    "fin": 0.789
+   },
+   {
+    "mot": "minute.",
+    "debut": 0.824,
+    "fin": 1.231
+   },
+   {
+    "mot": "Le",
+    "debut": 1.382,
+    "fin": 1.486
+   },
+   {
+    "mot": "sable",
+    "debut": 1.521,
+    "fin": 1.788
+   },
+   {
+    "mot": "continuait",
+    "debut": 1.823,
+    "fin": 2.206
+   },
+   {
+    "mot": "de",
+    "debut": 2.241,
+    "fin": 2.31
+   },
+   {
+    "mot": "tomber.",
+    "debut": 2.345,
+    "fin": 2.694
+   },
+   {
+    "mot": "En",
+    "debut": 2.844,
+    "fin": 2.984
+   },
+   {
+    "mot": "bas,",
+    "debut": 3.03,
+    "fin": 3.239
+   },
+   {
+    "mot": "il",
+    "debut": 3.297,
+    "fin": 3.367
+   },
+   {
+    "mot": "ne",
+    "debut": 3.425,
+    "fin": 3.483
+   },
+   {
+    "mot": "restait",
+    "debut": 3.518,
+    "fin": 3.785
+   },
+   {
+    "mot": "plus",
+    "debut": 3.831,
+    "fin": 4.029
+   },
+   {
+    "mot": "que",
+    "debut": 4.063,
+    "fin": 4.156
+   },
+   {
+    "mot": "les",
+    "debut": 4.191,
+    "fin": 4.272
+   },
+   {
+    "mot": "toits.",
+    "debut": 4.307,
+    "fin": 4.737
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "J'ai poussé. Rien. Alors j'ai sonné la cloche de l'école. Toute la nuit.",
+  "duree": 3.854512,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "poussé.",
+    "debut": 0.255,
+    "fin": 0.65
+   },
+   {
+    "mot": "Rien.",
+    "debut": 0.859,
+    "fin": 1.219
+   },
+   {
+    "mot": "Alors",
+    "debut": 1.556,
+    "fin": 1.788
+   },
+   {
+    "mot": "j'ai",
+    "debut": 1.811,
+    "fin": 1.916
+   },
+   {
+    "mot": "sonné",
+    "debut": 1.95,
+    "fin": 2.136
+   },
+   {
+    "mot": "la",
+    "debut": 2.171,
+    "fin": 2.229
+   },
+   {
+    "mot": "cloche",
+    "debut": 2.276,
+    "fin": 2.473
+   },
+   {
+    "mot": "de",
+    "debut": 2.496,
+    "fin": 2.554
+   },
+   {
+    "mot": "l'école.",
+    "debut": 2.589,
+    "fin": 2.995
+   },
+   {
+    "mot": "Toute",
+    "debut": 3.111,
+    "fin": 3.332
+   },
+   {
+    "mot": "la",
+    "debut": 3.355,
+    "fin": 3.425
+   },
+   {
+    "mot": "nuit.",
+    "debut": 3.46,
+    "fin": 3.855
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Ils sont tous montés. Le boulanger. Mamie Odette, avec Gérard. Le maire en pyjama. Trois cents personnes sur une seule manivelle.",
+  "duree": 7.058866,
+  "mots": [
+   {
+    "mot": "Ils",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "sont",
+    "debut": 0.197,
+    "fin": 0.337
+   },
+   {
+    "mot": "tous",
+    "debut": 0.372,
+    "fin": 0.522
+   },
+   {
+    "mot": "montés.",
+    "debut": 0.592,
+    "fin": 1.057
+   },
+   {
+    "mot": "Le",
+    "debut": 1.3,
+    "fin": 1.393
+   },
+   {
+    "mot": "boulanger.",
+    "debut": 1.428,
+    "fin": 1.962
+   },
+   {
+    "mot": "Mamie",
+    "debut": 2.148,
+    "fin": 2.415
+   },
+   {
+    "mot": "Odette,",
+    "debut": 2.45,
+    "fin": 2.868
+   },
+   {
+    "mot": "avec",
+    "debut": 2.949,
+    "fin": 3.158
+   },
+   {
+    "mot": "Gérard.",
+    "debut": 3.193,
+    "fin": 3.669
+   },
+   {
+    "mot": "Le",
+    "debut": 3.82,
+    "fin": 3.924
+   },
+   {
+    "mot": "maire",
+    "debut": 3.982,
+    "fin": 4.203
+   },
+   {
+    "mot": "en",
+    "debut": 4.226,
+    "fin": 4.272
+   },
+   {
+    "mot": "pyjama.",
+    "debut": 4.307,
+    "fin": 4.783
+   },
+   {
+    "mot": "Trois",
+    "debut": 5.062,
+    "fin": 5.329
+   },
+   {
+    "mot": "cents",
+    "debut": 5.352,
+    "fin": 5.503
+   },
+   {
+    "mot": "personnes",
+    "debut": 5.526,
+    "fin": 5.956
+   },
+   {
+    "mot": "sur",
+    "debut": 5.979,
+    "fin": 6.107
+   },
+   {
+    "mot": "une",
+    "debut": 6.153,
+    "fin": 6.246
+   },
+   {
+    "mot": "seule",
+    "debut": 6.269,
+    "fin": 6.432
+   },
+   {
+    "mot": "manivelle.",
+    "debut": 6.455,
+    "fin": 7.059
+   }
+  ]
+ },
+ "16": {
+  "perso": "MAIRE",
+  "texte": "À trois ! Un, deux... TROIS !",
+  "duree": 1.857596,
+  "mots": [
+   {
+    "mot": "À",
+    "debut": 0.0,
+    "fin": 0.07
+   },
+   {
+    "mot": "trois",
+    "debut": 0.151,
+    "fin": 0.488
+   },
+   {
+    "mot": "!",
+    "debut": 0.522,
+    "fin": 0.58
+   },
+   {
+    "mot": "Un,",
+    "debut": 0.731,
+    "fin": 0.906
+   },
+   {
+    "mot": "deux...",
+    "debut": 0.94,
+    "fin": 1.265
+   },
+   {
+    "mot": "TROIS",
+    "debut": 1.3,
+    "fin": 1.602
+   },
+   {
+    "mot": "!",
+    "debut": 1.637,
+    "fin": 1.858
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Le sablier a basculé. Le plus grand retournement de l'histoire de la ville.",
+  "duree": 3.668753,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "sablier",
+    "debut": 0.151,
+    "fin": 0.569
+   },
+   {
+    "mot": "a",
+    "debut": 0.627,
+    "fin": 0.673
+   },
+   {
+    "mot": "basculé.",
+    "debut": 0.731,
+    "fin": 1.289
+   },
+   {
+    "mot": "Le",
+    "debut": 1.498,
+    "fin": 1.591
+   },
+   {
+    "mot": "plus",
+    "debut": 1.625,
+    "fin": 1.765
+   },
+   {
+    "mot": "grand",
+    "debut": 1.8,
+    "fin": 2.032
+   },
+   {
+    "mot": "retournement",
+    "debut": 2.078,
+    "fin": 2.496
+   },
+   {
+    "mot": "de",
+    "debut": 2.519,
+    "fin": 2.589
+   },
+   {
+    "mot": "l'histoire",
+    "debut": 2.624,
+    "fin": 3.007
+   },
+   {
+    "mot": "de",
+    "debut": 3.03,
+    "fin": 3.088
+   },
+   {
+    "mot": "la",
+    "debut": 3.123,
+    "fin": 3.193
+   },
+   {
+    "mot": "ville.",
+    "debut": 3.239,
+    "fin": 3.669
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "Le lendemain, la ville a fêté son premier jour du gardien. Il a pleuré du sable. Enfin, de vraies larmes, mais un peu sablées.",
+  "duree": 6.222948,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "lendemain,",
+    "debut": 0.139,
+    "fin": 0.534
+   },
+   {
+    "mot": "la",
+    "debut": 0.662,
+    "fin": 0.743
+   },
+   {
+    "mot": "ville",
+    "debut": 0.801,
+    "fin": 0.987
+   },
+   {
+    "mot": "a",
+    "debut": 1.01,
+    "fin": 1.045
+   },
+   {
+    "mot": "fêté",
+    "debut": 1.103,
+    "fin": 1.3
+   },
+   {
+    "mot": "son",
+    "debut": 1.347,
+    "fin": 1.463
+   },
+   {
+    "mot": "premier",
+    "debut": 1.509,
+    "fin": 1.788
+   },
+   {
+    "mot": "jour",
+    "debut": 1.823,
+    "fin": 1.95
+   },
+   {
+    "mot": "du",
+    "debut": 1.985,
+    "fin": 2.055
+   },
+   {
+    "mot": "gardien.",
+    "debut": 2.09,
+    "fin": 2.438
+   },
+   {
+    "mot": "Il",
+    "debut": 2.589,
+    "fin": 2.705
+   },
+   {
+    "mot": "a",
+    "debut": 2.763,
+    "fin": 2.786
+   },
+   {
+    "mot": "pleuré",
+    "debut": 2.844,
+    "fin": 3.111
+   },
+   {
+    "mot": "du",
+    "debut": 3.146,
+    "fin": 3.228
+   },
+   {
+    "mot": "sable.",
+    "debut": 3.262,
+    "fin": 3.634
+   },
+   {
+    "mot": "Enfin,",
+    "debut": 3.68,
+    "fin": 4.098
+   },
+   {
+    "mot": "de",
+    "debut": 4.214,
+    "fin": 4.342
+   },
+   {
+    "mot": "vraies",
+    "debut": 4.4,
+    "fin": 4.632
+   },
+   {
+    "mot": "larmes,",
+    "debut": 4.69,
+    "fin": 5.016
+   },
+   {
+    "mot": "mais",
+    "debut": 5.201,
+    "fin": 5.352
+   },
+   {
+    "mot": "un",
+    "debut": 5.387,
+    "fin": 5.468
+   },
+   {
+    "mot": "peu",
+    "debut": 5.538,
+    "fin": 5.666
+   },
+   {
+    "mot": "sablées.",
+    "debut": 5.712,
+    "fin": 6.223
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "Mais en rangeant la manivelle, j'ai vu une deuxième porte. Avec écrit dessus : Sablier numéro deux.",
+  "duree": 5.479909,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "en",
+    "debut": 0.186,
+    "fin": 0.244
+   },
+   {
+    "mot": "rangeant",
+    "debut": 0.302,
+    "fin": 0.615
+   },
+   {
+    "mot": "la",
+    "debut": 0.65,
+    "fin": 0.708
+   },
+   {
+    "mot": "manivelle,",
+    "debut": 0.755,
+    "fin": 1.289
+   },
+   {
+    "mot": "j'ai",
+    "debut": 1.44,
+    "fin": 1.591
+   },
+   {
+    "mot": "vu",
+    "debut": 1.625,
+    "fin": 1.811
+   },
+   {
+    "mot": "une",
+    "debut": 1.892,
+    "fin": 2.009
+   },
+   {
+    "mot": "deuxième",
+    "debut": 2.043,
+    "fin": 2.485
+   },
+   {
+    "mot": "porte.",
+    "debut": 2.519,
+    "fin": 2.891
+   },
+   {
+    "mot": "Avec",
+    "debut": 2.995,
+    "fin": 3.262
+   },
+   {
+    "mot": "écrit",
+    "debut": 3.332,
+    "fin": 3.541
+   },
+   {
+    "mot": "dessus",
+    "debut": 3.564,
+    "fin": 3.913
+   },
+   {
+    "mot": ":",
+    "debut": 3.947,
+    "fin": 3.982
+   },
+   {
+    "mot": "Sablier",
+    "debut": 4.191,
+    "fin": 4.679
+   },
+   {
+    "mot": "numéro",
+    "debut": 4.783,
+    "fin": 5.085
+   },
+   {
+    "mot": "deux.",
+    "debut": 5.132,
+    "fin": 5.48
+   }
+  ]
+ },
+ "20": {
+  "perso": "NARR",
+  "texte": "Il y a une autre ville. Et elle n'a plus de gardien.",
+  "duree": 2.368435,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "y",
+    "debut": 0.174,
+    "fin": 0.197
+   },
+   {
+    "mot": "a",
+    "debut": 0.232,
+    "fin": 0.255
+   },
+   {
+    "mot": "une",
+    "debut": 0.29,
+    "fin": 0.372
+   },
+   {
+    "mot": "autre",
+    "debut": 0.395,
+    "fin": 0.58
+   },
+   {
+    "mot": "ville.",
+    "debut": 0.627,
+    "fin": 0.952
+   },
+   {
+    "mot": "Et",
+    "debut": 1.161,
+    "fin": 1.277
+   },
+   {
+    "mot": "elle",
+    "debut": 1.3,
+    "fin": 1.416
+   },
+   {
+    "mot": "n'a",
+    "debut": 1.451,
+    "fin": 1.521
+   },
+   {
+    "mot": "plus",
+    "debut": 1.567,
+    "fin": 1.707
+   },
+   {
+    "mot": "de",
+    "debut": 1.741,
+    "fin": 1.8
+   },
+   {
+    "mot": "gardien.",
+    "debut": 1.834,
+    "fin": 2.368
+   }
+  ]
+ },
+ "21": {
+  "perso": "NARR",
+  "texte": "Et toi, tu aurais tourné la manivelle avec lui ? Dis-le en commentaire.",
+  "duree": 3.622313,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.174,
+    "fin": 0.476
+   },
+   {
+    "mot": "tu",
+    "debut": 0.58,
+    "fin": 0.685
+   },
+   {
+    "mot": "aurais",
+    "debut": 0.708,
+    "fin": 0.882
+   },
+   {
+    "mot": "tourné",
+    "debut": 0.917,
+    "fin": 1.138
+   },
+   {
+    "mot": "la",
+    "debut": 1.173,
+    "fin": 1.219
+   },
+   {
+    "mot": "manivelle",
+    "debut": 1.254,
+    "fin": 1.567
+   },
+   {
+    "mot": "avec",
+    "debut": 1.591,
+    "fin": 1.765
+   },
+   {
+    "mot": "lui",
+    "debut": 1.834,
+    "fin": 1.939
+   },
+   {
+    "mot": "?",
+    "debut": 2.043,
+    "fin": 2.101
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.38,
+    "fin": 2.728
+   },
+   {
+    "mot": "en",
+    "debut": 2.81,
+    "fin": 2.937
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.984,
+    "fin": 3.622
+   }
+  ]
+ }
+}
