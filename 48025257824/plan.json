@@ -1,0 +1,27 @@
+{
+ "dilemmas": [
+  [
+   "Never get sick",
+   "Never get tired"
+  ],
+  [
+   "Live in a big city",
+   "Live on a quiet island"
+  ],
+  [
+   "Fight 1 horse-sized duck",
+   "Fight 100 duck-sized horses"
+  ],
+  [
+   "Be a kid again",
+   "Be an adult right now"
+  ],
+  [
+   "Always be 10 min late",
+   "Always be 20 min early"
+  ]
+ ],
+ "seed": 2,
+ "episode": 23,
+ "concept": "wouldrather"
+}
