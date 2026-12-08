@@ -1,0 +1,32 @@
+{
+ "dossier": "assets/roblox/abs_08_sablier",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "GARDIEN": "GFj5Qf6cNQ3Lgp8VKBwc",
+  "MAIRE": "papd083UqIoSWdSkh3fG",
+  "LILY": "Yx2a8qp2EqI9c5i8MzBo"
+ },
+ "lignes": [
+  ["01", "NARR", "Dans cette ville, on vit dans un sablier géant. Et chaque jour, il faut le retourner. Sinon, tout le monde est enterré."],
+  ["02", "NARR", "Le matin, on vit en haut. Le sable coule sous nos pieds, et la ville du dessous disparaît petit à petit."],
+  ["03", "NARR", "Le boulanger vend des croissants qui glissent. L'école a des toboggans à la place des escaliers. Et le facteur livre le courrier en luge."],
+  ["04", "NARR", "Mamie Odette a un aspirateur à sable. Elle l'appelle Gérard. Il est plein depuis mille neuf cent quatre-vingt-sept."],
+  ["05", "NARR", "Et chaque nuit, à minuit pile, le sablier se retourne tout seul. Tout le monde s'accroche. Et la ville du dessous redevient celle du dessus."],
+  ["06", "NARR", "Personne ne sait comment. On dit juste : c'est la magie de la ville."],
+  ["07", "NARR", "Moi, je voulais savoir. Alors cette nuit-là, je ne me suis pas accroché. Je suis monté."],
+  ["08", "NARR", "Tout en haut du verre, il y avait une porte. Et derrière la porte, une manivelle. Énorme."],
+  ["09", "NARR", "Et accroché à la manivelle, un vieux monsieur. Tout petit. Tout seul. Les mains en sang."],
+  ["10", "GARDIEN", "Ne dis rien à personne, petit. Ça fait soixante ans que je la tourne. Chaque nuit.", "brise"],
+  ["11", "NARR", "Soixante ans. Sans un seul jour de congé. Personne ne lui avait jamais dit merci. Personne ne savait qu'il existait."],
+  ["12", "NARR", "Mais ce soir-là, la manivelle s'est bloquée. Il était trop vieux. Plus assez fort."],
+  ["13", "NARR", "Minuit et une minute. Le sable continuait de tomber. En bas, il ne restait plus que les toits."],
+  ["14", "NARR", "J'ai poussé. Rien. Alors j'ai sonné la cloche de l'école. Toute la nuit."],
+  ["15", "NARR", "Ils sont tous montés. Le boulanger. Mamie Odette, avec Gérard. Le maire en pyjama. Trois cents personnes sur une seule manivelle."],
+  ["16", "MAIRE", "À trois ! Un, deux... TROIS !"],
+  ["17", "NARR", "Le sablier a basculé. Le plus grand retournement de l'histoire de la ville."],
+  ["18", "NARR", "Le lendemain, la ville a fêté son premier jour du gardien. Il a pleuré du sable. Enfin, de vraies larmes, mais un peu sablées."],
+  ["19", "NARR", "Mais en rangeant la manivelle, j'ai vu une deuxième porte. Avec écrit dessus : Sablier numéro deux."],
+  ["20", "NARR", "Il y a une autre ville. Et elle n'a plus de gardien."],
+  ["21", "NARR", "Et toi, tu aurais tourné la manivelle avec lui ? Dis-le en commentaire."]
+ ]
+}
