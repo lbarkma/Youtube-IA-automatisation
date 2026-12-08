@@ -27,15 +27,31 @@ SLOTS_UTC = (11, 17)    # 12 h et 18 h à Paris (heure d'hiver) ; 18 h = midi su
 PUBLISH_HOUR_UTC = SLOTS_UTC[-1]  # créneau des épisodes enregistrés avant le passage à 2/jour
 WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on accepte 4 h après l'heure
 
-TITLES = [  # titres « défi » : le meilleur épisode (ép. 2, 63 % regardé) = « Level 5 Is Impossible »
-    "Can You Spot The Odd One? Level 5 Is Impossible",
+# Titres « défi ». Bilan 08/12 (11 ép.) : les titres qui disent « Find/Spot The Odd One » font le plus de vues
+# (#9 31 k, #7 28 k, #4 24 k, #8 14 k) ; « I Bet You Can't… » (5 k), « Broke My Brain » (7 k) et
+# « Nobody Passes… » (4 k) retirés.
+TITLES = [
     "Level 5 Is Impossible! Find The Odd One Out",
-    "Nobody Passes Level 5... Can You?",
-    "Can You Beat Level 5? Find The Odd One",
-    "Level 5 Broke My Brain! Spot The Odd One",
-    "I Bet You Can't Pass Level 5",
     "Only 1% Reach Level 5! Find The Odd One",
+    "Can You Beat Level 5? Find The Odd One",
+    "Can You Spot The Odd One? Level 5 Is Impossible",
 ]
+# Édition Noël : en décembre, le créneau de 18 h passe aux objets de Noël (test contre midi, objets habituels).
+TITLES_NOEL = [
+    "Christmas Edition! Find The Odd One Out 🎄 Level 5 Is Impossible",
+    "Find The Odd One Out 🎄 Christmas Edition! Only 1% Reach Level 5",
+    "Can You Spot The Odd One? 🎄 Christmas Edition",
+]
+NOEL_SLOT_UTC = 17
+NOEL_DAYS = (dt.date(2026, 12, 8), dt.date(2026, 12, 26))  # inclus
+
+
+def theme_for(now: dt.datetime) -> str:
+    in_season = NOEL_DAYS[0] <= now.date() <= NOEL_DAYS[1]
+    return "noel" if in_season and current_slot(now) == NOEL_SLOT_UTC else ""
+
+
+TAGS_NOEL = ["christmas", "christmas puzzle", "christmas odd one out"]
 TAGS = ["find the odd one out", "odd one out", "spot the difference", "puzzle", "brain teaser",
         "find the difference", "eye test", "quiz", "shorts"]
 
@@ -71,9 +87,11 @@ def seed_for(episode: int) -> int:
 
 
 def metadata(episode: int, ep) -> tuple[str, str]:
-    title = f"{TITLES[(episode - 1) % len(TITLES)]} #{episode}"
+    pool = TITLES_NOEL if ep.theme == "noel" else TITLES
+    title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
     names = ", ".join(lv.obj for lv in ep.levels)
-    desc = ("5 levels, each one harder. Level 5 is impossible... can you beat it?\n"
+    intro = "Christmas edition! " if ep.theme == "noel" else ""
+    desc = (intro + "5 levels, each one harder. Level 5 is impossible... can you beat it?\n"
             f"Today: {names}.\n\n"
             "Comment your level and follow for a new puzzle twice a day!\n\n"
             "#shorts #puzzle #oddoneout #braintest")
@@ -85,7 +103,7 @@ def check_video(path: Path) -> list[str]:
     return rb_check(path)
 
 
-def upload(path: Path, title: str, desc: str) -> str:
+def upload(path: Path, title: str, desc: str, tags: list[str] = TAGS) -> str:
     os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN", "")
     from googleapiclient.http import MediaFileUpload
     from etsi.youtube import _client
@@ -94,7 +112,7 @@ def upload(path: Path, title: str, desc: str) -> str:
     if not CHANNEL_ID or CHANNEL_ID not in chans:
         raise RuntimeError(f"le jeton INTRUS_YOUTUBE_REFRESH_TOKEN n'est pas celui de la chaîne attendue ({chans})")
     body = {
-        "snippet": {"title": title, "description": desc, "tags": TAGS, "categoryId": "24",
+        "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "24",
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False, "embeddable": True},
@@ -137,9 +155,11 @@ def main() -> int:
         return 0
     episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
     from intrus import short  # numpy/cairo : seulement pour le rendu
-    avoid = history["episodes"][-1]["objects"] if history["episodes"] else []
+    theme = theme_for(now)
+    same = [e for e in history["episodes"] if e.get("theme", "") == theme]
+    avoid = same[-1]["objects"] if same and theme != "noel" else []  # Noël : toujours les 5 mêmes objets
     seed = seed_for(episode)
-    ep = short.build(episode, seed, avoid)
+    ep = short.build(episode, seed, avoid, theme)
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}.mp4"
     short.produce(ep, video)
@@ -154,10 +174,10 @@ def main() -> int:
     summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
     if a.dry_run:
         return 0
-    vid = upload(video, title, desc)
+    vid = upload(video, title, desc, TAGS + TAGS_NOEL if theme else TAGS)
     summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
     history["episodes"].append({"ep": episode, "date": today, "slot": current_slot(now), "seed": seed, "video_id": vid, "title": title,
-                                "objects": [lv.obj for lv in ep.levels]})
+                                "theme": theme, "objects": [lv.obj for lv in ep.levels]})
     save_history(history)
     return 0
 
