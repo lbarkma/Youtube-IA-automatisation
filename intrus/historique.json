@@ -176,6 +176,21 @@
     "fish",
     "umbrella"
    ]
+  },
+  {
+   "ep": 13,
+   "date": "2026-12-08",
+   "slot": 17,
+   "seed": 13007,
+   "video_id": "uifOiY4DWBs",
+   "title": "I Bet You Can't Pass Level 5 #13",
+   "objects": [
+    "clock",
+    "apple",
+    "star",
+    "cupcake",
+    "house"
+   ]
   }
  ]
 }
