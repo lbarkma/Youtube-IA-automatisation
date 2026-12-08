@@ -277,6 +277,16 @@
     "Malaysia",
     "Guatemala"
    ]
+  },
+  {
+   "ep": 23,
+   "date": "2026-12-08",
+   "slot": 0,
+   "format": "wouldrather",
+   "rule": "wouldrather",
+   "seed": 2,
+   "video_id": "cd6WH5or5kY",
+   "title": "Would You Rather? #3 Is Impossible"
   }
  ]
 }
