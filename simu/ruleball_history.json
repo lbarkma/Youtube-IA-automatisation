@@ -314,6 +314,16 @@
     "Kenya",
     "Paraguay"
    ]
+  },
+  {
+   "ep": 26,
+   "date": "2026-12-08",
+   "slot": 3,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 2,
+   "video_id": "nic39rfBvBg",
+   "title": "Higher Or Lower: Guess The Bigger Population"
   }
  ]
 }
