@@ -32,7 +32,7 @@ SMS = lambda txt, hr: {"name": "phone_sms", "place": "big", "label": f"Numéro i
 
 scenes = [
     ("Trois heures douze. Quelqu'un marche dans ta maison. Ton père entre dans ta chambre, terrifié : « [H:peur] Ne fais confiance à personne avant vingt heures. Personne. »", [
-        S("Quelqu'un marche", "living_room", "wide", [GRIS("sneak", pos="center")], sfx=["footsteps"], camera="pan_right", mood="night", tag="03h12"),
+        S("Quelqu'un marche", "slum_entry", "wide", [GRIS("sneak", pos="right")], sfx=["footsteps"], camera="pan_left", mood="night", tag="03h12"),
         S("Ton père entre", "bedroom", "wide", [DAD("scared", pos="right"), ME("shock", pos="left")], fx=["exclamation"], camera="shake", mood="night", tag="03h12", focus=0),
         S("Ne fais confiance", "bedroom", "closeup", [DAD("whisper")], fx=["sweat"], camera="zoom_in", mood="night", tag="03h12"),
         S("Personne", "bedroom", "medium", [DAD("point", pos="right"), ME("scared", pos="left")], camera="shake", mood="night", tag="AVANT 20H"),
@@ -53,8 +53,8 @@ scenes = [
         S("rien dit", "school", "closeup", [ME("shock")], fx=["sweat"], camera="shake", mood="gloomy", tag="8h01"),
     ], ["Sami", "rien dit"]),
     ("Dix heures. Derrière la grille, un homme en sweat gris te fixe. Le même que cette nuit.", [
-        S("Derrière la grille", "school", "wide", [GRIS("idle", pos="right"), ME("scared", pos="left")], camera="zoom_in", mood="gloomy", tag="10h00", focus=0),
-        S("Le même", "school", "medium", [GRIS("point")], camera="shake", sfx=["heartbeat"], mood="danger", tag="10h00"),
+        S("Derrière la grille", "cite", "wide", [GRIS("idle", pos="right"), ME("scared", pos="left")], camera="zoom_in", mood="gloomy", tag="10h00", focus=0),
+        S("Le même", "cite", "medium", [GRIS("point")], camera="shake", sfx=["heartbeat"], mood="danger", tag="10h00"),
     ], ["sweat gris", "cette nuit"]),
     ("Midi. Le principal t'arrête : « [H] Ton oncle est venu te chercher. » Tu n'as pas d'oncle.", [
         S("Le principal", "hallway", "wide", [DIR("talk", pos="right"), ME("idle", pos="left")], camera="pan_left", mood="morning", tag="12h00", focus=0),
@@ -71,7 +71,7 @@ scenes = [
         S("Et derrière elle", "hallway", "wide", [GRIS("idle", pos="right"), MOM("smile", pos="center"), ME("scared", pos="left")], camera="shake", sfx=["heartbeat"], mood="danger", tag="12h03", focus=0),
     ], ["ta mère", "sweat gris"]),
     ("Tu prends la main de ta mère, ou tu cours à la cantine ? Dis-le en commentaire : la partie deux suivra ton choix.", [
-        S("Tu prends la main", "hallway", "closeup", [ME("think")], thought="?", camera="zoom_in", mood="gloomy", tag="AVANT 20H"),
+        S("Tu prends la main", "hallway", "closeup", [ME("scared")], thought="?", camera="zoom_in", mood="gloomy", tag="AVANT 20H"),
         S("Dis-le en commentaire", "hallway", "wide", [GRIS("idle", pos="right"), MOM("smile", pos="center"), ME("scared", pos="left")], label="A : TA MÈRE / B : LA CANTINE", mood="gloomy"),
     ], ["ta mère", "cantine", "commentaire"]),
 ]
