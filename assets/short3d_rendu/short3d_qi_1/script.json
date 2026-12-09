@@ -1,0 +1,870 @@
+{
+ "question": "Et si tu te réveillais avec un QI infini ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu t'es réveillé ce matin avec un QI infini. Et la première chose que ton cerveau a calculée, c'est que dans quatre minutes, ta maison explose.",
+   "shots": [
+    {
+     "says": "Tu t'es réveillé",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "label": "QI : ∞ / PARTIE 1"
+    },
+    {
+     "says": "ton cerveau a calculée",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h38"
+    },
+    {
+     "says": "quatre minutes",
+     "bg": "bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "house_xray",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "mood": "danger",
+     "tag": "7h38 · 4:00"
+    },
+    {
+     "says": "ta maison explose",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "7h38 · 4:00"
+    }
+   ],
+   "keywords": [
+    "QI infini",
+    "quatre minutes",
+    "explose"
+   ]
+  },
+  {
+   "narration": "Tu ne sais pas comment tu le sais. Mais tu vois tout. La vitesse de la poussière. Le cœur de ton chien qui bat trop vite. Et une odeur, minuscule, que personne d'autre ne sent. Du gaz.",
+   "shots": [
+    {
+     "says": "Tu ne sais pas",
+     "bg": "bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "mood": "night",
+     "tag": "QI ∞ · 7h38"
+    },
+    {
+     "says": "la poussière",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "math",
+      "sparkle"
+     ],
+     "camera": "pan_right",
+     "mood": "night",
+     "tag": "QI ∞ · 7h38",
+     "focus": 0
+    },
+    {
+     "says": "ton chien",
+     "bg": "living_room",
+     "framing": "medium",
+     "chars": [],
+     "items": [
+      {
+       "name": "dog_face",
+       "place": "pop"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "mood": "night",
+     "tag": "QI ∞ · 7h39"
+    },
+    {
+     "says": "une odeur",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "gas"
+     ],
+     "camera": "pan_left",
+     "mood": "night",
+     "tag": "QI ∞ · 7h39"
+    },
+    {
+     "says": "Du gaz",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "gas",
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "7h39 · 3:00"
+    }
+   ],
+   "keywords": [
+    "tout",
+    "chien",
+    "gaz"
+   ]
+  },
+  {
+   "narration": "Tu descends. Ta mère boit son café. Ton cerveau te dit : sa tasse tombe dans trois secondes. Trois. Deux. Un.",
+   "shots": [
+    {
+     "says": "Tu descends",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "drink",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "left"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "morning",
+     "tag": "QI ∞ · 7h39",
+     "focus": 1
+    },
+    {
+     "says": "sa tasse tombe",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "drink"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "mood": "morning",
+     "tag": "QI ∞ · 7h39"
+    },
+    {
+     "says": "Trois",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "cup",
+       "place": "big"
+      }
+     ],
+     "big": "3",
+     "sfx": [
+      "tick"
+     ],
+     "mood": "morning",
+     "tag": "QI ∞ · 7h39"
+    },
+    {
+     "says": "Deux",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "cup",
+       "place": "big"
+      }
+     ],
+     "big": "2",
+     "sfx": [
+      "tick"
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "QI ∞ · 7h39"
+    },
+    {
+     "says": "Un",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "cup",
+       "place": "fall"
+      }
+     ],
+     "big": "1",
+     "sfx": [
+      "tick"
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "QI ∞ · 7h39"
+    }
+   ],
+   "keywords": [
+    "tasse",
+    "trois secondes"
+   ]
+  },
+  {
+   "narration": "« [FA] Mais, comment tu savais ? »",
+   "shots": [
+    {
+     "says": "comment tu savais",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "sfx": [
+      "glass"
+     ],
+     "camera": "shake",
+     "mood": "morning",
+     "tag": "QI ∞ · 7h39"
+    }
+   ],
+   "keywords": [
+    "savais"
+   ]
+  },
+  {
+   "narration": "Pas le temps. Il reste trois minutes. Le bouton du gaz est ouvert à fond. Et dessus, une trace de gant. Quelqu'un l'a ouvert exprès. Cette nuit. Pendant que vous dormiez.",
+   "shots": [
+    {
+     "says": "Pas le temps",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "panic"
+      }
+     ],
+     "fx": [
+      "gas"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "7h39 · 3:00"
+    },
+    {
+     "says": "Le bouton du gaz",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "gas_knob",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "gas"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "7h40"
+    },
+    {
+     "says": "une trace de gant",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "gas_knob",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "7h40"
+    },
+    {
+     "says": "Quelqu'un l'a ouvert",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "sneak",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "footsteps"
+     ],
+     "camera": "pan_left",
+     "mood": "flashback",
+     "tag": "CETTE NUIT"
+    },
+    {
+     "says": "Pendant que vous dormiez",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "sleep",
+       "pos": "center"
+      }
+     ],
+     "mood": "night",
+     "tag": "CETTE NUIT"
+    }
+   ],
+   "keywords": [
+    "trois minutes",
+    "gaz",
+    "gant",
+    "exprès"
+   ]
+  },
+  {
+   "narration": "« [H:peur] Maman, on sort. Maintenant. » « [FA] Arrête, je ne sens rien du tout. » Normal. Il faut un QI infini pour le sentir. Ton cerveau teste mille phrases en une seconde. Une seule marche.",
+   "shots": [
+    {
+     "says": "Maman, on sort",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "arms_crossed",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "point",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "gas"
+     ],
+     "mood": "danger",
+     "tag": "7h40 · 2:00",
+     "focus": 1
+    },
+    {
+     "says": "Arrête",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "arms_crossed"
+      }
+     ],
+     "mood": "morning",
+     "tag": "7h40 · 2:00"
+    },
+    {
+     "says": "Normal",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "7h41 · 1:30"
+    },
+    {
+     "says": "mille phrases",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math",
+      "speed_lines"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "7h41 · 1:30"
+    },
+    {
+     "says": "Une seule marche",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "happy"
+      }
+     ],
+     "fx": [
+      "idea"
+     ],
+     "mood": "night",
+     "tag": "7h41 · 1:30"
+    }
+   ],
+   "keywords": [
+    "sors",
+    "QI infini",
+    "mille phrases"
+   ]
+  },
+  {
+   "narration": "« [H] Maman. Lila dort juste au-dessus de la cuisine. »",
+   "shots": [
+    {
+     "says": "Lila dort",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "idle",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "talk",
+       "pos": "left"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "7h41 · 1:00",
+     "focus": 1
+    },
+    {
+     "says": "au-dessus de la cuisine",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "7h41 · 1:00"
+    }
+   ],
+   "keywords": [
+    "Lila",
+    "au-dessus"
+   ]
+  },
+  {
+   "narration": "Elle part en courant. Lila dans les bras, le chien, la porte. Sept heures quarante-deux.",
+   "shots": [
+    {
+     "says": "Elle part en courant",
+     "bg": "living_room",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "run",
+       "pos": "center",
+       "holding": "sister_back"
+      }
+     ],
+     "sfx": [
+      "run"
+     ],
+     "camera": "pan_right",
+     "mood": "danger",
+     "tag": "7h41 · 0:30"
+    },
+    {
+     "says": "le chien, la porte",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "run",
+       "pos": "center"
+      },
+      {
+       "role": "hero",
+       "action": "run",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "dog",
+       "place": "ground"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "camera": "pan_left",
+     "mood": "night",
+     "tag": "7h41 · 0:10",
+     "focus": 1
+    },
+    {
+     "says": "Sept heures quarante-deux",
+     "bg": "street",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "house_burning",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "flash",
+      "explosion",
+      "fire"
+     ],
+     "sfx": [
+      "boom"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "7h42"
+    }
+   ],
+   "keywords": [
+    "courant",
+    "Lila",
+    "quarante-deux"
+   ]
+  },
+  {
+   "narration": "Vous êtes vivants. Mais ton cerveau continue de calculer. Des traces de pas dans le givre. Taille quarante-trois. Elles ne partent pas de chez toi. Elles vont jusqu'à la maison d'en face. Et ton téléphone vibre.",
+   "shots": [
+    {
+     "says": "Vous êtes vivants",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "hug",
+       "pos": "center"
+      },
+      {
+       "role": "sister",
+       "action": "hug",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "tired",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "fire"
+     ],
+     "mood": "night",
+     "tag": "7h42"
+    },
+    {
+     "says": "continue de calculer",
+     "bg": "house_across",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "mood": "night",
+     "tag": "QI ∞ · 7h43"
+    },
+    {
+     "says": "Des traces de pas",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "math"
+     ],
+     "camera": "pan_left",
+     "mood": "night",
+     "tag": "QI ∞ · 7h43"
+    },
+    {
+     "says": "Taille quarante-trois",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [],
+     "big": "43",
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h43"
+    },
+    {
+     "says": "la maison d'en face",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "heartbeat"
+     ],
+     "mood": "night",
+     "tag": "QI ∞ · 7h43",
+     "focus": 0
+    },
+    {
+     "says": "ton téléphone vibre",
+     "bg": "house_across",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone",
+       "place": "big"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "camera": "shake",
+     "mood": "night",
+     "tag": "7h43"
+    }
+   ],
+   "keywords": [
+    "vivants",
+    "traces de pas",
+    "quarante-trois",
+    "en face"
+   ]
+  },
+  {
+   "narration": "Numéro inconnu : « Tu n'étais pas censé te réveiller. »",
+   "shots": [
+    {
+     "says": "Numéro inconnu",
+     "bg": "house_across",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_sms",
+       "place": "big",
+       "label": "Numéro inconnu|Tu n'étais pas censé te réveiller.|07:43"
+      }
+     ],
+     "sfx": [
+      "notif"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "7h43"
+    },
+    {
+     "says": "te réveiller",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "7h43",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "inconnu",
+    "réveiller"
+   ]
+  },
+  {
+   "narration": "Tu fais quoi ? A : tu traverses la rue, maintenant. B : tu dis tout à ta mère et à la police. Dis-le en commentaire, et abonne-toi pour la partie deux.",
+   "shots": [
+    {
+     "says": "Tu fais quoi",
+     "bg": "house_across",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞"
+    },
+    {
+     "says": "Dis-le en commentaire",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      }
+     ],
+     "label": "A : TRAVERSER / B : LA POLICE",
+     "mood": "night",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "traverses",
+    "police",
+    "commentaire"
+   ]
+  }
+ ],
+ "youtube_title": "QI infini : ta maison explose à 7h42, partie 1",
+ "youtube_description": "A : tu traverses la rue. B : tu dis tout à ta mère et à la police. Ton choix en commentaire décide de la partie 2.\n\n#histoire #animation #pov",
+ "tags": [
+  "histoire",
+  "pov",
+  "animation",
+  "qi infini",
+  "génie",
+  "mystère",
+  "famille",
+  "partie 1",
+  "et si",
+  "ifstorm"
+ ],
+ "short_title": "QI infini : ta maison explose à 7h42 😱 Partie 1 #Shorts",
+ "thumbnail_text": "QI ∞",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded bedroom at night, floating equations, no text.",
+ "thumbnail_other_label": "",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "bedroom",
+  "framing": "medium",
+  "chars": [
+   {
+    "role": "hero",
+    "action": "shock"
+   }
+  ],
+  "fx": [
+   "math"
+  ]
+ },
+ "next_episode_teaser": "ton choix : traverser la rue ou la police"
+}
