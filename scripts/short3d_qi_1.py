@@ -37,7 +37,7 @@ scenes = [
         S("Tu ne sais pas", "bedroom", "medium", [ME("look_around")], fx=["math"], mood="night", tag="QI ∞ · 7h38"),
         S("la poussière", "bedroom", "wide", [ME("think", pos="left")], fx=["math", "sparkle"], camera="pan_right", mood="night", tag="QI ∞ · 7h38", focus=0),
         S("ton chien", "living_room", "medium", [], items=[{"name": "dog_face", "place": "pop"}], fx=["math"], sfx=["heartbeat"], mood="night", tag="QI ∞ · 7h39"),
-        S("une odeur", "kitchen", "wide", [], fx=["gas"], camera="pan_left", mood="night", tag="QI ∞ · 7h39"),
+        S("une odeur", "kitchen", "wide", [ME("look_around", pos="left")], fx=["gas"], camera="pan_left", mood="night", tag="QI ∞ · 7h39"),
         S("Du gaz", "kitchen", "closeup", [ME("shock")], fx=["gas", "sweat"], camera="zoom_in", mood="danger", tag="7h39 · 3:00"),
     ], ["tout", "chien", "gaz"]),
     ("Tu descends. Ta mère boit son café. Ton cerveau te dit : sa tasse tombe dans trois secondes. Trois. Deux. Un.", [
@@ -58,7 +58,7 @@ scenes = [
         S("Pendant que vous dormiez", "bedroom", "wide", [LILA("sleep", pos="center")], mood="night", tag="CETTE NUIT"),
     ], ["trois minutes", "gaz", "gant", "exprès"]),
     ("« [H:peur] Maman, on sort. Maintenant. » « [FA] Arrête, je ne sens rien du tout. » Normal. Il faut un QI infini pour le sentir. Ton cerveau teste mille phrases en une seconde. Une seule marche.", [
-        S("Maman, on sort", "kitchen", "medium", [MOM("arms_crossed", pos="right"), ME("point", pos="left")], fx=["gas"], mood="danger", tag="7h40 · 2:00", focus=1),
+        S("Maman, on sort", "kitchen", "wide", [MOM("arms_crossed", pos="right"), ME("point", pos="left")], fx=["gas"], mood="danger", tag="7h40 · 2:00", focus=1),
         S("Arrête", "kitchen", "closeup", [MOM("arms_crossed")], mood="morning", tag="7h40 · 2:00"),
         S("Normal", "kitchen", "closeup", [ME("think")], fx=["math"], camera="zoom_in", mood="night", tag="7h41 · 1:30"),
         S("mille phrases", "kitchen", "closeup", [ME("think")], fx=["math", "speed_lines"], camera="zoom_in", mood="night", tag="7h41 · 1:30"),
