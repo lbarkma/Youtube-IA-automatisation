@@ -1,0 +1,27 @@
+{
+ "dilemmas": [
+  [
+   "Never be stuck in traffic",
+   "Never get a cold"
+  ],
+  [
+   "Read minds",
+   "See the future"
+  ],
+  [
+   "Live without your phone",
+   "Live without your bed"
+  ],
+  [
+   "Live in a treehouse",
+   "Live in a castle"
+  ],
+  [
+   "Lose all your photos",
+   "Lose all your messages"
+  ]
+ ],
+ "seed": 3,
+ "episode": 30,
+ "concept": "wouldrather"
+}
