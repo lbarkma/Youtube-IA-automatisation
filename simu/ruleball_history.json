@@ -334,6 +334,23 @@
    "seed": 3,
    "video_id": "98e4PaoH3EE",
    "title": "Only 1% Can Spot All 9 Differences 👀"
+  },
+  {
+   "ep": 28,
+   "date": "2026-12-09",
+   "slot": 1,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 3,
+   "video_id": "p1PQJd5I_yk",
+   "title": "Guess The Country In 3 Seconds 🌍",
+   "answers": [
+    "Australia",
+    "New Zealand",
+    "Cuba",
+    "Ethiopia",
+    "Botswana"
+   ]
   }
  ]
 }
