@@ -1,0 +1,1146 @@
+{
+ "question": "Et si tu te réveillais dans le corps d'un monstre ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu t'es réveillé dans le corps d'un père violent. Ta fille te dessine en monstre. Tu dois trois mille euros… et ce matin, on frappe à ta porte.",
+   "shots": [
+    {
+     "says": "Tu t'es réveillé",
+     "bg": "slum_bedroom",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "un père violent",
+     "bg": "slum_living",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "angry",
+       "pos": "left"
+      },
+      {
+       "role": "poor_mom",
+       "action": "cower",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "beer_cans",
+       "place": "ground"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 0
+    },
+    {
+     "says": "Ta fille te dessine",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "kid_drawing",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "trois mille euros",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "debt_notebook",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "on frappe à ta porte",
+     "bg": "slum_entry_empty",
+     "framing": "closeup",
+     "chars": [],
+     "sfx": [
+      "pound"
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "père violent",
+    "monstre",
+    "trois mille euros"
+   ]
+  },
+  {
+   "narration": "Tu ouvres. Trois hommes. Le plus grand tient une batte.",
+   "shots": [
+    {
+     "says": "Tu ouvres",
+     "bg": "slum_entry_empty",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "thug",
+       "action": "point",
+       "pos": "left",
+       "holding": "baseball_bat"
+      },
+      {
+       "role": "creditor",
+       "action": "angry",
+       "pos": "center"
+      },
+      {
+       "role": "thug2",
+       "action": "angry",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "pound"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 0
+    },
+    {
+     "says": "Le plus grand",
+     "bg": "slum_entry_empty",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "thug",
+       "action": "point",
+       "holding": "baseball_bat"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "Trois hommes",
+    "une batte"
+   ]
+  },
+  {
+   "narration": "Karim entre sans demander : « [H] Alors, le monstre… mes trois mille ? »",
+   "shots": [
+    {
+     "says": "Karim entre",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "creditor",
+       "action": "walk",
+       "pos": "right",
+       "move": "enter_right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "shock",
+       "pos": "left"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 0
+    },
+    {
+     "says": "Alors, le monstre",
+     "bg": "slum_living_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "creditor",
+       "action": "point",
+       "pos": "center"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "Karim",
+    "trois mille"
+   ]
+  },
+  {
+   "narration": "Il voit l'appartement qui brille… et s'arrête, surpris.",
+   "shots": [
+    {
+     "says": "Il voit",
+     "bg": "slum_living_clean",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "sparkle"
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "surpris",
+     "bg": "slum_living_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "creditor",
+       "action": "shock"
+      }
+     ],
+     "thought": "?",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "qui brille",
+    "surpris"
+   ]
+  },
+  {
+   "narration": "Ta femme serre la petite contre elle. Avant, ce corps aurait hurlé, frappé, tout cassé.",
+   "shots": [
+    {
+     "says": "Ta femme serre",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "shield",
+       "pos": "left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 1
+    },
+    {
+     "says": "Avant, ce corps",
+     "bg": "slum_living",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "angry",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "beer_cans",
+       "place": "ground"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "serre la petite",
+    "tout cassé"
+   ]
+  },
+  {
+   "narration": "Toi, tu te mets devant elles et tu dis calmement : « Je n'ai pas l'argent. Mais je te rendrai tout. Jusqu'au dernier euro. »",
+   "shots": [
+    {
+     "says": "tu te mets devant elles",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "cower",
+       "pos": "far_left"
+      },
+      {
+       "role": "thin_girl",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "shield",
+       "pos": "center"
+      },
+      {
+       "role": "creditor",
+       "action": "angry",
+       "pos": "right"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 2
+    },
+    {
+     "says": "Je n'ai pas l'argent",
+     "bg": "slum_living_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "talk"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    },
+    {
+     "says": "Jusqu'au dernier euro",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "strong",
+       "pos": "left"
+      },
+      {
+       "role": "creditor",
+       "action": "think",
+       "pos": "far_right"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "Je n'ai pas l'argent",
+    "dernier euro"
+   ]
+  },
+  {
+   "narration": "Karim lève la batte… elle s'arrête à un centimètre de ton visage. Tu ne bouges pas.",
+   "shots": [
+    {
+     "says": "Karim lève la batte",
+     "bg": "slum_living_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "creditor",
+       "action": "point",
+       "pos": "right",
+       "holding": "baseball_bat"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ",
+     "focus": 0
+    },
+    {
+     "says": "Tu ne bouges pas",
+     "bg": "slum_living_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "idle"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "10h00 · KARIM EST LÀ"
+    }
+   ],
+   "keywords": [
+    "la batte",
+    "ne bouges pas"
+   ]
+  },
+  {
+   "narration": "« [H] Sept jours. Pas un de plus. » Il frappe la batte contre la porte… et s'en va.",
+   "shots": [
+    {
+     "says": "Sept jours",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "7 JOURS",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "7 JOURS · 3 000 €"
+    },
+    {
+     "says": "Il frappe la batte",
+     "bg": "slum_entry",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "creditor",
+       "action": "angry",
+       "pos": "center",
+       "holding": "baseball_bat"
+      }
+     ],
+     "sfx": [
+      "pound"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "7 JOURS · 3 000 €"
+    }
+   ],
+   "keywords": [
+    "Sept jours",
+    "s'en va"
+   ]
+  },
+  {
+   "narration": "La porte claque. La petite sort de derrière sa mère… et prend ta main.",
+   "shots": [
+    {
+     "says": "La porte claque",
+     "bg": "slum_entry_empty",
+     "framing": "medium",
+     "chars": [],
+     "sfx": [
+      "pound"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "7 JOURS · 3 000 €"
+    },
+    {
+     "says": "La petite sort",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "idle",
+       "pos": "far_right"
+      },
+      {
+       "role": "thin_girl",
+       "action": "walk",
+       "pos": "right",
+       "move": "enter_right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "mood": "warm",
+     "tag": "7 JOURS · 3 000 €",
+     "focus": 0
+    },
+    {
+     "says": "et prend ta main",
+     "bg": "slum_kitchen_clean",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "hug",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "cry",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "mood": "warm",
+     "tag": "7 JOURS · 3 000 €",
+     "focus": 1
+    }
+   ],
+   "keywords": [
+    "claque",
+    "ta main"
+   ]
+  },
+  {
+   "narration": "Le lendemain, cinq heures. Il fait froid. Tu fais la queue avec les journaliers devant un chantier.",
+   "shots": [
+    {
+     "says": "Le lendemain, cinq heures",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "5h00",
+     "tag": "JOUR 1 · 3 000 €"
+    },
+    {
+     "says": "Tu fais la queue",
+     "bg": "construction_site",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "worker",
+       "action": "tired",
+       "pos": "far_left"
+      },
+      {
+       "role": "old_worker",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "hero_work",
+       "action": "tired",
+       "pos": "center"
+      },
+      {
+       "role": "worker",
+       "action": "tired",
+       "pos": "right"
+      },
+      {
+       "role": "thug",
+       "action": "idle",
+       "pos": "far_right"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "JOUR 1 · 3 000 €",
+     "focus": 2
+    }
+   ],
+   "keywords": [
+    "cinq heures",
+    "journaliers"
+   ]
+  },
+  {
+   "narration": "Le chef te regarde : « [H] Toi, le costaud. Les sacs de ciment. »",
+   "shots": [
+    {
+     "says": "Le chef",
+     "bg": "construction_site",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "foreman",
+       "action": "point",
+       "pos": "right"
+      },
+      {
+       "role": "hero_work",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 1 · 3 000 €",
+     "focus": 0
+    },
+    {
+     "says": "Les sacs de ciment",
+     "bg": "construction_site",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "cement_pile",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 1 · 3 000 €"
+    }
+   ],
+   "keywords": [
+    "le costaud",
+    "sacs de ciment"
+   ]
+  },
+  {
+   "narration": "Trente-cinq kilos. Cent fois. Ce corps détruit par l'alcool tremble… et tombe à genoux.",
+   "shots": [
+    {
+     "says": "Trente-cinq kilos",
+     "bg": "construction_site",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "carry",
+       "pos": "center",
+       "holding": "cement_bag"
+      }
+     ],
+     "items": [
+      {
+       "name": "cement_pile",
+       "place": "ground"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "JOUR 1 · 3 000 €"
+    },
+    {
+     "says": "Cent fois",
+     "bg": "construction_site",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "tremble",
+       "holding": "cement_bag"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 1 · 3 000 €"
+    },
+    {
+     "says": "et tombe à genoux",
+     "bg": "construction_site",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "fall",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "JOUR 1 · 3 000 €"
+    }
+   ],
+   "keywords": [
+    "Trente-cinq kilos",
+    "à genoux"
+   ]
+  },
+  {
+   "narration": "Le soir, tes mains sont en sang. Un vieux collègue te tend sa gourde : « [V] Tiens bon, mon grand. »",
+   "shots": [
+    {
+     "says": "tes mains sont en sang",
+     "bg": "construction_site",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "hands_blood",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "sunset",
+     "tag": "JOUR 1 · 3 000 €"
+    },
+    {
+     "says": "Un vieux collègue",
+     "bg": "construction_site",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "old_worker",
+       "action": "give",
+       "pos": "right",
+       "holding": "canteen"
+      },
+      {
+       "role": "hero_work",
+       "action": "sad",
+       "pos": "left"
+      }
+     ],
+     "mood": "sunset",
+     "tag": "JOUR 1 · 3 000 €",
+     "focus": 0
+    },
+    {
+     "says": "Tiens bon",
+     "bg": "construction_site",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "old_worker",
+       "action": "idle"
+      }
+     ],
+     "mood": "sunset",
+     "camera": "zoom_out",
+     "tag": "JOUR 1 · 3 000 €"
+    }
+   ],
+   "keywords": [
+    "en sang",
+    "Tiens bon"
+   ]
+  },
+  {
+   "narration": "Quatre-vingts euros. Tu en gardes deux… pour une petite brioche dorée.",
+   "shots": [
+    {
+     "says": "Quatre-vingts euros",
+     "bg": "construction_site",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "money_80",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "sunset",
+     "tag": "JOUR 1 · 2 922 €"
+    },
+    {
+     "says": "Tu en gardes deux",
+     "bg": "bakery",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "give",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "brioche",
+       "place": "on_table"
+      }
+     ],
+     "mood": "warm",
+     "tag": "JOUR 1 · 2 922 €"
+    },
+    {
+     "says": "une petite brioche dorée",
+     "bg": "bakery",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "brioche",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "JOUR 1 · 2 922 €"
+    }
+   ],
+   "keywords": [
+    "Quatre-vingts euros",
+    "brioche"
+   ]
+  },
+  {
+   "narration": "La petite la regarde comme un trésor. Elle en coupe un morceau… pour sa mère.",
+   "shots": [
+    {
+     "says": "comme un trésor",
+     "bg": "slum_kitchen_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "love"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "mood": "warm",
+     "tag": "JOUR 1 · 2 922 €"
+    },
+    {
+     "says": "pour sa mère",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "give",
+       "pos": "right",
+       "holding": "brioche"
+      },
+      {
+       "role": "poor_mom",
+       "action": "cry",
+       "pos": "left"
+      }
+     ],
+     "mood": "warm",
+     "tag": "JOUR 1 · 2 922 €",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "un trésor",
+    "pour sa mère"
+   ]
+  },
+  {
+   "narration": "Ta femme voit tes mains. Sans un mot, elle les lave dans l'eau tiède. Pour la première fois… elle n'a plus peur de toi.",
+   "shots": [
+    {
+     "says": "Ta femme voit tes mains",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "hands_blood",
+       "place": "big"
+      }
+     ],
+     "mood": "warm",
+     "tag": "JOUR 1 · 2 922 €"
+    },
+    {
+     "says": "elle les lave",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "comfort",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "sad",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "water_basin",
+       "place": "on_table"
+      }
+     ],
+     "mood": "warm",
+     "tag": "JOUR 1 · 2 922 €",
+     "focus": 0
+    },
+    {
+     "says": "elle n'a plus peur",
+     "bg": "slum_kitchen_clean",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "cry"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "JOUR 1 · 2 922 €"
+    }
+   ],
+   "keywords": [
+    "tes mains",
+    "plus peur"
+   ]
+  },
+  {
+   "narration": "Jour deux. En rentrant du chantier, tu passes devant le bar, Chez Momo.",
+   "shots": [
+    {
+     "says": "Jour deux",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "JOUR 2",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "tu passes devant le bar",
+     "bg": "bar_front",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "walk",
+       "pos": "left",
+       "move": "enter_left"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "Jour deux",
+    "Chez Momo"
+   ]
+  },
+  {
+   "narration": "Les anciens potes du monstre crient : « [H] Hé ! Ta tournée, comme d'hab ! » Un verre plein t'attend.",
+   "shots": [
+    {
+     "says": "Les anciens potes",
+     "bg": "bar_front",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "barfly",
+       "action": "cheer",
+       "pos": "left",
+       "holding": "beer_glass"
+      },
+      {
+       "role": "barfly2",
+       "action": "laugh",
+       "pos": "center",
+       "holding": "beer_glass"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €",
+     "focus": 0
+    },
+    {
+     "says": "Un verre plein",
+     "bg": "bar_front",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "beer_glass",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "anciens potes",
+    "verre plein"
+   ]
+  },
+  {
+   "narration": "Ton corps hurle. Tes mains tremblent. Juste une gorgée…",
+   "shots": [
+    {
+     "says": "Ton corps hurle",
+     "bg": "bar_front",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "tremble"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "Juste une gorgée",
+     "bg": "bar_front",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "tremble",
+       "pos": "left"
+      },
+      {
+       "role": "barfly",
+       "action": "give",
+       "pos": "right",
+       "holding": "beer_glass"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "hurle",
+    "une gorgée"
+   ]
+  },
+  {
+   "narration": "Ta main s'approche du verre… Tu bois, ou tu rentres ? Et vous, quel choix feriez-vous ?",
+   "shots": [
+    {
+     "says": "Ta main s'approche",
+     "bg": "bar_front",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "beer_glass",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "Tu bois, ou tu rentres",
+     "bg": "bar_front",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "think"
+      }
+     ],
+     "thought": "?",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    },
+    {
+     "says": "Et vous",
+     "bg": "bar_front",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero_work",
+       "action": "idle",
+       "pos": "center"
+      },
+      {
+       "role": "barfly",
+       "action": "cheer",
+       "pos": "far_right",
+       "holding": "beer_glass"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "JOUR 2 · 2 844 €"
+    }
+   ],
+   "keywords": [
+    "Tu bois",
+    "quel choix"
+   ]
+  }
+ ],
+ "youtube_title": "Le monstre, partie 3 : tu te réveilles dans le corps d'un monstre",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "réincarnation",
+  "deuxième chance",
+  "histoire",
+  "émotion",
+  "famille",
+  "partie 3",
+  "animation 3D",
+  "ifstorm"
+ ],
+ "short_title": "Le monstre, partie 3 : il lève sa batte sur toi 😨 #Shorts",
+ "thumbnail_text": "7 JOURS",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D night street in front of a bar with a pink neon sign, no text.",
+ "thumbnail_other_label": "KARIM",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "bar_front",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "hero_work",
+    "action": "tremble",
+    "pos": "center"
+   }
+  ]
+ },
+ "next_episode_teaser": "le verre"
+}

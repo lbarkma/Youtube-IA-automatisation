@@ -1,0 +1,605 @@
+{
+ "question": "Et si tu te réveillais dans le corps d'un monstre ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu t'es réveillé dans le corps d'un père alcoolique. Pour sauver ta famille, tu as conduit la camionnette de Momo… et ce matin, la police t'a embarqué.",
+   "shots": [
+    {
+     "says": "Tu t'es réveillé",
+     "bg": "slum_entry",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "wreck",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "GARDE À VUE · 10h17"
+    },
+    {
+     "says": "la camionnette",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "boss",
+       "action": "smile",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "nervous",
+       "pos": "left"
+      }
+     ],
+     "mood": "night",
+     "tag": "GARDE À VUE · 10h17",
+     "focus": 1
+    },
+    {
+     "says": "la police t'a embarqué",
+     "bg": "slum_entry",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "police",
+       "action": "point",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "shock",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "GARDE À VUE · 10h17",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "père alcoolique",
+    "camionnette",
+    "police"
+   ]
+  },
+  {
+   "narration": "Commissariat. Un policier pose une photo devant toi : la camionnette, devant la Boulangerie Rose. Tes empreintes sur le volant.",
+   "shots": [
+    {
+     "says": "Commissariat",
+     "bg": "office",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "police",
+       "action": "angry",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "nervous",
+       "pos": "left"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "GARDE À VUE · 10h17",
+     "focus": 0
+    },
+    {
+     "says": "une photo",
+     "bg": "office",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "photo",
+       "place": "big",
+       "label": "BOULANGERIE ROSE"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "GARDE À VUE · 10h17"
+    },
+    {
+     "says": "Tes empreintes",
+     "bg": "office",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "GARDE À VUE · 10h17"
+    }
+   ],
+   "keywords": [
+    "photo",
+    "empreintes"
+   ]
+  },
+  {
+   "narration": "« [H] Deux hommes cagoulés. Un pied-de-biche. Et toi au volant. Tu prends cinq ans… sauf si tu me donnes un nom. »",
+   "shots": [
+    {
+     "says": "Deux hommes cagoulés",
+     "bg": "office",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "police",
+       "action": "angry"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "5 ANS DE PRISON ?"
+    },
+    {
+     "says": "Un pied-de-biche",
+     "bg": "office",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "crowbar",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "5 ANS DE PRISON ?"
+    },
+    {
+     "says": "Tu prends cinq ans",
+     "bg": "black",
+     "framing": "wide",
+     "chars": [],
+     "big": "5 ANS",
+     "sfx": [
+      "tick"
+     ],
+     "tag": "5 ANS DE PRISON ?"
+    },
+    {
+     "says": "sauf si",
+     "bg": "office",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "police",
+       "action": "point"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "5 ANS DE PRISON ?"
+    }
+   ],
+   "keywords": [
+    "cinq ans",
+    "un nom"
+   ]
+  },
+  {
+   "narration": "Un nom. Si tu parles, Momo se venge. Si tu te tais, ta fille grandit sans toi.",
+   "shots": [
+    {
+     "says": "Si tu parles",
+     "bg": "bar_front",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "boss",
+       "action": "smile"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "5 ANS DE PRISON ?"
+    },
+    {
+     "says": "Si tu te tais",
+     "bg": "slum_kitchen_clean",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "kid_drawing_papa",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "5 ANS DE PRISON ?"
+    },
+    {
+     "says": "grandit sans toi",
+     "bg": "office",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "cry"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "mood": "gloomy",
+     "tag": "5 ANS DE PRISON ?"
+    }
+   ],
+   "keywords": [
+    "Momo se venge",
+    "sans toi"
+   ]
+  },
+  {
+   "narration": "La porte s'ouvre. Mme Rose, la boulangère. Elle te fixe longtemps… « [VF] C'est lui qui a klaxonné. Sans lui, ils m'auraient trouvée. »",
+   "shots": [
+    {
+     "says": "La porte s'ouvre",
+     "bg": "office",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "grandma",
+       "action": "walk",
+       "pos": "right",
+       "move": "enter_right"
+      },
+      {
+       "role": "police",
+       "action": "shock",
+       "pos": "center"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "nervous",
+       "pos": "left"
+      }
+     ],
+     "mood": "warm",
+     "tag": "5 ANS DE PRISON ?",
+     "focus": 0
+    },
+    {
+     "says": "Elle te fixe",
+     "bg": "office",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "grandma",
+       "action": "think"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "5 ANS DE PRISON ?"
+    },
+    {
+     "says": "C'est lui qui a klaxonné",
+     "bg": "office",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "grandma",
+       "action": "point"
+      }
+     ],
+     "fx": [
+      "sparkle"
+     ],
+     "mood": "warm",
+     "tag": "5 ANS DE PRISON ?"
+    }
+   ],
+   "keywords": [
+    "Mme Rose",
+    "klaxonné"
+   ]
+  },
+  {
+   "narration": "Le policier te tend une feuille. Tu trembles. Et tu écris un seul nom.",
+   "shots": [
+    {
+     "says": "Le policier te tend",
+     "bg": "office",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "police",
+       "action": "give",
+       "pos": "right",
+       "holding": "paper"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "tremble",
+       "pos": "left"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "5 ANS DE PRISON ?",
+     "focus": 0
+    },
+    {
+     "says": "Et tu écris",
+     "bg": "office",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "paper",
+       "place": "big",
+       "label": "MOMO"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "tick"
+     ],
+     "mood": "gloomy",
+     "tag": "5 ANS DE PRISON ?"
+    }
+   ],
+   "keywords": [
+    "une feuille",
+    "un seul nom"
+   ]
+  },
+  {
+   "narration": "Vingt heures. Tu rentres libre. La petite court dans tes bras. Ta femme pleure… de soulagement.",
+   "shots": [
+    {
+     "says": "Vingt heures",
+     "bg": "slum_entry",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "walk",
+       "pos": "center"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "warm",
+     "tag": "LIBRE · 20h"
+    },
+    {
+     "says": "La petite court",
+     "bg": "slum_entry",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "thin_girl",
+       "action": "hug",
+       "pos": "right"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "cry",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "mood": "warm",
+     "tag": "LIBRE · 20h",
+     "focus": 1
+    },
+    {
+     "says": "Ta femme pleure",
+     "bg": "slum_entry",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "cry",
+       "pos": "right"
+      },
+      {
+       "role": "thin_girl",
+       "action": "love",
+       "pos": "center"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "smile",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "mood": "warm",
+     "tag": "LIBRE · 20h",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "libre",
+    "soulagement"
+   ]
+  },
+  {
+   "narration": "Mais sur ta porte, quelqu'un a écrit en rouge : BALANCE.",
+   "shots": [
+    {
+     "says": "Mais sur ta porte",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "MOMO SAIT"
+    },
+    {
+     "says": "BALANCE",
+     "bg": "front_door",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "paper",
+       "place": "big",
+       "label": "BALANCE"
+      }
+     ],
+     "sfx": [
+      "tick"
+     ],
+     "camera": "shake",
+     "mood": "night",
+     "tag": "MOMO SAIT"
+    }
+   ],
+   "keywords": [
+    "ta porte",
+    "BALANCE"
+   ]
+  },
+  {
+   "narration": "Ton téléphone vibre. Un message de Momo : « Belle famille. » Momo sait où tu habites. Il va se venger ? Dis-le en commentaire.",
+   "shots": [
+    {
+     "says": "Ton téléphone vibre",
+     "bg": "slum_bedroom",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone",
+       "place": "big"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "MOMO SAIT"
+    },
+    {
+     "says": "Belle famille",
+     "bg": "bar_front",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "boss",
+       "action": "smile"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "MOMO SAIT"
+    },
+    {
+     "says": "Momo sait",
+     "bg": "slum_entry",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "wreck_clean",
+       "action": "nervous"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "night",
+     "tag": "MOMO SAIT"
+    },
+    {
+     "says": "Il va se venger",
+     "bg": "slum_kitchen_clean",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "poor_mom",
+       "action": "nervous",
+       "pos": "right"
+      },
+      {
+       "role": "thin_girl",
+       "action": "idle",
+       "pos": "center"
+      },
+      {
+       "role": "wreck_clean",
+       "action": "think",
+       "pos": "left"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_out",
+     "mood": "night",
+     "tag": "MOMO SAIT"
+    }
+   ],
+   "keywords": [
+    "Belle famille",
+    "se venger"
+   ]
+  }
+ ],
+ "youtube_title": "Le monstre, partie 5 : tu te réveilles dans le corps d'un monstre",
+ "youtube_description": "🎬 L'histoire complète + la suite inédite : https://youtu.be/yZ7ZAM4d2kY",
+ "tags": [
+  "et si",
+  "réincarnation",
+  "deuxième chance",
+  "histoire",
+  "émotion",
+  "famille",
+  "partie 5",
+  "animation",
+  "ifstorm"
+ ],
+ "short_title": "Le monstre, partie 5 : donne un nom ou prends 5 ans 😨 #Shorts",
+ "thumbnail_text": "5 ANS",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded police office, no text.",
+ "thumbnail_other_label": "POLICE",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "office",
+  "framing": "medium",
+  "chars": [
+   {
+    "role": "wreck_clean",
+    "action": "nervous"
+   }
+  ]
+ },
+ "next_episode_teaser": "la vengeance de Momo"
+}
