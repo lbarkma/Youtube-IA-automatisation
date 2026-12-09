@@ -4,7 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-uva8yp]
-    paths: [scripts/test_voix_femmes.py, etsi/voice.py, .github/workflows/voix-test.yml]
+    paths: [scripts/test_voix_femmes.py, .github/workflows/voix-test.yml]
+
+permissions:
+  contents: write
 
 jobs:
   voix:
@@ -25,7 +28,11 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python scripts/test_voix_femmes.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voix-test
-          path: voix_test/*.mp3
+      - name: Enregistrer les deux pistes sur la branche
+        run: |
+          mkdir -p tests/voix_test && cp voix_test/*.mp3 tests/voix_test/
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/voix_test
+          git commit -m "Test voix féminines : avant / après" || exit 0
+          git pull --rebase -q && git push
