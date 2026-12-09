@@ -279,6 +279,7 @@ def text(ctx, s, x, y, size, rgb=(1, 1, 1), align="center", weight=True, alpha=1
         ctx.text_path(s)
         ctx.set_source_rgba(0, 0, 0, alpha)
         ctx.set_line_width(outline)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
         ctx.stroke()
     ctx.move_to(px, py)
     ctx.set_source_rgba(*rgb, alpha)

@@ -262,15 +262,15 @@ def soft_metadata(plan: dict, used: set[str]) -> tuple[str, str]:
     return title[:100], desc
 
 
-def check_video(path: Path) -> list[str]:
+def check_video(path: Path, min_dur: float = 15) -> list[str]:
     """Vérifications automatiques ; renvoie la liste des problèmes (vide = OK)."""
     problems = []
     pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
                          "-of", "json", str(path)], capture_output=True, text=True, check=True)
     info = json.loads(pr.stdout)
     dur = float(info["format"]["duration"])
-    if not 15 <= dur <= 59:
-        problems.append(f"durée {dur:.1f}s hors 15-59 s")
+    if not min_dur <= dur <= 59:
+        problems.append(f"durée {dur:.1f}s hors {min_dur}-59 s")
     v = [s for s in info["streams"] if s["codec_type"] == "video"]
     if not v or (v[0]["width"], v[0]["height"]) != (1080, 1920):
         problems.append("pas en 1080x1920")
@@ -498,13 +498,20 @@ def country_main(a) -> int:
 
 # Test du 06/12 (demande de Bryan) : 4 concepts, un par créneau ; l'ordre tourne chaque jour pour que
 # chaque concept passe à toutes les heures. Au bout de 3 jours on ne garde que ce qui marche.
-QUIZ_CONCEPTS = ["guess", "higherlower", "wouldrather", "spotdiff"]
+# Test 1 (07-09/12) : 4 quiz, tous ~1 k vues → abandonnés. Test 2 (Bryan 09/12, à partir du 11/12, bilan le 14/12) :
+# bonhomme bâton qui explique, quiz de survie, histoires en SMS, satisfying court sans balles.
+QUIZ_CONCEPTS_V1 = ["guess", "higherlower", "wouldrather", "spotdiff"]
+QUIZ_CONCEPTS = ["stickman", "survive", "sms", "satisfying"]
+V2_START = dt.date(2026, 12, 11)
 QUIZ_MODULES = {"guess": "simu.guess_country", "higherlower": "simu.higher_lower",
-                "wouldrather": "simu.would_rather", "spotdiff": "simu.spot_diff"}
+                "wouldrather": "simu.would_rather", "spotdiff": "simu.spot_diff",
+                "stickman": "simu.stickman", "survive": "simu.survive", "sms": "simu.text_story",
+                "satisfying": "simu.satisfying"}
 
 
 def quiz_concept(slot: int, day: dt.date) -> str:
-    return QUIZ_CONCEPTS[(slot + day.toordinal()) % len(QUIZ_CONCEPTS)]
+    concepts = QUIZ_CONCEPTS if day >= V2_START else QUIZ_CONCEPTS_V1
+    return concepts[(slot + day.toordinal()) % len(concepts)]
 
 
 def quiz_main(a) -> int:
@@ -532,7 +539,7 @@ def quiz_main(a) -> int:
     info = mod.make(n_concept, video, **kw)
     (a.out / "plan.json").write_text(json.dumps(dict(info, episode=episode, concept=concept), indent=1, default=str))
     title, desc, tags = mod.metadata(info, n_concept, {e.get("title", "") for e in history["episodes"]})
-    problems = check_video(video)
+    problems = check_video(video, min_dur=getattr(mod, "MIN_DUR", 15))
     contact_sheet(video, video.with_suffix(".jpg"))
     summary(f"## RuleBall ép. {episode} : {concept} n°{n_concept}\n\nTitre : {title}")
     if problems:

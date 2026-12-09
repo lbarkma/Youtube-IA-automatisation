@@ -111,9 +111,12 @@ def test_country_battle_un_seul_vainqueur_et_titres():
 
 def test_quiz_rotation_et_titres():
     import datetime as dt
-    from simu.ruleball import QUIZ_CONCEPTS, quiz_concept
+    from simu.ruleball import QUIZ_CONCEPTS, QUIZ_CONCEPTS_V1, quiz_concept
     for d in range(3):
         day = dt.date(2026, 12, 7) + dt.timedelta(days=d)
+        assert sorted(quiz_concept(s, day) for s in range(4)) == sorted(QUIZ_CONCEPTS_V1)
+    for d in range(3):
+        day = dt.date(2026, 12, 11) + dt.timedelta(days=d)
         assert sorted(quiz_concept(s, day) for s in range(4)) == sorted(QUIZ_CONCEPTS)
     assert quiz_concept(0, dt.date(2026, 12, 7)) != quiz_concept(0, dt.date(2026, 12, 8))
     from simu import guess_country, higher_lower, would_rather, spot_diff
@@ -125,6 +128,21 @@ def test_quiz_rotation_et_titres():
     assert len({tuple(would_rather.pick(e)) for e in range(1, 11)}) == 10
     for m, info in ((guess_country, {"answers": ["Italy"]}), (higher_lower, {"stat": "pop"}),
                     (would_rather, {}), (spot_diff, {})):
+        t1, d, tags = m.metadata(info, 1, set())
+        t2, _, _ = m.metadata(info, 1, {t1})
+        assert t1 != t2 and len(t1) <= 100 and "#shorts" in d and tags
+
+
+def test_concepts_test2_contenus():
+    from simu import satisfying, stickman, survive, text_story
+    assert len({tuple(x["key"] for x in survive.pick(e)) for e in range(1, 4)}) == 3
+    for e in range(1, 4):
+        ks = [x["key"] for x in survive.pick(e)]
+        assert len(set(ks)) == 5
+    assert all(len(sc["right"]) <= 24 and len(sc["wrong"]) <= 24 for sc in survive.SCENARIOS)
+    assert all(sum(len(b["say"].split()) for b in s["beats"]) <= 130 for s in stickman.SCRIPTS)
+    for m, info in ((stickman, {"script": "ocean"}), (survive, {}), (text_story, {"story": "boss"}),
+                    (satisfying, {"variant": "fit"})):
         t1, d, tags = m.metadata(info, 1, set())
         t2, _, _ = m.metadata(info, 1, {t1})
         assert t1 != t2 and len(t1) <= 100 and "#shorts" in d and tags
