@@ -1,22 +1,26 @@
-name: RuleBall quotidien (2 Shorts/jour, 0 vs 100 Soft)
+name: RuleBall quotidien (4 quiz/jour)
 
-# 2 créneaux par jour (heure de Paris en hiver) : 12 h et 20 h, format « 0 vs 100 Soft » (simu/softbody.py). L'historique (simu/ruleball_history.json) empêche toute double publication.
+# 2 créneaux par jour (heure de Paris en hiver) : 12 h et 20 h, format « Only 1 Country Survives » (simu/country_battle.py ; ancien format Soft : simu/softbody.py). L'historique (simu/ruleball_history.json) empêche toute double publication.
 on:
   schedule:
     # Les crons GitHub de ce dépôt arrivent avec des heures de retard ou pas du tout : on vérifie toutes les
     # 20 min entre 11 h et 22 h UTC, et c'est l'heure réelle qui décide (simu.ruleball --due) : chaque créneau
     # ne part qu'entre son heure et 3 h après, une seule fois par jour.
-    - cron: "*/20 11-21 * * *"
+    - cron: "*/20 9-21 * * *"
   workflow_dispatch:
     inputs:
       slot:
-        description: "0 = 12 h, 2 = 20 h"
+        description: "0 = 10 h, 1 = 13 h, 2 = 17 h, 3 = 20 h"
         required: true
         default: "0"
       dry_run:
         description: "Rendre sans publier"
         type: boolean
         default: true
+      concept:
+        description: "forcer un concept (guess, higherlower, wouldrather, spotdiff) ; vide = rotation"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -52,9 +56,8 @@ jobs:
             echo "slot=$slot" >> "$GITHUB_OUTPUT"
           fi
 
-  # Format « 0 vs 100 Soft » (3D Blender) : 1) on cherche un parcours dont les 5 niveaux donnent une belle
-  # progression ; 2) chaque niveau de mollesse est rendu sur sa propre machine ; 3) on assemble, vérifie, publie.
-  plan:
+  # Format « Only 1 Country Survives » (2D cairo, quelques minutes) : simulation, rendu, vérification, publication.
+  short:
     needs: gate
     if: needs.gate.outputs.slot != 'none'
     runs-on: ubuntu-latest
@@ -65,87 +68,35 @@ jobs:
           ref: main
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
-      - run: pip install bpy==5.3.0 numpy
-      - name: Recherche du parcours
-        env:
-          PYTHONPATH: .
-        run: python -u -m simu.ruleball --soft-plan --slot ${{ needs.gate.outputs.slot }} --out out/soft
-      - uses: actions/upload-artifact@v4
-        with:
-          name: soft-plan-${{ github.run_id }}
-          path: out/soft/plan.json
-          retention-days: 3
-
-  render:
-    needs: [gate, plan]
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy:
-      matrix:
-        soft: [0, 25, 50, 75, 100]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install bpy==5.3.0 numpy
-      - uses: actions/download-artifact@v4
-        with:
-          name: soft-plan-${{ github.run_id }}
-          path: out/soft
-      - name: Rendu du niveau ${{ matrix.soft }} %
-        env:
-          PYTHONPATH: .
-        run: python -u -m simu.softbody render --plan out/soft/plan.json --soft ${{ matrix.soft }} --out out/soft
-      - uses: actions/upload-artifact@v4
-        with:
-          name: soft-lvl${{ matrix.soft }}-${{ github.run_id }}
-          path: |
-            out/soft/lvl${{ matrix.soft }}.mp4
-            out/soft/lvl${{ matrix.soft }}.json
-          retention-days: 3
-
-  short:
-    needs: [gate, render]
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - run: pip install -r requirements.txt numpy pillow
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: soft-*-${{ github.run_id }}
-          path: out/soft
-          merge-multiple: true
-      - name: Assemblage, vérification et publication
+      # 08/12 : un miroir Ubuntu très lent a bloqué l'installation 40 min (créneau 17 h perdu) : essais limités à 8 min, 3 fois
+      - run: |
+          for i in 1 2 3; do
+            timeout 480 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 update && \
+            timeout 480 sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 install -y --no-install-recommends ffmpeg libcairo2-dev pkg-config fonts-inter && exit 0
+            echo "apt essai $i raté, on recommence"; sleep 10
+          done
+          exit 1
+      - run: pip install -r requirements.txt -r simu/requirements.txt
+      - name: Simulation, rendu, vérification et publication
         env:
           PYTHONPATH: .
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           RULEBALL_YOUTUBE_REFRESH_TOKEN: ${{ secrets.RULEBALL_YOUTUBE_REFRESH_TOKEN }}
         run: |
-          python -m simu.ruleball --soft-publish --slot ${{ needs.gate.outputs.slot }} --out out/soft ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+          python -u -m simu.ruleball --quiz --slot ${{ needs.gate.outputs.slot }} --out out/country ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }} ${{ (github.event_name == 'workflow_dispatch' && inputs.concept != '') && format('--concept {0}', inputs.concept) || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ruleball-${{ github.run_id }}
           path: |
-            out/soft/short.mp4
-            out/soft/short.jpg
+            out/country/short.mp4
+            out/country/short.jpg
           retention-days: 7
       - name: Copie de la vidéo sur la branche ruleball-apercus (vérification depuis le cloud)
         if: always()
         run: |
-          [ -f out/soft/short.mp4 ] || exit 0
+          [ -f out/country/short.mp4 ] || exit 0
           d=$(mktemp -d)
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -155,8 +106,8 @@ jobs:
             git init -q -b ruleball-apercus "$d" && git -C "$d" remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           fi
           mkdir -p "$d/${{ github.run_id }}"
-          cp out/soft/short.mp4 out/soft/plan.json "$d/${{ github.run_id }}/"
-          cp out/soft/short.jpg "$d/${{ github.run_id }}/" 2>/dev/null || true
+          cp out/country/short.mp4 out/country/plan.json "$d/${{ github.run_id }}/"
+          cp out/country/short.jpg "$d/${{ github.run_id }}/" 2>/dev/null || true
           git -C "$d" add -A && git -C "$d" commit -qm "Aperçu RuleBall ${{ github.run_id }}" && git -C "$d" push -q origin ruleball-apercus
       - name: Enregistrer l'historique
         run: |

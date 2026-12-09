@@ -20,6 +20,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import random
 import subprocess
 import sys
 from dataclasses import replace
@@ -30,7 +31,7 @@ RULEBALL_ID = "UCi-BVy11hPCs3LP7rciG7wQ"
 FORMATS = ["escape", "multiply", "colors"]
 # 03/12 : les 3 formats 2D plafonnent à ~1 200 vues. Nouveau format « 0 vs 100 Soft » (simu.softbody, 3D
 # Blender) sur 2 créneaux par jour : 12 h et 20 h à Paris. Le créneau 1 (17 h) n'est plus publié.
-SLOT_HOURS_UTC = {11: 0, 19: 2}  # 12 h, 20 h à Paris (heure d'hiver)
+SLOT_HOURS_UTC = {9: 0, 12: 1, 16: 2, 19: 3}  # 10 h, 13 h, 17 h, 20 h à Paris (heure d'hiver) : 4 quiz/jour
 SLOT_WINDOW_H = 3  # un créneau peut encore être publié jusqu'à 3 h après son heure, jamais avant
 
 # catalogue des règles par format (clé -> paramètres)
@@ -338,7 +339,14 @@ def main() -> int:
     ap.add_argument("--soft-plan", action="store_true", help="format 0 vs 100 Soft : chercher le parcours de l'épisode")
     ap.add_argument("--soft-publish", action="store_true", help="format 0 vs 100 Soft : assembler, vérifier, publier")
     ap.add_argument("--py", default=sys.executable, help="Python qui a le module bpy")
+    ap.add_argument("--country", action="store_true", help="format Only 1 Country Survives : tout en un")
+    ap.add_argument("--quiz", action="store_true", help="4 formats quiz (un par créneau, rotation quotidienne)")
+    ap.add_argument("--concept", help="forcer un concept quiz (essai à blanc)")
     a = ap.parse_args()
+    if a.quiz:
+        return quiz_main(a)
+    if a.country:
+        return country_main(a)
     if a.soft_plan or a.soft_publish:
         return soft_main(a)
     now = dt.datetime.now(dt.timezone.utc)
@@ -417,6 +425,129 @@ def soft_main(a) -> int:
     history["episodes"].append({"ep": plan["episode"], "date": today, "slot": slot, "format": "soft",
                                 "rule": "+".join(k for k, _ in plan["stages"]), "seed": plan["seed"],
                                 "video_id": vid, "title": title})
+    save_history(history)
+    return 0
+
+
+COUNTRY_TITLES = [
+    "Only 1 Country Survives... Is Yours Here? 🌍",
+    "Which Country Survives The Ring? 🌍",
+    "10 Countries Enter, Only 1 Survives 🏆",
+    "Find Your Country Before It's Eliminated! 🌍",
+    "Last Country Standing Wins 🏆",
+    "Is Your Country Strong Enough? 🌍",
+    "Only The Strongest Country Survives 💪",
+    "Will Your Country Make It To The End? 🌍",
+]
+COUNTRY_TAGS = ["countries", "country battle", "marble race", "countryballs", "flags", "satisfying",
+                "simulation", "physics", "which country wins", "elimination", "shorts"]
+
+
+def country_metadata(info: dict, episode: int, used: set[str]) -> tuple[str, str]:
+    """Titre jamais réutilisé tel quel ; la description invite à commenter son pays."""
+    rng = random.Random(episode)
+    titles = COUNTRY_TITLES[:]
+    rng.shuffle(titles)
+    title = next((t for t in titles if t not in used), None)
+    if title is None:
+        title = f"{titles[0]} | Ep. {episode}"
+    countries = ", ".join(info["countries"])
+    desc = (f"10 countries, 1 ring, only 1 survives. Today: {countries}.\n\n"
+            "Is your country in this one? Tell us in the comments and we'll add it to the next battle! 👇\n\n"
+            "#shorts #countries #flags #satisfying #simulation")
+    return title[:100], desc
+
+
+def country_main(a) -> int:
+    from simu import country_battle
+    now = dt.datetime.now(dt.timezone.utc)
+    history = load_history()
+    today = now.date().isoformat()
+    slot = int(a.slot) if a.slot != "auto" else due_slot(history, now)
+    if slot is None:
+        summary("Aucun créneau dû maintenant.")
+        return 0
+    if not a.dry_run and any(e.get("date") == today and e.get("slot") == slot for e in history["episodes"]):
+        summary(f"Créneau {slot} déjà publié aujourd'hui : rien à faire.")
+        return 0
+    episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
+    a.out.mkdir(parents=True, exist_ok=True)
+    video = a.out / "short.mp4"
+    bg = BG_PALETTE[episode % len(BG_PALETTE)]
+    info = country_battle.make(episode, video, bg=bg)
+    (a.out / "plan.json").write_text(json.dumps(dict(info, episode=episode), indent=1))
+    title, desc = country_metadata(info, episode, {e.get("title", "") for e in history["episodes"]})
+    problems = check_video(video)
+    contact_sheet(video, video.with_suffix(".jpg"))
+    summary(f"## RuleBall ép. {episode} : Only 1 Country Survives\n\nTitre : {title}\n\n"
+            f"Pays : {info['countries']} ; vainqueur {info['winner']} en {info['end_t']} s")
+    if problems:
+        summary("❌ Vérification échouée : " + " ; ".join(problems))
+        return 1
+    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
+    if a.dry_run:
+        return 0
+    vid = upload(video, title, desc, COUNTRY_TAGS)
+    summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
+    history["episodes"].append({"ep": episode, "date": today, "slot": slot, "format": "country",
+                                "rule": info["winner"], "seed": info["seed"], "video_id": vid, "title": title,
+                                "countries": info["countries"]})
+    save_history(history)
+    return 0
+
+
+# Test du 06/12 (demande de Bryan) : 4 concepts, un par créneau ; l'ordre tourne chaque jour pour que
+# chaque concept passe à toutes les heures. Au bout de 3 jours on ne garde que ce qui marche.
+QUIZ_CONCEPTS = ["guess", "higherlower", "wouldrather", "spotdiff"]
+QUIZ_MODULES = {"guess": "simu.guess_country", "higherlower": "simu.higher_lower",
+                "wouldrather": "simu.would_rather", "spotdiff": "simu.spot_diff"}
+
+
+def quiz_concept(slot: int, day: dt.date) -> str:
+    return QUIZ_CONCEPTS[(slot + day.toordinal()) % len(QUIZ_CONCEPTS)]
+
+
+def quiz_main(a) -> int:
+    import importlib
+    now = dt.datetime.now(dt.timezone.utc)
+    history = load_history()
+    today = now.date().isoformat()
+    slot = int(a.slot) if a.slot != "auto" else due_slot(history, now)
+    if slot is None:
+        summary("Aucun créneau dû maintenant.")
+        return 0
+    if not a.dry_run and any(e.get("date") == today and e.get("slot") == slot for e in history["episodes"]):
+        summary(f"Créneau {slot} déjà publié aujourd'hui : rien à faire.")
+        return 0
+    concept = a.concept or quiz_concept(slot, now.date())
+    mod = importlib.import_module(QUIZ_MODULES[concept])
+    episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
+    n_concept = sum(1 for e in history["episodes"] if e.get("format") == concept) + 1  # épisode du concept
+    a.out.mkdir(parents=True, exist_ok=True)
+    video = a.out / "short.mp4"
+    bg = BG_PALETTE[episode % len(BG_PALETTE)]
+    kw = {"bg": bg}
+    if concept == "guess":
+        kw["used"] = {c for e in history["episodes"] if e.get("format") == "guess" for c in e.get("answers", [])}
+    info = mod.make(n_concept, video, **kw)
+    (a.out / "plan.json").write_text(json.dumps(dict(info, episode=episode, concept=concept), indent=1, default=str))
+    title, desc, tags = mod.metadata(info, n_concept, {e.get("title", "") for e in history["episodes"]})
+    problems = check_video(video)
+    contact_sheet(video, video.with_suffix(".jpg"))
+    summary(f"## RuleBall ép. {episode} : {concept} n°{n_concept}\n\nTitre : {title}")
+    if problems:
+        summary("❌ Vérification échouée : " + " ; ".join(problems))
+        return 1
+    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
+    if a.dry_run:
+        return 0
+    vid = upload(video, title, desc, tags)
+    summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
+    entry = {"ep": episode, "date": today, "slot": slot, "format": concept, "rule": concept, "seed": n_concept,
+             "video_id": vid, "title": title}
+    if concept == "guess":
+        entry["answers"] = info["answers"]
+    history["episodes"].append(entry)
     save_history(history)
     return 0
 

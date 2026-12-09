@@ -44,11 +44,13 @@ def test_due_slot_suit_l_heure_reelle():
     from simu.ruleball import due_slot
     h = {"episodes": [{"date": "2026-12-01", "slot": 0}]}
     t = lambda hh: dt.datetime(2026, 12, 1, hh, 10, tzinfo=dt.timezone.utc)
-    assert due_slot({"episodes": []}, t(9)) is None      # cron en avance/en retard du matin : rien
-    assert due_slot({"episodes": []}, t(11)) == 0
-    assert due_slot(h, t(12)) is None                    # déjà publié
-    assert due_slot(h, t(16)) is None                     # plus de créneau à 17 h depuis le format Soft
-    assert due_slot(h, t(20)) == 2
+    assert due_slot({"episodes": []}, t(8)) is None      # trop tôt : rien
+    assert due_slot({"episodes": []}, t(9)) == 0
+    assert due_slot(h, t(10)) is None                    # déjà publié
+    assert due_slot(h, t(13)) == 1
+    assert due_slot(h, t(15)) is None                     # entre deux créneaux
+    assert due_slot(h, t(17)) == 2
+    assert due_slot(h, t(20)) == 3
     assert due_slot(h, t(23)) is None                     # raté depuis plus de 3 h : abandonné
 
 
@@ -91,3 +93,38 @@ def test_melodie_tournante_et_titre():
     assert "Answer:" in d and t.endswith("RuleBall Ep. 9")
     from simu.melodies import MELODIES
     assert MELODIES[m]["name"].lower() not in t.lower()  # le titre ne dévoile pas l'air
+
+
+def test_country_battle_un_seul_vainqueur_et_titres():
+    from simu import country_battle as cb
+    from simu.ruleball import country_metadata
+    c = cb.pick_countries(14, 14000)
+    assert len(set(c)) == cb.N_BALLS and all(n in cb.FLAGS for n in c)
+    r = cb.simulate(14000, c, record=False)
+    assert r.winner >= 0 and len(r.order) == cb.N_BALLS - 1
+    assert r.winner not in [i for _, i in r.order]
+    info = {"countries": c}
+    t1, d = country_metadata(info, 14, set())
+    t2, _ = country_metadata(info, 14, {t1})
+    assert t1 != t2 and len(t1) <= 100 and c[0] in d
+
+
+def test_quiz_rotation_et_titres():
+    import datetime as dt
+    from simu.ruleball import QUIZ_CONCEPTS, quiz_concept
+    for d in range(3):
+        day = dt.date(2026, 12, 7) + dt.timedelta(days=d)
+        assert sorted(quiz_concept(s, day) for s in range(4)) == sorted(QUIZ_CONCEPTS)
+    assert quiz_concept(0, dt.date(2026, 12, 7)) != quiz_concept(0, dt.date(2026, 12, 8))
+    from simu import guess_country, higher_lower, would_rather, spot_diff
+    from simu.quiz_common import load_world
+    w = load_world()
+    assert all(c in w for t in guess_country.TIERS for c in t)
+    seq = higher_lower.chain(w, "pop", 4)
+    assert len(seq) == higher_lower.ROUNDS + 1 and len(set(seq)) == len(seq)
+    assert len({tuple(would_rather.pick(e)) for e in range(1, 11)}) == 10
+    for m, info in ((guess_country, {"answers": ["Italy"]}), (higher_lower, {"stat": "pop"}),
+                    (would_rather, {}), (spot_diff, {})):
+        t1, d, tags = m.metadata(info, 1, set())
+        t2, _, _ = m.metadata(info, 1, {t1})
+        assert t1 != t2 and len(t1) <= 100 and "#shorts" in d and tags
