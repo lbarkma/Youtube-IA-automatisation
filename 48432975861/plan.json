@@ -1,0 +1,12 @@
+{
+ "scenarios": [
+  "grizzly",
+  "lightning",
+  "croc",
+  "cold",
+  "lost"
+ ],
+ "seed": 1,
+ "episode": 31,
+ "concept": "survive"
+}
