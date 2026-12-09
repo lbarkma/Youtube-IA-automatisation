@@ -1,0 +1,107 @@
+{
+ "dossier": "assets/roblox/abs_11_tortue",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAIRE": "papd083UqIoSWdSkh3fG",
+  "LEA": "PSVUmed8NvS8aUA3d5oO"
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, on ne vit pas sur une île. On vit sur le dos d'une tortue géante. Elle s'appelle Grand-Mère."
+  ],
+  [
+   "02",
+   "NARR",
+   "Quand elle a faim, toute la ville penche vers les algues. Les assiettes glissent, les bus roulent tout seuls."
+  ],
+  [
+   "03",
+   "NARR",
+   "Quand elle éternue, c'est un tremblement de terre. Le boulanger attache ses croissants avec des ficelles."
+  ],
+  [
+   "04",
+   "NARR",
+   "Le dimanche, elle plonge cinq minutes. Tout le monde respire dans des bulles géantes. C'est le jour préféré des enfants."
+  ],
+  [
+   "05",
+   "NARR",
+   "Et chaque soir, ma voisine Léa lui chante une berceuse, assise au bord de la carapace."
+  ],
+  [
+   "06",
+   "LEA",
+   "Elle m'écoute, je te jure. Regarde, elle ferme les yeux."
+  ],
+  [
+   "07",
+   "NARR",
+   "Mais un matin, Grand-Mère n'a pas bougé. Pas un mètre. Pas une bulle. La ville entière s'est arrêtée."
+  ],
+  [
+   "08",
+   "MAIRE",
+   "Elle est malade. Si elle ne mange pas d'ici trois jours, elle coulera. Avec nous.",
+   "peur"
+  ],
+  [
+   "09",
+   "NARR",
+   "Les docteurs ont essayé les algues, les poissons, les pastèques géantes. Elle n'ouvrait même pas la bouche."
+  ],
+  [
+   "10",
+   "NARR",
+   "Alors Léa et moi, on est descendus là où personne ne va jamais. Sous la carapace."
+  ],
+  [
+   "11",
+   "NARR",
+   "Et là, on a trouvé la vérité. Un énorme filet de pêche, coincé autour de sa patte. Depuis des semaines."
+  ],
+  [
+   "12",
+   "NARR",
+   "Elle avait mal. Mais elle n'avait jamais bougé. Pour ne pas nous faire tomber."
+  ],
+  [
+   "13",
+   "LEA",
+   "Elle nous a protégés tout ce temps. Et personne ne l'a vu.",
+   "triste"
+  ],
+  [
+   "14",
+   "NARR",
+   "Toute la ville est descendue avec des ciseaux. Les enfants, les grands-pères, le maire en pyjama."
+  ],
+  [
+   "15",
+   "NARR",
+   "On a coupé toute la nuit. Et au lever du soleil, le dernier fil a cédé."
+  ],
+  [
+   "16",
+   "NARR",
+   "Grand-Mère a ouvert les yeux. Elle a mangé trois tonnes d'algues. Et elle a nagé plus vite que jamais."
+  ],
+  [
+   "17",
+   "NARR",
+   "Ce soir-là, toute la ville a chanté la berceuse de Léa. Et Grand-Mère a pleuré. Une larme grande comme une piscine."
+  ],
+  [
+   "18",
+   "NARR",
+   "Mais le lendemain, au loin, on a vu une deuxième carapace. Avec une autre ville dessus. Et elle fonçait droit sur nous."
+  ],
+  [
+   "19",
+   "NARR",
+   "Ami ou ennemi ? Dis-le en commentaire."
+  ]
+ ]
+}
