@@ -50,6 +50,26 @@ function desk2(g, x, z, seed) {   // table d'élève double (plateau bois clair,
   }
 }
 
+// pièce fermée (sol, plafond, 4 murs peints) : base commune des décors intérieurs ajoutés le 09/12
+function room(g, w, d, h, { top, dado, dadoH = 1.0, floor, ceil = '#f4f0e8', seed = 1, lights = [] }) {
+  mesh(new THREE.PlaneGeometry(w, d), M(floor), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+  mesh(new THREE.PlaneGeometry(w, d), toon(ceil), g, [0, h, 0], [Math.PI / 2, 0, 0]);
+  const wl = wallTex(w, h, { top, dado, dadoH, seed, cracks: 0, damp: 0, dark: 0.15, lights });
+  const ws = wallTex(d, h, { top, dado, dadoH, seed: seed + 1, cracks: 0, damp: 0, dark: 0.15 });
+  mesh(new THREE.PlaneGeometry(w, h), M(wl), g, [0, h / 2, -d / 2]); mesh(new THREE.PlaneGeometry(w, h), M(wl), g, [0, h / 2, d / 2], [0, Math.PI, 0]);
+  mesh(new THREE.PlaneGeometry(d, h), M(ws), g, [-w / 2, h / 2, 0], [0, Math.PI / 2, 0]); mesh(new THREE.PlaneGeometry(d, h), M(ws), g, [w / 2, h / 2, 0], [0, -Math.PI / 2, 0]);
+}
+// rangée de casiers métalliques colorés contre un mur (x0 → x0 + n*0.42), face +z
+function lockers(g, x0, z, n, seed, cols = ['#3a7ad8', '#e8502a', '#f2b230', '#4aa86a']) {
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) { const x = x0 + i * 0.42, col = cols[Math.floor(i / 3) % cols.length];
+    mesh(box(0.37, 1.8, 0.45, 0.01), toon(col), g, [x, 0.92, z]); mesh(box(0.05, 1.8, 0.4), toon('#2a2a34'), g, [x + 0.21, 0.92, z - 0.02]);
+    for (const y of [1.55, 1.48, 1.41]) mesh(box(0.22, 0.02, 0.01), toon(sh(col, 0.6)), g, [x, y, z + 0.23]);
+    mesh(box(0.03, 0.12, 0.02), toon('#c8ccd4'), g, [x + 0.13, 1.0, z + 0.235]);
+    if (r() < 0.25) poster(g, [x, 1.15, z + 0.232], [0, 0, (r() - 0.5) * 0.2], 0.22, 0.28, (c, W, H) => { c.fillStyle = ['#fff6a0', '#ffd0e0', '#d0f0ff'][i % 3]; c.fillRect(0, 0, W, H); c.fillStyle = '#e8402a'; c.font = `bold ${W * 0.3}px sans-serif`; c.fillText(['♥', '★', '!'][i % 3], W * 0.35, H * 0.6); });
+  }
+}
+
 export const SETS_TOI = {
   // salle de classe de collège (comme la référence) : 3 colonnes de tables doubles sur 3 rangs, tableau vert, liège
   // couvert de feuilles, étagères de livres, affiches, grandes fenêtres lumineuses à gauche, néons, horloge, plantes.
@@ -282,5 +302,147 @@ export const SETS_TOI = {
     const l = new THREE.PointLight('#ffc880', 2.0, 7, 1.4); l.position.set(0.2, h - 1.0, -0.3); g.add(l);
     return { room: { w, d, h }, sky: [], slots: { far_left: [-1.6, 0.6], left: [-0.6, 0.9], center: [0.2, 0.0], right: [0.9, 1.0], far_right: [1.8, 0.8] }, surfaceY: 0.78, interior: true, mood: 'warm' };
   },
+  // couloir du collège : casiers colorés des deux côtés, affiches, panneau d'affichage, portes de classes vitrées,
+  // fenêtres au fond, néons ; figurants debout qui discutent devant les casiers.
+  hallway_toi(g) {
+    const w = 5, d = 16, h = 3.0;
+    room(g, w, d, h, { top: '#f2ead8', dado: '#e8a848', dadoH: 1.0, seed: 81,
+      floor: floorTex(w, d, { c1: '#d8d4cc', c2: '#c4c0b8', tile: 0.5, seed: 82, pools: [{ x: w / 2, z: 2, r: 2.5, col: 'rgba(255,240,210,A)', a: 0.35 }] }) });
+    for (const sx of [-1, 1]) {   // casiers sur les murs latéraux (tournés vers le couloir)
+      const grp = new THREE.Group(); grp.position.set(sx * (w / 2 - 0.25), 0, 0); grp.rotation.y = -sx * Math.PI / 2; g.add(grp);
+      lockers(grp, -6, 0, 10, 85 + sx);
+      lockers(grp, 2.4, 0, 8, 87 + sx, ['#8a5ad8', '#3ab0b8', '#e8502a']);
+      // porte de classe vitrée entre deux rangées
+      mesh(box(1.0, 2.2, 0.08), toon('#c8955a'), grp, [-0.6 + 0.6, 1.1, -0.02]); mesh(new THREE.PlaneGeometry(0.5, 0.6), basic('#bfe4ff'), grp, [0, 1.55, 0.03]);
+      textPanel(grp, sx < 0 ? 'SALLE 12' : 'SALLE 14', 0.6, 0.18, { bg: '#2a3a6a', fg: '#fff', pos: [0, 2.35, 0.05], size: 0.6 });
+    }
+    // fond : grande fenêtre lumineuse + panneau d'affichage
+    mesh(new THREE.PlaneGeometry(3.6, 1.6), basic('#cfeaff'), g, [0, 1.8, -d / 2 + 0.02]);
+    for (const dx of [-1.2, 0, 1.2]) mesh(box(0.06, 1.65, 0.05), toon('#f4f4f0'), g, [dx, 1.8, -d / 2 + 0.05]);
+    poster(g, [-2.49, 1.5, -6.6], [0, Math.PI / 2, 0], 0.9, 0.6, (c, W, H) => { c.fillStyle = '#c89a62'; c.fillRect(0, 0, W, H); const r = rng(5); for (let i = 0; i < 6; i++) { c.fillStyle = ['#fff', '#fff6a0', '#d0f0ff', '#ffd0e0'][i % 4]; c.fillRect(10 + (i % 3) * W / 3, 10 + Math.floor(i / 3) * H / 2, W / 3 - 20, H / 2 - 20); } });
+    for (let z = -6; z <= 6; z += 3) mesh(box(1.2, 0.05, 0.3), glow('#fffdf0'), g, [0, h - 0.04, z]);
+    const l = new THREE.PointLight('#fff4e0', 1.2, 10, 1.3); l.position.set(0, 2.6, 0); g.add(l);
+    const extras = [[-1.6, -4.5], [-1.1, -5.6], [1.5, -3.6], [1.2, -6.2], [-1.7, -1.8], [1.7, -0.8], [0.2, -6.8]];
+    return { room: { w, d, h }, sky: [], slots: { far_left: [-1.5, 1.6], left: [-0.7, 2.0], center: [0, 2.2], right: [0.7, 2.0], far_right: [1.5, 1.6] },
+      extras, extrasStand: true, interior: true, mood: 'class_day' };
+  },
+  // cour de récré : bitume avec marelle et terrain dessiné, grand platane, bancs, préau, façade du collège à fenêtres,
+  // grillage, paniers ; plein soleil ; beaucoup d'élèves debout.
+  schoolyard_toi(g) {
+    const yard = canvasTex(1600, 1200, (c, W, H) => { c.fillStyle = '#8a8c94'; c.fillRect(0, 0, W, H); const r = rng(91);
+      for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '60,60,70' : '170,170,180'},0.25)`; c.fillRect(r() * W, r() * H, 3, 3); }
+      c.strokeStyle = '#f4f0e0'; c.lineWidth = 8; c.strokeRect(W * 0.55, H * 0.15, W * 0.4, H * 0.45); c.beginPath(); c.moveTo(W * 0.75, H * 0.15); c.lineTo(W * 0.75, H * 0.6); c.stroke();
+      const hop = [[0, 0], [0, 1], [-0.5, 2], [0.5, 2], [0, 3], [-0.5, 4], [0.5, 4], [0, 5]]; c.strokeStyle = '#f2d84a'; c.lineWidth = 7;
+      for (const [a, b] of hop) c.strokeRect(W * 0.22 + a * 70, H * 0.85 - b * 70, 70, 70);
+      c.fillStyle = '#f2d84a'; c.font = 'bold 44px sans-serif'; c.fillText('CIEL', W * 0.22 - 30, H * 0.85 - 6 * 70 + 40); });
+    mesh(new THREE.PlaneGeometry(26, 20), M(yard), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+    // façade du collège au fond
+    const fac = canvasTex(1600, 500, (c, W, H) => { c.fillStyle = '#e8c89a'; c.fillRect(0, 0, W, H); c.fillStyle = '#c8a070'; c.fillRect(0, H * 0.46, W, 10);
+      for (let r2 = 0; r2 < 2; r2++) for (let i = 0; i < 12; i++) { const x = 30 + i * 132, y = 40 + r2 * H * 0.48; c.fillStyle = '#9ad0f0'; c.fillRect(x, y, 90, 120); c.strokeStyle = '#f4f4f0'; c.lineWidth = 8; c.strokeRect(x, y, 90, 120); c.beginPath(); c.moveTo(x + 45, y); c.lineTo(x + 45, y + 120); c.stroke(); } });
+    mesh(box(26, 7, 1), toon('#ffffff', { map: fac, cache: false }), g, [0, 3.5, -9]);
+    textPanel(g, 'COLLÈGE JEAN MOULIN', 5, 0.6, { bg: '#2a4a8a', fg: '#fff', pos: [0, 6.2, -8.45], size: 0.6 });
+    // préau à gauche (toit sur poteaux)
+    mesh(box(6, 0.2, 3.5), toon('#b84a3a'), g, [-8, 3.0, -6]); for (const x of [-10.8, -8, -5.2]) mesh(cyl(0.1, 0.1, 3, 8), toon('#f4f4f0'), g, [x, 1.5, -4.4]);
+    // platane + banc circulaire, bancs, panier, grillage
+    put(g, 'tree', [3.5, 0, -4.5], 0, '', 2.2); mesh(cyl(1.2, 1.2, 0.45, 24, true), toon('#a8754a'), g, [3.5, 0.22, -4.5]);
+    for (const [x, z, ry] of [[-3.5, -5, 0], [-1, -6.5, 0], [7, -3, -1.2]]) { mesh(box(1.8, 0.06, 0.4), toon('#3a8a5a'), g, [x, 0.45, z], [0, ry, 0]); for (const s of [-0.75, 0.75]) mesh(box(0.06, 0.45, 0.35), toon('#3a3a44'), g, [x + s * Math.cos(ry), 0.22, z - s * Math.sin(ry)], [0, ry, 0]); }
+    mesh(cyl(0.08, 0.08, 3, 8), toon('#4a4a52'), g, [9, 1.5, -6]); mesh(box(1.2, 0.8, 0.06), toon('#ffffff'), g, [9, 3.1, -5.9]); mesh(new THREE.TorusGeometry(0.22, 0.025, 8, 20), toon('#e8502a'), g, [9, 2.8, -5.6], [Math.PI / 2, 0, 0]);
+    const fence = canvasTex(256, 128, (c, W, H) => { c.strokeStyle = '#3a5a3a'; c.lineWidth = 3; for (let i = -H; i < W; i += 16) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + H, H); c.moveTo(i + H, 0); c.lineTo(i, H); c.stroke(); } }, [8, 1]);
+    for (const sx of [-1, 1]) mesh(new THREE.PlaneGeometry(20, 2.2), basic('#ffffff', { map: fence, transparent: true, side: THREE.DoubleSide }), g, [sx * 12.5, 1.1, 0], [0, Math.PI / 2, 0]);
+    put(g, 'ball', [6.5, 0, -2]); put(g, 'backpack', [-3.2, 0, -4.6]); put(g, 'backpack', [-2.7, 0, -4.7], 1);
+    const sky = basic('#8fd0ff', { side: THREE.BackSide }); mesh(sph(40, 16, 10), sky, g);
+    const extras = []; for (let i = 0; i < 14; i++) { const r = rng(i + 140); extras.push([-8 + r() * 16, -2.5 - r() * 4]); }
+    return { outdoor: true, room: { w: 24, d: 18, h: 10 }, sky: [sky], slots: { far_left: [-2.2, 0.6], left: [-0.9, 0.9], center: [0, 1.0], right: [0.9, 0.9], far_right: [2.2, 0.6] },
+      extras, extrasStand: true, mood: 'class_day' };
+  },
+  // cantine : longues tables avec plateaux, chaises colorées, comptoir self avec bacs, menu au mur, grandes baies ;
+  // figurants assis qui mangent.
+  cafeteria_toi(g) {
+    const w = 14, d = 11, h = 3.4;
+    room(g, w, d, h, { top: '#f4ead4', dado: '#5ab0a0', dadoH: 1.1, seed: 101,
+      floor: floorTex(w, d, { c1: '#e0d4c0', c2: '#c8bca8', tile: 0.5, seed: 102, pools: [{ x: 3, z: 4, r: 3, col: 'rgba(255,236,200,A)', a: 0.35 }] }) });
+    for (let i = 0; i < 5; i++) { mesh(new THREE.PlaneGeometry(1.8, 1.7), basic('#cfeaff'), g, [-w / 2 + 0.02, 1.8, -4 + i * 2], [0, Math.PI / 2, 0]); mesh(box(0.06, 1.75, 0.06), toon('#f4f4f0'), g, [-w / 2 + 0.05, 1.8, -4 + i * 2]); }
+    // comptoir self au fond
+    mesh(box(7, 0.95, 0.8, 0.03), toon('#c8ccd4'), g, [1.5, 0.48, -4.9]); mesh(box(7.2, 0.05, 0.4), toon('#9aa0a8'), g, [1.5, 0.98, -4.4]);
+    const FOOD = ['#e8c070', '#4aa84a', '#e8402a', '#f2e8c8', '#c87a3a'];
+    for (let i = 0; i < 6; i++) { mesh(box(0.9, 0.08, 0.5), toon('#e8eaee'), g, [-1.2 + i * 1.05, 0.99, -4.9]); mesh(box(0.8, 0.05, 0.42), toon(FOOD[i % 5]), g, [-1.2 + i * 1.05, 1.02, -4.9]); }
+    mesh(box(7, 0.04, 0.5), basic('#e8f4ff', { transparent: true, opacity: 0.45 }), g, [1.5, 1.45, -4.6], [0.4, 0, 0]);
+    textPanel(g, 'MENU DU JOUR', 2.2, 0.35, { bg: '#2a3a2a', fg: '#ffe8a0', pos: [1.5, 2.55, -d / 2 + 0.03], size: 0.7 });
+    poster(g, [1.5, 2.0, -d / 2 + 0.03], [0, 0, 0], 2.2, 0.7, (c, W, H) => { c.fillStyle = '#2a3a2a'; c.fillRect(0, 0, W, H); c.fillStyle = '#f4f0e0'; c.font = `${H * 0.2}px Caveat, cursive`; ['Carottes râpées', 'Frites / poisson pané', 'Yaourt ou fruit'].forEach((t, i) => c.fillText(t, 20, H * (0.3 + i * 0.28))); });
+    // longues tables + plateaux + chaises
+    const CH = ['#e8823a', '#3a7ad8', '#f2b230', '#4aa86a', '#d8433a'];
+    const extras = [];
+    [[-3.6, -1.6], [-3.6, 1.2], [2.6, -1.6], [2.6, 1.2]].forEach(([x, z], ti) => {
+      mesh(box(3.6, 0.05, 0.9, 0.01), toon('#f2ece0'), g, [x, 0.74, z]); for (const s of [-1, 1]) mesh(box(0.06, 0.72, 0.7), toon('#8a8f9a'), g, [x + s * 1.6, 0.36, z]);
+      for (let k = 0; k < 4; k++) { const cx = x - 1.35 + k * 0.9;
+        for (const sz of [-1, 1]) { chairPlastic(g, cx, z + sz * 0.68, sz < 0 ? 0 : Math.PI, CH[(ti + k + (sz > 0)) % 5]);
+          mesh(box(0.42, 0.02, 0.3), toon(['#e8a030', '#3a7ad8', '#e85a7a'][(k + ti) % 3]), g, [cx, 0.775, z + sz * 0.22]);
+          mesh(cyl(0.1, 0.09, 0.02, 16), toon('#ffffff'), g, [cx, 0.795, z + sz * 0.22]); mesh(cyl(0.07, 0.07, 0.015, 12), toon(FOOD[(k * 2 + ti) % 5]), g, [cx, 0.81, z + sz * 0.22]); }
+        if (ti < 2 || k < 2) extras.push([cx, z - 0.68]); }
+    });
+    const l = new THREE.PointLight('#fff4e0', 1.3, 14, 1.2); l.position.set(0, 3, 0); g.add(l);
+    return { room: { w, d, h }, sky: [], slots: { far_left: [-1.9, 2.6], left: [-0.8, 2.8], center: [-0.2, 2.9], right: [0.6, 2.8], far_right: [1.8, 2.6] },
+      extras: extras.slice(0, 14), surfaceY: 0.78, interior: true, mood: 'class_day' };
+  },
+  // chambre d'ado : lit avec couette, bureau avec ordi, posters, guirlande lumineuse, étagère, fenêtre de nuit, linge
+  // par terre ; lampe de bureau chaude.
+  teen_bedroom_toi(g) {
+    const w = 5.5, d = 5, h = 2.6;
+    room(g, w, d, h, { top: '#9ac4f0', dado: '#f2c25a', dadoH: 0.9, seed: 111, ceil: '#f4f4fa',
+      floor: floorTex(w, d, { c1: '#c8955a', c2: '#b8854a', tile: 0.3, seed: 112, pools: [{ x: 1.2, z: 1.5, r: 1.5, col: 'rgba(255,200,130,A)', a: 0.35 }] }) });
+    const z0 = -d / 2;
+    // lit à droite
+    mesh(box(1.1, 0.35, 2.0, 0.04), toon('#ffffff', { map: wood('#a8754a', 113), cache: false }), g, [1.9, 0.18, -1.3]);
+    mesh(box(1.05, 0.18, 1.95, 0.08), toon('#f4f4f8'), g, [1.9, 0.44, -1.3]);
+    mesh(box(1.08, 0.12, 1.3, 0.06), toon('#e8502a'), g, [1.9, 0.56, -0.95]); mesh(box(0.7, 0.14, 0.35, 0.07), toon('#ffffff'), g, [1.9, 0.6, -2.0]);
+    mesh(box(1.1, 0.9, 0.06), toon('#ffffff', { map: wood('#a8754a', 114), cache: false }), g, [1.9, 0.45, z0 + 0.05]);
+    // bureau à gauche avec ordi + lampe
+    mesh(box(1.4, 0.05, 0.65, 0.01), toon('#ffffff', { map: wood('#e8d0a8', 115), cache: false }), g, [-1.6, 0.74, z0 + 0.4]);
+    for (const s of [-1, 1]) mesh(box(0.05, 0.72, 0.6), toon('#f4f4f4'), g, [-1.6 + s * 0.66, 0.36, z0 + 0.4]);
+    put(g, 'laptop', [-1.6, 0.77, z0 + 0.4]); put(g, 'cup', [-1.1, 0.77, z0 + 0.5]); put(g, 'headphones', [-2.1, 0.77, z0 + 0.45]);
+    mesh(cyl(0.02, 0.02, 0.4, 6), toon('#2a2a2a'), g, [-2.15, 0.96, z0 + 0.25]); mesh(new THREE.ConeGeometry(0.12, 0.14, 14, 1, true), toon('#f2c230', { side: THREE.DoubleSide }), g, [-2.1, 1.15, z0 + 0.3], [0.5, 0, 0]);
+    const dl = new THREE.PointLight('#ffc070', 1.6, 4, 1.5); dl.position.set(-2.0, 1.05, z0 + 0.45); g.add(dl);
+    chairPlastic(g, -1.6, z0 + 0.95, Math.PI, '#2a2a3a');
+    // posters + guirlande + étagère + fenêtre
+    const PCOL = [['#e8402a', '#f2d84a'], ['#2a2a6a', '#8ad0ff'], ['#4aa84a', '#f4f4f0'], ['#8a5ad8', '#ffd0e0']];
+    PCOL.forEach(([a, b], i) => poster(g, [-2.2 + i * 0.75, 1.75, z0 + 0.02], [0, 0, (i % 2 ? 0.04 : -0.03)], 0.55, 0.75, (c, W, H) => { c.fillStyle = a; c.fillRect(0, 0, W, H); c.fillStyle = b; c.beginPath(); c.arc(W / 2, H * 0.42, W * 0.28, 0, 7); c.fill(); c.fillRect(W * 0.15, H * 0.78, W * 0.7, H * 0.08); }));
+    for (let i = 0; i < 22; i++) { const x = -2.6 + i * 0.25; mesh(sph(0.035, 8, 6), glow(['#ffd890', '#ff9ad0', '#9ad8ff'][i % 3]), g, [x, 2.35 - 0.12 * Math.sin(Math.PI * (i % 7) / 7), z0 + 0.06]); }
+    shelf(g, w / 2 - 0.2, 0.9, -Math.PI / 2, 116, { w: 1.0, h: 1.4, levels: 3 });
+    mesh(new THREE.PlaneGeometry(1.2, 1.0), basic('#1a2450'), g, [-w / 2 + 0.01, 1.55, 0.2], [0, Math.PI / 2, 0]);
+    for (let i = 0; i < 6; i++) { const r = rng(i + 7); mesh(sph(0.015, 6, 4), glow('#ffffff'), g, [-w / 2 + 0.02, 1.2 + r() * 0.7, -0.3 + r() * 1.0]); }
+    for (const dz of [-0.6, 0, 0.6]) mesh(box(0.05, 1.05, 0.05), toon('#f4f4f0'), g, [-w / 2 + 0.03, 1.55, 0.2 + dz]);
+    // tapis + linge par terre
+    mesh(new THREE.CircleGeometry(0.9, 28), toon('#e8a0c0', { ov: false }), g, [0, 0.01, 0.2], [-Math.PI / 2, 0, 0]);
+    mesh(box(0.4, 0.06, 0.3, 0.03), toon('#3a7ad8'), g, [0.9, 0.03, 0.6], [0, 0.6, 0]); put(g, 'backpack', [-0.4, 0, -1.6], 0.5);
+    return { room: { w, d, h }, sky: [], bed: [1.9, 0.52, -1.3], bedZ: 0, slots: { far_left: [-1.6, 0.9], left: [-0.7, 0.9], center: [0, 0.7], right: [0.7, 0.9], far_right: [1.4, 1.0] }, interior: true, mood: 'warm' };
+  },
+  // plateau télé (pour les finales) : estrade, grand écran LED bleu, projecteurs, gradins de public, logo, sol brillant.
+  tv_studio_toi(g) {
+    const w = 18, d = 14, h = 7;
+    mesh(new THREE.PlaneGeometry(w, d), toon('#1a1e3a'), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+    mesh(new THREE.CircleGeometry(3.2, 48), toon('#2a3a8a'), g, [0, 0.21, -0.6], [-Math.PI / 2, 0, 0]); mesh(cyl(3.2, 3.3, 0.2, 48), toon('#e8e8f4'), g, [0, 0.1, -0.6]);
+    mesh(new THREE.TorusGeometry(3.15, 0.04, 8, 64), glow('#8ad0ff'), g, [0, 0.22, -0.6], [Math.PI / 2, 0, 0]);
+    mesh(new THREE.PlaneGeometry(w, h), basic('#121838'), g, [0, h / 2, -d / 2]);
+    for (const sx of [-1, 1]) mesh(new THREE.PlaneGeometry(d, h), basic('#121838'), g, [sx * w / 2, h / 2, 0], [0, -sx * Math.PI / 2, 0]);
+    for (let i = 0; i < 14; i++) mesh(new THREE.PlaneGeometry(0.08, h * 0.8), glow(i % 2 ? '#3a6aff' : '#8ad0ff'), g, [-8.5 + i * 1.3, h * 0.45, -d / 2 + 0.02]);
+    mesh(new THREE.PlaneGeometry(w, 0.1), glow('#8ad0ff'), g, [0, 0.4, -d / 2 + 0.03]);
+    // écran géant + logo
+    const scr = canvasTex(1024, 512, (c, W, H) => { const gr = c.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, W * 0.6); gr.addColorStop(0, '#5ab8ff'); gr.addColorStop(1, '#2a3ac8'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#fff'; c.font = 'bold 120px sans-serif'; c.textAlign = 'center'; c.fillText('LE GRAND', W / 2, H * 0.45); c.fillStyle = '#ffd84a'; c.fillText('DÉFI', W / 2, H * 0.75); });
+    mesh(box(6.4, 3.4, 0.2), toon('#1a1a2a'), g, [0, 2.6, -6.5]); mesh(new THREE.PlaneGeometry(6.1, 3.1), glow('#ffffff', { map: scr }), g, [0, 2.6, -6.38]);
+    // pupitres des candidats
+    for (const x of [-1.6, 1.6]) { mesh(box(1.0, 1.0, 0.6, 0.05), toon('#e8e8f4'), g, [x, 0.7, -1.6]); mesh(new THREE.PlaneGeometry(0.8, 0.3), glow(x < 0 ? '#e8402a' : '#3a7ad8'), g, [x, 0.8, -1.29]); }
+    // projecteurs + faisceaux
+    for (let i = 0; i < 6; i++) { const x = -7.5 + i * 3; mesh(cyl(0.25, 0.3, 0.5, 12), toon('#2a2a2a'), g, [x, h - 0.6, -2], [0.7, 0, 0]);
+      const beam = new THREE.Mesh(new THREE.ConeGeometry(1.4, h - 0.6, 20, 1, true), basic(['#8ad0ff', '#ffd84a', '#ff8ad0'][i % 3], { transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide }));
+      beam.position.set(x * 0.6, (h - 0.6) / 2, -1.2); beam.rotation.z = -x * 0.04; g.add(beam); }
+    const key = new THREE.PointLight('#ffffff', 2.4, 14, 1.2); key.position.set(0, 4, 3); g.add(key);
+    const blue = new THREE.PointLight('#5a8aff', 2.0, 12, 1.2); blue.position.set(0, 3, -5); g.add(blue);
+    // gradins du public sur les côtés + public
+    for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) mesh(box(3.5, 0.4, 0.9), toon('#2a2e4a'), g, [sx * (5.8 + k * 0.9), 0.2 + k * 0.4, -0.4]);
+    const extras = [[-5.8, -0.6], [-6.7, -0.6], [-7.6, -0.6], [5.8, -0.6], [6.7, -0.6], [7.6, -0.6], [-4.8, 0.6], [4.8, 0.6]];
+    return { room: { w, d, h }, sky: [], slots: { far_left: [-2.4, 0.4], left: [-1.6, -1.0], center: [0, -0.4], right: [1.6, -1.0], far_right: [2.4, 0.4] },
+      extras, extrasStand: true, interior: true, mood: 'night' };
+  },
 };
-export const SET_ALIASES_TOI = { classe_toi: 'classroom_toi', school_toi: 'classroom_toi', gymnase_toi: 'gym_toi', rue_nuit_toi: 'street_night_toi', marche_toi: 'market_toi', cuisine_toi: 'home_kitchen_toi' };
+export const SET_ALIASES_TOI = { classe_toi: 'classroom_toi', school_toi: 'classroom_toi', gymnase_toi: 'gym_toi', rue_nuit_toi: 'street_night_toi', marche_toi: 'market_toi', cuisine_toi: 'home_kitchen_toi', couloir_toi: 'hallway_toi', cour_toi: 'schoolyard_toi', cantine_toi: 'cafeteria_toi', chambre_toi: 'teen_bedroom_toi', plateau_tele_toi: 'tv_studio_toi', tv_toi: 'tv_studio_toi' };

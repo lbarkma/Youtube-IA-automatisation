@@ -43,7 +43,12 @@
   "gym_toi",
   "street_night_toi",
   "market_toi",
-  "home_kitchen_toi"
+  "home_kitchen_toi",
+  "hallway_toi",
+  "schoolyard_toi",
+  "cafeteria_toi",
+  "teen_bedroom_toi",
+  "tv_studio_toi"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -116,6 +121,12 @@
   "rue_nuit_toi",
   "marche_toi",
   "cuisine_toi",
+  "couloir_toi",
+  "cour_toi",
+  "cantine_toi",
+  "chambre_toi",
+  "plateau_tele_toi",
+  "tv_toi",
   "foret",
   "forest",
   "sous_bois",
