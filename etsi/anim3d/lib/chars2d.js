@@ -128,6 +128,7 @@ function act(ch, action, P, beat, env) {
   let m = F.mouth;
   if (SPEAKING.has(a)) m = env > 0.55 ? 'O' : env > 0.3 ? (F.mouth === 'teeth' ? 'teeth' : 'grin') : env > 0.1 ? 'o' : F.mouth;   // bouche calée sur la voix
   P.expr = { eye: F.eye, brow: F.brow, mouth: m };
+  P.exprName = e; P.env = env; P.mouthOpen = SPEAKING.has(a) ? Math.min(1, env * 1.6) : 0;   // pour les autres dessinateurs (toi2d.js, PR 60) : nom d'expression + ouverture de bouche 0-1
   if (e === 'nervous') P.expr = 'nervous';   // goutte de sueur dessinée
   // les yeux filent d'un côté à l'autre, la tête et le corps changent d'inclinaison à chaque mot (avec rebond)
   const k = clamp01(beat.k / 0.14), bk = 1 - k;
