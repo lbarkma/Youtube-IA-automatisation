@@ -1,0 +1,31 @@
+name: Test voix féminines (avant / après)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-uva8yp]
+    paths: [scripts/test_voix_femmes.py, etsi/voice.py, .github/workflows/voix-test.yml]
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Ancienne version de la voix (main)
+        run: git show origin/main:etsi/voice.py > etsi/voice_old.py
+      - name: Générer avant / après
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python scripts/test_voix_femmes.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voix-test
+          path: voix_test/*.mp3
