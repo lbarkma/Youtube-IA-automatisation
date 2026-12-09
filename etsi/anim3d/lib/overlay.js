@@ -116,11 +116,11 @@ export function drawOverlay(O, ctx) {
     for (let y = -H * 0.1; y < H * 1.1; y += c) { g.beginPath(); g.moveTo(-W * 0.1, y); g.lineTo(W * 1.1, y); g.stroke(); }
     g.strokeStyle = 'rgba(220,60,60,0.55)'; g.lineWidth = 3 * S; g.beginPath(); g.moveTo(W * 0.12, -H * 0.1); g.lineTo(W * 0.12, H * 1.1); g.stroke();
     const lines = String(shot.paper).split('/').map(s => s.trim());
-    const size = Math.min(84 * S, H * 0.62 / Math.max(3, lines.length) / 1.25);
+    const size = Math.min(H * 0.13, H * 0.7 / Math.max(3, lines.length) / 1.25);
     g.font = `700 ${size}px Caveat, ${FONT}`; g.fillStyle = '#23284a'; g.textAlign = 'left'; g.textBaseline = 'middle';
     const shown = shot.paper_reveal === false ? 1 : clamp(tShot * 1.8 / Math.max(1, lines.length) + 0.25);
     lines.forEach((l, i) => { const vis = clamp(shown * lines.length - i); if (vis <= 0) return; const txt = l.slice(0, Math.ceil(l.length * vis));
-      g.fillText(txt, W * 0.16, H / 2 + (i - (lines.length - 1) / 2) * size * 1.25); });
+      g.fillText(txt, W * 0.19, H * 0.46 + (i - (lines.length - 1) / 2) * size * 1.3); });
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(40,30,20,0.35)'); g.fillStyle = vg; g.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2);
     g.restore();
   }

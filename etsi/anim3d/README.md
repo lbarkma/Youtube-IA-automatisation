@@ -42,3 +42,18 @@ suspens), effets `freeze` / `unfreeze` / `snap`, action `snap` (claquement de do
 étalonnage (ombres bleu-violet, lumières chaudes), surfaces « peintes », ombres de contact, caméra qui arrive en
 glissé et s'incline sur les plans serrés. Actif par défaut ; `"post": false` dans le SPEC rend l'ancien look.
 Rendu environ 3 fois plus lent.
+
+## Style « TOI » (09/12) : `"look": "toi"` dans le SPEC
+
+D'après la longue modèle de Bryan (chaîne TOI, « Tu as dormi pendant tous les cours… », 586 k vues en 4 jours).
+- Persos `lib/toi2d.js` : grosse tête ronde, contour indigo épais, yeux ovales avec paupières (blasé, endormi, choqué)
+  et sourcils épais, sweat à capuche, bras en tube, mains-moufles, baskets. Le rôle `hero` / `toi` a la tête blanche.
+  Action `doze` = endormi assis à son bureau.
+- Décor `classroom_toi` (`lib/sets_toi.js`) : classe meublée et lumineuse + `extras` = places des figurants (élèves
+  assis, tirés au sort). Par plan : `"extras": 0` pour les cacher, `"extras_action": "laugh"` pour toute la classe.
+- Caméra : plans larges à hauteur d'élève, gros plans plus serrés, travelling plus ample, l'image bouge tout le temps.
+- `"paper": "ligne 1 / ligne 2"` = gros plan plein écran d'une feuille à carreaux écrite à la main (police Caveat,
+  `npm install @fontsource/caveat`). `"captions": false` enlève les sous-titres (la référence n'en a pas).
+- Miniatures : `scripts/thumb_toi.py` (illustration manga, 2 persos + 2 objets opposés) puis
+  `scripts/thumb_toi_texte.py` (2 mots jaunes + flèche).
+Essai : 20 s de la classe de « corps 1 » (avant/après dans le dossier du projet `ifstorm/style-toi/`).

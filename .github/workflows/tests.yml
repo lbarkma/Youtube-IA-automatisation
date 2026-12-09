@@ -19,5 +19,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 && npx playwright install --with-deps chromium
+      - run: npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5 && npx playwright install --with-deps chromium
       - run: python -m pytest -q
