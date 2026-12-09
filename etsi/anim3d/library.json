@@ -38,7 +38,8 @@
   "river_flood",
   "clearing_paint",
   "trailhead_paint",
-  "forest_road"
+  "forest_road",
+  "classroom_toi"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -105,6 +106,8 @@
   "porche",
   "porte_maison",
   "perron",
+  "classe_toi",
+  "school_toi",
   "foret",
   "forest",
   "sous_bois",
