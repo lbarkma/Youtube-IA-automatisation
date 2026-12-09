@@ -146,7 +146,13 @@
      "says": "une odeur",
      "bg": "kitchen",
      "framing": "wide",
-     "chars": [],
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "left"
+      }
+     ],
      "fx": [
       "gas"
      ],
@@ -411,7 +417,7 @@
     {
      "says": "Maman, on sort",
      "bg": "kitchen",
-     "framing": "medium",
+     "framing": "wide",
      "chars": [
       {
        "role": "mom",
@@ -699,6 +705,18 @@
      "tag": "QI ∞ · 7h43"
     },
     {
+     "says": "Elles ne partent pas",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [],
+     "camera": "pan_right",
+     "fx": [
+      "math"
+     ],
+     "mood": "night",
+     "tag": "QI ∞ · 7h43"
+    },
+    {
      "says": "la maison d'en face",
      "bg": "house_across",
      "framing": "wide",
@@ -807,6 +825,45 @@
      "camera": "zoom_in",
      "mood": "night",
      "tag": "QI ∞"
+    },
+    {
+     "says": "A : tu traverses",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "left"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "A"
+    },
+    {
+     "says": "B : tu dis tout",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "hug",
+       "pos": "center"
+      },
+      {
+       "role": "hero",
+       "action": "talk",
+       "pos": "left"
+      },
+      {
+       "role": "police",
+       "action": "talk",
+       "pos": "right"
+      }
+     ],
+     "mood": "night",
+     "tag": "B"
     },
     {
      "says": "Dis-le en commentaire",
