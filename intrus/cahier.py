@@ -220,7 +220,7 @@ def render(b: Book, out: Path):
             if solve > SOLVE:  # coche verte dans le coin
                 s = ease((solve - SOLVE) * 4)
                 x, y, w, _ = PAGE
-                ctx.save(); ctx.translate(x + w - 120, y + 110); ctx.scale(s, s)
+                ctx.save(); ctx.translate(x + w - 95, y + 230); ctx.scale(s, s)
                 ctx.move_to(-40, 0); ctx.line_to(-10, 30); ctx.line_to(45, -35)
                 ctx.set_source_rgb(0.15, 0.7, 0.3); ctx.set_line_width(18); ctx.set_line_cap(1); ctx.stroke()
                 ctx.restore()
@@ -250,7 +250,10 @@ def render(b: Book, out: Path):
             ctx.set_source_rgba(0.08, 0.06, 0.12, 0.55 * a); ctx.paint()
             text(ctx, "HOW MANY", W / 2, 860, 130, (1, 0.88, 0.2), outline=18, alpha=a)
             text(ctx, "DID YOU GET?", W / 2, 1000, 120, (1, 0.88, 0.2), outline=18, alpha=a)
-            text(ctx, "COMMENT 1-5 ⬇", W / 2, 1140, 80, (1, 1, 1), outline=12, alpha=a)
+            text(ctx, "COMMENT 1-5", W / 2, 1140, 80, (1, 1, 1), outline=12, alpha=a)
+            dy = 12 * math.sin(e * 9)  # flèche dessinée (la police n'a pas le caractère ⬇)
+            ctx.move_to(W / 2 - 55, 1190 + dy); ctx.line_to(W / 2 + 55, 1190 + dy); ctx.line_to(W / 2, 1270 + dy)
+            ctx.close_path(); ctx.set_source_rgba(1, 1, 1, a); ctx.fill()
         proc.stdin.write(surf.get_data())
     proc.stdin.close()
     proc.wait()
