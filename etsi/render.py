@@ -253,6 +253,11 @@ def render_animated(cfg: Config, segments: list[AudioSegment], scene_shots: list
     if engine == "3d":
         spec["skin"] = str(fmt.get("skin", "black"))   # black = tête-boule noire (style d'origine) ; beige = peau claire, traits foncés
         os.environ.setdefault("RENDER3D_SCALE", str(vcfg.get("render3d_scale", 0.6667)))
+        motion = os.environ.get("ETSI__VIDEO__SHORT__MOTION" if vertical else "ETSI__VIDEO__LONG__MOTION") or fmt.get("motion")
+        if str(motion or "").lower() == "pro":   # 09/12 (Bryan) : animation « pro » fluide, cf. etsi/motion.py
+            from .motion import apply_pro
+
+            apply_pro(spec, voice)
     silent = render_spec(spec, workdir / f"{name}_anim.mp4", fps=fps)
     if os.environ.get("ETSI_STAGE") == "prepare":
         return {"path": None, "duration": total, "scene_starts": starts}

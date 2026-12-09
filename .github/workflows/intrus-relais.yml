@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import datetime as dt, json, os, subprocess, time
-          HOURS = (11, 17)  # UTC
+          HOURS = (11, 14, 17)  # UTC (14 h = test « cahier », publié seulement du 09 au 13/12, sinon sans effet)
           MAX_WAIT = 5 * 3600 + 20 * 60
           now = dt.datetime.now(dt.timezone.utc)
           grace = dt.timedelta(minutes=0 if os.environ["CHAINED"] == "true" else 50)

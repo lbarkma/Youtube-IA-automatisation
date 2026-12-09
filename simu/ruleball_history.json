@@ -314,6 +314,63 @@
     "Kenya",
     "Paraguay"
    ]
+  },
+  {
+   "ep": 26,
+   "date": "2026-12-08",
+   "slot": 3,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 2,
+   "video_id": "nic39rfBvBg",
+   "title": "Higher Or Lower: Guess The Bigger Population"
+  },
+  {
+   "ep": 27,
+   "date": "2026-12-09",
+   "slot": 0,
+   "format": "spotdiff",
+   "rule": "spotdiff",
+   "seed": 3,
+   "video_id": "98e4PaoH3EE",
+   "title": "Only 1% Can Spot All 9 Differences 👀"
+  },
+  {
+   "ep": 28,
+   "date": "2026-12-09",
+   "slot": 1,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 3,
+   "video_id": "p1PQJd5I_yk",
+   "title": "Guess The Country In 3 Seconds 🌍",
+   "answers": [
+    "Australia",
+    "New Zealand",
+    "Cuba",
+    "Ethiopia",
+    "Botswana"
+   ]
+  },
+  {
+   "ep": 29,
+   "date": "2026-12-09",
+   "slot": 2,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 3,
+   "video_id": "lWToI2tDyb8",
+   "title": "Higher Or Lower? Country Population Edition 🌍"
+  },
+  {
+   "ep": 30,
+   "date": "2026-12-09",
+   "slot": 3,
+   "format": "wouldrather",
+   "rule": "wouldrather",
+   "seed": 3,
+   "video_id": "bkVRL6f-GmQ",
+   "title": "Would You Rather... (Hardest Choices) 🤔"
   }
  ]
 }

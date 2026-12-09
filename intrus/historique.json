@@ -191,6 +191,54 @@
     "cupcake",
     "house"
    ]
+  },
+  {
+   "ep": 14,
+   "date": "2026-12-09",
+   "slot": 11,
+   "seed": 14007,
+   "video_id": "oHuomsR-M44",
+   "title": "Only 1% Reach Level 5! Find The Odd One #14",
+   "theme": "",
+   "objects": [
+    "rocket",
+    "mushroom",
+    "cat",
+    "fish",
+    "smiley"
+   ]
+  },
+  {
+   "ep": 15,
+   "date": "2026-12-09",
+   "slot": 14,
+   "seed": 15007,
+   "video_id": "RVghnDCradw",
+   "title": "Can You Find It Before Me? ✏️ Odd One Out Puzzle Book #15",
+   "theme": "cahier",
+   "objects": [
+    "smiley",
+    "cupcake",
+    "mushroom",
+    "fish",
+    "star"
+   ]
+  },
+  {
+   "ep": 16,
+   "date": "2026-12-09",
+   "slot": 17,
+   "seed": 16007,
+   "video_id": "CmLl0IBZxEI",
+   "title": "Christmas Edition! Find The Odd One Out 🎄 Level 5 Is Impossible #16",
+   "theme": "noel",
+   "objects": [
+    "bauble",
+    "gift",
+    "tree",
+    "candy cane",
+    "snowman"
+   ]
   }
  ]
 }

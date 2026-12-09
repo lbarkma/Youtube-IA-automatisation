@@ -459,6 +459,182 @@ rocket_mut = [
 ]
 
 
+# ------------------------------------------------------------------ NOËL (édition de décembre)
+# 5 objets de Noël : utilisés par l'« édition Noël » (créneau de 18 h en décembre, voir quotidien.py).
+def tree_base(rng):
+    return {"col": rng.choice([(0.2, 0.65, 0.3), (0.15, 0.55, 0.45)]),
+            "star": True, "balls": 3, "trunk": True, "tiers": 3}
+
+
+def tree_draw(ctx, s, p):
+    r = s * 0.42
+    if p["trunk"]:
+        ctx.rectangle(-r * 0.13, r * 0.62, r * 0.26, r * 0.3); fill_stroke(ctx, (0.55, 0.33, 0.2), s, 0.035)
+    n = p["tiers"]
+    for k in range(n):  # étages du bas vers le haut
+        y0 = r * 0.68 - k * r * 1.25 / n
+        w = r * (0.85 - k * 0.5 / n)
+        ctx.move_to(-w, y0); ctx.line_to(0, y0 - r * 0.85); ctx.line_to(w, y0); ctx.close_path()
+        ctx.set_line_join(1); fill_stroke(ctx, p["col"], s)
+    for k, (bx, by, c) in enumerate([(-0.35, 0.45, (0.95, 0.2, 0.25)), (0.3, 0.1, (0.3, 0.55, 1)),
+                                     (-0.12, -0.2, (1, 0.8, 0.15)), (0.22, 0.5, (1, 0.5, 0.8))][:p["balls"]]):
+        circle(ctx, bx * r, by * r, r * 0.09); fill_stroke(ctx, c, s, 0.025)
+    if p["star"]:
+        for k in range(10):
+            a = k * math.pi / 5 - math.pi / 2
+            rr = r * 0.2 if k % 2 == 0 else r * 0.09
+            (ctx.move_to if k == 0 else ctx.line_to)(math.cos(a) * rr, -r * 0.92 + math.sin(a) * rr)
+        ctx.close_path(); fill_stroke(ctx, (1, 0.85, 0.15), s, 0.03)
+
+
+tree_mut = [
+    ("sans étoile", 1, lambda p, r: _set(p, star=False)),
+    ("2 étages", 2, lambda p, r: _set(p, tiers=2)),
+    ("4 boules", 3, lambda p, r: _set(p, balls=4)),
+    ("sans tronc", 2, lambda p, r: _set(p, trunk=False)),
+]
+
+
+def gift_base(rng):
+    return {"col": rng.choice([(0.92, 0.22, 0.25), (0.3, 0.5, 0.95), (0.6, 0.35, 0.85)]),
+            "ribbon": rng.choice([(1, 0.85, 0.2), (0.25, 0.75, 0.35)]), "bow": True, "vband": True, "tag": False}
+
+
+def gift_draw(ctx, s, p):
+    r = s * 0.36
+    ctx.rectangle(-r * 0.85, -r * 0.35, r * 1.7, r * 1.2); fill_stroke(ctx, p["col"], s)
+    ctx.rectangle(-r * 0.95, -r * 0.6, r * 1.9, r * 0.3); fill_stroke(ctx, shade(p["col"], 1.15), s)
+    if p["vband"]:
+        ctx.rectangle(-r * 0.12, -r * 0.6, r * 0.24, r * 1.45); fill_stroke(ctx, p["ribbon"], s, 0.03)
+    if p["bow"]:
+        for d in (-1, 1):
+            ctx.move_to(0, -r * 0.6)
+            ctx.curve_to(d * r * 0.2, -r * 1.1, d * r * 0.65, -r * 1.05, d * r * 0.45, -r * 0.65)
+            ctx.close_path(); fill_stroke(ctx, p["ribbon"], s, 0.03)
+    if p["tag"]:
+        ctx.rectangle(r * 0.4, r * 0.1, r * 0.35, r * 0.25); fill_stroke(ctx, (1, 1, 0.95), s, 0.025)
+
+
+gift_mut = [
+    ("sans nœud", 1, lambda p, r: _set(p, bow=False)),
+    ("sans ruban vertical", 2, lambda p, r: _set(p, vband=False)),
+    ("étiquette", 3, lambda p, r: _set(p, tag=True)),
+]
+
+
+def snowman_base(rng):
+    return {"col": (0.97, 0.97, 1.0), "scarf": rng.choice([(0.92, 0.22, 0.25), (0.3, 0.5, 0.95)]),
+            "hat": True, "buttons": 3, "nose": True, "arms": True}
+
+
+def snowman_draw(ctx, s, p):
+    r = s * 0.4
+    if p["arms"]:
+        ctx.move_to(-r * 0.4, r * 0.25); ctx.line_to(-r * 0.9, -r * 0.05)
+        ctx.move_to(r * 0.4, r * 0.25); ctx.line_to(r * 0.9, -r * 0.05)
+        ctx.set_source_rgb(0.45, 0.3, 0.15); ctx.set_line_width(s * 0.04); ctx.stroke()
+    circle(ctx, 0, r * 0.5, r * 0.48); fill_stroke(ctx, p["col"], s)
+    circle(ctx, 0, -r * 0.25, r * 0.36); fill_stroke(ctx, p["col"], s)
+    ctx.rectangle(-r * 0.36, r * 0.02, r * 0.72, r * 0.14); fill_stroke(ctx, p["scarf"], s, 0.03)
+    ctx.set_source_rgb(*INK)
+    circle(ctx, -r * 0.12, -r * 0.32, r * 0.05); circle(ctx, r * 0.12, -r * 0.32, r * 0.05); ctx.fill()
+    for k in range(p["buttons"]):
+        circle(ctx, 0, r * 0.32 + k * r * 0.2, r * 0.05); ctx.fill()
+    if p["nose"]:
+        ctx.move_to(0, -r * 0.24); ctx.line_to(r * 0.3, -r * 0.18); ctx.line_to(0, -r * 0.14); ctx.close_path()
+        fill_stroke(ctx, (1, 0.55, 0.1), s, 0.02)
+    if p["hat"]:
+        ctx.rectangle(-r * 0.4, -r * 0.62, r * 0.8, r * 0.1); fill_stroke(ctx, INK, s, 0.02)
+        ctx.rectangle(-r * 0.25, -r * 0.98, r * 0.5, r * 0.38); fill_stroke(ctx, INK, s, 0.02)
+
+
+snowman_mut = [
+    ("sans chapeau", 1, lambda p, r: _set(p, hat=False)),
+    ("sans bras", 2, lambda p, r: _set(p, arms=False)),
+    ("2 boutons", 3, lambda p, r: _set(p, buttons=2)),
+    ("sans nez", 3, lambda p, r: _set(p, nose=False)),
+]
+
+
+def cane_base(rng):
+    return {"col": (0.97, 0.97, 0.97), "stripe": rng.choice([(0.92, 0.2, 0.25), (0.2, 0.65, 0.3)]),
+            "dir": rng.choice([-1, 1]), "stripes": 5, "bow": False}
+
+
+def cane_draw(ctx, s, p):
+    r = s * 0.4
+    d = p["dir"]
+    def path():
+        ctx.new_path()
+        ctx.move_to(d * r * 0.1, r * 0.95)
+        ctx.line_to(d * r * 0.1, -r * 0.45)
+        if d > 0:  # crochet vers la gauche
+            ctx.arc_negative(-r * 0.2, -r * 0.45, r * 0.3, 0, -math.pi)
+        else:      # crochet vers la droite
+            ctx.arc(r * 0.2, -r * 0.45, r * 0.3, math.pi, 2 * math.pi)
+    path()
+    ctx.set_line_cap(1)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(s * 0.2); ctx.stroke()
+    path(); ctx.set_source_rgb(*p["col"]); ctx.set_line_width(s * 0.14); ctx.stroke()
+    ctx.set_source_rgb(*p["stripe"]); ctx.set_line_width(s * 0.045)
+    for k in range(p["stripes"]):
+        y = r * 0.8 - k * r * 0.3
+        ctx.move_to(d * r * 0.1 - r * 0.13, y + r * 0.06); ctx.line_to(d * r * 0.1 + r * 0.13, y - r * 0.06)
+    ctx.stroke()
+    ctx.set_line_cap(0)
+    if p["bow"]:
+        for e in (-1, 1):
+            ctx.move_to(d * r * 0.1, r * 0.2); ctx.line_to(d * r * 0.1 + e * r * 0.3, r * 0.05)
+            ctx.line_to(d * r * 0.1 + e * r * 0.3, r * 0.35); ctx.close_path()
+            fill_stroke(ctx, (0.3, 0.75, 0.35), s, 0.025)
+
+
+cane_mut = [
+    ("crochet inversé", 1, lambda p, r: _set(p, dir=-p["dir"])),
+    ("nœud", 2, lambda p, r: _set(p, bow=True)),
+    ("4 rayures", 3, lambda p, r: _set(p, stripes=4)),
+]
+
+
+def bauble_base(rng):
+    return {"col": rng.choice([(0.92, 0.2, 0.25), (0.25, 0.5, 0.95), (1, 0.78, 0.15), (0.6, 0.35, 0.85)]),
+            "band": True, "dots": 3, "shine": True, "cap": True}
+
+
+def bauble_draw(ctx, s, p):
+    r = s * 0.36
+    ctx.new_path(); ctx.arc(0, -r * 1.12, r * 0.12, math.pi, 2 * math.pi)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(s * 0.025); ctx.stroke()
+    if p["cap"]:
+        ctx.rectangle(-r * 0.2, -r * 1.12, r * 0.4, r * 0.22); fill_stroke(ctx, (0.85, 0.75, 0.35), s, 0.03)
+    circle(ctx, 0, 0, r * 0.92); fill_stroke(ctx, p["col"], s)
+    if p["band"]:
+        ctx.rectangle(-r * 0.9, -r * 0.12, r * 1.8, r * 0.24); fill_stroke(ctx, (1, 1, 0.95), s, 0.025)
+    ctx.set_source_rgb(1, 1, 0.95)
+    for k in range(p["dots"]):
+        circle(ctx, (k - (p["dots"] - 1) / 2) * r * 0.4, r * 0.45, r * 0.08)
+    ctx.fill()
+    if p["shine"]:
+        circle(ctx, -r * 0.4, -r * 0.45, r * 0.14); ctx.set_source_rgba(1, 1, 1, 0.85); ctx.fill()
+
+
+bauble_mut = [
+    ("sans bande", 1, lambda p, r: _set(p, band=False)),
+    ("sans attache", 2, lambda p, r: _set(p, cap=False)),
+    ("2 points", 3, lambda p, r: _set(p, dots=2)),
+    ("sans reflet", 3, lambda p, r: _set(p, shine=False)),
+]
+
+
+NOEL = {
+    "tree": (tree_base, tree_draw, tree_mut),
+    "gift": (gift_base, gift_draw, gift_mut),
+    "snowman": (snowman_base, snowman_draw, snowman_mut),
+    "candy cane": (cane_base, cane_draw, cane_mut),
+    "bauble": (bauble_base, bauble_draw, bauble_mut),
+}
+
+
 OBJETS = {
     "apple": (apple_base, apple_draw, apple_mut),
     "clock": (clock_base, clock_draw, clock_mut),
@@ -473,10 +649,11 @@ OBJETS = {
     "rocket": (rocket_base, rocket_draw, rocket_mut),
 }
 
+TOUS = {**OBJETS, **NOEL}  # pour dessiner/muter n'importe quel objet par son nom
 
 def make_pair(name: str, difficulty: int, rng: random.Random):
     """Renvoie (params normaux, params intrus, nom de la différence)."""
-    base, _, muts = OBJETS[name]
+    base, _, muts = TOUS[name]
     p = base(rng)
     if difficulty == 0:  # niveau d'accroche : couleur franchement différente, repérable en 1 s
         import colorsys

@@ -57,6 +57,16 @@ const MOODS = {
 
 const DEFAULT_POS = [['center'], ['left', 'right'], ['left', 'center', 'right'], ['far_left', 'left', 'right', 'far_right']];
 const shots = SPEC.shots || [];
+// MOUVEMENT « pro » (09/12, modèle Ricks Clips) : SPEC.motion = 'pro', SPEC.beats = débuts des mots [[s, motClé]],
+// SPEC.env = volume de la voix échantillonné à SPEC.env_fps. Caméra qui ne s'arrête jamais, jeu d'acteur à chaque mot.
+const PRO = SPEC.motion === 'pro';
+const BEATS = SPEC.beats || [];
+function beatAt(t) {
+  let lo = 0, hi = BEATS.length - 1; if (!BEATS.length || t < BEATS[0][0]) return { i: -1, k: 9, kw: false, s: -9 };
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (BEATS[mid][0] <= t) lo = mid; else hi = mid - 1; }
+  return { i: lo, k: t - BEATS[lo][0], kw: !!BEATS[lo][1], s: BEATS[lo][0] };
+}
+const envAt = (t) => { const e = SPEC.env; if (!e) return 0; const f = t * (SPEC.env_fps || 30), i = Math.floor(f), a = e[Math.min(e.length - 1, Math.max(0, i))] || 0, b = e[Math.min(e.length - 1, i + 1)] || 0; return a + (b - a) * (f - i); };
 const BG_USES = {};
 shots.forEach((s, i) => { s._i = i; const b = s.bg || 'studio'; s._v = BG_USES[b] = (BG_USES[b] ?? -1) + 1; });
 
@@ -169,6 +179,7 @@ function clampCam(p, info) {
 function cameraFor(B, t, u) {
   const { shot, chars, info, items } = B;
   const focus = B.focus; let framing = shot.framing || 'wide';
+  if (PRO && framing === 'wide' && chars.length === 1 && !items.length) framing = 'medium';   // « pro » : un seul perso → on le filme de près (référence : perso ≈ 40 % de la hauteur)
   if (framing === 'insert' && !items.length && focus) framing = 'medium';   // objet tenu : plan taille, l'objet levé près du visage
   let pos, target, fov = 40;
   const hp = focus ? headPos(focus) : V(0, 1.4, 0);
@@ -232,12 +243,33 @@ function cameraFor(B, t, u) {
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
   else { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.06, 0.06, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.08, 0.93, k))); }   // travelling avant + léger arc : chaque plan bouge (01/12)
+  if (PRO && framing !== 'insert') {
+    // caméra qui ne s'arrête jamais : orbite autour du sujet + travelling, sens alterné d'un plan à l'autre ;
+    // 1 plan serré sur 2 en contre-plongée (le perso domine l'image), comme la référence
+    const sgn = shot._i % 2 ? 1 : -1, wideish = framing === 'wide';
+    const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), sgn * lerp(-1, 1, u) * (wideish ? 0.3 : 0.42));
+    off.multiplyScalar(lerp(1.02, 0.84, u));
+    if (!wideish && shot._i % 2 === 0 && !lying(focus)) { const d = off.length(); off.y -= d * 0.28; target.y += 0.12; }
+    pos = target.clone().add(off);
+    if (!info.outdoor) pos.y = Math.max(pos.y, 1.0);   // contre-plongée, mais jamais sous le plateau d'une table (09/12)
+  } else if (PRO) { const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(1.15, 0.85, u))); }
   if (post) {   // arrivée du plan en « coup de caméra » qui se pose (ease-out ~8 images, mesuré sur la référence)
     const ts = t - shot.start, kk = 1 - easeOut(clamp(ts / 0.34));
-    if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
+    if (PRO) {   // arrivée en coup de fouet (0,3 s) + flou de vitesse ; et départ (0,22 s) qui file dans le même sens :
+      // les deux mouvements s'enchaînent, la coupe se lit comme UN seul mouvement de caméra (référence : pas de coupe sèche)
+      const dIn = shot._i % 2 ? 1 : -1, nxt = shots[shot._i + 1];
+      const kw = shot._i > 0 ? 1 - easeOut(clamp(ts / 0.3)) : 0;
+      const te = shot.end - t, ko = nxt && !nxt.big ? Math.pow(clamp(1 - te / 0.22), 2) : 0;
+      const off = pos.clone().sub(target);
+      if (kw > 0) pos.add(off.clone().multiplyScalar(0.25 * kw)).add(side.clone().multiplyScalar(dIn * 0.9 * kw));
+      if (ko > 0) pos.add(off.clone().multiplyScalar(-0.12 * ko)).add(side.clone().multiplyScalar(dIn * 0.9 * ko));
+      B.whip = Math.max(kw, ko); B.whipDir = ko > kw ? -dIn : dIn; }
+    else if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
   }
+  if (PRO) { const b = beatAt(t); if (b.i >= 0 && b.s >= shot.start) fov *= 1 - (b.kw ? 0.06 : 0.025) * Math.exp(-b.k * 9); }   // petit coup de zoom sur chaque mot (plus fort sur les mots-clés)
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
-  pos.add(V(noise(t, 11) * 0.012 + Math.sin(t * 47) * sh, noise(t, 17) * 0.01 + Math.sin(t * 53) * sh, 0));
+  const hh = PRO ? 2.2 : 1;
+  pos.add(V(noise(t, 11) * 0.012 * hh + Math.sin(t * 47) * sh, noise(t, 17) * 0.01 * hh + Math.sin(t * 53) * sh, 0));
   const d0 = pos.distanceTo(target);
   clampCam(pos, info);
   { const d1 = pos.distanceTo(target); if (d1 > 0.05 && d1 < d0 * 0.97) fov = Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * d0 / d1) * 180 / Math.PI); }   // caméra bloquée par un mur : on élargit le champ au lieu de coller la tête (01/12)
@@ -274,7 +306,7 @@ function animate(B, t) {
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
-    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
+    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { beat: PRO && !frozen ? beatAt(t) : null, env: PRO ? envAt(t) : 0, u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12 }); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
     if (isLying(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit
@@ -339,7 +371,20 @@ window.render = function (t) {
     const a = hp.clone().project(camera), b = top.clone().project(camera);
     if (a.z < 1) focusScreen = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)];
   }
-  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen });
+  let oshot = built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot;
+  let beat = null;
+  if (PRO) {
+    if (built.whip > 0.05) renderer.domElement.style.filter += ` blur(${(built.whip * 7 * RW / 720).toFixed(1)}px)`;
+    // effets cartoon accrochés au perso cadré selon son émotion (sueur, traits de choc, vapeur), + traînées de vitesse à l'arrivée du plan
+    const fa = built.focus ? (built.focus.spec.action || '') : ''; const auto = [];
+    if (/scared|cower|tremble|shield|back_away|nervous/.test(fa)) auto.push('sweat', 'tremble');
+    if (/shock|surprised/.test(fa)) auto.push('shock_rays');
+    if (/angry|fist|give_cold/.test(fa)) auto.push('steam_head');
+    if (built.whip > 0.05) auto.push('whip');
+    beat = beatAt(t);
+    oshot = { ...oshot, fx: [...new Set([...(oshot.fx || []), ...auto])], whip: built.whip || 0, whipDir: built.whipDir || 1 };
+  }
+  drawOverlay(overlay, { shot: oshot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen, beat });
   return true;
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
