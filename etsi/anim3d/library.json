@@ -40,7 +40,8 @@
   "river_flood",
   "clearing_paint",
   "trailhead_paint",
-  "forest_road"
+  "forest_road",
+  "house_across"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -137,6 +138,8 @@
   "forest_night",
   "forest_storm",
   "camp_storm",
+  "maison_en_face",
+  "en_face",
   "penthouse_dawn",
   "open_office_nadia",
   "open_space",
@@ -428,7 +431,12 @@
   "trail_sign",
   "trail_bend",
   "police_van",
-  "ambulance"
+  "ambulance",
+  "gas_knob",
+  "house_xray",
+  "house_burning",
+  "dog_face",
+  "frost_footprints"
  ],
  "prop_aliases": [
   "telephone",
@@ -649,6 +657,13 @@
   "panneau",
   "virage",
   "gendarmerie",
-  "camionnette"
+  "camionnette",
+  "bouton_gaz",
+  "gaz",
+  "maison_rayons_x",
+  "xray",
+  "traces_givre",
+  "maison_en_feu",
+  "footprints"
  ]
 }
