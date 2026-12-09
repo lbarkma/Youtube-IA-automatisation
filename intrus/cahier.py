@@ -50,11 +50,17 @@ class Book:
     seed: int
     pages: list = field(default_factory=list)
     total: float = 0.0
+    theme: str = "cahier"
+
+    @property
+    def levels(self):  # même interface que short.Episode pour quotidien.py
+        return self.pages
 
 
-def build(number: int, seed: int, theme: str = "") -> Book:
+def build(number: int, seed: int, avoid: list[str] | None = None) -> Book:
     rng = random.Random(seed)
-    objs = rng.sample(list(OBJETS), len(PAGES))
+    pool = [n for n in OBJETS if n not in (avoid or [])]
+    objs = rng.sample(pool if len(pool) >= len(PAGES) else list(OBJETS), len(PAGES))
     b = Book(number, seed)
     t = 0.6  # la 1re page est déjà là : action dès l'image 1
     for i, ((c, r, d), name) in enumerate(zip(PAGES, objs)):

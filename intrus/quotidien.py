@@ -24,6 +24,9 @@ HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
 CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  # Odd Hunt (@OddHuntDaily)
 SLOTS_UTC = (11, 17)    # 12 h et 18 h à Paris (heure d'hiver) ; 18 h = midi sur la côte Est des États-Unis
+# Test « cahier résolu au feutre » (choix de Bryan le 09/12) : 3e Short à 15 h Paris pendant 5 jours.
+CAHIER_SLOT_UTC = 14
+CAHIER_DAYS = (dt.date(2026, 12, 9), dt.date(2026, 12, 13))  # inclus
 PUBLISH_HOUR_UTC = SLOTS_UTC[-1]  # créneau des épisodes enregistrés avant le passage à 2/jour
 WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on accepte 4 h après l'heure
 
@@ -46,7 +49,16 @@ NOEL_SLOT_UTC = 17
 NOEL_DAYS = (dt.date(2026, 12, 8), dt.date(2026, 12, 26))  # inclus
 
 
+CAHIER_TITLES = [
+    "Find The Odd One Before My Marker Does! ✏️ Only 1% Beat Page 5",
+    "Solving The Hardest Odd One Out Book ✏️ Page 5 Is Impossible",
+    "Can You Find It Before Me? ✏️ Odd One Out Puzzle Book",
+]
+
+
 def theme_for(now: dt.datetime) -> str:
+    if current_slot(now) == CAHIER_SLOT_UTC and CAHIER_SLOT_UTC in slots_for(now.date()):
+        return "cahier"
     in_season = NOEL_DAYS[0] <= now.date() <= NOEL_DAYS[1]
     return "noel" if in_season and current_slot(now) == NOEL_SLOT_UTC else ""
 
@@ -64,10 +76,17 @@ def save_history(h: dict) -> None:
     HISTORY.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n")
 
 
+def slots_for(day: dt.date) -> tuple[int, ...]:
+    if CAHIER_DAYS[0] <= day <= CAHIER_DAYS[1]:
+        return tuple(sorted(SLOTS_UTC + (CAHIER_SLOT_UTC,)))
+    return SLOTS_UTC
+
+
 def current_slot(now: dt.datetime) -> int:
     """Dernier créneau commencé aujourd'hui (le premier avant son heure, pour un lancement manuel)."""
-    started = [s for s in SLOTS_UTC if s <= now.hour]
-    return started[-1] if started else SLOTS_UTC[0]
+    slots = slots_for(now.date())
+    started = [s for s in slots if s <= now.hour]
+    return started[-1] if started else slots[0]
 
 
 def already_published(history: dict, now: dt.datetime) -> bool:
@@ -87,10 +106,12 @@ def seed_for(episode: int) -> int:
 
 
 def metadata(episode: int, ep) -> tuple[str, str]:
-    pool = TITLES_NOEL if ep.theme == "noel" else TITLES
+    pool = {"noel": TITLES_NOEL, "cahier": CAHIER_TITLES}.get(ep.theme, TITLES)
     title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
     names = ", ".join(lv.obj for lv in ep.levels)
     intro = "Christmas edition! " if ep.theme == "noel" else ""
+    if ep.theme == "cahier":
+        intro = "Try to find the odd one before my marker does! "
     desc = (intro + "5 levels, each one harder. Level 5 is impossible... can you beat it?\n"
             f"Today: {names}.\n\n"
             "Comment your level and follow for a new puzzle twice a day!\n\n"
@@ -159,12 +180,17 @@ def main() -> int:
     same = [e for e in history["episodes"] if e.get("theme", "") == theme]
     avoid = same[-1]["objects"] if same and theme != "noel" else []  # Noël : toujours les 5 mêmes objets
     seed = seed_for(episode)
-    ep = short.build(episode, seed, avoid, theme)
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}.mp4"
-    short.produce(ep, video)
+    if theme == "cahier":
+        from intrus import cahier
+        ep = cahier.build(episode, seed, avoid)
+        cahier.produce(ep, video)
+    else:
+        ep = short.build(episode, seed, avoid, theme)
+        short.produce(ep, video)
     title, desc = metadata(episode, ep)
-    summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps(short.describe(ep), ensure_ascii=False)}")
+    summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps([lv.obj for lv in ep.levels], ensure_ascii=False)}")
     problems = check_video(video)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/2,scale=216:-1,tile=10x2",
                     "-frames:v", "1", str(video.with_suffix(".jpg"))], check=False)
