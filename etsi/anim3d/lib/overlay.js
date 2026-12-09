@@ -69,6 +69,10 @@ export function drawOverlay(O, ctx) {
       const ph = (t * 0.9) % 1.7, a = ph < 0.06 ? 0.85 : ph > 0.12 && ph < 0.16 ? 0.55 : 0; if (a) { g.fillStyle = `rgba(220,230,255,${a})`; g.fillRect(0, 0, W, H);
         g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 6 * S; g.beginPath(); let x = W * (0.2 + ((Math.floor(t * 0.9 / 1.7) * 0.37) % 0.6)), y = 0; g.moveTo(x, y); while (y < H * 0.45) { x += (R() - 0.5) * 80 * S; y += 40 * S; g.lineTo(x, y); } g.stroke(); } }
     else if (f === 'night') { g.fillStyle = 'rgba(10,15,50,0.35)'; g.fillRect(0, 0, W, H); }
+    else if (f === 'whip') {   // « pro » (09/12) : traînées de vitesse pendant le coup de caméra d'arrivée (0,3 s)
+      const a = shot.whip || 0, dx = shot.whipDir || 1; g.lineCap = 'round';
+      for (let i = 0; i < 26; i++) { const y = H * R(), len = W * (0.25 + R() * 0.5) * a, x = W * R(); g.strokeStyle = `rgba(255,255,255,${0.55 * a * (0.4 + R() * 0.6)})`; g.lineWidth = (3 + R() * 7) * S;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x - dx * len, y); g.stroke(); } }
   }
   // effets accrochés à la tête du personnage cadré
   if (focus) {
@@ -79,6 +83,14 @@ export function drawOverlay(O, ctx) {
         for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2, r0 = s * (0.15 + p * 0.35), r1 = s * (0.35 + p * 0.6); g.beginPath(); g.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); g.lineTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); g.stroke(); }
         stroked(g, tr('CLAC', 'SNAP'), cx, cy - s * 0.9, s * 0.45 * easeBack(clamp(p * 3)), '#ffe03a', '#1a1a22'); } }
       if (f === 'growl') { const k = easeBack(clamp(tShot * 3)); stroked(g, 'GRRROOUU…', clamp(hx / W, 0.3, 0.7) * W, Math.max(H * 0.2, hy - s * 1.5) + Math.sin(t * 20) * 4 * S, Math.min(s * 0.42, W * 0.08) * k, '#ffd84a', '#1a1a22'); }   /* au-dessus de la tête : jamais sur les sous-titres */
+      const bk = ctx.beat ? clamp(1 - ctx.beat.k / 0.25) : 0;   // « pro » : les effets réagissent à chaque mot
+      if (f === 'tremble') { g.strokeStyle = '#1a1a22'; g.lineWidth = 5 * S; g.lineCap = 'round'; const j = Math.sin(t * 40) * 3 * S;
+        for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const x = hx + sd * s * (1.05 + i * 0.16) + j, y = hy - s * 0.2 + i * s * 0.22; g.beginPath(); g.moveTo(x, y - s * 0.12); g.quadraticCurveTo(x + sd * s * 0.08, y, x, y + s * 0.12); g.stroke(); } }
+      if (f === 'shock_rays') { const p = 0.6 + 0.4 * bk; g.strokeStyle = '#1a1a22'; g.lineWidth = 6 * S; g.lineCap = 'round';
+        for (let i = 0; i < 9; i++) { const an = -Math.PI / 2 + (i - 4) * 0.33, r0 = s * (1.15 + 0.1 * bk), r1 = s * (1.15 + 0.45 * p); g.beginPath(); g.moveTo(hx + Math.cos(an) * r0, hy + Math.sin(an) * r0); g.lineTo(hx + Math.cos(an) * r1, hy + Math.sin(an) * r1); g.stroke(); } }
+      if (f === 'steam_head') for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { const p = (tShot * 1.4 + i * 0.5 + (sd > 0 ? 0.25 : 0)) % 1, r = s * (0.18 + p * 0.22);
+        g.fillStyle = `rgba(255,255,255,${0.95 * (1 - p)})`; g.strokeStyle = `rgba(26,26,34,${0.9 * (1 - p)})`; g.lineWidth = 4 * S;
+        const cx = hx + sd * s * (0.9 + p * 0.5), cy = hy - s * (0.7 + p * 0.5); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.arc(cx + sd * r * 0.8, cy - r * 0.3, r * 0.7, 0, 7); g.fill(); g.stroke(); }
       if (f === 'zzz') for (let i = 0; i < 3; i++) { const p = (tShot * 0.5 + i / 3) % 1; stroked(g, 'Z', hx + s * (0.6 + p * 0.8), hy - s * (0.6 + p * 1.2), s * (0.25 + p * 0.25), '#fff', '#1a1a3a'); }
       if (f === 'question' || f === 'exclamation') { const k = easeBack(clamp(tShot * 3)); stroked(g, f === 'question' ? '?' : '!', hx + s * 0.8, hy - s * 1.1 + Math.sin(t * 6) * 6 * S, s * 0.9 * k, f === 'question' ? '#ffd84a' : '#ff4a4a', '#1a1a22'); }
       if (f === 'idea') { const k = easeBack(clamp(tShot * 3)); g.save(); g.translate(hx, hy - s * 1.5); g.scale(k, k); const gr = g.createRadialGradient(0, 0, 0, 0, 0, s * 0.6); gr.addColorStop(0, 'rgba(255,240,140,0.9)'); gr.addColorStop(1, 'rgba(255,240,140,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, s * 0.6, 0, 7); g.fill(); g.fillStyle = '#ffe75a'; g.beginPath(); g.arc(0, 0, s * 0.25, 0, 7); g.fill(); g.restore(); }
