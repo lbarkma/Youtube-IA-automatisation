@@ -19,6 +19,7 @@ import wave
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import cairo
 import numpy as np
 
 from intrus.objets import OBJETS, TOUS, make_pair, rrect
@@ -151,39 +152,161 @@ def stroke(ctx, pts, width, alpha=1.0):
     ctx.set_line_cap(0)
 
 
-def _capsule(ctx, x0, y0, x1, y1, r, fill, line):
-    ctx.move_to(x0, y0); ctx.line_to(x1, y1)
-    ctx.set_line_cap(1)
-    ctx.set_source_rgb(*line); ctx.set_line_width(2 * r + 8); ctx.stroke_preserve()
-    ctx.set_source_rgb(*fill); ctx.set_line_width(2 * r); ctx.stroke()
-    ctx.set_line_cap(0)
+_SPRITE = {}
+SKIN_L, SKIN_M, SKIN_D = (0.98, 0.83, 0.72), (0.93, 0.72, 0.6), (0.74, 0.5, 0.41)
+HAND_ROT = math.atan2(0.42, 0.91)  # axe du feutre incliné vers le haut-droite
+SP_W, SP_H, SP_OX, SP_OY = 1500, 1500, 420, 520  # sprite ; (SP_OX, SP_OY) = repère de la main
+TIP = 60  # la pointe du feutre est à TIP px sous le repère, hors des doigts
+
+
+def _limb_grad(ctx, x0, y0, x1, y1, r, light, mid, dark):
+    """Dégradé perpendiculaire à un segment : bord sombre, reflet, bord sombre (effet cylindre)."""
+    dx, dy = x1 - x0, y1 - y0
+    n = math.hypot(dx, dy) or 1
+    px, py = -dy / n * r, dx / n * r
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    g = cairo.LinearGradient(cx - px, cy - py, cx + px, cy + py)
+    g.add_color_stop_rgb(0.0, *dark)
+    g.add_color_stop_rgb(0.3, *light)
+    g.add_color_stop_rgb(0.55, *mid)
+    g.add_color_stop_rgb(1.0, *dark)
+    return g
+
+
+def _limb(ctx, x0, y0, x1, y1, r0, r1, cols, sil=False):
+    """Segment effilé arrondi (doigt, avant-bras, feutre) rempli en volume."""
+    a = math.atan2(y1 - y0, x1 - x0)
+    ctx.new_path()
+    ctx.arc(x1, y1, r1, a - math.pi / 2, a + math.pi / 2)
+    ctx.arc(x0, y0, r0, a + math.pi / 2, a + 3 * math.pi / 2)
+    ctx.close_path()
+    if sil:
+        ctx.fill(); return
+    ctx.set_source(_limb_grad(ctx, x0, y0, x1, y1, max(r0, r1), *cols)); ctx.fill()
+
+
+def _nail(ctx, x, y, ang, w, h):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang)
+    ctx.new_path(); ctx.save(); ctx.scale(w, h); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    g = cairo.LinearGradient(-w, 0, w, 0)
+    g.add_color_stop_rgb(0, 0.86, 0.62, 0.58); g.add_color_stop_rgb(0.45, 1.0, 0.9, 0.87)
+    g.add_color_stop_rgb(1, 0.85, 0.6, 0.56)
+    ctx.set_source(g); ctx.fill_preserve()
+    ctx.set_source_rgba(0.6, 0.36, 0.3, 0.6); ctx.set_line_width(2); ctx.stroke()
+    ctx.new_path(); ctx.save(); ctx.scale(w * 0.3, h * 0.5); ctx.arc(-1.2, -0.5, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgba(1, 1, 1, 0.55); ctx.fill()
+    ctx.restore()
+
+
+def _crease(ctx, x, y, ang, w, alpha=0.35):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang)
+    ctx.new_path(); ctx.move_to(-w, -3); ctx.curve_to(-w * 0.4, 5, w * 0.4, 5, w, -3)
+    ctx.set_source_rgba(0.55, 0.32, 0.27, alpha); ctx.set_line_width(3); ctx.set_line_cap(1); ctx.stroke()
+    ctx.restore()
+
+
+def _paint_hand(ctx, sil=False):
+    """Main droite vue de dessus qui tient un feutre ; repère : pointe en (0,0), feutre vers le haut."""
+    skin = (SKIN_L, SKIN_M, SKIN_D)
+    if sil:
+        ctx.set_source_rgb(0, 0, 0)
+    # manche de pull (côte) + avant-bras
+    ax, ay = 0.82, 0.58
+    _limb(ctx, 150 + ax * 330, -40 + ay * 330, 150 + ax * 1100, -40 + ay * 1100, 150, 175,
+          ((0.32, 0.42, 0.7), (0.24, 0.32, 0.58), (0.1, 0.13, 0.28)), sil)
+    if not sil:
+        for k in range(14):  # côtes du poignet tricoté
+            d = 335 + k * 9.5
+            if k % 2:
+                continue
+            cx, cy = 150 + ax * d, -40 + ay * d
+            ctx.new_path(); ctx.move_to(cx + ay * 150, cy - ax * 150); ctx.line_to(cx - ay * 150, cy + ax * 150)
+            ctx.set_source_rgba(0.08, 0.1, 0.22, 0.35); ctx.set_line_width(4); ctx.stroke()
+    _limb(ctx, 150, -40, 150 + ax * 360, -40 + ay * 360, 112, 125, skin, sil)
+    # dos de la main
+    ctx.new_path()
+    ctx.move_to(40, -60)
+    ctx.curve_to(40, -170, 120, -250, 210, -235)
+    ctx.curve_to(300, -220, 330, -120, 305, -30)
+    ctx.curve_to(290, 40, 250, 80, 190, 90)
+    ctx.curve_to(120, 100, 50, 40, 40, -60)
+    ctx.close_path()
+    if sil:
+        ctx.fill()
+    else:
+        g = cairo.RadialGradient(190, -120, 20, 180, -80, 220)
+        g.add_color_stop_rgb(0, *SKIN_L); g.add_color_stop_rgb(0.65, *SKIN_M); g.add_color_stop_rgb(1, *SKIN_D)
+        ctx.set_source(g); ctx.fill()
+        for (x, y, a) in ((185, -200, -0.3), (240, -170, -0.1), (275, -120, 0.15)):  # jointures
+            ctx.new_path(); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(30, 18)
+            ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+            gg = cairo.RadialGradient(x - 6, y - 6, 2, x, y, 32)
+            gg.add_color_stop_rgba(0, 1, 0.95, 0.9, 0.55); gg.add_color_stop_rgba(1, 1, 0.95, 0.9, 0)
+            ctx.set_source(gg); ctx.fill()
+        for k, (x, y) in enumerate(((150, -110), (200, -60), (245, -20))):  # tendons
+            ctx.new_path(); ctx.move_to(x + 30, y - 70); ctx.curve_to(x + 40, y, x + 60, y + 50, x + 80, y + 90)
+            ctx.set_source_rgba(0.75, 0.5, 0.42, 0.18); ctx.set_line_width(10); ctx.stroke()
+    # doigts repliés (majeur, annulaire, auriculaire) sous la paume, côté pointe
+    for (x0, y0, x1, y1, r) in ((300, -60, 260, 40, 40), (285, 0, 230, 85, 38), (250, 40, 190, 110, 34)):
+        _limb(ctx, x0, y0, x1, y1, r, r * 0.9, skin, sil)
+        if not sil:
+            _crease(ctx, (x0 + x1) / 2, (y0 + y1) / 2, math.atan2(y1 - y0, x1 - x0) + math.pi / 2, r * 0.6)
+            _nail(ctx, x1 - 6, y1 - 2, math.atan2(y1 - y0, x1 - x0), r * 0.45, r * 0.55)
+    # feutre : corps blanc, capuchon rouge, cône gris, pointe rouge (dépasse des doigts de TIP px)
+    ctx.save(); ctx.translate(0, TIP)
+    if sil:
+        _limb(ctx, 0, -20, 0, -360, 16, 22, None, True)
+    else:
+        _limb(ctx, 0, -60, 0, -300, 21, 22, ((1, 1, 1), (0.9, 0.9, 0.92), (0.6, 0.6, 0.65)))
+        _limb(ctx, 0, -290, 0, -360, 23, 23, ((1, 0.45, 0.45), (0.85, 0.12, 0.17), (0.45, 0.03, 0.07)))
+        ctx.new_path(); ctx.rectangle(-23, -300, 46, 6); ctx.set_source_rgba(0, 0, 0, 0.25); ctx.fill()
+        ctx.new_path(); ctx.move_to(-21, -62); ctx.line_to(21, -62); ctx.line_to(8, -18); ctx.line_to(-8, -18)
+        ctx.close_path(); g = cairo.LinearGradient(-21, 0, 21, 0)
+        g.add_color_stop_rgb(0, 0.45, 0.45, 0.5); g.add_color_stop_rgb(0.35, 0.85, 0.85, 0.88)
+        g.add_color_stop_rgb(1, 0.4, 0.4, 0.45); ctx.set_source(g); ctx.fill()
+        _limb(ctx, 0, -20, 0, -2, 8, 6, ((1, 0.35, 0.35), (0.85, 0.1, 0.15), (0.5, 0.02, 0.06)))
+    ctx.restore()
+    # pouce : de la base de la main jusqu'au flanc gauche du feutre
+    _limb(ctx, 120, 20, 40, -40, 50, 44, skin, sil)
+    _limb(ctx, 40, -40, -22, -98, 44, 36, skin, sil)
+    if not sil:
+        _crease(ctx, 40, -40, math.atan2(-58, -62) + math.pi / 2, 30)
+        _nail(ctx, -14, -108, math.atan2(-58, -62) + math.pi / 2, 20, 26)
+    # index : de la jointure, posé sur le feutre
+    _limb(ctx, 175, -205, 95, -175, 46, 42, skin, sil)
+    _limb(ctx, 95, -175, 28, -120, 42, 37, skin, sil)
+    _limb(ctx, 28, -120, 6, -88, 37, 33, skin, sil)
+    if not sil:
+        _crease(ctx, 95, -175, math.atan2(55, -67) + math.pi / 2, 30)
+        _crease(ctx, 28, -120, math.atan2(32, -22) + math.pi / 2, 26)
+        _nail(ctx, 10, -94, math.atan2(32, -22) + math.pi / 2, 18, 24)
+
+
+def _hand_sprites():
+    if not _SPRITE:
+        for key, sil in (("hand", False), ("shadow", True)):
+            s = cairo.ImageSurface(cairo.FORMAT_ARGB32, SP_W, SP_H)
+            c = cairo.Context(s); c.translate(SP_OX, SP_OY)
+            _paint_hand(c, sil)
+            if sil:  # flou : réduction x10 puis agrandissement filtré
+                small = cairo.ImageSurface(cairo.FORMAT_ARGB32, SP_W // 10, SP_H // 10)
+                c2 = cairo.Context(small); c2.scale(0.1, 0.1); c2.set_source_surface(s); c2.paint()
+                s = cairo.ImageSurface(cairo.FORMAT_ARGB32, SP_W, SP_H)
+                c3 = cairo.Context(s); c3.scale(10, 10); c3.set_source_surface(small)
+                c3.get_source().set_filter(cairo.FILTER_GOOD); c3.paint()
+            _SPRITE[key] = s
+    return _SPRITE["hand"], _SPRITE["shadow"]
 
 
 def hand(ctx, tx, ty, lift=0.0):
-    """Main dessinée (style cartoon, contour encré) qui tient un feutre rouge ; (tx, ty) = pointe."""
-    skin, line, sleeve = (1.0, 0.84, 0.72), (0.2, 0.15, 0.18), (0.35, 0.55, 0.95)
-    ux, uy = 0.42, -0.91           # axe du feutre : de la pointe vers le haut-droite
-    vx, vy = 0.91, 0.42            # perpendiculaire, côté paume
-    ctx.save(); ctx.translate(tx + lift * 10, ty - lift * 24)
-    gx, gy = ux * 95, uy * 95      # point de pince
-    fx, fy = gx + vx * 70 + ux * 10, gy + vy * 70 + uy * 10  # centre du poing
-    # bras + manche qui sortent par le bas à droite
-    _capsule(ctx, fx, fy, fx + 520, fy + 900, 95, sleeve, line)
-    _capsule(ctx, fx, fy, fx + 150, fy + 260, 72, skin, line)
-    # poing
-    ctx.save(); ctx.translate(fx, fy); ctx.rotate(math.atan2(uy, ux))
-    ctx.scale(1.0, 0.82); ctx.arc(0, 0, 92, 0, 2 * math.pi); ctx.restore()
-    ctx.set_source_rgb(*skin); ctx.fill_preserve(); ctx.set_source_rgb(*line); ctx.set_line_width(5); ctx.stroke()
-    # feutre
-    _capsule(ctx, ux * 38, uy * 38, ux * 330, uy * 330, 19, (0.97, 0.97, 0.98), line)
-    _capsule(ctx, ux * 270, uy * 270, ux * 345, uy * 345, 21, (0.88, 0.14, 0.2), line)
-    ctx.move_to(-vx * 13 + ux * 40, -vy * 13 + uy * 40); ctx.line_to(0, 0)
-    ctx.line_to(vx * 13 + ux * 40, vy * 13 + uy * 40); ctx.close_path()
-    ctx.set_source_rgb(0.88, 0.14, 0.2); ctx.fill_preserve(); ctx.set_source_rgb(*line); ctx.set_line_width(4); ctx.stroke()
-    # pouce et index qui pincent le feutre
-    _capsule(ctx, fx - vx * 20 + ux * 30, fy - vy * 20 + uy * 30, gx + ux * 25 - vx * 6, gy + uy * 25 - vy * 6, 24, skin, line)
-    _capsule(ctx, fx - ux * 30, fy - uy * 30, gx - ux * 10 + vx * 8, gy - uy * 10 + vy * 8, 26, skin, line)
-    ctx.restore()
+    """Main réaliste (dégradés de peau, ongles, plis, ombre portée) qui tient un feutre ; (tx, ty) = pointe."""
+    sprite, shadow = _hand_sprites()
+    hx, hy = tx + lift * 10, ty - lift * 24
+    for key, src, dx, dy, alpha in (("s", shadow, 18 + 40 * lift, 26 + 50 * lift, 0.32 - 0.12 * lift),
+                                    ("h", sprite, 0, 0, 1.0)):
+        ctx.save(); ctx.translate(hx + dx, hy + dy); ctx.rotate(HAND_ROT)
+        ctx.set_source_surface(src, -SP_OX, -SP_OY - TIP); ctx.paint_with_alpha(alpha)
+        ctx.restore()
 
 
 def render(b: Book, out: Path):
