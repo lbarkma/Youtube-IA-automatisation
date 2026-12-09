@@ -1,2 +1,2 @@
-short3d_monstre_2
-# 01/12 Le monstre partie 2 : voix apeurée, sans titre incrusté, compte à rebours
+short3d_monstre_1
+# 09/12 Monstre P1 refait en nouveau style (2D + animation pro) pour TikTok, voix reprise
