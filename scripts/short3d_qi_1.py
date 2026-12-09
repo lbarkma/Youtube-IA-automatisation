@@ -78,6 +78,7 @@ scenes = [
         S("continue de calculer", "house_across", "closeup", [ME("think")], fx=["math"], mood="night", tag="QI ∞ · 7h43"),
         S("Des traces de pas", "house_across", "wide", [], fx=["math"], camera="pan_left", mood="night", tag="QI ∞ · 7h43"),
         S("Taille quarante-trois", "house_across", "wide", [], big="43", camera="zoom_in", mood="night", tag="QI ∞ · 7h43"),
+        S("Elles ne partent pas", "house_across", "wide", [], camera="pan_right", fx=["math"], mood="night", tag="QI ∞ · 7h43"),
         S("la maison d'en face", "house_across", "wide", [ME("scared", pos="left")], camera="zoom_in", sfx=["heartbeat"], mood="night", tag="QI ∞ · 7h43", focus=0),
         S("ton téléphone vibre", "house_across", "insert", [], items=[{"name": "phone", "place": "big"}], sfx=["vibrate"], camera="shake", mood="night", tag="7h43"),
     ], ["vivants", "traces de pas", "quarante-trois", "en face"]),
@@ -87,6 +88,8 @@ scenes = [
     ], ["inconnu", "réveiller"]),
     ("Tu fais quoi ? A : tu traverses la rue, maintenant. B : tu dis tout à ta mère et à la police. Dis-le en commentaire, et abonne-toi pour la partie deux.", [
         S("Tu fais quoi", "house_across", "closeup", [ME("scared")], thought="?", camera="zoom_in", mood="night", tag="QI ∞"),
+        S("A : tu traverses", "house_across", "wide", [ME("walk", pos="left")], camera="zoom_in", mood="night", tag="A"),
+        S("B : tu dis tout", "front_door", "wide", [MOM("hug", pos="center"), ME("talk", pos="left"), C("police", "talk", pos="right")], mood="night", tag="B"),
         S("Dis-le en commentaire", "house_across", "wide", [ME("scared", pos="left")], label="A : TRAVERSER / B : LA POLICE", mood="night", focus=0),
     ], ["traverses", "police", "commentaire"]),
 ]
