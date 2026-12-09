@@ -1,0 +1,15 @@
+{
+ "stat": "pop",
+ "chain": [
+  "Romania",
+  "Cameroon",
+  "Iran",
+  "Argentina",
+  "Sri Lanka",
+  "Netherlands",
+  "Niger"
+ ],
+ "seed": 3,
+ "episode": 29,
+ "concept": "higherlower"
+}
