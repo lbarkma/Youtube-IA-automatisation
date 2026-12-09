@@ -1,1 +1,2 @@
 short3d_qi_1
+# 09/12 : rendu final avec l animation pro (PR 61/64), voix déjà payées réutilisées
