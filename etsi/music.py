@@ -21,6 +21,21 @@ def pick_music(cfg: Config, duration: float, out: Path) -> Path | None:
         style = sf.read_text(encoding="utf-8").strip()
     if style == "sad_piano":
         return sad_piano(duration, out)
+    named = resolve(mcfg.get("folder", "assets/music")) / f"{style}.mp3" if style else None
+    src = named.with_suffix(".url") if named is not None else None
+    if named is not None and not named.exists() and src.exists():   # piste libre de droits téléchargée au 1er rendu (CI)
+        import urllib.request
+        try:
+            req = urllib.request.Request(src.read_text(encoding="utf-8").split()[0], headers={"User-Agent": "Mozilla/5.0"})
+            named.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+            log.info("Musique téléchargée : %s", named.name)
+        except Exception as exc:  # réseau
+            log.warning("Musique %s non téléchargée (%s)", named.name, exc)
+    if named is not None and named.exists():   # piste choisie par Bryan pour ce style (ex. assets/music/suspense.mp3)
+        log.info("Musique : %s", named.name)
+        run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", named, "-t", f"{duration:.2f}",
+             "-af", f"afade=t=in:d=0.5,afade=t=out:st={max(0, duration - 2):.2f}:d=2", "-ar", "44100", "-ac", "2", out])
+        return out
     folder = resolve(mcfg.get("folder", "assets/music"))
     tracks = sorted(p for p in folder.glob("*") if p.suffix.lower() in AUDIO_EXT) if folder.exists() else []
     if tracks:
@@ -93,3 +108,4 @@ def sad_piano(duration: float, out: Path, bpm: float = 66.0, seed: int = 7) -> P
          "-ac", "2", "-ar", "44100", out])
     log.info("Musique : piano triste synthétisé (%.0f s)", duration)
     return out
+

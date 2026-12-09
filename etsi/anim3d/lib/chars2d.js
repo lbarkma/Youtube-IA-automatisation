@@ -312,6 +312,10 @@ export function pose2d(ch, action, t, opts = {}) {
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
   if ((opts.seated || SITTING.has(a)) && a !== 'walk' && a !== 'run') P.mode = 'sit';
+  {   // repère de tête (cadrage) : assis, le dessin descend de (jambes - 0,2) hauteurs de tête -> la caméra suit (03/12, gros plans assis coupés)
+    const B = { adult: [1.1, 1.4], stout: [1.15, 1.32], kid: [0.85, 1] }[ch.o.build || 'adult'] || [1.1, 1.4];
+    if (ch.headY0 === undefined) ch.headY0 = ch.head.position.y;
+    ch.head.position.y = P.mode === 'sit' ? ch.headY0 * (1 - (B[1] - 0.2) / (B[0] + B[1] + 0.5)) : ch.headY0; }
   card.position.set(0, 0, 0); card.scale.setScalar(1); card.rotation.set(0, card.rotation.y, 0);
   if (P.pop || P.breath != null) { const br = (P.breath || 0) * 0.012; card.scale.set(1 - 0.035 * (P.pop || 0) - br * 0.5, 1 + 0.05 * (P.pop || 0) + br, 1); }
   if (opts.beat && (P.mode === 'stroll' || P.mode === 'march')) { const st = Math.abs(Math.sin((P.phase || 0) * Math.PI * 2)); card.position.y += st * 0.035; card.scale.y *= 1 + 0.03 * st; }   // marche : rebond à chaque pas   // « pop » sur le mot (étirement vers le haut puis retour)
