@@ -3,7 +3,7 @@
 // les place, les cadre et leur donne des objets sans rien changer d'autre. Le dessin est refait à chaque image
 // (expression, clignement, marche, larmes…) avec toon2d.js, puis appliqué comme texture sur la carte.
 import * as THREE from 'three';
-import { Pen, bodyFront, INK, mix } from './toon2d.js';
+import { Pen, bodyFront, INK, mix, FACE } from './toon2d.js';
 import { roleDef, SITTING, isLying } from './chars.js';
 
 const SU = 0.00216;   // mètres par unité de dessin : 1000 unités = 2,16 m (semelles à y = 975)
@@ -92,6 +92,52 @@ function look(action, t, seed) {
   }
   return P;
 }
+
+// ------------------------------------------------------------------ JEU D'ACTEUR « pro » (09/12)
+// Modèle : Shorts Ricks Clips (10-36 M vues). Mesure image par image : l'expression change toutes les 0,1-0,3 s,
+// à chaque mot de la voix, avec un petit « pop » du corps ; les yeux bougent ; la bouche suit le volume de la voix.
+// Activé par SPEC.motion = 'pro' : opts.beat = {i, k, kw} (n° du mot en cours, temps depuis son début, mot-clé ?)
+// et opts.env = volume de la voix (0-1) à cet instant.
+const ACT = {
+  talk:    ['talk', 'stern', 'shock', 'think', 'nervous', 'stern'],
+  scared:  ['scared', 'shock', 'nervous', 'pained', 'shock', 'scared'],
+  shock:   ['shock', 'scared', 'shock', 'pained', 'nervous'],
+  nervous: ['nervous', 'smile', 'scared', 'think', 'nervous', 'shock'],
+  think:   ['think', 'nervous', 'stern', 'think', 'smile'],
+  smile:   ['smile', 'smile_closed', 'grin', 'think', 'smile'],
+  angry:   ['angry', 'stern', 'angry', 'pained', 'shock'],
+  sad:     ['sad', 'cry', 'sad', 'pained', 'tired'],
+  happy:   ['laugh', 'grin', 'smile_closed', 'relief_open'],
+  sneak:   ['nervous', 'stern', 'think', 'smile'],
+  neutral: ['neutral', 'think', 'smile', 'stern', 'nervous'],
+};
+const ACT_OF = { talk: 'talk', sit_talk: 'talk', point: 'talk', give: 'talk', whisper: 'scared', give_cold: 'angry',
+  scared: 'scared', cower: 'scared', tremble: 'scared', shield: 'scared', back_away: 'scared', run: 'scared',
+  shock: 'shock', surprised: 'shock', fall: 'shock', nervous: 'nervous', look_around: 'nervous', shrug: 'nervous',
+  think: 'think', smile: 'smile', love: 'smile', angry: 'angry', fist: 'angry', sad: 'sad', cry: 'sad', tired: 'sad',
+  happy: 'happy', laugh: 'happy', celebrate: 'happy', cheer: 'happy', dance: 'happy', wave: 'happy', sneak: 'sneak' };
+export const SPEAKING = new Set(['talk', 'sit_talk', 'point', 'give', 'whisper', 'give_cold']);
+const prnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function act(ch, action, P, beat, env) {
+  const a = action || 'idle'; if (P.sleep || isLying(a)) return;
+  const pal = ACT[ACT_OF[a] || 'neutral'];
+  const i = beat.i + ch.idx * 3, r = prnd(i * 7 + ch.seed);
+  // émotion du mot (la 1re de la palette revient souvent : l'émotion du plan reste lisible)
+  const e = r < 0.4 || beat.i < 0 ? pal[0] : pal[1 + Math.floor(prnd(i * 13 + ch.seed) * (pal.length - 1))];
+  const F = FACE[e] || FACE.neutral;
+  let m = F.mouth;
+  if (SPEAKING.has(a)) m = env > 0.55 ? 'O' : env > 0.3 ? (F.mouth === 'teeth' ? 'teeth' : 'grin') : env > 0.1 ? 'o' : F.mouth;   // bouche calée sur la voix
+  P.expr = { eye: F.eye, brow: F.brow, mouth: m };
+  if (e === 'nervous') P.expr = 'nervous';   // goutte de sueur dessinée
+  // les yeux filent d'un côté à l'autre, la tête et le corps changent d'inclinaison à chaque mot (avec rebond)
+  const k = clamp01(beat.k / 0.14), bk = 1 - k;
+  P.look = (prnd(i * 3.1) - 0.5) * 1.6;
+  P.headTilt = (P.headTilt || 0) + (prnd(i * 5.3 + 1) - 0.5) * 12 * (0.75 + 0.25 * bk);
+  P.tilt = (P.tilt || 0) + (prnd(i * 9.7 + 2) - 0.5) * 5;
+  P.pop = beat.kw ? bk * 1.6 : bk;   // mot-clé : rebond plus fort
+}
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
 // GESTES (03/12, Bryan : « trouve un moyen pour les gestes ») : bras dessinés par pose, [coudeX, coudeY, mainX, mainY, devant]
 // en hauteur de tête (HH) depuis l'épaule, X vers l'extérieur, Y vers le bas. Bras pendant ≈ [0.12, 0.48, 0.14, 0.92].
 const G = {
@@ -109,7 +155,7 @@ function gesture(name, t, seed) {
   const k = 0.5 + 0.5 * Math.sin(t * 7);
   switch (name) {
     case 'talk': {   // gestes de la parole : change de geste toutes les ~1,6 s (main ouverte, montrer, mains sur les hanches…)
-      const seq = ['palm', 'open', 'point', 'hips', 'chest', 'shrug', 'palm'], i = Math.floor(t / 1.6 + seed) % seq.length, n = seq[i];
+      const seq = ['palm', 'open', 'point', 'hips', 'chest', 'shrug', 'palm'], i = (gesture.beat != null ? Math.floor(gesture.beat / 2) + seed : Math.floor(t / 1.6 + seed)) % seq.length, n = seq[i];   // « pro » : nouveau geste tous les 2 mots
       const R = wob(G[n], t, 5, 0.035), L = n === 'open' || n === 'shrug' || n === 'hips' ? wob(G[n], t + 0.4, 5, 0.03) : null;
       return [L, R];
     }
@@ -240,14 +286,18 @@ export function makeChar2d(spec, idx) {
 export function pose2d(ch, action, t, opts = {}) {
   if (ch.passenger) { if (action === 'idle' || action === 'walk' || action === 'carry') action = 'carry_back'; pose2d(ch.passenger, 'carried', t + 0.7); }
   const P = ch.P = look(action, t, ch.seed); ch.t = t;
+  if (opts.beat) act(ch, action, P, opts.beat, opts.env || 0);
   const gname = ch.gesture || (action === 'sit_talk' ? 'talk' : action);
+  gesture.beat = opts.beat ? opts.beat.i : null;
   P.arms = gesture(gname, t, ch.seed);
+  gesture.beat = null;
   if (P.arms && gname !== 'wave') P.wave = undefined;
   if (ch.held) { ch.held.visible = !P.phone; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
   if ((opts.seated || SITTING.has(a)) && a !== 'walk' && a !== 'run') P.mode = 'sit';
   card.position.set(0, 0, 0); card.scale.setScalar(1); card.rotation.set(0, card.rotation.y, 0);
+  if (P.pop) card.scale.set(1 - 0.035 * P.pop, 1 + 0.05 * P.pop, 1);   // « pop » sur le mot (étirement vers le haut puis retour)
   if (a === 'jump') card.position.y = Math.abs(Math.sin(k * 4)) * 0.35;
   else if (a === 'celebrate' || a === 'cheer' || a === 'dance') card.position.y = Math.abs(Math.sin(k * 5)) * 0.1;
   else if (a === 'fly') card.position.y = 0.6 + Math.sin(k * 2) * 0.1;
