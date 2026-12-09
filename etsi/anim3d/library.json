@@ -39,7 +39,11 @@
   "clearing_paint",
   "trailhead_paint",
   "forest_road",
-  "classroom_toi"
+  "classroom_toi",
+  "gym_toi",
+  "street_night_toi",
+  "market_toi",
+  "home_kitchen_toi"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -108,6 +112,10 @@
   "perron",
   "classe_toi",
   "school_toi",
+  "gymnase_toi",
+  "rue_nuit_toi",
+  "marche_toi",
+  "cuisine_toi",
   "foret",
   "forest",
   "sous_bois",

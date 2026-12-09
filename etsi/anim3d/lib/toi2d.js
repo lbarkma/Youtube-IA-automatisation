@@ -306,3 +306,80 @@ export function toiHeadY(kid, sit) {
   const shoulderY = hip - (kid ? 230 : 290), hc = shoulderY - (kid ? 112 : 116) * 0.92;
   return (975 - hc) * 0.00216;
 }
+
+// ------------------------------------------------------------------ vue subjective (09/12, demande de Bryan)
+// Plan « pov » : on voit par les yeux du perso, ses deux mains-moufles et ses manches entrent par le bas de l'image,
+// comme dans les longues TOI. Dessiné sur le calque 2D (overlay.js) par-dessus la 3D, en coordonnées écran.
+// opts : { jacket, skin, pose, t } ; pose = idle | talk | shock | scared | phone | point | write | angry | wave | think
+export function drawPovHands(g, W, H, { jacket = '#3f6fb5', skin = '#f2caa8', pose = 'idle', t = 0 } = {}) {
+  const s = H / 1080, lw = 9 * s;
+  const sh = (b, fill, w = lw) => { g.beginPath(); b(g); if (fill) { g.fillStyle = fill; g.fill(); } g.lineWidth = w; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); };
+  const bob = Math.sin(t * 2.1) * 10 * s, sway = Math.sin(t * 1.3) * 8 * s;
+  const P = {   // position des poignets [x, y] en fraction d'écran (gauche, droite), angle de la main
+    idle:   [[0.25, 0.93, -0.3], [0.75, 0.93, 0.3]],
+    talk:   [[0.3 + 0.03 * Math.sin(t * 5), 0.84 + 0.03 * Math.sin(t * 6), -0.5], [0.7 - 0.04 * Math.sin(t * 4.3 + 1), 0.8 + 0.04 * Math.sin(t * 5.5 + 2), 0.6]],
+    shock:  [[0.24, 0.62, -0.15], [0.76, 0.62, 0.15]],
+    scared: [[0.36 + 0.006 * Math.sin(t * 40), 0.66, -0.1], [0.64 + 0.006 * Math.sin(t * 43), 0.66, 0.1]],
+    phone:  [[0.2, 1.02, -0.3], [0.56, 0.86, 0.05]],
+    point:  [[0.2, 1.0, -0.3], [0.64, 0.78, 0.35]],
+    write:  [[0.3, 0.95, -1.1], [0.62 + 0.02 * Math.sin(t * 9), 0.9 + 0.01 * Math.sin(t * 13), 0.2]],
+    angry:  [[0.3, 0.8, -0.2], [0.7, 0.8, 0.2]],
+    wave:   [[0.2, 1.0, -0.3], [0.7, 0.66, 0.3 + 0.35 * Math.sin(t * 9)]],
+    think:  [[0.2, 1.0, -0.3], [0.52, 0.9, 0.0]],
+  }[pose] || null;
+  const hands = P || [[0.27, 0.95, -0.25], [0.73, 0.95, 0.25]];
+  const fist = pose === 'angry';
+  hands.forEach(([fx, fy, ang], i) => {
+    const side = i ? 1 : -1;
+    if (pose === 'point' && i) ang = -0.75;   // index vers la personne en face (en diagonale, pouce sorti : jamais un doigt d'honneur)
+    const wx = fx * W + sway * (i ? 1 : -1), wy = fy * H + bob * (i ? 1 : 0.7);
+    const ex = (i ? 0.97 : 0.03) * W, ey = H + 230 * s;   // coude hors champ, en bas sur le côté
+    const mx = (wx + ex) / 2 + side * 30 * s, my = (wy + ey) / 2 + 20 * s;
+    const SW = 230 * s;   // largeur de manche
+    g.lineCap = 'round';
+    for (const [w, col] of [[SW + lw * 2, INK], [SW, jacket]]) { g.beginPath(); g.moveTo(ex, ey); g.quadraticCurveTo(mx, my, wx, wy + 70 * s); g.lineWidth = w; g.strokeStyle = col; g.stroke(); }
+    // ombre cel le long de la manche (côté extérieur)
+    g.beginPath(); g.moveTo(ex + side * 62 * s, ey); g.quadraticCurveTo(mx + side * 64 * s, my, wx + side * 60 * s, wy + 80 * s); g.lineWidth = 60 * s; g.strokeStyle = mul(jacket, 0.8); g.stroke();
+    g.save(); g.translate(wx, wy + 62 * s); g.rotate(ang * 0.7);
+    sh(c => c.ellipse(0, 0, 124 * s, 44 * s, 0, 0, Math.PI * 2), mul(jacket, 0.88));   // revers de la manche
+    g.restore();
+    // main-moufle (grosse, comme les persos) : paume + pouce côté intérieur
+    g.save(); g.translate(wx, wy); g.rotate(ang);
+    const hc = skin, hs = mul(skin, 0.84);
+    const R1 = 118 * s, R2 = fist ? 104 * s : 134 * s;
+    const palm = (c) => c.ellipse(0, -R2 * 0.62, R1, R2, 0, 0, Math.PI * 2);
+    const thumb = (c) => c.ellipse(-side * R1 * 0.92, -R2 * 0.5, 40 * s, 68 * s, -side * 0.6, 0, Math.PI * 2);
+    const shade = () => { g.save(); g.beginPath(); palm(g); g.clip(); g.beginPath(); g.ellipse(side * 46 * s, -R2 * 0.4, R1, R2 * 1.2, 0, 0, Math.PI * 2); g.fillStyle = hs; g.fill(); g.restore(); };
+    if (pose === 'point' && i) {
+      g.scale(1.35, 1.35);
+      const fistP = (c) => c.ellipse(0, -60 * s, 80 * s, 72 * s, 0, 0, Math.PI * 2);
+      sh(c => c.ellipse(-4 * s, -168 * s, 28 * s, 74 * s, 0, 0, Math.PI * 2), hc);   // index tendu
+      sh(c => c.ellipse(-side * 84 * s, -92 * s, 26 * s, 46 * s, -side * 1.1, 0, Math.PI * 2), hc);   // pouce levé sur le côté
+      sh(fistP, hc); g.save(); g.beginPath(); fistP(g); g.clip(); g.beginPath(); g.ellipse(side * 40 * s, -40 * s, 80 * s, 90 * s, 0, 0, Math.PI * 2); g.fillStyle = hs; g.fill(); g.restore(); sh(fistP, null);
+      for (let k = 0; k < 2; k++) { g.beginPath(); g.moveTo(8 * s + k * 30 * s, -128 * s); g.quadraticCurveTo(16 * s + k * 30 * s, -112 * s, 10 * s + k * 30 * s, -98 * s); g.lineWidth = 6 * s; g.strokeStyle = INK; g.stroke(); }
+    } else {
+      sh(thumb, hc);
+      sh(palm, hc, 0); shade(); sh(palm, null);
+      if (!fist) for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * 26 * s, -R2 * 1.55); g.quadraticCurveTo(k * 30 * s, -R2 * 1.4, k * 24 * s, -R2 * 1.22); g.lineWidth = 6 * s; g.strokeStyle = INK; g.stroke(); }   // doigts suggérés
+      if (fist) for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(-40 * s + k * 34 * s, -R2 * 1.25); g.lineTo(-36 * s + k * 34 * s, -R2 * 0.95); g.lineWidth = 6 * s; g.strokeStyle = INK; g.stroke(); }
+    }
+    g.restore();
+    // objets tenus
+    if (i === 1 && pose === 'phone') {
+      g.save(); g.translate(wx - 20 * s, wy - 150 * s); g.rotate(-0.06);
+      sh(c => rrect(c, -78 * s, -150 * s, 78 * s, 150 * s, 22 * s), '#24243a');
+      const gr = g.createLinearGradient(0, -130 * s, 0, 130 * s); gr.addColorStop(0, '#8fd0ff'); gr.addColorStop(1, '#4a7ae8');
+      g.fillStyle = gr; g.beginPath(); rrect(g, -64 * s, -132 * s, 64 * s, 128 * s, 12 * s); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.85)'; for (let k = 0; k < 4; k++) { g.beginPath(); rrect(g, -50 * s, -110 * s + k * 52 * s, (k % 2 ? 10 : 40) * s, -80 * s + k * 52 * s, 10 * s); g.fill(); }
+      g.restore();
+      // pouce par-dessus l'écran
+      sh(c => c.ellipse(wx - 84 * s, wy - 96 * s, 30 * s, 50 * s, 0.5, 0, Math.PI * 2), skin);
+    }
+    if (i === 1 && pose === 'write') {
+      g.save(); g.translate(wx - 10 * s, wy - 60 * s); g.rotate(-0.6);
+      sh(c => rrect(c, -12 * s, -150 * s, 12 * s, 40 * s, 6 * s), '#f2c230');
+      sh(c => { c.moveTo(-12 * s, 40 * s); c.lineTo(12 * s, 40 * s); c.lineTo(0, 76 * s); c.closePath(); }, '#f2dcb0', 5 * s);
+      g.restore();
+    }
+  });
+}

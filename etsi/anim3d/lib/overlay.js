@@ -1,5 +1,6 @@
 // Calque 2D au-dessus de la 3D : sous-titres, titre, cartons (big/label/tag), bulles de pensée, effets (fx).
 import { clamp, ease, easeBack, rnd, tr } from './core.js';
+import { drawPovHands } from './toi2d.js';
 
 const FONT = 'Montserrat, DejaVu Sans, sans-serif';
 // bulles de pensée : mots-clés (souvent écrits en anglais par le script) → émoji, sinon le texte en majuscules
@@ -43,6 +44,8 @@ export function drawOverlay(O, ctx) {
   if (shot.mood === 'frozen') {   // temps figé : bords givrés bleutés
     const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); gr.addColorStop(0, 'rgba(120,210,255,0)'); gr.addColorStop(1, 'rgba(120,210,255,0.45)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   if (shot.mood === 'dream') { g.fillStyle = 'rgba(255,200,255,0.12)'; g.fillRect(0, 0, W, H); }
+  // vue subjective : tes mains en bas de l'image (09/12)
+  if (ctx.pov) drawPovHands(g, W, H, { ...ctx.pov, t });
   // vignette légère (cinéma)
   { const gr = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
 

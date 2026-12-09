@@ -51,6 +51,13 @@ D'après la longue modèle de Bryan (chaîne TOI, « Tu as dormi pendant tous le
   Action `doze` = endormi assis à son bureau.
 - Décor `classroom_toi` (`lib/sets_toi.js`) : classe meublée et lumineuse + `extras` = places des figurants (élèves
   assis, tirés au sort). Par plan : `"extras": 0` pour les cacher, `"extras_action": "laugh"` pour toute la classe.
+  Autres décors TOI : `gym_toi` (gymnase), `street_night_toi` (rue la nuit, boulangerie), `market_toi` (marché couvert
+  le soir, guirlandes, tables à nappe à carreaux), `home_kitchen_toi` (cuisine de maison le soir). Gymnase, rue et
+  marché ont des figurants DEBOUT (`extrasStand`).
+- Vue subjective : `"framing": "pov"` = on voit par les yeux du perso `focus` (caché), ses deux mains-moufles et ses
+  manches entrent par le bas de l'image, caméra à l'épaule. Les autres persos se placent en face (`"pov_dist"`, 1,35 m
+  par défaut). `"pov_hands"` : idle, talk, shock, scared, phone (téléphone en main), point, write (crayon), angry,
+  wave, think ; par défaut l'action du perso.
 - Caméra : plans larges à hauteur d'élève, gros plans plus serrés, travelling plus ample, l'image bouge tout le temps.
 - `"paper": "ligne 1 / ligne 2"` = gros plan plein écran d'une feuille à carreaux écrite à la main (police Caveat,
   `npm install @fontsource/caveat`). `"captions": false` enlève les sous-titres (la référence n'en a pas).

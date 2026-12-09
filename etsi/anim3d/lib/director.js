@@ -134,6 +134,14 @@ function buildShot(shot) {
   // objets du plan
   const items = [];
   const focus = chars[clamp(shot.focus || 0, 0, Math.max(0, n - 1))];
+  // vue subjective (09/12) : on voit par les yeux du perso « focus » (caché) ; les autres se placent devant lui, vers le fond
+  // du décor (-z), face à la caméra, à ~1,3 m comme dans une vraie conversation
+  if (shot.framing === 'pov' && focus) {
+    focus.pov = true; focus.root.visible = false;
+    const others = chars.filter(c => c !== focus), d = shot.pov_dist || 1.35;
+    others.forEach((c, k) => { const off = (k - (others.length - 1) / 2) * 0.75;
+      c.base.set(focus.base.x + off, 0, focus.base.z - d - Math.abs(off) * 0.25); c.yaw = -off * 0.25; c.seated = SITTING.has(c.action); });
+  }
   (shot.items || []).slice(0, 3).forEach((it, j) => {
     const name = it.name || 'gift';
     if (!PROPS[name] && !PROP_ALIASES[name]) missing.add('objet:' + name);
@@ -160,10 +168,11 @@ function buildShot(shot) {
   const extras = [];
   if (STYLE2D && info.extras && shot.extras !== false && shot.extras !== 0) {
     const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
-    const acts = shot.extras_action ? [shot.extras_action] : ['write', 'idle', 'talk', 'idle', 'laugh', 'write', 'think', 'read'];
+    const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
+    const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['write', 'idle', 'talk', 'idle', 'laugh', 'write', 'think', 'read'];
     info.extras.slice(0, nE).forEach(([x, z], i) => {
       const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1 }, 40 + i); e.spec = { role: 'extra', extra: true };
-      e.base = new THREE.Vector3(x, 0, z); e.root.position.copy(e.base); e.yaw = 0; e.seated = true; e.action = acts[(i * 3) % acts.length];
+      e.base = new THREE.Vector3(x, 0, z); e.root.position.copy(e.base); e.yaw = 0; e.seated = !stand; e.action = acts[(i * 3) % acts.length];
       e.root.traverse(o => { o.userData.char = true; });
       if (post) { const b = mesh2(new THREE.CircleGeometry(0.4, 24), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; e.root.add(b); }
       scene.add(e.root); objects.push(e.root); extras.push(e);
@@ -193,7 +202,14 @@ function cameraFor(B, t, u) {
   const R = (hash(shot._i + ':' + framing) % 100) / 100 - 0.5;   // variation d'angle propre au plan
   const small = info.key === 'car';
   const lying = (c) => c && isLying(c.action);
-  if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
+  if (framing === 'pov' && focus) {   // vue subjective : caméra dans les yeux, regard vers les autres (ou vers le fond du décor)
+    const eye = headPos(focus).add(V(0, 0.02, 0)); pos = eye;
+    const others = chars.filter(c => c !== focus);
+    if (others.length) { target = others.map(c => headPos(c)).reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / others.length); target.y -= 0.12; }
+    else if (items.length) { target = new THREE.Box3().setFromObject(items[0]).getCenter(V(0, 0, 0)); }
+    else target = eye.clone().add(V(0, -0.25, -2));
+    fov = 66;
+  } else if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
     // personnage allongé : vue de dessus sur le visage (jamais depuis les pieds)
     // (adulte : tête plus grosse → caméra plus haute, presque à la verticale, front en haut de l'image)
     const up = ({ extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3) * (focus.scale < 0.9 ? 1 : 1.55);
@@ -255,12 +271,13 @@ function cameraFor(B, t, u) {
     if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
   }
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
-  pos.add(V(noise(t, 11) * (LOOK_TOI ? 0.03 : 0.012) + Math.sin(t * 47) * sh, noise(t, 17) * (LOOK_TOI ? 0.022 : 0.01) + Math.sin(t * 53) * sh, 0));
+  const hh = framing === 'pov' ? 2.0 : 1;   // vue subjective : caméra « à l'épaule » plus vivante (respiration, petits pas)
+  pos.add(V(noise(t, 11) * (LOOK_TOI ? 0.03 : 0.012) * hh + Math.sin(t * 47) * sh, noise(t, 17) * (LOOK_TOI ? 0.022 : 0.01) * hh + Math.sin(t * 53) * sh + (framing === 'pov' ? Math.sin(t * 2.1) * 0.012 : 0), 0));
   const d0 = pos.distanceTo(target);
   clampCam(pos, info);
   { const d1 = pos.distanceTo(target); if (d1 > 0.05 && d1 < d0 * 0.97) fov = Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * d0 / d1) * 180 / Math.PI); }   // caméra bloquée par un mur : on élargit le champ au lieu de coller la tête (01/12)
   // jamais de caméra à l'intérieur d'une tête
-  for (const c of chars) { const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
+  for (const c of chars) { if (c.pov) continue; const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
     if (d < r) { const out = pos.clone().sub(h); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); pos = h.clone().add(out.normalize().multiplyScalar(r)); } }
   if (RW < RH) {   // vertical 9:16 (Shorts) : champ élargi selon le cadrage pour garder les personnages entiers
     const k = { wide: 1.7, medium: 1.6, over_shoulder: 1.6, closeup: 1.6, extreme: 1.75, insert: 1.5 }[framing] || 1.6;   // gros plan : on garde les épaules (moins de « grosse tête »)
@@ -299,7 +316,7 @@ function animate(B, t) {
       const ly = chars.filter(c => isLying(c.spec.action)); const li = ly.indexOf(ch);
       ch.root.position.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); ch.root.rotation.y = 0; }
   });
-  (B.extras || []).forEach((e, i) => pose2d(e, e.action, t + i * 0.37, { u, seated: true }));
+  (B.extras || []).forEach((e, i) => pose2d(e, e.action, t + i * 0.37, { u, seated: e.seated }));
   { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
   for (const p of items) {
     const b = p.userData.base, k = p.userData.k, pl = p.userData.place;
@@ -347,6 +364,7 @@ window.render = function (t) {
     // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
     let fr = built.shot.framing || 'wide'; let focusD = 3;
     if (fr === 'insert' && built.items.length) { const bb = new THREE.Box3().setFromObject(built.items[0]); focusD = camera.position.distanceTo(bb.getCenter(V(0, 0, 0))); }
+    else if (fr === 'pov') { const o = built.chars.find(c => !c.pov); focusD = o ? camera.position.distanceTo(headPos(o)) : 2.5; fr = o ? 'medium' : 'wide'; }
     else if (built.focus) focusD = camera.position.distanceTo(headPos(built.focus));
     else fr = 'wide';
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
@@ -354,12 +372,13 @@ window.render = function (t) {
     post.render(scene, camera, { focus: Math.max(0.2, focusD), cInf: built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0) });
   } else effect.render(scene, camera);
   let focusScreen = null;
-  if (built.focus) {
+  if (built.focus && !built.focus.pov) {
     const hp = headPos(built.focus); const top = hp.clone().add(V(0, 0.4 * built.focus.scale, 0));
     const a = hp.clone().project(camera), b = top.clone().project(camera);
     if (a.z < 1) focusScreen = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)];
   }
-  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen });
+  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen,
+    pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });
   return true;
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
