@@ -351,6 +351,16 @@
     "Ethiopia",
     "Botswana"
    ]
+  },
+  {
+   "ep": 29,
+   "date": "2026-12-09",
+   "slot": 2,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 3,
+   "video_id": "lWToI2tDyb8",
+   "title": "Higher Or Lower? Country Population Edition 🌍"
   }
  ]
 }
