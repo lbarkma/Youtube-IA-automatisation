@@ -131,13 +131,23 @@ function act(ch, action, P, beat, env) {
   P.exprName = e; P.env = env; P.mouthOpen = SPEAKING.has(a) ? Math.min(1, env * 1.6) : 0;   // pour les autres dessinateurs (toi2d.js, PR 60) : nom d'expression + ouverture de bouche 0-1
   if (e === 'nervous') P.expr = 'nervous';   // goutte de sueur dessinée
   // les yeux filent d'un côté à l'autre, la tête et le corps changent d'inclinaison à chaque mot (avec rebond)
-  const k = clamp01(beat.k / 0.14), bk = 1 - k;
-  P.look = (prnd(i * 3.1) - 0.5) * 1.6;
-  P.headTilt = (P.headTilt || 0) + (prnd(i * 5.3 + 1) - 0.5) * 12 * (0.75 + 0.25 * bk);
-  P.tilt = (P.tilt || 0) + (prnd(i * 9.7 + 2) - 0.5) * 5;
+  // FLUIDE (09/12, Bryan : « chez nous ce sont plusieurs images, chez lui c'est fluide ») : rien ne saute d'une valeur
+  // à l'autre ; regard, tête et corps glissent de la pose du mot précédent à celle du mot en cours (0,22 s, avec dépassement)
+  const k = clamp01(beat.k / 0.14), bk = 1 - k, sm = easeOutBack(clamp01(beat.k / 0.22));
+  const tw = (f) => f(i - 1) + (f(i) - f(i - 1)) * sm;
+  P.look = tw(j => (prnd(j * 3.1) - 0.5) * 1.6);
+  P.headTilt = (P.headTilt || 0) + tw(j => (prnd(j * 5.3 + 1) - 0.5) * 12);
+  P.tilt = (P.tilt || 0) + tw(j => (prnd(j * 9.7 + 2) - 0.5) * 5);
+  // le corps vit en continu (respiration, balancement, hochement de tête quand il parle)
+  const t = ch.t;
+  P.tilt += Math.sin(t * 2.3 + ch.seed) * 2.2;
+  P.headTilt += Math.sin(t * 3.1 + ch.seed * 2) * 2.5 + (SPEAKING.has(a) ? env * 5 * Math.sin(t * 9) : 0);
+  P.breath = Math.sin(t * 2.6 + ch.seed);
   P.pop = beat.kw ? bk * 1.6 : bk;   // mot-clé : rebond plus fort
 }
+const easeOutBack = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 
 // GESTES (03/12, Bryan : « trouve un moyen pour les gestes ») : bras dessinés par pose, [coudeX, coudeY, mainX, mainY, devant]
 // en hauteur de tête (HH) depuis l'épaule, X vers l'extérieur, Y vers le bas. Bras pendant ≈ [0.12, 0.48, 0.14, 0.92].
@@ -289,16 +299,22 @@ export function pose2d(ch, action, t, opts = {}) {
   const P = ch.P = look(action, t, ch.seed); ch.t = t;
   if (opts.beat) act(ch, action, P, opts.beat, opts.env || 0);
   const gname = ch.gesture || (action === 'sit_talk' ? 'talk' : action);
-  gesture.beat = opts.beat ? opts.beat.i : null;
-  P.arms = gesture(gname, t, ch.seed);
+  if (opts.beat && opts.beat.i > 0) {   // « pro » : les bras glissent d'un geste au suivant (0,3 s) au lieu de sauter
+    gesture.beat = opts.beat.i - 1; const A = gesture(gname, t, ch.seed);
+    gesture.beat = opts.beat.i; const Bp = gesture(gname, t, ch.seed);
+    const kb = easeInOut(clamp01(opts.beat.k / 0.3));
+    P.arms = (A || Bp) ? [0, 1].map(j => { const a0 = (A && A[j]) || G.hang, b0 = (Bp && Bp[j]) || G.hang; return lerpA(a0, b0, kb); }) : null;
+  } else { gesture.beat = opts.beat ? opts.beat.i : null; P.arms = gesture(gname, t, ch.seed); }
   gesture.beat = null;
+  if (opts.beat && P.arms) P.arms = P.arms.map((g, j) => g && wob(g, t + j * 0.7 + ch.seed, 3.2, 0.03));   // « pro » : les mains ne sont jamais figées
   if (P.arms && gname !== 'wave') P.wave = undefined;
   if (ch.held) { ch.held.visible = !P.phone; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
   if ((opts.seated || SITTING.has(a)) && a !== 'walk' && a !== 'run') P.mode = 'sit';
   card.position.set(0, 0, 0); card.scale.setScalar(1); card.rotation.set(0, card.rotation.y, 0);
-  if (P.pop) card.scale.set(1 - 0.035 * P.pop, 1 + 0.05 * P.pop, 1);   // « pop » sur le mot (étirement vers le haut puis retour)
+  if (P.pop || P.breath != null) { const br = (P.breath || 0) * 0.012; card.scale.set(1 - 0.035 * (P.pop || 0) - br * 0.5, 1 + 0.05 * (P.pop || 0) + br, 1); }
+  if (opts.beat && (P.mode === 'stroll' || P.mode === 'march')) { const st = Math.abs(Math.sin((P.phase || 0) * Math.PI * 2)); card.position.y += st * 0.035; card.scale.y *= 1 + 0.03 * st; }   // marche : rebond à chaque pas   // « pop » sur le mot (étirement vers le haut puis retour)
   if (a === 'jump') card.position.y = Math.abs(Math.sin(k * 4)) * 0.35;
   else if (a === 'celebrate' || a === 'cheer' || a === 'dance') card.position.y = Math.abs(Math.sin(k * 5)) * 0.1;
   else if (a === 'fly') card.position.y = 0.6 + Math.sin(k * 2) * 0.1;

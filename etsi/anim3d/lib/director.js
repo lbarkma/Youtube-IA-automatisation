@@ -255,7 +255,15 @@ function cameraFor(B, t, u) {
   } else if (PRO) { const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(1.15, 0.85, u))); }
   if (post) {   // arrivée du plan en « coup de caméra » qui se pose (ease-out ~8 images, mesuré sur la référence)
     const ts = t - shot.start, kk = 1 - easeOut(clamp(ts / 0.34));
-    if (PRO) { const kw = 1 - easeOut(clamp(ts / 0.3)); if (kw > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.25 * kw)).add(side.clone().multiplyScalar((shot._i % 2 ? 1 : -1) * 0.9 * kw)); B.whip = kw; } else B.whip = 0; }   // arrivée en coup de fouet (0,3 s) + flou de vitesse
+    if (PRO) {   // arrivée en coup de fouet (0,3 s) + flou de vitesse ; et départ (0,22 s) qui file dans le même sens :
+      // les deux mouvements s'enchaînent, la coupe se lit comme UN seul mouvement de caméra (référence : pas de coupe sèche)
+      const dIn = shot._i % 2 ? 1 : -1, nxt = shots[shot._i + 1];
+      const kw = shot._i > 0 ? 1 - easeOut(clamp(ts / 0.3)) : 0;
+      const te = shot.end - t, ko = nxt && !nxt.big ? Math.pow(clamp(1 - te / 0.22), 2) : 0;
+      const off = pos.clone().sub(target);
+      if (kw > 0) pos.add(off.clone().multiplyScalar(0.25 * kw)).add(side.clone().multiplyScalar(dIn * 0.9 * kw));
+      if (ko > 0) pos.add(off.clone().multiplyScalar(-0.12 * ko)).add(side.clone().multiplyScalar(dIn * 0.9 * ko));
+      B.whip = Math.max(kw, ko); B.whipDir = ko > kw ? -dIn : dIn; }
     else if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
   }
   if (PRO) { const b = beatAt(t); if (b.i >= 0 && b.s >= shot.start) fov *= 1 - (b.kw ? 0.06 : 0.025) * Math.exp(-b.k * 9); }   // petit coup de zoom sur chaque mot (plus fort sur les mots-clés)
@@ -374,7 +382,7 @@ window.render = function (t) {
     if (/angry|fist|give_cold/.test(fa)) auto.push('steam_head');
     if (built.whip > 0.05) auto.push('whip');
     beat = beatAt(t);
-    oshot = { ...oshot, fx: [...new Set([...(oshot.fx || []), ...auto])], whip: built.whip || 0, whipDir: shot._i % 2 ? 1 : -1 };
+    oshot = { ...oshot, fx: [...new Set([...(oshot.fx || []), ...auto])], whip: built.whip || 0, whipDir: built.whipDir || 1 };
   }
   drawOverlay(overlay, { shot: oshot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen, beat });
   return true;
