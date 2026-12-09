@@ -1,4 +1,4 @@
-name: RuleBall quotidien (4 quiz/jour)
+name: RuleBall quotidien (4 Shorts/jour, 4 concepts)
 
 # 2 créneaux par jour (heure de Paris en hiver) : 12 h et 20 h, format « Only 1 Country Survives » (simu/country_battle.py ; ancien format Soft : simu/softbody.py). L'historique (simu/ruleball_history.json) empêche toute double publication.
 on:
@@ -18,7 +18,7 @@ on:
         type: boolean
         default: true
       concept:
-        description: "forcer un concept (guess, higherlower, wouldrather, spotdiff) ; vide = rotation"
+        description: "forcer un concept (stickman, survive, sms, satisfying ; anciens : guess, higherlower, wouldrather, spotdiff) ; vide = rotation"
         required: false
         default: ""
 
