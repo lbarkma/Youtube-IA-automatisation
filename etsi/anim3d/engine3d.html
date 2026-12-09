@@ -1,7 +1,9 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <!-- Moteur 3D « toon » des vidéos longues Ifstorm. Servi par render3d.js (serveur local), three.js depuis node_modules. -->
-<style>html,body{margin:0;padding:0;background:#000;overflow:hidden;width:100%;height:100%}canvas{display:block}</style>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden;width:100%;height:100%}canvas{display:block}
+@font-face{font-family:'Caveat';font-weight:400;src:url('/node_modules/@fontsource/caveat/files/caveat-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Caveat';font-weight:700;src:url('/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2') format('woff2')}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 </head><body>
 <script type="module" src="lib/director.js"></script>

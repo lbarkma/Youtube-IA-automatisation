@@ -5,6 +5,8 @@
 import * as THREE from 'three';
 import { Pen, bodyFront, INK, mix } from './toon2d.js';
 import { roleDef, SITTING, isLying } from './chars.js';
+import { drawTOI, extraOutfit, toiHeadY } from './toi2d.js';
+const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI (toi2d.js)
 
 const SU = 0.00216;   // mètres par unité de dessin : 1000 unités = 2,16 m (semelles à y = 975)
 const CARD = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();   // semelles à y = 0
@@ -73,6 +75,7 @@ function look(action, t, seed) {
     case 'eat': case 'drink': case 'devour': case 'eat_sit': P.expr = Math.sin(t * 9) > 0 ? 'talk' : 'smile_closed'; break;
     case 'fall': P.expr = 'shock'; P.tilt = Math.sin(t * 3) * 25; break;
     case 'snap': P.expr = 'grin'; P.wave = 0.9; break;
+    case 'doze': P.sleep = true; P.expr = 'neutral'; P.headTilt = 12 + Math.sin(t * 0.8) * 2; P.tilt = 2; break;   // endormi assis en classe (TOI)
     case 'sleep': case 'lie': case 'lie_awake': P.expr = a === 'lie_awake' ? 'tired' : 'neutral'; P.sleep = a !== 'lie_awake'; break;
     case 'lie_cry': P.expr = 'cry'; P.tears = 1; break;
     case 'lie_sad': P.expr = 'sad'; break;
@@ -149,6 +152,7 @@ function gesture(name, t, seed) {
     case 'hold_hands_walk': return [null, [0.2, 0.45, 0.42, 0.72]];
     case 'wave': return null;
     case 'tired': return [G.hang, G.hang];
+    case 'doze': return [[0.3, 0.42, -0.2, 0.5, 1], [0.3, 0.42, -0.22, 0.46, 1]];   // bras croisés sur la table
     default: return null;
   }
 }
@@ -218,8 +222,8 @@ function drawExtras(o, x, P, t) {
 
 export function makeChar2d(spec, idx) {
   const role = spec.role || 'hero';
-  const { o, x, R } = outfitOf(role);
-  const seed = 3 + idx * 7 + role.length * 13;
+  const seed = 3 + idx * 7 + role.length * 13 + (spec.extraSeed || 0) * 101;
+  const { o, x, R } = spec.extra ? { ...extraOutfit(seed), R: {} } : outfitOf(role);
   const root = new THREE.Group(); root.name = 'char2d:' + role;
   const cv = document.createElement('canvas'); cv.width = 600 * K; cv.height = 1000 * K;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -246,7 +250,8 @@ export function pose2d(ch, action, t, opts = {}) {
   if (ch.held) { ch.held.visible = !P.phone; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
-  if ((opts.seated || SITTING.has(a)) && a !== 'walk' && a !== 'run') P.mode = 'sit';
+  if ((opts.seated || SITTING.has(a) || a === 'doze') && a !== 'walk' && a !== 'run') P.mode = 'sit';
+  if (LOOK_TOI) ch.head.position.y = toiHeadY(ch.o.build === 'kid', P.mode === 'sit');
   card.position.set(0, 0, 0); card.scale.setScalar(1); card.rotation.set(0, card.rotation.y, 0);
   if (a === 'jump') card.position.y = Math.abs(Math.sin(k * 4)) * 0.35;
   else if (a === 'celebrate' || a === 'cheer' || a === 'dance') card.position.y = Math.abs(Math.sin(k * 5)) * 0.1;
@@ -271,6 +276,13 @@ export function draw2d(ch, camera, tint) {
   const facing = rel > 0.3 ? 1 : rel < -0.3 ? -1 : 0;
   const P = ch.P, g = ch.cv.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, 0, 0);
+  if (LOOK_TOI) {
+    const white = ch.spec && (ch.spec.white ?? ['hero', 'toi', 'you'].includes(ch.role));
+    drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing, white, blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+      armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
+      onArms: (arms) => arms.forEach((a, i) => { const [hx, hy] = a.pts[2], hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
+    ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;
+  }
   bodyFront(new Pen(g), ch.o, { phase: P.phase || 0, expr: P.expr, mode: P.mode, look: P.look * (facing || 1), blink: P.sleep ? 1 : blink(ch.t, ch.seed), tilt: P.tilt, headTilt: P.headTilt,
     wave: P.wave, facing, seed: ch.seed, light: -2.2, ...drawExtras(ch.o, ch.x, P, ch.t),
     armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,

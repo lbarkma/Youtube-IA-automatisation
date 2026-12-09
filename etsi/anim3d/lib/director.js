@@ -4,6 +4,7 @@ import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
 import { makePost, DOF } from './post.js';
 import { makeChar2d, pose2d, draw2d } from './chars2d.js';
+const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI : figurants, caméra plus vivante, gros plans serrés
 const STYLE2D = (window.SPEC || {}).char_style !== '3d'   // persos 2D dessinés par défaut (validé par Bryan le 03/12);   // persos 2D dessinés (03/12, essai style Mr omi)
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
 import { makeProp, PROPS, PROP_ALIASES } from './props.js';
@@ -52,6 +53,7 @@ const MOODS = {
   fog:      { sky: '#c8d0d0', hemi: 1.15, sun: 0.7, sunCol: '#e8eef0', lamp: 0, hemiCol: '#e4ecec', groundCol: '#5a6a5a', fog: ['#c8d0d0', 4, 22], filter: 'saturate(0.95) contrast(1.02) brightness(1.04)' },
   dusk:     { sky: '#e89a6a', hemi: 0.85, sun: 1.0, sunCol: '#ffa060', lamp: 0, hemiCol: '#ffd0b0', groundCol: '#4a3a40', fog: ['#c88a7a', 12, 40], filter: 'saturate(1.2) contrast(1.06)' },
   storm:    { sky: '#1a2030', hemi: 0.55, sun: 0.35, sunCol: '#9ab0d8', lamp: 4, hemiCol: '#8a9ac8', groundCol: '#1a1a28', fog: ['#1a2030', 6, 26], filter: 'saturate(1.1) contrast(1.12) brightness(0.98)' },
+  class_day:{ sky: '#bfe4ff', hemi: 1.15, sun: 1.0, sunCol: '#ffe8c0', lamp: 0, hemiCol: '#fff4e4', groundCol: '#8a7460', filter: 'saturate(1.18) contrast(1.06) brightness(1.03)' },   // classe en plein jour (TOI)
   frozen:   { sky: '#bfe6ff', hemi: 1.1, sun: 1.0, sunCol: '#e8f6ff', lamp: 0, filter: 'saturate(0.35) brightness(1.06) contrast(1.05)' },   // temps figé : seul le héros bouge
 };
 
@@ -88,7 +90,7 @@ function buildShot(shot) {
   const chars = specs.map((c, i) => {
     if (!ROLES[c.role]) missing.add('perso:' + c.role);
     const ch = STYLE2D ? makeChar2d(c, i) : makeChar(c, i);
-    let pos = c.pos && c.pos !== 'center' || n === 1 ? (c.pos || 'center') : defs[i] || 'center';
+    let pos = c.pos && (c.pos !== 'center' || LOOK_TOI) || n === 1 ? (c.pos || 'center') : defs[i] || 'center';   // style TOI : « center » demandé = vraie place (le héros à son bureau)
     if (info.key === 'car') pos = c.role === 'hero' ? 'right' : (i === 0 || !used.has('left') ? 'left' : (used.has('far_left') ? 'far_right' : 'far_left'));
     if (used.has(pos)) pos = defs.find(p => !used.has(p)) || ['far_left', 'far_right', 'left', 'right', 'center'].find(p => !used.has(p)) || pos;
     used.add(pos);
@@ -132,6 +134,14 @@ function buildShot(shot) {
   // objets du plan
   const items = [];
   const focus = chars[clamp(shot.focus || 0, 0, Math.max(0, n - 1))];
+  // vue subjective (09/12) : on voit par les yeux du perso « focus » (caché) ; les autres se placent devant lui, vers le fond
+  // du décor (-z), face à la caméra, à ~1,3 m comme dans une vraie conversation
+  if (shot.framing === 'pov' && focus) {
+    focus.pov = true; focus.root.visible = false;
+    const others = chars.filter(c => c !== focus), d = shot.pov_dist || 1.35;
+    others.forEach((c, k) => { const off = (k - (others.length - 1) / 2) * 0.75;
+      c.base.set(focus.base.x + off, 0, focus.base.z - d - Math.abs(off) * 0.25); c.yaw = -off * 0.25; c.seated = SITTING.has(c.action); });
+  }
   (shot.items || []).slice(0, 3).forEach((it, j) => {
     const name = it.name || 'gift';
     if (!PROPS[name] && !PROP_ALIASES[name]) missing.add('objet:' + name);
@@ -151,10 +161,24 @@ function buildShot(shot) {
       }
       if (p.userData.place !== 'hand') { scene.add(p); objects.push(p); }
       p.userData.base = p.position.clone(); items.push(p);
-      { const sz = new THREE.Box3().setFromObject(p).getSize(new THREE.Vector3()); p.userData.flat = sz.y < 0.03 && Math.max(sz.x, sz.z) > 0.1; }
+      { const sz = new THREE.Box3().setFromObject(p).getSize(new THREE.Vector3()); p.userData.flat = sz.y < 0.03 && Math.max(sz.x, sz.z) > 0.1; p.userData.slab = LOOK_TOI && !p.userData.flat && sz.y < 0.3 * Math.max(sz.x, sz.z); }
     }
   });
-  built = { shot, chars, items, objects, info, focus, setGroup: group };
+  // figurants (09/12, style TOI) : la classe est pleine d'élèves assis qui écrivent, chuchotent, rient (pas cadrés)
+  const extras = [];
+  if (STYLE2D && info.extras && shot.extras !== false && shot.extras !== 0) {
+    const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
+    const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
+    const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['write', 'idle', 'talk', 'idle', 'laugh', 'write', 'think', 'read'];
+    info.extras.slice(0, nE).forEach(([x, z], i) => {
+      const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1 }, 40 + i); e.spec = { role: 'extra', extra: true };
+      e.base = new THREE.Vector3(x, 0, z); e.root.position.copy(e.base); e.yaw = 0; e.seated = !stand; e.action = acts[(i * 3) % acts.length];
+      e.root.traverse(o => { o.userData.char = true; });
+      if (post) { const b = mesh2(new THREE.CircleGeometry(0.4, 24), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; e.root.add(b); }
+      scene.add(e.root); objects.push(e.root); extras.push(e);
+    });
+  }
+  built = { shot, chars, items, objects, info, focus, setGroup: group, extras };
   return built;
 }
 
@@ -178,7 +202,14 @@ function cameraFor(B, t, u) {
   const R = (hash(shot._i + ':' + framing) % 100) / 100 - 0.5;   // variation d'angle propre au plan
   const small = info.key === 'car';
   const lying = (c) => c && isLying(c.action);
-  if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
+  if (framing === 'pov' && focus) {   // vue subjective : caméra dans les yeux, regard vers les autres (ou vers le fond du décor)
+    const eye = headPos(focus).add(V(0, 0.02, 0)); pos = eye;
+    const others = chars.filter(c => c !== focus);
+    if (others.length) { target = others.map(c => headPos(c)).reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / others.length); target.y -= 0.12; }
+    else if (items.length) { target = new THREE.Box3().setFromObject(items[0]).getCenter(V(0, 0, 0)); }
+    else target = eye.clone().add(V(0, -0.25, -2));
+    fov = 66;
+  } else if (focus && lying(focus) && framing !== 'insert' && framing !== 'wide') {
     // personnage allongé : vue de dessus sur le visage (jamais depuis les pieds)
     // (adulte : tête plus grosse → caméra plus haute, presque à la verticale, front en haut de l'image)
     const up = ({ extreme: 0.75, closeup: 1.05, medium: 1.5, over_shoulder: 1.3 }[framing] || 1.3) * (focus.scale < 0.9 ? 1 : 1.55);
@@ -200,11 +231,12 @@ function cameraFor(B, t, u) {
     const c = pts.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
     const spread = Math.max(1.2, ...pts.map(p => Math.abs(p.x - c.x) * 2 + 0.8));
     if (small) { pos = V(R * 0.3, 1.05, 1.25); target = V(c.x * 0.5, 0.85, c.z); fov = 68; }
+    else if (LOOK_TOI) { const dist = Math.min(spread * 0.7 + 1.3, 3.4); pos = V(c.x + R * 1.3, c.y + 0.12, c.z + dist); target = V(c.x, c.y - 0.3, c.z - 0.5); fov = 58; }   // plan large TOI : caméra à hauteur d'élève, persos grands, la classe derrière
     else { const dist = spread * 1.25 + 1.6; pos = V(c.x + R * 1.6, c.y + 0.55, c.z + dist); target = V(c.x, c.y - 0.35, c.z); fov = 52; }
   } else if (framing === 'medium') {
-    target = hp.clone().add(V(0, -0.35, 0)); pos = target.clone().add(dir.clone().multiplyScalar(small ? 1.0 : 2.7)).add(side.clone().multiplyScalar(R * 0.9)).add(V(0, 0.15, 0)); fov = small ? 55 : 40;
+    target = hp.clone().add(V(0, -0.35, 0)); pos = target.clone().add(dir.clone().multiplyScalar(small ? 1.0 : LOOK_TOI ? 2.25 : 2.7)).add(side.clone().multiplyScalar(R * 0.9)).add(V(0, 0.15, 0)); fov = small ? 55 : 40;
   } else if (framing === 'closeup') {
-    target = hp.clone().add(V(0, -0.05, 0)); target.y -= 0.12; pos = hp.clone().add(dir.clone().multiplyScalar(small ? 0.8 : 1.85)).add(side.clone().multiplyScalar(R * 0.7)).add(V(0, 0.08, 0)); fov = small ? 45 : 36;
+    target = hp.clone().add(V(0, -0.05, 0)); target.y -= 0.12; pos = hp.clone().add(dir.clone().multiplyScalar(small ? 0.8 : LOOK_TOI ? 1.3 : 1.85)).add(side.clone().multiplyScalar(R * 0.7)).add(V(0, 0.08, 0)); fov = small ? 45 : 36;
   } else if (framing === 'extreme') {
     target = hp.clone().add(V(0, 0.02, 0)); pos = hp.clone().add(dir.clone().multiplyScalar(1.0)).add(V(0, 0.02, 0)); fov = 30;
   } else if (framing === 'over_shoulder') {
@@ -223,6 +255,7 @@ function cameraFor(B, t, u) {
     const dist = clamp(size * (size > 1 ? 1.6 : 2.6), 0.32, 8.0);   // une voiture ou un arbre reste entier dans le cadre
     const heldBy = focus && it && it === focus.held;
     const off = heldBy ? dir.clone().add(side.clone().multiplyScalar(R * 0.6)).add(V(0, 0.45, 0)) : V(R * 0.5, 0.55, 1);
+    if (LOOK_TOI && it && it.userData.place === 'big') { off.set(R * 0.12, 0.08, 1); fov = 36; }   // style TOI : l'objet en face, plein cadre, la classe floue derrière
     pos = target.clone().add(off.normalize().multiplyScalar(heldBy ? Math.max(dist, 0.45) : dist)); fov = 40;
   } else { target = hp; pos = hp.clone().add(dir.multiplyScalar(1.5)); }
   // mouvements de caméra
@@ -231,18 +264,20 @@ function cameraFor(B, t, u) {
   if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
+  else if (LOOK_TOI) { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.13, 0.13, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.14, 0.88, k))); pos.y += lerp(0.06, -0.04, k); }   // style TOI : travelling plus ample, l'image bouge tout le temps
   else { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.06, 0.06, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.08, 0.93, k))); }   // travelling avant + léger arc : chaque plan bouge (01/12)
   if (post) {   // arrivée du plan en « coup de caméra » qui se pose (ease-out ~8 images, mesuré sur la référence)
     const ts = t - shot.start, kk = 1 - easeOut(clamp(ts / 0.34));
     if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
   }
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
-  pos.add(V(noise(t, 11) * 0.012 + Math.sin(t * 47) * sh, noise(t, 17) * 0.01 + Math.sin(t * 53) * sh, 0));
+  const hh = framing === 'pov' ? 2.0 : 1;   // vue subjective : caméra « à l'épaule » plus vivante (respiration, petits pas)
+  pos.add(V(noise(t, 11) * (LOOK_TOI ? 0.03 : 0.012) * hh + Math.sin(t * 47) * sh, noise(t, 17) * (LOOK_TOI ? 0.022 : 0.01) * hh + Math.sin(t * 53) * sh + (framing === 'pov' ? Math.sin(t * 2.1) * 0.012 : 0), 0));
   const d0 = pos.distanceTo(target);
   clampCam(pos, info);
   { const d1 = pos.distanceTo(target); if (d1 > 0.05 && d1 < d0 * 0.97) fov = Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * d0 / d1) * 180 / Math.PI); }   // caméra bloquée par un mur : on élargit le champ au lieu de coller la tête (01/12)
   // jamais de caméra à l'intérieur d'une tête
-  for (const c of chars) { const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
+  for (const c of chars) { if (c.pov) continue; const h = headPos(c), r = 0.4 * c.scale + 0.12, d = pos.distanceTo(h);
     if (d < r) { const out = pos.clone().sub(h); if (out.lengthSq() < 1e-6) out.set(0, 0, 1); pos = h.clone().add(out.normalize().multiplyScalar(r)); } }
   if (RW < RH) {   // vertical 9:16 (Shorts) : champ élargi selon le cadrage pour garder les personnages entiers
     const k = { wide: 1.7, medium: 1.6, over_shoulder: 1.6, closeup: 1.6, extreme: 1.75, insert: 1.5 }[framing] || 1.6;   // gros plan : on garde les épaules (moins de « grosse tête »)
@@ -281,11 +316,12 @@ function animate(B, t) {
       const ly = chars.filter(c => isLying(c.spec.action)); const li = ly.indexOf(ch);
       ch.root.position.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); ch.root.rotation.y = 0; }
   });
+  (B.extras || []).forEach((e, i) => pose2d(e, e.action, t + i * 0.37, { u, seated: e.seated }));
   { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
   for (const p of items) {
     const b = p.userData.base, k = p.userData.k, pl = p.userData.place;
     if (pl === 'above_head' || pl === 'float') p.position.set(b.x, 2.2 + Math.sin(T * 2 + k) * 0.06, b.z);
-    else if (pl === 'pop' || pl === 'big') { const s = easeBack(clamp(TS * 3)) * (pl === 'big' ? 3 * (p.userData.bigScale || 1) : 2); p.scale.setScalar(s); p.position.set(b.x, 1.1 - (pl === 'big' ? (p.userData.bigDrop || 0) : 0), b.z + 0.7); p.rotation.y = Math.sin(T * 1.5) * (p.userData.bigSwing ?? 0.4); if (p.userData.flat) p.rotation.x = 1.3; }   // objet plat (copie, lettre) redressé face caméra
+    else if (pl === 'pop' || pl === 'big') { const s = easeBack(clamp(TS * 3)) * (pl === 'big' ? 3 * (p.userData.bigScale || 1) : 2); p.scale.setScalar(s); p.position.set(b.x, (LOOK_TOI && pl === 'big' ? 1.35 : 1.1) - (pl === 'big' ? (p.userData.bigDrop || 0) : 0), b.z + 0.7); p.rotation.y = Math.sin(T * 1.5) * (p.userData.bigSwing ?? 0.4); if (p.userData.flat) p.rotation.x = LOOK_TOI ? 1.45 : 1.3; else if (p.userData.slab) p.rotation.x = 1.05; }   // objet plat (copie, lettre) redressé face caméra
     else if (pl === 'rise') p.position.set(b.x, lerp(0.2, 2.2, ease(U)), b.z + 0.4);
     else if (pl === 'fall') p.position.set(b.x, Math.max(0, 3 - TS * 4), b.z + 0.4);
     else if (pl === 'orbit') { const a = T * 2 + k * 2; p.position.set(b.x + Math.cos(a) * 0.7, 1.6, b.z + Math.sin(a) * 0.7); }
@@ -322,11 +358,13 @@ window.render = function (t) {
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
-    for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint); }
+    for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint);
+    for (const e of built.extras || []) draw2d(e, camera, tint); }
   if (post) {
     // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
     let fr = built.shot.framing || 'wide'; let focusD = 3;
     if (fr === 'insert' && built.items.length) { const bb = new THREE.Box3().setFromObject(built.items[0]); focusD = camera.position.distanceTo(bb.getCenter(V(0, 0, 0))); }
+    else if (fr === 'pov') { const o = built.chars.find(c => !c.pov); focusD = o ? camera.position.distanceTo(headPos(o)) : 2.5; fr = o ? 'medium' : 'wide'; }
     else if (built.focus) focusD = camera.position.distanceTo(headPos(built.focus));
     else fr = 'wide';
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
@@ -334,14 +372,15 @@ window.render = function (t) {
     post.render(scene, camera, { focus: Math.max(0.2, focusD), cInf: built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0) });
   } else effect.render(scene, camera);
   let focusScreen = null;
-  if (built.focus) {
+  if (built.focus && !built.focus.pov) {
     const hp = headPos(built.focus); const top = hp.clone().add(V(0, 0.4 * built.focus.scale, 0));
     const a = hp.clone().project(camera), b = top.clone().project(camera);
     if (a.z < 1) focusScreen = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)];
   }
-  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen });
+  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen,
+    pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });
   return true;
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
 window.MISSING = missing;
-window.ready = true;
+Promise.all([document.fonts.load('40px Caveat'), document.fonts.load('bold 40px Caveat')]).catch(() => {}).then(() => { window.ready = true; });   // écriture manuscrite (tableau, feuilles) avant la 1re image

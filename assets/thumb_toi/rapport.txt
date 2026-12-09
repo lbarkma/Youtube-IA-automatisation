@@ -1,0 +1,6 @@
+bytedance:seedream@5.5 A_telephone -> A_telephone_bytedance_0.png (coût ?)
+bytedance:seedream@5.5 B_toilettes -> B_toilettes_bytedance_0.png (coût ?)
+google:4@3 A_telephone -> A_telephone_google_0.png (coût ?)
+google:4@3 B_toilettes : ÉCHEC 400 [{'code': 'invalidProviderContent', 'message': "Invalid content detected. The generated content was flagged and rejected by Google's content moderation system.", 'responseContent': 'Explicit content blocked', 'documentation': 'https://runware.ai/docs/providers/introduction', 'taskUUID': 'bd373dad-a9dc-4a75-a6cd-309831c7cb48'}]
+openai:4@1 A_telephone : ÉCHEC 400 [{'code': 'invalidModel', 'message': "Invalid value for 'model' parameter. Model must be a string value representing a valid AIR identifier.", 'parameter': 'model', 'type': 'string', 'documentation': 'https://runware.ai/docs/image-inference/api-reference#request-model', 'taskUUID': '1be61043-24d8-489f-a240-deb14b99e6de'}]
+openai:4@1 B_toilettes : ÉCHEC 400 [{'code': 'invalidModel', 'message': "Invalid value for 'model' parameter. Model must be a string value representing a valid AIR identifier.", 'parameter': 'model', 'type': 'string', 'documentation': 'https://runware.ai/docs/image-inference/api-reference#request-model', 'taskUUID': '26a60558-f8ef-40fd-b5d0-6c3958dc2340'}]

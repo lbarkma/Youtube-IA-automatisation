@@ -1,5 +1,6 @@
 // Calque 2D au-dessus de la 3D : sous-titres, titre, cartons (big/label/tag), bulles de pensée, effets (fx).
 import { clamp, ease, easeBack, rnd, tr } from './core.js';
+import { drawPovHands } from './toi2d.js';
 
 const FONT = 'Montserrat, DejaVu Sans, sans-serif';
 // bulles de pensée : mots-clés (souvent écrits en anglais par le script) → émoji, sinon le texte en majuscules
@@ -43,6 +44,8 @@ export function drawOverlay(O, ctx) {
   if (shot.mood === 'frozen') {   // temps figé : bords givrés bleutés
     const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); gr.addColorStop(0, 'rgba(120,210,255,0)'); gr.addColorStop(1, 'rgba(120,210,255,0.45)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   if (shot.mood === 'dream') { g.fillStyle = 'rgba(255,200,255,0.12)'; g.fillRect(0, 0, W, H); }
+  // vue subjective : tes mains en bas de l'image (09/12)
+  if (ctx.pov) drawPovHands(g, W, H, { ...ctx.pov, t });
   // vignette légère (cinéma)
   { const gr = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
 
@@ -104,6 +107,24 @@ export function drawOverlay(O, ctx) {
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
     const k = easeBack(clamp(tShot * 3)); g.save(); g.translate(W / 2, H / 2); g.scale(k, k);
     g.shadowColor = '#ff2a2a'; g.shadowBlur = 40 * S; stroked(g, String(shot.big), 0, 0, Math.min(H * 0.42, W * 1.3 / Math.max(2, String(shot.big).length)), '#ff2a2a', '#300', 10 * S);
+    g.restore();
+  }
+  // gros plan papier plein écran (style TOI, 09/12) : feuille à petits carreaux, marge rouge, texte manuscrit, léger zoom
+  if (shot.paper) {
+    const k = clamp(tShot / Math.max(0.5, (shot.end || 0) - (shot.start || 0) || 2)), z = 1.04 + 0.06 * k;
+    g.save(); g.translate(W / 2, H / 2); g.rotate(-0.025 + 0.012 * k); g.scale(z, z); g.translate(-W / 2, -H / 2);
+    g.fillStyle = '#fbf8ef'; g.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2);
+    const c = 34 * S; g.strokeStyle = 'rgba(90,140,220,0.22)'; g.lineWidth = 1.5 * S;
+    for (let x = -W * 0.1; x < W * 1.1; x += c) { g.beginPath(); g.moveTo(x, -H * 0.1); g.lineTo(x, H * 1.1); g.stroke(); }
+    for (let y = -H * 0.1; y < H * 1.1; y += c) { g.beginPath(); g.moveTo(-W * 0.1, y); g.lineTo(W * 1.1, y); g.stroke(); }
+    g.strokeStyle = 'rgba(220,60,60,0.55)'; g.lineWidth = 3 * S; g.beginPath(); g.moveTo(W * 0.12, -H * 0.1); g.lineTo(W * 0.12, H * 1.1); g.stroke();
+    const lines = String(shot.paper).split('/').map(s => s.trim());
+    const size = Math.min(H * 0.13, H * 0.7 / Math.max(3, lines.length) / 1.25);
+    g.font = `700 ${size}px Caveat, ${FONT}`; g.fillStyle = '#23284a'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const shown = shot.paper_reveal === false ? 1 : clamp(tShot * 1.8 / Math.max(1, lines.length) + 0.25);
+    lines.forEach((l, i) => { const vis = clamp(shown * lines.length - i); if (vis <= 0) return; const txt = l.slice(0, Math.ceil(l.length * vis));
+      g.fillText(txt, W * 0.19, H * 0.46 + (i - (lines.length - 1) / 2) * size * 1.3); });
+    const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(40,30,20,0.35)'); g.fillStyle = vg; g.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2);
     g.restore();
   }
   // carton texte
