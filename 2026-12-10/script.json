@@ -1,0 +1,1053 @@
+{
+  "question": "Et si ta crush entendait toutes tes pensées ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si ta crush entendait toutes tes pensées ? Lundi, huit heures. Inès s'assoit à côté de toi.",
+      "shots": [
+        {
+          "says": "Et si ta crush entendait",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "enter_right",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h00 · 0 PENSÉE",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Lundi, huit heures.",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "clock",
+              "place": "wall",
+              "count": 1,
+              "label": "8h00"
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h00 · 0 PENSÉE",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Inès s'assoit à côté",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h01 · 0 PENSÉE",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "pensées",
+        "Inès"
+      ]
+    },
+    {
+      "narration": "Tu penses : elle sent la fraise. Elle se retourne : « [F] Merci, c'est mon shampoing. »",
+      "shots": [
+        {
+          "says": "Tu penses : elle sent",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "Fraise",
+          "big": "",
+          "label": "",
+          "tag": "8h01 · 1 PENSÉE",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "says": "Elle se retourne :",
+          "bg": "school",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "talk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h01 · 1 PENSÉE",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ],
+      "keywords": [
+        "fraise",
+        "shampoing"
+      ]
+    },
+    {
+      "narration": "Panique. Tu penses à des pizzas. Surtout pas à ses yeux. Ses yeux verts. Trop tard, elle rougit.",
+      "shots": [
+        {
+          "says": "Panique. Tu penses à",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "pizza",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · 4 PENSÉES",
+          "sfx": [
+            "boing"
+          ]
+        },
+        {
+          "says": "Surtout pas à ses",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "Ses yeux",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · 6 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Trop tard, elle rougit.",
+          "bg": "school",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "blush",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · 7 PENSÉES",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "Panique",
+        "rougit"
+      ]
+    },
+    {
+      "narration": "Le prof t'interroge. Tu penses : il a du ketchup sur sa cravate. Inès explose de rire. Le prof la vire.",
+      "shots": [
+        {
+          "says": "Le prof t'interroge.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · 23 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Tu penses : il a",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "talk",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "Ketchup",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · 24 PENSÉES",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "says": "Inès explose de rire.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "ines",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "angry",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "facepalm",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h16 · 25 PENSÉES",
+          "sfx": [
+            "laugh",
+            "door"
+          ]
+        }
+      ],
+      "keywords": [
+        "ketchup",
+        "vire"
+      ]
+    },
+    {
+      "narration": "À la cantine, Lucas te parle foot. Toi, tu penses : je l'aime, je l'aime, je l'aime.",
+      "shots": [
+        {
+          "says": "À la cantine, Lucas te",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "pan_left",
+          "mood": "",
+          "chars": [
+            {
+              "role": "lucas",
+              "action": "sit_talk",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "football",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "eat",
+              "pos": "far_right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "plate_empty",
+              "place": "on_table",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · 58 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Toi, tu penses :",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "love",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lucas",
+              "action": "talk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "football",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "Je l'aime",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · 59 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "je l'aime, je l'aime,",
+          "bg": "cafeteria",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "love",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts",
+            "stars"
+          ],
+          "thought": "Inès",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · 62 PENSÉES",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "je l'aime"
+      ]
+    },
+    {
+      "narration": "Inès lâche son plateau. Elle fonce vers toi : « [F] Moi aussi, idiot. »",
+      "shots": [
+        {
+          "says": "Inès lâche son plateau.",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "ines",
+              "action": "shock",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "plate_empty",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · 63 PENSÉES",
+          "sfx": [
+            "glass"
+          ]
+        },
+        {
+          "says": "Elle fonce vers toi",
+          "bg": "cafeteria",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "run",
+              "pos": "right",
+              "facing": "auto",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lucas",
+              "action": "shock",
+              "pos": "far_left",
+              "facing": "auto",
+              "move": "",
+              "holding": "football",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h32 · 64 PENSÉES",
+          "sfx": [
+            "ooh"
+          ]
+        }
+      ],
+      "keywords": [
+        "plateau",
+        "Moi aussi"
+      ]
+    },
+    {
+      "narration": "Puis elle sourit : « [F] Et j'entends tout depuis septembre. » Tout. Même ton poème sur ses chaussettes. Tu veux disparaître.",
+      "shots": [
+        {
+          "says": "Puis elle sourit :",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "ines",
+              "action": "talk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "calendar",
+              "place": "wall",
+              "count": 1,
+              "label": "SEPTEMBRE"
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h32 · 65 PENSÉES",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Tout. Même ton poème",
+          "bg": "cafeteria",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "big",
+              "count": 1,
+              "label": "ODE À TES CHAUSSETTES"
+            }
+          ],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "4 721 PENSÉES",
+          "sfx": [
+            "scratch"
+          ]
+        },
+        {
+          "says": "Tu veux disparaître.",
+          "bg": "cafeteria",
+          "framing": "extreme",
+          "camera": "shake",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "4 721 PENSÉES",
+          "sfx": [
+            "gulp"
+          ]
+        }
+      ],
+      "keywords": [
+        "septembre",
+        "poème"
+      ]
+    },
+    {
+      "narration": "Tu voudrais ça ? OUI ou NON ? Réfléchis bien. Parce que là, tout de suite, ta crush t'entend.",
+      "shots": [
+        {
+          "says": "Tu voudrais ça ?",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "4 722 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Réfléchis bien.",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "blush",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "idea"
+          ],
+          "thought": "OUI ?",
+          "big": "",
+          "label": "",
+          "tag": "4 723 PENSÉES",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Parce que là, tout",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "walk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "enter_right",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "4 724 PENSÉES",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI",
+        "NON",
+        "t'entend"
+      ]
+    }
+  ],
+  "youtube_title": "Et si ta crush entendait toutes tes pensées ?",
+  "youtube_description": "Lundi, huit heures : ta crush s'assoit à côté de toi. Problème : elle entend absolument tout ce que tu penses. Le shampoing, le ketchup du prof, les je l'aime en boucle… Et attends de voir ce qu'elle t'avoue à la cantine. Toi, tu prendrais ce risque ?\n\n0:00 Introduction\n\n#etsi #crush #shorts",
+  "tags": [
+    "et si",
+    "ta crush",
+    "crush",
+    "lire dans les pensées",
+    "pensées",
+    "pouvoir",
+    "histoire",
+    "animation",
+    "ifstorm",
+    "amour",
+    "collège",
+    "lycée",
+    "shorts",
+    "scénario",
+    "et si tu"
+  ],
+  "short_title": "Et si ta crush entendait TOUT ? 💘 #Shorts",
+  "thumbnail_text": "ELLE M'ENTEND",
+  "thumbnail_thoughts": [
+    "IL M'AIME ?!"
+  ],
+  "thumbnail_prompt": "Viral 'what if' cartoon thumbnail, saturated colors, school classroom background with sunlight. On the LEFT, the hero in close-up: a teen boy in a teal hoodie, face bright red, eyes wide in shock, sweat drops flying, hands on his head. On the RIGHT, his crush in close-up: a teenage girl about 15, long dark wavy hair, wearing a normal fully covered pastel sweater, blushing deeply, hand over her smiling mouth, staring at him with sparkling surprised eyes. One empty white thought bubble above the girl. Pink hearts floating between them, strong contrast, exaggerated emotions, no text in the image.",
+  "thumbnail_other_label": "TA CRUSH",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "rays",
+    "framing": "medium",
+    "camera": "zoom_in",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "auto",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "ines",
+        "action": "blush",
+        "pos": "right",
+        "facing": "auto",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "hearts",
+      "sweat"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu entendais les pensées de ton prof ?"
+}
