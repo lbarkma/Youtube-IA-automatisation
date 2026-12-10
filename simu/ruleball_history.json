@@ -371,6 +371,23 @@
    "seed": 3,
    "video_id": "bkVRL6f-GmQ",
    "title": "Would You Rather... (Hardest Choices) 🤔"
+  },
+  {
+   "ep": 31,
+   "date": "2026-12-10",
+   "slot": 0,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 4,
+   "video_id": "o3EczoURUPM",
+   "title": "Name The Country Before Time Runs Out ⏱️",
+   "answers": [
+    "Canada",
+    "Sweden",
+    "Nigeria",
+    "Iraq",
+    "Belarus"
+   ]
   }
  ]
 }
