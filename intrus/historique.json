@@ -255,6 +255,22 @@
     "house",
     "clock"
    ]
+  },
+  {
+   "ep": 18,
+   "date": "2026-12-10",
+   "slot": 14,
+   "seed": 18007,
+   "video_id": "jqRpxEvppGk",
+   "title": "Can You Find It Before Me? ✏️ Odd One Out Puzzle Book #18",
+   "theme": "cahier",
+   "objects": [
+    "rocket",
+    "clock",
+    "cat",
+    "house",
+    "apple"
+   ]
   }
  ]
 }
