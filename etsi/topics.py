@@ -143,11 +143,14 @@ qui donnent immédiatement envie de cliquer, comme les chaînes « Et si » à s
 
 Règles :
 - Chaque question commence par « Et si » et finit par « ? », 12 mots maximum, avec « tu », « ta », « ton ».
-- UNIQUEMENT deux familles (ce sont elles qui marchent sur la chaîne, les sujets scientifiques sont interdits) :
+- UNIQUEMENT trois familles (ce sont elles qui marchent sur la chaîne, les sujets scientifiques sont interdits) :
   1. toi + un POUVOIR dans ta vie de tous les jours (« Et si tu pouvais figer le temps ? », « Et si tu entendais
      les pensées de tout le monde ? ») ;
   2. toi + ta CRUSH (« Et si ta crush entendait tes pensées ? », « Et si tu te réveillais dans le corps de ta crush ? »).
-  Les deux peuvent se mélanger (un pouvoir qui change tout avec ta crush).
+  3. toi + une MENACE À HEURE FIXE dans ta famille ou ta classe (« Et si tu savais l'heure exacte où ta mère va
+     partir ? », « Et si tu te réveillais dans le corps de ton père le jour où tout bascule ? ») : un danger
+     concret, une heure précise, quelqu'un que tu aimes en jeu (c'est ce qui a fait nos Shorts à 13-68 k vues).
+  Les familles peuvent se mélanger (un pouvoir qui change tout avec ta crush).
 - Situations du quotidien d'ado/jeune adulte (lycée, maison, soirée, vacances), tous publics : jamais de nudité,
   de sous-entendu sexuel, de toilettes, de drame réel ni de personne réelle.
 - N'en propose AUCUN proche de ceux déjà traités.

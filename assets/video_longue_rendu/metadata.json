@@ -1,37 +1,35 @@
 {
-  "question": "Et si toi et ta crush restiez coincés 3 jours dans un ascenseur ?",
-  "title": "Et si toi et ta crush restiez coincés 3 jours dans un ascenseur ?",
-  "description": "Mercredi, 18h47 : l'ascenseur du lycée s'arrête entre deux étages. Avec toi dedans. Et avec Inès, ta crush. Pas de réseau, un pont de trois jours, quatre cookies et une musique de flûte de pan en boucle. Qui va craquer en premier ?\n\n0:00 Introduction\n0:32 JOUR 1 · 18h49\n1:04 JOUR 1 · 18h55\n1:37 JOUR 1 · 19h12\n2:10 JOUR 1 · 20h30\n2:43 JOUR 1 · 23h10\n3:15 JOUR 2 · 7h03\n3:48 JOUR 2 · 9h40\n4:19 JOUR 2 · 11h15\n4:52 JOUR 2 · 14h22\n5:21 JOUR 2 · 17h00\n5:51 JOUR 2 · 20h48\n6:21 JOUR 2 · 3h04\n6:55 JOUR 3 · 8h10\n7:30 JOUR 3 · 10h30\n8:00 JOUR 3 · 12h00\n8:31 JOUR 3 · 14h37\n9:03 JOUR 3 · 15h10\n9:33 JOUR 3 · 15h12\n10:08 JOUR 3 · 18h20\n10:39 JOUR 3 · 18h47\n11:12 LUNDI · 8h00\n\n#etsi #crush #histoire\n\nVidéo réalisée avec l'aide de l'IA (script et voix générés, animation créée par programme).",
+  "question": "Et si tu te réveillais dans le corps d'un monstre ?",
+  "title": "Tu te réveilles dans le corps d'un monstre (l'histoire complète + la suite)",
+  "description": "Hier, tu es mort. Ce matin, tu te réveilles dans le corps d'un père que sa femme et sa fille appellent le monstre. Un frigo vide, 4,20 € en poche, 3 000 € de dettes… et un homme avec une batte qui revient dans 7 jours. Toute l'histoire de la série « Le monstre », plus la suite inédite : la nuit où Momo t'a proposé 1 000 €.\n\nTu aurais fait quoi à la fin ? Dis-le en commentaire 👇 La partie 5 arrive bientôt.\n\n#LeMonstre #Histoire #DeuxièmeChance #Ifstorm\n\n0:00 Introduction\n0:32 Lundi · Le réveil\n0:58 Lundi · Elles ont peur\n1:28 Lundi · Le frigo vide\n2:07 Lundi · Mme Rose\n2:43 Lundi · Les œufs\n3:11 Lundi soir · Le sac\n3:35 Lundi nuit · Le grand ménage\n4:08 Mardi 6h · Elle pose le sac\n4:33 Mardi · La dernière tomate\n4:53 Mardi · Le carnet\n5:18 Mardi 10h · Karim\n5:46 Mardi 10h · La batte\n6:21 Mercredi · Le chantier\n6:51 Mercredi soir · La brioche\n7:29 Jeudi · Chez Momo\n8:03 Jeudi · Le verre\n8:31 Vendredi à lundi · Les mains en sang\n8:52 Lundi soir · L'enveloppe\n9:19 Minuit · L'offre de Momo\n9:54 Mardi 3h · La boulangerie\n10:18 Mardi 3h · Les phares\n10:45 Mardi 10h · Karim\n11:16 Mardi 10h · Nour\n11:42 Mardi 10h17 · On frappe encore\n12:07 La suite",
   "tags": [
-    "et si",
-    "et si toi",
-    "coincé dans un ascenseur",
-    "ascenseur",
-    "crush",
-    "ta crush",
-    "histoire animée",
-    "histoire d'amour",
-    "lycée",
-    "3 jours",
-    "scénario",
-    "storytime",
-    "animation 3D",
-    "Ifstorm"
+    "le monstre",
+    "tu te réveilles dans le corps",
+    "réincarnation",
+    "deuxième chance",
+    "histoire",
+    "émotion",
+    "famille",
+    "père",
+    "animation",
+    "ifstorm",
+    "et si"
   ],
-  "short_title": "Et si tu restais coincé 3 jours dans un ascenseur avec ta crush ? #Shorts",
-  "short_description": "Et si toi et ta crush restiez coincés 3 jours dans un ascenseur ?\n\nLa version longue est sur la chaîne Ifstorm !\n\n#Shorts",
-  "next_episode": "Et si tu te réveillais dans le corps de ta crush ?",
+  "short_title": "Mille euros pour attendre dans une camionnette… 😨 #Shorts",
+  "short_description": "Et si tu te réveillais dans le corps d'un monstre ?\n\nLa version longue est sur la chaîne Ifstorm !\n\n#Shorts",
+  "next_episode": "Vérité ou silence : la police t'emmène",
   "durations": {
-    "long": 703.7,
-    "short": 79.0
+    "long": 744.8,
+    "short": 11.2
   },
   "files": {
-    "long": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-170323-et-si-toi-et-ta-crush-restiez-coinces-3/video_longue.mp4",
-    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-170323-et-si-toi-et-ta-crush-restiez-coinces-3/short.mp4",
-    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/20261128-170323-et-si-toi-et-ta-crush-restiez-coinces-3/miniature.jpg"
+    "long": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_monstre/video_longue.mp4",
+    "short": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_monstre/short.mp4",
+    "thumbnail": "/home/runner/work/Youtube-IA-automatisation/Youtube-IA-automatisation/output/longue_monstre/miniature.jpg"
   },
   "dry_run": false,
   "mode": "manual",
+  "language": "fr",
   "video_id": null,
   "short_id": null,
   "status": "manual_upload"

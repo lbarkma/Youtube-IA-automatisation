@@ -1,2 +1,2 @@
-short3d_monstre_2
-# 01/12 Le monstre partie 2 : voix apeurée, sans titre incrusté, compte à rebours
+short3d_qi_1
+# 09/12 : rendu final avec l animation pro (PR 61/64), voix déjà payées réutilisées (v3)
