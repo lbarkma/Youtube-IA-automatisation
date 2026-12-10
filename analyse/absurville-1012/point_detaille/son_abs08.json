@@ -1,0 +1,142 @@
+{
+ "id": "abs08",
+ "duree": 93.21,
+ "voix_db": -19.4,
+ "fond_pendant_voix_db": -34.9,
+ "fond_hors_voix_db": -33.5,
+ "ecart_voix_fond_db": 15.5,
+ "trous_fond": [],
+ "f0_mediane_hz": 127.1,
+ "f0_p10_p90": [
+  98.6,
+  207.7
+ ],
+ "f0_variation_demi_tons": 12.9,
+ "bruitages": [
+  {
+   "t": 0.48,
+   "fin": 0.48,
+   "son": "Ding-dong",
+   "p": 0.15,
+   "db": -33.7
+  },
+  {
+   "t": 2.88,
+   "fin": 3.84,
+   "son": "Ding-dong",
+   "p": 0.201,
+   "db": -33.5
+  },
+  {
+   "t": 7.68,
+   "fin": 7.68,
+   "son": "Ding-dong",
+   "p": 0.18,
+   "db": -33.8
+  },
+  {
+   "t": 13.92,
+   "fin": 13.92,
+   "son": "Ding-dong",
+   "p": 0.13,
+   "db": -34.2
+  },
+  {
+   "t": 14.4,
+   "fin": 14.4,
+   "son": "Chink, clink",
+   "p": 0.14,
+   "db": -36.1
+  },
+  {
+   "t": 23.04,
+   "fin": 23.52,
+   "son": "Bicycle bell",
+   "p": 0.16,
+   "db": -32.3
+  },
+  {
+   "t": 24.0,
+   "fin": 24.0,
+   "son": "Honk",
+   "p": 0.15,
+   "db": -31.2
+  },
+  {
+   "t": 33.6,
+   "fin": 33.6,
+   "son": "Crunch",
+   "p": 0.2,
+   "db": -29.8
+  },
+  {
+   "t": 48.48,
+   "fin": 48.48,
+   "son": "Crunch",
+   "p": 0.2,
+   "db": -30.6
+  },
+  {
+   "t": 62.88,
+   "fin": 63.84,
+   "son": "Bicycle bell",
+   "p": 0.31,
+   "db": -28.9
+  },
+  {
+   "t": 92.16,
+   "fin": 92.16,
+   "son": "Tick",
+   "p": 0.14,
+   "db": -29.2
+  }
+ ],
+ "bruitages_par_min": 7.1,
+ "bruitages_types": [
+  [
+   "Ding-dong",
+   4
+  ],
+  [
+   "Bicycle bell",
+   2
+  ],
+  [
+   "Crunch",
+   2
+  ],
+  [
+   "Chink, clink",
+   1
+  ],
+  [
+   "Honk",
+   1
+  ],
+  [
+   "Tick",
+   1
+  ]
+ ],
+ "humeur_par_10s": {},
+ "instruments": [
+  "Marimba, xylophone",
+  "Flute",
+  "Bell",
+  "Organ",
+  "Keyboard (musical)",
+  "Mallet percussion",
+  "Ambient music",
+  "Glockenspiel"
+ ],
+ "voix_etiquettes": {
+  "Male speech, man speaking": 0.106,
+  "Female speech, woman speaking": 0.0,
+  "Child speech, kid speaking": 0.0,
+  "Speech synthesizer": 0.046,
+  "Narration, monologue": 0.05
+ },
+ "mots_par_s": 4.01,
+ "pauses_sup_0_5s": 35,
+ "pause_max_s": 0.98
+}

@@ -1,0 +1,82 @@
+{
+ "id": "abs12",
+ "duree": 73.24,
+ "voix_db": -19.2,
+ "fond_pendant_voix_db": -35.2,
+ "fond_hors_voix_db": -34.7,
+ "ecart_voix_fond_db": 16.0,
+ "trous_fond": [],
+ "f0_mediane_hz": 133.1,
+ "f0_p10_p90": [
+  99.2,
+  203.0
+ ],
+ "f0_variation_demi_tons": 12.4,
+ "bruitages": [
+  {
+   "t": 0.96,
+   "fin": 1.44,
+   "son": "Ice cream truck, ice cream van",
+   "p": 0.223,
+   "db": -34.3
+  },
+  {
+   "t": 4.32,
+   "fin": 4.32,
+   "son": "Ding-dong",
+   "p": 0.22,
+   "db": -35.9
+  },
+  {
+   "t": 13.44,
+   "fin": 13.44,
+   "son": "Doorbell",
+   "p": 0.12,
+   "db": -33.8
+  },
+  {
+   "t": 43.68,
+   "fin": 43.68,
+   "son": "Chink, clink",
+   "p": 0.14,
+   "db": -30.1
+  }
+ ],
+ "bruitages_par_min": 3.3,
+ "bruitages_types": [
+  [
+   "Ice cream truck, ice cream van",
+   1
+  ],
+  [
+   "Ding-dong",
+   1
+  ],
+  [
+   "Doorbell",
+   1
+  ],
+  [
+   "Chink, clink",
+   1
+  ]
+ ],
+ "humeur_par_10s": {},
+ "instruments": [
+  "Flute",
+  "Organ",
+  "Marimba, xylophone",
+  "Ambient music",
+  "Wind instrument, woodwind instrument",
+  "New-age music",
+  "Keyboard (musical)",
+  "French horn"
+ ],
+ "voix_etiquettes": {
+  "Male speech, man speaking": 0.11,
+  "Female speech, woman speaking": 0.0,
+  "Child speech, kid speaking": 0.0,
+  "Speech synthesizer": 0.044,
+  "Narration, monologue": 0.053
+ }
+}
