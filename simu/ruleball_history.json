@@ -388,6 +388,16 @@
     "Iraq",
     "Belarus"
    ]
+  },
+  {
+   "ep": 32,
+   "date": "2026-12-10",
+   "slot": 1,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 4,
+   "video_id": "EqDRrANj5xo",
+   "title": "Higher Or Lower? Most People Fail Round 4"
   }
  ]
 }
