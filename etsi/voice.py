@@ -77,7 +77,8 @@ class ElevenLabsVoice:
                 "similarity_boost": self.cfg.get("similarity_boost", 0.8),
                 "style": emo.get("style", self.cfg.get("style", 0.35)),
                 "use_speaker_boost": True,
-                "speed": emo.get("speed", self.cfg.get("speed", 1.0)),
+                # débit de base × facteur d'émotion, borné aux limites ElevenLabs (0,7 à 1,2)
+                "speed": round(min(1.2, max(0.7, float(self.cfg.get("speed", 1.0)) * float(emo.get("speed", 1.0)))), 3),
             },
         }
         if previous_text:
@@ -140,31 +141,35 @@ def get_voice(cfg: Config, dry_run: bool):
 # Émotion facultative après la balise : « [FA:triste] … » (retour de Bryan 01/12 : la mère malheureuse sonnait joyeuse).
 SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|VF|V)(?::([a-zé]+))?\]\s*([^»]*?)\s*»")
 # Réglages par émotion : voix plus posée, moins d'énergie, débit lent, et un contexte (previous_text) qui guide l'intonation.
+# 09/12 : « speed » = facteur appliqué au débit de base (voice.speed, 1,15 comme Hugo), jamais sous 0,95 :
+# l'ancien débit fixe 0,9 + « elle murmure… » rendait la mère lente et hachée (blancs au milieu des phrases).
 EMOTIONS = {
-    "triste": {"stability": 0.55, "style": 0.1, "speed": 0.9,
-               "context": {"fr": "Elle murmure, épuisée, la voix brisée, au bord des larmes :",
-                           "en": "She whispers, exhausted, her voice breaking, close to tears:"}},
-    "peur": {"stability": 0.4, "style": 0.3, "speed": 0.95,
-             "context": {"fr": "Elle chuchote, terrifiée, la voix tremblante :", "en": "She whispers, terrified, her voice trembling:"}},
+    "triste": {"stability": 0.5, "style": 0.25, "speed": 0.96,
+               "context": {"fr": "Elle dit d'une traite, épuisée, la voix brisée :",
+                           "en": "She says in one breath, exhausted, her voice breaking:"}},
+    "peur": {"stability": 0.4, "style": 0.35, "speed": 1.0,
+             "context": {"fr": "Elle dit très vite, terrifiée, la voix tremblante :", "en": "She says quickly, terrified, her voice trembling:"}},
     # 02/12 (série « Tu te réveilles dans le corps de… ») : harceleur qui menace à voix basse ; mère épuisée mais tendre
-    "menace": {"stability": 0.45, "style": 0.45, "speed": 0.95,
+    "menace": {"stability": 0.45, "style": 0.45, "speed": 0.97,
                "context": {"fr": "Il ricane, menaçant, à voix basse, sûr de lui :", "en": "He sneers, threatening, in a low cocky voice:"}},
-    "doux": {"stability": 0.6, "style": 0.15, "speed": 0.92,
-             "context": {"fr": "Elle demande doucement, épuisée après sa nuit de travail, pleine de tendresse :",
-                         "en": "She asks softly, exhausted after her night shift, full of tenderness:"}},
+    "doux": {"stability": 0.55, "style": 0.25, "speed": 0.97,
+             "context": {"fr": "Elle dit tendrement, d'une traite, avec un sourire fatigué :",
+                         "en": "She says tenderly, in one breath, with a tired smile:"}},
     # série « Le patron tyran » (02/12) : assistante glaciale, employé viré à bout, rire amer
-    "froid": {"stability": 0.7, "style": 0.15, "speed": 0.95,
+    "froid": {"stability": 0.7, "style": 0.15, "speed": 0.97,
               "context": {"fr": "Elle dit d'une voix glaciale, sèche, pleine de mépris :", "en": "She says in an icy, curt voice, full of contempt:"}},
-    "brise": {"stability": 0.5, "style": 0.2, "speed": 0.92,
+    "brise": {"stability": 0.5, "style": 0.2, "speed": 0.96,
               "context": {"fr": "Il dit, épuisé, la voix brisée, au bord des larmes :", "en": "He says, exhausted, his voice breaking, close to tears:"}},
-    "amer": {"stability": 0.45, "style": 0.35, "speed": 0.95,
+    "amer": {"stability": 0.45, "style": 0.35, "speed": 0.97,
              "context": {"fr": "Il lâche avec un petit rire amer, plein de colère :", "en": "He scoffs with a bitter laugh, full of anger:"}},
 }
 # Voix des autres personnages, par langue de la piste (vidéo anglaise + piste française doublée).
 CHARACTER_VOICES_BY_LANG = {
     "fr": {
-        "F": "Yx2a8qp2EqI9c5i8MzBo",   # Philippine : jeune, dynamique (dessin animé)
-        "FA": "PSVUmed8NvS8aUA3d5oO",  # Anna : femme, chaleureuse et expressive (Morgane chuchotait : -44 LUFS, inaudible)
+        # 09/12 (Bryan : « il y a des espaces quand elle parle, pas naturel ») : Anna et Philippine remplacées par
+        # deux voix conversationnelles au débit continu (mesuré : pauses de virgule < 0,1 s).
+        "F": "KmqhNPEmmOndTBOPk4mJ",   # Lucie : jeune fille parisienne, claire (avant : Philippine Yx2a8qp2EqI9c5i8MzBo)
+        "FA": "d3AXX0BlgJHYFCuH9X88",  # Emilie : femme, voix de podcast naturelle (avant : Anna PSVUmed8NvS8aUA3d5oO)
         "G": "mQS95w8LbLFsF6QihxDH",   # Dave : jeune homme
         "H": "papd083UqIoSWdSkh3fG",   # Julien : homme adulte, acting dynamique
         "V": "GFj5Qf6cNQ3Lgp8VKBwc",   # Olivier D : vieil homme (dessin animé)
@@ -202,6 +207,10 @@ def split_speakers(text: str) -> list[tuple[str | None, str]]:
     return parts or [(None, text)]
 
 
+# Pause maximale à l'intérieur d'une réplique de personnage (virgule, point) : débit continu comme Hugo.
+CHARACTER_MAX_GAP = 0.09
+
+
 def _speak(voice, text: str, out: Path, prev: str, nxt: str, voice_id: str | None, emotion: dict | None = None) -> AudioSegment:
     try:
         if emotion:
@@ -228,7 +237,10 @@ def _synthesize_multi(voice, text: str, out: Path, prev_text: str, next_text: st
         emo = EMOTIONS.get(emo_name)
         if emo:   # le contexte donné au modèle remplace la phrase du narrateur (qui, elle, est énergique)
             prev = emo["context"].get(getattr(voice, "lang", "fr"), emo["context"]["fr"])
-        segs.append(_speak(voice, chunk, piece, prev, nxt, character_voices.get(who) if who else None, emo))
+        seg = _speak(voice, chunk, piece, prev, nxt, character_voices.get(who) if who else None, emo)
+        if who:   # réplique d'un personnage : pauses internes resserrées, plus de trou en début/fin (09/12)
+            seg = tighten_segment(seg, piece.with_name(f"{piece.stem}_t.mp3"), max_gap=CHARACTER_MAX_GAP, edge=0.02)
+        segs.append(seg)
     inputs = []
     for sg in segs:
         inputs += ["-i", sg.path]

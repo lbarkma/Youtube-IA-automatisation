@@ -132,6 +132,292 @@
    "seed": 1301,
    "video_id": "zCLGBmzs5nI",
    "title": "0% vs 100% Soft Capsule... Only The Softest Gets Through"
+  },
+  {
+   "ep": 14,
+   "date": "2026-12-04",
+   "slot": 2,
+   "format": "soft",
+   "rule": "plate+ring+plate+ring",
+   "seed": 1401,
+   "video_id": "_DhEJpgVHg8",
+   "title": "Soft Capsule vs 4 Shrinking Holes | 0 vs 100"
+  },
+  {
+   "ep": 15,
+   "date": "2026-12-05",
+   "slot": 0,
+   "format": "country",
+   "rule": "PERU",
+   "seed": 15030,
+   "video_id": "U7YxXXcnb5s",
+   "title": "Will Your Country Make It To The End? 🌍",
+   "countries": [
+    "ITALY",
+    "COLOMBIA",
+    "GERMANY",
+    "PORTUGAL",
+    "UKRAINE",
+    "MOROCCO",
+    "PAKISTAN",
+    "FRANCE",
+    "POLAND",
+    "PERU"
+   ]
+  },
+  {
+   "ep": 16,
+   "date": "2026-12-05",
+   "slot": 2,
+   "format": "country",
+   "rule": "PHILIPPINES",
+   "seed": 16037,
+   "video_id": "9knoWNXmjeM",
+   "title": "Last Country Standing Wins 🏆",
+   "countries": [
+    "THAILAND",
+    "CANADA",
+    "PHILIPPINES",
+    "ITALY",
+    "TURKEY",
+    "MEXICO",
+    "FRANCE",
+    "MOROCCO",
+    "NORWAY",
+    "CHILE"
+   ]
+  },
+  {
+   "ep": 17,
+   "date": "2026-12-06",
+   "slot": 0,
+   "format": "country",
+   "rule": "BANGLADESH",
+   "seed": 17034,
+   "video_id": "nna2jhqKhmU",
+   "title": "Find Your Country Before It's Eliminated! 🌍",
+   "countries": [
+    "ITALY",
+    "MOROCCO",
+    "SWITZERLAND",
+    "TURKEY",
+    "USA",
+    "IRELAND",
+    "EGYPT",
+    "CHILE",
+    "BANGLADESH",
+    "JAPAN"
+   ]
+  },
+  {
+   "ep": 18,
+   "date": "2026-12-06",
+   "slot": 2,
+   "format": "country",
+   "rule": "NORWAY",
+   "seed": 18007,
+   "video_id": "nupvqqpP7S4",
+   "title": "Which Country Survives The Ring? 🌍",
+   "countries": [
+    "PORTUGAL",
+    "EGYPT",
+    "VIETNAM",
+    "NIGERIA",
+    "UK",
+    "POLAND",
+    "NORWAY",
+    "BANGLADESH",
+    "ITALY",
+    "CANADA"
+   ]
+  },
+  {
+   "ep": 19,
+   "date": "2026-12-07",
+   "slot": 0,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 1,
+   "video_id": "a_-rfqFofmQ",
+   "title": "Only 1% Get A Perfect Streak (Higher Or Lower)"
+  },
+  {
+   "ep": 20,
+   "date": "2026-12-07",
+   "slot": 1,
+   "format": "wouldrather",
+   "rule": "wouldrather",
+   "seed": 1,
+   "video_id": "DFgCrt8u3_M",
+   "title": "Would You Rather... Comment Your Answers!"
+  },
+  {
+   "ep": 21,
+   "date": "2026-12-07",
+   "slot": 2,
+   "format": "spotdiff",
+   "rule": "spotdiff",
+   "seed": 1,
+   "video_id": "9KQN5l-t8OY",
+   "title": "Can You Find All The Differences? 👀"
+  },
+  {
+   "ep": 22,
+   "date": "2026-12-07",
+   "slot": 3,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 1,
+   "video_id": "KY8fDOrav1c",
+   "title": "Can You Guess These Countries By Their Shape?",
+   "answers": [
+    "Argentina",
+    "Mongolia",
+    "Iran",
+    "Malaysia",
+    "Guatemala"
+   ]
+  },
+  {
+   "ep": 23,
+   "date": "2026-12-08",
+   "slot": 0,
+   "format": "wouldrather",
+   "rule": "wouldrather",
+   "seed": 2,
+   "video_id": "cd6WH5or5kY",
+   "title": "Would You Rather? #3 Is Impossible"
+  },
+  {
+   "ep": 24,
+   "date": "2026-12-08",
+   "slot": 1,
+   "format": "spotdiff",
+   "rule": "spotdiff",
+   "seed": 2,
+   "video_id": "uHLCBf50IMQ",
+   "title": "Spot 3 Differences Before Time Runs Out ⏱️"
+  },
+  {
+   "ep": 25,
+   "date": "2026-12-08",
+   "slot": 2,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 2,
+   "video_id": "dQSxmspaClA",
+   "title": "Guess The Country... Level 5 Is Impossible",
+   "answers": [
+    "United Kingdom",
+    "Germany",
+    "Poland",
+    "Kenya",
+    "Paraguay"
+   ]
+  },
+  {
+   "ep": 26,
+   "date": "2026-12-08",
+   "slot": 3,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 2,
+   "video_id": "nic39rfBvBg",
+   "title": "Higher Or Lower: Guess The Bigger Population"
+  },
+  {
+   "ep": 27,
+   "date": "2026-12-09",
+   "slot": 0,
+   "format": "spotdiff",
+   "rule": "spotdiff",
+   "seed": 3,
+   "video_id": "98e4PaoH3EE",
+   "title": "Only 1% Can Spot All 9 Differences 👀"
+  },
+  {
+   "ep": 28,
+   "date": "2026-12-09",
+   "slot": 1,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 3,
+   "video_id": "p1PQJd5I_yk",
+   "title": "Guess The Country In 3 Seconds 🌍",
+   "answers": [
+    "Australia",
+    "New Zealand",
+    "Cuba",
+    "Ethiopia",
+    "Botswana"
+   ]
+  },
+  {
+   "ep": 29,
+   "date": "2026-12-09",
+   "slot": 2,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 3,
+   "video_id": "lWToI2tDyb8",
+   "title": "Higher Or Lower? Country Population Edition 🌍"
+  },
+  {
+   "ep": 30,
+   "date": "2026-12-09",
+   "slot": 3,
+   "format": "wouldrather",
+   "rule": "wouldrather",
+   "seed": 3,
+   "video_id": "bkVRL6f-GmQ",
+   "title": "Would You Rather... (Hardest Choices) 🤔"
+  },
+  {
+   "ep": 31,
+   "date": "2026-12-10",
+   "slot": 0,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 4,
+   "video_id": "o3EczoURUPM",
+   "title": "Name The Country Before Time Runs Out ⏱️",
+   "answers": [
+    "Canada",
+    "Sweden",
+    "Nigeria",
+    "Iraq",
+    "Belarus"
+   ]
+  },
+  {
+   "ep": 32,
+   "date": "2026-12-10",
+   "slot": 1,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 4,
+   "video_id": "EqDRrANj5xo",
+   "title": "Higher Or Lower? Most People Fail Round 4"
+  },
+  {
+   "ep": 33,
+   "date": "2026-12-10",
+   "slot": 2,
+   "format": "wouldrather",
+   "rule": "wouldrather",
+   "seed": 4,
+   "video_id": "N-SZC3h_r5c",
+   "title": "5 Impossible Would You Rather Questions"
+  },
+  {
+   "ep": 34,
+   "date": "2026-12-10",
+   "slot": 3,
+   "format": "spotdiff",
+   "rule": "spotdiff",
+   "seed": 4,
+   "video_id": "wx87ksQT5r8",
+   "title": "Find The Differences... If You Can 👀"
   }
  ]
 }

@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from intrus.objets import OBJETS, hsv, make_pair, rrect
+from intrus.objets import NOEL, OBJETS, TOUS, hsv, make_pair, rrect
 
 W, H = 1080, 1920
 FPS = 30
@@ -60,16 +60,19 @@ class Episode:
     seed: int
     levels: list = field(default_factory=list)
     total: float = 0.0
+    theme: str = ""
 
 
-def build(number: int, seed: int, avoid: list[str] | None = None) -> Episode:
+def build(number: int, seed: int, avoid: list[str] | None = None, theme: str = "") -> Episode:
+    """theme="noel" : les 5 niveaux utilisent les 5 objets de Noël (édition de décembre)."""
     rng = random.Random(seed)
-    pool = [n for n in OBJETS if n not in (avoid or [])]
+    source = NOEL if theme == "noel" else OBJETS
+    pool = [n for n in source if n not in (avoid or [])]
     if len(pool) < len(LEVELS):
-        pool = list(OBJETS)
+        pool = list(source)
     objs = rng.sample(pool, len(LEVELS))
     hue0 = rng.random()
-    ep = Episode(number, seed)
+    ep = Episode(number, seed, theme=theme)
     t = 0.0
     for i, ((c, r, d, secs, lab), name) in enumerate(zip(LEVELS, objs)):
         normal, odd, dn = make_pair(name, d, rng)
@@ -110,7 +113,7 @@ def ease(x):
 
 def draw_level(ctx, lv: Level, t_local: float, xoff: float = 0.0, cascade: bool = False):
     """t_local = temps depuis le début du niveau."""
-    _, draw, _ = OBJETS[lv.obj]
+    _, draw, _ = TOUS[lv.obj]
     cs, x0, y0 = cell_geom(lv)
     reveal = t_local - lv.secs
     k = 0
@@ -154,7 +157,8 @@ LEVEL_COLS = [(0.45, 1, 0.5), (1, 0.85, 0.25), (1, 0.6, 0.2), (1, 0.4, 0.3), (1,
 
 def header(ctx, ep: Episode, i: int, lv: Level, t: float):
     text(ctx, "FIND THE ODD ONE", W / 2, 118, 88, (1, 1, 1), outline=16)
-    text(ctx, "ONLY 1% FIND ALL 5", W / 2, 186, 50, (1, 0.88, 0.2), outline=10)
+    sub = "CHRISTMAS EDITION" if ep.theme == "noel" else "ONLY 1% FIND ALL 5"
+    text(ctx, sub, W / 2, 186, 50, (1, 0.88, 0.2), outline=10)
     text(ctx, f"LEVEL {i + 1} · {lv.label} PASS", W / 2, 262, 60, LEVEL_COLS[i], outline=12)
     n = len(ep.levels)
     for k in range(n):  # points de progression
@@ -318,7 +322,7 @@ def build_audio(ep: Episode, path: Path, seed: int):
 
 
 def describe(ep: Episode) -> dict:
-    return {"episode": ep.number, "seed": ep.seed, "duration": round(ep.total, 2),
+    return {"episode": ep.number, "seed": ep.seed, "theme": ep.theme, "duration": round(ep.total, 2),
             "levels": [{"object": lv.obj, "grid": f"{lv.cols}x{lv.rows}", "difference": lv.diff_name,
                         "odd_index": lv.odd_index, "label": lv.label} for lv in ep.levels]}
 
@@ -342,9 +346,10 @@ def main():
     ap.add_argument("--episode", type=int, default=1)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", type=Path, default=Path("out/intrus.mp4"))
+    ap.add_argument("--theme", default="", help="noel = édition Noël")
     a = ap.parse_args()
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    ep = build(a.episode, a.seed)
+    ep = build(a.episode, a.seed, theme=a.theme)
     produce(ep, a.out)
     print(json.dumps(describe(ep), ensure_ascii=False))
 
