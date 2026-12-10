@@ -1,0 +1,38 @@
+{
+ "dossier": "assets/roblox/hooks_1012",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV"
+ },
+ "lignes": [
+  [
+   "appel",
+   "NARR",
+   "Dans cette ville, tu peux appeler un mort une fois par an. Et cette année, c'est mon père qui m'a dit de ne pas prendre le bus."
+  ],
+  [
+   "ombres",
+   "NARR",
+   "Dans cette ville, ton ombre vit sa propre vie. Et le soir où la mienne n'est pas rentrée, ma mère a arrêté de me voir."
+  ],
+  [
+   "parapluie",
+   "NARR",
+   "Dans cette ville, il pleut des objets. Et vendredi, il a plu des enclumes. Pendant que ma grand-mère était dehors."
+  ],
+  [
+   "tortue",
+   "NARR",
+   "Dans cette ville, on vit sur le dos d'une tortue géante. Et dans trois jours, elle va couler. Avec nous dessus."
+  ],
+  [
+   "mensonges",
+   "NARR",
+   "Dans cette ville, chaque mensonge te fait rétrécir. Et mon père rétrécit un peu plus chaque jour."
+  ],
+  [
+   "aquarium",
+   "NARR",
+   "Dans cette ville, on vit au fond d'un aquarium géant. Et un matin, l'œil qui nous regardait n'est plus venu."
+  ]
+ ]
+}
