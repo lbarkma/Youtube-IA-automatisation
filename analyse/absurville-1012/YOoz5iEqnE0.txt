@@ -1,0 +1,497 @@
+Story en blocs | Dans cette ville, on vit sur une bascule
+
+[  0.00] Dans
+[  0.24] cette
+[  0.46] ville,
+[  0.94] on
+[  1.12] vit
+[  1.26] sur
+[  1.46] une
+[  1.58] bascule
+[  1.96] géante
+[  2.46] en
+[  2.70] plein
+[  2.96] océan.
+[  3.70] Ton
+[  3.80] côté
+[  4.02] est
+[  4.16] le
+[  4.20] plus
+[  4.32] lourd
+[  4.52] ?
+[  4.84] Tu
+[  4.98] coules.
+[  5.54] En
+[  5.66] face,
+[  6.16] il
+[  6.26] y
+[  6.36] a
+[  6.40] mille
+[  6.76] riches
+[  6.92] dans
+[  7.24] des
+[  7.40] palais
+[  7.70] en
+[  7.84] marbre.
+[  8.46] Nous,
+[  8.88] on
+[  8.96] est
+[  9.08] sans,
+[  9.48] dans
+[  9.58] des
+[  9.72] cabanes
+[  9.98] en
+[ 10.10] bois.
+[ 10.58] Et
+[ 10.66] pourtant,
+[ 11.30] c
+[ 11.34] 'est
+[ 11.38] notre
+[ 11.56] côté
+[ 11.94] qui
+[ 12.12] coule.
+[ 12.66] Chez
+[ 12.86] nous,
+[ 13.18] le
+[ 13.32] bus
+[ 13.50] est
+[ 13.66] un
+[ 13.78] bateau.
+[ 14.34] La
+[ 14.42] maîtresse,
+[ 14.90] un
+[ 15.04] tuba,
+[ 15.58] et
+[ 15.66] le
+[ 15.78] facteur
+[ 16.20] est
+[ 16.32] une
+[ 16.46] pierre.
+[ 17.16] Le
+[ 17.26] maire
+[ 17.48] dit
+[ 17.62] qu
+[ 17.76] 'on
+[ 17.76] mange
+[ 17.94] trop.
+[ 18.46] Alors,
+[ 18.84] tous
+[ 18.96] les
+[ 19.10] jours,
+[ 19.56] c
+[ 19.66] 'est
+[ 19.70] soupe.
+[ 20.28] Papa
+[ 20.48] a
+[ 20.76] même
+[ 21.00] jeté
+[ 21.34] le
+[ 21.44] canapé.
+[ 22.18] Moi,
+[ 22.58] j
+[ 22.68] 'ai
+[ 22.72] jeté
+[ 22.98] mes
+[ 23.08] devoirs.
+[ 23.66] On
+[ 23.76] ne
+[ 23.84] sait
+[ 23.92] jamais.
+[ 24.44] On
+[ 24.54] crie
+[ 24.76] au
+[ 24.86] secours.
+[ 25.48] Le
+[ 25.62] maire
+[ 25.78] répond,
+[ 26.44] apprenez
+[ 26.80] à
+[ 26.90] nager
+[ 27.12] !
+[ 27.54] Les
+[ 27.66] autres
+[ 27.84] riches
+[ 28.12] nous
+[ 28.28] sourient,
+[ 28.80] sans
+[ 29.00] bouger.
+[ 29.32] Il
+[ 29.78] dit
+[ 29.94] qu
+[ 30.06] 'il
+[ 30.10] bronze.
+[ 30.72] Et
+[ 30.88] dès
+[ 31.08] qu
+[ 31.22] 'il
+[ 31.28] pleut,
+[ 31.82] il
+[ 31.90] disparaisse
+[ 32.50] tous.
+[ 33.14] Notre
+[ 33.34] rue
+[ 33.60] est
+[ 33.72] si
+[ 33.96] penchée
+[ 34.36] qu
+[ 34.48] 'on
+[ 34.56] va
+[ 34.68] à
+[ 34.80] l
+[ 34.80] 'école
+[ 34.96] sur
+[ 35.28] les
+[ 35.44] fesses.
+[ 36.06] Moi,
+[ 36.38] j
+[ 36.50] 'ai
+[ 36.54] trop
+[ 36.76] peur
+[ 37.00] de
+[ 37.10] glisser.
+[ 37.76] Alors
+[ 37.90] je
+[ 38.08] marche
+[ 38.26] avec
+[ 38.50] deux
+[ 38.74] ventous.
+[ 39.32] Mon
+[ 39.52] surnom,
+[ 40.12] c
+[ 40.22] 'est
+[ 40.24] Ventous.
+[ 40.92] Quand
+[ 41.04] une
+[ 41.20] cabane
+[ 41.50] coule,
+[ 42.12] Mamie
+[ 42.32] ouvre
+[ 42.64] sa
+[ 42.84] porte
+[ 43.06] et
+[ 43.26] dit,
+[ 43.72] «
+[ 43.72] Il
+[ 43.84] y
+[ 43.98] a
+[ 43.98] de
+[ 44.08] la
+[ 44.18] place
+[ 44.40] pour
+[ 44.60] tout
+[ 44.78] le
+[ 44.90] monde
+[ 45.10] !
+[ 45.42] »
+[ 45.50] Un
+[ 45.62] soir,
+[ 46.20] il
+[ 46.28] ne
+[ 46.40] restait
+[ 46.72] que
+[ 46.90] sa
+[ 47.10] maison.
+[ 47.74] On
+[ 47.84] était
+[ 48.02] sans
+[ 48.38] dedans.
+[ 48.90] Et
+[ 48.98] le
+[ 49.10] lendemain,
+[ 49.72] elle
+[ 49.82] allait
+[ 49.98] couler
+[ 50.24] aussi.
+[ 50.86] Ma
+[ 50.92] petite
+[ 51.14] sœur
+[ 51.40] Lola
+[ 51.58] ne
+[ 51.82] s
+[ 51.94] 'est
+[ 51.98] pas
+[ 52.12] nager.
+[ 52.74] Elle
+[ 52.84] ne
+[ 52.96] souriait
+[ 53.28] même
+[ 53.42] plus.
+[ 54.10] Alors
+[ 54.26] je
+[ 54.42] suis
+[ 54.56] parti
+[ 54.82] demander
+[ 55.12] une
+[ 55.32] place
+[ 55.52] au
+[ 55.66] riche.
+[ 56.20] Juste
+[ 56.60] pour
+[ 56.82] elle.
+[ 57.24] Une
+[ 57.38] grille
+[ 57.58] géante
+[ 58.10] nous
+[ 58.30] séparait.
+[ 58.72] Pour
+[ 59.16] passer,
+[ 59.86] un
+[ 59.98] seul
+[ 60.14] chemin.
+[ 60.70] Sous
+[ 60.98] la
+[ 61.10] bascule.
+[ 61.80] Personne
+[ 62.20] ne
+[ 62.30] peut
+[ 62.42] s
+[ 62.56] 'y
+[ 62.58] accrocher.
+[ 63.26] Sauf
+[ 63.52] moi,
+[ 64.00] avec
+[ 64.16] mes
+[ 64.34] ventous.
+[ 65.78] J
+[ 66.18] 'ai
+[ 66.58] marché
+[ 66.82] toute
+[ 67.16] la
+[ 67.40] nuit.
+[ 67.82] La
+[ 67.90] tête
+[ 68.10] en
+[ 68.26] bas,
+[ 68.62] au
+[ 68.74] -dessus
+[ 68.98] de
+[ 69.12] l
+[ 69.20] 'océan.
+[ 69.72] J
+[ 69.84] 'avais
+[ 69.96] tellement
+[ 70.30] peur.
+[ 71.18] Mais
+[ 71.26] c
+[ 71.36] 'était
+[ 71.46] pour
+[ 71.66] Lola.
+[ 72.22] Au
+[ 72.30] matin,
+[ 72.84] j
+[ 72.92] 'ai
+[ 72.96] pris
+[ 73.12] la
+[ 73.26] main
+[ 73.36] d
+[ 73.46] 'un
+[ 73.56] riche.
+[ 74.22] Il
+[ 74.32] est
+[ 74.42] tombé.
+[ 75.18] Il
+[ 75.30] était
+[ 75.48] en
+[ 75.58] carton.
+[ 76.28] Les
+[ 76.40] mille
+[ 76.78] riches
+[ 76.94] étaient
+[ 77.18] en
+[ 77.40] carton.
+[ 78.10] Et
+[ 78.18] leur
+[ 78.28] palais
+[ 78.58] aussi.
+[ 79.18] Du
+[ 79.30] carton,
+[ 79.84] ça
+[ 79.92] ne
+[ 80.06] pèse
+[ 80.18] rien.
+[ 80.78] Voilà
+[ 80.98] pourquoi
+[ 81.28] c
+[ 81.50] 'est
+[ 81.54] nous
+[ 81.64] qui
+[ 81.78] coulons.
+[ 82.36] Et
+[ 82.44] voilà
+[ 82.70] pourquoi
+[ 83.04] la
+[ 83.24] pluie
+[ 83.46] leur
+[ 83.58] fait
+[ 83.74] peur.
+[ 84.30] En
+[ 84.44] vrai,
+[ 84.92] il
+[ 85.00] n
+[ 85.12] 'y
+[ 85.14] avait
+[ 85.20] que
+[ 85.40] le
+[ 85.56] mer.
+[ 86.10] Il
+[ 86.22] voulait
+[ 86.42] le
+[ 86.58] soleil
+[ 86.90] pour
+[ 87.04] lui
+[ 87.20] tout
+[ 87.42] seul.
+[ 87.66] Et
+[ 88.10] là
+[ 88.24] -haut,
+[ 88.70] il
+[ 88.74] y
+[ 88.86] avait
+[ 88.94] de
+[ 89.04] la
+[ 89.14] place
+[ 89.32] pour
+[ 89.50] tout
+[ 89.64] le
+[ 89.72] monde.
+[ 90.20] Je
+[ 90.32] suis
+[ 90.50] rentré.
+[ 91.22] L
+[ 91.32] 'eau
+[ 91.38] touchait
+[ 91.74] déjà
+[ 92.10] notre
+[ 92.30] toit.
+[ 92.98] Pour
+[ 93.12] remonter,
+[ 93.82] il
+[ 93.84] faut
+[ 93.96] être
+[ 94.16] cinquante
+[ 94.78] de
+[ 94.96] chaque
+[ 95.14] côté.
+[ 95.68] Avec
+[ 95.86] deux
+[ 96.20] ventous
+[ 96.48] chacun.
+[ 97.18] Toute
+[ 97.30] la
+[ 97.54] ville
+[ 97.72] plonge
+[ 98.02] chercher
+[ 98.26] les
+[ 98.52] siennes.
+[ 99.02] Et
+[ 99.16] le
+[ 99.26] facteur,
+[ 99.66] on
+[ 99.74] a
+[ 99.84] plein
+[100.12] les
+[100.28] bras.
+[101.44] On
+[101.84] passe
+[102.24] un
+[102.56] par
+[102.76] un.
+[103.20] 10,
+[103.74] 20,
+[104.28] 49.
+[105.26] Il
+[105.36] ne
+[105.48] manque
+[105.64] que
+[105.88] Lola.
+[106.44] Mais
+[106.56] elle
+[106.70] n
+[106.84] 'a
+[106.84] qu
+[107.00] 'une
+[107.10] ventouse.
+[107.82] Vite,
+[108.28] un
+[108.38] like.
+[108.84] Et
+[108.88] tu
+[108.98] m
+[109.08] 'envoies
+[109.20] la
+[109.34] dernière
+[109.58] ventouse.
+[110.34] Merci.
+[110.98] Pop.
+[111.50] Et
+[111.56] de
+[111.70] cinquante.
+[112.48] La
+[112.62] bascule
+[112.98] grince.
+[113.64] Et
+[113.82] elle
+[113.96] bascule.
+[114.78] Notre
+[115.02] ville
+[115.34] sort
+[115.64] de
+[115.80] l
+[115.92] 'eau.
+[116.26] Et
+[116.30] monte
+[116.56] au
+[116.76] soleil.
+[117.06] Le
+[117.50] mer
+[117.66] se
+[117.84] réveille
+[118.18] avec
+[118.44] cinquante
+[119.10] vraies
+[119.34] voisins.
+[119.92] Il
+[120.02] recule.
+[120.84] Plouf!
+[121.44] Mamie
+[121.76] lui
+[121.88] crie.
+[122.38] Apprenez
+[122.82] à
+[122.94] nager!
+[123.68] Depuis,
+[124.26] la
+[124.36] bascule
+[124.74] reste
+[124.94] droite.
+[125.64] Et
+[125.74] c
+[125.80] 'est
+[125.88] le
+[125.98] mer
+[126.16] qui
+[126.34] fait
+[126.50] la
+[126.62] soupe.
+[127.20] Et
+[127.30] Lola
+[127.52] sourit.
+[128.18] Un
+[128.28] vrai
+[128.50] sourire.
+[129.20] Pas
+[129.26] en
+[129.40] carton.
+[130.04] Mais
+[130.12] ce
+[130.24] soir,
+[130.92] il
+[130.98] pleut.
+[131.52] Les
+[131.60] mille
+[131.88] riches
+[131.98] en
+[132.16] carton
+[132.52] fondent.
+[133.46] Sauf
+[133.82] un.

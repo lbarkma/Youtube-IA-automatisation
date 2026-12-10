@@ -1,0 +1,445 @@
+Gelo Stories | In This Town, If Someone Calls You by the Wrong Name, You Get a Coin!!!
+
+[  0.00] In
+[  0.14] this
+[  0.34] town,
+[  0.76] if
+[  0.80] someone
+[  0.98] calls
+[  1.24] you
+[  1.44] by
+[  1.58] the
+[  1.70] wrong
+[  1.96] name
+[  2.38] by
+[  2.58] accident,
+[  3.22] you
+[  3.36] get
+[  3.50] a
+[  3.58] coin,
+[  3.92] clink,
+[  4.32] straight
+[  4.46] into
+[  4.64] your
+[  4.78] pocket.
+[  5.28] The
+[  5.30] twins
+[  5.50] are
+[  5.68] the
+[  5.74] richest
+[  6.04] kids
+[  6.32] in
+[  6.50] town.
+[  6.96] Nobody
+[  7.10] knows
+[  7.36] which
+[  7.58] one
+[  7.70] is
+[  7.84] which.
+[  8.42] On
+[  8.50] the
+[  8.58] first
+[  8.70] day
+[  8.84] of
+[  8.92] school,
+[  9.20] the
+[  9.26] teacher
+[  9.40] gets
+[  9.56] everybody
+[  9.82] wrong.
+[ 10.40] That
+[ 10.50] day,
+[ 10.82] the
+[ 10.86] whole
+[ 11.02] class
+[ 11.26] buys
+[ 11.46] ice
+[ 11.62] cream,
+[ 12.08] and
+[ 12.16] grandmas
+[ 12.46] are
+[ 12.64] a
+[ 12.72] goldmine.
+[ 13.42] Before
+[ 13.52] they
+[ 13.66] get
+[ 13.76] your
+[ 13.86] name
+[ 14.08] right,
+[ 14.34] they
+[ 14.44] say
+[ 14.56] all
+[ 14.76] your
+[ 14.84] cousins'
+[ 15.28] names.
+[ 15.72] John,
+[ 16.30] Peter,
+[ 16.88] Thomas,
+[ 17.38] whoever
+[ 17.64] you
+[ 18.16] are,
+[ 18.62] time
+[ 18.86] to
+[ 19.08] eat.
+[ 19.64] The
+[ 19.72] only
+[ 19.92] one
+[ 20.06] who's
+[ 20.22] never
+[ 20.34] gotten
+[ 20.54] a
+[ 20.66] coin
+[ 20.92] is
+[ 21.10] the
+[ 21.26] mayor.
+[ 21.72] Everybody
+[ 21.92] calls
+[ 22.14] him
+[ 22.30] Mr.
+[ 22.66] Mayor.
+[ 23.08] Nobody
+[ 23.24] knows
+[ 23.48] his
+[ 23.60] real
+[ 23.80] name.
+[ 24.32] He
+[ 24.40] says
+[ 24.48] he
+[ 24.60] doesn't
+[ 24.76] care.
+[ 25.26] But
+[ 25.36] every
+[ 25.50] morning,
+[ 25.80] he
+[ 25.86] stands
+[ 26.10] in
+[ 26.26] the
+[ 26.38] square
+[ 26.66] just
+[ 27.04] in
+[ 27.20] case
+[ 27.30] someone
+[ 27.52] gets
+[ 27.66] it
+[ 27.76] wrong.
+[ 28.06] We
+[ 28.34] moved
+[ 28.54] on
+[ 28.70] a
+[ 28.80] Monday,
+[ 29.24] and
+[ 29.36] nobody
+[ 29.58] warned
+[ 29.82] us.
+[ 30.28] Grandpa
+[ 30.40] came
+[ 30.66] with
+[ 30.84] us.
+[ 31.22] He
+[ 31.32] was
+[ 31.40] old,
+[ 31.82] and
+[ 31.96] sometimes
+[ 32.22] he
+[ 32.46] forgot
+[ 32.66] things.
+[ 33.20] From
+[ 33.30] day
+[ 33.46] one,
+[ 33.84] grandpa
+[ 33.98] called
+[ 34.32] me
+[ 34.42] by
+[ 34.54] another
+[ 34.74] name.
+[ 35.38] Thomas,
+[ 36.12] come
+[ 36.38] look
+[ 36.72] at
+[ 36.98] this.
+[ 37.64] Cling,
+[ 38.08] Thomas
+[ 38.34] is
+[ 38.54] my
+[ 38.70] dad.
+[ 39.30] Thomas,
+[ 40.00] did
+[ 40.16] you
+[ 40.36] do
+[ 40.58] your
+[ 40.74] homework?
+[ 41.64] Cling.
+[ 42.10] Thomas,
+[ 42.82] put
+[ 43.00] your
+[ 43.18] hat
+[ 43.44] on.
+[ 43.88] It's
+[ 44.06] cold
+[ 44.32] out.
+[ 44.94] Cling,
+[ 45.44] in
+[ 45.50] a
+[ 45.58] month,
+[ 45.98] I
+[ 46.04] had
+[ 46.12] a
+[ 46.24] jar
+[ 46.48] full
+[ 46.72] of
+[ 46.82] coins.
+[ 47.56] Enough
+[ 47.72] for
+[ 47.88] a
+[ 48.00] bike.
+[ 48.48] My
+[ 48.58] friends
+[ 48.80] were
+[ 48.94] jealous,
+[ 49.64] not
+[ 49.84] me.
+[ 50.32] Because
+[ 50.46] every
+[ 50.66] coin
+[ 50.86] was
+[ 51.00] one
+[ 51.14] more
+[ 51.26] time,
+[ 51.60] grandpa
+[ 51.76] didn't
+[ 51.98] know
+[ 52.14] who
+[ 52.26] I
+[ 52.36] was.
+[ 52.78] I
+[ 52.86] told
+[ 53.02] him
+[ 53.14] a
+[ 53.26] thousand
+[ 53.46] times,
+[ 53.98] grandpa,
+[ 54.52] I'm
+[ 54.68] Jello,
+[ 55.32] Jello.
+[ 55.78] He'd
+[ 56.14] smile,
+[ 56.60] fix
+[ 56.72] my
+[ 56.90] hat,
+[ 57.30] and
+[ 57.38] call
+[ 57.50] me
+[ 57.64] Thomas.
+[ 58.26] Ever
+[ 58.40] since
+[ 58.58] you
+[ 58.76] got
+[ 58.90] here,
+[ 59.36] this
+[ 59.46] kid's
+[ 59.78] richer
+[ 59.98] than
+[ 60.24] me.
+[ 60.68] One
+[ 60.76] afternoon,
+[ 61.30] cleaning
+[ 61.58] out
+[ 61.74] the
+[ 61.84] attic,
+[ 62.26] I
+[ 62.28] found
+[ 62.46] an
+[ 62.58] old
+[ 62.76] box
+[ 63.04] of
+[ 63.16] grandpa's
+[ 63.82] full
+[ 64.02] of
+[ 64.16] photos.
+[ 64.90] In
+[ 65.00] one,
+[ 65.32] there
+[ 65.38] was
+[ 65.50] a
+[ 65.66] boy,
+[ 66.24] my
+[ 66.36] age,
+[ 66.98] with
+[ 67.10] a
+[ 67.20] red
+[ 67.38] hat,
+[ 67.92] just
+[ 68.02] like
+[ 68.20] mine,
+[ 68.64] and
+[ 68.74] yellow
+[ 68.98] glasses.
+[ 69.78] On
+[ 69.86] the
+[ 69.96] back,
+[ 70.38] in
+[ 70.44] grandpa's
+[ 70.82] handwriting,
+[ 71.26] it
+[ 71.34] said,
+[ 71.88] Thomas,
+[ 72.40] 12
+[ 72.56] years
+[ 72.76] old.
+[ 73.24] My
+[ 73.32] buddy,
+[ 73.84] it
+[ 73.90] was
+[ 74.02] dad,
+[ 74.58] just
+[ 74.66] like
+[ 74.84] me.
+[ 75.28] And
+[ 75.34] the
+[ 75.46] hat
+[ 75.72] was
+[ 75.98] this
+[ 76.20] one,
+[ 76.52] the
+[ 76.60] same
+[ 76.88] one.
+[ 77.32] Dad
+[ 77.44] gave
+[ 77.64] it
+[ 77.74] to
+[ 77.84] me
+[ 77.94] when
+[ 78.04] I
+[ 78.12] turned
+[ 78.28] eight.
+[ 78.74] Then
+[ 78.82] I
+[ 78.92] understood
+[ 79.30] grandpa
+[ 79.78] wasn't
+[ 80.14] forgetting
+[ 80.40] me.
+[ 80.84] When
+[ 80.92] he
+[ 80.98] looked
+[ 81.16] at
+[ 81.30] me,
+[ 81.50] he
+[ 81.62] saw
+[ 81.88] his
+[ 82.02] son,
+[ 82.54] little,
+[ 82.82] again.
+[ 83.08] And
+[ 83.40] every
+[ 83.60] coin
+[ 83.80] was
+[ 83.96] an
+[ 84.06] afternoon
+[ 84.36] when
+[ 84.58] grandpa
+[ 84.78] got
+[ 85.00] to
+[ 85.14] be
+[ 85.24] with
+[ 85.40] him
+[ 85.48] again.
+[ 85.96] That
+[ 86.02] day,
+[ 86.36] I
+[ 86.40] didn't
+[ 86.54] correct
+[ 86.76] him.
+[ 87.16] Thomas,
+[ 87.60] wanna
+[ 87.82] play
+[ 88.16] ball?
+[ 88.76] Let's
+[ 89.02] go.
+[ 89.44] We
+[ 89.48] played
+[ 89.66] all
+[ 89.90] afternoon
+[ 90.26] in
+[ 90.44] the
+[ 90.50] backyard.
+[ 91.20] He
+[ 91.24] taught
+[ 91.40] me
+[ 91.52] a
+[ 91.60] trick
+[ 91.82] with
+[ 91.96] the
+[ 92.06] ball.
+[ 92.58] The
+[ 92.62] same
+[ 92.78] one
+[ 92.94] dad
+[ 93.16] taught
+[ 93.46] me.
+[ 93.86] That
+[ 93.94] night,
+[ 94.12] dad
+[ 94.32] came
+[ 94.54] home
+[ 94.70] from
+[ 94.82] work,
+[ 95.24] tired.
+[ 95.88] Grandpa
+[ 96.02] looked
+[ 96.26] him
+[ 96.42] up
+[ 96.54] and
+[ 96.64] down,
+[ 97.28] and
+[ 97.30] said,
+[ 97.80] Jello,
+[ 98.52] look
+[ 98.64] how
+[ 98.92] big
+[ 99.26] you've
+[ 99.70] gotten.
+[100.48] Cling,
+[100.90] dad
+[101.00] got
+[101.18] a
+[101.26] coin.
+[101.78] Dad
+[101.86] laughed,
+[102.42] and
+[102.48] then
+[102.58] his
+[102.70] eyes
+[102.90] filled
+[103.18] with
+[103.36] tears.
+[104.00] Now
+[104.10] the
+[104.22] jar
+[104.40] has
+[104.58] a
+[104.68] label.
+[105.22] Afternoons
+[105.62] with
+[105.72] grandpa
+[105.98] and
+[106.24] little
+[106.38] dad.
+[106.96] The
+[107.08] mayor
+[107.34] still
+[107.90] has
+[108.08] zero
+[108.34] coins.
+[109.02] Because
+[109.18] to
+[109.32] get
+[109.42] someone's
+[109.74] name
+[109.94] wrong,
+[110.52] first
+[110.70] you
+[110.88] have
+[111.00] to
+[111.10] know
+[111.28] it.
