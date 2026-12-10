@@ -26,7 +26,7 @@ CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  
 SLOTS_UTC = (11, 17)    # 12 h et 18 h à Paris (heure d'hiver) ; 18 h = midi sur la côte Est des États-Unis
 # Test « cahier résolu au feutre » (choix de Bryan le 09/12) : 3e Short à 15 h Paris pendant 5 jours.
 CAHIER_SLOT_UTC = 14
-CAHIER_DAYS = (dt.date(2026, 12, 9), dt.date(2026, 12, 13))  # inclus
+CAHIER_DAYS = (dt.date(2026, 12, 9), dt.date(2026, 12, 10))  # inclus ; arrêté le 10/12 (262 et 926 vues vs 2,5-6,5 k en classique)
 PUBLISH_HOUR_UTC = SLOTS_UTC[-1]  # créneau des épisodes enregistrés avant le passage à 2/jour
 WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on accepte 4 h après l'heure
 
@@ -46,7 +46,7 @@ TITLES_NOEL = [
     "Can You Spot The Odd One? 🎄 Christmas Edition",
 ]
 NOEL_SLOT_UTC = 17
-NOEL_DAYS = (dt.date(2026, 12, 8), dt.date(2026, 12, 26))  # inclus
+NOEL_DAYS = (dt.date(2026, 12, 8), dt.date(2026, 12, 10))  # inclus ; arrêté le 10/12 (693 vues vs 2,5-6,5 k en classique)
 
 
 CAHIER_TITLES = [
