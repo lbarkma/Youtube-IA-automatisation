@@ -1,0 +1,27 @@
+{
+ "dilemmas": [
+  [
+   "Never feel cold again",
+   "Never feel hot again"
+  ],
+  [
+   "Have free flights forever",
+   "Have free food forever"
+  ],
+  [
+   "Only eat sweet food",
+   "Only eat salty food"
+  ],
+  [
+   "Know when you will die",
+   "Know how you will die"
+  ],
+  [
+   "Live in the past",
+   "Live in the future"
+  ]
+ ],
+ "seed": 4,
+ "episode": 33,
+ "concept": "wouldrather"
+}
