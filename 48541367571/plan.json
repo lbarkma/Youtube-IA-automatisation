@@ -1,0 +1,15 @@
+{
+ "stat": "pop",
+ "chain": [
+  "Yemen",
+  "Algeria",
+  "Saudi Arabia",
+  "Netherlands",
+  "Ukraine",
+  "Romania",
+  "Tanzania"
+ ],
+ "seed": 4,
+ "episode": 32,
+ "concept": "higherlower"
+}
