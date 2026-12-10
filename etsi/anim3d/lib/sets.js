@@ -8,6 +8,7 @@ import { makeProp } from './props.js';
 import { SETS_PATRON, SET_ALIASES_PATRON, ALIAS_VARIANT_PATRON } from './sets_patron.js';
 import { SETS_PAINT } from './sets_paint.js';
 import { SETS_FOREST, SET_ALIASES_FOREST, ALIAS_VARIANT_FOREST, ALIAS_MOOD_FOREST } from './sets_forest.js';
+import { SETS_BUS, SET_ALIASES_BUS, ALIAS_VARIANT_BUS } from './sets_bus.js';
 
 const SLOT_X = { far_left: -1.5, left: -0.75, center: 0, right: 0.75, far_right: 1.5 };
 export function slots(z = 0, spread = 1, zs = {}) { const o = {}; for (const k in SLOT_X) o[k] = [SLOT_X[k] * spread, zs[k] ?? z]; return o; }
@@ -595,6 +596,7 @@ export const STUDIO_COLOR = { black: '#0a0a10', red_alert: '#7a0a0a', blue_rays:
 
 Object.assign(SETS, SETS_PATRON, SETS_PAINT, SETS_FOREST); Object.assign(SET_ALIASES, SET_ALIASES_FOREST); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_FOREST); Object.assign(ALIAS_MOOD, ALIAS_MOOD_FOREST);   // forêt (03/12)
  Object.assign(SET_ALIASES, SET_ALIASES_PATRON); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_PATRON);   // série « Le patron tyran » (02/12)
+Object.assign(SETS, SETS_BUS); Object.assign(SET_ALIASES, SET_ALIASES_BUS); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_BUS);   // « Le bus de 8h15 » (10/12)
 
 export function buildSet(name, variant) {
   const g = new THREE.Group();

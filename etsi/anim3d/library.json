@@ -40,7 +40,9 @@
   "river_flood",
   "clearing_paint",
   "trailhead_paint",
-  "forest_road"
+  "forest_road",
+  "bridge_frost",
+  "bus_stand"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -144,7 +146,10 @@
   "palier",
   "appartement_cartons",
   "flat_moving_tree",
-  "cite_nuit"
+  "cite_nuit",
+  "bridge_crash",
+  "pont_givre",
+  "pont_d12"
  ],
  "roles": [
   "hero",
@@ -363,6 +368,13 @@
   "moving_boxes",
   "gold_watch",
   "champagne",
+  "call_ended",
+  "kitchen_radio",
+  "emergency_handle",
+  "rearview_eyes",
+  "hands_water",
+  "windshield_bridge",
+  "school_bus",
   "compass",
   "phone_battery",
   "survival_blanket",
@@ -572,6 +584,13 @@
   "demenagement",
   "montre_or",
   "rolex",
+  "appel_termine",
+  "radio",
+  "poignee_urgence",
+  "retroviseur",
+  "mains_eau",
+  "pare_brise",
+  "bus_scolaire",
   "boussole",
   "batterie",
   "phone_low",
