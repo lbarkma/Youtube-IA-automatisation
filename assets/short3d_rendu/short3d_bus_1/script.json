@@ -1,0 +1,1116 @@
+{
+ "question": "Et si tu savais que ton bus allait tomber du pont à 8h15 ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Dans quarante-sept minutes, ce bus va tomber du pont. Et tu seras dedans.",
+   "shots": [
+    {
+     "says": "Dans quarante-sept minutes",
+     "bg": "bridge_crash",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "flash"
+     ],
+     "sfx": [
+      "crack",
+      "impact"
+     ],
+     "camera": "shake",
+     "mood": "morning",
+     "label": "8h15 / PARTIE 1"
+    },
+    {
+     "says": "ce bus va tomber",
+     "bg": "bridge_crash",
+     "framing": "medium",
+     "chars": [],
+     "sfx": [
+      "splash"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h15"
+    },
+    {
+     "says": "Et tu seras dedans",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h15"
+    }
+   ],
+   "keywords": [
+    "quarante-sept minutes",
+    "pont",
+    "dedans"
+   ]
+  },
+  {
+   "narration": "Tu viens de te réveiller avec ce souvenir dans la tête. Le bruit du métal. L'eau glacée. Et la main de ta petite sœur qui lâche la tienne.",
+   "shots": [
+    {
+     "says": "Tu viens de te réveiller",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "lie_awake"
+      }
+     ],
+     "fx": [
+      "sweat",
+      "exclamation"
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "7h28 · 47 MIN"
+    },
+    {
+     "says": "Le bruit du métal",
+     "bg": "bridge_crash",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "flash"
+     ],
+     "sfx": [
+      "crack"
+     ],
+     "camera": "shake",
+     "mood": "flashback",
+     "tag": "7h28 · 47 MIN"
+    },
+    {
+     "says": "L'eau glacée",
+     "bg": "bridge_crash",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "hands_water",
+       "place": "big"
+      }
+     ],
+     "sfx": [
+      "splash"
+     ],
+     "camera": "zoom_in",
+     "mood": "flashback",
+     "tag": "7h28 · 47 MIN"
+    },
+    {
+     "says": "la main de ta petite sœur",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "cry"
+      }
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "7h28 · 47 MIN"
+    }
+   ],
+   "keywords": [
+    "souvenir",
+    "métal",
+    "eau glacée",
+    "petite sœur"
+   ]
+  },
+  {
+   "narration": "Tu descends. Et tout ce dont tu te souviens arrive, dans l'ordre. Le bol de ta mère qui tombe.",
+   "shots": [
+    {
+     "says": "Tu descends",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "cook",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "left"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "morning",
+     "tag": "7h31 · 44 MIN",
+     "focus": 1
+    },
+    {
+     "says": "dans l'ordre",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "7h31 · 44 MIN"
+    },
+    {
+     "says": "Le bol de ta mère",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "bowl",
+       "place": "fall"
+      }
+     ],
+     "sfx": [
+      "glass"
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "7h31 · 44 MIN"
+    }
+   ],
+   "keywords": [
+    "souviens",
+    "bol"
+   ]
+  },
+  {
+   "narration": "La radio : « [H] Verglas sur le pont de la D douze. » Ton téléphone qui vibre. Malik : « T'as pris ta veste rouge ? » Les mêmes mots. Ce n'est pas un rêve.",
+   "shots": [
+    {
+     "says": "La radio",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "kitchen_radio",
+       "place": "big",
+       "label": "VERGLAS D12"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "7h32 · 43 MIN"
+    },
+    {
+     "says": "Ton téléphone qui vibre",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_sms",
+       "place": "big",
+       "label": "Malik|T'as pris ta veste rouge ?|07:32"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "7h32 · 43 MIN"
+    },
+    {
+     "says": "Les mêmes mots",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "7h32 · 43 MIN"
+    },
+    {
+     "says": "pas un rêve",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "mom",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "7h32 · 43 MIN",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "radio",
+    "verglas",
+    "Malik",
+    "pas un rêve"
+   ]
+  },
+  {
+   "narration": "« Maman, Lila ne prend pas le bus aujourd'hui. » « [FA] Arrête tes bêtises, j'ai une réunion, je ne peux pas la conduire. » « [F] T'es bizarre ce matin. »",
+   "shots": [
+    {
+     "says": "Maman, Lila",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "point",
+       "pos": "left"
+      },
+      {
+       "role": "mom",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "mood": "morning",
+     "tag": "7h35 · 40 MIN",
+     "focus": 0
+    },
+    {
+     "says": "Arrête tes bêtises",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "arms_crossed"
+      }
+     ],
+     "fx": [
+      "steam_head"
+     ],
+     "mood": "morning",
+     "tag": "7h35 · 40 MIN"
+    },
+    {
+     "says": "une réunion",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "angry",
+       "pos": "right"
+      },
+      {
+       "role": "sister",
+       "action": "idle",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "school_bag",
+       "place": "hand"
+      }
+     ],
+     "mood": "morning",
+     "tag": "7h35 · 40 MIN",
+     "focus": 1
+    },
+    {
+     "says": "T'es bizarre",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "shrug"
+      }
+     ],
+     "fx": [
+      "question"
+     ],
+     "mood": "morning",
+     "tag": "7h35 · 40 MIN"
+    }
+   ],
+   "keywords": [
+    "Lila",
+    "réunion",
+    "bizarre"
+   ]
+  },
+  {
+   "narration": "Tu caches le cartable de Lila sous ton lit. Ta mère le retrouve en trente secondes.",
+   "shots": [
+    {
+     "says": "Tu caches le cartable",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "sneak",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "school_bag",
+       "place": "hand"
+      }
+     ],
+     "sfx": [
+      "rustle"
+     ],
+     "camera": "pan_right",
+     "mood": "morning",
+     "tag": "7h41 · 34 MIN"
+    },
+    {
+     "says": "Ta mère le retrouve",
+     "bg": "bedroom",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "angry",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "nervous",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "school_bag",
+       "place": "hand"
+      }
+     ],
+     "fx": [
+      "steam_head"
+     ],
+     "mood": "morning",
+     "tag": "7h41 · 34 MIN",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "cartable",
+    "trente secondes"
+   ]
+  },
+  {
+   "narration": "Tu appelles la police : « Un bus va tomber du pont à huit heures quinze. » « [V] On ne se déplace pas pour une blague, petit. » Ils ont raccroché.",
+   "shots": [
+    {
+     "says": "Tu appelles la police",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "phone",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "7h47 · 28 MIN"
+    },
+    {
+     "says": "Un bus va tomber",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "panic"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "7h47 · 28 MIN"
+    },
+    {
+     "says": "On ne se déplace pas",
+     "bg": "street",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone",
+       "place": "big"
+      }
+     ],
+     "mood": "morning",
+     "tag": "7h47 · 28 MIN"
+    },
+    {
+     "says": "Ils ont raccroché",
+     "bg": "street",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "call_ended",
+       "place": "big",
+       "label": "Police 17|00:09"
+      }
+     ],
+     "sfx": [
+      "buzz"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "7h47 · 28 MIN"
+    }
+   ],
+   "keywords": [
+    "police",
+    "huit heures quinze",
+    "raccroché"
+   ]
+  },
+  {
+   "narration": "Le bus arrive. Trois minutes en avance. Comme dans ton souvenir. Lila monte en courant. Tu n'as plus le choix. Tu montes.",
+   "shots": [
+    {
+     "says": "Le bus arrive",
+     "bg": "bus_stop",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "sister",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "school_bus",
+       "place": "drive_across"
+      }
+     ],
+     "sfx": [
+      "bus"
+     ],
+     "camera": "pan_right",
+     "mood": "morning",
+     "tag": "7h52 · 23 MIN",
+     "focus": 0
+    },
+    {
+     "says": "Trois minutes en avance",
+     "bg": "bus_stop",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "7h52 · 23 MIN"
+    },
+    {
+     "says": "Lila monte en courant",
+     "bg": "bus_stop",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "run",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "run",
+      "door"
+     ],
+     "camera": "pan_left",
+     "mood": "morning",
+     "tag": "7h52 · 23 MIN"
+    },
+    {
+     "says": "Tu montes",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "center"
+      },
+      {
+       "role": "boy",
+       "action": "laugh",
+       "pos": "far_left"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "7h53 · 22 MIN",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "en avance",
+    "Lila",
+    "plus le choix"
+   ]
+  },
+  {
+   "narration": "Tu vas voir le chauffeur. « Monsieur, ne prenez pas le pont. Il y a du verglas. » « [H:menace] Assieds-toi. » Sur son téléphone, un message.",
+   "shots": [
+    {
+     "says": "Tu vas voir le chauffeur",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "left"
+      },
+      {
+       "role": "driver",
+       "action": "drive",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "gloomy",
+     "tag": "8h02 · 13 MIN",
+     "focus": 0
+    },
+    {
+     "says": "ne prenez pas le pont",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "talk"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "8h02 · 13 MIN"
+    },
+    {
+     "says": "Assieds-toi",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "driver",
+       "action": "angry"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h02 · 13 MIN"
+    },
+    {
+     "says": "Sur son téléphone",
+     "bg": "bus",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "driver",
+       "action": "drive",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "sfx": [
+      "notif"
+     ],
+     "mood": "gloomy",
+     "tag": "8h02 · 13 MIN"
+    }
+   ],
+   "keywords": [
+    "chauffeur",
+    "verglas",
+    "message"
+   ]
+  },
+  {
+   "narration": "« Pont. Huit heures quinze. Comme prévu. » Ce n'est pas un accident.",
+   "shots": [
+    {
+     "says": "Pont",
+     "bg": "bus",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_sms",
+       "place": "big",
+       "label": "Inconnu|Pont. 8h15. Comme prévu.|08:02"
+      }
+     ],
+     "sfx": [
+      "notif"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h02 · 13 MIN"
+    },
+    {
+     "says": "pas un accident",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation",
+      "shock_rays"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "8h03 · 12 MIN"
+    }
+   ],
+   "keywords": [
+    "comme prévu",
+    "accident"
+   ]
+  },
+  {
+   "narration": "Tu tires la poignée d'urgence. Rien. Les portes se verrouillent toutes seules. Derrière toi, les autres rigolent. Ils ne savent pas.",
+   "shots": [
+    {
+     "says": "Tu tires la poignée",
+     "bg": "bus",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "emergency_handle",
+       "place": "big"
+      }
+     ],
+     "sfx": [
+      "snap"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h09 · 6 MIN"
+    },
+    {
+     "says": "Rien",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "panic"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "8h09 · 6 MIN"
+    },
+    {
+     "says": "Les portes se verrouillent",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "door",
+      "thud"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h09 · 6 MIN"
+    },
+    {
+     "says": "les autres rigolent",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "boy",
+       "action": "laugh",
+       "pos": "far_left"
+      },
+      {
+       "role": "girl",
+       "action": "laugh",
+       "pos": "left"
+      },
+      {
+       "role": "friend",
+       "action": "laugh",
+       "pos": "far_right"
+      }
+     ],
+     "sfx": [
+      "laugh"
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "8h10 · 5 MIN"
+    }
+   ],
+   "keywords": [
+    "poignée",
+    "verrouillent",
+    "rigolent"
+   ]
+  },
+  {
+   "narration": "Le pont apparaît. Lila te prend la main : « [F:peur] Pourquoi tu trembles ? »",
+   "shots": [
+    {
+     "says": "Le pont apparaît",
+     "bg": "bus",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "windshield_bridge",
+       "place": "big"
+      }
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "8h13 · 2 MIN"
+    },
+    {
+     "says": "Lila te prend la main",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "tremble",
+       "pos": "left"
+      },
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "8h13 · 2 MIN",
+     "focus": 1
+    },
+    {
+     "says": "Pourquoi tu trembles",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "scared"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "8h13 · 2 MIN"
+    }
+   ],
+   "keywords": [
+    "pont",
+    "main",
+    "trembles"
+   ]
+  },
+  {
+   "narration": "Le chauffeur te regarde dans le rétroviseur. Et il sourit. « [H:menace] Encore toi ? C'est la septième fois que tu essaies de m'arrêter. » Toi, tu ne te souviens que d'une seule.",
+   "shots": [
+    {
+     "says": "dans le rétroviseur",
+     "bg": "bus",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "rearview_eyes",
+       "place": "big"
+      }
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h14 · 1 MIN"
+    },
+    {
+     "says": "Et il sourit",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "driver",
+       "action": "smile"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h14 · 1 MIN"
+    },
+    {
+     "says": "Encore toi",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "driver",
+       "action": "smile"
+      }
+     ],
+     "fx": [
+      "shock_rays"
+     ],
+     "sfx": [
+      "boom"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "8h14 · 1 MIN"
+    },
+    {
+     "says": "la septième fois",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "driver",
+       "action": "drive",
+       "pos": "right"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h14 · 1 MIN",
+     "focus": 0
+    },
+    {
+     "says": "Toi, tu ne te souviens",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h14 · 1 MIN"
+    }
+   ],
+   "keywords": [
+    "rétroviseur",
+    "septième fois",
+    "souviens"
+   ]
+  },
+  {
+   "narration": "Il te reste soixante secondes. A : tu arraches le volant. B : tu casses la vitre et tu sautes avec Lila. Dis-le en commentaire. La partie deux sort demain, avec ton choix.",
+   "shots": [
+    {
+     "says": "Il te reste soixante secondes",
+     "bg": "bus",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "panic"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "sfx": [
+      "tick"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h14"
+    },
+    {
+     "says": "A : tu arraches le volant",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "strong",
+       "pos": "left"
+      },
+      {
+       "role": "driver",
+       "action": "drive",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "danger",
+     "tag": "A",
+     "focus": 0
+    },
+    {
+     "says": "B : tu casses la vitre",
+     "bg": "bus_stand",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "fist",
+       "pos": "left"
+      },
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "glass"
+     ],
+     "camera": "pan_left",
+     "mood": "danger",
+     "tag": "B",
+     "focus": 0
+    },
+    {
+     "says": "Dis-le en commentaire",
+     "bg": "bridge_frost",
+     "framing": "wide",
+     "chars": [],
+     "items": [
+      {
+       "name": "school_bus",
+       "place": "drive_across"
+      }
+     ],
+     "label": "A : LE VOLANT / B : LA VITRE",
+     "mood": "morning",
+     "tag": "8h15"
+    }
+   ],
+   "keywords": [
+    "soixante secondes",
+    "volant",
+    "vitre",
+    "commentaire"
+   ]
+  }
+ ],
+ "youtube_title": "Le bus de 8h15, partie 1",
+ "youtube_description": "A : tu arraches le volant. B : tu casses la vitre et tu sautes avec Lila. Ton choix en commentaire décide de la partie 2.\n\n#histoire #animation #pov",
+ "tags": [
+  "histoire",
+  "pov",
+  "animation",
+  "bus",
+  "pont",
+  "boucle temporelle",
+  "mystère",
+  "famille",
+  "partie 1",
+  "ifstorm"
+ ],
+ "short_title": "Dans 47 minutes, ton bus tombe du pont. Partie 1 😨 #Shorts",
+ "thumbnail_text": "8h15",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded school bus crashing through a frosty bridge railing, no text.",
+ "thumbnail_other_label": "",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "bridge_crash",
+  "framing": "wide",
+  "chars": []
+ },
+ "next_episode_teaser": "ton choix : le volant ou la vitre"
+}

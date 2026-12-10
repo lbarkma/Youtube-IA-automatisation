@@ -134,7 +134,24 @@ function carton(g, w, h, d, label, open = false) {
   else { for (const s of [-1, 1]) mesh(box(w * 0.5, 0.006, d), m, g, [s * w * 0.48, h + 0.08, 0], [0, 0, s * -1.1]); mesh(box(w * 0.94, 0.01, d * 0.94), T('#5a4028'), g, [0, h - 0.01, 0]); }
 }
 
+
+// écran générique de SMS (08/12) : label « Expéditeur|message|heure » → nom en haut, grosse bulle grise lisible en 9:16.
+const smsTex = (label) => tex('sms_' + label, 300, 600, (c, W, H) => {
+  const [who, msg, hr] = String(label || 'Papa|…|03:12').split('|');
+  c.fillStyle = '#f2f2f6'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, 96); c.fillStyle = '#d8d8de'; c.fillRect(0, 96, W, 2);
+  c.fillStyle = '#8a8a96'; c.beginPath(); c.arc(W / 2, 34, 22, 0, 7); c.fill();
+  c.fillStyle = '#1a1a22'; c.font = `800 24px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(who || '', W / 2, 76);
+  c.fillStyle = '#5a5a66'; c.font = `600 16px ${F}`; c.fillText(hr || '', W / 2, 122);
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = `900 30px ${F}`;
+  const lines = []; let line = ''; for (const w of (msg || '').split(' ')) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > W - 76 && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line);
+  const bh = lines.length * 38 + 34; bubble(c, 16, 150, W - 40, bh, '#e2e2e8');
+  c.fillStyle = '#1a1a22'; lines.forEach((l, i) => c.fillText(l, 34, 192 + i * 38));
+});
+
 export const PROPS6 = {
+  // téléphone : SMS générique (label « Expéditeur|message|heure »)
+  phone_sms: (g, label) => { phoneBody(g, 0.078, 0.16, '#1a1a1e'); mesh(new THREE.PlaneGeometry(0.068, 0.15), glow('#ffffff', { map: smsTex(label) }), g, [0, 0.08, 0.0068]); },
   // téléphone : 47 messages, « Ordure. » et la réponse de Marc « Joyeux Noël à toi aussi. »
   phone_hate: (g) => { phoneBody(g, 0.078, 0.16, '#1a1a1e'); mesh(new THREE.PlaneGeometry(0.068, 0.15), glow('#ffffff', { map: hateTex() }), g, [0, 0.08, 0.0068]); },
   // téléphone : SMS du conseil d'administration (menace)
@@ -198,6 +215,7 @@ export const PROPS6 = {
     for (const x of [0.1, 0.16]) { mesh(cyl(0.025, 0.025, 0.004, 12), T('#e8f4ff', { transparent: true, opacity: 0.6 }), g, [x, 0.002, 0.03]); mesh(cyl(0.003, 0.003, 0.08, 6), T('#e8f4ff', { transparent: true, opacity: 0.6 }), g, [x, 0.04, 0.03]); mesh(cyl(0.035, 0.01, 0.06, 12), T('#ffe8a0', { transparent: true, opacity: 0.75 }), g, [x, 0.11, 0.03]); } },
 };
 export const PROP_ALIASES6 = {
+  sms: 'phone_sms', texto: 'phone_sms',
   messages: 'phone_hate', telephone_haine: 'phone_hate', sms_conseil: 'phone_board', conseil: 'phone_board', mail: 'laptop_mail', email: 'laptop_mail',
   lettre_julien: 'julien_letter', lettre_froissee: 'julien_letter', expulsion: 'eviction_notice', avis_expulsion: 'eviction_notice', lettres: 'letter_stack',
   carton_bureau: 'office_box', photo_famille: 'family_photo', dessin_sapin: 'tree_drawing', sapin: 'xmas_tree_bare', christmas_tree: 'xmas_tree_bare',

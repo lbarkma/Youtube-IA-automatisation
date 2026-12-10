@@ -8,6 +8,7 @@ import { makeProp } from './props.js';
 import { SETS_PATRON, SET_ALIASES_PATRON, ALIAS_VARIANT_PATRON } from './sets_patron.js';
 import { SETS_PAINT } from './sets_paint.js';
 import { SETS_FOREST, SET_ALIASES_FOREST, ALIAS_VARIANT_FOREST, ALIAS_MOOD_FOREST } from './sets_forest.js';
+import { SETS_BUS, SET_ALIASES_BUS, ALIAS_VARIANT_BUS } from './sets_bus.js';
 
 const SLOT_X = { far_left: -1.5, left: -0.75, center: 0, right: 0.75, far_right: 1.5 };
 export function slots(z = 0, spread = 1, zs = {}) { const o = {}; for (const k in SLOT_X) o[k] = [SLOT_X[k] * spread, zs[k] ?? z]; return o; }
@@ -333,7 +334,12 @@ export const SETS = {
     put(g, 'tomato_crate', [-2.8, 0.85, 0.2]); mesh(box(0.9, 0.85, 0.7, 0.02), toon('#a8783a'), g, [-2.8, 0.425, 0.2]);
     put(g, 'egg_carton', [-2.6, 0.86, 0.05], 0.3); put(g, 'cash_register', [2.2, 0, 1.2], -Math.PI / 2);
     for (let i = 0; i < 4; i++) mesh(box(1.0, 0.04, 0.3), glow('#ffffff'), g, [-2 + i * 1.4, 2.96, 0]);
-    textPanel(g, tr('ÉPICERIE', 'GROCERY'), 1.6, 0.4, { bg: '#d8302a', fg: '#fff', pos: [0, 2.55, -2.97] });
+    if (v === 7) {   // boulangerie (partie 3) : vitrine de brioches dorées sur le comptoir
+      mesh(box(2.2, 0.9, 0.7, 0.03), toon('#c8945a'), g, [0, 0.45, 0.4]); mesh(box(2.2, 0.35, 0.7), basic('#e8f4ff', { transparent: true, opacity: 0.35 }), g, [0, 1.08, 0.4]);
+      for (let i = 0; i < 6; i++) put(g, 'brioche', [-0.85 + i * 0.34, 0.91, 0.4], i);
+      mesh(box(2.4, 0.04, 0.04), glow('#ffd89a'), g, [0, 1.3, 0.4]);
+    }
+    textPanel(g, v === 7 ? tr('BOULANGERIE', 'BAKERY') : tr('ÉPICERIE', 'GROCERY'), 1.6, 0.4, { bg: v === 7 ? '#a8642a' : '#d8302a', fg: '#fff', pos: [0, 2.55, -2.97] });
     return { ...r, slots: slots(0.4, 1) };
   },
   bathroom(g, v) {
@@ -462,6 +468,62 @@ export const SETS = {
     for (let i = 0; i < 40; i++) mesh(sph(0.06, 4, 3), glow('#ffffff'), g, [Math.sin(i * 7) * 30, 8 + (i * 3) % 14, -36 + Math.cos(i * 5) * 4]);
     return { sky, room: { w: 10, d: 5, h: 6 }, outdoor: true, slots: slots(-0.3, 0.9), mood: 'night' };
   },
+  // ---- « Le monstre » partie 3 (02/12) : chantier à l'aube (journaliers), devanture du bar « Chez Momo » la nuit ----
+  construction_site(g, v) {   // chantier : dalle béton, échafaudage, immeuble en construction, grue, palettes de ciment, bétonnière, benne, palissade
+    mesh(new THREE.PlaneGeometry(40, 30), toon('#8a8478'), g, [0, 0, 2], [-Math.PI / 2, 0, 0]);   // terre battue
+    const slab = canvasTex(64, 64, (c) => { c.fillStyle = '#b8b4ac'; c.fillRect(0, 0, 64, 64); c.fillStyle = 'rgba(90,86,80,0.25)'; for (let i = 0; i < 25; i++) { c.beginPath(); c.arc(Math.random() * 64, Math.random() * 64, 1 + Math.random() * 4, 0, 7); c.fill(); } }, [6, 4]);
+    mesh(new THREE.PlaneGeometry(12, 7), toon('#ffffff', { map: slab, cache: false }), g, [0, 0.01, -0.5], [-Math.PI / 2, 0, 0]);
+    for (let i = 0; i < 6; i++) mesh(new THREE.CircleGeometry(0.3 + (i % 3) * 0.2, 12), basic('#5a5448', { transparent: true, opacity: 0.4, depthWrite: false }), g, [-4 + i * 1.6, 0.015, 1.5 - (i % 2) * 2], [-Math.PI / 2, 0, 0]);   // flaques
+    // immeuble en construction : poteaux + dalles + parpaings, fers à béton qui dépassent
+    const B = new THREE.Group(); B.position.set(0, 0, -5); g.add(B);
+    for (let f = 0; f < 4; f++) { mesh(box(9, 0.25, 4), toon('#a8a49c'), B, [0, f * 2.6 + 2.5, 0]); for (let i = -2; i <= 2; i++) mesh(box(0.3, 2.5, 0.3), toon('#b8b4ac'), B, [i * 2.1, f * 2.6 + 1.25, 1.8]);
+      if (f < 2) mesh(box(9, 1.2, 0.2), toon('#9a948a'), B, [0, f * 2.6 + 0.6, -1.9]);
+      for (let i = 0; i < 8; i++) mesh(cyl(0.015, 0.015, 0.9, 5), toon('#8a4a2a'), B, [-4 + i * 1.15, 10.8 + (i % 2) * 0.1, 1.8]); }
+    // échafaudage devant l'immeuble (tubes + planches + filet vert)
+    const sc = toon('#c8ccd4');
+    for (let i = -3; i <= 3; i++) mesh(cyl(0.035, 0.035, 8, 8), sc, g, [i * 1.4, 4, -2.6]);
+    for (let f = 1; f <= 3; f++) { mesh(cyl(0.035, 0.035, 8.6, 8), sc, g, [0, f * 2.4, -2.6], [0, 0, Math.PI / 2]); mesh(box(8.6, 0.05, 0.5), toon('#b8844a'), g, [0, f * 2.4 + 0.04, -2.85]); }
+    mesh(new THREE.PlaneGeometry(8.6, 7.6), basic('#3a8a4a', { transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }), g, [0, 4, -2.5]);
+    // grue au loin
+    const cr = toon('#f2c12e'); mesh(box(0.5, 16, 0.5), cr, g, [7, 8, -9]); mesh(box(14, 0.5, 0.5), cr, g, [3, 16, -9]); mesh(box(1.4, 1.0, 1.0), toon('#e8e4dc'), g, [7, 15.2, -8.6]); mesh(cyl(0.02, 0.02, 7, 4), toon('#2a2a30'), g, [-1, 12.5, -9]); mesh(box(0.6, 0.4, 0.6), toon('#5a5a60'), g, [-1, 9, -9]);
+    // palettes de sacs de ciment, bétonnière orange, benne, brouette, panneau CHANTIER
+    put(g, 'cement_pile', [-2.6, 0.1, -1.2], 0.2); put(g, 'cement_pile', [2.2, 0.1, -1.6], -0.3);
+    const mx = new THREE.Group(); mx.position.set(3.4, 0, 0.3); mx.rotation.y = -0.6; g.add(mx);
+    mesh(cyl(0.45, 0.25, 0.9, 18), toon('#e8682a'), mx, [0, 1.0, 0], [0.9, 0, 0]); mesh(box(0.9, 0.5, 0.7), toon('#3a3a40'), mx, [0, 0.4, -0.2]); for (const s2 of [-1, 1]) mesh(cyl(0.2, 0.2, 0.08, 14), toon('#1a1a1e'), mx, [s2 * 0.45, 0.2, -0.2], [0, 0, Math.PI / 2]);
+    mesh(box(2.4, 1.0, 1.3, 0.03), toon('#2a5a9a'), g, [-4.4, 0.5, 0.2], [0, 0.4, 0]); for (let i = 0; i < 4; i++) mesh(box(0.4, 0.25, 0.3), toon(['#8a6a4a', '#5a5a60', '#a8a49c', '#6a4a30'][i]), g, [-4.8 + i * 0.3, 1.05, 0.1], [0.3 * i, i, 0]);
+    textPanel(g, tr('CHANTIER INTERDIT AU PUBLIC', 'CONSTRUCTION SITE · KEEP OUT'), 2.2, 0.5, { bg: '#f2c12e', fg: '#1a1a1e', pos: [-3.5, 1.6, 2.9], rot: [0, Math.PI - 0.2, 0], size: 0.45 });
+    // palissade grise au premier plan gauche/droite + projecteurs
+    for (let i = 0; i < 8; i++) mesh(box(0.05, 2.0, 1.2), toon(i % 2 ? '#c8ccd4' : '#b8bcc4'), g, [-6.5, 1.0, 3 - i * 1.25]);
+    for (const x of [-5, 5]) { mesh(cyl(0.05, 0.05, 3.2, 8), toon('#2a2a30'), g, [x, 1.6, -1.5]); mesh(box(0.5, 0.35, 0.2), toon('#2a2a30'), g, [x, 3.2, -1.4], [0.4, 0, 0]); mesh(new THREE.PlaneGeometry(0.42, 0.28), glow('#f4f8ff'), g, [x, 3.17, -1.29], [0.4, 0, 0]); }
+    const sky = [basic('#7a8aaa', { side: THREE.BackSide })]; mesh(sph(45, 16, 10), sky[0], g);
+    return { sky, room: { w: 12, d: 7, h: 9 }, outdoor: true, slots: slots(0.6, 1.1), mood: 'gloomy' };
+  },
+  bar_front(g, v) {   // devanture du bar « Chez Momo » la nuit : néon, vitrine chaude, terrasse avec piliers de bar, trottoir mouillé
+    mesh(new THREE.PlaneGeometry(40, 20), toon('#2e3242'), g, [0, 0, 6], [-Math.PI / 2, 0, 0]);   // rue
+    mesh(box(20, 0.14, 3.4), toon('#5a5e6a'), g, [0, 0.07, -0.2]);   // trottoir
+    for (let i = 0; i < 10; i++) mesh(new THREE.PlaneGeometry(0.6 + (i % 3) * 0.4, 0.2), basic(i % 2 ? '#ff4a7a' : '#ffd86a', { transparent: true, opacity: 0.3, depthWrite: false }), g, [-4 + i * 0.9, 0.145, 0.4 + (i % 3) * 0.4], [-Math.PI / 2, 0, 0]);   // reflets sur le trottoir mouillé
+    // façade + vitrine éclairée + porte + store rouge
+    mesh(new THREE.PlaneGeometry(20, 9), toon('#4a3e38'), g, [0, 4.5, -1.9]);
+    mesh(new THREE.PlaneGeometry(3.4, 1.8), glow('#ffb85a'), g, [-1.4, 1.3, -1.88]); mesh(new THREE.PlaneGeometry(1.0, 2.1), glow('#ffcf8a'), g, [1.3, 1.2, -1.88]);
+    for (let i = 0; i < 5; i++) { mesh(cap(0.16, 0.3, 4, 8), toon('#1a1a24', { ov: false }), g, [-2.6 + i * 0.6, 0.95, -1.86]); mesh(sph(0.15, 10, 8), toon('#1a1a24', { ov: false }), g, [-2.6 + i * 0.6, 1.38, -1.86]); }   // silhouettes au comptoir
+    for (const [x, y, w, h] of [[-1.4, 2.24, 3.6, 0.1], [-1.4, 0.36, 3.6, 0.14], [-3.15, 1.3, 0.1, 1.9], [0.35, 1.3, 0.1, 1.9], [1.3, 2.3, 1.2, 0.1], [0.75, 1.2, 0.1, 2.2], [1.85, 1.2, 0.1, 2.2]]) mesh(box(w, h, 0.08), toon('#2a1a14'), g, [x, y, -1.85]);
+    const aw = canvasTex(64, 64, (c) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#c8302a' : '#f4ece0'; c.fillRect(i * 8, 0, 8, 64); } }, [6, 1]);
+    mesh(box(5.4, 0.06, 1.1), toon('#ffffff', { map: aw, cache: false }), g, [-0.5, 2.7, -1.35], [0.35, 0, 0]);
+    // enseigne néon « CHEZ MOMO » + verre de bière en néon
+    textPanel(g, 'CHEZ MOMO', 2.8, 0.6, { bg: '#1a0a14', fg: '#ff4a8a', pos: [-0.5, 3.4, -1.84], size: 0.8 });
+    mesh(new THREE.PlaneGeometry(3.0, 0.8), basic('#ff4a8a', { transparent: true, opacity: 0.18, depthWrite: false }), g, [-0.5, 3.4, -1.8]);
+    mesh(box(0.3, 0.42, 0.04), glow('#ffd86a'), g, [1.8, 3.4, -1.82]); mesh(box(0.3, 0.1, 0.04), glow('#ffffff'), g, [1.8, 3.65, -1.82]);
+    // terrasse : 2 tables rondes, chaises, verres de bière, cendrier
+    for (const [x, z] of [[-2.6, 0.2], [2.6, 0.5]]) { mesh(cyl(0.38, 0.38, 0.04, 20), toon('#c8ccd4'), g, [x, 0.86, z]); mesh(cyl(0.03, 0.03, 0.72, 8), toon('#5a5a60'), g, [x, 0.5, z]); mesh(cyl(0.22, 0.22, 0.03, 14), toon('#5a5a60'), g, [x, 0.155, z]);
+      for (let k = 0; k < 2; k++) put(g, 'beer_glass', [x - 0.12 + k * 0.2, 0.88, z + 0.05 * k]); }
+    // lampadaire + poubelle + vélo appuyé
+    mesh(cyl(0.05, 0.07, 4, 10), toon('#2a2e3a'), g, [4.6, 2, 1.3]); mesh(sph(0.16, 12, 8), glow('#fff2c0'), g, [4.6, 4.0, 1.3]); mesh(new THREE.CircleGeometry(1.4, 24), basic('#fff2c0', { transparent: true, opacity: 0.14, depthWrite: false }), g, [4.6, 0.15, 1.3], [-Math.PI / 2, 0, 0]);
+    put(g, 'trash', [-4.4, 0.14, -1.2]);
+    // immeubles voisins avec fenêtres
+    for (const x of [-7.5, 7.5]) { mesh(new THREE.PlaneGeometry(5, 12), toon('#3a3a4a'), g, [x, 6, -1.95]); for (let k = 0; k < 8; k++) if ((k * 5 + x) % 3) mesh(box(0.6, 0.7, 0.02), glow(k % 3 ? '#ffd86a' : '#9ab0d8'), g, [x - 1.4 + (k % 3) * 1.4, 2 + Math.floor(k / 3) * 2.4, -1.93]); }
+    const sky = [basic('#121a38', { side: THREE.BackSide })]; mesh(sph(45, 16, 10), sky[0], g);
+    return { sky, room: { w: 8, d: 5, h: 6 }, outdoor: true, slots: { far_left: [-2.2, 0.9], left: [-1.1, 0.9], center: [0, 0.9], right: [1.1, 0.9], far_right: [2.2, 0.9] }, mood: 'night' };
+  },
   // ---- série « Tu te réveilles dans le corps de… » ép. 1 (02/12) : toilettes des garçons du collège ----
   school_toilets(g, v) {   // carrelage vert, 3 cabines (porte du milieu taguée), lavabos + long miroir, néon qui grésille, flaque, poubelle qui déborde
     const r = room(g, { w: 5, d: 4.2, h: 2.8, wall: '#cfd8cc', floor: ['tiles', '#c8ccc4', '#9aa098'], ceiling: '#d8dcd4', lamp: false });
@@ -523,16 +585,18 @@ export const SET_ALIASES = {
   space: 'studio', earth: 'studio', ocean: 'studio', desert: 'park', future_city: 'street',
   slum_living_clean: 'slum_living', slum_kitchen_clean: 'slum_kitchen', slum_bathroom_shower: 'slum_bathroom', slum_entry_empty: 'slum_entry', salle_de_bain_sale: 'slum_bathroom', entree: 'slum_entry', porte_entree: 'slum_entry',
   taudis: 'slum_bedroom', chambre_sale: 'slum_bedroom', cuisine_sale: 'slum_kitchen', salon_sale: 'slum_living', balcon: 'balcony', epicerie: 'grocery', magasin: 'grocery', shop: 'grocery', store: 'grocery',
+  chantier: 'construction_site', construction: 'construction_site', bar: 'bar_front', chez_momo: 'bar_front', bakery: 'grocery', boulangerie: 'grocery',
   toilettes: 'school_toilets', toilets: 'school_toilets', wc_college: 'school_toilets',
   pont: 'bridge', terrain: 'pitch', foot: 'pitch', stade: 'pitch', porche: 'front_door', porte_maison: 'front_door', perron: 'front_door',
 };
 /** Variante imposée par l'alias (ex. snow → parc enneigé, city_night → rue de nuit). */
-export const ALIAS_VARIANT = { slum_living_clean: 5, slum_kitchen_clean: 5, slum_bathroom_shower: 5, slum_entry_empty: 6, snow: 1, beach: 2, city_night: 2, bedroom_night: 1 };
+export const ALIAS_VARIANT = { bakery: 7, boulangerie: 7, slum_living_clean: 5, slum_kitchen_clean: 5, slum_bathroom_shower: 5, slum_entry_empty: 6, snow: 1, beach: 2, city_night: 2, bedroom_night: 1 };
 export const ALIAS_MOOD = { city_night: 'night', bedroom_night: 'night', dark_room: 'lamp', red_alert: 'danger', dark: 'night' };
 export const STUDIO_COLOR = { black: '#0a0a10', red_alert: '#7a0a0a', blue_rays: '#1a3a9a', rays: '#e8a01a', dark: '#1a1a2a', plain: '#5a6ad8', space: '#0a0a24', earth: '#0a0a24', ocean: '#1a5aa8' };
 
 Object.assign(SETS, SETS_PATRON, SETS_PAINT, SETS_FOREST); Object.assign(SET_ALIASES, SET_ALIASES_FOREST); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_FOREST); Object.assign(ALIAS_MOOD, ALIAS_MOOD_FOREST);   // forêt (03/12)
  Object.assign(SET_ALIASES, SET_ALIASES_PATRON); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_PATRON);   // série « Le patron tyran » (02/12)
+Object.assign(SETS, SETS_BUS); Object.assign(SET_ALIASES, SET_ALIASES_BUS); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_BUS);   // « Le bus de 8h15 » (10/12)
 
 export function buildSet(name, variant) {
   const g = new THREE.Group();

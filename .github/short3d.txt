@@ -1,2 +1,2 @@
-short3d_monstre_2
-# 01/12 Le monstre partie 2 : voix apeurée, sans titre incrusté, compte à rebours
+short3d_bus_1
+# Série « Le bus de 8h15 » P1 (validée par Bryan le 10/12 20h20), sortie 11/12 18h
