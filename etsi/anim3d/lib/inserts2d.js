@@ -91,5 +91,35 @@ function zipCoin(g, W, H, k, t, o) {
   const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
 }
 
-export const INSERTS2D = { zip_coin: zipCoin };
+/** Vue subjective (TOI 2:22) : ta main pose la pièce sur le bureau de la prof et la pousse vers elle ; sa main attend à gauche. */
+function coinDesk(g, W, H, k, t, o) {
+  const u = H / 1080, sleeve = o.sleeve || '#2f5fe0', other = o.other_sleeve || '#16757a';
+  const z = 1 + 0.035 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  deskBg(g, W, H, u);
+  // pile de cahiers (rouge sur bleu) + pot à crayons, au fond du bureau
+  g.save(); g.filter = `blur(${2 * u}px)`;
+  rr(g, W * 0.42, H * 0.12, W * 0.68, H * 0.3, 12 * u); fillInk(g, '#2c4f9a', 6 * u);
+  rr(g, W * 0.44, H * 0.07, W * 0.66, H * 0.22, 12 * u); fillInk(g, '#c8402e', 6 * u);
+  rr(g, W * 0.76, H * 0.0, W * 0.86, H * 0.16, 10 * u); fillInk(g, '#d8dce6', 6 * u);
+  for (const [i, c] of ['#e8603a', '#3a8ae8', '#f2c230'].entries()) { g.fillStyle = c; g.fillRect(W * (0.785 + i * 0.022), -H * 0.06, 12 * u, H * 0.1); }
+  g.restore();
+  // main de la prof (manche verte + badge au poignet), posée sur le bureau à gauche
+  const pw = [W * 0.19 + Math.sin(t * 2) * 4 * u, H * 0.5 - sm((k - 0.7) / 0.3) * 30 * u];
+  arm(g, u * 0.9, pw, [-W * 0.08, H * 0.12], other, null, false);
+  g.save(); g.translate(pw[0] - 130 * u, pw[1] - 105 * u); g.rotate(-0.5); g.scale(1.5, 1.5); rr(g, -62 * u, -26 * u, 62 * u, 26 * u, 22 * u); fillInk(g, '#2a2f4e', 5 * u);
+  g.fillStyle = '#fff'; g.font = `800 ${30 * u}px DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.badge || '1 209', 0, 2 * u); g.restore();
+  // ta main : arrive avec la pièce (0..0.45), la pose, puis la pousse vers la prof (0.45..1)
+  const q1 = sm(k / 0.45), q2 = sm((k - 0.45) / 0.55);
+  const cx = lerp(W * 0.62, W * 0.46, q2), cy = lerp(H * 0.64, H * 0.58, q2);
+  const elbow = [W * 1.15, H * 1.3], wrist = k < 0.45 ? [lerp(W * 0.95, W * 0.7, q1), lerp(H * 1.0, H * 0.72, q1)] : [cx + 160 * u, cy + 120 * u];
+  arm(g, u, wrist, elbow, sleeve, k < 0.45 ? 'coin' : null, false);
+  if (k >= 0.45) {   // pièce posée à plat sous le bout des doigts, poussée vers la prof
+    const dx = wrist[0] - elbow[0], dy = wrist[1] - elbow[1], L = Math.hypot(dx, dy), px = wrist[0] + dx / L * 165 * u, py = wrist[1] + dy / L * 165 * u;
+    g.save(); g.filter = `blur(${8 * u}px)`; g.translate(px + 10 * u, py + 16 * u); g.scale(1, 0.5); g.beginPath(); g.arc(0, 0, 74 * u, 0, 7); g.fillStyle = 'rgba(40,20,10,0.35)'; g.fill(); g.restore();
+    g.save(); g.translate(px, py); g.scale(1, 0.62); coin(g, 0, 0, 72 * u); g.restore(); }
+  g.restore();
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+}
+
+export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk };
 export function drawInsert2d(g, W, H, name, k, t, opts = {}) { const f = INSERTS2D[name]; if (!f) return false; g.save(); f(g, W, H, k, t, opts); g.restore(); return true; }

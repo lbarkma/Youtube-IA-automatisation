@@ -300,8 +300,10 @@ function cameraFor(B, t, u) {
     const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), ay); pos = target.clone().add(off); pos.y = Math.max(0.35, pos.y + dy);
     if (shot.angle === 'low') target.y += 0.12; if (shot.angle === 'high') target.y -= 0.1;
   }
+  // 11/12 calibrage : caméra posée à la main (cam_pos = position, cam_look = point visé, cam_fov), comme un vrai plan de TOI
+  if (shot.cam_pos) { pos = V(...shot.cam_pos); if (shot.cam_look) target = V(...shot.cam_look); if (shot.cam_fov) fov = shot.cam_fov; }
   // personne ne bouche le sujet : si une tête est entre la caméra et le sujet (ou collée à l'objectif), on décale l'angle
-  if (CONTINUITY && framing !== 'pov' && framing !== 'over_shoulder' && focus) {
+  if (CONTINUITY && framing !== 'pov' && framing !== 'over_shoulder' && focus && !shot.cam_pos) {
     const all = [...chars, ...(B.extras || [])].filter(c => c !== focus && !c.pov && c.root.visible !== false);
     const blocked = (p) => all.some(c => { const h = headPos(c), seg = target.clone().sub(p), L = seg.length(); seg.normalize();
       const k = h.clone().sub(p).dot(seg); if (k < 0.05 || k > L - 0.45) return false;

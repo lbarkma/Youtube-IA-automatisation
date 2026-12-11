@@ -1,523 +1,523 @@
 {
-"W": 1920,
-"H": 1080,
-"title": "",
-"duration": 16,
-"hide_title": true,
-"engine": "3d",
-"lang": "fr",
-"skin": "beige",
-"look": "toi",
-"captions": false,
-"words": [],
-"real": true,
-"exposure": 1.2,
-"extras_badges": true,
-"badge_icon": "breath",
-"board": {
-"text": "INVENTEZ UNE PUB\nAVEC UN OBJET\nDE VOTRE SAC.",
-"write_start": 12.4,
-"write_end": 13.6
-},
-"roles": {
-"hero": {
-"top": "hoodie",
-"color": "#2f5fe0",
-"pants": "#2a2f45",
-"hair": "bald",
-"strings": "#7fd0ff"
-},
-"lea": {
-"top": "cardigan",
-"color": "#f1e4c6",
-"inner": "#f2b52e",
-"pants": "#3a3a4a",
-"hair": "long",
-"hairColor": "#5a3420",
-"girl": true,
-"clip": "#f2c12e"
-},
-"theo": {
-"top": "hoodie",
-"color": "#2f6a3a",
-"pants": "#2a2f45",
-"hair": "spiky",
-"hairColor": "#f0782a",
-"eyeDots": true,
-"strings": "#2f6a3a"
-},
-"prof": {
-"top": "dress",
-"color": "#1f7a80",
-"pants": "#1f7a80",
-"hair": "bob",
-"hairColor": "#141018",
-"girl": true,
-"bigGlasses": "#e8302a",
-"earrings": true,
-"longDress": true,
-"ribbon": "#f0a030"
-}
-},
-"shots": [
-{
-"start": 0,
-"end": 1.5,
-"bg": "classroom_real",
-"framing": "medium",
-"camera": "zoom_in",
-"hide": [
-"prof"
-],
-"focus": 1,
-"chars": [
-{
-"role": "lea",
-"action": "desk_hands",
-"expr": "calm",
-"pos": "left",
-"badge": "851"
-},
-{
-"role": "hero",
-"action": "desk_hands",
-"expr": "calm",
-"pos": "center",
-"badge": "785",
-"badge_to": "784",
-"badge_at": 0.9,
-"faces": [
-[
-0,
-"calm"
-],
-[
-0.9,
-"tired"
-]
-]
-},
-{
-"role": "theo",
-"action": "desk_hands",
-"expr": "calm",
-"pos": "right",
-"badge": "635"
-},
-{
-"role": "prof",
-"action": "idle",
-"pos": "board",
-"badge": "1 210"
-}
-]
-},
-{
-"start": 1.5,
-"end": 4.4,
-"bg": "classroom_real",
-"framing": "medium",
-"camera": "pan_right",
-"aim": [
--0.2,
-0.22,
-0
-],
-"focus": 0,
-"chars": [
-{
-"role": "prof",
-"action": "palms_low",
-"seq": [
-[
-0,
-"palms_low"
-],
-[
-1.5,
-"pen_hip"
-],
-[
-2.4,
-"pen_coin"
-]
-],
-"expr": "sly",
-"pos": "board",
-"faces": [
-[
-0,
-"sly"
-],
-[
-1.5,
-"smug"
-],
-[
-2.4,
-"content"
-]
-]
-}
-],
-"side": 0.0,
-"dist": 0.8,
-"near_cull": 1.3
-},
-{
-"start": 4.4,
-"end": 6.4,
-"bg": "classroom_real",
-"framing": "closeup",
-"angle": "low",
-"focus": 0,
-"chars": [
-{
-"role": "prof",
-"action": "pen_coin",
-"seq": [
-[
-0,
-"pen_coin"
-],
-[
-0.6,
-"pen_chest"
-]
-],
-"expr": "sly",
-"turn": 0.8,
-"pos": "board",
-"badge": "1 210",
-"badge_to": "1 209",
-"badge_at": 0.8,
-"faces": [
-[
-0,
-"sly"
-],
-[
-0.8,
-"smug"
-]
-]
-}
-],
-"near_cull": 1.0,
-"aim": [
-0,
-0.12,
-0
-],
-"dist": 1.15
-},
-{
-"start": 6.4,
-"end": 7.4,
-"bg": "classroom_real",
-"framing": "medium",
-"angle": "three_right",
-"dist": 0.95,
-"aim": [
-0.2,
-0,
-0
-],
-"focus": 0,
-"chars": [
-{
-"role": "hero",
-"action": "clasp",
-"expr": "smug",
-"turn": 0.35,
-"pos": "center",
-"badge": "744",
-"badge_to": "743",
-"badge_at": 0.45,
-"faces": [
-[
-0,
-"smug"
-],
-[
-0.45,
-"calm"
-],
-[
-0.7,
-"smug"
-]
-]
-},
-{
-"role": "theo",
-"action": "clasp",
-"expr": "calm",
-"turn": 0.3,
-"pos": "right"
-}
-]
-},
-{
-"start": 7.4,
-"end": 8.6,
-"bg": "classroom_real",
-"framing": "insert",
-"insert2d": "zip_coin",
-"insert_color": "#5b3fc4",
-"sleeve": "#2f5fe0",
-"focus": 0,
-"chars": [
-{
-"role": "hero",
-"action": "desk_hands",
-"pos": "center"
-}
-]
-},
-{
-"start": 8.6,
-"end": 9.6,
-"bg": "classroom_real",
-"framing": "over_shoulder",
-"focus": 0,
-"chars": [
-{
-"role": "prof",
-"action": "pen_chest",
-"expr": "sly",
-"pos": "teacher_desk",
-"moved": true,
-"face_to": "hero",
-"faces": [
-[
-0,
-"sly"
-],
-[
-0.5,
-"neutral"
-]
-]
-},
-{
-"role": "hero",
-"action": "idle",
-"expr": "smug",
-"pos": "at_desk",
-"moved": true,
-"face_to": "prof",
-"badge": "743"
-}
-]
-},
-{
-"start": 9.6,
-"end": 11.5,
-"bg": "classroom_real",
-"framing": "medium",
-"angle": "door",
-"dist": 1.15,
-"focus": 0,
-"chars": [
-{
-"role": "hero",
-"action": "give_far",
-"hold": {
-"right": "coin"
-},
-"seq": [
-[
-0,
-"give_far"
-],
-[
-1.0,
-"idle"
-]
-],
-"expr": "smug",
-"turn": -0.95,
-"pos": "at_desk",
-"face_to": "prof",
-"badge": "742",
-"faces": [
-[
-0,
-"smug"
-],
-[
-1.0,
-"calm"
-]
-]
-},
-{
-"role": "prof",
-"action": "pen_chest",
-"expr": "sly",
-"turn": 0.6,
-"pos": "teacher_desk",
-"face_to": "hero",
-"badge": "1 209",
-"seq": [
-[
-0,
-"pen_chest"
-],
-[
-0.55,
-"give_far"
-],
-[
-1.05,
-"coin_look"
-]
-],
-"faces": [
-[
-0,
-"sly"
-],
-[
-0.6,
-"neutral"
-],
-[
-1.05,
-"content"
-]
-]
-}
-],
-"cam_seed": "G",
-"aim": [
--0.45,
-0,
-0.75
-]
-},
-{
-"start": 11.5,
-"end": 12.2,
-"bg": "classroom_real",
-"framing": "medium",
-"angle": "door",
-"dist": 1.15,
-"focus": 0,
-"chars": [
-{
-"role": "hero",
-"action": "idle",
-"expr": "calm",
-"turn": -0.95,
-"pos": "at_desk",
-"face_to": "prof",
-"badge": "742",
-"badge_to": "741",
-"badge_at": 0.1
-},
-{
-"role": "prof",
-"action": "pen_chest",
-"pos": "teacher_desk",
-"back": true
-}
-],
-"cam_seed": "G",
-"aim": [
--0.45,
-0,
-0.75
-]
-},
-{
-"start": 12.2,
-"end": 13.6,
-"bg": "classroom_real",
-"framing": "medium",
-"angle": 150,
-"dist": 1.15,
-"aim": [
-0,
-0.35,
-0
-],
-"camera": "pan_left",
-"focus": 0,
-"chars": [
-{
-"role": "prof",
-"action": "write_board",
-"pos": "board_write",
-"moved": true
-},
-{
-"role": "hero",
-"action": "desk_hands",
-"pos": "center",
-"moved": true
-}
-]
-},
-{
-"start": 13.6,
-"end": 14.6,
-"bg": "classroom_real",
-"framing": "medium",
-"dist": 1.15,
-"aim": [
-1.0,
-0.35,
-0
-],
-"near_cull": 2.5,
-"focus": 0,
-"chars": [
-{
-"role": "prof",
-"action": "pen_chest",
-"pos": "board_right",
-"moved": true,
-"back": true
-}
-],
-"cam_seed": "J"
-},
-{
-"start": 14.6,
-"end": 16,
-"bg": "classroom_real",
-"framing": "medium",
-"dist": 1.15,
-"aim": [
-1.0,
-0.35,
-0
-],
-"near_cull": 2.5,
-"focus": 0,
-"chars": [
-{
-"role": "prof",
-"action": "hold_pen",
-"expr": "content",
-"pos": "board_right",
-"turn": -0.3,
-"moved": true,
-"faces": [
-[
-0,
-"smile"
-],
-[
-0.5,
-"content"
-]
-]
-}
-],
-"cam_seed": "J"
-}
-]
+ "W": 1920,
+ "H": 1080,
+ "title": "",
+ "duration": 16,
+ "hide_title": true,
+ "engine": "3d",
+ "lang": "fr",
+ "skin": "beige",
+ "look": "toi",
+ "captions": false,
+ "words": [],
+ "real": true,
+ "exposure": 1.2,
+ "extras_badges": true,
+ "badge_icon": "breath",
+ "board": {
+  "text": "INVENTEZ UNE PUB\nAVEC UN OBJET\nDE VOTRE SAC.",
+  "write_start": 12.4,
+  "write_end": 13.6
+ },
+ "roles": {
+  "hero": {
+   "top": "hoodie",
+   "color": "#2f5fe0",
+   "pants": "#2a2f45",
+   "hair": "bald",
+   "strings": "#7fd0ff"
+  },
+  "lea": {
+   "top": "cardigan",
+   "color": "#f1e4c6",
+   "inner": "#f2b52e",
+   "pants": "#3a3a4a",
+   "hair": "long",
+   "hairColor": "#5a3420",
+   "girl": true,
+   "clip": "#f2c12e"
+  },
+  "theo": {
+   "top": "hoodie",
+   "color": "#2f6a3a",
+   "pants": "#2a2f45",
+   "hair": "spiky",
+   "hairColor": "#f0782a",
+   "eyeDots": true,
+   "strings": "#2f6a3a"
+  },
+  "prof": {
+   "top": "dress",
+   "color": "#1f7a80",
+   "pants": "#1f7a80",
+   "hair": "bob",
+   "hairColor": "#141018",
+   "girl": true,
+   "bigGlasses": "#e8302a",
+   "earrings": true,
+   "longDress": true,
+   "ribbon": "#f0a030"
+  }
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 1.5,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "camera": "zoom_in",
+   "hide": [
+    "prof"
+   ],
+   "focus": 1,
+   "chars": [
+    {
+     "role": "lea",
+     "action": "desk_hands",
+     "expr": "calm",
+     "pos": "left",
+     "badge": "851"
+    },
+    {
+     "role": "hero",
+     "action": "desk_hands",
+     "expr": "calm",
+     "pos": "center",
+     "badge": "785",
+     "badge_to": "784",
+     "badge_at": 0.9,
+     "faces": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       0.9,
+       "tired"
+      ]
+     ]
+    },
+    {
+     "role": "theo",
+     "action": "desk_hands",
+     "expr": "calm",
+     "pos": "right",
+     "badge": "635"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "pos": "board",
+     "badge": "1 210"
+    }
+   ]
+  },
+  {
+   "start": 1.5,
+   "end": 4.4,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "camera": "pan_right",
+   "aim": [
+    -0.2,
+    0.22,
+    0
+   ],
+   "focus": 0,
+   "chars": [
+    {
+     "role": "prof",
+     "action": "palms_low",
+     "seq": [
+      [
+       0,
+       "palms_low"
+      ],
+      [
+       1.5,
+       "pen_hip"
+      ],
+      [
+       2.4,
+       "pen_coin"
+      ]
+     ],
+     "expr": "sly",
+     "pos": "board",
+     "faces": [
+      [
+       0,
+       "sly"
+      ],
+      [
+       1.5,
+       "smug"
+      ],
+      [
+       2.4,
+       "content"
+      ]
+     ]
+    }
+   ],
+   "side": 0.0,
+   "dist": 0.8,
+   "near_cull": 1.3
+  },
+  {
+   "start": 4.4,
+   "end": 6.4,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "angle": "low",
+   "focus": 0,
+   "chars": [
+    {
+     "role": "prof",
+     "action": "pen_coin",
+     "seq": [
+      [
+       0,
+       "pen_coin"
+      ],
+      [
+       0.6,
+       "pen_chest"
+      ]
+     ],
+     "expr": "sly",
+     "turn": 0.8,
+     "pos": "board",
+     "badge": "1 210",
+     "badge_to": "1 209",
+     "badge_at": 0.8,
+     "faces": [
+      [
+       0,
+       "sly"
+      ],
+      [
+       0.8,
+       "smug"
+      ]
+     ]
+    }
+   ],
+   "near_cull": 1.0,
+   "aim": [
+    -0.3,
+    0.12,
+    0
+   ],
+   "dist": 1.55
+  },
+  {
+   "start": 6.4,
+   "end": 7.4,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "angle": "three_right",
+   "dist": 0.95,
+   "aim": [
+    0.2,
+    0,
+    0
+   ],
+   "focus": 0,
+   "chars": [
+    {
+     "role": "hero",
+     "action": "clasp",
+     "expr": "smug",
+     "turn": 0.35,
+     "pos": "center",
+     "badge": "744",
+     "badge_to": "743",
+     "badge_at": 0.45,
+     "faces": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       0.45,
+       "calm"
+      ],
+      [
+       0.7,
+       "smug"
+      ]
+     ]
+    },
+    {
+     "role": "theo",
+     "action": "clasp",
+     "expr": "calm",
+     "turn": 0.3,
+     "pos": "right"
+    }
+   ]
+  },
+  {
+   "start": 7.4,
+   "end": 8.2,
+   "bg": "classroom_real",
+   "framing": "insert",
+   "insert2d": "zip_coin",
+   "insert_color": "#5b3fc4",
+   "sleeve": "#2f5fe0",
+   "focus": 0,
+   "chars": [
+    {
+     "role": "hero",
+     "action": "desk_hands",
+     "pos": "center"
+    }
+   ]
+  },
+  {
+   "start": 8.2,
+   "end": 9.0,
+   "bg": "classroom_real",
+   "framing": "insert",
+   "insert2d": "coin_desk",
+   "sleeve": "#2f5fe0",
+   "insert_opts": {
+    "other_sleeve": "#16757a",
+    "badge": "1 209"
+   },
+   "chars": []
+  },
+  {
+   "start": 9.0,
+   "end": 11.5,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "focus": 0,
+   "chars": [
+    {
+     "role": "hero",
+     "action": "give_desk",
+     "seq": [
+      [
+       0,
+       "give_desk"
+      ],
+      [
+       1.3,
+       "desk_push"
+      ],
+      [
+       1.9,
+       "idle"
+      ]
+     ],
+     "expr": "smug",
+     "turn": -0.55,
+     "pos": "at_desk",
+     "face_to": "prof",
+     "badge": "743",
+     "badge_to": "742",
+     "badge_at": 0.45,
+     "faces": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       1.5,
+       "calm"
+      ]
+     ],
+     "moved": true,
+     "back": false
+    },
+    {
+     "role": "prof",
+     "action": "pen_l",
+     "seq": [
+      [
+       0,
+       "pen_l"
+      ],
+      [
+       1.0,
+       "take_desk"
+      ],
+      [
+       1.3,
+       "take_coin"
+      ],
+      [
+       1.9,
+       "coin_look"
+      ]
+     ],
+     "expr": "sly",
+     "turn": 0.5,
+     "pos": "teacher_desk",
+     "face_to": "hero",
+     "badge": "1 209",
+     "faces": [
+      [
+       0,
+       "sly"
+      ],
+      [
+       1.0,
+       "neutral"
+      ],
+      [
+       1.9,
+       "content"
+      ]
+     ],
+     "moved": true
+    }
+   ],
+   "cam_pos": [
+    0.1,
+    1.4,
+    1.55
+   ],
+   "cam_look": [
+    -2.05,
+    1.25,
+    3.55
+   ],
+   "cam_fov": 40,
+   "cam_seed": "G"
+  },
+  {
+   "start": 11.5,
+   "end": 12.2,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "focus": 0,
+   "chars": [
+    {
+     "role": "hero",
+     "action": "idle",
+     "expr": "calm",
+     "turn": -0.55,
+     "pos": "at_desk",
+     "face_to": "prof",
+     "badge": "742",
+     "badge_to": "741",
+     "badge_at": 0.1,
+     "moved": true,
+     "back": false
+    },
+    {
+     "role": "prof",
+     "action": "pen_chest",
+     "pos": "teacher_desk",
+     "back": true,
+     "moved": true
+    }
+   ],
+   "cam_pos": [
+    0.1,
+    1.4,
+    1.55
+   ],
+   "cam_look": [
+    -2.05,
+    1.25,
+    3.55
+   ],
+   "cam_fov": 40,
+   "cam_seed": "G"
+  },
+  {
+   "start": 12.2,
+   "end": 13.6,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "focus": 0,
+   "chars": [
+    {
+     "role": "prof",
+     "action": "pen_chest",
+     "pos": "board_mid",
+     "moved": true,
+     "back": true
+    }
+   ],
+   "cam_pos": [
+    3.6,
+    1.4,
+    3.0
+   ],
+   "cam_look": [
+    -1.6,
+    1.3,
+    4.9
+   ],
+   "cam_fov": 44,
+   "hide": [
+    "hero"
+   ],
+   "near_cull": 9
+  },
+  {
+   "start": 13.6,
+   "end": 14.6,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "dist": 1.05,
+   "aim": [
+    1.0,
+    0.35,
+    0
+   ],
+   "near_cull": 2.5,
+   "focus": 0,
+   "chars": [
+    {
+     "role": "prof",
+     "action": "pen_chest",
+     "pos": "board_right",
+     "moved": true,
+     "back": true
+    }
+   ],
+   "cam_seed": "J"
+  },
+  {
+   "start": 14.6,
+   "end": 16,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "dist": 1.15,
+   "aim": [
+    1.0,
+    0.35,
+    0
+   ],
+   "near_cull": 2.5,
+   "focus": 0,
+   "chars": [
+    {
+     "role": "prof",
+     "action": "point_board",
+     "expr": "content",
+     "pos": "board_right",
+     "turn": -0.3,
+     "moved": true,
+     "faces": [
+      [
+       0,
+       "smile"
+      ],
+      [
+       0.5,
+       "content"
+      ]
+     ]
+    }
+   ],
+   "cam_seed": "J"
+  }
+ ]
 }

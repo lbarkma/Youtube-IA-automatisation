@@ -34,10 +34,10 @@ function writableBoard(SB) {
     const r = rng(17); for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(255,255,255,${0.006 + r() * 0.016})`; g.beginPath(); g.ellipse(r() * W, r() * H, 30 + r() * 120, 6 + r() * 20, r() * 3, 0, 7); g.fill(); }
     g.fillStyle = 'rgba(245,245,235,0.07)'; g.font = `400 ${H * 0.13}px Caveat, cursive`; g.fillText('ax² + bx + c', W * 0.06, H * 0.3); g.fillText('Δ = b² − 4ac', W * 0.08, H * 0.62); g.fillText('x = −b / 2a', W * 0.55, H * 0.85);
     const lines = String(SB.text || '').split('\n'), total = lines.join('').length; let left = Math.round(total * k);
-    g.fillStyle = 'rgba(236,240,230,0.93)'; g.font = `600 ${H * 0.165}px "DejaVu Sans", sans-serif`; try { g.letterSpacing = `${H * 0.012}px`; } catch (e) {}   // TOI : capitales nettes à la craie g.textAlign = 'center';
+    g.fillStyle = 'rgba(236,240,230,0.93)'; g.font = `700 ${H * 0.27}px Caveat, "DejaVu Sans", sans-serif`; try { g.letterSpacing = `${H * 0.006}px`; } catch (e) {}   /* 11/12 TOI : capitales manuscrites à la craie, grandes */   // TOI : capitales nettes à la craie g.textAlign = 'center';
     const tc = document.createElement('canvas'); tc.width = W; tc.height = H; const q = tc.getContext('2d'); q.font = g.font; q.fillStyle = g.fillStyle; try { q.letterSpacing = g.letterSpacing; } catch (e) {}
-    q.lineJoin = 'round'; q.strokeStyle = q.fillStyle; q.lineWidth = H * 0.012;   // trait de craie arrondi
-    lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length; if (!part) return; const x0 = W * 0.5 - q.measureText(ln).width / 2, y0 = H * (0.3 + i * 0.26); q.fillText(part, x0, y0); q.strokeText(part, x0, y0); });
+    q.lineJoin = 'round'; q.strokeStyle = q.fillStyle; q.lineWidth = H * 0.008;   // trait de craie arrondi
+    lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length; if (!part) return; const x0 = W * 0.42 - q.measureText(ln).width / 2, y0 = H * (0.3 + i * 0.29); q.fillText(part, x0, y0); q.strokeText(part, x0, y0); });
     q.globalCompositeOperation = 'destination-out'; const rr = rng(5); for (let i = 0; i < 9000; i++) { q.fillStyle = `rgba(0,0,0,${0.25 + rr() * 0.6})`; q.fillRect(rr() * W, rr() * H, 1 + rr() * 2.5, 1 + rr() * 1.5); }   // grain de craie
     g.drawImage(tc, 0, 0);
     g.textAlign = 'left'; tex.needsUpdate = true; };
@@ -85,7 +85,7 @@ export const SETS_REAL = {
     const back = wall(w, [0, 0, -d / 2], 0);
     const front = wall(w, [0, 0, d / 2], Math.PI);   // mur du TABLEAU : les élèves le regardent (+z), comme dans une vraie classe
     wall(d, [w / 2, 0, 0], -Math.PI / 2);
-    const WIN = [-2.6, 0, 2.6].map(x => ({ x, y: 1.0, w: 2.1, h: 1.75 }));
+    const WIN = [0, 2.6].map(x => ({ x, y: 1.0, w: 2.1, h: 1.75 }));
     const left = wall(d, [-w / 2, 0, 0], Math.PI / 2, WIN);
     // cadres de fenêtres (alu blanc) + rebord
     for (const o of WIN) { const f = plain('#eceff2', 0.4, 0.3);
@@ -108,7 +108,7 @@ export const SETS_REAL = {
     plane(front, 0.62, 0.44, std(timetableTex(), 0.9), [2.65, 1.75, 0.012]);   // emploi du temps à côté du tableau (TOI)
     plane(front, 0.34, 0.48, std(phonePosterTex(), 0.9), [3.55, 1.6, 0.012]);
     { // porte de la salle (mur de droite, près du tableau) + plaque « Salle 112 »
-      const dw = new THREE.Group(); dw.position.set(w / 2 - 0.01, 0, 3.0); dw.rotation.y = -Math.PI / 2; g.add(dw);
+      const dw = new THREE.Group(); dw.position.set(-w / 2 + 0.01, 0, 3.0); dw.rotation.y = Math.PI / 2;   /* 11/12 calibrage TOI : porte à droite du tableau vu de la classe */ g.add(dw);
       boxR(dw, 1.06, 2.16, 0.06, plain('#c9a27a', 0.6), [0, 1.08, 0.02]); boxR(dw, 1.18, 2.24, 0.04, plain('#8a8f98', 0.4, 0.5), [0, 1.12, 0.0]);
       boxR(dw, 0.3, 0.5, 0.02, plain('#cfe4f2', 0.1, 0.2), [0.18, 1.55, 0.06]); boxR(dw, 0.14, 0.04, 0.06, plain('#b8bcc4', 0.3, 0.8), [-0.38, 1.05, 0.08]);
       plane(dw, 0.5, 0.16, std(signTex(['Salle 112', '2de 3']), 0.6), [0, 2.45, 0.02]); }
@@ -165,7 +165,7 @@ export const SETS_REAL = {
       surfaceY: 0.76, interior: true, mood: 'real' };
   },
 };
-const SLOTS_CLASS = { far_left: [-2.2, 1.65], left: [-1.2, 1.65], center: [-0.4, 1.65], right: [0.4, 1.65], far_right: [2.2, 1.65], board: [0.5, 3.75], board_write: [0.3, 3.95], board_right: [-1.75, 2.9], teacher_desk: [-2.2, 3.85], at_desk: [-1.5, 2.75] };
+const SLOTS_CLASS = { far_left: [-2.2, 1.65], left: [-1.2, 1.65], center: [-0.4, 1.65], right: [0.4, 1.65], far_right: [2.2, 1.65], board: [0.5, 3.75], board_write: [0.3, 3.95], board_right: [-1.75, 2.9], board_mid: [0.9, 3.85], teacher_desk: [-2.2, 3.85], at_desk: [-2.25, 2.5] };
 const HDRI_CLASS = ['school', 'park', 'sunny', 'skies', 'partly'];
 NEEDS_REAL.classroom_real = { models: MODELS_CLASS, textures: 'ALL', hdris: HDRI_CLASS };
 export const SET_ALIASES_REAL = { classe_real: 'classroom_real' };

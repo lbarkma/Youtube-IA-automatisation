@@ -347,7 +347,7 @@ export function drawTOI(g, o, x, P, opts) {
   const lid = Math.max(F.lid, opts.blink ? 1 : 0, P.sleep ? 1 : 0);
   const turn = opts.turn ?? facing * 0.6, at = Math.min(1, Math.abs(turn)), ts = Math.sign(turn);   // 11/12 tête de 3/4 continue (TOI : visage décalé, œil lointain écrasé)
   const fx = H.cx + Math.sign(turn) * Math.min(1.3, at) * rxH * 0.42, ey = hc + 4, look = (P.look || 0) + turn * 0.7;
-  const eyeX = (s) => fx + s * 34 * (ts && s === -ts ? 1 - 0.38 * at : 1 - 0.06 * at), eyeK = (s) => (ts && s === -ts ? 1 - 0.3 * at : 1);
+  const eyeX = (s) => fx + s * 34 * (ts && s === ts ? 1 - 0.38 * at : 1 - 0.06 * at), eyeK = (s) => (ts && s === ts ? 1 - 0.3 * at : 1);   // œil LOINTAIN = du côté où le visage tourne (écrasé, reste dans la tête)
   const Fe = P.sleep ? { ...F, happy: false, wide: false, squeeze: false } : F;
   for (const s of [-1, 1]) {
     const exx = eyeX(s);
@@ -359,12 +359,12 @@ export function drawTOI(g, o, x, P, opts) {
     } else stroke(g, [[exx - 16, ey - 38], [exx + 18, ey - 40]], 9);
   }
   if (opts.white) for (const sd of [-1, 1]) {   // joues roses (TOI)
-    if (ts && sd === -ts && at > 0.55) continue; const gx = fx + sd * 58 * (ts && sd === -ts ? 0.7 : 1), gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
+    if (ts && sd === ts && at > 0.55) continue; const gx = fx + sd * 58 * (ts && sd === ts ? 0.7 : 1), gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
     gr.addColorStop(0, 'rgba(255,130,165,0.4)'); gr.addColorStop(1, 'rgba(255,130,165,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(gx, gy, 24, 15, 0, 0, Math.PI * 2); g.fill(); }
   mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 58, t);
   if (x.eyeDots && lid < 0.9) for (const sd of [-1, 1]) for (const [dx, dy] of [[-6, 6], [5, 9], [-1, 14], [7, 2]]) ell(g, eyeX(sd) + dx * eyeK(sd) + look * 5, ey + dy, 2.6, 2.6, '#ff8fb8', 0);   // yeux pailletés (rouquin TOI)
   if (x.clip) { g.save(); g.translate(H.cx - rxH * 0.45, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -26, -7, 26, 7, 6), x.clip, 4); g.restore(); }
-  if (x.earrings) for (const sd of [-1, 1]) { if (ts && sd === -ts && at > 0.35) continue; const ex = H.cx + sd * rxH * (0.98 - (ts && sd === ts ? 0.12 * at : 0)), eyy = hc + ryH * 0.32; ell(g, ex, eyy, 7, 7, '#ffffff', 4); shape(g, c => { c.moveTo(ex, eyy + 10); c.lineTo(ex + 7, eyy + 20); c.lineTo(ex, eyy + 30); c.lineTo(ex - 7, eyy + 20); c.closePath(); }, '#ffffff', 4); }
+  if (x.earrings) for (const sd of [-1, 1]) { if (ts && sd === ts && at > 0.35) continue; const ex = H.cx + sd * rxH * (0.98 - (ts && sd === -ts ? 0.22 * at : 0))   /* oreille visible = côté proche (TOI) */, eyy = hc + ryH * 0.32; ell(g, ex, eyy, 7, 7, '#ffffff', 4); shape(g, c => { c.moveTo(ex, eyy + 10); c.lineTo(ex + 7, eyy + 20); c.lineTo(ex, eyy + 30); c.lineTo(ex - 7, eyy + 20); c.closePath(); }, '#ffffff', 4); }
   if (x.bigGlasses) { g.save(); g.lineWidth = 10; g.strokeStyle = x.bigGlasses; for (const s2 of [-1, 1]) { g.beginPath(); g.ellipse(eyeX(s2), ey + 2, 38 * eyeK(s2), 36, 0, 0, Math.PI * 2); g.stroke(); }
     g.beginPath(); g.moveTo(eyeX(-1) + 38 * eyeK(-1) - 2, ey - 4); g.lineTo(eyeX(1) - 38 * eyeK(1) + 2, ey - 4); g.stroke(); g.restore(); }
   if (x.glasses) for (const s of [-1, 1]) ell(g, eyeX(s), ey, 27 * eyeK(s), 25, 'rgba(220,240,255,0.25)', 6);

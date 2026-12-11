@@ -38,7 +38,7 @@ export function drawOverlay(O, ctx) {
   const S = P ? W / 1080 * 1.5 : H / 1080;
   const fs = shot.fx || [];
   const focus = ctx.focusScreen;
-  if (shot.insert2d) drawInsert2d(g, W, H, shot.insert2d, clamp(tShot / Math.max(0.3, shot.end - shot.start)), t, { color: shot.insert_color, sleeve: shot.sleeve });   // 11/12 insert dessiné plein écran
+  if (shot.insert2d) drawInsert2d(g, W, H, shot.insert2d, clamp(tShot / Math.max(0.3, shot.end - shot.start)), t, { color: shot.insert_color, sleeve: shot.sleeve, ...(shot.insert_opts || {}) });   // 11/12 insert dessiné plein écran
 
   // ambiances plein écran
   if (shot.mood === 'danger' || fs.includes('red_alert')) { g.fillStyle = `rgba(200,0,0,${0.18 + 0.12 * Math.sin(t * 8)})`; g.fillRect(0, 0, W, H); }

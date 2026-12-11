@@ -111,7 +111,7 @@ const G = {
   mouth: [0.3, 0.32, 0.02, -0.3], chest: [0.24, 0.42, -0.04, 0.22], palm: [0.32, 0.3, 0.5, 0.12], fist: [0.34, -0.1, 0.36, -0.52],
   book: [0.26, 0.4, 0.02, 0.36], wipe: [0.3, 0.26, -0.02, -0.4],
   desk: [0.3, 0.34, 0.16, 0.5, 1], clasp: [0.28, 0.36, -0.04, 0.42, 1], palms_low: [0.16, 0.44, 0.36, 0.74], pen: [0.3, 0.36, 0.0, 0.08, 1], give_far: [0.4, 0.12, 0.92, 0.1, 1],
-  pen_up: [0.36, 0.3, 0.06, -0.12, 1], coin_up: [0.4, 0.24, 0.42, -0.1, 1], pen_chest: [0.3, 0.4, -0.08, 0.2, 1], coin_look: [0.38, 0.26, 0.26, -0.18, 1],
+  pen_up: [0.36, 0.3, 0.06, -0.12, 1], coin_up: [0.4, 0.24, 0.42, -0.1, 1], pen_chest: [0.3, 0.4, -0.08, 0.2, 1], coin_look: [0.38, 0.26, 0.26, -0.18, 1], desk_give: [0.3, 0.34, 0.58, 0.62, 1],
 };
 const lerpA = (a, b, k) => a.map((v, i) => i < 4 ? v + (b[i] - v) * k : (k < 0.5 ? a[i] : b[i]));
 const wob = (g, t, f, amp) => [g[0], g[1] + Math.sin(t * f) * amp, g[2] + Math.sin(t * f + 1) * amp * 0.6, g[3] + Math.sin(t * f) * amp, g[4]];
@@ -133,7 +133,11 @@ function gesture(name, t, seed) {
     case 'palms_low': return [wob(G.palms_low, t, 2, 0.01), wob(G.palms_low, t + 0.7, 2, 0.01)];
     case 'pen_hip': return [G.hips, wob(G.pen_up, t, 2, 0.012)];
     case 'pen_coin': return [wob(G.coin_up, t, 2, 0.012), wob(G.pen_up, t + 0.5, 2, 0.012)];
-    case 'pen_chest': return [null, wob(G.pen_chest, t, 2, 0.01)];
+    case 'give_desk': case 'desk_push': return [null, wob(G.desk_give, t, 2, 0.006)];   // TOI 2:23 : main posée sur le bureau de la prof (pièce glissée)
+    case 'point_board': return [wob(G.hips, t + 0.5, 2, 0.008), wob([0.38, 0.32, 0.74, 0.5], t, 2, 0.01)];   // TOI 2:28 : main ouverte vers le tableau, l'autre sur la hanche
+    case 'pen_l': return [wob(G.pen, t, 2, 0.01), null];
+    case 'take_desk': case 'take_coin': return [wob(G.pen, t + 0.5, 2, 0.01), wob(G.desk_give, t, 2, 0.006)];   // la prof prend la pièce sur le bureau, stylo dans l'autre main
+    case 'pen_chest': return [wob([0.22, 0.44, -0.2, 0.34, 1], t + 0.3, 2, 0.008), wob(G.pen_chest, t, 2, 0.01)];   // TOI : bras croisé sous celui qui tient le stylo (la pièce est rangée dans le poing)
     case 'coin_look': return [wob(G.pen_chest, t, 2, 0.01), wob(G.coin_look, t + 0.4, 2, 0.01)];   // regarde la pièce qu'on vient de lui donner
     case 'hips': case 'angry': return [G.hips, G.hips];
     case 'head': case 'panic': return [wob(G.head, t, 9, 0.02), wob(G.head, t + 1, 9, 0.02)];
@@ -323,10 +327,13 @@ export function draw2d(ch, camera, tint) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
     const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying;   // spec.back : forcer la vue de dos (se retourne vers le tableau)
     let turn = ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
-    const mir = LOOK_TOI && (window.SPEC || {}).real ? (!back && turn < -0.12) : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
+    if (ch._mir === undefined || back !== ch._mirBack) { ch._mir = !back && turn < -0.12; ch._mirBack = back; }   // décidé une fois (pas de perso qui se retourne en miroir pendant un travelling)
+    const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; }
-    const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
-    const hs = ch.spec && ch.act !== 'idle' && ch.spec.hold;; const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];   // objet tenu pendant le geste (lâché au repos)
+    const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_desk: [null, 'coin'], desk_push: [null, null], pen_l: ['pen', null], take_desk: ['pen', null], take_coin: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
+    const hs = ch.spec && ch.act !== 'idle' && ch.spec.hold;; const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
+    if (ch._heldAct !== ch.act) { ch._heldPrev = ch._heldCur || held; ch._heldAct = ch.act; }
+    ch._heldCur = held.slice(); if (ch._armT0 !== undefined && ch.act !== 'desk_push' && ch.act !== 'idle' && (ch._lastT ?? ch.t) - ch._armT0 < 0.3 && ch._heldPrev) for (const i of [0, 1]) if (!held[i]) held[i] = ch._heldPrev[i];   // l'objet reste dans la main pendant que le bras bouge (pas de pièce qui disparaît)   // objet tenu pendant le geste (lâché au repos)
     drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
