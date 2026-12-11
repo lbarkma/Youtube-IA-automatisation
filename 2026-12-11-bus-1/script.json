@@ -6,7 +6,7 @@
    "narration": "Dans quarante-sept minutes, ce bus va tomber du pont. Et tu seras dedans.",
    "shots": [
     {
-     "says": "Dans quarante-sept minutes",
+     "says": "Dans quarante-sept",
      "bg": "bridge_crash",
      "framing": "wide",
      "chars": [],
@@ -22,6 +22,23 @@
      "label": "8h15 / PARTIE 1"
     },
     {
+     "says": "minutes",
+     "bg": "bus_stand",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "scared"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h15"
+    },
+    {
      "says": "ce bus va tomber",
      "bg": "bridge_crash",
      "framing": "medium",
@@ -30,6 +47,21 @@
       "splash"
      ],
      "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "8h15"
+    },
+    {
+     "says": "du pont",
+     "bg": "bus",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "windshield_bridge",
+       "place": "big"
+      }
+     ],
+     "camera": "shake",
      "mood": "danger",
      "tag": "8h15"
     },
@@ -76,6 +108,23 @@
      ],
      "camera": "zoom_in",
      "mood": "morning",
+     "tag": "7h28 · 47 MIN"
+    },
+    {
+     "says": "ce souvenir",
+     "bg": "bedroom",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
      "tag": "7h28 · 47 MIN"
     },
     {
