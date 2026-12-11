@@ -9,7 +9,7 @@
   [
    "01",
    "NARR",
-   "Dans cette ville, chaque fois que tu mens, tu rétrécis d'un centimètre. Et tout le monde peut le voir."
+   "Dans cette ville, chaque mensonge te fait rétrécir. Et mon père rétrécit un peu plus chaque jour."
   ],
   [
    "02",
@@ -101,7 +101,8 @@
   [
    "19",
    "NARR",
-   "Sur son bureau, j'ai trouvé une lettre. Licencié, depuis six mois."
+   "Sur son bureau, j'ai trouvé une lettre. Licencié, depuis six mois.",
+   "revelation"
   ],
   [
    "20",
@@ -121,7 +122,8 @@
   [
    "23",
    "NARR",
-   "Le soir de Noël, papa ne faisait plus que la taille d'un crayon. Il tenait à peine debout sur la table."
+   "Le soir de Noël, papa ne faisait plus que la taille d'un crayon. Il tenait à peine debout sur la table.",
+   "emu"
   ],
   [
    "24",
@@ -136,7 +138,8 @@
   [
    "26",
    "NARR",
-   "Alors papa a dit la vérité. Tout. Le travail perdu, l'argent, la peur."
+   "Alors papa a dit la vérité. Tout. Le travail perdu, l'argent, la peur.",
+   "emu"
   ],
   [
    "27",
@@ -147,7 +150,8 @@
   [
    "28",
    "NARR",
-   "Et à chaque vérité, il a grandi. Un centimètre. Dix. Cinquante. Il a cogné le plafond."
+   "Et à chaque vérité, il a grandi. Un centimètre. Dix. Cinquante. Il a cogné le plafond.",
+   "emu"
   ],
   [
    "29",
@@ -162,12 +166,20 @@
   [
    "31",
    "NARR",
-   "Mais en rangeant, j'ai vu Zoé se regarder dans le miroir. Et elle était plus petite. Beaucoup plus petite."
+   "Mais en rangeant, j'ai vu Zoé se regarder dans le miroir. Et elle était plus petite. Beaucoup plus petite.",
+   "revelation"
   ],
   [
    "32",
    "NARR",
    "À ton avis, qu'est-ce qu'elle nous cache ? Dis-le en commentaire."
   ]
- ]
+ ],
+ "reglages": {
+  "NARR": {
+   "stability": 0.3,
+   "style": 0.6,
+   "context": "Il raconte avec passion, la voix vivante et pleine de suspense, comme un conteur captivant :"
+  }
+ }
 }

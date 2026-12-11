@@ -9,7 +9,7 @@
   [
    "01",
    "NARR",
-   "Dans cette ville, on ne vit pas sous le ciel. On vit au fond d'un aquarium géant. Et au-dessus de nous, il y a l'œil."
+   "Dans cette ville, on vit au fond d'un aquarium géant. Et un matin, l'œil qui nous regardait n'est plus venu."
   ],
   [
    "02",
@@ -59,7 +59,8 @@
   [
    "11",
    "NARR",
-   "Elle avait raison. Un matin, à huit heures, l'œil n'est pas venu. Ni le lendemain. Ni la semaine d'après."
+   "Elle avait raison. Un matin, à huit heures, l'œil n'est pas venu. Ni le lendemain. Ni la semaine d'après.",
+   "revelation"
   ],
   [
    "12",
@@ -105,7 +106,8 @@
   [
    "20",
    "NARR",
-   "Dehors, il y avait une chambre d'enfant. Immense. Et sur le lit, un garçon. Malade."
+   "Dehors, il y avait une chambre d'enfant. Immense. Et sur le lit, un garçon. Malade.",
+   "revelation"
   ],
   [
    "21",
@@ -115,7 +117,8 @@
   [
    "22",
    "NARR",
-   "C'était lui, l'œil. Tous les matins, avant l'école, il venait nous regarder. Et il nous dessinait."
+   "C'était lui, l'œil. Tous les matins, avant l'école, il venait nous regarder. Et il nous dessinait.",
+   "revelation"
   ],
   [
    "23",
@@ -141,7 +144,8 @@
   [
    "27",
    "NARR",
-   "Une semaine plus tard, à huit heures pile, l'œil est revenu. Et toute la ville lui a fait coucou. Même Lina."
+   "Une semaine plus tard, à huit heures pile, l'œil est revenu. Et toute la ville lui a fait coucou. Même Lina.",
+   "emu"
   ],
   [
    "28",
@@ -151,12 +155,20 @@
   [
    "29",
    "NARR",
-   "Mais derrière lui, dans le reflet de la fenêtre, on a vu un autre œil. Encore plus grand. Qui le regardait, lui."
+   "Mais derrière lui, dans le reflet de la fenêtre, on a vu un autre œil. Encore plus grand. Qui le regardait, lui.",
+   "revelation"
   ],
   [
    "30",
    "NARR",
    "Et toi, tu crois qu'on est observés ? Dis-le en commentaire."
   ]
- ]
+ ],
+ "reglages": {
+  "NARR": {
+   "stability": 0.3,
+   "style": 0.6,
+   "context": "Il raconte avec passion, la voix vivante et pleine de suspense, comme un conteur captivant :"
+  }
+ }
 }

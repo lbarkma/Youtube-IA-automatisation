@@ -4,6 +4,8 @@ Usage : python scripts/voix_lignes.py assets/roblox/<dossier>/lignes.json
 Chaque ligne : [id, perso, texte] ou [id, perso, texte, émotion] (clé de etsi.voice.EMOTIONS : triste, peur…).
 Écrit <dossier>/voix/<id>.mp3 et <dossier>/voix/timings.json (mots, débuts/fins en secondes, durée par ligne).
 Les lignes déjà générées sont sautées (aucun crédit dépensé deux fois).
+Option « reglages » : {perso: {stability, style, speed}} appliqué à toutes ses lignes (ex. narrateur plus expressif) ;
+l'émotion d'une ligne passe par-dessus. Le « context » de l'émotion est donné en previous_text pour guider l'intonation.
 """
 from __future__ import annotations
 
@@ -28,12 +30,18 @@ def main(path: str) -> None:
     voice = ElevenLabsVoice(load_config())
     lignes = spec["lignes"]
     for i, (lid, who, text, *rest) in enumerate(lignes):
-        emo = EMOTIONS.get(rest[0]) if rest else None
+        emo = dict((spec.get("reglages") or {}).get(who) or {})
+        if rest and rest[0] in EMOTIONS:
+            emo.update(EMOTIONS[rest[0]])
+        c = emo.pop("context", None)
+        ctx = c.get("fr", "") if isinstance(c, dict) else (c or "")
         mp3 = out / f"{lid}.mp3"
         if lid in timings and mp3.exists():
             continue
         prev = " ".join(l[2] for l in lignes[max(0, i - 2):i] if l[1] == who)
-        seg = voice.synthesize(text, mp3, previous_text=prev, voice_id=spec["voix"][who], emotion=emo)
+        if ctx:
+            prev = (prev + " " + ctx).strip()
+        seg = voice.synthesize(text, mp3, previous_text=prev, voice_id=spec["voix"][who], emotion=emo or None)
         timings[lid] = {"perso": who, "texte": text, "duree": seg.duration,
                         "mots": [{"mot": w.word, "debut": w.start, "fin": w.end} for w in seg.words]}
         print(f"{lid} {who} {seg.duration:.2f}s")

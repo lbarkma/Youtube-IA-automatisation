@@ -151,6 +151,15 @@ EMOTIONS = {
               "context": {"fr": "Elle dit d'une voix glaciale, sèche, pleine de mépris :", "en": "She says in an icy, curt voice, full of contempt:"}},
     "brise": {"stability": 0.5, "style": 0.2, "speed": 0.92,
               "context": {"fr": "Il dit, épuisé, la voix brisée, au bord des larmes :", "en": "He says, exhausted, his voice breaking, close to tears:"}},
+    # Absurville (Bryan 11/12 : « garder Hugo, plus expressif ») : conteur vivant, suspense avant les révélations.
+    "conteur": {"stability": 0.3, "style": 0.6, "speed": 1.0,
+                "context": {"fr": "Il raconte avec passion, la voix vivante et pleine de suspense, comme un conteur captivant :",
+                            "en": "He tells the story with passion, lively and full of suspense:"}},
+    "revelation": {"stability": 0.32, "style": 0.65, "speed": 0.9,
+                   "context": {"fr": "Il ralentit et baisse la voix, plein de suspense, avant la révélation :",
+                               "en": "He slows down and lowers his voice, full of suspense, before the reveal:"}},
+    "emu": {"stability": 0.4, "style": 0.5, "speed": 0.92,
+            "context": {"fr": "Il dit, ému, la gorge serrée :", "en": "He says, moved, his throat tight:"}},
     "amer": {"stability": 0.45, "style": 0.35, "speed": 0.95,
              "context": {"fr": "Il lâche avec un petit rire amer, plein de colère :", "en": "He scoffs with a bitter laugh, full of anger:"}},
 }

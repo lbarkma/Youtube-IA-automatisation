@@ -34,5 +34,12 @@
    "NARR",
    "Dans cette ville, on vit au fond d'un aquarium géant. Et un matin, l'œil qui nous regardait n'est plus venu."
   ]
- ]
+ ],
+ "reglages": {
+  "NARR": {
+   "stability": 0.3,
+   "style": 0.6,
+   "context": "Il raconte avec passion, la voix vivante et pleine de suspense, comme un conteur captivant :"
+  }
+ }
 }
