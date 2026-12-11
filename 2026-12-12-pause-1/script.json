@@ -1,0 +1,616 @@
+{
+ "question": "Et si tu pouvais mettre le monde sur pause… mais quelqu'un bouge encore ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Une voiture fonce sur ta petite sœur. Tu claques des doigts. Et le monde s'arrête.",
+   "shots": [
+    {
+     "says": "Une voiture fonce",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "sedan",
+       "place": "behind"
+      }
+     ],
+     "sfx": [
+      "horn"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "label": "PAUSE"
+    },
+    {
+     "says": "ta petite sœur",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "scared"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger"
+    },
+    {
+     "says": "Tu claques des doigts",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "snap"
+      }
+     ],
+     "fx": [
+      "snap"
+     ],
+     "sfx": [
+      "snap"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger"
+    },
+    {
+     "says": "le monde",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "sedan",
+       "place": "behind"
+      }
+     ],
+     "fx": [
+      "freeze"
+     ],
+     "sfx": [
+      "freeze"
+     ],
+     "camera": "zoom_in",
+     "mood": "frozen",
+     "tag": "PAUSE"
+    },
+    {
+     "says": "s'arrête",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [],
+     "items": [
+      {
+       "name": "ball",
+       "place": "pop"
+      },
+      {
+       "name": "bird",
+       "place": "float"
+      }
+     ],
+     "fx": [
+      "freeze"
+     ],
+     "camera": "pan_right",
+     "mood": "frozen",
+     "tag": "PAUSE"
+    }
+   ],
+   "keywords": [
+    "voiture",
+    "petite sœur",
+    "s'arrête"
+   ]
+  },
+  {
+   "narration": "Tu as soixante secondes. Après, tout repart.",
+   "shots": [
+    {
+     "says": "soixante secondes",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "left"
+      },
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "freeze"
+     ],
+     "mood": "frozen",
+     "tag": "PAUSE · 60 s",
+     "focus": 0
+    },
+    {
+     "says": "tout repart",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "nervous"
+      }
+     ],
+     "sfx": [
+      "tick"
+     ],
+     "camera": "zoom_in",
+     "mood": "frozen",
+     "tag": "PAUSE · 58 s"
+    }
+   ],
+   "keywords": [
+    "soixante secondes",
+    "repart"
+   ]
+  },
+  {
+   "narration": "Tu portes Lila sur le trottoir. Cinquante secondes.",
+   "shots": [
+    {
+     "says": "Tu portes Lila",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "walk",
+       "pos": "center",
+       "holding": "sister_back"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "frozen",
+     "tag": "PAUSE · 52 s"
+    },
+    {
+     "says": "Cinquante secondes",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "tired",
+       "pos": "left"
+      },
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "tick"
+     ],
+     "mood": "frozen",
+     "tag": "PAUSE · 50 s",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "Lila",
+    "cinquante"
+   ]
+  },
+  {
+   "narration": "Et là, tu entends des pas. Quelqu'un marche. Dans un monde où rien ne bouge.",
+   "shots": [
+    {
+     "says": "tu entends des pas",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "sfx": [
+      "footsteps"
+     ],
+     "camera": "shake",
+     "mood": "frozen",
+     "tag": "PAUSE · 44 s"
+    },
+    {
+     "says": "Quelqu'un marche",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "walk",
+       "pos": "right"
+      },
+      {
+       "role": "boy",
+       "action": "idle",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "idle",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "footsteps"
+     ],
+     "camera": "pan_right",
+     "mood": "frozen",
+     "tag": "PAUSE · 42 s"
+    },
+    {
+     "says": "rien ne bouge",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "walk",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "footsteps"
+     ],
+     "camera": "zoom_in",
+     "mood": "frozen",
+     "tag": "PAUSE · 40 s"
+    }
+   ],
+   "keywords": [
+    "des pas",
+    "marche",
+    "rien ne bouge"
+   ]
+  },
+  {
+   "narration": "« [H:menace] Enfin. Je savais que tu viendrais la sauver. »",
+   "shots": [
+    {
+     "says": "Enfin",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "smile"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "frozen",
+     "tag": "PAUSE · 36 s"
+    },
+    {
+     "says": "tu viendrais la sauver",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "stranger",
+       "action": "smile",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "frozen",
+     "tag": "PAUSE · 34 s",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "Enfin",
+    "sauver"
+   ]
+  },
+  {
+   "narration": "Tu regardes la voiture. Le siège conducteur est vide. C'est lui qui conduisait. Il a foncé sur Lila exprès, pour voir qui figerait le temps.",
+   "shots": [
+    {
+     "says": "Tu regardes la voiture",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "sedan",
+       "place": "behind"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "frozen",
+     "tag": "PAUSE · 30 s"
+    },
+    {
+     "says": "Le siège conducteur est vide",
+     "bg": "car",
+     "framing": "wide",
+     "chars": [],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in",
+     "mood": "frozen",
+     "tag": "PAUSE · 28 s"
+    },
+    {
+     "says": "C'est lui qui conduisait",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "shock_rays"
+     ],
+     "sfx": [
+      "boom"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "PAUSE · 26 s"
+    },
+    {
+     "says": "exprès",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "smile"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "PAUSE · 22 s"
+    },
+    {
+     "says": "qui figerait le temps",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "right"
+      },
+      {
+       "role": "stranger",
+       "action": "arms_crossed",
+       "pos": "left"
+      }
+     ],
+     "mood": "frozen",
+     "tag": "PAUSE · 20 s"
+    }
+   ],
+   "keywords": [
+    "voiture",
+    "vide",
+    "conduisait",
+    "exprès"
+   ]
+  },
+  {
+   "narration": "« [H:menace] Moi aussi, je peux le faire. Mais il ne peut y en avoir qu'un. »",
+   "shots": [
+    {
+     "says": "Moi aussi",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "snap"
+      }
+     ],
+     "fx": [
+      "snap",
+      "lightning"
+     ],
+     "sfx": [
+      "snap"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "PAUSE · 14 s"
+    },
+    {
+     "says": "il ne peut y en avoir qu'un",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "stranger",
+       "action": "fist",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "lightning"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "PAUSE · 12 s",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "Moi aussi",
+    "qu'un"
+   ]
+  },
+  {
+   "narration": "Tu fais quoi ? A : tu relances le monde et tu cours avec Lila. B : tu restes et tu l'affrontes dans le temps figé. Dis-le en commentaire.",
+   "shots": [
+    {
+     "says": "Tu fais quoi",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "thought": "?",
+     "sfx": [
+      "tick"
+     ],
+     "camera": "zoom_in",
+     "mood": "frozen",
+     "tag": "PAUSE · 5 s"
+    },
+    {
+     "says": "A : tu relances le monde",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run",
+       "pos": "left",
+       "holding": "sister_back"
+      }
+     ],
+     "fx": [
+      "unfreeze"
+     ],
+     "camera": "pan_left",
+     "mood": "day",
+     "tag": "A"
+    },
+    {
+     "says": "B : tu restes",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "fist",
+       "pos": "left"
+      },
+      {
+       "role": "stranger",
+       "action": "fist",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "lightning"
+     ],
+     "mood": "frozen",
+     "tag": "B",
+     "focus": 0
+    },
+    {
+     "says": "Dis-le en commentaire",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "strong",
+       "pos": "left"
+      },
+      {
+       "role": "stranger",
+       "action": "arms_crossed",
+       "pos": "right"
+      }
+     ],
+     "label": "A : COURIR / B : L'AFFRONTER",
+     "mood": "frozen",
+     "tag": "PAUSE · 3 s",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "relances",
+    "affrontes",
+    "commentaire"
+   ]
+  }
+ ],
+ "youtube_title": "Tu as mis le monde sur pause… mais lui bouge encore",
+ "youtube_description": "A : tu relances le monde et tu cours avec Lila. B : tu restes et tu l'affrontes dans le temps figé. Ton choix en commentaire décide de la suite.\n\n#histoire #animation #pov",
+ "tags": [
+  "histoire",
+  "pov",
+  "animation",
+  "pause",
+  "figer le temps",
+  "pouvoir",
+  "et si",
+  "famille",
+  "ifstorm"
+ ],
+ "short_title": "Tu as mis le monde sur pause… mais lui bouge encore 😨 #Shorts",
+ "thumbnail_text": "PAUSE",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded frozen street, blue tint, no text.",
+ "thumbnail_other_label": "",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "street",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "hero",
+    "action": "snap"
+   }
+  ],
+  "mood": "frozen"
+ },
+ "next_episode_teaser": "ton choix : courir ou l'affronter"
+}
