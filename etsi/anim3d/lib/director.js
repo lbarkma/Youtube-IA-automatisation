@@ -351,6 +351,7 @@ function animate(B, t) {
   chars.forEach((ch, i) => {
     let action = ch.action; const mv = ch.spec.move || '';
     if (Array.isArray(ch.spec.seq)) for (const [at, a] of ch.spec.seq) if (tShot >= at) action = a;   // 11/12 enchaînement de poses dans le plan [[t, action], …]
+    let exprNow = null; if (Array.isArray(ch.spec.faces)) for (const [at, e] of ch.spec.faces) if (tShot >= at) exprNow = e;   // frise d'expressions [[t, expr], …]
     if (shot.framing === 'insert' && ch.held && !items.length && ['idle', 'talk', 'shrug', 'point'].includes(action)) action = 'phone';   // montrer l'objet tenu
     let p = ch.base.clone(); let yaw = ch.yaw;
     const W = info.small ? 1.2 : 3.2;
@@ -363,7 +364,7 @@ function animate(B, t) {
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
-    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
+    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { expr: exprNow, u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12 }); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
     if (isLying(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit
@@ -415,10 +416,15 @@ window.render = function (t) {
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
   if (CONTINUITY) {   // 11/12 calibrage TOI : pas de grosse tête floue collée à l'objectif ; shot.hide = rôles hors champ voulu
-    const fr = built.shot.framing || 'wide', hide = built.shot.hide || [], fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
-    for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue;
-      const h = headPos(c), d = h.clone().sub(camera.position), z = d.dot(fwd);
-      c.root.visible = !(c.spec && hide.includes(c.spec.role)) && (c === built.focus || fr === 'pov' || fr === 'insert' || !(z > -0.2 && z < (built.shot.near_cull ?? 1.15))); } }
+    // décidé UNE fois pour tout le plan (début et fin du mouvement de caméra) : personne n'apparaît ni ne disparaît en plein plan.
+    // Seuls les figurants et les persos ajoutés par la continuité peuvent être écartés, jamais les persos cités dans le plan.
+    const sh = built.shot, fr = sh.framing || 'wide', hide = sh.hide || [];
+    if (!built.cull) { built.cull = new Set(); const fwd = new THREE.Vector3();
+      if (fr !== 'pov' && fr !== 'insert') for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);
+        for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov || c === built.focus || !(c.spec && (c.spec._cast || c.spec.extra))) continue;
+          const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c); } }
+      animate(built, t); cameraFor(built, t, u); }
+    for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint);
     for (const e of built.extras || []) draw2d(e, camera, tint); }

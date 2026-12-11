@@ -1,6 +1,7 @@
 // Calque 2D au-dessus de la 3D : sous-titres, titre, cartons (big/label/tag), bulles de pensée, effets (fx).
 import { clamp, ease, easeBack, rnd, tr } from './core.js';
 import { drawPovHands } from './toi2d.js';
+import { drawInsert2d } from './inserts2d.js';
 
 const FONT = 'Montserrat, DejaVu Sans, sans-serif';
 // bulles de pensée : mots-clés (souvent écrits en anglais par le script) → émoji, sinon le texte en majuscules
@@ -37,6 +38,7 @@ export function drawOverlay(O, ctx) {
   const S = P ? W / 1080 * 1.5 : H / 1080;
   const fs = shot.fx || [];
   const focus = ctx.focusScreen;
+  if (shot.insert2d) drawInsert2d(g, W, H, shot.insert2d, clamp(tShot / Math.max(0.3, shot.end - shot.start)), t, { color: shot.insert_color, sleeve: shot.sleeve });   // 11/12 insert dessiné plein écran
 
   // ambiances plein écran
   if (shot.mood === 'danger' || fs.includes('red_alert')) { g.fillStyle = `rgba(200,0,0,${0.18 + 0.12 * Math.sin(t * 8)})`; g.fillRect(0, 0, W, H); }

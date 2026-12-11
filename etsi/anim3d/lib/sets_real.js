@@ -115,7 +115,7 @@ export const SETS_REAL = {
     [['table', 2.7, 1.55], ['map', 3.45, 1.55]].forEach(([k, x, y], i) => plane(back, 0.6, 0.84, std(posterTex(k, i)), [x, y, 0.012]));
     // bureau du prof + ordi + plante
     model(g, 'metal_office_desk', { pos: [-2.2, 0, 3.35], rotY: 0, h: 0.76 });
-    model(g, 'classic_laptop', { pos: [-2.0, 0.77, 3.3], rotY: -Math.PI * 0.1 });
+    // (11/12 plus d'ordinateur sur le bureau de la prof : il cachait l'échange de la pièce)
     model(g, 'binder_notebook', { pos: [-2.6, 0.77, 3.25] });
     model(g, 'potted_plant_01', { pos: [-4.1, 0, 3.8], h: 1.1 });
     // côté droit : étagères de livres, liège, poubelle, cartons

@@ -9,7 +9,8 @@ import { drawTOI, extraOutfit, toiHeadY } from './toi2d.js';
 const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI (toi2d.js)
 
 const SU = 0.00216;   // mètres par unité de dessin : 1000 unités = 2,16 m (semelles à y = 975)
-const CARD = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();   // semelles à y = 0
+const PAD = 120;   // 11/12 marge de chaque côté du dessin : un bras tendu (donner une pièce) n'est plus coupé au bord de la carte
+const CARD = (() => { const g = new THREE.PlaneGeometry((600 + 2 * PAD) * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();   // semelles à y = 0
 const K = 1.0;        // résolution du dessin (600 × 1000 px)
 
 // tenues : d'après ROLES (couleurs, coiffure, accessoires de la série), avec quelques détails dessinés en plus.
@@ -110,7 +111,7 @@ const G = {
   mouth: [0.3, 0.32, 0.02, -0.3], chest: [0.24, 0.42, -0.04, 0.22], palm: [0.32, 0.3, 0.5, 0.12], fist: [0.34, -0.1, 0.36, -0.52],
   book: [0.26, 0.4, 0.02, 0.36], wipe: [0.3, 0.26, -0.02, -0.4],
   desk: [0.3, 0.34, 0.16, 0.5, 1], clasp: [0.28, 0.36, -0.04, 0.42, 1], palms_low: [0.16, 0.44, 0.36, 0.74], pen: [0.3, 0.36, 0.0, 0.08, 1], give_far: [0.4, 0.12, 0.92, 0.1, 1],
-  pen_up: [0.36, 0.3, 0.06, -0.12, 1], coin_up: [0.4, 0.24, 0.42, -0.1, 1], pen_chest: [0.3, 0.4, -0.08, 0.2, 1],
+  pen_up: [0.36, 0.3, 0.06, -0.12, 1], coin_up: [0.4, 0.24, 0.42, -0.1, 1], pen_chest: [0.3, 0.4, -0.08, 0.2, 1], coin_look: [0.38, 0.26, 0.26, -0.18, 1],
 };
 const lerpA = (a, b, k) => a.map((v, i) => i < 4 ? v + (b[i] - v) * k : (k < 0.5 ? a[i] : b[i]));
 const wob = (g, t, f, amp) => [g[0], g[1] + Math.sin(t * f) * amp, g[2] + Math.sin(t * f + 1) * amp * 0.6, g[3] + Math.sin(t * f) * amp, g[4]];
@@ -133,6 +134,7 @@ function gesture(name, t, seed) {
     case 'pen_hip': return [G.hips, wob(G.pen_up, t, 2, 0.012)];
     case 'pen_coin': return [wob(G.coin_up, t, 2, 0.012), wob(G.pen_up, t + 0.5, 2, 0.012)];
     case 'pen_chest': return [null, wob(G.pen_chest, t, 2, 0.01)];
+    case 'coin_look': return [wob(G.pen_chest, t, 2, 0.01), wob(G.coin_look, t + 0.4, 2, 0.01)];   // regarde la pièce qu'on vient de lui donner
     case 'hips': case 'angry': return [G.hips, G.hips];
     case 'head': case 'panic': return [wob(G.head, t, 9, 0.02), wob(G.head, t + 1, 9, 0.02)];
     case 'shock': return [G.cheek, G.cheek];
@@ -165,6 +167,7 @@ function gesture(name, t, seed) {
     case 'sit_fire': case 'crouch': return [G.warm, G.warm];
     case 'blow_fire': return [[0.24, 0.3, 0.05, 0.12, 1], [0.24, 0.3, 0.05, 0.12, 1]];
     case 'write_ground': return [null, [0.32, 0.4, 0.5, 0.7 + Math.sin(t * 6) * 0.04]];
+    case 'write_board': return [null, [0.44, -0.06, 0.34 + Math.sin(t * 7) * 0.06, -0.46 + Math.sin(t * 11) * 0.03, 1]];   // écrit au tableau (bras levé, petits mouvements)
     case 'hold_hands_walk': return [null, [0.2, 0.45, 0.42, 0.72]];
     case 'wave': return null;
     case 'tired': return [G.hang, G.hang];
@@ -241,9 +244,15 @@ export function makeChar2d(spec, idx) {
   const seed = 3 + idx * 7 + role.length * 13 + (spec.extraSeed || 0) * 101;
   const { o, x, R } = spec.extra ? { ...extraOutfit(seed), R: {} } : outfitOf(role);
   const root = new THREE.Group(); root.name = 'char2d:' + role;
-  const cv = document.createElement('canvas'); cv.width = 600 * K; cv.height = 1000 * K;
+  const cv = document.createElement('canvas'); cv.width = (600 + 2 * PAD) * K; cv.height = 1000 * K;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+  // 11/12 la carte 2D se comporte comme une figurine plate à sa position : une seule profondeur (celle du corps) pour toute la carte,
+  // donc plus de bras / jambes / corps tranchés par une table ou un bureau quand la caméra est de côté
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = 'varying float vSprZ;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  { vec4 sc = projectionMatrix * modelViewMatrix * vec4(0.0, 0.75, 0.0, 1.0); vSprZ = sc.z / sc.w; }');
+    sh.fragmentShader = 'varying float vSprZ;\n' + sh.fragmentShader.replace(/}\s*$/, '  gl_FragDepth = clamp(vSprZ * 0.5 + 0.5, 0.0, 1.0);\n}');
+  };
   mat.userData.outlineParameters = { visible: false };
   const card = new THREE.Mesh(CARD, mat); card.userData.card = true; card.renderOrder = 1; root.add(card);
   // repères pour director.js : tête (cadrage) et mains (objets tenus)
@@ -260,10 +269,27 @@ export function makeChar2d(spec, idx) {
 export function pose2d(ch, action, t, opts = {}) {
   if (ch.passenger) { if (action === 'idle' || action === 'walk' || action === 'carry') action = 'carry_back'; pose2d(ch.passenger, 'carried', t + 0.7); }
   const P = ch.P = look(action, t, ch.seed); ch.t = t; ch.act = action;
-  if (ch.spec && ch.spec.expr) P.expr = ch.spec.expr;   // 11/12 visage imposé par le plan (smug, calm, content…)
   const gname = ch.gesture || (action === 'sit_talk' ? 'talk' : action);
   P.arms = gesture(gname, t, ch.seed);
   if (P.arms && gname !== 'wave') P.wave = undefined;
+  // 11/12 visage vivant (TOI) : expression imposée par le plan (ou sa frise « faces »), transition douce, coups d'œil et sourcils qui bougent
+  if (opts.expr) P.expr = opts.expr; else if (ch.spec && ch.spec.expr) P.expr = ch.spec.expr;
+  const jump = ch._lastT === undefined || t < ch._lastT || t - ch._lastT > 0.12; ch._lastT = t;   // image isolée (aperçu) : pas de transition
+  if (jump) { ch._exprPrev = null; ch._armLast = null; }
+  if (ch._expr !== P.expr || t < (ch._exprT0 ?? -1)) { ch._exprPrev = ch._expr; ch._expr = P.expr; ch._exprT0 = t; }
+  P.exprPrev = ch._exprPrev; P.exprK = Math.min(1, (t - ch._exprT0) / 0.22);
+  if (LOOK_TOI && !P.sleep) { const gi = Math.floor((t + ch.seed * 0.37) / 1.15), r1 = Math.sin(gi * 12.9898 + ch.seed) * 43758.5453 % 1;
+    P.look = (P.look || 0) + (Math.abs(r1) > 0.55 ? (r1 > 0 ? 0.45 : -0.45) : 0);
+    const bl = Math.sin(t * 0.83 + ch.seed * 1.7); if (bl > 0.9) P.browLift = -7 * (bl - 0.9) / 0.1; }
+  // transition des bras d'une pose à l'autre (~0,28 s) au lieu d'un saut
+  if (LOOK_TOI && P.wave === undefined) {
+    const sitM = (opts.seated || SITTING.has(action)) && action !== 'walk' && action !== 'run';
+    const DEF = sitM ? [0.16, 0.42, 0.3, 0.72, 0] : [0.14, 0.46, 0.17, 0.88, 0];
+    let cur = [0, 1].map(i => (P.arms && P.arms[i]) ? P.arms[i].slice() : DEF.slice());
+    if (ch._armKey !== gname || t < (ch._armT0 ?? -1)) { ch._armFrom = ch._armLast && t >= (ch._armT0 ?? -1) ? ch._armLast : null; ch._armT0 = t; ch._armKey = gname; }
+    const kb = Math.min(1, (t - ch._armT0) / 0.28), e = kb * kb * (3 - 2 * kb);
+    if (ch._armFrom && kb < 1) cur = cur.map((c, i) => c.map((v, j) => j < 4 ? ch._armFrom[i][j] + (v - ch._armFrom[i][j]) * e : (e < 0.5 ? ch._armFrom[i][j] : v)));
+    P.arms = cur; ch._armLast = cur; }
   if (ch.held) { ch.held.visible = !P.phone; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
@@ -292,14 +318,14 @@ export function draw2d(ch, camera, tint) {
   let rel = ch.root.rotation.y - a; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
   const facing = rel > 0.3 ? 1 : rel < -0.3 ? -1 : 0;
   const P = ch.P, g = ch.cv.getContext('2d');
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, 0, 0);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, PAD * K, 0);
   if (LOOK_TOI) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
     const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying;   // spec.back : forcer la vue de dos (se retourne vers le tableau)
     let turn = ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
-    const mir = !back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act);   // geste d'un seul bras : du côté où il regarde
+    const mir = LOOK_TOI && (window.SPEC || {}).real ? (!back && turn < -0.12) : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; }
-    const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], give_far: [null, null] }[ch.act] || [null, null];
+    const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
     const hs = ch.spec && ch.act !== 'idle' && ch.spec.hold;; const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];   // objet tenu pendant le geste (lâché au repos)
     drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,

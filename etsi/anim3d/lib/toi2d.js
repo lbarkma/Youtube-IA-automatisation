@@ -185,7 +185,7 @@ function hairFront(g, H, hc, col, style, x, seed, facing) {
  * o : tenue (outfitOf de chars2d), x : détails, P : pose (look() de chars2d), opts : { facing, blink, t, seed, armPose, onArms, white, hairStyle, hoodie }
  */
 // 11/12 gant blanc à 4 doigts façon TOI (paume + 3 doigts visibles + pouce, poignet à revers), orienté dans l'axe de l'avant-bras
-function glove(g, hx, hy, elbow, side, S, col, fist, held) {
+export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   const ang = Math.atan2(hy - elbow[1], hx - elbow[0]);
   g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2); const k = S * 1.4;
   const shade = mul(col, 0.86);
@@ -206,8 +206,8 @@ function glove(g, hx, hy, elbow, side, S, col, fist, held) {
     g.save(); g.translate(0, 10 * k); g.rotate(-side * 1.15); shape(g, c => rrect(c, -5 * k, -62 * k, 5 * k, 40 * k, 4 * k), '#f08ab0', 4);
     shape(g, c => { c.moveTo(-5 * k, 40 * k); c.lineTo(5 * k, 40 * k); c.lineTo(0, 54 * k); c.closePath(); }, '#e8b84a', 4); g.restore(); }
   if (held === 'coin') {   // pièce de 1 € entre les doigts
-    ell(g, 0, 40 * k, 19 * k, 19 * k, '#e8b84a', 5); ell(g, 0, 40 * k, 12 * k, 12 * k, '#d8dce6', 0);
-    g.save(); g.fillStyle = '#2a2a3a'; g.font = `900 ${14 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1', 0, 41 * k); g.restore(); }
+    ell(g, 0, 44 * k, 27 * k, 27 * k, '#f2c14a', 6); ell(g, 0, 44 * k, 17 * k, 17 * k, '#dfe3ec', 0);
+    g.save(); g.fillStyle = '#2a2a3a'; g.font = `900 ${20 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1', 0, 45 * k); g.restore(); }
   // pouce
   g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
   shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6); g.restore();
@@ -339,7 +339,11 @@ export function drawTOI(g, o, x, P, opts) {
   }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
   // visage
-  const F = FACES[P.expr] || FACES.neutral;
+  let F = FACES[P.expr] || FACES.neutral;
+  if (P.exprPrev && P.exprK < 1) {   // 11/12 transition douce d'une expression à l'autre (paupières et sourcils glissent)
+    const F0 = FACES[P.exprPrev] || FACES.neutral, k = P.exprK, L = (a, b) => a + (b - a) * k;
+    F = { ...(k < 0.5 ? F0 : F), lid: L(F0.lid, F.lid), brow: [L(F0.brow[0], F.brow[0]), L(F0.brow[1], F.brow[1])] }; }
+  if (P.browLift) F = { ...F, brow: [F.brow[0] + P.browLift, F.brow[1] + P.browLift * 1.3] };   // sourcils qui se lèvent un instant (vie du visage)
   const lid = Math.max(F.lid, opts.blink ? 1 : 0, P.sleep ? 1 : 0);
   const turn = opts.turn ?? facing * 0.6, at = Math.min(1, Math.abs(turn)), ts = Math.sign(turn);   // 11/12 tête de 3/4 continue (TOI : visage décalé, œil lointain écrasé)
   const fx = H.cx + Math.sign(turn) * Math.min(1.3, at) * rxH * 0.42, ey = hc + 4, look = (P.look || 0) + turn * 0.7;
