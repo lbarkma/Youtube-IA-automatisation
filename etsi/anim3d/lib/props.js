@@ -10,6 +10,7 @@ import { PROPS_FOREST, PROP_ALIASES_FOREST } from './props_forest.js';
 import { PROPS_MONSTRE, PROP_ALIASES_MONSTRE } from './props_monstre.js';
 import { PROPS_MONSTRE_FILM, PROP_ALIASES_MONSTRE_FILM } from './props_monstre_film.js';
 import { PROPS_FOREST_EXTRA, PROP_ALIASES_FOREST_EXTRA } from './props_forest_extra.js';
+import { PROPS_QI, PROP_ALIASES_QI } from './props_qi.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -185,6 +186,7 @@ Object.assign(PROPS, PROPS_FOREST); Object.assign(PROP_ALIASES, PROP_ALIASES_FOR
 Object.assign(PROPS, PROPS_MONSTRE); Object.assign(PROP_ALIASES, PROP_ALIASES_MONSTRE);   // « Le monstre » P3 (02/12)
 Object.assign(PROPS, PROPS_MONSTRE_FILM); Object.assign(PROP_ALIASES, PROP_ALIASES_MONSTRE_FILM);   // vidéo longue « Le monstre » (06/12)
 Object.assign(PROPS, PROPS_FOREST_EXTRA); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST_EXTRA);   // vidéo longue « perdus dans la forêt » (03/12)
+Object.assign(PROPS, PROPS_QI); Object.assign(PROP_ALIASES, PROP_ALIASES_QI);   // série « QI infini » (09/12)
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */
 export function makeProp(name, label = '') {
