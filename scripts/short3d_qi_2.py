@@ -29,6 +29,7 @@ SMS = lambda txt, hr: {"name": "phone_sms", "place": "big", "label": f"Numéro i
 scenes = [
     ("Tu t'es réveillé ce matin avec un QI infini. Quelqu'un a fait exploser ta maison. Et il sait que tu es vivant.", [
         S("Tu t'es réveillé", "house_across", "insert", [], items=[BIG("house_burning")], fx=["fire", "flash"], sfx=["boom"], camera="shake", mood="danger", label="QI : ∞ / PARTIE 2"),
+        S("ce matin", "front_door", "closeup", [ME("scared")], fx=["fire", "sweat"], camera="shake", mood="danger", tag="QI ∞ · 7h43"),
         S("un QI infini", "house_across", "closeup", [ME("shock")], fx=["math"], camera="zoom_in", mood="night", tag="QI ∞ · 7h43"),
         S("Quelqu'un a fait exploser", "front_door", "wide", [MOM("hug", pos="center"), LILA("scared", pos="right"), ME("scared", pos="left")], fx=["fire"], camera="pan_right", mood="danger", tag="QI ∞ · 7h43", focus=2),
         S("ta maison", "house_across", "insert", [], items=[BIG("house_burning")], fx=["fire"], camera="zoom_in", mood="danger", tag="QI ∞ · 7h43"),
