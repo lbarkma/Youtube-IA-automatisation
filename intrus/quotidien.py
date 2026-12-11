@@ -23,7 +23,7 @@ from pathlib import Path
 HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
 CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  # Odd Hunt (@OddHuntDaily)
-SLOTS_UTC = (11, 17)    # 12 h et 18 h à Paris (heure d'hiver) ; 18 h = midi sur la côte Est des États-Unis
+SLOTS_UTC = (11, 14, 17)  # 12 h, 15 h et 18 h à Paris (heure d'hiver), 3/jour depuis le 11/12 ; 18 h = midi sur la côte Est des États-Unis
 # Test « cahier résolu au feutre » (choix de Bryan le 09/12) : 3e Short à 15 h Paris pendant 5 jours.
 CAHIER_SLOT_UTC = 14
 CAHIER_DAYS = (dt.date(2026, 12, 9), dt.date(2026, 12, 10))  # inclus ; arrêté le 10/12 (262 et 926 vues vs 2,5-6,5 k en classique)
@@ -57,7 +57,8 @@ CAHIER_TITLES = [
 
 
 def theme_for(now: dt.datetime) -> str:
-    if current_slot(now) == CAHIER_SLOT_UTC and CAHIER_SLOT_UTC in slots_for(now.date()):
+    in_test = CAHIER_DAYS[0] <= now.date() <= CAHIER_DAYS[1]
+    if in_test and current_slot(now) == CAHIER_SLOT_UTC:
         return "cahier"
     in_season = NOEL_DAYS[0] <= now.date() <= NOEL_DAYS[1]
     return "noel" if in_season and current_slot(now) == NOEL_SLOT_UTC else ""
@@ -78,7 +79,7 @@ def save_history(h: dict) -> None:
 
 def slots_for(day: dt.date) -> tuple[int, ...]:
     if CAHIER_DAYS[0] <= day <= CAHIER_DAYS[1]:
-        return tuple(sorted(SLOTS_UTC + (CAHIER_SLOT_UTC,)))
+        return tuple(sorted(set(SLOTS_UTC + (CAHIER_SLOT_UTC,))))
     return SLOTS_UTC
 
 
