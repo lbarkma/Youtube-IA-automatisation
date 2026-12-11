@@ -304,7 +304,7 @@ function cameraFor(B, t, u) {
   if (shot.cam_pos) { pos = V(...shot.cam_pos); if (shot.cam_look) target = V(...shot.cam_look); if (shot.cam_fov) fov = shot.cam_fov; }
   // personne ne bouche le sujet : si une tête est entre la caméra et le sujet (ou collée à l'objectif), on décale l'angle
   if (CONTINUITY && framing !== 'pov' && framing !== 'over_shoulder' && focus && !shot.cam_pos) {
-    const all = [...chars, ...(B.extras || [])].filter(c => c !== focus && !c.pov && c.root.visible !== false);
+    const all = [...chars, ...(B.extras || [])].filter(c => c !== focus && !c.pov && !(B.cull && B.cull.has(c)) && !(c.spec && (shot.hide || []).includes(c.spec.role)));   // 11/12 : pas l'état visible du plan d'avant (sinon la 1re image du plan a une autre caméra)
     const blocked = (p) => all.some(c => { const h = headPos(c), seg = target.clone().sub(p), L = seg.length(); seg.normalize();
       const k = h.clone().sub(p).dot(seg); if (k < 0.05 || k > L - 0.45) return false;
       const lat = h.clone().sub(p).sub(seg.clone().multiplyScalar(k)).length(); return lat < 0.3 * c.scale + 0.12 || p.distanceTo(h) < 0.75; });
