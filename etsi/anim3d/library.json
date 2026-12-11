@@ -48,7 +48,8 @@
   "schoolyard_toi",
   "cafeteria_toi",
   "teen_bedroom_toi",
-  "tv_studio_toi"
+  "tv_studio_toi",
+  "classroom_real"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -127,6 +128,7 @@
   "chambre_toi",
   "plateau_tele_toi",
   "tv_toi",
+  "classe_real",
   "foret",
   "forest",
   "sous_bois",

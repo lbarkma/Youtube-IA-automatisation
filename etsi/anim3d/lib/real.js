@@ -7,7 +7,7 @@ import { THREE } from './core.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
-export const REAL = !!(window.SPEC || {}).real;
+export const REAL = !!((typeof window !== "undefined" && window.SPEC) || {}).real;
 const PH = '/etsi/anim3d/ph';
 const gltfCache = new Map(), texCache = new Map(), hdrCache = new Map();
 let INDEX = { models: [], textures: [], hdris: [] };
