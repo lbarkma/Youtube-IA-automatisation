@@ -1,6 +1,7 @@
 # Tes idées prioritaires : une question par ligne. Elles passent avant les idées de Claude.
 # Les lignes commençant par # sont ignorées. Une idée déjà traitée (voir history.json) est sautée.
 # Le pipeline ajoute automatiquement en tête la « prochaine vidéo » annoncée à la fin de chaque épisode.
+Et si tu entendais les pensées de ta crush ?
 Et si tu entendais les pensées de ton prof ?
 Et si tu pouvais mettre le monde entier sur pause ?
 Et si tu pouvais revenir dix secondes en arrière ?
