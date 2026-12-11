@@ -44,6 +44,8 @@ export function drawOverlay(O, ctx) {
   if (shot.mood === 'frozen') {   // temps figé : bords givrés bleutés
     const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); gr.addColorStop(0, 'rgba(120,210,255,0)'); gr.addColorStop(1, 'rgba(120,210,255,0.45)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   if (shot.mood === 'dream') { g.fillStyle = 'rgba(255,200,255,0.12)'; g.fillRect(0, 0, W, H); }
+  // badges au-dessus des têtes (11/12) : pastille sombre (ou rouge) + icône + nombre
+  for (const b of ctx.badges || []) drawBadge(g, b, S);
   // vue subjective : tes mains en bas de l'image (09/12)
   if (ctx.pov) drawPovHands(g, W, H, { ...ctx.pov, t });
   // vignette légère (cinéma)
@@ -173,4 +175,26 @@ export function drawOverlay(O, ctx) {
       g.restore();
     }
   }
+}
+
+// pastille « compteur » au-dessus d'un perso (style TOI) : fond bleu nuit translucide ou rouge, icône blanche, nombre gras
+function drawBadge(g, b, S) {
+  const fs = Math.max(16 * S, Math.min(64 * S, b.size * 0.55));
+  g.save(); g.font = `800 ${fs}px Montserrat, DejaVu Sans, sans-serif`;
+  const tw = g.measureText(b.text).width, ic = fs * 1.05, padX = fs * 0.42, w = padX * 2 + ic + fs * 0.25 + tw, h = fs * 1.45;
+  const x = b.x - w / 2, y = b.y - h;
+  const rr = (x0, y0, ww, hh, r) => { g.beginPath(); g.moveTo(x0 + r, y0); g.arcTo(x0 + ww, y0, x0 + ww, y0 + hh, r); g.arcTo(x0 + ww, y0 + hh, x0, y0 + hh, r); g.arcTo(x0, y0 + hh, x0, y0, r); g.arcTo(x0, y0, x0 + ww, y0, r); g.closePath(); };
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = fs * 0.3; g.shadowOffsetY = fs * 0.08;
+  rr(x, y, w, h, h * 0.32); g.fillStyle = b.red ? '#e23a3a' : 'rgba(22,26,52,0.88)'; g.fill();
+  g.shadowColor = 'transparent'; g.lineWidth = Math.max(1.5, fs * 0.07); g.strokeStyle = b.red ? '#ff8a80' : 'rgba(255,255,255,0.35)'; g.stroke();
+  // icône
+  const ix = x + padX, iy = y + h / 2; g.strokeStyle = '#fff'; g.fillStyle = '#fff'; g.lineCap = 'round'; g.lineWidth = fs * 0.12;
+  if (b.icon === 'breath' || b.icon === 'wind') { for (const [dy, l] of [[-0.28, 0.9], [0, 1.0], [0.28, 0.7]]) { g.beginPath(); g.moveTo(ix, iy + dy * ic); g.lineTo(ix + ic * l * 0.75, iy + dy * ic); if (dy < 0.1) g.arc(ix + ic * l * 0.75, iy + dy * ic - ic * 0.12, ic * 0.12, Math.PI / 2, -Math.PI / 2 * 1.6, true); g.stroke(); } }
+  else if (b.icon === 'money' || b.icon === 'euro') { g.font = `900 ${ic}px Montserrat, DejaVu Sans, sans-serif`; g.textBaseline = 'middle'; g.fillText('€', ix + ic * 0.08, iy + ic * 0.04); }
+  else if (b.icon === 'heart') { const s = ic * 0.42; g.beginPath(); g.moveTo(ix + s, iy + s * 0.9); g.bezierCurveTo(ix - s * 0.6, iy - s * 0.2, ix + s * 0.2, iy - s * 1.3, ix + s, iy - s * 0.45); g.bezierCurveTo(ix + s * 1.8, iy - s * 1.3, ix + s * 2.6, iy - s * 0.2, ix + s, iy + s * 0.9); g.fill(); }
+  else if (b.icon === 'clock' || b.icon === 'time') { g.beginPath(); g.arc(ix + ic * 0.45, iy, ic * 0.42, 0, 7); g.stroke(); g.beginPath(); g.moveTo(ix + ic * 0.45, iy - ic * 0.25); g.lineTo(ix + ic * 0.45, iy); g.lineTo(ix + ic * 0.65, iy + ic * 0.1); g.stroke(); }
+  else if (b.icon === 'bolt' || b.icon === 'speed') { g.beginPath(); g.moveTo(ix + ic * 0.55, iy - ic * 0.5); g.lineTo(ix + ic * 0.15, iy + ic * 0.05); g.lineTo(ix + ic * 0.45, iy + ic * 0.05); g.lineTo(ix + ic * 0.3, iy + ic * 0.5); g.lineTo(ix + ic * 0.75, iy - ic * 0.08); g.lineTo(ix + ic * 0.45, iy - ic * 0.08); g.closePath(); g.fill(); }
+  else if (b.icon === 'star' || b.icon === 'level') { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? ic * 0.2 : ic * 0.48, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(ix + ic * 0.45 + Math.cos(a) * r, iy + Math.sin(a) * r); } g.closePath(); g.fill(); }
+  g.font = `800 ${fs}px Montserrat, DejaVu Sans, sans-serif`; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(b.text, ix + ic + fs * 0.25, iy + fs * 0.04);
+  g.restore();
 }

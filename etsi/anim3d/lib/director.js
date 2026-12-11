@@ -10,6 +10,8 @@ import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
 import { makeProp, PROPS, PROP_ALIASES } from './props.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
 import { makeOverlay, drawOverlay } from './overlay.js';
+import { REAL, preloadReal, sky as realSky } from './real.js';
+import { NEEDS_REAL } from './sets_real.js';
 
 const SPEC = window.SPEC || { W: 1280, H: 720, duration: 3, shots: [{ start: 0, end: 3, bg: 'bedroom', chars: [{ role: 'hero', action: 'wave' }] }], words: [] };
 const RW = window.RENDER_W || SPEC.W, RH = window.RENDER_H || SPEC.H;   // taille de rendu (peut être réduite puis agrandie par ffmpeg)
@@ -18,6 +20,9 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setSize(RW, RH); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.domElement.style.cssText = 'position:absolute;left:0;top:0';
 document.body.appendChild(renderer.domElement);
+if (REAL) {   // décors réalistes (11/12) : tonemapping filmique, ombres douces
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +((window.SPEC || {}).exposure ?? 1.0);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 const effect = new OutlineEffect(renderer, { defaultThickness: 0.004, defaultColor: [0.12, 0.08, 0.25] });
 const overlay = makeOverlay(RW, RH);
 const post = POST_ON() ? makePost(renderer, RW, RH) : null;   // encre + flou d'objectif + étalonnage (03/12, cf. post.js)
@@ -74,6 +79,7 @@ function getSet(shot) {
     const { group, info } = buildSet(name, hash(name) % 2);
     if (info.missing) missing.add('decor:' + name);
     scene.add(group); setCache = { key, group, info };
+    if (info.real) realSky(scene, info.hdri, { envIntensity: info.env ?? 0.6, background: true, bgIntensity: info.bgI ?? 1 }); else { scene.environment = null; }
   }
   return setCache;
 }
@@ -334,6 +340,9 @@ function animate(B, t) {
 }
 
 function applyMood(B, t) {
+  if (B.info.real) {   // décor réaliste : sa propre lumière (soleil + HDRI) ; un peu d'ambiance pour les zones d'ombre
+    hemi.intensity = B.info.hemi ?? 0.35; hemi.color.set('#f4f0ff'); hemi.groundColor.set('#6a6058'); sun.intensity = 0; lamp.intensity = 0;
+    scene.fog = null; renderer.domElement.style.filter = (MOODS[B.shot.mood || ''] || {}).filter && B.shot.mood ? MOODS[B.shot.mood].filter : ''; return; }
   const shot = B.shot; const m = MOODS[shot.mood || B.info.mood || ''] || MOODS[''];
   for (const s of B.info.sky || []) s.color.set(m.sky);
   hemi.intensity = m.hemi; sun.intensity = m.sun; sun.color.set(m.sunCol);
@@ -369,7 +378,7 @@ window.render = function (t) {
     else fr = 'wide';
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
-    post.render(scene, camera, { focus: Math.max(0.2, focusD), cInf: built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0) });
+    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1), focus: Math.max(0.2, focusD), cInf: built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0) });
   } else effect.render(scene, camera);
   let focusScreen = null;
   if (built.focus && !built.focus.pov) {
@@ -377,10 +386,15 @@ window.render = function (t) {
     const a = hp.clone().project(camera), b = top.clone().project(camera);
     if (a.z < 1) focusScreen = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)];
   }
-  drawOverlay(overlay, { shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen,
+  // badges au-dessus des têtes (11/12, comme TOI : la règle du concept chiffrée sur chaque perso, ex. souffles restants)
+  const badges = [];
+  for (const ch of [...built.chars, ...(built.extras || [])]) { const b = ch.spec && (ch.spec.badge ?? (built.shot.badges || {})[ch.spec.role]); if (b === undefined || b === null || ch.pov) continue;
+    const hp = headPos(ch); const top = hp.clone().add(V(0, 0.36 * ch.scale, 0)); const a = top.project(camera); const s0 = hp.clone().project(camera);
+    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: (a.x + 1) / 2 * RW, y: (1 - a.y) / 2 * RH, size: Math.abs((a.y - s0.y) / 2 * RH), text: String(b), icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red) }); }
+  drawOverlay(overlay, { badges, shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen,
     pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });
   return true;
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
 window.MISSING = missing;
-Promise.all([document.fonts.load('40px Caveat'), document.fonts.load('bold 40px Caveat')]).catch(() => {}).then(() => { window.ready = true; });   // écriture manuscrite (tableau, feuilles) avant la 1re image
+Promise.all([document.fonts.load('40px Caveat'), document.fonts.load('bold 40px Caveat')]).catch(() => {}).then(() => REAL ? preloadReal(SPEC, NEEDS_REAL) : null).catch(e => console.warn(e)).then(() => { window.ready = true; });   // écriture manuscrite (tableau, feuilles) avant la 1re image
