@@ -300,7 +300,7 @@ export function draw2d(ch, camera, tint) {
     const mir = !back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act);   // geste d'un seul bras : du côté où il regarde
     if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; }
     const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], give_far: [null, null] }[ch.act] || [null, null];
-    const hs = ch.spec && ch.spec.hold; const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
+    const hs = ch.spec && ch.act !== 'idle' && ch.spec.hold;; const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];   // objet tenu pendant le geste (lâché au repos)
     drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });

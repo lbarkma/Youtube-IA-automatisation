@@ -316,7 +316,7 @@ function cameraFor(B, t, u) {
   if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
-  else if (LOOK_TOI) { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.13, 0.13, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.14, 0.88, k))); pos.y += lerp(0.06, -0.04, k); }   // style TOI : travelling plus ample, l'image bouge tout le temps
+  else if (LOOK_TOI) { const A = CONTINUITY ? 0.45 : 1, off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.13, 0.13, k) * A); pos = target.clone().add(off.multiplyScalar(lerp(1 + 0.14 * A, 1 - 0.12 * A, k))); pos.y += lerp(0.06, -0.04, k) * A; }   // 11/12 réaliste : glissé plus doux (mesuré sur TOI)   // style TOI : travelling plus ample, l'image bouge tout le temps
   else { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.06, 0.06, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.08, 0.93, k))); }   // travelling avant + léger arc : chaque plan bouge (01/12)
   if (post) {   // arrivée du plan en « coup de caméra » qui se pose (ease-out ~8 images, mesuré sur la référence)
     const ts = t - shot.start, kk = 1 - easeOut(clamp(ts / 0.34));

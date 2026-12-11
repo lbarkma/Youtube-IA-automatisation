@@ -110,7 +110,7 @@
 "camera": "pan_right",
 "aim": [
 -0.2,
-0,
+0.22,
 0
 ],
 "focus": 0,
@@ -169,7 +169,13 @@
 "badge_at": 0.8
 }
 ],
-"near_cull": 1.0
+"near_cull": 1.0,
+"aim": [
+0,
+0.12,
+0
+],
+"dist": 1.15
 },
 {
 "start": 6.4,
@@ -257,7 +263,7 @@
 "bg": "classroom_real",
 "framing": "medium",
 "angle": "door",
-"dist": 1.0,
+"dist": 1.15,
 "focus": 0,
 "chars": [
 {
@@ -291,6 +297,12 @@
 "face_to": "hero",
 "badge": "1 209"
 }
+],
+"cam_seed": "G",
+"aim": [
+-0.35,
+0,
+0.55
 ]
 },
 {
@@ -299,7 +311,7 @@
 "bg": "classroom_real",
 "framing": "medium",
 "angle": "door",
-"dist": 1.0,
+"dist": 1.15,
 "focus": 0,
 "chars": [
 {
@@ -319,6 +331,12 @@
 "pos": "teacher_desk",
 "back": true
 }
+],
+"cam_seed": "G",
+"aim": [
+-0.35,
+0,
+0.55
 ]
 },
 {
@@ -357,7 +375,7 @@
 "framing": "medium",
 "dist": 1.15,
 "aim": [
-1.15,
+1.0,
 0.35,
 0
 ],
@@ -381,7 +399,7 @@
 "framing": "medium",
 "dist": 1.15,
 "aim": [
-1.15,
+1.0,
 0.35,
 0
 ],
