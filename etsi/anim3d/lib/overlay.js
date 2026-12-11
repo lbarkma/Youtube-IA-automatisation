@@ -195,7 +195,13 @@ function drawBadge(g, b, S) {
   else if (b.icon === 'clock' || b.icon === 'time') { g.beginPath(); g.arc(ix + ic * 0.45, iy, ic * 0.42, 0, 7); g.stroke(); g.beginPath(); g.moveTo(ix + ic * 0.45, iy - ic * 0.25); g.lineTo(ix + ic * 0.45, iy); g.lineTo(ix + ic * 0.65, iy + ic * 0.1); g.stroke(); }
   else if (b.icon === 'bolt' || b.icon === 'speed') { g.beginPath(); g.moveTo(ix + ic * 0.55, iy - ic * 0.5); g.lineTo(ix + ic * 0.15, iy + ic * 0.05); g.lineTo(ix + ic * 0.45, iy + ic * 0.05); g.lineTo(ix + ic * 0.3, iy + ic * 0.5); g.lineTo(ix + ic * 0.75, iy - ic * 0.08); g.lineTo(ix + ic * 0.45, iy - ic * 0.08); g.closePath(); g.fill(); }
   else if (b.icon === 'star' || b.icon === 'level') { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? ic * 0.2 : ic * 0.48, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(ix + ic * 0.45 + Math.cos(a) * r, iy + Math.sin(a) * r); } g.closePath(); g.fill(); }
-  g.font = `800 ${fs}px Montserrat, DejaVu Sans, sans-serif`; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(b.text, ix + ic + fs * 0.25, iy + fs * 0.04);
+  g.font = `800 ${fs}px Montserrat, DejaVu Sans, sans-serif`; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  if (b.roll && b.roll.k < 1) {   // 11/12 compteur qui défile (TOI : 1 210 → 1 209, les chiffres qui changent glissent vers le haut)
+    const { from, to, k } = b.roll, tx = ix + ic + fs * 0.25, e = k * k * (3 - 2 * k); let same = 0; while (same < Math.min(from.length, to.length) && from[same] === to[same]) same++;
+    const pre = to.slice(0, same); g.fillText(pre, tx, iy + fs * 0.04); const px = tx + g.measureText(pre).width;
+    g.save(); g.beginPath(); g.rect(px - 2, y + h * 0.08, w, h * 0.84); g.clip();
+    g.fillText(from.slice(same), px, iy + fs * 0.04 - e * fs * 1.1); g.fillText(to.slice(same), px, iy + fs * 0.04 + (1 - e) * fs * 1.1); g.restore();
+  } else g.fillText(b.text, ix + ic + fs * 0.25, iy + fs * 0.04);
   if (b.delta) {   // gain / perte qui monte au-dessus du badge (« +100 » vert, « -1 » rouge), comme chez TOI
     const k = b.k ?? 1, neg = String(b.delta).trim().startsWith('-'); g.globalAlpha = Math.min(1, k * 4) * (k > 0.85 ? (1 - k) / 0.15 : 1);
     g.font = `900 ${fs * 1.15}px Montserrat, DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.lineWidth = fs * 0.16; g.strokeStyle = 'rgba(20,20,40,0.85)';

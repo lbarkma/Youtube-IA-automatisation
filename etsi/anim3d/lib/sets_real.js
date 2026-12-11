@@ -35,7 +35,11 @@ function writableBoard(SB) {
     g.fillStyle = 'rgba(245,245,235,0.07)'; g.font = `400 ${H * 0.13}px Caveat, cursive`; g.fillText('ax² + bx + c', W * 0.06, H * 0.3); g.fillText('Δ = b² − 4ac', W * 0.08, H * 0.62); g.fillText('x = −b / 2a', W * 0.55, H * 0.85);
     const lines = String(SB.text || '').split('\n'), total = lines.join('').length; let left = Math.round(total * k);
     g.fillStyle = 'rgba(236,240,230,0.93)'; g.font = `600 ${H * 0.165}px "DejaVu Sans", sans-serif`; try { g.letterSpacing = `${H * 0.012}px`; } catch (e) {}   // TOI : capitales nettes à la craie g.textAlign = 'center';
-    lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length; if (!part) return; g.textAlign = 'left'; g.fillText(part, W * 0.5 - g.measureText(ln).width / 2, H * (0.3 + i * 0.26)); });
+    const tc = document.createElement('canvas'); tc.width = W; tc.height = H; const q = tc.getContext('2d'); q.font = g.font; q.fillStyle = g.fillStyle; try { q.letterSpacing = g.letterSpacing; } catch (e) {}
+    q.lineJoin = 'round'; q.strokeStyle = q.fillStyle; q.lineWidth = H * 0.012;   // trait de craie arrondi
+    lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length; if (!part) return; const x0 = W * 0.5 - q.measureText(ln).width / 2, y0 = H * (0.3 + i * 0.26); q.fillText(part, x0, y0); q.strokeText(part, x0, y0); });
+    q.globalCompositeOperation = 'destination-out'; const rr = rng(5); for (let i = 0; i < 9000; i++) { q.fillStyle = `rgba(0,0,0,${0.25 + rr() * 0.6})`; q.fillRect(rr() * W, rr() * H, 1 + rr() * 2.5, 1 + rr() * 1.5); }   // grain de craie
+    g.drawImage(tc, 0, 0);
     g.textAlign = 'left'; tex.needsUpdate = true; };
   BOARD = { k: -1, draw, set(k) { k = Math.max(0, Math.min(1, k)); if (Math.abs(k - this.k) > 1e-3) { this.k = k; draw(k); } } };
   draw(0); BOARD.k = 0; return tex;
@@ -140,6 +144,14 @@ export const SETS_REAL = {
       if (dk) { const bb = new THREE.Box3().setFromObject(dk);   // panneau de façade : cache les jambes des élèves assis (tables TOI)
         boxR(g, (bb.max.x - bb.min.x) * 0.96, 0.46, 0.015, plain('#9aa6b2', 0.6, 0.3), [x, 0.43, bb.max.z - 0.03]); }
       model(g, 'SchoolChair_01', { pos: [x, 0, z - 0.08], rotY: 0, h: 0.85 });
+      {   // 11/12 affaires sur les tables (TOI : cahier ouvert, trousse, gourde, sac au pied)
+        const r = rng(Math.round((x + 5) * 31 + (z + 5) * 97)), top = 0.765, NB = ['#3a7ad8', '#e8609a', '#4aa86a', '#f2b230', '#8a5ad8'];
+        boxR(g, 0.3, 0.012, 0.22, plain(NB[Math.floor(r() * NB.length)], 0.7), [x - 0.05 + r() * 0.1, top, z + 0.55], [0, (r() - 0.5) * 0.5, 0]);
+        boxR(g, 0.28, 0.004, 0.2, plain('#f6f4ee', 0.8), [x - 0.05, top + 0.009, z + 0.55], [0, (r() - 0.5) * 0.3, 0]);
+        if (r() < 0.6) boxR(g, 0.2, 0.05, 0.07, plain(NB[Math.floor(r() * NB.length)], 0.6), [x + 0.18 * (r() < 0.5 ? -1 : 1), top + 0.025, z + 0.72], [0, (r() - 0.5) * 0.6, 0]);
+        if (r() < 0.35) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.2, 16), plain(['#2f6a8a', '#e8c030', '#e05040'][Math.floor(r() * 3)], 0.4, 0.3)); b.position.set(x + 0.25, top + 0.1, z + 0.45); b.castShadow = true; g.add(b); }
+        if (r() < 0.5) boxR(g, 0.3, 0.34, 0.16, plain(['#3a3a6a', '#6a3a8a', '#2a5a4a', '#8a2a2a'][Math.floor(r() * 4)], 0.8), [x + 0.32, 0.17, z + 0.15], [0, (r() - 0.5), 0]);
+      }
       seats.push([x, z]);
     }
     // lumière : soleil par les fenêtres (ombres), plafonniers
@@ -153,7 +165,7 @@ export const SETS_REAL = {
       surfaceY: 0.76, interior: true, mood: 'real' };
   },
 };
-const SLOTS_CLASS = { far_left: [-2.2, 1.65], left: [-1.2, 1.65], center: [-0.4, 1.65], right: [0.4, 1.65], far_right: [2.2, 1.65], board: [0.5, 3.75], board_write: [0.3, 3.95], board_right: [-1.0, 2.9], teacher_desk: [-2.2, 3.85], at_desk: [-1.5, 2.75] };
+const SLOTS_CLASS = { far_left: [-2.2, 1.65], left: [-1.2, 1.65], center: [-0.4, 1.65], right: [0.4, 1.65], far_right: [2.2, 1.65], board: [0.5, 3.75], board_write: [0.3, 3.95], board_right: [-1.75, 2.9], teacher_desk: [-2.2, 3.85], at_desk: [-1.5, 2.75] };
 const HDRI_CLASS = ['school', 'park', 'sunny', 'skies', 'partly'];
 NEEDS_REAL.classroom_real = { models: MODELS_CLASS, textures: 'ALL', hdris: HDRI_CLASS };
 export const SET_ALIASES_REAL = { classe_real: 'classroom_real' };

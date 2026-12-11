@@ -185,7 +185,7 @@ function hairFront(g, H, hc, col, style, x, seed, facing) {
  * o : tenue (outfitOf de chars2d), x : détails, P : pose (look() de chars2d), opts : { facing, blink, t, seed, armPose, onArms, white, hairStyle, hoodie }
  */
 // 11/12 gant blanc à 4 doigts façon TOI (paume + 3 doigts visibles + pouce, poignet à revers), orienté dans l'axe de l'avant-bras
-function glove(g, hx, hy, elbow, side, S, col, fist) {
+function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   const ang = Math.atan2(hy - elbow[1], hx - elbow[0]);
   g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2); const k = S * 1.4;
   const shade = mul(col, 0.86);
@@ -202,6 +202,12 @@ function glove(g, hx, hy, elbow, side, S, col, fist) {
   g.fillStyle = shade; g.beginPath(); g.ellipse(side * 14 * k, 14 * k, 18 * k, 20 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();
   shape(g, c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2), null, 6);
   if (fist) for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
+  if (held === 'pen') {   // stylo tenu (TOI : stylo rose, pointe dorée)
+    g.save(); g.translate(0, 10 * k); g.rotate(-side * 1.15); shape(g, c => rrect(c, -5 * k, -62 * k, 5 * k, 40 * k, 4 * k), '#f08ab0', 4);
+    shape(g, c => { c.moveTo(-5 * k, 40 * k); c.lineTo(5 * k, 40 * k); c.lineTo(0, 54 * k); c.closePath(); }, '#e8b84a', 4); g.restore(); }
+  if (held === 'coin') {   // pièce de 1 € entre les doigts
+    ell(g, 0, 40 * k, 19 * k, 19 * k, '#e8b84a', 5); ell(g, 0, 40 * k, 12 * k, 12 * k, '#d8dce6', 0);
+    g.save(); g.fillStyle = '#2a2a3a'; g.font = `900 ${14 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1', 0, 41 * k); g.restore(); }
   // pouce
   g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
   shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6); g.restore();
@@ -272,7 +278,7 @@ export function drawTOI(g, o, x, P, opts) {
     const [hx, hy] = a.pts[2], s = a.side;
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
     const hcol = opts.white ? '#ffffff' : headCol;
-    glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist);
+    glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, opts.held ? opts.held[s < 0 ? 0 : 1] : null);
   };
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
   for (const a of armPts) if (!a.front || BACK) drawArm(a);
@@ -289,6 +295,8 @@ export function drawTOI(g, o, x, P, opts) {
   } else if (x.tie) {   // chemise + cravate (prof, patron)
     shape(g, c => { c.moveTo(cx - 34, shoulderY + 4); c.lineTo(cx, shoulderY + 70); c.lineTo(cx + 34, shoulderY + 4); c.closePath(); }, '#f4f4f4', 5);
     shape(g, c => { c.moveTo(cx - 9, shoulderY + 16); c.lineTo(cx + 9, shoulderY + 16); c.lineTo(cx + 14, shoulderY + 120); c.lineTo(cx, shoulderY + 140); c.lineTo(cx - 14, shoulderY + 120); c.closePath(); }, x.tie, 5);
+  } else if (x.plainTop) {   // robe unie (prof TOI) : col rond plus foncé + couture à la taille
+    shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 8, 46 * S, 16, 0, 0, Math.PI * 2); }, mul(jacket, 0.8), 5);
   } else if (!o.dress) {
     // capuche roulée autour du cou + cordons + poche ventrale
     shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 10, 74 * S, 26, 0, 0, Math.PI * 2); }, mul(jacket, 0.88), 6);
@@ -317,7 +325,12 @@ export function drawTOI(g, o, x, P, opts) {
   shape(g, head, null, LW + 1);
   if (BACK) {   // arrière de la tête : cheveux qui couvrent le crâne (rien pour le héros chauve)
     const hasHair = (!opts.white || opts.hairOnWhite) && o.hat !== null, hcol = o.hat === 'cap' ? (o.cap || '#3a3a5a') : (o.hair || '#3a2416');
-    if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.45 : ryH * 0.38;
+    if (hasHair && x.hairStyle === 'bob') {   // 11/12 carré vu de dos (TOI) : casque noir qui descend sous le menton, bas festonné
+      const low = ryH * 1.05, hb = (c) => { c.moveTo(H.cx - rxH * 1.08, hc + low * 0.7); c.bezierCurveTo(H.cx - rxH * 1.2, hc - ryH * 1.3, H.cx + rxH * 1.2, hc - ryH * 1.3, H.cx + rxH * 1.08, hc + low * 0.7);
+        const n = 7; for (let i = 1; i <= n; i++) { const xa = H.cx + rxH * 1.08 - (i - 0.5) * rxH * 2.16 / n, xb = H.cx + rxH * 1.08 - i * rxH * 2.16 / n; c.quadraticCurveTo(xa, hc + low * (0.95 + 0.05 * (i % 2)), xb, hc + low * 0.72); } c.closePath(); };
+      shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
+      stroke(g, [[H.cx - rxH * 0.35, hc - ryH * 0.1], [H.cx - rxH * 0.42, hc + ryH * 0.35]], 12, 'rgba(255,255,255,0.28)');   // reflet
+    } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.45 : ryH * 0.38;
       const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.03, hc + low * 0.6); c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
@@ -328,8 +341,8 @@ export function drawTOI(g, o, x, P, opts) {
   // visage
   const F = FACES[P.expr] || FACES.neutral;
   const lid = Math.max(F.lid, opts.blink ? 1 : 0, P.sleep ? 1 : 0);
-  const turn = opts.turn ?? facing * 0.6, at = Math.abs(turn), ts = Math.sign(turn);   // 11/12 tête de 3/4 continue (TOI : visage décalé, œil lointain écrasé)
-  const fx = H.cx + turn * rxH * 0.42, ey = hc + 4, look = (P.look || 0) + turn * 0.7;
+  const turn = opts.turn ?? facing * 0.6, at = Math.min(1, Math.abs(turn)), ts = Math.sign(turn);   // 11/12 tête de 3/4 continue (TOI : visage décalé, œil lointain écrasé)
+  const fx = H.cx + Math.sign(turn) * Math.min(1.3, at) * rxH * 0.42, ey = hc + 4, look = (P.look || 0) + turn * 0.7;
   const eyeX = (s) => fx + s * 34 * (ts && s === -ts ? 1 - 0.38 * at : 1 - 0.06 * at), eyeK = (s) => (ts && s === -ts ? 1 - 0.3 * at : 1);
   const Fe = P.sleep ? { ...F, happy: false, wide: false, squeeze: false } : F;
   for (const s of [-1, 1]) {
