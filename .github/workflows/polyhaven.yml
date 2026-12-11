@@ -1,0 +1,30 @@
+name: Assets Poly Haven (décors réalistes)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-b6jdn7]
+    paths: [etsi/anim3d/polyhaven.json, scripts/polyhaven_fetch.py, .github/workflows/polyhaven.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Télécharger (CC0, polyhaven.com)
+        run: python scripts/polyhaven_fetch.py out/ph
+      - name: Publier en release polyhaven-assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          du -sh out/ph out/ph/* || true
+          cd out && tar czf polyhaven-assets.tar.gz ph && ls -la polyhaven-assets.tar.gz
+          gh release view polyhaven-assets >/dev/null 2>&1 || gh release create polyhaven-assets --title "Assets Poly Haven (CC0)" --notes "Modèles, textures et ciels CC0 de polyhaven.com pour le moteur des longues." --prerelease --target ${{ github.sha }}
+          gh release upload polyhaven-assets polyhaven-assets.tar.gz ph/index.json ph/catalog.json --clobber
