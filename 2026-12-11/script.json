@@ -1,0 +1,1033 @@
+{
+  "question": "Et si tu entendais les pensées de ton prof ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu entendais les pensées de ton prof ? Il sourit, bouche fermée. Et sa voix explose dans ton crâne : « [H] Contrôle surprise. Ils vont pleurer. »",
+      "shots": [
+        {
+          "says": "Et si tu entendais",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "desk",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · 0 PENSÉE",
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "says": "Il sourit, bouche fermée.",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "idle",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · 0 PENSÉE",
+          "sfx": []
+        },
+        {
+          "says": "Et sa voix explose",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "brain",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "explosion",
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · 1 PENSÉE",
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "says": "Contrôle surprise. Ils vont",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "laugh",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "PLEURER",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · 1 PENSÉE",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "pensées",
+        "prof",
+        "Contrôle surprise"
+      ]
+    },
+    {
+      "narration": "Tu lâches ton stylo. Personne d'autre n'a entendu.",
+      "shots": [
+        {
+          "says": "Tu lâches ton stylo.",
+          "bg": "school",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "pencil_case",
+              "place": "on_desk",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h03 · 2 PENSÉES",
+          "sfx": [
+            "thud"
+          ]
+        },
+        {
+          "says": "Personne d'autre n'a entendu.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "friend",
+              "action": "sit",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "sit",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h03 · 2 PENSÉES",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "Personne"
+      ]
+    },
+    {
+      "narration": "Le contrôle tombe sur ta table. Tu regardes le prof. Il pense à la réponse. Quarante-deux. Tu l'écris.",
+      "shots": [
+        {
+          "says": "Le contrôle tombe sur",
+          "bg": "school",
+          "framing": "insert",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "fall",
+              "count": 1,
+              "label": "CONTRÔLE"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "9h00 · 5 PENSÉES",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Tu regardes le prof.",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "42",
+          "big": "",
+          "label": "",
+          "tag": "9h01 · 6 PENSÉES",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "says": "Quarante-deux. Tu l'écris.",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "write",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "on_desk",
+              "count": 1,
+              "label": "42"
+            }
+          ],
+          "fx": [
+            "idea"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "9h01 · 6 PENSÉES",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "Quarante-deux"
+      ]
+    },
+    {
+      "narration": "Question deux. Il pense à son déjeuner. Lasagnes. Tu écris presque lasagnes.",
+      "shots": [
+        {
+          "says": "Question deux. Il pense",
+          "bg": "school",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "love",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "LASAGNES",
+          "big": "",
+          "label": "",
+          "tag": "9h05 · 9 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Tu écris presque lasagnes.",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "write",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "on_desk",
+              "count": 1,
+              "label": "LASAG…"
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "9h05 · 9 PENSÉES",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "lasagnes"
+      ]
+    },
+    {
+      "narration": "Dix heures. Il pense à ta voisine Inès : « [H] Elle triche, je le sais. » Inès ne triche pas. C'est toi.",
+      "shots": [
+        {
+          "says": "Dix heures. Il pense",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "pan_left",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "nervous",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h00 · 21 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Elle triche, je le",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "TRICHEUSE",
+          "big": "",
+          "label": "",
+          "tag": "10h00 · 22 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Inès ne triche pas.",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "ines",
+              "action": "point",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h00 · 22 PENSÉES",
+          "sfx": [
+            "gulp"
+          ]
+        }
+      ],
+      "keywords": [
+        "triche",
+        "C'est toi"
+      ]
+    },
+    {
+      "narration": "Midi. Tu entends tous ses secrets. Son mot de passe. Sa peur des pigeons. Son crush sur la prof de sport.",
+      "shots": [
+        {
+          "says": "Midi. Tu entends tous",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "walk",
+              "pos": "right",
+              "facing": "right",
+              "move": "cross",
+              "holding": "phone",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sneak",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "MDP 1234",
+          "big": "",
+          "label": "",
+          "tag": "12h00 · 87 PENSÉES",
+          "sfx": []
+        },
+        {
+          "says": "Sa peur des pigeons.",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "scared",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bird",
+              "place": "fly_across",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h00 · 88 PENSÉES",
+          "sfx": [
+            "laugh"
+          ]
+        },
+        {
+          "says": "Son crush sur la",
+          "bg": "school",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "love",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "coach",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h01 · 89 PENSÉES",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "secrets",
+        "pigeons",
+        "crush"
+      ]
+    },
+    {
+      "narration": "Seize heures. Il rend les copies. Toi : vingt sur vingt. Il te fixe. Et soudain, sa pensée : « [H] Toi… tu m'entends, hein ? »",
+      "shots": [
+        {
+          "says": "Seize heures. Il rend",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "walk",
+              "pos": "center",
+              "facing": "left",
+              "move": "approach",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "paper",
+              "place": "pop",
+              "count": 1,
+              "label": "20/20"
+            }
+          ],
+          "fx": [
+            "confetti"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "16h00 · 312 PENSÉES",
+          "sfx": [
+            "cash"
+          ]
+        },
+        {
+          "says": "Il te fixe. Et",
+          "bg": "school",
+          "framing": "extreme",
+          "camera": "zoom_in",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "think",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "16h01 · 313 PENSÉES",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Toi… tu m'entends, hein",
+          "bg": "rays",
+          "framing": "over_shoulder",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "16h01 · 314 PENSÉES",
+          "sfx": [
+            "impact"
+          ]
+        }
+      ],
+      "keywords": [
+        "vingt sur vingt",
+        "tu m'entends"
+      ]
+    },
+    {
+      "narration": "Tu blêmis. Il sourit, bouche fermée. Tu prendrais ce pouvoir ? OUI ou NON ?",
+      "shots": [
+        {
+          "says": "Tu blêmis. Il sourit,",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "16h02 · 315 PENSÉES",
+          "sfx": [
+            "gulp"
+          ]
+        },
+        {
+          "says": "Tu prendrais ce pouvoir ?",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "desk",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "OUI ou NON ?",
+          "big": "",
+          "label": "",
+          "tag": "16h02 · 315 PENSÉES",
+          "sfx": []
+        }
+      ],
+      "keywords": [
+        "pouvoir",
+        "OUI ou NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu entendais les pensées de ton prof ? (il s'en rend compte…)",
+  "youtube_description": "Ton prof sourit… mais dans ta tête, il hurle. Tu entends TOUTES ses pensées : les réponses du contrôle, son mot de passe, ses secrets les plus gênants. Le 20 sur 20 est facile. Jusqu'à ce qu'il te fixe. Et toi, tu prendrais ce pouvoir ?\n\n0:00 Introduction\n\n#etsi #prof #shorts",
+  "tags": [
+    "et si",
+    "ifstorm",
+    "pensées",
+    "lire dans les pensées",
+    "prof",
+    "école",
+    "contrôle surprise",
+    "pouvoir",
+    "superpouvoir",
+    "histoire",
+    "collège",
+    "lycée",
+    "shorts",
+    "scénario",
+    "humour"
+  ],
+  "short_title": "Et si tu entendais TON PROF penser ? 🧠 #Shorts",
+  "thumbnail_text": "J'ENTENDS TOUT",
+  "thumbnail_thoughts": [
+    "IL M'ENTEND ?!"
+  ],
+  "thumbnail_prompt": "Viral 'What if' YouTube thumbnail, saturated colors, classroom background with a chalkboard and school desks. On the LEFT, the hero, a teenager in a teal hoodie, extreme close-up, eyes wide in shock, hands on his ears, sweat drops, glowing blue brain waves around his head. On the RIGHT, a male teacher in his forties with short brown hair, glasses, a buttoned beige shirt and a tie, staring suspiciously at the hero with a tight closed-mouth smile and narrowed eyes. One empty white thought bubble above the teacher's head. Strong contrast, dramatic lighting, no text in the image.",
+  "thumbnail_other_label": "TON PROF",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "rays",
+    "framing": "medium",
+    "camera": "static",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "teacher",
+        "action": "think",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "exclamation"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu entendais les pensées de ta crush ?"
+}
