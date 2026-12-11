@@ -1,4 +1,4 @@
-"""Short « Le bus de 8h15 », PARTIE 1 (série de 18h, 11/12). Histoire validée par Bryan le 10/12 à 20h20
+"""Short « Le bus de 8h15 », PARTIE 1 (11/12 : début recoupé selon docs/regles-shorts-ifstorm.md, plan toutes les 0,6 s) (série de 18h, 11/12). Histoire validée par Bryan le 10/12 à 20h20
 (doc claude.ai/artifact/4vL4AbtvesYGVJf2GBiM3p) après le flop de « Ne fais confiance à personne ».
 Recette du 08/12 : DANGER PHYSIQUE dès l'image 1 (le bus passe à travers la rambarde), menace à heure fixe (8h15) avec
 compteur en coin, preuve en moins de 15 s (bol, radio, SMS de Malik), escalade (mère, cartable, police, bus en avance,
@@ -28,12 +28,15 @@ BIG = lambda n, label="": {"name": n, "place": "big", **({"label": label} if lab
 
 scenes = [
     ("Dans quarante-sept minutes, ce bus va tomber du pont. Et tu seras dedans.", [
-        S("Dans quarante-sept minutes", "bridge_crash", "wide", [], fx=["flash"], sfx=["crack", "impact"], camera="shake", mood="morning", label="8h15 / PARTIE 1"),
+        S("Dans quarante-sept", "bridge_crash", "wide", [], fx=["flash"], sfx=["crack", "impact"], camera="shake", mood="morning", label="8h15 / PARTIE 1"),
+        S("minutes", "bus_stand", "closeup", [LILA("scared")], fx=["sweat"], camera="zoom_in", mood="danger", tag="8h15"),
         S("ce bus va tomber", "bridge_crash", "medium", [], sfx=["splash"], camera="zoom_in", mood="danger", tag="8h15"),
+        S("du pont", "bus", "insert", [], items=[BIG("windshield_bridge")], camera="shake", mood="danger", tag="8h15"),
         S("Et tu seras dedans", "bus", "closeup", [ME("scared")], fx=["sweat"], camera="zoom_in", mood="danger", tag="8h15"),
     ], ["quarante-sept minutes", "pont", "dedans"]),
     ("Tu viens de te réveiller avec ce souvenir dans la tête. Le bruit du métal. L'eau glacée. Et la main de ta petite sœur qui lâche la tienne.", [
         S("Tu viens de te réveiller", "bedroom", "wide", [ME("lie_awake")], fx=["sweat", "exclamation"], camera="zoom_in", mood="morning", tag="7h28 · 47 MIN"),
+        S("ce souvenir", "bedroom", "closeup", [ME("shock")], fx=["sweat"], camera="zoom_in", mood="gloomy", tag="7h28 · 47 MIN"),
         S("Le bruit du métal", "bridge_crash", "wide", [], fx=["flash"], sfx=["crack"], camera="shake", mood="flashback", tag="7h28 · 47 MIN"),
         S("L'eau glacée", "bridge_crash", "insert", [], items=[BIG("hands_water")], sfx=["splash"], camera="zoom_in", mood="flashback", tag="7h28 · 47 MIN"),
         S("la main de ta petite sœur", "bedroom", "closeup", [ME("cry")], sfx=["heartbeat"], camera="zoom_in", mood="gloomy", tag="7h28 · 47 MIN"),
