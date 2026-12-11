@@ -1,0 +1,763 @@
+{
+ "question": "Et si tu te réveillais avec un QI infini ? (partie 2)",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu t'es réveillé ce matin avec un QI infini. Quelqu'un a fait exploser ta maison. Et il sait que tu es vivant.",
+   "shots": [
+    {
+     "says": "Tu t'es réveillé",
+     "bg": "house_across",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "house_burning",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "fire",
+      "flash"
+     ],
+     "sfx": [
+      "boom"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "label": "QI : ∞ / PARTIE 2"
+    },
+    {
+     "says": "un QI infini",
+     "bg": "house_across",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h43"
+    },
+    {
+     "says": "Quelqu'un a fait exploser",
+     "bg": "front_door",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "hug",
+       "pos": "center"
+      },
+      {
+       "role": "sister",
+       "action": "scared",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      }
+     ],
+     "fx": [
+      "fire"
+     ],
+     "camera": "pan_right",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h43",
+     "focus": 2
+    },
+    {
+     "says": "ta maison",
+     "bg": "house_across",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "house_burning",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "fire"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h43"
+    },
+    {
+     "says": "il sait que tu es vivant",
+     "bg": "house_across",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_sms",
+       "place": "big",
+       "label": "Numéro inconnu|Tu n'étais pas censé te réveiller.|07:43"
+      }
+     ],
+     "sfx": [
+      "notif"
+     ],
+     "camera": "shake",
+     "mood": "night",
+     "tag": "QI ∞ · 7h43"
+    }
+   ],
+   "keywords": [
+    "QI infini",
+    "exploser",
+    "vivant"
+   ]
+  },
+  {
+   "narration": "Alors tu fais ce que ton cerveau dit de plus sûr. Tu dis tout à la police.",
+   "shots": [
+    {
+     "says": "ton cerveau",
+     "bg": "house_across",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h50"
+    },
+    {
+     "says": "Tu dis tout à la police",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "talk",
+       "pos": "left"
+      },
+      {
+       "role": "police",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "police_van",
+       "place": "drive_across"
+      }
+     ],
+     "sfx": [
+      "horn"
+     ],
+     "camera": "pan_right",
+     "mood": "morning",
+     "tag": "QI ∞ · 7h50",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "cerveau",
+    "police"
+   ]
+  },
+  {
+   "narration": "« Monsieur, les traces de pas vont jusqu'à la maison d'en face. » Le policier note. Et ton cerveau voit ses chaussures. Du givre sur la semelle. Taille quarante-trois.",
+   "shots": [
+    {
+     "says": "les traces de pas",
+     "bg": "house_across",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "point",
+       "pos": "left"
+      },
+      {
+       "role": "police",
+       "action": "idle",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "pan_left",
+     "mood": "morning",
+     "tag": "QI ∞ · 7h52",
+     "focus": 0
+    },
+    {
+     "says": "Le policier note",
+     "bg": "house_across",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "police",
+       "action": "talk"
+      }
+     ],
+     "items": [
+      {
+       "name": "notebook",
+       "place": "hand"
+      }
+     ],
+     "mood": "morning",
+     "tag": "QI ∞ · 7h52"
+    },
+    {
+     "says": "ses chaussures",
+     "bg": "house_across",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h52"
+    },
+    {
+     "says": "Du givre sur la semelle",
+     "bg": "house_across",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "boot_sole_43",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h52"
+    },
+    {
+     "says": "Taille quarante-trois",
+     "bg": "house_across",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "boot_sole_43",
+       "place": "big"
+      }
+     ],
+     "big": "43",
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h52"
+    }
+   ],
+   "keywords": [
+    "traces de pas",
+    "chaussures",
+    "quarante-trois"
+   ]
+  },
+  {
+   "narration": "Les mêmes traces. « [H] Monte dans la voiture, petit. On va prendre ta déposition au commissariat. » Et ta mère te pousse vers la portière.",
+   "shots": [
+    {
+     "says": "Les mêmes traces",
+     "bg": "house_across",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h53"
+    },
+    {
+     "says": "Monte dans la voiture",
+     "bg": "street",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "police",
+       "action": "smile"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "morning",
+     "tag": "QI ∞ · 7h53"
+    },
+    {
+     "says": "ta déposition",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "police",
+       "action": "point",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "police_van",
+       "place": "behind"
+      }
+     ],
+     "mood": "morning",
+     "tag": "QI ∞ · 7h53",
+     "focus": 1
+    },
+    {
+     "says": "ta mère te pousse",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "point",
+       "pos": "right"
+      },
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "QI ∞ · 7h54",
+     "focus": 1
+    }
+   ],
+   "keywords": [
+    "mêmes traces",
+    "voiture",
+    "ta mère"
+   ]
+  },
+  {
+   "narration": "Clac. Les portières se verrouillent. Ton cerveau calcule la route. Le commissariat, c'est à gauche. Il tourne à droite. Vers la forêt.",
+   "shots": [
+    {
+     "says": "Les portières se verrouillent",
+     "bg": "police_car",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "police",
+       "action": "drive",
+       "pos": "right"
+      }
+     ],
+     "sfx": [
+      "door",
+      "thud"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "QI ∞ · 7h55",
+     "focus": 0
+    },
+    {
+     "says": "Ton cerveau calcule",
+     "bg": "police_car",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h55"
+    },
+    {
+     "says": "Le commissariat",
+     "bg": "police_car",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "gps_forest",
+       "place": "big"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "QI ∞ · 7h56"
+    },
+    {
+     "says": "Il tourne à droite",
+     "bg": "police_car",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "police",
+       "action": "drive"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "gloomy",
+     "tag": "QI ∞ · 7h56"
+    },
+    {
+     "says": "Vers la forêt",
+     "bg": "forest_road",
+     "framing": "wide",
+     "chars": [],
+     "items": [
+      {
+       "name": "police_van",
+       "place": "drive_across"
+      }
+     ],
+     "sfx": [
+      "car"
+     ],
+     "camera": "pan_right",
+     "mood": "gloomy",
+     "tag": "QI ∞ · 7h57"
+    }
+   ],
+   "keywords": [
+    "verrouillent",
+    "gauche",
+    "droite",
+    "forêt"
+   ]
+  },
+  {
+   "narration": "Le téléphone du policier sonne. « [H] Oui, madame. Il est avec moi. Comme prévu. » Sur l'écran, un prénom. Nathalie. Ta mère.",
+   "shots": [
+    {
+     "says": "Le téléphone du policier",
+     "bg": "police_car",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "police",
+       "action": "phone"
+      }
+     ],
+     "sfx": [
+      "vibrate"
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "QI ∞ · 7h58"
+    },
+    {
+     "says": "Il est avec moi",
+     "bg": "police_car",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "police",
+       "action": "smile"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h58"
+    },
+    {
+     "says": "Sur l'écran",
+     "bg": "police_car",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "call_incoming",
+       "place": "big",
+       "label": "Nathalie|mobile"
+      }
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h58"
+    },
+    {
+     "says": "Ta mère",
+     "bg": "police_car",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation",
+      "shock_rays"
+     ],
+     "sfx": [
+      "boom"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h58"
+    }
+   ],
+   "keywords": [
+    "sonne",
+    "comme prévu",
+    "ta mère"
+   ]
+  },
+  {
+   "narration": "Et ton cerveau rejoue tout. La tasse de ta mère. Elle n'a pas eu peur quand elle est tombée. Elle savait. Le message de ce matin venait de son téléphone.",
+   "shots": [
+    {
+     "says": "ton cerveau rejoue tout",
+     "bg": "police_car",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "think"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "night",
+     "tag": "QI ∞ · 7h59"
+    },
+    {
+     "says": "La tasse de ta mère",
+     "bg": "kitchen",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "cup",
+       "place": "fall"
+      }
+     ],
+     "sfx": [
+      "glass"
+     ],
+     "mood": "flashback",
+     "tag": "CE MATIN"
+    },
+    {
+     "says": "Elle n'a pas eu peur",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "smile"
+      }
+     ],
+     "mood": "flashback",
+     "tag": "CE MATIN"
+    },
+    {
+     "says": "Elle savait",
+     "bg": "kitchen",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "mom",
+       "action": "smile"
+      }
+     ],
+     "fx": [
+      "math"
+     ],
+     "camera": "zoom_in",
+     "mood": "flashback",
+     "tag": "CE MATIN"
+    },
+    {
+     "says": "son téléphone",
+     "bg": "police_car",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "cry"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h59"
+    }
+   ],
+   "keywords": [
+    "tasse",
+    "savait",
+    "son téléphone"
+   ]
+  },
+  {
+   "narration": "Tu fais quoi ? A : tu sautes de la voiture en marche. B : tu fais semblant de ne rien savoir. Dis-le en commentaire, la partie trois sort avec ton choix.",
+   "shots": [
+    {
+     "says": "Tu fais quoi",
+     "bg": "police_car",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "mood": "danger",
+     "tag": "QI ∞"
+    },
+    {
+     "says": "A : tu sautes",
+     "bg": "forest_road",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run",
+       "pos": "left"
+      }
+     ],
+     "items": [
+      {
+       "name": "police_van",
+       "place": "drive_across"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "A"
+    },
+    {
+     "says": "B : tu fais semblant",
+     "bg": "police_car",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "smile",
+       "pos": "left"
+      },
+      {
+       "role": "police",
+       "action": "drive",
+       "pos": "right"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "B",
+     "focus": 0
+    },
+    {
+     "says": "Dis-le en commentaire",
+     "bg": "forest_road",
+     "framing": "wide",
+     "chars": [],
+     "items": [
+      {
+       "name": "police_van",
+       "place": "drive_across"
+      }
+     ],
+     "label": "A : SAUTER / B : FAIRE SEMBLANT",
+     "mood": "gloomy"
+    }
+   ],
+   "keywords": [
+    "sautes",
+    "semblant",
+    "commentaire"
+   ]
+  }
+ ],
+ "youtube_title": "QI infini : le policier ne va pas au commissariat, partie 2",
+ "youtube_description": "A : tu sautes de la voiture en marche. B : tu fais semblant de ne rien savoir. Ton choix en commentaire décide de la partie 3.\n\n#histoire #animation #pov",
+ "tags": [
+  "histoire",
+  "pov",
+  "animation",
+  "qi infini",
+  "génie",
+  "mystère",
+  "famille",
+  "partie 2",
+  "et si",
+  "ifstorm"
+ ],
+ "short_title": "QI infini : le policier ne va pas au commissariat 😱 Partie 2 #Shorts",
+ "thumbnail_text": "QI ∞",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded police car on a foggy forest road, no text.",
+ "thumbnail_other_label": "",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "police_car",
+  "framing": "medium",
+  "chars": [
+   {
+    "role": "hero",
+    "action": "shock"
+   }
+  ],
+  "fx": [
+   "math"
+  ]
+ },
+ "next_episode_teaser": "ton choix : sauter ou faire semblant"
+}
