@@ -25,6 +25,30 @@ function chalkboardTex(lines, drawing = 'parabola') {
       c.font = `400 ${H * 0.07}px Caveat, cursive`; c.fillText('y', W * 0.77, H * 0.12); c.fillText('x', W * 0.93, H * 0.84); }
   });
 }
+// tableau à moitié effacé (traces de maths) + consigne en grosses capitales à la craie, révélée lettre par lettre
+let BOARD = null;
+function writableBoard(SB) {
+  const tex = canvasTex(2048, 680, null), { c } = tex.userData;
+  const draw = (k) => { const g = c.getContext('2d'), W = c.width, H = c.height;
+    const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#2c5e45'); gr.addColorStop(1, '#245239'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const r = rng(17); for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(255,255,255,${0.006 + r() * 0.016})`; g.beginPath(); g.ellipse(r() * W, r() * H, 30 + r() * 120, 6 + r() * 20, r() * 3, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(245,245,235,0.07)'; g.font = `400 ${H * 0.13}px Caveat, cursive`; g.fillText('ax² + bx + c', W * 0.06, H * 0.3); g.fillText('Δ = b² − 4ac', W * 0.08, H * 0.62); g.fillText('x = −b / 2a', W * 0.55, H * 0.85);
+    const lines = String(SB.text || '').split('\n'), total = lines.join('').length; let left = Math.round(total * k);
+    g.fillStyle = 'rgba(236,240,230,0.93)'; g.font = `600 ${H * 0.165}px "DejaVu Sans", sans-serif`; try { g.letterSpacing = `${H * 0.012}px`; } catch (e) {}   // TOI : capitales nettes à la craie g.textAlign = 'center';
+    lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length; if (!part) return; g.textAlign = 'left'; g.fillText(part, W * 0.5 - g.measureText(ln).width / 2, H * (0.3 + i * 0.26)); });
+    g.textAlign = 'left'; tex.needsUpdate = true; };
+  BOARD = { k: -1, draw, set(k) { k = Math.max(0, Math.min(1, k)); if (Math.abs(k - this.k) > 1e-3) { this.k = k; draw(k); } } };
+  draw(0); BOARD.k = 0; return tex;
+}
+export function updateBoard(t) { const SB = (window.SPEC || {}).board; if (!BOARD || !SB) return; const a = SB.write_start ?? 0, b = SB.write_end ?? a; BOARD.set(b > a ? (t - a) / (b - a) : (t >= a ? 1 : 0)); }
+function signTex(lines, bg = '#2a4a8a', fg = '#ffffff') { return canvasTex(512, 160, (c, W, H) => { c.fillStyle = bg; c.fillRect(0, 0, W, H); c.fillStyle = fg; c.textAlign = 'center';
+  c.font = `bold ${H * 0.42}px sans-serif`; c.fillText(lines[0], W / 2, H * 0.52); if (lines[1]) { c.font = `${H * 0.2}px sans-serif`; c.fillText(lines[1], W / 2, H * 0.82); } }); }
+function phonePosterTex() { return canvasTex(300, 420, (c, W, H) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.fillStyle = '#1a2a6a'; c.font = 'bold 40px sans-serif'; c.textAlign = 'center'; c.fillText('EN CLASSE', W / 2, 52);
+  c.fillStyle = '#2a3a8a'; c.fillRect(W / 2 - 40, 110, 80, 150); c.strokeStyle = '#e02a2a'; c.lineWidth = 16; c.beginPath(); c.arc(W / 2, 185, 95, 0, 7); c.stroke(); c.beginPath(); c.moveTo(W / 2 - 67, 118); c.lineTo(W / 2 + 67, 252); c.stroke();
+  c.fillStyle = '#1a2a6a'; c.font = 'bold 30px sans-serif'; c.fillText('PORTABLE', W / 2, 340); c.fillText('INTERDIT', W / 2, 378); }); }
+function timetableTex() { return canvasTex(480, 340, (c, W, H) => { c.fillStyle = '#fbfbf6'; c.fillRect(0, 0, W, H); c.fillStyle = '#1a1a2a'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center'; c.fillText('EMPLOI DU TEMPS – 2de 3', W / 2, 32);
+  const cols = ['#f07a6a', '#f6c04a', '#7ac87a', '#6aa8e8', '#b08ae0', '#f0a0c8'], r = rng(4); for (let y = 0; y < 8; y++) for (let x = 0; x < 5; x++) { c.fillStyle = cols[Math.floor(r() * 6)]; c.fillRect(40 + x * 86, 52 + y * 34, 80, 28); }
+  c.fillStyle = '#e8403a'; c.beginPath(); c.arc(14, 14, 9, 0, 7); c.fill(); c.fillStyle = '#3a7ad8'; c.beginPath(); c.arc(W - 14, 14, 9, 0, 7); c.fill(); }); }
 function posterTex(kind, seed) {
   const r = rng(seed);
   return canvasTex(400, 560, (c, W, H) => {
@@ -55,7 +79,7 @@ export const SETS_REAL = {
       const grp = new THREE.Group(); grp.position.set(...pos); grp.rotation.y = rotY; grp.add(low); g.add(grp);
       boxR(grp, W, 0.05, 0.03, plain('#3e4c5e', 0.5), [0, LOW, 0.015]); return grp; };
     const back = wall(w, [0, 0, -d / 2], 0);
-    wall(w, [0, 0, d / 2], Math.PI);
+    const front = wall(w, [0, 0, d / 2], Math.PI);   // mur du TABLEAU : les élèves le regardent (+z), comme dans une vraie classe
     wall(d, [w / 2, 0, 0], -Math.PI / 2);
     const WIN = [-2.6, 0, 2.6].map(x => ({ x, y: 1.0, w: 2.1, h: 1.75 }));
     const left = wall(d, [-w / 2, 0, 0], Math.PI / 2, WIN);
@@ -70,18 +94,26 @@ export const SETS_REAL = {
     ['shrub_01', 'shrub_02'].forEach((m, i) => model(g, m, { pos: [-6.4, 0, -2 + i * 3.5], h: 1.2 }));
     plane(g, 40, 40, pbr(firstTex(['grass', 'aerial_grass']), 40, 40, { tile: 4, tint: '#c8d8b0' }), [-25, -0.02, 0], [-Math.PI / 2, 0, 0]);
     // tableau vert + rebord à craie + cadre alu
-    const board = std(chalkboardTex(['Fonctions du second degré', 'f(x) = ax² + bx + c', 'Δ = b² − 4ac', 'sommet : x = −b / 2a']), 0.92);
-    boxR(back, 4.3, 1.45, 0.05, plain('#b8bec6', 0.35, 0.6), [-0.2, 1.62, 0.03]);
-    plane(back, 4.15, 1.32, board, [-0.2, 1.62, 0.06]);
-    boxR(back, 4.2, 0.04, 0.12, plain('#b8bec6', 0.35, 0.6), [-0.2, 0.9, 0.09]);
-    for (let i = 0; i < 4; i++) boxR(back, 0.08, 0.012, 0.012, plain(['#ffffff', '#f2e05a', '#f4a0c0', '#ffffff'][i], 0.9), [-1.5 + i * 0.12, 0.925, 0.1]);
-    model(back, 'wall_clock', { pos: [2.6, 2.55, 0.02], h: 0.34 });
+    const SB = (window.SPEC || {}).board;   // 11/12 tableau qui s'écrit (SPEC.board = { text, write_start, write_end })
+    const board = std(SB ? writableBoard(SB) : chalkboardTex(['Fonctions du second degré', 'f(x) = ax² + bx + c', 'Δ = b² − 4ac', 'sommet : x = −b / 2a']), 0.92);
+    boxR(front, 4.3, 1.45, 0.05, plain('#b8bec6', 0.35, 0.6), [-0.2, 1.62, 0.03]);
+    plane(front, 4.15, 1.32, board, [-0.2, 1.62, 0.06]);
+    boxR(front, 4.2, 0.04, 0.12, plain('#b8bec6', 0.35, 0.6), [-0.2, 0.9, 0.09]);
+    for (let i = 0; i < 4; i++) boxR(front, 0.08, 0.012, 0.012, plain(['#ffffff', '#f2e05a', '#f4a0c0', '#ffffff'][i], 0.9), [-1.5 + i * 0.12, 0.925, 0.1]);
+    model(front, 'wall_clock', { pos: [1.55, 2.62, 0.02], h: 0.36 });
+    plane(front, 0.62, 0.44, std(timetableTex(), 0.9), [2.65, 1.75, 0.012]);   // emploi du temps à côté du tableau (TOI)
+    plane(front, 0.34, 0.48, std(phonePosterTex(), 0.9), [3.55, 1.6, 0.012]);
+    { // porte de la salle (mur de droite, près du tableau) + plaque « Salle 112 »
+      const dw = new THREE.Group(); dw.position.set(w / 2 - 0.01, 0, 3.0); dw.rotation.y = -Math.PI / 2; g.add(dw);
+      boxR(dw, 1.06, 2.16, 0.06, plain('#c9a27a', 0.6), [0, 1.08, 0.02]); boxR(dw, 1.18, 2.24, 0.04, plain('#8a8f98', 0.4, 0.5), [0, 1.12, 0.0]);
+      boxR(dw, 0.3, 0.5, 0.02, plain('#cfe4f2', 0.1, 0.2), [0.18, 1.55, 0.06]); boxR(dw, 0.14, 0.04, 0.06, plain('#b8bcc4', 0.3, 0.8), [-0.38, 1.05, 0.08]);
+      plane(dw, 0.5, 0.16, std(signTex(['Salle 112', '2de 3']), 0.6), [0, 2.45, 0.02]); }
     [['table', 2.7, 1.55], ['map', 3.45, 1.55]].forEach(([k, x, y], i) => plane(back, 0.6, 0.84, std(posterTex(k, i)), [x, y, 0.012]));
     // bureau du prof + ordi + plante
-    model(g, 'metal_office_desk', { pos: [2.2, 0, -3.3], rotY: Math.PI, h: 0.76 });
-    model(g, 'classic_laptop', { pos: [2.0, 0.77, -3.25], rotY: Math.PI * 0.9 });
-    model(g, 'binder_notebook', { pos: [2.6, 0.77, -3.2] });
-    model(g, 'potted_plant_01', { pos: [4.1, 0, -3.8], h: 1.1 });
+    model(g, 'metal_office_desk', { pos: [-2.2, 0, 3.35], rotY: 0, h: 0.76 });
+    model(g, 'classic_laptop', { pos: [-2.0, 0.77, 3.3], rotY: -Math.PI * 0.1 });
+    model(g, 'binder_notebook', { pos: [-2.6, 0.77, 3.25] });
+    model(g, 'potted_plant_01', { pos: [-4.1, 0, 3.8], h: 1.1 });
     // côté droit : étagères de livres, liège, poubelle, cartons
     model(g, 'steel_frame_shelves_01', { pos: [4.45, 0, 0.6], rotY: -Math.PI / 2, h: 1.9 });
     model(g, 'book_encyclopedia_set_01', { pos: [4.35, 0.83, 0.6], rotY: -Math.PI / 2 });
@@ -92,7 +124,8 @@ export const SETS_REAL = {
     model(g, 'potted_plant_02', { pos: [-4.3, 0.98, 0], h: 0.45 });
     const cork = canvasTex(900, 500, (c, W, H) => { c.fillStyle = '#c49a64'; c.fillRect(0, 0, W, H); const r = rng(8); for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '90,60,30' : '230,200,150'},0.25)`; c.fillRect(r() * W, r() * H, 3, 3); }
       for (let i = 0; i < 9; i++) { c.save(); c.translate(60 + (i % 5) * 170 + r() * 20, 60 + Math.floor(i / 5) * 220 + r() * 30); c.rotate((r() - 0.5) * 0.2); c.fillStyle = ['#fff', '#fff6a0', '#d0f0ff', '#ffd0e0'][i % 4]; c.fillRect(0, 0, 130, 170); c.fillStyle = 'rgba(40,40,60,0.6)'; for (let k = 0; k < 6; k++) c.fillRect(14, 24 + k * 22, 60 + r() * 50, 6); c.fillStyle = '#e83a3a'; c.beginPath(); c.arc(65, 8, 7, 0, 7); c.fill(); c.restore(); } });
-    const rw = new THREE.Group(); rw.position.set(w / 2 - 0.01, 0, -1.6); rw.rotation.y = -Math.PI / 2; g.add(rw);
+    const rw = new THREE.Group(); rw.position.set(1.2, 0, -d / 2 + 0.01); g.add(rw);   // liège + affiches au mur du fond (vu derrière les élèves, comme chez TOI)
+    [['table', -1.4, 1.55], ['map', -2.2, 1.55]].forEach(([k, x, y], i) => plane(rw, 0.6, 0.84, std(posterTex(k, i + 2)), [x, y, 0.012]));
     boxR(rw, 2.1, 1.2, 0.03, plain('#8a6a48', 0.7), [0, 1.65, 0.015]); plane(rw, 2.0, 1.1, std(cork, 0.95), [0, 1.65, 0.035]);
     // néons au plafond
     for (const x of [-2.4, 0, 2.4]) for (const z of [-2.2, 1.0]) {
@@ -102,7 +135,7 @@ export const SETS_REAL = {
     // tables + chaises d'élèves (4 colonnes x 4 rangs). Comme chez TOI les élèves sont filmés DEPUIS le tableau :
     // ils regardent la caméra (+z), la table est devant eux (elle cache le bas du corps), la chaise derrière.
     const seats = [];
-    for (const x of [-3.0, -2.2, -0.4, 0.4, 2.2, 3.0]) for (const z of [-2.7, -1.25, 0.2, 1.65]) {   // tables par deux, classe pleine
+    for (const x of [-3.0, -2.2, -1.2, -0.4, 0.4, 1.2, 2.2, 3.0]) for (const z of [-2.7, -1.25, 0.2, 1.65]) {   // tables par deux, classe pleine
       const dk = model(g, 'SchoolDesk_01', { pos: [x, 0, z + 0.5], rotY: 0, h: 0.76 });
       if (dk) { const bb = new THREE.Box3().setFromObject(dk);   // panneau de façade : cache les jambes des élèves assis (tables TOI)
         boxR(g, (bb.max.x - bb.min.x) * 0.96, 0.46, 0.015, plain('#9aa6b2', 0.6, 0.3), [x, 0.43, bb.max.z - 0.03]); }
@@ -115,12 +148,12 @@ export const SETS_REAL = {
     for (const x of [-2.4, 2.4]) { const p = new THREE.PointLight('#fff6e8', 2.2, 9, 1.6); p.position.set(x, h - 0.4, -0.6); g.add(p); }
     g.add(new THREE.AmbientLight('#eef2ff', 0.45)); { const up = new THREE.PointLight('#ffffff', 1.6, 7, 1.2); up.position.set(0, 1.6, 0.5); g.add(up); }
     return { real: true, hdri: firstHdri(HDRI_CLASS), env: 0.95, room: { w, d, h }, sky: [],
-      slots: SLOTS_CLASS, seated: { far_left: true, left: true, center: true, right: true, far_right: true }, seatY: 0.47, desks: true,
+      slots: SLOTS_CLASS, seated: { far_left: true, left: true, center: true, right: true, far_right: true }, faceOpp: { board: true, teacher_desk: true, board_right: true }, seatY: 0.47, desks: true,
       extras: seats.filter(([x, z]) => !Object.values(SLOTS_CLASS).some(([a, b]) => Math.abs(a - x) < 0.1 && Math.abs(b - z) < 0.1)),
       surfaceY: 0.76, interior: true, mood: 'real' };
   },
 };
-const SLOTS_CLASS = { far_left: [-2.2, 1.65], left: [-0.4, 0.2], center: [-0.4, 1.65], right: [0.4, 1.65], far_right: [2.2, 1.65] };
+const SLOTS_CLASS = { far_left: [-2.2, 1.65], left: [-1.2, 1.65], center: [-0.4, 1.65], right: [0.4, 1.65], far_right: [2.2, 1.65], board: [0.5, 3.75], board_write: [0.3, 3.95], board_right: [-1.0, 2.9], teacher_desk: [-2.2, 3.85], at_desk: [-1.5, 2.75] };
 const HDRI_CLASS = ['school', 'park', 'sunny', 'skies', 'partly'];
 NEEDS_REAL.classroom_real = { models: MODELS_CLASS, textures: 'ALL', hdris: HDRI_CLASS };
 export const SET_ALIASES_REAL = { classe_real: 'classroom_real' };

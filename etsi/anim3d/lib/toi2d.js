@@ -74,14 +74,19 @@ const FACES = {
   relief: { lid: 1, happy: true, brow: [-4, 2], mouth: 'smile' },
   relief_open: { lid: 1, happy: true, brow: [-4, 2], mouth: 'grin' },
   lick: { lid: 0.4, brow: [0, -2], mouth: 'smile' },
+  // 11/12 visages relevés chez TOI
+  smug: { lid: 0.52, brow: [4, -12], mouth: 'smirk', oneBrowUp: true },          // sourire en coin, un sourcil levé
+  calm: { lid: 0.6, brow: [0, 2], mouth: 'none', lookDown: true },               // paupières lourdes, regard baissé
+  content: { lid: 1, happy: true, brow: [-3, -3], mouth: 'smile' },             // yeux fermés heureux, petit sourire
+  sly: { lid: 0.55, brow: [2, -4], mouth: 'smile', lookDown: true },
 };
 
 function eyeTOI(g, x, y, side, F, lid, look, headCol) {
-  const rx = 15, ry = 21;
+  const rx = 21, ry = 21;   // 11/12 yeux plus larges (mesurés chez TOI : ~0,2 du diamètre de la tête)
   if (F.happy) { quadStroke(g, [x - 15, y + 6], [x, y - 14], [x + 15, y + 6], 7); return; }
   if (F.squeeze) { stroke(g, [[x + side * 14, y - 12], [x - side * 10, y], [x + side * 14, y + 12]], 7); return; }
   if (lid >= 0.95) { quadStroke(g, [x - 16, y + 2], [x, y + 12], [x + 16, y + 2], 7); return; }   // endormi : ∪
-  const lx = x + look * 5;
+  const lx = x + look * 5; if (F.lookDown) y += 5;
   if (F.wide) {   // choqué : grand blanc + petite pupille
     ell(g, x, y, 22, 25, '#ffffff', 6); ell(g, lx, y + 2, 6, 7, INK, 0); return;
   }
@@ -97,13 +102,14 @@ function eyeTOI(g, x, y, side, F, lid, look, headCol) {
     const top = y - ry - 6, cut = y - ry + 2 * ry * lid, tilt = (F.slant || 0) * side * 7;
     g.save(); g.beginPath(); g.ellipse(lx, y, rx * r + 2, ry * r + 2, 0, 0, Math.PI * 2); g.clip();
     g.fillStyle = headCol; g.beginPath(); g.moveTo(x - 30, top); g.lineTo(x + 30, top); g.lineTo(x + 30, cut - tilt); g.lineTo(x - 30, cut + tilt); g.closePath(); g.fill(); g.restore();
-    stroke(g, [[x - 19, cut + tilt * 1.25], [x + 19, cut - tilt * 1.25]], 7);
+    stroke(g, [[x - rx - 5, cut + tilt * 1.25], [x + rx + 5, cut - tilt * 1.25]], 8);
   }
 }
 function mouthTOI(g, kind, x, y, t) {
   switch (kind) {
     case 'dash': stroke(g, [[x - 9, y], [x + 9, y - 1]], 6); break;
     case 'smile': quadStroke(g, [x - 16, y - 4], [x, y + 10], [x + 16, y - 4], 6); break;
+    case 'none': break;
     case 'smirk': quadStroke(g, [x - 12, y + 2], [x + 4, y + 6], [x + 16, y - 6], 6); break;
     case 'frown': quadStroke(g, [x - 14, y + 6], [x, y - 6], [x + 14, y + 6], 6); break;
     case 'o': ell(g, x + 4, y, 6, 7, '#5a1e3a', 5); break;
@@ -142,6 +148,22 @@ function hairFront(g, H, hc, col, style, x, seed, facing) {
   if (style === 'curly') {
     for (let i = 0; i < 11; i++) { const a = Math.PI * (1.02 + 0.96 * i / 10); ell(g, cx + Math.cos(a) * rx * 0.98, hc + Math.sin(a) * ry * 0.98 - 4, 34, 30, col, LW); }
     ell(g, cx, top + 18, rx * 0.8, 34, col, 0);
+    return;
+  }
+  if (style === 'bob') {   // carré (prof TOI) : casque de cheveux qui encadre le visage jusqu'au menton + frange droite
+    for (const sd of [-1, 1]) shape(g, c => { c.moveTo(cx + sd * rx * 0.55, top + 6); c.quadraticCurveTo(cx + sd * rx * 1.25, hc - ry * 0.4, cx + sd * rx * 1.14, hc + ry * 1.05);
+      c.lineTo(cx + sd * rx * 0.74, hc + ry * 1.0); c.quadraticCurveTo(cx + sd * rx * 0.86, hc, cx + sd * rx * 0.45, hc - ry * 0.4); c.closePath(); }, col);
+    shape(g, c => { c.moveTo(cx - rx * 1.0, hc - ry * 0.2); c.bezierCurveTo(cx - rx * 1.06, top - 30, cx + rx * 1.06, top - 30, cx + rx * 1.0, hc - ry * 0.2);
+      c.lineTo(cx + rx * 0.5, hc - ry * 0.42); c.lineTo(cx + facing * 14 + 8, hc - ry * 0.5); c.lineTo(cx + facing * 14 - 18, hc - ry * 0.3); c.lineTo(cx - rx * 0.55, hc - ry * 0.45); c.closePath(); }, col);
+    shape(g, c => { c.moveTo(cx - rx * 0.2, top + 10); c.quadraticCurveTo(cx, top - 6, cx + rx * 0.25, top + 14); }, null, 5);
+    return;
+  }
+  if (style === 'spiky') {   // rouquin TOI : calotte + grosse mèche en virgule au milieu du front
+    shape(g, c => { c.moveTo(cx - rx * 1.04, hc - ry * 0.05); c.bezierCurveTo(cx - rx * 1.15, top - 50, cx + rx * 1.15, top - 50, cx + rx * 1.04, hc - ry * 0.05);
+      c.lineTo(cx + rx * 0.82, hc - ry * 0.42); c.lineTo(cx + rx * 0.5, hc - ry * 0.38); c.lineTo(cx + rx * 0.2, hc - ry * 0.52); c.lineTo(cx + 6 + facing * 10, hc - ry * 0.12);
+      c.lineTo(cx - rx * 0.12, hc - ry * 0.5); c.lineTo(cx - rx * 0.5, hc - ry * 0.4); c.lineTo(cx - rx * 0.85, hc - ry * 0.45); c.closePath(); }, col);
+    celShade(g, c => { c.ellipse(cx, top + 30, rx * 0.95, 60, 0, 0, Math.PI * 2); }, mul(col, 0.82), 0, 16);
+    shape(g, c => { c.moveTo(cx - 20, top - 12); c.quadraticCurveTo(cx + 10, top - 50, cx + 40, top - 30); }, null, 6);
     return;
   }
   if (style === 'bun') ell(g, cx + 6, top - 16, 40, 34, col);
@@ -252,7 +274,8 @@ export function drawTOI(g, o, x, P, opts) {
     const hcol = opts.white ? '#ffffff' : headCol;
     glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist);
   };
-  for (const a of armPts) if (!a.front) drawArm(a);
+  const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
+  for (const a of armPts) if (!a.front || BACK) drawArm(a);
   // ---- torse (sweat à capuche) : trapèze arrondi + ombre cel + poche + cordons
   const tw = (kid ? 92 : 108), bw = (kid ? 86 : 100);
   const torso = (c) => { c.moveTo(cx - tw + lean * 0.3, shoulderY + 18); c.quadraticCurveTo(cx + lean * 0.3, shoulderY - 14, cx + tw + lean * 0.3, shoulderY + 18);
@@ -260,15 +283,29 @@ export function drawTOI(g, o, x, P, opts) {
   shape(g, torso, jacket, 0);
   celShade(g, torso, mul(jacket, 0.78), -34, 0);
   shape(g, torso, null);
-  if (x.tie) {   // chemise + cravate (prof, patron)
+  if (BACK) {   // capuche dans le dos
+    if (!o.dress && !x.tie) { shape(g, c => { c.moveTo(cx - 58 * S, shoulderY + 4); c.quadraticCurveTo(cx, shoulderY - 18, cx + 58 * S, shoulderY + 4); c.quadraticCurveTo(cx + 50 * S, shoulderY + 92, cx, shoulderY + 104); c.quadraticCurveTo(cx - 50 * S, shoulderY + 92, cx - 58 * S, shoulderY + 4); c.closePath(); }, mul(jacket, 0.86), 6);
+      stroke(g, [[cx, shoulderY + 104], [cx, hip - 10]], 4, mul(jacket, 0.7)); }
+  } else if (x.tie) {   // chemise + cravate (prof, patron)
     shape(g, c => { c.moveTo(cx - 34, shoulderY + 4); c.lineTo(cx, shoulderY + 70); c.lineTo(cx + 34, shoulderY + 4); c.closePath(); }, '#f4f4f4', 5);
     shape(g, c => { c.moveTo(cx - 9, shoulderY + 16); c.lineTo(cx + 9, shoulderY + 16); c.lineTo(cx + 14, shoulderY + 120); c.lineTo(cx, shoulderY + 140); c.lineTo(cx - 14, shoulderY + 120); c.closePath(); }, x.tie, 5);
   } else if (!o.dress) {
     // capuche roulée autour du cou + cordons + poche ventrale
     shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 10, 74 * S, 26, 0, 0, Math.PI * 2); }, mul(jacket, 0.88), 6);
-    for (const s of [-1, 1]) { stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 9, INK); stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 4, '#f4f4f8'); }
+    for (const s of [-1, 1]) { stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 9, INK); stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 4, x.strings || '#f4f4f8'); }
     if (!sit) shape(g, c => { c.moveTo(cx - 70 * S, hip - 92); c.lineTo(cx + 70 * S, hip - 92); c.lineTo(cx + 84 * S, hip - 18); c.lineTo(cx - 84 * S, hip - 18); c.closePath(); }, mul(jacket, 0.9), 5);
   }
+  if (!BACK && x.cardigan) {   // gilet ouvert sur un haut de couleur (fille TOI : gilet crème sur haut jaune)
+    shape(g, c => { c.moveTo(cx - 30, shoulderY + 14); c.lineTo(cx + 30, shoulderY + 14); c.lineTo(cx + 34, hip + 8); c.lineTo(cx - 34, hip + 8); c.closePath(); }, x.top || '#f2b52e', 5);
+    for (const sd of [-1, 1]) stroke(g, [[cx + sd * 30, shoulderY + 16], [cx + sd * 34, hip + 6]], 5, mul(jacket, 0.75));
+  }
+  if (o.longDress && !sit) {   // robe longue (prof) : jupe évasée jusqu'aux chevilles + ceinture
+    const sk = (c) => { c.moveTo(cx - bw, hip - 20); c.lineTo(cx + bw, hip - 20); c.quadraticCurveTo(cx + bw + 40, sole - 120, cx + bw + 34, sole - 55); c.lineTo(cx - bw - 34, sole - 55); c.quadraticCurveTo(cx - bw - 40, sole - 120, cx - bw, hip - 20); c.closePath(); };
+    shape(g, sk, jacket, 0); celShade(g, sk, mul(jacket, 0.8), -30, 0); shape(g, sk, null);
+    stroke(g, [[cx - bw + 4, hip - 22], [cx + bw - 4, hip - 22]], 7, mul(jacket, 0.6));
+  }
+  if (!BACK && x.ribbon) { shape(g, c => { c.moveTo(cx - 14, shoulderY + 10); c.lineTo(cx + 14, shoulderY + 10); c.lineTo(cx + 6, shoulderY + 30); c.closePath(); }, x.ribbon, 4);
+    for (const sd of [-1, 1]) shape(g, c => { c.moveTo(cx + sd * 2, shoulderY + 28); c.lineTo(cx + sd * 18, shoulderY + 80); c.lineTo(cx + sd * 6, shoulderY + 78); c.closePath(); }, x.ribbon, 4); }
   if (x.backpack) for (const s of [-1, 1]) stroke(g, [[cx + s * 56, shoulderY + 8], [cx + s * 66, shoulderY + 150]], 12, mul(x.backpack, 0.7));
   if (opts.extra) opts.extra(g, { cx, shoulderY, hip, S });
   // ---- tête
@@ -278,25 +315,42 @@ export function drawTOI(g, o, x, P, opts) {
   shape(g, head, headCol, 0);
   celShade(g, head, opts.white ? '#dcd8ee' : mul(headCol, 0.86), -26, -14);
   shape(g, head, null, LW + 1);
-  if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.curls ? 'curly' : x.bun ? 'bun' : 'short'), { ...x, cap: o.cap }, seed, facing);
+  if (BACK) {   // arrière de la tête : cheveux qui couvrent le crâne (rien pour le héros chauve)
+    const hasHair = (!opts.white || opts.hairOnWhite) && o.hat !== null, hcol = o.hat === 'cap' ? (o.cap || '#3a3a5a') : (o.hair || '#3a2416');
+    if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.45 : ryH * 0.38;
+      const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.03, hc + low * 0.6); c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
+      shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
+      if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
+    if (opts.extraHead) opts.extraHead(g, { H, hc });
+    g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); return;
+  }
+  if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
   // visage
   const F = FACES[P.expr] || FACES.neutral;
   const lid = Math.max(F.lid, opts.blink ? 1 : 0, P.sleep ? 1 : 0);
-  const fx = H.cx + facing * 26, ey = hc + 4, look = (P.look || 0) + facing * 0.6;
+  const turn = opts.turn ?? facing * 0.6, at = Math.abs(turn), ts = Math.sign(turn);   // 11/12 tête de 3/4 continue (TOI : visage décalé, œil lointain écrasé)
+  const fx = H.cx + turn * rxH * 0.42, ey = hc + 4, look = (P.look || 0) + turn * 0.7;
+  const eyeX = (s) => fx + s * 34 * (ts && s === -ts ? 1 - 0.38 * at : 1 - 0.06 * at), eyeK = (s) => (ts && s === -ts ? 1 - 0.3 * at : 1);
   const Fe = P.sleep ? { ...F, happy: false, wide: false, squeeze: false } : F;
   for (const s of [-1, 1]) {
-    const exx = fx + s * 34 * (facing && s === -facing ? 0.85 : 1);
-    eyeTOI(g, exx, ey, s, Fe, lid, look, headCol);
+    const exx = eyeX(s);
+    g.save(); g.translate(exx, ey); g.scale(eyeK(s), 1); g.translate(-exx, -ey);
+    eyeTOI(g, exx, ey, s, Fe, lid, look, headCol); g.restore();
     if (!(F.oneBrow && s < 0)) {   // sourcils épais
-      const [dI, dO] = F.brow, by = ey - 38;
+      let [dI, dO] = F.brow; const by = ey - 40; if (F.oneBrowUp) { if (s < 0) { dI = 2; dO = 2; } else { dI -= 4; dO -= 8; } }
       stroke(g, [[exx - s * 16, by + dI], [exx + s * 18, by + dO]], 9);
     } else stroke(g, [[exx - 16, ey - 38], [exx + 18, ey - 40]], 9);
   }
   if (opts.white) for (const sd of [-1, 1]) {   // joues roses (TOI)
-    const gx = fx + sd * 58, gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
+    if (ts && sd === -ts && at > 0.55) continue; const gx = fx + sd * 58 * (ts && sd === -ts ? 0.7 : 1), gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
     gr.addColorStop(0, 'rgba(255,130,165,0.4)'); gr.addColorStop(1, 'rgba(255,130,165,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(gx, gy, 24, 15, 0, 0, Math.PI * 2); g.fill(); }
-  mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + facing * 6, hc + 58, t);
-  if (x.glasses) for (const s of [-1, 1]) ell(g, fx + s * 34, ey, 27, 25, 'rgba(220,240,255,0.25)', 6);
+  mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 58, t);
+  if (x.eyeDots && lid < 0.9) for (const sd of [-1, 1]) for (const [dx, dy] of [[-6, 6], [5, 9], [-1, 14], [7, 2]]) ell(g, eyeX(sd) + dx * eyeK(sd) + look * 5, ey + dy, 2.6, 2.6, '#ff8fb8', 0);   // yeux pailletés (rouquin TOI)
+  if (x.clip) { g.save(); g.translate(H.cx - rxH * 0.45, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -26, -7, 26, 7, 6), x.clip, 4); g.restore(); }
+  if (x.earrings) for (const sd of [-1, 1]) { if (ts && sd === -ts && at > 0.35) continue; const ex = H.cx + sd * rxH * (0.98 - (ts && sd === ts ? 0.12 * at : 0)), eyy = hc + ryH * 0.32; ell(g, ex, eyy, 7, 7, '#ffffff', 4); shape(g, c => { c.moveTo(ex, eyy + 10); c.lineTo(ex + 7, eyy + 20); c.lineTo(ex, eyy + 30); c.lineTo(ex - 7, eyy + 20); c.closePath(); }, '#ffffff', 4); }
+  if (x.bigGlasses) { g.save(); g.lineWidth = 10; g.strokeStyle = x.bigGlasses; for (const s2 of [-1, 1]) { g.beginPath(); g.ellipse(eyeX(s2), ey + 2, 38 * eyeK(s2), 36, 0, 0, Math.PI * 2); g.stroke(); }
+    g.beginPath(); g.moveTo(eyeX(-1) + 38 * eyeK(-1) - 2, ey - 4); g.lineTo(eyeX(1) - 38 * eyeK(1) + 2, ey - 4); g.stroke(); g.restore(); }
+  if (x.glasses) for (const s of [-1, 1]) ell(g, eyeX(s), ey, 27 * eyeK(s), 25, 'rgba(220,240,255,0.25)', 6);
   if (x.glasses) stroke(g, [[fx - 8, ey], [fx + 8, ey]], 6);
   if (x.lashes && !P.sleep) for (const s of [-1, 1]) stroke(g, [[fx + s * 50, ey - 12], [fx + s * 60, ey - 20]], 5);
   if (F.sweat || P.expr === 'nervous') shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);

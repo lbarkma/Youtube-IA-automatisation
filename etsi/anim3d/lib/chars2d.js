@@ -39,6 +39,10 @@ function outfitOf(role) {
   if (acc.includes('headscarf')) x.scarf = R.accColor || '#8a2a3a';
   if (acc.includes('antenna')) x.antenna = true;
   if (acc.includes('backpack')) x.backpack = R.packColor || '#c8502a';
+  // 11/12 détails TOI (SPEC.roles) : coiffure, lunettes, boucles d'oreilles, barrette, gilet, robe longue, cordons, yeux pailletés
+  if (['bob', 'spiky'].includes(hair)) x.hairStyle = hair;
+  if (R.bigGlasses) x.bigGlasses = R.bigGlasses; if (R.earrings) x.earrings = true; if (R.clip) x.clip = R.clip; if (R.strings) x.strings = R.strings;
+  if (R.inner) { x.cardigan = true; x.top = R.inner; } if (R.ribbon) x.ribbon = R.ribbon; if (R.eyeDots) x.eyeDots = true; if (R.longDress) o.longDress = true;
   if (R.bruise) x.bruise = true;              // série « corps » ép. 1 : œil au beurre noir (Lucas)
   if (acc.includes('bandage')) x.bandage = true;
   return { o, x, R };
@@ -104,6 +108,7 @@ const G = {
   cross: [0.22, 0.44, -0.26, 0.4], ear: [0.32, 0.3, 0.26, -0.52], warm: [0.24, 0.38, 0.06, 0.34], defend: [0.3, 0.16, 0.16, -0.22],
   mouth: [0.3, 0.32, 0.02, -0.3], chest: [0.24, 0.42, -0.04, 0.22], palm: [0.32, 0.3, 0.5, 0.12], fist: [0.34, -0.1, 0.36, -0.52],
   book: [0.26, 0.4, 0.02, 0.36], wipe: [0.3, 0.26, -0.02, -0.4],
+  desk: [0.3, 0.34, 0.16, 0.5, 1], clasp: [0.28, 0.36, -0.04, 0.42, 1], palms_low: [0.16, 0.44, 0.36, 0.74], pen: [0.3, 0.36, 0.0, 0.08, 1], give_far: [0.4, 0.12, 0.92, 0.1, 1],
 };
 const lerpA = (a, b, k) => a.map((v, i) => i < 4 ? v + (b[i] - v) * k : (k < 0.5 ? a[i] : b[i]));
 const wob = (g, t, f, amp) => [g[0], g[1] + Math.sin(t * f) * amp, g[2] + Math.sin(t * f + 1) * amp * 0.6, g[3] + Math.sin(t * f) * amp, g[4]];
@@ -117,6 +122,11 @@ function gesture(name, t, seed) {
       return [L, R];
     }
     case 'point': return [null, G.point];
+    case 'desk_hands': return [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)];   // 11/12 TOI : assis, mains posées sur la table
+    case 'clasp': return [wob(G.clasp, t, 3, 0.01), wob(G.clasp, t + 0.5, 3, 0.01)];
+    case 'present': { const seq = ['palms_low', 'chest', 'pen', 'palm'], n = seq[Math.floor(t / 0.9) % seq.length]; return [n === 'palm' ? null : wob(G[n], t, 3, 0.02), wob(G[n], t + 0.3, 3, 0.02)]; }   // prof qui explique
+    case 'hold_pen': return [null, wob(G.pen, t, 2, 0.015)];
+    case 'give_far': return [null, G.give_far];
     case 'hips': case 'angry': return [G.hips, G.hips];
     case 'head': case 'panic': return [wob(G.head, t, 9, 0.02), wob(G.head, t + 1, 9, 0.02)];
     case 'shock': return [G.cheek, G.cheek];
@@ -243,7 +253,8 @@ export function makeChar2d(spec, idx) {
 
 export function pose2d(ch, action, t, opts = {}) {
   if (ch.passenger) { if (action === 'idle' || action === 'walk' || action === 'carry') action = 'carry_back'; pose2d(ch.passenger, 'carried', t + 0.7); }
-  const P = ch.P = look(action, t, ch.seed); ch.t = t;
+  const P = ch.P = look(action, t, ch.seed); ch.t = t; ch.act = action;
+  if (ch.spec && ch.spec.expr) P.expr = ch.spec.expr;   // 11/12 visage imposé par le plan (smug, calm, content…)
   const gname = ch.gesture || (action === 'sit_talk' ? 'talk' : action);
   P.arms = gesture(gname, t, ch.seed);
   if (P.arms && gname !== 'wave') P.wave = undefined;
@@ -278,9 +289,13 @@ export function draw2d(ch, camera, tint) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, 0, 0);
   if (LOOK_TOI) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
-    drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing, white, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+    const back = Math.abs(rel) > 2.0 && !ch.lying;
+    let turn = ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
+    const mir = !back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act);   // geste d'un seul bras : du côté où il regarde
+    if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; }
+    drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
-      onArms: (arms) => arms.forEach((a, i) => { const [hx, hy] = a.pts[2], hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
+      onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;
   }
   bodyFront(new Pen(g), ch.o, { phase: P.phase || 0, expr: P.expr, mode: P.mode, look: P.look * (facing || 1), blink: P.sleep ? 1 : blink(ch.t, ch.seed), tilt: P.tilt, headTilt: P.headTilt,

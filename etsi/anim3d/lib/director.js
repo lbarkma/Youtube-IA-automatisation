@@ -11,7 +11,7 @@ import { makeProp, PROPS, PROP_ALIASES } from './props.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
 import { makeOverlay, drawOverlay } from './overlay.js';
 import { REAL, preloadReal, sky as realSky } from './real.js';
-import { NEEDS_REAL } from './sets_real.js';
+import { NEEDS_REAL, updateBoard } from './sets_real.js';
 
 const SPEC = window.SPEC || { W: 1280, H: 720, duration: 3, shots: [{ start: 0, end: 3, bg: 'bedroom', chars: [{ role: 'hero', action: 'wave' }] }], words: [] };
 const RW = window.RENDER_W || SPEC.W, RH = window.RENDER_H || SPEC.H;   // taille de rendu (peut être réduite puis agrandie par ffmpeg)
@@ -66,6 +66,22 @@ const DEFAULT_POS = [['center'], ['left', 'right'], ['left', 'center', 'right'],
 const shots = SPEC.shots || [];
 const BG_USES = {};
 shots.forEach((s, i) => { s._i = i; const b = s.bg || 'studio'; s._v = BG_USES[b] = (BG_USES[b] ?? -1) + 1; });
+// 11/12 RACCORDS (Bryan : « chez lui aucun faux raccord ») : dans un même décor, chaque perso garde SA place pendant toute la
+// scène et reste visible dans les plans où il n'est pas cité (action calme, dernier badge connu). Désactivable : SPEC.continuity=false.
+const CONTINUITY = SPEC.continuity ?? !!SPEC.real;
+if (CONTINUITY) {
+  const cast = {};
+  shots.forEach(s => { const C = cast[s.bg] = cast[s.bg] || {};
+    (s.chars || []).forEach(c => { const k = C[c.role] = C[c.role] || { pos: c.pos }; if (c.moved && c.pos !== undefined) k.pos = c.pos; else if (c.pos !== undefined) c.pos = k.pos ?? c.pos; k.pos = k.pos ?? c.pos; });   // « moved » : le perso change de place (il se lève…) et la garde ensuite
+  });
+  const last = {};
+  shots.forEach(s => { const C = cast[s.bg] || {}, L = last[s.bg] = last[s.bg] || {};
+    (s.chars || []).forEach(c => { if (c.badge !== undefined) L[c.role] = { badge: c.badge, badge_red: c.badge_red }; });
+    if (s.continuity === false || s.framing === 'insert') return;
+    const have = new Set((s.chars || []).map(c => c.role)); s.chars = s.chars || [];
+    for (const [role, v] of Object.entries(C)) if (!have.has(role)) s.chars.push({ role, action: 'idle', pos: v.pos, ...(L[role] || {}), _cast: true });
+  });
+}
 
 let setCache = { key: null }, built = null;
 const missing = new Set();
@@ -116,9 +132,12 @@ function buildShot(shot) {
   // orientation : face caméra (+z), tournés les uns vers les autres
   chars.forEach((ch, i) => {
     let yaw = 0;
-    if (info.faceOpp && info.faceOpp[ch.slot]) yaw = Math.PI;
+    const ft = ch.spec.face_to && chars.find(o => o !== ch && o.spec.role === ch.spec.face_to);
+    if (ft) yaw = Math.atan2(ft.base.x - ch.base.x, ft.base.z - ch.base.z);   // 11/12 se tourne vers un perso précis (on se passe un objet, on se parle)
+    else if (info.faceOpp && info.faceOpp[ch.slot]) yaw = Math.PI;
+    else if (info.desks && ch.seated && !ch.spec.facing) yaw = 0;   // 11/12 élèves assis à leur table : face au tableau (la caméra donne le 3/4)
     else if (n > 1 && ch.spec.facing !== 'front') {
-      const others = chars.filter(o => o !== ch); const mx = others.reduce((a, o) => a + o.base.x, 0) / others.length;
+      let others = chars.filter(o => o !== ch && !o.spec._cast); if (!others.length) others = chars.filter(o => o !== ch); const mx = others.reduce((a, o) => a + o.base.x, 0) / others.length;
       const side = Math.sign(mx - ch.base.x) || (i ? -1 : 1);
       yaw = side * (info.key === 'car' ? 0.35 : 0.55);
       if (ch.spec.facing === 'right') yaw = 0.6; if (ch.spec.facing === 'left') yaw = -0.6;
@@ -144,9 +163,11 @@ function buildShot(shot) {
   // du décor (-z), face à la caméra, à ~1,3 m comme dans une vraie conversation
   if (shot.framing === 'pov' && focus) {
     focus.pov = true; focus.root.visible = false;
+    if (!CONTINUITY) {
     const others = chars.filter(c => c !== focus), d = shot.pov_dist || 1.35;
     others.forEach((c, k) => { const off = (k - (others.length - 1) / 2) * 0.75;
       c.base.set(focus.base.x + off, 0, focus.base.z - d - Math.abs(off) * 0.25); c.yaw = -off * 0.25; c.seated = SITTING.has(c.action); });
+    }
   }
   (shot.items || []).slice(0, 3).forEach((it, j) => {
     const name = it.name || 'gift';
@@ -211,7 +232,10 @@ function cameraFor(B, t, u) {
   if (framing === 'pov' && focus) {   // vue subjective : caméra dans les yeux, regard vers les autres (ou vers le fond du décor)
     const eye = headPos(focus).add(V(0, 0.02, 0)); pos = eye;
     const others = chars.filter(c => c !== focus);
-    if (others.length) { target = others.map(c => headPos(c)).reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / others.length); target.y -= 0.12; }
+    const lookAt = shot.pov_look && chars.find(c => c.spec && c.spec.role === shot.pov_look);
+    if (CONTINUITY && lookAt) { target = headPos(lookAt); target.y -= 0.1; }
+    else if (CONTINUITY) target = eye.clone().add(V(0, -1.0, 3));   // assis à sa table : on regarde vers le tableau, sa table en bas de l'image
+    else if (others.length) { target = others.map(c => headPos(c)).reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(1 / others.length); target.y -= 0.12; }
     else if (items.length) { target = new THREE.Box3().setFromObject(items[0]).getCenter(V(0, 0, 0)); }
     else target = eye.clone().add(V(0, -0.25, -2));
     fov = 66;
@@ -264,6 +288,26 @@ function cameraFor(B, t, u) {
     if (LOOK_TOI && it && it.userData.place === 'big') { off.set(R * 0.12, 0.08, 1); fov = 36; }   // style TOI : l'objet en face, plein cadre, la classe floue derrière
     pos = target.clone().add(off.normalize().multiplyScalar(heldBy ? Math.max(dist, 0.45) : dist)); fov = 40;
   } else { target = hp; pos = hp.clone().add(dir.multiplyScalar(1.5)); }
+  // 11/12 angles de vue de la même salle (Bryan) : front = depuis le tableau face à la classe, back = du fond vers le tableau (élèves de dos),
+  // window / door = de côté, three_left / three_right = 3/4, low = contre-plongée, high = plongée ; ou un angle en degrés
+  if (shot.aim && framing !== 'pov') { const [ax, ay2, az] = shot.aim; target.add(V(ax, ay2, az)); pos.add(V(ax, ay2, az)); }   // 11/12 recadrage fin (calibrage TOI)
+  if (shot.dist && framing !== 'pov') pos = target.clone().add(pos.clone().sub(target).multiplyScalar(shot.dist));
+  if (shot.angle && framing !== 'pov') {
+    const ANG = { front: [0, 0], board: [0, 0], back: [Math.PI, 0.3], window: [-1.25, 0.05], door: [1.25, 0.05], three_left: [-0.6, 0], three_right: [0.6, 0], low: [0, -0.5], high: [0, 0.9] };
+    const [ay, dy] = ANG[shot.angle] || [(+shot.angle || 0) * Math.PI / 180, 0];
+    const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), ay); pos = target.clone().add(off); pos.y = Math.max(0.35, pos.y + dy);
+    if (shot.angle === 'low') target.y += 0.12; if (shot.angle === 'high') target.y -= 0.1;
+  }
+  // personne ne bouche le sujet : si une tête est entre la caméra et le sujet (ou collée à l'objectif), on décale l'angle
+  if (CONTINUITY && framing !== 'pov' && focus) {
+    const all = [...chars, ...(B.extras || [])].filter(c => c !== focus && !c.pov && c.root.visible !== false);
+    const blocked = (p) => all.some(c => { const h = headPos(c), seg = target.clone().sub(p), L = seg.length(); seg.normalize();
+      const k = h.clone().sub(p).dot(seg); if (k < 0.05 || k > L - 0.45) return false;
+      const lat = h.clone().sub(p).sub(seg.clone().multiplyScalar(k)).length(); return lat < 0.3 * c.scale + 0.12 || p.distanceTo(h) < 0.75; });
+    if (blocked(pos)) { const off0 = pos.clone().sub(target);
+      for (const [a, dy] of [[0.3, 0.1], [-0.3, 0.1], [0.55, 0.2], [-0.55, 0.2], [0, 0.45], [0.8, 0.3], [-0.8, 0.3], [0, 0.8]]) {
+        const p = target.clone().add(off0.clone().applyAxisAngle(V(0, 1, 0), a)); p.y += dy; if (!blocked(p)) { pos = p; break; } } }
+  }
   // mouvements de caméra
   const cam = shot.camera || 'static';
   const k = ease(u);
@@ -299,6 +343,7 @@ function cameraFor(B, t, u) {
 
 // ------------------------------------------------------------------ animation d'un plan
 function animate(B, t) {
+  updateBoard(t);
   const { shot, chars, items, info } = B;
   const dur = Math.max(0.3, shot.end - shot.start), tShot = t - shot.start, u = clamp(tShot / dur);
   chars.forEach((ch, i) => {
@@ -366,6 +411,11 @@ window.render = function (t) {
   applyMood(built, t);
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
+  if (CONTINUITY) {   // 11/12 calibrage TOI : pas de grosse tête floue collée à l'objectif ; shot.hide = rôles hors champ voulu
+    const fr = built.shot.framing || 'wide', hide = built.shot.hide || [], fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+    for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue;
+      const h = headPos(c), d = h.clone().sub(camera.position), z = d.dot(fwd);
+      c.root.visible = !(c.spec && hide.includes(c.spec.role)) && (c === built.focus || fr === 'pov' || fr === 'insert' || !(z > -0.2 && z < (built.shot.near_cull ?? 1.15))); } }
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint);
     for (const e of built.extras || []) draw2d(e, camera, tint); }
@@ -388,7 +438,7 @@ window.render = function (t) {
   }
   // badges au-dessus des têtes (11/12, comme TOI : la règle du concept chiffrée sur chaque perso, ex. souffles restants)
   const badges = [], heads = [];
-  for (const ch of [...built.chars, ...(built.extras || [])]) { if (ch.pov) continue;
+  for (const ch of [...built.chars, ...(built.extras || [])]) { if (ch.pov || ch.root.visible === false || built.shot.framing === 'insert') continue;
     const hp = headPos(ch), s0 = hp.clone().project(camera), a = hp.clone().add(V(0, 0.30 * ch.scale, 0)).project(camera);
     heads.push({ ch, x: (s0.x + 1) / 2 * RW, y: (1 - s0.y) / 2 * RH, r: Math.abs((a.y - s0.y) / 2 * RH), d: camera.position.distanceTo(hp), a }); }
   for (const hd of heads) { const ch = hd.ch, a = hd.a; const eb = built.shot.extras_badges ?? SPEC.extras_badges, ei = (built.extras || []).indexOf(ch);
