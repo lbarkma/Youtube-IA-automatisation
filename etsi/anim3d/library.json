@@ -43,7 +43,8 @@
   "forest_road",
   "house_across",
   "bridge_frost",
-  "bus_stand"
+  "bus_stand",
+  "police_car"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -378,6 +379,9 @@
   "hands_water",
   "windshield_bridge",
   "school_bus",
+  "call_incoming",
+  "gps_forest",
+  "boot_sole_43",
   "compass",
   "phone_battery",
   "survival_blanket",
@@ -599,6 +603,9 @@
   "mains_eau",
   "pare_brise",
   "bus_scolaire",
+  "appel_entrant",
+  "gps",
+  "semelle",
   "boussole",
   "batterie",
   "phone_low",
@@ -652,7 +659,6 @@
   "rideau_boulangerie",
   "boulangerie_devanture",
   "boussole_folle",
-  "gps",
   "coque",
   "aimant",
   "gourde_qui_bout",

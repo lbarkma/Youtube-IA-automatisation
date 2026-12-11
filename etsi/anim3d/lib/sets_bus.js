@@ -59,5 +59,27 @@ SETS_BUS.bus_stand = (g, v) => {
   const r = SETS.bus(g, v);
   return { ...r, seated: false, slots: { far_left: [-0.6, 2.6], left: [-0.38, 2.9], center: [0, 2.8], right: [0.38, 2.9], far_right: [0.6, 2.6] } };
 };
+// intérieur de voiture de police vu de face (caméra au tableau de bord), sièges BAS pour ne cacher personne :
+// lunette arrière sur la forêt qui défile, vitres latérales, grille de séparation, gyrophare qui teinte le plafond
+SETS_BUS.police_car = (g, v) => {
+  const W = 2.4, D = 3.2, H = 1.9;
+  const forest = canvasTex(512, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9fb0c0'); gr.addColorStop(1, '#d8e0e6'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) { const x = (i * 41) % w, th = 90 + (i * 37) % 90; c.fillStyle = i % 2 ? '#2a5a3a' : '#1e4a2e'; c.beginPath(); c.moveTo(x, h - 30 - th); c.lineTo(x - 26, h - 30); c.lineTo(x + 26, h - 30); c.fill(); }
+    c.fillStyle = '#6a6a62'; c.fillRect(0, h - 30, w, 30); });
+  mesh(new THREE.PlaneGeometry(W, D), toon('#2a2a30'), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+  mesh(new THREE.PlaneGeometry(W, D), toon('#4a4a52'), g, [0, H, 0], [Math.PI / 2, 0, 0]);
+  mesh(new THREE.PlaneGeometry(W, H), toon('#3a3a44'), g, [0, H / 2, -D / 2]);
+  mesh(new THREE.PlaneGeometry(W * 0.8, 0.7), basic('#ffffff', { map: forest }), g, [0, 1.25, -D / 2 + 0.01]);   // lunette arrière
+  for (const s of [-1, 1]) { mesh(new THREE.PlaneGeometry(D, H), toon('#34343c'), g, [s * W / 2, H / 2, 0], [0, -s * Math.PI / 2, 0]);
+    mesh(new THREE.PlaneGeometry(1.6, 0.6), basic('#ffffff', { map: forest }), g, [s * (W / 2 - 0.01), 1.25, -0.2], [0, -s * Math.PI / 2, 0]); }
+  // banquette arrière basse + dossier bas (sous les épaules), ceintures
+  mesh(box(W - 0.1, 0.42, 0.7, 0.05), toon('#1e1e24'), g, [0, 0.21, -0.9]); mesh(box(W - 0.1, 0.45, 0.16, 0.05), toon('#26262e'), g, [0, 0.62, -1.22]);
+  // grille de séparation police derrière les persos (haut du dossier)
+  for (let i = -6; i <= 6; i++) mesh(cyl(0.012, 0.012, 0.5, 6), toon('#9a9aa4'), g, [i * 0.18, 1.1, -1.3]);
+  mesh(box(W - 0.2, 0.03, 0.03), toon('#9a9aa4'), g, [0, 1.35, -1.3]);
+  mesh(box(0.5, 0.05, 0.2), glow('#3a6aff'), g, [-0.5, H - 0.03, -0.6]); mesh(box(0.5, 0.05, 0.2), glow('#ff3a3a'), g, [0.5, H - 0.03, -0.6]);
+  const sky = [basic('#c8d4dc')];
+  return { sky, room: { w: W, d: D, h: H }, slots: { far_left: [-0.75, -0.75], left: [-0.45, -0.75], center: [0, -0.75], right: [0.45, -0.75], far_right: [0.75, -0.75] }, seated: true, seatY: 0.42, mood: 'gloomy' };
+};
 export const SET_ALIASES_BUS = { bridge_crash: 'bridge_frost', pont_givre: 'bridge_frost', pont_d12: 'bridge_frost' };
 export const ALIAS_VARIANT_BUS = { bridge_crash: 1 };

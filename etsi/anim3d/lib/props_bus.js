@@ -140,3 +140,36 @@ export const PROP_ALIASES_BUS = {
   appel_termine: 'call_ended', radio: 'kitchen_radio', poignee_urgence: 'emergency_handle', retroviseur: 'rearview_eyes',
   mains_eau: 'hands_water', pare_brise: 'windshield_bridge', bus_scolaire: 'school_bus',
 };
+
+// ---- « QI infini » partie 2 (11/12) : appel entrant « Nathalie », GPS qui tourne vers la forêt, semelle givrée taille 43 ----
+const incomingTex = (label) => tex('in_' + label, 300, 600, (c, W, H) => {
+  const [who, sub] = String(label || 'Nathalie|mobile').split('|');
+  const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1a2a4a'); gr.addColorStop(1, '#0a0e1a'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = '#b8c4dc'; c.font = `700 22px ${F}`; c.fillText(tr('Appel entrant', 'Incoming call'), W / 2, 90);
+  c.fillStyle = '#ffffff'; c.font = `900 44px ${F}`; c.fillText(who || '', W / 2, 150);
+  c.fillStyle = '#b8c4dc'; c.font = `600 20px ${F}`; c.fillText(sub || '', W / 2, 190);
+  c.fillStyle = '#e8b0a0'; c.beginPath(); c.arc(W / 2, 300, 62, 0, 7); c.fill(); c.fillStyle = '#5a3a2a'; c.beginPath(); c.arc(W / 2, 270, 50, Math.PI, 0); c.fill();
+  for (const [x, col] of [[W * 0.28, '#e8302a'], [W * 0.72, '#2ac84a']]) { c.fillStyle = col; c.beginPath(); c.arc(x, H - 100, 40, 0, 7); c.fill(); }
+});
+const gpsTex = () => tex('gps', 400, 300, (c, W, H) => {
+  c.fillStyle = '#e8eef4'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#3a8a3a'; c.fillRect(W * 0.62, 0, W * 0.38, H * 0.75);
+  c.strokeStyle = '#ffffff'; c.lineWidth = 26; c.beginPath(); c.moveTo(W * 0.45, H); c.lineTo(W * 0.45, H * 0.45); c.lineTo(W * 0.0, H * 0.45); c.stroke(); c.beginPath(); c.moveTo(W * 0.45, H * 0.45); c.lineTo(W, H * 0.45); c.stroke();
+  c.strokeStyle = '#2a7aff'; c.lineWidth = 16; c.beginPath(); c.moveTo(W * 0.45, H); c.lineTo(W * 0.45, H * 0.45); c.lineTo(W * 0.95, H * 0.45); c.stroke();
+  c.fillStyle = '#1a1a1a'; c.font = `900 30px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(tr('FORÊT', 'FOREST'), W * 0.82, H * 0.22); c.fillStyle = '#5a5a66'; c.font = `800 22px ${F}`; c.fillText(tr('Commissariat', 'Police station'), W * 0.2, H * 0.32);
+  c.fillStyle = '#2a7aff'; c.fillRect(0, H - 56, W, 56); c.fillStyle = '#ffffff'; c.font = `900 30px ${F}`; c.fillText(tr('→ À DROITE', '→ TURN RIGHT'), W / 2, H - 28);
+});
+const soleTex = () => tex('sole43', 256, 512, (c, W, H) => {
+  c.fillStyle = '#2a2a30'; c.beginPath(); c.ellipse(W / 2, H * 0.3, W * 0.42, H * 0.26, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(W / 2, H * 0.78, W * 0.34, H * 0.19, 0, 0, 7); c.fill(); c.fillRect(W * 0.2, H * 0.3, W * 0.6, H * 0.45);
+  c.strokeStyle = '#5a5a66'; c.lineWidth = 8; for (let y = 60; y < H - 30; y += 34) { c.beginPath(); c.moveTo(W * 0.18, y); c.lineTo(W * 0.82, y + 10); c.stroke(); }
+  c.fillStyle = 'rgba(220,244,255,0.85)'; for (let i = 0; i < 70; i++) c.fillRect((i * 53) % W, (i * 97) % H, 6, 3);
+  c.fillStyle = '#ffffff'; c.font = `900 70px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('43', W / 2, H * 0.55);
+});
+Object.assign(PROPS_BUS, {
+  call_incoming: (g, label) => { phoneBody(g, 0.078, 0.16, '#1a1a1e'); mesh(new THREE.PlaneGeometry(0.068, 0.15), glow('#ffffff', { map: incomingTex(label) }), g, [0, 0.08, 0.0068]); },
+  gps_forest: (g) => { mesh(box(0.42, 0.32, 0.03, 0.02), T('#1a1a1e'), g, [0, 0.18, 0]); mesh(new THREE.PlaneGeometry(0.38, 0.28), glow('#ffffff', { map: gpsTex() }), g, [0, 0.18, 0.016]); g.userData.bigScale = 1.2; g.userData.bigSwing = 0.05; },
+  boot_sole_43: (g) => { mesh(new THREE.PlaneGeometry(0.16, 0.32), basic('#ffffff', { map: soleTex(), transparent: true }), g, [0, 0.17, 0]); mesh(box(0.15, 0.06, 0.3, 0.02), T('#3a3a44'), g, [0, 0.17, -0.04], [Math.PI / 2, 0, 0]); g.userData.bigScale = 1.4; g.userData.bigSwing = 0.1; },
+});
+Object.assign(PROP_ALIASES_BUS, { appel_entrant: 'call_incoming', gps: 'gps_forest', semelle: 'boot_sole_43' });

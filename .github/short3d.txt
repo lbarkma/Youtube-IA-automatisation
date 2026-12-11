@@ -1,2 +1,2 @@
-short3d_bus_1
-# Série « Le bus de 8h15 » P1, 11/12 : début recoupé (règles Ifstorm PR 68)
+short3d_qi_2
+# QI infini P2 (11/12 12h), règles Ifstorm 20 k
