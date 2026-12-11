@@ -28,6 +28,24 @@
      "label": "QI : ∞ / PARTIE 2"
     },
     {
+     "says": "ce matin",
+     "bg": "front_door",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "fx": [
+      "fire",
+      "sweat"
+     ],
+     "camera": "shake",
+     "mood": "danger",
+     "tag": "QI ∞ · 7h43"
+    },
+    {
      "says": "un QI infini",
      "bg": "house_across",
      "framing": "closeup",
