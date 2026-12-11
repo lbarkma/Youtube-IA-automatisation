@@ -173,3 +173,19 @@ Object.assign(PROPS_BUS, {
   boot_sole_43: (g) => { mesh(new THREE.PlaneGeometry(0.16, 0.32), basic('#ffffff', { map: soleTex(), transparent: true }), g, [0, 0.17, 0]); mesh(box(0.15, 0.06, 0.3, 0.02), T('#3a3a44'), g, [0, 0.17, -0.04], [Math.PI / 2, 0, 0]); g.userData.bigScale = 1.4; g.userData.bigSwing = 0.1; },
 });
 Object.assign(PROP_ALIASES_BUS, { appel_entrant: 'call_incoming', gps: 'gps_forest', semelle: 'boot_sole_43' });
+
+// ---- « Pause le monde » (11/12) : berline rouge lisible (l'objet « car » ressemble à un canapé) ----
+Object.assign(PROPS_BUS, {
+  sedan: (g) => {
+    const red = T('#d8302a'), dark = T('#1a1a22'), glass = basic('#9fd0ff');
+    mesh(box(1.8, 0.62, 4.0, 0.18), red, g, [0, 0.62, 0]);
+    mesh(box(1.6, 0.55, 2.0, 0.2), red, g, [0, 1.18, -0.25]);
+    mesh(box(1.5, 0.45, 0.02), glass, g, [0, 1.2, 0.76], [-0.35, 0, 0]);
+    mesh(box(1.5, 0.4, 0.02), glass, g, [0, 1.2, -1.26], [0.35, 0, 0]);
+    for (const s of [-1, 1]) { mesh(box(0.02, 0.38, 0.8), glass, g, [s * 0.81, 1.2, 0.2]); mesh(box(0.02, 0.38, 0.8), glass, g, [s * 0.81, 1.2, -0.7]); }
+    for (const x of [-0.85, 0.85]) for (const z of [-1.3, 1.3]) { mesh(cyl(0.36, 0.36, 0.26, 20), dark, g, [x, 0.36, z], [0, 0, Math.PI / 2]); mesh(cyl(0.18, 0.18, 0.27, 12), T('#c8ccd6'), g, [x, 0.36, z], [0, 0, Math.PI / 2]); }
+    for (const x of [-0.6, 0.6]) mesh(sph(0.14, 12, 10), glow('#fff6c8'), g, [x, 0.72, 2.0]);
+    mesh(box(1.2, 0.18, 0.04), T('#e8e8ee'), g, [0, 0.5, 2.01]);
+  },
+});
+Object.assign(PROP_ALIASES_BUS, { berline: 'sedan', voiture_rouge: 'sedan' });
