@@ -87,7 +87,12 @@ function eyeTOI(g, x, y, side, F, lid, look, headCol) {
   }
   const r = F.small ? 0.7 : 1;
   ell(g, lx, y, rx * r, ry * r, INK, 0);
-  ell(g, lx - 4, y - 7, 4.5, 5.5, 'rgba(255,255,255,0.85)', 0);   // reflet
+  {   // iris violet plus clair en bas (yeux TOI) + double reflet
+    g.save(); g.beginPath(); g.ellipse(lx, y, rx * r, ry * r, 0, 0, Math.PI * 2); g.clip();
+    const gr = g.createLinearGradient(0, y - ry * r, 0, y + ry * r); gr.addColorStop(0.35, 'rgba(110,80,200,0)'); gr.addColorStop(1, 'rgba(140,110,230,0.95)');
+    g.fillStyle = gr; g.fillRect(lx - rx, y - ry, rx * 2, ry * 2); g.restore(); }
+  ell(g, lx - 4, y - 7, 4.5, 5.5, 'rgba(255,255,255,0.9)', 0);   // reflet
+  ell(g, lx + 5, y + 8, 2.2, 2.6, 'rgba(255,255,255,0.7)', 0);
   if (lid > 0.02) {   // paupière couleur peau qui recouvre le haut de l'œil + trait épais
     const top = y - ry - 6, cut = y - ry + 2 * ry * lid, tilt = (F.slant || 0) * side * 7;
     g.save(); g.beginPath(); g.ellipse(lx, y, rx * r + 2, ry * r + 2, 0, 0, Math.PI * 2); g.clip();
