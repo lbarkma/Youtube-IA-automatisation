@@ -287,6 +287,9 @@ export function drawTOI(g, o, x, P, opts) {
       stroke(g, [[exx - s * 16, by + dI], [exx + s * 18, by + dO]], 9);
     } else stroke(g, [[exx - 16, ey - 38], [exx + 18, ey - 40]], 9);
   }
+  if (opts.white) for (const sd of [-1, 1]) {   // joues roses (TOI)
+    const gx = fx + sd * 58, gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
+    gr.addColorStop(0, 'rgba(255,130,165,0.4)'); gr.addColorStop(1, 'rgba(255,130,165,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(gx, gy, 24, 15, 0, 0, Math.PI * 2); g.fill(); }
   mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + facing * 6, hc + 58, t);
   if (x.glasses) for (const s of [-1, 1]) ell(g, fx + s * 34, ey, 27, 25, 'rgba(220,240,255,0.25)', 6);
   if (x.glasses) stroke(g, [[fx - 8, ey], [fx + 8, ey]], 6);
