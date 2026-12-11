@@ -148,6 +148,10 @@ Règles :
      les pensées de tout le monde ? ») ;
   2. toi + ta CRUSH (« Et si ta crush entendait tes pensées ? », « Et si tu te réveillais dans le corps de ta crush ? »).
   Les deux peuvent se mélanger (un pouvoir qui change tout avec ta crush).
+- Règle des 20 000 vues (Bryan, 11/12) : l'idée se comprend en UNE phrase, sans aucun contexte, par un ado qui
+  fait défiler ; c'est un pouvoir dont tout le monde a rêvé, et on peut le MONTRER de façon spectaculaire dès la
+  1re seconde (le monde figé, une pensée qu'on entend). Pas d'idée qui demande d'expliquer une date, un métier ou
+  plusieurs personnages avant d'être drôle ou forte. Mets un visual_score bas aux idées qui ne se montrent pas.
 - Situations du quotidien d'ado/jeune adulte (lycée, maison, soirée, vacances), tous publics : jamais de nudité,
   de sous-entendu sexuel, de toilettes, de drame réel ni de personne réelle.
 - N'en propose AUCUN proche de ceux déjà traités.
