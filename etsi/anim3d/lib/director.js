@@ -387,12 +387,19 @@ window.render = function (t) {
     if (a.z < 1) focusScreen = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)];
   }
   // badges au-dessus des têtes (11/12, comme TOI : la règle du concept chiffrée sur chaque perso, ex. souffles restants)
-  const badges = [];
-  for (const ch of [...built.chars, ...(built.extras || [])]) { const b = ch.spec && (ch.spec.badge ?? (built.shot.badges || {})[ch.spec.role]); if (b === undefined || b === null || ch.pov) continue;
-    const hp = headPos(ch); const top = hp.clone().add(V(0, 0.36 * ch.scale, 0)); const a = top.project(camera); const s0 = hp.clone().project(camera);
-    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: (a.x + 1) / 2 * RW, y: (1 - a.y) / 2 * RH, size: Math.abs((a.y - s0.y) / 2 * RH), text: String(b), icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red) }); }
+  const badges = [], heads = [];
+  for (const ch of [...built.chars, ...(built.extras || [])]) { if (ch.pov) continue;
+    const hp = headPos(ch), s0 = hp.clone().project(camera), a = hp.clone().add(V(0, 0.30 * ch.scale, 0)).project(camera);
+    heads.push({ ch, x: (s0.x + 1) / 2 * RW, y: (1 - s0.y) / 2 * RH, r: Math.abs((a.y - s0.y) / 2 * RH), d: camera.position.distanceTo(hp), a }); }
+  for (const hd of heads) { const ch = hd.ch, a = hd.a; const eb = built.shot.extras_badges ?? SPEC.extras_badges, ei = (built.extras || []).indexOf(ch);
+    const b = ch.spec && (ch.spec.badge ?? (built.shot.badges || {})[ch.spec.role] ?? (ch.spec.extra && eb ? (Array.isArray(eb) ? eb[ei % eb.length] : String(Math.round(300 + ((ei * 7919 + 13) % 997) * 1.2))) : undefined)); if (b === undefined || b === null) continue;
+    const bx = (a.x + 1) / 2 * RW, by = (1 - a.y) / 2 * RH;
+    // caché par un perso plus proche (tête ou corps) : pas de badge, comme chez TOI
+    if (heads.some(o => o !== hd && o.d < hd.d - 0.2 && ((Math.hypot(o.x - bx, o.y - by) < o.r * 1.25) || (Math.abs(o.x - bx) < o.r * 1.5 && by > o.y)))) continue;
+    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: String(b), icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), delta: ch.spec.badge_delta, k: Math.min(1, tShot / 0.9) }); }
+  badges.sort((p, q) => q.d - p.d);
   drawOverlay(overlay, { badges, shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen,
-    pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });
+    pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: (SPEC.real || SPEC.all_white) ? '#ffffff' : built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });
   return true;
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };

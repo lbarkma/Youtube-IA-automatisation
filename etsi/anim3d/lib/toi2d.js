@@ -157,6 +157,30 @@ function hairFront(g, H, hc, col, style, x, seed, facing) {
  * Dessine un perso style TOI dans le contexte g (carte 600 × 1000).
  * o : tenue (outfitOf de chars2d), x : détails, P : pose (look() de chars2d), opts : { facing, blink, t, seed, armPose, onArms, white, hairStyle, hoodie }
  */
+// 11/12 gant blanc à 4 doigts façon TOI (paume + 3 doigts visibles + pouce, poignet à revers), orienté dans l'axe de l'avant-bras
+function glove(g, hx, hy, elbow, side, S, col, fist) {
+  const ang = Math.atan2(hy - elbow[1], hx - elbow[0]);
+  g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2); const k = S * 1.4;
+  const shade = mul(col, 0.86);
+  // revers du gant (poignet)
+  shape(g, c => rrect(c, -26 * k, -30 * k, 26 * k, -12 * k, 8 * k), col, 6);
+  if (!fist) {   // doigts (derrière la paume), légèrement écartés
+    for (const [dx, len, rot] of [[-17, 34, 0.22], [-2, 40, 0.04], [13, 36, -0.14]]) {
+      g.save(); g.translate(dx * k * side, 10 * k); g.rotate(rot * side);
+      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, len * k, 8.5 * k), col, 6); g.restore(); }
+  }
+  // paume
+  shape(g, c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2), col, 6);
+  g.save(); g.beginPath(); g.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2); g.clip();
+  g.fillStyle = shade; g.beginPath(); g.ellipse(side * 14 * k, 14 * k, 18 * k, 20 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  shape(g, c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2), null, 6);
+  if (fist) for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
+  // pouce
+  g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
+  shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6); g.restore();
+  g.restore();
+}
+
 export function drawTOI(g, o, x, P, opts) {
   const t = opts.t || 0, seed = opts.seed || 1, facing = opts.facing || 0;
   const sit = P.mode === 'sit', walk = P.mode === 'stroll' || P.mode === 'march';
@@ -221,9 +245,7 @@ export function drawTOI(g, o, x, P, opts) {
     const [hx, hy] = a.pts[2], s = a.side;
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
     const hcol = opts.white ? '#ffffff' : headCol;
-    ell(g, hx + s * 14, hy - 12, 13, 17, hcol, 6, s * 0.6);
-    ell(g, hx, hy, 30 * S, 27 * S, hcol, 7);
-    stroke(g, [[hx - 12, hy + 6], [hx + 12, hy + 6]], 3, mul(hcol, 0.75));
+    glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist);
   };
   for (const a of armPts) if (!a.front) drawArm(a);
   // ---- torse (sweat à capuche) : trapèze arrondi + ombre cel + poche + cordons
@@ -251,7 +273,7 @@ export function drawTOI(g, o, x, P, opts) {
   shape(g, head, headCol, 0);
   celShade(g, head, opts.white ? '#dcd8ee' : mul(headCol, 0.86), -26, -14);
   shape(g, head, null, LW + 1);
-  if (!opts.white && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.curls ? 'curly' : x.bun ? 'bun' : 'short'), { ...x, cap: o.cap }, seed, facing);
+  if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.curls ? 'curly' : x.bun ? 'bun' : 'short'), { ...x, cap: o.cap }, seed, facing);
   // visage
   const F = FACES[P.expr] || FACES.neutral;
   const lid = Math.max(F.lid, opts.blink ? 1 : 0, P.sleep ? 1 : 0);

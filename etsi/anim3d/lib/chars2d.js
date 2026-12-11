@@ -112,7 +112,7 @@ function gesture(name, t, seed) {
   const k = 0.5 + 0.5 * Math.sin(t * 7);
   switch (name) {
     case 'talk': {   // gestes de la parole : change de geste toutes les ~1,6 s (main ouverte, montrer, mains sur les hanches…)
-      const seq = ['palm', 'open', 'point', 'hips', 'chest', 'shrug', 'palm'], i = Math.floor(t / 1.6 + seed) % seq.length, n = seq[i];
+      const seq = ['palm', 'chest', 'point', 'hips', 'palm', 'shrug', 'chin'], i = Math.floor(t / 1.6 + seed) % seq.length, n = seq[i];
       const R = wob(G[n], t, 5, 0.035), L = n === 'open' || n === 'shrug' || n === 'hips' ? wob(G[n], t + 0.4, 5, 0.03) : null;
       return [L, R];
     }
@@ -277,8 +277,8 @@ export function draw2d(ch, camera, tint) {
   const P = ch.P, g = ch.cv.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, 0, 0);
   if (LOOK_TOI) {
-    const white = ch.spec && (ch.spec.white ?? ['hero', 'toi', 'you'].includes(ch.role));
-    drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing, white, blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+    const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
+    drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing, white, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onArms: (arms) => arms.forEach((a, i) => { const [hx, hy] = a.pts[2], hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;

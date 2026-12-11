@@ -42,12 +42,12 @@ export const SETS_REAL = {
   // bleu-gris, tableau vert écrit, néons, fenêtres sur la cour (ciel HDRI + arbres), tables et chaises d'école.
   classroom_real(g) {
     const w = 9.6, d = 8.6, h = 3.1;
-    const plaster = firstTex(['painted_plaster_wall', 'beige_wall_001', 'plaster', 'painted']), floorT = firstTex(['floor_tiles', 'tiles', 'laminate', 'wood_floor']);
+    const plaster = firstTex(['painted_plaster_wall', 'beige_wall_001', 'plaster', 'painted']), floorT = firstTex(['floor_tiles_02', 'floor_tiles_04', 'tiles']);
     const wallUp = (W, H) => pbr(plaster, W, H, { tile: 2.5, tint: '#f1e7d3', nor: 0.6 });
     const wallLow = (W, H) => pbr(plaster, W, H, { tile: 2.5, tint: '#6b7f97', nor: 0.6 });
     // sol, plafond
-    plane(g, w, d, pbr(floorT, w, d, { tile: 1.6, tint: '#d9d2c4', rough: 0.7 }), [0, 0, 0], [-Math.PI / 2, 0, 0]);
-    plane(g, w, d, pbr(plaster, w, d, { tile: 3, tint: '#f4f2ec' }), [0, h, 0], [Math.PI / 2, 0, 0]);
+    plane(g, w, d, pbr(floorT, w, d, { tile: 2.2, tint: '#e9e6e0', rough: 0.5 }), [0, 0, 0], [-Math.PI / 2, 0, 0]);
+    plane(g, w, d, plain('#fbfbf8', 0.9), [0, h, 0], [Math.PI / 2, 0, 0]);
     // murs : fond (tableau), droite (porte, liège), arrière ; gauche = fenêtres (mur percé)
     const LOW = 1.05;
     const wall = (W, pos, rotY, holes = []) => { wallWithHoles(g, W, h, wallUp(W, h), holes, pos, rotY);
@@ -96,25 +96,31 @@ export const SETS_REAL = {
     boxR(rw, 2.1, 1.2, 0.03, plain('#8a6a48', 0.7), [0, 1.65, 0.015]); plane(rw, 2.0, 1.1, std(cork, 0.95), [0, 1.65, 0.035]);
     // néons au plafond
     for (const x of [-2.4, 0, 2.4]) for (const z of [-2.2, 1.0]) {
-      if (!model(g, 'mounted_fluorescent_lights', { pos: [x, h - 0.02, z], rotY: Math.PI / 2 })) boxR(g, 1.25, 0.05, 0.25, plain('#f4f4f4'), [x, h - 0.03, z]);
-      const p = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.12), new THREE.MeshBasicMaterial({ color: '#fffdf4' })); p.position.set(x, h - 0.075, z); p.rotation.x = Math.PI / 2; p.rotation.z = Math.PI / 2; g.add(p);
+      boxR(g, 0.62, 0.06, 1.24, plain('#ecebe6', 0.5), [x, h - 0.03, z]);   // plafonnier encastré type dalle (TOI)
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 1.16), new THREE.MeshBasicMaterial({ color: '#fffef8' })); p.position.set(x, h - 0.065, z); p.rotation.x = Math.PI / 2; g.add(p);
     }
-    // tables + chaises d'élèves (3 colonnes x 3 rangs, tournées vers le tableau)
+    // tables + chaises d'élèves (4 colonnes x 4 rangs). Comme chez TOI les élèves sont filmés DEPUIS le tableau :
+    // ils regardent la caméra (+z), la table est devant eux (elle cache le bas du corps), la chaise derrière.
     const seats = [];
-    for (const x of [-2.7, -0.1, 2.5]) for (const z of [-1.4, 0.4, 2.2]) {
-      model(g, 'SchoolDesk_01', { pos: [x, 0, z], rotY: Math.PI, h: 0.76 });
-      model(g, 'SchoolChair_01', { pos: [x, 0, z + 0.55], rotY: Math.PI, h: 0.85 });
-      seats.push([x, z + 0.55]);
+    for (const x of [-3.3, -1.1, 1.1, 3.3]) for (const z of [-2.7, -1.25, 0.2, 1.65]) {
+      const dk = model(g, 'SchoolDesk_01', { pos: [x, 0, z + 0.5], rotY: 0, h: 0.76 });
+      if (dk) { const bb = new THREE.Box3().setFromObject(dk);   // panneau de façade : cache les jambes des élèves assis (tables TOI)
+        boxR(g, (bb.max.x - bb.min.x) * 0.96, 0.46, 0.015, plain('#9aa6b2', 0.6, 0.3), [x, 0.43, bb.max.z - 0.03]); }
+      model(g, 'SchoolChair_01', { pos: [x, 0, z - 0.08], rotY: 0, h: 0.85 });
+      seats.push([x, z]);
     }
     // lumière : soleil par les fenêtres (ombres), plafonniers
     const sunL = new THREE.DirectionalLight('#fff1d8', 3.2); sunL.position.set(-9, 6.5, 2); sunL.target.position.set(0, 0, 0); g.add(sunL, sunL.target);
     sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 }); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.02; sunL.shadow.radius = 4;
     for (const x of [-2.4, 2.4]) { const p = new THREE.PointLight('#fff6e8', 2.2, 9, 1.6); p.position.set(x, h - 0.4, -0.6); g.add(p); }
-    return { real: true, hdri: firstHdri(HDRI_CLASS), env: 0.55, room: { w, d, h }, sky: [],
-      slots: { far_left: [-1.9, 1.3], left: [-0.9, 1.5], center: [0, 1.4], right: [0.9, 1.5], far_right: [1.9, 1.3] },
+    g.add(new THREE.AmbientLight('#eef2ff', 0.45)); { const up = new THREE.PointLight('#ffffff', 1.6, 7, 1.2); up.position.set(0, 1.6, 0.5); g.add(up); }
+    return { real: true, hdri: firstHdri(HDRI_CLASS), env: 0.95, room: { w, d, h }, sky: [],
+      slots: SLOTS_CLASS, seated: { far_left: true, left: true, center: true, right: true, far_right: true }, seatY: 0.47, desks: true,
+      extras: seats.filter(([x, z]) => !Object.values(SLOTS_CLASS).some(([a, b]) => Math.abs(a - x) < 0.1 && Math.abs(b - z) < 0.1)),
       surfaceY: 0.76, interior: true, mood: 'real' };
   },
 };
+const SLOTS_CLASS = { far_left: [-3.3, 0.2], left: [-1.1, 0.2], center: [-1.1, 1.65], right: [1.1, 1.65], far_right: [1.1, 0.2] };
 const HDRI_CLASS = ['school', 'park', 'sunny', 'skies', 'partly'];
 NEEDS_REAL.classroom_real = { models: MODELS_CLASS, textures: 'ALL', hdris: HDRI_CLASS };
 export const SET_ALIASES_REAL = { classe_real: 'classroom_real' };
