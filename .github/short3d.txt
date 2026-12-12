@@ -1,2 +1,2 @@
 short3d_maquette_1
-# « Tout ce que tu fais à ta maquette arrive en vrai » (12/12, idée de Bryan)
+# v2 : début qui explique le principe (retour Bryan 12/12 16h34)

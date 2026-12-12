@@ -23,23 +23,29 @@ ME = lambda a="idle", **k: C("hero", a, **k)  # noqa: E731
 VOIS = lambda a="idle", **k: C("neighbor", a, **k)  # noqa: E731
 
 scenes = [
-    ("Tu souffles sur la maquette de ta ville. Et dehors, une tempête se lève.", [
-        S("Tu souffles", "garage", "closeup", [ME("whisper")], fx=["leaves"], sfx=["wind"], camera="zoom_in", label="MAQUETTE"),
-        S("sur la maquette", "maquette", "wide", [], fx=["leaves"], sfx=["wind"], camera="pan_right"),
-        S("de ta ville", "street", "wide", [VOIS("cower", pos="center")], fx=["leaves"], sfx=["wind"], camera="shake", mood="gloomy"),
-        S("Et dehors", "street", "medium", [C("boy", "scared", pos="left"), C("girl", "cower", pos="right")], fx=["leaves", "speed_lines"], camera="shake", mood="gloomy"),
-        S("une tempête se lève", "street", "wide", [VOIS("cower", pos="left"), C("boy", "run", pos="right")], fx=["leaves", "rain"], sfx=["wind"], camera="shake", mood="danger"),
-    ], ["souffles", "maquette", "tempête"]),
+    ("Tout ce que tu fais à la maquette de ta ville arrive en vrai.", [
+        S("Tout ce que tu fais", "maquette", "wide", [], camera="zoom_in", label="TA VILLE EN MAQUETTE"),
+        S("à la maquette de ta ville", "garage", "medium", [ME("point", pos="center")], camera="zoom_in"),
+        S("arrive en vrai", "street", "wide", [C("boy", "shock", pos="left"), VOIS("scared", pos="right")], fx=["exclamation"], sfx=["boom"], camera="shake", mood="danger"),
+    ], ["maquette", "en vrai"]),
+    ("Tu l'as construite dans ton garage, rue par rue. Un soir, tu souffles dessus pour enlever la poussière. Et dehors, une tempête arrache les arbres de ta rue.", [
+        S("Tu l'as construite dans ton garage", "garage", "wide", [ME("place", pos="center")], camera="pan_right"),
+        S("rue par rue", "maquette", "medium", [], camera="pan_left"),
+        S("tu souffles dessus", "garage", "closeup", [ME("whisper")], fx=["leaves"], sfx=["wind"], camera="zoom_in"),
+        S("pour enlever la poussière", "maquette", "wide", [], fx=["leaves"], sfx=["wind"], camera="pan_right"),
+        S("Et dehors", "street", "medium", [C("boy", "scared", pos="left"), C("girl", "cower", pos="right")], fx=["leaves", "speed_lines"], sfx=["wind"], camera="shake", mood="gloomy"),
+        S("une tempête arrache les arbres", "street", "wide", [VOIS("cower", pos="left"), C("boy", "run", pos="right")], fx=["leaves", "rain"], sfx=["wind"], camera="shake", mood="danger"),
+    ], ["garage", "souffles", "tempête"]),
     ("Tu renverses un verre d'eau dans la rue des Lilas. Dix secondes plus tard, la vraie rue des Lilas est sous l'eau.", [
         S("Tu renverses un verre d'eau", "garage_flood", "medium", [ME("shock", pos="center")], sfx=["splash"], camera="zoom_in"),
         S("dans la rue des Lilas", "maquette_flood", "wide", [], sfx=["splash"], camera="pan_left"),
         S("Dix secondes plus tard", "garage", "closeup", [ME("phone")], items=[{"name": "phone_sms", "place": "hand", "label": "ALERTE|Inondation rue des Lilas|10:42"}], sfx=["notif"], camera="zoom_in"),
         S("sous l'eau", "rue_inondee", "wide", [VOIS("scared", pos="center")], fx=["rain"], sfx=["splash"], camera="shake", mood="gloomy"),
     ], ["verre d'eau", "Lilas", "sous l'eau"]),
-    ("Tout ce que tu fais à la maquette arrive en vrai.", [
-        S("Tout ce que tu fais", "garage", "closeup", [ME("shock")], fx=["shock_rays"], sfx=["boom"], camera="shake"),
-        S("arrive en vrai", "garage", "wide", [ME("look_around", pos="center")], camera="zoom_in", focus=0),
-    ], ["arrive en vrai"]),
+    ("Ce n'est pas un hasard. C'est ta maquette.", [
+        S("Ce n'est pas un hasard", "garage", "closeup", [ME("shock")], fx=["shock_rays"], sfx=["boom"], camera="shake"),
+        S("C'est ta maquette", "maquette_flood", "medium", [], camera="zoom_in"),
+    ], ["hasard", "ta maquette"]),
     ("Alors tu te penches sur ta propre maison. Et par la petite fenêtre, tu te vois. Un petit toi, penché sur une petite maquette.", [
         S("tu te penches", "garage", "medium", [ME("sneak", pos="center")], camera="zoom_in"),
         S("sur ta propre maison", "maquette", "medium", [], camera="zoom_in"),
