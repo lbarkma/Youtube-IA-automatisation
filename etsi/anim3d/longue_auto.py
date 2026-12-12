@@ -116,6 +116,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     flat = [ln for sc in script["scenes"] for ln in sc["lines"]]
     spoken = [ln for ln in flat if ln.get("text")]
     t = LEAD
+    last_show = -99.0
     placed: list[tuple[float, AudioSegment, dict]] = []
     changes: list[tuple[float, str, object]] = []
     scenes = []
@@ -136,8 +137,14 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                 bt = {"who": ln.get("on", "hero"), "do": ln.get("do", "think"), "expr": ln.get("expr", "neutral")}
             else:
                 bt = {"who": who, "do": ln.get("do", "talk"), "expr": ln.get("expr")}
-            if ln.get("text") and not ln.get("show") and who not in ("narr", "narrateur") and re.search(r"t[ée]l[ée]phone|portable|\bmessage", ln["text"], re.I):
-                bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
+            txt = ln.get("text") or ""
+            if txt and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 8:
+                if who not in ("narr", "narrateur") and re.search(r"t[ée]l[ée]phone|portable|\bmessage", txt, re.I):
+                    bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
+                elif re.search(r"\beuros?\b|\bballes\b|\bpi[èe]ces?\b|\bargent\b|\bfric\b", txt, re.I):
+                    bt["show"] = "coin"   # 13/12 argent dont on parle : la pièce en gros plan dans la main (TOI en montre souvent)
+            if ln.get("show") or bt.get("show"):
+                last_show = t
             for k in ("to", "react", "show", "board"):
                 if ln.get(k) is not None:
                     bt[k] = ln[k]

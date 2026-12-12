@@ -190,7 +190,7 @@ function drawBadge(g, b, S) {
   const fs = Math.max(14 * S, Math.min(110 * S, b.size * 0.36));
   g.save(); g.font = `800 ${fs}px Montserrat, DejaVu Sans, sans-serif`;
   const tw = g.measureText(b.text).width, ic = fs * 1.05, padX = fs * 0.42, w = padX * 2 + ic + fs * 0.25 + tw, h = fs * 1.45;
-  const x = b.x - w / 2, y = Math.max(fs * 0.5, b.y - h);   // gros plan : reste dans l'image
+  const x = b.x - w / 2, y = Math.max(b.delta ? fs * 2.7 : fs * 0.5, b.y - h);   // gros plan : reste dans l'image (13/12 : avec un « +delta », on garde sa place au-dessus du badge)
   const rr = (x0, y0, ww, hh, r) => { g.beginPath(); g.moveTo(x0 + r, y0); g.arcTo(x0 + ww, y0, x0 + ww, y0 + hh, r); g.arcTo(x0 + ww, y0 + hh, x0, y0 + hh, r); g.arcTo(x0, y0 + hh, x0, y0, r); g.arcTo(x0, y0, x0 + ww, y0, r); g.closePath(); };
   g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = fs * 0.3; g.shadowOffsetY = fs * 0.08;
   rr(x, y, w, h, h * 0.3); g.fillStyle = b.red ? '#e23a3a' : 'rgba(28,24,64,0.92)'; g.fill();
@@ -214,7 +214,6 @@ function drawBadge(g, b, S) {
     const k = b.k ?? 1, neg = String(b.delta).trim().startsWith('-'); g.globalAlpha = Math.min(1, k * 4) * (k > 0.85 ? (1 - k) / 0.15 : 1);
     g.font = `900 ${fs * 1.15}px Montserrat, DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.lineWidth = fs * 0.16; g.strokeStyle = 'rgba(20,20,40,0.85)';
     let dx = b.x, dy = y - fs * 0.6 - k * fs * 0.8;
-    if (dy < fs * 1.3) { g.textBaseline = 'middle'; dy = y + h + fs * 1.5 - k * fs * 0.5; }   // pas de place au-dessus (gros plan) : juste sous le badge (à droite, il chevauchait le badge du voisin)
     g.strokeText(b.delta, dx, dy); g.fillStyle = neg ? '#ff5a4e' : '#7dff7a'; g.fillText(b.delta, dx, dy); g.globalAlpha = 1; g.textAlign = 'left'; }
   g.restore();
 }
