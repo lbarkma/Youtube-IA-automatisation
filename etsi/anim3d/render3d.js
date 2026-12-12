@@ -36,10 +36,13 @@ function serve() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anim3d-'));
   const srv = await serve();
   const url = `http://127.0.0.1:${srv.address().port}/etsi/anim3d/engine3d.html`;
-  const browser = await chromium.launch({
+  // UN navigateur par page : le rendu WebGL logiciel (SwiftShader) passe par le processus GPU du navigateur, qui est
+  // unique et plafonne à ~1 cœur. Avec un navigateur par page, chaque page a son propre processus GPU (×2-3 plus rapide).
+  const launch = () => chromium.launch({
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
+  const browsers = [];
   const per = Math.ceil(total / par);
   const started = Date.now();
   let done = 0;
@@ -47,6 +50,7 @@ function serve() {
   const parts = await Promise.all(Array.from({ length: par }, async (_, k) => {
     const from = first + k * per, to = Math.min(last, from + per);
     if (from >= to) return null;
+    const browser = await launch(); browsers.push(browser);
     const page = await browser.newPage({ viewport: { width: RW, height: RH } });
     page.on('pageerror', e => console.error('ERREUR moteur 3D :', e.message));
     page.setDefaultTimeout(600000);   // pleine résolution en logiciel (SwiftShader) : une image peut dépasser 30 s sur une machine GitHub
@@ -72,7 +76,7 @@ function serve() {
     await page.close();
     return seg;
   }));
-  await browser.close(); srv.close();
+  for (const b of browsers) await b.close(); srv.close();
   const list = path.join(dir, 'list.txt');
   fs.writeFileSync(list, parts.filter(Boolean).map(p => `file '${p}'`).join('\n'));
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', out], { stdio: 'inherit' });
