@@ -1,0 +1,147 @@
+{
+ "dossier": "assets/roblox/abs_15_aimer",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPI": "GFj5Qf6cNQ3Lgp8VKBwc",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.3,
+   "style": 0.6,
+   "context": "Il raconte avec passion, la voix vivante et pleine de suspense, comme un conteur captivant :"
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, au-dessus de ta tête, il y a le nombre de personnes qui t'aiment. Et mon grand-père, lui, a zéro."
+  ],
+  [
+   "02",
+   "NARR",
+   "Le boulanger en a trois mille quatre cents. Il met un croissant gratuit dans chaque sac."
+  ],
+  [
+   "03",
+   "NARR",
+   "Le maire en a douze. Après trente ans de discours. Il porte une casquette très très grande."
+  ],
+  [
+   "04",
+   "NARR",
+   "Un bébé qui vient de naître en a deux. Puis la famille arrive à la maternité. Dix. Vingt. Quarante-sept."
+  ],
+  [
+   "05",
+   "NARR",
+   "Et quand deux amoureux se rencontrent, leurs compteurs font ding. En même temps. Toute la rue applaudit."
+  ],
+  [
+   "06",
+   "NARR",
+   "Moi, j'en ai trois. Maman, papa, et mon chien. Je ne me plains pas."
+  ],
+  [
+   "07",
+   "NARR",
+   "Mais Papi Paul, lui, affiche un énorme zéro rouge. Depuis vingt ans. Les gens changent de trottoir quand il passe."
+  ],
+  [
+   "08",
+   "PAPA",
+   "N'y va pas. Cet homme n'aime personne. Et personne ne l'aime.",
+   "froid"
+  ],
+  [
+   "09",
+   "NARR",
+   "Papa ne parle plus à son propre père. Je n'ai jamais su pourquoi."
+  ],
+  [
+   "10",
+   "NARR",
+   "Alors un jour, en cachette, j'ai sonné chez lui. Il a ouvert. Il a regardé mon compteur. Puis le sien."
+  ],
+  [
+   "11",
+   "PAPI",
+   "Tu es le fils de Marc ? Entre. Mais ne touche à rien."
+  ],
+  [
+   "12",
+   "NARR",
+   "Sa maison était vide. Pas une photo. Juste une boîte à chaussures sur la table, fermée avec du scotch."
+  ],
+  [
+   "13",
+   "NARR",
+   "Toutes les semaines, je suis revenu. On jouait aux cartes. Il trichait. Je faisais semblant de ne pas voir."
+  ],
+  [
+   "14",
+   "NARR",
+   "Et un mercredi, il s'est endormi dans son fauteuil. J'ai ouvert la boîte.",
+   "revelation"
+  ],
+  [
+   "15",
+   "NARR",
+   "Dedans, il y avait des lettres. Des centaines. Toutes adressées à mon père. Aucune envoyée."
+  ],
+  [
+   "16",
+   "NARR",
+   "Mon fils, pardon de ne pas être venu à l'hôpital le jour où ta mère est partie. J'avais trop peur de la voir mourir."
+  ],
+  [
+   "17",
+   "NARR",
+   "Une lettre par semaine. Pendant vingt ans. Et la dernière disait : je n'ai pas le droit qu'on m'aime. Alors je ne l'envoie pas."
+  ],
+  [
+   "18",
+   "NARR",
+   "J'ai pris la boîte. J'ai couru jusqu'à la maison. Et je l'ai posée devant papa."
+  ],
+  [
+   "19",
+   "NARR",
+   "Il a lu la première. Puis la deuxième. À la dixième, il pleurait.",
+   "emu"
+  ],
+  [
+   "20",
+   "NARR",
+   "Il a pris sa veste. Il a traversé la ville en courant, sous la pluie. Il a frappé chez Papi Paul."
+  ],
+  [
+   "21",
+   "PAPA",
+   "Papa. C'est moi.",
+   "triste"
+  ],
+  [
+   "22",
+   "NARR",
+   "Le zéro rouge a clignoté. Puis il est devenu un un. Puis un deux. Et Papi Paul m'a regardé. Il a compris que le premier, c'était moi."
+  ],
+  [
+   "23",
+   "NARR",
+   "Le dimanche suivant, on a mangé tous les quatre. Papi a triché aux cartes. Papa aussi. C'est de famille."
+  ],
+  [
+   "24",
+   "NARR",
+   "Mais ce soir-là, en me brossant les dents, j'ai regardé mon compteur dans le miroir. Il n'affichait plus trois. Il affichait deux.",
+   "revelation"
+  ],
+  [
+   "25",
+   "NARR",
+   "À ton avis, qui a arrêté de m'aimer ? Dis-le en commentaire."
+  ]
+ ]
+}
