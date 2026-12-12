@@ -335,6 +335,22 @@
     "cat",
     "fish"
    ]
+  },
+  {
+   "ep": 23,
+   "date": "2026-12-12",
+   "slot": 11,
+   "seed": 23007,
+   "video_id": "YBJt9VM1R9g",
+   "title": "Can You Beat Level 5? Find The Odd One #23",
+   "theme": "",
+   "objects": [
+    "mushroom",
+    "apple",
+    "rocket",
+    "star",
+    "umbrella"
+   ]
   }
  ]
 }
