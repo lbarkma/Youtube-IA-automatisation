@@ -1,0 +1,2281 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, au-dessus de la tête de chaque enfant, il y a le nombre d'heures que ses parents ont travaillé pour lui. Le mien affiche trente et un mille.",
+  "duree": 7.012426,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "cette",
+    "debut": 0.186,
+    "fin": 0.348
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.372,
+    "fin": 0.673
+   },
+   {
+    "mot": "au-dessus",
+    "debut": 0.697,
+    "fin": 1.045
+   },
+   {
+    "mot": "de",
+    "debut": 1.068,
+    "fin": 1.126
+   },
+   {
+    "mot": "la",
+    "debut": 1.161,
+    "fin": 1.219
+   },
+   {
+    "mot": "tête",
+    "debut": 1.254,
+    "fin": 1.405
+   },
+   {
+    "mot": "de",
+    "debut": 1.44,
+    "fin": 1.498
+   },
+   {
+    "mot": "chaque",
+    "debut": 1.544,
+    "fin": 1.788
+   },
+   {
+    "mot": "enfant,",
+    "debut": 1.811,
+    "fin": 2.148
+   },
+   {
+    "mot": "il",
+    "debut": 2.252,
+    "fin": 2.392
+   },
+   {
+    "mot": "y",
+    "debut": 2.461,
+    "fin": 2.485
+   },
+   {
+    "mot": "a",
+    "debut": 2.519,
+    "fin": 2.543
+   },
+   {
+    "mot": "le",
+    "debut": 2.589,
+    "fin": 2.659
+   },
+   {
+    "mot": "nombre",
+    "debut": 2.728,
+    "fin": 3.03
+   },
+   {
+    "mot": "d'heures",
+    "debut": 3.077,
+    "fin": 3.367
+   },
+   {
+    "mot": "que",
+    "debut": 3.39,
+    "fin": 3.471
+   },
+   {
+    "mot": "ses",
+    "debut": 3.518,
+    "fin": 3.622
+   },
+   {
+    "mot": "parents",
+    "debut": 3.657,
+    "fin": 3.959
+   },
+   {
+    "mot": "ont",
+    "debut": 3.982,
+    "fin": 4.075
+   },
+   {
+    "mot": "travaillé",
+    "debut": 4.098,
+    "fin": 4.447
+   },
+   {
+    "mot": "pour",
+    "debut": 4.493,
+    "fin": 4.632
+   },
+   {
+    "mot": "lui.",
+    "debut": 4.667,
+    "fin": 4.946
+   },
+   {
+    "mot": "Le",
+    "debut": 5.19,
+    "fin": 5.294
+   },
+   {
+    "mot": "mien",
+    "debut": 5.329,
+    "fin": 5.515
+   },
+   {
+    "mot": "affiche",
+    "debut": 5.573,
+    "fin": 5.968
+   },
+   {
+    "mot": "trente",
+    "debut": 6.026,
+    "fin": 6.351
+   },
+   {
+    "mot": "et",
+    "debut": 6.374,
+    "fin": 6.42
+   },
+   {
+    "mot": "un",
+    "debut": 6.455,
+    "fin": 6.513
+   },
+   {
+    "mot": "mille.",
+    "debut": 6.548,
+    "fin": 7.012
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Le fils du pharmacien a deux mille heures. Ses parents sont riches. Ils n'ont presque pas eu besoin de travailler pour lui.",
+  "duree": 5.433469,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "fils",
+    "debut": 0.197,
+    "fin": 0.372
+   },
+   {
+    "mot": "du",
+    "debut": 0.406,
+    "fin": 0.499
+   },
+   {
+    "mot": "pharmacien",
+    "debut": 0.522,
+    "fin": 0.975
+   },
+   {
+    "mot": "a",
+    "debut": 1.033,
+    "fin": 1.103
+   },
+   {
+    "mot": "deux",
+    "debut": 1.207,
+    "fin": 1.335
+   },
+   {
+    "mot": "mille",
+    "debut": 1.358,
+    "fin": 1.544
+   },
+   {
+    "mot": "heures.",
+    "debut": 1.567,
+    "fin": 1.846
+   },
+   {
+    "mot": "Ses",
+    "debut": 2.055,
+    "fin": 2.206
+   },
+   {
+    "mot": "parents",
+    "debut": 2.241,
+    "fin": 2.485
+   },
+   {
+    "mot": "sont",
+    "debut": 2.508,
+    "fin": 2.659
+   },
+   {
+    "mot": "riches.",
+    "debut": 2.682,
+    "fin": 3.053
+   },
+   {
+    "mot": "Ils",
+    "debut": 3.262,
+    "fin": 3.39
+   },
+   {
+    "mot": "n'ont",
+    "debut": 3.425,
+    "fin": 3.564
+   },
+   {
+    "mot": "presque",
+    "debut": 3.599,
+    "fin": 3.924
+   },
+   {
+    "mot": "pas",
+    "debut": 3.959,
+    "fin": 4.063
+   },
+   {
+    "mot": "eu",
+    "debut": 4.087,
+    "fin": 4.145
+   },
+   {
+    "mot": "besoin",
+    "debut": 4.18,
+    "fin": 4.412
+   },
+   {
+    "mot": "de",
+    "debut": 4.447,
+    "fin": 4.516
+   },
+   {
+    "mot": "travailler",
+    "debut": 4.551,
+    "fin": 4.888
+   },
+   {
+    "mot": "pour",
+    "debut": 4.923,
+    "fin": 5.062
+   },
+   {
+    "mot": "lui.",
+    "debut": 5.097,
+    "fin": 5.433
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Les jumeaux du boulanger partagent un seul compteur. Ils se battent pour savoir qui l'a mérité.",
+  "duree": 4.365351,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "jumeaux",
+    "debut": 0.244,
+    "fin": 0.511
+   },
+   {
+    "mot": "du",
+    "debut": 0.534,
+    "fin": 0.604
+   },
+   {
+    "mot": "boulanger",
+    "debut": 0.639,
+    "fin": 0.998
+   },
+   {
+    "mot": "partagent",
+    "debut": 1.033,
+    "fin": 1.44
+   },
+   {
+    "mot": "un",
+    "debut": 1.521,
+    "fin": 1.579
+   },
+   {
+    "mot": "seul",
+    "debut": 1.637,
+    "fin": 1.776
+   },
+   {
+    "mot": "compteur.",
+    "debut": 1.834,
+    "fin": 2.229
+   },
+   {
+    "mot": "Ils",
+    "debut": 2.38,
+    "fin": 2.554
+   },
+   {
+    "mot": "se",
+    "debut": 2.577,
+    "fin": 2.67
+   },
+   {
+    "mot": "battent",
+    "debut": 2.705,
+    "fin": 2.961
+   },
+   {
+    "mot": "pour",
+    "debut": 2.995,
+    "fin": 3.111
+   },
+   {
+    "mot": "savoir",
+    "debut": 3.146,
+    "fin": 3.402
+   },
+   {
+    "mot": "qui",
+    "debut": 3.506,
+    "fin": 3.622
+   },
+   {
+    "mot": "l'a",
+    "debut": 3.669,
+    "fin": 3.738
+   },
+   {
+    "mot": "mérité.",
+    "debut": 3.785,
+    "fin": 4.365
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Et quand un enfant dit merci, son compteur fait un petit ding. Personne ne sait pourquoi. Mais ça fait du bien.",
+  "duree": 5.619229,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "quand",
+    "debut": 0.163,
+    "fin": 0.313
+   },
+   {
+    "mot": "un",
+    "debut": 0.372,
+    "fin": 0.43
+   },
+   {
+    "mot": "enfant",
+    "debut": 0.476,
+    "fin": 0.685
+   },
+   {
+    "mot": "dit",
+    "debut": 0.72,
+    "fin": 0.813
+   },
+   {
+    "mot": "merci,",
+    "debut": 0.848,
+    "fin": 1.265
+   },
+   {
+    "mot": "son",
+    "debut": 1.335,
+    "fin": 1.474
+   },
+   {
+    "mot": "compteur",
+    "debut": 1.521,
+    "fin": 1.823
+   },
+   {
+    "mot": "fait",
+    "debut": 1.892,
+    "fin": 2.032
+   },
+   {
+    "mot": "un",
+    "debut": 2.078,
+    "fin": 2.136
+   },
+   {
+    "mot": "petit",
+    "debut": 2.183,
+    "fin": 2.577
+   },
+   {
+    "mot": "ding.",
+    "debut": 2.728,
+    "fin": 3.146
+   },
+   {
+    "mot": "Personne",
+    "debut": 3.39,
+    "fin": 3.796
+   },
+   {
+    "mot": "ne",
+    "debut": 3.82,
+    "fin": 3.889
+   },
+   {
+    "mot": "sait",
+    "debut": 3.924,
+    "fin": 4.04
+   },
+   {
+    "mot": "pourquoi.",
+    "debut": 4.063,
+    "fin": 4.458
+   },
+   {
+    "mot": "Mais",
+    "debut": 4.667,
+    "fin": 4.783
+   },
+   {
+    "mot": "ça",
+    "debut": 4.807,
+    "fin": 4.865
+   },
+   {
+    "mot": "fait",
+    "debut": 4.923,
+    "fin": 5.027
+   },
+   {
+    "mot": "du",
+    "debut": 5.05,
+    "fin": 5.12
+   },
+   {
+    "mot": "bien.",
+    "debut": 5.166,
+    "fin": 5.619
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Moi, je n'ai jamais dit merci. J'avais honte de mon compteur. Et j'avais honte de ma mère.",
+  "duree": 4.643991,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.476
+   },
+   {
+    "mot": "je",
+    "debut": 0.592,
+    "fin": 0.685
+   },
+   {
+    "mot": "n'ai",
+    "debut": 0.743,
+    "fin": 0.859
+   },
+   {
+    "mot": "jamais",
+    "debut": 0.975,
+    "fin": 1.312
+   },
+   {
+    "mot": "dit",
+    "debut": 1.347,
+    "fin": 1.474
+   },
+   {
+    "mot": "merci.",
+    "debut": 1.498,
+    "fin": 1.916
+   },
+   {
+    "mot": "J'avais",
+    "debut": 2.043,
+    "fin": 2.322
+   },
+   {
+    "mot": "honte",
+    "debut": 2.357,
+    "fin": 2.589
+   },
+   {
+    "mot": "de",
+    "debut": 2.624,
+    "fin": 2.694
+   },
+   {
+    "mot": "mon",
+    "debut": 2.728,
+    "fin": 2.821
+   },
+   {
+    "mot": "compteur.",
+    "debut": 2.844,
+    "fin": 3.286
+   },
+   {
+    "mot": "Et",
+    "debut": 3.413,
+    "fin": 3.518
+   },
+   {
+    "mot": "j'avais",
+    "debut": 3.553,
+    "fin": 3.785
+   },
+   {
+    "mot": "honte",
+    "debut": 3.808,
+    "fin": 3.959
+   },
+   {
+    "mot": "de",
+    "debut": 3.982,
+    "fin": 4.052
+   },
+   {
+    "mot": "ma",
+    "debut": 4.087,
+    "fin": 4.156
+   },
+   {
+    "mot": "mère.",
+    "debut": 4.191,
+    "fin": 4.644
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Elle travaillait le jour à la cantine. Et elle disait qu'elle dormait la nuit. Elle avait toujours les mains rouges.",
+  "duree": 4.92263,
+  "mots": [
+   {
+    "mot": "Elle",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "travaillait",
+    "debut": 0.186,
+    "fin": 0.557
+   },
+   {
+    "mot": "le",
+    "debut": 0.58,
+    "fin": 0.639
+   },
+   {
+    "mot": "jour",
+    "debut": 0.697,
+    "fin": 0.859
+   },
+   {
+    "mot": "à",
+    "debut": 0.894,
+    "fin": 0.917
+   },
+   {
+    "mot": "la",
+    "debut": 0.952,
+    "fin": 1.01
+   },
+   {
+    "mot": "cantine.",
+    "debut": 1.045,
+    "fin": 1.521
+   },
+   {
+    "mot": "Et",
+    "debut": 1.707,
+    "fin": 1.823
+   },
+   {
+    "mot": "elle",
+    "debut": 1.858,
+    "fin": 1.974
+   },
+   {
+    "mot": "disait",
+    "debut": 1.997,
+    "fin": 2.252
+   },
+   {
+    "mot": "qu'elle",
+    "debut": 2.276,
+    "fin": 2.461
+   },
+   {
+    "mot": "dormait",
+    "debut": 2.496,
+    "fin": 2.786
+   },
+   {
+    "mot": "la",
+    "debut": 2.81,
+    "fin": 2.868
+   },
+   {
+    "mot": "nuit.",
+    "debut": 2.914,
+    "fin": 3.193
+   },
+   {
+    "mot": "Elle",
+    "debut": 3.437,
+    "fin": 3.587
+   },
+   {
+    "mot": "avait",
+    "debut": 3.611,
+    "fin": 3.762
+   },
+   {
+    "mot": "toujours",
+    "debut": 3.808,
+    "fin": 4.122
+   },
+   {
+    "mot": "les",
+    "debut": 4.145,
+    "fin": 4.226
+   },
+   {
+    "mot": "mains",
+    "debut": 4.261,
+    "fin": 4.4
+   },
+   {
+    "mot": "rouges.",
+    "debut": 4.423,
+    "fin": 4.923
+   }
+  ]
+ },
+ "07": {
+  "perso": "KEVIN",
+  "texte": "Trente et un mille heures ? Ta mère, elle travaille ou elle habite à l'usine ?",
+  "duree": 3.575873,
+  "mots": [
+   {
+    "mot": "Trente",
+    "debut": 0.0,
+    "fin": 0.313
+   },
+   {
+    "mot": "et",
+    "debut": 0.337,
+    "fin": 0.406
+   },
+   {
+    "mot": "un",
+    "debut": 0.464,
+    "fin": 0.546
+   },
+   {
+    "mot": "mille",
+    "debut": 0.58,
+    "fin": 0.778
+   },
+   {
+    "mot": "heures",
+    "debut": 0.813,
+    "fin": 1.033
+   },
+   {
+    "mot": "?",
+    "debut": 1.057,
+    "fin": 1.103
+   },
+   {
+    "mot": "Ta",
+    "debut": 1.312,
+    "fin": 1.44
+   },
+   {
+    "mot": "mère,",
+    "debut": 1.498,
+    "fin": 1.741
+   },
+   {
+    "mot": "elle",
+    "debut": 1.776,
+    "fin": 1.904
+   },
+   {
+    "mot": "travaille",
+    "debut": 1.927,
+    "fin": 2.31
+   },
+   {
+    "mot": "ou",
+    "debut": 2.345,
+    "fin": 2.426
+   },
+   {
+    "mot": "elle",
+    "debut": 2.461,
+    "fin": 2.577
+   },
+   {
+    "mot": "habite",
+    "debut": 2.601,
+    "fin": 2.856
+   },
+   {
+    "mot": "à",
+    "debut": 2.891,
+    "fin": 2.926
+   },
+   {
+    "mot": "l'usine",
+    "debut": 2.961,
+    "fin": 3.32
+   },
+   {
+    "mot": "?",
+    "debut": 3.355,
+    "fin": 3.576
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Toute la classe a rigolé. Moi aussi. Pour faire comme eux.",
+  "duree": 2.925714,
+  "mots": [
+   {
+    "mot": "Toute",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "la",
+    "debut": 0.244,
+    "fin": 0.302
+   },
+   {
+    "mot": "classe",
+    "debut": 0.337,
+    "fin": 0.569
+   },
+   {
+    "mot": "a",
+    "debut": 0.592,
+    "fin": 0.615
+   },
+   {
+    "mot": "rigolé.",
+    "debut": 0.639,
+    "fin": 1.091
+   },
+   {
+    "mot": "Moi",
+    "debut": 1.242,
+    "fin": 1.428
+   },
+   {
+    "mot": "aussi.",
+    "debut": 1.451,
+    "fin": 1.846
+   },
+   {
+    "mot": "Pour",
+    "debut": 1.95,
+    "fin": 2.101
+   },
+   {
+    "mot": "faire",
+    "debut": 2.136,
+    "fin": 2.287
+   },
+   {
+    "mot": "comme",
+    "debut": 2.31,
+    "fin": 2.508
+   },
+   {
+    "mot": "eux.",
+    "debut": 2.531,
+    "fin": 2.926
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Le soir, elle m'a demandé comment s'était passée ma journée. Je lui ai dit que je voulais les baskets que tout le monde avait. Celles à deux cents euros.",
+  "duree": 6.130068,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "soir,",
+    "debut": 0.151,
+    "fin": 0.476
+   },
+   {
+    "mot": "elle",
+    "debut": 0.511,
+    "fin": 0.65
+   },
+   {
+    "mot": "m'a",
+    "debut": 0.673,
+    "fin": 0.743
+   },
+   {
+    "mot": "demandé",
+    "debut": 0.778,
+    "fin": 1.033
+   },
+   {
+    "mot": "comment",
+    "debut": 1.091,
+    "fin": 1.347
+   },
+   {
+    "mot": "s'était",
+    "debut": 1.37,
+    "fin": 1.579
+   },
+   {
+    "mot": "passée",
+    "debut": 1.602,
+    "fin": 1.811
+   },
+   {
+    "mot": "ma",
+    "debut": 1.846,
+    "fin": 1.916
+   },
+   {
+    "mot": "journée.",
+    "debut": 1.95,
+    "fin": 2.334
+   },
+   {
+    "mot": "Je",
+    "debut": 2.485,
+    "fin": 2.566
+   },
+   {
+    "mot": "lui",
+    "debut": 2.589,
+    "fin": 2.682
+   },
+   {
+    "mot": "ai",
+    "debut": 2.717,
+    "fin": 2.763
+   },
+   {
+    "mot": "dit",
+    "debut": 2.798,
+    "fin": 2.914
+   },
+   {
+    "mot": "que",
+    "debut": 2.937,
+    "fin": 3.019
+   },
+   {
+    "mot": "je",
+    "debut": 3.053,
+    "fin": 3.111
+   },
+   {
+    "mot": "voulais",
+    "debut": 3.135,
+    "fin": 3.32
+   },
+   {
+    "mot": "les",
+    "debut": 3.344,
+    "fin": 3.425
+   },
+   {
+    "mot": "baskets",
+    "debut": 3.46,
+    "fin": 3.785
+   },
+   {
+    "mot": "que",
+    "debut": 3.82,
+    "fin": 3.901
+   },
+   {
+    "mot": "tout",
+    "debut": 3.959,
+    "fin": 4.098
+   },
+   {
+    "mot": "le",
+    "debut": 4.122,
+    "fin": 4.168
+   },
+   {
+    "mot": "monde",
+    "debut": 4.203,
+    "fin": 4.377
+   },
+   {
+    "mot": "avait.",
+    "debut": 4.4,
+    "fin": 4.644
+   },
+   {
+    "mot": "Celles",
+    "debut": 4.83,
+    "fin": 5.108
+   },
+   {
+    "mot": "à",
+    "debut": 5.143,
+    "fin": 5.178
+   },
+   {
+    "mot": "deux",
+    "debut": 5.306,
+    "fin": 5.445
+   },
+   {
+    "mot": "cents",
+    "debut": 5.468,
+    "fin": 5.642
+   },
+   {
+    "mot": "euros.",
+    "debut": 5.666,
+    "fin": 6.13
+   }
+  ]
+ },
+ "10": {
+  "perso": "MAMAN",
+  "texte": "On verra, mon chéri. On verra.",
+  "duree": 2.275556,
+  "mots": [
+   {
+    "mot": "On",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "verra,",
+    "debut": 0.244,
+    "fin": 0.65
+   },
+   {
+    "mot": "mon",
+    "debut": 0.697,
+    "fin": 0.836
+   },
+   {
+    "mot": "chéri.",
+    "debut": 0.906,
+    "fin": 1.416
+   },
+   {
+    "mot": "On",
+    "debut": 1.463,
+    "fin": 1.614
+   },
+   {
+    "mot": "verra.",
+    "debut": 1.683,
+    "fin": 2.276
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Cette nuit-là, je l'ai entendue sortir à deux heures du matin. Je l'ai suivie.",
+  "duree": 4.272472,
+  "mots": [
+   {
+    "mot": "Cette",
+    "debut": 0.0,
+    "fin": 0.267
+   },
+   {
+    "mot": "nuit-là,",
+    "debut": 0.29,
+    "fin": 0.673
+   },
+   {
+    "mot": "je",
+    "debut": 0.778,
+    "fin": 0.882
+   },
+   {
+    "mot": "l'ai",
+    "debut": 0.952,
+    "fin": 1.045
+   },
+   {
+    "mot": "entendue",
+    "debut": 1.091,
+    "fin": 1.509
+   },
+   {
+    "mot": "sortir",
+    "debut": 1.544,
+    "fin": 1.904
+   },
+   {
+    "mot": "à",
+    "debut": 1.974,
+    "fin": 1.997
+   },
+   {
+    "mot": "deux",
+    "debut": 2.125,
+    "fin": 2.287
+   },
+   {
+    "mot": "heures",
+    "debut": 2.368,
+    "fin": 2.508
+   },
+   {
+    "mot": "du",
+    "debut": 2.531,
+    "fin": 2.589
+   },
+   {
+    "mot": "matin.",
+    "debut": 2.635,
+    "fin": 3.042
+   },
+   {
+    "mot": "Je",
+    "debut": 3.309,
+    "fin": 3.425
+   },
+   {
+    "mot": "l'ai",
+    "debut": 3.448,
+    "fin": 3.541
+   },
+   {
+    "mot": "suivie.",
+    "debut": 3.564,
+    "fin": 4.272
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Elle est entrée dans mon collège. Avec un seau et un balai. Elle nettoyait ma classe. Ma table. Le chewing-gum que j'avais collé dessous.",
+  "duree": 6.733787,
+  "mots": [
+   {
+    "mot": "Elle",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "est",
+    "debut": 0.209,
+    "fin": 0.29
+   },
+   {
+    "mot": "entrée",
+    "debut": 0.36,
+    "fin": 0.569
+   },
+   {
+    "mot": "dans",
+    "debut": 0.592,
+    "fin": 0.697
+   },
+   {
+    "mot": "mon",
+    "debut": 0.72,
+    "fin": 0.813
+   },
+   {
+    "mot": "collège.",
+    "debut": 0.848,
+    "fin": 1.231
+   },
+   {
+    "mot": "Avec",
+    "debut": 1.312,
+    "fin": 1.544
+   },
+   {
+    "mot": "un",
+    "debut": 1.625,
+    "fin": 1.672
+   },
+   {
+    "mot": "seau",
+    "debut": 1.776,
+    "fin": 2.009
+   },
+   {
+    "mot": "et",
+    "debut": 2.125,
+    "fin": 2.218
+   },
+   {
+    "mot": "un",
+    "debut": 2.276,
+    "fin": 2.322
+   },
+   {
+    "mot": "balai.",
+    "debut": 2.357,
+    "fin": 2.659
+   },
+   {
+    "mot": "Elle",
+    "debut": 2.81,
+    "fin": 3.007
+   },
+   {
+    "mot": "nettoyait",
+    "debut": 3.03,
+    "fin": 3.471
+   },
+   {
+    "mot": "ma",
+    "debut": 3.495,
+    "fin": 3.553
+   },
+   {
+    "mot": "classe.",
+    "debut": 3.587,
+    "fin": 3.982
+   },
+   {
+    "mot": "Ma",
+    "debut": 4.168,
+    "fin": 4.272
+   },
+   {
+    "mot": "table.",
+    "debut": 4.331,
+    "fin": 4.737
+   },
+   {
+    "mot": "Le",
+    "debut": 4.888,
+    "fin": 5.016
+   },
+   {
+    "mot": "chewing-gum",
+    "debut": 5.05,
+    "fin": 5.55
+   },
+   {
+    "mot": "que",
+    "debut": 5.619,
+    "fin": 5.7
+   },
+   {
+    "mot": "j'avais",
+    "debut": 5.724,
+    "fin": 5.933
+   },
+   {
+    "mot": "collé",
+    "debut": 5.956,
+    "fin": 6.153
+   },
+   {
+    "mot": "dessous.",
+    "debut": 6.188,
+    "fin": 6.734
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Sur le tableau, quelqu'un avait écrit : la mère du nouveau est femme de ménage. Elle l'a effacé. Puis elle a pleuré. Toute seule.",
+  "duree": 7.523265,
+  "mots": [
+   {
+    "mot": "Sur",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "le",
+    "debut": 0.221,
+    "fin": 0.279
+   },
+   {
+    "mot": "tableau,",
+    "debut": 0.313,
+    "fin": 0.639
+   },
+   {
+    "mot": "quelqu'un",
+    "debut": 0.708,
+    "fin": 1.033
+   },
+   {
+    "mot": "avait",
+    "debut": 1.068,
+    "fin": 1.231
+   },
+   {
+    "mot": "écrit",
+    "debut": 1.254,
+    "fin": 1.509
+   },
+   {
+    "mot": ":",
+    "debut": 1.591,
+    "fin": 1.695
+   },
+   {
+    "mot": "la",
+    "debut": 1.823,
+    "fin": 1.892
+   },
+   {
+    "mot": "mère",
+    "debut": 1.95,
+    "fin": 2.171
+   },
+   {
+    "mot": "du",
+    "debut": 2.194,
+    "fin": 2.264
+   },
+   {
+    "mot": "nouveau",
+    "debut": 2.299,
+    "fin": 2.601
+   },
+   {
+    "mot": "est",
+    "debut": 2.786,
+    "fin": 2.937
+   },
+   {
+    "mot": "femme",
+    "debut": 3.007,
+    "fin": 3.216
+   },
+   {
+    "mot": "de",
+    "debut": 3.239,
+    "fin": 3.297
+   },
+   {
+    "mot": "ménage.",
+    "debut": 3.332,
+    "fin": 3.808
+   },
+   {
+    "mot": "Elle",
+    "debut": 3.959,
+    "fin": 4.156
+   },
+   {
+    "mot": "l'a",
+    "debut": 4.18,
+    "fin": 4.284
+   },
+   {
+    "mot": "effacé.",
+    "debut": 4.389,
+    "fin": 5.039
+   },
+   {
+    "mot": "Puis",
+    "debut": 5.19,
+    "fin": 5.503
+   },
+   {
+    "mot": "elle",
+    "debut": 5.782,
+    "fin": 5.968
+   },
+   {
+    "mot": "a",
+    "debut": 5.991,
+    "fin": 6.142
+   },
+   {
+    "mot": "pleuré.",
+    "debut": 6.2,
+    "fin": 6.629
+   },
+   {
+    "mot": "Toute",
+    "debut": 6.78,
+    "fin": 7.024
+   },
+   {
+    "mot": "seule.",
+    "debut": 7.047,
+    "fin": 7.523
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "Et au-dessus de ma tête, le compteur a avancé. Trente et un mille et un. Trente et un mille et deux.",
+  "duree": 5.897868,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.093
+   },
+   {
+    "mot": "au-dessus",
+    "debut": 0.116,
+    "fin": 0.418
+   },
+   {
+    "mot": "de",
+    "debut": 0.441,
+    "fin": 0.488
+   },
+   {
+    "mot": "ma",
+    "debut": 0.511,
+    "fin": 0.592
+   },
+   {
+    "mot": "tête,",
+    "debut": 0.639,
+    "fin": 0.952
+   },
+   {
+    "mot": "le",
+    "debut": 1.103,
+    "fin": 1.184
+   },
+   {
+    "mot": "compteur",
+    "debut": 1.231,
+    "fin": 1.556
+   },
+   {
+    "mot": "a",
+    "debut": 1.602,
+    "fin": 1.625
+   },
+   {
+    "mot": "avancé.",
+    "debut": 1.695,
+    "fin": 2.252
+   },
+   {
+    "mot": "Trente",
+    "debut": 2.461,
+    "fin": 2.891
+   },
+   {
+    "mot": "et",
+    "debut": 2.926,
+    "fin": 3.065
+   },
+   {
+    "mot": "un",
+    "debut": 3.123,
+    "fin": 3.181
+   },
+   {
+    "mot": "mille",
+    "debut": 3.216,
+    "fin": 3.46
+   },
+   {
+    "mot": "et",
+    "debut": 3.506,
+    "fin": 3.657
+   },
+   {
+    "mot": "un.",
+    "debut": 3.738,
+    "fin": 4.017
+   },
+   {
+    "mot": "Trente",
+    "debut": 4.203,
+    "fin": 4.69
+   },
+   {
+    "mot": "et",
+    "debut": 4.737,
+    "fin": 4.876
+   },
+   {
+    "mot": "un",
+    "debut": 4.923,
+    "fin": 4.992
+   },
+   {
+    "mot": "mille",
+    "debut": 5.027,
+    "fin": 5.283
+   },
+   {
+    "mot": "et",
+    "debut": 5.329,
+    "fin": 5.445
+   },
+   {
+    "mot": "deux.",
+    "debut": 5.492,
+    "fin": 5.898
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Le lendemain matin, il y avait une boîte sur mon lit. Les baskets. Deux cents euros. Quarante heures de ménage de nuit.",
+  "duree": 7.012426,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "lendemain",
+    "debut": 0.197,
+    "fin": 0.476
+   },
+   {
+    "mot": "matin,",
+    "debut": 0.499,
+    "fin": 0.952
+   },
+   {
+    "mot": "il",
+    "debut": 1.01,
+    "fin": 1.161
+   },
+   {
+    "mot": "y",
+    "debut": 1.219,
+    "fin": 1.242
+   },
+   {
+    "mot": "avait",
+    "debut": 1.277,
+    "fin": 1.463
+   },
+   {
+    "mot": "une",
+    "debut": 1.567,
+    "fin": 1.683
+   },
+   {
+    "mot": "boîte",
+    "debut": 1.718,
+    "fin": 1.939
+   },
+   {
+    "mot": "sur",
+    "debut": 1.962,
+    "fin": 2.125
+   },
+   {
+    "mot": "mon",
+    "debut": 2.171,
+    "fin": 2.287
+   },
+   {
+    "mot": "lit.",
+    "debut": 2.322,
+    "fin": 2.543
+   },
+   {
+    "mot": "Les",
+    "debut": 2.81,
+    "fin": 2.984
+   },
+   {
+    "mot": "baskets.",
+    "debut": 3.03,
+    "fin": 3.773
+   },
+   {
+    "mot": "Deux",
+    "debut": 4.04,
+    "fin": 4.272
+   },
+   {
+    "mot": "cents",
+    "debut": 4.296,
+    "fin": 4.493
+   },
+   {
+    "mot": "euros.",
+    "debut": 4.574,
+    "fin": 4.981
+   },
+   {
+    "mot": "Quarante",
+    "debut": 5.213,
+    "fin": 5.654
+   },
+   {
+    "mot": "heures",
+    "debut": 5.677,
+    "fin": 5.851
+   },
+   {
+    "mot": "de",
+    "debut": 5.875,
+    "fin": 5.944
+   },
+   {
+    "mot": "ménage",
+    "debut": 5.991,
+    "fin": 6.304
+   },
+   {
+    "mot": "de",
+    "debut": 6.327,
+    "fin": 6.409
+   },
+   {
+    "mot": "nuit.",
+    "debut": 6.455,
+    "fin": 7.012
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Je ne les ai pas mises. Je suis allé voir le directeur. Et je lui ai demandé un travail. Le soir, après les cours.",
+  "duree": 5.619229,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "ne",
+    "debut": 0.151,
+    "fin": 0.197
+   },
+   {
+    "mot": "les",
+    "debut": 0.221,
+    "fin": 0.313
+   },
+   {
+    "mot": "ai",
+    "debut": 0.36,
+    "fin": 0.406
+   },
+   {
+    "mot": "pas",
+    "debut": 0.441,
+    "fin": 0.546
+   },
+   {
+    "mot": "mises.",
+    "debut": 0.58,
+    "fin": 0.929
+   },
+   {
+    "mot": "Je",
+    "debut": 1.08,
+    "fin": 1.149
+   },
+   {
+    "mot": "suis",
+    "debut": 1.173,
+    "fin": 1.3
+   },
+   {
+    "mot": "allé",
+    "debut": 1.347,
+    "fin": 1.463
+   },
+   {
+    "mot": "voir",
+    "debut": 1.498,
+    "fin": 1.614
+   },
+   {
+    "mot": "le",
+    "debut": 1.649,
+    "fin": 1.707
+   },
+   {
+    "mot": "directeur.",
+    "debut": 1.741,
+    "fin": 2.299
+   },
+   {
+    "mot": "Et",
+    "debut": 2.485,
+    "fin": 2.589
+   },
+   {
+    "mot": "je",
+    "debut": 2.624,
+    "fin": 2.694
+   },
+   {
+    "mot": "lui",
+    "debut": 2.728,
+    "fin": 2.821
+   },
+   {
+    "mot": "ai",
+    "debut": 2.844,
+    "fin": 2.891
+   },
+   {
+    "mot": "demandé",
+    "debut": 2.914,
+    "fin": 3.204
+   },
+   {
+    "mot": "un",
+    "debut": 3.228,
+    "fin": 3.274
+   },
+   {
+    "mot": "travail.",
+    "debut": 3.309,
+    "fin": 3.75
+   },
+   {
+    "mot": "Le",
+    "debut": 3.936,
+    "fin": 4.052
+   },
+   {
+    "mot": "soir,",
+    "debut": 4.087,
+    "fin": 4.551
+   },
+   {
+    "mot": "après",
+    "debut": 4.702,
+    "fin": 4.969
+   },
+   {
+    "mot": "les",
+    "debut": 4.992,
+    "fin": 5.074
+   },
+   {
+    "mot": "cours.",
+    "debut": 5.108,
+    "fin": 5.619
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Pendant un mois, j'ai nettoyé les classes avec elle. Elle me montrait comment enlever le chewing-gum. On rigolait.",
+  "duree": 5.20127,
+  "mots": [
+   {
+    "mot": "Pendant",
+    "debut": 0.0,
+    "fin": 0.325
+   },
+   {
+    "mot": "un",
+    "debut": 0.43,
+    "fin": 0.476
+   },
+   {
+    "mot": "mois,",
+    "debut": 0.499,
+    "fin": 0.766
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.848,
+    "fin": 0.975
+   },
+   {
+    "mot": "nettoyé",
+    "debut": 1.01,
+    "fin": 1.358
+   },
+   {
+    "mot": "les",
+    "debut": 1.393,
+    "fin": 1.474
+   },
+   {
+    "mot": "classes",
+    "debut": 1.498,
+    "fin": 1.765
+   },
+   {
+    "mot": "avec",
+    "debut": 1.8,
+    "fin": 1.974
+   },
+   {
+    "mot": "elle.",
+    "debut": 2.032,
+    "fin": 2.229
+   },
+   {
+    "mot": "Elle",
+    "debut": 2.438,
+    "fin": 2.589
+   },
+   {
+    "mot": "me",
+    "debut": 2.612,
+    "fin": 2.67
+   },
+   {
+    "mot": "montrait",
+    "debut": 2.705,
+    "fin": 2.972
+   },
+   {
+    "mot": "comment",
+    "debut": 3.007,
+    "fin": 3.286
+   },
+   {
+    "mot": "enlever",
+    "debut": 3.32,
+    "fin": 3.576
+   },
+   {
+    "mot": "le",
+    "debut": 3.599,
+    "fin": 3.657
+   },
+   {
+    "mot": "chewing-gum.",
+    "debut": 3.692,
+    "fin": 4.214
+   },
+   {
+    "mot": "On",
+    "debut": 4.458,
+    "fin": 4.598
+   },
+   {
+    "mot": "rigolait.",
+    "debut": 4.632,
+    "fin": 5.201
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "Le jour de la fête des mères, devant toute l'école, je lui ai rendu les baskets. Avec un papier dedans. Merci pour les trente et un mille heures.",
+  "duree": 7.151746,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "jour",
+    "debut": 0.221,
+    "fin": 0.453
+   },
+   {
+    "mot": "de",
+    "debut": 0.499,
+    "fin": 0.557
+   },
+   {
+    "mot": "la",
+    "debut": 0.592,
+    "fin": 0.662
+   },
+   {
+    "mot": "fête",
+    "debut": 0.72,
+    "fin": 0.882
+   },
+   {
+    "mot": "des",
+    "debut": 0.906,
+    "fin": 0.998
+   },
+   {
+    "mot": "mères,",
+    "debut": 1.033,
+    "fin": 1.347
+   },
+   {
+    "mot": "devant",
+    "debut": 1.451,
+    "fin": 1.683
+   },
+   {
+    "mot": "toute",
+    "debut": 1.73,
+    "fin": 1.939
+   },
+   {
+    "mot": "l'école,",
+    "debut": 1.962,
+    "fin": 2.38
+   },
+   {
+    "mot": "je",
+    "debut": 2.485,
+    "fin": 2.566
+   },
+   {
+    "mot": "lui",
+    "debut": 2.601,
+    "fin": 2.705
+   },
+   {
+    "mot": "ai",
+    "debut": 2.728,
+    "fin": 2.775
+   },
+   {
+    "mot": "rendu",
+    "debut": 2.81,
+    "fin": 2.995
+   },
+   {
+    "mot": "les",
+    "debut": 3.03,
+    "fin": 3.111
+   },
+   {
+    "mot": "baskets.",
+    "debut": 3.135,
+    "fin": 3.599
+   },
+   {
+    "mot": "Avec",
+    "debut": 3.727,
+    "fin": 3.959
+   },
+   {
+    "mot": "un",
+    "debut": 4.017,
+    "fin": 4.063
+   },
+   {
+    "mot": "papier",
+    "debut": 4.133,
+    "fin": 4.447
+   },
+   {
+    "mot": "dedans.",
+    "debut": 4.481,
+    "fin": 4.783
+   },
+   {
+    "mot": "Merci",
+    "debut": 5.027,
+    "fin": 5.41
+   },
+   {
+    "mot": "pour",
+    "debut": 5.457,
+    "fin": 5.573
+   },
+   {
+    "mot": "les",
+    "debut": 5.608,
+    "fin": 5.689
+   },
+   {
+    "mot": "trente",
+    "debut": 5.724,
+    "fin": 6.002
+   },
+   {
+    "mot": "et",
+    "debut": 6.026,
+    "fin": 6.084
+   },
+   {
+    "mot": "un",
+    "debut": 6.188,
+    "fin": 6.351
+   },
+   {
+    "mot": "mille",
+    "debut": 6.385,
+    "fin": 6.571
+   },
+   {
+    "mot": "heures.",
+    "debut": 6.606,
+    "fin": 7.152
+   }
+  ]
+ },
+ "19": {
+  "perso": "MAMAN",
+  "texte": "Mais regarde... regarde au-dessus de ma tête.",
+  "duree": 3.390113,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "regarde...",
+    "debut": 0.209,
+    "fin": 0.975
+   },
+   {
+    "mot": "regarde",
+    "debut": 1.161,
+    "fin": 1.881
+   },
+   {
+    "mot": "au-dessus",
+    "debut": 1.916,
+    "fin": 2.485
+   },
+   {
+    "mot": "de",
+    "debut": 2.508,
+    "fin": 2.577
+   },
+   {
+    "mot": "ma",
+    "debut": 2.635,
+    "fin": 2.728
+   },
+   {
+    "mot": "tête.",
+    "debut": 2.775,
+    "fin": 3.39
+   }
+  ]
+ },
+ "20": {
+  "perso": "NARR",
+  "texte": "Pour la première fois de sa vie, ma mère avait un compteur. Il affichait quarante. Quarante heures. Les miennes. Pour elle.",
+  "duree": 7.941224,
+  "mots": [
+   {
+    "mot": "Pour",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "la",
+    "debut": 0.221,
+    "fin": 0.279
+   },
+   {
+    "mot": "première",
+    "debut": 0.372,
+    "fin": 0.836
+   },
+   {
+    "mot": "fois",
+    "debut": 0.871,
+    "fin": 1.033
+   },
+   {
+    "mot": "de",
+    "debut": 1.057,
+    "fin": 1.126
+   },
+   {
+    "mot": "sa",
+    "debut": 1.173,
+    "fin": 1.289
+   },
+   {
+    "mot": "vie,",
+    "debut": 1.358,
+    "fin": 1.753
+   },
+   {
+    "mot": "ma",
+    "debut": 2.02,
+    "fin": 2.113
+   },
+   {
+    "mot": "mère",
+    "debut": 2.183,
+    "fin": 2.45
+   },
+   {
+    "mot": "avait",
+    "debut": 2.473,
+    "fin": 2.647
+   },
+   {
+    "mot": "un",
+    "debut": 2.728,
+    "fin": 2.775
+   },
+   {
+    "mot": "compteur.",
+    "debut": 2.81,
+    "fin": 3.437
+   },
+   {
+    "mot": "Il",
+    "debut": 3.669,
+    "fin": 3.808
+   },
+   {
+    "mot": "affichait",
+    "debut": 3.878,
+    "fin": 4.249
+   },
+   {
+    "mot": "quarante.",
+    "debut": 4.284,
+    "fin": 4.923
+   },
+   {
+    "mot": "Quarante",
+    "debut": 5.155,
+    "fin": 5.619
+   },
+   {
+    "mot": "heures.",
+    "debut": 5.642,
+    "fin": 6.049
+   },
+   {
+    "mot": "Les",
+    "debut": 6.246,
+    "fin": 6.432
+   },
+   {
+    "mot": "miennes.",
+    "debut": 6.455,
+    "fin": 6.966
+   },
+   {
+    "mot": "Pour",
+    "debut": 7.163,
+    "fin": 7.419
+   },
+   {
+    "mot": "elle.",
+    "debut": 7.465,
+    "fin": 7.941
+   }
+  ]
+ },
+ "21": {
+  "perso": "NARR",
+  "texte": "Toute la cour a fait silence. Puis Kévin a regardé son compteur. Il a sorti son téléphone. Et il a appelé sa mère.",
+  "duree": 5.990748,
+  "mots": [
+   {
+    "mot": "Toute",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "la",
+    "debut": 0.267,
+    "fin": 0.325
+   },
+   {
+    "mot": "cour",
+    "debut": 0.383,
+    "fin": 0.569
+   },
+   {
+    "mot": "a",
+    "debut": 0.604,
+    "fin": 0.627
+   },
+   {
+    "mot": "fait",
+    "debut": 0.673,
+    "fin": 0.789
+   },
+   {
+    "mot": "silence.",
+    "debut": 0.813,
+    "fin": 1.277
+   },
+   {
+    "mot": "Puis",
+    "debut": 1.428,
+    "fin": 1.73
+   },
+   {
+    "mot": "Kévin",
+    "debut": 1.858,
+    "fin": 2.183
+   },
+   {
+    "mot": "a",
+    "debut": 2.218,
+    "fin": 2.241
+   },
+   {
+    "mot": "regardé",
+    "debut": 2.276,
+    "fin": 2.554
+   },
+   {
+    "mot": "son",
+    "debut": 2.589,
+    "fin": 2.682
+   },
+   {
+    "mot": "compteur.",
+    "debut": 2.717,
+    "fin": 3.146
+   },
+   {
+    "mot": "Il",
+    "debut": 3.332,
+    "fin": 3.437
+   },
+   {
+    "mot": "a",
+    "debut": 3.495,
+    "fin": 3.518
+   },
+   {
+    "mot": "sorti",
+    "debut": 3.564,
+    "fin": 3.808
+   },
+   {
+    "mot": "son",
+    "debut": 3.843,
+    "fin": 3.936
+   },
+   {
+    "mot": "téléphone.",
+    "debut": 3.971,
+    "fin": 4.493
+   },
+   {
+    "mot": "Et",
+    "debut": 4.644,
+    "fin": 4.76
+   },
+   {
+    "mot": "il",
+    "debut": 4.783,
+    "fin": 4.841
+   },
+   {
+    "mot": "a",
+    "debut": 4.946,
+    "fin": 4.969
+   },
+   {
+    "mot": "appelé",
+    "debut": 5.074,
+    "fin": 5.341
+   },
+   {
+    "mot": "sa",
+    "debut": 5.375,
+    "fin": 5.457
+   },
+   {
+    "mot": "mère.",
+    "debut": 5.503,
+    "fin": 5.991
+   }
+  ]
+ },
+ "22": {
+  "perso": "NARR",
+  "texte": "Et toi, ton compteur, il afficherait combien ? Dis-le en commentaire.",
+  "duree": 3.297234,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.174,
+    "fin": 0.383
+   },
+   {
+    "mot": "ton",
+    "debut": 0.406,
+    "fin": 0.522
+   },
+   {
+    "mot": "compteur,",
+    "debut": 0.557,
+    "fin": 0.952
+   },
+   {
+    "mot": "il",
+    "debut": 1.022,
+    "fin": 1.173
+   },
+   {
+    "mot": "afficherait",
+    "debut": 1.207,
+    "fin": 1.579
+   },
+   {
+    "mot": "combien",
+    "debut": 1.614,
+    "fin": 1.927
+   },
+   {
+    "mot": "?",
+    "debut": 1.985,
+    "fin": 2.043
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.194,
+    "fin": 2.438
+   },
+   {
+    "mot": "en",
+    "debut": 2.485,
+    "fin": 2.543
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.577,
+    "fin": 3.297
+   }
+  ]
+ }
+}
