@@ -509,8 +509,14 @@ QUIZ_MODULES = {"guess": "simu.guess_country", "higherlower": "simu.higher_lower
                 "satisfying": "simu.satisfying"}
 
 
+# 12/12 (bilan à mi-test) : SMS et satisfying décrochent (24-37 % continuent) → arrêtés ; bonhomme bâton (61 %) et
+# survie (59 %) gardés, 2 créneaux chacun.
+QUIZ_CONCEPTS_V3 = ["stickman", "survive", "stickman", "survive"]
+V3_START = dt.date(2026, 12, 12)
+
+
 def quiz_concept(slot: int, day: dt.date) -> str:
-    concepts = QUIZ_CONCEPTS if day >= V2_START else QUIZ_CONCEPTS_V1
+    concepts = QUIZ_CONCEPTS_V3 if day >= V3_START else QUIZ_CONCEPTS if day >= V2_START else QUIZ_CONCEPTS_V1
     return concepts[(slot + day.toordinal()) % len(concepts)]
 
 

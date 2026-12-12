@@ -115,9 +115,10 @@ def test_quiz_rotation_et_titres():
     for d in range(3):
         day = dt.date(2026, 12, 7) + dt.timedelta(days=d)
         assert sorted(quiz_concept(s, day) for s in range(4)) == sorted(QUIZ_CONCEPTS_V1)
+    assert sorted(quiz_concept(s, dt.date(2026, 12, 11)) for s in range(4)) == sorted(QUIZ_CONCEPTS)
     for d in range(3):
-        day = dt.date(2026, 12, 11) + dt.timedelta(days=d)
-        assert sorted(quiz_concept(s, day) for s in range(4)) == sorted(QUIZ_CONCEPTS)
+        day = dt.date(2026, 12, 12) + dt.timedelta(days=d)
+        assert sorted(quiz_concept(s, day) for s in range(4)) == ["stickman", "stickman", "survive", "survive"]
     assert quiz_concept(0, dt.date(2026, 12, 7)) != quiz_concept(0, dt.date(2026, 12, 8))
     from simu import guess_country, higher_lower, would_rather, spot_diff
     from simu.quiz_common import load_world
