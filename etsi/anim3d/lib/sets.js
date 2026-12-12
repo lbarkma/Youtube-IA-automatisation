@@ -10,6 +10,7 @@ import { SETS_PAINT } from './sets_paint.js';
 import { SETS_QI, SET_ALIASES_QI } from './sets_qi.js';
 import { SETS_FOREST, SET_ALIASES_FOREST, ALIAS_VARIANT_FOREST, ALIAS_MOOD_FOREST } from './sets_forest.js';
 import { SETS_BUS, SET_ALIASES_BUS, ALIAS_VARIANT_BUS } from './sets_bus.js';
+import { SETS_MAQUETTE, SET_ALIASES_MAQUETTE, ALIAS_VARIANT_MAQUETTE } from './sets_maquette.js';
 
 const SLOT_X = { far_left: -1.5, left: -0.75, center: 0, right: 0.75, far_right: 1.5 };
 export function slots(z = 0, spread = 1, zs = {}) { const o = {}; for (const k in SLOT_X) o[k] = [SLOT_X[k] * spread, zs[k] ?? z]; return o; }
@@ -599,6 +600,7 @@ Object.assign(SETS, SETS_PATRON, SETS_PAINT, SETS_FOREST); Object.assign(SET_ALI
 Object.assign(SETS, SETS_QI); Object.assign(SET_ALIASES, SET_ALIASES_QI);   // série « QI infini » (09/12)
  Object.assign(SET_ALIASES, SET_ALIASES_PATRON); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_PATRON);   // série « Le patron tyran » (02/12)
 Object.assign(SETS, SETS_BUS); Object.assign(SET_ALIASES, SET_ALIASES_BUS); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_BUS);   // « Le bus de 8h15 » (10/12)
+Object.assign(SETS, SETS_MAQUETTE); Object.assign(SET_ALIASES, SET_ALIASES_MAQUETTE); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_MAQUETTE);   // « La maquette de ta ville » (12/12)
 
 export function buildSet(name, variant) {
   const g = new THREE.Group();

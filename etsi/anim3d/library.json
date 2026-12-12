@@ -44,7 +44,13 @@
   "house_across",
   "bridge_frost",
   "bus_stand",
-  "police_car"
+  "police_car",
+  "garage",
+  "model_close",
+  "street_flood",
+  "glass_dark",
+  "glass_face",
+  "face_close"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -153,7 +159,16 @@
   "cite_nuit",
   "bridge_crash",
   "pont_givre",
-  "pont_d12"
+  "pont_d12",
+  "garage_flood",
+  "garage_cold",
+  "maquette",
+  "maquette_flood",
+  "maquette_moi",
+  "rue_inondee",
+  "vitre",
+  "vitre_visage",
+  "visage"
  ],
  "roles": [
   "hero",
