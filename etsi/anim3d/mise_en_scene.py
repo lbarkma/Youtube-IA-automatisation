@@ -248,10 +248,17 @@ class Stage:
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
         dist = {"medium": 1.9, "closeup": 1.25, "extreme": 0.95}.get(framing, 1.9)
         best = None
-        for ang in (35, -35, 20, -20, 50, -50):
+        def hidden(cx, cz):   # un autre perso de la scène entre la caméra et le sujet ?
+            sx, sz = x - cx, z - cz; L2 = sx * sx + sz * sz or 1
+            for r2, (qx, qz) in self.pos.items():
+                if r2 == role: continue
+                u = ((qx - cx) * sx + (qz - cz) * sz) / L2
+                if 0.05 < u < 0.92 and _d((cx + sx * u, cz + sz * u), (qx, qz)) < 0.45: return True
+            return False
+        for ang in (35, -35, 50, -50, 20, -20, 70, -70):
             r = math.radians(ang); vx, vz = dx * math.cos(r) - dz * math.sin(r), dx * math.sin(r) + dz * math.cos(r)
             cx = min(max(x + vx * dist, bd[0]), bd[1]); cz = min(max(z + vz * dist, bd[2]), bd[3])
-            got = _d((cx, cz), (x, z))
+            got = _d((cx, cz), (x, z)) - (5 if hidden(cx, cz) else 0)
             if best is None or got > best[0] + 0.15:
                 best = (got, cx, cz)
         _, cx, cz = best
