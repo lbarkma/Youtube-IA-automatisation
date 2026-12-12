@@ -269,7 +269,6 @@
      "action": "sit_talk",
      "pos": "right",
      "expr": "smug",
-     "face_to": "hero",
      "seq": [
       [
        0,
@@ -1288,7 +1287,6 @@
      "action": "laugh",
      "pos": "caf_c",
      "expr": "laugh",
-     "face_to": "hero",
      "faces": [
       [
        0,
