@@ -40,7 +40,7 @@ SETS = {
         "front_z": 3.0,                             # couloir devant le tableau
         "desk_zone": (-3.3, 2.4),                   # z des rangées de tables (min, max)
         "board_z": 4.3,
-        "wide_front": {"cam_pos": [0.3, 1.75, 4.05], "cam_look": [-0.2, 0.95, 0.0], "cam_fov": 52},   # depuis le tableau, toute la classe face caméra
+        "wide_front": {"cam_pos": [3.0, 2.0, 3.7], "cam_look": [-0.8, 0.95, 0.6], "cam_fov": 55},   # depuis le tableau, toute la classe face caméra
         "wide_back": {"cam_pos": [0.7, 2.55, -2.9], "cam_look": [0.3, 1.25, 3.9], "cam_fov": 46},    # du fond, élèves de dos, prof au tableau
     },
 }
@@ -184,8 +184,8 @@ class Stage:
                 if face:
                     ch["face_to"] = face
                 cs = [ch] + ([self.char(face, "idle" if not self.seated.get(face) else "fidget", _cast=True)] if face else [])
-                fr = "wide" if i % 2 == 0 else "medium"
-                self.add(s0, s1, fr, cs, focus=0, camera="pan_left" if keys[-1][1][0] < keys[0][1][0] else "pan_right")
+                # caméra FIXE qui voit tout le trajet (une caméra qui suit le marcheur peut traverser un meuble) : depuis le tableau, puis du fond
+                self.add(s0, s1, "wide", cs, focus=0, camera="static", **self.G["wide_front" if i % 2 == 0 else "wide_back"])
             self.pos[who] = tuple(keys[-1][1])
             if target in self.G["seated"]:   # retour à sa place : il se rassoit
                 self.seated[who] = True; self.slot[who] = target
@@ -228,8 +228,8 @@ class Stage:
             if rest:   # gros plan de l'objet dans la main qui l'a reçu, puis réaction
                 r0, r1 = rest[0]
                 self.add(r0, r1, "closeup", [self.char(to_role, "coin_look" if obj == "coin" else "phone", react or "content", face_to=who)], focus=0, camera="zoom_in")
-                for (q0, q1) in rest[1:]:
-                    self.add(q0, q1, "closeup", [self.char(to_role, "coin_look", react or "content"), self.char(who, "idle", expr)], focus=0, camera="dolly")
+                for j, (q0, q1) in enumerate(rest[1:]):   # puis la réaction de celui qui a donné (jamais deux fois le même cadrage de suite)
+                    self.add(q0, q1, "closeup" if j % 2 == 0 else "medium", [self.char(who, "sad" if (expr in ("sad", "nervous")) else "idle", expr, face_to=to_role)], focus=0, camera="dolly")
             return
 
         if do == "write":
@@ -245,7 +245,7 @@ class Stage:
                 else:
                     obs = to_role or next((r for r in self.others_present(who) if self.seated.get(r)), None)
                     if obs:
-                        self.add(s0, s1, "closeup", [self.char(obs, REACT_SIT.get(react or "", "fidget"), react or "neutral")], focus=0, angle="front")
+                        self.add(s0, s1, "closeup", [self.char(obs, REACT_SIT.get(react or "", "fidget"), react or "neutral")], focus=0, angle="three_left")
             return
 
         # ---- parole / émotion : champ, réaction, contrechamp
@@ -261,15 +261,15 @@ class Stage:
                 L = listeners[(i // 2) % len(listeners)]
                 ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else "idle")
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
-                self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, angle="front" if self.seated.get(L) else None)
+                self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, angle=(["three_right", "three_left"][self.n_tight % 2]) if self.seated.get(L) else None)
                 self.n_tight += 1
                 continue
             sp = self.char(who, self.speaker_action(who, do), expr, **({"face_to": to_role} if to_role else {}))
             if to_role and not (self.seated.get(who) and self.seated.get(to_role)) and _d(self.pos[who], self.pos[to_role]) < 1.7 and self.rng.random() < 0.6:   # deux élèves assis : pas d'amorce (caméra coincée entre les tables)   # amorce : on voit l'épaule de celui qui écoute
                 self.add(s0, s1, "over_shoulder", [sp, self.char(to_role, "idle" if not self.seated.get(to_role) else "fidget", face_to=who)], focus=0, camera="dolly")
             else:
-                fr = ["medium", "closeup", "medium", "extreme"][self.n_tight % 4] if do not in ("shock",) else "extreme"
-                self.add(s0, s1, fr, [sp], focus=0, angle="front" if self.seated.get(who) else None)
+                fr = ["medium", "closeup"][self.n_tight % 2] if do not in ("shock",) else "extreme"   # TOI : très gros plan seulement sur un choc
+                self.add(s0, s1, fr, [sp], focus=0, angle=(["three_left", "three_right"][self.n_tight % 2]) if self.seated.get(who) else None)
             self.n_tight += 1
 
     def run(self, scene: dict) -> list[dict]:
