@@ -239,6 +239,9 @@ export function drawTOI(g, o, x, P, opts) {
   const cx = 300 + lean * 0.4;
   const hc = shoulderY - ryH * 0.92 + (P.headTilt || 0) * 0.6;
   const H = { cx: cx + lean * 0.6, rx: rxH, ry: ryH, facing };
+  // 12/12 corps qui tourne vraiment (TOI : profil, 3/4) : bt -1..1 (1 = profil vers la droite de l'image), bend = penché en avant (degrés)
+  const bt = Math.max(-1, Math.min(1, opts.bodyTurn || 0)), ba = Math.abs(bt), bs = bt < 0 ? -1 : 1, nar = 1 - 0.42 * ba;
+  const bend = (opts.bend || 0) * Math.PI / 180;
   const jacket = o.dress && !sit ? o.dress : (o.jacket || '#3f6fb5');
   const pants = o.pants || '#3b3f52';
 
@@ -250,24 +253,29 @@ export function drawTOI(g, o, x, P, opts) {
   // ---- jambes
   const legCol = pants, shoe = o.boots && o.boots !== '#4a3426' ? o.boots : '#f4f4f8';
   if (!sit) {
-    for (const s of [-1, 1]) {
+    for (const s of [-bs, bs]) {   // jambe lointaine d'abord ; de profil la marche se fait vers l'avant (pas de côté)
       const ph = walk ? Math.sin(((P.phase || 0) + (s > 0 ? 0.5 : 0)) * Math.PI * 2) : 0;
-      const top = [cx + s * 42 * S, hip - 10], foot = [cx + s * 46 * S + ph * 26, sole - 30 - Math.max(0, ph) * 16];
-      tube(g, [top, [(top[0] + foot[0]) / 2 + s * 4, (top[1] + foot[1]) / 2], foot], 62 * S, legCol);
-      shape(g, c => rrect(c, foot[0] - 38 * S + s * 10, foot[1] - 8, foot[0] + 38 * S + s * 10, foot[1] + 32, 16), shoe);
-      stroke(g, [[foot[0] - 30 * S + s * 10, foot[1] + 20], [foot[0] + 30 * S + s * 10, foot[1] + 20]], 4, mul(shoe, 0.6));
+      const lx = s * 42 * S * (1 - 0.72 * ba), stride = ph * (26 + 44 * ba) * (ba > 0.3 ? bs : 1);
+      const top = [cx + lx, hip - 10], foot = [cx + lx * 1.1 + stride, sole - 30 - Math.max(0, walk ? Math.cos(((P.phase || 0) + (s > 0 ? 0.5 : 0)) * Math.PI * 2) : 0) * 22 * ba - Math.max(0, ph) * 16 * (1 - ba)];
+      const knee = [(top[0] + foot[0]) / 2 + s * 4 * (1 - ba) + bs * ba * Math.abs(ph) * 14, (top[1] + foot[1]) / 2];
+      const lc = ba > 0.3 && s === -bs ? mul(legCol, 0.85) : legCol, sx = s * 10 * (1 - ba) + bs * 18 * ba, sl = 38 * S * (1 + 0.15 * ba);
+      tube(g, [top, knee, foot], 62 * S, lc);
+      shape(g, c => rrect(c, foot[0] - sl + sx, foot[1] - 8, foot[0] + sl + sx, foot[1] + 32, 16), ba > 0.3 && s === -bs ? mul(shoe, 0.9) : shoe);
+      stroke(g, [[foot[0] - sl + 8 + sx, foot[1] + 20], [foot[0] + sl - 8 + sx, foot[1] + 20]], 4, mul(shoe, 0.6));
     }
   } else {
-    for (const s of [-1, 1]) {   // assis, vu de face : genoux en avant, tibias, baskets
-      const knee = [cx + s * 50 * S, hip + 30], foot = [cx + s * 56 * S, sole - 30];
+    for (const s of [-bs, bs]) {   // assis, vu de face : genoux en avant, tibias, baskets
+      const knee = [cx + s * 50 * S * (1 - 0.6 * ba) + bs * ba * 60, hip + 30], foot = [cx + s * 56 * S * (1 - 0.6 * ba) + bs * ba * 70, sole - 30];
       tube(g, [knee, [knee[0] + s * 2, (knee[1] + foot[1]) / 2], foot], 60 * S, legCol);
       ell(g, knee[0], knee[1], 40 * S, 34, legCol);
       shape(g, c => rrect(c, foot[0] - 36 * S, foot[1] - 8, foot[0] + 36 * S, foot[1] + 32, 16), shoe);
     }
   }
   // ---- bras (calcul) : gestes en HH depuis l'épaule
-  const shW = (kid ? 82 : 98);
-  const sh = (s) => [cx + s * shW + lean * 0.3, shoulderY + 40];
+  g.save(); if (bend) { g.translate(cx, hip); g.rotate(bs * bend); g.translate(-cx, -hip); }   // haut du corps penché (au-dessus d'un bureau, vers quelqu'un)
+  const shW = (kid ? 82 : 98) * (1 - 0.72 * ba);
+  const sh = (s) => [cx + s * shW + lean * 0.3 + bs * ba * 6, shoulderY + 40 - (ba > 0.3 && s === -bs ? 6 * ba : 0)];
+  const ox = (s, v) => v * (s * (1 - ba) + bs * ba);   // de profil, un geste « vers l'extérieur » part vers l'avant
   const armPts = [];
   for (const s of [-1, 1]) {
     let ap = opts.armPose ? opts.armPose(s) : null;
@@ -275,18 +283,20 @@ export function drawTOI(g, o, x, P, opts) {
     if (!ap && sit) ap = [0.16, 0.42, 0.3, 0.72];
     if (!ap) ap = [0.14, 0.46, 0.17 + 0.02 * Math.sin(t * 1.3 + s), 0.88];
     const S0 = sh(s), sway = walk ? Math.sin(((P.phase || 0) + (s > 0 ? 0 : 0.5)) * Math.PI * 2) * 0.12 : 0;
-    let e = [S0[0] + s * ap[0] * HH * S, S0[1] + ap[1] * HH * S], hnd = [S0[0] + s * ap[2] * HH * S + sway * 40, S0[1] + ap[3] * HH * S];
-    const RC = opts.reach;   // 12/12 main qui va À un point précis (donner / prendre la pièce : les mains se touchent)
+    let e = [S0[0] + ox(s, ap[0]) * HH * S, S0[1] + ap[1] * HH * S], hnd = [S0[0] + ox(s, ap[2]) * HH * S + sway * (40 + 300 * ba) * (ba > 0.3 ? bs : 1), S0[1] + ap[3] * HH * S];
+    if (walk && ba > 0.3) e[0] += sway * 150 * ba * bs;   // le coude suit le balancement du bras
+    let RC = opts.reach;
+    if (RC && bend) { const c = Math.cos(-bs * bend), sn = Math.sin(-bs * bend), dx = RC.x - cx, dy = RC.y - hip; RC = { ...RC, x: cx + dx * c - dy * sn, y: hip + dx * sn + dy * c }; }   // cible ramenée dans le repère penché   // 12/12 main qui va À un point précis (donner / prendre la pièce : les mains se touchent)
     if (RC && RC.w > 0 && RC.i === (s < 0 ? 0 : 1)) { const w = RC.w, tx = hnd[0] + (RC.x - hnd[0]) * w, ty = hnd[1] + (RC.y - hnd[1]) * w;
       const L = Math.hypot(tx - S0[0], ty - S0[1]), full = 2 * HH * S * 0.5, mx = (S0[0] + tx) / 2, my = (S0[1] + ty) / 2;
       const bend = Math.sqrt(Math.max(0, full * full - (L / 2) * (L / 2))) * 0.6;   // coude plié vers le bas quand la main est proche
       const nx = -(ty - S0[1]) / (L || 1), ny = (tx - S0[0]) / (L || 1), sg = ny >= 0 ? 1 : -1;
       const e2 = [mx + nx * bend * sg, my + ny * bend * sg]; e = [e[0] + (e2[0] - e[0]) * w, e[1] + (e2[1] - e[1]) * w]; hnd = [tx, ty]; }
-    armPts.push({ pts: [S0, e, hnd], front: ap[4] === 1 || ap[3] < 0.3, side: s, fist: ap[5] === 1, heldX: ap[6] || null });
+    armPts.push({ pts: [S0, e, hnd], front: ba > 0.45 ? s === bs : (ap[4] === 1 || ap[3] < 0.3), side: s, fist: ap[5] === 1, heldX: ap[6] || null, far: ba > 0.45 && s === -bs });
   }
   const sleeve = jacket;
   const drawArm = (a) => {
-    tube(g, [a.pts[0], a.pts[1], a.pts[2]], 50 * S, sleeve);
+    tube(g, [a.pts[0], a.pts[1], a.pts[2]], 50 * S, a.far ? mul(sleeve, 0.85) : sleeve);
     const [hx, hy] = a.pts[2], s = a.side;
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
     const hcol = opts.white ? '#ffffff' : headCol;
@@ -295,12 +305,13 @@ export function drawTOI(g, o, x, P, opts) {
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
   for (const a of armPts) if (!a.front || BACK) drawArm(a);
   // ---- torse (sweat à capuche) : trapèze arrondi + ombre cel + poche + cordons
-  const tw = (kid ? 92 : 108), bw = (kid ? 86 : 100);
+  const tw = (kid ? 92 : 108) * nar, bw0 = (kid ? 86 : 100), bw = bw0 * (1 - 0.3 * ba);
   const torso = (c) => { c.moveTo(cx - tw + lean * 0.3, shoulderY + 18); c.quadraticCurveTo(cx + lean * 0.3, shoulderY - 14, cx + tw + lean * 0.3, shoulderY + 18);
     c.quadraticCurveTo(cx + bw + 14, (shoulderY + hip) / 2, cx + bw, hip + 6); c.quadraticCurveTo(cx, hip + 20, cx - bw, hip + 6); c.quadraticCurveTo(cx - bw - 14, (shoulderY + hip) / 2, cx - tw + lean * 0.3, shoulderY + 18); c.closePath(); };
   shape(g, torso, jacket, 0);
   celShade(g, torso, mul(jacket, 0.78), -34, 0);
   shape(g, torso, null);
+  g.save(); if (ba > 0.02) { g.translate(cx + bs * ba * 34, 0); g.scale(1 - 0.55 * ba, 1); g.translate(-cx, 0); }   // détails du devant (col, cordons, poche) qui glissent vers l'avant quand le corps tourne
   if (BACK) {   // capuche dans le dos
     if (!o.dress && !x.tie) { shape(g, c => { c.moveTo(cx - 58 * S, shoulderY + 4); c.quadraticCurveTo(cx, shoulderY - 18, cx + 58 * S, shoulderY + 4); c.quadraticCurveTo(cx + 50 * S, shoulderY + 92, cx, shoulderY + 104); c.quadraticCurveTo(cx - 50 * S, shoulderY + 92, cx - 58 * S, shoulderY + 4); c.closePath(); }, mul(jacket, 0.86), 6);
       stroke(g, [[cx, shoulderY + 104], [cx, hip - 10]], 4, mul(jacket, 0.7)); }
@@ -341,6 +352,7 @@ export function drawTOI(g, o, x, P, opts) {
     for (const sd of [-1, 1]) stroke(g, [[cx + sd * 30, shoulderY + 16], [cx + sd * 34, hip + 6]], 5, mul(jacket, 0.75));
   }
   if (o.longDress && !sit) {   // robe longue (prof) : jupe évasée jusqu'aux chevilles + ceinture
+    const bw = bw0 * (1 - 0.5 * ba);
     const sk = (c) => { c.moveTo(cx - bw, hip - 20); c.lineTo(cx + bw, hip - 20); c.quadraticCurveTo(cx + bw + 40, sole - 120, cx + bw + 34, sole - 55); c.lineTo(cx - bw - 34, sole - 55); c.quadraticCurveTo(cx - bw - 40, sole - 120, cx - bw, hip - 20); c.closePath(); };
     shape(g, sk, jacket, 0); celShade(g, sk, mul(jacket, 0.8), -30, 0); shape(g, sk, null);
     stroke(g, [[cx - bw + 4, hip - 22], [cx + bw - 4, hip - 22]], 7, mul(jacket, 0.6));
@@ -348,6 +360,8 @@ export function drawTOI(g, o, x, P, opts) {
   if (!BACK && x.ribbon) { shape(g, c => { c.moveTo(cx - 14, shoulderY + 10); c.lineTo(cx + 14, shoulderY + 10); c.lineTo(cx + 6, shoulderY + 30); c.closePath(); }, x.ribbon, 4);
     for (const sd of [-1, 1]) shape(g, c => { c.moveTo(cx + sd * 2, shoulderY + 28); c.lineTo(cx + sd * 18, shoulderY + 80); c.lineTo(cx + sd * 6, shoulderY + 78); c.closePath(); }, x.ribbon, 4); }
   if (x.backpack) for (const s of [-1, 1]) stroke(g, [[cx + s * 56, shoulderY + 8], [cx + s * 66, shoulderY + 150]], 12, mul(x.backpack, 0.7));
+  g.restore();
+  if (ba > 0.45 && x.backpack) shape(g, c => rrect(c, cx - bs * (tw + 46), shoulderY + 30, cx - bs * (tw - 6), hip - 20, 22), x.backpack, 6);   // sac à dos visible de profil
   if (opts.extra) opts.extra(g, { cx, shoulderY, hip, S });
   // ---- tête
   g.save();
@@ -368,7 +382,7 @@ export function drawTOI(g, o, x, P, opts) {
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
     if (opts.extraHead) opts.extraHead(g, { H, hc });
-    g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); return;
+    g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); return;
   }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
   // visage
@@ -382,10 +396,12 @@ export function drawTOI(g, o, x, P, opts) {
   const lid = Math.max(F.lid, opts.blink ? 1 : 0, P.sleep ? 1 : 0);
   const turn = opts.turn ?? facing * 0.6, at = Math.min(1, Math.abs(turn)), ts = Math.sign(turn);   // 11/12 tête de 3/4 continue (TOI : visage décalé, œil lointain écrasé)
   const fx = H.cx + Math.sign(turn) * Math.min(1.3, at) * rxH * 0.42, ey = hc + 12, look = (P.look || 0) + turn * 0.7;
-  const eyeX = (s) => fx + s * 40 * (ts && s === ts ? 1 - 0.38 * at : 1 - 0.06 * at), eyeK = (s) => (ts && s === ts ? 1 - 0.3 * at : 1);   // œil LOINTAIN = du côté où le visage tourne (écrasé, reste dans la tête)
+  const prof = Math.max(0, Math.min(1, (Math.abs(turn) - 0.85) / 0.1));   // 12/12 vrai profil (TOI) : un seul œil, près du bord avant
+  const eyeX = (s) => fx + s * 40 * (ts && s === ts ? 1 - 0.38 * at : 1 - 0.06 * at) + ts * 38 * prof, eyeK = (s) => (ts && s === ts ? 1 - 0.3 * at : 1);   // œil LOINTAIN = du côté où le visage tourne (écrasé, reste dans la tête)
   const Fe = { ...(P.sleep ? { ...F, happy: false, wide: false, squeeze: false } : F), _lashes: !!x.lashes };
   for (const s of [-1, 1]) {
     const exx = eyeX(s);
+    if (ts && s === ts && prof > 0.5) continue;
     g.save(); g.translate(exx, ey); g.scale(eyeK(s), 1); g.translate(-exx, -ey);
     eyeTOI(g, exx, ey, s, Fe, lid, look, headCol); g.restore();
     if (!(F.oneBrow && s < 0)) {   // sourcils épais
@@ -400,10 +416,10 @@ export function drawTOI(g, o, x, P, opts) {
   if (x.eyeDots && lid < 0.9) for (const sd of [-1, 1]) for (const [dx, dy] of [[-6, 6], [5, 9], [-1, 14], [7, 2]]) ell(g, eyeX(sd) + dx * eyeK(sd) + look * 5, ey + dy, 2.6, 2.6, '#ff8fb8', 0);   // yeux pailletés (rouquin TOI)
   if (x.clip) { g.save(); g.translate(H.cx - rxH * 0.45, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -26, -7, 26, 7, 6), x.clip, 4); g.restore(); }
   if (x.earrings) for (const sd of [-1, 1]) { if (ts && sd === ts && at > 0.35) continue; const ex = H.cx + sd * rxH * (0.98 - (ts && sd === -ts ? 0.22 * at : 0))   /* oreille visible = côté proche (TOI) */, eyy = hc + ryH * 0.32; ell(g, ex, eyy, 7, 7, '#ffffff', 4); shape(g, c => { c.moveTo(ex, eyy + 10); c.lineTo(ex + 7, eyy + 20); c.lineTo(ex, eyy + 30); c.lineTo(ex - 7, eyy + 20); c.closePath(); }, '#ffffff', 4); }
-  if (x.bigGlasses) { g.save(); g.lineWidth = 10; g.strokeStyle = x.bigGlasses; for (const s2 of [-1, 1]) { g.beginPath(); g.ellipse(eyeX(s2), ey + 2, 38 * eyeK(s2), 36, 0, 0, Math.PI * 2); g.stroke(); }
-    g.beginPath(); g.moveTo(eyeX(-1) + 38 * eyeK(-1) - 2, ey - 4); g.lineTo(eyeX(1) - 38 * eyeK(1) + 2, ey - 4); g.stroke(); g.restore(); }
-  if (x.glasses) for (const s of [-1, 1]) ell(g, eyeX(s), ey, 27 * eyeK(s), 25, 'rgba(220,240,255,0.25)', 6);
-  if (x.glasses) stroke(g, [[fx - 8, ey], [fx + 8, ey]], 6);
+  if (x.bigGlasses) { g.save(); g.lineWidth = 10; g.strokeStyle = x.bigGlasses; for (const s2 of [-1, 1]) { if (ts && s2 === ts && prof > 0.5) continue; g.beginPath(); g.ellipse(eyeX(s2), ey + 2, 38 * eyeK(s2), 36, 0, 0, Math.PI * 2); g.stroke(); }
+    if (prof <= 0.5) { g.beginPath(); g.moveTo(eyeX(-1) + 38 * eyeK(-1) - 2, ey - 4); g.lineTo(eyeX(1) - 38 * eyeK(1) + 2, ey - 4); g.stroke(); } g.restore(); }
+  if (x.glasses) for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), ey, 27 * eyeK(s), 25, 'rgba(220,240,255,0.25)', 6); }
+  if (x.glasses && prof <= 0.5) stroke(g, [[fx - 8, ey], [fx + 8, ey]], 6);
   if (F.sweat || P.expr === 'nervous') shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);
   if (P.sleep) { g.fillStyle = INK; g.font = 'bold 46px sans-serif'; const k = (t * 0.7) % 1; g.globalAlpha = 1 - k; g.fillText('z', H.cx + rxH * 0.7 + k * 30, hc - ryH * 0.9 - k * 60); g.globalAlpha = 1; }
   if (P.tears) for (const s of [-1, 1]) { const ex2 = fx + s * 34; stroke(g, [[ex2, ey + 18], [ex2 + s * 3, ey + 70 + 8 * Math.sin(t * 6 + s)]], 9, '#7cc8ff'); }
@@ -414,6 +430,8 @@ export function drawTOI(g, o, x, P, opts) {
   // ---- bras devant (gestes)
   for (const a of armPts) if (a.front) drawArm(a);
   if (P.phone && armPts[1]) { const [px, py] = armPts[1].pts[2]; shape(g, c => rrect(c, px - 18, py - 64, px + 18, py + 4, 6), '#1a1a22', 5); shape(g, c => rrect(c, px - 13, py - 58, px + 13, py - 4, 3), '#7ab8ff', 0); }
+  g.restore();
+  if (bend) for (const a of armPts) for (const q of a.pts) { const c = Math.cos(bs * bend), sn = Math.sin(bs * bend), dx = q[0] - cx, dy = q[1] - hip; q[0] = cx + dx * c - dy * sn; q[1] = hip + dx * sn + dy * c; }   // mains en coordonnées carte
   g.restore();
   if (opts.onArms) opts.onArms(armPts);
 }

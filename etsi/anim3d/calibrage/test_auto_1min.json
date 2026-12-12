@@ -1,0 +1,193 @@
+{
+ "spec": {
+  "real": true,
+  "exposure": 1.2,
+  "extras_badges": true,
+  "badge_icon": "money",
+  "skin": "beige",
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "strings": "#7fd0ff"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#f1e4c6",
+    "inner": "#f2b52e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#5a3420",
+    "girl": true,
+    "clip": "#f2c12e"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f6a3a",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a",
+    "eyeDots": true,
+    "strings": "#2f6a3a"
+   },
+   "prof": {
+    "top": "dress",
+    "color": "#1f7a80",
+    "pants": "#1f7a80",
+    "hair": "bob",
+    "hairColor": "#141018",
+    "girl": true,
+    "bigGlasses": "#e8302a",
+    "earrings": true,
+    "longDress": true,
+    "ribbon": "#f0a030",
+    "tall": 1.3
+   }
+  }
+ },
+ "set": "classroom_real",
+ "cast": {
+  "prof": "board",
+  "hero": "center",
+  "lea": "left",
+  "theo": "right"
+ },
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 4.2,
+   "who": "prof",
+   "to": "class",
+   "do": "talk",
+   "expr": "sly",
+   "react": "smug"
+  },
+  {
+   "start": 4.2,
+   "end": 7.0,
+   "who": "theo",
+   "to": "prof",
+   "do": "talk",
+   "expr": "smug",
+   "react": "sly"
+  },
+  {
+   "start": 7.0,
+   "end": 9.4,
+   "who": "hero",
+   "do": "shock",
+   "expr": "shock"
+  },
+  {
+   "start": 9.4,
+   "end": 13.0,
+   "who": "prof",
+   "to": "hero",
+   "do": "talk",
+   "expr": "smug",
+   "react": "nervous"
+  },
+  {
+   "start": 13.0,
+   "end": 16.5,
+   "who": "hero",
+   "do": "walk_to:prof",
+   "expr": "nervous"
+  },
+  {
+   "start": 16.5,
+   "end": 21.5,
+   "who": "hero",
+   "to": "prof",
+   "do": "give:coin",
+   "expr": "nervous",
+   "react": "content"
+  },
+  {
+   "start": 21.5,
+   "end": 25.0,
+   "who": "lea",
+   "to": "hero",
+   "do": "laugh",
+   "expr": "laugh",
+   "react": "sad"
+  },
+  {
+   "start": 25.0,
+   "end": 28.5,
+   "who": "hero",
+   "do": "walk_to:center",
+   "expr": "sad"
+  },
+  {
+   "start": 28.5,
+   "end": 33.0,
+   "who": "prof",
+   "to": "class",
+   "do": "write",
+   "board": "TOUT A UN PRIX.\nMEME LE SILENCE.",
+   "react": "nervous"
+  },
+  {
+   "start": 33.0,
+   "end": 36.5,
+   "who": "lea",
+   "to": "theo",
+   "do": "talk",
+   "expr": "sly",
+   "react": "smug"
+  },
+  {
+   "start": 36.5,
+   "end": 40.0,
+   "who": "theo",
+   "to": "lea",
+   "do": "talk",
+   "expr": "smug",
+   "react": "laugh"
+  },
+  {
+   "start": 40.0,
+   "end": 43.5,
+   "who": "prof",
+   "do": "walk_to:theo",
+   "expr": "angry"
+  },
+  {
+   "start": 43.5,
+   "end": 48.0,
+   "who": "prof",
+   "to": "theo",
+   "do": "talk",
+   "expr": "angry",
+   "react": "scared"
+  },
+  {
+   "start": 48.0,
+   "end": 51.0,
+   "who": "theo",
+   "to": "prof",
+   "do": "nervous",
+   "expr": "nervous",
+   "react": "smug"
+  },
+  {
+   "start": 51.0,
+   "end": 55.5,
+   "who": "theo",
+   "to": "prof",
+   "do": "give:coin",
+   "expr": "sad",
+   "react": "smug"
+  },
+  {
+   "start": 55.5,
+   "end": 60.0,
+   "who": "hero",
+   "do": "think",
+   "expr": "calm"
+  }
+ ]
+}

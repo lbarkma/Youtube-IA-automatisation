@@ -374,6 +374,16 @@ function animate(B, t) {
     if (mv === 'cross') { p.x = lerp(-W, W, u); action = action === 'run' ? 'run' : 'walk'; yaw = Math.PI / 2; }
     if (mv === 'approach') { const k = ease(clamp(u / 0.7)); p.z += 0.8 * k; if (k < 1) action = 'walk'; }
     if (mv === 'drop_in') { const k = clamp(tShot / 0.5); p.y += (1 - easeBack(k)) * 2.5; }
+    if (Array.isArray(ch.spec.path) && ch.spec.path.length) {   // 12/12 trajet [[t, [x, z]], …] : il MARCHE d'un point à l'autre (de profil), puis s'arrête face à sa cible
+      const K = ch.spec.path; let q = K[0][1], mvg = null;
+      for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) q = K[j][1];
+        if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const k = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]), a0 = K[j][1], a1 = K[j + 1][1];
+          q = [a0[0] + (a1[0] - a0[0]) * k, a0[1] + (a1[1] - a0[1]) * k]; if (Math.hypot(a1[0] - a0[0], a1[1] - a0[1]) > 0.05) mvg = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]); } }
+      p.x = q[0]; p.z = q[1]; if (mvg !== null) { action = 'walk'; yaw = mvg; }
+      else if (typeof ch.spec.yaw_deg !== 'number') { const ft = ch.spec.face_to && chars.find(o => o !== ch && o.spec.role === ch.spec.face_to);
+        if (ft) { const fp = ft.spec.path ? ft.root.position : ft.base; yaw = Math.atan2(fp.x - p.x, fp.z - p.z); } } }
+    if (Array.isArray(ch.spec.bend)) { const K = ch.spec.bend; let v = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) v = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const k = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); v = K[j][1] + (K[j + 1][1] - K[j][1]) * k * k * (3 - 2 * k); } } ch.bendNow = v; }
+    else ch.bendNow = typeof ch.spec.bend === 'number' ? ch.spec.bend : undefined;
     if (ch.spec.write_follow) {   // 12/12 Bryan : la prof se déplace avec le texte qu'elle écrit au tableau (TOI), sans téléporter
       const pw = boardPen(ch.spec.write_out ?? 0.45, ch.spec.write_dx ?? 0);
       if (pw) { const w0 = ch._wf; if (w0 && t >= w0.t && t - w0.t < 0.2) { const dt = t - w0.t, dx = pw.x - w0.x, dz = pw.z - w0.z, d = Math.hypot(dx, dz), kk = d > 1.8 * dt ? 1.8 * dt / d : 1; ch._wf = { x: w0.x + dx * kk, z: w0.z + dz * kk, t }; }
@@ -444,7 +454,10 @@ window.render = function (t) {
     if (!built.cull) { built.cull = new Set(); const fwd = new THREE.Vector3();
       if (fr !== 'pov' && fr !== 'insert') for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);
         for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov || c === built.focus || !(c.spec && (c.spec._cast || c.spec.extra))) continue;
-          const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c); } }
+          const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c);
+          if (built.focus && fr !== 'wide' && fr !== 'over_shoulder') {   // 12/12 mise en scène auto : un perso de décor ENTRE la caméra et le sujet est écarté (jamais un dos plein cadre)
+            const fp = headPos(built.focus).sub(camera.position), fz = fp.dot(fwd), hp = headPos(c).sub(camera.position);
+            if (z > 0 && z < fz - 0.25) { const ax = fp.clone().normalize(), lat = hp.clone().sub(ax.clone().multiplyScalar(hp.dot(ax))).length(); if (lat < 0.45 * (c.scale || 1)) built.cull.add(c); } } } }
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
