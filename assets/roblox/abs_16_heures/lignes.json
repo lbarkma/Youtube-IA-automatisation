@@ -7,16 +7,14 @@
  },
  "reglages": {
   "NARR": {
-   "stability": 0.3,
-   "style": 0.6,
-   "context": "Il raconte avec passion, la voix vivante et pleine de suspense, comme un conteur captivant :"
+   "stability": 0.4
   }
  },
  "lignes": [
   [
    "01",
    "NARR",
-   "Dans cette ville, au-dessus de la tête de chaque enfant, il y a le nombre d'heures que ses parents ont travaillé pour lui. Le mien affiche trente et un mille."
+   "[curious] Dans cette ville, au-dessus de la tête de chaque enfant, il y a le nombre d'heures que ses parents ont travaillé pour lui. Le mien affiche trente et un mille."
   ],
   [
    "02",
@@ -36,22 +34,22 @@
   [
    "05",
    "NARR",
-   "Moi, je n'ai jamais dit merci. J'avais honte de mon compteur. Et j'avais honte de ma mère."
+   "[sad] [softly] Moi, je n'ai jamais dit merci. J'avais honte de mon compteur. Et j'avais honte de ma mère."
   ],
   [
    "06",
    "NARR",
-   "Elle travaillait le jour à la cantine. Et elle disait qu'elle dormait la nuit. Elle avait toujours les mains rouges."
+   "[softly] Elle travaillait le jour à la cantine. Et elle disait qu'elle dormait la nuit. Elle avait toujours les mains rouges."
   ],
   [
    "07",
    "KEVIN",
-   "Trente et un mille heures ? Ta mère, elle travaille ou elle habite à l'usine ?"
+   "[mocking] Trente et un mille heures ? Ta mère, elle travaille ou elle habite à l'usine ?"
   ],
   [
    "08",
    "NARR",
-   "Toute la classe a rigolé. Moi aussi. Pour faire comme eux."
+   "[sad] Toute la classe a rigolé. Moi aussi. Pour faire comme eux."
   ],
   [
    "09",
@@ -67,66 +65,63 @@
   [
    "11",
    "NARR",
-   "Cette nuit-là, je l'ai entendue sortir à deux heures du matin. Je l'ai suivie.",
-   "revelation"
+   "[whispers] Cette nuit-là, je l'ai entendue sortir à deux heures du matin. Je l'ai suivie."
   ],
   [
    "12",
    "NARR",
-   "Elle est entrée dans mon collège. Avec un seau et un balai. Elle nettoyait ma classe. Ma table. Le chewing-gum que j'avais collé dessous."
+   "[whispers] Elle est entrée dans mon collège. Avec un seau et un balai. Elle nettoyait ma classe. Ma table. Le chewing-gum que j'avais collé dessous."
   ],
   [
    "13",
    "NARR",
-   "Sur le tableau, quelqu'un avait écrit : la mère du nouveau est femme de ménage. Elle l'a effacé. Puis elle a pleuré. Toute seule."
+   "[sad] [trembling voice] Sur le tableau, quelqu'un avait écrit : la mère du nouveau est femme de ménage. Elle l'a effacé. Puis elle a pleuré. Toute seule."
   ],
   [
    "14",
    "NARR",
-   "Et au-dessus de ma tête, le compteur a avancé. Trente et un mille et un. Trente et un mille et deux."
+   "[softly] Et au-dessus de ma tête, le compteur a avancé. Trente et un mille et un. Trente et un mille et deux."
   ],
   [
    "15",
    "NARR",
-   "Le lendemain matin, il y avait une boîte sur mon lit. Les baskets. Deux cents euros. Quarante heures de ménage de nuit.",
-   "emu"
+   "[crying softly] Le lendemain matin, il y avait une boîte sur mon lit. Les baskets. Deux cents euros. Quarante heures de ménage de nuit."
   ],
   [
    "16",
    "NARR",
-   "Je ne les ai pas mises. Je suis allé voir le directeur. Et je lui ai demandé un travail. Le soir, après les cours."
+   "[determined] Je ne les ai pas mises. Je suis allé voir le directeur. Et je lui ai demandé un travail. Le soir, après les cours."
   ],
   [
    "17",
    "NARR",
-   "Pendant un mois, j'ai nettoyé les classes avec elle. Elle me montrait comment enlever le chewing-gum. On rigolait."
+   "[warmly] Pendant un mois, j'ai nettoyé les classes avec elle. Elle me montrait comment enlever le chewing-gum. On rigolait."
   ],
   [
    "18",
    "NARR",
-   "Le jour de la fête des mères, devant toute l'école, je lui ai rendu les baskets. Avec un papier dedans. Merci pour les trente et un mille heures."
+   "[emotional] Le jour de la fête des mères, devant toute l'école, je lui ai rendu les baskets. Avec un papier dedans. Merci pour les trente et un mille heures."
   ],
   [
    "19",
    "MAMAN",
-   "Mais regarde... regarde au-dessus de ma tête.",
+   "[crying softly] Mais regarde... regarde au-dessus de ma tête.",
    "emu"
   ],
   [
    "20",
    "NARR",
-   "Pour la première fois de sa vie, ma mère avait un compteur. Il affichait quarante. Quarante heures. Les miennes. Pour elle.",
-   "revelation"
+   "[whispers] Pour la première fois de sa vie, ma mère avait un compteur. Il affichait quarante. Quarante heures. Les miennes. Pour elle."
   ],
   [
    "21",
    "NARR",
-   "Toute la cour a fait silence. Puis Kévin a regardé son compteur. Il a sorti son téléphone. Et il a appelé sa mère."
+   "[softly] Toute la cour a fait silence. Puis Kévin a regardé son compteur. Il a sorti son téléphone. Et il a appelé sa mère."
   ],
   [
    "22",
    "NARR",
-   "Et toi, ton compteur, il afficherait combien ? Dis-le en commentaire."
+   "[curious] Et toi, ton compteur, il afficherait combien ? Dis-le en commentaire."
   ]
  ]
 }

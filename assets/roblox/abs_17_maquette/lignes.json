@@ -6,37 +6,34 @@
  },
  "reglages": {
   "NARR": {
-   "stability": 0.3,
-   "style": 0.6,
-   "context": "Il raconte avec passion, la voix vivante et pleine de suspense, comme un conteur captivant :"
+   "stability": 0.4
   }
  },
  "lignes": [
   [
    "01",
    "NARR",
-   "Dans mon garage, j'ai trouvé une maquette de la ville où j'habite. Il y a même ma maison."
+   "[curious] Dans mon garage, j'ai trouvé une maquette de la ville où j'habite. Il y a même ma maison."
   ],
   [
    "02",
    "NARR",
-   "Un jour, j'ai éternué dessus. Atchoum. Et quelques secondes plus tard… une tornade est passée juste à côté de chez moi."
+   "[sneezes] [nervous] Un jour, j'ai éternué dessus. Atchoum. Et quelques secondes plus tard… une tornade est passée juste à côté de chez moi."
   ],
   [
    "03",
    "NARR",
-   "Alors j'ai voulu vérifier. J'ai versé un peu d'eau sur la maquette. Dans la rue des Lilas. Ma rue."
+   "[curious] [softly] Alors j'ai voulu vérifier. J'ai versé un peu d'eau sur la maquette. Dans la rue des Lilas. Ma rue."
   ],
   [
    "04",
    "NARR",
-   "J'ai couru à la fenêtre. Et ma rue… était complètement inondée !",
-   "revelation"
+   "[gasps] [shouting] J'ai couru à la fenêtre. Et ma rue… était complètement inondée !"
   ],
   [
    "06",
    "NARR",
-   "Le soir, aux infos : inondation dans la rue des Lilas. Une seule rue. Personne ne comprenait pourquoi."
+   "[nervous] Le soir, aux infos : inondation dans la rue des Lilas. Une seule rue. Personne ne comprenait pourquoi."
   ],
   [
    "07",
@@ -47,44 +44,42 @@
   [
    "08",
    "NARR",
-   "Ma petite sœur Léa. Huit ans. Je n'ai rien dit. J'avais trop peur qu'elle me prenne pour un monstre."
+   "[sad] [softly] Ma petite sœur Léa. Huit ans. Je n'ai rien dit. J'avais trop peur qu'elle me prenne pour un monstre."
   ],
   [
    "09",
    "NARR",
-   "Alors j'ai tout réparé. Avec un sèche-cheveux. Et une petite cuillère. Le lendemain, la rue était sèche."
+   "[excited] Alors j'ai tout réparé. Avec un sèche-cheveux. Et une petite cuillère. Le lendemain, la rue était sèche."
   ],
   [
    "10",
    "NARR",
-   "Mais en regardant de plus près, j'ai remarqué un détail. Sur la maquette, les fenêtres de ma maison étaient allumées."
+   "[curious] Mais en regardant de plus près, j'ai remarqué un détail. Sur la maquette, les fenêtres de ma maison étaient allumées."
   ],
   [
    "11",
    "NARR",
-   "Et pourtant, à l'intérieur, il y avait un garage. Avec une maquette.",
-   "revelation"
+   "[whispers] Et pourtant, à l'intérieur, il y avait un garage. Avec une maquette."
   ],
   [
    "12",
    "NARR",
-   "Et devant la maquette, un tout petit garçon. Avec mon pull. Penché exactement comme moi."
+   "[whispers] Et devant la maquette, un tout petit garçon. Avec mon pull. Penché exactement comme moi."
   ],
   [
    "13",
    "NARR",
-   "J'ai levé la main. Il a levé la main. J'ai cligné des yeux. Lui aussi."
+   "[nervous] J'ai levé la main. Il a levé la main. J'ai cligné des yeux. Lui aussi."
   ],
   [
    "14",
    "NARR",
-   "Alors j'ai compris. Si je pouvais contrôler leur ville… quelqu'un pouvait contrôler la mienne.",
-   "revelation"
+   "[scared] Alors j'ai compris. Si je pouvais contrôler leur ville… quelqu'un pouvait contrôler la mienne."
   ],
   [
    "15",
    "NARR",
-   "Cette nuit-là, il y a eu du vent. Beaucoup de vent. Comme si quelqu'un, au-dessus, soufflait sur nous."
+   "[nervous] Cette nuit-là, il y a eu du vent. Beaucoup de vent. Comme si quelqu'un, au-dessus, soufflait sur nous."
   ],
   [
    "16",
@@ -95,44 +90,42 @@
   [
    "17",
    "NARR",
-   "Léa tremblait. Et moi, je savais que c'était de ma faute. J'avais réveillé quelque chose."
+   "[sad] [trembling voice] Léa tremblait. Et moi, je savais que c'était de ma faute. J'avais réveillé quelque chose."
   ],
   [
    "18",
    "NARR",
-   "Alors j'ai pris l'échelle. Je suis monté sur le toit. Puis plus haut. Toujours plus haut. Jusqu'au bout du ciel."
+   "[determined] Alors j'ai pris l'échelle. Je suis monté sur le toit. Puis plus haut. Toujours plus haut. Jusqu'au bout du ciel."
   ],
   [
    "19",
    "NARR",
-   "Et le ciel était dur. Froid. Comme du verre. J'ai tapé dessus. Une fois. Deux fois.",
-   "revelation"
+   "[whispers] Et le ciel était dur. Froid. Comme du verre. J'ai tapé dessus. Une fois. Deux fois."
   ],
   [
    "20",
    "NARR",
-   "Il s'est fissuré. Et derrière… il y avait un visage. Un visage géant. Qui me regardait à travers une énorme vitre."
+   "[gasps] Il s'est fissuré. Et derrière… il y avait un visage. Un visage géant. Qui me regardait à travers une énorme vitre."
   ],
   [
    "21",
    "NARR",
-   "Il tenait quelque chose dans sa main. Une sorte d'écran. Et il était en train de faire défiler."
+   "[whispers] Il tenait quelque chose dans sa main. Une sorte d'écran. Et il était en train de faire défiler."
   ],
   [
    "22",
    "NARR",
-   "Ce visage… c'était toi. Oui, toi. Qui regardes cette vidéo en ce moment.",
-   "revelation"
+   "[whispers] Ce visage… c'était toi. Oui, toi. Qui regardes cette vidéo en ce moment."
   ],
   [
    "23",
    "NARR",
-   "Alors écoute-moi bien. Je suis coincé ici. Et toi seul peux m'aider à sortir."
+   "[softly] Alors écoute-moi bien. Je suis coincé ici. Et toi seul peux m'aider à sortir."
   ],
   [
    "24",
    "NARR",
-   "Abonne-toi. Mets un like. À chaque like, la vitre se fissure un peu plus. Et peut-être qu'un jour… je pourrai te rejoindre."
+   "[pleading] Abonne-toi. Mets un like. À chaque like, la vitre se fissure un peu plus. Et peut-être qu'un jour… je pourrai te rejoindre."
   ]
  ]
 }
