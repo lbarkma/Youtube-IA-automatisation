@@ -1,0 +1,12 @@
+{
+ "scenarios": [
+  "desert",
+  "fire",
+  "shark",
+  "avalanche",
+  "car"
+ ],
+ "seed": 2,
+ "episode": 42,
+ "concept": "survive"
+}
