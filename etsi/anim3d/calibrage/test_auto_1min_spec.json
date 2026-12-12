@@ -1,0 +1,1935 @@
+{
+ "real": true,
+ "exposure": 1.1,
+ "extras_badges": true,
+ "badge_icon": "money",
+ "skin": "beige",
+ "roles": {
+  "hero": {
+   "top": "hoodie",
+   "color": "#2f5fe0",
+   "pants": "#2a2f45",
+   "hair": "bald",
+   "strings": "#7fd0ff"
+  },
+  "lea": {
+   "top": "cardigan",
+   "color": "#f1e4c6",
+   "inner": "#f2b52e",
+   "pants": "#3a3a4a",
+   "hair": "long",
+   "hairColor": "#5a3420",
+   "girl": true,
+   "clip": "#f2c12e"
+  },
+  "theo": {
+   "top": "hoodie",
+   "color": "#2f6a3a",
+   "pants": "#2a2f45",
+   "hair": "spiky",
+   "hairColor": "#f0782a",
+   "eyeDots": true,
+   "strings": "#2f6a3a"
+  },
+  "prof": {
+   "top": "dress",
+   "color": "#1f7a80",
+   "pants": "#1f7a80",
+   "hair": "bob",
+   "hairColor": "#141018",
+   "girl": true,
+   "bigGlasses": "#e8302a",
+   "earrings": true,
+   "longDress": true,
+   "ribbon": "#f0a030",
+   "tall": 1.3
+  }
+ },
+ "grade": {
+  "tintH": [
+   0.035,
+   0.015,
+   -0.03
+  ],
+  "sat": [
+   1.0,
+   1.12,
+   1.04
+  ]
+ },
+ "W": 1920,
+ "H": 1080,
+ "engine": "3d",
+ "look": "toi",
+ "captions": false,
+ "hide_title": true,
+ "lang": "fr",
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 2.1,
+   "bg": "classroom_real",
+   "framing": "wide",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "palms_low",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "expr": "sly",
+     "yaw_deg": 180
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left"
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right"
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly",
+   "cam_pos": [
+    0.7,
+    2.55,
+    -2.9
+   ],
+   "cam_look": [
+    0.3,
+    1.25,
+    3.9
+   ],
+   "cam_fov": 46
+  },
+  {
+   "start": 2.1,
+   "end": 4.2,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "expr": "smug",
+     "face_to": "prof"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "pan_right",
+   "angle": "three_right"
+  },
+  {
+   "start": 4.2,
+   "end": 5.6,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "theo",
+     "action": "fid_chin",
+     "pos": "right",
+     "expr": "smug",
+     "face_to": "prof",
+     "seq": [
+      [
+       0,
+       "fid_chin"
+      ],
+      [
+       0.7,
+       "sit_talk"
+      ]
+     ]
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "_cast": true,
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly",
+   "angle": "three_right"
+  },
+  {
+   "start": 5.6,
+   "end": 7.0,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "hold_pen",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "expr": "sly",
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly"
+  },
+  {
+   "start": 7.0,
+   "end": 8.2,
+   "bg": "classroom_real",
+   "framing": "extreme",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "shock",
+     "pos": "center",
+     "expr": "shock"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "pan_left",
+   "angle": "three_right"
+  },
+  {
+   "start": 8.2,
+   "end": 9.4,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "hold_pen",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "expr": "neutral",
+     "face_to": "hero"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly"
+  },
+  {
+   "start": 9.4,
+   "end": 11.2,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "shrug",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "expr": "smug",
+     "face_to": "hero",
+     "seq": [
+      [
+       0,
+       "shrug"
+      ],
+      [
+       0.9,
+       "present"
+      ]
+     ]
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly"
+  },
+  {
+   "start": 11.2,
+   "end": 13.0,
+   "bg": "classroom_real",
+   "framing": "insert",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "_cast": true,
+     "yaw_deg": 180
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in",
+   "paper": "Respirer : 1 € / minute./Parler : 2 €./Rire : 5 €."
+  },
+  {
+   "start": 13.0,
+   "end": 14.75,
+   "bg": "classroom_real",
+   "framing": "wide",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "idle",
+     "path": [
+      [
+       0.0,
+       [
+        -0.4,
+        1.65
+       ]
+      ],
+      [
+       0.35,
+       [
+        0.0,
+        1.65
+       ]
+      ],
+      [
+       1.52,
+       [
+        0.0,
+        3.0
+       ]
+      ],
+      [
+       1.71,
+       [
+        0.205,
+        3.061
+       ]
+      ]
+     ],
+     "expr": "nervous",
+     "face_to": "prof"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "_cast": true,
+     "yaw_deg": 180
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static",
+   "cam_pos": [
+    3.0,
+    2.0,
+    3.7
+   ],
+   "cam_look": [
+    -0.8,
+    0.95,
+    0.6
+   ],
+   "cam_fov": 55
+  },
+  {
+   "start": 14.75,
+   "end": 16.5,
+   "bg": "classroom_real",
+   "framing": "wide",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "idle",
+     "path": [
+      [
+       0.0,
+       [
+        -0.4,
+        1.65
+       ]
+      ],
+      [
+       0.0,
+       [
+        0.0,
+        1.65
+       ]
+      ],
+      [
+       0.0,
+       [
+        0.0,
+        3.0
+       ]
+      ],
+      [
+       0.0,
+       [
+        0.205,
+        3.061
+       ]
+      ]
+     ],
+     "expr": "nervous",
+     "face_to": "prof"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "_cast": true,
+     "yaw_deg": 180
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static",
+   "cam_pos": [
+    0.7,
+    2.55,
+    -2.9
+   ],
+   "cam_look": [
+    0.3,
+    1.25,
+    3.9
+   ],
+   "cam_fov": 46
+  },
+  {
+   "start": 16.5,
+   "end": 18.167,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "expr": "content",
+     "face_to": "hero",
+     "reach": {
+      "arm": "right",
+      "at": [
+       0.352,
+       0.95,
+       3.405
+      ],
+      "w": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6,
+        0.6
+       ],
+       [
+        1.0,
+        1
+       ],
+       [
+        1.25,
+        1
+       ],
+       [
+        1.6,
+        0
+       ]
+      ]
+     },
+     "hold_seq": [
+      [
+       0,
+       {
+        "right": null
+       }
+      ],
+      [
+       1.0,
+       {
+        "right": "coin"
+       }
+      ]
+     ]
+    },
+    {
+     "role": "hero",
+     "action": "give_far",
+     "xz": [
+      0.205,
+      3.061
+     ],
+     "expr": "nervous",
+     "face_to": "prof",
+     "hold": {
+      "right": "coin"
+     },
+     "reach": {
+      "arm": "right",
+      "at": [
+       0.352,
+       0.95,
+       3.405
+      ],
+      "w": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.6,
+        1
+       ],
+       [
+        1.25,
+        1
+       ],
+       [
+        1.6,
+        0
+       ]
+      ]
+     },
+     "hold_seq": [
+      [
+       0,
+       {
+        "right": "coin"
+       }
+      ],
+      [
+       1.0,
+       {
+        "right": null
+       }
+      ]
+     ]
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 1,
+   "camera": "static",
+   "cam_pos": [
+    -1.578,
+    1.7,
+    4.232
+   ],
+   "cam_look": [
+    0.352,
+    1.3,
+    3.405
+   ],
+   "cam_fov": 46,
+   "near_cull": 1.0
+  },
+  {
+   "start": 18.167,
+   "end": 19.833,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "coin_look",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "expr": "content",
+     "hold": {
+      "right": "coin"
+     },
+     "face_to": "hero"
+    },
+    {
+     "role": "hero",
+     "action": "idle",
+     "xz": [
+      0.205,
+      3.061
+     ],
+     "_cast": true,
+     "face_to": "prof"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in"
+  },
+  {
+   "start": 19.833,
+   "end": 21.5,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "sad",
+     "xz": [
+      0.205,
+      3.061
+     ],
+     "expr": "nervous",
+     "face_to": "prof"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly"
+  },
+  {
+   "start": 21.5,
+   "end": 23.25,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "lea",
+     "action": "laugh",
+     "pos": "left",
+     "expr": "laugh",
+     "face_to": "hero"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "lea"
+    },
+    {
+     "role": "hero",
+     "action": "idle",
+     "xz": [
+      0.205,
+      3.061
+     ],
+     "_cast": true,
+     "face_to": "lea"
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in",
+   "angle": "three_left"
+  },
+  {
+   "start": 23.25,
+   "end": 25.0,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "sad",
+     "xz": [
+      0.205,
+      3.061
+     ],
+     "expr": "sad",
+     "face_to": "lea"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "pan_right"
+  },
+  {
+   "start": 25.0,
+   "end": 26.75,
+   "bg": "classroom_real",
+   "framing": "wide",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "idle",
+     "path": [
+      [
+       0.0,
+       [
+        0.205,
+        3.061
+       ]
+      ],
+      [
+       0.19,
+       [
+        0.0,
+        3.0
+       ]
+      ],
+      [
+       1.36,
+       [
+        0.0,
+        1.65
+       ]
+      ],
+      [
+       1.71,
+       [
+        -0.4,
+        1.65
+       ]
+      ]
+     ],
+     "expr": "sad"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static",
+   "cam_pos": [
+    3.0,
+    2.0,
+    3.7
+   ],
+   "cam_look": [
+    -0.8,
+    0.95,
+    0.6
+   ],
+   "cam_fov": 55
+  },
+  {
+   "start": 26.75,
+   "end": 28.5,
+   "bg": "classroom_real",
+   "framing": "wide",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "idle",
+     "path": [
+      [
+       0.0,
+       [
+        0.205,
+        3.061
+       ]
+      ],
+      [
+       0.0,
+       [
+        0.0,
+        3.0
+       ]
+      ],
+      [
+       0.0,
+       [
+        0.0,
+        1.65
+       ]
+      ],
+      [
+       0.0,
+       [
+        -0.4,
+        1.65
+       ]
+      ]
+     ],
+     "expr": "sad"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.5,
+      3.75
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static",
+   "cam_pos": [
+    0.7,
+    2.55,
+    -2.9
+   ],
+   "cam_look": [
+    0.3,
+    1.25,
+    3.9
+   ],
+   "cam_fov": 46
+  },
+  {
+   "start": 28.5,
+   "end": 30.75,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "write_back",
+     "back": true,
+     "write_follow": true,
+     "write_dx": 0.3,
+     "write_out": 0.3,
+     "xz": [
+      0.3,
+      3.95
+     ]
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "locked",
+   "cam_pos": [
+    -0.35,
+    1.6,
+    0.2
+   ],
+   "cam_look": [
+    -0.1,
+    1.45,
+    4.24
+   ],
+   "cam_fov": 40,
+   "hide": [
+    "hero",
+    "lea",
+    "theo"
+   ],
+   "near_cull": 9
+  },
+  {
+   "start": 30.75,
+   "end": 33.0,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "nervous",
+     "pos": "center",
+     "expr": "nervous"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.3,
+      3.95
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static",
+   "angle": "three_left"
+  },
+  {
+   "start": 33.0,
+   "end": 34.75,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "lea",
+     "action": "fid_chin",
+     "pos": "left",
+     "expr": "sly",
+     "face_to": "theo"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.3,
+      3.95
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "lea"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in",
+   "angle": "three_left"
+  },
+  {
+   "start": 34.75,
+   "end": 36.5,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "lea",
+     "action": "phone",
+     "pos": "left",
+     "expr": "sly",
+     "hold": {
+      "right": "phone"
+     }
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.3,
+      3.95
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "lea"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in"
+  },
+  {
+   "start": 36.5,
+   "end": 38.25,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "theo",
+     "action": "fid_pen",
+     "pos": "right",
+     "expr": "smug",
+     "face_to": "lea"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.3,
+      3.95
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "pan_right",
+   "angle": "three_right"
+  },
+  {
+   "start": 38.25,
+   "end": 40.0,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "lea",
+     "action": "laugh",
+     "pos": "left",
+     "expr": "laugh",
+     "face_to": "theo"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.3,
+      3.95
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "lea"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly",
+   "angle": "three_right"
+  },
+  {
+   "start": 40.0,
+   "end": 41.75,
+   "bg": "classroom_real",
+   "framing": "wide",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "idle",
+     "path": [
+      [
+       0.0,
+       [
+        0.3,
+        3.95
+       ]
+      ],
+      [
+       1.18,
+       [
+        0.4,
+        2.6
+       ]
+      ]
+     ],
+     "expr": "angry",
+     "face_to": "theo"
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static",
+   "cam_pos": [
+    3.0,
+    2.0,
+    3.7
+   ],
+   "cam_look": [
+    -0.8,
+    0.95,
+    0.6
+   ],
+   "cam_fov": 55
+  },
+  {
+   "start": 41.75,
+   "end": 43.5,
+   "bg": "classroom_real",
+   "framing": "wide",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "idle",
+     "path": [
+      [
+       0.0,
+       [
+        0.3,
+        3.95
+       ]
+      ],
+      [
+       0.0,
+       [
+        0.4,
+        2.6
+       ]
+      ]
+     ],
+     "expr": "angry",
+     "face_to": "theo"
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static",
+   "cam_pos": [
+    0.7,
+    2.55,
+    -2.9
+   ],
+   "cam_look": [
+    0.3,
+    1.25,
+    3.9
+   ],
+   "cam_fov": 46
+  },
+  {
+   "start": 43.5,
+   "end": 45.75,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "shrug",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "expr": "angry",
+     "hold": {
+      "right": "coin"
+     },
+     "face_to": "theo",
+     "seq": [
+      [
+       0,
+       "shrug"
+      ],
+      [
+       1.12,
+       "pen_hip"
+      ]
+     ]
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "static"
+  },
+  {
+   "start": 45.75,
+   "end": 48.0,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "theo",
+     "action": "scared",
+     "pos": "right",
+     "expr": "scared",
+     "face_to": "prof"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "pan_left",
+   "angle": "three_right"
+  },
+  {
+   "start": 48.0,
+   "end": 49.5,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "theo",
+     "action": "nervous",
+     "pos": "right",
+     "expr": "nervous",
+     "face_to": "prof"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "pan_right",
+   "angle": "three_right"
+  },
+  {
+   "start": 49.5,
+   "end": 51.0,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "hips",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "expr": "smug",
+     "hold": {
+      "right": "coin"
+     },
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in"
+  },
+  {
+   "start": 51.0,
+   "end": 53.025,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "expr": "smug",
+     "hold": {
+      "right": "coin"
+     },
+     "face_to": "theo",
+     "reach": {
+      "arm": "right",
+      "at": [
+       0.4,
+       0.95,
+       2.125
+      ],
+      "w": [
+       [
+        0,
+        0
+       ],
+       [
+        0.726,
+        0.6
+       ],
+       [
+        1.21,
+        1
+       ],
+       [
+        1.46,
+        1
+       ],
+       [
+        1.81,
+        0
+       ]
+      ]
+     },
+     "hold_seq": [
+      [
+       0,
+       {
+        "right": null
+       }
+      ],
+      [
+       1.21,
+       {
+        "right": "coin"
+       }
+      ]
+     ]
+    },
+    {
+     "role": "theo",
+     "action": "give_far",
+     "pos": "right",
+     "expr": "sad",
+     "face_to": "prof",
+     "hold": {
+      "right": "coin"
+     },
+     "reach": {
+      "arm": "right",
+      "at": [
+       0.4,
+       0.95,
+       2.125
+      ],
+      "w": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.726,
+        1
+       ],
+       [
+        1.46,
+        1
+       ],
+       [
+        1.81,
+        0
+       ]
+      ]
+     },
+     "hold_seq": [
+      [
+       0,
+       {
+        "right": "coin"
+       }
+      ],
+      [
+       1.21,
+       {
+        "right": null
+       }
+      ]
+     ]
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 1,
+   "camera": "static",
+   "cam_pos": [
+    -1.5,
+    1.5,
+    2.475
+   ],
+   "cam_look": [
+    0.4,
+    1.1,
+    2.125
+   ],
+   "cam_fov": 46,
+   "near_cull": 1.0
+  },
+  {
+   "start": 53.025,
+   "end": 54.375,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "coin_look",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "expr": "smug",
+     "hold": {
+      "right": "coin"
+     },
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in"
+  },
+  {
+   "start": 54.375,
+   "end": 55.5,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "theo",
+     "action": "sad",
+     "pos": "right",
+     "expr": "sad",
+     "face_to": "prof"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "theo"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly"
+  },
+  {
+   "start": 55.5,
+   "end": 57.75,
+   "bg": "classroom_real",
+   "framing": "closeup",
+   "chars": [
+    {
+     "role": "hero",
+     "action": "think",
+     "pos": "center",
+     "expr": "calm"
+    },
+    {
+     "role": "prof",
+     "action": "idle",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "hold": {
+      "right": "coin"
+     },
+     "_cast": true,
+     "face_to": "hero"
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "dolly",
+   "angle": "three_right"
+  },
+  {
+   "start": 57.75,
+   "end": 60.0,
+   "bg": "classroom_real",
+   "framing": "medium",
+   "chars": [
+    {
+     "role": "prof",
+     "action": "hold_pen",
+     "xz": [
+      0.4,
+      2.6
+     ],
+     "expr": "neutral",
+     "hold": {
+      "right": "coin"
+     },
+     "face_to": "hero"
+    },
+    {
+     "role": "hero",
+     "action": "fidget",
+     "pos": "center",
+     "_cast": true
+    },
+    {
+     "role": "lea",
+     "action": "fidget",
+     "pos": "left",
+     "_cast": true
+    },
+    {
+     "role": "theo",
+     "action": "fidget",
+     "pos": "right",
+     "_cast": true
+    }
+   ],
+   "focus": 0,
+   "camera": "zoom_in"
+  }
+ ],
+ "duration": 60.0,
+ "board": {
+  "text": "TOUT A UN PRIX.\nMEME LE SILENCE.",
+  "write_start": 28.8,
+  "write_end": 32.8
+ }
+}

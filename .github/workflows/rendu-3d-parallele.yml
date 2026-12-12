@@ -1,0 +1,139 @@
+name: Rendu 3D en parallèle (longues)
+
+# Rend un SPEC du moteur 3D (etsi/anim3d) en le découpant en N morceaux rendus en même temps
+# sur des machines GitHub, puis recolle les morceaux (+ la voix/musique si un fichier audio est donné).
+# Une longue de 15 min en pleine résolution ≈ 27 000 images : ~40 h de calcul sur 4 cœurs,
+# ~2 h en 40 morceaux (20 machines à la fois). Le résultat est publié dans la release « rendus-3d ».
+# Lancement : modifier .github/rendu3d.json ({"spec","audio","shards","scale","name"}) et pousser, ou workflow_dispatch.
+on:
+  push:
+    paths: [".github/rendu3d.json"]
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "SPEC JSON (chemin dans le dépôt)"
+        required: false
+        default: ""
+      audio:
+        description: "Audio à mixer (chemin dans le dépôt, facultatif)"
+        required: false
+        default: ""
+      shards:
+        description: "Nombre de morceaux"
+        required: false
+        default: ""
+      scale:
+        description: "Résolution de rendu (1 = pleine)"
+        required: false
+        default: ""
+      name:
+        description: "Nom du fichier final (sans .mp4)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.p.outputs.idx }}
+      spec: ${{ steps.p.outputs.spec }}
+      audio: ${{ steps.p.outputs.audio }}
+      shards: ${{ steps.p.outputs.shards }}
+      scale: ${{ steps.p.outputs.scale }}
+      name: ${{ steps.p.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          I_SPEC: ${{ inputs.spec }}
+          I_AUDIO: ${{ inputs.audio }}
+          I_SHARDS: ${{ inputs.shards }}
+          I_SCALE: ${{ inputs.scale }}
+          I_NAME: ${{ inputs.name }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, pathlib
+          c = {}
+          if not os.environ.get('I_SPEC') and pathlib.Path('.github/rendu3d.json').exists():
+              c = json.load(open('.github/rendu3d.json'))
+          g = lambda k, d: str(os.environ.get('I_' + k.upper()) or c.get(k) or d)
+          spec = g('spec', ''); assert spec, 'spec manquant'
+          n = int(g('shards', '40'))
+          print('spec=' + spec); print('audio=' + g('audio', '')); print('shards=%d' % n)
+          print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(spec).stem))
+          print('idx=' + json.dumps(list(range(n))))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        k: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5
+          npx playwright install --with-deps chromium
+      - name: Assets Poly Haven
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d && rm /tmp/polyhaven-assets.tar.gz
+      - name: Rendu du morceau ${{ matrix.k }}
+        env:
+          RENDER3D_SCALE: ${{ needs.plan.outputs.scale }}
+        run: |
+          read A B < <(python3 -c "
+          import json, math
+          s = json.load(open('${{ needs.plan.outputs.spec }}')); n = math.ceil(s['duration'] * 30); N = int('${{ needs.plan.outputs.shards }}'); k = ${{ matrix.k }}
+          per = math.ceil(n / N); print(k * per, min(n, (k + 1) * per))")
+          echo "images $A -> $B"
+          mkdir -p out
+          if [ "$A" -lt "$B" ]; then node etsi/anim3d/render3d.js "${{ needs.plan.outputs.spec }}" "out/part$(printf %03d ${{ matrix.k }}).mp4" 30 4 $A $B; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.k }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - name: Recoller (+ audio)
+        run: |
+          ls parts | sort > /dev/null
+          for f in $(ls parts/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          name="${{ needs.plan.outputs.name }}"; [ -z "$name" ] && name=$(basename "${{ needs.plan.outputs.spec }}" .json)
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          if [ -n "${{ needs.plan.outputs.audio }}" ]; then
+            ffmpeg -y -loglevel error -i video.mp4 -i "${{ needs.plan.outputs.audio }}" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$name.mp4"
+          else mv video.mp4 "$name.mp4"; fi
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$name.mp4"
+          echo "NAME=$name" >> "$GITHUB_ENV"
+      - name: Publier dans la release rendus-3d
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view rendus-3d >/dev/null 2>&1 || gh release create rendus-3d --title "Rendus 3D" --notes "Vidéos rendues par le moteur 3D en parallèle." --prerelease --target ${{ github.sha }}
+          gh release upload rendus-3d "$NAME.mp4" --clobber
