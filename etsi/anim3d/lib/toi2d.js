@@ -208,9 +208,9 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   if (held === 'pen') {   // stylo tenu (TOI : stylo rose, pointe dorée)
     g.save(); g.translate(0, 10 * k); g.rotate(-side * 1.15); shape(g, c => rrect(c, -5 * k, -62 * k, 5 * k, 40 * k, 4 * k), '#f08ab0', 4);
     shape(g, c => { c.moveTo(-5 * k, 40 * k); c.lineTo(5 * k, 40 * k); c.lineTo(0, 54 * k); c.closePath(); }, '#e8b84a', 4); g.restore(); }
-  if (held === 'phone') {   // téléphone tenu (élèves TOI)
-    g.save(); g.translate(0, 30 * k); g.rotate(-side * 0.5); shape(g, c => rrect(c, -20 * k, -6 * k, 20 * k, 62 * k, 7 * k), '#262a3a', 5);
-    shape(g, c => rrect(c, -14 * k, 0, 14 * k, 54 * k, 4 * k), '#7fb6e8', 0); g.restore(); }
+  if (held === 'phone') {   // téléphone tenu (élèves TOI) : on voit le DOS (coque + objectif), l'écran est tourné vers l'élève
+    g.save(); g.translate(0, 30 * k); g.rotate(-side * 0.5); shape(g, c => rrect(c, -20 * k, -6 * k, 20 * k, 62 * k, 8 * k), '#3a3f5a', 5);
+    shape(g, c => rrect(c, -15 * k, -1 * k, 0, 18 * k, 5 * k), '#23263a', 0); ell(g, -10 * k, 4 * k, 3.5 * k, 3.5 * k, '#7a86b8', 0); ell(g, -5 * k, 12 * k, 3.5 * k, 3.5 * k, '#7a86b8', 0); g.restore(); }
   if (held === 'coin') {   // pièce de 1 € entre les doigts
     ell(g, 0, 44 * k, 27 * k, 27 * k, '#f2c14a', 6); ell(g, 0, 44 * k, 17 * k, 17 * k, '#dfe3ec', 0);
     g.save(); g.fillStyle = '#2a2a3a'; g.font = `900 ${20 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1', 0, 45 * k); g.restore(); }
@@ -275,7 +275,13 @@ export function drawTOI(g, o, x, P, opts) {
     if (!ap && sit) ap = [0.16, 0.42, 0.3, 0.72];
     if (!ap) ap = [0.14, 0.46, 0.17 + 0.02 * Math.sin(t * 1.3 + s), 0.88];
     const S0 = sh(s), sway = walk ? Math.sin(((P.phase || 0) + (s > 0 ? 0 : 0.5)) * Math.PI * 2) * 0.12 : 0;
-    const e = [S0[0] + s * ap[0] * HH * S, S0[1] + ap[1] * HH * S], hnd = [S0[0] + s * ap[2] * HH * S + sway * 40, S0[1] + ap[3] * HH * S];
+    let e = [S0[0] + s * ap[0] * HH * S, S0[1] + ap[1] * HH * S], hnd = [S0[0] + s * ap[2] * HH * S + sway * 40, S0[1] + ap[3] * HH * S];
+    const RC = opts.reach;   // 12/12 main qui va À un point précis (donner / prendre la pièce : les mains se touchent)
+    if (RC && RC.w > 0 && RC.i === (s < 0 ? 0 : 1)) { const w = RC.w, tx = hnd[0] + (RC.x - hnd[0]) * w, ty = hnd[1] + (RC.y - hnd[1]) * w;
+      const L = Math.hypot(tx - S0[0], ty - S0[1]), full = 2 * HH * S * 0.5, mx = (S0[0] + tx) / 2, my = (S0[1] + ty) / 2;
+      const bend = Math.sqrt(Math.max(0, full * full - (L / 2) * (L / 2))) * 0.6;   // coude plié vers le bas quand la main est proche
+      const nx = -(ty - S0[1]) / (L || 1), ny = (tx - S0[0]) / (L || 1), sg = ny >= 0 ? 1 : -1;
+      const e2 = [mx + nx * bend * sg, my + ny * bend * sg]; e = [e[0] + (e2[0] - e[0]) * w, e[1] + (e2[1] - e[1]) * w]; hnd = [tx, ty]; }
     armPts.push({ pts: [S0, e, hnd], front: ap[4] === 1 || ap[3] < 0.3, side: s, fist: ap[5] === 1, heldX: ap[6] || null });
   }
   const sleeve = jacket;

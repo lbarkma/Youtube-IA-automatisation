@@ -119,6 +119,7 @@ function buildShot(shot) {
     used.add(pos);
     const [x, z] = (info.slots && info.slots[pos]) || [0, 0];
     ch.slot = pos; ch.base = new THREE.Vector3(x, 0, z);
+    if (Array.isArray(c.xz)) ch.base.set(c.xz[0], 0, c.xz[1]);   // 12/12 place exacte (échange de la pièce : mains qui se touchent au-dessus du bureau)
     if (isLying(c.action) && info.bed) {   // couché : la position de base est sur le lit (caméra comprise)
       const ly = specs.filter(o => isLying(o.action)); const li = ly.indexOf(c);
       ch.base.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); }
@@ -208,6 +209,14 @@ function buildShot(shot) {
       scene.add(e.root); objects.push(e.root); extras.push(e);
     });
   }
+  for (const pr of shot.props3d || []) {   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
+    let m = null;
+    if (pr.kind === 'pouch') { const [L, Wd, Hh] = pr.size || [0.22, 0.11, 0.065], r = Wd / 2;
+      m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, L - Wd), 12, 32), new THREE.MeshStandardMaterial({ color: pr.color || '#5b3fc4', roughness: 0.62 }));
+      m.rotation.set(0, 0, Math.PI / 2); m.scale.set(Hh / Wd, 1, 1); }   // capsule couchée, aplatie en hauteur
+    else if (pr.kind === 'box') m = new THREE.Mesh(new THREE.BoxGeometry(...(pr.size || [0.2, 0.03, 0.28])), new THREE.MeshStandardMaterial({ color: pr.color || '#c8402e', roughness: 0.7 }));
+    else if (pr.kind === 'cup') m = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.1, 20), new THREE.MeshStandardMaterial({ color: pr.color || '#d8dce6', roughness: 0.4, metalness: 0.3 }));
+    if (!m) continue; m.position.set(...pr.pos); if (pr.rotY) m.rotation.y = pr.rotY; m.castShadow = m.receiveShadow = true; m.userData.real = true; scene.add(m); objects.push(m); }
   built = { shot, chars, items, objects, info, focus, setGroup: group, extras };
   return built;
 }
@@ -328,7 +337,8 @@ function cameraFor(B, t, u) {
   }
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
   const hh = framing === 'pov' ? 2.0 : 1;   // vue subjective : caméra « à l'épaule » plus vivante (respiration, petits pas)
-  pos.add(V(noise(t, 11) * (LOOK_TOI ? 0.03 : 0.012) * hh + Math.sin(t * 47) * sh, noise(t, 17) * (LOOK_TOI ? 0.022 : 0.01) * hh + Math.sin(t * 53) * sh + (framing === 'pov' ? Math.sin(t * 2.1) * 0.012 : 0), 0));
+  const shk = shot.cam_shake ?? 1;   // 12/12 gros plan de mains : caméra à 25 cm, presque pas de tremblé
+  pos.add(V(noise(t, 11) * (LOOK_TOI ? 0.03 : 0.012) * hh * shk + Math.sin(t * 47) * sh, noise(t, 17) * (LOOK_TOI ? 0.022 : 0.01) * hh * shk + Math.sin(t * 53) * sh + (framing === 'pov' ? Math.sin(t * 2.1) * 0.012 : 0), 0));
   const d0 = pos.distanceTo(target);
   clampCam(pos, info);
   { const d1 = pos.distanceTo(target); if (d1 > 0.05 && d1 < d0 * 0.97) fov = Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * d0 / d1) * 180 / Math.PI); }   // caméra bloquée par un mur : on élargit le champ au lieu de coller la tête (01/12)
@@ -371,6 +381,10 @@ function animate(B, t) {
     const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
+    {   // 12/12 "reach": { arm, at: [x,y,z], w: [[t, poids]…] } (main qui rejoint un point) ; "hold_seq": [[t, {left, right}]] (qui tient la pièce, à l'image près)
+      const RS = ch.spec.reach; if (RS) { const K = RS.w || [[0, 1]]; let w = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) w = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const q = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); w = K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } }
+        ch.reachNow = { i: RS.arm === 'left' ? 0 : 1, at: RS.at, w }; } else ch.reachNow = null;
+      let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn; }
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
     if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { expr: exprNow, u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12 }); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
@@ -443,6 +457,7 @@ window.render = function (t) {
     else if (fr === 'pov') { const o = built.chars.find(c => !c.pov); focusD = o ? camera.position.distanceTo(headPos(o)) : 2.5; fr = o ? 'medium' : 'wide'; }
     else if (built.focus) focusD = camera.position.distanceTo(headPos(built.focus));
     else fr = 'wide';
+    if (built.shot.focus_d) { focusD = built.shot.focus_d; fr = built.shot.dof || fr; }
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
     post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1), focus: Math.max(0.2, focusD), cInf: built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0) });

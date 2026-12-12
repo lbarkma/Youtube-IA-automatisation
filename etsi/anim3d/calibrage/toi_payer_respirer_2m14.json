@@ -269,13 +269,41 @@
    "insert_color": "#5b3fc4",
    "sleeve": "#2f5fe0",
    "focus": 0,
-   "chars": [
+   "chars": [],
+   "extras": 0,
+   "camera": "locked",
+   "cam_shake": 0.08,
+   "cam_pos": [
+    -0.4,
+    1.06,
+    2.08
+   ],
+   "cam_look": [
+    -0.4,
+    0.8,
+    2.15
+   ],
+   "cam_fov": 40,
+   "insert_opts": {
+    "bg3d": true
+   },
+   "props3d": [
     {
-     "role": "hero",
-     "action": "desk_hands",
-     "pos": "center"
+     "kind": "pouch",
+     "pos": [
+      -0.4,
+      0.8,
+      2.15
+     ],
+     "size": [
+      0.22,
+      0.11,
+      0.065
+     ],
+     "color": "#5b3fc4"
     }
-   ]
+   ],
+   "focus_d": 0.26
   },
   {
    "start": 8.4,
@@ -286,9 +314,64 @@
    "sleeve": "#2f5fe0",
    "insert_opts": {
     "other_sleeve": "#16757a",
-    "badge": "1 209"
+    "badge": "1 209",
+    "bg3d": true
    },
-   "chars": []
+   "chars": [],
+   "extras": 0,
+   "camera": "locked",
+   "cam_shake": 0.1,
+   "cam_pos": [
+    -1.95,
+    1.35,
+    2.95
+   ],
+   "cam_look": [
+    -2.0,
+    0.76,
+    3.4
+   ],
+   "cam_fov": 45,
+   "props3d": [
+    {
+     "kind": "box",
+     "pos": [
+      -2.2,
+      0.775,
+      3.62
+     ],
+     "size": [
+      0.32,
+      0.03,
+      0.24
+     ],
+     "color": "#2c4f9a"
+    },
+    {
+     "kind": "box",
+     "pos": [
+      -2.2,
+      0.805,
+      3.6
+     ],
+     "size": [
+      0.29,
+      0.03,
+      0.21
+     ],
+     "color": "#c8402e",
+     "rotY": 0.1
+    },
+    {
+     "kind": "cup",
+     "pos": [
+      -1.93,
+      0.81,
+      3.66
+     ]
+    }
+   ],
+   "focus_d": 0.75
   },
   {
    "start": 9.1,
@@ -315,7 +398,6 @@
       ]
      ],
      "expr": "smug",
-     "turn": -0.55,
      "pos": "at_desk",
      "face_to": "prof",
      "badge": "743",
@@ -328,7 +410,38 @@
       ]
      ],
      "moved": true,
-     "back": false
+     "back": true,
+     "xz": [
+      -2.25,
+      2.75
+     ],
+     "reach": {
+      "arm": "right",
+      "at": [
+       -2.2,
+       0.83,
+       3.1
+      ],
+      "w": [
+       [
+        0,
+        0.85
+       ],
+       [
+        0.4,
+        1
+       ]
+      ]
+     },
+     "hold_seq": [
+      [
+       0,
+       {
+        "left": null,
+        "right": "coin"
+       }
+      ]
+     ]
     },
     {
      "role": "prof",
@@ -358,7 +471,11 @@
        "neutral"
       ]
      ],
-     "moved": true
+     "moved": true,
+     "xz": [
+      -2.2,
+      3.85
+     ]
     }
    ],
    "cam_pos": [
@@ -390,12 +507,11 @@
        "desk_push"
       ],
       [
-       0.35,
+       1.1,
        "idle"
       ]
      ],
      "expr": "smug",
-     "turn": -0.55,
      "pos": "at_desk",
      "face_to": "prof",
      "badge": "742",
@@ -412,18 +528,60 @@
       ]
      ],
      "moved": true,
-     "back": false
-    },
-    {
-     "role": "prof",
-     "action": "take_coin",
-     "seq": [
+     "back": true,
+     "xz": [
+      -2.25,
+      2.75
+     ],
+     "reach": {
+      "arm": "right",
+      "at": [
+       -2.2,
+       0.95,
+       3.12
+      ],
+      "w": [
+       [
+        0,
+        1
+       ],
+       [
+        0.75,
+        1
+       ],
+       [
+        1.1,
+        0
+       ]
+      ]
+     },
+     "hold_seq": [
       [
        0,
-       "take_coin"
+       {
+        "left": null,
+        "right": "coin"
+       }
       ],
       [
        0.6,
+       {
+        "left": null,
+        "right": null
+       }
+      ]
+     ]
+    },
+    {
+     "role": "prof",
+     "action": "take_desk",
+     "seq": [
+      [
+       0,
+       "take_desk"
+      ],
+      [
+       0.75,
        "coin_look"
       ]
      ],
@@ -442,7 +600,53 @@
        "content"
       ]
      ],
-     "moved": true
+     "moved": true,
+     "xz": [
+      -2.2,
+      3.85
+     ],
+     "reach": {
+      "arm": "right",
+      "at": [
+       -2.2,
+       0.95,
+       3.12
+      ],
+      "w": [
+       [
+        0,
+        0.2
+       ],
+       [
+        0.5,
+        1
+       ],
+       [
+        0.75,
+        1
+       ],
+       [
+        1.1,
+        0
+       ]
+      ]
+     },
+     "hold_seq": [
+      [
+       0,
+       {
+        "left": "pen",
+        "right": null
+       }
+      ],
+      [
+       0.6,
+       {
+        "left": "pen",
+        "right": "coin"
+       }
+      ]
+     ]
     }
    ],
    "cam_pos": [
@@ -472,20 +676,21 @@
      "moved": true,
      "back": true,
      "write_follow": true,
-     "write_dx": 0.3
+     "write_dx": 0.3,
+     "write_out": 0.3
     }
    ],
    "cam_pos": [
-    3.6,
-    1.52,
-    3.0
+    3.2,
+    1.6,
+    0.9
    ],
    "cam_look": [
-    -1.6,
-    1.52,
-    4.9
+    -0.6,
+    1.45,
+    4.3
    ],
-   "cam_fov": 44,
+   "cam_fov": 40,
    "hide": [
     "hero"
    ],

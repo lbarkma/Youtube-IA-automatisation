@@ -192,7 +192,7 @@ function gesture(name, t, seed) {
     case 'sit_fire': case 'crouch': return [G.warm, G.warm];
     case 'blow_fire': return [[0.24, 0.3, 0.05, 0.12, 1], [0.24, 0.3, 0.05, 0.12, 1]];
     case 'write_ground': return [null, [0.32, 0.4, 0.5, 0.7 + Math.sin(t * 6) * 0.04]];
-    case 'write_back': return [wob(G.hips, t, 2, 0.008), [0.44, -0.06, 0.3 + Math.sin(t * 9) * 0.05, -0.42 + Math.sin(t * 13) * 0.03, 1]];   // 12/12 vue de dos au tableau (TOI) : une main sur la hanche, l'autre écrit devant elle
+    case 'write_back': return [[0.44, -0.06, 0.34 + Math.sin(t * 9) * 0.05, -0.42 + Math.sin(t * 13) * 0.03, 1], wob(G.hips, t, 2, 0.008)];   // 12/12 vue de dos au tableau (TOI) : une main sur la hanche, l'autre écrit devant elle
     case 'write_board': return [null, [0.44, -0.06, 0.34 + Math.sin(t * 7) * 0.06, -0.46 + Math.sin(t * 11) * 0.03, 1]];   // écrit au tableau (bras levé, petits mouvements)
     case 'hold_hands_walk': return [null, [0.2, 0.45, 0.42, 0.72]];
     case 'wave': return null;
@@ -353,10 +353,13 @@ export function draw2d(ch, camera, tint) {
     const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; }
     const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_desk: [null, 'coin'], desk_push: [null, null], pen_l: ['pen', null], take_desk: ['pen', null], take_coin: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
-    const hs = ch.spec && ch.act !== 'idle' && ch.spec.hold;; const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
+    const hs = ch.holdNow || (ch.spec && ch.act !== 'idle' && ch.spec.hold); const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
     if (ch._heldAct !== ch.act) { ch._heldPrev = ch._heldCur || held; ch._heldAct = ch.act; }
     ch._heldCur = held.slice(); if (ch._armT0 !== undefined && ch.act !== 'desk_push' && ch.act !== 'idle' && (ch._lastT ?? ch.t) - ch._armT0 < 0.3 && ch._heldPrev) for (const i of [0, 1]) if (!held[i]) held[i] = ch._heldPrev[i];   // l'objet reste dans la main pendant que le bras bouge (pas de pièce qui disparaît)   // objet tenu pendant le geste (lâché au repos)
-    drawTOI(g, ch.o, ch.x, P, { t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+    let reach = null;   // 12/12 main qui va à un point du monde (échange de la pièce : les mains se touchent)
+    if (ch.reachNow && ch.reachNow.w > 0) { ch.card.updateWorldMatrix(true, false); const lp = ch.card.worldToLocal(new THREE.Vector3(...ch.reachNow.at));
+      let dx = lp.x / SU + 300; const dy = 975 - lp.y / SU; if (mir) dx = 600 - dx; reach = { i: ch.reachNow.i, x: dx, y: dy, w: ch.reachNow.w }; }
+    drawTOI(g, ch.o, ch.x, P, { reach, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;

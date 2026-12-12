@@ -46,9 +46,11 @@ function arm(g, u, wrist, elbow, sleeve, held, fist) {
 /** Trousse violette : la main ouvre la fermeture éclair puis sort une pièce. k = avancement 0..1. */
 function zipCoin(g, W, H, k, t, o) {
   const u = H / 1080, col = o.color || '#5b3fc4', sleeve = o.sleeve || '#2f5fe0';
-  const z = 1 + 0.04 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
-  deskBg(g, W, H, u);
+  const b3 = !!o.bg3d;   // 12/12 Bryan : décor et trousse en VRAIE 3D (comme TOI) : on ne dessine que la fermeture, l'ouverture et la main
+  const z = b3 ? 1 : 1 + 0.04 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  if (!b3) deskBg(g, W, H, u);
   const X0 = W * 0.12, X1 = W * 0.86, Y0 = H * 0.2, Y1 = H * 0.86;
+  if (!b3) {
   // ombre portée
   g.save(); g.filter = `blur(${22 * u}px)`; rr(g, X0 + 20 * u, Y0 + 60 * u, X1 + 30 * u, Y1 + 50 * u, 230 * u); g.fillStyle = 'rgba(40,20,10,0.45)'; g.fill(); g.restore();
   // corps de la trousse
@@ -56,6 +58,7 @@ function zipCoin(g, W, H, k, t, o) {
   g.save(); rr(g, X0, Y0, X1, Y1, 230 * u); g.clip(); g.fillStyle = 'rgba(255,255,255,0.13)'; g.fillRect(X0, Y0 + 20 * u, X1 - X0, 70 * u); g.restore();
   // couture
   g.save(); g.setLineDash([22 * u, 16 * u]); g.lineWidth = 5 * u; g.strokeStyle = mix(col, '#ffffff', 0.35); rr(g, X0 + 40 * u, Y0 + 40 * u, X1 - 40 * u, Y1 - 40 * u, 190 * u); g.stroke(); g.restore();
+  }
   // fermeture éclair sur toute la longueur
   const zy = H * 0.47, zx0 = W * 0.2, zx1 = W * 0.78;
   const kz = sm(k / 0.42), sx = lerp(zx0 + 40 * u, zx1 - 50 * u, kz);
@@ -64,7 +67,7 @@ function zipCoin(g, W, H, k, t, o) {
   if (sx > zx0 + 50 * u) {
     g.save(); g.beginPath(); g.moveTo(zx0, zy); g.quadraticCurveTo((zx0 + sx) / 2, zy - gap * 1.1, sx, zy); g.quadraticCurveTo((zx0 + sx) / 2, zy + gap * 1.5, zx0, zy); g.closePath();
     fillInk(g, '#170f2e', 8 * u); g.clip();
-    const cx = (zx0 + sx) / 2; for (const [dx, dy, r] of [[-0.12, 0.5, 46], [0.02, 0.8, 50], [0.16, 0.55, 44]]) if (!(k > 0.62 && dx === 0.02)) coin(g, cx + dx * W, zy + dy * gap, r * u);
+    const cx = (zx0 + sx) / 2; for (const [dx, dy, r] of [[-0.12, 0.5, 46], [0.02, 0.8, 50], [0.16, 0.55, 44]]) if (!(k > 0.56 && dx === 0.02)) coin(g, cx + dx * W, zy + dy * gap, r * u);
     g.restore();
   }
   // rails (dents) de chaque côté de l'ouverture, puis fermés après le curseur
@@ -82,27 +85,30 @@ function zipCoin(g, W, H, k, t, o) {
   // main : tire le curseur (0..0.42), plonge dans la poche (0.42..0.62), ressort la pièce (0.62..1)
   let wrist, held = null, fist = false;
   if (k < 0.42) { wrist = [sx + 40 * u, zy + 130 * u]; fist = true; }
-  else if (k < 0.62) { const q = sm((k - 0.42) / 0.2), cx = (zx0 + sx) / 2 + 0.02 * W; wrist = [lerp(sx + 40 * u, cx + 30 * u, q), lerp(zy + 130 * u, zy + 20 * u, q)]; }
-  else { const q = sm((k - 0.62) / 0.38), cx = (zx0 + sx) / 2 + 0.02 * W; wrist = [lerp(cx + 30 * u, cx + 140 * u, q), lerp(zy + 20 * u, zy - 260 * u, q)]; held = 'coin'; }
+  else if (k < 0.56) { const q = sm((k - 0.42) / 0.14), cx = (zx0 + sx) / 2 + 0.02 * W; wrist = [lerp(sx + 40 * u, cx + 30 * u, q), lerp(zy + 130 * u, zy + 20 * u, q)]; }   // doigts ouverts qui plongent vers la pièce
+  else if (k < 0.66) { const cx = (zx0 + sx) / 2 + 0.02 * W; wrist = [cx + 30 * u, zy + 20 * u - sm((k - 0.56) / 0.1) * 12 * u]; held = 'coin'; fist = k > 0.6; }   // 12/12 les doigts se referment SUR la pièce (pas d'apparition)
+  else { const q = sm((k - 0.66) / 0.34), cx = (zx0 + sx) / 2 + 0.02 * W; wrist = [lerp(cx + 30 * u, cx + 140 * u, q), lerp(zy + 8 * u, zy - 260 * u, q)]; held = 'coin'; fist = true; }
   const elbow = [W * 1.08, H * 1.25];
   arm(g, u, wrist, elbow, sleeve, held, fist);
   g.restore();
   // vignette
-  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (!b3) { const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
 }
 
 /** Vue subjective (TOI 2:22) : ta main pose la pièce sur le bureau de la prof et la pousse vers elle ; sa main attend à gauche. */
 function coinDesk(g, W, H, k, t, o) {
   const u = H / 1080, sleeve = o.sleeve || '#2f5fe0', other = o.other_sleeve || '#16757a';
-  const z = 1 + 0.035 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
-  deskBg(g, W, H, u);
+  const b3 = !!o.bg3d;
+  const z = b3 ? 1 : 1 + 0.035 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  if (!b3) deskBg(g, W, H, u);
+  if (!b3) {
   // pile de cahiers (rouge sur bleu) + pot à crayons, au fond du bureau
   g.save(); g.filter = `blur(${2 * u}px)`;
   rr(g, W * 0.42, H * 0.12, W * 0.68, H * 0.3, 12 * u); fillInk(g, '#2c4f9a', 6 * u);
   rr(g, W * 0.44, H * 0.07, W * 0.66, H * 0.22, 12 * u); fillInk(g, '#c8402e', 6 * u);
   rr(g, W * 0.76, H * 0.0, W * 0.86, H * 0.16, 10 * u); fillInk(g, '#d8dce6', 6 * u);
   for (const [i, c] of ['#e8603a', '#3a8ae8', '#f2c230'].entries()) { g.fillStyle = c; g.fillRect(W * (0.785 + i * 0.022), -H * 0.06, 12 * u, H * 0.1); }
-  g.restore();
+  g.restore(); }
   // main de la prof (manche verte + badge au poignet), posée sur le bureau à gauche
   const pw = [W * 0.19 + Math.sin(t * 2) * 4 * u, H * 0.5 - sm((k - 0.7) / 0.3) * 30 * u];
   arm(g, u * 0.9, pw, [-W * 0.08, H * 0.12], other, null, false);
@@ -118,7 +124,7 @@ function coinDesk(g, W, H, k, t, o) {
     g.save(); g.filter = `blur(${8 * u}px)`; g.translate(px + 10 * u, py + 16 * u); g.scale(1, 0.5); g.beginPath(); g.arc(0, 0, 74 * u, 0, 7); g.fillStyle = 'rgba(40,20,10,0.35)'; g.fill(); g.restore();
     g.save(); g.translate(px, py); g.scale(1, 0.62); coin(g, 0, 0, 72 * u); g.restore(); }
   g.restore();
-  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (!b3) { const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
 }
 
 export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk };
