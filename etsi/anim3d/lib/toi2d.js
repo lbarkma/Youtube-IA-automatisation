@@ -429,7 +429,8 @@ export function drawTOI(g, o, x, P, opts) {
   g.restore();
   // ---- bras devant (gestes)
   for (const a of armPts) if (a.front) drawArm(a);
-  if (P.phone && armPts[1]) { const [px, py] = armPts[1].pts[2]; shape(g, c => rrect(c, px - 18, py - 64, px + 18, py + 4, 6), '#1a1a22', 5); shape(g, c => rrect(c, px - 13, py - 58, px + 13, py - 4, 3), '#7ab8ff', 0); }
+  if (P.phone && armPts[1]) { const [px, py] = armPts[1].pts[2]; shape(g, c => rrect(c, px - 20, py - 66, px + 20, py + 4, 8), '#3a3f5a', 5);   // 12/12 Bryan : téléphone tenu = on voit le DOS (l'écran est tourné vers le perso)
+    shape(g, c => rrect(c, px - 15, py - 60, px, py - 40, 5), '#23263a', 0); ell(g, px - 10, py - 55, 3.5, 3.5, '#7a86b8', 0); ell(g, px - 5, py - 46, 3.5, 3.5, '#7a86b8', 0); }
   g.restore();
   if (bend) for (const a of armPts) for (const q of a.pts) { const c = Math.cos(bs * bend), sn = Math.sin(bs * bend), dx = q[0] - cx, dy = q[1] - hip; q[0] = cx + dx * c - dy * sn; q[1] = hip + dx * sn + dy * c; }   // mains en coordonnées carte
   g.restore();

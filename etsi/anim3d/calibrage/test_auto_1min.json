@@ -99,7 +99,10 @@
    "to": "hero",
    "do": "talk",
    "expr": "smug",
-   "react": "nervous"
+   "react": "nervous",
+   "show": {
+    "paper": "Respirer : 1 € / minute./Parler : 2 €./Rire : 5 €."
+   }
   },
   {
    "start": 13.0,
@@ -149,7 +152,8 @@
    "to": "theo",
    "do": "talk",
    "expr": "sly",
-   "react": "smug"
+   "react": "smug",
+   "show": "phone"
   },
   {
    "start": 36.5,

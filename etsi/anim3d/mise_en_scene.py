@@ -50,7 +50,8 @@ WALK_SPEED = 1.15   # m/s (marche posée, comme TOI)
 MIN_SHOT, MAX_SHOT = 1.2, 3.0
 
 # gestes : ce que fait l'orateur selon son état (assis / debout)
-TALK_STAND = ["talk", "present", "palms_low", "point", "shrug"]
+TALK_STAND = ["talk", "present", "palms_low", "point", "shrug", "hold_pen", "pen_hip"]
+LISTEN_STAND = ["idle", "hips", "arms_crossed", "clasp", "hold_pen"]   # celui qui écoute debout ne reste pas les bras ballants
 TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug", "fid_pen", "fid_chin"]
 REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry", "scared": "scared", "smug": "fidget", "content": "fidget", "nervous": "nervous"}
 EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap"}
@@ -250,8 +251,18 @@ class Stage:
 
         # ---- parole / émotion : champ, réaction, contrechamp
         segs = self.split(a, b)
+        show = bt.get("show")   # 12/12 gros plan d'objet (TOI : feuille manuscrite plein cadre, téléphone, objet dans la main)
+        if show and len(segs) == 1 and b - a >= 2 * MIN_SHOT:
+            segs = [(a, (a + b) / 2), ((a + b) / 2, b)]
         listeners = [to_role] if to_role else [r for r in self.others_present(who)][:2]
         for i, (s0, s1) in enumerate(segs):
+            if show and i == 1:
+                if isinstance(show, dict) and show.get("paper"):
+                    self.add(s0, s1, "insert", [], paper=show["paper"], camera="zoom_in")
+                else:   # objet tenu, levé près du visage
+                    obj = show if isinstance(show, str) else show.get("hold", "phone")
+                    self.add(s0, s1, "closeup", [self.char(who, "phone" if obj == "phone" else "coin_look", expr, hold={"right": obj})], focus=0, camera="zoom_in")
+                continue
             if first and i == 0:   # plan d'ensemble d'ouverture
                 wide = "wide_back" if not self.seated.get(who) else "wide_front"
                 cs = [self.char(who, self.speaker_action(who, do), expr)] + [self.char(r, "fidget" if self.seated.get(r) else "idle") for r in self.others_present(who)][:3]
@@ -259,7 +270,7 @@ class Stage:
                 continue
             if i % 2 == 1 and listeners:   # réaction de celui qui écoute
                 L = listeners[(i // 2) % len(listeners)]
-                ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else "idle")
+                ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(LISTEN_STAND))
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
                 self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, angle=(["three_right", "three_left"][self.n_tight % 2]) if self.seated.get(L) else None)
                 self.n_tight += 1
