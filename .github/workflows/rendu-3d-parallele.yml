@@ -38,6 +38,11 @@ on:
 permissions:
   contents: write
 
+# un seul rendu long à la fois (les suivants attendent) : jamais plus de 8 machines prises aux Shorts
+concurrency:
+  group: rendu-3d-long
+  cancel-in-progress: false
+
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -118,7 +123,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 8   # 12/12 Bryan : toujours laisser des machines libres aux Shorts (20 au total sur le compte)
       matrix:
         k: ${{ fromJson(needs.plan.outputs.idx) }}
     steps:
