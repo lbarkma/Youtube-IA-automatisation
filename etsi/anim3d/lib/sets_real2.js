@@ -93,7 +93,8 @@ export const SETS_REAL2 = {
     model(g, 'island_tree_01', { pos: [-2, -0.4, -16], h: 7, tint: '#ffb070' }); model(g, 'island_tree_01', { pos: [3, -0.4, -19], h: 8, tint: '#ffb070' });
     plane(g, 30, 20, pbr(firstTex(['grass', 'leafy_grass']), 30, 20, { tile: 4, tint: '#c8d8b0' }), [0, -0.02, -20], [-Math.PI / 2, 0, 0]);
     // figurants : petits groupes debout le long des murs (casiers, panneaux)
-    const extras = [[-1.25, -6.8], [-0.75, -6.3], [1.25, -4.2], [0.85, -3.7], [-1.3, -1.8], [1.3, 0.6], [-1.25, 3.2], [-0.8, 3.6], [1.2, 5.6], [0.2, -8.0], [-1.0, 6.8]];
+    const extras = [[-1.25, -6.8], [-0.75, -6.3], [1.25, -4.2], [0.85, -3.7], [-1.3, -1.8], [1.3, 0.6], [-1.25, 3.2], [-0.8, 3.6], [1.2, 5.6], [0.2, -8.0], [-1.0, 6.8],
+      [1.25, -1.7], [0.85, -2.3], [-1.3, -0.5], [-0.5, -3.0], [1.3, 3.6]];   // 12/12 plus d'élèves près de l'action (TOI : couloir plein)
     return { real: true, hdri: firstHdri(['school_hall', 'school', 'park']), env: 0.9, room: { w, d, h }, sky: [],
       slots: SLOTS_HALL, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: true, mood: 'real' };
   },
@@ -132,7 +133,8 @@ export const SETS_REAL2 = {
     sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 }); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.03; sunL.shadow.radius = 4;
     g.add(new THREE.HemisphereLight('#cfe2ff', '#8a7a60', 0.6));
     // figurants : groupes dans la cour (debout)
-    const extras = [[-3.2, -3.5], [-2.6, -3.9], [-2.9, -2.9], [3.4, -4.6], [3.9, -4.1], [-6.2, 0.8], [-5.6, 1.3], [6.2, 1.4], [0.6, -7.5], [1.2, -7.9], [-8.5, -5.5], [-9.6, -5.2], [7.5, -2.6]];
+    const extras = [[-3.2, -3.5], [-2.6, -3.9], [-2.9, -2.9], [3.4, -4.6], [3.9, -4.1], [-6.2, 0.8], [-5.6, 1.3], [6.2, 1.4], [0.6, -7.5], [1.2, -7.9], [-8.5, -5.5], [-9.6, -5.2], [7.5, -2.6],
+      [-2.2, -1.4], [-1.7, -1.9], [2.3, -1.1], [2.8, -0.6], [2.1, -2.1], [-2.4, 2.7], [-1.9, 3.2], [1.9, 3.3], [-1.3, -3.4], [1.2, -3.6], [3.0, 1.6], [-3.1, 0.4]];   // 12/12 groupes d'élèves près de l'action
     return { real: true, hdri: firstHdri(['school_quad', 'autumn_park', 'kloofendal_48d_partly_cloudy_puresky']), env: 1.0, skyBg: true, room: null, sky: [],
       slots: SLOTS_YARD, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: false, mood: 'real' };
   },

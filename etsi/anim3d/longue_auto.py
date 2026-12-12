@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -135,6 +136,8 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                 bt = {"who": ln.get("on", "hero"), "do": ln.get("do", "think"), "expr": ln.get("expr", "neutral")}
             else:
                 bt = {"who": who, "do": ln.get("do", "talk"), "expr": ln.get("expr")}
+            if ln.get("text") and not ln.get("show") and who not in ("narr", "narrateur") and re.search(r"t[ée]l[ée]phone|portable|\bmessage", ln["text"], re.I):
+                bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
             for k in ("to", "react", "show", "board"):
                 if ln.get(k) is not None:
                     bt[k] = ln[k]

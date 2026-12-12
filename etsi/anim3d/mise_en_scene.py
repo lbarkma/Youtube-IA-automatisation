@@ -46,13 +46,15 @@ SETS = {
     },
     # 12/12 autres lieux réalistes (lib/sets_real2.js). Pas de tables à contourner : desk_zone vide, allées = libre.
     "hallway_real": {
-        "bounds": (-1.55, 1.55, -8.7, 8.7),
+        "near_wide": True,
+        "bounds": (-1.05, 1.05, -8.7, 8.7),   # caméra jamais dans les casiers
         "slots": {"hall_a": (-0.5, 2.0), "hall_b": (0.5, 1.6), "locker": (-1.25, 0.4), "door": (1.25, -0.8), "hall_far": (0.0, -4.5), "hall_near": (0.2, 4.2)},
         "seated": set(), "aisles": [-1.2, -0.4, 0.4, 1.2], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
         "wide_front": {"cam_pos": [0.9, 1.75, 6.5], "cam_look": [-0.2, 1.1, -2.0], "cam_fov": 50},
         "wide_back": {"cam_pos": [-0.9, 1.8, -7.5], "cam_look": [0.2, 1.1, 2.5], "cam_fov": 50},
     },
     "schoolyard_real": {
+        "near_wide": True,
         "bounds": (-11, 11, -12, 12),
         "slots": {"yard_a": (-0.6, 0.6), "yard_b": (0.6, 0.3), "bench": (-3.5, 1.9), "yard_far": (0.0, -3.8), "entrance": (0.0, -12.5), "yard_c": (1.4, 1.6)},
         "seated": set(), "aisles": [-3, -1.5, 0, 1.5, 3], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
@@ -255,7 +257,7 @@ class Stage:
             ox, oz = self.pos[other]; px, pz = -dz, dx
             cx = min(max(ox + dx * 1.0 + px * 1.0, bd[0]), bd[1]); cz = min(max(oz + dz * 1.0 + pz * 1.0, bd[2]), bd[3])   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
-        dist = {"medium": 1.5, "closeup": 1.05, "extreme": 0.85}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
+        dist = {"medium": 1.5, "closeup": 1.05, "extreme": 0.85, "wide": 3.6}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         best = None
         def hidden(cx, cz):   # un autre perso de la scène entre la caméra et le sujet ?
             sx, sz = x - cx, z - cz; L2 = sx * sx + sz * sz or 1
@@ -271,9 +273,9 @@ class Stage:
             if best is None or got > best[0] + 0.15:
                 best = (got, cx, cz)
         _, cx, cz = best
-        ly = hy - (0.28 if framing == "medium" else 0.04) + (0.1 if framing == "extreme" else 0)
-        return {"cam_pos": [round(cx, 3), round(hy + 0.04, 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z],
-                "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30}.get(framing, 42), "near_cull": 0.8}
+        ly = hy - {"medium": 0.28, "wide": 0.55}.get(framing, 0.04) + (0.1 if framing == "extreme" else 0)
+        return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z],
+                "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30, "wide": 48}.get(framing, 42), "near_cull": 0.8}
 
     def tall(self, role):
         return float(((self.spec.get("roles") or {}).get(role) or {}).get("tall") or 1.0)
@@ -307,7 +309,10 @@ class Stage:
                     self.add(s0, s1, "closeup", cs, focus=0)
                     continue
                 # caméra FIXE qui voit tout le trajet (une caméra qui suit le marcheur peut traverser un meuble) : depuis le tableau, puis du fond
-                self.add(s0, s1, "wide", cs, focus=0, camera="static", **self.G["wide_front" if i % 2 == 0 else "wide_back"])
+                if self.G.get("near_wide"):   # couloir / cour : ensemble rapproché sur celui qui marche (on ne le perd pas dans le décor)
+                    self.add(s0, s1, "wide", cs, focus=0, camera="static", **self.cam_for({"role": who, **({"face_to": face} if face else {})}, "wide", cs))
+                else:
+                    self.add(s0, s1, "wide", cs, focus=0, camera="static", **self.G["wide_front" if i % 2 == 0 else "wide_back"])
             self.pos[who] = tuple(keys[-1][1])
             if target in self.G["seated"]:   # retour à sa place : il se rassoit
                 self.seated[who] = True; self.slot[who] = target
@@ -394,6 +399,10 @@ class Stage:
             if first and i == 0:   # plan d'ensemble d'ouverture
                 if self.set_key == "classroom_real":
                     wide = "wide_back" if not self.seated.get(who) else "wide_front"
+                elif self.G.get("near_wide"):   # couloir / cour : plan d'ensemble RAPPROCHÉ (le groupe + les élèves autour), pas un décor vide
+                    cs = [self.char(who, self.speaker_action(who, do), expr)] + [self.char(r, "idle") for r in self.others_present(who)][:3]
+                    self.add(s0, s1, "wide", cs, focus=0, camera="dolly", **self.cam_for(cs[0], "wide", cs))
+                    continue
                 else:   # autres lieux : la caméra d'ensemble la plus proche de celui qui parle (on le voit)
                     wide = min(("wide_front", "wide_back"), key=lambda k: _d(self.pos[who], (self.G[k]["cam_pos"][0], self.G[k]["cam_pos"][2])))
                 cs = [self.char(who, self.speaker_action(who, do), expr)] + [self.char(r, "fidget" if self.seated.get(r) else "idle") for r in self.others_present(who)][:3]
