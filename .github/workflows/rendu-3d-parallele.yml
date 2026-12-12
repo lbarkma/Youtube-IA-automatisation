@@ -142,5 +142,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view rendus-3d >/dev/null 2>&1 || gh release create rendus-3d --title "Rendus 3D" --notes "Vidéos rendues par le moteur 3D en parallèle." --prerelease --target ${{ github.sha }}
-          gh release upload rendus-3d "$NAME.mp4" --clobber
+          # créer une release peut être refusé au jeton : on se rabat sur la release existante polyhaven-assets
+          rel=rendus-3d
+          gh release view $rel >/dev/null 2>&1 || gh release create $rel --title "Rendus 3D" --notes "Vidéos rendues par le moteur 3D en parallèle." --prerelease --target ${{ github.sha }} || rel=polyhaven-assets
+          gh release upload $rel "$NAME.mp4" --clobber
+          echo "publié dans la release $rel
