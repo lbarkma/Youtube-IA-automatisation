@@ -184,6 +184,10 @@ VOIX DES PERSONNAGES : le narrateur et « tu » (le héros) ont la voix principa
 adulte (mère, prof), « [G] … » garçon ou ado, « [H] … » homme adulte (père, prof), « [V] … » personne âgée.
 Ex. : Ta mère te sourit : « [FA] Bien dormi, mon chéri ? » Les répliques du héros n'ont pas de balise.
 Personnage triste, épuisé ou qui pleure : ajoute « :triste » (« [FA:triste] … ») ; apeuré : « :peur ».
+ÉMOTION DE LA VOIX OFF (Eleven v4) : avant une phrase forte, place une balise de jeu en anglais minuscule entre
+crochets, jamais affichée : [whispers], [nervous], [scared], [gasps], [shouting], [excited], [sad], [curious],
+[menacing]. Ex. : « [whispers] Tu ouvres la porte… [gasps] [shouting] Il est DERRIÈRE toi ! » 3 à 8 par vidéo,
+sur les moments de tension, de surprise et de révélation (jamais deux phrases de suite avec la même).
 Répliques courtes (2 à 10 mots), 2 à 5 dans la vidéo.
 
 MÉTADONNÉES (en français) :
