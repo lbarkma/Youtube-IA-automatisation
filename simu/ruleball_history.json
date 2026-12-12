@@ -458,6 +458,16 @@
    "seed": 1,
    "video_id": "DWpewCxvu34",
    "title": "Day 4 Without Sleep Is Terrifying"
+  },
+  {
+   "ep": 39,
+   "date": "2026-12-12",
+   "slot": 0,
+   "format": "sms",
+   "rule": "sms",
+   "seed": 2,
+   "video_id": "9vHwsLx_-Qg",
+   "title": "My Boss Messed With The Wrong Employee"
   }
  ]
 }
