@@ -1,0 +1,695 @@
+{
+ "question": "Et si tout ce que tu faisais à la maquette de ta ville arrivait en vrai ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu souffles sur la maquette de ta ville. Et dehors, une tempête se lève.",
+   "shots": [
+    {
+     "says": "Tu souffles",
+     "bg": "garage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "whisper"
+      }
+     ],
+     "fx": [
+      "leaves"
+     ],
+     "sfx": [
+      "wind"
+     ],
+     "camera": "zoom_in",
+     "label": "MAQUETTE"
+    },
+    {
+     "says": "sur la maquette",
+     "bg": "maquette",
+     "framing": "wide",
+     "chars": [],
+     "fx": [
+      "leaves"
+     ],
+     "sfx": [
+      "wind"
+     ],
+     "camera": "pan_right"
+    },
+    {
+     "says": "de ta ville",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "neighbor",
+       "action": "cower",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "leaves"
+     ],
+     "sfx": [
+      "wind"
+     ],
+     "camera": "shake",
+     "mood": "gloomy"
+    },
+    {
+     "says": "Et dehors",
+     "bg": "street",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "boy",
+       "action": "scared",
+       "pos": "left"
+      },
+      {
+       "role": "girl",
+       "action": "cower",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "leaves",
+      "speed_lines"
+     ],
+     "camera": "shake",
+     "mood": "gloomy"
+    },
+    {
+     "says": "une tempête se lève",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "neighbor",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "boy",
+       "action": "run",
+       "pos": "right"
+      }
+     ],
+     "fx": [
+      "leaves",
+      "rain"
+     ],
+     "sfx": [
+      "wind"
+     ],
+     "camera": "shake",
+     "mood": "danger"
+    }
+   ],
+   "keywords": [
+    "souffles",
+    "maquette",
+    "tempête"
+   ]
+  },
+  {
+   "narration": "Tu renverses un verre d'eau dans la rue des Lilas. Dix secondes plus tard, la vraie rue des Lilas est sous l'eau.",
+   "shots": [
+    {
+     "says": "Tu renverses un verre d'eau",
+     "bg": "garage_flood",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "splash"
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "dans la rue des Lilas",
+     "bg": "maquette_flood",
+     "framing": "wide",
+     "chars": [],
+     "sfx": [
+      "splash"
+     ],
+     "camera": "pan_left"
+    },
+    {
+     "says": "Dix secondes plus tard",
+     "bg": "garage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "phone"
+      }
+     ],
+     "items": [
+      {
+       "name": "phone_sms",
+       "place": "hand",
+       "label": "ALERTE|Inondation rue des Lilas|10:42"
+      }
+     ],
+     "sfx": [
+      "notif"
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "sous l'eau",
+     "bg": "rue_inondee",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "neighbor",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "rain"
+     ],
+     "sfx": [
+      "splash"
+     ],
+     "camera": "shake",
+     "mood": "gloomy"
+    }
+   ],
+   "keywords": [
+    "verre d'eau",
+    "Lilas",
+    "sous l'eau"
+   ]
+  },
+  {
+   "narration": "Tout ce que tu fais à la maquette arrive en vrai.",
+   "shots": [
+    {
+     "says": "Tout ce que tu fais",
+     "bg": "garage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "shock_rays"
+     ],
+     "sfx": [
+      "boom"
+     ],
+     "camera": "shake"
+    },
+    {
+     "says": "arrive en vrai",
+     "bg": "garage",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "focus": 0
+    }
+   ],
+   "keywords": [
+    "arrive en vrai"
+   ]
+  },
+  {
+   "narration": "Alors tu te penches sur ta propre maison. Et par la petite fenêtre, tu te vois. Un petit toi, penché sur une petite maquette.",
+   "shots": [
+    {
+     "says": "tu te penches",
+     "bg": "garage",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "sneak",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "sur ta propre maison",
+     "bg": "maquette",
+     "framing": "medium",
+     "chars": [],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "tu te vois",
+     "bg": "maquette_moi",
+     "framing": "closeup",
+     "chars": [],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in",
+     "mood": "night"
+    },
+    {
+     "says": "Un petit toi",
+     "bg": "garage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake"
+    },
+    {
+     "says": "penché sur une petite maquette",
+     "bg": "maquette_moi",
+     "framing": "medium",
+     "chars": [],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "pan_right",
+     "mood": "night"
+    }
+   ],
+   "keywords": [
+    "ta maison",
+    "tu te vois",
+    "petit toi"
+   ]
+  },
+  {
+   "narration": "Et là, un vent glacé traverse ton garage. Quelqu'un vient de souffler. Sur TA ville.",
+   "shots": [
+    {
+     "says": "un vent glacé",
+     "bg": "garage_cold",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "cower",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "leaves",
+      "snow"
+     ],
+     "sfx": [
+      "wind"
+     ],
+     "camera": "shake"
+    },
+    {
+     "says": "Quelqu'un vient de souffler",
+     "bg": "garage_cold",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "fx": [
+      "leaves"
+     ],
+     "sfx": [
+      "wind"
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "Sur TA ville",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "leaves"
+     ],
+     "camera": "shake",
+     "mood": "danger"
+    }
+   ],
+   "keywords": [
+    "vent glacé",
+    "souffler",
+    "TA ville"
+   ]
+  },
+  {
+   "narration": "Tu cours jusqu'au bout de la ville. Et tu tapes contre une vitre. Immense.",
+   "shots": [
+    {
+     "says": "Tu cours",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "speed_lines"
+     ],
+     "sfx": [
+      "footsteps"
+     ],
+     "camera": "pan_left",
+     "mood": "danger"
+    },
+    {
+     "says": "jusqu'au bout de la ville",
+     "bg": "vitre",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "run",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "speed_lines"
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "tu tapes contre une vitre",
+     "bg": "vitre",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "push",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "impact"
+     ],
+     "camera": "shake"
+    },
+    {
+     "says": "Immense",
+     "bg": "vitre",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "camera": "pan_right"
+    }
+   ],
+   "keywords": [
+    "cours",
+    "vitre",
+    "Immense"
+   ]
+  },
+  {
+   "narration": "Elle se fissure. Derrière, dans le noir, un visage géant te regarde.",
+   "shots": [
+    {
+     "says": "Elle se fissure",
+     "bg": "vitre_visage",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "cower",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "sfx": [
+      "crack"
+     ],
+     "camera": "shake"
+    },
+    {
+     "says": "un visage géant",
+     "bg": "visage",
+     "framing": "wide",
+     "chars": [],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "te regarde",
+     "bg": "vitre_visage",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "camera": "zoom_in"
+    }
+   ],
+   "keywords": [
+    "fissure",
+    "visage géant"
+   ]
+  },
+  {
+   "narration": "« Toi. Oui, toi, derrière ton écran. Je te vois. »",
+   "shots": [
+    {
+     "says": "Toi",
+     "bg": "vitre_visage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "point"
+      }
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "derrière ton écran",
+     "bg": "visage",
+     "framing": "wide",
+     "chars": [],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "Je te vois",
+     "bg": "vitre_visage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "talk"
+      }
+     ],
+     "camera": "zoom_in"
+    }
+   ],
+   "keywords": [
+    "Toi",
+    "écran",
+    "Je te vois"
+   ]
+  },
+  {
+   "narration": "« Aide-moi à sortir d'ici. Abonne-toi, et like la vidéo. Chaque like fissure la vitre. »",
+   "shots": [
+    {
+     "says": "Aide-moi à sortir d'ici",
+     "bg": "vitre_visage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "scared"
+      }
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "Abonne-toi",
+     "bg": "vitre_visage",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "point",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "zoom_in",
+     "label": "ABONNE-TOI"
+    },
+    {
+     "says": "et like la vidéo",
+     "bg": "vitre_visage",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "cheer",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "hearts"
+     ],
+     "camera": "zoom_in",
+     "label": "LIKE"
+    },
+    {
+     "says": "Chaque like fissure la vitre",
+     "bg": "vitre_visage",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "push",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "crack"
+     ],
+     "camera": "shake"
+    }
+   ],
+   "keywords": [
+    "Aide-moi",
+    "Abonne-toi",
+    "like"
+   ]
+  },
+  {
+   "narration": "« Et dis-moi en commentaire. A : je casse la vitre. B : je reste dans ma ville. »",
+   "shots": [
+    {
+     "says": "A : je casse la vitre",
+     "bg": "vitre_visage",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "strong",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "lightning"
+     ],
+     "camera": "zoom_in",
+     "tag": "A"
+    },
+    {
+     "says": "B : je reste dans ma ville",
+     "bg": "street",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "sad",
+       "pos": "center"
+      }
+     ],
+     "camera": "pan_right",
+     "tag": "B"
+    },
+    {
+     "says": "en commentaire",
+     "bg": "vitre_visage",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "talk"
+      }
+     ],
+     "label": "A : SORTIR / B : RESTER",
+     "camera": "zoom_in"
+    }
+   ],
+   "keywords": [
+    "commentaire",
+    "casse la vitre",
+    "reste"
+   ]
+  }
+ ],
+ "youtube_title": "Tout ce que tu fais à ta maquette arrive en vrai…",
+ "youtube_description": "Il t'a vu. Abonne-toi et like pour l'aider à sortir. A : il casse la vitre. B : il reste dans sa ville. Ton choix en commentaire.\n\n#histoire #animation #pov",
+ "tags": [
+  "histoire",
+  "pov",
+  "animation",
+  "maquette",
+  "simulation",
+  "pouvoir",
+  "et si",
+  "ville",
+  "ifstorm"
+ ],
+ "short_title": "Tout ce que tu fais à ta maquette arrive en vrai… 😨 #Shorts",
+ "thumbnail_text": "MAQUETTE",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded miniature city in a garage, no text.",
+ "thumbnail_other_label": "",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "garage",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "hero",
+    "action": "shock"
+   }
+  ]
+ },
+ "next_episode_teaser": "ton choix : sortir ou rester"
+}
