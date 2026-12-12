@@ -19,6 +19,6 @@ Plans clés :
 - 15-17 nuit bleue, vent violent, nuages qui tournent, Léa sous la couette, compteur de vent « 🌬 120 km/h ».
 - 18 échelle, toit, puis échelle qui monte dans le ciel (plan large vertical).
 - 19 COUPURE MUSIQUE. La main tape le ciel : « TOC… TOC » (jaune), fissure en étoile.
-- 20-21 le ciel se brise comme une vitre : derrière, un ÉNORME visage flou (avatar générique, sans traits reconnaissables), éclairé en bleu par un écran de téléphone qu'il tient, pouce qui fait défiler.
-- 22 plan POV : on regarde le héros minuscule qui pointe vers NOUS. Texte « C'ÉTAIT TOI. »
-- 23 héros fait « chut », regarde la caméra. Fin : question écrite en haut « TU L'AVAIS VU VENIR ? 👇 ».
+- 20-21 le ciel se brise comme une vitre : derrière, un ÉNORME visage EN CONTRE-JOUR (consigne Bryan) : silhouette noire, grosse lumière blanche derrière la tête, AUCUN trait visible (pas d'yeux, pas de couleur de peau, pas de cheveux distinctifs) pour que chaque spectateur s'imagine que c'est lui. Seul détail lisible : un téléphone tenu devant, qui éclaire à peine le bas, pouce qui fait défiler.
+- 22 plan POV depuis la silhouette : le héros minuscule regarde DROIT DANS L'OBJECTIF (yeux dans la caméra jusqu'à la fin), pointe vers nous et nous parle directement. Texte « C'ÉTAIT TOI. »
+- 23 toujours regard caméra, il fait « chut » face à nous. Fin : question écrite en haut « TU L'AVAIS VU VENIR ? 👇 ».
