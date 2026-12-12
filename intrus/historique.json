@@ -367,6 +367,22 @@
     "smiley",
     "fish"
    ]
+  },
+  {
+   "ep": 25,
+   "date": "2026-12-12",
+   "slot": 17,
+   "seed": 25007,
+   "video_id": "7EC0RBviLWo",
+   "title": "Level 5 Is Impossible! Find The Odd One Out #25",
+   "theme": "",
+   "objects": [
+    "house",
+    "star",
+    "umbrella",
+    "apple",
+    "rocket"
+   ]
   }
  ]
 }
