@@ -292,6 +292,11 @@ class Stage:
                 if face:
                     ch["face_to"] = face
                 cs = [ch] + ([self.char(face, "idle" if not self.seated.get(face) else "fidget", _cast=True)] if face else [])
+                if off >= dur - 0.1 and face and i > 0 and self.set_key != "classroom_real":   # déjà arrivé : plan à deux serré (pas un 2e plan large où on le perd)
+                    self.pos[who] = tuple(keys[-1][1])
+                    ch.pop("path", None); ch["xz"] = [round(v, 3) for v in keys[-1][1]]   # immobile à l'arrivée : position fixe (sinon mise au point perdue)
+                    self.add(s0, s1, "closeup", cs, focus=0)
+                    continue
                 # caméra FIXE qui voit tout le trajet (une caméra qui suit le marcheur peut traverser un meuble) : depuis le tableau, puis du fond
                 self.add(s0, s1, "wide", cs, focus=0, camera="static", **self.G["wide_front" if i % 2 == 0 else "wide_back"])
             self.pos[who] = tuple(keys[-1][1])

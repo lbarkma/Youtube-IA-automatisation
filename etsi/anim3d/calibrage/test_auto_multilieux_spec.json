@@ -684,22 +684,17 @@
    "start": 20.0,
    "end": 21.5,
    "bg": "hallway_real",
-   "framing": "wide",
+   "framing": "closeup",
    "chars": [
     {
      "role": "theo",
      "action": "idle",
-     "path": [
-      [
-       0.0,
-       [
-        -0.818,
-        1.321
-       ]
-      ]
-     ],
      "expr": "angry",
-     "face_to": "hero"
+     "face_to": "hero",
+     "xz": [
+      -0.818,
+      1.321
+     ]
     },
     {
      "role": "hero",
@@ -724,16 +719,17 @@
    "focus": 0,
    "camera": "static",
    "cam_pos": [
-    -0.9,
-    1.8,
-    -7.5
+    -1.344,
+    1.46,
+    2.455
    ],
    "cam_look": [
-    0.2,
-    1.1,
-    2.5
+    -0.818,
+    1.38,
+    1.321
    ],
-   "cam_fov": 50
+   "cam_fov": 36,
+   "near_cull": 0.8
   },
   {
    "start": 21.5,
