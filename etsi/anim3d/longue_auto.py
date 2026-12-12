@@ -79,7 +79,7 @@ def voice_for(who: str, voices: dict, lang: str) -> tuple[str | None, str]:
 def synth(voice, line: dict, prev: str, nxt: str, folder: Path, voices: dict, lang: str) -> AudioSegment:
     vid, key = voice_for(line["who"], voices, lang)
     emo = EMOTIONS.get(line.get("emo") or "")
-    h = hashlib.sha1(json.dumps([line["text"], key, line.get("emo")], ensure_ascii=False).encode()).hexdigest()[:12]
+    h = hashlib.sha1(json.dumps([line["text"], key, line.get("emo"), getattr(voice, "cfg", {}).get("model_id", "")], ensure_ascii=False).encode()).hexdigest()[:12]   # changer de modèle = nouvelles voix
     out = folder / f"{line['who']}_{h}.mp3"
     meta = out.with_suffix(".json")
     if out.exists() and meta.exists():   # reprise : une voix déjà générée n'est pas repayée

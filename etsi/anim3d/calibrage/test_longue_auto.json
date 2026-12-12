@@ -76,28 +76,28 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Dans ce lycée, chaque mensonge te coûte cent euros. Prélevés direct sur ton compte.",
+     "text": "[mysterious] Dans ce lycée, chaque mensonge te coûte cent euros. Prélevés direct sur ton compte.",
      "on": "hero",
      "do": "nervous",
      "expr": "nervous"
     },
     {
      "who": "prof",
-     "text": "Alors, qui n'a pas fait ses devoirs ?",
+     "text": "[stern] Alors, qui n'a pas fait ses devoirs ?",
      "to": "class",
      "expr": "stern",
      "react": "scared"
     },
     {
      "who": "theo",
-     "text": "Moi je les ai faits, madame. Promis.",
+     "text": "[nervous] Moi je les ai faits, madame. Promis.",
      "to": "prof",
      "expr": "smile",
      "react": "stern"
     },
     {
      "who": "narr",
-     "text": "Et là, son compteur a bougé.",
+     "text": "[dramatic] Et là, son compteur a bougé.",
      "on": "theo",
      "do": "shock",
      "expr": "shock",
@@ -108,7 +108,7 @@
     },
     {
      "who": "lea",
-     "text": "Théo… t'as perdu cent balles, là.",
+     "text": "[teasing] Théo… t'as perdu cent balles, là.",
      "to": "theo",
      "expr": "sly",
      "react": "pained"
@@ -125,14 +125,14 @@
    "lines": [
     {
      "who": "hero",
-     "text": "Attends. Si mentir coûte de l'argent… alors dire la vérité, ça rapporte quoi ?",
+     "text": "[curious] Attends. Si mentir coûte de l'argent… alors dire la vérité, ça rapporte quoi ?",
      "to": "lea",
      "expr": "think",
      "react": "sly"
     },
     {
      "who": "lea",
-     "text": "Personne n'a jamais essayé. Tout le monde ment ici.",
+     "text": "[whispers] Personne n'a jamais essayé. Tout le monde ment ici.",
      "to": "hero",
      "expr": "sly",
      "react": "shock"
@@ -145,7 +145,7 @@
     },
     {
      "who": "theo",
-     "text": "Tiens. C'est tout ce qui me reste.",
+     "text": "[sad] Tiens. C'est tout ce qui me reste.",
      "do": "give:coin",
      "to": "hero",
      "expr": "sad",
@@ -166,20 +166,20 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Ce soir-là, tu as compris un truc que personne n'avait vu.",
+     "text": "[thoughtful] Ce soir-là, tu as compris un truc que personne n'avait vu.",
      "on": "hero",
      "do": "think",
      "expr": "think"
     },
     {
      "who": "hero",
-     "text": "Demain, je ne mens plus. Plus jamais.",
+     "text": "[determined] Demain, je ne mens plus. Plus jamais.",
      "do": "walk_to:bed",
      "expr": "stern"
     },
     {
      "who": "narr",
-     "text": "Et à minuit, ton compteur a explosé.",
+     "text": "[dramatic] Et à minuit, ton compteur a explosé.",
      "on": "hero",
      "do": "shock",
      "expr": "shock",
