@@ -32,6 +32,7 @@ import sys
 # ------------------------------------------------------------------ géographie des décors (mêmes repères que lib/sets_real.js)
 SETS = {
     "classroom_real": {
+        "bounds": (-4.5, 4.5, -4.0, 4.1),
         "slots": {"far_left": (-2.2, 1.65), "left": (-1.2, 1.65), "center": (-0.4, 1.65), "right": (0.4, 1.65), "far_right": (2.2, 1.65),
                   "board": (0.5, 3.75), "board_write": (0.3, 3.95), "board_right": (-1.75, 2.9), "board_mid": (0.9, 3.85),
                   "teacher_desk": (-2.2, 3.85), "at_desk": (-2.25, 2.5)},
@@ -43,8 +44,38 @@ SETS = {
         "wide_front": {"cam_pos": [3.0, 2.0, 3.7], "cam_look": [-0.8, 0.95, 0.6], "cam_fov": 55},   # depuis le tableau, toute la classe face caméra
         "wide_back": {"cam_pos": [0.7, 2.55, -2.9], "cam_look": [0.3, 1.25, 3.9], "cam_fov": 46},    # du fond, élèves de dos, prof au tableau
     },
+    # 12/12 autres lieux réalistes (lib/sets_real2.js). Pas de tables à contourner : desk_zone vide, allées = libre.
+    "hallway_real": {
+        "bounds": (-1.55, 1.55, -8.7, 8.7),
+        "slots": {"hall_a": (-0.5, 2.0), "hall_b": (0.5, 1.6), "locker": (-1.25, 0.4), "door": (1.25, -0.8), "hall_far": (0.0, -4.5), "hall_near": (0.2, 4.2)},
+        "seated": set(), "aisles": [-1.2, -0.4, 0.4, 1.2], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
+        "wide_front": {"cam_pos": [0.9, 1.75, 6.5], "cam_look": [-0.2, 1.1, -2.0], "cam_fov": 50},
+        "wide_back": {"cam_pos": [-0.9, 1.8, -7.5], "cam_look": [0.2, 1.1, 2.5], "cam_fov": 50},
+    },
+    "schoolyard_real": {
+        "bounds": (-11, 11, -12, 12),
+        "slots": {"yard_a": (-0.6, 0.6), "yard_b": (0.6, 0.3), "bench": (-3.5, 1.9), "yard_far": (0.0, -6.0), "entrance": (0.0, -12.5), "yard_c": (1.4, 1.6)},
+        "seated": set(), "aisles": [-3, -1.5, 0, 1.5, 3], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
+        "wide_front": {"cam_pos": [2.5, 2.2, 7.5], "cam_look": [-0.5, 1.2, -3.0], "cam_fov": 52},
+        "wide_back": {"cam_pos": [-1.5, 2.4, -9.0], "cam_look": [0.5, 1.0, 2.0], "cam_fov": 50},
+    },
+    "cafeteria_real": {
+        "bounds": (-6.7, 6.7, -5.7, 5.7),
+        "slots": {"caf_a": (0.0, 2.72), "caf_b": (-0.8, 2.72), "caf_c": (0.8, 2.72), "caf_d": (0.0, 4.08), "counter": (5.6, -1.0), "caf_aisle": (2.1, 1.8)},
+        "seated": {"caf_a", "caf_b", "caf_c", "caf_d"}, "stand_dz": 1.6, "aisles": [-2.1, 2.1, 6.0], "front_z": 5.0, "desk_zone": (-4.0, 4.3), "board_z": 6.0,
+        "wide_front": {"cam_pos": [3.2, 2.0, 5.6], "cam_look": [-0.8, 0.9, 0.0], "cam_fov": 55},
+        "wide_back": {"cam_pos": [-3.5, 2.3, -5.4], "cam_look": [0.6, 1.0, 3.0], "cam_fov": 50},
+    },
+    "teen_bedroom_real": {
+        "bounds": (-2.1, 2.1, -1.95, 1.95),
+        "slots": {"bed": (-0.95, -0.1), "desk_chair": (1.0, -1.15), "room_mid": (0.0, 0.6), "door_room": (1.6, 1.6), "window": (1.0, -1.5)},
+        "seated": {"desk_chair"}, "aisles": [0.0], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
+        "wide_front": {"cam_pos": [1.9, 1.7, 1.95], "cam_look": [-0.3, 1.0, -1.0], "cam_fov": 66},
+        "wide_back": {"cam_pos": [-1.95, 1.75, 1.9], "cam_look": [0.6, 1.0, -1.2], "cam_fov": 66},
+    },
 }
-SET_ALIASES = {"classe_real": "classroom_real"}
+SET_ALIASES = {"classe_real": "classroom_real", "couloir_real": "hallway_real", "cour_real": "schoolyard_real",
+               "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real"}
 
 WALK_SPEED = 1.15   # m/s (marche posée, comme TOI)
 MIN_SHOT, MAX_SHOT = 1.2, 3.0
@@ -124,7 +155,7 @@ class Stage:
         """Où se tenir pour parler / donner quelque chose à role_target."""
         tx, tz = self.pos[role_target]
         if self.seated.get(role_target):   # à côté de la table, dans l'allée
-            return (tx, tz + 0.95)   # devant sa table, face à lui (comme TOI : la prof devant le bureau de l'élève)
+            return (tx, tz + self.G.get("stand_dz", 0.95))   # devant sa table, face à lui (comme TOI : la prof devant le bureau de l'élève)
         mx, mz = self.pos[mover]
         d = _d((mx, mz), (tx, tz)) or 1.0
         k = 0.75 / d
@@ -164,6 +195,11 @@ class Stage:
         for r in self.pos:
             if r not in have and len(chars) < 5:
                 chars = chars + [self.char(r, "fidget" if self.seated.get(r) else "idle", _cast=True, **({"face_to": main} if main and not self.seated.get(r) else {}))]
+        if self.set_key != "classroom_real" and chars and "cam_pos" not in k and framing in ("medium", "closeup", "extreme", "over_shoulder"):
+            k.pop("angle", None); k.update(self.cam_for(chars[focus], framing, chars))   # 12/12 lieux étroits : caméra calculée ici (celle du moteur est faite pour la classe)
+        bd = self.G.get("bounds")   # 12/12 caméra posée : jamais dans un mur (couloir étroit, chambre)
+        if bd and k.get("cam_pos"):
+            cp = k["cam_pos"]; k["cam_pos"] = [round(min(max(cp[0], bd[0]), bd[1]), 3), cp[1], round(min(max(cp[2], bd[2]), bd[3]), 3)]
         s = {"start": round(start, 3), "end": round(end, 3), "bg": self.set_key, "framing": framing, "chars": chars, "focus": focus,
              "camera": k.pop("camera", None) or self.rng.choice(["dolly", "static", "pan_left", "pan_right", "zoom_in"])}
         s.update(k)
@@ -195,6 +231,33 @@ class Stage:
             t = self.tall(role); dz = -1 if z > 2.5 else 1
             return {"cam_pos": [round(x + 0.5, 3), 0.75, round(z + dz * 1.9, 3)], "cam_look": [x, round(1.45 * t, 3), z], "cam_fov": 44, "near_cull": 1.0}
         return {"angle": kind}
+
+    def cam_for(self, ch, framing, chars):
+        """Caméra posée pour un perso dans n'importe quel lieu : devant son visage, de 3/4, côté où il y a de la place."""
+        role = ch["role"]; x, z = self.pos[role]; tall = self.tall(role)
+        hy = 1.08 if self.seated.get(role) else round(1.42 * tall, 3)
+        other = ch.get("face_to")
+        if other in self.pos and _d(self.pos[other], (x, z)) > 0.05 and not self.seated.get(role):   # assis : il regarde toujours devant lui (+z)
+            ox, oz = self.pos[other]; L = _d((ox, oz), (x, z)); dx, dz = (ox - x) / L, (oz - z) / L
+        else:
+            dx, dz = 0.0, 1.0
+        bd = self.G.get("bounds") or (-99, 99, -99, 99)
+        if framing == "over_shoulder" and other in self.pos:   # derrière l'épaule de celui qui écoute
+            ox, oz = self.pos[other]; px, pz = -dz, dx
+            cx = min(max(ox + dx * 0.7 + px * 0.35, bd[0]), bd[1]); cz = min(max(oz + dz * 0.7 + pz * 0.35, bd[2]), bd[3])
+            return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
+        dist = {"medium": 1.9, "closeup": 1.25, "extreme": 0.95}.get(framing, 1.9)
+        best = None
+        for ang in (35, -35, 20, -20, 50, -50):
+            r = math.radians(ang); vx, vz = dx * math.cos(r) - dz * math.sin(r), dx * math.sin(r) + dz * math.cos(r)
+            cx = min(max(x + vx * dist, bd[0]), bd[1]); cz = min(max(z + vz * dist, bd[2]), bd[3])
+            got = _d((cx, cz), (x, z))
+            if best is None or got > best[0] + 0.15:
+                best = (got, cx, cz)
+        _, cx, cz = best
+        ly = hy - (0.28 if framing == "medium" else 0.04) + (0.1 if framing == "extreme" else 0)
+        return {"cam_pos": [round(cx, 3), round(hy + 0.04, 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z],
+                "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30}.get(framing, 42), "near_cull": 0.8}
 
     def tall(self, role):
         return float(((self.spec.get("roles") or {}).get(role) or {}).get("tall") or 1.0)
@@ -258,6 +321,11 @@ class Stage:
                 cpos = [round(mid[0] + sg * 1.9, 3), 1.5, round(mid[2] + 0.35, 3)]
             else:   # un adulte (rôle "tall") est plus grand : on recule et on relève la visée, sinon sa tête sort du cadre
                 tall = max(self.tall(who), self.tall(to_role)); dd = 2.1 * (1 + 0.9 * (tall - 1))
+                bd = self.G.get("bounds")
+                if bd:   # lieu étroit : le côté où il y a le plus de place
+                    room = lambda sg: _d((min(max(mid[0] + sg * px * dd, bd[0]), bd[1]), min(max(mid[2] + sg * pz * dd, bd[2]), bd[3])), (mid[0], mid[2]))
+                    if room(-1) > room(1) + 0.1:
+                        px, pz = -px, -pz
                 cpos = [round(mid[0] + px * dd, 3), round(1.7 * (1 + 0.5 * (tall - 1)), 3), round(min(mid[2] + pz * dd, 4.05), 3)]   # jamais dans le mur du tableau (z 4.3)
             look_y = 1.1 if sit else round(1.3 * (1 + 0.45 * (max(self.tall(who), self.tall(to_role)) - 1)), 3)
             self.add(s0, s1, "medium", [recv, giver], focus=1, camera="static",
@@ -303,7 +371,10 @@ class Stage:
                     self.add(s0, s1, "closeup", [self.char(who, "phone" if obj == "phone" else "coin_look", expr, hold={"right": obj})], focus=0, camera="zoom_in")
                 continue
             if first and i == 0:   # plan d'ensemble d'ouverture
-                wide = "wide_back" if not self.seated.get(who) else "wide_front"
+                if self.set_key == "classroom_real":
+                    wide = "wide_back" if not self.seated.get(who) else "wide_front"
+                else:   # autres lieux : la caméra d'ensemble la plus proche de celui qui parle (on le voit)
+                    wide = min(("wide_front", "wide_back"), key=lambda k: _d(self.pos[who], (self.G[k]["cam_pos"][0], self.G[k]["cam_pos"][2])))
                 cs = [self.char(who, self.speaker_action(who, do), expr)] + [self.char(r, "fidget" if self.seated.get(r) else "idle") for r in self.others_present(who)][:3]
                 self.add(s0, s1, "wide", cs, focus=0, camera="dolly", **self.G[wide])
                 continue
@@ -313,6 +384,8 @@ class Stage:
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
                 if self.seated.get(L):   # 4 angles qui tournent : 3/4, ras de la table, 3/4 opposé, profil depuis l'allée
                     kind = ["three_right", "desk", "three_left", "profile"][self.n_tight % 4]   # (plongée de dos essayée : carte vue de dos, mains cachées → écartée)
+                    if kind == "profile":
+                        cs[0].pop("face_to", None)   # vu de côté : s'il se tournait vers l'autre, on verrait son dos
                     self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(L, kind))
                 else:
                     self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0)
@@ -324,7 +397,7 @@ class Stage:
             if to_role and not (self.seated.get(who) or self.seated.get(to_role)) and _d(self.pos[who], self.pos[to_role]) < 1.7 and self.rng.random() < 0.6:   # deux élèves assis : pas d'amorce (caméra coincée entre les tables)   # amorce : on voit l'épaule de celui qui écoute
                 self.add(s0, s1, "over_shoulder", [sp, self.char(to_role, "idle" if not self.seated.get(to_role) else "fidget", face_to=who)], focus=0, camera="dolly")
             else:
-                fr = ["medium", "closeup"][self.n_tight % 2] if do not in ("shock",) else "extreme"   # TOI : très gros plan seulement sur un choc
+                fr = ["medium", "closeup"][self.n_tight % 2] if do not in ("shock",) or i > 0 else "extreme"   # TOI : très gros plan seulement sur un choc
                 if self.seated.get(who) and fr != "extreme":
                     kind = ["three_left", "desk", "three_right", "profile"][self.n_tight % 4]
                     self.add(s0, s1, fr, [sp], focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(who, kind))
@@ -345,15 +418,20 @@ class Stage:
 
 def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
     """Renvoie une spec complète (base = champs globaux : real, exposure, badges…)."""
-    st = Stage(scene, seed); st.spec = base or scene.get("spec") or {}
-    shots = st.run(scene)
+    # 12/12 une longue = plusieurs SCÈNES (lieux) à la suite : {"scenes": [{set, cast, beats}, …]} (temps absolus)
+    shots, board = [], None
+    for k, sc in enumerate(scene.get("scenes") or [scene]):
+        st = Stage(sc, seed + k); st.spec = base or scene.get("spec") or {}
+        shots += st.run(sc)
+        board = board or st.board
+    shots.sort(key=lambda x: x["start"])
     spec = dict(base or {})
     spec.setdefault("W", 1920); spec.setdefault("H", 1080); spec.setdefault("engine", "3d"); spec.setdefault("look", "toi")
     spec.setdefault("real", True); spec.setdefault("captions", False); spec.setdefault("hide_title", True); spec.setdefault("lang", "fr")
     spec["shots"] = shots
     spec["duration"] = max(s["end"] for s in shots)
-    if st.board:
-        spec["board"] = st.board
+    if board:
+        spec["board"] = board
     return spec
 
 
