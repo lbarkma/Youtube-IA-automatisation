@@ -1,241 +1,216 @@
 {
  "01": {
   "perso": "NARR",
-  "texte": "Dans cette ville, j'ai construit ma ville en miniature, dans mon garage. Et tout ce que je fais à la maquette arrive en vrai.",
-  "duree": 5.944308,
+  "texte": "Dans mon garage, j'ai trouvé une maquette de la ville où j'habite. Il y a même ma maison.",
+  "duree": 4.040272,
   "mots": [
    {
     "mot": "Dans",
     "debut": 0.0,
-    "fin": 0.163
-   },
-   {
-    "mot": "cette",
-    "debut": 0.186,
-    "fin": 0.36
-   },
-   {
-    "mot": "ville,",
-    "debut": 0.395,
-    "fin": 0.697
-   },
-   {
-    "mot": "j'ai",
-    "debut": 0.778,
-    "fin": 0.906
-   },
-   {
-    "mot": "construit",
-    "debut": 0.94,
-    "fin": 1.312
-   },
-   {
-    "mot": "ma",
-    "debut": 1.347,
-    "fin": 1.416
-   },
-   {
-    "mot": "ville",
-    "debut": 1.463,
-    "fin": 1.625
-   },
-   {
-    "mot": "en",
-    "debut": 1.649,
-    "fin": 1.695
-   },
-   {
-    "mot": "miniature,",
-    "debut": 1.741,
-    "fin": 2.438
-   },
-   {
-    "mot": "dans",
-    "debut": 2.566,
-    "fin": 2.728
+    "fin": 0.186
    },
    {
     "mot": "mon",
-    "debut": 2.763,
-    "fin": 2.868
+    "debut": 0.209,
+    "fin": 0.302
    },
    {
-    "mot": "garage.",
-    "debut": 2.937,
-    "fin": 3.529
+    "mot": "garage,",
+    "debut": 0.337,
+    "fin": 0.801
    },
    {
-    "mot": "Et",
-    "debut": 3.773,
-    "fin": 3.889
+    "mot": "j'ai",
+    "debut": 0.952,
+    "fin": 1.08
    },
    {
-    "mot": "tout",
-    "debut": 3.959,
-    "fin": 4.122
+    "mot": "trouvé",
+    "debut": 1.115,
+    "fin": 1.347
    },
    {
-    "mot": "ce",
-    "debut": 4.145,
-    "fin": 4.191
-   },
-   {
-    "mot": "que",
-    "debut": 4.226,
-    "fin": 4.307
-   },
-   {
-    "mot": "je",
-    "debut": 4.342,
-    "fin": 4.389
-   },
-   {
-    "mot": "fais",
-    "debut": 4.423,
-    "fin": 4.551
-   },
-   {
-    "mot": "à",
-    "debut": 4.574,
-    "fin": 4.598
-   },
-   {
-    "mot": "la",
-    "debut": 4.621,
-    "fin": 4.679
+    "mot": "une",
+    "debut": 1.37,
+    "fin": 1.463
    },
    {
     "mot": "maquette",
-    "debut": 4.725,
-    "fin": 5.062
+    "debut": 1.498,
+    "fin": 1.811
    },
    {
-    "mot": "arrive",
-    "debut": 5.108,
-    "fin": 5.41
+    "mot": "de",
+    "debut": 1.834,
+    "fin": 1.892
    },
    {
-    "mot": "en",
-    "debut": 5.433,
-    "fin": 5.48
+    "mot": "la",
+    "debut": 1.927,
+    "fin": 1.997
    },
    {
-    "mot": "vrai.",
-    "debut": 5.515,
-    "fin": 5.944
+    "mot": "ville",
+    "debut": 2.032,
+    "fin": 2.194
+   },
+   {
+    "mot": "où",
+    "debut": 2.218,
+    "fin": 2.264
+   },
+   {
+    "mot": "j'habite.",
+    "debut": 2.299,
+    "fin": 2.763
+   },
+   {
+    "mot": "Il",
+    "debut": 2.868,
+    "fin": 2.984
+   },
+   {
+    "mot": "y",
+    "debut": 3.019,
+    "fin": 3.042
+   },
+   {
+    "mot": "a",
+    "debut": 3.077,
+    "fin": 3.1
+   },
+   {
+    "mot": "même",
+    "debut": 3.17,
+    "fin": 3.355
+   },
+   {
+    "mot": "ma",
+    "debut": 3.379,
+    "fin": 3.46
+   },
+   {
+    "mot": "maison.",
+    "debut": 3.495,
+    "fin": 4.04
    }
   ]
  },
  "02": {
   "perso": "NARR",
-  "texte": "Ça a commencé par un éternuement. Atchoum. Dehors, tous les parapluies de la rue se sont retournés en même temps.",
-  "duree": 5.619229,
+  "texte": "Un jour, j'ai éternué dessus. Atchoum. Et quelques secondes plus tard… une tornade est passée juste à côté de chez moi.",
+  "duree": 6.640907,
   "mots": [
    {
-    "mot": "Ça",
+    "mot": "Un",
     "debut": 0.0,
     "fin": 0.151
    },
    {
-    "mot": "a",
-    "debut": 0.174,
-    "fin": 0.197
+    "mot": "jour,",
+    "debut": 0.197,
+    "fin": 0.546
    },
    {
-    "mot": "commencé",
-    "debut": 0.244,
-    "fin": 0.557
+    "mot": "j'ai",
+    "debut": 0.662,
+    "fin": 0.801
    },
    {
-    "mot": "par",
-    "debut": 0.592,
-    "fin": 0.72
+    "mot": "éternué",
+    "debut": 0.859,
+    "fin": 1.382
    },
    {
-    "mot": "un",
-    "debut": 0.755,
-    "fin": 0.824
-   },
-   {
-    "mot": "éternuement.",
-    "debut": 0.906,
-    "fin": 1.44
+    "mot": "dessus.",
+    "debut": 1.428,
+    "fin": 1.811
    },
    {
     "mot": "Atchoum.",
-    "debut": 1.591,
-    "fin": 2.159
+    "debut": 2.02,
+    "fin": 2.589
    },
    {
-    "mot": "Dehors,",
-    "debut": 2.403,
-    "fin": 2.856
+    "mot": "Et",
+    "debut": 2.833,
+    "fin": 2.949
    },
    {
-    "mot": "tous",
-    "debut": 3.007,
-    "fin": 3.193
+    "mot": "quelques",
+    "debut": 2.995,
+    "fin": 3.274
    },
    {
-    "mot": "les",
-    "debut": 3.228,
-    "fin": 3.309
+    "mot": "secondes",
+    "debut": 3.297,
+    "fin": 3.599
    },
    {
-    "mot": "parapluies",
-    "debut": 3.344,
+    "mot": "plus",
+    "debut": 3.622,
     "fin": 3.75
    },
    {
-    "mot": "de",
+    "mot": "tard…",
     "debut": 3.773,
-    "fin": 3.831
+    "fin": 4.145
    },
    {
-    "mot": "la",
-    "debut": 3.878,
-    "fin": 3.947
+    "mot": "une",
+    "debut": 4.249,
+    "fin": 4.389
    },
    {
-    "mot": "rue",
-    "debut": 4.005,
-    "fin": 4.168
+    "mot": "tornade",
+    "debut": 4.435,
+    "fin": 4.818
    },
    {
-    "mot": "se",
-    "debut": 4.191,
-    "fin": 4.261
-   },
-   {
-    "mot": "sont",
-    "debut": 4.296,
-    "fin": 4.423
-   },
-   {
-    "mot": "retournés",
-    "debut": 4.458,
-    "fin": 4.83
-   },
-   {
-    "mot": "en",
+    "mot": "est",
     "debut": 4.853,
-    "fin": 4.911
+    "fin": 4.934
    },
    {
-    "mot": "même",
+    "mot": "passée",
     "debut": 4.969,
-    "fin": 5.166
+    "fin": 5.259
    },
    {
-    "mot": "temps.",
-    "debut": 5.201,
-    "fin": 5.619
+    "mot": "juste",
+    "debut": 5.317,
+    "fin": 5.689
+   },
+   {
+    "mot": "à",
+    "debut": 5.712,
+    "fin": 5.735
+   },
+   {
+    "mot": "côté",
+    "debut": 5.77,
+    "fin": 5.991
+   },
+   {
+    "mot": "de",
+    "debut": 6.026,
+    "fin": 6.072
+   },
+   {
+    "mot": "chez",
+    "debut": 6.095,
+    "fin": 6.223
+   },
+   {
+    "mot": "moi.",
+    "debut": 6.258,
+    "fin": 6.641
    }
   ]
  },
  "03": {
   "perso": "NARR",
-  "texte": "Alors j'ai soufflé. Doucement. Et les éoliennes de la colline se sont mises à tourner. Toutes seules.",
+  "texte": "Alors j'ai voulu vérifier. J'ai versé un peu d'eau sur la maquette. Dans la rue des Lilas. Ma rue.",
   "duree": 4.92263,
   "mots": [
    {
@@ -246,204 +221,159 @@
    {
     "mot": "j'ai",
     "debut": 0.406,
-    "fin": 0.522
+    "fin": 0.511
    },
    {
-    "mot": "soufflé.",
-    "debut": 0.557,
-    "fin": 1.045
+    "mot": "voulu",
+    "debut": 0.546,
+    "fin": 0.743
    },
    {
-    "mot": "Doucement.",
-    "debut": 1.196,
-    "fin": 1.718
+    "mot": "vérifier.",
+    "debut": 0.778,
+    "fin": 1.265
    },
    {
-    "mot": "Et",
+    "mot": "J'ai",
+    "debut": 1.451,
+    "fin": 1.579
+   },
+   {
+    "mot": "versé",
+    "debut": 1.614,
+    "fin": 1.834
+   },
+   {
+    "mot": "un",
+    "debut": 1.881,
+    "fin": 1.927
+   },
+   {
+    "mot": "peu",
     "debut": 1.962,
     "fin": 2.067
    },
    {
-    "mot": "les",
+    "mot": "d'eau",
     "debut": 2.101,
-    "fin": 2.194
+    "fin": 2.241
    },
    {
-    "mot": "éoliennes",
-    "debut": 2.252,
-    "fin": 2.589
-   },
-   {
-    "mot": "de",
-    "debut": 2.612,
-    "fin": 2.67
+    "mot": "sur",
+    "debut": 2.276,
+    "fin": 2.38
    },
    {
     "mot": "la",
-    "debut": 2.705,
-    "fin": 2.763
+    "debut": 2.403,
+    "fin": 2.45
    },
    {
-    "mot": "colline",
-    "debut": 2.81,
-    "fin": 3.111
+    "mot": "maquette.",
+    "debut": 2.496,
+    "fin": 2.984
    },
    {
-    "mot": "se",
-    "debut": 3.135,
-    "fin": 3.204
+    "mot": "Dans",
+    "debut": 3.088,
+    "fin": 3.239
    },
    {
-    "mot": "sont",
-    "debut": 3.239,
-    "fin": 3.367
+    "mot": "la",
+    "debut": 3.262,
+    "fin": 3.332
    },
    {
-    "mot": "mises",
-    "debut": 3.39,
-    "fin": 3.587
+    "mot": "rue",
+    "debut": 3.379,
+    "fin": 3.506
    },
    {
-    "mot": "à",
-    "debut": 3.634,
-    "fin": 3.657
+    "mot": "des",
+    "debut": 3.541,
+    "fin": 3.634
    },
    {
-    "mot": "tourner.",
-    "debut": 3.704,
-    "fin": 4.052
+    "mot": "Lilas.",
+    "debut": 3.657,
+    "fin": 4.063
    },
    {
-    "mot": "Toutes",
-    "debut": 4.156,
-    "fin": 4.423
+    "mot": "Ma",
+    "debut": 4.249,
+    "fin": 4.4
    },
    {
-    "mot": "seules.",
-    "debut": 4.447,
+    "mot": "rue.",
+    "debut": 4.458,
     "fin": 4.923
    }
   ]
  },
  "04": {
   "perso": "NARR",
-  "texte": "J'ai posé mon doigt sur la boulangerie. En vrai, le boulanger a sursauté. Il a crié qu'il y avait un tremblement de terre.",
-  "duree": 5.944308,
+  "texte": "J'ai couru à la fenêtre. Et ma rue… était complètement inondée !",
+  "duree": 4.783311,
   "mots": [
    {
     "mot": "J'ai",
     "debut": 0.0,
-    "fin": 0.163
+    "fin": 0.174
    },
    {
-    "mot": "posé",
-    "debut": 0.197,
-    "fin": 0.383
+    "mot": "couru",
+    "debut": 0.255,
+    "fin": 0.627
    },
    {
-    "mot": "mon",
-    "debut": 0.418,
-    "fin": 0.522
-   },
-   {
-    "mot": "doigt",
-    "debut": 0.557,
-    "fin": 0.755
-   },
-   {
-    "mot": "sur",
-    "debut": 0.801,
-    "fin": 0.964
+    "mot": "à",
+    "debut": 0.662,
+    "fin": 0.685
    },
    {
     "mot": "la",
-    "debut": 0.998,
-    "fin": 1.045
+    "debut": 0.708,
+    "fin": 0.766
    },
    {
-    "mot": "boulangerie.",
-    "debut": 1.08,
-    "fin": 1.602
+    "mot": "fenêtre.",
+    "debut": 0.836,
+    "fin": 1.405
    },
    {
-    "mot": "En",
-    "debut": 1.846,
-    "fin": 1.997
+    "mot": "Et",
+    "debut": 1.544,
+    "fin": 1.683
    },
    {
-    "mot": "vrai,",
-    "debut": 2.032,
-    "fin": 2.31
+    "mot": "ma",
+    "debut": 1.718,
+    "fin": 1.811
    },
    {
-    "mot": "le",
-    "debut": 2.392,
-    "fin": 2.461
+    "mot": "rue…",
+    "debut": 1.881,
+    "fin": 2.206
    },
    {
-    "mot": "boulanger",
-    "debut": 2.519,
-    "fin": 2.914
+    "mot": "était",
+    "debut": 2.473,
+    "fin": 2.775
    },
    {
-    "mot": "a",
-    "debut": 2.949,
-    "fin": 2.984
+    "mot": "complètement",
+    "debut": 2.902,
+    "fin": 3.738
    },
    {
-    "mot": "sursauté.",
-    "debut": 3.065,
-    "fin": 3.68
+    "mot": "inondée",
+    "debut": 3.843,
+    "fin": 4.423
    },
    {
-    "mot": "Il",
-    "debut": 3.866,
-    "fin": 3.971
-   },
-   {
-    "mot": "a",
-    "debut": 4.017,
-    "fin": 4.04
-   },
-   {
-    "mot": "crié",
-    "debut": 4.087,
-    "fin": 4.389
-   },
-   {
-    "mot": "qu'il",
-    "debut": 4.423,
-    "fin": 4.551
-   },
-   {
-    "mot": "y",
-    "debut": 4.586,
-    "fin": 4.609
-   },
-   {
-    "mot": "avait",
-    "debut": 4.632,
-    "fin": 4.772
-   },
-   {
-    "mot": "un",
-    "debut": 4.795,
-    "fin": 4.841
-   },
-   {
-    "mot": "tremblement",
-    "debut": 4.876,
-    "fin": 5.317
-   },
-   {
-    "mot": "de",
-    "debut": 5.341,
-    "fin": 5.387
-   },
-   {
-    "mot": "terre.",
-    "debut": 5.422,
-    "fin": 5.944
+    "mot": "!",
+    "debut": 4.505,
+    "fin": 4.783
    }
   ]
  },
@@ -909,83 +839,108 @@
  },
  "10": {
   "perso": "NARR",
-  "texte": "Mais en nettoyant, j'ai remarqué un détail. Je n'avais jamais construit l'intérieur de ma maison.",
-  "duree": 4.504671,
+  "texte": "Mais en regardant de plus près, j'ai remarqué un détail. Sur la maquette, les fenêtres de ma maison étaient allumées.",
+  "duree": 6.176508,
   "mots": [
    {
     "mot": "Mais",
     "debut": 0.0,
-    "fin": 0.128
+    "fin": 0.139
    },
    {
     "mot": "en",
-    "debut": 0.151,
-    "fin": 0.197
+    "debut": 0.163,
+    "fin": 0.209
    },
    {
-    "mot": "nettoyant,",
-    "debut": 0.232,
-    "fin": 0.731
-   },
-   {
-    "mot": "j'ai",
-    "debut": 0.917,
-    "fin": 1.045
-   },
-   {
-    "mot": "remarqué",
-    "debut": 1.103,
-    "fin": 1.509
-   },
-   {
-    "mot": "un",
-    "debut": 1.544,
-    "fin": 1.602
-   },
-   {
-    "mot": "détail.",
-    "debut": 1.637,
-    "fin": 2.101
-   },
-   {
-    "mot": "Je",
-    "debut": 2.345,
-    "fin": 2.426
-   },
-   {
-    "mot": "n'avais",
-    "debut": 2.461,
-    "fin": 2.67
-   },
-   {
-    "mot": "jamais",
-    "debut": 2.717,
-    "fin": 2.995
-   },
-   {
-    "mot": "construit",
-    "debut": 3.019,
-    "fin": 3.367
-   },
-   {
-    "mot": "l'intérieur",
-    "debut": 3.39,
-    "fin": 3.785
+    "mot": "regardant",
+    "debut": 0.244,
+    "fin": 0.604
    },
    {
     "mot": "de",
-    "debut": 3.82,
-    "fin": 3.878
+    "debut": 0.639,
+    "fin": 0.697
+   },
+   {
+    "mot": "plus",
+    "debut": 0.731,
+    "fin": 0.882
+   },
+   {
+    "mot": "près,",
+    "debut": 0.906,
+    "fin": 1.254
+   },
+   {
+    "mot": "j'ai",
+    "debut": 1.44,
+    "fin": 1.567
+   },
+   {
+    "mot": "remarqué",
+    "debut": 1.602,
+    "fin": 1.985
+   },
+   {
+    "mot": "un",
+    "debut": 2.02,
+    "fin": 2.078
+   },
+   {
+    "mot": "détail.",
+    "debut": 2.113,
+    "fin": 2.659
+   },
+   {
+    "mot": "Sur",
+    "debut": 2.902,
+    "fin": 3.111
+   },
+   {
+    "mot": "la",
+    "debut": 3.146,
+    "fin": 3.193
+   },
+   {
+    "mot": "maquette,",
+    "debut": 3.239,
+    "fin": 3.773
+   },
+   {
+    "mot": "les",
+    "debut": 3.982,
+    "fin": 4.075
+   },
+   {
+    "mot": "fenêtres",
+    "debut": 4.11,
+    "fin": 4.528
+   },
+   {
+    "mot": "de",
+    "debut": 4.551,
+    "fin": 4.609
    },
    {
     "mot": "ma",
-    "debut": 3.913,
-    "fin": 3.971
+    "debut": 4.644,
+    "fin": 4.714
    },
    {
-    "mot": "maison.",
-    "debut": 4.017,
-    "fin": 4.505
+    "mot": "maison",
+    "debut": 4.76,
+    "fin": 5.097
+   },
+   {
+    "mot": "étaient",
+    "debut": 5.178,
+    "fin": 5.48
+   },
+   {
+    "mot": "allumées.",
+    "debut": 5.608,
+    "fin": 6.177
    }
   ]
  },
