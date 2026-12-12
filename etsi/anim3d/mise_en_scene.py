@@ -66,6 +66,7 @@ class Stage:
         self.set_key = SET_ALIASES.get(scene.get("set", "classroom_real"), scene.get("set", "classroom_real"))
         self.G = SETS[self.set_key]
         self.rng = random.Random(seed)
+        self.spec = scene.get("spec") or {}
         self.pos: dict[str, tuple[float, float]] = {}
         self.seated: dict[str, bool] = {}
         self.slot: dict[str, str | None] = {}
@@ -162,6 +163,9 @@ class Stage:
         cuts = [a + (b - a) * i / n for i in range(n + 1)]
         return list(zip(cuts, cuts[1:]))
 
+    def tall(self, role):
+        return float(((self.spec.get("roles") or {}).get(role) or {}).get("tall") or 1.0)
+
     def others_present(self, *exclude):
         return [r for r in self.pos if r not in exclude]
 
@@ -219,11 +223,13 @@ class Stage:
                 sx, sz = self.pos[to_role] if self.seated.get(to_role) else self.pos[who]
                 sg = 1 if self.aisle_of(sx) >= sx else -1   # du côté de l'allée la plus proche : profil des deux
                 cpos = [round(mid[0] + sg * 1.9, 3), 1.5, round(mid[2] + 0.35, 3)]
-            else:
-                cpos = [round(mid[0] + px * 2.1, 3), 1.7, round(mid[2] + pz * 2.1, 3)]
+            else:   # un adulte (rôle "tall") est plus grand : on recule et on relève la visée, sinon sa tête sort du cadre
+                tall = max(self.tall(who), self.tall(to_role)); dd = 2.1 * (1 + 0.9 * (tall - 1))
+                cpos = [round(mid[0] + px * dd, 3), round(1.7 * (1 + 0.5 * (tall - 1)), 3), round(min(mid[2] + pz * dd, 4.05), 3)]   # jamais dans le mur du tableau (z 4.3)
+            look_y = 1.1 if sit else round(1.3 * (1 + 0.45 * (max(self.tall(who), self.tall(to_role)) - 1)), 3)
             self.add(s0, s1, "medium", [recv, giver], focus=1, camera="static",
                      cam_pos=cpos,
-                     cam_look=[mid[0], 1.1 if sit else 1.3, mid[2]], cam_fov=46, near_cull=1.0)
+                     cam_look=[mid[0], look_y, mid[2]], cam_fov=46, near_cull=1.0)
             self.holding[who] = None; self.holding[to_role] = obj
             rest = segs[1:]
             if rest:   # gros plan de l'objet dans la main qui l'a reçu, puis réaction
@@ -296,7 +302,7 @@ class Stage:
 
 def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
     """Renvoie une spec complète (base = champs globaux : real, exposure, badges…)."""
-    st = Stage(scene, seed)
+    st = Stage(scene, seed); st.spec = base or scene.get("spec") or {}
     shots = st.run(scene)
     spec = dict(base or {})
     spec.setdefault("W", 1920); spec.setdefault("H", 1080); spec.setdefault("engine", "3d"); spec.setdefault("look", "toi")
