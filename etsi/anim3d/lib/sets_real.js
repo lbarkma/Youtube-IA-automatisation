@@ -99,6 +99,22 @@ export const SETS_REAL = {
       for (const [x, y, ww, hh] of [[o.x, o.y, o.w + 0.08, 0.06], [o.x, o.y + o.h, o.w + 0.08, 0.06], [o.x - o.w / 2, o.y + o.h / 2, 0.06, o.h], [o.x + o.w / 2, o.y + o.h / 2, 0.06, o.h], [o.x, o.y + o.h / 2, 0.045, o.h], [o.x, o.y + o.h * 0.68, o.w, 0.04]])
         boxR(left, ww, hh, 0.1, f, [x, y, 0]);
       boxR(left, o.w + 0.2, 0.04, 0.28, plain('#d8d4cc', 0.5), [o.x, o.y - 0.02, 0.12]); }
+    // 12/12 habillage comme TOI : radiateurs sous les fenêtres, patères avec sacs et vestes, affiches, faux plafond à dalles
+    for (const o of WIN) { const rad = new THREE.Group(); rad.position.set(o.x, 0.18, 0.09); left.add(rad);
+      boxR(rad, o.w * 0.8, 0.55, 0.08, plain('#eef0f2', 0.45, 0.2), [0, 0.3, 0]);
+      for (let i = 0; i < 16; i++) boxR(rad, 0.035, 0.52, 0.1, plain('#dfe2e6', 0.5, 0.2), [-o.w * 0.38 + i * o.w * 0.76 / 15, 0.3, 0.01]);
+      boxR(rad, 0.05, 0.18, 0.05, plain('#c8ccd2', 0.4, 0.5), [o.w * 0.42, 0.06, 0]); }
+    { const rwl = new THREE.Group(); rwl.position.set(w / 2 - 0.01, 0, 0); rwl.rotation.y = -Math.PI / 2; g.add(rwl);   // mur de droite
+      boxR(rwl, 3.2, 0.08, 0.04, plain('#6a5a48', 0.6), [-1.6, 1.62, 0.02]);
+      const BAG = ['#3a3a6a', '#8a2a2a', '#2a5a4a', '#e8a030', '#6a3a8a', '#2a4a8a'], JK = ['#e8503a', '#2a3a5a', '#4aa86a', '#f2b230'], r2 = rng(21);
+      for (let i = 0; i < 8; i++) { const x = -3.0 + i * 0.4; boxR(rwl, 0.03, 0.03, 0.12, plain('#b8bcc4', 0.3, 0.8), [x, 1.6, 0.07]);
+        if (r2() < 0.55) boxR(rwl, 0.3, 0.4, 0.16, plain(BAG[Math.floor(r2() * BAG.length)], 0.8), [x, 1.33, 0.1], [0, 0, (r2() - 0.5) * 0.15]);   // sac à dos
+        else if (r2() < 0.8) boxR(rwl, 0.34, 0.7, 0.08, plain(JK[Math.floor(r2() * JK.length)], 0.85), [x, 1.22, 0.07], [0, 0, (r2() - 0.5) * 0.08]); }   // veste
+      [['map', -0.2, 1.7], ['sci', 0.6, 1.7], ['table', 1.5, 1.7]].forEach(([k, x, y], i) => plane(rwl, 0.56, 0.78, std(posterTex(k, i + 5)), [x, y, 0.012], [0, 0, (i - 1) * 0.02])); }
+    [['sci', -3.6, 1.7], ['table', -2.8, 1.75]].forEach(([k, x, y], i) => plane(back, 0.5, 0.7, std(posterTex(k, i + 9)), [x, y, 0.012]));
+    { const ceil = canvasTex(512, 512, (c, W, H) => { c.fillStyle = '#f4f3ee'; c.fillRect(0, 0, W, H); const r3 = rng(33); for (let i = 0; i < 2500; i++) { c.fillStyle = 'rgba(150,145,130,0.12)'; c.fillRect(r3() * W, r3() * H, 2, 2); }
+        c.strokeStyle = '#c9c6bc'; c.lineWidth = 6; c.strokeRect(0, 0, W, H); }, [w / 0.6, d / 0.6]);   // faux plafond à dalles de 60 cm (TOI)
+      plane(g, w, d, std(ceil, 0.95), [0, h - 0.002, 0], [Math.PI / 2, 0, 0]); }
     // dehors : arbres de la cour (vus par les fenêtres)
     const R = rng(5);
     [['island_tree_01', -9.5, -2.5], ['island_tree_01', -11, 3.2], ['island_tree_01', -12, -7]].forEach(([m, x, z]) => model(g, m, { pos: [x, -0.4, z], rotY: R() * 6, h: 7 + R() * 2, tint: '#ffb070' })   /* feuillage d'automne (TOI) */);
@@ -114,6 +130,9 @@ export const SETS_REAL = {
     model(front, 'wall_clock', { pos: [1.55, 2.62, 0.02], h: 0.36 });
     plane(front, 0.62, 0.44, std(timetableTex(), 0.9), [2.65, 1.75, 0.012]);   // emploi du temps à côté du tableau (TOI)
     plane(front, 0.34, 0.48, std(phonePosterTex(), 0.9), [3.55, 1.6, 0.012]);
+    [['map', -3.0, 1.75], ['sci', -3.75, 1.65]].forEach(([k, x, y], i) => plane(front, 0.55, 0.77, std(posterTex(k, i + 13)), [x, y, 0.012], [0, 0, (i - 0.5) * 0.04]));   // 12/12 mur du tableau habillé (TOI)
+    boxR(front, 0.9, 0.06, 0.25, plain('#8a6a48', 0.6), [3.1, 1.0, 0.13]); model(front, 'decorative_book_set_01', { pos: [3.0, 1.03, 0.13] });
+    { const wl = new THREE.PointLight('#ffe8c8', 1.4, 6, 1.4); wl.position.set(0, 2.5, 2.4); g.add(wl); }   // le mur du tableau n'est plus gris dans l'ombre
     { // porte de la salle (mur de droite, près du tableau) + plaque « Salle 112 »
       const dw = new THREE.Group(); dw.position.set(-w / 2 + 0.01, 0, 3.0); dw.rotation.y = Math.PI / 2;   /* 11/12 calibrage TOI : porte à droite du tableau vu de la classe */ g.add(dw);
       boxR(dw, 1.06, 2.16, 0.06, plain('#c9a27a', 0.6), [0, 1.08, 0.02]); boxR(dw, 1.18, 2.24, 0.04, plain('#8a8f98', 0.4, 0.5), [0, 1.12, 0.0]);
