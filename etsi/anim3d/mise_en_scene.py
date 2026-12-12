@@ -165,7 +165,7 @@ class Stage:
             if r not in have and len(chars) < 5:
                 chars = chars + [self.char(r, "fidget" if self.seated.get(r) else "idle", _cast=True, **({"face_to": main} if main and not self.seated.get(r) else {}))]
         s = {"start": round(start, 3), "end": round(end, 3), "bg": self.set_key, "framing": framing, "chars": chars, "focus": focus,
-             "camera": k.pop("camera", self.rng.choice(["dolly", "static", "pan_left", "pan_right", "zoom_in"]))}
+             "camera": k.pop("camera", None) or self.rng.choice(["dolly", "static", "pan_left", "pan_right", "zoom_in"])}
         s.update(k)
         self.shots.append(s)
 
@@ -176,6 +176,25 @@ class Stage:
             n += 1
         cuts = [a + (b - a) * i / n for i in range(n + 1)]
         return list(zip(cuts, cuts[1:]))
+
+    def seat_cam(self, role, kind):
+        """12/12 TOI : angles variés sur un élève assis (caméra posée, dans la même salle).
+        desk = au ras de la table devant lui (table et affaires au premier plan) ; profile = de côté depuis l'allée ;
+        high_back = plongée par-dessus l'épaule (on voit ses mains et sa table) ; low = contre-plongée sur un adulte debout."""
+        x, z = self.pos[role]
+        if kind == "desk":
+            sg = 1 if self.rng.random() < 0.5 else -1
+            return {"cam_pos": [round(x + sg * 0.3, 3), 0.95, round(z + 1.35, 3)], "cam_look": [x, 1.0, z], "cam_fov": 46, "near_cull": 0.9}
+        if kind == "profile":
+            ax = self.aisle_of(x); sg = 1 if ax >= x else -1
+            return {"cam_pos": [round(x + sg * 1.5, 3), 1.2, round(z + 0.2, 3)], "cam_look": [x, 1.08, z], "cam_fov": 40, "near_cull": 1.2}
+        if kind == "high_back":
+            sg = 1 if self.aisle_of(x) >= x else -1
+            return {"cam_pos": [round(x + sg * 0.55, 3), 1.95, round(z - 0.75, 3)], "cam_look": [x, 0.85, round(z + 0.25, 3)], "cam_fov": 46, "near_cull": 0.9}
+        if kind == "low":
+            t = self.tall(role); dz = -1 if z > 2.5 else 1
+            return {"cam_pos": [round(x + 0.5, 3), 0.75, round(z + dz * 1.9, 3)], "cam_look": [x, round(1.45 * t, 3), z], "cam_fov": 44, "near_cull": 1.0}
+        return {"angle": kind}
 
     def tall(self, role):
         return float(((self.spec.get("roles") or {}).get(role) or {}).get("tall") or 1.0)
@@ -292,7 +311,11 @@ class Stage:
                 L = listeners[(i // 2) % len(listeners)]
                 ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(LISTEN_STAND))
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
-                self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, angle=(["three_right", "three_left"][self.n_tight % 2]) if self.seated.get(L) else None)
+                if self.seated.get(L):   # 4 angles qui tournent : 3/4, ras de la table, 3/4 opposé, profil depuis l'allée
+                    kind = ["three_right", "desk", "three_left", "profile"][self.n_tight % 4]   # (plongée de dos essayée : carte vue de dos, mains cachées → écartée)
+                    self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(L, kind))
+                else:
+                    self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0)
                 self.n_tight += 1
                 continue
             a1 = self.speaker_action(who, do); a2 = self.speaker_action(who, do)
@@ -302,7 +325,13 @@ class Stage:
                 self.add(s0, s1, "over_shoulder", [sp, self.char(to_role, "idle" if not self.seated.get(to_role) else "fidget", face_to=who)], focus=0, camera="dolly")
             else:
                 fr = ["medium", "closeup"][self.n_tight % 2] if do not in ("shock",) else "extreme"   # TOI : très gros plan seulement sur un choc
-                self.add(s0, s1, fr, [sp], focus=0, angle=(["three_left", "three_right"][self.n_tight % 2]) if self.seated.get(who) else None)
+                if self.seated.get(who) and fr != "extreme":
+                    kind = ["three_left", "desk", "three_right", "profile"][self.n_tight % 4]
+                    self.add(s0, s1, fr, [sp], focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(who, kind))
+                elif not self.seated.get(who) and self.tall(who) > 1.05 and self.n_tight % 3 == 2 and fr != "extreme":   # adulte : contre-plongée de temps en temps
+                    self.add(s0, s1, "medium", [sp], focus=0, camera="static", **self.seat_cam(who, "low"))
+                else:
+                    self.add(s0, s1, fr, [sp], focus=0)
             self.n_tight += 1
 
     def run(self, scene: dict) -> list[dict]:
