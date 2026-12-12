@@ -77,12 +77,15 @@ SETS = {
 SET_ALIASES = {"classe_real": "classroom_real", "couloir_real": "hallway_real", "cour_real": "schoolyard_real",
                "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real"}
 
+FACE_NEXT = {"sly": "smug", "smug": "sly", "stern": "think", "angry": "stern", "nervous": "scared", "scared": "nervous", "sad": "tired",
+             "content": "smile", "smile": "grin", "think": "calm", "neutral": "think", "shock": "dazed", "laugh": "grin", "calm": "content",
+             "pained": "sad", "tired": "sad", "grin": "smile"}
 WALK_SPEED = 1.15   # m/s (marche posée, comme TOI)
 MIN_SHOT, MAX_SHOT = 1.2, 3.0
 
 # gestes : ce que fait l'orateur selon son état (assis / debout)
 TALK_STAND = ["talk", "present", "palms_low", "point", "shrug", "hold_pen", "pen_hip"]
-LISTEN_STAND = ["idle", "hips", "arms_crossed", "clasp", "hold_pen"]   # celui qui écoute debout ne reste pas les bras ballants
+LISTEN_STAND = ["idle", "hips", "arms_crossed", "clasp", "hold_pen", "fid_phone", "fid_strings", "fid_rub", "fid_pen", "fid_phone"]   # 12/12 TOI : les ados qui écoutent s'occupent les mains (téléphone, cordons, stylo)   # celui qui écoute debout ne reste pas les bras ballants
 TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug", "fid_pen", "fid_chin"]
 REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry", "scared": "scared", "smug": "fidget", "content": "fidget", "nervous": "nervous"}
 EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap"}
@@ -221,6 +224,12 @@ class Stage:
         if kind == "desk":
             sg = 1 if self.rng.random() < 0.5 else -1
             return {"cam_pos": [round(x + sg * 0.3, 3), 0.95, round(z + 1.35, 3)], "cam_look": [x, 1.0, z], "cam_fov": 46, "near_cull": 0.9}
+        if kind == "group":   # TOI : 2 élèves côte à côte (sa table), cadrés à la poitrine, au niveau des tables
+            ais = sorted(self.G.get("aisles") or [x - 0.8, x + 0.8])
+            lo = max([a for a in ais if a <= x] or [x - 0.8]); hi = min([a for a in ais if a > x] or [x + 0.8])
+            pc = (lo + hi) / 2 if hi - lo < 2.5 else x
+            sg = 1 if self.rng.random() < 0.5 else -1
+            return {"cam_pos": [round(pc + sg * 0.3, 3), 1.12, round(z + 1.7, 3)], "cam_look": [round(pc, 3), 0.98, z], "cam_fov": 44, "near_cull": 1.1}
         if kind == "profile":
             ax = self.aisle_of(x); sg = 1 if ax >= x else -1
             return {"cam_pos": [round(x + sg * 1.5, 3), 1.2, round(z + 0.2, 3)], "cam_look": [x, 1.08, z], "cam_fov": 40, "near_cull": 1.2}
@@ -246,7 +255,7 @@ class Stage:
             ox, oz = self.pos[other]; px, pz = -dz, dx
             cx = min(max(ox + dx * 1.0 + px * 1.0, bd[0]), bd[1]); cz = min(max(oz + dz * 1.0 + pz * 1.0, bd[2]), bd[3])   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
-        dist = {"medium": 1.9, "closeup": 1.25, "extreme": 0.95}.get(framing, 1.9)
+        dist = {"medium": 1.5, "closeup": 1.05, "extreme": 0.85}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         best = None
         def hidden(cx, cz):   # un autre perso de la scène entre la caméra et le sujet ?
             sx, sz = x - cx, z - cz; L2 = sx * sx + sz * sz or 1
@@ -292,7 +301,7 @@ class Stage:
                 if face:
                     ch["face_to"] = face
                 cs = [ch] + ([self.char(face, "idle" if not self.seated.get(face) else "fidget", _cast=True)] if face else [])
-                if off >= dur - 0.1 and face and i > 0 and self.set_key != "classroom_real":   # déjà arrivé : plan à deux serré (pas un 2e plan large où on le perd)
+                if off >= dur - 0.1 and i > 0 and self.set_key != "classroom_real":   # déjà arrivé : plan à deux serré (pas un 2e plan large où on le perd)
                     self.pos[who] = tuple(keys[-1][1])
                     ch.pop("path", None); ch["xz"] = [round(v, 3) for v in keys[-1][1]]   # immobile à l'arrivée : position fixe (sinon mise au point perdue)
                     self.add(s0, s1, "closeup", cs, focus=0)
@@ -392,10 +401,10 @@ class Stage:
                 continue
             if i % 2 == 1 and listeners:   # réaction de celui qui écoute
                 L = listeners[(i // 2) % len(listeners)]
-                ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(LISTEN_STAND))
+                ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(LISTEN_STAND[:5] if self.tall(L) > 1.05 else LISTEN_STAND))
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
                 if self.seated.get(L):   # 4 angles qui tournent : 3/4, ras de la table, 3/4 opposé, profil depuis l'allée
-                    kind = ["three_right", "desk", "three_left", "profile"][self.n_tight % 4]   # (plongée de dos essayée : carte vue de dos, mains cachées → écartée)
+                    kind = ["group", "desk", "three_left", "group", "profile"][self.n_tight % 5]   # (plongée de dos essayée : carte vue de dos, mains cachées → écartée)
                     if kind == "profile":
                         cs[0].pop("face_to", None)   # vu de côté : s'il se tournait vers l'autre, on verrait son dos
                     self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(L, kind))
@@ -411,7 +420,7 @@ class Stage:
             else:
                 fr = ["medium", "closeup"][self.n_tight % 2] if do not in ("shock",) or i > 0 else "extreme"   # TOI : très gros plan seulement sur un choc
                 if self.seated.get(who) and fr != "extreme":
-                    kind = ["three_left", "desk", "three_right", "profile"][self.n_tight % 4]
+                    kind = ["group", "three_left", "desk", "group", "profile"][self.n_tight % 5]
                     self.add(s0, s1, fr, [sp], focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(who, kind))
                 elif not self.seated.get(who) and self.tall(who) > 1.05 and self.n_tight % 3 == 2 and fr != "extreme":   # adulte : contre-plongée de temps en temps
                     self.add(s0, s1, "medium", [sp], focus=0, camera="static", **self.seat_cam(who, "low"))
@@ -422,6 +431,13 @@ class Stage:
     def run(self, scene: dict) -> list[dict]:
         for i, bt in enumerate(sorted(scene["beats"], key=lambda x: x["start"])):
             self.beat(bt, i == 0)
+        for s in self.shots:   # 12/12 TOI : le visage change pendant le plan (l'expression évolue : malin → sûr de lui, inquiet → peur…)
+            d = s["end"] - s["start"]
+            for c in s.get("chars", []):
+                e = c.get("expr")
+                if c.get("_cast") or not e or c.get("faces") or d < 1.3 or e not in FACE_NEXT:
+                    continue
+                c["faces"] = [[0, e], [round(d * self.rng.uniform(0.45, 0.65), 2), FACE_NEXT[e]]]
         for s in self.shots:   # angle None = laisser le moteur choisir
             if s.get("angle") is None:
                 s.pop("angle", None)

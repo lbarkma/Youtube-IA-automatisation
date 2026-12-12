@@ -79,7 +79,17 @@
       3.75
      ],
      "expr": "sly",
-     "yaw_deg": 180
+     "yaw_deg": 180,
+     "faces": [
+      [
+       0,
+       "sly"
+      ],
+      [
+       0.81,
+       "smug"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -122,7 +132,17 @@
      "action": "fidget",
      "pos": "center",
      "expr": "neutral",
-     "face_to": "prof"
+     "face_to": "prof",
+     "faces": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.82,
+       "think"
+      ]
+     ]
     },
     {
      "role": "prof",
@@ -148,8 +168,19 @@
     }
    ],
    "focus": 0,
-   "camera": "static",
-   "angle": "three_right"
+   "camera": "pan_right",
+   "cam_pos": [
+    -1.15,
+    1.12,
+    3.35
+   ],
+   "cam_look": [
+    -0.85,
+    0.98,
+    1.65
+   ],
+   "cam_fov": 44,
+   "near_cull": 1.1
   },
   {
    "start": 3.5,
@@ -187,7 +218,7 @@
     }
    ],
    "focus": 0,
-   "camera": "pan_right"
+   "camera": "dolly"
   },
   {
    "start": 4.75,
@@ -225,7 +256,7 @@
     }
    ],
    "focus": 0,
-   "camera": "dolly"
+   "camera": "zoom_in"
   },
   {
    "start": 6.0,
@@ -235,18 +266,28 @@
    "chars": [
     {
      "role": "theo",
-     "action": "fid_pen",
+     "action": "sit_talk",
      "pos": "right",
      "expr": "smug",
      "face_to": "hero",
      "seq": [
       [
        0,
-       "fid_pen"
+       "sit_talk"
       ],
       [
        0.88,
-       "sit_talk"
+       "fid_tap"
+      ]
+     ],
+     "faces": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       0.94,
+       "sly"
       ]
      ]
     },
@@ -274,19 +315,19 @@
     }
    ],
    "focus": 0,
-   "camera": "static",
+   "camera": "zoom_in",
    "cam_pos": [
-    -1.1,
-    1.2,
-    1.85
+    0.55,
+    1.12,
+    3.35
    ],
    "cam_look": [
-    0.4,
-    1.08,
+    0.85,
+    0.98,
     1.65
    ],
-   "cam_fov": 40,
-   "near_cull": 1.2
+   "cam_fov": 44,
+   "near_cull": 1.1
   },
   {
    "start": 7.75,
@@ -299,7 +340,16 @@
      "action": "nervous",
      "pos": "center",
      "expr": "nervous",
-     "face_to": "theo"
+     "faces": [
+      [
+       0,
+       "nervous"
+      ],
+      [
+       1.08,
+       "scared"
+      ]
+     ]
     },
     {
      "role": "prof",
@@ -325,8 +375,19 @@
     }
    ],
    "focus": 0,
-   "camera": "pan_left",
-   "angle": "three_right"
+   "camera": "static",
+   "cam_pos": [
+    1.1,
+    1.2,
+    1.85
+   ],
+   "cam_look": [
+    -0.4,
+    1.08,
+    1.65
+   ],
+   "cam_fov": 40,
+   "near_cull": 1.2
   },
   {
    "start": 9.5,
@@ -364,19 +425,19 @@
     }
    ],
    "focus": 0,
-   "camera": "static",
+   "camera": "dolly",
    "cam_pos": [
-    -1.5,
-    0.95,
-    3.0
+    -0.55,
+    1.12,
+    3.35
    ],
    "cam_look": [
-    -1.2,
-    1.0,
+    -0.85,
+    0.98,
     1.65
    ],
-   "cam_fov": 46,
-   "near_cull": 0.9
+   "cam_fov": 44,
+   "near_cull": 1.1
   },
   {
    "start": 10.75,
@@ -386,7 +447,7 @@
    "chars": [
     {
      "role": "prof",
-     "action": "hold_pen",
+     "action": "clasp",
      "xz": [
       0.5,
       3.75
@@ -414,7 +475,7 @@
     }
    ],
    "focus": 0,
-   "camera": "static"
+   "camera": "pan_right"
   },
   {
    "start": 12.0,
@@ -429,7 +490,17 @@
       -0.5,
       2.0
      ],
-     "expr": "nervous"
+     "expr": "nervous",
+     "faces": [
+      [
+       0,
+       "nervous"
+      ],
+      [
+       1.07,
+       "scared"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -470,13 +541,23 @@
    "chars": [
     {
      "role": "lea",
-     "action": "arms_crossed",
+     "action": "fid_phone",
      "xz": [
       0.5,
       1.6
      ],
      "expr": "sly",
-     "face_to": "hero"
+     "face_to": "hero",
+     "faces": [
+      [
+       0,
+       "sly"
+      ],
+      [
+       0.96,
+       "smug"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -502,9 +583,9 @@
    "focus": 0,
    "camera": "pan_right",
    "cam_pos": [
-    -1.35,
+    -0.96,
     1.46,
-    1.166
+    1.258
    ],
    "cam_look": [
     0.5,
@@ -528,7 +609,17 @@
       1.6
      ],
      "expr": "sly",
-     "face_to": "hero"
+     "face_to": "hero",
+     "faces": [
+      [
+       0,
+       "sly"
+      ],
+      [
+       0.8,
+       "smug"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -554,9 +645,9 @@
    "focus": 0,
    "camera": "dolly",
    "cam_pos": [
-    -0.717,
+    -0.522,
     1.46,
-    1.315
+    1.36
    ],
    "cam_look": [
     0.5,
@@ -580,7 +671,17 @@
       2.0
      ],
      "expr": "shock",
-     "face_to": "lea"
+     "face_to": "lea",
+     "faces": [
+      [
+       0,
+       "shock"
+      ],
+      [
+       0.68,
+       "dazed"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -606,9 +707,9 @@
    "focus": 0,
    "camera": "static",
    "cam_pos": [
-    1.35,
+    0.96,
     1.46,
-    2.434
+    2.342
    ],
    "cam_look": [
     -0.5,
@@ -644,7 +745,17 @@
       ]
      ],
      "expr": "angry",
-     "face_to": "hero"
+     "face_to": "hero",
+     "faces": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       0.82,
+       "stern"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -694,6 +805,16 @@
      "xz": [
       -0.818,
       1.321
+     ],
+     "faces": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       0.79,
+       "stern"
+      ]
      ]
     },
     {
@@ -719,9 +840,9 @@
    "focus": 0,
    "camera": "static",
    "cam_pos": [
-    -1.344,
+    -1.26,
     1.46,
-    2.455
+    2.273
    ],
    "cam_look": [
     -0.818,
@@ -789,6 +910,16 @@
         "right": "coin"
        }
       ]
+     ],
+     "faces": [
+      [
+       0,
+       "content"
+      ],
+      [
+       0.99,
+       "smile"
+      ]
      ]
     },
     {
@@ -842,6 +973,16 @@
         "right": null
        }
       ]
+     ],
+     "faces": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       1.1,
+       "stern"
+      ]
      ]
     },
     {
@@ -887,7 +1028,17 @@
      "hold": {
       "right": "coin"
      },
-     "face_to": "theo"
+     "face_to": "theo",
+     "faces": [
+      [
+       0,
+       "content"
+      ],
+      [
+       0.93,
+       "smile"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -913,9 +1064,9 @@
    "focus": 0,
    "camera": "zoom_in",
    "cam_pos": [
-    0.026,
+    -0.058,
     1.46,
-    0.866
+    1.048
    ],
    "cam_look": [
     -0.5,
@@ -935,7 +1086,17 @@
      "role": "lea",
      "action": "shrug",
      "pos": "caf_b",
-     "expr": "sly"
+     "expr": "sly",
+     "faces": [
+      [
+       0,
+       "sly"
+      ],
+      [
+       0.96,
+       "smug"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -973,7 +1134,17 @@
      "action": "nervous",
      "pos": "caf_a",
      "expr": "nervous",
-     "face_to": "lea"
+     "face_to": "lea",
+     "faces": [
+      [
+       0,
+       "nervous"
+      ],
+      [
+       1.1,
+       "scared"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -989,19 +1160,19 @@
     }
    ],
    "focus": 0,
-   "camera": "zoom_in",
+   "camera": "pan_left",
    "cam_pos": [
-    -1.09,
+    -0.3,
     1.12,
-    4.276
+    4.42
    ],
    "cam_look": [
     0.0,
-    0.8,
+    0.98,
     2.72
    ],
-   "cam_fov": 42,
-   "near_cull": 0.8
+   "cam_fov": 44,
+   "near_cull": 1.1
   },
   {
    "start": 28.5,
@@ -1013,7 +1184,17 @@
      "role": "hero",
      "action": "think",
      "pos": "caf_a",
-     "expr": "calm"
+     "expr": "calm",
+     "faces": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       0.7,
+       "content"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -1031,17 +1212,17 @@
    "focus": 0,
    "camera": "static",
    "cam_pos": [
-    0.3,
-    0.95,
-    4.07
+    -0.602,
+    1.12,
+    3.58
    ],
    "cam_look": [
     0.0,
-    1.0,
+    1.04,
     2.72
    ],
-   "cam_fov": 46,
-   "near_cull": 0.9
+   "cam_fov": 36,
+   "near_cull": 0.8
   },
   {
    "start": 30.0,
@@ -1056,7 +1237,17 @@
      "expr": "calm",
      "hold": {
       "right": "phone"
-     }
+     },
+     "faces": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       0.84,
+       "content"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -1074,9 +1265,9 @@
    "focus": 0,
    "camera": "zoom_in",
    "cam_pos": [
-    -0.717,
+    -0.602,
     1.12,
-    3.744
+    3.58
    ],
    "cam_look": [
     0.0,
@@ -1097,7 +1288,17 @@
      "action": "laugh",
      "pos": "caf_c",
      "expr": "laugh",
-     "face_to": "hero"
+     "face_to": "hero",
+     "faces": [
+      [
+       0,
+       "laugh"
+      ],
+      [
+       1.0,
+       "grin"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -1115,17 +1316,17 @@
    "focus": 0,
    "camera": "static",
    "cam_pos": [
-    -0.29,
-    1.12,
-    4.276
+    1.1,
+    0.95,
+    4.07
    ],
    "cam_look": [
     0.8,
-    0.8,
+    1.0,
     2.72
    ],
-   "cam_fov": 42,
-   "near_cull": 0.8
+   "cam_fov": 46,
+   "near_cull": 0.9
   },
   {
    "start": 33.25,
@@ -1137,7 +1338,18 @@
      "role": "hero",
      "action": "fidget",
      "pos": "caf_a",
-     "expr": "neutral"
+     "expr": "neutral",
+     "face_to": "theo",
+     "faces": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.8,
+       "think"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -1153,19 +1365,19 @@
     }
    ],
    "focus": 0,
-   "camera": "static",
+   "camera": "pan_left",
    "cam_pos": [
-    -1.5,
-    1.2,
-    2.92
+    -0.3,
+    1.12,
+    4.42
    ],
    "cam_look": [
     0.0,
-    1.08,
+    0.98,
     2.72
    ],
-   "cam_fov": 40,
-   "near_cull": 1.2
+   "cam_fov": 44,
+   "near_cull": 1.1
   },
   {
    "start": 35.0,
@@ -1180,7 +1392,17 @@
       -0.6,
       0.6
      ],
-     "expr": "nervous"
+     "expr": "nervous",
+     "faces": [
+      [
+       0,
+       "nervous"
+      ],
+      [
+       0.95,
+       "scared"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -1219,7 +1441,17 @@
       0.3
      ],
      "expr": "sad",
-     "face_to": "hero"
+     "face_to": "hero",
+     "faces": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       0.96,
+       "tired"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -1235,9 +1467,9 @@
    "focus": 0,
    "camera": "dolly",
    "cam_pos": [
-    -1.174,
+    -0.801,
     1.46,
-    -0.38
+    -0.237
    ],
    "cam_look": [
     0.6,
@@ -1261,7 +1493,17 @@
       0.3
      ],
      "expr": "sad",
-     "face_to": "hero"
+     "face_to": "hero",
+     "faces": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       0.88,
+       "tired"
+      ]
+     ]
     },
     {
      "role": "hero",
@@ -1302,7 +1544,17 @@
       0.6
      ],
      "expr": "shock",
-     "face_to": "lea"
+     "face_to": "lea",
+     "faces": [
+      [
+       0,
+       "shock"
+      ],
+      [
+       1.07,
+       "dazed"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -1318,9 +1570,9 @@
    "focus": 0,
    "camera": "static",
    "cam_pos": [
-    1.174,
+    0.801,
     1.46,
-    1.28
+    1.137
    ],
    "cam_look": [
     -0.6,
@@ -1355,7 +1607,17 @@
        ]
       ]
      ],
-     "expr": "sad"
+     "expr": "sad",
+     "faces": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       0.69,
+       "tired"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -1407,7 +1669,17 @@
        ]
       ]
      ],
-     "expr": "sad"
+     "expr": "sad",
+     "faces": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       0.82,
+       "tired"
+      ]
+     ]
     },
     {
      "role": "lea",
@@ -1444,7 +1716,17 @@
      "role": "hero",
      "action": "think",
      "pos": "desk_chair",
-     "expr": "calm"
+     "expr": "calm",
+     "faces": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       0.98,
+       "content"
+      ]
+     ]
     }
    ],
    "focus": 0,
@@ -1471,23 +1753,33 @@
      "role": "hero",
      "action": "think",
      "pos": "desk_chair",
-     "expr": "calm"
+     "expr": "calm",
+     "faces": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       1.22,
+       "content"
+      ]
+     ]
     }
    ],
    "focus": 0,
-   "camera": "pan_right",
+   "camera": "zoom_in",
    "cam_pos": [
-    -0.09,
+    1.2,
     1.12,
-    0.556
+    0.7
    ],
    "cam_look": [
-    1.0,
-    0.8,
+    0.9,
+    0.98,
     -1.0
    ],
-   "cam_fov": 42,
-   "near_cull": 0.8
+   "cam_fov": 44,
+   "near_cull": 1.1
   },
   {
    "start": 49.0,
@@ -1514,7 +1806,17 @@
        ]
       ]
      ],
-     "expr": "sad"
+     "expr": "sad",
+     "faces": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       1.09,
+       "tired"
+      ]
+     ]
     }
    ],
    "focus": 0,
@@ -1535,36 +1837,42 @@
    "start": 51.0,
    "end": 53.0,
    "bg": "teen_bedroom_real",
-   "framing": "wide",
+   "framing": "closeup",
    "chars": [
     {
      "role": "hero",
      "action": "idle",
-     "path": [
-      [
-       0.0,
-       [
-        -0.95,
-        -0.1
-       ]
-      ]
+     "expr": "sad",
+     "xz": [
+      -0.95,
+      -0.1
      ],
-     "expr": "sad"
+     "faces": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       1.15,
+       "tired"
+      ]
+     ]
     }
    ],
    "focus": 0,
-   "camera": "static",
+   "camera": "pan_right",
    "cam_pos": [
-    -1.95,
-    1.75,
-    1.9
+    -1.552,
+    1.46,
+    0.76
    ],
    "cam_look": [
-    0.6,
-    1.0,
-    -1.2
+    -0.95,
+    1.38,
+    -0.1
    ],
-   "cam_fov": 66
+   "cam_fov": 36,
+   "near_cull": 0.8
   },
   {
    "start": 53.0,
@@ -1579,15 +1887,25 @@
       -0.95,
       -0.1
      ],
-     "expr": "shock"
+     "expr": "shock",
+     "faces": [
+      [
+       0,
+       "shock"
+      ],
+      [
+       1.14,
+       "dazed"
+      ]
+     ]
     }
    ],
    "focus": 0,
-   "camera": "zoom_in",
+   "camera": "pan_right",
    "cam_pos": [
-    -1.495,
+    -1.438,
     1.46,
-    0.678
+    0.596
    ],
    "cam_look": [
     -0.95,
@@ -1610,15 +1928,25 @@
       -0.95,
       -0.1
      ],
-     "expr": "shock"
+     "expr": "shock",
+     "faces": [
+      [
+       0,
+       "shock"
+      ],
+      [
+       1.26,
+       "dazed"
+      ]
+     ]
     }
    ],
    "focus": 0,
-   "camera": "pan_right",
+   "camera": "zoom_in",
    "cam_pos": [
-    -2.04,
+    -1.81,
     1.46,
-    1.456
+    1.129
    ],
    "cam_look": [
     -0.95,
@@ -1641,15 +1969,25 @@
       -0.95,
       -0.1
      ],
-     "expr": "shock"
+     "expr": "shock",
+     "faces": [
+      [
+       0,
+       "shock"
+      ],
+      [
+       1.12,
+       "dazed"
+      ]
+     ]
     }
    ],
    "focus": 0,
-   "camera": "pan_right",
+   "camera": "zoom_in",
    "cam_pos": [
-    -1.667,
+    -1.552,
     1.46,
-    0.924
+    0.76
    ],
    "cam_look": [
     -0.95,
