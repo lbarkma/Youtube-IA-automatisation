@@ -158,14 +158,26 @@ short_scenes de 1 à 3 phrases chacune. C'est une vidéo COMPLÈTE et autonome, 
   d'une seconde et demie à l'oral, aucun mot avant), pendant que l'image bouge déjà ;
 - L'IMAGE 1 EST DE L'ACTION, JAMAIS UN CARTON : le premier plan bouge déjà (pas de `big`, pas de `label`, pas de fond
   noir dans les 2 premières short_scenes) ; le titre « Et si… » est incrusté automatiquement par-dessus ;
+- RÈGLE DES 20 000 VUES (Bryan, 11/12, obligatoire ; nos Shorts à plus de 20 000 vues font tous ça) :
+  · CHOC DÈS LA 1re SECONDE : la phrase qui suit la question montre tout de suite le pouvoir en action de façon
+    spectaculaire, ou un danger avec une heure précise. Jamais un réveil banal, une routine, une heure seule ou
+    un plan vide au début (« Ton réveil sonne… » = interdit ; « Ta mère hurle. Tu claques des doigts. Silence
+    total. » = bien) ;
+  · IMAGE FORTE AVANT 3 SECONDES : un des 3 premiers plans montre une image qu'on n'a jamais vue (une tasse qui
+    flotte, un chat figé en plein saut, un cœur plat) ;
+  · ÇA BOUGE TOUT DE SUITE : la 1re short_scene a 3 ou 4 plans courts (un toutes les 0,5 à 1 seconde, 2 à 4 mots
+    de `says` chacun, exception à la règle des 3 à 6 mots), jamais le même plan fixe plus d'une seconde et demie au début ;
+  · ÇA MONTE toutes les 10 secondes environ (pouvoir plus fort, enjeu plus gros), avec un retournement avant la fin ;
+  · TEST : quelqu'un qui n'a jamais vu la chaîne regarde les 3 premières secondes sans le son. S'il ne comprend
+    pas l'idée ET le pouvoir ou le danger, réécris le début ;
 - un COMPTEUR VISIBLE qui monte pendant toute la vidéo dans le `tag` de chaque plan (heure « 7h02 » → « 23h59 »,
   « JOUR 1 » → « JOUR 30 », pensées entendues, euros gagnés…) : on reste pour voir où il s'arrête ;
 - une vraie histoire vécue par « tu » (toi + ton pouvoir, ou toi + ta crush) : situations du quotidien, montée en
   puissance, rebondissement ; un gag ou une surprise toutes les 5 à 8 secondes, moins d'explications, plus de chutes ;
-- FIN = un choix à commenter (« Tu prendrais ce pouvoir ? OUI ou NON ? »), et la dernière phrase se raccroche à la
+- FIN = un choix à deux options à commenter (« Tu prendrais ce pouvoir ? OUI ou NON ? », ou « A : … B : … »), et la dernière phrase se raccroche à la
   première pour que le Short BOUCLE (le dernier plan ressemble au premier). Jamais « abonne-toi pour la partie 2 »
   si cette partie 2 n'existe pas.
-Chaque short_scene a 1 à 3 shots (un toutes les ~{short_shot_seconds} secondes), soit environ {short_shots} plans au total.
+Chaque short_scene a 1 à 3 shots (la 1re en a 3 ou 4 très courts ; ensuite un toutes les ~{short_shot_seconds} secondes), soit environ {short_shots} plans au total.
 
 VOIX DES PERSONNAGES : le narrateur et « tu » (le héros) ont la voix principale. Quand UN AUTRE personnage parle,
 écris sa réplique entre guillemets avec une balise de voix juste après « : « [F] … » fille ou ado, « [FA] … » femme
@@ -236,6 +248,16 @@ short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a 
   first 2 short_scenes); the "What if…" title is overlaid on top automatically. Good openings: a before/after,
   a flash-forward of the craziest moment, or a funny line of dialogue mid-action. The first sentence still asks
   "What if you…?" in under 2 seconds, while the scene plays;
+- THE 20,000-VIEW RULE (Bryan, 11/12, mandatory; all our Shorts above 20,000 views do this):
+  · SHOCK IN THE FIRST SECOND: the sentence after the question shows the power in action in a spectacular way, or a
+    danger with an exact time. Never a plain wake-up, a routine, a time alone or an empty shot at the start;
+  · A STRONG IMAGE BEFORE 3 SECONDS: one of the first 3 shots shows something never seen (a floating mug, a cat
+    frozen mid-jump, a flat heart line);
+  · IT MOVES RIGHT AWAY: the first short_scene has 3 or 4 short shots (one every 0.5 to 1 second, 2 to 4 words of
+    `says` each, exception to the 3-to-6-word rule), never the same still shot for more than 1.5 seconds at the start;
+  · ESCALATION about every 10 seconds (stronger power, bigger stakes), with a twist before the end;
+  · TEST: someone who never saw the channel watches the first 3 seconds with no sound. If they don't get the idea
+    AND the power or the danger, rewrite the opening;
 - a VISIBLE COUNTER that climbs through the whole video in the `tag` of every shot (time "7:02 AM" → "11:59 PM",
   "DAY 1" → "DAY 30", thoughts heard, dollars earned, speed…): viewers stay to see where it stops;
 - a real story lived by "you": everyday situations, escalation, a twist; a gag or a surprise every 5 to 8 seconds,
@@ -243,7 +265,7 @@ short_scenes of 1 to 3 sentences each. It is a COMPLETE standalone video, not a 
 - ENDING = a choice to comment ("Would you take this power? YES or NO?"), and the last sentence links back into
   the first one so the Short LOOPS (the last shot looks like the first). Never "follow for part two" unless a
   part two already exists.
-Each short_scene has 1 to 3 shots (one every ~{short_shot_seconds} seconds), about {short_shots} shots in total.
+Each short_scene has 1 to 3 shots (the first one has 3 or 4 very short ones; then one every ~{short_shot_seconds} seconds), about {short_shots} shots in total.
 
 CHARACTER VOICES: the narrator and "you" (the hero) use the main voice. When ANOTHER character speaks, write the line
 in « » with a voice tag right after «: « [F] … » girl or teen, « [FA] … » adult woman, « [G] … » boy or teen,

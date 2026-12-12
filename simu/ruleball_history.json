@@ -371,6 +371,113 @@
    "seed": 3,
    "video_id": "bkVRL6f-GmQ",
    "title": "Would You Rather... (Hardest Choices) 🤔"
+  },
+  {
+   "ep": 31,
+   "date": "2026-12-10",
+   "slot": 0,
+   "format": "guess",
+   "rule": "guess",
+   "seed": 4,
+   "video_id": "o3EczoURUPM",
+   "title": "Name The Country Before Time Runs Out ⏱️",
+   "answers": [
+    "Canada",
+    "Sweden",
+    "Nigeria",
+    "Iraq",
+    "Belarus"
+   ]
+  },
+  {
+   "ep": 32,
+   "date": "2026-12-10",
+   "slot": 1,
+   "format": "higherlower",
+   "rule": "higherlower",
+   "seed": 4,
+   "video_id": "EqDRrANj5xo",
+   "title": "Higher Or Lower? Most People Fail Round 4"
+  },
+  {
+   "ep": 33,
+   "date": "2026-12-10",
+   "slot": 2,
+   "format": "wouldrather",
+   "rule": "wouldrather",
+   "seed": 4,
+   "video_id": "N-SZC3h_r5c",
+   "title": "5 Impossible Would You Rather Questions"
+  },
+  {
+   "ep": 34,
+   "date": "2026-12-10",
+   "slot": 3,
+   "format": "spotdiff",
+   "rule": "spotdiff",
+   "seed": 4,
+   "video_id": "wx87ksQT5r8",
+   "title": "Find The Differences... If You Can 👀"
+  },
+  {
+   "ep": 35,
+   "date": "2026-12-11",
+   "slot": 0,
+   "format": "survive",
+   "rule": "survive",
+   "seed": 1,
+   "video_id": "VBJSQFENbps",
+   "title": "Only 1% Survive All 5 😬"
+  },
+  {
+   "ep": 36,
+   "date": "2026-12-11",
+   "slot": 1,
+   "format": "sms",
+   "rule": "sms",
+   "seed": 1,
+   "video_id": "IaCfa3Ilfpo",
+   "title": "He Texted The Wrong Number (Wait For It)"
+  },
+  {
+   "ep": 37,
+   "date": "2026-12-11",
+   "slot": 2,
+   "format": "satisfying",
+   "rule": "satisfying",
+   "seed": 1,
+   "video_id": "LsWBYZ4CXpA",
+   "title": "105 Rainbow Dominos 🌈"
+  },
+  {
+   "ep": 38,
+   "date": "2026-12-11",
+   "slot": 3,
+   "format": "stickman",
+   "rule": "stickman",
+   "seed": 1,
+   "video_id": "DWpewCxvu34",
+   "title": "Day 4 Without Sleep Is Terrifying"
+  },
+  {
+   "ep": 39,
+   "date": "2026-12-12",
+   "slot": 0,
+   "format": "sms",
+   "rule": "sms",
+   "seed": 2,
+   "video_id": "9vHwsLx_-Qg",
+   "title": "My Boss Messed With The Wrong Employee"
+  },
+  {
+   "ep": 40,
+   "date": "2026-12-12",
+   "slot": 1,
+   "format": "satisfying",
+   "rule": "satisfying",
+   "seed": 2,
+   "video_id": "9xTdmEDpPUA",
+   "title": "This Is Oddly Satisfying 😌"
   }
  ]
 }

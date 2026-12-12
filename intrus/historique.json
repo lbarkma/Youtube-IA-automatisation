@@ -239,6 +239,134 @@
     "candy cane",
     "snowman"
    ]
+  },
+  {
+   "ep": 17,
+   "date": "2026-12-10",
+   "slot": 11,
+   "seed": 17007,
+   "video_id": "O5MbKscb-oQ",
+   "title": "Level 5 Is Impossible! Find The Odd One Out #17",
+   "theme": "",
+   "objects": [
+    "star",
+    "apple",
+    "umbrella",
+    "house",
+    "clock"
+   ]
+  },
+  {
+   "ep": 18,
+   "date": "2026-12-10",
+   "slot": 14,
+   "seed": 18007,
+   "video_id": "jqRpxEvppGk",
+   "title": "Can You Find It Before Me? ✏️ Odd One Out Puzzle Book #18",
+   "theme": "cahier",
+   "objects": [
+    "rocket",
+    "clock",
+    "cat",
+    "house",
+    "apple"
+   ]
+  },
+  {
+   "ep": 19,
+   "date": "2026-12-10",
+   "slot": 17,
+   "seed": 19007,
+   "video_id": "JyCE6iERvDo",
+   "title": "Christmas Edition! Find The Odd One Out 🎄 Level 5 Is Impossible #19",
+   "theme": "noel",
+   "objects": [
+    "gift",
+    "bauble",
+    "candy cane",
+    "tree",
+    "snowman"
+   ]
+  },
+  {
+   "ep": 20,
+   "date": "2026-12-11",
+   "slot": 11,
+   "seed": 20007,
+   "video_id": "F3tzpRREsOA",
+   "title": "Can You Spot The Odd One? Level 5 Is Impossible #20",
+   "theme": "",
+   "objects": [
+    "fish",
+    "smiley",
+    "cat",
+    "mushroom",
+    "cupcake"
+   ]
+  },
+  {
+   "ep": 21,
+   "date": "2026-12-11",
+   "slot": 14,
+   "seed": 21007,
+   "video_id": "iaIgAOX4C-U",
+   "title": "Level 5 Is Impossible! Find The Odd One Out #21",
+   "theme": "",
+   "objects": [
+    "umbrella",
+    "star",
+    "house",
+    "rocket",
+    "apple"
+   ]
+  },
+  {
+   "ep": 22,
+   "date": "2026-12-11",
+   "slot": 17,
+   "seed": 22007,
+   "video_id": "WuBHbVxCgAo",
+   "title": "Only 1% Reach Level 5! Find The Odd One #22",
+   "theme": "",
+   "objects": [
+    "clock",
+    "smiley",
+    "cupcake",
+    "cat",
+    "fish"
+   ]
+  },
+  {
+   "ep": 23,
+   "date": "2026-12-12",
+   "slot": 11,
+   "seed": 23007,
+   "video_id": "YBJt9VM1R9g",
+   "title": "Can You Beat Level 5? Find The Odd One #23",
+   "theme": "",
+   "objects": [
+    "mushroom",
+    "apple",
+    "rocket",
+    "star",
+    "umbrella"
+   ]
+  },
+  {
+   "ep": 24,
+   "date": "2026-12-12",
+   "slot": 14,
+   "seed": 24007,
+   "video_id": "Sr5Gfy273co",
+   "title": "Can You Spot The Odd One? Level 5 Is Impossible #24",
+   "theme": "",
+   "objects": [
+    "cupcake",
+    "clock",
+    "cat",
+    "smiley",
+    "fish"
+   ]
   }
  ]
 }
