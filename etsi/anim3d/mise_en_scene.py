@@ -61,6 +61,20 @@ def _d(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
 
+def _path_from(keys, off):
+    """Clés [t, [x, z]] décalées de off s : la position à l'instant off devient la 1re clé (jamais deux clés à t=0)."""
+    if off <= 0:
+        return keys
+    out = []
+    for (t0, p0), (t1, p1) in zip(keys, keys[1:]):
+        if t0 <= off < t1:
+            u = (off - t0) / ((t1 - t0) or 1)
+            out.append([0.0, [round(p0[0] + (p1[0] - p0[0]) * u, 3), round(p0[1] + (p1[1] - p0[1]) * u, 3)]])
+        if t1 > off:
+            out.append([round(t1 - off, 2), p1])
+    return out or [[0.0, keys[-1][1]]]
+
+
 class Stage:
     def __init__(self, scene: dict, seed: int = 7):
         self.set_key = SET_ALIASES.get(scene.get("set", "classroom_real"), scene.get("set", "classroom_real"))
@@ -184,7 +198,7 @@ class Stage:
             face = target if target in self.pos else None
             for i, (s0, s1) in enumerate(self.split(a, b)):
                 off = s0 - a
-                path = [[round(max(0.0, t - off), 2), p] for t, p in keys]
+                path = _path_from(keys, off)   # trajet vu depuis le début du plan (déjà arrivé = immobile à l'arrivée)
                 ch = {"role": who, "action": "idle", "path": path, "expr": expr or "neutral"}
                 if face:
                     ch["face_to"] = face
