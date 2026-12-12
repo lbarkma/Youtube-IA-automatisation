@@ -69,7 +69,7 @@ SETS = {
         "wide_back": {"cam_pos": [-3.5, 2.3, -5.4], "cam_look": [0.6, 1.0, 3.0], "cam_fov": 50},
     },
     "teen_bedroom_real": {
-        "bounds": (-2.1, 2.1, -1.95, 1.95),
+        "bounds": (-2.1, 2.1, -1.95, 1.95), "near_wide": True, "wide_dist": 2.3,   # 12/12 chambre : perso seul → ensemble serré, pas une pièce vide
         "slots": {"bed": (-0.95, -0.1), "desk_chair": (1.0, -1.0), "room_mid": (0.0, 0.6), "door_room": (1.6, 1.6), "window": (1.0, -1.5)},
         "seated": {"desk_chair"}, "aisles": [0.0], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
         "wide_front": {"cam_pos": [1.9, 1.7, 1.95], "cam_look": [-0.3, 1.0, -1.0], "cam_fov": 66},
@@ -246,7 +246,7 @@ class Stage:
     def cam_for(self, ch, framing, chars):
         """Caméra posée pour un perso dans n'importe quel lieu : devant son visage, de 3/4, côté où il y a de la place."""
         role = ch["role"]; x, z = self.pos[role]; tall = self.tall(role)
-        hy = 1.08 if self.seated.get(role) else round(1.42 * tall, 3)
+        hy = 1.08 if self.seated.get(role) else round(1.6 * tall, 3)   # 12/12 22h : centre réel de la tête debout (1.42 coupait le haut du crâne)
         other = ch.get("face_to")
         if other in self.pos and _d(self.pos[other], (x, z)) > 0.05 and not self.seated.get(role):   # assis : il regarde toujours devant lui (+z)
             ox, oz = self.pos[other]; L = _d((ox, oz), (x, z)); dx, dz = (ox - x) / L, (oz - z) / L
@@ -257,7 +257,7 @@ class Stage:
             ox, oz = self.pos[other]; px, pz = -dz, dx
             cx = min(max(ox + dx * 1.0 + px * 1.0, bd[0]), bd[1]); cz = min(max(oz + dz * 1.0 + pz * 1.0, bd[2]), bd[3])   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
-        dist = {"medium": 1.5, "closeup": 1.05, "extreme": 0.85, "wide": 3.6}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
+        dist = {"medium": 1.5, "closeup": 1.05, "extreme": 0.85, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         best = None
         def hidden(cx, cz):   # un autre perso de la scène entre la caméra et le sujet ?
             sx, sz = x - cx, z - cz; L2 = sx * sx + sz * sz or 1
@@ -273,7 +273,10 @@ class Stage:
             if best is None or got > best[0] + 0.15:
                 best = (got, cx, cz)
         _, cx, cz = best
-        ly = hy - {"medium": 0.28, "wide": 0.55}.get(framing, 0.04) + (0.1 if framing == "extreme" else 0)
+        ly = hy - {"medium": 0.14, "wide": 0.55}.get(framing, 0.0) + (0.1 if framing == "extreme" else 0)   # 12/12 22h : tête jamais coupée en haut
+        d_real = _d((cx, cz), (x, z))
+        if framing in ("medium", "closeup") and d_real < dist * 0.8:   # caméra bloquée par un mur : on recule le regard vers le haut de la tête
+            ly += 0.08
         return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z],
                 "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30, "wide": 48}.get(framing, 42), "near_cull": 0.8}
 
