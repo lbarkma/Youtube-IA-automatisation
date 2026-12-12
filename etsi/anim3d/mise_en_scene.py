@@ -51,7 +51,7 @@ MIN_SHOT, MAX_SHOT = 1.2, 3.0
 
 # gestes : ce que fait l'orateur selon son état (assis / debout)
 TALK_STAND = ["talk", "present", "palms_low", "point", "shrug"]
-TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug"]
+TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug", "fid_pen", "fid_chin"]
 REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry", "scared": "scared", "smug": "fidget", "content": "fidget", "nervous": "nervous"}
 EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap"}
 
@@ -264,7 +264,9 @@ class Stage:
                 self.add(s0, s1, "closeup" if self.n_tight % 2 else "medium", cs, focus=0, angle=(["three_right", "three_left"][self.n_tight % 2]) if self.seated.get(L) else None)
                 self.n_tight += 1
                 continue
-            sp = self.char(who, self.speaker_action(who, do), expr, **({"face_to": to_role} if to_role else {}))
+            a1 = self.speaker_action(who, do); a2 = self.speaker_action(who, do)
+            seq = [[0, a1], [round((s1 - s0) * 0.5, 2), a2]] if a2 != a1 and do not in EMOTION_ACTIONS else None   # TOI : le geste change pendant la réplique
+            sp = self.char(who, a1, expr, **({"face_to": to_role} if to_role else {}), **({"seq": seq} if seq else {}))
             if to_role and not (self.seated.get(who) or self.seated.get(to_role)) and _d(self.pos[who], self.pos[to_role]) < 1.7 and self.rng.random() < 0.6:   # deux élèves assis : pas d'amorce (caméra coincée entre les tables)   # amorce : on voit l'épaule de celui qui écoute
                 self.add(s0, s1, "over_shoulder", [sp, self.char(to_role, "idle" if not self.seated.get(to_role) else "fidget", face_to=who)], focus=0, camera="dolly")
             else:

@@ -189,6 +189,9 @@ export function makePost(renderer, W, H) {
     sat: { value: new THREE.Vector3(1.0, 1.16, 1.08) }, tintS: { value: new THREE.Vector3(-0.012, -0.008, 0.05) }, tintH: { value: new THREE.Vector3(0.022, 0.01, -0.018) },
     vig: { value: new THREE.Vector2(0.14, 0.42) }, lift: { value: 0.035 }, contrast: { value: 0.18 }, amount: { value: 1 },
   });
+  { const G = (window.SPEC || {}).grade;   // 12/12 étalonnage propre à une vidéo (TOI : plus chaud, un peu plus sombre)
+    if (G) { const U = compMat.uniforms; for (const k of ['sat', 'tintS', 'tintH']) if (G[k]) U[k].value.set(...G[k]); for (const k of ['lift', 'contrast']) if (typeof G[k] === 'number') U[k].value = G[k];
+      if (G.vig) U.vig.value.set(...G.vig); } }
   const fsScene = new THREE.Scene(), fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), maskMat); quad.frustumCulled = false; fsScene.add(quad);
   const hidden = [];
