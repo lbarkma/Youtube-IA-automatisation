@@ -132,7 +132,13 @@ jobs:
           else mv video.mp4 "$name.mp4"; fi
           ffprobe -v error -show_entries format=duration -of csv=p=0 "$name.mp4"
           echo "NAME=$name" >> "$GITHUB_ENV"
-      - name: Publier dans la release rendus-3d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-finale
+          path: ${{ env.NAME }}.mp4
+          retention-days: 14
+      - name: Publier dans la release rendus-3d (si le jeton le permet)
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
