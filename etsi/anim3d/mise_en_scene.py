@@ -54,10 +54,10 @@ SETS = {
     },
     "schoolyard_real": {
         "bounds": (-11, 11, -12, 12),
-        "slots": {"yard_a": (-0.6, 0.6), "yard_b": (0.6, 0.3), "bench": (-3.5, 1.9), "yard_far": (0.0, -6.0), "entrance": (0.0, -12.5), "yard_c": (1.4, 1.6)},
+        "slots": {"yard_a": (-0.6, 0.6), "yard_b": (0.6, 0.3), "bench": (-3.5, 1.9), "yard_far": (0.0, -3.8), "entrance": (0.0, -12.5), "yard_c": (1.4, 1.6)},
         "seated": set(), "aisles": [-3, -1.5, 0, 1.5, 3], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
-        "wide_front": {"cam_pos": [2.5, 2.2, 7.5], "cam_look": [-0.5, 1.2, -3.0], "cam_fov": 52},
-        "wide_back": {"cam_pos": [-1.5, 2.4, -9.0], "cam_look": [0.5, 1.0, 2.0], "cam_fov": 50},
+        "wide_front": {"cam_pos": [1.8, 1.9, 5.2], "cam_look": [-0.3, 1.1, -1.0], "cam_fov": 50},
+        "wide_back": {"cam_pos": [-1.3, 2.0, -6.2], "cam_look": [0.3, 1.0, 1.0], "cam_fov": 48},
     },
     "cafeteria_real": {
         "bounds": (-6.7, 6.7, -5.7, 5.7),
@@ -68,7 +68,7 @@ SETS = {
     },
     "teen_bedroom_real": {
         "bounds": (-2.1, 2.1, -1.95, 1.95),
-        "slots": {"bed": (-0.95, -0.1), "desk_chair": (1.0, -1.15), "room_mid": (0.0, 0.6), "door_room": (1.6, 1.6), "window": (1.0, -1.5)},
+        "slots": {"bed": (-0.95, -0.1), "desk_chair": (1.0, -1.0), "room_mid": (0.0, 0.6), "door_room": (1.6, 1.6), "window": (1.0, -1.5)},
         "seated": {"desk_chair"}, "aisles": [0.0], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
         "wide_front": {"cam_pos": [1.9, 1.7, 1.95], "cam_look": [-0.3, 1.0, -1.0], "cam_fov": 66},
         "wide_back": {"cam_pos": [-1.95, 1.75, 1.9], "cam_look": [0.6, 1.0, -1.2], "cam_fov": 66},
@@ -244,7 +244,7 @@ class Stage:
         bd = self.G.get("bounds") or (-99, 99, -99, 99)
         if framing == "over_shoulder" and other in self.pos:   # derrière l'épaule de celui qui écoute
             ox, oz = self.pos[other]; px, pz = -dz, dx
-            cx = min(max(ox + dx * 0.7 + px * 0.35, bd[0]), bd[1]); cz = min(max(oz + dz * 0.7 + pz * 0.35, bd[2]), bd[3])
+            cx = min(max(ox + dx * 1.0 + px * 1.0, bd[0]), bd[1]); cz = min(max(oz + dz * 1.0 + pz * 1.0, bd[2]), bd[3])   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
         dist = {"medium": 1.9, "closeup": 1.25, "extreme": 0.95}.get(framing, 1.9)
         best = None

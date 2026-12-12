@@ -210,7 +210,7 @@ export const SETS_REAL2 = {
     model(g, 'WoodenTable_01', { pos: [1.0, 0, -d / 2 + 0.45], h: 0.75 });
     model(g, 'desk_lamp_arm_01', { pos: [1.55, 0.75, -d / 2 + 0.35], h: 0.45 });
     model(g, 'classic_laptop', { pos: [0.9, 0.75, -d / 2 + 0.45], h: 0.22 });
-    model(g, 'dining_chair_02', { pos: [1.0, 0, -d / 2 + 1.05], rotY: Math.PI, h: 0.85 });
+    model(g, 'dining_chair_02', { pos: [1.0, 0, -d / 2 + 1.17], rotY: 0, h: 0.85 });   // retournée vers la pièce : on le voit assis de face (dos de la chaise contre le bureau)
     model(g, 'alarm_clock_01', { pos: [0.35, 0.75, -d / 2 + 0.3], h: 0.1 });
     // étagère + livres, console, ballon, sac
     model(g, 'steel_frame_shelves_02', { pos: [w / 2 - 0.25, 0, -0.6], rotY: -Math.PI / 2, h: 1.6 });
@@ -240,7 +240,7 @@ export const SETS_REAL2 = {
 export const SLOTS_HALL = { hall_a: [-0.5, 2.0], hall_b: [0.5, 1.6], locker: [-1.25, 0.4], door: [1.25, -0.8], hall_far: [0.0, -4.5], hall_near: [0.2, 4.2] };
 export const SLOTS_YARD = { yard_a: [-0.6, 0.6], yard_b: [0.6, 0.3], bench: [-3.5, 1.9], yard_far: [0.0, -6.0], entrance: [0.0, -12.5], yard_c: [1.4, 1.6] };
 export const SLOTS_CAF = { caf_a: [0.0, 2.72], caf_b: [-0.8, 2.72], caf_c: [0.8, 2.72], caf_d: [0.0, 4.08], counter: [5.6, -1.0], caf_aisle: [2.1, 1.8] };
-export const SLOTS_ROOM = { bed: [-0.95, -0.1], desk_chair: [1.0, -1.15], room_mid: [0.0, 0.6], door_room: [1.6, 1.6], window: [1.0, -1.5] };
+export const SLOTS_ROOM = { bed: [-0.95, -0.1], desk_chair: [1.0, -1.0], room_mid: [0.0, 0.6], door_room: [1.6, 1.6], window: [1.0, -1.5] };
 NEEDS_REAL.hallway_real = { models: ['painted_wooden_bench', 'metal_trash_can', 'potted_plant_01', 'WetFloorSign_01', 'wall_clock', 'island_tree_01'], textures: 'ALL', hdris: ['school_hall', 'school', 'park'] };
 NEEDS_REAL.schoolyard_real = { models: ['island_tree_01', 'painted_wooden_bench', 'metal_trash_can', 'street_lamp_01', 'shrub_01', 'shrub_02', 'shrub_03', 'shrub_04'], textures: 'ALL', hdris: ['school_quad', 'autumn_park', 'kloofendal_48d_partly_cloudy_puresky'] };
 NEEDS_REAL.cafeteria_real = { models: ['vintage_microwave', 'potted_plant_02', 'metal_trash_can', 'wall_clock', 'island_tree_01'], textures: 'ALL', hdris: ['newman_cafeteria', 'school_hall', 'school'] };

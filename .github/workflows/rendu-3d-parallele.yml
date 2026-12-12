@@ -68,7 +68,7 @@ jobs:
           g = lambda k, d: str(os.environ.get('I_' + k.upper()) or c.get(k) or d)
           script = g('script', '')
           spec = 'prep/spec.json' if script else g('spec', ''); assert spec, 'spec manquant'
-          print('script=' + script)
+          print('script=' + script); print('reuse_run=' + g('reuse_run', ''))
           n = int(g('shards', '40'))
           print('spec=' + spec); print('audio=' + ('prep/audio.m4a' if script else g('audio', ''))); print('shards=%d' % n)
           print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(script or spec).stem))
@@ -79,6 +79,23 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      # voix déjà payées : on les reprend (cache GitHub, ou l'artefact « prep » d'un rendu précédent : "reuse_run" dans rendu3d.json)
+      - if: steps.p.outputs.script != ''
+        uses: actions/cache@v4
+        with:
+          path: prep/voix
+          key: voix-${{ github.run_id }}
+          restore-keys: voix-
+      - if: steps.p.outputs.reuse_run != ''
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: prep
+          path: /tmp/oldprep
+          run-id: ${{ steps.p.outputs.reuse_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.p.outputs.reuse_run != ''
+        run: mkdir -p prep/voix && cp -n /tmp/oldprep/voix/* prep/voix/ 2>/dev/null; ls prep/voix | wc -l
       - if: steps.p.outputs.script != ''
         name: Voix + mise en scène + son
         env:
@@ -87,7 +104,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
           python -m etsi.anim3d.longue_auto "${{ steps.p.outputs.script }}" prep
-          rm -rf prep/sfx prep/voix.wav
+          rm -rf prep/sfx prep/voix.wav; ls prep/voix | wc -l
       - if: steps.p.outputs.script != ''
         uses: actions/upload-artifact@v4
         with:
