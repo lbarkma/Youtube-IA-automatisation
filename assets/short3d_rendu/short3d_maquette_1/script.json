@@ -3,16 +3,55 @@
  "scenes": [],
  "short_scenes": [
   {
-   "narration": "Tu souffles sur la maquette de ta ville. Et dehors, une tempête se lève.",
+   "narration": "Dans ton garage, tu trouves une maquette de ta ville. Il y a même ta maison.",
    "shots": [
     {
-     "says": "Tu souffles",
+     "says": "Dans ton garage",
+     "bg": "garage",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "hero",
+       "action": "look_around",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in"
+    },
+    {
+     "says": "une maquette de ta ville",
+     "bg": "maquette",
+     "framing": "wide",
+     "chars": [],
+     "camera": "pan_right"
+    },
+    {
+     "says": "Il y a même ta maison",
+     "bg": "maquette",
+     "framing": "medium",
+     "chars": [],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "zoom_in"
+    }
+   ],
+   "keywords": [
+    "maquette",
+    "ta maison"
+   ]
+  },
+  {
+   "narration": "Un jour, tu éternues dessus. Et une tornade arrive près de chez toi.",
+   "shots": [
+    {
+     "says": "tu éternues dessus",
      "bg": "garage",
      "framing": "closeup",
      "chars": [
       {
        "role": "hero",
-       "action": "whisper"
+       "action": "shock"
       }
      ],
      "fx": [
@@ -21,11 +60,10 @@
      "sfx": [
       "wind"
      ],
-     "camera": "zoom_in",
-     "label": "MAQUETTE"
+     "camera": "shake"
     },
     {
-     "says": "sur la maquette",
+     "says": "Et une tornade",
      "bg": "maquette",
      "framing": "wide",
      "chars": [],
@@ -35,53 +73,10 @@
      "sfx": [
       "wind"
      ],
-     "camera": "pan_right"
+     "camera": "shake"
     },
     {
-     "says": "de ta ville",
-     "bg": "street",
-     "framing": "wide",
-     "chars": [
-      {
-       "role": "neighbor",
-       "action": "cower",
-       "pos": "center"
-      }
-     ],
-     "fx": [
-      "leaves"
-     ],
-     "sfx": [
-      "wind"
-     ],
-     "camera": "shake",
-     "mood": "gloomy"
-    },
-    {
-     "says": "Et dehors",
-     "bg": "street",
-     "framing": "medium",
-     "chars": [
-      {
-       "role": "boy",
-       "action": "scared",
-       "pos": "left"
-      },
-      {
-       "role": "girl",
-       "action": "cower",
-       "pos": "right"
-      }
-     ],
-     "fx": [
-      "leaves",
-      "speed_lines"
-     ],
-     "camera": "shake",
-     "mood": "gloomy"
-    },
-    {
-     "says": "une tempête se lève",
+     "says": "arrive près de chez toi",
      "bg": "street",
      "framing": "wide",
      "chars": [
@@ -98,7 +93,8 @@
      ],
      "fx": [
       "leaves",
-      "rain"
+      "rain",
+      "speed_lines"
      ],
      "sfx": [
       "wind"
@@ -108,22 +104,21 @@
     }
    ],
    "keywords": [
-    "souffles",
-    "maquette",
-    "tempête"
+    "éternues",
+    "tornade"
    ]
   },
   {
-   "narration": "Tu renverses un verre d'eau dans la rue des Lilas. Dix secondes plus tard, la vraie rue des Lilas est sous l'eau.",
+   "narration": "Alors tu verses un peu d'eau sur la maquette, dans ta rue. Tu regardes par la fenêtre. Ta rue est inondée !",
    "shots": [
     {
-     "says": "Tu renverses un verre d'eau",
+     "says": "tu verses un peu d'eau",
      "bg": "garage_flood",
      "framing": "medium",
      "chars": [
       {
        "role": "hero",
-       "action": "shock",
+       "action": "place",
        "pos": "center"
       }
      ],
@@ -133,7 +128,7 @@
      "camera": "zoom_in"
     },
     {
-     "says": "dans la rue des Lilas",
+     "says": "dans ta rue",
      "bg": "maquette_flood",
      "framing": "wide",
      "chars": [],
@@ -143,29 +138,19 @@
      "camera": "pan_left"
     },
     {
-     "says": "Dix secondes plus tard",
+     "says": "Tu regardes par la fenêtre",
      "bg": "garage",
      "framing": "closeup",
      "chars": [
       {
        "role": "hero",
-       "action": "phone"
+       "action": "look_around"
       }
-     ],
-     "items": [
-      {
-       "name": "phone_sms",
-       "place": "hand",
-       "label": "ALERTE|Inondation rue des Lilas|10:42"
-      }
-     ],
-     "sfx": [
-      "notif"
      ],
      "camera": "zoom_in"
     },
     {
-     "says": "sous l'eau",
+     "says": "Ta rue est inondée",
      "bg": "rue_inondee",
      "framing": "wide",
      "chars": [
@@ -186,49 +171,9 @@
     }
    ],
    "keywords": [
-    "verre d'eau",
-    "Lilas",
-    "sous l'eau"
-   ]
-  },
-  {
-   "narration": "Tout ce que tu fais à la maquette arrive en vrai.",
-   "shots": [
-    {
-     "says": "Tout ce que tu fais",
-     "bg": "garage",
-     "framing": "closeup",
-     "chars": [
-      {
-       "role": "hero",
-       "action": "shock"
-      }
-     ],
-     "fx": [
-      "shock_rays"
-     ],
-     "sfx": [
-      "boom"
-     ],
-     "camera": "shake"
-    },
-    {
-     "says": "arrive en vrai",
-     "bg": "garage",
-     "framing": "wide",
-     "chars": [
-      {
-       "role": "hero",
-       "action": "look_around",
-       "pos": "center"
-      }
-     ],
-     "camera": "zoom_in",
-     "focus": 0
-    }
-   ],
-   "keywords": [
-    "arrive en vrai"
+    "un peu d'eau",
+    "fenêtre",
+    "inondée"
    ]
   },
   {
