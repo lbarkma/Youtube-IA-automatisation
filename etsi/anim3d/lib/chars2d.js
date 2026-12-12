@@ -113,8 +113,27 @@ const G = {
   desk: [0.3, 0.34, 0.16, 0.5, 1], clasp: [0.28, 0.36, -0.04, 0.42, 1], palms_low: [0.16, 0.44, 0.36, 0.74], pen: [0.3, 0.36, 0.0, 0.08, 1], give_far: [0.4, 0.12, 0.92, 0.1, 1],
   pen_up: [0.36, 0.3, 0.06, -0.12, 1], coin_up: [0.4, 0.24, 0.42, -0.1, 1], pen_chest: [0.3, 0.4, -0.08, 0.2, 1], coin_look: [0.38, 0.26, 0.26, -0.18, 1], desk_give: [0.3, 0.34, 0.58, 0.62, 1],
 };
-const lerpA = (a, b, k) => a.map((v, i) => i < 4 ? v + (b[i] - v) * k : (k < 0.5 ? a[i] : b[i]));
+const lerpA = (a, b, k) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => i < 4 ? a[i] + (b[i] - a[i]) * k : (k < 0.5 ? a[i] : b[i]));
 const wob = (g, t, f, amp) => [g[0], g[1] + Math.sin(t * f) * amp, g[2] + Math.sin(t * f + 1) * amp * 0.6, g[3] + Math.sin(t * f) * amp, g[4]];
+// 12/12 mains qui s'occupent (élèves assis, TOI) : chaque perso a sa suite de petites poses, qui glissent de l'une à l'autre
+const FIDGET = {
+  desk: (t) => [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)],
+  strings: (t) => { const a = Math.sin(t * 3.1), b = Math.sin(t * 3.1 + 2.2); return [[0.26, 0.42, 0.06, 0.2 + a * 0.07, 1, 1], [0.26, 0.42, 0.06, 0.22 + b * 0.07, 1, 1]]; },
+  rub: (t) => { const a = Math.sin(t * 5); return [[0.28, 0.38, 0.02 + a * 0.05, 0.46, 1, 1], [0.28, 0.38, 0.02 - a * 0.05, 0.48, 1, 1]]; },
+  phone: (t) => [[0.26, 0.4, 0.02, 0.34 + Math.sin(t * 2) * 0.01, 1, 1], [0.26, 0.4, 0.04, 0.3 + Math.sin(t * 9) * 0.012, 1, 1, 'phone']],
+  chin: (t) => [wob(G.desk, t, 2, 0.01), [0.3, 0.38, 0.02, -0.14 + Math.sin(t * 1.5) * 0.01, 1, 1]],
+  tap: (t) => [wob(G.desk, t, 2, 0.01), [0.3, 0.34, 0.16, 0.5 - Math.max(0, Math.sin(t * 14)) * 0.04, 1]],
+  cross: (t) => [wob([0.22, 0.44, -0.22, 0.42, 1], t, 2, 0.01), wob([0.22, 0.44, -0.2, 0.36, 1], t + 1, 2, 0.01)],
+  pen: (t) => [wob(G.desk, t, 2, 0.01), [0.3, 0.36, 0.08 + Math.sin(t * 4) * 0.04, 0.42, 1, 1, 'pen']],
+};
+const FIDGET_SETS = [['strings', 'desk', 'strings', 'rub'], ['phone', 'phone', 'desk', 'chin'], ['tap', 'chin', 'desk', 'rub'], ['cross', 'desk', 'pen', 'tap'], ['rub', 'strings', 'chin', 'desk'], ['pen', 'tap', 'phone', 'desk']];
+function fidget(t, seed) {
+  const set = FIDGET_SETS[Math.abs(Math.floor(seed * 7.3)) % FIDGET_SETS.length], per = 1.3 + (Math.abs(seed * 3.7) % 1) * 0.9;
+  const u = t / per + (Math.abs(seed * 1.9) % 1) * set.length, i = Math.floor(u), f = u - i;
+  const cur = FIDGET[set[((i % set.length) + set.length) % set.length]](t), prev = FIDGET[set[(((i - 1) % set.length) + set.length) % set.length]](t);
+  const k = Math.min(1, f * per / 0.35), e = k * k * (3 - 2 * k);
+  return [0, 1].map(j => lerpA(prev[j], cur[j], e));
+}
 // geste -> [bras gauche, bras droit] (null = bras normal)
 function gesture(name, t, seed) {
   const k = 0.5 + 0.5 * Math.sin(t * 7);
@@ -125,7 +144,9 @@ function gesture(name, t, seed) {
       return [L, R];
     }
     case 'point': return [null, G.point];
-    case 'desk_hands': return [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)];   // 11/12 TOI : assis, mains posées sur la table
+    case 'desk_still': return [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)];
+    case 'desk_hands': case 'fidget': return fidget(t, seed);
+    case 'fid_strings': case 'fid_phone': case 'fid_rub': case 'fid_chin': case 'fid_tap': case 'fid_cross': case 'fid_pen': return FIDGET[name.slice(4)](t);   // 12/12 Bryan : chez TOI les élèves assis bougent les mains (cordons, téléphone, menton, doigts qui tapotent)
     case 'clasp': return [wob(G.clasp, t, 3, 0.01), wob(G.clasp, t + 0.5, 3, 0.01)];
     case 'present': { const seq = ['palms_low', 'chest', 'pen', 'palm'], n = seq[Math.floor(t / 0.9) % seq.length]; return [n === 'palm' ? null : wob(G[n], t, 3, 0.02), wob(G[n], t + 0.3, 3, 0.02)]; }   // prof qui explique
     case 'hold_pen': return [null, wob(G.pen, t, 2, 0.015)];
@@ -171,6 +192,7 @@ function gesture(name, t, seed) {
     case 'sit_fire': case 'crouch': return [G.warm, G.warm];
     case 'blow_fire': return [[0.24, 0.3, 0.05, 0.12, 1], [0.24, 0.3, 0.05, 0.12, 1]];
     case 'write_ground': return [null, [0.32, 0.4, 0.5, 0.7 + Math.sin(t * 6) * 0.04]];
+    case 'write_back': return [wob(G.hips, t, 2, 0.008), [0.44, -0.06, 0.3 + Math.sin(t * 9) * 0.05, -0.42 + Math.sin(t * 13) * 0.03, 1]];   // 12/12 vue de dos au tableau (TOI) : une main sur la hanche, l'autre écrit devant elle
     case 'write_board': return [null, [0.44, -0.06, 0.34 + Math.sin(t * 7) * 0.06, -0.46 + Math.sin(t * 11) * 0.03, 1]];   // écrit au tableau (bras levé, petits mouvements)
     case 'hold_hands_walk': return [null, [0.2, 0.45, 0.42, 0.72]];
     case 'wave': return null;

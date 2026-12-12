@@ -11,7 +11,7 @@ import { makeProp, PROPS, PROP_ALIASES } from './props.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
 import { makeOverlay, drawOverlay } from './overlay.js';
 import { REAL, preloadReal, sky as realSky } from './real.js';
-import { NEEDS_REAL, updateBoard } from './sets_real.js';
+import { NEEDS_REAL, updateBoard, boardPen } from './sets_real.js';
 
 const SPEC = window.SPEC || { W: 1280, H: 720, duration: 3, shots: [{ start: 0, end: 3, bg: 'bedroom', chars: [{ role: 'hero', action: 'wave' }] }], words: [] };
 const RW = window.RENDER_W || SPEC.W, RH = window.RENDER_H || SPEC.H;   // taille de rendu (peut être réduite puis agrandie par ffmpeg)
@@ -123,6 +123,7 @@ function buildShot(shot) {
       const ly = specs.filter(o => isLying(o.action)); const li = ly.indexOf(c);
       ch.base.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); }
     if (info.charScale) { ch.scale *= info.charScale; ch.root.scale.setScalar(ch.scale); }
+    if (ch.R && ch.R.tall) { ch.scale *= ch.R.tall; ch.root.scale.setScalar(ch.scale); }   // 12/12 Bryan : la prof (adulte) plus grande que les élèves (TOI)
     ch.seated = SITTING.has(c.action) || info.seated === true || (info.seated && info.seated[pos]);
     ch.action = c.action || 'idle'; ch.spec = c;
     ch.root.traverse(o => { o.userData.char = true; });   // encre prune des persos (post.js)
@@ -198,7 +199,7 @@ function buildShot(shot) {
   if (STYLE2D && info.extras && shot.extras !== false && shot.extras !== 0) {
     const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
     const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
-    const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['write', 'idle', 'talk', 'idle', 'laugh', 'write', 'think', 'read'];
+    const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['fidget', 'write', 'fidget', 'talk', 'fidget', 'laugh', 'fidget', 'read'];   // 12/12 TOI : les élèves assis s'occupent les mains
     info.extras.slice(0, nE).forEach(([x, z], i) => {
       const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1 }, 40 + i); e.spec = { role: 'extra', extra: true };
       e.base = new THREE.Vector3(x, 0, z); e.root.position.copy(e.base); e.yaw = 0; e.seated = !stand; e.action = acts[(i * 3) % acts.length];
@@ -315,14 +316,15 @@ function cameraFor(B, t, u) {
   // mouvements de caméra
   const cam = shot.camera || 'static';
   const k = ease(u);
-  if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
+  if (cam === 'locked') { /* 12/12 plan fixe (TOI : tableau filmé de face, sans travelling) */ }
+  else if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
   else if (LOOK_TOI) { const A = CONTINUITY ? 0.45 : 1, off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.13, 0.13, k) * A); pos = target.clone().add(off.multiplyScalar(lerp(1 + 0.14 * A, 1 - 0.12 * A, k))); pos.y += lerp(0.06, -0.04, k) * A; }   // 11/12 réaliste : glissé plus doux (mesuré sur TOI)   // style TOI : travelling plus ample, l'image bouge tout le temps
   else { const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), (R > 0 ? 1 : -1) * lerp(-0.06, 0.06, k)); pos = target.clone().add(off.multiplyScalar(lerp(1.08, 0.93, k))); }   // travelling avant + léger arc : chaque plan bouge (01/12)
   if (post) {   // arrivée du plan en « coup de caméra » qui se pose (ease-out ~8 images, mesuré sur la référence)
     const ts = t - shot.start, kk = 1 - easeOut(clamp(ts / 0.34));
-    if (kk > 0 && shot._i > 0) { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
+    if (kk > 0 && shot._i > 0 && cam !== 'locked') { const off = pos.clone().sub(target); pos.add(off.multiplyScalar(0.09 * kk)).add(side.clone().multiplyScalar(R * 0.12 * kk)); }
   }
   const sh = cam === 'shake' ? 0.035 * Math.exp(-u * 3) : 0;
   const hh = framing === 'pov' ? 2.0 : 1;   // vue subjective : caméra « à l'épaule » plus vivante (respiration, petits pas)
@@ -362,6 +364,10 @@ function animate(B, t) {
     if (mv === 'cross') { p.x = lerp(-W, W, u); action = action === 'run' ? 'run' : 'walk'; yaw = Math.PI / 2; }
     if (mv === 'approach') { const k = ease(clamp(u / 0.7)); p.z += 0.8 * k; if (k < 1) action = 'walk'; }
     if (mv === 'drop_in') { const k = clamp(tShot / 0.5); p.y += (1 - easeBack(k)) * 2.5; }
+    if (ch.spec.write_follow) {   // 12/12 Bryan : la prof se déplace avec le texte qu'elle écrit au tableau (TOI), sans téléporter
+      const pw = boardPen(ch.spec.write_out ?? 0.45, ch.spec.write_dx ?? 0);
+      if (pw) { const w0 = ch._wf; if (w0 && t >= w0.t && t - w0.t < 0.2) { const dt = t - w0.t, dx = pw.x - w0.x, dz = pw.z - w0.z, d = Math.hypot(dx, dz), kk = d > 1.8 * dt ? 1.8 * dt / d : 1; ch._wf = { x: w0.x + dx * kk, z: w0.z + dz * kk, t }; }
+        else ch._wf = { x: pw.x, z: pw.z, t }; p.x = ch._wf.x; p.z = ch._wf.z; } }
     const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;

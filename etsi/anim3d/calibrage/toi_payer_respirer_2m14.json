@@ -16,8 +16,8 @@
  "badge_icon": "breath",
  "board": {
   "text": "INVENTEZ UNE PUB\nAVEC UN OBJET\nDE VOTRE SAC.",
-  "write_start": 12.4,
-  "write_end": 13.6
+  "write_start": 12.1,
+  "write_end": 13.9
  },
  "roles": {
   "hero": {
@@ -56,13 +56,14 @@
    "bigGlasses": "#e8302a",
    "earrings": true,
    "longDress": true,
-   "ribbon": "#f0a030"
+   "ribbon": "#f0a030",
+   "tall": 1.3
   }
  },
  "shots": [
   {
    "start": 0,
-   "end": 1.5,
+   "end": 1.37,
    "bg": "classroom_real",
    "framing": "medium",
    "camera": "zoom_in",
@@ -73,14 +74,14 @@
    "chars": [
     {
      "role": "lea",
-     "action": "desk_hands",
-     "expr": "calm",
+     "action": "fid_phone",
+     "expr": "sly",
      "pos": "left",
      "badge": "851"
     },
     {
      "role": "hero",
-     "action": "desk_hands",
+     "action": "fid_strings",
      "expr": "calm",
      "pos": "center",
      "badge": "785",
@@ -99,8 +100,8 @@
     },
     {
      "role": "theo",
-     "action": "desk_hands",
-     "expr": "calm",
+     "action": "fid_rub",
+     "expr": "smug",
      "pos": "right",
      "badge": "635"
     },
@@ -113,8 +114,8 @@
    ]
   },
   {
-   "start": 1.5,
-   "end": 4.4,
+   "start": 1.37,
+   "end": 4.57,
    "bg": "classroom_real",
    "framing": "medium",
    "camera": "pan_right",
@@ -166,8 +167,8 @@
    "near_cull": 1.3
   },
   {
-   "start": 4.4,
-   "end": 6.4,
+   "start": 4.57,
+   "end": 6.23,
    "bg": "classroom_real",
    "framing": "closeup",
    "angle": "low",
@@ -213,8 +214,8 @@
    "dist": 1.55
   },
   {
-   "start": 6.4,
-   "end": 7.4,
+   "start": 6.23,
+   "end": 7.37,
    "bg": "classroom_real",
    "framing": "medium",
    "angle": "three_right",
@@ -260,8 +261,8 @@
    ]
   },
   {
-   "start": 7.4,
-   "end": 8.2,
+   "start": 7.37,
+   "end": 8.4,
    "bg": "classroom_real",
    "framing": "insert",
    "insert2d": "zip_coin",
@@ -277,8 +278,8 @@
    ]
   },
   {
-   "start": 8.2,
-   "end": 9.0,
+   "start": 8.4,
+   "end": 9.1,
    "bg": "classroom_real",
    "framing": "insert",
    "insert2d": "coin_desk",
@@ -290,8 +291,8 @@
    "chars": []
   },
   {
-   "start": 9.0,
-   "end": 11.5,
+   "start": 9.1,
+   "end": 10.13,
    "bg": "classroom_real",
    "framing": "medium",
    "focus": 0,
@@ -324,10 +325,6 @@
       [
        0,
        "smug"
-      ],
-      [
-       1.5,
-       "calm"
       ]
      ],
      "moved": true,
@@ -342,16 +339,8 @@
        "pen_l"
       ],
       [
-       1.0,
+       0.75,
        "take_desk"
-      ],
-      [
-       1.3,
-       "take_coin"
-      ],
-      [
-       1.9,
-       "coin_look"
       ]
      ],
      "expr": "sly",
@@ -365,12 +354,8 @@
        "sly"
       ],
       [
-       1.0,
+       0.75,
        "neutral"
-      ],
-      [
-       1.9,
-       "content"
       ]
      ],
      "moved": true
@@ -378,81 +363,126 @@
    ],
    "cam_pos": [
     0.1,
-    1.4,
+    1.52,
     1.55
    ],
    "cam_look": [
     -2.05,
-    1.25,
+    1.47,
     3.55
    ],
    "cam_fov": 40,
    "cam_seed": "G"
   },
   {
-   "start": 11.5,
-   "end": 12.2,
+   "start": 10.13,
+   "end": 11.9,
    "bg": "classroom_real",
    "framing": "medium",
    "focus": 0,
    "chars": [
     {
      "role": "hero",
-     "action": "idle",
-     "expr": "calm",
+     "action": "desk_push",
+     "seq": [
+      [
+       0,
+       "desk_push"
+      ],
+      [
+       0.35,
+       "idle"
+      ]
+     ],
+     "expr": "smug",
      "turn": -0.55,
      "pos": "at_desk",
      "face_to": "prof",
      "badge": "742",
      "badge_to": "741",
-     "badge_at": 0.1,
+     "badge_at": 1.6,
+     "faces": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       0.6,
+       "calm"
+      ]
+     ],
      "moved": true,
      "back": false
     },
     {
      "role": "prof",
-     "action": "pen_chest",
+     "action": "take_coin",
+     "seq": [
+      [
+       0,
+       "take_coin"
+      ],
+      [
+       0.6,
+       "coin_look"
+      ]
+     ],
+     "expr": "sly",
+     "turn": 0.5,
      "pos": "teacher_desk",
-     "back": true,
+     "face_to": "hero",
+     "badge": "1 209",
+     "faces": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       0.6,
+       "content"
+      ]
+     ],
      "moved": true
     }
    ],
    "cam_pos": [
-    0.1,
-    1.4,
-    1.55
+    -0.158,
+    1.52,
+    1.79
    ],
    "cam_look": [
     -2.05,
-    1.25,
+    1.55,
     3.55
    ],
    "cam_fov": 40,
-   "cam_seed": "G"
+   "cam_seed": "G2"
   },
   {
-   "start": 12.2,
-   "end": 13.6,
+   "start": 11.9,
+   "end": 13.4,
    "bg": "classroom_real",
    "framing": "medium",
    "focus": 0,
    "chars": [
     {
      "role": "prof",
-     "action": "pen_chest",
+     "action": "write_back",
      "pos": "board_mid",
      "moved": true,
-     "back": true
+     "back": true,
+     "write_follow": true,
+     "write_dx": 0.3
     }
    ],
    "cam_pos": [
     3.6,
-    1.4,
+    1.52,
     3.0
    ],
    "cam_look": [
     -1.6,
-    1.3,
+    1.52,
     4.9
    ],
    "cam_fov": 44,
@@ -462,41 +492,45 @@
    "near_cull": 9
   },
   {
-   "start": 13.6,
-   "end": 14.6,
+   "start": 13.4,
+   "end": 14.2,
    "bg": "classroom_real",
    "framing": "medium",
-   "dist": 1.05,
-   "aim": [
-    1.0,
-    0.35,
-    0
-   ],
-   "near_cull": 2.5,
+   "near_cull": 9,
    "focus": 0,
    "chars": [
     {
      "role": "prof",
-     "action": "pen_chest",
+     "action": "write_back",
      "pos": "board_right",
      "moved": true,
-     "back": true
+     "back": true,
+     "write_follow": true,
+     "write_dx": 0.3
     }
    ],
-   "cam_seed": "J"
+   "cam_pos": [
+    -0.35,
+    1.6,
+    0.2
+   ],
+   "cam_look": [
+    -0.1,
+    1.45,
+    4.24
+   ],
+   "cam_fov": 40,
+   "hide": [
+    "hero"
+   ],
+   "camera": "locked"
   },
   {
-   "start": 14.6,
+   "start": 14.2,
    "end": 16,
    "bg": "classroom_real",
    "framing": "medium",
-   "dist": 1.15,
-   "aim": [
-    1.0,
-    0.35,
-    0
-   ],
-   "near_cull": 2.5,
+   "near_cull": 9,
    "focus": 0,
    "chars": [
     {
@@ -515,10 +549,26 @@
        0.5,
        "content"
       ]
-     ]
+     ],
+     "write_follow": true,
+     "write_dx": 0.8
     }
    ],
-   "cam_seed": "J"
+   "cam_pos": [
+    -0.35,
+    1.6,
+    0.2
+   ],
+   "cam_look": [
+    -0.1,
+    1.45,
+    4.24
+   ],
+   "cam_fov": 40,
+   "hide": [
+    "hero"
+   ],
+   "camera": "locked"
   }
  ]
 }

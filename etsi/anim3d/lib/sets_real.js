@@ -26,7 +26,7 @@ function chalkboardTex(lines, drawing = 'parabola') {
   });
 }
 // tableau à moitié effacé (traces de maths) + consigne en grosses capitales à la craie, révélée lettre par lettre
-let BOARD = null;
+let BOARD = null, PEN0 = null;
 function writableBoard(SB) {
   const tex = canvasTex(2048, 680, null), { c } = tex.userData;
   const draw = (k) => { const g = c.getContext('2d'), W = c.width, H = c.height;
@@ -37,13 +37,20 @@ function writableBoard(SB) {
     g.fillStyle = 'rgba(236,240,230,0.93)'; g.font = `700 ${H * 0.27}px Caveat, "DejaVu Sans", sans-serif`; try { g.letterSpacing = `${H * 0.006}px`; } catch (e) {}   /* 11/12 TOI : capitales manuscrites à la craie, grandes */   // TOI : capitales nettes à la craie g.textAlign = 'center';
     const tc = document.createElement('canvas'); tc.width = W; tc.height = H; const q = tc.getContext('2d'); q.font = g.font; q.fillStyle = g.fillStyle; try { q.letterSpacing = g.letterSpacing; } catch (e) {}
     q.lineJoin = 'round'; q.strokeStyle = q.fillStyle; q.lineWidth = H * 0.008;   // trait de craie arrondi
-    lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length; if (!part) return; const x0 = W * 0.42 - q.measureText(ln).width / 2, y0 = H * (0.3 + i * 0.29); q.fillText(part, x0, y0); q.strokeText(part, x0, y0); });
+    let pen = null;
+    lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, left)); left -= ln.length; const x0 = W * 0.42 - q.measureText(ln).width / 2, y0 = H * (0.3 + i * 0.29);
+      if (!pen && (part.length < ln.length || i === lines.length - 1)) pen = [(x0 + q.measureText(part).width) / W, (y0 - H * 0.1) / H];   // 12/12 où la craie écrit en ce moment (la prof suit)
+      if (!part) return; q.fillText(part, x0, y0); q.strokeText(part, x0, y0); });
+    if (BOARD) BOARD.pen = pen; else PEN0 = pen;
     q.globalCompositeOperation = 'destination-out'; const rr = rng(5); for (let i = 0; i < 9000; i++) { q.fillStyle = `rgba(0,0,0,${0.25 + rr() * 0.6})`; q.fillRect(rr() * W, rr() * H, 1 + rr() * 2.5, 1 + rr() * 1.5); }   // grain de craie
     g.drawImage(tc, 0, 0);
     g.textAlign = 'left'; tex.needsUpdate = true; };
-  BOARD = { k: -1, draw, set(k) { k = Math.max(0, Math.min(1, k)); if (Math.abs(k - this.k) > 1e-3) { this.k = k; draw(k); } } };
+  BOARD = { k: -1, pen: PEN0, mesh: null, draw, set(k) { k = Math.max(0, Math.min(1, k)); if (Math.abs(k - this.k) > 1e-3) { this.k = k; draw(k); } } };
   draw(0); BOARD.k = 0; return tex;
 }
+/** 12/12 point du tableau où la prof écrit (monde), écarté de `out` m vers la salle et de `dx` m le long du tableau */
+export function boardPen(out = 0.45, dx = 0) { if (!BOARD || !BOARD.mesh || !BOARD.pen) return null; const [u, v] = BOARD.pen, [w, h] = BOARD.size;
+  BOARD.mesh.updateWorldMatrix(true, false); return BOARD.mesh.localToWorld(new THREE.Vector3((u - 0.5) * w + dx, (0.5 - v) * h, out)); }
 export function updateBoard(t) { const SB = (window.SPEC || {}).board; if (!BOARD || !SB) return; const a = SB.write_start ?? 0, b = SB.write_end ?? a; BOARD.set(b > a ? (t - a) / (b - a) : (t >= a ? 1 : 0)); }
 function signTex(lines, bg = '#2a4a8a', fg = '#ffffff') { return canvasTex(512, 160, (c, W, H) => { c.fillStyle = bg; c.fillRect(0, 0, W, H); c.fillStyle = fg; c.textAlign = 'center';
   c.font = `bold ${H * 0.42}px sans-serif`; c.fillText(lines[0], W / 2, H * 0.52); if (lines[1]) { c.font = `${H * 0.2}px sans-serif`; c.fillText(lines[1], W / 2, H * 0.82); } }); }
@@ -101,7 +108,7 @@ export const SETS_REAL = {
     const SB = (window.SPEC || {}).board;   // 11/12 tableau qui s'écrit (SPEC.board = { text, write_start, write_end })
     const board = std(SB ? writableBoard(SB) : chalkboardTex(['Fonctions du second degré', 'f(x) = ax² + bx + c', 'Δ = b² − 4ac', 'sommet : x = −b / 2a']), 0.92);
     boxR(front, 4.3, 1.45, 0.05, plain('#b8bec6', 0.35, 0.6), [-0.2, 1.62, 0.03]);
-    plane(front, 4.15, 1.32, board, [-0.2, 1.62, 0.06]);
+    const bm = plane(front, 4.15, 1.32, board, [-0.2, 1.62, 0.06]); if (SB && BOARD) { BOARD.mesh = bm; BOARD.size = [4.15, 1.32]; }
     boxR(front, 4.2, 0.04, 0.12, plain('#b8bec6', 0.35, 0.6), [-0.2, 0.9, 0.09]);
     for (let i = 0; i < 4; i++) boxR(front, 0.08, 0.012, 0.012, plain(['#ffffff', '#f2e05a', '#f4a0c0', '#ffffff'][i], 0.9), [-1.5 + i * 0.12, 0.925, 0.1]);
     model(front, 'wall_clock', { pos: [1.55, 2.62, 0.02], h: 0.36 });
