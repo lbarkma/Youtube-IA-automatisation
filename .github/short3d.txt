@@ -1,2 +1,2 @@
 short3d_maquette_1
-# v2 : début qui explique le principe (retour Bryan 12/12 16h34)
+# v3 : début en découverte (retour Bryan 12/12 16h38)
