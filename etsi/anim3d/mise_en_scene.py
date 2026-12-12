@@ -265,7 +265,7 @@ class Stage:
                 self.n_tight += 1
                 continue
             sp = self.char(who, self.speaker_action(who, do), expr, **({"face_to": to_role} if to_role else {}))
-            if to_role and not (self.seated.get(who) and self.seated.get(to_role)) and _d(self.pos[who], self.pos[to_role]) < 1.7 and self.rng.random() < 0.6:   # deux élèves assis : pas d'amorce (caméra coincée entre les tables)   # amorce : on voit l'épaule de celui qui écoute
+            if to_role and not (self.seated.get(who) or self.seated.get(to_role)) and _d(self.pos[who], self.pos[to_role]) < 1.7 and self.rng.random() < 0.6:   # deux élèves assis : pas d'amorce (caméra coincée entre les tables)   # amorce : on voit l'épaule de celui qui écoute
                 self.add(s0, s1, "over_shoulder", [sp, self.char(to_role, "idle" if not self.seated.get(to_role) else "fidget", face_to=who)], focus=0, camera="dolly")
             else:
                 fr = ["medium", "closeup"][self.n_tight % 2] if do not in ("shock",) else "extreme"   # TOI : très gros plan seulement sur un choc

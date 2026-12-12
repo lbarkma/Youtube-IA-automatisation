@@ -314,7 +314,7 @@ function cameraFor(B, t, u) {
   if (shot.cam_pos) { pos = V(...shot.cam_pos); if (shot.cam_look) target = V(...shot.cam_look); if (shot.cam_fov) fov = shot.cam_fov; }
   // personne ne bouche le sujet : si une tête est entre la caméra et le sujet (ou collée à l'objectif), on décale l'angle
   if (CONTINUITY && framing !== 'pov' && framing !== 'over_shoulder' && focus && !shot.cam_pos) {
-    const all = [...chars, ...(B.extras || [])].filter(c => c !== focus && !c.pov && !(B.cull && B.cull.has(c)) && !(c.spec && (shot.hide || []).includes(c.spec.role)));   // 11/12 : pas l'état visible du plan d'avant (sinon la 1re image du plan a une autre caméra)
+    const all = [...chars, ...(B.extras || [])].filter(c => c !== focus && !c.pov && !(B.cull && B.cull.has(c)) && !(c.spec && (shot.hide || []).includes(c.spec.role)) && !(c.spec && c.spec._cast && LOOK_TOI));   // 12/12 un perso de décor qui gêne est écarté (cull) plutôt que de tourner la caméra   // 11/12 : pas l'état visible du plan d'avant (sinon la 1re image du plan a une autre caméra)
     const blocked = (p) => all.some(c => { const h = headPos(c), seg = target.clone().sub(p), L = seg.length(); seg.normalize();
       const k = h.clone().sub(p).dot(seg); if (k < 0.05 || k > L - 0.45) return false;
       const lat = h.clone().sub(p).sub(seg.clone().multiplyScalar(k)).length(); return lat < 0.3 * c.scale + 0.12 || p.distanceTo(h) < 0.75; });
@@ -457,7 +457,9 @@ window.render = function (t) {
           const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c);
           if (built.focus && fr !== 'wide' && fr !== 'over_shoulder') {   // 12/12 mise en scène auto : un perso de décor ENTRE la caméra et le sujet est écarté (jamais un dos plein cadre)
             const fp = headPos(built.focus).sub(camera.position), fz = fp.dot(fwd), hp = headPos(c).sub(camera.position);
-            if (z > 0 && z < fz - 0.25) { const ax = fp.clone().normalize(), lat = hp.clone().sub(ax.clone().multiplyScalar(hp.dot(ax))).length(); if (lat < 0.45 * (c.scale || 1)) built.cull.add(c); } } } }
+            const ax = fp.clone().normalize(), bp = c.root.position.clone().add(new THREE.Vector3(0, 0.85 * (c.scale || 1), 0)).sub(camera.position);   // tête ET buste (un adulte debout cache avec son corps)
+            for (const q of [hp, bp]) { const zq = q.dot(fwd); if (zq > 0 && zq < fz - 0.25) { const lat = q.clone().sub(ax.clone().multiplyScalar(q.dot(ax))).length(); if (lat < 0.45 * (c.scale || 1)) built.cull.add(c);
+              if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } } } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
