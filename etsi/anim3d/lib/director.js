@@ -208,6 +208,10 @@ function buildShot(shot) {
       if (post) { const b = mesh2(new THREE.CircleGeometry(0.4, 24), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; e.root.add(b); }
       scene.add(e.root); objects.push(e.root); extras.push(e);
     });
+    if (stand && LOOK_TOI) extras.forEach((e, i) => {   // 13/12 figurants debout : ils se parlent par petits groupes (tournés de 3/4 vers le voisin), au lieu de tous fixer la caméra
+      let best = null, bd = 1.3; extras.forEach(o => { if (o === e) return; const d = Math.hypot(o.base.x - e.base.x, o.base.z - e.base.z); if (d < bd) { bd = d; best = o; } });
+      if (!best) return; e.yaw = 0.6 * Math.atan2(best.base.x - e.base.x, best.base.z - e.base.z); e.root.rotation.y = e.yaw;
+      if (e.action === 'idle') e.action = i % 2 ? 'talk' : 'laugh'; });
   }
   for (const pr of shot.props3d || []) {   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
     let m = null;
