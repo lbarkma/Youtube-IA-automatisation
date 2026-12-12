@@ -96,13 +96,14 @@ jobs:
         env:
           RENDER3D_SCALE: ${{ needs.plan.outputs.scale }}
         run: |
+          nproc; free -g | head -2
           read A B < <(python3 -c "
           import json, math
           s = json.load(open('${{ needs.plan.outputs.spec }}')); n = math.ceil(s['duration'] * 30); N = int('${{ needs.plan.outputs.shards }}'); k = ${{ matrix.k }}
           per = math.ceil(n / N); print(k * per, min(n, (k + 1) * per))")
           echo "images $A -> $B"
           mkdir -p out
-          if [ "$A" -lt "$B" ]; then node etsi/anim3d/render3d.js "${{ needs.plan.outputs.spec }}" "out/part$(printf %03d ${{ matrix.k }}).mp4" 30 4 $A $B; fi
+          if [ "$A" -lt "$B" ]; then node etsi/anim3d/render3d.js "${{ needs.plan.outputs.spec }}" "out/part$(printf %03d ${{ matrix.k }}).mp4" 30 2 $A $B; fi
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.k }}

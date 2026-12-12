@@ -49,9 +49,10 @@ function serve() {
     if (from >= to) return null;
     const page = await browser.newPage({ viewport: { width: RW, height: RH } });
     page.on('pageerror', e => console.error('ERREUR moteur 3D :', e.message));
+    page.setDefaultTimeout(600000);   // pleine résolution en logiciel (SwiftShader) : une image peut dépasser 30 s sur une machine GitHub
     await page.addInitScript(([s, w, h]) => { window.SPEC = s; window.RENDER_W = w; window.RENDER_H = h; }, [spec, RW, RH]);
     await page.goto(url);
-    await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
+    await page.waitForFunction(() => window.ready === true, null, { timeout: 600000 });
     await page.evaluate(() => document.fonts.ready);
     const seg = path.join(dir, `part${String(k).padStart(2, '0')}.mp4`);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
