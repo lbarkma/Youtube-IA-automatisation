@@ -1,1 +1,1 @@
-{"spec": "etsi/anim3d/calibrage/test_auto_1min_spec.json", "shards": 8, "scale": 1, "name": "test_auto_1min_hd"}
+{"script": "etsi/anim3d/calibrage/test_longue_auto.json", "shards": 10, "scale": 1, "name": "test_longue_auto_son"}

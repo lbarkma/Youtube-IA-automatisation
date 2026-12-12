@@ -396,7 +396,10 @@ function animate(B, t) {
         ch.reachNow = { i: RS.arm === 'left' ? 0 : 1, at: RS.at, w }; } else ch.reachNow = null;
       let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn; }
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
-    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { expr: exprNow, u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
+    // 12/12 lèvres calées sur la VRAIE voix : SPEC.speech[role] = { t0, fps, env: "0359…" } (ouverture 0-9 par image, tirée de l'audio)
+    const SP = SPEC.speech && ch.spec.role && SPEC.speech[ch.spec.role]; let talkOpen;
+    if (SP && !frozen) { const j = Math.floor((t - SP.t0) * SP.fps); talkOpen = j >= 0 && j < SP.env.length ? (+SP.env[j]) / 9 : 0; }
+    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { talkOpen, expr: exprNow, u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12 }); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
     if (isLying(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit
@@ -495,7 +498,7 @@ window.render = function (t) {
     // caché par un perso plus proche (tête ou corps) : pas de badge, comme chez TOI
     if (heads.some(o => o !== hd && o.d < hd.d - 0.2 && ((Math.hypot(o.x - bx, o.y - by) < o.r * 1.25) || (Math.abs(o.x - bx) < o.r * 1.5 && by > o.y)))) continue;
     const bt = ch.spec.badge_to, bat = ch.spec.badge_at ?? 0.5, rk = bt !== undefined ? clamp((tShot - bat) / 0.35) : 1;
-    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), delta: ch.spec.badge_delta, k: Math.min(1, tShot / 0.9) }); }
+    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), delta: bt !== undefined && tShot < bat ? undefined : ch.spec.badge_delta, k: bt !== undefined ? clamp((tShot - bat) / 1.1) : Math.min(1, tShot / 0.9) }); }
   badges.sort((p, q) => q.d - p.d);
   drawOverlay(overlay, { badges, shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen,
     pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: (SPEC.real || SPEC.all_white) ? '#ffffff' : built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });

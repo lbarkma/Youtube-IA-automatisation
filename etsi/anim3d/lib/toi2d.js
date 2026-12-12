@@ -412,7 +412,9 @@ export function drawTOI(g, o, x, P, opts) {
   if (opts.white) for (const sd of [-1, 1]) {   // joues roses (TOI)
     if (ts && sd === ts && at > 0.55) continue; const gx = fx + sd * 58 * (ts && sd === ts ? 0.7 : 1), gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
     gr.addColorStop(0, 'rgba(255,130,165,0.16)'); gr.addColorStop(1, 'rgba(255,130,165,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(gx, gy, 24, 15, 0, 0, Math.PI * 2); g.fill(); }
-  mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 64, t);
+  if (P.talkOpen > 0.12 && !P.sleep) { const o = P.talkOpen, mx = fx + turn * 14, my = hc + 64;   // 12/12 bouche ouverte au rythme de la voix
+    ell(g, mx, my + 2, 9 + 4 * o, 3 + 10 * o, '#5a1e3a', 5.5); if (o > 0.45) ell(g, mx, my + 2 + 5 * o, 5 + 2 * o, 2 + 2 * o, '#e0707a', 0); }
+  else mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 64, t);
   if (x.eyeDots && lid < 0.9) for (const sd of [-1, 1]) for (const [dx, dy] of [[-6, 6], [5, 9], [-1, 14], [7, 2]]) ell(g, eyeX(sd) + dx * eyeK(sd) + look * 5, ey + dy, 2.6, 2.6, '#ff8fb8', 0);   // yeux pailletés (rouquin TOI)
   if (x.clip) { g.save(); g.translate(H.cx - rxH * 0.45, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -26, -7, 26, 7, 6), x.clip, 4); g.restore(); }
   if (x.earrings) for (const sd of [-1, 1]) { if (ts && sd === ts && at > 0.35) continue; const ex = H.cx + sd * rxH * (0.98 - (ts && sd === -ts ? 0.22 * at : 0))   /* oreille visible = côté proche (TOI) */, eyy = hc + ryH * 0.32; ell(g, ex, eyy, 7, 7, '#ffffff', 4); shape(g, c => { c.moveTo(ex, eyy + 10); c.lineTo(ex + 7, eyy + 20); c.lineTo(ex, eyy + 30); c.lineTo(ex - 7, eyy + 20); c.closePath(); }, '#ffffff', 4); }

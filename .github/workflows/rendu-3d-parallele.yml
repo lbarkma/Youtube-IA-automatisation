@@ -10,6 +10,10 @@ on:
     paths: [".github/rendu3d.json"]
   workflow_dispatch:
     inputs:
+      script:
+        description: "Script dialogué (longue auto : voix + mise en scène + son), à la place d'un SPEC"
+        required: false
+        default: ""
       spec:
         description: "SPEC JSON (chemin dans le dépôt)"
         required: false
@@ -39,6 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       idx: ${{ steps.p.outputs.idx }}
+      script: ${{ steps.p.outputs.script }}
       spec: ${{ steps.p.outputs.spec }}
       audio: ${{ steps.p.outputs.audio }}
       shards: ${{ steps.p.outputs.shards }}
@@ -48,6 +53,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         env:
+          I_SCRIPT: ${{ inputs.script }}
           I_SPEC: ${{ inputs.spec }}
           I_AUDIO: ${{ inputs.audio }}
           I_SHARDS: ${{ inputs.shards }}
@@ -60,12 +66,34 @@ jobs:
           if not os.environ.get('I_SPEC') and pathlib.Path('.github/rendu3d.json').exists():
               c = json.load(open('.github/rendu3d.json'))
           g = lambda k, d: str(os.environ.get('I_' + k.upper()) or c.get(k) or d)
-          spec = g('spec', ''); assert spec, 'spec manquant'
+          script = g('script', '')
+          spec = 'prep/spec.json' if script else g('spec', ''); assert spec, 'spec manquant'
+          print('script=' + script)
           n = int(g('shards', '40'))
-          print('spec=' + spec); print('audio=' + g('audio', '')); print('shards=%d' % n)
-          print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(spec).stem))
+          print('spec=' + spec); print('audio=' + ('prep/audio.m4a' if script else g('audio', ''))); print('shards=%d' % n)
+          print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(script or spec).stem))
           print('idx=' + json.dumps(list(range(n))))
           PY
+      # longue automatique : voix ElevenLabs → minutage → mise en scène → SPEC + bande son (voix, bruitages, musique)
+      - if: steps.p.outputs.script != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - if: steps.p.outputs.script != ''
+        name: Voix + mise en scène + son
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+          python -m etsi.anim3d.longue_auto "${{ steps.p.outputs.script }}" prep
+          rm -rf prep/sfx prep/voix.wav
+      - if: steps.p.outputs.script != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: prep/
+          retention-days: 14
 
   render:
     needs: plan
@@ -88,6 +116,11 @@ jobs:
           npx playwright install-deps chromium || echo "dépendances déjà présentes (Chrome du runner)"
           # même navigateur qu'en local (Chrome récent) : le Chromium 131 de Playwright 1.49 rend certains plans autrement (persos proches non écartés)
           google-chrome --version
+      - if: needs.plan.outputs.script != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
       - name: Assets Poly Haven
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -122,8 +155,14 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
         with:
+          pattern: part-*
           path: parts
           merge-multiple: true
+      - if: needs.plan.outputs.script != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
       - name: Recoller (+ audio)
         run: |
           ls parts | sort > /dev/null
@@ -149,4 +188,5 @@ jobs:
           rel=rendus-3d
           gh release view $rel >/dev/null 2>&1 || gh release create $rel --title "Rendus 3D" --notes "Vidéos rendues par le moteur 3D en parallèle." --prerelease --target ${{ github.sha }} || rel=polyhaven-assets
           gh release upload $rel "$NAME.mp4" --clobber
+          if [ -f prep/spec.json ]; then cp prep/spec.json "$NAME.spec.json"; cp prep/audio.m4a "$NAME.audio.m4a"; gh release upload $rel "$NAME.spec.json" "$NAME.audio.m4a" --clobber; fi
           echo "publié dans la release $rel

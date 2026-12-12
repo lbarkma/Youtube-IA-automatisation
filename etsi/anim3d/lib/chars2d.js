@@ -300,6 +300,7 @@ export function pose2d(ch, action, t, opts = {}) {
   if (P.arms && gname !== 'wave') P.wave = undefined;
   // 11/12 visage vivant (TOI) : expression imposée par le plan (ou sa frise « faces »), transition douce, coups d'œil et sourcils qui bougent
   if (opts.expr) P.expr = opts.expr; else if (ch.spec && ch.spec.expr) P.expr = ch.spec.expr;
+  if (opts.talkOpen !== undefined) { P.talkOpen = opts.talkOpen; if (P.expr === 'talk') P.expr = 'neutral'; }   // voix réelle : la bouche suit l'audio, l'expression reste
   const jump = ch._lastT === undefined || t < ch._lastT || t - ch._lastT > 0.12; ch._lastT = t;   // image isolée (aperçu) : pas de transition
   if (jump) { ch._exprPrev = null; ch._armLast = null; }
   if (ch._expr !== P.expr || t < (ch._exprT0 ?? -1)) { ch._exprPrev = ch._expr; ch._expr = P.expr; ch._exprT0 = t; }

@@ -1,0 +1,201 @@
+{
+ "spec": {
+  "real": true,
+  "exposure": 1.1,
+  "extras_badges": true,
+  "badge_icon": "money",
+  "skin": "beige",
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "strings": "#7fd0ff"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#f1e4c6",
+    "inner": "#f2b52e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#5a3420",
+    "girl": true,
+    "clip": "#f2c12e"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f6a3a",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a",
+    "eyeDots": true,
+    "strings": "#2f6a3a"
+   },
+   "prof": {
+    "top": "dress",
+    "color": "#1f7a80",
+    "pants": "#1f7a80",
+    "hair": "bob",
+    "hairColor": "#141018",
+    "girl": true,
+    "bigGlasses": "#e8302a",
+    "earrings": true,
+    "longDress": true,
+    "ribbon": "#f0a030",
+    "tall": 1.3
+   }
+  },
+  "grade": {
+   "tintH": [
+    0.035,
+    0.015,
+    -0.03
+   ],
+   "sat": [
+    1.0,
+    1.12,
+    1.04
+   ]
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "theo": "G",
+  "prof": "FA"
+ },
+ "scenes": [
+  {
+   "set": "classroom_real",
+   "cast": {
+    "prof": "board",
+    "hero": "center",
+    "lea": "left",
+    "theo": "right"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans ce lycée, chaque mensonge te coûte cent euros. Prélevés direct sur ton compte.",
+     "on": "hero",
+     "do": "nervous",
+     "expr": "nervous"
+    },
+    {
+     "who": "prof",
+     "text": "Alors, qui n'a pas fait ses devoirs ?",
+     "to": "class",
+     "expr": "stern",
+     "react": "scared"
+    },
+    {
+     "who": "theo",
+     "text": "Moi je les ai faits, madame. Promis.",
+     "to": "prof",
+     "expr": "smile",
+     "react": "stern"
+    },
+    {
+     "who": "narr",
+     "text": "Et là, son compteur a bougé.",
+     "on": "theo",
+     "do": "shock",
+     "expr": "shock",
+     "badge": {
+      "theo": 700
+     },
+     "badge_at": 0.5
+    },
+    {
+     "who": "lea",
+     "text": "Théo… t'as perdu cent balles, là.",
+     "to": "theo",
+     "expr": "sly",
+     "react": "pained"
+    }
+   ]
+  },
+  {
+   "set": "hallway_real",
+   "cast": {
+    "hero": "hall_a",
+    "lea": "hall_b",
+    "theo": "locker"
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "Attends. Si mentir coûte de l'argent… alors dire la vérité, ça rapporte quoi ?",
+     "to": "lea",
+     "expr": "think",
+     "react": "sly"
+    },
+    {
+     "who": "lea",
+     "text": "Personne n'a jamais essayé. Tout le monde ment ici.",
+     "to": "hero",
+     "expr": "sly",
+     "react": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "walk_to:hero",
+     "dur": 2.2,
+     "expr": "angry"
+    },
+    {
+     "who": "theo",
+     "text": "Tiens. C'est tout ce qui me reste.",
+     "do": "give:coin",
+     "to": "hero",
+     "expr": "sad",
+     "react": "shock",
+     "badge": {
+      "theo": 0,
+      "hero": 1700
+     },
+     "badge_at": 1.0
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero": "desk_chair"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Ce soir-là, tu as compris un truc que personne n'avait vu.",
+     "on": "hero",
+     "do": "think",
+     "expr": "think"
+    },
+    {
+     "who": "hero",
+     "text": "Demain, je ne mens plus. Plus jamais.",
+     "do": "walk_to:bed",
+     "expr": "stern"
+    },
+    {
+     "who": "narr",
+     "text": "Et à minuit, ton compteur a explosé.",
+     "on": "hero",
+     "do": "shock",
+     "expr": "shock",
+     "pause": 0.6,
+     "badge": {
+      "hero": 1000000
+     },
+     "badge_at": 1.8
+    }
+   ]
+  }
+ ],
+ "badges": {
+  "hero": 1000,
+  "lea": 2400,
+  "theo": 800,
+  "prof": 5000
+ }
+}

@@ -47,7 +47,13 @@ export function drawOverlay(O, ctx) {
     const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); gr.addColorStop(0, 'rgba(120,210,255,0)'); gr.addColorStop(1, 'rgba(120,210,255,0.45)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   if (shot.mood === 'dream') { g.fillStyle = 'rgba(255,200,255,0.12)'; g.fillRect(0, 0, W, H); }
   // badges au-dessus des têtes (11/12) : pastille sombre (ou rouge) + icône + nombre
-  for (const b of ctx.badges || []) drawBadge(g, b, S);
+  // badges qui se chevauchent : on ne garde que le plus proche (TOI n'empile jamais deux pastilles)
+  const keep = [], bs = ctx.badges || [];
+  for (let i = bs.length - 1; i >= 0; i--) { const b = bs[i], fs = Math.max(14 * S, Math.min(110 * S, b.size * 0.36)), w = fs * (1.9 + 0.62 * String(b.text).length), h = fs * 1.45;
+    const r = { x0: b.x - w / 2, x1: b.x + w / 2, y0: b.y - h, y1: b.y };
+    if (keep.some(o => Math.min(o.r.x1, r.x1) - Math.max(o.r.x0, r.x0) > -fs * 0.15 && Math.min(o.r.y1, r.y1) - Math.max(o.r.y0, r.y0) > -fs * 0.1)) continue;
+    keep.push({ b, r }); }
+  for (const k of keep.reverse()) drawBadge(g, k.b, S);
   // vue subjective : tes mains en bas de l'image (09/12)
   if (ctx.pov) drawPovHands(g, W, H, { ...ctx.pov, t });
   // vignette légère (cinéma)
@@ -208,7 +214,7 @@ function drawBadge(g, b, S) {
     const k = b.k ?? 1, neg = String(b.delta).trim().startsWith('-'); g.globalAlpha = Math.min(1, k * 4) * (k > 0.85 ? (1 - k) / 0.15 : 1);
     g.font = `900 ${fs * 1.15}px Montserrat, DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.lineWidth = fs * 0.16; g.strokeStyle = 'rgba(20,20,40,0.85)';
     let dx = b.x, dy = y - fs * 0.6 - k * fs * 0.8;
-    if (dy < fs * 1.3) { g.textAlign = 'left'; g.textBaseline = 'middle'; dx = x + w + fs * 0.4 + k * fs * 0.6; dy = y + h / 2; }   // pas de place au-dessus (gros plan) : à droite du badge
+    if (dy < fs * 1.3) { g.textBaseline = 'middle'; dy = y + h + fs * 1.5 - k * fs * 0.5; }   // pas de place au-dessus (gros plan) : juste sous le badge (à droite, il chevauchait le badge du voisin)
     g.strokeText(b.delta, dx, dy); g.fillStyle = neg ? '#ff5a4e' : '#7dff7a'; g.fillText(b.delta, dx, dy); g.globalAlpha = 1; g.textAlign = 'left'; }
   g.restore();
 }
