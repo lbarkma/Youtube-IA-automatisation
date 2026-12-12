@@ -15,20 +15,25 @@
   [
    "01",
    "NARR",
-   "Dans cette ville, j'ai construit ma ville en miniature, dans mon garage. Et tout ce que je fais à la maquette arrive en vrai."
+   "Dans cette ville, j'ai construit une maquette de ma ville. Et tout ce que je fais à la maquette… arrive en vrai."
   ],
   [
    "02",
    "NARR",
-   "Ça a commencé par un éternuement. Atchoum. Dehors, tous les parapluies de la rue se sont retournés en même temps."
+   "Je m'appelle Tom. Depuis deux ans, chaque soir, je reconstruis ma ville en tout petit, dans mon garage. Chaque maison. Chaque rue. Chaque arbre."
   ],
   [
    "03",
    "NARR",
-   "Alors j'ai soufflé. Doucement. Et les éoliennes de la colline se sont mises à tourner. Toutes seules."
+   "Un soir, j'ai éternué dessus. Atchoum. Et dehors, dans la vraie rue, tous les parapluies se sont retournés. En même temps."
   ],
   [
    "04",
+   "NARR",
+   "J'ai cru à un hasard. Alors j'ai soufflé sur la colline de la maquette. Doucement. Et les vraies éoliennes se sont mises à tourner."
+  ],
+  [
+   "04b",
    "NARR",
    "J'ai posé mon doigt sur la boulangerie. En vrai, le boulanger a sursauté. Il a crié qu'il y avait un tremblement de terre."
   ],

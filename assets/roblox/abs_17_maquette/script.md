@@ -6,10 +6,15 @@ Recette v4/v5 : image 1 lisible sans le son, émotion (petite sœur Léa qui a p
 IMAGE 1 (obligatoire, 0-1 s) : écran partagé en hauteur. EN HAUT : le héros géant penché sur la maquette, joues gonflées, souffle (traits de vent). EN BAS : la vraie rue, arbres pliés, parapluies retournés, passants qui s'accrochent. Texte jaune « MAQUETTE = VRAIE VILLE ».
 Puis alterner sans cesse MAQUETTE (vue de dessus, petits blocs, lumière chaude garage) / VRAIE VILLE (même lieu, même angle) pour qu'on voie la correspondance.
 
+DÉBUT LENT ET CLAIR (retour Bryan 12/12 : « on ne comprend pas le début, ça va trop vite, on ne comprend pas le pourquoi ») :
+- 01 (0-5 s) : image 1 écran partagé, étiquettes jaunes « MA MAQUETTE » (haut) / « MA VRAIE VILLE » (bas), mêmes rues au même angle. Tenir chaque plan ≥ 2 s.
+- 02 : Tom (12 ans) qui colle une mini-maison, puis plan large du garage avec la maquette entière. Présenter le héros avant tout effet.
+- 03 : cause puis effet, toujours dans cet ordre et séparés : éternuement sur la maquette → coupe → vraie rue, parapluies retournés. Flèche/texte jaune « MAQUETTE → VRAIE VILLE ».
+- 04 : souffle sur la colline miniature → vraies éoliennes. Tom regarde par la fenêtre du garage, bouche ouverte : il comprend.
+Ensuite seulement le rythme accélère.
+
 Plans clés :
-- 02 éternuement « ATCHOUM » (onomatopée jaune) → rue, parapluies qui se retournent tous ensemble.
-- 03 souffle → éoliennes sur la colline.
-- 04 doigt géant sur la boulangerie maquette → vraie boulangerie, baguettes qui tombent, boulanger sursaute.
+- 04b doigt géant sur la boulangerie maquette → vraie boulangerie, baguettes qui tombent, boulanger sursaute.
 - 05-06 verre renversé, filet d'eau dans UNE rue de la maquette → la vraie rue des Lilas inondée (eau bleue jusqu'aux genoux), panneau « RUE DES LILAS », voisine sur le toit. TV « INFOS : INONDATION RUE DES LILAS ».
 - 07-08 Léa (8 ans, couettes) devant la TV, émue ; héros caché derrière la porte du garage, coupable.
 - 09 sèche-cheveux + petite cuillère sur la maquette → rue sèche le lendemain.
