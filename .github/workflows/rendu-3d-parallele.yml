@@ -85,7 +85,9 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji
           npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5
-          npx playwright install --with-deps chromium
+          npx playwright install-deps chromium
+          # même navigateur qu'en local (Chrome récent) : le Chromium 131 de Playwright 1.49 rend certains plans autrement (persos proches non écartés)
+          google-chrome --version
       - name: Assets Poly Haven
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -94,6 +96,7 @@ jobs:
           tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d && rm /tmp/polyhaven-assets.tar.gz
       - name: Rendu du morceau ${{ matrix.k }}
         env:
+          CHROME_PATH: /usr/bin/google-chrome
           RENDER3D_SCALE: ${{ needs.plan.outputs.scale }}
         run: |
           nproc; free -g | head -2
