@@ -43,7 +43,8 @@ voice:
   # pensée pour les Shorts). ELEVENLABS_VOICE_ID (ou le champ « voix » des workflows) la remplace.
   voice_id: "3Tp5mYhT9wrfnry9pzvV"   # Hugo (narrateur + héros). Liam TX3LPaxmHKxFdv7VOQHJ pour l'anglais
   # Qualité maximale (1 crédit/caractère). Ne pas passer en Flash/Turbo : voix nettement moins naturelle.
-  model_id: eleven_multilingual_v2
+  model_id: eleven_v4               # 12/12 Bryan : Eleven v4 + balises d’émotion ([curious], [whispers]…) pour toutes les voix off
+  stability_v4: 0.5                 # v4 : seuls stability et similarity existent ; la vitesse est appliquée après (atempo)
   stability: 0.30                   # plus bas = voix plus vivante et expressive
   similarity_boost: 0.8
   style: 0.55                       # plus haut = plus d'énergie et d'intonation

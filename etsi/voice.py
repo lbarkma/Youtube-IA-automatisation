@@ -17,6 +17,15 @@ from .models import AudioSegment, WordTiming
 from .utils import log, media_duration, run
 
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
+# 12/12 (Bryan : « la voix off n'a pas assez d'émotion ») : Eleven v4 joue les balises d'émotion écrites dans le
+# texte, en anglais minuscule entre crochets : « [curious] Dans ton garage… [whispers] Tu regardes… [gasps] [shouting]
+# Ta rue est INONDÉE ! ». Elles ne sont ni affichées (sous-titres) ni envoyées aux anciens modèles.
+EMO_TAG_RE = re.compile(r"\[[a-z][a-z ']*\]\s*")
+TAG_MODELS = ("eleven_v3", "eleven_v4")
+
+
+def strip_emotion_tags(text: str) -> str:
+    return re.sub(r"\s{2,}", " ", EMO_TAG_RE.sub("", text)).strip()
 
 
 def _words_from_alignment(alignment: dict) -> list[WordTiming]:
@@ -24,8 +33,14 @@ def _words_from_alignment(alignment: dict) -> list[WordTiming]:
     starts = alignment.get("character_start_times_seconds") or []
     ends = alignment.get("character_end_times_seconds") or []
     words: list[WordTiming] = []
-    buf, w_start, w_end = "", None, None
+    buf, w_start, w_end, depth = "", None, None, 0
     for ch, s, e in zip(chars, starts, ends):
+        if ch == "[":   # balise d'émotion v4 : jamais un mot affiché
+            depth += 1
+            continue
+        if depth:
+            depth -= ch == "]"
+            continue
         if ch.isspace():
             if buf:
                 words.append(WordTiming(word=buf, start=w_start, end=w_end))
@@ -69,9 +84,17 @@ class ElevenLabsVoice:
     def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
                    voice_id: str | None = None, emotion: dict | None = None) -> AudioSegment:
         emo = emotion or {}
+        model = emo.get("model_id", self.cfg.get("model_id", "eleven_multilingual_v2"))
+        if model.startswith(TAG_MODELS):
+            try:
+                return self._synthesize_v4(text, out, model, voice_id, emo)
+            except RuntimeError as exc:   # jamais de Short bloqué : repli sur Multilingual v2, sans balises
+                log.warning("%s indisponible (%s) : repli sur eleven_multilingual_v2", model, str(exc)[:200])
+                model = "eleven_multilingual_v2"
+        text = strip_emotion_tags(text)
         body = {
             "text": text,
-            "model_id": emo.get("model_id", self.cfg.get("model_id", "eleven_multilingual_v2")),
+            "model_id": model,
             "voice_settings": {
                 "stability": emo.get("stability", self.cfg.get("stability", 0.45)),
                 "similarity_boost": self.cfg.get("similarity_boost", 0.8),
@@ -85,6 +108,38 @@ class ElevenLabsVoice:
             body["previous_text"] = previous_text[-1000:]
         if next_text:
             body["next_text"] = next_text[:1000]
+        data = self._post(body, voice_id)
+        out.write_bytes(base64.b64decode(data["audio_base64"]))
+        words = _words_from_alignment(data.get("alignment") or {})
+        duration = media_duration(out)
+        if not words:
+            words = estimate_word_timings(text, duration)
+        return AudioSegment(path=str(out), duration=duration, words=words)
+
+    def _synthesize_v4(self, text: str, out: Path, model: str, voice_id: str | None, emo: dict) -> AudioSegment:
+        """Eleven v3/v4 : balises d'émotion dans le texte ; seuls stability/similarity existent (pas de style, de
+        vitesse ni de previous_text). Le débit voulu (voice.speed, 1,15 pour Hugo) est appliqué après coup (atempo)."""
+        if emo.get("tag") and not text.lstrip().startswith("["):
+            text = f"{emo['tag']} {text}"
+        body = {"text": text, "model_id": model,
+                "voice_settings": {"stability": float(self.cfg.get("stability_v4", 0.5)),
+                                   "similarity_boost": self.cfg.get("similarity_boost", 0.8)}}
+        data = self._post(body, voice_id)
+        raw = out.with_name(out.stem + "_v4raw.mp3")
+        raw.write_bytes(base64.b64decode(data["audio_base64"]))
+        words = _words_from_alignment(data.get("alignment") or {})
+        tempo = round(min(1.25, max(0.8, float(self.cfg.get("speed", 1.0)) * float(emo.get("speed", 1.0)))), 3)
+        if abs(tempo - 1.0) > 0.01:
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-filter:a", f"atempo={tempo}", "-ar", "44100", "-b:a", "128k", out])
+            words = [WordTiming(word=w.word, start=w.start / tempo, end=w.end / tempo) for w in words]
+        else:
+            out.write_bytes(raw.read_bytes())
+        duration = media_duration(out)
+        if not words:
+            words = estimate_word_timings(strip_emotion_tags(text), duration)
+        return AudioSegment(path=str(out), duration=duration, words=words)
+
+    def _post(self, body: dict, voice_id: str | None) -> dict:
         url = API.format(voice_id=voice_id or self.voice_id) + "?output_format=mp3_44100_128"
         headers = {"xi-api-key": self.key, "Content-Type": "application/json"}
         for attempt in range(5):
@@ -99,13 +154,7 @@ class ElevenLabsVoice:
             break
         else:
             raise RuntimeError("ElevenLabs indisponible après plusieurs essais.")
-        data = resp.json()
-        out.write_bytes(base64.b64decode(data["audio_base64"]))
-        words = _words_from_alignment(data.get("alignment") or {})
-        duration = media_duration(out)
-        if not words:
-            words = estimate_word_timings(text, duration)
-        return AudioSegment(path=str(out), duration=duration, words=words)
+        return resp.json()
 
 
 class DryRunVoice:
@@ -119,6 +168,7 @@ class DryRunVoice:
 
     def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
                    voice_id: str | None = None, emotion: dict | None = None) -> AudioSegment:
+        text = strip_emotion_tags(text)
         if self.espeak:
             wav = out.with_suffix(".wav")
             run([self.espeak, "-v", self.lang, "-s", "165", "-w", wav, text])
@@ -144,23 +194,23 @@ SPEAKER_RE = re.compile(r"«\s*\[(FA|F|G|H|V)(?::([a-zé]+))?\]\s*([^»]*?)\s*»
 # 09/12 : « speed » = facteur appliqué au débit de base (voice.speed, 1,15 comme Hugo), jamais sous 0,95 :
 # l'ancien débit fixe 0,9 + « elle murmure… » rendait la mère lente et hachée (blancs au milieu des phrases).
 EMOTIONS = {
-    "triste": {"stability": 0.5, "style": 0.25, "speed": 0.96,
+    "triste": {"tag": "[sad] [trembling voice]", "stability": 0.5, "style": 0.25, "speed": 0.96,
                "context": {"fr": "Elle dit d'une traite, épuisée, la voix brisée :",
                            "en": "She says in one breath, exhausted, her voice breaking:"}},
-    "peur": {"stability": 0.4, "style": 0.35, "speed": 1.0,
+    "peur": {"tag": "[scared] [breathless]", "stability": 0.4, "style": 0.35, "speed": 1.0,
              "context": {"fr": "Elle dit très vite, terrifiée, la voix tremblante :", "en": "She says quickly, terrified, her voice trembling:"}},
     # 02/12 (série « Tu te réveilles dans le corps de… ») : harceleur qui menace à voix basse ; mère épuisée mais tendre
-    "menace": {"stability": 0.45, "style": 0.45, "speed": 0.97,
+    "menace": {"tag": "[menacing] [low voice]", "stability": 0.45, "style": 0.45, "speed": 0.97,
                "context": {"fr": "Il ricane, menaçant, à voix basse, sûr de lui :", "en": "He sneers, threatening, in a low cocky voice:"}},
-    "doux": {"stability": 0.55, "style": 0.25, "speed": 0.97,
+    "doux": {"tag": "[warmly] [softly]", "stability": 0.55, "style": 0.25, "speed": 0.97,
              "context": {"fr": "Elle dit tendrement, d'une traite, avec un sourire fatigué :",
                          "en": "She says tenderly, in one breath, with a tired smile:"}},
     # série « Le patron tyran » (02/12) : assistante glaciale, employé viré à bout, rire amer
-    "froid": {"stability": 0.7, "style": 0.15, "speed": 0.97,
+    "froid": {"tag": "[coldly]", "stability": 0.7, "style": 0.15, "speed": 0.97,
               "context": {"fr": "Elle dit d'une voix glaciale, sèche, pleine de mépris :", "en": "She says in an icy, curt voice, full of contempt:"}},
-    "brise": {"stability": 0.5, "style": 0.2, "speed": 0.96,
+    "brise": {"tag": "[crying softly]", "stability": 0.5, "style": 0.2, "speed": 0.96,
               "context": {"fr": "Il dit, épuisé, la voix brisée, au bord des larmes :", "en": "He says, exhausted, his voice breaking, close to tears:"}},
-    "amer": {"stability": 0.45, "style": 0.35, "speed": 0.97,
+    "amer": {"tag": "[bitter laugh]", "stability": 0.45, "style": 0.35, "speed": 0.97,
              "context": {"fr": "Il lâche avec un petit rire amer, plein de colère :", "en": "He scoffs with a bitter laugh, full of anger:"}},
 }
 # Voix des autres personnages, par langue de la piste (vidéo anglaise + piste française doublée).
@@ -186,8 +236,8 @@ DEFAULT_CHARACTER_VOICES = CHARACTER_VOICES_BY_LANG["fr"]
 
 
 def strip_speaker_tags(text: str) -> str:
-    """Texte affiché / lu sans les balises de personnage."""
-    return SPEAKER_RE.sub(lambda m: f"« {m.group(3)} »", text)
+    """Texte affiché / lu sans les balises de personnage ni les balises d'émotion v4."""
+    return strip_emotion_tags(SPEAKER_RE.sub(lambda m: f"« {m.group(3)} »", text))
 
 
 def split_speakers(text: str) -> list[tuple[str | None, str]]:
