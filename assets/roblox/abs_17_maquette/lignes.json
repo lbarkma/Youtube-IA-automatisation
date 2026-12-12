@@ -15,32 +15,23 @@
   [
    "01",
    "NARR",
-   "Dans cette ville, j'ai construit une maquette de ma ville. Et tout ce que je fais à la maquette… arrive en vrai."
+   "Dans mon garage, j'ai trouvé une maquette de la ville où j'habite. Il y a même ma maison."
   ],
   [
    "02",
    "NARR",
-   "Je m'appelle Tom. Depuis deux ans, chaque soir, je reconstruis ma ville en tout petit, dans mon garage. Chaque maison. Chaque rue. Chaque arbre."
+   "Un jour, j'ai éternué dessus. Atchoum. Et quelques secondes plus tard… une tornade est passée juste à côté de chez moi."
   ],
   [
    "03",
    "NARR",
-   "Un soir, j'ai éternué dessus. Atchoum. Et dehors, dans la vraie rue, tous les parapluies se sont retournés. En même temps."
+   "Alors j'ai voulu vérifier. J'ai versé un peu d'eau sur la maquette. Dans la rue des Lilas. Ma rue."
   ],
   [
    "04",
    "NARR",
-   "J'ai cru à un hasard. Alors j'ai soufflé sur la colline de la maquette. Doucement. Et les vraies éoliennes se sont mises à tourner."
-  ],
-  [
-   "04b",
-   "NARR",
-   "J'ai posé mon doigt sur la boulangerie. En vrai, le boulanger a sursauté. Il a crié qu'il y avait un tremblement de terre."
-  ],
-  [
-   "05",
-   "NARR",
-   "Puis j'ai renversé mon verre d'eau. Juste un peu. Dans la rue des Lilas."
+   "J'ai couru à la fenêtre. Et ma rue… était complètement inondée !",
+   "revelation"
   ],
   [
    "06",
@@ -66,7 +57,7 @@
   [
    "10",
    "NARR",
-   "Mais en nettoyant, j'ai remarqué un détail. Je n'avais jamais construit l'intérieur de ma maison."
+   "Mais en regardant de plus près, j'ai remarqué un détail. Sur la maquette, les fenêtres de ma maison étaient allumées."
   ],
   [
    "11",

@@ -1,4 +1,4 @@
-# Absurville — Dans cette ville, tout ce que je fais à ma maquette arrive en vrai 😳 (FR, ~120-135 s, 9:16)
+# Absurville — J'ai trouvé une maquette de ma ville dans mon garage… 😳 (FR, ~120-135 s, 9:16)
 
 Idée de Bryan (12/12) : un garçon construit sa ville en maquette dans son garage ; souffler = vent, eau renversée = inondation dans la même rue ; il voit sa maison, et lui-même dedans ; il « casse » la simulation et voit un visage géant derrière une vitre = le spectateur qui regarde le TikTok/Short.
 Recette v4/v5 : image 1 lisible sans le son, émotion (petite sœur Léa qui a peur), bruitages audibles, musique Enchanted Garden + COUPURE avant la ligne 19, textes jaunes, Hugo conteur, -12 LUFS, avatars v3. AuditZ + AuditInterp = 0.
@@ -6,12 +6,12 @@ Recette v4/v5 : image 1 lisible sans le son, émotion (petite sœur Léa qui a p
 IMAGE 1 (obligatoire, 0-1 s) : écran partagé en hauteur. EN HAUT : le héros géant penché sur la maquette, joues gonflées, souffle (traits de vent). EN BAS : la vraie rue, arbres pliés, parapluies retournés, passants qui s'accrochent. Texte jaune « MAQUETTE = VRAIE VILLE ».
 Puis alterner sans cesse MAQUETTE (vue de dessus, petits blocs, lumière chaude garage) / VRAIE VILLE (même lieu, même angle) pour qu'on voie la correspondance.
 
-DÉBUT LENT ET CLAIR (retour Bryan 12/12 : « on ne comprend pas le début, ça va trop vite, on ne comprend pas le pourquoi ») :
-- 01 (0-5 s) : image 1 écran partagé, étiquettes jaunes « MA MAQUETTE » (haut) / « MA VRAIE VILLE » (bas), mêmes rues au même angle. Tenir chaque plan ≥ 2 s.
-- 02 : Tom (12 ans) qui colle une mini-maison, puis plan large du garage avec la maquette entière. Présenter le héros avant tout effet.
-- 03 : cause puis effet, toujours dans cet ordre et séparés : éternuement sur la maquette → coupe → vraie rue, parapluies retournés. Flèche/texte jaune « MAQUETTE → VRAIE VILLE ».
-- 04 : souffle sur la colline miniature → vraies éoliennes. Tom regarde par la fenêtre du garage, bouche ouverte : il comprend.
-Ensuite seulement le rythme accélère.
+DÉBUT (retours Bryan 12/12) : ne PAS énoncer la règle. Le spectateur la DÉCOUVRE avec le héros (émotion). Pas de texte « MAQUETTE = VRAIE VILLE ». Plans ≥ 2 s au début, cause puis effet séparés.
+- 01 : Tom soulève une bâche poussiéreuse dans le garage → maquette de toute la ville ; gros plan sur SA maison miniature. Étonnement.
+- 02 : éternuement « ATCHOUM » sur la maquette → coupe → vraie rue près de chez lui, tornade (entonnoir gris, feuilles, poubelles qui volent). Tom fronce les sourcils.
+- 03 : il verse quelques gouttes d'eau dans la mini rue des Lilas, devant sa mini maison (gros plan goutte).
+- 04 : il court à la fenêtre du garage → sa vraie rue inondée, eau jusqu'aux genoux, voitures qui flottent. Pause 0,5 s, visage choqué en gros plan. LÀ le spectateur comprend.
+- ligne 05 (verre) et 04b (boulangerie) supprimées. 10 : fenêtres de sa mini maison allumées (il n'a pas construit la maquette).
 
 Plans clés :
 - 04b doigt géant sur la boulangerie maquette → vraie boulangerie, baguettes qui tombent, boulanger sursaute.
