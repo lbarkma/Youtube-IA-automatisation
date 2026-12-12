@@ -493,7 +493,7 @@ window.render = function (t) {
     if (s0.z > 1) continue;   // derrière la caméra : ne cache rien
     heads.push({ ch, x: (s0.x + 1) / 2 * RW, y: (1 - s0.y) / 2 * RH, r: Math.abs((a.y - s0.y) / 2 * RH), d: camera.position.distanceTo(hp), a }); }
   for (const hd of heads) { const ch = hd.ch, a = hd.a; const eb = built.shot.extras_badges ?? SPEC.extras_badges, ei = (built.extras || []).indexOf(ch);
-    const b = ch.spec && (ch.spec.badge ?? (built.shot.badges || {})[ch.spec.role] ?? (ch.spec.extra && eb ? (Array.isArray(eb) ? eb[ei % eb.length] : String(Math.round(300 + ((ei * 7919 + 13) % 997) * 1.2))) : undefined)); if (b === undefined || b === null) continue;
+    const b = ch.spec && (ch.spec.badge ?? (built.shot.badges || {})[ch.spec.role] ?? (ch.spec.extra && eb ? (Array.isArray(eb) ? eb[ei % eb.length] : String(Math.round(300 + ((ei * 7919 + 13) % 997) * 1.2)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) : undefined)); if (b === undefined || b === null) continue;
     const bx = (a.x + 1) / 2 * RW, by = (1 - a.y) / 2 * RH;
     // caché par un perso plus proche (tête ou corps) : pas de badge, comme chez TOI
     if (heads.some(o => o !== hd && o.d < hd.d - 0.2 && ((Math.hypot(o.x - bx, o.y - by) < o.r * 1.25) || (Math.abs(o.x - bx) < o.r * 1.5 && by > o.y)))) continue;

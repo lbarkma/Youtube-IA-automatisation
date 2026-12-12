@@ -211,6 +211,11 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     return spec
 
 
+def fmt(v):
+    """1000000 → « 1 000 000 » (comme TOI)."""
+    return f"{v:,}".replace(",", " ") if isinstance(v, int) else v
+
+
 def apply_badges(spec: dict, start: dict, changes: list) -> None:
     """Badge au-dessus de chaque perso (la règle du concept chiffrée) : valeur du moment, et changement animé
     (le chiffre défile + « -100 » rouge qui monte) dans le plan où il arrive."""
@@ -229,11 +234,11 @@ def apply_badges(spec: dict, start: dict, changes: list) -> None:
             if r not in start:
                 continue
             v0 = value(r, s["start"])
-            c["badge"] = v0
+            c["badge"] = fmt(v0)
             ch = [(tc, nv) for tc, rr, nv in changes if rr == r and s["start"] < tc < s["end"]]
             if ch:
                 tc, nv = ch[0]
-                c["badge_to"], c["badge_at"] = nv, round(tc - s["start"], 2)
+                c["badge_to"], c["badge_at"] = fmt(nv), round(tc - s["start"], 2)
                 try:
                     d = float(nv) - float(v0)
                     c["badge_delta"] = ("+" if d > 0 else "-") + f"{abs(d):,.0f}".replace(",", " ")
