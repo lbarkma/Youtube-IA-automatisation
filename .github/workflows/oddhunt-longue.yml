@@ -43,7 +43,7 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then
             f=.github/oddhunt-longue.json
             echo "seed=$(jq -r '.seed // 1' $f)" >> "$GITHUB_OUTPUT"
-            echo "dry=$(jq -r '.dry_run // true' $f)" >> "$GITHUB_OUTPUT"
+            echo "dry=$(jq -r 'if .dry_run == false then "false" else "true" end' $f)" >> "$GITHUB_OUTPUT"
             echo "at=$(jq -r '.publish_at // ""' $f)" >> "$GITHUB_OUTPUT"
           else
             echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
