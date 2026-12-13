@@ -1,0 +1,137 @@
+"""Odd Hunt — rendre, vérifier et publier une LONGUE « Find the ODD One Out » (intrus/longue.py).
+
+Usage (GitHub Actions, workflow oddhunt-longue.yml) :
+  python -m intrus.longue_publier --seed 1 --dry-run              # rendre + vérifier, sans publier
+  python -m intrus.longue_publier --seed 1                        # publier tout de suite (public)
+  python -m intrus.longue_publier --seed 1 --publish-at 2026-12-13T16:00:00Z   # programmée
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from intrus import longue
+from intrus.quotidien import CHANNEL_ID, summary
+
+HISTORY = Path(__file__).with_name("historique_longues.json")
+EDITIONS = {
+    1: ("Winter", "❄️"),
+}
+TAGS = ["find the odd one out", "odd one out", "find the odd emoji out", "emoji quiz", "spot the odd one out",
+        "winter quiz", "christmas quiz", "easy medium hard impossible", "find the difference", "spot the difference",
+        "eye test", "brain test", "puzzle", "quiz", "odd hunt", "shell game", "memory game"]
+
+
+def fmt(t: float) -> str:
+    t = int(t)
+    return f"{t // 60}:{t % 60:02d}"
+
+
+def metadata(seed: int, segs) -> tuple[str, str]:
+    ed, icon = EDITIONS.get(seed, ("Winter", "❄️"))
+    n = max(s.data["n"] for s in segs if s.kind == "level")
+    title = f"Find the ODD One Out {icon} {ed} Edition | {n} Levels | Easy, Medium, Hard, Impossible"
+    chaps = "\n".join(f"{fmt(t)} {c}" for t, c in longue.chapters(segs))
+    desc = (f"Can you find the odd one out? {icon} In every grid, ONE emoji is different. Spot it before the timer runs out!\n"
+            f"{n} {ed.lower()} levels from Easy to Impossible, with mini-games in between: shell game, memory, "
+            "correct shadow, find the pair, spot 3 differences, guess the zoomed emoji and count the emojis.\n\n"
+            f"Count your points and tell us your score out of {n} in the comments! 👇\n\n"
+            f"{chaps}\n\n"
+            "Subscribe to Odd Hunt for a new puzzle every day.\n\n"
+            "#findtheoddoneout #emojiquiz #oddoneout #quiz #puzzle")
+    return title[:100], desc
+
+
+def check(path: Path, expected: float) -> list[str]:
+    pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
+                         "-of", "json", str(path)], capture_output=True, text=True, check=True)
+    info = json.loads(pr.stdout)
+    probs = []
+    dur = float(info["format"]["duration"])
+    if abs(dur - expected) > 3 or dur < 8 * 60:
+        probs.append(f"durée {dur:.0f} s (attendu {expected:.0f} s)")
+    v = [s for s in info["streams"] if s["codec_type"] == "video"]
+    if not v or (v[0]["width"], v[0]["height"]) != (1920, 1080):
+        probs.append("pas en 1920x1080")
+    if not any(s["codec_type"] == "audio" for s in info["streams"]):
+        probs.append("pas de son")
+    vol = subprocess.run(["ffmpeg", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mean = next((float(l.split("mean_volume:")[1].split()[0]) for l in vol.splitlines() if "mean_volume" in l), -99)
+    if not -30 <= mean <= -8:
+        probs.append(f"volume moyen {mean} dB anormal")
+    return probs
+
+
+def upload(path: Path, thumb: Path, title: str, desc: str, publish_at: str | None) -> str:
+    os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN", "")
+    from googleapiclient.http import MediaFileUpload
+    from etsi.youtube import _client
+    yt = _client()
+    chans = [c["id"] for c in yt.channels().list(part="id", mine=True).execute().get("items", [])]
+    if CHANNEL_ID not in chans:
+        raise RuntimeError(f"le jeton n'est pas celui d'Odd Hunt ({chans})")
+    status = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False, "embeddable": True}
+    if publish_at:
+        status.update(privacyStatus="private", publishAt=publish_at)
+    body = {"snippet": {"title": title, "description": desc, "tags": TAGS, "categoryId": "24",
+                        "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": status}
+    media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=16 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    vid = resp["id"]
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+        summary("🖼️ Miniature envoyée")
+    except Exception as e:  # chaîne non vérifiée : la miniature perso est refusée
+        summary(f"⚠️ Miniature refusée par YouTube : {e}")
+    return vid
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--publish-at", default="")
+    ap.add_argument("--out", type=Path, default=Path("out/longue"))
+    a = ap.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    hist = json.loads(HISTORY.read_text()) if HISTORY.exists() else {"videos": []}
+    if not a.dry_run and any(v["seed"] == a.seed for v in hist["videos"]):
+        summary(f"Longue graine {a.seed} déjà publiée : rien à faire.")
+        return 0
+    segs = longue.build(a.seed)
+    total = segs[-1].t0 + segs[-1].dur
+    video = a.out / f"longue_{a.seed}.mp4"
+    longue.produce(segs, video, a.seed)
+    png = longue.thumbnail(a.out / f"miniature_{a.seed}.png", a.seed)
+    thumb = png.with_suffix(".jpg")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(thumb)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/25,scale=320:-1,tile=8x6",
+                    "-frames:v", "1", str(a.out / f"planche_{a.seed}.jpg")], check=False)
+    title, desc = metadata(a.seed, segs)
+    summary(f"## Longue Odd Hunt (graine {a.seed}) : {fmt(total)}\n\nTitre : {title}\n\n```\n{desc}\n```")
+    probs = check(video, total)
+    if probs:
+        summary("❌ Vérification échouée : " + " ; ".join(probs))
+        return 1
+    summary("✅ Vérifications OK (durée, 1920x1080, son)")
+    if a.dry_run:
+        return 0
+    vid = upload(video, thumb, title, desc, a.publish_at or None)
+    summary(f"🚀 Envoyée : https://youtu.be/{vid}" + (f" (sortie {a.publish_at})" if a.publish_at else ""))
+    hist["videos"].append({"seed": a.seed, "video_id": vid, "title": title, "date": dt.date.today().isoformat(),
+                           "publish_at": a.publish_at, "duration": round(total)})
+    HISTORY.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

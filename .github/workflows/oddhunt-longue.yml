@@ -1,0 +1,77 @@
+name: Odd Hunt longue (quiz intrus 60 niveaux + mini-jeux)
+
+# Vidéo LONGUE 16:9 de la chaîne Odd Hunt (intrus/longue.py), lancée à la main.
+# dry_run = rendre + vérifier sans publier (la vidéo est dans les artefacts).
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Graine (1 = Winter Edition)"
+        default: "1"
+      dry_run:
+        description: "Rendre sans publier"
+        type: boolean
+        default: true
+      publish_at:
+        description: "Sortie programmée (ISO UTC, ex. 2026-12-13T16:00:00Z) ; vide = tout de suite"
+        default: ""
+  push:
+    branches: [claude/project-thread-ott4yq]
+    paths: [".github/oddhunt-longue.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oddhunt-longue
+  cancel-in-progress: false
+
+jobs:
+  longue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-inter
+      - run: pip install -r requirements.txt -r simu/requirements.txt
+      - name: Paramètres
+        id: p
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            f=.github/oddhunt-longue.json
+            echo "seed=$(jq -r '.seed // 1' $f)" >> "$GITHUB_OUTPUT"
+            echo "dry=$(jq -r '.dry_run // true' $f)" >> "$GITHUB_OUTPUT"
+            echo "at=$(jq -r '.publish_at // ""' $f)" >> "$GITHUB_OUTPUT"
+          else
+            echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
+            echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+            echo "at=${{ inputs.publish_at }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rendu, vérification et publication
+        env:
+          PYTHONPATH: .
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          INTRUS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.INTRUS_YOUTUBE_REFRESH_TOKEN }}
+          INTRUS_CHANNEL_ID: ${{ vars.INTRUS_CHANNEL_ID }}
+        run: |
+          args="--seed ${{ steps.p.outputs.seed }}"
+          [ "${{ steps.p.outputs.dry }}" = "true" ] && args="$args --dry-run"
+          [ -n "${{ steps.p.outputs.at }}" ] && args="$args --publish-at ${{ steps.p.outputs.at }}"
+          python -m intrus.longue_publier $args
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oddhunt-longue-${{ github.run_id }}
+          path: out/longue/
+          retention-days: 7
+      - name: Enregistrer l'historique
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intrus/historique_longues.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Odd Hunt : historique des longues"
+          for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 5)); done
