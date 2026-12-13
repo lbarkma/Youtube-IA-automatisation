@@ -134,6 +134,28 @@ VARIANTS = {
                       f"letters. Small white sticker label \"TOI\" with a curved arrow pointing at the guy. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
 }
 
+# 13/12 variante « séduisante » (feu vert coordinateur, Bryan voulait ce côté MrCoolBoy) : persos qui ont CLAIREMENT l'air adultes
+# (proportions adultes, visages matures, PAS de chibi), tenue à la mode, clin d'œil charmeur, cœurs ; sans nudité ni pose explicite.
+STYLE = ("glossy anime YouTube thumbnail in the style of the French channel MrCoolBoy: very thick dark outlines, smooth airbrushed cel shading, "
+         "neon rim lighting, ultra saturated pink, purple and blue palette, blurry fairy lights bokeh, sticker-like white label boxes with thick "
+         "black outline, huge bold rounded white text with a very thick black outline and one word in bright yellow. Adult anime proportions, "
+         "mature adult faces, NOT chibi. Both characters are clearly adults in their early twenties, fully clothed, no nudity, tasteful")
+MAN = "a handsome 22-year-old anime guy, clearly an adult, clean-shaven, no beard, spiky messy brown hair, blue hoodie"
+GIRL = ("a gorgeous 22-year-old anime woman, clearly an adult with mature features, long wavy pink-blonde hair with a pink bow, wearing a trendy "
+        "pink off-the-shoulder knit top and a short black pleated skirt, glossy lips, confident flirty look")
+LAB = ('white sticker label "TOI" with a curved blue arrow pointing at the guy, and a white sticker label "TA CRUSH" with a curved pink arrow '
+       'pointing at the woman')
+VARIANTS = {
+    "U_crush_clin": (f"Night shared apartment kitchen with purple neon and fairy lights. Left, big close-up: {MAN}, eyes wide, blushing red, sweat "
+                     f"drops, holding a steaming mug of hot coffee. Right, big close-up: {GIRL}, leaning on the counter towards him, playful flirty "
+                     "wink, finger on her lips, blushing, fanning herself because she feels his hot coffee, pink hearts floating around her. "
+                     f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT ?!\" with SENT in yellow"),
+    "V_crush_soiree": (f"Student party in a neon pink and purple apartment, blurred dancing young adults. Left, big close-up: {MAN}, flustered, "
+                       f"hand on his chest, blushing hard, sweat drops. Right, big close-up: {GIRL}, looking at the viewer over her shoulder with a "
+                       "confident charming smile and a wink, hand on her heart, blushing, hearts bursting around her. "
+                       f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
