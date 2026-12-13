@@ -82,6 +82,31 @@ VARIANTS = {
                   "\"TOI\" with a red arrow pointing at the man"),
 }
 
+# 13/12 prochaine longue (Bryan) : « Et si ta CRUSH ressentait TOUT ce que tu ressens ? », persos de 18 ANS ET PLUS (étudiants, coloc),
+# style MrCoolBoy : séduisants, pose romantique, HABILLÉS, rien d'explicite. Pas de « chibi » (ferait des persos enfantins).
+STYLE = ("vibrant modern romance anime style YouTube thumbnail, adult proportions, glossy anime eyes, thick black outlines, cel shading, "
+         "ultra saturated colors, high contrast, sharp focus, professional French YouTube thumbnail like the channel MrCoolBoy, "
+         "tasteful, fully clothed, family friendly")
+MAN = ("a handsome 20-year-old anime university student, clearly an adult young man, messy brown hair, light stubble, "
+       "wearing an open blue overshirt over a white t-shirt")
+GIRL = ("a beautiful 20-year-old anime university student, clearly an adult young woman, long wavy chestnut hair, glossy big eyes, "
+        "wearing a fitted cream knit sweater and jeans, fully clothed")
+VARIANTS = {
+    "O_crush_coloc": (f"Cozy modern shared student apartment kitchen at night with warm fairy lights. Left, close-up: {MAN}, leaning against "
+                      "the counter, sipping hot coffee, smug teasing half-smile, a small glowing pink heart-shaped link between him and her. "
+                      f"Right, close-up: {GIRL}, flushed bright red cheeks, hands on her cheeks, eyes wide, steam puffs from her head, "
+                      "as if she feels his hot drink, little hearts and sparkles around her. Top text \"ELLE SENT TOUT\" in " + TXT +
+                      ". A small white tag \"TOI\" with a red arrow pointing at the young man"),
+    "P_crush_split": (f"Split-screen thumbnail divided by a jagged diagonal glowing pink line. Left half, blue background: {MAN} stubbing his "
+                      "toe on a table leg, comic pain face, little stars. Right half, pink background: " + GIRL + ", in a university library, "
+                      "jumping and grabbing her own foot with the exact same pain face, books flying, students staring. "
+                      "Top text \"MÊME DOULEUR ?!\" in " + TXT + ". A small white tag \"TOI\" with a red arrow pointing at the young man"),
+    "Q_crush_amphi": (f"Big university lecture hall, sunny. Foreground right: {GIRL}, sitting at the desk, blushing intensely, biting her lip, "
+                      "hand on her chest over her heart, hearts bursting around her, embarrassed glance at the viewer. Background left: "
+                      f"{MAN}, looking at her with a shy smile, his heart glowing through his shirt in the same rhythm as hers (two glowing "
+                      "connected hearts). Top text \"ELLE SAIT ?!\" in " + TXT + ". A small white tag \"TOI\" with a red arrow pointing at the young man"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
