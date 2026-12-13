@@ -48,13 +48,28 @@ jobs:
           ls -la parts | head -50; ls parts/*.mp4 | wc -l
       - name: Recoller (+ audio)
         run: |
-          for f in $(ls parts/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          set -x
           name="${{ steps.p.outputs.name }}"
-          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
-          ffmpeg -y -loglevel error -i video.mp4 -i prep/audio.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$name.mp4"
-          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4 "$name.mp4"
+          mkdir -p norm
+          # morceaux faits sur des machines différentes : on les remet tous au même format avant de recoller
+          for f in $(ls parts/*.mp4 | sort); do
+            ffmpeg -y -loglevel error -i "$f" -an -c:v libx264 -preset veryfast -crf 17 -r 30 -pix_fmt yuv420p "norm/$(basename $f)" 2>&1 | tee -a diag.txt
+            echo "$(basename $f) $(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets,width,height -of csv=p=0 norm/$(basename $f))" >> diag.txt
+          done
+          for f in $(ls norm/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4 2>&1 | tee -a diag.txt
+          ffmpeg -y -loglevel error -i video.mp4 -i prep/audio.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$name.mp4" 2>&1 | tee -a diag.txt
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4 "$name.mp4" | tee -a diag.txt
+          test -s "$name.mp4"
           cp prep/spec.json "$name.spec.json"; cp prep/audio.m4a "$name.audio.m4a"
           echo "NAME=$name" >> "$GITHUB_ENV"
+      - name: Diagnostic (poussé sur la branche)
+        if: always()
+        run: |
+          ls -la parts prep >> diag.txt 2>&1 || true
+          mkdir -p data/diag && cp diag.txt data/diag/assemblage.txt
+          git config user.name "etsi-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/diag/assemblage.txt && git commit -qm "diag assemblage" && git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true
       - name: Publier dans la release rendus-3d
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
