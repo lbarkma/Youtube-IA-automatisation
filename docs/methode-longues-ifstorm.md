@@ -9,6 +9,17 @@
 À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
 `data/veille-longues/concepts-AAAA-MM-JJ.md`.
 
+## 0. Âge des personnages et romance (règle de Bryan, 13/12)
+
+- Tous les personnages principaux ont **18 ans ou plus** : étudiants (fac, BTS, prépa), coloc, premier appart, premier job,
+  permis, soirées étudiantes. Plus de collège ni de lycée. Les enfants n'existent que comme petits frères, petites sœurs
+  ou voisins, jamais dans une scène de romance.
+- Une **romance** est possible et souhaitée dans certaines histoires, façon bon manga : regards, mains qui se frôlent,
+  rougir, dormir sur l'épaule, presque-bisou interrompu, aveu. Rien d'explicite, pas de nudité, pas de langage sexuel :
+  la vidéo doit rester tout public pour YouTube.
+- Les miniatures peuvent reprendre les codes MrCoolBoy (deux persos proches, regard gêné, objet du concept), toujours
+  avec des persos adultes et sans rien de suggestif.
+
 ## 1. Le concept : une règle chiffrée + un objet + un verrou
 
 - Une seule règle, dite en une phrase, avec un chiffre : « de 1 à 20 000 km/h », « 1 pièce = 102 respirations »,
