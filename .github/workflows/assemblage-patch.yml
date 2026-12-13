@@ -1,0 +1,60 @@
+name: Recoller un rendu long avec un morceau refait
+
+# 13/12 : un morceau d'un rendu parallèle a dépassé la limite de 5 h de GitHub. On le refait ailleurs, on le dépose dans la
+# release rendus-3d (NOM.partXXX.mp4), puis ce workflow reprend les autres morceaux et la bande son du run d'origine et recolle tout.
+# Lancement : modifier .github/assemblage.json {"run", "name", "parts": [indices refaits]} et pousser. 1 seule machine.
+on:
+  push:
+    branches: [claude/project-thread-b6jdn7]
+    paths: [.github/assemblage.json]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - id: p
+        run: |
+          python3 -c "
+          import json; c = json.load(open('.github/assemblage.json'))
+          print('run=%s' % c['run']); print('name=%s' % c['name']); print('parts=%s' % ' '.join('%03d' % k for k in c['parts']))" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+          run-id: ${{ steps.p.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+          run-id: ${{ steps.p.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Morceaux refaits (release rendus-3d)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for k in ${{ steps.p.outputs.parts }}; do
+            gh release download rendus-3d -p "${{ steps.p.outputs.name }}.part$k.mp4" -D /tmp --clobber
+            mv "/tmp/${{ steps.p.outputs.name }}.part$k.mp4" "parts/part$k.mp4"
+          done
+          ls -la parts | head -50; ls parts/*.mp4 | wc -l
+      - name: Recoller (+ audio)
+        run: |
+          for f in $(ls parts/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          name="${{ steps.p.outputs.name }}"
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffmpeg -y -loglevel error -i video.mp4 -i prep/audio.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$name.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4 "$name.mp4"
+          cp prep/spec.json "$name.spec.json"; cp prep/audio.m4a "$name.audio.m4a"
+          echo "NAME=$name" >> "$GITHUB_ENV"
+      - name: Publier dans la release rendus-3d
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload rendus-3d "$NAME.mp4" "$NAME.spec.json" "$NAME.audio.m4a" --clobber
