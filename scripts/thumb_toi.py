@@ -156,6 +156,32 @@ VARIANTS = {
                        f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
 }
 
+# 13/12 10h Bryan : « très sexy et sensuelle en mode adulte ». Persos clairement ADULTES (~24 ans, visages et corps adultes, PAS chibi),
+# glamour façon miniature YouTube : tenues moulantes / maillot à la piscine, regard sensuel ; JAMAIS de nudité ni de pose explicite.
+STYLE = ("glossy anime YouTube thumbnail in the style of the French channel MrCoolBoy: very thick dark outlines, smooth airbrushed cel shading, "
+         "neon rim lighting, ultra saturated pink, purple and blue palette, sticker-like white label boxes with thick black outline, huge bold "
+         "rounded white text with a very thick black outline and one word in bright yellow. Mature adult anime proportions and faces, NOT chibi. "
+         "Both characters are clearly adults around 24. Glamorous and alluring but no nudity, no explicit pose, YouTube-safe")
+MAN = "a handsome 24-year-old anime man, clearly an adult, clean-shaven, no beard, spiky messy brown hair"
+GIRL = ("a stunning glamorous 24-year-old anime woman, clearly an adult with mature features and an adult figure, long wavy pink-blonde hair, "
+        "glossy lips, sultry half-lidded eyes")
+LAB = ('white sticker label "TOI" with a curved blue arrow pointing at the man, and a white sticker label "TA CRUSH" with a curved pink arrow '
+       'pointing at the woman')
+VARIANTS = {
+    "W_crush_soiree": (f"Glamorous neon rooftop party at night. Left, big close-up: {MAN} in a blue shirt, blushing hard, sweating, frozen. Right, "
+                       f"big close-up: {GIRL}, in a tight red satin evening dress with thin straps, hand on her hip, looking at the viewer with a "
+                       "sensual smile and a wink, blushing, pink hearts floating. "
+                       f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
+    "X_crush_piscine": (f"Sunny university swimming pool, turquoise water, sparkles. Left, big close-up: {MAN}, in a blue hoodie on the poolside, "
+                        f"eyes wide, nose slightly red, blushing. Right: {GIRL}, standing at the pool edge in a pink one-piece swimsuit with a "
+                        "pareo, wet hair, confident sensual look over her shoulder at him, blushing, hearts. "
+                        f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT ?!\" with SENT in yellow"),
+    "Y_crush_coloc": (f"Shared apartment living room at night, purple neon and fairy lights. Left, big close-up: {MAN} in a blue hoodie on the sofa, "
+                      f"blushing, sweat drops, holding a game controller. Right: {GIRL}, leaning in the doorway in a fitted black crop top and "
+                      "high-waisted jeans, biting her lip with a sultry wink, hand on her heart, blushing, pink hearts. "
+                      f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
