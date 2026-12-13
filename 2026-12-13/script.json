@@ -1,0 +1,1081 @@
+{
+  "question": "Et si tu pouvais rembobiner les 10 dernières secondes ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu pouvais rembobiner les dix dernières secondes ? Ta tasse explose par terre. Tu claques des doigts. Elle remonte dans ta main.",
+      "shots": [
+        {
+          "says": "Et si tu pouvais",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "center",
+              "facing": "right",
+              "move": "enter_left",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · 0 RETOUR",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Ta tasse explose",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cup",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "explosion"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · 0 RETOUR",
+          "sfx": [
+            "glass"
+          ]
+        },
+        {
+          "says": "Tu claques des doigts",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cup",
+              "place": "rise",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · 1 RETOUR",
+          "sfx": [
+            "magic",
+            "scratch"
+          ]
+        },
+        {
+          "says": "Elle remonte dans",
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "static",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · 1 RETOUR",
+          "sfx": [
+            "sparkle"
+          ]
+        }
+      ],
+      "keywords": [
+        "rembobiner"
+      ]
+    },
+    {
+      "narration": "[excited] Ta mère n'a rien vu. Le pouvoir est réel. Dix secondes, pas une de plus.",
+      "shots": [
+        {
+          "says": "Ta mère n'a rien vu",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "drink",
+              "pos": "right",
+              "facing": "right",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sneak",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h59 · 1 RETOUR",
+          "sfx": []
+        },
+        {
+          "says": "Le pouvoir est réel",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h59 · 1 RETOUR",
+          "sfx": [
+            "sparkle"
+          ]
+        },
+        {
+          "says": "Dix secondes, pas une",
+          "bg": "kitchen",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "watch",
+              "place": "big",
+              "count": 1,
+              "label": "-10 S"
+            }
+          ],
+          "fx": [
+            "clock"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h59 · 1 RETOUR",
+          "sfx": [
+            "tick"
+          ]
+        }
+      ],
+      "keywords": [
+        "réel"
+      ]
+    },
+    {
+      "narration": "En maths, tu réponds « Napoléon ». Toute la classe explose de rire. Clac, tu rembobines.",
+      "shots": [
+        {
+          "says": "En maths, tu réponds",
+          "bg": "school",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "teacher",
+              "action": "point",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "paper",
+              "place": "wall",
+              "count": 1,
+              "label": "12 × 3 = ?"
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · 1 RETOUR",
+          "sfx": []
+        },
+        {
+          "says": "Toute la classe explose",
+          "bg": "school",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boy",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "girl",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "teacher",
+              "action": "facepalm",
+              "pos": "far_right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · 1 RETOUR",
+          "sfx": [
+            "laugh"
+          ]
+        },
+        {
+          "says": "Clac, tu rembobines",
+          "bg": "school",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "36",
+          "big": "",
+          "label": "",
+          "tag": "10h15 · 2 RETOURS",
+          "sfx": [
+            "scratch"
+          ]
+        }
+      ],
+      "keywords": [
+        "Napoléon"
+      ]
+    },
+    {
+      "narration": "À la cantine, tu dis à Inès : « T'es belle comme un frigo. » Clac, clac, clac. Au quatrième essai, elle rit.",
+      "shots": [
+        {
+          "says": "À la cantine, tu",
+          "bg": "cafeteria",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "shock",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "fridge",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h30 · 2 RETOURS",
+          "sfx": [
+            "boing"
+          ]
+        },
+        {
+          "says": "Clac, clac, clac",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "facepalm",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash",
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · 5 RETOURS",
+          "sfx": [
+            "scratch",
+            "scratch"
+          ]
+        },
+        {
+          "says": "Au quatrième essai, elle",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "blush",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h31 · 5 RETOURS",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "frigo",
+        "quatrième essai"
+      ]
+    },
+    {
+      "narration": "[nervous] Dix-sept heures quatre. Ton petit frère court après son ballon. [shouting] Un bus fonce sur lui !",
+      "shots": [
+        {
+          "says": "Dix-sept heures quatre",
+          "bg": "street",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "phone",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "brother",
+              "action": "walk",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "ball",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "17h04 · 5 RETOURS",
+          "sfx": []
+        },
+        {
+          "says": "Ton petit frère court",
+          "bg": "street",
+          "framing": "medium",
+          "camera": "scroll",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "brother",
+              "action": "run",
+              "pos": "center",
+              "facing": "right",
+              "move": "cross",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "ball",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "17h04 · 5 RETOURS",
+          "sfx": [
+            "boing"
+          ]
+        },
+        {
+          "says": "Un bus fonce sur",
+          "bg": "street",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "brother",
+              "action": "scared",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "ball",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bus",
+              "place": "drive_across",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "17h04 · 5 RETOURS",
+          "sfx": [
+            "horn",
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "bus"
+      ]
+    },
+    {
+      "narration": "[whispers] Clac. Dix secondes plus tôt, tu l'attrapes par la capuche. Il est vivant.",
+      "shots": [
+        {
+          "says": "Clac. Dix secondes plus",
+          "bg": "rays",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "snap",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "17h04 · 6 RETOURS",
+          "sfx": [
+            "scratch",
+            "magic"
+          ]
+        },
+        {
+          "says": "tu l'attrapes par la",
+          "bg": "street",
+          "framing": "medium",
+          "camera": "shake",
+          "mood": "sunset",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "strong",
+              "pos": "left",
+              "facing": "right",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "brother",
+              "action": "scared",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "ball",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bus",
+              "place": "drive_across",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "speed_lines"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "17h04 · 6 RETOURS",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "Il est vivant",
+          "bg": "street",
+          "framing": "wide",
+          "camera": "zoom_out",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "hug",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "brother",
+              "action": "hug",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "ball",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "17h05 · 6 RETOURS",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "vivant"
+      ]
+    },
+    {
+      "narration": "Le lendemain, Inès te coince au casier : « [F] Arrête de rembobiner, je me souviens de tout. » [gasps] Même du frigo.",
+      "shots": [
+        {
+          "says": "Le lendemain, Inès te",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "angry",
+              "pos": "right",
+              "facing": "auto",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h10 · 6 RETOURS",
+          "sfx": [
+            "thud"
+          ]
+        },
+        {
+          "says": "Arrête de rembobiner, je",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "point",
+              "pos": "right",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h10 · 6 RETOURS",
+          "sfx": [
+            "ooh"
+          ]
+        },
+        {
+          "says": "Même du frigo",
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "fridge",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h10 · 6 RETOURS",
+          "sfx": [
+            "gulp"
+          ]
+        }
+      ],
+      "keywords": [
+        "souviens de tout",
+        "frigo"
+      ]
+    },
+    {
+      "narration": "Tu prendrais ce pouvoir ? OUI ou NON ? Vite, avant que ta tasse explose encore.",
+      "shots": [
+        {
+          "says": "Tu prendrais ce pouvoir",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shrug",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · 6 RETOURS",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "says": "Vite, avant que ta",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cup",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "explosion"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "7h58 · 6 RETOURS",
+          "sfx": [
+            "glass"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI",
+        "NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu pouvais rembobiner les 10 dernières secondes ?",
+  "youtube_description": "Tu claques des doigts, et les dix dernières secondes s'effacent. Ta tasse cassée, ta pire réponse en maths, ta phrase ratée devant ta crush : tout se rattrape. Jusqu'au jour où ça devient une question de vie ou de mort. Et là, quelqu'un se souvient de TOUT. Tu prendrais ce pouvoir ?\n\n0:00 Introduction\n\n#EtSi #Rembobiner #Shorts",
+  "tags": [
+    "et si",
+    "rembobiner le temps",
+    "pouvoir",
+    "superpouvoir",
+    "10 secondes",
+    "voyage dans le temps",
+    "histoire",
+    "crush",
+    "ado",
+    "scénario",
+    "what if",
+    "ifstorm",
+    "shorts",
+    "animation",
+    "oui ou non"
+  ],
+  "short_title": "Et si tu pouvais REMBOBINER le temps ? ⏪ #Shorts",
+  "thumbnail_text": "JE REMBOBINE",
+  "thumbnail_thoughts": [
+    "IL TRICHE"
+  ],
+  "thumbnail_prompt": "Viral 'What if' style cartoon thumbnail, saturated electric blue background with glowing rewind arrows and motion trails. On the LEFT, big close-up of the hero, a teenager in a teal hoodie, snapping his fingers with a shocked wide-eyed face, sweat drop and red blush, a coffee mug frozen mid-air flying back up into his hand with shattered pieces reassembling around it. On the RIGHT, a teenage girl about 15 with dark curly hair in a ponytail, wearing a normal mustard sweater and jeans, arms crossed, one eyebrow raised, smug knowing smirk. One empty white thought bubble above the girl's head. High contrast, exaggerated emotions, clean flat vector look, no text in the image.",
+  "thumbnail_other_label": "TA CRUSH",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "zoom_in",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "ines",
+        "action": "point",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "flash",
+      "sweat"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu pouvais mettre le monde entier sur pause ?"
+}
