@@ -210,7 +210,7 @@ function buildShot(shot) {
     });
     if (stand && LOOK_TOI) extras.forEach((e, i) => {   // 13/12 figurants debout : ils se parlent par petits groupes (tournés de 3/4 vers le voisin), au lieu de tous fixer la caméra
       let best = null, bd = 1.3; extras.forEach(o => { if (o === e) return; const d = Math.hypot(o.base.x - e.base.x, o.base.z - e.base.z); if (d < bd) { bd = d; best = o; } });
-      if (!best) return; e.yaw = 0.6 * Math.atan2(best.base.x - e.base.x, best.base.z - e.base.z); e.root.rotation.y = e.yaw;
+      if (!best) return; e.yaw = Math.max(-0.8, Math.min(0.8, 0.6 * Math.atan2(best.base.x - e.base.x, best.base.z - e.base.z)));   // jamais de dos e.root.rotation.y = e.yaw;
       if (e.action === 'idle') e.action = i % 2 ? 'talk' : 'laugh'; });
   }
   for (const pr of shot.props3d || []) {   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
