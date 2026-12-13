@@ -407,7 +407,7 @@ function animate(B, t) {
     // 12/12 lèvres calées sur la VRAIE voix : SPEC.speech[role] = { t0, fps, env: "0359…" } (ouverture 0-9 par image, tirée de l'audio)
     const SP = SPEC.speech && ch.spec.role && SPEC.speech[ch.spec.role]; let talkOpen;
     if (SP && !frozen) { const j = Math.floor((t - SP.t0) * SP.fps); talkOpen = j >= 0 && j < SP.env.length ? (+SP.env[j]) / 9 : 0; }
-    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { talkOpen, expr: exprNow, u: frozen ? 0.3 : u, seated: ch.seated && !['walk', 'run'].includes(action),
+    if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { talkOpen, expr: exprNow, u: frozen ? 0.3 : u, shrinkTo: ch.spec.shrink_to, seated: ch.seated && !['walk', 'run'].includes(action),
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12 }); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
     if (isLying(action) && info.bed) {   // plusieurs personnes couchées : côte à côte sur le lit

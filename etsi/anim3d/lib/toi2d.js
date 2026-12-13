@@ -215,6 +215,15 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   if (held === 'coin') {   // pièce de 1 € entre les doigts
     ell(g, 0, 44 * k, 27 * k, 27 * k, '#f2c14a', 6); ell(g, 0, 44 * k, 17 * k, 17 * k, '#dfe3ec', 0);
     g.save(); g.fillStyle = '#2a2a3a'; g.font = `900 ${20 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1', 0, 45 * k); g.restore(); }
+  if (held === 'alarm_clock') {   // 13/12 réveil rouge à deux cloches, cadran avec la molette des âges (longue « choisir ton âge »)
+    const cy = 40 * k;
+    for (const s of [-1, 1]) { ell(g, s * 24 * k, cy - 34 * k, 13 * k, 11 * k, '#f2c14a', 5); }
+    stroke(g, [[-20 * k, cy + 34 * k], [-28 * k, cy + 46 * k]], 6, '#3a2a2a'); stroke(g, [[20 * k, cy + 34 * k], [28 * k, cy + 46 * k]], 6, '#3a2a2a');
+    ell(g, 0, cy, 40 * k, 40 * k, '#d8433a', 6); ell(g, 0, cy, 30 * k, 30 * k, '#fbf6ea', 3);
+    g.save(); g.fillStyle = '#2a2a3a'; g.font = `900 ${10 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; g.fillRect(Math.sin(an) * 25 * k - 1.2 * k, cy - Math.cos(an) * 25 * k - 1.2 * k, 2.4 * k, 2.4 * k); }
+    g.restore(); stroke(g, [[0, cy], [0, cy - 20 * k]], 4, '#2a2a3a'); stroke(g, [[0, cy], [13 * k, cy + 6 * k]], 4, '#2a2a3a');
+    ell(g, 0, cy, 4 * k, 4 * k, '#d8433a', 0); shape(g, c => rrect(c, -8 * k, cy - 52 * k, 8 * k, cy - 42 * k, 3 * k), '#9aa0aa', 4); }
   // pouce
   g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
   shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6); g.restore();

@@ -175,7 +175,8 @@
     1.12,
     1.04
    ]
-  }
+  },
+  "fireworks_from": 726.9
  },
  "voices": {
   "lou": "F",
@@ -1237,14 +1238,23 @@
    "set": "park_night_real",
    "cast": {
     "hero30": "tower_gate",
-    "lou": "tower_top"
+    "lou": [
+     -0.12,
+     -4.35
+    ]
    },
    "lines": [
     {
      "who": "narr",
      "text": "Avant que tu dises un mot, Lou a filé. Elle se glisse sous la grille. Elle grimpe l'échelle.",
      "on": "hero30",
-     "expr": "nervous"
+     "expr": "nervous",
+     "climb": {
+      "lou": [
+       0,
+       9.2
+      ]
+     }
     },
     {
      "who": "hero30",
@@ -1258,7 +1268,8 @@
     {
      "who": "narr",
      "text": "Là-haut, Lou attrape le lampion. Puis elle regarde en bas. Elle ne bouge plus. Elle s'accroche à l'échelle. Le vent fait grincer toute la tour.",
-     "on": "hero30"
+     "on": "lou",
+     "expr": "scared"
     }
    ]
   },
@@ -1293,7 +1304,7 @@
      "who": "narr",
      "text": "Minuit. Sur la place, la première fusée du feu d'artifice éclate. Et toi, tu rétrécis. Ta veste devient une couverture. Tes chaussures restent derrière toi, toutes seules.",
      "on": "hero30",
-     "do": "shrink",
+     "do": "transform:hero",
      "expr": "shock"
     },
     {
@@ -1310,24 +1321,37 @@
   {
    "set": "park_night_real",
    "cast": {
-    "hero": "tower_top",
-    "lou": "tower_top"
+    "hero": "tower_gate",
+    "lou": [
+     -0.12,
+     -4.35
+    ],
+    "enzo": "c",
+    "noah": "d"
    },
    "lines": [
     {
      "who": "narr",
      "text": "Toi, tu te mets de profil. Comme une feuille. Vingt centimètres entre les barreaux. Tu passes.",
-     "on": "hero"
+     "on": "hero",
+     "do": "walk_to:ladder"
     },
     {
      "who": "narr",
      "text": "Tu grimpes. Une marche. Dix. Trente. Le fer est glacé. Tes chaussettes glissent. Au-dessus de toi, Lou pleure.",
      "on": "hero",
-     "expr": "nervous"
+     "expr": "nervous",
+     "climb": {
+      "hero": [
+       0,
+       7.8
+      ]
+     }
     },
     {
      "who": "lou",
-     "text": "[shouting] Va-t'en ! Je te connais pas !"
+     "text": "[shouting] Va-t'en ! Je te connais pas !",
+     "expr": "scared"
     },
     {
      "who": "narr",
@@ -1347,7 +1371,8 @@
     },
     {
      "who": "lou",
-     "text": "… C'est toi."
+     "text": "… C'est toi.",
+     "expr": "scared"
     },
     {
      "who": "hero",
@@ -1356,14 +1381,27 @@
     {
      "who": "narr",
      "text": "Vous descendez. Une marche, puis l'autre. Le feu d'artifice éclaire la tour en rouge, en vert, en or.",
-     "on": "hero"
+     "on": "hero",
+     "climb": {
+      "hero": [
+       7.8,
+       0
+      ],
+      "lou": [
+       9.2,
+       0
+      ]
+     }
     },
     {
      "who": "narr",
      "text": "En bas, Enzo passe les bras à travers la grille. Il attrape Lou. Puis il t'attrape toi. Noah tient le lampion. Il a un trou. Noah dit que c'est un cratère, et que c'est mieux.",
-     "on": "hero"
+     "on": "enzo"
     }
-   ]
+   ],
+   "heights": {
+    "lou": 9.2
+   }
   },
   {
    "set": "plaza_night_real",

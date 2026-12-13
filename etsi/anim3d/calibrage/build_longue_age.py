@@ -158,10 +158,27 @@ def main(src, dst):
     for sc in out_scenes:
         for ln in sc["lines"]:
             if ln["text"].startswith("Minuit. Sur la place"):
-                ln["do"] = "shrink"; ln["expr"] = "shock"
+                ln["do"] = "transform:hero"; ln["expr"] = "shock"
+    # 13/12 tour en fer : Lou grimpe et reste accrochée en haut ; le héros (13 ans) passe la grille de profil, grimpe, puis ils redescendent
+    for sc in out_scenes:
+        L = sc["lines"]
+        if sc["_key"] == "Avant que tu dises un mot":
+            sc["cast"]["lou"] = [-0.12, -4.35]
+            L[0]["climb"] = {"lou": [0, 9.2]}
+            L[3]["on"] = "lou"; L[3]["expr"] = "scared"
+        if sc["_key"] == "Toi, tu te mets de profil":
+            sc["cast"] = {"hero": "tower_gate", "lou": [-0.12, -4.35], "enzo": "c", "noah": "d"}
+            sc["heights"] = {"lou": 9.2}
+            L[0]["do"] = "walk_to:ladder"
+            L[1]["climb"] = {"hero": [0, 7.8]}
+            L[8]["climb"] = {"hero": [7.8, 0], "lou": [9.2, 0]}
+            L[9]["on"] = "enzo"
+            for ln in L:
+                if ln["who"] == "lou":
+                    ln.setdefault("expr", "scared")
     script = {
         "spec": {"real": True, "exposure": 1.1, "extras_badges": False, "badge_icon": "clock", "skin": "beige", "roles": ROLES,
-                 "grade": {"tintH": [0.035, 0.015, -0.03], "sat": [1.0, 1.12, 1.04]}},
+                 "grade": {"tintH": [0.035, 0.015, -0.03], "sat": [1.0, 1.12, 1.04]}, "fireworks_from": 726.9},
         "voices": VOICES,
         "badges": {"hero": 13, "hero7": 7, "hero30": 30, "hero80": 80},
         "scenes": [{k: v for k, v in sc.items() if not k.startswith("_")} for sc in out_scenes],

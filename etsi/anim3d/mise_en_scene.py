@@ -108,7 +108,7 @@ SETS.update({
                      ([0.6, 1.75, 3.6], [-0.2, 1.1, -2.0]), ([-0.6, 1.75, -3.6], [0.2, 1.1, 2.0]), fov=64, wide_dist=2.2),
     "gym_real": _gen((-12, 12, -10, 10), {"stand": (0.0, 1.2), "court": (0.0, -3.5)},
                      ([2.0, 2.2, 4.6], [-0.4, 1.3, -3.0]), ([-1.8, 1.9, -5.0], [0.3, 1.4, 1.5])),
-    "park_night_real": _gen((-14, 14, -14, 14), {"tower_gate": (0.0, -2.4), "tower_top": (0.0, -3.6), "path_n": (0.6, 1.4), "lake_n": (-2.2, 0.8)},
+    "park_night_real": _gen((-14, 14, -14, 14), {"tower_gate": (0.0, -2.4), "tower_top": (0.0, -3.6), "ladder": (0.14, -4.3), "path_n": (0.6, 1.4), "lake_n": (-2.2, 0.8)},
                             ([2.4, 1.8, 5.4], [-0.3, 2.0, -3.0]), ([-2.0, 1.9, -6.5], [0.3, 1.0, 1.0])),
     "plaza_night_real": _gen((-14, 14, -14, 14), {"stage_p": (0.0, -1.5)},
                              ([2.2, 1.7, 5.2], [-0.4, 1.9, -3.0]), ([-2.0, 1.9, -6.0], [0.3, 1.0, 1.0])),
@@ -128,7 +128,8 @@ TALK_STAND = ["talk", "present", "palms_low", "point", "shrug", "hold_pen", "pen
 LISTEN_STAND = ["idle", "hips", "arms_crossed", "clasp", "hold_pen", "fid_phone", "fid_strings", "fid_rub", "fid_pen", "fid_phone"]   # 12/12 TOI : les ados qui écoutent s'occupent les mains (téléphone, cordons, stylo)   # celui qui écoute debout ne reste pas les bras ballants
 TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug", "fid_pen", "fid_chin"]
 REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry", "scared": "scared", "smug": "fidget", "content": "fidget", "nervous": "nervous"}
-EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap"}
+PEN_ACTS = {"hold_pen": "palms_low", "pen_hip": "hips", "fid_pen": "fid_rub", "pen_coin": "hips", "pen_chest": "arms_crossed", "pen_l": "idle"}   # 13/12 hors de la classe
+EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap", "climb", "ear_tug", "shrink"}
 
 
 def _d(a, b):
@@ -167,6 +168,15 @@ class Stage:
         self.shots: list[dict] = []
         self.board = None
         self.n_tight = 0
+        self.y: dict[str, float] = {r: float(v) for r, v in (scene.get("heights") or {}).items()}   # 13/12 persos en hauteur (tour, échelle)
+        self.climb: dict[str, tuple] = {}   # rôle -> (t0, t1, y0, y1) pendant le temps en cours
+
+    def yat(self, role, t):
+        c = self.climb.get(role)
+        if c:
+            t0, t1, y0, y1 = c; k = min(1.0, max(0.0, (t - t0) / ((t1 - t0) or 1)))
+            return y0 + (y1 - y0) * k
+        return self.y.get(role, 0.0)
 
     # -------------------------------------------------------------- déplacements (par les allées)
     def aisle_of(self, x: float) -> float:
@@ -233,6 +243,7 @@ class Stage:
         return self.rng.choice(TALK_SIT if self.seated.get(role) else TALK_STAND)
 
     def add(self, start, end, framing, chars, focus=0, **k):
+        self._t = (start, end)
         have = {c["role"] for c in chars}   # tout le monde reste à sa place dans chaque plan (aucun faux raccord : une place vide se verrait)
         main = chars[focus]["role"] if chars else None
         for r in self.pos:
@@ -240,6 +251,20 @@ class Stage:
                 chars = chars + [self.char(r, "fidget" if self.seated.get(r) else "idle", _cast=True, **({"face_to": main} if main and not self.seated.get(r) else {}))]
         if self.set_key != "classroom_real" and chars and "cam_pos" not in k and framing in ("medium", "closeup", "extreme", "over_shoulder"):
             k.pop("angle", None); k.update(self.cam_for(chars[focus], framing, chars))   # 12/12 lieux étroits : caméra calculée ici (celle du moteur est faite pour la classe)
+        for c in chars:   # 13/12 hauteur du perso (et montée / descente pendant le plan)
+            r = c["role"]; y0, y1 = self.yat(r, start), self.yat(r, end)
+            if abs(y0) > 0.01 or abs(y1) > 0.01:
+                c["y"] = round(y0, 3)
+                if abs(y1 - y0) > 0.01:
+                    c["y_path"] = [[0, round(y0, 3)], [round(end - start, 3), round(y1, 3)]]
+            if r in self.climb and "action" in c and c["action"] not in ("ear_tug",):
+                c["action"] = "climb"; c.pop("seq", None); c["yaw_deg"] = 180; c.pop("face_to", None)   # face à l'échelle
+            elif max(y0, y1) > 0.3 and c.get("action") not in ("ear_tug", "climb"):
+                c["action"] = "cling"; c.pop("seq", None); c["yaw_deg"] = 180; c.pop("face_to", None)   # en hauteur : accroché à l'échelle, jamais un geste de la vie courante
+            if self.set_key != "classroom_real" and c.get("action") in PEN_ACTS:   # un stylo n'a rien à faire au parc ou au stade
+                c["action"] = PEN_ACTS[c["action"]]
+            if self.set_key != "classroom_real" and c.get("seq"):
+                c["seq"] = [[tt, PEN_ACTS.get(aa, aa)] for tt, aa in c["seq"]]
         bd = self.G.get("bounds")   # 12/12 caméra posée : jamais dans un mur (couloir étroit, chambre)
         if bd and k.get("cam_pos"):
             cp = k["cam_pos"]; k["cam_pos"] = [round(min(max(cp[0], bd[0]), bd[1]), 3), cp[1], round(min(max(cp[2], bd[2]), bd[3]), 3)]
@@ -284,12 +309,15 @@ class Stage:
     def cam_for(self, ch, framing, chars):
         """Caméra posée pour un perso dans n'importe quel lieu : devant son visage, de 3/4, côté où il y a de la place."""
         role = ch["role"]; x, z = self.pos[role]; tall = self.tall(role)
-        hy = 1.08 if self.seated.get(role) else round(1.6 * tall, 3)   # 12/12 22h : centre réel de la tête debout (1.42 coupait le haut du crâne)
+        t0, t1 = getattr(self, "_t", (0, 0))
+        hy = (1.08 if self.seated.get(role) else round(1.6 * tall, 3)) + self.yat(role, (t0 + t1) / 2)   # 13/12 + hauteur (tour)   # 12/12 22h : centre réel de la tête debout (1.42 coupait le haut du crâne)
         other = ch.get("face_to")
         if other in self.pos and _d(self.pos[other], (x, z)) > 0.05 and not self.seated.get(role):   # assis : il regarde toujours devant lui (+z)
             ox, oz = self.pos[other]; L = _d((ox, oz), (x, z)); dx, dz = (ox - x) / L, (oz - z) / L
         else:
             dx, dz = 0.0, 1.0
+        if role in self.climb or self.y.get(role, 0) > 0.3:   # 13/12 sur l'échelle : filmé de côté (profil), dos à la tour
+            dx, dz = (1.0 if x >= 0 else -1.0), 0.25
         bd = self.G.get("bounds") or (-99, 99, -99, 99)
         if framing == "over_shoulder" and other in self.pos:   # derrière l'épaule de celui qui écoute
             ox, oz = self.pos[other]; px, pz = -dz, dx
@@ -328,6 +356,18 @@ class Stage:
     def beat(self, bt: dict, first: bool):
         a, b = float(bt["start"]), float(bt["end"])
         who, to = bt["who"], bt.get("to")
+        for r, v in (bt.get("heights") or {}).items():
+            self.y[r] = float(v)
+        for r, (y0, y1) in (bt.get("climb") or {}).items():
+            self.climb[r] = (a, b, float(y0), float(y1))
+        try:
+            self._beat(bt, first, a, b, who, to)
+        finally:
+            for r, c in list(self.climb.items()):
+                self.y[r] = c[3]
+            self.climb = {}
+
+    def _beat(self, bt, first, a, b, who, to):
         do = bt.get("do", "talk"); expr = bt.get("expr"); react = bt.get("react")
         to_role = to if to in self.pos else None
 
@@ -338,6 +378,7 @@ class Stage:
             self.seated[who] = False; self.slot[who] = None
             face = target if target in self.pos else None
             for i, (s0, s1) in enumerate(self.split(a, b)):
+                self._t = (s0, s1)
                 off = s0 - a
                 path = _path_from(keys, off)   # trajet vu depuis le début du plan (déjà arrivé = immobile à l'arrivée)
                 ch = {"role": who, "action": "idle", "path": path, "expr": expr or "neutral"}
@@ -407,6 +448,24 @@ class Stage:
                     self.add(q0, q1, "closeup" if j % 2 == 0 else "medium", [self.char(who, "sad" if (expr in ("sad", "nervous")) else "idle", expr, face_to=to_role)], focus=0, camera="dolly")
             return
 
+        if do.startswith("transform:"):   # 13/12 le perso se transforme en un autre rôle (âge qui change à minuit) : il rétrécit dans un éclair, puis l'autre est à sa place
+            new = do.split(":", 1)[1]; segs = self.split(a, b)
+            if len(segs) == 1 and b - a >= 2 * MIN_SHOT:
+                segs = [(a, (a + b) / 2), ((a + b) / 2, b)]
+            k = round(self.tall(new) / max(0.3, self.tall(who)), 3)
+            for i, (s0, s1) in enumerate(segs):
+                self._t = (s0, s1)
+                if i == 0:
+                    c = self.char(who, "shrink", expr or "shock", shrink_to=k)
+                    self.add(s0, s1, "medium", [c], focus=0, camera="static", fx=["sparkle", "flash"])
+                    self.pos[new] = self.pos.pop(who); self.slot[new] = self.slot.pop(who, None); self.seated[new] = self.seated.pop(who, False)
+                    self.holding[new] = self.holding.pop(who, None)
+                    if who in self.y: self.y[new] = self.y.pop(who)
+                else:
+                    fr = ["closeup", "medium"][i % 2]
+                    self.add(s0, s1, fr, [self.char(new, "shock" if i == 1 else "look_around", "shock" if i == 1 else "nervous")], focus=0, **({"fx": ["sparkle"]} if i == 1 else {}))
+            return
+
         if do == "write":
             if bt.get("board"):
                 self.board = {"text": bt["board"], "write_start": round(a + 0.3, 2), "write_end": round(b - 0.2, 2)}
@@ -430,18 +489,24 @@ class Stage:
             segs = [(a, (a + b) / 2), ((a + b) / 2, b)]
         listeners = [to_role] if to_role else [r for r in self.others_present(who)][:2]
         for i, (s0, s1) in enumerate(segs):
+            self._t = (s0, s1)
             if show and i == 1:
                 if isinstance(show, dict) and show.get("paper"):
                     self.add(s0, s1, "insert", [], paper=show["paper"], camera="zoom_in")
                 else:   # objet tenu, levé près du visage
                     obj = show if isinstance(show, str) else show.get("hold", "phone")
-                    self.add(s0, s1, "closeup", [self.char(who, "phone" if obj == "phone" else "coin_look", expr, hold={"right": obj})], focus=0, camera="zoom_in")
+                    self.add(s0, s1, "closeup", [self.char(who, "phone" if obj == "phone" else "coin_look", expr, hold={"right": obj} if obj in ("phone", "coin") else {"left": None, "right": obj})], focus=0, camera="zoom_in")
                 continue
             if first and i == 0:   # plan d'ensemble d'ouverture
                 if self.set_key == "classroom_real":
                     wide = "wide_back" if not self.seated.get(who) else "wide_front"
                 elif self.G.get("near_wide"):   # couloir / cour : plan d'ensemble RAPPROCHÉ (le groupe + les élèves autour), pas un décor vide
                     cs = [self.char(who, self.speaker_action(who, do), expr)] + [self.char(r, "idle") for r in self.others_present(who)][:3]
+                    self.add(s0, s1, "wide", cs, focus=0, camera="dolly", **self.cam_for(cs[0], "wide", cs))
+                    continue
+                elif abs(self.yat(who, s0)) > 0.3:   # 13/12 perso en hauteur : ensemble calculé à sa hauteur
+                    cs = [self.char(who, self.speaker_action(who, do), expr)]
+                    self._t = (s0, s1)
                     self.add(s0, s1, "wide", cs, focus=0, camera="dolly", **self.cam_for(cs[0], "wide", cs))
                     continue
                 else:   # autres lieux : la caméra d'ensemble la plus proche de celui qui parle (on le voit)

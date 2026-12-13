@@ -146,6 +146,10 @@ function gesture(name, t, seed) {
       return [L, R];
     }
     case 'point': return [null, G.point];
+    case 'climb': { const a = Math.sin(t * 3.2 + seed); const hi = [0.28, -0.22, 0.16, -0.74], lo = [0.3, 0.12, 0.2, -0.12];   // 13/12 grimpe à l'échelle : une main au-dessus de l'autre, en alternance
+      return [lerpA(lo, hi, 0.5 + 0.5 * a), lerpA(lo, hi, 0.5 - 0.5 * a)]; }
+    case 'cling': { const tr = Math.sin(t * 31 + seed) * 0.006; return [[0.28, -0.12, 0.16, -0.62 + tr], [0.3, 0.1, 0.2, -0.16 - tr]]; }   // 13/12 accroché à l'échelle (mains sur les barreaux), tremble un peu
+    case 'ear_tug': { const u = t % 1.4, k = u < 0.8 ? Math.max(0, Math.sin(u * Math.PI / 0.4)) : 0; return [null, [0.4, 0.12, 0.42 + 0.06 * k, -0.5 + 0.04 * k]]; }   // 13/12 tire deux fois sur son oreille (code secret)
     case 'desk_still': return [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)];
     case 'desk_hands': case 'fidget': return fidget(t, seed);
     case 'fid_strings': case 'fid_phone': case 'fid_rub': case 'fid_chin': case 'fid_tap': case 'fid_cross': case 'fid_pen': return FIDGET[name.slice(4)](t);   // 12/12 Bryan : chez TOI les élèves assis bougent les mains (cordons, téléphone, menton, doigts qui tapotent)
@@ -336,7 +340,7 @@ export function pose2d(ch, action, t, opts = {}) {
   else if (a === 'celebrate' || a === 'cheer' || a === 'dance') card.position.y = Math.abs(Math.sin(k * 5)) * 0.1;
   else if (a === 'fly') card.position.y = 0.6 + Math.sin(k * 2) * 0.1;
   else if (a === 'float') card.position.y = 0.3 + Math.sin(k * 1.5) * 0.12;
-  else if (a === 'shrink') card.scale.setScalar(1 - 0.6 * Math.min(1, (opts.u || 0) * 2));
+  else if (a === 'shrink') { const q = Math.min(1, (opts.u || 0) * 1.8), e = q * q * (3 - 2 * q); card.scale.setScalar(1 - (1 - (opts.shrinkTo ?? 0.4)) * e); }
   else if (a === 'grow') card.scale.setScalar(1 + 0.6 * Math.min(1, (opts.u || 0) * 2));
   else if (a === 'fall') card.position.y = Math.max(0, 1.2 - (opts.u || 0) * 1.4);
   else if (a === 'carried') { card.position.set(0, 0.55, -0.12); card.scale.setScalar(0.92); }

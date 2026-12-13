@@ -52,6 +52,24 @@ VARIANTS = {
 }
 
 
+# 13/12 longue test « Et si tu pouvais choisir ton ÂGE chaque matin ? » (même recette que la B bébé que Bryan préfère)
+ADULT = ("a 30-year-old cartoon man with a big perfectly round WHITE head (no skin color, like a white ball), small dark round eyes, "
+         "short stubble beard drawn with dark dots, thick dark purple outlines, very tall, wearing a blue hoodie with light-blue strings")
+CLOCK = "a red twin-bell alarm clock whose dial has an extra golden age wheel with the numbers 7, 13, 30, 80"
+VARIANTS = {
+    "E_age_classe": (f"Bright sunny middle-school classroom full of blurred 13-year-old students. Left, close-up: {ADULT}, squeezed at a tiny school desk "
+                     f"that is far too small for him, knees above the desk, calm smug smile, holding {CLOCK} in one hand. Right, close-up: a cartoon "
+                     "female teacher with big round glasses, jaw dropped, eyes popping out, sweat drops, dropping her chalk. Empty space at the top right for a title"),
+    "F_age_reveil": (f"Cozy bright teenage bedroom in the morning, sun through the window. Center-left, close-up: a 13-year-old cartoon boy with a big perfectly "
+                     f"round WHITE head, small dark round eyes, thick dark purple outlines, blue hoodie, sitting in bed and turning the golden wheel of {CLOCK} "
+                     "with a mischievous grin; glowing magic sparkles come out of the clock. Behind him, three translucent glowing versions of himself: a 7-year-old kid, "
+                     "a tall 30-year-old with a stubble beard, and an 80-year-old with a white mustache and a cane. Right, close-up: his little sister with pigtails "
+                     "at the door, totally shocked, eyes huge, dropping her cereal bowl. Empty space at the top for a title"),
+    "G_age_panier": (f"Sunny town stadium with a red running track and a basketball hoop. Left, close-up: {ADULT}, easily reaching up to grab a school "
+                     "backpack hanging from the top of the basketball hoop, smug half-smile. Right, close-up: a cartoon teenage bully boy in a red hoodie "
+                     "(big round white head), shocked, eyes huge, sweat drops, phone falling from his hand. Empty space at the top right for a title"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
