@@ -52,22 +52,23 @@ VARIANTS = {
 }
 
 
-# 13/12 longue test « Et si tu pouvais choisir ton ÂGE chaque matin ? » (même recette que la B bébé que Bryan préfère)
-ADULT = ("a 30-year-old cartoon man with a big perfectly round WHITE head (no skin color, like a white ball), small dark round eyes, "
-         "short stubble beard drawn with dark dots, thick dark purple outlines, very tall, wearing a blue hoodie with light-blue strings")
-CLOCK = "a red twin-bell alarm clock whose dial has an extra golden age wheel with the numbers 7, 13, 30, 80"
+# 13/12 longue test « choisir ton ÂGE » v2 : Bryan refuse la v1 (persos petits, pièce large). Recette de la B qu'il aime :
+# DEUX persos ÉNORMES en gros plan (taille-tête, ils remplissent l'image), 1-2 objets tenus, choc exagéré à droite.
+WH = "big perfectly round WHITE head (no skin color, like a white ball), small dark round eyes, thick dark purple outlines"
+CLOCK = "a big red twin-bell alarm clock whose dial has a golden age wheel with the numbers 7, 13, 30, 80"
+CLOSE = ("extreme close-up composition: the two characters are HUGE, cut at the waist, filling the whole frame side by side, "
+         "very little background visible, blurred background")
 VARIANTS = {
-    "E_age_classe": (f"Bright sunny middle-school classroom full of blurred 13-year-old students. Left, close-up: {ADULT}, squeezed at a tiny school desk "
-                     f"that is far too small for him, knees above the desk, calm smug smile, holding {CLOCK} in one hand. Right, close-up: a cartoon "
-                     "female teacher with big round glasses, jaw dropped, eyes popping out, sweat drops, dropping her chalk. Empty space at the top right for a title"),
-    "F_age_reveil": (f"Cozy bright teenage bedroom in the morning, sun through the window. Center-left, close-up: a 13-year-old cartoon boy with a big perfectly "
-                     f"round WHITE head, small dark round eyes, thick dark purple outlines, blue hoodie, sitting in bed and turning the golden wheel of {CLOCK} "
-                     "with a mischievous grin; glowing magic sparkles come out of the clock. Behind him, three translucent glowing versions of himself: a 7-year-old kid, "
-                     "a tall 30-year-old with a stubble beard, and an 80-year-old with a white mustache and a cane. Right, close-up: his little sister with pigtails "
-                     "at the door, totally shocked, eyes huge, dropping her cereal bowl. Empty space at the top for a title"),
-    "G_age_panier": (f"Sunny town stadium with a red running track and a basketball hoop. Left, close-up: {ADULT}, easily reaching up to grab a school "
-                     "backpack hanging from the top of the basketball hoop, smug half-smile. Right, close-up: a cartoon teenage bully boy in a red hoodie "
-                     "(big round white head), shocked, eyes huge, sweat drops, phone falling from his hand. Empty space at the top right for a title"),
+    "H_age_barbe": (f"{CLOSE}. Bright cozy family kitchen in the morning. Left: a tall 30-year-old cartoon man with a {WH}, short stubble beard "
+                    f"drawn with dark dots, smug confident half-smile, wearing a small blue teen hoodie that is far too tight for him, holding {CLOCK} "
+                    "up next to his face. Right: his little 8-year-old sister with brown pigtails and a pink hoodie, totally shocked, eyes huge, "
+                    "mouth wide open, sweat drops, dropping her cereal spoon. Empty space at the top for a title"),
+    "I_age_papy": (f"{CLOSE}. Bright sunny middle-school classroom. Left: an 80-year-old cartoon man with a {WH}, wrinkles, white mustache and white hair "
+                   f"tufts, wearing a blue teen hoodie and a school backpack, sitting at a school desk, smug grin, holding {CLOCK}. Right: a cartoon female "
+                   "teacher with big round glasses and a purple dress, jaw dropped, eyes popping out, sweat drops, dropping her chalk. Empty space at the top for a title"),
+    "J_age_bebe": (f"{CLOSE}. Bright cozy bedroom in the morning. Left: a tiny 7-year-old cartoon kid with a {WH}, in a blue hoodie far too big for him "
+                   f"(sleeves hanging), smug adult smile, holding {CLOCK} bigger than his chest. Right: his mother in a teal cardigan with a hair bun, "
+                   "totally shocked, eyes huge, sweat drops, hands on her cheeks. Empty space at the top for a title"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
