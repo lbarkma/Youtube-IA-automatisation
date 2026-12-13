@@ -74,6 +74,12 @@ VARIANTS = {
                  "tall 30-year-old man with a stubble beard, still in the same too-tight blue hoodie, at a school desk among small kids, smug grin, "
                  "while a teacher with round glasses screams in shock behind him. Big red alarm clock in the middle. Bottom text "
                  f"\"30 ANS ?!\" and top-right label \"13 ANS\", in {TXT}"),
+    "N_age_wow": ("Left, big close-up: a handsome 30-year-old anime man with messy brown hair and a short stubble beard, wearing a blue teen hoodie "
+                  "that is far too small for him (sleeves too short, belly showing a bit), smug confident smirk, holding up a big glowing red twin-bell "
+                  "alarm clock with a golden age dial. Right, big close-up: a very pretty, glamorous, clearly ADULT young woman in her late twenties, "
+                  "long wavy auburn hair, stylish fitted red jacket and jeans, fully clothed, holding a coffee cup, blushing, jaw dropped in pure shock, "
+                  "sparkles and hearts of surprise around her, in a sunny bakery street. Top text \"30 ANS ?!\" in " + TXT + ". A small white tag "
+                  "\"TOI\" with a red arrow pointing at the man"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
