@@ -1,2 +1,2 @@
-bytedance:seedream@5.5 Z_crush_brulante -> Z_crush_brulante_bytedance_0.png (coût ?)
-google:4@3 Z_crush_brulante -> Z_crush_brulante_google_0.png (coût ?)
+bytedance:seedream@5.5 AA_crush_brulante_adulte -> AA_crush_brulante_adulte_bytedance_0.png (coût ?)
+google:4@3 AA_crush_brulante_adulte -> AA_crush_brulante_adulte_google_0.png (coût ?)
