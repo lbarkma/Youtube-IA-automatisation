@@ -71,7 +71,7 @@ SETS = {
     "pool_real": {   # 13/12 piscine couverte (lib/sets_real2.js) : persos sur la plage à droite du bassin
         "near_wide": True,
         "bounds": (-7.6, 7.6, -11.6, 11.6),
-        "slots": {"pool_a": (3.6, 4.2), "pool_b": (4.6, 3.6), "pool_edge": (3.2, 0.5), "pool_front": (-1.5, 6.4), "pool_block": (-2.0, -10.9), "pool_bench": (4.4, 7.5)},
+        "slots": {"pool_a": (3.6, 4.2), "pool_b": (4.6, 3.6), "pool_edge": (3.1, 2.2), "pool_front": (-1.5, 6.4), "pool_block": (-2.0, -10.9), "pool_bench": (4.4, 7.5)},
         "seated": set(), "aisles": [3.2, 4.4, 5.6], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
         "wide_front": {"cam_pos": [6.6, 2.3, 10.8], "cam_look": [-1.0, 0.4, -2.0], "cam_fov": 55},
         "wide_back": {"cam_pos": [-5.8, 2.6, -11.2], "cam_look": [2.0, 0.6, 4.0], "cam_fov": 50},

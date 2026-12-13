@@ -54,7 +54,7 @@ export const SETS_REAL2 = {
     const w = 3.8, d = 18, h = 3.0, plaster = firstTex(['painted_plaster_wall', 'beige_wall_001', 'plaster']);
     plane(g, w, d, pbr(firstTex(['floor_tiles_02', 'floor_tiles_04', 'concrete_tiles']), w, d, { tile: 2, tint: '#e2dccf', rough: 0.3 }), [0, 0, 0], [-Math.PI / 2, 0, 0]);
     tileCeiling(g, w, d, h);
-    const [up, low] = twoTone(plaster, d, h, '#efe6d4', '#6b7f97');
+    const [up, low] = twoTone(plaster, d, h, '#e4e6e2', '#6b7f97');   // 13/12 mur plus neutre (TOI)
     const side = (x, rotY) => { const grp = new THREE.Group(); grp.position.set(x, 0, 0); grp.rotation.y = rotY; g.add(grp);
       plane(grp, d, h, up, [0, h / 2, 0]); const lo = plane(grp, d, 1.0, low, [0, 0.5, 0.005]); lo.receiveShadow = true;
       boxR(grp, d, 0.05, 0.03, plain('#3e4c5e', 0.5), [0, 1.0, 0.015]); return grp; };
@@ -96,7 +96,7 @@ export const SETS_REAL2 = {
     const extras = [[-1.25, -6.8], [-0.75, -6.3], [1.25, -4.2], [0.85, -3.7], [-1.3, -1.8], [1.3, 0.6], [-1.25, 3.2], [-0.8, 3.6], [1.2, 5.6], [0.2, -8.0], [-1.0, 6.8],
       [1.25, -1.7], [0.85, -2.3], [-1.3, -0.5], [-0.5, -3.0], [1.3, 3.6]];   // 12/12 plus d'élèves près de l'action (TOI : couloir plein)
     return { real: true, hdri: firstHdri(['school_hall', 'school', 'park']), env: 0.9, room: { w, d, h }, sky: [],
-      slots: SLOTS_HALL, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: true, mood: 'real' };
+      slots: SLOTS_HALL, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: true, mood: 'real', exposure: 0.85, grade: { tintH: [-0.08, -0.01, 0.08] } };   // 13/12 calé par qc_lieu.py sur TOI
   },
 
   // ------------------------------------------------------------------ cour du lycée (bâtiment en brique, bancs, arbres, ciel réel)
@@ -136,7 +136,7 @@ export const SETS_REAL2 = {
     const extras = [[-3.2, -3.5], [-2.6, -3.9], [-2.9, -2.9], [3.4, -4.6], [3.9, -4.1], [-6.2, 0.8], [-5.6, 1.3], [6.2, 1.4], [0.6, -7.5], [1.2, -7.9], [-8.5, -5.5], [-9.6, -5.2], [7.5, -2.6],
       [-2.2, -1.4], [-1.7, -1.9], [2.3, -1.1], [2.8, -0.6], [2.1, -2.1], [-2.4, 2.7], [-1.9, 3.2], [1.9, 3.3], [-1.3, -3.4], [1.2, -3.6], [3.0, 1.6], [-3.1, 0.4]];   // 12/12 groupes d'élèves près de l'action
     return { real: true, hdri: firstHdri(['school_quad', 'autumn_park', 'kloofendal_48d_partly_cloudy_puresky']), env: 1.0, skyBg: true, room: null, sky: [],
-      slots: SLOTS_YARD, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: false, mood: 'real' };
+      slots: SLOTS_YARD, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: false, mood: 'real', grade: { tintH: [-0.08, -0.01, 0.08] } };   // 13/12 calé par qc_lieu.py sur TOI
   },
 
   // ------------------------------------------------------------------ cantine (longues tables, plateaux, comptoir du self)
@@ -186,7 +186,7 @@ export const SETS_REAL2 = {
     const extras = seats.filter(([x, z]) => !used.some(([a, b]) => Math.abs(a - x) < 0.3 && Math.abs(b - z) < 0.3));
     return { real: true, hdri: firstHdri(['newman_cafeteria', 'school_hall', 'school']), env: 0.9, room: { w, d, h }, sky: [],
       slots: SLOTS_CAF, seated: { caf_a: true, caf_b: true, caf_c: true, caf_d: true }, faceOpp: {}, seatY: 0.47, desks: true, surfaceY: 0.77,
-      extras, interior: true, mood: 'real' };
+      extras, interior: true, mood: 'real', exposure: 0.78, grade: { tintH: [-0.07, -0.01, 0.07] } };   // 13/12 calé par qc_lieu.py sur TOI
   },
 
   // ------------------------------------------------------------------ chambre d'ado (lit, bureau, affiches, fenêtre, lampe)
@@ -218,7 +218,7 @@ export const SETS_REAL2 = {
     model(g, 'steel_frame_shelves_02', { pos: [w / 2 - 0.25, 0, -0.6], rotY: -Math.PI / 2, h: 1.6 });
     model(g, 'book_encyclopedia_set_01', { pos: [w / 2 - 0.3, 0.8, -0.6], rotY: -Math.PI / 2 });
     model(g, 'gaming_console', { pos: [w / 2 - 0.3, 1.2, -0.9], rotY: -Math.PI / 2, h: 0.1 });
-    model(g, 'football', { pos: [w / 2 - 0.5, 0, 0.9], h: 0.22 });
+    model(g, 'football', { pos: [0.4, 0, 1.0], h: 0.22 });
     boxR(g, 0.32, 0.42, 0.18, plain('#8a2a2a', 0.8), [-0.6, 0.21, -1.7], [0, 0.3, 0]);
     // tapis + affiches au mur (groupe, ciné, sport) + guirlande lumineuse
     plane(g, 1.8, 1.2, plain('#d8506a', 0.95), [-0.3, 0.004, 0.4], [-Math.PI / 2, 0, 0]);
@@ -228,6 +228,24 @@ export const SETS_REAL2 = {
       c.fillStyle = '#fff'; c.font = 'bold 54px sans-serif'; c.textAlign = 'center'; c.fillText(['TOUR', 'MATCH', 'FILM'][sd % 3], W2 / 2, H2 * 0.82);
       c.fillStyle = 'rgba(255,255,255,0.8)'; c.beginPath(); c.arc(W2 / 2, H2 * 0.4, 70 + r() * 20, 0, 7); c.fill(); }), 0.8), [x, y, 0.012]);
     for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 8), new THREE.MeshBasicMaterial({ color: '#ffe6a0' })); b.position.set(-w / 2 + 0.03, 2.1 - Math.sin(i / 13 * Math.PI) * 0.18, -1.9 + i * 0.22); g.add(b); }
+    // 13/12 recette commune : plus de vie (TOI : chambres pleines d'objets) — armoire, miroir, table de nuit + lampe, pouf, vêtements, tableau de liège, plante, lampe de plafond
+    const front = new THREE.Group(); front.position.set(0, 0, d / 2); front.rotation.y = Math.PI; g.add(front);
+    boxR(g, 1.1, 2.0, 0.55, plain('#e8e0d0', 0.6), [w / 2 - 0.3, 1.0, 0.8], [0, -Math.PI / 2, 0]);   // armoire (mur droit, près de la porte)
+    for (const dz of [-0.27, 0.27]) boxR(g, 0.02, 1.9, 0.5, plain('#d8cdb8', 0.55), [w / 2 - 0.58, 1.0, 0.8 + dz]);
+    for (const dz of [-0.06, 0.06]) boxR(g, 0.03, 0.18, 0.02, plain('#9a8a70', 0.3, 0.6), [w / 2 - 0.6, 1.05, 0.8 + dz]);
+    boxR(g, 0.03, 1.1, 0.45, plain('#cfe6f2', 0.05, 0.6), [-w / 2 + 0.03, 1.25, 1.2]); boxR(g, 0.04, 1.18, 0.53, plain('#8a6a48', 0.6), [-w / 2 + 0.02, 1.25, 1.2]);   // miroir
+    boxR(g, 0.45, 0.5, 0.4, plain('#8a6a48', 0.6), [-w / 2 + 0.3, 0.25, -1.75]);   // table de nuit
+    { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 0.18, 16, 1, true), plain('#f2d8a8', 0.8)); sh.position.set(-w / 2 + 0.3, 0.8, -1.75); g.add(sh);
+      boxR(g, 0.03, 0.25, 0.03, plain('#3a3a3a', 0.5), [-w / 2 + 0.3, 0.62, -1.75]); const l = new THREE.PointLight('#ffcf8a', 0.7, 2.5, 1.6); l.position.set(-w / 2 + 0.35, 0.8, -1.65); g.add(l); }
+    { const bb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), plain('#3ab07a', 0.9)); bb.scale.set(1, 0.6, 1); bb.position.set(-1.3, 0.25, 1.4); bb.castShadow = true; bb.receiveShadow = true; g.add(bb); }   // pouf
+    const R5 = rng(77); for (let i = 0; i < 4; i++) boxR(g, 0.4 + R5() * 0.2, 0.04, 0.3, plain(['#2a2a3a', '#c83a3a', '#f2f2f2', '#3a6ab0'][i], 0.95), [0.4 + R5() * 0.6, 0.02 + i * 0.03, 1.2 + R5() * 0.3], [0, R5() * 2, 0]);   // vêtements par terre
+    plane(back, 0.9, 0.6, std(canvasTex(360, 240, (c, W2, H2) => { const r = rng(9); c.fillStyle = '#b8895a'; c.fillRect(0, 0, W2, H2); for (let i = 0; i < 9; i++) { c.save(); c.translate(30 + r() * (W2 - 60), 30 + r() * (H2 - 60)); c.rotate((r() - 0.5) * 0.5);
+      c.fillStyle = '#fff'; c.fillRect(-34, -26, 68, 52); c.fillStyle = ['#e8a060', '#60a8e8', '#e86080', '#70c870'][i % 4]; c.fillRect(-29, -21, 58, 34); c.fillStyle = '#d83a3a'; c.beginPath(); c.arc(0, -26, 4, 0, 7); c.fill(); c.restore(); } }), 0.9), [-1.65, 1.2, 0.012]);   // liège + photos
+    plane(back, 0.45, 0.6, std(canvasTex(200, 280, (c, W2, H2) => { c.fillStyle = '#1a1a2a'; c.fillRect(0, 0, W2, H2); c.fillStyle = '#ffd23a'; c.font = 'bold 40px sans-serif'; c.textAlign = 'center'; c.fillText('GAME', W2 / 2, 60); c.fillStyle = '#e03a8a'; c.beginPath(); c.arc(W2 / 2, 160, 60, 0, 7); c.fill(); }), 0.8), [0.25, 2.05, 0.012]);
+    model(g, 'potted_plant_01', { pos: [-0.3, 0, -d / 2 + 0.3], h: 0.9 });
+    { const cl = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 24), new THREE.MeshBasicMaterial({ color: '#fff6e0' })); cl.position.set(0, h - 0.03, 0.2); g.add(cl); }   // plafonnier
+    boxR(g, 0.3, 0.3, 0.03, plain('#2a2a2a', 0.4), [1.0, 1.05, -d / 2 + 0.3], [-0.2, 0, 0]);   // écran sur le bureau
+    for (let i = 0; i < 3; i++) boxR(g, 0.2, 0.03, 0.28, plain(['#e8503a', '#3a7ad8', '#f2f2f2'][i], 0.7), [0.45, 0.77 + i * 0.03, -d / 2 + 0.55], [0, 0.2 * i, 0]);   // cahiers
     // lumière : fin d'après-midi par la fenêtre + lampe de bureau chaude
     const sunL = new THREE.DirectionalLight('#ffc88a', 3.4); sunL.position.set(2.5, 4, -8); sunL.target.position.set(-0.5, 0, 0.5); g.add(sunL, sunL.target);
     sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.02;
@@ -236,7 +254,7 @@ export const SETS_REAL2 = {
     g.add(new THREE.AmbientLight('#eef2ff', 0.45));
     model(g, 'island_tree_01', { pos: [3, -2, -9], h: 7, tint: '#ffb070' });
     return { real: true, hdri: firstHdri(['residential_garden', 'pretoria_gardens', 'hotel_room']), env: 0.85, room: { w, d, h }, sky: [],
-      slots: SLOTS_ROOM, seated: { desk_chair: true }, faceOpp: {}, seatY: 0.47, surfaceY: 0.75, extras: [], interior: true, mood: 'real' };
+      slots: SLOTS_ROOM, seated: { desk_chair: true }, faceOpp: {}, seatY: 0.47, surfaceY: 0.75, extras: [], interior: true, mood: 'real', grade: { sat: [1.15, 1.15, 1.15] } };   // 13/12 calé par qc_lieu.py
   },
 
   // ------------------------------------------------------------------ 13/12 piscine couverte (bassin carrelé, lignes d'eau, plongeoirs, gradins, baies vitrées)
@@ -352,7 +370,7 @@ export const SETS_REAL2 = {
     plane(g, 30, 40, pbr(firstTex(['grass', 'leafy_grass']), 30, 40, { tile: 4, tint: '#c8d8b0' }), [-22, -0.02, 0], [-Math.PI / 2, 0, 0]);
     // figurants : nageurs dans l'eau (seule la tête et les épaules dépassent), élèves sur la plage et dans les gradins
     const extras = [[-5.6, -6.5, -1.05], [-3.9, -2.0, -1.05], [-2.2, -8.0, -1.05], [-0.4, -4.2, -1.05], [1.4, -1.0, -1.05], [-4.8, 1.8, -1.05], [0.6, 2.6, -1.05], [-2.9, 3.6, -1.05],
-      [bx1 + 1.0, 3.2], [bx1 + 1.5, 2.6], [bx1 + 2.6, 0.6], [bx1 + 3.0, 1.2], [bx1 + 1.2, -2.8], [bx1 + 1.7, -3.4],
+      [bx1 + 1.0, 0.9], [bx1 + 1.5, 0.3], [bx1 + 2.6, 0.6], [bx1 + 3.0, 1.2], [bx1 + 1.2, -2.8], [bx1 + 1.7, -3.4],
       [-5.6, 6.6], [-5.0, 7.2], [-3.1, 6.4], [0.4, 9.4], [1.0, 9.9], [-1.6, 10.2],
       [w / 2 - 1.3, -1.0, 0.9], [w / 2 - 1.3, -4.5, 0.9], [w / 2 - 0.4, -2.5, 1.35], [w / 2 - 0.4, -6.0, 1.35], [w / 2 - 2.2, -5.5, 0.45]];
     return { real: true, hdri: firstHdri(['indoor_pool', 'pool', 'newman_locker_room', 'school_hall']), env: 0.7, room: { w, d, h }, sky: [],
@@ -363,7 +381,7 @@ export const SETS_REAL2 = {
 export const SLOTS_HALL = { hall_a: [-0.5, 2.0], hall_b: [0.5, 1.6], locker: [-1.25, 0.4], door: [1.25, -0.8], hall_far: [0.0, -4.5], hall_near: [0.2, 4.2] };
 export const SLOTS_YARD = { yard_a: [-0.6, 0.6], yard_b: [0.6, 0.3], bench: [-3.5, 1.9], yard_far: [0.0, -6.0], entrance: [0.0, -12.5], yard_c: [1.4, 1.6] };
 export const SLOTS_CAF = { caf_a: [0.0, 2.72], caf_b: [-0.8, 2.72], caf_c: [0.8, 2.72], caf_d: [0.0, 4.08], counter: [5.6, -1.0], caf_aisle: [2.1, 1.8] };
-export const SLOTS_POOL = { pool_a: [3.6, 4.2], pool_b: [4.6, 3.6], pool_edge: [3.2, 0.5], pool_front: [-1.5, 6.4], pool_block: [-2.0, -10.9], pool_bench: [4.4, 7.5] };
+export const SLOTS_POOL = { pool_a: [3.6, 4.2], pool_b: [4.6, 3.6], pool_edge: [3.1, 2.2], pool_front: [-1.5, 6.4], pool_block: [-2.0, -10.9], pool_bench: [4.4, 7.5] };
 export const SLOTS_ROOM = { bed: [-0.95, -0.1], desk_chair: [1.0, -1.0], room_mid: [0.0, 0.6], door_room: [1.6, 1.6], window: [1.0, -1.5] };
 NEEDS_REAL.hallway_real = { models: ['painted_wooden_bench', 'metal_trash_can', 'potted_plant_01', 'WetFloorSign_01', 'wall_clock', 'island_tree_01'], textures: 'ALL', hdris: ['school_hall', 'school', 'park'] };
 NEEDS_REAL.schoolyard_real = { models: ['island_tree_01', 'painted_wooden_bench', 'metal_trash_can', 'street_lamp_01', 'shrub_01', 'shrub_02', 'shrub_03', 'shrub_04'], textures: 'ALL', hdris: ['school_quad', 'autumn_park', 'kloofendal_48d_partly_cloudy_puresky'] };

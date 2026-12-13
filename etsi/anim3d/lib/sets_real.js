@@ -188,7 +188,7 @@ export const SETS_REAL = {
     return { real: true, hdri: firstHdri(HDRI_CLASS), env: 0.95, room: { w, d, h }, sky: [],
       slots: SLOTS_CLASS, seated: { far_left: true, left: true, center: true, right: true, far_right: true }, faceOpp: { board: true, teacher_desk: true, board_right: true }, seatY: 0.47, desks: true,
       extras: seats.filter(([x, z]) => !Object.values(SLOTS_CLASS).some(([a, b]) => Math.abs(a - x) < 0.1 && Math.abs(b - z) < 0.1)),
-      surfaceY: 0.76, interior: true, mood: 'real' };
+      surfaceY: 0.76, interior: true, mood: 'real', exposure: 0.88 };   // 13/12 calé par qc_lieu.py sur TOI
   },
 };
 const SLOTS_CLASS = { far_left: [-2.2, 1.65], left: [-1.2, 1.65], center: [-0.4, 1.65], right: [0.4, 1.65], far_right: [2.2, 1.65], board: [0.5, 3.75], board_write: [0.3, 3.95], board_right: [-1.75, 2.9], board_mid: [0.9, 3.85], teacher_desk: [-2.2, 3.85], at_desk: [-2.25, 2.5] };

@@ -219,6 +219,9 @@ export function makePost(renderer, W, H) {
     inkMat.uniforms.inkOn.value = opt.ink === false ? 0 : 1; inkMat.uniforms.toneOn.value = opt.tone ? 1 : 0; inkMat.uniforms.exposure.value = opt.exposure ?? 1;
     quad.material = inkMat; renderer.setRenderTarget(inkRT); renderer.render(fsScene, fsCam);
     u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0;
+    if (!u._base) u._base = { tintH: u.tintH.value.clone(), sat: u.sat.value.clone() };   // 13/12 étalonnage propre à un lieu (recette commune) : décalage de teinte / saturation
+    u.tintH.value.copy(u._base.tintH); u.sat.value.copy(u._base.sat);
+    if (opt.grade) { if (opt.grade.tintH) u.tintH.value.add(new THREE.Vector3(...opt.grade.tintH)); if (opt.grade.sat) u.sat.value.multiply(new THREE.Vector3(...opt.grade.sat)); }
     quad.material = compMat; renderer.setRenderTarget(null); renderer.render(fsScene, fsCam);
   }
   return { render, compMat, maskMat, inkMat };
