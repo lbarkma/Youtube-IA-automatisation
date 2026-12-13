@@ -281,15 +281,15 @@ STYLE = ("Copy EXACTLY the art style of the two reference images: same drawing s
 # accroché en haut du panier de basket par Enzo, qui reste en dessous.
 # Essai 7 : AJ a le bon contraste mais on ne VOIT pas qu'il est grand (pas de repère de taille). Les deux en pied, côte à côte.
 VARIANTS = {
-    "AM_age_80_college": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
-                  "and the other character. Very vivid colors, sunny morning, colorful French middle school entrance with steps, school sign "
-                  "\"COLLÈGE\", other pupils in the background pointing and laughing, speed lines. Left, HUGE, mid-body: the same white round-headed hero "
-                  "in his royal blue hoodie and brown school backpack, but now a very OLD man of 80: bushy white eyebrows, small white moustache, "
-                  "wrinkles, bent back, leaning on a wooden cane, smug half-closed eyes and confident smirk, signing a small paper \"MOT D'EXCUSE\" "
-                  "himself with a shaky pen. Right, HUGE, mid-body: a stern school supervisor woman in her forties with glasses and a cardigan, "
-                  "holding a clipboard, totally shocked, glasses sliding down her nose, mouth wide open, sweat drop. Big comic labels like reference 1, "
-                  "bold red letters with thick white outline: \"80 ANS\" with a small arrow pointing at the hero, and at the top right in giant "
-                  "yellow letters with black outline \"IL A 13 ANS ?!\""),
+    "AN_age_30_brute": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
+                  "and the other characters. Very vivid colors, sunny French schoolyard, blue sky, speed lines. Left, HUGE, mid-body: the same "
+                  "white round-headed hero in his royal blue hoodie and brown backpack, but now a TALL SLIM grown-up man of 30, twice as tall "
+                  "as the kids, leaning down over the bully with his hands in his hoodie pocket, smug half-closed eyes and calm confident smirk. "
+                  "Right, HUGE, mid-body, much smaller and looking up at him: a cheeky schoolboy bully with spiky red hair and a red cap, "
+                  "terrified, face pale, eyes popping out, sweat drops, trembling, nervously handing back a stolen blue water bottle with both "
+                  "hands. In the background, a crowd of schoolkids staring with jaws dropped, some filming with their phones. Big comic labels "
+                  "like reference 1, bold red letters with thick white outline: \"30 ANS\" with a small arrow pointing at the hero, and "
+                  "\"LA BRUTE\" with a small arrow pointing at the red-haired boy"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
