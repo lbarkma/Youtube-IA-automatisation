@@ -201,6 +201,25 @@ VARIANTS = {
                          f"burst next to her, shaking lines. Top: {LAB}"),
 }
 
+# 13/12 10h33 Bryan : douche brûlante en écran coupé, mais persos ADULTES (style v4 glamour, ~24 ans, PAS chibi). Elle a CHAUD (comique),
+# tenue à la mode, sans nudité ni sous-entendu sexuel ; lui vu des épaules vers le haut derrière une vitre embuée.
+STYLE = ("glossy anime YouTube thumbnail in the style of the French channel MrCoolBoy: very thick dark outlines, smooth airbrushed cel shading, "
+         "neon rim lighting, ultra saturated pink, purple and blue palette, comic emotion marks, huge bold rounded comic letters with very thick "
+         "black outline. Mature adult anime proportions and faces, NOT chibi. Both characters are clearly adults around 24. Glamorous, no nudity, "
+         "YouTube-safe comedy")
+MAN = "a handsome 24-year-old anime man, clearly an adult, clean-shaven, no beard, wet spiky brown hair"
+GIRL = ("a stunning glamorous 24-year-old anime woman, clearly an adult with mature features, long wavy pink-blonde hair, glossy lips, wearing a "
+        "trendy pink off-the-shoulder knit top and high-waisted jeans")
+LAB = ('big comic label "TOI" in white letters with a curved blue arrow pointing at the man, and big comic label "TA CRUSH" with "CRUSH" in pink '
+       'letters and a curved pink arrow pointing at the woman, little yellow impact marks next to each label')
+VARIANTS = {
+    "AA_crush_brulante_adulte": (f"Split-screen divided by a thick white diagonal bar. Left half, blue-tiled bathroom full of thick white steam: {MAN}, "
+                                 "seen only from the shoulders up behind a fogged frosted shower glass, face bright red, eyes squeezed, shouting "
+                                 "\"AÏE\" because the water is boiling hot, red heat waves. Right half, pink neon bedroom with fairy lights and a neon "
+                                 f"heart: {GIRL}, sitting on her bed, overheating, cheeks bright red, comic sweat drops, steam puffing from her head, "
+                                 "fanning herself with a hand fan, shocked open mouth, a red thermometer bursting next to her. " f"Top: {LAB}"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
