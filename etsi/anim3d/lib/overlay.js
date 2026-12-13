@@ -249,6 +249,7 @@ function drawTransBubble(g, b, focus, W, H, S, tShot, dur) {
   // à côté de la tête, du côté où il y a le plus de place ; jamais hors cadre
   const right = hx < W / 2, gap = hr * 1.1 + 20 * S;
   let x0 = right ? hx + gap : hx - gap - bw, y0 = hy - hr * 1.4 - bh * 0.5;
+  if (b.pos) { x0 = b.pos[0] * W; y0 = b.pos[1] * H; }   // position imposée (coin haut gauche, 0-1)
   x0 = Math.max(20 * S, Math.min(W - bw - 20 * S, x0)); y0 = Math.max(20 * S, Math.min(H - bh - 20 * S, y0));
   const below = y0 + bh < hy, ax = Math.max(x0 + 50 * S, Math.min(x0 + bw - 50 * S, hx + (right ? -1 : 1) * bw * 0.15)), ay = below ? y0 + bh : y0;
   const tip = [hx + (right ? 1 : -1) * hr * 0.25, below ? Math.max(y0 + bh + 40 * S, hy - hr * 0.55) : Math.min(y0 - 40 * S, hy + hr * 0.4)];

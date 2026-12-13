@@ -236,7 +236,7 @@ function buildShot(shot) {
 // ------------------------------------------------------------------ caméra
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 function clampCam(p, info) {
-  if (!info.room || info.outdoor) return p;
+  if (!info.room || info.outdoor || (built && built.shot && built.shot.hide_wall != null)) return p;   // vue en coupe : la caméra est hors de la cabine
   const { w, d, h } = info.room; const m = info.key === 'car' ? 0.05 : 0.15;
   p.x = clamp(p.x, -w / 2 + m, w / 2 - m); p.z = clamp(p.z, -d / 2 + m, d / 2 - m + (info.key === 'car' ? 0.15 : 0)); p.y = clamp(p.y, 0.3, h - 0.1);
   return p;
@@ -500,6 +500,8 @@ window.render = function (t) {
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
   if (built.info.roofParts) { const vis = built.shot.roof !== false && !(built.shot.roof_until && t - built.shot.start < built.shot.roof_until); for (const o of built.info.roofParts()) o.visible = vis; for (const o of built.info.outsideParts()) o.visible = !vis; for (const o of built.info.skyPlanes) o.visible = vis; if (!vis) { if (scene.background) scene.userData.bg = scene.background; scene.background = null; } else if (!scene.background && scene.userData.bg) scene.background = scene.userData.bg; }   // 13/12 avion : plan d'ouverture « en coupe », vu d'au-dessus sans le toit (TOI)
+  if (built.info.sideParts) { for (const k of ['-1', '1']) for (const o of built.info.sideParts[k]) if (!built.info.skyPlanes.includes(o) && !(built.info.roofParts().includes(o))) o.visible = true;
+    if (built.shot.hide_wall != null) for (const o of built.info.sideParts[String(built.shot.hide_wall)]) o.visible = false; }   // 13/12 vue en coupe de côté (TOI : schéma de la cabine)
   if (built.info.cullables) {   // 13/12 avion : le dossier de la rangée devant (entre la caméra et le sujet, tout près de l'objectif) disparaît, comme chez TOI
     if (!built.setCull) { built.setCull = new Set(); const sh = built.shot, fwd = new THREE.Vector3(), lim = sh.set_cull ?? 1.05;
       if (lim > 0) for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);

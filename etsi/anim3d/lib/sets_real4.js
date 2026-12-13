@@ -29,7 +29,7 @@ function cloudSky(seed = 3) {
 
 export const SETS_REAL4 = {
   // ------------------------------------------------------------------ cabine d'avion (allée en x = 0, rangées face caméra +z)
-  airplane_real(g, spec = {}) {
+  airplane_real(g) { const spec = (typeof window !== 'undefined' && window.SPEC) || {};   // options lues dans SPEC (trays, empty_seats, trolley_x/z)
     const W = 3.9, D = 17, H = 2.35, z0 = -10.2, pitch = 0.86;
     const cream = '#f0d0a8', creamD = '#e0b98e';
     // moquette bleu-gris à motif + bande d'allée
@@ -37,11 +37,11 @@ export const SETS_REAL4 = {
       c.strokeStyle = 'rgba(210,170,90,0.35)'; c.lineWidth = 3; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(64 + (i % 2) * 128, 64 + Math.floor(i / 2) * 128, 26, 0, 7); c.stroke(); } }, [6, 30]);
     plane(g, W, D + 2, std(carpet, 0.95), [0, 0, -1], [-Math.PI / 2, 0, 0]);
     // parois : panneau crème lisse avec hublots ovales (1 par rangée), creux du hublot, rebord bas
-    const wallMat = plain(cream, 0.55);
+    const wallMat = plain(cream, 0.55), sideParts = { '-1': [], '1': [] };
     const rows = []; for (let z = 4.3; z >= z0 + 0.6; z -= pitch) rows.push(+z.toFixed(3));
-    const WH = 1.62;
+    const WH = 1.82;   // 13/12 coffres au-dessus des têtes debout (TOI), plus dans le champ des plans assis
     for (const s of [-1, 1]) {
-      const side = new THREE.Group(); side.position.set(s * W / 2, 0, -1); side.rotation.y = -s * Math.PI / 2; g.add(side);
+      const side = new THREE.Group(); side.position.set(s * W / 2, 0, -1); side.rotation.y = -s * Math.PI / 2; g.add(side); sideParts[s].push(side);
       const holes = rows.map(z => ({ x: s * (z + 1 + 0.12), y: 1.06, rx: 0.21, ry: 0.29 }));
       ovalWall(side, D + 2, WH, wallMat, holes);
       for (const o of holes) { const tun = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.82, 0.22, 32, 1, true), plain(creamD, 0.6)); tun.scale.set(o.rx, 1, o.ry); tun.rotation.x = Math.PI / 2; tun.position.set(o.x, o.y, -0.11); tun.material.side = THREE.DoubleSide; side.add(tun);
@@ -51,7 +51,7 @@ export const SETS_REAL4 = {
       for (const o of holes) boxR(side, 0.16, 0.03, 0.02, plain('#bfb090', 0.6), [o.x, 0.34, 0.11]);
     }
     // ciel + nuages derrière les hublots (glisse lentement)
-    const skyT = cloudSky(5), skyPlanes = []; for (const s of [-1, 1]) { const m = new THREE.MeshBasicMaterial({ map: skyT }); m.userData.outlineParameters = { visible: false }; const p = new THREE.Mesh(new THREE.PlaneGeometry(D * 2.2, 5), m); p.position.set(s * (W / 2 + 1.6), 1.1, -1); p.rotation.y = -s * Math.PI / 2; g.add(p); skyPlanes.push(p); }
+    const skyT = cloudSky(5), skyPlanes = []; for (const s of [-1, 1]) { const m = new THREE.MeshBasicMaterial({ map: skyT }); m.userData.outlineParameters = { visible: false }; const p = new THREE.Mesh(new THREE.PlaneGeometry(D * 2.2, 5), m); p.position.set(s * (W / 2 + 1.6), 1.1, -1); p.rotation.y = -s * Math.PI / 2; g.add(p); skyPlanes.push(p); sideParts[s].push(p); }
     const bins = [], roof = [];
     // vue « en coupe » d'au-dessus (toit retiré) : mer de nuages sous l'avion + ciel tout autour, haut des parois épais
     const outside = [];
@@ -65,7 +65,7 @@ export const SETS_REAL4 = {
       for (const s of [-1, 1]) outside.push(boxR(g, 0.16, 0.06, D + 2, plain(cream, 0.6), [s * (W / 2 + 0.06), WH + 0.03, -1])); }
     // coffres à bagages : caisson crème au-dessus des hublots, face avant légèrement inclinée, bord bas arrondi, loquets
     for (const s of [-1, 1]) {
-      const bin = new THREE.Group(); bin.position.set(s * (W / 2), 0, -1); g.add(bin); bins.push(bin);
+      const bin = new THREE.Group(); bin.position.set(s * (W / 2), 0, -1); g.add(bin); bins.push(bin); sideParts[s].push(bin);
       boxR(bin, 0.7, H - WH, D + 2, plain('#f3d9b6', 0.5), [-s * 0.35, (H + WH) / 2, 0]);
       const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, D + 2, 12), plain('#ecd2ae', 0.5)); lip.rotation.x = Math.PI / 2; lip.position.set(-s * 0.68, WH + 0.02, 0); bin.add(lip);
       for (const z of rows) { boxR(bin, 0.012, 0.5, 0.012, plain('#d8cab0', 0.6), [-s * 0.705, WH + 0.33, z + 1 + 0.48]); boxR(bin, 0.02, 0.05, 0.14, plain('#a89878', 0.4, 0.5), [-s * 0.71, WH + 0.14, z + 1 + 0.1]); }
@@ -90,14 +90,14 @@ export const SETS_REAL4 = {
     const seatAt = (x, z, trayDown) => { const s = new THREE.Group(); s.position.set(x, 0, z); g.add(s);
       boxR(s, 0.46, 0.12, 0.48, fab, [0, 0.42, 0.02]); boxR(s, 0.46, 0.06, 0.46, shell, [0, 0.33, 0.02]);
       const back = new THREE.Group(); back.position.set(0, 0.46, -0.22); back.rotation.x = -0.14; s.add(back);
-      boxR(back, 0.46, 0.84, 0.12, fab, [0, 0.42, 0]); boxR(back, 0.47, 0.86, 0.05, shell, [0, 0.42, -0.075]);
-      boxR(back, 0.47, 0.08, 0.125, orange, [0, 0.66, 0.005]); boxR(back, 0.47, 0.016, 0.127, plain('#a8282a', 0.7), [0, 0.615, 0.005]);
-      boxR(back, 0.38, 0.13, 0.03, headM, [0, 0.77, 0.07]);
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.13), glow(['#1c3a6a', '#2a5a8a', '#163050'][Math.floor(R() * 3)])); scr.position.set(0, 0.62, -0.103); scr.rotation.y = Math.PI; back.add(scr);
+      boxR(back, 0.46, 0.64, 0.12, fab, [0, 0.32, 0]); boxR(back, 0.47, 0.66, 0.05, shell, [0, 0.32, -0.075]);   // 13/12 dossier plus bas (TOI : on voit les têtes au-dessus des sièges)
+      boxR(back, 0.47, 0.08, 0.125, orange, [0, 0.5, 0.005]); boxR(back, 0.47, 0.016, 0.127, plain('#a8282a', 0.7), [0, 0.455, 0.005]);
+      boxR(back, 0.38, 0.11, 0.03, headM, [0, 0.58, 0.07]);
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.13), glow(['#1c3a6a', '#2a5a8a', '#163050'][Math.floor(R() * 3)])); scr.position.set(0, 0.45, -0.103); scr.rotation.y = Math.PI; back.add(scr);
       if (trayDown) { const t = new THREE.Group(); t.position.set(0, 0.29, -0.1); back.add(t); t.rotation.x = 0.14; boxR(t, 0.4, 0.022, 0.3, plain('#d8d4cc', 0.5), [0, 0, -0.15]); }
-      else boxR(back, 0.38, 0.26, 0.02, plain('#b8bcc2', 0.5), [0, 0.32, -0.105]);
+      else boxR(back, 0.38, 0.2, 0.02, plain('#b8bcc2', 0.5), [0, 0.24, -0.105]);
       for (const ax of [-0.25, 0.25]) boxR(s, 0.05, 0.05, 0.42, arm, [ax, 0.62, 0.02]);
-      boxR(s, 0.04, 0.33, 0.04, arm, [0, 0.165, 0.1]); s.userData.center = new THREE.Vector3(x, 0.85, z - 0.22); cullables.push(s); return s; };
+      boxR(s, 0.04, 0.33, 0.04, arm, [0, 0.165, 0.1]); s.userData.center = new THREE.Vector3(x, 0.75, z - 0.22); cullables.push(s); return s; };
     const heroZ = 0;   // rangée du héros (sièges +0.94 milieu = mère, +1.42 hublot = héros)
     const slotsUsed = [[1.42, heroZ], [0.94, heroZ]];
     const extras = []; const skip = (spec.empty_seats || []).map(([x, z]) => `${x}:${z}`);
@@ -123,7 +123,7 @@ export const SETS_REAL4 = {
     for (let z = 3; z >= z0; z -= 3) point(g, '#fff0d8', 1.2, 5, [0, H - 0.3, z]);
     g.add(new THREE.AmbientLight('#fff4e4', 0.75)); g.add(new THREE.HemisphereLight('#fff8ec', '#8a8070', 0.5));
     return { real: true, hdri: firstHdri(['hotel_room', 'kloofendal_48d_partly_cloudy_puresky', 'reading_room']), env: 0.7, room: { w: W, d: 12, h: H }, sky: [],
-      slots: SLOTS4.airplane_real, seated: { hero_seat: true, mom_seat: true, window: true, middle: true, aisle_l: true, row_back: true }, faceOpp: {}, seatY: 0.48, surfaceY: 0.74, cullables, roofParts: () => [...roof, ...bins], outsideParts: () => outside, skyPlanes,
+      slots: SLOTS4.airplane_real, seated: { hero_seat: true, mom_seat: true, window: true, middle: true, aisle_l: true, row_back: true }, faceOpp: {}, seatY: 0.48, surfaceY: 0.74, cullables, roofParts: () => [...roof, ...bins], outsideParts: () => outside, skyPlanes, sideParts,
       extras, interior: true, mood: 'real', exposure: 0.74, grade: { tintH: [-0.1, -0.02, 0.1], sat: [1.15, 1.15, 1.15] },
       tick: (t) => { skyT.offset.x = (t * 0.012) % 1; } };
   },

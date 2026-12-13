@@ -13,7 +13,7 @@ ROLES = {
     'oma': {'top': 'cardigan', 'color': '#e8dcc0', 'inner': '#2a6a5a', 'pants': '#4a4a5a', 'hair': 'bob', 'hairColor': '#f2d27a', 'girl': True, 'acc': ['pearls']},
     'opa': {'top': 'shirt', 'color': '#d8c49a', 'pants': '#4a4a5a', 'hair': 'curly', 'hairColor': '#8a7a6a', 'glassesUp': True},
 }
-SPEC = {'real': True, 'exposure': 1.1, 'skin': 'beige', 'roles': ROLES, 'film': True, 'W': 1920, 'H': 1080, 'engine': '3d', 'look': 'toi',
+SPEC = {'empty_seats': [[0.46, 2.58], [0.94, 2.58], [1.42, 2.58], [0.46, 3.44], [0.94, 3.44], [1.42, 3.44]], 'real': True, 'exposure': 1.1, 'skin': 'beige', 'roles': ROLES, 'film': True, 'W': 1920, 'H': 1080, 'engine': '3d', 'look': 'toi',
         'captions': False, 'hide_title': True, 'lang': 'fr', 'grade': {'tintH': [0.02, 0.01, -0.02], 'sat': [1.0, 1.08, 1.04]}}
 
 HERO = lambda act='clasp', expr='smug', **k: {'role': 'hero', 'pos': 'hero_seat', 'action': act, 'expr': expr, **k}
@@ -40,7 +40,7 @@ S = [
     shot(2, chars=[HERO(), MOM()], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.16, 0.05], cam_fov=40),
     # 3  par-dessus l'épaule de la mère : les deux hôtesses dans l'allée
     shot(3, chars=[MOM(), HOST('talk', 'sly', xz=[0.1, 1.35], face_to='hostess2'), HOST2('idle', 'sly', xz=[-0.08, 2.05], face_to='hostess')], focus=1,
-         cam_pos=[1.35, 1.62, -1.45], cam_look=[0.1, 1.3, 1.6], cam_fov=44, camera='truck_left', truck=0.3, set_cull=1.0),
+         cam_pos=[0.62, 1.4, -1.75], cam_look=[0.0, 1.3, 1.6], cam_fov=42, camera='truck_left', truck=0.3, set_cull=1.7),
     # 4  gros plan hôtesse qui chuchote + bulle
     shot(4, chars=[HOST('talk', 'sly', xz=[0.1, 1.35], face_to=None, yaw_deg=150), HOST2('idle', 'sly', xz=[-0.08, 2.05], face_to='hostess')], cam_pos=[0.55, 1.5, 0.45], cam_look=[0.1, 1.55, 1.35], cam_fov=40, bubble=JA1, set_cull=0.9),
     # 5  bouteilles du chariot au premier plan, le héros derrière + même bulle
@@ -107,16 +107,16 @@ S = [
     shot(30, chars=[HERO('ear_tug', 'think'), MOM()], cam_pos=[1.2, 1.2, 0.9], cam_look=[1.35, 1.18, 0.05], cam_fov=38),
     # 31 deux rangs devant : le couple allemand de dos parmi les sièges
     shot(31, framing='wide', chars=[{'role': 'opa', 'pos': 'b', 'xz': [1.42, 1.77], 'action': 'fidget', 'expr': 'think'}, {'role': 'oma', 'pos': 'a', 'xz': [0.94, 1.77], 'action': 'sit_talk', 'expr': 'tired'}], focus=0,
-         cam_pos=[0.3, 1.55, 3.5], cam_look=[1.1, 1.1, 1.6], cam_fov=48, set_cull=1.3),
+         cam_pos=[0.1, 1.42, 3.75], cam_look=[0.95, 1.1, 1.6], cam_fov=46, set_cull=0.3),
     # 32 gros plan : il cherche ses lunettes (sur sa tête), sa femme soupire
-    shot(32, chars=[{'role': 'opa', 'pos': 'b', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'nervous'}, {'role': 'oma', 'pos': 'a', 'xz': [0.94, 1.77], 'action': 'clasp', 'expr': 'tired', 'face_to': 'opa'}, HOST2('idle', 'smile', xz=[0.2, 2.2])], focus=0,
-         cam_pos=[1.2, 1.3, 3.35], cam_look=[1.18, 1.2, 1.77], cam_fov=40, set_cull=1.4),
+    shot(32, chars=[{'role': 'opa', 'pos': 'b', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'nervous'}, {'role': 'oma', 'pos': 'a', 'xz': [0.94, 1.77], 'action': 'clasp', 'expr': 'tired', 'face_to': 'opa'}, HOST2('idle', 'smile', xz=[0.2, 1.3])], focus=0,
+         cam_pos=[0.6, 1.3, 2.95], cam_look=[1.0, 1.2, 1.77], cam_fov=54, set_cull=1.3),
     # 33 sa femme lui explique (bulle allemand)
     shot(33, chars=[{'role': 'oma', 'pos': 'a', 'xz': [0.94, 1.77], 'action': 'palms_low', 'expr': 'stern', 'face_to': 'opa'}, {'role': 'opa', 'pos': 'b', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'dazed'}], focus=0,
-         cam_pos=[1.1, 1.32, 3.4], cam_look=[1.18, 1.18, 1.77], cam_fov=44, set_cull=1.4, camera='truck_right', truck=0.3,
+         cam_pos=[1.1, 1.42, 3.6], cam_look=[1.18, 1.3, 1.77], cam_fov=46, set_cull=1.4, camera='truck_right', truck=0.3,
          bubble={'lang': 'de', 'vo': 'Sie sind auf deinem Kopf!', 'vf': 'Elles sont sur ta tête !', 'at': 0.4}),
     # 34 schéma : l'allemand, il comprend comme en français, il choisit la langue de sa réponse
-    shot(34, framing='insert', insert2d='schema', chars=[], insert_opts={'title': 'Tu entends de l\'allemand…', 'steps': ['🇩🇪 « Sie sind auf deinem Kopf! »', '🧠 Tu comprends aussi vite qu\'en français', '💬 Et tu choisis la langue de ta réponse']}),
+    shot(34, framing='insert', insert2d='plane_side', chars=[], insert_opts={}, bubble={'lang': 'de', 'vo': 'Sie sind auf deinem Kopf!', 'vf': 'Elles sont sur ta tête !', 'at': 0.3, 'anchor': [0.3, 0.36, 0.03], 'pos': [0.33, 0.06]}),
     # 35 sa mère lui tend une serviette
     shot(35, chars=[MOM('reach', 'smug', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.12, 0.05], cam_fov=42),
     # 36 « Commence par essuyer ton pantalon, monsieur. »

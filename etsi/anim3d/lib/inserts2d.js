@@ -285,5 +285,57 @@ function phonePhoto(g, W, H, k, t, o) {
   for (const sd of [-1, 1]) arm(g, u * 1.15, [sd < 0 ? X0 - 10 * u : X1 + 10 * u, Y1 - 120 * u], [W / 2 + sd * W * 0.45, H * 1.4], sleeve, null, false);   // les deux mains tiennent le téléphone
   g.restore();
 }
-export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
+// 13/12 schéma en coupe de la cabine (TOI 56 s : le couple allemand deux rangs devant, l'onde de la voix jusqu'à l'oreille du héros)
+function planeSide(g, W, H, k, t, o) {
+  const u = H / 1080, ink = (lw) => { g.lineWidth = lw * u; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke(); };
+  g.fillStyle = o.frame || '#3a4a9a'; g.fillRect(0, 0, W, H);
+  const z = 1 + 0.04 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  const X0 = W * 0.06, X1 = W * 0.94, Y0 = H * 0.1, Y1 = H * 0.9;
+  rr(g, X0, Y0, X1, Y1, 60 * u); g.fillStyle = '#f7e7bd'; g.fill(); ink(10);
+  g.save(); rr(g, X0, Y0, X1, Y1, 60 * u); g.clip();
+  g.fillStyle = '#fbf5e8'; g.fillRect(X0, Y0, X1 - X0, 120 * u);   // coffres à bagages : boîtes blanches qui dépassent
+  for (let x = X0 + 30 * u; x < X1 - 60 * u; x += 400 * u) { rr(g, x, Y0 - 30 * u, x + 380 * u, Y0 + 105 * u, 22 * u); g.fillStyle = '#ffffff'; g.fill(); ink(6); g.beginPath(); g.moveTo(x + 40 * u, Y0 + 75 * u); g.lineTo(x + 340 * u, Y0 + 75 * u); g.lineWidth = 4 * u; g.strokeStyle = '#d8d0c0'; g.stroke(); }
+  g.fillStyle = '#efd9a4'; g.fillRect(X0, Y0 + 120 * u, X1 - X0, 12 * u);
+  g.restore();
+  for (let x = X0 + 120 * u; x < X1 - 60 * u; x += 400 * u) { g.beginPath(); g.ellipse(x, Y0 + 380 * u, 50 * u, 70 * u, 0, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(7); g.beginPath(); g.ellipse(x, Y0 + 380 * u, 34 * u, 52 * u, 0, 0, 7); g.fillStyle = '#a9d8f5'; g.fill(); ink(4); g.beginPath(); g.ellipse(x - 10 * u, Y0 + 368 * u, 14 * u, 22 * u, 0.4, 0, 7); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill(); }   // hublots
+  g.fillStyle = '#9a8a74'; g.fillRect(X0 + 8 * u, Y1 - 70 * u, X1 - X0 - 16 * u, 62 * u);   // plancher
+  const fy = Y1 - 70 * u;   // plancher
+  const seat = (x) => {   // siège de profil tourné vers la droite (avant de l'avion) : pied, assise, dossier incliné, accoudoir
+    g.beginPath(); g.moveTo(x + 40 * u, fy); g.lineTo(x + 60 * u, fy - 170 * u); g.lineTo(x + 90 * u, fy - 170 * u); g.lineTo(x + 70 * u, fy); g.closePath(); g.fillStyle = '#9aa0a8'; g.fill(); ink(5);
+    rr(g, x - 10 * u, fy - 215 * u, x + 190 * u, fy - 165 * u, 18 * u); g.fillStyle = '#c8ccd2'; g.fill(); ink(6);
+    g.save(); g.translate(x - 10 * u, fy - 200 * u); g.rotate(-0.16); rr(g, -45 * u, -430 * u, 15 * u, 10 * u, 22 * u); g.fillStyle = '#c8ccd2'; g.fill(); ink(6); g.fillStyle = '#e8762e'; g.fillRect(-42 * u, -410 * u, 54 * u, 22 * u); g.restore();
+    rr(g, x + 10 * u, fy - 300 * u, x + 170 * u, fy - 280 * u, 10 * u); g.fillStyle = '#b8bcc4'; g.fill(); ink(5); };
+  const person = (x, o) => {   // passager assis de profil, tête ronde blanche (style TOI), regard vers la droite
+    const hx = x + 50 * u, hy = fy - 600 * u, R = 92 * u;
+    g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x + 30 * u, fy - 235 * u); g.lineTo(x + 200 * u, fy - 235 * u); g.lineTo(x + 205 * u, fy - 20 * u); g.lineWidth = 62 * u; g.strokeStyle = INK; g.stroke(); g.lineWidth = 50 * u; g.strokeStyle = o.pants || '#2a3048'; g.stroke();   // cuisse + jambe
+    rr(g, x + 175 * u, fy - 28 * u, x + 260 * u, fy + 4 * u, 14 * u); g.fillStyle = '#f4f4f4'; g.fill(); ink(5);   // chaussure
+    rr(g, x - 25 * u, fy - 480 * u, x + 105 * u, fy - 215 * u, 40 * u); g.fillStyle = o.body; g.fill(); ink(7);   // buste
+    const arm = o.arm || [x + 110 * u, fy - 300 * u];
+    g.beginPath(); g.moveTo(x + 45 * u, fy - 440 * u); g.lineTo(arm[0], arm[1]); g.lineWidth = 46 * u; g.strokeStyle = INK; g.stroke(); g.lineWidth = 34 * u; g.strokeStyle = o.body; g.stroke();
+    g.beginPath(); g.arc(arm[0], arm[1], 22 * u, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(5);
+    g.beginPath(); g.arc(hx, hy, R, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(8);
+    if (o.hair) { g.beginPath(); g.arc(hx, hy, R + 4 * u, Math.PI * 0.82, Math.PI * 1.78); g.lineTo(hx - 10 * u, hy - 20 * u); g.closePath(); g.fillStyle = o.hair; g.fill(); ink(6); }
+    for (const [exf, s0] of [[0.12, 1], [0.6, 0.85]]) {   // visage de 3/4 comme TOI : 2 yeux, paupière lourde, sourcils arqués
+      const ex = hx + R * exf, ey = hy - 4 * u, rx = 13 * s0 * u;
+      g.beginPath(); g.ellipse(ex, ey + 4 * u, rx, 14 * u, 0, 0, Math.PI); g.fillStyle = INK; g.fill();
+      g.beginPath(); g.moveTo(ex - 26 * s0 * u, ey + (o.lid ?? 0) * u); g.quadraticCurveTo(ex, ey - 6 * u, ex + 24 * s0 * u, ey + (o.lid ?? 0) * u); g.lineWidth = 7 * u; g.strokeStyle = INK; g.stroke();
+      g.beginPath(); g.moveTo(ex - 22 * s0 * u, ey - 30 * u); g.quadraticCurveTo(ex, ey - 40 * u, ex + 22 * s0 * u, ey - 32 * u); g.lineWidth = 8 * u; g.stroke(); }
+    g.beginPath(); g.moveTo(hx + R * 0.22, hy + 46 * u); g.quadraticCurveTo(hx + R * 0.42, hy + 58 * u, hx + R * 0.62, hy + 42 * u); g.lineWidth = 6 * u; g.stroke();   // petit sourire en coin
+    if (o.glassesUp) { g.beginPath(); g.ellipse(hx + R * 0.35, hy - R * 0.78, 34 * u, 20 * u, -0.3, 0, 7); g.fillStyle = 'rgba(200,230,255,0.7)'; g.fill(); ink(6); }
+    if (o.ear) { g.beginPath(); g.ellipse(hx - R * 0.1, hy + 6 * u, 16 * u, 24 * u, 0, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(5); } };
+  g.save(); g.translate(W / 2, fy); g.scale(0.84, 0.84); g.translate(-W / 2, -fy);   // persos un peu plus petits : place pour la bulle comme chez TOI
+  const xs = [X0 + 300 * u, X0 + 640 * u, X0 + 980 * u, X0 + 1320 * u];
+  xs.forEach(seat);
+  rr(g, xs[0] + 420 * u, fy - 90 * u, xs[0] + 530 * u, fy - 2 * u, 14 * u); g.fillStyle = '#c87a3a'; g.fill(); ink(6); g.beginPath(); g.arc(xs[0] + 475 * u, fy - 90 * u, 28 * u, Math.PI, 0); g.lineWidth = 8 * u; g.strokeStyle = INK; g.stroke();   // sac
+  person(xs[0], { body: '#d8b85a', pants: '#5a4a3a', hair: '#9a8a7a', glassesUp: true });
+  person(xs[1], { body: '#2a8a7a', pants: '#3a3a4a', hair: '#f2d27a', lid: -2, arm: [xs[0] + 90 * u, fy - 690 * u] });   // sa femme montre sa tête
+  person(xs[3], { body: '#2f5fe0', pants: '#2a3a6a', ear: true });
+  const a0 = [xs[1] + 150 * u, fy - 610 * u], a1 = [xs[3] + 30 * u, fy - 600 * u], n = 16, m = Math.floor(n * Math.min(1, k * 1.6));
+  g.fillStyle = '#3a6ad8'; for (let i = 0; i <= m; i++) { const q = i / n, x = a0[0] + (a1[0] - a0[0]) * q, y = a0[1] + (a1[1] - a0[1]) * q - Math.sin(q * Math.PI) * 90 * u; g.beginPath(); g.arc(x, y, 7 * u, 0, 7); g.fill(); }
+  if (k > 0.5) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(a1[0] - 70 * u, a1[1], (30 + i * 22) * u, -0.6, 0.6); g.lineWidth = 6 * u; g.strokeStyle = `rgba(58,106,216,${0.9 - i * 0.25})`; g.stroke(); }
+  g.restore();
+  g.restore();
+}
+export const INSERTS2D = { plane_side: planeSide, zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
 export function drawInsert2d(g, W, H, name, k, t, opts = {}) { const f = INSERTS2D[name]; if (!f) return false; g.save(); f(g, W, H, k, t, opts); g.restore(); return true; }
