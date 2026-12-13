@@ -17,7 +17,7 @@ import requests
 
 API = "https://api.runware.ai/v1"
 OUT = Path("assets/branding_v2")
-MODELS = ["bytedance:seedream@5.5", "google:4@3", "openai:4@1"]
+MODELS = ["bytedance:seedream@5.5", "google:4@3"]
 
 STYLE = ("clean modern 2D cartoon mascot illustration, YouTube channel profile picture, thick smooth dark navy "
          "outlines, flat cel shading with soft highlights, very bright cheerful saturated colors, high contrast, "
@@ -40,7 +40,14 @@ VARIANTS = {
                  "The center and left two thirds are an empty bright cartoon sky gradient from sunny yellow to "
                  "light orange with a few soft white clouds and small floating question marks drawn as simple "
                  "shapes, large empty space in the middle for a title", 2048, 1152),
+    # Bandeau 4:1 = zone visible de la bannière sur téléphone : perso entier (tête + buste) avec de la marge.
+    "bandeau41": (f"Very wide 4:1 panoramic banner. {HERO}, waist-up, waving happily at the viewer, placed at about "
+                  "72 percent from the left edge, his whole head and shoulders clearly inside the frame with generous "
+                  "empty margin above his hair and on his right side. Background: bright cartoon sky gradient from "
+                  "sunny yellow to light orange, a few soft white clouds, gentle orange hills at the very bottom, "
+                  "a few small white floating question marks. The left 55 percent is empty sky for a big title", 4096, 1024),
 }
+ONLY = [v for v in os.environ.get("ONLY", "").split(",") if v]
 
 
 def post(key: str, tasks: list[dict]) -> dict:
@@ -59,6 +66,8 @@ def main() -> None:
     for model in MODELS:
         tag = model.split(":")[0]
         for name, (prompt, w, h) in VARIANTS.items():
+            if ONLY and name not in ONLY:
+                continue
             task = {"taskType": "imageInference", "taskUUID": str(uuid.uuid4()), "model": model,
                     "positivePrompt": f"{prompt}. {STYLE}", "width": w, "height": h,
                     "numberResults": 2, "outputType": "URL", "outputFormat": "PNG"}
@@ -66,7 +75,7 @@ def main() -> None:
                 items = post(key, [task])["data"]
             except Exception:
                 try:
-                    small = (1024, 1024) if w == h else (1344, 768)
+                    small = (1024, 1024) if w == h else ((2048, 512) if w == 4 * h else (1344, 768))
                     task.update(width=small[0], height=small[1], taskUUID=str(uuid.uuid4()))
                     items = post(key, [task])["data"]
                 except Exception as exc2:
@@ -78,7 +87,7 @@ def main() -> None:
                 out.write_bytes(requests.get(it["imageURL"], timeout=120).content)
                 report.append(f"{model} {name} -> {out.name} (coût {it.get('cost', '?')})")
                 print(report[-1])
-    (OUT / "rapport.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
+    (OUT / f"rapport{'_' + '_'.join(ONLY) if ONLY else ''}.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
