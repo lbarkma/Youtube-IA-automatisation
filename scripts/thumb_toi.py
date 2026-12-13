@@ -7,6 +7,7 @@ Usage : RUNWARE_API_KEY=... python scripts/thumb_toi.py   → assets/thumb_toi/<
 """
 from __future__ import annotations
 
+import json
 import os
 import uuid
 from pathlib import Path
@@ -315,6 +316,8 @@ def main() -> None:
             except Exception as exc:
                 report.append(f"{model} {name} : ÉCHEC {exc}"); print(report[-1]); continue
             for i, it in enumerate(items):
+                if not it.get("imageURL"):
+                    report.append(f"{model} {name} : PAS D'IMAGE {json.dumps(it)[:400]}"); print(report[-1]); continue
                 out = OUT / f"{name}_{tag}_{i}.png"
                 out.write_bytes(requests.get(it["imageURL"], timeout=120).content)
                 report.append(f"{model} {name} -> {out.name} (coût {it.get('cost', '?')})"); print(report[-1])
