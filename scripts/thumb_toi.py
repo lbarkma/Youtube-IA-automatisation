@@ -275,17 +275,18 @@ STYLE = ("Copy EXACTLY the art style of the two reference images: same drawing s
 # Essai 3 : AF avait le bon style mais recopiait la fille et la classe de « dormi » ; on garde le style, scène et 2e perso NOUVEAUX.
 # Essai 4 : AG au bon style mais 2e perso trop petit/loin, couleurs un peu pâles, visage du héros caché par la barbe.
 # Essai 5 : AH = mère au bon gros plan mais héros trop petit et décor un peu vide. Comme TOI : les DEUX persos énormes, cadrés à mi-corps.
+# Essai 6 (12h36 Bryan : couleurs OK mais « on n'a pas envie de cliquer ») : chez TOI le pouvoir fait GAGNER quelque chose, avec un
+# CONTRASTE chiffré en étiquettes (300 km/h / 60 km/h, 100 / 99). Ouverture de notre histoire : il a choisi 30 ans, récupère son sac
+# accroché en haut du panier de basket par Enzo, qui reste en dessous.
 VARIANTS = {
-    "AI_age_ref": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
-                   "and the other character. Composition like reference 1: two characters both HUGE, framed from the waist up, filling the whole "
-                   "frame side by side, heads in the upper half. Very vivid colors: deep blue sky, sun flare, green trees, colorful French street "
-                   "with a school gate and parked cars, speed lines. Left half: the same white round-headed hero in his royal blue hoodie and brown "
-                   "backpack, smug half-closed eyes and confident smirk clearly visible, a long fluffy white beard starting under his mouth flying "
-                   "in the wind, bushy white eyebrows, tiny round old-man glasses, riding a skateboard (board visible at the bottom), holding a "
-                   "wooden cane up like a rock star, a big red twin-bell alarm clock tied to his backpack. Right half: a mother with a brown hair "
-                   "bun and an orange sweater, eyes popping out, jaw dropped, big sweat drops, dropping her shopping bag, oranges flying. Top, huge "
-                   "yellow title with thick black outline in the same font as the references: \"IL A 80 ANS ?!\" with a small curved red arrow "
-                   "pointing at the hero"),
+    "AJ_age_30": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
+                  "and the other character. Very vivid colors: deep blue sky, sun flare, sunny outdoor basketball court of a French school, "
+                  "speed lines. Left two thirds: the same white round-headed hero in his royal blue hoodie, but now a VERY TALL grown-up man (30 "
+                  "years old, long legs, broad shoulders, the hoodie too short on his arms), smug half-closed eyes and confident smirk clearly "
+                  "visible, effortlessly grabbing his brown backpack hanging at the top of the basketball hoop with one hand, without even "
+                  "jumping. Right, big close-up at the bottom: a small 13-year-old bully boy with spiky red hair and a red cap, looking up, eyes "
+                  "popping out, jaw dropped, sweat drops. Comic labels like reference 1, red text with white outline: \"30 ANS\" with a small "
+                  "arrow pointing at the hero, and \"13 ANS\" with a small arrow pointing at the bully"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
