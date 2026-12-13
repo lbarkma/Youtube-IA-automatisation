@@ -2,6 +2,7 @@
 // (fermeture éclair, petite pièce…). Même trait que les persos (encre indigo, gants blancs à 4 doigts).
 // Utilisation : un plan { "framing": "insert", "insert2d": "zip_coin", "insert_color": "#5b3fc4", "sleeve": "#2f5fe0" }.
 import { glove } from './toi2d.js';
+import { drawFlag } from './overlay.js';
 
 const INK = '#2b1f5c';
 const sm = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
@@ -334,6 +335,16 @@ function planeSide(g, W, H, k, t, o) {
   const a0 = [xs[1] + 150 * u, fy - 610 * u], a1 = [xs[3] + 30 * u, fy - 600 * u], n = 16, m = Math.floor(n * Math.min(1, k * 1.6));
   g.fillStyle = '#3a6ad8'; for (let i = 0; i <= m; i++) { const q = i / n, x = a0[0] + (a1[0] - a0[0]) * q, y = a0[1] + (a1[1] - a0[1]) * q - Math.sin(q * Math.PI) * 90 * u; g.beginPath(); g.arc(x, y, 7 * u, 0, 7); g.fill(); }
   if (k > 0.5) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(a1[0] - 70 * u, a1[1], (30 + i * 22) * u, -0.6, 0.6); g.lineWidth = 6 * u; g.strokeStyle = `rgba(58,106,216,${0.9 - i * 0.25})`; g.stroke(); }
+
+  { // 13/12 comme TOI (59-61 s) : les langues défilent au-dessus de sa tête, puis il choisit l'allemand pour répondre
+    const hx = xs[3] + 50 * u, hy = fy - 600 * u, L = ['ja', 'de', 'es', 'it', 'fr', 'ru', 'pt'], t0 = o.flags_at ?? 3.0, ts = k * (o.dur ?? 5.4);   // temps dans le plan
+    if (ts > t0 && ts < t0 + 1.7) L.forEach((lg, i) => { const ti = ts - t0 - i * 0.12; if (ti < 0) return; const a = -2.6 + i * 0.36, R = 210 * u, p = Math.min(1, ti / 0.2);
+      const x = hx + Math.cos(a) * R, y = hy + Math.sin(a) * R * 0.8, w = 70 * u * p, h = 46 * u * p; g.save(); g.lineWidth = 5 * u; g.strokeStyle = INK; drawFlag(g, lg, x - w / 2, y - h / 2, w, h); g.strokeRect(x - w / 2, y - h / 2, w, h); g.restore(); });
+    if (ts >= t0 + 1.7) { const p = Math.min(1, (ts - t0 - 1.7) / 0.25), x = hx + 40 * u, y = hy - 200 * u, w = 300 * u * p, h = 70 * u * p;
+      g.save(); rr(g, x - w / 2, y - h / 2, x + w / 2, y + h / 2, 34 * u * p); g.fillStyle = '#2b2550'; g.fill(); g.lineWidth = 6 * u; g.strokeStyle = '#ffffff'; g.stroke();
+      if (p > 0.6) { drawFlag(g, 'de', x - w / 2 + 22 * u, y - 18 * u, 56 * u, 36 * u); g.fillStyle = '#fff'; g.font = `900 ${34 * u}px "DejaVu Sans", sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('ALLEMAND', x - w / 2 + 92 * u, y + 2 * u); }
+      g.restore(); }
+  }
   g.restore();
   g.restore();
 }

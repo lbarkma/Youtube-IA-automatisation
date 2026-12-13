@@ -223,7 +223,7 @@ function drawBadge(g, b, S) {
 
 
 const FLAGS = { ja: '🇯🇵', en: '🇬🇧', us: '🇺🇸', es: '🇪🇸', de: '🇩🇪', it: '🇮🇹', zh: '🇨🇳', ko: '🇰🇷', ar: '🇸🇦', ru: '🇷🇺', pt: '🇧🇷', fr: '🇫🇷', hi: '🇮🇳', tr: '🇹🇷', nl: '🇳🇱', pl: '🇵🇱', dog: '🐶', cat: '🐱', bird: '🐦', baby: '👶' };
-function drawFlag(g, lang, x, y, w, h) {   // drapeaux dessinés (pas de police emoji sur les machines de rendu)
+export function drawFlag(g, lang, x, y, w, h) {   // drapeaux dessinés (pas de police emoji sur les machines de rendu)
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h);
   const bands = (cols, vert) => cols.forEach((c, i) => { g.fillStyle = c; if (vert) g.fillRect(x + i * w / cols.length, y, w / cols.length + 0.5, h); else g.fillRect(x, y + i * h / cols.length, w, h / cols.length + 0.5); });
   if (lang === 'ja') { g.fillStyle = '#d8262a'; g.beginPath(); g.arc(x + w / 2, y + h / 2, h * 0.3, 0, 7); g.fill(); }
