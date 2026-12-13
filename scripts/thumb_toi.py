@@ -182,6 +182,27 @@ VARIANTS = {
                       f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
 }
 
+# 13/12 10h16 Bryan : écran coupé comme sa réf (2 chambres séparées par une barre, elle ressent ce qu'il fait). Sensations DRÔLES seulement
+# (piment, douche glacée), jamais de sous-entendu sexuel. Style chibi néon de la v2 (non séduisant).
+STYLE = ("glossy semi-chibi anime YouTube thumbnail in the exact style of the French channel MrCoolBoy: big expressive heads, huge shiny eyes "
+         "with big white highlights, very thick dark outlines, smooth airbrushed cel shading, neon rim lighting, ultra saturated pink, purple and "
+         "blue palette, blurry fairy lights bokeh, comic emotion marks, huge bold rounded comic letters with very thick black outline. Both "
+         "characters are university students, clean-shaven, no beard, fully clothed, wholesome comedy")
+MAN = "a cute anime guy, clean-shaven, no beard, spiky messy brown hair, blue hoodie"
+GIRL = "a cute anime girl with long wavy pink-blonde hair and a big pink bow, oversized pink hoodie"
+LAB = ('big comic label "TOI" in white letters with a curved blue arrow pointing at the guy, and big comic label "TA CRUSH" with "CRUSH" in pink '
+       'letters and a curved pink arrow pointing at the girl, little yellow impact marks next to each label')
+VARIANTS = {
+    "Z_crush_piment": (f"Split-screen divided by a thick white diagonal bar. Left half, blue neon bedroom at night with a digital clock 23:47: {MAN}, "
+                       "sitting on his bed, biting into a huge red chili pepper, face red, tears, smoke from his ears, sweating. Right half, pink neon "
+                       f"bedroom with fairy lights, a neon heart and a bunny lamp: {GIRL}, sitting on her bed, breathing huge comic flames out of her "
+                       f"mouth, eyes squeezed, tears, fanning her mouth, shaking lines. Top: {LAB}"),
+    "Z_crush_douche": (f"Split-screen divided by a thick white diagonal bar. Left half, blue bathroom: {MAN} under an icy cold shower in his hoodie, "
+                       "teeth chattering, blue face, icicles, comic shiver lines. Right half, pink neon bedroom with fairy lights: "
+                       f"{GIRL}, wrapped in her blanket on her bed, frozen solid, blue lips, icicles in her hair, shivering lines, steam of cold "
+                       f"breath. Top: {LAB}"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
