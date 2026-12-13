@@ -357,6 +357,12 @@ export function drawTOI(g, o, x, P, opts) {
     for (const s of [-1, 1]) { stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 9, INK); stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 4, x.strings || '#f4f4f8'); }
     if (!sit) shape(g, c => { c.moveTo(cx - 70 * S, hip - 92); c.lineTo(cx + 70 * S, hip - 92); c.lineTo(cx + 84 * S, hip - 18); c.lineTo(cx - 84 * S, hip - 18); c.closePath(); }, mul(jacket, 0.9), 5);
   }
+  if (!BACK && x.neckScarf) {   // 13/12 foulard noué au cou (hôtesse TOI : uniforme marine + foulard rouge)
+    shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 6, 40 * S, 13, 0, 0, Math.PI * 2); }, x.neckScarf, 5);
+    shape(g, c => { c.moveTo(cx + 6, shoulderY + 10); c.lineTo(cx + 40 * S, shoulderY + 58); c.lineTo(cx + 18 * S, shoulderY + 64); c.closePath(); }, x.neckScarf, 4);
+    shape(g, c => { c.moveTo(cx + 2, shoulderY + 10); c.lineTo(cx - 10 * S, shoulderY + 56); c.lineTo(cx + 12 * S, shoulderY + 52); c.closePath(); }, mul(x.neckScarf, 0.85), 4);
+    ell(g, cx + 4, shoulderY + 14, 9, 8, mul(x.neckScarf, 0.8), 3);
+  }
   if (!BACK && x.cardigan) {   // gilet ouvert sur un haut de couleur (fille TOI : gilet crème sur haut jaune)
     shape(g, c => { c.moveTo(cx - 30, shoulderY + 14); c.lineTo(cx + 30, shoulderY + 14); c.lineTo(cx + 34, hip + 8); c.lineTo(cx - 34, hip + 8); c.closePath(); }, x.top || '#f2b52e', 5);
     for (const sd of [-1, 1]) stroke(g, [[cx + sd * 30, shoulderY + 16], [cx + sd * 34, hip + 6]], 5, mul(jacket, 0.75));
@@ -396,9 +402,9 @@ export function drawTOI(g, o, x, P, opts) {
   }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
   if (opts.flush && opts.flush.k > 0.01) {   // 13/12 la tête change de couleur (rougit, pâlit, verdit), sous les yeux et la bouche
-    const FL = { red: [236, 70, 70], pink: [255, 120, 150], pale: [190, 210, 235], green: [150, 200, 110] }[opts.flush.c] || [236, 70, 70];
-    g.save(); g.globalAlpha = Math.min(0.85, opts.flush.k * 0.85); g.beginPath(); g.ellipse(H.cx, hc + ryH * 0.05, rxH * 0.95, ryH * 0.93, 0, 0, Math.PI * 2);
-    const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},0.55)`); g.fillStyle = gr; g.fill(); g.restore(); }
+    const FL = { red: [234, 76, 60], pink: [255, 120, 150], pale: [190, 210, 235], green: [150, 200, 110] }[opts.flush.c] || [236, 70, 70];
+    g.save(); g.globalAlpha = Math.min(0.97, opts.flush.k); g.beginPath(); g.ellipse(H.cx, hc, rxH * 0.985, ryH * 0.985, 0, 0, Math.PI * 2);   // TOI « rouge tomate » : toute la tête
+    const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},${0.55 + 0.4 * Math.min(1, opts.flush.k)})`); g.fillStyle = gr; g.fill(); g.restore(); }
   // visage
   let F = FACES[P.expr] || FACES.neutral;
   if (P.exprPrev && P.exprK < 1) {   // 11/12 transition douce d'une expression à l'autre (paupières et sourcils glissent)
@@ -426,6 +432,8 @@ export function drawTOI(g, o, x, P, opts) {
   if (opts.white) for (const sd of [-1, 1]) {   // joues roses (TOI)
     if (ts && sd === ts && at > 0.55) continue; const gx = fx + sd * 58 * (ts && sd === ts ? 0.7 : 1), gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
     gr.addColorStop(0, 'rgba(255,130,165,0.16)'); gr.addColorStop(1, 'rgba(255,130,165,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(gx, gy, 24, 15, 0, 0, Math.PI * 2); g.fill(); }
+  if (x.cheekRing && opts.white) { const sd = x.cheekRing < 0 ? -1 : 1; if (!(ts && sd === ts && at > 0.55)) { const gx = fx + sd * 60 * (ts && sd === ts ? 0.7 : 1), gy = ey + 44;   // 13/12 marque du hublot sur la joue (TOI) : anneau rose
+    g.save(); g.lineWidth = 7; g.strokeStyle = 'rgba(235,90,120,0.9)'; g.fillStyle = 'rgba(255,170,190,0.45)'; g.beginPath(); g.ellipse(gx, gy, 26, 30, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); } }
   if (P.talkOpen > 0.12 && !P.sleep) { const o = P.talkOpen, mx = fx + turn * 14, my = hc + 64;   // 12/12 bouche ouverte au rythme de la voix
     ell(g, mx, my + 3, 10 + 5 * o, 3 + 13 * o, '#5a1e3a', 5.5); if (o > 0.4) ell(g, mx, my + 3 + 7 * o, 5 + 3 * o, 2 + 2.5 * o, '#e0707a', 0); }
   else mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 64, t);
@@ -436,6 +444,10 @@ export function drawTOI(g, o, x, P, opts) {
     if (prof <= 0.5) { g.beginPath(); g.moveTo(eyeX(-1) + 38 * eyeK(-1) - 2, ey - 4); g.lineTo(eyeX(1) - 38 * eyeK(1) + 2, ey - 4); g.stroke(); } g.restore(); }
   if (x.glasses) for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), ey, 27 * eyeK(s), 25, 'rgba(220,240,255,0.25)', 6); }
   if (x.glasses && prof <= 0.5) stroke(g, [[fx - 8, ey], [fx + 8, ey]], 6);
+  if (x.glassesUp) { const gy = hc - 0.66 * ryH; for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), gy, 25 * eyeK(s), 21, 'rgba(220,240,255,0.5)', 6); } if (prof <= 0.5) stroke(g, [[fx - 8, gy], [fx + 8, gy]], 6); }   // 13/12 lunettes relevées sur la tête
+  if (x.headband) { const y0 = hc - 0.62 * ryH, y1 = hc - 0.38 * ryH;   // 13/12 bandeau de cuisinier japonais + nœud sur le côté
+    shape(g, c => { c.moveTo(H.cx - rxH * 0.97, y1 + 6); c.quadraticCurveTo(H.cx, y1 + 22, H.cx + rxH * 0.97, y1 + 6); c.lineTo(H.cx + rxH * 0.9, y0); c.quadraticCurveTo(H.cx, y0 + 16, H.cx - rxH * 0.9, y0); c.closePath(); }, x.headband, 6);
+    ell(g, H.cx + rxH * 0.95, (y0 + y1) / 2 + 6, 16, 14, x.headband, 5); shape(g, c => { c.moveTo(H.cx + rxH * 0.98, (y0 + y1) / 2); c.lineTo(H.cx + rxH * 1.3, y0 - 20); c.lineTo(H.cx + rxH * 1.24, y1 + 10); c.closePath(); }, x.headband, 5); }
   if (F.sweat || P.expr === 'nervous') shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);
   if (P.sleep) { g.fillStyle = INK; g.font = 'bold 46px sans-serif'; const k = (t * 0.7) % 1; g.globalAlpha = 1 - k; g.fillText('z', H.cx + rxH * 0.7 + k * 30, hc - ryH * 0.9 - k * 60); g.globalAlpha = 1; }
   if (P.tears) for (const s of [-1, 1]) { const ex2 = fx + s * 34; stroke(g, [[ex2, ey + 18], [ex2 + s * 3, ey + 70 + 8 * Math.sin(t * 6 + s)]], 9, '#7cc8ff'); }

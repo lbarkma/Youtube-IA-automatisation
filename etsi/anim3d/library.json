@@ -65,7 +65,9 @@
   "bakery_real",
   "bus_real",
   "gym_real",
-  "plaza_night_real"
+  "plaza_night_real",
+  "airplane_real",
+  "izakaya_real"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -159,6 +161,9 @@
   "gymnase_real",
   "fete_foraine_real",
   "place_nuit_real",
+  "avion_real",
+  "cabine_real",
+  "restaurant_japonais_real",
   "foret",
   "forest",
   "sous_bois",

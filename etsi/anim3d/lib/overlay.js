@@ -3,7 +3,7 @@ import { clamp, ease, easeBack, rnd, tr } from './core.js';
 import { drawPovHands } from './toi2d.js';
 import { drawInsert2d } from './inserts2d.js';
 
-const FONT = 'Montserrat, DejaVu Sans, sans-serif';
+const FONT = 'Montserrat, DejaVu Sans, "Noto Sans JP", sans-serif';
 // bulles de pensée : mots-clés (souvent écrits en anglais par le script) → émoji, sinon le texte en majuscules
 const THOUGHT_EMOJI = { heart: '❤️', love: '😍', heart_broken: '💔', broken_heart: '💔', heartbreak: '💔', cookie: '🍪', cookies: '🍪', food: '🍔', pizza: '🍕', burger: '🍔',
   money: '💰', idea: '💡', question: '❓', '?': '❓', '??': '❓', '???': '❓', '!': '❗', '!!!': '‼️', sleep: '💤', zzz: '💤', phone: '📱', battery: '🔋', low_battery: '🪫',
@@ -121,7 +121,8 @@ export function drawOverlay(O, ctx) {
   }
   // gros plan papier plein écran (style TOI, 09/12) : feuille à petits carreaux, marge rouge, texte manuscrit, léger zoom
   // 13/12 bulle de TRADUCTION (TOI « toutes les langues ») : drapeau + VO en petit + VF en gros, accrochée à la tête de celui qui parle
-  if (shot.bubble && focus) drawTransBubble(g, shot.bubble, focus, W, H, S, tShot, shot.end - shot.start);
+  if (shot.bubble) { const bl = Array.isArray(shot.bubble) ? shot.bubble : [shot.bubble];   // 13/12 plusieurs bulles possibles ; "anchor" [x, y] (0-1) = point visé sans perso (objet en gros plan)
+    for (const bb of bl) { const an = bb.anchor ? [bb.anchor[0] * W, bb.anchor[1] * H, (bb.anchor[2] ?? 0.06) * H] : focus; if (an) drawTransBubble(g, bb, an, W, H, S, tShot, shot.end - shot.start); } }
   if (shot.paper) {
     const k = clamp(tShot / Math.max(0.5, (shot.end || 0) - (shot.start || 0) || 2)), z = 1.04 + 0.06 * k;
     g.save(); g.translate(W / 2, H / 2); g.rotate(-0.025 + 0.012 * k); g.scale(z, z); g.translate(-W / 2, -H / 2);
@@ -222,18 +223,29 @@ function drawBadge(g, b, S) {
 
 
 const FLAGS = { ja: '🇯🇵', en: '🇬🇧', us: '🇺🇸', es: '🇪🇸', de: '🇩🇪', it: '🇮🇹', zh: '🇨🇳', ko: '🇰🇷', ar: '🇸🇦', ru: '🇷🇺', pt: '🇧🇷', fr: '🇫🇷', hi: '🇮🇳', tr: '🇹🇷', nl: '🇳🇱', pl: '🇵🇱', dog: '🐶', cat: '🐱', bird: '🐦', baby: '👶' };
+function drawFlag(g, lang, x, y, w, h) {   // drapeaux dessinés (pas de police emoji sur les machines de rendu)
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h);
+  const bands = (cols, vert) => cols.forEach((c, i) => { g.fillStyle = c; if (vert) g.fillRect(x + i * w / cols.length, y, w / cols.length + 0.5, h); else g.fillRect(x, y + i * h / cols.length, w, h / cols.length + 0.5); });
+  if (lang === 'ja') { g.fillStyle = '#d8262a'; g.beginPath(); g.arc(x + w / 2, y + h / 2, h * 0.3, 0, 7); g.fill(); }
+  else if (lang === 'de') bands(['#1a1a1a', '#dd1f26', '#ffce00']); else if (lang === 'fr') bands(['#2a4aa8', '#ffffff', '#e8302a'], true);
+  else if (lang === 'it') bands(['#1f9a4a', '#ffffff', '#e8302a'], true); else if (lang === 'es') bands(['#c8202a', '#f8c400', '#f8c400', '#c8202a']); else if (lang === 'ru') bands(['#ffffff', '#2a4aa8', '#e8302a']);
+  else { g.fillStyle = '#5a8ad8'; g.fillRect(x, y, w, h); }
+  g.restore(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(0,0,0,0.25)'; g.strokeRect(x, y, w, h);
+}
 function drawTransBubble(g, b, focus, W, H, S, tShot, dur) {
   const [hx, hy, hr] = focus, a = Math.min(1, Math.max(0, (tShot - (b.at ?? 0.15)) / 0.18));
   if (a <= 0) return;
   const pop = a < 1 ? 0.6 + 0.4 * a + 0.12 * Math.sin(a * Math.PI) : 1;
   const vf = String(b.vf || ''), vo = String(b.vo || ''), flag = FLAGS[b.lang] || b.flag || '🌐';
-  const big = 54 * S, small = 32 * S, pad = 26 * S, maxW = W * 0.42;
+  const big = 40 * S, small = 25 * S, pad = 24 * S, maxW = W * 0.36, head = 38 * S;   // 13/12 calé sur TOI : bulle plus petite, en-tête drapeau + langue
   g.save(); g.font = `900 ${big}px ${FONT}`;
   const wrap = (txt, f) => { g.font = f; const out = []; let cur = ''; for (const w of txt.split(' ')) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; };
   const fB = `900 ${big}px ${FONT}`, fS = `italic 600 ${small}px ${FONT}`;
   const lB = wrap(vf, fB), lS = vo ? wrap(vo, fS) : [];
   g.font = fB; let w = Math.max(...lB.map(l => g.measureText(l).width)); g.font = fS; if (lS.length) w = Math.max(w, ...lS.map(l => g.measureText(l).width) .map(x => x + 64 * S));
-  const bw = w + pad * 2, bh = pad * 2 + lB.length * big * 1.12 + (lS.length ? lS.length * small * 1.25 + 10 * S : 0);
+  const LANG = { ja: 'JAPONAIS', de: 'ALLEMAND', en: 'ANGLAIS', es: 'ESPAGNOL', it: 'ITALIEN', zh: 'CHINOIS', ko: 'CORÉEN', ru: 'RUSSE', ar: 'ARABE', pt: 'PORTUGAIS' }[b.lang] || String(b.lang || '').toUpperCase();
+  g.font = fB; w = Math.max(...lB.map(l => g.measureText(l).width)); g.font = fS; if (lS.length) w = Math.max(w, ...lS.map(l => g.measureText(l).width)); w = Math.max(w, 230 * S);
+  const bw = w + pad * 2, bh = pad * 2 + head + lB.length * big * 1.12 + (lS.length ? lS.length * small * 1.25 + 8 * S : 0);
   // à côté de la tête, du côté où il y a le plus de place ; jamais hors cadre
   const right = hx < W / 2, gap = hr * 1.1 + 20 * S;
   let x0 = right ? hx + gap : hx - gap - bw, y0 = hy - hr * 1.4 - bh * 0.5;
@@ -248,8 +260,11 @@ function drawTransBubble(g, b, focus, W, H, S, tShot, dur) {
   g.fillStyle = '#ffffff'; g.fill(); g.stroke();
   g.fillStyle = '#ffffff'; g.fillRect(ax - 26 * S, ay - 4 * S, 52 * S, 8 * S);   // efface le trait sous la queue
   let y = y0 + pad; g.textAlign = 'left'; g.textBaseline = 'top';
-  if (lS.length) { g.font = `${small * 1.1}px "Noto Color Emoji", sans-serif`; g.fillText(flag, x0 + pad, y - 2 * S); g.font = fS; g.fillStyle = '#7a7690';
-    lS.forEach((l, i) => g.fillText(l, x0 + pad + 64 * S, y + i * small * 1.25)); y += lS.length * small * 1.25 + 10 * S; }
+  { g.font = `800 ${20 * S}px ${FONT}`; const lw = g.measureText(LANG).width, px = x0 + pad, py = y - 4 * S, ph = 28 * S;   // en-tête : petit drapeau dessiné + nom de la langue dans une pastille sombre (TOI)
+    g.beginPath(); g.roundRect(px, py, lw + 58 * S, ph, 8 * S); g.fillStyle = '#2b2550'; g.fill();
+    drawFlag(g, b.lang, px + 7 * S, py + 6 * S, 26 * S, 16 * S); g.fillStyle = '#ffffff'; g.textBaseline = 'middle'; g.fillText(LANG, px + 42 * S, py + ph / 2 + 1 * S); g.textBaseline = 'top'; y += head; }
+  if (lS.length) { g.font = fS; g.fillStyle = '#6a6680';
+    lS.forEach((l, i) => g.fillText(l, x0 + pad, y + i * small * 1.25)); y += lS.length * small * 1.25 + 8 * S; }
   g.font = fB; g.fillStyle = '#1f1a3a'; lB.forEach((l, i) => g.fillText(l, x0 + pad, y + i * big * 1.12));
   g.restore();
 }

@@ -253,5 +253,37 @@ function schema(g, W, H, k, t, o) {
   g.restore();
 }
 
-export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema };
+// 13/12 téléphone tenu face caméra qui montre une PHOTO (TOI : la photo de poule montrée au serveur à Tokyo)
+function drawHen(g, cx, cy, s) {
+  const L = (pts, fill, lw = 6) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(cx + x * s, cy + y * s) : g.moveTo(cx + x * s, cy + y * s)); g.closePath(); fillInk(g, fill, lw * s); };
+  g.strokeStyle = INK; g.lineWidth = 8 * s; for (const dx of [-30, 20]) { g.beginPath(); g.moveTo(cx + dx * s, cy + 90 * s); g.lineTo(cx + dx * s, cy + 150 * s); g.lineTo(cx + (dx + 22) * s, cy + 158 * s); g.stroke(); }
+  g.beginPath(); g.ellipse(cx, cy + 20 * s, 150 * s, 100 * s, 0, 0, 7); fillInk(g, '#b8642a', 7 * s);
+  L([[-120, -10], [-210, -90], [-190, 10], [-230, 0], [-150, 60]], '#8a4318');   // queue
+  g.beginPath(); g.ellipse(cx - 10 * s, cy + 30 * s, 80 * s, 45 * s, -0.2, 0, 7); fillInk(g, '#9a5020', 5 * s);   // aile
+  g.beginPath(); g.ellipse(cx + 120 * s, cy - 70 * s, 62 * s, 62 * s, 0, 0, 7); fillInk(g, '#c27032', 7 * s);   // tête
+  L([[95, -125], [110, -160], [125, -130], [140, -165], [150, -125]], '#e0302a', 5);   // crête
+  L([[178, -78], [222, -64], [178, -52]], '#f2b230', 5);   // bec
+  g.beginPath(); g.ellipse(170, 0, 1, 1, 0, 0, 0); g.beginPath(); g.ellipse(cx + 168 * s, cy - 30 * s, 14 * s, 22 * s, 0, 0, 7); fillInk(g, '#e0302a', 4 * s);   // barbillon
+  g.beginPath(); g.arc(cx + 138 * s, cy - 84 * s, 9 * s, 0, 7); g.fillStyle = INK; g.fill();
+}
+function phonePhoto(g, W, H, k, t, o) {
+  const u = H / 1080, sleeve = o.sleeve || '#2f5fe0';
+  if (!o.bg3d) bokehBg(g, W, H, u, o.color || '#c89a5a');
+  const z = 1 + 0.06 * k, sw = Math.sin(t * 1.7) * 6 * u, sh = Math.cos(t * 1.3) * 4 * u;
+  g.save(); g.translate(W / 2 + sw, H / 2 + sh); g.scale(z, z); g.rotate(-0.03 + 0.02 * Math.sin(t * 0.9)); g.translate(-W / 2, -H / 2);
+  const PW = H * 0.62, PH = H * 1.1, X0 = W / 2 - PW / 2, Y0 = H * 0.1, X1 = X0 + PW, Y1 = Y0 + PH;
+  g.save(); g.filter = `blur(${26 * u}px)`; rr(g, X0 + 30 * u, Y0 + 40 * u, X1 + 30 * u, Y1 + 40 * u, 60 * u); g.fillStyle = 'rgba(0,0,0,0.4)'; g.fill(); g.restore();
+  rr(g, X0, Y0, X1, Y1, 60 * u); fillInk(g, '#1d1f2c', 10 * u);
+  const sx0 = X0 + 20 * u, sy0 = Y0 + 20 * u, sx1 = X1 - 20 * u, sy1 = Y1 - 20 * u;
+  g.save(); rr(g, sx0, sy0, sx1, sy1, 44 * u); g.clip();
+  const gr = g.createLinearGradient(0, sy0, 0, sy1); gr.addColorStop(0, '#8fd0f6'); gr.addColorStop(0.5, '#c8ecff'); gr.addColorStop(0.52, '#7ac25a'); gr.addColorStop(1, '#4e9a3a'); g.fillStyle = gr; g.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+  g.fillStyle = 'rgba(255,255,255,0.9)'; for (const [x, y, r] of [[0.25, 0.14, 50], [0.4, 0.12, 40], [0.75, 0.2, 46]]) { g.beginPath(); g.arc(sx0 + x * (sx1 - sx0), sy0 + y * (sy1 - sy0), r * u, 0, 7); g.fill(); }
+  g.fillStyle = '#6a4a2a'; for (let i = 0; i < 9; i++) g.fillRect(sx0 + i * 70 * u, sy0 + 0.46 * (sy1 - sy0), 10 * u, 90 * u); g.fillRect(sx0, sy0 + 0.49 * (sy1 - sy0), sx1 - sx0, 8 * u);
+  drawHen(g, (sx0 + sx1) / 2 - 20 * u, sy0 + 0.66 * (sy1 - sy0), 0.95 * u);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(sx0, sy0, sx1 - sx0, 70 * u); g.fillStyle = '#fff'; g.font = `700 ${34 * u}px DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.title || 'Photos', (sx0 + sx1) / 2, sy0 + 38 * u);
+  g.restore();
+  for (const sd of [-1, 1]) arm(g, u * 1.15, [sd < 0 ? X0 - 10 * u : X1 + 10 * u, Y1 - 120 * u], [W / 2 + sd * W * 0.45, H * 1.4], sleeve, null, false);   // les deux mains tiennent le téléphone
+  g.restore();
+}
+export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
 export function drawInsert2d(g, W, H, name, k, t, opts = {}) { const f = INSERTS2D[name]; if (!f) return false; g.save(); f(g, W, H, k, t, opts); g.restore(); return true; }

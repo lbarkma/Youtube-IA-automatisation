@@ -204,7 +204,8 @@ function buildShot(shot) {
     const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
     const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
     const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['fidget', 'write', 'fidget', 'talk', 'fidget', 'laugh', 'fidget', 'read'];   // 12/12 TOI : les élèves assis s'occupent les mains
-    info.extras.slice(0, nE).forEach(([x, z, y0, kind], i) => {   // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins), 4e = 'swim'
+    info.extras.slice(0, nE).forEach(([x, z, y0, kind], i) => { if (info.cullables && chars.some(c => Math.hypot(c.base.x - x, c.base.z - z) < 0.3)) return;   // 13/12 avion : la place d'un perso du plan n'a pas de passager en double
+     // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins), 4e = 'swim'
       const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1, swim: kind === 'swim' }, 40 + i); e.spec = { role: 'extra', extra: true };
       e.base = new THREE.Vector3(x, y0 || 0, z); if (kind === 'swim') { e.swimDraw = true; e.swim = { z0: z, amp: 2.2 + (i % 3) * 0.6, sp: 0.45 + (i % 4) * 0.08, ph: i * 1.7 }; e.action = 'swim';
         const sp = new THREE.Group(); for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.045 + (k % 3) * 0.015, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 })); m.userData.k = k; m.material.userData.outlineParameters = { visible: false }; sp.add(m); }
@@ -498,6 +499,15 @@ window.render = function (t) {
   applyMood(built, t);
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
+  if (built.info.roofParts) { const vis = built.shot.roof !== false && !(built.shot.roof_until && t - built.shot.start < built.shot.roof_until); for (const o of built.info.roofParts()) o.visible = vis; for (const o of built.info.outsideParts()) o.visible = !vis; for (const o of built.info.skyPlanes) o.visible = vis; if (!vis) { if (scene.background) scene.userData.bg = scene.background; scene.background = null; } else if (!scene.background && scene.userData.bg) scene.background = scene.userData.bg; }   // 13/12 avion : plan d'ouverture « en coupe », vu d'au-dessus sans le toit (TOI)
+  if (built.info.cullables) {   // 13/12 avion : le dossier de la rangée devant (entre la caméra et le sujet, tout près de l'objectif) disparaît, comme chez TOI
+    if (!built.setCull) { built.setCull = new Set(); const sh = built.shot, fwd = new THREE.Vector3(), lim = sh.set_cull ?? 1.05;
+      if (lim > 0) for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);
+        const fz = built.focus ? headPos(built.focus).sub(camera.position).dot(fwd) : 99;
+        for (const o of built.info.cullables) { const q = o.userData.center.clone().sub(camera.position), z = q.dot(fwd); if (z > -0.4 && z < Math.min(lim, fz - 0.2) && q.length() < lim + 0.6) built.setCull.add(o); } }
+      for (const o of built.info.cullables) o.visible = !built.setCull.has(o);
+      built.seatHide = (built.extras || []).filter(e => [...built.setCull].some(o => Math.abs(o.position.x - e.base.x) < 0.12 && Math.abs(o.position.z - e.base.z) < 0.2));
+      animate(built, t); cameraFor(built, t, u); } }
   if (CONTINUITY) {   // 11/12 calibrage TOI : pas de grosse tête floue collée à l'objectif ; shot.hide = rôles hors champ voulu
     // décidé UNE fois pour tout le plan (début et fin du mouvement de caméra) : personne n'apparaît ni ne disparaît en plein plan.
     // Seuls les figurants et les persos ajoutés par la continuité peuvent être écartés, jamais les persos cités dans le plan.
@@ -513,6 +523,7 @@ window.render = function (t) {
               if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } } } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
+  if (built.seatHide) for (const e of built.seatHide) e.root.visible = false;   // passager dont le siège a été retiré (trop près de l'objectif)
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
     for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
@@ -557,4 +568,6 @@ window.render = function (t) {
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
 window.MISSING = missing;
-Promise.all([document.fonts.load('40px Caveat'), document.fonts.load('bold 40px Caveat')]).catch(() => {}).then(() => REAL ? preloadReal(SPEC, NEEDS_REAL) : null).catch(e => console.warn(e)).then(() => { window.ready = true; });   // écriture manuscrite (tableau, feuilles) avant la 1re image
+// 13/12 texte japonais (bulles de traduction, étiquettes) : on charge les morceaux de police qui contiennent ces caractères
+const JA_TXT = () => { const t = JSON.stringify(SPEC); return 'あいうえおかきくけこアイウエオ日本語' + (t.match(/[\u3000-\u9fff\uff00-\uffef]/g) || []).join(''); };
+Promise.all([document.fonts.load('40px Caveat'), document.fonts.load('bold 40px Caveat'), document.fonts.load('700 40px "Noto Sans JP"', JA_TXT()), document.fonts.load('400 40px "Noto Sans JP"', JA_TXT())]).catch(() => {}).then(() => REAL ? preloadReal(SPEC, NEEDS_REAL) : null).catch(e => console.warn(e)).then(() => { window.ready = true; });   // écriture manuscrite (tableau, feuilles) avant la 1re image

@@ -37,7 +37,12 @@ function outfitOf(role) {
   if (acc.includes('bows')) x.bows = x.bows || R.accColor || '#e83a3a';
   if (acc.includes('tie') && !x.tie) { x.tie = R.tieColor || '#a81e2e'; x.shirt = '#f4f4f4'; }
   if (R.top === 'cardigan') x.cardigan = true;
-  if (R.top === 'dress') x.plainTop = true;   // robe / haut uni : ni capuche ni poche
+  if (R.top === 'dress') x.plainTop = true;
+  if (['uniform', 'zip', 'puffer', 'shirt', 'sweater'].includes(R.top)) { x.topStyle = R.top; if (R.tie2) x.tie2 = R.tie2; if (R.inner) x.inner = R.inner; }   // 13/12 tenue d'un rôle (mère en doudoune, hôtesse en uniforme)
+  if (R.neckScarf) x.neckScarf = R.neckScarf;
+  if (R.cheekRing) x.cheekRing = R.cheekRing;
+  if (R.headband) x.headband = R.headband;
+  if (R.glassesUp) x.glassesUp = true;   // robe / haut uni : ni capuche ni poche
   if (acc.includes('headscarf')) x.scarf = R.accColor || '#8a2a3a';
   if (acc.includes('antenna')) x.antenna = true;
   if (acc.includes('backpack')) x.backpack = R.packColor || '#c8502a';
