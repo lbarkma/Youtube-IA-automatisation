@@ -15,7 +15,7 @@ import requests
 
 API = "https://api.runware.ai/v1"
 OUT = Path("assets/thumb_toi")
-MODELS = [("bytedance:seedream@5.5", 2048, 1152), ("google:4@3", 2752, 1536), ("openai:4@1", 1536, 1024)]
+MODELS = [("bytedance:seedream@5.5", 2048, 1152), ("google:4@3", 2752, 1536)]   # openai:4@1 = modèle refusé
 
 STYLE = ("bright colorful anime-style YouTube thumbnail illustration, clean thick dark outlines, soft cel shading, "
          "very saturated warm colors, sunny classroom light, big exaggerated cartoon expressions, sharp focus, "
@@ -33,6 +33,22 @@ VARIANTS = {
     "B_toilettes": (f"Close-up of {LUCAS} in the foreground at his desk, eyes wide with fear, sweat, hand clutching a "
                     "small handwritten note. Behind him in the classroom, " + DYLAN + " and two laughing friends point "
                     "at him; a wall clock shows 9:54. Empty space at the top left for a title"),
+}
+
+# 13/12 exemple demandé par Bryan : « Et si tu recommençais ta vie mais avec tous tes souvenirs ? »
+HERO = ("a 6-year-old cartoon boy with a big perfectly round WHITE head (no skin color, like a white ball), small dark round eyes, "
+        "thick dark purple outlines, wearing a tiny blue hoodie, calm smug confident half-smile like an adult")
+VARIANTS = {
+    "C_souvenirs_tableau": (f"Bright sunny kindergarten classroom with colorful drawings on the walls and blurred little kids. "
+                            f"Center-left, close-up: {HERO}, standing on a small chair in front of a green chalkboard completely filled "
+                            "with very advanced math equations and a stock market chart going up, chalk in hand, looking back at the viewer. "
+                            "Right, close-up: a young female teacher, jaw dropped, eyes popping out, sweat drops, dropping her coffee mug. "
+                            "Empty space at the top right for a title"),
+    "D_souvenirs_bebe": (f"Cozy bright bedroom. Left, close-up: a baby version of the character (big perfectly round WHITE head, small dark "
+                         "round eyes, thick dark purple outlines) sitting in a wooden crib, wearing a onesie, calmly holding a smartphone showing "
+                         "a green stock chart going up and a lottery ticket in the other hand, smug adult smile. Right, close-up: his young "
+                         "mother and father, both totally shocked, eyes huge, sweat drops, the father dropping a baby bottle. "
+                         "Empty space at the top for a title"),
 }
 
 
