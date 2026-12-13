@@ -120,6 +120,7 @@ function buildShot(shot) {
     const [x, z] = (info.slots && info.slots[pos]) || [0, 0];
     ch.slot = pos; ch.base = new THREE.Vector3(x, 0, z);
     if (Array.isArray(c.xz)) ch.base.set(c.xz[0], 0, c.xz[1]);   // 12/12 place exacte (échange de la pièce : mains qui se touchent au-dessus du bureau)
+    if (typeof c.y === 'number') ch.base.y = c.y;   // 13/12 perso en hauteur (échelle de la tour, toboggan)
     if (isLying(c.action) && info.bed) {   // couché : la position de base est sur le lit (caméra comprise)
       const ly = specs.filter(o => isLying(o.action)); const li = ly.indexOf(c);
       ch.base.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); }
@@ -388,6 +389,7 @@ function animate(B, t) {
       p.x = q[0]; p.z = q[1]; if (mvg !== null) { action = 'walk'; yaw = mvg; }
       else if (typeof ch.spec.yaw_deg !== 'number') { const ft = ch.spec.face_to && chars.find(o => o !== ch && o.spec.role === ch.spec.face_to);
         if (ft) { const fp = ft.spec.path ? ft.root.position : ft.base; yaw = Math.atan2(fp.x - p.x, fp.z - p.z); } } }
+    if (Array.isArray(ch.spec.y_path)) { const K = ch.spec.y_path; let v = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) v = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) v = K[j][1] + (K[j + 1][1] - K[j][1]) * (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); } p.y = v; }   // 13/12 monte / descend (échelle)
     if (Array.isArray(ch.spec.bend)) { const K = ch.spec.bend; let v = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) v = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const k = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); v = K[j][1] + (K[j + 1][1] - K[j][1]) * k * k * (3 - 2 * k); } } ch.bendNow = v; }
     else ch.bendNow = typeof ch.spec.bend === 'number' ? ch.spec.bend : undefined;
     if (ch.spec.write_follow) {   // 12/12 Bryan : la prof se déplace avec le texte qu'elle écrit au tableau (TOI), sans téléporter

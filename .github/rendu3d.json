@@ -1,1 +1,1 @@
-{"script": "etsi/anim3d/calibrage/test_longue_auto.json", "shards": 8, "scale": 1, "name": "test_longue_auto_v9b"}
+{"script": "etsi/anim3d/calibrage/longue_age.json", "audio_only": true, "name": "longue_age_voix"}

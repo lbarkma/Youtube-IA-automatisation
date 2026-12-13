@@ -1,0 +1,1485 @@
+{
+ "spec": {
+  "real": true,
+  "exposure": 1.1,
+  "extras_badges": false,
+  "badge_icon": "clock",
+  "skin": "beige",
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "strings": "#7fd0ff"
+   },
+   "hero7": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "strings": "#7fd0ff",
+    "kid": true,
+    "tall": 0.82
+   },
+   "hero30": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "strings": "#7fd0ff",
+    "tall": 1.32,
+    "beard": true
+   },
+   "hero80": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "tall": 1.18,
+    "wrinkles": true,
+    "oldHair": "#e8e8ee",
+    "stoop": 14,
+    "mustache": "#e8e8ee"
+   },
+   "lou": {
+    "top": "hoodie",
+    "color": "#f07aa8",
+    "pants": "#e87aa8",
+    "hair": "pigtails",
+    "hairColor": "#6a3a22",
+    "girl": true,
+    "kid": true,
+    "tall": 0.86,
+    "clip": "#f2c12e"
+   },
+   "papi": {
+    "top": "cardigan",
+    "color": "#8a6a4a",
+    "inner": "#e8dcc4",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#d8d8de",
+    "tall": 1.22,
+    "wrinkles": true,
+    "mustache": "#d8d8de",
+    "stoop": 8,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "papi20": {
+    "top": "shirt",
+    "color": "#9a3a3a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.3
+   },
+   "maman": {
+    "top": "cardigan",
+    "color": "#5aa0a8",
+    "inner": "#f4f4f4",
+    "pants": "#3a4a6a",
+    "hair": "bun",
+    "hairColor": "#5a3420",
+    "girl": true,
+    "tall": 1.25,
+    "earrings": true
+   },
+   "enzo": {
+    "top": "hoodie",
+    "color": "#c8402e",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#2a1a12",
+    "tall": 1.12,
+    "strings": "#f4f4f4"
+   },
+   "noah": {
+    "top": "hoodie",
+    "color": "#f2a72e",
+    "pants": "#3a5a9a",
+    "hair": "spiky",
+    "hairColor": "#2a1a12",
+    "kid": true,
+    "tall": 0.72
+   },
+   "bonnaud": {
+    "top": "dress",
+    "color": "#6a3a8a",
+    "pants": "#6a3a8a",
+    "hair": "bob",
+    "hairColor": "#141018",
+    "girl": true,
+    "bigGlasses": "#1a1a22",
+    "longDress": true,
+    "tall": 1.27
+   },
+   "kader": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "beard": "rgba(40,30,30,0.7)",
+    "acc": [
+     "stubble"
+    ]
+   },
+   "ferrand": {
+    "top": "hoodie",
+    "color": "#1f6a3a",
+    "pants": "#1a1a22",
+    "hair": "short",
+    "hairColor": "#6a4a2a",
+    "tall": 1.3,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#1f6a3a"
+   },
+   "rene": {
+    "top": "jacket",
+    "color": "#3a4a7a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#c8c8ce",
+    "tall": 1.2,
+    "wrinkles": true,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#1a1a22",
+    "stoop": 10
+   },
+   "orga": {
+    "top": "jacket",
+    "color": "#e0a020",
+    "pants": "#3a3a4a",
+    "hair": "ponytail",
+    "hairColor": "#8a4a20",
+    "girl": true,
+    "tall": 1.26
+   }
+  },
+  "grade": {
+   "tintH": [
+    0.035,
+    0.015,
+    -0.03
+   ],
+   "sat": [
+    1.0,
+    1.12,
+    1.04
+   ]
+  }
+ },
+ "voices": {
+  "lou": "F",
+  "papi": "V",
+  "papi20": "H",
+  "maman": "FA",
+  "enzo": "G",
+  "bonnaud": "FA",
+  "kader": "H",
+  "ferrand": "H",
+  "rene": "t4fHUMAMZxaaV2inHOnb",
+  "orga": "FA",
+  "hero30": "main",
+  "hero80": "c21jLBggoCD9R3AJ2nTU",
+  "hero7": "main"
+ },
+ "badges": {
+  "hero": 13,
+  "hero7": 7,
+  "hero30": 30,
+  "hero80": 80
+ },
+ "scenes": [
+  {
+   "set": "stadium_real",
+   "cast": {
+    "hero30": "a",
+    "enzo": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[mysterious] Et si tu pouvais choisir ton âge chaque matin ? Aujourd'hui, tu as choisi 30 ans.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "Un mètre quatre-vingt-cinq. Une barbe de trois jours. Et tout en haut du panier de basket du stade, ton sac à dos. Enzo l'a accroché hier soir. Il y a passé la nuit.",
+     "on": "hero30"
+    },
+    {
+     "who": "enzo",
+     "text": "Le bébé l'attrapera quand il aura grandi."
+    },
+    {
+     "who": "narr",
+     "text": "Tu lèves le bras. Tu décroches le sac. Sans sauter.",
+     "on": "hero30"
+    },
+    {
+     "who": "enzo",
+     "text": "Vous êtes qui, vous ?"
+    },
+    {
+     "who": "hero30",
+     "text": "Son cousin. Il m'a beaucoup parlé de toi, Enzo."
+    },
+    {
+     "who": "narr",
+     "text": "Enzo devient tout blanc. Il recule. Il te tient la porte. Il te demande si tu veux qu'il porte le sac. C'est TON sac.",
+     "on": "enzo",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "set": "park_night_real",
+   "cast": {
+    "hero30": "tower_gate"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[mysterious] Profite. Parce que ce soir, à minuit pile, ce pouvoir va te lâcher au pire endroit possible : au pied d'une tour en fer de vingt mètres, avec ta petite sœur accrochée tout en haut.",
+     "on": "hero30",
+     "expr": "smug"
+    },
+    {
+     "who": "narr",
+     "text": "[mysterious] Revenons à dimanche dernier.",
+     "on": "hero30"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "lou": "b",
+    "maman": "door_k",
+    "papi": "chair"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dimanche, tu as eu 13 ans. Toujours le plus petit de la classe. Sur la photo de la 4e B, on t'a mis devant. À côté de la plante verte. La plante est plus grande que toi.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Maman part à sa garde de nuit. Elle t'embrasse sur le front, puis Lou, puis Papi, qui grogne.",
+     "on": "maman"
+    },
+    {
+     "who": "maman",
+     "text": "Joyeux anniversaire, mon grand."
+    },
+    {
+     "who": "narr",
+     "text": "« Mon grand ». Elle est gentille, Maman.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "workshop_real",
+   "cast": {
+    "hero": "a",
+    "papi": "bench_w"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Papi Jo est horloger à la retraite. Son atelier, c'est le garage. Mille petites pièces, et une seule règle : on ne touche à rien.",
+     "on": "papi"
+    },
+    {
+     "who": "papi",
+     "text": "[deadpan] Tiens."
+    },
+    {
+     "who": "narr",
+     "text": "Un vieux réveil en cuivre, avec une petite clé dans le dos.",
+     "on": "hero",
+     "show": "alarm_clock"
+    },
+    {
+     "who": "papi",
+     "text": "[deadpan] Un réveil, ça obéit à celui qui le remonte. Pas à celui qui le regarde."
+    },
+    {
+     "who": "narr",
+     "text": "Il retourne à ses engrenages. C'est la plus longue phrase qu'il t'ait dite depuis Noël.",
+     "on": "papi"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "lou": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lou te tend son cadeau à elle. Un dessin : toi, un mètre de haut. Elle, deux mètres. Elle a 8 ans. Elle dessine des faits.",
+     "on": "lou"
+    },
+    {
+     "who": "narr",
+     "text": "Ses lacets traînent par terre, comme toujours. Lou ne sait pas faire les nœuds. Tu lui as promis de lui apprendre le double nœud. Ça fait deux ans que tu promets.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Et vous avez un code, tous les deux. Depuis l'Halloween où ton masque de zombie l'a fait hurler : quand tu tires deux fois sur ton oreille, ça veut dire « c'est moi, même si tu me reconnais pas ».",
+     "on": "hero",
+     "expr": "shock",
+     "do": "ear_tug"
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero": "room_mid"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, tu remontes la clé. La molette va de 5 à 90. Tu crois que c'est l'heure du réveil. Tu mets 7.",
+     "on": "hero",
+     "show": "alarm_clock"
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero7": "room_mid"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lundi, 7 h. Dring. Clic : un petit cadenas se ferme sur le réveil. « Prochain réglage : minuit. »",
+     "on": "hero7",
+     "show": "alarm_clock"
+    },
+    {
+     "who": "narr",
+     "text": "Ton pyjama est devenu une robe de soirée. Tes pieds ne touchent plus le bout du lit. Dans le miroir, un gamin de 7 ans, avec ta tête et deux dents en moins.",
+     "on": "hero7"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero7": "a",
+    "lou": "b",
+    "papi": "door_k"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans le couloir, Lou te regarde de haut. Pour la première fois de sa vie.",
+     "on": "hero7"
+    },
+    {
+     "who": "lou",
+     "text": "T'es qui, toi ?"
+    },
+    {
+     "who": "narr",
+     "text": "Tu tires deux fois sur ton oreille.",
+     "on": "hero7",
+     "do": "ear_tug"
+    },
+    {
+     "who": "lou",
+     "text": "… C'est toi ?"
+    },
+    {
+     "who": "narr",
+     "text": "Elle tourne autour de toi. Elle te mesure avec sa règle de 30 centimètres. Plusieurs fois. Puis elle note dans son carnet : « Lundi. Je suis la grande. »",
+     "on": "lou"
+    },
+    {
+     "who": "narr",
+     "text": "Papi sort de l'atelier. Il te voit. Il remue son café.",
+     "on": "papi"
+    },
+    {
+     "who": "papi",
+     "text": "[deadpan] Mm. Il est en avance, celui-là."
+    },
+    {
+     "who": "narr",
+     "text": "Il retourne dans l'atelier. C'est tout.",
+     "on": "papi"
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero": "room_mid"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et toi, tu choisirais quel âge pour une seule journée ? Dis-le en commentaire. Réfléchis bien : c'est jusqu'à minuit, et tu ne peux pas changer d'avis.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero7": "a",
+    "papi": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À 7 ans, impossible d'aller au collège. Lou part à l'école. Toi, tu restes avec Papi.",
+     "on": "hero7"
+    },
+    {
+     "who": "narr",
+     "text": "Papi ne pose aucune question. Il met son manteau, il te tend ton bonnet, il dit « Parc ». C'est tout.",
+     "on": "papi"
+    }
+   ]
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero7": "slide",
+    "papi": "bench_p"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Au parc, il y a le grand toboggan, celui des CM2. À 7 ans, tu en avais une peur bleue. À 7 ans aujourd'hui, tu montes. Tu descends. Tu remontes. Tu le fais vingt-deux fois. Une maman te demande où sont tes parents. Tu montres Papi. Papi dort sur le banc.",
+     "on": "hero7"
+    }
+   ]
+  },
+  {
+   "set": "bakery_real",
+   "cast": {
+    "hero7": "a",
+    "papi": "b",
+    "kader": "counter_b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la boulangerie, M. Kader se penche par-dessus le comptoir.",
+     "on": "hero7"
+    },
+    {
+     "who": "kader",
+     "text": "Comme d'habitude ?"
+    },
+    {
+     "who": "narr",
+     "text": "Il te donne une sucette. Gratuite. Tu as 13 ans de pain au chocolat à rattraper.",
+     "on": "hero7"
+    },
+    {
+     "who": "narr",
+     "text": "10 h 12. Le téléphone de Papi sonne.",
+     "on": "hero7"
+    }
+   ]
+  },
+  {
+   "set": "hallway_real",
+   "cast": {
+    "bonnaud": "hall_a"
+   },
+   "lines": [
+    {
+     "who": "bonnaud",
+     "text": "[deadpan] Bonjour, ici le collège. Votre petit-fils n'est pas en cours.",
+     "do": "phone"
+    }
+   ]
+  },
+  {
+   "set": "bakery_real",
+   "cast": {
+    "papi": "b",
+    "hero7": "a",
+    "kader": "counter_b"
+   },
+   "lines": [
+    {
+     "who": "papi",
+     "text": "[deadpan] Il est malade."
+    }
+   ]
+  },
+  {
+   "set": "hallway_real",
+   "cast": {
+    "bonnaud": "hall_a"
+   },
+   "lines": [
+    {
+     "who": "bonnaud",
+     "text": "[deadpan] Malade de quoi ?",
+     "do": "phone"
+    }
+   ]
+  },
+  {
+   "set": "bakery_real",
+   "cast": {
+    "papi": "b",
+    "hero7": "a",
+    "kader": "counter_b"
+   },
+   "lines": [
+    {
+     "who": "papi",
+     "text": "[deadpan] Il a rajeuni."
+    },
+    {
+     "who": "narr",
+     "text": "Il raccroche. Techniquement, c'est vrai.",
+     "on": "hero7"
+    }
+   ]
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero7": "a",
+    "papi": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Sur le chemin du retour, Papi t'achète une glace. En décembre. À la fraise.",
+     "on": "hero7"
+    },
+    {
+     "who": "papi",
+     "text": "[deadpan] À 7 ans, tu voulais toujours la fraise."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne lui as jamais dit que c'était toi. Tu décides de ne pas poser de question non plus.",
+     "on": "hero7"
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero": "room_mid"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À minuit pile, dans ton lit, tes pieds poussent jusqu'au bout du matelas. Ton pyjama de 7 ans craque de partout. Tu as de nouveau 13 ans. Et la honte de ta vie si Maman rentre maintenant.",
+     "on": "hero",
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "set": "schoolyard_real",
+   "cast": {
+    "hero": "yard_a"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi, tu mets 13. Tu vérifies trois fois. Au collège, ton sac est sur le panier. Tu le récupères en grimpant sur la poubelle. La poubelle se renverse. Tu passes la journée avec une peau de banane sur l'épaule. Personne ne te le dit. Même pas le prof.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "hallway_real",
+   "cast": {
+    "hero": "hall_a",
+    "bonnaud": "hall_b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À 16 h, Mme Bonnaud t'arrête dans le couloir.",
+     "on": "hero"
+    },
+    {
+     "who": "bonnaud",
+     "text": "[deadpan] Carnet."
+    },
+    {
+     "who": "narr",
+     "text": "Elle colle un mot dedans. « Absence de lundi. Un adulte de la famille doit venir mercredi à 8 heures. »",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Maman est de garde. Papi déteste le collège depuis 1957. Il reste un adulte de la famille. Toi, demain.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero": "room_mid",
+    "lou": "bed"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, Lou s'assoit sur ton lit avec son carnet. Elle a écrit les règles en gros, comme un vrai labo.",
+     "on": "hero",
+     "expr": "laugh"
+    },
+    {
+     "who": "lou",
+     "text": "Test numéro un : ça marche à 7 heures. Test numéro deux : c'est bloqué jusqu'à minuit, j'ai essayé de tourner, ça fait mal au doigt. Test numéro trois : tu restes toi dans ta tête. J'ai vérifié, t'es toujours nul aux devinettes."
+    },
+    {
+     "who": "hero",
+     "text": "Et le test numéro quatre ?"
+    },
+    {
+     "who": "lou",
+     "text": "Demain, tu fais 80. Je veux voir."
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero80": "room_mid"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi, 7 h. Dring. 80 ans. Tes genoux font un bruit de chips. Tu mets trois minutes à enfiler une chaussette. La deuxième, tu abandonnes.",
+     "on": "hero80"
+    }
+   ]
+  },
+  {
+   "set": "bus_real",
+   "cast": {
+    "hero80": "aisle_b",
+    "enzo": "seat_l"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans le bus, un ado se lève pour te laisser sa place. C'est Enzo.",
+     "on": "hero80"
+    },
+    {
+     "who": "enzo",
+     "text": "Asseyez-vous, monsieur."
+    },
+    {
+     "who": "narr",
+     "text": "Tu t'assois. Tu as attendu ça toute ta vie. Tu sors ton carnet et tu le notes.",
+     "on": "hero80"
+    }
+   ]
+  },
+  {
+   "set": "hallway_real",
+   "cast": {
+    "hero80": "hall_a",
+    "bonnaud": "hall_b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Au collège, tu montes les trois marches de l'entrée en 45 secondes.",
+     "on": "hero80"
+    },
+    {
+     "who": "bonnaud",
+     "text": "[deadpan] Carnet."
+    },
+    {
+     "who": "hero80",
+     "text": "Je suis le grand-père."
+    },
+    {
+     "who": "bonnaud",
+     "text": "[deadpan] Votre petit-fils a été absent lundi. Hier, il a été vu debout sur une poubelle."
+    },
+    {
+     "who": "hero80",
+     "text": "C'est un garçon qui a besoin de hauteur."
+    },
+    {
+     "who": "bonnaud",
+     "text": "[deadpan] Et pour lundi ?"
+    },
+    {
+     "who": "hero80",
+     "text": "Il était avec moi. Au parc. Il a fait vingt-deux fois le grand toboggan."
+    },
+    {
+     "who": "narr",
+     "text": "Mme Bonnaud enlève ses lunettes. Elle les remet.",
+     "on": "bonnaud"
+    },
+    {
+     "who": "bonnaud",
+     "text": "[deadpan] Il a 13 ans."
+    },
+    {
+     "who": "hero80",
+     "text": "Il les fait pas."
+    },
+    {
+     "who": "narr",
+     "text": "Tu repars avec un mot d'excuse que tu as signé toi-même. C'est la première fois que ta signature tremble pour de vrai.",
+     "on": "hero80"
+    }
+   ]
+  },
+  {
+   "set": "petanque_real",
+   "cast": {
+    "hero80": "a",
+    "lou": "d",
+    "rene": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "L'après-midi, Lou veut voir où vont les vieux. Vous allez au club de pétanque. Il fait 4 degrés. Huit papis en doudoune jouent comme si c'était la finale de la Coupe du monde.",
+     "on": "hero80"
+    },
+    {
+     "who": "narr",
+     "text": "Un monsieur à béret te tend une boule.",
+     "on": "rene"
+    },
+    {
+     "who": "rene",
+     "text": "T'es nouveau, toi. T'as l'air jeune pour ton âge."
+    },
+    {
+     "who": "narr",
+     "text": "Tu tires. La boule fait trois rebonds, touche un pigeon et s'arrête collée au cochonnet. Le pigeon va bien. Le club applaudit. Lou applaudit plus fort que tout le monde. Elle crie « C'est mon frère ! ». Les papis trouvent que c'est une très jolie façon de parler de son grand-père.",
+     "on": "hero80",
+     "expr": "laugh"
+    },
+    {
+     "who": "narr",
+     "text": "Au mur, une vieille photo en noir et blanc : « Course du village, 1968 ». Au premier rang, un jeune homme maigre avec une médaille. Il a le menton de Papi.",
+     "on": "hero80"
+    },
+    {
+     "who": "hero80",
+     "text": "C'est Jo ?"
+    },
+    {
+     "who": "rene",
+     "text": "Jo Mercier. Champion trois années de suite. Il courait comme un lapin. Il a arrêté quand sa femme est partie. Depuis, il dit qu'il a les genoux en carton."
+    },
+    {
+     "who": "narr",
+     "text": "Monsieur René se penche vers toi.",
+     "on": "rene"
+    },
+    {
+     "who": "rene",
+     "text": "Entre nous, Jo, il a pas vieilli depuis 1968. Enfin… sauf le dimanche."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne comprends pas. Lou, elle, le note dans son carnet.",
+     "on": "hero80"
+    }
+   ]
+  },
+  {
+   "set": "bakery_real",
+   "cast": {
+    "hero80": "a",
+    "kader": "counter_b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "En rentrant, M. Kader t'attend sur le pas de la porte.",
+     "on": "hero80"
+    },
+    {
+     "who": "kader",
+     "text": "Comme d'habitude ?"
+    },
+    {
+     "who": "narr",
+     "text": "Il te donne un café noir et le journal. À 80 ans, apparemment, c'est ça, ton habitude.",
+     "on": "hero80"
+    }
+   ]
+  },
+  {
+   "set": "stadium_real",
+   "cast": {
+    "hero": "a",
+    "enzo": "b",
+    "ferrand": "bench"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi, 13 ans. Entraînement de foot. M. Ferrand, le coach, te met toujours remplaçant. Toujours. Il dit que tu es « léger ».",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Une frappe d'Enzo passe par-dessus la grille du stade et roule vers la route. Enzo se colle à la grille. Il passe un bras. Pas la tête.",
+     "on": "hero"
+    },
+    {
+     "who": "enzo",
+     "text": "Va le chercher, le bébé. Toi, tu passes partout."
+    },
+    {
+     "who": "narr",
+     "text": "C'est vrai. Entre deux barreaux, il y a vingt centimètres. Tu te mets de profil, comme une feuille, et tu passes. Tu rapportes le ballon. Toute l'équipe rit.",
+     "on": "hero",
+     "expr": "laugh"
+    },
+    {
+     "who": "narr",
+     "text": "Le coach, lui, ne rit pas. Il te regarde.",
+     "on": "ferrand",
+     "expr": "laugh"
+    },
+    {
+     "who": "ferrand",
+     "text": "Samedi, finale du tournoi des moins de 14 ans. 21 heures, au gymnase. Tu commences titulaire. J'ai besoin de quelqu'un qui se faufile."
+    },
+    {
+     "who": "narr",
+     "text": "Titulaire. Le mot tourne dans ta tête toute la soirée.",
+     "on": "hero",
+     "expr": "smug"
+    },
+    {
+     "who": "narr",
+     "text": "Enzo ne dit rien. Pour une fois, il a l'air content pour toi. Ça dure deux secondes. Puis il te pique ta gourde.",
+     "on": "enzo",
+     "expr": "laugh"
+    }
+   ]
+  },
+  {
+   "set": "bakery_real",
+   "cast": {
+    "hero": "a",
+    "enzo": "b",
+    "noah": "c",
+    "kader": "counter_b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la boulangerie, Enzo est devant toi avec un petit garçon qui lui arrive à la ceinture. Noah, son petit frère. Enzo coupe sa chocolatine en deux et lui donne la plus grosse part. Il ne t'a pas vu. Tu as vu.",
+     "on": "hero"
+    },
+    {
+     "who": "kader",
+     "text": "Comme d'habitude ?"
+    },
+    {
+     "who": "narr",
+     "text": "M. Kader te tend un café noir. Tu as 13 ans. Il est un peu perdu, M. Kader, cette semaine.",
+     "on": "kader"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "lou": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi soir. Lou rentre de l'école avec une feuille. Elle la pose sur la table de la cuisine. Elle ne dit rien. Chez Lou, c'est très mauvais signe.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "« Samedi, course aux lampions de Noël. Départ du parc à 23 heures. Arrivée sur la place à 23 h 50, avant le feu d'artifice de minuit. Chaque enfant court avec un adulte de sa famille. »",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Maman est de garde samedi soir. Papa vit à Marseille. Papi a les genoux en carton.",
+     "on": "hero"
+    },
+    {
+     "who": "lou",
+     "text": "C'est pas grave. Je regarderai les autres.",
+     "expr": "sad"
+    },
+    {
+     "who": "narr",
+     "text": "Elle remonte dans sa chambre. Ses lacets traînent dans l'escalier.",
+     "on": "lou"
+    },
+    {
+     "who": "narr",
+     "text": "Tu regardes le réveil. Pour être adulte à 23 heures, il faut être adulte depuis 7 heures du matin. Toute la journée. Donc pas de finale à 21 heures. Pas de titulaire.",
+     "on": "hero",
+     "show": "alarm_clock"
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero": "room_mid",
+    "lou": "bed"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu montes. Lou est assise par terre. Elle essaie de faire un nœud. Raté. Raté. Raté.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Attends. Le double nœud. Tu fais une boucle. Tu fais le tour. Tu passes dessous. Et tu recommences une fois."
+    },
+    {
+     "who": "narr",
+     "text": "Au cinquième essai, ça tient. Lou tire dessus de toutes ses forces. Ça tient toujours.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Samedi, je serai ton adulte."
+    },
+    {
+     "who": "lou",
+     "text": "Et ton match ?"
+    },
+    {
+     "who": "hero",
+     "text": "Il y en aura d'autres."
+    },
+    {
+     "who": "narr",
+     "text": "C'est faux. C'est la seule finale de l'année. Mais Lou te saute au cou, et ses lacets, pour une fois, restent attachés.",
+     "on": "hero",
+     "expr": "laugh"
+    },
+    {
+     "who": "narr",
+     "text": "Arrivée à 23 h 50. Minuit, c'est dix minutes plus tard. Dix minutes de marge. Ça passe.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Tu remontes la clé. Tu mets 30.",
+     "on": "hero",
+     "show": "alarm_clock"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero30": "a",
+    "papi": "chair"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, 7 h. Dring. 30 ans. Tu te lèves et tu te cognes la tête dans le lustre de la cuisine. Deux fois. Le lustre, lui, va bien.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "Papi te regarde par-dessus son journal.",
+     "on": "papi"
+    },
+    {
+     "who": "papi",
+     "text": "[deadpan] Trente ?"
+    },
+    {
+     "who": "hero30",
+     "text": "Comment tu sais ?"
+    },
+    {
+     "who": "papi",
+     "text": "[deadpan] Tu as mon nez à trente ans. C'était pas mon meilleur âge."
+    }
+   ]
+  },
+  {
+   "set": "stadium_real",
+   "cast": {
+    "hero30": "a",
+    "enzo": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "9 h 14, au stade. Tu décroches ton sac sans sauter, devant un Enzo très pâle. Il s'entraîne seul pour la finale de ce soir. Il tire. Il rate. Il tire. Il rate.",
+     "on": "hero30",
+     "expr": "shock"
+    },
+    {
+     "who": "narr",
+     "text": "Puis il s'assoit sur le banc, à côté de toi. Il parle aux adultes comme s'ils étaient des profs.",
+     "on": "hero30"
+    },
+    {
+     "who": "enzo",
+     "text": "Monsieur… le cousin du bébé… Il est fort, hein ? Le coach l'a mis titulaire. Moi, ça fait deux ans que je m'entraîne tous les matins."
+    },
+    {
+     "who": "hero30",
+     "text": "Et c'est pour ça que tu accroches son sac au panier ?"
+    },
+    {
+     "who": "narr",
+     "text": "Enzo regarde ses chaussures.",
+     "on": "enzo",
+     "expr": "sad"
+    },
+    {
+     "who": "enzo",
+     "text": "Au moins, là-haut, on le voit."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne sais pas quoi répondre. Alors tu tires. Tu rates. Lui aussi. Vous ratez ensemble pendant vingt minutes. C'est la première fois que vous faites un truc ensemble sans qu'il te pique ta gourde.",
+     "on": "hero30"
+    }
+   ]
+  },
+  {
+   "set": "fair_real",
+   "cast": {
+    "hero30": "a",
+    "lou": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "11 heures. Lou t'emmène à la fête foraine de Noël. Elle a une liste. En haut de la liste : « Le Grand Huit ». Interdit aux moins de un mètre quarante. Toute ta vie, tu l'as regardé d'en bas.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "Aujourd'hui, tu passes sous la barre de mesure sans baisser la tête. Le forain te tend un ticket. Tu montes. Premier virage, tu hurles. Deuxième virage, tu hurles plus fort. Au troisième, tu regrettes tes 30 ans, tes 13 ans et ta chocolatine du matin.",
+     "on": "hero30",
+     "expr": "shock"
+    },
+    {
+     "who": "narr",
+     "text": "En bas, Lou fait le petit manège des escargots. Elle te fait coucou à chaque tour. Elle n'a jamais eu l'air aussi contente.",
+     "on": "hero30",
+     "expr": "laugh"
+    },
+    {
+     "who": "lou",
+     "text": "Tu es tout vert. Ça te va bien."
+    },
+    {
+     "who": "narr",
+     "text": "Au stand de tir, tu gagnes une peluche géante. Le forain refuse de te la donner : « Les adultes, c'est pour les enfants. » Tu la donnes à Lou. Ça tombe bien.",
+     "on": "hero30"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero30": "a",
+    "lou": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "L'après-midi, tu fabriques le lampion de Lou. Une lune en papier jaune. Elle écrit dessus au feutre : « Lou + son adulte ».",
+     "on": "hero30",
+     "expr": "laugh"
+    }
+   ]
+  },
+  {
+   "set": "gym_real",
+   "cast": {
+    "hero30": "stand",
+    "ferrand": "court"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À 21 heures, tu vas quand même au gymnase. En tribune. Personne ne te reconnaît. Le coach cherche son titulaire dans les vestiaires. Il appelle chez toi. Papi répond : « Il est malade. Il a vieilli. » Il raccroche.",
+     "on": "hero30"
+    }
+   ]
+  },
+  {
+   "set": "gym_real",
+   "cast": {
+    "hero30": "stand",
+    "enzo": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Sur le terrain, Enzo joue comme un fou. À la dernière minute, il marque. Il ne célèbre pas. Il regarde la place vide sur le banc.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "En sortant, il passe à côté de toi.",
+     "on": "hero30"
+    },
+    {
+     "who": "enzo",
+     "text": "Le bébé était pas là. Il a raté le meilleur match de sa vie."
+    },
+    {
+     "who": "hero30",
+     "text": "Je crois pas, non."
+    },
+    {
+     "who": "narr",
+     "text": "Il te regarde bizarrement. Il garde ta gourde quand même.",
+     "on": "enzo"
+    }
+   ]
+  },
+  {
+   "set": "park_night_real",
+   "cast": {
+    "hero30": "a",
+    "lou": "b",
+    "enzo": "c",
+    "noah": "d",
+    "orga": "path_n"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "23 heures, au parc. Deux cents lampions. Des papas, des mamans, des tatas. Et toi, trente ans depuis ce matin.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "Enzo est là aussi. Avec Noah. Leurs parents travaillent de nuit. Noah pleure tellement fort que l'organisatrice laisse Enzo courir comme « adulte de la famille ». Il a 13 ans. Il se tient très droit.",
+     "on": "enzo",
+     "expr": "sad"
+    },
+    {
+     "who": "narr",
+     "text": "Coup de sifflet. Lou part comme une fusée. Ses lacets ? Double nœud. Elle te le montre en courant.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "Le parcours fait le tour du lac, traverse le bois, et passe au pied de la vieille tour en fer, celle qu'on n'a plus le droit de monter depuis 1990. Grille fermée. Cadenas.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "23 h 31. Bouchon sur le pont. Un papa a fait tomber son lampion dans le lac. Deux cents personnes s'arrêtent pour regarder une lune en papier couler.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "23 h 44. Un monsieur fait un malaise. Tout le monde attend les secours. Il allait juste refaire son lacet.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "23 h 52. Vous êtes encore dans le bois. Tu regardes ta montre. Dix minutes de marge, il en reste huit. À minuit, tu redeviens toi. Au milieu de la course. Devant tout le monde.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "23 h 56. Le vent se lève. Il arrache le lampion de Lou. La lune jaune « Lou + son adulte » s'envole, rebondit sur deux branches et va se coincer tout en haut de la tour en fer.",
+     "on": "hero30"
+    }
+   ]
+  },
+  {
+   "set": "park_night_real",
+   "cast": {
+    "hero30": "tower_gate",
+    "lou": "tower_top"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Avant que tu dises un mot, Lou a filé. Elle se glisse sous la grille. Elle grimpe l'échelle.",
+     "on": "hero30",
+     "expr": "nervous"
+    },
+    {
+     "who": "hero30",
+     "text": "[shouting] Lou ! Descends !"
+    },
+    {
+     "who": "narr",
+     "text": "Tu cours. La grille. Tu y mets le bras. L'épaule. Pas plus. À trente ans, tu es trop grand.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "Là-haut, Lou attrape le lampion. Puis elle regarde en bas. Elle ne bouge plus. Elle s'accroche à l'échelle. Le vent fait grincer toute la tour.",
+     "on": "hero30"
+    }
+   ]
+  },
+  {
+   "set": "park_night_real",
+   "cast": {
+    "hero30": "tower_gate",
+    "enzo": "c",
+    "noah": "d"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Enzo arrive en courant avec Noah. Il allume la lampe de son téléphone.",
+     "on": "enzo"
+    },
+    {
+     "who": "enzo",
+     "text": "[shouting] Monsieur ! Faut appeler les pompiers !"
+    },
+    {
+     "who": "narr",
+     "text": "Les pompiers sont au pont, avec le monsieur au lacet. Vingt minutes, minimum.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "23 h 59. Tu as une idée. Tu n'aimes pas cette idée. Tu te mets à genoux devant la grille, et tu comptes.",
+     "on": "hero30"
+    },
+    {
+     "who": "narr",
+     "text": "Minuit. Sur la place, la première fusée du feu d'artifice éclate. Et toi, tu rétrécis. Ta veste devient une couverture. Tes chaussures restent derrière toi, toutes seules.",
+     "on": "hero30",
+     "do": "shrink",
+     "expr": "shock"
+    },
+    {
+     "who": "narr",
+     "text": "Enzo, la lampe à la main, voit un homme de trente ans devenir le bébé de la 4e B.",
+     "on": "enzo"
+    },
+    {
+     "who": "enzo",
+     "text": "J'ai rien vu. J'ai RIEN vu."
+    }
+   ]
+  },
+  {
+   "set": "park_night_real",
+   "cast": {
+    "hero": "tower_top",
+    "lou": "tower_top"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Toi, tu te mets de profil. Comme une feuille. Vingt centimètres entre les barreaux. Tu passes.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Tu grimpes. Une marche. Dix. Trente. Le fer est glacé. Tes chaussettes glissent. Au-dessus de toi, Lou pleure.",
+     "on": "hero",
+     "expr": "nervous"
+    },
+    {
+     "who": "lou",
+     "text": "[shouting] Va-t'en ! Je te connais pas !"
+    },
+    {
+     "who": "narr",
+     "text": "Elle a vu un adulte disparaître dans le noir et un enfant monter. Elle ne voit qu'une ombre.",
+     "on": "lou"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu lâches l'échelle d'une main. Juste une. Et tu tires deux fois sur ton oreille.",
+     "on": "hero",
+     "do": "ear_tug"
+    },
+    {
+     "who": "narr",
+     "text": "En bas, Enzo braque sa lampe sur toi. Lou te voit.",
+     "on": "hero"
+    },
+    {
+     "who": "lou",
+     "text": "… C'est toi."
+    },
+    {
+     "who": "hero",
+     "text": "C'est moi. Donne ta main. On descend comme on fait les lacets. Une marche, le tour, une marche. Et on recommence."
+    },
+    {
+     "who": "narr",
+     "text": "Vous descendez. Une marche, puis l'autre. Le feu d'artifice éclaire la tour en rouge, en vert, en or.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "En bas, Enzo passe les bras à travers la grille. Il attrape Lou. Puis il t'attrape toi. Noah tient le lampion. Il a un trou. Noah dit que c'est un cratère, et que c'est mieux.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "lou": "b",
+    "enzo": "c",
+    "noah": "d",
+    "orga": "stage_p"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vous arrivez sur la place les derniers. Tous les quatre. Deux grands frères de 13 ans, une petite sœur et un petit frère.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "L'organisatrice cherche ton nom sur sa liste. « Lou, et son adulte ». Elle regarde le bébé en chaussettes.",
+     "on": "orga"
+    },
+    {
+     "who": "orga",
+     "text": "Il est où, l'adulte ?"
+    },
+    {
+     "who": "enzo",
+     "text": "Ce soir, l'adulte, c'était lui."
+    },
+    {
+     "who": "narr",
+     "text": "Lou lève son lampion troué. Personne ne demande rien de plus. Ils sont tous en train de regarder le feu d'artifice.",
+     "on": "lou"
+    },
+    {
+     "who": "narr",
+     "text": "Enzo te rend ta gourde. Puis il te tend la main.",
+     "on": "enzo"
+    },
+    {
+     "who": "enzo",
+     "text": "La grille du stade… tu me montreras comment tu passes de profil ?"
+    },
+    {
+     "who": "hero",
+     "text": "Si tu arrêtes d'accrocher mon sac au panier."
+    },
+    {
+     "who": "enzo",
+     "text": "Je l'accrocherai plus bas."
+    }
+   ]
+  },
+  {
+   "set": "stadium_real",
+   "cast": {
+    "hero": "a",
+    "enzo": "b",
+    "ferrand": "bench"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lundi, le coach t'annonce un match amical en janvier. Titulaire. C'est Enzo qui a insisté. Et ton sac est accroché au portemanteau. Le plus bas.",
+     "on": "hero",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "papi20": "stove"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dimanche matin, le réveil n'est plus sur ta table de nuit.",
+     "on": "hero",
+     "show": "alarm_clock"
+    },
+    {
+     "who": "narr",
+     "text": "Dans la cuisine, il y a un jeune homme de vingt ans, en robe de chambre à carreaux, qui fait des crêpes en sifflant. Il a le menton de la photo de 1968.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Sur la table, le réveil en cuivre. Cadenas fermé.",
+     "on": "hero",
+     "show": "alarm_clock"
+    },
+    {
+     "who": "hero",
+     "text": "… Papi ?"
+    },
+    {
+     "who": "narr",
+     "text": "Il fait sauter une crêpe sans regarder.",
+     "on": "hero"
+    },
+    {
+     "who": "papi20",
+     "text": "Quoi ? Un réveil, ça obéit à celui qui le remonte."
+    },
+    {
+     "who": "narr",
+     "text": "Il enfile sa veste, attrape ses vieilles baskets de 1968.",
+     "on": "hero"
+    },
+    {
+     "who": "papi20",
+     "text": "Préviens René. Ce soir, je cours."
+    }
+   ]
+  }
+ ]
+}

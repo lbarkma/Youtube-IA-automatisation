@@ -427,6 +427,18 @@ export function drawTOI(g, o, x, P, opts) {
   if (P.sleep) { g.fillStyle = INK; g.font = 'bold 46px sans-serif'; const k = (t * 0.7) % 1; g.globalAlpha = 1 - k; g.fillText('z', H.cx + rxH * 0.7 + k * 30, hc - ryH * 0.9 - k * 60); g.globalAlpha = 1; }
   if (P.tears) for (const s of [-1, 1]) { const ex2 = fx + s * 34; stroke(g, [[ex2, ey + 18], [ex2 + s * 3, ey + 70 + 8 * Math.sin(t * 6 + s)]], 9, '#7cc8ff'); }
   if (x.bruise) ell(g, fx - 34, ey + 4, 26, 24, 'rgba(120,50,170,0.35)', 0);
+  // 13/12 âges (longue « choisir ton âge ») : barbe de 3 jours, moustache, rides, touffes blanches de vieux
+  if (x.stubble) { const bc = typeof x.stubble === 'string' ? x.stubble : 'rgba(70,60,80,0.55)';
+    for (let i = 0; i < 70; i++) { const a = Math.PI * (0.12 + 0.76 * ((i * 0.618) % 1)), rr = 0.62 + 0.3 * ((i * 0.377) % 1);
+      const px = H.cx + turn * rxH * 0.3 + Math.cos(a) * rxH * rr * 0.92, py = hc + Math.sin(a) * ryH * rr * 0.98;
+      if (py < hc + ryH * 0.22) continue; ell(g, px, py, 2.4, 2.4, bc, 0); } }
+  if (x.mustache) { const mx = fx + turn * 14, my = hc + 50; shape(g, c => { c.moveTo(mx, my - 2); c.quadraticCurveTo(mx - 22, my - 10, mx - 34, my + 8); c.quadraticCurveTo(mx - 16, my + 4, mx, my + 6); c.quadraticCurveTo(mx + 16, my + 4, mx + 34, my + 8); c.quadraticCurveTo(mx + 22, my - 10, mx, my - 2); c.closePath(); }, x.mustache, 4); }
+  if (x.wrinkles) { const wc = 'rgba(60,40,90,0.55)';
+    for (const k of [0, 1, 2]) quadStroke(g, [fx - 42 + k * 6, hc - ryH * 0.5 - k * 13], [fx, hc - ryH * 0.56 - k * 13 - 6], [fx + 42 - k * 6, hc - ryH * 0.5 - k * 13], 3.5, wc);
+    for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.5) continue; const ex3 = eyeX(s2) + s2 * 30; for (const k of [-1, 0, 1]) stroke(g, [[ex3, ey + k * 7], [ex3 + s2 * 14, ey + k * 11]], 3, wc); }
+    for (const s2 of [-1, 1]) quadStroke(g, [fx + s2 * 30, hc + 40], [fx + s2 * 42, hc + 58], [fx + s2 * 34, hc + 78], 3.5, wc); }
+  if (x.oldHair) for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.6) continue; const hx = H.cx + s2 * rxH * 0.93, hy = hc - ryH * 0.05;
+    shape(g, c => { c.moveTo(hx, hy - 40); c.quadraticCurveTo(hx + s2 * 34, hy - 30, hx + s2 * 26, hy + 6); c.quadraticCurveTo(hx + s2 * 36, hy + 14, hx + s2 * 14, hy + 34); c.quadraticCurveTo(hx - s2 * 4, hy + 10, hx, hy - 40); c.closePath(); }, x.oldHair, 5); }
   if (x.bandage) { g.save(); g.translate(H.cx + 40, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -40, -12, 40, 12, 6), '#f2cfa6', 5); g.restore(); }
   if (opts.extraHead) opts.extraHead(g, { H, hc });
   g.restore();

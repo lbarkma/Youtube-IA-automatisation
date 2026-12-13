@@ -45,7 +45,8 @@ function outfitOf(role) {
   if (['bob', 'spiky'].includes(hair)) x.hairStyle = hair;
   if (R.bigGlasses) x.bigGlasses = R.bigGlasses; if (R.earrings) x.earrings = true; if (R.clip) x.clip = R.clip; if (R.strings) x.strings = R.strings;
   if (R.inner) { x.cardigan = true; x.top = R.inner; } if (R.ribbon) x.ribbon = R.ribbon; if (R.eyeDots) x.eyeDots = true; if (R.longDress) o.longDress = true;
-  if (R.bruise) x.bruise = true;              // série « corps » ép. 1 : œil au beurre noir (Lucas)
+  if (R.bruise) x.bruise = true;
+  if (R.beard) x.stubble = R.beard === true ? true : R.beard; if (R.mustache) x.mustache = R.mustache; if (R.wrinkles) x.wrinkles = true; if (R.oldHair) x.oldHair = R.oldHair;   // 13/12 âges              // série « corps » ép. 1 : œil au beurre noir (Lucas)
   if (acc.includes('bandage')) x.bandage = true;
   return { o, x, R };
 }
@@ -372,7 +373,7 @@ export function draw2d(ch, camera, tint) {
     if ((window.SPEC || {}).debug) console.warn('DBG', ch.role, rel.toFixed(2), ch.root.rotation.y.toFixed(2));
     let bodyTurn = ch.spec && typeof ch.spec.body_turn === 'number' ? ch.spec.body_turn : (back || ch.lying || P.mode === 'sit' ? 0 : Math.max(-1, Math.min(1, Math.sin(rel) * 1.1)));
     if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; bodyTurn = -bodyTurn; }
-    const bend = ch.bendNow ?? (ch.spec && ch.spec.bend) ?? P.bend ?? 0;
+    const bend = ch.bendNow ?? (ch.spec && ch.spec.bend) ?? P.bend ?? ((ch.R && ch.R.stoop) || 0);   // 13/12 vieux : dos voûté par défaut
     const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_desk: [null, 'coin'], desk_push: [null, null], pen_l: ['pen', null], take_desk: ['pen', null], take_coin: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
     const hs = ch.holdNow || (ch.spec && ch.act !== 'idle' && ch.spec.hold); const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
     if (ch._heldAct !== ch.act) { ch._heldPrev = ch._heldCur || held; ch._heldAct = ch.act; }

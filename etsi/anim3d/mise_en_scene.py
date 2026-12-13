@@ -84,6 +84,36 @@ SETS = {
         "wide_back": {"cam_pos": [-1.95, 1.75, 1.9], "cam_look": [0.6, 1.0, -1.2], "cam_fov": 66},
     },
 }
+# 13/12 lieux de la longue « choisir ton âge » (lib/sets_real3.js) : persos autour de l'origine, décor riche derrière (-z) ET devant (+z, contrechamps)
+def _gen(bounds, slots, front, back, fov=52, **k):
+    return {"near_wide": True, "bounds": bounds, "slots": {"a": (-0.6, 0.6), "b": (0.6, 0.3), "c": (1.4, 1.2), "d": (-1.4, 1.3), "far": (0.0, -3.0), **slots},
+            "seated": set(k.pop("seated", ())), "aisles": [-1.5, 0.0, 1.5], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
+            "wide_front": {"cam_pos": front[0], "cam_look": front[1], "cam_fov": fov}, "wide_back": {"cam_pos": back[0], "cam_look": back[1], "cam_fov": fov}, **k}
+SETS.update({
+    "stadium_real": _gen((-14, 14, -14, 14), {"hoop": (-0.3, -0.9), "fence_in": (0.0, -3.2), "fence_out": (0.0, -4.6), "bench": (2.2, 0.6)},
+                         ([2.2, 1.8, 5.4], [-0.4, 1.4, -2.0]), ([-1.8, 1.9, -6.5], [0.3, 1.0, 1.0])),
+    "kitchen_real": _gen((-2.6, 2.6, -2.3, 2.6), {"table": (0.2, 0.2), "stove": (-1.2, -1.4), "door_k": (1.9, 1.2), "chair": (-0.7, 0.4)},
+                         ([1.7, 1.7, 2.5], [-0.4, 1.1, -1.0]), ([-1.9, 1.75, -1.6], [0.6, 1.0, 1.2]), fov=62, wide_dist=2.4),
+    "workshop_real": _gen((-2.6, 2.6, -2.4, 2.6), {"bench_w": (-0.2, -0.9), "door_w": (1.7, 1.4)},
+                          ([1.7, 1.7, 2.4], [-0.4, 1.1, -1.2]), ([-1.8, 1.75, -1.8], [0.5, 1.0, 1.2]), fov=62, wide_dist=2.4),
+    "park_real": _gen((-14, 14, -14, 14), {"slide": (-0.8, -1.4), "bench_p": (2.0, 0.4), "path": (0.6, 1.8)},
+                      ([2.4, 1.8, 5.6], [-0.5, 1.4, -2.0]), ([-2.0, 1.9, -6.0], [0.3, 1.0, 1.0])),
+    "petanque_real": _gen((-12, 12, -12, 12), {"pitch": (0.0, -1.2), "wall_p": (-1.6, -2.6)},
+                          ([2.2, 1.8, 5.0], [-0.4, 1.1, -2.0]), ([-1.8, 1.9, -5.4], [0.3, 1.0, 1.0])),
+    "fair_real": _gen((-14, 14, -14, 14), {"queue": (-0.8, -1.2), "booth": (1.8, -0.8)},
+                      ([2.4, 1.8, 5.6], [-0.5, 1.8, -3.0]), ([-2.0, 1.9, -6.0], [0.3, 1.2, 1.0])),
+    "bakery_real": _gen((-2.8, 2.8, -2.0, 2.8), {"counter_b": (-0.2, -0.7), "door_b": (1.7, 1.6)},
+                        ([1.6, 1.7, 2.6], [-0.4, 1.2, -1.4]), ([-1.8, 1.75, -1.2], [0.5, 1.0, 1.6]), fov=60, wide_dist=2.4),
+    "bus_real": _gen((-0.9, 0.9, -5.5, 5.5), {"seat_l": (-0.55, 0.2), "aisle_b": (0.15, 0.6), "seat_r": (0.55, -0.6)},
+                     ([0.6, 1.75, 3.6], [-0.2, 1.1, -2.0]), ([-0.6, 1.75, -3.6], [0.2, 1.1, 2.0]), fov=64, wide_dist=2.2),
+    "gym_real": _gen((-12, 12, -10, 10), {"stand": (0.0, 1.2), "court": (0.0, -3.5)},
+                     ([2.0, 2.2, 4.6], [-0.4, 1.3, -3.0]), ([-1.8, 1.9, -5.0], [0.3, 1.4, 1.5])),
+    "park_night_real": _gen((-14, 14, -14, 14), {"tower_gate": (0.0, -2.4), "tower_top": (0.0, -3.6), "path_n": (0.6, 1.4), "lake_n": (-2.2, 0.8)},
+                            ([2.4, 1.8, 5.4], [-0.3, 2.0, -3.0]), ([-2.0, 1.9, -6.5], [0.3, 1.0, 1.0])),
+    "plaza_night_real": _gen((-14, 14, -14, 14), {"stage_p": (0.0, -1.5)},
+                             ([2.2, 1.7, 5.2], [-0.4, 1.9, -3.0]), ([-2.0, 1.9, -6.0], [0.3, 1.0, 1.0])),
+})
+
 SET_ALIASES = {"classe_real": "classroom_real", "couloir_real": "hallway_real", "cour_real": "schoolyard_real",
                "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real", "piscine_real": "pool_real"}
 
