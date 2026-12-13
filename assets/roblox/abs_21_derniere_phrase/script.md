@@ -1,0 +1,4 @@
+# Absurville — tu peux entendre la dernière phrase de quelqu'un avant sa mort 💔 (~80 s, RECETTE v6)
+Voir analyse/absurville-1312/recette_v6.md. Voix Eleven v4 + balises.
+IMAGE 1 : chambre d'hôpital, Papi Marcel (cheveux blancs, pyjama rayé) endormi, le héros la main sur son cœur ; au-dessus de la tête de Papi, bulle blanche avec un guillemet « 💬 … » qui pulse. Texte jaune « SA DERNIÈRE PHRASE ».
+Vignettes 02-04 courtes (boulangerie, croissants brûlés ; voisine et chat ; papa sous la voiture). 06 la phrase s'écrit en jaune dans la bulle : « DIS À TON PÈRE QUE JE LUI PARDONNE ». 08-09 garage, papa sous le capot, froid. 11 clés qui tombent dans la rivière (PLOUF jaune). 12 arrêt de bus « HÔPITAL », papa immobile devant la porte (horloge 10 min). 13 COUPURE MUSIQUE, porte qui s'ouvre. 14 couloir de nuit, héros assis seul. 15 aube, mains qui se tiennent, la bulle se vide. Fin question écrite en haut.
