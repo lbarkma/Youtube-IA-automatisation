@@ -237,6 +237,7 @@ function clampCam(p, info) {
   p.x = clamp(p.x, -w / 2 + m, w / 2 - m); p.z = clamp(p.z, -d / 2 + m, d / 2 - m + (info.key === 'car' ? 0.15 : 0)); p.y = clamp(p.y, 0.3, h - 0.1);
   return p;
 }
+const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 function cameraFor(B, t, u) {
   const { shot, chars, info, items } = B;
   const focus = B.focus; let framing = shot.framing || 'wide';
@@ -313,10 +314,12 @@ function cameraFor(B, t, u) {
   if (shot.aim && framing !== 'pov') { const [ax, ay2, az] = shot.aim; target.add(V(ax, ay2, az)); pos.add(V(ax, ay2, az)); }   // 11/12 recadrage fin (calibrage TOI)
   if (shot.dist && framing !== 'pov') pos = target.clone().add(pos.clone().sub(target).multiplyScalar(shot.dist));
   if (shot.angle && framing !== 'pov') {
-    const ANG = { front: [0, 0], board: [0, 0], back: [Math.PI, 0.3], window: [-1.25, 0.05], door: [1.25, 0.05], three_left: [-0.6, 0], three_right: [0.6, 0], low: [0, -0.5], high: [0, 0.9] };
+    const ANG = { front: [0, 0], board: [0, 0], back: [Math.PI, 0.3], window: [-1.25, 0.05], door: [1.25, 0.05], three_left: [-0.6, 0], three_right: [0.6, 0], low: [0, -0.5], high: [0, 0.9], table: [0, 0], top: [0, 2.2] };
     const [ay, dy] = ANG[shot.angle] || [(+shot.angle || 0) * Math.PI / 180, 0];
     const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), ay); pos = target.clone().add(off); pos.y = Math.max(0.35, pos.y + dy);
     if (shot.angle === 'low') target.y += 0.12; if (shot.angle === 'high') target.y -= 0.1;
+    if (shot.angle === 'table') { pos = target.clone().add(pos.clone().sub(target).multiplyScalar(0.78)); pos.y = Math.max(0.7, target.y - 0.2); target.y -= 0.02; }   // 13/12 à hauteur de table, on regarde les visages un peu d'en bas
+    if (shot.angle === 'top') target.y -= 0.35;   // 13/12 grande plongée
   }
   // 11/12 calibrage : caméra posée à la main (cam_pos = position, cam_look = point visé, cam_fov), comme un vrai plan de TOI
   if (shot.cam_pos) { pos = V(...shot.cam_pos); if (shot.cam_look) target = V(...shot.cam_look); if (shot.cam_fov) fov = shot.cam_fov; }
@@ -334,6 +337,25 @@ function cameraFor(B, t, u) {
   const cam = shot.camera || 'static';
   const k = ease(u);
   if (cam === 'locked') { /* 12/12 plan fixe (TOI : tableau filmé de face, sans travelling) */ }
+  // 13/12 mouvements « film » (relevé plan par plan de TOI « toutes les langues ») : la caméra raconte, sur tout le plan
+  else if (cam === 'crane_down' || cam === 'crane_up') {   // grue : vue d'en haut sur tout le lieu → descente jusqu'au sujet (ou l'inverse)
+    const kk = easeInOut(cam === 'crane_down' ? u : 1 - u), off = pos.clone().sub(target), L = off.length();
+    const up = shot.crane_h ?? 2.2, back = shot.crane_back ?? 2.4;
+    const p0 = target.clone().add(off.clone().setY(0).normalize().multiplyScalar(L * back)).add(V(0, up, 0));
+    const t0 = target.clone().add(V(0, -0.6, 0)).add(off.clone().setY(0).normalize().multiplyScalar(-1.2));
+    pos = p0.lerp(pos, kk); target = t0.lerp(target, kk); fov = lerp(Math.max(fov, 52), fov, kk);
+  } else if (cam === 'truck_left' || cam === 'truck_right') {   // travelling latéral : caméra ET visée glissent ensemble (parallaxe des avant-plans)
+    const s = (cam === 'truck_left' ? -1 : 1) * (shot.truck ?? 0.9), d = side.clone().setY(0).normalize().multiplyScalar(s * lerp(-0.5, 0.5, easeInOut(u)));
+    pos.add(d); target.add(d.multiplyScalar(0.85));
+  } else if (cam === 'orbit_left' || cam === 'orbit_right') {   // arc autour du sujet (~50°)
+    const a = (cam === 'orbit_left' ? 1 : -1) * lerp(-0.45, 0.45, easeInOut(u)) * (shot.orbit ?? 1); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off);
+  } else if (cam === 'push_far') {   // avancée franche : de 2,3 fois plus loin jusqu'au cadrage
+    const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(shot.push ?? 1.9, 1, easeInOut(u)))); pos.y += lerp(0.75, 0, easeInOut(u));   // part d'au-dessus des têtes (jamais dans un perso)
+  } else if (cam === 'path' && Array.isArray(shot.cam_path) && shot.cam_path.length > 1) {   // trajet posé à la main [{t, pos, look, fov}] (t de 0 à 1)
+    const P = shot.cam_path; let i = 0; while (i < P.length - 2 && u > P[i + 1].t) i++;
+    const a = P[i], b = P[i + 1], kk = easeInOut(clamp((u - a.t) / Math.max(1e-3, b.t - a.t)));
+    pos = V(...a.pos).lerp(V(...b.pos), kk); target = V(...a.look).lerp(V(...b.look), kk); fov = lerp(a.fov ?? fov, b.fov ?? fov, kk);
+  }
   else if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
   else if (cam === 'pan_left' || cam === 'pan_right') { const a = (cam === 'pan_left' ? 1 : -1) * lerp(-0.18, 0.18, k); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off); }
   else if (cam === 'tilt_up') target.y += lerp(-0.5, 0.2, k);
