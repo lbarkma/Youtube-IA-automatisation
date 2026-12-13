@@ -202,7 +202,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     files = [(tt, f, v) for tt, f, v in files if f]
     music = pick_music(cfg, total, outdir / "musique.m4a") if script.get("music", True) else None
     ins = ["-i", str(voice_wav)]
-    filt = ["[0:a]aformat=channel_layouts=stereo,acompressor=threshold=-22dB:ratio=4:attack=5:release=120:makeup=2,asplit=2[voix][key]"]   # 13/12 mesuré sur TOI : voix très régulière (LRA 2,7 LU)
+    filt = ["[0:a]aformat=channel_layouts=stereo,asplit=2[voix][key]"]   # 13/12 pas de compresseur sur la voix : Bryan l'a trouvée « robotique, mauvais micro » (bruit de fond remonté)
     mixes = ["[voix]"]
     for k, (tt, f, v) in enumerate(files, start=1):
         ins += ["-i", str(f)]
@@ -217,10 +217,17 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
         mixes.append("[mud]")
     else:
         filt.append("[key]anullsink")
-    filt.append("".join(mixes) + f"amix=inputs={len(mixes)}:normalize=0:duration=first,pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,loudnorm=I=-14:TP=-1:LRA=4[out]")
+    filt.append("".join(mixes) + f"amix=inputs={len(mixes)}:normalize=0:duration=first,pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1[out]")
     audio = outdir / "audio.m4a"
-    run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-c:a", "aac", "-b:a", "192k",
-         "-ar", "44100", "-t", f"{total}", audio])
+    raw = outdir / "mix_brut.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "44100", "-t", f"{total}", raw])
+    # volume final -14 LUFS comme TOI, par un simple gain + limiteur (le loudnorm dynamique pompait le souffle entre les mots)
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(raw), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mi = re.findall(r"I:\s+(-?[\d.]+) LUFS", meas)
+    gain = max(-12.0, min(12.0, -14.0 - float(mi[-1]))) if mi else 0.0
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:attack=5:release=60:level=disabled",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-t", f"{total}", audio])
+    raw.unlink(missing_ok=True)
 
     (outdir / "spec.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
     (outdir / "minutage.json").write_text(json.dumps([{"t": round(t0, 2), "who": ln["who"], "text": ln["text"], "dur": round(s.duration, 2)}
