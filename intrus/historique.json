@@ -399,6 +399,22 @@
     "cat",
     "cupcake"
    ]
+  },
+  {
+   "ep": 27,
+   "date": "2026-12-13",
+   "slot": 14,
+   "seed": 27007,
+   "video_id": "AgSickh0d_0",
+   "title": "Can You Beat Level 5? Find The Odd One #27",
+   "theme": "",
+   "objects": [
+    "apple",
+    "umbrella",
+    "rocket",
+    "fish",
+    "star"
+   ]
   }
  ]
 }
