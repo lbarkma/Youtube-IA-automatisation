@@ -754,10 +754,10 @@ def draw_shadow(ctx, seg, tl):
     d = seg.data
     panel(ctx)
     header(ctx, [("FIND THE CORRECT ", (1, 1, 1)), ("SHADOW", YEL)], "MINI-GAME", ("SHADOWS", (0.3, 0.3, 0.4)))
-    put(ctx, d["target"], 480, 545, 420)
+    put(ctx, d["target"], 450, 545, 400)
     search = d["search"]
     for k, (name, how) in enumerate(d["choices"]):
-        x = 960 + k * 330
+        x = 900 + k * 320
         rrect(ctx, x - 150, 370, 300, 340, 30); ctx.set_source_rgb(0.93, 0.94, 0.98); ctx.fill()
         mut = {"shadow": ("shadow",), "mirror_shadow": ("mirrorshadow",), "rotshadow": ("rotshadow",)}[how[0]]
         put(ctx, name, x, 540, 250, mut)
