@@ -13,6 +13,7 @@ import datetime as dt
 import json
 import os
 import subprocess
+import time
 import sys
 from pathlib import Path
 
@@ -68,6 +69,12 @@ def check(path: Path, expected: float) -> list[str]:
     return probs
 
 
+def yt_client():
+    os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN", "")
+    from etsi.youtube import _client
+    return _client()
+
+
 def upload(path: Path, thumb: Path, title: str, desc: str, publish_at: str | None) -> str:
     os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN", "")
     from googleapiclient.http import MediaFileUpload
@@ -95,15 +102,37 @@ def upload(path: Path, thumb: Path, title: str, desc: str, publish_at: str | Non
     return vid
 
 
+def wait_processed(vid: str, minutes: int = 15) -> str:
+    """Attend la fin du traitement YouTube ; échoue si la vidéo est refusée (ex. trop longue)."""
+    yt = yt_client()
+    st = "?"
+    for _ in range(minutes * 4):
+        it = yt.videos().list(part="status,processingDetails", id=vid).execute().get("items", [])
+        if not it:
+            st = "introuvable"
+        else:
+            u = it[0]["status"].get("uploadStatus")
+            st = f"{u} {it[0]['status'].get('failureReason') or it[0]['status'].get('rejectionReason') or ''}".strip()
+            if u in ("processed", "failed", "rejected", "deleted"):
+                break
+        time.sleep(15)
+    if st.split()[0] in ("failed", "rejected", "deleted", "introuvable"):
+        raise SystemExit(f"❌ YouTube a refusé la vidéo : {st}")
+    return st
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--publish-at", default="")
     ap.add_argument("--out", type=Path, default=Path("out/longue"))
+    ap.add_argument("--replace", default="", help="id d'une mise en ligne ratée à supprimer puis refaire")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     hist = json.loads(HISTORY.read_text()) if HISTORY.exists() else {"videos": []}
+    if a.replace and not a.dry_run:
+        hist["videos"] = [v for v in hist["videos"] if v.get("video_id") != a.replace]
     if not a.dry_run and any(v["seed"] == a.seed for v in hist["videos"]):
         summary(f"Longue graine {a.seed} déjà publiée : rien à faire.")
         return 0
@@ -125,7 +154,16 @@ def main() -> int:
     summary("✅ Vérifications OK (durée, 1920x1080, son)")
     if a.dry_run:
         return 0
+    if a.replace:
+        yt = yt_client()
+        try:
+            yt.videos().delete(id=a.replace).execute()
+            summary(f"🗑️ Ancienne mise en ligne {a.replace} supprimée")
+        except Exception as e:  # déjà supprimée
+            summary(f"Suppression de {a.replace} impossible : {e}")
     vid = upload(video, thumb, title, desc, a.publish_at or None)
+    etat = wait_processed(vid)
+    summary(f"État YouTube après traitement : {etat}")
     summary(f"🚀 Envoyée : https://youtu.be/{vid}" + (f" (sortie {a.publish_at})" if a.publish_at else ""))
     hist["videos"].append({"seed": a.seed, "video_id": vid, "title": title, "date": dt.date.today().isoformat(),
                            "publish_at": a.publish_at, "duration": round(total)})

@@ -45,6 +45,7 @@ jobs:
             echo "seed=$(jq -r '.seed // 1' $f)" >> "$GITHUB_OUTPUT"
             echo "dry=$(jq -r 'if .dry_run == false then "false" else "true" end' $f)" >> "$GITHUB_OUTPUT"
             echo "at=$(jq -r '.publish_at // ""' $f)" >> "$GITHUB_OUTPUT"
+            echo "replace=$(jq -r '.replace // ""' $f)" >> "$GITHUB_OUTPUT"
           else
             echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
             echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
@@ -60,6 +61,7 @@ jobs:
           args="--seed ${{ steps.p.outputs.seed }}"
           [ "${{ steps.p.outputs.dry }}" = "true" ] && args="$args --dry-run"
           [ -n "${{ steps.p.outputs.at }}" ] && args="$args --publish-at ${{ steps.p.outputs.at }}"
+          [ -n "${{ steps.p.outputs.replace }}" ] && args="$args --replace ${{ steps.p.outputs.replace }}"
           python -m intrus.longue_publier $args
       - uses: actions/upload-artifact@v4
         if: always()
