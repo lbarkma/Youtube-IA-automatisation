@@ -52,23 +52,28 @@ VARIANTS = {
 }
 
 
-# 13/12 longue test « choisir ton ÂGE » v2 : Bryan refuse la v1 (persos petits, pièce large). Recette de la B qu'il aime :
-# DEUX persos ÉNORMES en gros plan (taille-tête, ils remplissent l'image), 1-2 objets tenus, choc exagéré à droite.
-WH = "big perfectly round WHITE head (no skin color, like a white ball), small dark round eyes, thick dark purple outlines"
-CLOCK = "a big red twin-bell alarm clock whose dial has a golden age wheel with the numbers 7, 13, 30, 80"
-CLOSE = ("extreme close-up composition: the two characters are HUGE, cut at the waist, filling the whole frame side by side, "
-         "very little background visible, blurred background")
+# 13/12 v3 : Bryan veut le style des miniatures MrCoolBoy (@Ton_Histoire99) : anime/manga chibi très saturé, contours noirs épais,
+# héros = ado aux cheveux bruns en bataille et sweat bleu, ÉNORME texte de 1-3 mots en haut (police BD très grasse arrondie,
+# lettres blanches et jaunes, épais contour noir), étiquette « TOI » + flèche rouge, split-screen pour les histoires de temps.
+STYLE = ("vibrant anime manga chibi style YouTube thumbnail, glossy big anime eyes, thick black outlines, cel shading, ultra saturated colors, "
+         "high contrast, sharp focus, clean, professional French YouTube thumbnail like the channel MrCoolBoy, family friendly")
+BOY = "a 13-year-old anime boy with messy brown hair and a blue hoodie"
+TXT = ("huge bold rounded comic-book letters, white and bright yellow letters with a very thick black outline and slight 3D shadow, "
+       "spelled exactly")
 VARIANTS = {
-    "H_age_barbe": (f"{CLOSE}. Bright cozy family kitchen in the morning. Left: a tall 30-year-old cartoon man with a {WH}, short stubble beard "
-                    f"drawn with dark dots, smug confident half-smile, wearing a small blue teen hoodie that is far too tight for him, holding {CLOCK} "
-                    "up next to his face. Right: his little 8-year-old sister with brown pigtails and a pink hoodie, totally shocked, eyes huge, "
-                    "mouth wide open, sweat drops, dropping her cereal spoon. Empty space at the top for a title"),
-    "I_age_papy": (f"{CLOSE}. Bright sunny middle-school classroom. Left: an 80-year-old cartoon man with a {WH}, wrinkles, white mustache and white hair "
-                   f"tufts, wearing a blue teen hoodie and a school backpack, sitting at a school desk, smug grin, holding {CLOCK}. Right: a cartoon female "
-                   "teacher with big round glasses and a purple dress, jaw dropped, eyes popping out, sweat drops, dropping her chalk. Empty space at the top for a title"),
-    "J_age_bebe": (f"{CLOSE}. Bright cozy bedroom in the morning. Left: a tiny 7-year-old cartoon kid with a {WH}, in a blue hoodie far too big for him "
-                   f"(sleeves hanging), smug adult smile, holding {CLOCK} bigger than his chest. Right: his mother in a teal cardigan with a hair bun, "
-                   "totally shocked, eyes huge, sweat drops, hands on her cheeks. Empty space at the top for a title"),
+    "K_age_split": (f"Split-screen thumbnail divided by a jagged diagonal line. Left half, warm orange background: {BOY} as a tiny 7-year-old kid "
+                    "drowning in his oversized blue hoodie, sleeves hanging, shocked face. Right half, purple background: the SAME boy as an "
+                    "80-year-old grandpa with white hair, white mustache, wrinkles and a cane, wearing the same blue hoodie, grinning. In the "
+                    "center between them, a big glowing red twin-bell alarm clock with a golden age dial. Top left text: \"7 ANS\", top right "
+                    f"text: \"80 ANS\", both in {TXT}. A small white tag \"TOI\" with a red arrow pointing at the kid"),
+    "L_age_reveil": (f"Close-up of {BOY} sitting in his bed in the morning, smug confident smirk, turning the golden wheel of a big red twin-bell "
+                     "alarm clock that shoots magic sparkles; the dial shows the numbers 7, 13, 30, 80. Right side: his shocked mother with a hair bun, "
+                     "eyes huge, sweat drops, dropping a coffee mug. Bright bedroom, sun rays. Top of the image, very large text "
+                     f"\"QUEL ÂGE ?!\" in {TXT}. A small white tag \"TOI\" with a red arrow pointing at the boy"),
+    "M_age_30": (f"Split-screen thumbnail. Left half: {BOY} with a normal 13-year-old face, labelled \"13 ANS\". Right half: the same boy now a "
+                 "tall 30-year-old man with a stubble beard, still in the same too-tight blue hoodie, at a school desk among small kids, smug grin, "
+                 "while a teacher with round glasses screams in shock behind him. Big red alarm clock in the middle. Bottom text "
+                 f"\"30 ANS ?!\" and top-right label \"13 ANS\", in {TXT}"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
