@@ -107,6 +107,33 @@ VARIANTS = {
                       "connected hearts). Top text \"ELLE SAIT ?!\" in " + TXT + ". A small white tag \"TOI\" with a red arrow pointing at the young man"),
 }
 
+# 13/12 8h27 Bryan : O/P/Q « pas du tout le style MrCoolBoy » + pas de barbe. Relevé sur ses 3 captures : semi-chibi brillant (grosses têtes,
+# énormes yeux luisants), contours noirs très épais, éclairage néon rose/violet/bleu, guirlandes floues, étiquettes « TOI » / « TA CRUSH »
+# en pastilles blanches + flèches courbes, texte géant EN BAS blanc + 1 mot jaune, écran coupé en diagonale. Persos 20 ans, rasés, habillés.
+STYLE = ("glossy semi-chibi anime YouTube thumbnail in the exact style of the French channel MrCoolBoy: big expressive heads, huge shiny eyes "
+         "with big white highlights, very thick dark outlines, smooth airbrushed cel shading, neon rim lighting, ultra saturated pink, purple and "
+         "blue palette, blurry fairy lights bokeh, sticker-like white label boxes with thick black outline, huge bold rounded white text with a very "
+         "thick black outline and one word in bright yellow. Both characters are young adults around 20 (university students sharing an apartment), "
+         "clean-shaven, no beard, fully clothed, wholesome")
+MAN = "a cute 20-year-old anime guy, clean-shaven, no beard, spiky messy brown hair, blue hoodie"
+GIRL = "a cute 20-year-old anime girl with long wavy pink-blonde hair and a big pink bow, oversized pink hoodie"
+LAB = ('white sticker label "TOI" with a curved blue arrow pointing at the guy, and a white sticker label "TA CRUSH" with a curved pink arrow '
+       'pointing at the girl')
+VARIANTS = {
+    "R_crush_split_lit": (f"Split-screen divided by a diagonal line. Left half, blue neon bedroom at night with a digital clock 23:47: {MAN} lying in "
+                          "bed under a plaid blanket, laughing hard at his phone, blushing, sweat drop. Right half, pink neon bedroom with fairy lights "
+                          f"and a plush bunny: {GIRL}, sitting on her bed, blushing deep red, laughing and crying at the same time, wiggle lines, "
+                          f"little hearts, feeling exactly what he feels. Top: {LAB}. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
+    "S_crush_cafe": (f"Night shared apartment kitchen with neon purple light and fairy lights. Left, big close-up: {MAN}, eyes wide, sweating, "
+                     "blushing, holding a steaming mug of hot coffee, realizing. Right, big close-up: " + GIRL + ", leaning towards him with a playful "
+                     "wink and tongue out, blushing, fanning her face because she feels the hot coffee, hearts and steam around her. "
+                     f"Top: {LAB}. Bottom huge text \"ELLE SENT TOUT ?!\" with SENT in yellow"),
+    "T_crush_bulle": (f"Neon purple university hallway at night with blurred students. Left, big close-up: {MAN}, smug confident sideways smirk, "
+                      "looking at her. Right, big close-up: " + GIRL + ", holding books against her chest, looking back over her shoulder, blushing "
+                      "hard with a shy smile. Above her a white rounded speech pill with thick black outline that says \"100 % ♥\" in bold pink-black "
+                      f"letters. Small white sticker label \"TOI\" with a curved arrow pointing at the guy. Bottom huge text \"ELLE SENT TOUT\" with TOUT in yellow"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
