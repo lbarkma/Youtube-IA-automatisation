@@ -120,6 +120,8 @@ export function drawOverlay(O, ctx) {
     g.restore();
   }
   // gros plan papier plein écran (style TOI, 09/12) : feuille à petits carreaux, marge rouge, texte manuscrit, léger zoom
+  // 13/12 bulle de TRADUCTION (TOI « toutes les langues ») : drapeau + VO en petit + VF en gros, accrochée à la tête de celui qui parle
+  if (shot.bubble && focus) drawTransBubble(g, shot.bubble, focus, W, H, S, tShot, shot.end - shot.start);
   if (shot.paper) {
     const k = clamp(tShot / Math.max(0.5, (shot.end || 0) - (shot.start || 0) || 2)), z = 1.04 + 0.06 * k;
     g.save(); g.translate(W / 2, H / 2); g.rotate(-0.025 + 0.012 * k); g.scale(z, z); g.translate(-W / 2, -H / 2);
@@ -215,5 +217,39 @@ function drawBadge(g, b, S) {
     g.font = `900 ${fs * 1.15}px Montserrat, DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.lineWidth = fs * 0.16; g.strokeStyle = 'rgba(20,20,40,0.85)';
     let dx = b.x, dy = y - fs * 0.6 - k * fs * 0.8;
     g.strokeText(b.delta, dx, dy); g.fillStyle = neg ? '#ff5a4e' : '#7dff7a'; g.fillText(b.delta, dx, dy); g.globalAlpha = 1; g.textAlign = 'left'; }
+  g.restore();
+}
+
+
+const FLAGS = { ja: '🇯🇵', en: '🇬🇧', us: '🇺🇸', es: '🇪🇸', de: '🇩🇪', it: '🇮🇹', zh: '🇨🇳', ko: '🇰🇷', ar: '🇸🇦', ru: '🇷🇺', pt: '🇧🇷', fr: '🇫🇷', hi: '🇮🇳', tr: '🇹🇷', nl: '🇳🇱', pl: '🇵🇱', dog: '🐶', cat: '🐱', bird: '🐦', baby: '👶' };
+function drawTransBubble(g, b, focus, W, H, S, tShot, dur) {
+  const [hx, hy, hr] = focus, a = Math.min(1, Math.max(0, (tShot - (b.at ?? 0.15)) / 0.18));
+  if (a <= 0) return;
+  const pop = a < 1 ? 0.6 + 0.4 * a + 0.12 * Math.sin(a * Math.PI) : 1;
+  const vf = String(b.vf || ''), vo = String(b.vo || ''), flag = FLAGS[b.lang] || b.flag || '🌐';
+  const big = 54 * S, small = 32 * S, pad = 26 * S, maxW = W * 0.42;
+  g.save(); g.font = `900 ${big}px ${FONT}`;
+  const wrap = (txt, f) => { g.font = f; const out = []; let cur = ''; for (const w of txt.split(' ')) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; };
+  const fB = `900 ${big}px ${FONT}`, fS = `italic 600 ${small}px ${FONT}`;
+  const lB = wrap(vf, fB), lS = vo ? wrap(vo, fS) : [];
+  g.font = fB; let w = Math.max(...lB.map(l => g.measureText(l).width)); g.font = fS; if (lS.length) w = Math.max(w, ...lS.map(l => g.measureText(l).width) .map(x => x + 64 * S));
+  const bw = w + pad * 2, bh = pad * 2 + lB.length * big * 1.12 + (lS.length ? lS.length * small * 1.25 + 10 * S : 0);
+  // à côté de la tête, du côté où il y a le plus de place ; jamais hors cadre
+  const right = hx < W / 2, gap = hr * 1.1 + 20 * S;
+  let x0 = right ? hx + gap : hx - gap - bw, y0 = hy - hr * 1.4 - bh * 0.5;
+  x0 = Math.max(20 * S, Math.min(W - bw - 20 * S, x0)); y0 = Math.max(20 * S, Math.min(H - bh - 20 * S, y0));
+  const below = y0 + bh < hy, ax = Math.max(x0 + 50 * S, Math.min(x0 + bw - 50 * S, hx + (right ? -1 : 1) * bw * 0.15)), ay = below ? y0 + bh : y0;
+  const tip = [hx + (right ? 1 : -1) * hr * 0.25, below ? Math.max(y0 + bh + 40 * S, hy - hr * 0.55) : Math.min(y0 - 40 * S, hy + hr * 0.4)];
+  g.translate(ax, ay); g.scale(pop, pop); g.translate(-ax, -ay); g.globalAlpha = Math.min(1, a * 1.5);
+  // queue vers la bouche
+  g.beginPath(); g.moveTo(ax - 30 * S, ay); g.lineTo(ax + Math.max(-60 * S, Math.min(60 * S, tip[0] - ax)), below ? ay + Math.min(110 * S, Math.max(40 * S, tip[1] - ay)) : ay - Math.min(110 * S, Math.max(40 * S, ay - tip[1]))); g.lineTo(ax + 30 * S, ay); g.closePath();
+  g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 6 * S; g.strokeStyle = '#2b1f5c'; g.stroke();
+  g.beginPath(); const r = 30 * S; g.moveTo(x0 + r, y0); g.arcTo(x0 + bw, y0, x0 + bw, y0 + bh, r); g.arcTo(x0 + bw, y0 + bh, x0, y0 + bh, r); g.arcTo(x0, y0 + bh, x0, y0, r); g.arcTo(x0, y0, x0 + bw, y0, r); g.closePath();
+  g.fillStyle = '#ffffff'; g.fill(); g.stroke();
+  g.fillStyle = '#ffffff'; g.fillRect(ax - 26 * S, ay - 4 * S, 52 * S, 8 * S);   // efface le trait sous la queue
+  let y = y0 + pad; g.textAlign = 'left'; g.textBaseline = 'top';
+  if (lS.length) { g.font = `${small * 1.1}px "Noto Color Emoji", sans-serif`; g.fillText(flag, x0 + pad, y - 2 * S); g.font = fS; g.fillStyle = '#7a7690';
+    lS.forEach((l, i) => g.fillText(l, x0 + pad + 64 * S, y + i * small * 1.25)); y += lS.length * small * 1.25 + 10 * S; }
+  g.font = fB; g.fillStyle = '#1f1a3a'; lB.forEach((l, i) => g.fillText(l, x0 + pad, y + i * big * 1.12));
   g.restore();
 }

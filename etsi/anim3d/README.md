@@ -88,3 +88,4 @@ D'après le relevé plan par plan de la longue TOI « Et si tu pouvais comprendr
 - Script : `"live": {"title": "…", "viewers": [340, 48000], "comments": ["pseudo: texte", …]}` sur un temps → interface de direct par-dessus tous ses plans (compteur continu d'un plan à l'autre).
 - Script : `"show": {"schema": {"title": "Comment ça marche ?", "steps": ["👂 Tu entends", "🧠 Ton cerveau traduit"]}}` → schéma au feutre sur cahier, étapes + flèches.
 - Spec directe : plan `{"insert2d": "phone_chat" | "live" | "schema", "insert_opts": {…}}` (`"bg3d": true` pour dessiner par-dessus la 3D).
+- Script : `"translate": {"lang": "ja", "vo": "Kimi wa…", "vf": "T'es bizarre"}` sur un temps → bulle de traduction (drapeau + VO petite + VF grosse) accrochée à la tête de celui qui parle, sur ses plans (spec : plan `"bubble"`).
