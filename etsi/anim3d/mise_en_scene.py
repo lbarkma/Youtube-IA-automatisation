@@ -351,7 +351,7 @@ class Stage:
         last = s.get("camera"); j = 0
         for s in self.shots[1:]:
             cam = s.get("camera")
-            if cam not in ("auto", "dolly", "pan_left", "pan_right") or s.get("framing") in ("insert", "pov", "wide", "extreme") or s.get("paper") or s["end"] - s["start"] < 1.0:
+            if cam not in ("auto", "dolly", "pan_left", "pan_right") or s.get("framing") in ("insert", "pov", "wide", "extreme", "over_shoulder") or s.get("paper") or s["end"] - s["start"] < 1.0:
                 if cam == "auto":
                     s["camera"] = "dolly"
                 last = s["camera"]; continue
@@ -430,7 +430,18 @@ class Stage:
         bd = self.G.get("bounds") or (-99, 99, -99, 99)
         if framing == "over_shoulder" and other in self.pos:   # derrière l'épaule de celui qui écoute
             ox, oz = self.pos[other]; px, pz = -dz, dx
-            cx = min(max(ox + dx * 1.0 + px * 1.0, bd[0]), bd[1]); cz = min(max(oz + dz * 1.0 + pz * 1.0, bd[2]), bd[3])   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
+            cands = []
+            for sd in (1, -1):   # 13/12 lieu étroit (couloir) : les murs rognent le recul → on cherche une place à au moins 1,1 m de celui qui écoute, tête hors de l'axe
+                for back in (2.0, 1.6, 1.2, 0.8):
+                    for side in (1.0, 1.4, 1.8):
+                        cx = min(max(ox + dx * back + px * sd * side, bd[0]), bd[1]); cz = min(max(oz + dz * back + pz * sd * side, bd[2]), bd[3])
+                        ux, uz = x - cx, z - cz; L = math.hypot(ux, uz) or 1; ux, uz = ux / L, uz / L
+                        wx, wz = ox - cx, oz - cz; along = wx * ux + wz * uz; perp = abs(wx * uz - wz * ux)
+                        lat = perp / max(0.3, along); dl = math.hypot(wx, wz)
+                        if along <= 0.2:   # celui qui écoute doit être ENTRE la caméra et le sujet
+                            continue
+                        cands.append((lat >= 0.33 and dl >= 1.1, min(dl, 1.6) - abs(lat - 0.45), cx, cz))
+            _, _, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
         dist = {"medium": 1.6, "closeup": 1.3, "extreme": 0.95, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         high = role in self.climb or self.y.get(role, 0) > 0.3
@@ -686,6 +697,16 @@ class Stage:
                 if c.get("_cast") or not e or c.get("faces") or d < 1.3 or e not in FACE_NEXT:
                     continue
                 c["faces"] = [[0, e], [round(d * self.rng.uniform(0.45, 0.65), 2), FACE_NEXT[e]]]
+        for s in self.shots:   # 13/12 TOI : celui qui parle change de geste PENDANT sa phrase (jamais une pose tenue 2 s)
+            d = s["end"] - s["start"]; cs = s.get("chars") or []
+            if d < 1.5 or not cs or s.get("framing") in ("insert", "wide"):
+                continue
+            c = cs[s.get("focus", 0)]; act = c.get("action")
+            pool = TALK_SIT if act in TALK_SIT and self.seated.get(c["role"]) else TALK_STAND if act in TALK_STAND else None
+            if c.get("_cast") or c.get("seq") or not pool:
+                continue
+            nxt = self.rng.choice([x for x in pool if x != act])
+            c["seq"] = [[0, act], [round(d * self.rng.uniform(0.42, 0.58), 2), nxt]]
         if (self.spec or {}).get("film"):
             self.film_cameras()
         for (ta, tb, tw, to) in getattr(self, "_trans", []):
