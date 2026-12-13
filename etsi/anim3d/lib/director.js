@@ -514,8 +514,9 @@ window.render = function (t) {
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
-    for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint);
-    for (const e of built.extras || []) draw2d(e, camera, tint); }
+    const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
+    for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
+      const d = fd && c !== built.focus ? camera.position.distanceTo(headPos(c)) : 99; c.fgBlur = d < fd * 0.62 ? Math.min(12, (fd / d - 1) * 5) : 0; draw2d(c, camera, tint); } }
   if (post) {
     // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
     let fr = built.shot.framing || 'wide'; let focusD = 3;
@@ -526,7 +527,7 @@ window.render = function (t) {
     if (built.shot.focus_d) { focusD = built.shot.focus_d; fr = built.shot.dof || fr; }
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
-    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1), grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1) });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
+    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1), grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1), fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
   } else effect.render(scene, camera);
   let focusScreen = null;
   if (built.focus && !built.focus.pov) {

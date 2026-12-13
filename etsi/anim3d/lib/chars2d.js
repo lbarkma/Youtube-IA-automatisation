@@ -358,6 +358,7 @@ export function draw2d(ch, camera, tint) {
   let rel = ch.root.rotation.y - a; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
   const facing = rel > 0.3 ? 1 : rel < -0.3 ? -1 : 0;
   const P = ch.P, g = ch.cv.getContext('2d');
+  g.filter = 'none';
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, PAD * K, 0);
   if (ch.swimDraw) {   // 13/12 nageur : dessin dédié (crawl vu de côté, de face ou de dos selon la caméra), rien sous la ligne d'eau sauf le corps deviné
     const dx = camera.position.x - wp.x, dz = camera.position.z - wp.z, n = Math.hypot(dx, dz) || 1, d = ch.swimDir || 1;
@@ -385,6 +386,7 @@ export function draw2d(ch, camera, tint) {
     let reach = null;   // 12/12 main qui va à un point du monde (échange de la pièce : les mains se touchent)
     if (ch.reachNow && ch.reachNow.w > 0) { ch.card.updateWorldMatrix(true, false); const lp = ch.card.worldToLocal(new THREE.Vector3(...ch.reachNow.at));
       let dx = lp.x / SU + 300; const dy = 975 - lp.y / SU; if (mir) dx = 600 - dx; reach = { i: ch.reachNow.i, x: dx, y: dy, w: ch.reachNow.w }; }
+    if (ch.fgBlur > 0.5) g.filter = `blur(${ch.fgBlur.toFixed(1)}px)`;   // 13/12 mode film : perso au premier plan = amorce floue (TOI)
     drawTOI(g, ch.o, ch.x, P, { flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
