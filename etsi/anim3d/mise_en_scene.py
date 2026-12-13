@@ -476,6 +476,8 @@ class Stage:
         who, to = bt["who"], bt.get("to")
         if bt.get("flush"):   # 13/12 la tête de celui qui parle change de couleur pendant la réplique (« rouge tomate »)
             self.__dict__.setdefault("_flushes", []).append((a, b, bt.get("flush_who") or who, bt["flush"]))
+        if bt.get("translate"):   # 13/12 bulle de traduction (drapeau + VO petite + VF grosse) sur les plans où celui qui parle est le sujet
+            self.__dict__.setdefault("_trans", []).append((a, b, bt.get("translate_who") or who, dict(bt["translate"])))
         if bt.get("live"):   # 13/12 la scène est filmée EN DIRECT : interface de live par-dessus (spectateurs qui montent, commentaires, cœurs)
             self.__dict__.setdefault("_lives", []).append((a, b, dict(bt["live"])))
         for r, v in (bt.get("heights") or {}).items():
@@ -686,6 +688,11 @@ class Stage:
                 c["faces"] = [[0, e], [round(d * self.rng.uniform(0.45, 0.65), 2), FACE_NEXT[e]]]
         if (self.spec or {}).get("film"):
             self.film_cameras()
+        for (ta, tb, tw, to) in getattr(self, "_trans", []):
+            for s in self.shots:
+                cs = s.get("chars") or []
+                if s["start"] < tb and s["end"] > ta and cs and cs[s.get("focus", 0)]["role"] == tw and s.get("framing") != "insert":
+                    s["bubble"] = {**to, "at": round(max(0.0, ta - s["start"]) + 0.15, 2)}
         for (la, lb, lo) in getattr(self, "_lives", []):   # compteur continu d'un plan à l'autre : chaque plan reçoit sa part de la montée
             v0, v1 = lo.get("viewers", [150, 20000]); cm = lo.get("comments") or []
             for s in self.shots:
