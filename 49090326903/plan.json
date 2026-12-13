@@ -1,0 +1,12 @@
+{
+ "scenarios": [
+  "rip",
+  "tornado",
+  "blackbear",
+  "snake",
+  "quake"
+ ],
+ "seed": 3,
+ "episode": 43,
+ "concept": "survive"
+}
