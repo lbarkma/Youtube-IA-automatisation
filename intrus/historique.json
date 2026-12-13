@@ -383,6 +383,22 @@
     "apple",
     "rocket"
    ]
+  },
+  {
+   "ep": 26,
+   "date": "2026-12-13",
+   "slot": 11,
+   "seed": 26007,
+   "video_id": "qXSycZaFgoo",
+   "title": "Only 1% Reach Level 5! Find The Odd One #26",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "mushroom",
+    "clock",
+    "cat",
+    "cupcake"
+   ]
   }
  ]
 }
