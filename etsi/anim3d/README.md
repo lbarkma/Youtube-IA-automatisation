@@ -66,3 +66,25 @@ D'après la longue modèle de Bryan (chaîne TOI, « Tu as dormi pendant tous le
 - Miniatures : `scripts/thumb_toi.py` (illustration manga, 2 persos + 2 objets opposés) puis
   `scripts/thumb_toi_texte.py` (2 mots jaunes + flèche).
 Essai : 20 s de la classe de « corps 1 » (avant/après dans le dossier du projet `ifstorm/style-toi/`).
+
+## Mode « film » (13/12) : `"film": true` dans le SPEC
+
+D'après le relevé plan par plan de la longue TOI « Et si tu pouvais comprendre TOUTES les langues ? »
+(`docs/mise-en-scene-toi.md` sur main). La caméra raconte, comme dans un film d'animation.
+- Caméra (`lib/director.js`, `"camera"`) : `crane_down` / `crane_up` (grue : vue d'en haut sur tout le lieu → visage),
+  `truck_left` / `truck_right` (travelling latéral, parallaxe), `orbit_left` / `orbit_right` (arc), `push_far`
+  (avancée franche), `path` (trajet `cam_path: [{t, pos, look, fov}]`) ; `"angle": "table"` (hauteur de table), `"top"`.
+- `mise_en_scene.py` les choisit tout seul quand `spec.film` : grue sur le 1er plan de chaque lieu, puis rotation
+  arc / travelling / avancée (jamais deux fois le même de suite) ; les plans posés exprès (static, locked) restent.
+- Un sujet par plan : badge seulement sur le perso du plan (ou celui dont le compteur change), figurants sans badge.
+- Tête qui change de couleur : perso `"flush": [[t, "red"|"pink"|"pale"|"green"|"none", force]]`, mis tout seul selon
+  l'émotion (colère, gêne, peur), ou `"flush": "red"` dans une réplique du script.
+- Objets qui jouent (`lib/props_act.js`) : réplique `"show": {"act": "pour"|"spill"|"fall"|"ring", "on": rôle, "by": rôle,
+  "color", "overflow"}` → gros plan sur la table du perso `on` : bouteille tenue par la main-moufle et la manche de `by`,
+  le verre se remplit puis déborde ; tasse renversée ; objet qui tombe ; téléphone qui vibre.
+
+### Écrans plein cadre et schémas (13/12)
+- Script : `"show": {"chat": {"name": "Léa", "msgs": ["T'as vu ?", ">Quoi ?"]}}` → l'écran du téléphone en plein cadre, les messages s'écrivent (">" = toi).
+- Script : `"live": {"title": "…", "viewers": [340, 48000], "comments": ["pseudo: texte", …]}` sur un temps → interface de direct par-dessus tous ses plans (compteur continu d'un plan à l'autre).
+- Script : `"show": {"schema": {"title": "Comment ça marche ?", "steps": ["👂 Tu entends", "🧠 Ton cerveau traduit"]}}` → schéma au feutre sur cahier, étapes + flèches.
+- Spec directe : plan `{"insert2d": "phone_chat" | "live" | "schema", "insert_opts": {…}}` (`"bg3d": true` pour dessiner par-dessus la 3D).

@@ -395,6 +395,10 @@ export function drawTOI(g, o, x, P, opts) {
     g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); return;
   }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
+  if (opts.flush && opts.flush.k > 0.01) {   // 13/12 la tête change de couleur (rougit, pâlit, verdit), sous les yeux et la bouche
+    const FL = { red: [236, 70, 70], pink: [255, 120, 150], pale: [190, 210, 235], green: [150, 200, 110] }[opts.flush.c] || [236, 70, 70];
+    g.save(); g.globalAlpha = Math.min(0.85, opts.flush.k * 0.85); g.beginPath(); g.ellipse(H.cx, hc + ryH * 0.05, rxH * 0.95, ryH * 0.93, 0, 0, Math.PI * 2);
+    const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},0.55)`); g.fillStyle = gr; g.fill(); g.restore(); }
   // visage
   let F = FACES[P.expr] || FACES.neutral;
   if (P.exprPrev && P.exprK < 1) {   // 11/12 transition douce d'une expression à l'autre (paupières et sourcils glissent)

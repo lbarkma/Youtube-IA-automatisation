@@ -127,5 +127,131 @@ function coinDesk(g, W, H, k, t, o) {
   if (!b3) { const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
 }
 
-export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk };
+// ------------------------------------------------------------------ 13/12 écrans plein cadre (relevé TOI « toutes les langues »)
+// TOI montre souvent l'écran lui-même en plein cadre (conversation, jeu en ligne, direct) au lieu d'un perso qui regarde son téléphone.
+function wrapLines(g, text, maxW) {
+  const out = []; let cur = '';
+  for (const w of String(text).split(' ')) { const tryL = cur ? cur + ' ' + w : w; if (g.measureText(tryL).width > maxW && cur) { out.push(cur); cur = w; } else cur = tryL; }
+  if (cur) out.push(cur); return out;
+}
+function bokehBg(g, W, H, u, base) {
+  const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, mix(base, '#ffffff', 0.15)); gr.addColorStop(1, mix(base, '#000000', 0.35)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.save(); g.filter = `blur(${18 * u}px)`;
+  for (let i = 0; i < 14; i++) { g.globalAlpha = 0.18 + (i % 3) * 0.06; g.beginPath(); g.arc((Math.sin(i * 3.7) * 0.5 + 0.5) * W, (Math.cos(i * 2.3) * 0.5 + 0.5) * H, (60 + (i % 4) * 40) * u, 0, 7);
+    g.fillStyle = ['#ffd98a', '#ffffff', '#ffb070'][i % 3]; g.fill(); }
+  g.restore();
+}
+
+/** Conversation sur téléphone, tenu par un gant : les messages arrivent un par un (« … » avant chaque réponse de l'autre).
+ *  opts : name (contact), msgs [{me, text}] (ou "texte" = l'autre / ">texte" = moi), color (fond flou), sleeve, avatar (couleur). */
+function phoneChat(g, W, H, k, t, o) {
+  const u = H / 1080, sleeve = o.sleeve || '#2f5fe0';
+  const msgs = (o.msgs || [{ me: false, text: 'T\'es où ???' }, { me: true, text: 'J\'arrive' }]).map(m => typeof m === 'string' ? (m[0] === '>' ? { me: true, text: m.slice(1).trim() } : { me: false, text: m }) : m);
+  if (!o.bg3d) bokehBg(g, W, H, u, o.color || '#6a4a8a');
+  // léger mouvement de main + rapprochement (la caméra ne reste jamais figée)
+  const z = 1 + 0.05 * k, sw = Math.sin(t * 1.7) * 6 * u, sh = Math.cos(t * 1.3) * 4 * u;
+  g.save(); g.translate(W / 2 + sw, H / 2 + sh); g.scale(z, z); g.rotate(-0.04 + 0.02 * Math.sin(t * 0.9)); g.translate(-W / 2, -H / 2);
+  const PW = H * 0.8, PH = H * 1.3, X0 = W / 2 - PW / 2, Y0 = H * 0.04, X1 = X0 + PW, Y1 = Y0 + PH;
+  g.save(); g.filter = `blur(${26 * u}px)`; rr(g, X0 + 30 * u, Y0 + 40 * u, X1 + 30 * u, Y1 + 40 * u, 70 * u); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fill(); g.restore();
+  arm(g, u * 1.15, [X1 + 30 * u, H * 0.78], [W * 1.02, H * 1.5], sleeve, null, false);   // main DERRIÈRE le téléphone : les doigts dépassent du bord
+  rr(g, X0, Y0, X1, Y1, 70 * u); fillInk(g, '#1d1f2c', 10 * u);
+  const sx0 = X0 + 22 * u, sy0 = Y0 + 22 * u, sx1 = X1 - 22 * u, sy1 = Y1 - 22 * u;
+  g.save(); rr(g, sx0, sy0, sx1, sy1, 52 * u); g.clip();
+  g.fillStyle = '#f3f1fa'; g.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+  // en-tête : avatar + nom
+  g.fillStyle = '#ffffff'; g.fillRect(sx0, sy0, sx1 - sx0, 150 * u); g.fillStyle = '#dcd8ea'; g.fillRect(sx0, sy0 + 150 * u, sx1 - sx0, 3 * u);
+  g.beginPath(); g.arc(sx0 + 90 * u, sy0 + 92 * u, 38 * u, 0, 7); fillInk(g, o.avatar || '#f0a040', 5 * u);
+  g.fillStyle = INK; g.font = `800 ${54 * u}px DejaVu Sans, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(o.name || 'Maman', sx0 + 148 * u, sy0 + 76 * u);
+  g.fillStyle = '#3fae5a'; g.font = `600 ${30 * u}px DejaVu Sans, sans-serif`; g.fillText('en ligne', sx0 + 148 * u, sy0 + 116 * u);
+  // messages : chacun a sa fenêtre d'apparition, l'autre « écrit… » juste avant
+  const n = msgs.length, slot = 0.9 / n; g.font = `700 ${50 * u}px DejaVu Sans, sans-serif`;
+  const items = []; let y = sy0 + 200 * u;
+  msgs.forEach((m, i) => {
+    const a0 = 0.04 + i * slot, typing = !m.me ? 0.4 * slot : 0, appear = sm((k - a0 - typing) / 0.08);
+    const lines = wrapLines(g, m.text, (sx1 - sx0) * 0.7), bh = (lines.length * 62 + 40) * u, bw = Math.max(...lines.map(l => g.measureText(l).width)) + 56 * u;
+    if (k > a0 && k < a0 + typing) items.push({ typing: true, y, m });
+    if (appear > 0) items.push({ m, y, lines, bh, bw, appear });
+    if (appear > 0 || k > a0) y += (appear > 0 ? bh : 70 * u) + 22 * u;
+  });
+  const over = Math.max(0, y - (sy1 - 40 * u));   // la conversation remonte quand l'écran est plein
+  for (const it of items) {
+    const yy = it.y - over;
+    if (it.typing) { rr(g, sx0 + 30 * u, yy, sx0 + 160 * u, yy + 64 * u, 32 * u); fillInk(g, '#ffffff', 0);
+      for (let d = 0; d < 3; d++) { g.beginPath(); g.arc(sx0 + 66 * u + d * 30 * u, yy + 32 * u - Math.max(0, Math.sin(t * 9 - d)) * 8 * u, 9 * u, 0, 7); g.fillStyle = '#9a96b0'; g.fill(); } continue; }
+    const { m, lines, bh, bw, appear } = it, x0 = m.me ? sx1 - 30 * u - bw : sx0 + 30 * u;
+    g.save(); g.globalAlpha = appear; g.translate(x0 + (m.me ? bw : 0), yy + bh); g.scale(0.7 + 0.3 * appear, 0.7 + 0.3 * appear); g.translate(-(x0 + (m.me ? bw : 0)), -(yy + bh));
+    rr(g, x0, yy, x0 + bw, yy + bh, 30 * u); fillInk(g, m.me ? '#3a7ad8' : '#ffffff', 0);
+    g.fillStyle = m.me ? '#ffffff' : '#222033'; g.textAlign = 'left'; g.textBaseline = 'top';
+    lines.forEach((l, j) => g.fillText(l, x0 + 28 * u, yy + 20 * u + j * 62 * u)); g.restore();
+  }
+  g.restore();
+  g.restore();
+}
+
+/** Interface de DIRECT par-dessus le plan 3D (bg3d) : « EN DIRECT », spectateurs qui montent, commentaires qui défilent, cœurs.
+ *  opts : viewers [de, à], comments ["pseudo: texte", ...], title. */
+function liveUI(g, W, H, k, t, o) {
+  const u = H / 1080, [v0, v1] = o.viewers || [120, 25000], comments = o.comments || ['lucas_08: c\'est vrai ??', 'mimi: TROP FORT', 'kev: refais-le', 'sarah: je partage'];
+  if (!o.bg3d) bokehBg(g, W, H, u, o.color || '#3a3a5a');
+  // bandeau haut
+  rr(g, 40 * u, 36 * u, 250 * u, 96 * u, 14 * u); fillInk(g, '#e8303a', 0);
+  g.fillStyle = '#fff'; g.font = `900 ${32 * u}px DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('● EN DIRECT', 145 * u, 67 * u);
+  const v = Math.round(v0 + (v1 - v0) * sm(k * 1.1)), vs = v.toLocaleString('fr-FR').replace(/ | /g, ' ');
+  rr(g, 266 * u, 36 * u, 266 * u + (70 + vs.length * 22) * u, 96 * u, 14 * u); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fill();
+  g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText('👁 ' + vs, 284 * u, 67 * u);
+  if (o.title) { g.font = `800 ${30 * u}px DejaVu Sans, sans-serif`; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = 6 * u; g.strokeText(o.title, 44 * u, 140 * u); g.fillText(o.title, 44 * u, 140 * u); }
+  // commentaires qui montent en bas à gauche (4 visibles)
+  const s0 = Math.min(o.shown0 || 0, comments.length - 1), per = 0.9 / Math.max(1, comments.length - s0), shownN = Math.min(comments.length, s0 + Math.floor(k / per) + 1);
+  g.font = `700 ${38 * u}px DejaVu Sans, sans-serif`; g.textBaseline = 'middle';
+  for (let i = Math.max(0, shownN - 4); i < shownN; i++) {
+    const row = shownN - 1 - i, a = i < s0 ? 1 : sm((k - (i - s0) * per) / 0.06), y = H - 100 * u - row * 80 * u + (1 - a) * 30 * u;
+    const [who, ...rest] = String(comments[i]).split(':'), txt = rest.join(':').trim();
+    g.save(); g.globalAlpha = a * (row > 2 ? 0.55 : 1);
+    const w = g.measureText(who + '  ' + txt).width + 40 * u; rr(g, 40 * u, y - 32 * u, 40 * u + w, y + 32 * u, 32 * u); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fill();
+    g.fillStyle = '#ffd24a'; g.textAlign = 'left'; g.fillText(who, 60 * u, y); g.fillStyle = '#fff'; g.fillText(txt, 60 * u + g.measureText(who + '  ').width, y);
+    g.restore();
+  }
+  // cœurs qui s'envolent à droite
+  for (let i = 0; i < 9; i++) { const ph = (t * 0.55 + i / 9) % 1, x = W - 120 * u + Math.sin(ph * 6 + i) * 34 * u, y = H - 80 * u - ph * H * 0.5;
+    g.save(); g.globalAlpha = Math.min(1, (1 - ph) * 1.6); g.translate(x, y); g.scale(1 + ph * 0.4, 1 + ph * 0.4);
+    g.fillStyle = ['#ff4d6d', '#ff9f1c', '#ff5fd2'][i % 3]; g.beginPath(); g.moveTo(0, 12 * u); g.bezierCurveTo(-30 * u, -8 * u, -14 * u, -30 * u, 0, -14 * u); g.bezierCurveTo(14 * u, -30 * u, 30 * u, -8 * u, 0, 12 * u); g.fill(); g.restore(); }
+}
+
+/** Schéma dessiné plein cadre (TOI explique une idée avec un dessin simple) : cahier quadrillé, titre au feutre,
+ *  étapes qui apparaissent une par une reliées par des flèches tracées à la main. opts : title, steps ["🧠 Ton cerveau", "➡️ …"], color (feutre). */
+function schema(g, W, H, k, t, o) {
+  const u = H / 1080, steps = o.steps || ['🧠 Tu entends', '⚡ Ton cerveau traduit', '😮 Tu comprends'], col = o.color || '#d8302a';
+  const z = 1 + 0.04 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  g.fillStyle = '#fbfaf3'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(80,130,200,0.22)'; g.lineWidth = 2 * u;
+  for (let x = 0; x < W; x += 54 * u) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y < H; y += 54 * u) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = 'rgba(220,60,60,0.45)'; g.lineWidth = 4 * u; g.beginPath(); g.moveTo(170 * u, 0); g.lineTo(170 * u, H); g.stroke();
+  const hand = '"Caveat", "Comic Sans MS", cursive';
+  if (o.title) { const a = sm(k / 0.12); g.save(); g.globalAlpha = a; g.fillStyle = INK; g.font = `700 ${96 * u}px ${hand}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(o.title, W / 2, 140 * u); g.strokeStyle = col; g.lineWidth = 7 * u; g.lineCap = 'round'; const tw = g.measureText(o.title).width;
+    g.beginPath(); g.moveTo(W / 2 - tw / 2, 196 * u); for (let x = 0; x <= tw * sm((k - 0.05) / 0.12); x += 20 * u) g.lineTo(W / 2 - tw / 2 + x, 196 * u + Math.sin(x / (40 * u)) * 4 * u); g.stroke(); g.restore(); }
+  const n = steps.length, y0 = o.title ? H * 0.58 : H * 0.5, gap = (W - 340 * u) / n, per = 0.82 / n;
+  steps.forEach((st, i) => {
+    const a = sm((k - 0.12 - i * per) / (per * 0.5)), x = 240 * u + gap * (i + 0.5);
+    if (a <= 0) return;
+    const [ico, ...rest] = String(st).split(' '), label = rest.join(' ');
+    g.save(); g.globalAlpha = a; g.translate(x, y0); const pop = 0.6 + 0.4 * a + 0.06 * Math.sin(Math.min(1, a) * Math.PI); g.scale(pop, pop);
+    g.beginPath(); g.ellipse(0, -40 * u, 150 * u, 140 * u, 0, 0, 7); g.fillStyle = 'rgba(255,215,90,0.35)'; g.fill();
+    g.lineWidth = 6 * u; g.strokeStyle = INK; g.beginPath(); for (let q = 0; q <= 64; q++) { const an = q / 64 * Math.PI * 2, r = 1 + 0.03 * Math.sin(an * 5 + i); g.lineTo(Math.cos(an) * 150 * u * r, -40 * u + Math.sin(an) * 140 * u * r); } g.stroke();
+    g.font = `${150 * u}px "Noto Color Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ico, 0, -50 * u);
+    g.fillStyle = INK; g.font = `700 ${62 * u}px ${hand}`; const ls = wrapLines(g, label, gap * 0.95);
+    ls.forEach((l, j) => g.fillText(l, 0, 150 * u + j * 62 * u)); g.restore();
+    if (i < n - 1) {   // flèche tracée vers l'étape suivante
+      const b = sm((k - 0.12 - i * per - per * 0.55) / (per * 0.4)); if (b <= 0) return;
+      const xa = x + 165 * u, xb = x + gap - 165 * u, xm = xa + (xb - xa) * b;
+      g.save(); g.strokeStyle = col; g.lineWidth = 9 * u; g.lineCap = 'round'; g.beginPath(); g.moveTo(xa, y0 - 40 * u);
+      g.quadraticCurveTo((xa + xm) / 2, y0 - 90 * u * b, xm, y0 - 40 * u); g.stroke();
+      if (b > 0.95) { g.beginPath(); g.moveTo(xb - 34 * u, y0 - 70 * u); g.lineTo(xb, y0 - 40 * u); g.lineTo(xb - 38 * u, y0 - 14 * u); g.stroke(); }
+      g.restore(); }
+  });
+  g.restore();
+}
+
+export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema };
 export function drawInsert2d(g, W, H, name, k, t, opts = {}) { const f = INSERTS2D[name]; if (!f) return false; g.save(); f(g, W, H, k, t, opts); g.restore(); return true; }
