@@ -193,14 +193,12 @@ GIRL = "a cute anime girl with long wavy pink-blonde hair and a big pink bow, ov
 LAB = ('big comic label "TOI" in white letters with a curved blue arrow pointing at the guy, and big comic label "TA CRUSH" with "CRUSH" in pink '
        'letters and a curved pink arrow pointing at the girl, little yellow impact marks next to each label')
 VARIANTS = {
-    "Z_crush_piment": (f"Split-screen divided by a thick white diagonal bar. Left half, blue neon bedroom at night with a digital clock 23:47: {MAN}, "
-                       "sitting on his bed, biting into a huge red chili pepper, face red, tears, smoke from his ears, sweating. Right half, pink neon "
-                       f"bedroom with fairy lights, a neon heart and a bunny lamp: {GIRL}, sitting on her bed, breathing huge comic flames out of her "
-                       f"mouth, eyes squeezed, tears, fanning her mouth, shaking lines. Top: {LAB}"),
-    "Z_crush_douche": (f"Split-screen divided by a thick white diagonal bar. Left half, blue bathroom: {MAN} under an icy cold shower in his hoodie, "
-                       "teeth chattering, blue face, icicles, comic shiver lines. Right half, pink neon bedroom with fairy lights: "
-                       f"{GIRL}, wrapped in her blanket on her bed, frozen solid, blue lips, icicles in her hair, shivering lines, steam of cold "
-                       f"breath. Top: {LAB}"),
+    "Z_crush_brulante": (f"Split-screen divided by a thick white diagonal bar. Left half, blue-tiled bathroom full of thick white steam: {MAN}, "
+                         "seen from the shoulders up behind a frosted shower glass door, hair wet, face bright red, eyes squeezed, screaming "
+                         "\"AÏE\" because the shower water is boiling hot, red heat waves and steam everywhere. Right half, pink neon bedroom with "
+                         f"fairy lights, a neon heart and a bunny lamp: {GIRL}, sitting on her bed fully dressed, face bright red like a tomato, "
+                         "huge comic sweat drops, steam coming out of her head and ears, fanning herself with both hands, a thermometer about to "
+                         f"burst next to her, shaking lines. Top: {LAB}"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
