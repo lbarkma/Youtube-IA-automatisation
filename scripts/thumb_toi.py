@@ -278,15 +278,17 @@ STYLE = ("Copy EXACTLY the art style of the two reference images: same drawing s
 # Essai 6 (12h36 Bryan : couleurs OK mais « on n'a pas envie de cliquer ») : chez TOI le pouvoir fait GAGNER quelque chose, avec un
 # CONTRASTE chiffré en étiquettes (300 km/h / 60 km/h, 100 / 99). Ouverture de notre histoire : il a choisi 30 ans, récupère son sac
 # accroché en haut du panier de basket par Enzo, qui reste en dessous.
+# Essai 7 : AJ a le bon contraste mais on ne VOIT pas qu'il est grand (pas de repère de taille). Les deux en pied, côte à côte.
 VARIANTS = {
-    "AJ_age_30": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
+    "AK_age_30": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
                   "and the other character. Very vivid colors: deep blue sky, sun flare, sunny outdoor basketball court of a French school, "
-                  "speed lines. Left two thirds: the same white round-headed hero in his royal blue hoodie, but now a VERY TALL grown-up man (30 "
-                  "years old, long legs, broad shoulders, the hoodie too short on his arms), smug half-closed eyes and confident smirk clearly "
-                  "visible, effortlessly grabbing his brown backpack hanging at the top of the basketball hoop with one hand, without even "
-                  "jumping. Right, big close-up at the bottom: a small 13-year-old bully boy with spiky red hair and a red cap, looking up, eyes "
-                  "popping out, jaw dropped, sweat drops. Comic labels like reference 1, red text with white outline: \"30 ANS\" with a small "
-                  "arrow pointing at the hero, and \"13 ANS\" with a small arrow pointing at the bully"),
+                  "speed lines. Center-left, full body from head to sneakers: the same white round-headed hero in his royal blue hoodie, but now a "
+                  "GIANT grown-up man, twice as tall as the kid next to him, long legs, the hoodie too short on his arms and belly, smug "
+                  "half-closed eyes and confident smirk, casually grabbing his brown backpack hanging at the very top of the basketball hoop with "
+                  "one hand, his head at the height of the hoop. Right, full body standing right next to his knee: a small 13-year-old bully boy "
+                  "with spiky red hair and a red cap, whose head only reaches the hero's belt, looking up, eyes popping out, jaw dropped, sweat "
+                  "drops. Big comic labels like reference 1, bold red letters with thick white outline: \"30 ANS\" at the top with a small arrow "
+                  "pointing at the hero, and \"13 ANS\" with a small arrow pointing at the bully"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
