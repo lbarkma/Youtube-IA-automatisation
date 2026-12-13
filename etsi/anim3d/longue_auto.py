@@ -40,6 +40,9 @@ from ..voice import CHARACTER_VOICES_BY_LANG, EMOTIONS, get_voice
 from .mise_en_scene import stage
 
 FPS_MOUTH = 25
+# 13/12 voix des longues TOI, mesurées (hauteur médiane) sur les extraits ElevenLabs : TOI ≈ 210 Hz, voix d'ados
+TOI_VOICES = {"main": "jsScnYkNNda9Q1NES5nn",   # Léo, jeune homme énergique (~180 Hz), héros + narrateur
+              "G": "7pDdnNI6PhXmAp0pXFZm"}      # Noé, jeune garçon (~190 Hz)
 GAP = 0.22          # silence entre deux répliques (TOI enchaîne vite)
 LEAD = 0.35         # début de la vidéo avant la 1re réplique
 MAIN = {"narr", "narrateur", "hero", "toi", "you"}
@@ -70,8 +73,11 @@ def mouth_env(path: Path, t_len: float) -> list[int]:
 def voice_for(who: str, voices: dict, lang: str) -> tuple[str | None, str]:
     """(id ElevenLabs ou None = voix principale, clé de cache)."""
     if who in MAIN:
-        return None, "main"
+        vid = voices.get("main", TOI_VOICES["main"] if lang == "fr" else None)   # 13/12 Bryan : voix d'ados comme TOI (héros + narrateur)
+        return (vid, vid) if vid else (None, "main")
     tag = voices.get(who, "G")
+    if lang == "fr" and tag in TOI_VOICES:   # élèves : voix jeunes (Dave, trop grave, sonnait adulte)
+        return TOI_VOICES[tag], TOI_VOICES[tag]
     base, _, _emo = tag.partition(":")
     vid = CHARACTER_VOICES_BY_LANG.get(lang, CHARACTER_VOICES_BY_LANG["fr"]).get(base, tag if len(tag) > 12 else None)
     return vid, vid or "main"
