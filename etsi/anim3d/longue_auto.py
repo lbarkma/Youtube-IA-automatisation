@@ -132,7 +132,9 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                 placed.append((t, seg, ln))
             else:
                 dur = float(ln.get("dur", 2.0))
-            dur += float(ln.get("pause", 0))
+                if not ln.get("keep"):   # 13/12 mesuré sur 5 min de TOI : jamais plus de ~0,6 s sans voix → action muette courte
+                    dur = min(dur, 1.0)
+            dur += min(float(ln.get("pause", 0)), 0.35) if not ln.get("keep") else float(ln.get("pause", 0))
             if who in ("narr", "narrateur"):   # voix off : on montre le héros (ou ln["on"]) qui vit la phrase, bouche fermée
                 bt = {"who": ln.get("on", "hero"), "do": ln.get("do", "think"), "expr": ln.get("expr", "neutral")}
             else:
@@ -205,7 +207,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
         m = len(files) + 1
         ins += ["-i", str(music)]
         # 13/12 mesuré sur 5 min de TOI : pas de mélodie audible, juste un fond grave ~34 dB sous la voix (nous : ~19 dB, mélodie nette) → fond très bas et adouci
-        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,lowpass=f=900,volume=0.05[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
+        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,lowpass=f=900,volume=0.025[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
         mixes.append("[mud]")
     else:
         filt.append("[key]anullsink")
