@@ -63,14 +63,23 @@ class Episode:
     theme: str = ""
 
 
-def build(number: int, seed: int, avoid: list[str] | None = None, theme: str = "") -> Episode:
+def build(number: int, seed: int, avoid: list[str] | None = None, theme: str = "",
+          prefer_not: list[str] | None = None) -> Episode:
     """theme="noel" : les 5 niveaux utilisent les 5 objets de Noël (édition de décembre)."""
     rng = random.Random(seed)
     source = NOEL if theme == "noel" else OBJETS
     pool = [n for n in source if n not in (avoid or [])]
     if len(pool) < len(LEVELS):
         pool = list(source)
-    objs = rng.sample(pool, len(LEVELS))
+    fresh = [n for n in pool if n not in (prefer_not or [])]
+    rng.shuffle(fresh)
+    rest = [n for n in pool if n not in fresh]
+    rng.shuffle(rest)
+    k = min(len(fresh), len(LEVELS) - 2)  # au moins 2 objets repris, pour mélanger les groupes
+    objs = fresh[:k] + rest[:len(LEVELS) - k]
+    if len(objs) < len(LEVELS):
+        objs += rng.sample([n for n in pool if n not in objs], len(LEVELS) - len(objs))
+    rng.shuffle(objs)
     hue0 = rng.random()
     ep = Episode(number, seed, theme=theme)
     t = 0.0
