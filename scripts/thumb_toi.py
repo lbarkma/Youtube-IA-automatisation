@@ -220,6 +220,31 @@ VARIANTS = {
                                  "fanning herself with a hand fan, shocked open mouth, a red thermometer bursting next to her. " f"Top: {LAB}"),
 }
 
+# 13/12 10h55 Bryan : on part sur les miniatures de TOI (elles marchent mieux que celles de MrCoolBoy). Recette TOI (relevé de la chaîne) :
+# héros à grosse tête BLANCHE ronde (petits yeux noirs ronds) en sweat bleu + sac à dos, 1 perso secondaire CHOQUÉ (sueur, yeux exorbités),
+# décor de jour très coloré et ensoleillé, 1-2 objets qui racontent le pouvoir, étiquettes BD avec flèches (« IL COURT À 300 km/h » /
+# « 60 km/h »), parfois un compteur. Texte BD blanc/jaune contour noir épais, pas de côté sexy.
+STYLE = ("bright colorful cartoon YouTube thumbnail in the exact style of the French channel TOI: clean thick dark outlines, soft cel shading, "
+         "very saturated sunny colors, big exaggerated cartoon expressions, detailed sunny background, sharp focus, comic-book label boxes "
+         "with bold white or yellow letters and thick black outline, red curved arrows, family friendly")
+HERO = ("the hero: a cartoon boy with a big perfectly round WHITE head (no skin color, like a white ball), small dark round eyes, small mouth, "
+        "thick dark outlines, wearing a blue hoodie, dark jeans, white sneakers and a black backpack")
+VARIANTS = {
+    "AB_age_vieux": (f"Sunny French schoolyard full of colorful kids. Left, big close-up: {HERO}, but turned into an 80-YEAR-OLD: same round white "
+                     "head now with a big white mustache, bushy white eyebrows, round glasses and a wooden cane, still in his blue hoodie and "
+                     "backpack, smug relaxed face, holding a big red twin-bell alarm clock with a golden dial. Right, close-up: a blonde schoolgirl "
+                     "with pigtails in a red jacket, eyes popping out, jaw dropped, sweat drops, dropping her books. Top-left comic label "
+                     "\"IL A 80 ANS\" with a red arrow to the hero; top-right comic label \"13 ANS\" with a red arrow to the girl"),
+    "AC_age_bebe": (f"Bright sunny classroom with a green chalkboard. Center-left, big close-up: {HERO}, but turned into a tiny BABY: same round white "
+                    "head, pacifier in his mouth, wearing an oversized blue hoodie with the sleeves hanging, sitting on his school desk on a pile of "
+                    "books, smug face, holding a big red twin-bell alarm clock with a golden dial. Right, close-up: a teacher with a bun and round "
+                    "glasses, screaming in shock, sweat drops, dropping her coffee mug. Top comic label \"IL A 2 ANS ?!\" with a red arrow to the hero"),
+    "AD_age_reveil": (f"Sunny bedroom in the morning, sun rays. Left, big close-up: {HERO} sitting in his bed, smug confident half-smile, turning the "
+                      "golden wheel of a big red twin-bell alarm clock shooting magic sparkles; the dial shows 2, 13, 30, 80. Right, close-up: his mother "
+                      "with a hair bun and an apron, eyes huge, sweat drops, dropping a plate of toast. A small counter label at the top right "
+                      "\"ÂGE : 80\". Top-left big comic text \"QUEL ÂGE ?!\" in yellow"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
