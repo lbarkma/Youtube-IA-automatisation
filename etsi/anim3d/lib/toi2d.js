@@ -283,7 +283,7 @@ export function drawTOI(g, o, x, P, opts) {
   }
   // ---- bras (calcul) : gestes en HH depuis l'épaule
   g.save(); if (bend) { g.translate(cx, hip); g.rotate(bs * bend); g.translate(-cx, -hip); }   // haut du corps penché (au-dessus d'un bureau, vers quelqu'un)
-  const shW = (kid ? 82 : 98) * (1 - 0.72 * ba);
+  const shW = (kid ? 82 : 98) * (ba < 0.75 ? 1 - 0.42 * ba : 0.685 - (ba - 0.75) * 1.4);   // 13/12 Bryan : de 3/4 les épaules restent aussi larges que le torse (sinon un bras disparaît derrière un corps encore de face)
   const sh = (s) => [cx + s * shW + lean * 0.3 + bs * ba * 6, shoulderY + 40 - (ba > 0.3 && s === -bs ? 6 * ba : 0)];
   const ox = (s, v) => v * (s * (1 - ba) + bs * ba);   // de profil, un geste « vers l'extérieur » part vers l'avant
   const armPts = [];
@@ -302,7 +302,7 @@ export function drawTOI(g, o, x, P, opts) {
       const bend = Math.sqrt(Math.max(0, full * full - (L / 2) * (L / 2))) * 0.6;   // coude plié vers le bas quand la main est proche
       const nx = -(ty - S0[1]) / (L || 1), ny = (tx - S0[0]) / (L || 1), sg = ny >= 0 ? 1 : -1;
       const e2 = [mx + nx * bend * sg, my + ny * bend * sg]; e = [e[0] + (e2[0] - e[0]) * w, e[1] + (e2[1] - e[1]) * w]; hnd = [tx, ty]; }
-    armPts.push({ pts: [S0, e, hnd], front: ba > 0.45 ? s === bs : (ap[4] === 1 || ap[3] < 0.3), side: s, fist: ap[5] === 1, heldX: ap[6] || null, far: ba > 0.45 && s === -bs });
+    armPts.push({ pts: [S0, e, hnd], front: ba > 0.75 ? s === bs : (ap[4] === 1 || ap[3] < 0.3), side: s, fist: ap[5] === 1, heldX: ap[6] || null, far: ba > 0.75 && s === -bs });
   }
   const sleeve = jacket;
   const drawArm = (a) => {
