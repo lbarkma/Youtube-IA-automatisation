@@ -267,6 +267,20 @@ VARIANTS = {
                    "pointing at the hero"),
 }
 
+# 13/12 11h17 Bryan : AE « pas au niveau de TOI », recommencer jusqu'à la même qualité. On donne au modèle 2 VRAIES miniatures TOI comme
+# référence de style (inputs.referenceImages) : vitesse (uwikhFykXXQ) + dormi (J_uHAtkh_FI).
+REFS = ["https://i.ytimg.com/vi/uwikhFykXXQ/maxresdefault.jpg", "https://i.ytimg.com/vi/J_uHAtkh_FI/maxresdefault.jpg"]
+STYLE = ("Copy EXACTLY the art style of the two reference images: same drawing style, same white round-headed hero in the same royal blue "
+         "hoodie, same thick black outlines, same glossy saturated colors, same bright sunny lighting, same title font. No watermark")
+VARIANTS = {
+    "AF_age_ref": ("YouTube thumbnail, 16:9. A bright sunny classroom like reference image 2. Left, big: the same white round-headed hero from the "
+                   "references, same royal blue hoodie and backpack, but with a very long fluffy white beard and small round old-man glasses, "
+                   "leaning back on his chair with his sneakers on the desk, smug half-closed eyes, holding a big red twin-bell alarm clock. "
+                   "Right, big: the same blonde anime girl with glasses and red cardigan from reference image 2, pushing up her glasses, eyes "
+                   "popping, mouth open, sweat drop. Top right, huge yellow title with black outline, same font as reference 2: \"IL A 80 ANS ?!\" "
+                   "with a small curved arrow pointing at the hero"),
+}
+
 def post(key: str, tasks: list[dict]) -> dict:
     r = requests.post(API, json=tasks, timeout=240, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     data = r.json() if r.content else {}
@@ -284,6 +298,8 @@ def main() -> None:
         for name, prompt in VARIANTS.items():
             task = {"taskType": "imageInference", "taskUUID": str(uuid.uuid4()), "model": model, "positivePrompt": f"{prompt}. {STYLE}",
                     "width": w, "height": h, "numberResults": 1, "outputType": "URL", "outputFormat": "PNG"}
+            if globals().get("REFS"):
+                task["inputs"] = {"referenceImages": REFS}
             try:
                 items = post(key, [task])["data"]
             except Exception as exc:
