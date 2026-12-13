@@ -370,12 +370,12 @@ export const SETS_REAL2 = {
     model(g, 'island_tree_01', { pos: [-14, -0.4, -4], h: 8, tint: '#ffb070' }); model(g, 'island_tree_01', { pos: [-15, -0.4, 6], h: 7, tint: '#ffb070' });
     plane(g, 30, 40, pbr(firstTex(['grass', 'leafy_grass']), 30, 40, { tile: 4, tint: '#c8d8b0' }), [-22, -0.02, 0], [-Math.PI / 2, 0, 0]);
     // figurants : nageurs dans l'eau (seule la tête et les épaules dépassent), élèves sur la plage et dans les gradins
-    const extras = [[-5.6, -6.5, -1.05], [-3.9, -2.0, -1.05], [-2.2, -8.0, -1.05], [-0.4, -4.2, -1.05], [1.4, -1.0, -1.05], [-4.8, 1.8, -1.05], [0.6, 2.6, -1.05], [-2.9, 3.6, -1.05],
+    const SW = -1.1, extras = [[-5.6, -6.0, SW, 'swim'], [-3.8, -2.0, SW, 'swim'], [-2.0, -5.5, SW, 'swim'], [-0.2, -4.2, SW, 'swim'], [1.6, -1.0, SW, 'swim'], [-5.6, 1.0, SW, 'swim'], [-0.2, 1.2, SW, 'swim'], [-2.0, 0.6, SW, 'swim'],
       [bx1 + 1.0, 0.9], [bx1 + 1.5, 0.3], [bx1 + 2.6, 0.6], [bx1 + 3.0, 1.2], [bx1 + 1.2, -2.8], [bx1 + 1.7, -3.4],
       [-5.6, 6.6], [-5.0, 7.2], [-3.1, 6.4], [0.4, 9.4], [1.0, 9.9], [-1.6, 10.2],
       [w / 2 - 1.3, -1.0, 0.9], [w / 2 - 1.3, -4.5, 0.9], [w / 2 - 0.4, -2.5, 1.35], [w / 2 - 0.4, -6.0, 1.35], [w / 2 - 2.2, -5.5, 0.45]];
     return { real: true, hdri: firstHdri(['indoor_pool', 'pool', 'newman_locker_room', 'school_hall']), env: 0.7, room: { w, d, h }, sky: [],
-      slots: SLOTS_POOL, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: true, mood: 'real', exposure: 0.5,
+      slots: SLOTS_POOL, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: true, mood: 'real', exposure: 0.5, waterY: wl,
       tick: (t) => { waterTex.offset.set(Math.sin(t * 0.35) * 0.04, t * 0.03); } };
   },
 };

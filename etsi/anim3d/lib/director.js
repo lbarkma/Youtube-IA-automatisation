@@ -201,14 +201,16 @@ function buildShot(shot) {
     const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
     const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
     const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['fidget', 'write', 'fidget', 'talk', 'fidget', 'laugh', 'fidget', 'read'];   // 12/12 TOI : les élèves assis s'occupent les mains
-    info.extras.slice(0, nE).forEach(([x, z, y0], i) => {   // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins)
-      const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1 }, 40 + i); e.spec = { role: 'extra', extra: true };
-      e.base = new THREE.Vector3(x, y0 || 0, z); e.root.position.copy(e.base); e.yaw = 0; e.seated = !stand; e.action = acts[(i * 3) % acts.length];
+    info.extras.slice(0, nE).forEach(([x, z, y0, kind], i) => {   // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins), 4e = 'swim'
+      const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1, swim: kind === 'swim' }, 40 + i); e.spec = { role: 'extra', extra: true };
+      e.base = new THREE.Vector3(x, y0 || 0, z); if (kind === 'swim') { e.swimDraw = true; e.swim = { z0: z, amp: 2.2 + (i % 3) * 0.6, sp: 0.45 + (i % 4) * 0.08, ph: i * 1.7 }; e.action = 'swim';
+        const sp = new THREE.Group(); for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.045 + (k % 3) * 0.015, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 })); m.userData.k = k; m.material.userData.outlineParameters = { visible: false }; sp.add(m); }
+        sp.renderOrder = 1000; scene.add(sp); objects.push(sp); e.splash = sp; } e.root.position.copy(e.base); e.yaw = 0; e.seated = !stand; e.action = acts[(i * 3) % acts.length];
       e.root.traverse(o => { o.userData.char = true; });
       if (post) { const b = mesh2(new THREE.CircleGeometry(0.4, 24), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; e.root.add(b); }
       scene.add(e.root); objects.push(e.root); extras.push(e);
     });
-    if (stand && LOOK_TOI) extras.forEach((e, i) => {   // 13/12 figurants debout : ils se parlent par petits groupes (tournés de 3/4 vers le voisin), au lieu de tous fixer la caméra
+    if (stand && LOOK_TOI) extras.forEach((e, i) => { if (e.swim) return;   // 13/12 figurants debout : ils se parlent par petits groupes (tournés de 3/4 vers le voisin), au lieu de tous fixer la caméra
       let best = null, bd = 1.3; extras.forEach(o => { if (o === e) return; const d = Math.hypot(o.base.x - e.base.x, o.base.z - e.base.z); if (d < bd) { bd = d; best = o; } });
       if (!best) return; e.yaw = Math.max(-0.8, Math.min(0.8, 0.6 * Math.atan2(best.base.x - e.base.x, best.base.z - e.base.z)));   // jamais de dos e.root.rotation.y = e.yaw;
       if (e.action === 'idle') e.action = i % 2 ? 'talk' : 'laugh'; });
@@ -410,7 +412,16 @@ function animate(B, t) {
       const ly = chars.filter(c => isLying(c.spec.action)); const li = ly.indexOf(ch);
       ch.root.position.set(info.bed[0] + (li - (ly.length - 1) / 2) * 0.62, 0, info.bed[2] + (info.bedZ ?? 0.55)); ch.root.rotation.y = 0; }
   });
-  (B.extras || []).forEach((e, i) => pose2d(e, e.action, t + i * 0.37, { u, seated: e.seated }));
+  (B.extras || []).forEach((e, i) => {
+    if (e.swim) {   // 13/12 le nageur avance le long de sa ligne (aller-retour lent, sans téléportation), monte et descend un peu, éclabousse quand une main entre dans l'eau
+      const S2 = e.swim, q = Math.sin(t * S2.sp / S2.amp + S2.ph); e.swimDir = Math.cos(t * S2.sp / S2.amp + S2.ph) >= 0 ? 1 : -1; e.root.position.set(e.base.x, e.base.y + Math.sin(t * 5 + S2.ph) * 0.025, S2.z0 + q * S2.amp);
+      const wy = info.waterY ?? (e.base.y + 0.95), ph = (t + i * 0.37) * 5.0 + e.seed;
+      e.clipY = 975 - (wy - e.root.position.y) / (0.00216 * (e.root.scale.y || 1)) + 6;   // 13/12 ce qui est sous l'eau n'est pas dessiné (la carte a une profondeur constante, l'eau ne la cachait pas)
+      e.splash.children.forEach(m => { const k = m.userData.k, side = k < 4 ? -1 : 1, arm = side < 0 ? ph : ph + Math.PI, a = (Math.sin(arm - 0.6) + 1) / 2;   // gerbe juste après l'entrée de la main
+        const life = Math.max(0, -Math.sin(arm)) ** 0.7; m.visible = false; m.scale.setScalar(0.4 + life);   // 13/12 la mousse est dessinée avec le nageur
+        m.position.set(e.root.position.x + side * (0.32 + (k % 4) * 0.06), wy + 0.04 + life * 0.12 * ((k % 3) + 1) / 2, e.root.position.z + 0.12 + (k % 2) * 0.08); m.material.opacity = 0.85 * life; }); }
+    pose2d(e, e.action, t + i * 0.37, { u, seated: e.seated });
+    if (e.swim) e.head.position.y = ((info.waterY ?? (e.base.y + 0.95)) + 0.12 - e.root.position.y) / (e.root.scale.y || 1); });   // badge juste au-dessus du bonnet
   { const fz = shot.mood === 'frozen'; const T = fz ? shot.start + 0.6 : t, TS = fz ? 0.6 : tShot, U = fz ? 0.35 : u;   // temps figé : objets en suspens
   for (const p of items) {
     const b = p.userData.base, k = p.userData.k, pl = p.userData.place;

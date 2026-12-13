@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { Pen, bodyFront, INK, mix } from './toon2d.js';
 import { roleDef, SITTING, isLying } from './chars.js';
-import { drawTOI, extraOutfit, toiHeadY } from './toi2d.js';
+import { drawTOI, drawSwimmer, extraOutfit, toiHeadY } from './toi2d.js';
 const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI (toi2d.js)
 
 const SU = 0.00216;   // mètres par unité de dessin : 1000 unités = 2,16 m (semelles à y = 975)
@@ -66,6 +66,7 @@ function look(action, t, seed) {
     case 'tired': P.expr = 'tired'; P.headTilt = 7; P.tilt = 3; break;
     case 'think': P.expr = 'think'; P.look = 0.6; P.headTilt = 4; break;
     case 'phone': P.phone = true; P.wave = -0.35; P.expr = 'neutral'; P.look = 0.5; break;
+    case 'swim': { const ph = t * 5.0 + seed; P.tilt = Math.sin(ph) * 9; P.headTilt = Math.sin(ph) * 10; P.expr = Math.sin(ph) > 0.55 ? 'shock' : 'neutral'; break; }   // 13/12 crawl : le corps roule d'un côté à l'autre, la bouche s'ouvre pour respirer
     case 'happy': case 'laugh': P.expr = 'laugh'; break;
     case 'smile': P.expr = 'smile'; break;
     case 'wave': P.wave = 0.5 + 0.5 * Math.sin(t * 8); P.expr = 'grin'; break;
@@ -147,6 +148,10 @@ function gesture(name, t, seed) {
     case 'desk_still': return [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)];
     case 'desk_hands': case 'fidget': return fidget(t, seed);
     case 'fid_strings': case 'fid_phone': case 'fid_rub': case 'fid_chin': case 'fid_tap': case 'fid_cross': case 'fid_pen': return FIDGET[name.slice(4)](t);   // 12/12 Bryan : chez TOI les élèves assis bougent les mains (cordons, téléphone, menton, doigts qui tapotent)
+    case 'swim': {   // 13/12 Bryan : les nageurs NAGENT (crawl) : chaque bras sort de l'eau, passe au-dessus de la tête et replonge devant
+      const arm = (ph) => { const sn = Math.sin(ph), cs = Math.cos(ph); const hx = 0.22 + 0.34 * cs, hy = 0.05 - 0.95 * sn;
+        return [0.3 + 0.12 * cs, -0.1 - 0.42 * sn, hx, hy, sn > 0 ? 1 : 0]; };
+      const ph = t * 5.0 + seed; return [arm(ph), arm(ph + Math.PI)]; }
     case 'clasp': return [wob(G.clasp, t, 3, 0.01), wob(G.clasp, t + 0.5, 3, 0.01)];
     case 'present': { const seq = ['palms_low', 'chest', 'pen', 'palm'], n = seq[Math.floor(t / 0.9) % seq.length]; return [n === 'palm' ? null : wob(G[n], t, 3, 0.02), wob(G[n], t + 0.3, 3, 0.02)]; }   // prof qui explique
     case 'hold_pen': return [null, wob(G.pen, t, 2, 0.015)];
@@ -269,6 +274,9 @@ export function makeChar2d(spec, idx) {
   const role = spec.role || 'hero';
   const seed = 3 + idx * 7 + role.length * 13 + (spec.extraSeed || 0) * 101;
   const { o, x, R } = spec.extra ? { ...extraOutfit(seed), R: {} } : outfitOf(role);
+  if (spec.swim) {   // 13/12 nageur : torse nu (blanc comme la tête, style TOI), bonnet de bain coloré, pas de vêtement
+    o.jacket = '#f6f6f8'; o.hat = 'cap'; o.dress = false; x.plainTop = true; x.topStyle = undefined; x.cardigan = false; x.tie = false; x.stripe = undefined;
+    x.swimcap = true; x.cap = o.cap = ['#e03a2e', '#2a6ad8', '#f2d23a', '#3ab86a', '#f08a24', '#1a1a2a', '#e04a8a'][seed % 7]; x.longHair = x.bun = x.pigtails = x.curls = false; }
   const root = new THREE.Group(); root.name = 'char2d:' + role;
   const cv = document.createElement('canvas'); cv.width = (600 + 2 * PAD) * K; cv.height = 1000 * K;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -346,6 +354,14 @@ export function draw2d(ch, camera, tint) {
   const facing = rel > 0.3 ? 1 : rel < -0.3 ? -1 : 0;
   const P = ch.P, g = ch.cv.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, PAD * K, 0);
+  if (ch.swimDraw) {   // 13/12 nageur : dessin dédié (crawl vu de côté, de face ou de dos selon la caméra), rien sous la ligne d'eau sauf le corps deviné
+    const dx = camera.position.x - wp.x, dz = camera.position.z - wp.z, n = Math.hypot(dx, dz) || 1, d = ch.swimDir || 1;
+    const wl = (ch.clipY ?? 520) - 6;
+    drawSwimmer(g, { t: ch.t, seed: ch.seed, side: d * (-dx / n), front: d * (dz / n), wl, cap: (ch.x && ch.x.cap) || '#2a6ad8', white: !!(window.SPEC || {}).real });
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, (wl + 6) * K), ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, PAD * K, 0);
+    g.save(); g.globalAlpha = 0.2; g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(300 + d * (dx / n) * 80, wl + 48, 90 + 160 * Math.abs(dx / n), 38, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    (ch.arms || []).forEach(h => { if (h && h.hand) h.hand.visible = false; });
+    ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return; }
   if (LOOK_TOI) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
     const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying;   // spec.back : forcer la vue de dos (se retourne vers le tableau)
@@ -367,6 +383,7 @@ export function draw2d(ch, camera, tint) {
     drawTOI(g, ch.o, ch.x, P, { reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
+    if (ch.clipY != null) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, ch.clipY * K), ch.cv.width, ch.cv.height); }
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;
   }
   bodyFront(new Pen(g), ch.o, { phase: P.phase || 0, expr: P.expr, mode: P.mode, look: P.look * (facing || 1), blink: P.sleep ? 1 : blink(ch.t, ch.seed), tilt: P.tilt, headTilt: P.headTilt,

@@ -145,6 +145,7 @@ function hairFront(g, H, hc, col, style, x, seed, facing) {
   const { cx, rx, ry } = H, top = hc - ry;
   if (style === 'cap') {
     shape(g, c => { c.moveTo(cx - rx * 1.02, hc - ry * 0.2); c.bezierCurveTo(cx - rx, top - 30, cx + rx, top - 30, cx + rx * 1.02, hc - ry * 0.2); c.closePath(); }, x.cap || '#c83a3a');
+    if (x.swimcap) { stroke(g, [[cx - rx * 0.9, hc - ry * 0.24], [cx + rx * 0.9, hc - ry * 0.24]], 6, mul(x.cap || '#2a6ad8', 0.75)); return; }   // 13/12 bonnet de bain : pas de visière
     ell(g, cx + (facing || 0.35) * rx * 0.55, hc - ry * 0.22, rx * 0.72, 17, mul(x.cap || '#c83a3a', 0.8));   // visière
     return;
   }
@@ -544,4 +545,57 @@ export function drawPovHands(g, W, H, { jacket = '#3f6fb5', skin = '#f2caa8', po
       g.restore();
     }
   });
+}
+
+// 13/12 Bryan : de vrais nageurs (crawl), pas des gens debout dans l'eau.
+// Dessin dédié : tête basse avec bonnet + lunettes, dos qui affleure, bras qui sortent de l'eau l'un après l'autre
+// (coude haut, la main replonge devant la tête), battements de jambes qui moussent derrière.
+// o.side ∈ [-1,1] = part du déplacement qui va vers la droite de l'écran, o.front ∈ [-1,1] = part qui vient vers la caméra.
+export function drawSwimmer(g, { t = 0, seed = 1, side = 1, front = 0, wl = 520, cap = '#2a6ad8', white = true } = {}) {
+  const a = Math.min(1, Math.abs(side)), dir = side >= 0 ? 1 : -1, face = front > -0.15;
+  const L = 205, ph = t * 4.2 + seed, skin = white ? WHITE_HEAD : '#f2caa8';
+  const breathe = Math.max(0, Math.sin(ph)) ** 3;                    // la tête tourne pour respirer une fois par cycle
+  const lerp = (p, q) => [p[0] + (q[0] - p[0]) * a, p[1] + (q[1] - p[1]) * a];
+  // dos qui affleure
+  shape(g, c => c.ellipse(300 - dir * 60 * a, wl + 4, 80 + 70 * a, 26, 0, Math.PI, Math.PI * 2), skin, 7);
+  // bras : en récupération quand sin > 0 (hors de l'eau), sinon sous l'eau (non dessiné)
+  const arms = [0, 1].map(i => {
+    const p = ph + i * Math.PI, s = Math.sin(p); if (s <= 0) return null;
+    const th = ((p % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);          // 0..π pendant la récupération
+    const sd = i === 0 ? -1 : 1;
+    const Sside = [300 + dir * 30, wl - 4], Sfront = [300 + sd * 105, wl - 6];
+    const hSide = [Sside[0] - dir * L * Math.cos(th), wl - L * 0.85 * Math.sin(th)];
+    const hFront = [Sfront[0] + sd * (60 + 70 * Math.sin(th)) - sd * 150 * (th / Math.PI), wl - L * 0.95 * Math.sin(th)];
+    const S = lerp(Sfront, Sside), H = lerp(hFront, hSide);
+    const M = [(S[0] + H[0]) / 2, (S[1] + H[1]) / 2], up = 0.32 * L * Math.sin(th);
+    const E = [M[0] - dir * a * 0.15 * L * Math.cos(th) + sd * (1 - a) * 40, M[1] - up];   // coude haut
+    return { S, E, H, sd, th };
+  });
+  const drawArm = (A) => { if (!A) return; tube(g, [A.S, A.E, A.H], 34, skin); glove(g, A.H[0], A.H[1], A.E, A.sd, 0.95, skin, false); };
+  // tête (bonnet + lunettes), basse sur l'eau, qui roule pour respirer
+  const hx = 300 + dir * 95 * a, hy = wl - 52 - breathe * 14, rx = 104, ry = 98, rot = dir * a * (0.18 + breathe * 0.35);
+  const behind = arms.filter(A => A && (a > 0.5 ? (A.sd === -dir) : !face)), before = arms.filter(A => A && !behind.includes(A));
+  behind.forEach(drawArm);
+  g.save(); g.translate(hx, hy); g.rotate(rot);
+  ell(g, 0, 0, rx, ry, skin);
+  // bonnet : moitié haute de la tête
+  g.save(); g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.clip();
+  g.fillStyle = cap; g.fillRect(-rx - 10, -ry - 10, 2 * rx + 20, ry * (face || a > 0.4 ? 0.78 : 1.6));
+  g.restore(); ell(g, 0, 0, rx, ry, null);
+  stroke(g, [[-rx * 0.96, -ry * 0.1], [rx * 0.96, -ry * 0.1]], 5, mul(cap, 0.7));
+  if (face || a > 0.4) {   // lunettes (une seule de profil) + bouche ouverte quand il respire
+    const lens = (x) => { ell(g, x, 6, 24, 19, '#1b2f55', 6); ell(g, x - 7, 0, 6, 5, 'rgba(255,255,255,0.8)', 0); };
+    stroke(g, [[-rx, 4], [rx, 4]], 7, INK);
+    if (a > 0.6) lens(dir * rx * 0.55); else { lens(-34); lens(34); }
+    if (breathe > 0.25) ell(g, dir * a * 40, 52, 14 + 6 * breathe, 12 + 10 * breathe, '#7a2a3a', 5);
+  }
+  g.restore();
+  before.forEach(drawArm);
+  // mousse : battements derrière, gerbe à l'entrée de la main, vague d'étrave devant la tête
+  g.save(); g.fillStyle = 'rgba(255,255,255,0.92)';
+  const foam = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  for (let k = 0; k < 7; k++) { const kk = Math.sin(t * 11 + k * 1.9 + seed) * 0.5 + 0.5; foam(300 - dir * (190 + k * 22) * a + (1 - a) * (k - 3) * 26, wl - 6 - kk * 26, 10 + kk * 12); }
+  for (const A of arms) if (A && A.th > 2.4) for (let k = 0; k < 4; k++) foam(A.H[0] + (k - 1.5) * 16, wl - 8 - k % 2 * 14, 9 + (A.th - 2.4) * 14);
+  for (let k = 0; k < 4; k++) foam(hx + dir * a * (rx + 8) + (1 - a) * (k - 1.5) * 50, wl - 4 - (k % 2) * 8, 9);
+  g.restore();
 }
