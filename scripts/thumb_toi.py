@@ -273,15 +273,17 @@ REFS = ["https://i.ytimg.com/vi/uwikhFykXXQ/maxresdefault.jpg", "https://i.ytimg
 STYLE = ("Copy EXACTLY the art style of the two reference images: same drawing style, same white round-headed hero in the same royal blue "
          "hoodie, same thick black outlines, same glossy saturated colors, same bright sunny lighting, same title font. No watermark")
 # Essai 3 : AF avait le bon style mais recopiait la fille et la classe de « dormi » ; on garde le style, scène et 2e perso NOUVEAUX.
+# Essai 4 : AG au bon style mais 2e perso trop petit/loin, couleurs un peu pâles, visage du héros caché par la barbe.
 VARIANTS = {
-    "AG_age_ref": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
-                   "and the other character, do not copy them. Sunny French street in front of a school gate, motion lines. Left, big: the same "
-                   "white round-headed hero in his royal blue hoodie and backpack, but with a very long fluffy white beard flying in the wind, "
-                   "bushy white eyebrows and small round old-man glasses, zooming on a skateboard while holding a wooden cane up in the air like a "
-                   "rock star, smug half-closed eyes, a big red twin-bell alarm clock hanging from his backpack. Right, big: a mother with a brown "
-                   "bun and an orange sweater at the school gate, eyes popping out, mouth wide open, sweat drops, dropping her shopping bag with "
-                   "oranges rolling. Top, huge yellow title with black outline in the same font as the references: \"IL A 80 ANS ?!\" with a "
-                   "small curved arrow pointing at the hero"),
+    "AH_age_ref": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
+                   "and the other character. Very vivid saturated colors like the references: deep blue sky, bright sun flare, green trees, "
+                   "colorful French street in front of a school gate, speed lines. Left half, HUGE and close to the camera: the same white "
+                   "round-headed hero in his royal blue hoodie and brown backpack, smug half-closed eyes and confident smirk clearly visible, "
+                   "with a long fluffy white beard starting under his mouth and flying in the wind, bushy white eyebrows, tiny round old-man "
+                   "glasses on his nose, zooming on a skateboard, holding a wooden cane up in the air, a big red twin-bell alarm clock tied to "
+                   "his backpack. Right half, HUGE close-up filling the right side: a mother with a brown hair bun and an orange sweater, eyes "
+                   "popping out, jaw dropped, big sweat drops, dropping her shopping bag with oranges flying. Top, huge yellow title with thick "
+                   "black outline in the same font as the references: \"IL A 80 ANS ?!\" with a small curved red arrow pointing at the hero"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
