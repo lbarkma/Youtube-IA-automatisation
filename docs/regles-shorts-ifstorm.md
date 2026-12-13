@@ -51,3 +51,40 @@ Est-ce qu'on comprend l'idée ET le danger (ou le pouvoir) ? Si non, on refait l
 | Patron, petit-fils, père à 17 ans | 4 500 à 9 700 | Idée trop compliquée |
 
 Le hasard compte aussi : YouTube teste chaque Short sur quelques centaines de personnes. Une bonne idée qui a floppé peut être republiée avec un meilleur début.
+
+## Bilan du 13/12/2026 : ce qui marche, ce qui ne marche pas
+
+Chiffres Studio au 13/12 14h30 (vues, « ont continué de regarder », part moyenne de la vidéo regardée) :
+
+| Short | Vues | Ont continué | Regardé | Fait par |
+|---|---|---|---|---|
+| Et si tu entendais TON PROF penser ? | 31 500 | 75 % | 57 % | Short auto de midi |
+| Et si ta crush entendait TOUT ? | 24 100 | 80 % | 63 % | Short auto de midi |
+| QI infini, partie 1 | 22 200 | 78 % | 62 % | Fait main |
+| QI infini, partie 2 | 3 200 | 67 % | 55 % | Fait main, suite |
+| Le bus de 8h15, partie 1 | 1 900 | 64 % | 40 % | Fait main, 74 s |
+| Pause le monde (nouveau) | 1 600 | 57 % | 47 % | Fait main |
+| Vie sur pause | 1 600 | 52 % | 47 % | Short auto |
+| Maquette de ta ville | 1 400 | 66 % | 50 % | Fait main |
+| Rembobiner (13/12) | 1 100 | 62 % | 45 % | Short auto |
+
+**Le seuil : 75 % « ont continué ».** Tous les Shorts au-dessus de 20 000 vues sont à 75-80 %. Tous ceux en dessous de 70 % restent à 1-3 k. C'est le même seuil que pour Absurville.
+
+**Ce qui marche : entendre ce que pense quelqu'un que tu connais.** Pensées de tout le monde (21 k), crush (24 k), prof (31 k) : 3 sur 3.
+- Dès la 1re phrase, une AUTRE personne est là (le prof, la crush), et on entend sa pensée secrète avant 3 secondes.
+- La pensée est drôle ou gênante (« Contrôle surprise. Ils vont pleurer. », « elle sent la fraise »).
+- Tout le monde connaît ce prof et cette crush. La curiosité de savoir ce que les autres pensent tient jusqu'au bout.
+- 35 à 38 s, ton léger, fin OUI / NON.
+
+**Ce qui ne marche pas :**
+1. **Refaire un pouvoir déjà vu.** Pause (3 fois) et rembobiner (2 fois) : après le 1er, 1-2 k. Le public a déjà vu le pouvoir.
+2. **Un pouvoir montré sur un objet** (tasse, réveil) au lieu d'une personne qui réagit : 45-52 % ont continué.
+3. **Le sombre en boucle :** petite sœur en danger, mort, accident. Bus, Pause, QI P2 : tous sous 3 k.
+4. **Les suites et les Shorts longs** (bus 74 s : 40 % regardé).
+5. **La découverte lente** (maquette) : on comprend le pouvoir à 8-10 s, trop tard.
+
+**Donc, à partir du 14/12 :**
+- 2 Shorts sur 3 dans la famille « ce que les autres pensent ou cachent » (parents, meilleur ami, nouveau, coach, frère ou sœur, messages jamais envoyés, pensées écrites au-dessus des têtes…). La personne et son secret sont à l'écran avant 3 s.
+- Jamais deux fois le même pouvoir.
+- Humour et gêne d'abord. Le danger seulement s'il est lié au pouvoir dès la 1re seconde (comme le QI infini).
+- 35-45 s, pas de partie 2 tant qu'une partie 1 n'a pas dépassé 20 k.
