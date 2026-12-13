@@ -272,13 +272,16 @@ VARIANTS = {
 REFS = ["https://i.ytimg.com/vi/uwikhFykXXQ/maxresdefault.jpg", "https://i.ytimg.com/vi/J_uHAtkh_FI/maxresdefault.jpg"]
 STYLE = ("Copy EXACTLY the art style of the two reference images: same drawing style, same white round-headed hero in the same royal blue "
          "hoodie, same thick black outlines, same glossy saturated colors, same bright sunny lighting, same title font. No watermark")
+# Essai 3 : AF avait le bon style mais recopiait la fille et la classe de « dormi » ; on garde le style, scène et 2e perso NOUVEAUX.
 VARIANTS = {
-    "AF_age_ref": ("YouTube thumbnail, 16:9. A bright sunny classroom like reference image 2. Left, big: the same white round-headed hero from the "
-                   "references, same royal blue hoodie and backpack, but with a very long fluffy white beard and small round old-man glasses, "
-                   "leaning back on his chair with his sneakers on the desk, smug half-closed eyes, holding a big red twin-bell alarm clock. "
-                   "Right, big: the same blonde anime girl with glasses and red cardigan from reference image 2, pushing up her glasses, eyes "
-                   "popping, mouth open, sweat drop. Top right, huge yellow title with black outline, same font as reference 2: \"IL A 80 ANS ?!\" "
-                   "with a small curved arrow pointing at the hero"),
+    "AG_age_ref": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
+                   "and the other character, do not copy them. Sunny French street in front of a school gate, motion lines. Left, big: the same "
+                   "white round-headed hero in his royal blue hoodie and backpack, but with a very long fluffy white beard flying in the wind, "
+                   "bushy white eyebrows and small round old-man glasses, zooming on a skateboard while holding a wooden cane up in the air like a "
+                   "rock star, smug half-closed eyes, a big red twin-bell alarm clock hanging from his backpack. Right, big: a mother with a brown "
+                   "bun and an orange sweater at the school gate, eyes popping out, mouth wide open, sweat drops, dropping her shopping bag with "
+                   "oranges rolling. Top, huge yellow title with black outline in the same font as the references: \"IL A 80 ANS ?!\" with a "
+                   "small curved arrow pointing at the hero"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
