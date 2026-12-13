@@ -8,6 +8,7 @@ const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la long
 const STYLE2D = (window.SPEC || {}).char_style !== '3d'   // persos 2D dessinés par défaut (validé par Bryan le 03/12);   // persos 2D dessinés (03/12, essai style Mr omi)
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
 import { makeProp, PROPS, PROP_ALIASES } from './props.js';
+import { buildAct } from './props_act.js';
 import { buildSet, SETS, SET_ALIASES } from './sets.js';
 import { makeOverlay, drawOverlay } from './overlay.js';
 import { REAL, preloadReal, sky as realSky } from './real.js';
@@ -217,15 +218,17 @@ function buildShot(shot) {
       if (!best) return; e.yaw = Math.max(-0.8, Math.min(0.8, 0.6 * Math.atan2(best.base.x - e.base.x, best.base.z - e.base.z)));   // jamais de dos e.root.rotation.y = e.yaw;
       if (e.action === 'idle') e.action = i % 2 ? 'talk' : 'laugh'; });
   }
+  const acts = [];
   for (const pr of shot.props3d || []) {   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
     let m = null;
+    if (String(pr.kind || '').startsWith('act_')) { const a = buildAct(pr, makeProp); if (a) { a.userData.real = true; scene.add(a); objects.push(a); acts.push(a); } continue; }   // 13/12 objets qui jouent (verser, renverser, tomber, vibrer)
     if (pr.kind === 'pouch') { const [L, Wd, Hh] = pr.size || [0.22, 0.11, 0.065], r = Wd / 2;
       m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, L - Wd), 12, 32), new THREE.MeshStandardMaterial({ color: pr.color || '#5b3fc4', roughness: 0.62 }));
       m.rotation.set(0, 0, Math.PI / 2); m.scale.set(Hh / Wd, 1, 1); }   // capsule couchée, aplatie en hauteur
     else if (pr.kind === 'box') m = new THREE.Mesh(new THREE.BoxGeometry(...(pr.size || [0.2, 0.03, 0.28])), new THREE.MeshStandardMaterial({ color: pr.color || '#c8402e', roughness: 0.7 }));
     else if (pr.kind === 'cup') m = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.1, 20), new THREE.MeshStandardMaterial({ color: pr.color || '#d8dce6', roughness: 0.4, metalness: 0.3 }));
     if (!m) continue; m.position.set(...pr.pos); if (pr.rotY) m.rotation.y = pr.rotY; m.castShadow = m.receiveShadow = true; m.userData.real = true; scene.add(m); objects.push(m); }
-  built = { shot, chars, items, objects, info, focus, setGroup: group, extras };
+  built = { shot, chars, items, objects, info, focus, setGroup: group, extras, acts };
   return built;
 }
 
@@ -396,6 +399,10 @@ function animate(B, t) {
     let action = ch.action; const mv = ch.spec.move || '';
     if (Array.isArray(ch.spec.seq)) for (const [at, a] of ch.spec.seq) if (tShot >= at) action = a;   // 11/12 enchaînement de poses dans le plan [[t, action], …]
     let exprNow = null; if (Array.isArray(ch.spec.faces)) for (const [at, e] of ch.spec.faces) if (tShot >= at) exprNow = e;   // frise d'expressions [[t, expr], …]
+    // 13/12 visage qui change de couleur pendant le plan (TOI : « rouge tomate », pâlir de peur) : flush [[t, 'red'|'pale'|'green'|'none', force 0-1], …], fondu 0,6 s
+    ch.flushNow = null; if (Array.isArray(ch.spec.flush)) { let prev = { c: 'none', k: 0 }, cur = null, at0 = 0;
+      for (const [at, c, kk] of ch.spec.flush) if (tShot >= at) { prev = cur || prev; cur = { c, k: kk ?? 0.8 }; at0 = at; }
+      if (cur) { const f = clamp((tShot - at0) / 0.6); ch.flushNow = cur.c === 'none' ? (prev.c !== 'none' ? { c: prev.c, k: prev.k * (1 - f) } : null) : { c: cur.c, k: cur.k * f + (prev.c === cur.c ? prev.k * (1 - f) : 0) }; } }
     if (shot.framing === 'insert' && ch.held && !items.length && ['idle', 'talk', 'shrug', 'point'].includes(action)) action = 'phone';   // montrer l'objet tenu
     let p = ch.base.clone(); let yaw = ch.yaw;
     const W = info.small ? 1.2 : 3.2;
@@ -460,6 +467,7 @@ function animate(B, t) {
     if (p.userData.tick) p.userData.tick(T);   // objets animés (feu de camp, hélico…)
   }
   }
+  for (const a of B.acts || []) a.userData.act(shot.mood === "frozen" ? 0.6 : tShot);
   return { u, tShot };
 }
 
@@ -506,8 +514,9 @@ window.render = function (t) {
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
-    for (const ch of built.chars) if (ch.is2d) draw2d(ch, camera, tint);
-    for (const e of built.extras || []) draw2d(e, camera, tint); }
+    const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
+    for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
+      const d = fd && c !== built.focus ? camera.position.distanceTo(headPos(c)) : 99; c.fgBlur = d < fd * 0.62 ? Math.min(12, (fd / d - 1) * 5) : 0; draw2d(c, camera, tint); } }
   if (post) {
     // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
     let fr = built.shot.framing || 'wide'; let focusD = 3;
@@ -518,7 +527,7 @@ window.render = function (t) {
     if (built.shot.focus_d) { focusD = built.shot.focus_d; fr = built.shot.dof || fr; }
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
-    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1), grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1) });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
+    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1), grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1), fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
   } else effect.render(scene, camera);
   let focusScreen = null;
   if (built.focus && !built.focus.pov) {
@@ -532,7 +541,9 @@ window.render = function (t) {
     const hp = headPos(ch), s0 = hp.clone().project(camera), a = hp.clone().add(V(0, 0.30 * ch.scale, 0)).project(camera);
     if (s0.z > 1) continue;   // derrière la caméra : ne cache rien
     heads.push({ ch, x: (s0.x + 1) / 2 * RW, y: (1 - s0.y) / 2 * RH, r: Math.abs((a.y - s0.y) / 2 * RH), d: camera.position.distanceTo(hp), a }); }
-  for (const hd of heads) { const ch = hd.ch, a = hd.a; const eb = built.shot.extras_badges ?? SPEC.extras_badges, ei = (built.extras || []).indexOf(ch);
+  const FOC = built.chars[built.shot.focus || 0];
+  for (const hd of heads) { const ch = hd.ch, a = hd.a; const eb = SPEC.film ? false : (built.shot.extras_badges ?? SPEC.extras_badges), ei = (built.extras || []).indexOf(ch);
+    if (SPEC.film && built.shot.framing !== 'wide' && ch !== FOC && !(ch.spec && ch.spec.badge_to !== undefined)) continue;   // 13/12 « film » : un seul sujet par plan, badge seulement sur lui (ou sur qui voit son compteur changer)
     const b = ch.spec && (ch.spec.badge ?? (built.shot.badges || {})[ch.spec.role] ?? (ch.spec.extra && eb ? (Array.isArray(eb) ? eb[ei % eb.length] : String(Math.round(300 + ((ei * 7919 + 13) % 997) * 1.2)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) : undefined)); if (b === undefined || b === null) continue;
     const bx = (a.x + 1) / 2 * RW, by = (1 - a.y) / 2 * RH;
     // caché par un perso plus proche (tête ou corps) : pas de badge, comme chez TOI

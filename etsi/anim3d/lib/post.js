@@ -112,7 +112,7 @@ const COMP_FRAG = /* glsl */`
 #include <packing>
 uniform sampler2D tInk; uniform sampler2D tDepth; uniform sampler2D tN;
 uniform vec2 texel; uniform float cNear; uniform float cFar;
-uniform float focus; uniform float cInf; uniform float maxCoC; uniform float pxScale;
+uniform float focus; uniform float cInf; uniform float maxCoC; uniform float pxScale; uniform float fgChar;
 uniform vec3 sat; uniform vec3 tintS; uniform vec3 tintH; uniform vec2 vig; uniform float lift; uniform float contrast; uniform float amount;
 varying vec2 vUv;
 #define GOLDEN 2.39996323
@@ -123,14 +123,14 @@ float coc(float d) { return clamp(cInf * pxScale * (1.0 - focus / max(d, 1e-3)),
 void main() {
   vec3 c = texture2D(tInk, vUv).rgb;
   if (cInf > 0.25) {
-    float d0 = dist(vUv); float R = isChar(vUv) ? 0.0 : abs(coc(d0));   // les personnages restent toujours nets (retour de Bryan 03/12)
+    float d0 = dist(vUv); bool fg0 = fgChar > 0.5 && d0 < focus * 0.62; float R = (isChar(vUv) && !fg0) ? 0.0 : abs(coc(d0)) * (fg0 ? fgChar : 1.0);   // les personnages restent nets (Bryan 03/12), sauf en mode film un perso au PREMIER plan (amorce floue, comme TOI)
     if (R > 0.6) {
       vec3 acc = c; float ws = 1.0;
       for (int i = 0; i < TAPS; i++) {
         float rr = sqrt((float(i) + 0.5) / float(TAPS)) * R;
         float an = float(i) * GOLDEN;
         vec2 suv = vUv + vec2(cos(an), sin(an)) * rr * texel;
-        if (isChar(suv)) continue;   // le flou du fond ne bave pas sur les persos
+        if (isChar(suv) && !(fgChar > 0.5 && dist(suv) < focus * 0.62)) continue;   // le flou du fond ne bave pas sur les persos
         float ds = dist(suv); float rs = abs(coc(ds));
         if (ds > d0) rs = min(rs, R);
         float w = clamp(rs - rr + 0.5, 0.0, 1.0);
@@ -185,7 +185,7 @@ export function makePost(renderer, W, H) {
   const compMat = fs(COMP_FRAG, {
     tInk: { value: inkRT.texture }, tDepth: { value: nRT.depthTexture }, tN: { value: nRT.texture }, texel: { value: texel },
     cNear: { value: 0.03 }, cFar: { value: 200 },
-    focus: { value: 2 }, cInf: { value: 0 }, maxCoC: { value: 26 }, pxScale: { value: pxScale },
+    focus: { value: 2 }, cInf: { value: 0 }, fgChar: { value: 0 }, maxCoC: { value: 26 }, pxScale: { value: pxScale },
     sat: { value: new THREE.Vector3(1.0, 1.16, 1.08) }, tintS: { value: new THREE.Vector3(-0.012, -0.008, 0.05) }, tintH: { value: new THREE.Vector3(0.022, 0.01, -0.018) },
     vig: { value: new THREE.Vector2(0.14, 0.42) }, lift: { value: 0.035 }, contrast: { value: 0.18 }, amount: { value: 1 },
   });
@@ -218,7 +218,7 @@ export function makePost(renderer, W, H) {
     const u = compMat.uniforms; u.cNear.value = camera.near; u.cFar.value = camera.far;
     inkMat.uniforms.inkOn.value = opt.ink === false ? 0 : 1; inkMat.uniforms.toneOn.value = opt.tone ? 1 : 0; inkMat.uniforms.exposure.value = opt.exposure ?? 1;
     quad.material = inkMat; renderer.setRenderTarget(inkRT); renderer.render(fsScene, fsCam);
-    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0;
+    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0; u.fgChar.value = opt.fgChar || 0;
     if (!u._base) u._base = { tintH: u.tintH.value.clone(), sat: u.sat.value.clone() };   // 13/12 étalonnage propre à un lieu (recette commune) : décalage de teinte / saturation
     u.tintH.value.copy(u._base.tintH); u.sat.value.copy(u._base.sat);
     if (opt.grade) { if (opt.grade.tintH) u.tintH.value.add(new THREE.Vector3(...opt.grade.tintH)); if (opt.grade.sat) u.sat.value.multiply(new THREE.Vector3(...opt.grade.sat)); }
