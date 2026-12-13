@@ -48,7 +48,7 @@ SETS = {
     "hallway_real": {
         "near_wide": True,
         "bounds": (-1.05, 1.05, -8.7, 8.7),   # caméra jamais dans les casiers
-        "slots": {"hall_a": (-0.5, 2.0), "hall_b": (0.5, 1.6), "locker": (-1.25, 0.4), "door": (1.25, -0.8), "hall_far": (0.0, -4.5), "hall_near": (0.2, 4.2)},
+        "slots": {"hall_a": (-0.5, 2.0), "hall_b": (0.5, 1.6), "locker": (-0.95, 0.4), "door": (1.25, -0.8), "hall_far": (0.0, -4.5), "hall_near": (0.2, 4.2)},
         "seated": set(), "aisles": [-1.2, -0.4, 0.4, 1.2], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
         "wide_front": {"cam_pos": [0.9, 1.75, 6.5], "cam_look": [-0.2, 1.1, -2.0], "cam_fov": 50},
         "wide_back": {"cam_pos": [-0.9, 1.8, -7.5], "cam_look": [0.2, 1.1, 2.5], "cam_fov": 50},

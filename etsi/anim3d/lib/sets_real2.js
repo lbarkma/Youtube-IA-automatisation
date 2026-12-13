@@ -96,6 +96,7 @@ export const SETS_REAL2 = {
     // figurants : petits groupes debout le long des murs (casiers, panneaux)
     const extras = [[-1.25, -6.8], [-0.75, -6.3], [1.25, -4.2], [0.85, -3.7], [-1.3, -1.8], [1.3, 0.6], [-1.25, 3.2], [-0.8, 3.6], [1.2, 5.6], [0.2, -8.0], [-1.0, 6.8],
       [1.25, -1.7], [0.85, -2.3], [-1.3, -0.5], [-0.5, -3.0], [1.3, 3.6]];   // 12/12 plus d'élèves près de l'action (TOI : couloir plein)
+    for (const e of extras) if (e[0] < -0.95) e[0] = -0.95;   // 13/12 Bryan : têtes dans les casiers (façade à x = -1,23) → figurants devant les casiers, pas dedans
     return { real: true, hdri: firstHdri(['school_hall', 'school', 'park']), env: 0.9, room: { w, d, h }, sky: [],
       slots: SLOTS_HALL, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: true, mood: 'real', exposure: 0.85, grade: { tintH: [-0.08, -0.01, 0.08] } };   // 13/12 calé par qc_lieu.py sur TOI
   },
@@ -390,7 +391,7 @@ export const SETS_REAL2 = {
       tick: (t) => { waterTex.offset.set(Math.sin(t * 0.35) * 0.04, t * 0.03); } };
   },
 };
-export const SLOTS_HALL = { hall_a: [-0.5, 2.0], hall_b: [0.5, 1.6], locker: [-1.25, 0.4], door: [1.25, -0.8], hall_far: [0.0, -4.5], hall_near: [0.2, 4.2] };
+export const SLOTS_HALL = { hall_a: [-0.5, 2.0], hall_b: [0.5, 1.6], locker: [-0.95, 0.4], door: [1.25, -0.8], hall_far: [0.0, -4.5], hall_near: [0.2, 4.2] };
 export const SLOTS_YARD = { yard_a: [-0.6, 0.6], yard_b: [0.6, 0.3], bench: [-3.5, 1.9], yard_far: [0.0, -6.0], entrance: [0.0, -12.5], yard_c: [1.4, 1.6] };
 export const SLOTS_CAF = { caf_a: [0.0, 2.72], caf_b: [-0.8, 2.72], caf_c: [0.8, 2.72], caf_d: [0.0, 4.08], counter: [5.6, -1.0], caf_aisle: [2.1, 1.8] };
 export const SLOTS_POOL = { pool_a: [3.6, 4.2], pool_b: [4.6, 3.6], pool_edge: [3.1, 2.2], pool_front: [-1.5, 6.4], pool_block: [-2.0, -10.9], pool_bench: [4.4, 7.5] };

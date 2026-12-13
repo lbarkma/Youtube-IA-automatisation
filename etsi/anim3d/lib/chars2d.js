@@ -376,7 +376,7 @@ export function draw2d(ch, camera, tint) {
     const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     // 12/12 le CORPS tourne aussi (profil / 3/4 comme TOI), pas seulement la tête ; spec.body_turn force, spec.bend penche le haut du corps
     if ((window.SPEC || {}).debug) console.warn('DBG', ch.role, rel.toFixed(2), ch.root.rotation.y.toFixed(2));
-    let bodyTurn = ch.spec && typeof ch.spec.body_turn === 'number' ? ch.spec.body_turn : (back || ch.lying || P.mode === 'sit' ? 0 : Math.max(-1, Math.min(1, Math.sin(rel) * 1.1)));
+    let bodyTurn = ch.spec && typeof ch.spec.body_turn === 'number' ? ch.spec.body_turn : (back || ch.lying || P.mode === 'sit' ? 0 : Math.max(-1, Math.min(1, Math.sin(rel) * 1.1)) * (P.mode === 'stroll' || P.mode === 'march' ? 1 : 0.7));   // 13/12 Bryan : debout, au plus 3/4 (de vrai profil un bras passait derrière un corps qui paraît de face)
     if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; bodyTurn = -bodyTurn; }
     const bend = ch.bendNow ?? (ch.spec && ch.spec.bend) ?? P.bend ?? ((ch.R && ch.R.stoop) || 0);   // 13/12 vieux : dos voûté par défaut
     const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_desk: [null, 'coin'], desk_push: [null, null], pen_l: ['pen', null], take_desk: ['pen', null], take_coin: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
