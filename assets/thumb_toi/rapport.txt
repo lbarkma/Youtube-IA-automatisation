@@ -1,4 +1,2 @@
-bytedance:seedream@5.5 Z_crush_piment -> Z_crush_piment_bytedance_0.png (coût ?)
-bytedance:seedream@5.5 Z_crush_douche -> Z_crush_douche_bytedance_0.png (coût ?)
-google:4@3 Z_crush_piment -> Z_crush_piment_google_0.png (coût ?)
-google:4@3 Z_crush_douche -> Z_crush_douche_google_0.png (coût ?)
+bytedance:seedream@5.5 Z_crush_brulante -> Z_crush_brulante_bytedance_0.png (coût ?)
+google:4@3 Z_crush_brulante -> Z_crush_brulante_google_0.png (coût ?)
