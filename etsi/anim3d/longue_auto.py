@@ -41,7 +41,7 @@ from .mise_en_scene import stage
 
 FPS_MOUTH = 25
 # 13/12 voix des longues TOI, mesurées (hauteur médiane) sur les extraits ElevenLabs : TOI ≈ 210 Hz, voix d'ados
-TOI_VOICES = {"main": "jsScnYkNNda9Q1NES5nn",   # Léo, jeune homme énergique (~180 Hz), héros + narrateur
+TOI_VOICES = {"main": None,   # 13/12 Bryan a écouté Léo, Noé, Anatole, Jeunot, Corentin : il garde Hugo (voix principale du config) pour héros + narrateur
               "G": "7pDdnNI6PhXmAp0pXFZm"}      # Noé, jeune garçon (~190 Hz)
 GAP = 0.22          # silence entre deux répliques (TOI enchaîne vite)
 LEAD = 0.35         # début de la vidéo avant la 1re réplique
