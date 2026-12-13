@@ -274,16 +274,18 @@ STYLE = ("Copy EXACTLY the art style of the two reference images: same drawing s
          "hoodie, same thick black outlines, same glossy saturated colors, same bright sunny lighting, same title font. No watermark")
 # Essai 3 : AF avait le bon style mais recopiait la fille et la classe de « dormi » ; on garde le style, scène et 2e perso NOUVEAUX.
 # Essai 4 : AG au bon style mais 2e perso trop petit/loin, couleurs un peu pâles, visage du héros caché par la barbe.
+# Essai 5 : AH = mère au bon gros plan mais héros trop petit et décor un peu vide. Comme TOI : les DEUX persos énormes, cadrés à mi-corps.
 VARIANTS = {
-    "AH_age_ref": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
-                   "and the other character. Very vivid saturated colors like the references: deep blue sky, bright sun flare, green trees, "
-                   "colorful French street in front of a school gate, speed lines. Left half, HUGE and close to the camera: the same white "
-                   "round-headed hero in his royal blue hoodie and brown backpack, smug half-closed eyes and confident smirk clearly visible, "
-                   "with a long fluffy white beard starting under his mouth and flying in the wind, bushy white eyebrows, tiny round old-man "
-                   "glasses on his nose, zooming on a skateboard, holding a wooden cane up in the air, a big red twin-bell alarm clock tied to "
-                   "his backpack. Right half, HUGE close-up filling the right side: a mother with a brown hair bun and an orange sweater, eyes "
-                   "popping out, jaw dropped, big sweat drops, dropping her shopping bag with oranges flying. Top, huge yellow title with thick "
-                   "black outline in the same font as the references: \"IL A 80 ANS ?!\" with a small curved red arrow pointing at the hero"),
+    "AI_age_ref": ("YouTube thumbnail, 16:9. Use the references ONLY for the art style and for the white round-headed hero; invent the scene "
+                   "and the other character. Composition like reference 1: two characters both HUGE, framed from the waist up, filling the whole "
+                   "frame side by side, heads in the upper half. Very vivid colors: deep blue sky, sun flare, green trees, colorful French street "
+                   "with a school gate and parked cars, speed lines. Left half: the same white round-headed hero in his royal blue hoodie and brown "
+                   "backpack, smug half-closed eyes and confident smirk clearly visible, a long fluffy white beard starting under his mouth flying "
+                   "in the wind, bushy white eyebrows, tiny round old-man glasses, riding a skateboard (board visible at the bottom), holding a "
+                   "wooden cane up like a rock star, a big red twin-bell alarm clock tied to his backpack. Right half: a mother with a brown hair "
+                   "bun and an orange sweater, eyes popping out, jaw dropped, big sweat drops, dropping her shopping bag, oranges flying. Top, huge "
+                   "yellow title with thick black outline in the same font as the references: \"IL A 80 ANS ?!\" with a small curved red arrow "
+                   "pointing at the hero"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
