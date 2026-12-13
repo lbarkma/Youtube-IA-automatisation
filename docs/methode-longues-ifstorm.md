@@ -20,6 +20,23 @@
 - Pas de concept « coincé avec ta crush » : chez TOI ils font 0,2 à 0,5 fois la médiane (tente, menottés, ascenseur).
   Ce qui marche en ce moment, c'est un pouvoir du quotidien qu'on règle, ou une ville avec une loi absurde.
 
+### Contrôle de logique (obligatoire, 13/12, Bryan)
+
+Bryan a rejeté un concept parce qu'il n'avait aucune logique (« pourquoi tout le monde mentirait si ça coûte de
+l'argent, et pourquoi personne ne dirait la vérité ? »). Avant de garder un concept, réponds par écrit à ces 6 questions.
+Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le concept.
+
+1. **Qui est touché ?** Toi seul (objet secret) ou tout le monde (loi de la ville) ? Si c'est tout le monde,
+   la règle existe depuis toujours et la société s'y est adaptée.
+2. **Les gens réagissent-ils comme de vraies personnes ?** Si une chose coûte, on l'évite ; si une chose est
+   dangereuse, on s'en protège. Personne ne fait l'idiot juste pour que l'histoire marche.
+3. **Le monde s'est-il adapté ?** Écris 3 adaptations concrètes (chez TOI : les profs miment pour économiser l'air,
+   les maisons sont reliées par des ponts, le facteur pêche le courrier). Ces adaptations sont les gags.
+4. **Pas d'échappatoire évidente ?** Si le spectateur trouve en 2 s un moyen de contourner la règle (écrire au lieu
+   de parler, enlever la montre), la règle le bloque (le cadenas reste fermé même sans la montre) ou on change de règle.
+5. **Le coût reste réel du début à la fin ?** Le verrou ne disparaît pas quand il gêne le scénario.
+6. **Chaque scène respecte la règle ?** Relis le script scène par scène : aucune scène ne la contredit.
+
 ## 2. L'ouverture (0:00 à 0:55)
 
 1. La 1re phrase est le titre : « Et si tu pouvais… ? » ou « Dans cette ville, … ».
