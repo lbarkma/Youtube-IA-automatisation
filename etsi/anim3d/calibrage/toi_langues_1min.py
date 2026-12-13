@@ -13,7 +13,7 @@ ROLES = {
     'oma': {'top': 'cardigan', 'color': '#e8dcc0', 'inner': '#2a6a5a', 'pants': '#4a4a5a', 'hair': 'bob', 'hairColor': '#f2d27a', 'girl': True, 'acc': ['pearls']},
     'opa': {'top': 'shirt', 'color': '#d8c49a', 'pants': '#4a4a5a', 'hair': 'curly', 'hairColor': '#8a7a6a', 'glassesUp': True},
 }
-SPEC = {'empty_seats': [[0.46, 0], [0.46, 2.58], [0.94, 2.58], [1.42, 2.58], [0.46, 3.44], [0.94, 3.44], [1.42, 3.44]], 'real': True, 'exposure': 1.1, 'skin': 'beige', 'roles': ROLES, 'film': True, 'W': 1920, 'H': 1080, 'engine': '3d', 'look': 'toi',
+SPEC = {'empty_seats': [[0.46, 0], [0.46, 1.72], [0.46, 2.58], [0.94, 2.58], [1.42, 2.58], [0.46, 3.44], [0.94, 3.44], [1.42, 3.44]], 'real': True, 'exposure': 1.1, 'skin': 'beige', 'roles': ROLES, 'film': True, 'W': 1920, 'H': 1080, 'engine': '3d', 'look': 'toi',
         'captions': False, 'hide_title': True, 'lang': 'fr', 'grade': {'tintH': [0.02, 0.01, -0.02], 'sat': [1.0, 1.08, 1.04]}}
 
 HERO = lambda act='clasp', expr='smug', **k: {'role': 'hero', 'pos': 'hero_seat', 'action': act, 'expr': expr, **k}
