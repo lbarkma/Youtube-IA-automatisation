@@ -298,7 +298,7 @@ class Stage:
             self._open_state = (dict(self.pos), dict(self.seated), dict(self.y))
         self.shots.append(s)
 
-    DESK = {"classroom_real": (0.52, 0.765), "cafeteria_real": (0.42, 0.75)}   # table devant un perso assis : (décalage vers l'avant, hauteur du plateau)
+    DESK = {"classroom_real": (0.52, 0.765), "cafeteria_real": (0.42, 0.765)}   # table devant un perso assis : (décalage vers l'avant, hauteur du plateau)
 
     def act_insert(self, s0, s1, who, show):
         on = show.get("on") or who
@@ -308,15 +308,21 @@ class Stage:
         if not self.seated.get(on):
             ty = 0.76
         px, pz = round(x + (0.08 if dz > 0 else -0.08) + (0.2 if show["act"] == "spill" else 0), 3), round(z + dz, 3)
+        if self.set_key == "cafeteria_real":
+            # plateaux tous les 0,7 m (larges de 0,42) : on pose l'objet dans l'espace libre le plus proche, sinon il est caché par l'assiette
+            tx = min((-4.2, 0.0, 4.2), key=lambda c: abs(c - x))
+            px = round(tx + min((-1.4, -0.7, 0.0, 0.7, 1.4), key=lambda g: abs(tx + g - (x + 0.2))), 3)
         sg = 1 if dz > 0 else -1
         role = (self.spec.get("roles") or {}).get(show.get("by") or who) or {}
         pr = {"kind": "act_" + show["act"], "pos": [px, ty, pz], "color": show.get("color"), "overflow": show.get("overflow", True),
               "sleeve": show.get("sleeve") or role.get("color") or "#2f5fe0", "name": show.get("name"), "at": show.get("at", 0.15)}
         pr = {k: v for k, v in pr.items() if v is not None}
-        far = 0.5 if show["act"] in ("pour",) else 0.42
+        pour = show["act"] == "pour"
+        far = 0.5 if pour else 0.38   # renversé : vue plongeante, la flaque remplit l'image
         self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.3,
-                 cam_pos=[round(px + 0.22, 3), round(ty + (0.2 if show["act"] == "pour" else 0.26), 3), round(pz + sg * far, 3)],
-                 cam_look=[px - 0.03, round(ty + (0.17 if show["act"] == "pour" else 0.02), 3), pz], cam_fov=46 if show["act"] == "pour" else 40, near_cull=0.25)
+                 cam_pos=[round(px + (0.22 if pour else 0.2), 3), round(ty + (0.2 if pour else 0.4), 3), round(pz + sg * far, 3)],
+                 cam_look=[round(px - 0.03 if pour else px - 0.02, 3), round(ty + (0.17 if pour else 0.005), 3), round(pz if pour else pz - sg * 0.02, 3)],
+                 cam_fov=46 if pour else 42, near_cull=0.25)
 
     FILM_MOVES = ["orbit_left", "truck_right", "dolly", "push_far", "orbit_right", "truck_left", "dolly", "orbit_left", "push_far", "truck_right"]
 
@@ -345,7 +351,7 @@ class Stage:
         last = s.get("camera"); j = 0
         for s in self.shots[1:]:
             cam = s.get("camera")
-            if cam not in ("auto", "dolly", "pan_left", "pan_right") or s.get("framing") in ("insert", "pov", "wide") or s.get("paper") or s["end"] - s["start"] < 1.0:
+            if cam not in ("auto", "dolly", "pan_left", "pan_right") or s.get("framing") in ("insert", "pov", "wide", "extreme") or s.get("paper") or s["end"] - s["start"] < 1.0:
                 if cam == "auto":
                     s["camera"] = "dolly"
                 last = s["camera"]; continue
@@ -470,6 +476,8 @@ class Stage:
         who, to = bt["who"], bt.get("to")
         if bt.get("flush"):   # 13/12 la tête de celui qui parle change de couleur pendant la réplique (« rouge tomate »)
             self.__dict__.setdefault("_flushes", []).append((a, b, bt.get("flush_who") or who, bt["flush"]))
+        if bt.get("live"):   # 13/12 la scène est filmée EN DIRECT : interface de live par-dessus (spectateurs qui montent, commentaires, cœurs)
+            self.__dict__.setdefault("_lives", []).append((a, b, dict(bt["live"])))
         for r, v in (bt.get("heights") or {}).items():
             self.y[r] = float(v)
         for r, (y0, y1) in (bt.get("climb") or {}).items():
@@ -607,6 +615,13 @@ class Stage:
             if show and i == 1:
                 if isinstance(show, dict) and show.get("paper"):
                     self.add(s0, s1, "insert", [], paper=show["paper"], camera="zoom_in")
+                elif isinstance(show, dict) and show.get("chat"):   # 13/12 l'ÉCRAN du téléphone en plein cadre (conversation qui s'écrit)
+                    c = show["chat"]; role = (self.spec.get("roles") or {}).get(who) or {}
+                    self.add(s0, s1, "insert", [], camera="static", insert2d="phone_chat", sleeve=role.get("color") or "#2f5fe0",
+                             insert_opts={"name": c.get("name", "Maman"), "msgs": c.get("msgs", []), "avatar": c.get("avatar")}, insert_color=c.get("bg", "#6a4a8a"))
+                elif isinstance(show, dict) and show.get("schema"):   # 13/12 schéma dessiné plein cadre (étapes + flèches)
+                    c = show["schema"]
+                    self.add(s0, s1, "insert", [], camera="static", insert2d="schema", insert_opts={"title": c.get("title"), "steps": c.get("steps", []), "color": c.get("color")})
                 elif isinstance(show, dict) and show.get("act"):   # 13/12 objet qui JOUE en gros plan sur la table (verser / déborder, renverser, tomber, vibrer)
                     self.act_insert(s0, s1, who, show)
                 else:   # objet tenu, levé près du visage
@@ -671,6 +686,15 @@ class Stage:
                 c["faces"] = [[0, e], [round(d * self.rng.uniform(0.45, 0.65), 2), FACE_NEXT[e]]]
         if (self.spec or {}).get("film"):
             self.film_cameras()
+        for (la, lb, lo) in getattr(self, "_lives", []):   # compteur continu d'un plan à l'autre : chaque plan reçoit sa part de la montée
+            v0, v1 = lo.get("viewers", [150, 20000]); cm = lo.get("comments") or []
+            for s in self.shots:
+                if s["start"] < lb and s["end"] > la and not s.get("insert2d") and not s.get("paper") and s.get("framing") != "insert":
+                    f0, f1 = max(0.0, (s["start"] - la) / (lb - la)), min(1.0, (s["end"] - la) / (lb - la))
+                    n0, n1 = int(f0 * len(cm)), max(int(f0 * len(cm)) + 1, int(round(f1 * len(cm))))
+                    s["insert2d"] = "live"
+                    s["insert_opts"] = {**{k: v for k, v in lo.items() if k not in ("viewers", "comments")}, "bg3d": True,
+                                        "viewers": [round(v0 + (v1 - v0) * f0), round(v0 + (v1 - v0) * f1)], "comments": cm[max(0, n0 - 3):n1] or cm[-4:], "shown0": n0 - max(0, n0 - 3)}
         for s in self.shots:   # angle None = laisser le moteur choisir
             if s.get("angle") is None:
                 s.pop("angle", None)

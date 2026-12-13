@@ -82,3 +82,9 @@ D'après le relevé plan par plan de la longue TOI « Et si tu pouvais comprendr
 - Objets qui jouent (`lib/props_act.js`) : réplique `"show": {"act": "pour"|"spill"|"fall"|"ring", "on": rôle, "by": rôle,
   "color", "overflow"}` → gros plan sur la table du perso `on` : bouteille tenue par la main-moufle et la manche de `by`,
   le verre se remplit puis déborde ; tasse renversée ; objet qui tombe ; téléphone qui vibre.
+
+### Écrans plein cadre et schémas (13/12)
+- Script : `"show": {"chat": {"name": "Léa", "msgs": ["T'as vu ?", ">Quoi ?"]}}` → l'écran du téléphone en plein cadre, les messages s'écrivent (">" = toi).
+- Script : `"live": {"title": "…", "viewers": [340, 48000], "comments": ["pseudo: texte", …]}` sur un temps → interface de direct par-dessus tous ses plans (compteur continu d'un plan à l'autre).
+- Script : `"show": {"schema": {"title": "Comment ça marche ?", "steps": ["👂 Tu entends", "🧠 Ton cerveau traduit"]}}` → schéma au feutre sur cahier, étapes + flèches.
+- Spec directe : plan `{"insert2d": "phone_chat" | "live" | "schema", "insert_opts": {…}}` (`"bg3d": true` pour dessiner par-dessus la 3D).
