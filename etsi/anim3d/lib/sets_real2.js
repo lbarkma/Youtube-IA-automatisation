@@ -238,13 +238,136 @@ export const SETS_REAL2 = {
     return { real: true, hdri: firstHdri(['residential_garden', 'pretoria_gardens', 'hotel_room']), env: 0.85, room: { w, d, h }, sky: [],
       slots: SLOTS_ROOM, seated: { desk_chair: true }, faceOpp: {}, seatY: 0.47, surfaceY: 0.75, extras: [], interior: true, mood: 'real' };
   },
+
+  // ------------------------------------------------------------------ 13/12 piscine couverte (bassin carrelé, lignes d'eau, plongeoirs, gradins, baies vitrées)
+  // 1er lieu fait avec la « recette commune » (voir RECETTE_LIEU plus bas) et validé par qc_lieu.py.
+  pool_real(g) {
+    const w = 16, d = 24, h = 6.5, bx0 = -6.5, bx1 = 2.5, bz0 = -10, bz1 = 5, depth = 1.8, wl = -0.12;   // bassin x∈[bx0,bx1], z∈[bz0,bz1]
+    const tilesW = firstTex(['square_tiled_wall', 'rounded_square_tiled_wall', 'interior_tiles', 'marble_mosaic_tiles', 'long_white_tiles', 'floor_tiles_04']);
+    const deckT = firstTex(['tiled_floor_001', 'floor_tiles_04', 'floor_tiles_02', 'concrete_tiles']);
+    // carrelages propres dessinés (les textures Poly Haven de carrelage sont brunes / usées) : petits carreaux à joints, léger grain
+    const tileTex = (base, joint, n, W, H, seed) => canvasTex(256, 256, (c, W2, H2) => { const r = rng(seed); c.fillStyle = base; c.fillRect(0, 0, W2, H2);
+      const s2 = W2 / n; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { c.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,20,40'},${0.03 + r() * 0.05})`; c.fillRect(a * s2, b * s2, s2, s2); }
+      c.strokeStyle = joint; c.lineWidth = 2; for (let k = 0; k <= n; k++) { c.beginPath(); c.moveTo(k * s2, 0); c.lineTo(k * s2, H2); c.stroke(); c.beginPath(); c.moveTo(0, k * s2); c.lineTo(W2, k * s2); c.stroke(); } }, [W, H]);
+    const tileM = (base, joint, n, W, H, seed, rough = 0.25) => { const m = new THREE.MeshStandardMaterial({ map: tileTex(base, joint, n, W, H, seed), roughness: rough, metalness: 0.0 }); m.userData.outlineParameters = { visible: false }; return m; };
+    const deckM = (W, D) => tileM('#c4c9ca', '#9aa3a6', 4, W / 1.0, D / 1.0, 3, 0.45);
+    // plage autour du bassin (4 bandes) + rebord blanc arrondi
+    for (const [x0, x1, z0, z1] of [[-w / 2, w / 2, bz1, d / 2], [-w / 2, w / 2, -d / 2, bz0], [-w / 2, bx0, bz0, bz1], [bx1, w / 2, bz0, bz1]])
+      plane(g, x1 - x0, z1 - z0, deckM(x1 - x0, z1 - z0), [(x0 + x1) / 2, 0, (z0 + z1) / 2], [-Math.PI / 2, 0, 0]);
+    const BW = bx1 - bx0, BD = bz1 - bz0;
+    for (const [x, z, ww, dd] of [[(bx0 + bx1) / 2, bz1 + 0.15, BW + 0.6, 0.3], [(bx0 + bx1) / 2, bz0 - 0.15, BW + 0.6, 0.3], [bx0 - 0.15, (bz0 + bz1) / 2, 0.3, BD], [bx1 + 0.15, (bz0 + bz1) / 2, 0.3, BD]])
+      boxR(g, ww, 0.06, dd, plain('#f4f4f0', 0.3), [x, 0.03, z]);
+    // goulotte (grille) le long du bord
+    const grate = std(canvasTex(256, 32, (c, W2, H2) => { c.fillStyle = '#d8dcde'; c.fillRect(0, 0, W2, H2); c.fillStyle = '#7a8a94'; for (let i = 0; i < 32; i++) c.fillRect(i * 8 + 2, 4, 4, H2 - 8); }, [BW / 0.8, 1]), 0.4);
+    plane(g, BW, 0.18, grate, [(bx0 + bx1) / 2, 0.065, bz1 + 0.42], [-Math.PI / 2, 0, 0]);
+    // cuve carrelée bleu clair (fond + 4 parois) + lignes de nage foncées au fond
+    const wallT = (W, H) => tileM('#5fc0e8', '#c8ecf8', 8, W / 1.0, H / 1.0, 4, 0.15);
+    plane(g, BW, BD, wallT(BW, BD), [(bx0 + bx1) / 2, -depth, (bz0 + bz1) / 2], [-Math.PI / 2, 0, 0]);
+    plane(g, BW, depth, wallT(BW, depth), [(bx0 + bx1) / 2, -depth / 2, bz0], [0, 0, 0]);
+    plane(g, BW, depth, wallT(BW, depth), [(bx0 + bx1) / 2, -depth / 2, bz1], [0, Math.PI, 0]);
+    plane(g, BD, depth, wallT(BD, depth), [bx0, -depth / 2, (bz0 + bz1) / 2], [0, Math.PI / 2, 0]);
+    plane(g, BD, depth, wallT(BD, depth), [bx1, -depth / 2, (bz0 + bz1) / 2], [0, -Math.PI / 2, 0]);
+    const nL = 5, lane = BW / nL;
+    for (let i = 0; i < nL; i++) { const x = bx0 + lane * (i + 0.5);
+      plane(g, 0.22, BD - 2, plain('#1c3a7a', 0.4), [x, -depth + 0.004, (bz0 + bz1) / 2], [-Math.PI / 2, 0, 0]);
+      for (const z of [bz0 + 1.2, bz1 - 1.2]) plane(g, 0.9, 0.22, plain('#1c3a7a', 0.4), [x, -depth + 0.004, z], [-Math.PI / 2, 0, 0]); }
+    // lignes d'eau : flotteurs rouges / blancs / bleus
+    const fl = new THREE.SphereGeometry(0.07, 10, 8);
+    for (let i = 1; i < nL; i++) { const x = bx0 + lane * i;
+      for (let k = 0; k < BD / 0.16; k++) { const z = bz0 + 0.08 + k * 0.16, edge = k < 30 || k > BD / 0.16 - 30;
+        const m = new THREE.Mesh(fl, plain(edge ? '#e03a2e' : (Math.floor(k / 6) % 2 ? '#2a5ad8' : '#f4f4f4'), 0.35)); m.scale.set(1, 0.8, 1.1); m.position.set(x, wl + 0.03, z); m.castShadow = true; m.userData.real = true; g.add(m); } }
+    // eau : surface brillante, transparente, ondes et reflets de caustiques qui bougent
+    const waterTex = canvasTex(512, 512, (c, W2, H2) => { const r = rng(5); c.fillStyle = '#2aa6d8'; c.fillRect(0, 0, W2, H2);
+      c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 3; for (let i = 0; i < 160; i++) { const x = r() * W2, y = r() * H2, R = 10 + r() * 34; c.beginPath(); c.ellipse(x, y, R, R * (0.35 + r() * 0.3), r() * 3, 0, Math.PI * (0.6 + r())); c.stroke(); } }, [BW / 3, BD / 3]);
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), new THREE.MeshStandardMaterial({ map: waterTex, color: '#5ccbf0', transparent: true, opacity: 0.9, roughness: 0.05, metalness: 0.2, envMapIntensity: 1.2 }));   // assez opaque : on ne voit pas les jambes des nageurs
+    water.renderOrder = 999; water.material.userData.outlineParameters = { visible: false }; water.rotation.x = -Math.PI / 2; water.position.set((bx0 + bx1) / 2, wl, (bz0 + bz1) / 2); water.userData.real = true; g.add(water);
+    // fanions de dos crawlé tendus au-dessus du bassin (couleur + détail, comme toutes les piscines)
+    for (const z of [bz0 + 5, bz1 - 5]) { const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, BW + 1.2, 6), plain('#f4f4f4', 0.5)); cord.rotation.z = Math.PI / 2; cord.position.set((bx0 + bx1) / 2, 1.9, z); g.add(cord);
+      for (const sx of [bx0 - 0.6, bx1 + 0.6]) boxR(g, 0.05, 1.95, 0.05, plain('#f4f4f4', 0.4), [sx, 0.975, z]);
+      for (let k = 0; k < Math.floor(BW / 0.3); k++) { const tri = new THREE.Shape(); tri.moveTo(-0.12, 0); tri.lineTo(0.12, 0); tri.lineTo(0, -0.26); tri.closePath();
+        const f = new THREE.Mesh(new THREE.ShapeGeometry(tri), new THREE.MeshStandardMaterial({ color: ['#e03a2e', '#f2d23a', '#2a6ad8', '#3ab86a', '#f4f4f4'][k % 5], roughness: 0.6, side: THREE.DoubleSide }));
+        f.material.userData.outlineParameters = { visible: false }; f.position.set(bx0 + 0.15 + k * 0.3, 1.89, z); f.castShadow = true; f.userData.real = true; g.add(f); } }
+    // échelles chromées + plots de départ numérotés + plongeoir
+    const chrome = plain('#e4e8ec', 0.15, 1.0);
+    for (const [x, z] of [[bx1 - 0.6, bz1], [bx0 + 0.6, bz1], [bx1 - 0.6, bz0]]) { const s2 = z === bz1 ? -1 : 1;
+      for (const dx of [-0.25, 0.25]) { const t1 = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.025, 8, 20, Math.PI), chrome); t1.position.set(x + dx, 0.05, z + s2 * 0.0); t1.rotation.y = Math.PI / 2; t1.castShadow = true; g.add(t1);
+        boxR(g, 0.05, 1.6, 0.05, chrome, [x + dx, -0.75, z + s2 * 0.17]); }
+      for (let k = 0; k < 3; k++) boxR(g, 0.5, 0.03, 0.1, chrome, [x, -0.35 - k * 0.4, z + s2 * 0.12]); }
+    for (let i = 0; i < nL; i++) { const x = bx0 + lane * (i + 0.5), blk = new THREE.Group(); blk.position.set(x, 0, bz0 - 0.3); g.add(blk);
+      boxR(blk, 0.55, 0.7, 0.6, plain('#f2f2f0', 0.4), [0, 0.35, 0]); boxR(blk, 0.6, 0.05, 0.7, plain('#2a5ad8', 0.6), [0, 0.72, 0.03], [-0.17, 0, 0]);
+      plane(blk, 0.3, 0.3, std(canvasTex(64, 64, (c, W2, H2) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W2, H2); c.fillStyle = '#1a2a6a'; c.font = 'bold 48px sans-serif'; c.textAlign = 'center'; c.fillText(String(i + 1), W2 / 2, 50); }), 0.5), [0, 0.4, 0.305]); }
+    { const dv = new THREE.Group(); dv.position.set(bx0 + 1.4, 0, bz0 - 0.6); g.add(dv);
+      boxR(dv, 0.8, 1.2, 0.8, plain('#d8dde2', 0.4), [0, 0.6, -0.6]); boxR(dv, 0.5, 0.06, 3.2, plain('#2a6ad8', 0.5), [0, 1.22, 0.8]);
+      for (const dx of [-0.3, 0.3]) boxR(dv, 0.04, 1.0, 0.04, chrome, [dx, 1.7, -0.3]); }
+    // murs : carrelage blanc jusqu'à 2,4 m, enduit au-dessus ; baies vitrées sur le côté gauche (lumière du jour)
+    const plaster = firstTex(['painted_plaster_wall', 'white_plaster', 'plaster']);
+    const wallUp = (W, H) => pbr(plaster, W, H, { tile: 2.5, tint: '#6c9cc4', nor: 0.5 }), wallTile = (W) => tileM('#e2e8e6', '#aeb8b8', 5, W / 1.0, 2.4, 6, 0.2);
+    const left = new THREE.Group(); left.position.set(-w / 2, 0, 0); left.rotation.y = Math.PI / 2; g.add(left);
+    const WIN = [-8, -3.5, 1, 5.5].map(x => ({ x, y: 1.0, w: 3.6, h: 4.6 }));
+    wallWithHoles(left, d, h, wallUp(d, h), WIN, [0, 0, 0], 0);
+    for (const o of WIN) { for (const [x, y, ww, hh] of [[o.x, o.y, o.w + 0.1, 0.1], [o.x, o.y + o.h, o.w + 0.1, 0.1], [o.x - o.w / 2, o.y + o.h / 2, 0.1, o.h], [o.x + o.w / 2, o.y + o.h / 2, 0.1, o.h], [o.x, o.y + o.h / 2, 0.06, o.h], [o.x, o.y + o.h * 0.5, o.w, 0.06]]) boxR(left, ww, hh, 0.12, plain('#dfe3e6', 0.4, 0.4), [x, y, 0]); }
+    const back = new THREE.Group(); back.position.set(0, 0, -d / 2); g.add(back);
+    plane(back, w, h - 2.4, wallUp(w, h - 2.4), [0, 2.4 + (h - 2.4) / 2, 0]); plane(back, w, 2.4, wallTile(w), [0, 1.2, 0.005]);
+    plane(g, d, h - 2.4, wallUp(d, h - 2.4), [w / 2, 2.4 + (h - 2.4) / 2, 0], [0, -Math.PI / 2, 0]); plane(g, d, 2.4, wallTile(d), [w / 2 - 0.005, 1.2, 0], [0, -Math.PI / 2, 0]);
+    plane(g, w, h, wallUp(w, h), [0, h / 2, d / 2], [0, Math.PI, 0]);
+    // frise bleue + grande horloge + tableau des records + panneaux de consignes
+    for (const [grp, W2] of [[back, w]]) boxR(grp, W2, 0.12, 0.02, plain('#2a6ad8', 0.5), [0, 2.46, 0.01]);
+    boxR(g, 0.02, 0.12, d, plain('#2a6ad8', 0.5), [w / 2 - 0.01, 2.46, 0]);
+    model(g, 'wall_clock', { pos: [-1.5, 3.6, -d / 2 + 0.04], h: 0.9 });
+    plane(back, 3.2, 1.3, std(canvasTex(640, 260, (c, W2, H2) => { c.fillStyle = '#10202e'; c.fillRect(0, 0, W2, H2); c.fillStyle = '#ffd23a'; c.font = 'bold 40px sans-serif'; c.textAlign = 'center'; c.fillText('RECORDS DU CLUB', W2 / 2, 48);
+      c.fillStyle = '#e8f0f4'; c.font = '28px monospace'; ['50 m NL    24.81', '100 m NL   54.30', '100 m DOS  1:01.7', '200 m 4N   2:15.2'].forEach((t, i) => c.fillText(t, W2 / 2, 100 + i * 40)); }), 0.5), [3.6, 3.7, 0.01]);
+    const sign = (txt, col) => std(canvasTex(300, 400, (c, W2, H2) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W2, H2); c.fillStyle = col; c.fillRect(0, 0, W2, 90); c.fillStyle = '#fff'; c.font = 'bold 44px sans-serif'; c.textAlign = 'center'; c.fillText(txt, W2 / 2, 62);
+      c.fillStyle = '#333'; for (let i = 0; i < 7; i++) c.fillRect(30, 130 + i * 34, (W2 - 60) * (0.55 + (i * 37 % 40) / 100), 12); }), 0.6);
+    plane(g, 0.75, 1.0, sign('INTERDIT', '#d8382a'), [w / 2 - 0.012, 1.7, -4], [0, -Math.PI / 2, 0]); plane(g, 0.75, 1.0, sign('DOUCHE', '#2a6ad8'), [w / 2 - 0.012, 1.7, 2.5], [0, -Math.PI / 2, 0]);
+    plane(back, 0.75, 1.0, sign('PROFONDEUR 1,80 m', '#2a6ad8'), [-4.5, 1.7, 0.012]);
+    // gradins (côté droit) + bancs + chaise du maître-nageur + bouées, frites, planches, serviettes
+    for (let k = 0; k < 4; k++) { boxR(g, 0.9, 0.45, 9, plain('#c8ccd2', 0.5, 0.2), [w / 2 - 0.5 - k * 0.0 - (3 - k) * 0.9, 0.225 + k * 0.45, -3.5]);
+      boxR(g, 0.9, 0.05, 9, plain(['#e8503a', '#f2b230', '#3a7ad8', '#4aa86a'][k], 0.5), [w / 2 - 0.5 - (3 - k) * 0.9, 0.47 + k * 0.45, -3.5]); }
+    model(g, 'painted_wooden_bench', { pos: [bx1 + 1.8, 0, 7.5], rotY: Math.PI / 2, h: 0.45 }); model(g, 'painted_wooden_bench', { pos: [-4.5, 0, 9.5], rotY: Math.PI, h: 0.45 });
+    { const lg = new THREE.Group(); lg.position.set(bx1 + 1.2, 0, -7.5); lg.rotation.y = -Math.PI / 2; g.add(lg);
+      for (const [dx, dz] of [[-0.35, -0.3], [0.35, -0.3], [-0.35, 0.3], [0.35, 0.3]]) boxR(lg, 0.06, 2.0, 0.06, plain('#f4f4f0', 0.4), [dx, 1.0, dz]);
+      boxR(lg, 0.8, 0.08, 0.7, plain('#e03a2e', 0.5), [0, 1.9, 0]); boxR(lg, 0.8, 0.7, 0.06, plain('#e03a2e', 0.5), [0, 2.25, -0.33]);
+      for (let k = 0; k < 5; k++) boxR(lg, 0.7, 0.04, 0.08, plain('#f4f4f0', 0.4), [0, 0.35 + k * 0.35, 0.36]);
+      plane(lg, 0.7, 0.3, std(canvasTex(256, 100, (c, W2, H2) => { c.fillStyle = '#e03a2e'; c.fillRect(0, 0, W2, H2); c.fillStyle = '#fff'; c.font = 'bold 44px sans-serif'; c.textAlign = 'center'; c.fillText('SECOURS', W2 / 2, 66); }), 0.5), [0, 2.35, -0.29]); }
+    model(g, 'lifebuoy', { pos: [w / 2 - 0.08, 1.6, 6], rotY: -Math.PI / 2, h: 0.7 }); model(g, 'lifebuoy', { pos: [-w / 2 + 0.12, 0.6, 9.5], rotY: Math.PI / 2, h: 0.7 });
+    const R4 = rng(41);
+    for (let i = 0; i < 9; i++) { const c = ['#ff5a8a', '#ffd23a', '#3ad87a', '#3a9aff', '#ff8a3a'][i % 5];   // frites en mousse appuyées au mur du fond
+      const n = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 10), plain(c, 0.7)); n.position.set(5.2 + i * 0.13, 0.78, -d / 2 + 0.2); n.rotation.z = 0.08 * (R4() - 0.5); n.castShadow = true; g.add(n); }
+    for (let i = 0; i < 6; i++) boxR(g, 0.32, 0.04, 0.48, plain(['#2a6ad8', '#ffd23a', '#e03a2e'][i % 3], 0.6), [2.9 + i * 0.36, 0.06 + (i % 2) * 0.04, -d / 2 + 0.4], [0, 0.2 * (R4() - 0.5), 0]);
+    for (const [x, z, c] of [[bx1 + 1.2, 6.3, '#ff7a3a'], [bx1 + 2.5, 8.2, '#3ab0e8'], [-5.2, 7.4, '#f2d23a'], [-2.6, 9.1, '#e04a8a']]) {   // serviettes posées
+      plane(g, 0.7, 1.5, std(canvasTex(128, 256, (cc, W2, H2) => { cc.fillStyle = c; cc.fillRect(0, 0, W2, H2); cc.fillStyle = 'rgba(255,255,255,0.75)'; for (let k = 0; k < 4; k++) cc.fillRect(0, 30 + k * 60, W2, 14); }), 0.95), [x, 0.008, z], [-Math.PI / 2, 0, 0.3 * (R4() - 0.5)]); }
+    model(g, 'potted_plant_02', { pos: [-w / 2 + 0.6, 0, d / 2 - 0.6], h: 1.6 }); model(g, 'potted_plant_01', { pos: [w / 2 - 0.6, 0, d / 2 - 0.6], h: 1.4 });
+    model(g, 'metal_trash_can', { pos: [w / 2 - 0.4, 0, 9.0], h: 0.7 });
+    // plafond : charpente métallique + grands luminaires
+    plane(g, w, d, plain('#e8e6e0', 0.9), [0, h, 0], [Math.PI / 2, 0, 0]);
+    for (let z = -d / 2 + 2; z < d / 2; z += 4) boxR(g, w, 0.35, 0.18, plain('#9aa4ae', 0.5, 0.5), [0, h - 0.2, z]);
+    ceilingLights(g, h - 0.35, [-4.5, 0, 4.5], [-9, -3, 3, 9], 1.0, 1.0);
+    // lumière (recette commune) : soleil chaud par les baies + lumières de salle + rebond bleuté de l'eau
+    const sunL = new THREE.DirectionalLight('#fff0dc', 2.4); sunL.position.set(-14, 9, 3); sunL.target.position.set(0, 0, 0); g.add(sunL, sunL.target);
+    sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 }); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.02;
+    for (const [x, z] of [[-3, -5], [3, -5], [-3, 5], [3, 5]]) { const p = new THREE.PointLight('#f4f6ff', 1.5, 14, 1.4); p.position.set(x, h - 0.8, z); g.add(p); }
+    { const p = new THREE.PointLight('#7fd4ff', 1.6, 9, 1.5); p.position.set((bx0 + bx1) / 2, 0.4, (bz0 + bz1) / 2); g.add(p); }
+    g.add(new THREE.AmbientLight('#e6f0ff', 0.3));
+    model(g, 'island_tree_01', { pos: [-14, -0.4, -4], h: 8, tint: '#ffb070' }); model(g, 'island_tree_01', { pos: [-15, -0.4, 6], h: 7, tint: '#ffb070' });
+    plane(g, 30, 40, pbr(firstTex(['grass', 'leafy_grass']), 30, 40, { tile: 4, tint: '#c8d8b0' }), [-22, -0.02, 0], [-Math.PI / 2, 0, 0]);
+    // figurants : nageurs dans l'eau (seule la tête et les épaules dépassent), élèves sur la plage et dans les gradins
+    const extras = [[-5.6, -6.5, -1.05], [-3.9, -2.0, -1.05], [-2.2, -8.0, -1.05], [-0.4, -4.2, -1.05], [1.4, -1.0, -1.05], [-4.8, 1.8, -1.05], [0.6, 2.6, -1.05], [-2.9, 3.6, -1.05],
+      [bx1 + 1.0, 3.2], [bx1 + 1.5, 2.6], [bx1 + 2.6, 0.6], [bx1 + 3.0, 1.2], [bx1 + 1.2, -2.8], [bx1 + 1.7, -3.4],
+      [-5.6, 6.6], [-5.0, 7.2], [-3.1, 6.4], [0.4, 9.4], [1.0, 9.9], [-1.6, 10.2],
+      [w / 2 - 1.3, -1.0, 0.9], [w / 2 - 1.3, -4.5, 0.9], [w / 2 - 0.4, -2.5, 1.35], [w / 2 - 0.4, -6.0, 1.35], [w / 2 - 2.2, -5.5, 0.45]];
+    return { real: true, hdri: firstHdri(['indoor_pool', 'pool', 'newman_locker_room', 'school_hall']), env: 0.7, room: { w, d, h }, sky: [],
+      slots: SLOTS_POOL, seated: {}, faceOpp: {}, extras, extrasStand: true, interior: true, mood: 'real', exposure: 0.5,
+      tick: (t) => { waterTex.offset.set(Math.sin(t * 0.35) * 0.04, t * 0.03); } };
+  },
 };
 export const SLOTS_HALL = { hall_a: [-0.5, 2.0], hall_b: [0.5, 1.6], locker: [-1.25, 0.4], door: [1.25, -0.8], hall_far: [0.0, -4.5], hall_near: [0.2, 4.2] };
 export const SLOTS_YARD = { yard_a: [-0.6, 0.6], yard_b: [0.6, 0.3], bench: [-3.5, 1.9], yard_far: [0.0, -6.0], entrance: [0.0, -12.5], yard_c: [1.4, 1.6] };
 export const SLOTS_CAF = { caf_a: [0.0, 2.72], caf_b: [-0.8, 2.72], caf_c: [0.8, 2.72], caf_d: [0.0, 4.08], counter: [5.6, -1.0], caf_aisle: [2.1, 1.8] };
+export const SLOTS_POOL = { pool_a: [3.6, 4.2], pool_b: [4.6, 3.6], pool_edge: [3.2, 0.5], pool_front: [-1.5, 6.4], pool_block: [-2.0, -10.9], pool_bench: [4.4, 7.5] };
 export const SLOTS_ROOM = { bed: [-0.95, -0.1], desk_chair: [1.0, -1.0], room_mid: [0.0, 0.6], door_room: [1.6, 1.6], window: [1.0, -1.5] };
 NEEDS_REAL.hallway_real = { models: ['painted_wooden_bench', 'metal_trash_can', 'potted_plant_01', 'WetFloorSign_01', 'wall_clock', 'island_tree_01'], textures: 'ALL', hdris: ['school_hall', 'school', 'park'] };
 NEEDS_REAL.schoolyard_real = { models: ['island_tree_01', 'painted_wooden_bench', 'metal_trash_can', 'street_lamp_01', 'shrub_01', 'shrub_02', 'shrub_03', 'shrub_04'], textures: 'ALL', hdris: ['school_quad', 'autumn_park', 'kloofendal_48d_partly_cloudy_puresky'] };
 NEEDS_REAL.cafeteria_real = { models: ['vintage_microwave', 'potted_plant_02', 'metal_trash_can', 'wall_clock', 'island_tree_01'], textures: 'ALL', hdris: ['newman_cafeteria', 'school_hall', 'school'] };
 NEEDS_REAL.teen_bedroom_real = { models: ['throw_pillows_01', 'WoodenTable_01', 'desk_lamp_arm_01', 'classic_laptop', 'dining_chair_02', 'alarm_clock_01', 'steel_frame_shelves_02', 'book_encyclopedia_set_01', 'gaming_console', 'football', 'island_tree_01'], textures: 'ALL', hdris: ['residential_garden', 'pretoria_gardens', 'hotel_room'] };
-export const SET_ALIASES_REAL2 = { couloir_real: 'hallway_real', cour_real: 'schoolyard_real', cantine_real: 'cafeteria_real', chambre_real: 'teen_bedroom_real' };
+NEEDS_REAL.pool_real = { models: ['wall_clock', 'painted_wooden_bench', 'lifebuoy', 'potted_plant_01', 'potted_plant_02', 'metal_trash_can', 'island_tree_01'], textures: 'ALL', hdris: ['indoor_pool', 'pool', 'newman_locker_room'] };
+export const SET_ALIASES_REAL2 = { piscine_real: 'pool_real',  couloir_real: 'hallway_real', cour_real: 'schoolyard_real', cantine_real: 'cafeteria_real', chambre_real: 'teen_bedroom_real' };

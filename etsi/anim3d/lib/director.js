@@ -201,9 +201,9 @@ function buildShot(shot) {
     const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
     const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
     const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['fidget', 'write', 'fidget', 'talk', 'fidget', 'laugh', 'fidget', 'read'];   // 12/12 TOI : les élèves assis s'occupent les mains
-    info.extras.slice(0, nE).forEach(([x, z], i) => {
+    info.extras.slice(0, nE).forEach(([x, z, y0], i) => {   // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins)
       const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1 }, 40 + i); e.spec = { role: 'extra', extra: true };
-      e.base = new THREE.Vector3(x, 0, z); e.root.position.copy(e.base); e.yaw = 0; e.seated = !stand; e.action = acts[(i * 3) % acts.length];
+      e.base = new THREE.Vector3(x, y0 || 0, z); e.root.position.copy(e.base); e.yaw = 0; e.seated = !stand; e.action = acts[(i * 3) % acts.length];
       e.root.traverse(o => { o.userData.char = true; });
       if (post) { const b = mesh2(new THREE.CircleGeometry(0.4, 24), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; e.root.add(b); }
       scene.add(e.root); objects.push(e.root); extras.push(e);
@@ -482,7 +482,7 @@ window.render = function (t) {
     if (built.shot.focus_d) { focusD = built.shot.focus_d; fr = built.shot.dof || fr; }
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
-    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1), focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1) });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
+    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1), focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1) });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
   } else effect.render(scene, camera);
   let focusScreen = null;
   if (built.focus && !built.focus.pov) {

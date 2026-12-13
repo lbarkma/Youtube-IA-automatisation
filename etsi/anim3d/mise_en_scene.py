@@ -68,6 +68,14 @@ SETS = {
         "wide_front": {"cam_pos": [3.2, 2.0, 5.6], "cam_look": [-0.8, 0.9, 0.0], "cam_fov": 55},
         "wide_back": {"cam_pos": [-3.5, 2.3, -5.4], "cam_look": [0.6, 1.0, 3.0], "cam_fov": 50},
     },
+    "pool_real": {   # 13/12 piscine couverte (lib/sets_real2.js) : persos sur la plage à droite du bassin
+        "near_wide": True,
+        "bounds": (-7.6, 7.6, -11.6, 11.6),
+        "slots": {"pool_a": (3.6, 4.2), "pool_b": (4.6, 3.6), "pool_edge": (3.2, 0.5), "pool_front": (-1.5, 6.4), "pool_block": (-2.0, -10.9), "pool_bench": (4.4, 7.5)},
+        "seated": set(), "aisles": [3.2, 4.4, 5.6], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
+        "wide_front": {"cam_pos": [6.6, 2.3, 10.8], "cam_look": [-1.0, 0.4, -2.0], "cam_fov": 55},
+        "wide_back": {"cam_pos": [-5.8, 2.6, -11.2], "cam_look": [2.0, 0.6, 4.0], "cam_fov": 50},
+    },
     "teen_bedroom_real": {
         "bounds": (-2.1, 2.1, -1.95, 1.95), "near_wide": True, "wide_dist": 2.3,   # 12/12 chambre : perso seul → ensemble serré, pas une pièce vide
         "slots": {"bed": (-0.95, -0.1), "desk_chair": (1.0, -1.0), "room_mid": (0.0, 0.6), "door_room": (1.6, 1.6), "window": (1.0, -1.5)},
@@ -77,7 +85,7 @@ SETS = {
     },
 }
 SET_ALIASES = {"classe_real": "classroom_real", "couloir_real": "hallway_real", "cour_real": "schoolyard_real",
-               "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real"}
+               "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real", "piscine_real": "pool_real"}
 
 FACE_NEXT = {"sly": "smug", "smug": "sly", "stern": "think", "angry": "stern", "nervous": "scared", "scared": "nervous", "sad": "tired",
              "content": "smile", "smile": "grin", "think": "calm", "neutral": "think", "shock": "dazed", "laugh": "grin", "calm": "content",
