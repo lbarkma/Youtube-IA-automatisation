@@ -1,0 +1,4 @@
+bytedance:seedream@5.5 bandeau41 -> bandeau41_bytedance_0.png (coût ?)
+bytedance:seedream@5.5 bandeau41 -> bandeau41_bytedance_1.png (coût ?)
+google:4@3 bandeau41 -> bandeau41_google_0.png (coût ?)
+google:4@3 bandeau41 -> bandeau41_google_1.png (coût ?)
