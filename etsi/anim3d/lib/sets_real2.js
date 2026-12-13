@@ -67,9 +67,10 @@ export const SETS_REAL2 = {
     // casiers (mur gauche) : rangées de 4 portes, 2 couleurs qui alternent
     const lockM = [lockerTex(3, '#2f5f9a'), lockerTex(7, '#c04a3a')];
     for (let i = 0; i < 7; i++) { const z0 = -6.6 + i * 1.62; const m = std(lockM[i % 2], 0.45); m.metalness = 0.35;
-      const lk = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.85, 1.6), [plain('#2a3a4a', 0.5, 0.3), m, plain('#3a4a5a', 0.5, 0.3), plain('#3a4a5a', 0.5, 0.3), m, m]);
+      const lk = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.85, 1.6), [plain('#2a3a4a', 0.5, 0.3), plain('#2a3a4a', 0.5, 0.3), plain('#3a4a5a', 0.5, 0.3), plain('#3a4a5a', 0.5, 0.3), m, m]);
       lk.position.set(-w / 2 + 0.23, 0.925, z0); lk.castShadow = lk.receiveShadow = true; g.add(lk);
-      const mat2 = std(lockM[i % 2], 0.45); const face = plane(g, 1.6, 1.85, mat2, [-w / 2 + 0.455, 0.925, z0], [0, Math.PI / 2, 0]); }
+      const mat2 = std(lockM[i % 2], 0.45); mat2.polygonOffset = true; mat2.polygonOffsetFactor = -2; mat2.polygonOffsetUnits = -2;   // 13/12 Bryan : la face était au même endroit que la boîte → les deux textures se battaient (scintillement)
+      plane(g, 1.6, 1.85, mat2, [-w / 2 + 0.47, 0.925, z0], [0, Math.PI / 2, 0]); }
     // portes de salles + panneaux d'affichage (mur droit)
     [[-5.5, '108'], [-0.6, '110'], [4.6, '112']].forEach(([z, lab]) => classDoor(R, -z, 0.0, 0, 'Salle ' + lab));
     [[-3.1, 5], [2.0, 9], [7.2, 13]].forEach(([z, sd]) => { boxR(R, 1.8, 1.05, 0.03, plain('#8a6a48', 0.7), [-z, 1.6, 0.015]);
