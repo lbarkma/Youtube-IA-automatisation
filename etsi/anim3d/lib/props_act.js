@@ -45,7 +45,14 @@ function actPour(pr) {
   const label = new THREE.Mesh(new THREE.CylinderGeometry(0.0395, 0.0395, 0.07, 24, 1, true), std('#ffffff', { roughness: 0.7 })); label.position.y = -0.09;
   const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0398, 0.0398, 0.018, 24, 1, true), std('#d8262a')); band.position.y = -0.075;
   bot.add(body, shoulder, neck, label, band);
-  const hand = gloveArm(pr.sleeve, false); hand.position.set(0.0, -0.07, -0.04); hand.scale.setScalar(0.85); bot.add(hand);   // main DERRIÈRE la bouteille (côté opposé à la caméra), le pouce passe devant
+  // 13/12 (Bryan : « bouteille qui se verse toute seule ») : vraie main qui SERRE la bouteille, doigts enroulés côté caméra
+  const hand = new THREE.Group(); hand.position.set(0, -0.09, 0); bot.add(hand);
+  const gl = () => std('#ffffff', { roughness: 0.8, emissive: '#ffffff', emissiveIntensity: 0.18 });
+  const palm = inked(new THREE.SphereGeometry(0.05, 20, 14), gl(), 1.1); palm.scale.set(0.9, 1.35, 0.7); palm.position.set(-0.02, 0, -0.045); hand.add(palm);
+  for (let f = 0; f < 3; f++) { const fi = inked(new THREE.TorusGeometry(0.047, 0.016, 8, 20, Math.PI * 0.95), gl(), 1.12);
+    fi.rotation.x = Math.PI / 2; fi.rotation.z = -Math.PI * 0.05; fi.position.y = 0.03 - f * 0.032; hand.add(fi); }   // demi-anneaux devant la bouteille = doigts repliés
+  const thumbP = inked(new THREE.CapsuleGeometry(0.014, 0.045, 6, 10), gl(), 1.2); thumbP.position.set(-0.045, 0.05, 0.01); thumbP.rotation.z = -0.5; hand.add(thumbP);
+  const cuff = inked(new THREE.TorusGeometry(0.04, 0.012, 8, 20), std('#ffffff'), 1.1); cuff.position.set(-0.03, 0, -0.085); hand.add(cuff);
   const arm = inked(new THREE.CylinderGeometry(0.055, 0.065, 1, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05);
   bot.position.set(0, 0.0, 0); piv.add(bot); piv.position.set(-0.1, H + 0.2, 0);
   const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0075, 1, 10), std(col, { roughness: 0.2, emissive: col, emissiveIntensity: 0.15 })); stream.visible = false;
@@ -60,8 +67,9 @@ function actPour(pr) {
     const level = flowing ? clamp((t - 0.38) / (pr.overflow ? 0.65 : 1.2)) * (pr.overflow ? 1 : 0.82) : 0;
     liq.visible = level > 0.01; liq.scale.set(R * 0.93, Math.max(0.001, level * H * 0.97), R * 0.93); liq.position.y = 0.008 + level * H * 0.97 / 2;
     g.updateMatrixWorld(true); neck.getWorldPosition(mouth); g.worldToLocal(mouth);
-    hand.getWorldPosition(hw); g.worldToLocal(hw); { const d = AD.clone(), L = d.length(); arm.scale.set(1, L, 1); arm.position.copy(hw).add(d.clone().multiplyScalar(0.5)).add(new THREE.Vector3(-0.01, 0.03, 0)); arm.quaternion.setFromUnitVectors(up, d.normalize()); }
-    stream.visible = flowing; if (flowing) { const end = new THREE.Vector3(0, 0.008 + level * H * 0.97, 0), d = end.clone().sub(mouth), L = Math.max(0.01, d.length()); stream.scale.set(1, L, 1); stream.position.copy(mouth).add(d.clone().multiplyScalar(0.5)); stream.quaternion.setFromUnitVectors(up, d.normalize().negate()); }   // filet droit du goulot au fond du verre
+    if (t > 0.3) { piv.position.x -= mouth.x * clamp((t - 0.3) / 0.1); piv.position.z -= mouth.z; g.updateMatrixWorld(true); neck.getWorldPosition(mouth); g.worldToLocal(mouth); }   // le goulot arrive pile au-dessus du verre : le liquide tombe DROIT
+    cuff.getWorldPosition(hw); g.worldToLocal(hw); { const d = AD.clone(), L = d.length(); arm.scale.set(1, L, 1); arm.position.copy(hw).add(d.clone().multiplyScalar(0.5)).add(new THREE.Vector3(-0.01, 0.03, 0)); arm.quaternion.setFromUnitVectors(up, d.normalize()); }
+    stream.visible = flowing; if (flowing) { const end = new THREE.Vector3(mouth.x, 0.008 + level * H * 0.97, mouth.z), d = end.clone().sub(mouth), L = Math.max(0.01, d.length()); stream.scale.set(1, L, 1); stream.position.copy(mouth).add(d.clone().multiplyScalar(0.5)); stream.quaternion.setFromUnitVectors(up, d.normalize().negate()); }   // filet droit du goulot au fond du verre
     const ov = pr.overflow ? clamp((t - 1.0) / 1.3) : 0;   // ça déborde : coulures sur le verre + flaque qui s'étale
     pud.scale.setScalar(Math.max(0.001, easeOut(ov) * 0.2)); pud.position.x = 0.03 * ov;
     drips.forEach((d, k) => { const on = ov > 0.02 + k * 0.08; d.visible = on; if (on) { const L = H * clamp((ov - k * 0.08) * 3); d.scale.set(1, Math.max(0.001, L), 1); d.position.set(Math.cos(d.userData.a) * R * 0.98, H - L / 2, Math.sin(d.userData.a) * R * 0.98); } });
