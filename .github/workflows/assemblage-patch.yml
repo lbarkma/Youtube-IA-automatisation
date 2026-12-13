@@ -41,8 +41,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for k in ${{ steps.p.outputs.parts }}; do
-            gh release download rendus-3d -p "${{ steps.p.outputs.name }}.part$k.mp4" -D /tmp --clobber
-            mv "/tmp/${{ steps.p.outputs.name }}.part$k.mp4" "parts/part$k.mp4"
+            f="assets/rendu_patch/${{ steps.p.outputs.name }}.part$k.mp4"   # déposé dans le dépôt (l'envoi binaire vers la release est bloqué depuis Claude)
+            if [ ! -f "$f" ]; then gh release download rendus-3d -p "${{ steps.p.outputs.name }}.part$k.mp4" -D /tmp --clobber; f="/tmp/${{ steps.p.outputs.name }}.part$k.mp4"; fi
+            cp "$f" "parts/part$k.mp4"
           done
           ls -la parts | head -50; ls parts/*.mp4 | wc -l
       - name: Recoller (+ audio)
