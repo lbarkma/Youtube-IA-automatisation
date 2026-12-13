@@ -15,7 +15,7 @@ import requests
 
 API = "https://api.runware.ai/v1"
 OUT = Path("assets/thumb_toi")
-MODELS = [("bytedance:seedream@5.5", 2048, 1152), ("google:4@3", 2752, 1536)]   # openai:4@1 = modèle refusé
+MODELS = [("google:4@3", 2752, 1536)]   # 13/12 Bryan : UNE seule miniature, UN seul modèle (crédits Runware)   # openai:4@1 = modèle refusé
 
 STYLE = ("bright colorful anime-style YouTube thumbnail illustration, clean thick dark outlines, soft cel shading, "
          "very saturated warm colors, sunny classroom light, big exaggerated cartoon expressions, sharp focus, "
@@ -243,6 +243,28 @@ VARIANTS = {
                       "golden wheel of a big red twin-bell alarm clock shooting magic sparkles; the dial shows 2, 13, 30, 80. Right, close-up: his mother "
                       "with a hair bun and an apron, eyes huge, sweat drops, dropping a plate of toast. A small counter label at the top right "
                       "\"ÂGE : 80\". Top-left big comic text \"QUEL ÂGE ?!\" in yellow"),
+}
+
+# 13/12 11h05 Bryan : AB/AC/AD « 10 fois moins bien » que TOI. Écarts relevés sur 4 vraies miniatures TOI en grand (vitesse, respirer,
+# dormi, marcher) : héros = tête blanche ronde avec VRAIE expression (paupières mi-closes narquoises, regard de côté, sourcils), contour
+# noir épais + liseré blanc autour des persos (effet sticker), sweat bleu marine à cordons bleu clair, pantalon marine, baskets bleu/blanc,
+# sac marron ; persos secondaires en style ANIME brillant (grands yeux) ; cadrage serré, persos ÉNORMES, action dynamique (traits de
+# vitesse, éclaboussures) ; soleil éclatant, lens flare, fond flou ; texte = 2-4 mots géants en lettres arrondies épaisses jaune/blanc
+# contour noir, flottant sans boîte, flèche fine.
+STYLE = ("ultra polished glossy YouTube thumbnail illustration in the exact style of the French channel TOI-Histoire: mix of western cartoon "
+         "and shiny anime, very thick black outlines with a thin white sticker outline around each character, vivid saturated colors, bright "
+         "sunny lighting with sun flare and soft blurred background, tight dynamic framing with huge characters filling the frame, motion lines "
+         "and small yellow emphasis marks, huge rounded bold yellow title letters with a thick black outline floating without a box")
+HERO = ("the hero: a boy with a big perfectly round glossy WHITE head (no skin color, no hair), drawn with thick black outline, very expressive "
+        "simple face: smug half-closed eyelids, eyes looking sideways, small confident smirk; wearing a navy blue hoodie with light blue "
+        "drawstrings, navy pants, blue and white sneakers and a brown backpack")
+VARIANTS = {
+    "AE_age_toi": (f"Bright sunny classroom with a green chalkboard and windows. Left, huge close-up: {HERO}, but with a ridiculously long fluffy "
+                   "WHITE beard down to his knees, bushy white eyebrows and tiny round old-man glasses, leaning back on his school chair with his "
+                   "sneakers on the desk, holding a red twin-bell alarm clock, totally relaxed and smug. Right, huge close-up: a pretty anime "
+                   "classmate with long blonde pigtails, round glasses and a red cardigan school uniform, pushing up her glasses, eyes popping "
+                   "out, mouth open in shock, blushing, sweat drop. Top right huge yellow text \"IL A 80 ANS ?!\" with a thin curved arrow "
+                   "pointing at the hero"),
 }
 
 def post(key: str, tasks: list[dict]) -> dict:
