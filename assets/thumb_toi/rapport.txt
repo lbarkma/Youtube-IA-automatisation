@@ -1,6 +1,1 @@
-bytedance:seedream@5.5 AB_age_vieux -> AB_age_vieux_bytedance_0.png (coût ?)
-bytedance:seedream@5.5 AC_age_bebe -> AC_age_bebe_bytedance_0.png (coût ?)
-bytedance:seedream@5.5 AD_age_reveil -> AD_age_reveil_bytedance_0.png (coût ?)
-google:4@3 AB_age_vieux -> AB_age_vieux_google_0.png (coût ?)
-google:4@3 AC_age_bebe -> AC_age_bebe_google_0.png (coût ?)
-google:4@3 AD_age_reveil -> AD_age_reveil_google_0.png (coût ?)
+google:4@3 AE_age_toi -> AE_age_toi_google_0.png (coût ?)
