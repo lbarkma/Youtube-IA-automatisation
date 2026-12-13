@@ -1,0 +1,124 @@
+part000.mp4 1920,1080,642,
+part001.mp4 1920,1080,642
+part002.mp4 1920,1080,642,
+part003.mp4 1920,1080,642,
+part004.mp4 1920,1080,642,
+part005.mp4 1920,1080,642,
+part006.mp4 1920,1080,642,
+part007.mp4 1920,1080,642,
+part008.mp4 1920,1080,642,
+part009.mp4 1920,1080,642,
+part010.mp4 1920,1080,642,
+part011.mp4 1920,1080,642,
+part012.mp4 1920,1080,642,
+part013.mp4 1920,1080,642,
+part014.mp4 1920,1080,642,
+part015.mp4 1920,1080,642,
+part016.mp4 1920,1080,642,
+part017.mp4 1920,1080,642,
+part018.mp4 1920,1080,642,
+part019.mp4 1920,1080,642,
+part020.mp4 1920,1080,642,
+part021.mp4 1920,1080,642,
+part022.mp4 1920,1080,642,
+part023.mp4 1920,1080,642,
+part024.mp4 1920,1080,642,
+part025.mp4 1920,1080,642,
+part026.mp4 1920,1080,642,
+part027.mp4 1920,1080,642,
+part028.mp4 1920,1080,642,
+part029.mp4 1920,1080,642,
+part030.mp4 1920,1080,642
+part031.mp4 1920,1080,642
+part032.mp4 1920,1080,642
+part033.mp4 1920,1080,642
+part034.mp4 1920,1080,642
+part035.mp4 1920,1080,642
+part036.mp4 1920,1080,642
+part037.mp4 1920,1080,642
+part038.mp4 1920,1080,642
+part039.mp4 1920,1080,632
+parts:
+total 613768
+drwxr-xr-x  2 runner runner     4096 Dec 13 18:25 .
+drwxr-xr-x 17 runner runner     4096 Dec 13 18:34 ..
+-rw-r--r--  1 runner runner 18176112 Dec 13 18:25 part000.mp4
+-rw-r--r--  1 runner runner       23 Dec 13 18:25 part000.mp4.missing.txt
+-rw-r--r--  1 runner runner 18461558 Dec 13 18:25 part001.mp4
+-rw-r--r--  1 runner runner 13860399 Dec 13 18:25 part002.mp4
+-rw-r--r--  1 runner runner       32 Dec 13 18:25 part002.mp4.missing.txt
+-rw-r--r--  1 runner runner 14563165 Dec 13 18:25 part003.mp4
+-rw-r--r--  1 runner runner       20 Dec 13 18:25 part003.mp4.missing.txt
+-rw-r--r--  1 runner runner 15137218 Dec 13 18:25 part004.mp4
+-rw-r--r--  1 runner runner       21 Dec 13 18:25 part004.mp4.missing.txt
+-rw-r--r--  1 runner runner 14421546 Dec 13 18:25 part005.mp4
+-rw-r--r--  1 runner runner       32 Dec 13 18:25 part005.mp4.missing.txt
+-rw-r--r--  1 runner runner 13173991 Dec 13 18:25 part006.mp4
+-rw-r--r--  1 runner runner       32 Dec 13 18:25 part006.mp4.missing.txt
+-rw-r--r--  1 runner runner 18933410 Dec 13 18:25 part007.mp4
+-rw-r--r--  1 runner runner       22 Dec 13 18:25 part007.mp4.missing.txt
+-rw-r--r--  1 runner runner 19621783 Dec 13 18:25 part008.mp4
+-rw-r--r--  1 runner runner       48 Dec 13 18:25 part008.mp4.missing.txt
+-rw-r--r--  1 runner runner 21611208 Dec 13 18:25 part009.mp4
+-rw-r--r--  1 runner runner       34 Dec 13 18:25 part009.mp4.missing.txt
+-rw-r--r--  1 runner runner 19723181 Dec 13 18:25 part010.mp4
+-rw-r--r--  1 runner runner       13 Dec 13 18:25 part010.mp4.missing.txt
+-rw-r--r--  1 runner runner 14063816 Dec 13 18:25 part011.mp4
+-rw-r--r--  1 runner runner       23 Dec 13 18:25 part011.mp4.missing.txt
+-rw-r--r--  1 runner runner 14460416 Dec 13 18:25 part012.mp4
+-rw-r--r--  1 runner runner       33 Dec 13 18:25 part012.mp4.missing.txt
+-rw-r--r--  1 runner runner 16010297 Dec 13 18:25 part013.mp4
+-rw-r--r--  1 runner runner       37 Dec 13 18:25 part013.mp4.missing.txt
+-rw-r--r--  1 runner runner 18916208 Dec 13 18:25 part014.mp4
+-rw-r--r--  1 runner runner       47 Dec 13 18:25 part014.mp4.missing.txt
+-rw-r--r--  1 runner runner 15762441 Dec 13 18:25 part015.mp4
+-rw-r--r--  1 runner runner       33 Dec 13 18:25 part015.mp4.missing.txt
+-rw-r--r--  1 runner runner 16794971 Dec 13 18:25 part016.mp4
+-rw-r--r--  1 runner runner       33 Dec 13 18:25 part016.mp4.missing.txt
+-rw-r--r--  1 runner runner 18552923 Dec 13 18:25 part017.mp4
+-rw-r--r--  1 runner runner       70 Dec 13 18:25 part017.mp4.missing.txt
+-rw-r--r--  1 runner runner 16188879 Dec 13 18:25 part018.mp4
+-rw-r--r--  1 runner runner       24 Dec 13 18:25 part018.mp4.missing.txt
+-rw-r--r--  1 runner runner 17321954 Dec 13 18:25 part019.mp4
+-rw-r--r--  1 runner runner       47 Dec 13 18:25 part019.mp4.missing.txt
+-rw-r--r--  1 runner runner 12666604 Dec 13 18:25 part020.mp4
+-rw-r--r--  1 runner runner       43 Dec 13 18:25 part020.mp4.missing.txt
+-rw-r--r--  1 runner runner 12492690 Dec 13 18:25 part021.mp4
+-rw-r--r--  1 runner runner        9 Dec 13 18:25 part021.mp4.missing.txt
+-rw-r--r--  1 runner runner 13281862 Dec 13 18:25 part022.mp4
+-rw-r--r--  1 runner runner        9 Dec 13 18:25 part022.mp4.missing.txt
+-rw-r--r--  1 runner runner 12648304 Dec 13 18:25 part023.mp4
+-rw-r--r--  1 runner runner       33 Dec 13 18:25 part023.mp4.missing.txt
+-rw-r--r--  1 runner runner 17891612 Dec 13 18:25 part024.mp4
+-rw-r--r--  1 runner runner       34 Dec 13 18:25 part024.mp4.missing.txt
+-rw-r--r--  1 runner runner 15847704 Dec 13 18:25 part025.mp4
+-rw-r--r--  1 runner runner       33 Dec 13 18:25 part025.mp4.missing.txt
+-rw-r--r--  1 runner runner 17992239 Dec 13 18:25 part026.mp4
+-rw-r--r--  1 runner runner       22 Dec 13 18:25 part026.mp4.missing.txt
+-rw-r--r--  1 runner runner 16948171 Dec 13 18:25 part027.mp4
+-rw-r--r--  1 runner runner       22 Dec 13 18:25 part027.mp4.missing.txt
+-rw-r--r--  1 runner runner 15849742 Dec 13 18:25 part028.mp4
+-rw-r--r--  1 runner runner       47 Dec 13 18:25 part028.mp4.missing.txt
+-rw-r--r--  1 runner runner 16914052 Dec 13 18:25 part029.mp4
+-rw-r--r--  1 runner runner       55 Dec 13 18:25 part029.mp4.missing.txt
+-rw-r--r--  1 runner runner 13681514 Dec 13 18:25 part030.mp4
+-rw-r--r--  1 runner runner 12847935 Dec 13 18:25 part031.mp4
+-rw-r--r--  1 runner runner 15510292 Dec 13 18:25 part032.mp4
+-rw-r--r--  1 runner runner 16375345 Dec 13 18:25 part033.mp4
+-rw-r--r--  1 runner runner 17544777 Dec 13 18:25 part034.mp4
+-rw-r--r--  1 runner runner  9338997 Dec 13 18:25 part035.mp4
+-rw-r--r--  1 runner runner       31 Dec 13 18:25 part035.mp4.missing.txt
+-rw-r--r--  1 runner runner 12868334 Dec 13 18:25 part036.mp4
+-rw-r--r--  1 runner runner 13581747 Dec 13 18:25 part037.mp4
+-rw-r--r--  1 runner runner 17292090 Dec 13 18:25 part038.mp4
+-rw-r--r--  1 runner runner 10960054 Dec 13 18:25 part039.mp4
+
+prep:
+total 33024
+drwxr-xr-x  3 runner runner     4096 Dec 13 18:25 .
+drwxr-xr-x 17 runner runner     4096 Dec 13 18:34 ..
+-rw-r--r--  1 runner runner 20691549 Dec 13 18:25 audio.m4a
+-rw-r--r--  1 runner runner    28540 Dec 13 18:25 minutage.json
+-rw-r--r--  1 runner runner 12520426 Dec 13 18:25 musique.m4a
+-rw-r--r--  1 runner runner   524970 Dec 13 18:25 spec.json
+drwxr-xr-x  2 runner runner    36864 Dec 13 18:25 voix
