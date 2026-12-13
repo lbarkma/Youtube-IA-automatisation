@@ -55,24 +55,24 @@ S = [
     # 10 l'hôtesse arrive à leur rangée avec le chariot
     shot(10, chars=[HOST('idle', 'smile', xz=[0.3, 0.35], face_to='hero'), MOM(), HERO()], focus=2, cam_pos=[1.75, 1.35, 1.25], cam_look=[0.8, 1.1, 0.1], cam_fov=50, set_cull=1.2),
     # 11 les deux, dossier au premier plan
-    shot(11, chars=[HERO('clasp', 'smug'), MOM()], cam_pos=[1.55, 1.05, 1.1], cam_look=[1.1, 1.1, 0.0], cam_fov=42, set_cull=0),
+    shot(11, chars=[HERO('clasp', 'smug'), MOM()], cam_pos=[1.52, 1.2, 0.78], cam_look=[1.12, 1.1, 0.0], cam_fov=46, set_cull=1.0),
     # 12 il répond en japonais (bulle)
     shot(12, chars=[HERO('sit_talk', 'smug'), MOM(), HOST('idle', 'shock', xz=[0.3, 0.35], face_to='hero')], focus=0, cam_pos=[0.45, 1.4, 1.2], cam_look=[1.25, 1.1, 0.0], cam_fov=46,
          bubble={'lang': 'ja', 'vo': 'ありがとう。お二人ともかわいいです。', 'vf': 'Merci. Vous aussi, toutes les deux.', 'at': 0.3}),
     # 13 la collègue passe du rose au rouge tomate
-    shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.35, 1.5, -0.2], cam_look=[0.0, 1.55, -1.05], cam_fov=38, camera='zoom_in'),
+    shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.4, 1.52, 0.25], cam_look=[0.0, 1.5, -1.05], cam_fov=36, camera='zoom_in'),
     # 14 la première devient écarlate, bouteille en main
-    shot(14, chars=[HOST('idle', 'nervous', face_to='hero', holding='bottle', flush=[[0.0, 'red', 0.6], [0.8, 'red', 1.0]])], cam_pos=[0.62, 1.42, 0.62], cam_look=[0.12, 1.5, -0.2], cam_fov=40),
+    shot(14, chars=[HOST('idle', 'nervous', face_to='hero', holding='bottle', flush=[[0.0, 'red', 0.6], [0.8, 'red', 1.0]])], cam_pos=[0.8, 1.45, 1.15], cam_look=[0.1, 1.38, -0.2], cam_fov=44, set_cull=1.2),
     # 15 elle verse le jus, le verre se remplit
     shot(15, framing='insert', chars=[HERO('clasp', 'smug'), MOM()], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': 0.1, 'speed': 0.8}]),
     # 16 visage rouge qui continue de verser
-    shot(16, chars=[HOST('idle', 'nervous', face_to='hero', flush=[[0.0, 'red', 1.0]])], cam_pos=[0.62, 1.42, 0.62], cam_look=[0.12, 1.5, -0.2], cam_fov=36),
+    shot(16, chars=[HOST('idle', 'nervous', face_to='hero', flush=[[0.0, 'red', 1.0]])], cam_pos=[0.75, 1.45, 1.05], cam_look=[0.1, 1.42, -0.2], cam_fov=38, set_cull=1.2),
     # 17 ça déborde, il lève les mains
     shot(17, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -0.9, 'overflow': True, 'speed': 1.0}]),
     # 18 le pantalon trempé (vue d'en haut)
-    shot(18, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.5, 1.05, 0.75], cam_look=[1.32, 0.78, 0.38], cam_fov=40, set_cull=1.0,
+    shot(18, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.42, 0.72, 0.05], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -3.0, 'overflow': True, 'speed': 1.0}]),
     # 19 la mère le dévisage
     shot(19, chars=[MOM('clasp', 'stern', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.05, 1.2, 1.15], cam_look=[1.15, 1.1, 0.05], cam_fov=44),
@@ -95,14 +95,10 @@ S = [
     # 27 dans l'avion, il prend la bouteille
     shot(27, chars=[HERO('clasp', 'smug', holding='bottle'), MOM()], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.1, 0.05], cam_fov=42),
     # 28-29 gros plan bouteille : il lit les petits caractères
-    shot(28, framing='insert', chars=[], cam_pos=[1.36, 1.1, 1.25], cam_look=[1.36, 1.08, 0.35], cam_fov=40, set_cull=1.0,
-         props3d=[{'kind': 'act_bottle', 'pos': [1.36, 0.7, 0.35], 'scale': 2.2, 'turn0': -2.3, 'turn': 0.25, 'sleeve': '#2f5fe0',
-                   'title': 'りんごジュース', 'sub': '果汁100%', 'small': ['原材料名：りんご', '内容量：500ml', 'キャップは', 'プラスチックごみへ']}],
-         bubble={'lang': 'ja', 'vo': 'りんごジュース 果汁100%', 'vf': 'Jus de pomme 100 %', 'at': 0.3, 'anchor': [0.56, 0.4]}),
-    shot(29, framing='insert', chars=[], cam_pos=[1.36, 1.12, 1.25], cam_look=[1.36, 1.1, 0.35], cam_fov=36, set_cull=1.0, camera='zoom_in',
-         props3d=[{'kind': 'act_bottle', 'pos': [1.36, 0.7, 0.35], 'scale': 2.2, 'turn0': -2.05, 'turn': 0.9, 'sleeve': '#2f5fe0',
-                   'title': 'りんごジュース', 'sub': '果汁100%', 'small': ['原材料名：りんご', '内容量：500ml', 'キャップは', 'プラスチックごみへ']}],
-         bubble={'lang': 'ja', 'vo': 'キャップはプラスチックごみへ', 'vf': 'Bouchon : poubelle du plastique', 'at': 0.2, 'anchor': [0.6, 0.45]}),
+    shot(28, framing='insert', insert2d='bottle_label', chars=[], insert_opts={'side': 'front', 'sleeve': '#2f5fe0', 'txt': 'りんごジュース果汁100%'},
+         bubble={'lang': 'ja', 'vo': 'りんごジュース 果汁100%', 'vf': 'Jus de pomme 100 %', 'at': 0.3, 'anchor': [0.36, 0.4, 0.02], 'pos': [0.58, 0.2]}),
+    shot(29, framing='insert', insert2d='bottle_label', chars=[], insert_opts={'side': 'back', 'sleeve': '#2f5fe0', 'txt': 'キャップ・ラベルはプラスチックボトルはペットボトル'},
+         bubble={'lang': 'ja', 'vo': 'キャップはプラスチックごみへ', 'vf': 'Bouchon : poubelle du plastique', 'at': 0.2, 'anchor': [0.38, 0.6, 0.02], 'pos': [0.58, 0.3]}),
     # 30 il tend l'oreille
     shot(30, chars=[HERO('ear_tug', 'think'), MOM()], cam_pos=[1.2, 1.2, 0.9], cam_look=[1.35, 1.18, 0.05], cam_fov=38),
     # 31 deux rangs devant : le couple allemand de dos parmi les sièges

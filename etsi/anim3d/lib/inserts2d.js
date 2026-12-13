@@ -337,5 +337,53 @@ function planeSide(g, W, H, k, t, o) {
   g.restore();
   g.restore();
 }
-export const INSERTS2D = { plane_side: planeSide, zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
+
+// 13/12 gros plan bouteille façon TOI (44-48 s) : bouteille droite au centre, étiquette lisible, fond crème flou, main gantée en bas
+function bottleLabel(g, W, H, k, t, o) {
+  const u = H / 1080, back = o.side === 'back';
+  const bg = g.createRadialGradient(W * 0.5, H * 0.45, 50 * u, W * 0.5, H * 0.5, W * 0.7); bg.addColorStop(0, '#f2ead8'); bg.addColorStop(1, '#cfc2a6'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.save(); g.filter = `blur(${40 * u}px)`; for (const [x, y, r, c] of [[0.12, 0.35, 160, '#bcd8ea'], [0.86, 0.3, 200, '#e8d6b0'], [0.8, 0.9, 260, '#b8b4ae'], [0.18, 0.92, 240, '#c4bcb0']]) { g.beginPath(); g.arc(W * x, H * y, r * u, 0, 7); g.fillStyle = c; g.fill(); } g.restore();
+  const z = 1 + 0.05 * k; g.save(); g.translate(W / 2, H * 0.55); g.scale(z, z); g.rotate(0.01 * Math.sin(t * 1.3)); g.translate(-W / 2, -H * 0.55);
+  g.translate(W * 0.36, H * 0.04); g.scale(1.3, 1.3); g.translate(-W * 0.46, -H * 0.1);   // bouteille grosse et à gauche (place pour la bulle)
+  const cx = W * 0.46, bw = 300 * u, top = H * 0.1, y1 = H * 1.05;
+  // corps PET : épaule arrondie, goulot, bouchon vert
+  g.beginPath(); g.moveTo(cx - 50 * u, top + 80 * u); g.lineTo(cx - 50 * u, top + 110 * u); g.bezierCurveTo(cx - 60 * u, top + 190 * u, cx - bw / 2, top + 200 * u, cx - bw / 2, top + 300 * u);
+  g.lineTo(cx - bw / 2, y1); g.lineTo(cx + bw / 2, y1); g.lineTo(cx + bw / 2, top + 300 * u); g.bezierCurveTo(cx + bw / 2, top + 200 * u, cx + 60 * u, top + 190 * u, cx + 50 * u, top + 110 * u); g.lineTo(cx + 50 * u, top + 80 * u); g.closePath();
+  fillInk(g, 'rgba(236,244,248,0.88)', 9 * u);
+  g.save(); g.clip(); const jy = top + 560 * u; g.fillStyle = '#f2b628'; g.fillRect(cx - bw, jy, bw * 2, y1 - jy); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(cx - bw, jy, bw * 2, 10 * u);
+  g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(cx - bw / 2 + 26 * u, top + 260 * u, 18 * u, y1 - top);   // reflet
+  g.restore();
+  for (const yy of [top + 112 * u, top + 124 * u]) { g.beginPath(); g.moveTo(cx - 52 * u, yy); g.lineTo(cx + 52 * u, yy); g.lineWidth = 5 * u; g.strokeStyle = INK; g.stroke(); }
+  rr(g, cx - 56 * u, top, cx + 56 * u, top + 82 * u, 12 * u); fillInk(g, '#2f9a48', 9 * u);
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 4 * u; for (let x = cx - 44 * u; x < cx + 50 * u; x += 14 * u) { g.beginPath(); g.moveTo(x, top + 12 * u); g.lineTo(x, top + 70 * u); g.stroke(); }
+  // étiquette
+  const ly0 = top + 330 * u, ly1 = top + 640 * u, lx0 = cx - bw / 2 - 2 * u, lx1 = cx + bw / 2 + 2 * u;
+  g.beginPath(); g.rect(lx0, ly0, lx1 - lx0, ly1 - ly0); fillInk(g, '#fbf4df', 7 * u);
+  g.fillStyle = '#2f8a48'; g.fillRect(lx0 + 4 * u, ly0 + 4 * u, lx1 - lx0 - 8 * u, 16 * u); g.fillRect(lx0 + 4 * u, ly1 - 20 * u, lx1 - lx0 - 8 * u, 16 * u);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (!back) {
+    g.fillStyle = '#d8282a'; g.font = `900 ${86 * u}px "Noto Sans JP", sans-serif`; g.fillText('りんご', cx, ly0 + 95 * u);
+    g.fillStyle = '#2f8a48'; g.font = `900 ${62 * u}px "Noto Sans JP", sans-serif`; g.fillText('ジュース', cx, ly0 + 175 * u);
+    rr(g, cx - 95 * u, ly0 + 215 * u, cx + 95 * u, ly0 + 262 * u, 24 * u); g.fillStyle = '#d8282a'; g.fill(); g.fillStyle = '#fff'; g.font = `700 ${32 * u}px "Noto Sans JP", sans-serif`; g.fillText('果汁100%', cx, ly0 + 239 * u);
+    g.fillStyle = INK; g.font = `600 ${20 * u}px "Noto Sans JP", sans-serif`; g.textAlign = 'right'; g.fillText('500ml', lx1 - 16 * u, ly1 - 36 * u);
+    g.beginPath(); g.arc(lx0 + 6 * u, ly0 + 110 * u, 26 * u, -1.4, 1.4); g.fillStyle = '#d8282a'; g.fill();   // pomme qui dépasse du bord
+  } else {
+    g.textAlign = 'left'; g.fillStyle = '#8a8070'; for (let i = 0; i < 4; i++) g.fillRect(lx0 + 30 * u, ly0 + 50 * u + i * 26 * u, (i % 2 ? 150 : 190) * u, 9 * u);
+    for (const [i, txt] of [[0, 'キャップ・ラベルは'], [1, 'プラスチック'], [2, 'ボトルは'], [3, 'ペットボトル']]) {
+      const yy = ly0 + 185 * u + i * 34 * u;
+      if (i % 2 === 0) { g.beginPath(); g.moveTo(lx0 + 34 * u, yy + 14 * u); g.lineTo(lx0 + 50 * u, yy - 14 * u); g.lineTo(lx0 + 66 * u, yy + 14 * u); g.closePath(); fillInk(g, '#f2c12e', 3 * u); }
+      g.fillStyle = INK; g.font = `700 ${25 * u}px "Noto Sans JP", sans-serif`; g.fillText(txt, lx0 + 78 * u, yy); }
+  }
+  // main gantée qui tient la bouteille par le bas (pouce devant)
+  const hx = cx - bw / 2 - 30 * u, hy = top + 720 * u;
+  g.save(); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(hx - 300 * u, H * 1.25); g.lineTo(hx + 10 * u, hy + 40 * u); g.lineWidth = 168 * u; g.strokeStyle = INK; g.stroke(); g.lineWidth = 150 * u; g.strokeStyle = o.sleeve || '#2f5fe0'; g.stroke();
+  rr(g, hx - 30 * u, hy - 70 * u, hx + 120 * u, hy + 120 * u, 50 * u); fillInk(g, '#ffffff', 9 * u);
+  rr(g, hx + 60 * u, hy - 62 * u, hx + 250 * u, hy - 2 * u, 30 * u); fillInk(g, '#ffffff', 9 * u);   // pouce
+  g.beginPath(); g.arc(hx + 220 * u, hy - 32 * u, 14 * u, 0, 7); g.fillStyle = '#d8dde8'; g.fill();
+  for (const f of [0, 1]) { rr(g, cx + bw / 2 - 30 * u, hy - 40 * u + f * 62 * u, cx + bw / 2 + 50 * u, hy + 14 * u + f * 62 * u, 26 * u); fillInk(g, '#ffffff', 8 * u); }   // doigts de l'autre côté
+  g.restore();
+  g.restore();
+}
+export const INSERTS2D = { bottle_label: bottleLabel, plane_side: planeSide, zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
 export function drawInsert2d(g, W, H, name, k, t, opts = {}) { const f = INSERTS2D[name]; if (!f) return false; g.save(); f(g, W, H, k, t, opts); g.restore(); return true; }
