@@ -120,7 +120,8 @@
   "plastic_crate_01",
   "garden_gnome",
   "concrete_cat_statue",
-  "lightbulb_01"
+  "lightbulb_01",
+  "lifebuoy"
  ],
  "texture_keywords": {},
  "hdris": [
@@ -160,7 +161,9 @@
   "wide_street_01",
   "german_town_street",
   "newman_cafeteria",
-  "photo_studio_loft_hall"
+  "photo_studio_loft_hall",
+  "indoor_pool",
+  "pool"
  ],
  "hdri_keywords": {},
  "textures": [
@@ -223,6 +226,12 @@
   "corrugated_iron",
   "green_metal_rust",
   "ceramic_roof_01",
-  "roof_tiles"
+  "roof_tiles",
+  "square_tiled_wall",
+  "rounded_square_tiled_wall",
+  "interior_tiles",
+  "long_white_tiles",
+  "marble_mosaic_tiles",
+  "tiled_floor_001"
  ]
 }
