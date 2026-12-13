@@ -163,15 +163,17 @@ def main(src, dst):
     for sc in out_scenes:
         L = sc["lines"]
         if sc["_key"] == "Avant que tu dises un mot":
-            sc["cast"]["lou"] = [-0.12, -4.35]
-            L[0]["climb"] = {"lou": [0, 9.2]}
+            sc["cast"]["lou"] = [-0.12, -4.0]
+            L[0]["climb"] = {"lou": [0, 8.4]}; sc["extras"] = 0
             L[3]["on"] = "lou"; L[3]["expr"] = "scared"
+        if sc["_key"] == "Enzo arrive en courant":
+            sc["extras"] = 0; sc["heights"] = {"lou": 8.4}; sc["cast"]["lou"] = [-0.12, -4.0]
         if sc["_key"] == "Toi, tu te mets de profil":
-            sc["cast"] = {"hero": "tower_gate", "lou": [-0.12, -4.35], "enzo": "c", "noah": "d"}
-            sc["heights"] = {"lou": 9.2}
+            sc["cast"] = {"hero": "tower_gate", "lou": [-0.12, -4.0], "enzo": "c", "noah": "d"}
+            sc["heights"] = {"lou": 8.4}; sc["extras"] = 0
             L[0]["do"] = "walk_to:ladder"
-            L[1]["climb"] = {"hero": [0, 7.8]}
-            L[8]["climb"] = {"hero": [7.8, 0], "lou": [9.2, 0]}
+            L[1]["climb"] = {"hero": [0, 7.0]}
+            L[8]["climb"] = {"hero": [7.0, 0], "lou": [8.4, 0]}
             L[9]["on"] = "enzo"
             for ln in L:
                 if ln["who"] == "lou":

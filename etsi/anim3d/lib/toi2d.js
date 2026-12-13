@@ -479,6 +479,8 @@ export function extraOutfit(seed) {
     if (st === 'uniform') o.jacket = ['#24305a', '#2a2a3a', '#5a1e2e'][Math.floor(r(13) * 3)];
     if (st === 'zip') x.inner = ['#f4f4f4', '#2a2a3a', '#f2c12e'][Math.floor(r(13) * 3)];
     if (st === 'sweater' && r(14) < 0.4) x.stripe = J[Math.floor(r(15) * J.length)]; }
+  { const hc = (((typeof window !== 'undefined' && window.SPEC && window.SPEC.roles) || {}).hero || {}).color;   // 13/12 un figurant ne doit jamais ressembler au héros (même sweat bleu)
+    if (hc && !x.topStyle && !x.cardigan && o.jacket.toLowerCase() === '#3a7ad8') o.jacket = '#4aa86a'; if (hc && !x.topStyle && !x.cardigan && /^#2f5fe0$/i.test(o.jacket)) o.jacket = '#e8823a'; }
   x.lidBias = (girl ? -0.14 : 0) + (r(16) - 0.5) * 0.2; x.browArch = (r(17) - 0.5) * 10;   // 12/12 chaque visage a sa personnalité (pas tous le même regard)
   if (!girl && r(9) < 0.15) { o.hat = 'cap'; o.cap = J[Math.floor(r(10) * J.length)]; }
   return { o, x };

@@ -142,7 +142,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     dur = min(dur, 1.0)
             dur += min(float(ln.get("pause", 0)), 0.35) if not ln.get("keep") else float(ln.get("pause", 0))
             if who in ("narr", "narrateur"):   # voix off : on montre le héros (ou ln["on"]) qui vit la phrase, bouche fermée
-                bt = {"who": ln.get("on", "hero"), "do": ln.get("do", "think"), "expr": ln.get("expr", "neutral")}
+                bt = {"who": ln.get("on", "hero"), "do": ln.get("do", "narr"), "expr": ln.get("expr", "neutral")}
             else:
                 bt = {"who": who, "do": ln.get("do", "talk"), "expr": ln.get("expr")}
             txt = ln.get("text") or ""

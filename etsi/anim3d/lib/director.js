@@ -33,6 +33,7 @@ const SHADOW_MAT = (() => { const c = document.createElement('canvas'); c.width 
   const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }); m.userData.outlineParameters = { visible: false }; return m; })();
 const camera = new THREE.PerspectiveCamera(40, RW / RH, 0.03, 200);
 const scene = new THREE.Scene();
+window.__scene = scene;   // debug (aperçus)
 const hemi = new THREE.HemisphereLight('#dfe8ff', '#4a4560', 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff4e0', 1.2); sun.position.set(3, 6, 5); scene.add(sun);
 const lamp = new THREE.PointLight('#ffd9a0', 0, 8, 1.5); scene.add(lamp);

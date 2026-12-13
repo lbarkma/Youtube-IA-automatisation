@@ -176,7 +176,7 @@ export const SETS_REAL3 = {
     model(g, 'vintage_cabinet_01', { pos: [w / 2 - 0.3, 0, 1.3], rotY: -Math.PI / 2, h: 1.7 });
     model(g, 'island_tree_01', { pos: [3, -1.5, -9], h: 7, tint: '#ffb070' });
     return { real: true, hdri: firstHdri(['residential_garden', 'pretoria_gardens', 'hotel_room']), env: 0.8, room: { w, d, h }, sky: [],
-      slots: SLOTS3.kitchen_real, seated: {}, faceOpp: {}, extras: [], interior: true, mood: 'real', exposure: 0.85, grade: { tintH: [-0.15, -0.01, 0.15], sat: [1.55, 1.52, 1.5] } };
+      slots: SLOTS3.kitchen_real, seated: {}, faceOpp: {}, extras: [], interior: true, mood: 'real', exposure: 0.85, grade: { tintH: [-0.22, -0.01, 0.2], sat: [1.65, 1.65, 1.7] } };
   },
 
   // ------------------------------------------------------------------ atelier de Papi (garage d'horloger : établi, mille horloges, étagères, voiture bâchée)
@@ -485,7 +485,7 @@ function park(g, night) {
       slots: SLOTS3.park_real, seated: {}, faceOpp: {}, extras: extras.map(e => e.slice(0, 2)), extrasStand: true, interior: false, mood: 'real', grade: { tintH: [-0.06, -0.01, 0.06] } };
   }
   // ---- NUIT : tour en fer (pylône à treillis + échelle + plateforme), grille à barreaux et cadenas, lampions, lampadaires, feu d'artifice après minuit
-  const tw = new THREE.Group(); tw.position.set(0, 0, -5.4); g.add(tw); const iron = plain('#5a5a62', 0.5, 0.7), H = 10, B = 1.6, T = 0.55;
+  const tw = new THREE.Group(); tw.position.set(0, 0, -5.4); g.add(tw); const iron = plain('#5a5a62', 0.5, 0.7), H = 10, B = 1.1, T = 1.1;   // 13/12 tour droite (l'échelle suit la face avant, les persos grimpent devant les entretoises)
   const legX = (y) => B - (B - T) * (y / H);
   for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const p0 = new THREE.Vector3(sx * B, 0, sz * B), p1 = new THREE.Vector3(sx * T, H, sz * T); const L = p0.distanceTo(p1);
     const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, L, 6), iron); leg.position.copy(p0.clone().add(p1).multiplyScalar(0.5)); leg.lookAt(p1); leg.rotateX(Math.PI / 2); leg.castShadow = true; tw.add(leg); }
@@ -493,9 +493,9 @@ function park(g, night) {
     for (const [ax, az, bx, bz] of [[-1, 1, 1, 1], [-1, -1, 1, -1], [-1, -1, -1, 1], [1, -1, 1, 1]]) { const p0 = new THREE.Vector3(ax * a, y, az * a), p1 = new THREE.Vector3(bx * a, y, bz * a);
       const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, p0.distanceTo(p1), 5), iron); hb.position.copy(p0.clone().add(p1).multiplyScalar(0.5)); hb.lookAt(p1); hb.rotateX(Math.PI / 2); tw.add(hb);
       const q0 = new THREE.Vector3(ax * a, y, az * a), q1 = new THREE.Vector3(bx * b2, Math.min(H, y + 1.6), bz * b2); const xb = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, q0.distanceTo(q1), 5), iron); xb.position.copy(q0.clone().add(q1).multiplyScalar(0.5)); xb.lookAt(q1); xb.rotateX(Math.PI / 2); tw.add(xb); } }
-  boxR(tw, 1.6, 0.1, 1.6, iron, [0, H, 0]); for (const s of [-1, 1]) { boxR(tw, 1.6, 0.6, 0.04, iron, [0, H + 0.35, s * 0.8]); boxR(tw, 0.04, 0.6, 1.6, iron, [s * 0.8, H + 0.35, 0]); }
-  { const lad = new THREE.Group(); lad.position.set(0, 0, 1.25); tw.add(lad); for (const dx of [-0.22, 0.22]) boxR(lad, 0.04, H, 0.04, plain('#7a7a82', 0.4, 0.8), [dx, H / 2, -0.35], [-0.04, 0, 0]);
-    for (let y = 0.3; y < H; y += 0.32) boxR(lad, 0.44, 0.03, 0.03, plain('#7a7a82', 0.4, 0.8), [0, y, -0.35 - (y / H) * 0.64]); }
+  boxR(tw, 2 * T + 0.3, 0.1, 2 * T + 0.3, iron, [0, H, 0]); for (const s of [-1, 1]) { boxR(tw, 2 * T + 0.3, 0.6, 0.04, iron, [0, H + 0.35, s * (T + 0.15)]); boxR(tw, 0.04, 0.6, 2 * T + 0.3, iron, [s * (T + 0.15), H + 0.35, 0]); }
+  { const lad = new THREE.Group(); lad.position.set(0, 0, T + 0.12); tw.add(lad); for (const dx of [-0.24, 0.24]) boxR(lad, 0.04, H + 0.4, 0.04, plain('#7a7a82', 0.4, 0.8), [dx, (H + 0.4) / 2, 0]);
+    for (let y = 0.3; y < H; y += 0.32) boxR(lad, 0.48, 0.03, 0.03, plain('#7a7a82', 0.4, 0.8), [0, y, 0]); }
   const red = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), glow('#ff3a2a')); red.position.set(0, H + 0.9, 0); tw.add(red);
   // grille ronde autour de la tour (barreaux de 20 cm) + portail cadenassé + panneau « ACCÈS INTERDIT DEPUIS 1990 »
   bars(g, -2.6, 2.6, -2.75, 2.0, 0.2, '#3a3a44');
@@ -531,7 +531,7 @@ export const SLOTS3 = {
   bakery_real: { a: [-0.6, 0.6], b: [0.6, 0.3], c: [1.4, 1.2], d: [-1.4, 1.3], far: [0, -1.6], counter_b: [-0.2, -0.7], door_b: [1.7, 1.6] },
   bus_real: { a: [-0.6, 0.6], b: [0.6, 0.3], c: [0.3, 1.2], d: [-0.3, 1.3], far: [0, -3], seat_l: [-0.55, 0.2], aisle_b: [0.15, 0.6], seat_r: [0.55, -0.6] },
   gym_real: { a: [-0.6, 0.6], b: [0.6, 0.3], c: [1.4, 1.2], d: [-1.4, 1.3], far: [0, -3], stand: [0, 1.2], court: [0, -3.5] },
-  park_night_real: { a: [-0.6, 0.6], b: [0.6, 0.3], c: [1.4, 1.2], d: [-1.4, 1.3], far: [0, -3], tower_gate: [0, -2.4], tower_top: [0, -3.6], ladder: [0.14, -4.3], path_n: [0.6, 1.4], lake_n: [-2.2, 0.8] },
+  park_night_real: { a: [-0.6, 0.6], b: [0.6, 0.3], c: [1.4, 1.2], d: [-1.4, 1.3], far: [0, -3], tower_gate: [0, -2.4], tower_top: [0, -3.6], ladder: [0.12, -3.98], path_n: [0.6, 1.4], lake_n: [-2.2, 0.8] },
   plaza_night_real: { a: [-0.6, 0.6], b: [0.6, 0.3], c: [1.4, 1.2], d: [-1.4, 1.3], far: [0, -3], stage_p: [0, -1.5] },
 };
 const OUT = ['island_tree_01', 'painted_wooden_bench', 'metal_trash_can', 'street_lamp_01', 'shrub_01', 'shrub_02', 'shrub_03', 'shrub_04', 'modular_urban_apartments_facade'];

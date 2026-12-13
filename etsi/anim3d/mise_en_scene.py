@@ -108,7 +108,7 @@ SETS.update({
                      ([0.6, 1.75, 3.6], [-0.2, 1.1, -2.0]), ([-0.6, 1.75, -3.6], [0.2, 1.1, 2.0]), fov=64, wide_dist=2.2),
     "gym_real": _gen((-12, 12, -10, 10), {"stand": (0.0, 1.2), "court": (0.0, -3.5)},
                      ([2.0, 2.2, 4.6], [-0.4, 1.3, -3.0]), ([-1.8, 1.9, -5.0], [0.3, 1.4, 1.5])),
-    "park_night_real": _gen((-14, 14, -14, 14), {"tower_gate": (0.0, -2.4), "tower_top": (0.0, -3.6), "ladder": (0.14, -4.3), "path_n": (0.6, 1.4), "lake_n": (-2.2, 0.8)},
+    "park_night_real": _gen((-14, 14, -14, 14), {"tower_gate": (0.0, -2.4), "tower_top": (0.0, -3.6), "ladder": (0.12, -3.98), "path_n": (0.6, 1.4), "lake_n": (-2.2, 0.8)},
                             ([2.4, 1.8, 5.4], [-0.3, 2.0, -3.0]), ([-2.0, 1.9, -6.5], [0.3, 1.0, 1.0])),
     "plaza_night_real": _gen((-14, 14, -14, 14), {"stage_p": (0.0, -1.5)},
                              ([2.2, 1.7, 5.2], [-0.4, 1.9, -3.0]), ([-2.0, 1.9, -6.0], [0.3, 1.0, 1.0])),
@@ -128,6 +128,7 @@ TALK_STAND = ["talk", "present", "palms_low", "point", "shrug", "hold_pen", "pen
 LISTEN_STAND = ["idle", "hips", "arms_crossed", "clasp", "hold_pen", "fid_phone", "fid_strings", "fid_rub", "fid_pen", "fid_phone"]   # 12/12 TOI : les ados qui écoutent s'occupent les mains (téléphone, cordons, stylo)   # celui qui écoute debout ne reste pas les bras ballants
 TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug", "fid_pen", "fid_chin"]
 REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry", "scared": "scared", "smug": "fidget", "content": "fidget", "nervous": "nervous"}
+NARR_STAND = ["idle", "hips", "arms_crossed", "clasp", "fid_phone", "fid_strings", "fid_rub", "look_around", "think", "palms_low", "idle"]
 PEN_ACTS = {"hold_pen": "palms_low", "pen_hip": "hips", "fid_pen": "fid_rub", "pen_coin": "hips", "pen_chest": "arms_crossed", "pen_l": "idle"}   # 13/12 hors de la classe
 EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap", "climb", "ear_tug", "shrink"}
 
@@ -168,6 +169,7 @@ class Stage:
         self.shots: list[dict] = []
         self.board = None
         self.n_tight = 0
+        self.n_extras = scene.get("extras")   # 13/12 nombre de figurants voulu dans cette scène (0 = personne autour)
         self.y: dict[str, float] = {r: float(v) for r, v in (scene.get("heights") or {}).items()}   # 13/12 persos en hauteur (tour, échelle)
         self.climb: dict[str, tuple] = {}   # rôle -> (t0, t1, y0, y1) pendant le temps en cours
 
@@ -238,6 +240,8 @@ class Stage:
         return c
 
     def speaker_action(self, role, do):
+        if do == "narr":   # 13/12 voix off : le héros vit la phrase (mains occupées, regard), pas toujours la main au menton
+            return self.rng.choice(["fidget", "fid_rub", "desk_hands"] if self.seated.get(role) else NARR_STAND)
         if do in EMOTION_ACTIONS:
             return do
         return self.rng.choice(TALK_SIT if self.seated.get(role) else TALK_STAND)
@@ -260,7 +264,9 @@ class Stage:
             if r in self.climb and "action" in c and c["action"] not in ("ear_tug",):
                 c["action"] = "climb"; c.pop("seq", None); c["yaw_deg"] = 180; c.pop("face_to", None)   # face à l'échelle
             elif max(y0, y1) > 0.3 and c.get("action") not in ("ear_tug", "climb"):
-                c["action"] = "cling"; c.pop("seq", None); c["yaw_deg"] = 180; c.pop("face_to", None)   # en hauteur : accroché à l'échelle, jamais un geste de la vie courante
+                c["action"] = "cling"; c.pop("seq", None); c.pop("face_to", None)
+                if c.get("expr") in (None, "neutral", "think", "calm", "smug", "sly", "content"):
+                    c["expr"] = "scared"; c.pop("faces", None)   # accroché à 8 m du sol : jamais l'air serein   # en hauteur : accroché à l'échelle, jamais un geste de la vie courante
             if self.set_key != "classroom_real" and c.get("action") in PEN_ACTS:   # un stylo n'a rien à faire au parc ou au stade
                 c["action"] = PEN_ACTS[c["action"]]
             if self.set_key != "classroom_real" and c.get("seq"):
@@ -268,6 +274,23 @@ class Stage:
         bd = self.G.get("bounds")   # 12/12 caméra posée : jamais dans un mur (couloir étroit, chambre)
         if bd and k.get("cam_pos"):
             cp = k["cam_pos"]; k["cam_pos"] = [round(min(max(cp[0], bd[0]), bd[1]), 3), cp[1], round(min(max(cp[2], bd[2]), bd[3]), 3)]
+        if chars and k.get("cam_pos") and framing in ("closeup", "extreme", "medium"):   # 13/12 aucune tête collée à celle du sujet (devant ou derrière) dans un plan serré
+            cp = k["cam_pos"]; fr0 = chars[focus]["role"]
+            fx_, fz_ = (chars[focus].get("xz") or self.pos.get(fr0, (0, 0)))[:2] if chars[focus].get("xz") else self.pos.get(fr0, (0, 0))
+            a0 = math.atan2(fx_ - cp[0], fz_ - cp[2]); d0 = _d((fx_, fz_), (cp[0], cp[2])) or 1
+            lim = math.atan2({"closeup": 0.55, "extreme": 0.6, "medium": 0.36}[framing], d0)
+            hide = list(k.get("hide") or [])
+            for c in chars:
+                r = c["role"]
+                if r == fr0 or not c.get("_cast") or r in hide: continue
+                qx, qz = (c.get("xz") or self.pos.get(r, (99, 99)))[:2]
+                da = abs((math.atan2(qx - cp[0], qz - cp[2]) - a0 + math.pi) % (2 * math.pi) - math.pi)
+                if da < lim:
+                    hide.append(r)
+            if hide:
+                k["hide"] = hide
+        if self.n_extras is not None:
+            k.setdefault("extras", self.n_extras)
         s = {"start": round(start, 3), "end": round(end, 3), "bg": self.set_key, "framing": framing, "chars": chars, "focus": focus,
              "camera": k.pop("camera", None) or self.rng.choice(["dolly", "static", "pan_left", "pan_right", "zoom_in"])}
         s.update(k)
@@ -310,20 +333,23 @@ class Stage:
         """Caméra posée pour un perso dans n'importe quel lieu : devant son visage, de 3/4, côté où il y a de la place."""
         role = ch["role"]; x, z = self.pos[role]; tall = self.tall(role)
         t0, t1 = getattr(self, "_t", (0, 0))
-        hy = (1.08 if self.seated.get(role) else round(1.6 * tall, 3)) + self.yat(role, (t0 + t1) / 2)   # 13/12 + hauteur (tour)   # 12/12 22h : centre réel de la tête debout (1.42 coupait le haut du crâne)
+        hy = (1.08 if self.seated.get(role) else round((1.19 if self.kid(role) else 1.6) * tall, 3)) + self.yat(role, (t0 + t1) / 2)   # 13/12 un enfant a la tête plus bas   # 13/12 + hauteur (tour)   # 12/12 22h : centre réel de la tête debout (1.42 coupait le haut du crâne)
         other = ch.get("face_to")
         if other in self.pos and _d(self.pos[other], (x, z)) > 0.05 and not self.seated.get(role):   # assis : il regarde toujours devant lui (+z)
             ox, oz = self.pos[other]; L = _d((ox, oz), (x, z)); dx, dz = (ox - x) / L, (oz - z) / L
         else:
             dx, dz = 0.0, 1.0
-        if role in self.climb or self.y.get(role, 0) > 0.3:   # 13/12 sur l'échelle : filmé de côté (profil), dos à la tour
-            dx, dz = (1.0 if x >= 0 else -1.0), 0.25
         bd = self.G.get("bounds") or (-99, 99, -99, 99)
         if framing == "over_shoulder" and other in self.pos:   # derrière l'épaule de celui qui écoute
             ox, oz = self.pos[other]; px, pz = -dz, dx
             cx = min(max(ox + dx * 1.0 + px * 1.0, bd[0]), bd[1]); cz = min(max(oz + dz * 1.0 + pz * 1.0, bd[2]), bd[3])   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
-        dist = {"medium": 1.5, "closeup": 1.05, "extreme": 0.85, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
+        dist = {"medium": 1.6, "closeup": 1.3, "extreme": 0.95, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
+        high = role in self.climb or self.y.get(role, 0) > 0.3
+        if high and framing != "wide":   # 13/12 sur l'échelle : caméra plus loin, de face (hors de la tour et de ses entretoises)
+            dist *= 1.7
+        if framing in ("medium", "closeup", "extreme"):   # 13/12 un adulte « tall » a une tête plus grande : on recule d'autant (sinon tête coupée, badge dessus)
+            dist *= max(0.85, tall)
         best = None
         def hidden(cx, cz):   # un autre perso de la scène entre la caméra et le sujet ?
             sx, sz = x - cx, z - cz; L2 = sx * sx + sz * sz or 1
@@ -331,20 +357,24 @@ class Stage:
                 if r2 == role: continue
                 u = ((qx - cx) * sx + (qz - cz) * sz) / L2
                 if 0.05 < u < 0.92 and _d((cx + sx * u, cz + sz * u), (qx, qz)) < 0.45: return True
+                if 1.0 <= u < 2.6 and _d((cx + sx * u, cz + sz * u), (qx, qz)) < 0.32 * u: return True   # 13/12 juste DERRIÈRE le sujet : les deux têtes se chevaucheraient
             return False
-        for ang in (35, -35, 50, -50, 20, -20, 70, -70):
+        for ang in ((15, -15, 30, -30, 45, -45) if high else (35, -35, 50, -50, 20, -20, 70, -70)):
             r = math.radians(ang); vx, vz = dx * math.cos(r) - dz * math.sin(r), dx * math.sin(r) + dz * math.cos(r)
             cx = min(max(x + vx * dist, bd[0]), bd[1]); cz = min(max(z + vz * dist, bd[2]), bd[3])
             got = _d((cx, cz), (x, z)) - (5 if hidden(cx, cz) else 0)
             if best is None or got > best[0] + 0.15:
                 best = (got, cx, cz)
         _, cx, cz = best
-        ly = hy - {"medium": 0.14, "wide": 0.55}.get(framing, 0.0) + (0.1 if framing == "extreme" else 0)   # 12/12 22h : tête jamais coupée en haut
+        ly = hy - {"medium": 0.14, "wide": 0.55}.get(framing, 0.0) + (0.1 if framing == "extreme" else 0) + (0.06 if framing == "closeup" else 0)   # 13/12 place pour le badge au-dessus de la tête   # 12/12 22h : tête jamais coupée en haut
         d_real = _d((cx, cz), (x, z))
         if framing in ("medium", "closeup") and d_real < dist * 0.8:   # caméra bloquée par un mur : on recule le regard vers le haut de la tête
             ly += 0.08
         return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z],
                 "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30, "wide": 48}.get(framing, 42), "near_cull": 0.8}
+
+    def kid(self, role):
+        return bool(((self.spec.get("roles") or {}).get(role) or {}).get("kid"))
 
     def tall(self, role):
         return float(((self.spec.get("roles") or {}).get(role) or {}).get("tall") or 1.0)
@@ -568,6 +598,8 @@ def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
         shots += st.run(sc)
         board = board or st.board
     shots.sort(key=lambda x: x["start"])
+    for s in shots:   # 13/12 la distribution de chaque plan est déjà complète ici : le moteur ne doit pas y ajouter les persos d'autres scènes du même décor (fantômes)
+        s["continuity"] = False
     spec = dict(base or {})
     spec.setdefault("W", 1920); spec.setdefault("H", 1080); spec.setdefault("engine", "3d"); spec.setdefault("look", "toi")
     spec.setdefault("real", True); spec.setdefault("captions", False); spec.setdefault("hide_title", True); spec.setdefault("lang", "fr")
