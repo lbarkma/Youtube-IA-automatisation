@@ -328,7 +328,6 @@ export const SETS_REAL2 = {
     const back = new THREE.Group(); back.position.set(0, 0, -d / 2); g.add(back);
     plane(back, w, h - 2.4, wallUp(w, h - 2.4), [0, 2.4 + (h - 2.4) / 2, 0]); plane(back, w, 2.4, wallTile(w), [0, 1.2, 0.005]);
     plane(g, d, h - 2.4, wallUp(d, h - 2.4), [w / 2, 2.4 + (h - 2.4) / 2, 0], [0, -Math.PI / 2, 0]); plane(g, d, 2.4, wallTile(d), [w / 2 - 0.005, 1.2, 0], [0, -Math.PI / 2, 0]);
-    plane(g, w, h, wallUp(w, h), [0, h / 2, d / 2], [0, Math.PI, 0]);
     // frise bleue + grande horloge + tableau des records + panneaux de consignes
     for (const [grp, W2] of [[back, w]]) boxR(grp, W2, 0.12, 0.02, plain('#2a6ad8', 0.5), [0, 2.46, 0.01]);
     boxR(g, 0.02, 0.12, d, plain('#2a6ad8', 0.5), [w / 2 - 0.01, 2.46, 0]);
@@ -339,6 +338,18 @@ export const SETS_REAL2 = {
       c.fillStyle = '#333'; for (let i = 0; i < 7; i++) c.fillRect(30, 130 + i * 34, (W2 - 60) * (0.55 + (i * 37 % 40) / 100), 12); }), 0.6);
     plane(g, 0.75, 1.0, sign('INTERDIT', '#d8382a'), [w / 2 - 0.012, 1.7, -4], [0, -Math.PI / 2, 0]); plane(g, 0.75, 1.0, sign('DOUCHE', '#2a6ad8'), [w / 2 - 0.012, 1.7, 2.5], [0, -Math.PI / 2, 0]);
     plane(back, 0.75, 1.0, sign('PROFONDEUR 1,80 m', '#2a6ad8'), [-4.5, 1.7, 0.012]);
+    { const fr = new THREE.Group(); fr.position.set(0, 0, d / 2); fr.rotation.y = Math.PI; g.add(fr);   // 13/12 mur d'entrée : n'était qu'un aplat sombre dans les gros plans
+      plane(fr, w, h - 2.4, wallUp(w, h - 2.4), [0, 2.4 + (h - 2.4) / 2, 0]); plane(fr, w, 2.4, wallTile(w), [0, 1.2, 0.005]);
+      boxR(fr, w, 0.12, 0.02, plain('#2a6ad8', 0.5), [0, 2.46, 0.01]);
+      const door = (x, txt, col) => { boxR(fr, 1.2, 2.2, 0.05, plain(col, 0.45), [x, 1.1, 0.03]); boxR(fr, 0.06, 0.3, 0.06, plain('#e4e8ec', 0.2, 1.0), [x + 0.45, 1.05, 0.08]);
+        plane(fr, 1.3, 0.35, std(canvasTex(390, 105, (c, W2, H2) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W2, H2); c.fillStyle = col; c.font = 'bold 40px sans-serif'; c.textAlign = 'center'; c.fillText(txt, W2 / 2, 66); }), 0.5), [x, 2.6, 0.02]);
+        boxR(fr, 0.36, 0.36, 0.02, plain('#fff', 0.5), [x, 1.6, 0.06]); };
+      door(-4.8, 'VESTIAIRES F', '#e04a8a'); door(-2.6, 'VESTIAIRES G', '#2a6ad8'); door(5.6, 'INFIRMERIE', '#3ab86a');
+      plane(fr, 5.0, 1.1, std(canvasTex(1000, 220, (c, W2, H2) => { c.fillStyle = '#1a3f8a'; c.fillRect(0, 0, W2, H2); c.fillStyle = '#ffd23a'; c.font = 'bold 92px sans-serif'; c.textAlign = 'center'; c.fillText('CLUB DE NATATION', W2 / 2, 120);
+        c.fillStyle = '#fff'; c.font = '44px sans-serif'; c.fillText('Entraînements lun · mer · ven', W2 / 2, 185); }), 0.6), [1.4, 3.9, 0.02]);
+      plane(fr, 0.75, 1.0, sign('HORAIRES', '#f08a24'), [3.6, 1.6, 0.012]); plane(fr, 0.75, 1.0, sign('BONNET OBLIGATOIRE', '#d8382a'), [0.2, 1.6, 0.012]);
+      for (let k = 0; k < 5; k++) { const bag = ['#e03a2e', '#2a2a3a', '#3ab86a', '#f2d23a', '#7a4ad8'][k]; boxR(fr, 0.5, 0.35, 0.3, plain(bag, 0.7), [-0.2 + k * 0.62, 0.62, 0.45]); }
+      boxR(fr, 3.4, 0.08, 0.5, plain('#c8a070', 0.6), [1.05, 0.42, 0.4]); for (const x of [-0.5, 2.6]) boxR(fr, 0.08, 0.42, 0.4, plain('#9aa4ae', 0.4, 0.5), [x, 0.21, 0.4]); }
     // gradins (côté droit) + bancs + chaise du maître-nageur + bouées, frites, planches, serviettes
     for (let k = 0; k < 4; k++) { boxR(g, 0.9, 0.45, 9, plain('#c8ccd2', 0.5, 0.2), [w / 2 - 0.5 - k * 0.0 - (3 - k) * 0.9, 0.225 + k * 0.45, -3.5]);
       boxR(g, 0.9, 0.05, 9, plain(['#e8503a', '#f2b230', '#3a7ad8', '#4aa86a'][k], 0.5), [w / 2 - 0.5 - (3 - k) * 0.9, 0.47 + k * 0.45, -3.5]); }
@@ -370,7 +381,7 @@ export const SETS_REAL2 = {
     model(g, 'island_tree_01', { pos: [-14, -0.4, -4], h: 8, tint: '#ffb070' }); model(g, 'island_tree_01', { pos: [-15, -0.4, 6], h: 7, tint: '#ffb070' });
     plane(g, 30, 40, pbr(firstTex(['grass', 'leafy_grass']), 30, 40, { tile: 4, tint: '#c8d8b0' }), [-22, -0.02, 0], [-Math.PI / 2, 0, 0]);
     // figurants : nageurs dans l'eau (seule la tête et les épaules dépassent), élèves sur la plage et dans les gradins
-    const SW = -1.1, extras = [[-5.6, -6.0, SW, 'swim'], [-3.8, -2.0, SW, 'swim'], [-2.0, -5.5, SW, 'swim'], [-0.2, -4.2, SW, 'swim'], [1.6, -1.0, SW, 'swim'], [-5.6, 1.0, SW, 'swim'], [-0.2, 1.2, SW, 'swim'], [-2.0, 0.6, SW, 'swim'],
+    const SW = -1.1, extras = [[-5.6, -6.0, SW, 'swim'], [-3.8, -2.0, SW, 'swim'], [-2.0, -5.5, SW, 'swim'], [-0.2, -4.2, SW, 'swim'], [-5.6, 1.0, SW, 'swim'], [-0.2, 1.2, SW, 'swim'], [-2.0, 0.6, SW, 'swim'],
       [bx1 + 1.0, 0.9], [bx1 + 1.5, 0.3], [bx1 + 2.6, 0.6], [bx1 + 3.0, 1.2], [bx1 + 1.2, -2.8], [bx1 + 1.7, -3.4],
       [-5.6, 6.6], [-5.0, 7.2], [-3.1, 6.4], [0.4, 9.4], [1.0, 9.9], [-1.6, 10.2],
       [w / 2 - 1.3, -1.0, 0.9], [w / 2 - 1.3, -4.5, 0.9], [w / 2 - 0.4, -2.5, 1.35], [w / 2 - 0.4, -6.0, 1.35], [w / 2 - 2.2, -5.5, 0.45]];

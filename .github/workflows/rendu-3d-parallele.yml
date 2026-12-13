@@ -54,6 +54,7 @@ jobs:
       shards: ${{ steps.p.outputs.shards }}
       scale: ${{ steps.p.outputs.scale }}
       name: ${{ steps.p.outputs.name }}
+      audio_only: ${{ steps.p.outputs.audio_only }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -78,6 +79,7 @@ jobs:
           print('spec=' + spec); print('audio=' + ('prep/audio.m4a' if script else g('audio', ''))); print('shards=%d' % n)
           print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(script or spec).stem))
           print('idx=' + json.dumps(list(range(n))))
+          print('audio_only=' + ('1' if c.get('audio_only') else ''))   # 13/12 : refaire seulement la bande son (voix en cache = 0 crédit), sans rendre l'image
           PY
       # longue automatique : voix ElevenLabs → minutage → mise en scène → SPEC + bande son (voix, bruitages, musique)
       - if: steps.p.outputs.script != ''
@@ -109,6 +111,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
           python -m etsi.anim3d.longue_auto "${{ steps.p.outputs.script }}" prep
+          if [ -n "${{ steps.p.outputs.audio_only }}" ]; then
+            NAME="${{ steps.p.outputs.name }}"; cp prep/audio.m4a "$NAME.audio.m4a"; ffmpeg -y -loglevel error -i prep/voix.wav -c:a aac -b:a 192k "$NAME.voix.m4a"
+            cp prep/minutage.json "$NAME.minutage.json"
+            GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh release upload rendus-3d "$NAME.audio.m4a" "$NAME.voix.m4a" "$NAME.minutage.json" --clobber
+          fi
           rm -rf prep/sfx prep/voix.wav; ls prep/voix | wc -l
       - if: steps.p.outputs.script != ''
         uses: actions/upload-artifact@v4
@@ -119,6 +126,7 @@ jobs:
 
   render:
     needs: plan
+    if: needs.plan.outputs.audio_only == ''
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:

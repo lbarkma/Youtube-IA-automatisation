@@ -194,7 +194,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     files = [(tt, f, v) for tt, f, v in files if f]
     music = pick_music(cfg, total, outdir / "musique.m4a") if script.get("music", True) else None
     ins = ["-i", str(voice_wav)]
-    filt = ["[0:a]aformat=channel_layouts=stereo,asplit=2[voix][key]"]
+    filt = ["[0:a]aformat=channel_layouts=stereo,acompressor=threshold=-22dB:ratio=4:attack=5:release=120:makeup=2,asplit=2[voix][key]"]   # 13/12 mesuré sur TOI : voix très régulière (LRA 2,7 LU)
     mixes = ["[voix]"]
     for k, (tt, f, v) in enumerate(files, start=1):
         ins += ["-i", str(f)]
@@ -204,12 +204,12 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     if music:
         m = len(files) + 1
         ins += ["-i", str(music)]
-        # musique discrète qui s'efface quand on parle (comme TOI)
-        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.16[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
+        # 13/12 mesuré sur 5 min de TOI : pas de mélodie audible, juste un fond grave ~34 dB sous la voix (nous : ~19 dB, mélodie nette) → fond très bas et adouci
+        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,lowpass=f=900,volume=0.05[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
         mixes.append("[mud]")
     else:
         filt.append("[key]anullsink")
-    filt.append("".join(mixes) + f"amix=inputs={len(mixes)}:normalize=0:duration=first,loudnorm=I=-15:TP=-1.5:LRA=11[out]")
+    filt.append("".join(mixes) + f"amix=inputs={len(mixes)}:normalize=0:duration=first,pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,loudnorm=I=-14:TP=-1:LRA=4[out]")
     audio = outdir / "audio.m4a"
     run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-c:a", "aac", "-b:a", "192k",
          "-ar", "44100", "-t", f"{total}", audio])
