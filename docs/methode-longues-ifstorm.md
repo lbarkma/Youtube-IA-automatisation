@@ -17,8 +17,15 @@
 - Une **romance** est possible et souhaitée dans certaines histoires, façon bon manga : regards, mains qui se frôlent,
   rougir, dormir sur l'épaule, presque-bisou interrompu, aveu. Rien d'explicite, pas de nudité, pas de langage sexuel :
   la vidéo doit rester tout public pour YouTube.
-- Les miniatures peuvent reprendre les codes MrCoolBoy (deux persos proches, regard gêné, objet du concept), toujours
-  avec des persos adultes et sans rien de suggestif.
+- Miniatures : style TOI, PAS MrCoolBoy (règle de Bryan 13/12 10h55 : celles de TOI marchent mieux que les miniatures
+  sexy de MrCoolBoy). Recette TOI :
+  - le héros à grosse tête blanche ronde (petits yeux noirs), sweat bleu et sac à dos ;
+  - un 2e perso choqué (gouttes de sueur, yeux exorbités) ;
+  - un décor de jour très coloré et ensoleillé ;
+  - 1 ou 2 objets qui racontent le pouvoir ;
+  - des étiquettes façon BD avec flèches rouges (« IL COURT À 300 km/h » / « 60 km/h »), parfois un compteur ;
+  - rien de sexy ni de suggestif.
+  Prompt de référence : `scripts/thumb_toi.py` (variantes AB/AC/AD, branche claude/project-thread-b6jdn7).
 
 ## 1. Le concept : une règle chiffrée + un objet + un verrou
 
