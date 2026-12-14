@@ -89,11 +89,11 @@ S = [
     # 17 ça déborde, il lève les mains
     shot(17, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -0.9, 'overflow': True, 'speed': 1.0}]),
-    # 18 le pantalon trempé (vue d'en haut) ; la mère attrape la bouteille (TOI 0:29), elle la garde ensuite (objets en continuité)
-    shot(18, framing='insert', chars=[HERO('shock', 'shock'), MOM('reach', 'shock', holding='juice_bottle', holding_from=0.3)], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.42, 0.72, 0.05], cam_fov=44, set_cull=1.1,
+    # 18 le pantalon trempé (vue d'en haut) ; la bouteille verse encore
+    shot(18, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.42, 0.72, 0.05], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -3.0, 'overflow': True, 'speed': 1.0}]),
-    # 19 la mère le dévisage
-    shot(19, chars=[MOM('clasp', 'stern', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.05, 1.18, 1.25], cam_look=[1.15, 1.0, 0.05], cam_fov=48),
+    # 19 la mère le dévisage, elle a repris la bouteille (TOI 0:29) et la garde ensuite (objets en continuité)
+    shot(19, chars=[MOM('clasp', 'stern', face_to='hero', holding='juice_bottle'), HERO('clasp', 'nervous')], cam_pos=[1.05, 1.18, 1.25], cam_look=[1.15, 1.0, 0.05], cam_fov=48),
     # 20 « Depuis quand tu parles japonais, toi ? »
     shot(20, chars=[MOM('sit_talk', 'stern', face_to='hero'), HERO()], cam_pos=[0.85, 1.25, 0.85], cam_look=[0.98, 1.2, 0.05], cam_fov=38, camera='zoom_in'),
     # 21 l'hôtesse rouge dans l'allée

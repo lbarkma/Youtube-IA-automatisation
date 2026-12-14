@@ -3,7 +3,7 @@
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
 import { makePost, DOF } from './post.js';
-import { makeChar2d, pose2d, draw2d } from './chars2d.js';
+import { makeChar2d, pose2d, draw2d, DRAWN_HELD } from './chars2d.js';
 const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI : figurants, caméra plus vivante, gros plans serrés
 const STYLE2D = (window.SPEC || {}).char_style !== '3d'   // persos 2D dessinés par défaut (validé par Bryan le 03/12);   // persos 2D dessinés (03/12, essai style Mr omi)
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
@@ -173,7 +173,7 @@ function buildShot(shot) {
     } else if (ch.seated && info.sofa && Math.abs(ch.base.x) < 1.2) { ch.base.z = info.sofa.z + 0.25; ch.seatY = info.sofa.y; }
     else ch.seatY = info.seatY ?? 0.47;
     // objet tenu en main
-    const holdName = (ch.is2d && /_back$/.test(ch.spec.holding || '')) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
+    const holdName = (ch.is2d && (/_back$/.test(ch.spec.holding || '') || DRAWN_HELD.has(ch.spec.holding))) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
     if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.1, 0.03); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); ch.held = p; }
   });
   // objets du plan

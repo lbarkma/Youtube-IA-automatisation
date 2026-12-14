@@ -195,6 +195,17 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   const shade = mul(col, 0.86);
   // revers du gant (poignet)
   shape(g, c => rrect(c, -26 * k, -30 * k, 26 * k, -12 * k, 8 * k), col, 6);
+  if (held === 'juice_bottle') {   // 14/12 Bryan : bouteille de jus TENUE (dessinée derrière la main, doigts refermés dessus, toujours droite)
+    fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const b = k * 1.15;
+    shape(g, c => { c.moveTo(-9 * b, -118 * b); c.lineTo(-9 * b, -104 * b); c.quadraticCurveTo(-22 * b, -96 * b, -22 * b, -80 * b); c.lineTo(-22 * b, 40 * b); c.quadraticCurveTo(-22 * b, 46 * b, -16 * b, 46 * b);
+      c.lineTo(16 * b, 46 * b); c.quadraticCurveTo(22 * b, 46 * b, 22 * b, 40 * b); c.lineTo(22 * b, -80 * b); c.quadraticCurveTo(22 * b, -96 * b, 9 * b, -104 * b); c.lineTo(9 * b, -118 * b); c.closePath(); }, '#eaf4fa', 5);
+    shape(g, c => rrect(c, -19 * b, -74 * b, 19 * b, 43 * b, 4 * b), '#f2c230', 0);   // le jus
+    shape(g, c => rrect(c, -22 * b, -30 * b, 22 * b, 14 * b, 0), '#fbf6ea', 3);   // étiquette
+    shape(g, c => rrect(c, -22 * b, 4 * b, 22 * b, 12 * b, 0), '#d8262a', 0);
+    g.fillStyle = '#d8262a'; g.font = `900 ${9 * b}px "Noto Sans JP", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('りんご', 0, -19 * b); g.fillText('ジュース', 0, -7 * b);
+    shape(g, c => rrect(c, -11 * b, -130 * b, 11 * b, -116 * b, 3 * b), '#2a8a3a', 4);   // bouchon vert
+    g.restore();
+  }
   if (!fist) {   // doigts (derrière la paume), légèrement écartés
     for (const [dx, len, rot] of [[-17, 34, 0.22], [-2, 40, 0.04], [13, 36, -0.14]]) {
       g.save(); g.translate(dx * k * side, 10 * k); g.rotate(rot * side);
