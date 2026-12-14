@@ -151,6 +151,13 @@ DUO = {   # 14/12 gestes à deux : écart (m), geste de celui qui fait, de l'aut
 }
 
 
+REACT_TO = {   # 14/12 réaction par défaut de celui qui écoute, selon l'émotion de celui qui parle
+    "shock": "shock", "angry": "scared", "stern": "nervous", "laugh": "laugh", "grin": "smile", "sad": "sad", "cry": "sad",
+    "sly": "think", "smug": "stern", "nervous": "think", "scared": "shock", "think": "think", "suspicious": "nervous",
+    "smile": "smile", "content": "smile", "tired": "tired", "dazed": "dazed",
+}
+
+
 def _d(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
@@ -791,8 +798,11 @@ class Stage:
                 continue
             if i % 2 == 1 and listeners:   # réaction de celui qui écoute
                 L = listeners[(i // 2) % len(listeners)]
+                react = react or REACT_TO.get(expr or "", None)   # 14/12 sans consigne : il réagit à l'émotion de celui qui parle (pas un visage neutre)
                 ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(LISTEN_STAND[:5] if self.tall(L) > 1.05 else LISTEN_STAND))
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
+                if react and s1 - s0 >= 1.2:   # 14/12 TOI : la réaction ARRIVE pendant le plan (visage calme, puis il encaisse)
+                    cs[0]["faces"] = [[0, "neutral" if react not in ("neutral", "calm") else "think"], [round((s1 - s0) * 0.35, 2), react]]
                 if self.seated.get(L):   # 4 angles qui tournent : 3/4, ras de la table, 3/4 opposé, profil depuis l'allée
                     kind = ["group", "desk", "three_left", "group", "profile"][self.n_tight % 5]   # (plongée de dos essayée : carte vue de dos, mains cachées → écartée)
                     if kind == "profile":
