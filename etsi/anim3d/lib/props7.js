@@ -1,5 +1,5 @@
 // 14/12 objets de la longue « copier n'importe quel talent » : bague (qui brille), massue de jongleur, lettre (= enveloppe).
-import { THREE, toon, glow, mesh, cyl, sph } from './core.js';
+import { THREE, toon, glow, mesh, cyl, sph, box } from './core.js';
 const T = (c, o) => toon(c, o);
 export const PROPS7 = {
   ring: (g) => {   // bague dorée avec une pierre bleue, posée debout
@@ -13,5 +13,41 @@ export const PROPS7 = {
     mesh(cyl(0.0435, 0.0435, 0.03), T('#e33b3b'), g, [0, 0.33, 0]);
     mesh(cyl(0.016, 0.016, 0.02), T('#e33b3b'), g, [0, 0.01, 0]);
   },
+  // 14/12 manques relevés par le réalisateur (scènes 3-8 de la longue talent)
+  calculator: (g) => {   // calculatrice grise, écran vert, touches
+    mesh(box(0.085, 0.012, 0.15, 0.006), T('#5b6270'), g, [0, 0.006, 0]);
+    mesh(box(0.066, 0.004, 0.032), T('#b8e0a0'), g, [0, 0.013, -0.045]);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) mesh(box(0.013, 0.005, 0.013, 0.002), T(j === 3 ? '#f08a3c' : '#e8e8ee'), g, [-0.024 + j * 0.016, 0.013, 0.0 + i * 0.017]);
+  },
+  student_card: (g) => {   // carte étudiante : bleue, photo, lignes
+    mesh(box(0.086, 0.002, 0.054, 0.003), T('#3f7fd6'), g, [0, 0.001, 0]);
+    mesh(box(0.024, 0.003, 0.03), T('#f3d8b8'), g, [-0.026, 0.002, 0.004]);
+    for (const z of [-0.008, 0.004, 0.016]) mesh(box(0.036, 0.003, 0.004), T('#ffffff'), g, [0.016, 0.002, z]);
+  },
+  crepe: (g) => {   // crêpe pliée en quatre sur assiette
+    mesh(cyl(0.12, 0.11, 0.012, 28), T('#ffffff'), g, [0, 0.006, 0]);
+    const c = mesh(new THREE.CircleGeometry(0.1, 24, 0, Math.PI / 2), T('#e8b25a', { side: THREE.DoubleSide }), g, [-0.04, 0.016, 0.04], [-Math.PI / 2, 0, 0]);
+    mesh(new THREE.CircleGeometry(0.085, 20, 0, Math.PI / 2), T('#d89a40', { side: THREE.DoubleSide }), g, [-0.035, 0.02, 0.035], [-Math.PI / 2, 0, 0]);
+  },
+  onion: (g) => {   // oignon doré
+    mesh(sph(0.04, 16, 12), T('#d8a24a'), g, [0, 0.038, 0], [0, 0, 0], [1, 0.9, 1]);
+    mesh(cyl(0.004, 0.012, 0.03, 8), T('#b8823a'), g, [0, 0.085, 0]);
+  },
+  glove: (g) => {   // gant en laine rouge, posé à plat
+    mesh(box(0.08, 0.018, 0.1, 0.008), T('#d8433b'), g, [0, 0.009, 0]);
+    mesh(box(0.028, 0.016, 0.05, 0.007), T('#d8433b'), g, [0.05, 0.008, -0.01], [0, -0.5, 0]);
+    mesh(box(0.084, 0.02, 0.03, 0.006), T('#f2efe8'), g, [0, 0.01, 0.06]);
+  },
+  tray: (g) => {   // plateau de cafétéria avec assiette et verre
+    mesh(box(0.44, 0.015, 0.32, 0.01), T('#c77a3a'), g, [0, 0.008, 0]);
+    mesh(cyl(0.09, 0.08, 0.015, 24), T('#ffffff'), g, [-0.08, 0.022, 0]);
+    mesh(cyl(0.03, 0.026, 0.09, 16), T('#cfe8f5', { transparent: true, opacity: 0.8 }), g, [0.13, 0.06, -0.06]);
+  },
+  piano: (g) => {   // piano droit noir, clavier
+    mesh(box(1.4, 1.15, 0.55, 0.02), T('#1d1d22'), g, [0, 0.575, 0]);
+    mesh(box(1.3, 0.05, 0.22), T('#f6f4ee'), g, [0, 0.74, 0.36]);
+    for (let i = 0; i < 26; i++) if (i % 7 !== 2 && i % 7 !== 6) mesh(box(0.025, 0.03, 0.12), T('#111'), g, [-0.62 + i * 0.05 + 0.025, 0.775, 0.31]);
+    mesh(box(1.4, 0.06, 0.3), T('#1d1d22'), g, [0, 0.7, 0.36]);
+  },
 };
-export const PROP_ALIASES7 = { letter: 'envelope', bague: 'ring', massue: 'club', juggling_club: 'club', crepe_pan: 'pan' };
+export const PROP_ALIASES7 = { calculatrice: 'calculator', carte_etudiante: 'student_card', student_id: 'student_card', oignon: 'onion', gant: 'glove', gants: 'glove', plateau: 'tray', cafeteria_tray: 'tray', letter: 'envelope', bague: 'ring', massue: 'club', juggling_club: 'club', crepe_pan: 'pan' };

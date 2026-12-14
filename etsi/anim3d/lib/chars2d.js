@@ -72,6 +72,12 @@ function look(action, t, seed) {
     case 'tired': P.expr = 'tired'; P.headTilt = 7; P.tilt = 3; break;
     case 'think': P.expr = 'think'; P.look = 0.6; P.headTilt = 4; break;
     case 'phone': P.phone = true; P.wave = -0.35; P.expr = 'neutral'; P.look = 0.5; break;
+    case 'hum': P.expr = Math.sin(t * 6 + seed) > 0 ? 'smile_closed' : 'talk'; P.headTilt = Math.sin(t * 4) * 6; P.notes = true; break;   // 14/12 fredonne : notes au-dessus de la tête
+    case 'look_hand': P.expr = 'think'; P.look = 0.8; P.headTilt = 5; break;
+    case 'piano': case 'guitar': P.expr = Math.sin(t * 2 + seed) > 0 ? 'smile_closed' : 'smile'; P.headTilt = Math.sin(t * 3) * 5; P.notes = true; break;
+    case 'chop': case 'wipe_apron': P.expr = 'neutral'; P.look = 0.4; P.headTilt = 6; break;
+    case 'raise_hand': P.expr = 'grin'; break;
+    case 'film': P.expr = 'grin'; P.phone = true; break;
     case 'swim': { const ph = t * 5.0 + seed; P.tilt = Math.sin(ph) * 9; P.headTilt = Math.sin(ph) * 10; P.expr = Math.sin(ph) > 0.55 ? 'shock' : 'neutral'; break; }   // 13/12 crawl : le corps roule d'un côté à l'autre, la bouche s'ouvre pour respirer
     case 'happy': case 'laugh': P.expr = 'laugh'; break;
     case 'smile': P.expr = 'smile'; break;
@@ -252,6 +258,16 @@ function gesture(name, t, seed) {
     case 'hands_up': return [[0.4, -0.1, 0.45, -0.55], [0.4, -0.1, 0.45, -0.55]];
     case 'count': return [null, [0.34, 0.14, 0.36, -0.06]];
     case 'beckon': return [null, [0.34, 0.16, 0.5 - 0.05 * Math.abs(Math.sin(t * 6)), 0.0]];
+    // 14/12 manques relevés par le réalisateur
+    case 'raise_hand': return [null, [0.34, -0.36, 0.3 + 0.03 * Math.sin(t * 5), -1.0]];   // lève la main pour répondre
+    case 'hand_out': return [null, [0.36, 0.24, 0.66, 0.1]];   // tend la main paume ouverte (demande, attend)
+    case 'look_hand': return [null, [0.32, 0.22, 0.3 + 0.03 * Math.sin(t * 2), -0.22]];   // regarde sa propre main
+    case 'piano': { const a = Math.sin(t * 13) * 0.03, b = Math.sin(t * 11 + 1) * 0.03; return [[0.26, 0.36, 0.26 + a, 0.34 + Math.abs(b), 1], [0.26, 0.36, 0.26 - b, 0.34 + Math.abs(a), 1]]; }
+    case 'guitar': return [[0.36, 0.2, 0.62, 0.06, 1], [0.26, 0.4, 0.06, 0.4 + Math.sin(t * 14) * 0.06, 1]];   // manche à gauche, gratte à droite
+    case 'chop': return [[0.26, 0.4, 0.12, 0.42, 1], [0.3, 0.3, 0.14, 0.3 + Math.abs(Math.sin(t * 9)) * 0.14, 1]];   // tient le légume, couteau qui monte et descend
+    case 'throw_up': { const k = (t % 1.6) / 1.6; return [null, k < 0.35 ? [0.3, 0.36, 0.2, 0.4] : [0.3, -0.36, 0.34, -1.0]]; }   // lance vers le plafond
+    case 'wipe_apron': { const r = Math.sin(t * 8) * 0.06; return [[0.24, 0.42, 0.04 + r, 0.5, 1], [0.24, 0.42, 0.04 - r, 0.52, 1]]; }
+    case 'film': return [null, [0.36, 0.1, 0.6, -0.3, 1]];   // tend son téléphone pour filmer
     case 'scared': case 'cower': case 'shield': return [wob(G.defend, t, 30, 0.01), wob(G.defend, t + 2, 30, 0.01)];
     case 'tremble': return [wob(G.cross, t, 40, 0.01), wob(G.cross, t, 40, 0.01)];
     case 'cheer': case 'celebrate': case 'jump': case 'strong': return [wob(G.up, t, 9, 0.06), wob(G.up, t + 1.5, 9, 0.06)];

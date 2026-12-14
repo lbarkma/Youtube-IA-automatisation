@@ -139,7 +139,7 @@ REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry",
 NARR_STAND = ["idle", "hips", "arms_crossed", "clasp", "fid_phone", "fid_strings", "fid_rub", "look_around", "think", "palms_low", "idle"]
 PEN_ACTS = {"hold_pen": "palms_low", "pen_hip": "hips", "fid_pen": "fid_rub", "pen_coin": "hips", "pen_chest": "arms_crossed", "pen_l": "idle"}   # 13/12 hors de la classe
 EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap", "climb", "ear_tug", "shrink",
-                   "scratch_head", "thumbs_up", "hand_mouth", "point_self", "rub_hands", "cheeks", "peace", "fan", "stretch", "salute", "hands_up", "count", "beckon",
+                   "scratch_head", "thumbs_up", "raise_hand", "hand_out", "look_hand", "piano", "guitar", "chop", "throw_up", "wipe_apron", "film", "hum", "hand_mouth", "point_self", "rub_hands", "cheeks", "peace", "fan", "stretch", "salute", "hands_up", "count", "beckon",
                    "facepalm", "cheer", "jump", "hug", "eat", "drink", "devour", "fist", "arms_crossed", "back_away", "hips", "dance"}
 
 
@@ -336,7 +336,7 @@ class Stage:
                  cam_look=[round(px - 0.03 if pour else px - 0.02, 3), round(ty + (0.17 if pour else 0.005), 3), round(pz if pour else pz - sg * 0.02, 3)],
                  cam_fov=46 if pour else 42, near_cull=0.25)
 
-    SMALL = {"ring", "coin", "key", "pill", "earring", "watch", "badge", "usb"}
+    SMALL = {"ring", "coin", "key", "pill", "earring", "watch", "badge", "usb", "student_card", "glove", "onion"}
 
     def obj_insert(self, s0, s1, who, name):
         x, z = self.pos.get(who, (0, 0)); dz, ty = self.DESK.get(self.set_key, (0.45, 0.76))

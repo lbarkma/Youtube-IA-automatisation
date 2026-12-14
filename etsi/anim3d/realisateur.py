@@ -25,7 +25,7 @@ except ImportError:   # lancé en script
     sys.path.insert(0, str(HERE))
     from mise_en_scene import SETS, EMOTION_ACTIONS
 
-EXPRS = ['angry', 'calm', 'content', 'cry', 'cry_open', 'dazed', 'grin', 'laugh', 'nervous', 'neutral', 'pained', 'relief',
+EXPRS = ['suspicious', 'angry', 'calm', 'content', 'cry', 'cry_open', 'dazed', 'grin', 'laugh', 'nervous', 'neutral', 'pained', 'relief',
          'sad', 'scared', 'shock', 'sly', 'smile', 'smile_closed', 'smug', 'stern', 'think', 'tired']
 ACTS = ["pour", "spill", "fall", "ring"]
 
