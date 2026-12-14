@@ -275,6 +275,11 @@ class Stage:
                 chars = chars + [self.char(r, "fidget" if self.seated.get(r) else "idle", _cast=True, **({"face_to": main} if main and not self.seated.get(r) else {}))]
         if self.set_key != "classroom_real" and chars and "cam_pos" not in k and framing in ("medium", "closeup", "extreme", "over_shoulder"):
             k.pop("angle", None); k.update(self.cam_for(chars[focus], framing, chars))   # 12/12 lieux étroits : caméra calculée ici (celle du moteur est faite pour la classe)
+        if framing == "over_shoulder" and chars:   # 14/12 TOI : celui qui écoute au premier plan est vu de DOS (jamais son visage flou face à nous)
+            lst = chars[focus].get("face_to")
+            for c in chars:
+                if c["role"] == lst and not self.seated.get(lst) and "back" not in c:
+                    c["back"] = True
         for c in chars:   # 13/12 hauteur du perso (et montée / descente pendant le plan)
             r = c["role"]; y0, y1 = self.yat(r, start), self.yat(r, end)
             if abs(y0) > 0.01 or abs(y1) > 0.01:
@@ -474,16 +479,16 @@ class Stage:
             cands = []
             for sd in (1, -1):   # 13/12 lieu étroit (couloir) : les murs rognent le recul → on cherche une place à au moins 1,1 m de celui qui écoute, tête hors de l'axe
                 for back in (2.4, 2.0, 1.6, 1.2, 0.8):
-                    for side in (1.0, 1.4, 1.8):
+                    for side in (1.0, 1.4, 1.8, 2.2):
                         cx = min(max(ox + dx * back + px * sd * side, bd[0]), bd[1]); cz = min(max(oz + dz * back + pz * sd * side, bd[2]), bd[3])
                         ux, uz = x - cx, z - cz; L = math.hypot(ux, uz) or 1; ux, uz = ux / L, uz / L
                         wx, wz = ox - cx, oz - cz; along = wx * ux + wz * uz; perp = abs(wx * uz - wz * ux)
                         lat = perp / max(0.3, along); dl = math.hypot(wx, wz)
                         if along <= 0.2:   # celui qui écoute doit être ENTRE la caméra et le sujet
                             continue
-                        cands.append((lat >= 0.5 and dl >= 1.4, lat >= 0.33 and dl >= 1.1, min(dl, 2.0) - abs(lat - 0.62), cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
+                        cands.append((lat >= 0.5 and dl >= 1.4, lat >= 0.33 and dl >= 1.1, min(dl, 2.0) - abs(lat - 0.75), cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
             *_, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
-            return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
+            return {"cam_pos": [round(cx, 3), round(max(hy, 1.6 * self.tall(other)) + 0.22, 3), round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 40, "near_cull": 0.4}   # 14/12 un peu au-dessus de l'épaule : la tête de l'amorce descend au bord bas du cadre
         dist = {"medium": 1.6, "closeup": 1.3, "extreme": 0.95, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         high = role in self.climb or self.y.get(role, 0) > 0.3
         if high and framing != "wide":   # 13/12 sur l'échelle : caméra plus loin, de face (hors de la tour et de ses entretoises)
@@ -845,6 +850,10 @@ class Stage:
             for k in ("cam_pos", "cam_look", "cam_fov", "cam_head", "near_cull"):
                 b.pop(k, None)
             b.update(self.cam_for(fb, nf, cb))
+            if nf == "over_shoulder":
+                for c in cb:
+                    if c["role"] == fb.get("face_to") and not self.seated.get(c["role"]):
+                        c["back"] = True
         if (self.spec or {}).get("film"):
             self.film_cameras()
         for (ta, tb, tw, to) in getattr(self, "_trans", []):
@@ -881,15 +890,19 @@ def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
         end_all = max(s["end"] for s in shots)
         for s in shots:
             for c in s.get("chars") or []:
-                ev = [e for e in labs if e[1] == c["role"] and e[0] < s["end"] - 0.05]
-                if not ev or ev[-1][2].get("off"):
+                ev = [e for e in labs if e[1] == c["role"] and e[0] < s["end"] - 0.05 and not e[2].get("off")]
+                if not ev:
                     continue
                 t0, _, L = ev[-1]
                 t1 = next((e[0] for e in labs if e[1] == c["role"] and e[0] > t0 and e[2].get("off")), end_all)
+                if t1 <= s["start"] + 0.05:   # déjà effacé avant ce plan
+                    continue
                 lab = {k: L[k] for k in ("icon", "text", "hours", "scale") if k in L}
                 lab.update(t0=round(t0, 3), t1=round(t1, 3))
                 if t0 >= s["start"] - 0.01:
                     lab["at"] = round(t0 - s["start"], 2)
+                if t1 < s["end"] - 0.05 and t1 < end_all:   # 14/12 le talent S'EFFACE pendant ce plan (l'étiquette se désagrège)
+                    lab["off_at"] = round(max(0.0, t1 - s["start"]), 2)
                 c["label"] = lab
     for sc in scene.get("scenes") or [scene]:   # 14/12 (Shorts) ambiance / effets demandés par une réplique : appliqués aux plans qu'elle couvre
         for bt in sc.get("beats") or []:
