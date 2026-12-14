@@ -66,7 +66,7 @@ export const ROLES = {
   lina:     { top: 'tee', color: '#9a7ae8', pants: '#e87aa8', shoes: '#ffffff', hair: 'curly', hairColor: '#2a1810', girl: true, kid: true, acc: ['bows'], accColor: '#f2c12e', skinTone: '#e8b890' },
 };
 export function roleDef(role) {
-  let r = ROLES[role] || ROLES.boy; let n = 0;   // rôle inconnu : passant neutre (listé « à ajouter »)
+  let r = ((typeof window !== 'undefined' && window.SPEC && window.SPEC.roles) || {})[role] || ROLES[role] || ROLES.boy; let n = 0;   // 11/12 SPEC.roles : persos propres à une vidéo   // rôle inconnu : passant neutre (listé « à ajouter »)
   while (r.alias && n++ < 4) r = ROLES[r.alias];
   return r;
 }

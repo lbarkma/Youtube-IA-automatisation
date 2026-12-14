@@ -7,6 +7,12 @@ import { wallTex, floorTex, plankTex } from './paint.js';
 import { makeProp } from './props.js';
 import { SETS_PATRON, SET_ALIASES_PATRON, ALIAS_VARIANT_PATRON } from './sets_patron.js';
 import { SETS_PAINT } from './sets_paint.js';
+import { SETS_TOI, SET_ALIASES_TOI } from './sets_toi.js';
+import { SETS_REAL, SET_ALIASES_REAL } from './sets_real.js';
+import { SETS_REAL2, SET_ALIASES_REAL2 } from './sets_real2.js';
+import { SETS_REAL3, SET_ALIASES_REAL3 } from './sets_real3.js';
+import { SETS_REAL4, SET_ALIASES_REAL4 } from './sets_real4.js';
+import { SETS_REAL5, SET_ALIASES_REAL5 } from './sets_real5.js';   // 14/12 longue « copier un talent »
 import { SETS_FOREST, SET_ALIASES_FOREST, ALIAS_VARIANT_FOREST, ALIAS_MOOD_FOREST } from './sets_forest.js';
 
 const SLOT_X = { far_left: -1.5, left: -0.75, center: 0, right: 0.75, far_right: 1.5 };
@@ -531,7 +537,7 @@ export const ALIAS_VARIANT = { slum_living_clean: 5, slum_kitchen_clean: 5, slum
 export const ALIAS_MOOD = { city_night: 'night', bedroom_night: 'night', dark_room: 'lamp', red_alert: 'danger', dark: 'night' };
 export const STUDIO_COLOR = { black: '#0a0a10', red_alert: '#7a0a0a', blue_rays: '#1a3a9a', rays: '#e8a01a', dark: '#1a1a2a', plain: '#5a6ad8', space: '#0a0a24', earth: '#0a0a24', ocean: '#1a5aa8' };
 
-Object.assign(SETS, SETS_PATRON, SETS_PAINT, SETS_FOREST); Object.assign(SET_ALIASES, SET_ALIASES_FOREST); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_FOREST); Object.assign(ALIAS_MOOD, ALIAS_MOOD_FOREST);   // forêt (03/12)
+Object.assign(SETS, SETS_PATRON, SETS_PAINT, SETS_FOREST, SETS_TOI, SETS_REAL, SETS_REAL2, SETS_REAL3, SETS_REAL4, SETS_REAL5); Object.assign(SET_ALIASES, SET_ALIASES_TOI, SET_ALIASES_REAL, SET_ALIASES_REAL2, SET_ALIASES_REAL3, SET_ALIASES_REAL4, SET_ALIASES_REAL5); Object.assign(SET_ALIASES, SET_ALIASES_FOREST); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_FOREST); Object.assign(ALIAS_MOOD, ALIAS_MOOD_FOREST);   // forêt (03/12)
  Object.assign(SET_ALIASES, SET_ALIASES_PATRON); Object.assign(ALIAS_VARIANT, ALIAS_VARIANT_PATRON);   // série « Le patron tyran » (02/12)
 
 export function buildSet(name, variant) {
