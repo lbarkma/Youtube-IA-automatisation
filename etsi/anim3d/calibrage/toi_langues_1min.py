@@ -16,8 +16,8 @@ ROLES = {
 SPEC = {'empty_seats': [[0.46, 0], [0.46, 1.72], [0.46, 2.58], [0.94, 2.58], [1.42, 2.58], [0.46, 3.44], [0.94, 3.44], [1.42, 3.44]], 'real': True, 'exposure': 1.1, 'skin': 'beige', 'roles': ROLES, 'film': True, 'W': 1920, 'H': 1080, 'engine': '3d', 'look': 'toi',
         'captions': False, 'hide_title': True, 'lang': 'fr', 'grade': {'tintH': [0.02, 0.01, -0.02], 'sat': [1.0, 1.08, 1.04]}}
 
-HERO = lambda act='clasp', expr='smug', **k: {'role': 'hero', 'pos': 'hero_seat', 'action': act, 'expr': expr, **k}
-MOM = lambda act='clasp', expr='calm', **k: {'role': 'mom', 'pos': 'mom_seat', 'action': act, 'expr': expr, **k}
+HERO = lambda act='clasp', expr='smug', **k: {'role': 'hero', 'pos': 'hero_seat', 'xz': [1.47, 0.05], 'action': act, 'expr': expr, **k}   # 14/12 Bryan : « collés serrés » → un peu plus d'écart
+MOM = lambda act='clasp', expr='calm', **k: {'role': 'mom', 'pos': 'mom_seat', 'xz': [0.86, 0.05], 'action': act, 'expr': expr, **k}
 HOST = lambda act='idle', expr='smile', **k: {'role': 'hostess', 'pos': 'hostess', 'xz': [0.12, -0.2], 'action': act, 'expr': expr, 'face_to': 'mom', **k}
 HOST2 = lambda act='idle', expr='sly', **k: {'role': 'hostess2', 'pos': 'aisle_far', 'xz': [0.0, -1.05], 'action': act, 'expr': expr, 'yaw_deg': 20, **k}
 CUP = [1.3, 0.755, 0.42]
@@ -52,11 +52,12 @@ S = [
     shot(0, framing='wide', camera='path', roof_until=1.35, set_cull=0, chars=[HERO(), MOM(), HOST(), HOST2()],
          cam_path=[{'t': 0, 'pos': [-1.3, 4.6, 4.6], 'look': [0.5, 0.5, -2.8], 'fov': 52}, {'t': 1, 'pos': [0.2, 1.3, 1.55], 'look': [1.15, 1.0, 0.0], 'fov': 46}]),
     # 1  gros plan héros contre le hublot (marque sur la joue)
-    shot(1, chars=[HERO('clasp', 'smug', yaw_deg=40)], cam_pos=[0.95, 1.2, 0.75], cam_look=[1.55, 1.18, -0.05], cam_fov=40, camera='push_far'),
+    shot(1, chars=[HERO('clasp', 'smug'), MOM('fid_cross', 'calm'), HOST('talk', 'sly', xz=[0.22, -1.25], face_to='hostess2'), HOST2('idle', 'sly', xz=[-0.32, -1.25], face_to='hostess')], focus=0,
+         cam_pos=[1.75, 1.22, 0.75], cam_look=[0.3, 1.3, -1.2], cam_fov=46, camera='push_far', set_cull=0.9),
     # 2  les deux de face
     shot(2, chars=[HERO(), MOM()], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.16, 0.05], cam_fov=40),
     # 3  par-dessus l'épaule de la mère : les deux hôtesses dans l'allée
-    shot(3, chars=[MOM(), HOST('talk', 'sly', xz=[0.1, 1.35], face_to='hostess2'), HOST2('idle', 'sly', xz=[-0.08, 2.05], face_to='hostess')], focus=1,
+    shot(3, chars=[MOM(), HOST('talk', 'sly', xz=[0.2, 1.5], face_to='hostess2'), HOST2('idle', 'sly', xz=[-0.36, 1.5], face_to='hostess')], focus=1,
          cam_pos=[0.62, 1.4, -1.75], cam_look=[0.0, 1.3, 1.6], cam_fov=42, camera='truck_left', truck=0.3, set_cull=1.7),
     # 4  gros plan hôtesse qui chuchote + bulle
     shot(4, chars=[HOST('talk', 'sly', xz=[0.1, 1.35], face_to=None, yaw_deg=150), HOST2('idle', 'sly', xz=[-0.08, 2.05], face_to='hostess')], cam_pos=[0.55, 1.5, 0.45], cam_look=[0.1, 1.55, 1.35], cam_fov=40, bubble=JA1, set_cull=0.9),
