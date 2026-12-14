@@ -447,6 +447,22 @@
     "cupcake",
     "umbrella"
    ]
+  },
+  {
+   "ep": 30,
+   "date": "2026-12-14",
+   "slot": 14,
+   "seed": 30007,
+   "video_id": "cKWNamHZMOU",
+   "title": "Find The Odd One Out! Can You Reach Level 5? #30",
+   "theme": "",
+   "objects": [
+    "rocket",
+    "house",
+    "cat",
+    "mushroom",
+    "smiley"
+   ]
   }
  ]
 }
