@@ -276,6 +276,13 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
           f="/tmp/s/$DOSSIER"
+          # 14/12 : Shorts faits avec le moteur des longues = vérification image par image avant mise en ligne
+          # (l'image doit montrer ce que dit la voix). Le Short reste sur la branche shorts ; mode « auto » pour forcer.
+          hold=$(python -c "import yaml;print(bool(yaml.safe_load(open('config.yaml'))['video']['short'].get('hold_publish')))")
+          if [ "$hold" = True ] && [ "${{ inputs.mode }}" != "auto" ]; then
+            echo "::notice::Short en attente de vérification (video.short.hold_publish) : branche shorts, $DOSSIER"
+            exit 0
+          fi
           if ! python scripts/controle_short.py "$f"; then
             echo "::error::Contrôles automatiques non passés : Short NON publié (fichiers sur la branche shorts, $DOSSIER)"
             exit 0
