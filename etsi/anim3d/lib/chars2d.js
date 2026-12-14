@@ -399,6 +399,7 @@ export function pose2d(ch, action, t, opts = {}) {
     const sitM = (opts.seated || SITTING.has(action)) && action !== 'walk' && action !== 'run';
     const DEF = sitM ? [0.16, 0.42, 0.3, 0.72, 0] : [0.14, 0.46, 0.17, 0.88, 0];
     let cur = [0, 1].map(i => (P.arms && P.arms[i]) ? P.arms[i].slice() : DEF.slice());
+    if (sitM && ch.spec && DRAWN_HELD.has(ch.spec.holding) && !ch._holdOff && !ch.reachNow) cur[1] = DEF.slice();   // 14/12 assis, bouteille dessinée en main : la main reste basse (sinon la bouteille passe devant le visage en plan serré)
     if (ch._armKey !== gname || t < (ch._armT0 ?? -1)) { ch._armFrom = ch._armLast && t >= (ch._armT0 ?? -1) ? ch._armLast : null; ch._armT0 = t; ch._armKey = gname; }
     const kb = Math.min(1, (t - ch._armT0) / 0.28), e = kb * kb * (3 - 2 * kb);
     if (ch._armFrom && kb < 1) cur = cur.map((c, i) => c.map((v, j) => j < 4 ? ch._armFrom[i][j] + (v - ch._armFrom[i][j]) * e : (e < 0.5 ? ch._armFrom[i][j] : v)));
@@ -451,7 +452,7 @@ export function draw2d(ch, camera, tint) {
     // Sans "turn" imposé : toutes les ~1,6 s un nouveau regard (×1 / ×0,3 vers nous / ×1,35), atteint en 0,25 s.
     if (ch.spec && ch.spec.turn == null && !ch.spec.still && !back && !ch.lying && (window.SPEC || {}).life !== false) {
       const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 5.1, per = 1.6 + (sd % 1) * 0.5, k = Math.floor(ts / per);
-      const f = (j) => j <= 0 ? 1 : [1, 0.3, 1.35, 0.3, 1][Math.floor(Math.abs(Math.sin(j * 37.7 + sd)) * 1e4) % 5];
+      const hk2 = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean)), f = (j) => j <= 0 ? 1 : Math.min(hk2 ? 1 : 9, [1, 0.3, 1.35, 0.3, 1][Math.floor(Math.abs(Math.sin(j * 37.7 + sd)) * 1e4) % 5]);   // objet en main : la tête ne va pas se coller dessus
       const q = Math.min(1, (ts - k * per) / 0.25), e = q * q * (3 - 2 * q), m = f(k - 1) + (f(k) - f(k - 1)) * e;
       turn = Math.max(-1, Math.min(1, turn * m));
     }
