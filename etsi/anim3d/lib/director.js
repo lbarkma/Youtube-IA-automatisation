@@ -371,7 +371,7 @@ function cameraFor(B, t, u) {
     const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(shot.push ?? 1.9, 1, easeInOut(u)))); pos.y += lerp(0.75, 0, easeInOut(u));   // part d'au-dessus des têtes (jamais dans un perso)
   } else if (cam === 'path' && Array.isArray(shot.cam_path) && shot.cam_path.length > 1) {   // trajet posé à la main [{t, pos, look, fov}] (t de 0 à 1)
     const P = shot.cam_path; let i = 0; while (i < P.length - 2 && u > P[i + 1].t) i++;
-    const a = P[i], b = P[i + 1], kk = easeInOut(clamp((u - a.t) / Math.max(1e-3, b.t - a.t)));
+    const a = P[i], b = P[i + 1], uu = clamp((u - a.t) / Math.max(1e-3, b.t - a.t)), kk = shot.path_ease === 'inout' ? easeInOut(uu) : 0.45 * uu + 0.55 * easeInOut(uu);   // 14/12 TOI : la caméra bouge dès la 1re image (pas de départ arrêté)
     pos = V(...a.pos).lerp(V(...b.pos), kk); target = V(...a.look).lerp(V(...b.look), kk); fov = lerp(a.fov ?? fov, b.fov ?? fov, kk);
   }
   else if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);

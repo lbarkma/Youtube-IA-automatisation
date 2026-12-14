@@ -280,6 +280,8 @@ function drawExtras(o, x, P, t) {
   };
 }
 
+// 14/12 valeur animée [[t, v], …] (t en s depuis le début du plan), lissée
+function keyAt(K, t) { let v = K[0][1]; for (let j = 0; j < K.length; j++) { if (t >= K[j][0]) v = K[j][1]; if (j + 1 < K.length && t >= K[j][0] && t < K[j + 1][0]) { const q = (t - K[j][0]) / (K[j + 1][0] - K[j][0]); return K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } } return v; }
 export const DRAWN_HELD = new Set(['juice_bottle']);
 export function makeChar2d(spec, idx) {
   const role = spec.role || 'hero';
@@ -377,7 +379,7 @@ export function draw2d(ch, camera, tint) {
   if (LOOK_TOI) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
     const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying;   // spec.back : forcer la vue de dos (se retourne vers le tableau)
-    let turn = ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
+    let turn = ch.spec && Array.isArray(ch.spec.turn) ? keyAt(ch.spec.turn, ch.tShot ?? 0) : ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
     if (ch._mir === undefined || back !== ch._mirBack) { ch._mir = !back && turn < -0.12; ch._mirBack = back; }   // décidé une fois (pas de perso qui se retourne en miroir pendant un travelling)
     const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     // 12/12 le CORPS tourne aussi (profil / 3/4 comme TOI), pas seulement la tête ; spec.body_turn force, spec.bend penche le haut du corps
