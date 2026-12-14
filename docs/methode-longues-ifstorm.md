@@ -182,3 +182,14 @@ Elle corrige trois points de cette méthode.
   Le visage change de couleur avec le texte (« rouge tomate » = tête rouge).
 - Rythme mesuré : ~33 coupes/min sur la 1re minute, image immobile seulement 16 % du temps. Notre test v9 :
   30 coupes/min, ~1 % immobile. Le rythme n'est plus notre écart ; la variété (lieux, persos, écrans) l'est.
+
+## 13. Leçons de notre 1re longue auto « choisir ton ÂGE » (stats du 14/12)
+
+254 vues, CTR 3,9 % (notre meilleur), mais durée moyenne 1:58 (13 %) : la miniature et le titre marchent, on perd les gens dans les 2 premières minutes.
+
+À appliquer à chaque nouvelle longue, sans attendre :
+1. **Ouvrir sur le moment le plus fort** (teaser du danger ou de l'effet le plus extrême du pouvoir), puis seulement le contexte. Aucune intro calme.
+2. **Promesse + enjeu dès la 1re phrase** : ce que le pouvoir donne ET ce que « tu » risques de perdre.
+3. **Relancer toutes les 30-45 s** : une nouvelle question, un danger ou un gag qui monte (les plans changent déjà toutes les ~2 s).
+4. **8-10 min** tant que la rétention reste sous 30 % (pas 15 min).
+5. Concepts déjà prouvés en Short en priorité (« Et si tu entendais X penser » : PROF 31 k, CRUSH 24 k), en longue avec plusieurs personnages.
