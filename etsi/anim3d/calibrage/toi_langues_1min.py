@@ -81,17 +81,17 @@ S = [
     shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.4, 1.58, 0.3], cam_look=[0.0, 1.62, -1.05], cam_fov=40, camera='zoom_in'),
     # 14 la première devient écarlate, bouteille en main
     shot(14, chars=[HOST('idle', 'nervous', face_to='hero', holding='juice_bottle', flush=[[0.0, 'red', 0.6], [0.8, 'red', 1.0]])], cam_pos=[0.8, 1.45, 1.15], cam_look=[0.1, 1.38, -0.2], cam_fov=44, set_cull=1.2),
-    # 15 l'hôtesse verse le jus (chez TOI c'est la mère, mais sa manche orange faisait un 3e bras), le verre se remplit
+    # 15 la mère verse le jus (comme TOI ; son bras dessiné est caché, c'est le bras 3D qui verse)
     shot(15, framing='insert', chars=[HERO('clasp', 'smug'), MOM()], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
-         props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': 0.1, 'speed': 0.8}]),
+         props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#e8762e', 'owner': 'mom', 'at': 0.1, 'speed': 0.8}]),
     # 16 visage rouge qui continue de verser
     shot(16, chars=[HOST('idle', 'nervous', face_to='hero', flush=[[0.0, 'red', 1.0]])], cam_pos=[0.75, 1.45, 1.05], cam_look=[0.1, 1.42, -0.2], cam_fov=38, set_cull=1.2),
     # 17 ça déborde, il lève les mains
     shot(17, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
-         props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -0.9, 'overflow': True, 'speed': 1.0}]),
+         props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#e8762e', 'owner': 'mom', 'at': -0.9, 'overflow': True, 'speed': 1.0}]),
     # 18 le pantalon trempé (vue d'en haut) ; la bouteille verse encore
     shot(18, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.42, 0.72, 0.05], cam_fov=44, set_cull=1.1,
-         props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -3.0, 'overflow': True, 'speed': 1.0}]),
+         props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#e8762e', 'owner': 'mom', 'at': -3.0, 'overflow': True, 'speed': 1.0}]),
     # 19 la mère le dévisage, elle a repris la bouteille (TOI 0:29) et la garde ensuite (objets en continuité)
     shot(19, chars=[MOM('clasp', 'stern', face_to='hero', holding='juice_bottle'), HERO('clasp', 'nervous')], cam_pos=[1.05, 1.18, 1.25], cam_look=[1.15, 1.0, 0.05], cam_fov=48),
     # 20 « Depuis quand tu parles japonais, toi ? »
@@ -134,7 +134,8 @@ S = [
     # 35 sa mère lui tend une serviette
     shot(35, chars=[MOM('reach', 'smug', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.12, 0.05], cam_fov=42),
     # 36 « Commence par essuyer ton pantalon, monsieur. »
-    shot(36, chars=[MOM('sit_talk', 'smug', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.0, 1.3, 1.45], cam_look=[1.2, 1.05, 0.05], cam_fov=48, camera='zoom_out'),
+    shot(36, framing='insert', chars=[HERO('clasp', 'nervous'), MOM('clasp', 'smug')], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.38, 0.72, 0.1], cam_fov=46, set_cull=1.1, camera='zoom_out',
+         props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'at': -6.0, 'overflow': True, 'done': True, 'puddle': 0.16}]),   # TOI : on finit sur la tablette trempée
 ]
 for s in S:
     for c in s.get('chars', []):

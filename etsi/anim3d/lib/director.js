@@ -235,6 +235,7 @@ function buildShot(shot) {
   const acts = [];
   for (const pr of shot.props3d || []) {   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
     let m = null;
+    if (pr.owner) { const oc = chars.find(c => c.spec.role === pr.owner); if (oc) { oc.armOff = [pr.arm === 'left', pr.arm !== 'left']; if (pr.mirror === undefined) { const cp = shot.cam_pos ? new THREE.Vector3(...shot.cam_pos) : new THREE.Vector3(0, 1.4, 5), cl = shot.cam_look ? new THREE.Vector3(...shot.cam_look) : new THREE.Vector3(0, 1, 0); const right = cl.sub(cp).cross(new THREE.Vector3(0, 1, 0)).normalize(); pr.mirror = oc.base.clone().sub(new THREE.Vector3(...pr.pos)).dot(right) < 0; } } }   // bras qui part du côté où est le perso   // 14/12 la main de l'objet est celle d'un perso du plan : on cache son bras dessiné (pas de 3e bras)
     if (String(pr.kind || '').startsWith('act_')) { const a = buildAct(pr, makeProp); if (a) { a.userData.real = true; scene.add(a); objects.push(a); acts.push(a); } continue; }   // 13/12 objets qui jouent (verser, renverser, tomber, vibrer)
     if (pr.kind === 'pouch') { const [L, Wd, Hh] = pr.size || [0.22, 0.11, 0.065], r = Wd / 2;
       m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, L - Wd), 12, 32), new THREE.MeshStandardMaterial({ color: pr.color || '#5b3fc4', roughness: 0.62 }));

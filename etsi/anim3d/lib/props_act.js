@@ -59,7 +59,7 @@ function actPour(pr) {
   const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0075, 1, 10), std(col, { roughness: 0.2, emissive: col, emissiveIntensity: 0.15 })); stream.visible = false;
   const drips = [0, 1, 2].map(k => { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 1, 8), std(col, { roughness: 0.2 })); d.visible = false; d.userData.a = k * 2.1 + 0.6; return d; });
   g.add(cup, liq, pud, piv, stream, ...drips, arm);
-  const mouth = new THREE.Vector3(), hw = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), AD = new THREE.Vector3(-0.42, 0.5, -0.32);
+  const mouth = new THREE.Vector3(), hw = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), AD = new THREE.Vector3(pr.mirror ? 0.42 : -0.42, 0.5, -0.32);
   g.userData.act = (ts) => {
     const t = Math.max(0, (ts - at) * sp);
     const tilt = lerp(0.35, 2.05, ease(clamp(t / 0.45)));   // la bouteille se penche (20° → 118°)
@@ -75,6 +75,7 @@ function actPour(pr) {
     pud.scale.setScalar(Math.max(0.001, easeOut(ov) * (pr.puddle ?? 0.12))); pud.position.x = 0.03 * ov;
     drips.forEach((d, k) => { const on = ov > 0.02 + k * 0.08; d.visible = on; if (on) { const L = H * clamp((ov - k * 0.08) * 3); d.scale.set(1, Math.max(0.001, L), 1); d.position.set(Math.cos(d.userData.a) * R * 0.98, H - L / 2, Math.sin(d.userData.a) * R * 0.98); } });
   };
+  if (pr.done) { const f0 = g.userData.act; g.userData.act = (ts) => { f0(ts); piv.visible = false; arm.visible = false; stream.visible = false; drips.forEach(d => { d.visible = false; }); }; }   // 14/12 après coup : verre plein + flaque, plus de bouteille
   return g;
 }
 
@@ -156,6 +157,7 @@ export function buildAct(pr, makeProp) {
   const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle }[pr.kind];
   if (!f) return null;
   const g = f(pr, makeProp); g.position.set(...pr.pos); g.userData.x0 = pr.pos[0]; if (pr.rotY && pr.kind !== 'act_ring') g.rotation.y = pr.rotY; if (pr.scale) g.scale.setScalar(pr.scale);
+  if (pr.mirror) g.scale.x *= -1;   // 14/12 versé depuis la gauche (le bras vient de l'épaule du perso de gauche)
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.userData.real = true; } });
   g.userData.act(0); return g;
 }

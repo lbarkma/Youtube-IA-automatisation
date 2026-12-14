@@ -324,7 +324,8 @@ export function drawTOI(g, o, x, P, opts) {
     glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX);
   };
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
-  for (const a of armPts) if (!a.front || BACK) drawArm(a);
+  const armOn = (a) => !(opts.armOff && opts.armOff[a.side < 0 ? 0 : 1]);   // 14/12 bras caché : c'est le bras 3D d'un objet qui joue (la mère verse le jus)
+  for (const a of armPts) if ((!a.front || BACK) && armOn(a)) drawArm(a);
   // ---- torse (sweat à capuche) : trapèze arrondi + ombre cel + poche + cordons
   const tw = (kid ? 92 : 108) * nar, bw0 = (kid ? 86 : 100), bw = bw0 * (1 - 0.3 * ba);
   const torso = (c) => { c.moveTo(cx - tw + lean * 0.3, shoulderY + 18); c.quadraticCurveTo(cx + lean * 0.3, shoulderY - 14, cx + tw + lean * 0.3, shoulderY + 18);
@@ -484,7 +485,7 @@ export function drawTOI(g, o, x, P, opts) {
   if (opts.extraHead) opts.extraHead(g, { H, hc });
   g.restore();
   // ---- bras devant (gestes)
-  for (const a of armPts) if (a.front) drawArm(a);
+  for (const a of armPts) if (a.front && armOn(a)) drawArm(a);
   if (P.phone && armPts[1]) { const [px, py] = armPts[1].pts[2]; shape(g, c => rrect(c, px - 20, py - 66, px + 20, py + 4, 8), '#3a3f5a', 5);   // 12/12 Bryan : téléphone tenu = on voit le DOS (l'écran est tourné vers le perso)
     shape(g, c => rrect(c, px - 15, py - 60, px, py - 40, 5), '#23263a', 0); ell(g, px - 10, py - 55, 3.5, 3.5, '#7a86b8', 0); ell(g, px - 5, py - 46, 3.5, 3.5, '#7a86b8', 0); }
   g.restore();
