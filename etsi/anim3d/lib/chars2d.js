@@ -491,8 +491,8 @@ export function draw2d(ch, camera, tint) {
     // 14/12 TOI : la tête TOURNE pendant le plan (regarde l'autre, revient vers nous, insiste) au lieu de rester fixe.
     // Sans "turn" imposé : toutes les ~1,6 s un nouveau regard (×1 / ×0,3 vers nous / ×1,35), atteint en 0,25 s.
     if (ch.spec && ch.spec.turn == null && !ch.spec.still && !back && !ch.lying && (window.SPEC || {}).life !== false) {
-      const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 5.1, per = 1.6 + (sd % 1) * 0.5, k = Math.floor(ts / per);
-      const hk2 = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean)), f = (j) => j <= 0 ? 1 : Math.min(hk2 ? 1 : 9, [1, 0.3, 1.35, 0.3, 1][Math.floor(Math.abs(Math.sin(j * 37.7 + sd)) * 1e4) % 5]);   // objet en main : la tête ne va pas se coller dessus
+      const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 5.1, per = 2.5 + (sd % 1) * 0.7, k = Math.floor(ts / per);   // 14/12 regard qui change moins souvent (TOI tient)
+      const hk2 = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean)), f = (j) => j <= 0 ? 1 : Math.min(hk2 ? 1 : 9, [1, 0.4, 1.15, 0.4, 1][Math.floor(Math.abs(Math.sin(j * 37.7 + sd)) * 1e4) % 5]);   // objet en main : la tête ne va pas se coller dessus
       const q = Math.min(1, (ts - k * per) / 0.25), e = q * q * (3 - 2 * q), m = f(k - 1) + (f(k) - f(k - 1)) * e;
       turn = Math.max(-1, Math.min(1, turn * m));
     }
@@ -520,10 +520,10 @@ export function draw2d(ch, camera, tint) {
       const toward = Math.max(-1, Math.min(1, turn * 1.6)) * (ch.spec && ch.spec.face_to ? 1 : 0.35);   // vers où il regarde
       const sway = Math.sin(ts * 1.15 + sd) * 0.6 + Math.sin(ts * 2.3 + sd * 1.7) * 0.4;
       // 14/12 « temps de jeu » de la tête : toutes les ~1,1 s une nouvelle inclinaison (hoche, penche, se redresse), atteinte en 0,3 s, comme TOI
-      const hp = 1.1 + (sd % 1) * 0.3, hk = Math.floor(ts / hp), hf = Math.min(1, (ts - hk * hp) / 0.3), he = hf * hf * (3 - 2 * hf);
+      const hp = 1.9 + (sd % 1) * 0.5, hk = Math.floor(ts / hp), hf = Math.min(1, (ts - hk * hp) / 0.3), he = hf * hf * (3 - 2 * hf);
       const hr = (k) => k <= 0 ? 0 : Math.sin(k * 78.233 + sd * 3.1) * 43758.5453 % 1;
       const hb = hr(hk - 1) + (hr(hk) - hr(hk - 1)) * he, lb = hr(hk + 17 - 1) + (hr(hk + 17) - hr(hk + 16)) * he;
-      PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 4.5 * sway + 7 * toward * rr + 9 * hb, tilt: (P.tilt || 0) + 2.2 * sway + 9 * toward * rr + 4 * lb });
+      PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 3 * sway + 7 * toward * rr + 7 * hb, tilt: (P.tilt || 0) + 1.5 * sway + 9 * toward * rr + 4 * lb });
     }
     drawTOI(g, ch.o, ch.x, PL, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
