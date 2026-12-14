@@ -512,9 +512,15 @@ class Stage:
                         lat = perp / max(0.3, along); dl = math.hypot(wx, wz)
                         if along <= 0.2:   # celui qui écoute doit être ENTRE la caméra et le sujet
                             continue
-                        cands.append((lat >= 0.5 and dl >= 1.4, lat >= 0.33 and dl >= 1.1, min(dl, 2.0) - abs(lat - 0.75), cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
-            *_, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
-            return {"cam_pos": [round(cx, 3), round(max(hy, 1.6 * self.tall(other)) + 0.22, 3), round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 40, "near_cull": 0.4}   # 14/12 un peu au-dessus de l'épaule : la tête de l'amorce descend au bord bas du cadre
+                        cands.append((lat >= 0.6 and dl >= 1.9, lat >= 0.5 and dl >= 1.6, min(dl, 2.4) - abs(lat - 0.8), lat, dl, cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
+            if not cands or max(cands)[-3] < 1.85 or max(cands)[-4] < 0.5:   # 14/12 Bryan (planche v2) : tête floue géante sur la moitié de l'image → sans recul suffisant, pas d'amorce
+                return self.cam_for(ch, "medium", [c for c in chars if c.get("role") != other] or chars)
+            *_, cx, cz = max(cands)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
+            # 14/12 l'amorce est POUSSÉE au bord : on vise un peu à côté du sujet, du côté opposé à l'épaule (TOI : épaule = 1/6 de l'image)
+            vx, vz = x - cx, z - cz; Lv = math.hypot(vx, vz) or 1; nx, nz = -vz / Lv, vx / Lv
+            sgn = 1 if (ox - cx) * nx + (oz - cz) * nz < 0 else -1
+            lk = [round(x + sgn * nx * 0.6, 3), hy - 0.1, round(z + sgn * nz * 0.6, 3)]
+            return {"cam_pos": [round(cx, 3), round(max(hy, 1.6 * self.tall(other)) + 0.22, 3), round(cz, 3)], "cam_look": lk, "cam_fov": 40, "near_cull": 0.4}   # 14/12 un peu au-dessus de l'épaule : la tête de l'amorce descend au bord bas du cadre
         dist = {"medium": 1.6, "closeup": 1.3, "extreme": 0.95, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         high = role in self.climb or self.y.get(role, 0) > 0.3
         if high and framing != "wide":   # 13/12 sur l'échelle : caméra plus loin, de face (hors de la tour et de ses entretoises)
