@@ -1,0 +1,527 @@
+{
+ "title": "Et si tu pouvais COPIER n'importe quel TALENT en serrant une main ?",
+ "spec": {
+  "real": true,
+  "film": true,
+  "extras_badges": false,
+  "skin": "beige",
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.28,
+    "strings": "#e8f4e8"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#c8604a",
+    "inner": "#f4ece0",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#e8e8ee",
+    "girl": true,
+    "tall": 1.16,
+    "wrinkles": true,
+    "stoop": 8,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "bastien": {
+    "top": "hoodie",
+    "color": "#f2a72e",
+    "pants": "#3a5a9a",
+    "hair": "curly",
+    "hairColor": "#1a1410",
+    "tall": 1.3,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#1a1a22"
+   },
+   "ines": {
+    "top": "coat",
+    "color": "#d23a3a",
+    "pants": "#2a2f45",
+    "hair": "long",
+    "hairColor": "#2a1a12",
+    "girl": true,
+    "tall": 1.24,
+    "gloves": "#f2e6d0"
+   },
+   "marco": {
+    "top": "chef",
+    "color": "#f4f4f4",
+    "pants": "#2a2a2a",
+    "hair": "short",
+    "hairColor": "#3a3a3a",
+    "tall": 1.3,
+    "mustache": "#2a2a2a",
+    "acc": [
+     "toque"
+    ]
+   },
+   "facteur": {
+    "top": "jacket",
+    "color": "#2a5ab0",
+    "pants": "#2a3a6a",
+    "hair": "short",
+    "hairColor": "#5a3a22",
+    "tall": 1.27,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#f2c12e"
+   },
+   "paulo": {
+    "top": "jacket",
+    "color": "#1a1a22",
+    "pants": "#1a1a22",
+    "hair": "bald",
+    "tall": 1.34,
+    "beard": "rgba(40,30,30,0.7)"
+   },
+   "vidal": {
+    "top": "shirt",
+    "color": "#c8d8e8",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#c8c8ce",
+    "tall": 1.24,
+    "acc": [
+     "glasses"
+    ],
+    "wrinkles": true
+   },
+   "gus": {
+    "top": "jacket",
+    "color": "#6a4a2a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "tall": 1.2,
+    "wrinkles": true,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#3a2a1a"
+   },
+   "nathalie": {
+    "top": "dress",
+    "color": "#e8b02e",
+    "pants": "#e8b02e",
+    "hair": "bob",
+    "hairColor": "#e8c060",
+    "girl": true,
+    "tall": 1.27,
+    "earrings": true
+   },
+   "zephyr": {
+    "top": "jacket",
+    "color": "#4a1a6a",
+    "pants": "#1a1a22",
+    "hair": "slick",
+    "hairColor": "#141018",
+    "tall": 1.32,
+    "mustache": "#141018",
+    "acc": [
+     "tophat"
+    ]
+   },
+   "sacha": {
+    "top": "jersey",
+    "color": "#1a4ab0",
+    "pants": "#f4f4f4",
+    "hair": "short",
+    "hairColor": "#141018",
+    "tall": 1.32,
+    "skin": "brown"
+   },
+   "gardien": {
+    "top": "jersey",
+    "color": "#2ab04a",
+    "pants": "#1a1a22",
+    "hair": "spiky",
+    "hairColor": "#6a4a2a",
+    "tall": 1.3,
+    "gloves": "#f2c12e"
+   },
+   "dame": {
+    "top": "coat",
+    "color": "#6a8a4a",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#8a5a3a",
+    "girl": true,
+    "tall": 1.22
+   },
+   "etudiant": {
+    "top": "hoodie",
+    "color": "#6a3a8a",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#1a1410",
+    "tall": 1.28
+   },
+   "mamiebus": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "tall": 1.12,
+    "wrinkles": true,
+    "stoop": 10,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "lucas": {
+    "top": "tshirt",
+    "color": "#e04a2e",
+    "pants": "#2a2f45",
+    "hair": "curly",
+    "hairColor": "#c87a2a",
+    "tall": 1.3
+   },
+   "merelucas": {
+    "top": "cardigan",
+    "color": "#4a7a9a",
+    "pants": "#3a3a4a",
+    "hair": "ponytail",
+    "hairColor": "#a86a2a",
+    "girl": true,
+    "tall": 1.22
+   },
+   "journaliste": {
+    "top": "jacket",
+    "color": "#2a7ab0",
+    "pants": "#2a2f45",
+    "hair": "ponytail",
+    "hairColor": "#2a1a12",
+    "girl": true,
+    "tall": 1.26
+   },
+   "rose": {
+    "top": "coat",
+    "color": "#e0a0b8",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "girl": true,
+    "tall": 1.14,
+    "wrinkles": true,
+    "stoop": 8
+   }
+  }
+ },
+ "voices": {
+  "mamie": "V",
+  "bastien": "G",
+  "ines": "F",
+  "marco": "H",
+  "facteur": "H",
+  "paulo": "H",
+  "vidal": "H",
+  "gus": "t4fHUMAMZxaaV2inHOnb",
+  "nathalie": "FA",
+  "zephyr": "H",
+  "sacha": "G",
+  "gardien": "G",
+  "dame": "FA",
+  "etudiant": "G",
+  "mamiebus": "V",
+  "lucas": "G",
+  "merelucas": "FA",
+  "journaliste": "FA",
+  "rose": "V"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Toi, tu as 19 ans, un sweat vert, et tu ne sais rien faire. En cuisine, tu as brûlé de l'eau.",
+     "on": "hero",
+     "do": "facepalm",
+     "expr": "nervous",
+     "react": "smile_closed",
+     "to": "mamie",
+     "show": {
+      "act": "fall",
+      "name": "frying_pan"
+     },
+     "flush": "red",
+     "_idee": "« Brûlé de l'eau » : la poêle tombe sur la table, le héros se cache le visage et rougit."
+    },
+    {
+     "who": "narr",
+     "text": "Sauf les crêpes. Le saut de l'ange. Double tour. Mamie t'a appris à cinq ans.",
+     "on": "mamie",
+     "show": "pan",
+     "do": "celebrate",
+     "expr": "smug",
+     "react": "shock",
+     "to": "hero",
+     "_idee": "Le saut de l'ange et le double tour : Mamie fait la fière comme une championne, le héros est bluffé."
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite.",
+     "do": "point",
+     "expr": "stern",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Mamie pointe le doigt sur le petit-fils, qui se sent soudain obligé de mériter sa crêpe."
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, c'est quoi ta bague ? Je dis « Recommandé, signez ici » toutes les deux minutes.",
+     "show": "ring",
+     "do": "point",
+     "expr": "think",
+     "react": "sly",
+     "to": "mamie",
+     "_idee": "Gros plan sur la bague au doigt : c'est elle, l'objet de l'histoire. Mamie a l'air de tout savoir."
+    },
+    {
+     "who": "mamie",
+     "text": "Tu serres une main trois secondes. Tu as son talent pendant 24 heures. Un seul à la fois. Et ses manies avec.",
+     "do": "handshake:hero",
+     "expr": "sly",
+     "react": "shock",
+     "to": "hero",
+     "_idee": "Mamie montre la règle en serrant la main du héros pendant trois secondes, et il comprend d'un coup."
+    },
+    {
+     "who": "hero",
+     "text": "Recommandé. Signez ici.",
+     "show": "letter",
+     "do": "nervous",
+     "expr": "dazed",
+     "react": "laugh",
+     "to": "mamie",
+     "_idee": "La manie sort toute seule, le héros a l'air hébété et Mamie éclate de rire."
+    },
+    {
+     "who": "mamie",
+     "text": "Voilà. Ça, c'est la manie.",
+     "do": "laugh",
+     "expr": "laugh",
+     "react": "sad",
+     "to": "hero",
+     "_idee": "Mamie se moque gentiment pendant que le héros se désole de sa nouvelle manie."
+    },
+    {
+     "who": "hero",
+     "text": "Et pourquoi tu me la donnes ?",
+     "do": "shrug",
+     "expr": "think",
+     "react": "smile",
+     "to": "mamie",
+     "_idee": "Le héros ne comprend pas le cadeau et hausse les épaules. Mamie sourit, elle a son idée."
+    },
+    {
+     "who": "mamie",
+     "text": "Tu as 19 ans et tu crois que tu ne sais rien faire. Essaie un peu le talent des autres. Tu verras.",
+     "do": "walk_to:hero",
+     "expr": "smile_closed",
+     "react": "sad",
+     "to": "hero",
+     "_idee": "Mamie s'approche avec tendresse. Le héros baisse les yeux, touché qu'elle ait vu juste."
+    },
+    {
+     "who": "mamie",
+     "text": "Mais écoute bien. Il y avait deux bagues. Si tu serres la main de celui qui porte l'autre, elles s'éteignent. Pour toujours.",
+     "do": "point",
+     "expr": "stern",
+     "react": "scared",
+     "to": "hero",
+     "_idee": "Le ton devient grave : Mamie avertit du doigt et le héros prend peur devant le « pour toujours »."
+    },
+    {
+     "who": "hero",
+     "text": "Et elle est où, l'autre ?",
+     "do": "nervous",
+     "expr": "nervous",
+     "react": "sad",
+     "to": "mamie",
+     "_idee": "Le héros s'inquiète et Mamie se rembrunit au souvenir de l'autre bague."
+    },
+    {
+     "who": "mamie",
+     "text": "Je l'ai donnée à une amie. On s'est fâchées. Mange ta crêpe.",
+     "do": "walk_to:counter",
+     "expr": "sad",
+     "react": "think",
+     "to": "hero",
+     "_idee": "Mamie esquive en filant vers le comptoir. Le héros reste à se poser des questions, et on prépare le plan sur la lettre."
+    },
+    {
+     "who": "narr",
+     "text": "Sur le comptoir, la lettre du facteur. « Loyer impayé : 15 000 euros avant le 31 décembre. » Mamie la glisse sous le pot de sucre.",
+     "on": "mamie",
+     "do": "read",
+     "expr": "pained",
+     "react": "neutral",
+     "to": "hero",
+     "show": "red_letter",
+     "flush": "pale",
+     "_idee": "Gros plan sur la lettre rouge du loyer. Mamie la lit en pâlissant, en cachette du héros qui ne voit rien."
+    },
+    {
+     "who": "mamie",
+     "text": "C'est de la paperasse.",
+     "do": "shrug",
+     "expr": "smile",
+     "react": "think",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Mamie fait un faux sourire et rougit de mentir, tandis que le héros plisse les yeux, méfiant."
+    }
+   ]
+  },
+  {
+   "set": "resto_kitchen_real",
+   "cast": {
+    "hero": "a",
+    "marco": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "19 h 02. Ton petit boulot du soir : la plonge, chez le chef Marco.",
+     "on": "marco",
+     "do": "narr",
+     "expr": "smug",
+     "react": "neutral",
+     "to": "hero",
+     "_idee": "Plan d'ouverture sur Marco, sûr de lui dans sa cuisine, pendant que le héros arrive pour la plonge."
+    },
+    {
+     "who": "marco",
+     "text": "[excited] Le plongeur ! Bonsoir. Et lave-toi les mains, cette fois.",
+     "do": "point",
+     "expr": "grin",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Marco pointe le héros puis ses mains sales ; le héros gêné cache ses mains."
+    },
+    {
+     "who": "narr",
+     "text": "Il te serre la main. Trois secondes.",
+     "on": "hero",
+     "do": "handshake:marco",
+     "label": {
+      "role": "hero",
+      "icon": "chef",
+      "text": "Chef cuisinier",
+      "hours": 24
+     },
+     "expr": "dazed",
+     "react": "smile",
+     "to": "marco",
+     "_idee": "La poignée de main dure trop longtemps : le héros a l'air sonné, il vient d'absorber le talent du chef."
+    },
+    {
+     "who": "marco",
+     "text": "Qu'est-ce que tu fais à mon poste ?",
+     "do": "walk_to:stove",
+     "expr": "shock",
+     "react": "smug",
+     "to": "hero",
+     "_idee": "Marco rejoint le fourneau, choqué d'y trouver le héros déjà installé, qui reste très à l'aise."
+    },
+    {
+     "who": "narr",
+     "text": "Un oignon en quatre secondes. Six poêles en l'air. Les crevettes retombent dans l'ordre.",
+     "on": "hero",
+     "show": {
+      "act": "fall",
+      "name": "frying_pan"
+     },
+     "do": "narr",
+     "expr": "smug",
+     "react": "shock",
+     "to": "marco",
+     "_idee": "Insert sur les poêles qui retombent pile en place pendant la démonstration ; Marco reste bouche bée."
+    },
+    {
+     "who": "hero",
+     "text": "[shouting] SERVICE !",
+     "do": "celebrate",
+     "expr": "grin",
+     "react": "shock",
+     "to": "marco",
+     "_idee": "Le héros lance le cri en levant les bras comme un vrai chef ; Marco sursaute."
+    },
+    {
+     "who": "marco",
+     "text": "[excited] C'est MON cri, ça ! Depuis quand tu sais cuisiner ?",
+     "do": "angry",
+     "expr": "angry",
+     "react": "nervous",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Marco devient rouge de jalousie en entendant son propre cri ; le héros prend un air coupable."
+    },
+    {
+     "who": "hero",
+     "text": "Depuis trois secondes, chef.",
+     "do": "shrug",
+     "expr": "smug",
+     "react": "shock",
+     "to": "marco",
+     "_idee": "Le héros hausse les épaules d'un air détaché ; Marco est encore plus choqué."
+    },
+    {
+     "who": "marco",
+     "text": "Demain, tu passes en cuisine. Moi, je vais m'asseoir.",
+     "do": "walk_to:far",
+     "expr": "relief",
+     "react": "shock",
+     "_idee": "Marco s'éloigne au fond de la cuisine, soulagé de laisser sa place ; le héros reste surpris de cette promotion."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, tu copierais le talent de qui ? Dis-le en commentaire. Attention : tu prends aussi ses manies.",
+     "on": "hero",
+     "do": "narr",
+     "expr": "think",
+     "react": "neutral",
+     "_idee": "Le héros réfléchit en regardant vers le spectateur pour l'appel aux commentaires."
+    },
+    {
+     "who": "hero",
+     "text": "[shouting] SERVICE !",
+     "do": "point",
+     "expr": "grin",
+     "react": "angry",
+     "to": "marco",
+     "_idee": "La manie revient malgré lui : le héros pointe et crie encore, ce qui agace Marco au loin."
+    },
+    {
+     "who": "marco",
+     "text": "Arrête de crier mon cri.",
+     "do": "facepalm",
+     "expr": "tired",
+     "react": "nervous",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Marco se prend la tête dans la main, à bout ; le héros rougit et se tait."
+    }
+   ]
+  }
+ ],
+ "realisateur": false
+}
