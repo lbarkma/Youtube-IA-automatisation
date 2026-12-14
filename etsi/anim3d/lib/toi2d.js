@@ -410,7 +410,7 @@ export function drawTOI(g, o, x, P, opts) {
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
     if (opts.extraHead) opts.extraHead(g, { H, hc });
-    g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); return;
+    g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); if (opts.onHead) opts.onHead(H.cx, hc, ryH); return;
   }
   if (opts.flush && opts.flush.c === 'blush' && opts.flush.k > 0.01) {   // 14/12 TOI : il rougit de plaisir = ombre rose-violet sous les deux yeux, pas toute la tête
     const k = Math.min(1, opts.flush.k); g.save();
@@ -492,6 +492,7 @@ export function drawTOI(g, o, x, P, opts) {
   if (bend) for (const a of armPts) for (const q of a.pts) { const c = Math.cos(bs * bend), sn = Math.sin(bs * bend), dx = q[0] - cx, dy = q[1] - hip; q[0] = cx + dx * c - dy * sn; q[1] = hip + dx * sn + dy * c; }   // mains en coordonnées carte
   g.restore();
   if (opts.onArms) opts.onArms(armPts);
+  if (opts.onHead) opts.onHead(H.cx, hc, ryH);   // 14/12 centre de la tête DESSINÉE (bulles : la queue vise la vraie tête)
 }
 
 /** Figurant aléatoire (élève de la classe…) : tenue tirée au sort d'après la graine. */

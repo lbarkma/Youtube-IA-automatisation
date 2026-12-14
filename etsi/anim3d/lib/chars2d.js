@@ -378,7 +378,7 @@ export function draw2d(ch, camera, tint) {
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return; }
   if (LOOK_TOI) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
-    const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying;   // spec.back : forcer la vue de dos (se retourne vers le tableau)
+    const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying && !(ch.spec && ch.spec.face_to && P.mode === 'sit');   // 14/12 assis qui parle à son voisin : jamais de dos, 3/4 vers lui   // spec.back : forcer la vue de dos (se retourne vers le tableau)
     let turn = ch.spec && Array.isArray(ch.spec.turn) ? keyAt(ch.spec.turn, ch.tShot ?? 0) : ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
     if (ch._mir === undefined || back !== ch._mirBack) { ch._mir = !back && turn < -0.12; ch._mirBack = back; }   // décidé une fois (pas de perso qui se retourne en miroir pendant un travelling)
     const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
@@ -407,6 +407,7 @@ export function draw2d(ch, camera, tint) {
     }
     drawTOI(g, ch.o, ch.x, PL, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
+      onHead: (x, y, r) => { ch.head2d = { x: ((mir ? 600 - x : x) - 300) * SU, y: (975 - y) * SU, r: r * SU }; },
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
     if (ch.clipY != null) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, ch.clipY * K), ch.cv.width, ch.cv.height); }
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;

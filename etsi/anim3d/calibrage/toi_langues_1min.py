@@ -126,9 +126,9 @@ S = [
     shot(32, chars=[{'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'nervous'}, {'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'clasp', 'expr': 'tired', 'face_to': 'opa'}, HOST2('idle', 'smile', xz=[0.2, 1.3])], focus=0,
          cam_pos=[1.0, 1.22, 2.6], cam_look=[1.08, 1.17, 1.77], cam_fov=46, set_cull=0.8),
     # 33 sa femme lui explique (bulle allemand)
-    shot(33, chars=[{'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'palms_low', 'expr': 'stern', 'face_to': 'opa'}, {'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'dazed'}], focus=0,
-         cam_pos=[1.1, 1.42, 3.6], cam_look=[1.18, 1.3, 1.77], cam_fov=46, set_cull=1.0, camera='truck_right', truck=0.3,
-         bubble={'lang': 'de', 'vo': 'Sie sind auf deinem Kopf!', 'vf': 'Elles sont sur ta tête !', 'at': 0.4}),
+    shot(33, chars=[{'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'palms_low', 'expr': 'stern', 'face_to': 'opa'}, {'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'dazed', 'seq': [[0, 'think'], [1.3, 'ear_tug'], [2.7, 'wave']], 'faces': [[0, 'dazed'], [2.7, 'shock']]}], focus=0,
+         cam_pos=[0.5, 1.3, 2.8], cam_look=[1.15, 1.16, 1.77], cam_fov=44, set_cull=1.25, camera='truck_right', truck=0.25,   # 14/12 TOI : plan moyen sur le couple, il porte la main à sa tête
+         bubble={'lang': 'de', 'vo': 'Sie sind auf deinem Kopf!', 'vf': 'Elles sont sur ta tête !', 'at': 0.4, 'who': 'oma', 'pos': [0.03, 0.04]}),
     # 34 schéma : l'allemand, il comprend comme en français, il choisit la langue de sa réponse
     shot(34, framing='insert', insert2d='plane_side', chars=[], insert_opts={}, bubble={'lang': 'de', 'vo': 'Sie sind auf deinem Kopf!', 'vf': 'Elles sont sur ta tête !', 'at': 0.3, 'anchor': [0.3, 0.36, 0.03], 'pos': [0.33, 0.06]}),
     # 35 sa mère lui tend une serviette

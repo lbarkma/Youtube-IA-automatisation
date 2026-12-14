@@ -713,8 +713,8 @@ class Stage:
         for (ta, tb, tw, to) in getattr(self, "_trans", []):
             for s in self.shots:
                 cs = s.get("chars") or []
-                if s["start"] < tb and s["end"] > ta and cs and cs[s.get("focus", 0)]["role"] == tw and s.get("framing") != "insert":
-                    s["bubble"] = {**to, "at": round(max(0.0, ta - s["start"]) + 0.15, 2)}
+                if s["start"] < tb and s["end"] > ta and any(c["role"] == tw and not c.get("_cast") for c in cs) and s.get("framing") != "insert":
+                    s["bubble"] = {**to, "who": tw, "at": round(max(0.0, ta - s["start"]) + 0.15, 2)}   # 14/12 la bulle vise celui qui parle, où qu'il soit dans le plan
         for (la, lb, lo) in getattr(self, "_lives", []):   # compteur continu d'un plan à l'autre : chaque plan reçoit sa part de la montée
             v0, v1 = lo.get("viewers", [150, 20000]); cm = lo.get("comments") or []
             for s in self.shots:
