@@ -638,7 +638,7 @@ window.render = function (t) {
         const from = built.focus ? headPos(built.focus) : tgt.clone(), dir = camera.position.clone().sub(from), D = dir.length(); if (D < 0.4) continue;
         rc.set(from, dir.normalize()); rc.far = D - 0.05;
         { const rb = new THREE.Raycaster(camera.position.clone(), from.clone().sub(camera.position).normalize(), 0, Math.min(1.2, D - 0.5));   // objectif collé à un meuble (hotte, étagère) : on avance la caméra
-          const hb = rb.intersectObjects(scene.children, true).find(h => h.object.isMesh && !skip.has(h.object));
+          const hb = rb.intersectObjects(scene.children, true).find(h => h.object.isMesh && !skip.has(h.object) && h.object.geometry && h.object.geometry.boundingSphere && h.object.geometry.boundingSphere.radius * Math.max(h.object.scale.x, h.object.scale.y, h.object.scale.z) > 0.6);   // un gros meuble (hotte, étagère), pas une chaise au bord du cadre
           if (hb && built.focus) built.colPull = Math.max(built.colPull || 0, (hb.distance + 0.35) / D); }
         for (const h of rc.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skip.has(o) || h.distance < 0.25 || o.userData.noColHide) continue;
           const fromCam = D - h.distance, f = (fromCam + 0.2) / D; 
@@ -675,7 +675,8 @@ window.render = function (t) {
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
   if (built.colAlt) { camera.position.copy(built.colAlt.pos); camera.lookAt(built.colAlt.look); }   // 14/12 caméra jamais dans un meuble (appliqué après tous les calculs de caméra)
-  else if (built.colPull && built.focus) camera.position.lerp(headPos(built.focus), built.colPull);
+  else if (built.colPull && built.focus) { const hp = headPos(built.focus), Dn = camera.position.distanceTo(hp), fr = built.shot.framing, minD = fr === 'extreme' ? 0.8 : fr === 'closeup' ? 1.05 : 1.3;
+    const f = Math.min(built.colPull, 1 - minD / Math.max(Dn, 1e-3)); if (f > 0) camera.position.lerp(hp, f); }   // jamais plus près que le cadrage voulu (v4 : visage géant à 12 s)
   if (built.seatHide) for (const e of built.seatHide) e.root.visible = false;   // passager dont le siège a été retiré (trop près de l'objectif)
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;

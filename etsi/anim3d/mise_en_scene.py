@@ -464,7 +464,7 @@ class Stage:
         cuts = [a + (b - a) * i / n for i in range(n + 1)]
         return list(zip(cuts, cuts[1:]))
 
-    def seat_cam(self, role, kind):
+    def seat_cam(self, role, kind, to=None):
         """12/12 TOI : angles variés sur un élève assis (caméra posée, dans la même salle).
         desk = au ras de la table devant lui (table et affaires au premier plan) ; profile = de côté depuis l'allée ;
         high_back = plongée par-dessus l'épaule (on voit ses mains et sa table) ; low = contre-plongée sur un adulte debout."""
@@ -486,6 +486,11 @@ class Stage:
             return {"cam_pos": [round(x + sg * 0.55, 3), 1.95, round(z - 0.75, 3)], "cam_look": [x, 0.85, round(z + 0.25, 3)], "cam_fov": 46, "near_cull": 0.9}
         if kind == "low":
             t = self.tall(role); dz = -1 if z > 2.5 else 1
+            if to and to in self.pos:   # 15/12 : la contre-plongée se place DEVANT son visage (il regarde son interlocuteur), jamais dans son dos
+                tx, tz = self.pos[to]; vx, vz = tx - x, tz - z; n = math.hypot(vx, vz) or 1.0; vx, vz = vx / n, vz / n
+                a = math.radians(38) * (1 if self.rng.random() < 0.5 else -1); ca, sa = math.cos(a), math.sin(a)
+                ux, uz = vx * ca - vz * sa, vx * sa + vz * ca; d = min(1.9, max(1.3, n * 0.7))
+                return {"cam_pos": [round(x + ux * d, 3), 0.75, round(z + uz * d, 3)], "cam_look": [x, round(1.45 * t, 3), z], "cam_fov": 44, "near_cull": 1.0}
             return {"cam_pos": [round(x + 0.5, 3), 0.75, round(z + dz * 1.9, 3)], "cam_look": [x, round(1.45 * t, 3), z], "cam_fov": 44, "near_cull": 1.0}
         return {"angle": kind}
 
@@ -849,7 +854,7 @@ class Stage:
                     kind = ["group", "three_left", "desk", "group", "profile"][self.n_tight % 5]
                     self.add(s0, s1, fr, [sp], focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(who, kind))
                 elif not self.seated.get(who) and self.tall(who) > 1.05 and self.n_tight % 3 == 2 and fr != "extreme":   # adulte : contre-plongée de temps en temps
-                    self.add(s0, s1, "medium", [sp], focus=0, camera="static", **self.seat_cam(who, "low"))
+                    self.add(s0, s1, "medium", [sp], focus=0, camera="static", **self.seat_cam(who, "low", to_role))
                 else:
                     self.add(s0, s1, fr, [sp], focus=0)
             self.n_tight += 1
