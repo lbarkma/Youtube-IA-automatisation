@@ -60,7 +60,8 @@ def fmt(t: float) -> str:
 def metadata(seed: int, segs) -> tuple[str, str]:
     ed, icon = edition(seed)
     n = max(s.data["n"] for s in segs if s.kind == "level")
-    title = f"Find the ODD One Out {icon} {ed} Edition | {n} Levels | Easy, Medium, Hard, Impossible"
+    # 14/12 point stats : titre « défi » (comme nos Shorts qui marchent ; pas « Only 1% », qui a coulé 3 Shorts)
+    title = f"Can You Reach Level {n}? {icon} Find the ODD One Out | {ed} Edition | Easy to Impossible"
     chaps = "\n".join(f"{fmt(t)} {c}" for t, c in longue.chapters(segs))
     desc = (f"Can you find the odd one out? {icon} In every grid, ONE emoji is different. Spot it before the timer runs out!\n"
             f"{n} {themes_longue.for_seed(seed)['name'].lower()} levels from Easy to Impossible, with mini-games in between: shell game, memory, "
