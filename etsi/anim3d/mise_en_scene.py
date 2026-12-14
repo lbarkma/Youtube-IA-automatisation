@@ -113,6 +113,14 @@ SETS.update({
     "plaza_night_real": _gen((-14, 14, -14, 14), {"stage_p": (0.0, -1.5)},
                              ([2.2, 1.7, 5.2], [-0.4, 1.9, -3.0]), ([-2.0, 1.9, -6.0], [0.3, 1.0, 1.0])),
 })
+try:   # 14/12 lieux de la longue « copier un talent » (fichier tenu par ce fil-là)
+    try:
+        from .sets5 import SETS5
+    except ImportError:
+        from sets5 import SETS5
+    SETS.update(SETS5)
+except ImportError:
+    pass
 
 SET_ALIASES = {"classe_real": "classroom_real", "couloir_real": "hallway_real", "cour_real": "schoolyard_real",
                "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real", "piscine_real": "pool_real"}
