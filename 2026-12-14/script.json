@@ -1,0 +1,1066 @@
+{
+  "question": "Et si tu entendais ce que tes parents pensent vraiment de toi ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu entendais ce que tes parents pensent vraiment de toi ? Ta mère te sourit. [shouting] Mais sa voix HURLE dans ta tête !",
+      "shots": [
+        {
+          "says": "Et si tu entendais",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "eat",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "walk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "enter_right",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 0",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "ce que tes parents",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "idle",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "brain",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 0",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Ta mère te sourit",
+          "bg": "kitchen",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "love",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 0",
+          "sfx": []
+        },
+        {
+          "says": "Mais sa voix HURLE",
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation",
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 1",
+          "sfx": [
+            "boom"
+          ]
+        }
+      ],
+      "keywords": [
+        "HURLE"
+      ]
+    },
+    {
+      "narration": "« [FA] Encore une chaussette sous le canapé ! » Tu lâches ta cuillère. Ton père, lui, pense juste… à des frites.",
+      "shots": [
+        {
+          "says": "Encore une chaussette sous",
+          "bg": "living_room",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "sofa",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "CHAUSSETTE",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 2",
+          "sfx": []
+        },
+        {
+          "says": "Tu lâches ta cuillère",
+          "bg": "kitchen",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 2",
+          "sfx": [
+            "thud"
+          ]
+        },
+        {
+          "says": "Ton père, lui, pense",
+          "bg": "living_room",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "dad",
+              "action": "read",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "book",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "fries",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 3",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "chaussette",
+        "frites"
+      ]
+    },
+    {
+      "narration": "[excited] Alors tu testes. Vingt euros ? Ta mère dit non. Sa tête dit oui. Tu repars avec trente.",
+      "shots": [
+        {
+          "says": "Alors tu testes. Vingt",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "talk",
+              "pos": "left",
+              "facing": "right",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "money",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 4",
+          "sfx": []
+        },
+        {
+          "says": "Ta mère dit non",
+          "bg": "kitchen",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "mom",
+              "action": "angry",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "OUI",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 7",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "says": "Tu repars avec trente",
+          "bg": "landing",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "right",
+              "move": "exit_right",
+              "holding": "money",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "money"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 9",
+          "sfx": [
+            "cash"
+          ]
+        }
+      ],
+      "keywords": [
+        "Vingt euros",
+        "trente"
+      ]
+    },
+    {
+      "narration": "Le soir, tu montres ton bulletin. Huit sur vingt. Ton père ne dit rien. [nervous] Mais il pense : « [H] Pas grave. Moi aussi, j'étais nul. »",
+      "shots": [
+        {
+          "says": "Le soir, tu montres",
+          "bg": "living_room",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "lamp",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "approach",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "sit",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "sofa",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 12",
+          "sfx": []
+        },
+        {
+          "says": "Huit sur vingt",
+          "bg": "living_room",
+          "framing": "insert",
+          "camera": "zoom_in",
+          "mood": "lamp",
+          "chars": [],
+          "focus": 0,
+          "items": [
+            {
+              "name": "paper",
+              "place": "big",
+              "count": 1,
+              "label": "8/20"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 12",
+          "sfx": [
+            "gulp"
+          ]
+        },
+        {
+          "says": "Mais il pense",
+          "bg": "living_room",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "paper",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "MOI AUSSI",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 15",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "Huit sur vingt",
+        "nul"
+      ]
+    },
+    {
+      "narration": "[whispers] Minuit. À travers le mur, tu entends tout. Ton père pense : « [H:triste] Il ne doit jamais savoir. »",
+      "shots": [
+        {
+          "says": "Minuit. À travers le",
+          "bg": "bedroom",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "alarm_clock",
+              "place": "on_desk",
+              "count": 1,
+              "label": "00:00"
+            },
+            {
+              "name": "bed",
+              "place": "behind",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 47",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "says": "Ton père pense",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "night",
+          "chars": [
+            {
+              "role": "dad",
+              "action": "sad",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "sad",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "red_letter",
+              "place": "on_table",
+              "count": 1,
+              "label": "IMPAYÉ"
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 52",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Il ne doit jamais",
+          "bg": "kitchen",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "dad",
+              "action": "cry",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "SECRET",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 55",
+          "sfx": [
+            "sad"
+          ]
+        }
+      ],
+      "keywords": [
+        "Minuit",
+        "jamais savoir"
+      ]
+    },
+    {
+      "narration": "[gasps] Il a perdu son travail. Il y a trois mois. Et chaque matin, il fait semblant de partir.",
+      "shots": [
+        {
+          "says": "Il a perdu son",
+          "bg": "office",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "flashback",
+          "chars": [
+            {
+              "role": "dad",
+              "action": "sad",
+              "pos": "center",
+              "facing": "right",
+              "move": "exit_right",
+              "holding": "office_box",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "boss",
+              "action": "point",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 58",
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "says": "Il y a trois",
+          "bg": "black",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "3 MOIS",
+          "label": "",
+          "tag": "PENSÉES : 60",
+          "sfx": [
+            "impact"
+          ]
+        },
+        {
+          "says": "Et chaque matin, il",
+          "bg": "park",
+          "framing": "wide",
+          "camera": "pan_left",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "dad",
+              "action": "sit",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "duffel_bag",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "sneak",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "tree",
+              "place": "behind",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "rain"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 63",
+          "sfx": [
+            "wind"
+          ]
+        }
+      ],
+      "keywords": [
+        "perdu son travail",
+        "semblant"
+      ]
+    },
+    {
+      "narration": "Le lendemain, tu lui tends tes trente euros. Il craque : « [H:triste] Comment tu sais ? »",
+      "shots": [
+        {
+          "says": "Le lendemain, tu lui",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "morning",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "walk",
+              "pos": "left",
+              "facing": "right",
+              "move": "approach",
+              "holding": "money",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "sit",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "cup",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 80",
+          "sfx": []
+        },
+        {
+          "says": "Il craque",
+          "bg": "kitchen",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "money",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "cry",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 88",
+          "sfx": [
+            "sad"
+          ]
+        },
+        {
+          "says": "Comment tu sais",
+          "bg": "living_room",
+          "framing": "medium",
+          "camera": "zoom_out",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "hug",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "dad",
+              "action": "hug",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 90",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "trente euros",
+        "Comment tu sais"
+      ]
+    },
+    {
+      "narration": "[curious] Tu prendrais ce pouvoir ? OUI ou NON ? Attention… ta mère te sourit déjà.",
+      "shots": [
+        {
+          "says": "Tu prendrais ce pouvoir",
+          "bg": "living_room",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "center",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "brain",
+              "place": "above_head",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "question"
+          ],
+          "thought": "OUI ?",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 99",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Attention… ta mère te",
+          "bg": "kitchen",
+          "framing": "wide",
+          "camera": "zoom_in",
+          "mood": "day",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "eat",
+              "pos": "left",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "mom",
+              "action": "walk",
+              "pos": "right",
+              "facing": "auto",
+              "move": "enter_right",
+              "holding": "cup",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "bowl",
+              "place": "on_table",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "stars"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "PENSÉES : 100",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI ou NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu entendais ce que tes parents pensent vraiment de toi ?",
+  "youtube_description": "Un matin, ta mère te sourit… mais tu entends ce qu'elle pense vraiment. Au début, c'est drôle : chaussettes, frites, billets gratuits. Puis à minuit, à travers le mur, tu découvres le secret que ton père cache depuis trois mois. Tu prendrais ce pouvoir ? OUI ou NON ? Dis-le en commentaire !\n\n0:00 Introduction\n\n#EtSi #Parents #Shorts",
+  "tags": [
+    "et si",
+    "ifstorm",
+    "entendre les pensées",
+    "lire dans les pensées",
+    "parents",
+    "pouvoir",
+    "histoire",
+    "ado",
+    "famille",
+    "secret",
+    "short",
+    "scénario",
+    "what if",
+    "émotion"
+  ],
+  "short_title": "Et si tu entendais tes PARENTS penser ? 🧠 #Shorts",
+  "thumbnail_text": "J'ENTENDS TOUT",
+  "thumbnail_thoughts": [
+    "CHAUSSETTE !",
+    "IL SAIT ?"
+  ],
+  "thumbnail_prompt": "Viral 'what if' style thumbnail, saturated colors, bright kitchen background with glowing blue light rays. On the LEFT, the hero, a teenager in a teal hoodie, in extreme close-up, eyes wide in shock, mouth open, sweat drops, hands pressed on his ears. On the RIGHT, his parents in close-up: a mother in her forties with brown hair in a bun, wearing a beige sweater, smiling falsely with an angry vein on her forehead; behind her a father in his forties with short dark hair and a grey shirt, looking worried and sad. Two empty white thought bubbles, one above the mother and one above the father. Exaggerated emotions, high contrast, no text in the image.",
+  "thumbnail_other_label": "TES PARENTS",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "zoom_in",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "mom",
+        "action": "angry",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "dad",
+        "action": "sad",
+        "pos": "far_right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "exclamation"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu entendais ce que ta crush pense vraiment de toi ?"
+}
