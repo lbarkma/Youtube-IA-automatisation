@@ -405,6 +405,10 @@ function cameraFor(B, t, u) {
   }
 }
 
+// 14/12 familles de gestes pour le jeu automatique (debout / assis ; parole / écoute)
+const ACT_POOLS = { d_talk: ['talk', 'present', 'palms_low', 'point', 'shrug', 'talk'], d_listen: ['idle', 'hips', 'arms_crossed', 'clasp', 'fid_rub', 'fid_strings'],
+  s_talk: ['sit_talk', 'talk', 'fid_tap', 'shrug', 'fid_chin'] };
+const ACT_FAM = {}; for (const a of ACT_POOLS.d_talk) ACT_FAM['d:' + a] = 'd_talk'; for (const a of ACT_POOLS.d_listen) ACT_FAM['d:' + a] = 'd_listen'; for (const a of ACT_POOLS.s_talk) ACT_FAM['s:' + a] = 's_talk';
 // ------------------------------------------------------------------ animation d'un plan
 function animate(B, t) {
   updateBoard(t);
@@ -413,6 +417,15 @@ function animate(B, t) {
   chars.forEach((ch, i) => {
     let action = ch.action; const mv = ch.spec.move || '';
     if (Array.isArray(ch.spec.seq)) for (const [at, a] of ch.spec.seq) if (tShot >= at) action = a;   // 11/12 enchaînement de poses dans le plan [[t, action], …]
+    // 14/12 Bryan « le moteur n'est pas au point » : chez TOI un perso ne tient JAMAIS une pose tout un plan (relevé image par image :
+    // main sur la bouteille → main à la tempe → main tendue en 2 s). JEU AUTOMATIQUE : sans "seq" imposée, la pose de parole / d'écoute
+    // change toutes les ~1 s (parole) ou ~1,7 s (écoute), dans la même famille de gestes. spec.still ou SPEC.acting === false pour couper.
+    if (!ch.spec.seq && !ch.spec.still && !ch.spec.reach && !ch.spec.hold_seq && !ch.spec.path && SPEC.acting !== false && !ch.is3dExtra) {
+      const fam = ACT_FAM[(ch.seated ? 's:' : 'd:') + action];
+      if (fam) { const pool = ACT_POOLS[fam], per = (fam.endsWith('talk') ? 1.0 : 1.7) + ((ch.seed || 0) * 0.37 % 1) * 0.45;
+        const kb = Math.floor(tShot / per);
+        if (kb > 0) { let j = Math.floor(Math.abs(Math.sin(kb * 91.7 + (ch.seed || 0) * 13.1)) * 1e4) % pool.length; if (pool[j] === ch._actPrev && kb !== ch._actK) j = (j + 1) % pool.length;
+          if (kb !== ch._actK) { ch._actK = kb; ch._actPrev = pool[j]; } action = ch._actPrev; } else { ch._actK = 0; ch._actPrev = action; } } }
     let exprNow = null; if (Array.isArray(ch.spec.faces)) for (const [at, e] of ch.spec.faces) if (tShot >= at) exprNow = e;   // frise d'expressions [[t, expr], …]
     // 13/12 visage qui change de couleur pendant le plan (TOI : « rouge tomate », pâlir de peur) : flush [[t, 'red'|'pale'|'green'|'none', force 0-1], …], fondu 0,6 s
     ch.flushNow = null; if (Array.isArray(ch.spec.flush)) { let prev = { c: 'none', k: 0 }, cur = null, at0 = 0;
