@@ -898,10 +898,11 @@ class Stage:
             acts = {fc.get("action")} | {a for _, a in (fc.get("seq") or [])}
             if not acts & ARMS_UP or fc["role"] not in self.pos:
                 continue
-            self._t = (b["start"], b["end"]); b["framing"] = "medium"
-            for k in ("cam_pos", "cam_look", "cam_fov", "cam_head", "near_cull"):
-                b.pop(k, None)
-            b.update(self.cam_for(fc, "medium", cb))
+            b["framing"] = "medium"   # même angle (on voit toujours son visage), caméra reculée et objectif plus large : bras et tête dans l'image
+            if b.get("cam_pos") and b.get("cam_look"):
+                (px, py, pz), (lx, ly, lz) = b["cam_pos"], b["cam_look"]
+                b["cam_pos"] = [round(lx + (px - lx) * 1.5, 3), round(py + 0.1, 3), round(lz + (pz - lz) * 1.5, 3)]
+                b["cam_fov"] = max(b.get("cam_fov", 42), 48)
         if (self.spec or {}).get("film"):
             self.film_cameras()
         for b in self.shots:   # 14/12 objet tendu (show_obj) : caméra reculée, regard à hauteur de main, sans avancée → l'objet reste DANS l'image

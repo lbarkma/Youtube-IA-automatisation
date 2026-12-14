@@ -4,6 +4,7 @@ import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
 import { makePost, DOF } from './post.js';
 import { makeChar2d, pose2d, draw2d, DRAWN_HELD, drawnHeld } from './chars2d.js';
+const G_COLHIDE = new Set();   // décor caché par la règle « caméra jamais dans un meuble » (rendu visible au plan suivant)
 const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI : figurants, caméra plus vivante, gros plans serrés
 const STYLE2D = (window.SPEC || {}).char_style !== '3d'   // persos 2D dessinés par défaut (validé par Bryan le 03/12);   // persos 2D dessinés (03/12, essai style Mr omi)
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
@@ -381,7 +382,11 @@ function cameraFor(B, t, u) {
   } else if (cam === 'orbit_left' || cam === 'orbit_right') {   // arc autour du sujet (~50°)
     const a = (cam === 'orbit_left' ? 1 : -1) * lerp(-0.45, 0.45, easeInOut(u)) * (shot.orbit ?? 1); const off = pos.clone().sub(target); off.applyAxisAngle(V(0, 1, 0), a); pos = target.clone().add(off);
   } else if (cam === 'push_far') {   // avancée franche : de 2,3 fois plus loin jusqu'au cadrage
-    const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(shot.push ?? 1.9, 1, easeInOut(u)))); pos.y += lerp(0.75, 0, easeInOut(u));   // part d'au-dessus des têtes (jamais dans un perso)
+    const off = pos.clone().sub(target), R = B.info && !B.info.outdoor && B.info.room;
+    let f0 = shot.push ?? 1.9, lift = 0.75;
+    if (R) { lift = Math.min(lift, Math.max(0, R.h - 1.0 - pos.y));   // 14/12 v3 : départ collé au plafond / dans la hotte → jamais à moins d'1 m du plafond
+      for (; f0 > 1.05; f0 -= 0.1) { const q = target.clone().add(off.clone().multiplyScalar(f0)); if (Math.abs(q.x) < R.w / 2 - 0.9 && Math.abs(q.z) < R.d / 2 - 0.9) break; } }   // ni contre un mur du fond (meubles, hotte)
+    pos = target.clone().add(off.multiplyScalar(lerp(f0, 1, easeInOut(u)))); pos.y += lerp(lift, 0, easeInOut(u));   // part d'au-dessus des têtes (jamais dans un perso)
   } else if (cam === 'path' && Array.isArray(shot.cam_path) && shot.cam_path.length > 1) {   // trajet posé à la main [{t, pos, look, fov}] (t de 0 à 1)
     const P = shot.cam_path; let i = 0; while (i < P.length - 2 && u > P[i + 1].t) i++;
     const a = P[i], b = P[i + 1], uu = clamp((u - a.t) / Math.max(1e-3, b.t - a.t)), kk = shot.path_ease === 'inout' ? easeInOut(uu) : 0.45 * uu + 0.55 * easeInOut(uu);   // 14/12 TOI : la caméra bouge dès la 1re image (pas de départ arrêté)
@@ -621,6 +626,39 @@ window.render = function (t) {
       for (const o of built.info.cullables) o.visible = !built.setCull.has(o);
       built.seatHide = (built.extras || []).filter(e => [...built.setCull].some(o => Math.abs(o.position.x - e.base.x) < 0.12 && Math.abs(o.position.z - e.base.z) < 0.2));
       animate(built, t); cameraFor(built, t, u); } }
+  {   // 14/12 Bryan (v3, 1:07 plan gris) : la caméra ne doit JAMAIS être dans un meuble / derrière un décor (hotte, étagère, mur).
+    // Une fois par plan : rayons du sujet vers la caméra (début, milieu, fin) ; tout élément du DÉCOR touché avant la caméra est caché pour ce plan.
+    const sh = built.shot;
+    if (!built.colHide) { built.colHide = new Set();
+      const tgt = built.focus ? null : (sh.cam_look ? new THREE.Vector3(...sh.cam_look) : null), rc = new THREE.Raycaster(), skip = new Set();
+      for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => skip.add(o));
+      for (const a of (built.acts || [])) a.traverse(o => skip.add(o));
+      const sides = new Map(); scene.traverse(o => { if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.side !== THREE.DoubleSide) { sides.set(o.material, o.material.side); o.material.side = THREE.DoubleSide; } });   // caméra DANS une hotte ouverte : on touche aussi les faces vues de l'intérieur
+      if (sh.framing !== 'insert' && sh.framing !== 'pov' && (built.focus || tgt)) for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu);
+        const from = built.focus ? headPos(built.focus) : tgt.clone(), dir = camera.position.clone().sub(from), D = dir.length(); if (D < 0.4) continue;
+        rc.set(from, dir.normalize()); rc.far = D - 0.05;
+        { const rb = new THREE.Raycaster(camera.position.clone(), from.clone().sub(camera.position).normalize(), 0, Math.min(1.2, D - 0.5));   // objectif collé à un meuble (hotte, étagère) : on avance la caméra
+          const hb = rb.intersectObjects(scene.children, true).find(h => h.object.isMesh && !skip.has(h.object));
+          if (hb && built.focus) built.colPull = Math.max(built.colPull || 0, (hb.distance + 0.35) / D); }
+        for (const h of rc.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skip.has(o) || h.distance < 0.25 || o.userData.noColHide) continue;
+          const fromCam = D - h.distance, f = (fromCam + 0.2) / D; 
+          if (built.focus && D * (1 - f) >= 1.0) { built.colPull = Math.max(built.colPull || 0, f); continue; }   // la caméra AVANCE devant le meuble (vers le sujet)
+          if (built.focus && o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1.5) built.colBlocked = true;   // un grand décor (cloison, vitre, hotte) entre la caméra et le sujet
+          if (o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 6) continue;   // jamais le sol / un grand mur entier
+          built.colHide.add(o); } }
+      sides.forEach((v, m) => { m.side = v; });
+      animate(built, t); cameraFor(built, t, u); }
+    if (built.colBlocked && built.focus && built.colAlt === undefined) {   // caméra de secours : de 3/4 face, du côté de celui à qui il parle, à 1,5 m
+      built.colAlt = null; const hp = headPos(built.focus), ft = built.focus.spec && built.focus.spec.face_to, other = built.chars.find(c => c.spec && c.spec.role === ft);
+      let d = other ? other.root.position.clone().sub(built.focus.root.position) : new THREE.Vector3(0, 0, 1); d.y = 0; if (d.lengthSq() < 1e-4) d.set(0, 0, 1); d.normalize();
+      const rc = new THREE.Raycaster(), skip2 = new Set(); for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => skip2.add(o));
+      for (const [side, dy] of [[1, 0.05], [-1, 0.05], [1, -0.3], [-1, -0.3], [1, -0.55], [-1, -0.55]]) { const pp = hp.clone().add(d.clone().multiplyScalar(1.35)).add(new THREE.Vector3(-d.z, 0, d.x).multiplyScalar(0.75 * side)); pp.y = hp.y + dy;   // plus bas si une hotte / étagère passe à hauteur de tête
+        const dir = pp.clone().sub(hp), D2 = dir.length(); rc.set(hp, dir.normalize()); rc.far = D2;
+        const hs2 = rc.intersectObjects(scene.children, true).filter(h => h.object.isMesh && !skip2.has(h.object) && h.distance > 0.2);
+        if (!hs2.length) { built.colAlt = { pos: pp, look: hp.clone().add(new THREE.Vector3(0, -0.12, 0)) }; built.colHide.clear(); break; } } }
+
+    G_COLHIDE.forEach(o => { if (!built.colHide.has(o)) { o.visible = true; G_COLHIDE.delete(o); } });
+    built.colHide.forEach(o => { o.visible = false; G_COLHIDE.add(o); }); }
   if (CONTINUITY) {   // 11/12 calibrage TOI : pas de grosse tête floue collée à l'objectif ; shot.hide = rôles hors champ voulu
     // décidé UNE fois pour tout le plan (début et fin du mouvement de caméra) : personne n'apparaît ni ne disparaît en plein plan.
     // Seuls les figurants et les persos ajoutés par la continuité peuvent être écartés, jamais les persos cités dans le plan.
@@ -636,6 +674,8 @@ window.render = function (t) {
               if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } } } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
+  if (built.colAlt) { camera.position.copy(built.colAlt.pos); camera.lookAt(built.colAlt.look); }   // 14/12 caméra jamais dans un meuble (appliqué après tous les calculs de caméra)
+  else if (built.colPull && built.focus) camera.position.lerp(headPos(built.focus), built.colPull);
   if (built.seatHide) for (const e of built.seatHide) e.root.visible = false;   // passager dont le siège a été retiré (trop près de l'objectif)
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;

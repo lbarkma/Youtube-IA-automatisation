@@ -335,7 +335,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
             parts = sentence_parts(txt_clean, seg, t, dur) if narr and ln.get("text") and ln.get("montage", True) else [(t, t + dur, txt_clean)]
             explicit_show = bt.pop("show", None)
             autos = [auto_visual(st, bt.get("to") or ln.get("to"), narr or bool(cut), txt_clean) for _, _, st in parts]
-            if explicit_show is not None and not any(x.get("show") == explicit_show for x in autos):   # objet choisi par le script : sur la 1re phrase libre
+            if explicit_show is not None and not any(x.get("show") for x in autos):   # objet choisi par le script : seulement si aucune phrase n'a déjà SON image (v3 : vieille poêle d'œufs sur « un oignon »)
                 free = next((x for x in autos if not x.get("show")), None)
                 if free is not None:
                     free["show"] = explicit_show
