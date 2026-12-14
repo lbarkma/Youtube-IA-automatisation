@@ -134,7 +134,7 @@ S = [
     # 35 sa mère lui tend une serviette
     shot(35, chars=[MOM('reach', 'smug', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.12, 0.05], cam_fov=42),
     # 36 « Commence par essuyer ton pantalon, monsieur. »
-    shot(36, framing='insert', chars=[HERO('clasp', 'nervous'), MOM('clasp', 'smug')], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.38, 0.72, 0.1], cam_fov=46, set_cull=1.1, camera='zoom_out',
+    shot(36, framing='insert', chars=[HERO('clasp', 'nervous', holding=None), MOM('clasp', 'smug')], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.38, 0.72, 0.1], cam_fov=46, set_cull=1.1, camera='zoom_out',
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'at': -6.0, 'overflow': True, 'done': True, 'puddle': 0.16}]),   # TOI : on finit sur la tablette trempée
 ]
 for s in S:
