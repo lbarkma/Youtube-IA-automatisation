@@ -1,10 +1,13 @@
-name: Ifstorm relais (lance le Short auto de midi à l'heure)
+name: Ifstorm relais (lance les Shorts auto de midi et de 18h à l'heure)
 
 # Même mécanisme que ruleball-relais.yml / intrus-relais.yml : les crons GitHub de ce dépôt arrivent en retard ou pas du tout
 # (aucun Short auto Ifstorm entre le 01/12 et le 03/12). Ce relais attend dans un job (au plus ~5 h 20), lance
-# video-quotidienne.yml à 10 h 13 UTC (Short publié vers 12 h à Paris en hiver), puis se relance lui-même.
-# Garde-fou : rien n'est lancé si un run de video-quotidienne a déjà démarré ce jour-là depuis 9 h UTC (pas de doublon).
-# Le créneau de 18 h est réservé aux séries faites à la main (choix du 03/12). Le cron ne sert qu'à redémarrer la chaîne.
+# video-quotidienne.yml à 10 h 13 UTC (Short publié vers 11 h 25 à Paris en hiver) et à 16 h 40 UTC (Short en ligne
+# vers 17 h 55 à Paris), puis se relance lui-même.
+# 14/12 : le créneau de 18 h n'est plus « fait main » (aucun Short le 13/12 à 18 h faute de série prête ; les Shorts
+# auto « pensées » font 21-31 k vues contre 1-3 k pour les séries faites main) : il est automatique, comme midi.
+# Garde-fou : rien n'est lancé si un run de video-quotidienne a déjà démarré dans les 70 min avant le créneau.
+# Le cron ne sert qu'à redémarrer la chaîne.
 on:
   workflow_dispatch:
     inputs:
@@ -34,12 +37,12 @@ jobs:
         run: |
           python3 - <<'PY'
           import datetime as dt, json, os, subprocess, time
-          HOUR, MINUTE = 10, 13  # UTC
+          SLOTS = [(10, 13), (16, 40)]  # UTC : Short de midi, Short de 18 h (Paris, hiver)
           MAX_WAIT = 5 * 3600 + 20 * 60
           now = dt.datetime.now(dt.timezone.utc)
           grace = dt.timedelta(minutes=0 if os.environ["CHAINED"] == "true" else 50)
-          cands = [dt.datetime(d.year, d.month, d.day, HOUR, MINUTE, tzinfo=dt.timezone.utc)
-                   for d in ((now + dt.timedelta(days=k)).date() for k in (0, 1))]
+          cands = [dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc)
+                   for d in ((now + dt.timedelta(days=k)).date() for k in (0, 1)) for h, m in SLOTS]
           t = min(c for c in cands if c > now - grace)
           wait = (t - now).total_seconds()
           print(f"Prochain créneau à {t:%Y-%m-%d %H:%M} UTC, attente {max(0, wait) / 60:.0f} min")
@@ -55,7 +58,7 @@ jobs:
               time.sleep(MAX_WAIT)
           else:
               time.sleep(max(0, wait))
-              since = t.replace(hour=9, minute=0).strftime("%Y-%m-%dT%H:%M:%SZ")
+              since = (t - dt.timedelta(minutes=70)).strftime("%Y-%m-%dT%H:%M:%SZ")
               runs = json.loads(gh("-X", "GET", f"repos/{os.environ['REPO']}/actions/workflows/video-quotidienne.yml/runs",
                                    "-f", f"created=>={since}", "-f", "per_page=20"))["workflow_runs"]
               live = [r for r in runs if r["conclusion"] in (None, "success")]
@@ -63,7 +66,7 @@ jobs:
                   print(f"Short du jour déjà lancé (run {live[0]['id']}) : rien à faire")
               else:
                   dispatch("video-quotidienne.yml", {"mode": ""})
-                  print("Short auto de midi lancé")
+                  print(f"Short auto du créneau {t:%H:%M} UTC lancé")
               time.sleep(90)
           dispatch("ifstorm-relais.yml", {"chained": "true"})
           print("Relais relancé")

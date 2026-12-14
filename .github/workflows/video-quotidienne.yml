@@ -2,7 +2,7 @@ name: Vidéo quotidienne
 
 on:
   schedule:
-    # Short automatique de midi (Paris) ; 18h = séries faites à la main (03/12). GitHub saute
+    # Short automatique de midi (Paris) ; le Short auto de 18h est lancé par ifstorm-relais.yml (14/12). GitHub saute
     # parfois ses tâches programmées : 3 créneaux de secours par Short (11h13/11h43/12h13 puis 17h13/17h43/18h13
     # à Paris en hiver) ; le job « verifier » empêche de faire 2 Shorts dans le même créneau.
     # La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, samedi).
@@ -10,9 +10,8 @@ on:
     - cron: "13 10 * * *"
     - cron: "43 10 * * *"
     - cron: "13 11 * * *"
-    # 03/12 : le créneau de 18h est réservé aux séries faites à la main (« Le monstre », « Tu te réveilles dans le corps de… ») :
-    # plus de Short automatique le soir. Les crons GitHub de ce dépôt ne partent plus de façon fiable : ifstorm-relais.yml
-    # lance ce workflow chaque jour à 10h13 UTC (Short auto de midi).
+    # Les crons GitHub de ce dépôt ne partent plus de façon fiable : ifstorm-relais.yml lance ce workflow chaque jour
+    # à 10h13 UTC (Short auto de midi) et à 16h40 UTC (Short auto de 18h, depuis le 14/12).
   workflow_dispatch:
     inputs:
       question:
@@ -62,6 +61,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # 14/12 : GitHub lance parfois ces crons 15 h en retard (Shorts publiés à 3 h du matin les 11 et 14/12, crédits
+          # ElevenLabs en plus). Un cron n'est plus qu'un secours du créneau de midi : rien en dehors de 10 h-12 h UTC.
+          h=$(date -u +%H)
+          if [ "$h" -lt 10 ] || [ "$h" -ge 12 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "::notice::Cron arrivé à ${h} h UTC, hors créneau : rien à faire."; exit 0
+          fi
           # un seul Short par créneau : rien si un Short a déjà été lancé dans les 4 dernières heures
           # (fenêtre glissante : un créneau du soir que GitHub lance en retard après minuit ne bloque plus celui de midi)
           since=$(date -u -d '4 hours ago' +%Y-%m-%dT%H:%M:%SZ)
