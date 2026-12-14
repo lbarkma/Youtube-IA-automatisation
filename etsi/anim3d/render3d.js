@@ -50,22 +50,44 @@ function serve() {
   const parts = await Promise.all(Array.from({ length: par }, async (_, k) => {
     const from = first + k * per, to = Math.min(last, from + per);
     if (from >= to) return null;
-    const browser = await launch(); browsers.push(browser);
-    const page = await browser.newPage({ viewport: { width: RW, height: RH } });
-    page.on('pageerror', e => console.error('ERREUR moteur 3D :', e.message));
-    page.setDefaultTimeout(600000);   // pleine résolution en logiciel (SwiftShader) : une image peut dépasser 30 s sur une machine GitHub
-    await page.addInitScript(([s, w, h]) => { window.SPEC = s; window.RENDER_W = w; window.RENDER_H = h; }, [spec, RW, RH]);
-    await page.goto(url);
-    await page.waitForFunction(() => window.ready === true, null, { timeout: 600000 });
-    await page.evaluate(() => document.fonts.ready);
+    // 14/12 : sur GitHub, une page peut rester bloquée sur une image (morceau figé 70 min, deux fois de suite, rien en local).
+    // Chaque image a 4 min ; au-delà on relance le navigateur et on reprend à cette image (3 essais).
+    let browser, page;
+    const open = async () => {
+      if (browser) await browser.close().catch(() => {});
+      browser = await launch(); browsers.push(browser);
+      page = await browser.newPage({ viewport: { width: RW, height: RH } });
+      page.on('pageerror', e => console.error('ERREUR moteur 3D :', e.message));
+      page.setDefaultTimeout(600000);   // pleine résolution en logiciel (SwiftShader) : une image peut dépasser 30 s sur une machine GitHub
+      await page.addInitScript(([s, w, h]) => { window.SPEC = s; window.RENDER_W = w; window.RENDER_H = h; }, [spec, RW, RH]);
+      await page.goto(url);
+      await page.waitForFunction(() => window.ready === true, null, { timeout: 600000 });
+      await page.evaluate(() => document.fonts.ready);
+    };
+    await open();
+    const FRAME_MAX = parseInt(process.env.RENDER3D_FRAME_MAX || '240', 10) * 1000;
+    const shot = async (t) => {
+      for (let essai = 1; ; essai++) {
+        let timer;
+        const limite = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('bloquée')), FRAME_MAX); });
+        try {
+          const buf = await Promise.race([(async () => { await page.evaluate(x => window.render(x), t); return page.screenshot({ type: 'jpeg', quality: 92 }); })(), limite]);
+          clearTimeout(timer); return buf;
+        } catch (e) {
+          clearTimeout(timer);
+          if (essai >= 3) throw e;
+          console.error(`  image t = ${t.toFixed(2)} s ${e.message} (essai ${essai}) : on relance le navigateur`);
+          await open();
+        }
+      }
+    };
     const seg = path.join(dir, `part${String(k).padStart(2, '0')}.mp4`);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
       '-vf', `scale=${spec.W}:${spec.H}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
       '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
     const closed = new Promise((res, rej) => ff.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));
     for (let i = from; i < to; i++) {
-      await page.evaluate(t => window.render(t), i / fps);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
+      const buf = await shot(i / fps);
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
       done++;
       if (done % 240 === 0) console.log(`  ${done}/${total} images (${((Date.now() - started) / 1000).toFixed(0)} s)`);
