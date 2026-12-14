@@ -123,7 +123,7 @@ S = [
          cam_pos=[0.1, 1.42, 3.75], cam_look=[0.95, 1.1, 1.6], cam_fov=46, set_cull=0.3),
     # 32 gros plan : il cherche ses lunettes (sur sa tête), sa femme soupire
     shot(32, chars=[{'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'nervous'}, {'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'clasp', 'expr': 'tired', 'face_to': 'opa'}, HOST2('idle', 'smile', xz=[0.2, 1.3])], focus=0,
-         cam_pos=[0.6, 1.3, 2.95], cam_look=[1.0, 1.2, 1.77], cam_fov=54, set_cull=0.8),
+         cam_pos=[1.0, 1.22, 2.6], cam_look=[1.08, 1.17, 1.77], cam_fov=46, set_cull=0.8),
     # 33 sa femme lui explique (bulle allemand)
     shot(33, chars=[{'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'palms_low', 'expr': 'stern', 'face_to': 'opa'}, {'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'dazed'}], focus=0,
          cam_pos=[1.1, 1.42, 3.6], cam_look=[1.18, 1.3, 1.77], cam_fov=46, set_cull=1.0, camera='truck_right', truck=0.3,
