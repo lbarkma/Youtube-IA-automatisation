@@ -38,8 +38,9 @@ function serve() {
   const url = `http://127.0.0.1:${srv.address().port}/etsi/anim3d/engine3d.html`;
   // UN navigateur par page : le rendu WebGL logiciel (SwiftShader) passe par le processus GPU du navigateur, qui est
   // unique et plafonne à ~1 cœur. Avec un navigateur par page, chaque page a son propre processus GPU (×2-3 plus rapide).
-  const launch = () => chromium.launch({
-    ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+  // bundled = Chromium de Playwright : secours quand Chrome du runner bloque sur une image (14/12, GitHub seulement)
+  const launch = (bundled = false) => chromium.launch({
+    ...(process.env.CHROME_PATH && !bundled ? { executablePath: process.env.CHROME_PATH } : {}),
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
   const browsers = [];
@@ -53,9 +54,9 @@ function serve() {
     // 14/12 : sur GitHub, une page peut rester bloquée sur une image (morceau figé 70 min, deux fois de suite, rien en local).
     // Chaque image a 4 min ; au-delà on relance le navigateur et on reprend à cette image (3 essais).
     let browser, page;
-    const open = async () => {
+    const open = async (bundled = false) => {
       if (browser) await browser.close().catch(() => {});
-      browser = await launch(); browsers.push(browser);
+      browser = await launch(bundled); browsers.push(browser);
       page = await browser.newPage({ viewport: { width: RW, height: RH } });
       page.on('pageerror', e => console.error('ERREUR moteur 3D :', e.message));
       page.setDefaultTimeout(600000);   // pleine résolution en logiciel (SwiftShader) : une image peut dépasser 30 s sur une machine GitHub
@@ -76,8 +77,9 @@ function serve() {
         } catch (e) {
           clearTimeout(timer);
           if (essai >= 3) throw e;
-          console.error(`  image t = ${t.toFixed(2)} s ${e.message} (essai ${essai}) : on relance le navigateur`);
-          await open();
+          const bundled = essai >= 2 && !!process.env.CHROME_PATH;
+          console.error(`  image t = ${t.toFixed(2)} s ${e.message} (essai ${essai}) : on relance ${bundled ? 'avec le Chromium de Playwright' : 'le navigateur'}`);
+          await open(bundled);
         }
       }
     };
