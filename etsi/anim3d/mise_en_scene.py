@@ -369,7 +369,8 @@ class Stage:
             if m.startswith("orbit"):
                 s["orbit"] = 0.4 if s.get("framing") == "over_shoulder" else 0.8   # amorce : petit arc, l'épaule reste au bord du cadre
         # 13/12 la tête change de couleur avec l'émotion (TOI : l'hôtesse devient rouge tomate pendant la phrase)
-        FL = {"angry": ("red", 0.55), "shy": ("pink", 0.6), "love": ("pink", 0.6), "embarrassed": ("red", 0.7), "scared": ("pale", 0.5), "shock": ("pale", 0.4), "sick": ("green", 0.6)}
+        FL = {"angry": ("red", 0.55), "shy": ("blush", 1.0), "love": ("blush", 1.0), "flattered": ("blush", 1.0),   # 14/12 Bryan : chez TOI il rougit (ombre rose sous les yeux)
+               "embarrassed": ("red", 0.7), "scared": ("pale", 0.5), "shock": ("pale", 0.4), "sick": ("green", 0.6)}
         for s in self.shots:
             d = s["end"] - s["start"]
             for (fa, fb, fw, fc) in getattr(self, "_flushes", []):
