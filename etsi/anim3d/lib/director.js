@@ -541,7 +541,7 @@ function animate(B, t) {
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     {   // 12/12 "reach": { arm, at: [x,y,z], w: [[t, poids]…] } (main qui rejoint un point) ; "hold_seq": [[t, {left, right}]] (qui tient la pièce, à l'image près)
       const RS = ch.spec.reach; if (RS) { const K = RS.w || [[0, 1]]; let w = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) w = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const q = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); w = K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } }
-        ch.reachNow = { i: RS.arm === 'left' ? 0 : 1, at: RS.at, w }; } else ch.reachNow = null;
+        ch.reachNow = { i: RS.arm === 'left' ? 0 : 1, auto: RS.arm === 'auto', at: RS.at, w }; } else ch.reachNow = null;
       let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn;
       ch.tShot = tShot;
       ch._holdOff = (ch.spec.holding_from !== undefined && tShot < ch.spec.holding_from) || (ch.spec.holding_until !== undefined && tShot >= ch.spec.holding_until); }   // objet pris / lâché pendant le plan
@@ -641,7 +641,7 @@ window.render = function (t) {
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
     for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
       const d = fd && c !== built.focus ? camera.position.distanceTo(headPos(c)) : 99; c.fgBlur = d < fd * (built.shot.framing === 'over_shoulder' ? 0.85 : 0.62) ? Math.min(12, Math.max(built.shot.framing === 'over_shoulder' ? 4 : 0, (fd / d - 1) * 5)) : 0;
-      if (!c.fgBlur && d < fd * 1.15 && ['closeup', 'extreme', 'medium'].includes(built.shot.framing)) { const nd = headPos(c).project(camera); if (Math.abs(nd.x) > 0.62 && Math.abs(nd.x) < 1.4) c.fgBlur = 5; }
+      if (!c.fgBlur && d < fd * 1.15 && ['closeup', 'extreme', 'medium'].includes(built.shot.framing) && Math.abs(headPos(built.focus).project(camera).y) < 0.95) { const nd = headPos(c).project(camera); if (Math.abs(nd.x) > 0.62 && Math.abs(nd.x) < 1.4) c.fgBlur = 5; }
       // 14/12 tête d'un autre perso coupée au BORD d'un plan serré = amorce floue (jamais une tête nette à moitié dans le cadre)
       draw2d(c, camera, tint); } }
   if (post) {

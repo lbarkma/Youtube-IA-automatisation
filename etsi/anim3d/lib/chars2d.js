@@ -510,7 +510,7 @@ export function draw2d(ch, camera, tint) {
     ch._heldCur = held.slice(); if (ch._armT0 !== undefined && ch.act !== 'desk_push' && ch.act !== 'idle' && (ch._lastT ?? ch.t) - ch._armT0 < 0.3 && ch._heldPrev) for (const i of [0, 1]) if (!held[i]) held[i] = ch._heldPrev[i];   // l'objet reste dans la main pendant que le bras bouge (pas de pièce qui disparaît)   // objet tenu pendant le geste (lâché au repos)
     let reach = null;   // 12/12 main qui va à un point du monde (échange de la pièce : les mains se touchent)
     if (ch.reachNow && ch.reachNow.w > 0) { ch.card.updateWorldMatrix(true, false); const lp = ch.card.worldToLocal(new THREE.Vector3(...ch.reachNow.at));
-      let dx = lp.x / SU + 300; const dy = 975 - lp.y / SU; if (mir) dx = 600 - dx; reach = { i: ch.reachNow.i, x: dx, y: dy, w: ch.reachNow.w }; }
+      let dx = lp.x / SU + 300; const dy = 975 - lp.y / SU; if (mir) dx = 600 - dx; reach = { i: ch.reachNow.auto ? (dx > 300 ? 1 : 0) : ch.reachNow.i, x: dx, y: dy, w: ch.reachNow.w }; }   // 14/12 arm 'auto' : le bras du côté de l'autre (jamais le bras caché derrière la tête)
     if (ch.fgBlur > 0.5) g.filter = `blur(${ch.fgBlur.toFixed(1)}px)`;   // 13/12 mode film : perso au premier plan = amorce floue (TOI)
     // 14/12 Bryan : « les persos de TOI bougent plus ». VIE CONTINUE : la tête se penche et se balance doucement, et le haut du corps
     // se penche peu à peu vers celui qu'on regarde (TOI : le héros se rapproche de sa mère pendant le plan). spec.still = true pour couper.

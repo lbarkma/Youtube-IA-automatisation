@@ -143,6 +143,14 @@ EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepal
                    "facepalm", "cheer", "jump", "hug", "eat", "drink", "devour", "fist", "arms_crossed", "back_away", "hips", "dance"}
 
 
+DUO = {   # 14/12 gestes à deux : écart (m), geste de celui qui fait, de l'autre, expressions
+    "bise": (0.64, "bise", "bise", "smile_closed", "smile_closed"),
+    "hug": (0.58, "hug", "hug", "smile_closed", "relief"),
+    "elbow": (0.9, "elbow", "elbow", "grin", "grin"),
+    "highfive": (0.9, "cheer", "cheer", "laugh", "laugh"),
+}
+
+
 def _d(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
@@ -659,6 +667,44 @@ class Stage:
                 else:   # réactions en alternance
                     r = o if i % 2 == 0 else who
                     self.add(s0, s1, ["closeup", "medium"][i % 2], [self.char(r, "shock" if r == who else "idle", (expr or "shock") if r == who else (bt.get("react") or "neutral"), face_to=o if r == who else who)], focus=0)
+            return
+
+        inter = do.split(":", 1)[0]
+        if inter in DUO and ":" in do and do.split(":", 1)[1] in self.pos and do.split(":", 1)[1] != who:   # 14/12 geste À DEUX (bise, check, câlin, tope-là) : ils se rapprochent, plan à deux de profil, puis réactions
+            o = do.split(":", 1)[1]; gap, act_a, act_b, ex_a, ex_b = DUO[inter]
+            if self.seated.get(o):
+                self.seated[o] = False
+            ox, oz = self.pos[o]; mx, mz = self.pos[who]; L = _d((mx, mz), (ox, oz)) or 1.0
+            if abs(L - gap) > 0.05:
+                self.pos[who] = (ox + (mx - ox) * gap / L, oz + (mz - oz) * gap / L); self.seated[who] = False; self.slot[who] = None
+            gx, gz = self.pos[who]; mid = [(gx + ox) / 2, (gz + oz) / 2]
+            ax, az = gx - ox, gz - oz; L = math.hypot(ax, az) or 1.0; px, pz = -az / L, ax / L
+            bd = self.G.get("bounds")
+            if bd:
+                room = lambda sg: _d((min(max(mid[0] + sg * px * 2.2, bd[0]), bd[1]), min(max(mid[1] + sg * pz * 2.2, bd[2]), bd[3])), tuple(mid))
+                if room(-1) > room(1) + 0.1:
+                    px, pz = -px, -pz
+            tall = max(self.tall(who), self.tall(o)); segs = self.split(a, b)
+            if len(segs) < 2 and b - a >= (1.6 if inter == "highfive" else 2 * MIN_SHOT):
+                segs = [(a, a + (b - a) * 0.55), (a + (b - a) * 0.55, b)]
+            for i, (s0, s1) in enumerate(segs):
+                self._t = (s0, s1)
+                if i == 0:   # plan à deux de profil, caméra qui se rapproche
+                    dd = 2.1 * (1 + 0.9 * (tall - 1)); hy = 1.5 * (1 + 0.4 * (tall - 1))
+                    rk = {}
+                    if inter in ("bise", "hug", "elbow", "highfive"):
+                        rk = {"step": False}
+                    self.add(s0, s1, "medium", [self.char(who, act_a, expr or ex_a, face_to=o, **rk), self.char(o, act_b, bt.get("react") or ex_b, face_to=who, **rk)], focus=0, camera="static",
+                             cam_pos=[round(mid[0] + px * dd, 3), round(hy, 3), round(mid[1] + pz * dd, 3)], cam_look=[round(mid[0], 3), round(hy - 0.3, 3), round(mid[1], 3)], cam_fov=44, near_cull=1.0,
+                             **({"fx": ["hearts"]} if inter in ("bise", "hug") else {"fx": ["sparkle"]} if inter == "highfive" else {}))
+                elif i == 1 and inter == "highfive":   # 14/12 gros plan des deux mains qui claquent (comme la poignée de main : fond = vrai décor)
+                    hm = [round(mid[0], 3), 1.05, round(mid[1], 3)]; W = [[0, 0.3], [round((s1 - s0) * 0.3, 2), 1], [s1 - s0 + 5, 1]]
+                    self.add(s0, s1, "closeup", [self.char(o, "idle", bt.get("react") or ex_b, face_to=who, reach={"arm": "right", "at": hm, "w": W}),
+                                                 self.char(who, "idle", expr or ex_a, face_to=o, reach={"arm": "right", "at": hm, "w": W})], focus=1, camera="zoom_in",
+                             cam_pos=[round(hm[0] + px * 0.75, 3), round(hm[1] + 0.22, 3), round(hm[2] + pz * 0.75, 3)], cam_look=hm, cam_fov=38, near_cull=0.3, fx=["flash", "sparkle"])
+                else:   # réactions, chacun son tour
+                    r = o if i % 2 == 1 else who
+                    self.add(s0, s1, "closeup" if i % 2 else "medium", [self.char(r, "smile" if r == o else "idle", (bt.get("react") or ex_b) if r == o else (expr or ex_a), face_to=who if r == o else o)], focus=0)
             return
 
         if do.startswith("transform:"):   # 13/12 le perso se transforme en un autre rôle (âge qui change à minuit) : il rétrécit dans un éclair, puis l'autre est à sa place
