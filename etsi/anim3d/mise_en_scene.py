@@ -223,7 +223,7 @@ class Stage:
             return (tx, tz + self.G.get("stand_dz", 0.95))   # devant sa table, face à lui (comme TOI : la prof devant le bureau de l'élève)
         mx, mz = self.pos[mover]
         d = _d((mx, mz), (tx, tz)) or 1.0
-        k = 0.75 / d
+        k = 0.95 / d   # 14/12 0,75 m : les deux persos se chevauchaient à l'écran
         return (tx + (mx - tx) * k, tz + (mz - tz) * k)
 
     def walk(self, role: str, dest, t0: float):
@@ -465,7 +465,7 @@ class Stage:
             ox, oz = self.pos[other]; px, pz = -dz, dx
             cands = []
             for sd in (1, -1):   # 13/12 lieu étroit (couloir) : les murs rognent le recul → on cherche une place à au moins 1,1 m de celui qui écoute, tête hors de l'axe
-                for back in (2.0, 1.6, 1.2, 0.8):
+                for back in (2.4, 2.0, 1.6, 1.2, 0.8):
                     for side in (1.0, 1.4, 1.8):
                         cx = min(max(ox + dx * back + px * sd * side, bd[0]), bd[1]); cz = min(max(oz + dz * back + pz * sd * side, bd[2]), bd[3])
                         ux, uz = x - cx, z - cz; L = math.hypot(ux, uz) or 1; ux, uz = ux / L, uz / L
@@ -473,8 +473,8 @@ class Stage:
                         lat = perp / max(0.3, along); dl = math.hypot(wx, wz)
                         if along <= 0.2:   # celui qui écoute doit être ENTRE la caméra et le sujet
                             continue
-                        cands.append((lat >= 0.33 and dl >= 1.1, min(dl, 1.6) - abs(lat - 0.45), cx, cz))
-            _, _, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
+                        cands.append((lat >= 0.5 and dl >= 1.4, lat >= 0.33 and dl >= 1.1, min(dl, 2.0) - abs(lat - 0.62), cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
+            *_, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
         dist = {"medium": 1.6, "closeup": 1.3, "extreme": 0.95, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         high = role in self.climb or self.y.get(role, 0) > 0.3
@@ -490,8 +490,12 @@ class Stage:
                 u = ((qx - cx) * sx + (qz - cz) * sz) / L2
                 if 0.05 < u < 0.92 and _d((cx + sx * u, cz + sz * u), (qx, qz)) < 0.45: return True
                 if 1.0 <= u < 2.6 and _d((cx + sx * u, cz + sz * u), (qx, qz)) < 0.32 * u: return True   # 13/12 juste DERRIÈRE le sujet : les deux têtes se chevaucheraient
+                dq, ds = _d((qx, qz), (cx, cz)), math.sqrt(L2)   # 14/12 test d'ANGLE : un perso plus près de la caméra paraît plus large (dos qui cache l'autre en plan large)
+                if 0.3 < dq < ds:
+                    sep = abs(math.atan2(math.sin(math.atan2(qz - cz, qx - cx) - math.atan2(sz, sx)), math.cos(math.atan2(qz - cz, qx - cx) - math.atan2(sz, sx))))
+                    if sep < math.atan(0.5 * self.tall(r2) / dq) + math.atan(0.35 / ds): return True
             return False
-        for ang in ((15, -15, 30, -30, 45, -45) if high else (35, -35, 50, -50, 20, -20, 70, -70)):
+        for ang in ((15, -15, 30, -30, 45, -45) if high else (35, -35, 50, -50, 20, -20, 70, -70, 90, -90, 110, -110)):
             r = math.radians(ang); vx, vz = dx * math.cos(r) - dz * math.sin(r), dx * math.sin(r) + dz * math.cos(r)
             cx = min(max(x + vx * dist, bd[0]), bd[1]); cz = min(max(z + vz * dist, bd[2]), bd[3])
             got = _d((cx, cz), (x, z)) - (5 if hidden(cx, cz) else 0)
