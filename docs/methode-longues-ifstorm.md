@@ -160,7 +160,6 @@ Ce qui manque :
 Format pour le pipeline : chaque ligne devient une entrée `lines` de `etsi.anim3d.longue_auto`
 (`who` = narr ou le rôle, `badge` = le chiffre de la règle au-dessus de la tête, `show` = l'objet en gros plan).
 
-<<<<<<< HEAD
 ## 12. Leçons du 1er script test (« choisir ton ÂGE chaque matin », 13/12)
 
 Script : `data/longues/age/script_v2.md`, comparaison détaillée : `data/longues/age/comparaison.md`.
@@ -173,8 +172,8 @@ Script : `data/longues/age/script_v2.md`, comparaison détaillée : `data/longue
 5. Compter les scènes : 20 à 25 pour 15 minutes, environ 3 000 à 3 400 mots.
 6. Un proche qui cache un secret donne la chute finale : l'annoncer 3 fois l'air de rien.
 7. Façon MrCoolBoy : un perso qui fait des « tests » de la règle (test n°1, n°2…) l'explique vite et en riant.
-=======
-## 12. Ce que montre « Et si tu pouvais comprendre TOUTES les langues ? » (TOI, 13/12, 15:17)
+
+## 13. Ce que montre « Et si tu pouvais comprendre TOUTES les langues ? » (TOI, 13/12, 15:17)
 
 Analysée le 13/12 (transcription complète + images). Bryan la trouve « vraiment mieux que nous ».
 Elle corrige trois points de cette méthode.
@@ -215,4 +214,3 @@ Elle corrige trois points de cette méthode.
   Le visage change de couleur avec le texte (« rouge tomate » = tête rouge).
 - Rythme mesuré : ~33 coupes/min sur la 1re minute, image immobile seulement 16 % du temps. Notre test v9 :
   30 coupes/min, ~1 % immobile. Le rythme n'est plus notre écart ; la variété (lieux, persos, écrans) l'est.
->>>>>>> origin/main
