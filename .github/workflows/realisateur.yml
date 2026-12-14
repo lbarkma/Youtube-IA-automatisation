@@ -1,0 +1,42 @@
+# 14/12 étape RÉALISATEUR (Claude met en scène chaque réplique) : essai sur quelques scènes d'un script de longue.
+# Lancement : pousser .github/realisateur.json {"script": "chemin.json", "scenes": [0, 1], "out": "data/longues/realise/nom.json"}.
+name: realisateur
+on:
+  push:
+    paths: [".github/realisateur.json"]
+permissions:
+  contents: write
+jobs:
+  realise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Mise en scène par Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          pip install -q -r requirements.txt
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from etsi.anim3d.realisateur import realise
+          c = json.loads(Path(".github/realisateur.json").read_text())
+          s = json.loads(Path(c["script"]).read_text())
+          keep = c.get("scenes")
+          if keep is not None:
+              s["scenes"] = [s["scenes"][i] for i in keep]
+          r = realise(s)
+          Path(c["out"]).parent.mkdir(parents=True, exist_ok=True)
+          Path(c["out"]).write_text(json.dumps(r, ensure_ascii=False, indent=1))
+          print("ok", c["out"])
+          PY
+      - name: Enregistrer le résultat
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/longues/realise
+          git commit -m "Réalisateur : mise en scène par Claude" || exit 0
+          git pull --rebase -q && git push
