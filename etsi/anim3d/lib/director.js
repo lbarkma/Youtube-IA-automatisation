@@ -439,7 +439,7 @@ function cameraFor(B, t, u) {
 }
 
 // 14/12 familles de gestes pour le jeu automatique (debout / assis ; parole / écoute)
-const ACT_POOLS = { d_talk: ['talk', 'present', 'palms_low', 'point', 'shrug', 'talk'], d_listen: ['idle', 'hips', 'arms_crossed', 'clasp', 'fid_rub', 'fid_strings'],
+const ACT_POOLS = { d_talk: ['talk', 'present', 'palms_low', 'point', 'shrug', 'talk', 'point_self', 'count'], d_listen: ['idle', 'hips', 'arms_crossed', 'clasp', 'fid_rub', 'fid_strings'],
   s_talk: ['sit_talk', 'talk', 'fid_tap', 'shrug', 'fid_chin'] };
 const ACT_FACE = new Set(['talk', 'sit_talk', 'point', 'shrug', 'fid_chin', 'fid_rub']);   // gestes où la main droite passe près du visage
 const HAND_FACE = new Set(['hair', 'fid_chin', 'fid_rub', 'think', 'facepalm', 'ear_tug', 'drink', 'phone']);

@@ -237,6 +237,20 @@ function gesture(name, t, seed) {
     case 'shock': return [G.cheek, G.cheek];
     case 'cry': return Math.sin(t * 0.9 + seed) > -0.2 ? [G.face, G.face] : [null, G.wipe];
     case 'facepalm': return [null, G.face];
+    // 14/12 bibliothèque de gestes relevés chez TOI (répertoire seulement, nos dessins)
+    case 'scratch_head': return [null, [0.46, -0.34, 0.1 + 0.04 * Math.sin(t * 14), -0.66]];
+    case 'thumbs_up': return [null, [0.34, 0.1, 0.5, -0.12, 1]];
+    case 'hand_mouth': return [null, wob(G.mouth, t, 3, 0.01)];
+    case 'point_self': return [null, [0.3, 0.34, -0.12, 0.16]];
+    case 'rub_hands': { const r = Math.sin(t * 9) * 0.04; return [[0.26, 0.38, 0.02 + r, 0.24, 1], [0.26, 0.38, 0.02 - r, 0.26, 1]]; }
+    case 'cheeks': return [G.cheek, G.cheek];
+    case 'peace': return [null, [0.34, -0.05, 0.42, -0.52]];
+    case 'fan': return [null, [0.32, 0.2, 0.2 + 0.06 * Math.sin(t * 12), -0.36]];
+    case 'stretch': return [G.up, G.up];
+    case 'salute': return [null, [0.36, -0.1, 0.18, -0.62]];
+    case 'hands_up': return [[0.4, -0.1, 0.45, -0.55], [0.4, -0.1, 0.45, -0.55]];
+    case 'count': return [null, [0.34, 0.14, 0.36, -0.06]];
+    case 'beckon': return [null, [0.34, 0.16, 0.5 - 0.05 * Math.abs(Math.sin(t * 6)), 0.0]];
     case 'scared': case 'cower': case 'shield': return [wob(G.defend, t, 30, 0.01), wob(G.defend, t + 2, 30, 0.01)];
     case 'tremble': return [wob(G.cross, t, 40, 0.01), wob(G.cross, t, 40, 0.01)];
     case 'cheer': case 'celebrate': case 'jump': case 'strong': return [wob(G.up, t, 9, 0.06), wob(G.up, t + 1.5, 9, 0.06)];
