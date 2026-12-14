@@ -182,3 +182,59 @@ Elle corrige trois points de cette méthode.
   Le visage change de couleur avec le texte (« rouge tomate » = tête rouge).
 - Rythme mesuré : ~33 coupes/min sur la 1re minute, image immobile seulement 16 % du temps. Notre test v9 :
   30 coupes/min, ~1 % immobile. Le rythme n'est plus notre écart ; la variété (lieux, persos, écrans) l'est.
+
+## 14. Règles v2 du 14/12 : écrire comme TOI (obligatoires, vérifiées par l'outil)
+
+Comparaison de notre longue « âge » avec la dernière TOI (fil « Analyser la nouvelle longue de TOI ») : la nôtre était mieux
+construite (sommet émotionnel, graines, retournement), mais celle de TOI est meilleure pour YouTube. Bryan (14/12) :
+« améliore nos scripts dans le même style que TOI ». Ces règles REMPLACENT ce qui les contredit plus haut (§2 « Revenons à ce
+matin », §7 proche en danger de mort, §8 narrateur majoritaire).
+
+1. **On démarre dans la situation et on avance dans l'ordre.** 1re phrase = le titre, 2e = le pouvoir déjà en action.
+   Ni flash-back (« Revenons à… », « X heures plus tôt »), ni flash-forward (« Profite, parce que ce soir… »).
+2. **Le pouvoir sert à CHAQUE scène.** Une scène = une nouvelle application du pouvoir dans un nouveau lieu, ~35 s,
+   et elle finit sur une réplique de chute d'un perso (pas sur une phrase du narrateur). 22 à 32 scènes, 10 lieux ou plus.
+3. **Les persos parlent, le narrateur commente.** Narrateur ≤ 60 % du texte (viser 50 %). Il garde les blagues,
+   les chiffres et les transitions ; les actions passent par les répliques. Phrases de 3 à 12 mots.
+4. **Escalade par l'audience.** Au moins 3 paliers chiffrés qui montent : la classe → une vidéo virale → un direct / la télé.
+5. **Amourette légère** (persos de 18 ans et plus) avec un geste qui revient (le check du coude, le signe « merci »).
+6. **Un tic par perso** : une réplique qui revient au moins 2 fois (« Carte étudiante. », « Une crêpe, ça se mérite. »).
+7. **Le procédé visuel du concept** (bulle de traduction, étiquette « talent copié »…) écrit dans le script
+   (`! label …`), et la tenue du héros comme élément d'histoire (« le gars au sweat vert »).
+8. **Coût social doux** suffit : pas besoin de danger de mort. Le sommet émotionnel au 4/5 reste obligatoire
+   (un choix moral), et la fin relit l'histoire (révélation qui récolte les graines + boucle avec la 1re scène).
+9. **Question au public** (« … Dis-le en commentaire ») avant 2:30.
+10. **Durée** : 13:30 à 16:00 estimées (débit réel de nos voix v4 : ~231 mots/min + 0,35 s entre deux répliques).
+
+### L'outil : `scripts/longue_script.py`
+
+- `python3 scripts/longue_script.py check script.md` : mesure (scènes, durée, % narrateur, paliers d'audience, tics…)
+  et refuse le script (code 1) si une règle bloquante échoue. Notre script « âge » v2 est refusé (narrateur 85 %, 13 scènes,
+  flash-back + flash-forward) : c'est voulu.
+- `python3 scripts/longue_script.py build script.md out.json` : contrôle puis écrit le script `etsi.anim3d.longue_auto`
+  (lieux, distribution, voix off posée sur le perso nommé, émotions, balises v4, objets montrés une fois par scène,
+  poignées de main `handshake:<rôle>`, étiquettes `label`). Plus besoin d'un convertisseur écrit à la main par longue.
+- Format : bloc ```json (cast avec rôle, âge, voix, look ; « power » = mots qui prouvent que le pouvoir sert ;
+  « show » / « do » = regex → objet / action), puis `---`, puis des scènes `## titre`, `@ lieu | rôle=place, …`,
+  répliques `NOM : texte`, et `! label rôle icône « Texte »` sous la réplique où le procédé apparaît.
+  Exemple complet : `data/longues/talent_script_v2.md`.
+
+## 15. Corrections du 14/12 après relecture complète de TOI « Comprendre toutes les langues »
+
+La §14 se trompait sur deux points. Elles sont corrigées ici et dans `scripts/longue_script.py` :
+
+1. **Le narrateur raconte.** Chez TOI, c'est environ 80 % de narration en « tu ». Les persos ne placent que la courte réplique
+   qui fait rire (3 à 10 mots). Il faut viser 70 à 85 % de narrateur, pas 50 %.
+2. **Pas de question en commentaire dans la vidéo.** TOI n'en pose aucune. L'outil ne l'exige plus.
+3. **Le pouvoir n'est jamais expliqué.** On le découvre dans la 1re scène en le voyant marcher (« Depuis le jus de pomme ? Je crois. »).
+   Les limites se montrent par un gag (la bise ne marche pas), jamais par un perso qui récite les règles. L'outil refuse plus de 2 phrases d'explication.
+4. **Une situation du quotidien = 15 à 45 s, avec une chute précise et visuelle.** Taxi arnaqueur, resto, jeu en ligne, marché, ciné…
+   Une scène de plus de 60 s est signalée.
+5. **Un enjeu perso, mais affectif.** Bryan aime l'enjeu perso (14/12). Il en faut un qui court tout le long : par exemple,
+   la crêperie de Mamie ferme dimanche si tu ne prouves pas un talent à toi. Pas de drame d'argent lourd (dette, huissier, loyer impayé) :
+   l'outil le signale. L'escalade, elle, vient du public.
+6. **Une révélation finale cachée.** Il faut 3 indices plantés sans insister (meta `"seeds"`), rappelés un par un dans la révélation.
+   Chez TOI : le billet de 10, le fou rire derrière le mur, la lettre du voisin, et la mère qui a le même pouvoir.
+   Puis une réplique-gag qui boucle sur la 1re scène (le jus de pomme renversé).
+
+Exemple : `data/longues/talent_script_v4.md` (rappels surprise : le pickpocket devenu vigile, M. Vidal dans le public, la girafe ; secret d'Inès planté dans 3 scènes). La v2 ne passe plus le contrôle (narrateur à 44 %).
