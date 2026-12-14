@@ -462,6 +462,7 @@ function animate(B, t) {
       const fam = ACT_FAM[(ch.seated ? 's:' : 'd:') + action];
       if (fam) { const held = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean));   // objet en main : jamais un geste qui le monte devant le visage
         let pool = held ? ACT_POOLS[fam].filter(a => !ACT_FACE.has(a)) : ACT_POOLS[fam];
+        if (held && !ch.seated && ch.held) pool = ['present', 'coin_look', 'clasp', 'present'];   // 14/12 TOI : l'objet tenu JOUE (on le tend à l'autre, on le regarde, on le garde contre soi)
         const per = (fam.endsWith('talk') ? 1.0 : 1.7) + ((ch.seed || 0) * 0.37 % 1) * 0.45;
         const kb = Math.floor(tShot / per);
         if (kb > 0) { let j = Math.floor(Math.abs(Math.sin(kb * 91.7 + (ch.seed || 0) * 13.1)) * 1e4) % pool.length; if (pool[j] === ch._actPrev && kb !== ch._actK) j = (j + 1) % pool.length;
@@ -494,6 +495,14 @@ function animate(B, t) {
       const pw = boardPen(ch.spec.write_out ?? 0.45, ch.spec.write_dx ?? 0);
       if (pw) { const w0 = ch._wf; if (w0 && t >= w0.t && t - w0.t < 0.2) { const dt = t - w0.t, dx = pw.x - w0.x, dz = pw.z - w0.z, d = Math.hypot(dx, dz), kk = d > 1.8 * dt ? 1.8 * dt / d : 1; ch._wf = { x: w0.x + dx * kk, z: w0.z + dz * kk, t }; }
         else ch._wf = { x: pw.x, z: pw.z, t }; p.x = ch._wf.x; p.z = ch._wf.z; } }
+    // 14/12 TOI : les persos ne restent pas plantés, ils se DÉPLACENT dans le cadre. Le sujet debout d'un plan de 2 s ou plus
+    // fait un pas (jusqu'à 40 cm, 0,55 s, jambes qui marchent) vers celui à qui il parle, une fois sur deux environ. spec.still / SPEC.acting === false pour couper.
+    if (ch === B.focus && !ch.seated && !ch.spec.path && !ch.spec.reach && !ch.spec.still && !ch.lying && SPEC.acting !== false && ch.spec.face_to && dur >= 2.0
+        && !['wide', 'insert', 'pov', 'extreme'].includes(shot.framing)) {
+      const ft = chars.find(o => o !== ch && o.spec.role === ch.spec.face_to), h = Math.abs(Math.sin((ch.seed || 0) * 17.3 + shot.start * 3.1)) * 1e4 % 1;
+      if (ft && ch.spec.step !== false && (h < 0.6 || ch.spec.step)) { const fp = ft.base, dx = fp.x - p.x, dz = fp.z - p.z, dl = Math.hypot(dx, dz), st = Math.min(0.25, dl - 0.8);
+        if (st > 0.05) { const t0 = dur * (0.25 + 0.3 * h), q = clamp((tShot - t0) / 0.55), e = q * q * (3 - 2 * q);
+          p.x += dx / dl * st * e; p.z += dz / dl * st * e; if (q > 0 && q < 1) action = 'walk'; } } }
     const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
     // 14/12 TOI : le sujet d'un plan serré s'APPROCHE de nous / recule un peu pendant le plan (il se penche pour parler, se redresse).
