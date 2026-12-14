@@ -335,7 +335,7 @@ export function pose2d(ch, action, t, opts = {}) {
     const kb = Math.min(1, (t - ch._armT0) / 0.28), e = kb * kb * (3 - 2 * kb);
     if (ch._armFrom && kb < 1) cur = cur.map((c, i) => c.map((v, j) => j < 4 ? ch._armFrom[i][j] + (v - ch._armFrom[i][j]) * e : (e < 0.5 ? ch._armFrom[i][j] : v)));
     P.arms = cur; ch._armLast = cur; }
-  if (ch.held) { ch.held.visible = !P.phone; }
+  if (ch.held) { ch.held.visible = !P.phone && !ch._holdOff; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
   if ((opts.seated || SITTING.has(a) || a === 'doze') && a !== 'walk' && a !== 'run') P.mode = 'sit';

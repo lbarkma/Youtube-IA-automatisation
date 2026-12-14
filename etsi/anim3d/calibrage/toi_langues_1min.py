@@ -80,7 +80,7 @@ S = [
     # 13 la collègue passe du rose au rouge tomate
     shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.4, 1.58, 0.3], cam_look=[0.0, 1.62, -1.05], cam_fov=40, camera='zoom_in'),
     # 14 la première devient écarlate, bouteille en main
-    shot(14, chars=[HOST('idle', 'nervous', face_to='hero', holding='bottle', flush=[[0.0, 'red', 0.6], [0.8, 'red', 1.0]])], cam_pos=[0.8, 1.45, 1.15], cam_look=[0.1, 1.38, -0.2], cam_fov=44, set_cull=1.2),
+    shot(14, chars=[HOST('idle', 'nervous', face_to='hero', holding='juice_bottle', flush=[[0.0, 'red', 0.6], [0.8, 'red', 1.0]])], cam_pos=[0.8, 1.45, 1.15], cam_look=[0.1, 1.38, -0.2], cam_fov=44, set_cull=1.2),
     # 15 elle verse le jus, le verre se remplit
     shot(15, framing='insert', chars=[HERO('clasp', 'smug'), MOM()], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': 0.1, 'speed': 0.8}]),
@@ -89,11 +89,11 @@ S = [
     # 17 ça déborde, il lève les mains
     shot(17, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -0.9, 'overflow': True, 'speed': 1.0}]),
-    # 18 le pantalon trempé (vue d'en haut)
-    shot(18, framing='insert', chars=[HERO('shock', 'shock'), MOM('clasp', 'shock')], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.42, 0.72, 0.05], cam_fov=44, set_cull=1.1,
+    # 18 le pantalon trempé (vue d'en haut) ; la mère attrape la bouteille (TOI 0:29), elle la garde ensuite (objets en continuité)
+    shot(18, framing='insert', chars=[HERO('shock', 'shock'), MOM('reach', 'shock', holding='juice_bottle', holding_from=0.3)], focus=0, cam_pos=[1.36, 1.08, 0.95], cam_look=[1.42, 0.72, 0.05], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': -3.0, 'overflow': True, 'speed': 1.0}]),
     # 19 la mère le dévisage
-    shot(19, chars=[MOM('clasp', 'stern', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.05, 1.2, 1.15], cam_look=[1.15, 1.1, 0.05], cam_fov=44),
+    shot(19, chars=[MOM('clasp', 'stern', face_to='hero'), HERO('clasp', 'nervous')], cam_pos=[1.05, 1.18, 1.25], cam_look=[1.15, 1.0, 0.05], cam_fov=48),
     # 20 « Depuis quand tu parles japonais, toi ? »
     shot(20, chars=[MOM('sit_talk', 'stern', face_to='hero'), HERO()], cam_pos=[0.85, 1.25, 0.85], cam_look=[0.98, 1.2, 0.05], cam_fov=38, camera='zoom_in'),
     # 21 l'hôtesse rouge dans l'allée
@@ -111,7 +111,7 @@ S = [
     # 26 le chef perplexe sous les menus
     shot(26, bg='izakaya_real', chars=[{'role': 'chef', 'pos': 'chef', 'action': 'think', 'expr': 'think'}], cam_pos=[0.1, 1.45, 0.3], cam_look=[0.2, 1.6, 1.3], cam_fov=46),
     # 27 dans l'avion, il prend la bouteille
-    shot(27, chars=[HERO('clasp', 'smug', holding='bottle'), MOM()], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.1, 0.05], cam_fov=42),
+    shot(27, chars=[HERO('clasp', 'smug', holding='juice_bottle'), MOM()], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.1, 0.05], cam_fov=42),
     # 28-29 gros plan bouteille : il lit les petits caractères
     shot(28, framing='insert', insert2d='bottle_label', chars=[], insert_opts={'side': 'front', 'sleeve': '#2f5fe0', 'txt': 'りんごジュース果汁100%'},
          bubble={'lang': 'ja', 'vo': 'りんごジュース 果汁100%', 'vf': 'Jus de pomme 100 %', 'at': 0.3, 'anchor': [0.36, 0.4, 0.02], 'pos': [0.58, 0.2]}),

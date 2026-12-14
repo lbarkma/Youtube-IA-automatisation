@@ -86,6 +86,19 @@ if (CONTINUITY) {
   });
 }
 
+// 14/12 Bryan : « la mère attrape la bouteille… et le plan suivant la bouteille disparaît ». OBJETS EN CONTINUITÉ :
+// un objet tenu ("holding") reste dans la main du même perso aux plans suivants du même décor, jusqu'à ce qu'il le pose
+// ("holding": null) ou qu'un autre perso prenne le même objet (passation). Désactivable : SPEC.carry_props = false.
+if (SPEC.carry_props !== false) {
+  const HOLD = {}, ACT_HOLD = new Set(['phone', 'read', 'drink', 'eat', 'play']);
+  shots.forEach(s => { const H = HOLD[s.bg || 'studio'] = HOLD[s.bg || 'studio'] || {}, chs = s.chars || [];
+    chs.forEach(c => { if (!c.holding || /_back$/.test(c.holding)) return;
+      for (const r of Object.keys(H)) if (r !== c.role && H[r] === c.holding) delete H[r]; });   // passation : l'ancien porteur n'a plus l'objet
+    chs.forEach(c => { if (!c.role) return;
+      if ('holding' in c) { if (c.holding && c.holding_until === undefined) H[c.role] = c.holding; else delete H[c.role]; }
+      else if (H[c.role] && !ACT_HOLD.has(c.action)) { c.holding = H[c.role]; c._carried = true; } }); });
+}
+
 let setCache = { key: null }, built = null;
 const missing = new Set();
 
@@ -433,7 +446,8 @@ function animate(B, t) {
     {   // 12/12 "reach": { arm, at: [x,y,z], w: [[t, poids]…] } (main qui rejoint un point) ; "hold_seq": [[t, {left, right}]] (qui tient la pièce, à l'image près)
       const RS = ch.spec.reach; if (RS) { const K = RS.w || [[0, 1]]; let w = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) w = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const q = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); w = K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } }
         ch.reachNow = { i: RS.arm === 'left' ? 0 : 1, at: RS.at, w }; } else ch.reachNow = null;
-      let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn; }
+      let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn;
+      ch._holdOff = (ch.spec.holding_from !== undefined && tShot < ch.spec.holding_from) || (ch.spec.holding_until !== undefined && tShot >= ch.spec.holding_until); }   // objet pris / lâché pendant le plan
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
     // 12/12 lèvres calées sur la VRAIE voix : SPEC.speech[role] = { t0, fps, env: "0359…" } (ouverture 0-9 par image, tirée de l'audio)
     const SP = SPEC.speech && ch.spec.role && SPEC.speech[ch.spec.role]; let talkOpen;

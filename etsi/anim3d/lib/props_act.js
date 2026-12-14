@@ -8,6 +8,7 @@ import { THREE, clamp, lerp, ease, easeOut } from './core.js';
 
 const INK = '#2a2160';
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, ...o });
+const STD = std;
 // contour encré comme les persos : copie de la forme, faces arrière, un peu plus grosse
 function inked(geo, mat, scale = 1.06) {
   const g = new THREE.Group(), m = new THREE.Mesh(geo, mat), o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }));
@@ -124,18 +125,31 @@ function labelTex(pr) {
 }
 function actBottle(pr) {
   const g = new THREE.Group(), col = pr.color || '#f2c230', at = pr.at ?? 0;
-  const bot = new THREE.Group(); g.add(bot);
+  const bot = juiceBottleMesh(pr); g.add(bot);
+  const hand = gloveArm(pr.sleeve); hand.scale.setScalar(1.0); hand.position.set(0.02, 0.0, -0.045); hand.rotation.y = Math.PI; bot.add(hand);
+  const sleeve = inked(new THREE.CylinderGeometry(0.06, 0.07, 0.5, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05); sleeve.position.set(0.05, -0.2, -0.12); sleeve.rotation.set(-0.5, 0, 0.35); bot.add(sleeve);
+  g.userData.act = (ts) => { const t = Math.max(0, ts - at); bot.rotation.y = (pr.turn0 ?? -0.6) + (pr.turn ?? 0.5) * ease(clamp(t / (pr.dur || 2.5))); bot.position.y = 0.01 * Math.sin(ts * 1.4); bot.rotation.z = 0.03 * Math.sin(ts * 0.9); };
+  return g;
+}
+// 14/12 la même bouteille de jus (étiquette りんごジュース), seule : objet qu'un perso tient ("holding": "juice_bottle")
+export function juiceBottleMesh(pr = {}) {
+  const col = pr.color || '#f2c230', bot = new THREE.Group();
+  const std = pr.flat ? (color, o = {}) => new THREE.MeshBasicMaterial({ color, ...(o.transparent ? { transparent: true, opacity: o.opacity, depthWrite: false } : {}) }) : STD;   // tenue par un perso dessiné : couleurs franches comme le dessin
   const pet = std('#eef6fa', { transparent: true, opacity: 0.14, roughness: 0.05, depthWrite: false });
   const body = inked(new THREE.CylinderGeometry(0.036, 0.036, 0.2, 32), pet, 1.04); body.position.y = 0.1;
   const juice = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.17, 32), std(col, { roughness: 0.2, emissive: col, emissiveIntensity: 0.25 })); juice.position.y = 0.088;
   const sh = inked(new THREE.CylinderGeometry(0.015, 0.036, 0.05, 32), pet, 1.05); sh.position.y = 0.225;
   const cap = inked(new THREE.CylinderGeometry(0.016, 0.016, 0.022, 20), std(pr.cap || '#2a8a3a', { roughness: 0.4 }), 1.1); cap.position.y = 0.262;
-  const lab = new THREE.Mesh(new THREE.CylinderGeometry(0.0368, 0.0368, 0.1, 48, 1, true), new THREE.MeshStandardMaterial({ map: labelTex(pr), roughness: 0.6 })); lab.position.y = 0.1;
+  const lab = new THREE.Mesh(new THREE.CylinderGeometry(pr.flat ? 0.0372 : 0.0368, pr.flat ? 0.0372 : 0.0368, 0.1, 48, 1, true), (pr.flat ? new THREE.MeshBasicMaterial({ map: labelTex(pr) }) : new THREE.MeshStandardMaterial({ map: labelTex(pr), roughness: 0.6 }))); lab.position.y = 0.1;
+  if (pr.flat) {   // dessin : pas de plastique transparent (il cachait le jus), bouteille pleine bien lisible
+    const ink = new THREE.MeshBasicMaterial({ color: '#1a1840', side: THREE.BackSide });
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(0.039, 0.039, 0.205, 24), ink); o.position.y = 0.1;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.035, 0.05, 24), new THREE.MeshBasicMaterial({ color: '#eaf4fa' })); top.position.y = 0.225;
+    const jf = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.2, 24), new THREE.MeshBasicMaterial({ color: col })); jf.position.y = 0.1;
+    bot.add(o, jf, top, cap, lab); return bot;
+  }
   bot.add(juice, body, sh, cap, lab);
-  const hand = gloveArm(pr.sleeve); hand.scale.setScalar(1.0); hand.position.set(0.02, 0.0, -0.045); hand.rotation.y = Math.PI; bot.add(hand);
-  const sleeve = inked(new THREE.CylinderGeometry(0.06, 0.07, 0.5, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05); sleeve.position.set(0.05, -0.2, -0.12); sleeve.rotation.set(-0.5, 0, 0.35); bot.add(sleeve);
-  g.userData.act = (ts) => { const t = Math.max(0, ts - at); bot.rotation.y = (pr.turn0 ?? -0.6) + (pr.turn ?? 0.5) * ease(clamp(t / (pr.dur || 2.5))); bot.position.y = 0.01 * Math.sin(ts * 1.4); bot.rotation.z = 0.03 * Math.sin(ts * 0.9); };
-  return g;
+  return bot;
 }
 
 export function buildAct(pr, makeProp) {
