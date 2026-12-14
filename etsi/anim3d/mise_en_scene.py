@@ -506,7 +506,7 @@ class Stage:
         d_real = _d((cx, cz), (x, z))
         if framing in ("medium", "closeup") and d_real < dist * 0.8:   # caméra bloquée par un mur : on recule le regard vers le haut de la tête
             ly += 0.08
-        return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z],
+        return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z], **({"cam_head": round(hy, 3)} if framing in ("medium", "closeup", "extreme") else {}),
                 "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30, "wide": 48}.get(framing, 42), "near_cull": 0.8}
 
     def kid(self, role):
@@ -787,6 +787,18 @@ class Stage:
                 continue
             nxt = self.rng.choice([x for x in pool if x != act])
             c["seq"] = [[0, act], [round(d * self.rng.uniform(0.42, 0.58), 2), nxt]]
+        for i in range(1, len(self.shots)):   # 14/12 jamais deux plans de suite du même perso avec le même cadrage et la même caméra (TOI change d'axe à chaque coupe)
+            a, b = self.shots[i - 1], self.shots[i]; ca, cb = a.get("chars") or [], b.get("chars") or []
+            if not ca or not cb or b.get("framing") not in ("closeup", "medium", "extreme") or a.get("framing") != b.get("framing") or a.get("cam_pos") != b.get("cam_pos"):
+                continue
+            fa, fb = ca[a.get("focus", 0)], cb[b.get("focus", 0)]
+            if fa["role"] != fb["role"] or fb["role"] not in self.pos or self.set_key == "classroom_real":
+                continue
+            nf = "over_shoulder" if fb.get("face_to") in self.pos and not self.seated.get(fb["role"]) else ("medium" if b["framing"] != "medium" else "closeup")
+            self._t = (b["start"], b["end"]); b["framing"] = nf
+            for k in ("cam_pos", "cam_look", "cam_fov", "cam_head", "near_cull"):
+                b.pop(k, None)
+            b.update(self.cam_for(fb, nf, cb))
         if (self.spec or {}).get("film"):
             self.film_cameras()
         for (ta, tb, tw, to) in getattr(self, "_trans", []):

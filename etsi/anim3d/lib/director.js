@@ -352,7 +352,8 @@ function cameraFor(B, t, u) {
     if (shot.angle === 'top') target.y -= 0.35;   // 13/12 grande plongée
   }
   // 11/12 calibrage : caméra posée à la main (cam_pos = position, cam_look = point visé, cam_fov), comme un vrai plan de TOI
-  if (shot.cam_pos) { pos = V(...shot.cam_pos); if (shot.cam_look) target = V(...shot.cam_look); if (shot.cam_fov) fov = shot.cam_fov; }
+  if (shot.cam_pos) { pos = V(...shot.cam_pos); if (shot.cam_look) target = V(...shot.cam_look); if (shot.cam_fov) fov = shot.cam_fov;
+    if (focus && typeof shot.cam_head === 'number' && shot.cam_look) { const dy = Math.max(-0.4, Math.min(0.4, hp.y - shot.cam_head)); pos.y += dy; target.y += dy; } }   // 14/12 cadrage calé sur la VRAIE tête dessinée (taille, dos voûté) : jamais menton ou crâne coupé
   // personne ne bouche le sujet : si une tête est entre la caméra et le sujet (ou collée à l'objectif), on décale l'angle
   if (CONTINUITY && framing !== 'pov' && framing !== 'over_shoulder' && focus && !shot.cam_pos) {
     const all = [...chars, ...(B.extras || [])].filter(c => c !== focus && !c.pov && !(B.cull && B.cull.has(c)) && !(c.spec && (shot.hide || []).includes(c.spec.role)) && !(c.spec && c.spec._cast && LOOK_TOI));   // 12/12 un perso de décor qui gêne est écarté (cull) plutôt que de tourner la caméra   // 11/12 : pas l'état visible du plan d'avant (sinon la 1re image du plan a une autre caméra)
@@ -639,7 +640,10 @@ window.render = function (t) {
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
     for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
-      const d = fd && c !== built.focus ? camera.position.distanceTo(headPos(c)) : 99; c.fgBlur = d < fd * (built.shot.framing === 'over_shoulder' ? 0.85 : 0.62) ? Math.min(12, Math.max(built.shot.framing === 'over_shoulder' ? 4 : 0, (fd / d - 1) * 5)) : 0; draw2d(c, camera, tint); } }
+      const d = fd && c !== built.focus ? camera.position.distanceTo(headPos(c)) : 99; c.fgBlur = d < fd * (built.shot.framing === 'over_shoulder' ? 0.85 : 0.62) ? Math.min(12, Math.max(built.shot.framing === 'over_shoulder' ? 4 : 0, (fd / d - 1) * 5)) : 0;
+      if (!c.fgBlur && d < fd * 1.15 && ['closeup', 'extreme', 'medium'].includes(built.shot.framing)) { const nd = headPos(c).project(camera); if (Math.abs(nd.x) > 0.62 && Math.abs(nd.x) < 1.4) c.fgBlur = 5; }
+      // 14/12 tête d'un autre perso coupée au BORD d'un plan serré = amorce floue (jamais une tête nette à moitié dans le cadre)
+      draw2d(c, camera, tint); } }
   if (post) {
     // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
     let fr = built.shot.framing || 'wide'; let focusD = 3;
