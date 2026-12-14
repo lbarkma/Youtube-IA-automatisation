@@ -361,7 +361,7 @@ class Stage:
     def obj_insert(self, s0, s1, who, name):
         x, z = self.pos.get(who, (0, 0)); dz, ty = self.DESK.get(self.set_key, (0.45, 0.76))
         if not self.seated.get(who):   # debout (pas de table) : il le TEND vers nous, gros plan visage + main (jamais un objet qui flotte)
-            self.add(s0, s1, "medium", [self.char(who, "show_obj", None, hold={"right": name})], focus=0, camera="zoom_in")
+            self.add(s0, s1, "medium", [self.char(who, "show_obj", None, hold={"right": name})], focus=0, camera="zoom_in")   # recadré plus bas (show_obj)
             return
         sg = 1 if dz > 0 else -1
         px, pz = round(x + 0.05, 3), round(z + sg * 0.35, 3)
@@ -866,6 +866,14 @@ class Stage:
                         c["back"] = True
         if (self.spec or {}).get("film"):
             self.film_cameras()
+        for b in self.shots:   # 14/12 objet tendu (show_obj) : caméra reculée, regard à hauteur de main, sans avancée → l'objet reste DANS l'image
+            if any(c.get("action") == "show_obj" for c in b.get("chars") or []) and b.get("cam_pos") and b.get("cam_look"):
+                (px, py, pz), (lx, ly, lz) = b["cam_pos"], b["cam_look"]
+                b["cam_pos"] = [round(lx + (px - lx) * 1.55, 3), round(py - 0.1, 3), round(lz + (pz - lz) * 1.55, 3)]
+                b["cam_look"] = [lx, round(ly - 0.2, 3), lz]
+                b["cam_fov"] = max(b.get("cam_fov", 42), 46)
+                b["camera"] = "static"
+                b.pop("cam_head", None)
         for (ta, tb, tw, to) in getattr(self, "_trans", []):
             for s in self.shots:
                 cs = s.get("chars") or []
