@@ -23,3 +23,4 @@ Si on ne comprend pas l'idée ET le danger, on refait le début.
 
 Avant d'écrire un script de longue Ifstorm, lis `docs/methode-longues-ifstorm.md` (méthode tirée de TOI et MrCoolBoy)
 et prends le concept dans le dernier `data/veille-longues/concepts-*.md` (relevé chaque lundi par `veille-longues.yml`).
+Le script doit passer `python3 scripts/longue_script.py check script.md` (règles v2 style TOI, méthode §14) avant toute voix.
