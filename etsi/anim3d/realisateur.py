@@ -43,6 +43,7 @@ class Jeu(BaseModel):
 
 class Scene(BaseModel):
     lignes: list[Jeu]
+    manques: list[str]     # gestes / objets / actions voulus mais absents du vocabulaire (la bibliothèque les ajoutera)
 
 
 SYSTEM = """Tu es le réalisateur d'un dessin animé YouTube français au style de la chaîne « TOI » (persos 2D dessinés dans des décors 3D).
@@ -52,7 +53,9 @@ Pour CHAQUE réplique d'une scène, tu décides ce que les persos FONT à l'imag
 - Le visage change souvent ; la réaction de celui qui écoute compte autant que la réplique.
 - Pas plus d'un gros plan d'objet (show) toutes les ~8 s ; pas d'action impossible (seulement le vocabulaire donné).
 - N'invente aucun lieu, rôle ou objet hors des listes. Une réplique sans idée forte garde do = "talk" (ou "narr" pour la voix off).
-Réponds pour TOUTES les répliques de la scène, dans l'ordre."""
+Réponds pour TOUTES les répliques de la scène, dans l'ordre.
+Dans « manques », liste en quelques mots chaque geste, objet ou action que tu aurais voulu utiliser mais qui n'est pas dans le vocabulaire
+(ex. « se gratter la tête », « croquer une crêpe », « tendre son téléphone vers l'autre ») : la bibliothèque du moteur les ajoutera."""
 
 
 def _prompt(sc: dict, props: list[str], doc: str) -> str:
@@ -128,6 +131,8 @@ def realise(script: dict, dry_run: bool = False) -> dict:
                 ln.update(_clean(j, sc, set(props)))
                 ln.update(keep)
                 ln["_idee"] = j.pourquoi
+        sc["_manques"] = res.manques
+    out["_manques"] = sorted({m for sc in out["scenes"] for m in sc.get("_manques", [])})
     return out
 
 
