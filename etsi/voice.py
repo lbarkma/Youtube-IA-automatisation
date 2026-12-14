@@ -24,6 +24,26 @@ EMO_TAG_RE = re.compile(r"\[[a-z][a-z ']*\]\s*")
 TAG_MODELS = ("eleven_v3", "eleven_v4")
 
 
+# 14/12 Bryan : « "tu as 19 ans, un souhait de verre", c'est quoi un souhait de verre ? » → la voix lisait « sweat vert » à la
+# française. Dictionnaire de prononciation : le mot est RÉÉCRIT pour la voix seulement (sous-titres et script gardent l'orthographe).
+PRONONCE_FR = {
+    r"\bsweats?\b": "swite", r"\bhoodies?\b": "houdi", r"\bstreamers?\b": "strimeur", r"\bstream\b": "strime",
+    r"\bfeat\b": "fite", r"\bmeeting\b": "mitingue", r"\bcrush\b": "creuche",
+    r"\bchallenge\b": "tchalènje", r"\btalk-show\b": "tok-cho",
+}
+
+
+def prononce(text: str) -> tuple[str, dict[str, str]]:
+    """Texte réécrit pour la voix + table mot réécrit → mot d'origine (pour remettre l'orthographe dans les sous-titres)."""
+    back: dict[str, str] = {}
+    for rx, say in PRONONCE_FR.items():
+        def rep(m, say=say):
+            back[say.lower()] = m.group(0)
+            return say
+        text = re.sub(rx, rep, text, flags=re.I)
+    return text, back
+
+
 def strip_emotion_tags(text: str) -> str:
     return re.sub(r"\s{2,}", " ", EMO_TAG_RE.sub("", text)).strip()
 
@@ -83,6 +103,18 @@ class ElevenLabsVoice:
 
     def synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
                    voice_id: str | None = None, emotion: dict | None = None) -> AudioSegment:
+        said, back = prononce(text)
+        if back:
+            seg = self._synthesize(said, out, previous_text, next_text, voice_id, emotion)
+            for w in seg.words:
+                k = re.sub(r"[^\w-]", "", w.word).lower()
+                if k in back:
+                    w.word = w.word.lower().replace(k, back[k])
+            return seg
+        return self._synthesize(text, out, previous_text, next_text, voice_id, emotion)
+
+    def _synthesize(self, text: str, out: Path, previous_text: str = "", next_text: str = "",
+                    voice_id: str | None = None, emotion: dict | None = None) -> AudioSegment:
         emo = emotion or {}
         model = emo.get("model_id", self.cfg.get("model_id", "eleven_multilingual_v2"))
         if model.startswith(TAG_MODELS):

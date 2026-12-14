@@ -138,6 +138,7 @@ TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug", "fid_pen", "fid_chin"]
 REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry", "scared": "scared", "smug": "fidget", "content": "fidget", "nervous": "nervous"}
 NARR_STAND = ["idle", "hips", "arms_crossed", "clasp", "fid_phone", "fid_strings", "fid_rub", "look_around", "think", "palms_low", "idle"]
 PEN_ACTS = {"hold_pen": "palms_low", "pen_hip": "hips", "fid_pen": "fid_rub", "pen_coin": "hips", "pen_chest": "arms_crossed", "pen_l": "idle"}   # 13/12 hors de la classe
+ARMS_UP = {"celebrate", "cheer", "dance", "jump", "strong", "throw_up", "raise_hand"}   # gestes qui sortent du cadre serré
 EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap", "climb", "ear_tug", "shrink",
                    "scratch_head", "thumbs_up", "raise_hand", "hand_out", "look_hand", "piano", "guitar", "chop", "throw_up", "wipe_apron", "film", "hum", "bise", "elbow", "head_down", "hand_mouth", "point_self", "rub_hands", "cheeks", "peace", "fan", "stretch", "salute", "hands_up", "count", "beckon",
                    "facepalm", "cheer", "jump", "hug", "eat", "drink", "devour", "fist", "arms_crossed", "back_away", "hips", "dance"}
@@ -339,6 +340,8 @@ class Stage:
             dz = -dz   # en face, de l'autre côté de la table
         if not self.seated.get(on):
             ty = 0.76 if self.set_key in self.DESK else 0.01   # 14/12 debout sans table dans ce lieu : l'objet tombe / se renverse PAR TERRE (il flottait à 76 cm)
+            if show["act"] in ("flip", "burn"):
+                ty = 0.9   # 14/12 poêle / casserole : à hauteur du plan de travail ou du feu, jamais par terre
         px, pz = round(x + (0.08 if dz > 0 else -0.08) + (0.2 if show["act"] == "spill" else 0), 3), round(z + dz, 3)
         if self.set_key == "cafeteria_real":
             # plateaux tous les 0,7 m (larges de 0,42) : on pose l'objet dans l'espace libre le plus proche, sinon il est caché par l'assiette
@@ -349,6 +352,22 @@ class Stage:
         pr = {"kind": "act_" + show["act"], "pos": [px, ty, pz], "color": show.get("color"), "overflow": show.get("overflow", True),
               "sleeve": show.get("sleeve") or role.get("color") or "#2f5fe0", "name": show.get("name"), "at": show.get("at", 0.15)}
         pr = {k: v for k, v in pr.items() if v is not None}
+        if show["act"] in ("flip", "burn"):   # 14/12 crêpe qui saute (monte de 55 cm) / casserole qui fume : vue de 3/4 assez large pour TOUT voir
+            sl = self.G.get("slots") or {}
+            spot = next(((k, sl[k]) for k in ("stove", "counter", "counter_b", "pass", "table") if k in sl), None)
+            if spot:   # posé SUR le feu / le comptoir / la table du décor (jamais en l'air à côté d'une table)
+                px, pz = round(spot[1][0], 3), round(spot[1][1], 3); ty = 0.76 if spot[0] == "table" else 1.0
+                pr["pos"] = [px, ty, pz]
+                cx, cz = 0.0, 0.8   # caméra du côté de la pièce (jamais dans le mur derrière le feu)
+                L = math.hypot(cx - px, cz - pz) or 1.0; ux, uz = (cx - px) / L, (cz - pz) / L
+            else:
+                ux, uz = 0.3, sg * 0.95; L = math.hypot(ux, uz); ux, uz = ux / L, uz / L
+            up = 0.24 if show["act"] == "flip" else 0.3
+            dd = 1.2 if show["act"] == "flip" else 1.05
+            self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.2, hide=list(self.pos),   # les persos ne bouchent JAMAIS l'objet (corps sans tête derrière la poêle)
+                     cam_pos=[round(px + ux * dd + uz * 0.25, 3), round(ty + up + 0.2, 3), round(pz + uz * dd - ux * 0.25, 3)],
+                     cam_look=[px, round(ty + up, 3), pz], cam_fov=48, near_cull=0.25)
+            return
         pour = show["act"] == "pour"
         far = 0.5 if pour else 0.38   # renversé : vue plongeante, la flaque remplit l'image
         self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.3,
@@ -759,9 +778,10 @@ class Stage:
         if show and len(segs) == 1 and b - a >= 2 * MIN_SHOT:
             segs = [(a, (a + b) / 2), ((a + b) / 2, b)]
         listeners = [to_role] if to_role else [r for r in self.others_present(who)][:2]
+        ins_i = 0 if len(segs) == 1 or bt.get("_narr") else 1   # 14/12 voix off : l'image de ce qui est dit TOMBE sur la phrase (plan court = l'objet seul)
         for i, (s0, s1) in enumerate(segs):
             self._t = (s0, s1)
-            if show and i == 1:
+            if show and i == ins_i:
                 if isinstance(show, dict) and show.get("paper"):
                     self.add(s0, s1, "insert", [], paper=show["paper"], camera="zoom_in")
                 elif isinstance(show, dict) and show.get("chat"):   # 13/12 l'ÉCRAN du téléphone en plein cadre (conversation qui s'écrit)
@@ -774,7 +794,7 @@ class Stage:
                 elif isinstance(show, dict) and show.get("act"):   # 13/12 objet qui JOUE en gros plan sur la table (verser / déborder, renverser, tomber, vibrer)
                     self.act_insert(s0, s1, who, show)
                 elif isinstance(show, str) and show not in ("phone", "coin"):   # 14/12 objet montré : GROS PLAN de l'objet posé dans le vrai décor (un objet levé près du visage était invisible)
-                    self.obj_insert(s0, s1, who, show)
+                    self.obj_insert(s0, s1, bt.get("show_on") if bt.get("show_on") in self.pos else who, show)
                 else:   # objet tenu, levé près du visage
                     obj = show if isinstance(show, str) else show.get("hold", "phone")
                     self.add(s0, s1, "closeup", [self.char(who, "phone" if obj == "phone" else "coin_look", expr, hold={"right": obj} if obj in ("phone", "coin") else {"left": None, "right": obj})], focus=0, camera="zoom_in")
@@ -830,7 +850,7 @@ class Stage:
 
     def run(self, scene: dict) -> list[dict]:
         for i, bt in enumerate(sorted(scene["beats"], key=lambda x: x["start"])):
-            self.beat(bt, i == 0)
+            self.beat(bt, i == 0 and not scene.get("suite"))   # 14/12 suite d'une scène coupée par un plan de coupe : pas de 2e plan d'ensemble
         for s in self.shots:   # 12/12 TOI : le visage change pendant le plan (l'expression évolue : malin → sûr de lui, inquiet → peur…)
             d = s["end"] - s["start"]
             for c in s.get("chars", []):
@@ -864,6 +884,18 @@ class Stage:
                 for c in cb:
                     if c["role"] == fb.get("face_to") and not self.seated.get(c["role"]):
                         c["back"] = True
+        for b in self.shots:   # 14/12 Bryan : « on voit le haut d'une mamie qui saute » → bras levés / saut : jamais en gros plan (tête et mains coupées)
+            cb = b.get("chars") or []
+            if b.get("framing") not in ("closeup", "extreme") or not cb:
+                continue
+            fc = cb[b.get("focus", 0)]
+            acts = {fc.get("action")} | {a for _, a in (fc.get("seq") or [])}
+            if not acts & ARMS_UP or fc["role"] not in self.pos:
+                continue
+            self._t = (b["start"], b["end"]); b["framing"] = "medium"
+            for k in ("cam_pos", "cam_look", "cam_fov", "cam_head", "near_cull"):
+                b.pop(k, None)
+            b.update(self.cam_for(fc, "medium", cb))
         if (self.spec or {}).get("film"):
             self.film_cameras()
         for b in self.shots:   # 14/12 objet tendu (show_obj) : caméra reculée, regard à hauteur de main, sans avancée → l'objet reste DANS l'image
