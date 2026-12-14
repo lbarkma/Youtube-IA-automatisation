@@ -447,6 +447,14 @@ export function draw2d(ch, camera, tint) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
     const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying && !(ch.spec && ch.spec.face_to && P.mode === 'sit');   // 14/12 assis qui parle à son voisin : jamais de dos, 3/4 vers lui   // spec.back : forcer la vue de dos (se retourne vers le tableau)
     let turn = ch.spec && Array.isArray(ch.spec.turn) ? keyAt(ch.spec.turn, ch.tShot ?? 0) : ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
+    // 14/12 TOI : la tête TOURNE pendant le plan (regarde l'autre, revient vers nous, insiste) au lieu de rester fixe.
+    // Sans "turn" imposé : toutes les ~1,6 s un nouveau regard (×1 / ×0,3 vers nous / ×1,35), atteint en 0,25 s.
+    if (ch.spec && ch.spec.turn == null && !ch.spec.still && !back && !ch.lying && (window.SPEC || {}).life !== false) {
+      const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 5.1, per = 1.6 + (sd % 1) * 0.5, k = Math.floor(ts / per);
+      const f = (j) => j <= 0 ? 1 : [1, 0.3, 1.35, 0.3, 1][Math.floor(Math.abs(Math.sin(j * 37.7 + sd)) * 1e4) % 5];
+      const q = Math.min(1, (ts - k * per) / 0.25), e = q * q * (3 - 2 * q), m = f(k - 1) + (f(k) - f(k - 1)) * e;
+      turn = Math.max(-1, Math.min(1, turn * m));
+    }
     if (ch._mir === undefined || back !== ch._mirBack) { ch._mir = !back && turn < -0.12; ch._mirBack = back; }   // décidé une fois (pas de perso qui se retourne en miroir pendant un travelling)
     const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     // 12/12 le CORPS tourne aussi (profil / 3/4 comme TOI), pas seulement la tête ; spec.body_turn force, spec.bend penche le haut du corps

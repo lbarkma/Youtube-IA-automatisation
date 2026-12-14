@@ -115,8 +115,8 @@ S = [
     # 28-29 gros plan bouteille : il lit les petits caractères
     shot(28, framing='insert', insert2d='bottle_label', chars=[], insert_opts={'side': 'front', 'sleeve': '#2f5fe0', 'txt': 'りんごジュース果汁100%'},
          bubble={'lang': 'ja', 'vo': 'りんごジュース 果汁100%', 'vf': 'Jus de pomme 100 %', 'at': 0.3, 'anchor': [0.36, 0.4, 0.02], 'pos': [0.58, 0.2]}),
-    shot(29, framing='insert', insert2d='bottle_label', chars=[], insert_opts={'side': 'back', 'sleeve': '#2f5fe0', 'txt': 'キャップ・ラベルはプラスチックボトルはペットボトル'},
-         bubble={'lang': 'ja', 'vo': 'キャップはプラスチックごみへ', 'vf': 'Bouchon : poubelle du plastique', 'at': 0.2, 'anchor': [0.38, 0.6, 0.02], 'pos': [0.58, 0.3]}),
+    shot(29, framing='insert', insert2d='bottle_label', chars=[], insert_opts={'side': 'front', 'spin': [0.1, 0.9], 'sleeve': '#2f5fe0', 'txt': 'キャップ・ラベルはプラスチックボトルはペットボトル'},
+         bubble={'lang': 'ja', 'vo': 'キャップはプラスチックごみへ', 'vf': 'Bouchon : poubelle du plastique', 'at': 0.95, 'anchor': [0.38, 0.6, 0.02], 'pos': [0.58, 0.3]}),
     # 30 il tend l'oreille
     shot(30, chars=[HERO('ear_tug', 'think'), MOM()], cam_pos=[1.2, 1.2, 0.9], cam_look=[1.35, 1.18, 0.05], cam_fov=38),
     # 31 deux rangs devant : le couple allemand de dos parmi les sièges
