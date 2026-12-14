@@ -489,6 +489,14 @@ function animate(B, t) {
         else ch._wf = { x: pw.x, z: pw.z, t }; p.x = ch._wf.x; p.z = ch._wf.z; } }
     const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
+    // 14/12 TOI : le sujet d'un plan serré s'APPROCHE de nous / recule un peu pendant le plan (il se penche pour parler, se redresse).
+    // Toutes les ~2 s un nouvel écart vers la caméra (0 à 15 cm debout, 7 cm assis), atteint en 0,4 s. spec.still ou SPEC.acting === false pour couper.
+    if (!frozen && ch === B.focus && !ch.spec.path && !ch.spec.reach && !ch.spec.still && SPEC.acting !== false && ['medium', 'closeup', 'over_shoulder'].includes(shot.framing)) {
+      const cp = shot.cam_pos ? new THREE.Vector3(...shot.cam_pos) : camera.position, dx = cp.x - p.x, dz = cp.z - p.z, dl = Math.hypot(dx, dz);
+      if (dl > 0.6) { const sd = (ch.seed || 0) * 3.7, per = 2.0 + (sd % 1) * 0.6, k = Math.floor(tShot / per);
+        const f = (j) => j <= 0 ? 0 : [0.6, 1, 0.25, 0.8, 0][Math.floor(Math.abs(Math.sin(j * 51.3 + sd)) * 1e4) % 5];
+        const q = Math.min(1, (tShot - k * per) / 0.4), e = q * q * (3 - 2 * q), lean = (f(k - 1) + (f(k) - f(k - 1)) * e) * (ch.seated ? 0.07 : 0.15) * Math.min(1, dl / 2);
+        p.x += dx / dl * lean; p.z += dz / dl * lean; } }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     {   // 12/12 "reach": { arm, at: [x,y,z], w: [[t, poids]…] } (main qui rejoint un point) ; "hold_seq": [[t, {left, right}]] (qui tient la pièce, à l'image près)
       const RS = ch.spec.reach; if (RS) { const K = RS.w || [[0, 1]]; let w = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) w = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const q = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); w = K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } }
