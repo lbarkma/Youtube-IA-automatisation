@@ -238,6 +238,7 @@ function gesture(name, t, seed) {
     case 'cry': return Math.sin(t * 0.9 + seed) > -0.2 ? [G.face, G.face] : [null, G.wipe];
     case 'facepalm': return [null, G.face];
     // 14/12 bibliothèque de gestes relevés chez TOI (répertoire seulement, nos dessins)
+    case 'show_obj': return [G.hips, [0.38, 0.2, 0.52, 0.04, 1]];   // 14/12 montre l'objet tenu, bras tendu à hauteur de poitrine
     case 'scratch_head': return [null, [0.46, -0.34, 0.1 + 0.04 * Math.sin(t * 14), -0.66]];
     case 'thumbs_up': return [null, [0.34, 0.1, 0.5, -0.12, 1]];
     case 'hand_mouth': return [null, wob(G.mouth, t, 3, 0.01)];
@@ -354,6 +355,9 @@ function drawExtras(o, x, P, t) {
 // 14/12 valeur animée [[t, v], …] (t en s depuis le début du plan), lissée
 function keyAt(K, t) { let v = K[0][1]; for (let j = 0; j < K.length; j++) { if (t >= K[j][0]) v = K[j][1]; if (j + 1 < K.length && t >= K[j][0] && t < K[j + 1][0]) { const q = (t - K[j][0]) / (K[j + 1][0] - K[j][0]); return K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } } return v; }
 export const DRAWN_HELD = new Set(['juice_bottle']);
+// 14/12 n'importe quel objet de la bibliothèque tenu par un perso dessiné est DESSINÉ dans sa main (image de l'objet 3D),
+// jamais un objet 3D accroché à côté de la main (il « flottait »). window.__propSprite est fourni par director.js.
+export const drawnHeld = (n) => !!n && (DRAWN_HELD.has(n) || ['pen', 'phone', 'coin', 'alarm_clock'].includes(n) || !!(typeof window !== 'undefined' && window.__propSprite && window.__propSprite.has(n)));
 export function makeChar2d(spec, idx) {
   const role = spec.role || 'hero';
   const seed = 3 + idx * 7 + role.length * 13 + (spec.extraSeed || 0) * 101;
@@ -413,7 +417,7 @@ export function pose2d(ch, action, t, opts = {}) {
     const sitM = (opts.seated || SITTING.has(action)) && action !== 'walk' && action !== 'run';
     const DEF = sitM ? [0.16, 0.42, 0.3, 0.72, 0] : [0.14, 0.46, 0.17, 0.88, 0];
     let cur = [0, 1].map(i => (P.arms && P.arms[i]) ? P.arms[i].slice() : DEF.slice());
-    if (sitM && ch.spec && DRAWN_HELD.has(ch.spec.holding) && !ch._holdOff && !ch.reachNow) cur[1] = DEF.slice();   // 14/12 assis, bouteille dessinée en main : la main reste basse (sinon la bouteille passe devant le visage en plan serré)
+    if (sitM && ch.spec && drawnHeld(ch.spec.holding) && !ch._holdOff && !ch.reachNow) cur[1] = DEF.slice();   // 14/12 assis, bouteille dessinée en main : la main reste basse (sinon la bouteille passe devant le visage en plan serré)
     if (ch._armKey !== gname || t < (ch._armT0 ?? -1)) { ch._armFrom = ch._armLast && t >= (ch._armT0 ?? -1) ? ch._armLast : null; ch._armT0 = t; ch._armKey = gname; }
     const kb = Math.min(1, (t - ch._armT0) / 0.28), e = kb * kb * (3 - 2 * kb);
     if (ch._armFrom && kb < 1) cur = cur.map((c, i) => c.map((v, j) => j < 4 ? ch._armFrom[i][j] + (v - ch._armFrom[i][j]) * e : (e < 0.5 ? ch._armFrom[i][j] : v)));
@@ -479,7 +483,7 @@ export function draw2d(ch, camera, tint) {
     const bend = ch.bendNow ?? (ch.spec && ch.spec.bend) ?? P.bend ?? ((ch.R && ch.R.stoop) || 0);   // 13/12 vieux : dos voûté par défaut
     const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_desk: [null, 'coin'], desk_push: [null, null], pen_l: ['pen', null], take_desk: ['pen', null], take_coin: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
     const hs = ch.holdNow || (ch.spec && ch.act !== 'idle' && ch.spec.hold); const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
-    if (DRAWN_HELD.has(ch.spec && ch.spec.holding) && !ch._holdOff && !held[1]) held[1] = ch.spec.holding;   // 14/12 objet dessiné DANS la main (pas un objet 3D qui flotte devant)
+    if (ch.spec && drawnHeld(ch.spec.holding) && !ch._holdOff && !held[1]) held[1] = ch.spec.holding;   // 14/12 objet dessiné DANS la main (pas un objet 3D qui flotte devant)
     if (ch._heldAct !== ch.act) { ch._heldPrev = ch._heldCur || held; ch._heldAct = ch.act; }
     ch._heldCur = held.slice(); if (ch._armT0 !== undefined && ch.act !== 'desk_push' && ch.act !== 'idle' && (ch._lastT ?? ch.t) - ch._armT0 < 0.3 && ch._heldPrev) for (const i of [0, 1]) if (!held[i]) held[i] = ch._heldPrev[i];   // l'objet reste dans la main pendant que le bras bouge (pas de pièce qui disparaît)   // objet tenu pendant le geste (lâché au repos)
     let reach = null;   // 12/12 main qui va à un point du monde (échange de la pièce : les mains se touchent)

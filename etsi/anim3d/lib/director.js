@@ -3,7 +3,7 @@
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
 import { makePost, DOF } from './post.js';
-import { makeChar2d, pose2d, draw2d, DRAWN_HELD } from './chars2d.js';
+import { makeChar2d, pose2d, draw2d, DRAWN_HELD, drawnHeld } from './chars2d.js';
 const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI : figurants, caméra plus vivante, gros plans serrés
 const STYLE2D = (window.SPEC || {}).char_style !== '3d'   // persos 2D dessinés par défaut (validé par Bryan le 03/12);   // persos 2D dessinés (03/12, essai style Mr omi)
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
@@ -183,7 +183,7 @@ function buildShot(shot) {
     } else if (ch.seated && info.sofa && Math.abs(ch.base.x) < 1.2) { ch.base.z = info.sofa.z + 0.25; ch.seatY = info.sofa.y; }
     else ch.seatY = info.seatY ?? 0.47;
     // objet tenu en main
-    const holdName = (ch.is2d && (/_back$/.test(ch.spec.holding || '') || DRAWN_HELD.has(ch.spec.holding))) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
+    const holdName = (ch.is2d && (/_back$/.test(ch.spec.holding || '') || drawnHeld(ch.spec.holding))) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
     if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.1, 0.03); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); ch.held = p; }
   });
   // objets du plan
@@ -252,6 +252,7 @@ function buildShot(shot) {
       m.rotation.set(0, 0, Math.PI / 2); m.scale.set(Hh / Wd, 1, 1); }   // capsule couchée, aplatie en hauteur
     else if (pr.kind === 'box') m = new THREE.Mesh(new THREE.BoxGeometry(...(pr.size || [0.2, 0.03, 0.28])), new THREE.MeshStandardMaterial({ color: pr.color || '#c8402e', roughness: 0.7 }));
     else if (pr.kind === 'cup') m = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.1, 20), new THREE.MeshStandardMaterial({ color: pr.color || '#d8dce6', roughness: 0.4, metalness: 0.3 }));
+    else if (pr.kind) { m = makeProp(pr.kind); if (m.userData.missing) { missing.add('objet:' + pr.kind); m = null; } else if (pr.scale) m.scale.setScalar(pr.scale); }   // 14/12 n'importe quel objet de la bibliothèque (gros plan « show »)
     if (!m) continue; m.position.set(...pr.pos); if (pr.rotY) m.rotation.y = pr.rotY; m.castShadow = m.receiveShadow = true; m.userData.real = true; scene.add(m); objects.push(m); }
   built = { shot, chars, items, objects, info, focus, setGroup: group, extras, acts };
   return built;
@@ -444,6 +445,29 @@ const ACT_POOLS = { d_talk: ['talk', 'present', 'palms_low', 'point', 'shrug', '
 const ACT_FACE = new Set(['talk', 'sit_talk', 'point', 'shrug', 'fid_chin', 'fid_rub']);   // gestes où la main droite passe près du visage
 const HAND_FACE = new Set(['hair', 'fid_chin', 'fid_rub', 'think', 'facepalm', 'ear_tug', 'drink', 'phone']);
 const ACT_FAM = {}; for (const a of ACT_POOLS.d_talk) ACT_FAM['d:' + a] = 'd_talk'; for (const a of ACT_POOLS.d_listen) ACT_FAM['d:' + a] = 'd_listen'; for (const a of ACT_POOLS.s_talk) ACT_FAM['s:' + a] = 's_talk';
+// 14/12 IMAGE d'un objet de la bibliothèque, pour le dessiner dans la main d'un perso 2D (rendu une fois, hors écran, mis en cache)
+const SPRITES = new Map();
+window.__propSprite = {
+  has: (n) => !!n && (n in PROPS || n in PROP_ALIASES),
+  get(n) {
+    if (SPRITES.has(n)) return SPRITES.get(n);
+    let out = null;
+    try {
+      const obj = makeProp(n); if (obj.userData.missing) throw new Error('missing');
+      const sc = new THREE.Scene(); sc.add(new THREE.AmbientLight(0xffffff, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(1, 2, 3); sc.add(dl);
+      const box = new THREE.Box3().setFromObject(obj), sz = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+      obj.position.sub(ctr); sc.add(obj);
+      const r = Math.max(sz.x, sz.y, sz.z) * 0.62 || 0.1, cam = new THREE.OrthographicCamera(-r, r, r, -r, 0.01, 20); const flat = sz.y < 0.35 * Math.max(sz.x, sz.z); cam.position.set(0, flat ? 4.6 : r * 0.35, flat ? 1.9 : 5); cam.lookAt(0, 0, 0);   // objet plat (poêle, lettre) : vu de dessus en biais
+      const N = 256, rt = new THREE.WebGLRenderTarget(N, N); const prevBg = sc.background; renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(sc, cam); renderer.setRenderTarget(null);
+      const px = new Uint8Array(N * N * 4); renderer.readRenderTargetPixels(rt, 0, 0, N, N, px); rt.dispose(); void prevBg;
+      const cv = document.createElement('canvas'); cv.width = cv.height = N; const cx = cv.getContext('2d'), im = cx.createImageData(N, N);
+      for (let y = 0; y < N; y++) im.data.set(px.subarray((N - 1 - y) * N * 4, (N - y) * N * 4), y * N * 4); cx.putImageData(im, 0, 0);
+      out = { img: cv, w: 2 * r, h: 2 * r };   // taille réelle (m) du carré de l'image
+    } catch (e) { out = null; }
+    SPRITES.set(n, out); return out;
+  },
+};
+
 // ------------------------------------------------------------------ animation d'un plan
 function animate(B, t) {
   updateBoard(t);

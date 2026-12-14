@@ -318,7 +318,7 @@ class Stage:
         if self.set_key == "cafeteria_real" and z > 3.4:
             dz = -dz   # en face, de l'autre côté de la table
         if not self.seated.get(on):
-            ty = 0.76
+            ty = 0.76 if self.set_key in self.DESK else 0.01   # 14/12 debout sans table dans ce lieu : l'objet tombe / se renverse PAR TERRE (il flottait à 76 cm)
         px, pz = round(x + (0.08 if dz > 0 else -0.08) + (0.2 if show["act"] == "spill" else 0), 3), round(z + dz, 3)
         if self.set_key == "cafeteria_real":
             # plateaux tous les 0,7 m (larges de 0,42) : on pose l'objet dans l'espace libre le plus proche, sinon il est caché par l'assiette
@@ -335,6 +335,21 @@ class Stage:
                  cam_pos=[round(px + (0.22 if pour else 0.2), 3), round(ty + (0.2 if pour else 0.4), 3), round(pz + sg * far, 3)],
                  cam_look=[round(px - 0.03 if pour else px - 0.02, 3), round(ty + (0.17 if pour else 0.005), 3), round(pz if pour else pz - sg * 0.02, 3)],
                  cam_fov=46 if pour else 42, near_cull=0.25)
+
+    SMALL = {"ring", "coin", "key", "pill", "earring", "watch", "badge", "usb"}
+
+    def obj_insert(self, s0, s1, who, name):
+        x, z = self.pos.get(who, (0, 0)); dz, ty = self.DESK.get(self.set_key, (0.45, 0.76))
+        if not self.seated.get(who):   # debout (pas de table) : il le TEND vers nous, gros plan visage + main (jamais un objet qui flotte)
+            self.add(s0, s1, "medium", [self.char(who, "show_obj", None, hold={"right": name})], focus=0, camera="zoom_in")
+            return
+        sg = 1 if dz > 0 else -1
+        px, pz = round(x + 0.05, 3), round(z + sg * 0.35, 3)
+        d = 0.16 if name in self.SMALL else 0.42
+        self.add(s0, s1, "insert", [], camera="push_far" if (self.spec or {}).get("film") else "dolly",
+                 props3d=[{"kind": name, "pos": [px, ty, pz], "rotY": 0.4}],
+                 cam_pos=[round(px + d * 0.35, 3), round(ty + d * 0.55, 3), round(pz + sg * d, 3)],
+                 cam_look=[px, round(ty + (0.01 if name in self.SMALL else 0.06), 3), pz], cam_fov=40, near_cull=0.2, **({"fx": ["sparkle"]} if name in self.SMALL else {}))
 
     FILM_MOVES = ["orbit_left", "truck_right", "dolly", "push_far", "orbit_right", "truck_left", "dolly", "orbit_left", "push_far", "truck_right"]
 
@@ -696,6 +711,8 @@ class Stage:
                     self.add(s0, s1, "insert", [], camera="static", insert2d="schema", insert_opts={"title": c.get("title"), "steps": c.get("steps", []), "color": c.get("color")})
                 elif isinstance(show, dict) and show.get("act"):   # 13/12 objet qui JOUE en gros plan sur la table (verser / déborder, renverser, tomber, vibrer)
                     self.act_insert(s0, s1, who, show)
+                elif isinstance(show, str) and show not in ("phone", "coin"):   # 14/12 objet montré : GROS PLAN de l'objet posé dans le vrai décor (un objet levé près du visage était invisible)
+                    self.obj_insert(s0, s1, who, show)
                 else:   # objet tenu, levé près du visage
                     obj = show if isinstance(show, str) else show.get("hold", "phone")
                     self.add(s0, s1, "closeup", [self.char(who, "phone" if obj == "phone" else "coin_look", expr, hold={"right": obj} if obj in ("phone", "coin") else {"left": None, "right": obj})], focus=0, camera="zoom_in")
