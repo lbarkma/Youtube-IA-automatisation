@@ -160,6 +160,7 @@ Ce qui manque :
 Format pour le pipeline : chaque ligne devient une entrée `lines` de `etsi.anim3d.longue_auto`
 (`who` = narr ou le rôle, `badge` = le chiffre de la règle au-dessus de la tête, `show` = l'objet en gros plan).
 
+<<<<<<< HEAD
 ## 12. Leçons du 1er script test (« choisir ton ÂGE chaque matin », 13/12)
 
 Script : `data/longues/age/script_v2.md`, comparaison détaillée : `data/longues/age/comparaison.md`.
@@ -172,3 +173,46 @@ Script : `data/longues/age/script_v2.md`, comparaison détaillée : `data/longue
 5. Compter les scènes : 20 à 25 pour 15 minutes, environ 3 000 à 3 400 mots.
 6. Un proche qui cache un secret donne la chute finale : l'annoncer 3 fois l'air de rien.
 7. Façon MrCoolBoy : un perso qui fait des « tests » de la règle (test n°1, n°2…) l'explique vite et en riant.
+=======
+## 12. Ce que montre « Et si tu pouvais comprendre TOUTES les langues ? » (TOI, 13/12, 15:17)
+
+Analysée le 13/12 (transcription complète + images). Bryan la trouve « vraiment mieux que nous ».
+Elle corrige trois points de cette méthode.
+
+**Histoire**
+- Pas de verrou, pas de danger de mort. Le coût est social et doux : tu entends ce qu'on ne voulait pas que tu
+  entendes (la surprise d'Anna gâchée, deux garçons qui se moquent de ton rire, une grossesse encore secrète).
+  Le §1 « sans coût, pas d'histoire » et le §7 « proche en danger » ne sont donc PAS obligatoires : une comédie
+  tendre marche aussi chez TOI.
+- Le concept est une machine à gags : chaque scène = une nouvelle langue dans un nouveau lieu (japonais dans l'avion,
+  portugais dans le taxi, mandarin au resto, russe en jeu en ligne, arabe au marché, espagnol au foot,
+  langage des bébés, langue des signes, hiéroglyphes, langue inventée). Choisir des concepts qui se déclinent
+  ainsi à l'infini, sans effort d'écriture.
+- Pas de « Revenons à ce matin » : on est dans la situation dès la 1re phrase et on avance dans l'ordre.
+- Escalade par l'audience : 20/20 en classe → vidéo 300 000 vues → 8 millions → défi en direct devant
+  3 millions → émission télé à 1 million d'euros.
+- Romance légère (Anna, la nouvelle venue du Japon) avec un geste qui revient (le signe « merci », elle garde ta main).
+- Moment moral au 4/5 : la lettre du voisin (« tu sais lire, et pourtant tu la rapportes ») → tu choisis de ne
+  pas écouter la fin du message. C'est l'émotion de la vidéo, sans mort ni accident.
+- Retournement final qui relit toute la vidéo : ta mère a le même pouvoir. Le billet de 10 sorti trop tôt au
+  marché, son rire derrière le mur pendant la partie, sa question sur le courrier prennent un nouveau sens.
+  Les graines sont récoltées par la RÉVÉLATION, pas par un sauvetage.
+- Boucle parfaite : début et fin dans l'avion avec le même jus de pomme renversé. Dernière réplique-gag
+  (« Nikita avait raison, tu as une visée catastrophique »).
+- La tenue du héros fait partie de l'histoire (« le garçon au sweat bleu » : l'hôtesse, Anna, la maquette finale).
+- ~230 mots/min, 25 scènes environ, une toutes les 35 s, chacune finit sur une réplique de chute.
+
+**Image**
+- Le procédé visuel du concept remplace le badge : une BULLE DE TRADUCTION (drapeau + nom de la langue,
+  phrase d'origine en petit, traduction française en gros). Toujours chercher le procédé visuel propre au concept ;
+  le badge chiffré n'est qu'un cas.
+- Beaucoup d'écrans inventés plein cadre : photo sur téléphone, interface de jeu en ligne (pseudos, score, chrono),
+  direct avec tchat, écran de cinéma. Ils racontent sans perso.
+- ~16 lieux différents en 15 min (avion, taxi, rue, classe, couloir, resto, chambre, marché, stade, métro, salon,
+  cinéma, centre commercial, musée, plateau télé). Chaque lieu a son ambiance lumineuse (cinéma bleu nuit,
+  galerie violette, avion crème).
+- Persos très variés : coiffures, couleurs de peau, gabarits (le n° 9 « cuisses de rugbyman »), bébés.
+  Le visage change de couleur avec le texte (« rouge tomate » = tête rouge).
+- Rythme mesuré : ~33 coupes/min sur la 1re minute, image immobile seulement 16 % du temps. Notre test v9 :
+  30 coupes/min, ~1 % immobile. Le rythme n'est plus notre écart ; la variété (lieux, persos, écrans) l'est.
+>>>>>>> origin/main

@@ -498,6 +498,26 @@
    "seed": 2,
    "video_id": "0J5ZHSDp8_o",
    "title": "Pick The Right One To Survive..."
+  },
+  {
+   "ep": 43,
+   "date": "2026-12-13",
+   "slot": 0,
+   "format": "survive",
+   "rule": "survive",
+   "seed": 3,
+   "video_id": "9FBInNsqgDE",
+   "title": "Would You Survive? 99% Fail #3 😱"
+  },
+  {
+   "ep": 44,
+   "date": "2026-12-13",
+   "slot": 1,
+   "format": "stickman",
+   "rule": "stickman",
+   "seed": 3,
+   "video_id": "_V9FJsb1bFo",
+   "title": "How Deep Can You Go? Every Ocean Zone Explained"
   }
  ]
 }

@@ -1,6 +1,12 @@
 # Tes idées prioritaires : une question par ligne. Elles passent avant les idées de Claude.
 # Les lignes commençant par # sont ignorées. Une idée déjà traitée (voir history.json) est sautée.
 # Le pipeline ajoute automatiquement en tête la « prochaine vidéo » annoncée à la fin de chaque épisode.
+Et si tu entendais ce que ta crush pense vraiment de toi ?
+Et si tu entendais ce que tes parents pensent vraiment de toi ?
+Et si tu voyais au-dessus des têtes ce que les gens pensent de toi ?
+Et si tu entendais les pensées de ton meilleur ami ?
+Et si tu lisais les messages que ta crush n'ose pas t'envoyer ?
+Et si tu entendais les pensées du nouveau de ta classe ?
 Et si tu entendais les pensées de ta crush ?
 Et si tu entendais les pensées de ton prof ?
 Et si tu pouvais mettre le monde entier sur pause ?
@@ -11,5 +17,14 @@ Et si tu entendais toutes les pensées de ta crush ?
 Et si tu te réveillais dans le corps de ta crush ?
 Et si ta crush entendait toutes tes pensées ?
 Et si tu pouvais rembobiner les 10 dernières secondes ?
+# 14/12 : idées en plus (2 sur 3 « ce que les autres pensent ou cachent », aucun pouvoir déjà vu)
+Et si tout le monde devait te dire la vérité pendant 24 h ?
+Et si tu entendais les pensées de ta grande sœur ?
+Et si tu voyais la note que chaque personne te donne au-dessus de sa tête ?
+Et si tu entendais les pensées de ton coach pendant le match ?
+Et si tu pouvais voir qui pense à toi en ce moment ?
+Et si les parents de ta crush entendaient tes pensées au dîner ?
+Et si tu pouvais copier le talent de quelqu'un en lui tapant dans la main ?
+Et si ton chien pouvait enfin te dire ce qu'il pense de toi ?
 Et si tu devenais invisible quand tu as honte ?
 Et si ta crush et toi échangiez vos téléphones pendant 24 h ?
