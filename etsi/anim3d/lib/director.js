@@ -448,6 +448,7 @@ function animate(B, t) {
       const RS = ch.spec.reach; if (RS) { const K = RS.w || [[0, 1]]; let w = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) w = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const q = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); w = K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } }
         ch.reachNow = { i: RS.arm === 'left' ? 0 : 1, at: RS.at, w }; } else ch.reachNow = null;
       let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn;
+      ch.tShot = tShot;
       ch._holdOff = (ch.spec.holding_from !== undefined && tShot < ch.spec.holding_from) || (ch.spec.holding_until !== undefined && tShot >= ch.spec.holding_until); }   // objet pris / lâché pendant le plan
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
     // 12/12 lèvres calées sur la VRAIE voix : SPEC.speech[role] = { t0, fps, env: "0359…" } (ouverture 0-9 par image, tirée de l'audio)

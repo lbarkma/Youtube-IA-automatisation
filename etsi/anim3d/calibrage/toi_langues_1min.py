@@ -96,8 +96,8 @@ S = [
     shot(19, chars=[MOM('clasp', 'stern', face_to='hero', holding='juice_bottle'), HERO('clasp', 'nervous')], cam_pos=[1.05, 1.18, 1.25], cam_look=[1.15, 1.0, 0.05], cam_fov=48),
     # 20 « Depuis quand tu parles japonais, toi ? »
     shot(20, chars=[MOM('sit_talk', 'stern', face_to='hero'), HERO()], cam_pos=[0.85, 1.25, 0.85], cam_look=[0.98, 1.2, 0.05], cam_fov=38, camera='zoom_in'),
-    # 21 l'hôtesse rouge dans l'allée
-    shot(21, chars=[HOST('idle', 'nervous', face_to='hero', flush=[[0.0, 'red', 0.9]])], cam_pos=[0.55, 1.4, 1.0], cam_look=[0.12, 1.45, -0.2], cam_fov=44),
+    # 21 l'hôtesse rouge s'enfuit dans l'allée, sa collègue entre au premier plan (TOI)
+    shot(21, chars=[HOST('idle', 'nervous', face_to='hero', flush=[[0.0, 'red', 0.9]], path=[[0.35, [0.12, -0.2]], [1.12, [0.08, -1.25]]]), HOST2('idle', 'sly', xz=[0.95, -0.05], path=[[0.45, [0.95, -0.05]], [1.12, [0.62, -0.15]]], face_to='hostess')], cam_pos=[0.55, 1.4, 1.0], cam_look=[0.12, 1.45, -0.2], cam_fov=44),
     # 22 il regarde sa mère : « Depuis le jus de pomme, je crois. »
     shot(22, chars=[HERO('sit_talk', 'smug', face_to='mom'), MOM('clasp', 'stern')], cam_pos=[1.15, 1.22, 1.2], cam_look=[1.2, 1.12, 0.05], cam_fov=44),
     # 23 souvenir : la veille à Tokyo, restaurant

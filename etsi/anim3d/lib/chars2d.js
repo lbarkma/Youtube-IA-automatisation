@@ -394,7 +394,16 @@ export function draw2d(ch, camera, tint) {
     if (ch.reachNow && ch.reachNow.w > 0) { ch.card.updateWorldMatrix(true, false); const lp = ch.card.worldToLocal(new THREE.Vector3(...ch.reachNow.at));
       let dx = lp.x / SU + 300; const dy = 975 - lp.y / SU; if (mir) dx = 600 - dx; reach = { i: ch.reachNow.i, x: dx, y: dy, w: ch.reachNow.w }; }
     if (ch.fgBlur > 0.5) g.filter = `blur(${ch.fgBlur.toFixed(1)}px)`;   // 13/12 mode film : perso au premier plan = amorce floue (TOI)
-    drawTOI(g, ch.o, ch.x, P, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+    // 14/12 Bryan : « les persos de TOI bougent plus ». VIE CONTINUE : la tête se penche et se balance doucement, et le haut du corps
+    // se penche peu à peu vers celui qu'on regarde (TOI : le héros se rapproche de sa mère pendant le plan). spec.still = true pour couper.
+    let PL = P;
+    if (!(ch.spec && ch.spec.still) && !back && !ch.lying && (window.SPEC || {}).life !== false) {
+      const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 7.3, ramp = Math.min(1, ts / 1.6), rr = ramp * ramp * (3 - 2 * ramp);
+      const toward = Math.max(-1, Math.min(1, turn * 1.6)) * (ch.spec && ch.spec.face_to ? 1 : 0.35);   // vers où il regarde
+      const sway = Math.sin(ts * 1.15 + sd) * 0.6 + Math.sin(ts * 2.3 + sd * 1.7) * 0.4;
+      PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 4.5 * sway + 7 * toward * rr, tilt: (P.tilt || 0) + 2.2 * sway + 9 * toward * rr });
+    }
+    drawTOI(g, ch.o, ch.x, PL, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
     if (ch.clipY != null) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, ch.clipY * K), ch.cv.width, ch.cv.height); }
