@@ -33,6 +33,30 @@ import sys
 from pathlib import Path
 
 from ..config import load_config
+
+# 14/12 règle « ce que dit la voix se voit » : un objet NOMMÉ dans une réplique est montré en gros plan (objet de la
+# bibliothèque props*.js), même si le script ne l'a pas demandé. Ex. : « t'as rattrapé ma tasse » sans tasse à l'image
+# (Short du 14/12 18h). Le nom doit suivre un déterminant (« ma tasse », « un verre ») : « il montre » n'est pas une montre.
+_DET = r"(?:\b(?:ma|ta|sa|la|le|les|mes|tes|ses|mon|ton|son|un|une|des|du|ce|cet|cette|ces|notre|votre|leur|leurs)\s+|\b[ld]['’])"
+SPOKEN_OBJECTS = [(re.compile(_DET + r"(?:" + pat + r")\b", re.I), prop) for pat, prop in [
+    (r"tasses?|mugs?|caf[ée]s?", "cup"), (r"verres?", "glass"), (r"bouteilles?", "water_bottle"),
+    (r"cl[ée]s?|clefs?", "key"), (r"livres?|bouquins?", "book"), (r"cahiers?|copies?", "notebook"),
+    (r"lettres?|enveloppes?", "envelope"), (r"g[âa]teaux?", "cake"), (r"pizzas?", "pizza"), (r"burgers?", "burger"),
+    (r"frites", "fries"), (r"sandwichs?", "sandwich"), (r"pommes?", "apple"), (r"cookies?|biscuits?", "cookie"),
+    (r"[œo]eufs?", "egg"), (r"bagues?", "ring"), (r"montres?", "watch"), (r"casques?", "headphones"),
+    (r"manettes?", "controller"), (r"consoles?", "console"), (r"ordis?|ordinateurs?|pc", "laptop"),
+    (r"guitares?", "guitar"), (r"ballons?", "ball"), (r"sacs? (?:[àa] dos)?|cartables?", "backpack"),
+    (r"parapluies?", "umbrella"), (r"cadeaux?", "gift"), (r"photos?", "photo"), (r"dessins?", "kid_drawing"),
+    (r"micros?", "mic"), (r"troph[ée]es?", "trophy"), (r"calculatrices?|calculettes?", "calculator"),
+    (r"portefeuilles?", "wallet"), (r"chewing-gums?", "chewing_gum"), (r"couronnes?", "crown"),
+    (r"lampes?", "lamp"), (r"assiettes?", "plate_empty"), (r"chips", "chips_bag"), (r"croissants?|baguettes?|pains?", "bread_loaf"),
+]]
+
+
+def spoken_object(text: str) -> str | None:
+    """Objet de la bibliothèque nommé dans la phrase (le premier), ou None."""
+    hits = [(m.start(), prop) for rx, prop in SPOKEN_OBJECTS for m in [rx.search(text)] if m]
+    return min(hits)[1] if hits else None
 from ..models import AudioSegment
 from ..music import light_toi, pick_music
 from ..sfx import sfx_file
@@ -152,7 +176,10 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
             else:
                 bt = {"who": who, "do": ln.get("do", "talk"), "expr": ln.get("expr")}
             txt = ln.get("text") or ""
-            if txt and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 8:
+            obj = spoken_object(re.sub(r"\[[^\]]*\]", "", txt)) if txt and not ln.get("translate") else None
+            if txt and obj and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 3:
+                bt["show"] = obj   # 14/12 l'objet dont parle la voix est À L'IMAGE (gros plan), plus jamais seulement dit
+            elif txt and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 8:
                 if who not in ("narr", "narrateur") and re.search(r"t[ée]l[ée]phone|portable|\bmessage", txt, re.I):
                     bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
                 elif re.search(r"\beuros?\b|\bballes\b|\bpi[èe]ces?\b|\bargent\b|\bfric\b", txt, re.I):
