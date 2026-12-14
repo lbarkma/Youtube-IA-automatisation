@@ -72,6 +72,9 @@ function look(action, t, seed) {
     case 'tired': P.expr = 'tired'; P.headTilt = 7; P.tilt = 3; break;
     case 'think': P.expr = 'think'; P.look = 0.6; P.headTilt = 4; break;
     case 'phone': P.phone = true; P.wave = -0.35; P.expr = 'neutral'; P.look = 0.5; break;
+    case 'bise': { const k = Math.abs(Math.sin(t * 2.2)); P.expr = 'smile_closed'; P.bend = 14 * k; P.headTilt = 10 * k; break; }   // 14/12 fait la bise : se penche, joue tendue (deux fois)
+    case 'elbow': P.expr = 'grin'; P.tilt = 4; break;   // 14/12 check du coude
+    case 'head_down': P.expr = 'tired'; P.headTilt = 22; P.bend = 18; break;   // 14/12 tête posée sur la table (découragé)
     case 'hum': P.expr = Math.sin(t * 6 + seed) > 0 ? 'smile_closed' : 'talk'; P.headTilt = Math.sin(t * 4) * 6; P.notes = true; break;   // 14/12 fredonne : notes au-dessus de la tête
     case 'look_hand': P.expr = 'think'; P.look = 0.8; P.headTilt = 5; break;
     case 'piano': case 'guitar': P.expr = Math.sin(t * 2 + seed) > 0 ? 'smile_closed' : 'smile'; P.headTilt = Math.sin(t * 3) * 5; P.notes = true; break;
@@ -259,6 +262,9 @@ function gesture(name, t, seed) {
     case 'count': return [null, [0.34, 0.14, 0.36, -0.06]];
     case 'beckon': return [null, [0.34, 0.16, 0.5 - 0.05 * Math.abs(Math.sin(t * 6)), 0.0]];
     // 14/12 manques relevés par le réalisateur
+    case 'elbow': { const k = Math.min(1, ((t % 1.4) / 0.4)); return [null, [0.52, -0.04 + 0.06 * k, 0.06, 0.14]]; }   // coude levé vers l'autre, main ramenée sur la poitrine
+    case 'bise': return [null, [0.3, 0.3, 0.3, 0.1]];
+    case 'head_down': return [[0.3, 0.36, 0.06, 0.2, 1], [0.3, 0.36, 0.06, 0.2, 1]];
     case 'raise_hand': return [null, [0.34, -0.36, 0.3 + 0.03 * Math.sin(t * 5), -1.0]];   // lève la main pour répondre
     case 'hand_out': return [null, [0.36, 0.24, 0.66, 0.1]];   // tend la main paume ouverte (demande, attend)
     case 'look_hand': return [null, [0.32, 0.22, 0.3 + 0.03 * Math.sin(t * 2), -0.22]];   // regarde sa propre main
