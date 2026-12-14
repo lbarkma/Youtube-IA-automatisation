@@ -237,4 +237,4 @@ La §14 se trompait sur deux points. Elles sont corrigées ici et dans `scripts/
    Chez TOI : le billet de 10, le fou rire derrière le mur, la lettre du voisin, et la mère qui a le même pouvoir.
    Puis une réplique-gag qui boucle sur la 1re scène (le jus de pomme renversé).
 
-Exemple : `data/longues/talent_script_v3.md`. La v2 ne passe plus le contrôle (narrateur à 44 %).
+Exemple : `data/longues/talent_script_v4.md` (rappels surprise : le pickpocket devenu vigile, M. Vidal dans le public, la girafe ; secret d'Inès planté dans 3 scènes). La v2 ne passe plus le contrôle (narrateur à 44 %).
