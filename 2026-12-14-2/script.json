@@ -1,0 +1,962 @@
+{
+  "question": "Et si tu entendais ce que ta crush pense vraiment de toi ?",
+  "scenes": [],
+  "short_scenes": [
+    {
+      "narration": "Et si tu entendais ce que ta crush pense vraiment de toi ? [gasps] Lina passe. Bouche fermée. Mais sa voix explose dans ta tête : « [F] Il est trop mignon. »",
+      "shots": [
+        {
+          "says": "Et si tu entendais",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "cross",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · PENSÉES : 0",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "says": "pense vraiment de toi",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "walk",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [
+            {
+              "name": "heart",
+              "place": "rise",
+              "count": 3,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "TROP MIGNON",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · PENSÉES : 1",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "Lina passe. Bouche fermée.",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · PENSÉES : 1",
+          "sfx": []
+        },
+        {
+          "says": "Mais sa voix explose",
+          "bg": "rays",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "heart",
+              "place": "pop",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "flash"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · PENSÉES : 1",
+          "sfx": [
+            "heartbeat"
+          ]
+        }
+      ],
+      "keywords": [
+        "crush",
+        "pense"
+      ]
+    },
+    {
+      "narration": "Tu lâches ton sac. [excited] Elle te trouve MIGNON ! Sami te secoue : « [G] Mec, t'as bugué ? »",
+      "shots": [
+        {
+          "says": "Tu lâches ton sac.",
+          "bg": "hallway",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "celebrate",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "walk",
+              "pos": "right",
+              "facing": "right",
+              "move": "exit_right",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "backpack",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "confetti"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h03 · PENSÉES : 2",
+          "sfx": [
+            "thud"
+          ]
+        },
+        {
+          "says": "Sami te secoue",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "dance",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "sami",
+              "action": "push",
+              "pos": "right",
+              "facing": "left",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h03 · PENSÉES : 2",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "keywords": [
+        "MIGNON"
+      ]
+    },
+    {
+      "narration": "Midi. Elle rêve d'une pizza. Tu poses une part sur son plateau. Elle panique : « [F:peur] Comment il sait ?! »",
+      "shots": [
+        {
+          "says": "Midi. Elle rêve d'une",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sit",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "think",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "pizza",
+          "big": "",
+          "label": "",
+          "tag": "12h00 · PENSÉES : 14",
+          "sfx": []
+        },
+        {
+          "says": "Tu poses une part",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "approach",
+              "holding": "pizza",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "sit",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "table",
+              "place": "ground",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h01 · PENSÉES : 15",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "says": "Comment il sait ?!",
+          "bg": "cafeteria",
+          "framing": "closeup",
+          "camera": "shake",
+          "mood": "",
+          "chars": [
+            {
+              "role": "lina",
+              "action": "scared",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "idle",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "12h01 · PENSÉES : 16",
+          "sfx": [
+            "gulp"
+          ]
+        }
+      ],
+      "keywords": [
+        "pizza"
+      ]
+    },
+    {
+      "narration": "Treize heures. Trois cents voix. [shouting] Toute la cantine hurle dans ta tête. Le cuistot pense que sa purée, c'est de la colle.",
+      "shots": [
+        {
+          "says": "Treize heures. Trois cents voix.",
+          "bg": "black",
+          "framing": "medium",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "",
+          "big": "300",
+          "label": "",
+          "tag": "13h00 · PENSÉES : 300",
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "says": "Toute la cantine hurle",
+          "bg": "cafeteria",
+          "framing": "wide",
+          "camera": "shake",
+          "mood": "danger",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "scared",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "crowd",
+              "action": "talk",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "sami",
+              "action": "eat",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation",
+            "sweat"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "13h00 · PENSÉES : 315",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "says": "Le cuistot pense que",
+          "bg": "cafeteria",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "",
+          "chars": [
+            {
+              "role": "waiter",
+              "action": "idle",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "bowl",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "laugh",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [],
+          "thought": "COLLE",
+          "big": "",
+          "label": "",
+          "tag": "13h01 · PENSÉES : 316",
+          "sfx": [
+            "laugh"
+          ]
+        }
+      ],
+      "keywords": [
+        "voix",
+        "colle"
+      ]
+    },
+    {
+      "narration": "Seize heures. [nervous] Tu fonces vers Lina. Elle pense encore : « [F] Il est trop mignon… » [gasps] Mais elle regarde derrière toi. Sami.",
+      "shots": [
+        {
+          "says": "Seize heures. Tu fonces vers Lina.",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "scroll",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "nervous",
+              "pos": "left",
+              "facing": "right",
+              "move": "approach",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "love",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "16h00 · PENSÉES : 317",
+          "sfx": [
+            "heartbeat"
+          ]
+        },
+        {
+          "says": "Mais elle regarde derrière toi.",
+          "bg": "hallway",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "",
+          "chars": [
+            {
+              "role": "lina",
+              "action": "love",
+              "pos": "far_left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "hero",
+              "action": "shock",
+              "pos": "center",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "sami",
+              "action": "wave",
+              "pos": "far_right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "exclamation"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "16h00 · PENSÉES : 318",
+          "sfx": [
+            "scratch"
+          ]
+        }
+      ],
+      "keywords": [
+        "Sami"
+      ]
+    },
+    {
+      "narration": "[sad] Dans le bus, ton cœur s'effondre. Sami, lui, pense juste à son goûter.",
+      "shots": [
+        {
+          "says": "Dans le bus, ton cœur",
+          "bg": "bus",
+          "framing": "medium",
+          "camera": "static",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "cry",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "sami",
+              "action": "sit",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "heart_broken",
+              "place": "fall",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "fx": [
+            "rain"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "16h30 · PENSÉES : 340",
+          "sfx": [
+            "sad"
+          ]
+        },
+        {
+          "says": "Sami, lui, pense juste",
+          "bg": "bus",
+          "framing": "over_shoulder",
+          "camera": "zoom_in",
+          "mood": "gloomy",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sad",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "sami",
+              "action": "eat",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "cookie",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [],
+          "thought": "cookie",
+          "big": "",
+          "label": "",
+          "tag": "16h31 · PENSÉES : 341",
+          "sfx": [
+            "crunch"
+          ]
+        }
+      ],
+      "keywords": [
+        "cœur",
+        "goûter"
+      ]
+    },
+    {
+      "narration": "[whispers] Le lendemain, devant ton casier, une voix : « [F] Il est trop mignon. » C'est Inès. Et elle te regarde, toi.",
+      "shots": [
+        {
+          "says": "Le lendemain, devant ton casier,",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "pan_left",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "sad",
+              "pos": "left",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "love",
+              "pos": "right",
+              "facing": "left",
+              "move": "enter_right",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 1,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "TROP MIGNON",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · PENSÉES : 342",
+          "sfx": [
+            "magic"
+          ]
+        },
+        {
+          "says": "C'est Inès. Et elle",
+          "bg": "hallway",
+          "framing": "closeup",
+          "camera": "zoom_in",
+          "mood": "warm",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "blush",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "ines",
+              "action": "wave",
+              "pos": "right",
+              "facing": "left",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "hearts"
+          ],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h02 · PENSÉES : 343",
+          "sfx": [
+            "aww"
+          ]
+        }
+      ],
+      "keywords": [
+        "Inès",
+        "toi"
+      ]
+    },
+    {
+      "narration": "Tu voudrais ce pouvoir ? OUI ou NON ? Parce que là, maintenant… quelqu'un pense peut-être à toi.",
+      "shots": [
+        {
+          "says": "Tu voudrais ce pouvoir ?",
+          "bg": "rays",
+          "framing": "medium",
+          "camera": "zoom_out",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "think",
+              "pos": "center",
+              "facing": "auto",
+              "move": "",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [],
+          "fx": [
+            "question"
+          ],
+          "thought": "OUI ? NON ?",
+          "big": "",
+          "label": "",
+          "tag": "8h03 · PENSÉES : 344",
+          "sfx": [
+            "drumroll"
+          ]
+        },
+        {
+          "says": "Parce que là, maintenant…",
+          "bg": "hallway",
+          "framing": "wide",
+          "camera": "pan_right",
+          "mood": "",
+          "chars": [
+            {
+              "role": "hero",
+              "action": "look_around",
+              "pos": "left",
+              "facing": "right",
+              "move": "",
+              "holding": "backpack",
+              "outfit": "",
+              "moving": false
+            },
+            {
+              "role": "lina",
+              "action": "walk",
+              "pos": "right",
+              "facing": "left",
+              "move": "cross",
+              "holding": "",
+              "outfit": "",
+              "moving": false
+            }
+          ],
+          "focus": 0,
+          "items": [
+            {
+              "name": "heart",
+              "place": "rise",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "fx": [],
+          "thought": "",
+          "big": "",
+          "label": "",
+          "tag": "8h03 · PENSÉES : 345",
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ],
+      "keywords": [
+        "OUI",
+        "NON"
+      ]
+    }
+  ],
+  "youtube_title": "Et si tu entendais ce que ta crush pense vraiment de toi ?",
+  "youtube_description": "Lina passe devant ton casier, bouche fermée… et tu entends sa pensée. Elle te trouve mignon ! Enfin, c'est ce que tu crois. Pizza, cantine qui hurle dans ta tête, et un retournement que tu n'as pas vu venir. Toi, tu voudrais ce pouvoir ?\n\n0:00 Introduction\n\n#etsi #crush #shorts",
+  "tags": [
+    "et si",
+    "ifstorm",
+    "crush",
+    "lire dans les pensées",
+    "entendre les pensées",
+    "pouvoir",
+    "histoire ado",
+    "lycée",
+    "amour",
+    "scénario",
+    "what if",
+    "pensées",
+    "short",
+    "storytime"
+  ],
+  "short_title": "Et si tu entendais ta CRUSH penser ? 💘 #Shorts",
+  "thumbnail_text": "J'ENTENDS TOUT",
+  "thumbnail_thoughts": [
+    "TROP MIGNON"
+  ],
+  "thumbnail_prompt": "Viral 'what if' style thumbnail, saturated colors, school hallway with bright blue lockers. On the LEFT, the hero in close-up, a teen in a teal hoodie, hand cupped to his ear, eyes wide in shock, cheeks bright red, sweat drops. On the RIGHT, a teenage girl around 15 with long brown hair in a ponytail, wearing a yellow hoodie and jeans, mouth closed, smiling dreamily with heart eyes, looking slightly past the hero. One big empty white thought bubble above the girl. Exaggerated emotions, strong contrast, glowing rays behind, no text in the image.",
+  "thumbnail_other_label": "TA CRUSH",
+  "thumbnail_shot": {
+    "says": "",
+    "bg": "blue_rays",
+    "framing": "medium",
+    "camera": "static",
+    "mood": "",
+    "chars": [
+      {
+        "role": "hero",
+        "action": "shock",
+        "pos": "left",
+        "facing": "right",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      },
+      {
+        "role": "lina",
+        "action": "love",
+        "pos": "right",
+        "facing": "left",
+        "move": "",
+        "holding": "",
+        "outfit": "",
+        "moving": false
+      }
+    ],
+    "focus": 0,
+    "items": [],
+    "fx": [
+      "hearts"
+    ],
+    "thought": "",
+    "big": "",
+    "label": "",
+    "tag": "",
+    "sfx": []
+  },
+  "next_episode_teaser": "Et si tu pouvais rembobiner ta journée de dix secondes ?"
+}
