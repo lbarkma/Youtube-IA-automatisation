@@ -488,7 +488,7 @@ function animate(B, t) {
       if (fam) { const held = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean));   // objet en main : jamais un geste qui le monte devant le visage
         let pool = held ? ACT_POOLS[fam].filter(a => !ACT_FACE.has(a)) : ACT_POOLS[fam];
         if (held && !ch.seated && ch.held) pool = ['present', 'coin_look', 'clasp', 'present'];   // 14/12 TOI : l'objet tenu JOUE (on le tend à l'autre, on le regarde, on le garde contre soi)
-        const per = (fam.endsWith('talk') ? 1.0 : 1.7) + ((ch.seed || 0) * 0.37 % 1) * 0.45;
+        const per = (fam.endsWith('talk') ? 2.1 : 3.0) + ((ch.seed || 0) * 0.37 % 1) * 0.6;   // 14/12 relevé image par image : TOI fait UN geste franc par ~3 s puis tient la pose ; nous en faisions 3-4 en 2 s (agité)
         const kb = Math.floor(tShot / per);
         if (kb > 0) { let j = Math.floor(Math.abs(Math.sin(kb * 91.7 + (ch.seed || 0) * 13.1)) * 1e4) % pool.length; if (pool[j] === ch._actPrev && kb !== ch._actK) j = (j + 1) % pool.length;
           if (kb !== ch._actK) { ch._actK = kb; ch._actPrev = pool[j]; } action = ch._actPrev; } else { ch._actK = 0; ch._actPrev = action; } } }

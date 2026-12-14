@@ -813,7 +813,7 @@ class Stage:
                 self.n_tight += 1
                 continue
             a1 = self.speaker_action(who, do); a2 = self.speaker_action(who, do)
-            seq = [[0, a1], [round((s1 - s0) * 0.5, 2), a2]] if a2 != a1 and do not in EMOTION_ACTIONS else None   # TOI : le geste change pendant la réplique
+            seq = [[0, a1], [round((s1 - s0) * 0.5, 2), a2]] if a2 != a1 and do not in EMOTION_ACTIONS and s1 - s0 >= 2.6 else None   # 14/12 TOI : un geste par ~3 s   # TOI : le geste change pendant la réplique
             sp = self.char(who, a1, expr, **({"face_to": to_role} if to_role and not self.seated.get(who) else {}), **({"seq": seq} if seq else {}))
             if to_role and not (self.seated.get(who) or self.seated.get(to_role)) and _d(self.pos[who], self.pos[to_role]) < 1.7 and self.rng.random() < 0.6:   # deux élèves assis : pas d'amorce (caméra coincée entre les tables)   # amorce : on voit l'épaule de celui qui écoute
                 self.add(s0, s1, "over_shoulder", [sp, self.char(to_role, "idle" if not self.seated.get(to_role) else "fidget", face_to=who)], focus=0, camera="dolly")
@@ -840,7 +840,7 @@ class Stage:
                 c["faces"] = [[0, e], [round(d * self.rng.uniform(0.45, 0.65), 2), FACE_NEXT[e]]]
         for s in self.shots:   # 13/12 TOI : celui qui parle change de geste PENDANT sa phrase (jamais une pose tenue 2 s)
             d = s["end"] - s["start"]; cs = s.get("chars") or []
-            if d < 1.5 or not cs or s.get("framing") in ("insert", "wide"):
+            if d < 2.6 or not cs or s.get("framing") in ("insert", "wide"):
                 continue
             c = cs[s.get("focus", 0)]; act = c.get("action")
             pool = TALK_SIT if act in TALK_SIT and self.seated.get(c["role"]) else TALK_STAND if act in TALK_STAND else None
