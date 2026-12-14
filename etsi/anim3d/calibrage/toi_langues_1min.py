@@ -81,7 +81,7 @@ S = [
     shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.4, 1.58, 0.3], cam_look=[0.0, 1.62, -1.05], cam_fov=40, camera='zoom_in'),
     # 14 la première devient écarlate, bouteille en main
     shot(14, chars=[HOST('idle', 'nervous', face_to='hero', holding='juice_bottle', flush=[[0.0, 'red', 0.6], [0.8, 'red', 1.0]])], cam_pos=[0.8, 1.45, 1.15], cam_look=[0.1, 1.38, -0.2], cam_fov=44, set_cull=1.2),
-    # 15 elle verse le jus, le verre se remplit
+    # 15 l'hôtesse verse le jus (chez TOI c'est la mère, mais sa manche orange faisait un 3e bras), le verre se remplit
     shot(15, framing='insert', chars=[HERO('clasp', 'smug'), MOM()], focus=0, cam_pos=[1.32, 1.1, 1.2], cam_look=[1.25, 0.95, 0.3], cam_fov=44, set_cull=1.1,
          props3d=[{'kind': 'act_pour', 'pos': CUP, 'color': '#f2c230', 'sleeve': '#1e2a4a', 'at': 0.1, 'speed': 0.8}]),
     # 16 visage rouge qui continue de verser
