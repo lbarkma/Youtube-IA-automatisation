@@ -32,7 +32,7 @@ ACTS = ["pour", "spill", "fall", "ring"]
 
 class Jeu(BaseModel):
     i: int                 # numéro de la réplique dans la scène
-    do: str                # talk | narr | émotion (EMOTION_ACTIONS) | walk_to:<place ou rôle> | give:<objet> | handshake:<rôle>
+    do: str                # talk | narr | émotion (EMOTION_ACTIONS) | walk_to:<place ou rôle> | give:<objet> | handshake|bise|hug|elbow|highfive:<rôle>
     expr: str              # visage de celui qui parle (ou du héros si narr)
     react: str             # visage de celui qui écoute ("" = rien)
     to: str                # à qui il parle ("" = personne)
@@ -70,7 +70,7 @@ def _prompt(sc: dict, props: list[str], doc: str) -> str:
 
 SCÈNE — lieu : {sc["set"]} ; persos présents : {", ".join(roles)} ; places du lieu (pour walk_to) : {", ".join(places)}
 Vocabulaire :
-- do : talk, narr, {", ".join(sorted(EMOTION_ACTIONS))}, walk_to:<place ou rôle>, give:<objet>, handshake:<rôle>
+- do : talk, narr, {", ".join(sorted(EMOTION_ACTIONS))}, walk_to:<place ou rôle>, give:<objet>, handshake:<rôle>, bise:<rôle>, hug:<rôle> (câlin), elbow:<rôle> (check du coude), highfive:<rôle> (tope-là)
 - expr / react : {", ".join(EXPRS)}
 - show : un objet de la liste (gros plan dans la main), ou JSON {{"act": "{'|'.join(ACTS)}", "name": "<objet>"}} (l'objet agit sur la table)
 - flush : red (gêne / colère), pale (peur), green (malade), blush (rougit de plaisir)
@@ -88,7 +88,7 @@ def _clean(j: Jeu, sc: dict, props: set) -> dict:
     kind, _, arg = do.partition(":")
     if do in ("talk", "narr") or do in EMOTION_ACTIONS \
             or (kind == "walk_to" and (arg in places or arg in roles)) or (kind == "give" and arg in props) \
-            or (kind == "handshake" and arg in roles):
+            or (kind in ("handshake", "bise", "hug", "elbow", "highfive") and arg in roles):
         out["do"] = do
     if j.expr in EXPRS:
         out["expr"] = j.expr

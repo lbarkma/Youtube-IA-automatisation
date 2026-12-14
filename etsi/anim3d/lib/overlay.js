@@ -315,14 +315,17 @@ function drawIcon(g, name, x, y, r) {
 }
 function drawTalentLabel(g, L, S, tShot) {
   const ap = L.at != null ? clamp((tShot - L.at) / 0.35) : 1; if (ap <= 0) return;
-  const k = ap < 1 ? easeBack(ap) : 1, fs = 50 * S * (L.scale || 1), txt = String(L.text || '');
+  const off = L.off_at != null ? clamp((tShot - L.off_at) / 0.9) : 0; if (off >= 1) return;   // 14/12 talent qui s'efface : l'étiquette pâlit, se fissure et part en miettes
+  const k = (ap < 1 ? easeBack(ap) : 1) * (1 - 0.25 * off), fs = 50 * S * (L.scale || 1), txt = String(L.text || '');
   g.save(); g.font = `900 ${fs}px ${FONT}`; const tw = g.measureText(txt).width, hasG = L.hours != null, w = tw + fs * 2.5, h = fs * (hasG ? 2.4 : 1.7);
   let x = L.x, y = L.y - h * 0.5 - 70 * S;   // au-dessus de la main, sans la cacher
   x = Math.max(w / 2 + 16 * S, Math.min(L.W - w / 2 - 16 * S, x)); y = Math.max(h / 2 + 16 * S, Math.min(L.H - h / 2 - 16 * S, y));   // main hors champ : l'étiquette reste dans l'image
   if (L.at != null && tShot - L.at < 0.6) {   // éclair d'apparition (la bague brille au moment de la poignée de main)
     const f = clamp((tShot - L.at) / 0.6), r = (60 + 260 * f) * S; g.save(); g.globalAlpha = 1 - f; g.fillStyle = '#fff6b0';
     g.translate(L.x, L.y); g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, rr = i % 2 ? r * 0.35 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.restore(); }
-  g.translate(x, y); g.scale(k, k);
+  if (off > 0) { g.save(); for (let i = 0; i < 18; i++) { const a = i * 2.4, r = (20 + 220 * off) * S * (0.5 + (i % 5) / 5); g.globalAlpha = 1 - off; g.fillStyle = i % 2 ? '#ffd84a' : '#bcb6d0';
+      g.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r + 120 * S * off * off, 9 * S, 9 * S); } g.restore(); }
+  g.translate(x, y); g.scale(k, k); g.globalAlpha = 1 - off; if (off > 0) g.filter = `grayscale(${Math.min(1, off * 2)})`;
   g.fillStyle = 'rgba(20,16,40,0.92)'; g.strokeStyle = '#ffd84a'; g.lineWidth = 5 * S; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, fs * 0.5); g.fill(); g.stroke();
   const top = hasG ? -h / 2 + fs * 0.9 : 0;
   drawIcon(g, L.icon, -w / 2 + fs * 0.95, top, fs * 0.5);

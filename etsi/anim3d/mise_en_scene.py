@@ -143,6 +143,21 @@ EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepal
                    "facepalm", "cheer", "jump", "hug", "eat", "drink", "devour", "fist", "arms_crossed", "back_away", "hips", "dance"}
 
 
+DUO = {   # 14/12 gestes à deux : écart (m), geste de celui qui fait, de l'autre, expressions
+    "bise": (0.64, "bise", "bise", "smile_closed", "smile_closed"),
+    "hug": (0.58, "hug", "hug", "smile_closed", "relief"),
+    "elbow": (0.9, "elbow", "elbow", "grin", "grin"),
+    "highfive": (0.9, "cheer", "cheer", "laugh", "laugh"),
+}
+
+
+REACT_TO = {   # 14/12 réaction par défaut de celui qui écoute, selon l'émotion de celui qui parle
+    "shock": "shock", "angry": "scared", "stern": "nervous", "laugh": "laugh", "grin": "smile", "sad": "sad", "cry": "sad",
+    "sly": "think", "smug": "stern", "nervous": "think", "scared": "shock", "think": "think", "suspicious": "nervous",
+    "smile": "smile", "content": "smile", "tired": "tired", "dazed": "dazed",
+}
+
+
 def _d(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
@@ -267,6 +282,11 @@ class Stage:
                 chars = chars + [self.char(r, "fidget" if self.seated.get(r) else "idle", _cast=True, **({"face_to": main} if main and not self.seated.get(r) else {}))]
         if self.set_key != "classroom_real" and chars and "cam_pos" not in k and framing in ("medium", "closeup", "extreme", "over_shoulder"):
             k.pop("angle", None); k.update(self.cam_for(chars[focus], framing, chars))   # 12/12 lieux étroits : caméra calculée ici (celle du moteur est faite pour la classe)
+        if framing == "over_shoulder" and chars:   # 14/12 TOI : celui qui écoute au premier plan est vu de DOS (jamais son visage flou face à nous)
+            lst = chars[focus].get("face_to")
+            for c in chars:
+                if c["role"] == lst and not self.seated.get(lst) and "back" not in c:
+                    c["back"] = True
         for c in chars:   # 13/12 hauteur du perso (et montée / descente pendant le plan)
             r = c["role"]; y0, y1 = self.yat(r, start), self.yat(r, end)
             if abs(y0) > 0.01 or abs(y1) > 0.01:
@@ -466,16 +486,16 @@ class Stage:
             cands = []
             for sd in (1, -1):   # 13/12 lieu étroit (couloir) : les murs rognent le recul → on cherche une place à au moins 1,1 m de celui qui écoute, tête hors de l'axe
                 for back in (2.4, 2.0, 1.6, 1.2, 0.8):
-                    for side in (1.0, 1.4, 1.8):
+                    for side in (1.0, 1.4, 1.8, 2.2):
                         cx = min(max(ox + dx * back + px * sd * side, bd[0]), bd[1]); cz = min(max(oz + dz * back + pz * sd * side, bd[2]), bd[3])
                         ux, uz = x - cx, z - cz; L = math.hypot(ux, uz) or 1; ux, uz = ux / L, uz / L
                         wx, wz = ox - cx, oz - cz; along = wx * ux + wz * uz; perp = abs(wx * uz - wz * ux)
                         lat = perp / max(0.3, along); dl = math.hypot(wx, wz)
                         if along <= 0.2:   # celui qui écoute doit être ENTRE la caméra et le sujet
                             continue
-                        cands.append((lat >= 0.5 and dl >= 1.4, lat >= 0.33 and dl >= 1.1, min(dl, 2.0) - abs(lat - 0.62), cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
+                        cands.append((lat >= 0.5 and dl >= 1.4, lat >= 0.33 and dl >= 1.1, min(dl, 2.0) - abs(lat - 0.75), cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
             *_, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
-            return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
+            return {"cam_pos": [round(cx, 3), round(max(hy, 1.6 * self.tall(other)) + 0.22, 3), round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 40, "near_cull": 0.4}   # 14/12 un peu au-dessus de l'épaule : la tête de l'amorce descend au bord bas du cadre
         dist = {"medium": 1.6, "closeup": 1.3, "extreme": 0.95, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         high = role in self.climb or self.y.get(role, 0) > 0.3
         if high and framing != "wide":   # 13/12 sur l'échelle : caméra plus loin, de face (hors de la tour et de ses entretoises)
@@ -661,6 +681,44 @@ class Stage:
                     self.add(s0, s1, ["closeup", "medium"][i % 2], [self.char(r, "shock" if r == who else "idle", (expr or "shock") if r == who else (bt.get("react") or "neutral"), face_to=o if r == who else who)], focus=0)
             return
 
+        inter = do.split(":", 1)[0]
+        if inter in DUO and ":" in do and do.split(":", 1)[1] in self.pos and do.split(":", 1)[1] != who:   # 14/12 geste À DEUX (bise, check, câlin, tope-là) : ils se rapprochent, plan à deux de profil, puis réactions
+            o = do.split(":", 1)[1]; gap, act_a, act_b, ex_a, ex_b = DUO[inter]
+            if self.seated.get(o):
+                self.seated[o] = False
+            ox, oz = self.pos[o]; mx, mz = self.pos[who]; L = _d((mx, mz), (ox, oz)) or 1.0
+            if abs(L - gap) > 0.05:
+                self.pos[who] = (ox + (mx - ox) * gap / L, oz + (mz - oz) * gap / L); self.seated[who] = False; self.slot[who] = None
+            gx, gz = self.pos[who]; mid = [(gx + ox) / 2, (gz + oz) / 2]
+            ax, az = gx - ox, gz - oz; L = math.hypot(ax, az) or 1.0; px, pz = -az / L, ax / L
+            bd = self.G.get("bounds")
+            if bd:
+                room = lambda sg: _d((min(max(mid[0] + sg * px * 2.2, bd[0]), bd[1]), min(max(mid[1] + sg * pz * 2.2, bd[2]), bd[3])), tuple(mid))
+                if room(-1) > room(1) + 0.1:
+                    px, pz = -px, -pz
+            tall = max(self.tall(who), self.tall(o)); segs = self.split(a, b)
+            if len(segs) < 2 and b - a >= (1.6 if inter == "highfive" else 2 * MIN_SHOT):
+                segs = [(a, a + (b - a) * 0.55), (a + (b - a) * 0.55, b)]
+            for i, (s0, s1) in enumerate(segs):
+                self._t = (s0, s1)
+                if i == 0:   # plan à deux de profil, caméra qui se rapproche
+                    dd = 2.1 * (1 + 0.9 * (tall - 1)); hy = 1.5 * (1 + 0.4 * (tall - 1))
+                    rk = {}
+                    if inter in ("bise", "hug", "elbow", "highfive"):
+                        rk = {"step": False}
+                    self.add(s0, s1, "medium", [self.char(who, act_a, expr or ex_a, face_to=o, **rk), self.char(o, act_b, bt.get("react") or ex_b, face_to=who, **rk)], focus=0, camera="static",
+                             cam_pos=[round(mid[0] + px * dd, 3), round(hy, 3), round(mid[1] + pz * dd, 3)], cam_look=[round(mid[0], 3), round(hy - 0.3, 3), round(mid[1], 3)], cam_fov=44, near_cull=1.0,
+                             **({"fx": ["hearts"]} if inter in ("bise", "hug") else {"fx": ["sparkle"]} if inter == "highfive" else {}))
+                elif i == 1 and inter == "highfive":   # 14/12 gros plan des deux mains qui claquent (comme la poignée de main : fond = vrai décor)
+                    hm = [round(mid[0], 3), 1.05, round(mid[1], 3)]; W = [[0, 0.3], [round((s1 - s0) * 0.3, 2), 1], [s1 - s0 + 5, 1]]
+                    self.add(s0, s1, "closeup", [self.char(o, "idle", bt.get("react") or ex_b, face_to=who, reach={"arm": "right", "at": hm, "w": W}),
+                                                 self.char(who, "idle", expr or ex_a, face_to=o, reach={"arm": "right", "at": hm, "w": W})], focus=1, camera="zoom_in",
+                             cam_pos=[round(hm[0] + px * 0.75, 3), round(hm[1] + 0.22, 3), round(hm[2] + pz * 0.75, 3)], cam_look=hm, cam_fov=38, near_cull=0.3, fx=["flash", "sparkle"])
+                else:   # réactions, chacun son tour
+                    r = o if i % 2 == 1 else who
+                    self.add(s0, s1, "closeup" if i % 2 else "medium", [self.char(r, "smile" if r == o else "idle", (bt.get("react") or ex_b) if r == o else (expr or ex_a), face_to=who if r == o else o)], focus=0)
+            return
+
         if do.startswith("transform:"):   # 13/12 le perso se transforme en un autre rôle (âge qui change à minuit) : il rétrécit dans un éclair, puis l'autre est à sa place
             new = do.split(":", 1)[1]; segs = self.split(a, b)
             if len(segs) == 1 and b - a >= 2 * MIN_SHOT:
@@ -740,8 +798,11 @@ class Stage:
                 continue
             if i % 2 == 1 and listeners:   # réaction de celui qui écoute
                 L = listeners[(i // 2) % len(listeners)]
+                react = react or REACT_TO.get(expr or "", None)   # 14/12 sans consigne : il réagit à l'émotion de celui qui parle (pas un visage neutre)
                 ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(LISTEN_STAND[:5] if self.tall(L) > 1.05 else LISTEN_STAND))
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
+                if react and s1 - s0 >= 1.2:   # 14/12 TOI : la réaction ARRIVE pendant le plan (visage calme, puis il encaisse)
+                    cs[0]["faces"] = [[0, "neutral" if react not in ("neutral", "calm") else "think"], [round((s1 - s0) * 0.35, 2), react]]
                 if self.seated.get(L):   # 4 angles qui tournent : 3/4, ras de la table, 3/4 opposé, profil depuis l'allée
                     kind = ["group", "desk", "three_left", "group", "profile"][self.n_tight % 5]   # (plongée de dos essayée : carte vue de dos, mains cachées → écartée)
                     if kind == "profile":
@@ -799,6 +860,10 @@ class Stage:
             for k in ("cam_pos", "cam_look", "cam_fov", "cam_head", "near_cull"):
                 b.pop(k, None)
             b.update(self.cam_for(fb, nf, cb))
+            if nf == "over_shoulder":
+                for c in cb:
+                    if c["role"] == fb.get("face_to") and not self.seated.get(c["role"]):
+                        c["back"] = True
         if (self.spec or {}).get("film"):
             self.film_cameras()
         for (ta, tb, tw, to) in getattr(self, "_trans", []):
@@ -835,15 +900,19 @@ def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
         end_all = max(s["end"] for s in shots)
         for s in shots:
             for c in s.get("chars") or []:
-                ev = [e for e in labs if e[1] == c["role"] and e[0] < s["end"] - 0.05]
-                if not ev or ev[-1][2].get("off"):
+                ev = [e for e in labs if e[1] == c["role"] and e[0] < s["end"] - 0.05 and not e[2].get("off")]
+                if not ev:
                     continue
                 t0, _, L = ev[-1]
                 t1 = next((e[0] for e in labs if e[1] == c["role"] and e[0] > t0 and e[2].get("off")), end_all)
+                if t1 <= s["start"] + 0.05:   # déjà effacé avant ce plan
+                    continue
                 lab = {k: L[k] for k in ("icon", "text", "hours", "scale") if k in L}
                 lab.update(t0=round(t0, 3), t1=round(t1, 3))
                 if t0 >= s["start"] - 0.01:
                     lab["at"] = round(t0 - s["start"], 2)
+                if t1 < s["end"] - 0.05 and t1 < end_all:   # 14/12 le talent S'EFFACE pendant ce plan (l'étiquette se désagrège)
+                    lab["off_at"] = round(max(0.0, t1 - s["start"]), 2)
                 c["label"] = lab
     for sc in scene.get("scenes") or [scene]:   # 14/12 (Shorts) ambiance / effets demandés par une réplique : appliqués aux plans qu'elle couvre
         for bt in sc.get("beats") or []:
