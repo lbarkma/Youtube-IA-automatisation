@@ -79,6 +79,7 @@ const FACES = {
   calm: { lid: 0.38, brow: [3, -2], mouth: 'none', lookDown: true },               // paupières lourdes, regard baissé
   content: { lid: 1, happy: true, brow: [-3, -3], mouth: 'smile' },             // yeux fermés heureux, petit sourire
   sly: { lid: 0.42, brow: [2, -4], mouth: 'smile', lookDown: true },
+  suspicious: { lid: 0.62, slant: -0.5, brow: [8, -2], mouth: 'flat' },   // 14/12 yeux plissés, méfiant (manque relevé par le réalisateur)
 };
 
 function eyeTOI(g, x, y, side, F, lid, look, headCol) {
@@ -217,6 +218,10 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   g.fillStyle = shade; g.beginPath(); g.ellipse(side * 14 * k, 14 * k, 18 * k, 20 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();
   shape(g, c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2), null, 6);
   if (fist) for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
+  if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
+    const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
+    if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
+      g.drawImage(sp.img, -u / 2, -u * 0.62, u, u); g.restore(); } }
   if (held === 'pen') {   // stylo tenu (TOI : stylo rose, pointe dorée)
     g.save(); g.translate(0, 10 * k); g.rotate(-side * 1.15); shape(g, c => rrect(c, -5 * k, -62 * k, 5 * k, 40 * k, 4 * k), '#f08ab0', 4);
     shape(g, c => { c.moveTo(-5 * k, 40 * k); c.lineTo(5 * k, 40 * k); c.lineTo(0, 54 * k); c.closePath(); }, '#e8b84a', 4); g.restore(); }
@@ -466,6 +471,9 @@ export function drawTOI(g, o, x, P, opts) {
     shape(g, c => { c.moveTo(H.cx - rxH * 0.97, y1 + 6); c.quadraticCurveTo(H.cx, y1 + 22, H.cx + rxH * 0.97, y1 + 6); c.lineTo(H.cx + rxH * 0.9, y0); c.quadraticCurveTo(H.cx, y0 + 16, H.cx - rxH * 0.9, y0); c.closePath(); }, x.headband, 6);
     ell(g, H.cx + rxH * 0.95, (y0 + y1) / 2 + 6, 16, 14, x.headband, 5); shape(g, c => { c.moveTo(H.cx + rxH * 0.98, (y0 + y1) / 2); c.lineTo(H.cx + rxH * 1.3, y0 - 20); c.lineTo(H.cx + rxH * 1.24, y1 + 10); c.closePath(); }, x.headband, 5); }
   if (F.sweat || P.expr === 'nervous') shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);
+  if (P.notes) for (let i = 0; i < 2; i++) { const k = (t * 0.6 + i * 0.5) % 1, nx = H.cx + rxH * (0.6 + 0.3 * i) + Math.sin((t + i) * 3) * 12, ny = hc - ryH * 0.9 - k * 90;   // 14/12 notes de musique (fredonne / joue)
+    g.globalAlpha = 1 - k; g.fillStyle = INK; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.ellipse(nx, ny, 11, 8, -0.4, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(nx + 9, ny - 2); g.lineTo(nx + 9, ny - 42); g.lineTo(nx + 24, ny - 32); g.stroke(); g.globalAlpha = 1; }
   if (P.sleep) { g.fillStyle = INK; g.font = 'bold 46px sans-serif'; const k = (t * 0.7) % 1; g.globalAlpha = 1 - k; g.fillText('z', H.cx + rxH * 0.7 + k * 30, hc - ryH * 0.9 - k * 60); g.globalAlpha = 1; }
   if (P.tears) for (const s of [-1, 1]) { const ex2 = fx + s * 34; stroke(g, [[ex2, ey + 18], [ex2 + s * 3, ey + 70 + 8 * Math.sin(t * 6 + s)]], 9, '#7cc8ff'); }
   if (x.bruise) ell(g, fx - 34, ey + 4, 26, 24, 'rgba(120,50,170,0.35)', 0);

@@ -138,7 +138,9 @@ TALK_SIT = ["sit_talk", "talk", "fid_tap", "shrug", "fid_pen", "fid_chin"]
 REACT_SIT = {"shock": "shock", "laugh": "laugh", "sad": "sad", "angry": "angry", "scared": "scared", "smug": "fidget", "content": "fidget", "nervous": "nervous"}
 NARR_STAND = ["idle", "hips", "arms_crossed", "clasp", "fid_phone", "fid_strings", "fid_rub", "look_around", "think", "palms_low", "idle"]
 PEN_ACTS = {"hold_pen": "palms_low", "pen_hip": "hips", "fid_pen": "fid_rub", "pen_coin": "hips", "pen_chest": "arms_crossed", "pen_l": "idle"}   # 13/12 hors de la classe
-EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap", "climb", "ear_tug", "shrink"}
+EMOTION_ACTIONS = {"shock", "laugh", "cry", "angry", "scared", "think", "facepalm", "celebrate", "nervous", "sad", "tremble", "panic", "cower", "shrug", "point", "wave", "phone", "read", "doze", "clap", "climb", "ear_tug", "shrink",
+                   "scratch_head", "thumbs_up", "raise_hand", "hand_out", "look_hand", "piano", "guitar", "chop", "throw_up", "wipe_apron", "film", "hum", "bise", "elbow", "head_down", "hand_mouth", "point_self", "rub_hands", "cheeks", "peace", "fan", "stretch", "salute", "hands_up", "count", "beckon",
+                   "facepalm", "cheer", "jump", "hug", "eat", "drink", "devour", "fist", "arms_crossed", "back_away", "hips", "dance"}
 
 
 def _d(a, b):
@@ -221,7 +223,7 @@ class Stage:
             return (tx, tz + self.G.get("stand_dz", 0.95))   # devant sa table, face à lui (comme TOI : la prof devant le bureau de l'élève)
         mx, mz = self.pos[mover]
         d = _d((mx, mz), (tx, tz)) or 1.0
-        k = 0.75 / d
+        k = 0.95 / d   # 14/12 0,75 m : les deux persos se chevauchaient à l'écran
         return (tx + (mx - tx) * k, tz + (mz - tz) * k)
 
     def walk(self, role: str, dest, t0: float):
@@ -316,7 +318,7 @@ class Stage:
         if self.set_key == "cafeteria_real" and z > 3.4:
             dz = -dz   # en face, de l'autre côté de la table
         if not self.seated.get(on):
-            ty = 0.76
+            ty = 0.76 if self.set_key in self.DESK else 0.01   # 14/12 debout sans table dans ce lieu : l'objet tombe / se renverse PAR TERRE (il flottait à 76 cm)
         px, pz = round(x + (0.08 if dz > 0 else -0.08) + (0.2 if show["act"] == "spill" else 0), 3), round(z + dz, 3)
         if self.set_key == "cafeteria_real":
             # plateaux tous les 0,7 m (larges de 0,42) : on pose l'objet dans l'espace libre le plus proche, sinon il est caché par l'assiette
@@ -333,6 +335,21 @@ class Stage:
                  cam_pos=[round(px + (0.22 if pour else 0.2), 3), round(ty + (0.2 if pour else 0.4), 3), round(pz + sg * far, 3)],
                  cam_look=[round(px - 0.03 if pour else px - 0.02, 3), round(ty + (0.17 if pour else 0.005), 3), round(pz if pour else pz - sg * 0.02, 3)],
                  cam_fov=46 if pour else 42, near_cull=0.25)
+
+    SMALL = {"ring", "coin", "key", "pill", "earring", "watch", "badge", "usb", "student_card", "glove", "onion"}
+
+    def obj_insert(self, s0, s1, who, name):
+        x, z = self.pos.get(who, (0, 0)); dz, ty = self.DESK.get(self.set_key, (0.45, 0.76))
+        if not self.seated.get(who):   # debout (pas de table) : il le TEND vers nous, gros plan visage + main (jamais un objet qui flotte)
+            self.add(s0, s1, "medium", [self.char(who, "show_obj", None, hold={"right": name})], focus=0, camera="zoom_in")
+            return
+        sg = 1 if dz > 0 else -1
+        px, pz = round(x + 0.05, 3), round(z + sg * 0.35, 3)
+        d = 0.16 if name in self.SMALL else 0.42
+        self.add(s0, s1, "insert", [], camera="push_far" if (self.spec or {}).get("film") else "dolly",
+                 props3d=[{"kind": name, "pos": [px, ty, pz], "rotY": 0.4}],
+                 cam_pos=[round(px + d * 0.35, 3), round(ty + d * 0.55, 3), round(pz + sg * d, 3)],
+                 cam_look=[px, round(ty + (0.01 if name in self.SMALL else 0.06), 3), pz], cam_fov=40, near_cull=0.2, **({"fx": ["sparkle"]} if name in self.SMALL else {}))
 
     FILM_MOVES = ["orbit_left", "truck_right", "dolly", "push_far", "orbit_right", "truck_left", "dolly", "orbit_left", "push_far", "truck_right"]
 
@@ -448,7 +465,7 @@ class Stage:
             ox, oz = self.pos[other]; px, pz = -dz, dx
             cands = []
             for sd in (1, -1):   # 13/12 lieu étroit (couloir) : les murs rognent le recul → on cherche une place à au moins 1,1 m de celui qui écoute, tête hors de l'axe
-                for back in (2.0, 1.6, 1.2, 0.8):
+                for back in (2.4, 2.0, 1.6, 1.2, 0.8):
                     for side in (1.0, 1.4, 1.8):
                         cx = min(max(ox + dx * back + px * sd * side, bd[0]), bd[1]); cz = min(max(oz + dz * back + pz * sd * side, bd[2]), bd[3])
                         ux, uz = x - cx, z - cz; L = math.hypot(ux, uz) or 1; ux, uz = ux / L, uz / L
@@ -456,8 +473,8 @@ class Stage:
                         lat = perp / max(0.3, along); dl = math.hypot(wx, wz)
                         if along <= 0.2:   # celui qui écoute doit être ENTRE la caméra et le sujet
                             continue
-                        cands.append((lat >= 0.33 and dl >= 1.1, min(dl, 1.6) - abs(lat - 0.45), cx, cz))
-            _, _, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
+                        cands.append((lat >= 0.5 and dl >= 1.4, lat >= 0.33 and dl >= 1.1, min(dl, 2.0) - abs(lat - 0.62), cx, cz))   # 14/12 TOI : l'épaule de celui qui écoute reste PETITE au bord du cadre (plus loin, plus décalée)
+            *_, cx, cz = max(cands) if cands else (0, 0, ox + dx, oz + dz)   # assez loin et décalé : l'épaule au bord du cadre, pas une tête géante qui cache l'autre
             return {"cam_pos": [round(cx, 3), hy + 0.05, round(cz, 3)], "cam_look": [x, hy - 0.1, z], "cam_fov": 42, "near_cull": 0.4}
         dist = {"medium": 1.6, "closeup": 1.3, "extreme": 0.95, "wide": self.G.get("wide_dist", 3.6)}.get(framing, 1.5)   # 12/12 plus serré, comme TOI (persos qui remplissent l'image)
         high = role in self.climb or self.y.get(role, 0) > 0.3
@@ -473,8 +490,12 @@ class Stage:
                 u = ((qx - cx) * sx + (qz - cz) * sz) / L2
                 if 0.05 < u < 0.92 and _d((cx + sx * u, cz + sz * u), (qx, qz)) < 0.45: return True
                 if 1.0 <= u < 2.6 and _d((cx + sx * u, cz + sz * u), (qx, qz)) < 0.32 * u: return True   # 13/12 juste DERRIÈRE le sujet : les deux têtes se chevaucheraient
+                dq, ds = _d((qx, qz), (cx, cz)), math.sqrt(L2)   # 14/12 test d'ANGLE : un perso plus près de la caméra paraît plus large (dos qui cache l'autre en plan large)
+                if 0.3 < dq < ds:
+                    sep = abs(math.atan2(math.sin(math.atan2(qz - cz, qx - cx) - math.atan2(sz, sx)), math.cos(math.atan2(qz - cz, qx - cx) - math.atan2(sz, sx))))
+                    if sep < math.atan(0.5 * self.tall(r2) / dq) + math.atan(0.35 / ds): return True
             return False
-        for ang in ((15, -15, 30, -30, 45, -45) if high else (35, -35, 50, -50, 20, -20, 70, -70)):
+        for ang in ((15, -15, 30, -30, 45, -45) if high else (35, -35, 50, -50, 20, -20, 70, -70, 90, -90, 110, -110)):
             r = math.radians(ang); vx, vz = dx * math.cos(r) - dz * math.sin(r), dx * math.sin(r) + dz * math.cos(r)
             cx = min(max(x + vx * dist, bd[0]), bd[1]); cz = min(max(z + vz * dist, bd[2]), bd[3])
             got = _d((cx, cz), (x, z)) - (5 if hidden(cx, cz) else 0)
@@ -485,7 +506,7 @@ class Stage:
         d_real = _d((cx, cz), (x, z))
         if framing in ("medium", "closeup") and d_real < dist * 0.8:   # caméra bloquée par un mur : on recule le regard vers le haut de la tête
             ly += 0.08
-        return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z],
+        return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z], **({"cam_head": round(hy, 3)} if framing in ("medium", "closeup", "extreme") else {}),
                 "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30, "wide": 48}.get(framing, 42), "near_cull": 0.8}
 
     def kid(self, role):
@@ -694,6 +715,8 @@ class Stage:
                     self.add(s0, s1, "insert", [], camera="static", insert2d="schema", insert_opts={"title": c.get("title"), "steps": c.get("steps", []), "color": c.get("color")})
                 elif isinstance(show, dict) and show.get("act"):   # 13/12 objet qui JOUE en gros plan sur la table (verser / déborder, renverser, tomber, vibrer)
                     self.act_insert(s0, s1, who, show)
+                elif isinstance(show, str) and show not in ("phone", "coin"):   # 14/12 objet montré : GROS PLAN de l'objet posé dans le vrai décor (un objet levé près du visage était invisible)
+                    self.obj_insert(s0, s1, who, show)
                 else:   # objet tenu, levé près du visage
                     obj = show if isinstance(show, str) else show.get("hold", "phone")
                     self.add(s0, s1, "closeup", [self.char(who, "phone" if obj == "phone" else "coin_look", expr, hold={"right": obj} if obj in ("phone", "coin") else {"left": None, "right": obj})], focus=0, camera="zoom_in")
@@ -764,6 +787,18 @@ class Stage:
                 continue
             nxt = self.rng.choice([x for x in pool if x != act])
             c["seq"] = [[0, act], [round(d * self.rng.uniform(0.42, 0.58), 2), nxt]]
+        for i in range(1, len(self.shots)):   # 14/12 jamais deux plans de suite du même perso avec le même cadrage et la même caméra (TOI change d'axe à chaque coupe)
+            a, b = self.shots[i - 1], self.shots[i]; ca, cb = a.get("chars") or [], b.get("chars") or []
+            if not ca or not cb or b.get("framing") not in ("closeup", "medium", "extreme") or a.get("framing") != b.get("framing") or a.get("cam_pos") != b.get("cam_pos"):
+                continue
+            fa, fb = ca[a.get("focus", 0)], cb[b.get("focus", 0)]
+            if fa["role"] != fb["role"] or fb["role"] not in self.pos or self.set_key == "classroom_real":
+                continue
+            nf = "over_shoulder" if fb.get("face_to") in self.pos and not self.seated.get(fb["role"]) else ("medium" if b["framing"] != "medium" else "closeup")
+            self._t = (b["start"], b["end"]); b["framing"] = nf
+            for k in ("cam_pos", "cam_look", "cam_fov", "cam_head", "near_cull"):
+                b.pop(k, None)
+            b.update(self.cam_for(fb, nf, cb))
         if (self.spec or {}).get("film"):
             self.film_cameras()
         for (ta, tb, tw, to) in getattr(self, "_trans", []):

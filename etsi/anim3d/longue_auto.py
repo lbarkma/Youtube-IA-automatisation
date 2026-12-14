@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -328,7 +329,17 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     out = Path(a.outdir)
     out.mkdir(parents=True, exist_ok=True)
-    build(json.loads(Path(a.script).read_text(encoding="utf-8")), out, a.dry_run)
+    script = json.loads(Path(a.script).read_text(encoding="utf-8"))
+    if script.get("realisateur", True) and not a.dry_run and os.environ.get("ANTHROPIC_API_KEY"):
+        # 14/12 étape RÉALISATEUR : Claude met en scène chaque réplique (gestes, objets, déplacements) avant les règles automatiques
+        from .realisateur import realise
+        rp = out / "script_realise.json"
+        if rp.exists():   # déjà fait (relance) : on garde la même mise en scène
+            script = json.loads(rp.read_text(encoding="utf-8"))
+        else:
+            script = realise(script)
+            rp.write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
+    build(script, out, a.dry_run)
     return 0
 
 

@@ -1,0 +1,1924 @@
+{
+ "title": "Et si tu pouvais COPIER n'importe quel TALENT en serrant une main ?",
+ "spec": {
+  "real": true,
+  "film": true,
+  "extras_badges": false,
+  "skin": "beige",
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.28,
+    "strings": "#e8f4e8"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#c8604a",
+    "inner": "#f4ece0",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#e8e8ee",
+    "girl": true,
+    "tall": 1.16,
+    "wrinkles": true,
+    "stoop": 8,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "bastien": {
+    "top": "hoodie",
+    "color": "#f2a72e",
+    "pants": "#3a5a9a",
+    "hair": "curly",
+    "hairColor": "#1a1410",
+    "tall": 1.3,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#1a1a22"
+   },
+   "ines": {
+    "top": "coat",
+    "color": "#d23a3a",
+    "pants": "#2a2f45",
+    "hair": "long",
+    "hairColor": "#2a1a12",
+    "girl": true,
+    "tall": 1.24,
+    "gloves": "#f2e6d0"
+   },
+   "marco": {
+    "top": "chef",
+    "color": "#f4f4f4",
+    "pants": "#2a2a2a",
+    "hair": "short",
+    "hairColor": "#3a3a3a",
+    "tall": 1.3,
+    "mustache": "#2a2a2a",
+    "acc": [
+     "toque"
+    ]
+   },
+   "facteur": {
+    "top": "jacket",
+    "color": "#2a5ab0",
+    "pants": "#2a3a6a",
+    "hair": "short",
+    "hairColor": "#5a3a22",
+    "tall": 1.27,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#f2c12e"
+   },
+   "paulo": {
+    "top": "jacket",
+    "color": "#1a1a22",
+    "pants": "#1a1a22",
+    "hair": "bald",
+    "tall": 1.34,
+    "beard": "rgba(40,30,30,0.7)"
+   },
+   "vidal": {
+    "top": "shirt",
+    "color": "#c8d8e8",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#c8c8ce",
+    "tall": 1.24,
+    "acc": [
+     "glasses"
+    ],
+    "wrinkles": true
+   },
+   "gus": {
+    "top": "jacket",
+    "color": "#6a4a2a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "tall": 1.2,
+    "wrinkles": true,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#3a2a1a"
+   },
+   "nathalie": {
+    "top": "dress",
+    "color": "#e8b02e",
+    "pants": "#e8b02e",
+    "hair": "bob",
+    "hairColor": "#e8c060",
+    "girl": true,
+    "tall": 1.27,
+    "earrings": true
+   },
+   "zephyr": {
+    "top": "jacket",
+    "color": "#4a1a6a",
+    "pants": "#1a1a22",
+    "hair": "slick",
+    "hairColor": "#141018",
+    "tall": 1.32,
+    "mustache": "#141018",
+    "acc": [
+     "tophat"
+    ]
+   },
+   "sacha": {
+    "top": "jersey",
+    "color": "#1a4ab0",
+    "pants": "#f4f4f4",
+    "hair": "short",
+    "hairColor": "#141018",
+    "tall": 1.32,
+    "skin": "brown"
+   },
+   "gardien": {
+    "top": "jersey",
+    "color": "#2ab04a",
+    "pants": "#1a1a22",
+    "hair": "spiky",
+    "hairColor": "#6a4a2a",
+    "tall": 1.3,
+    "gloves": "#f2c12e"
+   },
+   "dame": {
+    "top": "coat",
+    "color": "#6a8a4a",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#8a5a3a",
+    "girl": true,
+    "tall": 1.22
+   },
+   "etudiant": {
+    "top": "hoodie",
+    "color": "#6a3a8a",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#1a1410",
+    "tall": 1.28
+   },
+   "mamiebus": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "tall": 1.12,
+    "wrinkles": true,
+    "stoop": 10,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "lucas": {
+    "top": "tshirt",
+    "color": "#e04a2e",
+    "pants": "#2a2f45",
+    "hair": "curly",
+    "hairColor": "#c87a2a",
+    "tall": 1.3
+   },
+   "merelucas": {
+    "top": "cardigan",
+    "color": "#4a7a9a",
+    "pants": "#3a3a4a",
+    "hair": "ponytail",
+    "hairColor": "#a86a2a",
+    "girl": true,
+    "tall": 1.22
+   },
+   "journaliste": {
+    "top": "jacket",
+    "color": "#2a7ab0",
+    "pants": "#2a2f45",
+    "hair": "ponytail",
+    "hairColor": "#2a1a12",
+    "girl": true,
+    "tall": 1.26
+   },
+   "rose": {
+    "top": "coat",
+    "color": "#e0a0b8",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "girl": true,
+    "tall": 1.14,
+    "wrinkles": true,
+    "stoop": 8
+   }
+  }
+ },
+ "voices": {
+  "mamie": "V",
+  "bastien": "G",
+  "ines": "F",
+  "marco": "H",
+  "facteur": "H",
+  "paulo": "H",
+  "vidal": "H",
+  "gus": "t4fHUMAMZxaaV2inHOnb",
+  "nathalie": "FA",
+  "zephyr": "H",
+  "sacha": "G",
+  "gardien": "G",
+  "dame": "FA",
+  "etudiant": "G",
+  "mamiebus": "V",
+  "lucas": "G",
+  "merelucas": "FA",
+  "journaliste": "FA",
+  "rose": "V"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "facteur": "b",
+    "mamie": "counter"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[mysterious] Et si tu pouvais copier n'importe quel talent en serrant une main ? Il y a trois secondes, tu as serré la main du facteur.",
+     "on": "hero",
+     "label": {
+      "role": "hero",
+      "icon": "letter",
+      "text": "Facteur",
+      "hours": 24
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Et maintenant, tu connais l'adresse de 40 000 personnes. Par cœur.",
+     "on": "hero"
+    },
+    {
+     "who": "facteur",
+     "text": "Recommandé. Signez ici.",
+     "show": "letter"
+    },
+    {
+     "who": "hero",
+     "text": "Recommandé. Signez ici."
+    },
+    {
+     "who": "facteur",
+     "text": "Pourquoi tu parles comme moi ?"
+    },
+    {
+     "who": "hero",
+     "text": "Vous habitez 14 rue des Lilas. Deuxième étage. Et votre chat s'appelle Biscotte."
+    },
+    {
+     "who": "facteur",
+     "text": "[hesitant] … Je vais prendre une crêpe.",
+     "show": "pan"
+    }
+   ]
+  },
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Toi, tu as 19 ans, un sweat vert, et tu ne sais rien faire. En cuisine, tu as brûlé de l'eau.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Sauf les crêpes. Le saut de l'ange. Double tour. Mamie t'a appris à cinq ans.",
+     "on": "mamie",
+     "show": "pan"
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite."
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, c'est quoi ta bague ? Je dis « Recommandé, signez ici » toutes les deux minutes.",
+     "show": "ring"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu serres une main trois secondes. Tu as son talent pendant 24 heures. Un seul à la fois. Et ses manies avec."
+    },
+    {
+     "who": "hero",
+     "text": "Recommandé. Signez ici.",
+     "show": "letter"
+    },
+    {
+     "who": "mamie",
+     "text": "Voilà. Ça, c'est la manie."
+    },
+    {
+     "who": "hero",
+     "text": "Et pourquoi tu me la donnes ?"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu as 19 ans et tu crois que tu ne sais rien faire. Essaie un peu le talent des autres. Tu verras."
+    },
+    {
+     "who": "mamie",
+     "text": "Mais écoute bien. Il y avait deux bagues. Si tu serres la main de celui qui porte l'autre, elles s'éteignent. Pour toujours."
+    },
+    {
+     "who": "hero",
+     "text": "Et elle est où, l'autre ?"
+    },
+    {
+     "who": "mamie",
+     "text": "Je l'ai donnée à une amie. On s'est fâchées. Mange ta crêpe."
+    },
+    {
+     "who": "narr",
+     "text": "Sur le comptoir, la lettre du facteur. « Loyer impayé : 15 000 euros avant le 31 décembre. » Mamie la glisse sous le pot de sucre.",
+     "on": "mamie"
+    },
+    {
+     "who": "mamie",
+     "text": "C'est de la paperasse."
+    }
+   ]
+  },
+  {
+   "set": "resto_kitchen_real",
+   "cast": {
+    "hero": "a",
+    "marco": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "19 h 02. Ton petit boulot du soir : la plonge, chez le chef Marco.",
+     "on": "marco"
+    },
+    {
+     "who": "marco",
+     "text": "[excited] Le plongeur ! Bonsoir. Et lave-toi les mains, cette fois."
+    },
+    {
+     "who": "narr",
+     "text": "Il te serre la main. Trois secondes.",
+     "on": "hero",
+     "do": "handshake:marco",
+     "label": {
+      "role": "hero",
+      "icon": "chef",
+      "text": "Chef cuisinier",
+      "hours": 24
+     }
+    },
+    {
+     "who": "marco",
+     "text": "Qu'est-ce que tu fais à mon poste ?"
+    },
+    {
+     "who": "narr",
+     "text": "Un oignon en quatre secondes. Six poêles en l'air. Les crevettes retombent dans l'ordre.",
+     "on": "hero",
+     "show": "pan"
+    },
+    {
+     "who": "hero",
+     "text": "[shouting] SERVICE !"
+    },
+    {
+     "who": "marco",
+     "text": "[excited] C'est MON cri, ça ! Depuis quand tu sais cuisiner ?"
+    },
+    {
+     "who": "hero",
+     "text": "Depuis trois secondes, chef."
+    },
+    {
+     "who": "marco",
+     "text": "Demain, tu passes en cuisine. Moi, je vais m'asseoir."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, tu copierais le talent de qui ? Dis-le en commentaire. Attention : tu prends aussi ses manies.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "[shouting] SERVICE !"
+    },
+    {
+     "who": "marco",
+     "text": "Arrête de crier mon cri."
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "bastien": "b"
+   },
+   "lines": [
+    {
+     "who": "bastien",
+     "text": "Attends, je lance la vidéo. 212 abonnés, mec. Ils attendent.",
+     "show": "phone"
+    },
+    {
+     "who": "hero",
+     "text": "Ils attendent quoi ?"
+    },
+    {
+     "who": "bastien",
+     "text": "Que tu me serres la main. Allez.",
+     "label": {
+      "role": "hero",
+      "icon": "mouth",
+      "text": "Roter l'alphabet",
+      "hours": 24
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Talent copié : roter l'alphabet. Le chef ? Effacé.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "[shouting] A, B, C, D, E…"
+    },
+    {
+     "who": "bastien",
+     "text": "[shouting] Jusqu'à Z ! D'une traite ! Ça m'a pris quatre ans !"
+    },
+    {
+     "who": "hero",
+     "text": "Et si on se fait la bise ?"
+    },
+    {
+     "who": "narr",
+     "text": "Bastien te fait la bise. Rien. La bague veut une main. Pas une joue.",
+     "on": "bastien",
+     "show": "ring"
+    },
+    {
+     "who": "bastien",
+     "text": "Donc si quelqu'un te fait la bise, t'es foutu."
+    },
+    {
+     "who": "hero",
+     "text": "On est en France, Bastien. Tout le monde fait la bise."
+    },
+    {
+     "who": "bastien",
+     "text": "T'es foutu."
+    }
+   ]
+  },
+  {
+   "set": "schoolyard_real",
+   "cast": {
+    "hero": "a",
+    "bastien": "b",
+    "paulo": "gate",
+    "ines": "c"
+   },
+   "lines": [
+    {
+     "who": "paulo",
+     "text": "Carte étudiante."
+    },
+    {
+     "who": "hero",
+     "text": "Paulo, tu me vois tous les jours depuis septembre."
+    },
+    {
+     "who": "paulo",
+     "text": "Carte étudiante."
+    },
+    {
+     "who": "narr",
+     "text": "Paulo connaît les 12 000 visages de la fac. Il demande quand même.",
+     "on": "paulo"
+    },
+    {
+     "who": "narr",
+     "text": "Devant toi, une fille en manteau rouge. Des gants en laine. Inès, nouvelle en musique.",
+     "on": "ines"
+    },
+    {
+     "who": "narr",
+     "text": "Elle enlève un gant. Juste un. Elle serre la main d'une vieille dame. Trois secondes. Puis elle remet son gant.",
+     "on": "hero"
+    },
+    {
+     "who": "bastien",
+     "text": "C'est Mme Lemaire, sa prof de piano. Elle fait ça tous les matins."
+    },
+    {
+     "who": "hero",
+     "text": "[hesitant] Salut. Moi c'est…"
+    },
+    {
+     "who": "ines",
+     "text": "Je sais. Le gars au sweat vert. J'ai les mains froides."
+    },
+    {
+     "who": "narr",
+     "text": "Check du coude. Elle regarde ta bague. Longtemps. Puis elle part très vite.",
+     "on": "hero",
+     "expr": "suspicious",
+     "show": "ring",
+     "do": "elbow_bump"
+    },
+    {
+     "who": "bastien",
+     "text": "Elle t'a regardé la main. C'est bon signe ?"
+    },
+    {
+     "who": "hero",
+     "text": "Personne ne m'a jamais regardé la main."
+    }
+   ]
+  },
+  {
+   "set": "amphi_real",
+   "cast": {
+    "hero": "a",
+    "vidal": "board",
+    "ines": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Amphi de maths. M. Vidal calcule plus vite que sa calculatrice. Et il finit tout par « n'est-ce pas ».",
+     "on": "vidal"
+    },
+    {
+     "who": "narr",
+     "text": "À la pause, tu lui serres la main.",
+     "on": "hero",
+     "do": "handshake:vidal",
+     "label": {
+      "role": "hero",
+      "icon": "calc",
+      "text": "Calcul mental",
+      "hours": 24
+     }
+    },
+    {
+     "who": "vidal",
+     "text": "Quelqu'un sait combien font 47 fois 38 ?"
+    },
+    {
+     "who": "hero",
+     "text": "1 786, n'est-ce pas."
+    },
+    {
+     "who": "vidal",
+     "text": "[hesitant] … Et la racine carrée de 7 569 ?"
+    },
+    {
+     "who": "hero",
+     "text": "87, n'est-ce pas. Et votre calculatrice est à l'envers, n'est-ce pas."
+    },
+    {
+     "who": "narr",
+     "text": "Elle était à l'envers. 300 étudiants se retournent. Dont Inès.",
+     "on": "ines"
+    },
+    {
+     "who": "vidal",
+     "text": "Jeune homme, vous voulez mon poste ?"
+    },
+    {
+     "who": "hero",
+     "text": "Non merci, n'est-ce pas."
+    }
+   ]
+  },
+  {
+   "set": "cafeteria_real",
+   "cast": {
+    "hero": "a",
+    "bastien": "b"
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "Mamie a fermé à 14 h hier. Elle a toujours fermé à 22 h."
+    },
+    {
+     "who": "bastien",
+     "text": "Elle est fatiguée ?"
+    },
+    {
+     "who": "hero",
+     "text": "Elle doit 15 000 euros. À 6 euros la crêpe, ça fait 2 500 crêpes. Elle en vend 30 par jour. Il lui faut 83 jours, n'est-ce pas.",
+     "show": "pan"
+    },
+    {
+     "who": "bastien",
+     "text": "Et il lui en reste ?"
+    },
+    {
+     "who": "hero",
+     "text": "17."
+    },
+    {
+     "who": "bastien",
+     "text": "Regarde. « Le Grand Talent ». En direct à la télé. Finale samedi, 20 h. 50 000 euros."
+    },
+    {
+     "who": "hero",
+     "text": "Avec un talent copié ? C'est de la triche."
+    },
+    {
+     "who": "bastien",
+     "text": "C'est de la poignée de main."
+    },
+    {
+     "who": "narr",
+     "text": "Casting demain matin. Il te faut le bon talent. Et la bonne main.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "station_real",
+   "cast": {
+    "hero": "a",
+    "gus": "piano",
+    "bastien": "b",
+    "ines": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la gare, Monsieur Gus joue du piano depuis vingt ans. Il fredonne en même temps. Fort.",
+     "on": "gus"
+    },
+    {
+     "who": "hero",
+     "text": "Monsieur, je peux vous serrer la main ?"
+    },
+    {
+     "who": "gus",
+     "text": "Tant que tu ne me demandes pas d'argent, petit.",
+     "label": {
+      "role": "hero",
+      "icon": "piano",
+      "text": "Pianiste de gare",
+      "hours": 24
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Tes doigts partent tout seuls. Et tu fredonnes. Faux. Comme lui.",
+     "on": "hero"
+    },
+    {
+     "who": "bastien",
+     "text": "Attends, je lance la vidéo.",
+     "show": "phone"
+    },
+    {
+     "who": "narr",
+     "text": "Au premier morceau, trois voyageurs s'arrêtent. Au deuxième, quarante. Au troisième, le train pour Lyon part vide.",
+     "on": "hero"
+    },
+    {
+     "who": "gus",
+     "text": "Il joue comme moi. Mais en plus jeune."
+    },
+    {
+     "who": "narr",
+     "text": "Dans la foule, Inès ne filme pas. Elle fixe tes mains. Et elle remet son gant.",
+     "on": "ines",
+     "expr": "suspicious"
+    },
+    {
+     "who": "bastien",
+     "text": "[shouting] 300 000 vues ! « Le gars au sweat vert joue comme un dieu » ! J'ai 41 000 abonnés !"
+    }
+   ]
+  },
+  {
+   "set": "resto_kitchen_real",
+   "cast": {
+    "hero": "a",
+    "marco": "b"
+   },
+   "lines": [
+    {
+     "who": "marco",
+     "text": "[excited] Brigade ! Regardez bien le petit. Il a mon tablier."
+    },
+    {
+     "who": "narr",
+     "text": "Sauf que depuis hier, tu as serré trois mains. Le chef est parti depuis longtemps.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Tu prends un oignon. Tu fredonnes. Le premier oignon finit au plafond.",
+     "on": "hero"
+    },
+    {
+     "who": "marco",
+     "text": "Pourquoi tu chantes ?"
+    },
+    {
+     "who": "narr",
+     "text": "Le deuxième, dans la soupe de la table 4. Le troisième, dans le tablier de Marco.",
+     "on": "marco"
+    },
+    {
+     "who": "marco",
+     "text": "[shouting] SERVICE !"
+    },
+    {
+     "who": "hero",
+     "text": "[hesitant] Je… je peux vous jouer un petit air ?"
+    },
+    {
+     "who": "marco",
+     "text": "Retourne à la plonge."
+    }
+   ]
+  },
+  {
+   "set": "tv_stage_real",
+   "cast": {
+    "hero": "a",
+    "nathalie": "host",
+    "zephyr": "jury"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi, casting du Grand Talent. Tu as encore le piano. Pour 8 heures.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "À l'entrée, le vigile du studio te tend la main. Réflexe. Tu la serres.",
+     "on": "hero",
+     "do": "handshake:nathalie",
+     "label": {
+      "role": "hero",
+      "icon": "eye",
+      "text": "Vigile : mémoire des visages",
+      "hours": 24
+     }
+    },
+    {
+     "who": "hero",
+     "text": "Non, non, non, non."
+    },
+    {
+     "who": "nathalie",
+     "text": "[excited] Candidat suivant ! C'est quoi, ton talent ?"
+    },
+    {
+     "who": "hero",
+     "text": "Euh… Madame au troisième rang, vous étiez à la boulangerie de la gare le 2 mars."
+    },
+    {
+     "who": "hero",
+     "text": "Monsieur, au fond, vous avez perdu votre parapluie dans le bus 12."
+    },
+    {
+     "who": "narr",
+     "text": "Il l'a perdu dans le bus 12. Les 400 personnes du public applaudissent.",
+     "on": "hero"
+    },
+    {
+     "who": "zephyr",
+     "text": "Abracadabra. Qualifié."
+    },
+    {
+     "who": "hero",
+     "text": "Carte étudiante."
+    },
+    {
+     "who": "nathalie",
+     "text": "Pardon ?"
+    },
+    {
+     "who": "hero",
+     "text": "Rien. C'est une manie."
+    }
+   ]
+  },
+  {
+   "set": "schoolyard_real",
+   "cast": {
+    "hero": "a",
+    "journaliste": "b",
+    "bastien": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "11 h. Une équipe de télé locale t'attend devant la fac. Avec un micro. Et une main tendue.",
+     "on": "hero"
+    },
+    {
+     "who": "journaliste",
+     "text": "[excited] Bonjour ! Le pianiste de la gare, c'est vous ?"
+    },
+    {
+     "who": "narr",
+     "text": "Si tu ne la serres pas, tu passes pour un malpoli devant 80 000 téléspectateurs. Tu la serres.",
+     "on": "hero",
+     "label": {
+      "role": "hero",
+      "icon": "mic",
+      "text": "Journaliste",
+      "hours": 24
+     }
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Bonjour ! Le pianiste de la gare, c'est vous ?"
+    },
+    {
+     "who": "journaliste",
+     "text": "Non, c'est vous."
+    },
+    {
+     "who": "hero",
+     "text": "Et qu'est-ce que ça fait d'être vous ? Racontez-nous. On vous écoute."
+    },
+    {
+     "who": "journaliste",
+     "text": "[hesitant] Il… il m'interviewe."
+    },
+    {
+     "who": "bastien",
+     "text": "Attends, je lance la vidéo.",
+     "show": "phone"
+    },
+    {
+     "who": "hero",
+     "text": "Merci à vous. À vous les studios."
+    },
+    {
+     "who": "narr",
+     "text": "Le reportage passe au journal de 13 h.",
+     "on": "hero"
+    },
+    {
+     "who": "journaliste",
+     "text": "« Le jeune homme qui interviewe les journalistes. » Merci à vous. À vous les studios."
+    },
+    {
+     "who": "hero",
+     "text": "À vous les studios."
+    }
+   ]
+  },
+  {
+   "set": "hallway_real",
+   "cast": {
+    "hero": "hall_a",
+    "ines": "hall_b",
+    "etudiant": "c"
+   },
+   "lines": [
+    {
+     "who": "etudiant",
+     "text": "[shouting] C'est le gars du piano ! Serre-moi la main !",
+     "do": "handshake:etudiant"
+    },
+    {
+     "who": "narr",
+     "text": "Tout le monde veut te serrer la main. Et chaque main efface la précédente.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu fuis. Check du coude. Salut militaire. Bonjour avec le pied.",
+     "on": "hero",
+     "do": "elbow_bump"
+    },
+    {
+     "who": "ines",
+     "text": "Salut, sweat vert. Tu joues comme Monsieur Gus. Même le fredonnement."
+    },
+    {
+     "who": "hero",
+     "text": "C'est un style."
+    },
+    {
+     "who": "ines",
+     "text": "C'est son style."
+    },
+    {
+     "who": "hero",
+     "text": "Tu veux… on se serre la main ? Comme des gens normaux ?"
+    },
+    {
+     "who": "ines",
+     "text": "J'ai les mains froides."
+    },
+    {
+     "who": "narr",
+     "text": "Elle te tend son coude. La seule main que tu voudrais serrer, c'est la sienne. Et c'est la seule qu'on ne te tend jamais.",
+     "on": "hero"
+    },
+    {
+     "who": "etudiant",
+     "text": "[shouting] Moi aussi, j'ai les mains froides ! Serre-moi le coude !"
+    },
+    {
+     "who": "hero",
+     "text": "Non."
+    }
+   ]
+  },
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter",
+    "facteur": "table"
+   },
+   "lines": [
+    {
+     "who": "mamie",
+     "text": "Deux clients. Et l'un des deux, c'est le facteur."
+    },
+    {
+     "who": "facteur",
+     "text": "Recommandé. Signez ici.",
+     "show": "letter"
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite.",
+     "show": "pan"
+    },
+    {
+     "who": "narr",
+     "text": "Tu prends la poêle. Saut de l'ange. Double tour. Pile au centre.",
+     "on": "hero"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu vois. Ça, personne ne pourra te le copier."
+    },
+    {
+     "who": "hero",
+     "text": "Mamie. Toi, tu t'en es servie, de la bague ?",
+     "show": "ring"
+    },
+    {
+     "who": "mamie",
+     "text": "Une semaine danseuse. Une semaine couturière. Une semaine pilote d'avion, en 1968. J'ai eu très peur."
+    },
+    {
+     "who": "mamie",
+     "text": "Et puis j'ai arrêté. Ce que je sais vraiment faire, je l'ai appris toute seule. Les crêpes. Et toi."
+    },
+    {
+     "who": "hero",
+     "text": "Moi ?"
+    },
+    {
+     "who": "mamie",
+     "text": "T'élever, mon grand. Aucune bague ne copie ça."
+    },
+    {
+     "who": "narr",
+     "text": "Elle pousse la lettre un peu plus loin sous le pot de sucre.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "bastien": "b"
+   },
+   "lines": [
+    {
+     "who": "bastien",
+     "text": "Le plan. « MAINS À SERRER ». Pilote de chasse. Champion d'échecs. Chirurgien. Sacha Mendy, jeudi, au stade."
+    },
+    {
+     "who": "hero",
+     "text": "Et t'as écrit Beyoncé."
+    },
+    {
+     "who": "bastien",
+     "text": "[excited] On sait jamais. Une main par jour, une vidéo par jour. Dans une semaine, on est millionnaires !",
+     "show": "phone"
+    },
+    {
+     "who": "narr",
+     "text": "Il te serre la main pour fêter ça.",
+     "on": "hero",
+     "do": "handshake:bastien",
+     "label": {
+      "role": "hero",
+      "icon": "mouth",
+      "text": "Roter l'alphabet",
+      "hours": 24
+     }
+    },
+    {
+     "who": "bastien",
+     "text": "Oh non. Pardon."
+    },
+    {
+     "who": "hero",
+     "text": "Pardon."
+    },
+    {
+     "who": "narr",
+     "text": "Tu l'as roté. En entier.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "stadium_real",
+   "cast": {
+    "hero": "a",
+    "sacha": "b",
+    "bastien": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Au stade, Sacha Mendy, l'attaquant du club, signe des autographes.",
+     "on": "sacha"
+    },
+    {
+     "who": "hero",
+     "text": "Monsieur Mendy, je peux vous serrer la main ?"
+    },
+    {
+     "who": "sacha",
+     "text": "Avec plaisir, frère.",
+     "label": {
+      "role": "hero",
+      "icon": "ball",
+      "text": "Attaquant pro",
+      "hours": 24
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Talent copié : attaquant pro. Et sa célébration : l'avion.",
+     "on": "hero"
+    },
+    {
+     "who": "bastien",
+     "text": "Cet après-midi, match de la fac contre les ingénieurs. Tu joues."
+    },
+    {
+     "who": "hero",
+     "text": "Moi ? On me choisit après le sac de ballons."
+    },
+    {
+     "who": "sacha",
+     "text": "Plus maintenant, frère."
+    }
+   ]
+  },
+  {
+   "set": "stadium_real",
+   "cast": {
+    "hero": "a",
+    "gardien": "goal",
+    "bastien": "c",
+    "vidal": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quarante secondes. But. Du milieu de terrain. Tu fais l'avion. Jusqu'au parking.",
+     "on": "hero"
+    },
+    {
+     "who": "bastien",
+     "text": "[shouting] Deuxième ! Troisième ! Attends, je lance la vidéo !",
+     "show": "phone"
+    },
+    {
+     "who": "narr",
+     "text": "Au septième but, le gardien vient te voir.",
+     "on": "hero"
+    },
+    {
+     "who": "gardien",
+     "text": "Tu me signes mon gant ?"
+    },
+    {
+     "who": "bastien",
+     "text": "[shouting] Deux millions de vues ! Deux millions !"
+    },
+    {
+     "who": "narr",
+     "text": "Le talent de Sacha te fait marquer. Sa manie te fait courir. Partout.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Le soir, en cours de rattrapage, M. Vidal te pose une question. Tu te lèves. Et tu fais l'avion jusqu'au tableau.",
+     "on": "hero"
+    },
+    {
+     "who": "vidal",
+     "text": "C'est une réponse, ça, n'est-ce pas ?"
+    }
+   ]
+  },
+  {
+   "set": "station_real",
+   "cast": {
+    "hero": "a",
+    "ines": "piano"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi soir. Quelqu'un joue au piano de la gare. Mieux que Gus. Avec des gants. Inès.",
+     "on": "ines"
+    },
+    {
+     "who": "ines",
+     "text": "Tu t'assois ? On joue à quatre mains."
+    },
+    {
+     "who": "hero",
+     "text": "Ce soir, je sais seulement faire l'avion."
+    },
+    {
+     "who": "ines",
+     "text": "Alors trois notes. Juste trois. Do, mi, sol."
+    },
+    {
+     "who": "narr",
+     "text": "Tu les joues avec un doigt. Mal.",
+     "on": "hero"
+    },
+    {
+     "who": "ines",
+     "text": "Tu sais ce que ça fait, de savoir faire un truc qu'on n'a jamais appris ?"
+    },
+    {
+     "who": "hero",
+     "text": "C'est cool ?"
+    },
+    {
+     "who": "ines",
+     "text": "Non. On se sent voleur."
+    },
+    {
+     "who": "narr",
+     "text": "Do, mi, sol. Tu les rates encore. Elle ne se moque pas. Elle attend.",
+     "on": "hero"
+    },
+    {
+     "who": "ines",
+     "text": "Mon train. Salut, sweat vert."
+    },
+    {
+     "who": "narr",
+     "text": "Check du coude. Plus doux que d'habitude.",
+     "on": "hero",
+     "do": "elbow_bump"
+    }
+   ]
+  },
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter",
+    "bastien": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi, 8 h. Tu passes avant la fac. La crêperie est fermée. Mamie est assise, toute seule, devant la photo de Rose.",
+     "on": "mamie",
+     "show": "pan"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, c'est qui, Rose ?"
+    },
+    {
+     "who": "mamie",
+     "text": "Ma meilleure amie. Pendant vingt ans. Et puis une dispute idiote. Soixante ans de silence."
+    },
+    {
+     "who": "hero",
+     "text": "Tu lui as donné l'autre bague ?",
+     "show": "ring"
+    },
+    {
+     "who": "mamie",
+     "text": "Le jour de ses vingt ans. Avant la dispute. On ne reprend pas un cadeau."
+    },
+    {
+     "who": "narr",
+     "text": "Elle décroche la vieille poêle du mur. La toute première de la crêperie. 1971.",
+     "on": "hero"
+    },
+    {
+     "who": "mamie",
+     "text": "Tiens. Pour demain. Ça porte bonheur. Plus que les bagues."
+    },
+    {
+     "who": "bastien",
+     "text": "On peut serrer la main de la poêle ?"
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite, Bastien."
+    }
+   ]
+  },
+  {
+   "set": "bus_real",
+   "cast": {
+    "hero": "aisle_b",
+    "dame": "seat_l",
+    "etudiant": "seat_r",
+    "mamiebus": "c",
+    "bastien": "a"
+   },
+   "lines": [
+    {
+     "who": "dame",
+     "text": "[excited] C'est le gars de l'avion ! Vous pouvez signer mon ticket ? C'est pour mon petit-fils."
+    },
+    {
+     "who": "etudiant",
+     "text": "[shouting] Fais l'avion ! Fais l'avion !"
+    },
+    {
+     "who": "narr",
+     "text": "Sauf que Sacha a expiré à 10 h. Tu n'as plus rien. Tu es redevenu toi.",
+     "on": "hero"
+    },
+    {
+     "who": "mamiebus",
+     "text": "Serrez-moi la main, jeune homme. Ça porte bonheur.",
+     "label": {
+      "role": "hero",
+      "icon": "yarn",
+      "text": "Tricot",
+      "hours": 24
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Au terminus, tu as tricoté une écharpe verte d'un mètre vingt. Assortie au sweat.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Vous avez bien mangé, monsieur ? Vous êtes tout pâle.",
+     "expr": "shock"
+    },
+    {
+     "who": "bastien",
+     "text": "« Le gars de l'avion tricote dans le bus » : quatre millions de vues. Ta meilleure vidéo. Avec ton pire talent.",
+     "show": "phone"
+    }
+   ]
+  },
+  {
+   "set": "tv_backstage_real",
+   "cast": {
+    "hero": "a",
+    "lucas": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Demi-finale en direct. Ton talent du moment : le tricot. Il en faut un autre. Vite.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Dans les coulisses, Lucas, 22 ans, s'échauffe avec cinq massues. Il siffle avant chaque lancer.",
+     "on": "lucas",
+     "show": "club"
+    },
+    {
+     "who": "lucas",
+     "text": "Ça fait dix ans que je prépare ce numéro. Bonne chance, mec."
+    },
+    {
+     "who": "narr",
+     "text": "Il te tend la main. Tu sais ce qui va se passer. Tu la serres quand même.",
+     "on": "hero",
+     "do": "handshake:lucas",
+     "label": {
+      "role": "hero",
+      "icon": "club",
+      "text": "Jongleur (Lucas)",
+      "hours": 24
+     }
+    },
+    {
+     "who": "lucas",
+     "text": "Tu siffles, toi aussi, avant de monter sur scène ?"
+    },
+    {
+     "who": "hero",
+     "text": "[hesitant] Euh… depuis trois secondes."
+    }
+   ]
+  },
+  {
+   "set": "tv_stage_real",
+   "cast": {
+    "hero": "a",
+    "nathalie": "host",
+    "zephyr": "jury"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu passes juste avant lui. Cinq massues. Six. Sept. En sifflant.",
+     "on": "hero",
+     "show": "club"
+    },
+    {
+     "who": "nathalie",
+     "text": "[excited] C'est… c'est le numéro de Lucas !"
+    },
+    {
+     "who": "zephyr",
+     "text": "Abracadabra. Mais en mieux. Toi, finale. Lucas, éliminé."
+    },
+    {
+     "who": "narr",
+     "text": "Dans le public, une fille en manteau rouge ne tape pas dans ses mains. Inès.",
+     "on": "hero"
+    },
+    {
+     "who": "zephyr",
+     "text": "Et pourquoi tu siffles, petit ?"
+    },
+    {
+     "who": "hero",
+     "text": "[hesitant] C'est… c'est une manie de famille."
+    }
+   ]
+  },
+  {
+   "set": "tv_backstage_real",
+   "cast": {
+    "lucas": "a",
+    "merelucas": "b",
+    "hero": "c",
+    "ines": "d"
+   },
+   "lines": [
+    {
+     "who": "lucas",
+     "text": "Dix ans, maman. Tous les jours. Et un gars me bat avec mon propre numéro."
+    },
+    {
+     "who": "merelucas",
+     "text": "Tu recommenceras l'an prochain, mon chéri."
+    },
+    {
+     "who": "lucas",
+     "text": "Je recommence tous les ans."
+    },
+    {
+     "who": "narr",
+     "text": "Il ne t'en veut pas. Il ne sait pas. Il répare une massue cassée avec du scotch. Comme tous les soirs.",
+     "on": "hero",
+     "show": "club"
+    },
+    {
+     "who": "ines",
+     "text": "Tu as copié dix ans en trois secondes."
+    },
+    {
+     "who": "hero",
+     "text": "Je voulais juste sauver la crêperie.",
+     "show": "pan"
+    },
+    {
+     "who": "ines",
+     "text": "Je sais. Moi aussi, je sais ce que c'est."
+    },
+    {
+     "who": "narr",
+     "text": "Elle enlève un gant. Puis elle le remet. Et elle s'en va.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "cast": {
+    "hero": "room_mid",
+    "bastien": "b",
+    "mamie": "a"
+   },
+   "lines": [
+    {
+     "who": "bastien",
+     "text": "900 000 abonnés. Demain, dans la loge, tu serres la main du Grand Zéphyr. Magie. Tu gagnes. Fin.",
+     "show": "phone"
+    },
+    {
+     "who": "narr",
+     "text": "Ton téléphone vibre. Mamie.",
+     "on": "hero"
+    },
+    {
+     "who": "mamie",
+     "text": "Ne t'inquiète pas pour la crêperie. Je regarderai l'émission. Tu es beau à la télé.",
+     "show": "pan"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, et les 15 000 euros ?"
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite. Dors."
+    },
+    {
+     "who": "narr",
+     "text": "Sur ton bureau : la bague. Et la vieille poêle de Mamie. Tu sais laquelle des deux est à toi.",
+     "on": "mamie",
+     "show": "ring"
+    },
+    {
+     "who": "bastien",
+     "text": "Tu regardes la poêle, là. Pourquoi tu regardes la poêle ?"
+    }
+   ]
+  },
+  {
+   "set": "station_real",
+   "cast": {
+    "hero": "a",
+    "gus": "piano"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, 14 h. Six heures avant la finale. Tu n'as aucun talent. Et tu ne veux plus en copier.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Monsieur Gus. Vous pouvez m'apprendre trois notes ? Pour de vrai. Sans serrer la main."
+    },
+    {
+     "who": "gus",
+     "text": "Pour de vrai ? Ça prend du temps, pour de vrai."
+    },
+    {
+     "who": "hero",
+     "text": "J'ai six heures."
+    },
+    {
+     "who": "gus",
+     "text": "Do. Mi. Sol. Le pouce, le majeur, le petit doigt."
+    },
+    {
+     "who": "narr",
+     "text": "Première fois : tu tapes le pupitre. Dixième fois : do, mi… si. Cinquantième fois : do, mi, sol. Presque.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Deux heures plus tard, les trois notes sortent. Propres. Lentes. Les tiennes.",
+     "on": "hero"
+    },
+    {
+     "who": "gus",
+     "text": "Voilà. Ça, personne ne pourra te le copier."
+    },
+    {
+     "who": "hero",
+     "text": "C'est ce que dit ma mamie."
+    },
+    {
+     "who": "gus",
+     "text": "Ta mamie, elle a raison. Et toi, tu fredonnes faux."
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Ça, c'était votre manie !"
+    },
+    {
+     "who": "gus",
+     "text": "Non, petit. Ça, c'est toi."
+    }
+   ]
+  },
+  {
+   "set": "tv_backstage_real",
+   "cast": {
+    "hero": "a",
+    "zephyr": "b",
+    "bastien": "c"
+   },
+   "lines": [
+    {
+     "who": "zephyr",
+     "text": "Abracadabra. Bonne chance, petit."
+    },
+    {
+     "who": "narr",
+     "text": "Il te tend la main. La bague brille.",
+     "on": "hero",
+     "show": "ring",
+     "do": "handshake:zephyr"
+    },
+    {
+     "who": "narr",
+     "text": "Tu mets tes mains dans tes poches.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Merci, monsieur. Je vais me débrouiller."
+    },
+    {
+     "who": "zephyr",
+     "text": "[hesitant] Abracadabra… ?"
+    },
+    {
+     "who": "bastien",
+     "text": "[excited] Non. Non, non, non !"
+    },
+    {
+     "who": "narr",
+     "text": "Bastien se tape la tête contre le mur. Doucement. Trois fois.",
+     "on": "bastien"
+    }
+   ]
+  },
+  {
+   "set": "tv_stage_real",
+   "cast": {
+    "hero": "a",
+    "nathalie": "host",
+    "zephyr": "jury"
+   },
+   "lines": [
+    {
+     "who": "nathalie",
+     "text": "[excited] Trois millions de téléspectateurs ! Notre dernier finaliste. C'est quoi, ton talent ?"
+    },
+    {
+     "who": "narr",
+     "text": "Tu sors de ton sac la vieille poêle de Mamie. Un réchaud. Une bouteille de pâte. Le public rit.",
+     "on": "hero",
+     "expr": "laugh",
+     "show": "pan"
+    },
+    {
+     "who": "hero",
+     "text": "Cette semaine, j'ai menti. Le piano, c'était Monsieur Gus. Le foot, c'était Sacha Mendy."
+    },
+    {
+     "who": "hero",
+     "text": "Et hier, le jonglage… c'était Lucas. Son numéro. Ses dix ans."
+    },
+    {
+     "who": "narr",
+     "text": "Trois millions de personnes. En silence.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Moi, je sais faire une seule chose. C'est ma mamie qui me l'a apprise. À cinq ans."
+    },
+    {
+     "who": "narr",
+     "text": "Saut de l'ange. Double tour. La crêpe monte jusqu'aux projecteurs. Pile au centre.",
+     "on": "hero"
+    },
+    {
+     "who": "nathalie",
+     "text": "[excited] Encore !"
+    },
+    {
+     "who": "narr",
+     "text": "Une. Deux. Dix. Le public tape dans ses mains, en rythme.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "La crêperie de ma mamie s'appelle Chez Odette. Elle va fermer. Si vous passez, dites-lui que c'est moi qui vous envoie."
+    },
+    {
+     "who": "hero",
+     "text": "Et ma place en finale, je la rends à Lucas."
+    }
+   ]
+  },
+  {
+   "set": "tv_stage_real",
+   "cast": {
+    "lucas": "a",
+    "hero": "b",
+    "nathalie": "host",
+    "zephyr": "jury",
+    "bastien": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lucas revient. Avec ses massues. Et son scotch.",
+     "on": "lucas",
+     "show": "club"
+    },
+    {
+     "who": "narr",
+     "text": "Il siffle. Sept massues. Huit. Toi, tu n'avais jamais réussi la huitième.",
+     "on": "hero"
+    },
+    {
+     "who": "nathalie",
+     "text": "[excited] Le gagnant du Grand Talent… Lucas !"
+    },
+    {
+     "who": "lucas",
+     "text": "Toi, t'es complètement fou."
+    },
+    {
+     "who": "zephyr",
+     "text": "Abracadabra. Il est fou. Mais j'achète une crêpe.",
+     "show": "pan"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne gagnes pas les 50 000 euros. Dans le public, une fille en manteau rouge applaudit. Sans ses gants.",
+     "on": "hero",
+     "expr": "laugh"
+    },
+    {
+     "who": "bastien",
+     "text": "Tu viens de rendre 50 000 euros en direct. Devant trois millions de personnes."
+    },
+    {
+     "who": "hero",
+     "text": "Oui."
+    },
+    {
+     "who": "bastien",
+     "text": "C'est la meilleure vidéo de ma vie.",
+     "show": "phone"
+    }
+   ]
+  },
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter",
+    "gus": "c",
+    "sacha": "d",
+    "paulo": "far"
+   },
+   "lines": [
+    {
+     "who": "mamie",
+     "text": "Mon grand. Il y a du monde dehors."
+    },
+    {
+     "who": "narr",
+     "text": "600 personnes. La file fait le tour du pâté de maisons. Monsieur Gus. Sacha, en casquette. Lucas et sa mère. Et Paulo.",
+     "on": "gus"
+    },
+    {
+     "who": "paulo",
+     "text": "Carte étudiante."
+    },
+    {
+     "who": "hero",
+     "text": "[hesitant] Paulo… tu viens de faire une blague ?"
+    },
+    {
+     "who": "paulo",
+     "text": "Une crêpe au sucre.",
+     "show": "pan"
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite."
+    },
+    {
+     "who": "narr",
+     "text": "Monsieur Gus fredonne dans la file. Sacha fait l'avion pour les enfants. Lucas jongle avec des crêpes.",
+     "on": "gus",
+     "do": "airplane"
+    },
+    {
+     "who": "narr",
+     "text": "À midi : 1 400 crêpes. Le soir, la vidéo de la file : 6 millions de vues. En deux semaines, les 15 000 euros sont payés.",
+     "on": "hero",
+     "show": "phone"
+    },
+    {
+     "who": "narr",
+     "text": "Mamie sort la lettre de sous le pot de sucre. Et elle en fait une crêpe. Enfin, elle la jette dans la poêle.",
+     "on": "mamie",
+     "show": "letter"
+    },
+    {
+     "who": "mamie",
+     "text": "Paperasse."
+    }
+   ]
+  },
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "ines": "b",
+    "rose": "c",
+    "mamie": "counter"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "La dernière cliente entre. Inès. Avec une vieille dame au bras.",
+     "on": "ines"
+    },
+    {
+     "who": "mamie",
+     "text": "[hesitant] … Rose ?"
+    },
+    {
+     "who": "rose",
+     "text": "Odette."
+    },
+    {
+     "who": "narr",
+     "text": "La fille de la photo. Soixante ans plus tard. Elles s'étaient fâchées pour un garçon qui ne savait même pas danser.",
+     "on": "hero"
+    },
+    {
+     "who": "ines",
+     "text": "Mamie Rose m'a donné l'autre bague. Il y a deux ans.",
+     "show": "ring"
+    },
+    {
+     "who": "narr",
+     "text": "Elle enlève son gant. Une bague en argent. La même que la tienne.",
+     "on": "hero"
+    },
+    {
+     "who": "ines",
+     "text": "Je sais pas jouer du piano. Je serre la main de Mme Lemaire tous les matins. Les gants, le coude… J'avais peur que nos bagues s'éteignent."
+    },
+    {
+     "who": "hero",
+     "text": "Pourquoi tu me le dis maintenant ?"
+    },
+    {
+     "who": "ines",
+     "text": "Parce que toi, tu as rendu ta place. Moi, je sais rien faire."
+    },
+    {
+     "who": "hero",
+     "text": "Moi, je sais faire les crêpes.",
+     "show": "pan"
+    },
+    {
+     "who": "ines",
+     "text": "Alors apprends-moi."
+    },
+    {
+     "who": "narr",
+     "text": "Elle te tend la main. Sa vraie main. Si tu la serres, les deux bagues s'éteignent. Pour toujours.",
+     "on": "hero",
+     "do": "handshake:ines"
+    },
+    {
+     "who": "narr",
+     "text": "Tu la serres.",
+     "on": "hero",
+     "label": {
+      "role": "hero",
+      "off": true
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Un petit éclair. Les bagues deviennent grises. Et elle ne lâche pas ta main.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "ines": "b",
+    "mamie": "counter",
+    "rose": "c",
+    "facteur": "table",
+    "bastien": "d"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Elle porte une écharpe verte d'un mètre vingt. Bastien l'a vendue aux enchères. Elle l'a achetée.",
+     "on": "bastien"
+    },
+    {
+     "who": "ines",
+     "text": "Saut de l'ange ?"
+    },
+    {
+     "who": "hero",
+     "text": "Double tour."
+    },
+    {
+     "who": "narr",
+     "text": "La crêpe monte. Elle tourne. Elle retombe… sur la tête du facteur.",
+     "on": "hero",
+     "show": "pan"
+    },
+    {
+     "who": "facteur",
+     "text": "Recommandé. Signez ici.",
+     "show": "letter"
+    },
+    {
+     "who": "hero",
+     "text": "Sans la bague, je sais même plus son adresse.",
+     "show": "ring"
+    },
+    {
+     "who": "facteur",
+     "text": "14 rue des Lilas. Deuxième étage."
+    },
+    {
+     "who": "rose",
+     "text": "Odette, tu me dois toujours trois francs. Pour la crêpe de 1965."
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite."
+    },
+    {
+     "who": "bastien",
+     "text": "Attends, je lance la vidéo.",
+     "show": "phone"
+    },
+    {
+     "who": "narr",
+     "text": "Il n'avait pas appuyé.",
+     "on": "hero"
+    },
+    {
+     "who": "ines",
+     "text": "Do, mi, sol ?"
+    },
+    {
+     "who": "hero",
+     "text": "Do, mi, sol."
+    },
+    {
+     "who": "narr",
+     "text": "Vous fredonnez. Faux. Tous les deux.",
+     "on": "hero"
+    }
+   ]
+  }
+ ]
+}
