@@ -1,0 +1,244 @@
+"""Éditions des longues Odd Hunt : une édition par jour, un thème par édition.
+
+Chaque thème donne : la réserve d'emojis des grilles et des mini-jeux, des paires « presque pareilles »
+par difficulté (complétées par les mutations d'image du générateur), les objets du bonneteau, du zoom et
+du comptage, la miniature (« FIND THE ODD X ») et l'étiquette de l'intro.
+Les emojis sont les Fluent Emoji 3D de Microsoft (licence MIT, intrus/emojis/).
+"""
+from __future__ import annotations
+
+WINTER = {
+    "name": "Winter", "icon": "❄️", "color": (0.3, 0.6, 1),
+    "pool": ["snowman", "snowflake", "penguin", "polar_bear", "christmas_tree", "hot_beverage", "wrapped_gift", "deer",
+             "cold_face", "ice_skate", "sled", "gloves", "scarf", "cookie", "candle", "bell", "mx_claus", "seal", "owl", "ice",
+             "snowboarder", "skis", "glowing_star", "teddy_bear", "candy", "fox", "evergreen_tree", "coat", "thermometer"],
+    "pairs": {
+        "EASY": [("penguin", "seal"), ("polar_bear", "bear"), ("snowflake", "sparkles"), ("hot_beverage", "teacup_without_handle"),
+                 ("cookie", "doughnut"), ("fox", "wolf"), ("candy", "lollipop"), ("soccer_ball", "basketball"),
+                 ("christmas_tree", "pine_decoration"), ("snowman", "penguin"), ("ice_skate", "sled"), ("cat_face", "dog_face"),
+                 ("rabbit_face", "mouse_face"), ("wrapped_gift", "teddy_bear"), ("deer", "fox")],
+        "MEDIUM": [("christmas_tree", "evergreen_tree"), ("glowing_star", "star"), ("cloud_with_snow", "cloud_with_rain"),
+                   ("star-struck", "smiling_face_with_heart-eyes"), ("mouse_face", "hamster"), ("volleyball", "baseball"),
+                   ("hatching_chick", "baby_chick"), ("face_with_tears_of_joy", "rolling_on_the_floor_laughing"),
+                   ("grinning_squinting_face", "face_with_tears_of_joy"), ("cupcake", "shortcake"), ("bird", "dove")],
+        "HARD": [("snowman", "snowman_without_snow"), ("bell", "bell_with_slash"), ("grinning_face", "grinning_face_with_big_eyes"),
+                 ("grinning_face_with_smiling_eyes", "beaming_face_with_smiling_eyes"), ("baby_chick", "front-facing_baby_chick"),
+                 ("snow-capped_mountain", "mountain"), ("tanabata_tree", "pine_decoration")],
+    },
+    "prizes": ["snowflake", "glowing_star", "wrapped_gift", "candy", "cookie", "penguin"],
+    "zoom": ["penguin", "polar_bear", "snowman", "deer", "owl", "fox", "seal", "bear", "wolf", "mx_claus", "hot_beverage",
+             "ice_skate", "teddy_bear", "sled"],
+    "count": [("snowman", "snowman_without_snow"), ("penguin", "seal"), ("christmas_tree", "evergreen_tree"),
+              ("glowing_star", "star"), ("snowflake", "sparkles")],
+    "thumb": ("SNOWMAN", "snowman", "penguin"),
+    "intro": ["glowing_star", "hot_beverage", "snowflake", "wrapped_gift"],
+}
+
+CHRISTMAS = {
+    "name": "Christmas", "icon": "🎄", "color": (0.85, 0.15, 0.2),
+    "pool": ["christmas_tree", "wrapped_gift", "mx_claus", "bell", "candle", "deer", "snowman", "glowing_star", "cookie",
+             "candy", "lollipop", "teddy_bear", "ribbon", "socks", "sparkles", "pine_decoration", "hot_beverage", "glass_of_milk",
+             "gloves", "scarf", "sled", "fireworks", "sparkler", "party_popper", "confetti_ball", "shortcake", "snowflake"],
+    "pairs": {
+        "EASY": [("wrapped_gift", "ribbon"), ("christmas_tree", "snowman"), ("bell", "candle"), ("cookie", "doughnut"),
+                 ("candy", "lollipop"), ("socks", "gloves"), ("deer", "fox"), ("mx_claus", "snowman"), ("teddy_bear", "bear"),
+                 ("hot_beverage", "glass_of_milk"), ("fireworks", "sparkler")],
+        "MEDIUM": [("christmas_tree", "evergreen_tree"), ("glowing_star", "star"), ("party_popper", "confetti_ball"),
+                   ("christmas_tree", "pine_decoration"), ("fireworks", "sparkles"), ("hot_beverage", "teacup_without_handle"),
+                   ("cupcake", "shortcake")],
+        "HARD": [("snowman", "snowman_without_snow"), ("bell", "bell_with_slash"), ("tanabata_tree", "pine_decoration"),
+                 ("glowing_star", "star")],
+    },
+    "prizes": ["wrapped_gift", "glowing_star", "candy", "cookie", "bell", "ribbon"],
+    "zoom": ["mx_claus", "christmas_tree", "wrapped_gift", "deer", "snowman", "teddy_bear", "bell", "candle", "socks",
+             "cookie", "hot_beverage", "sled", "ribbon"],
+    "count": [("wrapped_gift", "ribbon"), ("christmas_tree", "evergreen_tree"), ("glowing_star", "star"),
+              ("candy", "lollipop"), ("bell", "candle")],
+    "thumb": ("GIFT", "wrapped_gift", "ribbon"),
+    "intro": ["christmas_tree", "wrapped_gift", "mx_claus", "bell"],
+}
+
+ANIMALS = {
+    "name": "Animals", "icon": "🐼", "color": (0.2, 0.7, 0.35),
+    "pool": ["dog_face", "cat_face", "rabbit_face", "mouse_face", "hamster", "bear", "fox", "wolf", "panda", "koala",
+             "tiger_face", "lion", "cow_face", "pig_face", "monkey_face", "frog", "owl", "penguin", "chicken", "unicorn",
+             "elephant", "giraffe", "zebra", "hedgehog", "sloth", "parrot", "flamingo", "turtle", "snail", "butterfly"],
+    "pairs": {
+        "EASY": [("dog_face", "cat_face"), ("panda", "koala"), ("lion", "tiger_face"), ("cow_face", "pig_face"),
+                 ("frog", "turtle"), ("giraffe", "zebra"), ("owl", "parrot"), ("monkey_face", "bear"), ("unicorn", "horse_face"),
+                 ("penguin", "chicken"), ("elephant", "hedgehog")],
+        "MEDIUM": [("rabbit_face", "mouse_face"), ("mouse_face", "hamster"), ("fox", "wolf"), ("bear", "koala"),
+                   ("hatching_chick", "baby_chick"), ("bird", "dove"), ("polar_bear", "bear"), ("tiger_face", "cat_face")],
+        "HARD": [("baby_chick", "front-facing_baby_chick"), ("panda", "koala"), ("hamster", "mouse_face")],
+    },
+    "prizes": ["panda", "rabbit_face", "frog", "hamster", "unicorn", "owl"],
+    "zoom": ["panda", "koala", "lion", "tiger_face", "elephant", "giraffe", "zebra", "monkey_face", "frog", "owl",
+             "unicorn", "hedgehog", "sloth", "flamingo"],
+    "count": [("dog_face", "cat_face"), ("rabbit_face", "mouse_face"), ("fox", "wolf"), ("panda", "koala"),
+              ("lion", "tiger_face")],
+    "thumb": ("PANDA", "panda", "koala"),
+    "intro": ["panda", "lion", "unicorn", "frog"],
+}
+
+SWEETS = {
+    "name": "Sweets", "icon": "🍩", "color": (0.95, 0.4, 0.7),
+    "pool": ["cupcake", "shortcake", "doughnut", "cookie", "candy", "lollipop", "chocolate_bar", "ice_cream", "soft_ice_cream",
+             "shaved_ice", "pie", "birthday_cake", "custard", "honey_pot", "popcorn", "bubble_tea", "cup_with_straw",
+             "glass_of_milk", "hot_beverage", "strawberry", "cherries", "pizza", "hamburger", "french_fries", "hot_dog", "taco"],
+    "pairs": {
+        "EASY": [("cupcake", "doughnut"), ("candy", "lollipop"), ("pizza", "hamburger"), ("french_fries", "popcorn"),
+                 ("hot_dog", "taco"), ("cookie", "pie"), ("chocolate_bar", "candy"), ("honey_pot", "glass_of_milk"),
+                 ("strawberry", "cherries"), ("bubble_tea", "hot_beverage")],
+        "MEDIUM": [("ice_cream", "soft_ice_cream"), ("ice_cream", "shaved_ice"), ("cupcake", "shortcake"),
+                   ("shortcake", "birthday_cake"), ("bubble_tea", "cup_with_straw"), ("custard", "pie"),
+                   ("hot_beverage", "teacup_without_handle")],
+        "HARD": [("ice_cream", "soft_ice_cream"), ("shortcake", "birthday_cake"), ("cookie", "doughnut")],
+    },
+    "prizes": ["doughnut", "cupcake", "candy", "lollipop", "cookie", "ice_cream"],
+    "zoom": ["cupcake", "doughnut", "birthday_cake", "ice_cream", "lollipop", "pizza", "hamburger", "hot_dog", "taco",
+             "popcorn", "honey_pot", "chocolate_bar", "pie"],
+    "count": [("doughnut", "cookie"), ("ice_cream", "soft_ice_cream"), ("cupcake", "shortcake"), ("candy", "lollipop"),
+              ("pizza", "pie")],
+    "thumb": ("DONUT", "doughnut", "cookie"),
+    "intro": ["doughnut", "cupcake", "ice_cream", "lollipop"],
+}
+
+OCEAN = {
+    "name": "Ocean", "icon": "🐠", "color": (0.1, 0.55, 0.85),
+    "pool": ["fish", "tropical_fish", "blowfish", "shark", "octopus", "crab", "lobster", "shrimp", "squid", "dolphin",
+             "whale", "spouting_whale", "seal", "spiral_shell", "coral", "water_wave", "jellyfish", "otter", "turtle",
+             "penguin", "flamingo", "coconut"],
+    "pairs": {
+        "EASY": [("octopus", "squid"), ("crab", "lobster"), ("shark", "dolphin"), ("turtle", "frog"), ("seal", "otter"),
+                 ("jellyfish", "octopus"), ("spiral_shell", "snail"), ("coral", "water_wave"), ("penguin", "seal")],
+        "MEDIUM": [("fish", "tropical_fish"), ("whale", "spouting_whale"), ("lobster", "shrimp"), ("dolphin", "whale"),
+                   ("blowfish", "tropical_fish"), ("seal", "otter")],
+        "HARD": [("whale", "spouting_whale"), ("fish", "tropical_fish"), ("octopus", "squid")],
+    },
+    "prizes": ["tropical_fish", "crab", "octopus", "spiral_shell", "turtle", "dolphin"],
+    "zoom": ["fish", "tropical_fish", "blowfish", "shark", "octopus", "crab", "lobster", "dolphin", "whale", "jellyfish",
+             "otter", "turtle", "seal"],
+    "count": [("fish", "tropical_fish"), ("crab", "lobster"), ("octopus", "squid"), ("dolphin", "shark"),
+              ("whale", "spouting_whale")],
+    "thumb": ("FISH", "tropical_fish", "blowfish"),
+    "intro": ["tropical_fish", "octopus", "crab", "dolphin"],
+}
+
+FRUIT = {
+    "name": "Fruit", "icon": "🍓", "color": (0.95, 0.35, 0.25),
+    "pool": ["red_apple", "green_apple", "pear", "tangerine", "lemon", "banana", "watermelon", "grapes", "strawberry",
+             "cherries", "peach", "pineapple", "mango", "kiwi_fruit", "coconut", "blueberries", "melon", "avocado", "carrot",
+             "ear_of_corn", "potato"],
+    "pairs": {
+        "EASY": [("banana", "lemon"), ("watermelon", "melon"), ("grapes", "blueberries"), ("pineapple", "coconut"),
+                 ("strawberry", "cherries"), ("carrot", "ear_of_corn"), ("avocado", "kiwi_fruit"), ("potato", "coconut")],
+        "MEDIUM": [("red_apple", "green_apple"), ("green_apple", "pear"), ("tangerine", "peach"), ("peach", "mango"),
+                   ("lemon", "tangerine"), ("melon", "kiwi_fruit")],
+        "HARD": [("red_apple", "green_apple"), ("peach", "mango"), ("tangerine", "peach")],
+    },
+    "prizes": ["strawberry", "cherries", "banana", "red_apple", "pineapple", "watermelon"],
+    "zoom": ["red_apple", "pear", "tangerine", "lemon", "banana", "watermelon", "grapes", "strawberry", "pineapple",
+             "kiwi_fruit", "coconut", "avocado", "cherries"],
+    "count": [("red_apple", "green_apple"), ("strawberry", "cherries"), ("lemon", "tangerine"), ("grapes", "blueberries"),
+              ("peach", "mango")],
+    "thumb": ("APPLE", "red_apple", "green_apple"),
+    "intro": ["strawberry", "banana", "watermelon", "pineapple"],
+}
+
+SPORTS = {
+    "name": "Sports", "icon": "⚽", "color": (0.15, 0.6, 0.3),
+    "pool": ["soccer_ball", "basketball", "volleyball", "baseball", "softball", "american_football", "rugby_football",
+             "tennis", "bowling", "ping_pong", "badminton", "ice_hockey", "field_hockey", "flying_disc", "boxing_glove",
+             "trophy", "1st_place_medal", "sports_medal", "goal_net", "flag_in_hole", "skis", "ice_skate", "sled"],
+    "pairs": {
+        "EASY": [("soccer_ball", "basketball"), ("trophy", "1st_place_medal"), ("tennis", "ping_pong"),
+                 ("bowling", "boxing_glove"), ("goal_net", "flag_in_hole"), ("skis", "sled"), ("flying_disc", "volleyball")],
+        "MEDIUM": [("american_football", "rugby_football"), ("baseball", "softball"), ("volleyball", "soccer_ball"),
+                   ("1st_place_medal", "sports_medal"), ("ice_hockey", "field_hockey"), ("badminton", "tennis")],
+        "HARD": [("american_football", "rugby_football"), ("baseball", "softball"), ("1st_place_medal", "sports_medal")],
+    },
+    "prizes": ["soccer_ball", "trophy", "basketball", "1st_place_medal", "tennis", "bowling"],
+    "zoom": ["soccer_ball", "basketball", "volleyball", "american_football", "tennis", "bowling", "ping_pong", "badminton",
+             "boxing_glove", "trophy", "goal_net", "ice_hockey", "flying_disc"],
+    "count": [("soccer_ball", "volleyball"), ("baseball", "softball"), ("american_football", "rugby_football"),
+              ("trophy", "sports_medal"), ("tennis", "ping_pong")],
+    "thumb": ("BALL", "soccer_ball", "volleyball"),
+    "intro": ["soccer_ball", "trophy", "basketball", "tennis"],
+}
+
+SPACE = {
+    "name": "Space", "icon": "🚀", "color": (0.45, 0.25, 0.85),
+    "pool": ["rocket", "ringed_planet", "alien", "robot", "flying_saucer", "comet", "crescent_moon", "full_moon",
+             "star", "glowing_star", "milky_way", "satellite", "telescope", "globe_showing_americas", "shooting_star",
+             "sun_with_face", "sparkles", "gem_stone", "crown"],
+    "pairs": {
+        "EASY": [("rocket", "flying_saucer"), ("alien", "robot"), ("sun", "full_moon"), ("telescope", "satellite"),
+                 ("ringed_planet", "globe_showing_americas"), ("comet", "rocket"), ("gem_stone", "crown")],
+        "MEDIUM": [("star", "glowing_star"), ("glowing_star", "shooting_star"), ("sun", "sun_with_face"),
+                   ("full_moon", "crescent_moon"), ("comet", "shooting_star"), ("sparkles", "glowing_star")],
+        "HARD": [("star", "glowing_star"), ("sun", "sun_with_face")],
+    },
+    "prizes": ["glowing_star", "alien", "rocket", "gem_stone", "ringed_planet", "crown"],
+    "zoom": ["rocket", "ringed_planet", "alien", "robot", "flying_saucer", "comet", "full_moon", "sun", "satellite",
+             "telescope", "globe_showing_americas", "milky_way"],
+    "count": [("star", "glowing_star"), ("alien", "robot"), ("rocket", "flying_saucer"), ("full_moon", "crescent_moon"),
+              ("sun", "sun_with_face")],
+    "thumb": ("ALIEN", "alien", "robot"),
+    "intro": ["rocket", "alien", "ringed_planet", "flying_saucer"],
+}
+
+FARM = {
+    "name": "Farm", "icon": "🐄", "color": (0.85, 0.6, 0.15),
+    "pool": ["cow_face", "pig_face", "chicken", "rooster", "ewe", "goat", "horse_face", "duck", "tractor", "ear_of_corn",
+             "carrot", "egg", "baby_chick", "hatching_chick", "rabbit", "sunflower", "honeybee", "potato", "dog_face",
+             "cat_face", "red_apple", "honey_pot", "glass_of_milk"],
+    "pairs": {
+        "EASY": [("cow_face", "pig_face"), ("tractor", "sunflower"), ("carrot", "ear_of_corn"), ("duck", "chicken"),
+                 ("honeybee", "butterfly"), ("dog_face", "cat_face"), ("egg", "potato"), ("horse_face", "unicorn")],
+        "MEDIUM": [("chicken", "rooster"), ("ewe", "goat"), ("rabbit", "rabbit_face"), ("hatching_chick", "baby_chick"),
+                   ("honey_pot", "glass_of_milk"), ("duck", "dove")],
+        "HARD": [("baby_chick", "front-facing_baby_chick"), ("chicken", "rooster"), ("ewe", "goat")],
+    },
+    "prizes": ["egg", "baby_chick", "carrot", "sunflower", "honey_pot", "red_apple"],
+    "zoom": ["cow_face", "pig_face", "chicken", "rooster", "ewe", "goat", "horse_face", "duck", "tractor", "sunflower",
+             "honeybee", "rabbit", "carrot"],
+    "count": [("chicken", "rooster"), ("ewe", "goat"), ("cow_face", "pig_face"), ("carrot", "ear_of_corn"),
+              ("baby_chick", "hatching_chick")],
+    "thumb": ("CHICK", "baby_chick", "hatching_chick"),
+    "intro": ["cow_face", "pig_face", "tractor", "chicken"],
+}
+
+FACES = {
+    "name": "Emoji Faces", "icon": "😀", "color": (0.95, 0.7, 0.1),
+    "pool": ["grinning_face", "grinning_face_with_big_eyes", "grinning_face_with_smiling_eyes", "beaming_face_with_smiling_eyes",
+             "grinning_squinting_face", "face_with_tears_of_joy", "rolling_on_the_floor_laughing", "star-struck",
+             "smiling_face_with_heart-eyes", "smiling_face_with_sunglasses", "nerd_face", "cold_face", "ghost", "alien",
+             "robot", "sun_with_face", "cat_face", "dog_face", "monkey_face", "frog"],
+    "pairs": {
+        "EASY": [("smiling_face_with_sunglasses", "nerd_face"), ("ghost", "alien"), ("cold_face", "grinning_face"),
+                 ("robot", "alien"), ("cat_face", "dog_face"), ("sun_with_face", "grinning_face")],
+        "MEDIUM": [("star-struck", "smiling_face_with_heart-eyes"), ("face_with_tears_of_joy", "rolling_on_the_floor_laughing"),
+                   ("grinning_squinting_face", "face_with_tears_of_joy"), ("grinning_face", "grinning_squinting_face")],
+        "HARD": [("grinning_face", "grinning_face_with_big_eyes"), ("grinning_face_with_smiling_eyes", "beaming_face_with_smiling_eyes"),
+                 ("grinning_face_with_big_eyes", "grinning_face_with_smiling_eyes")],
+    },
+    "prizes": ["star-struck", "ghost", "alien", "smiling_face_with_sunglasses", "nerd_face", "robot"],
+    "zoom": ["star-struck", "smiling_face_with_heart-eyes", "smiling_face_with_sunglasses", "nerd_face", "cold_face", "ghost",
+             "alien", "robot", "face_with_tears_of_joy", "monkey_face", "frog"],
+    "count": [("grinning_face", "grinning_face_with_big_eyes"), ("star-struck", "smiling_face_with_heart-eyes"),
+              ("ghost", "alien"), ("face_with_tears_of_joy", "rolling_on_the_floor_laughing")],
+    "thumb": ("SMILEY", "grinning_face", "grinning_face_with_big_eyes"),
+    "intro": ["star-struck", "smiling_face_with_sunglasses", "ghost", "nerd_face"],
+}
+
+# Ordre des éditions (graine 1 = Winter, déjà publiée le 13/12). Après la liste, on repart du début avec
+# de nouvelles grilles (graine différente) et le numéro d'édition dans le titre (« Christmas Edition #2 »).
+ORDER = [WINTER, CHRISTMAS, ANIMALS, SWEETS, OCEAN, FRUIT, SPORTS, SPACE, FARM, FACES]
+
+
+def for_seed(seed: int) -> dict:
+    return ORDER[(seed - 1) % len(ORDER)]
+
+
+def round_of(seed: int) -> int:
+    return (seed - 1) // len(ORDER) + 1
