@@ -67,7 +67,13 @@
   "gym_real",
   "plaza_night_real",
   "airplane_real",
-  "izakaya_real"
+  "izakaya_real",
+  "crepe_real",
+  "resto_kitchen_real",
+  "amphi_real",
+  "station_real",
+  "tv_stage_real",
+  "tv_backstage_real"
  ],
  "set_aliases": [
   "bedroom_night",
@@ -164,6 +170,13 @@
   "avion_real",
   "cabine_real",
   "restaurant_japonais_real",
+  "creperie_real",
+  "cuisine_resto_real",
+  "amphi_fac_real",
+  "gare_real",
+  "plateau_tv_real",
+  "coulisses_real",
+  "loge_real",
   "foret",
   "forest",
   "sous_bois",
