@@ -37,7 +37,12 @@ function outfitOf(role) {
   if (acc.includes('bows')) x.bows = x.bows || R.accColor || '#e83a3a';
   if (acc.includes('tie') && !x.tie) { x.tie = R.tieColor || '#a81e2e'; x.shirt = '#f4f4f4'; }
   if (R.top === 'cardigan') x.cardigan = true;
-  if (R.top === 'dress') x.plainTop = true;   // robe / haut uni : ni capuche ni poche
+  if (R.top === 'dress') x.plainTop = true;
+  if (['uniform', 'zip', 'puffer', 'shirt', 'sweater'].includes(R.top)) { x.topStyle = R.top; if (R.tie2) x.tie2 = R.tie2; if (R.inner) x.inner = R.inner; }   // 13/12 tenue d'un rôle (mère en doudoune, hôtesse en uniforme)
+  if (R.neckScarf) x.neckScarf = R.neckScarf;
+  if (R.cheekRing) x.cheekRing = R.cheekRing;
+  if (R.headband) x.headband = R.headband;
+  if (R.glassesUp) x.glassesUp = true;   // robe / haut uni : ni capuche ni poche
   if (acc.includes('headscarf')) x.scarf = R.accColor || '#8a2a3a';
   if (acc.includes('antenna')) x.antenna = true;
   if (acc.includes('backpack')) x.backpack = R.packColor || '#c8502a';
@@ -275,6 +280,9 @@ function drawExtras(o, x, P, t) {
   };
 }
 
+// 14/12 valeur animée [[t, v], …] (t en s depuis le début du plan), lissée
+function keyAt(K, t) { let v = K[0][1]; for (let j = 0; j < K.length; j++) { if (t >= K[j][0]) v = K[j][1]; if (j + 1 < K.length && t >= K[j][0] && t < K[j + 1][0]) { const q = (t - K[j][0]) / (K[j + 1][0] - K[j][0]); return K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } } return v; }
+export const DRAWN_HELD = new Set(['juice_bottle']);
 export function makeChar2d(spec, idx) {
   const role = spec.role || 'hero';
   const seed = 3 + idx * 7 + role.length * 13 + (spec.extraSeed || 0) * 101;
@@ -330,7 +338,7 @@ export function pose2d(ch, action, t, opts = {}) {
     const kb = Math.min(1, (t - ch._armT0) / 0.28), e = kb * kb * (3 - 2 * kb);
     if (ch._armFrom && kb < 1) cur = cur.map((c, i) => c.map((v, j) => j < 4 ? ch._armFrom[i][j] + (v - ch._armFrom[i][j]) * e : (e < 0.5 ? ch._armFrom[i][j] : v)));
     P.arms = cur; ch._armLast = cur; }
-  if (ch.held) { ch.held.visible = !P.phone; }
+  if (ch.held) { ch.held.visible = !P.phone && !ch._holdOff; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
   if ((opts.seated || SITTING.has(a) || a === 'doze') && a !== 'walk' && a !== 'run') P.mode = 'sit';
@@ -370,8 +378,8 @@ export function draw2d(ch, camera, tint) {
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return; }
   if (LOOK_TOI) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
-    const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying;   // spec.back : forcer la vue de dos (se retourne vers le tableau)
-    let turn = ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
+    const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying && !(ch.spec && ch.spec.face_to && P.mode === 'sit');   // 14/12 assis qui parle à son voisin : jamais de dos, 3/4 vers lui   // spec.back : forcer la vue de dos (se retourne vers le tableau)
+    let turn = ch.spec && Array.isArray(ch.spec.turn) ? keyAt(ch.spec.turn, ch.tShot ?? 0) : ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
     if (ch._mir === undefined || back !== ch._mirBack) { ch._mir = !back && turn < -0.12; ch._mirBack = back; }   // décidé une fois (pas de perso qui se retourne en miroir pendant un travelling)
     const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     // 12/12 le CORPS tourne aussi (profil / 3/4 comme TOI), pas seulement la tête ; spec.body_turn force, spec.bend penche le haut du corps
@@ -381,14 +389,25 @@ export function draw2d(ch, camera, tint) {
     const bend = ch.bendNow ?? (ch.spec && ch.spec.bend) ?? P.bend ?? ((ch.R && ch.R.stoop) || 0);   // 13/12 vieux : dos voûté par défaut
     const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_desk: [null, 'coin'], desk_push: [null, null], pen_l: ['pen', null], take_desk: ['pen', null], take_coin: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
     const hs = ch.holdNow || (ch.spec && ch.act !== 'idle' && ch.spec.hold); const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
+    if (DRAWN_HELD.has(ch.spec && ch.spec.holding) && !ch._holdOff && !held[1]) held[1] = ch.spec.holding;   // 14/12 objet dessiné DANS la main (pas un objet 3D qui flotte devant)
     if (ch._heldAct !== ch.act) { ch._heldPrev = ch._heldCur || held; ch._heldAct = ch.act; }
     ch._heldCur = held.slice(); if (ch._armT0 !== undefined && ch.act !== 'desk_push' && ch.act !== 'idle' && (ch._lastT ?? ch.t) - ch._armT0 < 0.3 && ch._heldPrev) for (const i of [0, 1]) if (!held[i]) held[i] = ch._heldPrev[i];   // l'objet reste dans la main pendant que le bras bouge (pas de pièce qui disparaît)   // objet tenu pendant le geste (lâché au repos)
     let reach = null;   // 12/12 main qui va à un point du monde (échange de la pièce : les mains se touchent)
     if (ch.reachNow && ch.reachNow.w > 0) { ch.card.updateWorldMatrix(true, false); const lp = ch.card.worldToLocal(new THREE.Vector3(...ch.reachNow.at));
       let dx = lp.x / SU + 300; const dy = 975 - lp.y / SU; if (mir) dx = 600 - dx; reach = { i: ch.reachNow.i, x: dx, y: dy, w: ch.reachNow.w }; }
     if (ch.fgBlur > 0.5) g.filter = `blur(${ch.fgBlur.toFixed(1)}px)`;   // 13/12 mode film : perso au premier plan = amorce floue (TOI)
-    drawTOI(g, ch.o, ch.x, P, { flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+    // 14/12 Bryan : « les persos de TOI bougent plus ». VIE CONTINUE : la tête se penche et se balance doucement, et le haut du corps
+    // se penche peu à peu vers celui qu'on regarde (TOI : le héros se rapproche de sa mère pendant le plan). spec.still = true pour couper.
+    let PL = P;
+    if (!(ch.spec && ch.spec.still) && !back && !ch.lying && (window.SPEC || {}).life !== false) {
+      const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 7.3, ramp = Math.min(1, ts / 1.6), rr = ramp * ramp * (3 - 2 * ramp);
+      const toward = Math.max(-1, Math.min(1, turn * 1.6)) * (ch.spec && ch.spec.face_to ? 1 : 0.35);   // vers où il regarde
+      const sway = Math.sin(ts * 1.15 + sd) * 0.6 + Math.sin(ts * 2.3 + sd * 1.7) * 0.4;
+      PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 4.5 * sway + 7 * toward * rr, tilt: (P.tilt || 0) + 2.2 * sway + 9 * toward * rr });
+    }
+    drawTOI(g, ch.o, ch.x, PL, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
+      onHead: (x, y, r) => { ch.head2d = { x: ((mir ? 600 - x : x) - 300) * SU, y: (975 - y) * SU, r: r * SU }; },
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
     if (ch.clipY != null) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, ch.clipY * K), ch.cv.width, ch.cv.height); }
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;

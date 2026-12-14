@@ -2,6 +2,7 @@
 // (fermeture éclair, petite pièce…). Même trait que les persos (encre indigo, gants blancs à 4 doigts).
 // Utilisation : un plan { "framing": "insert", "insert2d": "zip_coin", "insert_color": "#5b3fc4", "sleeve": "#2f5fe0" }.
 import { glove } from './toi2d.js';
+import { drawFlag } from './overlay.js';
 
 const INK = '#2b1f5c';
 const sm = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
@@ -253,5 +254,147 @@ function schema(g, W, H, k, t, o) {
   g.restore();
 }
 
-export const INSERTS2D = { zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema };
+// 13/12 téléphone tenu face caméra qui montre une PHOTO (TOI : la photo de poule montrée au serveur à Tokyo)
+function drawHen(g, cx, cy, s) {
+  const L = (pts, fill, lw = 6) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(cx + x * s, cy + y * s) : g.moveTo(cx + x * s, cy + y * s)); g.closePath(); fillInk(g, fill, lw * s); };
+  g.strokeStyle = INK; g.lineWidth = 8 * s; for (const dx of [-30, 20]) { g.beginPath(); g.moveTo(cx + dx * s, cy + 90 * s); g.lineTo(cx + dx * s, cy + 150 * s); g.lineTo(cx + (dx + 22) * s, cy + 158 * s); g.stroke(); }
+  g.beginPath(); g.ellipse(cx, cy + 20 * s, 150 * s, 100 * s, 0, 0, 7); fillInk(g, '#b8642a', 7 * s);
+  L([[-120, -10], [-210, -90], [-190, 10], [-230, 0], [-150, 60]], '#8a4318');   // queue
+  g.beginPath(); g.ellipse(cx - 10 * s, cy + 30 * s, 80 * s, 45 * s, -0.2, 0, 7); fillInk(g, '#9a5020', 5 * s);   // aile
+  g.beginPath(); g.ellipse(cx + 120 * s, cy - 70 * s, 62 * s, 62 * s, 0, 0, 7); fillInk(g, '#c27032', 7 * s);   // tête
+  L([[95, -125], [110, -160], [125, -130], [140, -165], [150, -125]], '#e0302a', 5);   // crête
+  L([[178, -78], [222, -64], [178, -52]], '#f2b230', 5);   // bec
+  g.beginPath(); g.ellipse(170, 0, 1, 1, 0, 0, 0); g.beginPath(); g.ellipse(cx + 168 * s, cy - 30 * s, 14 * s, 22 * s, 0, 0, 7); fillInk(g, '#e0302a', 4 * s);   // barbillon
+  g.beginPath(); g.arc(cx + 138 * s, cy - 84 * s, 9 * s, 0, 7); g.fillStyle = INK; g.fill();
+}
+function phonePhoto(g, W, H, k, t, o) {
+  const u = H / 1080, sleeve = o.sleeve || '#2f5fe0';
+  if (!o.bg3d) bokehBg(g, W, H, u, o.color || '#c89a5a');
+  const z = 1 + 0.06 * k, sw = Math.sin(t * 1.7) * 6 * u, sh = Math.cos(t * 1.3) * 4 * u;
+  g.save(); g.translate(W / 2 + sw, H / 2 + sh); g.scale(z, z); g.rotate(-0.03 + 0.02 * Math.sin(t * 0.9)); g.translate(-W / 2, -H / 2);
+  const PW = H * 0.62, PH = H * 1.1, X0 = W / 2 - PW / 2, Y0 = H * 0.1, X1 = X0 + PW, Y1 = Y0 + PH;
+  g.save(); g.filter = `blur(${26 * u}px)`; rr(g, X0 + 30 * u, Y0 + 40 * u, X1 + 30 * u, Y1 + 40 * u, 60 * u); g.fillStyle = 'rgba(0,0,0,0.4)'; g.fill(); g.restore();
+  rr(g, X0, Y0, X1, Y1, 60 * u); fillInk(g, '#1d1f2c', 10 * u);
+  const sx0 = X0 + 20 * u, sy0 = Y0 + 20 * u, sx1 = X1 - 20 * u, sy1 = Y1 - 20 * u;
+  g.save(); rr(g, sx0, sy0, sx1, sy1, 44 * u); g.clip();
+  const gr = g.createLinearGradient(0, sy0, 0, sy1); gr.addColorStop(0, '#8fd0f6'); gr.addColorStop(0.5, '#c8ecff'); gr.addColorStop(0.52, '#7ac25a'); gr.addColorStop(1, '#4e9a3a'); g.fillStyle = gr; g.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+  g.fillStyle = 'rgba(255,255,255,0.9)'; for (const [x, y, r] of [[0.25, 0.14, 50], [0.4, 0.12, 40], [0.75, 0.2, 46]]) { g.beginPath(); g.arc(sx0 + x * (sx1 - sx0), sy0 + y * (sy1 - sy0), r * u, 0, 7); g.fill(); }
+  g.fillStyle = '#6a4a2a'; for (let i = 0; i < 9; i++) g.fillRect(sx0 + i * 70 * u, sy0 + 0.46 * (sy1 - sy0), 10 * u, 90 * u); g.fillRect(sx0, sy0 + 0.49 * (sy1 - sy0), sx1 - sx0, 8 * u);
+  drawHen(g, (sx0 + sx1) / 2 - 20 * u, sy0 + 0.66 * (sy1 - sy0), 0.95 * u);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(sx0, sy0, sx1 - sx0, 70 * u); g.fillStyle = '#fff'; g.font = `700 ${34 * u}px DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.title || 'Photos', (sx0 + sx1) / 2, sy0 + 38 * u);
+  g.restore();
+  for (const sd of [-1, 1]) arm(g, u * 1.15, [sd < 0 ? X0 - 10 * u : X1 + 10 * u, Y1 - 120 * u], [W / 2 + sd * W * 0.45, H * 1.4], sleeve, null, false);   // les deux mains tiennent le téléphone
+  g.restore();
+}
+// 13/12 schéma en coupe de la cabine (TOI 56 s : le couple allemand deux rangs devant, l'onde de la voix jusqu'à l'oreille du héros)
+function planeSide(g, W, H, k, t, o) {
+  const u = H / 1080, ink = (lw) => { g.lineWidth = lw * u; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke(); };
+  g.fillStyle = o.frame || '#3a4a9a'; g.fillRect(0, 0, W, H);
+  const z = 1 + 0.04 * k; g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  const X0 = W * 0.06, X1 = W * 0.94, Y0 = H * 0.1, Y1 = H * 0.9;
+  rr(g, X0, Y0, X1, Y1, 60 * u); g.fillStyle = '#f7e7bd'; g.fill(); ink(10);
+  g.save(); rr(g, X0, Y0, X1, Y1, 60 * u); g.clip();
+  g.fillStyle = '#fbf5e8'; g.fillRect(X0, Y0, X1 - X0, 120 * u);   // coffres à bagages : boîtes blanches qui dépassent
+  for (let x = X0 + 30 * u; x < X1 - 60 * u; x += 400 * u) { rr(g, x, Y0 - 30 * u, x + 380 * u, Y0 + 105 * u, 22 * u); g.fillStyle = '#ffffff'; g.fill(); ink(6); g.beginPath(); g.moveTo(x + 40 * u, Y0 + 75 * u); g.lineTo(x + 340 * u, Y0 + 75 * u); g.lineWidth = 4 * u; g.strokeStyle = '#d8d0c0'; g.stroke(); }
+  g.fillStyle = '#efd9a4'; g.fillRect(X0, Y0 + 120 * u, X1 - X0, 12 * u);
+  g.restore();
+  for (let x = X0 + 120 * u; x < X1 - 60 * u; x += 400 * u) { g.beginPath(); g.ellipse(x, Y0 + 380 * u, 50 * u, 70 * u, 0, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(7); g.beginPath(); g.ellipse(x, Y0 + 380 * u, 34 * u, 52 * u, 0, 0, 7); g.fillStyle = '#a9d8f5'; g.fill(); ink(4); g.beginPath(); g.ellipse(x - 10 * u, Y0 + 368 * u, 14 * u, 22 * u, 0.4, 0, 7); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill(); }   // hublots
+  g.fillStyle = '#9a8a74'; g.fillRect(X0 + 8 * u, Y1 - 70 * u, X1 - X0 - 16 * u, 62 * u);   // plancher
+  const fy = Y1 - 70 * u;   // plancher
+  const seat = (x) => {   // siège de profil tourné vers la droite (avant de l'avion) : pied, assise, dossier incliné, accoudoir
+    g.beginPath(); g.moveTo(x + 40 * u, fy); g.lineTo(x + 60 * u, fy - 170 * u); g.lineTo(x + 90 * u, fy - 170 * u); g.lineTo(x + 70 * u, fy); g.closePath(); g.fillStyle = '#9aa0a8'; g.fill(); ink(5);
+    rr(g, x - 10 * u, fy - 215 * u, x + 190 * u, fy - 165 * u, 18 * u); g.fillStyle = '#c8ccd2'; g.fill(); ink(6);
+    g.save(); g.translate(x - 10 * u, fy - 200 * u); g.rotate(-0.16); rr(g, -45 * u, -430 * u, 15 * u, 10 * u, 22 * u); g.fillStyle = '#c8ccd2'; g.fill(); ink(6); g.fillStyle = '#e8762e'; g.fillRect(-42 * u, -410 * u, 54 * u, 22 * u); g.restore();
+    rr(g, x + 10 * u, fy - 300 * u, x + 170 * u, fy - 280 * u, 10 * u); g.fillStyle = '#b8bcc4'; g.fill(); ink(5); };
+  const person = (x, o) => {   // passager assis de profil, tête ronde blanche (style TOI), regard vers la droite
+    const hx = x + 50 * u, hy = fy - 600 * u, R = 92 * u;
+    g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x + 30 * u, fy - 235 * u); g.lineTo(x + 200 * u, fy - 235 * u); g.lineTo(x + 205 * u, fy - 20 * u); g.lineWidth = 62 * u; g.strokeStyle = INK; g.stroke(); g.lineWidth = 50 * u; g.strokeStyle = o.pants || '#2a3048'; g.stroke();   // cuisse + jambe
+    rr(g, x + 175 * u, fy - 28 * u, x + 260 * u, fy + 4 * u, 14 * u); g.fillStyle = '#f4f4f4'; g.fill(); ink(5);   // chaussure
+    rr(g, x - 25 * u, fy - 480 * u, x + 105 * u, fy - 215 * u, 40 * u); g.fillStyle = o.body; g.fill(); ink(7);   // buste
+    const arm = o.arm || [x + 110 * u, fy - 300 * u];
+    g.beginPath(); g.moveTo(x + 45 * u, fy - 440 * u); g.lineTo(arm[0], arm[1]); g.lineWidth = 46 * u; g.strokeStyle = INK; g.stroke(); g.lineWidth = 34 * u; g.strokeStyle = o.body; g.stroke();
+    g.beginPath(); g.arc(arm[0], arm[1], 22 * u, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(5);
+    g.beginPath(); g.arc(hx, hy, R, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(8);
+    if (o.hair) { g.beginPath(); g.arc(hx, hy, R + 4 * u, Math.PI * 0.82, Math.PI * 1.78); g.lineTo(hx - 10 * u, hy - 20 * u); g.closePath(); g.fillStyle = o.hair; g.fill(); ink(6); }
+    for (const [exf, s0] of [[0.12, 1], [0.6, 0.85]]) {   // visage de 3/4 comme TOI : 2 yeux, paupière lourde, sourcils arqués
+      const ex = hx + R * exf, ey = hy - 4 * u, rx = 13 * s0 * u;
+      g.beginPath(); g.ellipse(ex, ey + 4 * u, rx, 14 * u, 0, 0, Math.PI); g.fillStyle = INK; g.fill();
+      g.beginPath(); g.moveTo(ex - 26 * s0 * u, ey + (o.lid ?? 0) * u); g.quadraticCurveTo(ex, ey - 6 * u, ex + 24 * s0 * u, ey + (o.lid ?? 0) * u); g.lineWidth = 7 * u; g.strokeStyle = INK; g.stroke();
+      g.beginPath(); g.moveTo(ex - 22 * s0 * u, ey - 30 * u); g.quadraticCurveTo(ex, ey - 40 * u, ex + 22 * s0 * u, ey - 32 * u); g.lineWidth = 8 * u; g.stroke(); }
+    g.beginPath(); g.moveTo(hx + R * 0.22, hy + 46 * u); g.quadraticCurveTo(hx + R * 0.42, hy + 58 * u, hx + R * 0.62, hy + 42 * u); g.lineWidth = 6 * u; g.stroke();   // petit sourire en coin
+    if (o.glassesUp) { g.beginPath(); g.ellipse(hx + R * 0.35, hy - R * 0.78, 34 * u, 20 * u, -0.3, 0, 7); g.fillStyle = 'rgba(200,230,255,0.7)'; g.fill(); ink(6); }
+    if (o.ear) { g.beginPath(); g.ellipse(hx - R * 0.1, hy + 6 * u, 16 * u, 24 * u, 0, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(5); } };
+  g.save(); g.translate(W / 2, fy); g.scale(0.84, 0.84); g.translate(-W / 2, -fy);   // persos un peu plus petits : place pour la bulle comme chez TOI
+  const xs = [X0 + 300 * u, X0 + 640 * u, X0 + 980 * u, X0 + 1320 * u];
+  xs.forEach(seat);
+  rr(g, xs[0] + 420 * u, fy - 90 * u, xs[0] + 530 * u, fy - 2 * u, 14 * u); g.fillStyle = '#c87a3a'; g.fill(); ink(6); g.beginPath(); g.arc(xs[0] + 475 * u, fy - 90 * u, 28 * u, Math.PI, 0); g.lineWidth = 8 * u; g.strokeStyle = INK; g.stroke();   // sac
+  person(xs[0], { body: '#d8b85a', pants: '#5a4a3a', hair: '#9a8a7a', glassesUp: true });
+  person(xs[1], { body: '#2a8a7a', pants: '#3a3a4a', hair: '#f2d27a', lid: -2, arm: [xs[0] + 90 * u, fy - 690 * u] });   // sa femme montre sa tête
+  person(xs[3], { body: '#2f5fe0', pants: '#2a3a6a', ear: true });
+  const a0 = [xs[1] + 150 * u, fy - 610 * u], a1 = [xs[3] + 30 * u, fy - 600 * u], n = 16, m = Math.floor(n * Math.min(1, k * 1.6));
+  g.fillStyle = '#3a6ad8'; for (let i = 0; i <= m; i++) { const q = i / n, x = a0[0] + (a1[0] - a0[0]) * q, y = a0[1] + (a1[1] - a0[1]) * q - Math.sin(q * Math.PI) * 90 * u; g.beginPath(); g.arc(x, y, 7 * u, 0, 7); g.fill(); }
+  if (k > 0.5) for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(a1[0] - 70 * u, a1[1], (30 + i * 22) * u, -0.6, 0.6); g.lineWidth = 6 * u; g.strokeStyle = `rgba(58,106,216,${0.9 - i * 0.25})`; g.stroke(); }
+
+  { // 13/12 comme TOI (59-61 s) : les langues défilent au-dessus de sa tête, puis il choisit l'allemand pour répondre
+    const hx = xs[3] + 50 * u, hy = fy - 600 * u, L = ['ja', 'de', 'es', 'it', 'fr', 'ru', 'pt'], t0 = o.flags_at ?? 3.0, ts = k * (o.dur ?? 5.4);   // temps dans le plan
+    if (ts > t0 && ts < t0 + 1.7) L.forEach((lg, i) => { const ti = ts - t0 - i * 0.12; if (ti < 0) return; const a = -2.6 + i * 0.36, R = 210 * u, p = Math.min(1, ti / 0.2);
+      const x = hx + Math.cos(a) * R, y = hy + Math.sin(a) * R * 0.8, w = 70 * u * p, h = 46 * u * p; g.save(); g.lineWidth = 5 * u; g.strokeStyle = INK; drawFlag(g, lg, x - w / 2, y - h / 2, w, h); g.strokeRect(x - w / 2, y - h / 2, w, h); g.restore(); });
+    if (ts >= t0 + 1.7) { const p = Math.min(1, (ts - t0 - 1.7) / 0.25), x = hx + 40 * u, y = hy - 200 * u, w = 300 * u * p, h = 70 * u * p;
+      g.save(); rr(g, x - w / 2, y - h / 2, x + w / 2, y + h / 2, 34 * u * p); g.fillStyle = '#2b2550'; g.fill(); g.lineWidth = 6 * u; g.strokeStyle = '#ffffff'; g.stroke();
+      if (p > 0.6) { drawFlag(g, 'de', x - w / 2 + 22 * u, y - 18 * u, 56 * u, 36 * u); g.fillStyle = '#fff'; g.font = `900 ${34 * u}px "DejaVu Sans", sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('ALLEMAND', x - w / 2 + 92 * u, y + 2 * u); }
+      g.restore(); }
+  }
+  g.restore();
+  g.restore();
+}
+
+// 13/12 gros plan bouteille façon TOI (44-48 s) : bouteille droite au centre, étiquette lisible, fond crème flou, main gantée en bas
+function bottleLabel(g, W, H, k, t, o) {
+  const u = H / 1080, back = o.side === 'back';
+  const bg = g.createRadialGradient(W * 0.5, H * 0.45, 50 * u, W * 0.5, H * 0.5, W * 0.7); bg.addColorStop(0, '#f2ead8'); bg.addColorStop(1, '#cfc2a6'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.save(); g.filter = `blur(${40 * u}px)`; for (const [x, y, r, c] of [[0.12, 0.35, 160, '#bcd8ea'], [0.86, 0.3, 200, '#e8d6b0'], [0.8, 0.9, 260, '#b8b4ae'], [0.18, 0.92, 240, '#c4bcb0']]) { g.beginPath(); g.arc(W * x, H * y, r * u, 0, 7); g.fillStyle = c; g.fill(); } g.restore();
+  const z = 1 + 0.05 * k; g.save(); g.translate(W / 2, H * 0.55); g.scale(z, z); g.rotate(0.01 * Math.sin(t * 1.3)); g.translate(-W / 2, -H * 0.55);
+  g.translate(W * 0.36, H * 0.04); g.scale(1.3, 1.3); g.translate(-W * 0.46, -H * 0.1);   // bouteille grosse et à gauche (place pour la bulle)
+  const cx = W * 0.46, bw = 300 * u, top = H * 0.1, y1 = H * 1.05;
+  // corps PET : épaule arrondie, goulot, bouchon vert
+  g.beginPath(); g.moveTo(cx - 50 * u, top + 80 * u); g.lineTo(cx - 50 * u, top + 110 * u); g.bezierCurveTo(cx - 60 * u, top + 190 * u, cx - bw / 2, top + 200 * u, cx - bw / 2, top + 300 * u);
+  g.lineTo(cx - bw / 2, y1); g.lineTo(cx + bw / 2, y1); g.lineTo(cx + bw / 2, top + 300 * u); g.bezierCurveTo(cx + bw / 2, top + 200 * u, cx + 60 * u, top + 190 * u, cx + 50 * u, top + 110 * u); g.lineTo(cx + 50 * u, top + 80 * u); g.closePath();
+  fillInk(g, 'rgba(236,244,248,0.88)', 9 * u);
+  g.save(); g.clip(); const jy = top + 560 * u; g.fillStyle = '#f2b628'; g.fillRect(cx - bw, jy, bw * 2, y1 - jy); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(cx - bw, jy, bw * 2, 10 * u);
+  g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(cx - bw / 2 + 26 * u, top + 260 * u, 18 * u, y1 - top);   // reflet
+  g.restore();
+  for (const yy of [top + 112 * u, top + 124 * u]) { g.beginPath(); g.moveTo(cx - 52 * u, yy); g.lineTo(cx + 52 * u, yy); g.lineWidth = 5 * u; g.strokeStyle = INK; g.stroke(); }
+  rr(g, cx - 56 * u, top, cx + 56 * u, top + 82 * u, 12 * u); fillInk(g, '#2f9a48', 9 * u);
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 4 * u; for (let x = cx - 44 * u; x < cx + 50 * u; x += 14 * u) { g.beginPath(); g.moveTo(x, top + 12 * u); g.lineTo(x, top + 70 * u); g.stroke(); }
+  // étiquette
+  const ly0 = top + 330 * u, ly1 = top + 640 * u, lx0 = cx - bw / 2 - 2 * u, lx1 = cx + bw / 2 + 2 * u;
+  g.beginPath(); g.rect(lx0, ly0, lx1 - lx0, ly1 - ly0); fillInk(g, '#fbf4df', 7 * u);
+  g.fillStyle = '#2f8a48'; g.fillRect(lx0 + 4 * u, ly0 + 4 * u, lx1 - lx0 - 8 * u, 16 * u); g.fillRect(lx0 + 4 * u, ly1 - 20 * u, lx1 - lx0 - 8 * u, 16 * u);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (!back) {
+    g.fillStyle = '#d8282a'; g.font = `900 ${86 * u}px "Noto Sans JP", sans-serif`; g.fillText('りんご', cx, ly0 + 95 * u);
+    g.fillStyle = '#2f8a48'; g.font = `900 ${62 * u}px "Noto Sans JP", sans-serif`; g.fillText('ジュース', cx, ly0 + 175 * u);
+    rr(g, cx - 95 * u, ly0 + 215 * u, cx + 95 * u, ly0 + 262 * u, 24 * u); g.fillStyle = '#d8282a'; g.fill(); g.fillStyle = '#fff'; g.font = `700 ${32 * u}px "Noto Sans JP", sans-serif`; g.fillText('果汁100%', cx, ly0 + 239 * u);
+    g.fillStyle = INK; g.font = `600 ${20 * u}px "Noto Sans JP", sans-serif`; g.textAlign = 'right'; g.fillText('500ml', lx1 - 16 * u, ly1 - 36 * u);
+    g.beginPath(); g.arc(lx0 + 6 * u, ly0 + 110 * u, 26 * u, -1.4, 1.4); g.fillStyle = '#d8282a'; g.fill();   // pomme qui dépasse du bord
+  } else {
+    g.textAlign = 'left'; g.fillStyle = '#8a8070'; for (let i = 0; i < 4; i++) g.fillRect(lx0 + 30 * u, ly0 + 50 * u + i * 26 * u, (i % 2 ? 150 : 190) * u, 9 * u);
+    for (const [i, txt] of [[0, 'キャップ・ラベルは'], [1, 'プラスチック'], [2, 'ボトルは'], [3, 'ペットボトル']]) {
+      const yy = ly0 + 185 * u + i * 34 * u;
+      if (i % 2 === 0) { g.beginPath(); g.moveTo(lx0 + 34 * u, yy + 14 * u); g.lineTo(lx0 + 50 * u, yy - 14 * u); g.lineTo(lx0 + 66 * u, yy + 14 * u); g.closePath(); fillInk(g, '#f2c12e', 3 * u); }
+      g.fillStyle = INK; g.font = `700 ${25 * u}px "Noto Sans JP", sans-serif`; g.fillText(txt, lx0 + 78 * u, yy); }
+  }
+  // main gantée qui tient la bouteille par le bas (pouce devant)
+  const hx = cx - bw / 2 - 30 * u, hy = top + 720 * u;
+  g.save(); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(hx - 300 * u, H * 1.25); g.lineTo(hx + 10 * u, hy + 40 * u); g.lineWidth = 168 * u; g.strokeStyle = INK; g.stroke(); g.lineWidth = 150 * u; g.strokeStyle = o.sleeve || '#2f5fe0'; g.stroke();
+  rr(g, hx - 30 * u, hy - 70 * u, hx + 120 * u, hy + 120 * u, 50 * u); fillInk(g, '#ffffff', 9 * u);
+  rr(g, hx + 60 * u, hy - 62 * u, hx + 250 * u, hy - 2 * u, 30 * u); fillInk(g, '#ffffff', 9 * u);   // pouce
+  g.beginPath(); g.arc(hx + 220 * u, hy - 32 * u, 14 * u, 0, 7); g.fillStyle = '#d8dde8'; g.fill();
+  for (const f of [0, 1]) { rr(g, cx + bw / 2 - 30 * u, hy - 40 * u + f * 62 * u, cx + bw / 2 + 50 * u, hy + 14 * u + f * 62 * u, 26 * u); fillInk(g, '#ffffff', 8 * u); }   // doigts de l'autre côté
+  g.restore();
+  g.restore();
+}
+export const INSERTS2D = { bottle_label: bottleLabel, plane_side: planeSide, zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
 export function drawInsert2d(g, W, H, name, k, t, opts = {}) { const f = INSERTS2D[name]; if (!f) return false; g.save(); f(g, W, H, k, t, opts); g.restore(); return true; }

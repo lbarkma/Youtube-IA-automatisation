@@ -21,6 +21,8 @@ def pick_music(cfg: Config, duration: float, out: Path) -> Path | None:
         style = sf.read_text(encoding="utf-8").strip()
     if style == "sad_piano":
         return sad_piano(duration, out)
+    if style == "light_toi":
+        return light_toi(duration, out)
     folder = resolve(mcfg.get("folder", "assets/music"))
     tracks = sorted(p for p in folder.glob("*") if p.suffix.lower() in AUDIO_EXT) if folder.exists() else []
     if tracks:
@@ -92,4 +94,79 @@ def sad_piano(duration: float, out: Path, bpm: float = 66.0, seed: int = 7) -> P
          f"aecho=0.8:0.6:90|160:0.35|0.25,lowpass=f=5000,afade=t=in:d=1.5,afade=t=out:st={max(0, duration - 3):.2f}:d=3",
          "-ac", "2", "-ar", "44100", out])
     log.info("Musique : piano triste synthétisé (%.0f s)", duration)
+    return out
+
+
+def light_toi(duration: float, out: Path, bpm: float = 104.0, seed: int = 3) -> Path:
+    """Fond léger et joyeux pour les longues façon TOI (Bryan, 14/12 : notre nappe en la mineur est « sombre »,
+    celle de TOI pas du tout) : marimba en do majeur (do – la m – fa – sol), basse pizzicato, petit shaker.
+    Synthétisé, donc sans droits d'auteur. Mixé très bas sous la voix par longue_auto."""
+    import wave
+
+    import numpy as np
+
+    sr = 44100
+    n = int((duration + 2) * sr)
+    buf = np.zeros(n)
+    beat = 60.0 / bpm
+    hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)  # noqa: E731
+    chords = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]]   # C Am F G
+    melody = [72, 74, 76, 79, 76, 74, 72, 69, 72, 74, 76, 74, 72, 71, 72, 74]
+    rng = np.random.default_rng(seed)
+
+    def marimba(t0: float, m: int, vel: float) -> None:
+        i0 = int(t0 * sr)
+        if i0 >= n:
+            return
+        k = min(n - i0, int(0.9 * sr))
+        t = np.arange(k) / sr
+        f = hz(m)
+        sig = np.sin(2 * np.pi * f * t) * np.exp(-t * 7) + 0.35 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 22)
+        sig *= np.minimum(1, t / 0.002)
+        buf[i0:i0 + k] += vel * sig
+
+    def pluck_bass(t0: float, m: int, vel: float) -> None:
+        i0 = int(t0 * sr)
+        if i0 >= n:
+            return
+        k = min(n - i0, int(0.6 * sr))
+        t = np.arange(k) / sr
+        f = hz(m)
+        sig = (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 6)
+        buf[i0:i0 + k] += vel * sig * np.minimum(1, t / 0.004)
+
+    def shaker(t0: float, vel: float) -> None:
+        i0 = int(t0 * sr)
+        if i0 >= n:
+            return
+        k = min(n - i0, int(0.06 * sr))
+        noise = rng.standard_normal(k) * np.exp(-np.arange(k) / sr * 70)
+        buf[i0:i0 + k] += vel * np.diff(noise, prepend=0)   # bruit aigu
+
+    t, bar = 0.0, 0
+    while t < duration + 1:
+        ch = chords[bar % 4]
+        for b in range(4):
+            pluck_bass(t + b * beat, ch[0] - 24 + (7 if b % 2 else 0), 0.28)
+        for j, m in enumerate([ch[0], ch[2], ch[1] + 12, ch[2], ch[0] + 12, ch[2], ch[1] + 12, ch[2]]):   # croches sautillantes
+            marimba(t + j * beat / 2, m, 0.14 + rng.random() * 0.03)
+        if bar % 8 >= 2:
+            for j in range(4):
+                marimba(t + j * beat + (beat / 2 if j == 3 else 0), melody[(bar * 4 + j) % 16], 0.2)
+        for j in range(8):
+            shaker(t + j * beat / 2, 0.05 if j % 2 else 0.03)
+        t += 4 * beat
+        bar += 1
+    buf = buf[: int(duration * sr)]
+    buf /= max(1e-6, np.abs(buf).max()) / 0.8
+    raw = out.with_suffix(".raw.wav")
+    with wave.open(str(raw), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((buf * 32767).astype("<i2").tobytes())
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
+         f"aecho=0.8:0.5:70:0.2,highpass=f=70,afade=t=in:d=1,afade=t=out:st={max(0, duration - 3):.2f}:d=3",
+         "-ac", "2", "-ar", "44100", out])
+    log.info("Musique : fond léger façon TOI (%.0f s)", duration)
     return out

@@ -195,6 +195,17 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   const shade = mul(col, 0.86);
   // revers du gant (poignet)
   shape(g, c => rrect(c, -26 * k, -30 * k, 26 * k, -12 * k, 8 * k), col, 6);
+  if (held === 'juice_bottle') {   // 14/12 Bryan : bouteille de jus TENUE (dessinée derrière la main, doigts refermés dessus, toujours droite)
+    fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const b = k * 1.15;
+    shape(g, c => { c.moveTo(-9 * b, -118 * b); c.lineTo(-9 * b, -104 * b); c.quadraticCurveTo(-22 * b, -96 * b, -22 * b, -80 * b); c.lineTo(-22 * b, 40 * b); c.quadraticCurveTo(-22 * b, 46 * b, -16 * b, 46 * b);
+      c.lineTo(16 * b, 46 * b); c.quadraticCurveTo(22 * b, 46 * b, 22 * b, 40 * b); c.lineTo(22 * b, -80 * b); c.quadraticCurveTo(22 * b, -96 * b, 9 * b, -104 * b); c.lineTo(9 * b, -118 * b); c.closePath(); }, '#eaf4fa', 5);
+    shape(g, c => rrect(c, -19 * b, -74 * b, 19 * b, 43 * b, 4 * b), '#f2c230', 0);   // le jus
+    shape(g, c => rrect(c, -22 * b, -30 * b, 22 * b, 14 * b, 0), '#fbf6ea', 3);   // étiquette
+    shape(g, c => rrect(c, -22 * b, 4 * b, 22 * b, 12 * b, 0), '#d8262a', 0);
+    g.fillStyle = '#d8262a'; g.font = `900 ${9 * b}px "Noto Sans JP", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('りんご', 0, -19 * b); g.fillText('ジュース', 0, -7 * b);
+    shape(g, c => rrect(c, -11 * b, -130 * b, 11 * b, -116 * b, 3 * b), '#2a8a3a', 4);   // bouchon vert
+    g.restore();
+  }
   if (!fist) {   // doigts (derrière la paume), légèrement écartés
     for (const [dx, len, rot] of [[-17, 34, 0.22], [-2, 40, 0.04], [13, 36, -0.14]]) {
       g.save(); g.translate(dx * k * side, 10 * k); g.rotate(rot * side);
@@ -313,7 +324,8 @@ export function drawTOI(g, o, x, P, opts) {
     glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX);
   };
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
-  for (const a of armPts) if (!a.front || BACK) drawArm(a);
+  const armOn = (a) => !(opts.armOff && opts.armOff[a.side < 0 ? 0 : 1]);   // 14/12 bras caché : c'est le bras 3D d'un objet qui joue (la mère verse le jus)
+  for (const a of armPts) if ((!a.front || BACK) && armOn(a)) drawArm(a);
   // ---- torse (sweat à capuche) : trapèze arrondi + ombre cel + poche + cordons
   const tw = (kid ? 92 : 108) * nar, bw0 = (kid ? 86 : 100), bw = bw0 * (1 - 0.3 * ba);
   const torso = (c) => { c.moveTo(cx - tw + lean * 0.3, shoulderY + 18); c.quadraticCurveTo(cx + lean * 0.3, shoulderY - 14, cx + tw + lean * 0.3, shoulderY + 18);
@@ -357,6 +369,12 @@ export function drawTOI(g, o, x, P, opts) {
     for (const s of [-1, 1]) { stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 9, INK); stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 4, x.strings || '#f4f4f8'); }
     if (!sit) shape(g, c => { c.moveTo(cx - 70 * S, hip - 92); c.lineTo(cx + 70 * S, hip - 92); c.lineTo(cx + 84 * S, hip - 18); c.lineTo(cx - 84 * S, hip - 18); c.closePath(); }, mul(jacket, 0.9), 5);
   }
+  if (!BACK && x.neckScarf) {   // 13/12 foulard noué au cou (hôtesse TOI : uniforme marine + foulard rouge)
+    shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 6, 40 * S, 13, 0, 0, Math.PI * 2); }, x.neckScarf, 5);
+    shape(g, c => { c.moveTo(cx + 6, shoulderY + 10); c.lineTo(cx + 40 * S, shoulderY + 58); c.lineTo(cx + 18 * S, shoulderY + 64); c.closePath(); }, x.neckScarf, 4);
+    shape(g, c => { c.moveTo(cx + 2, shoulderY + 10); c.lineTo(cx - 10 * S, shoulderY + 56); c.lineTo(cx + 12 * S, shoulderY + 52); c.closePath(); }, mul(x.neckScarf, 0.85), 4);
+    ell(g, cx + 4, shoulderY + 14, 9, 8, mul(x.neckScarf, 0.8), 3);
+  }
   if (!BACK && x.cardigan) {   // gilet ouvert sur un haut de couleur (fille TOI : gilet crème sur haut jaune)
     shape(g, c => { c.moveTo(cx - 30, shoulderY + 14); c.lineTo(cx + 30, shoulderY + 14); c.lineTo(cx + 34, hip + 8); c.lineTo(cx - 34, hip + 8); c.closePath(); }, x.top || '#f2b52e', 5);
     for (const sd of [-1, 1]) stroke(g, [[cx + sd * 30, shoulderY + 16], [cx + sd * 34, hip + 6]], 5, mul(jacket, 0.75));
@@ -392,13 +410,18 @@ export function drawTOI(g, o, x, P, opts) {
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
     if (opts.extraHead) opts.extraHead(g, { H, hc });
-    g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); return;
+    g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); if (opts.onHead) opts.onHead(H.cx, hc, ryH); return;
   }
+  if (opts.flush && opts.flush.c === 'blush' && opts.flush.k > 0.01) {   // 14/12 TOI : il rougit de plaisir = ombre rose-violet sous les deux yeux, pas toute la tête
+    const k = Math.min(1, opts.flush.k); g.save();
+    for (const sd of [-1, 1]) { const bx = H.cx + sd * rxH * 0.38, by = hc + ryH * 0.3, gr = g.createRadialGradient(bx, by, 1, bx, by, rxH * 0.32);
+      gr.addColorStop(0, `rgba(196,96,190,${0.8 * k})`); gr.addColorStop(1, 'rgba(196,96,190,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(bx, by, rxH * 0.34, ryH * 0.16, 0, 0, Math.PI * 2); g.fill(); }
+    g.restore(); }
+  else if (opts.flush && opts.flush.k > 0.01) {   // 13/12 la tête change de couleur (rougit, pâlit, verdit), sous les yeux et la bouche
+    const FL = { red: [234, 76, 60], pink: [255, 120, 150], pale: [190, 210, 235], green: [150, 200, 110] }[opts.flush.c] || [236, 70, 70];
+    g.save(); g.globalAlpha = Math.min(0.97, opts.flush.k); g.beginPath(); g.ellipse(H.cx, hc, rxH * 0.985, ryH * 0.985, 0, 0, Math.PI * 2);   // TOI « rouge tomate » : toute la tête
+    const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},${0.55 + 0.4 * Math.min(1, opts.flush.k)})`); g.fillStyle = gr; g.fill(); g.restore(); }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
-  if (opts.flush && opts.flush.k > 0.01) {   // 13/12 la tête change de couleur (rougit, pâlit, verdit), sous les yeux et la bouche
-    const FL = { red: [236, 70, 70], pink: [255, 120, 150], pale: [190, 210, 235], green: [150, 200, 110] }[opts.flush.c] || [236, 70, 70];
-    g.save(); g.globalAlpha = Math.min(0.85, opts.flush.k * 0.85); g.beginPath(); g.ellipse(H.cx, hc + ryH * 0.05, rxH * 0.95, ryH * 0.93, 0, 0, Math.PI * 2);
-    const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},0.55)`); g.fillStyle = gr; g.fill(); g.restore(); }
   // visage
   let F = FACES[P.expr] || FACES.neutral;
   if (P.exprPrev && P.exprK < 1) {   // 11/12 transition douce d'une expression à l'autre (paupières et sourcils glissent)
@@ -426,6 +449,8 @@ export function drawTOI(g, o, x, P, opts) {
   if (opts.white) for (const sd of [-1, 1]) {   // joues roses (TOI)
     if (ts && sd === ts && at > 0.55) continue; const gx = fx + sd * 58 * (ts && sd === ts ? 0.7 : 1), gy = ey + 40, gr = g.createRadialGradient(gx, gy, 2, gx, gy, 26);
     gr.addColorStop(0, 'rgba(255,130,165,0.16)'); gr.addColorStop(1, 'rgba(255,130,165,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(gx, gy, 24, 15, 0, 0, Math.PI * 2); g.fill(); }
+  if (x.cheekRing && opts.white) { const sd = x.cheekRing < 0 ? -1 : 1; if (!(ts && sd === ts && at > 0.55)) { const gx = fx + sd * 60 * (ts && sd === ts ? 0.7 : 1), gy = ey + 44;   // 13/12 marque du hublot sur la joue (TOI) : anneau rose
+    g.save(); g.lineWidth = 7; g.strokeStyle = 'rgba(235,90,120,0.9)'; g.fillStyle = 'rgba(255,170,190,0.45)'; g.beginPath(); g.ellipse(gx, gy, 26, 30, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); } }
   if (P.talkOpen > 0.12 && !P.sleep) { const o = P.talkOpen, mx = fx + turn * 14, my = hc + 64;   // 12/12 bouche ouverte au rythme de la voix
     ell(g, mx, my + 3, 10 + 5 * o, 3 + 13 * o, '#5a1e3a', 5.5); if (o > 0.4) ell(g, mx, my + 3 + 7 * o, 5 + 3 * o, 2 + 2.5 * o, '#e0707a', 0); }
   else mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 64, t);
@@ -436,6 +461,10 @@ export function drawTOI(g, o, x, P, opts) {
     if (prof <= 0.5) { g.beginPath(); g.moveTo(eyeX(-1) + 38 * eyeK(-1) - 2, ey - 4); g.lineTo(eyeX(1) - 38 * eyeK(1) + 2, ey - 4); g.stroke(); } g.restore(); }
   if (x.glasses) for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), ey, 27 * eyeK(s), 25, 'rgba(220,240,255,0.25)', 6); }
   if (x.glasses && prof <= 0.5) stroke(g, [[fx - 8, ey], [fx + 8, ey]], 6);
+  if (x.glassesUp) { const gy = hc - 0.66 * ryH; for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), gy, 25 * eyeK(s), 21, 'rgba(220,240,255,0.5)', 6); } if (prof <= 0.5) stroke(g, [[fx - 8, gy], [fx + 8, gy]], 6); }   // 13/12 lunettes relevées sur la tête
+  if (x.headband) { const y0 = hc - 0.62 * ryH, y1 = hc - 0.38 * ryH;   // 13/12 bandeau de cuisinier japonais + nœud sur le côté
+    shape(g, c => { c.moveTo(H.cx - rxH * 0.97, y1 + 6); c.quadraticCurveTo(H.cx, y1 + 22, H.cx + rxH * 0.97, y1 + 6); c.lineTo(H.cx + rxH * 0.9, y0); c.quadraticCurveTo(H.cx, y0 + 16, H.cx - rxH * 0.9, y0); c.closePath(); }, x.headband, 6);
+    ell(g, H.cx + rxH * 0.95, (y0 + y1) / 2 + 6, 16, 14, x.headband, 5); shape(g, c => { c.moveTo(H.cx + rxH * 0.98, (y0 + y1) / 2); c.lineTo(H.cx + rxH * 1.3, y0 - 20); c.lineTo(H.cx + rxH * 1.24, y1 + 10); c.closePath(); }, x.headband, 5); }
   if (F.sweat || P.expr === 'nervous') shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);
   if (P.sleep) { g.fillStyle = INK; g.font = 'bold 46px sans-serif'; const k = (t * 0.7) % 1; g.globalAlpha = 1 - k; g.fillText('z', H.cx + rxH * 0.7 + k * 30, hc - ryH * 0.9 - k * 60); g.globalAlpha = 1; }
   if (P.tears) for (const s of [-1, 1]) { const ex2 = fx + s * 34; stroke(g, [[ex2, ey + 18], [ex2 + s * 3, ey + 70 + 8 * Math.sin(t * 6 + s)]], 9, '#7cc8ff'); }
@@ -456,13 +485,14 @@ export function drawTOI(g, o, x, P, opts) {
   if (opts.extraHead) opts.extraHead(g, { H, hc });
   g.restore();
   // ---- bras devant (gestes)
-  for (const a of armPts) if (a.front) drawArm(a);
+  for (const a of armPts) if (a.front && armOn(a)) drawArm(a);
   if (P.phone && armPts[1]) { const [px, py] = armPts[1].pts[2]; shape(g, c => rrect(c, px - 20, py - 66, px + 20, py + 4, 8), '#3a3f5a', 5);   // 12/12 Bryan : téléphone tenu = on voit le DOS (l'écran est tourné vers le perso)
     shape(g, c => rrect(c, px - 15, py - 60, px, py - 40, 5), '#23263a', 0); ell(g, px - 10, py - 55, 3.5, 3.5, '#7a86b8', 0); ell(g, px - 5, py - 46, 3.5, 3.5, '#7a86b8', 0); }
   g.restore();
   if (bend) for (const a of armPts) for (const q of a.pts) { const c = Math.cos(bs * bend), sn = Math.sin(bs * bend), dx = q[0] - cx, dy = q[1] - hip; q[0] = cx + dx * c - dy * sn; q[1] = hip + dx * sn + dy * c; }   // mains en coordonnées carte
   g.restore();
   if (opts.onArms) opts.onArms(armPts);
+  if (opts.onHead) opts.onHead(H.cx, hc, ryH);   // 14/12 centre de la tête DESSINÉE (bulles : la queue vise la vraie tête)
 }
 
 /** Figurant aléatoire (élève de la classe…) : tenue tirée au sort d'après la graine. */

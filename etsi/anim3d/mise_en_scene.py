@@ -113,6 +113,14 @@ SETS.update({
     "plaza_night_real": _gen((-14, 14, -14, 14), {"stage_p": (0.0, -1.5)},
                              ([2.2, 1.7, 5.2], [-0.4, 1.9, -3.0]), ([-2.0, 1.9, -6.0], [0.3, 1.0, 1.0])),
 })
+try:   # 14/12 lieux de la longue « copier un talent » (fichier tenu par ce fil-là)
+    try:
+        from .sets5 import SETS5
+    except ImportError:
+        from sets5 import SETS5
+    SETS.update(SETS5)
+except ImportError:
+    pass
 
 SET_ALIASES = {"classe_real": "classroom_real", "couloir_real": "hallway_real", "cour_real": "schoolyard_real",
                "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real", "piscine_real": "pool_real"}
@@ -369,7 +377,8 @@ class Stage:
             if m.startswith("orbit"):
                 s["orbit"] = 0.4 if s.get("framing") == "over_shoulder" else 0.8   # amorce : petit arc, l'épaule reste au bord du cadre
         # 13/12 la tête change de couleur avec l'émotion (TOI : l'hôtesse devient rouge tomate pendant la phrase)
-        FL = {"angry": ("red", 0.55), "shy": ("pink", 0.6), "love": ("pink", 0.6), "embarrassed": ("red", 0.7), "scared": ("pale", 0.5), "shock": ("pale", 0.4), "sick": ("green", 0.6)}
+        FL = {"angry": ("red", 0.55), "shy": ("blush", 1.0), "love": ("blush", 1.0), "flattered": ("blush", 1.0),   # 14/12 Bryan : chez TOI il rougit (ombre rose sous les yeux)
+               "embarrassed": ("red", 0.7), "scared": ("pale", 0.5), "shock": ("pale", 0.4), "sick": ("green", 0.6)}
         for s in self.shots:
             d = s["end"] - s["start"]
             for (fa, fb, fw, fc) in getattr(self, "_flushes", []):
@@ -491,6 +500,8 @@ class Stage:
             self.__dict__.setdefault("_trans", []).append((a, b, bt.get("translate_who") or who, dict(bt["translate"])))
         if bt.get("live"):   # 13/12 la scène est filmée EN DIRECT : interface de live par-dessus (spectateurs qui montent, commentaires, cœurs)
             self.__dict__.setdefault("_lives", []).append((a, b, dict(bt["live"])))
+        for L in ([bt["label"]] if isinstance(bt.get("label"), dict) else bt.get("label") or []):   # 14/12 étiquette de pouvoir (« TALENT COPIÉ ») : posée sur le perso jusqu'à {"off": true}
+            self.__dict__.setdefault("_labels", []).append((a + float(L.get("at", 0.4)), L.get("role") or who, dict(L)))
         for r, v in (bt.get("heights") or {}).items():
             self.y[r] = float(v)
         for r, (y0, y1) in (bt.get("climb") or {}).items():
@@ -581,6 +592,45 @@ class Stage:
                 self.add(r0, r1, "closeup", [self.char(to_role, "coin_look" if obj == "coin" else "phone", react or "content", face_to=who)], focus=0, camera="zoom_in")
                 for j, (q0, q1) in enumerate(rest[1:]):   # puis la réaction de celui qui a donné (jamais deux fois le même cadrage de suite)
                     self.add(q0, q1, "closeup" if j % 2 == 0 else "medium", [self.char(who, "sad" if (expr in ("sad", "nervous")) else "idle", expr, face_to=to_role)], focus=0, camera="dolly")
+            return
+
+        if do.startswith("handshake:") and do.split(":", 1)[1] in self.pos:   # 14/12 poignée de main : plan à deux, puis GROS PLAN des deux mains (la bague brille), puis réactions
+            o = do.split(":", 1)[1]
+            if _d(self.pos[who], self.pos[o]) > 1.0:
+                self.pos[who] = self.stand_near(o, who); self.seated[who] = False; self.slot[who] = None
+            self.seated[o] = False if not self.seated.get(o) else self.seated[o]
+            gx, gz = self.pos[who]; rx, rz = self.pos[o]
+            mid = [round((gx + rx) / 2, 3), 0.98, round((gz + rz) / 2, 3)]
+            segs = self.split(a, b)
+            if len(segs) < 3 and b - a >= 3 * MIN_SHOT:
+                segs = [(a, a + (b - a) * 0.35), (a + (b - a) * 0.35, a + (b - a) * 0.72), (a + (b - a) * 0.72, b)]
+            elif len(segs) < 2 and b - a >= 2 * MIN_SHOT:
+                segs = [(a, (a + b) / 2), ((a + b) / 2, b)]
+            ax, az = gx - rx, gz - rz; L = math.hypot(ax, az) or 1.0; px, pz = -az / L, ax / L
+            bd = self.G.get("bounds")
+            if bd:
+                room = lambda sg: _d((min(max(mid[0] + sg * px * 2, bd[0]), bd[1]), min(max(mid[2] + sg * pz * 2, bd[2]), bd[3])), (mid[0], mid[2]))
+                if room(-1) > room(1) + 0.1:
+                    px, pz = -px, -pz
+            def pair(t_meet, w_end):
+                W = [[0, 0.2], [t_meet, 1], [w_end, 1]]
+                return [self.char(o, "idle", bt.get("react") or "neutral", face_to=who, reach={"arm": "right", "at": mid, "w": W}),
+                        self.char(who, "idle", expr or "content", face_to=o, reach={"arm": "right", "at": mid, "w": W})]
+            tall = max(self.tall(who), self.tall(o))
+            for i, (s0, s1) in enumerate(segs):
+                self._t = (s0, s1); d = s1 - s0
+                if i == 0:   # plan à deux de profil : les mains se tendent et se rejoignent
+                    dd = 2.0 * (1 + 0.9 * (tall - 1))
+                    self.add(s0, s1, "medium", pair(round(d * 0.7, 2), d + 5), focus=1, camera="static",
+                             cam_pos=[round(mid[0] + px * dd, 3), round(1.55 * (1 + 0.4 * (tall - 1)), 3), round(mid[2] + pz * dd, 3)],
+                             cam_look=[mid[0], round(1.25 * (1 + 0.4 * (tall - 1)), 3), mid[2]], cam_fov=46, near_cull=1.0)
+                elif i == 1:   # gros plan des deux mains serrées (fond = vrai décor 3D) : éclair de la bague
+                    self.add(s0, s1, "closeup", pair(0.0, d + 5), focus=1, camera="zoom_in",
+                             cam_pos=[round(mid[0] + px * 0.75, 3), round(mid[1] + 0.22, 3), round(mid[2] + pz * 0.75, 3)],
+                             cam_look=mid, cam_fov=38, near_cull=0.3, fx=["sparkle", "flash"])
+                else:   # réactions en alternance
+                    r = o if i % 2 == 0 else who
+                    self.add(s0, s1, ["closeup", "medium"][i % 2], [self.char(r, "shock" if r == who else "idle", (expr or "shock") if r == who else (bt.get("react") or "neutral"), face_to=o if r == who else who)], focus=0)
             return
 
         if do.startswith("transform:"):   # 13/12 le perso se transforme en un autre rôle (âge qui change à minuit) : il rétrécit dans un éclair, puis l'autre est à sa place
@@ -712,8 +762,8 @@ class Stage:
         for (ta, tb, tw, to) in getattr(self, "_trans", []):
             for s in self.shots:
                 cs = s.get("chars") or []
-                if s["start"] < tb and s["end"] > ta and cs and cs[s.get("focus", 0)]["role"] == tw and s.get("framing") != "insert":
-                    s["bubble"] = {**to, "at": round(max(0.0, ta - s["start"]) + 0.15, 2)}
+                if s["start"] < tb and s["end"] > ta and any(c["role"] == tw and not c.get("_cast") for c in cs) and s.get("framing") != "insert":
+                    s["bubble"] = {**to, "who": tw, "at": round(max(0.0, ta - s["start"]) + 0.15, 2)}   # 14/12 la bulle vise celui qui parle, où qu'il soit dans le plan
         for (la, lb, lo) in getattr(self, "_lives", []):   # compteur continu d'un plan à l'autre : chaque plan reçoit sa part de la montée
             v0, v1 = lo.get("viewers", [150, 20000]); cm = lo.get("comments") or []
             for s in self.shots:
@@ -732,12 +782,27 @@ class Stage:
 def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
     """Renvoie une spec complète (base = champs globaux : real, exposure, badges…)."""
     # 12/12 une longue = plusieurs SCÈNES (lieux) à la suite : {"scenes": [{set, cast, beats}, …]} (temps absolus)
-    shots, board = [], None
+    shots, board, stages = [], None, []
     for k, sc in enumerate(scene.get("scenes") or [scene]):
         st = Stage(sc, seed + k); st.spec = base or scene.get("spec") or {}
-        shots += st.run(sc)
+        shots += st.run(sc); stages.append(st)
         board = board or st.board
     shots.sort(key=lambda x: x["start"])
+    labs = sorted(sum((getattr(st, "_labels", []) for st in stages), []), key=lambda x: x[0])   # 14/12 étiquettes de pouvoir, d'une scène à l'autre
+    if labs:
+        end_all = max(s["end"] for s in shots)
+        for s in shots:
+            for c in s.get("chars") or []:
+                ev = [e for e in labs if e[1] == c["role"] and e[0] < s["end"] - 0.05]
+                if not ev or ev[-1][2].get("off"):
+                    continue
+                t0, _, L = ev[-1]
+                t1 = next((e[0] for e in labs if e[1] == c["role"] and e[0] > t0 and e[2].get("off")), end_all)
+                lab = {k: L[k] for k in ("icon", "text", "hours", "scale") if k in L}
+                lab.update(t0=round(t0, 3), t1=round(t1, 3))
+                if t0 >= s["start"] - 0.01:
+                    lab["at"] = round(t0 - s["start"], 2)
+                c["label"] = lab
     for s in shots:   # 13/12 la distribution de chaque plan est déjà complète ici : le moteur ne doit pas y ajouter les persos d'autres scènes du même décor (fantômes)
         s["continuity"] = False
     spec = dict(base or {})

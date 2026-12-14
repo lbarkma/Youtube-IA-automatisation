@@ -3,7 +3,7 @@
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { THREE, clamp, lerp, ease, easeOut, easeBack, noise, hash, POST_ON } from './core.js';
 import { makePost, DOF } from './post.js';
-import { makeChar2d, pose2d, draw2d } from './chars2d.js';
+import { makeChar2d, pose2d, draw2d, DRAWN_HELD } from './chars2d.js';
 const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI : figurants, caméra plus vivante, gros plans serrés
 const STYLE2D = (window.SPEC || {}).char_style !== '3d'   // persos 2D dessinés par défaut (validé par Bryan le 03/12);   // persos 2D dessinés (03/12, essai style Mr omi)
 import { makeChar, pose, headPos, SITTING, ROLES, isLying } from './chars.js';
@@ -86,6 +86,19 @@ if (CONTINUITY) {
   });
 }
 
+// 14/12 Bryan : « la mère attrape la bouteille… et le plan suivant la bouteille disparaît ». OBJETS EN CONTINUITÉ :
+// un objet tenu ("holding") reste dans la main du même perso aux plans suivants du même décor, jusqu'à ce qu'il le pose
+// ("holding": null) ou qu'un autre perso prenne le même objet (passation). Désactivable : SPEC.carry_props = false.
+if (SPEC.carry_props !== false) {
+  const HOLD = {}, ACT_HOLD = new Set(['phone', 'read', 'drink', 'eat', 'play']);
+  shots.forEach(s => { const H = HOLD[s.bg || 'studio'] = HOLD[s.bg || 'studio'] || {}, chs = s.chars || [];
+    chs.forEach(c => { if (!c.holding || /_back$/.test(c.holding)) return;
+      for (const r of Object.keys(H)) if (r !== c.role && H[r] === c.holding) delete H[r]; });   // passation : l'ancien porteur n'a plus l'objet
+    chs.forEach(c => { if (!c.role) return;
+      if ('holding' in c) { if (c.holding && c.holding_until === undefined) H[c.role] = c.holding; else delete H[c.role]; }
+      else if (H[c.role] && !ACT_HOLD.has(c.action)) { c.holding = H[c.role]; c._carried = true; } }); });
+}
+
 let setCache = { key: null }, built = null;
 const missing = new Set();
 
@@ -160,7 +173,7 @@ function buildShot(shot) {
     } else if (ch.seated && info.sofa && Math.abs(ch.base.x) < 1.2) { ch.base.z = info.sofa.z + 0.25; ch.seatY = info.sofa.y; }
     else ch.seatY = info.seatY ?? 0.47;
     // objet tenu en main
-    const holdName = (ch.is2d && /_back$/.test(ch.spec.holding || '')) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
+    const holdName = (ch.is2d && (/_back$/.test(ch.spec.holding || '') || DRAWN_HELD.has(ch.spec.holding))) ? null : ch.spec.holding || ({ phone: 'phone', read: 'book', drink: 'cup', eat: 'sandwich', play: 'controller' })[ch.action];
     if (holdName) { const p = makeProp(holdName); p.scale.setScalar(holdName === 'book' ? 0.8 : 1); if (p.userData.missing) missing.add('objet:' + holdName); const hand = ch.arms[1].hand; p.position.set(0, -0.1, 0.03); p.rotation.x = ch.action === 'read' ? -1.1 : -0.3; hand.add(p); ch.held = p; }
   });
   // objets du plan
@@ -204,7 +217,8 @@ function buildShot(shot) {
     const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
     const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
     const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['fidget', 'write', 'fidget', 'talk', 'fidget', 'laugh', 'fidget', 'read'];   // 12/12 TOI : les élèves assis s'occupent les mains
-    info.extras.slice(0, nE).forEach(([x, z, y0, kind], i) => {   // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins), 4e = 'swim'
+    info.extras.slice(0, nE).forEach(([x, z, y0, kind], i) => { if (info.cullables && chars.some(c => Math.hypot(c.base.x - x, c.base.z - z) < 0.3)) return;   // 13/12 avion : la place d'un perso du plan n'a pas de passager en double
+     // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins), 4e = 'swim'
       const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1, swim: kind === 'swim' }, 40 + i); e.spec = { role: 'extra', extra: true };
       e.base = new THREE.Vector3(x, y0 || 0, z); if (kind === 'swim') { e.swimDraw = true; e.swim = { z0: z, amp: 2.2 + (i % 3) * 0.6, sp: 0.45 + (i % 4) * 0.08, ph: i * 1.7 }; e.action = 'swim';
         const sp = new THREE.Group(); for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.045 + (k % 3) * 0.015, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 })); m.userData.k = k; m.material.userData.outlineParameters = { visible: false }; sp.add(m); }
@@ -221,6 +235,7 @@ function buildShot(shot) {
   const acts = [];
   for (const pr of shot.props3d || []) {   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
     let m = null;
+    if (pr.owner) { const oc = chars.find(c => c.spec.role === pr.owner); if (oc) { oc.armOff = [pr.arm === 'left', pr.arm !== 'left']; if (pr.mirror === undefined) { const cp = shot.cam_pos ? new THREE.Vector3(...shot.cam_pos) : new THREE.Vector3(0, 1.4, 5), cl = shot.cam_look ? new THREE.Vector3(...shot.cam_look) : new THREE.Vector3(0, 1, 0); const right = cl.sub(cp).cross(new THREE.Vector3(0, 1, 0)).normalize(); pr.mirror = oc.base.clone().sub(new THREE.Vector3(...pr.pos)).dot(right) < 0; } } }   // bras qui part du côté où est le perso   // 14/12 la main de l'objet est celle d'un perso du plan : on cache son bras dessiné (pas de 3e bras)
     if (String(pr.kind || '').startsWith('act_')) { const a = buildAct(pr, makeProp); if (a) { a.userData.real = true; scene.add(a); objects.push(a); acts.push(a); } continue; }   // 13/12 objets qui jouent (verser, renverser, tomber, vibrer)
     if (pr.kind === 'pouch') { const [L, Wd, Hh] = pr.size || [0.22, 0.11, 0.065], r = Wd / 2;
       m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, L - Wd), 12, 32), new THREE.MeshStandardMaterial({ color: pr.color || '#5b3fc4', roughness: 0.62 }));
@@ -235,7 +250,7 @@ function buildShot(shot) {
 // ------------------------------------------------------------------ caméra
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 function clampCam(p, info) {
-  if (!info.room || info.outdoor) return p;
+  if (!info.room || info.outdoor || (built && built.shot && built.shot.hide_wall != null)) return p;   // vue en coupe : la caméra est hors de la cabine
   const { w, d, h } = info.room; const m = info.key === 'car' ? 0.05 : 0.15;
   p.x = clamp(p.x, -w / 2 + m, w / 2 - m); p.z = clamp(p.z, -d / 2 + m, d / 2 - m + (info.key === 'car' ? 0.15 : 0)); p.y = clamp(p.y, 0.3, h - 0.1);
   return p;
@@ -356,7 +371,7 @@ function cameraFor(B, t, u) {
     const off = pos.clone().sub(target); pos = target.clone().add(off.multiplyScalar(lerp(shot.push ?? 1.9, 1, easeInOut(u)))); pos.y += lerp(0.75, 0, easeInOut(u));   // part d'au-dessus des têtes (jamais dans un perso)
   } else if (cam === 'path' && Array.isArray(shot.cam_path) && shot.cam_path.length > 1) {   // trajet posé à la main [{t, pos, look, fov}] (t de 0 à 1)
     const P = shot.cam_path; let i = 0; while (i < P.length - 2 && u > P[i + 1].t) i++;
-    const a = P[i], b = P[i + 1], kk = easeInOut(clamp((u - a.t) / Math.max(1e-3, b.t - a.t)));
+    const a = P[i], b = P[i + 1], uu = clamp((u - a.t) / Math.max(1e-3, b.t - a.t)), kk = shot.path_ease === 'inout' ? easeInOut(uu) : 0.45 * uu + 0.55 * easeInOut(uu);   // 14/12 TOI : la caméra bouge dès la 1re image (pas de départ arrêté)
     pos = V(...a.pos).lerp(V(...b.pos), kk); target = V(...a.look).lerp(V(...b.look), kk); fov = lerp(a.fov ?? fov, b.fov ?? fov, kk);
   }
   else if (cam === 'zoom_in') fov *= lerp(1.12, 0.82, k); else if (cam === 'zoom_out') fov *= lerp(0.8, 1.12, k);
@@ -432,7 +447,9 @@ function animate(B, t) {
     {   // 12/12 "reach": { arm, at: [x,y,z], w: [[t, poids]…] } (main qui rejoint un point) ; "hold_seq": [[t, {left, right}]] (qui tient la pièce, à l'image près)
       const RS = ch.spec.reach; if (RS) { const K = RS.w || [[0, 1]]; let w = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) w = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const q = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); w = K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } }
         ch.reachNow = { i: RS.arm === 'left' ? 0 : 1, at: RS.at, w }; } else ch.reachNow = null;
-      let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn; }
+      let hn = null; if (Array.isArray(ch.spec.hold_seq)) for (const [at, v] of ch.spec.hold_seq) if (tShot >= at) hn = v; ch.holdNow = hn;
+      ch.tShot = tShot;
+      ch._holdOff = (ch.spec.holding_from !== undefined && tShot < ch.spec.holding_from) || (ch.spec.holding_until !== undefined && tShot >= ch.spec.holding_until); }   // objet pris / lâché pendant le plan
     const speaking = !frozen && (action === 'talk' || action === 'sit_talk');
     // 12/12 lèvres calées sur la VRAIE voix : SPEC.speech[role] = { t0, fps, env: "0359…" } (ouverture 0-9 par image, tirée de l'audio)
     const SP = SPEC.speech && ch.spec.role && SPEC.speech[ch.spec.role]; let talkOpen;
@@ -498,6 +515,17 @@ window.render = function (t) {
   applyMood(built, t);
   if (built.info.tick) built.info.tick(t);
   cameraFor(built, t, u);
+  if (built.info.roofParts) { const vis = built.shot.roof !== false && !(built.shot.roof_until && t - built.shot.start < built.shot.roof_until); for (const o of built.info.roofParts()) o.visible = vis; for (const o of built.info.outsideParts()) o.visible = !vis; for (const o of built.info.skyPlanes) o.visible = vis; if (!vis) { if (scene.background) scene.userData.bg = scene.background; scene.background = null; } else if (!scene.background && scene.userData.bg) scene.background = scene.userData.bg; }   // 13/12 avion : plan d'ouverture « en coupe », vu d'au-dessus sans le toit (TOI)
+  if (built.info.sideParts) { for (const k of ['-1', '1']) for (const o of built.info.sideParts[k]) if (!built.info.skyPlanes.includes(o) && !(built.info.roofParts().includes(o))) o.visible = true;
+    if (built.shot.hide_wall != null) for (const o of built.info.sideParts[String(built.shot.hide_wall)]) o.visible = false; }   // 13/12 vue en coupe de côté (TOI : schéma de la cabine)
+  if (built.info.cullables) {   // 13/12 avion : le dossier de la rangée devant (entre la caméra et le sujet, tout près de l'objectif) disparaît, comme chez TOI
+    if (!built.setCull) { built.setCull = new Set(); const sh = built.shot, fwd = new THREE.Vector3(), lim = sh.set_cull ?? 1.05;
+      if (lim > 0) for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);
+        const fz = built.focus ? headPos(built.focus).sub(camera.position).dot(fwd) : 99;
+        for (const o of built.info.cullables) { const q = o.userData.center.clone().sub(camera.position), z = q.dot(fwd); if (z > -0.4 && z < Math.min(lim, fz - 0.2) && q.length() < lim + 0.6) built.setCull.add(o); } }
+      for (const o of built.info.cullables) o.visible = !built.setCull.has(o);
+      built.seatHide = (built.extras || []).filter(e => [...built.setCull].some(o => Math.abs(o.position.x - e.base.x) < 0.12 && Math.abs(o.position.z - e.base.z) < 0.2));
+      animate(built, t); cameraFor(built, t, u); } }
   if (CONTINUITY) {   // 11/12 calibrage TOI : pas de grosse tête floue collée à l'objectif ; shot.hide = rôles hors champ voulu
     // décidé UNE fois pour tout le plan (début et fin du mouvement de caméra) : personne n'apparaît ni ne disparaît en plein plan.
     // Seuls les figurants et les persos ajoutés par la continuité peuvent être écartés, jamais les persos cités dans le plan.
@@ -513,6 +541,7 @@ window.render = function (t) {
               if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } } } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
+  if (built.seatHide) for (const e of built.seatHide) e.root.visible = false;   // passager dont le siège a été retiré (trop près de l'objectif)
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
     for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
@@ -529,7 +558,11 @@ window.render = function (t) {
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
     post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1), grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1), fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
   } else effect.render(scene, camera);
-  let focusScreen = null;
+  let focusScreen = null; const headsBy = {};   // 14/12 tête de chaque perso à l'écran : la bulle vise CELUI QUI PARLE (bubble.who), pas le perso « focus »
+  for (const c of built.chars) { if (!c.spec || !c.spec.role || c.pov) continue; let hp = headPos(c), tp = hp.clone().add(V(0, 0.4 * c.scale, 0));
+    if (c.head2d && c.card) { c.card.updateWorldMatrix(true, false); hp = c.card.localToWorld(V(c.head2d.x, c.head2d.y, 0)); tp = c.card.localToWorld(V(c.head2d.x, c.head2d.y + c.head2d.r, 0)); }
+    const a = hp.clone().project(camera), b = tp.clone().project(camera);
+    if (a.z < 1) headsBy[c.spec.role] = [(a.x + 1) / 2 * RW, (1 - a.y) / 2 * RH, Math.abs((b.y - a.y) / 2 * RH)]; }
   if (built.focus && !built.focus.pov) {
     const hp = headPos(built.focus); const top = hp.clone().add(V(0, 0.4 * built.focus.scale, 0));
     const a = hp.clone().project(camera), b = top.clone().project(camera);
@@ -551,10 +584,19 @@ window.render = function (t) {
     const bt = ch.spec.badge_to, bat = ch.spec.badge_at ?? 0.5, rk = bt !== undefined ? clamp((tShot - bat) / 0.35) : 1;
     if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), delta: bt !== undefined && tShot < bat ? undefined : ch.spec.badge_delta, k: bt !== undefined ? clamp((tShot - bat) / 1.1) : Math.min(1, tShot / 0.9) }); }
   badges.sort((p, q) => q.d - p.d);
-  drawOverlay(overlay, { badges, shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen,
+  const labels = [];   // 14/12 étiquette « talent copié » : posée au-dessus de la main droite du perso (sinon de la tête)
+  for (const c of built.chars) { const LB = c.spec && c.spec.label; if (!LB || LB.off || c.pov || c.root.visible === false) continue;
+    let wp = null; const hd = c.arms && c.arms[1] && c.arms[1].hand; if (hd) { wp = new THREE.Vector3(); hd.getWorldPosition(wp); }
+    if (!wp || built.shot.framing === 'wide') wp = (headsBy[c.spec.role] ? null : headPos(c));
+    let sx, sy; if (wp) { const q = wp.project(camera); if (q.z > 1) continue; sx = (q.x + 1) / 2 * RW; sy = (1 - q.y) / 2 * RH; } else { const H0 = headsBy[c.spec.role]; sx = H0[0]; sy = H0[1] - H0[2] * 1.2; }
+    const gauge = LB.t1 != null && LB.t0 != null ? 1 - (t - LB.t0) / Math.max(0.1, LB.t1 - LB.t0) : 1;
+    labels.push({ ...LB, x: sx, y: sy, W: RW, H: RH, gauge }); }
+  drawOverlay(overlay, { labels, badges, shot: built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot, u, t, tShot, spec: { ...SPEC, W: RW, H: RH }, focusScreen, speakers: headsBy, focusRole: built.focus && built.focus.spec && built.focus.spec.role,
     pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: (SPEC.real || SPEC.all_white) ? '#ffffff' : built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });
   return true;
 };
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
 window.MISSING = missing;
-Promise.all([document.fonts.load('40px Caveat'), document.fonts.load('bold 40px Caveat')]).catch(() => {}).then(() => REAL ? preloadReal(SPEC, NEEDS_REAL) : null).catch(e => console.warn(e)).then(() => { window.ready = true; });   // écriture manuscrite (tableau, feuilles) avant la 1re image
+// 13/12 texte japonais (bulles de traduction, étiquettes) : on charge les morceaux de police qui contiennent ces caractères
+const JA_TXT = () => { const t = JSON.stringify(SPEC); return 'あいうえおかきくけこアイウエオ日本語' + (t.match(/[\u3000-\u9fff\uff00-\uffef]/g) || []).join(''); };
+Promise.all([document.fonts.load('40px Caveat'), document.fonts.load('bold 40px Caveat'), document.fonts.load('700 40px "Noto Sans JP"', JA_TXT()), document.fonts.load('400 40px "Noto Sans JP"', JA_TXT())]).catch(() => {}).then(() => REAL ? preloadReal(SPEC, NEEDS_REAL) : null).catch(e => console.warn(e)).then(() => { window.ready = true; });   // écriture manuscrite (tableau, feuilles) avant la 1re image

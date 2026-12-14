@@ -33,7 +33,7 @@ from pathlib import Path
 
 from ..config import load_config
 from ..models import AudioSegment
-from ..music import pick_music
+from ..music import light_toi, pick_music
 from ..sfx import sfx_file
 from ..utils import log, media_duration, run
 from ..voice import CHARACTER_VOICES_BY_LANG, EMOTIONS, get_voice
@@ -153,7 +153,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     bt["show"] = "coin"   # 13/12 argent dont on parle : la pièce en gros plan dans la main (TOI en montre souvent)
             if ln.get("show") or bt.get("show"):
                 last_show = t
-            for k in ("to", "react", "show", "board", "heights", "climb"):
+            for k in ("to", "react", "show", "board", "heights", "climb", "label"):
                 if ln.get(k) is not None:
                     bt[k] = ln[k]
             for r, v in (ln.get("badge") or {}).items():   # compteur d'un perso qui change pendant la réplique
@@ -200,7 +200,8 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     cues = sfx_cues_toi(spec)
     files = [(tt, sfx_file(nm, outdir / "sfx"), v) for tt, nm, v in cues]
     files = [(tt, f, v) for tt, f, v in files if f]
-    music = pick_music(cfg, total, outdir / "musique.m4a") if script.get("music", True) else None
+    style = script.get("music_style", "light_toi")   # 14/12 Bryan : la nappe sombre ne ressemble pas à TOI → fond léger et joyeux par défaut
+    music = None if not script.get("music", True) else (light_toi(total, outdir / "musique.m4a") if style == "light_toi" else pick_music(cfg, total, outdir / "musique.m4a"))
     ins = ["-i", str(voice_wav)]
     filt = ["[0:a]aformat=channel_layouts=stereo,asplit=2[voix][key]"]   # 13/12 pas de compresseur sur la voix : Bryan l'a trouvée « robotique, mauvais micro » (bruit de fond remonté)
     mixes = ["[voix]"]
@@ -213,7 +214,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
         m = len(files) + 1
         ins += ["-i", str(music)]
         # 13/12 mesuré sur 5 min de TOI : pas de mélodie audible, juste un fond grave ~34 dB sous la voix (nous : ~19 dB, mélodie nette) → fond très bas et adouci
-        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,lowpass=f=900,volume=0.025[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
+        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,{'lowpass=f=7000,volume=0.05' if style == 'light_toi' else 'lowpass=f=900,volume=0.025'}[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
         mixes.append("[mud]")
     else:
         filt.append("[key]anullsink")

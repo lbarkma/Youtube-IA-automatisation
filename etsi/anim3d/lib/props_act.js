@@ -8,6 +8,7 @@ import { THREE, clamp, lerp, ease, easeOut } from './core.js';
 
 const INK = '#2a2160';
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, ...o });
+const STD = std;
 // contour encré comme les persos : copie de la forme, faces arrière, un peu plus grosse
 function inked(geo, mat, scale = 1.06) {
   const g = new THREE.Group(), m = new THREE.Mesh(geo, mat), o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }));
@@ -58,7 +59,7 @@ function actPour(pr) {
   const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0075, 1, 10), std(col, { roughness: 0.2, emissive: col, emissiveIntensity: 0.15 })); stream.visible = false;
   const drips = [0, 1, 2].map(k => { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 1, 8), std(col, { roughness: 0.2 })); d.visible = false; d.userData.a = k * 2.1 + 0.6; return d; });
   g.add(cup, liq, pud, piv, stream, ...drips, arm);
-  const mouth = new THREE.Vector3(), hw = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), AD = new THREE.Vector3(-0.42, 0.5, -0.32);
+  const mouth = new THREE.Vector3(), hw = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), AD = new THREE.Vector3(pr.mirror ? 0.42 : -0.42, 0.5, -0.32);
   g.userData.act = (ts) => {
     const t = Math.max(0, (ts - at) * sp);
     const tilt = lerp(0.35, 2.05, ease(clamp(t / 0.45)));   // la bouteille se penche (20° → 118°)
@@ -71,9 +72,10 @@ function actPour(pr) {
     cuff.getWorldPosition(hw); g.worldToLocal(hw); { const d = AD.clone(), L = d.length(); arm.scale.set(1, L, 1); arm.position.copy(hw).add(d.clone().multiplyScalar(0.5)).add(new THREE.Vector3(-0.01, 0.03, 0)); arm.quaternion.setFromUnitVectors(up, d.normalize()); }
     stream.visible = flowing; if (flowing) { const end = new THREE.Vector3(mouth.x, 0.008 + level * H * 0.97, mouth.z), d = end.clone().sub(mouth), L = Math.max(0.01, d.length()); stream.scale.set(1, L, 1); stream.position.copy(mouth).add(d.clone().multiplyScalar(0.5)); stream.quaternion.setFromUnitVectors(up, d.normalize().negate()); }   // filet droit du goulot au fond du verre
     const ov = pr.overflow ? clamp((t - 1.0) / 1.3) : 0;   // ça déborde : coulures sur le verre + flaque qui s'étale
-    pud.scale.setScalar(Math.max(0.001, easeOut(ov) * 0.2)); pud.position.x = 0.03 * ov;
+    pud.scale.setScalar(Math.max(0.001, easeOut(ov) * (pr.puddle ?? 0.12))); pud.position.x = 0.03 * ov;
     drips.forEach((d, k) => { const on = ov > 0.02 + k * 0.08; d.visible = on; if (on) { const L = H * clamp((ov - k * 0.08) * 3); d.scale.set(1, Math.max(0.001, L), 1); d.position.set(Math.cos(d.userData.a) * R * 0.98, H - L / 2, Math.sin(d.userData.a) * R * 0.98); } });
   };
+  if (pr.done) { const f0 = g.userData.act; g.userData.act = (ts) => { f0(ts); piv.visible = false; arm.visible = false; stream.visible = false; drips.forEach(d => { d.visible = false; }); }; }   // 14/12 après coup : verre plein + flaque, plus de bouteille
   return g;
 }
 
@@ -108,10 +110,54 @@ function actRing(pr) {   // téléphone posé qui vibre, écran allumé
   return g;
 }
 
+// 13/12 bouteille de jus en plastique tenue par une main blanche, étiquette lisible (TOI : « りんごジュース », on lit les petits caractères)
+function labelTex(pr) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = pr.label_bg || '#fbf6e8'; g.fillRect(0, 0, 1024, 512);
+  g.fillStyle = '#d8262a'; g.fillRect(0, 0, 1024, 46); g.fillRect(0, 466, 1024, 46);
+  g.fillStyle = '#2a7a3a'; g.fillRect(0, 46, 1024, 10);
+  g.fillStyle = '#c81e24'; g.font = '900 128px "Noto Sans JP", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.save(); g.translate(256, 0); g.scale(0.62, 1); g.font = '900 150px "Noto Sans JP", sans-serif'; const T = pr.title || 'りんごジュース'; if (T.length > 3) { g.fillText(T.slice(0, 3), 0, 130); g.fillText(T.slice(3), 0, 280); } else g.fillText(T, 0, 190); g.restore();
+  g.fillStyle = '#d8262a'; g.fillRect(156, 360, 200, 56); g.fillStyle = '#ffffff'; g.font = '700 40px "Noto Sans JP", sans-serif'; g.fillText(pr.sub || '果汁100%', 256, 390);
+  
+  g.fillStyle = '#3a3a3a'; g.font = '500 26px "Noto Sans JP", sans-serif'; g.textAlign = 'left';
+  (pr.small || ['原材料名：りんご（国産）', '内容量：500ml', 'キャップはプラスチック', 'ごみとして分別してください', '開栓後は冷蔵庫に保管']).forEach((l, i) => g.fillText(l, 560, 120 + i * 52));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function actBottle(pr) {
+  const g = new THREE.Group(), col = pr.color || '#f2c230', at = pr.at ?? 0;
+  const bot = juiceBottleMesh(pr); g.add(bot);
+  const hand = gloveArm(pr.sleeve); hand.scale.setScalar(1.0); hand.position.set(0.02, 0.0, -0.045); hand.rotation.y = Math.PI; bot.add(hand);
+  const sleeve = inked(new THREE.CylinderGeometry(0.06, 0.07, 0.5, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05); sleeve.position.set(0.05, -0.2, -0.12); sleeve.rotation.set(-0.5, 0, 0.35); bot.add(sleeve);
+  g.userData.act = (ts) => { const t = Math.max(0, ts - at); bot.rotation.y = (pr.turn0 ?? -0.6) + (pr.turn ?? 0.5) * ease(clamp(t / (pr.dur || 2.5))); bot.position.y = 0.01 * Math.sin(ts * 1.4); bot.rotation.z = 0.03 * Math.sin(ts * 0.9); };
+  return g;
+}
+// 14/12 la même bouteille de jus (étiquette りんごジュース), seule : objet qu'un perso tient ("holding": "juice_bottle")
+export function juiceBottleMesh(pr = {}) {
+  const col = pr.color || '#f2c230', bot = new THREE.Group();
+  const std = pr.flat ? (color, o = {}) => new THREE.MeshBasicMaterial({ color, ...(o.transparent ? { transparent: true, opacity: o.opacity, depthWrite: false } : {}) }) : STD;   // tenue par un perso dessiné : couleurs franches comme le dessin
+  const pet = std('#eef6fa', { transparent: true, opacity: 0.14, roughness: 0.05, depthWrite: false });
+  const body = inked(new THREE.CylinderGeometry(0.036, 0.036, 0.2, 32), pet, 1.04); body.position.y = 0.1;
+  const juice = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.17, 32), std(col, { roughness: 0.2, emissive: col, emissiveIntensity: 0.25 })); juice.position.y = 0.088;
+  const sh = inked(new THREE.CylinderGeometry(0.015, 0.036, 0.05, 32), pet, 1.05); sh.position.y = 0.225;
+  const cap = inked(new THREE.CylinderGeometry(0.016, 0.016, 0.022, 20), std(pr.cap || '#2a8a3a', { roughness: 0.4 }), 1.1); cap.position.y = 0.262;
+  const lab = new THREE.Mesh(new THREE.CylinderGeometry(pr.flat ? 0.0372 : 0.0368, pr.flat ? 0.0372 : 0.0368, 0.1, 48, 1, true), (pr.flat ? new THREE.MeshBasicMaterial({ map: labelTex(pr) }) : new THREE.MeshStandardMaterial({ map: labelTex(pr), roughness: 0.6 }))); lab.position.y = 0.1;
+  if (pr.flat) {   // dessin : pas de plastique transparent (il cachait le jus), bouteille pleine bien lisible
+    const ink = new THREE.MeshBasicMaterial({ color: '#1a1840', side: THREE.BackSide });
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(0.039, 0.039, 0.205, 24), ink); o.position.y = 0.1;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.035, 0.05, 24), new THREE.MeshBasicMaterial({ color: '#eaf4fa' })); top.position.y = 0.225;
+    const jf = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.2, 24), new THREE.MeshBasicMaterial({ color: col })); jf.position.y = 0.1;
+    bot.add(o, jf, top, cap, lab); return bot;
+  }
+  bot.add(juice, body, sh, cap, lab);
+  return bot;
+}
+
 export function buildAct(pr, makeProp) {
-  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing }[pr.kind];
+  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle }[pr.kind];
   if (!f) return null;
   const g = f(pr, makeProp); g.position.set(...pr.pos); g.userData.x0 = pr.pos[0]; if (pr.rotY && pr.kind !== 'act_ring') g.rotation.y = pr.rotY; if (pr.scale) g.scale.setScalar(pr.scale);
+  if (pr.mirror) g.scale.x *= -1;   // 14/12 versé depuis la gauche (le bras vient de l'épaule du perso de gauche)
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.userData.real = true; } });
   g.userData.act(0); return g;
 }

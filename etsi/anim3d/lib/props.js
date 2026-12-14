@@ -5,7 +5,9 @@ import { PROPS3, PROP_ALIASES3 } from './props3.js';
 import { PROPS4, PROP_ALIASES4 } from './props4.js';
 import { PROPS5, PROP_ALIASES5 } from './props5.js';
 import { PROPS6, PROP_ALIASES6 } from './props6.js';
+import { PROPS7, PROP_ALIASES7 } from './props7.js';
 import { PROPS_FOREST, PROP_ALIASES_FOREST } from './props_forest.js';
+import { juiceBottleMesh } from './props_act.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -127,6 +129,7 @@ export const PROPS = {
   ghost: (g) => { mesh(cap(0.25, 0.4, 8, 14), basic('#f4f4ff', { transparent: true, opacity: 0.85 }), g, [0, 0.6, 0]); for (const s of [-1, 1]) mesh(sph(0.04), basic('#1a1a22'), g, [s * 0.08, 0.75, 0.24]); },
   skull: (g) => { mesh(sph(0.12), T('#f4f0e0'), g, [0, 0.12, 0]); for (const s of [-1, 1]) mesh(sph(0.03), basic('#1a1a22'), g, [s * 0.045, 0.13, 0.1]); },
   brain: (g) => { mesh(sph(0.15), T('#f4a0b8'), g, [0, 0.15, 0], [0, 0, 0], [1.2, 0.85, 1]); },
+  juice_bottle: (g) => { const b = juiceBottleMesh({ flat: true }); b.scale.setScalar(1.5); b.position.y = -0.1; b.rotation.y = 0.5; g.add(b); },   // 14/12 bouteille de jus du gag de l'avion
   bottle: (g) => { mesh(cyl(0.035, 0.035, 0.2, 14), T('#8fd0ff'), g, [0, 0.1, 0]); mesh(cyl(0.015, 0.015, 0.05), T('#3a7ad8'), g, [0, 0.22, 0]); },
   sandwich: (g) => { mesh(box(0.12, 0.012, 0.12), T('#f0d8a0'), g, [0, 0.006, 0]); mesh(box(0.125, 0.012, 0.125), T('#5ac85a', { ov: false }), g, [0, 0.018, 0]); mesh(box(0.12, 0.012, 0.12), T('#f0d8a0'), g, [0, 0.03, 0]); },
   cards: (g) => { for (let i = 0; i < 4; i++) mesh(box(0.06, 0.003, 0.09), T(i % 2 ? '#ffffff' : '#f4e8c8'), g, [i * 0.004, 0.002 + i * 0.003, 0], [0, i * 0.2, 0]); },
@@ -177,6 +180,7 @@ Object.assign(PROPS, PROPS3); Object.assign(PROP_ALIASES, PROP_ALIASES3);   // s
 Object.assign(PROPS, PROPS4); Object.assign(PROP_ALIASES, PROP_ALIASES4);   // « Le monstre » partie 2 (01/12)
 Object.assign(PROPS, PROPS5); Object.assign(PROP_ALIASES, PROP_ALIASES5);   // « Tu te réveilles dans le corps de… » ép. 1 (02/12)
 Object.assign(PROPS, PROPS6); Object.assign(PROP_ALIASES, PROP_ALIASES6);   // série « Le patron tyran » (02/12)
+Object.assign(PROPS, PROPS7); Object.assign(PROP_ALIASES, PROP_ALIASES7);   // longue « copier un talent » (14/12)
 Object.assign(PROPS, PROPS_FOREST); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST);   // forêt (03/12)
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */

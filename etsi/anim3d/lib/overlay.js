@@ -3,7 +3,7 @@ import { clamp, ease, easeBack, rnd, tr } from './core.js';
 import { drawPovHands } from './toi2d.js';
 import { drawInsert2d } from './inserts2d.js';
 
-const FONT = 'Montserrat, DejaVu Sans, sans-serif';
+const FONT = 'Montserrat, DejaVu Sans, "Noto Sans JP", sans-serif';
 // bulles de pensée : mots-clés (souvent écrits en anglais par le script) → émoji, sinon le texte en majuscules
 const THOUGHT_EMOJI = { heart: '❤️', love: '😍', heart_broken: '💔', broken_heart: '💔', heartbreak: '💔', cookie: '🍪', cookies: '🍪', food: '🍔', pizza: '🍕', burger: '🍔',
   money: '💰', idea: '💡', question: '❓', '?': '❓', '??': '❓', '???': '❓', '!': '❗', '!!!': '‼️', sleep: '💤', zzz: '💤', phone: '📱', battery: '🔋', low_battery: '🪫',
@@ -54,6 +54,8 @@ export function drawOverlay(O, ctx) {
     if (keep.some(o => Math.min(o.r.x1, r.x1) - Math.max(o.r.x0, r.x0) > -fs * 0.15 && Math.min(o.r.y1, r.y1) - Math.max(o.r.y0, r.y0) > -fs * 0.1)) continue;
     keep.push({ b, r }); }
   for (const k of keep.reverse()) drawBadge(g, k.b, S);
+  // 14/12 ÉTIQUETTE de pouvoir (longue « copier un talent ») au-dessus de la main du perso : icône + nom + jauge d'heures qui descend
+  for (const L of ctx.labels || []) drawTalentLabel(g, L, S, tShot);
   // vue subjective : tes mains en bas de l'image (09/12)
   if (ctx.pov) drawPovHands(g, W, H, { ...ctx.pov, t });
   // vignette légère (cinéma)
@@ -121,7 +123,8 @@ export function drawOverlay(O, ctx) {
   }
   // gros plan papier plein écran (style TOI, 09/12) : feuille à petits carreaux, marge rouge, texte manuscrit, léger zoom
   // 13/12 bulle de TRADUCTION (TOI « toutes les langues ») : drapeau + VO en petit + VF en gros, accrochée à la tête de celui qui parle
-  if (shot.bubble && focus) drawTransBubble(g, shot.bubble, focus, W, H, S, tShot, shot.end - shot.start);
+  if (shot.bubble) { const bl = Array.isArray(shot.bubble) ? shot.bubble : [shot.bubble];   // 13/12 plusieurs bulles possibles ; "anchor" [x, y] (0-1) = point visé sans perso (objet en gros plan)
+    for (const bb of bl) { const an = bb.anchor ? [bb.anchor[0] * W, bb.anchor[1] * H, (bb.anchor[2] ?? 0.06) * H] : (ctx.speakers && (ctx.speakers[bb.who || ctx.focusRole])) || focus; if (an) drawTransBubble(g, bb, an, W, H, S, tShot, shot.end - shot.start); } }
   if (shot.paper) {
     const k = clamp(tShot / Math.max(0.5, (shot.end || 0) - (shot.start || 0) || 2)), z = 1.04 + 0.06 * k;
     g.save(); g.translate(W / 2, H / 2); g.rotate(-0.025 + 0.012 * k); g.scale(z, z); g.translate(-W / 2, -H / 2);
@@ -222,34 +225,99 @@ function drawBadge(g, b, S) {
 
 
 const FLAGS = { ja: '🇯🇵', en: '🇬🇧', us: '🇺🇸', es: '🇪🇸', de: '🇩🇪', it: '🇮🇹', zh: '🇨🇳', ko: '🇰🇷', ar: '🇸🇦', ru: '🇷🇺', pt: '🇧🇷', fr: '🇫🇷', hi: '🇮🇳', tr: '🇹🇷', nl: '🇳🇱', pl: '🇵🇱', dog: '🐶', cat: '🐱', bird: '🐦', baby: '👶' };
+export function drawFlag(g, lang, x, y, w, h) {   // drapeaux dessinés (pas de police emoji sur les machines de rendu)
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h);
+  const bands = (cols, vert) => cols.forEach((c, i) => { g.fillStyle = c; if (vert) g.fillRect(x + i * w / cols.length, y, w / cols.length + 0.5, h); else g.fillRect(x, y + i * h / cols.length, w, h / cols.length + 0.5); });
+  if (lang === 'ja') { g.fillStyle = '#d8262a'; g.beginPath(); g.arc(x + w / 2, y + h / 2, h * 0.3, 0, 7); g.fill(); }
+  else if (lang === 'de') bands(['#1a1a1a', '#dd1f26', '#ffce00']); else if (lang === 'fr') bands(['#2a4aa8', '#ffffff', '#e8302a'], true);
+  else if (lang === 'it') bands(['#1f9a4a', '#ffffff', '#e8302a'], true); else if (lang === 'es') bands(['#c8202a', '#f8c400', '#f8c400', '#c8202a']); else if (lang === 'ru') bands(['#ffffff', '#2a4aa8', '#e8302a']);
+  else { g.fillStyle = '#5a8ad8'; g.fillRect(x, y, w, h); }
+  g.restore(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(0,0,0,0.25)'; g.strokeRect(x, y, w, h);
+}
 function drawTransBubble(g, b, focus, W, H, S, tShot, dur) {
   const [hx, hy, hr] = focus, a = Math.min(1, Math.max(0, (tShot - (b.at ?? 0.15)) / 0.18));
   if (a <= 0) return;
   const pop = a < 1 ? 0.6 + 0.4 * a + 0.12 * Math.sin(a * Math.PI) : 1;
   const vf = String(b.vf || ''), vo = String(b.vo || ''), flag = FLAGS[b.lang] || b.flag || '🌐';
-  const big = 54 * S, small = 32 * S, pad = 26 * S, maxW = W * 0.42;
+  const big = 40 * S, small = 25 * S, pad = 24 * S, maxW = W * 0.36, head = 38 * S;   // 13/12 calé sur TOI : bulle plus petite, en-tête drapeau + langue
   g.save(); g.font = `900 ${big}px ${FONT}`;
   const wrap = (txt, f) => { g.font = f; const out = []; let cur = ''; for (const w of txt.split(' ')) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; };
   const fB = `900 ${big}px ${FONT}`, fS = `italic 600 ${small}px ${FONT}`;
   const lB = wrap(vf, fB), lS = vo ? wrap(vo, fS) : [];
   g.font = fB; let w = Math.max(...lB.map(l => g.measureText(l).width)); g.font = fS; if (lS.length) w = Math.max(w, ...lS.map(l => g.measureText(l).width) .map(x => x + 64 * S));
-  const bw = w + pad * 2, bh = pad * 2 + lB.length * big * 1.12 + (lS.length ? lS.length * small * 1.25 + 10 * S : 0);
+  const LANG = { ja: 'JAPONAIS', de: 'ALLEMAND', en: 'ANGLAIS', es: 'ESPAGNOL', it: 'ITALIEN', zh: 'CHINOIS', ko: 'CORÉEN', ru: 'RUSSE', ar: 'ARABE', pt: 'PORTUGAIS' }[b.lang] || String(b.lang || '').toUpperCase();
+  g.font = fB; w = Math.max(...lB.map(l => g.measureText(l).width)); g.font = fS; if (lS.length) w = Math.max(w, ...lS.map(l => g.measureText(l).width)); w = Math.max(w, 230 * S);
+  const bw = w + pad * 2, bh = pad * 2 + head + lB.length * big * 1.12 + (lS.length ? lS.length * small * 1.25 + 8 * S : 0);
   // à côté de la tête, du côté où il y a le plus de place ; jamais hors cadre
   const right = hx < W / 2, gap = hr * 1.1 + 20 * S;
   let x0 = right ? hx + gap : hx - gap - bw, y0 = hy - hr * 1.4 - bh * 0.5;
+  const yAbove = hy - hr * 1.25 - bh - 60 * S;   // 14/12 comme TOI : bulle au-dessus de la tête qui parle quand il y a la place (la queue ne peut pas viser un voisin)
+  if (b.place !== 'side' && yAbove > 20 * S) { x0 = Math.max(20 * S, Math.min(W - bw - 20 * S, hx - bw * 0.5)); y0 = yAbove; }
+  if (b.pos) { x0 = b.pos[0] * W; y0 = b.pos[1] * H; }   // position imposée (coin haut gauche, 0-1)
   x0 = Math.max(20 * S, Math.min(W - bw - 20 * S, x0)); y0 = Math.max(20 * S, Math.min(H - bh - 20 * S, y0));
-  const below = y0 + bh < hy, ax = Math.max(x0 + 50 * S, Math.min(x0 + bw - 50 * S, hx + (right ? -1 : 1) * bw * 0.15)), ay = below ? y0 + bh : y0;
-  const tip = [hx + (right ? 1 : -1) * hr * 0.25, below ? Math.max(y0 + bh + 40 * S, hy - hr * 0.55) : Math.min(y0 - 40 * S, hy + hr * 0.4)];
+  // 14/12 la queue part du bord le plus proche et finit SUR la tête qui parle (Bryan : à 18 s elle visait la mère)
+  const below = y0 + bh < hy - hr * 0.5, ax = Math.max(x0 + 50 * S, Math.min(x0 + bw - 50 * S, hx)), ay = below ? y0 + bh : y0;
+  const tip = [hx, below ? hy - hr * 1.02 : hy + hr * 0.85];   // 14/12 la pointe s'arrête au bord du crâne, pas au milieu du visage
   g.translate(ax, ay); g.scale(pop, pop); g.translate(-ax, -ay); g.globalAlpha = Math.min(1, a * 1.5);
   // queue vers la bouche
-  g.beginPath(); g.moveTo(ax - 30 * S, ay); g.lineTo(ax + Math.max(-60 * S, Math.min(60 * S, tip[0] - ax)), below ? ay + Math.min(110 * S, Math.max(40 * S, tip[1] - ay)) : ay - Math.min(110 * S, Math.max(40 * S, ay - tip[1]))); g.lineTo(ax + 30 * S, ay); g.closePath();
+  { const dx = tip[0] - ax, dy = tip[1] - ay, L = Math.max(1, Math.hypot(dx, dy)), k = L > 600 * S ? 600 * S / L : 1, mn = 40 * S, ex = ax + dx * k, ey = ay + (Math.abs(dy * k) < mn ? (below ? mn : -mn) : dy * k), nx = -(ey - ay), ny = ex - ax, nl = Math.max(1, Math.hypot(nx, ny)) / (28 * S);
+    g.beginPath(); g.moveTo(ax - nx / nl, ay - ny / nl); g.lineTo(ex, ey); g.lineTo(ax + nx / nl, ay + ny / nl); g.closePath(); }   // base perpendiculaire : queue toujours bien large
   g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 6 * S; g.strokeStyle = '#2b1f5c'; g.stroke();
   g.beginPath(); const r = 30 * S; g.moveTo(x0 + r, y0); g.arcTo(x0 + bw, y0, x0 + bw, y0 + bh, r); g.arcTo(x0 + bw, y0 + bh, x0, y0 + bh, r); g.arcTo(x0, y0 + bh, x0, y0, r); g.arcTo(x0, y0, x0 + bw, y0, r); g.closePath();
   g.fillStyle = '#ffffff'; g.fill(); g.stroke();
   g.fillStyle = '#ffffff'; g.fillRect(ax - 26 * S, ay - 4 * S, 52 * S, 8 * S);   // efface le trait sous la queue
   let y = y0 + pad; g.textAlign = 'left'; g.textBaseline = 'top';
-  if (lS.length) { g.font = `${small * 1.1}px "Noto Color Emoji", sans-serif`; g.fillText(flag, x0 + pad, y - 2 * S); g.font = fS; g.fillStyle = '#7a7690';
-    lS.forEach((l, i) => g.fillText(l, x0 + pad + 64 * S, y + i * small * 1.25)); y += lS.length * small * 1.25 + 10 * S; }
+  { g.font = `800 ${20 * S}px ${FONT}`; const lw = g.measureText(LANG).width, px = x0 + pad, py = y - 4 * S, ph = 28 * S;   // en-tête : petit drapeau dessiné + nom de la langue dans une pastille sombre (TOI)
+    g.beginPath(); g.roundRect(px, py, lw + 58 * S, ph, 8 * S); g.fillStyle = '#2b2550'; g.fill();
+    drawFlag(g, b.lang, px + 7 * S, py + 6 * S, 26 * S, 16 * S); g.fillStyle = '#ffffff'; g.textBaseline = 'middle'; g.fillText(LANG, px + 42 * S, py + ph / 2 + 1 * S); g.textBaseline = 'top'; y += head; }
+  if (lS.length) { g.font = fS; g.fillStyle = '#6a6680';
+    lS.forEach((l, i) => g.fillText(l, x0 + pad, y + i * small * 1.25)); y += lS.length * small * 1.25 + 8 * S; }
   g.font = fB; g.fillStyle = '#1f1a3a'; lB.forEach((l, i) => g.fillText(l, x0 + pad, y + i * big * 1.12));
+  g.restore();
+}
+
+// icônes DESSINÉES (pas de police emoji sur les machines de rendu GitHub)
+function drawIcon(g, name, x, y, r) {
+  g.save(); g.translate(x, y); g.lineJoin = 'round'; g.lineCap = 'round'; const ink = '#1a1a22', lw = r * 0.14; g.lineWidth = lw; g.strokeStyle = ink;
+  const circ = (cx, cy, rr, f) => { g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2); g.fillStyle = f; g.fill(); g.stroke(); };
+  const rect = (x0, y0, w, h, f) => { g.beginPath(); g.roundRect(x0, y0, w, h, r * 0.12); g.fillStyle = f; g.fill(); g.stroke(); };
+  switch (name) {
+    case 'piano': rect(-r, -r * 0.7, 2 * r, 1.4 * r, '#fff'); for (let i = 1; i < 5; i++) { g.beginPath(); g.moveTo(-r + i * 0.4 * r, -r * 0.7); g.lineTo(-r + i * 0.4 * r, r * 0.7); g.stroke(); }
+      g.fillStyle = ink; for (const i of [0, 1, 3]) g.fillRect(-r + (i + 0.72) * 0.4 * r, -r * 0.7, 0.24 * r, 0.8 * r); break;
+    case 'chef': case 'cook': rect(-r * 0.6, r * 0.1, 1.2 * r, 0.6 * r, '#fff'); circ(-r * 0.45, -r * 0.2, r * 0.42, '#fff'); circ(r * 0.45, -r * 0.2, r * 0.42, '#fff'); circ(0, -r * 0.45, r * 0.5, '#fff'); g.fillStyle = '#fff'; g.fillRect(-r * 0.55, -r * 0.1, 1.1 * r, 0.3 * r); break;
+    case 'guitar': g.save(); g.rotate(-0.7); rect(-r * 0.1, -r * 1.1, 0.2 * r, r, '#8a5a2a'); circ(0, r * 0.15, r * 0.48, '#e08a3a'); circ(0, r * 0.6, r * 0.42, '#e08a3a'); circ(0, r * 0.25, r * 0.14, ink); g.restore(); break;
+    case 'ball': case 'foot': circ(0, 0, r * 0.95, '#fff'); g.beginPath(); for (let i = 0; i < 5; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 / 5; g.lineTo(Math.cos(an) * r * 0.35, Math.sin(an) * r * 0.35); } g.closePath(); g.fillStyle = ink; g.fill(); break;
+    case 'basket': circ(0, 0, r * 0.95, '#ef7f2a'); g.beginPath(); g.moveTo(-r * 0.95, 0); g.lineTo(r * 0.95, 0); g.moveTo(0, -r * 0.95); g.lineTo(0, r * 0.95); g.stroke(); break;
+    case 'mic': case 'sing': rect(-r * 0.1, 0, 0.2 * r, r, '#555'); circ(0, -r * 0.35, r * 0.5, '#bbb'); break;
+    case 'brush': case 'paint': g.save(); g.rotate(0.6); rect(-r * 0.12, -r * 0.2, 0.24 * r, 1.2 * r, '#c8843a'); g.beginPath(); g.moveTo(-r * 0.2, -r * 0.2); g.quadraticCurveTo(0, -r * 1.2, r * 0.2, -r * 0.2); g.closePath(); g.fillStyle = '#e8473a'; g.fill(); g.stroke(); g.restore(); break;
+    case 'book': rect(-r, -r * 0.7, r, 1.4 * r, '#4a7adf'); rect(0, -r * 0.7, r, 1.4 * r, '#4a7adf'); break;
+    case 'letter': rect(-r, -r * 0.65, 2 * r, 1.3 * r, '#f4e8c8'); g.beginPath(); g.moveTo(-r, -r * 0.65); g.lineTo(0, r * 0.1); g.lineTo(r, -r * 0.65); g.stroke(); break;
+    case 'mouth': g.beginPath(); g.ellipse(0, 0, r, r * 0.62, 0, 0, Math.PI * 2); g.fillStyle = '#c0283a'; g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, r * 0.18, r * 0.55, r * 0.28, 0, 0, Math.PI * 2); g.fillStyle = '#ff8a9a'; g.fill(); g.fillStyle = '#fff'; g.fillRect(-r * 0.6, -r * 0.55, 1.2 * r, r * 0.22); break;
+    case 'calc': rect(-r * 0.75, -r, 1.5 * r, 2 * r, '#5a6070'); g.fillStyle = '#bfe8b0'; g.fillRect(-r * 0.55, -r * 0.8, 1.1 * r, r * 0.45); g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) g.fillRect(-r * 0.55 + i * r * 0.4, -r * 0.15 + j * r * 0.38, r * 0.28, r * 0.26); break;
+    case 'eye': g.beginPath(); g.moveTo(-r, 0); g.quadraticCurveTo(0, -r * 1.1, r, 0); g.quadraticCurveTo(0, r * 1.1, -r, 0); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.stroke(); circ(0, 0, r * 0.38, '#3a7adf'); g.beginPath(); g.arc(0, 0, r * 0.16, 0, Math.PI * 2); g.fillStyle = ink; g.fill(); break;
+    case 'yarn': circ(0, 0, r * 0.85, '#e85a9a'); for (const o of [-0.4, 0, 0.4]) { g.beginPath(); g.ellipse(0, 0, r * 0.85, r * Math.abs(o) + r * 0.15, 0.7, 0, Math.PI * 2); g.stroke(); } g.beginPath(); g.moveTo(-r * 0.2, -r * 1.1); g.lineTo(r * 0.9, r * 0.9); g.lineWidth = lw * 0.8; g.strokeStyle = '#c8c8c8'; g.stroke(); break;
+    case 'club': g.save(); g.rotate(0.5); g.beginPath(); g.moveTo(-r * 0.12, r); g.lineTo(-r * 0.15, r * 0.1); g.quadraticCurveTo(-r * 0.5, -r * 0.5, 0, -r); g.quadraticCurveTo(r * 0.5, -r * 0.5, r * 0.15, r * 0.1); g.lineTo(r * 0.12, r); g.closePath(); g.fillStyle = '#f6f4ee'; g.fill(); g.stroke(); g.fillStyle = '#e33b3b'; g.fillRect(-r * 0.3, -r * 0.35, r * 0.6, r * 0.18); g.restore(); break;
+    default: g.beginPath(); for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } g.closePath(); g.fillStyle = '#ffd84a'; g.fill(); g.stroke();
+  }
+  g.restore();
+}
+function drawTalentLabel(g, L, S, tShot) {
+  const ap = L.at != null ? clamp((tShot - L.at) / 0.35) : 1; if (ap <= 0) return;
+  const k = ap < 1 ? easeBack(ap) : 1, fs = 50 * S * (L.scale || 1), txt = String(L.text || '');
+  g.save(); g.font = `900 ${fs}px ${FONT}`; const tw = g.measureText(txt).width, hasG = L.hours != null, w = tw + fs * 2.5, h = fs * (hasG ? 2.4 : 1.7);
+  let x = L.x, y = L.y - h * 0.5 - 70 * S;   // au-dessus de la main, sans la cacher
+  x = Math.max(w / 2 + 16 * S, Math.min(L.W - w / 2 - 16 * S, x)); y = Math.max(h / 2 + 16 * S, Math.min(L.H - h / 2 - 16 * S, y));   // main hors champ : l'étiquette reste dans l'image
+  if (L.at != null && tShot - L.at < 0.6) {   // éclair d'apparition (la bague brille au moment de la poignée de main)
+    const f = clamp((tShot - L.at) / 0.6), r = (60 + 260 * f) * S; g.save(); g.globalAlpha = 1 - f; g.fillStyle = '#fff6b0';
+    g.translate(L.x, L.y); g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, rr = i % 2 ? r * 0.35 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.restore(); }
+  g.translate(x, y); g.scale(k, k);
+  g.fillStyle = 'rgba(20,16,40,0.92)'; g.strokeStyle = '#ffd84a'; g.lineWidth = 5 * S; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, fs * 0.5); g.fill(); g.stroke();
+  const top = hasG ? -h / 2 + fs * 0.9 : 0;
+  drawIcon(g, L.icon, -w / 2 + fs * 0.95, top, fs * 0.5);
+  g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = `900 ${fs}px ${FONT}`; g.fillStyle = '#ffffff'; g.fillText(txt, -w / 2 + fs * 1.75, top);
+  if (hasG) { const gv = clamp(L.gauge ?? 1), bw = w - fs * 3.2, bx = -w / 2 + fs * 0.6, by = h / 2 - fs * 0.85, bh = fs * 0.4;
+    g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.roundRect(bx, by, bw, bh, bh / 2); g.fill();
+    g.fillStyle = gv > 0.25 ? '#7ae05a' : '#ff5a4a'; g.beginPath(); g.roundRect(bx, by, Math.max(bh, bw * gv), bh, bh / 2); g.fill();
+    g.font = `900 ${fs * 0.62}px ${FONT}`; g.fillStyle = '#ffd84a'; g.textAlign = 'right'; g.fillText(Math.max(0, Math.ceil(L.hours * gv)) + ' h', w / 2 - fs * 0.5, by + bh / 2); }
   g.restore();
 }
