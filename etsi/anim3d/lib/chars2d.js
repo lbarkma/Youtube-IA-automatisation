@@ -5,9 +5,12 @@
 import * as THREE from 'three';
 import { Pen, bodyFront, INK, mix, FACE } from './toon2d.js';
 import { roleDef, SITTING, isLying } from './chars.js';
+import { drawTOI, drawSwimmer, extraOutfit, toiHeadY } from './toi2d.js';
+const LOOK_TOI = (window.SPEC || {}).look === 'toi';   // 09/12 style de la longue modèle TOI (toi2d.js)
 
 const SU = 0.00216;   // mètres par unité de dessin : 1000 unités = 2,16 m (semelles à y = 975)
-const CARD = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();   // semelles à y = 0
+const PAD = 120;   // 11/12 marge de chaque côté du dessin : un bras tendu (donner une pièce) n'est plus coupé au bord de la carte
+const CARD = (() => { const g = new THREE.PlaneGeometry((600 + 2 * PAD) * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();   // semelles à y = 0
 const K = 1.0;        // résolution du dessin (600 × 1000 px)
 
 // tenues : d'après ROLES (couleurs, coiffure, accessoires de la série), avec quelques détails dessinés en plus.
@@ -34,10 +37,21 @@ function outfitOf(role) {
   if (acc.includes('bows')) x.bows = x.bows || R.accColor || '#e83a3a';
   if (acc.includes('tie') && !x.tie) { x.tie = R.tieColor || '#a81e2e'; x.shirt = '#f4f4f4'; }
   if (R.top === 'cardigan') x.cardigan = true;
+  if (R.top === 'dress') x.plainTop = true;
+  if (['uniform', 'zip', 'puffer', 'shirt', 'sweater'].includes(R.top)) { x.topStyle = R.top; if (R.tie2) x.tie2 = R.tie2; if (R.inner) x.inner = R.inner; }   // 13/12 tenue d'un rôle (mère en doudoune, hôtesse en uniforme)
+  if (R.neckScarf) x.neckScarf = R.neckScarf;
+  if (R.cheekRing) x.cheekRing = R.cheekRing;
+  if (R.headband) x.headband = R.headband;
+  if (R.glassesUp) x.glassesUp = true;   // robe / haut uni : ni capuche ni poche
   if (acc.includes('headscarf')) x.scarf = R.accColor || '#8a2a3a';
   if (acc.includes('antenna')) x.antenna = true;
   if (acc.includes('backpack')) x.backpack = R.packColor || '#c8502a';
-  if (R.bruise) x.bruise = true;              // série « corps » ép. 1 : œil au beurre noir (Lucas)
+  // 11/12 détails TOI (SPEC.roles) : coiffure, lunettes, boucles d'oreilles, barrette, gilet, robe longue, cordons, yeux pailletés
+  if (['bob', 'spiky'].includes(hair)) x.hairStyle = hair;
+  if (R.bigGlasses) x.bigGlasses = R.bigGlasses; if (R.earrings) x.earrings = true; if (R.clip) x.clip = R.clip; if (R.strings) x.strings = R.strings;
+  if (R.inner) { x.cardigan = true; x.top = R.inner; } if (R.ribbon) x.ribbon = R.ribbon; if (R.eyeDots) x.eyeDots = true; if (R.longDress) o.longDress = true;
+  if (R.bruise) x.bruise = true;
+  if (R.beard) x.stubble = R.beard === true ? true : R.beard; if (R.mustache) x.mustache = R.mustache; if (R.wrinkles) x.wrinkles = true; if (R.oldHair) x.oldHair = R.oldHair;   // 13/12 âges              // série « corps » ép. 1 : œil au beurre noir (Lucas)
   if (acc.includes('bandage')) x.bandage = true;
   return { o, x, R };
 }
@@ -58,6 +72,7 @@ function look(action, t, seed) {
     case 'tired': P.expr = 'tired'; P.headTilt = 7; P.tilt = 3; break;
     case 'think': P.expr = 'think'; P.look = 0.6; P.headTilt = 4; break;
     case 'phone': P.phone = true; P.wave = -0.35; P.expr = 'neutral'; P.look = 0.5; break;
+    case 'swim': { const ph = t * 5.0 + seed; P.tilt = Math.sin(ph) * 9; P.headTilt = Math.sin(ph) * 10; P.expr = Math.sin(ph) > 0.55 ? 'shock' : 'neutral'; break; }   // 13/12 crawl : le corps roule d'un côté à l'autre, la bouche s'ouvre pour respirer
     case 'happy': case 'laugh': P.expr = 'laugh'; break;
     case 'smile': P.expr = 'smile'; break;
     case 'wave': P.wave = 0.5 + 0.5 * Math.sin(t * 8); P.expr = 'grin'; break;
@@ -73,6 +88,7 @@ function look(action, t, seed) {
     case 'eat': case 'drink': case 'devour': case 'eat_sit': P.expr = Math.sin(t * 9) > 0 ? 'talk' : 'smile_closed'; break;
     case 'fall': P.expr = 'shock'; P.tilt = Math.sin(t * 3) * 25; break;
     case 'snap': P.expr = 'grin'; P.wave = 0.9; break;
+    case 'doze': P.sleep = true; P.expr = 'neutral'; P.headTilt = 12 + Math.sin(t * 0.8) * 2; P.tilt = 2; break;   // endormi assis en classe (TOI)
     case 'sleep': case 'lie': case 'lie_awake': P.expr = a === 'lie_awake' ? 'tired' : 'neutral'; P.sleep = a !== 'lie_awake'; break;
     case 'lie_cry': P.expr = 'cry'; P.tears = 1; break;
     case 'lie_sad': P.expr = 'sad'; break;
@@ -158,19 +174,64 @@ const G = {
   cross: [0.22, 0.44, -0.26, 0.4], ear: [0.32, 0.3, 0.26, -0.52], warm: [0.24, 0.38, 0.06, 0.34], defend: [0.3, 0.16, 0.16, -0.22],
   mouth: [0.3, 0.32, 0.02, -0.3], chest: [0.24, 0.42, -0.04, 0.22], palm: [0.32, 0.3, 0.5, 0.12], fist: [0.34, -0.1, 0.36, -0.52],
   book: [0.26, 0.4, 0.02, 0.36], wipe: [0.3, 0.26, -0.02, -0.4],
+  desk: [0.3, 0.34, 0.16, 0.5, 1], clasp: [0.28, 0.36, -0.04, 0.42, 1], palms_low: [0.16, 0.44, 0.36, 0.74], pen: [0.3, 0.36, 0.0, 0.08, 1], give_far: [0.4, 0.12, 0.92, 0.1, 1],
+  pen_up: [0.36, 0.3, 0.06, -0.12, 1], coin_up: [0.4, 0.24, 0.42, -0.1, 1], pen_chest: [0.3, 0.4, -0.08, 0.2, 1], coin_look: [0.38, 0.26, 0.26, -0.18, 1], desk_give: [0.3, 0.34, 0.58, 0.62, 1],
 };
-const lerpA = (a, b, k) => a.map((v, i) => i < 4 ? v + (b[i] - v) * k : (k < 0.5 ? a[i] : b[i]));
+const lerpA = (a, b, k) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => i < 4 ? a[i] + (b[i] - a[i]) * k : (k < 0.5 ? a[i] : b[i]));
 const wob = (g, t, f, amp) => [g[0], g[1] + Math.sin(t * f) * amp, g[2] + Math.sin(t * f + 1) * amp * 0.6, g[3] + Math.sin(t * f) * amp, g[4]];
+// 12/12 mains qui s'occupent (élèves assis, TOI) : chaque perso a sa suite de petites poses, qui glissent de l'une à l'autre
+const FIDGET = {
+  desk: (t) => [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)],
+  strings: (t) => { const a = Math.sin(t * 3.1), b = Math.sin(t * 3.1 + 2.2); return [[0.26, 0.42, 0.06, 0.2 + a * 0.07, 1, 1], [0.26, 0.42, 0.06, 0.22 + b * 0.07, 1, 1]]; },
+  rub: (t) => { const a = Math.sin(t * 5); return [[0.28, 0.38, 0.02 + a * 0.05, 0.46, 1, 1], [0.28, 0.38, 0.02 - a * 0.05, 0.48, 1, 1]]; },
+  phone: (t) => [[0.26, 0.4, 0.02, 0.34 + Math.sin(t * 2) * 0.01, 1, 1], [0.26, 0.4, 0.04, 0.3 + Math.sin(t * 9) * 0.012, 1, 1, 'phone']],
+  chin: (t) => [wob(G.desk, t, 2, 0.01), [0.3, 0.38, 0.02, -0.14 + Math.sin(t * 1.5) * 0.01, 1, 1]],
+  tap: (t) => [wob(G.desk, t, 2, 0.01), [0.3, 0.34, 0.16, 0.5 - Math.max(0, Math.sin(t * 14)) * 0.04, 1]],
+  cross: (t) => [wob([0.22, 0.44, -0.22, 0.42, 1], t, 2, 0.01), wob([0.22, 0.44, -0.2, 0.36, 1], t + 1, 2, 0.01)],
+  pen: (t) => [wob(G.desk, t, 2, 0.01), [0.3, 0.36, 0.08 + Math.sin(t * 4) * 0.04, 0.42, 1, 1, 'pen']],
+};
+const FIDGET_SETS = [['strings', 'desk', 'strings', 'rub'], ['phone', 'phone', 'desk', 'chin'], ['tap', 'chin', 'desk', 'rub'], ['cross', 'desk', 'pen', 'tap'], ['rub', 'strings', 'chin', 'desk'], ['pen', 'tap', 'phone', 'desk']];
+function fidget(t, seed) {
+  const set = FIDGET_SETS[Math.abs(Math.floor(seed * 7.3)) % FIDGET_SETS.length], per = 1.3 + (Math.abs(seed * 3.7) % 1) * 0.9;
+  const u = t / per + (Math.abs(seed * 1.9) % 1) * set.length, i = Math.floor(u), f = u - i;
+  const cur = FIDGET[set[((i % set.length) + set.length) % set.length]](t), prev = FIDGET[set[(((i - 1) % set.length) + set.length) % set.length]](t);
+  const k = Math.min(1, f * per / 0.35), e = k * k * (3 - 2 * k);
+  return [0, 1].map(j => lerpA(prev[j], cur[j], e));
+}
 // geste -> [bras gauche, bras droit] (null = bras normal)
 function gesture(name, t, seed) {
   const k = 0.5 + 0.5 * Math.sin(t * 7);
   switch (name) {
     case 'talk': {   // gestes de la parole : change de geste toutes les ~1,6 s (main ouverte, montrer, mains sur les hanches…)
-      const seq = ['palm', 'open', 'point', 'hips', 'chest', 'shrug', 'palm'], i = (gesture.beat != null ? Math.floor(gesture.beat / 2) + seed : Math.floor(t / 1.6 + seed)) % seq.length, n = seq[i];   // « pro » : nouveau geste tous les 2 mots
+      const seq = ['palm', 'chest', 'point', 'hips', 'palm', 'shrug', 'chin'], i = (gesture.beat != null ? Math.floor(gesture.beat / 2) + seed : Math.floor(t / 1.6 + seed)) % seq.length, n = seq[i];   // « pro » : nouveau geste tous les 2 mots
       const R = wob(G[n], t, 5, 0.035), L = n === 'open' || n === 'shrug' || n === 'hips' ? wob(G[n], t + 0.4, 5, 0.03) : null;
       return [L, R];
     }
     case 'point': return [null, G.point];
+    case 'climb': { const a = Math.sin(t * 3.2 + seed); const hi = [0.28, -0.22, 0.16, -0.74], lo = [0.3, 0.12, 0.2, -0.12];   // 13/12 grimpe à l'échelle : une main au-dessus de l'autre, en alternance
+      return [lerpA(lo, hi, 0.5 + 0.5 * a), lerpA(lo, hi, 0.5 - 0.5 * a)]; }
+    case 'cling': { const tr = Math.sin(t * 31 + seed) * 0.006; return [[0.28, -0.12, 0.16, -0.62 + tr], [0.36, 0.06, 0.42, -0.1 - tr]]; }   // 13/12 accroché à l'échelle (mains sur les barreaux), tremble un peu
+    case 'ear_tug': { const u = t % 1.4, k = u < 0.8 ? Math.max(0, Math.sin(u * Math.PI / 0.4)) : 0; return [[0.28, -0.12, 0.16, -0.62], [0.3, 0.24, 0.3 + 0.07 * k, -0.56 + 0.03 * k]]; }   // 13/12 tire deux fois sur son oreille (code secret)
+    case 'desk_still': return [wob(G.desk, t, 2, 0.012), wob(G.desk, t + 1, 2, 0.012)];
+    case 'desk_hands': case 'fidget': return fidget(t, seed);
+    case 'fid_strings': case 'fid_phone': case 'fid_rub': case 'fid_chin': case 'fid_tap': case 'fid_cross': case 'fid_pen': return FIDGET[name.slice(4)](t);   // 12/12 Bryan : chez TOI les élèves assis bougent les mains (cordons, téléphone, menton, doigts qui tapotent)
+    case 'swim': {   // 13/12 Bryan : les nageurs NAGENT (crawl) : chaque bras sort de l'eau, passe au-dessus de la tête et replonge devant
+      const arm = (ph) => { const sn = Math.sin(ph), cs = Math.cos(ph); const hx = 0.22 + 0.34 * cs, hy = 0.05 - 0.95 * sn;
+        return [0.3 + 0.12 * cs, -0.1 - 0.42 * sn, hx, hy, sn > 0 ? 1 : 0]; };
+      const ph = t * 5.0 + seed; return [arm(ph), arm(ph + Math.PI)]; }
+    case 'clasp': return [wob(G.clasp, t, 3, 0.01), wob(G.clasp, t + 0.5, 3, 0.01)];
+    case 'present': { const seq = ['palms_low', 'chest', 'pen', 'palm'], n = seq[Math.floor(t / 0.9) % seq.length]; return [n === 'palm' ? null : wob(G[n], t, 3, 0.02), wob(G[n], t + 0.3, 3, 0.02)]; }   // prof qui explique
+    case 'hold_pen': return [null, wob(G.pen, t, 2, 0.015)];
+    case 'give_far': return [null, G.give_far];
+    case 'palms_low': return [wob(G.palms_low, t, 2, 0.01), wob(G.palms_low, t + 0.7, 2, 0.01)];
+    case 'pen_hip': return [G.hips, wob(G.pen_up, t, 2, 0.012)];
+    case 'pen_coin': return [wob(G.coin_up, t, 2, 0.012), wob(G.pen_up, t + 0.5, 2, 0.012)];
+    case 'give_desk': case 'desk_push': return [null, wob(G.desk_give, t, 2, 0.006)];   // TOI 2:23 : main posée sur le bureau de la prof (pièce glissée)
+    case 'point_board': return [wob(G.hips, t + 0.5, 2, 0.008), wob([0.38, 0.32, 0.74, 0.5], t, 2, 0.01)];   // TOI 2:28 : main ouverte vers le tableau, l'autre sur la hanche
+    case 'pen_l': return [wob(G.pen, t, 2, 0.01), null];
+    case 'take_desk': case 'take_coin': return [wob(G.pen, t + 0.5, 2, 0.01), wob(G.desk_give, t, 2, 0.006)];   // la prof prend la pièce sur le bureau, stylo dans l'autre main
+    case 'pen_chest': return [wob([0.22, 0.44, -0.2, 0.34, 1], t + 0.3, 2, 0.008), wob(G.pen_chest, t, 2, 0.01)];   // TOI : bras croisé sous celui qui tient le stylo (la pièce est rangée dans le poing)
+    case 'coin_look': return [wob(G.pen_chest, t, 2, 0.01), wob(G.coin_look, t + 0.4, 2, 0.01)];   // regarde la pièce qu'on vient de lui donner
     case 'hips': case 'angry': return [G.hips, G.hips];
     case 'head': case 'panic': return [wob(G.head, t, 9, 0.02), wob(G.head, t + 1, 9, 0.02)];
     case 'shock': return [G.cheek, G.cheek];
@@ -203,9 +264,12 @@ function gesture(name, t, seed) {
     case 'sit_fire': case 'crouch': return [G.warm, G.warm];
     case 'blow_fire': return [[0.24, 0.3, 0.05, 0.12, 1], [0.24, 0.3, 0.05, 0.12, 1]];
     case 'write_ground': return [null, [0.32, 0.4, 0.5, 0.7 + Math.sin(t * 6) * 0.04]];
+    case 'write_back': return [[0.44, -0.06, 0.34 + Math.sin(t * 9) * 0.05, -0.42 + Math.sin(t * 13) * 0.03, 1], wob(G.hips, t, 2, 0.008)];   // 12/12 vue de dos au tableau (TOI) : une main sur la hanche, l'autre écrit devant elle
+    case 'write_board': return [null, [0.44, -0.06, 0.34 + Math.sin(t * 7) * 0.06, -0.46 + Math.sin(t * 11) * 0.03, 1]];   // écrit au tableau (bras levé, petits mouvements)
     case 'hold_hands_walk': return [null, [0.2, 0.45, 0.42, 0.72]];
     case 'wave': return null;
     case 'tired': return [G.hang, G.hang];
+    case 'doze': return [[0.3, 0.42, -0.2, 0.5, 1], [0.3, 0.42, -0.22, 0.46, 1]];   // bras croisés sur la table
     default: return null;
   }
 }
@@ -273,14 +337,26 @@ function drawExtras(o, x, P, t) {
   };
 }
 
+// 14/12 valeur animée [[t, v], …] (t en s depuis le début du plan), lissée
+function keyAt(K, t) { let v = K[0][1]; for (let j = 0; j < K.length; j++) { if (t >= K[j][0]) v = K[j][1]; if (j + 1 < K.length && t >= K[j][0] && t < K[j + 1][0]) { const q = (t - K[j][0]) / (K[j + 1][0] - K[j][0]); return K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } } return v; }
+export const DRAWN_HELD = new Set(['juice_bottle']);
 export function makeChar2d(spec, idx) {
   const role = spec.role || 'hero';
-  const { o, x, R } = outfitOf(role);
-  const seed = 3 + idx * 7 + role.length * 13;
+  const seed = 3 + idx * 7 + role.length * 13 + (spec.extraSeed || 0) * 101;
+  const { o, x, R } = spec.extra ? { ...extraOutfit(seed), R: {} } : outfitOf(role);
+  if (spec.swim) {   // 13/12 nageur : torse nu (blanc comme la tête, style TOI), bonnet de bain coloré, pas de vêtement
+    o.jacket = '#f6f6f8'; o.hat = 'cap'; o.dress = false; x.plainTop = true; x.topStyle = undefined; x.cardigan = false; x.tie = false; x.stripe = undefined;
+    x.swimcap = true; x.cap = o.cap = ['#e03a2e', '#2a6ad8', '#f2d23a', '#3ab86a', '#f08a24', '#1a1a2a', '#e04a8a'][seed % 7]; x.longHair = x.bun = x.pigtails = x.curls = false; }
   const root = new THREE.Group(); root.name = 'char2d:' + role;
-  const cv = document.createElement('canvas'); cv.width = 600 * K; cv.height = 1000 * K;
+  const cv = document.createElement('canvas'); cv.width = (600 + 2 * PAD) * K; cv.height = 1000 * K;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+  // 11/12 la carte 2D se comporte comme une figurine plate à sa position : une seule profondeur (celle du corps) pour toute la carte,
+  // donc plus de bras / jambes / corps tranchés par une table ou un bureau quand la caméra est de côté
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = 'varying float vSprZ;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  { vec4 sc = projectionMatrix * modelViewMatrix * vec4(0.0, 0.75, 0.0, 1.0); vSprZ = sc.z / sc.w; }');
+    sh.fragmentShader = 'varying float vSprZ;\n' + sh.fragmentShader.replace(/}\s*$/, '  gl_FragDepth = clamp(vSprZ * 0.5 + 0.5, 0.0, 1.0);\n}');
+  };
   mat.userData.outlineParameters = { visible: false };
   const card = new THREE.Mesh(CARD, mat); card.userData.card = true; card.renderOrder = 1; root.add(card);
   // repères pour director.js : tête (cadrage) et mains (objets tenus)
@@ -296,7 +372,7 @@ export function makeChar2d(spec, idx) {
 
 export function pose2d(ch, action, t, opts = {}) {
   if (ch.passenger) { if (action === 'idle' || action === 'walk' || action === 'carry') action = 'carry_back'; pose2d(ch.passenger, 'carried', t + 0.7); }
-  const P = ch.P = look(action, t, ch.seed); ch.t = t;
+  const P = ch.P = look(action, t, ch.seed); ch.t = t; ch.act = action;
   if (opts.beat) act(ch, action, P, opts.beat, opts.env || 0);
   const gname = ch.gesture || (action === 'sit_talk' ? 'talk' : action);
   if (opts.beat && opts.beat.i > 0) {   // « pro » : les bras glissent d'un geste au suivant (0,3 s) au lieu de sauter
@@ -308,10 +384,30 @@ export function pose2d(ch, action, t, opts = {}) {
   gesture.beat = null;
   if (opts.beat && P.arms) P.arms = P.arms.map((g, j) => g && wob(g, t + j * 0.7 + ch.seed, 3.2, 0.03));   // « pro » : les mains ne sont jamais figées
   if (P.arms && gname !== 'wave') P.wave = undefined;
-  if (ch.held) { ch.held.visible = !P.phone; }
+  // 11/12 visage vivant (TOI) : expression imposée par le plan (ou sa frise « faces »), transition douce, coups d'œil et sourcils qui bougent
+  if (opts.expr) P.expr = opts.expr; else if (ch.spec && ch.spec.expr) P.expr = ch.spec.expr;
+  if (opts.talkOpen !== undefined) { P.talkOpen = opts.talkOpen; if (P.expr === 'talk') P.expr = 'neutral'; }   // voix réelle : la bouche suit l'audio, l'expression reste
+  const jump = ch._lastT === undefined || t < ch._lastT || t - ch._lastT > 0.12; ch._lastT = t;   // image isolée (aperçu) : pas de transition
+  if (jump) { ch._exprPrev = null; ch._armLast = null; }
+  if (ch._expr !== P.expr || t < (ch._exprT0 ?? -1)) { ch._exprPrev = ch._expr; ch._expr = P.expr; ch._exprT0 = t; }
+  P.exprPrev = ch._exprPrev; P.exprK = Math.min(1, (t - ch._exprT0) / 0.22);
+  if (LOOK_TOI && !P.sleep) { const gi = Math.floor((t + ch.seed * 0.37) / 1.15), r1 = Math.sin(gi * 12.9898 + ch.seed) * 43758.5453 % 1;
+    P.look = (P.look || 0) + (Math.abs(r1) > 0.55 ? (r1 > 0 ? 0.45 : -0.45) : 0);
+    const bl = Math.sin(t * 0.83 + ch.seed * 1.7); if (bl > 0.9) P.browLift = -7 * (bl - 0.9) / 0.1; }
+  // transition des bras d'une pose à l'autre (~0,28 s) au lieu d'un saut
+  if (LOOK_TOI && P.wave === undefined) {
+    const sitM = (opts.seated || SITTING.has(action)) && action !== 'walk' && action !== 'run';
+    const DEF = sitM ? [0.16, 0.42, 0.3, 0.72, 0] : [0.14, 0.46, 0.17, 0.88, 0];
+    let cur = [0, 1].map(i => (P.arms && P.arms[i]) ? P.arms[i].slice() : DEF.slice());
+    if (ch._armKey !== gname || t < (ch._armT0 ?? -1)) { ch._armFrom = ch._armLast && t >= (ch._armT0 ?? -1) ? ch._armLast : null; ch._armT0 = t; ch._armKey = gname; }
+    const kb = Math.min(1, (t - ch._armT0) / 0.28), e = kb * kb * (3 - 2 * kb);
+    if (ch._armFrom && kb < 1) cur = cur.map((c, i) => c.map((v, j) => j < 4 ? ch._armFrom[i][j] + (v - ch._armFrom[i][j]) * e : (e < 0.5 ? ch._armFrom[i][j] : v)));
+    P.arms = cur; ch._armLast = cur; }
+  if (ch.held) { ch.held.visible = !P.phone && !ch._holdOff; }
   const a = action || 'idle', k = t * 1.0, card = ch.card;
   ch.lying = isLying(a);
-  if ((opts.seated || SITTING.has(a)) && a !== 'walk' && a !== 'run') P.mode = 'sit';
+  if ((opts.seated || SITTING.has(a) || a === 'doze') && a !== 'walk' && a !== 'run') P.mode = 'sit';
+  if (LOOK_TOI) ch.head.position.y = toiHeadY(ch.o.build === 'kid', P.mode === 'sit');
   card.position.set(0, 0, 0); card.scale.setScalar(1); card.rotation.set(0, card.rotation.y, 0);
   if (P.pop || P.breath != null) { const br = (P.breath || 0) * 0.012; card.scale.set(1 - 0.035 * (P.pop || 0) - br * 0.5, 1 + 0.05 * (P.pop || 0) + br, 1); }
   if (opts.beat && (P.mode === 'stroll' || P.mode === 'march')) { const st = Math.abs(Math.sin((P.phase || 0) * Math.PI * 2)); card.position.y += st * 0.035; card.scale.y *= 1 + 0.03 * st; }   // marche : rebond à chaque pas   // « pop » sur le mot (étirement vers le haut puis retour)
@@ -319,7 +415,7 @@ export function pose2d(ch, action, t, opts = {}) {
   else if (a === 'celebrate' || a === 'cheer' || a === 'dance') card.position.y = Math.abs(Math.sin(k * 5)) * 0.1;
   else if (a === 'fly') card.position.y = 0.6 + Math.sin(k * 2) * 0.1;
   else if (a === 'float') card.position.y = 0.3 + Math.sin(k * 1.5) * 0.12;
-  else if (a === 'shrink') card.scale.setScalar(1 - 0.6 * Math.min(1, (opts.u || 0) * 2));
+  else if (a === 'shrink') { const q = Math.min(1, (opts.u || 0) * 1.8), e = q * q * (3 - 2 * q); card.scale.setScalar(1 - (1 - (opts.shrinkTo ?? 0.4)) * e); }
   else if (a === 'grow') card.scale.setScalar(1 + 0.6 * Math.min(1, (opts.u || 0) * 2));
   else if (a === 'fall') card.position.y = Math.max(0, 1.2 - (opts.u || 0) * 1.4);
   else if (a === 'carried') { card.position.set(0, 0.55, -0.12); card.scale.setScalar(0.92); }
@@ -337,7 +433,52 @@ export function draw2d(ch, camera, tint) {
   let rel = ch.root.rotation.y - a; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
   const facing = rel > 0.3 ? 1 : rel < -0.3 ? -1 : 0;
   const P = ch.P, g = ch.cv.getContext('2d');
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, 0, 0);
+  g.filter = 'none';
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, PAD * K, 0);
+  if (ch.swimDraw) {   // 13/12 nageur : dessin dédié (crawl vu de côté, de face ou de dos selon la caméra), rien sous la ligne d'eau sauf le corps deviné
+    const dx = camera.position.x - wp.x, dz = camera.position.z - wp.z, n = Math.hypot(dx, dz) || 1, d = ch.swimDir || 1;
+    const wl = (ch.clipY ?? 520) - 6;
+    drawSwimmer(g, { t: ch.t, seed: ch.seed, side: d * (-dx / n), front: d * (dz / n), wl, cap: (ch.x && ch.x.cap) || '#2a6ad8', white: !!(window.SPEC || {}).real });
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, (wl + 6) * K), ch.cv.width, ch.cv.height); g.setTransform(K, 0, 0, K, PAD * K, 0);
+    g.save(); g.globalAlpha = 0.2; g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(300 + d * (dx / n) * 80, wl + 48, 90 + 160 * Math.abs(dx / n), 38, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    (ch.arms || []).forEach(h => { if (h && h.hand) h.hand.visible = false; });
+    ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return; }
+  if (LOOK_TOI) {
+    const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
+    const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying && !(ch.spec && ch.spec.face_to && P.mode === 'sit');   // 14/12 assis qui parle à son voisin : jamais de dos, 3/4 vers lui   // spec.back : forcer la vue de dos (se retourne vers le tableau)
+    let turn = ch.spec && Array.isArray(ch.spec.turn) ? keyAt(ch.spec.turn, ch.tShot ?? 0) : ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
+    if (ch._mir === undefined || back !== ch._mirBack) { ch._mir = !back && turn < -0.12; ch._mirBack = back; }   // décidé une fois (pas de perso qui se retourne en miroir pendant un travelling)
+    const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
+    // 12/12 le CORPS tourne aussi (profil / 3/4 comme TOI), pas seulement la tête ; spec.body_turn force, spec.bend penche le haut du corps
+    if ((window.SPEC || {}).debug) console.warn('DBG', ch.role, rel.toFixed(2), ch.root.rotation.y.toFixed(2));
+    let bodyTurn = ch.spec && typeof ch.spec.body_turn === 'number' ? ch.spec.body_turn : (back || ch.lying || P.mode === 'sit' ? 0 : Math.max(-1, Math.min(1, Math.sin(rel) * 1.1)) * (P.mode === 'stroll' || P.mode === 'march' ? 1 : 0.7));   // 13/12 Bryan : debout, au plus 3/4 (de vrai profil un bras passait derrière un corps qui paraît de face)
+    if (mir) { g.translate(600, 0); g.scale(-1, 1); turn = -turn; bodyTurn = -bodyTurn; }
+    const bend = ch.bendNow ?? (ch.spec && ch.spec.bend) ?? P.bend ?? ((ch.R && ch.R.stoop) || 0);   // 13/12 vieux : dos voûté par défaut
+    const HELD = { hold_pen: [null, 'pen'], pen_hip: [null, 'pen'], pen_coin: ['coin', 'pen'], pen_chest: [null, 'pen'], coin_look: ['pen', 'coin'], give_desk: [null, 'coin'], desk_push: [null, null], pen_l: ['pen', null], take_desk: ['pen', null], take_coin: ['pen', 'coin'], give_far: [null, null] }[ch.act] || [null, null];
+    const hs = ch.holdNow || (ch.spec && ch.act !== 'idle' && ch.spec.hold); const held = [hs && hs.left !== undefined ? hs.left : HELD[0], hs && hs.right !== undefined ? hs.right : HELD[1]];
+    if (DRAWN_HELD.has(ch.spec && ch.spec.holding) && !ch._holdOff && !held[1]) held[1] = ch.spec.holding;   // 14/12 objet dessiné DANS la main (pas un objet 3D qui flotte devant)
+    if (ch._heldAct !== ch.act) { ch._heldPrev = ch._heldCur || held; ch._heldAct = ch.act; }
+    ch._heldCur = held.slice(); if (ch._armT0 !== undefined && ch.act !== 'desk_push' && ch.act !== 'idle' && (ch._lastT ?? ch.t) - ch._armT0 < 0.3 && ch._heldPrev) for (const i of [0, 1]) if (!held[i]) held[i] = ch._heldPrev[i];   // l'objet reste dans la main pendant que le bras bouge (pas de pièce qui disparaît)   // objet tenu pendant le geste (lâché au repos)
+    let reach = null;   // 12/12 main qui va à un point du monde (échange de la pièce : les mains se touchent)
+    if (ch.reachNow && ch.reachNow.w > 0) { ch.card.updateWorldMatrix(true, false); const lp = ch.card.worldToLocal(new THREE.Vector3(...ch.reachNow.at));
+      let dx = lp.x / SU + 300; const dy = 975 - lp.y / SU; if (mir) dx = 600 - dx; reach = { i: ch.reachNow.i, x: dx, y: dy, w: ch.reachNow.w }; }
+    if (ch.fgBlur > 0.5) g.filter = `blur(${ch.fgBlur.toFixed(1)}px)`;   // 13/12 mode film : perso au premier plan = amorce floue (TOI)
+    // 14/12 Bryan : « les persos de TOI bougent plus ». VIE CONTINUE : la tête se penche et se balance doucement, et le haut du corps
+    // se penche peu à peu vers celui qu'on regarde (TOI : le héros se rapproche de sa mère pendant le plan). spec.still = true pour couper.
+    let PL = P;
+    if (!(ch.spec && ch.spec.still) && !back && !ch.lying && (window.SPEC || {}).life !== false) {
+      const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 7.3, ramp = Math.min(1, ts / 1.6), rr = ramp * ramp * (3 - 2 * ramp);
+      const toward = Math.max(-1, Math.min(1, turn * 1.6)) * (ch.spec && ch.spec.face_to ? 1 : 0.35);   // vers où il regarde
+      const sway = Math.sin(ts * 1.15 + sd) * 0.6 + Math.sin(ts * 2.3 + sd * 1.7) * 0.4;
+      PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 4.5 * sway + 7 * toward * rr, tilt: (P.tilt || 0) + 2.2 * sway + 9 * toward * rr });
+    }
+    drawTOI(g, ch.o, ch.x, PL, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+      armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
+      onHead: (x, y, r) => { ch.head2d = { x: ((mir ? 600 - x : x) - 300) * SU, y: (975 - y) * SU, r: r * SU }; },
+      onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
+    if (ch.clipY != null) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, ch.clipY * K), ch.cv.width, ch.cv.height); }
+    ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;
+  }
   bodyFront(new Pen(g), ch.o, { phase: P.phase || 0, expr: P.expr, mode: P.mode, look: P.look * (facing || 1), blink: P.sleep ? 1 : blink(ch.t, ch.seed), tilt: P.tilt, headTilt: P.headTilt,
     wave: P.wave, facing, seed: ch.seed, light: -2.2, ...drawExtras(ch.o, ch.x, P, ch.t),
     armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,

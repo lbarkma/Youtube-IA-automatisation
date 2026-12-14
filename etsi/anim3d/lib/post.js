@@ -85,13 +85,20 @@ void main() {
 
 // composition 1 : encre (espace affichage) -> inkRT
 const INK_FRAG = /* glsl */`
-uniform sampler2D tColor; uniform sampler2D tMask; uniform vec2 texel;
-uniform vec3 inkWorld; uniform vec3 inkChar; uniform float inkOn;
+uniform sampler2D tColor; uniform sampler2D tMask; uniform sampler2D tN; uniform vec2 texel;
+uniform vec3 inkWorld; uniform vec3 inkChar; uniform float inkOn; uniform float toneOn; uniform float exposure;
 varying vec2 vUv;
+// ACES filmique (même ajustement que three.js) pour les décors réalistes (11/12)
+vec3 RRTAndODTFit(vec3 v) { vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
+vec3 aces(vec3 color) {
+  const mat3 IN = mat3(vec3(0.59719, 0.07600, 0.02840), vec3(0.35458, 0.90834, 0.13383), vec3(0.04823, 0.01566, 0.83777));
+  const mat3 OUT = mat3(vec3(1.60475, -0.10208, -0.00327), vec3(-0.53108, 1.10813, -0.07276), vec3(-0.07367, -0.00605, 1.07602));
+  color *= exposure / 0.6; color = IN * color; color = RRTAndODTFit(color); color = OUT * color; return clamp(color, 0.0, 1.0); }
 vec3 enc(vec3 c) { c = clamp(c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }
 float m(float x, float y) { return texture2D(tMask, vUv + vec2(x, y) * texel).r; }
 void main() {
-  vec3 g = enc(texture2D(tColor, vUv).rgb);
+  vec3 g0 = texture2D(tColor, vUv).rgb; float na = texture2D(tN, vUv).a; bool card = na > 0.25 && na < 0.75;   // les persos dessinés gardent leurs couleurs
+  vec3 g = enc(toneOn > 0.5 && !card ? aces(g0) : g0);
   if (inkOn > 0.5) {
     float a = (4.0 * m(0.0, 0.0) + 2.0 * (m(1.0, 0.0) + m(-1.0, 0.0) + m(0.0, 1.0) + m(0.0, -1.0)) + m(1.0, 1.0) + m(-1.0, 1.0) + m(1.0, -1.0) + m(-1.0, -1.0)) / 16.0;
     float ch = max(texture2D(tMask, vUv).g, max(texture2D(tMask, vUv + vec2(texel.x, 0.0)).g, texture2D(tMask, vUv + vec2(0.0, texel.y)).g));
@@ -105,7 +112,7 @@ const COMP_FRAG = /* glsl */`
 #include <packing>
 uniform sampler2D tInk; uniform sampler2D tDepth; uniform sampler2D tN;
 uniform vec2 texel; uniform float cNear; uniform float cFar;
-uniform float focus; uniform float cInf; uniform float maxCoC; uniform float pxScale;
+uniform float focus; uniform float cInf; uniform float maxCoC; uniform float pxScale; uniform float fgChar;
 uniform vec3 sat; uniform vec3 tintS; uniform vec3 tintH; uniform vec2 vig; uniform float lift; uniform float contrast; uniform float amount;
 varying vec2 vUv;
 #define GOLDEN 2.39996323
@@ -116,14 +123,14 @@ float coc(float d) { return clamp(cInf * pxScale * (1.0 - focus / max(d, 1e-3)),
 void main() {
   vec3 c = texture2D(tInk, vUv).rgb;
   if (cInf > 0.25) {
-    float d0 = dist(vUv); float R = isChar(vUv) ? 0.0 : abs(coc(d0));   // les personnages restent toujours nets (retour de Bryan 03/12)
+    float d0 = dist(vUv); bool fg0 = fgChar > 0.5 && d0 < focus * 0.62; float R = (isChar(vUv) && !fg0) ? 0.0 : abs(coc(d0)) * (fg0 ? fgChar : 1.0);   // les personnages restent nets (Bryan 03/12), sauf en mode film un perso au PREMIER plan (amorce floue, comme TOI)
     if (R > 0.6) {
       vec3 acc = c; float ws = 1.0;
       for (int i = 0; i < TAPS; i++) {
         float rr = sqrt((float(i) + 0.5) / float(TAPS)) * R;
         float an = float(i) * GOLDEN;
         vec2 suv = vUv + vec2(cos(an), sin(an)) * rr * texel;
-        if (isChar(suv)) continue;   // le flou du fond ne bave pas sur les persos
+        if (isChar(suv) && !(fgChar > 0.5 && dist(suv) < focus * 0.62)) continue;   // le flou du fond ne bave pas sur les persos
         float ds = dist(suv); float rs = abs(coc(ds));
         if (ds > d0) rs = min(rs, R);
         float w = clamp(rs - rr + 0.5, 0.0, 1.0);
@@ -174,14 +181,17 @@ export function makePost(renderer, W, H) {
   });
   const inkRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
   const inkMat = fs(INK_FRAG, { tColor: { value: colorRT.texture }, tMask: { value: maskRT.texture }, texel: { value: texel },
-    inkWorld: { value: new THREE.Vector3(0.012, 0.012, 0.018) }, inkChar: { value: new THREE.Vector3(0.10, 0.06, 0.11) }, inkOn: { value: 1 } });
+    inkWorld: { value: new THREE.Vector3(0.012, 0.012, 0.018) }, inkChar: { value: new THREE.Vector3(0.10, 0.06, 0.11) }, inkOn: { value: 1 }, toneOn: { value: 0 }, exposure: { value: 1 }, tN: { value: nRT.texture } });
   const compMat = fs(COMP_FRAG, {
     tInk: { value: inkRT.texture }, tDepth: { value: nRT.depthTexture }, tN: { value: nRT.texture }, texel: { value: texel },
     cNear: { value: 0.03 }, cFar: { value: 200 },
-    focus: { value: 2 }, cInf: { value: 0 }, maxCoC: { value: 26 }, pxScale: { value: pxScale },
+    focus: { value: 2 }, cInf: { value: 0 }, fgChar: { value: 0 }, maxCoC: { value: 26 }, pxScale: { value: pxScale },
     sat: { value: new THREE.Vector3(1.0, 1.16, 1.08) }, tintS: { value: new THREE.Vector3(-0.012, -0.008, 0.05) }, tintH: { value: new THREE.Vector3(0.022, 0.01, -0.018) },
     vig: { value: new THREE.Vector2(0.14, 0.42) }, lift: { value: 0.035 }, contrast: { value: 0.18 }, amount: { value: 1 },
   });
+  { const G = (window.SPEC || {}).grade;   // 12/12 étalonnage propre à une vidéo (TOI : plus chaud, un peu plus sombre)
+    if (G) { const U = compMat.uniforms; for (const k of ['sat', 'tintS', 'tintH']) if (G[k]) U[k].value.set(...G[k]); for (const k of ['lift', 'contrast']) if (typeof G[k] === 'number') U[k].value = G[k];
+      if (G.vig) U.vig.value.set(...G.vig); } }
   const fsScene = new THREE.Scene(), fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), maskMat); quad.frustumCulled = false; fsScene.add(quad);
   const hidden = [];
@@ -206,12 +216,15 @@ export function makePost(renderer, W, H) {
     quad.material = maskMat; renderer.setRenderTarget(maskRT); renderer.render(fsScene, fsCam);
     // 4) composition à l'écran
     const u = compMat.uniforms; u.cNear.value = camera.near; u.cFar.value = camera.far;
-    inkMat.uniforms.inkOn.value = opt.ink === false ? 0 : 1;
+    inkMat.uniforms.inkOn.value = opt.ink === false ? 0 : 1; inkMat.uniforms.toneOn.value = opt.tone ? 1 : 0; inkMat.uniforms.exposure.value = opt.exposure ?? 1;
     quad.material = inkMat; renderer.setRenderTarget(inkRT); renderer.render(fsScene, fsCam);
-    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0;
+    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0; u.fgChar.value = opt.fgChar || 0;
+    if (!u._base) u._base = { tintH: u.tintH.value.clone(), sat: u.sat.value.clone() };   // 13/12 étalonnage propre à un lieu (recette commune) : décalage de teinte / saturation
+    u.tintH.value.copy(u._base.tintH); u.sat.value.copy(u._base.sat);
+    if (opt.grade) { if (opt.grade.tintH) u.tintH.value.add(new THREE.Vector3(...opt.grade.tintH)); if (opt.grade.sat) u.sat.value.multiply(new THREE.Vector3(...opt.grade.sat)); }
     quad.material = compMat; renderer.setRenderTarget(null); renderer.render(fsScene, fsCam);
   }
-  return { render, compMat, maskMat };
+  return { render, compMat, maskMat, inkMat };
 }
 
 /** Variation « peinte à la main » des surfaces du décor (bruit 3D en coordonnées monde, ±6 % + grain fin). */

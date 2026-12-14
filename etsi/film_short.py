@@ -1,0 +1,203 @@
+"""Shorts Ifstorm sur le MOTEUR DES LONGUES (« film », style TOI) — décision de Bryan du 14/12/2026.
+
+Bryan (14/12) : « utilise notre moteur vidéo longue pour créer les Shorts aussi […] il faut quand même garder en tête
+que c'est un Short » et « prendre des concepts de vidéos longues à succès (MrCoolBoy, TOI) et en faire un Short ».
+
+Chaîne : question (data/idees-film.txt en priorité) → Claude écrit un script DIALOGUÉ (FilmShort) → script au format
+etsi.anim3d.longue_auto (format "short") → voix ElevenLabs + mise en scène automatique + son → SPEC 9:16 → rendu.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+from pydantic import BaseModel, Field
+
+from .config import Config
+from .llm import ask_structured
+from .utils import log, run
+
+ACTIONS = ["talk", "think", "shock", "laugh", "nervous", "angry", "sad", "cry", "scared", "panic", "point", "wave",
+           "celebrate", "facepalm", "shrug", "phone", "read", "clap", "tremble", "cower"]
+FACES = ["neutral", "smile", "grin", "laugh", "shock", "scared", "nervous", "angry", "stern", "sad", "cry", "think",
+         "smug", "calm", "content", "sly", "relief", "tired", "shy", "love", "embarrassed"]
+SETS_HELP = {
+    "classroom_real": "salle de classe pleine (places assises: left, center, right, far_left, far_right ; debout: board)",
+    "hallway_real": "couloir à casiers (hall_a, hall_b, locker, door)",
+    "schoolyard_real": "cour (yard_a, yard_b, yard_c, bench)",
+    "cafeteria_real": "cantine (caf_a, caf_b, caf_c, caf_d, counter)",
+    "teen_bedroom_real": "chambre (room_mid, bed, desk_chair, door_room, window)",
+    "kitchen_real": "cuisine familiale (a, b, c, table, stove, door_k)",
+    "bus_real": "intérieur de bus (aisle_b, seat_l, seat_r, a, b)",
+    "park_real": "parc de jour (a, b, c, bench_p, slide)",
+    "bakery_real": "boulangerie (a, b, counter_b)",
+    "crepe_real": "crêperie (a, b, c, counter, table)",
+    "amphi_real": "amphi de fac (a, b, c, d, board)",
+    "station_real": "gare avec piano (a, b, piano, bench_s)",
+    "pool_real": "piscine couverte (pool_edge, pool_bench, pool_a, pool_b)",
+    "stadium_real": "terrain de basket en plein air (a, b, c, hoop, bench)",
+    "gym_real": "gymnase (a, b, c, court, stand)",
+    "tv_stage_real": "plateau télé (host, jury, center, a, b)",
+}
+LANGS = "es (espagnol), it (italien), de (allemand), en (anglais), ja (japonais), ru (russe), zh (chinois), ko (coréen), pt (portugais), ar (arabe)"
+
+
+class FilmLine(BaseModel):
+    who: str = Field(description="narr (narrateur, voix off qui parle à « tu ») ou un rôle du casting (hero = toi)")
+    text: str = Field(description="Ce qui est dit (court : 4 à 16 mots). Balise d'émotion v4 en anglais au début possible : [whispers], [laughs], [shocked], [nervous], [sly]")
+    on: str = Field(description="Pour narr : le rôle que l'image montre pendant la phrase (souvent hero). Sinon vide")
+    to: str = Field(description="À qui la réplique s'adresse (rôle) ou vide")
+    do: str = Field(description="Action : " + ", ".join(ACTIONS) + ", ou walk_to:<rôle ou place>, give:<objet>")
+    expr: str = Field(description="Visage de celui qu'on montre : " + ", ".join(FACES))
+    react: str = Field(description="Visage de celui qui écoute (même liste) ou vide")
+    keys: list[str] = Field(description="0 à 2 mots de la phrase à mettre en JAUNE dans les sous-titres")
+    show: str = Field(description="Objet montré en gros plan dans la main (phone, coin) ou vide")
+    translate_lang: str = Field(description="Si la réplique est dite dans une langue étrangère : code langue (" + LANGS + "), sinon vide")
+    translate_fr: str = Field(description="Si langue étrangère : la traduction française affichée dans la bulle, sinon vide")
+
+
+class FilmScene(BaseModel):
+    set: str = Field(description="Décor : " + ", ".join(SETS_HELP))
+    cast: list[str] = Field(description="Placement de chaque rôle présent, « rôle=place » (ex. « hero=a », « sofia=b »)")
+    lines: list[FilmLine]
+
+
+class FilmRole(BaseModel):
+    role: str = Field(description="Identifiant court en minuscules (hero, sofia, theo, prof, maman…)")
+    girl: bool
+    adult: bool = Field(description="true pour un parent, un prof, un patron (plus grand)")
+    top: str = Field(description="hoodie, cardigan, shirt, jacket ou dress")
+    color: str = Field(description="Couleur du haut en hexadécimal (#rrggbb), bien distincte des autres")
+    hair: str = Field(description="short, spiky, long, bob, bun, ponytail, pigtails ou bald")
+    hair_color: str = Field(description="Couleur des cheveux (#rrggbb)")
+    voice: str = Field(description="F (fille/jeune femme), FA (femme adulte), G (garçon/jeune homme), H (homme adulte), V (vieil homme)")
+
+
+class FilmShort(BaseModel):
+    question: str
+    short_title: str = Field(description="Titre YouTube du Short (< 70 caractères), concept + émotion, 1 emoji max, sans #Shorts")
+    tags: list[str]
+    vote: str = Field(description="Le choix A ou B posé à la fin, en une phrase (« A : … / B : … »)")
+    roles: list[FilmRole] = Field(description="Tous les personnages SAUF hero (déjà défini : toi, sweat bleu)")
+    scenes: list[FilmScene] = Field(description="1 à 3 scènes (lieux)")
+
+
+SYSTEM = """Tu écris des Shorts YouTube français de 30 à 40 secondes pour la chaîne Ifstorm, animés par notre moteur
+« style TOI » : personnages dessinés à tête ronde blanche dans de vrais décors 3D, voix ElevenLabs, sous-titres mot à mot.
+Le spectateur est « tu » (le héros, rôle hero). Le narrateur (who = narr) lui parle à la 2e personne.
+
+RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
+1. Une idée en une phrase, sur « toi » : un pouvoir rêvé, compréhensible sans contexte.
+2. Choc dès la 1re seconde : la 1re réplique et la 1re image montrent le pouvoir EN ACTION sur une AUTRE personne
+   (son secret, sa pensée, sa phrase traduite…) avant 3 secondes. Jamais de réveil, de plan vide ou d'heure seule.
+3. 2e réplique (narr, on = hero) : énonce le pouvoir en une phrase courte (« Depuis ce matin, tu … »).
+4. Ça monte toutes les ~10 s : 3 situations de plus en plus fortes, chacune avec une personne qui RÉAGIT (gêne, choc, rire).
+5. Retournement avant la fin (un ami, la crush, la famille : la révélation qui change tout).
+6. Dernière réplique (narr, on = hero) : un choix A ou B clair + « Dis-le en commentaire. »
+7. Humour et gêne d'abord, ton léger. Pas de mort, pas d'accident, pas de petite sœur en danger.
+8. Personnages de 18 ans et plus (étudiants, coloc, premier job) ou famille ; rien de séduisant ni d'explicite.
+
+FORMAT : 10 à 14 répliques en tout, 80 à 110 mots prononcés. Les persos PARLENT (au moins la moitié des répliques
+sont des dialogues, pas du narrateur). Répliques courtes (4 à 16 mots). Chaque réplique de narr a un « on ».
+Une réplique dite dans une autre langue : text dans cette langue, translate_lang + translate_fr remplis (une bulle
+de traduction s'affiche). Les rôles d'une scène sont tous placés dans cast. Utilise seulement les places listées.
+Ne recopie jamais le texte d'une vidéo existante : reprends le concept, écris des scènes à nous."""
+
+
+def write_film_short(cfg: Config, question: str) -> FilmShort:
+    sets = "\n".join(f"- {k} : {v}" for k, v in SETS_HELP.items())
+    prompt = (f"Concept (déjà un succès en vidéo longue chez TOI / MrCoolBoy) : {question}\n\n"
+              f"Écris le Short. Décors disponibles et leurs places :\n{sets}\n\n"
+              "Vérifie avant de répondre : pouvoir + autre personne à l'écran dans la 1re réplique ; fin A/B ; "
+              "chaque perso a une raison crédible d'agir ; 30-40 s.")
+    fs = ask_structured(cfg, SYSTEM, prompt, FilmShort)
+    fs.question = question
+    return fs
+
+
+HERO = {"top": "hoodie", "color": "#2f5fe0", "pants": "#2a2f45", "hair": "bald", "strings": "#7fd0ff"}
+
+
+def to_longue_script(fs: FilmShort) -> dict:
+    """FilmShort (sortie de Claude) → script etsi.anim3d.longue_auto au format "short"."""
+    roles = {"hero": dict(HERO)}
+    voices = {}
+    for r in fs.roles:
+        look = {"top": r.top, "color": r.color, "pants": "#3a3a4a", "hair": r.hair, "hairColor": r.hair_color}
+        if r.girl:
+            look["girl"] = True
+        if r.adult:
+            look["tall"] = 1.28
+        if r.top == "dress":
+            look["pants"] = r.color
+        roles[r.role] = look
+        voices[r.role] = r.voice if r.voice in ("F", "FA", "G", "H", "V") else ("F" if r.girl else "G")
+    scenes = []
+    for sc in fs.scenes:
+        cast = {}
+        for c in sc.cast:
+            role, _, place = c.partition("=")
+            if role.strip() in roles and place.strip():
+                cast[role.strip()] = place.strip()
+        lines = []
+        for ln in sc.lines:
+            who = ln.who if ln.who in roles or ln.who == "narr" else "narr"
+            d = {"who": who, "text": ln.text}
+            if who == "narr":
+                d["on"] = ln.on if ln.on in cast else "hero" if "hero" in cast else next(iter(cast), "hero")
+            for k in ("to", "do", "expr", "react", "show"):
+                v = getattr(ln, k)
+                if v and (k != "to" or v in cast):
+                    d[k] = v
+            if ln.keys:
+                d["keys"] = ln.keys[:2]
+            if ln.translate_lang and ln.translate_fr:
+                import re
+
+                d["translate"] = {"lang": ln.translate_lang, "vo": re.sub(r"^\s*\[[^\]]*\]\s*", "", ln.text), "vf": ln.translate_fr}
+            lines.append(d)
+        for d in lines:   # un perso qui parle doit être dans le décor
+            if d["who"] != "narr" and d["who"] not in cast:
+                cast[d["who"]] = next((p for p in ("a", "b", "c", "d") if p not in cast.values()), "a")
+        scenes.append({"set": sc.set, "cast": cast, "lines": lines})
+    return {"format": "short", "title": fs.question,
+            "spec": {"real": True, "exposure": 1.1, "extras_badges": False, "skin": "beige",
+                     "grade": {"tintH": [0.035, 0.015, -0.03], "sat": [1.0, 1.12, 1.04]}, "roles": roles},
+            "voices": voices, "scenes": scenes}
+
+
+def film_video_script(question: str, short_title: str, tags: list[str], vote: str):
+    """Fiche VideoScript minimale (titres, tags, vote) pour le reste du pipeline (métadonnées, historique)."""
+    from .models import AnimShot, VideoScript
+
+    desc = f"{vote}\nDis-le en commentaire et abonne-toi pour la suite !\n\n#histoire #animation #pov"
+    return VideoScript(question=question, scenes=[], short_scenes=[], youtube_title=short_title, youtube_description=desc,
+                       tags=list(tags)[:12], short_title=short_title, thumbnail_text="", thumbnail_shot=AnimShot(bg="plain"),
+                       next_episode_teaser="")
+
+
+def render_film_short(cfg: Config, script: dict, out: Path, work: Path, fps: int = 30, dry_run: bool = False) -> dict:
+    """Voix + mise en scène + son (longue_auto), puis rendu 9:16 et mixage. Étape « prepare » : s'arrête au SPEC
+    (work/short_anim.spec.json), rendu fait en tranches par le workflow, puis reprise ici (rien n'est repayé)."""
+    from .anim import render_spec
+    from .anim3d.longue_auto import build
+
+    fdir = work / "film"
+    fdir.mkdir(parents=True, exist_ok=True)
+    spec_path = fdir / "spec.json"
+    if spec_path.exists() and (fdir / "audio.m4a").exists():
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    else:
+        spec = build(script, fdir, dry_run=dry_run)
+    os.environ.setdefault("RENDER3D_SCALE", "1")  # Short film : pleine définition
+    silent = render_spec(spec, work / "short_anim.mp4", fps=fps)
+    total = float(spec["duration"])
+    if os.environ.get("ETSI_STAGE") == "prepare":
+        return {"path": None, "duration": total, "scene_starts": [0.0]}
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", fdir / "audio.m4a", "-map", "0:v", "-map", "1:a",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+         "-t", f"{total:.3f}", "-movflags", "+faststart", out])
+    log.info("Short film prêt : %s (%.1f s)", out, total)
+    return {"path": str(Path(out).resolve()), "duration": total, "scene_starts": [0.0]}

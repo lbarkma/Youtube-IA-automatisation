@@ -1,0 +1,336 @@
+"""Longue TOI 100 % automatique : script dialogué → voix ElevenLabs → minutage → mise en scène → SPEC + bande son.
+
+    python3 -m etsi.anim3d.longue_auto script.json dossier_sortie [--dry-run]
+
+Script :
+{
+  "spec": {...champs globaux (real, exposure, extras_badges, roles…)},
+  "voices": {"lea": "F", "theo": "G", "prof": "FA"},      # balise de voix (voice.py) ou id ElevenLabs ; héros + narrateur = voix principale
+  "scenes": [
+    {"set": "classroom_real", "cast": {...},
+     "lines": [
+       {"who": "narr", "text": "Dans ce lycée, respirer coûte 1 € la minute.", "on": "hero", "do": "think", "expr": "nervous"},
+       {"who": "prof", "text": "Sortez vos portefeuilles.", "to": "class", "expr": "sly", "react": "shock"},
+       {"who": "theo", "do": "walk_to:hero", "dur": 2.5},                    # action sans parole
+       {"who": "theo", "text": "Tiens.", "do": "give:coin", "to": "hero"},
+       {"who": "lea", "text": "…", "emo": "peur", "show": "phone"}
+     ]}
+  ]
+}
+Sorties : spec.json (avec SPEC.speech = ouverture de bouche image par image tirée de la VRAIE voix), audio.m4a
+(voix + bruitages + musique sous la voix), voix/ (cache : une réplique déjà payée n'est jamais regénérée).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from ..config import load_config
+from ..models import AudioSegment
+from ..music import light_toi, pick_music
+from ..sfx import sfx_file
+from ..utils import log, media_duration, run
+from ..voice import CHARACTER_VOICES_BY_LANG, EMOTIONS, get_voice
+from .mise_en_scene import stage
+
+FPS_MOUTH = 25
+# 13/12 voix des longues TOI, mesurées (hauteur médiane) sur les extraits ElevenLabs : TOI ≈ 210 Hz, voix d'ados
+TOI_VOICES = {"main": None,   # 13/12 Bryan a écouté Léo, Noé, Anatole, Jeunot, Corentin : il garde Hugo (voix principale du config) pour héros + narrateur
+              "G": "7pDdnNI6PhXmAp0pXFZm"}      # Noé, jeune garçon (~190 Hz)
+SHORT_GAP, SHORT_LEAD = 0.08, 0.05   # Short : la voix démarre à l'image 1, répliques enchaînées
+GAP = 0.22          # silence entre deux répliques (TOI enchaîne vite)
+LEAD = 0.35         # début de la vidéo avant la 1re réplique
+MAIN = {"narr", "narrateur", "hero", "toi", "you"}
+
+
+def mouth_env(path: Path, t_len: float) -> list[int]:
+    """Ouverture de bouche 0-9 par 1/25 s, d'après l'énergie de la voix."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    import array
+    a = array.array("h", raw)
+    step = 8000 // FPS_MOUTH
+    rms = [(sum(x * x for x in a[i:i + step]) / max(1, len(a[i:i + step]))) ** 0.5 for i in range(0, len(a), step)]
+    if not rms:
+        return []
+    ref = sorted(rms)[int(len(rms) * 0.92)] or 1.0
+    out = []
+    for k, r in enumerate(rms):
+        v = min(1.0, r / ref)
+        v = 0 if v < 0.12 else v
+        # bouche qui bat : on ferme une image sur trois quand ça parle d'une traite (sinon bouche ouverte figée)
+        if v and k % 3 == 2 and out and out[-1] >= 5:
+            v *= 0.45
+        out.append(round(v * 9))
+    return out[: int(t_len * FPS_MOUTH) + 1]
+
+
+def voice_for(who: str, voices: dict, lang: str) -> tuple[str | None, str]:
+    """(id ElevenLabs ou None = voix principale, clé de cache)."""
+    if who in MAIN:
+        vid = voices.get("main", TOI_VOICES["main"] if lang == "fr" else None)   # 13/12 Bryan : voix d'ados comme TOI (héros + narrateur)
+        return (vid, vid) if vid else (None, "main")
+    tag = voices.get(who, "G")
+    if lang == "fr" and tag in TOI_VOICES:   # élèves : voix jeunes (Dave, trop grave, sonnait adulte)
+        return TOI_VOICES[tag], TOI_VOICES[tag]
+    base, _, _emo = tag.partition(":")
+    vid = CHARACTER_VOICES_BY_LANG.get(lang, CHARACTER_VOICES_BY_LANG["fr"]).get(base, tag if len(tag) > 12 else None)
+    return vid, vid or "main"
+
+
+def synth(voice, line: dict, prev: str, nxt: str, folder: Path, voices: dict, lang: str) -> AudioSegment:
+    vid, key = voice_for(line["who"], voices, lang)
+    emo = EMOTIONS.get(line.get("emo") or "")
+    h = hashlib.sha1(json.dumps([line["text"], key, line.get("emo"), getattr(voice, "cfg", {}).get("model_id", "")], ensure_ascii=False).encode()).hexdigest()[:12]   # changer de modèle = nouvelles voix
+    out = folder / f"{line['who']}_{h}.mp3"
+    meta = out.with_suffix(".json")
+    if out.exists() and meta.exists():   # reprise : une voix déjà générée n'est pas repayée
+        return AudioSegment.model_validate(json.loads(meta.read_text(encoding="utf-8")))
+    if emo:
+        prev = emo["context"].get(lang, emo["context"]["fr"])
+    seg = voice.synthesize(line["text"], out, prev, nxt, voice_id=vid, **({"emotion": emo} if emo else {}))
+    # chaque voix au même volume (une voix trop basse = inaudible)
+    tmp = out.with_name(out.stem + "_n.mp3")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-17:TP=-1.5:LRA=11", "-ar", "44100", "-b:a", "160k", tmp])
+    try:
+        ok = media_duration(tmp) > 0.3
+    except RuntimeError:
+        ok = False
+    if ok:
+        tmp.replace(out)
+    else:   # voix muette (essai à blanc) : on garde le fichier tel quel
+        tmp.unlink(missing_ok=True)
+    seg = AudioSegment(path=str(out), duration=media_duration(out), words=seg.words)
+    meta.write_text(seg.model_dump_json(), encoding="utf-8")
+    return seg
+
+
+def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
+    cfg = load_config()
+    lang = cfg["channel"]["language"]
+    voice = get_voice(cfg, dry_run)
+    vdir = outdir / "voix"
+    vdir.mkdir(parents=True, exist_ok=True)
+    voices = script.get("voices", {})
+
+    short = script.get("format") == "short"   # 14/12 Bryan : les Shorts Ifstorm passent sur ce moteur (9:16, voix dès l'image 1, sous-titres)
+    gap, lead = (SHORT_GAP, SHORT_LEAD) if short else (GAP, LEAD)
+    flat = [ln for sc in script["scenes"] for ln in sc["lines"]]
+    spoken = [ln for ln in flat if ln.get("text")]
+    t = lead
+    last_show = -99.0
+    placed: list[tuple[float, AudioSegment, dict]] = []
+    changes: list[tuple[float, str, object]] = []
+    scenes = []
+    for sc in script["scenes"]:
+        beats = []
+        for ln in sc["lines"]:
+            who = ln["who"]
+            if ln.get("text"):
+                i = spoken.index(ln)
+                seg = synth(voice, ln, spoken[i - 1]["text"] if i else "", spoken[i + 1]["text"] if i + 1 < len(spoken) else "",
+                            vdir, voices, lang)
+                dur = max(seg.duration + gap, float(ln.get("min", 0.5 if short else 1.3)))
+                placed.append((t, seg, ln))
+            else:
+                dur = float(ln.get("dur", 2.0))
+                if short and not ln.get("keep"):   # Short : jamais de blanc (règle du 29/11 : aucun blanc > 0,18 s)
+                    dur = min(dur, 0.6)
+                elif not ln.get("keep"):   # 13/12 mesuré sur 5 min de TOI : jamais plus de ~0,6 s sans voix → action muette courte
+                    dur = min(dur, 1.0)
+            dur += min(float(ln.get("pause", 0)), 0.35) if not ln.get("keep") else float(ln.get("pause", 0))
+            if who in ("narr", "narrateur"):   # voix off : on montre le héros (ou ln["on"]) qui vit la phrase, bouche fermée
+                bt = {"who": ln.get("on", "hero"), "do": ln.get("do", "narr"), "expr": ln.get("expr", "neutral")}
+            else:
+                bt = {"who": who, "do": ln.get("do", "talk"), "expr": ln.get("expr")}
+            txt = ln.get("text") or ""
+            if txt and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 8:
+                if who not in ("narr", "narrateur") and re.search(r"t[ée]l[ée]phone|portable|\bmessage", txt, re.I):
+                    bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
+                elif re.search(r"\beuros?\b|\bballes\b|\bpi[èe]ces?\b|\bargent\b|\bfric\b", txt, re.I):
+                    bt["show"] = "coin"   # 13/12 argent dont on parle : la pièce en gros plan dans la main (TOI en montre souvent)
+            if ln.get("show") or bt.get("show"):
+                last_show = t
+            for k in ("to", "react", "show", "board", "heights", "climb", "label", "mood", "fx", "translate", "flush", "flush_who", "translate_who", "live"):
+                if ln.get(k) is not None:
+                    bt[k] = ln[k]
+            for r, v in (ln.get("badge") or {}).items():   # compteur d'un perso qui change pendant la réplique
+                changes.append((t + float(ln.get("badge_at", 0.6)), r, v))
+            bt.update(start=round(t, 3), end=round(t + dur, 3))
+            beats.append({k: v for k, v in bt.items() if v is not None})
+            t += dur
+        scenes.append({k: v for k, v in sc.items() if k != "lines"} | {"beats": beats})
+    total = round(t + 0.6, 3)
+    if scenes:
+        scenes[-1]["beats"][-1]["end"] = total
+
+    base = dict(script.get("spec") or {})
+    if short:
+        base.update(W=1080, H=1920, captions=True, short=True, film=True)   # caméra « film » des longues (1 mouvement doux par plan, rougissements, pâleur)
+    spec = stage({"scenes": scenes}, base=base)
+    spec["duration"] = total
+    if short:   # sous-titres mot à mot (groupes de 2-3 mots, mots-clés en jaune) : le Short se comprend sans le son
+        from ..anim import _norm, caption_groups
+        from ..models import WordTiming
+        words, keys = [], set()
+        for t0, seg, ln in placed:
+            if ln.get("translate"):   # réplique en langue étrangère : la bulle de traduction suffit (pas de sous-titre en VO)
+                continue
+            words += [WordTiming(word=w.word, start=w.start + t0, end=w.end + t0) for w in seg.words]
+            keys |= {_norm(k) for k in ln.get("keys", [])}
+        spec["words"] = caption_groups(words, keys)
+    apply_badges(spec, script.get("badges") or {}, changes)
+
+    # lèvres : ouverture de bouche par rôle, calée sur l'audio réel
+    n = int(total * FPS_MOUTH) + 2
+    env: dict[str, list[int]] = {}
+    for t0, seg, ln in placed:
+        if ln["who"] in ("narr", "narrateur"):
+            continue
+        e = env.setdefault(ln["who"], [0] * n)
+        j0 = int(round(t0 * FPS_MOUTH))
+        for k, v in enumerate(mouth_env(Path(seg.path), seg.duration)):
+            if j0 + k < n:
+                e[j0 + k] = v
+    spec["speech"] = {r: {"t0": 0, "fps": FPS_MOUTH, "env": "".join(map(str, e))} for r, e in env.items()}
+
+    # bande son : voix posées à leur instant + bruitages d'action + musique sous la voix
+    voice_wav = outdir / "voix.wav"
+    inputs, chains = [], []
+    for k, (t0, seg, _ln) in enumerate(placed):
+        inputs += ["-i", seg.path]
+        ms = int(t0 * 1000)
+        chains.append(f"[{k}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={ms}|{ms}[v{k}]")
+    if placed:
+        run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex",
+             ";".join(chains) + ";" + "".join(f"[v{k}]" for k in range(len(placed))) + f"amix=inputs={len(placed)}:normalize=0,apad=whole_dur={total}[a]",
+             "-map", "[a]", "-t", f"{total}", voice_wav])
+    else:
+        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", f"{total}", voice_wav])
+
+    cues = sfx_cues_toi(spec)
+    files = [(tt, sfx_file(nm, outdir / "sfx"), v) for tt, nm, v in cues]
+    files = [(tt, f, v) for tt, f, v in files if f]
+    style = script.get("music_style", "light_toi")   # 14/12 Bryan : la nappe sombre ne ressemble pas à TOI → fond léger et joyeux par défaut
+    music = None if not script.get("music", True) else (light_toi(total, outdir / "musique.m4a") if style == "light_toi" else pick_music(cfg, total, outdir / "musique.m4a"))
+    ins = ["-i", str(voice_wav)]
+    filt = ["[0:a]aformat=channel_layouts=stereo,asplit=2[voix][key]"]   # 13/12 pas de compresseur sur la voix : Bryan l'a trouvée « robotique, mauvais micro » (bruit de fond remonté)
+    mixes = ["[voix]"]
+    for k, (tt, f, v) in enumerate(files, start=1):
+        ins += ["-i", str(f)]
+        ms = int(tt * 1000)
+        filt.append(f"[{k}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={v:.3f},adelay={ms}|{ms}[s{k}]")
+        mixes.append(f"[s{k}]")
+    if music:
+        m = len(files) + 1
+        ins += ["-i", str(music)]
+        # 13/12 mesuré sur 5 min de TOI : pas de mélodie audible, juste un fond grave ~34 dB sous la voix (nous : ~19 dB, mélodie nette) → fond très bas et adouci
+        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,{'lowpass=f=7000,volume=0.05' if style == 'light_toi' else 'lowpass=f=900,volume=0.025'}[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
+        mixes.append("[mud]")
+    else:
+        filt.append("[key]anullsink")
+    filt.append("".join(mixes) + f"amix=inputs={len(mixes)}:normalize=0:duration=first,pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1[out]")
+    audio = outdir / "audio.m4a"
+    raw = outdir / "mix_brut.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "44100", "-t", f"{total}", raw])
+    # volume final -14 LUFS comme TOI, par un simple gain + limiteur (le loudnorm dynamique pompait le souffle entre les mots)
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(raw), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mi = re.findall(r"I:\s+(-?[\d.]+) LUFS", meas)
+    gain = max(-12.0, min(12.0, -14.0 - float(mi[-1]))) if mi else 0.0
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:attack=5:release=60:level=disabled",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-t", f"{total}", audio])
+    raw.unlink(missing_ok=True)
+
+    (outdir / "spec.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    (outdir / "minutage.json").write_text(json.dumps([{"t": round(t0, 2), "who": ln["who"], "text": ln["text"], "dur": round(s.duration, 2)}
+                                                       for t0, s, ln in placed], ensure_ascii=False, indent=1), encoding="utf-8")
+    log.info("Longue auto : %.1f s, %d plans, %d répliques, %d bruitages", total, len(spec["shots"]), len(placed), len(files))
+    return spec
+
+
+def fmt(v):
+    """1000000 → « 1 000 000 » (comme TOI)."""
+    return f"{v:,}".replace(",", " ") if isinstance(v, int) else v
+
+
+def apply_badges(spec: dict, start: dict, changes: list) -> None:
+    """Badge au-dessus de chaque perso (la règle du concept chiffrée) : valeur du moment, et changement animé
+    (le chiffre défile + « -100 » rouge qui monte) dans le plan où il arrive."""
+    if not start:
+        return
+    changes = sorted(changes, key=lambda x: x[0])
+    def value(role, t):
+        v = start.get(role)
+        for tc, r, nv in changes:
+            if r == role and tc <= t:
+                v = nv
+        return v
+    for s in spec["shots"]:
+        for c in s.get("chars", []):
+            r = c.get("role")
+            if r not in start:
+                continue
+            v0 = value(r, s["start"])
+            c["badge"] = fmt(v0)
+            ch = [(tc, nv) for tc, rr, nv in changes if rr == r and s["start"] < tc < s["end"]]
+            if ch:
+                tc, nv = ch[0]
+                c["badge_to"], c["badge_at"] = fmt(nv), round(tc - s["start"], 2)
+                try:
+                    d = float(nv) - float(v0)
+                    c["badge_delta"] = ("+" if d > 0 else "-") + f"{abs(d):,.0f}".replace(",", " ")
+                    c["badge_red"] = d < 0
+                except (TypeError, ValueError):
+                    pass
+            elif isinstance(v0, (int, float)) and v0 < start.get(r, v0):
+                c["badge_red"] = True
+
+
+def sfx_cues_toi(spec: dict) -> list[tuple[float, str, float]]:
+    """Bruitages discrets façon TOI : pas sur chaque coupe, seulement quand il se passe quelque chose."""
+    cues = []
+    for s in spec["shots"]:
+        t0 = float(s["start"])
+        for c in s.get("chars", []):
+            a = c.get("action")
+            if a == "walk" and c.get("path"):
+                cues.append((t0 + 0.1, "footsteps", 0.25))
+            if a in ("shock", "panic") and s.get("framing") in ("extreme", "closeup"):
+                cues.append((t0 + 0.02, "impact", 0.35))
+            if a == "laugh":
+                cues.append((t0 + 0.05, "pop", 0.15))
+            if c.get("hold_seq") or c.get("reach"):
+                cues.append((t0 + 0.6, "cash", 0.3))
+        if s.get("paper") or s.get("framing") == "insert":
+            cues.append((t0, "whoosh", 0.22))
+        if s.get("show") == "phone":
+            cues.append((t0 + 0.2, "notif", 0.3))
+    out, last = [], -9.0
+    for tt, nm, v in sorted(cues):
+        if tt - last >= 1.2:
+            out.append((round(tt, 3), nm, v))
+            last = tt
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("script")
+    ap.add_argument("outdir")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    out = Path(a.outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    build(json.loads(Path(a.script).read_text(encoding="utf-8")), out, a.dry_run)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

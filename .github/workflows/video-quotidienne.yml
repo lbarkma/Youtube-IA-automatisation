@@ -138,8 +138,14 @@ jobs:
         run: |
           # miroir apt parfois incomplet sur les runners : 3 essais
           for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat && break; [ $i = 3 ] && exit 1; sleep 20; done
-          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5 @fontsource/noto-sans-jp@5
           npx playwright install --with-deps chromium
+      - name: Assets Poly Haven (décors réels du moteur des longues)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d && rm /tmp/polyhaven-assets.tar.gz
       - uses: actions/download-artifact@v4
         with:
           name: prep
@@ -158,6 +164,10 @@ jobs:
           # moteur 3D (video.short.engine: 3d, par défaut) ou 2D, selon le SPEC
           if [ "$(node -e "console.log(require('./$spec').engine||'2d')")" = 3d ]; then
             export RENDER3D_SCALE=$(python3 -c "import yaml;print(yaml.safe_load(open('config.yaml')).get('video',{}).get('render3d_scale',0.6667))")
+            # Short « film » (moteur des longues) : pleine définition et Chrome du runner, comme rendu-3d-parallele
+            if [ "$(node -e "console.log(require('./$spec').film?1:0)")" = 1 ]; then
+              export RENDER3D_SCALE=1 CHROME_PATH=/usr/bin/google-chrome
+            fi
             node etsi/anim3d/render3d.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
           else
             node etsi/anim/render.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
