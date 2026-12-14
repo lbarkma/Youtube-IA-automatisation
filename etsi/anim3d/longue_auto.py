@@ -45,7 +45,7 @@ FPS_MOUTH = 25
 TOI_VOICES = {"main": None,   # 13/12 Bryan a écouté Léo, Noé, Anatole, Jeunot, Corentin : il garde Hugo (voix principale du config) pour héros + narrateur
               "G": "7pDdnNI6PhXmAp0pXFZm"}      # Noé, jeune garçon (~190 Hz)
 SHORT_GAP, SHORT_LEAD = 0.08, 0.05   # Short : la voix démarre à l'image 1, répliques enchaînées
-GAP = 0.22          # silence entre deux répliques (TOI enchaîne vite)
+GAP = 0.16          # silence entre deux répliques (TOI enchaîne vite)
 LEAD = 0.35         # début de la vidéo avant la 1re réplique
 MAIN = {"narr", "narrateur", "hero", "toi", "you"}
 
@@ -146,7 +146,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     dur = min(dur, 0.6)
                 elif not ln.get("keep"):   # 13/12 mesuré sur 5 min de TOI : jamais plus de ~0,6 s sans voix → action muette courte
                     dur = min(dur, 1.0)
-            dur += min(float(ln.get("pause", 0)), 0.35) if not ln.get("keep") else float(ln.get("pause", 0))
+            dur += min(float(ln.get("pause", 0)), 0.25) if not ln.get("keep") else float(ln.get("pause", 0))
             if who in ("narr", "narrateur"):   # voix off : on montre le héros (ou ln["on"]) qui vit la phrase, bouche fermée
                 bt = {"who": ln.get("on", "hero"), "do": ln.get("do", "narr"), "expr": ln.get("expr", "neutral")}
             else:
