@@ -54,6 +54,8 @@ export function drawOverlay(O, ctx) {
     if (keep.some(o => Math.min(o.r.x1, r.x1) - Math.max(o.r.x0, r.x0) > -fs * 0.15 && Math.min(o.r.y1, r.y1) - Math.max(o.r.y0, r.y0) > -fs * 0.1)) continue;
     keep.push({ b, r }); }
   for (const k of keep.reverse()) drawBadge(g, k.b, S);
+  // 14/12 ÉTIQUETTE de pouvoir (longue « copier un talent ») au-dessus de la main du perso : icône + nom + jauge d'heures qui descend
+  for (const L of ctx.labels || []) drawTalentLabel(g, L, S, tShot);
   // vue subjective : tes mains en bas de l'image (09/12)
   if (ctx.pov) drawPovHands(g, W, H, { ...ctx.pov, t });
   // vignette légère (cinéma)
@@ -271,5 +273,45 @@ function drawTransBubble(g, b, focus, W, H, S, tShot, dur) {
   if (lS.length) { g.font = fS; g.fillStyle = '#6a6680';
     lS.forEach((l, i) => g.fillText(l, x0 + pad, y + i * small * 1.25)); y += lS.length * small * 1.25 + 8 * S; }
   g.font = fB; g.fillStyle = '#1f1a3a'; lB.forEach((l, i) => g.fillText(l, x0 + pad, y + i * big * 1.12));
+  g.restore();
+}
+
+// icônes DESSINÉES (pas de police emoji sur les machines de rendu GitHub)
+function drawIcon(g, name, x, y, r) {
+  g.save(); g.translate(x, y); g.lineJoin = 'round'; g.lineCap = 'round'; const ink = '#1a1a22', lw = r * 0.14; g.lineWidth = lw; g.strokeStyle = ink;
+  const circ = (cx, cy, rr, f) => { g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2); g.fillStyle = f; g.fill(); g.stroke(); };
+  const rect = (x0, y0, w, h, f) => { g.beginPath(); g.roundRect(x0, y0, w, h, r * 0.12); g.fillStyle = f; g.fill(); g.stroke(); };
+  switch (name) {
+    case 'piano': rect(-r, -r * 0.7, 2 * r, 1.4 * r, '#fff'); for (let i = 1; i < 5; i++) { g.beginPath(); g.moveTo(-r + i * 0.4 * r, -r * 0.7); g.lineTo(-r + i * 0.4 * r, r * 0.7); g.stroke(); }
+      g.fillStyle = ink; for (const i of [0, 1, 3]) g.fillRect(-r + (i + 0.72) * 0.4 * r, -r * 0.7, 0.24 * r, 0.8 * r); break;
+    case 'chef': case 'cook': rect(-r * 0.6, r * 0.1, 1.2 * r, 0.6 * r, '#fff'); circ(-r * 0.45, -r * 0.2, r * 0.42, '#fff'); circ(r * 0.45, -r * 0.2, r * 0.42, '#fff'); circ(0, -r * 0.45, r * 0.5, '#fff'); g.fillStyle = '#fff'; g.fillRect(-r * 0.55, -r * 0.1, 1.1 * r, 0.3 * r); break;
+    case 'guitar': g.save(); g.rotate(-0.7); rect(-r * 0.1, -r * 1.1, 0.2 * r, r, '#8a5a2a'); circ(0, r * 0.15, r * 0.48, '#e08a3a'); circ(0, r * 0.6, r * 0.42, '#e08a3a'); circ(0, r * 0.25, r * 0.14, ink); g.restore(); break;
+    case 'ball': case 'foot': circ(0, 0, r * 0.95, '#fff'); g.beginPath(); for (let i = 0; i < 5; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 / 5; g.lineTo(Math.cos(an) * r * 0.35, Math.sin(an) * r * 0.35); } g.closePath(); g.fillStyle = ink; g.fill(); break;
+    case 'basket': circ(0, 0, r * 0.95, '#ef7f2a'); g.beginPath(); g.moveTo(-r * 0.95, 0); g.lineTo(r * 0.95, 0); g.moveTo(0, -r * 0.95); g.lineTo(0, r * 0.95); g.stroke(); break;
+    case 'mic': case 'sing': rect(-r * 0.1, 0, 0.2 * r, r, '#555'); circ(0, -r * 0.35, r * 0.5, '#bbb'); break;
+    case 'brush': case 'paint': g.save(); g.rotate(0.6); rect(-r * 0.12, -r * 0.2, 0.24 * r, 1.2 * r, '#c8843a'); g.beginPath(); g.moveTo(-r * 0.2, -r * 0.2); g.quadraticCurveTo(0, -r * 1.2, r * 0.2, -r * 0.2); g.closePath(); g.fillStyle = '#e8473a'; g.fill(); g.stroke(); g.restore(); break;
+    case 'book': rect(-r, -r * 0.7, r, 1.4 * r, '#4a7adf'); rect(0, -r * 0.7, r, 1.4 * r, '#4a7adf'); break;
+    default: g.beginPath(); for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } g.closePath(); g.fillStyle = '#ffd84a'; g.fill(); g.stroke();
+  }
+  g.restore();
+}
+function drawTalentLabel(g, L, S, tShot) {
+  const ap = L.at != null ? clamp((tShot - L.at) / 0.35) : 1; if (ap <= 0) return;
+  const k = ap < 1 ? easeBack(ap) : 1, fs = 50 * S * (L.scale || 1), txt = String(L.text || '');
+  g.save(); g.font = `900 ${fs}px ${FONT}`; const tw = g.measureText(txt).width, hasG = L.hours != null, w = tw + fs * 2.5, h = fs * (hasG ? 2.4 : 1.7);
+  let x = L.x, y = L.y - h * 0.5 - 70 * S;   // au-dessus de la main, sans la cacher
+  x = Math.max(w / 2 + 16 * S, Math.min(L.W - w / 2 - 16 * S, x)); y = Math.max(h / 2 + 16 * S, Math.min(L.H - h / 2 - 16 * S, y));   // main hors champ : l'étiquette reste dans l'image
+  if (L.at != null && tShot - L.at < 0.6) {   // éclair d'apparition (la bague brille au moment de la poignée de main)
+    const f = clamp((tShot - L.at) / 0.6), r = (60 + 260 * f) * S; g.save(); g.globalAlpha = 1 - f; g.fillStyle = '#fff6b0';
+    g.translate(L.x, L.y); g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, rr = i % 2 ? r * 0.35 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.restore(); }
+  g.translate(x, y); g.scale(k, k);
+  g.fillStyle = 'rgba(20,16,40,0.92)'; g.strokeStyle = '#ffd84a'; g.lineWidth = 5 * S; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, fs * 0.5); g.fill(); g.stroke();
+  const top = hasG ? -h / 2 + fs * 0.9 : 0;
+  drawIcon(g, L.icon, -w / 2 + fs * 0.95, top, fs * 0.5);
+  g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = `900 ${fs}px ${FONT}`; g.fillStyle = '#ffffff'; g.fillText(txt, -w / 2 + fs * 1.75, top);
+  if (hasG) { const gv = clamp(L.gauge ?? 1), bw = w - fs * 3.2, bx = -w / 2 + fs * 0.6, by = h / 2 - fs * 0.85, bh = fs * 0.4;
+    g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.roundRect(bx, by, bw, bh, bh / 2); g.fill();
+    g.fillStyle = gv > 0.25 ? '#7ae05a' : '#ff5a4a'; g.beginPath(); g.roundRect(bx, by, Math.max(bh, bw * gv), bh, bh / 2); g.fill();
+    g.font = `900 ${fs * 0.62}px ${FONT}`; g.fillStyle = '#ffd84a'; g.textAlign = 'right'; g.fillText(Math.max(0, Math.ceil(L.hours * gv)) + ' h', w / 2 - fs * 0.5, by + bh / 2); }
   g.restore();
 }

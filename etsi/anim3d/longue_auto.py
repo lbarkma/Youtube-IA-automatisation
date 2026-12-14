@@ -153,7 +153,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     bt["show"] = "coin"   # 13/12 argent dont on parle : la pièce en gros plan dans la main (TOI en montre souvent)
             if ln.get("show") or bt.get("show"):
                 last_show = t
-            for k in ("to", "react", "show", "board", "heights", "climb"):
+            for k in ("to", "react", "show", "board", "heights", "climb", "label"):
                 if ln.get(k) is not None:
                     bt[k] = ln[k]
             for r, v in (ln.get("badge") or {}).items():   # compteur d'un perso qui change pendant la réplique
