@@ -1,0 +1,38 @@
+name: Veille longues (MrCoolBoy + TOI)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 4 * * 1"   # lundi ~5h40 Paris, avant le tri des concepts
+  push:
+    branches: [claude/project-thread-3xk5xr]
+    paths: [scripts/veille_longues.py, .github/workflows/veille-longues.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille-longues
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth PyYAML pydantic requests
+      - name: Relever les vidéos
+        env:
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/veille_longues.py --jours 30
+      - name: Enregistrer
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/veille-longues
+          git commit -m "Veille longues : relevé hebdo" || exit 0
+          git pull --rebase --autostash -q && git push

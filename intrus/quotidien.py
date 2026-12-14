@@ -33,9 +33,11 @@ WINDOW_H = 4            # les crons GitHub de ce dépôt arrivent en retard : on
 # Titres « défi ». Bilan 08/12 (11 ép.) : les titres qui disent « Find/Spot The Odd One » font le plus de vues
 # (#9 31 k, #7 28 k, #4 24 k, #8 14 k) ; « I Bet You Can't… » (5 k), « Broke My Brain » (7 k) et
 # « Nobody Passes… » (4 k) retirés.
+# 13/12 : « Only 1% Reach Level 5! » retiré : ses 3 derniers passages s'effondrent (#14 6,7 k, #22 262, #26 3 vues)
+# alors que les autres titres font 6-13 k le même jour (vidéos non restreintes : même rendu, même catégorie).
 TITLES = [
     "Level 5 Is Impossible! Find The Odd One Out",
-    "Only 1% Reach Level 5! Find The Odd One",
+    "Find The Odd One Out! Can You Reach Level 5?",
     "Can You Beat Level 5? Find The Odd One",
     "Can You Spot The Odd One? Level 5 Is Impossible",
 ]
@@ -179,7 +181,10 @@ def main() -> int:
     from intrus import short  # numpy/cairo : seulement pour le rendu
     theme = theme_for(now)
     same = [e for e in history["episodes"] if e.get("theme", "") == theme]
-    avoid = same[-1]["objects"] if same and theme != "noel" else []  # Noël : toujours les 5 mêmes objets
+    # Noël : toujours les 5 mêmes objets. Sinon : jamais les objets de l'épisode précédent, et on évite aussi ceux
+    # de l'avant-dernier (13/12 : on alternait 2 groupes fixes d'objets → Shorts presque identiques à 2 épisodes d'écart).
+    avoid = same[-1]["objects"] if same and theme != "noel" else []
+    prefer_not = same[-2]["objects"] if len(same) > 1 and theme != "noel" else []
     seed = seed_for(episode)
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}.mp4"
@@ -188,7 +193,7 @@ def main() -> int:
         ep = cahier.build(episode, seed, avoid)
         cahier.produce(ep, video)
     else:
-        ep = short.build(episode, seed, avoid, theme)
+        ep = short.build(episode, seed, avoid, theme, prefer_not)
         short.produce(ep, video)
     title, desc = metadata(episode, ep)
     summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps([lv.obj for lv in ep.levels], ensure_ascii=False)}")

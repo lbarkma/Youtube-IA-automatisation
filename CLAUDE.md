@@ -18,3 +18,8 @@ lis et applique `docs/regles-shorts-ifstorm.md`. En bref :
 
 Français uniquement. Test avant publication : regarder les 3 premières secondes sans le son, comme un inconnu.
 Si on ne comprend pas l'idée ET le danger, on refait le début.
+
+## Longues Ifstorm (13/12/2026)
+
+Avant d'écrire un script de longue Ifstorm, lis `docs/methode-longues-ifstorm.md` (méthode tirée de TOI et MrCoolBoy)
+et prends le concept dans le dernier `data/veille-longues/concepts-*.md` (relevé chaque lundi par `veille-longues.yml`).

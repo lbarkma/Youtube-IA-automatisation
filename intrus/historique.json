@@ -383,6 +383,54 @@
     "apple",
     "rocket"
    ]
+  },
+  {
+   "ep": 26,
+   "date": "2026-12-13",
+   "slot": 11,
+   "seed": 26007,
+   "video_id": "qXSycZaFgoo",
+   "title": "Only 1% Reach Level 5! Find The Odd One #26",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "mushroom",
+    "clock",
+    "cat",
+    "cupcake"
+   ]
+  },
+  {
+   "ep": 27,
+   "date": "2026-12-13",
+   "slot": 14,
+   "seed": 27007,
+   "video_id": "AgSickh0d_0",
+   "title": "Can You Beat Level 5? Find The Odd One #27",
+   "theme": "",
+   "objects": [
+    "apple",
+    "umbrella",
+    "rocket",
+    "fish",
+    "star"
+   ]
+  },
+  {
+   "ep": 28,
+   "date": "2026-12-13",
+   "slot": 17,
+   "seed": 28007,
+   "video_id": "F3xLFvzvc-0",
+   "title": "Can You Spot The Odd One? Level 5 Is Impossible #28",
+   "theme": "",
+   "objects": [
+    "house",
+    "mushroom",
+    "cat",
+    "clock",
+    "smiley"
+   ]
   }
  ]
 }

@@ -1,0 +1,1145 @@
+"""Odd Hunt — vidéo LONGUE 16:9 « Find the ODD One Out » : 60 niveaux + mini-jeux, ~19 min, sans voix.
+
+Recette tirée de l'analyse du 13/12 (/mnt/project-files/chaine3/analyse-longues/analyse.md) :
+Alien Quiz (chaîne neuve) 926 k vues en 11 j avec ce format, Quiz Dino 5,7 M.
+- 60 grilles intrus Easy → Medium → Hard → Impossible, chrono 10 s, révélation (grille grisée + anneau + « TIME'S UP! »)
+- un mini-jeu toutes les 4 grilles (bonneteau, mémoire, ombre, paire, 3 différences, zoom, compter) :
+  ce sont les passages les plus revus chez les concurrents (bonneteau = pic n°1)
+- intro courte (aperçu + règles), cartons de chapitre, rappel abonnement, fin « ton score sur 60 en commentaire »
+
+Images : emojis 3D Fluent (Microsoft, licence MIT, intrus/emojis/) + dessin cairo. Son : synthétisé (0 crédit).
+
+Usage :
+  python -m intrus.longue --seed 1 --out out/longue/longue.mp4            # vidéo complète
+  python -m intrus.longue --seed 1 --preview 120 --out out/apercu.mp4     # 2 premières minutes
+  python -m intrus.longue --seed 1 --only-mini --out out/mini.mp4         # tous les mini-jeux à la suite
+"""
+
+from __future__ import annotations
+
+import argparse
+import colorsys
+import json
+import math
+import random
+import subprocess
+import wave
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+W, H = 1920, 1080
+FPS = 30
+SR = 44100
+FONT = "Inter"
+EMO_DIR = Path(__file__).with_name("emojis")
+INK = (0.1, 0.08, 0.16)
+YEL = (1, 0.86, 0.15)
+
+PX, PY, PW, PH = 190, 175, 1540, 760          # panneau blanc des grilles
+SEARCH = {"EASY": 10.0, "MEDIUM": 10.0, "HARD": 10.0, "IMPOSSIBLE": 12.0}
+REVEAL = 2.6
+SLIDE = 0.35
+DIFF_COL = {"EASY": (0.3, 0.85, 0.4), "MEDIUM": (1, 0.8, 0.15), "HARD": (1, 0.5, 0.15), "IMPOSSIBLE": (0.95, 0.2, 0.3)}
+GRIDS = {"EASY": (11, 5), "MEDIUM": (14, 7), "HARD": (16, 8), "IMPOSSIBLE": (19, 9)}
+
+# Paires « presque pareilles » (normal, intrus) classées par difficulté. Les mutations d'image
+# (couleur, miroir, rotation, taille) complètent pour n'importe quel emoji.
+PAIRS = {
+    "EASY": [("penguin", "seal"), ("polar_bear", "bear"), ("snowflake", "sparkles"), ("hot_beverage", "teacup_without_handle"),
+             ("cookie", "doughnut"), ("fox", "wolf"), ("candy", "lollipop"), ("soccer_ball", "basketball"),
+             ("christmas_tree", "pine_decoration"), ("snowman", "penguin"), ("ice_skate", "sled"), ("cat_face", "dog_face"),
+             ("rabbit_face", "mouse_face"), ("wrapped_gift", "teddy_bear"), ("deer", "fox")],
+    "MEDIUM": [("christmas_tree", "evergreen_tree"), ("glowing_star", "star"), ("cloud_with_snow", "cloud_with_rain"),
+               ("star-struck", "smiling_face_with_heart-eyes"), ("mouse_face", "hamster"), ("volleyball", "baseball"),
+               ("hatching_chick", "baby_chick"), ("face_with_tears_of_joy", "rolling_on_the_floor_laughing"),
+               ("grinning_squinting_face", "face_with_tears_of_joy"), ("cupcake", "shortcake"), ("bird", "dove")],
+    "HARD": [("snowman", "snowman_without_snow"), ("bell", "bell_with_slash"), ("grinning_face", "grinning_face_with_big_eyes"),
+             ("grinning_face_with_smiling_eyes", "beaming_face_with_smiling_eyes"), ("baby_chick", "front-facing_baby_chick"),
+             ("snow-capped_mountain", "mountain"), ("tanabata_tree", "pine_decoration")],
+}
+WINTER = ["snowman", "snowflake", "penguin", "polar_bear", "christmas_tree", "hot_beverage", "wrapped_gift", "deer", "cold_face",
+          "ice_skate", "sled", "gloves", "scarf", "cookie", "candle", "bell", "mx_claus", "seal", "owl", "ice",
+          "snowboarder", "skis", "glowing_star", "teddy_bear", "candy", "fox", "evergreen_tree", "coat", "thermometer"]
+NAMES = {"mx_claus": "SANTA", "hot_beverage": "HOT COCOA", "christmas_tree": "CHRISTMAS TREE", "polar_bear": "POLAR BEAR",
+         "wrapped_gift": "GIFT", "cold_face": "COLD FACE", "ice_skate": "ICE SKATE", "cloud_with_snow": "SNOW CLOUD",
+         "glowing_star": "STAR", "teddy_bear": "TEDDY BEAR", "evergreen_tree": "PINE TREE", "snowboarder": "SNOWBOARDER"}
+
+
+def ename(e: str) -> str:
+    return NAMES.get(e, e.replace("_", " ").replace("-", " ").upper())
+
+
+# ------------------------------------------------------------------ images
+_PIL = {}
+_SURF = {}
+
+
+def pil(name):
+    from PIL import Image
+    if name not in _PIL:
+        _PIL[name] = Image.open(EMO_DIR / f"{name}.png").convert("RGBA")
+    return _PIL[name]
+
+
+def mutate(img, mut):
+    from PIL import Image, ImageOps
+    if not mut:
+        return img
+    kind, val = mut[0], (mut[1] if len(mut) > 1 else None)
+    if kind == "mirror":
+        return ImageOps.mirror(img)
+    if kind == "rot":
+        return img.rotate(val, resample=Image.BICUBIC)
+    if kind == "scale":
+        w, h = img.size
+        s = img.resize((int(w * val), int(h * val)), Image.LANCZOS)
+        out = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        out.alpha_composite(s, ((w - s.width) // 2, (h - s.height) // 2))
+        return out
+    if kind == "hue":
+        a = np.asarray(img).astype(np.float32) / 255
+        rgb = a[..., :3]
+        mx, mn = rgb.max(-1), rgb.min(-1)
+        hsv = np.asarray(img.convert("RGB").convert("HSV")).astype(np.float32)
+        hsv[..., 0] = (hsv[..., 0] + val * 255) % 255
+        from PIL import Image as I
+        rgb2 = np.asarray(I.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB")).astype(np.float32) / 255
+        sat = (mx - mn)[..., None]
+        rgb = np.where(sat > 0.12, rgb2, rgb)  # le blanc/gris ne change pas
+        out = np.concatenate([rgb, a[..., 3:]], -1)
+        return I.fromarray((out * 255).astype(np.uint8), "RGBA")
+    if kind == "shadow":
+        a = np.asarray(img)[..., 3]
+        out = np.zeros((*a.shape, 4), np.uint8)
+        out[..., 0], out[..., 1], out[..., 2] = 40, 30, 70
+        out[..., 3] = a
+        from PIL import Image as I
+        return I.fromarray(out, "RGBA")
+    if kind == "crop":  # zoom : (cx, cy, frac) en fraction de l'image
+        cx, cy, fr = val
+        w, h = img.size
+        cw = max(8, int(w * fr))
+        x0 = int(min(max(cx * w - cw / 2, 0), w - cw)); y0 = int(min(max(cy * h - cw / 2, 0), h - cw))
+        return img.crop((x0, y0, x0 + cw, y0 + cw))
+    raise ValueError(mut)
+
+
+def surf_of(img):
+    import cairo
+    a = np.asarray(img).astype(np.float32)
+    al = a[..., 3:4] / 255
+    bgra = np.empty_like(a)
+    bgra[..., 0] = a[..., 2] * al[..., 0]; bgra[..., 1] = a[..., 1] * al[..., 0]
+    bgra[..., 2] = a[..., 0] * al[..., 0]; bgra[..., 3] = a[..., 3]
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, img.width, img.height)
+    st = s.get_stride()
+    dst = np.ndarray((img.height, st // 4, 4), np.uint8, buffer=s.get_data())
+    dst[:, :img.width] = bgra.astype(np.uint8)
+    s.mark_dirty()
+    return s
+
+
+def emoji(name, size, mut=None):
+    from PIL import Image
+    size = max(4, int(round(size)))
+    key = (name, size, mut)
+    if key not in _SURF:
+        img = mutate(pil(name), mut).resize((size, size), Image.LANCZOS)
+        _SURF[key] = surf_of(img)
+    return _SURF[key]
+
+
+def put(ctx, name, cx, cy, size, mut=None, alpha=1.0):
+    s = emoji(name, size, mut)
+    ctx.set_source_surface(s, cx - s.get_width() / 2, cy - s.get_height() / 2)
+    ctx.paint_with_alpha(alpha) if alpha < 1 else ctx.paint()
+
+
+def img_diff(a, ma, b, mb) -> float:
+    """Écart visuel moyen (0-255) entre deux emojis mutés, à 64 px : sert à refuser un intrus invisible."""
+    from PIL import Image
+    x = np.asarray(mutate(pil(a), ma).resize((64, 64), Image.LANCZOS)).astype(float)
+    y = np.asarray(mutate(pil(b), mb).resize((64, 64), Image.LANCZOS)).astype(float)
+    wa, wb = x[..., 3:] / 255, y[..., 3:] / 255
+    xa = np.concatenate([x[..., :3] * wa + 255 * (1 - wa), x[..., 3:]], -1)
+    yb = np.concatenate([y[..., :3] * wb + 255 * (1 - wb), y[..., 3:]], -1)
+    return float(np.abs(xa - yb).mean())
+
+
+MIN_DIFF = {"EASY": 14, "MEDIUM": 7, "HARD": 4, "IMPOSSIBLE": 2.5}
+
+
+def is_asym(name) -> bool:
+    from PIL import ImageOps
+    a = np.asarray(pil(name).resize((64, 64))).astype(float)
+    b = np.asarray(ImageOps.mirror(pil(name).resize((64, 64)))).astype(float)
+    return np.abs(a - b).mean() > 9
+
+
+# ------------------------------------------------------------------ dessin
+def rrect(ctx, x, y, w, h, r):
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0); ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi); ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+    ctx.close_path()
+
+
+def text(ctx, s, x, y, size, rgb=(1, 1, 1), outline=0, alpha=1.0, align="c"):
+    import cairo
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(size)
+    e = ctx.text_extents(s)
+    px = x - e.width / 2 - e.x_bearing if align == "c" else (x - e.x_bearing if align == "l" else (x if align == "raw" else x - e.width - e.x_bearing))
+    py = y - e.height / 2 - e.y_bearing
+    if outline:
+        ctx.move_to(px, py); ctx.text_path(s)
+        ctx.set_source_rgba(*INK, alpha); ctx.set_line_width(outline); ctx.set_line_join(1); ctx.stroke()
+    ctx.move_to(px, py); ctx.set_source_rgba(*rgb, alpha); ctx.show_text(s)
+    return e.x_advance
+
+
+def rich(ctx, parts, x, y, size, outline=14, alpha=1.0):
+    """Texte centré en plusieurs couleurs : parts = [(texte, rgb), ...]."""
+    import cairo
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
+    tot = sum(ctx.text_extents(p).x_advance for p, _ in parts)
+    xx = x - tot / 2 - ctx.text_extents(parts[0][0]).x_bearing / 2
+    for p, col in parts:
+        xx += text(ctx, p, xx, y, size, col, outline, alpha, align="raw")
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def back(x):
+    x = max(0.0, min(1.0, x))
+    c = 1.7
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+
+def background(ctx, rgb, t):
+    import cairo
+    g = cairo.LinearGradient(0, 0, 0, H)
+    g.add_color_stop_rgb(0, *[min(1, c * 1.12) for c in rgb]); g.add_color_stop_rgb(1, *[c * 0.78 for c in rgb])
+    ctx.set_source(g); ctx.paint()
+    # flocons qui tombent doucement (le fond bouge toujours)
+    ctx.set_source_rgba(1, 1, 1, 0.22)
+    rng = random.Random(4)
+    for k in range(70):
+        x0, sp, r = rng.random() * W, 18 + rng.random() * 30, 2 + rng.random() * 5
+        y = (rng.random() * H + t * sp) % (H + 20) - 10
+        x = x0 + 12 * math.sin(t * 0.6 + k)
+        ctx.new_sub_path(); ctx.arc(x, y, r, 0, 2 * math.pi)
+    ctx.fill()
+
+
+def panel(ctx, dx=0.0, x=PX, y=PY, w=PW, h=PH):
+    rrect(ctx, x + dx + 8, y + 12, w, h, 38); ctx.set_source_rgba(0, 0, 0, 0.22); ctx.fill()
+    rrect(ctx, x + dx, y, w, h, 38); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+
+
+def pill(ctx, s, x, y, col, size=38, txt=(1, 1, 1), align="c"):
+    import cairo
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
+    w = ctx.text_extents(s).x_advance + size * 1.1
+    x0 = x - w / 2 if align == "c" else (x if align == "l" else x - w)
+    rrect(ctx, x0, y - size * 0.8, w, size * 1.6, size * 0.8); ctx.set_source_rgb(*col); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+    text(ctx, s, x0 + w / 2, y, size, txt, outline=6)
+
+
+def timer_bar(ctx, frac, secs_left, y=985):
+    bx, bw, bh = W / 2 - 560, 1120, 44
+    rrect(ctx, bx, y - bh / 2, bw, bh, bh / 2); ctx.set_source_rgba(0, 0, 0, 0.3); ctx.fill()
+    col = (0.35, 0.95, 0.45) if frac > 0.5 else (1, 0.8, 0.2) if frac > 0.25 else (1, 0.25, 0.3)
+    if bw * frac > bh:
+        rrect(ctx, bx, y - bh / 2, bw * frac, bh, bh / 2); ctx.set_source_rgb(*col); ctx.fill()
+        # rayures « sucre d'orge »
+        ctx.save(); rrect(ctx, bx, y - bh / 2, bw * frac, bh, bh / 2); ctx.clip()
+        ctx.set_source_rgba(1, 1, 1, 0.35)
+        for k in range(0, int(bw), 36):
+            ctx.move_to(bx + k, y + bh / 2); ctx.line_to(bx + k + 18, y + bh / 2); ctx.line_to(bx + k + 40, y - bh / 2)
+            ctx.line_to(bx + k + 22, y - bh / 2); ctx.close_path()
+        ctx.fill(); ctx.restore()
+    rrect(ctx, bx, y - bh / 2, bw, bh, bh / 2); ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+    n = max(0, math.ceil(secs_left - 1e-6))
+    ctx.new_sub_path(); ctx.arc(bx + bw + 60, y, 44, 0, 2 * math.pi); ctx.set_source_rgb(*col); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+    text(ctx, str(n), bx + bw + 60, y, 46, (1, 1, 1), outline=8)
+
+
+def ring(ctx, x, y, r, prog, t, lw=12):
+    ctx.save(); ctx.new_path()
+    ctx.arc(x, y, r * (1 + 0.05 * math.sin(t * 10)), -math.pi / 2, -math.pi / 2 + 2 * math.pi * prog)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(lw + 8); ctx.stroke_preserve()
+    ctx.set_source_rgb(1, 0.25, 0.3); ctx.set_line_width(lw); ctx.stroke(); ctx.restore()
+
+
+def check_mark(ctx, x, y, s, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.new_sub_path(); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.set_source_rgba(0.2, 0.8, 0.35, a); ctx.fill()
+    ctx.move_to(-0.45, 0.02); ctx.line_to(-0.12, 0.35); ctx.line_to(0.5, -0.35)
+    ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(0.22); ctx.set_line_cap(1); ctx.set_line_join(1); ctx.stroke()
+    ctx.restore()
+
+
+def loupe(ctx, x, y, r, t=0.0):
+    """Mascotte Odd Hunt : la loupe avec des yeux."""
+    ctx.save(); ctx.translate(x, y + 6 * math.sin(t * 3)); ctx.rotate(0.12 * math.sin(t * 2))
+    ctx.set_line_cap(1)
+    ctx.move_to(r * 0.7, r * 0.7); ctx.line_to(r * 1.55, r * 1.55); ctx.set_source_rgb(*INK); ctx.set_line_width(r * 0.42); ctx.stroke()
+    ctx.move_to(r * 0.75, r * 0.75); ctx.line_to(r * 1.5, r * 1.5); ctx.set_source_rgb(0.95, 0.35, 0.3); ctx.set_line_width(r * 0.26); ctx.stroke()
+    ctx.new_sub_path(); ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.set_source_rgba(0.85, 0.96, 1, 0.95); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(r * 0.16); ctx.stroke()
+    blink = 0.15 if (t % 3.2) < 0.12 else 1
+    for ex in (-0.33, 0.33):
+        ctx.save(); ctx.translate(r * ex, -r * 0.1); ctx.scale(1, blink)
+        ctx.new_sub_path(); ctx.arc(0, 0, r * 0.2, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(r * 0.05); ctx.stroke()
+        ctx.new_sub_path(); ctx.arc(r * 0.05, r * 0.03, r * 0.1, 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
+        ctx.restore()
+    ctx.new_path(); ctx.arc(0, r * 0.25, r * 0.28, 0.15 * math.pi, 0.85 * math.pi)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(r * 0.08); ctx.stroke()
+    ctx.restore()
+
+
+# ------------------------------------------------------------------ segments
+@dataclass
+class Seg:
+    kind: str
+    dur: float
+    data: dict = field(default_factory=dict)
+    t0: float = 0.0
+    bg: tuple = (0.3, 0.5, 0.9)
+    chapter: str = ""
+
+
+def palette(i):
+    h = [0.58, 0.72, 0.5, 0.83, 0.62, 0.95, 0.45, 0.66, 0.02, 0.54][i % 10]
+    return colorsys.hsv_to_rgb(h, 0.55, 0.88)
+
+
+def make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict | None = None) -> Seg:
+    for _ in range(60):
+        seg = _make_level(n, diff, rng, recent, used or {})
+        d = seg.data
+        if img_diff(d["normal"], None, d["odd"], d["mut"]) >= MIN_DIFF[diff]:
+            return seg
+    return seg
+
+
+def _make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict) -> Seg:
+    cols, rows = GRIDS[diff]
+    roll = rng.random()
+    pool_pairs = PAIRS["HARD" if diff == "IMPOSSIBLE" else diff]
+    if roll < 0.5:
+        a, b = rng.choice([p for p in pool_pairs if p[0] not in recent and p[1] not in recent] or pool_pairs)
+        if rng.random() < 0.5 and diff != "EASY":
+            a, b = b, a
+        normal, odd, mut, how = a, b, None, "other emoji"
+    else:
+        low = min(used.get(e, 0) for e in WINTER)
+        normal = rng.choice([e for e in WINTER if e not in recent and used.get(e, 0) <= low + 1])
+        if diff == "EASY":
+            mut = rng.choice([("hue", rng.choice([0.33, 0.5, 0.66])), ("rot", 180)])
+        elif diff == "MEDIUM":
+            mut = rng.choice([("hue", rng.choice([0.18, 0.25, 0.8])), ("rot", 90), ("mirror",) if is_asym(normal) else ("rot", -90)])
+        elif diff == "HARD":
+            mut = rng.choice([("hue", rng.choice([0.1, 0.9])), ("rot", rng.choice([25, -25])), ("mirror",) if is_asym(normal) else ("rot", 30)])
+        else:
+            mut = rng.choice([("hue", rng.choice([0.07, 0.93])), ("rot", rng.choice([14, -14])), ("scale", 0.86),
+                              ("mirror",) if is_asym(normal) else ("rot", 18)])
+        odd, how = normal, mut[0]
+    # pas d'intrus collé au bord pour les niveaux faciles
+    rr = range(rows) if diff != "EASY" else range(0, rows)
+    idx = rng.choice([r * cols + c for r in rr for c in range(cols)])
+    return Seg("level", SEARCH[diff] + REVEAL, dict(n=n, diff=diff, cols=cols, rows=rows, normal=normal, odd=odd, mut=mut,
+                                                     idx=idx, how=how))
+
+
+def grid_geom(d):
+    cs = min((PW - 60) / d["cols"], (PH - 50) / d["rows"])
+    x0 = PX + (PW - cs * d["cols"]) / 2; y0 = PY + (PH - cs * d["rows"]) / 2
+    return cs, x0, y0
+
+
+def make_mini(kind: str, k: int, rng: random.Random) -> Seg:
+    pool = [e for e in WINTER]
+    if kind == "shell":
+        prize = rng.choice(["snowflake", "glowing_star", "wrapped_gift", "candy", "cookie", "penguin"])
+        swaps = [rng.sample([0, 1, 2], 2) for _ in range(6 + 3 * k)]
+        sp = max(0.32, 0.62 - 0.12 * k)
+        start = rng.randrange(3)
+        dur = 3.2 + len(swaps) * sp + 7 + REVEAL
+        return Seg("shell", dur, dict(prize=prize, swaps=swaps, sp=sp, start=start, search=7))
+    if kind == "memory":
+        items = rng.sample(pool, 6)
+        ask = rng.randrange(6)
+        return Seg("memory", 5.5 + 1.0 + 8 + REVEAL, dict(items=items, ask=ask, look=5.5, search=8))
+    if kind == "shadow":
+        while True:
+            a, b = rng.choice(PAIRS["EASY"] + PAIRS["MEDIUM"])
+            same = (a, ("mirror_shadow",)) if is_asym(a) else (a, ("rotshadow",))
+            m = {"mirror_shadow": ("mirrorshadow",), "rotshadow": ("rotshadow",)}[same[1][0]]
+            if (img_diff(a, ("shadow",), a, m) >= 8 and img_diff(a, ("shadow",), b, ("shadow",)) >= 8
+                    and img_diff(a, m, b, ("shadow",)) >= 8):
+                break
+        target = a
+        choices = [(a, ("shadow",)), (b, ("shadow",)), same]
+        rng.shuffle(choices)
+        return Seg("shadow", 9 + REVEAL, dict(target=target, choices=choices, search=9))
+    if kind == "pair":
+        items = rng.sample(pool, 17)
+        dup = rng.randrange(17)
+        cells = items + [items[dup]]
+        rng.shuffle(cells)
+        return Seg("pair", 14 + REVEAL, dict(cells=cells, dup=items[dup], search=14))
+    if kind == "diff":
+        items = []
+        tries = 0
+        while len(items) < 14 and tries < 3000:
+            tries += 1
+            x, y = rng.uniform(0.09, 0.91), rng.uniform(0.12, 0.88)
+            if all((x - i[1]) ** 2 + ((y - i[2]) * 0.85) ** 2 > 0.04 for i in items):
+                items.append([rng.choice(pool), x, y, rng.uniform(0.8, 1.15)])
+        changes = rng.sample(range(len(items)), 3)
+        kinds = rng.sample(["swap", "gone", "hue", "mirror", "big"], 3)
+        right = [list(i) + [None] for i in items]
+        for ci, kd in zip(changes, kinds):
+            if kd == "swap":
+                right[ci][0] = rng.choice([e for e in pool if e != items[ci][0]])
+            elif kd == "gone":
+                right[ci][0] = None
+            elif kd == "hue":
+                right[ci][4] = ("hue", 0.5)
+            elif kd == "mirror":
+                right[ci][4] = ("mirror",) if is_asym(items[ci][0]) else ("rot", 180)
+            else:
+                right[ci][3] *= 1.45
+        return Seg("diff", 18 + REVEAL + 1, dict(left=items, right=right, changes=changes, search=18))
+    if kind == "zoom":
+        target = rng.choice(["penguin", "polar_bear", "snowman", "deer", "owl", "fox", "mx_claus", "hot_beverage", "ice_skate", "teddy_bear"])
+        others = rng.sample([e for e in ["penguin", "polar_bear", "snowman", "deer", "owl", "fox", "seal", "bear", "wolf", "mx_claus",
+                                            "hot_beverage", "ice_skate", "teddy_bear", "sled"] if e != target], 2)
+        choices = [target] + others
+        rng.shuffle(choices)
+        al = np.asarray(pil(target).resize((64, 64)))[..., 3]
+        ys_, xs_ = np.nonzero(al > 200)
+        j = rng.randrange(len(xs_))
+        cx, cy = 0.5 + (xs_[j] / 64 - 0.5) * 0.6, 0.5 + (ys_[j] / 64 - 0.5) * 0.6
+        return Seg("zoom", 9 + REVEAL, dict(target=target, choices=choices, cx=cx, cy=cy, search=9))
+    if kind == "count":
+        target, decoy = rng.choice([("snowman", "snowman_without_snow"), ("penguin", "seal"), ("christmas_tree", "evergreen_tree"),
+                                    ("glowing_star", "star"), ("snowflake", "sparkles")])
+        n = rng.randint(7, 13)
+        others = rng.randint(12, 18)
+        items = []
+        tries = 0
+        while len(items) < n + others and tries < 4000:
+            tries += 1
+            x, y = rng.uniform(0.06, 0.94), rng.uniform(0.1, 0.9)
+            if all((x - i[1]) ** 2 + ((y - i[2]) * 0.55) ** 2 > 0.006 for i in items):
+                items.append([target if len(items) < n else decoy, x, y])
+        n = sum(1 for i in items if i[0] == target)
+        opts = sorted({n, n + rng.choice([1, 2]), n - rng.choice([1, 2])})
+        return Seg("count", 11 + REVEAL, dict(target=target, items=items, n=n, opts=opts, search=11))
+    raise ValueError(kind)
+
+
+MINI_TITLE = {"shell": "WHERE IS THE {}?", "memory": "REMEMBER THE EMOJIS!", "shadow": "FIND THE CORRECT SHADOW",
+              "pair": "FIND THE PAIR", "diff": "SPOT 3 DIFFERENCES", "zoom": "GUESS THE EMOJI", "count": "HOW MANY {}?"}
+
+
+def build(seed: int = 1, levels: int = 60) -> list[Seg]:
+    rng = random.Random(seed)
+    order = ["shell", "memory", "shadow", "pair", "diff", "zoom", "count"]
+    minis = order[:]
+    rng.shuffle(minis)
+    # le bonneteau (pic de « plus revus ») revient 3 fois : 2e, 7e et 12e mini-jeu
+    rest = [m for m in minis if m != "shell"] * 2
+    rng.shuffle(rest)
+    seq = rest[:1] + ["shell"] + rest[1:5] + ["shell"] + rest[5:9] + ["shell"] + rest[9:]
+    segs = [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub="LEVELS 1-15"))]
+    recent: list = []
+    used: dict = {}
+    kcount = {}
+    per = levels // 4
+    for n in range(1, levels + 1):
+        diff = ["EASY", "MEDIUM", "HARD", "IMPOSSIBLE"][min(3, (n - 1) // per)]
+        if n > 1 and (n - 1) % per == 0:
+            segs.append(Seg("chapter", 3.0, dict(name=diff, sub=f"LEVELS {n}-{min(levels, n + per - 1)}")))
+        lv = make_level(n, diff, rng, recent, used)
+        for e in (lv.data["normal"], lv.data["odd"]):
+            used[e] = used.get(e, 0) + 1
+        recent = (recent + [lv.data["normal"], lv.data["odd"]])[-14:]
+        segs.append(lv)
+        if n % 4 == 0 and n < levels and seq:
+            kind = seq.pop(0)
+            k = kcount.get(kind, 0); kcount[kind] = k + 1
+            segs.append(make_mini(kind, k, rng))
+    segs.append(Seg("outro", 12.0, dict(total=levels)))
+    t = 0.0
+    for i, s in enumerate(segs):
+        s.t0 = t; s.bg = palette(i)
+        t += s.dur
+    return segs
+
+
+def chapters(segs) -> list[tuple[float, str]]:
+    out = [(0.0, "Intro")]
+    for s in segs:
+        if s.kind == "chapter":
+            out.append((s.t0, f"{s.data['name'].title()} ({s.data['sub'].title()})"))
+    out.append((segs[-1].t0, "Your score"))
+    return out
+
+
+# ------------------------------------------------------------------ rendu des segments
+def header(ctx, title_parts, left=None, right=None, size=68):
+    rich(ctx, title_parts, W / 2, 92, size, outline=16)
+    if left:
+        pill(ctx, left, 40, 92, (0.2, 0.18, 0.35), 34, align="l")
+    if right:
+        pill(ctx, right[0], W - 40, 92, right[1], 34, align="r")
+
+
+_GRID_CACHE = {}
+
+
+def grid_surface(seg: Seg):
+    import cairo
+    key = id(seg)
+    if key not in _GRID_CACHE:
+        _GRID_CACHE.clear()
+        d = seg.data
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        c = cairo.Context(s)
+        cs, x0, y0 = grid_geom(d)
+        for r in range(d["rows"]):
+            for k in range(d["cols"]):
+                i = r * d["cols"] + k
+                name, mut = (d["odd"], d["mut"]) if i == d["idx"] else (d["normal"], None)
+                put(c, name, x0 + (k + 0.5) * cs, y0 + (r + 0.5) * cs, cs * 0.86, mut)
+        _GRID_CACHE[key] = s
+    return _GRID_CACHE[key]
+
+
+def draw_level(ctx, seg: Seg, tl: float, total: int):
+    d = seg.data
+    search = SEARCH[d["diff"]]
+    dx = (1 - ease(tl / SLIDE)) * W if tl < SLIDE else 0
+    panel(ctx, dx)
+    ctx.save(); ctx.translate(dx, 0); ctx.set_source_surface(grid_surface(seg), 0, 0); ctx.paint(); ctx.restore()
+    rev = tl - search
+    if rev < 0:
+        header(ctx, [("FIND THE ", (1, 1, 1)), ("ODD", YEL), (" ONE OUT", (1, 1, 1))],
+               f"LEVEL {d['n']}/{total}", (d["diff"], DIFF_COL[d["diff"]]))
+        timer_bar(ctx, 1 - tl / search, search - tl)
+    else:
+        a = ease(rev * 4)
+        rrect(ctx, PX, PY, PW, PH, 38); ctx.set_source_rgba(0.12, 0.1, 0.2, 0.6 * a); ctx.fill()
+        cs, x0, y0 = grid_geom(d)
+        ox = x0 + (d["idx"] % d["cols"] + 0.5) * cs; oy = y0 + (d["idx"] // d["cols"] + 0.5) * cs
+        z = 1 + (max(2.2, 190 / cs) - 1) * back(rev * 3)
+        m = ease(rev * 4)
+        rz = cs * 0.62 * z + 14
+        ox = ox + (min(max(ox, PX + rz), PX + PW - rz) - ox) * m
+        oy = oy + (min(max(oy, PY + rz), PY + PH - rz) - oy) * m
+        ctx.new_sub_path(); ctx.arc(ox, oy, cs * 0.5 * z, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+        put(ctx, d["odd"], ox, oy, cs * 0.86 * z, d["mut"])
+        ring(ctx, ox, oy, cs * 0.62 * z, ease(rev * 2.5), rev, max(8, cs * 0.09))
+        s = back(rev * 3)
+        header(ctx, [("TIME'S ", (1, 1, 1)), ("UP!", (1, 0.35, 0.35))], f"LEVEL {d['n']}/{total}", (d["diff"], DIFF_COL[d["diff"]]),
+               size=68 * (0.7 + 0.3 * s))
+        text(ctx, "+1 POINT IF YOU FOUND IT!", W / 2, 985, 46, YEL, outline=10, alpha=a)
+
+
+def draw_intro(ctx, tl, segs, total):
+    # 0-4 s : aperçu rapide de 4 grilles de plus en plus dures ; 4-11 s : règles + mascotte
+    if tl < 4.2:
+        demo = [s for s in segs if s.kind == "level"]
+        pick = [demo[2], demo[20], demo[38], demo[-3]]
+        i = min(3, int(tl / 1.05))
+        panel(ctx)
+        ctx.set_source_surface(grid_surface(pick[i]), 0, 0); ctx.paint()
+        header(ctx, [("CAN YOU FIND ", (1, 1, 1)), ("ALL 60?", YEL)], None,
+               (pick[i].data["diff"], DIFF_COL[pick[i].data["diff"]]))
+        pill(ctx, "ONLY 1% FIND THEM ALL", W / 2, 990, (0.95, 0.2, 0.3), 44)
+        return
+    t2 = tl - 4.2
+    loupe(ctx, 330, 560, 150, tl)
+    lines = [(f"{total} LEVELS", "🎯"), ("10 SECONDS EACH", "⏱"), ("1 ODD ONE = 1 POINT", "✅"), ("MINI-GAMES EVERY 4 LEVELS", "🎁")]
+    rich(ctx, [("FIND THE ", (1, 1, 1)), ("ODD", YEL), (" ONE OUT", (1, 1, 1))], W / 2 + 120, 150, 92, outline=18,
+         alpha=ease(t2 * 3))
+    pill(ctx, "WINTER EDITION", W / 2 + 120, 265, (0.3, 0.6, 1), 46)
+    icons = ["glowing_star", "hot_beverage", "snowflake", "wrapped_gift"]
+    for k, (s, _) in enumerate(lines):
+        a = ease((t2 - 0.5 - k * 0.6) * 3)
+        if a <= 0:
+            continue
+        y = 420 + k * 130
+        x = 700 + (1 - a) * 300
+        rrect(ctx, x, y - 52, 1040, 104, 52); ctx.set_source_rgba(1, 1, 1, 0.95 * a); ctx.fill()
+        put(ctx, icons[k], x + 60, y, 80, alpha=a)
+        text(ctx, s, x + 130, y, 52, INK, alpha=a, align="l")
+    if t2 > 4.6:
+        text(ctx, "KEEP YOUR SCORE!", W / 2 + 120, 990, 60, YEL, outline=12, alpha=ease((t2 - 4.6) * 3))
+
+
+def draw_chapter(ctx, seg, tl):
+    d = seg.data
+    col = DIFF_COL[d["name"]]
+    s = back(tl * 2.5)
+    out = ease((tl - seg.dur + 0.35) * 3)
+    ctx.save(); ctx.translate(W / 2, H / 2 - 40); ctx.scale(s * (1 - out) + 0.001, s * (1 - out) + 0.001)
+    rrect(ctx, -560, -170, 1120, 340, 60); ctx.set_source_rgb(*col); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(12); ctx.stroke()
+    text(ctx, d["name"], 0, -30, 150, (1, 1, 1), outline=20)
+    text(ctx, d["sub"], 0, 105, 56, INK)
+    ctx.restore()
+    loupe(ctx, W / 2 + 620, H / 2 + 230, 70, tl)
+
+
+def draw_outro(ctx, seg, tl):
+    total = seg.data["total"]
+    loupe(ctx, 300, 600, 140, tl)
+    rich(ctx, [("WHAT'S YOUR ", (1, 1, 1)), ("SCORE?", YEL)], W / 2 + 130, 170, 104, outline=20, alpha=ease(tl * 3))
+    rows = [(f"{total - 5}-{total}", "EAGLE EYES 🦅", (0.3, 0.85, 0.4)), (f"40-{total - 6}", "GENIUS", (1, 0.8, 0.15)),
+            ("20-39", "GOOD", (1, 0.5, 0.15)), ("0-19", "TRY AGAIN!", (0.95, 0.2, 0.3))]
+    for k, (a_, b_, col) in enumerate(rows):
+        a = ease((tl - 0.6 - k * 0.4) * 3)
+        if a <= 0:
+            continue
+        y = 360 + k * 120
+        rrect(ctx, 700, y - 48, 900, 96, 48); ctx.set_source_rgba(*col, a); ctx.fill()
+        text(ctx, a_, 760, y, 54, (1, 1, 1), outline=8, alpha=a, align="l")
+        text(ctx, b_.replace(" 🦅", ""), 1560, y, 54, (1, 1, 1), outline=8, alpha=a, align="r")
+    if tl > 3:
+        a = ease((tl - 3) * 2)
+        y = 900 + 10 * math.sin(tl * 6)
+        text(ctx, f"COMMENT YOUR SCORE OUT OF {total}!", W / 2 + 130, y, 62, YEL, outline=12, alpha=a)
+    if tl > 5:
+        pill(ctx, "SUBSCRIBE FOR A NEW QUIZ 🔔".replace(" 🔔", ""), W / 2 + 130, 1010, (0.95, 0.15, 0.2), 42)
+
+
+def subscribe_pop(ctx, tl):
+    """Petit rappel « SUBSCRIBE » animé en bas à gauche (4 s)."""
+    if not 0 <= tl <= 4:
+        return
+    a = ease(tl * 4) * (1 - ease((tl - 3.6) * 3))
+    x = 40 - (1 - a) * 500
+    rrect(ctx, x, 1010 - 42, 330, 84, 42); ctx.set_source_rgb(0.95, 0.12, 0.18); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+    text(ctx, "SUBSCRIBE", x + 165, 1010, 44, (1, 1, 1), outline=6)
+
+
+# --- mini-jeux
+def cup(ctx, x, y, s):
+    """Gobelet rouge renversé (dessin)."""
+    ctx.save(); ctx.translate(x, y)
+    ctx.move_to(-s * 0.42, s * 0.5); ctx.line_to(-s * 0.3, -s * 0.5); ctx.line_to(s * 0.3, -s * 0.5); ctx.line_to(s * 0.42, s * 0.5)
+    ctx.close_path(); ctx.set_source_rgb(0.92, 0.22, 0.28); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(8); ctx.stroke()
+    rrect(ctx, -s * 0.47, s * 0.38, s * 0.94, s * 0.16, s * 0.06); ctx.set_source_rgb(1, 0.9, 0.9); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.stroke()
+    ctx.move_to(-s * 0.18, -s * 0.3); ctx.line_to(-s * 0.24, s * 0.25); ctx.set_source_rgba(1, 1, 1, 0.5); ctx.set_line_width(s * 0.06); ctx.stroke()
+    ctx.restore()
+
+
+def draw_shell(ctx, seg, tl):
+    d = seg.data
+    xs = [W / 2 - 480, W / 2, W / 2 + 480]
+    base_y, S = 620, 300
+    panel(ctx)
+    header(ctx, [("WHERE IS THE ", (1, 1, 1)), (ename(d["prize"]) + "?", YEL)], "MINI-GAME", ("SHELL GAME", (0.55, 0.35, 0.95)))
+    # positions : pos[c] = emplacement du gobelet c ; le prix est sous le gobelet d["start"]
+    t_sh = tl - 3.2
+    pos = [0, 1, 2]
+    moving = None
+    for k, (a, b) in enumerate(d["swaps"]):
+        st = k * d["sp"]
+        if t_sh >= st + d["sp"]:
+            ia, ib = pos.index(a), pos.index(b)
+            pos[ia], pos[ib] = pos[ib], pos[ia]
+        elif t_sh >= st:
+            moving = (a, b, (t_sh - st) / d["sp"])
+            break
+    # gobelet -> emplacement
+    loc = {c: float(pos.index(c)) for c in range(3)}
+    lift = {c: 0.0 for c in range(3)}
+    if moving:
+        a, b, f = moving
+        ca, cb = pos[a], pos[b]  # les gobelets aux emplacements a et b échangent
+        f2 = 0.5 - 0.5 * math.cos(math.pi * f)
+        loc[ca] = a + (b - a) * f2; loc[cb] = b + (a - b) * f2
+        lift[ca] = -80 * math.sin(math.pi * f); lift[cb] = 80 * math.sin(math.pi * f)
+    search_end = 3.2 + len(d["swaps"]) * d["sp"] + d["search"]
+    prize_cup = d["start"]
+    show_up = 0.0
+    if tl < 2.6:
+        show_up = min(1, tl / 0.4) if tl < 2.0 else 1 - min(1, (tl - 2.0) / 0.5)
+    if tl > search_end:
+        show_up = ease((tl - search_end) * 3)
+    for c in range(3):
+        x = xs[0] + (xs[2] - xs[0]) / 2 * loc[c]
+        y = base_y + lift[c]
+        if c == prize_cup and show_up > 0:
+            put(ctx, d["prize"], x, base_y + 60, 170)
+        cup(ctx, x, y - (230 * show_up if c == prize_cup else 0), S)
+    if 3.2 + len(d["swaps"]) * d["sp"] <= tl:
+        for k in range(3):
+            pill(ctx, str(k + 1), xs[k], 860, (0.25, 0.22, 0.45), 44)
+    if tl < 3.2:
+        text(ctx, "WATCH CAREFULLY!", W / 2, 985, 52, YEL, outline=10)
+    elif tl < search_end:
+        se = 3.2 + len(d["swaps"]) * d["sp"]
+        if tl >= se:
+            timer_bar(ctx, 1 - (tl - se) / d["search"], d["search"] - (tl - se))
+        else:
+            text(ctx, "SHUFFLING...", W / 2, 985, 52, (1, 1, 1), outline=10)
+    else:
+        ans = pos.index(prize_cup) + 1
+        check_mark(ctx, xs[pos.index(prize_cup)] + 150, 860, 44)
+        text(ctx, f"CUP {ans}! +1 POINT", W / 2, 985, 52, YEL, outline=10)
+
+
+def draw_memory(ctx, seg, tl):
+    d = seg.data
+    panel(ctx)
+    cs = 230
+    xs = [W / 2 - 300, W / 2, W / 2 + 300]
+    ys = [400, 690]
+    look = d["look"]
+    ask_t = look + 1.0
+    search_end = ask_t + d["search"]
+    if tl < look:
+        header(ctx, [("REMEMBER ", (1, 1, 1)), ("THE EMOJIS!", YEL)], "MINI-GAME", ("MEMORY", (0.2, 0.7, 0.9)))
+        timer_bar(ctx, 1 - tl / look, look - tl)
+    else:
+        header(ctx, [("WHERE WAS THE ", (1, 1, 1)), (ename(d["items"][d["ask"]]) + "?", YEL)], "MINI-GAME", ("MEMORY", (0.2, 0.7, 0.9)))
+    for k in range(6):
+        x, y = xs[k % 3], ys[k // 3]
+        flip = 0.0
+        if look <= tl < look + 0.5:
+            flip = (tl - look) / 0.5
+        elif tl >= look + 0.5:
+            flip = 1.0
+        if tl > search_end and k == d["ask"]:
+            flip = 1 - ease((tl - search_end) * 3)
+        sx = abs(math.cos(math.pi * flip))
+        face = flip < 0.5
+        ctx.save(); ctx.translate(x, y); ctx.scale(max(0.02, sx), 1)
+        rrect(ctx, -cs / 2, -cs / 2 + 6, cs, cs, 30); ctx.set_source_rgba(0, 0, 0, 0.2); ctx.fill()
+        rrect(ctx, -cs / 2, -cs / 2, cs, cs, 30)
+        ctx.set_source_rgb(*((0.96, 0.97, 1) if face else (0.4, 0.3, 0.85))); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(7); ctx.stroke()
+        if face:
+            put(ctx, d["items"][k], 0, 0, cs * 0.72)
+        else:
+            text(ctx, str(k + 1), 0, 0, 110, (1, 1, 1), outline=12)
+        ctx.restore()
+    if ask_t <= tl < search_end:
+        put(ctx, d["items"][d["ask"]], W / 2 + 640, 545, 190)
+        timer_bar(ctx, 1 - (tl - ask_t) / d["search"], d["search"] - (tl - ask_t))
+    elif tl >= search_end:
+        check_mark(ctx, xs[d["ask"] % 3] + 120, ys[d["ask"] // 3] - 110, 40)
+        text(ctx, f"CARD {d['ask'] + 1}! +1 POINT", W / 2, 985, 52, YEL, outline=10)
+
+
+def draw_shadow(ctx, seg, tl):
+    d = seg.data
+    panel(ctx)
+    header(ctx, [("FIND THE CORRECT ", (1, 1, 1)), ("SHADOW", YEL)], "MINI-GAME", ("SHADOWS", (0.3, 0.3, 0.4)))
+    put(ctx, d["target"], 450, 545, 400)
+    search = d["search"]
+    for k, (name, how) in enumerate(d["choices"]):
+        x = 900 + k * 320
+        rrect(ctx, x - 150, 370, 300, 340, 30); ctx.set_source_rgb(0.93, 0.94, 0.98); ctx.fill()
+        mut = {"shadow": ("shadow",), "mirror_shadow": ("mirrorshadow",), "rotshadow": ("rotshadow",)}[how[0]]
+        put(ctx, name, x, 540, 250, mut)
+        pill(ctx, "ABC"[k], x, 770, (0.25, 0.22, 0.45), 44)
+        if tl > search and name == d["target"] and how[0] == "shadow":
+            check_mark(ctx, x + 125, 390, 44)
+            rrect(ctx, x - 150, 370, 300, 340, 30); ctx.set_source_rgb(0.2, 0.8, 0.35); ctx.set_line_width(12); ctx.stroke()
+    if tl < search:
+        timer_bar(ctx, 1 - tl / search, search - tl)
+    else:
+        k = [i for i, c in enumerate(d["choices"]) if c[0] == d["target"] and c[1][0] == "shadow"][0]
+        text(ctx, f"ANSWER {'ABC'[k]}! +1 POINT", W / 2, 985, 52, YEL, outline=10)
+
+
+def draw_pair(ctx, seg, tl):
+    d = seg.data
+    panel(ctx)
+    header(ctx, [("FIND THE ", (1, 1, 1)), ("PAIR", YEL)], "MINI-GAME", ("TWINS", (0.95, 0.45, 0.7)))
+    cols, cs = 6, 230
+    x0 = W / 2 - cols * cs / 2 + cs / 2
+    search = d["search"]
+    for k, name in enumerate(d["cells"]):
+        x, y = x0 + (k % cols) * cs, 300 + (k // cols) * 245
+        put(ctx, name, x, y, 190)
+        if tl > search and name == d["dup"]:
+            ring(ctx, x, y, 112, ease((tl - search) * 2.5), tl)
+    if tl < search:
+        timer_bar(ctx, 1 - tl / search, search - tl)
+    else:
+        text(ctx, "+1 POINT IF YOU FOUND THEM!", W / 2, 985, 52, YEL, outline=10)
+
+
+def draw_diff(ctx, seg, tl):
+    d = seg.data
+    header(ctx, [("SPOT ", (1, 1, 1)), ("3 DIFFERENCES", YEL)], "MINI-GAME", ("DIFFERENCES", (0.1, 0.65, 0.55)))
+    pw, ph = 860, 740
+    boxes = [(W / 2 - pw - 15, 180), (W / 2 + 15, 180)]
+    search = d["search"]
+    for side, (bx, by) in enumerate(boxes):
+        panel(ctx, 0, bx, by, pw, ph)
+        for i, item in enumerate(d["left"] if side == 0 else d["right"]):
+            name = item[0]
+            if name is None:
+                continue
+            mut = item[4] if side == 1 else None
+            put(ctx, name, bx + item[1] * pw, by + item[2] * ph, 140 * item[3], mut)
+    if tl < search:
+        timer_bar(ctx, 1 - tl / search, search - tl)
+    else:
+        for j, ci in enumerate(d["changes"]):
+            it = d["left"][ci]
+            p = ease((tl - search - j * 0.35) * 2.5)
+            if p > 0:
+                for bx, by in boxes:
+                    ring(ctx, bx + it[1] * pw, by + it[2] * ph, 105, p, tl, 10)
+        text(ctx, "+1 POINT PER DIFFERENCE!", W / 2, 985, 52, YEL, outline=10)
+
+
+def draw_zoom(ctx, seg, tl):
+    d = seg.data
+    panel(ctx)
+    header(ctx, [("GUESS THE ", (1, 1, 1)), ("EMOJI", YEL)], "MINI-GAME", ("ZOOM", (0.95, 0.55, 0.1)))
+    search = d["search"]
+    fr = 0.22 + 0.55 * min(1, tl / search) ** 2 if tl < search else 1.0
+    box = 560
+    bx, by = W / 2 - 440, 555
+    rrect(ctx, bx - box / 2, by - box / 2, box, box, 30); ctx.set_source_rgb(0.95, 0.96, 1); ctx.fill()
+    if tl < search:
+        from PIL import Image
+        key = ("zoom", d["target"], round(fr, 3), d["cx"], d["cy"])
+        if key not in _SURF:
+            img = mutate(pil(d["target"]), ("crop", (d["cx"], d["cy"], fr))).resize((box - 20, box - 20), Image.LANCZOS)
+            _SURF.clear() if len(_SURF) > 4000 else None
+            _SURF[key] = surf_of(img)
+        s = _SURF[key]
+        ctx.save(); rrect(ctx, bx - box / 2 + 10, by - box / 2 + 10, box - 20, box - 20, 24); ctx.clip()
+        ctx.set_source_surface(s, bx - s.get_width() / 2, by - s.get_height() / 2); ctx.paint(); ctx.restore()
+    else:
+        put(ctx, d["target"], bx, by, box * 0.85 * (0.8 + 0.2 * back((tl - search) * 3)))
+    for k, name in enumerate(d["choices"]):
+        y = 360 + k * 190
+        ok = tl > search and name == d["target"]
+        rrect(ctx, W / 2 + 60, y - 70, 720, 140, 70)
+        ctx.set_source_rgb(*((0.2, 0.8, 0.35) if ok else (0.25, 0.22, 0.45))); ctx.fill()
+        text(ctx, f"{'ABC'[k]}   {ename(name)}", W / 2 + 120, y, 58, (1, 1, 1), outline=8, align="l")
+    if tl < search:
+        timer_bar(ctx, 1 - tl / search, search - tl)
+    else:
+        text(ctx, "+1 POINT IF YOU GOT IT!", W / 2, 985, 52, YEL, outline=10)
+
+
+def draw_count(ctx, seg, tl):
+    d = seg.data
+    panel(ctx)
+    header(ctx, [("HOW MANY ", (1, 1, 1)), (ename(d["target"]) + "S?", YEL)], "MINI-GAME", ("COUNT", (0.85, 0.3, 0.6)))
+    search = d["search"]
+    pw = 1080
+    for i, (name, x, y) in enumerate(d["items"]):
+        put(ctx, name, PX + 20 + x * pw, PY + y * PH, 104)
+    k_on = 0
+    if tl > search:
+        tt = tl - search
+        for i, (name, x, y) in enumerate(d["items"]):
+            if name == d["target"]:
+                k_on += 1
+                if tt > k_on * 0.12:
+                    check_mark(ctx, PX + 20 + x * pw + 35, PY + y * PH - 35, 20)
+    for k, o in enumerate(d["opts"]):
+        y = 330 + k * 190
+        ok = tl > search and o == d["n"]
+        rrect(ctx, 1330, y - 70, 340, 140, 70); ctx.set_source_rgb(*((0.2, 0.8, 0.35) if ok else (0.25, 0.22, 0.45))); ctx.fill()
+        text(ctx, f"{'ABC'[k]}   {o}", 1500, y, 66, (1, 1, 1), outline=8)
+    if tl < search:
+        timer_bar(ctx, 1 - tl / search, search - tl)
+    else:
+        text(ctx, f"{d['n']}! +1 POINT", W / 2, 985, 52, YEL, outline=10)
+
+
+def shadow_mut_fix():
+    """Mutations d'ombre composées (miroir/rotation + ombre)."""
+    orig = mutate
+
+    def m2(img, mut):
+        if mut and mut[0] == "mirrorshadow":
+            return orig(orig(img, ("mirror",)), ("shadow",))
+        if mut and mut[0] == "rotshadow":
+            return orig(orig(img, ("rot", 35)), ("shadow",))
+        return orig(img, mut)
+    return m2
+
+
+mutate = shadow_mut_fix()
+
+DRAW = {"shell": draw_shell, "memory": draw_memory, "shadow": draw_shadow, "pair": draw_pair, "diff": draw_diff,
+        "zoom": draw_zoom, "count": draw_count}
+
+
+def draw_frame(ctx, segs, t, total):
+    i = max(j for j, s in enumerate(segs) if s.t0 <= t)
+    seg = segs[i]
+    tl = t - seg.t0
+    background(ctx, seg.bg, t)
+    if seg.kind == "level":
+        draw_level(ctx, seg, tl, total)
+    elif seg.kind == "intro":
+        draw_intro(ctx, tl, segs, total)
+    elif seg.kind == "chapter":
+        draw_chapter(ctx, seg, tl)
+    elif seg.kind == "outro":
+        draw_outro(ctx, seg, tl)
+    else:
+        if tl < SLIDE:
+            ctx.save(); ctx.translate((1 - ease(tl / SLIDE)) * W, 0)
+            DRAW[seg.kind](ctx, seg, tl); ctx.restore()
+        else:
+            DRAW[seg.kind](ctx, seg, tl)
+    # rappels « SUBSCRIBE » : au 2e niveau et vers la moitié
+    for s in segs:
+        if s.kind == "level" and s.data["n"] in (3, total // 2 + 1):
+            subscribe_pop(ctx, t - s.t0 - 1.0)
+
+
+def render(segs, out: Path, t_from=0.0, t_to=None):
+    import cairo
+    total = max(s.data["n"] for s in segs if s.kind == "level")
+    end = segs[-1].t0 + segs[-1].dur
+    t_to = min(end, t_to or end)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(surf)
+    tmp = out.with_suffix(".video.mp4")
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
+         "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(tmp)],
+        stdin=subprocess.PIPE)
+    for fi in range(int(t_from * FPS), int(t_to * FPS)):
+        draw_frame(ctx, segs, fi / FPS, total)
+        surf.flush()
+        proc.stdin.write(surf.get_data())
+    proc.stdin.close(); proc.wait()
+    return tmp
+
+
+# ------------------------------------------------------------------ son
+def _env(n, a=0.005, d=0.3):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / a) * np.exp(-t / d)
+
+
+def tone(f, dur, amp, d=0.3, harm=(1, 0.3, 0.1)):
+    t = np.arange(int(SR * dur)) / SR
+    w = sum(h * np.sin(2 * np.pi * f * (k + 1) * t) for k, h in enumerate(harm))
+    return (w * _env(len(t), 0.004, d) * amp).astype(np.float32)
+
+
+def tick(f=1800, amp=0.25):
+    return tone(f, 0.05, amp, 0.012, (1,))
+
+
+def ding(amp=0.3):
+    out = np.zeros(int(SR * 1.0), np.float32)
+    for j, f in enumerate([783.99, 1046.5, 1318.5]):
+        s = tone(f, 0.8, amp, 0.35)
+        out[int(j * 0.07 * SR):int(j * 0.07 * SR) + len(s)] += s
+    return out
+
+
+def whoosh(amp=0.2, dur=0.35):
+    n = int(SR * dur)
+    x = np.random.default_rng(3).uniform(-1, 1, n).astype(np.float32)
+    x = np.convolve(x, np.ones(10) / 10, mode="same")
+    return x * np.sin(np.pi * np.arange(n) / n) * amp * 3
+
+
+def pop(amp=0.3):
+    t = np.arange(int(SR * 0.12)) / SR
+    f = 600 + 900 * t / t[-1]
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30) * amp).astype(np.float32)
+
+
+def fanfare(amp=0.25):
+    out = np.zeros(int(SR * 1.6), np.float32)
+    for j, f in enumerate([523.25, 659.25, 783.99, 1046.5]):
+        s = tone(f, 1.2, amp, 0.5)
+        out[int(j * 0.1 * SR):int(j * 0.1 * SR) + len(s)] += s
+    return out
+
+
+def music(total_s: float, seed: int) -> np.ndarray:
+    """Fond musical doux, en boucle de 8 mesures, change de tonalité à chaque chapitre (~4 min)."""
+    rng = random.Random(seed)
+    n = int(SR * total_s)
+    buf = np.zeros(n, np.float32)
+    bpm = 104
+    beat = 60 / bpm
+    PENTA = [0, 2, 4, 7, 9, 12, 14, 16]
+    progs = [[0, 5, 3, 4], [0, 3, 4, 5], [5, 3, 0, 4]]
+    t = 0.0
+    b = 0
+    pad_cache = {}
+    while t < total_s:
+        sect = int(t // 240)
+        key = 220 * 2 ** ([0, 2, -3, 5, 0][sect % 5] / 12)
+        prog = progs[sect % 3]
+        root = prog[(b // 8) % 4]
+        deg = [0, 2, 4, 7, 4, 2, 9, 7][b % 8] + [0, 5, 3, 4, 9][root % 5]
+        f = key * 2 ** (deg / 12) * 2
+        s = tone(f, 0.4, 0.06, 0.18)
+        i = int(t * SR); j = min(n, i + len(s)); buf[i:j] += s[: j - i]
+        if b % 2 == 0:  # petite percu douce
+            k = tone(70, 0.18, 0.12, 0.06, (1,))
+            j = min(n, i + len(k)); buf[i:j] += k[: j - i]
+        if b % 8 == 0:
+            fk = round(key * 2 ** ([0, 5, 3, 4, 9][root % 5] / 12), 2)
+            if fk not in pad_cache:
+                pad_cache[fk] = (tone(fk, beat * 8, 0.05, 2.5, (1, 0.5, 0.25)) + tone(fk * 1.5, beat * 8, 0.03, 2.5, (1, 0.3)))
+            s = pad_cache[fk]
+            j = min(n, i + len(s)); buf[i:j] += s[: j - i]
+        t += beat / 2
+        b += 1
+    return buf
+
+
+def build_audio(segs, path: Path, seed: int, t_from=0.0, t_to=None):
+    end = segs[-1].t0 + segs[-1].dur
+    t_to = min(end, t_to or end)
+    total = t_to - t_from
+    buf = music(total + 0.5, seed)
+
+    def add(sig, t0):
+        t0 -= t_from
+        if t0 < 0 or t0 >= total:
+            return
+        i = int(t0 * SR); j = min(len(buf), i + len(sig)); buf[i:j] += sig[: j - i]
+
+    for s in segs:
+        add(whoosh(), s.t0)
+        if s.kind == "level":
+            search = SEARCH[s.data["diff"]]
+            for k in range(int(search)):
+                add(tick(2300 if search - k <= 3 else 1800), s.t0 + k)
+            add(ding(), s.t0 + search)
+            add(pop(), s.t0 + search + 0.1)
+        elif s.kind == "chapter":
+            add(fanfare(), s.t0 + 0.1)
+        elif s.kind == "outro":
+            add(fanfare(0.3), s.t0 + 0.2)
+        elif s.kind in DRAW:
+            d = s.data
+            if s.kind == "shell":
+                for k in range(len(d["swaps"])):
+                    add(whoosh(0.12, d["sp"]), s.t0 + 3.2 + k * d["sp"])
+                st = s.t0 + 3.2 + len(d["swaps"]) * d["sp"]
+            elif s.kind == "memory":
+                for k in range(int(d["look"])):
+                    add(tick(), s.t0 + k)
+                add(pop(), s.t0 + d["look"])
+                st = s.t0 + d["look"] + 1.0
+            else:
+                st = s.t0
+            for k in range(int(d["search"])):
+                add(tick(2300 if d["search"] - k <= 3 else 1800), st + k)
+            add(ding(), st + d["search"])
+    buf /= max(1.0, np.abs(buf).max() / 0.9)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
+        wf.writeframes((buf * 32767).astype(np.int16).tobytes())
+
+
+# ------------------------------------------------------------------ miniature
+def thumbnail(out: Path, seed: int = 1, word: str = "SNOWMAN", normal="snowman", odds=(("penguin", None), ("snowman", ("hue", 0.5)))):
+    """Miniature 1280x720 façon gagnants : bandeau « FIND THE ODD X » + grille 3x8 où 2 intrus se voient."""
+    import cairo
+    Wt, Ht = 1280, 720
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, Wt, Ht)
+    ctx = cairo.Context(s)
+    ctx.set_source_rgb(0.33, 0.45, 0.95); ctx.paint()
+    rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2, 70, 84, outline=14)
+    rrect(ctx, 30, 140, Wt - 60, Ht - 165, 30); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    cols, rows = 8, 3
+    cs = min((Wt - 100) / cols, (Ht - 200) / rows)
+    x0 = Wt / 2 - cols * cs / 2; y0 = 140 + (Ht - 165 - rows * cs) / 2
+    spots = {(1, 2): odds[0], (5, 1): odds[1]}
+    for r in range(rows):
+        for c in range(cols):
+            name, mut = spots.get((c, r), (normal, None))
+            put(ctx, name, x0 + (c + 0.5) * cs, y0 + (r + 0.5) * cs, cs * 0.92, mut)
+    s.write_to_png(str(out))
+    return out
+
+
+# ------------------------------------------------------------------ assemblage
+def describe(segs) -> dict:
+    return {"duration": round(segs[-1].t0 + segs[-1].dur, 1),
+            "chapters": [(round(t), c) for t, c in chapters(segs)],
+            "segments": [{"t0": round(s.t0, 1), "kind": s.kind, **({k: v for k, v in s.data.items()
+                                                                   if k in ("n", "diff", "normal", "odd", "mut", "how")})}
+                         for s in segs]}
+
+
+def produce(segs, out: Path, seed: int, t_from=0.0, t_to=None) -> Path:
+    vid = render(segs, out, t_from, t_to)
+    wav = out.with_suffix(".wav")
+    build_audio(segs, wav, seed, t_from, t_to)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(wav), "-c:v", "copy",
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k",
+                    "-shortest", "-movflags", "+faststart", str(out)], check=True)
+    vid.unlink(); wav.unlink()
+    out.with_suffix(".json").write_text(json.dumps(describe(segs), indent=1, ensure_ascii=False))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--levels", type=int, default=60)
+    ap.add_argument("--out", type=Path, default=Path("out/longue/longue.mp4"))
+    ap.add_argument("--preview", type=float, help="ne rendre que les N premières secondes")
+    ap.add_argument("--start", type=float, default=0.0)
+    ap.add_argument("--only-mini", action="store_true", help="aperçu : tous les mini-jeux à la suite")
+    a = ap.parse_args()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    segs = build(a.seed, a.levels)
+    if a.only_mini:
+        keep = [s for s in segs if s.kind in DRAW]
+        seen, mini = set(), []
+        for s in keep:
+            if s.kind not in seen:
+                seen.add(s.kind); mini.append(s)
+        t = 0.0
+        for s in mini:
+            s.t0 = t; t += s.dur
+        segs_r = mini
+        total_lv = a.levels
+        # draw_frame a besoin du nombre total de niveaux : on ajoute un niveau factice hors du temps
+        dummy = [s for s in segs if s.kind == "level"][0]
+        dummy.t0 = t + 999
+        produce(segs_r + [dummy], a.out, a.seed, 0, t)
+    else:
+        produce(segs, a.out, a.seed, a.start, (a.start + a.preview) if a.preview else None)
+    thumbnail(a.out.with_suffix(".miniature.png"), a.seed)
+    print(json.dumps({"duration": round(segs[-1].t0 + segs[-1].dur, 1), "chapters": chapters(segs)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

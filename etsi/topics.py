@@ -148,10 +148,16 @@ Règles :
      les pensées de tout le monde ? ») ;
   2. toi + ta CRUSH (« Et si ta crush entendait tes pensées ? », « Et si tu te réveillais dans le corps de ta crush ? »).
   Les deux peuvent se mélanger (un pouvoir qui change tout avec ta crush).
-- Bilan du 13/12 : 2 sujets sur 3 dans la famille « ce que les autres pensent ou cachent » (entendre ou voir les
-  pensées, secrets, messages jamais envoyés de quelqu'un que tout le monde connaît : parents, meilleur ami, frère ou
-  sœur, nouveau de la classe, coach…), avec humour et gêne. JAMAIS un pouvoir déjà traité ci-dessous sous un autre nom
-  (pause, rembobiner, revenir en arrière : déjà vus, le public décroche).
+- PRIORITÉ (bilan 13/12 : 3 hits sur 3, 21-31 k vues, 75-80 % « ont continué » ; tous les autres 1-3 k) :
+  un pouvoir SOCIAL qui révèle ce qu'une personne que tu connais pense, cache ou ressent vraiment
+  (« Et si tu entendais TON PROF penser ? », « Et si ta crush entendait TOUT ? », « Et si tu voyais ce que
+  tes parents pensent de toi ? »). Au moins 2 idées sur 3 de cette famille, chacune avec une autre cible
+  (prof, crush, parents, meilleur ami, frère/sœur, nouveau, coach, voisin…) ou un autre sens (entendre,
+  voir écrit au-dessus des têtes, lire les messages qu'ils n'envoient pas…).
+- Dans les 3 premières secondes, l'AUTRE personne doit apparaître et sa pensée/son secret doit tomber, drôle
+  ou gênant (« Contrôle surprise. Ils vont pleurer. »). Un objet seul (tasse, réveil) ne suffit pas.
+- Ton : humour + gêne + petit cœur. Pas de mort, d'accident ni de sœur en danger (les Shorts sombres de
+  décembre ont tous floppé). Jamais un pouvoir déjà traité (pause, rembobiner, QI) : le public l'a déjà vu.
 - Règle des 20 000 vues (Bryan, 11/12) : l'idée se comprend en UNE phrase, sans aucun contexte, par un ado qui
   fait défiler ; c'est un pouvoir dont tout le monde a rêvé, et on peut le MONTRER de façon spectaculaire dès la
   1re seconde (le monde figé, une pensée qu'on entend). Pas d'idée qui demande d'expliquer une date, un métier ou
