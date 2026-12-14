@@ -35,6 +35,8 @@ WPM = 231                      # débit réel de nos voix v4 (longue âge : 3 05
 GAP = 0.35                     # blanc entre deux répliques (s)
 FLASHBACK = re.compile(r"\b(Revenons|Retour en arrière|plus tôt|Flash-?back|Il y a (?:une|deux|trois|\d+) (?:semaines?|jours?|mois|ans))\b", re.I)
 FLASHFWD = re.compile(r"\b(ce soir, à minuit pile, ce pouvoir va|Profite\. Parce que|dans \d+ minutes, tu vas)\b", re.I)
+EXPLAIN = re.compile(r"(pendant \d+ heures|un seul à la fois|les règles?\b|ça marche comme ça|tu as son talent|si tu serres la main de|elles s'éteignent)", re.I)
+HEAVY = re.compile(r"(\bdette\b|loyer impayé|huissier|expulsé|faillite)", re.I)
 AUDIENCE = re.compile(r"(\d[\d  ]*(?:,\d+)?)\s*(millions?|M)?\s*(?:de\s+)?(vues|abonnés|téléspectateurs|personnes|spectateurs|étudiants|voyageurs)", re.I)
 EXPR = [(r"\brit\b|rient|applaudit|sourit|content|hurle de joie", "laugh"), (r"pâle|tout blanc|recule|sursaute|panique|lâche sa", "shock"),
         (r"pleure|triste|assis par terre|en deuil|répare avec du scotch", "sad"), (r"honte|rougit|gêné", "nervous"),
@@ -110,15 +112,27 @@ def check(doc: dict) -> tuple[list[str], list[str], dict]:
     # 2. durée et nombre de scènes (TOI : ~25 scènes de ~35 s, 13 à 16 min)
     if not 810 <= est <= 960:
         (err if not 720 <= est <= 1020 else warn).append(f"Durée estimée {m['durée estimée']} (viser 13:30 à 16:00 ; TOI ~15 min).")
-    if not 22 <= len(scenes) <= 32:
-        err.append(f"{len(scenes)} scènes (viser 22 à 32, une toutes les ~35 s).")
+    if not 22 <= len(scenes) <= 40:
+        err.append(f"{len(scenes)} scènes (viser 26 à 36 situations, une toutes les ~30 s comme TOI).")
     for i, s in enumerate(scenes):
         sw = sum(words(l["text"]) for l in s["lines"])
-        if sw * 60 / WPM > 75:
-            warn.append(f"Scène {i + 1} « {s['title']} » dure ~{sw * 60 // WPM} s (> 75 s) : la couper en deux lieux.")
-    # 3. dialogues plutôt que narrateur (TOI : environ la moitié du texte en répliques)
-    if m["narrateur %"] > 60:
-        err.append(f"Narrateur = {m['narrateur %']} % du texte (max 60 %, viser 50) : faire parler les persos, le narrateur garde les blagues et les transitions.")
+        if sw * 60 / WPM > 60:
+            warn.append(f"Scène {i + 1} « {s['title']} » dure ~{sw * 60 // WPM} s (> 60 s ; TOI : une situation = 15 à 45 s).")
+    # 3. le narrateur raconte (« tu »), les persos ne placent que la réplique qui fait rire
+    #    (TOI « toutes les langues », relu le 14/12 : ~80 % de narration, répliques de 3 à 10 mots)
+    if not 65 <= m["narrateur %"] <= 92:
+        (err if not 55 <= m["narrateur %"] <= 95 else warn).append(
+            f"Narrateur = {m['narrateur %']} % du texte (viser 70 à 85 % comme TOI) : le narrateur raconte en « tu », "
+            "les persos ne disent que la réplique de chute.")
+    longs = [l for l in lines if l["who_raw"] != "NARR" and words(l["text"]) > 16]
+    if len(longs) > 3:
+        warn.append(f"{len(longs)} répliques de persos de plus de 16 mots : chez TOI une réplique est courte, le narrateur fait le reste.")
+    # 3b. le pouvoir n'est jamais expliqué : on le découvre en le voyant marcher
+    expl = [l["text"] for l in lines if EXPLAIN.search(l["text"])]
+    m["phrases d'explication"] = len(expl)
+    if len(expl) > 2:
+        err.append(f"{len(expl)} phrases qui expliquent les règles du pouvoir (ex. « {expl[0][:60]} ») : "
+                   "TOI ne l'explique jamais, on le comprend en le voyant marcher (1 phrase max).")
     # 4. le pouvoir sert à CHAQUE scène, et chaque scène finit sur une chute
     pw = [p.lower() for p in meta.get("power", [])]
     if not pw:
@@ -135,16 +149,7 @@ def check(doc: dict) -> tuple[list[str], list[str], dict]:
     sets = {s["set"] for s in scenes if s["set"]}
     if len(sets) < 10:
         warn.append(f"{len(sets)} lieux différents (TOI : ~16 en 15 min).")
-    # 5. question au public avant 2:30
-    acc = 0
-    asked = False
-    for l in lines:
-        acc += words(l["text"])
-        if "commentaire" in l["text"].lower():
-            asked = acc * 60 / WPM <= 160
-            break
-    if not asked:
-        err.append("Pas de question au public (« … Dis-le en commentaire ») avant 2:30.")
+    # 5. (supprimé le 14/12) : TOI ne pose aucune question en commentaire dans « toutes les langues ».
     # 6. escalade par l'audience : au moins 3 paliers chiffrés qui montent
     vals = []
     for l in lines:
@@ -155,6 +160,20 @@ def check(doc: dict) -> tuple[list[str], list[str], dict]:
     m["paliers d'audience"] = len(vals)
     if len(vals) < 3 or rising < 2:
         warn.append("Escalade par l'audience faible : au moins 3 chiffres qui montent (classe → vidéo virale → direct/télé).")
+    # 6b. indices cachés : chaque graine (meta "seeds") apparaît tôt, sans insister, puis revient dans la révélation finale
+    seeds = [x.lower() for x in meta.get("seeds", [])]
+    if not seeds:
+        warn.append("Pas de « seeds » dans le bloc json : prévoir 3 indices vus sans y faire attention, rappelés dans la révélation finale.")
+    else:
+        end = " ".join(l["text"].lower() for s in scenes[-2:] for l in s["lines"])
+        early = [" ".join(l["text"].lower() for l in s["lines"]) for s in scenes[:-3]]
+        bad = [x for x in seeds if not (x in end and any(x in t for t in early))]
+        if bad:
+            warn.append(f"Indices pas plantés tôt ou pas rappelés à la fin : {bad}.")
+    # 6c. enjeux légers : ni dette ni méchant ; la chute vient du pouvoir, pas d'un drame
+    heavy = [l["text"] for l in lines if HEAVY.search(l["text"])]
+    if heavy:
+        warn.append(f"Enjeu lourd (« {heavy[0][:50]} ») : TOI reste léger, l'escalade vient du public, pas d'une dette ou d'un méchant.")
     # 7. distribution : âges (18 ans et plus pour les persos principaux), tics qui reviennent
     for name, c in cast.items():
         if c.get("age") is not None and c["age"] < 18 and not c.get("figurant"):

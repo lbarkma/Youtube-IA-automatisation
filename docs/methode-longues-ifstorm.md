@@ -218,3 +218,23 @@ matin », §7 proche en danger de mort, §8 narrateur majoritaire).
   « show » / « do » = regex → objet / action), puis `---`, puis des scènes `## titre`, `@ lieu | rôle=place, …`,
   répliques `NOM : texte`, et `! label rôle icône « Texte »` sous la réplique où le procédé apparaît.
   Exemple complet : `data/longues/talent_script_v2.md`.
+
+## 15. Corrections du 14/12 après relecture complète de TOI « Comprendre toutes les langues »
+
+La §14 se trompait sur deux points. Elles sont corrigées ici et dans `scripts/longue_script.py` :
+
+1. **Le narrateur raconte.** Chez TOI, c'est environ 80 % de narration en « tu ». Les persos ne placent que la courte réplique
+   qui fait rire (3 à 10 mots). Il faut viser 70 à 85 % de narrateur, pas 50 %.
+2. **Pas de question en commentaire dans la vidéo.** TOI n'en pose aucune. L'outil ne l'exige plus.
+3. **Le pouvoir n'est jamais expliqué.** On le découvre dans la 1re scène en le voyant marcher (« Depuis le jus de pomme ? Je crois. »).
+   Les limites se montrent par un gag (la bise ne marche pas), jamais par un perso qui récite les règles. L'outil refuse plus de 2 phrases d'explication.
+4. **Une situation du quotidien = 15 à 45 s, avec une chute précise et visuelle.** Taxi arnaqueur, resto, jeu en ligne, marché, ciné…
+   Une scène de plus de 60 s est signalée.
+5. **Un enjeu perso, mais affectif.** Bryan aime l'enjeu perso (14/12). Il en faut un qui court tout le long : par exemple,
+   la crêperie de Mamie ferme dimanche si tu ne prouves pas un talent à toi. Pas de drame d'argent lourd (dette, huissier, loyer impayé) :
+   l'outil le signale. L'escalade, elle, vient du public.
+6. **Une révélation finale cachée.** Il faut 3 indices plantés sans insister (meta `"seeds"`), rappelés un par un dans la révélation.
+   Chez TOI : le billet de 10, le fou rire derrière le mur, la lettre du voisin, et la mère qui a le même pouvoir.
+   Puis une réplique-gag qui boucle sur la 1re scène (le jus de pomme renversé).
+
+Exemple : `data/longues/talent_script_v3.md`. La v2 ne passe plus le contrôle (narrateur à 44 %).
