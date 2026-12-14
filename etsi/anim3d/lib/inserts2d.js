@@ -371,7 +371,7 @@ function bottleLabel(g, W, H, k, t, o) {
   const ly0 = top + 330 * u, ly1 = top + 640 * u, lx0 = cx - bw / 2 - 2 * u, lx1 = cx + bw / 2 + 2 * u;
   g.beginPath(); g.rect(lx0, ly0, lx1 - lx0, ly1 - ly0); fillInk(g, '#fbf4df', 7 * u);
   g.fillStyle = '#2f8a48'; g.fillRect(lx0 + 4 * u, ly0 + 4 * u, lx1 - lx0 - 8 * u, 16 * u); g.fillRect(lx0 + 4 * u, ly1 - 20 * u, lx1 - lx0 - 8 * u, 16 * u);
-  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const face = (back) => { g.textAlign = 'center'; g.textBaseline = 'middle';
   if (!back) {
     g.fillStyle = '#d8282a'; g.font = `900 ${86 * u}px "Noto Sans JP", sans-serif`; g.fillText('りんご', cx, ly0 + 95 * u);
     g.fillStyle = '#2f8a48'; g.font = `900 ${62 * u}px "Noto Sans JP", sans-serif`; g.fillText('ジュース', cx, ly0 + 175 * u);
@@ -384,7 +384,14 @@ function bottleLabel(g, W, H, k, t, o) {
       const yy = ly0 + 185 * u + i * 34 * u;
       if (i % 2 === 0) { g.beginPath(); g.moveTo(lx0 + 34 * u, yy + 14 * u); g.lineTo(lx0 + 50 * u, yy - 14 * u); g.lineTo(lx0 + 66 * u, yy + 14 * u); g.closePath(); fillInk(g, '#f2c12e', 3 * u); }
       g.fillStyle = INK; g.font = `700 ${25 * u}px "Noto Sans JP", sans-serif`; g.fillText(txt, lx0 + 78 * u, yy); }
-  }
+  } };
+  // 14/12 TOI : on TOURNE la bouteille dans la main pendant le plan (l'avant glisse, l'arrière arrive). opts.spin = [t0, t1] (s)
+  if (o.spin) { const p0 = Math.min(1, Math.max(0, ((o.tShot ?? t) - o.spin[0]) / Math.max(0.1, o.spin[1] - o.spin[0]))), pe = p0 * p0 * (3 - 2 * p0), LW = lx1 - lx0;
+    g.save(); g.beginPath(); g.rect(lx0 + 6 * u, ly0 + 22 * u, LW - 12 * u, ly1 - ly0 - 44 * u); g.clip();
+    g.save(); g.translate(-pe * LW, 0); face(back); g.restore(); g.save(); g.translate((1 - pe) * LW, 0); face(!back); g.restore();
+    const sh = g.createLinearGradient(lx0, 0, lx1, 0); sh.addColorStop(0, 'rgba(0,0,0,0.12)'); sh.addColorStop(0.25, 'rgba(0,0,0,0)'); sh.addColorStop(0.75, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.12)'); g.fillStyle = sh; g.fillRect(lx0, ly0, LW, ly1 - ly0);   // arrondi du cylindre
+    g.restore(); }
+  else face(back);
   // main gantée qui tient la bouteille par le bas (pouce devant)
   const hx = cx - bw / 2 - 30 * u, hy = top + 720 * u;
   g.save(); g.lineCap = 'round';

@@ -399,6 +399,7 @@ export function pose2d(ch, action, t, opts = {}) {
     const sitM = (opts.seated || SITTING.has(action)) && action !== 'walk' && action !== 'run';
     const DEF = sitM ? [0.16, 0.42, 0.3, 0.72, 0] : [0.14, 0.46, 0.17, 0.88, 0];
     let cur = [0, 1].map(i => (P.arms && P.arms[i]) ? P.arms[i].slice() : DEF.slice());
+    if (sitM && ch.spec && DRAWN_HELD.has(ch.spec.holding) && !ch._holdOff && !ch.reachNow) cur[1] = DEF.slice();   // 14/12 assis, bouteille dessinée en main : la main reste basse (sinon la bouteille passe devant le visage en plan serré)
     if (ch._armKey !== gname || t < (ch._armT0 ?? -1)) { ch._armFrom = ch._armLast && t >= (ch._armT0 ?? -1) ? ch._armLast : null; ch._armT0 = t; ch._armKey = gname; }
     const kb = Math.min(1, (t - ch._armT0) / 0.28), e = kb * kb * (3 - 2 * kb);
     if (ch._armFrom && kb < 1) cur = cur.map((c, i) => c.map((v, j) => j < 4 ? ch._armFrom[i][j] + (v - ch._armFrom[i][j]) * e : (e < 0.5 ? ch._armFrom[i][j] : v)));
@@ -447,6 +448,14 @@ export function draw2d(ch, camera, tint) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
     const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying && !(ch.spec && ch.spec.face_to && P.mode === 'sit');   // 14/12 assis qui parle à son voisin : jamais de dos, 3/4 vers lui   // spec.back : forcer la vue de dos (se retourne vers le tableau)
     let turn = ch.spec && Array.isArray(ch.spec.turn) ? keyAt(ch.spec.turn, ch.tShot ?? 0) : ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
+    // 14/12 TOI : la tête TOURNE pendant le plan (regarde l'autre, revient vers nous, insiste) au lieu de rester fixe.
+    // Sans "turn" imposé : toutes les ~1,6 s un nouveau regard (×1 / ×0,3 vers nous / ×1,35), atteint en 0,25 s.
+    if (ch.spec && ch.spec.turn == null && !ch.spec.still && !back && !ch.lying && (window.SPEC || {}).life !== false) {
+      const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 5.1, per = 1.6 + (sd % 1) * 0.5, k = Math.floor(ts / per);
+      const hk2 = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean)), f = (j) => j <= 0 ? 1 : Math.min(hk2 ? 1 : 9, [1, 0.3, 1.35, 0.3, 1][Math.floor(Math.abs(Math.sin(j * 37.7 + sd)) * 1e4) % 5]);   // objet en main : la tête ne va pas se coller dessus
+      const q = Math.min(1, (ts - k * per) / 0.25), e = q * q * (3 - 2 * q), m = f(k - 1) + (f(k) - f(k - 1)) * e;
+      turn = Math.max(-1, Math.min(1, turn * m));
+    }
     if (ch._mir === undefined || back !== ch._mirBack) { ch._mir = !back && turn < -0.12; ch._mirBack = back; }   // décidé une fois (pas de perso qui se retourne en miroir pendant un travelling)
     const mir = LOOK_TOI && (window.SPEC || {}).real ? ch._mir : (!back && turn < -0.12 && ['give_far', 'give', 'point', 'hold_pen', 'reach', 'phone'].includes(ch.act));   // réaliste : tout le perso en miroir quand il regarde à gauche (pas de bras qui change de côté)   // geste d'un seul bras : du côté où il regarde
     // 12/12 le CORPS tourne aussi (profil / 3/4 comme TOI), pas seulement la tête ; spec.body_turn force, spec.bend penche le haut du corps
@@ -470,7 +479,11 @@ export function draw2d(ch, camera, tint) {
       const ts = ch.tShot ?? 0, sd = (ch.seed || 0) * 7.3, ramp = Math.min(1, ts / 1.6), rr = ramp * ramp * (3 - 2 * ramp);
       const toward = Math.max(-1, Math.min(1, turn * 1.6)) * (ch.spec && ch.spec.face_to ? 1 : 0.35);   // vers où il regarde
       const sway = Math.sin(ts * 1.15 + sd) * 0.6 + Math.sin(ts * 2.3 + sd * 1.7) * 0.4;
-      PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 4.5 * sway + 7 * toward * rr, tilt: (P.tilt || 0) + 2.2 * sway + 9 * toward * rr });
+      // 14/12 « temps de jeu » de la tête : toutes les ~1,1 s une nouvelle inclinaison (hoche, penche, se redresse), atteinte en 0,3 s, comme TOI
+      const hp = 1.1 + (sd % 1) * 0.3, hk = Math.floor(ts / hp), hf = Math.min(1, (ts - hk * hp) / 0.3), he = hf * hf * (3 - 2 * hf);
+      const hr = (k) => k <= 0 ? 0 : Math.sin(k * 78.233 + sd * 3.1) * 43758.5453 % 1;
+      const hb = hr(hk - 1) + (hr(hk) - hr(hk - 1)) * he, lb = hr(hk + 17 - 1) + (hr(hk + 17) - hr(hk + 16)) * he;
+      PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 4.5 * sway + 7 * toward * rr + 9 * hb, tilt: (P.tilt || 0) + 2.2 * sway + 9 * toward * rr + 4 * lb });
     }
     drawTOI(g, ch.o, ch.x, PL, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,

@@ -438,6 +438,12 @@ function cameraFor(B, t, u) {
   }
 }
 
+// 14/12 familles de gestes pour le jeu automatique (debout / assis ; parole / écoute)
+const ACT_POOLS = { d_talk: ['talk', 'present', 'palms_low', 'point', 'shrug', 'talk'], d_listen: ['idle', 'hips', 'arms_crossed', 'clasp', 'fid_rub', 'fid_strings'],
+  s_talk: ['sit_talk', 'talk', 'fid_tap', 'shrug', 'fid_chin'] };
+const ACT_FACE = new Set(['talk', 'sit_talk', 'point', 'shrug', 'fid_chin', 'fid_rub']);   // gestes où la main droite passe près du visage
+const HAND_FACE = new Set(['hair', 'fid_chin', 'fid_rub', 'think', 'facepalm', 'ear_tug', 'drink', 'phone']);
+const ACT_FAM = {}; for (const a of ACT_POOLS.d_talk) ACT_FAM['d:' + a] = 'd_talk'; for (const a of ACT_POOLS.d_listen) ACT_FAM['d:' + a] = 'd_listen'; for (const a of ACT_POOLS.s_talk) ACT_FAM['s:' + a] = 's_talk';
 // ------------------------------------------------------------------ animation d'un plan
 function animate(B, t) {
   updateBoard(t);
@@ -446,6 +452,20 @@ function animate(B, t) {
   chars.forEach((ch, i) => {
     let action = ch.action; const mv = ch.spec.move || '';
     if (Array.isArray(ch.spec.seq)) for (const [at, a] of ch.spec.seq) if (tShot >= at) action = a;   // 11/12 enchaînement de poses dans le plan [[t, action], …]
+    // 14/12 Bryan « le moteur n'est pas au point » : chez TOI un perso ne tient JAMAIS une pose tout un plan (relevé image par image :
+    // main sur la bouteille → main à la tempe → main tendue en 2 s). JEU AUTOMATIQUE : sans "seq" imposée, la pose de parole / d'écoute
+    // change toutes les ~1 s (parole) ou ~1,7 s (écoute), dans la même famille de gestes. spec.still ou SPEC.acting === false pour couper.
+    {   // 14/12 objet tenu (bouteille…) : jamais un geste qui amène la main au visage (la bouteille passait devant la tête de la mère)
+      const held0 = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean));
+      if (held0 && HAND_FACE.has(action)) action = ch.seated ? 'fid_tap' : 'clasp'; }
+    if (!ch.spec.seq && !ch.spec.still && !ch.spec.reach && !ch.spec.hold_seq && !ch.spec.path && SPEC.acting !== false && !ch.is3dExtra) {
+      const fam = ACT_FAM[(ch.seated ? 's:' : 'd:') + action];
+      if (fam) { const held = ch.spec.holding || (ch.spec.hold && Object.values(ch.spec.hold).some(Boolean));   // objet en main : jamais un geste qui le monte devant le visage
+        let pool = held ? ACT_POOLS[fam].filter(a => !ACT_FACE.has(a)) : ACT_POOLS[fam];
+        const per = (fam.endsWith('talk') ? 1.0 : 1.7) + ((ch.seed || 0) * 0.37 % 1) * 0.45;
+        const kb = Math.floor(tShot / per);
+        if (kb > 0) { let j = Math.floor(Math.abs(Math.sin(kb * 91.7 + (ch.seed || 0) * 13.1)) * 1e4) % pool.length; if (pool[j] === ch._actPrev && kb !== ch._actK) j = (j + 1) % pool.length;
+          if (kb !== ch._actK) { ch._actK = kb; ch._actPrev = pool[j]; } action = ch._actPrev; } else { ch._actK = 0; ch._actPrev = action; } } }
     let exprNow = null; if (Array.isArray(ch.spec.faces)) for (const [at, e] of ch.spec.faces) if (tShot >= at) exprNow = e;   // frise d'expressions [[t, expr], …]
     // 13/12 visage qui change de couleur pendant le plan (TOI : « rouge tomate », pâlir de peur) : flush [[t, 'red'|'pale'|'green'|'none', force 0-1], …], fondu 0,6 s
     ch.flushNow = null; if (Array.isArray(ch.spec.flush)) { let prev = { c: 'none', k: 0 }, cur = null, at0 = 0;
@@ -476,6 +496,14 @@ function animate(B, t) {
         else ch._wf = { x: pw.x, z: pw.z, t }; p.x = ch._wf.x; p.z = ch._wf.z; } }
     const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
     if (frozen) { p = ch.base.clone(); yaw = ch.yaw; if (mv === 'cross') p.x = lerp(-W, W, 0.4); }
+    // 14/12 TOI : le sujet d'un plan serré s'APPROCHE de nous / recule un peu pendant le plan (il se penche pour parler, se redresse).
+    // Toutes les ~2 s un nouvel écart vers la caméra (0 à 15 cm debout, 7 cm assis), atteint en 0,4 s. spec.still ou SPEC.acting === false pour couper.
+    if (!frozen && ch === B.focus && !ch.spec.holding && !ch.spec.path && !ch.spec.reach && !ch.spec.still && SPEC.acting !== false && ['medium', 'closeup', 'over_shoulder'].includes(shot.framing)) {
+      const cp = shot.cam_pos ? new THREE.Vector3(...shot.cam_pos) : camera.position, dx = cp.x - p.x, dz = cp.z - p.z, dl = Math.hypot(dx, dz);
+      if (dl > 0.6) { const sd = (ch.seed || 0) * 3.7, per = 2.0 + (sd % 1) * 0.6, k = Math.floor(tShot / per);
+        const f = (j) => j <= 0 ? 0 : [0.6, 1, 0.25, 0.8, 0][Math.floor(Math.abs(Math.sin(j * 51.3 + sd)) * 1e4) % 5];
+        const q = Math.min(1, (tShot - k * per) / 0.4), e = q * q * (3 - 2 * q), lean = (f(k - 1) + (f(k) - f(k - 1)) * e) * (ch.seated ? 0.07 : 0.15) * Math.min(1, dl / 2);
+        p.x += dx / dl * lean; p.z += dz / dl * lean; } }
     ch.root.position.copy(p); ch.root.rotation.y = yaw;
     {   // 12/12 "reach": { arm, at: [x,y,z], w: [[t, poids]…] } (main qui rejoint un point) ; "hold_seq": [[t, {left, right}]] (qui tient la pièce, à l'image près)
       const RS = ch.spec.reach; if (RS) { const K = RS.w || [[0, 1]]; let w = K[0][1]; for (let j = 0; j < K.length; j++) { if (tShot >= K[j][0]) w = K[j][1]; if (j + 1 < K.length && tShot >= K[j][0] && tShot < K[j + 1][0]) { const q = (tShot - K[j][0]) / (K[j + 1][0] - K[j][0]); w = K[j][1] + (K[j + 1][1] - K[j][1]) * q * q * (3 - 2 * q); } }
