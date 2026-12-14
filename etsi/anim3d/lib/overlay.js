@@ -249,13 +249,17 @@ function drawTransBubble(g, b, focus, W, H, S, tShot, dur) {
   // à côté de la tête, du côté où il y a le plus de place ; jamais hors cadre
   const right = hx < W / 2, gap = hr * 1.1 + 20 * S;
   let x0 = right ? hx + gap : hx - gap - bw, y0 = hy - hr * 1.4 - bh * 0.5;
+  const yAbove = hy - hr * 1.25 - bh - 60 * S;   // 14/12 comme TOI : bulle au-dessus de la tête qui parle quand il y a la place (la queue ne peut pas viser un voisin)
+  if (b.place !== 'side' && yAbove > 20 * S) { x0 = Math.max(20 * S, Math.min(W - bw - 20 * S, hx - bw * 0.5)); y0 = yAbove; }
   if (b.pos) { x0 = b.pos[0] * W; y0 = b.pos[1] * H; }   // position imposée (coin haut gauche, 0-1)
   x0 = Math.max(20 * S, Math.min(W - bw - 20 * S, x0)); y0 = Math.max(20 * S, Math.min(H - bh - 20 * S, y0));
-  const below = y0 + bh < hy, ax = Math.max(x0 + 50 * S, Math.min(x0 + bw - 50 * S, hx + (right ? -1 : 1) * bw * 0.15)), ay = below ? y0 + bh : y0;
-  const tip = [hx + (right ? 1 : -1) * hr * 0.25, below ? Math.max(y0 + bh + 40 * S, hy - hr * 0.55) : Math.min(y0 - 40 * S, hy + hr * 0.4)];
+  // 14/12 la queue part du bord le plus proche et finit SUR la tête qui parle (Bryan : à 18 s elle visait la mère)
+  const below = y0 + bh < hy - hr * 0.5, ax = Math.max(x0 + 50 * S, Math.min(x0 + bw - 50 * S, hx)), ay = below ? y0 + bh : y0;
+  const tip = [hx, below ? hy - hr * 0.85 : hy + hr * 0.85];
   g.translate(ax, ay); g.scale(pop, pop); g.translate(-ax, -ay); g.globalAlpha = Math.min(1, a * 1.5);
   // queue vers la bouche
-  g.beginPath(); g.moveTo(ax - 30 * S, ay); g.lineTo(ax + Math.max(-60 * S, Math.min(60 * S, tip[0] - ax)), below ? ay + Math.min(110 * S, Math.max(40 * S, tip[1] - ay)) : ay - Math.min(110 * S, Math.max(40 * S, ay - tip[1]))); g.lineTo(ax + 30 * S, ay); g.closePath();
+  { const dx = tip[0] - ax, dy = tip[1] - ay, L = Math.max(1, Math.hypot(dx, dy)), k = L > 260 * S ? 260 * S / L : 1, mn = 40 * S, ex = ax + dx * k, ey = ay + (Math.abs(dy * k) < mn ? (below ? mn : -mn) : dy * k), nx = -(ey - ay), ny = ex - ax, nl = Math.max(1, Math.hypot(nx, ny)) / (28 * S);
+    g.beginPath(); g.moveTo(ax - nx / nl, ay - ny / nl); g.lineTo(ex, ey); g.lineTo(ax + nx / nl, ay + ny / nl); g.closePath(); }   // base perpendiculaire : queue toujours bien large
   g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 6 * S; g.strokeStyle = '#2b1f5c'; g.stroke();
   g.beginPath(); const r = 30 * S; g.moveTo(x0 + r, y0); g.arcTo(x0 + bw, y0, x0 + bw, y0 + bh, r); g.arcTo(x0 + bw, y0 + bh, x0, y0 + bh, r); g.arcTo(x0, y0 + bh, x0, y0, r); g.arcTo(x0, y0, x0 + bw, y0, r); g.closePath();
   g.fillStyle = '#ffffff'; g.fill(); g.stroke();

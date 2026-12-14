@@ -57,7 +57,7 @@ S = [
     # 11 les deux, dossier au premier plan
     shot(11, chars=[HERO('clasp', 'smug'), MOM()], cam_pos=[1.52, 1.2, 0.78], cam_look=[1.12, 1.1, 0.0], cam_fov=46, set_cull=1.0),
     # 12 il répond en japonais (bulle)
-    shot(12, chars=[HERO('sit_talk', 'smug'), MOM(), HOST('idle', 'shock', xz=[0.3, 0.35], face_to='hero')], focus=0, cam_pos=[0.45, 1.4, 1.2], cam_look=[1.25, 1.1, 0.0], cam_fov=46,
+    shot(12, chars=[HERO('sit_talk', 'smug'), MOM(), HOST('idle', 'shock', xz=[0.0, 0.5], face_to='hero')], focus=0, cam_pos=[0.3, 1.38, 1.7], cam_look=[1.12, 1.22, 0.0], cam_fov=46, set_cull=1.6,
          bubble={'lang': 'ja', 'vo': 'ありがとう。お二人ともかわいいです。', 'vf': 'Merci. Vous aussi, toutes les deux.', 'at': 0.3}),
     # 13 la collègue passe du rose au rouge tomate
     shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.4, 1.52, 0.25], cam_look=[0.0, 1.5, -1.05], cam_fov=36, camera='zoom_in'),
