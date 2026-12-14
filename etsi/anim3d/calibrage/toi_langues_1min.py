@@ -24,9 +24,26 @@ CUP = [1.3, 0.755, 0.42]
 JA1 = {'lang': 'ja', 'vo': 'あの青いパーカーの子、かわいいね。', 'vf': 'Il est mignon, le garçon au sweat bleu.', 'at': 0.1}
 
 
+# 14/12 Bryan : persos trop figés vs TOI -> chaque perso assis change de geste pendant le plan (main au menton, cordons, bras croisés…)
+POOLS = {'hero': ['fid_chin', 'fid_strings', 'chin', 'fid_rub', 'clasp'], 'mom': ['fid_cross', 'chin', 'fid_tap', 'hair', 'sit_talk'],
+         'oma': ['fid_cross', 'sit_talk', 'chin'], 'opa': ['think', 'fid_rub', 'chin']}
+KEEP = {'shock', 'reach', 'think', 'palms_low', 'wave', 'point'}
+
+
+def act_seq(c, i, d):
+    pool = POOLS.get(c.get('role'))
+    if not pool or 'seq' in c or c.get('action') in KEEP or d < 1.3:
+        return
+    a0 = c.get('action', 'clasp'); n = 2 if d < 2.6 else 3
+    picks = [p for p in pool[(i * 2 + len(c['role'])) % len(pool):] + pool if p != a0][:n - 1]
+    c['seq'] = [[0, a0]] + [[round(d * (j + 1) / n, 2), p] for j, p in enumerate(picks)]
+
+
 def shot(i, **k):
     s = {'start': CUTS[i], 'end': CUTS[i + 1], 'bg': 'airplane_real', 'framing': 'medium', 'focus': 0, 'camera': 'dolly', 'continuity': False}
     s.update(k)
+    for c in s.get('chars', []):
+        act_seq(c, i, s['end'] - s['start'])
     return s
 
 
@@ -60,7 +77,7 @@ S = [
     shot(12, chars=[HERO('sit_talk', 'smug'), MOM(), HOST('idle', 'shock', xz=[0.0, 0.5], face_to='hero')], focus=0, cam_pos=[0.3, 1.38, 1.7], cam_look=[1.12, 1.22, 0.0], cam_fov=46, set_cull=1.6,
          bubble={'lang': 'ja', 'vo': 'ありがとう。お二人ともかわいいです。', 'vf': 'Merci. Vous aussi, toutes les deux.', 'at': 0.3}),
     # 13 la collègue passe du rose au rouge tomate
-    shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.4, 1.52, 0.25], cam_look=[0.0, 1.5, -1.05], cam_fov=36, camera='zoom_in'),
+    shot(13, chars=[HOST2('idle', 'nervous', face_to=None, yaw_deg=-25, flush=[[0.2, 'red', 0.45], [1.4, 'red', 1.0]])], cam_pos=[0.4, 1.58, 0.3], cam_look=[0.0, 1.62, -1.05], cam_fov=40, camera='zoom_in'),
     # 14 la première devient écarlate, bouteille en main
     shot(14, chars=[HOST('idle', 'nervous', face_to='hero', holding='bottle', flush=[[0.0, 'red', 0.6], [0.8, 'red', 1.0]])], cam_pos=[0.8, 1.45, 1.15], cam_look=[0.1, 1.38, -0.2], cam_fov=44, set_cull=1.2),
     # 15 elle verse le jus, le verre se remplit
@@ -102,14 +119,14 @@ S = [
     # 30 il tend l'oreille
     shot(30, chars=[HERO('ear_tug', 'think'), MOM()], cam_pos=[1.2, 1.2, 0.9], cam_look=[1.35, 1.18, 0.05], cam_fov=38),
     # 31 deux rangs devant : le couple allemand de dos parmi les sièges
-    shot(31, framing='wide', chars=[{'role': 'opa', 'pos': 'b', 'xz': [1.42, 1.77], 'action': 'fidget', 'expr': 'think'}, {'role': 'oma', 'pos': 'a', 'xz': [0.94, 1.77], 'action': 'sit_talk', 'expr': 'tired'}], focus=0,
+    shot(31, framing='wide', chars=[{'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'fidget', 'expr': 'think'}, {'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'sit_talk', 'expr': 'tired'}], focus=0,
          cam_pos=[0.1, 1.42, 3.75], cam_look=[0.95, 1.1, 1.6], cam_fov=46, set_cull=0.3),
     # 32 gros plan : il cherche ses lunettes (sur sa tête), sa femme soupire
-    shot(32, chars=[{'role': 'opa', 'pos': 'b', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'nervous'}, {'role': 'oma', 'pos': 'a', 'xz': [0.94, 1.77], 'action': 'clasp', 'expr': 'tired', 'face_to': 'opa'}, HOST2('idle', 'smile', xz=[0.2, 1.3])], focus=0,
-         cam_pos=[0.6, 1.3, 2.95], cam_look=[1.0, 1.2, 1.77], cam_fov=54, set_cull=1.3),
+    shot(32, chars=[{'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'nervous'}, {'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'clasp', 'expr': 'tired', 'face_to': 'opa'}, HOST2('idle', 'smile', xz=[0.2, 1.3])], focus=0,
+         cam_pos=[0.6, 1.3, 2.95], cam_look=[1.0, 1.2, 1.77], cam_fov=54, set_cull=0.8),
     # 33 sa femme lui explique (bulle allemand)
-    shot(33, chars=[{'role': 'oma', 'pos': 'a', 'xz': [0.94, 1.77], 'action': 'palms_low', 'expr': 'stern', 'face_to': 'opa'}, {'role': 'opa', 'pos': 'b', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'dazed'}], focus=0,
-         cam_pos=[1.1, 1.42, 3.6], cam_look=[1.18, 1.3, 1.77], cam_fov=46, set_cull=1.4, camera='truck_right', truck=0.3,
+    shot(33, chars=[{'role': 'oma', 'pos': 'middle', 'xz': [0.94, 1.77], 'action': 'palms_low', 'expr': 'stern', 'face_to': 'opa'}, {'role': 'opa', 'pos': 'window', 'xz': [1.42, 1.77], 'action': 'think', 'expr': 'dazed'}], focus=0,
+         cam_pos=[1.1, 1.42, 3.6], cam_look=[1.18, 1.3, 1.77], cam_fov=46, set_cull=1.0, camera='truck_right', truck=0.3,
          bubble={'lang': 'de', 'vo': 'Sie sind auf deinem Kopf!', 'vf': 'Elles sont sur ta tête !', 'at': 0.4}),
     # 34 schéma : l'allemand, il comprend comme en français, il choisit la langue de sa réponse
     shot(34, framing='insert', insert2d='plane_side', chars=[], insert_opts={}, bubble={'lang': 'de', 'vo': 'Sie sind auf deinem Kopf!', 'vf': 'Elles sont sur ta tête !', 'at': 0.3, 'anchor': [0.3, 0.36, 0.03], 'pos': [0.33, 0.06]}),
