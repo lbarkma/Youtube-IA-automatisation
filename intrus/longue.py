@@ -38,7 +38,8 @@ INK = (0.1, 0.08, 0.16)
 YEL = (1, 0.86, 0.15)
 
 PX, PY, PW, PH = 190, 175, 1540, 760          # panneau blanc des grilles
-SEARCH = {"EASY": 10.0, "MEDIUM": 10.0, "HARD": 10.0, "IMPOSSIBLE": 12.0}
+# 14/12 point stats : 1re longue = décrochage vers le niveau 10 → niveaux faciles plus courts
+SEARCH = {"EASY": 7.0, "MEDIUM": 9.0, "HARD": 10.0, "IMPOSSIBLE": 12.0}
 REVEAL = 2.6
 SLIDE = 0.35
 DIFF_COL = {"EASY": (0.3, 0.85, 0.4), "MEDIUM": (1, 0.8, 0.15), "HARD": (1, 0.5, 0.15), "IMPOSSIBLE": (0.95, 0.2, 0.3)}
@@ -469,7 +470,13 @@ MINI_TITLE = {"shell": "WHERE IS THE {}?", "memory": "REMEMBER THE EMOJIS!", "sh
               "pair": "FIND THE PAIR", "diff": "SPOT 3 DIFFERENCES", "zoom": "GUESS THE EMOJI", "count": "HOW MANY {}?"}
 
 
-def build(seed: int = 1, levels: int = 60) -> list[Seg]:
+def levels_for(seed: int) -> int:
+    """14/12 test de durée : à partir de la graine 3, une longue sur deux est courte (36 niveaux, ~11 min)."""
+    return 36 if seed >= 3 and seed % 2 == 1 else 60
+
+
+def build(seed: int = 1, levels: int | None = None) -> list[Seg]:
+    levels = levels or levels_for(seed)
     set_theme(seed)
     rng = random.Random(seed)
     order = ["shell", "memory", "shadow", "pair", "diff", "zoom", "count"]
@@ -578,17 +585,18 @@ def draw_intro(ctx, tl, segs, total):
     # 0-4 s : aperçu rapide de 4 grilles de plus en plus dures ; 4-11 s : règles + mascotte
     if tl < 4.2:
         demo = [s for s in segs if s.kind == "level"]
-        pick = [demo[2], demo[20], demo[38], demo[-3]]
+        nl = len(demo)
+        pick = [demo[2], demo[nl // 3], demo[(2 * nl) // 3], demo[-1]]
         i = min(3, int(tl / 1.05))
         panel(ctx)
         ctx.set_source_surface(grid_surface(pick[i]), 0, 0); ctx.paint()
-        header(ctx, [("CAN YOU FIND ", (1, 1, 1)), ("ALL 60?", YEL)], None,
+        header(ctx, [("CAN YOU REACH ", (1, 1, 1)), (f"LEVEL {total}?", YEL)], f"LEVEL {pick[i].data['n']}",
                (pick[i].data["diff"], DIFF_COL[pick[i].data["diff"]]))
-        pill(ctx, "ONLY 1% FIND THEM ALL", W / 2, 990, (0.95, 0.2, 0.3), 44)
+        pill(ctx, f"LEVEL {total} IS IMPOSSIBLE!", W / 2, 990, (0.95, 0.2, 0.3), 44)
         return
     t2 = tl - 4.2
     loupe(ctx, 330, 560, 150, tl)
-    lines = [(f"{total} LEVELS", "🎯"), ("10 SECONDS EACH", "⏱"), ("1 ODD ONE = 1 POINT", "✅"), ("MINI-GAMES EVERY 4 LEVELS", "🎁")]
+    lines = [(f"{total} LEVELS, EASY TO IMPOSSIBLE", "🎯"), ("BEAT THE TIMER", "⏱"), ("1 ODD ONE = 1 POINT", "✅"), ("MINI-GAMES EVERY 4 LEVELS", "🎁")]
     rich(ctx, [("FIND THE ", (1, 1, 1)), ("ODD", YEL), (" ONE OUT", (1, 1, 1))], W / 2 + 120, 150, 92, outline=18,
          alpha=ease(t2 * 3))
     pill(ctx, TH["name"].upper() + " EDITION", W / 2 + 120, 265, TH["color"], 46)
@@ -640,6 +648,23 @@ def draw_outro(ctx, seg, tl):
         text(ctx, f"COMMENT YOUR SCORE OUT OF {total}!", W / 2 + 130, y, 62, YEL, outline=12, alpha=a)
     if tl > 5:
         pill(ctx, "SUBSCRIBE FOR A NEW QUIZ 🔔".replace(" 🔔", ""), W / 2 + 130, 1010, (0.95, 0.15, 0.2), 42)
+
+
+def relaunch_pop(ctx, tl, msg, col=(0.2, 0.75, 0.35)):
+    """Bandeau de relance en bas au centre (4 s) : « STILL HERE? TOP 10% », « COMMENT YOUR LEVEL »."""
+    if not 0 <= tl <= 4:
+        return
+    a = ease(tl * 4) * (1 - ease((tl - 3.6) * 3))
+    pill(ctx, msg, W / 2, 1040 + (1 - a) * 120, col, 40)
+
+
+def progress_bar(ctx, n, total):
+    """Barre de progression permanente en bas des grilles (niveau n sur total)."""
+    x0, w, y = PX + 260, PW - 520, PY - 22
+    rrect(ctx, x0, y - 8, w, 16, 8); ctx.set_source_rgba(1, 1, 1, 0.4); ctx.fill()
+    f = n / total
+    col = DIFF_COL["EASY" if f <= 0.25 else "MEDIUM" if f <= 0.5 else "HARD" if f <= 0.75 else "IMPOSSIBLE"]
+    rrect(ctx, x0, y - 8, max(16, w * f), 16, 8); ctx.set_source_rgb(*col); ctx.fill()
 
 
 def subscribe_pop(ctx, tl):
@@ -930,10 +955,16 @@ def draw_frame(ctx, segs, t, total):
             DRAW[seg.kind](ctx, seg, tl); ctx.restore()
         else:
             DRAW[seg.kind](ctx, seg, tl)
-    # rappels « SUBSCRIBE » : au 2e niveau et vers la moitié
+    if seg.kind == "level":
+        progress_bar(ctx, seg.data["n"], total)
+    # rappels « SUBSCRIBE » : au 2e niveau et vers la moitié ; relances (14/12) au 1er quart et aux 2/3
     for s in segs:
         if s.kind == "level" and s.data["n"] in (3, total // 2 + 1):
             subscribe_pop(ctx, t - s.t0 - 1.0)
+        if s.kind == "level" and s.data["n"] == total // 4 + 2:
+            relaunch_pop(ctx, t - s.t0 - 1.0, "COMMENT THE LEVEL YOU REACHED!", (0.25, 0.45, 0.95))
+        if s.kind == "level" and s.data["n"] == (2 * total) // 3:
+            relaunch_pop(ctx, t - s.t0 - 1.0, "STILL HERE? YOU'RE IN THE TOP 10%!")
 
 
 def render(segs, out: Path, t_from=0.0, t_to=None):
@@ -1093,8 +1124,10 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     Wt, Ht = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, Wt, Ht)
     ctx = cairo.Context(s)
-    ctx.set_source_rgb(0.33, 0.45, 0.95); ctx.paint()
-    rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2, 70, 84, outline=14)
+    c0 = th["color"]
+    ctx.set_source_rgb(*[min(1, v * 0.8 + 0.08) for v in c0]); ctx.paint()
+    rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2 - 120, 70,
+         76 * min(1.0, 18 / len("FIND THE ODD " + word)), outline=14)
     rrect(ctx, 30, 140, Wt - 60, Ht - 165, 30); ctx.set_source_rgb(1, 1, 1); ctx.fill()
     cols, rows = 8, 3
     cs = min((Wt - 100) / cols, (Ht - 200) / rows)
@@ -1104,6 +1137,14 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
         for c in range(cols):
             name, mut = spots.get((c, r), (normal, None))
             put(ctx, name, x0 + (c + 0.5) * cs, y0 + (r + 0.5) * cs, cs * 0.92, mut)
+    # 14/12 : intrus facile entouré en rouge + « 99% FAIL » (l'autre intrus reste à trouver)
+    ctx.arc(x0 + 1.5 * cs, y0 + 2.5 * cs, cs * 0.56, 0, 2 * math.pi)
+    ctx.set_source_rgb(0.95, 0.1, 0.15); ctx.set_line_width(10); ctx.stroke()
+    ctx.save(); ctx.translate(Wt - 160, 78); ctx.rotate(0.08)
+    rrect(ctx, -135, -46, 270, 92, 24); ctx.set_source_rgb(0.95, 0.12, 0.18); ctx.fill_preserve()
+    ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(7); ctx.stroke()
+    text(ctx, "99% FAIL", 0, 0, 52, (1, 1, 1), outline=8)
+    ctx.restore()
     s.write_to_png(str(out))
     return out
 
@@ -1132,7 +1173,7 @@ def produce(segs, out: Path, seed: int, t_from=0.0, t_to=None) -> Path:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--levels", type=int, default=60)
+    ap.add_argument("--levels", type=int, default=None)
     ap.add_argument("--out", type=Path, default=Path("out/longue/longue.mp4"))
     ap.add_argument("--preview", type=float, help="ne rendre que les N premières secondes")
     ap.add_argument("--start", type=float, default=0.0)
@@ -1150,7 +1191,7 @@ def main():
         for s in mini:
             s.t0 = t; t += s.dur
         segs_r = mini
-        total_lv = a.levels
+        total_lv = a.levels or levels_for(a.seed)
         # draw_frame a besoin du nombre total de niveaux : on ajoute un niveau factice hors du temps
         dummy = [s for s in segs if s.kind == "level"][0]
         dummy.t0 = t + 999
