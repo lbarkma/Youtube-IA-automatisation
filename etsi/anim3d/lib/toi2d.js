@@ -400,7 +400,12 @@ export function drawTOI(g, o, x, P, opts) {
     if (opts.extraHead) opts.extraHead(g, { H, hc });
     g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); return;
   }
-  if (opts.flush && opts.flush.k > 0.01) {   // 13/12 la tête change de couleur (rougit, pâlit, verdit), sous les yeux et la bouche
+  if (opts.flush && opts.flush.c === 'blush' && opts.flush.k > 0.01) {   // 14/12 TOI : il rougit de plaisir = ombre rose-violet sous les deux yeux, pas toute la tête
+    const k = Math.min(1, opts.flush.k); g.save();
+    for (const sd of [-1, 1]) { const bx = H.cx + sd * rxH * 0.38, by = hc + ryH * 0.3, gr = g.createRadialGradient(bx, by, 1, bx, by, rxH * 0.32);
+      gr.addColorStop(0, `rgba(196,96,190,${0.8 * k})`); gr.addColorStop(1, 'rgba(196,96,190,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(bx, by, rxH * 0.34, ryH * 0.16, 0, 0, Math.PI * 2); g.fill(); }
+    g.restore(); }
+  else if (opts.flush && opts.flush.k > 0.01) {   // 13/12 la tête change de couleur (rougit, pâlit, verdit), sous les yeux et la bouche
     const FL = { red: [234, 76, 60], pink: [255, 120, 150], pale: [190, 210, 235], green: [150, 200, 110] }[opts.flush.c] || [236, 70, 70];
     g.save(); g.globalAlpha = Math.min(0.97, opts.flush.k); g.beginPath(); g.ellipse(H.cx, hc, rxH * 0.985, ryH * 0.985, 0, 0, Math.PI * 2);   // TOI « rouge tomate » : toute la tête
     const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},${0.55 + 0.4 * Math.min(1, opts.flush.k)})`); g.fillStyle = gr; g.fill(); g.restore(); }

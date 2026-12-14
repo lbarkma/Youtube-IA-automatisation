@@ -62,18 +62,18 @@ S = [
     # 4  gros plan hôtesse qui chuchote + bulle
     shot(4, chars=[HOST('talk', 'sly', xz=[0.1, 1.35], face_to=None, yaw_deg=150), HOST2('idle', 'sly', xz=[-0.08, 2.05], face_to='hostess')], cam_pos=[0.55, 1.5, 0.45], cam_look=[0.1, 1.55, 1.35], cam_fov=40, bubble=JA1, set_cull=0.9),
     # 5  bouteilles du chariot au premier plan, le héros derrière + même bulle
-    shot(5, chars=[HERO('clasp', 'smug'), MOM()], cam_pos=[0.05, 1.3, 1.35], cam_look=[1.3, 1.12, 0.0], cam_fov=44, bubble={**JA1, 'at': 0.0, 'anchor': [0.25, 0.32]}, trolley=True),
+    shot(5, chars=[HERO('clasp', 'smug'), MOM(), HOST('talk', 'sly', xz=[0.05, 0.45], face_to='hero')], focus=2, cam_pos=[0.25, 1.32, 1.6], cam_look=[1.0, 1.25, 0.0], cam_fov=50, set_cull=1.25, bubble={**JA1, 'at': 0.0}),   # 14/12 Bryan : la bulle visait le vide → l'hôtesse qui parle est dans le plan, au premier plan comme chez TOI
     # 6-7  il baisse les yeux sur son sweat bleu
-    shot(6, chars=[HERO('think', 'smug'), MOM()], cam_pos=[1.25, 1.15, 0.95], cam_look=[1.35, 1.05, 0.05], cam_fov=40),
-    shot(7, chars=[HERO('think', 'smile'), MOM()], cam_pos=[1.3, 1.12, 0.8], cam_look=[1.38, 1.02, 0.05], cam_fov=36, camera='zoom_in'),
+    shot(6, chars=[HERO('fid_strings', 'smug', flush=[[0.0, 'blush', 0.6], [0.3, 'blush', 1.0]]), MOM()], cam_pos=[1.25, 1.15, 0.95], cam_look=[1.35, 1.05, 0.05], cam_fov=40),
+    shot(7, chars=[HERO('fid_strings', 'smile', flush=[[0.0, 'blush', 0.6], [0.3, 'blush', 1.0]]), MOM()], cam_pos=[1.32, 1.15, 0.85], cam_look=[1.42, 1.1, 0.05], cam_fov=40, camera='zoom_in'),
     # 8  plan large de face : la rangée de passagers, l'hôtesse dans l'allée
     shot(8, framing='wide', chars=[HOST('idle', 'smile', xz=[0.0, 1.6], yaw_deg=-15)], cam_pos=[0.2, 1.15, 3.6], cam_look=[0.0, 0.95, -0.6], cam_fov=55, set_cull=1.7),
     # 9  les deux de face, il sourit en coin
-    shot(9, chars=[HERO('clasp', 'sly'), MOM()], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.16, 0.05], cam_fov=40, camera='zoom_in'),
+    shot(9, chars=[HERO('clasp', 'sly', flush=[[0.0, 'blush', 0.6], [0.3, 'blush', 1.0]]), MOM()], cam_pos=[1.12, 1.22, 1.05], cam_look=[1.2, 1.16, 0.05], cam_fov=40, camera='zoom_in'),
     # 10 l'hôtesse arrive à leur rangée avec le chariot
     shot(10, chars=[HOST('idle', 'smile', xz=[0.3, 0.35], face_to='hero'), MOM(), HERO()], focus=2, cam_pos=[1.75, 1.35, 1.25], cam_look=[0.8, 1.1, 0.1], cam_fov=50, set_cull=1.2),
     # 11 les deux, dossier au premier plan
-    shot(11, chars=[HERO('clasp', 'smug'), MOM()], cam_pos=[1.52, 1.2, 0.78], cam_look=[1.12, 1.1, 0.0], cam_fov=46, set_cull=1.0),
+    shot(11, chars=[HERO('clasp', 'smug', flush=[[0.0, 'blush', 0.6], [0.3, 'blush', 1.0]]), MOM()], cam_pos=[1.52, 1.2, 0.78], cam_look=[1.12, 1.1, 0.0], cam_fov=46, set_cull=1.0),
     # 12 il répond en japonais (bulle)
     shot(12, chars=[HERO('sit_talk', 'smug'), MOM(), HOST('idle', 'shock', xz=[0.0, 0.5], face_to='hero')], focus=0, cam_pos=[0.3, 1.38, 1.7], cam_look=[1.12, 1.22, 0.0], cam_fov=46, set_cull=1.6,
          bubble={'lang': 'ja', 'vo': 'ありがとう。お二人ともかわいいです。', 'vf': 'Merci. Vous aussi, toutes les deux.', 'at': 0.3}),
