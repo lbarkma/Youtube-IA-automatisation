@@ -212,7 +212,8 @@ function gesture(name, t, seed) {
   const k = 0.5 + 0.5 * Math.sin(t * 7);
   switch (name) {
     case 'talk': {   // gestes de la parole : change de geste toutes les ~1,6 s (main ouverte, montrer, mains sur les hanches…)
-      const seq = ['palm', 'chest', 'point', 'hips', 'palm', 'shrug', 'chin'], i = (gesture.beat != null ? Math.floor(gesture.beat / 2) + seed : Math.floor(t / 1.6 + seed)) % seq.length, n = seq[i];   // « pro » : nouveau geste tous les 2 mots
+      const seq = ['palm', 'chest', 'point', 'hips', 'palm', 'shrug', 'chin'], i = (gesture.beat != null ? Math.floor(gesture.beat / 2) + seed : Math.floor(t / 1.6 + seed)) % seq.length;
+      const n = gesture.noPoint && (seq[i] === 'point' || seq[i] === 'palm') ? (i % 2 ? 'shrug' : 'chest') : seq[i];   // 15/12 personne à montrer dans l'image : pas de doigt pointé vers le vide   // « pro » : nouveau geste tous les 2 mots
       const R = wob(G[n], t, 5, 0.035), L = n === 'open' || n === 'shrug' || n === 'hips' ? wob(G[n], t + 0.4, 5, 0.03) : null;
       return [L, R];
     }
@@ -415,13 +416,14 @@ export function pose2d(ch, action, t, opts = {}) {
   const P = ch.P = look(action, t, ch.seed); ch.t = t; ch.act = action;
   if (opts.beat) act(ch, action, P, opts.beat, opts.env || 0);
   const gname = ch.gesture || (action === 'sit_talk' ? 'talk' : action);
+  gesture.noPoint = !!ch.noPoint;
   if (opts.beat && opts.beat.i > 0) {   // « pro » : les bras glissent d'un geste au suivant (0,3 s) au lieu de sauter
     gesture.beat = opts.beat.i - 1; const A = gesture(gname, t, ch.seed);
     gesture.beat = opts.beat.i; const Bp = gesture(gname, t, ch.seed);
     const kb = easeInOut(clamp01(opts.beat.k / 0.3));
     P.arms = (A || Bp) ? [0, 1].map(j => { const a0 = (A && A[j]) || G.hang, b0 = (Bp && Bp[j]) || G.hang; return lerpA(a0, b0, kb); }) : null;
   } else { gesture.beat = opts.beat ? opts.beat.i : null; P.arms = gesture(gname, t, ch.seed); }
-  gesture.beat = null;
+  gesture.beat = null; gesture.noPoint = false;
   if (opts.beat && P.arms) P.arms = P.arms.map((g, j) => g && wob(g, t + j * 0.7 + ch.seed, 3.2, 0.03));   // « pro » : les mains ne sont jamais figées
   if (P.arms && gname !== 'wave') P.wave = undefined;
   // 11/12 visage vivant (TOI) : expression imposée par le plan (ou sa frise « faces »), transition douce, coups d'œil et sourcils qui bougent

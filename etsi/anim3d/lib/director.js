@@ -514,6 +514,7 @@ function cameraFor(B, t, u) {
 }
 
 // 14/12 familles de gestes pour le jeu automatique (debout / assis ; parole / écoute)
+const POINTY = new Set(['point', 'hand_out', 'point_at']);   // gestes DIRIGÉS vers quelqu'un
 const ACT_POOLS = { d_talk: ['talk', 'present', 'palms_low', 'point', 'shrug', 'talk', 'point_self', 'count'], d_listen: ['idle', 'hips', 'arms_crossed', 'clasp', 'fid_rub', 'fid_strings'],
   s_talk: ['sit_talk', 'talk', 'fid_tap', 'shrug', 'fid_chin'] };
 const ACT_FACE = new Set(['talk', 'sit_talk', 'point', 'shrug', 'fid_chin', 'fid_rub']);   // gestes où la main droite passe près du visage
@@ -570,6 +571,7 @@ function animate(B, t) {
     ch.flushNow = null; if (Array.isArray(ch.spec.flush)) { let prev = { c: 'none', k: 0 }, cur = null, at0 = 0;
       for (const [at, c, kk] of ch.spec.flush) if (tShot >= at) { prev = cur || prev; cur = { c, k: kk ?? 0.8 }; at0 = at; }
       if (cur) { const f = clamp((tShot - at0) / 0.6); ch.flushNow = cur.c === 'none' ? (prev.c !== 'none' ? { c: prev.c, k: prev.k * (1 - f) } : null) : { c: cur.c, k: cur.k * f + (prev.c === cur.c ? prev.k * (1 - f) : 0) }; } }
+    if (ch.noPoint && POINTY.has(action)) action = 'talk';   // 15/12 RÈGLE GÉNÉRALE : on ne montre jamais du doigt quelqu'un qui n'est pas dans l'image
     if (shot.framing === 'insert' && ch.held && !items.length && ['idle', 'talk', 'shrug', 'point'].includes(action)) action = 'phone';   // montrer l'objet tenu
     let p = ch.base.clone(); let yaw = ch.yaw;
     const W = info.small ? 1.2 : 3.2;
@@ -836,6 +838,10 @@ window.render = function (t) {
             const inB = (hy) => { const q = c.root.position.clone().add(new THREE.Vector3(0, hy * sc, 0)); if (q.clone().sub(camera.position).dot(fwd) < 0.05) return false; const n = q.project(camera); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; };
             if ((inB(0.3) || inB(0.85)) && (hc.y > 0.95 || Math.abs(hc.x) > 1.02)) built.cull.add(c); }
           if (fr === 'insert') continue;
+          if (fr !== 'over_shoulder' && built.focus && c.root.visible) {   // 15/12 RÈGLE GÉNÉRALE : jamais un visage à moitié caché derrière un autre perso (Mamie derrière le facteur)
+            const dC = headPos(c).distanceTo(camera.position), fto = built.focus.spec && built.focus.spec.face_to;
+            for (const o of [...built.chars, ...(built.extras || [])]) { if (o === c || o.pov || !o.root.visible || built.cull.has(o)) continue;
+              if (headPos(o).distanceTo(camera.position) < dC - 0.15 && headOverlap(o, c) > 0.3) { if (c.spec && c.spec.role === fto && o !== built.focus) built.cull.add(o); else built.cull.add(c); break; } } }
         if (built.focus && ['closeup', 'extreme', 'medium', 'over_shoulder', 'wide'].includes(fr)) {   // (y compris l'amorce d'un plan par-dessus l'épaule)   // 15/12 Bryan « plus aucun défaut » : jamais une tête coupée au bord du cadre ni une grosse tête floue
             const hp = headPos(c), dC = hp.distanceTo(camera.position), dF = headPos(built.focus).distanceTo(camera.position), nd = hp.clone().project(camera);
             const inF = nd.z < 1 && Math.abs(nd.x) < 2.2 && Math.abs(nd.y) < 2.2, cut = Math.abs(nd.x) > 0.6 || Math.abs(nd.y) > 0.7;
@@ -853,7 +859,13 @@ window.render = function (t) {
               if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } }
  } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
       animate(built, t); cameraFor(built, t, u); }
-    for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
+    for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); }
+    { const tm = (sh.start + sh.end) / 2; animate(built, tm); cameraFor(built, tm, 0.5); postCam();   // 15/12 geste dirigé (montrer du doigt, tendre la main) : sa cible doit être DANS l'image, sinon un geste neutre
+      const inFrame = o => o && o.root.visible && !built.cull.has(o) && !(o.spec && hide.includes(o.spec.role)) && (() => { const q = headPos(o).project(camera); return q.z < 1 && Math.abs(q.x) < 0.95 && Math.abs(q.y) < 0.95; })();
+      for (const c of built.chars) { const ft = c.spec && c.spec.face_to;   // sans cible désignée : il faut au moins un autre perso dans l'image (sinon il montre le vide)
+        const tg = ft ? [built.chars.find(x => x !== c && x.spec && x.spec.role === ft)] : built.chars.filter(x => x !== c && !x.pov);
+        c.noPoint = !tg.some(inFrame); c._armLast = c._armFrom = null; c._armKey = undefined; c._lastT = undefined; }   // pas de transition de bras héritée des essais de cadrage
+      animate(built, t); cameraFor(built, t, u); } }
   postCam();
   camera.updateMatrixWorld();
   if (!built.lastHide && built.focus && !built.focus.pov && !['insert', 'pov'].includes(built.shot.framing) && built.colHide) { built.lastHide = true;   // 15/12 dernier contrôle sur la caméra FINALE : un meuble devant le visage est retiré du plan

@@ -341,7 +341,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     free["show"] = explicit_show
             in_cut = None   # (décor, beats) du plan de coupe en cours
             for k, ((p0, p1, st), au) in enumerate(zip(parts, autos)):
-                pb = bt | {"start": round(p0, 3), "end": round(p1, 3)}
+                pb = bt | {"start": round(p0, 3), "end": round(p1, 3), "_txt": st}
                 if len(parts) > 1 and k > 0:
                     pb.pop("label", None)
                 if len(parts) > 1 and k < len(parts) - 1:   # le geste / la couleur du script vont sur la DERNIÈRE phrase (la chute), avant : voix off neutre

@@ -403,5 +403,23 @@ function bottleLabel(g, W, H, k, t, o) {
   g.restore();
   g.restore();
 }
-export const INSERTS2D = { bottle_label: bottleLabel, plane_side: planeSide, zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
+/** 15/12 RÈGLE GÉNÉRALE : un PETIT objet montré (bague, clé, pièce, badge…) = gros plan DESSINÉ de la main qui le tient, plein cadre.
+ *  Dans le décor 3D, tenu à bout de bras, il faisait quelques pixels (bague « invisible » du test talent). opts : name, sleeve, color, glow. */
+function handObj(g, W, H, k, t, o) {
+  const u = H / 1080, sleeve = o.sleeve || '#2f5fe0';
+  bokehBg(g, W, H, u, o.color || '#c8804a');
+  const z = 1 + 0.05 * sm(k); g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  const wrist = [W * 0.5 + Math.sin(t * 1.7) * 6 * u, H * 0.62 + Math.cos(t * 1.3) * 5 * u], elbow = [W * 0.72, H * 1.45];
+  const L0 = Math.hypot(wrist[0] - elbow[0], wrist[1] - elbow[1]), ox = wrist[0] + (wrist[0] - elbow[0]) / L0 * 150 * u, oy = wrist[1] + (wrist[1] - elbow[1]) / L0 * 150 * u;   // centre de l'objet tenu
+  if (o.glow !== false) {   // lueur derrière l'objet (il « vit » : bague qui chauffe, objet magique ou précieux)
+    const c = [ox, oy], r = (300 + 30 * Math.sin(t * 5)) * u, gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r);
+    gr.addColorStop(0, 'rgba(255,236,170,0.85)'); gr.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = gr; g.fillRect(c[0] - r, c[1] - r, 2 * r, 2 * r); }
+  arm(g, u * 1.7, wrist, elbow, sleeve, o.name || 'ring', true);
+  if (o.glow !== false) for (let i = 0; i < 9; i++) {   // étincelles
+    const a = i * 0.7 + t * 1.6, rr0 = (230 + 60 * Math.sin(t * 3 + i)) * u, x = ox + Math.cos(a) * rr0, y = oy + Math.sin(a) * rr0 * 0.7, s0 = (12 + 7 * Math.sin(t * 6 + i)) * u;
+    g.save(); g.translate(x, y); g.fillStyle = '#fff6c8'; g.beginPath(); for (let j = 0; j < 8; j++) { const rj = j % 2 ? s0 * 0.35 : s0 * 1.6, aj = j * Math.PI / 4; g.lineTo(Math.cos(aj) * rj, Math.sin(aj) * rj); } g.closePath(); g.fill(); g.restore(); }
+  g.restore();
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+}
+export const INSERTS2D = { hand_obj: handObj, bottle_label: bottleLabel, plane_side: planeSide, zip_coin: zipCoin, coin_desk: coinDesk, phone_chat: phoneChat, live: liveUI, schema, phone_photo: phonePhoto };
 export function drawInsert2d(g, W, H, name, k, t, opts = {}) { const f = INSERTS2D[name]; if (!f) return false; g.save(); f(g, W, H, k, t, opts); g.restore(); return true; }
