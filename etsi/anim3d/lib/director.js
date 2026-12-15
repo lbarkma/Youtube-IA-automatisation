@@ -600,7 +600,10 @@ function animate(B, t) {
     if (ch === B.focus && !ch.seated && !ch.spec.path && !ch.spec.reach && !ch.spec.still && !ch.lying && SPEC.acting !== false && ch.spec.face_to && dur >= 2.0
         && !['wide', 'insert', 'pov', 'extreme'].includes(shot.framing)) {
       const ft = chars.find(o => o !== ch && o.spec.role === ch.spec.face_to), h = Math.abs(Math.sin((ch.seed || 0) * 17.3 + shot.start * 3.1)) * 1e4 % 1;
-      if (ft && ch.spec.step !== false && (h < 0.6 || ch.spec.step)) { const fp = ft.base, dx = fp.x - p.x, dz = fp.z - p.z, dl = Math.hypot(dx, dz), st = Math.min(0.25, dl - 0.8);
+      if (ft && !ch.noPoint && ch.spec.step !== false && (h < 0.6 || ch.spec.step)) {   // 15/12 jamais un pas vers quelqu'un qui n'est pas dans l'image (le héros glissait devant le visage de Mamie)
+        const fp = ft.base, dx = fp.x - p.x, dz = fp.z - p.z, dl = Math.hypot(dx, dz); let st = Math.min(0.25, dl - 0.8);
+        { const nx = p.x + dx / dl * st, nz = p.z + dz / dl * st, cx = nx - camera.position.x, cz = nz - camera.position.z, cl = Math.hypot(cx, cz) || 1;   // 15/12 vu de la caméra, le pas ne colle JAMAIS sa tête à celle de l'autre (Mamie derrière le héros)
+          if (Math.abs((fp.x - nx) * cz / cl - (fp.z - nz) * cx / cl) < 0.62 * Math.max(ch.scale || 1, ft.scale || 1)) st = 0; }
         if (st > 0.05) { const t0 = dur * (0.25 + 0.3 * h), q = clamp((tShot - t0) / 0.55), e = q * q * (3 - 2 * q);
           p.x += dx / dl * st * e; p.z += dz / dl * st * e; if (q > 0 && q < 1) action = 'walk'; } } }
     const frozen = shot.mood === 'frozen' && ch.spec.role !== 'hero' && !ch.spec.moving;   // temps figé : les autres restent en suspens
@@ -682,6 +685,11 @@ function SETTLE_CAND(R) {   // places autour du point voulu, de la plus proche �
 function headTop(c) {   // 15/12 haut du crâne RÉEL (dessin 2D : cheveux, chignon, casquette), sinon estimation
   if (c.head2d && c.card) { c.card.updateWorldMatrix(true, false); return c.card.localToWorld(new THREE.Vector3(c.head2d.x, c.head2d.y + c.head2d.r * 1.45, 0)); }
   return headPos(c).add(new THREE.Vector3(0, 0.36 * (c.scale || 1), 0)); }
+function headsTouch(c, f) {   // 15/12 deux têtes qui se touchent À L'ÉCRAN (même si l'une est loin derrière) : collées = illisible
+  const t = Math.tan(camera.fov * Math.PI / 360), A = camera.aspect || 16 / 9, pf = headPos(f), pc = headPos(c), nf = pf.clone().project(camera), nc = pc.clone().project(camera);
+  if (nf.z > 1 || nc.z > 1) return false;
+  const rf = 0.28 * (f.scale || 1) / (pf.distanceTo(camera.position) * t), rc = 0.28 * (c.scale || 1) / (pc.distanceTo(camera.position) * t);   // rayon réel d une tête TOI ≈ 0,28 m
+  return Math.hypot((nc.x - nf.x) * A, nc.y - nf.y) < (rf + rc) * 1.05; }
 function headOverlap(c, f) {   // part du visage de f cachée à l'écran par la tête / le haut du corps de c (0 = rien, 1 = tout)
   const t = Math.tan(camera.fov * Math.PI / 360), A = camera.aspect || 16 / 9, pf = headPos(f), pc = headPos(c);
   const nf = pf.clone().project(camera), rf = 0.2 * (f.scale || 1) / (pf.distanceTo(camera.position) * t);
@@ -849,7 +857,7 @@ window.render = function (t) {
             if (inF && (['closeup', 'extreme', 'medium', 'wide'].includes(fr) || fr === 'over_shoulder' && !(c.spec && built.focus.spec && c.spec.role === built.focus.spec.face_to)) && (c.scale || 1) / dC > (fr === 'wide' ? 1.8 : 1.1) * (built.focus.scale || 1) / dF && !(Math.abs(nd.x) > 1.05 || Math.abs(nd.y) > 1.05)) built.cull.add(c);   // 15/12 banc : jamais une tête PLUS GROSSE que celle du sujet dans un plan serré (voisin de table en amorce)
             if (inF && !c.spec?.back && fr !== 'over_shoulder' && Math.abs(nd.x) < 1.0 && nd.y < 1.0 && headTop(c).project(camera).y > 0.98) built.cull.add(c);   // 15/12 un autre perso au crâne coupé par le haut du cadre : hors du plan
             const touch = /give|take|hand|hug|bise|five|elbow|shake|kiss|reach|pass/.test(String((c.spec && c.spec.action) || '') + String((built.focus.spec && built.focus.spec.action) || ''));   // geste à deux : ils se touchent exprès
-            if (inF && !touch && (fr === 'wide' ? dC < dF + 0.3 && headOverlap(c, built.focus) > 0.15 : dC < dF + 1.0 && headOverlap(c, built.focus) > 0.02)) built.cull.add(c); }   // 15/12 deux têtes qui se touchent / se cachent dans un plan serré : jamais (l'autre sort du plan)   // 15/12 sa tête (ou son corps, plus près) MASQUE celle du sujet : jamais
+            if (inF && !touch && (fr === 'wide' ? dC < dF + 0.3 && headOverlap(c, built.focus) > 0.15 : dC < dF + 3.0 && (headOverlap(c, built.focus) > 0.02 || headsTouch(c, built.focus)))) built.cull.add(c); }   // 15/12 deux têtes qui se touchent / se cachent dans un plan serré : jamais (l'autre sort du plan)   // 15/12 sa tête (ou son corps, plus près) MASQUE celle du sujet : jamais
           if (!(c.spec && (c.spec._cast || c.spec.extra))) continue;
           const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c);
           if (built.focus && fr !== 'wide' && fr !== 'over_shoulder') {   // 12/12 mise en scène auto : un perso de décor ENTRE la caméra et le sujet est écarté (jamais un dos plein cadre)

@@ -358,7 +358,7 @@ class Stage:
             dz = -dz   # en face, de l'autre côté de la table
         if not self.seated.get(on):
             ty = 0.76 if self.set_key in self.DESK else 0.01   # 14/12 debout sans table dans ce lieu : l'objet tombe / se renverse PAR TERRE (il flottait à 76 cm)
-            if show["act"] in ("flip", "burn"):
+            if show["act"] in ("flip", "burn", "chop"):
                 ty = 0.9   # 14/12 poêle / casserole : à hauteur du plan de travail ou du feu, jamais par terre
         px, pz = round(x + (0.08 if dz > 0 else -0.08) + (0.2 if show["act"] == "spill" else 0), 3), round(z + dz, 3)
         if self.set_key == "cafeteria_real":
@@ -370,7 +370,7 @@ class Stage:
         pr = {"kind": "act_" + show["act"], "pos": [px, ty, pz], "color": show.get("color"), "overflow": show.get("overflow", True),
               "sleeve": show.get("sleeve") or role.get("color") or "#2f5fe0", "name": show.get("name"), "at": show.get("at", 0.15)}
         pr = {k: v for k, v in pr.items() if v is not None}
-        if show["act"] in ("flip", "burn"):   # 14/12 crêpe qui saute (monte de 55 cm) / casserole qui fume : vue de 3/4 assez large pour TOUT voir
+        if show["act"] in ("flip", "burn", "chop"):   # 14/12 crêpe qui saute (monte de 55 cm) / casserole qui fume : vue de 3/4 assez large pour TOUT voir
             sl = self.G.get("slots") or {}
             spot = next(((k, sl[k]) for k in ("stove", "counter", "counter_b", "pass", "table") if k in sl), None)
             if spot:   # posé SUR le feu / le comptoir / la table du décor (jamais en l'air à côté d'une table)
@@ -380,8 +380,10 @@ class Stage:
                 L = math.hypot(cx - px, cz - pz) or 1.0; ux, uz = (cx - px) / L, (cz - pz) / L
             else:
                 ux, uz = 0.3, sg * 0.95; L = math.hypot(ux, uz); ux, uz = ux / L, uz / L
-            up = 0.24 if show["act"] == "flip" else 0.3
-            dd = 1.2 if show["act"] == "flip" else 1.05
+            up = {"flip": 0.24, "chop": 0.12}.get(show["act"], 0.3)
+            dd = {"flip": 1.2, "chop": 0.72}.get(show["act"], 1.05)
+            if show["act"] == "chop":   # le bras qui coupe arrive de CÔTÉ (jamais vers l'objectif : la manche cachait tout)
+                pr["rotY"] = round(math.atan2(ux, uz) + math.pi * 1.22, 3)   # 3/4 : bras vers le fond sur le côté, oignon vu de biais
             self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.2, hide=list(self.pos),   # les persos ne bouchent JAMAIS l'objet (corps sans tête derrière la poêle)
                      cam_pos=[round(px + ux * dd + uz * 0.25, 3), round(ty + up + 0.2, 3), round(pz + uz * dd - ux * 0.25, 3)],
                      cam_look=[px, round(ty + up, 3), pz], cam_fov=48, near_cull=0.25)
