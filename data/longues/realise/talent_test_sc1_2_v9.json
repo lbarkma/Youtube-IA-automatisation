@@ -322,7 +322,7 @@
     },
     {
      "who": "hero",
-     "text": "Mamie, c'est quoi cette bague ? Je répète tout ce que dit le facteur.",
+     "text": "Mamie, c'est quoi cette bague ? Sa phrase, elle sort toute seule !",
      "show": "ring",
      "do": "point",
      "expr": "nervous",
@@ -470,7 +470,7 @@
     },
     {
      "who": "narr",
-     "text": "Un oignon en quatre secondes. Six poêles en l'air. Les crevettes retombent dans l'ordre.",
+     "text": "Marco s'éloigne une seconde. Tes mains filent toutes seules au fourneau. Un oignon en quatre secondes. Six poêles en l'air. Les crevettes retombent dans l'ordre.",
      "on": "hero",
      "show": {
       "act": "flip"
