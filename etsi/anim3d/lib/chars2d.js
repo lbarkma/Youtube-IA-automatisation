@@ -486,7 +486,7 @@ export function draw2d(ch, camera, tint) {
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return; }
   if (LOOK_TOI) {
     const white = ch.spec && (ch.spec.white ?? ((window.SPEC || {}).real || (window.SPEC || {}).all_white || ['hero', 'toi', 'you'].includes(ch.role)));   // 11/12 TOI : têtes blanches pour TOUS
-    const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying && !(ch.spec && ch.spec.face_to && P.mode === 'sit');   // 14/12 assis qui parle à son voisin : jamais de dos, 3/4 vers lui   // spec.back : forcer la vue de dos (se retourne vers le tableau)
+    const back = ch.spec && typeof ch.spec.back === 'boolean' ? ch.spec.back : Math.abs(rel) > 2.0 && !ch.lying && !ch.noBack && !(ch.spec && ch.spec.face_to && P.mode === 'sit');   // 15/12 celui que le plan filme (le sujet) n'est jamais vu de dos   // 14/12 assis qui parle à son voisin : jamais de dos, 3/4 vers lui   // spec.back : forcer la vue de dos (se retourne vers le tableau)
     let turn = ch.spec && Array.isArray(ch.spec.turn) ? keyAt(ch.spec.turn, ch.tShot ?? 0) : ch.spec && typeof ch.spec.turn === 'number' ? ch.spec.turn : Math.max(-1, Math.min(1, Math.sin(rel) * 1.25 * (back ? -1 : 1)));   // 11/12 rotation de tête continue
     // 14/12 TOI : la tête TOURNE pendant le plan (regarde l'autre, revient vers nous, insiste) au lieu de rester fixe.
     // Sans "turn" imposé : toutes les ~1,6 s un nouveau regard (×1 / ×0,3 vers nous / ×1,35), atteint en 0,25 s.

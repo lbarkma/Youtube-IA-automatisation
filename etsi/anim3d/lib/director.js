@@ -34,6 +34,7 @@ const SHADOW_MAT = (() => { const c = document.createElement('canvas'); c.width 
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c);
   const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }); m.userData.outlineParameters = { visible: false }; return m; })();
 const camera = new THREE.PerspectiveCamera(40, RW / RH, 0.03, 200);
+for (const k of ['intersectObjects', 'intersectObject']) { const f = THREE.Raycaster.prototype[k]; THREE.Raycaster.prototype[k] = function (...a) { if (!this.camera) this.camera = camera; return f.apply(this, a); }; }   // 15/12 banc : décors de nuit (sprites) → tout rayon du moteur connaît la caméra
 const scene = new THREE.Scene();
 window.__scene = scene;   // debug (aperçus)
 const hemi = new THREE.HemisphereLight('#dfe8ff', '#4a4560', 1.0); scene.add(hemi);
@@ -243,8 +244,69 @@ function buildShot(shot) {
       if (!best) return; e.yaw = Math.max(-0.8, Math.min(0.8, 0.6 * Math.atan2(best.base.x - e.base.x, best.base.z - e.base.z)));   // jamais de dos e.root.rotation.y = e.yaw;
       if (e.action === 'idle') e.action = i % 2 ? 'talk' : 'laugh'; });
   }
-  const acts = [];
-  for (const pr of shot.props3d || []) {   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
+  if (group && info.room && !info.outdoor) {   // 15/12 v6 : tête de Marco DANS la hotte → un perso debout n'est jamais dans ni sous un meuble : on l'avance vers la pièce
+    scene.updateMatrixWorld(true); const up = new THREE.Vector3(0, 1, 0), rc = new THREE.Raycaster();
+    const hits = (x, z, y1, y2, pts) => pts.some(([ox, oz]) => { rc.set(new THREE.Vector3(x + ox, y1, z + oz), up); rc.far = y2 - y1; return rc.intersectObject(group, true).some(h => h.object.isMesh && h.point.y < y2 && h.object.visible !== false && !(h.object.material && h.object.material.side === THREE.BackSide)); });
+    const RB = [[0, 0], [0.18, 0], [-0.18, 0], [0, 0.18], [0, -0.18]], RH = [[0, 0], [0.32, 0], [-0.32, 0], [0, 0.32], [0, -0.32], [0.23, 0.23], [-0.23, 0.23], [0.23, -0.23], [-0.23, -0.23]];
+    const over = (x, z, top) => hits(x, z, 0.08, 1.25, RB) || hits(x, z, 1.25, top, RH);   // 15/12 ni le corps DANS un meuble (comptoir, table), ni la tête sous une hotte / étagère
+    const sides = new Map(); group.traverse(o => { if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.side === THREE.FrontSide) { sides.set(o.material, o.material.side); o.material.side = THREE.DoubleSide; } });   // un rayon qui part DE L'INTÉRIEUR d'un meuble le touche aussi
+    chars.forEach((c, i) => { if (c.seated || isLying(c.action || (c.spec && c.spec.action)) || (c.base.y || 0) > 0.05) return; const top = Math.min(2.6, 1.85 * (c.scale || 1));   // haut du crâne (jamais le plafond)
+      if (!over(c.base.x, c.base.z, top)) return;
+      const cand = []; for (let gx = -1.2; gx <= 1.2001; gx += 0.1) for (let gz = -1.2; gz <= 1.2001; gz += 0.1) { const d = Math.hypot(gx, gz); if (d > 0.05 && d <= 1.2001) cand.push([d - 0.15 * ((-c.base.x * gx - c.base.z * gz) / (Math.hypot(c.base.x, c.base.z) || 1)) / Math.max(d, 1e-3), gx, gz]); }   // la place libre la plus proche, dans TOUTES les directions (un peu plus volontiers vers la pièce)
+      cand.sort((a, b) => a[0] - b[0]); let moved = false;
+      for (const [, gx, gz] of cand) { const x = c.base.x + gx, z = c.base.z + gz; if (!over(x, z, top)) { moved = true; const dx = x - c.base.x, dz = z - c.base.z; c.base.set(x, c.base.y, z);
+        if (c.root) { c.root.position.x += dx; c.root.position.z += dz; }
+        if ((shot.focus ?? 0) === i && shot.framing !== 'insert') for (const k2 of ['cam_pos', 'cam_look']) if (shot[k2]) shot[k2] = [shot[k2][0] + dx, shot[k2][1], shot[k2][2] + dz];   // la caméra suit le sujet
+        break; } }
+      if (!moved) console.warn('DEFAUT', shot.start, 'perso dans un meuble sans place libre', c.spec && c.spec.role); });
+    sides.forEach((v, m) => { m.side = v; }); }
+  const acts = [], settleHide = new Set();
+  const settle = (pr, obj) => {   // 15/12 Bryan : « ce ne doit pas être seulement les casseroles… des règles qui marchent en toute circonstance ».
+    // RÈGLE GÉNÉRALE : tout objet posé par le moteur (objet d'un plan, objet montré, objet qui joue, objet tombé) repose sur une VRAIE surface LIBRE :
+    // plan de travail, table, plaque, étagère basse… ou le sol. Jamais en l'air, jamais dans un meuble, jamais sur un autre objet, jamais au bord.
+    // Sa taille réelle (boîte englobante) fixe la place qu'il lui faut ; les petits objets du décor qui gênent sont rangés pour ce plan seulement.
+    if (!pr || pr.float || pr.owner || pr._settled || !group || !Array.isArray(pr.pos)) return; pr._settled = true;
+    scene.updateMatrixWorld(true); const skipS = new Set(); for (const c of [...chars, ...extras]) c.root && c.root.traverse(o => skipS.add(o)); if (obj) obj.traverse(o => skipS.add(o));
+    const [x0, y0, z0] = pr.pos, kind = String(pr.kind || ''), isAct = kind.startsWith('act_'), ground = y0 < 0.25 && !isAct;   // un objet qui JOUE (verser, renverser, brûler) cherche d'abord une table, même si on l'a demandé par terre
+    let off = 0, rad = 0.16, hgt = 0.2;   // off : du bas de l'objet à son origine ; rad : rayon de la place qu'il occupe ; hgt : sa hauteur
+    if (obj) { obj.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(obj), sz = bb.getSize(new THREE.Vector3()); if (isFinite(bb.min.y)) { off = obj.position.y - bb.min.y; rad = Math.min(0.32, Math.max(0.04, Math.max(sz.x, sz.z) / 2 + 0.02)); hgt = sz.y; } }
+    else rad = { act_flip: 0.22, act_burn: 0.22, act_spill: 0.26, act_pour: 0.12, act_fall: 0.12, act_ring: 0.1, act_bottle: 0.1 }[kind] ?? 0.16;
+    // place libre AU-DESSUS : rien (étagère, plateau d'un bureau, hotte) à moins de cette hauteur ; la crêpe monte de 55 cm, la fumée de 40
+    const CLR = isAct ? ({ act_flip: 0.75, act_burn: 0.5, act_spill: 0.25, act_pour: 0.45, act_fall: 0.3, act_ring: 0.15, act_bottle: 0.4 }[kind] ?? 0.4) : Math.min(0.6, hgt + 0.12);
+    const sides = new Map(); scene.traverse(o => { if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.side === THREE.FrontSide && !skipS.has(o)) { sides.set(o.material, o.material.side); o.material.side = THREE.DoubleSide; } });   // un plateau vu de dessous compte aussi
+    const rc = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), up = new THREE.Vector3(0, 1, 0), small = (o) => o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) < 0.25;
+    const solid = (h) => h.object.isMesh && h.object.visible !== false && !skipS.has(h.object) && !(h.object.material && h.object.material.side === THREE.BackSide);
+    let from = y0 + 0.35, clr = CLR;
+    const top = (x, z, ign, hit) => { rc.set(new THREE.Vector3(x, from, z), down); rc.far = from + 0.2;   // la 1re surface HORIZONTALE vue d'en haut (normale vers le haut ou le bas : décors en miroir)
+      const h = rc.intersectObjects(scene.children, true).find(h => solid(h) && h.face && Math.abs(h.face.normal.clone().transformDirection(h.object.matrixWorld).y) > 0.5 && !(ign && small(h.object) && (hit && hit.add(h.object), true)));
+      return h ? h.point.y : -9; };
+    const above = (x, z, yy, ign, hit) => { rc.set(new THREE.Vector3(x, yy + 0.01, z), up); rc.far = clr; return rc.intersectObjects(scene.children, true).some(h => solid(h) && !(ign && small(h.object) && (hit && hit.add(h.object), true))); };
+    const RING = []; for (const f of [0.35, 0.7, 1]) for (let k = 0; k < 12; k++) RING.push([Math.cos(k / 12 * Math.PI * 2) * rad * f, Math.sin(k / 12 * Math.PI * 2) * rad * f]);
+    if (kind === 'act_flip') for (const dx of [0.34, 0.42, 0.5]) for (const dz of [-0.06, 0, 0.06]) RING.push([dx, dz]);   // le manche et la main
+    if (kind === 'act_burn') for (const dx of [0.2, 0.28]) RING.push([dx, 0]);
+    const UPS = [[0, 0], ...RING.slice(24).filter((_, k) => k % 3 === 0)];
+    const ARM = kind === 'act_flip' ? [0.6, 0.72, 0.84, 0.96].flatMap(dx => [[dx, -0.07], [dx, 0.07]]) : [];   // le bras qui sort du cadre : rien au travers
+    const flat = (x, z, yy, ign, hit) => RING.every(([dx, dz]) => Math.abs(top(x + dx, z + dz, ign, hit) - yy) < 0.012) && ARM.every(([dx, dz]) => top(x + dx, z + dz, ign, hit) - yy < 0.06)
+      && UPS.every(([dx, dz]) => !above(x + dx, z + dz, yy, ign, hit));
+    const ok = (yy, lo, hi) => yy > lo && yy < hi;
+    // ordre de recherche : à la hauteur voulue ; puis une surface à hauteur de TABLE (plan de travail, bureau, comptoir), même un peu plus loin ;
+    // puis (petit objet seulement, jamais une casserole) une surface basse (chaise, lit, banc) ; enfin le sol, à ciel ouvert (jamais sous une table).
+    const held = kind === 'act_flip' || kind === 'act_pour';   // poêle / bouteille TENUE par une main : sans table à portée, elle reste dans la main (jamais par terre)
+    const bands = ground ? [[-0.05, 0.12, 0.3, 1.2, 1.2]] : [...(y0 >= 0.25 ? [[y0 - 0.12, y0 + 0.12, y0 + 0.35, 1.2, CLR]] : []), [0.62, 1.25, 1.3, 2.5, CLR], ...(isAct ? [] : [[0.33, 0.62, 0.68, 1.2, CLR]]), ...(held ? [] : [[-0.05, 0.12, 0.3, 1.2, 1.2]])];
+    let best = null;
+    try {
+      if (ground || y0 >= 0.25) { const [lo, hi, f, , c] = bands[0]; from = f; clr = c; const y1 = top(x0, z0); if (ok(y1, lo, hi) && Math.abs(y1 - (y0 - off)) < 0.06 && flat(x0, z0, y1)) { pr.pos = [x0, y1 + off + 0.002, z0]; return; } }   // déjà bien posé : on ne touche à rien
+      for (const [lo, hi, f, R, c] of bands) { from = f; clr = c; const cand = SETTLE_CAND(R);
+        for (const [, gx, gz] of cand) { const x = x0 + gx, z = z0 + gz, yy = top(x, z); if (ok(yy, lo, hi) && flat(x, z, yy)) { best = [x, yy, z]; break; } }
+        if (!best) for (const [d, gx, gz] of cand) { if (d > Math.min(R, 1.6)) break; const x = x0 + gx, z = z0 + gz, yy = top(x, z, true); if (ok(yy, lo, hi) && flat(x, z, yy, true)) { const hit = new Set(); top(x, z, true, hit); flat(x, z, yy, true, hit); hit.forEach(o => settleHide.add(o)); best = [x, yy, z]; break; } }   // encombré : on range les petits objets
+        if (best) break; }
+    } finally { sides.forEach((v, m) => { m.side = v; }); }
+    if (!best) { if (!held) console.warn('DEFAUT', shot.start, 'objet sans surface libre', kind); return; }
+    const d = [best[0] - x0, best[1] + off + 0.002 - y0, best[2] - z0]; pr.pos = [best[0], best[1] + off + 0.002, best[2]];
+    if (shot.framing === 'insert' && !pr._noCam) for (const k of ['cam_pos', 'cam_look']) if (shot[k]) shot[k] = shot[k].map((v, i) => v + d[i]);   // la caméra de l'insert suit l'objet
+  };
+  for (const pr of shot.props3d || []) {
+    if (String(pr.kind || '').startsWith('act_')) settle(pr);   // 12/12 objets 3D posés pour un plan (TOI : trousse en vraie 3D dans les gros plans de mains)
     let m = null;
     if (pr.owner) { const oc = chars.find(c => c.spec.role === pr.owner); if (oc) { oc.armOff = [pr.arm === 'left', pr.arm !== 'left']; if (pr.mirror === undefined) { const cp = shot.cam_pos ? new THREE.Vector3(...shot.cam_pos) : new THREE.Vector3(0, 1.4, 5), cl = shot.cam_look ? new THREE.Vector3(...shot.cam_look) : new THREE.Vector3(0, 1, 0); const right = cl.sub(cp).cross(new THREE.Vector3(0, 1, 0)).normalize(); pr.mirror = oc.base.clone().sub(new THREE.Vector3(...pr.pos)).dot(right) < 0; } } }   // bras qui part du côté où est le perso   // 14/12 la main de l'objet est celle d'un perso du plan : on cache son bras dessiné (pas de 3e bras)
     if (String(pr.kind || '').startsWith('act_')) { const a = buildAct(pr, makeProp); if (a) { a.userData.real = true; scene.add(a); objects.push(a); acts.push(a); } continue; }   // 13/12 objets qui jouent (verser, renverser, tomber, vibrer)
@@ -254,8 +316,14 @@ function buildShot(shot) {
     else if (pr.kind === 'box') m = new THREE.Mesh(new THREE.BoxGeometry(...(pr.size || [0.2, 0.03, 0.28])), new THREE.MeshStandardMaterial({ color: pr.color || '#c8402e', roughness: 0.7 }));
     else if (pr.kind === 'cup') m = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.1, 20), new THREE.MeshStandardMaterial({ color: pr.color || '#d8dce6', roughness: 0.4, metalness: 0.3 }));
     else if (pr.kind) { m = makeProp(pr.kind); if (m.userData.missing) { missing.add('objet:' + pr.kind); m = null; } else if (pr.scale) m.scale.setScalar(pr.scale); }   // 14/12 n'importe quel objet de la bibliothèque (gros plan « show »)
-    if (!m) continue; m.position.set(...pr.pos); if (pr.rotY) m.rotation.y = pr.rotY; m.castShadow = m.receiveShadow = true; m.userData.real = true; scene.add(m); objects.push(m); }
-  built = { shot, chars, items, objects, info, focus, setGroup: group, extras, acts };
+    if (!m) continue; m.position.set(...pr.pos); if (pr.rotY) m.rotation.y = pr.rotY; settle(pr, m); m.position.set(...pr.pos); if (pr.rotY) m.rotation.y = pr.rotY; m.castShadow = m.receiveShadow = true; m.userData.real = true; scene.add(m); objects.push(m); }
+  const MOVING = new Set(['hand', 'wall', 'above_head', 'float', 'pop', 'big', 'rise', 'fall', 'orbit', 'fly_across', 'fly_across_left', 'drive_across']);
+  for (const p of items) { if (MOVING.has(p.userData.place) || p.parent !== scene) continue;   // objets du plan posés (table, bureau, sol) : même règle
+    const q = { pos: [p.position.x, p.position.y, p.position.z], kind: 'item', _noCam: true }; settle(q, p); p.position.set(...q.pos); p.userData.base = p.position.clone(); }
+  let insT = null; { const p0 = (shot.props3d || []).find(p => Array.isArray(p.pos) && !p.owner) || (shot.props3d || [])[0];   // 15/12 ce que l'insert doit montrer
+    if (p0 && Array.isArray(p0.pos)) insT = new THREE.Vector3(p0.pos[0], p0.pos[1] + (p0.kind === 'act_flip' ? 0.12 : 0.05), p0.pos[2]);
+    else if (items[0]) insT = new THREE.Box3().setFromObject(items[0]).getCenter(new THREE.Vector3()); }
+  built = { shot, chars, items, objects, info, focus, setGroup: group, extras, acts, settleHide, insT };
   return built;
 }
 
@@ -602,6 +670,68 @@ function applyMood(B, t) {
   renderer.domElement.style.filter = m.filter || '';
 }
 
+const SETTLE_CACHE = {};
+function SETTLE_CAND(R) {   // places autour du point voulu, de la plus proche à la plus lointaine (pas de 5 cm jusqu'à 1,2 m, puis 10 cm)
+  if (SETTLE_CACHE[R]) return SETTLE_CACHE[R]; const out = [];
+  for (let gx = -R; gx <= R + 1e-4; gx += 0.05) for (let gz = -R; gz <= R + 1e-4; gz += 0.05) { const d = Math.hypot(gx, gz); if (d > R + 1e-4) continue;
+    if (d > 1.2 && (Math.round(gx / 0.05) % 2 || Math.round(gz / 0.05) % 2)) continue; out.push([d, gx, gz]); }
+  out.sort((a, b) => a[0] - b[0]); return (SETTLE_CACHE[R] = out); }
+
+function headTop(c) {   // 15/12 haut du crâne RÉEL (dessin 2D : cheveux, chignon, casquette), sinon estimation
+  if (c.head2d && c.card) { c.card.updateWorldMatrix(true, false); return c.card.localToWorld(new THREE.Vector3(c.head2d.x, c.head2d.y + c.head2d.r * 1.45, 0)); }
+  return headPos(c).add(new THREE.Vector3(0, 0.36 * (c.scale || 1), 0)); }
+function headOverlap(c, f) {   // part du visage de f cachée à l'écran par la tête / le haut du corps de c (0 = rien, 1 = tout)
+  const t = Math.tan(camera.fov * Math.PI / 360), A = camera.aspect || 16 / 9, pf = headPos(f), pc = headPos(c);
+  const nf = pf.clone().project(camera), rf = 0.2 * (f.scale || 1) / (pf.distanceTo(camera.position) * t);
+  let worst = 0; for (const [dy, rr] of [[0, 0.22], [-0.45, 0.26], [-0.8, 0.28]]) { const q = pc.clone().add(new THREE.Vector3(0, dy * (c.scale || 1), 0)), nq = q.clone().project(camera); if (nq.z > 1) continue;
+    const rq = rr * (c.scale || 1) / (q.distanceTo(camera.position) * t), d = Math.hypot((nq.x - nf.x) * A, nq.y - nf.y);
+    worst = Math.max(worst, Math.min(1, Math.max(0, (rf + rq - d) / (2 * rf)))); }
+  return worst; }
+
+function postCam() { camera.updateMatrixWorld(); postCam0(); camera.updateMatrixWorld(); }
+function postCam0() {   // 15/12 toutes les règles qui CORRIGENT la caméra (secours, recul, cadre minimal, bord, crâne, plan large) : aussi appelées pendant le tri des persos, pour juger sur l'image FINALE
+  if (built.insRot && built.insT) { const T = built.insT, R = built.insRot, fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);   // insert : caméra tournée autour de l'objet (règle « l'insert voit son objet »)
+    const L = camera.position.clone().add(fwd.multiplyScalar(camera.position.distanceTo(T))), rot = (p) => { const v = p.clone().sub(T).applyAxisAngle(new THREE.Vector3(0, 1, 0), R.a); v.x *= R.k; v.z *= R.k; return T.clone().add(v); };
+    const P = rot(camera.position); P.y += R.dy; const Lr = rot(L); camera.position.copy(P); camera.lookAt(Lr); }
+  if (built.colAlt) { camera.position.copy(built.colAlt.pos); camera.lookAt(built.colAlt.look); }   // 14/12 caméra jamais dans un meuble (appliqué après tous les calculs de caméra)
+  else if (built.colPull && built.focus) { const hp = headPos(built.focus), Dn = camera.position.distanceTo(hp), fr = built.shot.framing, minD = fr === 'extreme' ? 0.8 : fr === 'closeup' ? 1.05 : 1.3;
+    const f = Math.min(built.colPull, 1 - minD / Math.max(Dn, 1e-3)); if (f > 0) camera.position.lerp(hp, f); }   // jamais plus près que le cadrage voulu (v4 : visage géant à 12 s)
+  if (built.focus && !built.focus.pov) {   // 15/12 v6 13 s (visage qui remplit l'écran) : un gros plan montre TOUJOURS la tête entière + le haut des épaules
+    const fr = built.shot.framing, Hmin = { extreme: 0.8, closeup: 1.25, medium: 1.8, over_shoulder: 1.6, wide: 2.6 }[fr];
+    if (Hmin) { const Dn = camera.position.distanceTo(headPos(built.focus)) * (built.focus.scale && built.focus.scale > 1 ? 1 / built.focus.scale ** 0.0 : 1), Hn = 2 * Dn * Math.tan(camera.fov * Math.PI / 360);
+      if (Hn < Hmin) { const need = 2 * Math.atan(Hmin / (2 * Dn)) * 180 / Math.PI, cap = fr === 'wide' ? 72 : 62; camera.fov = Math.min(cap, need); camera.updateProjectionMatrix();
+        if (need > cap) {   // même grand angle, trop près (caméra contre un meuble) : on RECULE la caméra si la place derrière est libre
+          const hp = headPos(built.focus), back = camera.position.clone().sub(hp).normalize(), want = Hmin / (2 * Math.tan(cap * Math.PI / 360)) - Dn, rb = new THREE.Raycaster(camera.position.clone(), back, 0, want + 0.3);
+          const sk = new Set(); for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => sk.add(o));
+          const h = rb.intersectObjects(scene.children, true).find(h => h.object.isMesh && h.object.visible !== false && !sk.has(h.object));
+          const go = Math.max(0, Math.min(want, h ? h.distance - 0.3 : want)); if (go > 0.02) camera.position.addScaledVector(back, go);
+          if (2 * camera.position.distanceTo(hp) * Math.tan(cap * Math.PI / 360) < Hmin * 0.95) {   // pas la place derrière : on cherche une autre place autour du sujet, à la bonne distance, vue dégagée
+            const fov = 50, D = Hmin / (2 * Math.tan(fov * Math.PI / 360)), v0 = camera.position.clone().sub(hp); v0.y = 0; v0.normalize(); const rq = new THREE.Raycaster();
+            for (const deg of [0, 20, -20, 40, -40, 60, -60, 80, -80]) { const v = v0.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), deg * Math.PI / 180), P = hp.clone().addScaledVector(v, D); P.y = hp.y + (fr === 'wide' ? 0.3 : 0.02);
+              const clear = [0, -0.6].every(oy => { const f = hp.clone(); f.y += oy; const dir = P.clone().sub(f), L = dir.length(); rq.set(f, dir.normalize()); rq.near = 0.2; rq.far = L + 0.3;
+                return !rq.intersectObjects(scene.children, true).some(h => h.object.isMesh && h.object.visible !== false && !sk.has(h.object) && !(h.object.material && h.object.material.side === THREE.BackSide)); });
+              if (clear) { camera.position.copy(P); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(hp.clone().add(new THREE.Vector3(0, fr === 'wide' ? -0.5 : -0.12, 0))); break; } } } } } } }
+  camera.updateMatrixWorld();
+  if (built.focus && !built.focus.pov && built.shot.framing !== 'insert') {   // 15/12 le sujet n'est jamais coupé au bord du cadre (plan large, amorce retirée…)
+    const hp = headPos(built.focus), nd = hp.clone().project(camera);
+    if (Math.abs(nd.x) > 0.55 || nd.y > 0.75) { const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); const d = hp.distanceTo(camera.position), tg = camera.position.clone().add(fwd.multiplyScalar(d));
+      tg.lerp(hp.clone().add(new THREE.Vector3(0, -0.35, 0)), 0.6); camera.lookAt(tg); } }
+  if (built.focus && !built.focus.pov && !['insert', 'pov', 'extreme'].includes(built.shot.framing)) {   // 15/12 banc : le HAUT DU CRÂNE toujours dans l'image (on relève le regard, puis on élargit)
+    const tp = () => { camera.updateMatrixWorld(); return headTop(built.focus).project(camera).y; };
+    // angle EXACT à relever (y écran = tan(a)/tan(fov/2)), borné à 0,45 rad, en gardant le visage dans l'image ; ensuite seulement on élargit
+    let tilt = 0;
+    for (let k = 0; k < 4 && tp() > 0.92 && tilt < 0.45; k++) {
+      const t = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), y = Math.min(tp(), 6);
+      const da = Math.min(0.45 - tilt, Math.atan(y * t) - Math.atan(0.85 * t));
+      if (da <= 0.002) break; camera.rotateX(da); tilt += da; }
+    for (let k = 0; k < 12 && tp() > 0.92 && camera.fov < 72; k++) { camera.fov = Math.min(72, camera.fov * 1.06); camera.updateProjectionMatrix(); } }
+  camera.updateMatrixWorld();
+  if (built.shot.framing === 'wide') {   // 15/12 plan large : toutes les têtes visibles entières (on élargit l'objectif plutôt que couper un crâne)
+    const vis = built.chars.filter(c => c.root.visible && !c.pov && !(built.cull && built.cull.has(c)));
+    for (let k = 0; k < 8; k++) { const worst = Math.max(0, ...vis.map(c => { const q = headTop(c).project(camera); return q.z < 1 && Math.abs(q.x) < 1 ? q.y : 0; }));
+      if (worst < 0.9 || camera.fov >= 72) break; camera.fov = Math.min(72, camera.fov * 1.08); camera.updateProjectionMatrix(); } }
+}
+
 function shotAt(t) {
   let lo = 0, hi = shots.length - 1;
   while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (shots[mid].start <= t) lo = mid; else hi = mid - 1; }
@@ -629,7 +759,7 @@ window.render = function (t) {
   {   // 14/12 Bryan (v3, 1:07 plan gris) : la caméra ne doit JAMAIS être dans un meuble / derrière un décor (hotte, étagère, mur).
     // Une fois par plan : rayons du sujet vers la caméra (début, milieu, fin) ; tout élément du DÉCOR touché avant la caméra est caché pour ce plan.
     const sh = built.shot;
-    if (!built.colHide) { built.colHide = new Set();
+    if (!built.colHide) { built.colHide = new Set(built.settleHide || []);
       const tgt = built.focus ? null : (sh.cam_look ? new THREE.Vector3(...sh.cam_look) : null), rc = new THREE.Raycaster(), skip = new Set();
       for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => skip.add(o));
       for (const a of (built.acts || [])) a.traverse(o => skip.add(o));
@@ -644,7 +774,7 @@ window.render = function (t) {
           const fromCam = D - h.distance, f = (fromCam + 0.2) / D; 
           if (built.focus && D * (1 - f) >= 1.0) { built.colPull = Math.max(built.colPull || 0, f); continue; }   // la caméra AVANCE devant le meuble (vers le sujet)
           if (built.focus && o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1.5) built.colBlocked = true;   // un grand décor (cloison, vitre, hotte) entre la caméra et le sujet
-          if (o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 6) continue;   // jamais le sol / un grand mur entier
+          if (o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 6) { if (built.focus) built.colBlocked = true; continue; }   // jamais cacher le sol / un grand mur entier : caméra de secours
           built.colHide.add(o); }
         if (built.focus) for (const dy of [0.3, -0.6]) {   // 15/12 v5 : aussi le HAUT de la tête (hotte qui coupe le crâne) et le BUSTE (comptoir devant une contre-plongée)
           const f2 = from.clone(); f2.y += dy; const d2 = camera.position.clone().sub(f2), D2 = d2.length(); if (D2 < 0.5) continue;
@@ -653,16 +783,44 @@ window.render = function (t) {
             const R = o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z);
             if (R > 0.6) { built.colBlocked = true; break; }
             if (R <= 6) built.colHide.add(o); } } }
+      if (sh.framing === 'insert' && built.insT) {   // 15/12 RÈGLE GÉNÉRALE : un insert VOIT TOUJOURS son objet (jamais un bureau, un panier, une chaise ou un figurant devant)
+        const T = built.insT, skipI = new Set(skip); for (const o of [...(built.objects || []), ...(built.items || [])]) o.traverse && o.traverse(m => { if (!m.userData.char) skipI.add(m); });
+        for (const ch of [...built.chars, ...(built.extras || [])]) ch.root && ch.root.traverse(m => skipI.add(m));
+        const RR = (o) => o.geometry && o.geometry.boundingSphere ? o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) : 9;
+        const look = (P, hideSet) => { let blocked = false; for (const oy of [0, 0.1]) { const f = T.clone(); f.y += oy; const dir = P.clone().sub(f), D = dir.length(); rc.set(f, dir.normalize()); rc.near = 0.03; rc.far = D - 0.02;
+            for (const h of rc.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skipI.has(o) || o.visible === false || (o.material && o.material.side === THREE.BackSide)) continue;
+              if (RR(o) <= 0.6 && !o.userData.noColHide) hideSet.add(o); else { blocked = true; break; } } if (blocked) break; } rc.near = 0; return !blocked; };
+        const cullI = new Set(), fwd = new THREE.Vector3(); let blocked = false;
+        for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);
+          const tmp = new Set(); if (!look(camera.position.clone(), tmp)) blocked = true; else tmp.forEach(o => built.colHide.add(o));
+          const dT = T.distanceTo(camera.position);
+          for (const ch of [...built.chars, ...(built.extras || [])]) { if (ch.pov || (sh.props3d || []).some(p => p.owner && ch.spec && p.owner === ch.spec.role)) continue;   // un perso devant l'objet est écarté (jamais un visage géant dans un insert)
+            for (const hy of [0.25, 0.85, 1.45]) { const q = ch.root.position.clone().add(new THREE.Vector3(0, hy * (ch.scale || 1), 0)), z = q.clone().sub(camera.position).dot(fwd), nd = q.clone().project(camera);
+              if (z > -0.3 && z < dT + 1.0 && (Math.abs(nd.x) < 1.3 && Math.abs(nd.y) < 1.3 || q.distanceTo(camera.position) < 0.7)) { cullI.add(ch); break; } }
+            if (!cullI.has(ch) && ch.root.visible) {   // 15/12 banc : jamais un corps SANS TÊTE dans l'image (jambes ou buste d'un perso dont la tête sort du cadre)
+              const sc = ch.scale || 1, ht = headTop(ch), hc = ht.clone().add(new THREE.Vector3(0, -0.22 * sc, 0)).project(camera);
+              const inF = (hy) => { const q = ch.root.position.clone().add(new THREE.Vector3(0, hy * sc, 0)); if (q.clone().sub(camera.position).dot(fwd) < 0.05) return false; const n = q.project(camera); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; };
+              if ((inF(0.3) || inF(0.85)) && (hc.y > 0.9 || Math.abs(hc.x) > 1.02)) cullI.add(ch); } } }
+        if (blocked) {   // décor trop gros pour être caché : on TOURNE la caméra autour de l'objet (même distance, même mouvement) jusqu'à le voir
+          animate(built, (sh.start + sh.end) / 2); cameraFor(built, (sh.start + sh.end) / 2, 0.5); const v0 = camera.position.clone().sub(T);
+          for (const k of [1, 0.8]) for (const dy of [0, 0.25, 0.5]) for (const deg of [25, -25, 50, -50, 75, -75, 100, -100, 130, -130, 180]) { if (built.insRot) break;
+            const v = v0.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), deg * Math.PI / 180); v.x *= k; v.z *= k; const P = T.clone().add(v); P.y += dy; const tmp = new Set();
+            if (look(P, tmp)) { built.insRot = { a: deg * Math.PI / 180, k, dy }; tmp.forEach(o => built.colHide.add(o)); } }
+          if (!built.insRot) console.warn('DEFAUT', sh.start, 'insert : objet caché par le décor', (sh.props3d || [])[0] && sh.props3d[0].kind); }
+        if (cullI.size) { built.cull = built.cull || new Set(); cullI.forEach(c => built.cull.add(c)); } }
       sides.forEach((v, m) => { m.side = v; });
       animate(built, t); cameraFor(built, t, u); }
     if (built.colBlocked && built.focus && built.colAlt === undefined) {   // caméra de secours : de 3/4 face, du côté de celui à qui il parle, à 1,5 m
       built.colAlt = null; const hp = headPos(built.focus), ft = built.focus.spec && built.focus.spec.face_to, other = built.chars.find(c => c.spec && c.spec.role === ft);
       let d = other ? other.root.position.clone().sub(built.focus.root.position) : new THREE.Vector3(0, 0, 1); d.y = 0; if (d.lengthSq() < 1e-4) d.set(0, 0, 1); d.normalize();
       const rc = new THREE.Raycaster(), skip2 = new Set(); for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => skip2.add(o));
-      for (const [side, dy] of [[1, 0.05], [-1, 0.05], [1, -0.3], [-1, -0.3], [1, -0.55], [-1, -0.55]]) { const pp = hp.clone().add(d.clone().multiplyScalar(1.35)).add(new THREE.Vector3(-d.z, 0, d.x).multiplyScalar(0.75 * side)); pp.y = hp.y + dy;   // plus bas si une hotte / étagère passe à hauteur de tête
-        const dir = pp.clone().sub(hp), D2 = dir.length(); rc.set(hp, dir.normalize()); rc.far = D2;
-        const hs2 = rc.intersectObjects(scene.children, true).filter(h => h.object.isMesh && !skip2.has(h.object) && h.distance > 0.2);
-        if (!hs2.length) { built.colAlt = { pos: pp, look: hp.clone().add(new THREE.Vector3(0, -0.12, 0)) }; built.colHide.clear(); break; } } }
+      const cands = [], c0 = camera.position.clone();
+      for (const dy of [-0.3, -0.55, -0.8]) { const pp = c0.clone(); pp.y = Math.max(1.0, c0.y + dy); cands.push(pp); }   // 15/12 d'abord : la même caméra, plus bas (sous la hotte), qui regarde la tête
+      for (const [side, dy] of [[1, 0.05], [-1, 0.05], [1, -0.3], [-1, -0.3], [1, -0.55], [-1, -0.55]]) { const pp = hp.clone().add(d.clone().multiplyScalar(1.35)).add(new THREE.Vector3(-d.z, 0, d.x).multiplyScalar(0.75 * side)); pp.y = hp.y + dy; cands.push(pp); }   // plus bas si une hotte / étagère passe à hauteur de tête
+      for (const pp of cands) {
+        const clear = [0, 0.3, -0.6].every(oy => { const f = hp.clone(); f.y += oy; const dir = pp.clone().sub(f), D2 = dir.length(); rc.set(f, dir.normalize()); rc.far = D2;   // tête, haut du crâne et buste dégagés
+          return !rc.intersectObjects(scene.children, true).some(h => h.object.isMesh && !skip2.has(h.object) && h.distance > 0.2 && !(h.object.material && h.object.material.side === THREE.BackSide)); });
+        if (clear) { built.colAlt = { pos: pp, look: hp.clone().add(new THREE.Vector3(0, -0.12, 0)) }; built.colHide.clear(); break; } } }
 
     G_COLHIDE.forEach(o => { if (!built.colHide.has(o)) { o.visible = true; G_COLHIDE.delete(o); } });
     built.colHide.forEach(o => { o.visible = false; G_COLHIDE.add(o); }); }
@@ -670,24 +828,61 @@ window.render = function (t) {
     // décidé UNE fois pour tout le plan (début et fin du mouvement de caméra) : personne n'apparaît ni ne disparaît en plein plan.
     // Seuls les figurants et les persos ajoutés par la continuité peuvent être écartés, jamais les persos cités dans le plan.
     const sh = built.shot, fr = sh.framing || 'wide', hide = sh.hide || [];
-    if (!built.cull) { built.cull = new Set(); const fwd = new THREE.Vector3();
-      if (fr !== 'pov' && fr !== 'insert') for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);
-        for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov || c === built.focus || !(c.spec && (c.spec._cast || c.spec.extra))) continue;
+    if (!built.cullDone) { built.cullDone = true; built.cull = built.cull || new Set(); const fwd = new THREE.Vector3();
+      if (fr !== 'pov') for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); postCam(); camera.getWorldDirection(fwd);
+        for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov || c === built.focus) continue;
+          if (fr !== 'over_shoulder' && !(sh.props3d || []).some(p => p.owner && c.spec && p.owner === c.spec.role)) {   // 15/12 banc, RÈGLE GÉNÉRALE : jamais un corps SANS TÊTE dans l'image (buste ou jambes dans le cadre, tête dehors) → hors du plan
+            const sc = c.scale || 1, hc = headTop(c).add(new THREE.Vector3(0, -0.22 * sc, 0)).project(camera);
+            const inB = (hy) => { const q = c.root.position.clone().add(new THREE.Vector3(0, hy * sc, 0)); if (q.clone().sub(camera.position).dot(fwd) < 0.05) return false; const n = q.project(camera); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; };
+            if ((inB(0.3) || inB(0.85)) && (hc.y > 0.95 || Math.abs(hc.x) > 1.02)) built.cull.add(c); }
+          if (fr === 'insert') continue;
+        if (built.focus && ['closeup', 'extreme', 'medium', 'over_shoulder', 'wide'].includes(fr)) {   // (y compris l'amorce d'un plan par-dessus l'épaule)   // 15/12 Bryan « plus aucun défaut » : jamais une tête coupée au bord du cadre ni une grosse tête floue
+            const hp = headPos(c), dC = hp.distanceTo(camera.position), dF = headPos(built.focus).distanceTo(camera.position), nd = hp.clone().project(camera);
+            const inF = nd.z < 1 && Math.abs(nd.x) < 2.2 && Math.abs(nd.y) < 2.2, cut = Math.abs(nd.x) > 0.6 || Math.abs(nd.y) > 0.7;
+            if (inF && (fr === 'over_shoulder' ? (dC < 1.25 || dC < dF * 0.8 || cut) : fr === 'wide' ? (dC < dF * 0.95 && cut) : (dC < dF * 0.75 || cut))) built.cull.add(c);
+            if (inF && (['closeup', 'extreme', 'medium', 'wide'].includes(fr) || fr === 'over_shoulder' && !(c.spec && built.focus.spec && c.spec.role === built.focus.spec.face_to)) && (c.scale || 1) / dC > (fr === 'wide' ? 1.8 : 1.1) * (built.focus.scale || 1) / dF && !(Math.abs(nd.x) > 1.05 || Math.abs(nd.y) > 1.05)) built.cull.add(c);   // 15/12 banc : jamais une tête PLUS GROSSE que celle du sujet dans un plan serré (voisin de table en amorce)
+            if (inF && !c.spec?.back && fr !== 'over_shoulder' && Math.abs(nd.x) < 1.0 && nd.y < 1.0 && headTop(c).project(camera).y > 0.98) built.cull.add(c);   // 15/12 un autre perso au crâne coupé par le haut du cadre : hors du plan
+            const touch = /give|take|hand|hug|bise|five|elbow|shake|kiss|reach|pass/.test(String((c.spec && c.spec.action) || '') + String((built.focus.spec && built.focus.spec.action) || ''));   // geste à deux : ils se touchent exprès
+            if (inF && !touch && (fr === 'wide' ? dC < dF + 0.3 && headOverlap(c, built.focus) > 0.15 : dC < dF + 1.0 && headOverlap(c, built.focus) > 0.02)) built.cull.add(c); }   // 15/12 deux têtes qui se touchent / se cachent dans un plan serré : jamais (l'autre sort du plan)   // 15/12 sa tête (ou son corps, plus près) MASQUE celle du sujet : jamais
+          if (!(c.spec && (c.spec._cast || c.spec.extra))) continue;
           const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c);
           if (built.focus && fr !== 'wide' && fr !== 'over_shoulder') {   // 12/12 mise en scène auto : un perso de décor ENTRE la caméra et le sujet est écarté (jamais un dos plein cadre)
             const fp = headPos(built.focus).sub(camera.position), fz = fp.dot(fwd), hp = headPos(c).sub(camera.position);
             const ax = fp.clone().normalize(), bp = c.root.position.clone().add(new THREE.Vector3(0, 0.85 * (c.scale || 1), 0)).sub(camera.position);   // tête ET buste (un adulte debout cache avec son corps)
             for (const q of [hp, bp]) { const zq = q.dot(fwd); if (zq > 0 && zq < fz - 0.25) { const lat = q.clone().sub(ax.clone().multiplyScalar(q.dot(ax))).length(); if (lat < 0.45 * (c.scale || 1)) built.cull.add(c);
-              if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } } } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
+              if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } }
+ } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
       animate(built, t); cameraFor(built, t, u); }
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); } }
-  if (built.colAlt) { camera.position.copy(built.colAlt.pos); camera.lookAt(built.colAlt.look); }   // 14/12 caméra jamais dans un meuble (appliqué après tous les calculs de caméra)
-  else if (built.colPull && built.focus) { const hp = headPos(built.focus), Dn = camera.position.distanceTo(hp), fr = built.shot.framing, minD = fr === 'extreme' ? 0.8 : fr === 'closeup' ? 1.05 : 1.3;
-    const f = Math.min(built.colPull, 1 - minD / Math.max(Dn, 1e-3)); if (f > 0) camera.position.lerp(hp, f); }   // jamais plus près que le cadrage voulu (v4 : visage géant à 12 s)
+  postCam();
+  camera.updateMatrixWorld();
+  if (!built.lastHide && built.focus && !built.focus.pov && !['insert', 'pov'].includes(built.shot.framing) && built.colHide) { built.lastHide = true;   // 15/12 dernier contrôle sur la caméra FINALE : un meuble devant le visage est retiré du plan
+    const rq = new THREE.Raycaster(), sk = new Set(), hp = headPos(built.focus); for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => sk.add(o));
+    for (const oy of [0, 0.2]) { const f = hp.clone(); f.y += oy * (built.focus.scale || 1); const dir = camera.position.clone().sub(f), D = dir.length(); rq.set(f, dir.normalize()); rq.near = 0.15; rq.far = D - 0.05;
+      for (const h of rq.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || o.visible === false || sk.has(o) || o.userData.noColHide || !o.geometry || !o.geometry.boundingSphere) continue;
+        if (o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) <= 1.5) { o.visible = false; built.colHide.add(o); G_COLHIDE.add(o); } } } }
+  camera.updateMatrixWorld();
+  if (!built.qc) { built.qc = true; const sh = built.shot;   // 15/12 CONTRÔLE AUTOMATIQUE (banc_moteur.py) : le moteur signale lui-même ce qu'un spectateur verrait de travers
+    if (built.focus && !built.focus.pov && sh.framing !== 'insert' && sh.framing !== 'pov') { const hp = headPos(built.focus), nd = hp.clone().project(camera), top = headTop(built.focus).project(camera);
+      if (nd.z > 1 || Math.abs(nd.x) > 0.8 || Math.abs(nd.y) > 0.85) console.warn('DEFAUT', sh.start, 'sujet hors du cadre', sh.framing, nd.x.toFixed(2), nd.y.toFixed(2), nd.z.toFixed(3), built.focus.spec.role);
+      { const rq = new THREE.Raycaster(), sk = new Set(); for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => sk.add(o));   // un décor entre le visage et l'objectif ?
+        const hid = [0, 0.2].filter(oy => { const f = hp.clone(); f.y += oy * (built.focus.scale || 1); const dir = camera.position.clone().sub(f), D = dir.length(); rq.set(f, dir.normalize()); rq.near = 0.15; rq.far = D - 0.05;
+          return rq.intersectObjects(scene.children, true).some(h => h.object.isMesh && h.object.visible !== false && !sk.has(h.object) && !h.object.userData.noColHide && !(h.object.material && (h.object.material.side === THREE.BackSide || h.object.material.transparent && h.object.material.opacity < 0.5))); });
+        if (hid.length) console.warn('DEFAUT', sh.start, 'visage caché par le décor', sh.framing); }
+      for (const c of [...built.chars, ...(built.extras || [])]) if (c !== built.focus && !c.pov && c.root.visible && !(built.cull && built.cull.has(c)) && (sh.framing === 'wide' ? headPos(c).distanceTo(camera.position) < hp.distanceTo(camera.position) + 0.3 && headOverlap(c, built.focus) > 0.15 : headPos(c).distanceTo(camera.position) < hp.distanceTo(camera.position) + 1.0 && headOverlap(c, built.focus) > 0.02)) { console.warn('DEFAUT', sh.start, 'visage du sujet touché / masqué par un perso', sh.framing, c.spec && c.spec.role, headOverlap(c, built.focus).toFixed(2)); break; }
+      else if (top.y > 0.99 && sh.framing !== 'extreme') console.warn('DEFAUT', sh.start, 'haut de la tête coupé', sh.framing);
+      const Hmin = { extreme: 0.8, closeup: 1.25, medium: 1.8, over_shoulder: 1.6 }[sh.framing]; if (Hmin && 2 * camera.position.distanceTo(hp) * Math.tan(camera.fov * Math.PI / 360) < Hmin * 0.9) console.warn('DEFAUT', sh.start, 'cadrage trop serré', sh.framing);
+      if (built.colBlocked && !built.colAlt) console.warn('DEFAUT', sh.start, 'sujet caché par le décor', sh.framing);
+      if (built.cull && built.cull.has(built.focus)) console.warn('DEFAUT', sh.start, 'sujet retiré du plan', sh.framing); }
+    if (sh.framing !== 'over_shoulder' && sh.framing !== 'pov') { const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);   // jamais un corps SANS TÊTE dans l'image
+      for (const c of [...built.chars, ...(built.extras || [])]) { if (c === built.focus || c.pov || !c.root.visible || (built.cull && built.cull.has(c)) || (sh.props3d || []).some(p => p.owner && c.spec && p.owner === c.spec.role)) continue;
+        const sc = c.scale || 1, hc = headTop(c).add(new THREE.Vector3(0, -0.22 * sc, 0)).project(camera);
+        const inF = (hy) => { const q = c.root.position.clone().add(new THREE.Vector3(0, hy * sc, 0)); if (q.clone().sub(camera.position).dot(fwd) < 0.05) return false; const n = q.project(camera); return Math.abs(n.x) < 0.95 && Math.abs(n.y) < 0.95; };
+        if ((inF(0.3) || inF(0.85)) && (hc.y > 1.0 || Math.abs(hc.x) > 1.05)) { console.warn('DEFAUT', sh.start, 'corps sans tête dans l image', sh.framing, c.spec && c.spec.role); break; } } } }
   if (built.seatHide) for (const e of built.seatHide) e.root.visible = false;   // passager dont le siège a été retiré (trop près de l'objectif)
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
-    for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
+    for (const c of [...built.chars, ...(built.extras || [])]) { if (!c.is2d) continue; c.noBack = c === built.focus;   // 13/12 mode film : perso bien plus près que le sujet = amorce floue
       const d = fd && c !== built.focus ? camera.position.distanceTo(headPos(c)) : 99; c.fgBlur = d < fd * (built.shot.framing === 'over_shoulder' ? 0.85 : 0.62) ? Math.min(12, Math.max(built.shot.framing === 'over_shoulder' ? 7 : 0, (fd / d - 1) * 5)) : 0;
       if (!c.fgBlur && d < fd * 1.15 && ['closeup', 'extreme', 'medium'].includes(built.shot.framing) && Math.abs(headPos(built.focus).project(camera).y) < 0.95) { const nd = headPos(c).project(camera); if (Math.abs(nd.x) > 0.62 && Math.abs(nd.x) < 1.4) c.fgBlur = 5; }
       // 14/12 tête d'un autre perso coupée au BORD d'un plan serré = amorce floue (jamais une tête nette à moitié dans le cadre)
@@ -695,7 +890,8 @@ window.render = function (t) {
   if (post) {
     // mise au point sur les yeux du perso principal (ou sur l'objet en insert) ; flou selon le cadrage
     let fr = built.shot.framing || 'wide'; let focusD = 3;
-    if (fr === 'insert' && built.items.length) { const bb = new THREE.Box3().setFromObject(built.items[0]); focusD = camera.position.distanceTo(bb.getCenter(V(0, 0, 0))); }
+    if (fr === 'insert' && built.insT) focusD = camera.position.distanceTo(built.insT);   // 15/12 net SUR l'objet de l'insert (la casserole était floue)
+    else if (fr === 'insert' && built.items.length) { const bb = new THREE.Box3().setFromObject(built.items[0]); focusD = camera.position.distanceTo(bb.getCenter(V(0, 0, 0))); }
     else if (fr === 'pov') { const o = built.chars.find(c => !c.pov); focusD = o ? camera.position.distanceTo(headPos(o)) : 2.5; fr = o ? 'medium' : 'wide'; }
     else if (built.focus) focusD = camera.position.distanceTo(headPos(built.focus));
     else fr = 'wide';

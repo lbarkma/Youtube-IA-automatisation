@@ -161,7 +161,7 @@ function actFlip(pr, makeProp) {
   const body = inked(new THREE.CylinderGeometry(0.15, 0.12, 0.035, 30), std('#2a2a30', { roughness: 0.4 }), 1.04); body.position.y = 0.018; pan.add(body);
   const handle = inked(new THREE.CapsuleGeometry(0.016, 0.24, 4, 8), std('#1a1a1e'), 1.1); handle.position.set(0.28, 0.035, 0); handle.rotation.z = Math.PI / 2 - 0.12; pan.add(handle);
   const hand = gloveArm(pr.sleeve); hand.position.set(0.4, 0.05, 0); pan.add(hand);
-  const sl = inked(new THREE.CylinderGeometry(0.06, 0.07, 0.45, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05); sl.position.set(0.62, -0.02, 0.02); sl.rotation.z = Math.PI / 2 + 0.25; pan.add(sl);
+  const sl = inked(new THREE.CylinderGeometry(0.066, 0.072, 0.7, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05); sl.position.set(0.74, 0.01, 0.02); sl.rotation.z = Math.PI / 2 + 0.25; pan.add(sl);   // 15/12 bras plus long (le bout coupé ressemblait à une carotte)
   const crepe = new THREE.Group();
   const disc = inked(new THREE.CylinderGeometry(0.115, 0.115, 0.008, 32), std('#e9b860', { roughness: 0.7, emissive: '#c88a30', emissiveIntensity: 0.12 }), 1.03); crepe.add(disc);
   for (let k = 0; k < 7; k++) { const sp = new THREE.Mesh(new THREE.CircleGeometry(0.012 + (k % 3) * 0.005, 10), std('#b9782e')); sp.rotation.x = -Math.PI / 2; sp.position.set(Math.cos(k * 2.3) * 0.07 * ((k % 2) + 0.6) / 1.6, 0.0045, Math.sin(k * 2.3) * 0.06); crepe.add(sp); }
