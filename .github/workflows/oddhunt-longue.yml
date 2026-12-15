@@ -10,6 +10,9 @@ on:
     - cron: "47 13 * * *"
   workflow_dispatch:
     inputs:
+      auto:
+        description: "Longue du jour (édition suivante, sortie 16 h Paris) : lancé par intrus-relais.yml"
+        default: "false"
       seed:
         description: "Graine (1 = Winter Edition)"
         default: "1"
@@ -55,6 +58,9 @@ jobs:
             echo "at=$(jq -r '.publish_at // ""' $f)" >> "$GITHUB_OUTPUT"
             echo "replace=$(jq -r '.replace // ""' $f)" >> "$GITHUB_OUTPUT"
             echo "auto=$(jq -r 'if .auto == true then "true" else "false" end' $f)" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.auto }}" = "true" ]; then
+            echo "auto=true" >> "$GITHUB_OUTPUT"
+            echo "dry=false" >> "$GITHUB_OUTPUT"
           else
             echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
             echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
