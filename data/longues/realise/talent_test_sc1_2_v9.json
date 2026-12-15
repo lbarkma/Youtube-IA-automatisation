@@ -528,6 +528,16 @@
     },
     {
      "who": "narr",
+     "text": "Petit problème : demain à 19 h 02, le talent de Marco s'éteint.",
+     "on": "hero",
+     "do": "nervous",
+     "expr": "nervous",
+     "react": "smug",
+     "to": "marco",
+     "_idee": "Le héros déglutit pendant que Marco, content, s'éloigne."
+    },
+    {
+     "who": "narr",
      "text": "Et toi, tu copierais le talent de qui ? Dis-le en commentaire. Attention : tu prends aussi ses manies.",
      "on": "hero",
      "do": "narr",
