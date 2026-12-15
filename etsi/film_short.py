@@ -56,6 +56,9 @@ class FilmLine(BaseModel):
     show: str = Field(description="Objet montré en gros plan dans la main (phone, coin) ou vide")
     translate_lang: str = Field(description="Si la réplique est dite dans une langue étrangère : code langue (" + LANGS + "), sinon vide")
     translate_fr: str = Field(description="Si langue étrangère : la traduction française affichée dans la bulle, sinon vide")
+    label_role: str = Field(description="Si la phrase parle de quelque chose d'ÉCRIT ou VISIBLE sur une personne (secret, pensée, chiffre, "
+                                        "compte à rebours…) : le rôle qui le porte (présent dans la scène), sinon vide")
+    label_text: str = Field(description="Le texte affiché à l'image au-dessus de ce rôle, 2 à 6 mots (ex. « A triché au bac »), sinon vide")
 
 
 class FilmScene(BaseModel):
@@ -98,6 +101,11 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
 6. Dernière réplique (narr, on = hero) : un choix A ou B clair + « Dis-le en commentaire. »
 7. Humour et gêne d'abord, ton léger. Pas de mort, pas d'accident, pas de petite sœur en danger.
 8. Personnages de 18 ans et plus (étudiants, coloc, premier job) ou famille ; rien de séduisant ni d'explicite.
+9. CE QUE DIT LA VOIX SE VOIT (Bryan, 14/12 : « les images ne suivent pas la voix ») :
+   - tout ce que la voix dit lire, voir écrit, voir au-dessus de quelqu'un (secret, pensée, chiffre) est AFFICHÉ :
+     label_role + label_text sur la réplique où on le découvre (le texte affiché = ce que dit la voix, en court) ;
+   - un objet nommé est montré (show) ou tenu ; une action dite (manger, tomber, brûler, courir) est jouée (do) ;
+   - le lieu nommé est le décor de la scène ; le narrateur ne décrit jamais une chose absente de l'image.
 
 FORMAT : 10 à 14 répliques en tout, 80 à 110 mots prononcés. Les persos PARLENT (au moins la moitié des répliques
 sont des dialogues, pas du narrateur). Répliques courtes (4 à 16 mots). Chaque réplique de narr a un « on ».
@@ -113,8 +121,33 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
               "Vérifie avant de répondre : pouvoir + autre personne à l'écran dans la 1re réplique ; fin A/B ; "
               "chaque perso a une raison crédible d'agir ; 30-40 s.")
     fs = ask_structured(cfg, SYSTEM, prompt, FilmShort)
+    for _ in range(2):   # 14/12 : la voix qui « lit » ou « voit » quelque chose doit l'avoir à l'image (label)
+        bad = unseen_lines(fs)
+        if not bad:
+            break
+        log.warning("Short film : %d réplique(s) qui parlent d'une chose invisible, réécriture : %s", len(bad), bad)
+        fs = ask_structured(cfg, SYSTEM, prompt + "\n\nATTENTION, version précédente refusée : ces répliques parlent de quelque "
+                            "chose d'écrit ou de visible sans label_role/label_text (règle 9) : " + " | ".join(bad), FilmShort)
     fs.question = question
     return fs
+
+
+SEEN_WORDS = ("tu lis", "lis :", "c'est écrit", "est écrit", "écrit :", "au-dessus", "clignote", "s'affiche", "affiché", "tu vois écrit")
+
+
+def unseen_lines(fs: FilmShort) -> list[str]:
+    """Répliques qui annoncent un texte visible (« au-dessus de ton prof, tu lis… ») sans étiquette à l'image."""
+    bad = []
+    for sc in fs.scenes:
+        cast = {c.partition("=")[0].strip() for c in sc.cast}
+        for i, ln in enumerate(sc.lines):
+            t = ln.text.lower()
+            if not any(w in t for w in SEEN_WORDS):
+                continue
+            near = sc.lines[max(0, i - 1): i + 2]
+            if not any(x.label_text.strip() and x.label_role in cast for x in near):
+                bad.append(ln.text)
+    return bad
 
 
 HERO = {"top": "hoodie", "color": "#2f5fe0", "pants": "#2a2f45", "hair": "bald", "strings": "#7fd0ff"}
@@ -157,6 +190,8 @@ def to_longue_script(fs: FilmShort) -> dict:
                 import re
 
                 d["translate"] = {"lang": ln.translate_lang, "vo": re.sub(r"^\s*\[[^\]]*\]\s*", "", ln.text), "vf": ln.translate_fr}
+            if ln.label_text.strip() and ln.label_role in cast:   # 14/12 ce que la voix dit lire/voir s'affiche au-dessus du perso
+                d["label"] = {"role": ln.label_role, "text": ln.label_text.strip()[:40], "icon": "eye", "at": 0.2}
             lines.append(d)
         for d in lines:   # un perso qui parle doit être dans le décor
             if d["who"] != "narr" and d["who"] not in cast:
