@@ -312,13 +312,14 @@
     },
     {
      "who": "narr",
-     "text": "Avec sa voix. Et d'un coup, tu connais l'adresse de tout le quartier.",
+     "text": "Avec sa voix. Pendant les trois secondes, la bague a chauffé sur ton doigt. Et d'un coup, tu connais l'adresse de tout le quartier.",
      "on": "hero",
      "do": "think",
      "expr": "shock",
      "react": "suspicious",
      "to": "mamie",
-     "_idee": "Le héros se tient la tête, Mamie le regarde par-dessus ses lunettes."
+     "_idee": "Gros plan de la bague au doigt du héros, puis le héros se tient la tête.",
+     "show": "ring"
     },
     {
      "who": "hero",
