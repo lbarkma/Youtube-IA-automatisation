@@ -404,7 +404,7 @@
     },
     {
      "who": "narr",
-     "text": "Sur le comptoir, la lettre du facteur. « Loyer impayé : 15 000 euros avant le 31 décembre. » Mamie la glisse sous le pot de sucre.",
+     "text": "Sur le comptoir, la lettre du facteur. « Loyer impayé : 15 000 euros avant le 31 décembre. » Sinon, Mamie ferme la crêperie. Elle glisse la lettre sous le pot de sucre.",
      "on": "mamie",
      "do": "read",
      "expr": "pained",
@@ -528,7 +528,7 @@
     },
     {
      "who": "narr",
-     "text": "Petit problème : demain à 19 h 02, le talent de Marco s'éteint.",
+     "text": "Petit problème : demain à 19 h 02, le talent de Marco s'éteint. Pour le garder, il faudra lui resserrer la main chaque soir. Et ne copier personne d'autre.",
      "on": "hero",
      "do": "nervous",
      "expr": "nervous",
