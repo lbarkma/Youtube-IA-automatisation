@@ -562,6 +562,16 @@ def main(argv: list[str] | None = None) -> int:
         else:
             script = realise(script)
             rp.write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 15/12 CONTRÔLE DE COHÉRENCE avant toute voix : chaque phrase doit être comprise par un spectateur sans contexte
+    # (ce dont elle parle a été montré ou dit avant, enchaînement, règles de l'histoire, mise en scène qui n'invente rien).
+    from .coherence import controle, controle_local, rapport
+    if script.get("coherence", True):
+        full = not a.dry_run and os.environ.get("ANTHROPIC_API_KEY")
+        pb = controle(script) if full else controle_local(script)
+        (out / "coherence.md").write_text(rapport(pb) + "\n", encoding="utf-8")
+        print(rapport(pb))
+        if pb and not a.dry_run:
+            raise SystemExit("Script refusé : corriger les problèmes de cohérence (coherence.md) avant les voix.")
     build(script, out, a.dry_run)
     return 0
 
