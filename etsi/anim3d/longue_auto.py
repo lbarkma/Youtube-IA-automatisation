@@ -53,16 +53,146 @@ SPOKEN_OBJECTS = [(re.compile(_DET + r"(?:" + pat + r")\b", re.I), prop) for pat
 ]]
 
 
+# 14/12 Bryan : « tu nous dis "en cuisine tu as brûlé de l'eau" mais on le voit dans la même pièce, pas en cuisine »
+# → RÈGLE : quand la voix off RACONTE un autre lieu (souvenir, habitude, ailleurs), l'image y va : plan de coupe dans ce décor,
+# avec le perso qui fait l'action racontée. Explicite : réplique "cut": {"set", "on", "do", "expr", "show", "cast"} ;
+# automatique (filet de sécurité) : mot de lieu dans la phrase de la voix off → décor correspondant. "cut": false pour l'empêcher.
+PLACE_SETS = [
+    (r"\ben cuisine\b|\bdans (?:la|ta|sa) cuisine\b|\baux fourneaux\b", "kitchen_real"),
+    (r"\ben classe\b|\ben cours\b|\bau coll[èe]ge\b|\bau lyc[ée]e\b", "classroom_real"),
+    (r"\bdans (?:ta|sa|la) chambre\b", "teen_bedroom_real"),
+    (r"\b[àa] la cantine\b|\bau self\b", "cafeteria_real"),
+    (r"\bdans la cour\b|\b[àa] la r[ée]cr[ée]\b", "schoolyard_real"),
+    (r"\b[àa] la piscine\b", "pool_real"),
+    (r"\bau parc\b", "park_real"),
+    (r"\b[àa] la boulangerie\b", "bakery_real"),
+    (r"\bdans le bus\b", "bus_real"),
+    (r"\bau gymnase\b|\ben sport\b", "gym_real"),
+    (r"\b[àa] la gare\b", "station_real"),
+    (r"\ben amphi\b|\b[àa] la fac\b", "amphi_real"),
+    (r"\b[àa] la cr[êe]perie\b", "crepe_real"),
+    (r"\b[àa] la t[ée]l[ée]\b|\bsur le plateau\b", "tv_stage_real"),
+]
+# action racontée → objet qui JOUE (on la VOIT au lieu de l'entendre seulement)
+ACTION_SHOWS = [
+    (r"br[ûu]l[ée]s?\b|cram[ée]", {"act": "burn"}),
+    (r"cr[êe]pes?.*(?:saut|tour|retourn|l'air)|(?:saut|tour|retourn).*cr[êe]pes?|sauf les cr[êe]pes", {"act": "flip"}),
+    (r"renvers|fait tomber|l[âa]ch[ée] (?:la|le|ta|ton)", {"act": "spill"}),
+]
+
+
+def auto_show(txt: str):
+    for rx, sh in ACTION_SHOWS:
+        if re.search(rx, txt, re.I):
+            return dict(sh)
+    return None
+
+
+def sentence_parts(txt: str, seg, t: float, dur: float, min_len: float = 1.1):
+    """Découpe une réplique de voix off en phrases, avec leurs instants (mots minutés de la vraie voix).
+    Une phrase trop courte (< min_len s) est collée à la suivante."""
+    words = list(getattr(seg, "words", None) or [])
+    sents = [m.group(0).strip() for m in re.finditer(r"[^.!?…»]+[.!?…]*(?:\s*»)?", txt) if m.group(0).strip()]   # « … » fermant reste avec sa phrase
+    if len(sents) < 2 or not words:
+        return [(t, t + dur, txt)]
+    out, w = [], 0
+    for st in sents:
+        n = len(st.split())
+        t0 = t + (words[w].start if w < len(words) else 0)
+        out.append([t0, st]); w += n
+    res = []
+    for i, (t0, st) in enumerate(out):
+        t1 = out[i + 1][0] if i + 1 < len(out) else t + dur
+        if res and (t1 - t0 < min_len or res[-1][1] - res[-1][0] < min_len):
+            res[-1][1] = t1; res[-1][2] += " " + st
+        else:
+            res.append([t0 if res else t, t1, st])
+    if len(res) > 1 and res[-1][1] - res[-1][0] < min_len:
+        last = res.pop(); res[-1][1] = last[1]; res[-1][2] += " " + last[2]
+    return [tuple(r) for r in res]
+
+
+# phrase → ce qu'on voit (14/12 : un spectateur sans le son doit comprendre chaque phrase de la voix off)
+VISUALS = [
+    (r"serr\w* la main", lambda to: {"do": f"handshake:{to}"} if to else {}),
+    (r"oignons?|d[ée]coup|[ée]minc", lambda to: {"do": "chop"}),
+    (r"po[êe]les? en l'air|jongl", lambda to: {"show": {"act": "flip", "turns": 1}}),
+    (r"\bpiano\b", lambda to: {"do": "piano"}),
+    (r"\bguitare\b", lambda to: {"do": "guitar"}),
+    (r"\bfilm(?:e|es|ent|er)\b", lambda to: {"do": "film"}),
+    (r"l[èe]ve la main", lambda to: {"do": "raise_hand"}),
+    (r"chant\w*|fredonn", lambda to: {"do": "hum"}),
+]
+
+
+def auto_visual(txt: str, to, narr: bool, full: str = "") -> dict:
+    if not txt:
+        return {}
+    m = re.search(r"«\s*([^»]{6,})", txt)
+    if narr and m and re.search(r"lettre|courrier|affiche|panneau|message|[ée]crit|facture|mot\b", full or txt, re.I):
+        return {"show": {"paper": re.sub(r"\s*([.:!?])\s+", r"\1/", m.group(1).strip().rstrip("» "))}}   # le document en plein cadre, lisible
+    if narr:
+        sh = auto_show(txt)
+        if sh:
+            return {"show": sh}
+    for rx, f in VISUALS:
+        if re.search(rx, txt, re.I):
+            return f(to)
+    return {}
+
+
+def auto_cut(ln: dict, cur_set: str):
+    if ln.get("cut") is False:
+        return None
+    if isinstance(ln.get("cut"), dict):
+        return ln["cut"]
+    if ln.get("who") not in ("narr", "narrateur") or not ln.get("text"):
+        return None
+    txt = re.sub(r"\[[^\]]*\]", "", ln["text"])
+    for rx, st in PLACE_SETS:
+        m = re.search(rx, txt, re.I)
+        if m and st != cur_set:
+            return {"set": st, "_at": m.start()}
+    return None
+
+
+def split_time(text: str, cut: dict, seg) -> float:
+    """Instant (s, dans la réplique) où l'image part dans le lieu raconté : début de la PHRASE qui le nomme
+    (« Toi, tu as 19 ans… » reste ici ; « En cuisine, tu as brûlé de l'eau » part en cuisine). 0 = toute la réplique."""
+    txt = re.sub(r"\[[^\]]*\]", "", text)
+    at = cut.get("_at")
+    if at is None and cut.get("from"):
+        at = txt.lower().find(cut["from"].lower())
+    if not at or at < 0 or seg is None or not getattr(seg, "words", None):
+        return 0.0
+    starts = [m.end() for m in re.finditer(r"[.!?…]\s+", txt) if m.end() <= at]
+    if not starts:
+        return 0.0
+    nw = len(txt[:starts[-1]].split())
+    return float(seg.words[nw].start) if nw < len(seg.words) else 0.0
+
+
 def spoken_object(text: str) -> str | None:
     """Objet de la bibliothèque nommé dans la phrase (le premier), ou None."""
     hits = [(m.start(), prop) for rx, prop in SPOKEN_OBJECTS for m in [rx.search(text)] if m]
     return min(hits)[1] if hits else None
+
+
+def owner_of(text: str, obj: str, who: str, to):
+    """14/12 « Mamie, c'est quoi TA bague ? » : l'objet est à celui à qui on parle → c'est SA main qu'on montre, pas celle de celui qui parle."""
+    for rx, prop in SPOKEN_OBJECTS:
+        if prop != obj:
+            continue
+        m = rx.search(text)
+        if m and to and re.match(r"(?:ta|ton|tes|votre|vos)\s", m.group(0), re.I):
+            return to
+    return None
 from ..models import AudioSegment
 from ..music import light_toi, pick_music
 from ..sfx import sfx_file
 from ..utils import log, media_duration, run
 from ..voice import CHARACTER_VOICES_BY_LANG, EMOTIONS, get_voice
-from .mise_en_scene import stage
+from .mise_en_scene import SETS, stage
 
 FPS_MOUTH = 25
 # 13/12 voix des longues TOI, mesurées (hauteur médiane) sur les extraits ElevenLabs : TOI ≈ 210 Hz, voix d'ados
@@ -112,7 +242,9 @@ def voice_for(who: str, voices: dict, lang: str) -> tuple[str | None, str]:
 def synth(voice, line: dict, prev: str, nxt: str, folder: Path, voices: dict, lang: str) -> AudioSegment:
     vid, key = voice_for(line["who"], voices, lang)
     emo = EMOTIONS.get(line.get("emo") or "")
-    h = hashlib.sha1(json.dumps([line["text"], key, line.get("emo"), getattr(voice, "cfg", {}).get("model_id", "")], ensure_ascii=False).encode()).hexdigest()[:12]   # changer de modèle = nouvelles voix
+    from ..voice import prononce
+    said = prononce(line["text"])[0]   # 14/12 mot réécrit pour la prononciation (sweat → swite) : nouvelle voix pour cette réplique seulement
+    h = hashlib.sha1(json.dumps([line["text"] if said == line["text"] else [line["text"], said], key, line.get("emo"), getattr(voice, "cfg", {}).get("model_id", "")], ensure_ascii=False).encode()).hexdigest()[:12]   # changer de modèle = nouvelles voix
     out = folder / f"{line['who']}_{h}.mp3"
     meta = out.with_suffix(".json")
     if out.exists() and meta.exists():   # reprise : une voix déjà générée n'est pas repayée
@@ -156,8 +288,11 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     scenes = []
     for sc in script["scenes"]:
         beats = []
+        meta = {k: v for k, v in sc.items() if k != "lines"}
+        suite = False
         for ln in sc["lines"]:
             who = ln["who"]
+            cut = auto_cut(ln, sc.get("set", ""))
             if ln.get("text"):
                 i = spoken.index(ln)
                 seg = synth(voice, ln, spoken[i - 1]["text"] if i else "", spoken[i + 1]["text"] if i + 1 < len(spoken) else "",
@@ -191,10 +326,71 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     bt[k] = ln[k]
             for r, v in (ln.get("badge") or {}).items():   # compteur d'un perso qui change pendant la réplique
                 changes.append((t + float(ln.get("badge_at", 0.6)), r, v))
+            txt_clean = re.sub(r"\[[^\]]*\]", "", txt)
             bt.update(start=round(t, 3), end=round(t + dur, 3))
-            beats.append({k: v for k, v in bt.items() if v is not None})
+            bt = {k: v for k, v in bt.items() if v is not None}
+            narr = who in ("narr", "narrateur")
+            # 14/12 Bryan : « les images ne suivent pas du tout la voix » → la voix off est un MONTAGE : un plan par phrase,
+            # chaque phrase montre ce qu'elle dit (lieu raconté, action, objet, document). "montage": false pour l'empêcher.
+            parts = sentence_parts(txt_clean, seg, t, dur) if narr and ln.get("text") and ln.get("montage", True) else [(t, t + dur, txt_clean)]
+            explicit_show = bt.pop("show", None)
+            autos = [auto_visual(st, bt.get("to") or ln.get("to"), narr or bool(cut), txt_clean) for _, _, st in parts]
+            if explicit_show is not None and not any(x.get("show") for x in autos):   # objet choisi par le script : seulement si aucune phrase n'a déjà SON image (v3 : vieille poêle d'œufs sur « un oignon »)
+                free = next((x for x in autos if not x.get("show")), None)
+                if free is not None:
+                    free["show"] = explicit_show
+            in_cut = None   # (décor, beats) du plan de coupe en cours
+            for k, ((p0, p1, st), au) in enumerate(zip(parts, autos)):
+                pb = bt | {"start": round(p0, 3), "end": round(p1, 3)}
+                if len(parts) > 1 and k > 0:
+                    pb.pop("label", None)
+                if len(parts) > 1 and k < len(parts) - 1:   # le geste / la couleur du script vont sur la DERNIÈRE phrase (la chute), avant : voix off neutre
+                    pb.pop("flush", None)
+                    if not au.get("do"):
+                        pb["do"] = "narr"
+                pb.update(au)
+                if isinstance(pb.get("show"), str) and not narr:
+                    ow = owner_of(txt_clean, pb["show"], who, ln.get("to"))
+                    if ow:
+                        pb["show_on"] = ow
+                if narr:
+                    pb["_narr"] = True
+                if pb.get("show"):
+                    last_show = p0
+                c = None
+                if cut and isinstance(ln.get("cut"), dict):   # coupe explicite : toute la réplique (ou à partir de "from")
+                    c = cut if (not cut.get("from") or cut["from"].lower() in " ".join(x[2] for x in parts[:k + 1]).lower()) else None
+                elif narr and ln.get("cut") is not False:
+                    c = auto_cut({"who": "narr", "text": st}, sc.get("set", "")) or (in_cut and in_cut[2])
+                if c and c["set"] != sc.get("set"):
+                    if in_cut is None or in_cut[0] != c["set"]:
+                        if in_cut:
+                            scenes.append(in_cut[1])
+                        elif beats:
+                            scenes.append(meta | ({"suite": True} if suite else {}) | {"beats": beats})
+                            beats = []
+                        on = c.get("on") or pb["who"]
+                        if on not in (sc.get("cast") or {}) and on != "hero":
+                            on = "hero"
+                        slots = list((SETS.get(c["set"], {}).get("slots") or {}).keys()) or ["a"]
+                        in_cut = (c["set"], {"set": c["set"], "cast": c.get("cast") or {on: slots[0]}, "cutaway": True, "beats": []}, c, on)
+                    on = in_cut[3]
+                    cb = pb | {"who": on} | {kk: c[kk] for kk in ("do", "expr", "show") if kk in c}
+                    cb.pop("to", None); cb.pop("react", None)
+                    if str(cb.get("do", "")).split(":")[0] in ("handshake", "bise", "hug", "elbow", "highfive", "walk_to", "give"):
+                        cb["do"] = "narr"
+                    if isinstance(cb.get("show"), dict) and cb["show"].get("act"):
+                        cb["show"] = cb["show"] | {"on": on}
+                    in_cut[1]["beats"].append(cb)
+                else:
+                    if in_cut:
+                        scenes.append(in_cut[1]); in_cut = None; suite = True
+                    beats.append(pb)
+            if in_cut:
+                scenes.append(in_cut[1]); suite = True
             t += dur
-        scenes.append({k: v for k, v in sc.items() if k != "lines"} | {"beats": beats})
+        if beats:
+            scenes.append(meta | ({"suite": True} if suite else {}) | {"beats": beats})
     total = round(t + 0.6, 3)
     if scenes:
         scenes[-1]["beats"][-1]["end"] = total

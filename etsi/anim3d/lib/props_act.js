@@ -1,7 +1,7 @@
 // 13/12 Objets qui JOUENT dans le vrai décor (relevé TOI « toutes les langues » : le jus coule, le verre se remplit puis
 // déborde, le pantalon est trempé). Chaque objet est un groupe posé sur une table (origine = pied du verre / de la tasse)
 // avec userData.act(ts) appelé à chaque image, ts = temps depuis le début du plan.
-// Spec d'un plan : "props3d": [{"kind": "act_pour" | "act_spill" | "act_fall" | "act_ring", "pos": [x, y, z], "rotY",
+// Spec d'un plan : "props3d": [{"kind": "act_pour" | "act_spill" | "act_fall" | "act_ring" | "act_flip" (crêpe qui saute dans la poêle) | "act_burn" (casserole qui brûle, fumée), "pos": [x, y, z], "rotY",
 //   "color" (liquide), "overflow" (déborde), "sleeve" (couleur de la manche qui tient la bouteille), "at" (début de l'action, s),
 //   "speed" (×), "name" (objet qui tombe, act_fall)}]
 import { THREE, clamp, lerp, ease, easeOut } from './core.js';
@@ -153,8 +153,53 @@ export function juiceBottleMesh(pr = {}) {
   return bot;
 }
 
+// 14/12 Bryan : « sauf les crêpes, le saut de l'ange » → on VOIT la crêpe sauter : poêle tenue par une main, la crêpe monte,
+// fait 1 ou 2 tours ("turns") et retombe dans la poêle (qui accompagne d'un petit coup de poignet).
+function actFlip(pr, makeProp) {
+  const g = new THREE.Group(), at = pr.at ?? 0.25, turns = pr.turns ?? 2;
+  const pan = new THREE.Group(); g.add(pan);
+  const body = inked(new THREE.CylinderGeometry(0.15, 0.12, 0.035, 30), std('#2a2a30', { roughness: 0.4 }), 1.04); body.position.y = 0.018; pan.add(body);
+  const handle = inked(new THREE.CapsuleGeometry(0.016, 0.24, 4, 8), std('#1a1a1e'), 1.1); handle.position.set(0.28, 0.035, 0); handle.rotation.z = Math.PI / 2 - 0.12; pan.add(handle);
+  const hand = gloveArm(pr.sleeve); hand.position.set(0.4, 0.05, 0); pan.add(hand);
+  const sl = inked(new THREE.CylinderGeometry(0.06, 0.07, 0.45, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05); sl.position.set(0.62, -0.02, 0.02); sl.rotation.z = Math.PI / 2 + 0.25; pan.add(sl);
+  const crepe = new THREE.Group();
+  const disc = inked(new THREE.CylinderGeometry(0.115, 0.115, 0.008, 32), std('#e9b860', { roughness: 0.7, emissive: '#c88a30', emissiveIntensity: 0.12 }), 1.03); crepe.add(disc);
+  for (let k = 0; k < 7; k++) { const sp = new THREE.Mesh(new THREE.CircleGeometry(0.012 + (k % 3) * 0.005, 10), std('#b9782e')); sp.rotation.x = -Math.PI / 2; sp.position.set(Math.cos(k * 2.3) * 0.07 * ((k % 2) + 0.6) / 1.6, 0.0045, Math.sin(k * 2.3) * 0.06); crepe.add(sp); }
+  crepe.position.y = 0.045; g.add(crepe);
+  const T = pr.air ?? 0.85, H = pr.h ?? 0.4;   // temps en l'air, hauteur
+  g.userData.act = (ts) => {
+    const t = ts - at;
+    const kick = t > -0.15 && t < 0.15 ? Math.sin((t + 0.15) / 0.3 * Math.PI) : 0;   // coup de poignet
+    pan.rotation.z = -0.25 * kick; pan.position.y = 0.04 * kick;
+    if (t <= 0 || t >= T) { crepe.position.set(0, 0.045 + (t >= T && t < T + 0.12 ? 0.02 * Math.sin((t - T) / 0.12 * Math.PI) : 0), 0); crepe.rotation.z = 0; return; }
+    const u = t / T; crepe.position.y = 0.045 + 4 * H * u * (1 - u); crepe.position.x = -0.03 * Math.sin(u * Math.PI);
+    crepe.rotation.z = -turns * 2 * Math.PI * ease(u);
+  };
+  return g;
+}
+
+// 14/12 « En cuisine, tu as brûlé de l'eau » : casserole sur le feu, flammes, fumée noire qui monte (gag visible, pas juste dit).
+function actBurn(pr) {
+  const g = new THREE.Group(), at = pr.at ?? 0.1;
+  const pot = inked(new THREE.CylinderGeometry(0.12, 0.1, 0.12, 28, 1, true), std('#8a8f99', { metalness: 0.3, roughness: 0.35, side: THREE.DoubleSide }), 1.04); pot.position.y = 0.07; g.add(pot);
+  const bottom = new THREE.Mesh(new THREE.CircleGeometry(0.1, 24), std('#222')); bottom.rotation.x = -Math.PI / 2; bottom.position.y = 0.02; g.add(bottom);
+  const char = new THREE.Mesh(new THREE.CircleGeometry(0.1, 24), std('#1a1410', { roughness: 1 })); char.rotation.x = -Math.PI / 2; char.position.y = 0.03; g.add(char);
+  const h1 = inked(new THREE.CapsuleGeometry(0.012, 0.16, 4, 8), std('#1a1a1e'), 1.1); h1.position.set(0.2, 0.12, 0); h1.rotation.z = Math.PI / 2; g.add(h1);
+  const flames = [];
+  for (let k = 0; k < 7; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.09, 10), new THREE.MeshBasicMaterial({ color: k % 2 ? '#ffb020' : '#ff5a1f', transparent: true, opacity: 0.95 })); const a = k / 7 * Math.PI * 2; f.position.set(Math.cos(a) * 0.1, 0.03, Math.sin(a) * 0.1); f.userData.a = a; g.add(f); flames.push(f); }
+  const puffs = [];
+  for (let k = 0; k < 10; k++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshBasicMaterial({ color: '#2b2626', transparent: true, opacity: 0.85, depthWrite: false })); p.userData.k = k; g.add(p); puffs.push(p); }
+  g.userData.act = (ts) => {
+    const t = Math.max(0, ts - at);
+    flames.forEach((f, i) => { const s = 0.8 + 0.35 * Math.sin(ts * 17 + i * 1.7); f.scale.set(1, s, 1); f.visible = ts > at; });
+    puffs.forEach((p, i) => { const ph = ((t * 0.55 + i / puffs.length) % 1); p.visible = t > i * 0.08;
+      p.position.set(Math.sin(i * 2.1 + ph * 3) * 0.05 * (1 + ph), 0.14 + ph * 0.75, Math.cos(i * 1.3) * 0.04); p.scale.setScalar(0.7 + ph * 2.6); p.material.opacity = 0.9 * (1 - ph * 0.85); });
+  };
+  return g;
+}
+
 export function buildAct(pr, makeProp) {
-  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle }[pr.kind];
+  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle, act_flip: actFlip, act_burn: actBurn }[pr.kind];
   if (!f) return null;
   const g = f(pr, makeProp); g.position.set(...pr.pos); g.userData.x0 = pr.pos[0]; if (pr.rotY && pr.kind !== 'act_ring') g.rotation.y = pr.rotY; if (pr.scale) g.scale.setScalar(pr.scale);
   if (pr.mirror) g.scale.x *= -1;   // 14/12 versé depuis la gauche (le bras vient de l'épaule du perso de gauche)

@@ -257,23 +257,18 @@
      "expr": "nervous",
      "react": "smile_closed",
      "to": "mamie",
-     "show": {
-      "act": "fall",
-      "name": "frying_pan"
-     },
      "flush": "red",
-     "_idee": "« Brûlé de l'eau » : la poêle tombe sur la table, le héros se cache le visage et rougit."
+     "_idee": "En cuisine : on VA en cuisine, la casserole d'eau brûle et fume, le héros se cache le visage (plan de coupe auto)."
     },
     {
      "who": "narr",
      "text": "Sauf les crêpes. Le saut de l'ange. Double tour. Mamie t'a appris à cinq ans.",
      "on": "mamie",
-     "show": "pan",
-     "do": "celebrate",
+     "do": "smug",
      "expr": "smug",
      "react": "shock",
      "to": "hero",
-     "_idee": "Le saut de l'ange et le double tour : Mamie fait la fière comme une championne, le héros est bluffé."
+     "_idee": "La crêpe saute dans la poêle de Mamie et fait deux tours (act flip auto), Mamie fière."
     },
     {
      "who": "mamie",
