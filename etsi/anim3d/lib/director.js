@@ -796,7 +796,11 @@ window.render = function (t) {
           const dT = T.distanceTo(camera.position);
           for (const ch of [...built.chars, ...(built.extras || [])]) { if (ch.pov || (sh.props3d || []).some(p => p.owner && ch.spec && p.owner === ch.spec.role)) continue;   // un perso devant l'objet est écarté (jamais un visage géant dans un insert)
             for (const hy of [0.25, 0.85, 1.45]) { const q = ch.root.position.clone().add(new THREE.Vector3(0, hy * (ch.scale || 1), 0)), z = q.clone().sub(camera.position).dot(fwd), nd = q.clone().project(camera);
-              if (z > -0.3 && z < dT + 1.0 && (Math.abs(nd.x) < 1.3 && Math.abs(nd.y) < 1.3 || q.distanceTo(camera.position) < 0.7)) { cullI.add(ch); break; } } } }
+              if (z > -0.3 && z < dT + 1.0 && (Math.abs(nd.x) < 1.3 && Math.abs(nd.y) < 1.3 || q.distanceTo(camera.position) < 0.7)) { cullI.add(ch); break; } }
+            if (!cullI.has(ch) && ch.root.visible) {   // 15/12 banc : jamais un corps SANS TÊTE dans l'image (jambes ou buste d'un perso dont la tête sort du cadre)
+              const sc = ch.scale || 1, ht = headTop(ch), hc = ht.clone().add(new THREE.Vector3(0, -0.22 * sc, 0)).project(camera);
+              const inF = (hy) => { const q = ch.root.position.clone().add(new THREE.Vector3(0, hy * sc, 0)); if (q.clone().sub(camera.position).dot(fwd) < 0.05) return false; const n = q.project(camera); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; };
+              if ((inF(0.3) || inF(0.85)) && (hc.y > 0.9 || Math.abs(hc.x) > 1.02)) cullI.add(ch); } } }
         if (blocked) {   // décor trop gros pour être caché : on TOURNE la caméra autour de l'objet (même distance, même mouvement) jusqu'à le voir
           animate(built, (sh.start + sh.end) / 2); cameraFor(built, (sh.start + sh.end) / 2, 0.5); const v0 = camera.position.clone().sub(T);
           for (const k of [1, 0.8]) for (const dy of [0, 0.25, 0.5]) for (const deg of [25, -25, 50, -50, 75, -75, 100, -100, 130, -130, 180]) { if (built.insRot) break;
@@ -824,9 +828,14 @@ window.render = function (t) {
     // décidé UNE fois pour tout le plan (début et fin du mouvement de caméra) : personne n'apparaît ni ne disparaît en plein plan.
     // Seuls les figurants et les persos ajoutés par la continuité peuvent être écartés, jamais les persos cités dans le plan.
     const sh = built.shot, fr = sh.framing || 'wide', hide = sh.hide || [];
-    if (!built.cull) { built.cull = new Set(); const fwd = new THREE.Vector3();
-      if (fr !== 'pov' && fr !== 'insert') for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); postCam(); camera.getWorldDirection(fwd);
+    if (!built.cullDone) { built.cullDone = true; built.cull = built.cull || new Set(); const fwd = new THREE.Vector3();
+      if (fr !== 'pov') for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); postCam(); camera.getWorldDirection(fwd);
         for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov || c === built.focus) continue;
+          if (fr !== 'over_shoulder' && !(sh.props3d || []).some(p => p.owner && c.spec && p.owner === c.spec.role)) {   // 15/12 banc, RÈGLE GÉNÉRALE : jamais un corps SANS TÊTE dans l'image (buste ou jambes dans le cadre, tête dehors) → hors du plan
+            const sc = c.scale || 1, hc = headTop(c).add(new THREE.Vector3(0, -0.22 * sc, 0)).project(camera);
+            const inB = (hy) => { const q = c.root.position.clone().add(new THREE.Vector3(0, hy * sc, 0)); if (q.clone().sub(camera.position).dot(fwd) < 0.05) return false; const n = q.project(camera); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; };
+            if ((inB(0.3) || inB(0.85)) && (hc.y > 0.95 || Math.abs(hc.x) > 1.02)) built.cull.add(c); }
+          if (fr === 'insert') continue;
         if (built.focus && ['closeup', 'extreme', 'medium', 'over_shoulder', 'wide'].includes(fr)) {   // (y compris l'amorce d'un plan par-dessus l'épaule)   // 15/12 Bryan « plus aucun défaut » : jamais une tête coupée au bord du cadre ni une grosse tête floue
             const hp = headPos(c), dC = hp.distanceTo(camera.position), dF = headPos(built.focus).distanceTo(camera.position), nd = hp.clone().project(camera);
             const inF = nd.z < 1 && Math.abs(nd.x) < 2.2 && Math.abs(nd.y) < 2.2, cut = Math.abs(nd.x) > 0.6 || Math.abs(nd.y) > 0.7;
@@ -864,7 +873,12 @@ window.render = function (t) {
       else if (top.y > 0.99 && sh.framing !== 'extreme') console.warn('DEFAUT', sh.start, 'haut de la tête coupé', sh.framing);
       const Hmin = { extreme: 0.8, closeup: 1.25, medium: 1.8, over_shoulder: 1.6 }[sh.framing]; if (Hmin && 2 * camera.position.distanceTo(hp) * Math.tan(camera.fov * Math.PI / 360) < Hmin * 0.9) console.warn('DEFAUT', sh.start, 'cadrage trop serré', sh.framing);
       if (built.colBlocked && !built.colAlt) console.warn('DEFAUT', sh.start, 'sujet caché par le décor', sh.framing);
-      if (built.cull && built.cull.has(built.focus)) console.warn('DEFAUT', sh.start, 'sujet retiré du plan', sh.framing); } }
+      if (built.cull && built.cull.has(built.focus)) console.warn('DEFAUT', sh.start, 'sujet retiré du plan', sh.framing); }
+    if (sh.framing !== 'over_shoulder' && sh.framing !== 'pov') { const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);   // jamais un corps SANS TÊTE dans l'image
+      for (const c of [...built.chars, ...(built.extras || [])]) { if (c === built.focus || c.pov || !c.root.visible || (built.cull && built.cull.has(c)) || (sh.props3d || []).some(p => p.owner && c.spec && p.owner === c.spec.role)) continue;
+        const sc = c.scale || 1, hc = headTop(c).add(new THREE.Vector3(0, -0.22 * sc, 0)).project(camera);
+        const inF = (hy) => { const q = c.root.position.clone().add(new THREE.Vector3(0, hy * sc, 0)); if (q.clone().sub(camera.position).dot(fwd) < 0.05) return false; const n = q.project(camera); return Math.abs(n.x) < 0.95 && Math.abs(n.y) < 0.95; };
+        if ((inF(0.3) || inF(0.85)) && (hc.y > 1.0 || Math.abs(hc.x) > 1.05)) { console.warn('DEFAUT', sh.start, 'corps sans tête dans l image', sh.framing, c.spec && c.spec.role); break; } } } }
   if (built.seatHide) for (const e of built.seatHide) e.root.visible = false;   // passager dont le siège a été retiré (trop près de l'objectif)
   if (STYLE2D) { const m = MOODS[built.shot.mood || built.info.mood || ''] || MOODS['']; const tint = new THREE.Color('#ffffff').lerp(new THREE.Color(m.hemiCol || '#ffffff'), 0.35);
     const fd = SPEC.film && built.focus && built.shot.framing !== 'insert' && built.shot.framing !== 'wide' ? camera.position.distanceTo(headPos(built.focus)) : 0;
