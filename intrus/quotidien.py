@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import sys
@@ -108,9 +109,49 @@ def seed_for(episode: int) -> int:
     return 7 if episode == 1 else episode * 1000 + 7  # ép. 1 = graine validée par Bryan le 01/12
 
 
-def metadata(episode: int, ep) -> tuple[str, str]:
-    pool = {"noel": TITLES_NOEL, "cahier": CAHIER_TITLES}.get(ep.theme, TITLES)
-    title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
+# 15/12 : un titre déjà publié (au « #N » près) fait chuter le Short à quelques vues (#26 « Only 1% » 16 vues,
+# ép. du 15/12 « Level 5 Is Impossible! Find The Odd One » 2 vues). Chaque titre est donc UNIQUE : modèle
+# « défi » + objet du jour, et on saute tout titre déjà présent dans l'historique.
+TITLE_TEMPLATES = [
+    "Find The Odd {Obj}! Level 5 Is Impossible",
+    "Can You Spot The Odd {Obj}? Only Geniuses Pass Level 5",
+    "One {Obj} Is Different! Can You Find It?",
+    "Spot The Odd {Obj} Out Before Time Runs Out!",
+    "Which {Obj} Is Different? Level 5 Is Insane",
+    "Find The Different {Obj}! Can You Beat Level 5?",
+    "Odd {Obj} Out Challenge! How Far Can You Go?",
+    "Only Sharp Eyes Find The Odd {Obj}!",
+    "Can You Find The Odd {Obj} In 3 Seconds?",
+    "Find The Odd One Out: {Obj} Edition! Level 5 Is Hard",
+    "Spot The Different {Obj}! 99% Fail Level 5",
+    "Where Is The Odd {Obj}? Test Your Eyes!",
+]
+
+
+def base_title(title: str) -> str:
+    """Titre sans le « #N » final ni la casse, pour comparer avec l'historique."""
+    return re.sub(r"\s*#\d+\s*$", "", title).strip().lower()
+
+
+def unique_title(episode: int, objs: list[str], used: set[str]) -> str:
+    objs = [o for o in dict.fromkeys(objs)] or ["One"]
+    n = len(TITLE_TEMPLATES)
+    for k in range(n * len(objs)):
+        tpl = TITLE_TEMPLATES[(episode + k) % n]
+        obj = objs[(k // n + episode) % len(objs)]
+        t = tpl.format(Obj=obj.replace("_", " ").title())
+        if base_title(t) not in used:
+            return t
+    return f"Find The Odd One Out! Puzzle Number {episode}"
+
+
+def metadata(episode: int, ep, used: set[str] | None = None) -> tuple[str, str]:
+    used = used or set()
+    if ep.theme in ("noel", "cahier"):
+        pool = {"noel": TITLES_NOEL, "cahier": CAHIER_TITLES}[ep.theme]
+        title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
+    else:
+        title = f"{unique_title(episode, [lv.obj for lv in ep.levels], used)} #{episode}"
     names = ", ".join(lv.obj for lv in ep.levels)
     intro = "Christmas edition! " if ep.theme == "noel" else ""
     if ep.theme == "cahier":
@@ -195,7 +236,8 @@ def main() -> int:
     else:
         ep = short.build(episode, seed, avoid, theme, prefer_not)
         short.produce(ep, video)
-    title, desc = metadata(episode, ep)
+    used = {base_title(e.get("title", "")) for e in history["episodes"]}
+    title, desc = metadata(episode, ep, used)
     summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps([lv.obj for lv in ep.levels], ensure_ascii=False)}")
     problems = check_video(video)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/2,scale=216:-1,tile=10x2",
