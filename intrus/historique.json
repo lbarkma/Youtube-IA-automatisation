@@ -527,6 +527,22 @@
     "smiley",
     "rocket"
    ]
+  },
+  {
+   "ep": 35,
+   "date": "2026-12-15",
+   "slot": 20,
+   "seed": 35007,
+   "video_id": "d3bQlYjXIK4",
+   "title": "Where Is The Odd Clock? Test Your Eyes! #35",
+   "theme": "",
+   "objects": [
+    "clock",
+    "cupcake",
+    "mushroom",
+    "house",
+    "apple"
+   ]
   }
  ]
 }
