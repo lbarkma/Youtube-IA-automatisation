@@ -948,7 +948,10 @@ window.render = function (t) {
   badges.sort((p, q) => q.d - p.d);
   const labels = [];   // 14/12 étiquette « talent copié » : posée au-dessus de la main droite du perso (sinon de la tête)
   for (const c of built.chars) { const LB = c.spec && c.spec.label; if (!LB || LB.off || c.pov || c.root.visible === false) continue;
-    let wp = null; const hd = c.arms && c.arms[1] && c.arms[1].hand; if (hd) { wp = new THREE.Vector3(); hd.getWorldPosition(wp); }
+    // 15/12 : une étiquette qui dit ce que la voix « voit » sur quelqu'un (icône œil, ou over:'head') va AU-DESSUS DE LA TÊTE :
+    // près de la main elle tombait sur les sous-titres du Short (« Crush : 10 ans » sur « en premier, »).
+    const overHead = LB.over === 'head' || LB.icon === 'eye';
+    let wp = null; const hd = !overHead && c.arms && c.arms[1] && c.arms[1].hand; if (hd) { wp = new THREE.Vector3(); hd.getWorldPosition(wp); }
     if (!wp || built.shot.framing === 'wide') wp = (headsBy[c.spec.role] ? null : headPos(c));
     let sx, sy; if (wp) { const q = wp.project(camera); if (q.z > 1) continue; sx = (q.x + 1) / 2 * RW; sy = (1 - q.y) / 2 * RH; } else { const H0 = headsBy[c.spec.role]; sx = H0[0]; sy = H0[1] - H0[2] * 1.2; }
     const gauge = LB.t1 != null && LB.t0 != null ? 1 - (t - LB.t0) / Math.max(0.1, LB.t1 - LB.t0) : 1;
