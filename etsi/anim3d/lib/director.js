@@ -645,7 +645,14 @@ window.render = function (t) {
           if (built.focus && D * (1 - f) >= 1.0) { built.colPull = Math.max(built.colPull || 0, f); continue; }   // la caméra AVANCE devant le meuble (vers le sujet)
           if (built.focus && o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 1.5) built.colBlocked = true;   // un grand décor (cloison, vitre, hotte) entre la caméra et le sujet
           if (o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 6) continue;   // jamais le sol / un grand mur entier
-          built.colHide.add(o); } }
+          built.colHide.add(o); }
+        if (built.focus) for (const dy of [0.3, -0.6]) {   // 15/12 v5 : aussi le HAUT de la tête (hotte qui coupe le crâne) et le BUSTE (comptoir devant une contre-plongée)
+          const f2 = from.clone(); f2.y += dy; const d2 = camera.position.clone().sub(f2), D2 = d2.length(); if (D2 < 0.5) continue;
+          const r2 = new THREE.Raycaster(f2, d2.normalize(), 0.25, D2 - 0.05);
+          for (const h of r2.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skip.has(o) || o.userData.noColHide || !o.geometry || !o.geometry.boundingSphere) continue;
+            const R = o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z);
+            if (R > 0.6) { built.colBlocked = true; break; }
+            if (R <= 6) built.colHide.add(o); } } }
       sides.forEach((v, m) => { m.side = v; });
       animate(built, t); cameraFor(built, t, u); }
     if (built.colBlocked && built.focus && built.colAlt === undefined) {   // caméra de secours : de 3/4 face, du côté de celui à qui il parle, à 1,5 m
