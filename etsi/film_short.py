@@ -15,12 +15,17 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from .anim3d.longue_auto import SPOKEN_OBJECTS
 from .config import Config
 from .llm import ask_structured
 from .utils import log, run
 
 ACTIONS = ["talk", "think", "shock", "laugh", "nervous", "angry", "sad", "cry", "scared", "panic", "point", "wave",
-           "celebrate", "facepalm", "shrug", "phone", "read", "clap", "tremble", "cower"]
+           "celebrate", "facepalm", "shrug", "phone", "read", "clap", "tremble", "cower",
+           # 15/12 : actions que la voix raconte souvent (manger, boire, courir…) et que le moteur sait jouer (chars2d)
+           "eat", "devour", "drink", "fan", "hand_mouth", "run", "fall", "jump", "dance", "hug", "write", "type", "sleep",
+           "shiver", "cook", "guitar", "piano", "hands_up", "push", "show_obj", "look_around", "whisper", "surprised", "cheer",
+           "scratch_head", "sulk", "thumbs_up", "raise_hand", "hand_out"]
 FACES = ["neutral", "smile", "grin", "laugh", "shock", "scared", "nervous", "angry", "stern", "sad", "cry", "think",
          "smug", "calm", "content", "sly", "relief", "tired", "shy", "love", "embarrassed"]
 SETS_HELP = {
@@ -41,6 +46,9 @@ SETS_HELP = {
     "gym_real": "gymnase (a, b, c, court, stand)",
     "tv_stage_real": "plateau télé (host, jury, center, a, b)",
 }
+# 15/12 : seuls ces objets existent dans la bibliothèque du moteur (dessinés dans la main / gros plan). Un objet hors liste
+# (« un piment », Short du 15/12 18h) n'apparaît jamais à l'image → l'histoire doit en prendre un de la liste.
+SHOW_OBJECTS = sorted({prop for _, prop in SPOKEN_OBJECTS} | {"phone", "coin"})
 LANGS = "es (espagnol), it (italien), de (allemand), en (anglais), ja (japonais), ru (russe), zh (chinois), ko (coréen), pt (portugais), ar (arabe)"
 
 
@@ -53,12 +61,12 @@ class FilmLine(BaseModel):
     expr: str = Field(description="Visage de celui qu'on montre : " + ", ".join(FACES))
     react: str = Field(description="Visage de celui qui écoute (même liste) ou vide")
     keys: list[str] = Field(description="0 à 2 mots de la phrase à mettre en JAUNE dans les sous-titres")
-    show: str = Field(description="Objet montré en gros plan dans la main (phone, coin) ou vide")
+    show: str = Field(description="Objet montré en gros plan dans la main, UNIQUEMENT parmi : " + ", ".join(SHOW_OBJECTS) + " ; sinon vide")
     translate_lang: str = Field(description="Si la réplique est dite dans une langue étrangère : code langue (" + LANGS + "), sinon vide")
     translate_fr: str = Field(description="Si langue étrangère : la traduction française affichée dans la bulle, sinon vide")
     label_role: str = Field(description="Si la phrase parle de quelque chose d'ÉCRIT ou VISIBLE sur une personne (secret, pensée, chiffre, "
                                         "compte à rebours…) : le rôle qui le porte (présent dans la scène), sinon vide")
-    label_text: str = Field(description="Le texte affiché à l'image au-dessus de ce rôle, 2 à 6 mots (ex. « A triché au bac »), sinon vide")
+    label_text: str = Field(description="Le texte affiché à l'image au-dessus de ce rôle, 2 à 4 mots, 22 caractères max (ex. « A triché au bac »), sinon vide")
 
 
 class FilmScene(BaseModel):
@@ -105,7 +113,11 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
    - tout ce que la voix dit lire, voir écrit, voir au-dessus de quelqu'un (secret, pensée, chiffre) est AFFICHÉ :
      label_role + label_text sur la réplique où on le découvre (le texte affiché = ce que dit la voix, en court) ;
    - un objet nommé est montré (show) ou tenu ; une action dite (manger, tomber, brûler, courir) est jouée (do) ;
-   - le lieu nommé est le décor de la scène ; le narrateur ne décrit jamais une chose absente de l'image.
+   - le lieu nommé est le décor de la scène ; le narrateur ne décrit jamais une chose absente de l'image ;
+   - seuls les objets de la liste « show » existent : si l'histoire parle d'un autre objet ou aliment, CHANGE-LE pour un
+     objet de la liste (jamais un objet qu'on ne verra pas) ;
+   - une sensation physique (douleur, pincement, brûlure, faim) se voit : la réplique montre (on) celui qui la CAUSE en
+     train d'agir (do), puis celui qui la RESSENT qui réagit (do + expr) ; celui qui agit est bien celui qu'on montre.
 
 FORMAT : 10 à 14 répliques en tout, 80 à 110 mots prononcés. Les persos PARLENT (au moins la moitié des répliques
 sont des dialogues, pas du narrateur). Répliques courtes (4 à 16 mots). Chaque réplique de narr a un « on ».
@@ -121,13 +133,15 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
               "Vérifie avant de répondre : pouvoir + autre personne à l'écran dans la 1re réplique ; fin A/B ; "
               "chaque perso a une raison crédible d'agir ; 30-40 s.")
     fs = ask_structured(cfg, SYSTEM, prompt, FilmShort)
-    for _ in range(2):   # 14/12 : la voix qui « lit » ou « voit » quelque chose doit l'avoir à l'image (label)
-        bad = unseen_lines(fs)
+    for _ in range(2):   # 14-15/12 : tout ce que dit la voix doit être à l'image, sinon le script est réécrit
+        bad = unseen_lines(fs) + invalid_lines(fs)
+        if not bad:
+            bad = review_visible(cfg, fs)
         if not bad:
             break
-        log.warning("Short film : %d réplique(s) qui parlent d'une chose invisible, réécriture : %s", len(bad), bad)
-        fs = ask_structured(cfg, SYSTEM, prompt + "\n\nATTENTION, version précédente refusée : ces répliques parlent de quelque "
-                            "chose d'écrit ou de visible sans label_role/label_text (règle 9) : " + " | ".join(bad), FilmShort)
+        log.warning("Short film : %d réplique(s) dont l'image ne suit pas la voix, réécriture : %s", len(bad), bad)
+        fs = ask_structured(cfg, SYSTEM, prompt + "\n\nATTENTION, version précédente REFUSÉE car l'image ne montrerait pas ce que "
+                            "dit la voix (règle 9). Problèmes : " + " | ".join(bad), FilmShort)
     fs.question = question
     return fs
 
@@ -148,6 +162,52 @@ def unseen_lines(fs: FilmShort) -> list[str]:
             if not any(x.label_text.strip() and x.label_role in cast for x in near):
                 bad.append(ln.text)
     return bad
+
+
+def invalid_lines(fs: FilmShort) -> list[str]:
+    """Champs que le moteur ne sait pas montrer : objet hors bibliothèque, action inconnue, étiquette trop longue."""
+    bad = []
+    for sc in fs.scenes:
+        for ln in sc.lines:
+            if ln.show.strip() and ln.show.strip() not in SHOW_OBJECTS:
+                bad.append(f"« {ln.text} » : objet show « {ln.show} » inexistant (choisis dans la liste ou change l'objet de l'histoire)")
+            d = ln.do.strip()
+            if d.startswith("give:") and d[5:] not in SHOW_OBJECTS:
+                bad.append(f"« {ln.text} » : give:{d[5:]} inexistant")
+            elif d and not d.startswith(("walk_to:", "give:")) and d not in ACTIONS:
+                bad.append(f"« {ln.text} » : action « {d} » inconnue")
+            if len(ln.label_text.strip()) > 26:
+                bad.append(f"« {ln.text} » : label_text trop long (22 caractères max)")
+    return bad
+
+
+class VisibleReview(BaseModel):
+    problems: list[str] = Field(description="Une entrée par réplique dont l'image ne montrera PAS ce que dit la voix : "
+                                            "« texte de la réplique » : ce qui manque. Liste vide si tout se voit.")
+
+
+REVIEW = """Tu es le monteur d'un Short dessiné. Le moteur montre UNIQUEMENT : le décor de la scène, le perso « on » (ou
+celui qui parle), son action « do », son visage « expr », la réaction « react » de celui à qui il parle, l'objet « show »
+en gros plan dans sa main, l'étiquette « label » au-dessus d'un perso, et la bulle de traduction. Rien d'autre.
+Pour chaque réplique, vérifie que tout ce que la voix dit (objet, aliment, action, geste, sensation physique, lieu, chose
+écrite ou visible) sera réellement à l'image grâce à ces champs, et que l'action est montrée sur LE BON perso (si la voix
+dit « tu croques », c'est hero qui mange, pas un autre). Signale aussi une phrase absurde ou incompréhensible.
+Sois strict mais concret : ne signale que ce qui manquerait vraiment à l'écran."""
+
+
+def review_visible(cfg: Config, fs: FilmShort) -> list[str]:
+    """Relecture par Claude : chaque réplique est-elle montrée par les champs que le moteur sait rendre ?"""
+    rows = []
+    for sc in fs.scenes:
+        rows.append(f"## Scène {sc.set} (présents : {', '.join(sc.cast)})")
+        for ln in sc.lines:
+            f = {k: getattr(ln, k) for k in ("on", "to", "do", "expr", "react", "show", "label_role", "label_text") if getattr(ln, k)}
+            rows.append(f"- {ln.who} : « {ln.text} » {json.dumps(f, ensure_ascii=False)}")
+    try:
+        return ask_structured(cfg, REVIEW, "\n".join(rows), VisibleReview).problems
+    except Exception as e:   # la relecture ne doit jamais bloquer la production
+        log.warning("Relecture « l'image suit la voix » impossible : %s", e)
+        return []
 
 
 HERO = {"top": "hoodie", "color": "#2f5fe0", "pants": "#2a2f45", "hair": "bald", "strings": "#7fd0ff"}
@@ -191,7 +251,7 @@ def to_longue_script(fs: FilmShort) -> dict:
 
                 d["translate"] = {"lang": ln.translate_lang, "vo": re.sub(r"^\s*\[[^\]]*\]\s*", "", ln.text), "vf": ln.translate_fr}
             if ln.label_text.strip() and ln.label_role in cast:   # 14/12 ce que la voix dit lire/voir s'affiche au-dessus du perso
-                d["label"] = {"role": ln.label_role, "text": ln.label_text.strip()[:40], "icon": "eye", "at": 0.2}
+                d["label"] = {"role": ln.label_role, "text": ln.label_text.strip()[:26], "icon": "eye", "at": 0.2}
             lines.append(d)
         for d in lines:   # un perso qui parle doit être dans le décor
             if d["who"] != "narr" and d["who"] not in cast:

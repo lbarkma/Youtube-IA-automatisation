@@ -318,8 +318,11 @@ function drawIcon(g, name, x, y, r) {
 function drawTalentLabel(g, L, S, tShot) {
   const ap = L.at != null ? clamp((tShot - L.at) / 0.35) : 1; if (ap <= 0) return;
   const off = L.off_at != null ? clamp((tShot - L.off_at) / 0.9) : 0; if (off >= 1) return;   // 14/12 talent qui s'efface : l'étiquette pâlit, se fissure et part en miettes
-  const k = (ap < 1 ? easeBack(ap) : 1) * (1 - 0.25 * off), fs = 50 * S * (L.scale || 1), txt = String(L.text || '');
-  g.save(); g.font = `900 ${fs}px ${FONT}`; const tw = g.measureText(txt).width, hasG = L.hours != null, w = tw + fs * 2.5, h = fs * (hasG ? 2.4 : 1.7);
+  const k = (ap < 1 ? easeBack(ap) : 1) * (1 - 0.25 * off), txt = String(L.text || '');
+  let fs = 50 * S * (L.scale || 1);
+  g.save(); g.font = `900 ${fs}px ${FONT}`;
+  { const room = (L.W || 1e9) - 40 * S, need = g.measureText(txt).width + fs * 2.5; if (need > room) { fs *= room / need; g.font = `900 ${fs}px ${FONT}`; } }   // 15/12 étiquette coupée au bord du 9:16 : elle rétrécit pour tenir en entier
+  const tw = g.measureText(txt).width, hasG = L.hours != null, w = tw + fs * 2.5, h = fs * (hasG ? 2.4 : 1.7);
   let x = L.x, y = L.y - h * 0.5 - 70 * S;   // au-dessus de la main, sans la cacher
   x = Math.max(w / 2 + 16 * S, Math.min(L.W - w / 2 - 16 * S, x)); y = Math.max(h / 2 + 16 * S, Math.min(L.H - h / 2 - 16 * S, y));   // main hors champ : l'étiquette reste dans l'image
   if (L.at != null && tShot - L.at < 0.6) {   // éclair d'apparition (la bague brille au moment de la poignée de main)
