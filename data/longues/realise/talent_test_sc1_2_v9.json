@@ -445,12 +445,12 @@
     },
     {
      "who": "marco",
-     "text": "[excited] Le plongeur ! Bonsoir.",
+     "text": "[shouting] SERVICE ! [excited] Ah, le plongeur ! Bonsoir.",
      "do": "point",
      "expr": "grin",
      "react": "nervous",
      "to": "hero",
-     "_idee": "Marco pointe le héros puis ses mains sales ; le héros gêné cache ses mains."
+     "_idee": "Marco crie son cri en envoyant une assiette, puis salue le plongeur."
     },
     {
      "who": "narr",
@@ -473,14 +473,13 @@
      "text": "Un oignon en quatre secondes. Six poêles en l'air. Les crevettes retombent dans l'ordre.",
      "on": "hero",
      "show": {
-      "act": "fall",
-      "name": "frying_pan"
+      "act": "flip"
      },
      "do": "narr",
      "expr": "smug",
      "react": "shock",
      "to": "marco",
-     "_idee": "Insert sur les poêles qui retombent pile en place pendant la démonstration ; Marco reste bouche bée."
+     "_idee": "Poêle qui fait sauter la nourriture, maîtrisée."
     },
     {
      "who": "marco",
