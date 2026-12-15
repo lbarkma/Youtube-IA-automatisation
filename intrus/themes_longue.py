@@ -31,6 +31,8 @@ WINTER = {
     "count": [("snowman", "snowman_without_snow"), ("penguin", "seal"), ("christmas_tree", "evergreen_tree"),
               ("glowing_star", "star"), ("snowflake", "sparkles")],
     "thumb": ("SNOWMAN", "snowman", "penguin"),
+    "thumbs": [("SNOWMAN", "snowman", "penguin"), ("PENGUIN", "penguin", "seal"), ("FOX", "fox", "wolf"),
+               ("SNOWFLAKE", "snowflake", "sparkles"), ("OWL", "owl", "bird")],
     "intro": ["glowing_star", "hot_beverage", "snowflake", "wrapped_gift"],
 }
 
@@ -55,6 +57,9 @@ CHRISTMAS = {
     "count": [("wrapped_gift", "ribbon"), ("christmas_tree", "evergreen_tree"), ("glowing_star", "star"),
               ("candy", "lollipop"), ("bell", "candle")],
     "thumb": ("GIFT", "wrapped_gift", "ribbon"),
+    "thumbs": [("GIFT", "wrapped_gift", "ribbon"), ("SANTA", "mx_claus", "snowman"), ("TREE", "christmas_tree", "evergreen_tree"),
+               ("BELL", "bell", "candle"), ("SOCK", "socks", "gloves"), ("STAR", "glowing_star", "star"),
+               ("COOKIE", "cookie", "doughnut")],
     "intro": ["christmas_tree", "wrapped_gift", "mx_claus", "bell"],
 }
 
@@ -231,14 +236,29 @@ FACES = {
     "intro": ["star-struck", "smiling_face_with_sunglasses", "ghost", "nerd_face"],
 }
 
-# Ordre des éditions (graine 1 = Winter, déjà publiée le 13/12). Après la liste, on repart du début avec
-# de nouvelles grilles (graine différente) et le numéro d'édition dans le titre (« Christmas Edition #2 »).
+# Ordre des éditions (graine 1 = Winter 13/12, 2 = Christmas 14/12, 3 = Animals 15/12).
+# 15/12 point stats : Christmas fait 3x les vues de Winter au même âge → éditions de Noël un jour sur deux
+# jusqu'au 25/12 (graines 4 à 13 = 16 au 25/12), puis la rotation normale.
 ORDER = [WINTER, CHRISTMAS, ANIMALS, SWEETS, OCEAN, FRUIT, SPORTS, SPACE, FARM, FACES]
+SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
+            CHRISTMAS, SWEETS, CHRISTMAS, WINTER, CHRISTMAS, OCEAN, CHRISTMAS, WINTER, CHRISTMAS, CHRISTMAS]
+
+
+def _edition(seed: int) -> tuple[dict, int]:
+    if seed <= len(SCHEDULE):
+        th = SCHEDULE[seed - 1]
+        return th, sum(1 for t in SCHEDULE[:seed] if t is th)
+    after = [t for t in ORDER if t is not CHRISTMAS]  # plus de Noël après le 25/12
+    k = seed - len(SCHEDULE) - 1
+    off = after.index(FRUIT)  # reprend à Fruit (Sweets et Ocean déjà passés dans SCHEDULE)
+    th = after[(k + off) % len(after)]
+    before = sum(1 for t in SCHEDULE if t is th)
+    return th, before + sum(1 for j in range(k + 1) if after[(j + off) % len(after)] is th)
 
 
 def for_seed(seed: int) -> dict:
-    return ORDER[(seed - 1) % len(ORDER)]
+    return _edition(seed)[0]
 
 
 def round_of(seed: int) -> int:
-    return (seed - 1) // len(ORDER) + 1
+    return _edition(seed)[1]

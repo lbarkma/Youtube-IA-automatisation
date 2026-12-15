@@ -1119,7 +1119,8 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     import cairo
     th = themes_longue.for_seed(seed)
     if word is None:
-        word, normal, other = th["thumb"]
+        opts = th.get("thumbs", [th["thumb"]])
+        word, normal, other = opts[(themes_longue.round_of(seed) - 1) % len(opts)]
         odds = ((other, None), (normal, ("hue", 0.5)))
     Wt, Ht = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, Wt, Ht)
