@@ -25,6 +25,7 @@ Sortie : la liste des plans (spec["shots"]) + champs globaux (board).
 from __future__ import annotations
 
 import json
+import re
 import math
 import random
 import sys
@@ -262,6 +263,8 @@ class Stage:
     # -------------------------------------------------------------- plans
     def char(self, role, action, expr=None, **k):
         c = {"role": role, "action": action, "xz": [round(self.pos[role][0], 3), round(self.pos[role][1], 3)]}
+        if action == "read" and "hold" not in k and "holding" not in k and not self.holding.get(role) and getattr(self, "_read_obj", None):
+            c["holding"] = self._read_obj   # 15/12 il lit CE dont on parle (la lettre), pas un livre sorti de nulle part
         if self.slot.get(role) and self.seated.get(role):
             c["pos"] = self.slot[role]; c.pop("xz")
         if expr:
@@ -274,9 +277,15 @@ class Stage:
             c["yaw_deg"] = 180   # devant le tableau : face à la classe
         return c
 
+    def pool(self, lst):
+        """Gestes d'attente permis dans cette scène (sans objet sorti de nulle part)."""
+        co = getattr(self, "can_obj", {"phone": True, "pen": True})
+        out = [a for a in lst if not (a == "fid_phone" and not co["phone"]) and not (a in ("hold_pen", "fid_pen") and not co["pen"])]
+        return out or ["idle"]
+
     def speaker_action(self, role, do):
         if do == "narr":   # 13/12 voix off : le héros vit la phrase (mains occupées, regard), pas toujours la main au menton
-            return self.rng.choice(["fidget", "fid_rub", "desk_hands"] if self.seated.get(role) else NARR_STAND)
+            return self.rng.choice(["fidget", "fid_rub", "desk_hands"] if self.seated.get(role) else self.pool(NARR_STAND))
         if do in EMOTION_ACTIONS:
             return do
         return self.rng.choice(TALK_SIT if self.seated.get(role) else TALK_STAND)
@@ -349,7 +358,7 @@ class Stage:
             dz = -dz   # en face, de l'autre côté de la table
         if not self.seated.get(on):
             ty = 0.76 if self.set_key in self.DESK else 0.01   # 14/12 debout sans table dans ce lieu : l'objet tombe / se renverse PAR TERRE (il flottait à 76 cm)
-            if show["act"] in ("flip", "burn"):
+            if show["act"] in ("flip", "burn", "chop"):
                 ty = 0.9   # 14/12 poêle / casserole : à hauteur du plan de travail ou du feu, jamais par terre
         px, pz = round(x + (0.08 if dz > 0 else -0.08) + (0.2 if show["act"] == "spill" else 0), 3), round(z + dz, 3)
         if self.set_key == "cafeteria_real":
@@ -361,7 +370,7 @@ class Stage:
         pr = {"kind": "act_" + show["act"], "pos": [px, ty, pz], "color": show.get("color"), "overflow": show.get("overflow", True),
               "sleeve": show.get("sleeve") or role.get("color") or "#2f5fe0", "name": show.get("name"), "at": show.get("at", 0.15)}
         pr = {k: v for k, v in pr.items() if v is not None}
-        if show["act"] in ("flip", "burn"):   # 14/12 crêpe qui saute (monte de 55 cm) / casserole qui fume : vue de 3/4 assez large pour TOUT voir
+        if show["act"] in ("flip", "burn", "chop"):   # 14/12 crêpe qui saute (monte de 55 cm) / casserole qui fume : vue de 3/4 assez large pour TOUT voir
             sl = self.G.get("slots") or {}
             spot = next(((k, sl[k]) for k in ("stove", "counter", "counter_b", "pass", "table") if k in sl), None)
             if spot:   # posé SUR le feu / le comptoir / la table du décor (jamais en l'air à côté d'une table)
@@ -371,8 +380,10 @@ class Stage:
                 L = math.hypot(cx - px, cz - pz) or 1.0; ux, uz = (cx - px) / L, (cz - pz) / L
             else:
                 ux, uz = 0.3, sg * 0.95; L = math.hypot(ux, uz); ux, uz = ux / L, uz / L
-            up = 0.24 if show["act"] == "flip" else 0.3
-            dd = 1.2 if show["act"] == "flip" else 1.05
+            up = {"flip": 0.24, "chop": 0.12}.get(show["act"], 0.3)
+            dd = {"flip": 1.2, "chop": 0.72}.get(show["act"], 1.05)
+            if show["act"] == "chop":   # le bras qui coupe arrive de CÔTÉ (jamais vers l'objectif : la manche cachait tout)
+                pr["rotY"] = round(math.atan2(ux, uz) + math.pi * 1.22, 3)   # 3/4 : bras vers le fond sur le côté, oignon vu de biais
             self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.2, hide=list(self.pos),   # les persos ne bouchent JAMAIS l'objet (corps sans tête derrière la poêle)
                      cam_pos=[round(px + ux * dd + uz * 0.25, 3), round(ty + up + 0.2, 3), round(pz + uz * dd - ux * 0.25, 3)],
                      cam_look=[px, round(ty + up, 3), pz], cam_fov=48, near_cull=0.25)
@@ -384,10 +395,16 @@ class Stage:
                  cam_look=[round(px - 0.03 if pour else px - 0.02, 3), round(ty + (0.17 if pour else 0.005), 3), round(pz if pour else pz - sg * 0.02, 3)],
                  cam_fov=46 if pour else 42, near_cull=0.25)
 
+    SET_TINT = {"crepe_real": "#c8804a", "resto_kitchen_real": "#b8a888", "classroom_real": "#a8b8c8", "kitchen_real": "#c8b090"}   # fond flou des inserts dessinés
     SMALL = {"ring", "coin", "key", "pill", "earring", "watch", "badge", "usb", "student_card", "glove", "onion"}
 
     def obj_insert(self, s0, s1, who, name):
         x, z = self.pos.get(who, (0, 0)); dz, ty = self.DESK.get(self.set_key, (0.45, 0.76))
+        if name in self.SMALL and name != "onion":   # 15/12 RÈGLE GÉNÉRALE : petit objet = gros plan DESSINÉ de la main qui le tient (tenu à bout de bras, une bague faisait 5 pixels)
+            role = (self.spec.get("roles") or {}).get(who) or {}
+            self.add(s0, s1, "insert", [], camera="static", insert2d="hand_obj", sleeve=role.get("color") or "#2f5fe0",
+                     insert_opts={"name": name, "glow": name in ("ring", "key", "badge", "earring", "watch")}, insert_color=self.SET_TINT.get(self.set_key, "#c8804a"))
+            return
         if not self.seated.get(who):   # debout (pas de table) : il le TEND vers nous, gros plan visage + main (jamais un objet qui flotte)
             self.add(s0, s1, "medium", [self.char(who, "show_obj", None, hold={"right": name})], focus=0, camera="zoom_in")   # recadré plus bas (show_obj)
             return
@@ -580,6 +597,11 @@ class Stage:
     # -------------------------------------------------------------- un « temps » du script
     def beat(self, bt: dict, first: bool):
         a, b = float(bt["start"]), float(bt["end"])
+        sh0, tx0 = bt.get("show"), (bt.get("_txt") or bt.get("text") or "")
+        ro = sh0 if isinstance(sh0, str) and sh0 in ("red_letter", "paper", "book") else \
+            "red_letter" if re.search(r"lettre|facture|courrier|paperasse|papier", tx0, re.I) else None
+        if ro or not hasattr(self, "_read_obj"):
+            self._read_obj = ro   # reste le papier dont la scène parle (une phrase suivante sans le mot « lettre » ne sort pas un livre)
         who, to = bt["who"], bt.get("to")
         if bt.get("flush"):   # 13/12 la tête de celui qui parle change de couleur pendant la réplique (« rouge tomate »)
             self.__dict__.setdefault("_flushes", []).append((a, b, bt.get("flush_who") or who, bt["flush"]))
@@ -798,6 +820,8 @@ class Stage:
         if show and len(segs) == 1 and b - a >= 2 * MIN_SHOT:
             segs = [(a, (a + b) / 2), ((a + b) / 2, b)]
         listeners = [to_role] if to_role else [r for r in self.others_present(who)][:2]
+        if bt.get("_narr"):   # 15/12 voix off : l'image illustre la phrase ; pas de plan « réaction » d'un perso que la phrase ne nomme pas
+            listeners = [r for r in listeners if self.named(r, bt.get("_txt") or bt.get("text") or "")]
         ins_i = 0 if len(segs) == 1 or bt.get("_narr") else 1   # 14/12 voix off : l'image de ce qui est dit TOMBE sur la phrase (plan court = l'objet seul)
         for i, (s0, s1) in enumerate(segs):
             self._t = (s0, s1)
@@ -839,7 +863,7 @@ class Stage:
             if i % 2 == 1 and listeners:   # réaction de celui qui écoute
                 L = listeners[(i // 2) % len(listeners)]
                 react = react or REACT_TO.get(expr or "", None)   # 14/12 sans consigne : il réagit à l'émotion de celui qui parle (pas un visage neutre)
-                ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(LISTEN_STAND[:5] if self.tall(L) > 1.05 else LISTEN_STAND))
+                ract = REACT_SIT.get(react or "", "fidget") if self.seated.get(L) else (react if react in EMOTION_ACTIONS else self.rng.choice(self.pool(LISTEN_STAND[:5] if self.tall(L) > 1.05 else LISTEN_STAND)))
                 cs = [self.char(L, ract, react or "neutral", face_to=who)]
                 if react and s1 - s0 >= 1.2:   # 14/12 TOI : la réaction ARRIVE pendant le plan (visage calme, puis il encaisse)
                     cs[0]["faces"] = [[0, "neutral" if react not in ("neutral", "calm") else "think"], [round((s1 - s0) * 0.35, 2), react]]
@@ -868,9 +892,68 @@ class Stage:
                     self.add(s0, s1, fr, [sp], focus=0)
             self.n_tight += 1
 
+    LEAVE = re.compile(r"\b(part|partent|sort|sortent|s'[ée]loigne|s'en va|quitte|file|repart|dispara[iî]t)\b", re.I)
+
+    def named(self, role, txt):
+        """La phrase nomme-t-elle ce perso (clé du rôle ou son nom affiché) ?"""
+        names = {role.lower()}
+        r = (self.spec or {}).get("roles", {}).get(role) or {}
+        for k in ("name", "label"):
+            if isinstance(r.get(k), str) and r[k]:
+                names.add(r[k].lower())
+        t = (txt or "").lower()
+        return any(re.search(r"(?<![\w])" + re.escape(n) + r"(?![\w])", t) for n in names)
+
+    def exits(self, beats: list[dict]) -> None:
+        """15/12 RÈGLE GÉNÉRALE (test talent : le facteur restait planté derrière Mamie toute la scène, Marco « part chercher une caisse »
+        mais restait à l'image) : 1) un perso qui n'a PLUS de rôle dans la scène (ne parle plus, personne ne lui parle, on ne le nomme
+        plus, aucun geste avec lui) quitte le plan 1,5 s après sa dernière intervention ; 2) une phrase qui dit qu'il part le retire de
+        l'image jusqu'à ce qu'il reparle. Jamais le héros, jamais le sujet d'un plan."""
+        if not self.shots or not beats:
+            return
+        roles = [r for r in self.pos if r != "hero"]
+        def involved(bt, r):
+            txt = (bt.get("_txt") or "").lower()
+            return (bt.get("who") == r and not bt.get("_narr")) or bt.get("to") == r or bt.get("show_on") == r or str(bt.get("do", "")).endswith(":" + r) \
+                or re.search(r"(?<!\bdu )(?<!\bde )\b" + re.escape(r.lower()) + r"\b", txt) is not None or (bt.get("_narr") and bt.get("who") == r)   # « la lettre DU facteur » ne le fait pas rester
+        gone: dict[str, list[tuple[float, float]]] = {}
+        for r in roles:
+            inv = [bt for bt in beats if involved(bt, r)]
+            last = max((float(bt["end"]) for bt in inv), default=None)
+            if last is not None and last + 1.5 < self.shots[-1]["end"]:
+                gone.setdefault(r, []).append((last + 1.5, 1e9))
+            for bt in beats:   # « Marco part chercher une caisse » : hors de l'image jusqu'à ce qu'il reparle
+                txt = bt.get("_txt") or ""
+                m = re.search(r"\b" + re.escape(r) + r"\b[^.!?]{0,40}" + self.LEAVE.pattern, txt, re.I)
+                if m:
+                    back = min((float(b["start"]) for b in beats if b.get("who") == r and not b.get("_narr") and float(b["start"]) > float(bt["start"])), default=1e9)
+                    gone.setdefault(r, []).append((float(bt["start"]) + 0.3, back))
+        for sh in self.shots:
+            cs = sh.get("chars") or []
+            foc = cs[sh.get("focus", 0)]["role"] if cs else None
+            for r, spans in gone.items():
+                if not any(a <= sh["start"] + 0.05 and sh["start"] < b for a, b in spans):
+                    continue
+                if r == foc:   # plan de réaction sur quelqu'un qui est parti : on cadre le héros à la place (jamais un absent à l'image)
+                    hi = next((i for i, c in enumerate(cs) if c["role"] == "hero"), None)
+                    if hi is None or any(b.get("who") == r and not b.get("_narr") and float(b["start"]) < sh["end"] and float(b["end"]) > sh["start"] for b in beats):
+                        continue
+                    sh["focus"] = hi
+                    for kk in ("cam_pos", "cam_look", "cam_head"):
+                        sh.pop(kk, None)
+                    cs[hi]["action"] = cs[hi].get("action") if cs[hi].get("action") not in (None, "idle") else "think"
+                sh["hide"] = sorted(set((sh.get("hide") or []) + [r]))
+
     def run(self, scene: dict) -> list[dict]:
+        txt = " ".join(str(b.get("_txt") or b.get("text") or "") for b in scene["beats"])
+        # 15/12 RÈGLE GÉNÉRALE : un geste « mains occupées » ne fait JAMAIS apparaître un objet dont l'histoire ne parle pas
+        # (Mamie sortait un téléphone en écoutant parler de la lettre). Téléphone / stylo seulement si la scène en parle.
+        self.can_obj = {"phone": bool(re.search(r"t[ée]l[ée]phone|portable|smartphone|\bsms\b|message|appel|vid[ée]o|insta|tiktok", txt, re.I)) or "phone" in self.holding.values(),
+                        "pen": bool(re.search(r"stylo|crayon|cahier|copie|devoir|cours|classe|prof", txt, re.I)) or self.set_key == "classroom_real"}
         for i, bt in enumerate(sorted(scene["beats"], key=lambda x: x["start"])):
             self.beat(bt, i == 0 and not scene.get("suite"))   # 14/12 suite d'une scène coupée par un plan de coupe : pas de 2e plan d'ensemble
+        if not scene.get("cutaway"):
+            self.exits(sorted(scene["beats"], key=lambda x: x["start"]))
         for s in self.shots:   # 12/12 TOI : le visage change pendant le plan (l'expression évolue : malin → sûr de lui, inquiet → peur…)
             d = s["end"] - s["start"]
             for c in s.get("chars", []):

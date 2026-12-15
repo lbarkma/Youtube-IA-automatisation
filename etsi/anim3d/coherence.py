@@ -1,0 +1,121 @@
+"""15/12 CONTRÔLE DE COHÉRENCE d'un script de longue, AVANT les voix et le rendu.
+
+Retour de Bryan (test « talent », 2 scènes) : « je dis Recommandé, signez ici toutes les 2 min » arrivait sans que l'on ait vu
+le facteur (la scène qui l'amenait avait été coupée), et la mise en scène faisait serrer la main de Mamie (ce qui, dans
+l'histoire, remplace le talent). Règle générale : un spectateur qui découvre la vidéo sans contexte doit comprendre CHAQUE
+phrase. Toute réplique qui parle d'un objet, d'une personne, d'une manie, d'un événement ou d'un lieu doit l'avoir montré ou
+dit AVANT ; chaque réplique découle de la précédente ; rien ne contredit les règles de l'histoire ; la mise en scène (do, show)
+n'ajoute aucun événement que le texte ne dit pas.
+
+Deux niveaux :
+- controle_local(script) : vérifications sans IA (perso qui parle absent de la scène, geste à deux avec un absent,
+  geste qui a un effet dans l'histoire alors que le texte n'en parle pas).
+- controle(script) : Claude relit tout le script comme un spectateur et liste les vrais problèmes (avec une correction).
+longue_auto refuse de lancer les voix tant qu'il reste un problème (script "coherence": false pour forcer).
+
+    python -m etsi.anim3d.coherence script.json        # affiche les problèmes, code 1 s'il y en a
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from pydantic import BaseModel
+
+
+class Probleme(BaseModel):
+    scene: int        # numéro de la scène (0 = première)
+    ligne: int        # numéro de la réplique dans la scène
+    texte: str        # la réplique en cause (copiée)
+    probleme: str     # ce qu'un spectateur ne comprendrait pas, en une phrase
+    correction: str   # la correction proposée (réplique à ajouter avant, à déplacer ou à réécrire)
+
+
+class Rapport(BaseModel):
+    problemes: list[Probleme]
+
+
+SYSTEM = """Tu es un spectateur exigeant qui découvre une vidéo YouTube française (dessin animé, voix off en « tu ») SANS AUCUN
+contexte : tu ne connais que ce que le script a déjà dit ou montré. Tu relis le script réplique par réplique, dans l'ordre.
+Pour chaque réplique, vérifie :
+1. AMENÉ AVANT : tout ce qu'elle mentionne (objet, personne, manie, phrase répétée, événement, lieu, règle, chiffre) a déjà été
+   montré ou dit plus tôt dans CE script. « Je dis X toutes les deux minutes » sans avoir vu d'où vient X = problème.
+2. ENCHAÎNEMENT : elle répond ou découle de ce qui précède ; une question reçoit une réponse ; on ne réagit pas à une chose avant
+   qu'elle arrive (« Qu'est-ce que tu fais à mon poste ? » avant de voir le héros à ce poste = problème).
+3. RÈGLES DE L'HISTOIRE : rien ne contredit une règle énoncée ou ce qui s'est passé (ex. un pouvoir qui ne garde que la dernière
+   personne touchée ; un objet donné qu'on n'a jamais vu donner ; « pourquoi tu me la donnes » alors qu'on ne l'a pas vu).
+4. MISE EN SCÈNE : les champs do / show / lieu ne doivent pas ajouter un événement que le texte ne dit pas et qui changerait
+   l'histoire (ex. do "handshake:<rôle>" alors que, dans l'histoire, serrer une main a un effet que personne ne mentionne).
+5. MOTIVATION : chaque perso a une raison crédible de dire ou faire ce qu'il fait.
+Ne signale QUE les vrais problèmes qu'un spectateur remarquerait (pas le style, pas les blagues absurdes assumées, pas ce qui sera
+expliqué juste après de façon évidente). Pour chacun, propose une correction concrète et courte, dans le ton du script
+(réplique à ajouter AVANT, à déplacer, ou à réécrire). Si tout est clair, renvoie une liste vide."""
+
+# gestes qui ont un EFFET dans l'histoire quand le script le dit (règle du pouvoir) : jamais ajoutés par la mise en scène seule
+STORY_GESTURES = ("handshake",)
+HAND_WORDS = re.compile(r"serr\w* la main|poignée de main|main tendue|tend la main|serrer une main", re.I)
+
+
+def _texte(script: dict) -> str:
+    out = []
+    for si, sc in enumerate(script.get("scenes", [])):
+        cast = ", ".join(sorted(sc.get("cast", {})))
+        out.append(f"\n=== SCÈNE {si} — décor {sc.get('set', '?')} — présents : {cast}")
+        for li, ln in enumerate(sc.get("lines", [])):
+            extra = {k: ln[k] for k in ("do", "show", "lieu") if ln.get(k)}
+            who = "VOIX OFF" if ln.get("who") == "narr" else ln.get("who")
+            out.append(f"[{si}.{li}] {who} : {ln.get('text', '')}" + (f"   (mise en scène : {json.dumps(extra, ensure_ascii=False)})" if extra else ""))
+    return "\n".join(out)
+
+
+def controle_local(script: dict) -> list[dict]:
+    """Vérifications sans IA : erreurs que l'on peut voir sans comprendre l'histoire."""
+    res = []
+    power = HAND_WORDS.search(json.dumps(script.get("scenes", []), ensure_ascii=False)) is not None   # le pouvoir passe par la main
+    for si, sc in enumerate(script.get("scenes", [])):
+        cast = set(sc.get("cast", {}))
+        for li, ln in enumerate(sc.get("lines", [])):
+            who, txt, do = ln.get("who"), ln.get("text", ""), str(ln.get("do") or "")
+            if who and who != "narr" and cast and who not in cast:
+                res.append(dict(scene=si, ligne=li, texte=txt, probleme=f"« {who} » parle mais n'est pas dans la scène.", correction=f"ajouter {who} au cast ou changer qui parle"))
+            if ":" in do:
+                g, other = do.split(":", 1)
+                if g in ("handshake", "bise", "hug", "elbow", "highfive") and cast and other not in cast:
+                    res.append(dict(scene=si, ligne=li, texte=txt, probleme=f"geste {g} avec « {other} », absent de la scène.", correction="changer le geste ou ajouter le perso"))
+                if power and g in STORY_GESTURES:   # serrer une main a un effet dans cette histoire : il faut que le texte le dise
+                    near = " ".join(x.get("text", "") for x in sc["lines"][max(0, li - 1): li + 2])
+                    if not HAND_WORDS.search(near):
+                        res.append(dict(scene=si, ligne=li, texte=txt, probleme="la mise en scène fait serrer une main (ce qui a un effet dans l'histoire) mais le texte n'en parle pas.",
+                                        correction="geste sans effet (point, show) ou dire la poignée de main dans le texte"))
+    return res
+
+
+def controle(script: dict) -> list[dict]:
+    """Contrôle complet : local + relecture par Claude comme un spectateur sans contexte."""
+    res = controle_local(script)
+    from ..config import load_config
+    from ..llm import ask_structured
+    titre = script.get("title", "")
+    prompt = (f"Titre de la vidéo : {titre}\n(Le titre est la promesse : le spectateur le connaît.)\n"
+              f"Script complet, dans l'ordre :\n{_texte(script)}\n\nListe les problèmes de compréhension.")
+    rep = ask_structured(load_config(), SYSTEM, prompt, Rapport)
+    res += [p.model_dump() for p in rep.problemes]
+    return res
+
+
+def rapport(problemes: list[dict]) -> str:
+    if not problemes:
+        return "Cohérence : aucun problème."
+    lignes = [f"Cohérence : {len(problemes)} problème(s)"]
+    for p in problemes:
+        lignes.append(f"- [{p['scene']}.{p['ligne']}] « {p['texte'][:90]} » : {p['probleme']} → {p['correction']}")
+    return "\n".join(lignes)
+
+
+if __name__ == "__main__":
+    s = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    pb = controle_local(s) if "--local" in sys.argv else controle(s)
+    print(rapport(pb))
+    sys.exit(1 if pb else 0)

@@ -38,6 +38,7 @@ from ..config import load_config
 # bibliothèque props*.js), même si le script ne l'a pas demandé. Ex. : « t'as rattrapé ma tasse » sans tasse à l'image
 # (Short du 14/12 18h). Le nom doit suivre un déterminant (« ma tasse », « un verre ») : « il montre » n'est pas une montre.
 _DET = r"(?:\b(?:ma|ta|sa|la|le|les|mes|tes|ses|mon|ton|son|un|une|des|du|ce|cet|cette|ces|notre|votre|leur|leurs)\s+|\b[ld]['’])"
+_DET += r"(?:(?:vieil|vieux|vieilles?|petite?s?|grande?s?|nouvel|nouveaux?|nouvelles?|bel|beaux?|belles?|gross?e?s?|[ée]normes?|jolie?s?|derni[eè]re?s?|premi[eè]re?s?|autres?|seule?s?|propres?)\s+)?"   # 15/12 « sa VIEILLE bague »
 SPOKEN_OBJECTS = [(re.compile(_DET + r"(?:" + pat + r")\b", re.I), prop) for pat, prop in [
     (r"tasses?|mugs?|caf[ée]s?", "cup"), (r"verres?", "glass"), (r"bouteilles?", "water_bottle"),
     (r"cl[ée]s?|clefs?", "key"), (r"livres?|bouquins?", "book"), (r"cahiers?|copies?", "notebook"),
@@ -115,7 +116,7 @@ def sentence_parts(txt: str, seg, t: float, dur: float, min_len: float = 1.1):
 # phrase → ce qu'on voit (14/12 : un spectateur sans le son doit comprendre chaque phrase de la voix off)
 VISUALS = [
     (r"serr\w* la main", lambda to: {"do": f"handshake:{to}"} if to else {}),
-    (r"oignons?|d[ée]coup|[ée]minc", lambda to: {"do": "chop"}),
+    (r"oignons?|d[ée]coup|[ée]minc", lambda to: {"show": {"act": "chop"}}),   # 15/12 un geste « couper » sans planche ni couteau ne se lit pas : on MONTRE la coupe
     (r"po[êe]les? en l'air|jongl", lambda to: {"show": {"act": "flip", "turns": 1}}),
     (r"\bpiano\b", lambda to: {"do": "piano"}),
     (r"\bguitare\b", lambda to: {"do": "guitar"}),
@@ -319,6 +320,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
                 elif re.search(r"\beuros?\b|\bballes\b|\bpi[èe]ces?\b|\bargent\b|\bfric\b", txt, re.I):
                     bt["show"] = "coin"   # 13/12 argent dont on parle : la pièce en gros plan dans la main (TOI en montre souvent)
+            show_before = last_show
             if ln.get("show") or bt.get("show"):
                 last_show = t
             for k in ("to", "react", "show", "board", "heights", "climb", "label", "mood", "fx", "translate", "flush", "flush_who", "translate_who", "live"):
@@ -339,9 +341,21 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                 free = next((x for x in autos if not x.get("show")), None)
                 if free is not None:
                     free["show"] = explicit_show
+            if narr:   # 15/12 chaque PHRASE qui nomme un objet le montre (« Ce matin, Mamie t'a offert sa vieille bague. » : la bague à l'image)
+                ls = show_before
+                ex_done = any(au.get("show") == explicit_show for au in autos)
+                for (p0, _, st), au in zip(parts, autos):
+                    if au.get("show"):
+                        ls = p0
+                    elif not au and len(parts) > 1:
+                        ob = spoken_object(st)
+                        if ob and isinstance(explicit_show, str) and (not ex_done or ob in ("envelope", "paper") and explicit_show == "red_letter"):   # même objet, même image (pas lettre rouge puis enveloppe)
+                            ob, ex_done = explicit_show, True   # l'objet choisi par le script pour cette réplique (lettre rouge) plutôt que le générique
+                        if ob and p0 - ls > 1.5:
+                            au["show"] = ob; ls = p0
             in_cut = None   # (décor, beats) du plan de coupe en cours
             for k, ((p0, p1, st), au) in enumerate(zip(parts, autos)):
-                pb = bt | {"start": round(p0, 3), "end": round(p1, 3)}
+                pb = bt | {"start": round(p0, 3), "end": round(p1, 3), "_txt": st}
                 if len(parts) > 1 and k > 0:
                     pb.pop("label", None)
                 if len(parts) > 1 and k < len(parts) - 1:   # le geste / la couleur du script vont sur la DERNIÈRE phrase (la chute), avant : voix off neutre
@@ -562,6 +576,16 @@ def main(argv: list[str] | None = None) -> int:
         else:
             script = realise(script)
             rp.write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 15/12 CONTRÔLE DE COHÉRENCE avant toute voix : chaque phrase doit être comprise par un spectateur sans contexte
+    # (ce dont elle parle a été montré ou dit avant, enchaînement, règles de l'histoire, mise en scène qui n'invente rien).
+    from .coherence import controle, controle_local, rapport
+    if script.get("coherence", True):
+        full = not a.dry_run and os.environ.get("ANTHROPIC_API_KEY")
+        pb = controle(script) if full else controle_local(script)
+        (out / "coherence.md").write_text(rapport(pb) + "\n", encoding="utf-8")
+        print(rapport(pb))
+        if pb and not a.dry_run:
+            raise SystemExit("Script refusé : corriger les problèmes de cohérence (coherence.md) avant les voix.")
     build(script, out, a.dry_run)
     return 0
 

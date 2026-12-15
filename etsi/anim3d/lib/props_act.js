@@ -1,7 +1,7 @@
 // 13/12 Objets qui JOUENT dans le vrai décor (relevé TOI « toutes les langues » : le jus coule, le verre se remplit puis
 // déborde, le pantalon est trempé). Chaque objet est un groupe posé sur une table (origine = pied du verre / de la tasse)
 // avec userData.act(ts) appelé à chaque image, ts = temps depuis le début du plan.
-// Spec d'un plan : "props3d": [{"kind": "act_pour" | "act_spill" | "act_fall" | "act_ring" | "act_flip" (crêpe qui saute dans la poêle) | "act_burn" (casserole qui brûle, fumée), "pos": [x, y, z], "rotY",
+// Spec d'un plan : "props3d": [{"kind": "act_pour" | "act_spill" | "act_fall" | "act_ring" | "act_flip" (crêpe qui saute dans la poêle) | "act_burn" (casserole qui brûle, fumée) | "act_chop" (oignon coupé au couteau), "pos": [x, y, z], "rotY",
 //   "color" (liquide), "overflow" (déborde), "sleeve" (couleur de la manche qui tient la bouteille), "at" (début de l'action, s),
 //   "speed" (×), "name" (objet qui tombe, act_fall)}]
 import { THREE, clamp, lerp, ease, easeOut } from './core.js';
@@ -198,8 +198,39 @@ function actBurn(pr) {
   return g;
 }
 
+
+// 15/12 « Un oignon en quatre secondes » : planche, oignon, couteau tenu par la main du perso qui coupe en rafale ;
+// chaque tranche bascule quand la lame l'a passée (l'action se lit sans le son).
+function actChop(pr) {
+  const g = new THREE.Group(), at = pr.at ?? 0.15, T = pr.dur ?? 1.5;
+  const board = inked(new THREE.BoxGeometry(0.42, 0.022, 0.28), std('#c9965a', { roughness: 0.8 }), 1.02); board.position.y = 0.011; g.add(board);
+  const R = 0.058, N = 8, w = 2 * R / N, slices = [];
+  for (let i = 0; i < N; i++) {
+    const x = R - w * (i + 0.5), r = Math.sqrt(Math.max(0.0004, R * R - x * x));
+    const sl = new THREE.Group(); const m = inked(new THREE.CylinderGeometry(r, r, w * 0.92, 24), std(i % 2 ? '#e7c873' : '#dcb45c', { roughness: 0.6 }), 1.05);
+    m.rotation.z = Math.PI / 2; sl.add(m);
+    const core = new THREE.Mesh(new THREE.CircleGeometry(r * 0.62, 20), std('#f7efd2')); core.rotation.y = Math.PI / 2; core.position.x = w * 0.47; sl.add(core);
+    sl.position.set(x, 0.022 + R * 0.92, 0); sl.userData.x = x; sl.userData.r = r; g.add(sl); slices.push(sl);
+  }
+  const tip = inked(new THREE.ConeGeometry(0.014, 0.03, 10), std('#b98a3a'), 1.1); tip.position.set(R + 0.012, 0.022 + R * 0.92, 0); tip.rotation.z = -Math.PI / 2; g.add(tip);
+  const knife = new THREE.Group(); g.add(knife);
+  const blade = inked(new THREE.BoxGeometry(0.006, 0.06, 0.2), std('#d9dde3', { metalness: 0.6, roughness: 0.2 }), 1.03); blade.position.set(0, 0.03, 0.02); knife.add(blade);
+  const handle = inked(new THREE.CapsuleGeometry(0.014, 0.1, 4, 8), std('#2a2a30'), 1.1); handle.rotation.x = Math.PI / 2; handle.position.set(0, 0.05, 0.19); knife.add(handle);
+  const hand = gloveArm(pr.sleeve); hand.position.set(0, 0.07, 0.21); knife.add(hand);
+  const sleeve = inked(new THREE.CylinderGeometry(0.05, 0.06, 1.3, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05);   // assez longue pour sortir du cadre
+  sleeve.rotation.x = Math.PI / 2 - 0.3; sleeve.position.set(0.01, 0.07 + 0.296 * 0.68, 0.21 + 0.955 * 0.68); knife.add(sleeve);
+  g.userData.act = (ts) => {
+    const t = ts - at, u = clamp(t / T), kx = R + 0.01 - u * (2 * R + 0.02);
+    const up = t > 0 && u < 1 ? Math.abs(Math.sin(t * Math.PI * 5.5)) : 0.6;
+    knife.position.set(kx, 0.022 + Math.min(R * 1.9, 0.004 + up * R * 1.9), 0);
+    slices.forEach(sl => { const cut = kx < sl.userData.x - w * 0.5, k = cut ? clamp((sl.userData.x - w * 0.5 - kx) / 0.03) : 0;
+      sl.rotation.z = 0.55 * k; sl.position.x = sl.userData.x + 0.012 * k; sl.position.y = 0.022 + R * 0.92 - (R * 0.92 - sl.userData.r * 0.55) * k; });
+  };
+  return g;
+}
+
 export function buildAct(pr, makeProp) {
-  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle, act_flip: actFlip, act_burn: actBurn }[pr.kind];
+  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle, act_flip: actFlip, act_burn: actBurn, act_chop: actChop }[pr.kind];
   if (!f) return null;
   const g = f(pr, makeProp); g.position.set(...pr.pos); g.userData.x0 = pr.pos[0]; if (pr.rotY && pr.kind !== 'act_ring') g.rotation.y = pr.rotY; if (pr.scale) g.scale.setScalar(pr.scale);
   if (pr.mirror) g.scale.x *= -1;   // 14/12 versé depuis la gauche (le bras vient de l'épaule du perso de gauche)

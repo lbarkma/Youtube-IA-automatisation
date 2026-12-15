@@ -56,6 +56,8 @@ Pour CHAQUE réplique d'une scène, tu décides ce que les persos FONT à l'imag
 - L'IMAGE SUIT LA VOIX, mot pour mot : si la voix off raconte un autre lieu, un souvenir ou une habitude (« en cuisine, tu as brûlé de l'eau »),
   mets lieu = le décor de cette action et montre l'action (show {"act": "burn"}) ; si elle décrit un geste (« le saut de l'ange, double tour »),
   montre CE geste (show {"act": "flip"} pour une crêpe qui saute), jamais une émotion sans rapport. Un spectateur sans le son doit comprendre.
+- La mise en scène ne change JAMAIS l'histoire : aucun geste qui aurait un effet dans le récit si le texte ne le dit pas
+  (ex. dans une histoire où serrer une main copie un talent, pas de handshake sans « serre la main » dans le texte).
 - N'invente aucun lieu, rôle ou objet hors des listes. Une réplique sans idée forte garde do = "talk" (ou "narr" pour la voix off).
 Réponds pour TOUTES les répliques de la scène, dans l'ordre.
 Dans « manques », liste en quelques mots chaque geste, objet ou action que tu aurais voulu utiliser mais qui n'est pas dans le vocabulaire
