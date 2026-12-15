@@ -85,6 +85,12 @@ SETS = {
     },
 }
 # 13/12 lieux de la longue « choisir ton âge » (lib/sets_real3.js) : persos autour de l'origine, décor riche derrière (-z) ET devant (+z, contrechamps)
+def _inside(bounds, slots, m=0.45):
+    """15/12 banc d'essai : la place « far » (z = -3) tombait DERRIÈRE le mur de la cuisine → une place HORS de la pièce y est ramenée."""
+    x0, x1, z0, z1 = bounds
+    return {n: p if x0 <= p[0] <= x1 and z0 <= p[1] <= z1 else (round(min(max(p[0], x0 + m), x1 - m), 3), round(min(max(p[1], z0 + m), z1 - m), 3)) for n, p in slots.items()}
+
+
 def _gen(bounds, slots, front, back, fov=52, **k):
     return {"near_wide": True, "bounds": bounds, "slots": {"a": (-0.6, 0.6), "b": (0.6, 0.3), "c": (1.4, 1.2), "d": (-1.4, 1.3), "far": (0.0, -3.0), **slots},
             "seated": set(k.pop("seated", ())), "aisles": [-1.5, 0.0, 1.5], "front_z": 99, "desk_zone": (99, 99), "board_z": 99,
@@ -121,6 +127,9 @@ try:   # 14/12 lieux de la longue « copier un talent » (fichier tenu par ce fi
     SETS.update(SETS5)
 except ImportError:
     pass
+for _g in SETS.values():   # toutes les places de tous les lieux (même ceux ajoutés plus tard) dans la pièce
+    if _g.get("bounds"):
+        _g["slots"] = _inside(_g["bounds"], _g["slots"])
 
 SET_ALIASES = {"classe_real": "classroom_real", "couloir_real": "hallway_real", "cour_real": "schoolyard_real",
                "cantine_real": "cafeteria_real", "chambre_real": "teen_bedroom_real", "piscine_real": "pool_real"}
