@@ -575,6 +575,22 @@
     "clock",
     "apple"
    ]
+  },
+  {
+   "ep": 38,
+   "date": "2026-12-16",
+   "slot": 17,
+   "seed": 38007,
+   "video_id": "30n6glvFB4s",
+   "title": "One Star Is Different! Can You Find It? #38",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "cat",
+    "mushroom",
+    "star",
+    "rocket"
+   ]
   }
  ]
 }
