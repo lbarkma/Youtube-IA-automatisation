@@ -206,6 +206,7 @@ class Stage:
         self.board = None
         self.n_tight = 0
         self.n_extras = scene.get("extras")   # 13/12 nombre de figurants voulu dans cette scène (0 = personne autour)
+        self.extras_at = scene.get("extras_at")   # 16/12 foule demandée par la scène (« 600 personnes devant la crêperie ») : places des figurants
         self.y: dict[str, float] = {r: float(v) for r, v in (scene.get("heights") or {}).items()}   # 13/12 persos en hauteur (tour, échelle)
         self.climb: dict[str, tuple] = {}   # rôle -> (t0, t1, y0, y1) pendant le temps en cours
 
@@ -342,6 +343,8 @@ class Stage:
                 k["hide"] = hide
         if self.n_extras is not None:
             k.setdefault("extras", self.n_extras)
+        if self.extras_at:
+            k.setdefault("extras_at", self.extras_at)
         s = {"start": round(start, 3), "end": round(end, 3), "bg": self.set_key, "framing": framing, "chars": chars, "focus": focus,
              "camera": k.pop("camera", None) or ("auto" if (self.spec or {}).get("film") else self.rng.choice(["dolly", "static", "pan_left", "pan_right", "zoom_in"]))}
         s.update(k)
@@ -349,7 +352,8 @@ class Stage:
             self._open_state = (dict(self.pos), dict(self.seated), dict(self.y))
         self.shots.append(s)
 
-    DESK = {"classroom_real": (0.52, 0.765), "cafeteria_real": (0.42, 0.765)}   # table devant un perso assis : (décalage vers l'avant, hauteur du plateau)
+    DESK = {"classroom_real": (0.52, 0.765), "cafeteria_real": (0.42, 0.765)}
+    PIANO_KEYS = {"station_real": (-1.0, 0.805, -1.64)}   # 16/12 clavier du vrai piano du décor (lib/sets_real5.js) : le gros plan des mains se pose dessus   # table devant un perso assis : (décalage vers l'avant, hauteur du plateau)
 
     def act_insert(self, s0, s1, who, show):
         on = show.get("on") or who
@@ -369,7 +373,25 @@ class Stage:
         role = (self.spec.get("roles") or {}).get(show.get("by") or who) or {}
         pr = {"kind": "act_" + show["act"], "pos": [px, ty, pz], "color": show.get("color"), "overflow": show.get("overflow", True),
               "sleeve": show.get("sleeve") or role.get("color") or "#2f5fe0", "name": show.get("name"), "at": show.get("at", 0.15)}
+        if show.get("n"):
+            pr["n"] = int(show["n"])
         pr = {k: v for k, v in pr.items() if v is not None}
+        if show["act"] == "piano":   # 16/12 clavier en gros plan + mains du perso (jamais un perso qui joue dans le vide, piano dans le dos)
+            kp = self.PIANO_KEYS.get(self.set_key)
+            if kp:
+                px, ty, pz = kp
+            else:   # lieu sans piano : clavier sur pieds devant lui
+                px, ty, pz = round(x, 3), 0.82, round(z + 0.45, 3); pr["stand"] = True
+            pr["pos"] = [px, ty, pz]
+            self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.15, hide=list(self.pos),
+                     cam_pos=[round(px + 0.72, 3), round(ty + 0.36, 3), round(pz + 0.3, 3)], cam_look=[round(px - 0.08, 3), round(ty + 0.08, 3), pz], cam_fov=46, near_cull=0.25)
+            return
+        if show["act"] == "juggle":   # 16/12 massues qui tournent en l'air au-dessus des deux mains (bras qui sortent par le bas)
+            px, ty, pz = round(x, 3), 1.15, round(z + 0.35, 3)
+            pr["pos"] = [px, ty, pz]
+            self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.2, hide=list(self.pos),
+                     cam_pos=[round(px + 0.15, 3), round(ty + 0.12, 3), round(pz + 1.55, 3)], cam_look=[px, round(ty + 0.32, 3), pz], cam_fov=50, near_cull=0.25)
+            return
         if show["act"] in ("flip", "burn", "chop"):   # 14/12 crêpe qui saute (monte de 55 cm) / casserole qui fume : vue de 3/4 assez large pour TOUT voir
             sl = self.G.get("slots") or {}
             spot = next(((k, sl[k]) for k in ("stove", "counter", "counter_b", "pass", "table") if k in sl), None)
@@ -399,6 +421,13 @@ class Stage:
     SMALL = {"ring", "coin", "key", "pill", "earring", "watch", "badge", "usb", "student_card", "glove", "onion"}
 
     def obj_insert(self, s0, s1, who, name):
+        ft = (self.G.get("features") or {}).get(name)
+        if ft:   # 16/12 l'objet fait partie du décor (la photo au mur de la crêperie) : la caméra va LE voir, personne ne le tient
+            fx, fy, fz, nx, nz = ft
+            self.add(s0, s1, "insert", [], camera="dolly", hide=list(self.pos),
+                     cam_pos=[round(fx + nx * 0.95 - nz * 0.18, 3), round(fy + 0.05, 3), round(fz + nz * 0.95 + nx * 0.18, 3)],
+                     cam_look=[fx, fy, fz], cam_fov=40, near_cull=0.3)
+            return
         x, z = self.pos.get(who, (0, 0)); dz, ty = self.DESK.get(self.set_key, (0.45, 0.76))
         if name in self.SMALL and name != "onion":   # 15/12 RÈGLE GÉNÉRALE : petit objet = gros plan DESSINÉ de la main qui le tient (tenu à bout de bras, une bague faisait 5 pixels)
             role = (self.spec.get("roles") or {}).get(who) or {}
@@ -623,12 +652,21 @@ class Stage:
             self.climb = {}
 
     def _beat(self, bt, first, a, b, who, to):
+        if bt.get("do") in ("piano", "guitar"):   # 16/12 RÈGLE : jouer d'un instrument = gros plan des MAINS sur l'instrument (piano dans le dos, mains dans le vide sinon) ; le perso, lui, fredonne
+            if bt["do"] == "piano" and not bt.get("show"):
+                bt["show"] = {"act": "piano"}
+            bt["do"] = "hum"
         do = bt.get("do", "talk"); expr = bt.get("expr"); react = bt.get("react")
         to_role = to if to in self.pos else None
 
         if do.startswith("walk_to:"):
             target = do.split(":", 1)[1]
             dest = self.stand_near(target, who) if target in self.pos else self.G["slots"][target]
+            if target not in self.pos:   # 16/12 RÈGLE : la place visée est occupée (« tu t'assois » au piano de Gus) → l'occupant se décale d'un pas vers le centre, jamais deux persos l'un dans l'autre
+                for r_, p_ in list(self.pos.items()):
+                    if r_ != who and _d(p_, dest) < 0.45:
+                        sx = 0.9 if p_[0] <= 0 else -0.9
+                        self.pos[r_] = (round(p_[0] + sx, 3), round(p_[1] + 0.25, 3)); self.slot[r_] = None; self.seated[r_] = False
             keys, dur = self.walk(who, dest, a)
             self.seated[who] = False; self.slot[who] = None
             face = target if target in self.pos else None

@@ -1,7 +1,7 @@
 // 13/12 Objets qui JOUENT dans le vrai décor (relevé TOI « toutes les langues » : le jus coule, le verre se remplit puis
 // déborde, le pantalon est trempé). Chaque objet est un groupe posé sur une table (origine = pied du verre / de la tasse)
 // avec userData.act(ts) appelé à chaque image, ts = temps depuis le début du plan.
-// Spec d'un plan : "props3d": [{"kind": "act_pour" | "act_spill" | "act_fall" | "act_ring" | "act_flip" (crêpe qui saute dans la poêle) | "act_burn" (casserole qui brûle, fumée) | "act_chop" (oignon coupé au couteau), "pos": [x, y, z], "rotY",
+// Spec d'un plan : "props3d": [{"kind": "act_pour" | "act_spill" | "act_fall" | "act_ring" | "act_flip" (crêpe qui saute dans la poêle) | "act_burn" (casserole qui brûle, fumée) | "act_chop" (oignon coupé au couteau) | "act_piano" (clavier + mains) | "act_juggle" (massues en l'air), "pos": [x, y, z], "rotY",
 //   "color" (liquide), "overflow" (déborde), "sleeve" (couleur de la manche qui tient la bouteille), "at" (début de l'action, s),
 //   "speed" (×), "name" (objet qui tombe, act_fall)}]
 import { THREE, clamp, lerp, ease, easeOut } from './core.js';
@@ -179,7 +179,33 @@ function actFlip(pr, makeProp) {
 }
 
 // 14/12 « En cuisine, tu as brûlé de l'eau » : casserole sur le feu, flammes, fumée noire qui monte (gag visible, pas juste dit).
+function actBurnLetter(pr) {   // 16/12 « elle la jette dans la poêle » : la LETTRE ROUGE tombe dans la poêle, noircit et part en fumée (v1 : une casserole qui brûle cachait la lettre)
+  const g = new THREE.Group(), at = pr.at ?? 0.1;
+  const pan = inked(new THREE.CylinderGeometry(0.15, 0.13, 0.03, 30), std('#2b2b31', { roughness: 0.4 }), 1.04); pan.position.y = 0.015; g.add(pan);
+  const h1 = inked(new THREE.CylinderGeometry(0.016, 0.018, 0.24, 10), std('#5a3a22'), 1.1); h1.position.set(0.27, 0.035, 0); h1.rotation.z = Math.PI / 2 - 0.06; g.add(h1);
+  const letter = new THREE.Group(); g.add(letter);
+  const env = inked(new THREE.BoxGeometry(0.17, 0.004, 0.11), std('#d8342e', { roughness: 0.7 }), 1.03); letter.add(env);
+  const flap = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.002, 0.004), std('#8a1a16')); flap.position.set(0, 0.003, -0.02); flap.rotation.y = 0.5; letter.add(flap);
+  const flap2 = flap.clone(); flap2.rotation.y = -0.5; letter.add(flap2);
+  const black = new THREE.Mesh(new THREE.CircleGeometry(0.06, 20), new THREE.MeshBasicMaterial({ color: '#141010', transparent: true })); black.rotation.x = -Math.PI / 2; black.position.y = 0.0035; letter.add(black);
+  const flames = [];
+  for (let k = 0; k < 8; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.08, 10), new THREE.MeshBasicMaterial({ color: k % 2 ? '#ffb020' : '#ff5a1f', transparent: true, opacity: 0.95 })); f.userData.k = k; letter.add(f); flames.push(f); }
+  const puffs = [];
+  for (let k = 0; k < 8; k++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), new THREE.MeshBasicMaterial({ color: '#3a3434', transparent: true, opacity: 0.8, depthWrite: false })); p.userData.k = k; g.add(p); puffs.push(p); }
+  g.userData.act = (ts) => {
+    const t = ts - at, fall = clamp(t / 0.35), burn = clamp((t - 0.45) / 1.6);
+    letter.position.set(0.0, 0.04 + 0.3 * (1 - easeOut(fall)), 0.0); letter.rotation.set(0.5 * (1 - fall), 0.3 * (1 - fall), 0.2 * (1 - fall));
+    black.scale.setScalar(0.05 + burn * 1.6); black.material.opacity = Math.min(1, burn * 2);
+    env.scale.set(1 - burn * 0.6, 1, 1 - burn * 0.6);
+    flames.forEach((f, i) => { const a = i / flames.length * Math.PI * 2, r = 0.035 + burn * 0.04; f.position.set(Math.cos(a) * r, 0.03, Math.sin(a) * r * 0.7); f.visible = t > 0.4 && burn < 0.98; f.scale.set(1, 0.7 + 0.5 * Math.sin(ts * 19 + i * 1.9) + burn, 1); });
+    puffs.forEach((p, i) => { const ph = ((Math.max(0, t - 0.5) * 0.5 + i / puffs.length) % 1); p.visible = t > 0.5 + i * 0.1;
+      p.position.set(Math.sin(i * 2.1 + ph * 3) * 0.04 * (1 + ph), 0.1 + ph * 0.6, Math.cos(i * 1.3) * 0.03); p.scale.setScalar(0.6 + ph * 2.2); p.material.opacity = 0.8 * (1 - ph); });
+  };
+  return g;
+}
+
 function actBurn(pr) {
+  if (/letter|envelope|lettre/.test(pr.name || '')) return actBurnLetter(pr);
   const g = new THREE.Group(), at = pr.at ?? 0.1;
   const pot = inked(new THREE.CylinderGeometry(0.12, 0.1, 0.12, 28, 1, true), std('#8a8f99', { metalness: 0.3, roughness: 0.35, side: THREE.DoubleSide }), 1.04); pot.position.y = 0.07; g.add(pot);
   const bottom = new THREE.Mesh(new THREE.CircleGeometry(0.1, 24), std('#222')); bottom.rotation.x = -Math.PI / 2; bottom.position.y = 0.02; g.add(bottom);
@@ -229,8 +255,76 @@ function actChop(pr) {
   return g;
 }
 
+// 16/12 « Tes doigts partent tout seuls » : gros plan du CLAVIER, deux mains (manches du perso) qui jouent, notes qui montent.
+// Jamais un perso qui joue « dans le vide » devant un piano dans son dos. "stand": true = clavier sur pieds (lieu sans piano).
+function actPiano(pr) {
+  const g = new THREE.Group(), at = pr.at ?? 0.1;
+  const W = 1.0, bed = inked(new THREE.BoxGeometry(W + 0.08, 0.05, 0.2), std('#17151a', { roughness: 0.3 }), 1.01); bed.position.set(0, -0.03, -0.02); g.add(bed);
+  const keys = [];
+  const nW = 18, kw = W / nW;
+  for (let i = 0; i < nW; i++) { const k = new THREE.Mesh(new THREE.BoxGeometry(kw * 0.92, 0.022, 0.14), std('#f7f4ec', { roughness: 0.5 })); k.position.set(-W / 2 + kw * (i + 0.5), 0.0, 0.0); g.add(k); keys.push(k); }
+  for (let i = 0; i < nW - 1; i++) if (i % 7 !== 2 && i % 7 !== 6) { const k = new THREE.Mesh(new THREE.BoxGeometry(kw * 0.55, 0.03, 0.085), std('#111014', { roughness: 0.35 })); k.position.set(-W / 2 + kw * (i + 1), 0.018, -0.03); g.add(k); }
+  if (pr.stand) {   // clavier sur pieds + pupitre (lieu sans vrai piano)
+    for (const x of [-0.45, 0.45]) { const l = inked(new THREE.BoxGeometry(0.04, 0.8, 0.04), std('#222'), 1.05); l.position.set(x, -0.43, -0.02); g.add(l); }
+    const back = inked(new THREE.BoxGeometry(W + 0.08, 0.3, 0.04), std('#17151a', { roughness: 0.3 }), 1.01); back.position.set(0, 0.1, -0.14); g.add(back);
+  }
+  const hands = [-1, 1].map(sd => {
+    const h = new THREE.Group(); g.add(h);
+    const glove = gloveArm(pr.sleeve); glove.rotation.x = -Math.PI / 2 + 0.25; h.add(glove);
+    const sl = inked(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05);
+    sl.rotation.x = Math.PI / 2 - 0.55; sl.position.set(0, 0.29, 0.5); h.add(sl);   // la manche part vers le pianiste (hors champ)
+    h.userData.sd = sd; return h;
+  });
+  const notes = [];
+  for (let k = 0; k < 6; k++) {
+    const n = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: '#2a2160', transparent: true });
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), mat); head.scale.set(1.25, 0.9, 0.6); n.add(head);
+    const stem = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.08, 0.006), mat); stem.position.set(0.024, 0.04, 0); n.add(stem);
+    if (k % 2) { const fl = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.008, 0.006), mat); fl.position.set(0.04, 0.078, 0); fl.rotation.z = -0.5; n.add(fl); }
+    n.userData.k = k; n.userData.mat = mat; g.add(n); notes.push(n);
+  }
+  g.userData.act = (ts) => {
+    const t = Math.max(0, ts - at);
+    keys.forEach(k => { k.position.y = 0; });
+    hands.forEach((h, i) => {
+      const step = Math.floor(t * 7 + i * 0.5), ph = (t * 7 + i * 0.5) % 1;
+      const base = h.userData.sd * 0.2 + Math.sin(t * 1.3 + i) * 0.08;
+      const kx = base + (((step * 7 + i * 3) % 5) - 2) * kw;
+      h.position.set(kx, 0.045 + 0.03 * Math.max(0, Math.cos(ph * Math.PI * 2)), 0.03);
+      const ki = Math.round((kx + W / 2) / kw - 0.5); if (ph < 0.45 && keys[ki]) keys[ki].position.y = -0.008;
+    });
+    notes.forEach(n => { const u = ((t * 0.45 + n.userData.k / notes.length) % 1); n.visible = ts > at + n.userData.k * 0.12;
+      n.position.set(-0.35 + n.userData.k * 0.14 + Math.sin(u * 6 + n.userData.k) * 0.04, 0.12 + u * 0.55, -0.05); n.userData.mat.opacity = u < 0.15 ? u / 0.15 : 1 - (u - 0.15) / 0.85; });
+  };
+  return g;
+}
+
+// 16/12 « Lucas jongle avec sept massues » : on VOIT les massues tourner en l'air au-dessus de deux mains (jamais une crêpe).
+function actJuggle(pr, makeProp) {
+  const g = new THREE.Group(), at = pr.at ?? 0, n = pr.n ?? 3, H = pr.h ?? 0.55, P = pr.period ?? (0.55 + n * 0.09);
+  const hands = [-1, 1].map(sd => {
+    const h = new THREE.Group(); g.add(h);
+    const glove = gloveArm(pr.sleeve); glove.rotation.x = Math.PI / 2; h.add(glove);
+    const sl = inked(new THREE.CylinderGeometry(0.05, 0.06, 1.2, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05);
+    sl.rotation.x = 0.35; sl.position.set(sd * 0.04, -0.58, -0.2); h.add(sl);   // bras qui descend hors du cadre
+    h.userData.sd = sd; return h;
+  });
+  const clubs = [];
+  for (let i = 0; i < n; i++) { const c = new THREE.Group(); const m = makeProp ? makeProp('club') : null;
+    if (m && !m.userData.missing) { m.position.y = -0.24; c.add(m); } else { const b = inked(new THREE.CylinderGeometry(0.035, 0.012, 0.45, 14), std('#f6f4ee'), 1.06); c.add(b); }
+    c.userData.i = i; g.add(c); clubs.push(c); }
+  g.userData.act = (ts) => {
+    const t = ts - at + 5;
+    hands.forEach(h => { const b = Math.sin(t / P * Math.PI * 2 * (n / 2) + (h.userData.sd > 0 ? Math.PI : 0)); h.position.set(h.userData.sd * (0.2 + 0.03 * b), -0.03 * Math.abs(b), 0); });
+    clubs.forEach(c => { const u = ((t / P) + c.userData.i / n) % 1, half = u < 0.5, v = half ? u * 2 : (u - 0.5) * 2, sd = half ? -1 : 1;
+      c.position.set(sd * 0.2 * Math.cos(v * Math.PI), 4 * H * v * (1 - v) * (half ? 1 : 0.88), half ? 0.0 : 0.07);
+      c.rotation.z = -sd * (v * Math.PI * 2 + 0.3); });
+  };
+  return g;
+}
+
 export function buildAct(pr, makeProp) {
-  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle, act_flip: actFlip, act_burn: actBurn, act_chop: actChop }[pr.kind];
+  const f = { act_pour: actPour, act_spill: actSpill, act_fall: actFall, act_ring: actRing, act_bottle: actBottle, act_flip: actFlip, act_burn: actBurn, act_chop: actChop, act_piano: actPiano, act_juggle: actJuggle }[pr.kind];
   if (!f) return null;
   const g = f(pr, makeProp); g.position.set(...pr.pos); g.userData.x0 = pr.pos[0]; if (pr.rotY && pr.kind !== 'act_ring') g.rotation.y = pr.rotY; if (pr.scale) g.scale.setScalar(pr.scale);
   if (pr.mirror) g.scale.x *= -1;   // 14/12 versé depuis la gauche (le bras vient de l'épaule du perso de gauche)

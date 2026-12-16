@@ -1,0 +1,2262 @@
+{
+ "title": "Et si tu pouvais COPIER n'importe quel TALENT en serrant une main ?",
+ "spec": {
+  "real": true,
+  "film": true,
+  "extras_badges": false,
+  "skin": "beige",
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.28,
+    "strings": "#e8f4e8"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#c8604a",
+    "inner": "#f4ece0",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#e8e8ee",
+    "girl": true,
+    "tall": 1.16,
+    "wrinkles": true,
+    "stoop": 8,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "bastien": {
+    "top": "hoodie",
+    "color": "#f2a72e",
+    "pants": "#3a5a9a",
+    "hair": "curly",
+    "hairColor": "#1a1410",
+    "tall": 1.3,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#1a1a22"
+   },
+   "ines": {
+    "top": "coat",
+    "color": "#d23a3a",
+    "pants": "#2a2f45",
+    "hair": "long",
+    "hairColor": "#2a1a12",
+    "girl": true,
+    "tall": 1.24,
+    "gloves": "#f2e6d0"
+   },
+   "marco": {
+    "top": "chef",
+    "color": "#f4f4f4",
+    "pants": "#2a2a2a",
+    "hair": "short",
+    "hairColor": "#3a3a3a",
+    "tall": 1.3,
+    "mustache": "#2a2a2a",
+    "acc": [
+     "toque"
+    ]
+   },
+   "facteur": {
+    "top": "jacket",
+    "color": "#2a5ab0",
+    "pants": "#2a3a6a",
+    "hair": "short",
+    "hairColor": "#5a3a22",
+    "tall": 1.27,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#f2c12e"
+   },
+   "paulo": {
+    "top": "jacket",
+    "color": "#1a1a22",
+    "pants": "#1a1a22",
+    "hair": "bald",
+    "tall": 1.34,
+    "beard": "rgba(40,30,30,0.7)"
+   },
+   "vidal": {
+    "top": "shirt",
+    "color": "#c8d8e8",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#c8c8ce",
+    "tall": 1.24,
+    "acc": [
+     "glasses"
+    ],
+    "wrinkles": true
+   },
+   "gus": {
+    "top": "jacket",
+    "color": "#6a4a2a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "tall": 1.2,
+    "wrinkles": true,
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#3a2a1a"
+   },
+   "nathalie": {
+    "top": "dress",
+    "color": "#e8b02e",
+    "pants": "#e8b02e",
+    "hair": "bob",
+    "hairColor": "#e8c060",
+    "girl": true,
+    "tall": 1.27,
+    "earrings": true
+   },
+   "zephyr": {
+    "top": "jacket",
+    "color": "#4a1a6a",
+    "pants": "#1a1a22",
+    "hair": "slick",
+    "hairColor": "#141018",
+    "tall": 1.32,
+    "mustache": "#141018",
+    "acc": [
+     "tophat"
+    ]
+   },
+   "sacha": {
+    "top": "jersey",
+    "color": "#1a4ab0",
+    "pants": "#f4f4f4",
+    "hair": "short",
+    "hairColor": "#141018",
+    "tall": 1.32,
+    "skin": "brown"
+   },
+   "gardien": {
+    "top": "jersey",
+    "color": "#2ab04a",
+    "pants": "#1a1a22",
+    "hair": "spiky",
+    "hairColor": "#6a4a2a",
+    "tall": 1.3,
+    "gloves": "#f2c12e"
+   },
+   "dame": {
+    "top": "coat",
+    "color": "#6a8a4a",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#8a5a3a",
+    "girl": true,
+    "tall": 1.22
+   },
+   "etudiant": {
+    "top": "hoodie",
+    "color": "#6a3a8a",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#1a1410",
+    "tall": 1.28
+   },
+   "mamiebus": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "tall": 1.12,
+    "wrinkles": true,
+    "stoop": 10,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "lucas": {
+    "top": "tshirt",
+    "color": "#e04a2e",
+    "pants": "#2a2f45",
+    "hair": "curly",
+    "hairColor": "#c87a2a",
+    "tall": 1.3
+   },
+   "merelucas": {
+    "top": "cardigan",
+    "color": "#4a7a9a",
+    "pants": "#3a3a4a",
+    "hair": "ponytail",
+    "hairColor": "#a86a2a",
+    "girl": true,
+    "tall": 1.22
+   },
+   "journaliste": {
+    "top": "jacket",
+    "color": "#2a7ab0",
+    "pants": "#2a2f45",
+    "hair": "ponytail",
+    "hairColor": "#2a1a12",
+    "girl": true,
+    "tall": 1.26
+   },
+   "rose": {
+    "top": "coat",
+    "color": "#e0a0b8",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "girl": true,
+    "tall": 1.14,
+    "wrinkles": true,
+    "stoop": 8
+   }
+  }
+ },
+ "voices": {
+  "mamie": "V",
+  "bastien": "G",
+  "ines": "F",
+  "marco": "H",
+  "facteur": "H",
+  "paulo": "H",
+  "vidal": "H",
+  "gus": "t4fHUMAMZxaaV2inHOnb",
+  "nathalie": "FA",
+  "zephyr": "H",
+  "sacha": "G",
+  "gardien": "G",
+  "dame": "FA",
+  "etudiant": "G",
+  "mamiebus": "V",
+  "lucas": "G",
+  "merelucas": "FA",
+  "journaliste": "FA",
+  "rose": "V"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter",
+    "facteur": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu pouvais copier n'importe quel talent, juste en serrant une main ? C'est peut-être la seule façon de sauver la crêperie de ta grand-mère.",
+     "on": "hero",
+     "do": "smug",
+     "expr": "smug",
+     "react": "smile",
+     "to": "mamie",
+     "show": "ring",
+     "_idee": "Ouverture : le héros montre la bague à son doigt, la crêperie de Mamie derrière lui (promesse + enjeu dès la 1re phrase)."
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu as 19 ans, un sweat vert, et tu ne sais rien faire. En cuisine, tu as brûlé de l'eau.",
+     "on": "hero",
+     "do": "facepalm",
+     "expr": "nervous",
+     "react": "smile_closed",
+     "to": "mamie",
+     "flush": "red",
+     "_idee": "En cuisine : on VA en cuisine, la casserole d'eau brûle et fume, le héros se cache le visage (plan de coupe auto)."
+    },
+    {
+     "who": "narr",
+     "text": "Sauf les crêpes. Le saut de l'ange. Double tour. Mamie t'a appris à cinq ans.",
+     "on": "mamie",
+     "do": "smug",
+     "expr": "smug",
+     "react": "shock",
+     "to": "hero",
+     "_idee": "La crêpe saute dans la poêle de Mamie et fait deux tours (act flip auto), Mamie fière."
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite.",
+     "do": "smug",
+     "expr": "stern",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Mamie garde la crêpe hors de portée : il faudra la mériter.",
+     "show": "crepe"
+    },
+    {
+     "who": "narr",
+     "text": "Ce matin, Mamie t'a offert sa vieille bague. Puis le facteur est entré, et il t'a serré la main. Trois secondes.",
+     "on": "hero",
+     "do": "handshake:facteur",
+     "expr": "neutral",
+     "react": "smile",
+     "to": "facteur",
+     "_idee": "Poignée de main avec le facteur, gros plan des mains et de la bague."
+    },
+    {
+     "who": "facteur",
+     "text": "Recommandé. Signez ici.",
+     "show": "letter",
+     "do": "talk",
+     "expr": "neutral",
+     "react": "dazed",
+     "to": "hero",
+     "_idee": "Le facteur tend la lettre recommandée."
+    },
+    {
+     "who": "hero",
+     "text": "Recommandé. Signez ici.",
+     "do": "talk",
+     "expr": "dazed",
+     "react": "shock",
+     "to": "facteur",
+     "_idee": "Le héros dit la phrase en même temps que lui, avec sa voix. Le facteur sursaute."
+    },
+    {
+     "who": "narr",
+     "text": "Avec sa voix. Pendant les trois secondes, la bague a chauffé sur ton doigt. Et d'un coup, tu connais l'adresse de tout le quartier.",
+     "on": "hero",
+     "do": "think",
+     "expr": "shock",
+     "react": "suspicious",
+     "to": "mamie",
+     "_idee": "Gros plan de la bague au doigt du héros, puis le héros se tient la tête.",
+     "show": "ring"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, c'est quoi cette bague ? Sa phrase, elle sort toute seule !",
+     "show": "ring",
+     "do": "point",
+     "expr": "nervous",
+     "react": "sly",
+     "to": "mamie",
+     "_idee": "Il montre la bague à Mamie, qui a l'air de tout savoir."
+    },
+    {
+     "who": "mamie",
+     "text": "Tu serres une main trois secondes. Tu as son talent pendant 24 heures. Un seul à la fois. Et ses manies avec.",
+     "do": "point",
+     "expr": "sly",
+     "react": "shock",
+     "to": "hero",
+     "_idee": "Mamie explique la règle du doigt. Le héros comprend."
+    },
+    {
+     "who": "hero",
+     "text": "Recommandé. Signez ici.",
+     "do": "nervous",
+     "expr": "dazed",
+     "react": "laugh",
+     "to": "mamie",
+     "_idee": "La manie ressort toute seule. Mamie éclate de rire."
+    },
+    {
+     "who": "mamie",
+     "text": "Voilà. Ça, c'est la manie.",
+     "do": "laugh",
+     "expr": "laugh",
+     "react": "sad",
+     "to": "hero",
+     "_idee": "Mamie se moque gentiment pendant que le héros se désole de sa nouvelle manie."
+    },
+    {
+     "who": "hero",
+     "text": "Et pourquoi tu me la donnes ?",
+     "do": "shrug",
+     "expr": "think",
+     "react": "smile",
+     "to": "mamie",
+     "_idee": "Le héros ne comprend pas le cadeau et hausse les épaules. Mamie sourit, elle a son idée."
+    },
+    {
+     "who": "mamie",
+     "text": "Tu as 19 ans et tu crois que tu ne sais rien faire. Essaie un peu le talent des autres. Tu verras.",
+     "do": "walk_to:hero",
+     "expr": "smile_closed",
+     "react": "sad",
+     "to": "hero",
+     "_idee": "Mamie s'approche avec tendresse. Le héros baisse les yeux, touché qu'elle ait vu juste."
+    },
+    {
+     "who": "mamie",
+     "text": "Mais écoute bien. Il y avait deux bagues. Si tu serres la main de celui qui porte l'autre, elles s'éteignent. Pour toujours.",
+     "do": "point",
+     "expr": "stern",
+     "react": "scared",
+     "to": "hero",
+     "_idee": "Le ton devient grave : Mamie avertit du doigt et le héros prend peur devant le « pour toujours »."
+    },
+    {
+     "who": "hero",
+     "text": "Et elle est où, l'autre ?",
+     "do": "nervous",
+     "expr": "nervous",
+     "react": "sad",
+     "to": "mamie",
+     "_idee": "Le héros s'inquiète et Mamie se rembrunit au souvenir de l'autre bague."
+    },
+    {
+     "who": "mamie",
+     "text": "Je l'ai donnée à une amie. On s'est fâchées. Mange ta crêpe.",
+     "do": "walk_to:counter",
+     "expr": "sad",
+     "react": "think",
+     "to": "hero",
+     "_idee": "Mamie esquive en filant vers le comptoir. Le héros reste à se poser des questions, et on prépare le plan sur la lettre."
+    },
+    {
+     "who": "narr",
+     "text": "Sur le comptoir, la lettre du facteur. « Loyer impayé : 15 000 euros avant le 31 décembre. » Sinon, Mamie ferme la crêperie. Elle glisse la lettre sous le pot de sucre.",
+     "on": "mamie",
+     "do": "read",
+     "expr": "pained",
+     "react": "neutral",
+     "to": "hero",
+     "show": "red_letter",
+     "flush": "pale",
+     "_idee": "Gros plan sur la lettre rouge du loyer. Mamie la lit en pâlissant, en cachette du héros qui ne voit rien."
+    },
+    {
+     "who": "mamie",
+     "text": "C'est de la paperasse.",
+     "do": "shrug",
+     "expr": "smile",
+     "react": "think",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Mamie fait un faux sourire et rougit de mentir, tandis que le héros plisse les yeux, méfiant."
+    }
+   ],
+   "realise": false
+  },
+  {
+   "set": "resto_kitchen_real",
+   "cast": {
+    "hero": "a",
+    "marco": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "19 h 02. Ton petit boulot du soir : la plonge, chez le chef Marco.",
+     "on": "marco",
+     "do": "narr",
+     "expr": "smug",
+     "react": "neutral",
+     "to": "hero",
+     "_idee": "Plan d'ouverture sur Marco, sûr de lui dans sa cuisine, pendant que le héros arrive pour la plonge."
+    },
+    {
+     "who": "marco",
+     "text": "[shouting] SERVICE ! [excited] Ah, le plongeur ! Bonsoir.",
+     "do": "point",
+     "expr": "grin",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Marco crie son cri en envoyant une assiette, puis salue le plongeur."
+    },
+    {
+     "who": "narr",
+     "text": "Il te serre la main. Trois secondes.",
+     "on": "hero",
+     "do": "handshake:marco",
+     "label": {
+      "role": "hero",
+      "icon": "chef",
+      "text": "Chef cuisinier",
+      "hours": 24
+     },
+     "expr": "dazed",
+     "react": "smile",
+     "to": "marco",
+     "_idee": "La poignée de main dure trop longtemps : le héros a l'air sonné, il vient d'absorber le talent du chef."
+    },
+    {
+     "who": "narr",
+     "text": "Marco part chercher une caisse. Tes mains filent toutes seules au fourneau. Un oignon en quatre secondes. Six poêles en l'air. Les crevettes retombent dans l'ordre.",
+     "on": "hero",
+     "show": {
+      "act": "flip"
+     },
+     "do": "narr",
+     "expr": "smug",
+     "react": "shock",
+     "to": "marco",
+     "_idee": "Poêle qui fait sauter la nourriture, maîtrisée."
+    },
+    {
+     "who": "marco",
+     "text": "Qu'est-ce que tu fais à mon poste ?",
+     "do": "walk_to:stove",
+     "expr": "shock",
+     "react": "smug",
+     "to": "hero",
+     "_idee": "Marco rejoint le fourneau, choqué d'y trouver le héros déjà installé, qui reste très à l'aise."
+    },
+    {
+     "who": "hero",
+     "text": "[shouting] SERVICE !",
+     "do": "point",
+     "expr": "grin",
+     "react": "angry",
+     "to": "marco",
+     "_idee": "La manie revient malgré lui : le héros pointe et crie encore, ce qui agace Marco au loin."
+    },
+    {
+     "who": "marco",
+     "text": "[excited] C'est MON cri, ça ! Depuis quand tu sais cuisiner ?",
+     "do": "angry",
+     "expr": "angry",
+     "react": "nervous",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Marco devient rouge de jalousie en entendant son propre cri ; le héros prend un air coupable."
+    },
+    {
+     "who": "hero",
+     "text": "Depuis trois secondes, chef.",
+     "do": "shrug",
+     "expr": "smug",
+     "react": "shock",
+     "to": "marco",
+     "_idee": "Le héros hausse les épaules d'un air détaché ; Marco est encore plus choqué."
+    },
+    {
+     "who": "marco",
+     "text": "Demain, tu passes en cuisine. Moi, je vais m'asseoir.",
+     "do": "walk_to:far",
+     "expr": "relief",
+     "react": "shock",
+     "_idee": "Marco s'éloigne au fond de la cuisine, soulagé de laisser sa place ; le héros reste surpris de cette promotion."
+    },
+    {
+     "who": "narr",
+     "text": "Petit problème : demain à 19 h 02, le talent de Marco s'éteint. Pour le garder, il faudra lui resserrer la main chaque soir. Et ne copier personne d'autre.",
+     "on": "hero",
+     "do": "nervous",
+     "expr": "nervous",
+     "react": "smug",
+     "to": "marco",
+     "_idee": "Le héros déglutit pendant que Marco, content, s'éloigne."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, tu copierais le talent de qui ? Dis-le en commentaire. Attention : tu prends aussi ses manies.",
+     "on": "hero",
+     "do": "narr",
+     "expr": "think",
+     "react": "neutral",
+     "_idee": "Le héros réfléchit en regardant vers le spectateur pour l'appel aux commentaires."
+    },
+    {
+     "who": "hero",
+     "text": "[shouting] SERVICE !",
+     "do": "point",
+     "expr": "grin",
+     "react": "angry",
+     "to": "marco",
+     "_idee": "La manie revient malgré lui : le héros pointe et crie encore, ce qui agace Marco au loin."
+    },
+    {
+     "who": "marco",
+     "text": "Arrête de crier mon cri.",
+     "do": "facepalm",
+     "expr": "tired",
+     "react": "nervous",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Marco se prend la tête dans la main, à bout ; le héros rougit et se tait."
+    }
+   ],
+   "realise": false
+  },
+  {
+   "title": "La coloc, lundi 23 h",
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "bastien": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "23 h, à la coloc. Tu as tout raconté à ton coloc, Bastien. Grosse erreur. Bastien a une chaîne : 212 abonnés. Son seul talent : roter l'alphabet.",
+     "do": "facepalm",
+     "expr": "tired",
+     "react": "grin",
+     "to": "bastien",
+     "show": "phone",
+     "_idee": "« Grosse erreur » : le héros se prend la tête pendant que Bastien jubile. Le gros plan sur le téléphone montre sa petite chaîne à 212 abonnés."
+    },
+    {
+     "who": "bastien",
+     "text": "Attends, je lance la vidéo. Serre-moi la main. Trois secondes.",
+     "do": "talk",
+     "expr": "grin",
+     "react": "suspicious",
+     "to": "hero",
+     "_idee": "Bastien tend la main sans la serrer : il demande, rien ne se passe encore. Le héros se méfie."
+    },
+    {
+     "who": "hero",
+     "text": "Non. Demain, je suis chef.",
+     "do": "arms_crossed",
+     "expr": "stern",
+     "react": "sly",
+     "to": "bastien",
+     "_idee": "Le refus net se voit aux bras croisés, ce qui protège aussi ses mains. Bastien prépare son coup en douce."
+    },
+    {
+     "who": "narr",
+     "text": "Il te serre la main de force. Trois secondes. Le talent de Marco : effacé.",
+     "label": {
+      "role": "hero",
+      "icon": "mouth",
+      "text": "Roter l'alphabet",
+      "hours": 24
+     },
+     "do": "handshake:bastien",
+     "expr": "shock",
+     "react": "smug",
+     "to": "bastien",
+     "flush": "pale",
+     "_idee": "Le texte dit « il te serre la main de force », donc la poignée de main est permise. Le héros pâlit quand son talent s'efface."
+    },
+    {
+     "who": "hero",
+     "text": "A, B, C, D, E…",
+     "do": "count",
+     "expr": "shock",
+     "react": "shock",
+     "to": "bastien",
+     "flush": "red",
+     "_idee": "Le héros récite l'alphabet en comptant sur ses doigts, rouge de gêne. Bastien est stupéfait."
+    },
+    {
+     "who": "narr",
+     "text": "En rotant. Jusqu'à Z. D'une traite. Bastien coupe la vidéo, les larmes aux yeux.",
+     "do": "hand_mouth",
+     "expr": "shock",
+     "react": "cry",
+     "to": "bastien",
+     "show": "phone",
+     "flush": "red",
+     "_idee": "Après le dernier rot, le héros se couvre la bouche. Le téléphone arrête la vidéo et Bastien a les larmes aux yeux."
+    },
+    {
+     "who": "bastien",
+     "text": "Quatre ans d'entraînement. Toi, trois secondes. Je te déteste.",
+     "do": "point",
+     "expr": "cry_open",
+     "react": "nervous",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Sur « Toi, trois secondes », Bastien pointe le héros du doigt en pleurant de rage. Le héros est mal à l'aise."
+    }
+   ],
+   "_manques": [
+    "roter (bouche ouverte avec onde sonore)",
+    "couper la vidéo du doigt sur le téléphone",
+    "filmer en tenant le téléphone tout en tendant l'autre main",
+    "tirer la main de force (poignée de main forcée)",
+    "essuyer ses larmes",
+    "compteur d'abonnés affiché à l'écran",
+    "horloge murale de la cuisine indiquant 23 h"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Le resto U, mardi midi",
+   "set": "cafeteria_real",
+   "cast": {
+    "hero": "caf_a",
+    "bastien": "caf_b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi midi, au resto U. Ce matin, tu as soulevé le pot de sucre de Mamie. Et tu as pris la lettre en photo.",
+     "do": "phone",
+     "expr": "nervous",
+     "react": "neutral",
+     "show": "red_letter",
+     "cut": {
+      "set": "crepe_real"
+     },
+     "_idee": "La voix off raconte le matin même chez Mamie : on quitte le resto U pour la crêperie, le héros photographie en cachette la lettre rouge cachée sous le pot de sucre."
+    },
+    {
+     "who": "hero",
+     "text": "15 000 euros avant le 31 décembre. Sinon, Mamie ferme la crêperie.",
+     "do": "phone",
+     "expr": "sad",
+     "react": "shock",
+     "to": "bastien",
+     "flush": "pale",
+     "_idee": "Retour au resto U : le héros tend son téléphone avec la photo de la lettre. Bastien découvre le montant, choqué. Le héros pâlit en disant que la crêperie va fermer."
+    },
+    {
+     "who": "bastien",
+     "text": "Elle vend combien de crêpes par jour ?",
+     "do": "think",
+     "expr": "think",
+     "react": "sad",
+     "to": "hero",
+     "_idee": "Bastien réfléchit, main au menton, pour chercher une solution. Le héros reste abattu au-dessus de son plateau."
+    },
+    {
+     "who": "hero",
+     "text": "Trente. À six euros. Il lui faudrait trois mois. Il reste deux semaines.",
+     "do": "count",
+     "expr": "pained",
+     "react": "shock",
+     "to": "bastien",
+     "_idee": "Le héros compte sur ses doigts (trente, six euros, trois mois) et la réalité tombe. Bastien grimace en comprenant que deux semaines ne suffiront jamais."
+    },
+    {
+     "who": "narr",
+     "text": "Bastien te montre son téléphone. « Le Grand Talent ». En direct à la télé. Finale samedi. 50 000 euros.",
+     "do": "phone",
+     "expr": "grin",
+     "react": "dazed",
+     "to": "hero",
+     "show": "phone",
+     "_idee": "Bastien retourne son téléphone vers le héros : gros plan sur l'écran de l'émission. Le héros reste bouche bée devant les 50 000 euros.",
+     "cut": false,
+     "on": "bastien"
+    },
+    {
+     "who": "hero",
+     "text": "Avec un talent copié ? C'est de la triche.",
+     "do": "arms_crossed",
+     "expr": "stern",
+     "react": "sly",
+     "to": "bastien",
+     "flush": "red",
+     "_idee": "Le héros croise les bras et refuse, gêné à l'idée de tricher. Bastien sourit d'un air malin car il a déjà sa réplique."
+    },
+    {
+     "who": "bastien",
+     "text": "Non. C'est de la poignée de main.",
+     "do": "look_hand",
+     "expr": "sly",
+     "react": "suspicious",
+     "to": "hero",
+     "_idee": "Bastien regarde sa propre main en souriant pour faire le jeu de mots, sans serrer aucune main (ce qui copierait un talent). Le héros le fixe, méfiant."
+    }
+   ],
+   "_manques": [
+    "soulever un pot de sucre",
+    "objet pot de sucre",
+    "prendre une photo avec son téléphone",
+    "tourner l'écran du téléphone vers l'autre",
+    "écran de téléphone montrant une émission télé",
+    "poser la main sur la table d'un air las",
+    "remuer sa fourchette dans son plateau",
+    "agiter sa main ouverte devant soi pour montrer la paume"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Le piano de la gare, mardi 17 h",
+   "set": "station_real",
+   "cast": {
+    "hero": "a",
+    "gus": "piano",
+    "bastien": "b",
+    "ines": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Deux semaines. Quinze mille euros. Finalement, tu dis oui à Bastien. Il te faut un talent qui fait le buzz.",
+     "do": "narr",
+     "expr": "nervous",
+     "react": "grin",
+     "to": "bastien",
+     "show": "money",
+     "_idee": "« Quinze mille euros » : gros plan sur l'argent ; Bastien sourit en face pendant que le héros, inquiet, accepte."
+    },
+    {
+     "who": "narr",
+     "text": "17 h, gare centrale. Monsieur Gus joue du piano ici depuis vingt ans. Et il fredonne. Fort. Faux.",
+     "do": "hum",
+     "expr": "think",
+     "react": "content",
+     "_idee": "Plan d'ouverture de la gare : le héros s'approche du piano où Gus, ravi, joue et fredonne.",
+     "on": "gus"
+    },
+    {
+     "who": "hero",
+     "text": "Monsieur, je peux vous serrer la main ?",
+     "do": "hand_out",
+     "expr": "smile",
+     "react": "suspicious",
+     "to": "gus",
+     "_idee": "Il tend la main en demandant ; Gus se méfie. Pas encore de poignée : elle vient avec l'accord de Gus."
+    },
+    {
+     "who": "gus",
+     "text": "Tant que tu ne me demandes pas d'argent, petit.",
+     "do": "handshake:hero",
+     "expr": "sly",
+     "react": "grin",
+     "to": "hero",
+     "_idee": "Le texte précédent demande à serrer la main, Gus accepte : la poignée de main a lieu, le héros jubile."
+    },
+    {
+     "who": "narr",
+     "text": "Trois secondes. Tu t'assois. Tes doigts partent tout seuls. Et tu fredonnes. Faux. Comme lui.",
+     "label": {
+      "role": "hero",
+      "icon": "piano",
+      "text": "Pianiste de gare",
+      "hours": 24
+     },
+     "do": "walk_to:piano",
+     "expr": "dazed",
+     "react": "shock",
+     "_idee": "« Tu t'assois, tes doigts partent tout seuls » : le héros joue, l'air ahuri ; Gus est sidéré.",
+     "do_from": "assois",
+     "show": {
+      "act": "piano"
+     },
+     "show_from": "doigts"
+    },
+    {
+     "who": "bastien",
+     "text": "Attends, je lance la vidéo.",
+     "do": "film",
+     "expr": "grin",
+     "react": "content",
+     "to": "hero",
+     "_idee": "Bastien lance la vidéo, téléphone braqué sur le héros au piano."
+    },
+    {
+     "who": "narr",
+     "text": "Premier morceau : trois voyageurs s'arrêtent. Deuxième : quarante. Troisième : le train pour Lyon part vide.",
+     "do": "hum",
+     "expr": "grin",
+     "react": "laugh",
+     "_idee": "Le héros enchaîne les morceaux, de plus en plus sûr de lui ; Bastien rit en filmant le succès.",
+     "show": {
+      "act": "piano"
+     },
+     "show_from": "Premier"
+    },
+    {
+     "who": "gus",
+     "text": "Il joue comme moi. En plus jeune. Je déteste ça.",
+     "do": "arms_crossed",
+     "expr": "stern",
+     "react": "smug",
+     "to": "hero",
+     "_idee": "Gus boude bras croisés ; le héros, fier, ne remarque rien."
+    },
+    {
+     "who": "narr",
+     "text": "Dans la foule, une fille en manteau rouge ne filme pas. Des gants en laine. Inès, étudiante en musique. Elle fixe ta bague.",
+     "do": "narr",
+     "expr": "neutral",
+     "react": "suspicious",
+     "to": "ines",
+     "show": "ring",
+     "_idee": "Inès dans la foule, méfiante ; « elle fixe ta bague » : gros plan sur la bague."
+    },
+    {
+     "who": "ines",
+     "text": "Tu joues comme Monsieur Gus. Même le fredonnement.",
+     "do": "point",
+     "expr": "suspicious",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Inès pointe le héros en l'accusant ; il devient nerveux."
+    },
+    {
+     "who": "hero",
+     "text": "C'est mon style.",
+     "do": "shrug",
+     "expr": "smug",
+     "react": "stern",
+     "to": "ines",
+     "flush": "red",
+     "_idee": "Il hausse les épaules pour se donner un air, mais rougit de gêne ; Inès reste sévère."
+    },
+    {
+     "who": "ines",
+     "text": "C'est son style.",
+     "do": "arms_crossed",
+     "expr": "stern",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Inès, bras croisés, le recadre sèchement ; le héros se décompose."
+    },
+    {
+     "who": "narr",
+     "text": "Par réflexe, tu lui tends la main. Puis tu penses au piano. Elle, elle te tend déjà le coude. Et elle part très vite.",
+     "do": "hand_out",
+     "expr": "nervous",
+     "react": "sly",
+     "to": "ines",
+     "_idee": "« Tu lui tends la main » par réflexe ; Inès, rusée, se méfie. Pas de poignée de main : elle refuse.",
+     "auto": false,
+     "do_from": "tends la main",
+     "parts": [
+      {
+       "from": "le coude",
+       "on": "ines",
+       "do": "elbow:hero"
+      }
+     ]
+    }
+   ],
+   "_manques": [
+    "Gus qui joue du piano et fredonne pendant la réplique d'un autre",
+    "foule de voyageurs qui s'arrête et grossit",
+    "train pour Lyon qui part vide",
+    "manteau rouge et gants en laine d'Inès",
+    "Inès qui tend le coude au lieu de la main (geste du personnage écouteur)",
+    "Inès qui s'éloigne vite / part en courant",
+    "retirer sa main brusquement en pensant au piano",
+    "doigts qui jouent tout seuls (très gros plan sur les mains au clavier)"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Le téléphone, mardi 19 h 02",
+   "set": "station_real",
+   "cast": {
+    "hero": "a",
+    "bastien": "b",
+    "gus": "piano"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "19 h 02. Ton téléphone sonne. C'est le chef Marco. Il t'attend en cuisine. Et Marco serre toujours la main en arrivant.",
+     "do": "phone",
+     "expr": "nervous",
+     "react": "suspicious",
+     "show": "phone",
+     "_idee": "La voix dit « ton téléphone sonne » : le téléphone vibre et sonne en gros plan, le héros le fixe dans sa main, inquiet. Marco n'est qu'un nom au bout du fil, donc aucune poignée de main à l'image : dans cette histoire, serrer la main copie un talent.",
+     "show_from": "sonne",
+     "do_from": "sonne",
+     "cut": {
+      "set": "resto_kitchen_real",
+      "on": "marco",
+      "cast": {
+       "marco": "stove"
+      },
+      "do": "hand_out",
+      "from": "Il t'attend"
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne décroches pas. Une poignée de main de Marco, et le piano s'efface. Tu choisis le piano. Chef cuisinier, c'est fini : Marco ne te rappellera pas.",
+     "do": "phone",
+     "expr": "relief",
+     "react": "shock",
+     "_idee": "« Tu choisis le piano » : le héros laisse le téléphone sonner et joue sur le piano de la gare (le décor en a un). Le choix se voit sans le son. Gus et Bastien sont sous le choc qu'il abandonne la cuisine.",
+     "auto": false,
+     "do_from": "décroches",
+     "show": {
+      "act": "piano"
+     },
+     "show_from": "choisis"
+    },
+    {
+     "who": "narr",
+     "text": "Le soir même, la vidéo du piano fait 300 000 vues. Et la télé t'appelle : demi-finale du Grand Talent, vendredi, en direct.",
+     "do": "phone",
+     "expr": "shock",
+     "react": "grin",
+     "show": "phone",
+     "flush": "blush",
+     "_idee": "« La vidéo fait 300 000 vues, la télé t'appelle » : le héros décroche cette fois, gros plan sur l'écran du téléphone (plus de 8 s depuis le dernier insert). Il rougit de plaisir, les copains sourient jusqu'aux oreilles.",
+     "auto": false
+    },
+    {
+     "who": "bastien",
+     "text": "Mec. J'ai 41 000 abonnés. Ma mère m'a appelé. Elle m'appelle jamais.",
+     "do": "point_self",
+     "expr": "shock",
+     "react": "laugh",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Bastien se désigne lui-même, abasourdi par ses 41 000 abonnés, et rougit au souvenir de l'appel de sa mère. Le héros éclate de rire en écoutant : la réaction compte autant que la réplique."
+    }
+   ],
+   "_manques": [
+    "refuser un appel (glisser le bouton rouge)",
+    "compteur de vues qui défile sur l'écran du téléphone",
+    "écran de téléphone montrant un nombre d'abonnés",
+    "appel entrant avec logo de chaîne télé",
+    "nom du contact « Chef Marco » affiché sur le téléphone",
+    "ranger le téléphone dans la poche sans répondre"
+   ],
+   "realise": false
+  },
+  {
+   "title": "La crêperie, mercredi soir",
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi soir, à la crêperie. Deux clients. Mamie fait comme si de rien n'était.",
+     "do": "wipe_apron",
+     "expr": "calm",
+     "react": "suspicious",
+     "_idee": "Plan d'ouverture : mamie s'essuie les mains sur son tablier comme si de rien n'était, et le héros, assis, la fixe d'un air méfiant.",
+     "label": {
+      "role": "hero",
+      "off": true
+     },
+     "on": "mamie"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, je sais tout. Les 15 000 euros. Vendredi, je passe à la télé. Je vais les gagner.",
+     "do": "fist",
+     "expr": "smug",
+     "react": "nervous",
+     "to": "mamie",
+     "show": "money",
+     "_idee": "Les 15 000 euros apparaissent en gros plan. Le héros serre le poing sur « je vais les gagner », et mamie, démasquée, devient nerveuse."
+    },
+    {
+     "who": "mamie",
+     "text": "Avec le talent de qui, mon grand ?",
+     "do": "arms_crossed",
+     "expr": "sly",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Mamie croise les bras et pose sa question piège avec malice. Le héros est pris en défaut."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne réponds pas.",
+     "do": "head_down",
+     "expr": "sad",
+     "react": "stern",
+     "flush": "red",
+     "_idee": "Sans le son, on comprend le silence : le héros baisse la tête et rougit de gêne sous le regard sévère de mamie."
+    },
+    {
+     "who": "mamie",
+     "text": "À ton âge, j'ai eu la bague. Une semaine danseuse. Une semaine pilote d'avion. J'ai eu très peur.",
+     "do": "dance",
+     "expr": "scared",
+     "react": "shock",
+     "to": "hero",
+     "show": "ring",
+     "flush": "pale",
+     "_idee": "Gros plan sur la bague, puis mamie esquisse un pas de danse (« danseuse ») et pâlit au souvenir de sa peur. Le héros est stupéfait."
+    },
+    {
+     "who": "mamie",
+     "text": "Ce qu'on apprend tout seul, personne ne peut le copier. Les crêpes, je les ai apprises toute seule.",
+     "do": "point_self",
+     "expr": "smug",
+     "react": "think",
+     "to": "hero",
+     "_idee": "« Toute seule » : mamie se désigne avec fierté. Le héros réfléchit à la leçon. Pas d'insert, pour espacer les gros plans."
+    },
+    {
+     "who": "narr",
+     "text": "Au mur, une vieille photo. Mamie à vingt ans, avec une amie en robe rose.",
+     "do": "narr",
+     "expr": "think",
+     "react": "sad",
+     "show": "photo",
+     "_idee": "La voix décrit la photo au mur : on la montre en gros plan. Mamie se rembrunit."
+    },
+    {
+     "who": "hero",
+     "text": "C'est elle ? L'amie de l'autre bague ?",
+     "do": "point",
+     "expr": "suspicious",
+     "react": "sad",
+     "to": "mamie",
+     "_idee": "Le héros pointe la photo pour faire le lien avec l'autre bague. Mamie est touchée."
+    },
+    {
+     "who": "mamie",
+     "text": "Rose. Soixante ans qu'on ne se parle plus. Mange ta crêpe.",
+     "do": "point",
+     "expr": "stern",
+     "react": "sad",
+     "to": "hero",
+     "_idee": "Mamie coupe court et pointe la crêpe du héros d'un geste sec : « Mange ta crêpe ». Le héros se tait, triste."
+    },
+    {
+     "who": "narr",
+     "text": "Puis elle décroche du mur la toute première poêle de la crêperie. 1971.",
+     "do": "narr",
+     "expr": "content",
+     "react": "shock",
+     "show": "pan_empty",
+     "_idee": "Gros plan sur la vieille poêle de 1971 que la voix décrit. Le héros est surpris.",
+     "on": "mamie"
+    },
+    {
+     "who": "mamie",
+     "text": "Tiens. Pour la télé. Ça porte plus bonheur qu'une bague.",
+     "do": "give:pan_empty",
+     "expr": "smile",
+     "react": "relief",
+     "to": "hero",
+     "flush": "blush",
+     "_idee": "« Tiens » : mamie tend la poêle au héros, qui rougit de plaisir, soulagé. Le don est dit dans le texte, il ne change donc pas l'histoire."
+    }
+   ],
+   "_manques": [
+    "décrocher un objet du mur",
+    "photo accrochée au mur du décor",
+    "regarder une photo au mur",
+    "bague visible au doigt",
+    "pousser une assiette de crêpe vers quelqu'un",
+    "s'arrêter de manger, fourchette en l'air",
+    "souvenir de mamie jeune pilote d'avion",
+    "faire semblant d'essuyer le comptoir"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Le stade, jeudi",
+   "set": "stadium_real",
+   "cast": {
+    "hero": "a",
+    "sacha": "b",
+    "bastien": "c",
+    "gardien": "far"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi matin, tu demandes à Monsieur Gus de te resserrer la main vendredi, juste avant le direct. Il refuse. « Une fois, petit. Pas deux. » Plus de piano pour vendredi.",
+     "do": "sad",
+     "expr": "sad",
+     "_idee": "Gus refuse de lui resserrer la main et le talent de piano s'en va : le héros baisse les épaules, et le gros plan sur le piano dit au spectateur sans le son ce qu'il perd. On n'ajoute aucun handshake, car le texte dit qu'il n'y en a pas.",
+     "auto": false,
+     "cut": {
+      "set": "station_real",
+      "on": "gus",
+      "cast": {
+       "gus": "piano",
+       "hero": "a"
+      },
+      "do": "arms_crossed"
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Jeudi midi, au stade. Sacha Mendy, l'attaquant du club, signe des autographes. Bastien a un plan pour les vues.",
+     "do": "narr",
+     "expr": "neutral",
+     "react": "sly",
+     "to": "sacha",
+     "_idee": "Plan d'ouverture du stade centré sur Sacha, la star. En réaction, Bastien prend un air sournois sur « Bastien a un plan »."
+    },
+    {
+     "who": "bastien",
+     "text": "Une main par jour, une vidéo par jour. Vas-y.",
+     "do": "film",
+     "expr": "sly",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "« Une vidéo par jour » : Bastien braque déjà son téléphone pour filmer. Le héros, poussé vers la star, a l'air nerveux."
+    },
+    {
+     "who": "narr",
+     "text": "Sacha te serre la main. Trois secondes.",
+     "label": {
+      "role": "hero",
+      "icon": "ball",
+      "text": "Attaquant pro",
+      "hours": 24
+     },
+     "do": "handshake:sacha",
+     "expr": "grin",
+     "react": "smile",
+     "to": "sacha",
+     "_idee": "Le texte dit explicitement « Sacha te serre la main » : le handshake est permis et c'est le moment clé où le talent est copié. Sacha sourit poliment, comme pour un fan."
+    },
+    {
+     "who": "narr",
+     "text": "Match de la fac. Quarante secondes : but du milieu de terrain. Et tu fais sa célébration. L'avion. Jusqu'au parking.",
+     "do": "celebrate",
+     "expr": "laugh",
+     "react": "shock",
+     "show": "goal",
+     "_idee": "Match de la fac sur le terrain : le gros plan sur le but montre le tir du milieu de terrain qui rentre. Le héros enchaîne la célébration de Sacha pendant que les autres restent bouche bée."
+    },
+    {
+     "who": "gardien",
+     "text": "Tu me signes mon gant ?",
+     "do": "give:glove",
+     "expr": "smile",
+     "react": "smug",
+     "to": "hero",
+     "_idee": "Le gardien adverse tend lui-même son gant au héros pour un autographe, et le héros savoure, fier. Pas de gros plan, car celui du but est trop proche."
+    },
+    {
+     "who": "bastien",
+     "text": "Deux millions de vues ! Deux millions !",
+     "do": "jump",
+     "expr": "laugh",
+     "react": "grin",
+     "to": "hero",
+     "show": "phone",
+     "flush": "blush",
+     "_idee": "Bastien saute de joie et l'insert sur le téléphone montre les vues. Le héros rougit de plaisir devant le succès."
+    }
+   ],
+   "_manques": [
+    "Monsieur Gus (perso absent de la scène)",
+    "lever la main en stop pour refuser",
+    "signer un autographe",
+    "stylo ou marqueur",
+    "compteur de vues qui grimpe sur l'écran du téléphone",
+    "tir lointain avec ballon qui vole jusqu'au but",
+    "célébration « l'avion » (courir bras écartés)",
+    "décor parking",
+    "gardien qui tend son gant à signer"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Les coulisses, vendredi 19 h",
+   "set": "tv_backstage_real",
+   "cast": {
+    "hero": "a",
+    "lucas": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi, 19 h, demi-finale. Le talent de Sacha s'est éteint à midi. Tu n'as plus rien.",
+     "do": "look_hand",
+     "expr": "sad",
+     "react": "neutral",
+     "flush": "pale",
+     "_idee": "« Le talent s'est éteint » : le héros regarde ses mains vides, il pâlit. On comprend qu'il n'a plus rien, même sans le son.",
+     "label": {
+      "role": "hero",
+      "off": true
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Dans les coulisses, Lucas, 22 ans, jongle avec sept massues. Il siffle avant chaque lancer.",
+     "do": "hum",
+     "expr": "content",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Gros plan sur une massue pour illustrer le jonglage, et Lucas qui sifflote. Le héros, nerveux, le regarde de loin.",
+     "on": "lucas"
+    },
+    {
+     "who": "lucas",
+     "text": "Dix ans que je prépare ce numéro. Bonne chance, mec.",
+     "do": "point_self",
+     "expr": "smile",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "« Dix ans que je prépare » : Lucas se désigne lui-même, fier et sympa. Le héros reste crispé : il sait ce qui l'attend. Pas de geste de main, la poignée n'est pas encore dans le texte."
+    },
+    {
+     "who": "narr",
+     "text": "Il te tend la main. Tu sais ce qui va se passer. Tu la serres quand même.",
+     "label": {
+      "role": "hero",
+      "icon": "club",
+      "text": "Jongleur",
+      "hours": 24
+     },
+     "do": "handshake:lucas",
+     "expr": "nervous",
+     "react": "smile",
+     "to": "lucas",
+     "flush": "pale",
+     "_idee": "Le texte dit explicitement « tu la serres » : la poignée de main est permise et c'est l'action clé. Le héros pâlit et a l'air coupable, Lucas sourit sans se douter de rien."
+    }
+   ],
+   "_manques": [
+    "jongler avec plusieurs massues",
+    "siffler avant un lancer",
+    "lumière/aura du talent qui s'éteint sur le perso",
+    "tendre la main puis hésiter avant de la serrer",
+    "horloge murale des coulisses affichant 19 h"
+   ],
+   "realise": false
+  },
+  {
+   "title": "La demi-finale",
+   "set": "tv_stage_real",
+   "cast": {
+    "hero": "center",
+    "nathalie": "host",
+    "zephyr": "jury",
+    "lucas": [
+     -6.5,
+     -0.8
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu passes juste avant lui. Sept massues. En sifflant. La présentatrice, Nathalie, n'en revient pas.",
+     "do": "hum",
+     "expr": "content",
+     "react": "shock",
+     "to": "nathalie",
+     "show": {
+      "act": "juggle",
+      "n": 7
+     },
+     "_idee": "Le héros siffle pendant son numéro (« en sifflant »), avec un gros plan sur une massue pour montrer les « sept massues ». Nathalie, en face, reste bouche bée.",
+     "show_from": "Sept massues"
+    },
+    {
+     "who": "nathalie",
+     "text": "Sept massues ! En sifflant ! Incroyable !",
+     "do": "clap",
+     "expr": "shock",
+     "react": "smug",
+     "to": "hero",
+     "_idee": "Nathalie applaudit, les yeux écarquillés, sur « Incroyable ! ». Le héros prend un air fier. Pas de nouvel insert, la massue vient d'être montrée."
+    },
+    {
+     "who": "narr",
+     "text": "Puis Lucas entre. Le même numéro. Le public crie à la copie. Contre lui.",
+     "do": "walk_to:d",
+     "expr": "nervous",
+     "react": "shock",
+     "flush": "pale",
+     "_idee": "« Lucas entre » : Lucas avance au centre de la scène. Il pâlit quand le public crie à la copie contre lui, et le héros le regarde, surpris. Aucune accusation de la part du héros, le texte ne le dit pas.",
+     "on": "lucas",
+     "do_from": "entre"
+    },
+    {
+     "who": "narr",
+     "text": "Le juré, le Grand Zéphyr, lève sa baguette de magicien.",
+     "do": "raise_hand",
+     "expr": "stern",
+     "react": "nervous",
+     "_idee": "Le Grand Zéphyr lève la main bien haut, à la place de la baguette absente du vocabulaire. Il garde un air solennel et le héros attend le verdict, tendu.",
+     "on": "zephyr"
+    },
+    {
+     "who": "zephyr",
+     "text": "Abracadabra. Toi, en finale. Lucas, éliminé.",
+     "do": "point",
+     "expr": "smug",
+     "react": "relief",
+     "to": "hero",
+     "flush": "blush",
+     "_idee": "Zéphyr désigne le héros sur « Toi, en finale ». Le héros, soulagé, rougit de plaisir. Lucas, éliminé, passe au second plan."
+    }
+   ],
+   "_manques": [
+    "jongler avec des massues",
+    "baguette de magicien (objet et geste de la lever)",
+    "public qui hue / crie dans les gradins",
+    "pointer successivement deux persos (verdict)",
+    "Lucas qui quitte la scène, tête basse, après l'élimination",
+    "geste magique « abracadabra » avec étincelles"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Le couloir du studio",
+   "set": "tv_backstage_real",
+   "cast": {
+    "lucas": "a",
+    "merelucas": "b",
+    "hero": "c",
+    "ines": "d"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans le couloir, Lucas répare une massue avec du scotch. Sa mère le tient par l'épaule.",
+     "do": "narr",
+     "expr": "sad",
+     "react": "sad",
+     "to": "merelucas",
+     "show": "club",
+     "_idee": "La voix décrit Lucas qui répare sa massue : gros plan sur la massue dans ses mains, triste, sa mère à côté de lui.",
+     "on": "lucas"
+    },
+    {
+     "who": "lucas",
+     "text": "Dix ans, maman. Et un gars me bat avec mon propre numéro.",
+     "do": "sad",
+     "expr": "sad",
+     "react": "sad",
+     "to": "merelucas",
+     "_idee": "Lucas abattu parle à sa mère. Pas de pointage vers hero : il ne s'adresse pas à lui. La mère partage sa peine."
+    },
+    {
+     "who": "merelucas",
+     "text": "Tu recommenceras l'an prochain, mon chéri.",
+     "do": "hug:lucas",
+     "expr": "smile_closed",
+     "react": "sad",
+     "to": "lucas",
+     "_idee": "Elle console son fils, ce qui prolonge « elle le tient par l'épaule ». Le câlin n'a aucun effet sur l'histoire."
+    },
+    {
+     "who": "narr",
+     "text": "Derrière toi, Inès. Elle a pris une place dans le public pour te voir. Elle a tout vu.",
+     "do": "narr",
+     "expr": "nervous",
+     "react": "stern",
+     "to": "hero",
+     "cut": false,
+     "_idee": "« Elle a pris une place dans le public » : court plan souvenir sur le plateau où Inès regarde, l'air sévère. Hero se sent pris en faute.",
+     "on": "ines"
+    },
+    {
+     "who": "ines",
+     "text": "Tu as copié dix ans de travail en trois secondes.",
+     "do": "arms_crossed",
+     "expr": "stern",
+     "react": "nervous",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Inès accuse, bras croisés. Hero devient rouge de gêne pendant la réplique."
+    },
+    {
+     "who": "hero",
+     "text": "Je voulais juste sauver la crêperie de ma grand-mère.",
+     "do": "head_down",
+     "expr": "sad",
+     "react": "calm",
+     "to": "ines",
+     "show": "crepe",
+     "_idee": "Hero baisse la tête pour se justifier. L'insert crêpe montre la crêperie de la grand-mère (plus de 8 s depuis la massue)."
+    },
+    {
+     "who": "ines",
+     "text": "Je sais ce que c'est. Crois-moi.",
+     "do": "look_hand",
+     "expr": "sad",
+     "react": "think",
+     "to": "hero",
+     "_idee": "Inès regarde sa main gantée en disant « je sais ce que c'est ». Ça annonce le gant sans rien changer à l'histoire. Hero s'interroge."
+    },
+    {
+     "who": "narr",
+     "text": "Elle enlève un gant. Elle hésite. Puis elle le remet, et elle s'en va.",
+     "do": "narr",
+     "expr": "sad",
+     "react": "think",
+     "show": "glove",
+     "_idee": "La voix parle du gant : gros plan sur le gant. Aucun contact entre les persos, la scène reste fidèle au texte.",
+     "on": "ines"
+    }
+   ],
+   "_manques": [
+    "scotcher une massue (rouleau de scotch)",
+    "poser la main sur l'épaule de quelqu'un",
+    "enlever un gant",
+    "remettre un gant",
+    "hésiter, main suspendue",
+    "s'en aller de dos vers une porte (perso non locuteur)",
+    "claquer des doigts (« trois secondes »)",
+    "s'asseoir dans le public"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Le piano de la gare, samedi 14 h",
+   "set": "station_real",
+   "cast": {
+    "hero": "a",
+    "gus": "piano"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, 14 h. Six heures avant la finale. Le talent de Lucas s'éteint à 19 h. Et tu ne veux plus en voler.",
+     "do": "narr",
+     "expr": "nervous",
+     "show": "clock",
+     "_idee": "Le compte à rebours (14 h, finale, 19 h) : gros plan sur une horloge pour que l'enjeu du temps se lise sans le son ; le héros est inquiet, il refuse de tricher."
+    },
+    {
+     "who": "hero",
+     "text": "Monsieur Gus. Apprenez-moi trois notes. Pour de vrai. Sans me serrer la main.",
+     "do": "walk_to:gus",
+     "expr": "stern",
+     "react": "suspicious",
+     "to": "gus",
+     "_idee": "Le héros marche droit vers le piano de Gus : il vient demander une vraie leçon. Pas de handshake, puisque serrer la main copie un talent. Gus le regarde avec méfiance."
+    },
+    {
+     "who": "gus",
+     "text": "Pour de vrai, ça prend du temps.",
+     "do": "piano",
+     "expr": "calm",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Gus joue lentement quelques notes pour illustrer que ça demande du temps. Le héros, qui n'en a pas beaucoup, est nerveux."
+    },
+    {
+     "who": "hero",
+     "text": "J'ai six heures.",
+     "do": "count",
+     "expr": "stern",
+     "react": "think",
+     "to": "gus",
+     "_idee": "Le héros compte six sur ses doigts : l'image dit « six heures ». Gus réfléchit, touché par la détermination."
+    },
+    {
+     "who": "narr",
+     "text": "Première fois : tu tapes le pupitre. Dixième fois : do, mi, si. Cinquantième fois : do, mi, sol.",
+     "do": "narr",
+     "expr": "pained",
+     "flush": "red",
+     "_idee": "Montage d'apprentissage : le héros joue au piano, se trompe, rougit d'agacement puis persévère. L'image suit la voix qui décrit les essais successifs.",
+     "show": {
+      "act": "piano"
+     },
+     "show_from": "Première"
+    },
+    {
+     "who": "gus",
+     "text": "Voilà. Ça, personne ne pourra te le copier.",
+     "do": "thumbs_up",
+     "expr": "smile",
+     "react": "smile",
+     "to": "hero",
+     "_idee": "Gus valide le progrès d'un pouce levé : c'est un talent gagné, pas copié. Le héros sourit, fier."
+    },
+    {
+     "who": "hero",
+     "text": "C'est ce que dit ma mamie… Attendez. Moi aussi, j'ai un truc à moi !",
+     "do": "point_self",
+     "expr": "grin",
+     "react": "dazed",
+     "to": "gus",
+     "_idee": "Révélation : le héros se désigne lui-même (« j'ai un truc à moi ») avec un grand sourire. Gus est pris de court par ce revirement soudain."
+    },
+    {
+     "who": "narr",
+     "text": "Tu pars en courant. Direction la coloc. La vieille poêle de Mamie t'attend sur ton lit.",
+     "do": "walk_to:far",
+     "expr": "grin",
+     "show": "pan_empty",
+     "cut": {
+      "set": "teen_bedroom_real",
+      "from": "La vieille poêle"
+     },
+     "_idee": "La voix emmène à la coloc : décor de chambre et gros plan sur la vieille poêle de Mamie posée là. Le dernier gros plan d'objet remonte à plus de 8 s.",
+     "do_from": "courant",
+     "show_from": "poêle"
+    }
+   ],
+   "_manques": [
+    "courir / partir en courant",
+    "taper maladroitement sur le pupitre du piano",
+    "effet time-lapse / montage d'essais successifs",
+    "poêle posée sur un lit (objet posé sur un meuble)",
+    "claquer des doigts sur une idée soudaine",
+    "refuser une main tendue en cachant ses mains derrière le dos",
+    "regarder sa montre"
+   ],
+   "realise": false
+  },
+  {
+   "title": "La finale",
+   "set": "tv_stage_real",
+   "cast": {
+    "hero": "center",
+    "nathalie": "host",
+    "zephyr": "jury",
+    "lucas": [
+     1.6,
+     3.5
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, 20 h 30. Finale en direct. Trois millions de téléspectateurs. Le Grand Zéphyr te tend la main. Tu gardes les tiennes dans tes poches.",
+     "do": "arms_crossed",
+     "expr": "nervous",
+     "react": "smug",
+     "to": "zephyr",
+     "_idee": "Plan d'ouverture sur le plateau : Zéphyr sûr de lui face au héros tendu qui n'ose pas sortir les mains. Aucune poignée de main, elle copierait un talent.",
+     "label": {
+      "role": "hero",
+      "off": true
+     },
+     "do_from": "poches",
+     "parts": [
+      {
+       "from": "Le Grand Zéphyr",
+       "on": "zephyr",
+       "do": "hand_out",
+       "to": "hero"
+      }
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Au premier rang, Lucas. Venu quand même. Ses massues pleines de scotch sur les genoux.",
+     "do": "narr",
+     "expr": "sad",
+     "react": "sad",
+     "_idee": "On passe sur Lucas au premier rang, triste mais présent. Pas d'insert ici pour garder la poêle juste après.",
+     "on": "lucas"
+    },
+    {
+     "who": "nathalie",
+     "text": "Notre dernier finaliste ! C'est quoi, ton talent ?",
+     "do": "walk_to:hero",
+     "expr": "grin",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "L'animatrice fond sur le héros avec son sourire télé, et lui se crispe."
+    },
+    {
+     "who": "narr",
+     "text": "Tu sors la vieille poêle de Mamie. Un réchaud. De la pâte. Le public rit.",
+     "do": "narr",
+     "expr": "nervous",
+     "react": "laugh",
+     "to": "nathalie",
+     "show": "pan_empty",
+     "flush": "red",
+     "_idee": "Gros plan sur la vieille poêle de Mamie. Nathalie rit avec le public et le héros rougit de gêne.",
+     "show_from": "poêle"
+    },
+    {
+     "who": "hero",
+     "text": "Cette semaine, j'ai triché. Le piano, c'était Monsieur Gus. Le foot, Sacha Mendy.",
+     "do": "count",
+     "expr": "nervous",
+     "react": "suspicious",
+     "to": "zephyr",
+     "flush": "red",
+     "_idee": "Il compte ses tricheries sur ses doigts, rouge de honte, et Zéphyr devient méfiant."
+    },
+    {
+     "who": "hero",
+     "text": "Et hier, le jonglage, c'était Lucas. Ses dix ans.",
+     "do": "point",
+     "expr": "sad",
+     "react": "shock",
+     "to": "lucas",
+     "_idee": "Il désigne Lucas, insert sur la massue scotchée. Lucas est saisi.",
+     "auto": false
+    },
+    {
+     "who": "hero",
+     "text": "Moi, je sais faire une seule chose. C'est ma mamie qui me l'a apprise.",
+     "do": "point_self",
+     "expr": "smile",
+     "react": "think",
+     "to": "nathalie",
+     "_idee": "Il se désigne lui-même, enfin sincère, et l'animatrice devient curieuse."
+    },
+    {
+     "who": "hero",
+     "text": "Saut de l'ange. Double tour.",
+     "do": "rub_hands",
+     "expr": "grin",
+     "react": "suspicious",
+     "to": "zephyr",
+     "_idee": "Il prépare son geste avec assurance. On garde l'insert pour le vrai saut à la réplique suivante."
+    },
+    {
+     "who": "narr",
+     "text": "La crêpe monte jusqu'aux projecteurs. Et retombe pile au centre de la poêle.",
+     "do": "narr",
+     "expr": "grin",
+     "react": "shock",
+     "to": "zephyr",
+     "show": {
+      "act": "flip",
+      "name": "crepe"
+     },
+     "_idee": "La crêpe saute et retombe pile dans la poêle. Zéphyr reste bouche bée."
+    },
+    {
+     "who": "hero",
+     "text": "Les meilleures crêpes du monde, c'est chez ma mamie. Crêperie Odette, rue des Lilas.",
+     "do": "thumbs_up",
+     "expr": "grin",
+     "react": "smile",
+     "flush": "blush",
+     "cut": false,
+     "_idee": "La voix cite la crêperie, donc on montre la crêperie. Le héros fait la pub, fier de sa mamie.",
+     "show": "crepe"
+    },
+    {
+     "who": "hero",
+     "text": "Et ma place en finale, je la rends à Lucas.",
+     "do": "beckon",
+     "expr": "smile_closed",
+     "react": "shock",
+     "to": "lucas",
+     "_idee": "Il fait signe à Lucas de monter prendre sa place, et Lucas n'en revient pas."
+    },
+    {
+     "who": "narr",
+     "text": "Lucas jongle avec huit massues pleines de scotch. Il gagne. Tu ne gagnes pas les 50 000 euros.",
+     "do": "narr",
+     "expr": "content",
+     "react": "laugh",
+     "show": "club",
+     "_idee": "Insert sur les massues pleines de scotch. Lucas rayonne et le héros perd l'argent mais sourit.",
+     "on": "lucas"
+    },
+    {
+     "who": "zephyr",
+     "text": "Abracadabra. Il est fou. Mais j'achète une crêpe.",
+     "do": "thumbs_up",
+     "expr": "grin",
+     "react": "smile",
+     "to": "hero",
+     "_idee": "Zéphyr paie sa crêpe avec une pièce, ce que dit le texte, sans aucun contact de main."
+    }
+   ],
+   "_manques": [
+    "mains dans les poches",
+    "tendre la main sans la serrer",
+    "réchaud qui s'allume",
+    "bol de pâte versée dans la poêle",
+    "public qui rit en contrechamp",
+    "jongler avec des massues",
+    "crêpe qui monte jusqu'aux projecteurs",
+    "remise de trophée ou chèque géant",
+    "geste de baguette magique (abracadabra)",
+    "s'asseoir au premier rang avec objet sur les genoux",
+    "plongée grue d'ouverture sur le plateau"
+   ],
+   "realise": false
+  },
+  {
+   "title": "Dimanche, la file",
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter",
+    "bastien": "b",
+    "gus": "c",
+    "sacha": "d"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dimanche matin, il y a 600 personnes devant la crêperie. Monsieur Gus. Sacha, en casquette.",
+     "do": "narr",
+     "expr": "shock",
+     "react": "content",
+     "to": "gus",
+     "_idee": "Le héros découvre la foule devant la crêperie, bouche bée ; Gus, présenté par la voix, sourit en retour. On garde l'image sur les persos nommés.",
+     "parts": [
+      {
+       "from": "Monsieur Gus",
+       "on": "gus",
+       "do": "wave"
+      },
+      {
+       "from": "Sacha",
+       "on": "sacha",
+       "do": "wave"
+      }
+     ]
+    },
+    {
+     "who": "mamie",
+     "text": "Mon grand. Qu'est-ce que tu as fait ?",
+     "do": "hips",
+     "expr": "shock",
+     "react": "nervous",
+     "to": "hero",
+     "_idee": "Mamie, mains sur les hanches, demande des comptes. Le héros, pris en faute, prend un air gêné."
+    },
+    {
+     "who": "hero",
+     "text": "J'ai dit à la télé que tu faisais les meilleures crêpes du monde.",
+     "do": "scratch_head",
+     "expr": "grin",
+     "react": "smile",
+     "to": "mamie",
+     "flush": "blush",
+     "_idee": "Le héros avoue avec un sourire coupable en se grattant la tête. La réaction compte : Mamie rougit de plaisir au compliment « meilleures crêpes du monde »."
+    },
+    {
+     "who": "bastien",
+     "text": "Attends, je lance la vidéo.",
+     "do": "phone",
+     "expr": "smile",
+     "react": "think",
+     "to": "mamie",
+     "_idee": "Bastien sort son téléphone et lance la vidéo. Pas de gros plan ici, pour garder le gros plan de la crêpe juste après sans dépasser le rythme."
+    },
+    {
+     "who": "narr",
+     "text": "À midi, 1 400 crêpes. Le soir, la vidéo de la file fait 6 millions de vues. Avant le 31 décembre, les 15 000 euros sont payés.",
+     "do": "celebrate",
+     "expr": "laugh",
+     "react": "relief",
+     "to": "mamie",
+     "show": {
+      "act": "flip",
+      "name": "crepe"
+     },
+     "_idee": "Les 1 400 crêpes sont montrées par une crêpe qui saute dans la poêle. Le héros fête le succès et la dette payée ; Mamie est soulagée."
+    },
+    {
+     "who": "narr",
+     "text": "Mamie sort la lettre de sous le pot de sucre. Et elle la jette dans la poêle.",
+     "do": "narr",
+     "expr": "smile",
+     "react": "smug",
+     "show": {
+      "act": "burn",
+      "name": "red_letter"
+     },
+     "_idee": "L'image suit la voix : la lettre de menace brûle dans la poêle. Plus de 8 s se sont écoulées depuis la crêpe qui saute.",
+     "on": "mamie",
+     "auto": false,
+     "show_from": "jette"
+    },
+    {
+     "who": "mamie",
+     "text": "Paperasse.",
+     "do": "wipe_apron",
+     "expr": "smug",
+     "react": "laugh",
+     "to": "hero",
+     "_idee": "Mamie s'essuie les mains sur son tablier comme si elle balayait une broutille. Le héros éclate de rire."
+    }
+   ],
+   "_manques": [
+    "foule de 600 personnes devant la crêperie",
+    "casquette de Sacha mise en avant",
+    "compteur de vues qui défile sur un téléphone",
+    "pot de sucre",
+    "sortir une lettre de sous un objet",
+    "jeter une lettre dans la poêle (geste du perso)",
+    "s'épousseter les mains",
+    "pile de billets / dette payée"
+   ],
+   "realise": false,
+   "extras_at": [
+    [
+     -2.5,
+     1.6
+    ],
+    [
+     -2.2,
+     2.2
+    ],
+    [
+     -1.7,
+     2.4
+    ],
+    [
+     2.4,
+     1.9
+    ],
+    [
+     2.6,
+     1.3
+    ],
+    [
+     -2.6,
+     0.5
+    ],
+    [
+     2.6,
+     0.2
+    ],
+    [
+     -2.5,
+     -0.6
+    ],
+    [
+     2.5,
+     -0.8
+    ],
+    [
+     -1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     -2.0
+    ]
+   ]
+  },
+  {
+   "title": "Rose",
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "counter",
+    "ines": "b",
+    "rose": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "La dernière cliente entre. Inès. Avec une vieille dame au bras. L'amie de la photo.",
+     "do": "narr",
+     "expr": "shock",
+     "react": "smile",
+     "show": "photo",
+     "_idee": "Le héros reconnaît l'amie de la photo : gros plan sur la photo pendant que la voix off fait le lien, Inès entre en souriant.",
+     "on": "ines"
+    },
+    {
+     "who": "mamie",
+     "text": "Rose ?",
+     "do": "walk_to:rose",
+     "expr": "shock",
+     "react": "cry_open",
+     "to": "rose",
+     "flush": "pale",
+     "_idee": "Mamie s'avance, figée de surprise, vers celle qu'elle n'a pas vue depuis des années. Rose est bouleversée."
+    },
+    {
+     "who": "rose",
+     "text": "Odette.",
+     "do": "hand_mouth",
+     "expr": "cry",
+     "react": "cry",
+     "to": "mamie",
+     "_idee": "Rose étouffe son émotion en prononçant le prénom. Les deux vieilles amies sont au bord des larmes, sans geste inventé."
+    },
+    {
+     "who": "ines",
+     "text": "Hier soir, à la télé, tu as dit « Crêperie Odette ». Mamie Rose a pleuré. Elle a dit : « C'est elle. »",
+     "do": "point",
+     "expr": "smile",
+     "to": "hero",
+     "show": "tv",
+     "cut": false,
+     "_idee": "La voix parle de la télé d'hier soir : on montre le plateau télé en souvenir. Inès désigne le héros, qui rougit."
+    },
+    {
+     "who": "ines",
+     "text": "Mamie Rose m'a donné l'autre bague. Il y a deux ans.",
+     "do": "point",
+     "expr": "smile_closed",
+     "react": "smile",
+     "to": "rose",
+     "_idee": "Inès désigne Mamie Rose, qui lui a donné la bague. Rose sourit, attendrie."
+    },
+    {
+     "who": "narr",
+     "text": "Elle enlève son gant. Une bague en argent. La même que la tienne.",
+     "do": "narr",
+     "expr": "shock",
+     "react": "nervous",
+     "show": "ring",
+     "_idee": "Gros plan sur la bague en argent révélée sous le gant. Le héros est sous le choc : c'est la même que la sienne.",
+     "on": "ines"
+    },
+    {
+     "who": "ines",
+     "text": "Les gants, le coude… J'avais peur qu'on se serre la main. Et que nos bagues s'éteignent.",
+     "do": "nervous",
+     "expr": "nervous",
+     "react": "think",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Inès avoue sa peur, gênée et rouge. Le héros comprend enfin les gants et le coude. Pas de poignée de main, elle n'en parle que comme une crainte."
+    },
+    {
+     "who": "hero",
+     "text": "Pourquoi tu me le dis maintenant ?",
+     "do": "talk",
+     "expr": "suspicious",
+     "react": "nervous",
+     "to": "ines",
+     "_idee": "Le héros, méfiant, cherche à comprendre. Inès baisse le regard, nerveuse."
+    },
+    {
+     "who": "ines",
+     "text": "Parce que toi, tu as rendu ta place.",
+     "do": "point",
+     "expr": "smile",
+     "to": "hero",
+     "_idee": "Inès désigne le héros avec admiration. Il rougit de plaisir."
+    },
+    {
+     "who": "ines",
+     "text": "Moi non plus, je ne veux plus copier personne. Alors on arrête. Ensemble.",
+     "do": "point_self",
+     "expr": "calm",
+     "react": "think",
+     "to": "hero",
+     "_idee": "« Moi non plus » : Inès se désigne elle-même, décidée. Le héros réfléchit."
+    },
+    {
+     "who": "narr",
+     "text": "Elle te tend la main. Sa vraie main. Si tu la serres, les deux bagues s'éteignent. Pour toujours.",
+     "do": "hand_out",
+     "expr": "scared",
+     "react": "calm",
+     "to": "hero",
+     "flush": "pale",
+     "_idee": "Inès tend la main. Le héros pâlit devant ce choix définitif. On n'utilise pas de handshake ici, la main est seulement tendue. Le geste de tendre la main est noté dans les manques.",
+     "on": "ines",
+     "do_from": "tend la main"
+    },
+    {
+     "who": "narr",
+     "text": "Tu la serres. Un petit éclair. Les bagues deviennent grises. Et elle ne lâche pas ta main.",
+     "label": {
+      "role": "hero",
+      "off": true
+     },
+     "do": "handshake:ines",
+     "expr": "relief",
+     "react": "smile",
+     "to": "ines",
+     "show": "ring",
+     "flush": "blush",
+     "_idee": "Le texte dit « Tu la serres », donc la poignée de main est autorisée. Gros plan sur la bague (plus de 8 s après le précédent), puis les deux rougissent, soulagés.",
+     "do_from": "serres",
+     "show_from": "grises"
+    }
+   ],
+   "_manques": [
+    "tendre la main sans la serrer (Inès)",
+    "enlever un gant",
+    "bagues qui deviennent grises (changement de couleur d'un objet)",
+    "petit éclair entre deux mains",
+    "garder la main serrée sans lâcher",
+    "entrer en tenant une vieille dame par le bras",
+    "retrouvailles émues de deux vieilles amies (se prendre les mains, larmes)",
+    "plongée de caméra sur l'entrée de la crêperie"
+   ],
+   "realise": false
+  },
+  {
+   "title": "La dernière crêpe",
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "ines": "b",
+    "mamie": "counter",
+    "rose": "c",
+    "facteur": "table"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le facteur entre avec le courrier.",
+     "do": "narr",
+     "expr": "neutral",
+     "react": "neutral",
+     "_idee": "Voix off sur le héros à la poêle : on garde le plan sur la crêperie et le regard du héros va vers le facteur, qui entre. Pas d'insert pour garder le gros plan de la crêpe qui saute juste après.",
+     "on": "facteur"
+    },
+    {
+     "who": "ines",
+     "text": "Saut de l'ange ?",
+     "do": "rub_hands",
+     "expr": "grin",
+     "react": "smug",
+     "to": "hero",
+     "_idee": "Inès se frotte les mains, impatiente de voir le numéro, et lance le défi au héros. Lui répond d'un air sûr de lui."
+    },
+    {
+     "who": "hero",
+     "text": "Double tour.",
+     "do": "peace",
+     "expr": "smug",
+     "react": "shock",
+     "to": "ines",
+     "_idee": "Les deux doigts levés illustrent le « double » tour. Inès est épatée par l'annonce."
+    },
+    {
+     "who": "narr",
+     "text": "La crêpe monte. Elle tourne. Elle retombe… sur la casquette du facteur.",
+     "do": "hands_up",
+     "expr": "shock",
+     "react": "dazed",
+     "show": {
+      "act": "flip",
+      "name": "crepe",
+      "by": "hero"
+     },
+     "_idee": "L'image suit la voix : la crêpe saute de la poêle et tourne. Le héros la suit des yeux, choqué, jusqu'au facteur, qui reste hébété en la recevant.",
+     "on": "facteur",
+     "show_from": "monte",
+     "do_from": "casquette"
+    },
+    {
+     "who": "facteur",
+     "text": "Recommandé. Signez ici.",
+     "do": "give:envelope",
+     "expr": "stern",
+     "react": "nervous",
+     "to": "hero",
+     "flush": "red",
+     "_idee": "Le facteur tend le recommandé, très professionnel malgré la crêpe sur la tête. Il est rouge de gêne, et le héros, fautif, est mal à l'aise."
+    },
+    {
+     "who": "rose",
+     "text": "Odette, tu me dois toujours une crêpe. Celle de 1965.",
+     "do": "point",
+     "expr": "sly",
+     "react": "nervous",
+     "to": "mamie",
+     "_idee": "Rose pointe Odette pour lui rappeler une vieille dette. Mamie est prise en faute."
+    },
+    {
+     "who": "mamie",
+     "text": "Une crêpe, ça se mérite.",
+     "do": "arms_crossed",
+     "expr": "smug",
+     "react": "angry",
+     "to": "rose",
+     "_idee": "Mamie croise les bras, digne et fière, et refuse. Rose fulmine."
+    }
+   ],
+   "_manques": [
+    "facteur qui entre par la porte avec une sacoche de courrier",
+    "casquette de facteur",
+    "crêpe qui atterrit sur la tête d'un perso",
+    "faire sauter une crêpe à la poêle (geste du perso)",
+    "tendre un stylo pour signer",
+    "signer un papier",
+    "sacoche de facteur",
+    "se décoller une crêpe du visage ou de la tête"
+   ],
+   "realise": false
+  }
+ ],
+ "_manques": [
+  "Gus qui joue du piano et fredonne pendant la réplique d'un autre",
+  "Inès qui s'éloigne vite / part en courant",
+  "Inès qui tend le coude au lieu de la main (geste du personnage écouteur)",
+  "Lucas qui quitte la scène, tête basse, après l'élimination",
+  "Monsieur Gus (perso absent de la scène)",
+  "agiter sa main ouverte devant soi pour montrer la paume",
+  "appel entrant avec logo de chaîne télé",
+  "bague visible au doigt",
+  "bagues qui deviennent grises (changement de couleur d'un objet)",
+  "baguette de magicien (objet et geste de la lever)",
+  "bol de pâte versée dans la poêle",
+  "casquette de Sacha mise en avant",
+  "casquette de facteur",
+  "claquer des doigts (« trois secondes »)",
+  "claquer des doigts sur une idée soudaine",
+  "compteur d'abonnés affiché à l'écran",
+  "compteur de vues qui défile sur l'écran du téléphone",
+  "compteur de vues qui défile sur un téléphone",
+  "compteur de vues qui grimpe sur l'écran du téléphone",
+  "couper la vidéo du doigt sur le téléphone",
+  "courir / partir en courant",
+  "crêpe qui atterrit sur la tête d'un perso",
+  "crêpe qui monte jusqu'aux projecteurs",
+  "célébration « l'avion » (courir bras écartés)",
+  "doigts qui jouent tout seuls (très gros plan sur les mains au clavier)",
+  "décor parking",
+  "décrocher un objet du mur",
+  "effet time-lapse / montage d'essais successifs",
+  "enlever un gant",
+  "entrer en tenant une vieille dame par le bras",
+  "essuyer ses larmes",
+  "facteur qui entre par la porte avec une sacoche de courrier",
+  "faire sauter une crêpe à la poêle (geste du perso)",
+  "faire semblant d'essuyer le comptoir",
+  "filmer en tenant le téléphone tout en tendant l'autre main",
+  "foule de 600 personnes devant la crêperie",
+  "foule de voyageurs qui s'arrête et grossit",
+  "garder la main serrée sans lâcher",
+  "gardien qui tend son gant à signer",
+  "geste de baguette magique (abracadabra)",
+  "geste magique « abracadabra » avec étincelles",
+  "horloge murale de la cuisine indiquant 23 h",
+  "horloge murale des coulisses affichant 19 h",
+  "hésiter, main suspendue",
+  "jeter une lettre dans la poêle (geste du perso)",
+  "jongler avec des massues",
+  "jongler avec plusieurs massues",
+  "lever la main en stop pour refuser",
+  "lumière/aura du talent qui s'éteint sur le perso",
+  "mains dans les poches",
+  "manteau rouge et gants en laine d'Inès",
+  "nom du contact « Chef Marco » affiché sur le téléphone",
+  "objet pot de sucre",
+  "petit éclair entre deux mains",
+  "photo accrochée au mur du décor",
+  "pile de billets / dette payée",
+  "plongée de caméra sur l'entrée de la crêperie",
+  "plongée grue d'ouverture sur le plateau",
+  "pointer successivement deux persos (verdict)",
+  "poser la main sur l'épaule de quelqu'un",
+  "poser la main sur la table d'un air las",
+  "pot de sucre",
+  "pousser une assiette de crêpe vers quelqu'un",
+  "poêle posée sur un lit (objet posé sur un meuble)",
+  "prendre une photo avec son téléphone",
+  "public qui hue / crie dans les gradins",
+  "public qui rit en contrechamp",
+  "ranger le téléphone dans la poche sans répondre",
+  "refuser un appel (glisser le bouton rouge)",
+  "refuser une main tendue en cachant ses mains derrière le dos",
+  "regarder sa montre",
+  "regarder une photo au mur",
+  "remettre un gant",
+  "remise de trophée ou chèque géant",
+  "remuer sa fourchette dans son plateau",
+  "retirer sa main brusquement en pensant au piano",
+  "retrouvailles émues de deux vieilles amies (se prendre les mains, larmes)",
+  "roter (bouche ouverte avec onde sonore)",
+  "réchaud qui s'allume",
+  "s'arrêter de manger, fourchette en l'air",
+  "s'asseoir au premier rang avec objet sur les genoux",
+  "s'asseoir dans le public",
+  "s'en aller de dos vers une porte (perso non locuteur)",
+  "s'épousseter les mains",
+  "sacoche de facteur",
+  "scotcher une massue (rouleau de scotch)",
+  "se décoller une crêpe du visage ou de la tête",
+  "siffler avant un lancer",
+  "signer un autographe",
+  "signer un papier",
+  "sortir une lettre de sous un objet",
+  "soulever un pot de sucre",
+  "souvenir de mamie jeune pilote d'avion",
+  "stylo ou marqueur",
+  "taper maladroitement sur le pupitre du piano",
+  "tendre la main puis hésiter avant de la serrer",
+  "tendre la main sans la serrer",
+  "tendre la main sans la serrer (Inès)",
+  "tendre un stylo pour signer",
+  "tir lointain avec ballon qui vole jusqu'au but",
+  "tirer la main de force (poignée de main forcée)",
+  "tourner l'écran du téléphone vers l'autre",
+  "train pour Lyon qui part vide",
+  "écran de téléphone montrant un nombre d'abonnés",
+  "écran de téléphone montrant une émission télé"
+ ]
+}

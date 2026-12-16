@@ -225,11 +225,12 @@ function buildShot(shot) {
   });
   // figurants (09/12, style TOI) : la classe est pleine d'élèves assis qui écrivent, chuchotent, rient (pas cadrés)
   const extras = [];
-  if (STYLE2D && info.extras && shot.extras !== false && shot.extras !== 0) {
-    const nE = Math.min(info.extras.length, shot.extras > 0 ? shot.extras : info.extras.length);
+  const exList = Array.isArray(shot.extras_at) ? shot.extras_at : info.extras;   // 16/12 foule demandée par la scène
+  if (STYLE2D && exList && shot.extras !== false && shot.extras !== 0) {
+    const nE = Math.min(exList.length, shot.extras > 0 ? shot.extras : exList.length);
     const stand = !!info.extrasStand;   // gymnase, rue, marché : figurants debout
     const acts = shot.extras_action ? [shot.extras_action] : stand ? ['idle', 'talk', 'laugh', 'phone', 'idle', 'talk', 'think', 'smile'] : ['fidget', 'write', 'fidget', 'talk', 'fidget', 'laugh', 'fidget', 'read'];   // 12/12 TOI : les élèves assis s'occupent les mains
-    info.extras.slice(0, nE).forEach(([x, z, y0, kind], i) => { if (info.cullables && chars.some(c => Math.hypot(c.base.x - x, c.base.z - z) < 0.3)) return;   // 13/12 avion : la place d'un perso du plan n'a pas de passager en double
+    exList.slice(0, nE).forEach(([x, z, y0, kind], i) => { if (info.cullables && chars.some(c => Math.hypot(c.base.x - x, c.base.z - z) < 0.3)) return;   // 13/12 avion : la place d'un perso du plan n'a pas de passager en double
      // 13/12 3e valeur = hauteur (nageur dans l'eau, élève dans les gradins), 4e = 'swim'
       const e = makeChar2d({ role: 'extra', extra: true, extraSeed: i + 1, swim: kind === 'swim' }, 40 + i); e.spec = { role: 'extra', extra: true };
       e.base = new THREE.Vector3(x, y0 || 0, z); if (kind === 'swim') { e.swimDraw = true; e.swim = { z0: z, amp: 2.2 + (i % 3) * 0.6, sp: 0.45 + (i % 4) * 0.08, ph: i * 1.7 }; e.action = 'swim';
@@ -792,7 +793,15 @@ window.render = function (t) {
           for (const h of r2.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skip.has(o) || o.userData.noColHide || !o.geometry || !o.geometry.boundingSphere) continue;
             const R = o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z);
             if (R > 0.6) { built.colBlocked = true; break; }
-            if (R <= 6) built.colHide.add(o); } } }
+            if (R <= 6) built.colHide.add(o); } }
+        // 16/12 RÈGLE GÉNÉRALE : rien de fin (fil de lampe, tige, câble) ni de petit devant un VISAGE, même décalé du centre :
+        // rayons depuis tout le visage (centre, côtés, front, menton) de chaque perso visible vers la caméra → l'objet fin est caché
+        { const rgt = new THREE.Vector3(), upv = new THREE.Vector3(); camera.getWorldDirection(rgt); rgt.cross(camera.up).normalize(); upv.copy(camera.up);
+          const thin = (o) => { const g = o.geometry; if (!g) return false; if (!g.boundingBox) g.computeBoundingBox(); const e = g.boundingBox.getSize(new THREE.Vector3()); e.multiply(o.getWorldScale(new THREE.Vector3())); const R = g.boundingSphere ? g.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) : 9; return R <= 0.6 || (Math.min(e.x, e.y, e.z) < 0.06 && R <= 3); };
+          for (const ch of built.chars) { if (ch.pov || ch.root.visible === false) continue; const hc = headPos(ch), sc = ch.scale || 1;
+            for (const [ox, oy] of [[0, 0], [0.17, 0], [-0.17, 0], [0, 0.14], [0, -0.14], [0.12, 0.1], [-0.12, -0.1]]) { const f3 = hc.clone().addScaledVector(rgt, ox * sc).addScaledVector(upv, oy * sc), d3 = camera.position.clone().sub(f3), D3 = d3.length(); if (D3 < 0.5) continue;
+              const r3 = new THREE.Raycaster(f3, d3.normalize(), 0.12, D3 - 0.05);
+              for (const h of r3.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skip.has(o) || o.userData.noColHide || o.visible === false) continue; if (thin(o)) built.colHide.add(o); } } } } }
       if (sh.framing === 'insert' && built.insT) {   // 15/12 RÈGLE GÉNÉRALE : un insert VOIT TOUJOURS son objet (jamais un bureau, un panier, une chaise ou un figurant devant)
         const T = built.insT, skipI = new Set(skip); for (const o of [...(built.objects || []), ...(built.items || [])]) o.traverse && o.traverse(m => { if (!m.userData.char) skipI.add(m); });
         for (const ch of [...built.chars, ...(built.extras || [])]) ch.root && ch.root.traverse(m => skipI.add(m));
@@ -856,7 +865,14 @@ window.render = function (t) {
             if (inF && (fr === 'over_shoulder' ? (dC < 1.25 || dC < dF * 0.8 || cut) : fr === 'wide' ? (dC < dF * 0.95 && cut) : (dC < dF * 0.75 || cut))) built.cull.add(c);
             if (inF && (['closeup', 'extreme', 'medium', 'wide'].includes(fr) || fr === 'over_shoulder' && !(c.spec && built.focus.spec && c.spec.role === built.focus.spec.face_to)) && (c.scale || 1) / dC > (fr === 'wide' ? 1.8 : 1.1) * (built.focus.scale || 1) / dF && !(Math.abs(nd.x) > 1.05 || Math.abs(nd.y) > 1.05)) built.cull.add(c);   // 15/12 banc : jamais une tête PLUS GROSSE que celle du sujet dans un plan serré (voisin de table en amorce)
             if (inF && !c.spec?.back && fr !== 'over_shoulder' && Math.abs(nd.x) < 1.0 && nd.y < 1.0 && headTop(c).project(camera).y > 0.98) built.cull.add(c);   // 15/12 un autre perso au crâne coupé par le haut du cadre : hors du plan
-            const touch = /give|take|hand|hug|bise|five|elbow|shake|kiss|reach|pass/.test(String((c.spec && c.spec.action) || '') + String((built.focus.spec && built.focus.spec.action) || ''));   // geste à deux : ils se touchent exprès
+            // 16/12 geste à deux (ils se touchent exprès) : seulement un VRAI geste entre ces deux-là (« look_hand », « hand_mouth » n'en sont pas)
+            const duo = (x, y) => { const m = String((x.spec && x.spec.action) || '').match(/^(give|take|hug|bise|highfive|elbow|handshake|kiss|pass)\b(?::(\w+))?/); return !!m && (!m[2] || (y.spec && m[2] === y.spec.role)); };
+            const touch = duo(c, built.focus) || duo(built.focus, c);
+            if (inF && fr !== 'wide' && c.spec && c.spec.extra && dC < dF + 3.0) {   // 16/12 un figurant collé au sujet (tête contre son buste ou sa tête) dans un plan serré : hors du plan
+              const fs = built.focus.scale || 1, t0 = Math.tan(camera.fov * Math.PI / 360), A0 = camera.aspect || 16 / 9, nc = headPos(c).project(camera);
+              const top = headPos(built.focus).add(new THREE.Vector3(0, -0.3 * fs, 0)).project(camera), base = built.focus.root.position.clone().project(camera);
+              const hw = 0.45 * fs / (headPos(built.focus).distanceTo(camera.position) * t0) / A0 + 0.28 * (c.scale || 1) / (dC * t0) / A0;
+              if (Math.abs(nc.x - top.x) < hw && nc.y < top.y + 0.05 && nc.y > Math.min(base.y, -1.1) - 0.1) built.cull.add(c); }
             if (inF && !touch && (fr === 'wide' ? dC < dF + 0.3 && headOverlap(c, built.focus) > 0.15 : dC < dF + 3.0 && (headOverlap(c, built.focus) > 0.02 || headsTouch(c, built.focus)))) built.cull.add(c); }   // 15/12 deux têtes qui se touchent / se cachent dans un plan serré : jamais (l'autre sort du plan)   // 15/12 sa tête (ou son corps, plus près) MASQUE celle du sujet : jamais
           if (!(c.spec && (c.spec._cast || c.spec.extra))) continue;
           const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c);
@@ -947,7 +963,8 @@ window.render = function (t) {
     if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), delta: bt !== undefined && tShot < bat ? undefined : ch.spec.badge_delta, k: bt !== undefined ? clamp((tShot - bat) / 1.1) : Math.min(1, tShot / 0.9) }); }
   badges.sort((p, q) => q.d - p.d);
   const labels = [];   // 14/12 étiquette « talent copié » : posée au-dessus de la main droite du perso (sinon de la tête)
-  for (const c of built.chars) { const LB = c.spec && c.spec.label; if (!LB || LB.off || c.pov || c.root.visible === false) continue;
+  // 16/12 l'étiquette ne va jamais sur un plan d'insert (gros plan dessiné : la main n'est plus celle du perso) et ne couvre jamais un visage
+  for (const c of built.chars) { const LB = c.spec && c.spec.label; if (!LB || LB.off || c.pov || c.root.visible === false || built.shot.framing === 'insert') continue;
     // 15/12 : une étiquette qui dit ce que la voix « voit » sur quelqu'un (icône œil, ou over:'head') va AU-DESSUS DE LA TÊTE :
     // près de la main elle tombait sur les sous-titres du Short (« Crush : 10 ans » sur « en premier, »).
     const overHead = LB.over === 'head' || LB.icon === 'eye';
@@ -955,7 +972,7 @@ window.render = function (t) {
     if (!wp || built.shot.framing === 'wide') wp = (headsBy[c.spec.role] ? null : headPos(c));
     let sx, sy; if (wp) { const q = wp.project(camera); if (q.z > 1) continue; sx = (q.x + 1) / 2 * RW; sy = (1 - q.y) / 2 * RH; } else { const H0 = headsBy[c.spec.role]; sx = H0[0]; sy = H0[1] - H0[2] * 1.2; }
     const gauge = LB.t1 != null && LB.t0 != null ? 1 - (t - LB.t0) / Math.max(0.1, LB.t1 - LB.t0) : 1;
-    labels.push({ ...LB, x: sx, y: sy, W: RW, H: RH, gauge }); }
+    labels.push({ ...LB, x: sx, y: sy, W: RW, H: RH, gauge, faces: heads.filter(o => o.ch.root.visible !== false).map(o => [o.x, o.y, o.r * 1.15]), own: headsBy[c.spec.role] || null }); }
   let oshot = built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot;
   let beat = null;
   if (PRO) {

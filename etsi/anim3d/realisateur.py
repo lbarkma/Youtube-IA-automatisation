@@ -13,6 +13,7 @@ Les règles automatiques du moteur restent le filet de sécurité (gestes qui ch
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -124,7 +125,11 @@ def _clean(j: Jeu, sc: dict, props: set, power: bool = False) -> dict:
                 out["show"] = j.show
     if j.flush in ("red", "pale", "green", "blush"):
         out["flush"] = j.flush
-    if j.lieu in SETS and j.lieu != sc["set"]:
+    ln = sc["lines"][j.i] if 0 <= j.i < len(sc["lines"]) else {}
+    # 16/12 plan de coupe vers un autre lieu : seulement pour la voix off qui RACONTE ce lieu. Jamais sur une réplique (le perso qui parle
+    # se retrouverait ailleurs, ex. Inès sur le plateau télé), ni quand on regarde un écran (« son téléphone », « la vidéo »).
+    if j.lieu in SETS and j.lieu != sc["set"] and ln.get("who") == "narr" \
+            and not re.search(r"t[ée]l[ée]phone|vid[ée]o|[ée]cran|photo", ln.get("text", ""), re.I):
         out["cut"] = {"set": j.lieu}
     return out
 

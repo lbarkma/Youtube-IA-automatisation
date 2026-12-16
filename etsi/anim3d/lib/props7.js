@@ -43,6 +43,16 @@ export const PROPS7 = {
     mesh(cyl(0.09, 0.08, 0.015, 24), T('#ffffff'), g, [-0.08, 0.022, 0]);
     mesh(cyl(0.03, 0.026, 0.09, 16), T('#cfe8f5', { transparent: true, opacity: 0.8 }), g, [0.13, 0.06, -0.06]);
   },
+  pan_empty: (g) => {   // 16/12 vieille poêle VIDE (la poêle à crêpes de Mamie : frying_pan a des œufs dedans)
+    mesh(cyl(0.15, 0.13, 0.03, 30), T('#2b2b31'), g, [0, 0.015, 0]);
+    mesh(cyl(0.138, 0.138, 0.004, 30), T('#45454f', { ov: false }), g, [0, 0.031, 0]);
+    mesh(cyl(0.07, 0.07, 0.002, 24), T('#5a5560', { ov: false }), g, [0.02, 0.034, -0.01]);   // usure au centre
+    mesh(cyl(0.016, 0.018, 0.24, 10), T('#5a3a22'), g, [0.27, 0.035, 0], [0, 0, Math.PI / 2 - 0.06]);   // manche en bois
+  },
+  wand: (g) => {   // 16/12 baguette de magicien noire, bouts blancs
+    mesh(cyl(0.008, 0.008, 0.3, 12), T('#141418'), g, [0, 0.008, 0], [0, 0, Math.PI / 2]);
+    for (const x of [-0.14, 0.14]) mesh(cyl(0.0085, 0.0085, 0.03, 12), T('#ffffff'), g, [x, 0.008, 0], [0, 0, Math.PI / 2]);
+  },
   piano: (g) => {   // piano droit noir, clavier
     mesh(box(1.4, 1.15, 0.55, 0.02), T('#1d1d22'), g, [0, 0.575, 0]);
     mesh(box(1.3, 0.05, 0.22), T('#f6f4ee'), g, [0, 0.74, 0.36]);
@@ -50,4 +60,4 @@ export const PROPS7 = {
     mesh(box(1.4, 0.06, 0.3), T('#1d1d22'), g, [0, 0.7, 0.36]);
   },
 };
-export const PROP_ALIASES7 = { calculatrice: 'calculator', carte_etudiante: 'student_card', student_id: 'student_card', oignon: 'onion', gant: 'glove', gants: 'glove', plateau: 'tray', cafeteria_tray: 'tray', letter: 'envelope', bague: 'ring', massue: 'club', juggling_club: 'club', crepe_pan: 'pan' };
+export const PROP_ALIASES7 = { calculatrice: 'calculator', carte_etudiante: 'student_card', student_id: 'student_card', oignon: 'onion', gant: 'glove', gants: 'glove', plateau: 'tray', cafeteria_tray: 'tray', letter: 'envelope', bague: 'ring', massue: 'club', juggling_club: 'club', crepe_pan: 'pan_empty', poele_vide: 'pan_empty', baguette_magique: 'wand', magic_wand: 'wand' };
