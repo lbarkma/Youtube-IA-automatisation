@@ -311,6 +311,11 @@ export function drawTOI(g, o, x, P, opts) {
     const S0 = sh(s), sway = walk ? Math.sin(((P.phase || 0) + (s > 0 ? 0 : 0.5)) * Math.PI * 2) * 0.12 : 0;
     let e = [S0[0] + ox(s, ap[0]) * HH * S, S0[1] + ap[1] * HH * S], hnd = [S0[0] + ox(s, ap[2]) * HH * S + sway * (40 + 300 * ba) * (ba > 0.3 ? bs : 1), S0[1] + ap[3] * HH * S];
     if (walk && ba > 0.3) e[0] += sway * 150 * ba * bs;   // le coude suit le balancement du bras
+    { const wc = Math.max(0, Math.min(1, (-ap[3] - 0.3) / 0.15)) * Math.max(0, Math.min(1, (ap[3] + 0.66) / 0.1)) * Math.max(0, Math.min(1, 1 - Math.abs(ap[2] - 0.08) / 0.04));   // seulement la pose « joues » (pas éventail, bouche, tête)
+      if (wc > 0 && !(opts.reach && opts.reach.w > 0 && opts.reach.i === (s < 0 ? 0 : 1))) {   // 16/12 mains sur les joues (TOI) : elles encadrent le VISAGE (qui suit la tête tournée), sous les yeux, jamais par-dessus
+        const tn = opts.turn ?? facing * 0.6, atn = Math.min(1, Math.abs(tn)), fcx = H.cx + Math.sign(tn) * Math.min(1.3, atn) * rxH * 0.42;
+        const far = Math.sign(tn) === s ? 1 - 0.35 * atn : 1, tgt = [fcx + s * rxH * 0.98 * far, hc + ryH * 0.34];
+        hnd = [hnd[0] + (tgt[0] - hnd[0]) * wc, hnd[1] + (tgt[1] - hnd[1]) * wc]; e = [e[0] + s * 18 * wc, e[1]]; } }
     let RC = opts.reach;
     if (RC && bend) { const c = Math.cos(-bs * bend), sn = Math.sin(-bs * bend), dx = RC.x - cx, dy = RC.y - hip; RC = { ...RC, x: cx + dx * c - dy * sn, y: hip + dx * sn + dy * c }; }   // cible ramenée dans le repère penché   // 12/12 main qui va À un point précis (donner / prendre la pièce : les mains se touchent)
     if (RC && RC.w > 0 && RC.i === (s < 0 ? 0 : 1)) { const w = RC.w, tx = hnd[0] + (RC.x - hnd[0]) * w, ty = hnd[1] + (RC.y - hnd[1]) * w;
