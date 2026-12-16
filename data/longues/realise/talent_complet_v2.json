@@ -2022,7 +2022,8 @@
      "expr": "smile_closed",
      "react": "smile",
      "to": "rose",
-     "_idee": "Inès désigne Mamie Rose, qui lui a donné la bague. Rose sourit, attendrie."
+     "_idee": "Inès désigne Mamie Rose, qui lui a donné la bague. Rose sourit, attendrie.",
+     "auto": false
     },
     {
      "who": "narr",
@@ -2043,7 +2044,7 @@
     {
      "who": "ines",
      "text": "Les gants, le coude… J'avais peur qu'on se serre la main. Et que nos bagues s'éteignent.",
-     "do": "nervous",
+     "do": "cheeks",
      "expr": "nervous",
      "react": "think",
      "to": "hero",
@@ -2170,7 +2171,11 @@
      "_idee": "L'image suit la voix : la crêpe saute de la poêle et tourne. Le héros la suit des yeux, choqué, jusqu'au facteur, qui reste hébété en la recevant.",
      "on": "facteur",
      "show_from": "monte",
-     "do_from": "casquette"
+     "do_from": "casquette",
+     "wear": {
+      "facteur": "crepe"
+     },
+     "wear_from": "casquette"
     },
     {
      "who": "facteur",

@@ -427,6 +427,17 @@ export function drawTOI(g, o, x, P, opts) {
     g.save(); g.globalAlpha = Math.min(0.97, opts.flush.k); g.beginPath(); g.ellipse(H.cx, hc, rxH * 0.985, ryH * 0.985, 0, 0, Math.PI * 2);   // TOI « rouge tomate » : toute la tête
     const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},${0.55 + 0.4 * Math.min(1, opts.flush.k)})`); g.fillStyle = gr; g.fill(); g.restore(); }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
+  if (opts.headProp === 'crepe') {   // 16/12 « la crêpe retombe… sur la casquette du facteur » : on la VOIT, posée sur le haut de la tête, les bords qui pendent
+    const ty = hc - ryH * 0.9, cw = rxH * 1.02; g.save(); g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(H.cx - cw, ty + ryH * 0.08);
+    g.bezierCurveTo(H.cx - cw * 1.05, ty + ryH * 0.42, H.cx - cw * 0.82, ty + ryH * 0.5, H.cx - cw * 0.7, ty + ryH * 0.2);
+    g.quadraticCurveTo(H.cx, ty + ryH * 0.32, H.cx + cw * 0.7, ty + ryH * 0.2);
+    g.bezierCurveTo(H.cx + cw * 0.8, ty + ryH * 0.55, H.cx + cw * 1.06, ty + ryH * 0.4, H.cx + cw, ty + ryH * 0.06);
+    g.quadraticCurveTo(H.cx, ty - ryH * 0.34, H.cx - cw, ty + ryH * 0.08); g.closePath();
+    g.fillStyle = '#efc27a'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#2a1f5c'; g.stroke();
+    g.fillStyle = 'rgba(176,112,48,0.75)';
+    for (const [dx, dy, r] of [[-0.45, 0.02, 0.07], [0.1, -0.06, 0.09], [0.5, 0.05, 0.06], [-0.1, 0.12, 0.05], [0.32, 0.16, 0.05]]) { g.beginPath(); g.ellipse(H.cx + dx * cw, ty + dy * ryH, r * cw, r * cw * 0.6, 0, 0, Math.PI * 2); g.fill(); }
+    g.restore(); }
   // visage
   let F = FACES[P.expr] || FACES.neutral;
   if (P.exprPrev && P.exprK < 1) {   // 11/12 transition douce d'une expression à l'autre (paupières et sourcils glissent)

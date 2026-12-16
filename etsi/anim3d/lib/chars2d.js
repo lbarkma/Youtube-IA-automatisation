@@ -527,7 +527,7 @@ export function draw2d(ch, camera, tint) {
       const hb = hr(hk - 1) + (hr(hk) - hr(hk - 1)) * he, lb = hr(hk + 17 - 1) + (hr(hk + 17) - hr(hk + 16)) * he;
       PL = Object.assign({}, P, { headTilt: (P.headTilt || 0) + 3 * sway + 7 * toward * rr + 7 * hb, tilt: (P.tilt || 0) + 1.5 * sway + 9 * toward * rr + 4 * lb });
     }
-    drawTOI(g, ch.o, ch.x, PL, { armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
+    drawTOI(g, ch.o, ch.x, PL, { headProp: ch.spec && ch.spec.head_prop, armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onHead: (x, y, r) => { ch.head2d = { x: ((mir ? 600 - x : x) - 300) * SU, y: (975 - y) * SU, r: r * SU }; },
       onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });

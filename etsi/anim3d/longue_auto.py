@@ -151,6 +151,8 @@ def auto_visual(txt: str, to, narr: bool, full: str = "") -> dict:
             if re.search(r"\bne\s+$|\bn['’]\s*$", txt[max(0, m_.start() - 6):m_.start()], re.I) and re.match(r"\s*(?:pas|plus|jamais|rien)\b", txt[m_.end():], re.I):
                 continue   # 16/12 « une fille qui ne filme pas » : une action NIÉE ne se montre jamais
             r_ = f(to)
+            if not narr and str(r_.get("do", "")).startswith("handshake"):
+                continue   # 16/12 « J'avais peur qu'on se serre la main » : un perso qui PARLE d'une poignée de main ne la fait pas (seul le script ou la voix off la déclenche)
             if not narr and isinstance(r_.get("show"), dict) and r_["show"].get("act") in ("piano", "juggle"):
                 continue   # 16/12 un perso qui PARLE du piano / du jonglage (« Le piano, c'était Monsieur Gus ») ne joue pas : seule la voix off raconte l'action
             return r_
@@ -462,6 +464,19 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
         base.update(W=1080, H=1920, captions=True, short=True, film=True)   # caméra « film » des longues (1 mouvement doux par plan, rougissements, pâleur)
     spec = stage({"scenes": scenes}, base=base)
     spec["duration"] = total
+    for t0_, seg_, ln_ in placed:   # 16/12 "wear": {"facteur": "crepe"}, "wear_from": "casquette" : à partir de cette phrase et tant qu'on reste dans ce lieu, le perso porte l'objet sur la tête (la crêpe sur la casquette)
+        for role_, prop_ in (ln_.get("wear") or {}).items():
+            tw = t0_ + (split_time(ln_.get("text") or "", {"from": ln_["wear_from"]}, seg_) if ln_.get("wear_from") else 0.0)
+            bg_ = None
+            for sh_ in spec.get("shots") or []:
+                if sh_["end"] <= tw + 0.05:
+                    continue
+                bg_ = bg_ or sh_.get("bg")
+                if sh_.get("bg") != bg_:
+                    break
+                for c_ in sh_.get("chars") or []:
+                    if c_.get("role") == role_:
+                        c_["head_prop"] = prop_
     if short:   # sous-titres mot à mot (groupes de 2-3 mots, mots-clés en jaune) : le Short se comprend sans le son
         from ..anim import _norm, caption_groups
         from ..models import WordTiming
