@@ -40,7 +40,7 @@ permissions:
 
 # un seul rendu long à la fois (les suivants attendent) : jamais plus de 8 machines prises aux Shorts
 concurrency:
-  group: rendu-3d-long
+  group: rendu-3d-${{ github.ref_name }}   # TEMP branche du Short « Dans ta ville » : ne pas attendre la longue talent
   cancel-in-progress: false
 
 jobs:
