@@ -602,7 +602,7 @@
     },
     {
      "who": "narr",
-     "text": "Il t'attrape la main et la serre de force. Trois secondes. Le talent de Marco : effacé.",
+     "text": "Il te serre la main de force. Trois secondes. Le talent de Marco : effacé.",
      "label": {
       "role": "hero",
       "icon": "mouth",
@@ -829,7 +829,7 @@
     },
     {
      "who": "narr",
-     "text": "Sacha te serre la main. Trois secondes. Le piano : effacé.",
+     "text": "Sacha te serre la main. Trois secondes.",
      "label": {
       "role": "hero",
       "icon": "ball",
@@ -900,6 +900,10 @@
     {
      "who": "nathalie",
      "text": "Mais… c'est le numéro de Lucas !"
+    },
+    {
+     "who": "narr",
+     "text": "Puis Lucas entre. Le même numéro. Le public crie à la copie. Contre lui."
     },
     {
      "who": "narr",
@@ -1074,7 +1078,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Dimanche matin, il y a 600 personnes devant la crêperie. Monsieur Gus. Sacha, en casquette. Lucas et sa mère."
+     "text": "Dimanche matin, il y a 600 personnes devant la crêperie. Monsieur Gus. Sacha, en casquette."
     },
     {
      "who": "mamie",
@@ -1188,10 +1192,6 @@
     {
      "who": "facteur",
      "text": "Recommandé. Signez ici."
-    },
-    {
-     "who": "hero",
-     "text": "Signez ici… Tiens. Je ne le répète même plus."
     },
     {
      "who": "rose",
