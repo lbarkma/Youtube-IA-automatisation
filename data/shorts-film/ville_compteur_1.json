@@ -90,7 +90,7 @@
    "lines": [
     {
      "who": "boulangere",
-     "text": "[angry] Dehors, sale gosse ! Et ne reviens jamais !",
+     "text": "[angry] Dehors, le fils du monstre ! Et ne reviens jamais !",
      "to": "hero",
      "do": "point",
      "expr": "angry",
@@ -121,6 +121,17 @@
       "ma",
       "faute"
      ]
+    },
+    {
+     "who": "narr",
+     "text": "Et celui qui le porte peut le rendre. Il suffit de dire : « ce n'est pas ma faute ».",
+     "on": "hero",
+     "do": "think",
+     "expr": "think",
+     "keys": [
+      "pas",
+      "faute"
+     ]
     }
    ]
   },
@@ -144,7 +155,7 @@
     },
     {
      "who": "maire",
-     "text": "[proud] Et la coupe du voisin le plus gentil… encore pour lui !",
+     "text": "[proud] Et comme chaque année, la coupe du voisin le plus gentil… est pour lui !",
      "to": "papa",
      "do": "give:trophy",
      "expr": "grin",
@@ -357,7 +368,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Le lendemain soir, toute la ville est sur la place. Ton père monte chercher sa coupe.",
+     "text": "Le lendemain soir, c'est la remise de la coupe. Ton père monte la chercher.",
      "on": "papa",
      "do": "show_obj",
      "show": "trophy",
@@ -413,7 +424,7 @@
     },
     {
      "who": "narr",
-     "text": "Sur elle, il en reste quatorze. Ceux de la ville.",
+     "text": "Sur elle, il en reste quatorze. Ceux de la ville… et le tien.",
      "on": "maman",
      "do": "look_around",
      "expr": "sad",
@@ -554,5 +565,6 @@
    ]
   }
  ],
- "badge_bad": true
+ "badge_bad": true,
+ "realisateur": false
 }
