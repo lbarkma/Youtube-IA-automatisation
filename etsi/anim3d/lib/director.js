@@ -944,7 +944,7 @@ window.render = function (t) {
     // caché par un perso plus proche (tête ou corps) : pas de badge, comme chez TOI
     if (heads.some(o => o !== hd && o.d < hd.d - 0.2 && ((Math.hypot(o.x - bx, o.y - by) < o.r * 1.25) || (Math.abs(o.x - bx) < o.r * 1.5 && by > o.y)))) continue;
     const bt = ch.spec.badge_to, bat = ch.spec.badge_at ?? 0.5, rk = bt !== undefined ? clamp((tShot - bat) / 0.35) : 1;
-    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), delta: bt !== undefined && tShot < bat ? undefined : ch.spec.badge_delta, k: bt !== undefined ? clamp((tShot - bat) / 1.1) : Math.min(1, tShot / 0.9) }); }
+    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), bad: !!(ch.spec.badge_bad), delta: bt !== undefined && tShot < bat ? undefined : ch.spec.badge_delta, k: bt !== undefined ? clamp((tShot - bat) / 1.1) : Math.min(1, tShot / 0.9) }); }
   badges.sort((p, q) => q.d - p.d);
   const labels = [];   // 14/12 étiquette « talent copié » : posée au-dessus de la main droite du perso (sinon de la tête)
   for (const c of built.chars) { const LB = c.spec && c.spec.label; if (!LB || LB.off || c.pov || c.root.visible === false) continue;

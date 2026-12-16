@@ -424,7 +424,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
             words += [WordTiming(word=w.word, start=w.start + t0, end=w.end + t0) for w in seg.words]
             keys |= {_norm(k) for k in ln.get("keys", [])}
         spec["words"] = caption_groups(words, keys)
-    apply_badges(spec, script.get("badges") or {}, changes)
+    apply_badges(spec, script.get("badges") or {}, changes, bad=bool(script.get("badge_bad")))
 
     # lèvres : ouverture de bouche par rôle, calée sur l'audio réel
     n = int(total * FPS_MOUTH) + 2
@@ -457,7 +457,15 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     files = [(tt, sfx_file(nm, outdir / "sfx"), v) for tt, nm, v in cues]
     files = [(tt, f, v) for tt, f, v in files if f]
     style = script.get("music_style", "light_toi")   # 14/12 Bryan : la nappe sombre ne ressemble pas à TOI → fond léger et joyeux par défaut
-    music = None if not script.get("music", True) else (light_toi(total, outdir / "musique.m4a") if style == "light_toi" else pick_music(cfg, total, outdir / "musique.m4a"))
+    if not script.get("music", True):
+        music = None
+    elif style == "light_toi":
+        music = light_toi(total, outdir / "musique.m4a")
+    elif style == "sad_piano":   # 16/12 histoire émouvante (Short « Dans ta ville ») : piano triste choisi par le script
+        from ..music import sad_piano
+        music = sad_piano(total, outdir / "musique.m4a")
+    else:
+        music = pick_music(cfg, total, outdir / "musique.m4a")
     ins = ["-i", str(voice_wav)]
     filt = ["[0:a]aformat=channel_layouts=stereo,asplit=2[voix][key]"]   # 13/12 pas de compresseur sur la voix : Bryan l'a trouvée « robotique, mauvais micro » (bruit de fond remonté)
     mixes = ["[voix]"]
@@ -470,7 +478,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
         m = len(files) + 1
         ins += ["-i", str(music)]
         # 13/12 mesuré sur 5 min de TOI : pas de mélodie audible, juste un fond grave ~34 dB sous la voix (nous : ~19 dB, mélodie nette) → fond très bas et adouci
-        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,{'lowpass=f=7000,volume=0.05' if style == 'light_toi' else 'lowpass=f=900,volume=0.025'}[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
+        filt.append(f"[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,{'lowpass=f=7000,volume=0.05' if style == 'light_toi' else 'lowpass=f=5000,volume=0.07' if style == 'sad_piano' else 'lowpass=f=900,volume=0.025'}[mu];[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mud]")
         mixes.append("[mud]")
     else:
         filt.append("[key]anullsink")
@@ -498,7 +506,7 @@ def fmt(v):
     return f"{v:,}".replace(",", " ") if isinstance(v, int) else v
 
 
-def apply_badges(spec: dict, start: dict, changes: list) -> None:
+def apply_badges(spec: dict, start: dict, changes: list, bad: bool = False) -> None:
     """Badge au-dessus de chaque perso (la règle du concept chiffrée) : valeur du moment, et changement animé
     (le chiffre défile + « -100 » rouge qui monte) dans le plan où il arrive."""
     if not start:
@@ -524,10 +532,12 @@ def apply_badges(spec: dict, start: dict, changes: list) -> None:
                 try:
                     d = float(nv) - float(v0)
                     c["badge_delta"] = ("+" if d > 0 else "-") + f"{abs(d):,.0f}".replace(",", " ")
-                    c["badge_red"] = d < 0
+                    c["badge_red"] = d > 0 if bad else d < 0   # 16/12 compteur « du mal fait » (badge_bad) : monter = rouge
+                    if bad:
+                        c["badge_bad"] = True
                 except (TypeError, ValueError):
                     pass
-            elif isinstance(v0, (int, float)) and v0 < start.get(r, v0):
+            elif isinstance(v0, (int, float)) and isinstance(start.get(r), (int, float)) and (v0 > start[r] if bad else v0 < start[r]):
                 c["badge_red"] = True
 
 
