@@ -724,7 +724,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu lui tends la main. Elle te tend le coude. Puis elle part très vite."
+     "text": "Par réflexe, tu lui tends la main. Puis tu penses au piano. Elle, elle te tend déjà le coude. Et elle part très vite."
     }
    ]
   },
@@ -739,7 +739,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "19 h 02. Ton téléphone sonne. C'est le chef Marco. Il t'attend pour te serrer la main."
+     "text": "19 h 02. Ton téléphone sonne. C'est le chef Marco. Il t'attend en cuisine. Et Marco serre toujours la main en arrivant."
     },
     {
      "who": "narr",
@@ -899,11 +899,11 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Tu passes juste avant lui. Cinq massues. Six. Sept. En sifflant. La présentatrice, Nathalie, a vu les répétitions de Lucas."
+     "text": "Tu passes juste avant lui. Cinq massues. Six. Sept. En sifflant. La présentatrice, Nathalie, n'en revient pas."
     },
     {
      "who": "nathalie",
-     "text": "Mais… c'est le numéro de Lucas !"
+     "text": "Sept massues ! En sifflant ! Incroyable !"
     },
     {
      "who": "narr",
@@ -1001,7 +1001,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu pars en courant. Direction la crêperie. La vieille poêle de Mamie t'attend."
+     "text": "Tu pars en courant. Direction la coloc. La vieille poêle de Mamie t'attend sur ton lit."
     }
    ]
   },
