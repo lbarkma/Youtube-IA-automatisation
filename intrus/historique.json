@@ -543,6 +543,22 @@
     "house",
     "apple"
    ]
+  },
+  {
+   "ep": 36,
+   "date": "2026-12-16",
+   "slot": 11,
+   "seed": 36007,
+   "video_id": "Bk0oO9A9buY",
+   "title": "Find The Odd Rocket! Level 5 Is Impossible #36",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "rocket",
+    "cat",
+    "fish",
+    "star"
+   ]
   }
  ]
 }
