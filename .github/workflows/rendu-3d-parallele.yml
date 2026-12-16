@@ -55,6 +55,7 @@ jobs:
       scale: ${{ steps.p.outputs.scale }}
       name: ${{ steps.p.outputs.name }}
       audio_only: ${{ steps.p.outputs.audio_only }}
+      parts_run: ${{ steps.p.outputs.parts_run }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -78,7 +79,10 @@ jobs:
           n = int(g('shards', '40'))
           print('spec=' + spec); print('audio=' + ('prep/audio.m4a' if script else g('audio', ''))); print('shards=%d' % n)
           print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(script or spec).stem))
-          print('idx=' + json.dumps(list(range(n))))
+          # 16/12 : relancer SEULEMENT des morceaux en échec ("only") en gardant les autres d'un rendu précédent ("parts_run")
+          only = c.get('only') if not os.environ.get('I_SPEC') else None
+          print('idx=' + json.dumps(only or list(range(n))))
+          print('parts_run=' + str(c.get('parts_run') or ''))
           print('audio_only=' + ('1' if c.get('audio_only') else ''))   # 13/12 : refaire seulement la bande son (voix en cache = 0 crédit), sans rendre l'image
           PY
       # longue automatique : voix ElevenLabs → minutage → mise en scène → SPEC + bande son (voix, bruitages, musique)
@@ -103,7 +107,15 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - if: steps.p.outputs.reuse_run != ''
         run: mkdir -p prep/voix && cp -n /tmp/oldprep/voix/* prep/voix/ 2>/dev/null; ls prep/voix | wc -l
-      - if: steps.p.outputs.script != ''
+      # morceaux à refaire : on reprend la préparation EXACTE du rendu d'origine (même spec, même son), rien n'est régénéré
+      - if: steps.p.outputs.parts_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+          run-id: ${{ steps.p.outputs.parts_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.p.outputs.script != '' && steps.p.outputs.parts_run == ''
         name: Voix + mise en scène + son
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -149,6 +161,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji
           npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5 @fontsource/noto-sans-jp@5
           npx playwright install-deps chromium || echo "dépendances déjà présentes (Chrome du runner)"
+          # secours quand Chrome du runner bloque sur une image (render3d.js, essai 2+) : sans lui le morceau plantait (16/12)
+          npx playwright install chromium || echo "Chromium de secours non installé"
           # même navigateur qu'en local (Chrome récent) : le Chromium 131 de Playwright 1.49 rend certains plans autrement (persos proches non écartés)
           google-chrome --version
       - if: needs.plan.outputs.script != ''
@@ -188,6 +202,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - if: needs.plan.outputs.parts_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.parts_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/download-artifact@v4
         with:
           pattern: part-*
@@ -201,6 +223,8 @@ jobs:
       - name: Recoller (+ audio)
         run: |
           ls parts | sort > /dev/null
+          # tous les morceaux doivent être là (rendu d'origine + morceaux refaits), sinon on ne publie pas une vidéo trouée
+          n=$(ls parts/*.mp4 | wc -l); echo "$n morceaux"; [ "$n" -ge "$(python3 -c "import json,math; n=math.ceil(json.load(open('${{ needs.plan.outputs.spec }}'))['duration']*30); print(math.ceil(n/math.ceil(n/${{ needs.plan.outputs.shards }})))")" ] || { echo "morceaux manquants"; exit 1; }
           for f in $(ls parts/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
           name="${{ needs.plan.outputs.name }}"; [ -z "$name" ] && name=$(basename "${{ needs.plan.outputs.spec }}" .json)
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
