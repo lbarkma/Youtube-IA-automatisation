@@ -976,7 +976,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu ne décroches pas. Une poignée de main de Marco, et le piano s'efface. Tu choisis le piano. Chef cuisinier, c'est fini : Marco ne te rappellera pas.",
+     "text": "Tu ne décroches pas. Une poignée de main de Marco, et le piano s'efface. Tu choisis le piano : Monsieur Gus pourra te resserrer la main avant la télé. Chef cuisinier, c'est fini : Marco ne te rappellera pas.",
      "do": "phone",
      "expr": "relief",
      "react": "shock",
@@ -2184,12 +2184,12 @@
     {
      "who": "facteur",
      "text": "Recommandé. Signez ici.",
-     "do": "give:envelope",
+     "do": "talk",
      "expr": "stern",
      "react": "nervous",
      "to": "hero",
      "flush": "red",
-     "_idee": "Le facteur tend le recommandé, très professionnel malgré la crêpe sur la tête. Il est rouge de gêne, et le héros, fautif, est mal à l'aise."
+     "_idee": "Running gag : le facteur, la crêpe sur la casquette, sort sa phrase habituelle sans rien tendre (clin d'œil, pas une nouvelle menace)."
     },
     {
      "who": "rose",
