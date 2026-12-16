@@ -99,14 +99,18 @@ def build_body(cfg: Config, title: str, description: str, tags: list[str], priva
 
 def upload_video(cfg: Config, video: Path, title: str, description: str, tags: list[str],
                  privacy: str, thumbnail: Path | None = None, short: bool = False,
-                 localizations: dict[str, dict[str, str]] | None = None) -> str:
-    """localizations : {"fr": {"title": …, "description": …}} = titre/description traduits (2e langue)."""
+                 localizations: dict[str, dict[str, str]] | None = None, publish_at: str | None = None) -> str:
+    """localizations : {"fr": {"title": …, "description": …}} = titre/description traduits (2e langue).
+    publish_at (ISO UTC) : vidéo privée que YouTube rend publique à cette heure (Short vérifié d'avance, 16/12)."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
     yt = _client()
     body = build_body(cfg, title, description, tags, privacy, short=short)
     parts = "snippet,status"
+    if publish_at:
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at
     if localizations:
         body["localizations"] = {k: {"title": v["title"][:100], "description": v["description"][:4900]}
                                  for k, v in localizations.items()}
