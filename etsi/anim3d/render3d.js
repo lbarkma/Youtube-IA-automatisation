@@ -52,7 +52,7 @@ function serve() {
     const from = first + k * per, to = Math.min(last, from + per);
     if (from >= to) return null;
     // 14/12 : sur GitHub, une page peut rester bloquée sur une image (morceau figé 70 min, deux fois de suite, rien en local).
-    // Chaque image a 4 min ; au-delà on relance le navigateur et on reprend à cette image (3 essais).
+    // Chaque image a 15 min ; au-delà on relance le navigateur et on reprend à cette image (3 essais).
     let browser, page, onBundled = false;
     const open = async (bundled = false) => {
       if (browser) await browser.close().catch(() => {});
@@ -66,12 +66,14 @@ function serve() {
       await page.evaluate(() => document.fonts.ready);
     };
     await open();
-    const FRAME_MAX = parseInt(process.env.RENDER3D_FRAME_MAX || '240', 10) * 1000;
+    // 16/12 : 15 min par image (et non plus 4) : sur GitHub certains plans (plateau télé, gros plans très floutés) prennent
+    // 3-4 min par image ; les relancer à 4 min ne faisait que perdre le travail et empiler des navigateurs encore occupés.
+    const FRAME_MAX = parseInt(process.env.RENDER3D_FRAME_MAX || '900', 10) * 1000;
     const shot = async (t) => {
       for (let essai = 1; ; essai++) {
         let timer;
-        // 2e essai : bien plus de temps (16/12 : images « bloquées » juste après 4 min, deux fois de suite → peut-être seulement lentes)
-        const limite = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('bloquée')), essai === 2 ? Math.max(FRAME_MAX, 900000) : FRAME_MAX); });
+        // 2e essai : encore plus de temps
+        const limite = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('bloquée')), essai === 2 ? FRAME_MAX * 1.5 : FRAME_MAX); });
         try {
           const buf = await Promise.race([(async () => { await page.evaluate(x => window.render(x), t); return page.screenshot({ type: 'jpeg', quality: 92 }); })(), limite]);
           clearTimeout(timer);
@@ -80,7 +82,7 @@ function serve() {
         } catch (e) {
           clearTimeout(timer);
           if (essai >= 4) throw e;
-          // essai 2 : Chrome relancé (15 min) ; essais 3-4 : Chromium de Playwright (installé par le workflow). Une image rendue
+          // essai 2 : Chrome relancé ; essais 3-4 : Chromium de Playwright (installé par le workflow). Une image rendue
           // par le secours est notée (SECOURS) pour être revue dans la vidéo finale.
           const bundled = essai >= 3 && !!process.env.CHROME_PATH;
           if (bundled) console.error(`  SECOURS image t = ${t.toFixed(2)} s`);

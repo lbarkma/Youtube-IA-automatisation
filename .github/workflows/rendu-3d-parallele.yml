@@ -56,6 +56,7 @@ jobs:
       name: ${{ steps.p.outputs.name }}
       audio_only: ${{ steps.p.outputs.audio_only }}
       parts_run: ${{ steps.p.outputs.parts_run }}
+      sub: ${{ steps.p.outputs.sub }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -81,7 +82,10 @@ jobs:
           print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(script or spec).stem))
           # 16/12 : relancer SEULEMENT des morceaux en échec ("only") en gardant les autres d'un rendu précédent ("parts_run")
           only = c.get('only') if not os.environ.get('I_SPEC') else None
-          print('idx=' + json.dumps(only or list(range(n))))
+          # "sub": S → chaque morceau est recoupé en S parties rendues sur des machines différentes (morceaux très lents)
+          sub = int(c.get('sub') or 1) if only else 1
+          print('idx=' + json.dumps([f'{k}.{j}' for k in only for j in range(sub)] if sub > 1 else (only or list(range(n)))))
+          print('sub=%d' % sub)
           print('parts_run=' + str(c.get('parts_run') or ''))
           print('audio_only=' + ('1' if c.get('audio_only') else ''))   # 13/12 : refaire seulement la bande son (voix en cache = 0 crédit), sans rendre l'image
           PY
@@ -184,11 +188,14 @@ jobs:
           nproc; free -g | head -2
           read A B < <(python3 -c "
           import json, math
-          s = json.load(open('${{ needs.plan.outputs.spec }}')); n = math.ceil(s['duration'] * 30); N = int('${{ needs.plan.outputs.shards }}'); k = ${{ matrix.k }}
-          per = math.ceil(n / N); print(k * per, min(n, (k + 1) * per))")
+          s = json.load(open('${{ needs.plan.outputs.spec }}')); n = math.ceil(s['duration'] * 30); N = int('${{ needs.plan.outputs.shards }}')
+          k, _, j = '${{ matrix.k }}'.partition('.'); k = int(k); S = int('${{ needs.plan.outputs.sub }}' or 1) if j else 1; j = int(j or 0)
+          per = math.ceil(n / N); a, b = k * per, min(n, (k + 1) * per); q = math.ceil((b - a) / S)
+          print(a + j * q, min(b, a + (j + 1) * q))")
           echo "images $A -> $B"
           mkdir -p out
-          if [ "$A" -lt "$B" ]; then node etsi/anim3d/render3d.js "${{ needs.plan.outputs.spec }}" "out/part$(printf %03d ${{ matrix.k }}).mp4" 30 4 $A $B; fi
+          K="${{ matrix.k }}"; F="part$(printf %03d ${K%%.*})"; [ "$K" != "${K%%.*}" ] && F="$F.${K#*.}"
+          if [ "$A" -lt "$B" ]; then node etsi/anim3d/render3d.js "${{ needs.plan.outputs.spec }}" "out/$F.mp4" 30 4 $A $B; fi
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.k }}
@@ -224,8 +231,15 @@ jobs:
         run: |
           ls parts | sort > /dev/null
           # tous les morceaux doivent être là (rendu d'origine + morceaux refaits), sinon on ne publie pas une vidéo trouée
-          n=$(ls parts/*.mp4 | wc -l); echo "$n morceaux"; [ "$n" -ge "$(python3 -c "import json,math; n=math.ceil(json.load(open('${{ needs.plan.outputs.spec }}'))['duration']*30); print(math.ceil(n/math.ceil(n/${{ needs.plan.outputs.shards }})))")" ] || { echo "morceaux manquants"; exit 1; }
-          for f in $(ls parts/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          python3 - <<'PY'
+          import json, math, os, sys
+          n = math.ceil(json.load(open('${{ needs.plan.outputs.spec }}'))['duration'] * 30); N = int('${{ needs.plan.outputs.shards }}'); S = int('${{ needs.plan.outputs.sub }}' or 1)
+          have = set(os.listdir('parts')); per = math.ceil(n / N); miss = []
+          for k in range(math.ceil(n / per)):
+              if f'part{k:03d}.mp4' not in have and not all(f'part{k:03d}.{j}.mp4' in have for j in range(S)): miss.append(k)
+          print(len(have), 'fichiers ; morceaux manquants :', miss); sys.exit(1 if miss else 0)
+          PY
+          for f in $(ls parts/*.mp4 | LC_ALL=C sort); do echo "file '$PWD/$f'"; done > list.txt
           name="${{ needs.plan.outputs.name }}"; [ -z "$name" ] && name=$(basename "${{ needs.plan.outputs.spec }}" .json)
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
           if [ -n "${{ needs.plan.outputs.audio }}" ]; then
