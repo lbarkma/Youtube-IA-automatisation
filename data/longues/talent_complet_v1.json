@@ -646,7 +646,7 @@
     },
     {
      "who": "hero",
-     "text": "Trente. À six euros. Il lui faudrait presque trois mois."
+     "text": "Trente. À six euros. Il lui faudrait trois mois. Il reste deux semaines."
     },
     {
      "who": "narr",
@@ -1040,8 +1040,12 @@
      "text": "Moi, je sais faire une seule chose. C'est ma mamie qui me l'a apprise."
     },
     {
+     "who": "hero",
+     "text": "Saut de l'ange. Double tour."
+    },
+    {
      "who": "narr",
-     "text": "Saut de l'ange. Double tour. La crêpe monte jusqu'aux projecteurs. Et retombe pile au centre de la poêle."
+     "text": "La crêpe monte jusqu'aux projecteurs. Et retombe pile au centre de la poêle."
     },
     {
      "who": "hero",
