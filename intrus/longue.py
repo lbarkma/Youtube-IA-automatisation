@@ -471,8 +471,9 @@ MINI_TITLE = {"shell": "WHERE IS THE {}?", "memory": "REMEMBER THE EMOJIS!", "sh
 
 
 def levels_for(seed: int) -> int:
-    """14/12 test de durée : à partir de la graine 3, une longue sur deux est courte (36 niveaux, ~11 min)."""
-    return 36 if seed >= 3 and seed % 2 == 1 else 60
+    """16/12 point stats : 36 niveaux (~10 min) = 25 % regardé contre 16-19 % pour 60 niveaux (17 min), vues comparables
+    → toutes les longues en 36 niveaux à partir de la graine 5 (1-4 déjà publiées)."""
+    return 60 if seed in (1, 2, 4) else 36
 
 
 def build(seed: int = 1, levels: int | None = None) -> list[Seg]:
@@ -486,7 +487,7 @@ def build(seed: int = 1, levels: int | None = None) -> list[Seg]:
     rest = [m for m in minis if m != "shell"] * 2
     rng.shuffle(rest)
     seq = rest[:1] + ["shell"] + rest[1:5] + ["shell"] + rest[5:9] + ["shell"] + rest[9:]
-    segs = [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub="LEVELS 1-15"))]
+    segs = [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub=f"LEVELS 1-{levels // 4}"))]
     recent: list = []
     used: dict = {}
     kcount = {}
