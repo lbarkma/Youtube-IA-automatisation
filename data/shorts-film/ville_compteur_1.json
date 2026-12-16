@@ -224,13 +224,12 @@
     },
     {
      "who": "narr",
-     "text": "Le chiffre de la boulangère retombe. Celui de ta mère monte encore.",
+     "text": "Le point que la boulangère vient de gagner passe sur ta mère.",
      "on": "maman",
      "do": "sad",
      "expr": "sad",
      "keys": [
-      "retombe",
-      "encore"
+      "passe"
      ]
     }
    ]
@@ -367,10 +366,10 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Ton père lui parle tout bas. Au-dessus de lui, le chiffre monte d'un.",
+     "text": "Ton père lui serre le bras très fort. Au-dessus de lui, le chiffre monte d'un.",
      "on": "papa",
-     "do": "whisper",
-     "expr": "sly",
+     "do": "push",
+     "expr": "angry",
      "keys": [
       "monte"
      ],
@@ -564,7 +563,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Chez toi, il n'y a pas de chiffre au-dessus des têtes. Celui qui fait du mal a souvent l'air du plus gentil.",
+     "text": "Dans la vraie vie, il n'y a pas de chiffre au-dessus des têtes. Celui qui fait du mal a souvent l'air du plus gentil.",
      "on": "hero",
      "do": "think",
      "expr": "sad",
