@@ -24,7 +24,7 @@ from pathlib import Path
 HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
 CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  # Odd Hunt (@OddHuntDaily)
-SLOTS_UTC = (11, 14, 17, 20)  # 12 h, 15 h, 18 h et 21 h à Paris (heure d'hiver), 4/jour depuis le 15/12 ; 18 h = midi sur la côte Est des États-Unis
+SLOTS_UTC = (11, 14, 17)  # 12 h, 15 h et 18 h à Paris (heure d'hiver) ; 4/jour essayé 15-16/12 : Shorts à l'arrêt (5-300 vues), retour à 3 ; 18 h = midi sur la côte Est des États-Unis
 # Test « cahier résolu au feutre » (choix de Bryan le 09/12) : 3e Short à 15 h Paris pendant 5 jours.
 CAHIER_SLOT_UTC = 14
 CAHIER_DAYS = (dt.date(2026, 12, 9), dt.date(2026, 12, 10))  # inclus ; arrêté le 10/12 (262 et 926 vues vs 2,5-6,5 k en classique)
