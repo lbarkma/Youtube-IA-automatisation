@@ -297,7 +297,9 @@ jobs:
         run: |
           git add data/history.json data/idees.txt
           git diff --cached --quiet || git commit -m "Historique : nouvelle vidéo $(date -u +%F)"
-          git pull --rebase --autostash && git push
+          # 16/12 : push refusé (« fetch first ») car un autre workflow avait poussé entre-temps → sujet non enregistré,
+          # et le Short suivant a repris la même idée (2 « fortune future » le même jour). On réessaie.
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; sleep $((i * 5)); done; exit 1
 
       - name: Ouvrir une issue de validation
         if: steps.pub.outputs.published == ''
