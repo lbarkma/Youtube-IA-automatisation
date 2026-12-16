@@ -443,9 +443,9 @@
     },
     {
      "who": "maman",
-     "text": "[trembling] Ce n'est… pas ma faute.",
+     "text": "[trembling] Toi… Ce n'est pas ma faute. C'est la tienne.",
      "to": "papa",
-     "do": "tremble",
+     "do": "point",
      "expr": "scared",
      "react": "shock",
      "badge": {
@@ -456,7 +456,7 @@
     },
     {
      "who": "maman",
-     "text": "[shouting] CE N'EST PAS MA FAUTE ! C'est la TIENNE !",
+     "text": "[shouting] CE N'EST PAS MA FAUTE ! C'EST LA TIENNE !",
      "to": "papa",
      "do": "point",
      "expr": "angry",
