@@ -21,9 +21,11 @@ from pydantic import BaseModel
 HERE = Path(__file__).resolve().parent
 try:
     from .mise_en_scene import SETS, EMOTION_ACTIONS
+    from .coherence import HAND_WORDS
 except ImportError:   # lancé en script
     sys.path.insert(0, str(HERE))
     from mise_en_scene import SETS, EMOTION_ACTIONS
+    from coherence import HAND_WORDS
 
 EXPRS = ['suspicious', 'angry', 'calm', 'content', 'cry', 'cry_open', 'dazed', 'grin', 'laugh', 'nervous', 'neutral', 'pained', 'relief',
          'sad', 'scared', 'shock', 'sly', 'smile', 'smile_closed', 'smug', 'stern', 'think', 'tired']
@@ -87,7 +89,10 @@ Répliques :
 {lines}"""
 
 
-def _clean(j: Jeu, sc: dict, props: set) -> dict:
+HAND_GESTURES = ("hand_out", "handshake", "highfive")   # gestes de main qui comptent quand l'histoire passe par une poignée de main
+
+
+def _clean(j: Jeu, sc: dict, props: set, power: bool = False) -> dict:
     roles = set(sc.get("cast", {})) | {"hero"}
     places = set((SETS.get(sc["set"], {}).get("slots") or {}))
     out: dict = {}
@@ -97,6 +102,12 @@ def _clean(j: Jeu, sc: dict, props: set) -> dict:
             or (kind == "walk_to" and (arg in places or arg in roles)) or (kind == "give" and arg in props) \
             or (kind in ("handshake", "bise", "hug", "elbow", "highfive") and arg in roles):
         out["do"] = do
+    # 16/12 règle générale : si serrer une main a un effet dans l'histoire, aucune main tendue / poignée de main
+    # que le texte autour ne dit pas (sinon le spectateur croit qu'un talent est copié) → simple réplique
+    if power and out.get("do", "").partition(":")[0] in HAND_GESTURES:
+        near = " ".join(x.get("text", "") for x in sc["lines"][max(0, j.i - 1): j.i + 2])
+        if not HAND_WORDS.search(near):
+            out["do"] = "talk"
     if j.expr in EXPRS:
         out["expr"] = j.expr
     if j.react in EXPRS:
@@ -129,6 +140,7 @@ def realise(script: dict, dry_run: bool = False) -> dict:
     from ..config import load_config
     from ..llm import ask_structured
     cfg = load_config()
+    power = HAND_WORDS.search(json.dumps(out.get("scenes", []), ensure_ascii=False)) is not None   # le pouvoir passe par la main
     for sc in out["scenes"]:
         if sc.get("realise") is False:   # scène calée à la main : on n'y touche pas
             continue
@@ -137,7 +149,7 @@ def realise(script: dict, dry_run: bool = False) -> dict:
             if 0 <= j.i < len(sc["lines"]):
                 ln = sc["lines"][j.i]
                 keep = {k: ln[k] for k in ("who", "text", "on") if k in ln}   # jamais touchés (voix payées)
-                ln.update(_clean(j, sc, set(props)))
+                ln.update(_clean(j, sc, set(props), power))
                 ln.update(keep)
                 ln["_idee"] = j.pourquoi
         sc["_manques"] = res.manques
