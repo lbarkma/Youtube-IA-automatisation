@@ -12,7 +12,7 @@ Et si ta pire ennemie ne pouvait plus te MENTIR pendant une journée ?
 Et si tu devais PAYER pour respirer ?
 Et si ta crush voyait TOUT ce que tu vois ?
 Et si tous tes MENSONGES devenaient réalité ?
-Et si tu voyais un FIL ROUGE entre ceux qui se sont déjà embrassés ?
-Et si tu pouvais te TRANSFORMER en n'importe quoi ?
+# (16/12 retiré : fil rouge = image que le moteur ne sait pas faire) Et si tu voyais un FIL ROUGE entre ceux qui se sont déjà embrassés ?
+# (16/12 retiré : transformation = image que le moteur ne sait pas faire) Et si tu pouvais te TRANSFORMER en n'importe quoi ?
 Et si tu étais secrètement le PATRON de l'entreprise où tu bosses ?
 Et si tu avais une CHANCE infinie pendant 24 heures ?

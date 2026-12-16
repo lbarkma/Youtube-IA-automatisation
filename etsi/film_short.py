@@ -118,6 +118,13 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
      objet de la liste (jamais un objet qu'on ne verra pas) ;
    - une sensation physique (douleur, pincement, brûlure, faim) se voit : la réplique montre (on) celui qui la CAUSE en
      train d'agir (do), puis celui qui la RESSENT qui réagit (do + expr) ; celui qui agit est bien celui qu'on montre.
+10. LE POUVOIR SE VOIT DANS L'IMAGE (16/12, Short « respirer sous l'eau » bloqué : on voyait le héros debout et SEC au
+   bord du bassin pendant « vingt minutes sous l'eau ! ») : le moteur ne montre que des persos debout, assis ou qui marchent
+   dans un décor, des objets dans la main, des étiquettes, des bulles, des effets (hearts, stars, money, confetti, rain).
+   Il ne sait PAS montrer : sous l'eau, voler, rapetisser/grandir, se transformer, devenir invisible, se téléporter,
+   un fil/rayon entre deux personnes. Si le concept en a besoin, écris les scènes où la PREUVE du pouvoir se voit
+   (étiquette sur un perso, chrono ou photo tenus par un témoin choqué, objet), jamais une réplique qui décrit l'impossible
+   en train d'arriver devant nous.
 
 FORMAT : 10 à 14 répliques en tout, 80 à 110 mots prononcés. Les persos PARLENT (au moins la moitié des répliques
 sont des dialogues, pas du narrateur). Répliques courtes (4 à 16 mots). Chaque réplique de narr a un « on ».
@@ -192,6 +199,8 @@ en gros plan dans sa main, l'étiquette « label » au-dessus d'un perso, et la 
 Pour chaque réplique, vérifie que tout ce que la voix dit (objet, aliment, action, geste, sensation physique, lieu, chose
 écrite ou visible) sera réellement à l'image grâce à ces champs, et que l'action est montrée sur LE BON perso (si la voix
 dit « tu croques », c'est hero qui mange, pas un autre). Signale aussi une phrase absurde ou incompréhensible.
+Signale toute réplique qui décrit une image que le moteur ne sait pas faire (être sous l'eau, voler, rapetisser, se
+transformer, disparaître, un fil ou rayon entre deux personnes) : l'image montrerait un perso debout qui ne fait rien.
 Sois strict mais concret : ne signale que ce qui manquerait vraiment à l'écran."""
 
 
