@@ -221,7 +221,8 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
     const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
     if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
-      g.drawImage(sp.img, -u / 2, -u * 0.62, u, u); g.restore(); } }
+      const big = sp.h > 0.3, dx = big ? side * u * 0.34 : 0;   // 16/12 grand objet (poêle) : la main le tient par le bord, il part VERS L'EXTÉRIEUR (jamais devant le visage)
+      g.drawImage(sp.img, -u / 2 + dx, -u * (big ? 0.5 : 0.62), u, u); g.restore(); } }
   if (held === 'pen') {   // stylo tenu (TOI : stylo rose, pointe dorée)
     g.save(); g.translate(0, 10 * k); g.rotate(-side * 1.15); shape(g, c => rrect(c, -5 * k, -62 * k, 5 * k, 40 * k, 4 * k), '#f08ab0', 4);
     shape(g, c => { c.moveTo(-5 * k, 40 * k); c.lineTo(5 * k, 40 * k); c.lineTo(0, 54 * k); c.closePath(); }, '#e8b84a', 4); g.restore(); }

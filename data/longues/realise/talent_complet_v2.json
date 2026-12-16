@@ -784,7 +784,7 @@
      "expr": "nervous",
      "react": "grin",
      "to": "bastien",
-     "show": "money",
+     "show": "red_letter",
      "_idee": "« Quinze mille euros » : gros plan sur l'argent ; Bastien sourit en face pendant que le héros, inquiet, accepte."
     },
     {
@@ -1048,7 +1048,7 @@
      "expr": "smug",
      "react": "nervous",
      "to": "mamie",
-     "show": "money",
+     "show": "red_letter",
      "_idee": "Les 15 000 euros apparaissent en gros plan. Le héros serre le poing sur « je vais les gagner », et mamie, démasquée, devient nerveuse."
     },
     {
@@ -2011,9 +2011,13 @@
      "do": "point",
      "expr": "smile",
      "to": "hero",
-     "show": "tv",
-     "cut": false,
-     "_idee": "La voix parle de la télé d'hier soir : on montre le plateau télé en souvenir. Inès désigne le héros, qui rougit."
+     "cut": {
+      "set": "tv_stage_real",
+      "on": "hero",
+      "do": "talk",
+      "expr": "smile"
+     },
+     "_idee": "Inès raconte la finale d'hier soir : on revoit le héros sur le plateau télé qui dit le nom de la crêperie."
     },
     {
      "who": "ines",

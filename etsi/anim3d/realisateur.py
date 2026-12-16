@@ -56,6 +56,8 @@ Pour CHAQUE réplique d'une scène, tu décides ce que les persos FONT à l'imag
 - Chaque gag a SA propre idée visuelle (objet qui agit, perso qui s'approche, réaction exagérée de celui qui écoute, rougissement).
 - Le visage change souvent ; la réaction de celui qui écoute compte autant que la réplique.
 - Pas plus d'un gros plan d'objet (show) toutes les ~8 s ; pas d'action impossible (seulement le vocabulaire donné).
+- show = un objet qui tient DANS LA MAIN. Jamais une télé, un piano, un meuble, un véhicule : pour « à la télé, hier soir », fais une coupe (cut) vers le lieu.
+- Une somme DUE ou À TROUVER (dette, loyer, « il te faut 15 000 € ») n'est jamais montrée en billets dans une main : on croirait que le perso l'a. Montre le document qui la réclame, ou rien.
 - L'IMAGE SUIT LA VOIX, mot pour mot : si la voix off raconte un autre lieu, un souvenir ou une habitude (« en cuisine, tu as brûlé de l'eau »),
   mets lieu = le décor de cette action et montre l'action (show {"act": "burn"}) ; si elle décrit un geste (« le saut de l'ange, double tour »),
   montre CE geste (show {"act": "flip"} pour une crêpe qui saute), jamais une émotion sans rapport. Un spectateur sans le son doit comprendre.

@@ -190,10 +190,29 @@ def split_time(text: str, cut: dict, seg) -> float:
     return float(seg.words[nw].start) if nw < len(seg.words) else 0.0
 
 
+# 16/12 objets qu'on ne tient JAMAIS dans la main (un gros plan « show » les mettrait dans la main du perso) : on montre le lieu (cut), pas l'objet
+NOT_HANDHELD = {"tv", "television", "tele", "piano", "car", "voiture", "bus", "fridge", "frigo", "sofa", "canape", "bed", "lit", "table", "desk",
+                "bureau", "door", "porte", "window", "fenetre", "stove", "oven", "four", "counter", "comptoir", "chair", "chaise", "bench", "banc",
+                "wardrobe", "armoire", "shelf", "etagere", "house", "maison", "building", "immeuble", "stage", "scene", "train", "plane", "avion"}
+
+
+def is_debt(text: str) -> bool:
+    """16/12 la somme est DUE ou À TROUVER (dette, loyer, « il te faut », « je vais les gagner »), personne ne l'a en main."""
+    t = re.sub(r"\[[^\]]*\]", "", text or "")
+    if re.search(r"\b(tiens|voici|voil[àa]|je te (les )?donne|j'ai gagn[ée]|il a gagn[ée]|tu as gagn[ée]|on a gagn[ée]|pay[ée]e?s?|chèque|liasse)\b", t, re.I):
+        return False
+    return bool(re.search(r"\b(avant le|impay[ée]e?s?|dettes?|loyer|il (te|lui|nous|me|leur) faut|il faut|gagner|trouver|rembourser|doi[st]|devons|manque|semaines?)\b", t, re.I))
+
+
 def spoken_object(text: str) -> str | None:
     """Objet de la bibliothèque nommé dans la phrase (le premier), ou None."""
-    hits = [(m.start(), prop) for rx, prop in SPOKEN_OBJECTS for m in [rx.search(text)] if m]
+    hits = [(m.start(), prop) for rx, prop in SPOKEN_OBJECTS for m in rx.finditer(text)
+            if not (prop == "notebook" and re.search(r"copie", m.group(0), re.I) and IMITATION.search(text[max(0, m.start() - 6):m.end() + 4]))]
     return min(hits)[1] if hits else None
+
+
+# 16/12 « Le public crie À LA COPIE » = on l'accuse d'imiter (Lucas tenait un cahier) : « copie » n'est une feuille que « ta copie », « les copies »…
+IMITATION = re.compile(r"(?:[àa]|de)\s+la\s+copie\b|\bune\s+copie\s+(?:de|d['’])|\bcopie\s+(?:conforme|de\b|d['’])", re.I)
 
 
 def owner_of(text: str, obj: str, who: str, to):
@@ -299,6 +318,10 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     gap, lead = (SHORT_GAP, SHORT_LEAD) if short else (GAP, LEAD)
     flat = [ln for sc in script["scenes"] for ln in sc["lines"]]
     spoken = [ln for ln in flat if ln.get("text")]
+    # 16/12 RÈGLE : une somme qu'on DOIT ou qu'il FAUT trouver (« 15 000 euros avant le 31 ») n'est jamais montrée en billets dans la main
+    # (le spectateur croirait qu'il les a) : on montre le document qui la réclame (la lettre du script), sinon rien.
+    debt_doc = next((l_["show"] for l_ in flat if isinstance(l_.get("show"), str) and l_["show"] not in ("money", "coin")
+                     and re.search(r"«[^»]*\b(euros?|€)", l_.get("text") or "")), None)
     t = lead
     last_show = -99.0
     placed: list[tuple[float, AudioSegment, dict]] = []
@@ -347,6 +370,14 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                     bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
                 elif re.search(r"\beuros?\b|\bballes\b|\bpi[èe]ces?\b|\bargent\b|\bfric\b", txt, re.I):
                     bt["show"] = "coin"   # 13/12 argent dont on parle : la pièce en gros plan dans la main (TOI en montre souvent)
+            if (ln.get("show") or bt.get("show")) in ("money", "coin") and is_debt(txt):
+                ln = dict(ln, show=debt_doc) if ln.get("show") else ln
+                if bt.get("show") in ("money", "coin"):
+                    bt["show"] = debt_doc
+                if not debt_doc:
+                    bt.pop("show", None)
+            if isinstance(bt.get("show"), str) and bt["show"] in NOT_HANDHELD:   # 16/12 « Hier soir, à la télé » : Inès tenait une télé dans la main
+                bt.pop("show")
             show_before = last_show
             if ln.get("show") or bt.get("show"):
                 last_show = t
