@@ -821,7 +821,11 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Jeudi, au stade. Sacha Mendy, l'attaquant du club, signe des autographes. Bastien a un plan."
+     "text": "Mercredi, Monsieur Gus a refusé de te resserrer la main. « Une fois, petit. Pas deux. » Plus de piano pour vendredi."
+    },
+    {
+     "who": "narr",
+     "text": "Jeudi, au stade. Sacha Mendy, l'attaquant du club, signe des autographes. Bastien a un plan pour les vues."
     },
     {
      "who": "bastien",
@@ -939,7 +943,7 @@
     },
     {
      "who": "narr",
-     "text": "Derrière toi, Inès. Elle a tout vu."
+     "text": "Derrière toi, Inès. Elle a pris une place dans le public pour te voir. Elle a tout vu."
     },
     {
      "who": "ines",
@@ -993,19 +997,11 @@
     },
     {
      "who": "hero",
-     "text": "C'est ce que dit ma mamie."
+     "text": "C'est ce que dit ma mamie… Attendez. Moi aussi, j'ai un truc à moi !"
     },
     {
-     "who": "gus",
-     "text": "Et tu fredonnes faux."
-    },
-    {
-     "who": "hero",
-     "text": "Ça, c'est votre manie !"
-    },
-    {
-     "who": "gus",
-     "text": "Non, petit. Ça, c'est toi."
+     "who": "narr",
+     "text": "Tu pars en courant. Direction la crêperie. La vieille poêle de Mamie t'attend."
     }
    ]
   },
