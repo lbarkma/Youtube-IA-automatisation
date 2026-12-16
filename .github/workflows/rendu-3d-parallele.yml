@@ -112,6 +112,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
           python -m etsi.anim3d.longue_auto "${{ steps.p.outputs.script }}" prep
+          # 16/12 plan publié tout de suite (mise en scène + minutage) : relecture image par image pendant le rendu
+          NAME="${{ steps.p.outputs.name }}"; cp prep/spec.json "$NAME.plan.spec.json"; cp prep/minutage.json "$NAME.minutage.json"
+          F="$NAME.plan.spec.json $NAME.minutage.json"; [ -f prep/script_realise.json ] && cp prep/script_realise.json "$NAME.script_realise.json" && F="$F $NAME.script_realise.json"
+          GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh release upload rendus-3d $F --clobber || true
           if [ -n "${{ steps.p.outputs.audio_only }}" ]; then
             NAME="${{ steps.p.outputs.name }}"; cp prep/audio.m4a "$NAME.audio.m4a"; ffmpeg -y -loglevel error -i prep/voix.wav -c:a aac -b:a 192k "$NAME.voix.m4a"
             cp prep/minutage.json "$NAME.minutage.json"
