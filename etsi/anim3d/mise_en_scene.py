@@ -382,15 +382,15 @@ class Stage:
                 px, ty, pz = kp
             else:   # lieu sans piano : clavier sur pieds devant lui
                 px, ty, pz = round(x, 3), 0.82, round(z + 0.45, 3); pr["stand"] = True
-            pr["pos"] = [px, ty, pz]
+            pr["pos"] = [px, ty, pz]; pr["float"] = True   # posé sur le clavier du décor ou sur ses pieds : jamais « rangé » sur une autre surface (settle l'avait mis par terre)
             self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.15, hide=list(self.pos),
-                     cam_pos=[round(px + 0.72, 3), round(ty + 0.36, 3), round(pz + 0.3, 3)], cam_look=[round(px - 0.08, 3), round(ty + 0.08, 3), pz], cam_fov=46, near_cull=0.25)
+                     cam_pos=[round(px + 0.14, 3), round(ty + 0.55, 3), round(pz + 0.62, 3)], cam_look=[round(px - 0.02, 3), round(ty + 0.02, 3), round(pz - 0.06, 3)], cam_fov=52, near_cull=0.25)   # vue des yeux du pianiste : clavier, mains, manches qui sortent par le bas
             return
         if show["act"] == "juggle":   # 16/12 massues qui tournent en l'air au-dessus des deux mains (bras qui sortent par le bas)
-            px, ty, pz = round(x, 3), 1.15, round(z + 0.35, 3)
-            pr["pos"] = [px, ty, pz]
+            px, ty, pz = round(x, 3), 1.15, round(z + 0.35, 3); nj = int(show.get("n") or 3)
+            pr["pos"] = [px, ty, pz]; pr["float"] = True   # les massues sont EN L'AIR : pas de surface à chercher
             self.add(s0, s1, "insert", [], camera="dolly", props3d=[pr], cam_shake=0.2, hide=list(self.pos),
-                     cam_pos=[round(px + 0.15, 3), round(ty + 0.12, 3), round(pz + 1.55, 3)], cam_look=[px, round(ty + 0.32, 3), pz], cam_fov=50, near_cull=0.25)
+                     cam_pos=[round(px + 0.15, 3), round(ty + 0.12, 3), round(pz + 1.25 + 0.12 * nj, 3)], cam_look=[px, round(ty + 0.25 + 0.035 * nj, 3), pz], cam_fov=50, near_cull=0.25)   # recul et visée selon le nombre de massues (arcs plus hauts)
             return
         if show["act"] in ("flip", "burn", "chop"):   # 14/12 crêpe qui saute (monte de 55 cm) / casserole qui fume : vue de 3/4 assez large pour TOUT voir
             sl = self.G.get("slots") or {}
@@ -746,6 +746,9 @@ class Stage:
             if _d(self.pos[who], self.pos[o]) > 1.0:
                 self.pos[who] = self.stand_near(o, who); self.seated[who] = False; self.slot[who] = None
             self.seated[o] = False if not self.seated.get(o) else self.seated[o]
+            if not self.seated.get(o) and not self.seated.get(who):   # 16/12 têtes dessinées de ~0,4 m de rayon : à moins d'1 m l'une passait DEVANT l'autre (Gus et toi) → écart fixe de 1,05 m, bras tendus
+                (mx, mz), (ox, oz) = self.pos[who], self.pos[o]; L = _d((mx, mz), (ox, oz)) or 1.0
+                self.pos[who] = (round(ox + (mx - ox) * 1.05 / L, 3), round(oz + (mz - oz) * 1.05 / L, 3)); self.slot[who] = None
             gx, gz = self.pos[who]; rx, rz = self.pos[o]
             mid = [round((gx + rx) / 2, 3), 0.98, round((gz + rz) / 2, 3)]
             segs = self.split(a, b)

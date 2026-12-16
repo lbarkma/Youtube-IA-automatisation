@@ -271,8 +271,8 @@ function actPiano(pr) {
   const hands = [-1, 1].map(sd => {
     const h = new THREE.Group(); g.add(h);
     const glove = gloveArm(pr.sleeve); glove.rotation.x = -Math.PI / 2 + 0.25; h.add(glove);
-    const sl = inked(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05);
-    sl.rotation.x = Math.PI / 2 - 0.55; sl.position.set(0, 0.29, 0.5); h.add(sl);   // la manche part vers le pianiste (hors champ)
+    const sl = inked(new THREE.CylinderGeometry(0.045, 0.055, 0.7, 18), std(pr.sleeve || '#2f6fe0', { roughness: 0.85 }), 1.05);
+    sl.rotation.x = Math.PI / 2 - 0.42; sl.position.set(0, 0.14, 0.32); h.add(sl);   // la manche part vers le pianiste (sort par le bas de l'image, vue de ses yeux)
     h.userData.sd = sd; return h;
   });
   const notes = [];
@@ -301,7 +301,7 @@ function actPiano(pr) {
 
 // 16/12 « Lucas jongle avec sept massues » : on VOIT les massues tourner en l'air au-dessus de deux mains (jamais une crêpe).
 function actJuggle(pr, makeProp) {
-  const g = new THREE.Group(), at = pr.at ?? 0, n = pr.n ?? 3, H = pr.h ?? 0.55, P = pr.period ?? (0.55 + n * 0.09);
+  const g = new THREE.Group(), at = pr.at ?? 0, n = pr.n ?? 3, H = pr.h ?? (0.45 + 0.07 * n), Wh = pr.w ?? (0.2 + 0.035 * n), P = pr.period ?? (0.55 + n * 0.09);   // 16/12 plus de massues = arcs plus hauts et plus larges (7 massues collées en tas sinon)
   const hands = [-1, 1].map(sd => {
     const h = new THREE.Group(); g.add(h);
     const glove = gloveArm(pr.sleeve); glove.rotation.x = Math.PI / 2; h.add(glove);
@@ -311,13 +311,13 @@ function actJuggle(pr, makeProp) {
   });
   const clubs = [];
   for (let i = 0; i < n; i++) { const c = new THREE.Group(); const m = makeProp ? makeProp('club') : null;
-    if (m && !m.userData.missing) { m.position.y = -0.24; c.add(m); } else { const b = inked(new THREE.CylinderGeometry(0.035, 0.012, 0.45, 14), std('#f6f4ee'), 1.06); c.add(b); }
+    if (m && !m.userData.missing) { m.position.y = -0.24; c.add(m); if (n > 4) c.scale.setScalar(0.8); } else { const b = inked(new THREE.CylinderGeometry(0.035, 0.012, 0.45, 14), std('#f6f4ee'), 1.06); c.add(b); }
     c.userData.i = i; g.add(c); clubs.push(c); }
   g.userData.act = (ts) => {
     const t = ts - at + 5;
-    hands.forEach(h => { const b = Math.sin(t / P * Math.PI * 2 * (n / 2) + (h.userData.sd > 0 ? Math.PI : 0)); h.position.set(h.userData.sd * (0.2 + 0.03 * b), -0.03 * Math.abs(b), 0); });
+    hands.forEach(h => { const b = Math.sin(t / P * Math.PI * 2 * (n / 2) + (h.userData.sd > 0 ? Math.PI : 0)); h.position.set(h.userData.sd * (Wh * 0.9 + 0.03 * b), -0.03 * Math.abs(b), 0); });
     clubs.forEach(c => { const u = ((t / P) + c.userData.i / n) % 1, half = u < 0.5, v = half ? u * 2 : (u - 0.5) * 2, sd = half ? -1 : 1;
-      c.position.set(sd * 0.2 * Math.cos(v * Math.PI), 4 * H * v * (1 - v) * (half ? 1 : 0.88), half ? 0.0 : 0.07);
+      c.position.set(sd * Wh * Math.cos(v * Math.PI), 4 * H * v * (1 - v) * (half ? 1 : 0.8), half ? 0.0 : 0.07);
       c.rotation.z = -sd * (v * Math.PI * 2 + 0.3); });
   };
   return g;
@@ -329,5 +329,6 @@ export function buildAct(pr, makeProp) {
   const g = f(pr, makeProp); g.position.set(...pr.pos); g.userData.x0 = pr.pos[0]; if (pr.rotY && pr.kind !== 'act_ring') g.rotation.y = pr.rotY; if (pr.scale) g.scale.setScalar(pr.scale);
   if (pr.mirror) g.scale.x *= -1;   // 14/12 versé depuis la gauche (le bras vient de l'épaule du perso de gauche)
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.userData.real = true; } });
+  g.userData.faceCam = pr.kind === 'act_juggle' || (pr.kind === 'act_piano' && pr.stand) || pr.kind === 'act_chop';   // 16/12 vu de face : si la caméra de l'insert tourne autour, l'objet tourne avec elle (massues vues par la tranche sinon)
   g.userData.act(0); return g;
 }

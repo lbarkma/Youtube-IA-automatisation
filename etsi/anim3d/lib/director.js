@@ -322,7 +322,7 @@ function buildShot(shot) {
   for (const p of items) { if (MOVING.has(p.userData.place) || p.parent !== scene) continue;   // objets du plan posés (table, bureau, sol) : même règle
     const q = { pos: [p.position.x, p.position.y, p.position.z], kind: 'item', _noCam: true }; settle(q, p); p.position.set(...q.pos); p.userData.base = p.position.clone(); }
   let insT = null; { const p0 = (shot.props3d || []).find(p => Array.isArray(p.pos) && !p.owner) || (shot.props3d || [])[0];   // 15/12 ce que l'insert doit montrer
-    if (p0 && Array.isArray(p0.pos)) insT = new THREE.Vector3(p0.pos[0], p0.pos[1] + (p0.kind === 'act_flip' ? 0.12 : 0.05), p0.pos[2]);
+    if (p0 && Array.isArray(p0.pos)) insT = new THREE.Vector3(p0.pos[0], p0.pos[1] + (p0.kind === 'act_flip' ? 0.12 : p0.kind === 'act_juggle' ? 0.25 + 0.035 * (p0.n || 3) : 0.05), p0.pos[2]);
     else if (items[0]) insT = new THREE.Box3().setFromObject(items[0]).getCenter(new THREE.Vector3()); }
   built = { shot, chars, items, objects, info, focus, setGroup: group, extras, acts, settleHide, insT };
   return built;
@@ -689,8 +689,8 @@ function headTop(c) {   // 15/12 haut du crâne RÉEL (dessin 2D : cheveux, chig
 function headsTouch(c, f) {   // 15/12 deux têtes qui se touchent À L'ÉCRAN (même si l'une est loin derrière) : collées = illisible
   const t = Math.tan(camera.fov * Math.PI / 360), A = camera.aspect || 16 / 9, pf = headPos(f), pc = headPos(c), nf = pf.clone().project(camera), nc = pc.clone().project(camera);
   if (nf.z > 1 || nc.z > 1) return false;
-  const rf = 0.28 * (f.scale || 1) / (pf.distanceTo(camera.position) * t), rc = 0.28 * (c.scale || 1) / (pc.distanceTo(camera.position) * t);   // rayon réel d une tête TOI ≈ 0,28 m
-  return Math.hypot((nc.x - nf.x) * A, nc.y - nf.y) < (rf + rc) * 1.05; }
+  const rf = 0.32 * (f.scale || 1) / (pf.distanceTo(camera.position) * t), rc = 0.32 * (c.scale || 1) / (pc.distanceTo(camera.position) * t);   // 16/12 rayon MESURÉ d une tête dessinée ≈ 0,32 m (0,28 laissait passer deux têtes collées au resto U)
+  return Math.hypot((nc.x - nf.x) * A, nc.y - nf.y) < (rf + rc) * 1.08; }
 function headOverlap(c, f) {   // part du visage de f cachée à l'écran par la tête / le haut du corps de c (0 = rien, 1 = tout)
   const t = Math.tan(camera.fov * Math.PI / 360), A = camera.aspect || 16 / 9, pf = headPos(f), pc = headPos(c);
   const nf = pf.clone().project(camera), rf = 0.2 * (f.scale || 1) / (pf.distanceTo(camera.position) * t);
@@ -728,7 +728,9 @@ function postCam0() {   // 15/12 toutes les règles qui CORRIGENT la caméra (se
     if (Math.abs(nd.x) > 0.55 || nd.y > 0.75) { const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); const d = hp.distanceTo(camera.position), tg = camera.position.clone().add(fwd.multiplyScalar(d));
       tg.lerp(hp.clone().add(new THREE.Vector3(0, -0.35, 0)), 0.6); camera.lookAt(tg); } }
   if (built.focus && !built.focus.pov && !['insert', 'pov', 'extreme'].includes(built.shot.framing)) {   // 15/12 banc : le HAUT DU CRÂNE toujours dans l'image (on relève le regard, puis on élargit)
-    const tp = () => { camera.updateMatrixWorld(); return headTop(built.focus).project(camera).y; };
+    // 16/12 geste à deux (poignée de main, check, câlin : mains qui se rejoignent) : le crâne du PARTENAIRE compte aussi (Gus et toi : ta tête était coupée, tu sortais du plan)
+    const mates = [built.focus, ...built.chars.filter(c => c !== built.focus && !c.pov && c.spec && built.focus.spec && (c.spec.reach && built.focus.spec.reach || /^(hug|bise|elbow|highfive|handshake|give|take)/.test(String(c.spec.action || '')) && c.spec.face_to === built.focus.spec.role))];
+    const tp = () => { camera.updateMatrixWorld(); return Math.max(...mates.map(c => { const q = headTop(c).project(camera); return q.z < 1 && Math.abs(q.x) < 1.05 ? q.y : -9; })); };
     // angle EXACT à relever (y écran = tan(a)/tan(fov/2)), borné à 0,45 rad, en gardant le visage dans l'image ; ensuite seulement on élargit
     let tilt = 0;
     for (let k = 0; k < 4 && tp() > 0.92 && tilt < 0.45; k++) {
@@ -807,7 +809,7 @@ window.render = function (t) {
         for (const ch of [...built.chars, ...(built.extras || [])]) ch.root && ch.root.traverse(m => skipI.add(m));
         const RR = (o) => o.geometry && o.geometry.boundingSphere ? o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) : 9;
         const look = (P, hideSet) => { let blocked = false; for (const oy of [0, 0.1]) { const f = T.clone(); f.y += oy; const dir = P.clone().sub(f), D = dir.length(); rc.set(f, dir.normalize()); rc.near = 0.03; rc.far = D - 0.02;
-            for (const h of rc.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skipI.has(o) || o.visible === false || (o.material && o.material.side === THREE.BackSide)) continue;
+            for (const h of rc.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || skipI.has(o) || o.visible === false || (o.material && (o.material.side === THREE.BackSide || (o.material.transparent && (o.material.opacity ?? 1) < 0.6)))) continue;   // 16/12 faisceau de projecteur, vitre : on voit à travers
               if (RR(o) <= 0.6 && !o.userData.noColHide) hideSet.add(o); else { blocked = true; break; } } if (blocked) break; } rc.near = 0; return !blocked; };
         const cullI = new Set(), fwd = new THREE.Vector3(); let blocked = false;
         for (const [tt, uu] of [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]]) { animate(built, tt); cameraFor(built, tt, uu); camera.getWorldDirection(fwd);
@@ -824,7 +826,7 @@ window.render = function (t) {
           animate(built, (sh.start + sh.end) / 2); cameraFor(built, (sh.start + sh.end) / 2, 0.5); const v0 = camera.position.clone().sub(T);
           for (const k of [1, 0.8]) for (const dy of [0, 0.25, 0.5]) for (const deg of [25, -25, 50, -50, 75, -75, 100, -100, 130, -130, 180]) { if (built.insRot) break;
             const v = v0.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), deg * Math.PI / 180); v.x *= k; v.z *= k; const P = T.clone().add(v); P.y += dy; const tmp = new Set();
-            if (look(P, tmp)) { built.insRot = { a: deg * Math.PI / 180, k, dy }; tmp.forEach(o => built.colHide.add(o)); } }
+            if (look(P, tmp)) { built.insRot = { a: deg * Math.PI / 180, k, dy }; tmp.forEach(o => built.colHide.add(o)); (built.acts || []).forEach(a => { if (a.userData.faceCam) a.rotation.y += deg * Math.PI / 180; }); } }
           if (!built.insRot) console.warn('DEFAUT', sh.start, 'insert : objet caché par le décor', (sh.props3d || [])[0] && sh.props3d[0].kind); }
         if (cullI.size) { built.cull = built.cull || new Set(); cullI.forEach(c => built.cull.add(c)); } }
       sides.forEach((v, m) => { m.side = v; });
@@ -834,8 +836,17 @@ window.render = function (t) {
       let d = other ? other.root.position.clone().sub(built.focus.root.position) : new THREE.Vector3(0, 0, 1); d.y = 0; if (d.lengthSq() < 1e-4) d.set(0, 0, 1); d.normalize();
       const rc = new THREE.Raycaster(), skip2 = new Set(); for (const c of [...built.chars, ...(built.extras || [])]) c.root && c.root.traverse(o => skip2.add(o));
       const cands = [], c0 = camera.position.clone();
-      for (const dy of [-0.3, -0.55, -0.8]) { const pp = c0.clone(); pp.y = Math.max(1.0, c0.y + dy); cands.push(pp); }   // 15/12 d'abord : la même caméra, plus bas (sous la hotte), qui regarde la tête
-      for (const [side, dy] of [[1, 0.05], [-1, 0.05], [1, -0.3], [-1, -0.3], [1, -0.55], [-1, -0.55]]) { const pp = hp.clone().add(d.clone().multiplyScalar(1.35)).add(new THREE.Vector3(-d.z, 0, d.x).multiplyScalar(0.75 * side)); pp.y = hp.y + dy; cands.push(pp); }   // plus bas si une hotte / étagère passe à hauteur de tête
+      const mateC = built.focus.spec && built.focus.spec.reach && built.chars.find(c => c !== built.focus && c.spec && c.spec.reach && c.root.visible);
+      if (mateC) {   // 16/12 poignée de main dont la caméra est bouchée (grillage du stade) : la caméra de secours cadre LES DEUX, de profil (Sacha disparaissait)
+        const a = built.focus.root.position, b = mateC.root.position, mid = a.clone().add(b).multiplyScalar(0.5), ax = b.clone().sub(a); ax.y = 0; ax.normalize();
+        const perp = new THREE.Vector3(-ax.z, 0, ax.x), heads = [headPos(built.focus), headPos(mateC)], look = mid.clone(); look.y = Math.max(...heads.map(h => h.y)) - 0.42;
+        pair: for (const D of [2.3, 1.9, 2.8]) for (const sg of [1, -1]) for (const dy of [0.0, -0.25, 0.2]) { const pp = mid.clone().addScaledVector(perp, sg * D); pp.y = look.y + 0.3 + dy;
+          const clear = heads.every(h => [0, -0.6].every(oy => { const f = h.clone(); f.y += oy; const dir = pp.clone().sub(f), D2 = dir.length(); rc.set(f, dir.normalize()); rc.far = D2;
+            return !rc.intersectObjects(scene.children, true).some(x => x.object.isMesh && !skip2.has(x.object) && x.distance > 0.2 && !(x.object.material && x.object.material.side === THREE.BackSide)); }));
+          if (clear) { built.colAlt = { pos: pp, look }; built.colHide.clear(); break pair; } }
+        if (built.colAlt) cands.length = 0; }
+      if (!built.colAlt) for (const dy of [-0.3, -0.55, -0.8]) { const pp = c0.clone(); pp.y = Math.max(1.0, c0.y + dy); cands.push(pp); }   // 15/12 d'abord : la même caméra, plus bas (sous la hotte), qui regarde la tête
+      if (!built.colAlt) for (const [side, dy] of [[1, 0.05], [-1, 0.05], [1, -0.3], [-1, -0.3], [1, -0.55], [-1, -0.55]]) { const pp = hp.clone().add(d.clone().multiplyScalar(1.35)).add(new THREE.Vector3(-d.z, 0, d.x).multiplyScalar(0.75 * side)); pp.y = hp.y + dy; cands.push(pp); }   // plus bas si une hotte / étagère passe à hauteur de tête
       for (const pp of cands) {
         const clear = [0, 0.3, -0.6].every(oy => { const f = hp.clone(); f.y += oy; const dir = pp.clone().sub(f), D2 = dir.length(); rc.set(f, dir.normalize()); rc.far = D2;   // tête, haut du crâne et buste dégagés
           return !rc.intersectObjects(scene.children, true).some(h => h.object.isMesh && !skip2.has(h.object) && h.distance > 0.2 && !(h.object.material && h.object.material.side === THREE.BackSide)); });
@@ -862,12 +873,13 @@ window.render = function (t) {
         if (built.focus && ['closeup', 'extreme', 'medium', 'over_shoulder', 'wide'].includes(fr)) {   // (y compris l'amorce d'un plan par-dessus l'épaule)   // 15/12 Bryan « plus aucun défaut » : jamais une tête coupée au bord du cadre ni une grosse tête floue
             const hp = headPos(c), dC = hp.distanceTo(camera.position), dF = headPos(built.focus).distanceTo(camera.position), nd = hp.clone().project(camera);
             const inF = nd.z < 1 && Math.abs(nd.x) < 2.2 && Math.abs(nd.y) < 2.2, cut = Math.abs(nd.x) > 0.6 || Math.abs(nd.y) > 0.7;
-            if (inF && (fr === 'over_shoulder' ? (dC < 1.25 || dC < dF * 0.8 || cut) : fr === 'wide' ? (dC < dF * 0.95 && cut) : (dC < dF * 0.75 || cut))) built.cull.add(c);
+            const mate = !!(c.spec && built.focus.spec && c.spec.reach && built.focus.spec.reach);   // 16/12 les deux mains qui se serrent : jamais l'un des deux retiré du plan (la caméra s'adapte)
+            if (inF && !mate && (fr === 'over_shoulder' ? (dC < 1.25 || dC < dF * 0.8 || cut) : fr === 'wide' ? (dC < dF * 0.95 && cut) : (dC < dF * 0.75 || cut))) built.cull.add(c);
             if (inF && (['closeup', 'extreme', 'medium', 'wide'].includes(fr) || fr === 'over_shoulder' && !(c.spec && built.focus.spec && c.spec.role === built.focus.spec.face_to)) && (c.scale || 1) / dC > (fr === 'wide' ? 1.8 : 1.1) * (built.focus.scale || 1) / dF && !(Math.abs(nd.x) > 1.05 || Math.abs(nd.y) > 1.05)) built.cull.add(c);   // 15/12 banc : jamais une tête PLUS GROSSE que celle du sujet dans un plan serré (voisin de table en amorce)
-            if (inF && !c.spec?.back && fr !== 'over_shoulder' && Math.abs(nd.x) < 1.0 && nd.y < 1.0 && headTop(c).project(camera).y > 0.98) built.cull.add(c);   // 15/12 un autre perso au crâne coupé par le haut du cadre : hors du plan
+            if (inF && !mate && !c.spec?.back && fr !== 'over_shoulder' && Math.abs(nd.x) < 1.0 && nd.y < 1.0 && headTop(c).project(camera).y > 0.98) built.cull.add(c);   // 15/12 un autre perso au crâne coupé par le haut du cadre : hors du plan
             // 16/12 geste à deux (ils se touchent exprès) : seulement un VRAI geste entre ces deux-là (« look_hand », « hand_mouth » n'en sont pas)
             const duo = (x, y) => { const m = String((x.spec && x.spec.action) || '').match(/^(give|take|hug|bise|highfive|elbow|handshake|kiss|pass)\b(?::(\w+))?/); return !!m && (!m[2] || (y.spec && m[2] === y.spec.role)); };
-            const touch = duo(c, built.focus) || duo(built.focus, c);
+            const touch = duo(c, built.focus) || duo(built.focus, c) || mate;
             if (inF && fr !== 'wide' && c.spec && c.spec.extra && dC < dF + 3.0) {   // 16/12 un figurant collé au sujet (tête contre son buste ou sa tête) dans un plan serré : hors du plan
               const fs = built.focus.scale || 1, t0 = Math.tan(camera.fov * Math.PI / 360), A0 = camera.aspect || 16 / 9, nc = headPos(c).project(camera);
               const top = headPos(built.focus).add(new THREE.Vector3(0, -0.3 * fs, 0)).project(camera), base = built.focus.root.position.clone().project(camera);

@@ -262,7 +262,8 @@ export const SETS_REAL5 = {
       for (const x of [-0.85, 0.85]) cyl(rk, 0.02, 0.02, 1.75, plain('#aaa', 0.3, 0.8), [x, 0.875, 0]);
       for (let i = 0; i < 8; i++) boxR(rk, 0.06, 0.9, 0.5, plain(['#c8286a', '#ffd23a', '#2a6ad8', '#1a1a1a', '#f4f4f4', '#3a9a5a'][i % 6], 0.7), [-0.7 + i * 0.2, 1.25, 0]); }
     for (const [x, z, s] of [[w / 2 - 0.5, -0.8, 1], [w / 2 - 0.55, 0.1, 0.8], [w / 2 - 0.5, 0.1, 0.6]]) { boxR(g, 0.8 * s, 0.6 * s, 0.6 * s, plain('#1a1a1e', 0.4, 0.3), [x, 0.3 * s + (s < 0.7 ? 0.48 : 0), z]); boxR(g, 0.82 * s, 0.04, 0.62 * s, plain('#b8b8c0', 0.3, 0.9), [x, 0.6 * s + (s < 0.7 ? 0.48 : 0), z]); }
-    model(g, 'Camera_01', { pos: [w / 2 - 0.6, 0.9, 1.4], rotY: -2.2, h: 0.4 });
+    boxR(g, 0.62, 0.88, 0.52, plain('#1a1a1e', 0.4, 0.3), [w / 2 - 0.6, 0.44, 1.4]); boxR(g, 0.64, 0.04, 0.54, plain('#b8b8c0', 0.3, 0.9), [w / 2 - 0.6, 0.9, 1.4]);   // 16/12 la caméra vintage flottait à 90 cm : posée sur une caisse
+    model(g, 'Camera_01', { pos: [w / 2 - 0.6, 0.92, 1.4], rotY: -2.2, h: 0.4 });
     for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.25 + i * 0.05, 0.015, 6, 24), plain('#111', 0.5)); c.rotation.x = Math.PI / 2; c.position.set(-0.4 + i * 0.3, 0.02, 1.6); g.add(c); }
     const fr = new THREE.Group(); fr.position.set(0, 0, d / 2); fr.rotation.y = Math.PI; g.add(fr);
     const curtain = canvasTex(256, 128, (c, W2, H2) => { for (let x = 0; x < W2; x++) { const v = 20 + 14 * Math.sin(x / 6); c.fillStyle = `rgb(${v},${v},${v + 6})`; c.fillRect(x, 0, 1, H2); } });
