@@ -103,7 +103,10 @@ if (CONTINUITY) {
 // ("holding": null) ou qu'un autre perso prenne le même objet (passation). Désactivable : SPEC.carry_props = false.
 if (SPEC.carry_props !== false) {
   const HOLD = {}, ACT_HOLD = new Set(['phone', 'read', 'drink', 'eat', 'play']);
-  shots.forEach(s => { const H = HOLD[s.bg || 'studio'] = HOLD[s.bg || 'studio'] || {}, chs = s.chars || [];
+  let lastBg = null;
+  shots.forEach(s => { if ((s.bg || 'studio') !== lastBg) { for (const k of Object.keys(HOLD)) delete HOLD[k]; lastBg = s.bg || 'studio'; }   // 16/12 v2 : Mamie gardait la lettre trois jours plus tard, après l'avoir brûlée → un autre lieu = autre moment, les mains se vident
+    const H = HOLD[s.bg || 'studio'] = HOLD[s.bg || 'studio'] || {}, chs = s.chars || [];
+    for (const pr of s.props3d || []) if (pr.kind === 'act_burn' && /letter|lettre|envelope|paper|papier|courrier/i.test(String(pr.name || ''))) for (const r of Object.keys(H)) if (/letter|envelope|paper|lettre/i.test(H[r])) delete H[r];   // la lettre brûlée n'est plus dans aucune main
     chs.forEach(c => { if (!c.holding || /_back$/.test(c.holding)) return;
       for (const r of Object.keys(H)) if (r !== c.role && H[r] === c.holding) delete H[r]; });   // passation : l'ancien porteur n'a plus l'objet
     chs.forEach(c => { if (!c.role) return;

@@ -1575,7 +1575,19 @@
      "show": {
       "act": "piano"
      },
-     "show_from": "Première"
+     "show_from": "Première",
+     "parts": [
+      {
+       "from": "Dixième",
+       "do": "facepalm"
+      },
+      {
+       "from": "Cinquantième",
+       "show": {
+        "act": "piano"
+       }
+      }
+     ]
     },
     {
      "who": "gus",
@@ -1966,7 +1978,13 @@
      "react": "smile",
      "show": "photo",
      "_idee": "Le héros reconnaît l'amie de la photo : gros plan sur la photo pendant que la voix off fait le lien, Inès entre en souriant.",
-     "on": "ines"
+     "on": "ines",
+     "parts": [
+      {
+       "from": "Avec une vieille dame",
+       "on": "rose"
+      }
+     ]
     },
     {
      "who": "mamie",
@@ -2014,7 +2032,13 @@
      "react": "nervous",
      "show": "ring",
      "_idee": "Gros plan sur la bague en argent révélée sous le gant. Le héros est sous le choc : c'est la même que la sienne.",
-     "on": "ines"
+     "on": "ines",
+     "parts": [
+      {
+       "from": "Elle enlève son gant",
+       "show": "glove"
+      }
+     ]
     },
     {
      "who": "ines",

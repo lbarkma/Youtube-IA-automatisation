@@ -250,7 +250,7 @@ class Stage:
             return (tx, tz + self.G.get("stand_dz", 0.95))   # devant sa table, face à lui (comme TOI : la prof devant le bureau de l'élève)
         mx, mz = self.pos[mover]
         d = _d((mx, mz), (tx, tz)) or 1.0
-        k = 0.95 / d   # 14/12 0,75 m : les deux persos se chevauchaient à l'écran
+        k = 0.95 * max(1.0, (self.tall(role_target) + self.tall(mover)) / 2) / d   # 14/12 0,75 m : les deux persos se chevauchaient à l'écran   # 16/12 adultes « tall » = têtes dessinées plus grosses : l'écart grandit d'autant (Gus et toi tête contre tête)
         return (tx + (mx - tx) * k, tz + (mz - tz) * k)
 
     def walk(self, role: str, dest, t0: float):
@@ -658,6 +658,14 @@ class Stage:
             bt["do"] = "hum"
         do = bt.get("do", "talk"); expr = bt.get("expr"); react = bt.get("react")
         to_role = to if to in self.pos else None
+        if bt.get("wide") and b - a >= 1.2 and self.set_key != "classroom_real":   # 16/12 RÈGLE : la voix parle d'une FOULE (« 600 personnes devant la crêperie ») → plan large d'abord, on la voit
+            m = b if b - a < 2.6 else a + min(2.0, (b - a) / 2)
+            cs = [self.char(who, "idle", expr)] + [self.char(r, "idle", _cast=True) for r in self.pos if r != who]
+            self._t = (a, m)
+            self.add(a, m, "wide", cs, focus=0, camera="dolly", **self.cam_for(cs[0], "wide", cs))
+            if m >= b - 0.05:
+                return
+            a = m
 
         if do.startswith("walk_to:"):
             target = do.split(":", 1)[1]

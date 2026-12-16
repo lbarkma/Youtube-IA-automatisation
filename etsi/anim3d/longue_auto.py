@@ -139,6 +139,8 @@ def auto_visual(txt: str, to, narr: bool, full: str = "") -> dict:
     m = re.search(r"«\s*([^»]{6,})", txt)
     if narr and m and re.search(r"lettre|courrier|affiche|panneau|message|[ée]crit|facture|mot\b", full or txt, re.I):
         return {"show": {"paper": re.sub(r"\s*([.:!?])\s+", r"\1/", m.group(1).strip().rstrip("» "))}}   # le document en plein cadre, lisible
+    if narr and re.search(r"\b(?:\d[\d\s]*|des centaines de|des milliers de) personnes\b|\bune foule\b|\bla foule\b|\bune file\b|\bune queue\b", txt, re.I):
+        return {"wide": True}   # 16/12 une foule racontée se VOIT (plan large avec les figurants)
     if narr:
         sh = auto_show(txt)
         if sh:
@@ -325,6 +327,11 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
             else:
                 bt = {"who": who, "do": ln.get("do", "talk"), "expr": ln.get("expr")}
             txt = ln.get("text") or ""
+            if who in ("narr", "narrateur") and isinstance(ln.get("show"), str) and not ln.get("show_from") and txt:   # 16/12 RÈGLE : l'objet du script arrive quand la voix le NOMME (« … L'amie de la photo » : pas la photo dès « La dernière cliente entre »)
+                sents_ = [x.strip() for x in re.split(r"(?<=[.!?…])\s+", re.sub(r"\[[^\]]*\]", "", txt)) if x.strip()]
+                hit_ = next((x for x in sents_ if spoken_object(x) == ln["show"] or re.search(r"\b" + re.escape(ln["show"].replace("_", " ")) + r"\b", x, re.I)), None)
+                if hit_ and hit_ != sents_[0]:
+                    ln = dict(ln, show_from=hit_[:40])
             obj = spoken_object(re.sub(r"\[[^\]]*\]", "", txt)) if txt and not ln.get("translate") and ln.get("auto") is not False else None   # "auto": false = seulement ce que le script demande
             if txt and obj and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 3:
                 bt["show"] = obj   # 14/12 l'objet dont parle la voix est À L'IMAGE (gros plan), plus jamais seulement dit
