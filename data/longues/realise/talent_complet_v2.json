@@ -870,8 +870,21 @@
      "expr": "neutral",
      "react": "suspicious",
      "to": "ines",
-     "show": "ring",
-     "_idee": "Inès dans la foule, méfiante ; « elle fixe ta bague » : gros plan sur la bague."
+     "_idee": "Inès dans la foule, méfiante ; « elle fixe ta bague » : gros plan sur la bague.",
+     "on": "ines",
+     "auto": false,
+     "parts": [
+      {
+       "from": "Des gants",
+       "on": "ines",
+       "show": "glove"
+      },
+      {
+       "from": "Elle fixe",
+       "on": "hero",
+       "show": "ring"
+      }
+     ]
     },
     {
      "who": "ines",
@@ -1155,22 +1168,44 @@
      "auto": false,
      "cut": {
       "set": "station_real",
-      "on": "gus",
+      "on": "hero",
       "cast": {
        "gus": "piano",
        "hero": "a"
       },
-      "do": "arms_crossed"
-     }
+      "do": "hand_out",
+      "to": "gus"
+     },
+     "parts": [
+      {
+       "from": "Il refuse",
+       "on": "gus",
+       "do": "arms_crossed",
+       "to": "hero"
+      },
+      {
+       "from": "Une fois",
+       "on": "gus",
+       "do": "arms_crossed",
+       "to": "hero"
+      },
+      {
+       "from": "Plus de piano",
+       "on": "hero",
+       "do": "head_down"
+      }
+     ]
     },
     {
      "who": "narr",
      "text": "Jeudi midi, au stade. Sacha Mendy, l'attaquant du club, signe des autographes. Bastien a un plan pour les vues.",
-     "do": "narr",
+     "do": "wave",
      "expr": "neutral",
      "react": "sly",
      "to": "sacha",
-     "_idee": "Plan d'ouverture du stade centré sur Sacha, la star. En réaction, Bastien prend un air sournois sur « Bastien a un plan »."
+     "_idee": "Plan d'ouverture du stade centré sur Sacha, la star. En réaction, Bastien prend un air sournois sur « Bastien a un plan ».",
+     "on": "sacha",
+     "do_from": "Sacha Mendy"
     },
     {
      "who": "bastien",
@@ -1359,7 +1394,9 @@
      "expr": "stern",
      "react": "nervous",
      "_idee": "Le Grand Zéphyr lève la main bien haut, à la place de la baguette absente du vocabulaire. Il garde un air solennel et le héros attend le verdict, tendu.",
-     "on": "zephyr"
+     "on": "zephyr",
+     "show": "wand",
+     "show_from": "lève sa baguette"
     },
     {
      "who": "zephyr",
@@ -1389,7 +1426,7 @@
     "lucas": "a",
     "merelucas": "b",
     "hero": "c",
-    "ines": "d"
+    "ines": "far"
    },
    "lines": [
     {
@@ -1424,13 +1461,14 @@
     {
      "who": "narr",
      "text": "Derrière toi, Inès. Elle a pris une place dans le public pour te voir. Elle a tout vu.",
-     "do": "narr",
+     "do": "walk_to:d",
      "expr": "nervous",
      "react": "stern",
      "to": "hero",
      "cut": false,
      "_idee": "« Elle a pris une place dans le public » : court plan souvenir sur le plateau où Inès regarde, l'air sévère. Hero se sent pris en faute.",
-     "on": "ines"
+     "on": "ines",
+     "do_from": "Derrière toi"
     },
     {
      "who": "ines",

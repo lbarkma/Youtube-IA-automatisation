@@ -33,10 +33,16 @@ export const PROPS7 = {
     mesh(sph(0.04, 16, 12), T('#d8a24a'), g, [0, 0.038, 0], [0, 0, 0], [1, 0.9, 1]);
     mesh(cyl(0.004, 0.012, 0.03, 8), T('#b8823a'), g, [0, 0.085, 0]);
   },
-  glove: (g) => {   // gant en laine rouge, posé à plat
-    mesh(box(0.08, 0.018, 0.1, 0.008), T('#d8433b'), g, [0, 0.009, 0]);
-    mesh(box(0.028, 0.016, 0.05, 0.007), T('#d8433b'), g, [0.05, 0.008, -0.01], [0, -0.5, 0]);
-    mesh(box(0.084, 0.02, 0.03, 0.006), T('#f2efe8'), g, [0, 0.01, 0.06]);
+  glove: (g) => {   // 16/12 gant en laine rouge qui SE LIT comme un gant : paume, quatre doigts, pouce écarté, poignet blanc à côtes (v2 : on aurait dit un livre rouge)
+    const red = T('#d8433b'), white = T('#f2efe8');
+    mesh(box(0.078, 0.022, 0.08, 0.012), red, g, [0, 0.011, 0]);
+    [-0.028, -0.0095, 0.0095, 0.028].forEach((x, i) => { const L = [0.05, 0.062, 0.058, 0.046][i], a = (x / 0.028) * 0.12;
+      mesh(cyl(0.0095, 0.0095, L, 12), red, g, [x + Math.sin(a) * L / 2, 0.011, -0.04 - Math.cos(a) * L / 2], [Math.PI / 2, 0, -a]);
+      mesh(sph(0.0095, 12, 8), red, g, [x + Math.sin(a) * L, 0.011, -0.04 - Math.cos(a) * L]); });
+    mesh(cyl(0.011, 0.011, 0.045, 12), red, g, [0.052, 0.011, -0.004], [Math.PI / 2, 0, 0.75]);
+    mesh(sph(0.011, 12, 8), red, g, [0.067, 0.011, -0.02]);
+    mesh(box(0.084, 0.026, 0.034, 0.008), white, g, [0, 0.012, 0.055]);
+    for (const z of [0.046, 0.056, 0.066]) mesh(box(0.086, 0.004, 0.003), T('#d8d2c4'), g, [0, 0.026, z]);
   },
   tray: (g) => {   // plateau de cafétéria avec assiette et verre
     mesh(box(0.44, 0.015, 0.32, 0.01), T('#c77a3a'), g, [0, 0.008, 0]);

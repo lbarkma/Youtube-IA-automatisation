@@ -1023,7 +1023,12 @@ class Stage:
             self._t = (b["start"], b["end"]); b["framing"] = nf
             for k in ("cam_pos", "cam_look", "cam_fov", "cam_head", "near_cull"):
                 b.pop(k, None)
-            b.update(self.cam_for(fb, nf, cb))
+            keep = dict(self.pos)   # 16/12 v2 380 s : cette passe tourne APRÈS la scène → les places du PLAN (pas celles de la fin de scène : le héros était parti au fond)
+            self.pos.update({c["role"]: tuple(c["xz"]) for c in cb if c.get("xz")})
+            try:
+                b.update(self.cam_for(fb, nf, cb))
+            finally:
+                self.pos = keep
             if nf == "over_shoulder":
                 for c in cb:
                     if c["role"] == fb.get("face_to") and not self.seated.get(c["role"]):
