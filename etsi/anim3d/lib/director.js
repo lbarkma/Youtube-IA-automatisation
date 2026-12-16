@@ -954,6 +954,7 @@ window.render = function (t) {
     let wp = null; const hd = !overHead && c.arms && c.arms[1] && c.arms[1].hand; if (hd) { wp = new THREE.Vector3(); hd.getWorldPosition(wp); }
     if (!wp || built.shot.framing === 'wide') wp = (headsBy[c.spec.role] ? null : headPos(c));
     let sx, sy; if (wp) { const q = wp.project(camera); if (q.z > 1) continue; sx = (q.x + 1) / 2 * RW; sy = (1 - q.y) / 2 * RH; } else { const H0 = headsBy[c.spec.role]; sx = H0[0]; sy = H0[1] - H0[2] * 1.2; }
+    if (overHead && (sx < -0.02 * RW || sx > 1.02 * RW || sy > RH)) continue;   // 16/12 perso hors champ : son étiquette ne vient pas se poser sur un autre (« Vidéo : 3 M de vues » de Théo sur Lina)
     const gauge = LB.t1 != null && LB.t0 != null ? 1 - (t - LB.t0) / Math.max(0.1, LB.t1 - LB.t0) : 1;
     labels.push({ ...LB, x: sx, y: sy, W: RW, H: RH, gauge }); }
   let oshot = built.info.interior && shot.fx ? { ...shot, fx: shot.fx.filter(f => f !== 'snow' && f !== 'rain') } : shot;
