@@ -366,7 +366,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Ton père lui serre le bras très fort. Au-dessus de lui, le chiffre monte d'un.",
+     "text": "Ton père la bouscule. Au-dessus de lui, le chiffre monte d'un.",
      "on": "papa",
      "do": "push",
      "expr": "angry",
@@ -443,7 +443,7 @@
     },
     {
      "who": "maman",
-     "text": "[trembling] Toi… Ce n'est pas ma faute. C'est la tienne.",
+     "text": "[trembling] Toi, là-haut, avec ta coupe… Ce n'est pas ma faute. C'est la tienne.",
      "to": "papa",
      "do": "point",
      "expr": "scared",
