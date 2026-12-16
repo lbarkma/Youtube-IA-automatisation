@@ -203,7 +203,11 @@
      "to": "maman",
      "do": "point",
      "expr": "stern",
-     "react": "sad"
+     "react": "sad",
+     "badge": {
+      "boulangere": 5
+     },
+     "badge_at": 0.8
     },
     {
      "who": "maman",
@@ -211,7 +215,23 @@
      "to": "boulangere",
      "do": "sad",
      "expr": "sad",
-     "react": "stern"
+     "react": "stern",
+     "badge": {
+      "boulangere": 4,
+      "maman": 2301
+     },
+     "badge_at": 1.0
+    },
+    {
+     "who": "narr",
+     "text": "Le chiffre de la boulangère retombe. Celui de ta mère monte encore.",
+     "on": "maman",
+     "do": "sad",
+     "expr": "sad",
+     "keys": [
+      "retombe",
+      "encore"
+     ]
     }
    ]
   },
@@ -264,7 +284,7 @@
      "react": "shock",
      "badge": {
       "hero": 0,
-      "maman": 2301
+      "maman": 2302
      },
      "badge_at": 1.4
     },
@@ -300,6 +320,17 @@
     },
     {
      "who": "narr",
+     "text": "La boulangère, les voisins… ça fait quelques points. Pas deux mille trois cents.",
+     "on": "hero",
+     "do": "think",
+     "expr": "think",
+     "keys": [
+      "deux",
+      "mille"
+     ]
+    },
+    {
+     "who": "narr",
      "text": "Mais à la maison, vous n'êtes que trois. Et ce mal-là, ce n'est pas toi qui l'as fait.",
      "on": "hero",
      "do": "scared",
@@ -319,7 +350,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Cette nuit-là, tu colles ton oreille au mur.",
+     "text": "Cette nuit-là, par la porte entrouverte, tu regardes dans la cuisine.",
      "on": "hero",
      "do": "look_around",
      "expr": "scared"
@@ -335,16 +366,26 @@
    },
    "lines": [
     {
+     "who": "narr",
+     "text": "Ton père lui parle tout bas. Au-dessus de lui, le chiffre monte d'un.",
+     "on": "papa",
+     "do": "whisper",
+     "expr": "sly",
+     "keys": [
+      "monte"
+     ],
+     "badge": {
+      "papa": 1
+     },
+     "badge_at": 1.5
+    },
+    {
      "who": "papa",
      "text": "[whispers] C'est la faute de qui ?",
      "to": "maman",
      "do": "whisper",
      "expr": "sly",
-     "react": "scared",
-     "badge": {
-      "papa": 1
-     },
-     "badge_at": 0.8
+     "react": "scared"
     },
     {
      "who": "maman",
@@ -355,7 +396,7 @@
      "react": "smug",
      "badge": {
       "papa": 0,
-      "maman": 2302
+      "maman": 2303
      },
      "badge_at": 1.0
     },
@@ -363,7 +404,7 @@
      "who": "narr",
      "text": "Le chiffre de ton père retombe à zéro. Celui de ta mère monte encore.",
      "on": "papa",
-     "do": "smug",
+     "do": "shrug",
      "expr": "smug",
      "keys": [
       "zéro",
@@ -384,7 +425,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Le lendemain soir, c'est la remise de la coupe. Ton père monte la chercher.",
+     "text": "Le lendemain soir, c'est la remise de la coupe. Ton père monte la chercher. Toute la ville applaudit.",
      "on": "papa",
      "do": "show_obj",
      "show": "trophy",
@@ -410,7 +451,7 @@
      "react": "shock",
      "badge": {
       "papa": 1200,
-      "maman": 1102
+      "maman": 1103
      },
      "badge_at": 1.2
     },
@@ -422,7 +463,7 @@
      "expr": "angry",
      "react": "scared",
      "badge": {
-      "papa": 2288,
+      "papa": 2289,
       "maman": 14
      },
      "badge_at": 0.8
