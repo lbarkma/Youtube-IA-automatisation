@@ -424,7 +424,7 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
             words += [WordTiming(word=w.word, start=w.start + t0, end=w.end + t0) for w in seg.words]
             keys |= {_norm(k) for k in ln.get("keys", [])}
         spec["words"] = caption_groups(words, keys)
-    apply_badges(spec, script.get("badges") or {}, changes)
+    apply_badges(spec, script.get("badges") or {}, changes, bad=bool(script.get("badge_bad")))
 
     # lèvres : ouverture de bouche par rôle, calée sur l'audio réel
     n = int(total * FPS_MOUTH) + 2
@@ -506,7 +506,7 @@ def fmt(v):
     return f"{v:,}".replace(",", " ") if isinstance(v, int) else v
 
 
-def apply_badges(spec: dict, start: dict, changes: list) -> None:
+def apply_badges(spec: dict, start: dict, changes: list, bad: bool = False) -> None:
     """Badge au-dessus de chaque perso (la règle du concept chiffrée) : valeur du moment, et changement animé
     (le chiffre défile + « -100 » rouge qui monte) dans le plan où il arrive."""
     if not start:
@@ -532,10 +532,12 @@ def apply_badges(spec: dict, start: dict, changes: list) -> None:
                 try:
                     d = float(nv) - float(v0)
                     c["badge_delta"] = ("+" if d > 0 else "-") + f"{abs(d):,.0f}".replace(",", " ")
-                    c["badge_red"] = d < 0
+                    c["badge_red"] = d > 0 if bad else d < 0   # 16/12 compteur « du mal fait » (badge_bad) : monter = rouge
+                    if bad:
+                        c["badge_bad"] = True
                 except (TypeError, ValueError):
                     pass
-            elif isinstance(v0, (int, float)) and v0 < start.get(r, v0):
+            elif isinstance(v0, (int, float)) and isinstance(start.get(r), (int, float)) and (v0 > start[r] if bad else v0 < start[r]):
                 c["badge_red"] = True
 
 

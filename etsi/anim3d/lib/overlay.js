@@ -236,7 +236,8 @@ function drawBadge(g, b, S) {
     const k = b.k ?? 1, neg = String(b.delta).trim().startsWith('-'); g.globalAlpha = Math.min(1, k * 4) * (k > 0.85 ? (1 - k) / 0.15 : 1);
     g.font = `900 ${fs * 1.15}px Montserrat, DejaVu Sans, sans-serif`; g.textAlign = 'center'; g.lineWidth = fs * 0.16; g.strokeStyle = 'rgba(20,20,40,0.85)';
     let dx = b.x, dy = y - fs * 0.6 - k * fs * 0.8;
-    g.strokeText(b.delta, dx, dy); g.fillStyle = neg ? '#ff5a4e' : '#7dff7a'; g.fillText(b.delta, dx, dy); g.globalAlpha = 1; g.textAlign = 'left'; }
+    g.strokeText(b.delta, dx, dy); g.fillStyle = (b.bad ? !neg : neg) ? '#ff5a4e' : '#7dff7a';   // 16/12 badge_bad : « +1 » de mal = rouge
+    g.fillText(b.delta, dx, dy); g.globalAlpha = 1; g.textAlign = 'left'; }
   g.restore();
 }
 
