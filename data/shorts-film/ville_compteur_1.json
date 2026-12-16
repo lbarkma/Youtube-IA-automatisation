@@ -124,7 +124,7 @@
     },
     {
      "who": "narr",
-     "text": "Et celui qui le porte peut le rendre. Il suffit de dire : « ce n'est pas ma faute ».",
+     "text": "Et celui qui le porte peut le rendre. Il suffit de dire à l'autre : « ce n'est pas ma faute ».",
      "on": "hero",
      "do": "think",
      "expr": "think",
@@ -155,9 +155,9 @@
     },
     {
      "who": "maire",
-     "text": "[proud] Et comme chaque année, la coupe du voisin le plus gentil… est pour lui !",
+     "text": "[proud] Et comme chaque année, demain soir, la coupe du voisin le plus gentil… sera pour lui !",
      "to": "papa",
-     "do": "give:trophy",
+     "do": "point",
      "expr": "grin",
      "react": "smile"
     }
@@ -340,7 +340,11 @@
      "to": "maman",
      "do": "whisper",
      "expr": "sly",
-     "react": "scared"
+     "react": "scared",
+     "badge": {
+      "papa": 1
+     },
+     "badge_at": 0.8
     },
     {
      "who": "maman",
@@ -350,9 +354,21 @@
      "expr": "scared",
      "react": "smug",
      "badge": {
+      "papa": 0,
       "maman": 2302
      },
      "badge_at": 1.0
+    },
+    {
+     "who": "narr",
+     "text": "Le chiffre de ton père retombe à zéro. Celui de ta mère monte encore.",
+     "on": "papa",
+     "do": "smug",
+     "expr": "smug",
+     "keys": [
+      "zéro",
+      "encore"
+     ]
     }
    ]
   },
@@ -400,9 +416,9 @@
     },
     {
      "who": "maman",
-     "text": "[shouting] CE N'EST PAS MA FAUTE !",
+     "text": "[shouting] CE N'EST PAS MA FAUTE ! C'est la TIENNE !",
      "to": "papa",
-     "do": "angry",
+     "do": "point",
      "expr": "angry",
      "react": "scared",
      "badge": {
