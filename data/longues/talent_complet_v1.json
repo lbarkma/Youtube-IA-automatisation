@@ -590,7 +590,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "23 h, à la coloc. Ton coloc Bastien a une chaîne : 212 abonnés. Son seul talent : roter l'alphabet."
+     "text": "23 h, à la coloc. Tu as tout raconté à ton coloc, Bastien. Grosse erreur. Bastien a une chaîne : 212 abonnés. Son seul talent : roter l'alphabet."
     },
     {
      "who": "bastien",
@@ -602,7 +602,7 @@
     },
     {
      "who": "narr",
-     "text": "Il t'attrape la main de force. Trois secondes. Le talent de Marco : effacé.",
+     "text": "Il t'attrape la main et la serre de force. Trois secondes. Le talent de Marco : effacé.",
      "label": {
       "role": "hero",
       "icon": "mouth",
@@ -743,7 +743,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu ne décroches pas. Le chef cuisinier, c'est fini. Retour à la plonge."
+     "text": "Tu ne décroches pas. Une poignée de main de Marco, et le piano s'efface. Le chef cuisinier, c'est fini. Retour à la plonge."
     },
     {
      "who": "narr",
@@ -895,7 +895,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Tu passes juste avant lui. Cinq massues. Six. Sept. En sifflant."
+     "text": "Tu passes juste avant lui. Cinq massues. Six. Sept. En sifflant. La présentatrice, Nathalie, a vu les répétitions de Lucas."
     },
     {
      "who": "nathalie",
@@ -965,7 +965,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Samedi, 14 h. Six heures avant la finale. Tu n'as plus de talent. Et tu ne veux plus en voler."
+     "text": "Samedi, 14 h. Six heures avant la finale. Le talent de Lucas s'éteint à 19 h. Et tu ne veux plus en voler."
     },
     {
      "who": "hero",
@@ -1042,6 +1042,10 @@
     {
      "who": "narr",
      "text": "Saut de l'ange. Double tour. La crêpe monte jusqu'aux projecteurs. Et retombe pile au centre de la poêle."
+    },
+    {
+     "who": "hero",
+     "text": "Les meilleures crêpes du monde, c'est chez ma mamie. Crêperie Odette, rue des Lilas."
     },
     {
      "who": "hero",
@@ -1187,7 +1191,7 @@
     },
     {
      "who": "hero",
-     "text": "Sans la bague, je ne sais même plus son adresse."
+     "text": "Signez ici… Tiens. Je ne le répète même plus."
     },
     {
      "who": "rose",
