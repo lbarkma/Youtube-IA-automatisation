@@ -221,7 +221,8 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
   if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
     const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
     if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
-      g.drawImage(sp.img, -u / 2, -u * 0.62, u, u); g.restore(); } }
+      const big = sp.h > 0.3, dx = big ? side * u * 0.34 : 0;   // 16/12 grand objet (poêle) : la main le tient par le bord, il part VERS L'EXTÉRIEUR (jamais devant le visage)
+      g.drawImage(sp.img, -u / 2 + dx, -u * (big ? 0.5 : 0.62), u, u); g.restore(); } }
   if (held === 'pen') {   // stylo tenu (TOI : stylo rose, pointe dorée)
     g.save(); g.translate(0, 10 * k); g.rotate(-side * 1.15); shape(g, c => rrect(c, -5 * k, -62 * k, 5 * k, 40 * k, 4 * k), '#f08ab0', 4);
     shape(g, c => { c.moveTo(-5 * k, 40 * k); c.lineTo(5 * k, 40 * k); c.lineTo(0, 54 * k); c.closePath(); }, '#e8b84a', 4); g.restore(); }
@@ -311,6 +312,11 @@ export function drawTOI(g, o, x, P, opts) {
     const S0 = sh(s), sway = walk ? Math.sin(((P.phase || 0) + (s > 0 ? 0 : 0.5)) * Math.PI * 2) * 0.12 : 0;
     let e = [S0[0] + ox(s, ap[0]) * HH * S, S0[1] + ap[1] * HH * S], hnd = [S0[0] + ox(s, ap[2]) * HH * S + sway * (40 + 300 * ba) * (ba > 0.3 ? bs : 1), S0[1] + ap[3] * HH * S];
     if (walk && ba > 0.3) e[0] += sway * 150 * ba * bs;   // le coude suit le balancement du bras
+    { const wc = Math.max(0, Math.min(1, (-ap[3] - 0.3) / 0.15)) * Math.max(0, Math.min(1, (ap[3] + 0.66) / 0.1)) * Math.max(0, Math.min(1, 1 - Math.abs(ap[2] - 0.08) / 0.04));   // seulement la pose « joues » (pas éventail, bouche, tête)
+      if (wc > 0 && !(opts.reach && opts.reach.w > 0 && opts.reach.i === (s < 0 ? 0 : 1))) {   // 16/12 mains sur les joues (TOI) : elles encadrent le VISAGE (qui suit la tête tournée), sous les yeux, jamais par-dessus
+        const tn = opts.turn ?? facing * 0.6, atn = Math.min(1, Math.abs(tn)), fcx = H.cx + Math.sign(tn) * Math.min(1.3, atn) * rxH * 0.42;
+        const far = Math.sign(tn) === s ? 1 - 0.35 * atn : 1, tgt = [fcx + s * rxH * 0.98 * far, hc + ryH * 0.34];
+        hnd = [hnd[0] + (tgt[0] - hnd[0]) * wc, hnd[1] + (tgt[1] - hnd[1]) * wc]; e = [e[0] + s * 18 * wc, e[1]]; } }
     let RC = opts.reach;
     if (RC && bend) { const c = Math.cos(-bs * bend), sn = Math.sin(-bs * bend), dx = RC.x - cx, dy = RC.y - hip; RC = { ...RC, x: cx + dx * c - dy * sn, y: hip + dx * sn + dy * c }; }   // cible ramenée dans le repère penché   // 12/12 main qui va À un point précis (donner / prendre la pièce : les mains se touchent)
     if (RC && RC.w > 0 && RC.i === (s < 0 ? 0 : 1)) { const w = RC.w, tx = hnd[0] + (RC.x - hnd[0]) * w, ty = hnd[1] + (RC.y - hnd[1]) * w;
@@ -427,6 +433,17 @@ export function drawTOI(g, o, x, P, opts) {
     g.save(); g.globalAlpha = Math.min(0.97, opts.flush.k); g.beginPath(); g.ellipse(H.cx, hc, rxH * 0.985, ryH * 0.985, 0, 0, Math.PI * 2);   // TOI « rouge tomate » : toute la tête
     const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},${0.55 + 0.4 * Math.min(1, opts.flush.k)})`); g.fillStyle = gr; g.fill(); g.restore(); }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
+  if (opts.headProp === 'crepe') {   // 16/12 « la crêpe retombe… sur la casquette du facteur » : on la VOIT, posée sur le haut de la tête, les bords qui pendent
+    const ty = hc - ryH * 0.9, cw = rxH * 1.02; g.save(); g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(H.cx - cw, ty + ryH * 0.08);
+    g.bezierCurveTo(H.cx - cw * 1.05, ty + ryH * 0.42, H.cx - cw * 0.82, ty + ryH * 0.5, H.cx - cw * 0.7, ty + ryH * 0.2);
+    g.quadraticCurveTo(H.cx, ty + ryH * 0.32, H.cx + cw * 0.7, ty + ryH * 0.2);
+    g.bezierCurveTo(H.cx + cw * 0.8, ty + ryH * 0.55, H.cx + cw * 1.06, ty + ryH * 0.4, H.cx + cw, ty + ryH * 0.06);
+    g.quadraticCurveTo(H.cx, ty - ryH * 0.34, H.cx - cw, ty + ryH * 0.08); g.closePath();
+    g.fillStyle = '#efc27a'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#2a1f5c'; g.stroke();
+    g.fillStyle = 'rgba(176,112,48,0.75)';
+    for (const [dx, dy, r] of [[-0.45, 0.02, 0.07], [0.1, -0.06, 0.09], [0.5, 0.05, 0.06], [-0.1, 0.12, 0.05], [0.32, 0.16, 0.05]]) { g.beginPath(); g.ellipse(H.cx + dx * cw, ty + dy * ryH, r * cw, r * cw * 0.6, 0, 0, Math.PI * 2); g.fill(); }
+    g.restore(); }
   // visage
   let F = FACES[P.expr] || FACES.neutral;
   if (P.exprPrev && P.exprK < 1) {   // 11/12 transition douce d'une expression à l'autre (paupières et sourcils glissent)

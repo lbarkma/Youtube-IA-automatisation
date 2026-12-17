@@ -50,7 +50,8 @@ SPOKEN_OBJECTS = [(re.compile(_DET + r"(?:" + pat + r")\b", re.I), prop) for pat
     (r"parapluies?", "umbrella"), (r"cadeaux?", "gift"), (r"photos?", "photo"), (r"dessins?", "kid_drawing"),
     (r"micros?", "mic"), (r"troph[ée]es?", "trophy"), (r"calculatrices?|calculettes?", "calculator"),
     (r"portefeuilles?", "wallet"), (r"chewing-gums?", "chewing_gum"), (r"couronnes?", "crown"),
-    (r"lampes?", "lamp"), (r"assiettes?", "plate_empty"), (r"chips", "chips_bag"), (r"croissants?|baguettes?|pains?", "bread_loaf"),
+    (r"massues?", "club"), (r"po[êe]les?", "pan_empty"), (r"baguettes? (?:de magicien|magiques?)", "wand"),
+    (r"lampes?", "lamp"), (r"assiettes?", "plate_empty"), (r"chips", "chips_bag"), (r"croissants?|baguettes?(?! (?:de magicien|magiques?))|pains?", "bread_loaf"),
 ]]
 
 
@@ -62,7 +63,7 @@ PLACE_SETS = [
     (r"\ben cuisine\b|\bdans (?:la|ta|sa) cuisine\b|\baux fourneaux\b", "kitchen_real"),
     (r"\ben classe\b|\ben cours\b|\bau coll[èe]ge\b|\bau lyc[ée]e\b", "classroom_real"),
     (r"\bdans (?:ta|sa|la) chambre\b", "teen_bedroom_real"),
-    (r"\b[àa] la cantine\b|\bau self\b", "cafeteria_real"),
+    (r"\b[àa] la cantine\b|\bau self\b|\bau resto u\b|\bau restau u\b", "cafeteria_real"),
     (r"\bdans la cour\b|\b[àa] la r[ée]cr[ée]\b", "schoolyard_real"),
     (r"\b[àa] la piscine\b", "pool_real"),
     (r"\bau parc\b", "park_real"),
@@ -89,9 +90,11 @@ def auto_show(txt: str):
     return None
 
 
-def sentence_parts(txt: str, seg, t: float, dur: float, min_len: float = 1.1):
+def sentence_parts(txt: str, seg, t: float, dur: float, min_len: float = 1.1, breaks=()):
     """Découpe une réplique de voix off en phrases, avec leurs instants (mots minutés de la vraie voix).
-    Une phrase trop courte (< min_len s) est collée à la suivante."""
+    Une phrase trop courte (< min_len s) est collée à la suivante. 16/12 une phrase qui contient un des textes de
+    `breaks` (cut.from / show_from / do_from du script) commence TOUJOURS un nouveau plan : l'image change sur ces mots-là."""
+    brk = [b.lower() for b in breaks if b]
     words = list(getattr(seg, "words", None) or [])
     sents = [m.group(0).strip() for m in re.finditer(r"[^.!?…»]+[.!?…]*(?:\s*»)?", txt) if m.group(0).strip()]   # « … » fermant reste avec sa phrase
     if len(sents) < 2 or not words:
@@ -104,11 +107,13 @@ def sentence_parts(txt: str, seg, t: float, dur: float, min_len: float = 1.1):
     res = []
     for i, (t0, st) in enumerate(out):
         t1 = out[i + 1][0] if i + 1 < len(out) else t + dur
-        if res and (t1 - t0 < min_len or res[-1][1] - res[-1][0] < min_len):
+        hard = any(b in st.lower() for b in brk)
+        if res and not hard and (t1 - t0 < min_len and not any(b in out[i + 1][1].lower() for b in brk) if i + 1 < len(out) else t1 - t0 < min_len) \
+                or res and not hard and res[-1][1] - res[-1][0] < min_len:
             res[-1][1] = t1; res[-1][2] += " " + st
         else:
             res.append([t0 if res else t, t1, st])
-    if len(res) > 1 and res[-1][1] - res[-1][0] < min_len:
+    if len(res) > 1 and res[-1][1] - res[-1][0] < min_len and not any(b in res[-1][2].lower() for b in brk):
         last = res.pop(); res[-1][1] = last[1]; res[-1][2] += " " + last[2]
     return [tuple(r) for r in res]
 
@@ -117,8 +122,10 @@ def sentence_parts(txt: str, seg, t: float, dur: float, min_len: float = 1.1):
 VISUALS = [
     (r"serr\w* la main", lambda to: {"do": f"handshake:{to}"} if to else {}),
     (r"oignons?|d[ée]coup|[ée]minc", lambda to: {"show": {"act": "chop"}}),   # 15/12 un geste « couper » sans planche ni couteau ne se lit pas : on MONTRE la coupe
-    (r"po[êe]les? en l'air|jongl", lambda to: {"show": {"act": "flip", "turns": 1}}),
-    (r"\bpiano\b", lambda to: {"do": "piano"}),
+    (r"po[êe]les? en l'air", lambda to: {"show": {"act": "flip", "turns": 1}}),
+    (r"jongl\w* avec (?:sept|huit|neuf|\d+) massues|massues? en l'air", lambda to: {"show": {"act": "juggle", "n": 7}}),   # 16/12 des MASSUES qui volent (v1 : une crêpe sautait sur « jongle avec sept massues »)
+    (r"\bjongl", lambda to: {"show": {"act": "juggle", "n": 3}}),
+    (r"\bpiano\b", lambda to: {"show": {"act": "piano"}}),
     (r"\bguitare\b", lambda to: {"do": "guitar"}),
     (r"\bfilm(?:e|es|ent|er)\b", lambda to: {"do": "film"}),
     (r"l[èe]ve la main", lambda to: {"do": "raise_hand"}),
@@ -132,13 +139,23 @@ def auto_visual(txt: str, to, narr: bool, full: str = "") -> dict:
     m = re.search(r"«\s*([^»]{6,})", txt)
     if narr and m and re.search(r"lettre|courrier|affiche|panneau|message|[ée]crit|facture|mot\b", full or txt, re.I):
         return {"show": {"paper": re.sub(r"\s*([.:!?])\s+", r"\1/", m.group(1).strip().rstrip("» "))}}   # le document en plein cadre, lisible
+    if narr and re.search(r"\b(?:\d[\d\s]*|des centaines de|des milliers de) personnes\b|\bune foule\b|\bla foule\b|\bune file\b|\bune queue\b", txt, re.I):
+        return {"wide": True}   # 16/12 une foule racontée se VOIT (plan large avec les figurants)
     if narr:
         sh = auto_show(txt)
         if sh:
             return {"show": sh}
     for rx, f in VISUALS:
-        if re.search(rx, txt, re.I):
-            return f(to)
+        m_ = re.search(rx, txt, re.I)
+        if m_:
+            if re.search(r"\bne\s+$|\bn['’]\s*$", txt[max(0, m_.start() - 6):m_.start()], re.I) and re.match(r"\s*(?:pas|plus|jamais|rien)\b", txt[m_.end():], re.I):
+                continue   # 16/12 « une fille qui ne filme pas » : une action NIÉE ne se montre jamais
+            r_ = f(to)
+            if not narr and str(r_.get("do", "")).startswith("handshake"):
+                continue   # 16/12 « J'avais peur qu'on se serre la main » : un perso qui PARLE d'une poignée de main ne la fait pas (seul le script ou la voix off la déclenche)
+            if not narr and isinstance(r_.get("show"), dict) and r_["show"].get("act") in ("piano", "juggle"):
+                continue   # 16/12 un perso qui PARLE du piano / du jonglage (« Le piano, c'était Monsieur Gus ») ne joue pas : seule la voix off raconte l'action
+            return r_
     return {}
 
 
@@ -173,10 +190,29 @@ def split_time(text: str, cut: dict, seg) -> float:
     return float(seg.words[nw].start) if nw < len(seg.words) else 0.0
 
 
+# 16/12 objets qu'on ne tient JAMAIS dans la main (un gros plan « show » les mettrait dans la main du perso) : on montre le lieu (cut), pas l'objet
+NOT_HANDHELD = {"tv", "television", "tele", "piano", "car", "voiture", "bus", "fridge", "frigo", "sofa", "canape", "bed", "lit", "table", "desk",
+                "bureau", "door", "porte", "window", "fenetre", "stove", "oven", "four", "counter", "comptoir", "chair", "chaise", "bench", "banc",
+                "wardrobe", "armoire", "shelf", "etagere", "house", "maison", "building", "immeuble", "stage", "scene", "train", "plane", "avion"}
+
+
+def is_debt(text: str) -> bool:
+    """16/12 la somme est DUE ou À TROUVER (dette, loyer, « il te faut », « je vais les gagner »), personne ne l'a en main."""
+    t = re.sub(r"\[[^\]]*\]", "", text or "")
+    if re.search(r"\b(tiens|voici|voil[àa]|je te (les )?donne|j'ai gagn[ée]|il a gagn[ée]|tu as gagn[ée]|on a gagn[ée]|pay[ée]e?s?|chèque|liasse)\b", t, re.I):
+        return False
+    return bool(re.search(r"\b(avant le|impay[ée]e?s?|dettes?|loyer|il (te|lui|nous|me|leur) faut|il faut|gagner|trouver|rembourser|doi[st]|devons|manque|semaines?)\b", t, re.I))
+
+
 def spoken_object(text: str) -> str | None:
     """Objet de la bibliothèque nommé dans la phrase (le premier), ou None."""
-    hits = [(m.start(), prop) for rx, prop in SPOKEN_OBJECTS for m in [rx.search(text)] if m]
+    hits = [(m.start(), prop) for rx, prop in SPOKEN_OBJECTS for m in rx.finditer(text)
+            if not (prop == "notebook" and re.search(r"copie", m.group(0), re.I) and IMITATION.search(text[max(0, m.start() - 6):m.end() + 4]))]
     return min(hits)[1] if hits else None
+
+
+# 16/12 « Le public crie À LA COPIE » = on l'accuse d'imiter (Lucas tenait un cahier) : « copie » n'est une feuille que « ta copie », « les copies »…
+IMITATION = re.compile(r"(?:[àa]|de)\s+la\s+copie\b|\bune\s+copie\s+(?:de|d['’])|\bcopie\s+(?:conforme|de\b|d['’])", re.I)
 
 
 def owner_of(text: str, obj: str, who: str, to):
@@ -282,6 +318,10 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
     gap, lead = (SHORT_GAP, SHORT_LEAD) if short else (GAP, LEAD)
     flat = [ln for sc in script["scenes"] for ln in sc["lines"]]
     spoken = [ln for ln in flat if ln.get("text")]
+    # 16/12 RÈGLE : une somme qu'on DOIT ou qu'il FAUT trouver (« 15 000 euros avant le 31 ») n'est jamais montrée en billets dans la main
+    # (le spectateur croirait qu'il les a) : on montre le document qui la réclame (la lettre du script), sinon rien.
+    debt_doc = next((l_["show"] for l_ in flat if isinstance(l_.get("show"), str) and l_["show"] not in ("money", "coin")
+                     and re.search(r"«[^»]*\b(euros?|€)", l_.get("text") or "")), None)
     t = lead
     last_show = -99.0
     placed: list[tuple[float, AudioSegment, dict]] = []
@@ -312,14 +352,32 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
             else:
                 bt = {"who": who, "do": ln.get("do", "talk"), "expr": ln.get("expr")}
             txt = ln.get("text") or ""
-            obj = spoken_object(re.sub(r"\[[^\]]*\]", "", txt)) if txt and not ln.get("translate") else None
+            if who in ("narr", "narrateur") and isinstance(ln.get("show"), str) and not ln.get("show_from") and txt:   # 16/12 RÈGLE : l'objet du script arrive quand la voix le NOMME (« … L'amie de la photo » : pas la photo dès « La dernière cliente entre »)
+                sents_ = [x.strip() for x in re.split(r"(?<=[.!?…])\s+", re.sub(r"\[[^\]]*\]", "", txt)) if x.strip()]
+                hit_ = next((x for x in sents_ if spoken_object(x) == ln["show"] or re.search(r"\b" + re.escape(ln["show"].replace("_", " ")) + r"\b", x, re.I)), None)
+                if hit_ and hit_ != sents_[0]:
+                    ln = dict(ln, show_from=hit_[:40])
+            obj = spoken_object(re.sub(r"\[[^\]]*\]", "", txt)) if txt and not ln.get("translate") and ln.get("auto") is not False else None   # "auto": false = seulement ce que le script demande
             if txt and obj and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 3:
                 bt["show"] = obj   # 14/12 l'objet dont parle la voix est À L'IMAGE (gros plan), plus jamais seulement dit
+                if who in ("narr", "narrateur") and not ln.get("show_from"):   # 16/12 RÈGLE : au moment où la voix le NOMME (« … Elle fixe ta bague » : pas la bague dès « Dans la foule »)
+                    sents_ = [x.strip() for x in re.split(r"(?<=[.!?…])\s+", re.sub(r"\[[^\]]*\]", "", txt)) if x.strip()]
+                    hit_ = next((x for x in sents_ if spoken_object(x) == obj), None)
+                    if hit_ and sents_ and hit_ != sents_[0]:
+                        ln = dict(ln, show_from=hit_[:40])
             elif txt and not ln.get("show") and not str(ln.get("do", "")).startswith(("give", "walk")) and t - last_show > 8:
                 if who not in ("narr", "narrateur") and re.search(r"t[ée]l[ée]phone|portable|\bmessage", txt, re.I):
                     bt["show"] = "phone"   # TOI : on montre l'objet dont on parle, en gros plan dans la main
                 elif re.search(r"\beuros?\b|\bballes\b|\bpi[èe]ces?\b|\bargent\b|\bfric\b", txt, re.I):
                     bt["show"] = "coin"   # 13/12 argent dont on parle : la pièce en gros plan dans la main (TOI en montre souvent)
+            if (ln.get("show") or bt.get("show")) in ("money", "coin") and is_debt(txt):
+                ln = dict(ln, show=debt_doc) if ln.get("show") else ln
+                if bt.get("show") in ("money", "coin"):
+                    bt["show"] = debt_doc
+                if not debt_doc:
+                    bt.pop("show", None)
+            if isinstance(bt.get("show"), str) and bt["show"] in NOT_HANDHELD:   # 16/12 « Hier soir, à la télé » : Inès tenait une télé dans la main
+                bt.pop("show")
             show_before = last_show
             if ln.get("show") or bt.get("show"):
                 last_show = t
@@ -334,10 +392,22 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
             narr = who in ("narr", "narrateur")
             # 14/12 Bryan : « les images ne suivent pas du tout la voix » → la voix off est un MONTAGE : un plan par phrase,
             # chaque phrase montre ce qu'elle dit (lieu raconté, action, objet, document). "montage": false pour l'empêcher.
-            parts = sentence_parts(txt_clean, seg, t, dur) if narr and ln.get("text") and ln.get("montage", True) else [(t, t + dur, txt_clean)]
+            if isinstance(cut, dict) and isinstance(ln.get("cut"), dict) and not cut.get("from") and not cut.get("_at"):   # 16/12 RÈGLE : « Mardi midi, au resto U. Ce matin, chez Mamie… » : la phrase qui nomme le lieu ACTUEL reste ici, la coupe part à la phrase suivante
+                here = [rx for rx, st_ in PLACE_SETS if st_ == sc.get("set")]
+                sents = [x.strip() for x in re.split(r"(?<=[.!?…])\s+", txt_clean) if x.strip()]
+                if here and len(sents) > 1 and any(re.search(rx, sents[0], re.I) for rx in here):
+                    cut = dict(cut, **{"from": sents[1][:40]})
+                    if (ln.get("show") or ln.get("do")) and not ln.get("show_from") and not ln.get("do_from"):   # l'objet et le geste racontés vont avec le lieu raconté
+                        ln = dict(ln, show_from=sents[1][:40], do_from=sents[1][:40])
+            brks = [ln.get("show_from"), ln.get("do_from"), cut.get("from") if isinstance(cut, dict) and isinstance(ln.get("cut"), dict) else None] + [o.get("from") for o in ln.get("parts") or []]
+            parts = sentence_parts(txt_clean, seg, t, dur, breaks=brks) if narr and ln.get("text") and ln.get("montage", True) else [(t, t + dur, txt_clean)]
             explicit_show = bt.pop("show", None)
-            autos = [auto_visual(st, bt.get("to") or ln.get("to"), narr or bool(cut), txt_clean) for _, _, st in parts]
-            if explicit_show is not None and not any(x.get("show") for x in autos):   # objet choisi par le script : seulement si aucune phrase n'a déjà SON image (v3 : vieille poêle d'œufs sur « un oignon »)
+            autos = [{} for _ in parts] if ln.get("auto") is False else [auto_visual(st, bt.get("to") or ln.get("to"), narr or bool(cut), txt_clean) for _, _, st in parts]   # 16/12 "auto": false = seulement ce que le script demande
+            _at = lambda key: next((i for i, p_ in enumerate(parts) if ln.get(key) and ln[key].lower() in p_[2].lower()), None)   # 16/12 "show_from" / "do_from" : la phrase où l'image / le geste arrive
+            show_k, do_k = _at("show_from"), _at("do_from")
+            if explicit_show is not None and show_k is not None:
+                autos[show_k] = {k_: v_ for k_, v_ in autos[show_k].items() if k_ != "show"} | {"show": explicit_show}
+            elif explicit_show is not None and not any(x.get("show") for x in autos):   # objet choisi par le script : seulement si aucune phrase n'a déjà SON image (v3 : vieille poêle d'œufs sur « un oignon »)
                 free = next((x for x in autos if not x.get("show")), None)
                 if free is not None:
                     free["show"] = explicit_show
@@ -358,11 +428,20 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                 pb = bt | {"start": round(p0, 3), "end": round(p1, 3), "_txt": st}
                 if len(parts) > 1 and k > 0:
                     pb.pop("label", None)
-                if len(parts) > 1 and k < len(parts) - 1:   # le geste / la couleur du script vont sur la DERNIÈRE phrase (la chute), avant : voix off neutre
+                if len(parts) > 1 and k != (len(parts) - 1 if do_k is None else do_k):   # le geste / la couleur du script vont sur la DERNIÈRE phrase (la chute) ou sur "do_from", ailleurs : voix off neutre
                     pb.pop("flush", None)
                     if not au.get("do"):
                         pb["do"] = "narr"
                 pb.update(au)
+                po = None
+                for o in ln.get("parts") or []:   # 16/12 "parts": [{"from": "Le Grand Zéphyr", "on": "zephyr", "do": "hand_out"}] : qui / quoi on voit sur CETTE phrase de la voix off
+                    if o.get("from") and o["from"].lower() in st.lower():
+                        po = o
+                        if o.get("on"):
+                            pb["who"] = o["on"]
+                        pb.update({k_: v_ for k_, v_ in o.items() if k_ in ("do", "show", "expr", "to")})
+                if pb.get("to") == pb.get("who"):
+                    pb.pop("to", None)
                 if isinstance(pb.get("show"), str) and not narr:
                     ow = owner_of(txt_clean, pb["show"], who, ln.get("to"))
                     if ow:
@@ -384,12 +463,14 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
                             scenes.append(meta | ({"suite": True} if suite else {}) | {"beats": beats})
                             beats = []
                         on = c.get("on") or pb["who"]
-                        if on not in (sc.get("cast") or {}) and on != "hero":
+                        if on not in (sc.get("cast") or {}) and on not in (c.get("cast") or {}) and on != "hero":   # 16/12 le perso du plan de coupe peut être amené par "cast" (Marco dans SA cuisine)
                             on = "hero"
                         slots = list((SETS.get(c["set"], {}).get("slots") or {}).keys()) or ["a"]
                         in_cut = (c["set"], {"set": c["set"], "cast": c.get("cast") or {on: slots[0]}, "cutaway": True, "beats": []}, c, on)
                     on = in_cut[3]
-                    cb = pb | {"who": on} | {kk: c[kk] for kk in ("do", "expr", "show") if kk in c}
+                    if po and po.get("on") and (po["on"] in (in_cut[1]["cast"] or {}) or po["on"] == "hero"):   # 16/12 dans le plan de coupe aussi, "parts" choisit qui on voit sur CETTE phrase (« Il refuse » → Gus)
+                        on = po["on"]
+                    cb = pb | {"who": on} | {kk: c[kk] for kk in ("do", "expr", "show") if kk in c and not (po and kk in po)}
                     cb.pop("to", None); cb.pop("react", None)
                     if str(cb.get("do", "")).split(":")[0] in ("handshake", "bise", "hug", "elbow", "highfive", "walk_to", "give"):
                         cb["do"] = "narr"
@@ -414,6 +495,19 @@ def build(script: dict, outdir: Path, dry_run: bool = False) -> dict:
         base.update(W=1080, H=1920, captions=True, short=True, film=True)   # caméra « film » des longues (1 mouvement doux par plan, rougissements, pâleur)
     spec = stage({"scenes": scenes}, base=base)
     spec["duration"] = total
+    for t0_, seg_, ln_ in placed:   # 16/12 "wear": {"facteur": "crepe"}, "wear_from": "casquette" : à partir de cette phrase et tant qu'on reste dans ce lieu, le perso porte l'objet sur la tête (la crêpe sur la casquette)
+        for role_, prop_ in (ln_.get("wear") or {}).items():
+            tw = t0_ + (split_time(ln_.get("text") or "", {"from": ln_["wear_from"]}, seg_) if ln_.get("wear_from") else 0.0)
+            bg_ = None
+            for sh_ in spec.get("shots") or []:
+                if sh_["end"] <= tw + 0.05:
+                    continue
+                bg_ = bg_ or sh_.get("bg")
+                if sh_.get("bg") != bg_:
+                    break
+                for c_ in sh_.get("chars") or []:
+                    if c_.get("role") == role_:
+                        c_["head_prop"] = prop_
     if short:   # sous-titres mot à mot (groupes de 2-3 mots, mots-clés en jaune) : le Short se comprend sans le son
         from ..anim import _norm, caption_groups
         from ..models import WordTiming

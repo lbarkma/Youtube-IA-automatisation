@@ -328,7 +328,17 @@ function drawTalentLabel(g, L, S, tShot) {
   { const room = (L.W || 1e9) - 40 * S, need = g.measureText(txt).width + fs * 2.5; if (need > room) { fs *= room / need; g.font = `900 ${fs}px ${FONT}`; } }   // 15/12 étiquette coupée au bord du 9:16 : elle rétrécit pour tenir en entier
   const tw = g.measureText(txt).width, hasG = L.hours != null, w = tw + fs * 2.5, h = fs * (hasG ? 2.4 : 1.7);
   let x = L.x, y = L.y - h * 0.5 - 70 * S;   // au-dessus de la main, sans la cacher
-  x = Math.max(w / 2 + 16 * S, Math.min(L.W - w / 2 - 16 * S, x)); y = Math.max(h / 2 + 16 * S, Math.min(L.H - h / 2 - 16 * S, y));   // main hors champ : l'étiquette reste dans l'image
+  const inside = (cx, cy) => [Math.max(w / 2 + 16 * S, Math.min(L.W - w / 2 - 16 * S, cx)), Math.max(h / 2 + 16 * S, Math.min(L.H - h / 2 - 16 * S, cy))];
+  [x, y] = inside(x, y);   // main hors champ : l'étiquette reste dans l'image
+  // 16/12 règle générale : l'étiquette ne couvre JAMAIS un visage (le sien ou celui d'un autre). Sinon on essaie, dans l'ordre :
+  // au-dessus de la tête du perso, à côté de sa tête (côté le plus libre), sur le buste, puis les coins bas de l'image.
+  const hits = (cx, cy) => (L.faces || []).some(([fx, fy, fr]) => { const dx = Math.max(Math.abs(fx - cx) - w / 2, 0), dy = Math.max(Math.abs(fy - cy) - h / 2, 0); return dx * dx + dy * dy < fr * fr; });
+  if (hits(x, y)) {
+    const o = L.own, c = [];
+    if (o) { const [hx, hy, hr] = o; c.push([hx, hy - hr * 1.25 - h / 2 - 10 * S], [hx + hr * 1.2 + w / 2, hy], [hx - hr * 1.2 - w / 2, hy], [hx, hy + hr * 2.4 + h / 2]); }
+    c.push([L.x, L.y + h * 0.5 + 70 * S], [w / 2 + 24 * S, L.H - h / 2 - 24 * S], [L.W - w / 2 - 24 * S, L.H - h / 2 - 24 * S], [w / 2 + 24 * S, h / 2 + 24 * S], [L.W - w / 2 - 24 * S, h / 2 + 24 * S]);
+    for (const [cx, cy] of c) { const [ix, iy] = inside(cx, cy); if (!hits(ix, iy)) { x = ix; y = iy; break; } }
+  }
   if (L.at != null && tShot - L.at < 0.6) {   // éclair d'apparition (la bague brille au moment de la poignée de main)
     const f = clamp((tShot - L.at) / 0.6), r = (60 + 260 * f) * S; g.save(); g.globalAlpha = 1 - f; g.fillStyle = '#fff6b0';
     g.translate(L.x, L.y); g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, rr = i % 2 ? r * 0.35 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.restore(); }
