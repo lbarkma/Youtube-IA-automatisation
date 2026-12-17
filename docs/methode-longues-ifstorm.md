@@ -213,8 +213,8 @@ Règles (vérifiées par `coherence.controle_retention` + la relecture « RYTHME
 4. Jamais plus de 2 répliques d'explication de règle d'affilée : la règle se découvre en action (le héros la subit).
 5. Entre 1:30 et 2:00 : nouvelle menace qui redit l'enjeu (« 15 000 € avant le 31 », plus proche, plus grave).
 6. Appel à s'abonner juste après le 1er gros retournement, pas à la fin.
-7. **La miniature montre la scène d'ouverture, avec NOS persos.** 1er commentaire sur « talent » (17/12) : « vous arnaquez
-   les gens, c'est pas les mêmes personnages ». La miniature (illustration riche, gare bondée, piano, vieux pianiste) ne
-   ressemble pas à la vidéo (persos du moteur, décor vide en contre-plongée) et la scène du piano n'arrive qu'après 2 min.
-   Le spectateur se sent trompé et part. Donc : la miniature = le cold open (même lieu, mêmes persos, même action),
-   tirée d'une image rendue par le moteur ou dessinée d'après elle ; et la 1re image de la vidéo est ce plan-là.
+7. **La VIDÉO doit atteindre le rendu de la miniature (règle de Bryan, 17/12, remplace la règle « miniature = image du
+   moteur »).** 1er commentaire sur « talent » : « vous arnaquez les gens, c'est pas les mêmes personnages ». Bryan : on
+   ne dégrade JAMAIS la miniature pour coller à la vidéo (essai refusé, ancienne miniature remise) ; on améliore le moteur
+   jusqu'à ce que la vidéo ait le rendu de la miniature illustrée, comme TOI. Ne jamais changer une miniature publiée
+   sans l'accord de Bryan.
