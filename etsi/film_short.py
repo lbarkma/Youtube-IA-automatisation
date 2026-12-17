@@ -88,7 +88,8 @@ class FilmRole(BaseModel):
 
 class FilmShort(BaseModel):
     question: str
-    short_title: str = Field(description="Titre YouTube du Short (< 70 caractères), concept + émotion, 1 emoji max, sans #Shorts")
+    short_title: str = Field(description="Titre YouTube du Short (< 70 caractères) = la question « Et si tu … ? » de la 1re réplique, "
+                             "mot clé en MAJUSCULES, 1 emoji à la fin, sans #Shorts")
     tags: list[str]
     vote: str = Field(description="Le choix A ou B posé à la fin, en une phrase (« A : … / B : … »)")
     roles: list[FilmRole] = Field(description="Tous les personnages SAUF hero (déjà défini : toi, sweat bleu)")
@@ -101,9 +102,12 @@ Le spectateur est « tu » (le héros, rôle hero). Le narrateur (who = narr) lu
 
 RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
 1. Une idée en une phrase, sur « toi » : un pouvoir rêvé, compréhensible sans contexte.
-2. Choc dès la 1re seconde : la 1re réplique et la 1re image montrent le pouvoir EN ACTION sur une AUTRE personne
-   (son secret, sa pensée, sa phrase traduite…) avant 3 secondes. Jamais de réveil, de plan vide ou d'heure seule.
-3. 2e réplique (narr, on = hero) : énonce le pouvoir en une phrase courte (« Depuis ce matin, tu … »).
+2. 1re réplique (17/12, stats Studio) = la QUESTION du concept dite par le narrateur (who = narr, on = hero) :
+   « Et si tu … ? » en 12 mots max, mot clé en MAJUSCULES, et l'étiquette (label_role + label_text) du pouvoir sur un
+   AUTRE perso visible dès cette 1re image. Nos 5 Shorts à 10-32 k vues ouvraient tous ainsi (75-78 % « ont continué ») ;
+   ceux qui ouvraient au milieu d'un dialogue (« Madame, j'ai volé… ») plafonnent à 1-2 k (62-69 % « ont continué »).
+3. 2e réplique (avant 4 s) : le pouvoir EN ACTION sur cette autre personne (sa pensée, son secret, sa réaction), choc ou
+   gêne immédiat. Jamais de réveil, de plan vide ou d'heure seule.
 4. Ça monte toutes les ~10 s : 3 situations de plus en plus fortes, chacune avec une personne qui RÉAGIT (gêne, choc, rire).
 5. Retournement avant la fin (un ami, la crush, la famille : la révélation qui change tout).
 6. Dernière réplique (narr, on = hero) : un choix A ou B clair + « Dis-le en commentaire. »
@@ -137,7 +141,8 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
     sets = "\n".join(f"- {k} : {v}" for k, v in SETS_HELP.items())
     prompt = (f"Concept (déjà un succès en vidéo longue chez TOI / MrCoolBoy) : {question}\n\n"
               f"Écris le Short. Décors disponibles et leurs places :\n{sets}\n\n"
-              "Vérifie avant de répondre : pouvoir + autre personne à l'écran dans la 1re réplique ; fin A/B ; "
+              "Vérifie avant de répondre : 1re réplique = narr « Et si tu … ? » avec l'étiquette du pouvoir sur une autre personne ; "
+              "2e réplique = le pouvoir en action ; fin A/B ; "
               "chaque perso a une raison crédible d'agir ; 30-40 s.")
     fs = ask_structured(cfg, SYSTEM, prompt, FilmShort)
     for _ in range(2):   # 14-15/12 : tout ce que dit la voix doit être à l'image, sinon le script est réécrit
@@ -150,7 +155,30 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
         fs = ask_structured(cfg, SYSTEM, prompt + "\n\nATTENTION, version précédente REFUSÉE car l'image ne montrerait pas ce que "
                             "dit la voix (règle 9). Problèmes : " + " | ".join(bad), FilmShort)
     fs.question = question
+    _force_question_hook(fs)
     return fs
+
+
+def _force_question_hook(fs: FilmShort) -> None:
+    """17/12 (Bryan : « nos Shorts restent bloqués à 1-2 k ») : les Shorts qui percent ouvrent sur la question
+    « Et si tu … ? » dite par le narrateur et ont un titre « Et si … ? ». Garde-fou si Claude ne l'a pas fait."""
+    import re
+
+    q = fs.question.strip()
+    if not q.lower().startswith("et si"):
+        return
+    first = fs.scenes[0].lines[0] if fs.scenes and fs.scenes[0].lines else None
+    if first is not None and not first.text.strip().lower().startswith("et si"):
+        lab = next((ln for sc in fs.scenes for ln in sc.lines if ln.label_text.strip()), None)
+        cast0 = {c.partition("=")[0].strip() for c in fs.scenes[0].cast}
+        on = lab.label_role if lab and lab.label_role in cast0 else "hero"   # on voit la personne visée par le pouvoir
+        hook = first.model_copy(update={"who": "narr", "text": q, "on": on, "to": "", "do": "", "expr": "",
+                                        "react": "", "show": "", "keys": [], "translate_lang": "", "translate_fr": "",
+                                        "label_role": lab.label_role if lab else "", "label_text": lab.label_text if lab else ""})
+        fs.scenes[0].lines.insert(0, hook)
+    if not fs.short_title.strip().lower().startswith("et si"):
+        emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", fs.short_title)
+        fs.short_title = (q + (" " + emo[-1] if emo else ""))[:95]
 
 
 SEEN_WORDS = ("tu lis", "lis :", "c'est écrit", "est écrit", "écrit :", "au-dessus", "clignote", "s'affiche", "affiché", "tu vois écrit")
