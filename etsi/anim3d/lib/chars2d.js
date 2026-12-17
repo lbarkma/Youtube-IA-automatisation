@@ -425,6 +425,9 @@ export function pose2d(ch, action, t, opts = {}) {
   } else { gesture.beat = opts.beat ? opts.beat.i : null; P.arms = gesture(gname, t, ch.seed); }
   gesture.beat = null; gesture.noPoint = false;
   if (opts.beat && P.arms) P.arms = P.arms.map((g, j) => g && wob(g, t + j * 0.7 + ch.seed, 3.2, 0.03));   // « pro » : les mains ne sont jamais figées
+  // 17/12 « tête basse » DEBOUT : pas de table où poser les bras → bras le long du corps, tête penchée (les bras tendus « sur la table »
+  // passaient devant le visage du voisin et donnaient un geste « stop »)
+  if (action === 'head_down' && !(opts.seated || SITTING.has(action))) { P.arms = null; P.bend = Math.min(P.bend || 0, 6); P.headTilt = 14; }
   if (P.arms && gname !== 'wave') P.wave = undefined;
   // 11/12 visage vivant (TOI) : expression imposée par le plan (ou sa frise « faces »), transition douce, coups d'œil et sourcils qui bougent
   if (opts.expr) P.expr = opts.expr; else if (ch.spec && ch.spec.expr) P.expr = ch.spec.expr;

@@ -887,7 +887,9 @@ window.render = function (t) {
               const fs = built.focus.scale || 1, t0 = Math.tan(camera.fov * Math.PI / 360), A0 = camera.aspect || 16 / 9, nc = headPos(c).project(camera);
               const top = headPos(built.focus).add(new THREE.Vector3(0, -0.3 * fs, 0)).project(camera), base = built.focus.root.position.clone().project(camera);
               const hw = 0.45 * fs / (headPos(built.focus).distanceTo(camera.position) * t0) / A0 + 0.28 * (c.scale || 1) / (dC * t0) / A0;
-              if (Math.abs(nc.x - top.x) < hw && nc.y < top.y + 0.05 && nc.y > Math.min(base.y, -1.1) - 0.1) built.cull.add(c); }
+              // 17/12 jusqu'au HAUT de sa tête (et pas seulement son buste) : figurante collée à la tête de Monsieur Gus, visage sous sa main levée
+              const crown = headTop(built.focus).project(camera).y;
+              if (Math.abs(nc.x - top.x) < hw && nc.y < Math.max(top.y + 0.05, crown + 0.05) && nc.y > Math.min(base.y, -1.1) - 0.1) built.cull.add(c); }
             if (inF && !touch && (fr === 'wide' ? dC < dF + 0.3 && headOverlap(c, built.focus) > 0.15 : dC < dF + 3.0 && (headOverlap(c, built.focus) > 0.02 || headsTouch(c, built.focus)))) built.cull.add(c); }   // 15/12 deux têtes qui se touchent / se cachent dans un plan serré : jamais (l'autre sort du plan)   // 15/12 sa tête (ou son corps, plus près) MASQUE celle du sujet : jamais
           if (!(c.spec && (c.spec._cast || c.spec.extra))) continue;
           const z = headPos(c).sub(camera.position).dot(fwd); if (z > -0.2 && z < (sh.near_cull ?? 1.15)) built.cull.add(c);
