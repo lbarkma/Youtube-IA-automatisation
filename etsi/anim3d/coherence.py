@@ -10,6 +10,8 @@ n'ajoute aucun événement que le texte ne dit pas.
 Deux niveaux :
 - controle_local(script) : vérifications sans IA (perso qui parle absent de la scène, geste à deux avec un absent,
   geste qui a un effet dans l'histoire alors que le texte n'en parle pas).
+- controle_retention(script) : rythme mesurable (17/12) : ouverture sur le moment le plus fort, puis retour en arrière ;
+  aucune scène de plus de 45 s dans les 2:30 premières.
 - controle(script) : Claude relit tout le script comme un spectateur et liste les vrais problèmes (avec une correction).
 longue_auto refuse de lancer les voix tant qu'il reste un problème (script "coherence": false pour forcer).
 
@@ -49,6 +51,11 @@ Pour chaque réplique, vérifie :
 4. MISE EN SCÈNE : les champs do / show / lieu ne doivent pas ajouter un événement que le texte ne dit pas et qui changerait
    l'histoire (ex. do "handshake:<rôle>" alors que, dans l'histoire, serrer une main a un effet que personne ne mentionne).
 5. MOTIVATION : chaque perso a une raison crédible de dire ou faire ce qu'il fait.
+6. RYTHME (17/12 : nos longues perdent la plupart des gens avant 2:00, vs TOI qui les garde) : compte ~3,4 mots par seconde.
+   Signale (a) tout passage de plus de 40 s sans nouvel événement (danger, gag avec chute, révélation, pouvoir utilisé) ;
+   (b) toute explication de règle de plus de 2 répliques d'affilée qui n'est pas montrée EN ACTION ; (c) l'absence, entre
+   1:30 et 2:00, d'une nouvelle menace qui redit l'enjeu ; (d) une 1re utilisation spectaculaire du pouvoir après 0:45
+   (le teaser d'ouverture compte). Pour chacun, la correction = couper, montrer en action ou avancer l'événement.
 Ne signale QUE les vrais problèmes qu'un spectateur remarquerait (pas le style, pas les blagues absurdes assumées, pas ce qui sera
 expliqué juste après de façon évidente). Pour chacun, propose une correction concrète et courte, dans le ton du script
 (réplique à ajouter AVANT, à déplacer, ou à réécrire). Si tout est clair, renvoie une liste vide."""
@@ -92,9 +99,51 @@ def controle_local(script: dict) -> list[dict]:
     return res
 
 
+MOTS_PAR_S = 3.4          # débit mesuré sur « talent » (1 838 mots en 9:03)
+TEASER_MAX_S = 25         # ouverture : le moment le plus fort de l'histoire, puis le retour en arrière
+SCENE_MAX_S = 45          # dans les 2:30 premières, une scène plus longue est découpée (nouveau lieu ou nouvel événement)
+DEBUT_S = 150
+RETOUR = re.compile(r"plus tôt|revenons|avant[- ]hier|la veille|ce matin|il y a \w+ (jours?|heures?|semaines?)", re.I)
+
+
+def _mots(sc: dict) -> int:
+    return sum(len(str(l.get("text", "")).split()) for l in sc.get("lines", []))
+
+
+def controle_retention(script: dict) -> list[dict]:
+    """17/12 : la longue « âge » (1:58 de durée moyenne) et la longue « talent » (1:57) perdent les gens au même endroit.
+    Les deux ouvrent sur une scène calme qui explique la règle (talent : 79 s de crêperie avant la 1re action), alors que
+    TOI ouvre en plein pouvoir, puis « Revenons à ce matin ». Règles de rythme mesurables, sans IA."""
+    res, scenes = [], script.get("scenes", [])
+    if script.get("short") or not scenes:
+        return res
+    s0 = scenes[0]
+    if not s0.get("cold_open"):
+        res.append(dict(scene=0, ligne=0, texte=(s0.get("lines") or [{}])[0].get("text", ""),
+                        probleme="la vidéo n'ouvre pas sur le moment le plus fort de l'histoire (scène \"cold_open\").",
+                        correction=f"ajouter une scène 0 \"cold_open\": true de {TEASER_MAX_S} s max = le pouvoir au maximum + la conséquence, puis « 3 jours plus tôt »"))
+    else:
+        d = _mots(s0) / MOTS_PAR_S
+        if d > TEASER_MAX_S:
+            res.append(dict(scene=0, ligne=0, texte=s0["lines"][0].get("text", ""), probleme=f"ouverture de {d:.0f} s (max {TEASER_MAX_S} s).",
+                            correction="garder seulement le moment le plus fort et sa chute"))
+        if len(scenes) > 1 and not RETOUR.search(" ".join(str(l.get("text", "")) for l in scenes[1].get("lines", [])[:2])):
+            res.append(dict(scene=1, ligne=0, texte=(scenes[1].get("lines") or [{}])[0].get("text", ""),
+                            probleme="après l'ouverture, rien ne dit qu'on revient en arrière.", correction="1re phrase : « 3 jours plus tôt. » ou « Revenons à ce matin. »"))
+    t = 0.0
+    for si, sc in enumerate(scenes):
+        d = _mots(sc) / MOTS_PAR_S
+        if t < DEBUT_S and d > SCENE_MAX_S and not sc.get("cold_open"):
+            res.append(dict(scene=si, ligne=0, texte=(sc.get("lines") or [{}])[0].get("text", ""),
+                            probleme=f"scène de {d:.0f} s dans les {DEBUT_S // 60}:{DEBUT_S % 60:02d} premières (max {SCENE_MAX_S} s) : on perd les gens ici.",
+                            correction="découper : nouveau lieu ou nouvel événement (danger, gag, pouvoir) toutes les 30-45 s, règle montrée en action"))
+        t += d
+    return res
+
+
 def controle(script: dict) -> list[dict]:
-    """Contrôle complet : local + relecture par Claude comme un spectateur sans contexte."""
-    res = controle_local(script)
+    """Contrôle complet : local + rythme + relecture par Claude comme un spectateur sans contexte."""
+    res = controle_local(script) + controle_retention(script)
     from ..config import load_config
     from ..llm import ask_structured
     titre = script.get("title", "")
@@ -116,6 +165,6 @@ def rapport(problemes: list[dict]) -> str:
 
 if __name__ == "__main__":
     s = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    pb = controle_local(s) if "--local" in sys.argv else controle(s)
+    pb = controle_local(s) + controle_retention(s) if "--local" in sys.argv else controle(s)
     print(rapport(pb))
     sys.exit(1 if pb else 0)
