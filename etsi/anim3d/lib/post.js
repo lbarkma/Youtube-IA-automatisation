@@ -113,7 +113,7 @@ const COMP_FRAG = /* glsl */`
 uniform sampler2D tInk; uniform sampler2D tDepth; uniform sampler2D tN;
 uniform vec2 texel; uniform float cNear; uniform float cFar;
 uniform float focus; uniform float cInf; uniform float maxCoC; uniform float pxScale; uniform float fgChar;
-uniform vec3 sat; uniform vec3 tintS; uniform vec3 tintH; uniform vec2 vig; uniform float lift; uniform float contrast; uniform float amount;
+uniform vec3 sat; uniform vec3 tintS; uniform vec3 tintH; uniform vec2 vig; uniform float lift; uniform float contrast; uniform float amount; uniform float gam;
 varying vec2 vUv;
 #define GOLDEN 2.39996323
 #define TAPS 28
@@ -140,6 +140,7 @@ void main() {
     }
   }
   // étalonnage (affichage) : courbe douce relevée, saturation par zone, ombres froides / lumières chaudes, vignettage
+  c = pow(max(c, vec3(0.0)), vec3(gam));   // 17/12 éclaircissement par plan (exposition auto, cible TOI) : tons moyens relevés, blancs gardés
   vec3 src = c;
   c = lift + (1.0 - lift) * c;
   c = mix(c, c * c * (3.0 - 2.0 * c), contrast);
@@ -187,7 +188,7 @@ export function makePost(renderer, W, H) {
     cNear: { value: 0.03 }, cFar: { value: 200 },
     focus: { value: 2 }, cInf: { value: 0 }, fgChar: { value: 0 }, maxCoC: { value: 26 }, pxScale: { value: pxScale },
     sat: { value: new THREE.Vector3(1.0, 1.16, 1.08) }, tintS: { value: new THREE.Vector3(-0.012, -0.008, 0.05) }, tintH: { value: new THREE.Vector3(0.022, 0.01, -0.018) },
-    vig: { value: new THREE.Vector2(0.14, 0.42) }, lift: { value: 0.035 }, contrast: { value: 0.18 }, amount: { value: 1 },
+    vig: { value: new THREE.Vector2(0.14, 0.42) }, lift: { value: 0.035 }, contrast: { value: 0.18 }, amount: { value: 1 }, gam: { value: 1 },
   });
   { const G = (window.SPEC || {}).grade;   // 12/12 étalonnage propre à une vidéo (TOI : plus chaud, un peu plus sombre)
     if (G) { const U = compMat.uniforms; for (const k of ['sat', 'tintS', 'tintH']) if (G[k]) U[k].value.set(...G[k]); for (const k of ['lift', 'contrast']) if (typeof G[k] === 'number') U[k].value = G[k];
@@ -218,7 +219,7 @@ export function makePost(renderer, W, H) {
     const u = compMat.uniforms; u.cNear.value = camera.near; u.cFar.value = camera.far;
     inkMat.uniforms.inkOn.value = opt.ink === false ? 0 : 1; inkMat.uniforms.toneOn.value = opt.tone ? 1 : 0; inkMat.uniforms.exposure.value = opt.exposure ?? 1;
     quad.material = inkMat; renderer.setRenderTarget(inkRT); renderer.render(fsScene, fsCam);
-    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0; u.fgChar.value = opt.fgChar || 0;
+    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0; u.fgChar.value = opt.fgChar || 0; u.gam.value = opt.gamma || 1;
     if (!u._base) u._base = { tintH: u.tintH.value.clone(), sat: u.sat.value.clone() };   // 13/12 étalonnage propre à un lieu (recette commune) : décalage de teinte / saturation
     u.tintH.value.copy(u._base.tintH); u.sat.value.copy(u._base.sat);
     if (opt.grade) { if (opt.grade.tintH) u.tintH.value.add(new THREE.Vector3(...opt.grade.tintH)); if (opt.grade.sat) u.sat.value.multiply(new THREE.Vector3(...opt.grade.sat)); }

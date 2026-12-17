@@ -754,6 +754,33 @@ function shotAt(t) {
   return shots[lo];
 }
 
+// 17/12 EXPOSITION AUTOMATIQUE (règle générale, tous les décors, même nouveaux) : la longue « talent » était bien plus sombre que TOI
+// (luminosité médiane 126/255 contre 193 ; ses images les plus claires sous les plus sombres de TOI). Pour chaque plan, on rend
+// l'image du milieu, on mesure la luminosité (luminance moyenne, comme le contrôle qc_lieu) et on corrige l'exposition du plan
+// (sh.exp) jusqu'à la cible TOI. Calculé UNE fois avant le rendu (auto_expo.js) et écrit dans le spec : toutes les machines
+// rendent la même chose. SPEC.lum_target pour changer la cible ; sh.exp déjà présent = gardé.
+function frameLum() {
+  const c = document.createElement('canvas'); c.width = 96; c.height = 54; const x = c.getContext('2d');
+  x.drawImage(renderer.domElement, 0, 0, 96, 54); const d = x.getImageData(0, 0, 96, 54).data; let s = 0;
+  for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+  return s / (d.length / 4) / 255;
+}
+window.autoExposure = function (t0 = 0, t1 = Infinity) {
+  const target = +(SPEC.lum_target ?? 0.62), out = [];   // TOI : luminance médiane 159/255 (qc_lieu, 1re minute de « toutes les langues »)
+  for (const sh of shots) {
+    if (sh.end <= t0 || sh.start >= t1 || sh.exp != null) continue;
+    if (sh.framing === 'insert' && sh.insert2d) { sh.exp = 1; sh.gam = 1; continue; }
+    const tm = (sh.start + sh.end) / 2; let e = 1, g = 1, L = 0;
+    // d'abord l'exposition (jusqu'à ×4), puis, seulement s'il manque encore un peu, la courbe des tons moyens (gamma ≥ 0,8 : en dessous l'image devient laiteuse)
+    for (let k = 0; k < 6; k++) { sh.exp = e; sh.gam = g; window.render(tm); L = frameLum(); if (!(L > 0.02)) break;
+      const r = target / L; if (Math.abs(r - 1) < 0.025) break;
+      if (r < 1 || e < 4) { const e2 = Math.min(4, Math.max(0.45, e * Math.pow(r, 1.7))); if (Math.abs(e2 - e) > 0.01) { e = e2; continue; } }
+      g = Math.min(1.25, Math.max(0.8, g * Math.log(target) / Math.log(Math.min(0.97, L)))); }
+    sh.exp = +e.toFixed(3); sh.gam = +g.toFixed(3); out.push([sh.start, sh.exp, sh.gam, +L.toFixed(3)]);
+  }
+  return out;
+};
+
 window.render = function (t) {
   const shot = shotAt(t);
   if (!built || built.shot !== shot) buildShot(shot);
@@ -951,7 +978,7 @@ window.render = function (t) {
     if (built.shot.focus_d) { focusD = built.shot.focus_d; fr = built.shot.dof || fr; }
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
-    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1), grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1), fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
+    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1) * (built.shot.exp ?? 1), gamma: built.shot.gam ?? 1, grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1), fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
   } else effect.render(scene, camera);
   let focusScreen = null; const headsBy = {};   // 14/12 tête de chaque perso à l'écran : la bulle vise CELUI QUI PARLE (bubble.who), pas le perso « focus »
   for (const c of built.chars) { if (!c.spec || !c.spec.role || c.pov) continue; let hp = headPos(c), tp = hp.clone().add(V(0, 0.4 * c.scale, 0));
