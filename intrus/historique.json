@@ -591,6 +591,22 @@
     "star",
     "rocket"
    ]
+  },
+  {
+   "ep": 39,
+   "date": "2026-12-17",
+   "slot": 11,
+   "seed": 39007,
+   "video_id": "CiKYPRnh3QU",
+   "title": "Spot The Odd Cupcake Out Before Time Runs Out! #39",
+   "theme": "",
+   "objects": [
+    "apple",
+    "clock",
+    "house",
+    "fish",
+    "cupcake"
+   ]
   }
  ]
 }
