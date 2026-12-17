@@ -791,7 +791,7 @@ POSE = {
     'shake': dict(arm=_arms(0, 0.18, 0, 1.25, 0.0, 0.25), leg=LEG0),
     'shake_l': dict(arm=_arms(1.25, 0.0, 0.25, 0, 0.18, 0), leg=LEG0),
     'cross': dict(arm=_arms(1.3, 0.0, 1.05, 1.35, 0.0, 1.05), leg=LEG0),
-    'phone': dict(arm=_arms(0, 0.18, 0, 1.95, 0.55, 0.0), leg=LEG0),
+    'phone': dict(arm=_arms(0, 0.18, 0, 2.2, 0.8, 0.0), leg=LEG0),
     'ears': dict(arm=_arms(0.2, 2.6, 0, 0.2, 2.6, 0), leg=LEG0),
     'wave': dict(arm=_arms(0, 0.18, 0, 0, 2.5, 0), leg=LEG0),
     'hips': dict(arm=_arms(-0.1, 0.6, 0.4, -0.1, 0.6, 0.4), leg=LEG0),
@@ -937,6 +937,7 @@ mouth_tl(gus, [(0, 'o'), (4.4, 'oo'), (5.0, 'o'), (5.4, 'oo'), (6.4, 'o'), (6.8,
 
 # --- héros : entre par la droite, demande, serre la main, s'assoit et joue
 place(hero, 1, 4.5, -5.0, 0)
+head(hero, 1, 0.0, 0.0); head(hero, F(12.2), 0.0, 0.0)
 walk(hero, 5.0, 6.7, (3.0, -3.4), HERO_STAND)
 place(hero, F(6.75), *HERO_STAND, H2G); pose(hero, F(6.75), 'stand')
 pose(hero, F(7.3), 'shake'); pose(hero, F(11.6), 'shake')
@@ -961,7 +962,7 @@ mouth_tl(bastien, [(0, 'smile')] + talking(16.1, 17.32, 'talk', 'grin'))
 
 # --- figurants : passants dans le hall au début, puis 3, puis 40 autour du piano
 CENTER = (0.0, -1.3)
-_TAKEN = [(0.0, -0.58), (-1.05, -0.85), (-1.05, -1.4), HERO_STAND, (1.85, -2.5), (-1.6, -2.6), (-0.6, -3.2), (0.9, -3.4)]
+_TAKEN = [(-2.3, -2.4), (-0.6, -3.5), (0.0, -0.58), (-1.05, -0.85), (-1.05, -1.4), (-0.9, -2.6), (-0.8, -2.05), (-1.3, -2.2), (-0.5, -2.6), (-1.4, -2.9), (-0.4, -3.1), (-1.0, -3.3), HERO_STAND, (1.85, -2.5), (-1.6, -2.6), (-0.6, -3.2), (0.9, -3.4)]
 _rng = random.Random(11)
 def ring_pos(i, n, r0, r1, a0=-1.75, a1=1.75):
     """Place libre dans un demi-cercle irrégulier devant le piano (au moins 0,62 m entre deux personnes)."""
@@ -981,7 +982,7 @@ for i, e in enumerate(extras):
     if i < 3:
         # les 3 premiers voyageurs s'arrêtent à 17,6 s
         start = 13.4 + i * 0.4
-        tgt = [(-1.6, -2.6), (-0.6, -3.2), (0.9, -3.4)][i]
+        tgt = [(-2.3, -2.4), (-0.6, -3.5), (0.9, -3.4)][i]
         place(e, 1, -8 + i, -9 - i, 0)
         walk(e, start, 18.6 + i * 0.2, (-6.5 + i * 1.5, -8.5 - i), tgt)
         place(e, F(18.7 + i * 0.2), *tgt, face_to(*tgt, 0, -0.4)); pose(e, F(18.7 + i * 0.2), 'stand')
@@ -1016,7 +1017,7 @@ tg = ring_pos(5, 44, 1.9, 4.6); place(gag, F(19.5), *tg, face_to(*tg, 0, -0.4))
 mouth_tl(gag, [(0, 'flat'), (5.9, 'frown'), (7.0, 'flat'), (19.5, 'grin')])
 
 # --- le train part vide à 22,0 s (après « Troisième : le train pour Lyon part vide »)
-key_loc(train, F(21.6), (0, 0, 0)); key_loc(train, F(22.2), (0, 0, 0)); key_loc(train, F(27.3), (0, 26, 0))
+key_loc(train, F(21.6), (0, 0, 0)); key_loc(train, F(21.9), (0, 0, 0)); key_loc(train, F(26.0), (0, 45, 0))
 for fc in _fcurves(train):
     for kp in fc.keyframe_points:
         kp.interpolation = 'BEZIER'; kp.easing = 'EASE_IN'
@@ -1027,7 +1028,7 @@ show_timeline({'a': board, 'b': board_b}, [(0, 'a'), (22.4, 'b')])
 # --- éclat doré de la copie du talent (poignée de main, 10,4 - 11,6 s)
 glow_m = mat_basic('copie', (1, 0.85, 0.3, 1), emit=(1.0, 0.8, 0.25, 1), emit_str=5.0, alpha=0.9)
 ring = torus('eclat', 0.12, 0.012, (-0.1, -1.08, 0.72), glow_m); ring.rotation_euler = (math.pi / 2, 0, 0.8)
-for t, s_ in [(10.35, 0.01), (10.5, 0.6), (11.0, 1.4), (11.55, 2.6), (11.62, 0.01)]:
+for t, s_ in [(10.35, 0.01), (10.5, 0.6), (11.0, 1.1), (11.55, 1.6), (11.62, 0.01)]:
     ring.scale = (s_,) * 3; ring.keyframe_insert('scale', frame=F(t))
 bpy.ops.object.light_add(type='POINT', location=(-0.1, -1.25, 0.85)); gl = bpy.context.active_object
 gl.data.color = (1.0, 0.8, 0.3)
@@ -1094,8 +1095,8 @@ mid = ((SEAT[0] + HERO_STAND[0]) / 2, (SEAT[1] + HERO_STAND[1]) / 2)
 d_ = Vector((HERO_STAND[0] - SEAT[0], HERO_STAND[1] - SEAT[1], 0)).normalized(); perp = Vector((-d_.y, d_.x, 0))
 if perp.y > 0:
     perp = -perp
-shot(6.8, 8.4, (mid[0] + perp.x * 2.6, mid[1] + perp.y * 2.6, 1.35), (mid[0] + perp.x * 2.4, mid[1] + perp.y * 2.4, 1.33),
-     (mid[0], mid[1], 1.05), lens=30)
+c0, _ = ff(HERO_ST_H, H2G, 32, 2.5, dz=0.1); c1, _ = ff(HERO_ST_H, H2G, 28, 2.25, dz=0.08)
+shot(6.8, 8.4, c0, c1, (mid[0] + 0.1, mid[1], 1.1), lens=30)
 # 7  Gus debout : « Tant que tu ne me demandes pas d'argent, petit. » (amorce du héros)
 c0, l0 = ff(GUS_ST_H, G2H, 58, 2.7); c1, _ = ff(GUS_ST_H, G2H, 55, 2.45)
 shot(8.4, 10.4, c0, c1, l0, lens=32)
