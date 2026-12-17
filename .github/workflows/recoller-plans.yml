@@ -26,5 +26,5 @@ jobs:
           print(c['source'], c['out'], ' '.join('%d:%d:%s' % tuple(p) for p in c['patches']))")
           gh release download rendus-3d -p "$SRC" -O src.mp4
           python3 scripts/recoller_plans.py src.mp4 "$OUT" $ARGS
-          ffprobe -v error -show_entries format=duration -of csv=p=0 src.mp4 "$OUT"
+          for f in src.mp4 "$OUT"; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"; done
           gh release upload rendus-3d "$OUT" --clobber
