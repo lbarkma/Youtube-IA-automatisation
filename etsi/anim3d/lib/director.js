@@ -765,18 +765,46 @@ function frameLum() {
   for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
   return s / (d.length / 4) / 255;
 }
+// 17/12 PLANS VIDES : 20 % des images de « talent » étaient plus vides que TOI (mur nu, plafond derrière la tête). Part des cases
+// 6×6 px (image 192×108) presque unies, comme le critère « empty » de qc_lieu (TOI : 90 % des images sous 0,53).
+function frameEmpty() {
+  const W = 192, H = 108, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.drawImage(renderer.domElement, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data; let n = 0, e = 0;
+  for (let cy = 0; cy < H; cy += 6) for (let cx = 0; cx < W; cx += 6) { let s = 0, s2 = 0;
+    for (let y = cy; y < cy + 6; y++) for (let xx = cx; xx < cx + 6; xx++) { const i = (y * W + xx) * 4, l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; s += l; s2 += l * l; }
+    const m = s / 36; n++; if (Math.sqrt(Math.max(0, s2 / 36 - m * m)) < 4) e++; }
+  return e / n;
+}
+// Plan serré trop vide : on tourne la caméra autour de la tête du sujet (±20°, ±40°) et on garde l'angle qui montre le plus de décor,
+// seulement s'il ne déclenche aucun DEFAUT du moteur (tête coupée, visage caché…). Écrit dans sh.cam_pos : même résultat partout.
+function fillShot(sh, tm) {
+  if (!['medium', 'closeup'].includes(sh.framing) || !sh.cam_pos || sh.no_refill) return;
+  window.render(tm); if (!built.focus) return; const E0 = frameEmpty(); if (E0 < 0.45) return;
+  const h = headPos(built.focus), orig = sh.cam_pos.slice(); let best = null;
+  const warn = console.warn; let bad = 0; console.warn = (...a) => { if (String(a[0]).startsWith('DEFAUT')) bad++; };
+  try {
+    for (const deg of [20, -20, 40, -40]) { const a = deg * Math.PI / 180, dx = orig[0] - h.x, dz = orig[2] - h.z;
+      sh.cam_pos = [+(h.x + dx * Math.cos(a) + dz * Math.sin(a)).toFixed(3), orig[1], +(h.z - dx * Math.sin(a) + dz * Math.cos(a)).toFixed(3)];
+      bad = 0; buildShot(sh); window.render(tm); const E = frameEmpty();
+      if (!bad && (!best || E < best[0])) best = [E, sh.cam_pos]; }
+  } finally { console.warn = warn; }
+  if (best && best[0] < E0 - 0.08) { sh.cam_pos = best[1]; sh.refill = [+E0.toFixed(2), +best[0].toFixed(2)]; } else sh.cam_pos = orig;
+  buildShot(sh);
+}
+
 window.autoExposure = function (t0 = 0, t1 = Infinity) {
   const target = +(SPEC.lum_target ?? 0.70), out = [];   // mesuré sur la 3D seule ; 0,70 donne une image finale (bulles, étiquettes) à ~155/255 = TOI (médiane 159)
   for (const sh of shots) {
     if (sh.end <= t0 || sh.start >= t1 || sh.exp != null) continue;
     if (sh.framing === 'insert' && sh.insert2d) { sh.exp = 1; sh.gam = 1; continue; }
     const tm = (sh.start + sh.end) / 2; let e = 1, g = 1, L = 0;
+    if (SPEC.refill !== false) fillShot(sh, tm);
     // d'abord l'exposition (jusqu'à ×4), puis, seulement s'il manque encore un peu, la courbe des tons moyens (gamma ≥ 0,8 : en dessous l'image devient laiteuse)
     for (let k = 0; k < 6; k++) { sh.exp = e; sh.gam = g; window.render(tm); L = frameLum(); if (!(L > 0.02)) break;
       const r = target / L; if (Math.abs(r - 1) < 0.025) break;
       if (r < 1 || e < 4) { const e2 = Math.min(4, Math.max(0.45, e * Math.pow(r, 1.7))); if (Math.abs(e2 - e) > 0.01) { e = e2; continue; } }
       g = Math.min(1.25, Math.max(0.8, g * Math.log(target) / Math.log(Math.min(0.97, L)))); }
-    sh.exp = +e.toFixed(3); sh.gam = +g.toFixed(3); out.push([sh.start, sh.exp, sh.gam, +L.toFixed(3)]);
+    sh.exp = +e.toFixed(3); sh.gam = +g.toFixed(3); out.push([sh.start, sh.exp, sh.gam, +L.toFixed(3), sh.refill || null]);
   }
   return out;
 };
