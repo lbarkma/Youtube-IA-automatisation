@@ -1128,8 +1128,8 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     ctx = cairo.Context(s)
     c0 = th["color"]
     ctx.set_source_rgb(*[min(1, v * 0.8 + 0.08) for v in c0]); ctx.paint()
-    rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2 - 120, 70,
-         76 * min(1.0, 18 / len("FIND THE ODD " + word)), outline=14)
+    rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2, 70,
+         84 * min(1.0, 20 / len("FIND THE ODD " + word)), outline=14)
     rrect(ctx, 30, 140, Wt - 60, Ht - 165, 30); ctx.set_source_rgb(1, 1, 1); ctx.fill()
     cols, rows = 8, 3
     cs = min((Wt - 100) / cols, (Ht - 200) / rows)
@@ -1139,14 +1139,7 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
         for c in range(cols):
             name, mut = spots.get((c, r), (normal, None))
             put(ctx, name, x0 + (c + 0.5) * cs, y0 + (r + 0.5) * cs, cs * 0.92, mut)
-    # 14/12 : intrus facile entouré en rouge + « 99% FAIL » (l'autre intrus reste à trouver)
-    ctx.arc(x0 + 1.5 * cs, y0 + 2.5 * cs, cs * 0.56, 0, 2 * math.pi)
-    ctx.set_source_rgb(0.95, 0.1, 0.15); ctx.set_line_width(10); ctx.stroke()
-    ctx.save(); ctx.translate(Wt - 160, 78); ctx.rotate(0.08)
-    rrect(ctx, -135, -46, 270, 92, 24); ctx.set_source_rgb(0.95, 0.12, 0.18); ctx.fill_preserve()
-    ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(7); ctx.stroke()
-    text(ctx, "99% FAIL", 0, 0, 52, (1, 1, 1), outline=8)
-    ctx.restore()
+    # 17/12 : retour à la miniature des gagnants (bandeau + grille, aucun intrus montré, pas de « 99% FAIL »)
     s.write_to_png(str(out))
     return out
 
