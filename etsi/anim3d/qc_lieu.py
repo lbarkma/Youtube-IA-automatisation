@@ -55,13 +55,15 @@ def ref_stats(ref: Path, work: Path) -> dict:
     cache = work / "ref_stats.json"
     if cache.exists():
         return json.loads(cache.read_text())
+    if not ref.exists():   # 17/12 : mesures de TOI gardées dans le dépôt (1re minute de « toutes les langues »), plus besoin des images
+        return json.loads((HERE / "calibrage/toi_ref_stats.json").read_text())
     imgs = []
     if ref.is_file():
         fd = work / "ref_frames"; fd.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(ref), "-vf", "fps=1,scale=960:540", str(fd / "r_%03d.png")], check=True)
         imgs = sorted(fd.glob("*.png"))
     else:
-        imgs = sorted(ref.glob("*.png"))
+        imgs = sorted(ref.glob("*.png")) + sorted(ref.glob("*.jpg"))
     ms = [measure(Image.open(p)) for p in imgs]
     out = {}
     for k in ms[0]:

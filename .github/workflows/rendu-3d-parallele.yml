@@ -195,6 +195,8 @@ jobs:
           echo "images $A -> $B"
           mkdir -p out
           K="${{ matrix.k }}"; F="part$(printf %03d ${K%%.*})"; [ "$K" != "${K%%.*}" ] && F="$F.${K#*.}"
+          # 17/12 exposition automatique des plans de ce morceau (cible TOI), même résultat sur toutes les machines
+          if [ "$A" -lt "$B" ]; then node etsi/anim3d/auto_expo.js "${{ needs.plan.outputs.spec }}" 480 $(python3 -c "print($A/30, $B/30)"); fi
           if [ "$A" -lt "$B" ]; then node etsi/anim3d/render3d.js "${{ needs.plan.outputs.spec }}" "out/$F.mp4" 30 4 $A $B; fi
       - uses: actions/upload-artifact@v4
         with:
