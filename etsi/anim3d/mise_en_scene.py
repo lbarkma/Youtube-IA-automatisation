@@ -614,6 +614,24 @@ class Stage:
         return {"cam_pos": [round(cx, 3), round(hy + (0.25 if framing == "wide" else 0.04), 3), round(cz, 3)], "cam_look": [x, round(ly, 3), z], **({"cam_head": round(hy, 3)} if framing in ("medium", "closeup", "extreme") else {}),
                 "cam_fov": {"medium": 42, "closeup": 36, "extreme": 30, "wide": 48}.get(framing, 42), "near_cull": 0.8}
 
+    def duo_cam(self, a, b):
+        """18/12 plan à deux serré (TOI) : caméra sur la perpendiculaire de la ligne a-b, du côté le plus dégagé, assez près pour que
+        les deux têtes remplissent l'image ; visée entre les deux têtes."""
+        (ax, az), (bx, bz) = self.pos[a][:2], self.pos[b][:2]
+        mx, mz = (ax + bx) / 2, (az + bz) / 2; L = _d((ax, az), (bx, bz)) or 1
+        px, pz = -(bz - az) / L, (bx - ax) / L
+        tall = max(self.tall(a), self.tall(b)); dd = max(1.75 * L, 1.6) * (1 + 0.5 * (tall - 1))   # les deux têtes à moins de 0,45 du centre (sinon le moteur écarte celle du bord)
+        bd = self.G.get("bounds")
+        def room(sg):
+            cx, cz = mx + sg * px * dd, mz + sg * pz * dd
+            if bd: cx, cz = min(max(cx, bd[0]), bd[1]), min(max(cz, bd[2]), bd[3])
+            return _d((cx, cz), (mx, mz)) + (0.4 if sg * pz > 0 else 0)   # à place égale : du côté de la caméra par défaut (+z)
+        sg = 1 if room(1) >= room(-1) else -1
+        cx, cz = mx + sg * px * dd, mz + sg * pz * dd
+        if bd: cx, cz = min(max(cx, bd[0]), bd[1]), min(max(cz, bd[2]), bd[3])
+        hy = 1.45 * (1 + 0.45 * (tall - 1)); ly = max(hy - 0.12, 1.85 * tall + 0.18 - 0.8 * 0.404 * _d((cx, cz), (mx, mz)))   # haut du plus grand crâne dans l'image
+        return {"cam_pos": [round(cx, 3), round(hy + 0.05, 3), round(cz, 3)], "cam_look": [round(mx, 3), round(ly, 3), round(mz, 3)], "cam_fov": 44, "near_cull": 0.8, "duo": True}
+
     def kid(self, role):
         return bool(((self.spec.get("roles") or {}).get(role) or {}).get("kid"))
 
@@ -935,6 +953,10 @@ class Stage:
                 if self.seated.get(who) and fr != "extreme":
                     kind = ["group", "three_left", "desk", "group", "profile"][self.n_tight % 5]
                     self.add(s0, s1, fr, [sp], focus=0, camera="static" if kind in ("desk", "profile") else None, **self.seat_cam(who, kind))
+                elif fr == "closeup" and to_role in self.pos and not self.seated.get(who) and not self.seated.get(to_role) and 0.5 < _d(self.pos[who], self.pos[to_role]) < 1.35 and self.n_tight % 4 == 1 and (self.spec or {}).get("duo", True) is not False:
+                    # 18/12 TOI (« comme TOI », Bryan) : un gros plan sur deux devient un PLAN À DEUX serré : celui qui parle ET celui qui écoute,
+                    # caméra sur le côté de leur ligne, les deux têtes remplissent l'image (au lieu d'une tête devant un mur nu)
+                    self.add(s0, s1, "medium", [sp, self.char(to_role, "idle", REACT_TO.get(expr or "", None) or "neutral", face_to=who)], focus=0, camera="dolly", **self.duo_cam(who, to_role))
                 elif not self.seated.get(who) and self.tall(who) > 1.05 and self.n_tight % 3 == 2 and fr != "extreme":   # adulte : contre-plongée de temps en temps
                     self.add(s0, s1, "medium", [sp], focus=0, camera="static", **self.seat_cam(who, "low", to_role))
                 else:
