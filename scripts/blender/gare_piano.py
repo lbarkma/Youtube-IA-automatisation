@@ -791,7 +791,7 @@ POSE = {
     'shake': dict(arm=_arms(0, 0.18, 0, 1.25, 0.0, 0.25), leg=LEG0),
     'shake_l': dict(arm=_arms(1.25, 0.0, 0.25, 0, 0.18, 0), leg=LEG0),
     'cross': dict(arm=_arms(1.3, 0.0, 1.05, 1.35, 0.0, 1.05), leg=LEG0),
-    'phone': dict(arm=_arms(0, 0.18, 0, 2.2, 0.8, 0.0), leg=LEG0),
+    'phone': dict(arm=_arms(0, 0.18, 0, 2.0, 0.0, -0.6), leg=LEG0),
     'ears': dict(arm=_arms(0.2, 2.6, 0, 0.2, 2.6, 0), leg=LEG0),
     'wave': dict(arm=_arms(0, 0.18, 0, 0, 2.5, 0), leg=LEG0),
     'hips': dict(arm=_arms(-0.1, 0.6, 0.4, -0.1, 0.6, 0.4), leg=LEG0),
@@ -1126,6 +1126,19 @@ GUS_SD_H = (GUS_SIDE[0], GUS_SIDE[1], hz(gus))
 c0, l0 = ff(GUS_SD_H, G2P, -22, 2.3, look_dz=-0.15); c1, _ = ff(GUS_SD_H, G2P, -18, 1.9)
 shot(24.2, DUR + 0.1, c0, c1, l0, lens=32)
 sc.camera = SHOTS[0][2]
+
+# règle générale : aucun figurant à moins de 2 m de la caméra (il boucherait le plan) ; on l'écarte le temps du plan
+for t0, t1, cam in SHOTS:
+    if t0 < 19.5:
+        continue        # avant 19,5 s les figurants marchent : on ne touche pas à leurs clés
+    sc.frame_set(F((t0 + t1) / 2))
+    cp = cam.matrix_world.translation.copy()
+    for e in extras:
+        p_ = e['root'].matrix_world.translation.copy()
+        if math.hypot(p_.x - cp.x, p_.y - cp.y) < 2.0:
+            print('[gare] figurant écarté', e['root'].name, 'plan', t0)
+            key_loc(e['root'], F(t0) - 1, tuple(p_)); key_loc(e['root'], F(t1), tuple(p_))
+            key_loc(e['root'], F(t0), (9.2, -21.0, 0)); key_loc(e['root'], F(t1) - 1, (9.2, -21.0, 0))
 
 with open(os.path.join(A.out, 'plans.json'), 'w') as fh:
     json.dump([[a, b] for a, b, _ in SHOTS], fh)
