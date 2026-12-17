@@ -59,14 +59,16 @@ SHOTS = {
            "notes bursting out of the piano",
     "s08": "Medium shot of the HERO sitting at the piano, eyes closed, mouth wide open singing off-key with crooked music notes, "
            "exactly like GUS, while GUS stands behind him with eyes popping out and jaw dropped, sweat drops",
-    "s09": "Medium close-up of BASTIEN excited, holding his smartphone up horizontally to film, a red REC dot on the phone screen "
-           "showing the hero at the piano, big grin",
+    "s09": "Close-up of BASTIEN alone in the frame, excited big grin, holding his smartphone up horizontally to film, the phone "
+           "screen shows a red REC dot and the HERO playing the piano (on the screen the hero's white round head has his eyes and a "
+           "smile). The HERO himself is NOT in the frame, only on the phone screen",
     "s10": "Shot of three travelers (a businessman, a student with a backpack, a grandmother with a suitcase) stopping dead in "
            "the station hall and turning towards the piano, amazed faces",
     "s11": "Wide shot of a big crowd of about forty travelers gathered in a circle around the piano where the HERO plays, many "
            "filming with phones, golden music notes in the air, BASTIEN filming in the front",
-    "s12": "Shot of a train leaving the platform completely EMPTY, empty windows, a puzzled conductor on the platform looking at "
-           "the empty train, a station sign reading LYON, in the background the crowd gathered around the piano",
+    "s12": "Shot of a train leaving the platform completely EMPTY, empty windows, a puzzled conductor on the platform scratching "
+           "his head, a station sign reading LYON. Far in the background, small, a big crowd gathered around the black upright "
+           "piano. The HERO, GUS and BASTIEN are NOT in this shot",
     "s13": "Medium shot of GUS standing with arms crossed, sulking, jealous and annoyed face, while behind him (slightly blurred) "
            "the HERO keeps playing the piano for the crowd",
 }
@@ -132,6 +134,10 @@ def images() -> None:
     thumb = OUT / "miniature.png"
     thumb.write_bytes(requests.get(THUMB, timeout=180).content)
     sheet = OUT / "planche_persos.png"
+    if not sheet.exists():
+        r = requests.get(THUMB.replace("talent_piano_google_0", "iatest_planche_persos"), timeout=180)
+        if r.ok:
+            sheet.write_bytes(r.content)
     if not sheet.exists():
         gen_image("planche_persos", f"{SHEET}. {STYLE.replace('Cinematic 16:9 film still, ', '')}", [data_uri(thumb)], report)
     refs = [data_uri(thumb)] + ([data_uri(sheet)] if sheet.exists() else [])
