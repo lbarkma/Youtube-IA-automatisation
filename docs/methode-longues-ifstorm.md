@@ -193,3 +193,23 @@ Elle corrige trois points de cette méthode.
 3. **Relancer toutes les 30-45 s** : une nouvelle question, un danger ou un gag qui monte (les plans changent déjà toutes les ~2 s).
 4. **8-10 min** tant que la rétention reste sous 30 % (pas 15 min).
 5. Concepts déjà prouvés en Short en priorité (« Et si tu entendais X penser » : PROF 31 k, CRUSH 24 k), en longue avec plusieurs personnages.
+
+## 14. Leçons de la longue « talent » (stats du 17/12, 6 h après la sortie)
+
+320 vues, 5,8 k impressions, CTR 3,7 %, durée moyenne 1:57 (21 %), 0 abonné, 93 % via suggestions, puis 3 vues/h.
+Même mur que « âge » (1:58) : **les gens partent avant 2:00, à chaque fois**. Ce n'est donc ni le concept ni l'image.
+
+Où ça casse, script en main (~3,4 mots/s) :
+- 0:00-1:19 : une seule scène calme dans la crêperie. La règle est EXPLIQUÉE par Mamie (3 secondes, 24 h, un seul à
+  la fois, les manies, la 2e bague, la lettre de loyer), le pouvoir n'est montré qu'avec un petit gag (le facteur).
+- 1:19-2:03 : enfin le moment fort (six poêles en l'air, « SERVICE ! »). Il arrive juste quand le spectateur moyen part.
+- TOI au même moment : 0:00-0:08 pouvoir déjà au maximum, 0:08-0:30 mini-scène avec chute, puis « Revenons à ce matin »
+  et la règle montrée en action ; à 1:30 la question au public ; nouveau lieu toutes les ~50 s.
+
+Règles (vérifiées par `coherence.controle_retention` + la relecture « RYTHME » de `coherence.controle`, avant les voix) :
+1. Scène 0 `"cold_open": true`, 25 s max : le pouvoir au maximum + sa conséquence (le moment le plus fort de l'histoire).
+2. Scène 1 commence par le retour en arrière (« 3 jours plus tôt. », « Revenons à ce matin. »).
+3. Dans les 2:30 premières, aucune scène de plus de 45 s : nouveau lieu ou nouvel événement toutes les 30-45 s.
+4. Jamais plus de 2 répliques d'explication de règle d'affilée : la règle se découvre en action (le héros la subit).
+5. Entre 1:30 et 2:00 : nouvelle menace qui redit l'enjeu (« 15 000 € avant le 31 », plus proche, plus grave).
+6. Appel à s'abonner juste après le 1er gros retournement, pas à la fin.
