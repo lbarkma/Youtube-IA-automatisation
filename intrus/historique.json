@@ -607,6 +607,22 @@
     "fish",
     "cupcake"
    ]
+  },
+  {
+   "ep": 40,
+   "date": "2026-12-17",
+   "slot": 17,
+   "seed": 40007,
+   "video_id": "gcp3zy4swjY",
+   "title": "Which Rocket Is Different? Level 5 Is Insane #40",
+   "theme": "",
+   "objects": [
+    "rocket",
+    "umbrella",
+    "mushroom",
+    "star",
+    "cat"
+   ]
   }
  ]
 }
