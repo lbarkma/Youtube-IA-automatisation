@@ -1126,8 +1126,11 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     Wt, Ht = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, Wt, Ht)
     ctx = cairo.Context(s)
-    c0 = th["color"]
-    ctx.set_source_rgb(*[min(1, v * 0.8 + 0.08) for v in c0]); ctx.paint()
+    # 17/12 : fond différent à chaque longue (sinon 2 éditions du même thème se ressemblent en suggestion)
+    import colorsys
+    h, l, sat = colorsys.rgb_to_hls(*th["color"])
+    h = (h + 0.11 * (themes_longue.round_of(seed) - 1)) % 1
+    ctx.set_source_rgb(*colorsys.hls_to_rgb(h, min(0.55, max(0.38, l)), max(0.6, sat))); ctx.paint()
     rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2, 70,
          84 * min(1.0, 20 / len("FIND THE ODD " + word)), outline=14)
     rrect(ctx, 30, 140, Wt - 60, Ht - 165, 30); ctx.set_source_rgb(1, 1, 1); ctx.fill()

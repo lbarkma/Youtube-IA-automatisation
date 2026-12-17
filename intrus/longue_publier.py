@@ -26,7 +26,7 @@ TAGS = ["find the odd one out", "odd one out", "find the odd emoji out", "emoji 
         "easy medium hard impossible", "find the difference", "spot the difference",
         "eye test", "brain test", "puzzle", "quiz", "odd hunt", "shell game", "memory game"]
 # 14/12 Bryan : une longue PAR JOUR, nouvelle édition (thème) à chaque fois (--auto, cron du workflow).
-PUBLISH_PARIS_HOUR = 16  # sortie 16 h Paris (créneau de la 1re longue)
+PUBLISH_PARIS_HOUR, PUBLISH_PARIS_MIN = 19, 30  # 17/12 : sortie 19h30 Paris (Animals, sortie le soir, démarre mieux)
 
 
 def edition(seed: int) -> tuple[str, str]:
@@ -47,7 +47,7 @@ def auto_slot(hist: dict) -> tuple[int | None, str]:
     if any(v.get("day", v.get("date")) == today for v in hist["videos"]):
         return None, ""
     seed = max((v["seed"] for v in hist["videos"]), default=0) + 1
-    at = now.replace(hour=PUBLISH_PARIS_HOUR, minute=0, second=0, microsecond=0)
+    at = now.replace(hour=PUBLISH_PARIS_HOUR, minute=PUBLISH_PARIS_MIN, second=0, microsecond=0)
     if at - now < dt.timedelta(minutes=45):
         return seed, ""
     return seed, at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
