@@ -766,7 +766,7 @@ function frameLum() {
   return s / (d.length / 4) / 255;
 }
 window.autoExposure = function (t0 = 0, t1 = Infinity) {
-  const target = +(SPEC.lum_target ?? 0.62), out = [];   // TOI : luminance médiane 159/255 (qc_lieu, 1re minute de « toutes les langues »)
+  const target = +(SPEC.lum_target ?? 0.70), out = [];   // mesuré sur la 3D seule ; 0,70 donne une image finale (bulles, étiquettes) à ~155/255 = TOI (médiane 159)
   for (const sh of shots) {
     if (sh.end <= t0 || sh.start >= t1 || sh.exp != null) continue;
     if (sh.framing === 'insert' && sh.insert2d) { sh.exp = 1; sh.gam = 1; continue; }
@@ -978,7 +978,7 @@ window.render = function (t) {
     if (built.shot.focus_d) { focusD = built.shot.focus_d; fr = built.shot.dof || fr; }
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
-    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1) * (built.shot.exp ?? 1), gamma: built.shot.gam ?? 1, grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 : 1), fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
+    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1) * (built.shot.exp ?? 1), gamma: built.shot.gam ?? 1, grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 * +(SPEC.dof_mul ?? 0.25) : 1),   /* 17/12 netteté de TOI : talent avait 2 images sur 3 plus floues que TOI (qc_lieu « sharp ») */ fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
   } else effect.render(scene, camera);
   let focusScreen = null; const headsBy = {};   // 14/12 tête de chaque perso à l'écran : la bulle vise CELUI QUI PARLE (bubble.who), pas le perso « focus »
   for (const c of built.chars) { if (!c.spec || !c.spec.role || c.pov) continue; let hp = headPos(c), tp = hp.clone().add(V(0, 0.4 * c.scale, 0));
