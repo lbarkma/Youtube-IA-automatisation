@@ -10,6 +10,9 @@ on:
     - cron: "47 13 * * *"
   workflow_dispatch:
     inputs:
+      retitle:
+        description: "Remettre titre, description et miniature des longues déjà publiées"
+        default: "false"
       auto:
         description: "Longue du jour (édition suivante, sortie 16 h Paris) : lancé par intrus-relais.yml"
         default: "false"
@@ -58,6 +61,9 @@ jobs:
             echo "at=$(jq -r '.publish_at // ""' $f)" >> "$GITHUB_OUTPUT"
             echo "replace=$(jq -r '.replace // ""' $f)" >> "$GITHUB_OUTPUT"
             echo "auto=$(jq -r 'if .auto == true then "true" else "false" end' $f)" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.retitle }}" = "true" ]; then
+            echo "retitle=true" >> "$GITHUB_OUTPUT"
+            echo "dry=false" >> "$GITHUB_OUTPUT"
           elif [ "${{ inputs.auto }}" = "true" ]; then
             echo "auto=true" >> "$GITHUB_OUTPUT"
             echo "dry=false" >> "$GITHUB_OUTPUT"
@@ -75,6 +81,7 @@ jobs:
         run: |
           args="--seed ${{ steps.p.outputs.seed || 1 }}"
           [ "${{ steps.p.outputs.auto }}" = "true" ] && args="--auto"
+          [ "${{ steps.p.outputs.retitle }}" = "true" ] && args="--retitle"
           [ "${{ steps.p.outputs.dry }}" = "true" ] && args="$args --dry-run"
           [ -n "${{ steps.p.outputs.at }}" ] && args="$args --publish-at ${{ steps.p.outputs.at }}"
           [ -n "${{ steps.p.outputs.replace }}" ] && args="$args --replace ${{ steps.p.outputs.replace }}"

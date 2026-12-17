@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import random
 import os
 import subprocess
 import time
@@ -60,8 +61,20 @@ def fmt(t: float) -> str:
 def metadata(seed: int, segs) -> tuple[str, str]:
     ed, icon = edition(seed)
     n = max(s.data["n"] for s in segs if s.kind == "level")
-    # 14/12 point stats : titre « défi » (comme nos Shorts qui marchent ; pas « Only 1% », qui a coulé 3 Shorts)
-    title = f"Can You Reach Level {n}? {icon} Find the ODD One Out | {ed} Edition | Easy to Impossible"
+    # 17/12 : le titre « défi » (« Can You Reach Level N? », 15-16/12) a coupé les longues des suggestions (96 % des vues) :
+    # Christmas #2 162 vues/25 h contre 881 pour Christmas. Les gagnants (Alien Quiz 50 k, 926 k) s'appellent tous
+    # « Find the ODD One Out - Christmas Edition 🎄 <3-4 objets> & More | 50 Levels » → on reprend EXACTEMENT ce moule.
+    name = themes_longue.for_seed(seed)["name"]
+    stars = []
+    for sg in segs:
+        if sg.kind == "level":
+            w = longue.ename(sg.data["normal"]).title()
+            if w not in stars:
+                stars.append(w)
+    pick = random.Random(seed).sample(stars[:12], min(3, len(stars)))
+    title = f"Find the ODD One Out - {name} Edition {icon} {', '.join(pick)} & More | {n} Levels"
+    if len(title) > 100:
+        title = f"Find the ODD One Out - {name} Edition {icon} | {n} Levels | Easy to Impossible"
     chaps = "\n".join(f"{fmt(t)} {c}" for t, c in longue.chapters(segs))
     desc = (f"Can you find the odd one out? {icon} In every grid, ONE emoji is different. Spot it before the timer runs out!\n"
             f"{n} {themes_longue.for_seed(seed)['name'].lower()} levels from Easy to Impossible, with mini-games in between: shell game, memory, "
@@ -152,10 +165,31 @@ def main() -> int:
     ap.add_argument("--publish-at", default="")
     ap.add_argument("--out", type=Path, default=Path("out/longue"))
     ap.add_argument("--auto", action="store_true", help="longue du jour : graine suivante, sortie 16 h Paris")
+    ap.add_argument("--retitle", action="store_true", help="remet titre, description et miniature des longues publiées")
     ap.add_argument("--replace", default="", help="id d'une mise en ligne ratée à supprimer puis refaire")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     hist = json.loads(HISTORY.read_text()) if HISTORY.exists() else {"videos": []}
+    if a.retitle:
+        from googleapiclient.http import MediaFileUpload
+        yt = yt_client()
+        for v in hist["videos"]:
+            if v["seed"] < 3:
+                continue  # Winter et Christmas ont déjà l'ancien titre qui marche
+            segs = longue.build(v["seed"])
+            title, desc = metadata(v["seed"], segs)
+            it = yt.videos().list(part="snippet", id=v["video_id"]).execute()["items"][0]
+            sn = it["snippet"]
+            sn.update(title=title, description=desc)
+            yt.videos().update(part="snippet", body={"id": v["video_id"], "snippet": sn}).execute()
+            png = longue.thumbnail(a.out / f"miniature_{v['seed']}.png", v["seed"])
+            jpg = png.with_suffix(".jpg")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
+            yt.thumbnails().set(videoId=v["video_id"], media_body=MediaFileUpload(str(jpg), mimetype="image/jpeg")).execute()
+            v["title"] = title
+            summary(f"✏️ {v['video_id']} → {title}")
+        HISTORY.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n")
+        return 0
     if a.auto:
         seed, at = auto_slot(hist)
         if seed is None:
