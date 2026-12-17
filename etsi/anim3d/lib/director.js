@@ -779,16 +779,19 @@ function frameEmpty() {
 // seulement s'il ne déclenche aucun DEFAUT du moteur (tête coupée, visage caché…). Écrit dans sh.cam_pos : même résultat partout.
 function fillShot(sh, tm) {
   if (!['medium', 'closeup'].includes(sh.framing) || !sh.cam_pos || sh.no_refill) return;
-  window.render(tm); if (!built.focus) return; const E0 = frameEmpty(); if (E0 < 0.45) return;
+  window.render(tm); if (!built.focus) return; const E0 = frameEmpty(); if (E0 < 0.4) return;
   const h = headPos(built.focus), orig = sh.cam_pos.slice(); let best = null;
   const warn = console.warn; let bad = 0; console.warn = (...a) => { if (String(a[0]).startsWith('DEFAUT')) bad++; };
   try {
-    for (const deg of [20, -20, 40, -40]) { const a = deg * Math.PI / 180, dx = orig[0] - h.x, dz = orig[2] - h.z;
-      sh.cam_pos = [+(h.x + dx * Math.cos(a) + dz * Math.sin(a)).toFixed(3), orig[1], +(h.z - dx * Math.sin(a) + dz * Math.cos(a)).toFixed(3)];
+    // caméra plus basse (à hauteur des yeux du sujet) : moins de plafond nu en haut de l'image, plus de murs habillés
+    const lowY = +Math.max(h.y + 0.1, orig[1] - 0.45).toFixed(3);
+    for (const [deg, y] of [[0, lowY], [20, orig[1]], [-20, orig[1]], [20, lowY], [-20, lowY], [40, orig[1]], [-40, orig[1]]]) { const a = deg * Math.PI / 180, dx = orig[0] - h.x, dz = orig[2] - h.z;
+      if (y >= orig[1] - 0.01 && deg === 0) continue;
+      sh.cam_pos = [+(h.x + dx * Math.cos(a) + dz * Math.sin(a)).toFixed(3), y, +(h.z - dx * Math.sin(a) + dz * Math.cos(a)).toFixed(3)];
       bad = 0; buildShot(sh); window.render(tm); const E = frameEmpty();
       if (!bad && (!best || E < best[0])) best = [E, sh.cam_pos]; }
   } finally { console.warn = warn; }
-  if (best && best[0] < E0 - 0.08) { sh.cam_pos = best[1]; sh.refill = [+E0.toFixed(2), +best[0].toFixed(2)]; } else sh.cam_pos = orig;
+  if (best && best[0] < E0 - 0.06) { sh.cam_pos = best[1]; sh.refill = [+E0.toFixed(2), +best[0].toFixed(2)]; } else sh.cam_pos = orig;
   buildShot(sh);
 }
 
