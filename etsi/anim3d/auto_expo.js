@@ -24,7 +24,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
   const exp = await page.evaluate(() => (window.SPEC.shots || []).map(s => [s.exp, s.gam]));
   (spec.shots || []).forEach((s, i) => { if (exp[i][0] != null) { s.exp = exp[i][0]; s.gam = exp[i][1]; } });
   fs.writeFileSync(specFile, JSON.stringify(spec));
-  const low = res.filter(r => Math.abs(r[3] - (spec.lum_target ?? 0.62)) > 0.05), hi = [];
+  const low = res.filter(r => Math.abs(r[3] - (spec.lum_target ?? 0.70)) > 0.05), hi = [];
   console.log(`exposition auto : ${res.length} plans, médiane ×${res.map(r => r[1]).sort((a, b) => a - b)[res.length >> 1] || 1}` + (low.length ? `, ${low.length} plan(s) hors cible (${low.map(r => r[0].toFixed(1)).join(', ')})` : '') + (hi.length ? `, ${hi.length} au minimum` : ''));
   await browser.close(); srv.close();
 })().catch(e => { console.error(e); process.exit(1); });
