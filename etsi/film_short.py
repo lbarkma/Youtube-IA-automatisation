@@ -266,10 +266,38 @@ def to_longue_script(fs: FilmShort) -> dict:
             if d["who"] != "narr" and d["who"] not in cast:
                 cast[d["who"]] = next((p for p in ("a", "b", "c", "d") if p not in cast.values()), "a")
         scenes.append({"set": sc.set, "cast": cast, "lines": lines})
+    _label_from_first_image(scenes)
     return {"format": "short", "title": fs.question,
             "spec": {"real": True, "exposure": 1.1, "extras_badges": False, "skin": "beige",
                      "grade": {"tintH": [0.035, 0.015, -0.03], "sat": [1.0, 1.12, 1.04]}, "roles": roles},
             "voices": voices, "scenes": scenes}
+
+
+def _label_from_first_image(scenes: list[dict]) -> None:
+    """17/12 règle 2 (choc dès la 1re seconde) : l'étiquette du pouvoir apparaissait au moment où la voix en parle
+    (~7 s dans « ta pire ennemie ne peut plus te mentir »), donc le test des 3 s sans le son ne montrait pas le pouvoir.
+    La 1re étiquette du Short est avancée à la 1re réplique où son perso est dans le décor (elle reste ensuite affichée)."""
+    first = None
+    for si, sc in enumerate(scenes):
+        for li, d in enumerate(sc["lines"]):
+            if "label" in d:
+                first = (si, li, d["label"])
+                break
+        if first:
+            break
+    if not first:
+        return
+    si0, li0, lab = first
+    for si, sc in enumerate(scenes):
+        if lab["role"] not in sc["cast"]:
+            continue
+        d = sc["lines"][0] if sc["lines"] else None
+        if d is None or (si, 0) >= (si0, li0):
+            return
+        if "label" not in d:
+            d["label"] = dict(lab, at=0.0)
+            del scenes[si0]["lines"][li0]["label"]
+        return
 
 
 def film_video_script(question: str, short_title: str, tags: list[str], vote: str):
