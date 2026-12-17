@@ -113,7 +113,7 @@ const COMP_FRAG = /* glsl */`
 uniform sampler2D tInk; uniform sampler2D tDepth; uniform sampler2D tN;
 uniform vec2 texel; uniform float cNear; uniform float cFar;
 uniform float focus; uniform float cInf; uniform float maxCoC; uniform float pxScale; uniform float fgChar;
-uniform vec3 sat; uniform vec3 tintS; uniform vec3 tintH; uniform vec2 vig; uniform float lift; uniform float contrast; uniform float amount; uniform float gam;
+uniform vec3 sat; uniform vec3 tintS; uniform vec3 tintH; uniform vec2 vig; uniform float lift; uniform float contrast; uniform float amount; uniform float gam; uniform float satMul; uniform vec2 lv; uniform float warm; uniform vec3 wb;
 varying vec2 vUv;
 #define GOLDEN 2.39996323
 #define TAPS 28
@@ -148,11 +148,17 @@ void main() {
   float y = dot(c, W);
   float wS = 1.0 - smoothstep(0.0, 0.55, y), wH = smoothstep(0.45, 1.0, y);
   float s = sat.y + (sat.x - sat.y) * wS + (sat.z - sat.y) * wH;
-  c = vec3(y) + s * (c - vec3(y));
-  c += wS * tintS + wH * tintH;
+  c = vec3(y) + s * satMul * (c - vec3(y));   // 17/12 satMul : couleurs rendues après une forte exposition auto (murs carrelés délavés)
+  bool chP = isChar(vUv);
+  if (!chP) c += wS * tintS + wH * tintH;   // 17/12 la teinte d'ambiance du lieu colore le DÉCOR, jamais les persos (visages blancs comme TOI, pas cyan)
   vec2 p = vUv * 2.0 - 1.0;
   c *= 1.0 - vig.x * smoothstep(vig.y, 1.0, length(p) * 0.70710678);
-  gl_FragColor = vec4(clamp(mix(src, c, amount), 0.0, 1.0), 1.0);
+  c = mix(src, c, amount);
+  // 17/12 niveaux par plan (mesurés comme TOI : noirs vers 20/255, blancs à 254) : fini l'image laiteuse ; décor réchauffé (TOI R-B ≈ +35), jamais les persos
+  if (!chP) c *= wb;   // balance des blancs du décor : blancs crème comme TOI (jamais bleutés/cyan) ; les persos gardent leurs vraies couleurs
+  c = (c - vec3(lv.x)) / max(lv.y - lv.x, 0.2);
+  if (warm > 0.0 && !chP) c *= vec3(1.0 + warm, 1.0 + 0.3 * warm, 1.0 - warm);
+  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }`;
 
 // flou (px à 1080 de large) selon le cadrage ; référence : gros plan 12-14, plan taille 10-12, larges nets
@@ -188,7 +194,7 @@ export function makePost(renderer, W, H) {
     cNear: { value: 0.03 }, cFar: { value: 200 },
     focus: { value: 2 }, cInf: { value: 0 }, fgChar: { value: 0 }, maxCoC: { value: 26 }, pxScale: { value: pxScale },
     sat: { value: new THREE.Vector3(1.0, 1.16, 1.08) }, tintS: { value: new THREE.Vector3(-0.012, -0.008, 0.05) }, tintH: { value: new THREE.Vector3(0.022, 0.01, -0.018) },
-    vig: { value: new THREE.Vector2(0.14, 0.42) }, lift: { value: 0.035 }, contrast: { value: 0.18 }, amount: { value: 1 }, gam: { value: 1 },
+    vig: { value: new THREE.Vector2(0.14, 0.42) }, lift: { value: 0.035 }, contrast: { value: 0.18 }, amount: { value: 1 }, gam: { value: 1 }, satMul: { value: 1 }, lv: { value: new THREE.Vector2(0, 1) }, warm: { value: 0 }, wb: { value: new THREE.Vector3(1, 1, 1) },
   });
   { const G = (window.SPEC || {}).grade;   // 12/12 étalonnage propre à une vidéo (TOI : plus chaud, un peu plus sombre)
     if (G) { const U = compMat.uniforms; for (const k of ['sat', 'tintS', 'tintH']) if (G[k]) U[k].value.set(...G[k]); for (const k of ['lift', 'contrast']) if (typeof G[k] === 'number') U[k].value = G[k];
@@ -219,7 +225,7 @@ export function makePost(renderer, W, H) {
     const u = compMat.uniforms; u.cNear.value = camera.near; u.cFar.value = camera.far;
     inkMat.uniforms.inkOn.value = opt.ink === false ? 0 : 1; inkMat.uniforms.toneOn.value = opt.tone ? 1 : 0; inkMat.uniforms.exposure.value = opt.exposure ?? 1;
     quad.material = inkMat; renderer.setRenderTarget(inkRT); renderer.render(fsScene, fsCam);
-    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0; u.fgChar.value = opt.fgChar || 0; u.gam.value = opt.gamma || 1;
+    u.focus.value = opt.focus || 2; u.cInf.value = opt.cInf || 0; u.fgChar.value = opt.fgChar || 0; u.gam.value = opt.gamma || 1; u.satMul.value = opt.satMul || 1; u.lv.value.set(...(opt.levels || [0, 1])); u.warm.value = opt.warm || 0; u.wb.value.set(...(opt.wb || [1, 1, 1]));
     if (!u._base) u._base = { tintH: u.tintH.value.clone(), sat: u.sat.value.clone() };   // 13/12 étalonnage propre à un lieu (recette commune) : décalage de teinte / saturation
     u.tintH.value.copy(u._base.tintH); u.sat.value.copy(u._base.sat);
     if (opt.grade) { if (opt.grade.tintH) u.tintH.value.add(new THREE.Vector3(...opt.grade.tintH)); if (opt.grade.sat) u.sat.value.multiply(new THREE.Vector3(...opt.grade.sat)); }
