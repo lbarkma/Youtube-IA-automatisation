@@ -39,7 +39,7 @@ jobs:
           print('name=' + c.get('name', 'blender_gare'))
           print('res=' + c.get('res', '1280x720'))
           print('samples=' + str(c.get('samples', 24)))
-          print('reuse=' + str(c.get('reuse_run', '')))
+          r = c.get('reuse_run', ''); print('reuse=' + (','.join(str(x) for x in r) if isinstance(r, list) else str(r)))
           PY
 
   rendu:
@@ -83,21 +83,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Images d'un run précédent (plages non refaites)
+      - name: Images de runs précédents (plages non refaites, du plus ancien au plus récent)
         if: needs.plan.outputs.reuse != ''
-        uses: actions/download-artifact@v4
-        with:
-          pattern: frames-*
-          path: frames
-          merge-multiple: true
-          run-id: ${{ needs.plan.outputs.reuse }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p frames
+          for R in $(echo "${{ needs.plan.outputs.reuse }}" | tr ',' ' '); do
+            rm -rf old && gh run download "$R" -p 'frames-*' -D old && find old -name '*.jpg' -exec cp -f {} frames/ \;
+            echo "run $R : $(ls frames | wc -l) images"
+          done
       - uses: actions/download-artifact@v4
         with:
           pattern: frames-*
           path: frames_new
           merge-multiple: true
-      - run: mkdir -p frames && cp -f frames_new/*.jpg frames/ && ls frames | wc -l
+      - run: mkdir -p frames && cp -f frames_new/*.jpg frames/ && ls frames | wc -l && test "$(ls frames | wc -l)" -eq 819
       - name: Montage (étiquette, notes, voix) et publication
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
