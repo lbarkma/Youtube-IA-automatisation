@@ -488,6 +488,8 @@ def ff(head, theta, yaw_deg, dist, dz=0.05, look_dz=-0.05):
 def close(c, pos, theta, t0, t1, yaw=12, dist=1.25, push=0.12, up=0.2, lens=32, fstop=2.4):
     """Gros plan visage + note au-dessus (le haut du cadre garde la note) ; léger travelling avant."""
     hd = H_(c, pos)
+    if c is not hero:      # la note au-dessus de la tête reste entière dans le cadre
+        up = max(up, 0.28); dist = max(dist, 1.32)
     c0, l0 = ff(hd, theta, yaw, dist, dz=0.08)
     c1, _ = ff(hd, theta, yaw * 0.8, dist - push, dz=0.07)
     lk = (hd[0], hd[1], hd[2] + up)
