@@ -10,13 +10,13 @@ from PIL import Image
 
 frames, export, audio, t0, fps, out = sys.argv[1:7]
 t0 = float(t0); fps = int(fps)
-names = sorted(f for f in os.listdir(frames) if f.endswith('.jpg'))
+names = sorted((f for f in os.listdir(frames) if f.endswith('.jpg')), key=lambda f: int(f[:-4]))
 cal = os.path.join(export, 'calque')
 tmp = tempfile.mkdtemp()
 n_cal = 0
 for i, f in enumerate(names):
     im = Image.open(os.path.join(frames, f)).convert('RGB')
-    c = os.path.join(cal, f.replace('.jpg', '.png'))
+    c = os.path.join(cal, f'{int(f[:-4]):05d}.png')
     if os.path.exists(c):
         ov = Image.open(c).convert('RGBA')
         if ov.size != im.size:

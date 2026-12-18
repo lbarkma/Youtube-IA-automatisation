@@ -122,7 +122,7 @@ function serve() {
     const tf = Date.now(); const f = await page.evaluate(t => window.__frame(t), t); if (i < 3) console.log(`image ${i} : ${Date.now() - tf} ms`);
     if (f.setGlb) { fs.writeFileSync(path.join(outDir, 'sets', f.set + '.glb'), Buffer.from(f.setGlb, 'base64')); delete f.setGlb; }
     if (f.propsGlb) { fs.writeFileSync(path.join(outDir, 'props', 'p' + f.shot + '.glb'), Buffer.from(f.propsGlb, 'base64')); delete f.propsGlb; f.propsFile = 'p' + f.shot + '.glb'; }
-    if (f.calque) { fs.writeFileSync(path.join(outDir, 'calque', String(i + 1).padStart(4, '0') + '.png'), Buffer.from(f.calque, 'base64')); f.calque = 1; } else delete f.calque;
+    if (f.calque) { fs.writeFileSync(path.join(outDir, 'calque', String(i + 1).padStart(5, '0') + '.png'), Buffer.from(f.calque, 'base64')); f.calque = 1; } else delete f.calque;
     if (f.ghosts) { scene.ghosts = [...(scene.ghosts || []), ...f.ghosts]; delete f.ghosts; }
     if (!seenShot.has(f.shot)) { seenShot.add(f.shot); const s = spec.shots[f.shot];
       scene.shots.push({ i: f.shot, start: s.start, end: s.end, bg: s.bg, framing: s.framing, set: f.set, props: f.propsFile || null, focus: s.focus || 0 }); }

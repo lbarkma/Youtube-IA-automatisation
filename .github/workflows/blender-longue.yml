@@ -9,11 +9,21 @@ name: Blender — longue rendue automatiquement (moteur → Blender)
 #   {"name", "spec_asset", "audio_asset", "t0", "t1", "res", "samples", "chunks", "fps"}
 on:
   workflow_dispatch:
+    inputs:
+      config:
+        description: "Réglages JSON (remplace .github/blender_longue.json) ; lancé ainsi par rendu-3d-parallele.yml quand moteur = blender"
+        required: false
+        default: ""
   push:
     paths: [".github/blender_longue.json"]
 
 permissions:
   contents: write
+
+# une longue Blender à la fois : jamais plus de 8 machines (règle de Bryan)
+concurrency:
+  group: blender-longue
+  cancel-in-progress: false
 
 jobs:
   plan:
@@ -22,6 +32,10 @@ jobs:
       parts: ${{ steps.p.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
       - id: p
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -43,6 +57,10 @@ jobs:
         part: ${{ fromJson(needs.plan.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -82,6 +100,10 @@ jobs:
       samples: ${{ steps.c.outputs.samples }}
     steps:
       - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
       - uses: actions/download-artifact@v4
         with:
           pattern: export-*
@@ -90,10 +112,19 @@ jobs:
         run: |
           python3 scripts/blender/fusion_export.py fusion export $(ls -d parts/export-* | python3 -c "import sys; print(' '.join(sorted(sys.stdin.read().split(), key=lambda p: float(p.split('export-')[1]))))")
           ls -la export export/sets export/props | head -40
+      # calque 2D (étiquettes) à part : seul le montage en a besoin, les machines de rendu ne le téléchargent pas
       - uses: actions/upload-artifact@v4
         with:
           name: export
-          path: export
+          path: |
+            export
+            !export/calque
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calque
+          path: export/calque
+          if-no-files-found: ignore
           retention-days: 3
       - id: c
         run: |
@@ -101,7 +132,8 @@ jobs:
           import json
           c = json.load(open('.github/blender_longue.json'))
           nf = len(json.load(open('export/scene.json'))['frames'])
-          n = int(c.get('chunks', 16)); step = -(-nf // n)
+          # ~8 s par image sur GitHub : ~400 images par machine (~1 h), sauf nombre de morceaux imposé
+          n = int(c.get('chunks') or max(1, round(nf / 400))); step = -(-nf // n)
           print('chunks=' + json.dumps([f"{x}-{min(nf, x + step - 1)}" for x in range(1, nf + 1, step)]))
           print('name=' + c.get('name', 'blender_longue'))
           print('res=' + c.get('res', '1280x720'))
@@ -119,6 +151,10 @@ jobs:
         frames: ${{ fromJson(needs.fusion.outputs.chunks) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -153,6 +189,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
       - uses: actions/download-artifact@v4
         with:
           pattern: frames-*
@@ -162,6 +202,11 @@ jobs:
         with:
           name: export
           path: export
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: calque
+          path: export/calque
       - name: Montage (calque 2D du moteur, son) et publication
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

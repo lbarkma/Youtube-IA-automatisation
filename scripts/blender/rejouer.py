@@ -38,6 +38,15 @@ def tick(msg):
 S = json.load(open(os.path.join(A.scene, 'scene.json')))
 FPS = S['fps']
 FR = S['frames']
+# longue entière (des milliers d'images) : chaque machine ne charge que SES images (+ 1 s avant pour la marche, les
+# yeux…), et seulement les décors / objets des plans qu'elles montrent. Les numéros d'image restent ceux de la longue.
+OFF = 0
+if A.frames and not A.still:
+    _a, _b = [int(x) for x in A.frames.split('-')]
+    OFF = max(0, _a - 1 - FPS)
+    FR = FR[OFF:_b]
+    _used = {fr.get('shot') for fr in FR}
+    S['shots'] = [sh for sh in S['shots'] if sh.get('i') in _used]
 NF = len(FR)
 L.init(A.ph, A.out, FPS)
 ROLES = S.get('roles', {})
@@ -97,7 +106,7 @@ sc.cycles.max_bounces = 4
 w, h = [int(x) for x in A.res.split('x')]
 sc.render.resolution_x, sc.render.resolution_y = w, h
 sc.render.fps = FPS
-sc.frame_start, sc.frame_end = 1, NF
+sc.frame_start, sc.frame_end = OFF + 1, OFF + NF
 try:
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception as e:
@@ -185,7 +194,7 @@ for sh in S['shots']:
 tick(f'objets des plans : {sum(len(v) for v in props.values())}')
 
 def F(i):
-    return i + 1
+    return OFF + i + 1
 
 # décor : un seul décor visible à la fois (celui du plan) ; éléments cachés par le moteur (meuble devant l'objectif…)
 for st, root in sets.items():
@@ -457,6 +466,6 @@ else:
     a, b_ = [int(x) for x in (A.frames or f'1-{NF}').split('-')]
     os.makedirs(os.path.join(A.out, 'frames'), exist_ok=True)
     for f in range(a, b_ + 1):
-        p = os.path.join(A.out, 'frames', f'{f:04d}.jpg')
+        p = os.path.join(A.out, 'frames', f'{f:05d}.jpg')
         if not os.path.exists(p):
             render_frame(f, p)

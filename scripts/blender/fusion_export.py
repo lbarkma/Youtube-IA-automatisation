@@ -52,7 +52,7 @@ def fusion(dst, srcs):
         if os.path.isdir(cd):
             for f in os.listdir(cd):
                 i = int(f.split('.')[0])
-                shutil.copy(os.path.join(cd, f), os.path.join(dst, 'calque', f'{i + off:04d}.png'))
+                shutil.copy(os.path.join(cd, f), os.path.join(dst, 'calque', f'{i + off:05d}.png'))
         print(f'{src} : {len(s["frames"])} images (à partir de {off + 1})')
     json.dump(scene, open(os.path.join(dst, 'scene.json'), 'w'))
     print(f'fusion : {len(scene["frames"])} images, {len(scene["shots"])} plans')
