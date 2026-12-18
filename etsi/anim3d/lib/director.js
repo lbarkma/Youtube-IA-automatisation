@@ -759,6 +759,66 @@ function shotAt(t) {
 // l'image du milieu, on mesure la luminosité (luminance moyenne, comme le contrôle qc_lieu) et on corrige l'exposition du plan
 // (sh.exp) jusqu'à la cible TOI. Calculé UNE fois avant le rendu (auto_expo.js) et écrit dans le spec : toutes les machines
 // rendent la même chose. SPEC.lum_target pour changer la cible ; sh.exp déjà présent = gardé.
+// 17/12 Bryan (« comme TOI ») : chez TOI un plan serré n'est JAMAIS un perso devant un mur nu : dans un lieu public, du monde passe derrière.
+// Règle générale : plan moyen / gros plan / amorce dans un lieu public (info.crowd, par défaut les décors à figurants debout) → des figurants
+// sont posés DERRIÈRE le sujet, DANS le champ de la caméra : sol libre (pas dans un meuble), tête visible (pas derrière un mur), jamais collés
+// à la tête du sujet à l'écran. Déterministe (aucun hasard) : même foule sur toutes les machines. Le script coupe la foule avec extras: 0 / crowd: false.
+function crowdShot(B) {
+  const sh = B.shot, info = B.info;
+  if (!STYLE2D || !B.focus || B.focus.pov || !B.setGroup || !info.room) return;
+  if (!['medium', 'closeup', 'over_shoulder'].includes(sh.framing)) return;
+  if (sh.crowd === false || sh.extras === 0 || sh.extras === false || Array.isArray(sh.extras_at) || !(info.crowd ?? info.extrasStand) || SPEC.crowd === false) return;
+  const want = sh.framing === 'closeup' ? 3 : 5, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const { w, d } = info.room, rc = new THREE.Raycaster(), down = V(0, -1, 0);
+  const T = [[sh.start + 0.001, 0], [(sh.start + sh.end) / 2, 0.5], [sh.end - 0.001, 1]], cams = [];
+  for (const [tt, uu] of T) { animate(B, tt); cameraFor(B, tt, uu); postCam(); camera.updateMatrixWorld();
+    const vis = [...B.chars, ...(B.extras || [])].filter(c => c !== B.focus && !c.pov && c.root.visible !== false && !(c.spec && (sh.hide || []).includes(c.spec.role)) && !(B.cull && B.cull.has(c))).map(c => { const h = headPos(c), q = h.clone().project(camera); q.r = 0.34 * (c.scale || 1) / Math.max(0.3, h.distanceTo(camera.position)) / Math.tan(camera.fov * Math.PI / 360); return q; }).filter(q => q.z < 1 && Math.abs(q.x) < 1.2 + q.r && Math.abs(q.y) < 1.2 + q.r);   // q.r = rayon de la tête à l'écran (hauteur)
+    const fs = B.focus.scale || 1, t0 = Math.tan(camera.fov * Math.PI / 360), A0 = camera.aspect || 16 / 9;   // même mesure que la règle « figurant collé au sujet » (sinon il serait retiré ensuite)
+    cams.push({ pos: camera.position.clone(), fwd: camera.getWorldDirection(V(0, 0, 0)), m: camera.matrixWorldInverse.clone(), p: camera.projectionMatrix.clone(), f: headPos(B.focus).project(camera), vis,
+      top: headPos(B.focus).add(V(0, -0.3 * fs, 0)).project(camera), base: B.focus.root.position.clone().project(camera), crown: headTop(B.focus).project(camera).y,
+      hw0: 0.45 * fs / (headPos(B.focus).distanceTo(camera.position) * t0) / A0, k: 1 / (t0 * A0), A0 }); }
+  const c0 = cams[1], fwd = V(c0.fwd.x, 0, c0.fwd.z).normalize(), right = V(-fwd.z, 0, fwd.x), hp = headPos(B.focus);
+  const dF = hp.clone().sub(c0.pos).dot(fwd), tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect;
+  const taken = [...B.chars, ...(B.extras || [])].map(c => [c.base.x, c.base.z]);
+  const skipC = new Set(); for (const c of [...B.chars, ...(B.extras || [])]) c.root && c.root.traverse(o => skipC.add(o));
+  const solid = h => h.object.isMesh && h.object.visible !== false && !skipC.has(h.object) && !h.object.userData.noink && !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.5);   // décor ET objets posés (piano, panneau), pas les persos
+  const blockedFloor = (x, z) => [[0, 0], [0.22, 0], [-0.22, 0], [0, 0.22], [0, -0.22]].some(([ox, oz]) => { rc.set(V(x + ox, 2.3, z + oz), down); rc.far = 2.2;
+    return rc.intersectObjects(scene.children, true).some(h => solid(h) && h.point.y > 0.06); });
+  const proj = (v, c) => v.clone().applyMatrix4(c.m).applyMatrix4(c.p);
+  const placed = [], why = window.__crowdWhy = {};
+  const no = k => { why[k] = (why[k] || 0) + 1; };
+  for (const back of [2.0, 3.0, 1.4, 4.2, 5.5]) for (const nx of [-0.6, 0.6, -0.4, 0.4, -0.78, 0.78, -0.2, 0.2, 0]) {
+    if (placed.length >= want) break;
+    const dd = dF + back, x = c0.pos.x + fwd.x * dd + right.x * nx * dd * tanH, z = c0.pos.z + fwd.z * dd + right.z * nx * dd * tanH;
+    if (Math.abs(x) > w / 2 - 0.45 || Math.abs(z) > d / 2 - 0.45) { no('mur'); continue; }
+    if ([...taken, ...placed].some(([qx, qz]) => Math.hypot(qx - x, qz - z) < 0.65)) { no('pris'); continue; }
+    if (blockedFloor(x, z)) { no('meuble'); continue; }
+    const head = V(x, 1.5, z); let ok = true;
+    for (const c of cams) { const q = proj(head, c), body = proj(V(x, 0.9, z), c);
+      if (q.z > 1 || Math.abs(q.x) > 0.92 || q.y < -0.6 || q.y > 0.8) { ok = false; no('hors'); break; }   // dans l'image, tête pas tout en bas
+      if (Math.abs(q.x - c.top.x) < c.hw0 + 0.28 * c.k / head.distanceTo(c.pos) + 0.06 && q.y < Math.max(c.top.y + 0.05, c.crown + 0.05) + 0.12 && q.y > Math.min(c.base.y, -1.1) - 0.1) { ok = false; no('sujet'); break; }   // jamais derrière / contre la tête du sujet
+      const rq = 0.34 / head.distanceTo(c.pos) * c.k * c.A0;   // rayon de sa tête à l'écran (hauteur)
+      if (c.vis.some(v => Math.hypot((q.x - v.x) * c.A0, q.y - v.y) < v.r + rq + 0.06)) { ok = false; no('tete'); break; }   // aucune tête qui touche une autre tête à l'écran
+      if (Math.abs(body.x) > 1.2) { ok = false; no('bord'); break; }
+      const R2 = V(right.x, 0, right.z);
+      if ([[0, 0], [0.14, 0], [-0.14, 0], [0, 0.14], [0, -0.16], [0, -0.45]].some(([ox, oy]) => { const pt = head.clone().addScaledVector(R2, ox); pt.y += oy; const dir = pt.sub(c.pos), L = dir.length(); rc.set(c.pos, dir.normalize()); rc.far = L - 0.25;
+        return rc.intersectObjects(scene.children, true).some(solid); })) { ok = false; no('cache'); break; } }   // TOUT le visage ET le haut du buste visibles (pas une tête qui flotte au-dessus d'un piano, pas à moitié derrière un panneau)
+    if (ok) placed.push([x, z]);
+  }
+  why.placed = placed.length; if (!placed.length) return;
+  const acts = ['talk', 'phone', 'laugh', 'idle', 'talk', 'think'], n0 = (B.extras || []).length;
+  placed.forEach(([x, z], k) => { const i = n0 + k;
+    const e = makeChar2d({ role: 'extra', extra: true, extraSeed: 60 + i, }, 140 + i); e.spec = { role: 'extra', extra: true, crowd: true };
+    e.base = V(x, 0, z); e.root.position.copy(e.base); e.seated = false; e.action = acts[k % acts.length]; e.crowd = true;
+    const nb = placed.filter((_, j) => j !== k).sort((a, b) => Math.hypot(a[0] - x, a[1] - z) - Math.hypot(b[0] - x, b[1] - z))[0];
+    const toCam = Math.atan2(c0.pos.x - x, c0.pos.z - z), toNb = nb && Math.hypot(nb[0] - x, nb[1] - z) < 1.6 ? Math.atan2(nb[0] - x, nb[1] - z) : toCam + (k % 2 ? 0.9 : -0.9);
+    let dy = Math.atan2(Math.sin(toNb - toCam), Math.cos(toNb - toCam)); dy = Math.max(-0.8, Math.min(0.8, dy * 0.6));   // de 3/4, tournés vers le voisin (ils se parlent), jamais de dos
+    e.yaw = toCam + dy; e.root.rotation.y = e.yaw;
+    e.root.traverse(o => { o.userData.char = true; });
+    if (post) { const b = mesh2(new THREE.CircleGeometry(0.4, 24), SHADOW_MAT); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; b.userData.noink = true; e.root.add(b); }
+    scene.add(e.root); B.objects.push(e.root); (B.extras = B.extras || []).push(e); });
+  B.crowd = placed.length;
+}
 function frameLum() {
   const c = document.createElement('canvas'); c.width = 96; c.height = 54; const x = c.getContext('2d');
   x.drawImage(renderer.domElement, 0, 0, 96, 54); const d = x.getImageData(0, 0, 96, 54).data; let s = 0;
@@ -767,6 +827,21 @@ function frameLum() {
 }
 // 17/12 PLANS VIDES : 20 % des images de « talent » étaient plus vides que TOI (mur nu, plafond derrière la tête). Part des cases
 // 6×6 px (image 192×108) presque unies, comme le critère « empty » de qc_lieu (TOI : 90 % des images sous 0,53).
+function frameSat() {   // saturation moyenne (max-min)/max, même mesure que qc_lieu « couleurs » (TOI : médiane 0,34, 90 % au-dessus de 0,22)
+  const c = document.createElement('canvas'); c.width = 96; c.height = 54; const x = c.getContext('2d');
+  x.drawImage(renderer.domElement, 0, 0, 96, 54); const d = x.getImageData(0, 0, 96, 54).data; let s = 0;
+  for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); s += mx > 0 ? (mx - mn) / mx : 0; }
+  return s / (d.length / 4);
+}
+function frameStats() {   // centiles de luminance (2 %, 98 %) et chaleur moyenne (R-B), sur l'image 3D finale
+  const W = 192, H = 108, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.drawImage(renderer.domElement, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data, hist = new Array(256).fill(0); let rb = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) { const y = Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]); hist[y]++; rb += d[i] - d[i + 2]; n++; }
+  const pc = q => { let a = 0; for (let k = 0; k < 256; k++) { a += hist[k]; if (a >= q * n) return k / 255; } return 1; };
+  const yHi = Math.min(pc(0.9), 200 / 255) * 255, h = [0, 0, 0]; let nh = 0;   // couleur moyenne des hautes lumières (10 % les plus claires, ou tout ce qui dépasse 200)
+  for (let i = 0; i < d.length; i += 4) if (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2] >= yHi) { h[0] += d[i]; h[1] += d[i + 1]; h[2] += d[i + 2]; nh++; }
+  return { p2: pc(0.02), p98: pc(0.98), warm: rb / n / 255, hi: h.map(v => v / Math.max(1, nh) / 255) };
+}
 function frameEmpty() {
   const W = 192, H = 108, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   x.drawImage(renderer.domElement, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data; let n = 0, e = 0;
@@ -779,16 +854,22 @@ function frameEmpty() {
 // seulement s'il ne déclenche aucun DEFAUT du moteur (tête coupée, visage caché…). Écrit dans sh.cam_pos : même résultat partout.
 function fillShot(sh, tm) {
   if (!['medium', 'closeup'].includes(sh.framing) || !sh.cam_pos || sh.no_refill) return;
-  window.render(tm); if (!built.focus) return; const E0 = frameEmpty(); if (E0 < 0.45) return;
+  window.render(tm); if (!built.focus) return; const E0 = frameEmpty(); if (E0 < 0.4) return;
+  // 18/12 un recadrage ne fait JAMAIS sortir un perso du plan (la gare : l'héroïne restait seule, le héros avait disparu)
+  const seen = () => { camera.updateMatrixWorld(); return built.chars.filter(c => !c.pov && c.root.visible !== false && !(built.cull && built.cull.has(c)) && (() => { const q = headPos(c).project(camera); return q.z < 1 && Math.abs(q.x) < 0.98 && Math.abs(q.y) < 0.98; })()).map(c => c.spec && c.spec.role); };
+  const seen0 = seen();
   const h = headPos(built.focus), orig = sh.cam_pos.slice(); let best = null;
   const warn = console.warn; let bad = 0; console.warn = (...a) => { if (String(a[0]).startsWith('DEFAUT')) bad++; };
   try {
-    for (const deg of [20, -20, 40, -40]) { const a = deg * Math.PI / 180, dx = orig[0] - h.x, dz = orig[2] - h.z;
-      sh.cam_pos = [+(h.x + dx * Math.cos(a) + dz * Math.sin(a)).toFixed(3), orig[1], +(h.z - dx * Math.sin(a) + dz * Math.cos(a)).toFixed(3)];
-      bad = 0; buildShot(sh); window.render(tm); const E = frameEmpty();
-      if (!bad && (!best || E < best[0])) best = [E, sh.cam_pos]; }
+    // caméra plus basse (à hauteur des yeux du sujet) : moins de plafond nu en haut de l'image, plus de murs habillés
+    const lowY = +Math.max(h.y + 0.1, orig[1] - 0.45).toFixed(3);
+    for (const [deg, y] of [[0, lowY], [20, orig[1]], [-20, orig[1]], [20, lowY], [-20, lowY], [40, orig[1]], [-40, orig[1]]]) { const a = deg * Math.PI / 180, dx = orig[0] - h.x, dz = orig[2] - h.z;
+      if (y >= orig[1] - 0.01 && deg === 0) continue;
+      sh.cam_pos = [+(h.x + dx * Math.cos(a) + dz * Math.sin(a)).toFixed(3), y, +(h.z - dx * Math.sin(a) + dz * Math.cos(a)).toFixed(3)];
+      bad = 0; buildShot(sh); window.render(tm); const E = frameEmpty(), s1 = seen();
+      if (!bad && seen0.every(r => s1.includes(r)) && (!best || E < best[0])) best = [E, sh.cam_pos]; }
   } finally { console.warn = warn; }
-  if (best && best[0] < E0 - 0.08) { sh.cam_pos = best[1]; sh.refill = [+E0.toFixed(2), +best[0].toFixed(2)]; } else sh.cam_pos = orig;
+  if (best && best[0] < E0 - 0.06) { sh.cam_pos = best[1]; sh.refill = [+E0.toFixed(2), +best[0].toFixed(2)]; } else sh.cam_pos = orig;
   buildShot(sh);
 }
 
@@ -804,7 +885,22 @@ window.autoExposure = function (t0 = 0, t1 = Infinity) {
       const r = target / L; if (Math.abs(r - 1) < 0.025) break;
       if (r < 1 || e < 4) { const e2 = Math.min(4, Math.max(0.45, e * Math.pow(r, 1.7))); if (Math.abs(e2 - e) > 0.01) { e = e2; continue; } }
       g = Math.min(1.25, Math.max(0.8, g * Math.log(target) / Math.log(Math.min(0.97, L)))); }
-    sh.exp = +e.toFixed(3); sh.gam = +g.toFixed(3); out.push([sh.start, sh.exp, sh.gam, +L.toFixed(3), sh.refill || null]);
+    sh.exp = +e.toFixed(3); sh.gam = +g.toFixed(3);
+    // 17/12 image laiteuse (noirs à 45-55/255, blancs à 240, gris neutre) quand TOI a des noirs à ~20, des blancs à 254 et un décor chaud :
+    // niveaux par plan (noir mesuré → 0,07, blanc mesuré → 0,995), décor réchauffé jusqu'à R-B ≈ +0,12, puis luminance recalée par le gamma
+    if (SPEC.levels !== false) { sh.lv = null; sh.warm = 0; sh.wb = null; window.render(tm); let st = frameStats();
+      { const [r, gg, bb] = st.hi, T2 = SPEC.white_target || [1, 0.95, 0.87], y0 = 0.2126 * r + 0.7152 * gg + 0.0722 * bb, yT = 0.2126 * T2[0] + 0.7152 * T2[1] + 0.0722 * T2[2];
+        if (y0 > 0.3) { sh.wb = [r, gg, bb].map((v, i) => +Math.max(0.8, Math.min(1.2, T2[i] / yT * y0 / Math.max(v, 0.05))).toFixed(3)); window.render(tm); st = frameStats(); } }   // blancs crème (TOI 248/229/206), jamais cyan
+      const a = 0.07, b = 0.995, lo = Math.min(st.p2, 0.35), hi = Math.max(st.p98, lo + 0.3), k = (b - a) / (hi - lo);
+      sh.lv = [+(lo - a / k).toFixed(4), +(lo - a / k + 1 / k).toFixed(4)];
+      sh.warm = +Math.max(0, Math.min(0.1, (+(SPEC.warm_target ?? 0.12) - st.warm) * 0.8)).toFixed(3);
+      for (let k2 = 0; k2 < 3; k2++) { window.render(tm); L = frameLum(); if (Math.abs(L - target) < 0.02 || !(L > 0.02)) break;
+        g = Math.min(1.25, Math.max(0.8, g * Math.log(target) / Math.log(Math.min(0.97, L)))); sh.gam = +g.toFixed(3); } }
+    // 17/12 une forte exposition délave les couleurs (cuisine carrelée, crêperie : blanc bleuté laiteux) : on rend la saturation jusqu'à celle de TOI
+    { const tS = +(SPEC.sat_target ?? 0.30); let m = 1; sh.satm = 1; window.render(tm); let S = frameSat();
+      for (let k = 0; k < 3 && S < tS - 0.01 && S > 0.01; k++) { m = Math.min(1.6, m * Math.pow(tS / S, 0.9)); sh.satm = m; window.render(tm); S = frameSat(); if (m >= 1.6) break; }
+      sh.satm = +m.toFixed(3); }
+    out.push([sh.start, sh.exp, sh.gam, +L.toFixed(3), sh.refill || null, sh.satm]);
   }
   return out;
 };
@@ -955,6 +1051,7 @@ window.render = function (t) {
               if (zq < fz - 0.5) { const nd = q.clone().add(camera.position).project(camera); if (Math.abs(nd.x) < 0.95 && Math.abs(nd.y) < 1.1) built.cull.add(c); } } } }
  } }   // persos de la mise en scène auto : bien plus près que le sujet ET dans le cadre → écartés
       animate(built, t); cameraFor(built, t, u); }
+    if (!built.crowdDone) { built.crowdDone = true; crowdShot(built); animate(built, t); cameraFor(built, t, u); }   // 17/12 du monde derrière le sujet (lieu public), une fois les persos écartés connus
     for (const c of [...built.chars, ...(built.extras || [])]) { if (c.pov) continue; c.root.visible = !(c.spec && hide.includes(c.spec.role)) && !built.cull.has(c); }
     { const tm = (sh.start + sh.end) / 2; animate(built, tm); cameraFor(built, tm, 0.5); postCam();   // 15/12 geste dirigé (montrer du doigt, tendre la main) : sa cible doit être DANS l'image, sinon un geste neutre
       const inFrame = o => o && o.root.visible && !built.cull.has(o) && !(o.spec && hide.includes(o.spec.role)) && (() => { const q = headPos(o).project(camera); return q.z < 1 && Math.abs(q.x) < 0.95 && Math.abs(q.y) < 0.95; })();
@@ -1006,7 +1103,7 @@ window.render = function (t) {
     if (built.shot.focus_d) { focusD = built.shot.focus_d; fr = built.shot.dof || fr; }
     if (fr === 'insert' && !built.items.length && built.focus) fr = 'medium';
     if (built.chars.some(c => isLying(c.action)) && fr !== 'insert') fr = 'wide';   // vue de dessus : tout net
-    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1) * (built.shot.exp ?? 1), gamma: built.shot.gam ?? 1, grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 * +(SPEC.dof_mul ?? 0.25) : 1),   /* 17/12 netteté de TOI : talent avait 2 images sur 3 plus floues que TOI (qc_lieu « sharp ») */ fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
+    post.render(scene, camera, { ink: !built.info.real, tone: !!built.info.real, exposure: +(SPEC.exposure ?? 1) * (built.info.exposure ?? 1) * (built.shot.exp ?? 1), gamma: built.shot.gam ?? 1, satMul: built.shot.satm ?? 1, levels: built.shot.lv, warm: built.shot.warm ?? 0, wb: built.shot.wb, grade: built.info.grade, focus: Math.max(0.2, focusD), cInf: (built.info.small ? Math.min(DOF[fr] || 0, 6) : (DOF[fr] || 0)) * (built.info.real ? 0.4 * +(SPEC.dof_mul ?? 0.25) : 1),   /* 17/12 netteté de TOI : talent avait 2 images sur 3 plus floues que TOI (qc_lieu « sharp ») */ fgChar: SPEC.film && fr !== 'insert' ? (built.shot.fg_blur ?? 2.5) : 0 });   // 12/12 Bryan : chez TOI les tables du fond restent presque nettes
   } else effect.render(scene, camera);
   let focusScreen = null; const headsBy = {};   // 14/12 tête de chaque perso à l'écran : la bulle vise CELUI QUI PARLE (bubble.who), pas le perso « focus »
   for (const c of built.chars) { if (!c.spec || !c.spec.role || c.pov) continue; let hp = headPos(c), tp = hp.clone().add(V(0, 0.4 * c.scale, 0));

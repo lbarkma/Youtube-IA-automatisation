@@ -623,6 +623,38 @@
     "star",
     "cat"
    ]
+  },
+  {
+   "ep": 41,
+   "date": "2026-12-18",
+   "slot": 11,
+   "seed": 41007,
+   "video_id": "yNMdOmsKIrI",
+   "title": "Find The Different Clock! Can You Beat Level 5? #41",
+   "theme": "",
+   "objects": [
+    "cupcake",
+    "clock",
+    "smiley",
+    "fish",
+    "apple"
+   ]
+  },
+  {
+   "ep": 42,
+   "date": "2026-12-18",
+   "slot": 17,
+   "seed": 42007,
+   "video_id": "KeFNptdoeL0",
+   "title": "Odd Umbrella Out Challenge! How Far Can You Go? #42",
+   "theme": "",
+   "objects": [
+    "mushroom",
+    "house",
+    "umbrella",
+    "cat",
+    "star"
+   ]
   }
  ]
 }
