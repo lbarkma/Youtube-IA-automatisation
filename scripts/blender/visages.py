@@ -161,6 +161,38 @@ def eyes(kind, blush=False, wrinkles=False, girl=False, ring=False):
         else:
             _brow(d, L, -1, BY, arch=0.035)
             _brow(d, R, 1, BY, arch=0.035)
+    elif kind == 'talkup':        # parle en levant les sourcils (alterne avec neutral pendant une réplique)
+        for cx, sd in ((L, -1), (R, 1)):
+            _eye(d, im, cx, sd, lid=0.22, lashes=lash)
+            _brow(d, cx, sd, BY + 0.07, tilt=0.03, arch=0.05)
+    elif kind == 'shock':         # choc TOI : yeux blancs ronds, toutes petites pupilles, sourcils tout en haut
+        for cx, sd in ((L, -1), (R, 1)):
+            _ell(d, cx, EY + 0.01, 0.15, 0.18, fill=WHITE, outline=INK, width=W * 0.9 * S / 2)
+            _ell(d, cx + sd * 0.01, EY - 0.01, 0.035, 0.04, fill=INK)
+            _brow(d, cx, sd, BY + 0.16, tilt=0.06, arch=0.07)
+    elif kind == 'angry':         # colère : sourcils en V très bas, paupière droite en biais vers le nez
+        for cx, sd in ((L, -1), (R, 1)):
+            rx, ry = 0.105 * 1.28, 0.13 * 1.28
+            iy = EY - 0.01
+            _ell(d, cx, iy, rx, ry, fill=INK)
+            _ell(d, cx + 0.01, iy - 0.06, rx * 0.62, ry * 0.5, fill=IRIS2)
+            _ell(d, cx + 0.01, iy - 0.03, rx * 0.55, ry * 0.45, fill=INK)
+            _ell(d, cx - 0.04, iy + 0.0, 0.035, 0.04, fill=WHITE)
+            xn, xo = cx - sd * (rx + 0.04), cx + sd * (rx + 0.06)
+            yn, yo = iy - 0.01, iy + ry * 0.7
+            d.polygon([_px(xn, yn), _px(xo, yo), _px(xo, iy + ry + 0.2), _px(xn, iy + ry + 0.2)], fill=CLEAR)
+            _stroke(d, [(xn, yn), (xo, yo)], W * 1.3, W * 0.9)
+            _brow(d, cx, sd, BY - 0.06, tilt=-0.14, arch=-0.01, thick=0.08)
+    elif kind == 'worried':       # inquiet / gêné : sourcils relevés au centre, regard de côté
+        for cx, sd in ((L, -1), (R, 1)):
+            _eye(d, im, cx, sd, lid=0.25, look=(-0.7, -0.3), lashes=lash)
+            _brow(d, cx, sd, BY + 0.05, tilt=0.13, arch=0.0)
+    elif kind == 'proud':         # fier / charmeur TOI : paupières très lourdes, iris rose pailleté
+        for cx, sd in ((L, -1), (R, 1)):
+            _eye(d, im, cx, sd, lid=0.6, look=(0.3, 0), lashes=lash)
+            for k in range(3):
+                _ell(d, cx - 0.04 + 0.04 * k, EY - 0.07 + 0.012 * (k % 2), 0.012, 0.016, fill=(255, 140, 200, 255))
+            _brow(d, cx, sd, BY + (0.05 if sd < 0 else 0.0), tilt=0.0, arch=0.05)
     elif kind == 'wide':          # surpris / choqué : grands yeux, sourcils très hauts
         for cx, sd in ((L, -1), (R, 1)):
             _eye(d, im, cx, sd, lid=0, wide=1.18, lashes=lash)
@@ -225,7 +257,37 @@ def mouth(kind):
     return _fin(im)
 
 
-EYES = ['neutral', 'smug', 'annoyed', 'focus', 'wide', 'happy', 'sing', 'wince']
+def fx(kind):
+    """Effets dessinés posés sur la tête : goutte de sueur, veine de colère, traits de choc, éclats."""
+    im, d = _new()
+    if kind == 'sweat':
+        for (x, y, r) in ((0.62, 0.42, 0.09), (0.74, 0.18, 0.06)):
+            pts = [_px(x, y + r * 1.9)] + [_px(x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a))) for a in range(0, -181, -10)]
+            d.polygon(pts, fill=(150, 210, 255, 255))
+            _stroke(d, [(x, y + r * 1.9)] + [(x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a))) for a in range(0, -361, -20)][:10], W * 0.45, W * 0.45)
+            _ell(d, x - r * 0.35, y + r * 0.1, r * 0.25, r * 0.3, fill=WHITE)
+    elif kind == 'vein':          # veine « # » rouge en haut du front
+        x, y = 0.6, 0.36      # tempe (reste visible sous une casquette)
+        for a in (45, 135, 225, 315):
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            _stroke(d, [(x + 0.03 * ca, y + 0.03 * sa), (x + 0.1 * ca + 0.04 * sa, y + 0.1 * sa - 0.04 * ca)], W * 0.9, W * 0.5, col=(225, 40, 60, 255))
+    elif kind == 'lines':         # traits de choc au-dessus de la tête
+        for k in range(-2, 3):
+            a = math.radians(90 + k * 22)
+            _stroke(d, [(0.78 * math.cos(a), 0.62 + 0.18 * math.sin(a)), (0.95 * math.cos(a), 0.78 + 0.2 * math.sin(a))], W * 0.9, W * 0.5)
+    elif kind == 'sparkle':       # éclats de fierté au coin du visage
+        for (x, y, r) in ((-0.72, 0.45, 0.07), (0.75, 0.5, 0.05)):
+            pts = []
+            for k in range(8):
+                rr = r if k % 2 == 0 else r * 0.35
+                a = math.radians(90 + 45 * k)
+                pts.append(_px(x + rr * math.cos(a), y + rr * math.sin(a)))
+            d.polygon(pts, fill=(255, 215, 80, 255))
+    return _fin(im)
+
+
+FX = ['none', 'sweat', 'vein', 'lines', 'sparkle']
+EYES = ['neutral', 'smug', 'annoyed', 'focus', 'wide', 'happy', 'sing', 'wince', 'talkup', 'shock', 'angry', 'worried', 'proud']
 MOUTHS = ['smile', 'smirk', 'flat', 'frown', 'open', 'grin', 'o', 'oo', 'talk']
 # variantes : _b joues roses, _r anneau rose (gêné), _w rides, _g fille (cils)
 VARIANTS = ['', '_b', '_r', '_w', '_g', '_bg', '_rg', '_bw']
@@ -246,6 +308,10 @@ def build(out):
             p = f'{out}/eyes_{k}{v}.png'
             if not os.path.exists(p):
                 eyes(k, blush='_b' in v, wrinkles='w' in v, girl='g' in v, ring='_r' in v).save(p)
+    for k in FX:
+        p = f'{out}/fx_{k}.png'
+        if not os.path.exists(p):
+            fx(k).save(p)
     for k in MOUTHS:
         p = f'{out}/mouth_{k}.png'
         if not os.path.exists(p):

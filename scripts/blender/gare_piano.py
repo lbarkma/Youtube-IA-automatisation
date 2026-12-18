@@ -697,7 +697,8 @@ def face_cap(name, head_r, path, z_off, parent, layer=1.0):
     return o
 
 def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=False, wrinkles=False,
-         coat=False, girl=False, hair_color='#2a1a12', strings=None, scale_head=1.0, extra=False):
+         coat=False, girl=False, hair_color='#2a1a12', strings=None, scale_head=1.0, extra=False,
+         jacket=False, scarf=None):
     s = tall
     root = bpy.data.objects.new(key, None); link(root)
     root.rotation_mode = 'XYZ'
@@ -792,6 +793,29 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
         hm = mat_flat(key + '_cheveux', hexc(hair_color), 0.5)
         for sd in (-1, 1):
             tf = sphere(f'{key}_meche{sd}', hr * 0.28, (sd * hr * 0.9, hr * 0.15, hr * 0.95), hm, scale=(0.6, 1, 0.9)); tf.parent = neck; parts.append(tf)
+    # --- détails de vêtements (style TOI : coutures, capuche, cordons, cols, écharpes)
+    tc = hexc(top_color)
+    dk = mat_flat(key + '_fonce', tuple(c * 0.62 for c in tc[:3]) + (1,), emit=0.35)
+    def _add(o, par=body):
+        o.parent = par; parts.append(o); return o
+    if strings:                       # sweat à capuche : capuche dans le dos, bords côtes, embouts des cordons
+        _add(sphere(key + '_capuche_dos', 0.17 * s, (0, 0.11 * s, 0.9 * s), top, scale=(1.1, 0.62, 0.62)))
+        for dx in (-0.05, 0.05):
+            _add(cyl(f'{key}_embout{dx}', 0.013 * s, 0.03 * s, (dx * s, -0.168 * s, 0.71 * s), mat_flat('embout', hexc('#f4f4f4'), 0.5)))
+        _add(cyl(key + '_bord', 0.207 * s, 0.05 * s, (0, 0, 0.475 * s), dk, verts=32)).scale = (1.0, 0.8, 1.0)
+    if jacket or coat:                # veste / doudoune : fermeture éclair + col
+        _add(box(key + '_zip', (0.014 * s, 0.01 * s, 0.4 * s), (0, -0.16 * s, 0.66 * s), dk))
+        col = _add(cyl(key + '_col', 0.115 * s, 0.07 * s, (0, 0.0, 0.9 * s), top if coat else dk, verts=32))
+        if jacket:
+            for sd in (-1, 1):        # revers du col en V + poches à rabat
+                lp = _add(box(f'{key}_revers{sd}', (0.07 * s, 0.015 * s, 0.13 * s), (sd * 0.055 * s, -0.15 * s, 0.84 * s), dk, rot=(0.25, 0, sd * 0.35)))
+                _add(box(f'{key}_rabat{sd}', (0.09 * s, 0.012 * s, 0.03 * s), (sd * 0.1 * s, -0.158 * s, 0.6 * s), dk))
+    if scarf:                         # écharpe : tour de cou + pan qui tombe devant
+        sm = mat_lines(key + '_echarpe', hexc(scarf), 'coat', n=40.0)
+        _add(torus(key + '_echarpe', 0.12 * s, 0.05 * s, (0, -0.005 * s, 0.9 * s), sm))
+        _add(box(key + '_echarpe_pan', (0.07 * s, 0.03 * s, 0.22 * s), (0.07 * s, -0.17 * s, 0.76 * s), sm, bevel=0.01 * s, rot=(0.12, 0, 0.1)))
+    for sd in (-1, 1):                # poignets côtes au bout des manches
+        _add(cyl(f'{key}_manchette{sd}', 0.063 * s, 0.04 * s, (0, 0, -0.335 * s), dk), arms[sd])
     for o in parts:
         outline(o, 0.011 * s if o is not head else 0.016 * s)
     # visage : calques yeux et bouche (un objet par expression, montré / caché dans le temps)
@@ -802,7 +826,10 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
     mouths = {}
     for k in visages.MOUTHS:
         o = face_cap(f'{key}_bouche_{k}', hr, f'{VDIR}/mouth_{k}.png', 0, hctr, 2.0); o.hide_render = (k != 'smile'); mouths[k] = o
-    c = dict(root=root, body=body, legs=legs, arms=arms, neck=neck, eyes=eyes, mouths=mouths, s=s, hr=hr,
+    fxs = {}
+    for k in visages.FX:
+        o = face_cap(f'{key}_fx_{k}', hr, f'{VDIR}/fx_{k}.png', 0, hctr, 3.0); o.hide_render = (k != 'none'); fxs[k] = o
+    c = dict(root=root, body=body, legs=legs, arms=arms, neck=neck, eyes=eyes, mouths=mouths, fx=fxs, s=s, hr=hr,
              hands={sd: arms[sd].children[-1] if False else [ch for ch in arms[sd].children if ch.name.startswith(f'{key}_main')][0] for sd in (-1, 1)})
     CHARS[key] = c
     return c
@@ -900,8 +927,34 @@ def walk(c, t0, t1, p0, p1, steps_per_s=2.2):
         key_rot(c['legs'][-1], f, (sw, 0, 0)); key_rot(c['legs'][1], f, (-sw, 0, 0))
         key_rot(c['arms'][-1], f, (-sw * 0.8, 0.15, 0)); key_rot(c['arms'][1], f, (sw * 0.8, -0.15, 0))
 
+BIG = {'shock': 'up', 'wide': 'up', 'angry': 'down', 'wince': 'down', 'happy': 'up', 'proud': 'up', 'worried': 'down'}
 def expr(c, timeline):
+    """Expression + réaction de la tête à chaque changement fort (étirement vers le haut, ou écrasement)."""
     show_timeline(c['eyes'], timeline)
+    n = c['neck']
+    for t, k in timeline:
+        if t <= 0 or k not in BIG:
+            continue
+        f = F(t)
+        st = (0.94, 0.94, 1.1) if BIG[k] == 'up' else (1.07, 1.07, 0.92)
+        for ff_, sc_ in ((f - 1, (1, 1, 1)), (f + 2, st), (f + 5, tuple(1 + (v - 1) * -0.3 for v in st)), (f + 8, (1, 1, 1))):
+            n.scale = sc_; n.keyframe_insert('scale', frame=max(1, ff_))
+
+def fx_tl(c, timeline):
+    show_timeline(c['fx'], timeline)
+
+def brows_tl(t0, t1, base='neutral', up='talkup'):
+    """Sourcils qui montent sur les syllabes accentuées d'une réplique (comme TOI), sinon expression de base."""
+    tl = [(t0, base)]; st = base; last = t0
+    t = t0
+    while t < t1:
+        i = int(t * FPS)
+        loud = ENV[i] > 0.8 if ENV and i < len(ENV) else int(t * 2) % 3 == 0
+        want = up if loud else base
+        if want != st and t - last >= 0.35:
+            tl.append((t, want)); st = want; last = t
+        t += 1 / FPS
+    return tl + [(t1, base)]
 
 def mouth_tl(c, timeline):
     show_timeline(c['mouths'], timeline)
@@ -930,7 +983,7 @@ def talking(t0, t1, open_k='talk', rest='smile'):
 
 # ================================================================ DISTRIBUTION
 hero = char('hero', '#2f9a4a', '#2a2f45', tall=1.06, strings='#e8f4e8', blush=True)
-gus = char('gus', '#6a4a2a', '#3a3a4a', tall=1.0, cap='#3a2a1a', wrinkles=True)
+gus = char('gus', '#6a4a2a', '#3a3a4a', tall=1.0, cap='#3a2a1a', wrinkles=True, jacket=True, scarf='#b8322a')
 bastien = char('bastien', '#f2a72e', '#3a5a9a', tall=1.08, cap='#1a1a22', strings='#fff4d8')
 # téléphone de Bastien (dans la main droite)
 ph_ = box('tel', (0.09, 0.015, 0.17), (0, -0.06, -0.02), mat_basic('tel', hexc('#15151a'), rough=0.2), bevel=0.01)
@@ -953,7 +1006,8 @@ for i in range(44):
     elif hc:
         kw['hair'] = hc[0]; kw['hair_color'] = hc[1]; kw['girl'] = hc[0] in ('long', 'bun')
     e = char(f'fig{i}', EXTRA_TOPS[i % len(EXTRA_TOPS)], EXTRA_PANTS[(i * 3) % len(EXTRA_PANTS)], tall=random.uniform(0.95, 1.1),
-             coat=(i % 4 == 1), blush=(i % 3 == 0), **kw)
+             coat=(i % 4 == 1), blush=(i % 3 == 0), jacket=(i % 4 == 3), strings=('#f4f4f4' if i % 4 == 2 else None),
+             scarf=(['#e8d8b0', '#c03a5a', '#3a6ac0', '#f0c030'][i % 4] if i % 5 == 1 else None), **kw)
     extras.append(e)
 
 tick('figurants')
@@ -993,7 +1047,9 @@ place(gus, F(12.55), *GUS_SIDE, G2P); pose(gus, F(12.55), 'stand')
 pose(gus, F(23.6), 'stand'); pose(gus, F(24.3), 'cross')
 place(gus, F(24.3), *GUS_SIDE, G2P)
 head(gus, F(24.3), 0.05, 0.0); head(gus, F(26.0), 0.12, 0.15)
-expr(gus, [(0, 'sing'), (6.0, 'wince'), (6.8, 'neutral'), (7.0, 'smug'), (11.7, 'neutral'), (17.0, 'wide'), (20.0, 'neutral'), (24.2, 'annoyed')])
+expr(gus, [(0, 'sing'), (6.0, 'wince'), (6.8, 'neutral'), (7.0, 'proud')] + brows_tl(8.48, 10.29, 'smug', 'talkup')[1:] +
+     [(10.4, 'worried'), (11.7, 'neutral'), (17.0, 'shock'), (20.0, 'worried'), (24.2, 'angry')] + brows_tl(25.6, 27.15, 'angry', 'annoyed')[1:])
+fx_tl(gus, [(0, 'none'), (6.0, 'sweat'), (6.8, 'none'), (7.0, 'sparkle'), (8.4, 'none'), (17.0, 'sweat'), (21.6, 'none'), (24.2, 'vein')])
 mouth_tl(gus, [(0, 'o'), (4.4, 'oo'), (5.0, 'o'), (5.4, 'oo'), (6.4, 'o'), (6.8, 'flat'), (7.0, 'smirk')] +
          talking(8.48, 10.29, 'talk', 'smirk') + [(11.7, 'smile'), (17.0, 'o'), (20.0, 'flat')] +
          talking(24.21, 27.15, 'talk', 'frown'))
@@ -1009,9 +1065,10 @@ place(hero, F(12.2), SEAT[0], SEAT[1] + 0.06, FACE_PIANO); pose(hero, F(12.2), '
 play_piano(hero, 12.25, DUR, fast=1.5)
 for t in [12.3 + 0.6 * k for k in range(25)]:
     head(hero, F(t), 0.1, -0.85 + 0.12 * math.sin(t * 3)); head(hero, F(t + 0.3), -0.08, -0.85 - 0.12 * math.sin(t * 3))
-expr(hero, [(0, 'neutral'), (6.7, 'happy'), (8.4, 'neutral'), (10.4, 'wide'), (12.6, 'focus'), (14.3, 'sing'), (16.2, 'happy'), (17.4, 'sing'), (22.0, 'happy'), (24.2, 'sing')])
+expr(hero, [(0, 'neutral'), (6.7, 'happy')] + brows_tl(6.85, 8.32, 'neutral', 'talkup')[1:] + [(8.4, 'neutral'), (10.4, 'wide'), (12.6, 'focus'), (14.3, 'sing'), (16.2, 'happy'), (17.4, 'sing'), (22.0, 'happy'), (24.2, 'sing')])
 mouth_tl(hero, [(0, 'smile')] + talking(6.8, 8.32, 'talk', 'smile') + [(10.4, 'o'), (12.6, 'flat'), (14.4, 'o'), (15.0, 'oo'), (15.4, 'o'), (15.8, 'oo'),
                                                                  (16.2, 'grin'), (17.4, 'o'), (18.6, 'oo'), (19.6, 'o'), (21.0, 'oo'), (22.0, 'grin'), (24.2, 'o')])
+fx_tl(hero, [(0, 'none'), (16.2, 'sparkle'), (17.4, 'none'), (22.0, 'sparkle'), (24.2, 'none')])
 
 # --- Bastien : à droite, sort son téléphone
 BAS = (1.85, -2.5)
@@ -1020,7 +1077,7 @@ place(bastien, F(9.0), 6.0, -12.0, 0)
 walk(bastien, 10.0, 13.5, (4.5, -6.0), BAS)
 place(bastien, F(13.6), *BAS, face_to(BAS[0], BAS[1], 0.0, -0.4)); pose(bastien, F(13.6), 'stand')
 pose(bastien, F(16.0), 'stand'); pose(bastien, F(16.7), 'phone')
-expr(bastien, [(0, 'neutral'), (16.0, 'wide'), (17.4, 'happy')])
+expr(bastien, [(0, 'neutral'), (16.0, 'wide')] + brows_tl(16.15, 17.32, 'wide', 'talkup')[1:] + [(17.4, 'happy')])
 mouth_tl(bastien, [(0, 'smile')] + talking(16.1, 17.32, 'talk', 'grin'))
 
 # --- figurants : passants dans le hall au début, puis 3, puis 40 autour du piano
@@ -1049,7 +1106,7 @@ for i, e in enumerate(extras):
         place(e, 1, -8 + i, -9 - i, 0)
         walk(e, start, 18.6 + i * 0.2, (-6.5 + i * 1.5, -8.5 - i), tgt)
         place(e, F(18.7 + i * 0.2), *tgt, face_to(*tgt, 0, -0.4)); pose(e, F(18.7 + i * 0.2), 'stand')
-        expr(e, [(0, 'neutral'), (18.8, 'wide'), (21.0, 'happy')])
+        expr(e, [(0, 'neutral'), (18.8, 'shock'), (21.0, 'happy')])
         mouth_tl(e, [(0, 'flat'), (18.8, 'o'), (21.0, 'grin')])
     else:
         t_cross = random.uniform(0.0, 4.0)
@@ -1062,7 +1119,7 @@ for i, e in enumerate(extras):
         # puis rejoignent la foule (40) : ils sont posés autour du piano dès 19,4 s
         tgt = ring_pos(i, len(extras), 1.9, 4.6)
         place(e, F(19.5), *tgt, face_to(*tgt, 0, -0.4) + _rng.uniform(-0.3, 0.3)); pose(e, F(19.5), 'stand')
-        expr(e, [(0, 'neutral'), (19.5, random.choice(['wide', 'happy', 'happy', 'sing']))])
+        expr(e, [(0, 'neutral'), (19.5, random.choice(['wide', 'shock', 'happy', 'happy', 'sing', 'proud']))])
         mouth_tl(e, [(0, 'flat'), (19.5, random.choice(['o', 'grin', 'smile', 'open']))])
         if i % 5 == 0:
             pose(e, F(20.0), 'wave'); pose(e, F(20.6), 'stand'); pose(e, F(21.2), 'wave')
