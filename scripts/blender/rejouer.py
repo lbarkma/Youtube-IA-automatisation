@@ -311,6 +311,8 @@ def arms_from(hands, s):
     return out
 
 cam_d = bpy.data.cameras.new('cam'); cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 24
+SHOTS = {sh['i']: sh for sh in S['shots']}
+cam_d.dof.use_dof = True
 cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
 cam.rotation_mode = 'QUATERNION'
 # lumière d'appoint de face (comme la lumière d'ambiance du moteur) : un soleil sans ombre qui suit la caméra, pour que rien de
@@ -336,6 +338,20 @@ for i, fr in enumerate(FR):
     for k in range(4):
         add(cam, 'rotation_quaternion', k, f, cq[k])
     add(cam_d, 'lens', -1, f, 12.0 / math.tan(math.radians(c_['fov']) / 2))   # capteur 24 mm en hauteur : même champ vertical que le moteur
+    # netteté (comme le moteur) : sur le perso nommé le plus près du centre de l'image ; plans larges presque tout nets
+    fwd = cq @ Vector((0, 0, -1)); best = None
+    for c in fr['chars']:
+        if not c['vis']:
+            continue
+        hv = P(c['head']) - cp; z = hv.dot(fwd)
+        if z < 0.3:
+            continue
+        off = (hv - fwd * z).length / z + (0.25 if c['extra'] else 0.0)
+        if best is None or off < best[0]:
+            best = (off, z)
+    framing = SHOTS.get(fr['shot'], {}).get('framing', 'medium')
+    add(cam_d, 'dof.focus_distance', -1, f, best[1] if best else 5.0)
+    add(cam_d, 'dof.aperture_fstop', -1, f, {'closeup': 2.0, 'medium': 2.8, 'over_shoulder': 2.4, 'insert': 2.8}.get(framing, 8.0))
     seen = set()
     for c in fr['chars']:
         b = CH[c['key']]; seen.add(c['key'])
