@@ -16,14 +16,31 @@ permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -c "import json; c = json.load(open('.github/blender_longue.json')); print(c['spec_asset'])" > /tmp/spec_name
+          gh release download rendus-3d -p "$(cat /tmp/spec_name)" -O /tmp/spec.json
+          # l'export du moteur prend ~3 s par image sur GitHub : découpé aux changements de plan, ~400 images par machine
+          read T0 T1 FPS N < <(python3 -c "import json; c = json.load(open('.github/blender_longue.json')); t0 = c.get('t0', 0); t1 = min(c.get('t1', 1e9), json.load(open('/tmp/spec.json'))['duration']); print(t0, t1, c.get('fps', 30), max(1, min(20, c.get('export_parts', round((t1 - t0) * c.get('fps', 30) / 400) or 1))))")
+          echo "parts=$(python3 scripts/blender/fusion_export.py parts /tmp/spec.json $T0 $T1 $FPS $N)" >> "$GITHUB_OUTPUT"
+
   export:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    outputs:
-      chunks: ${{ steps.c.outputs.chunks }}
-      name: ${{ steps.c.outputs.name }}
-      res: ${{ steps.c.outputs.res }}
-      samples: ${{ steps.c.outputs.samples }}
+    strategy:
+      fail-fast: true
+      max-parallel: 8
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,14 +58,38 @@ jobs:
           gh release download rendus-3d -p "$(cat /tmp/spec_name)" -O /tmp/spec.json
           gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
           tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d && rm /tmp/polyhaven-assets.tar.gz
-      - name: Export du moteur
+      - name: Export du moteur ${{ matrix.part[0] }} → ${{ matrix.part[1] }} s
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: |
-          read T0 T1 FPS < <(python3 -c "import json; c = json.load(open('.github/blender_longue.json')); print(c.get('t0', 0), c.get('t1', 1e9), c.get('fps', 30))")
-          node etsi/anim3d/export_blender.js /tmp/spec.json export $T0 $T1 $FPS 2>&1 | grep -v "^\s*at " | tail -n 40
-          ls -la export export/sets export/props | head -40
+          FPS=$(python3 -c "import json; print(json.load(open('.github/blender_longue.json')).get('fps', 30))")
+          node etsi/anim3d/export_blender.js /tmp/spec.json export ${{ matrix.part[0] }} ${{ matrix.part[1] }} $FPS 2>&1 | grep -v "^\s*at " | tail -n 40
+          test -f export/scene.json
           echo "calque : $(ls export/calque | wc -l) images"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: export-${{ matrix.part[0] }}
+          path: export
+          retention-days: 3
+
+  fusion:
+    needs: export
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.c.outputs.chunks }}
+      name: ${{ steps.c.outputs.name }}
+      res: ${{ steps.c.outputs.res }}
+      samples: ${{ steps.c.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: export-*
+          path: parts
+      - name: Recollage des morceaux d'export (dans l'ordre du temps)
+        run: |
+          python3 scripts/blender/fusion_export.py fusion export $(ls -d parts/export-* | python3 -c "import sys; print(' '.join(sorted(sys.stdin.read().split(), key=lambda p: float(p.split('export-')[1]))))")
+          ls -la export export/sets export/props | head -40
       - uses: actions/upload-artifact@v4
         with:
           name: export
@@ -68,14 +109,14 @@ jobs:
           PY
 
   rendu:
-    needs: export
+    needs: fusion
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 8
       matrix:
-        frames: ${{ fromJson(needs.export.outputs.chunks) }}
+        frames: ${{ fromJson(needs.fusion.outputs.chunks) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -98,7 +139,7 @@ jobs:
       - name: Rendu Cycles ${{ matrix.frames }}
         run: |
           python scripts/blender/rejouer.py --scene export --ph /tmp/ph --out out --frames ${{ matrix.frames }} \
-            --res ${{ needs.export.outputs.res }} --samples ${{ needs.export.outputs.samples }} 2>&1 | grep -E "\[rejouer\]|Error|Traceback|line [0-9]+" || true
+            --res ${{ needs.fusion.outputs.res }} --samples ${{ needs.fusion.outputs.samples }} 2>&1 | grep -E "\[rejouer\]|Error|Traceback|line [0-9]+" || true
           ls out/frames | wc -l
           test "$(ls out/frames | wc -l)" -gt 0
       - uses: actions/upload-artifact@v4
@@ -108,7 +149,7 @@ jobs:
           retention-days: 3
 
   montage:
-    needs: [export, rendu]
+    needs: [fusion, rendu]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -131,7 +172,7 @@ jobs:
           echo "images : $(ls frames | wc -l) / $NF"; test "$(ls frames | wc -l)" -eq "$NF"
           read AUDIO T0 FPS < <(python3 -c "import json; c = json.load(open('.github/blender_longue.json')); print(c.get('audio_asset', '-'), c.get('t0', 0), c.get('fps', 30))")
           [ "$AUDIO" != "-" ] && gh release download rendus-3d -p "$AUDIO" -O /tmp/son.bin || true
-          NAME=${{ needs.export.outputs.name }}
+          NAME=${{ needs.fusion.outputs.name }}
           python scripts/blender/montage_longue.py frames export /tmp/son.bin $T0 $FPS "$NAME.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
           gh release upload rendus-3d "$NAME.mp4" --clobber
