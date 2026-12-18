@@ -64,7 +64,7 @@ for i, f in enumerate(names):
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     cur = [c for c in caps if c['s'] - 0.02 <= t < c['e'] + 0.08]
     if cur:
-        draw_caption(d, cur[-1]['w'], int(H * 0.66))
+        draw_caption(d, cur[-1]['w'], int(H * 0.80))   # sous les visages des gros plans
     draw_choice(d, optA, int(H * 0.12), (220, 70, 60), tA, t)
     draw_choice(d, optB, int(H * 0.12) + 140, (50, 110, 220), tB, t)
     im.alpha_composite(ov)

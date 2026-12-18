@@ -501,7 +501,15 @@ a = s0; b = min(e0, s0 + 0.9)
 close(lea, LEA, L2H, 0.0, b, yaw=-35, dist=1.15, up=0.28)
 close(hero, HERO, H2L, b, b + 0.7, yaw=35, dist=0.95, up=0.12)
 shot(b + 0.7, b + 1.7, (1.15, -3.9, 1.75), (1.05, -3.5, 1.72), (-0.3, 3.0, 1.45), lens=24, fstop=6)
-shot(b + 1.7, e0, (1.65, -0.7, 1.5), (1.5, -0.85, 1.48), ((HERO[0] + LEA[0]) / 2, (HERO[1] + LEA[1]) / 2, 1.3), lens=26, fstop=4)
+_ax = Vector((HERO[0] - LEA[0], HERO[1] - LEA[1])).normalized(); _pp = Vector((-_ax.y, _ax.x))
+if _pp.x < 0:
+    _pp = -_pp
+MID = Vector(((HERO[0] + LEA[0]) / 2, (HERO[1] + LEA[1]) / 2))
+def two(t0, t1, z_look=1.2, dist=2.1):
+    """Plan à deux (héros + Léa) en 9:16 : caméra sur le côté ouvert, objectif large pour garder les deux visages."""
+    c0 = MID + _pp * dist; c1 = MID + _pp * (dist - 0.2)
+    return shot(t0, t1, (c0.x, c0.y, 1.5), (c1.x, c1.y, 1.48), (MID.x, MID.y, z_look), lens=19, fstop=5)
+two(b + 1.7, e0)
 # L1 « Léa, ta crush : deux sur dix. »
 t2 = wt(1, 'deux', T[1][1] - 0.7)
 close(lea, LEA, L2H, e0, t2 + 0.45, yaw=-32, dist=1.3, up=0.25, lens=30)
@@ -515,7 +523,7 @@ shot(T[3][0], tm, (0.25, -1.45, 1.55), (0.2, -1.2, 1.6), (-1.0, 2.5, 1.75), (-1.
 close(prof, PROF_B, P2H, tm, T[3][1] - 0.45, yaw=10, dist=1.45, up=0.25)
 close(hero, HERO, H2L, T[3][1] - 0.45, T[4][0] + 0.45, yaw=35, dist=1.0, up=0.1)
 # L4 les cahiers tombent, tu ramasses
-shot(T[4][0] + 0.45, t_pick, (1.9, 0.3, 1.45), (1.8, 0.1, 1.35), ((HERO[0] + LEA[0]) / 2, (HERO[1] + LEA[1]) / 2, 0.95), lens=26, fstop=4)
+two(T[4][0] + 0.45, t_pick, z_look=0.85, dist=2.5)
 mid = ((HERO[0] + LEA[0]) / 2, (HERO[1] + LEA[1]) / 2)
 shot(t_pick, T[5][0], (HERO[0] + 1.75, HERO[1] + 1.05, 1.1), (HERO[0] + 1.6, HERO[1] + 0.95, 1.05), (HERO[0] - 0.3, HERO[1] + 0.35, 0.45), lens=24, fstop=3)
 # L5 « Quatre ! Cinq ! SIX ! »
@@ -526,7 +534,7 @@ close(lea, LEA, L2H, tq[2], T[6][0], yaw=-36, dist=1.2, up=0.3, push=0.2)
 close(lea, LEA, L2H, T[6][0], T[7][0], yaw=-32, dist=1.05, up=0.1)
 # L7 le café ; « Sept ! »
 ts = wt(7, 'sept', T[7][1] - 0.6)
-shot(T[7][0], ts, (1.65, -0.7, 1.5), (1.5, -0.85, 1.48), (mid[0], mid[1], 1.32), lens=28, fstop=3.5)
+two(T[7][0], ts)
 close(lea, LEA, L2H, ts, T[8][0], yaw=-30, dist=1.3, up=0.3)
 # L8 Léa « D'accord… à seize heures ? »
 close(lea, LEA, L2H, T[8][0], T[9][0], yaw=-34, dist=1.0, up=0.1)
