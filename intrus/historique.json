@@ -639,6 +639,22 @@
     "fish",
     "apple"
    ]
+  },
+  {
+   "ep": 42,
+   "date": "2026-12-18",
+   "slot": 17,
+   "seed": 42007,
+   "video_id": "KeFNptdoeL0",
+   "title": "Odd Umbrella Out Challenge! How Far Can You Go? #42",
+   "theme": "",
+   "objects": [
+    "mushroom",
+    "house",
+    "umbrella",
+    "cat",
+    "star"
+   ]
   }
  ]
 }
