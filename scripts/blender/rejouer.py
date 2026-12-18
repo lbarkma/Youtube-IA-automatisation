@@ -102,7 +102,7 @@ try:
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception as e:
     print('colormgmt', e)
-sc.view_settings.exposure = 0.55
+sc.view_settings.exposure = float(os.environ.get("REJOUER_EXPO", "0.55"))
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 93
 
 # --- lumière : ciel HDRI + soleil chaud (même réglage que la gare, validé par Bryan)
@@ -343,12 +343,8 @@ rng = random.Random(3)
 for i, fr in enumerate(FR):
     f = F(i)
     c_ = fr['cam']; cp = P(c_['p']); cq = Qcam(c_['q'])
-    for k in range(3):
-        add(cam, 'location', k, f, cp[k])
-    for k in range(4):
-        add(cam, 'rotation_quaternion', k, f, cq[k])
-    add(cam_d, 'lens', -1, f, 12.0 / math.tan(math.radians(c_['fov']) / 2))   # capteur 24 mm en hauteur : même champ vertical que le moteur
-    # netteté (comme le moteur) : sur le perso nommé le plus près du centre de l'image ; plans larges presque tout nets
+    framing = SHOTS.get(fr['shot'], {}).get('framing', 'medium')
+    # sujet = perso nommé le plus près du centre de l'image (netteté, hauteur de caméra)
     fwd = cq @ Vector((0, 0, -1)); best = None
     for c in fr['chars']:
         if not c['vis']:
@@ -358,9 +354,23 @@ for i, fr in enumerate(FR):
             continue
         off = (hv - fwd * z).length / z + (0.25 if c['extra'] else 0.0)
         if best is None or off < best[0]:
-            best = (off, z)
-    framing = SHOTS.get(fr['shot'], {}).get('framing', 'medium')
-    add(cam_d, 'dof.focus_distance', -1, f, best[1] if best else 5.0)
+            best = (off, z, P(c['head']))
+    # pas de contre-plongée sur un plan de dialogue : un vrai visage 3D vu d'en dessous montre le menton (le dessin plat du
+    # moteur, lui, ne change pas). La caméra monte à hauteur des yeux et s'incline pour garder le sujet au même endroit.
+    if best and framing in ('closeup', 'medium', 'over_shoulder') and cp.z < best[2].z - 0.12:
+        hz = best[2]; d = math.hypot(hz.x - cp.x, hz.y - cp.y) or 1.0
+        nz = hz.z - 0.12
+        da = math.atan2(hz.z - nz, d) - math.atan2(hz.z - cp.z, d)      # le sujet monte moins : on baisse l'objectif d'autant
+        right = cq @ Vector((1, 0, 0)); right.z = 0
+        if right.length > 1e-3:
+            cq = Quaternion(right.normalized(), da) @ cq
+        cp = Vector((cp.x, cp.y, nz))
+    for k in range(3):
+        add(cam, 'location', k, f, cp[k])
+    for k in range(4):
+        add(cam, 'rotation_quaternion', k, f, cq[k])
+    add(cam_d, 'lens', -1, f, 12.0 / math.tan(math.radians(c_['fov']) / 2))   # capteur 24 mm en hauteur : même champ vertical que le moteur
+    add(cam_d, 'dof.focus_distance', -1, f, ((best[2] - cp).length if best else 5.0))
     add(cam_d, 'dof.aperture_fstop', -1, f, {'closeup': 2.0, 'medium': 2.8, 'over_shoulder': 2.4, 'insert': 2.8}.get(framing, 8.0))
     seen = set()
     for c in fr['chars']:
