@@ -94,6 +94,11 @@
      "on": "lea"
     },
     {
+     "who": "lea",
+     "text": "[shy] D'accord… à seize heures ?",
+     "to": "hero"
+    },
+    {
      "who": "narr",
      "text": "[whispers] Mais derrière toi… Théo a tout vu. Sa note s'effondre. Dix… cinq… deux.",
      "on": "theo"
@@ -102,6 +107,11 @@
      "who": "theo",
      "text": "[sad] Tu savais que je l'aimais. Et tu le fais devant moi ?",
      "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Il tourne les talons… et s'en va. Sa note tombe à zéro.",
+     "on": "theo"
     },
     {
      "who": "narr",
