@@ -233,15 +233,17 @@ def outfit(c):
         hair = r.get('hair')
         return dict(top_color=r.get('color', '#3a7ad0'), pants=r.get('pants', '#2a2f45'),
                     cap=(r.get('accColor') or '#1a1a22') if 'cap' in acc else None,
-                    hair={'long': 'long', 'bun': 'bun'}.get(hair), hair_color=r.get('hairColor', '#2a1a12'),
+                    hair={'long': 'long', 'bun': 'bun', 'short': 'short', 'curly': 'short', 'bob': 'long', 'spiky': 'short'}.get(hair) if c['role'] != 'hero' and 'cap' not in acc else None, hair_color=r.get('hairColor', '#2a1a12'),
                     girl=bool(r.get('girl')), wrinkles=bool(r.get('wrinkles')), blush=c['role'] == 'hero' or bool(r.get('girl')),
                     strings=r.get('strings', '#f4f4f4') if r.get('top') == 'hoodie' else None,
                     jacket=r.get('top') == 'jacket', coat=r.get('top') == 'coat')
-    o = c['o'] or {}
+    o = c['o'] or {}; x = c.get('x') or {}
     rnd = random.Random(c['key'])
+    girl = bool(x.get('lashes') or x.get('longHair') or x.get('pigtails') or x.get('bun') or x.get('ponytail'))
+    hair = None if o.get('hat') == 'cap' else ('bun' if x.get('bun') else 'long' if girl else 'short' if o.get('hat') == 'hair' else None)
     return dict(top_color=o.get('jacket', '#3a7ad0'), pants=o.get('pants', '#2a2f45'),
-                cap=o.get('cap') if o.get('hat') == 'cap' else None, hair=None, hair_color=o.get('hair', '#2a1a12'),
-                girl=False, wrinkles=False, blush=False, strings='#f4f4f4' if rnd.random() < 0.3 else None,
+                cap=o.get('cap') if o.get('hat') == 'cap' else None, hair=hair, hair_color=o.get('hair', '#2a1a12'),
+                girl=girl, wrinkles=bool(x.get('wrinkles')), blush=girl, strings='#f4f4f4' if rnd.random() < 0.3 else None,
                 jacket=rnd.random() < 0.25, coat=False)
 
 EYES = {None: 'neutral', 'neutral': 'neutral', 'calm': 'neutral', 'smile': 'happy', 'grin': 'happy', 'laugh': 'happy', 'smile_closed': 'happy',
@@ -376,7 +378,7 @@ for i, fr in enumerate(FR):
         hx, hy = P(c['head'])[0], P(c['head'])[1]
         a_cam = math.atan2(cp.x - hx, -(cp.y - hy))       # angle « regarde vers la caméra » (0 = vers -y)
         d = (a_cam - c['yaw'] + math.pi) % (2 * math.pi) - math.pi
-        add(b['neck'], 'rotation_euler', 2, f, max(-0.6, min(0.6, d * 0.7)))
+        add(b['neck'], 'rotation_euler', 2, f, max(-1.0, min(1.0, d * 0.85)))   # visage lisible comme les dessins du moteur (toujours vers nous)
         # visage
         e = EYES.get(c.get('expr'), 'neutral')
         talk = c.get('talk', 0)

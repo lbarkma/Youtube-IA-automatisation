@@ -107,7 +107,7 @@ function serve() {
         const head = [r(hp.x, 3), r(hp.y, 3), r(hp.z, 3)];
         const card = c.card ? [r(c.card.scale.x, 3), r(c.card.scale.y, 3), r(c.card.rotation.y, 3), r(c.card.position.y, 3)] : null;
         const rs = r(sc.y, 4), hr = c.head2d ? r(c.head2d.r * rs * (c.card ? c.card.scale.y : 1), 4) : null;
-        out.chars.push({ rs, hr, role: c.spec.role, extra: ex, key: ex ? 'x:' + JSON.stringify(c.o) : c.spec.role, o: c.o, vis, p: v.toArray().map(x => r(x)), yaw: r(c.root.rotation.y), s: r(c.scale || 1),
+        out.chars.push({ rs, hr, role: c.spec.role, extra: ex, key: ex ? 'x:' + JSON.stringify(c.o) + JSON.stringify(c.x || {}) : c.spec.role, o: c.o, x: c.x || null, vis, p: v.toArray().map(x => r(x)), yaw: r(c.root.rotation.y), s: r(c.scale || 1),
           act: st.act, expr: st.expr, head, handsL, card, talk: st.talk == null ? 0 : r(st.talk, 2), seated: !!st.seated, hands, holding: c.spec.holding || null, label: c.spec.label && !c.spec.label.off ? c.spec.label : null });
       }
       out.calque = window.__calque();

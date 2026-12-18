@@ -531,6 +531,19 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
     elif hair == 'bun':
         hm = mat_flat(key + '_cheveux', hexc(hair_color), 0.35)
         b_ = sphere(key + '_chignon', hr * 0.42, (0, hr * 0.3, hr * 2.0), hm); b_.parent = neck; parts.append(b_)
+    elif hair == 'short':       # cheveux courts : calotte de mèches au-dessus du front (garçons, figurants)
+        hm = mat_lines(key + '_cheveux', hexc(hair_color), 'hair', n=22.0)
+        hh = sphere(key + '_cheveux', hr * 1.05, (0, hr * 0.04, hr * 0.92), hm, seg=48)
+        hh.parent = neck; parts.append(hh)
+        hh.data = hh.data.copy()
+        me = hh.data; bm = bmesh.new(); bm.from_mesh(me)
+        for f in list(bm.faces):
+            c = f.calc_center_median()
+            if c.z < hr * (0.42 if c.y < -hr * 0.2 else 0.05):
+                bm.faces.remove(f)
+        for v in [v for v in bm.verts if not v.link_faces]:
+            bm.verts.remove(v)
+        bm.to_mesh(me); bm.free()
     elif hair == 'tufts':
         hm = mat_flat(key + '_cheveux', hexc(hair_color), 0.5)
         for sd in (-1, 1):
