@@ -96,6 +96,8 @@ def _eye(d, im, cx, side, lid=0.35, look=(0, 0), wide=1.0, lashes=False, lid_til
     _ell(d, ix + 0.01, iy - 0.02 * wide, rx * 0.55, ry * 0.45, fill=INK)
     _ell(d, ix - 0.035 * wide, iy + 0.05 * wide, 0.032 * wide, 0.038 * wide, fill=WHITE)
     _ell(d, ix + 0.04 * wide, iy - 0.06 * wide, 0.014 * wide, 0.014 * wide, fill=WHITE)
+    # reflet bas en croissant (lumière qui remonte dans l'iris, comme TOI)
+    _stroke(d, _arcpts(ix, iy - 0.005, rx * 0.62, ry * 0.6, 215, 325, 12), W * 0.35, W * 0.35, col=(190, 160, 255, 255))
     # paupière : efface le haut de l'iris, puis trait épais qui dépasse au coin extérieur
     cut = iy + ry - 2 * ry * lid
     ext = 0.06

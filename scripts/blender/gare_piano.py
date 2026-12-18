@@ -46,6 +46,33 @@ def hexc(h, a=1.0):
     return tuple(((x / 12.92) if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) for x in c) + (a,)
 
 _mats = {}
+SUN_DIR = Vector((0, 0, 1))      # direction VERS le soleil (posée quand le soleil est créé)
+def _cel(nt, col_socket_or_value):
+    """2 tons TOI : face éclairée = couleur, face à l'ombre = couleur foncée tirée vers le violet (frontière nette)."""
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    dot = nt.nodes.new('ShaderNodeVectorMath'); dot.operation = 'DOT_PRODUCT'
+    nt.links.new(geo.outputs['Normal'], dot.inputs[0]); dot.inputs[1].default_value = tuple(SUN_DIR)
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'CONSTANT'
+    ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+    ramp.color_ramp.elements[1].position = 0.08; ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    nt.links.new(dot.outputs['Value'], ramp.inputs[0])
+    shade = nt.nodes.new('ShaderNodeMix'); shade.data_type = 'RGBA'; shade.blend_type = 'MULTIPLY'
+    # ShaderNodeMix (RGBA) : entrées 0 = facteur, 6 = A couleur, 7 = B couleur ; sortie 2 = couleur
+    shade.inputs[0].default_value = 1.0
+    if isinstance(col_socket_or_value, tuple):
+        shade.inputs[6].default_value = col_socket_or_value
+    else:
+        nt.links.new(col_socket_or_value, shade.inputs[6])
+    shade.inputs[7].default_value = (0.7, 0.66, 0.84, 1)
+    out = nt.nodes.new('ShaderNodeMix'); out.data_type = 'RGBA'
+    nt.links.new(ramp.outputs['Color'], out.inputs[0])
+    nt.links.new(shade.outputs[2], out.inputs[6])
+    if isinstance(col_socket_or_value, tuple):
+        out.inputs[7].default_value = col_socket_or_value
+    else:
+        nt.links.new(col_socket_or_value, out.inputs[7])
+    return out.outputs[2]
+
 def mat_flat(name, color, emit=0.45, rough=0.6):
     """Matière « dessin » des persos : couleur franche, ombre douce mais jamais sombre."""
     key = (name, color, emit)
@@ -55,8 +82,10 @@ def mat_flat(name, color, emit=0.45, rough=0.6):
     nt = m.node_tree
     nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial')
-    dif = nt.nodes.new('ShaderNodeBsdfDiffuse'); dif.inputs['Color'].default_value = color
-    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = color; em.inputs['Strength'].default_value = 1.0
+    dif = nt.nodes.new('ShaderNodeBsdfDiffuse')
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.0
+    cc = _cel(nt, tuple(color))
+    nt.links.new(cc, dif.inputs['Color']); nt.links.new(cc, em.inputs['Color'])
     mix = nt.nodes.new('ShaderNodeMixShader'); mix.inputs[0].default_value = emit
     nt.links.new(dif.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs[0])
@@ -110,7 +139,42 @@ def mat_lines(name, color, mode='hair', n=16.0, emit=0.35):
     ramp.color_ramp.elements[1].position = 0.06; ramp.color_ramp.elements[1].color = color
     nt.links.new(fr.outputs[0], ramp.inputs[0])
     dif = nt.nodes.new('ShaderNodeBsdfDiffuse'); em = nt.nodes.new('ShaderNodeEmission')
-    nt.links.new(ramp.outputs[0], dif.inputs['Color']); nt.links.new(ramp.outputs[0], em.inputs['Color'])
+    cc = _cel(nt, ramp.outputs[0])
+    nt.links.new(cc, dif.inputs['Color']); nt.links.new(cc, em.inputs['Color'])
+    mix = nt.nodes.new('ShaderNodeMixShader'); mix.inputs[0].default_value = emit
+    nt.links.new(dif.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    _mats[key] = m
+    return m
+
+def mat_cloth(name, color, emit=0.35):
+    """Vêtement : 2 tons + quelques plis dessinés à l'encre (vagues fines et irrégulières, comme TOI)."""
+    key = ('cloth', name, color)
+    if key in _mats:
+        return _mats[key]
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'
+    wv.inputs['Scale'].default_value = 1.6; wv.inputs['Distortion'].default_value = 5.0
+    wv.inputs['Detail'].default_value = 1.0; wv.inputs['Detail Scale'].default_value = 1.5
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    # trait = creux de la vague (fin) ET zone choisie par un bruit (peu de plis, pas des rayures partout)
+    line = nt.nodes.new('ShaderNodeMath'); line.operation = 'LESS_THAN'; line.inputs[1].default_value = 0.025
+    nt.links.new(wv.outputs['Fac'], line.inputs[0])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.5
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    msk = nt.nodes.new('ShaderNodeMath'); msk.operation = 'GREATER_THAN'; msk.inputs[1].default_value = 0.56
+    nt.links.new(nz.outputs['Fac'], msk.inputs[0])
+    both = nt.nodes.new('ShaderNodeMath'); both.operation = 'MULTIPLY'
+    nt.links.new(line.outputs[0], both.inputs[0]); nt.links.new(msk.outputs[0], both.inputs[1])
+    mixc = nt.nodes.new('ShaderNodeMix'); mixc.data_type = 'RGBA'
+    nt.links.new(both.outputs[0], mixc.inputs[0])
+    mixc.inputs[6].default_value = color; mixc.inputs[7].default_value = tuple(c * 0.5 for c in color[:3]) + (1,)
+    dif = nt.nodes.new('ShaderNodeBsdfDiffuse'); em = nt.nodes.new('ShaderNodeEmission')
+    cc = _cel(nt, mixc.outputs[2])
+    nt.links.new(cc, dif.inputs['Color']); nt.links.new(cc, em.inputs['Color'])
     mix = nt.nodes.new('ShaderNodeMixShader'); mix.inputs[0].default_value = emit
     nt.links.new(dif.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs[0])
@@ -445,6 +509,7 @@ wn.links.new(env.outputs['Color'], bg.inputs['Color'])
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(52), 0, math.radians(-38)))
 sun = bpy.context.active_object; sun.data.energy = 5.5; sun.data.angle = math.radians(1.5)
 sun.data.color = (1.0, 0.86, 0.68)
+SUN_DIR = (sun.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
 
 # ---------------------------------------------------------------- hall de gare
 X0, X1 = -10.5, 10.5      # largeur du hall
@@ -703,7 +768,7 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
     root = bpy.data.objects.new(key, None); link(root)
     root.rotation_mode = 'XYZ'
     body = bpy.data.objects.new(key + '_corps', None); link(body); body.parent = root
-    top = mat_lines(key + '_haut', hexc(top_color), 'coat', n=9.0 / s) if coat else mat_flat(key + '_haut', hexc(top_color), emit=0.35)
+    top = mat_lines(key + '_haut', hexc(top_color), 'coat', n=9.0 / s) if coat else mat_cloth(key + '_haut', hexc(top_color))
     pm_ = mat_flat(key + '_bas', hexc(pants), emit=0.3)
     white = mat_flat('blanc', (1, 1, 1, 1), emit=0.62)
     shoe = mat_flat('chaussure', hexc('#f4f4f4'), emit=0.45)
@@ -1080,6 +1145,26 @@ pose(bastien, F(16.0), 'stand'); pose(bastien, F(16.7), 'phone')
 expr(bastien, [(0, 'neutral'), (16.0, 'wide')] + brows_tl(16.15, 17.32, 'wide', 'talkup')[1:] + [(17.4, 'happy')])
 mouth_tl(bastien, [(0, 'smile')] + talking(16.1, 17.32, 'talk', 'grin'))
 
+# --- gestes en parlant (bras libre qui accompagne la phrase, comme TOI)
+def gesture(c, side, t0, t1, rest):
+    a = _arms(0.75, 0.35, 0.25, 0.75, 0.35, 0.25)[side]
+    b = _arms(0.45, 0.7, -0.1, 0.45, 0.7, -0.1)[side]
+    k = 0
+    t = t0
+    key_rot(c['arms'][side], F(t0) - 3, rest[side])
+    while t < t1:
+        key_rot(c['arms'][side], F(t), a if k % 2 == 0 else b); k += 1
+        t += 0.45 + 0.15 * (k % 3)
+    key_rot(c['arms'][side], F(t1) + 6, rest[side])
+gesture(hero, -1, 6.9, 8.3, POSE['shake']['arm'])
+gesture(gus, 1, 8.55, 10.2, POSE['stand']['arm'])
+gesture(gus, -1, 8.8, 10.0, POSE['stand']['arm'])
+gesture(bastien, -1, 16.2, 17.3, POSE['phone']['arm'])
+# Gus bras croisés qui parle : la tête dit « non » sur « je déteste ça »
+for k, t in enumerate([25.9 + 0.22 * i for i in range(6)]):
+    head(gus, F(t), 0.08, 0.15 + (0.18 if k % 2 == 0 else -0.18))
+head(gus, F(27.3), 0.1, 0.15)
+
 # --- figurants : passants dans le hall au début, puis 3, puis 40 autour du piano
 CENTER = (0.0, -1.3)
 _TAKEN = [(-2.3, -2.4), (-0.6, -3.5), (0.0, -0.58), (-1.05, -0.85), (-1.05, -1.4), (-0.9, -2.6), (-0.8, -2.05), (-1.3, -2.2), (-0.5, -2.6), (-1.4, -2.9), (-0.4, -3.1), (-1.0, -3.3), HERO_STAND, (1.85, -2.5), (-1.6, -2.6), (-0.6, -3.2), (0.9, -3.4)]
@@ -1215,11 +1300,37 @@ mid = ((SEAT[0] + HERO_STAND[0]) / 2, (SEAT[1] + HERO_STAND[1]) / 2)
 d_ = Vector((HERO_STAND[0] - SEAT[0], HERO_STAND[1] - SEAT[1], 0)).normalized(); perp = Vector((-d_.y, d_.x, 0))
 if perp.y > 0:
     perp = -perp
-c0, _ = ff(HERO_ST_H, H2G, 32, 2.5, dz=0.1); c1, _ = ff(HERO_ST_H, H2G, 28, 2.25, dz=0.08)
-shot(6.8, 8.4, c0, c1, (mid[0] + 0.1, mid[1], 1.1), lens=30)
+def cheat(c, pos, t0, t1, cam, amount=0.6):
+    """Tourne la tête du perso vers la caméra le temps du plan (côté qui montre le visage)."""
+    sc.frame_set(F(t0)); th = c['root'].rotation_euler.z
+    v = Vector((cam[0] - pos[0], cam[1] - pos[1]))
+    best = max((-amount, amount), key=lambda r: (Vector((math.sin(th + r), -math.cos(th + r))) @ v))
+    n = c['neck']
+    for f, r in ((F(t0) - 1, None), (F(t0), best), (F(t1) - 1, best), (F(t1), None)):
+        sc.frame_set(f); e = n.rotation_euler.copy()
+        if r is not None:
+            e.z = r
+        n.rotation_euler = e; n.keyframe_insert('rotation_euler', frame=f)
+
+def two_shot(t0, t1, a_pos, a_h, b_pos, b_h, favor=0.0, dist=2.3, lens=30):
+    """Plan serré à 2 visages : caméra sur le côté ouvert du couple, légèrement vers celui qu'on favorise (favor -1..1)."""
+    m = Vector(((a_pos[0] + b_pos[0]) / 2, (a_pos[1] + b_pos[1]) / 2, 0))
+    ax = Vector((b_pos[0] - a_pos[0], b_pos[1] - a_pos[1], 0)).normalized()
+    pp = Vector((-ax.y, ax.x, 0))
+    if pp.y > 0:
+        pp = -pp
+    d = (pp + ax * (0.35 * favor)).normalized()
+    hz_ = (a_h + b_h) / 2
+    c0 = tuple(m + d * dist + Vector((0, 0, hz_ + 0.05))); c1 = tuple(m + d * (dist - 0.2) + Vector((0, 0, hz_ + 0.03)))
+    look = tuple(m + Vector((0, 0, hz_ - 0.12)))
+    shot(t0, t1, c0, c1, look, lens=lens)
+    return c0
+
+cam6 = two_shot(6.8, 8.4, SEAT, GUS_SEAT_H[2] - 0.35, HERO_STAND, HERO_ST_H[2], favor=0.5, dist=2.4)
+cheat(hero, HERO_STAND, 6.8, 8.4, cam6, 0.55)
 # 7  Gus debout : « Tant que tu ne me demandes pas d'argent, petit. » (amorce du héros)
-c0, l0 = ff(GUS_ST_H, G2H, 58, 2.7); c1, _ = ff(GUS_ST_H, G2H, 55, 2.45)
-shot(8.4, 10.4, c0, c1, l0, lens=32)
+cam7 = two_shot(8.4, 10.4, GUS_STAND, GUS_ST_H[2], HERO_STAND, HERO_ST_H[2], favor=-0.5, dist=2.2)
+cheat(gus, GUS_STAND, 8.4, 10.4, cam7, 0.5); cheat(hero, HERO_STAND, 8.4, 10.4, cam7, 0.35)
 # 8  « Trois secondes. » insert des mains + éclat doré
 dirh = Vector((perp.x, perp.y, 0))
 shot(10.4, 11.6, tuple(SHAKE + dirh * 1.15 + Vector((0, 0, 0.45))), tuple(SHAKE + dirh * 0.95 + Vector((0, 0, 0.38))), tuple(SHAKE), lens=40, fstop=2.8)
@@ -1246,6 +1357,21 @@ GUS_SD_H = (GUS_SIDE[0], GUS_SIDE[1], hz(gus))
 c0, l0 = ff(GUS_SD_H, G2P, -22, 2.3, look_dz=-0.15); c1, _ = ff(GUS_SD_H, G2P, -18, 1.9)
 shot(24.2, DUR + 0.1, c0, c1, l0, lens=32)
 sc.camera = SHOTS[0][2]
+
+# personne n'est figé : respiration (le buste gonfle) pour tous, regard qui vagabonde pour les figurants
+_rl = random.Random(5)
+for c in CHARS.values():
+    ph = _rl.uniform(0, 6.28); per = _rl.uniform(2.6, 3.6)
+    t = 0.0
+    while t < DUR + 0.5:
+        v = math.sin(ph + 2 * math.pi * t / per)
+        c['body'].scale = (1 + 0.008 * v, 1 + 0.008 * v, 1 + 0.018 * v); c['body'].keyframe_insert('scale', frame=F(t))
+        t += per / 4
+    if c in extras:
+        n = c['neck']; t = _rl.uniform(0, 1.5)
+        while t < DUR:
+            n.rotation_euler = (_rl.uniform(-0.06, 0.08), 0, _rl.uniform(-0.25, 0.25)); n.keyframe_insert('rotation_euler', frame=F(t))
+            t += _rl.uniform(1.2, 2.4)
 
 # règle générale : aucun figurant à moins de 2 m de la caméra (il boucherait le plan) ; on l'écarte le temps du plan
 for t0, t1, cam in SHOTS:
