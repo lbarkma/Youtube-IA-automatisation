@@ -286,6 +286,14 @@ for n, (k, info) in enumerate(cast.items()):
     for o in (b['root'], b['body'], b['neck']):
         o.rotation_mode = 'XYZ'
     CH[k] = b
+# objets tenus que le moteur DESSINE dans la main (téléphone) : petit objet 3D dans la main droite, montré quand le moteur le montre
+PHONE_ACTS = {'phone', 'fid_phone', 'film'}
+for k, info in cast.items():
+    if any(c['key'] == k and ((c.get('act') in PHONE_ACTS) or 'phone' in str(c.get('holding') or '')) for fr in FR for c in fr['chars']):
+        b = CH[k]; hs = b['s']
+        ph_ = L.box(f'{k}_tel', (0.09 * hs * 0.6, 0.015 * hs, 0.17 * hs * 0.6), (0, -0.06 * hs * 0.6, -0.02), L.mat_basic('tel', hexc('#15151a'), rough=0.2), bevel=0.01)
+        ph_.parent = b['hands'][1]; L.outline(ph_, 0.006)
+        b['phone'] = ph_
 tick(f'persos : {len(CH)} ({sum(1 for k in cast if not cast[k]["first"]["extra"])} rôles)')
 
 def arms_from(hands, s):
@@ -374,6 +382,8 @@ for i, fr in enumerate(FR):
             if act in ('walk', 'run') and not c['seated']:
                 lg = ((0.45 if (i // 5 + j) % 2 else -0.45), 0, 0)
             add(b['legs'][sd], 'rotation_euler', 0, f, lg[0])
+        if b.get('phone'):
+            add(b['phone'], 'hide_render', 0, f, 0.0 if (act in PHONE_ACTS or 'phone' in str(c.get('holding') or '')) else 1.0)
         # tête tournée vers la caméra (on voit le visage, comme TOI) : jusqu'à 0,6 rad
         hx, hy = P(c['head'])[0], P(c['head'])[1]
         a_cam = math.atan2(cp.x - hx, -(cp.y - hy))       # angle « regarde vers la caméra » (0 = vers -y)
