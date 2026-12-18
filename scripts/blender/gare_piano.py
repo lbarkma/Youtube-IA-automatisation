@@ -25,7 +25,7 @@ ap.add_argument('--ph', required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--frames', default=f'1-{NF}')
 ap.add_argument('--res', default='1280x720')
-ap.add_argument('--samples', type=int, default=32)
+ap.add_argument('--samples', type=int, default=4)
 ap.add_argument('--still', default='')
 ap.add_argument('--blend', default='')
 ap.add_argument('--envelope', default='')
@@ -57,6 +57,60 @@ def mat_flat(name, color, emit=0.45, rough=0.6):
     out = nt.nodes.new('ShaderNodeOutputMaterial')
     dif = nt.nodes.new('ShaderNodeBsdfDiffuse'); dif.inputs['Color'].default_value = color
     em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = color; em.inputs['Strength'].default_value = 1.0
+    mix = nt.nodes.new('ShaderNodeMixShader'); mix.inputs[0].default_value = emit
+    nt.links.new(dif.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    _mats[key] = m
+    return m
+
+def mat_head():
+    """Tête TOI : blanc franc au centre, léger lavande sur le pourtour (volume sans ombre sale)."""
+    if 'tete' in _mats:
+        return _mats['tete']
+    m = bpy.data.materials.new('tete')
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.42
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position = 0.35; ramp.color_ramp.elements[0].color = (1, 1, 1, 1)
+    ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = hexc('#d9d2f0')
+    nt.links.new(lw.outputs['Facing'], ramp.inputs[0])
+    dif = nt.nodes.new('ShaderNodeBsdfDiffuse'); em = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(ramp.outputs[0], dif.inputs['Color']); nt.links.new(ramp.outputs[0], em.inputs['Color'])
+    mix = nt.nodes.new('ShaderNodeMixShader'); mix.inputs[0].default_value = 0.62
+    nt.links.new(dif.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    _mats['tete'] = m
+    return m
+
+def mat_lines(name, color, mode='hair', n=16.0, emit=0.35):
+    """Couleur franche + traits d'encre : mèches verticales (cheveux) ou coutures horizontales (doudoune)."""
+    key = (name, color, mode)
+    if key in _mats:
+        return _mats[key]
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    if mode == 'hair':          # angle autour de la tête → mèches
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sep.inputs[0])
+        at = nt.nodes.new('ShaderNodeMath'); at.operation = 'ARCTAN2'
+        nt.links.new(sep.outputs['X'], at.inputs[0]); nt.links.new(sep.outputs['Y'], at.inputs[1])
+        sc_ = nt.nodes.new('ShaderNodeMath'); sc_.operation = 'MULTIPLY'; sc_.inputs[1].default_value = n / (2 * math.pi)
+        nt.links.new(at.outputs[0], sc_.inputs[0]); src = sc_
+    else:                       # hauteur → bandes horizontales
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sep.inputs[0])
+        sc_ = nt.nodes.new('ShaderNodeMath'); sc_.operation = 'MULTIPLY'; sc_.inputs[1].default_value = n
+        nt.links.new(sep.outputs['Z'], sc_.inputs[0]); src = sc_
+    fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'; nt.links.new(src.outputs[0], fr.inputs[0])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.interpolation = 'CONSTANT'
+    dark = tuple(c * 0.45 for c in color[:3]) + (1,)
+    ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = dark
+    ramp.color_ramp.elements[1].position = 0.06; ramp.color_ramp.elements[1].color = color
+    nt.links.new(fr.outputs[0], ramp.inputs[0])
+    dif = nt.nodes.new('ShaderNodeBsdfDiffuse'); em = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(ramp.outputs[0], dif.inputs['Color']); nt.links.new(ramp.outputs[0], em.inputs['Color'])
     mix = nt.nodes.new('ShaderNodeMixShader'); mix.inputs[0].default_value = emit
     nt.links.new(dif.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs[0])
@@ -349,6 +403,7 @@ sc.render.engine = 'CYCLES'
 sc.cycles.device = 'CPU'
 sc.cycles.samples = A.samples
 sc.cycles.use_denoising = True
+sc.cycles.adaptive_threshold = 0.05   # 4 échantillons + débruitage = même image que 24 (6× plus rapide)
 try:
     sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 except Exception:
@@ -369,6 +424,14 @@ except Exception as e:
     print('colormgmt', e)
 sc.view_settings.exposure = 0.55
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 93
+# réglages d'essai : GARE_OPTS='{"cycles.adaptive_threshold": 0.05, ...}' (chemin d'attribut depuis la scène)
+for _k, _v in json.loads(os.environ.get('GARE_OPTS', '{}')).items():
+    _o = sc
+    *_path, _last = _k.split('.')
+    for _p in _path:
+        _o = getattr(_o, _p)
+    setattr(_o, _last, _v)
+    print('[gare] opt', _k, '=', _v)
 
 # --- monde (ciel HDRI)
 world = bpy.data.worlds.new('w'); sc.world = world
@@ -639,7 +702,7 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
     root = bpy.data.objects.new(key, None); link(root)
     root.rotation_mode = 'XYZ'
     body = bpy.data.objects.new(key + '_corps', None); link(body); body.parent = root
-    top = mat_flat(key + '_haut', hexc(top_color), emit=0.35)
+    top = mat_lines(key + '_haut', hexc(top_color), 'coat', n=9.0 / s) if coat else mat_flat(key + '_haut', hexc(top_color), emit=0.35)
     pm_ = mat_flat(key + '_bas', hexc(pants), emit=0.3)
     white = mat_flat('blanc', (1, 1, 1, 1), emit=0.62)
     shoe = mat_flat('chaussure', hexc('#f4f4f4'), emit=0.45)
@@ -687,7 +750,7 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
     neck = bpy.data.objects.new(key + '_cou', None); link(neck); neck.parent = body; neck.location = (0, 0, 0.92 * s)
     neck.rotation_mode = 'XYZ'
     hr = 0.3 * s * scale_head
-    head = sphere(key + '_tete', hr, (0, 0, hr * 0.92), white, seg=48); head.parent = neck
+    head = sphere(key + '_tete', hr, (0, 0, hr * 0.92), mat_head(), seg=48); head.parent = neck
     parts.append(head)
     hctr = bpy.data.objects.new(key + '_centre_tete', None); link(hctr); hctr.parent = neck; hctr.location = (0, 0, hr * 0.92)
     if cap:
@@ -699,28 +762,28 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
         import bmesh as _b
         bm = _b.new(); bm.from_mesh(me)
         for f in list(bm.faces):
-            if f.calc_center_median().z < hr * 0.42:
+            if f.calc_center_median().z < hr * 0.5:   # bord au-dessus des sourcils
                 bm.faces.remove(f)
         for v in [v for v in bm.verts if not v.link_faces]:
             bm.verts.remove(v)
         bm.to_mesh(me); bm.free()
-        visor = cyl(key + '_visiere', hr * 0.62, 0.03 * s, (0, -hr * 0.8, hr * 0.92 + hr * 0.5), mat_flat(key + '_cap', hexc(cap), 0.3), verts=32)
-        visor.scale = (1.0, 0.75, 1.0); visor.rotation_euler = (math.radians(-8), 0, 0); visor.parent = neck
+        visor = cyl(key + '_visiere', hr * 0.62, 0.05 * s, (0, -hr * 0.76, hr * 0.92 + hr * 0.56), mat_flat(key + '_cap', hexc(cap), 0.3), verts=32)
+        visor.scale = (1.0, 0.75, 1.0); visor.rotation_euler = (math.radians(-14), 0, 0); visor.parent = neck
         parts += [cp, visor]
-    if hair == 'long':
-        hm = mat_flat(key + '_cheveux', hexc(hair_color), 0.3)
-        hh = sphere(key + '_cheveux', hr * 1.05, (0, hr * 0.12, hr * 0.92 + hr * 0.08), hm, scale=(1.0, 0.95, 1.0))
-        bk = sphere(key + '_cheveux_dos', hr * 0.95, (0, hr * 0.35, hr * 0.2), hm, scale=(1.05, 0.6, 1.3))
-        hh.parent = neck; bk.parent = neck; parts += [hh, bk]
-        # le visage reste visible : on coupe l'avant de la masse de cheveux
+    if hair == 'long':          # carré TOI : frange droite, côtés qui encadrent le visage jusqu'à la mâchoire
+        hm = mat_lines(key + '_cheveux', hexc(hair_color), 'hair', n=22.0)
+        hh = sphere(key + '_cheveux', hr * 1.07, (0, hr * 0.03, hr * 0.92), hm, seg=48)
+        hh.parent = neck; parts.append(hh)
         hh.data = hh.data.copy()
         me = hh.data; bm = bmesh.new(); bm.from_mesh(me)
         for f in list(bm.faces):
             c = f.calc_center_median()
-            if c.y < -hr * 0.2 and c.z < hr * 0.55:
+            front = c.y < -hr * 0.3 and abs(c.x) < hr * 0.78 and c.z < hr * 0.42
+            if front or c.z < -hr * (0.45 if c.y > -hr * 0.3 else 0.3):
                 bm.faces.remove(f)
         for v in [v for v in bm.verts if not v.link_faces]:
             bm.verts.remove(v)
+        bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=-hr * 0.06)
         bm.to_mesh(me); bm.free()
     elif hair == 'bun':
         hm = mat_flat(key + '_cheveux', hexc(hair_color), 0.35)
@@ -734,7 +797,7 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
     # visage : calques yeux et bouche (un objet par expression, montré / caché dans le temps)
     eyes = {}
     for k in visages.EYES:
-        fn = f'{VDIR}/eyes_{k}{"_b" if blush else ""}{"_w" if wrinkles else ""}.png'
+        fn = visages.eyes_file(VDIR, k, blush=blush, wrinkles=wrinkles, girl=girl)
         o = face_cap(f'{key}_yeux_{k}', hr, fn, 0, hctr, 1.0); o.hide_render = (k != 'neutral'); eyes[k] = o
     mouths = {}
     for k in visages.MOUTHS:
@@ -888,7 +951,7 @@ for i in range(44):
     if hc and hc[0] == 'cap':
         kw['cap'] = hc[1]
     elif hc:
-        kw['hair'] = hc[0]; kw['hair_color'] = hc[1]
+        kw['hair'] = hc[0]; kw['hair_color'] = hc[1]; kw['girl'] = hc[0] in ('long', 'bun')
     e = char(f'fig{i}', EXTRA_TOPS[i % len(EXTRA_TOPS)], EXTRA_PANTS[(i * 3) % len(EXTRA_PANTS)], tall=random.uniform(0.95, 1.1),
              coat=(i % 4 == 1), blush=(i % 3 == 0), **kw)
     extras.append(e)
