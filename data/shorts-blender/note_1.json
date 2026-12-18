@@ -65,7 +65,7 @@
     },
     {
      "who": "narr",
-     "text": "[laughs] Ton meilleur pote, Théo : dix sur dix. Évidemment.",
+     "text": "[laughs] Ton meilleur pote, Théo : dix sur dix. Évidemment. Même s'il est fou de Léa depuis la sixième.",
      "on": "theo"
     },
     {
@@ -95,12 +95,12 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Mais derrière toi… la note de Théo s'effondre. Dix… cinq… deux.",
+     "text": "[whispers] Mais derrière toi… Théo a tout vu. Sa note s'effondre. Dix… cinq… deux.",
      "on": "theo"
     },
     {
      "who": "theo",
-     "text": "[sad] Laisse tomber. Je pensais que c'était moi, ton meilleur pote.",
+     "text": "[sad] Tu savais que je l'aimais. Et tu le fais devant moi ?",
      "to": "hero"
     },
     {
