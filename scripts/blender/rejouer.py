@@ -169,6 +169,19 @@ for sh in S['shots']:
         for o in objs:
             if o.parent is not None:
                 mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
+        # objets du plan en style dessin TOI (2 tons + contour) quand ils sont d'une couleur unie (bras d'un insert, tasse…)
+        for o in objs:
+            if o.type != 'MESH' or not o.data.materials:
+                continue
+            new = []
+            for m in o.data.materials:
+                bs = m.node_tree.nodes.get('Principled BSDF') if m and m.node_tree else None
+                if bs and not bs.inputs['Base Color'].is_linked and bs.inputs['Alpha'].default_value > 0.99:
+                    new.append(mat_flat('obj_' + m.name, tuple(bs.inputs['Base Color'].default_value), emit=0.4))
+                else:
+                    new.append(m)
+            for k, m in enumerate(new):
+                o.data.materials[k] = m
 tick(f'objets des plans : {sum(len(v) for v in props.values())}')
 
 def F(i):
