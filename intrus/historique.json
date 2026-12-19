@@ -671,6 +671,22 @@
     "cupcake",
     "apple"
    ]
+  },
+  {
+   "ep": 44,
+   "date": "2026-12-19",
+   "slot": 20,
+   "seed": 44007,
+   "video_id": "9MY4bgVSx7A",
+   "title": "Can You Find The Odd Cat In 3 Seconds? #44",
+   "theme": "",
+   "objects": [
+    "star",
+    "house",
+    "clock",
+    "mushroom",
+    "cat"
+   ]
   }
  ]
 }
