@@ -17,7 +17,7 @@ def font(sz):
             return ImageFont.truetype(p, sz)
     return ImageFont.load_default(sz)
 F1 = font(92); F2 = font(64)
-NUM = re.compile(r"^(\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|zéro|moins)[!?.…,]*$", re.I)
+NUM = re.compile(r"^(\d+|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|zéro|moins)[!?.…,]*$", re.I)
 CAPS = re.compile(r"^[A-ZÉÈÀÊ]{2,}[!?.…,]*$")
 
 last = M['lines'][-1]
