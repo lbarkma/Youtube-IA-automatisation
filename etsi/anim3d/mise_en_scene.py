@@ -847,7 +847,7 @@ class Stage:
                     self.add(s0, s1, fr, [self.char(new, "shock" if i == 1 else "look_around", "shock" if i == 1 else "nervous")], focus=0, **({"fx": ["sparkle"]} if i == 1 else {}))
             return
 
-        if do == "write":
+        if do == "write" and "board_write" in self.G["slots"]:   # 19/12 RÈGLE : écrire AU TABLEAU seulement dans un décor qui a un tableau ; ailleurs (crêperie…) « write » = geste générique (écrit sur une feuille), jamais de plantage
             if bt.get("board"):
                 self.board = {"text": bt["board"], "write_start": round(a + 0.3, 2), "write_end": round(b - 0.2, 2)}
             self.pos[who] = self.G["slots"]["board_write"]; self.seated[who] = False; self.slot[who] = None
