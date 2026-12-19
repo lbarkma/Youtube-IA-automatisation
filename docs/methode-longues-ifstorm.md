@@ -218,3 +218,49 @@ Règles (vérifiées par `coherence.controle_retention` + la relecture « RYTHME
    ne dégrade JAMAIS la miniature pour coller à la vidéo (essai refusé, ancienne miniature remise) ; on améliore le moteur
    jusqu'à ce que la vidéo ait le rendu de la miniature illustrée, comme TOI. Ne jamais changer une miniature publiée
    sans l'accord de Bryan.
+
+## 15. La 1re minute : garder 80 % des gens à 1:00 (objectif de Bryan, 19/12)
+
+« talent » à 45 h : 322 vues, puis plus rien. La moitié des gens part entre 0:30 et 0:45, ensuite un plateau vers 15 %.
+YouTube arrête de proposer une vidéo que les gens quittent aussi vite : la 1re minute décide de tout le reste.
+
+**Ce qui se passe dans « talent » à ce moment-là (minutage réel du rendu) :**
+- 0:06-0:16 : présentation du héros (19 ans, sweat vert, ne sait rien faire, les crêpes de Mamie) AVANT d'avoir vu le pouvoir.
+- 0:17-0:32 : le pouvoir, montré par un petit gag (répéter la phrase du facteur). Rien qui ressemble à la miniature.
+- **0:36 et 0:53 : Mamie EXPLIQUE la règle** (3 s, 24 h, un seul à la fois, les manies, la 2e bague). C'est là qu'on perd la moitié.
+- La miniature (le piano à la gare, « 20 ANS DE PIANO ») n'est montrée qu'à 3:52.
+
+**Les 4 longues de TOI relevées (sous-titres, 19/12) :** VITESSE (8,7 M), Respirer sous l'eau (2,5 M), Ville sans sol (2,2 M),
+Payer pour respirer (1,3 M).
+1. **Phrase 2, avant 0:06, « tu » est déjà en plein pouvoir ou en plein danger, avec un chiffre** : t'as choisi 500 km/h ;
+   tu es au fond de la piscine ; si tu ne tournes pas dans 3 secondes… ; à 10 m de l'arrivée, ton compteur passe de 3 à 2.
+2. **Puis une mini-scène où le pouvoir sert tout de suite, avec une chute toutes les 5 à 10 s** (le rival encore au départ,
+   le prof qui galère avec son ruban, « deuxième… derrière qui ? », le petit coucou). Chaque phrase décrit une chose visible.
+3. **La présentation vient APRÈS** (le surnom de primaire vers 0:35, la montre achetée par la petite sœur vers 0:46),
+   et elle est elle-même drôle.
+4. **Jamais un perso qui explique la règle.** Le héros la découvre en la subissant (« Bip. Tu viens de payer pour ça. »,
+   la poignée de la porte encore dans la main). La voix off donne au plus une phrase de règle, suivie d'un gag.
+5. Le retour en arrière est un outil, pas une obligation : 2 sur 4 n'en ont pas, parce qu'elles commencent déjà dans le pouvoir.
+6. Question au public vers 1:30-1:40 (« Et toi, tu choisirais quelle vitesse ? »).
+
+**Règles (contrôlées avant les voix : `coherence.controle_premiere_minute` sans IA + critère « PREMIÈRE MINUTE » de la relecture) :**
+1. Le script dit ce que montre la miniature : `"miniature": {"set": <décor>, "persos": [<rôles>], "texte": <mots écrits>}`.
+   Ce lieu et ces persos sont à l'écran **avant 0:30** (le plus simple : c'est le `cold_open`). Sinon : refus.
+2. Aucun perso n'explique la règle dans la 1re minute (réplique avec 2 marques de règle ou plus : durée, « si tu »,
+   « à la fois », « pour toujours », « chaque matin »…), et jamais 2 phrases de règle d'affilée. Sinon : refus.
+3. Phrase 1 = le titre ; phrase 2 = « tu » en plein pouvoir ou en danger, avec un chiffre.
+4. Rien sur le héros (âge, tenue, famille, d'où vient l'objet) avant qu'on ait vu le pouvoir en action.
+5. Une chute toutes les ~10 s jusqu'à 1:00 ; entre 0:45 et 1:00, une nouvelle question ouverte (danger plus proche,
+   promesse chiffrée : « avant samedi, tu vas devoir… »).
+6. Test avant les voix : lire la 1re minute minutée par `coherence._texte` ; à chaque phrase, se demander « est-ce qu'on
+   voit quelque chose de nouveau ? ». Si non, couper.
+
+**Exemple : la 1re minute de « talent » réécrite avec ces règles.**
+- 0:00 Gare, piano (= la miniature). « Et si tu pouvais copier n'importe quel talent, juste en serrant une main ? »
+- 0:04 « Tu serres la main de Gus trois secondes. Lui, il joue du piano depuis 20 ans. Toi, depuis trois secondes. »
+- 0:09 Tes doigts partent tout seuls, 600 personnes sortent leur téléphone ; Gus regarde ses propres mains ; chute.
+- 0:22 « Trois jours plus tôt. » Crêperie : le facteur te serre la main, tu réponds « Recommandé, signez ici » avec SA voix,
+  la bague chauffe (la règle se découvre ainsi, sans explication).
+- 0:35 Gag de la manie qui revient au pire moment (devant Mamie), puis la lettre : 15 000 € avant le 31, sinon la crêperie ferme.
+- 0:50 « Et si tu copiais quelqu'un qui sait VRAIMENT faire de l'argent ? » (nouvelle question avant 1:00).
+- Les détails (24 h, un seul à la fois, la 2e bague) arrivent plus tard, chacun au moment où il pose un problème au héros.
