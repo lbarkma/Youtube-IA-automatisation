@@ -43,6 +43,8 @@ def main(path: Path) -> None:
             body = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable",
                                        "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
             body["privacyStatus"] = "private"
+            if st.get("publishAt"):
+                body["publishAt"] = None  # annule la mise en ligne programmée
             yt.videos().update(part="status", body={"id": vid, "status": body}).execute()
         new = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
         summary(f"{vid} ({t.get('raison', '')}) : {new['privacyStatus']}, publishAt={new.get('publishAt')}")
