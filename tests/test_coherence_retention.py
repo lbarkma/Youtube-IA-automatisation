@@ -15,8 +15,49 @@ def test_ouverture_calme_refusee():
 def test_teaser_puis_retour_accepte():
     s1 = _sc(100)
     s1["lines"][0]["text"] = "Trois jours plus tôt. " + s1["lines"][0]["text"]
-    assert controle_retention(dict(scenes=[_sc(70, cold_open=True), s1, _sc(120)])) == []
+    assert controle_retention(dict(miniature={"set": "x", "persos": ["hero"]},
+                                   scenes=[_sc(70, cold_open=True), s1, _sc(120)])) == []
 
 
 def test_short_ignore():
     assert controle_retention(dict(short=True, scenes=[_sc(300)])) == []
+
+
+# 19/12 : 1re minute (objectif 80 % à 1:00)
+from etsi.anim3d.coherence import controle_premiere_minute
+
+
+def _l(who, text):
+    return dict(who=who, text=text)
+
+
+def _script(lines0, mini=None, set0="gare"):
+    s = dict(scenes=[dict(set=set0, cold_open=True, cast={"hero": "a", "gus": "b", "mamie": "c"}, lines=lines0)])
+    if mini is not None:
+        s["miniature"] = mini
+    return s
+
+
+MINI = {"set": "gare", "persos": ["hero", "gus"], "texte": "3 SECONDES"}
+
+
+def test_mentor_qui_explique_refuse():
+    pb = controle_premiere_minute(_script([
+        _l("narr", "Tu serres la main du pianiste. Tes doigts filent sur le clavier."),
+        _l("mamie", "Tu serres une main trois secondes. Tu as son talent pendant 24 heures. Un seul à la fois."),
+    ], MINI))
+    assert any("EXPLIQUE" in p["probleme"] for p in pb)
+
+
+def test_regle_subie_en_action_acceptee():
+    assert controle_premiere_minute(_script([
+        _l("narr", "Tu es à dix mètres de l'arrivée. Au-dessus de ta tête, le compteur passe de 3 à 2."),
+        _l("narr", "Tu fonces sur ton sac. La pièce. Clic. Tu reprends ton souffle."),
+        _l("gus", "Bah alors, l'escargot ?"),
+    ], MINI)) == []
+
+
+def test_miniature_absente_ou_pas_montree():
+    assert any("miniature" in p["probleme"] for p in controle_premiere_minute(_script([_l("narr", "Bonjour.")])))
+    pb = controle_premiere_minute(_script([_l("narr", "Bonjour.")], MINI, set0="creperie"))
+    assert any("ne le voit pas" in p["probleme"] for p in pb)
