@@ -226,7 +226,10 @@ for k in range(6):
 for k, y in enumerate(range(-14, 12, 3)):
     gltf_inst('mounted_fluorescent_lights', (0, y, H - 0.02), rot_z=math.pi / 2)
     bpy.ops.object.light_add(type='AREA', location=(0, y, H - 0.12), rotation=(0, 0, 0))
-    l = bpy.context.active_object; l.data.energy = 140; l.data.size = 1.4; l.data.color = (1.0, 0.96, 0.9)
+    l = bpy.context.active_object; l.data.energy = 110; l.data.size = 1.4; l.data.color = (1.0, 0.93, 0.84)
+# soleil de fin de matinée par la grande baie du fond : lumière chaude qui découpe les persos (comme la verrière de la gare)
+bpy.ops.object.light_add(type='AREA', location=(0, Y1 - 0.4, 1.7), rotation=(math.radians(90), 0, 0))
+l = bpy.context.active_object; l.data.energy = 900; l.data.size = 4.4; l.data.size_y = 2.6; l.data.shape = 'RECTANGLE'; l.data.color = (1.0, 0.82, 0.6)
 gltf_inst('wall_clock', (-XW + 0.04, -3.6, 2.55), rot_z=-math.pi / 2)
 gltf_inst('metal_trash_can', (XW - 0.5, 3.2, 0))
 gltf_inst('potted_plant_02', (-XW + 0.45, 10.8, 0), scale=1.4)
@@ -333,53 +336,86 @@ place(prof, F(T[4][0] + 0.3), *PROF_B, P2H)
 walk(prof, T[4][0] + 0.4, T[4][0] + 4.5, PROF_B, PROF_C, steps_per_s=1.6)
 place(prof, F(T[4][0] + 4.6), 30, 30, 0)        # sorti du couloir
 
-# --- cahiers : dans les bras de Léa, tombent sur « tomber », tu les ramasses
+# --- cahiers : UNE pile tenue contre la poitrine (bras croisés dessus), placée dans le monde image par image ;
+#     elle tombe aux pieds du héros, il la ramasse, puis la rend à Léa de la main à la main (jamais de téléportation)
 book_cols = ['#e04a4a', '#2f8ad0', '#f0c030']
-held = []
+def chest(c, pos, theta, dz=0.0):
+    """Point devant la poitrine du perso (là où ses bras croisés tiennent la pile)."""
+    s_ = c['s']
+    return Vector((pos[0] + math.sin(theta) * 0.27 * s_, pos[1] - math.cos(theta) * 0.27 * s_, 0.6 * s_ + dz))
+pile = bpy.data.objects.new('pile_cahiers', None); link(pile)
 for k, col in enumerate(book_cols):
-    b = box(f'cahier_tenu{k}', (0.24, 0.05, 0.32), (0.0, -0.22, 0.98 * lea['s'] - k * 0.06), mat_flat(f'cahier{k}', hexc(col), emit=0.45), bevel=0.005)
-    b.parent = lea['body']; held.append(b)
+    bk = box(f'cahier_pile{k}', (0.25 - 0.015 * k, 0.035, 0.33 - 0.02 * k), (0, -0.04 * k, 0), mat_flat(f'cahier{k}', hexc(col), emit=0.45), bevel=0.006)
+    bk.parent = pile
+    outline(bk, 0.008)
+def pile_at(f, c, pos, theta, dz=0.0):
+    key_loc(pile, f, tuple(chest(c, pos, theta, dz))); key_rot(pile, f, (0.12, 0, theta))
 t_drop = wt(4, 'tomber', T[4][0] + 1.8)
 t_pick = wt(4, 'ramasser', T[4][1] - 0.8)
-for b in held:
-    show_timeline({'x': b}, [(0, 'x'), (t_drop, 'y')])
-pose(lea, F(t_drop), 'cross'); pose(lea, F(t_drop + 0.12), 'stand')
-fl = []
-lp = Vector(LEA); dirlh = (Vector(HERO) - lp).normalized()
-for k, col in enumerate(book_cols):
-    tgt = lp + dirlh * (0.45 + 0.18 * k) + Vector((dirlh.y, -dirlh.x)) * (0.12 * (k - 1))
-    b = box(f'cahier_sol{k}', (0.24, 0.32, 0.03), (tgt.x, tgt.y, 0.95), mat_flat(f'cahier{k}', hexc(col), emit=0.45), bevel=0.005)
-    key_loc(b, F(t_drop), (lp.x + dirlh.x * 0.25, lp.y + dirlh.y * 0.25, 0.95))
-    key_rot(b, F(t_drop), (0.3, 0.2 * k, 0.0))
-    key_loc(b, F(t_drop + 0.32 + 0.05 * k), (tgt.x, tgt.y, 0.016 + 0.03 * k))
-    key_rot(b, F(t_drop + 0.32 + 0.05 * k), (0, 0, 0.5 * k - 0.4))
-    show_timeline({'x': b}, [(0, 'y'), (t_drop, 'x'), (t_pick + 0.9 + 0.35 * k, 'y')])
-    fl.append(b)
-# le héros s'accroupit pour ramasser, puis se relève avec la pile
+pile_at(1, lea, LEA, L2H); pile_at(F(t_drop) - 1, lea, LEA, L2H)
+pose(lea, F(t_drop) - 1, 'cross'); pose(lea, F(t_drop + 0.12), 'hips'); pose(lea, F(t_drop + 0.6), 'stand')
+lp = Vector(LEA); hp_ = Vector(HERO); dirlh = (hp_ - lp).normalized(); side_ = Vector((dirlh.y, -dirlh.x))
 crouch = 0.33 * hero['s']
+fl = []
+for k, col in enumerate(book_cols):
+    tgt = lp + dirlh * (0.95 + 0.1 * k) + side_ * (0.16 * (k - 1))
+    bk = box(f'cahier_sol{k}', (0.25, 0.33, 0.03), (0, 0, 0), mat_flat(f'cahier{k}', hexc(col), emit=0.45), bevel=0.006)
+    outline(bk, 0.008)
+    c0 = chest(lea, LEA, L2H)
+    key_loc(bk, F(t_drop), (c0.x, c0.y, c0.z)); key_rot(bk, F(t_drop), (1.2, 0.0, L2H))
+    key_loc(bk, F(t_drop + 0.18 + 0.04 * k), ((c0.x + tgt.x) / 2, (c0.y + tgt.y) / 2, 0.3)); key_rot(bk, F(t_drop + 0.18 + 0.04 * k), (0.6, 0.3 * k, L2H + 0.4))
+    key_loc(bk, F(t_drop + 0.36 + 0.05 * k), (tgt.x, tgt.y, 0.016 + 0.031 * k)); key_rot(bk, F(t_drop + 0.36 + 0.05 * k), (0, 0, L2H + 0.5 * k - 0.4))
+    # ramassé : le cahier monte dans les mains du héros accroupi, un par un
+    tp = t_pick + 0.35 + 0.25 * k
+    hc = chest(hero, HERO, H2L, -crouch)
+    key_loc(bk, F(tp), (tgt.x, tgt.y, 0.016 + 0.031 * k)); key_rot(bk, F(tp), (0, 0, L2H + 0.5 * k - 0.4))
+    key_loc(bk, F(tp + 0.25), (hc.x, hc.y, hc.z)); key_rot(bk, F(tp + 0.25), (1.45, 0, H2L))
+    show_timeline({'x': bk}, [(0, 'y'), (t_drop, 'x'), (tp + 0.25, 'y')])
+    fl.append(bk)
+t_full = t_pick + 0.35 + 0.25 * 2 + 0.25
+show_timeline({'x': pile}, [(0, 'x'), (t_drop, 'y'), (t_full, 'x')])
+for ch_ in pile.children:
+    show_timeline({'x': ch_}, [(0, 'x'), (t_drop, 'y'), (t_full, 'x')])
+# le héros s'accroupit, tend les mains vers les cahiers, se relève avec la pile contre lui
 place(hero, F(t_pick - 0.1), *HERO, H2L)
 key_loc(hero['root'], F(t_pick + 0.25), (HERO[0], HERO[1], -crouch))
 for sd in (-1, 1):
     key_rot(hero['legs'][sd], F(t_pick - 0.1), (0, 0, 0)); key_rot(hero['legs'][sd], F(t_pick + 0.25), (-1.2, 0, 0))
-    key_rot(hero['arms'][sd], F(t_pick + 0.25), _arms(1.0, 0.1, 0.2, 1.0, 0.1, 0.2)[sd])
-key_loc(hero['root'], F(T[5][0] + 0.3), (HERO[0], HERO[1], -crouch))
-key_loc(hero['root'], F(T[5][0] + 0.7), (HERO[0], HERO[1], 0))
+    key_rot(hero['arms'][sd], F(t_pick - 0.1), POSE['stand']['arm'][sd])
+    key_rot(hero['arms'][sd], F(t_pick + 0.3), _arms(1.35, 0.05, 0.25, 1.35, 0.05, 0.25)[sd])
+    key_rot(hero['arms'][sd], F(t_full - 0.05), _arms(1.35, 0.05, 0.25, 1.35, 0.05, 0.25)[sd])
+pose(hero, F(t_full), 'cross')
+pile_at(F(t_full), hero, HERO, H2L, -crouch)
+t_up0, t_up1 = T[5][0] + 0.3, T[5][0] + 0.7
+key_loc(hero['root'], F(t_up0), (HERO[0], HERO[1], -crouch)); key_loc(hero['root'], F(t_up1), (HERO[0], HERO[1], 0))
 for sd in (-1, 1):
-    key_rot(hero['legs'][sd], F(T[5][0] + 0.3), (-1.2, 0, 0)); key_rot(hero['legs'][sd], F(T[5][0] + 0.7), (0, 0, 0))
-pose(hero, F(T[5][0] + 0.7), 'cross')
-hstack = []
-for k, col in enumerate(book_cols):
-    b = box(f'cahier_heros{k}', (0.24, 0.05, 0.32), (0.0, -0.22, 0.98 * hero['s'] - k * 0.06), mat_flat(f'cahier{k}', hexc(col), emit=0.45), bevel=0.005)
-    b.parent = hero['body']
-    show_timeline({'x': b}, [(0, 'y'), (T[5][0] + 0.6, 'x'), (T[6][0] + 0.4, 'y')])
-    hstack.append(b)
-# il rend les cahiers (Léa les reprend dans ses bras)
-pose(hero, F(T[6][0] + 0.4), 'shake'); pose(hero, F(T[6][0] + 0.9), 'stand')
-for k, col in enumerate(book_cols):
-    b = box(f'cahier_rendu{k}', (0.24, 0.05, 0.32), (0.0, -0.22, 0.98 * lea['s'] - k * 0.06), mat_flat(f'cahier{k}', hexc(col), emit=0.45), bevel=0.005)
-    b.parent = lea['body']
-    show_timeline({'x': b}, [(0, 'y'), (T[6][0] + 0.4, 'x')])
-pose(lea, F(T[6][0] + 0.35), 'stand'); pose(lea, F(T[6][0] + 0.45), 'cross')
+    key_rot(hero['legs'][sd], F(t_up0), (-1.2, 0, 0)); key_rot(hero['legs'][sd], F(t_up1), (0, 0, 0))
+pile_at(F(t_up0), hero, HERO, H2L, -crouch); pile_at(F(t_up1), hero, HERO, H2L)
+# il s'approche et rend la pile en proposant le café (plan à deux) : main à la main, puis il recule
+GIVE = tuple(hp_ - dirlh * 0.5)
+tg0 = T[7][0] + 0.05; tg1 = tg0 + 0.6; th0 = tg1 + 0.15; th1 = th0 + 0.4
+pile_at(F(tg0), hero, HERO, H2L)
+walk(hero, tg0, tg1, HERO, GIVE, steps_per_s=1.8)
+place(hero, F(tg1 + 0.03), *GIVE, H2L)
+pose(hero, F(tg1 + 0.03), 'cross')
+pile_at(F(tg1), hero, GIVE, H2L)
+for sd in (-1, 1):
+    key_rot(hero['arms'][sd], F(th0), _arms(1.3, 0.05, 0.1, 1.3, 0.05, 0.1)[sd])
+    key_rot(lea['arms'][sd], F(th0), POSE['stand']['arm'][sd])
+    key_rot(lea['arms'][sd], F(th1), _arms(1.3, 0.05, 0.1, 1.3, 0.05, 0.1)[sd])
+mid_give = (chest(hero, GIVE, H2L) + chest(lea, LEA, L2H)) / 2
+key_loc(pile, F(th0), tuple(chest(hero, GIVE, H2L))); key_loc(pile, F(th1), tuple(mid_give))
+key_loc(pile, F(th1 + 0.3), tuple(chest(lea, LEA, L2H))); key_rot(pile, F(th1 + 0.3), (0.12, 0, L2H))
+pose(lea, F(th1 + 0.3), 'cross'); pose(lea, F(T[12][0] + 0.5), 'cross')
+pose(hero, F(th1 + 0.3), 'stand')
+walk(hero, th1 + 0.4, th1 + 0.9, GIVE, HERO, steps_per_s=1.8)
+place(hero, F(th1 + 0.95), *HERO, H2L); pose(hero, F(th1 + 0.95), 'stand')
+for o in [pile] + fl:
+    if o.animation_data:
+        for fc in _fcurves(o):
+            if fc.data_path in ('location', 'rotation_euler'):
+                for kp in fc.keyframe_points:
+                    kp.interpolation = 'LINEAR'
 # fin : tu te retournes vers Théo
 place(hero, F(T[9][0] + 0.2), *HERO, H2L)
 place(hero, F(T[9][0] + 0.6), *HERO, face_to(*HERO, *THEO_B))
@@ -446,6 +482,33 @@ for i, e in enumerate(extras):
     note_label(e, [(0, EXN[i])], size=0.3)
     if i in (0, 2):   # deux élèves qui traversent le fond du couloir au début
         walk(e, 0.0, T[2][1], (x, y), (-x * 0.5, y + 4.0), steps_per_s=1.7)
+# passants : le couloir vit tout le temps (élèves qui traversent au fond, dans les deux sens), comme le hall de la gare
+PASS = []
+for i in range(10):
+    hc = EX_HAIR[(i + 3) % len(EX_HAIR)]
+    kw = {}
+    if hc and hc[0] == 'cap':
+        kw['cap'] = hc[1]
+    elif hc:
+        kw['hair'] = hc[0]; kw['hair_color'] = hc[1]; kw['girl'] = hc[0] in ('long', 'bun')
+    e = char(f'pa{i}', EX_TOPS[(i * 5) % len(EX_TOPS)], ['#2a2f45', '#3a5a9a', '#4a4a52'][i % 3], tall=random.uniform(0.97, 1.08),
+             jacket=(i % 3 == 1), strings=('#f4f4f4' if i % 4 == 2 else None), **kw)
+    note_label(e, [(0, ['5', '7', '3', '8', '6', '4', '9', '5', '6', '7'][i])], size=0.3)
+    far = i < 6
+    x = [-0.9, 0.8, -0.3, 1.0, 0.2, -1.0, 0.6, -0.6, 1.1, -0.2][i]
+    ya, yb = ((10.5, 2.5) if i % 2 else (2.5, 10.5)) if far else ((-6.5, -13.0) if i % 2 else (-13.0, -6.5))
+    t0 = (i * 1.7) % 6.0
+    dur = abs(yb - ya) / 1.1
+    t = -t0
+    k = 0
+    place(e, 1, x, ya, face_to(x, ya, x, yb)); pose(e, 1, 'stand')
+    while t < END:
+        p0, p1 = ((x, ya), (x, yb)) if k % 2 == 0 else ((x, yb), (x, ya))
+        walk(e, max(0.0, t), t + dur, p0, p1, steps_per_s=1.8)
+        t += dur + 0.4; k += 1
+    expr(e, [(0, ['happy', 'neutral', 'smug', 'happy', 'focus'][i % 5])])
+    mouth_tl(e, [(0, ['grin', 'smile', 'smirk', 'talk', 'smile'][i % 5])])
+    PASS.append(e)
 _rl = random.Random(5)
 for c in CHARS.values():
     ph = _rl.uniform(0, 6.28); per = _rl.uniform(2.6, 3.6); t = 0.0
