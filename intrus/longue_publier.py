@@ -41,7 +41,7 @@ def paris_now() -> dt.datetime:
 
 
 def auto_slot(hist: dict) -> tuple[int | None, str]:
-    """Graine suivante et heure de sortie du jour (vide = tout de suite si 16 h est déjà passé ou trop proche)."""
+    """Graine suivante et heure de sortie du jour (19h30 Paris ; trop tard → 1 h 05 la nuit suivante, jamais dans les 4 h après un Short)."""
     now = paris_now()
     today = now.date().isoformat()
     if any(v.get("day", v.get("date")) == today for v in hist["videos"]):
@@ -49,6 +49,13 @@ def auto_slot(hist: dict) -> tuple[int | None, str]:
     seed = max((v["seed"] for v in hist["videos"]), default=0) + 1
     at = now.replace(hour=PUBLISH_PARIS_HOUR, minute=PUBLISH_PARIS_MIN, second=0, microsecond=0)
     if at - now < dt.timedelta(minutes=45):
+        # 19/12 : un Short bloque si une autre vidéo sort dans les ~4 h après lui (Shorts à 12 h et 21 h Paris).
+        # Trop tard pour 19h30 → jamais entre 12 h et 19h30 ni dans les 4 h après 21 h : sortie à 1 h 05 la nuit suivante.
+        night = (now + dt.timedelta(days=1)).replace(hour=1, minute=5, second=0, microsecond=0)
+        if now.hour < 1:
+            night = now.replace(hour=1, minute=5, second=0, microsecond=0)
+        if now.hour < 1 or now.hour >= 19:
+            return seed, night.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         return seed, ""
     return seed, at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
