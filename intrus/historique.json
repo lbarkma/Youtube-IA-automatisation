@@ -655,6 +655,22 @@
     "cat",
     "star"
    ]
+  },
+  {
+   "ep": 43,
+   "date": "2026-12-19",
+   "slot": 11,
+   "seed": 43007,
+   "video_id": "z8a3i-AnmoE",
+   "title": "Only Sharp Eyes Find The Odd Cupcake! #43",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "fish",
+    "rocket",
+    "cupcake",
+    "apple"
+   ]
   }
  ]
 }
