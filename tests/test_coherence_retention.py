@@ -60,4 +60,10 @@ def test_regle_subie_en_action_acceptee():
 def test_miniature_absente_ou_pas_montree():
     assert any("miniature" in p["probleme"] for p in controle_premiere_minute(_script([_l("narr", "Bonjour.")])))
     pb = controle_premiere_minute(_script([_l("narr", "Bonjour.")], MINI, set0="creperie"))
-    assert any("ne le voit pas" in p["probleme"] for p in pb)
+    assert any("1re image" in p["probleme"] or "ne le voit pas" in p["probleme"] for p in pb)
+
+
+def test_premiere_image_hors_miniature_refusee():
+    s = _script([_l("narr", "Bonjour.")], MINI, set0="creperie")
+    s["scenes"].append(dict(set="gare", cast={"hero": "a", "gus": "b"}, lines=[_l("narr", "Gare.")]))
+    assert any("1re image" in p["probleme"] for p in controle_premiere_minute(s))

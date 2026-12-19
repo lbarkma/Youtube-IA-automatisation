@@ -195,7 +195,11 @@ def controle_premiere_minute(script: dict) -> list[dict]:
                for sc in [scenes[si]] for r in (sc.get("cast") or {})}
         lieux = {s for s, _ in vus}
         manque = [r for r in mini.get("persos", []) if (mini.get("set"), r) not in vus]
-        if mini.get("set") not in lieux or manque:
+        if scenes[0].get("set") != mini.get("set"):   # courbe réelle de talent : 27 % partis dès 0:10
+            res.append(dict(scene=0, ligne=0, texte=(scenes[0].get("lines") or [{}])[0].get("text", ""),
+                            probleme=f"la 1re image n'est pas le lieu de la miniature ({mini.get('set')}) : « talent » perdait 27 % des gens dans les 10 premières secondes.",
+                            correction="la scène 0 (cold_open) se passe dans le lieu de la miniature, avec ses persos"))
+        elif mini.get("set") not in lieux or manque:
             res.append(dict(scene=0, ligne=0, texte=(scenes[0].get("lines") or [{}])[0].get("text", ""),
                             probleme=f"la miniature promet {mini.get('set')} avec {', '.join(mini.get('persos', []))}, mais on ne le voit pas avant 0:{PROMESSE_S}"
                                      + (f" (manque : {', '.join(manque)})" if manque and mini.get("set") in lieux else "") + " : sentiment d'arnaque, on part.",
