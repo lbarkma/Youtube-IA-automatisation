@@ -38,13 +38,16 @@ def main(path: Path) -> None:
         if not items or items[0]["snippet"]["channelId"] != IFSTORM_ID:
             raise SystemExit(f"{vid} introuvable sur Ifstorm")
         st = items[0]["status"]
-        if st.get("privacyStatus") != "private":
+        # Un Short programmé (publishAt) est déjà « private » : on retire aussi la programmation.
+        if st.get("privacyStatus") != "private" or st.get("publishAt"):
             body = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable",
                                        "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
             body["privacyStatus"] = "private"
+            if st.get("publishAt"):
+                body["publishAt"] = None  # annule la mise en ligne programmée
             yt.videos().update(part="status", body={"id": vid, "status": body}).execute()
-        new = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]["privacyStatus"]
-        summary(f"{vid} ({t.get('raison', '')}) : {new}")
+        new = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+        summary(f"{vid} ({t.get('raison', '')}) : {new['privacyStatus']}, publishAt={new.get('publishAt')}")
 
 
 if __name__ == "__main__":
