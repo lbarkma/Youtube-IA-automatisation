@@ -1,0 +1,116 @@
+name: Blender — Short fait main (scène écrite à la main → Cycles → montage)
+
+# 18/12 Bryan : 1 Short Ifstorm par jour fait À LA MAIN dans Blender (comme la scène du piano de la gare).
+# La voix vient d'abord de rendu-3d-parallele.yml en "audio_only" (NAME.minutage.json, NAME.plan.spec.json,
+# NAME.audio.m4a dans la release rendus-3d). Ce workflow rend la scène Blender du Short en morceaux (8 machines à la fois),
+# puis monte en 1080x1920 avec sous-titres, choix A/B et son → NAME.mp4 dans la release rendus-3d.
+# Lancé en poussant .github/blender_short.json : {"scene": "scripts/blender/short_note.py", "name", "chunks", "res", "samples"}
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/blender_short.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blender-short
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Voix et minutage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NAME=$(python3 -c "import json; print(json.load(open('.github/blender_short.json'))['name'])")
+          gh release download rendus-3d -p "$NAME.minutage.json" -p "$NAME.plan.spec.json" -D /tmp/v
+          python3 scripts/blender/prep_short.py /tmp/v/$NAME.minutage.json /tmp/v/$NAME.plan.spec.json prep
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open('.github/blender_short.json'))
+          nf = int(round(json.load(open('prep/minutage.json'))['duration'] * 30))
+          n = int(c.get('chunks', 16)); step = -(-nf // n)
+          print('chunks=' + json.dumps([f"{x}-{min(nf, x + step - 1)}" for x in range(1, nf + 1, step)]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: prep
+          retention-days: 3
+
+  rendu:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        frames: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender (bpy 5.3) + libs
+        run: |
+          sudo apt-get install -y -q fonts-dejavu-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 >/dev/null 2>&1 || true
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Assets Poly Haven
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          mkdir -p /tmp/ph && tar xzf /tmp/polyhaven-assets.tar.gz -C /tmp && rm /tmp/polyhaven-assets.tar.gz
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+      - name: Rendu Cycles ${{ matrix.frames }}
+        run: |
+          read SCENE RES SAMPLES < <(python3 -c "import json; c = json.load(open('.github/blender_short.json')); print(c['scene'], c.get('res', '720x1280'), c.get('samples', 4))")
+          python $SCENE --ph /tmp/ph --out out --minutage prep/minutage.json --envelope prep/env.json \
+            --frames ${{ matrix.frames }} --res $RES --samples $SAMPLES 2>&1 | grep -E "\] |Error|Traceback|line [0-9]+" || true
+          ls out/frames | wc -l
+          test "$(ls out/frames | wc -l)" -gt 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.frames }}
+          path: out/frames
+          retention-days: 3
+
+  montage:
+    needs: rendu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+      - name: Montage (sous-titres, choix A/B, son) et publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q pillow
+          NAME=$(python3 -c "import json; print(json.load(open('.github/blender_short.json'))['name'])")
+          NF=$(python3 -c "import json; print(int(round(json.load(open('prep/minutage.json'))['duration'] * 30)))")
+          echo "images : $(ls frames | wc -l) / $NF"; test "$(ls frames | wc -l)" -eq "$NF"
+          gh release download rendus-3d -p "$NAME.audio.m4a" -O /tmp/son.m4a
+          python scripts/blender/montage_short.py frames prep/captions.json prep/minutage.json /tmp/son.m4a "$NAME.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
+          gh release upload rendus-3d "$NAME.mp4" --clobber

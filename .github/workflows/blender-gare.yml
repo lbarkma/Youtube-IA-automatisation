@@ -1,0 +1,112 @@
+name: Blender — scène du piano de la gare (test)
+
+# Rendu headless Cycles (CPU) de la scène « piano de la gare » de la longue talent (2:57-3:24) refaite dans Blender.
+# Lancé en poussant .github/blender_gare.json {"name", "res", "samples", "chunks"} ; publié dans la release rendus-3d.
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/blender_gare.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.c.outputs.chunks }}
+      name: ${{ steps.c.outputs.name }}
+      res: ${{ steps.c.outputs.res }}
+      samples: ${{ steps.c.outputs.samples }}
+      reuse: ${{ steps.c.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open('.github/blender_gare.json'))
+          n = int(c.get('chunks', 16)); nf = 819
+          # "frames" : plages à (re)rendre, ex. "205-819" ; le reste vient du run "reuse_run"
+          rngs = [tuple(int(x) for x in r.split('-')) for r in c.get('frames', f'1-{nf}').split(',')]
+          tot = sum(b - a + 1 for a, b in rngs)
+          step = -(-tot // n)
+          ch = []
+          for a, b in rngs:
+              for x in range(a, b + 1, step):
+                  ch.append(f"{x}-{min(b, x + step - 1)}")
+          print('chunks=' + json.dumps(ch))
+          print('name=' + c.get('name', 'blender_gare'))
+          print('res=' + c.get('res', '1280x720'))
+          print('samples=' + str(c.get('samples', 24)))
+          r = c.get('reuse_run', ''); print('reuse=' + (','.join(str(x) for x in r) if isinstance(r, list) else str(r)))
+          PY
+
+  rendu:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        frames: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender (bpy 5.3) + libs
+        run: |
+          sudo apt-get install -y -q fonts-dejavu-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 >/dev/null 2>&1 || true
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Assets Poly Haven
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          mkdir -p /tmp/ph && tar xzf /tmp/polyhaven-assets.tar.gz -C /tmp && rm /tmp/polyhaven-assets.tar.gz
+      - name: Rendu Cycles ${{ matrix.frames }}
+        run: |
+          python scripts/blender/gare_piano.py --ph /tmp/ph --out out --frames ${{ matrix.frames }} \
+            --res ${{ needs.plan.outputs.res }} --samples ${{ needs.plan.outputs.samples }} --envelope assets/blender/env.json 2>&1 | grep -E "\[gare\]|Error|Traceback|line [0-9]+" || true
+          ls out/frames | wc -l
+          test "$(ls out/frames | wc -l)" -gt 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.frames }}
+          path: out/frames
+          retention-days: 3
+
+  montage:
+    needs: [plan, rendu]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Images de runs précédents (plages non refaites, du plus ancien au plus récent)
+        if: needs.plan.outputs.reuse != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p frames
+          for R in $(echo "${{ needs.plan.outputs.reuse }}" | tr ',' ' '); do
+            rm -rf old && gh run download "$R" -p 'frames-*' -D old && find old -name '*.jpg' -exec cp -f {} frames/ \;
+            echo "run $R : $(ls frames | wc -l) images"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames_new
+          merge-multiple: true
+      - run: mkdir -p frames && cp -f frames_new/*.jpg frames/ && ls frames | wc -l && test "$(ls frames | wc -l)" -eq 819
+      - name: Montage (étiquette, notes, voix) et publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q pillow numpy
+          ls frames | wc -l
+          NAME=${{ needs.plan.outputs.name }}
+          python scripts/blender/montage_gare.py frames assets/blender/gare_audio.m4a "$NAME.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
+          gh release upload rendus-3d "$NAME.mp4" --clobber

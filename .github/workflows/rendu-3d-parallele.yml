@@ -34,9 +34,14 @@ on:
         description: "Nom du fichier final (sans .mp4)"
         required: false
         default: ""
+      moteur:
+        description: "Rendu de l'image : vide = moteur 3D (three.js), blender = Blender style TOI (blender-longue.yml)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: write   # moteur blender : lance blender-longue.yml une fois la longue préparée
 
 # un seul rendu long à la fois (les suivants attendent) : jamais plus de 8 machines prises aux Shorts
 concurrency:
@@ -57,6 +62,7 @@ jobs:
       audio_only: ${{ steps.p.outputs.audio_only }}
       parts_run: ${{ steps.p.outputs.parts_run }}
       sub: ${{ steps.p.outputs.sub }}
+      moteur: ${{ steps.p.outputs.moteur }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -67,6 +73,7 @@ jobs:
           I_SHARDS: ${{ inputs.shards }}
           I_SCALE: ${{ inputs.scale }}
           I_NAME: ${{ inputs.name }}
+          I_MOTEUR: ${{ inputs.moteur }}
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os, pathlib
@@ -80,6 +87,8 @@ jobs:
           n = int(g('shards', '40'))
           print('spec=' + spec); print('audio=' + ('prep/audio.m4a' if script else g('audio', ''))); print('shards=%d' % n)
           print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(script or spec).stem))
+          # 18/12 Bryan : « fais en sorte que ce genre de rendu soit automatique » → "moteur": "blender" = image refaite dans Blender
+          print('moteur=' + g('moteur', ''))
           # 16/12 : relancer SEULEMENT des morceaux en échec ("only") en gardant les autres d'un rendu précédent ("parts_run")
           only = c.get('only') if not os.environ.get('I_SPEC') else None
           # "sub": S → chaque morceau est recoupé en S parties rendues sur des machines différentes (morceaux très lents)
@@ -138,6 +147,22 @@ jobs:
             GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh release upload rendus-3d "$NAME.audio.m4a" "$NAME.voix.m4a" "$NAME.minutage.json" --clobber
           fi
           rm -rf prep/sfx prep/voix.wav; ls prep/voix | wc -l
+      # moteur blender : la longue préparée (SPEC + son) part dans blender-longue.yml (export du moteur → Cycles → montage),
+      # le rendu three.js ci-dessous est sauté. Résultat : NAME.mp4 dans la release rendus-3d, comme d'habitude.
+      - if: steps.p.outputs.moteur == 'blender' && steps.p.outputs.audio_only == '' && steps.p.outputs.parts_run == ''
+        name: Rendu Blender (blender-longue.yml)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAME: ${{ steps.p.outputs.name }}
+          SPEC: ${{ steps.p.outputs.spec }}
+          AUDIO: ${{ steps.p.outputs.audio }}
+        run: |
+          cp "$SPEC" "$NAME.spec.json"; F="$NAME.spec.json"; A=""
+          if [ -n "$AUDIO" ] && [ -f "$AUDIO" ]; then A="$NAME.audio.${AUDIO##*.}"; cp "$AUDIO" "$A"; F="$F $A"; fi
+          gh release upload rendus-3d $F --clobber
+          CFG=$(python3 -c "import json, sys; print(json.dumps({'name': sys.argv[1], 'spec_asset': sys.argv[1] + '.spec.json', 'audio_asset': sys.argv[2] or '-', 't0': 0, 'fps': 30, 'res': '1280x720', 'samples': 4}))" "$NAME" "$A")
+          echo "$CFG"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/blender-longue.yml/dispatches" -f ref="${{ github.ref_name }}" -f "inputs[config]=$CFG"
       - if: steps.p.outputs.script != ''
         uses: actions/upload-artifact@v4
         with:
@@ -147,7 +172,7 @@ jobs:
 
   render:
     needs: plan
-    if: needs.plan.outputs.audio_only == ''
+    if: needs.plan.outputs.audio_only == '' && needs.plan.outputs.moteur != 'blender'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:

@@ -132,7 +132,7 @@ def controle_retention(script: dict) -> list[dict]:
     Les deux ouvrent sur une scène calme qui explique la règle (talent : 79 s de crêperie avant la 1re action), alors que
     TOI ouvre en plein pouvoir, puis « Revenons à ce matin ». Règles de rythme mesurables, sans IA."""
     res, scenes = [], script.get("scenes", [])
-    if script.get("short") or not scenes:
+    if script.get("short") or script.get("format") == "short" or not scenes:   # Shorts : pas de cold open
         return res
     s0 = scenes[0]
     if not s0.get("cold_open"):
