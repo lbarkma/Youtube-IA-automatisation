@@ -502,10 +502,14 @@ for i in range(10):
     t = -t0
     k = 0
     place(e, 1, x, ya, face_to(x, ya, x, yb)); pose(e, 1, 'stand')
-    while t < END:
+    # les passants du premier plan quittent le couloir avant la fin (le dernier plan est filmé depuis leur côté)
+    tend = END if far else T[9][0] - 0.3
+    while t < tend and (far or t + dur <= tend):
         p0, p1 = ((x, ya), (x, yb)) if k % 2 == 0 else ((x, yb), (x, ya))
         walk(e, max(0.0, t), t + dur, p0, p1, steps_per_s=1.8)
         t += dur + 0.4; k += 1
+    if not far:
+        place(e, F(max(t, 0.1)), 40 + i, 40, 0)
     expr(e, [(0, ['happy', 'neutral', 'smug', 'happy', 'focus'][i % 5])])
     mouth_tl(e, [(0, ['grin', 'smile', 'smirk', 'talk', 'smile'][i % 5])])
     PASS.append(e)
