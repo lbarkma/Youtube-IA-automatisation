@@ -224,6 +224,12 @@ Règles (vérifiées par `coherence.controle_retention` + la relecture « RYTHME
 « talent » à 45 h : 322 vues, puis plus rien. La moitié des gens part entre 0:30 et 0:45, ensuite un plateau vers 15 %.
 YouTube arrête de proposer une vidéo que les gens quittent aussi vite : la 1re minute décide de tout le reste.
 
+**Courbe réelle de « talent » (Studio, 19/12, 322 vues) :** 0:10 73 % · 0:21 61 % · 0:30 57 % · 0:43 50 % · 1:00 38 % ·
+1:22 31 % · 2:00 26 %. Trois pentes : 27 points perdus dans les 10 premières secondes (1re image = crêperie, la miniature
+montre la gare et le piano) ; 12 points entre 0:43 et 1:00, la pente la plus forte après le début (Mamie explique la
+règle) ; et la courbe se calme pendant l'action (le facteur 0:21-0:30, Marco aux fourneaux 1:22-2:00). Donc : 1re image =
+le lieu de la miniature (contrôlé), et de l'action à la place de chaque explication.
+
 **Ce qui se passe dans « talent » à ce moment-là (minutage réel du rendu) :**
 - 0:06-0:16 : présentation du héros (19 ans, sweat vert, ne sait rien faire, les crêpes de Mamie) AVANT d'avoir vu le pouvoir.
 - 0:17-0:32 : le pouvoir, montré par un petit gag (répéter la phrase du facteur). Rien qui ressemble à la miniature.
@@ -245,7 +251,7 @@ Payer pour respirer (1,3 M).
 
 **Règles (contrôlées avant les voix : `coherence.controle_premiere_minute` sans IA + critère « PREMIÈRE MINUTE » de la relecture) :**
 1. Le script dit ce que montre la miniature : `"miniature": {"set": <décor>, "persos": [<rôles>], "texte": <mots écrits>}`.
-   Ce lieu et ces persos sont à l'écran **avant 0:30** (le plus simple : c'est le `cold_open`). Sinon : refus.
+   La 1re scène (`cold_open`) se passe dans ce lieu, et ces persos sont à l'écran **avant 0:30**. Sinon : refus.
 2. Aucun perso n'explique la règle dans la 1re minute (réplique avec 2 marques de règle ou plus : durée, « si tu »,
    « à la fois », « pour toujours », « chaque matin »…), et jamais 2 phrases de règle d'affilée. Sinon : refus.
 3. Phrase 1 = le titre ; phrase 2 = « tu » en plein pouvoir ou en danger, avec un chiffre.
