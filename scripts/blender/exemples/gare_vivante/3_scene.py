@@ -45,10 +45,22 @@ def visible(ob, frames):
 visible(gd, [(1, True), (F(2.9) - 1, True), (F(2.9), False)])
 visible(gf, [(1, False), (F(2.9) - 1, False), (F(2.9), True)])
 C.installer()
+# RÈGLE regards : chacun regarde ce qui l'intéresse dans CHAQUE plan (orient calculé par image), puis on redessine les cartes
+PIANO = (0.0, -0.3, 1.1)
+CIBLES = {n: PIANO for n in ['hero', 'filmeuse', 'clappeur', 'glace', 'cafe', 'enfant', 'bouquet', 'agent']}
+CIBLES.update({'couple_a': 'couple_b', 'couple_b': 'couple_a', 'terrasse_a': 'terrasse_b', 'terrasse_b': 'terrasse_a'})
+CIBLES.update({n: 'marche' for n in MARCHE})
+import subprocess
+N = F(D) - 1
+for js in ('/tmp/hall/p/pres.json', '/tmp/hall/p/loin.json'):
+    C.orienter(CIBLES, js, N)
+    if os.environ.get('REDESSINE', '1') == '1':
+        subprocess.run(['node', '/home/claude/moteur/scripts/blender/cartes_toi.js', js, K], check=True)
+C.recharger()
 sc.frame_start, sc.frame_end = 1, F(D) - 1
 r = sc.render; r.resolution_x, r.resolution_y = 960, 540; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 92
 sc.cycles.samples = 6
-bpy.ops.wm.save_as_mainfile(filepath='/tmp/hall/test2.blend')
+bpy.ops.wm.save_as_mainfile(filepath='/tmp/hall/test3.blend')
 out = sys.argv[-1]; os.makedirs(out, exist_ok=True)
 for f in [int(x) for x in os.environ.get('FR', '10,50,85').split(',')]:
     sc.frame_set(f); r.filepath = f'{out}/f{f:03d}.jpg'; bpy.ops.render.render(write_still=True); print('IMG', f, flush=True)

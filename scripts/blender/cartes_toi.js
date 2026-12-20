@@ -17,14 +17,19 @@
 //                 "expr": [[0, "smile"], [1.1, "talk"]], "parle": [[0.3, 0.75], [1.05, 1.7]], "sourcils": [[1.15, 1.4]],
 //                 "marche": 1.6, "marche_t": [[0, 2]],     // pas par seconde (la carte est déplacée dans Blender)
 //                 "applaudit": [[0.8, 3]], "joue": [[0, 4]] } ] }   // applaudit ; joue du piano / tape au clavier
+//   "orient": [[k, dos], …]  une valeur par image, écrite par Cartes.orienter() (cartes_toi.py) : le perso est dessiné
+//                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
+//                             remplace "corps" et "regard". Auteur : bras_d = bras du côté de la cible (montre, filme…).
+//   "rythme": 104            la musique fait bouger la tête et rebondir le corps (spectateurs) ; "yeux": décalage des yeux sans orient.
 // Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet.
+// phone → toujours droit : bras en pose « filme » = écran allumé vers nous (ce qu'il filme + point rouge), sinon le dos (bloc photo en haut).
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
 const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête depuis l'épaule (x vers l'extérieur)
   repos: [0.14, 0.46, 0.17, 0.88], salut: [0.42, 0.30, 0.40, -0.22], montre: [0.58, 0.06, 1.08, -0.02],
-  telephone: [0.20, 0.50, 0.08, 0.30], filme: [0.30, 0.22, 0.42, -0.18], hanche: [0.45, 0.40, 0.18, 0.62],
+  telephone: [0.20, 0.50, 0.08, 0.30], filme: [0.42, 0.06, 0.80, -0.12], hanche: [0.45, 0.40, 0.18, 0.62],
   poing: [0.40, 0.25, 0.20, -0.30], paume: [0.30, 0.40, 0.42, 0.30], joue: [0.30, 0.30, 0.08, -0.55],
   boit: [0.32, 0.34, 0.04, -0.42], gobelet: [0.24, 0.48, 0.20, 0.30], lit: [0.30, 0.46, 0.12, 0.16], porte: [0.12, 0.48, 0.26, 0.92],
   clap_a: [0.36, 0.40, 0.14, 0.12], clap_b: [0.26, 0.44, -0.22, 0.14], bras_haut: [0.40, -0.15, 0.48, -0.75],
@@ -49,6 +54,18 @@ const SPR = {
           g.fillStyle = '#f4a6c0'; g.beginPath(); g.arc(128, 96, 44, 0, 7); g.fill(); g.stroke(); }],
   croissant: [0.12, (g) => { g.fillStyle = '#e8a848'; g.beginPath(); g.ellipse(128, 150, 96, 48, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
           for (const x of [92, 128, 164]) { g.beginPath(); g.moveTo(x, 104); g.lineTo(x - 8, 150); g.stroke(); } }],
+  // 20/12 Bryan : « il tient le téléphone à l'envers », « ça ne ressemble pas à un téléphone » → téléphone toujours droit,
+  // dos = coque de couleur + bloc photo EN HAUT ; qui filme = on voit l'écran allumé (ce qu'il filme + point rouge)
+  tel: [0.20, (g) => { g.fillStyle = '#3d4fa0'; g.beginPath(); g.roundRect(76, 16, 104, 224, 22); g.fill(); g.stroke();
+          g.fillStyle = '#2a3270'; g.beginPath(); g.roundRect(88, 30, 50, 58, 14); g.fill(); g.stroke();
+          for (const [x, y] of [[103, 47], [123, 71], [103, 71]]) { g.fillStyle = '#111428'; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.fillStyle = '#9fb0ff'; g.beginPath(); g.arc(x - 2, y - 2, 2.5, 0, 7); g.fill(); }
+          g.fillStyle = '#f2f2f2'; g.beginPath(); g.arc(158, 40, 5, 0, 7); g.fill(); }],
+  tel_filme: [0.20, (g) => { g.fillStyle = '#1c1f30'; g.beginPath(); g.roundRect(70, 10, 116, 236, 24); g.fill(); g.stroke();   // bord noir épais : se lit de loin
+          const gr = g.createLinearGradient(0, 28, 0, 228); gr.addColorStop(0, '#7fd0ff'); gr.addColorStop(1, '#3f7fe0'); g.fillStyle = gr;
+          g.beginPath(); g.roundRect(86, 30, 84, 196, 10); g.fill();
+          g.save(); g.fillStyle = '#2b2440'; g.fillRect(96, 122, 64, 56); g.fillStyle = '#ffffff'; g.fillRect(99, 156, 58, 12);   // le piano filmé
+          g.beginPath(); g.arc(128, 104, 15, 0, 7); g.fill(); g.strokeStyle = INK_; g.lineWidth = 4; g.stroke();
+          g.fillStyle = '#ff2a3a'; g.beginPath(); g.arc(150, 50, 11, 0, 7); g.fill(); g.restore(); }],
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
@@ -94,11 +111,26 @@ async function main() {
       g_ = [a[0], a[1], a[2], a[3], 1, 0]; d_ = [a[0], a[1], a[2], a[3], 1, 0]; }
     const talk = dans(P.parle, t) ? Math.max(0, Math.sin(t * 17 + sd) * 0.6 + Math.sin(t * 7.3) * 0.4) : 0;
     const marche = P.marche && (!P.marche_t || dans(P.marche_t, t));   // pas par seconde (≈ 0,9) ; marche_t = plages de marche
+    // orient (calculé dans Blender par Cartes.orienter, une valeur par image) : [k, dos] ; k = 0 face caméra … 1 profil.
+    // Le perso est dessiné tourné vers la DROITE de l'image (ce qu'il regarde est à droite) ; Blender retourne la carte
+    // quand la cible est à gauche. Le corps suit à 80 %, la tête mène, les yeux vont au bout (TOI : on voit qui regarde quoi).
+    const o_ = P.orient ? P.orient[Math.min(f, P.orient.length - 1)] : null;
+    const kO = o_ ? o_[0] : 0, dosO = o_ ? !!o_[1] : !!P.dos;
+    const bt = o_ ? Math.min(0.85, kO * 0.95) : (P.corps || 0);
+    const tn = o_ ? (kO < 0.06 ? 0 : Math.min(1, 0.35 + kO * 0.8)) : at(P.regard, t, 0);
+    // rythme (bpm) : la musique du piano fait bouger la tête et rebondir le corps (spectateurs qui vivent la scène)
+    const bpm = P.rythme || 0, ph = bpm ? t * bpm / 60 * Math.PI * 2 + sd : 0;
+    const bob = bpm ? Math.abs(Math.sin(ph / 2)) * -10 : 0;
     const pose2 = { mode: P.mode === 'sit' ? 'sit' : marche ? 'stroll' : undefined, phase: marche ? t * P.marche : 0, expr: at(P.expr, t, 'neutral'), talkOpen: talk,
-      browLift: dans(P.sourcils, t) ? -6 : 0, headTilt: 3 * Math.sin(t * 1.7 + sd), tilt: 1.5 * Math.sin(t * 1.3 + sd * 2) };
+      browLift: dans(P.sourcils, t) ? -6 : 0, headTilt: 3 * Math.sin(t * 1.7 + sd) + (bpm ? 7 * Math.sin(ph) : 0), tilt: 1.5 * Math.sin(t * 1.3 + sd * 2) + (bpm ? 1.5 * Math.sin(ph / 2) : 0),
+      look: o_ && kO >= 0.06 ? 1 : (P.yeux || 0) };
+    if (bob) g.translate(0, bob);
     const cligne = ((t + sd * 0.37) % 2.3) < 0.12;
-    drawTOI(g, P.o || {}, P.x || {}, pose2, Object.assign({ t, seed: sd, white: true, back: !!P.dos, turn: at(P.regard, t, 0),
-      bodyTurn: P.corps || 0, blink: cligne ? 1 : 0, held: P.tient || [null, null], armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
+    // téléphone : qui filme montre l'écran allumé, sinon on voit le dos (bloc photo en haut) ; toujours droit dans le gant
+    const tel = (h, keys) => h !== 'phone' ? h : (at(keys, t, 'repos') === 'filme' ? 'tel_filme' : 'tel');
+    const held = P.tient ? [tel(P.tient[0], P.bras_g), tel(P.tient[1], P.bras_d)] : [null, null];
+    drawTOI(g, P.o || {}, P.x || {}, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
+      bodyTurn: bt, blink: cligne ? 1 : 0, held, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
     return cv.toDataURL('image/png');
   };` });
   for (const P of cfg.persos) {

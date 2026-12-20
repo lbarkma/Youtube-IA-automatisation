@@ -128,8 +128,70 @@ class Cartes:
                 continue
             d = cp - ob.matrix_world.translation
             ob.rotation_euler.z = math.atan2(d.x, -d.y)   # la face (-Y) regarde la caméra : jamais le dos (image en miroir)
-            if ob.get('miroir', 1):
+            if 'sens' in ob:   # orienté par orienter() : retourné quand ce qu'il regarde est à gauche de l'image
+                sens = ob['sens']; i = max(0, min(len(sens) - 1, sc.frame_current - 1))
+                ob.scale.x = abs(ob.scale.x) * (1 if sens[i] >= 0 else -1)
+            elif ob.get('miroir', 1):
                 ob.scale.x = -abs(ob.scale.x) if droite.x < 0 else abs(ob.scale.x)
+
+    def orienter(self, cibles, persos_json, nb_images, tete=1.45):
+        """RÈGLE (20/12, Bryan : « impressionné mais il ne regarde même pas le piano ») : chaque perso regarde ce qui
+        l'intéresse, dans CHAQUE plan. cibles = {nom: cible} ; cible = (x, y, z) fixe, nom d'un autre perso (« c_nom » ou
+        « nom »), ou 'marche' (sens de la marche). Pour chaque image : on passe la caméra du plan, on exprime la direction
+        perso → cible dans le repère de la caméra et on en tire
+          - sens : +1 cible à droite de l'image, -1 à gauche (la carte est retournée, le dessin est fait « vers la droite »),
+          - k : 0 = la cible est vers la caméra (face), 1 = de côté (profil),
+          - dos : la cible est presque dans l'axe derrière lui (plus de 150°) → on le voit de dos.
+        Écrit "orient": [[k, dos], …] dans persos_json pour cartes_toi.js et obj['sens'] pour tourner().
+        Renvoie la liste des persos orientés."""
+        import json
+        cfg = json.load(open(persos_json))
+        par_nom = {o.name[2:]: o for o in self.cartes}
+        sc, f0 = self.sc, self.sc.frame_current
+        noms = [n for n in cibles if n in par_nom]
+        # une seule passe sur la frise (frame_set coûte cher dans un grand décor) : caméra + position de chaque perso
+        cams, pos = [], {o.name[2:]: [] for o in self.cartes}
+        for f in range(1, nb_images + 1):
+            sc.frame_set(f); self.tourner(sc)
+            cams.append(sc.camera.matrix_world.to_3x3().normalized().transposed() if sc.camera else None)
+            for o in self.cartes:
+                pos[o.name[2:]].append(o.matrix_world.translation.copy())
+        res = {n: ([], []) for n in noms}
+        for i in range(nb_images):
+            R = cams[i]
+            for n in noms:
+                ori, sens = res[n]
+                if R is None:
+                    ori.append([0, 0]); sens.append(1); continue
+                p = pos[n][i] + Vector((0, 0, tete)); c = cibles[n]
+                if c == 'marche':
+                    q = p + (pos[n][min(i + 1, nb_images - 1)] - pos[n][max(0, i - 1)]) * 10
+                elif isinstance(c, str):
+                    c2 = c[2:] if c.startswith('c_') else c
+                    q = (pos[c2][i] if c2 in pos else bpy.data.objects[c].matrix_world.translation) + Vector((0, 0, tete))
+                else:
+                    q = Vector(c)
+                v = R @ (q - p)   # repère caméra : x droite, z vers le spectateur
+                a = math.degrees(math.atan2(v.x, v.z))
+                sens.append(1 if v.x >= 0 else -1)
+                ori.append([round(min(1.0, abs(a) / 90.0), 3), 1 if abs(a) > 150 else 0])
+        sc.frame_set(f0)
+        for P in cfg['persos']:
+            if P['nom'] in res:
+                P['orient'] = res[P['nom']][0]
+                par_nom[P['nom']]['sens'] = res[P['nom']][1]
+        json.dump(cfg, open(persos_json, 'w'))
+        return list(res)
+
+    def recharger(self):
+        """Après avoir redessiné les PNG (cartes_toi.js) : relit les images et le rectangle du dessin de chaque carte."""
+        for ob in self.cartes:
+            mat = ob.data.materials[0]
+            for nd in mat.node_tree.nodes:
+                if nd.type == 'TEX_IMAGE' and nd.image:
+                    nd.image.reload()
+                    d = os.path.dirname(bpy.path.abspath(nd.image.filepath))
+                    ob['boite'] = self._boite(d, bpy.path.abspath(nd.image.filepath))
 
     def retirer_persos_3d(self):
         """Supprime les persos 3D de toi_lib (racine + tout ce qui en dépend, calques de visage compris).
