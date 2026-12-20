@@ -135,3 +135,6 @@ publish:
   made_for_kids: false
   contains_synthetic_media: false   # flag « contenu altéré ou synthétique » (vidéos longues) : Non, animation non réaliste
   contains_synthetic_media_short: false  # Shorts : pas de mention IA (animation non réaliste)
+  # 20/12 (Bryan, « comme TOI ») : titre + description traduits dans ces langues à chaque mise en ligne
+  # (etsi/localize.py). L'audio est doublé par le doublage automatique YouTube (activé dans Studio le 20/12).
+  localize_langs: [en, es, pt, de, it, ar, hi, id, tr, ko, th, ro, fil]

@@ -51,6 +51,7 @@ jobs:
       - name: Envoyer sur YouTube
         env:
           PUBLISH_AT: ${{ inputs.publish_at }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # titres traduits (etsi/localize.py)
         run: python scripts/publier_short.py "sh/$DOSSIER"
       - name: Noter l'identifiant sur la branche shorts
         run: |
