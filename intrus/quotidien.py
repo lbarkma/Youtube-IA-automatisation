@@ -115,20 +115,27 @@ def seed_for(episode: int) -> int:
 # 15/12 : un titre déjà publié (au « #N » près) fait chuter le Short à quelques vues (#26 « Only 1% » 16 vues,
 # ép. du 15/12 « Level 5 Is Impossible! Find The Odd One » 2 vues). Chaque titre est donc UNIQUE : modèle
 # « défi » + objet du jour, et on saute tout titre déjà présent dans l'historique.
-TITLE_TEMPLATES = [
-    "Find The Odd {Obj}! Level 5 Is Impossible",
-    "Can You Spot The Odd {Obj}? Only Geniuses Pass Level 5",
-    "One {Obj} Is Different! Can You Find It?",
-    "Spot The Odd {Obj} Out Before Time Runs Out!",
-    "Which {Obj} Is Different? Level 5 Is Insane",
-    "Find The Different {Obj}! Can You Beat Level 5?",
-    "Odd {Obj} Out Challenge! How Far Can You Go?",
-    "Only Sharp Eyes Find The Odd {Obj}!",
-    "Can You Find The Odd {Obj} In 3 Seconds?",
-    "Find The Odd One Out: {Obj} Edition! Level 5 Is Hard",
-    "Spot The Different {Obj}! 99% Fail Level 5",
-    "Where Is The Odd {Obj}? Test Your Eyes!",
+# 20/12 : les titres « objet du jour » (PR 107, 15/12) ont fait chuter le taux « ont continué » de 70-75 % (#25, #32)
+# à 60-62 % (#41, #44) et les vues de ~5-7 k à ~1,5-2 k. Dans le flux, le titre s'affiche sur la vidéo : « Find The Odd
+# One Out » dit tout de suite quoi faire. Chaque titre garde donc ce mot-clé + un défi, et reste unique.
+TITLE_PREFIXES = ["Find The Odd One Out!", "Spot The Odd One Out!", "Can You Find The Odd One Out?"]
+TITLE_HOOKS = [
+    "Level 5 Is Impossible", "Can You Reach Level 5?", "Can You Beat Level 5?", "Only Geniuses Pass Level 5",
+    "99% Fail Level 5", "How Far Can You Go?", "Test Your Eyes!", "Level 5 Is Insane", "Nobody Beats Level 5",
+    "Are Your Eyes Sharp Enough?", "Beat Level 5 If You Can", "Level 5 Will Break You",
 ]
+
+
+def _title_candidates() -> list[str]:
+    out = []
+    for h in TITLE_HOOKS:
+        for p in TITLE_PREFIXES:
+            if h.startswith("Can You") and p.startswith("Can You"):
+                continue
+            out.append(f"{p} {h}")
+            hook = h if h[-1] in "?!" else h + "!"
+            out.append(f"{hook} {p.rstrip('!')}" if p.endswith("!") else f"{hook} {p}")
+    return out
 
 
 def base_title(title: str) -> str:
@@ -137,12 +144,11 @@ def base_title(title: str) -> str:
 
 
 def unique_title(episode: int, objs: list[str], used: set[str]) -> str:
-    objs = [o for o in dict.fromkeys(objs)] or ["One"]
-    n = len(TITLE_TEMPLATES)
-    for k in range(n * len(objs)):
-        tpl = TITLE_TEMPLATES[(episode + k) % n]
-        obj = objs[(k // n + episode) % len(objs)]
-        t = tpl.format(Obj=obj.replace("_", " ").title())
+    """Titre jamais publié, toujours avec « Find/Spot The Odd One Out » (objs gardé pour la compatibilité)."""
+    cands = _title_candidates()
+    n = len(cands)
+    for k in range(n):
+        t = cands[(episode * 7 + k) % n]
         if base_title(t) not in used:
             return t
     return f"Find The Odd One Out! Puzzle Number {episode}"
