@@ -48,6 +48,7 @@ class Cartes:
         me = _plan('c_' + nom, 600 * self.px, 1000 * self.px, -25 * self.px)
         ob = bpy.data.objects.new('c_' + nom, me); self.sc.collection.objects.link(ob)
         ob.location = pos; ob.rotation_euler = (0, 0, math.radians(yaw_deg)); ob['perso'] = 1
+        ob['boite'] = self._boite(images if seq else None, first)   # dessin réel (pas la carte vide) pour verifier_plans
         mat = bpy.data.materials.new('c_' + nom); mat.use_nodes = True; nt = mat.node_tree
         bs = nt.nodes['Principled BSDF']; tx = nt.nodes.new('ShaderNodeTexImage')
         img = bpy.data.images.load(first); tx.image = img; tx.interpolation = 'Cubic'
@@ -67,6 +68,20 @@ class Cartes:
         if not face_camera:
             self.fixes.add(ob.name)
         return ob
+
+    def _boite(self, dossier, first):
+        """Rectangle du dessin (union de toutes les images, en mètres dans le plan de la carte : x0, z0, x1, z1)."""
+        from PIL import Image
+        fs = [os.path.join(dossier, f) for f in sorted(os.listdir(dossier)) if f.endswith('.png')][::4] if dossier else [first]
+        b = None
+        for f in fs:
+            im = Image.open(f); bb = im.getchannel('A').getbbox()
+            if bb:
+                k = 600.0 / im.width; bb = [v * k for v in bb]
+                b = bb if b is None else [min(b[0], bb[0]), min(b[1], bb[1]), max(b[2], bb[2]), max(b[3], bb[3])]
+        b = b or [0, 0, 600, 1000]
+        X = lambda px: (px - 300) * self.px; Z = lambda py: (975 - py) * self.px
+        return [X(b[0]), Z(b[3]), X(b[2]), Z(b[1])]
 
     def ombre(self, ob, w=0.75):
         """Tache d'ombre douce aux pieds (contact au sol), qui suit la carte."""
@@ -102,6 +117,23 @@ class Cartes:
                 continue
             d = cp - ob.matrix_world.translation
             ob.rotation_euler.z = math.atan2(d.x, -d.y)   # la face (-Y) regarde la caméra : jamais le dos (image en miroir)
+
+    def retirer_persos_3d(self):
+        """Supprime les persos 3D de toi_lib (racine + tout ce qui en dépend, calques de visage compris).
+        Un simple hide_render ne suffit pas : les calques yeux/bouches ont un hide_render animé qui les rallume."""
+        racines = [o for o in bpy.data.objects if o.parent is None and o.type == 'EMPTY'
+                   and any(c.name == o.name + '_corps' for c in o.children)]
+        cles = [r.name for r in racines]
+        morts = set()
+        for r in racines:
+            morts.add(r); morts.update(r.children_recursive)
+        # calques de visage ou pièces rattachées ailleurs mais nommées d'après le perso (clé_yeux_*, clé_bouche_*, clé_fx_*)
+        for o in bpy.data.objects:
+            if not o.get('perso') and any(o.name.startswith(k + '_') for k in cles):
+                morts.add(o)
+        for o in morts:
+            bpy.data.objects.remove(o, do_unlink=True)
+        return len(morts)
 
     def installer(self):
         bpy.app.handlers.frame_change_post.append(self.tourner)

@@ -25,7 +25,7 @@ Usage :
   from verifier_plans import verifier
   rapport = verifier(scene, persos=[hero_root, gus_root], scenes=[0.0, 31.3], fin=60.0)   # liste de défauts (vide = OK)
   python scripts/blender/verifier_plans.py scene.blend [--persos hero,gus] [--scenes 0,31.3] [--fin 60]
-Persos trouvés tout seuls : racines toi_lib.char() (enfant « <nom>_corps »), sinon objets marqués obj["perso"] = 1.
+Persos trouvés tout seuls : racines toi_lib.char() (enfant « <nom>_corps ») et objets marqués obj["perso"] = 1 (cartes 2D).
 """
 import math
 import sys
@@ -44,6 +44,9 @@ TETE = 0.28           # part haute de la boîte d'un perso = la tête (persos If
 
 
 def _bbox_monde(root, dg):
+    if root.get('boite'):   # carte 2D : le dessin, pas la carte entière (vide au-dessus de la tête)
+        x0, z0, x1, z1 = root['boite']
+        return [root.matrix_world @ Vector((x, 0, z)) for x in (x0, x1) for z in (z0, z1)]
     pts = []
     for o in [root] + list(root.children_recursive):
         if o.type not in {'MESH', 'CURVE', 'SURFACE', 'META', 'FONT'} or o.hide_render:
@@ -71,13 +74,16 @@ def _aire(b):
 
 
 def _persos_auto():
-    """Racines de persos : objets vides sans parent qui portent des maillages (pas les caméras ni leurs cibles)."""
-    racines = [o for o in bpy.data.objects if o.parent is None and o.type == 'EMPTY' and o.children
-               and not o.name.startswith(('pt_', 'vise', 'cam'))]
-    toi = [o for o in racines if any(c.name == o.name + '_corps' for c in o.children)]   # persos toi_lib.char()
-    if toi:
-        return toi
-    return [o for o in racines if o.get('perso') or any(c.get('perso') for c in o.children)]   # sinon : propriété « perso »
+    """Persos : racines toi_lib.char() (enfant « <nom>_corps ») qui ont un maillage rendu, et tout objet marqué
+    obj["perso"] = 1 (cartes 2D de cartes_toi.py)."""
+    out = []
+    for o in bpy.data.objects:
+        if o.parent is not None or o.name.startswith(('pt_', 'vise', 'cam')):
+            continue
+        toi = o.type == 'EMPTY' and any(c.name == o.name + '_corps' for c in o.children)
+        if (toi or o.get('perso')) and any(c.type == 'MESH' and not c.hide_render for c in [o] + list(o.children_recursive)):
+            out.append(o)
+    return out
 
 
 def _plans(sc, fin):
