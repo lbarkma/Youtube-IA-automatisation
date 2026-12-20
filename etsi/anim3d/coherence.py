@@ -120,6 +120,7 @@ MOTS_PAR_S = 3.4          # débit mesuré sur « talent » (1 838 mots en 9:03)
 TEASER_MAX_S = 25         # ouverture : le moment le plus fort de l'histoire, puis le retour en arrière
 SCENE_MAX_S = 45          # dans les 2:30 premières, une scène plus longue est découpée (nouveau lieu ou nouvel événement)
 DEBUT_S = 150
+DUREE_MIN_S = 15 * 60     # 20/12, Bryan : « ses vidéos sont beaucoup plus longues que les nôtres » (TOI 15-20 min, nous 9)
 RETOUR = re.compile(r"plus tôt|revenons|avant[- ]hier|la veille|ce matin|il y a \w+ (jours?|heures?|semaines?)", re.I)
 
 
@@ -135,9 +136,15 @@ def controle_retention(script: dict) -> list[dict]:
     if script.get("short") or not scenes:
         return res
     s0 = scenes[0]
-    if not s0.get("cold_open"):
+    total = sum(_mots(sc) for sc in scenes) / MOTS_PAR_S
+    if not script.get("test") and total < DUREE_MIN_S:
+        res.append(dict(scene=len(scenes) - 1, ligne=0, texte="", probleme=f"longue de {total / 60:.0f} min : TOI fait 15 à 20 min (grand-mère, 20/12 : 20 min, 4 400 mots).",
+                        correction=f"viser {DUREE_MIN_S // 60}-20 min : plus d'étapes dans l'histoire (âges, épreuves), pas des scènes plus longues (\"test\": true pour un essai)"))
+    if s0.get("ouverture_directe"):
+        pass   # TOI grand-mère (20/12) : la 1re phrase = le titre, la 1re scène = le concept déjà en action, sans teaser ni retour en arrière
+    elif not s0.get("cold_open"):
         res.append(dict(scene=0, ligne=0, texte=(s0.get("lines") or [{}])[0].get("text", ""),
-                        probleme="la vidéo n'ouvre pas sur le moment le plus fort de l'histoire (scène \"cold_open\").",
+                        probleme="la vidéo n'ouvre ni sur le moment le plus fort (\"cold_open\"), ni directement sur le concept en action (\"ouverture_directe\").",
                         correction=f"ajouter une scène 0 \"cold_open\": true de {TEASER_MAX_S} s max = le pouvoir au maximum + la conséquence, puis « 3 jours plus tôt »"))
     else:
         d = _mots(s0) / MOTS_PAR_S

@@ -270,3 +270,40 @@ Payer pour respirer (1,3 M).
 - 0:35 Gag de la manie qui revient au pire moment (devant Mamie), puis la lettre : 15 000 € avant le 31, sinon la crêperie ferme.
 - 0:50 « Et si tu copiais quelqu'un qui sait VRAIMENT faire de l'argent ? » (nouvelle question avant 1:00).
 - Les détails (24 h, un seul à la fois, la 2e bague) arrivent plus tard, chacun au moment où il pose un problème au héros.
+
+## 16. La nouvelle TOI « Et si ta GRAND-MÈRE t'entraînait en secret depuis 10 ANS… » (20/12, 20 min)
+
+Bryan, 20/12 : « TOI a encore amélioré ses vidéos… il faut absolument qu'on arrive à la même qualité », « ses vidéos sont
+beaucoup plus longues que les nôtres ». Relevé : sous-titres complets + 0:00-2:05 image par image (63 plans).
+Planche TOI / nous : `/mnt/project-files/ifstorm/analyse-toi-grandmere/toi_vs_nous.jpg`.
+
+**Script (20 min, 4 400 mots, 3,7 mots/s)**
+1. **Ouverture directe** : phrase 1 = le titre, phrase 2 = « tu viens à peine de naître », et le concept est déjà en action
+   (le petit doigt de mamie dans ta main, elle chronomètre : « 3 secondes et demie. Bon, maintenant la main gauche. »).
+   Pas de teaser ni de retour en arrière : c'est permis par le contrôle avec `"ouverture_directe": true` sur la scène 0,
+   à condition que la 1re scène SOIT le concept en action.
+2. **Une échelle d'étapes** : naissance, 6 mois, 1 an, 5 ans, 6, 7, 9, 13 ans. Chaque étape = une épreuve nouvelle,
+   plus dure, + son gag (les lapins en peluche : « tu n'en as que deux » → tu coinces le 1er entre tes pieds).
+   C'est ce qui rend une vidéo de 20 min possible : on ajoute des étapes, pas des scènes plus longues.
+3. **Un gag toutes les ~5 s**, chaque phrase montre une chose (voir §15).
+4. **L'abonnement fait partie de l'histoire (2:00)** : « Toi derrière ton écran… à chaque fois que quelqu'un s'abonne,
+   je rajoute 1 kg dans son seau », puis le héros : « Mamie, pourquoi c'est de plus en plus lourd ? ».
+5. **Milieu = la révélation** (13 ans, collège) : le héros découvre qu'il est hors normes (il soulève un bus, la vidéo
+   fait 1 M de vues), puis découvre le secret de mamie (la balance, le seau lesté).
+6. **Climax = toutes les étapes servent** (sauvetage du téléphérique : « comme ta main quand tu rattrapais les œufs »).
+7. **Fin = la 1re image** : mamie glisse son petit doigt dans ta main. Boucle début/fin (déjà en §12).
+8. Durée : **15-20 min** (contrôlé : `coherence` refuse une longue de moins de 15 min, sauf `"test": true`).
+
+**Montage (même cadence que nous, ~30 plans/min, mais beaucoup plus de sortes de plans)**
+- Très gros plans de mains et d'objets (1 plan sur 4 au début) : la montre « 3,5 », le doigt, la corde.
+- L'écran du téléphone de la mère, avec la barre de lecture (« sur la vidéo que ta mère a gardée »).
+- Plongées (le tapis vu d'en haut, la tasse de café vue d'en haut), plans d'ensemble aériens (le village).
+- **Raccord par la forme** : la tasse de café vue d'en haut devient le puits vu d'en haut.
+- Cartouche « 5 ans » en haut à gauche à chaque nouvelle étape ; bulle de pensée ; mini-perso + pouce levé
+  dans le coin pendant l'appel à s'abonner.
+
+**Son** : voix très en avant, musique presque inaudible, ~1 vrai silence (0,2-0,7 s) toutes les 2,5 s.
+
+**Images et décors** : pièces pleines (meubles, jouets, livres, cadres, plantes), lumière chaude, arrière-plan très flou ;
+vêtements ombrés avec plis. **Animation** : bras en 3 parties, mains énormes qui changent de forme à chaque phrase,
+clignements, sourcils sur les syllabes (relevé transmis au fil Blender, qui gère `scripts/blender/toi_lib.py`).

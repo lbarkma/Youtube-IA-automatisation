@@ -15,7 +15,7 @@ def test_ouverture_calme_refusee():
 def test_teaser_puis_retour_accepte():
     s1 = _sc(100)
     s1["lines"][0]["text"] = "Trois jours plus tôt. " + s1["lines"][0]["text"]
-    assert controle_retention(dict(miniature={"set": "x", "persos": ["hero"]},
+    assert controle_retention(dict(test=True, miniature={"set": "x", "persos": ["hero"]},
                                    scenes=[_sc(70, cold_open=True), s1, _sc(120)])) == []
 
 
@@ -67,3 +67,14 @@ def test_premiere_image_hors_miniature_refusee():
     s = _script([_l("narr", "Bonjour.")], MINI, set0="creperie")
     s["scenes"].append(dict(set="gare", cast={"hero": "a", "gus": "b"}, lines=[_l("narr", "Gare.")]))
     assert any("1re image" in p["probleme"] for p in controle_premiere_minute(s))
+
+
+# 20/12 : longues de 15-20 min (TOI grand-mère), ouverture directe sur le concept permise
+def test_longue_trop_courte_signalee():
+    pb = controle_retention(dict(miniature={"set": "x", "persos": ["hero"]}, scenes=[_sc(70, cold_open=True)] + [_sc(120) for _ in range(10)]))
+    assert any("TOI fait 15 à 20 min" in p["probleme"] for p in pb)
+
+
+def test_ouverture_directe_acceptee():
+    sc = [_sc(100, ouverture_directe=True)] + [_sc(140) for _ in range(23)]   # ~16 min, scènes de 41 s
+    assert controle_retention(dict(miniature={"set": "x", "persos": ["hero"]}, scenes=sc)) == []
