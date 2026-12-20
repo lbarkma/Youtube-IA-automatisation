@@ -302,7 +302,14 @@ Planche TOI / nous : `/mnt/project-files/ifstorm/analyse-toi-grandmere/toi_vs_no
 - Cartouche « 5 ans » en haut à gauche à chaque nouvelle étape ; bulle de pensée ; mini-perso + pouce levé
   dans le coin pendant l'appel à s'abonner.
 
-**Son** : voix très en avant, musique presque inaudible, ~1 vrai silence (0,2-0,7 s) toutes les 2,5 s.
+**Son** : voix très en avant, musique presque inaudible, ~1 vrai silence (0,2-0,7 s) toutes les 2,5 s. Mesuré sur
+nos 2 premières minutes de « talent » : même niveau de voix, musique encore plus basse et plus de silences. Le son n'est
+donc PAS un écart à corriger (ne pas baisser la musique davantage).
+
+**Outils (scripts/blender/)** : `plans_toi.py` (insert, plongée, plan aérien, raccord par la forme, caméra à la main ;
+testé en Cycles) et `habillage_toi.py` (cartouche d'étape, vidéo en lecture, téléphone qui filme, abonnement, bulle de
+pensée ; à passer sur les images rendues avant les sous-titres). Chaque longue utilise au moins : 1 insert toutes les
+~10 s au début, 1 plan aérien à chaque nouveau lieu, 1 raccord par la forme, 1 cartouche par étape, l'abonnement à ~2:00.
 
 **Images et décors** : pièces pleines (meubles, jouets, livres, cadres, plantes), lumière chaude, arrière-plan très flou ;
 vêtements ombrés avec plis. **Animation** : bras en 3 parties, mains énormes qui changent de forme à chaque phrase,
