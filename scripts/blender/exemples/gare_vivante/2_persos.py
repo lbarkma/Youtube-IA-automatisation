@@ -11,11 +11,11 @@ H1, H2, H3, H4 = {'hair': '#3a2416'}, {'hair': '#e0b050'}, {'hair': '#1a1410'}, 
 CAP = {'hat': 'cap', 'cap': '#1a3a8a'}
 pres = [
   P('hero', '#2f9a4a', None, {'strings': '#e8f4e8'}, opts={'white': True, 'hairOnWhite': False}, tient=[None, 'phone'],
-    bras_g=[[0, 'repos'], [1.4, 'paume'], [2.0, 'repos']], bras_d=[[0, 'telephone'], [0.35, 'filme'], [2.25, 'telephone'], [2.7, 'filme']],
+    bras_g=[[0, 'repos'], [1.4, 'paume'], [2.0, 'repos']], bras_d=[[0, 'telephone'], [0.35, 'filme'], [2.25, 'telephone']],
     expr=[[0, 'smile'], [1.3, 'talk'], [2.1, 'grin'], [3.0, 'laugh']],
     parle=[[0.35, 0.8], [1.4, 2.0], [2.3, 2.8]], sourcils=[[1.45, 1.7], [2.25, 2.45]], graine=1),
   P('gus_dos', '#a0522d', H1, {'hairStyle': 'short'}, mode='sit', dos=True, bras_g=[[0, [0.05, 0.42, 0.0, 0.55]]], bras_d=[[0, [0.05, 0.42, 0.0, 0.55]]], joue=[[0, D]], graine=2),
-  P('gus_face', '#a0522d', H1, {}, mode='sit', corps=0.7, bras_g=[[0, [0.30, 0.40, 0.62, 0.30]]], bras_d=[[0, [0.30, 0.40, 0.62, 0.30]]], joue=[[0, D]],
+  P('gus_face', '#a0522d', H1, {}, mode='sit', corps=0.7, bras_g=[[0, [0.32, 0.52, 0.66, 0.60]]], bras_d=[[0, [0.32, 0.52, 0.66, 0.60]]], joue=[[0, D]],
     expr=[[0, 'content'], [3.4, 'grin']], regard=[[0, 0.55]], graine=2),
   P('filmeuse', '#e86a9a', H2, {'longHair': True, 'lashes': True}, tient=[None, 'phone'], bras_d=[[0, 'telephone'], [0.6, 'filme']],
     expr=[[0, 'shock'], [1.2, 'smile'], [2.6, 'laugh']]),

@@ -56,17 +56,16 @@ const SPR = {
           for (const x of [92, 128, 164]) { g.beginPath(); g.moveTo(x, 104); g.lineTo(x - 8, 150); g.stroke(); } }],
   // 20/12 Bryan : « il tient le téléphone à l'envers », « ça ne ressemble pas à un téléphone » → téléphone toujours droit,
   // dos = coque de couleur + bloc photo EN HAUT ; qui filme = on voit l'écran allumé (ce qu'il filme + point rouge)
-  tel: [0.16, (g) => { g.fillStyle = '#3d4fa0'; g.beginPath(); g.roundRect(76, 16, 104, 224, 22); g.fill(); g.stroke();
+  tel: [0.20, (g) => { g.fillStyle = '#3d4fa0'; g.beginPath(); g.roundRect(76, 16, 104, 224, 22); g.fill(); g.stroke();
           g.fillStyle = '#2a3270'; g.beginPath(); g.roundRect(88, 30, 50, 58, 14); g.fill(); g.stroke();
           for (const [x, y] of [[103, 47], [123, 71], [103, 71]]) { g.fillStyle = '#111428'; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.fillStyle = '#9fb0ff'; g.beginPath(); g.arc(x - 2, y - 2, 2.5, 0, 7); g.fill(); }
           g.fillStyle = '#f2f2f2'; g.beginPath(); g.arc(158, 40, 5, 0, 7); g.fill(); }],
-  tel_filme: [0.16, (g) => { g.fillStyle = '#1c1f30'; g.beginPath(); g.roundRect(76, 16, 104, 224, 22); g.fill(); g.stroke();
-          const gr = g.createLinearGradient(0, 30, 0, 226); gr.addColorStop(0, '#bfe6ff'); gr.addColorStop(1, '#f6d7a8'); g.fillStyle = gr;
-          g.beginPath(); g.roundRect(86, 30, 84, 196, 12); g.fill();
-          g.save(); g.lineWidth = 5; g.fillStyle = '#2b2440'; g.fillRect(98, 120, 60, 48); g.fillStyle = '#ffffff'; g.fillRect(100, 150, 56, 10);
-          g.fillStyle = '#ffffff'; g.beginPath(); g.arc(128, 104, 13, 0, 7); g.fill(); g.strokeStyle = INK_; g.lineWidth = 4; g.stroke();
-          g.fillStyle = '#e8303a'; g.beginPath(); g.arc(152, 48, 9, 0, 7); g.fill(); g.restore();
-          g.fillStyle = '#1c1f30'; g.beginPath(); g.roundRect(112, 34, 32, 8, 4); g.fill(); }],
+  tel_filme: [0.20, (g) => { g.fillStyle = '#1c1f30'; g.beginPath(); g.roundRect(70, 10, 116, 236, 24); g.fill(); g.stroke();   // bord noir épais : se lit de loin
+          const gr = g.createLinearGradient(0, 28, 0, 228); gr.addColorStop(0, '#7fd0ff'); gr.addColorStop(1, '#3f7fe0'); g.fillStyle = gr;
+          g.beginPath(); g.roundRect(86, 30, 84, 196, 10); g.fill();
+          g.save(); g.fillStyle = '#2b2440'; g.fillRect(96, 122, 64, 56); g.fillStyle = '#ffffff'; g.fillRect(99, 156, 58, 12);   // le piano filmé
+          g.beginPath(); g.arc(128, 104, 15, 0, 7); g.fill(); g.strokeStyle = INK_; g.lineWidth = 4; g.stroke();
+          g.fillStyle = '#ff2a3a'; g.beginPath(); g.arc(150, 50, 11, 0, 7); g.fill(); g.restore(); }],
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
