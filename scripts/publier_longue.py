@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from etsi.config import load_config  # noqa: E402
+from etsi.localize import auto_localizations  # noqa: E402
 from etsi.youtube import _client, build_body  # noqa: E402
 
 IFSTORM_ID = "UCc55yM4YpiYJ27maslVofgA"
@@ -45,8 +46,15 @@ def main(meta_path: Path, video: Path) -> None:
     if m.get("publish_at"):
         body["status"]["privacyStatus"] = "private"
         body["status"]["publishAt"] = m["publish_at"]
+    parts = "snippet,status"
+    # Titres/descriptions traduits (20/12, comme TOI) : l'audio est doublé par le doublage automatique YouTube.
+    loc = auto_localizations(cfg, m["title"], m["description"], m.get("localizations"))
+    if loc:
+        body["localizations"] = loc
+        parts += ",localizations"
+        summary(f"Titres traduits : {', '.join(sorted(loc))}")
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=16 * 1024 * 1024, resumable=True)
-    req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
+    req = yt.videos().insert(part=parts, body=body, media_body=media, notifySubscribers=True)
     resp = None
     while resp is None:
         status, resp = req.next_chunk()

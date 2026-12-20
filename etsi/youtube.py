@@ -108,6 +108,9 @@ def upload_video(cfg: Config, video: Path, title: str, description: str, tags: l
     yt = _client()
     body = build_body(cfg, title, description, tags, privacy, short=short)
     parts = "snippet,status"
+    from .localize import auto_localizations
+
+    localizations = auto_localizations(cfg, title, description, localizations)
     if publish_at:
         body["status"]["privacyStatus"] = "private"
         body["status"]["publishAt"] = publish_at

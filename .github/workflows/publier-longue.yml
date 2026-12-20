@@ -37,6 +37,8 @@ jobs:
           gh release download rendus-3d -p "$a" -O video.mp4
           ls -la video.mp4
       - name: Envoyer sur YouTube
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # titres traduits (etsi/localize.py)
         run: python scripts/publier_longue.py .github/publier_longue.json video.mp4
       - name: Noter la publication
         run: |
