@@ -366,3 +366,15 @@ affiches) ; le ciel ne se voit JAMAIS dans un intérieur (verrière = verre lumi
 soleil) ; vue « Standard » (pas AgX), sol à motif, pierre chaude, aplats saturés. Modèle : `scripts/blender/decor_hall_gare.py`
 et `scripts/blender/exemples/gare_vivante/`.
 
+
+**Chacun regarde ce qui l'intéresse, dans chaque plan** (Bryan 20/12 23h42 : « il a l'air impressionné sauf qu'il ne regarde
+même pas le piano », « il tient le téléphone à l'envers », « ça ne ressemble pas à un téléphone ») : chez TOI on voit
+toujours QUI regarde QUOI (corps de 3/4 ou de profil vers l'autre, visage décalé, pupilles au bord de l'œil). Règle :
+donner une cible à chaque perso qui a une raison de regarder quelque chose (`C.orienter({nom: (x, y, z) | 'autre_perso'
+| 'marche'}, persos.json, nb_images)`, après les plans et AVANT de dessiner les cartes, puis `node cartes_toi.js` et
+`C.recharger()`). Pour chaque image, la direction perso → cible dans le repère de la caméra donne : carte retournée si la
+cible est à gauche, corps/tête/yeux tournés (face si la cible est vers la caméra, profil si elle est de côté, dos si elle
+est pile derrière). On écrit donc chaque perso « tourné vers la droite » : `bras_d` = le bras qui montre, filme, tend.
+Téléphone : toujours droit dans le gant ; qui filme tend le bras vers ce qu'il filme et on voit l'écran allumé (l'image
+filmée + point rouge) ; sinon on voit le dos (coque de couleur, bloc photo EN HAUT). Spectateurs d'une musique :
+`"rythme": bpm` (tête et corps en mesure). Contrôle : planche de toutes les images en regardant les yeux de chacun.

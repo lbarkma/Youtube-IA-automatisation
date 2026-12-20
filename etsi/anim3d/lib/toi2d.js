@@ -89,7 +89,7 @@ function eyeTOI(g, x, y, side, F, lid, look, headCol) {
   if (lid >= 0.95) { quadStroke(g, [x - 16, y + 2], [x, y + 12], [x + 16, y + 2], 7); return; }   // endormi : ∪
   const lx = x + look * 5; if (F.lookDown) y += 5;
   if (F.wide) {   // choqué : grand blanc + petite pupille
-    ell(g, x, y, 22, 25, '#ffffff', 6); ell(g, lx, y + 2, 6, 7, INK, 0); return;
+    ell(g, x, y, 22, 25, '#ffffff', 6); ell(g, x + Math.max(-13, Math.min(13, look * 10)), y + 2, 6, 7, INK, 0); return;   // 20/12 la pupille va VERS ce qu'il regarde (Bryan : « impressionné mais il ne regarde même pas le piano »)
   }
   const r = F.small ? 0.7 : 1, Rx = rx * r, Ry = ry * r;
   ell(g, lx, y, Rx, Ry, INK, 0);
