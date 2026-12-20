@@ -10,7 +10,8 @@ viennent de scripts/blender/cartes_toi.js (dessin etsi/anim3d/lib/toi2d.js, anim
     gus = C.carte('gus', '/tmp/cartes/gus', (0, -0.6, 0), face_camera=False, yaw_deg=0)   # de dos face au piano
     C.installer()   # cartes tournées vers la caméra active à chaque image (rendu image par image ou animation)
 
-Échelle : la carte fait 600 × 1000 px de dessin, semelles à y = 975 px ; PX = 0,00196 m/px → adulte ≈ 1,65 m.
+Échelle : la carte fait 1000 px de haut (largeur = celle des PNG, perso au milieu), semelles à y = 975 px ;
+PX = 0,00196 m/px → adulte ≈ 1,65 m.
 Chaque carte porte obj["perso"] = 1 : scripts/blender/verifier_plans.py la reconnaît comme perso.
 """
 import math
@@ -45,7 +46,10 @@ class Cartes:
         seq = os.path.isdir(images)
         first = os.path.join(images, sorted(f for f in os.listdir(images) if f.endswith('.png'))[0]) if seq else images
         n = len([f for f in os.listdir(images) if f.endswith('.png')]) if seq else 0
-        me = _plan('c_' + nom, 600 * self.px, 1000 * self.px, -25 * self.px)
+        from PIL import Image
+        with Image.open(first) as im0:
+            wpx = 1000.0 * im0.width / im0.height        # largeur de la carte en px de dessin (marges de cartes_toi.js comprises)
+        me = _plan('c_' + nom, wpx * self.px, 1000 * self.px, -25 * self.px)
         ob = bpy.data.objects.new('c_' + nom, me); self.sc.collection.objects.link(ob)
         ob.location = pos; ob.rotation_euler = (0, 0, math.radians(yaw_deg)); ob['perso'] = 1
         ob['boite'] = self._boite(images if seq else None, first)   # dessin réel (pas la carte vide) pour verifier_plans
@@ -77,10 +81,13 @@ class Cartes:
         for f in fs:
             im = Image.open(f); bb = im.getchannel('A').getbbox()
             if bb:
-                k = 600.0 / im.width; bb = [v * k for v in bb]
+                k = 1000.0 / im.height; bb = [v * k for v in bb]; wpx = im.width * k
+                if bb[0] < 2 or bb[2] > wpx - 2 or bb[1] < 2:
+                    print(f'ATTENTION carte {os.path.basename(f)} : dessin coupé par le bord de la carte')
                 b = bb if b is None else [min(b[0], bb[0]), min(b[1], bb[1]), max(b[2], bb[2]), max(b[3], bb[3])]
-        b = b or [0, 0, 600, 1000]
-        X = lambda px: (px - 300) * self.px; Z = lambda py: (975 - py) * self.px
+        if b is None:
+            return [-0.3, -0.05, 0.3, 1.9]
+        X = lambda px: (px - wpx / 2) * self.px; Z = lambda py: (975 - py) * self.px
         return [X(b[0]), Z(b[3]), X(b[2]), Z(b[1])]
 
     def ombre(self, ob, w=0.75):

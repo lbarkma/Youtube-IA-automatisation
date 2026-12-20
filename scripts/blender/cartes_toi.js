@@ -31,9 +31,11 @@ async function main() {
   const [cfgPath, out] = process.argv.slice(2);
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   const fps = cfg.fps || 24, n = Math.round((cfg.duree || 2) * fps), K = cfg.echelle || 2;
+  // marge de chaque côté du perso (600 px de dessin) : un bras tendu ou un objet tenu loin ne doit jamais être coupé par le bord de la carte
+  const M = cfg.marge ?? 250;
   const src = fs.readFileSync(LIB, 'utf8').replace(/^export /gm, '');
   const b = await chromium.launch(); const p = await b.newPage();
-  await p.setContent(`<canvas id=c width=${600 * K} height=${1000 * K}></canvas>`);
+  await p.setContent(`<canvas id=c width=${(600 + 2 * M) * K} height=${1000 * K}></canvas>`);
   await p.addScriptTag({ content: src + `
   const POSES = ${JSON.stringify(POSES)};
   const L = (a, c, k) => a.map((v, i) => v + (c[i] - v) * k);
@@ -45,7 +47,7 @@ async function main() {
   const dans = (rs, t) => (rs || []).some(([a, c]) => t >= a && t < c);
   window.render = (P, f, fps) => {
     const cv = document.getElementById('c'), g = cv.getContext('2d');
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(${K}, 0, 0, ${K}, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(${K}, 0, 0, ${K}, ${M * K}, 0);
     const t = f / fps, sd = P.graine || 1;
     const micro = (k) => Math.sin(t * 3.1 + k + sd) * 0.012;   // la pose tient mais vit
     const bras = (keys, k) => { const a = suite(keys || [[0, 'repos']], t, fps); return [a[0], a[1] + micro(k), a[2] + micro(k + 1), a[3] + micro(k + 2), 1, 0]; };
@@ -63,6 +65,10 @@ async function main() {
     for (let f = 0; f < n; f++) {
       const d = await p.evaluate(([P, f, fps]) => window.render(P, f, fps), [P, f, fps]);
       fs.writeFileSync(path.join(dir, String(f + 1).padStart(4, '0') + '.png'), Buffer.from(d.split(',')[1], 'base64'));
+      const bord = await p.evaluate(() => { const c = document.getElementById('c'), g = c.getContext('2d'), w = c.width, h = c.height;
+        const a = (x, y, W, H) => g.getImageData(x, y, W, H).data.some((v, i) => i % 4 === 3 && v > 8);
+        return a(0, 0, 2, h) || a(w - 2, 0, 2, h) || a(0, 0, w, 2); });
+      if (bord) console.warn(`ATTENTION ${P.nom} image ${f + 1} : le dessin touche le bord de la carte (augmenter "marge")`);
     }
     console.log(P.nom, n, 'images');
   }
