@@ -349,3 +349,12 @@ Sur la scène de la gare (Blender main, 18/12) : 22 défauts, dont 12 % de plans
 - tout le monde bouge tout le temps (celui qui écoute aussi : mains, sourcils, tête), clignement toutes les 2-3 s ;
 - l'objet tenu fait partie du dessin de la main (micro, feuille, téléphone) : jamais d'objet qui flotte ou traverse ;
 - une action se fait avec tout le corps (shoot avec la jambe, plongeon de toute la carte).
+
+**Outils** (`scripts/blender/`) :
+1. `node cartes_toi.js persos.json dossier` : une suite de PNG par perso (bras en poses nommées ou [coude x, y, main x, y],
+   `tient` = objet dans le gant, `parle`, `expr`, `regard`, `dos`, `mode: "sit"`). Marge de 250 px autour du perso pour
+   qu'un bras tendu ne soit jamais coupé ; « ATTENTION … touche le bord » = augmenter `marge`.
+2. Dans la scène : `C = Cartes(sc)` ; `C.retirer_persos_3d()` AVANT de poser les cartes (supprime aussi les calques de
+   visage, qu'un simple hide_render n'éteint pas car ils sont animés) ; `C.carte(nom, dossier, (x, y, 0))` ; `C.installer()`.
+3. `python verifier_plans.py scene.blend --fin <s>` : 0 défaut avant tout rendu ; puis planche de toutes les images.
+Test du 20/12 (gare, 2,5 s, 2 plans) : 0 défaut, rendu Cycles ~7 s/image en 960x540.
