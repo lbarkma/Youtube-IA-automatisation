@@ -314,3 +314,38 @@ pensée ; à passer sur les images rendues avant les sous-titres). Chaque longue
 **Images et décors** : pièces pleines (meubles, jouets, livres, cadres, plantes), lumière chaude, arrière-plan très flou ;
 vêtements ombrés avec plis. **Animation** : bras en 3 parties, mains énormes qui changent de forme à chaque phrase,
 clignements, sourcils sur les syllabes (relevé transmis au fil Blender, qui gère `scripts/blender/toi_lib.py`).
+
+## 17. Plans lisibles et persos 2D comme TOI (20/12, Bryan : « on comprend toujours ses plans, nous on a des gros zooms où on voit rien »)
+
+Relevé plan par plan des 2 premières minutes : TOI « grand-mère » (61 plans) contre notre « talent » (75 plans), puis
+TOI « Et si tu pouvais REVENIR 60 SECONDES en arrière ? » (youtu.be/25ANo1A7lY4, 1,7 M vues en 1 jour) image par image.
+Planche : project-files `ifstorm/analyse-toi-grandmere/plans_toi_vs_nous.jpg`. Même cadence de coupe, mais :
+
+| | TOI | nous (talent) |
+|---|---|---|
+| plans larges (perso en entier + objet + lieu) | ~4 sur 10 | ~1 sur 10 |
+| gros plans de visage qui parle | ~1 sur 5 | ~1 sur 2 (devant un mur) |
+| même angle qui revient | le plan large du puits 6 fois en 50 s, l'insert des mains 8 fois en 30 s | un nouvel angle à chaque plan |
+| objet montré | dans la main du perso, le perso à l'image | souvent seul (pièce qui brille sur fond marron, couteau sans personne) |
+| caméra | à hauteur du perso, lent travelling, pas de zoom | contre-plongées, coups de zoom, amorces floues qui cachent l'image |
+| lumière | claire, ensoleillée, saturée | brune, sombre |
+
+**Règles de plans** (contrôlées par `scripts/blender/verifier_plans.py`, à lancer avant CHAQUE rendu, 0 défaut exigé) :
+R1 chaque scène commence par un plan large (lieu + persos en entier) ; R2 ≥ 30 % de plans larges, ≤ 35 % de gros plans
+de visage, jamais 4 gros plans de suite ; R3 un insert d'objet est collé à un plan qui montre qui le tient ; R4 tête
+entière en plan moyen ; R5 caméra ≤ 25° d'inclinaison (sauf plongée / vue du ciel voulues) ; R6 le sujet change de moins
+de 25 % de taille pendant un plan ; R7 une amorce (perso de dos au premier plan, TOI le fait souvent) ne cache jamais la
+tête du sujet et ≤ 45 % de l'image ; R8 dans une scène de 8 plans ou plus, 1 plan sur 3 reprend un angle déjà vu ;
+R9 aucun perso ni objet ne saute de plus de 0,5 m d'une image à l'autre pendant un plan (bug d'animation).
+Sur la scène de la gare (Blender main, 18/12) : 22 défauts, dont 12 % de plans larges, 2 caméras penchées de 31°,
+6 zooms, 2 figurants qui se téléportent.
+
+**Persos comme TOI** (Bryan : « en 2D comme lui, surtout pour les animations ») :
+- ce sont des CARTES dessinées posées dans le décor 3D (ombre douce au sol ; quand le perso plonge, toute la carte bascule
+  à l'horizontale), toujours tournées vers la caméra ; on garde le dessin de `etsi/anim3d/lib/toi2d.js` (tête blanche,
+  contour indigo, gants à 4 doigts, objets dessinés DANS le gant) rendu en images, plaqué sur un plan dans Blender ;
+- POSE À POSE : un geste atteint sa pose en 3-4 images (léger dépassement), puis la pose TIENT avec de petits mouvements
+  (doigts, respiration, tête) ; jamais un bras qui flotte lentement d'un point à l'autre ;
+- tout le monde bouge tout le temps (celui qui écoute aussi : mains, sourcils, tête), clignement toutes les 2-3 s ;
+- l'objet tenu fait partie du dessin de la main (micro, feuille, téléphone) : jamais d'objet qui flotte ou traverse ;
+- une action se fait avec tout le corps (shoot avec la jambe, plongeon de toute la carte).
