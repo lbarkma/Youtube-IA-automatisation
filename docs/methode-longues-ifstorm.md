@@ -358,3 +358,11 @@ Sur la scène de la gare (Blender main, 18/12) : 22 défauts, dont 12 % de plans
    visage, qu'un simple hide_render n'éteint pas car ils sont animés) ; `C.carte(nom, dossier, (x, y, 0))` ; `C.installer()`.
 3. `python verifier_plans.py scene.blend --fin <s>` : 0 défaut avant tout rendu ; puis planche de toutes les images.
 Test du 20/12 (gare, 2,5 s, 2 plans) : 0 défaut, rendu Cycles ~7 s/image en 960x540.
+
+**Décors pleins et couleurs vives** (Bryan 20/12 19h18 : « on dirait qu'on est à ciel ouvert, pas assez de détails ;
+chez TOI énormément d'éléments ; nos couleurs plus sombres ») : un lieu se construit d'après des photos du vrai lieu
+(gare : verrière, arcades, boutiques éclairées, tableaux, panneaux suspendus, composteurs, bornes, bancs, plantes, chariots,
+affiches) ; le ciel ne se voit JAMAIS dans un intérieur (verrière = verre lumineux pour la caméra, transparent pour le
+soleil) ; vue « Standard » (pas AgX), sol à motif, pierre chaude, aplats saturés. Modèle : `scripts/blender/decor_hall_gare.py`
+et `scripts/blender/exemples/gare_vivante/`.
+

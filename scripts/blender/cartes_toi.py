@@ -18,6 +18,7 @@ import math
 import os
 
 import bpy
+from mathutils import Vector
 
 PX = 0.00196
 
@@ -119,11 +120,16 @@ class Cartes:
         if not cam:
             return
         cp = cam.matrix_world.translation
+        # contrechamp : quand la droite de l'écran devient le -X du monde, on retourne les dessins (scale.x = -1) pour qu'un
+        # geste ou une marche garde son sens dans le décor (il montre toujours le piano, il marche toujours vers la sortie)
+        droite = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
         for ob in self.cartes:
             if ob.name in self.fixes:
                 continue
             d = cp - ob.matrix_world.translation
             ob.rotation_euler.z = math.atan2(d.x, -d.y)   # la face (-Y) regarde la caméra : jamais le dos (image en miroir)
+            if ob.get('miroir', 1):
+                ob.scale.x = -abs(ob.scale.x) if droite.x < 0 else abs(ob.scale.x)
 
     def retirer_persos_3d(self):
         """Supprime les persos 3D de toi_lib (racine + tout ce qui en dépend, calques de visage compris).
