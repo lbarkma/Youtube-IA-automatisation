@@ -88,3 +88,28 @@ Chiffres Studio au 13/12 14h30 (vues, « ont continué de regarder », part moye
 - Jamais deux fois le même pouvoir.
 - Humour et gêne d'abord. Le danger seulement s'il est lié au pouvoir dès la 1re seconde (comme le QI infini).
 - 35-45 s, pas de partie 2 tant qu'une partie 1 n'a pas dépassé 20 k.
+
+## Bilan du 20/12/2026 : pourquoi « la NOTE » a percé
+
+Chiffres Studio au 20/12 16h50 (depuis la publication) :
+
+| Short | Vues | Ont continué | J'aime | Commentaires | Abonnés |
+|---|---|---|---|---|---|
+| Et si tu voyais la NOTE que chacun te donne ? (Blender, 19/12 18h) | 40 500 | 78,7 % | 1 200 | 136 | +159 |
+| Et si tu devais PAYER pour respirer ? (17/12) | 9 400 | 72,1 % | 275 | 14 | +18 |
+| Et si tous tes MENSONGES devenaient réalité ? (18/12) | 8 500 | 78,7 % | 58 | 2 | +2 |
+| Et si tu étais secrètement le PATRON… ? (19/12) | 3 300 | 66,1 % | 37 | 4 | +8 |
+
+Ce que ça montre :
+- **L'accroche ne suffit plus à expliquer l'écart.** MENSONGES a exactement le même « ont continué » (78,7 %) mais 5 fois moins de vues, 20 fois moins de j'aime, 70 fois moins de commentaires. Ce qui fait pousser un Short par YouTube après les 3 premières secondes, c'est ce que les gens font APRÈS : aimer, commenter, s'abonner.
+- **Le vote est un vrai dilemme entre deux personnes qu'on aime.** « Le café avec ta crush » contre « rattraper ton meilleur ami qui l'aimait depuis la sixième ». Il n'y a pas de bonne réponse, chacun a un avis (« L'amitié avant l'amour », « B B B courrrr »). Les autres votes opposaient deux options sans enjeu (garder ou non un pouvoir) → 2 à 14 commentaires.
+- **Un retournement social dans les 10 dernières secondes.** Le meilleur ami à 10/10 tombe à 0 parce que TU as dit oui à Léa. La victoire se paie : le spectateur ressent une culpabilité et veut la régler en commentaire.
+- **Le pouvoir se lit sans le son, sur des personnes.** Une note /10 au-dessus de chaque tête, qui bouge en direct (2 → 7, 10 → 0). Un chiffre qui monte ou chute se comprend en une image, et tout le couloir en porte un.
+- **Des relations que tout le monde a vécues** : la crush, le meilleur pote, le prof. Pas de mort, pas de danger.
+- Le rendu Blender (vrai couloir, foule qui passe, lumière) aide à rester, mais MENSONGES montre que l'image seule ne fait pas les commentaires.
+
+Donc, pour chaque prochain Short :
+1. Fin = dilemme A/B entre deux PERSONNES (amour contre amitié, famille contre crush, toi contre ton ami), sans bonne réponse. Jamais « tu gardes le pouvoir ou pas ».
+2. Un retournement social avant la fin : quelqu'un que tu aimes est blessé par ce que le pouvoir t'a fait gagner.
+3. Le pouvoir est un chiffre ou un mot visible au-dessus des personnes et qui change en direct (note, jauge, compteur, mot).
+4. Trois personnages connus de tous : la crush, le meilleur ami, un adulte (prof, parent).
