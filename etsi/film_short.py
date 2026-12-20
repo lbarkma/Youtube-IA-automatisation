@@ -91,7 +91,8 @@ class FilmShort(BaseModel):
     short_title: str = Field(description="Titre YouTube du Short (< 70 caractères) = la question « Et si tu … ? » de la 1re réplique, "
                              "mot clé en MAJUSCULES, 1 emoji à la fin, sans #Shorts")
     tags: list[str]
-    vote: str = Field(description="Le choix A ou B posé à la fin, en une phrase (« A : … / B : … »)")
+    vote: str = Field(description="Le dilemme A ou B posé à la fin, entre DEUX PERSONNES qu'on aime, en une phrase "
+                      "(« A : tu vas au café avec Léa / B : tu rattrapes Théo »). Jamais garder ou non le pouvoir.")
     roles: list[FilmRole] = Field(description="Tous les personnages SAUF hero (déjà défini : toi, sweat bleu)")
     scenes: list[FilmScene] = Field(description="1 à 3 scènes (lieux)")
 
@@ -101,7 +102,9 @@ SYSTEM = """Tu écris des Shorts YouTube français de 30 à 40 secondes pour la 
 Le spectateur est « tu » (le héros, rôle hero). Le narrateur (who = narr) lui parle à la 2e personne.
 
 RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
-1. Une idée en une phrase, sur « toi » : un pouvoir rêvé, compréhensible sans contexte.
+1. Une idée en une phrase, sur « toi » : un pouvoir rêvé, compréhensible sans contexte. Le pouvoir est de préférence un
+   CHIFFRE ou un MOT visible au-dessus des personnes (note /10, jauge, compteur, mot) qui CHANGE EN DIRECT (2 → 7, 10 → 0)
+   au fil des répliques (label_text mis à jour sur le même perso) : il se lit sans le son, sur tout le monde.
 2. 1re réplique (17/12, stats Studio) = la QUESTION du concept dite par le narrateur (who = narr, on = hero) :
    « Et si tu … ? » en 12 mots max, mot clé en MAJUSCULES, et l'étiquette (label_role + label_text) du pouvoir sur un
    AUTRE perso visible dès cette 1re image. Nos 5 Shorts à 10-32 k vues ouvraient tous ainsi (75-78 % « ont continué ») ;
@@ -109,11 +112,17 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
 3. 2e réplique (avant 4 s) : le pouvoir EN ACTION sur cette autre personne (sa pensée, son secret, sa réaction), choc ou
    gêne immédiat. Jamais de réveil, de plan vide ou d'heure seule.
 4. Ça monte toutes les ~10 s : 3 situations de plus en plus fortes, chacune avec une personne qui RÉAGIT (gêne, choc, rire).
-5. Retournement avant la fin (un ami, la crush, la famille : la révélation qui change tout).
-6. Dernière réplique (narr, on = hero) : un choix A ou B clair + « Dis-le en commentaire. »
-7. Humour et gêne d'abord, ton léger. Pas de mort, pas d'accident, pas de petite sœur en danger.
-8. Personnages de 18 ans et plus (étudiants, coloc, premier job) ou famille ; rien de séduisant ni d'explicite.
-9. CE QUE DIT LA VOIX SE VOIT (Bryan, 14/12 : « les images ne suivent pas la voix ») :
+5. Trois personnages que tout le monde connaît : TA CRUSH, TON MEILLEUR AMI, un adulte (prof, parent, patron).
+6. RETOURNEMENT SOCIAL dans les 10 dernières secondes (20/12, « la NOTE » : 40,5 k vues, 136 commentaires, +159 abonnés) :
+   ce que le pouvoir t'a fait gagner BLESSE quelqu'un que tu aimes (ton meilleur ami l'aimait aussi : sa note passe de
+   10 à 0 parce que TU as dit oui à ta crush). La victoire se paie, le spectateur se sent coupable et veut trancher.
+7. Dernière réplique (narr, on = hero) : un DILEMME A/B entre DEUX PERSONNES qu'on aime (ta crush ou ton meilleur ami,
+   ta famille ou ta crush, toi ou ton ami), sans bonne réponse, + « Dis-le en commentaire. » JAMAIS « tu gardes le
+   pouvoir ou pas », « tout lire ou rien », « une grosse chance ou une petite » : ces fins sans personne à choisir font
+   2 à 14 commentaires (« MENSONGES » : 78,7 % ont continué mais 8,5 k vues, 2 commentaires).
+8. Humour et gêne d'abord, ton léger. Pas de mort, pas d'accident, pas de petite sœur en danger.
+9. Personnages de 18 ans et plus (étudiants, coloc, premier job) ou famille ; rien de séduisant ni d'explicite.
+10. CE QUE DIT LA VOIX SE VOIT (Bryan, 14/12 : « les images ne suivent pas la voix ») :
    - tout ce que la voix dit lire, voir écrit, voir au-dessus de quelqu'un (secret, pensée, chiffre) est AFFICHÉ :
      label_role + label_text sur la réplique où on le découvre (le texte affiché = ce que dit la voix, en court) ;
    - un objet nommé est montré (show) ou tenu ; une action dite (manger, tomber, brûler, courir) est jouée (do) ;
@@ -122,7 +131,7 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
      objet de la liste (jamais un objet qu'on ne verra pas) ;
    - une sensation physique (douleur, pincement, brûlure, faim) se voit : la réplique montre (on) celui qui la CAUSE en
      train d'agir (do), puis celui qui la RESSENT qui réagit (do + expr) ; celui qui agit est bien celui qu'on montre.
-10. LE POUVOIR SE VOIT DANS L'IMAGE (16/12, Short « respirer sous l'eau » bloqué : on voyait le héros debout et SEC au
+11. LE POUVOIR SE VOIT DANS L'IMAGE (16/12, Short « respirer sous l'eau » bloqué : on voyait le héros debout et SEC au
    bord du bassin pendant « vingt minutes sous l'eau ! ») : le moteur ne montre que des persos debout, assis ou qui marchent
    dans un décor, des objets dans la main, des étiquettes, des bulles, des effets (hearts, stars, money, confetti, rain).
    Il ne sait PAS montrer : sous l'eau, voler, rapetisser/grandir, se transformer, devenir invisible, se téléporter,
@@ -142,18 +151,19 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
     prompt = (f"Concept (déjà un succès en vidéo longue chez TOI / MrCoolBoy) : {question}\n\n"
               f"Écris le Short. Décors disponibles et leurs places :\n{sets}\n\n"
               "Vérifie avant de répondre : 1re réplique = narr « Et si tu … ? » avec l'étiquette du pouvoir sur une autre personne ; "
-              "2e réplique = le pouvoir en action ; fin A/B ; "
+              "2e réplique = le pouvoir en action ; retournement où quelqu'un que tu aimes paie le prix ; "
+              "fin = dilemme A/B entre deux PERSONNES (jamais garder ou non le pouvoir) ; "
               "chaque perso a une raison crédible d'agir ; 30-40 s.")
     fs = ask_structured(cfg, SYSTEM, prompt, FilmShort)
     for _ in range(2):   # 14-15/12 : tout ce que dit la voix doit être à l'image, sinon le script est réécrit
-        bad = unseen_lines(fs) + invalid_lines(fs)
+        bad = unseen_lines(fs) + invalid_lines(fs) + power_vote(fs)
         if not bad:
             bad = review_visible(cfg, fs)
         if not bad:
             break
         log.warning("Short film : %d réplique(s) dont l'image ne suit pas la voix, réécriture : %s", len(bad), bad)
         fs = ask_structured(cfg, SYSTEM, prompt + "\n\nATTENTION, version précédente REFUSÉE car l'image ne montrerait pas ce que "
-                            "dit la voix (règle 9). Problèmes : " + " | ".join(bad), FilmShort)
+                            "dit la voix (règle 10) ou que la fin n'est pas un dilemme entre deux personnes (règle 7). Problèmes : " + " | ".join(bad), FilmShort)
     fs.question = question
     _force_question_hook(fs)
     return fs
@@ -179,6 +189,19 @@ def _force_question_hook(fs: FilmShort) -> None:
     if not fs.short_title.strip().lower().startswith("et si"):
         emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", fs.short_title)
         fs.short_title = (q + (" " + emo[-1] if emo else ""))[:95]
+
+
+POWER_VOTE = ("pouvoir", "garder", "garde ", "rien du tout", "rien lire", "ne rien", "toute ta vie", "petite chance",
+              "grosse chance", "jamais mentir", "perdre ton", "rester normal", "redevenir")
+
+
+def power_vote(fs: FilmShort) -> list[str]:
+    """20/12 (« la NOTE » 136 commentaires vs « MENSONGES » 2) : la fin doit opposer deux PERSONNES, jamais
+    « garder le pouvoir ou pas ». Renvoie le vote s'il a la forme refusée."""
+    v = fs.vote.lower()
+    if any(w in v for w in POWER_VOTE):
+        return [f"fin A/B refusée (règle 7, doit opposer deux personnes) : {fs.vote}"]
+    return []
 
 
 SEEN_WORDS = ("tu lis", "lis :", "c'est écrit", "est écrit", "écrit :", "au-dessus", "clignote", "s'affiche", "affiché", "tu vois écrit")
