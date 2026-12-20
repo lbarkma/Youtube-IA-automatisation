@@ -241,16 +241,20 @@ FACES = {
 # jusqu'au 25/12 (graines 4 à 13 = 16 au 25/12), puis la rotation normale.
 ORDER = [WINTER, CHRISTMAS, ANIMALS, SWEETS, OCEAN, FRUIT, SPORTS, SPACE, FARM, FACES]
 SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
-            CHRISTMAS, SWEETS, CHRISTMAS, WINTER, CHRISTMAS, OCEAN, CHRISTMAS, WINTER, CHRISTMAS, CHRISTMAS]
+            CHRISTMAS, SWEETS, CHRISTMAS, WINTER, CHRISTMAS,
+            # 20/12 : Winter = le plus faible deux fois (178 vues/24 h vs 515 Noël) → plus de Winter ; Noël jusqu'au 25/12
+            CHRISTMAS, SWEETS, CHRISTMAS, CHRISTMAS, CHRISTMAS]
+# Après le 25/12 : ni Noël ni Winter ; d'abord les thèmes qui ont marché (Animals, Sweets)
+AFTER = [ANIMALS, SWEETS, FRUIT, OCEAN, SPORTS, SPACE, FARM, FACES]
 
 
 def _edition(seed: int) -> tuple[dict, int]:
     if seed <= len(SCHEDULE):
         th = SCHEDULE[seed - 1]
         return th, sum(1 for t in SCHEDULE[:seed] if t is th)
-    after = [t for t in ORDER if t is not CHRISTMAS]  # plus de Noël après le 25/12
+    after = AFTER
     k = seed - len(SCHEDULE) - 1
-    off = after.index(FRUIT)  # reprend à Fruit (Sweets et Ocean déjà passés dans SCHEDULE)
+    off = 0
     th = after[(k + off) % len(after)]
     before = sum(1 for t in SCHEDULE if t is th)
     return th, before + sum(1 for j in range(k + 1) if after[(j + off) % len(after)] is th)
