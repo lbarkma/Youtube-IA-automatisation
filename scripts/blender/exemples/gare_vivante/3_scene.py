@@ -35,7 +35,7 @@ for n, (a, b) in MARCHE.items():
 P = Plans(sc, fps=FPS)
 hero = cartes['hero']
 P.shot(0.0, 1.3, (0.7, -5.6, 1.45), (0.6, -5.3, 1.45), (0.3, 3.0, 1.35), lens=28, fstop=5.6)
-P.shot(1.3, 2.9, (0.35, -3.1, 1.25), (0.42, -2.97, 1.25), (0.95, -0.9, 1.16), lens=40, fstop=2.8, focus=hero)
+P.shot(1.3, 2.9, (0.35, -3.15, 1.25), (0.42, -3.05, 1.25), (0.95, -0.9, 1.30), lens=40, fstop=2.8, focus=hero)
 P.shot(2.9, D, (3.7, 1.3, 1.55), (3.45, 1.0, 1.55), (-0.6, -3.0, 1.2), lens=26, fstop=5.6)
 # Gus : vu de dos dans les plans 1-2, de face dans le contrechamp (deux dessins, un seul visible à la fois)
 def visible(ob, frames):
