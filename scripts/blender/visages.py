@@ -209,6 +209,16 @@ def eyes(kind, blush=False, wrinkles=False, girl=False, ring=False):
             if lash:
                 _stroke(d, [(cx + sd * 0.12, EY + 0.0), (cx + sd * 0.17, EY + 0.03)], W * 0.5, W * 0.25)
             _brow(d, cx, sd, BY + 0.03, tilt=0.06, arch=0.03)
+    elif kind == 'half':          # paupière à moitié fermée (1re image d'un clignement)
+        for cx, sd in ((L, -1), (R, 1)):
+            _eye(d, im, cx, sd, lid=0.72, lashes=lash)
+            _brow(d, cx, sd, BY - 0.01, arch=0.035)
+    elif kind == 'blink':         # clignement : paupière fermée (trait légèrement courbé vers le bas), sourcils normaux
+        for cx, sd in ((L, -1), (R, 1)):
+            _stroke(d, _arcpts(cx, EY + 0.02, 0.12, 0.035, 200, 340), W * 0.9, W * 0.9, W * 1.2)
+            if lash:
+                _stroke(d, [(cx + sd * 0.12, EY + 0.01), (cx + sd * 0.17, EY + 0.04)], W * 0.5, W * 0.25)
+            _brow(d, cx, sd, BY, arch=0.035)
     elif kind == 'wince':         # grimace : yeux serrés > <, sourcils froncés
         _stroke(d, [(L - 0.12, EY + 0.1), (L + 0.1, EY), (L - 0.12, EY - 0.1)], W * 1.1, W * 1.1, W * 1.3)
         _stroke(d, [(R + 0.12, EY + 0.1), (R - 0.1, EY), (R + 0.12, EY - 0.1)], W * 1.1, W * 1.1, W * 1.3)
@@ -289,7 +299,7 @@ def fx(kind):
 
 
 FX = ['none', 'sweat', 'vein', 'lines', 'sparkle']
-EYES = ['neutral', 'smug', 'annoyed', 'focus', 'wide', 'happy', 'sing', 'wince', 'talkup', 'shock', 'angry', 'worried', 'proud']
+EYES = ['neutral', 'smug', 'annoyed', 'focus', 'wide', 'happy', 'sing', 'wince', 'talkup', 'shock', 'angry', 'worried', 'proud', 'blink', 'half']
 MOUTHS = ['smile', 'smirk', 'flat', 'frown', 'open', 'grin', 'o', 'oo', 'talk']
 # variantes : _b joues roses, _r anneau rose (gêné), _w rides, _g fille (cils)
 VARIANTS = ['', '_b', '_r', '_w', '_g', '_bg', '_rg', '_bw']

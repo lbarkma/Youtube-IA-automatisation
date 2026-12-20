@@ -475,17 +475,30 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
         pk = box(key + '_poche', (0.24 * s, 0.02 * s, 0.1 * s), (0, -0.158 * s, 0.6 * s), mat_flat(key + '_poche', tuple(c * 0.8 for c in hexc(top_color)[:3]) + (1,), 0.35), bevel=0.02 * s)
         pk.parent = body
     # bras (pivot à l'épaule) + gants blancs à 4 doigts
-    arms = {}
+    arms = {}; elbows = {}; fingers = {}
     for side in (-1, 1):
         piv = bpy.data.objects.new(f'{key}_bras{side}', None); link(piv); piv.parent = body
         piv.location = (0.21 * side * s, 0, 0.84 * s)
-        ar = cyl(f'{key}_b{side}', 0.06 * s, 0.36 * s, (0, 0, -0.18 * s), top); ar.parent = piv
+        piv.rotation_mode = 'XYZ'
+        ar = cyl(f'{key}_b{side}', 0.06 * s, 0.19 * s, (0, 0, -0.095 * s), top); ar.parent = piv
         sh_ = sphere(f'{key}_ep{side}', 0.065 * s, (0, 0, 0), top); sh_.parent = piv
-        hand = bpy.data.objects.new(f'{key}_main{side}', None); link(hand); hand.parent = piv; hand.location = (0, 0, -0.4 * s)
+        # coude : l'avant-bras plie (gestes, bras croisés, téléphone, mains sur les hanches)
+        elb = bpy.data.objects.new(f'{key}_coude{side}', None); link(elb); elb.parent = piv; elb.location = (0, 0, -0.19 * s)
+        elb.rotation_mode = 'XYZ'
+        ej = sphere(f'{key}_artic{side}', 0.06 * s, (0, 0, 0), top); ej.parent = elb
+        fa = cyl(f'{key}_avb{side}', 0.058 * s, 0.17 * s, (0, 0, -0.085 * s), top); fa.parent = elb
+        parts += [ej, fa]; elbows[side] = elb
+        hand = bpy.data.objects.new(f'{key}_main{side}', None); link(hand); hand.parent = elb; hand.location = (0, 0, -0.21 * s)
+        hand.rotation_mode = 'XYZ'
         palm = sphere(f'{key}_paume{side}', 0.075 * s, (0, 0, 0), white, scale=(1.0, 0.75, 1.0)); palm.parent = hand
+        hand.scale = (1.3, 1.3, 1.3)       # gants TOI : grosses mains (~ la moitié de la tête)
+        fps_ = []
         for fi in range(3):
-            fg = sphere(f'{key}_doigt{side}{fi}', 0.03 * s, ((-0.035 + fi * 0.035) * s, -0.01 * s, -0.075 * s), white, scale=(1, 1, 1.5), seg=12)
-            fg.parent = hand; parts.append(fg)
+            fp = bpy.data.objects.new(f'{key}_doigtpiv{side}{fi}', None); link(fp); fp.parent = hand
+            fp.location = ((-0.035 + fi * 0.035) * s, -0.01 * s, -0.04 * s)
+            fg = sphere(f'{key}_doigt{side}{fi}', 0.03 * s, (0, 0, -0.035 * s), white, scale=(1, 1, 1.5), seg=12)
+            fg.parent = fp; parts.append(fg); fps_.append(fp)
+        fingers[side] = fps_
         th = sphere(f'{key}_pouce{side}', 0.03 * s, (-side * 0.07 * s, -0.03 * s, -0.01 * s), white, scale=(1.4, 1, 1), seg=12); th.parent = hand
         cuff = cyl(f'{key}_poignet{side}', 0.068 * s, 0.05 * s, (0, 0, 0.06 * s), white); cuff.parent = hand
         parts += [ar, sh_, palm, th, cuff]; arms[side] = piv
@@ -570,7 +583,7 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
         _add(torus(key + '_echarpe', 0.12 * s, 0.05 * s, (0, -0.005 * s, 0.9 * s), sm))
         _add(box(key + '_echarpe_pan', (0.07 * s, 0.03 * s, 0.22 * s), (0.07 * s, -0.17 * s, 0.76 * s), sm, bevel=0.01 * s, rot=(0.12, 0, 0.1)))
     for sd in (-1, 1):                # poignets côtes au bout des manches
-        _add(cyl(f'{key}_manchette{sd}', 0.063 * s, 0.04 * s, (0, 0, -0.335 * s), dk), arms[sd])
+        _add(cyl(f'{key}_manchette{sd}', 0.063 * s, 0.04 * s, (0, 0, -0.145 * s), dk), elbows[sd])
     for o in parts:
         outline(o, 0.011 * s if o is not head else 0.016 * s)
     # visage : calques yeux et bouche (un objet par expression, montré / caché dans le temps)
@@ -584,8 +597,10 @@ def char(key, top_color, pants='#2a2f45', tall=1.0, cap=None, hair=None, blush=F
     fxs = {}
     for k in visages.FX:
         o = face_cap(f'{key}_fx_{k}', hr, f'{VDIR}/fx_{k}.png', 0, hctr, 3.0); o.hide_render = (k != 'none'); fxs[k] = o
-    c = dict(root=root, body=body, legs=legs, arms=arms, neck=neck, eyes=eyes, mouths=mouths, fx=fxs, s=s, hr=hr,
-             hands={sd: arms[sd].children[-1] if False else [ch for ch in arms[sd].children if ch.name.startswith(f'{key}_main')][0] for sd in (-1, 1)})
+    body.rotation_mode = 'XYZ'
+    c = dict(root=root, body=body, legs=legs, arms=arms, elbows=elbows, neck=neck, eyes=eyes, mouths=mouths, fx=fxs, s=s, hr=hr,
+             hands={sd: [ch for ch in elbows[sd].children if ch.name.startswith(f'{key}_main')][0] for sd in (-1, 1)},
+             key=key, busy=[], fingers=fingers)
     CHARS[key] = c
     return c
 
@@ -630,22 +645,88 @@ def _arms(fwd_l, out_l, in_l, fwd_r, out_r, in_r):
     return {-1: (-fwd_l, out_l, in_l), 1: (-fwd_r, -out_r, -in_r)}
 
 LEG0 = {-1: (0, 0, 0), 1: (0, 0, 0)}
+
+def _el(bend_l, tin_l, bend_r, tin_r):
+    """Coudes : bend = avant-bras plié vers l'avant (rad), tin = avant-bras tourné vers le milieu du corps."""
+    return {-1: (-bend_l, 0, tin_l), 1: (-bend_r, 0, -tin_r)}
+
+EL0 = _el(0.15, 0, 0.15, 0)
 POSE = {
-    'stand': dict(arm=_arms(0, 0.18, 0, 0, 0.18, 0), leg=LEG0),
-    'sit': dict(arm=_arms(1.15, 0.1, 0.25, 1.15, 0.1, 0.25), leg={-1: (-1.45, 0, 0), 1: (-1.45, 0, 0)}),
-    'shake': dict(arm=_arms(0, 0.18, 0, 1.25, 0.0, 0.25), leg=LEG0),
-    'shake_l': dict(arm=_arms(1.25, 0.0, 0.25, 0, 0.18, 0), leg=LEG0),
-    'cross': dict(arm=_arms(1.3, 0.0, 1.05, 1.35, 0.0, 1.05), leg=LEG0),
-    'phone': dict(arm=_arms(0, 0.18, 0, 2.0, 0.0, -0.6), leg=LEG0),
-    'ears': dict(arm=_arms(0.2, 2.6, 0, 0.2, 2.6, 0), leg=LEG0),
-    'wave': dict(arm=_arms(0, 0.18, 0, 0, 2.5, 0), leg=LEG0),
-    'hips': dict(arm=_arms(-0.1, 0.6, 0.4, -0.1, 0.6, 0.4), leg=LEG0),
+    'stand': dict(arm=_arms(0, 0.16, 0, 0, 0.16, 0), el=EL0, leg=LEG0),
+    'sit': dict(arm=_arms(0.75, 0.1, 0.15, 0.75, 0.1, 0.15), el=_el(0.55, 0.2, 0.55, 0.2), leg={-1: (-1.45, 0, 0), 1: (-1.45, 0, 0)}),
+    'shake': dict(arm=_arms(0, 0.16, 0, 0.8, 0.0, 0.15), el=_el(0.15, 0, 0.55, 0.1), leg=LEG0),
+    'shake_l': dict(arm=_arms(0.8, 0.0, 0.15, 0, 0.16, 0), el=_el(0.55, 0.1, 0.15, 0), leg=LEG0),
+    'cross': dict(arm=_arms(1.1, -0.1, 0, 1.0, -0.1, 0), el=_el(1.45, 1.7, 1.3, 1.7), leg=LEG0),
+    'phone': dict(arm=_arms(0, 0.16, 0, 1.4, 0.7, 0), el=_el(0.15, 0, 1.2, 0.0), leg=LEG0),
+    'ears': dict(arm=_arms(0.2, 2.3, 0, 0.2, 2.3, 0), el=_el(0.9, 1.2, 0.9, 1.2), leg=LEG0),
+    'wave': dict(arm=_arms(0, 0.16, 0, 0.1, 1.9, 0), el=_el(0.15, 0, 0.9, -0.3), leg=LEG0),
+    'hips': dict(arm=_arms(-0.3, 0.7, 0, -0.3, 0.7, 0), el=_el(1.5, 1.1, 1.5, 1.1), leg=LEG0),
+    'give': dict(arm=_arms(0.95, 0.05, 0.1, 0.95, 0.05, 0.1), el=_el(0.45, 0.1, 0.45, 0.1), leg=LEG0),
+    'pocket': dict(arm=_arms(-0.05, 0.1, 0, -0.05, 0.1, 0), el=_el(0.55, 0.45, 0.55, 0.45), leg=LEG0),
+    'think': dict(arm=_arms(1.1, -0.1, 0, 1.5, -0.3, 0), el=_el(1.45, 1.7, 1.3, 1.2), leg=LEG0),
+    'point': dict(arm=_arms(0, 0.16, 0, 1.4, 0.0, 0.15), el=_el(0.15, 0, 0.1, 0), leg=LEG0),
 }
 
-def pose(c, f, name):
+def _fc(o, path, idx):
+    if not o.animation_data or not o.animation_data.action:
+        return None
+    for fc in _fcurves(o):
+        if fc.data_path == path and fc.array_index == idx:
+            return fc
+    return None
+
+def _val(o, path, idx, f):
+    """Valeur animée d'un canal à l'image f (valeur actuelle si le canal n'est pas animé)."""
+    fc = _fc(o, path, idx)
+    if fc is None:
+        return getattr(o, path)[idx]
+    return fc.evaluate(f)
+
+def _last(o, path, idx, f):
+    """Valeur de la dernière clé posée AVANT l'image f (la pose tenue), sinon la valeur actuelle."""
+    fc = _fc(o, path, idx)
+    if fc is None:
+        return getattr(o, path)[idx]
+    best = None
+    for kp in fc.keyframe_points:
+        if kp.co[0] < f and (best is None or kp.co[0] > best[0]):
+            best = (kp.co[0], kp.co[1])
+    return best[1] if best else fc.evaluate(f)
+
+def hold(o, f, path='rotation_euler'):
+    """Tient la pose précédente jusqu'à l'image f (sinon Blender la fait dériver vers la clé suivante)."""
+    setattr(o, path, tuple(_last(o, path, i, f) for i in range(3))); o.keyframe_insert(path, frame=f)
+
+def _keys_near(o, path, f0, f1):
+    fc = _fc(o, path, 0)
+    if fc is None:
+        return False
+    return any(f0 < kp.co[0] < f1 for kp in fc.keyframe_points)
+
+def _ease_to(o, f, target, path='rotation_euler', blend=7, over=0.14):
+    """Va vers la pose avec anticipation et léger dépassement (comme un animateur), au lieu d'un glissé linéaire."""
+    prev = [_last(o, path, i, f - blend + 1) for i in range(3)]
+    delta = max(abs(a - b) for a, b in zip(prev, target))
+    if delta > 0.15 and f - blend > 1 and not _keys_near(o, path, f - blend, f):
+        setattr(o, path, prev); o.keyframe_insert(path, frame=f - blend)
+    if delta > 0.15 and not _keys_near(o, path, f, f + 7):
+        setattr(o, path, tuple(t + over * (t - p) for t, p in zip(target, prev))); o.keyframe_insert(path, frame=f)
+        setattr(o, path, target); o.keyframe_insert(path, frame=f + 5)
+    else:
+        setattr(o, path, target); o.keyframe_insert(path, frame=f)
+
+POSE_HAND = {'cross': 'fist', 'hips': 'fist', 'think': 'fist'}
+def pose(c, f, name, ease=True):
     p = POSE[name]
+    if 'fingers' in c:
+        for sd in (-1, 1):
+            hand_shape(c, sd, f, POSE_HAND.get(name, 'relax'))
     for sd in (-1, 1):
-        key_rot(c['arms'][sd], f, p['arm'][sd]); key_rot(c['legs'][sd], f, p['leg'][sd])
+        if ease:
+            _ease_to(c['arms'][sd], f, p['arm'][sd]); _ease_to(c['elbows'][sd], f, p['el'][sd])
+        else:
+            key_rot(c['arms'][sd], f, p['arm'][sd]); key_rot(c['elbows'][sd], f, p['el'][sd])
+        key_rot(c['legs'][sd], f, p['leg'][sd])
 
 def place(c, f, x, y, facing, z=0.0):
     """facing = angle (rad) vers lequel regarde le perso (0 = vers -y)."""
@@ -671,6 +752,10 @@ def play_piano(c, t0, t1, fast=1.0):
         t += 0.11 / fast; i += 1
 
 def walk(c, t0, t1, p0, p1, steps_per_s=2.2):
+    if F(t0) > 3:
+        for sd in (-1, 1):
+            for o in (c['arms'][sd], c['elbows'][sd], c['legs'][sd]):
+                hold(o, F(t0) - 2)
     n = max(2, int((t1 - t0) * steps_per_s * 2))
     ang = face_to(p0[0], p0[1], p1[0], p1[1])
     for i in range(n + 1):
@@ -681,13 +766,36 @@ def walk(c, t0, t1, p0, p1, steps_per_s=2.2):
         sw = 0.45 * math.sin(i * math.pi / 2)
         key_rot(c['legs'][-1], f, (sw, 0, 0)); key_rot(c['legs'][1], f, (-sw, 0, 0))
         key_rot(c['arms'][-1], f, (-sw * 0.8, 0.15, 0)); key_rot(c['arms'][1], f, (sw * 0.8, -0.15, 0))
+        key_rot(c['elbows'][-1], f, (-0.35 - 0.25 * max(0.0, sw), 0, 0)); key_rot(c['elbows'][1], f, (-0.35 - 0.25 * max(0.0, -sw), 0, 0))
 
 BIG = {'shock': 'up', 'wide': 'up', 'angry': 'down', 'wince': 'down', 'happy': 'up', 'proud': 'up', 'worried': 'down'}
-def expr(c, timeline):
+NOBLINK = ('happy', 'sing', 'wince', 'blink', 'half', 'shock')
+def _with_blinks(c, timeline, end):
+    """Clignements naturels toutes les 2-5 s (2-3 images), jamais sur des yeux déjà fermés."""
+    rnd = random.Random(sum(map(ord, c.get('key', 'x'))))
+    tl = sorted(timeline); out = []
+    for i, (t, k) in enumerate(tl):
+        out.append((t, k))
+        tn = tl[i + 1][0] if i + 1 < len(tl) else end
+        if k in NOBLINK:
+            continue
+        b = t + rnd.uniform(0.8, 2.5)
+        while b + 0.2 < tn:
+            hb = 'half' if 'half' in c['eyes'] else 'blink'
+            out += [(b, hb), (b + 1 / FPS, 'blink'), (b + rnd.choice((3, 3, 4)) / FPS, k)]
+            if rnd.random() < 0.15 and b + 0.45 < tn:      # double clignement de temps en temps
+                out += [(b + 0.25, 'blink'), (b + 0.33, k)]
+            b += rnd.uniform(2.2, 4.8)
+    return sorted(out)
+
+def expr(c, timeline, blink=True, end=600.0):
     """Expression + réaction de la tête à chaque changement fort (étirement vers le haut, ou écrasement)."""
+    c['expr_tl'] = list(timeline)
+    if blink and 'blink' in c['eyes']:
+        timeline = _with_blinks(c, timeline, end)
     show_timeline(c['eyes'], timeline)
     n = c['neck']
-    for t, k in timeline:
+    for t, k in c['expr_tl']:
         if t <= 0 or k not in BIG:
             continue
         f = F(t)
@@ -714,3 +822,215 @@ def brows_tl(t0, t1, base='neutral', up='talkup'):
 def mouth_tl(c, timeline):
     show_timeline(c['mouths'], timeline)
 
+
+
+# ---------------------------------------------------------------- jeu d'acteur automatique (comme TOI)
+def _inside(t, wins):
+    return any(a <= t <= b for a, b in wins)
+
+def _accents(t0, t1, rnd, gap=0.55):
+    """Syllabes accentuées d'une réplique (pics de l'enveloppe de la voix), au moins `gap` s entre deux."""
+    out = []; last = -9.0
+    t = t0 + 0.05
+    while t < t1 - 0.1:
+        i = int(t * FPS)
+        if ENV and 3 < i < len(ENV) - 1:
+            # début de syllabe forte : la voix monte nettement
+            hit = ENV[i] > 0.4 and ENV[i] > ENV[i - 1] and ENV[i] >= 1.4 * min(ENV[i - 3:i]) + 0.1
+        else:
+            hit = rnd.random() < 0.06
+        if hit and t - last >= gap:
+            out.append(t); last = t
+        t += 1 / FPS
+    # pas de trou de plus d'1 s dans une réplique : on ajoute un temps fort au milieu
+    pts = [t0 + 0.05] + out + [t1 - 0.2]
+    full = []
+    for a, b in zip(pts, pts[1:]):
+        full.append(a)
+        n = int((b - a) / 0.85)
+        full += [a + (b - a) * (k + 1) / (n + 1) for k in range(n)]
+    return sorted(set(round(x, 3) for x in full[1:] if x < t1 - 0.25))
+
+def _bump(x, w):
+    """Petite bosse douce de durée w (0 en dehors)."""
+    return math.sin(math.pi * x / w) if 0 < x < w else 0.0
+
+def _smooth_steps(rnd, t0, t1, lo, hi, every=(1.4, 3.0)):
+    """Valeur qui change de temps en temps avec des transitions douces (penché, poids sur une jambe...)."""
+    pts = [(t0, rnd.uniform(lo, hi))]
+    t = t0
+    while t < t1:
+        t += rnd.uniform(*every); pts.append((t, rnd.uniform(lo, hi)))
+    def f(t):
+        for (a, va), (b, vb) in zip(pts, pts[1:]):
+            if a <= t <= b:
+                u = min(1.0, (t - a) / 0.45)            # transition de 0,45 s puis tenue
+                u = u * u * (3 - 2 * u)
+                return va + (vb - va) * u
+        return pts[-1][1]
+    return f
+
+GESTURES = {
+    # bras gauche (fwd, out, in), coude gauche (bend, in), bras droit, coude droit
+    'open2':  (_arms(0.55, 0.32, 0, 0.55, 0.32, 0), _el(1.0, -0.55, 1.0, -0.55)),
+    'beat_r': (_arms(0.05, 0.16, 0, 0.6, 0.12, 0.1), _el(0.25, 0, 1.35, 0.25)),
+    'beat_l': (_arms(0.6, 0.12, 0.1, 0.05, 0.16, 0), _el(1.35, 0.25, 0.25, 0)),
+    'point_r': (_arms(0.05, 0.16, 0, 1.25, 0.05, 0.25), _el(0.25, 0, 0.2, 0)),
+    'chest_r': (_arms(0.05, 0.16, 0, 1.2, -0.1, 0), _el(0.25, 0, 1.5, 1.6)),
+    'shrug':  (_arms(0.25, 0.5, 0, 0.25, 0.5, 0), _el(1.35, -0.95, 1.35, -0.95)),
+    'up_r':   (_arms(0.05, 0.16, 0, 0.75, 0.25, 0), _el(0.25, 0, 1.75, 0.0)),
+    'joy':    (_arms(0.3, 0.9, 0, 0.3, 0.9, 0), _el(1.6, -0.6, 1.6, -0.6)),
+    'both_low': (_arms(0.4, 0.2, 0, 0.4, 0.2, 0), _el(0.9, 0.35, 0.9, 0.35)),
+}
+
+def act(c, t0, t1, talk=(), free=(), look=None, seed=0, energy=1.0, sway=1.0):
+    """Jeu automatique d'un perso entre t0 et t1 :
+    - talk : fenêtres où il PARLE (hochements sur les syllabes accentuées, penché en avant, gestes des bras si libres) ;
+    - free : fenêtres où ses bras sont libres (gestes pendant qu'il parle, petits mouvements sinon) ;
+    - look(t) -> (x, y) ou None : ce qu'il regarde (la tête tourne vers la cible, avec des coups d'oeil) ;
+    - réactions du corps aux changements d'expression (choc = recul, colère = penché en avant, triste = tassé).
+    À appeler APRÈS les poses de la scène (il lit les poses existantes et joue par-dessus)."""
+    rnd = random.Random(seed * 7919 + sum(map(ord, c.get('key', 'x'))))
+    acc = []
+    for a, b in talk:
+        acc += _accents(a, b, rnd, gap=0.45 if energy > 1.1 else 0.55)
+    tilt = _smooth_steps(rnd, t0, t1, -0.07 * sway, 0.07 * sway)
+    shift = _smooth_steps(rnd, t0, t1, -0.03 * sway, 0.03 * sway, every=(2.0, 4.0))
+    glance = _smooth_steps(rnd, t0, t1, -0.18, 0.18, every=(1.2, 2.6))
+    lnods = []
+    t = t0 + rnd.uniform(0.5, 1.5)
+    while t < t1:
+        if not _inside(t, talk):
+            lnods.append(t)
+        t += rnd.uniform(1.5, 3.2)
+    reacts = [(t, k) for t, k in c.get('expr_tl', []) if t0 < t < t1]
+    root, body, neck = c['root'], c['body'], c['neck']
+    f0, f1 = F(t0), F(t1)
+    for f in range(f0, f1 + 1, 2):
+        t = (f - 1) / FPS
+        talking = _inside(t, talk)
+        # tête : hoche sur les accents, hoche doucement en écoutant, penche, tourne vers ce qu'il regarde
+        nod = sum(0.11 * energy * _bump(t - a + 0.05, 0.32) for a in acc if -0.1 < t - a < 0.35)
+        nod += sum(0.07 * _bump(t - a, 0.45) for a in lnods if 0 < t - a < 0.5)
+        lean = 0.0; react_nod = 0.0
+        for tr, k in reacts:
+            x = t - tr
+            if 0 < x < 0.7:
+                if k in ('shock', 'wide'):
+                    lean -= 0.09 * _bump(x, 0.7); react_nod -= 0.12 * _bump(x, 0.5)
+                elif k in ('angry',):
+                    lean += 0.07 * _bump(x, 0.7)
+                elif k in ('worried', 'wince'):
+                    lean += 0.05 * _bump(x, 0.7); react_nod += 0.1 * _bump(x, 0.7)
+                elif k in ('happy', 'proud'):
+                    react_nod -= 0.06 * _bump(x, 0.4)
+        turn = glance(t) * (0.5 if talking else 1.0)
+        if look:
+            tgt = look(t)
+            if tgt is not None:
+                x = _val(root, 'location', 0, f); y = _val(root, 'location', 1, f); fa = _val(root, 'rotation_euler', 2, f)
+                d = math.atan2(tgt[0] - x, -(tgt[1] - y)) - fa
+                d = (d + math.pi) % (2 * math.pi) - math.pi
+                turn = max(-0.5, min(0.5, d)) + turn * 0.35
+        neck.rotation_euler = (nod + react_nod + (0.04 if talking else 0.0), tilt(t), turn)
+        neck.keyframe_insert('rotation_euler', frame=f)
+        # corps : poids qui passe d'une jambe à l'autre, penché en avant quand il parle, réactions
+        body.rotation_euler = ((0.045 * energy if talking else 0.0) + lean + 0.4 * nod, shift(t),
+                               0.04 * math.sin(2 * math.pi * t / 2.7 + seed) * (1.6 if talking else 0.6))
+        body.keyframe_insert('rotation_euler', frame=f)
+    # bras : gestes sur les accents quand il parle et que ses bras sont libres
+    names = [n for n in GESTURES if n != 'joy']
+    for a, b in free:
+        a = max(a, t0); b = min(b, t1)
+        if b - a < 0.4:
+            continue
+        base = {sd: ([_last(c['arms'][sd], 'rotation_euler', i, F(a) + 1) for i in range(3)],
+                     [_last(c['elbows'][sd], 'rotation_euler', i, F(a) + 1) for i in range(3)]) for sd in (-1, 1)}
+        def put(f, arm_el):
+            for sd in (-1, 1):
+                key_rot(c['arms'][sd], f, tuple(arm_el[0][sd])); key_rot(c['elbows'][sd], f, tuple(arm_el[1][sd]))
+        rest = ({sd: base[sd][0] for sd in (-1, 1)}, {sd: base[sd][1] for sd in (-1, 1)})
+        rest_fing = {sd: [tuple(_last(fp, 'scale', i, F(a) + 1) for i in range(3)) for fp in c['fingers'][sd]] for sd in (-1, 1)}
+        put(F(a), rest)
+        mine = [x for x in acc if a + 0.12 < x < b - 0.3]
+        last = None; tl_ = a
+        for k, x in enumerate(mine):
+            if x - tl_ < 0.5:
+                continue
+            g = rnd.choice([n for n in names if n != last]); last = g
+            arm_g, el_g = GESTURES[g]
+            amp = min(1.0, 0.75 * energy + 0.2)
+            tgt = ({sd: tuple(r + (v - r) * amp for v, r in zip(arm_g[sd], rest[0][sd])) for sd in (-1, 1)},
+                   {sd: tuple(r + (v - r) * amp for v, r in zip(el_g[sd], rest[1][sd])) for sd in (-1, 1)})
+            put(F(x - 0.18), rest if k == 0 or x - tl_ > 1.4 else ({sd: [v * 0.92 for v in tgt[0][sd]] for sd in (-1, 1)},
+                                                                    {sd: [v * 0.92 for v in tgt[1][sd]] for sd in (-1, 1)}))
+            over = ({sd: tuple(v + 0.12 * (v - r) for v, r in zip(tgt[0][sd], rest[0][sd])) for sd in (-1, 1)},
+                    {sd: tuple(v + 0.12 * (v - r) for v, r in zip(tgt[1][sd], rest[1][sd])) for sd in (-1, 1)})
+            put(F(x), over); put(F(x + 0.2), tgt)
+            hs = GEST_HAND.get(g, 'relax')
+            for sd in (-1, 1):
+                busy_side = g in ('open2', 'shrug', 'both_low', 'joy') or (g.endswith('_r') and sd == 1) or (g.endswith('_l') and sd == -1)
+                hand_shape(c, sd, F(x - 0.05), hs if busy_side else 'relax')
+            tl_ = x
+        if mine:
+            put(F(min(b, tl_ + 0.9)), rest)
+            for sd in (-1, 1):
+                for fp, v in zip(c['fingers'][sd], rest_fing[sd]):
+                    fp.scale = v; fp.keyframe_insert('scale', frame=F(min(b, tl_ + 0.9)))
+                    for fc in _fcurves(fp):
+                        for kp in fc.keyframe_points:
+                            kp.interpolation = 'CONSTANT'
+        # celui qui écoute ne reste pas figé : de temps en temps les mains se rejoignent devant le ventre
+        lst = []
+        t = a + rnd.uniform(1.0, 2.5)
+        while t < b - 1.4:
+            if not any(-1.2 < t - x < 1.4 for x in mine) and not _inside(t, talk) and rnd.random() < 0.55:
+                lst.append(t)
+            t += rnd.uniform(2.5, 4.5)
+        for x in lst:
+            gl = GESTURES['both_low']
+            put(F(x), rest); put(F(x + 0.35), gl); put(F(x + 1.0), ({sd: tuple(v * 0.95 for v in gl[0][sd]) for sd in (-1, 1)}, gl[1]))
+            put(F(x + 1.35), rest)
+        put(F(b), rest)
+        # bras libres qui ne gesticulent pas : petit balancement avec la respiration
+        t = a + 0.3
+        while t < b - 0.3:
+            if not any(-0.25 < t - x < 1.0 for x in mine) and not any(-0.2 < t - x < 1.5 for x in lst):
+                w = 0.05 * math.sin(2 * math.pi * t / 3.1 + seed)
+                put(F(t), ({sd: (rest[0][sd][0] + w * 0.5, rest[0][sd][1] + sd * 0 + w * 0.3, rest[0][sd][2]) for sd in (-1, 1)},
+                           {sd: (rest[1][sd][0] - abs(w), rest[1][sd][1], rest[1][sd][2]) for sd in (-1, 1)}))
+            t += 0.8
+
+def chatter(c, wins, rnd_seed=0):
+    """Bouche qui parle (sans voix) pour les figurants qui discutent entre eux."""
+    rnd = random.Random(rnd_seed)
+    tl = [(0, 'smile')]
+    for a, b in wins:
+        t = a
+        while t < b:
+            tl.append((t, rnd.choice(('talk', 'open', 'talk', 'o')))); t += rnd.uniform(0.09, 0.16)
+            tl.append((t, 'flat')); t += rnd.uniform(0.06, 0.12)
+        tl.append((b, 'smile'))
+    mouth_tl(c, tl)
+
+
+# ---------------------------------------------------------------- formes des mains (gants TOI)
+# index = doigt côté pouce : main gauche (-1) -> doigt 2, main droite (1) -> doigt 0
+HAND = {
+    'relax': (1.0, 1.0, 1.0), 'open': (1.3, 1.35, 1.3), 'fist': (0.45, 0.45, 0.45),
+    'point': (1.5, 0.45, 0.45), 'v': (1.35, 1.35, 0.45),
+}
+GEST_HAND = {'open2': 'open', 'shrug': 'open', 'beat_r': 'fist', 'beat_l': 'fist', 'point_r': 'point',
+             'chest_r': 'open', 'up_r': 'v', 'both_low': 'relax', 'joy': 'open'}
+
+def hand_shape(c, sd, f, shape):
+    """Forme d'une main à l'image f (doigts tendus, poing, index, V)."""
+    sc_ = HAND[shape]
+    order = [2, 1, 0] if sd < 0 else [0, 1, 2]       # index d'abord
+    for k, fi in enumerate(order):
+        fp = c['fingers'][sd][fi]
+        fp.scale = (1, 1, sc_[k]); fp.keyframe_insert('scale', frame=f)
+        if fp.animation_data:
+            for fc in _fcurves(fp):
+                for kp in fc.keyframe_points:
+                    kp.interpolation = 'CONSTANT'

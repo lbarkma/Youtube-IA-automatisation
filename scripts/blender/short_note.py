@@ -319,7 +319,6 @@ T2B = face_to(*THEO_B, *LEA)
 place(theo, F(T[4][0] + 1.05), *THEO_B, T2B); pose(theo, F(T[4][0] + 1.05), 'stand')
 # il croise les bras, puis s'en va au bout du couloir
 pose(theo, F(T[9][0] + 0.3), 'stand'); pose(theo, F(T[9][0] + 0.7), 'cross')
-pose(theo, F(T[11][0]), 'cross')
 place(theo, F(T[11][0]), *THEO_B, T2B)
 THEO_GO = (-0.15, -8.3)
 place(theo, F(T[11][0] + 0.35), *THEO_B, face_to(*THEO_B, *THEO_GO))
@@ -342,7 +341,7 @@ book_cols = ['#e04a4a', '#2f8ad0', '#f0c030']
 def chest(c, pos, theta, dz=0.0):
     """Point devant la poitrine du perso (là où ses bras croisés tiennent la pile)."""
     s_ = c['s']
-    return Vector((pos[0] + math.sin(theta) * 0.27 * s_, pos[1] - math.cos(theta) * 0.27 * s_, 0.6 * s_ + dz))
+    return Vector((pos[0] + math.sin(theta) * 0.2 * s_, pos[1] - math.cos(theta) * 0.2 * s_, 0.6 * s_ + dz))
 pile = bpy.data.objects.new('pile_cahiers', None); link(pile)
 for k, col in enumerate(book_cols):
     bk = box(f'cahier_pile{k}', (0.25 - 0.015 * k, 0.035, 0.33 - 0.02 * k), (0, -0.04 * k, 0), mat_flat(f'cahier{k}', hexc(col), emit=0.45), bevel=0.006)
@@ -478,7 +477,6 @@ for i, e in enumerate(extras):
     x, y, r = SPOTS[i]
     place(e, 1, x, y, r); pose(e, 1, ['stand', 'phone', 'cross', 'hips', 'stand', 'phone'][i % 6])
     expr(e, [(0, ['neutral', 'happy', 'smug', 'neutral', 'happy', 'focus'][i % 6])])
-    mouth_tl(e, [(0, ['smile', 'grin', 'smirk', 'flat', 'talk', 'smile'][i % 6])])
     note_label(e, [(0, EXN[i])], size=0.3)
     if i in (0, 2):   # deux élèves qui traversent le fond du couloir au début
         walk(e, 0.0, T[2][1], (x, y), (-x * 0.5, y + 4.0), steps_per_s=1.7)
@@ -520,11 +518,44 @@ for c in CHARS.values():
         v = math.sin(ph + 2 * math.pi * t / per)
         c['body'].scale = (1 + 0.008 * v, 1 + 0.008 * v, 1 + 0.018 * v); c['body'].keyframe_insert('scale', frame=F(t))
         t += per / 4
-    if c in extras:
-        n = c['neck']; t = _rl.uniform(0, 1.5)
-        while t < END:
-            n.rotation_euler = (_rl.uniform(-0.06, 0.08), 0, _rl.uniform(-0.35, 0.35)); n.keyframe_insert('rotation_euler', frame=F(t))
-            t += _rl.uniform(1.0, 2.2)
+
+# ================================================================ JEU D'ACTEUR (têtes, regards, poids, gestes sur les syllabes)
+def pos_of(c, t):
+    f = F(t)
+    return (L._val(c['root'], 'location', 0, f), L._val(c['root'], 'location', 1, f))
+def look_seq(seq):
+    """seq = [(t, perso ou (x, y) ou None)] -> fonction t -> point regardé."""
+    def f(t):
+        cur = None
+        for t_, w in seq:
+            if t >= t_:
+                cur = w
+        if cur is None:
+            return None
+        return pos_of(cur, t) if isinstance(cur, dict) else cur
+    return f
+act(hero, 0.0, END, talk=[], free=[(0.0, tb - 0.25), (tb + 1.25, t_pick - 0.15), (th1 + 1.0, T[11][0] + 0.45)],
+    look=look_seq([(0, lea), (T[2][0] - 0.3, theo), (tf, lea), (T[3][0] + 0.3, prof), (T[4][0] + 0.2, lea),
+                   (T[9][0] + 0.5, theo), (T[12][0] + 1.5, lea), (T[12][0] + 3.0, theo)]), seed=1)
+act(lea, 0.0, END, talk=[T[6], T[8]], free=[(t_drop + 0.65, th0 - 0.25)],
+    look=look_seq([(0, hero), (T[3][0] + 0.3, prof), (T[4][0], hero), (T[11][0], theo), (T[12][0] + 0.5, hero)]), seed=2, energy=1.1)
+act(theo, T[2][0] + 0.3, T[11][0] + 0.35, talk=[T[10]], free=[(T[4][0] + 1.1, T[9][0] + 0.25), (T[10][0] + 0.05, T[11][0] + 0.3)],
+    look=look_seq([(0, hero), (tf, lea), (T[4][0] + 1.0, hero), (T[7][0], lea), (T[9][0], hero)]), seed=3, energy=1.35)
+act(prof, T[3][0] + 0.7, T[4][0] + 0.3, look=look_seq([(0, hero)]), seed=4)
+# élèves du couloir : ils discutent deux par deux (bouche, gestes, regards), puis regardent la scène quand Théo craque
+for i, e in enumerate(extras):
+    mate = extras[i ^ 1]
+    rnd_ = random.Random(40 + i)
+    wins = []; t = rnd_.uniform(0.0, 1.5) + (1.6 if i % 2 else 0.0)
+    while t < END:
+        d = rnd_.uniform(1.4, 2.6); wins.append((t, min(END, t + d))); t += d + rnd_.uniform(1.6, 3.0)
+    walking = i in (0, 2)
+    t_start = T[2][1] + 0.2 if walking else 0.0
+    wins = [(a, b) for a, b in wins if a > t_start]
+    free_ = [(t_start, END)] if i % 6 in (0, 4) else []
+    lk = look_seq([(0, mate), (T[9][0] + 0.6 + 0.15 * i, theo), (T[11][0] + 1.0, mate)])
+    act(e, t_start, END, talk=wins, free=free_, look=lk, seed=10 + i, energy=0.9)
+    chatter(e, wins, 70 + i)
 tick('animation')
 
 # ================================================================ CAMÉRAS (9:16, coupes sur la voix)
@@ -598,7 +629,7 @@ close(lea, LEA, L2H, T[5][0], tq[1], yaw=-30, dist=1.3, up=0.32)
 close(hero, HERO, H2L, tq[1], tq[2], yaw=35, dist=1.0, up=0.12)
 close(lea, LEA, L2H, tq[2], T[6][0], yaw=-36, dist=1.2, up=0.3, push=0.2)
 # L6 Léa « Merci… »
-close(lea, LEA, L2H, T[6][0], T[7][0], yaw=-32, dist=1.05, up=0.1)
+close(lea, LEA, L2H, T[6][0], T[7][0], yaw=-32, dist=1.75, up=-0.05, push=0.25)      # plan moyen : on voit ses gestes
 # L7 le café ; « Sept ! »
 ts = wt(7, 'sept', T[7][1] - 0.6)
 two(T[7][0], ts)
@@ -612,7 +643,9 @@ close(theo, THEO_B, T2B, td[1], td[2], yaw=-25, dist=1.35, up=0.3)
 close(theo, THEO_B, T2B, td[2], T[10][0], yaw=-15, dist=1.15, up=0.32, push=0.2)
 # L10 Théo « Tu savais que je l'aimais… »
 TH2H = face_to(*THEO_B, *HERO)
-close(theo, THEO_B, TH2H, T[10][0], T[11][0], yaw=-8, dist=1.15, up=0.1)
+tmid = wt(10, 'fais', (T[10][0] + T[10][1]) / 2)
+close(theo, THEO_B, TH2H, T[10][0], tmid - 0.1, yaw=-30, dist=1.8, up=-0.05, push=0.25)   # plan moyen : il décroise les bras et gesticule
+close(theo, THEO_B, TH2H, tmid - 0.1, T[11][0], yaw=-8, dist=1.15, up=0.1)
 # L11 il s'en va (de dos), sa note tombe à zéro
 shot(T[11][0], T[12][0], (0.95, -2.7, 1.6), (0.75, -3.3, 1.55), (-0.38, -4.8, 1.2), (-0.3, -6.3, 1.2), lens=30, fstop=4)
 # L12 le choix : Léa à gauche qui attend, Théo qui part à droite
@@ -664,6 +697,9 @@ def render_frame(f, path):
     bpy.ops.render.render(write_still=True)
     tick(f'image {f}')
 
+if os.environ.get('DBG'):
+    exec(os.environ['DBG'])
+    sys.exit(0)
 if A.still:
     for t in [float(x) for x in A.still.split(',')]:
         render_frame(F(t), os.path.join(A.out, f'still_{t:05.2f}.jpg'))
