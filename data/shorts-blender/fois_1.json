@@ -103,7 +103,7 @@
     },
     {
      "who": "narr",
-     "text": "Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
+     "text": "Ce soir : ta seule fois. Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
      "on": "hero",
      "show": "gros plan du téléphone du héros : appel vidéo de Mamie, chiffre 1 au-dessus de sa tête"
     },
@@ -115,24 +115,24 @@
     },
     {
      "who": "narr",
-     "text": "Une seule fois ? Tu imagines le pire. Tu cours chez elle.",
+     "text": "Une seule fois ? Tu imagines le pire. Tu cours jusqu'à sa maison.",
      "on": "hero",
      "show": "le héros quitte la gare en courant, puis arrive devant la maison de Mamie"
     }
    ]
   },
   {
-   "set": "kitchen_real",
+   "set": "park_real",
    "cast": {
     "hero": "a",
-    "mamie": "table"
+    "mamie": "b"
    },
    "lines": [
     {
      "who": "hero",
      "text": "[panicked] Mamie ! T'es malade ?!",
      "to": "mamie",
-     "show": "le héros arrive essoufflé chez Mamie (sa maison à elle) ; le gâteau est sur la table"
+     "show": "extérieur : la maison de Mamie à la campagne, sa terrasse, le gâteau posé sur la table ; le héros arrive en courant"
     },
     {
      "who": "mamie",
@@ -152,7 +152,8 @@
     {
      "who": "narr",
      "text": "[excited] Dix ! Cent ! CINQ CENTS !",
-     "on": "mamie"
+     "on": "mamie",
+     "show": "le chiffre au-dessus de la tête de Mamie grimpe en direct : 1, 10, 100, 500"
     },
     {
      "who": "mamie",
@@ -167,7 +168,7 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Mais tu fais un pas pour partir… et le chiffre de Mamie retombe. Cent. Dix. UN.",
+     "text": "[whispers] Mais tu fais un pas pour partir… et le chiffre de Mamie retombe. Cent. Dix. UN. Parce qu'avec toi, c'est toujours « demain ».",
      "on": "mamie",
      "show": "le compteur de Mamie, monté à 500 avec la promesse, chute dès que le héros se retourne pour partir"
     },
