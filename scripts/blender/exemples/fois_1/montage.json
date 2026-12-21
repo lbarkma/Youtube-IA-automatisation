@@ -239,12 +239,17 @@
   {
    "src": "rendus/M",
    "de": 53.0,
-   "duree": 4.95833
+   "duree": 0.79167
   },
   {
    "src": "rendus/M",
-   "de": 57.958333333333336,
-   "duree": -1.125,
+   "de": 53.791666666666664,
+   "duree": 2.125
+  },
+  {
+   "src": "rendus/M",
+   "de": 55.916666666666664,
+   "duree": 0.91667,
    "ecran": "scripts/blender/exemples/fois_1/ecran_msg",
    "ecran_de": 0,
    "insert": "rendus/inserts/ph4",
