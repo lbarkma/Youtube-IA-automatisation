@@ -5,12 +5,14 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 ICI = Path(__file__).resolve().parent; REPO = str(ICI.parents[3]); sys.path[:0] = [REPO + '/scripts/blender', str(ICI)]
+import cartes_toi
 from cartes_toi import Cartes
 from chiffres_toi import Chiffres, roule
 from plans_toi import Plans
-from temps import APPEL, D, DEB, E, F, FIN, FPS, N, T, images, w
+from temps import APPEL, D, DEB, E, F, FIN, FPS, N, PLANS, T, images, w
 DEC, OUT = sys.argv[-2], sys.argv[-1]; PH = REPO + '/etsi/anim3d/ph'; TMP = '/tmp/fois/tex'; os.makedirs(TMP, exist_ok=True)
-FR = [int(x) for x in os.environ['FR'].split(',')] if os.environ.get('FR') else [F(DEB[n] + .55 * (FIN[n] - DEB[n])) for n in DEB if n[0] == {'K': 'k', 'G': 'g', 'M': 'm'}[DEC] or n[0] == 'a']
+if os.environ.get('PLAN'): os.environ['FR'] = ','.join(str(F(DEB[n] + float(k or .55) * (FIN[n] - DEB[n]))) for n, _, k in (p.partition(':') for p in os.environ['PLAN'].split(',')))   # essais : PLAN=m9,m10:.9
+FR = [int(x) for x in os.environ['FR'].split(',')] if os.environ.get('FR') else [F(t + .55 * (FIN[n] - t)) for t, s, n in PLANS if s == DEC and n[:2] != 'ph']
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, N
 r = sc.render; r.resolution_x, r.resolution_y = 720, 1280
 C = Cartes(sc); P = Plans(sc, fps=FPS, flou_toi=2.8); R = DEB
@@ -119,6 +121,7 @@ if DEC == 'G':
 
 # ================================================================================================== chez Mamie
 if DEC == 'M':
+    cartes_toi.INCLINE_MAX = 4.0   # auvent et jardinière juste derrière elle : la carte reste droite (penchée, sa tête passait derrière les fleurs)
     import decor_maison_campagne as DM, nature_toi as NT
     DM.maison(sc)
     NT.ciel(sc, cles=[(1, 'jour'), (F(T[1]), 'jour'), (F(R['ph4']) - 1, 'jour'), (F(R['ph4']), 'soir'), (F(T[20]) - 1, 'soir'), (F(T[20]), 'jour')])

@@ -138,7 +138,7 @@
     },
     {
      "who": "mamie",
-     "text": "[laughs] Malade ? Moi ? Non ! C'est juste que tu ne viens plus jamais.",
+     "text": "[laughs] Malade ? Moi ? Non ! Mais tu dis toujours « dimanche prochain »… et tu ne viens jamais.",
      "to": "hero"
     },
     {
@@ -161,7 +161,7 @@
      "who": "mamie",
      "text": "[happy] Reste ! On coupe le gâteau !",
      "to": "hero",
-     "show": "fin d'après-midi : le téléphone du héros affiche 17:50 et un message de Léa"
+     "show": "Mamie coupe le gâteau, le héros rit avec elle"
     },
     {
      "who": "narr",
@@ -171,13 +171,13 @@
     },
     {
      "who": "mamie",
-     "text": "[sad] Tu pars déjà ? Tu reviendras dimanche, hein ?",
+     "text": "[sad] Tu pars déjà ? Tu reviendras… dimanche prochain ?",
      "to": "hero",
      "show": "le héros a fait un pas pour partir"
     },
     {
      "who": "narr",
-     "text": "[whispers] Et son chiffre retombe. Cent. Dix. UN. Parce que « dimanche », tu l'as déjà dit cent fois.",
+     "text": "[whispers] Et son chiffre retombe. Cent. Dix. UN. Parce que tu pars déjà. Comme à chaque « dimanche prochain ».",
      "on": "mamie",
      "show": "le compteur de Mamie, monté à 500 avec la promesse, dégringole"
     },
