@@ -384,6 +384,10 @@ PROF_C = (-1.25, 9.5)
 place(prof, F(T[4][0] + 0.3), *PROF_B, P2H)
 walk(prof, T[4][0] + 0.4, T[4][0] + 4.5, PROF_B, PROF_C, steps_per_s=1.6)
 place(prof, F(T[4][0] + 4.6), 30, 30, 0)        # sorti du couloir
+for fc in _fcurves(prof['root']):
+    for kp in fc.keyframe_points:
+        if F(T[4][0] + 4.5) - 1 <= kp.co[0] < F(T[4][0] + 4.6):
+            kp.interpolation = 'CONSTANT'
 
 # --- L4 : tu te tournes vers Théo, tu lui demandes le cadeau, il te le donne de la main à la main
 H2T = face_to(*HERO, *THEO_A)
@@ -392,6 +396,12 @@ t_don = wt(4, 'donne', T[4][1] - 1.2)
 place(hero, F(T[4][0] + 0.1), *HERO, H2L); place(hero, F(T[4][0] + 0.45), *HERO, H2T)
 pose(hero, F(t_dem - 0.1), 'stand'); pose(hero, F(t_dem + 0.15), 'give'); pose(hero, F(t_dem + 0.8), 'stand')   # « tu lui demandes » : main tendue
 t_h1 = max(t_dem + 0.9, t_don - 0.35)
+# « il jette un œil vers Léa » puis « il hésite » : Théo tourne la tête et le buste vers Léa, revient vers toi, serre la boîte
+t_je = wt(4, 'jette', t_dem - 1.2)
+for f_, th_ in ((F(t_je), T2H), (F(t_je + 0.25), T2L), (F(t_je + 0.95), T2L), (F(t_je + 1.2), T2H)):
+    place(theo, f_, *THEO_A, th_); gift_at(f_, theo, THEO_A, th_)
+t_hes = wt(4, 'hésite', t_dem + 0.6)
+gift_at(F(t_hes), theo, THEO_A, T2H); gift_at(F(t_hes + 0.3), theo, THEO_A, T2H, 0.04)
 gift_at(F(t_h1) - 1, theo, THEO_A, T2H)
 hand_over(theo, THEO_A, T2H, hero, HERO, H2T, t_h1)
 # --- L5 : tu te retournes et tu l'offres à Léa (tu t'avances, don de la main à la main), puis tu recules
@@ -475,7 +485,7 @@ expr(lea, [(0, 'neutral'), (T[1][0] + 0.3, 'happy'), (T[1][0] + 1.6, 'neutral'),
 mouth_tl(lea, [(0, 'smile'), (t_h2, 'o'), (t_vingt, 'smile')] + talking(T[6][0], T[6][1], 'talk', 'smile') +
          [(T[7][0], 'o'), (T[7][1] - 0.4, 'grin')] + talking(T[8][0], T[8][1], 'talk', 'grin'))
 
-expr(theo, [(0, 'neutral'), (T[2][0], 'happy'), (tt + 0.25, 'worried'), (tt + 1.35, 'happy'), (T[4][0], 'neutral'),
+expr(theo, [(0, 'neutral'), (T[2][0], 'happy'), (tt + 0.25, 'worried'), (tt + 1.35, 'happy'), (T[4][0], 'neutral'), (t_je + 0.25, 'worried'), (t_je + 1.2, 'neutral'), (t_hes, 'wince'),
             (t_h1 + 0.2, 'worried'), (t_vingt, 'wince'), (T[7][0], 'worried'),
             (T[9][0] + 0.4, 'angry'), (T[9][1] - 0.8, 'worried')] + brows_tl(T[10][0], T[10][1], 'worried', 'angry')[1:] +
      [(T[11][0], 'worried'), (t_50, 'angry')])
@@ -525,13 +535,23 @@ for i in range(10):
     k = 0
     place(e, 1, x, ya, face_to(x, ya, x, yb)); pose(e, 1, 'stand')
     # les passants du premier plan quittent le couloir avant la fin (le dernier plan est filmé depuis leur côté)
-    tend = END if far else T[9][0] - 0.3
+    tend = END if far else T[5][0] - 0.3
     while t < tend and (far or t + dur <= tend):
         p0, p1 = ((x, ya), (x, yb)) if k % 2 == 0 else ((x, yb), (x, ya))
         walk(e, max(0.0, t), t + dur, p0, p1, steps_per_s=1.8)
         t += dur + 0.4; k += 1
-    if not far:
-        place(e, F(max(t, 0.1)), 40 + i, 40, 0)
+    if not far:      # ils sortent par le bout du couloir (derrière les caméras), puis disparaissent (clé constante)
+        yl = ya if k % 2 == 0 else yb
+        dd = abs(-15.6 - yl) / 1.1
+        if dd > 0.3:
+            walk(e, max(0.0, t), t + dd, (x, yl), (x, -15.6), steps_per_s=1.8)
+            t += dd + 0.1
+        fo = F(max(t, 0.1))
+        place(e, fo, 40 + i, 40, 0)
+        for fc in _fcurves(e['root']):
+            for kp in fc.keyframe_points:
+                if fo - 40 <= kp.co[0] < fo:
+                    kp.interpolation = 'CONSTANT'
     expr(e, [(0, ['happy', 'neutral', 'smug', 'happy', 'focus'][i % 5])])
     mouth_tl(e, [(0, ['grin', 'smile', 'smirk', 'talk', 'smile'][i % 5])])
     PASS.append(e)
@@ -564,7 +584,7 @@ act(hero, 0.0, END, talk=[], free=[(0.0, T[4][0] + 0.3), (t_back + 0.6, t_par - 
 act(lea, 0.0, END, talk=[T[6], T[8]], free=[(T[1][0] + 1.5, t_h2 - 0.2)],
     look=look_seq([(0, hero), (T[3][0] + 0.3, prof), (T[4][0], hero), (t_lg, None)]), seed=2, energy=1.1)
 act(theo, T[2][0] + 0.3, t_0 + 0.45, talk=[T[10]], free=[(t_h1 + 2.0, T[9][0] + 0.25), (T[10][0] + 0.05, t_0)],
-    look=look_seq([(0, hero), (tt, lea), (tt + 1.35, hero), (t_h1 + 1.9, lea), (T[9][0], hero)]), seed=3, energy=1.35)
+    look=look_seq([(0, hero), (tt, lea), (tt + 1.35, hero), (t_je + 0.2, lea), (t_je + 1.0, hero), (t_h1 + 1.9, lea), (T[9][0], hero)]), seed=3, energy=1.35)
 act(prof, T[3][0] + 0.7, T[4][0] + 0.3, look=look_seq([(0, hero)]), seed=4)
 # élèves du couloir : ils discutent deux par deux (bouche, gestes, regards), puis regardent la scène quand Théo craque
 for i, e in enumerate(extras):
@@ -607,13 +627,13 @@ def ff(head, theta, yaw_deg, dist, dz=0.05, look_dz=-0.05):
     a = theta + math.radians(yaw_deg)
     return (head[0] + dist * math.sin(a), head[1] - dist * math.cos(a), head[2] + dz), (head[0], head[1], head[2] + look_dz)
 
-def close(c, pos, theta, t0, t1, yaw=12, dist=1.25, push=0.12, up=0.2, lens=32, fstop=2.4):
+def close(c, pos, theta, t0, t1, yaw=12, dist=1.25, push=0.06, up=0.2, lens=32, fstop=2.4):
     """Gros plan visage + note au-dessus (le haut du cadre garde la note) ; léger travelling avant."""
     hd = H_(c, pos)
     if c is not hero:      # la note au-dessus de la tête reste entière dans le cadre
         up = max(up, 0.28); dist = max(dist, 1.32)
     c0, l0 = ff(hd, theta, yaw, dist, dz=0.08)
-    c1, _ = ff(hd, theta, yaw * 0.8, dist - push, dz=0.07)
+    c1, _ = ff(hd, theta, yaw * 0.92, dist - push, dz=0.07)
     lk = (hd[0], hd[1], hd[2] + up)
     return shot(t0, t1, c0, c1, lk, lens=lens, fstop=fstop, focus=None)
 
@@ -622,7 +642,7 @@ LEA_H = H_(lea, LEA); HERO_H = H_(hero, HERO)
 a = s0; b = min(e0, s0 + 0.9)
 close(lea, LEA, L2H, 0.0, b, yaw=-35, dist=1.15, up=0.28)
 close(hero, HERO, H2L, b, b + 0.7, yaw=35, dist=0.95, up=0.12)
-shot(b + 0.7, b + 1.7, (1.15, -3.9, 1.75), (1.05, -3.5, 1.72), (-0.3, 3.0, 1.45), lens=24, fstop=6)
+shot(b + 0.7, b + 1.7, (1.15, -3.9, 1.75), (1.12, -3.8, 1.74), (-0.3, 3.0, 1.45), lens=24, fstop=6)
 _ax = Vector((HERO[0] - LEA[0], HERO[1] - LEA[1])).normalized(); _pp = Vector((-_ax.y, _ax.x))
 if _pp.x < 0:
     _pp = -_pp
@@ -633,8 +653,11 @@ def two(t0, t1, z_look=1.2, dist=2.1):
     return shot(t0, t1, (c0.x, c0.y, 1.5), (c1.x, c1.y, 1.48), (MID.x, MID.y, z_look), lens=19, fstop=5)
 two(b + 1.7, e0)
 # L1 « Léa, ta crush… trois pour cent. »
-close(lea, LEA, L2H, e0, t3 + 0.45, yaw=-32, dist=1.3, up=0.25, lens=30)
-close(hero, HERO, H2L, t3 + 0.45, T[2][0], yaw=35, dist=1.0, up=0.1)
+if T[2][0] - (t3 + 0.45) >= 0.45:
+    close(lea, LEA, L2H, e0, t3 + 0.45, yaw=-32, dist=1.3, up=0.25, lens=30)
+    close(hero, HERO, H2L, t3 + 0.45, T[2][0], yaw=35, dist=1.0, up=0.1)
+else:      # « trois pour cent » finit la réplique : on reste sur Léa (pas de plan éclair)
+    close(lea, LEA, L2H, e0, T[2][0], yaw=-32, dist=1.3, up=0.25, lens=30, push=0.1)
 # L2 Théo arrive avec le cadeau ; « Toujours. » il regarde Léa
 shot(T[2][0], tt, (0.95, -0.95, 1.5), (0.9, -1.1, 1.48), (0.75, -2.8, 1.2), lens=27, fstop=4)
 close(theo, THEO_A, T2L, tt, T[3][0], yaw=-30, dist=1.35, up=0.15)
@@ -644,7 +667,10 @@ shot(T[3][0], tm, (0.25, -1.45, 1.55), (0.2, -1.2, 1.6), (-1.0, 2.5, 1.75), (-1.
 close(prof, PROF_B, P2H, tm, T[3][1] - 0.45, yaw=10, dist=1.45, up=0.25)
 close(hero, HERO, H2L, T[3][1] - 0.45, T[4][0] + 0.2, yaw=35, dist=1.0, up=0.1)
 # L4 « Théo tient un cadeau » : plan moyen sur Théo et la boîte ; puis le don, de profil (les deux mains et la boîte)
-close(theo, THEO_A, T2H, T[4][0] + 0.2, t_dem - 0.1, yaw=-28, dist=1.9, up=-0.2, push=0.2)
+t_th4 = wt(4, 'théo', (T[4][0] + t_je) / 2)
+two(T[4][0] + 0.2, t_th4, dist=2.2)                                                      # « offrir un cadeau à Léa »
+close(theo, THEO_A, T2H, t_th4, t_je + 0.1, yaw=60, dist=1.9, up=-0.2, push=0.1)         # « Théo en tient un » : Théo et la boîte
+close(theo, THEO_A, T2L, t_je + 0.1, t_dem - 0.1, yaw=-30, dist=1.4, up=0.2)             # « il jette un œil vers Léa »
 _ax2 = Vector((THEO_A[0] - HERO[0], THEO_A[1] - HERO[1])).normalized(); _p2 = Vector((_ax2.y, -_ax2.x))
 if _p2.x > 0:
     _p2 = -_p2
@@ -655,9 +681,9 @@ shot(t_dem - 0.1, t_g0, (_c0.x, _c0.y, 1.45), (_c1.x, _c1.y, 1.42), (MID2.x, MID
 two(t_g0, t_vingt, z_look=1.05, dist=2.3)
 close(lea, LEA, L2H, t_vingt, t50, yaw=-30, dist=1.35, up=0.3)
 close(theo, THEO_B, T2B, t50, t90, yaw=-22, dist=1.35, up=0.28)
-close(lea, LEA, L2H, t90, T[6][0], yaw=-36, dist=1.2, up=0.3, push=0.2)
+close(lea, LEA, L2H, t90, T[6][0], yaw=-36, dist=1.2, up=0.3, push=0.1)
 # L6 Léa « C'est pour moi ? » : plan moyen, la boîte contre elle
-close(lea, LEA, L2H, T[6][0], T[7][0], yaw=-32, dist=1.75, up=-0.05, push=0.25)
+close(lea, LEA, L2H, T[6][0], T[7][0], yaw=-32, dist=1.75, up=-0.05, push=0.1)
 # L7 le bal ; « Cent pour cent ! »
 two(T[7][0], t100)
 close(lea, LEA, L2H, t100, T[8][0], yaw=-30, dist=1.3, up=0.3)
@@ -667,22 +693,27 @@ close(lea, LEA, L2H, T[8][0], T[9][0], yaw=-34, dist=1.0, up=0.1)
 t_mais = wt(9, 'mais', T[9][0] + 1.6)
 t9 = wt(9, 'allait', (t_mais + T[9][1]) / 2)
 # Léa s'éloigne dans le couloir avec le cadeau, vue de derrière toi
-shot(T[9][0], t_mais, (0.85, -2.95, 1.55), (0.8, -2.75, 1.55), (-0.5, 0.5, 1.2), (-0.8, 3.0, 1.2), lens=26, fstop=5)
+shot(T[9][0], t_mais, (1.45, -1.7, 1.55), (1.4, -1.45, 1.55), (-0.45, -0.6, 1.15), (-1.0, 3.5, 1.2), lens=26, fstop=5)
 # puis Théo au fond, par-dessus ton épaule
 shot(t_mais, t9, (-0.25, -1.75, 1.55), (-0.15, -2.0, 1.52), (THEO_B[0], THEO_B[1], 1.35), lens=34, fstop=2.2)
-close(theo, THEO_B, T2B, t9, T[10][0], yaw=-15, dist=1.2, up=0.3, push=0.2)
+close(theo, THEO_B, T2B, t9, T[10][0], yaw=-15, dist=1.2, up=0.3, push=0.1)
 # L10 Théo « Je te l'ai donné… »
 tmid = wt(10, 'toi', (T[10][0] + T[10][1]) / 2)
-close(theo, THEO_B, TH2H, T[10][0], tmid - 0.1, yaw=-30, dist=1.8, up=-0.05, push=0.25)
+close(theo, THEO_B, TH2H, T[10][0], tmid - 0.1, yaw=-30, dist=1.8, up=-0.05, push=0.1)
 close(theo, THEO_B, TH2H, tmid - 0.1, T[11][0], yaw=-8, dist=1.15, up=0.1)
 # L11 « Tu lui demandes pardon » : toi, mains ouvertes ; puis Théo : 100… 50… 0 ; il s'en va de dos
 H2B = face_to(*HERO, *THEO_B)
-close(hero, HERO, H2B, T[11][0], t_c11 - 0.05, yaw=30, dist=1.4, up=0.0)
-tz = max(t_0 + 0.25, min(t_0 + 0.6, T[12][0] - 0.5))
-close(theo, THEO_B, TH2H, t_c11 - 0.05, tz, yaw=-12, dist=1.3, up=0.3)
-shot(tz, T[12][0], (0.75, -2.3, 1.6), (0.7, -2.9, 1.55), (0.95, -5.0, 1.2), (0.6, -6.3, 1.2), lens=30, fstop=4)
+close(hero, HERO, H2B, T[11][0], t_par + 0.7, yaw=30, dist=1.4, up=0.0)
+_d = Vector((THEO_B[0] - HERO[0], THEO_B[1] - HERO[1])).normalized(); _sd = Vector((-_d.y, _d.x))
+_oc = Vector(HERO) - _d * 1.2 + _sd * 0.6
+shot(t_par + 0.7, t_c11 - 0.05, (_oc.x, _oc.y, 1.55), (_oc.x + _d.x * 0.25, _oc.y + _d.y * 0.25, 1.53),
+     (THEO_B[0], THEO_B[1], 1.4), lens=32, fstop=2.8)                                     # par-dessus ton épaule : Théo et son chiffre
+close(theo, THEO_B, TH2H, t_c11 - 0.05, T[12][0], yaw=-12, dist=1.3, up=0.3)
+# L12 « Tu choisis quoi ? » : Théo s'en va de dos (vu de derrière toi)
+tz = T[12][0] + 2.6
+shot(T[12][0], tz, (0.75, -2.3, 1.6), (0.7, -2.9, 1.55), (0.95, -5.0, 1.2), (0.5, -6.8, 1.2), lens=30, fstop=4)
 # L12 le choix : Théo qui part au fond ; Léa et le cadeau tout au bout, devant sa classe
-shot(T[12][0], END + 0.1, (0.7, -10.6, 1.55), (0.65, -10.2, 1.55), (-0.1, -3.0, 1.15), (-0.1, -3.5, 1.15), lens=26, fstop=8)
+shot(tz, END + 0.1, (0.7, -10.6, 1.55), (0.65, -10.2, 1.55), (-0.1, -3.0, 1.15), (-0.1, -3.5, 1.15), lens=26, fstop=8)
 sc.camera = SHOTS[0][2]
 for _k in range(1, len(SHOTS)):
     assert SHOTS[_k][0] > SHOTS[_k - 1][0], f'plans dans le désordre : {SHOTS[_k - 1][0]:.2f} puis {SHOTS[_k][0]:.2f}'
