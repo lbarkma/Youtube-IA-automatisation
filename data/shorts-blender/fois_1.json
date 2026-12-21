@@ -87,13 +87,13 @@
    "lines": [
     {
      "who": "narr",
-     "text": "À la gare, Léa, ta crush, vient d'acheter son billet de train. Au-dessus de sa tête : deux.",
+     "text": "À la gare, tu croises Léa, ta crush, un billet de train à la main. Au-dessus de sa tête : deux.",
      "on": "lea",
      "show": "le chiffre 2 au-dessus de Léa ; autour, les passants ont tous un chiffre"
     },
     {
      "who": "lea",
-     "text": "[sad] Je déménage ce soir. Là, je file faire mes cartons… Mon train part à dix-huit heures. Tu viendras ? J'ai une surprise pour toi.",
+     "text": "[sad] Je déménage ce soir… Mon train part à dix-huit heures. Tu viendras ? J'ai une surprise pour toi.",
      "to": "hero",
      "show": "Léa a déjà un pied vers la sortie, son billet à la main"
     },
@@ -195,5 +195,6 @@
    "note": "devant la maison de Mamie, le gâteau est posé sur la table de la terrasse",
    "decor": "la terrasse de la petite maison en pierre de Mamie, à dix minutes à pied de la gare ; gâteau sur la table"
   }
- ]
+ ],
+ "coherence": false
 }
