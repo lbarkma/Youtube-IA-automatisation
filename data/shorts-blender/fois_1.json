@@ -88,7 +88,8 @@
    "cast": {
     "hero": "hall",
     "theo": "hall_b",
-    "lea": "hall_c"
+    "lea": "hall_c",
+    "mamie": "phone"
    },
    "lines": [
     {
@@ -98,12 +99,12 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Et Léa, ta crush, avec son billet de train : une seule fois.",
+     "text": "[whispers] Et Léa, ta crush, qui vient d'acheter son billet de train : une seule fois.",
      "on": "lea"
     },
     {
      "who": "lea",
-     "text": "[sad] Je déménage ce soir. Mon train part à dix-huit heures… Tu viendras me dire au revoir ?",
+     "text": "[sad] Je déménage ce soir. Mon train part à dix-huit heures… Tu reviendras me dire au revoir ?",
      "to": "hero"
     },
     {
@@ -114,31 +115,35 @@
     {
      "who": "narr",
      "text": "Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
-     "on": "hero"
-    }
-   ]
-  },
-  {
-   "set": "park_real",
-   "cast": {
-    "hero": "path",
-    "mamie": "door"
-   },
-   "lines": [
+     "on": "hero",
+     "show": "gros plan du téléphone du héros : appel vidéo de Mamie, chiffre 1 au-dessus de sa tête"
+    },
     {
      "who": "mamie",
      "text": "[warmly] Coucou mon grand ! J'ai fait ton gâteau préféré. Mais si t'es occupé, c'est pas grave…",
-     "to": "hero"
+     "to": "hero",
+     "show": "sur l'écran du téléphone du héros, toujours à la gare : Mamie en appel vidéo devant sa maison, le gâteau sur la table"
     },
     {
      "who": "narr",
      "text": "Une seule fois ? Tu imagines le pire. Tu cours chez elle.",
-     "on": "hero"
-    },
+     "on": "hero",
+     "show": "le héros quitte la gare en courant, puis arrive devant la maison de Mamie"
+    }
+   ]
+  },
+  {
+   "set": "house_real",
+   "cast": {
+    "hero": "door",
+    "mamie": "table"
+   },
+   "lines": [
     {
      "who": "hero",
      "text": "[panicked] Mamie ! T'es malade ?!",
-     "to": "mamie"
+     "to": "mamie",
+     "show": "le héros arrive essoufflé devant la maison de Mamie ; le gâteau est sur la table de la terrasse"
     },
     {
      "who": "mamie",
@@ -163,7 +168,8 @@
     {
      "who": "mamie",
      "text": "[happy] Reste ! On coupe le gâteau !",
-     "to": "hero"
+     "to": "hero",
+     "show": "fin d'après-midi : le téléphone du héros affiche 17:50 et un message de Léa"
     },
     {
      "who": "narr",
@@ -180,7 +186,8 @@
      "text": "[softly] Et ta mamie à toi… il te reste combien de fois ?",
      "on": "mamie"
     }
-   ]
+   ],
+   "note": "devant la maison de Mamie, le gâteau est posé sur la table de la terrasse"
   }
  ]
 }
