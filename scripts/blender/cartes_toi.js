@@ -112,6 +112,13 @@ const SPR = {
   argent: [0.30, (g) => { g.translate(128, 150); g.rotate(-0.10); g.fillStyle = '#7fd08a'; g.beginPath(); g.roundRect(-112, -58, 224, 116, 10); g.fill(); g.stroke();
           g.lineWidth = 5; g.strokeStyle = '#2f8a4c'; g.strokeRect(-98, -44, 196, 88); g.fillStyle = '#f7f3d6'; g.beginPath(); g.arc(0, 0, 36, 0, 7); g.fill(); g.stroke();
           g.fillStyle = '#1f6a3a'; g.font = '900 40px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, 14); g.font = '900 26px sans-serif'; g.fillText('100', -70, 38); g.fillText('100', 70, -20); }],
+  // 21/12 TikTok « combien de fois » : gâteau de Mamie sur son assiette (crème, cerises, bougie)
+  gateau: [0.42, (g) => { g.fillStyle = '#f4f7ff'; g.beginPath(); g.ellipse(128, 226, 112, 20, 0, 0, 7); g.fill(); g.stroke();
+          g.fillStyle = '#e8a45a'; g.beginPath(); g.roundRect(44, 130, 168, 92, 16); g.fill(); g.stroke(); g.fillStyle = '#ff8fb0'; g.fillRect(48, 168, 160, 14);
+          g.fillStyle = '#fff6ea'; g.beginPath(); g.moveTo(40, 150); g.quadraticCurveTo(40, 112, 128, 112); g.quadraticCurveTo(216, 112, 216, 150);
+          for (let i = 0; i < 5; i++) g.quadraticCurveTo(198 - i * 35, i % 2 ? 168 : 182, 181 - i * 35, 150); g.closePath(); g.fill(); g.stroke();
+          for (const x of [74, 182]) { g.fillStyle = '#e8203a'; g.beginPath(); g.arc(x, 104, 15, 0, 7); g.fill(); g.stroke(); }
+          g.fillStyle = '#5ab8ff'; g.fillRect(120, 62, 16, 52); g.strokeRect(120, 62, 16, 52); g.fillStyle = '#ffc02a'; g.beginPath(); g.ellipse(128, 40, 11, 19, 0, 0, 7); g.fill(); g.stroke(); }],
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();

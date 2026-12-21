@@ -1,0 +1,110 @@
+"""Chiffre qui flotte au-dessus de la tête d'un perso (formule NOTE : « 3 000 », « 1 »…), pour les scènes en cartes.
+
+    from chiffres_toi import Chiffres, roule
+    N = Chiffres(sc, C, REPO)                                   # C = Cartes (déjà installées : C.installer() avant)
+    N.poser('mamie', [(0, '1'), *roule(60.0, 60.8, 1, 10), (61.0, '500')], haut=95)
+    N.installer()
+
+- Toujours face à la caméra, jamais en miroir (il n'est pas parenté à la carte, qui se retourne), net avec le visage.
+- Il « saute » à chaque changement, flotte un peu, et grossit avec la distance pour rester lisible dans un plan large.
+- 1 = rouge, 2-99 = orange, au-delà = vert ; « fois » écrit dessous (le chiffre se comprend sans le son).
+- cles = [(t, texte), …] ; texte '' = caché. plages = [(t0, t1), …] : visible seulement là (sinon toujours).
+"""
+import math
+import os
+
+import bpy
+from mathutils import Matrix, Vector
+
+ROUGE, ORANGE, VERT = ('#ff2f45', '#8e0f2c'), ('#ffb21e', '#a8560a'), ('#4fdc6a', '#126b3a')
+
+
+def roule(t0, t1, a, b, pas=0.07):
+    """Compteur qui défile de a à b (accélère puis ralentit)."""
+    n = max(2, int((t1 - t0) / pas))
+    out = []
+    for i in range(1, n + 1):
+        k = i / n; k = k * k * (3 - 2 * k)
+        v = str(int(round(a + (b - a) * k)))
+        if not out or out[-1][1] != v:
+            out.append((t0 + (t1 - t0) * i / n, v))
+    return out
+
+
+def _joli(txt):
+    return f'{int(txt):,}'.replace(',', '\u202f') if txt.isdigit() and int(txt) >= 1000 else txt
+
+
+def dessiner(txt, police, dossier, fois=True):
+    from PIL import Image, ImageDraw, ImageFont
+    p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois else ''}.png")
+    n = int(txt) if txt.isdigit() else 1
+    clair, fonce = ROUGE if n <= 1 else ORANGE if n < 100 else VERT
+    F = ImageFont.truetype(police, 330); f = ImageFont.truetype(police, 120); t = _joli(txt).replace('\u202f', ' ')
+    w = int(max(F.getlength(t), f.getlength('fois') if fois else 0)) + 130; h = 560 if fois else 430
+    if not os.path.exists(p):
+        im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for dy, col, sw in ((16, '#2b2470', 44), (0, '#2b2470', 40), (0, '#ffffff', 22)):
+            d.text((w / 2, 215 + dy), t, font=F, fill=col, anchor='mm', stroke_width=sw, stroke_fill=col)
+        d.text((w / 2, 223), t, font=F, fill=fonce, anchor='mm'); d.text((w / 2, 215), t, font=F, fill=clair, anchor='mm')
+        if fois:
+            d.text((w / 2, 468), 'fois', font=f, fill='#ffffff', anchor='mm', stroke_width=20, stroke_fill='#2b2470')
+        im.save(p)
+    return p, w / h
+
+
+class Chiffres:
+    def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46):
+        self.sc, self.C, self.fps, self.taille = sc, cartes, fps, taille
+        self.police = os.path.join(repo, 'assets/fonts/Fredoka-Bold.ttf'); self.dossier = dossier; os.makedirs(dossier, exist_ok=True)
+        self.liste = []
+
+    def _plan(self, txt, fois):
+        png, r = dessiner(txt, self.police, self.dossier, fois)
+        me = bpy.data.meshes.new('ch_' + txt); me.from_pydata([(-r / 2, 0, 0), (r / 2, 0, 0), (r / 2, 1, 0), (-r / 2, 1, 0)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new()
+        for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+            uv.data[i].uv = c
+        m = bpy.data.materials.new('ch_' + txt); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new
+        tx = N('ShaderNodeTexImage'); tx.image = bpy.data.images.load(png, check_existing=True)
+        em, tr, mx, out = N('ShaderNodeEmission'), N('ShaderNodeBsdfTransparent'), N('ShaderNodeMixShader'), N('ShaderNodeOutputMaterial')
+        L = nt.links.new
+        L(tx.outputs['Color'], em.inputs['Color']); L(tx.outputs['Alpha'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs['Surface'])
+        me.materials.append(m); o = bpy.data.objects.new('ch_' + txt, me); self.sc.collection.objects.link(o)
+        o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False
+        return o
+
+    def poser(self, nom, cles, haut=95, plages=None, taille=1.0, fois=True, pulse=()):
+        """haut = y (px du dessin) du sommet de la tête ; pulse = [(t0, t1)] : le chiffre bat (danger)."""
+        ob = self.C._ob(nom); cles = sorted((t, str(v)) for t, v in cles)
+        obs = {v: self._plan(v, fois) for v in {v for _, v in cles} if v}
+        self.liste.append(dict(ob=ob, cles=cles, obs=obs, haut=haut, plages=plages, taille=taille, pulse=pulse, ph=len(self.liste) * 1.7))
+
+    def maj(self, scene=None, *_):
+        sc = scene or self.sc; t = (sc.frame_current - 1) / self.fps; cam = sc.camera
+        if not cam:
+            return
+        M = cam.matrix_world; Rc = M.to_3x3().normalized(); cp = M.translation; haut_cam = Rc @ Vector((0, 1, 0))
+        for c in self.liste:
+            ob = c['ob']; passe = [(a, v) for a, v in c['cles'] if a <= t + 1e-4]
+            v = passe[-1][1] if passe else ''
+            if c['plages'] is not None and not any(a <= t < b for a, b in c['plages']):
+                v = ''
+            for k, o in c['obs'].items():
+                if k != v:
+                    o.scale = (0, 0, 0)
+            if not v:
+                continue
+            R = ob.rotation_euler.to_matrix(); px = self.C.px
+            tete = ob.location + ob.delta_location + R @ (Vector((0, 0, (975 - c['haut']) * px * ob.scale.z)))
+            d = (tete - cp).length; h = self.taille * c['taille'] * max(0.8, min(2.2, 0.72 + 0.13 * d))
+            dt = t - passe[-1][0]; rang = len(passe)
+            pop = 1.0 if dt > 0.22 else (1 + 0.4 * (1 - dt / 0.22) ** 2 if rang > 1 else 0.3 + 0.7 * min(1, dt / 0.12) + 0.25 * math.sin(math.pi * dt / 0.22))
+            if any(a <= t < b for a, b in c['pulse']):
+                pop *= 1 + 0.13 * max(0.0, math.sin(t * 2 * math.pi * 1.9)) ** 2
+            h1 = h * pop
+            base = tete + haut_cam * (0.02 * d ** 0.5 + 0.018 * math.sin(t * 2.4 + c['ph'])) + (cp - tete).normalized() * 0.06
+            o = c['obs'][v]; o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))
+
+    def installer(self):
+        bpy.app.handlers.frame_change_post.append(self.maj); self.maj(self.sc)

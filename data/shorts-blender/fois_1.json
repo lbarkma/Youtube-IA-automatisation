@@ -31,13 +31,6 @@
     "hairColor": "#2a1812",
     "girl": true
    },
-   "theo": {
-    "top": "hoodie",
-    "color": "#2f5fe0",
-    "pants": "#2a2f45",
-    "hair": "spiky",
-    "hairColor": "#f0782a"
-   },
    "mamie": {
     "top": "cardigan",
     "color": "#a85aa0",
@@ -87,25 +80,21 @@
    "set": "station_real",
    "cast": {
     "hero": "a",
-    "theo": "b",
     "lea": "c",
     "mamie": "d"
    },
    "lines": [
     {
      "who": "narr",
-     "text": "À la gare, chacun a son chiffre. Théo, ton meilleur pote : trois mille.",
-     "on": "theo"
-    },
-    {
-     "who": "narr",
-     "text": "[whispers] Et Léa, ta crush, qui vient d'acheter son billet de train : une seule fois.",
-     "on": "lea"
+     "text": "À la gare, Léa, ta crush, vient d'acheter son billet de train. Au-dessus de sa tête : une seule fois.",
+     "on": "lea",
+     "show": "le chiffre 1 apparaît en rouge au-dessus de Léa ; autour, les passants ont tous un chiffre"
     },
     {
      "who": "lea",
-     "text": "[sad] Je déménage ce soir. Mon train part à dix-huit heures… Tu reviendras me dire au revoir ?",
-     "to": "hero"
+     "text": "[sad] Je déménage ce soir. Là, je file faire mes cartons… Mon train part à dix-huit heures. Tu reviendras me dire au revoir ?",
+     "to": "hero",
+     "show": "Léa a déjà un pied vers la sortie, son billet à la main"
     },
     {
      "who": "hero",
@@ -173,8 +162,14 @@
     },
     {
      "who": "narr",
-     "text": "Sauf qu'il est dix-sept heures cinquante. Si tu ne pars pas maintenant, tu ne reverras jamais Léa.",
+     "text": "Sauf qu'il est dix-sept heures cinquante. Si tu restes, tu ne reverras jamais Léa.",
      "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Mais tu fais un pas pour partir… et le chiffre de Mamie retombe. Cent. Dix. UN.",
+     "on": "mamie",
+     "show": "le compteur de Mamie, monté à 500 avec la promesse, chute dès que le héros se retourne pour partir"
     },
     {
      "who": "narr",
