@@ -17,6 +17,9 @@
 import bpy, bmesh, math, os, random
 from mathutils import Vector
 import decor_hall_gare as DG
+import matieres_peintes as MP
+import decor_maison_campagne as DMC
+import nature_toi as NT
 from decor_hall_gare import mat, mat_tex, box, cyl, sphere, image, gltf, _font
 
 XF = 4.5            # façades
@@ -86,12 +89,31 @@ def poignee(tmp, num, x, y, cote, z=1.15, nom=None):
 
 
 # ------------------------------------------------------------------------------------------------ une maison
+def fenetre_rue(x, y, z, cote, volet, allumee, fleurs, graine, vitre_on, vitre_off, sangle, dl=0.475, dh=0.72):
+    """Fenêtre façon TOI (decor_maison_campagne.fenetre : jambages en pierres, volets en planches, rideaux, jardinière de
+    géraniums) posée sur une façade de la rue (cote -1 : façade gauche, regarde +X). Les géraniums sont SANGLÉS (loi de la
+    ville). La vitre reprend les matières vitre_on/off de la rue (elles s'allument la nuit, ciel())."""
+    avant = set(bpy.data.objects)
+    DMC.fenetre(-dl, dl, z - dh, z + dh, 0.0, volets=volet, jardiniere=fleurs, allumee=allumee, graine=graine)
+    if fleurs:
+        for dx in (-0.28, 0.28):
+            DMC.boite('sangle', (dx - 0.03, -0.36, z - 0.74), (dx + 0.03, -0.10, z - 0.52), sangle, 0.006)
+    E = bpy.data.objects.new(f'fen_{x:.1f}_{y:.1f}_{z:.1f}', None); bpy.context.scene.collection.objects.link(E)
+    E.location = (x - cote * 0.16, y, 0.0); E.rotation_euler.z = math.pi / 2 if cote < 0 else -math.pi / 2
+    for o in set(bpy.data.objects) - avant:
+        if o is E:
+            continue
+        o.parent = E
+        if o.name.startswith('vitre') and o.type == 'MESH':
+            o.data.materials[0] = vitre_on if allumee else vitre_off
+
+
 def maison(tmp, ph, nom, y0, y1, cote, h, coul, volet, rdc='porte', seed=0, ombre_rue=True, trou=None):
     """Façade pleine de détails (TOI) : soubassement, fenêtres éclairées à volets, balcons fleuris attachés, corniches,
     toit en tuiles, cheminée, gouttière, enseigne du rez-de-chaussée. cote = -1 (façade gauche) / +1 (droite)."""
     rnd = random.Random(seed)
     w = y1 - y0; yc = (y0 + y1) / 2; x = cote * XF
-    enduit = mat(f'enduit_{coul}', coul, 0.85)
+    enduit = MP.matiere('crepi', teinte=coul, echelle=0.8, varie=0.14)   # 21/12 §20 : jamais un aplat
     if trou is None:
         box(f'{nom}_mur', (0.5, w, h), (x + cote * 0.25, yc, h / 2), enduit)
     else:   # fenêtre ouverte sur une pièce : mur en 4 morceaux autour de l'ouverture (1,5 × 1,45 m)
@@ -100,7 +122,7 @@ def maison(tmp, ph, nom, y0, y1, cote, h, coul, volet, rdc='porte', seed=0, ombr
         box(f'{nom}_mur_d', (0.5, y1 - b, h), (x + cote * 0.25, (b + y1) / 2, h / 2), enduit)
         box(f'{nom}_mur_b', (0.5, 1.5, 1.0), (x + cote * 0.25, trou, 0.5), enduit)
         box(f'{nom}_mur_h', (0.5, 1.5, h - 2.45), (x + cote * 0.25, trou, (h + 2.45) / 2), enduit)
-    box(f'{nom}_socle', (0.56, w, 0.9), (x + cote * 0.22, yc, 0.45), mat('socle', '#b9a58a', 0.9))
+    box(f'{nom}_socle', (0.56, w, 0.9), (x + cote * 0.22, yc, 0.45), MP.matiere('moellons', teinte='#c9b590', echelle=0.45))
     box(f'{nom}_corniche', (0.75, w + 0.1, 0.35), (x + cote * 0.12, yc, h + 0.1), mat('corniche', '#fbf3e4', 0.7), bevel=0.04)
     for z in [3.2 + 3.0 * k for k in range(int((h - 2) // 3))]:
         box(f'{nom}_bandeau_{z}', (0.6, w, 0.14), (x + cote * 0.2, yc, z), mat('bandeau', '#fbf3e4', 0.7))
@@ -126,38 +148,55 @@ def maison(tmp, ph, nom, y0, y1, cote, h, coul, volet, rdc='porte', seed=0, ombr
         for k in range(n):
             y = y0 + pas * (k + 0.5)
             on = rnd.random() < 0.72
-            box(f'{nom}_f{et}{k}', (0.12, 0.95, 1.45), (x - cote * 0.01, y, z), vitre_on if on else vitre_off)
-            box(f'{nom}_fc{et}{k}', (0.1, 1.1, 0.1), (x - cote * 0.04, y, z + 0.78), cadre)
-            box(f'{nom}_fa{et}{k}', (0.16, 1.15, 0.12), (x - cote * 0.07, y, z - 0.78), cadre)
-            box(f'{nom}_fm{et}{k}', (0.08, 0.06, 1.45), (x - cote * 0.03, y, z), cadre)
-            for s in (-1, 1):   # volets ouverts contre le mur, lames
-                box(f'{nom}_v{et}{k}{s}', (0.06, 0.48, 1.5), (x - cote * 0.05, y + s * 0.74, z), vol)
-            if et == 1 and rnd.random() < 0.6:   # balcon fleuri : géraniums ATTACHÉS (sangle)
-                box(f'{nom}_bac{k}', (0.32, 1.0, 0.24), (x - cote * 0.2, y, z - 0.95), mat('bac', '#9a5a3a', 0.8))
-                box(f'{nom}_sangle{k}', (0.34, 0.06, 0.28), (x - cote * 0.2, y, z - 0.95), mat('sangle', '#e8402a', 0.6))
-                for j in range(5):
-                    sphere(f'{nom}_ger{k}{j}', 0.1, (x - cote * 0.22, y - 0.4 + j * 0.2, z - 0.76 + rnd.uniform(0, 0.06)),
-                           mat('geranium', rnd.choice(['#e8303a', '#ff4a6a', '#e8303a']), 0.7))
-                    sphere(f'{nom}_feuil{k}{j}', 0.09, (x - cote * 0.25, y - 0.35 + j * 0.2, z - 0.85), mat('feuille', '#3a9a4a', 0.8))
+            fenetre_rue(x, y, z, cote, volet, on, et == 1 and rnd.random() < 0.6, abs(seed * 31 + et * 7 + k), vitre_on, vitre_off,
+                        mat('sangle', '#e8402a', 0.6))
     # rez-de-chaussée
     if rdc == 'porte':
         y = y0 + w * rnd.uniform(0.25, 0.4)
-        box(f'{nom}_porte', (0.1, 1.1, 2.2), (x - cote * 0.01, y, 1.1), mat(f'porte_{volet}', volet, 0.5))
-        box(f'{nom}_imposte', (0.1, 1.1, 0.4), (x - cote * 0.01, y, 2.45), vitre_on)
+        # porte en saillie de 2,5 cm sur le soubassement : face avant du socle = x - 0,06 → deux faces confondues = plaque NOIRE
+        box(f'{nom}_porte', (0.1, 1.1, 2.2), (x - cote * 0.035, y, 1.1), MP.matiere('planches', teinte=volet, echelle=0.5))
+        box(f'{nom}_imposte', (0.1, 1.1, 0.4), (x - cote * 0.035, y, 2.45), vitre_on)
+        for dy in (-0.28, 0.0, 0.28):   # petits bois : une imposte vitrée, pas un pavé jaune
+            box(f'{nom}_imp_bois', (0.03, 0.05, 0.4), (x - cote * 0.11, y + dy, 2.45), mat('cadre', '#fbf6ec', 0.6))
         sphere(f'{nom}_bouton', 0.04, (x - cote * 0.07, y + 0.38, 1.05), mat('laiton', '#e8b030', 0.3, 0.6))
-        box(f'{nom}_marche', (0.45, 1.4, 0.16), (x - cote * 0.2, y, 0.08), mat('marche', '#cfc2ae', 0.9))
+        box(f'{nom}_marche', (0.45, 1.4, 0.16), (x - cote * 0.2, y, 0.08), MP.matiere('dalles', teinte='#d8c8ae', echelle=0.4))
+        if rnd.random() < 0.7:   # pots fleuris de chaque côté de la porte (feuilles et fleurs une par une)
+            for s_ in (-1, 1):
+                DMC.pot(f'{nom}_pot{s_}', (x - cote * 0.32, y + s_ * 0.78, 0.16), r=0.17, graine=abs(seed) + s_ + 6,
+                        fleurs=rnd.choice([('#e8402e', '#ff7a50', '#c82a2a'), ('#f6b0be', '#fbd8dc', '#e8788e'), ('#ffd23a', '#fff0a0', '#f5b020')]))
+        if rnd.random() < 0.45:  # rosier grimpant à côté de la porte jusqu'au 1er étage
+            yy = y - 0.95; rnd.random()   # côté opposé aux fenêtres du rez-de-chaussée
+            NT.grimpant(f'{nom}_rosier', [(x, yy, 0.2, 0.18), (x, yy, 1.6, 0.3), (x, yy + 0.2, 3.0, 0.36), (x, yy + 0.6, 4.0, 0.28)],
+                        n=1800, graine=abs(seed) + 3, normale=(-cote, 0, 0))
         for k in range(2):
-            yy = y + 1.3 + k * 1.1
-            if yy < y1 - 0.5:
-                box(f'{nom}_frdc{k}', (0.12, 0.8, 1.2), (x - cote * 0.01, yy, 1.6), vitre_on if rnd.random() < 0.6 else vitre_off)
-                box(f'{nom}_grille{k}', (0.05, 0.85, 0.06), (x - cote * 0.09, yy, 1.0), mat('fer_noir', '#2a2a36', 0.5, 0.4))
+            yy = y + 1.65 + k * 2.0   # volets ouverts compris : 1,9 m par fenêtre
+            if yy < y1 - 1.0:
+                # même fenêtre que les étages (jambages, volets, rideaux) : jamais un aplat de couleur au rez-de-chaussée
+                fenetre_rue(x, yy, 1.75, cote, volet, rnd.random() < 0.6, False, abs(seed) * 13 + k, vitre_on, vitre_off,
+                            mat('sangle', '#e8402a', 0.6), dl=0.4, dh=0.6)
     return enduit
 
 
 def boutique(tmp, nom, y0, y1, cote, titre, coul, store, interieur):
     x = cote * XF; w = y1 - y0; yc = (y0 + y1) / 2
-    box(f'{nom}_devanture', (0.3, w - 0.2, 3.1), (x + cote * 0.1, yc, 1.55), mat(f'dev_{coul}', coul, 0.5))
-    box(f'{nom}_vitrine', (0.1, w - 1.2, 1.8), (x - cote * 0.02, yc, 1.45), mat('vitrine_on', '#ffe6b0', 0.2, emit=interieur, emit_str=2.5))
+    box(f'{nom}_devanture', (0.3, w - 0.2, 3.1), (x + cote * 0.1, yc, 1.55), MP.matiere('planches', teinte=coul, echelle=0.5))
+    # vitrine : fond chaud PEU émissif (2,5 = aplat blanc brûlé) + étagères garnies et petits bois devant (TOI : vitrines pleines)
+    box(f'{nom}_vitrine', (0.1, w - 1.2, 1.8), (x - cote * 0.02, yc, 1.45), mat('vitrine_on', '#ffe6b0', 0.2, emit=interieur, emit_str=0.7))
+    r_ = random.Random(nom); L = w - 1.3; bois = MP.matiere('planches', teinte='#8a5a3a', echelle=0.3)
+    pal = ['#e8402a', '#f2c12e', '#3f8fd0', '#4ab07a', '#f07a3a', '#e8506a', '#fbf6ec', '#8a4ab0', '#c98a50']
+    for zs in (0.72, 1.12):   # étagères basses seulement : le haut de la vitrine reste clair derrière les têtes (lisibilité)
+        box(f'{nom}_etagere{zs}', (0.2, L, 0.04), (x - cote * 0.18, yc, zs), bois)
+        yy = yc - L / 2 + 0.1
+        while yy < yc + L / 2 - 0.1:
+            hh = r_.uniform(0.12, 0.3); c = mat(f'produit_{r_.randrange(len(pal))}', r_.choice(pal), 0.45)
+            if r_.random() < 0.5:
+                cyl(f'{nom}_pr', r_.uniform(0.05, 0.08), hh, (x - cote * 0.18, yy, zs + 0.02 + hh / 2), c)
+            else:
+                box(f'{nom}_pr', (0.12, r_.uniform(0.1, 0.18), hh), (x - cote * 0.18, yy, zs + 0.02 + hh / 2), c)
+            yy += r_.uniform(0.17, 0.26)
+    for k in range(1, 4):
+        box(f'{nom}_petitbois{k}', (0.05, 0.05, 1.8), (x - cote * 0.09, yc - L / 2 + k * L / 4, 1.45), bois)
+    box(f'{nom}_traverse', (0.05, L, 0.05), (x - cote * 0.09, yc, 1.95), bois)
     p = _texte_img(tmp, f'ens_{nom}', titre, 1400, 200, DG._rgb(coul), (255, 250, 236), sz=0.6)
     image(f'{nom}_enseigne', p, w - 0.6, (w - 0.6) * 200 / 1400, (x - cote * 0.23, yc, 2.82), (math.pi / 2, 0, -cote * math.pi / 2), emit=0.6)
     # store à rayures
@@ -170,9 +209,9 @@ def rue(sc, ph, tmp):
     os.makedirs(tmp, exist_ok=True)
     rnd = random.Random(47)
     # chaussée pavée + trottoirs + caniveaux + passages piétons
-    box('chaussee', (6.0, 140, 0.2), (0, 10, -0.1), mat_tex('square_brick_paving', ph, 0.6, '#c8b8d8', 'paves'))
+    box('chaussee', (6.0, 140, 0.2), (0, 10, -0.1), MP.matiere('pierre', teinte='#a99fb4', echelle=0.35))
     for s in (-1, 1):
-        box(f'trottoir_{s}', (1.5, 140, 0.16), (s * 3.75, 10, 0.08), mat_tex('patterned_paving', ph, 0.8, '#f0dcc0', 'trottoir'))
+        box(f'trottoir_{s}', (1.5, 140, 0.16), (s * 3.75, 10, 0.08), MP.matiere('dalles', teinte='#e6cfae', echelle=0.4))
         box(f'bordure_{s}', (0.16, 140, 0.18), (s * 3.02, 10, 0.09), mat('bordure', '#d8d0c8', 0.8))
     for k in range(7):
         box(f'pieton_{k}', (5.6, 0.45, 0.012), (0, -14 + k * 0.8, 0.006), mat('peinture', '#f6f2ea', 0.6)) if False else None
@@ -246,7 +285,7 @@ def rue(sc, ph, tmp):
 def tour(sc, tmp):
     """Tour de l'horloge au bout de la rue : cadran éclairé (aiguilles animables : objets 'aig_h', 'aig_m'), échelle jusqu'au Filet."""
     x, y = TOUR
-    pierre = mat('pierre_tour', '#e8c79a', 0.85)
+    pierre = MP.matiere('pierre', teinte='#e8c79a', echelle=0.9)
     box('tour', (7, 7, 50), (x, y, 25), pierre, bevel=0.1)
     for z in (12, 24, 36, 49):
         box(f'tour_cor_{z}', (7.6, 7.6, 0.6), (x, y, z), mat('corniche', '#fbf3e4', 0.7))
@@ -355,8 +394,8 @@ def cuisine(sc, ph, tmp):
     fenêtre à l'aube en x = -3, plafond matelassé, frigo et meubles SANGLÉS, poignées près de la porte, radio sur le plan
     de travail, table au milieu (assiettes vissées)."""
     ox, oy = CUISINE
-    mur = mat_tex('painted_plaster_wall', ph, 0.6, '#ffd36a', 'mur_cuisine')
-    box('cui_sol', (6.2, 6.2, 0.1), (ox, oy, -0.05), DG.mat_carrelage(ph, '#f6e6c8', '#d86a4a', 0.4, 'carrelage_cuisine'))
+    mur = MP.matiere('crepi', teinte='#ffd36a', echelle=0.6, varie=0.12)
+    box('cui_sol', (6.2, 6.2, 0.1), (ox, oy, -0.05), MP.matiere('damier', echelle=0.75))
     for s in (-1, 1):
         box(f'cui_mur_x{s}', (0.2, 6.2, 2.8), (ox + s * 3.1, oy, 1.4), mur)
     box('cui_mur_y-', (6.2, 0.2, 2.8), (ox, oy - 3.1, 1.4), mur)
@@ -364,7 +403,7 @@ def cuisine(sc, ph, tmp):
     box('cui_mur_y+a', (2.2, 0.2, 2.8), (ox - 2.0, oy + 3.1, 1.4), mur)
     box('cui_mur_y+b', (2.8, 0.2, 2.8), (ox + 1.7, oy + 3.1, 1.4), mur)
     box('cui_mur_y+c', (1.2, 0.2, 0.6), (ox - 0.3, oy + 3.1, 2.5), mur)
-    porte = box('cui_porte', (1.0, 0.08, 2.15), (ox - 0.3, oy + 3.12, 1.08), mat('porte_cuisine', '#3f5fb0', 0.5))
+    porte = box('cui_porte', (1.0, 0.08, 2.15), (ox - 0.3, oy + 3.12, 1.08), MP.matiere('planches', teinte='#3f5fb0', echelle=0.5))
     porte['porte'] = 1
     box('cui_dehors', (3.0, 0.1, 3.0), (ox - 0.3, oy + 5.2, 1.5), mat('aube', '#ffc9a0', 0.4, emit='#ffc090', emit_str=2.0))
     # plinthes, frise carrelée derrière le plan de travail
@@ -376,7 +415,7 @@ def cuisine(sc, ph, tmp):
         for j in range(7):
             o = sphere(f'cui_cap_{i}{j}', 0.48, (ox - 2.7 + i * 0.9, oy - 2.7 + j * 0.9, 2.72), cous); o.scale = (1.0, 1.0, 0.28)
     # fenêtre à l'aube (mur x = -3)
-    box('cui_fenetre', (0.08, 1.6, 1.2), (ox - 3.0, oy - 0.6, 1.6), mat('aube_fen', '#ffd0a8', 0.3, emit='#ffb888', emit_str=2.4))
+    box('cui_fenetre', (0.08, 1.6, 1.2), (ox - 3.0, oy - 0.6, 1.6), mat('aube_fen', '#ffd0a8', 0.3, emit='#ffb888', emit_str=0.9))   # 2,4 = rectangle blanc brûlé
     for dz in (-0.62, 0.62):
         box(f'cui_fen_cadre{dz}', (0.14, 1.75, 0.1), (ox - 2.97, oy - 0.6, 1.6 + dz), mat('cadre', '#fbf6ec', 0.6))
     box('cui_fen_meneau', (0.12, 0.08, 1.2), (ox - 2.97, oy - 0.6, 1.6), mat('cadre', '#fbf6ec', 0.6))
@@ -385,11 +424,11 @@ def cuisine(sc, ph, tmp):
     A = bpy.data.lights.new('cui_aube', 'AREA'); A.energy = 900; A.size = 1.6; A.color = (1.0, 0.72, 0.5)
     ao = bpy.data.objects.new('cui_aube', A); ao.location = (ox - 3.4, oy - 0.6, 1.7); ao.rotation_euler = (0, -math.pi / 2, 0); sc.collection.objects.link(ao)
     # plan de travail + meubles (mur x = +3) ; tout est sanglé
-    bois = mat_tex('fine_grained_wood', ph, 1.2, '#f0c08a', 'bois_cuisine')
-    box('cui_plan', (0.7, 3.6, 0.9), (ox + 2.7, oy - 0.8, 0.45), mat('meuble_bas', '#5aa08a', 0.6))
+    bois = MP.matiere('planches', teinte='#d89a5a', echelle=0.4, rot=(0, 0, 90))
+    box('cui_plan', (0.7, 3.6, 0.9), (ox + 2.7, oy - 0.8, 0.45), MP.matiere('planches', teinte='#5aa08a', echelle=0.45))
     box('cui_plan_top', (0.76, 3.7, 0.06), (ox + 2.7, oy - 0.8, 0.92), bois)
     for k in range(4):
-        box(f'cui_porte_b{k}', (0.02, 0.8, 0.7), (ox + 2.34, oy - 2.2 + k * 0.92, 0.45), mat('meuble_porte', '#6ab89a', 0.6))
+        box(f'cui_porte_b{k}', (0.02, 0.8, 0.7), (ox + 2.34, oy - 2.2 + k * 0.92, 0.45), MP.matiere('planches', teinte='#6ab89a', echelle=0.35))
         sphere(f'cui_bouton{k}', 0.03, (ox + 2.32, oy - 1.9 + k * 0.92, 0.7), mat('laiton', '#e8b030', 0.3, 0.6))
     box('cui_haut', (0.4, 3.0, 0.7), (ox + 2.85, oy - 0.8, 2.15), mat('meuble_haut', '#f6efe2', 0.6))
     for k in range(3):
@@ -405,7 +444,7 @@ def cuisine(sc, ph, tmp):
     for k, c in enumerate(['#f2c12e', '#e8506a', '#4aa0e0']):
         box(f'cui_magnet{k}', (0.02, 0.12, 0.12), (ox - 2.14, oy + 2.4 + k * 0.15, 1.3 + 0.1 * (k % 2)), mat(f'magnet{k}', c, 0.5))
     # table au milieu (assiettes VISSÉES : petites vis), chaises
-    bt = mat_tex('fine_grained_wood', ph, 1.0, '#e8a060', 'bois_table')
+    bt = MP.matiere('planches', teinte='#c98a50', echelle=0.4, rot=(0, 0, 90))
     box('cui_table', (1.6, 0.95, 0.06), (ox, oy - 0.3, 0.76), bt, bevel=0.02)
     box('cui_nappe', (1.3, 0.75, 0.01), (ox, oy - 0.3, 0.795), mat('nappe', '#f2c12e', 0.8))
     for sx in (-0.7, 0.7):
@@ -415,7 +454,7 @@ def cuisine(sc, ph, tmp):
         cyl(f'cui_assiette{k}', 0.13, 0.02, (ox + dx, oy - 0.3 + dy, 0.81), mat('assiette', '#fbf8f2', 0.3))
         sphere(f'cui_vis{k}', 0.015, (ox + dx, oy - 0.3 + dy, 0.825), mat('vis', '#9aa0b0', 0.3, 0.8))
     for k, (dx, dy) in enumerate([(-1.05, -0.3), (1.05, -0.3), (0.0, -1.15)]):
-        cc = mat(f'chaise{k}', ['#e8506a', '#3f8fd0', '#4ab07a'][k], 0.6)
+        cc = MP.matiere('planches', teinte=['#e8506a', '#3f8fd0', '#4ab07a'][k], echelle=0.3)
         box(f'cui_chaise{k}', (0.45, 0.45, 0.06), (ox + dx, oy + dy, 0.46), cc, bevel=0.02)
         for sx in (-0.19, 0.19):
             for sy in (-0.19, 0.19):
@@ -439,6 +478,11 @@ def cuisine(sc, ph, tmp):
     for k in range(4):
         cyl(f'cui_casserole{k}', 0.12 + k * 0.02, 0.1, (ox + 2.95, oy + 0.4 + k * 0.32, 1.55 - k * 0.04), mat('cuivre', '#d8783a', 0.3, 0.7), rot=(0, math.pi / 2, 0))
     gltf(ph, 'potted_plant_01', (ox - 2.6, oy - 2.6, 0.0))
+    # plantes vivantes (feuilles une par une) : sur l'appui de la fenêtre et au coin du plan de travail
+    box('cui_appui', (0.3, 1.8, 0.05), (ox - 2.88, oy - 0.6, 0.98), bois)
+    for k, (dy, fl) in enumerate([(-1.15, ('#e8402e', '#ff7a50', '#c82a2a')), (-0.05, ('#f6b0be', '#fbd8dc', '#e8788e'))]):
+        DMC.pot(f'cui_pot{k}', (ox - 2.86, oy - 0.6 + dy * 0.5, 1.0), r=0.11, h=0.16, graine=40 + k, fleurs=fl)
+    DMC.pot('cui_basilic', (ox + 2.6, oy - 2.4, 0.95), r=0.1, h=0.14, graine=44, fleurs=('#7ac05a', '#5aa04a', '#9ad06a'))
     gltf(ph, 'fern_02', (ox + 2.6, oy + 2.6, 0.0))
     for k, c in enumerate(['#3f5fb0', '#d8402f']):
         box(f'cui_cadre{k}', (0.03, 0.5, 0.4), (ox - 3.0 + 0.0, oy + 1.9 + k * 0.0, 1.0 + k * 0.6), mat(f'cadre_photo{k}', c, 0.5)) if False else None

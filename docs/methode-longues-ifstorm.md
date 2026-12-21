@@ -450,3 +450,14 @@ L'écart venait des **surfaces, des plantes et du soleil**. Outils dans `scripts
 Pièges Cycles : deux faces confondues donnent des plaques noires (`boite` évite le cas) ; une feuille dont la face est à l'envers
 de sa normale devient presque noire (`maille` la retourne) ; `use_persistent_data = True` garde parfois l'ancien dessin d'une
 carte qui vient d'apparaître → le laisser à False avec les cartes.
+
+Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gravité », `decor_rue_minuit.py`) :
+- chaque aplat devient une matière peinte (`MP.matiere`) : crépi teinté pour les façades, moellons pour les soubassements, pierre
+  à petite échelle pour les pavés, dalles chaudes pour les trottoirs, planches teintées pour portes, devantures et meubles,
+  damier pour un sol de cuisine ;
+- une fenêtre de façade de rue = `DMC.fenetre` construite face à -Y puis rattachée à un vide tourné de ±90° (`fenetre_rue`),
+  rez-de-chaussée compris : jamais un rectangle de couleur ; compter 1,9 m par fenêtre, volets ouverts compris ;
+- une vitre, vitrine ou fenêtre d'aube éclairée : émission ≤ 1 (2,5 = rectangle blanc brûlé) et quelque chose derrière la vitre
+  (étagères garnies, petits bois) ; laisser clair le haut d'une vitrine qui sert de fond à des têtes ;
+- un objet posé SUR un autre (porte sur soubassement, petit bois sur imposte) se décale d'au moins 2 cm : faces confondues = noir ;
+- un objet du récit garde sa vraie forme (un cornet est un cône, pas un cylindre : sinon on voit une boîte).

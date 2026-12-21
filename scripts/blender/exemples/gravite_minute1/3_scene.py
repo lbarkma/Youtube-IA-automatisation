@@ -132,7 +132,8 @@ poser(ballon, [(0, (-0.5, -3.4, 2.0)), (T[1], (-0.5, -3.4, 2.0)), (E[2] + 0.3, (
 cornet = DG.mat('cornet', '#e0a860', 0.7); boule = DG.mat('boule', '#f4a6c0', 0.5)
 glace = bpy.data.objects.new('glace', None); sc.collection.objects.link(glace)
 gc = DG.cyl('glace_cornet', 0.05, 0.16, (0, 0, -0.08), cornet, n=12); gc.parent = glace
-gc.data.transform(__import__('mathutils').Matrix.Scale(1.0, 4)); gc.scale = (1, 1, 1)
+for v in gc.data.vertices:   # un CORNET est un cône (pointe en bas), pas un cylindre : sinon on voit une boîte sur la casquette
+    k = 0.18 if v.co.z < 0 else 1.1; v.co.x *= k; v.co.y *= k
 gb = DG.sphere('glace_boule', 0.07, (0, 0, 0.02), boule); gb.parent = glace
 glace.scale = (1.8, 1.8, 1.8)   # objet vedette : lisible en plan large
 FILET_GLACE = (-3.3, 0.4, R.Z_FILET + R._onde(-3.3, 0.4) - 0.25)
