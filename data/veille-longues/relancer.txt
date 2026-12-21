@@ -1,0 +1,2 @@
+Relance manuelle : écrire la date ici et pousser sur la branche (le cron du lundi est souvent en retard).
+2026-12-21

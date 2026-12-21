@@ -6,7 +6,7 @@ on:
     - cron: "40 4 * * 1"   # lundi ~5h40 Paris, avant le tri des concepts
   push:
     branches: [claude/project-thread-3xk5xr]
-    paths: [scripts/veille_longues.py, .github/workflows/veille-longues.yml]
+    paths: [scripts/veille_longues.py, .github/workflows/veille-longues.yml, data/veille-longues/relancer.txt]
 
 permissions:
   contents: write

@@ -1,0 +1,626 @@
+{
+ "format": "short",
+ "title": "Dans ta ville, tout le mal qu'on fait se voit au-dessus de la tête",
+ "concept_source": "TikTok @novembreville « Dans ma ville, le bleu… » (370 k vues, 16/12) envoyé par Bryan : structure reprise (règle de la ville, mère accusée à tort, retournement, scène publique, fin prévention), règle, scènes et texte à nous. Pour TikTok Ifstorm.",
+ "music_style": "sad_piano",
+ "badges": {
+  "boulangere": 3,
+  "maire": 0,
+  "papa": 0,
+  "maman": 2300,
+  "hero": 0
+ },
+ "spec": {
+  "real": true,
+  "exposure": 1.1,
+  "extras_badges": false,
+  "skin": "beige",
+  "badge_icon": "hurt",
+  "grade": {
+   "tintH": [
+    0.035,
+    0.015,
+    -0.03
+   ],
+   "sat": [
+    1.0,
+    1.12,
+    1.04
+   ]
+  },
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "strings": "#7fd0ff"
+   },
+   "maman": {
+    "top": "cardigan",
+    "color": "#d9a33a",
+    "inner": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#7a4a2a",
+    "girl": true,
+    "tall": 1.28
+   },
+   "papa": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#3a2a1a",
+    "tall": 1.32
+   },
+   "boulangere": {
+    "top": "shirt",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#1a1410",
+    "girl": true,
+    "tall": 1.28
+   },
+   "maire": {
+    "top": "jacket",
+    "color": "#2a2f45",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "hairColor": "#9a9a9a",
+    "tall": 1.28,
+    "mustache": "#9a9a9a"
+   }
+  }
+ },
+ "voices": {
+  "maman": "FA",
+  "papa": "H",
+  "boulangere": "F",
+  "maire": "V"
+ },
+ "scenes": [
+  {
+   "set": "bakery_real",
+   "cast": {
+    "boulangere": "counter_b",
+    "hero": "a"
+   },
+   "lines": [
+    {
+     "who": "boulangere",
+     "text": "[angry] Dehors, le fils du monstre ! Et ne reviens jamais !",
+     "to": "hero",
+     "do": "point",
+     "expr": "angry",
+     "react": "scared",
+     "badge": {
+      "boulangere": 4
+     },
+     "badge_at": 0.4
+    },
+    {
+     "who": "narr",
+     "text": "Dans ta ville, chaque fois que quelqu'un fait du mal, son chiffre monte. Et tout le monde le voit.",
+     "on": "boulangere",
+     "do": "angry",
+     "expr": "angry",
+     "keys": [
+      "chiffre",
+      "monte"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Un seul moyen de l'effacer : qu'un autre dise « c'est ma faute ». Alors c'est lui qui le porte.",
+     "on": "hero",
+     "do": "think",
+     "expr": "think",
+     "keys": [
+      "ma",
+      "faute"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Et celui qui le porte peut le rendre. Il suffit de dire à l'autre : « ce n'est pas ma faute ».",
+     "on": "hero",
+     "do": "think",
+     "expr": "think",
+     "keys": [
+      "pas",
+      "faute"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "mood": "sunset",
+   "cast": {
+    "maire": "stage_p",
+    "papa": "a"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Ton père, lui, est à zéro. Le plus gentil de la ville.",
+     "on": "papa",
+     "do": "wave",
+     "expr": "smile",
+     "keys": [
+      "zéro"
+     ]
+    },
+    {
+     "who": "maire",
+     "text": "[proud] Et comme chaque année, demain soir, la coupe du voisin le plus gentil… sera pour lui !",
+     "to": "papa",
+     "do": "point",
+     "expr": "grin",
+     "react": "smile"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "maman": "a",
+    "hero": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Ta mère, elle, est à deux mille trois cents. Le plus gros chiffre de la ville.",
+     "on": "maman",
+     "do": "sad",
+     "expr": "sad",
+     "keys": [
+      "deux",
+      "mille"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Pourtant, toi, elle ne t'a jamais fait de mal.",
+     "on": "hero",
+     "do": "think",
+     "expr": "think"
+    }
+   ]
+  },
+  {
+   "set": "bakery_real",
+   "cast": {
+    "boulangere": "counter_b",
+    "maman": "a"
+   },
+   "lines": [
+    {
+     "who": "boulangere",
+     "text": "[cold] On ne sert pas les monstres, ici.",
+     "to": "maman",
+     "do": "point",
+     "expr": "stern",
+     "react": "sad",
+     "badge": {
+      "boulangere": 5
+     },
+     "badge_at": 0.8
+    },
+    {
+     "who": "maman",
+     "text": "[whispers] Pardon… C'est ma faute.",
+     "to": "boulangere",
+     "do": "sad",
+     "expr": "sad",
+     "react": "stern",
+     "badge": {
+      "boulangere": 4,
+      "maman": 2301
+     },
+     "badge_at": 1.0
+    },
+    {
+     "who": "narr",
+     "text": "Le point que la boulangère vient de gagner passe sur ta mère.",
+     "on": "maman",
+     "do": "sad",
+     "expr": "sad",
+     "keys": [
+      "passe"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "maman": "a",
+    "hero": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Pour tes neuf ans, elle fait un gâteau pour douze. Personne ne vient.",
+     "on": "maman",
+     "do": "show_obj",
+     "show": "cake",
+     "expr": "sad",
+     "keys": [
+      "personne"
+     ]
+    },
+    {
+     "who": "hero",
+     "text": "[crying] C'est à cause de toi ! T'es un monstre !",
+     "to": "maman",
+     "do": "angry",
+     "expr": "angry",
+     "react": "sad",
+     "badge": {
+      "hero": 1
+     },
+     "badge_at": 1.2
+    },
+    {
+     "who": "narr",
+     "text": "Ton chiffre passe à un. Ton tout premier.",
+     "on": "hero",
+     "do": "shock",
+     "expr": "shock",
+     "keys": [
+      "un"
+     ]
+    },
+    {
+     "who": "maman",
+     "text": "[desperate] Non, mon cœur… C'est MA faute. C'est ma faute.",
+     "to": "hero",
+     "do": "hug",
+     "expr": "cry",
+     "react": "shock",
+     "badge": {
+      "hero": 0,
+      "maman": 2302
+     },
+     "badge_at": 1.4
+    },
+    {
+     "who": "narr",
+     "text": "Le tien disparaît.",
+     "on": "hero",
+     "do": "shock",
+     "expr": "shock",
+     "keys": [
+      "disparaît"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Le sien monte d'un.",
+     "on": "maman",
+     "do": "sad",
+     "expr": "sad",
+     "keys": [
+      "monte"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu comprends. Ta mère n'a jamais fait de mal à personne. Elle prend le mal des autres.",
+     "on": "hero",
+     "do": "shock",
+     "expr": "shock",
+     "keys": [
+      "prend"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "La boulangère, les voisins… ça fait quelques points. Pas deux mille trois cents.",
+     "on": "hero",
+     "do": "think",
+     "expr": "think",
+     "keys": [
+      "deux",
+      "mille"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Mais à la maison, vous n'êtes que trois. Et ce mal-là, ce n'est pas toi qui l'as fait.",
+     "on": "hero",
+     "do": "scared",
+     "expr": "scared",
+     "keys": [
+      "trois"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "teen_bedroom_real",
+   "mood": "night",
+   "cast": {
+    "hero": "room_mid"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Cette nuit-là, par la porte entrouverte, tu regardes dans la cuisine.",
+     "on": "hero",
+     "do": "look_around",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "mood": "night",
+   "cast": {
+    "papa": "a",
+    "maman": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Ton père la bouscule. Au-dessus de lui, le chiffre monte d'un.",
+     "on": "papa",
+     "do": "push",
+     "expr": "angry",
+     "keys": [
+      "monte"
+     ],
+     "badge": {
+      "papa": 1
+     },
+     "badge_at": 1.5
+    },
+    {
+     "who": "papa",
+     "text": "[whispers] C'est la faute de qui ?",
+     "to": "maman",
+     "do": "whisper",
+     "expr": "sly",
+     "react": "scared"
+    },
+    {
+     "who": "maman",
+     "text": "[whispers] La mienne. C'est ma faute.",
+     "to": "papa",
+     "do": "tremble",
+     "expr": "scared",
+     "react": "smug",
+     "badge": {
+      "papa": 0,
+      "maman": 2303
+     },
+     "badge_at": 1.0
+    },
+    {
+     "who": "narr",
+     "text": "Le chiffre de ton père retombe à zéro. Celui de ta mère monte encore.",
+     "on": "papa",
+     "do": "shrug",
+     "expr": "smug",
+     "keys": [
+      "zéro",
+      "encore"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "maire": "stage_p",
+    "papa": "a",
+    "maman": "c",
+    "hero": "d",
+    "boulangere": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le lendemain soir, c'est la remise de la coupe. Ton père monte la chercher. Toute la ville applaudit.",
+     "on": "papa",
+     "do": "show_obj",
+     "show": "trophy",
+     "expr": "smile",
+     "keys": [
+      "coupe"
+     ]
+    },
+    {
+     "who": "hero",
+     "text": "[whispers] Dis-le, maman. Dis que ce n'est pas ta faute.",
+     "to": "maman",
+     "do": "whisper",
+     "expr": "sad",
+     "react": "scared"
+    },
+    {
+     "who": "maman",
+     "text": "[trembling] Toi, là-haut, avec ta coupe… Ce n'est pas ma faute. C'est la tienne.",
+     "to": "papa",
+     "do": "point",
+     "expr": "scared",
+     "react": "shock",
+     "badge": {
+      "papa": 1200,
+      "maman": 1103
+     },
+     "badge_at": 1.2
+    },
+    {
+     "who": "maman",
+     "text": "[shouting] CE N'EST PAS MA FAUTE ! C'EST LA TIENNE !",
+     "to": "papa",
+     "do": "point",
+     "expr": "angry",
+     "react": "scared",
+     "badge": {
+      "papa": 2289,
+      "maman": 14
+     },
+     "badge_at": 0.8
+    },
+    {
+     "who": "narr",
+     "text": "Dix ans de mal rentrent chez lui. Plus personne n'applaudit.",
+     "on": "papa",
+     "do": "scared",
+     "expr": "scared",
+     "keys": [
+      "dix",
+      "ans"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Sur elle, il en reste quatorze. Ceux de la ville… et le tien.",
+     "on": "maman",
+     "do": "look_around",
+     "expr": "sad",
+     "keys": [
+      "quatorze"
+     ]
+    },
+    {
+     "who": "maman",
+     "text": "[firm] Et ceux-là non plus, ce n'est pas ma faute.",
+     "to": "boulangere",
+     "do": "point",
+     "expr": "stern",
+     "react": "shock",
+     "badge": {
+      "boulangere": 17,
+      "maman": 1
+     },
+     "badge_at": 1.2
+    },
+    {
+     "who": "narr",
+     "text": "Il ne lui en reste qu'un. Le tien.",
+     "on": "maman",
+     "do": "sad",
+     "expr": "smile",
+     "keys": [
+      "tien"
+     ]
+    },
+    {
+     "who": "maman",
+     "text": "[softly] Celui-là, je le garde.",
+     "to": "hero",
+     "do": "hug",
+     "expr": "smile",
+     "react": "cry"
+    },
+    {
+     "who": "hero",
+     "text": "[crying] Non, maman. Celui-là, c'est ma faute.",
+     "to": "maman",
+     "do": "cry",
+     "expr": "cry",
+     "react": "cry",
+     "badge": {
+      "maman": 0,
+      "hero": 1
+     },
+     "badge_at": 1.4
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, tu gardes ton un. Pour ne jamais oublier.",
+     "on": "hero",
+     "do": "sad",
+     "expr": "sad",
+     "keys": [
+      "un"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Ton père quitte la ville le soir même. Ta mère, elle, n'a plus jamais baissé les yeux.",
+     "on": "maman",
+     "do": "talk",
+     "expr": "relief",
+     "keys": [
+      "jamais"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "b",
+    "maman": "a"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans la vraie vie, il n'y a pas de chiffre au-dessus des têtes. Celui qui fait du mal a souvent l'air du plus gentil.",
+     "on": "hero",
+     "do": "think",
+     "expr": "sad",
+     "keys": [
+      "plus",
+      "gentil"
+     ],
+     "badge": {
+      "hero": null,
+      "maman": null
+     },
+     "badge_at": -0.3
+    },
+    {
+     "who": "narr",
+     "text": "Et elle, elle dit quand même : « c'est ma faute ». Ça s'appelle les violences conjugales.",
+     "on": "maman",
+     "do": "sad",
+     "expr": "sad",
+     "keys": [
+      "violences",
+      "conjugales"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Si tu entends ça à travers le mur, appelle le cent dix-neuf. Pour elle, c'est le trente-neuf dix-neuf. Gratuit, jour et nuit.",
+     "on": "hero",
+     "do": "phone",
+     "show": "phone",
+     "expr": "calm",
+     "label": {
+      "role": "hero",
+      "text": "119 • 3919",
+      "icon": "eye",
+      "over": "head",
+      "at": 0.2
+     },
+     "keys": [
+      "119",
+      "3919"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Et si c'est toi qui le vis : ce n'est pas ta faute. Envoie cette vidéo à quelqu'un qui doit l'entendre.",
+     "on": "hero",
+     "do": "talk",
+     "expr": "calm",
+     "keys": [
+      "pas",
+      "ta"
+     ]
+    }
+   ]
+  }
+ ],
+ "badge_bad": true,
+ "realisateur": false
+}

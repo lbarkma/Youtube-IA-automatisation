@@ -11,22 +11,53 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import random
 import os
 import subprocess
 import time
 import sys
 from pathlib import Path
 
-from intrus import longue
+from intrus import longue, themes_longue
 from intrus.quotidien import CHANNEL_ID, summary
 
 HISTORY = Path(__file__).with_name("historique_longues.json")
-EDITIONS = {
-    1: ("Winter", "❄️"),
-}
 TAGS = ["find the odd one out", "odd one out", "find the odd emoji out", "emoji quiz", "spot the odd one out",
-        "winter quiz", "christmas quiz", "easy medium hard impossible", "find the difference", "spot the difference",
+        "easy medium hard impossible", "find the difference", "spot the difference",
         "eye test", "brain test", "puzzle", "quiz", "odd hunt", "shell game", "memory game"]
+# 14/12 Bryan : une longue PAR JOUR, nouvelle édition (thème) à chaque fois (--auto, cron du workflow).
+PUBLISH_PARIS_HOUR, PUBLISH_PARIS_MIN = 19, 30  # 17/12 : sortie 19h30 Paris (Animals, sortie le soir, démarre mieux)
+
+
+def edition(seed: int) -> tuple[str, str]:
+    th = themes_longue.for_seed(seed)
+    r = themes_longue.round_of(seed)
+    return th["name"] + (f" #{r}" if r > 1 else ""), th["icon"]
+
+
+def paris_now() -> dt.datetime:
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo("Europe/Paris"))
+
+
+def auto_slot(hist: dict) -> tuple[int | None, str]:
+    """Graine suivante et heure de sortie du jour (19h30 Paris ; trop tard → 1 h 05 la nuit suivante, jamais dans les 4 h après un Short)."""
+    now = paris_now()
+    today = now.date().isoformat()
+    if any(v.get("day", v.get("date")) == today for v in hist["videos"]):
+        return None, ""
+    seed = max((v["seed"] for v in hist["videos"]), default=0) + 1
+    at = now.replace(hour=PUBLISH_PARIS_HOUR, minute=PUBLISH_PARIS_MIN, second=0, microsecond=0)
+    if at - now < dt.timedelta(minutes=45):
+        # 19/12 : un Short bloque si une autre vidéo sort dans les ~4 h après lui (Shorts à 12 h et 21 h Paris).
+        # Trop tard pour 19h30 → jamais entre 12 h et 19h30 ni dans les 4 h après 21 h : sortie à 1 h 05 la nuit suivante.
+        night = (now + dt.timedelta(days=1)).replace(hour=1, minute=5, second=0, microsecond=0)
+        if now.hour < 1:
+            night = now.replace(hour=1, minute=5, second=0, microsecond=0)
+        if now.hour < 1 or now.hour >= 19:
+            return seed, night.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return seed, ""
+    return seed, at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def fmt(t: float) -> str:
@@ -35,12 +66,25 @@ def fmt(t: float) -> str:
 
 
 def metadata(seed: int, segs) -> tuple[str, str]:
-    ed, icon = EDITIONS.get(seed, ("Winter", "❄️"))
+    ed, icon = edition(seed)
     n = max(s.data["n"] for s in segs if s.kind == "level")
-    title = f"Find the ODD One Out {icon} {ed} Edition | {n} Levels | Easy, Medium, Hard, Impossible"
+    # 17/12 : le titre « défi » (« Can You Reach Level N? », 15-16/12) a coupé les longues des suggestions (96 % des vues) :
+    # Christmas #2 162 vues/25 h contre 881 pour Christmas. Les gagnants (Alien Quiz 50 k, 926 k) s'appellent tous
+    # « Find the ODD One Out - Christmas Edition 🎄 <3-4 objets> & More | 50 Levels » → on reprend EXACTEMENT ce moule.
+    name = themes_longue.for_seed(seed)["name"]
+    stars = []
+    for sg in segs:
+        if sg.kind == "level":
+            w = longue.ename(sg.data["normal"]).title()
+            if w not in stars:
+                stars.append(w)
+    pick = random.Random(seed).sample(stars[:12], min(3, len(stars)))
+    title = f"Find the ODD One Out - {name} Edition {icon} {', '.join(pick)} & More | {n} Levels"
+    if len(title) > 100:
+        title = f"Find the ODD One Out - {name} Edition {icon} | {n} Levels | Easy to Impossible"
     chaps = "\n".join(f"{fmt(t)} {c}" for t, c in longue.chapters(segs))
     desc = (f"Can you find the odd one out? {icon} In every grid, ONE emoji is different. Spot it before the timer runs out!\n"
-            f"{n} {ed.lower()} levels from Easy to Impossible, with mini-games in between: shell game, memory, "
+            f"{n} {themes_longue.for_seed(seed)['name'].lower()} levels from Easy to Impossible, with mini-games in between: shell game, memory, "
             "correct shadow, find the pair, spot 3 differences, guess the zoomed emoji and count the emojis.\n\n"
             f"Count your points and tell us your score out of {n} in the comments! 👇\n\n"
             f"{chaps}\n\n"
@@ -127,15 +171,44 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--publish-at", default="")
     ap.add_argument("--out", type=Path, default=Path("out/longue"))
+    ap.add_argument("--auto", action="store_true", help="longue du jour : graine suivante, sortie 16 h Paris")
+    ap.add_argument("--retitle", action="store_true", help="remet titre, description et miniature des longues publiées")
     ap.add_argument("--replace", default="", help="id d'une mise en ligne ratée à supprimer puis refaire")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     hist = json.loads(HISTORY.read_text()) if HISTORY.exists() else {"videos": []}
+    if a.retitle:
+        from googleapiclient.http import MediaFileUpload
+        yt = yt_client()
+        for v in hist["videos"]:
+            if v["seed"] < 3:
+                continue  # Winter et Christmas ont déjà l'ancien titre qui marche
+            segs = longue.build(v["seed"])
+            title, desc = metadata(v["seed"], segs)
+            it = yt.videos().list(part="snippet", id=v["video_id"]).execute()["items"][0]
+            sn = it["snippet"]
+            sn.update(title=title, description=desc)
+            yt.videos().update(part="snippet", body={"id": v["video_id"], "snippet": sn}).execute()
+            png = longue.thumbnail(a.out / f"miniature_{v['seed']}.png", v["seed"])
+            jpg = png.with_suffix(".jpg")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
+            yt.thumbnails().set(videoId=v["video_id"], media_body=MediaFileUpload(str(jpg), mimetype="image/jpeg")).execute()
+            v["title"] = title
+            summary(f"✏️ {v['video_id']} → {title}")
+        HISTORY.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n")
+        return 0
+    if a.auto:
+        seed, at = auto_slot(hist)
+        if seed is None:
+            summary("Longue du jour déjà publiée : rien à faire.")
+            return 0
+        a.seed, a.publish_at = seed, at
     if a.replace and not a.dry_run:
         hist["videos"] = [v for v in hist["videos"] if v.get("video_id") != a.replace]
     if not a.dry_run and any(v["seed"] == a.seed for v in hist["videos"]):
         summary(f"Longue graine {a.seed} déjà publiée : rien à faire.")
         return 0
+    TAGS.append(f"{themes_longue.for_seed(a.seed)['name'].lower()} quiz")
     segs = longue.build(a.seed)
     total = segs[-1].t0 + segs[-1].dur
     video = a.out / f"longue_{a.seed}.mp4"
@@ -166,7 +239,8 @@ def main() -> int:
     summary(f"État YouTube après traitement : {etat}")
     summary(f"🚀 Envoyée : https://youtu.be/{vid}" + (f" (sortie {a.publish_at})" if a.publish_at else ""))
     hist["videos"].append({"seed": a.seed, "video_id": vid, "title": title, "date": dt.date.today().isoformat(),
-                           "publish_at": a.publish_at, "duration": round(total)})
+                           "publish_at": a.publish_at, "duration": round(total),
+                           "day": paris_now().date().isoformat(), "edition": edition(a.seed)[0]})
     HISTORY.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n")
     return 0
 

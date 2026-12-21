@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import sys
@@ -23,7 +24,10 @@ from pathlib import Path
 HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
 CHANNEL_ID = os.environ.get("INTRUS_CHANNEL_ID") or "UCsLwrolTeVcXCyOX13AB7EQ"  # Odd Hunt (@OddHuntDaily)
-SLOTS_UTC = (11, 14, 17)  # 12 h, 15 h et 18 h à Paris (heure d'hiver), 3/jour depuis le 11/12 ; 18 h = midi sur la côte Est des États-Unis
+# 19/12 : un Short suivi d'une autre mise en ligne (Short ou longue) dans les ~4 h n'est presque jamais montré dans le
+# flux (#26, #27, #33, #36, #37, #39 : 9 à 487 vues) ; publié APRÈS la longue, il prend (#28 13 k). La longue sort à
+# 19 h 30 Paris : Shorts à 12 h (7 h 30 avant la longue) et 21 h (1 h 30 après), jamais entre les deux.
+SLOTS_UTC = (11, 20)  # 12 h et 21 h Paris ; 21 h = 15 h sur la côte Est des États-Unis
 # Test « cahier résolu au feutre » (choix de Bryan le 09/12) : 3e Short à 15 h Paris pendant 5 jours.
 CAHIER_SLOT_UTC = 14
 CAHIER_DAYS = (dt.date(2026, 12, 9), dt.date(2026, 12, 10))  # inclus ; arrêté le 10/12 (262 et 926 vues vs 2,5-6,5 k en classique)
@@ -108,9 +112,55 @@ def seed_for(episode: int) -> int:
     return 7 if episode == 1 else episode * 1000 + 7  # ép. 1 = graine validée par Bryan le 01/12
 
 
-def metadata(episode: int, ep) -> tuple[str, str]:
-    pool = {"noel": TITLES_NOEL, "cahier": CAHIER_TITLES}.get(ep.theme, TITLES)
-    title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
+# 15/12 : un titre déjà publié (au « #N » près) fait chuter le Short à quelques vues (#26 « Only 1% » 16 vues,
+# ép. du 15/12 « Level 5 Is Impossible! Find The Odd One » 2 vues). Chaque titre est donc UNIQUE : modèle
+# « défi » + objet du jour, et on saute tout titre déjà présent dans l'historique.
+# 20/12 : les titres « objet du jour » (PR 107, 15/12) ont fait chuter le taux « ont continué » de 70-75 % (#25, #32)
+# à 60-62 % (#41, #44) et les vues de ~5-7 k à ~1,5-2 k. Dans le flux, le titre s'affiche sur la vidéo : « Find The Odd
+# One Out » dit tout de suite quoi faire. Chaque titre garde donc ce mot-clé + un défi, et reste unique.
+TITLE_PREFIXES = ["Find The Odd One Out!", "Spot The Odd One Out!", "Can You Find The Odd One Out?"]
+TITLE_HOOKS = [
+    "Level 5 Is Impossible", "Can You Reach Level 5?", "Can You Beat Level 5?", "Only Geniuses Pass Level 5",
+    "99% Fail Level 5", "How Far Can You Go?", "Test Your Eyes!", "Level 5 Is Insane", "Nobody Beats Level 5",
+    "Are Your Eyes Sharp Enough?", "Beat Level 5 If You Can", "Level 5 Will Break You",
+]
+
+
+def _title_candidates() -> list[str]:
+    out = []
+    for h in TITLE_HOOKS:
+        for p in TITLE_PREFIXES:
+            if h.startswith("Can You") and p.startswith("Can You"):
+                continue
+            out.append(f"{p} {h}")
+            hook = h if h[-1] in "?!" else h + "!"
+            out.append(f"{hook} {p.rstrip('!')}" if p.endswith("!") else f"{hook} {p}")
+    return out
+
+
+def base_title(title: str) -> str:
+    """Titre sans le « #N » final ni la casse, pour comparer avec l'historique."""
+    return re.sub(r"\s*#\d+\s*$", "", title).strip().lower()
+
+
+def unique_title(episode: int, objs: list[str], used: set[str]) -> str:
+    """Titre jamais publié, toujours avec « Find/Spot The Odd One Out » (objs gardé pour la compatibilité)."""
+    cands = _title_candidates()
+    n = len(cands)
+    for k in range(n):
+        t = cands[(episode * 7 + k) % n]
+        if base_title(t) not in used:
+            return t
+    return f"Find The Odd One Out! Puzzle Number {episode}"
+
+
+def metadata(episode: int, ep, used: set[str] | None = None) -> tuple[str, str]:
+    used = used or set()
+    if ep.theme in ("noel", "cahier"):
+        pool = {"noel": TITLES_NOEL, "cahier": CAHIER_TITLES}[ep.theme]
+        title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
+    else:
+        title = f"{unique_title(episode, [lv.obj for lv in ep.levels], used)} #{episode}"
     names = ", ".join(lv.obj for lv in ep.levels)
     intro = "Christmas edition! " if ep.theme == "noel" else ""
     if ep.theme == "cahier":
@@ -195,7 +245,8 @@ def main() -> int:
     else:
         ep = short.build(episode, seed, avoid, theme, prefer_not)
         short.produce(ep, video)
-    title, desc = metadata(episode, ep)
+    used = {base_title(e.get("title", "")) for e in history["episodes"]}
+    title, desc = metadata(episode, ep, used)
     summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps([lv.obj for lv in ep.levels], ensure_ascii=False)}")
     problems = check_video(video)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/2,scale=216:-1,tile=10x2",

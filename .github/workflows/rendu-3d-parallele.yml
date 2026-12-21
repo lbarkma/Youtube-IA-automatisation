@@ -1,0 +1,267 @@
+name: Rendu 3D en parallèle (longues)
+
+# Rend un SPEC du moteur 3D (etsi/anim3d) en le découpant en N morceaux rendus en même temps
+# sur des machines GitHub, puis recolle les morceaux (+ la voix/musique si un fichier audio est donné).
+# Une longue de 15 min en pleine résolution ≈ 27 000 images : ~40 h de calcul sur 4 cœurs,
+# ~2 h en 40 morceaux (20 machines à la fois). Le résultat est publié dans la release « rendus-3d ».
+# Lancement : modifier .github/rendu3d.json ({"spec","audio","shards","scale","name"}) et pousser, ou workflow_dispatch.
+on:
+  push:
+    paths: [".github/rendu3d.json"]
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script dialogué (longue auto : voix + mise en scène + son), à la place d'un SPEC"
+        required: false
+        default: ""
+      spec:
+        description: "SPEC JSON (chemin dans le dépôt)"
+        required: false
+        default: ""
+      audio:
+        description: "Audio à mixer (chemin dans le dépôt, facultatif)"
+        required: false
+        default: ""
+      shards:
+        description: "Nombre de morceaux"
+        required: false
+        default: ""
+      scale:
+        description: "Résolution de rendu (1 = pleine)"
+        required: false
+        default: ""
+      name:
+        description: "Nom du fichier final (sans .mp4)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# un seul rendu long à la fois (les suivants attendent) : jamais plus de 8 machines prises aux Shorts
+concurrency:
+  group: rendu-3d-long
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.p.outputs.idx }}
+      script: ${{ steps.p.outputs.script }}
+      spec: ${{ steps.p.outputs.spec }}
+      audio: ${{ steps.p.outputs.audio }}
+      shards: ${{ steps.p.outputs.shards }}
+      scale: ${{ steps.p.outputs.scale }}
+      name: ${{ steps.p.outputs.name }}
+      audio_only: ${{ steps.p.outputs.audio_only }}
+      parts_run: ${{ steps.p.outputs.parts_run }}
+      sub: ${{ steps.p.outputs.sub }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          I_SCRIPT: ${{ inputs.script }}
+          I_SPEC: ${{ inputs.spec }}
+          I_AUDIO: ${{ inputs.audio }}
+          I_SHARDS: ${{ inputs.shards }}
+          I_SCALE: ${{ inputs.scale }}
+          I_NAME: ${{ inputs.name }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, pathlib
+          c = {}
+          if not os.environ.get('I_SPEC') and pathlib.Path('.github/rendu3d.json').exists():
+              c = json.load(open('.github/rendu3d.json'))
+          g = lambda k, d: str(os.environ.get('I_' + k.upper()) or c.get(k) or d)
+          script = g('script', '')
+          spec = 'prep/spec.json' if script else g('spec', ''); assert spec, 'spec manquant'
+          print('script=' + script); print('reuse_run=' + g('reuse_run', ''))
+          n = int(g('shards', '40'))
+          print('spec=' + spec); print('audio=' + ('prep/audio.m4a' if script else g('audio', ''))); print('shards=%d' % n)
+          print('scale=' + g('scale', '1')); print('name=' + g('name', pathlib.Path(script or spec).stem))
+          # 16/12 : relancer SEULEMENT des morceaux en échec ("only") en gardant les autres d'un rendu précédent ("parts_run")
+          only = c.get('only') if not os.environ.get('I_SPEC') else None
+          # "sub": S → chaque morceau est recoupé en S parties rendues sur des machines différentes (morceaux très lents)
+          sub = int(c.get('sub') or 1) if only else 1
+          print('idx=' + json.dumps([f'{k}.{j}' for k in only for j in range(sub)] if sub > 1 else (only or list(range(n)))))
+          print('sub=%d' % sub)
+          print('parts_run=' + str(c.get('parts_run') or ''))
+          print('audio_only=' + ('1' if c.get('audio_only') else ''))   # 13/12 : refaire seulement la bande son (voix en cache = 0 crédit), sans rendre l'image
+          PY
+      # longue automatique : voix ElevenLabs → minutage → mise en scène → SPEC + bande son (voix, bruitages, musique)
+      - if: steps.p.outputs.script != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # voix déjà payées : on les reprend (cache GitHub, ou l'artefact « prep » d'un rendu précédent : "reuse_run" dans rendu3d.json)
+      - if: steps.p.outputs.script != ''
+        uses: actions/cache@v4
+        with:
+          path: prep/voix
+          key: voix-${{ github.run_id }}
+          restore-keys: voix-
+      - if: steps.p.outputs.reuse_run != ''
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: prep
+          path: /tmp/oldprep
+          run-id: ${{ steps.p.outputs.reuse_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.p.outputs.reuse_run != ''
+        run: mkdir -p prep/voix && cp -n /tmp/oldprep/voix/* prep/voix/ 2>/dev/null; ls prep/voix | wc -l
+      # morceaux à refaire : on reprend la préparation EXACTE du rendu d'origine (même spec, même son), rien n'est régénéré
+      - if: steps.p.outputs.parts_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+          run-id: ${{ steps.p.outputs.parts_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.p.outputs.script != '' && steps.p.outputs.parts_run == ''
+        name: Voix + mise en scène + son
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+          python -m etsi.anim3d.longue_auto "${{ steps.p.outputs.script }}" prep
+          # 16/12 plan publié tout de suite (mise en scène + minutage) : relecture image par image pendant le rendu
+          NAME="${{ steps.p.outputs.name }}"; cp prep/spec.json "$NAME.plan.spec.json"; cp prep/minutage.json "$NAME.minutage.json"
+          F="$NAME.plan.spec.json $NAME.minutage.json"; [ -f prep/script_realise.json ] && cp prep/script_realise.json "$NAME.script_realise.json" && F="$F $NAME.script_realise.json"
+          GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh release upload rendus-3d $F --clobber || true
+          if [ -n "${{ steps.p.outputs.audio_only }}" ]; then
+            NAME="${{ steps.p.outputs.name }}"; cp prep/audio.m4a "$NAME.audio.m4a"; ffmpeg -y -loglevel error -i prep/voix.wav -c:a aac -b:a 192k "$NAME.voix.m4a"
+            cp prep/minutage.json "$NAME.minutage.json"
+            GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh release upload rendus-3d "$NAME.audio.m4a" "$NAME.voix.m4a" "$NAME.minutage.json" --clobber
+          fi
+          rm -rf prep/sfx prep/voix.wav; ls prep/voix | wc -l
+      - if: steps.p.outputs.script != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: prep/
+          retention-days: 14
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.audio_only == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8   # 12/12 Bryan : toujours laisser des machines libres aux Shorts (20 au total sur le compte)
+      matrix:
+        k: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5 @fontsource/noto-sans-jp@5
+          npx playwright install-deps chromium || echo "dépendances déjà présentes (Chrome du runner)"
+          # secours quand Chrome du runner bloque sur une image (render3d.js, essai 2+) : sans lui le morceau plantait (16/12)
+          npx playwright install chromium || echo "Chromium de secours non installé"
+          # même navigateur qu'en local (Chrome récent) : le Chromium 131 de Playwright 1.49 rend certains plans autrement (persos proches non écartés)
+          google-chrome --version
+      - if: needs.plan.outputs.script != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+      - name: Assets Poly Haven
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d && rm /tmp/polyhaven-assets.tar.gz
+      - name: Rendu du morceau ${{ matrix.k }}
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          RENDER3D_SCALE: ${{ needs.plan.outputs.scale }}
+        run: |
+          nproc; free -g | head -2
+          read A B < <(python3 -c "
+          import json, math
+          s = json.load(open('${{ needs.plan.outputs.spec }}')); n = math.ceil(s['duration'] * 30); N = int('${{ needs.plan.outputs.shards }}')
+          k, _, j = '${{ matrix.k }}'.partition('.'); k = int(k); S = int('${{ needs.plan.outputs.sub }}' or 1) if j else 1; j = int(j or 0)
+          per = math.ceil(n / N); a, b = k * per, min(n, (k + 1) * per); q = math.ceil((b - a) / S)
+          print(a + j * q, min(b, a + (j + 1) * q))")
+          echo "images $A -> $B"
+          mkdir -p out
+          K="${{ matrix.k }}"; F="part$(printf %03d ${K%%.*})"; [ "$K" != "${K%%.*}" ] && F="$F.${K#*.}"
+          # 17/12 exposition automatique des plans de ce morceau (cible TOI), même résultat sur toutes les machines
+          if [ "$A" -lt "$B" ]; then node etsi/anim3d/auto_expo.js "${{ needs.plan.outputs.spec }}" 480 $(python3 -c "print($A/30, $B/30)"); fi
+          if [ "$A" -lt "$B" ]; then node etsi/anim3d/render3d.js "${{ needs.plan.outputs.spec }}" "out/$F.mp4" 30 4 $A $B; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.k }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - if: needs.plan.outputs.parts_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.parts_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - if: needs.plan.outputs.script != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: prep
+      - name: Recoller (+ audio)
+        run: |
+          ls parts | sort > /dev/null
+          # tous les morceaux doivent être là (rendu d'origine + morceaux refaits), sinon on ne publie pas une vidéo trouée
+          python3 - <<'PY'
+          import json, math, os, sys
+          n = math.ceil(json.load(open('${{ needs.plan.outputs.spec }}'))['duration'] * 30); N = int('${{ needs.plan.outputs.shards }}'); S = int('${{ needs.plan.outputs.sub }}' or 1)
+          have = set(os.listdir('parts')); per = math.ceil(n / N); miss = []
+          for k in range(math.ceil(n / per)):
+              if f'part{k:03d}.mp4' not in have and not all(f'part{k:03d}.{j}.mp4' in have for j in range(S)): miss.append(k)
+          print(len(have), 'fichiers ; morceaux manquants :', miss); sys.exit(1 if miss else 0)
+          PY
+          for f in $(ls parts/*.mp4 | LC_ALL=C sort); do echo "file '$PWD/$f'"; done > list.txt
+          name="${{ needs.plan.outputs.name }}"; [ -z "$name" ] && name=$(basename "${{ needs.plan.outputs.spec }}" .json)
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          if [ -n "${{ needs.plan.outputs.audio }}" ]; then
+            ffmpeg -y -loglevel error -i video.mp4 -i "${{ needs.plan.outputs.audio }}" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$name.mp4"
+          else mv video.mp4 "$name.mp4"; fi
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$name.mp4"
+          echo "NAME=$name" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-finale
+          path: ${{ env.NAME }}.mp4
+          retention-days: 14
+      - name: Publier dans la release rendus-3d (si le jeton le permet)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # créer une release peut être refusé au jeton : on se rabat sur la release existante polyhaven-assets
+          rel=rendus-3d
+          gh release view $rel >/dev/null 2>&1 || gh release create $rel --title "Rendus 3D" --notes "Vidéos rendues par le moteur 3D en parallèle." --prerelease --target ${{ github.sha }} || rel=polyhaven-assets
+          gh release upload $rel "$NAME.mp4" --clobber
+          if [ -f prep/spec.json ]; then cp prep/spec.json "$NAME.spec.json"; cp prep/audio.m4a "$NAME.audio.m4a"; gh release upload $rel "$NAME.spec.json" "$NAME.audio.m4a" --clobber; fi
+          echo "publié dans la release $rel

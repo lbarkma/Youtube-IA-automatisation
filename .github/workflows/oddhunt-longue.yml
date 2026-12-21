@@ -1,10 +1,21 @@
 name: Odd Hunt longue (quiz intrus 60 niveaux + mini-jeux)
 
-# Vidéo LONGUE 16:9 de la chaîne Odd Hunt (intrus/longue.py), lancée à la main.
-# dry_run = rendre + vérifier sans publier (la vidéo est dans les artefacts).
+# Vidéo LONGUE 16:9 de la chaîne Odd Hunt (intrus/longue.py).
+# 14/12 Bryan : UNE LONGUE PAR JOUR. Le cron rend l'édition suivante (themes_longue.py) et la programme à 16 h Paris
+# (--auto ; 2e cron de secours, rien n'est refait si la longue du jour est déjà publiée).
+# À la main : dry_run = rendre + vérifier sans publier (la vidéo est dans les artefacts).
 on:
+  schedule:
+    - cron: "17 12 * * *"
+    - cron: "47 13 * * *"
   workflow_dispatch:
     inputs:
+      retitle:
+        description: "Remettre titre, description et miniature des longues déjà publiées"
+        default: "false"
+      auto:
+        description: "Longue du jour (édition suivante, sortie 16 h Paris) : lancé par intrus-relais.yml"
+        default: "false"
       seed:
         description: "Graine (1 = Winter Edition)"
         default: "1"
@@ -40,12 +51,22 @@ jobs:
       - name: Paramètres
         id: p
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "auto=true" >> "$GITHUB_OUTPUT"
+            echo "dry=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
             f=.github/oddhunt-longue.json
             echo "seed=$(jq -r '.seed // 1' $f)" >> "$GITHUB_OUTPUT"
             echo "dry=$(jq -r 'if .dry_run == false then "false" else "true" end' $f)" >> "$GITHUB_OUTPUT"
             echo "at=$(jq -r '.publish_at // ""' $f)" >> "$GITHUB_OUTPUT"
             echo "replace=$(jq -r '.replace // ""' $f)" >> "$GITHUB_OUTPUT"
+            echo "auto=$(jq -r 'if .auto == true then "true" else "false" end' $f)" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.retitle }}" = "true" ]; then
+            echo "retitle=true" >> "$GITHUB_OUTPUT"
+            echo "dry=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.auto }}" = "true" ]; then
+            echo "auto=true" >> "$GITHUB_OUTPUT"
+            echo "dry=false" >> "$GITHUB_OUTPUT"
           else
             echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
             echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
@@ -58,7 +79,9 @@ jobs:
           INTRUS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.INTRUS_YOUTUBE_REFRESH_TOKEN }}
           INTRUS_CHANNEL_ID: ${{ vars.INTRUS_CHANNEL_ID }}
         run: |
-          args="--seed ${{ steps.p.outputs.seed }}"
+          args="--seed ${{ steps.p.outputs.seed || 1 }}"
+          [ "${{ steps.p.outputs.auto }}" = "true" ] && args="--auto"
+          [ "${{ steps.p.outputs.retitle }}" = "true" ] && args="--retitle"
           [ "${{ steps.p.outputs.dry }}" = "true" ] && args="$args --dry-run"
           [ -n "${{ steps.p.outputs.at }}" ] && args="$args --publish-at ${{ steps.p.outputs.at }}"
           [ -n "${{ steps.p.outputs.replace }}" ] && args="$args --replace ${{ steps.p.outputs.replace }}"

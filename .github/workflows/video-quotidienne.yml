@@ -138,8 +138,14 @@ jobs:
         run: |
           # miroir apt parfois incomplet sur les runners : 3 essais
           for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat && break; [ $i = 3 ] && exit 1; sleep 20; done
-          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5 @fontsource/noto-sans-jp@5
           npx playwright install --with-deps chromium
+      - name: Assets Poly Haven (décors réels du moteur des longues)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d && rm /tmp/polyhaven-assets.tar.gz
       - uses: actions/download-artifact@v4
         with:
           name: prep
@@ -158,6 +164,10 @@ jobs:
           # moteur 3D (video.short.engine: 3d, par défaut) ou 2D, selon le SPEC
           if [ "$(node -e "console.log(require('./$spec').engine||'2d')")" = 3d ]; then
             export RENDER3D_SCALE=$(python3 -c "import yaml;print(yaml.safe_load(open('config.yaml')).get('video',{}).get('render3d_scale',0.6667))")
+            # Short « film » (moteur des longues) : pleine définition et Chrome du runner, comme rendu-3d-parallele
+            if [ "$(node -e "console.log(require('./$spec').film?1:0)")" = 1 ]; then
+              export RENDER3D_SCALE=1 CHROME_PATH=/usr/bin/google-chrome
+            fi
             node etsi/anim3d/render3d.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
           else
             node etsi/anim/render.js "$spec" "parts/$SHARD.mp4" $fps 2 $from $to
@@ -266,6 +276,13 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
           f="/tmp/s/$DOSSIER"
+          # 14/12 : Shorts faits avec le moteur des longues = vérification image par image avant mise en ligne
+          # (l'image doit montrer ce que dit la voix). Le Short reste sur la branche shorts ; mode « auto » pour forcer.
+          hold=$(python -c "import yaml;print(bool(yaml.safe_load(open('config.yaml'))['video']['short'].get('hold_publish')))")
+          if [ "$hold" = True ] && [ "${{ inputs.mode }}" != "auto" ]; then
+            echo "::notice::Short en attente de vérification (video.short.hold_publish) : branche shorts, $DOSSIER"
+            exit 0
+          fi
           if ! python scripts/controle_short.py "$f"; then
             echo "::error::Contrôles automatiques non passés : Short NON publié (fichiers sur la branche shorts, $DOSSIER)"
             exit 0
@@ -280,7 +297,9 @@ jobs:
         run: |
           git add data/history.json data/idees.txt
           git diff --cached --quiet || git commit -m "Historique : nouvelle vidéo $(date -u +%F)"
-          git pull --rebase --autostash && git push
+          # 16/12 : push refusé (« fetch first ») car un autre workflow avait poussé entre-temps → sujet non enregistré,
+          # et le Short suivant a repris la même idée (2 « fortune future » le même jour). On réessaie.
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; sleep $((i * 5)); done; exit 1
 
       - name: Ouvrir une issue de validation
         if: steps.pub.outputs.published == ''

@@ -37,7 +37,9 @@ jobs:
         run: |
           python3 - <<'PY'
           import datetime as dt, json, os, subprocess, time
-          SLOTS = [(10, 13), (16, 40)]  # UTC : Short de midi, Short de 18 h (Paris, hiver)
+          # 16/12 Bryan : « on va être en retard sur le Short de midi » → rendu ~4 h AVANT l'heure de sortie : Claude le vérifie
+          # (et lance un remplaçant si besoin) puis le programme sur YouTube (publier-short.yml publish_at) pour 12 h / 18 h pile.
+          SLOTS = [(7, 13)]  # UTC : rendu du Short auto de midi (Paris, hiver). 18/12 Bryan : le Short de 18 h est fait à la main dans Blender.
           MAX_WAIT = 5 * 3600 + 20 * 60
           now = dt.datetime.now(dt.timezone.utc)
           grace = dt.timedelta(minutes=0 if os.environ["CHAINED"] == "true" else 50)

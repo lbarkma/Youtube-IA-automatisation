@@ -17,7 +17,7 @@ channel:
 
 topics:
   history_file: data/history.json   # historique des sujets déjà traités (anti-doublons)
-  ideas_file: data/idees.txt        # tes idées prioritaires, une par ligne (utilisées en premier)
+  ideas_file: data/idees-film.txt   # 14/12 Bryan : concepts de longues à succès (TOI, MrCoolBoy) repris en Short ; ancienne liste : data/idees.txt
   use_trends: true                  # s'inspirer des tendances Google Trends (RSS public)
   similarity_threshold: 0.55        # au-delà, un sujet est considéré comme un doublon
   candidates: 12                    # nombre d'idées demandées à Claude à chaque run
@@ -95,7 +95,7 @@ video:
   sfx: { enabled: true, volume: 0.55 }   # bruitages sous la voix (assets/sfx/*.mp3 sinon sons synthétisés)
   long:  { width: 1920, height: 1080, fps: 24, engine: 3d, skin: beige }   # skin beige (Bryan 01/12) ou black ; engine 3d : moteur etsi/anim3d (style TOI) ; 2d : etsi/anim
   render3d_scale: 0.6667            # moteur 3D : rendu WebGL à 2/3 de la taille (1280×720) puis agrandi → ~2× plus rapide
-  short: { width: 1080, height: 1920, engine: 3d, skin: beige, show_title: false, motion: pro }   # motion pro (Bryan 09/12, modèle Ricks Clips) : caméra toujours en mouvement, jeu d'acteur à chaque mot, gestes fluides ;   # peau beige partout (Bryan, 01/12) ; pas de titre incrusté sur l'accroche (01/12) ; Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim
+  short: { width: 1080, height: 1920, engine: film, hold_publish: true, skin: beige, show_title: false, motion: pro }   # hold_publish : le Short auto attend la vérification image par image de Claude (publié ensuite par publier-short.yml) ; 14/12 Bryan : engine film = moteur des longues (etsi/film_short.py, style TOI, caméra posée) ; 3d = ancien moteur Shorts   # motion pro (Bryan 09/12, modèle Ricks Clips) : caméra toujours en mouvement, jeu d'acteur à chaque mot, gestes fluides ;   # peau beige partout (Bryan, 01/12) ; pas de titre incrusté sur l'accroche (01/12) ; Shorts en 3D aussi (choix de Bryan, 29/11) ; 2d = etsi/anim
   ken_burns_zoom: 0.12              # zoom progressif max sur chaque image
   particles:                        # poussières lumineuses en surimpression sur les images fixes
     enabled: true
@@ -135,3 +135,6 @@ publish:
   made_for_kids: false
   contains_synthetic_media: false   # flag « contenu altéré ou synthétique » (vidéos longues) : Non, animation non réaliste
   contains_synthetic_media_short: false  # Shorts : pas de mention IA (animation non réaliste)
+  # 20/12 (Bryan, « comme TOI ») : titre + description traduits dans ces langues à chaque mise en ligne
+  # (etsi/localize.py). L'audio est doublé par le doublage automatique YouTube (activé dans Studio le 20/12).
+  localize_langs: [en, es, pt, de, it, ar, hi, id, tr, ko, th, ro, fil]

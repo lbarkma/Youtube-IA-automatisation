@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import datetime as dt, json, os, subprocess, time
-          HOURS = (11, 14, 17)  # UTC = 12 h, 15 h, 18 h Paris (3 Shorts classiques/jour)
+          HOURS = (11, 20)  # UTC = 12 h et 21 h Paris (2 Shorts/jour, jamais dans les 4 h avant la longue de 19 h 30)
           MAX_WAIT = 5 * 3600 + 20 * 60
           now = dt.datetime.now(dt.timezone.utc)
           grace = dt.timedelta(minutes=0 if os.environ["CHAINED"] == "true" else 50)
@@ -55,6 +55,9 @@ jobs:
               time.sleep(max(0, wait))
               dispatch("intrus-quotidien.yml", {"dry_run": "false"})
               print("Short Odd Hunt lancé")
+              if t.hour == 11:  # 15/12 : le cron de la longue n'a jamais tourné → le relais la lance (sortie 16 h Paris)
+                  dispatch("oddhunt-longue.yml", {"auto": "true", "dry_run": "false"})
+                  print("Longue Odd Hunt du jour lancée")
               time.sleep(90)
           dispatch("intrus-relais.yml", {"chained": "true"})
           print("Relais relancé")

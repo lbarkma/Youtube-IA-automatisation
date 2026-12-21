@@ -21,7 +21,7 @@ def test_default_is_french_hugo_without_dub_and_manual():
     assert cfg["channel"]["language"] == "fr"  # retour au français (Bryan, 30/11)
     assert cfg.get_path("voice.voice_id") == "3Tp5mYhT9wrfnry9pzvV"  # Hugo
     assert cfg.get_path("voice.dub.enabled") is False
-    assert cfg.get_path("video.short.engine") == "3d"
+    assert cfg.get_path("video.short.engine") == "film"  # moteur des longues (Bryan, 14/12)
     assert cfg.get_path("voice.dub.language") == "fr"
     assert cfg.get_path("voice.dub.voice_id") == "3Tp5mYhT9wrfnry9pzvV"  # Hugo sur la piste française
     assert cfg["publish"]["mode"] == "manual"

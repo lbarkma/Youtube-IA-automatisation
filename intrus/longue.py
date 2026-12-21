@@ -38,33 +38,38 @@ INK = (0.1, 0.08, 0.16)
 YEL = (1, 0.86, 0.15)
 
 PX, PY, PW, PH = 190, 175, 1540, 760          # panneau blanc des grilles
-SEARCH = {"EASY": 10.0, "MEDIUM": 10.0, "HARD": 10.0, "IMPOSSIBLE": 12.0}
+# 14/12 point stats : 1re longue = décrochage vers le niveau 10 → niveaux faciles plus courts
+SEARCH = {"EASY": 7.0, "MEDIUM": 9.0, "HARD": 10.0, "IMPOSSIBLE": 12.0}
 REVEAL = 2.6
 SLIDE = 0.35
 DIFF_COL = {"EASY": (0.3, 0.85, 0.4), "MEDIUM": (1, 0.8, 0.15), "HARD": (1, 0.5, 0.15), "IMPOSSIBLE": (0.95, 0.2, 0.3)}
 GRIDS = {"EASY": (11, 5), "MEDIUM": (14, 7), "HARD": (16, 8), "IMPOSSIBLE": (19, 9)}
 
-# Paires « presque pareilles » (normal, intrus) classées par difficulté. Les mutations d'image
-# (couleur, miroir, rotation, taille) complètent pour n'importe quel emoji.
-PAIRS = {
-    "EASY": [("penguin", "seal"), ("polar_bear", "bear"), ("snowflake", "sparkles"), ("hot_beverage", "teacup_without_handle"),
-             ("cookie", "doughnut"), ("fox", "wolf"), ("candy", "lollipop"), ("soccer_ball", "basketball"),
-             ("christmas_tree", "pine_decoration"), ("snowman", "penguin"), ("ice_skate", "sled"), ("cat_face", "dog_face"),
-             ("rabbit_face", "mouse_face"), ("wrapped_gift", "teddy_bear"), ("deer", "fox")],
-    "MEDIUM": [("christmas_tree", "evergreen_tree"), ("glowing_star", "star"), ("cloud_with_snow", "cloud_with_rain"),
-               ("star-struck", "smiling_face_with_heart-eyes"), ("mouse_face", "hamster"), ("volleyball", "baseball"),
-               ("hatching_chick", "baby_chick"), ("face_with_tears_of_joy", "rolling_on_the_floor_laughing"),
-               ("grinning_squinting_face", "face_with_tears_of_joy"), ("cupcake", "shortcake"), ("bird", "dove")],
-    "HARD": [("snowman", "snowman_without_snow"), ("bell", "bell_with_slash"), ("grinning_face", "grinning_face_with_big_eyes"),
-             ("grinning_face_with_smiling_eyes", "beaming_face_with_smiling_eyes"), ("baby_chick", "front-facing_baby_chick"),
-             ("snow-capped_mountain", "mountain"), ("tanabata_tree", "pine_decoration")],
-}
-WINTER = ["snowman", "snowflake", "penguin", "polar_bear", "christmas_tree", "hot_beverage", "wrapped_gift", "deer", "cold_face",
-          "ice_skate", "sled", "gloves", "scarf", "cookie", "candle", "bell", "mx_claus", "seal", "owl", "ice",
-          "snowboarder", "skis", "glowing_star", "teddy_bear", "candy", "fox", "evergreen_tree", "coat", "thermometer"]
+# Thème de l'édition (réserve d'emojis, paires « presque pareilles » par difficulté, mini-jeux, miniature) :
+# voir intrus/themes_longue.py. Les mutations d'image (couleur, miroir, rotation, taille) complètent.
+from intrus import themes_longue  # noqa: E402
+
+TH = themes_longue.WINTER
+
+
+def set_theme(seed: int) -> dict:
+    global TH
+    TH = themes_longue.for_seed(seed)
+    return TH
+
+
 NAMES = {"mx_claus": "SANTA", "hot_beverage": "HOT COCOA", "christmas_tree": "CHRISTMAS TREE", "polar_bear": "POLAR BEAR",
          "wrapped_gift": "GIFT", "cold_face": "COLD FACE", "ice_skate": "ICE SKATE", "cloud_with_snow": "SNOW CLOUD",
-         "glowing_star": "STAR", "teddy_bear": "TEDDY BEAR", "evergreen_tree": "PINE TREE", "snowboarder": "SNOWBOARDER"}
+         "glowing_star": "STAR", "teddy_bear": "TEDDY BEAR", "evergreen_tree": "PINE TREE", "snowboarder": "SNOWBOARDER",
+         "1st_place_medal": "MEDAL", "sports_medal": "MEDAL", "globe_showing_americas": "EARTH", "tropical_fish": "FISH",
+         "red_apple": "APPLE", "green_apple": "APPLE", "kiwi_fruit": "KIWI", "soccer_ball": "BALL", "doughnut": "DONUT",
+         "baby_chick": "CHICK", "hatching_chick": "CHICK", "front-facing_baby_chick": "CHICK", "shortcake": "CAKE",
+         "birthday_cake": "CAKE", "spiral_shell": "SHELL", "spouting_whale": "WHALE", "honey_pot": "HONEY",
+         "flying_saucer": "UFO", "sun_with_face": "SUN", "glass_of_milk": "MILK", "ear_of_corn": "CORN",
+         "cat_face": "CAT", "dog_face": "DOG", "rabbit_face": "RABBIT", "mouse_face": "MOUSE", "tiger_face": "TIGER",
+         "cow_face": "COW", "pig_face": "PIG", "monkey_face": "MONKEY", "horse_face": "HORSE", "ewe": "SHEEP",
+         "star-struck": "STAR EYES", "grinning_face": "SMILEY", "american_football": "FOOTBALL",
+         "rugby_football": "RUGBY BALL", "chocolate_bar": "CHOCOLATE", "soft_ice_cream": "ICE CREAM"}
 
 
 def ename(e: str) -> str:
@@ -335,15 +340,16 @@ def make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict |
 def _make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict) -> Seg:
     cols, rows = GRIDS[diff]
     roll = rng.random()
-    pool_pairs = PAIRS["HARD" if diff == "IMPOSSIBLE" else diff]
+    pool_pairs = TH["pairs"]["HARD" if diff == "IMPOSSIBLE" else diff]
     if roll < 0.5:
         a, b = rng.choice([p for p in pool_pairs if p[0] not in recent and p[1] not in recent] or pool_pairs)
         if rng.random() < 0.5 and diff != "EASY":
             a, b = b, a
         normal, odd, mut, how = a, b, None, "other emoji"
     else:
-        low = min(used.get(e, 0) for e in WINTER)
-        normal = rng.choice([e for e in WINTER if e not in recent and used.get(e, 0) <= low + 1])
+        low = min(used.get(e, 0) for e in TH["pool"])
+        normal = rng.choice([e for e in TH["pool"] if e not in recent and used.get(e, 0) <= low + 1]
+                            or [e for e in TH["pool"] if e not in recent] or TH["pool"])
         if diff == "EASY":
             mut = rng.choice([("hue", rng.choice([0.33, 0.5, 0.66])), ("rot", 180)])
         elif diff == "MEDIUM":
@@ -367,22 +373,33 @@ def grid_geom(d):
     return cs, x0, y0
 
 
+def distinct_sample(pool: list, k: int, rng: random.Random, min_d: float = 10) -> list:
+    """k emojis tous bien différents entre eux (14/12 : soleil et soleil à visage pris pour une paire)."""
+    out: list = []
+    for e in rng.sample(pool, len(pool)):
+        if all(img_diff(e, None, o, None) >= min_d for o in out):
+            out.append(e)
+        if len(out) == k:
+            return out
+    return out + rng.sample([e for e in pool if e not in out], k - len(out))
+
+
 def make_mini(kind: str, k: int, rng: random.Random) -> Seg:
-    pool = [e for e in WINTER]
+    pool = list(TH["pool"])
     if kind == "shell":
-        prize = rng.choice(["snowflake", "glowing_star", "wrapped_gift", "candy", "cookie", "penguin"])
+        prize = rng.choice(TH["prizes"])
         swaps = [rng.sample([0, 1, 2], 2) for _ in range(6 + 3 * k)]
         sp = max(0.32, 0.62 - 0.12 * k)
         start = rng.randrange(3)
         dur = 3.2 + len(swaps) * sp + 7 + REVEAL
         return Seg("shell", dur, dict(prize=prize, swaps=swaps, sp=sp, start=start, search=7))
     if kind == "memory":
-        items = rng.sample(pool, 6)
+        items = distinct_sample(pool, 6, rng)
         ask = rng.randrange(6)
         return Seg("memory", 5.5 + 1.0 + 8 + REVEAL, dict(items=items, ask=ask, look=5.5, search=8))
     if kind == "shadow":
         while True:
-            a, b = rng.choice(PAIRS["EASY"] + PAIRS["MEDIUM"])
+            a, b = rng.choice(TH["pairs"]["EASY"] + TH["pairs"]["MEDIUM"])
             same = (a, ("mirror_shadow",)) if is_asym(a) else (a, ("rotshadow",))
             m = {"mirror_shadow": ("mirrorshadow",), "rotshadow": ("rotshadow",)}[same[1][0]]
             if (img_diff(a, ("shadow",), a, m) >= 8 and img_diff(a, ("shadow",), b, ("shadow",)) >= 8
@@ -393,25 +410,26 @@ def make_mini(kind: str, k: int, rng: random.Random) -> Seg:
         rng.shuffle(choices)
         return Seg("shadow", 9 + REVEAL, dict(target=target, choices=choices, search=9))
     if kind == "pair":
-        items = rng.sample(pool, 17)
+        items = distinct_sample(pool, 17, rng)
         dup = rng.randrange(17)
         cells = items + [items[dup]]
         rng.shuffle(cells)
         return Seg("pair", 14 + REVEAL, dict(cells=cells, dup=items[dup], search=14))
     if kind == "diff":
+        diff_pool = distinct_sample(pool, min(12, len(pool)), rng)
         items = []
         tries = 0
         while len(items) < 14 and tries < 3000:
             tries += 1
             x, y = rng.uniform(0.09, 0.91), rng.uniform(0.12, 0.88)
             if all((x - i[1]) ** 2 + ((y - i[2]) * 0.85) ** 2 > 0.04 for i in items):
-                items.append([rng.choice(pool), x, y, rng.uniform(0.8, 1.15)])
+                items.append([rng.choice(diff_pool), x, y, rng.uniform(0.8, 1.15)])
         changes = rng.sample(range(len(items)), 3)
         kinds = rng.sample(["swap", "gone", "hue", "mirror", "big"], 3)
         right = [list(i) + [None] for i in items]
         for ci, kd in zip(changes, kinds):
             if kd == "swap":
-                right[ci][0] = rng.choice([e for e in pool if e != items[ci][0]])
+                right[ci][0] = rng.choice([e for e in diff_pool if e != items[ci][0]])
             elif kd == "gone":
                 right[ci][0] = None
             elif kd == "hue":
@@ -422,9 +440,8 @@ def make_mini(kind: str, k: int, rng: random.Random) -> Seg:
                 right[ci][3] *= 1.45
         return Seg("diff", 18 + REVEAL + 1, dict(left=items, right=right, changes=changes, search=18))
     if kind == "zoom":
-        target = rng.choice(["penguin", "polar_bear", "snowman", "deer", "owl", "fox", "mx_claus", "hot_beverage", "ice_skate", "teddy_bear"])
-        others = rng.sample([e for e in ["penguin", "polar_bear", "snowman", "deer", "owl", "fox", "seal", "bear", "wolf", "mx_claus",
-                                            "hot_beverage", "ice_skate", "teddy_bear", "sled"] if e != target], 2)
+        target = rng.choice(TH["zoom"])
+        others = distinct_sample([e for e in TH["zoom"] if e != target and img_diff(e, None, target, None) >= 10], 2, rng)
         choices = [target] + others
         rng.shuffle(choices)
         al = np.asarray(pil(target).resize((64, 64)))[..., 3]
@@ -433,8 +450,7 @@ def make_mini(kind: str, k: int, rng: random.Random) -> Seg:
         cx, cy = 0.5 + (xs_[j] / 64 - 0.5) * 0.6, 0.5 + (ys_[j] / 64 - 0.5) * 0.6
         return Seg("zoom", 9 + REVEAL, dict(target=target, choices=choices, cx=cx, cy=cy, search=9))
     if kind == "count":
-        target, decoy = rng.choice([("snowman", "snowman_without_snow"), ("penguin", "seal"), ("christmas_tree", "evergreen_tree"),
-                                    ("glowing_star", "star"), ("snowflake", "sparkles")])
+        target, decoy = rng.choice([p for p in TH["count"] if img_diff(p[0], None, p[1], None) >= 10] or TH["count"])
         n = rng.randint(7, 13)
         others = rng.randint(12, 18)
         items = []
@@ -454,7 +470,15 @@ MINI_TITLE = {"shell": "WHERE IS THE {}?", "memory": "REMEMBER THE EMOJIS!", "sh
               "pair": "FIND THE PAIR", "diff": "SPOT 3 DIFFERENCES", "zoom": "GUESS THE EMOJI", "count": "HOW MANY {}?"}
 
 
-def build(seed: int = 1, levels: int = 60) -> list[Seg]:
+def levels_for(seed: int) -> int:
+    """16/12 point stats : 36 niveaux (~10 min) = 25 % regardé contre 16-19 % pour 60 niveaux (17 min), vues comparables
+    → toutes les longues en 36 niveaux à partir de la graine 5 (1-4 déjà publiées)."""
+    return 60 if seed in (1, 2, 4) else 36
+
+
+def build(seed: int = 1, levels: int | None = None) -> list[Seg]:
+    levels = levels or levels_for(seed)
+    set_theme(seed)
     rng = random.Random(seed)
     order = ["shell", "memory", "shadow", "pair", "diff", "zoom", "count"]
     minis = order[:]
@@ -463,7 +487,7 @@ def build(seed: int = 1, levels: int = 60) -> list[Seg]:
     rest = [m for m in minis if m != "shell"] * 2
     rng.shuffle(rest)
     seq = rest[:1] + ["shell"] + rest[1:5] + ["shell"] + rest[5:9] + ["shell"] + rest[9:]
-    segs = [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub="LEVELS 1-15"))]
+    segs = [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub=f"LEVELS 1-{levels // 4}"))]
     recent: list = []
     used: dict = {}
     kcount = {}
@@ -562,21 +586,22 @@ def draw_intro(ctx, tl, segs, total):
     # 0-4 s : aperçu rapide de 4 grilles de plus en plus dures ; 4-11 s : règles + mascotte
     if tl < 4.2:
         demo = [s for s in segs if s.kind == "level"]
-        pick = [demo[2], demo[20], demo[38], demo[-3]]
+        nl = len(demo)
+        pick = [demo[2], demo[nl // 3], demo[(2 * nl) // 3], demo[-1]]
         i = min(3, int(tl / 1.05))
         panel(ctx)
         ctx.set_source_surface(grid_surface(pick[i]), 0, 0); ctx.paint()
-        header(ctx, [("CAN YOU FIND ", (1, 1, 1)), ("ALL 60?", YEL)], None,
+        header(ctx, [("CAN YOU REACH ", (1, 1, 1)), (f"LEVEL {total}?", YEL)], f"LEVEL {pick[i].data['n']}",
                (pick[i].data["diff"], DIFF_COL[pick[i].data["diff"]]))
-        pill(ctx, "ONLY 1% FIND THEM ALL", W / 2, 990, (0.95, 0.2, 0.3), 44)
+        pill(ctx, f"LEVEL {total} IS IMPOSSIBLE!", W / 2, 990, (0.95, 0.2, 0.3), 44)
         return
     t2 = tl - 4.2
     loupe(ctx, 330, 560, 150, tl)
-    lines = [(f"{total} LEVELS", "🎯"), ("10 SECONDS EACH", "⏱"), ("1 ODD ONE = 1 POINT", "✅"), ("MINI-GAMES EVERY 4 LEVELS", "🎁")]
+    lines = [(f"{total} LEVELS, EASY TO IMPOSSIBLE", "🎯"), ("BEAT THE TIMER", "⏱"), ("1 ODD ONE = 1 POINT", "✅"), ("MINI-GAMES EVERY 4 LEVELS", "🎁")]
     rich(ctx, [("FIND THE ", (1, 1, 1)), ("ODD", YEL), (" ONE OUT", (1, 1, 1))], W / 2 + 120, 150, 92, outline=18,
          alpha=ease(t2 * 3))
-    pill(ctx, "WINTER EDITION", W / 2 + 120, 265, (0.3, 0.6, 1), 46)
-    icons = ["glowing_star", "hot_beverage", "snowflake", "wrapped_gift"]
+    pill(ctx, TH["name"].upper() + " EDITION", W / 2 + 120, 265, TH["color"], 46)
+    icons = TH["intro"]
     for k, (s, _) in enumerate(lines):
         a = ease((t2 - 0.5 - k * 0.6) * 3)
         if a <= 0:
@@ -624,6 +649,23 @@ def draw_outro(ctx, seg, tl):
         text(ctx, f"COMMENT YOUR SCORE OUT OF {total}!", W / 2 + 130, y, 62, YEL, outline=12, alpha=a)
     if tl > 5:
         pill(ctx, "SUBSCRIBE FOR A NEW QUIZ 🔔".replace(" 🔔", ""), W / 2 + 130, 1010, (0.95, 0.15, 0.2), 42)
+
+
+def relaunch_pop(ctx, tl, msg, col=(0.2, 0.75, 0.35)):
+    """Bandeau de relance en bas au centre (4 s) : « STILL HERE? TOP 10% », « COMMENT YOUR LEVEL »."""
+    if not 0 <= tl <= 4:
+        return
+    a = ease(tl * 4) * (1 - ease((tl - 3.6) * 3))
+    pill(ctx, msg, W / 2, 1040 + (1 - a) * 120, col, 40)
+
+
+def progress_bar(ctx, n, total):
+    """Barre de progression permanente en bas des grilles (niveau n sur total)."""
+    x0, w, y = PX + 260, PW - 520, PY - 22
+    rrect(ctx, x0, y - 8, w, 16, 8); ctx.set_source_rgba(1, 1, 1, 0.4); ctx.fill()
+    f = n / total
+    col = DIFF_COL["EASY" if f <= 0.25 else "MEDIUM" if f <= 0.5 else "HARD" if f <= 0.75 else "IMPOSSIBLE"]
+    rrect(ctx, x0, y - 8, max(16, w * f), 16, 8); ctx.set_source_rgb(*col); ctx.fill()
 
 
 def subscribe_pop(ctx, tl):
@@ -914,10 +956,16 @@ def draw_frame(ctx, segs, t, total):
             DRAW[seg.kind](ctx, seg, tl); ctx.restore()
         else:
             DRAW[seg.kind](ctx, seg, tl)
-    # rappels « SUBSCRIBE » : au 2e niveau et vers la moitié
+    if seg.kind == "level":
+        progress_bar(ctx, seg.data["n"], total)
+    # rappels « SUBSCRIBE » : au 2e niveau et vers la moitié ; relances (14/12) au 1er quart et aux 2/3
     for s in segs:
         if s.kind == "level" and s.data["n"] in (3, total // 2 + 1):
             subscribe_pop(ctx, t - s.t0 - 1.0)
+        if s.kind == "level" and s.data["n"] == total // 4 + 2:
+            relaunch_pop(ctx, t - s.t0 - 1.0, "COMMENT THE LEVEL YOU REACHED!", (0.25, 0.45, 0.95))
+        if s.kind == "level" and s.data["n"] == (2 * total) // 3:
+            relaunch_pop(ctx, t - s.t0 - 1.0, "STILL HERE? YOU'RE IN THE TOP 10%!")
 
 
 def render(segs, out: Path, t_from=0.0, t_to=None):
@@ -1067,14 +1115,24 @@ def build_audio(segs, path: Path, seed: int, t_from=0.0, t_to=None):
 
 
 # ------------------------------------------------------------------ miniature
-def thumbnail(out: Path, seed: int = 1, word: str = "SNOWMAN", normal="snowman", odds=(("penguin", None), ("snowman", ("hue", 0.5)))):
+def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, odds=None):
     """Miniature 1280x720 façon gagnants : bandeau « FIND THE ODD X » + grille 3x8 où 2 intrus se voient."""
     import cairo
+    th = themes_longue.for_seed(seed)
+    if word is None:
+        opts = th.get("thumbs", [th["thumb"]])
+        word, normal, other = opts[(themes_longue.round_of(seed) - 1) % len(opts)]
+        odds = ((other, None), (normal, ("hue", 0.5)))
     Wt, Ht = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, Wt, Ht)
     ctx = cairo.Context(s)
-    ctx.set_source_rgb(0.33, 0.45, 0.95); ctx.paint()
-    rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2, 70, 84, outline=14)
+    # 17/12 : fond différent à chaque longue (sinon 2 éditions du même thème se ressemblent en suggestion)
+    import colorsys
+    h, l, sat = colorsys.rgb_to_hls(*th["color"])
+    h = (h + 0.11 * (themes_longue.round_of(seed) - 1)) % 1
+    ctx.set_source_rgb(*colorsys.hls_to_rgb(h, min(0.55, max(0.38, l)), max(0.6, sat))); ctx.paint()
+    rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2, 70,
+         84 * min(1.0, 20 / len("FIND THE ODD " + word)), outline=14)
     rrect(ctx, 30, 140, Wt - 60, Ht - 165, 30); ctx.set_source_rgb(1, 1, 1); ctx.fill()
     cols, rows = 8, 3
     cs = min((Wt - 100) / cols, (Ht - 200) / rows)
@@ -1084,6 +1142,7 @@ def thumbnail(out: Path, seed: int = 1, word: str = "SNOWMAN", normal="snowman",
         for c in range(cols):
             name, mut = spots.get((c, r), (normal, None))
             put(ctx, name, x0 + (c + 0.5) * cs, y0 + (r + 0.5) * cs, cs * 0.92, mut)
+    # 17/12 : retour à la miniature des gagnants (bandeau + grille, aucun intrus montré, pas de « 99% FAIL »)
     s.write_to_png(str(out))
     return out
 
@@ -1112,7 +1171,7 @@ def produce(segs, out: Path, seed: int, t_from=0.0, t_to=None) -> Path:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--levels", type=int, default=60)
+    ap.add_argument("--levels", type=int, default=None)
     ap.add_argument("--out", type=Path, default=Path("out/longue/longue.mp4"))
     ap.add_argument("--preview", type=float, help="ne rendre que les N premières secondes")
     ap.add_argument("--start", type=float, default=0.0)
@@ -1130,7 +1189,7 @@ def main():
         for s in mini:
             s.t0 = t; t += s.dur
         segs_r = mini
-        total_lv = a.levels
+        total_lv = a.levels or levels_for(a.seed)
         # draw_frame a besoin du nombre total de niveaux : on ajoute un niveau factice hors du temps
         dummy = [s for s in segs if s.kind == "level"][0]
         dummy.t0 = t + 999

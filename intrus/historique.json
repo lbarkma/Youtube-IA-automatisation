@@ -431,6 +431,294 @@
     "clock",
     "smiley"
    ]
+  },
+  {
+   "ep": 29,
+   "date": "2026-12-14",
+   "slot": 11,
+   "seed": 29007,
+   "video_id": "j3b_CQglV7k",
+   "title": "Level 5 Is Impossible! Find The Odd One Out #29",
+   "theme": "",
+   "objects": [
+    "apple",
+    "star",
+    "fish",
+    "cupcake",
+    "umbrella"
+   ]
+  },
+  {
+   "ep": 30,
+   "date": "2026-12-14",
+   "slot": 14,
+   "seed": 30007,
+   "video_id": "cKWNamHZMOU",
+   "title": "Find The Odd One Out! Can You Reach Level 5? #30",
+   "theme": "",
+   "objects": [
+    "rocket",
+    "house",
+    "cat",
+    "mushroom",
+    "smiley"
+   ]
+  },
+  {
+   "ep": 31,
+   "date": "2026-12-14",
+   "slot": 17,
+   "seed": 31007,
+   "video_id": "bJfbfdMnetM",
+   "title": "Can You Beat Level 5? Find The Odd One #31",
+   "theme": "",
+   "objects": [
+    "cupcake",
+    "umbrella",
+    "clock",
+    "apple",
+    "star"
+   ]
+  },
+  {
+   "ep": 32,
+   "date": "2026-12-15",
+   "slot": 11,
+   "seed": 32007,
+   "video_id": "nAPb4jwY6jE",
+   "title": "Can You Spot The Odd One? Level 5 Is Impossible #32",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "mushroom",
+    "fish",
+    "rocket",
+    "cat"
+   ]
+  },
+  {
+   "ep": 33,
+   "date": "2026-12-15",
+   "slot": 14,
+   "seed": 33007,
+   "video_id": "jg9zbQATGZQ",
+   "title": "Level 5 Is Impossible! Find The Odd One Out #33",
+   "theme": "",
+   "objects": [
+    "apple",
+    "cupcake",
+    "star",
+    "clock",
+    "house"
+   ]
+  },
+  {
+   "ep": 34,
+   "date": "2026-12-15",
+   "slot": 17,
+   "seed": 34007,
+   "video_id": "lJ0jscjv1dM",
+   "title": "Find The Odd One Out! Can You Reach Level 5? #34",
+   "theme": "",
+   "objects": [
+    "fish",
+    "umbrella",
+    "cat",
+    "smiley",
+    "rocket"
+   ]
+  },
+  {
+   "ep": 35,
+   "date": "2026-12-15",
+   "slot": 20,
+   "seed": 35007,
+   "video_id": "d3bQlYjXIK4",
+   "title": "Where Is The Odd Clock? Test Your Eyes! #35",
+   "theme": "",
+   "objects": [
+    "clock",
+    "cupcake",
+    "mushroom",
+    "house",
+    "apple"
+   ]
+  },
+  {
+   "ep": 36,
+   "date": "2026-12-16",
+   "slot": 11,
+   "seed": 36007,
+   "video_id": "Bk0oO9A9buY",
+   "title": "Find The Odd Rocket! Level 5 Is Impossible #36",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "rocket",
+    "cat",
+    "fish",
+    "star"
+   ]
+  },
+  {
+   "ep": 37,
+   "date": "2026-12-16",
+   "slot": 14,
+   "seed": 37007,
+   "video_id": "hDMgBecss_c",
+   "title": "Can You Spot The Odd Umbrella? Only Geniuses Pass Level 5 #37",
+   "theme": "",
+   "objects": [
+    "cupcake",
+    "house",
+    "umbrella",
+    "clock",
+    "apple"
+   ]
+  },
+  {
+   "ep": 38,
+   "date": "2026-12-16",
+   "slot": 17,
+   "seed": 38007,
+   "video_id": "30n6glvFB4s",
+   "title": "One Star Is Different! Can You Find It? #38",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "cat",
+    "mushroom",
+    "star",
+    "rocket"
+   ]
+  },
+  {
+   "ep": 39,
+   "date": "2026-12-17",
+   "slot": 11,
+   "seed": 39007,
+   "video_id": "CiKYPRnh3QU",
+   "title": "Spot The Odd Cupcake Out Before Time Runs Out! #39",
+   "theme": "",
+   "objects": [
+    "apple",
+    "clock",
+    "house",
+    "fish",
+    "cupcake"
+   ]
+  },
+  {
+   "ep": 40,
+   "date": "2026-12-17",
+   "slot": 17,
+   "seed": 40007,
+   "video_id": "gcp3zy4swjY",
+   "title": "Which Rocket Is Different? Level 5 Is Insane #40",
+   "theme": "",
+   "objects": [
+    "rocket",
+    "umbrella",
+    "mushroom",
+    "star",
+    "cat"
+   ]
+  },
+  {
+   "ep": 41,
+   "date": "2026-12-18",
+   "slot": 11,
+   "seed": 41007,
+   "video_id": "yNMdOmsKIrI",
+   "title": "Find The Different Clock! Can You Beat Level 5? #41",
+   "theme": "",
+   "objects": [
+    "cupcake",
+    "clock",
+    "smiley",
+    "fish",
+    "apple"
+   ]
+  },
+  {
+   "ep": 42,
+   "date": "2026-12-18",
+   "slot": 17,
+   "seed": 42007,
+   "video_id": "KeFNptdoeL0",
+   "title": "Odd Umbrella Out Challenge! How Far Can You Go? #42",
+   "theme": "",
+   "objects": [
+    "mushroom",
+    "house",
+    "umbrella",
+    "cat",
+    "star"
+   ]
+  },
+  {
+   "ep": 43,
+   "date": "2026-12-19",
+   "slot": 11,
+   "seed": 43007,
+   "video_id": "z8a3i-AnmoE",
+   "title": "Only Sharp Eyes Find The Odd Cupcake! #43",
+   "theme": "",
+   "objects": [
+    "smiley",
+    "fish",
+    "rocket",
+    "cupcake",
+    "apple"
+   ]
+  },
+  {
+   "ep": 44,
+   "date": "2026-12-19",
+   "slot": 20,
+   "seed": 44007,
+   "video_id": "9MY4bgVSx7A",
+   "title": "Can You Find The Odd Cat In 3 Seconds? #44",
+   "theme": "",
+   "objects": [
+    "star",
+    "house",
+    "clock",
+    "mushroom",
+    "cat"
+   ]
+  },
+  {
+   "ep": 45,
+   "date": "2026-12-20",
+   "slot": 11,
+   "seed": 45007,
+   "video_id": "Mjlxs3pONa0",
+   "title": "Find The Odd One Out: Umbrella Edition! Level 5 Is Hard #45",
+   "theme": "",
+   "objects": [
+    "umbrella",
+    "rocket",
+    "smiley",
+    "apple",
+    "fish"
+   ]
+  },
+  {
+   "ep": 46,
+   "date": "2026-12-20",
+   "slot": 20,
+   "seed": 46007,
+   "video_id": "t6nIrDdGYL4",
+   "title": "Find The Odd One Out! Are Your Eyes Sharp Enough? #46",
+   "theme": "",
+   "objects": [
+    "house",
+    "clock",
+    "mushroom",
+    "cat",
+    "cupcake"
+   ]
   }
  ]
 }

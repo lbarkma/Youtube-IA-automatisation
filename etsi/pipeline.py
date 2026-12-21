@@ -160,8 +160,29 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     work.mkdir(parents=True, exist_ok=True)
     log.info("=== %s === (%s)", question, "DRY-RUN" if dry_run else "réel")
 
+    film = str(cfg.get_path("video.short.engine", "3d")).lower() == "film"   # 14/12 Bryan : Shorts sur le moteur des longues
+    film_file = run_dir / "film_script.json"
+
     # 2. Script
-    if resume:
+    if film:
+        from .film_short import film_video_script, to_longue_script, write_film_short
+
+        if resume and film_file.exists():
+            script = VideoScript.model_validate_json((run_dir / "script.json").read_text(encoding="utf-8"))
+        else:
+            if dry_run:   # essai à blanc : le Short d'exemple « TOUTES les langues » (aucun appel à Claude)
+                fscript = json.loads(resolve("data/shorts-film/langues_1.json").read_text(encoding="utf-8"))
+                fscript["title"] = question
+                vote = "A : tu lui réponds en russe / B : tu fais semblant"
+                script = film_video_script(question, "Et si tu comprenais TOUTES les langues ? 🌍", ["et si", "pouvoir"], vote)
+            else:
+                fs = write_film_short(cfg, question)
+                write_json(run_dir / "film_claude.json", fs.model_dump())
+                fscript = to_longue_script(fs)
+                script = film_video_script(question, fs.short_title, fs.tags, fs.vote)
+            write_json(film_file, fscript)
+            write_json(run_dir / "script.json", script.model_dump())
+    elif resume:
         script = VideoScript.model_validate_json((run_dir / "script.json").read_text(encoding="utf-8"))
         if os.environ.get("ETSI_REVOIR_PLANS") and script.scenes and not dry_run:
             # mêmes narration et voix (déjà payées), plans réécrits pour montrer ce que dit la voix
@@ -176,20 +197,26 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
 
     # 3. Voix off
     voice = get_voice(cfg, dry_run)
-    shorts_only = bool(cfg.get_path("script.shorts_only", False)) or not script.scenes
+    shorts_only = bool(cfg.get_path("script.shorts_only", False)) or not script.scenes or film
     long_audio: list[AudioSegment] = ([] if shorts_only else
                                       narrate(voice, [s.narration for s in script.scenes], work / "audio", "long",
                                              cfg.get_path("voice.character_voices", {})))
-    short_audio: list[AudioSegment] = narrate(voice, [s.narration for s in script.short_scenes], work / "audio", "short",
+    short_audio: list[AudioSegment] = [] if film else narrate(voice, [s.narration for s in script.short_scenes], work / "audio", "short",
                                                  cfg.get_path("voice.character_voices", {}))
 
     # 4. Animation 2D par code (moteur etsi/anim) + mixage voix/musique
     long_res = None if shorts_only else render_animated(
         cfg, long_audio, [sc.shots for sc in script.scenes], [sc.keywords for sc in script.scenes],
         script.question, run_dir / "video_longue.mp4", work, vertical=False)
-    short_res = render_animated(cfg, short_audio, [sc.shots for sc in script.short_scenes],
-                                [sc.keywords for sc in script.short_scenes], script.question,
-                                run_dir / "short.mp4", work, vertical=True)
+    if film:   # voix + mise en scène auto + son + rendu 9:16 (etsi/film_short.py)
+        from .film_short import render_film_short
+
+        short_res = render_film_short(cfg, json.loads(film_file.read_text(encoding="utf-8")), run_dir / "short.mp4", work,
+                                      fps=int(cfg.get_path("video.short.fps", cfg.get_path("video.fps", 30))), dry_run=dry_run)
+    else:
+        short_res = render_animated(cfg, short_audio, [sc.shots for sc in script.short_scenes],
+                                    [sc.keywords for sc in script.short_scenes], script.question,
+                                    run_dir / "short.mp4", work, vertical=True)
     if prepare:
         write_json(resolve(output_root) / "latest.json", {"run_dir": str(run_dir)})
         log.info("Préparation terminée (script, voix, SPEC) : %s", run_dir)
@@ -203,7 +230,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     thumb = _make_thumbnail(cfg, script, run_dir, work) if long_res else None
     long_starts = long_res["scene_starts"] if long_res else []
     description = build_description(script, long_starts, lang)
-    short_desc = (f"{script.question}\n\n" +
+    short_desc = (f"{script.question}\n\n" + (f"{script.youtube_description}\n\n" if film else "") +
                   ("" if not long_res else
                    ("La version longue est sur la chaîne Ifstorm !\n\n" if lang == "fr" else "Long version on the channel!\n\n")) +
                   "#Shorts")
@@ -226,7 +253,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False, upload: bool = True, questi
     # 6 bis. Piste audio doublée (vidéo en anglais + piste française) et sous-titres .srt
     from .dub import dub_enabled, make_dub
 
-    if dub_enabled(cfg):
+    if dub_enabled(cfg) and not film:
         try:
             renders = {"short": (short_audio, short_res)}
             if long_res:

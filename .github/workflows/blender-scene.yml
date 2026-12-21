@@ -1,0 +1,143 @@
+name: Blender — scène faite main façon TOI (rendu en parallèle → montage TOI → son)
+
+# 21/12 : le temps de fabrication était le 5e écart avec TOI (≈ 10 s par image sur le conteneur, 4 cœurs :
+# 15 s de vidéo = 1 h de rendu). Ce workflow découpe les images en morceaux rendus sur plusieurs machines à la fois,
+# puis monte (scripts/blender/montage_toi.py : coupes, recadrages, inserts sur fond flou, vue téléphone) et mixe le son
+# synthétisé (scripts/blender/son_toi.py, 0 crédit) → NAME.mp4 dans la release rendus-3d.
+# Lancé en poussant .github/blender_scene.json :
+# {"name": "scene_15s", "dossier": "scripts/blender/exemples/scene_15s",
+#  "prep": ["python 1_decor.py", "python 2_persos.py"],       # lancés dans le dossier, sur chaque machine (décor, cartes)
+#  "rendus": {"A": [1, 120], "B": [1, 96]},                    # caméra → images à rendre (scène : python 3_scene.py <cam> <sortie>)
+#  "chunks": 12, "montage": "montage.json", "son": "son.json",
+#  "base": 50703843584}    # option : reprend les images de ce run ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
+# La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
+on:
+  workflow_dispatch:
+    inputs:
+      reprendre:
+        description: "id d'un run dont les images sont déjà rendues : refait seulement le montage et le son"
+        required: false
+        default: ""
+  push:
+    paths: [".github/blender_scene.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: blender-scene
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: ${{ !inputs.reprendre }}
+    runs-on: ubuntu-latest
+    outputs:
+      morceaux: ${{ steps.p.outputs.morceaux }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open('.github/blender_scene.json'))
+          plages = lambda v: [v] if isinstance(v[0], int) else v   # [a, b] ou [[a, b], [c, d]] (ne refaire que quelques plans)
+          tout = [(cam, f) for cam, v in c['rendus'].items() for a, b in plages(v) for f in range(a, b + 1)]
+          n = max(1, min(int(c.get('chunks', 20)), len(tout))); pas = -(-len(tout) // n)
+          m = []
+          for i in range(0, len(tout), pas):
+              part = tout[i:i + pas]; d = {}
+              for cam, f in part: d.setdefault(cam, []).append(f)
+              m.append(';'.join(f"{cam}:{','.join(map(str, fs))}" for cam, fs in d.items()))
+          print('morceaux=' + json.dumps(m))
+          PY
+
+  rendu:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        morceau: ${{ fromJson(needs.plan.outputs.morceaux) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender (bpy 5.3) + Playwright (dessin des cartes)
+        run: |
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 >/dev/null 2>&1 || true
+          pip install -q bpy==5.3.1 pillow numpy
+          npm install --no-save --silent playwright@1 && npx playwright install --with-deps chromium >/dev/null
+      - name: Assets Poly Haven
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          mkdir -p etsi/anim3d/ph && tar xzf /tmp/polyhaven-assets.tar.gz -C /tmp && rm /tmp/polyhaven-assets.tar.gz
+          [ -d /tmp/ph ] && cp -r /tmp/ph/. etsi/anim3d/ph/ || true
+      - name: Préparation + rendu ${{ matrix.morceau }}
+        run: |
+          D=$(python3 -c "import json; print(json.load(open('.github/blender_scene.json'))['dossier'])")
+          cd "$D"
+          python3 -c "import json; [print(x) for x in json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('prep', [])]" | while read -r cmd; do
+            echo "== $cmd"; eval "$cmd"
+          done
+          IFS=';' read -ra parts <<< "${{ matrix.morceau }}"
+          for p in "${parts[@]}"; do
+            cam="${p%%:*}"; fr="${p#*:}"
+            FR="$fr" python 3_scene.py "$cam" "$GITHUB_WORKSPACE/out/$cam" 2>&1 | grep -E "^IMG|Error|Traceback|line [0-9]+|ATTENTION" || true
+          done
+          cd "$GITHUB_WORKSPACE"; find out -name "f*.jpg" | wc -l; test "$(find out -name 'f*.jpg' | wc -l)" -gt 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images-${{ strategy.job-index }}
+          path: out
+          retention-days: 3
+
+  montage:
+    needs: rendu
+    if: ${{ always() && (needs.rendu.result == 'success' || inputs.reprendre) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Images d un rendu précédent (clé base : seuls les plans refaits sont rendus cette fois)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASE=$(python3 -c "import json; print(json.load(open('.github/blender_scene.json')).get('base', ''))")
+          [ -z "$BASE" ] && exit 0
+          gh run download "$BASE" -p 'images-*' -D /tmp/base -R "$GITHUB_REPOSITORY"
+          mkdir -p rendus && for d in /tmp/base/images-*; do cp -r "$d"/. rendus/; done; find rendus -name "f*.jpg" | wc -l
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: images-*
+          path: rendus
+          merge-multiple: true
+          run-id: ${{ inputs.reprendre || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Montage TOI + son, publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+          pip install -q pillow numpy
+          npm install --no-save --silent playwright@1 && npx playwright install --with-deps chromium >/dev/null
+          read NAME D MONT SON < <(python3 -c "import json; c = json.load(open('.github/blender_scene.json')); print(c['name'], c['dossier'], c['montage'], c.get('son', ''))")
+          python3 - <<PY
+          import json, os
+          c = json.load(open('.github/blender_scene.json'))
+          for cam, v in c['rendus'].items():
+              for a, b in ([v] if isinstance(v[0], int) else v):
+                  manque = [f for f in range(a, b + 1) if not os.path.exists(f'rendus/{cam}/f{f:03d}.jpg')]
+                  print(cam, a, b, b - a + 1 - len(manque), '/', b - a + 1, 'images'); assert not manque, f'{cam} : images manquantes {manque[:10]}'
+          PY
+          # inserts 2D (mains géantes, téléphone) décrits dans le dossier : inserts/<nom>.json → rendus/inserts/<nom>/
+          for j in "$D"/inserts/*.json; do [ -f "$j" ] && node scripts/blender/inserts_toi.js "$j" "rendus/inserts/$(basename "$j" .json)"; done
+          [ -n "$SON" ] && python3 scripts/blender/son_toi.py "$D/$SON" rendus/son.wav
+          python3 scripts/blender/montage_toi.py "$D/$MONT" "$NAME.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
+          gh release upload rendus-3d "$NAME.mp4" --clobber
