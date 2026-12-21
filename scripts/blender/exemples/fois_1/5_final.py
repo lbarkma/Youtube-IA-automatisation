@@ -61,7 +61,7 @@ def sous_titre(im, txt, dt):
         y += 118
 def choix(im, t):
     d = ImageDraw.Draw(im); tA, tB = w(19, 'A') - .05, w(19, 'B') - .05
-    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1010), (tB, 'B', 'Dire au revoir à Léa', '#3f8cff', 1160)):
+    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1010), (tB, 'B', 'Courir vers Léa', '#3f8cff', 1160)):
         if not t0 <= t < T[20]: continue
         k = min(1, (t - t0) / .16); k = k + .12 * math.sin(math.pi * k); ww, h = 880 * k, 122 * k; x0, y0 = 540 - ww / 2, y - h / 2
         d.rounded_rectangle([x0, y0 + 9, x0 + ww, y0 + h + 9], h / 2, fill='#2b2470'); d.rounded_rectangle([x0, y0, x0 + ww, y0 + h], h / 2, fill=col, outline='#2b2470', width=8)

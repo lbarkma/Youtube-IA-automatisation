@@ -115,7 +115,7 @@ if DEC == 'G':
     X.poser('lea_quai', [(0, '1')], haut=75, plages=[(0, T[1]), (R['g12'], D)], pulse=[(0, T[1]), (R['g12'], D)])
     for n, v, h in (('x_agent', '240', 75), ('x_filme', '3', 75), ('x_gamin', '12', 330), ('x_papa', '12', 85), ('x_cafe', '58', 75), ('x_bob', '4', 75), ('x_marche1', '2', 75), ('x_marche2', '7', 40), ('x_marche3', '31', 75)): X.poser(n, [(0, v)], haut=h, taille=.85, fois=False, plages=[(0, T[1]), (R['g1'], R['g2'])])
     TRAIN = (3.0, 17, 1.8); tel = lambda: None
-    VISE = {'lea': [[0, (3, -2, 1.4)], [R['g3'], (1.0, 0, 1.45)], [T[5] - .1, 'hero']], 'lea_quai': [[0, (-.6, 9, 1.5)], [R['g12'], (-2.5, 8.5, 1.5)], [R['g12'] + .7, TRAIN], [R['g13'], (-.3, 9, 1.5)], [w(19, 'dire'), (.1, 9.6, 1.5)]],
+    VISE = {'lea': [[0, (3, -2, 1.4)], [R['g3'], (1.0, 0, 1.45)], [T[5] - .1, 'hero']], 'lea_quai': [[0, (-.6, 9, 1.5)], [R['g12'], (-2.5, 8.5, 1.5)], [R['g12'] + .7, TRAIN], [R['g13'], (-.3, 9, 1.5)], [w(19, 'cours'), (.1, 9.6, 1.5)]],
             'hero': [[0, (1.2, 0, 1.6)], [R['g1'], 'lea'], [T[7], (.7, -.6, 1.1)], [R['g10'], (.25, -.4, 1.35)]],
             'x_agent': (-1, 20, 2), 'x_filme': (2.2, 2, 1.2), 'x_gamin': 'x_papa', 'x_papa': 'x_gamin', 'x_cafe': (.5, 3, 1.4), 'x_bob': 'x_cafe', 'x_marche1': 'marche', 'x_marche2': 'marche', 'x_marche3': 'marche', 'x_quai1': (-3, 18, 2), 'x_quai2': (3, 18, 2)}
 

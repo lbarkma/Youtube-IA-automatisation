@@ -165,7 +165,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu manges, tu ris, tu ne vois pas l'heure passer… Dix-sept heures cinquante ! Léa t'écrit : « T'es où ? » La gare est à dix minutes. Si tu restes, tu ne la reverras jamais. Tu te lèves d'un bond.",
+     "text": "Tu manges, tu ris… et tu oublies Léa. Dix-sept heures cinquante ! Elle t'écrit : « T'es où ? » La gare est à dix minutes. Si tu restes, tu ne la reverras jamais. Tu te lèves d'un bond.",
      "on": "hero",
      "show": "le téléphone du héros affiche 17:50 et le message de Léa : « T'es où ? »"
     },
@@ -177,13 +177,13 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Tu dis : « Je reviens ! » Mais son chiffre retombe. Cent. Dix. UN. Lui, il sait que tu ne reviendras pas. Comme d'habitude.",
+     "text": "[whispers] Tu dis : « Je reviens ! » Mais son chiffre retombe. Cent. Dix. UN. Il connaît l'avenir : si tu rejoins Léa, tes dimanches seront pour elle.",
      "on": "mamie",
      "show": "le compteur de Mamie, monté à 500 avec la promesse, dégringole"
     },
     {
      "who": "narr",
-     "text": "Deux promesses, une seule possible. A : tu te rassois avec Mamie, et son chiffre remonte. B : tu cours dire au revoir à Léa. Tu fais quoi ?",
+     "text": "Alors, tu choisis qui ? A : Mamie, tu restes, et son chiffre remonte. B : Léa, et tu cours à la gare.",
      "on": "hero"
     },
     {
