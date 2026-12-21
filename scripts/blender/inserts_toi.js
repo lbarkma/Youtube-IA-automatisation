@@ -5,9 +5,10 @@
 // ombre en aplat, sur un décor très flou.
 //
 // Usage : node scripts/blender/inserts_toi.js insert.json dossier_sortie   → PNG transparents 0001.png… (1920 × 1080)
-// insert.json = { "type": "touches" | "piece" | "telephone" | "toque" | "poignee", "fps": 24, "duree": 1.0, "manche": "#a0522d",
+// insert.json = { "type": "touches" | "piece" | "telephone" | "toque" | "poignee" | "planter", "fps": 24, "duree": 1.0, "manche": "#a0522d",
 //                 "bpm": 104,                                    // touches : les doigts tapent en rythme
 //                 "lache": 0.35, "chute": [x, y0, y1],           // piece : instant où la main s'ouvre, chute de la pièce (px)
+//                 "objet": "graine" | "argent", "lache": 0.4,     // planter : la main lâche l'objet dans le trou
 //                 "ecran": [x0, y0, x1, y1], "rec": true }       // telephone : rectangle de l'écran (laissé TRANSPARENT)
 // Le montage met ensuite : fond 3D flou, puis (telephone) la vidéo filmée dans le rectangle « ecran », puis ces PNG.
 const fs = require('fs');
@@ -146,6 +147,29 @@ window.dessine = (P, f) => {
       for (const a of [-2.7, -2.2, -0.95, -0.45]) { const r = 300 + 140 * k;
         g.beginPath(); g.moveTo(hx + Math.cos(a) * r * 0.8, yImpact + Math.sin(a) * r * 0.4); g.lineTo(hx + Math.cos(a) * r * 1.1, yImpact + Math.sin(a) * r * 0.55); g.stroke(); }
       g.restore(); } }
+  }
+  if (P.type === 'planter') {   // 21/12 la main géante lâche une graine (ou un billet) dans un trou de terre, la terre l'avale
+    const L = P.lache ?? 0.4, e = 1 - Math.pow(1 - Math.min(1, t / 0.2), 3), ouvre = Math.max(0, Math.min(1, (t - L) / 0.1)), cx = W * 0.5, yt = H * 0.80, u = Math.min(W, H) / 1080;
+    const bosse = (c, k) => { c.moveTo(-40, H + 40); c.lineTo(-40, yt + 60 * k); c.bezierCurveTo(W * 0.18, yt - 90 * k, W * 0.30, yt - 60 * k, cx, yt - 40 * k); c.bezierCurveTo(W * 0.70, yt - 70 * k, W * 0.86, yt - 80 * k, W + 40, yt + 70 * k); c.lineTo(W + 40, H + 40); c.closePath(); };
+    forme(g, c => bosse(c, 1), '#8a5432', 12); relief(g, c => bosse(c, 1), '#5a3220', 60);
+    const r0 = (n) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); };
+    for (let i = 0; i < 46; i++) { const x = r0(i) * W, y = yt + 50 + r0(i + 99) * (H - yt - 60), r = 10 + 22 * r0(i + 7);
+      forme(g, c => c.ellipse(x, y, r * 1.3, r, r0(i) * 3, 0, 7), i % 3 ? '#6e3f24' : '#a56a42', 0); forme(g, c => c.ellipse(x - r * 0.3, y - r * 0.35, r * 0.6, r * 0.35, 0, 0, 7), i % 3 ? '#8a5432' : '#c48a5c', 0); }
+    const tx = 230 * u, ty = 70 * u, tyc = yt + 46 * u;
+    forme(g, c => c.ellipse(cx, tyc, tx * 1.18, ty * 1.35, 0, 0, 7), '#a56a42', 10); forme(g, c => c.ellipse(cx, tyc, tx, ty, 0, 0, 7), '#341a10', 8);
+    const s = 1.75 * u, y0 = yt - 210 * u, hy = y0 - s * (170 + 195 * 0.56) - (1 - e) * 700 - Math.max(0, t - L - 0.12) * 900, tc = Math.max(0, t - L - 0.04), yo = y0 + (P.objet === 'argent' ? 30 : -14) * u - (1 - e) * 700 + 0.5 * 4200 * u * tc * tc;   // tenu : il arrive AVEC la main
+    const objet = () => { g.save(); g.beginPath(); g.rect(0, 0, W, tyc); g.ellipse(cx, tyc, tx, ty, 0, 0, Math.PI); g.clip(); g.translate(cx, yo); g.scale(u, u);
+      if (P.objet === 'argent') { g.rotate(Math.PI / 2 - 0.12 + Math.sin(tc * 14) * 0.25); forme(g, c => c.roundRect(-190, -88, 380, 176, 14), '#7fd08a', 11); g.lineWidth = 6; g.strokeStyle = '#2f8a4c'; g.strokeRect(-168, -66, 336, 132);
+        forme(g, c => c.arc(0, 0, 56, 0, 7), '#f7f3d6', 7); g.fillStyle = '#1f6a3a'; g.font = '900 58px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, 21); g.font = '900 36px sans-serif'; g.fillText('100', -118, 54); g.fillText('100', 118, -28); }
+      else { g.rotate(0.35 + tc * 9); forme(g, c => { c.moveTo(0, -86); c.quadraticCurveTo(58, -10, 40, 48); c.quadraticCurveTo(0, 92, -40, 48); c.quadraticCurveTo(-58, -10, 0, -86); c.closePath(); }, '#3a3348', 10);
+        for (const x of [-18, 2, 20]) pli(g, x * 0.4, -60, x * 1.3, 0, x * 0.8, 58, 7, '#f4efe2'); }
+      g.restore(); };
+    if (ouvre < 0.5) { objet(); }
+    grandeMain(g, cx + 14 * u, hy, Math.PI, s, { manche: P.manche, cote: 1, doigts: [0.85 - 0.8 * ouvre, 0.8 - 0.75 * ouvre, 0.6, 0.5], pouce: 1.15 - 0.5 * ouvre });
+    if (ouvre >= 0.5 && yo < tyc + 320 * u) objet();
+    forme(g, c => c.ellipse(cx, tyc, tx, ty, 0, 0.12, Math.PI - 0.12), null, 8);
+    const k = (yo - tyc) / (260 * u); if (k > 0 && k < 1.6) for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.12 + 0.76 * i / 8), R = (150 + 190 * Math.min(1, k)) * u;   // mottes qui sautent
+      forme(g, c => c.arc(cx + Math.cos(a) * R * 1.25, tyc + Math.sin(a) * R * 0.75 + 120 * k * k * u, (12 + 9 * r0(i)) * u * (1.4 - k * 0.7), 0, 7), '#8a5432', 6); }
   }
   if (P.type === 'poignee') {   // 21/12 la main se referme sur la poignée numérotée (plaque émaillée bleue au-dessus)
     const yb = H * 0.62, serre = Math.max(0, Math.min(1, (t - (P.serre ?? 0.25)) / 0.12)), arr = Math.min(1, t / 0.22), e = 1 - Math.pow(1 - arr, 3);

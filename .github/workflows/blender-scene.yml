@@ -9,6 +9,7 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 #  "prep": ["python 1_decor.py", "python 2_persos.py"],       # lancés dans le dossier, sur chaque machine (décor, cartes)
 #  "rendus": {"A": [1, 120], "B": [1, 96]},                    # caméra → images à rendre (scène : python 3_scene.py <cam> <sortie>)
 #  "chunks": 12, "montage": "montage.json", "son": "son.json",
+#  "montage_v": "montage_v.json",   # option : 2e montage, 9:16 (Shorts), à partir d'une autre caméra de la même scène → NAME_v.mp4
 #  "base": 50703843584}    # option : reprend les images de ce run (ou d'une liste de runs, du plus ancien au plus récent) ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
 # La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
 on:
@@ -26,7 +27,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: blender-scene
+  group: blender-scene-${{ github.ref_name }}   # deux scènes de deux branches peuvent se rendre en même temps
   cancel-in-progress: false
 
 jobs:
@@ -147,3 +148,6 @@ jobs:
           python3 scripts/blender/montage_toi.py "$D/$MONT" "$NAME.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
           gh release upload rendus-3d "$NAME.mp4" --clobber
+          # montage_v (option) : la même scène en 9:16 pour les Shorts → NAME_v.mp4
+          MV=$(python3 -c "import json; print(json.load(open('.github/blender_scene.json')).get('montage_v', ''))")
+          if [ -n "$MV" ]; then python3 scripts/blender/montage_toi.py "$D/$MV" "${NAME}_v.mp4"; gh release upload rendus-3d "${NAME}_v.mp4" --clobber; fi

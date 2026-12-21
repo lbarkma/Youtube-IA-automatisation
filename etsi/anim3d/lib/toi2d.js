@@ -317,6 +317,36 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   g.restore();
 }
 
+// ------------------------------------------------------------------ jambes souples (21/12, TOI « grand-mère »)
+// Deux os (cuisse, tibia) qui plient au genou, pantalon avec ourlet et plis, basket avec semelle, bande et lacets.
+// top, foot : hanche et cheville ; av : côté où part le genou (-1 | 1) ; kn : part visible du pli (1 de profil, ~0,5 de face)
+function jambeSouple(g, top, foot, av, kn, len, S, col, shoe, bande, dir, pitch) {
+  const L = len / 2, dx = foot[0] - top[0], dy = foot[1] - top[1], d = Math.hypot(dx, dy) || 1, h = Math.sqrt(Math.max(0, L * L - d * d / 4)) * kn;
+  let nx = dy / d, ny = -dx / d; if (nx * av < 0) { nx = -nx; ny = -ny; }
+  const mid = [(top[0] + foot[0]) / 2, (top[1] + foot[1]) / 2], knee = [mid[0] + nx * h, mid[1] + ny * h], ctl = [2 * knee[0] - mid[0], 2 * knee[1] - mid[1]];
+  // basket (derrière l'ourlet)
+  const sg = Math.sign(dir) || 1, f = S * (0.98 + 0.2 * Math.abs(dir));
+  g.save(); g.translate(foot[0], foot[1]); g.rotate(pitch * sg); g.scale(sg * f, S * 1.15); g.translate(0, -4);
+  const haut = c => { c.moveTo(-35, 24); c.lineTo(-34, -6); c.quadraticCurveTo(-32, -26, -6, -26); c.lineTo(16, -24); c.quadraticCurveTo(28, -4, 48, 0); c.quadraticCurveTo(68, 6, 66, 24); c.closePath(); };
+  shape(g, haut, shoe, LW * 0.8, 9);
+  stroke(g, [[-14, 18], [2, -4]], 8, bande); stroke(g, [[2, 18], [16, -2]], 8, bande);
+  for (const k of [0, 1]) stroke(g, [[22 + k * 10, -8 + k * 5], [30 + k * 10, -14 + k * 6]], 4, INK);
+  shape(g, c => rrect(c, -39, 15, 70, 32, 8), '#ffffff', LW * 0.7); stroke(g, [[-30, 25], [60, 25]], 3, '#c3c7dc');
+  g.restore();
+  const fin = [foot[0] - (foot[0] - ctl[0]) * 0.09, foot[1] - 20 * S];   // le pantalon s'arrête au-dessus de la basket
+  { const tx = fin[0] - ctl[0], ty = fin[1] - ctl[1], tl = Math.hypot(tx, ty) || 1; tube(g, [top, ctl, [fin[0] - tx / tl * 30 * S, fin[1] - ty / tl * 30 * S]], 64 * S, col); }   // le bout rond du tube reste caché dans l'ourlet
+  // direction du tibia au pied (pour l'ourlet) et plis
+  const ex = foot[0] - ctl[0], ey = foot[1] - ctl[1], el = Math.hypot(ex, ey) || 1, a = Math.atan2(ey, ex) - Math.PI / 2, pc = shadeCol(col, 0.55);
+  g.save(); g.translate(fin[0], fin[1]); g.rotate(a * 0.95);
+  shape(g, c => { c.moveTo(-34 * S, -34 * S); c.lineTo(34 * S, -34 * S); c.quadraticCurveTo(38 * S, -10, 40 * S, 8); c.quadraticCurveTo(0, 17, -40 * S, 8); c.quadraticCurveTo(-38 * S, -10, -34 * S, -34 * S); c.closePath(); }, col, 0, 9);
+  for (const k of [-1, 1]) quadStroke(g, [k * 34 * S, -40 * S], [k * 38 * S, -10], [k * 40 * S, 8], LW);
+  quadStroke(g, [-40 * S, 8], [0, 17], [40 * S, 8], LW);
+  quadStroke(g, [-36 * S, -4], [0, 5], [36 * S, -4], 3, pc);
+  quadStroke(g, [-26 * S, -30], [-8, -20], [12 * S, -26], 4, pc); g.restore();
+  const pk = Math.min(1, h / 26);   // plis au creux du genou : d'autant plus marqués qu'il est plié
+  g.save(); g.globalAlpha = 0.35 + 0.65 * pk; for (const k of [-1, 1]) quadStroke(g, [knee[0] - nx * 24 * S, knee[1] - ny * 24 * S + k * 9], [knee[0] - nx * 8, knee[1] - ny * 8 + k * 5], [knee[0] + nx * 6, knee[1] + ny * 6 + k * 13], 4, pc); g.restore();
+}
+
 export function drawTOI(g, o, x, P, opts) {
   const t = opts.t || 0, seed = opts.seed || 1, facing = opts.facing || 0;
   const sit = P.mode === 'sit', walk = P.mode === 'stroll' || P.mode === 'march';
@@ -327,13 +357,14 @@ export function drawTOI(g, o, x, P, opts) {
   const bob = walk ? -Math.abs(Math.sin((P.phase || 0) * Math.PI * 2)) * 10 : 0;
   // repères verticaux
   const legLen = (kid ? 200 : 290) * (sit ? 0 : 1);
-  const hip = sit ? sole - 205 : sole - 40 - legLen + bob;
+  const J = !sit && opts.legs ? opts.legs : null;   // 21/12 jambes souples : { plie 0..1, decal (hanches, px), ecart (pieds) } ; absent = ancien dessin
+  const hip = sit ? sole - 205 : sole - 40 - legLen + bob + (J ? (J.plie + (walk ? 0.12 : 0)) * 74 * S : 0);
   const torsoH = (kid ? 230 : 290);
   const shoulderY = hip - torsoH + breathe;
   const rxH = kid ? 118 : 122, ryH = kid ? 112 : 116;
   const headCol = opts.white ? WHITE_HEAD : (o.skin || '#f2caa8');
   const lean = (P.tilt || 0) * 1.8;
-  const cx = 300 + lean * 0.4;
+  const cx = 300 + lean * 0.4 + (J ? J.decal * S : 0);
   const hc = shoulderY - ryH * 0.92 + (P.headTilt || 0) * 0.6;
   const H = { cx: cx + lean * 0.6, rx: rxH, ry: ryH, facing };
   // 12/12 corps qui tourne vraiment (TOI : profil, 3/4) : bt -1..1 (1 = profil vers la droite de l'image), bend = penché en avant (degrés)
@@ -346,10 +377,20 @@ export function drawTOI(g, o, x, P, opts) {
   // ---- ombre portée douce au sol
   g.fillStyle = 'rgba(30,20,50,0.0)';
   // ---- cheveux derrière
-  hairBack(g, H, hc, o.hair || '#3a2416', x);
+  g.save(); if (J && bend) { g.translate(cx, hip); g.rotate(bs * bend); g.translate(-cx, -hip); }
+  hairBack(g, H, hc, o.hair || '#3a2416', x); g.restore();
   // ---- jambes
   const legCol = pants, shoe = o.boots && o.boots !== '#4a3426' ? o.boots : '#f4f4f8';
-  if (!sit) {
+  if (J) {
+    for (const s of [-bs, bs]) {
+      const an = ((P.phase || 0) + (s > 0 ? 0.5 : 0)) * Math.PI * 2, ph = walk ? Math.sin(an) : 0, sw = walk ? Math.max(0, Math.cos(an)) : 0;
+      const pas = ph * (22 + 66 * ba) * (ba > 0.3 ? bs : 1), loin = ba > 0.3 && s === -bs;
+      const ec = walk ? 1 - 0.6 * ba : J.ecart * (1 - 0.35 * ba);
+      const top = [cx + s * 44 * S * (1 - 0.6 * ba), hip - 10], foot = [300 + s * 46 * S * ec + (walk ? pas : 0), sole - 32 - sw * (16 + 20 * ba) - (loin && !walk ? 7 : 0)];
+      jambeSouple(g, top, foot, ba > 0.3 ? bs : s, 0.2 + 0.8 * ba, 316 * (kid ? 0.72 : 1), S, loin ? mul(legCol, 0.82) : legCol, loin ? mul(o.boots ? shoe : '#e6e9f5', 0.86) : (o.boots ? shoe : '#e6e9f5'), mul(jacket, loin ? 0.8 : 1),
+        ba > 0.3 ? bs * (0.4 + 0.6 * ba) : s * 0.3, walk ? -ph * 0.8 * Math.sqrt(sw) * ba : 0);
+    }
+  } else if (!sit) {
     for (const s of [-bs, bs]) {   // jambe lointaine d'abord ; de profil la marche se fait vers l'avant (pas de côté)
       const ph = walk ? Math.sin(((P.phase || 0) + (s > 0 ? 0.5 : 0)) * Math.PI * 2) : 0;
       const lx = s * 42 * S * (1 - 0.72 * ba), stride = ph * (26 + 44 * ba) * (ba > 0.3 ? bs : 1);
@@ -402,6 +443,9 @@ export function drawTOI(g, o, x, P, opts) {
   const drawArm = (a) => {
     tube(g, [a.pts[0], a.pts[1], a.pts[2]], 50 * S, a.far ? mul(sleeve, 0.85) : sleeve);
     const [hx, hy] = a.pts[2], s = a.side;
+    if (J) { const [q0, q1, q2] = a.pts, ux = q0[0] + q2[0] - 2 * q1[0], uy = q0[1] + q2[1] - 2 * q1[1], ul = Math.hypot(ux, uy);   // plis au creux du coude
+      if (ul > 40) { const m = [(q0[0] + 2 * q1[0] + q2[0]) / 4, (q0[1] + 2 * q1[1] + q2[1]) / 4], vx = ux / ul, vy = uy / ul, pc = shadeCol(sleeve, 0.5);
+        for (const k of [-1, 1]) quadStroke(g, [m[0] + vx * 22 - vy * k * 7, m[1] + vy * 22 + vx * k * 7], [m[0] + vx * 8 - vy * k * 6, m[1] + vy * 8 + vx * k * 6], [m[0] - vx * 4 - vy * k * 13, m[1] - vy * 4 + vx * k * 13], 4, pc); } }
     if (SOFT()) {   // 21/12 poignet de sweat côtelé d'où sort le gant (TOI)
       const dx = hx - a.pts[1][0], dy = hy - a.pts[1][1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, cc = mul(a.far ? mul(sleeve, 0.85) : sleeve, 0.9);
       const c0 = Math.min(62 * S, 0.75 * L), c1 = Math.min(34 * S, 0.45 * L);   // jamais au-delà du coude (avant-bras court, raccourci)
@@ -423,6 +467,14 @@ export function drawTOI(g, o, x, P, opts) {
   shape(g, torso, jacket, 0, 0);
   celShade(g, torso, mul(jacket, 0.78), -34, 0, jacket, 26);
   shape(g, torso, null);
+  if (J && !o.dress) {   // 21/12 bas du sweat côtelé et plis (taille, aisselles) : le tissu vit, ce n'est plus un aplat
+    const pc = shadeCol(jacket, 0.5), yb = hip - 18;
+    if (!x.topStyle && !x.cardigan) { g.save(); g.beginPath(); torso(g); g.clip();
+      quadStroke(g, [cx - bw - 12, yb], [cx, yb + 15], [cx + bw + 12, yb], 5, pc);
+      for (let i = -5; i <= 5; i++) { const xx = cx + i * bw * 0.18, k = 14 * (1 - (i / 6) * (i / 6)); stroke(g, [[xx, yb + 4 + k * 0.5], [xx, yb + 24 + k * 0.5]], 3, pc); } g.restore(); }
+    for (const k of [-1, 1]) { quadStroke(g, [cx + k * (bw + 2), hip - 40], [cx + k * (bw - 18), hip - 34], [cx + k * (bw - 40), hip - 46], 4, pc);
+      quadStroke(g, [cx + k * (tw - 8), shoulderY + 92], [cx + k * (tw - 22), shoulderY + 100], [cx + k * (tw - 34), shoulderY + 92], 4, pc); }
+  }
   g.save(); if (ba > 0.02) { g.translate(cx + bs * ba * 34, 0); g.scale(1 - 0.55 * ba, 1); g.translate(-cx, 0); }   // détails du devant (col, cordons, poche) qui glissent vers l'avant quand le corps tourne
   if (BACK) {   // capuche dans le dos
     if (!o.dress && !x.tie) { shape(g, c => { c.moveTo(cx - 58 * S, shoulderY + 4); c.quadraticCurveTo(cx, shoulderY - 18, cx + 58 * S, shoulderY + 4); c.quadraticCurveTo(cx + 50 * S, shoulderY + 92, cx, shoulderY + 104); c.quadraticCurveTo(cx - 50 * S, shoulderY + 92, cx - 58 * S, shoulderY + 4); c.closePath(); }, mul(jacket, 0.86), 6);

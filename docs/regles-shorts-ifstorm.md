@@ -88,3 +88,8 @@ Chiffres Studio au 13/12 14h30 (vues, « ont continué de regarder », part moye
 - Jamais deux fois le même pouvoir.
 - Humour et gêne d'abord. Le danger seulement s'il est lié au pouvoir dès la 1re seconde (comme le QI infini).
 - 35-45 s, pas de partie 2 tant qu'une partie 1 n'a pas dépassé 20 k.
+
+## Décors des Shorts Blender (21/12)
+
+Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §20).
+Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet choc entre en entier dans l'image.
