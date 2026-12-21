@@ -642,7 +642,7 @@ LEA_H = H_(lea, LEA); HERO_H = H_(hero, HERO)
 a = s0; b = min(e0, s0 + 0.9)
 close(lea, LEA, L2H, 0.0, b, yaw=-35, dist=1.15, up=0.28)
 close(hero, HERO, H2L, b, b + 0.7, yaw=35, dist=0.95, up=0.12)
-shot(b + 0.7, b + 1.7, (1.15, -3.9, 1.75), (1.12, -3.8, 1.74), (-0.3, 3.0, 1.45), lens=24, fstop=6)
+shot(b + 0.7, b + 1.7, (1.55, -3.6, 1.75), (1.52, -3.5, 1.74), (0.2, 3.0, 1.45), lens=24, fstop=6)
 _ax = Vector((HERO[0] - LEA[0], HERO[1] - LEA[1])).normalized(); _pp = Vector((-_ax.y, _ax.x))
 if _pp.x < 0:
     _pp = -_pp
@@ -653,7 +653,12 @@ def two(t0, t1, z_look=1.2, dist=2.1):
     return shot(t0, t1, (c0.x, c0.y, 1.5), (c1.x, c1.y, 1.48), (MID.x, MID.y, z_look), lens=19, fstop=5)
 two(b + 1.7, e0)
 # L1 « Léa, ta crush… trois pour cent. »
-if T[2][0] - (t3 + 0.45) >= 0.45:
+t_bal = wt(1, 'bal', (e0 + t3) / 2)
+if t3 - t_bal > 0.5 and t_bal - e0 > 0.8:       # « …au bal de Noël » : l'affiche du bal, puis Léa et ses 3 %
+    close(lea, LEA, L2H, e0, t_bal - 0.1, yaw=-32, dist=1.3, up=0.25, lens=30)
+    shot(t_bal - 0.1, t3 - 0.05, (-0.2, -9.55, 2.2), (-0.32, -9.6, 2.22), (-1.86, -9.6, 2.3), lens=30, fstop=4)
+    close(lea, LEA, L2H, t3 - 0.05, T[2][0], yaw=-24, dist=1.15, up=0.3, lens=30)
+elif T[2][0] - (t3 + 0.45) >= 0.45:
     close(lea, LEA, L2H, e0, t3 + 0.45, yaw=-32, dist=1.3, up=0.25, lens=30)
     close(hero, HERO, H2L, t3 + 0.45, T[2][0], yaw=35, dist=1.0, up=0.1)
 else:      # « trois pour cent » finit la réplique : on reste sur Léa (pas de plan éclair)
@@ -680,10 +685,12 @@ shot(t_dem - 0.1, t_g0, (_c0.x, _c0.y, 1.45), (_c1.x, _c1.y, 1.42), (MID2.x, MID
 # L5 tu l'offres à Léa ; « Vingt ! » Léa ; « Cinquante ! » Théo derrière qui encaisse ; « QUATRE-VINGT-DIX ! » Léa
 two(t_g0, t_vingt, z_look=1.05, dist=2.3)
 close(lea, LEA, L2H, t_vingt, t50, yaw=-30, dist=1.35, up=0.3)
-close(theo, THEO_B, T2B, t50, t90, yaw=-22, dist=1.35, up=0.28)
+close(lea, LEA, L2H, t50, t90, yaw=-18, dist=1.2, up=0.3)
 close(lea, LEA, L2H, t90, T[6][0], yaw=-36, dist=1.2, up=0.3, push=0.1)
 # L6 Léa « C'est pour moi ? » : plan moyen, la boîte contre elle
-close(lea, LEA, L2H, T[6][0], T[7][0], yaw=-32, dist=1.75, up=-0.05, push=0.1)
+t_mig = wt(6, 'mignon', T[6][0] + 1.0)
+close(lea, LEA, L2H, T[6][0], t_mig - 0.25, yaw=-32, dist=1.75, up=-0.05, push=0.1)
+close(theo, THEO_B, T2B, t_mig - 0.25, T[7][0], yaw=-22, dist=1.35, up=0.28)            # Théo, derrière, qui encaisse
 # L7 le bal ; « Cent pour cent ! »
 two(T[7][0], t100)
 close(lea, LEA, L2H, t100, T[8][0], yaw=-30, dist=1.3, up=0.3)
@@ -705,7 +712,7 @@ close(theo, THEO_B, TH2H, tmid - 0.1, T[11][0], yaw=-8, dist=1.15, up=0.1)
 H2B = face_to(*HERO, *THEO_B)
 close(hero, HERO, H2B, T[11][0], t_par + 0.7, yaw=30, dist=1.4, up=0.0)
 _d = Vector((THEO_B[0] - HERO[0], THEO_B[1] - HERO[1])).normalized(); _sd = Vector((-_d.y, _d.x))
-_oc = Vector(HERO) - _d * 1.2 + _sd * 0.6
+_oc = Vector(HERO) - _d * 1.2 + _sd * 0.85
 shot(t_par + 0.7, t_c11 - 0.05, (_oc.x, _oc.y, 1.55), (_oc.x + _d.x * 0.25, _oc.y + _d.y * 0.25, 1.53),
      (THEO_B[0], THEO_B[1], 1.4), lens=32, fstop=2.8)                                     # par-dessus ton épaule : Théo et son chiffre
 close(theo, THEO_B, TH2H, t_c11 - 0.05, T[12][0], yaw=-12, dist=1.3, up=0.3)

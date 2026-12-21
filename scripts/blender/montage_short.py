@@ -51,10 +51,21 @@ def draw_choice(d, text, y, col, t_in, t):
     if t_in is None or t < t_in:
         return
     k = min(1.0, (t - t_in) / 0.2)
-    w = d.textlength(text, font=F2) + 80
-    x0 = (W - w) / 2
-    d.rounded_rectangle([x0, y, x0 + w, y + 110], radius=40, fill=col + (int(240 * k),), outline=(12, 8, 30, 255), width=8)
-    d.text((x0 + 40, y + 18), text, font=F2, fill=(255, 255, 255, int(255 * k)), stroke_width=4, stroke_fill=(12, 8, 30))
+    lines = [text]
+    if d.textlength(text, font=F2) + 80 > W - 60:       # trop long pour l'écran : sur deux lignes
+        ws = text.split(); best = None
+        for i in range(2, len(ws)):
+            a, b = ' '.join(ws[:i]), ' '.join(ws[i:])
+            m = max(d.textlength(a, font=F2), d.textlength(b, font=F2))
+            if best is None or m < best[0]:
+                best = (m, [a, b])
+        lines = best[1]
+    w = max(d.textlength(l, font=F2) for l in lines) + 80
+    x0 = (W - w) / 2; hh = 110 + 78 * (len(lines) - 1)
+    d.rounded_rectangle([x0, y, x0 + w, y + hh], radius=40, fill=col + (int(240 * k),), outline=(12, 8, 30, 255), width=8)
+    for j, l in enumerate(lines):
+        d.text((x0 + 40, y + 18 + 78 * j), l, font=F2, fill=(255, 255, 255, int(255 * k)), stroke_width=4, stroke_fill=(12, 8, 30))
+    return hh
 
 names = sorted((f for f in os.listdir(frames) if f.endswith('.jpg')), key=lambda f: int(f[:-4]))
 tmp = tempfile.mkdtemp()
@@ -65,8 +76,8 @@ for i, f in enumerate(names):
     cur = [c for c in caps if c['s'] - 0.02 <= t < c['e'] + 0.08]
     if cur:
         draw_caption(d, cur[-1]['w'], int(H * 0.80))   # sous les visages des gros plans
-    draw_choice(d, optA, int(H * 0.12), (220, 70, 60), tA, t)
-    draw_choice(d, optB, int(H * 0.12) + 140, (50, 110, 220), tB, t)
+    ha = draw_choice(d, optA, int(H * 0.12), (220, 70, 60), tA, t) or 110
+    draw_choice(d, optB, int(H * 0.12) + ha + 30, (50, 110, 220), tB, t)
     im.alpha_composite(ov)
     im.convert('RGB').save(os.path.join(tmp, f'{i + 1:05d}.jpg'), quality=93)
 cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(tmp, '%05d.jpg')]
