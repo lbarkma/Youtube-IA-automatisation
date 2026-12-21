@@ -172,12 +172,12 @@
   {
    "src": "rendus/A",
    "de": 45.2083,
-   "duree": 1.4167
+   "duree": 1.25
   },
   {
    "src": "rendus/A",
-   "de": 46.625,
-   "duree": 3.0417,
+   "de": 46.4583,
+   "duree": 3.2083,
    "secousse": [
     0.0,
     0.25,

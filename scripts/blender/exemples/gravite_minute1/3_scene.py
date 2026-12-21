@@ -319,8 +319,8 @@ for k, (pc, look) in enumerate([((1.4, -8.2, 1.3), (0.6, -6.3, 1.7)), ((0.6, -4.
     S(a, b, pc, pc, l0, l1, lens=30, fstop=4)                                                                          # 25-28
 # -- réplique 14 : la glace retombe pile sur la casquette de Gérard
 DC2 = Vector((1.5, -2.6, -0.25))
-S(T[14], CHUTE + 0.15, tuple(Vector(pos(glace, T[14])) + DC2), tuple(GC + DC2), pos(glace, T[14]), CASQUETTE, lens=35, fstop=8, lineaire=True)   # 29 elle tombe…
-S(CHUTE + 0.15, E[14] + 0.35, (-0.6, 0.6, 1.75), (-0.65, 0.65, 1.75), (GERARD[0], GERARD[1], 1.75), lens=30, fstop=4, focus=ge)          # 30 … sur la casquette
+S(T[14], CHUTE, tuple(Vector(pos(glace, T[14])) + DC2), tuple(GC + DC2), pos(glace, T[14]), CASQUETTE, lens=35, fstop=8, lineaire=True)   # coupe pile à l'impact (caméra et glace arrivent ensemble)   # 29 elle tombe…
+S(CHUTE, E[14] + 0.35, (-0.6, 0.6, 1.75), (-0.65, 0.65, 1.75), (GERARD[0], GERARD[1], 1.75), lens=30, fstop=4, focus=ge)          # 30 … sur la casquette
 # -- réplique 15 : « Objet non attaché. Quinze euros. »
 S(T[15], E[15] + 0.3, (-1.0, 0.2, 1.45), (-1.05, 0.3, 1.45), (GERARD[0], GERARD[1], 1.45), lens=32, fstop=2.8, focus=ge)  # 31
 # -- réplique 16 : Lila « Elle était attachée à MOI ! »
