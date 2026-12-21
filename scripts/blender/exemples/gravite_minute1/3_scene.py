@@ -341,7 +341,7 @@ S(T[21] + 2.1, E[21] + 0.35, (ox + 1.9, oy - 1.9, 1.5), (ox + 1.8, oy - 1.8, 1.5
 # -- réplique 22 : la radio annonce la tempête du siècle
 S(T[22], T[22] + 1.4, (ox + 2.0, oy - 1.9, 1.15), (ox + 2.05, oy - 1.9, 1.12), (ox + 2.6, oy - 1.9, 1.05), lens=40, fstop=2.0)   # 41 la radio
 S(T[22] + 1.4, T[22] + 2.5, (ox + 0.6, oy + 0.5, 1.4), (ox + 0.6, oy + 0.5, 1.4), (ox - 0.15, oy + 1.55, 1.5), lens=55, fstop=2.0, focus=papa)   # 42 Papa
-S(T[22] + 2.5, D, (ox - 0.2, oy - 1.0, 1.0), (ox - 0.3, oy - 0.9, 1.0), (ox - 1.0, oy - 0.3, 1.05), lens=50, fstop=2.0, focus=hcu)   # 43 toi
+S(T[22] + 2.5, D, (ox - 0.2, oy - 1.0, 1.0), (ox - 0.3, oy - 0.9, 1.0), (ox - 1.0, oy - 0.3, 1.1), lens=32, fstop=2.0, focus=hcu)   # 43 toi (tête entière + épaules, pas un œil plein cadre)
 # RÈGLE cartes de face (cartes_toi.BIAIS_MAX) : les cartes fixes accrochées tournent autour de leur MAIN (pivot), pas du milieu
 for n, cote, y in VOIS:
     mir = cote < 0
