@@ -1,0 +1,4 @@
+{"duree": 15.0, "bpm": 104, "musique": {"type": "piano_joyeux", "debut": 0.8, "fin": 10.6, "volume": 0.85},
+ "ambiance": {"type": "gare", "volume": 0.45},
+ "bruits": [[0.15, "carillon", 0.3], [0.0, "pas_suite", 0.3, 3.6, -0.4], [3.3, "ouah", 0.28, 1.4], [4.5, "bip_rec", 0.45, null, 0.2],
+            [5.97, "pop", 0.35], [7.75, "piece", 0.75], [10.65, "ouah", 0.35, 1.2], [10.75, "applaudissements", 0.8, 4.25]]}

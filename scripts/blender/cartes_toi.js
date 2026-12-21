@@ -159,9 +159,11 @@ async function main() {
       bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
     return cv.toDataURL('image/png');
   };` });
+  const seules = process.env.IMAGES ? new Set(process.env.IMAGES.split(',').map(Number)) : null;
   for (const P of cfg.persos) {
     const dir = path.join(out, P.nom); fs.mkdirSync(dir, { recursive: true });
     for (let f = 0; f < n; f++) {
+      if (seules && !seules.has(f + 1)) continue;   // IMAGES=50,51,… : une machine de rendu ne dessine que SES images
       const d = await p.evaluate(([P, f, fps]) => window.render(P, f, fps), [P, f, fps]);
       fs.writeFileSync(path.join(dir, String(f + 1).padStart(4, '0') + '.png'), Buffer.from(d.split(',')[1], 'base64'));
       const bord = await p.evaluate(() => { const c = document.getElementById('c'), g = c.getContext('2d'), w = c.width, h = c.height;
@@ -169,7 +171,7 @@ async function main() {
         return a(0, 0, 2, h) || a(w - 2, 0, 2, h) || a(0, 0, w, 2); });
       if (bord) console.warn(`ATTENTION ${P.nom} image ${f + 1} : le dessin touche le bord de la carte (augmenter "marge")`);
     }
-    console.log(P.nom, n, 'images');
+    console.log(P.nom, seules ? [...seules].filter(f => f <= n).length : n, 'images');
   }
   await b.close();
 }

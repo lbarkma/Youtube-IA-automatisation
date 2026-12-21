@@ -5,7 +5,7 @@ Relevé TOI : il y a toujours du son. La musique suit la scène (ici, le piano q
 
     python son_toi.py cues.json sortie.wav
     cues.json = {"duree": 15, "bpm": 104,
-                 "musique": {"type": "piano_joyeux", "debut": 0, "volume": 0.8},
+                 "musique": {"type": "piano_joyeux", "debut": 0, "fin": 10.6, "volume": 0.8},   # fin = accord final
                  "ambiance": {"type": "gare", "volume": 0.35},
                  "bruits": [[2.1, "applaudissements", 0.7, 3.0], [6.4, "piece", 0.8], [3.2, "bip_rec", 0.6], [0.0, "pas", 0.4, 2.0],
                             [4.8, "whoosh", 0.3]]}
@@ -199,15 +199,25 @@ def mixer(cues):
     D = cues['duree']; buf = np.zeros((int(D * SR), 2))
     m = cues.get('musique')
     if m:
-        mus = piano_joyeux(D - m.get('debut', 0) + 0.1, cues.get('bpm', 104))
-        _place(buf, mus, m.get('debut', 0), m.get('volume', 0.8))
+        d0 = m.get('debut', 0); fin = m.get('fin')   # fin : le pianiste s'arrête sur un grand accord final (do majeur)
+        mus = piano_joyeux((fin if fin else D) - d0 + 0.1, cues.get('bpm', 104))
+        if fin:
+            g = int(0.12 * SR); mus[-g:] *= np.linspace(1, 0, g)[:, None]
+            acc = np.zeros((int(3.5 * SR), 2))
+            for k, mm in enumerate([36, 48, 55, 60, 64, 67, 72]):
+                _place(acc, note_piano(mm, 0.9, 3.4), 0.012 * k, 0.5, -0.3 + 0.1 * k)
+            _place(buf, acc, fin, m.get('volume', 0.8))
+        _place(buf, mus, d0, m.get('volume', 0.8))
     a = cues.get('ambiance')
     if a:
         _place(buf, ambiance_gare(D), 0, a.get('volume', 0.35))
     for c in cues.get('bruits', []):
         t0, nom, vol = c[0], c[1], c[2]; d = c[3] if len(c) > 3 else None
         pan = c[4] if len(c) > 4 else 0.0
-        _place(buf, bruit(nom, d), t0, vol, pan)
+        b = np.array(bruit(nom, d), dtype=float); e = min(len(b) // 4, int(0.004 * SR))   # RÈGLE : tout bruitage entre et sort
+        if e > 1:                                                                            # en 4 ms (sinon clic)
+            r = np.linspace(0, 1, e); b[:e] = (b[:e].T * r).T; b[-e:] = (b[-e:].T * r[::-1]).T
+        _place(buf, b, t0, vol, pan)
     buf = reverb_hall(buf, cues.get('reverb', 0.2))
     f = int(0.4 * SR); buf[-f:] *= np.linspace(1, 0, f)[:, None]
     buf /= np.abs(buf).max() / 0.89 + 1e-9
