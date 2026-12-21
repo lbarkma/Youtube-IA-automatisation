@@ -86,10 +86,10 @@
   {
    "set": "station_real",
    "cast": {
-    "hero": "hall",
-    "theo": "hall_b",
-    "lea": "hall_c",
-    "mamie": "phone"
+    "hero": "a",
+    "theo": "b",
+    "lea": "c",
+    "mamie": "d"
    },
    "lines": [
     {
@@ -133,9 +133,9 @@
    ]
   },
   {
-   "set": "house_real",
+   "set": "kitchen_real",
    "cast": {
-    "hero": "door",
+    "hero": "a",
     "mamie": "table"
    },
    "lines": [
@@ -143,7 +143,7 @@
      "who": "hero",
      "text": "[panicked] Mamie ! T'es malade ?!",
      "to": "mamie",
-     "show": "le héros arrive essoufflé devant la maison de Mamie ; le gâteau est sur la table de la terrasse"
+     "show": "le héros arrive essoufflé chez Mamie (sa maison à elle) ; le gâteau est sur la table"
     },
     {
      "who": "mamie",
