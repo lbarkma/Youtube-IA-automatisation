@@ -1,6 +1,19 @@
 # 14/12 Bryan : les Shorts reprennent des CONCEPTS de vidéos longues qui ont déjà marché chez TOI / MrCoolBoy & co
 # (relevé data/veille-longues, vues au 14/12). On reprend le concept, jamais le texte. Une question par ligne,
 # la première pas encore traitée (history.json) est prise. Les lignes # sont ignorées.
+# 21/12 Bryan : « refaire souvent les mêmes stats que le Short NOTE » (56,7 k vues, +177 abonnés, 89 % regardé).
+# FORMULE : un CHIFFRE au-dessus de chaque tête qui change en direct + ta crush, ton meilleur ami, un adulte
+# + un retournement où un proche paie le prix + fin = dilemme entre deux personnes. Ces idées passent en premier.
+Et si tu voyais combien de FOIS chacun a pensé à toi aujourd'hui ?
+Et si tu voyais en POURCENTAGE combien chacun t'aime vraiment ?
+Et si tu voyais la note de CONFIANCE que tes amis te donnent ?
+Et si tu voyais le nombre de MENSONGES que chacun t'a dits ?
+Et si tu voyais le niveau de JALOUSIE de chacun envers toi ?
+Et si tu voyais ta PLACE dans le classement de cœur de chacun ?
+Et si tu voyais combien de JOURS va durer chaque couple ?
+Et si tu voyais les CHANCES que chacun te dise oui ?
+Et si tu voyais le nombre de SECRETS que ton meilleur ami te cache ?
+Et si tu voyais combien chacun est prêt à PAYER pour rester ton ami ?
 Et si tu pouvais choisir ta VITESSE chaque matin ?
 Et si tu pouvais voir le plus gros SECRET de chaque personne ?
 Et si ta crush ressentait TOUT ce que tu ressens ?

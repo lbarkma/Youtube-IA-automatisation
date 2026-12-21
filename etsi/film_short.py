@@ -9,6 +9,8 @@ etsi.anim3d.longue_auto (format "short") → voix ElevenLabs + mise en scène au
 
 from __future__ import annotations
 
+import re
+
 import json
 import os
 from pathlib import Path
@@ -105,6 +107,8 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
 1. Une idée en une phrase, sur « toi » : un pouvoir rêvé, compréhensible sans contexte. Le pouvoir est de préférence un
    CHIFFRE ou un MOT visible au-dessus des personnes (note /10, jauge, compteur, mot) qui CHANGE EN DIRECT (2 → 7, 10 → 0)
    au fil des répliques (label_text mis à jour sur le même perso) : il se lit sans le son, sur tout le monde.
+   Pour un chiffre, label_text = la VALEUR SEULE (« 2/10 », « 75 % », « 3 ») : le moteur l'affiche en grand panneau
+   coloré au-dessus de la tête, fait défiler le chiffre quand il change (10/10 → 0/10) et note aussi toute la foule.
 2. 1re réplique (17/12, stats Studio) = la QUESTION du concept dite par le narrateur (who = narr, on = hero) :
    « Et si tu … ? » en 12 mots max, mot clé en MAJUSCULES, et l'étiquette (label_role + label_text) du pouvoir sur un
    AUTRE perso visible dès cette 1re image. Nos 5 Shorts à 10-32 k vues ouvraient tous ainsi (75-78 % « ont continué ») ;
@@ -156,7 +160,7 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
               "chaque perso a une raison crédible d'agir ; 30-40 s.")
     fs = ask_structured(cfg, SYSTEM, prompt, FilmShort)
     for _ in range(2):   # 14-15/12 : tout ce que dit la voix doit être à l'image, sinon le script est réécrit
-        bad = unseen_lines(fs) + invalid_lines(fs) + power_vote(fs)
+        bad = unseen_lines(fs) + invalid_lines(fs) + power_vote(fs) + static_score(fs)
         if not bad:
             bad = review_visible(cfg, fs)
         if not bad:
@@ -193,6 +197,19 @@ def _force_question_hook(fs: FilmShort) -> None:
 
 POWER_VOTE = ("pouvoir", "garder", "garde ", "rien du tout", "rien lire", "ne rien", "toute ta vie", "petite chance",
               "grosse chance", "jamais mentir", "perdre ton", "rester normal", "redevenir")
+
+
+def static_score(fs: FilmShort) -> list[str]:
+    """21/12 (« la NOTE ») : un pouvoir chiffré doit CHANGER en direct sur au moins une personne (Théo 10 → 0)."""
+    vals: dict[str, set[str]] = {}
+    for sc in fs.scenes:
+        for ln in sc.lines:
+            if ln.label_role and SCORE_RE.match(ln.label_text or ""):
+                vals.setdefault(ln.label_role, set()).add(ln.label_text.strip())
+    if vals and max(len(v) for v in vals.values()) < 2:
+        return ["le chiffre au-dessus des têtes ne change jamais : fais-le monter ou chuter en direct sur un proche "
+                "(même label_role, nouvelle valeur) au moment du retournement (règle 1 et 6)"]
+    return []
 
 
 def power_vote(fs: FilmShort) -> list[str]:
@@ -318,10 +335,30 @@ def to_longue_script(fs: FilmShort) -> dict:
                 cast[d["who"]] = next((p for p in ("a", "b", "c", "d") if p not in cast.values()), "a")
         scenes.append({"set": sc.set, "cast": cast, "lines": lines})
     _label_from_first_image(scenes)
+    crowd = crowd_scores(scenes)
     return {"format": "short", "title": fs.question,
-            "spec": {"real": True, "exposure": 1.1, "extras_badges": False, "skin": "beige",
+            "spec": {"real": True, "exposure": 1.1, "extras_badges": crowd or False, **({"badge_icon": "score"} if crowd else {}), "skin": "beige",
                      "grade": {"tintH": [0.035, 0.015, -0.03], "sat": [1.0, 1.12, 1.04]}, "roles": roles},
             "voices": voices, "scenes": scenes}
+
+
+SCORE_RE = re.compile(r"^\s*[+-]?\d+(?:[.,]\d+)?\s*(/\s*(\d+)|%)?\s*$")
+
+
+def crowd_scores(scenes: list[dict]) -> list[str]:
+    """21/12 (« la NOTE », 56 k vues) : quand le pouvoir est un CHIFFRE au-dessus des têtes, toute la foule en porte un
+    (le couloir entier noté) : le pouvoir se lit sur tout le monde dès le plan large. Renvoie les valeurs des figurants."""
+    for sc in scenes:
+        for d in sc["lines"]:
+            m = SCORE_RE.match(str((d.get("label") or {}).get("text", "")))
+            if m:
+                if m.group(2):
+                    n = int(m.group(2))
+                    return [f"{max(0, min(n, round(n * f)))}/{n}" for f in (0.4, 0.7, 0.2, 0.8, 0.5, 0.3, 0.6, 0.9)]
+                if m.group(1) and "%" in m.group(1):
+                    return [f"{v} %" for v in (35, 72, 18, 84, 51, 27, 63, 91)]
+                return [str(v) for v in (4, 7, 2, 8, 5, 3, 6, 9)]
+    return []
 
 
 def _label_from_first_image(scenes: list[dict]) -> None:
