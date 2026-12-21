@@ -410,7 +410,16 @@ t_back = max(t_h2 + 0.9, wt(5, 'quatre', T[5][1] - 0.8) + 0.3)
 place(hero, F(t_back) - 1, *GIVE, H2L)
 walk(hero, t_back, t_back + 0.5, GIVE, HERO, steps_per_s=1.8)
 place(hero, F(t_back + 0.55), *HERO, H2L); pose(hero, F(t_back + 0.55), 'stand')
-gift_at(F(END), lea, LEA, L2H)
+# --- L9 « Léa file en classe, toute contente » : elle part au bout du couloir avec le cadeau (avant que Théo parle)
+LEA_GO = (-1.15, 5.3)
+t_lg = T[9][0] + 0.15
+gift_at(F(t_lg) - 1, lea, LEA, L2H)
+place(lea, F(t_lg) - 1, *LEA, L2H)
+carry_walk(lea, t_lg + 0.1, t_lg + 0.1 + 6.4 / 1.25, LEA, LEA_GO, steps_per_s=2.0)
+LG_TH = face_to(*LEA_GO, -XW, 6.6)
+t_la = t_lg + 0.1 + 6.4 / 1.25
+place(lea, F(t_la) + 2, *LEA_GO, LG_TH); gift_at(F(t_la) + 2, lea, LEA_GO, LG_TH)
+gift_at(F(END), lea, LEA_GO, LG_TH)
 for fc in _fcurves(gift):
     for kp in fc.keyframe_points:
         kp.interpolation = 'LINEAR'
@@ -462,9 +471,9 @@ fx_tl(hero, [(0, 'none'), (T[3][0] + 0.6, 'sweat'), (T[4][0], 'none'), (T[9][0] 
 
 expr(lea, [(0, 'neutral'), (T[1][0] + 0.3, 'happy'), (T[1][0] + 1.6, 'neutral'), (t_h2, 'wide'), (t_vingt, 'happy')] +
      brows_tl(T[6][0], T[6][1], 'happy', 'talkup')[1:] + [(T[7][0], 'wide'), (T[7][1] - 0.4, 'happy')] +
-     brows_tl(T[8][0], T[8][1], 'happy', 'talkup')[1:] + [(T[9][0], 'happy'), (T[11][0], 'worried'), (T[12][0], 'happy')])
+     brows_tl(T[8][0], T[8][1], 'happy', 'talkup')[1:] + [(T[9][0], 'happy')])
 mouth_tl(lea, [(0, 'smile'), (t_h2, 'o'), (t_vingt, 'smile')] + talking(T[6][0], T[6][1], 'talk', 'smile') +
-         [(T[7][0], 'o'), (T[7][1] - 0.4, 'grin')] + talking(T[8][0], T[8][1], 'talk', 'grin') + [(T[11][0], 'flat'), (T[12][0], 'smile')])
+         [(T[7][0], 'o'), (T[7][1] - 0.4, 'grin')] + talking(T[8][0], T[8][1], 'talk', 'grin'))
 
 expr(theo, [(0, 'neutral'), (T[2][0], 'happy'), (tt + 0.25, 'worried'), (tt + 1.35, 'happy'), (T[4][0], 'neutral'),
             (t_h1 + 0.2, 'worried'), (t_vingt, 'wince'), (T[7][0], 'worried'),
@@ -553,7 +562,7 @@ act(hero, 0.0, END, talk=[], free=[(0.0, T[4][0] + 0.3), (t_back + 0.6, t_par - 
     look=look_seq([(0, lea), (T[2][0] - 0.3, theo), (tt, lea), (T[3][0] + 0.3, prof), (T[4][0] + 0.3, theo), (t_g0, lea),
                    (T[9][0] + 0.5, theo), (T[12][0] + 1.5, lea), (T[12][0] + 3.0, theo)]), seed=1)
 act(lea, 0.0, END, talk=[T[6], T[8]], free=[(T[1][0] + 1.5, t_h2 - 0.2)],
-    look=look_seq([(0, hero), (T[3][0] + 0.3, prof), (T[4][0], hero), (T[11][0], theo), (T[12][0] + 0.5, hero)]), seed=2, energy=1.1)
+    look=look_seq([(0, hero), (T[3][0] + 0.3, prof), (T[4][0], hero), (t_lg, None)]), seed=2, energy=1.1)
 act(theo, T[2][0] + 0.3, t_0 + 0.45, talk=[T[10]], free=[(t_h1 + 2.0, T[9][0] + 0.25), (T[10][0] + 0.05, t_0)],
     look=look_seq([(0, hero), (tt, lea), (tt + 1.35, hero), (t_h1 + 1.9, lea), (T[9][0], hero)]), seed=3, energy=1.35)
 act(prof, T[3][0] + 0.7, T[4][0] + 0.3, look=look_seq([(0, hero)]), seed=4)
@@ -655,8 +664,12 @@ close(lea, LEA, L2H, t100, T[8][0], yaw=-30, dist=1.3, up=0.3)
 # L8 Léa « Oui ! Vendredi… »
 close(lea, LEA, L2H, T[8][0], T[9][0], yaw=-34, dist=1.0, up=0.1)
 # L9 « Mais ce cadeau… » : par-dessus l'épaule de Léa, Théo au fond ; puis gros plan sur lui
-t9 = wt(9, 'allait', (T[9][0] + T[9][1]) / 2)
-shot(T[9][0], t9, (-1.0, -0.85, 1.5), (-0.95, -1.15, 1.48), (THEO_B[0], THEO_B[1], 1.35), lens=34, fstop=2.2)
+t_mais = wt(9, 'mais', T[9][0] + 1.6)
+t9 = wt(9, 'allait', (t_mais + T[9][1]) / 2)
+# Léa s'éloigne dans le couloir avec le cadeau, vue de derrière toi
+shot(T[9][0], t_mais, (0.85, -2.95, 1.55), (0.8, -2.75, 1.55), (-0.5, 0.5, 1.2), (-0.8, 3.0, 1.2), lens=26, fstop=5)
+# puis Théo au fond, par-dessus ton épaule
+shot(t_mais, t9, (-0.25, -1.75, 1.55), (-0.15, -2.0, 1.52), (THEO_B[0], THEO_B[1], 1.35), lens=34, fstop=2.2)
 close(theo, THEO_B, T2B, t9, T[10][0], yaw=-15, dist=1.2, up=0.3, push=0.2)
 # L10 Théo « Je te l'ai donné… »
 tmid = wt(10, 'toi', (T[10][0] + T[10][1]) / 2)
@@ -668,7 +681,7 @@ close(hero, HERO, H2B, T[11][0], t_c11 - 0.05, yaw=30, dist=1.4, up=0.0)
 tz = max(t_0 + 0.25, min(t_0 + 0.6, T[12][0] - 0.5))
 close(theo, THEO_B, TH2H, t_c11 - 0.05, tz, yaw=-12, dist=1.3, up=0.3)
 shot(tz, T[12][0], (0.75, -2.3, 1.6), (0.7, -2.9, 1.55), (0.95, -5.0, 1.2), (0.6, -6.3, 1.2), lens=30, fstop=4)
-# L12 le choix : Léa (et le cadeau) à gauche, Théo qui part au fond
+# L12 le choix : Théo qui part au fond ; Léa et le cadeau tout au bout, devant sa classe
 shot(T[12][0], END + 0.1, (0.7, -10.6, 1.55), (0.65, -10.2, 1.55), (-0.1, -3.0, 1.15), (-0.1, -3.5, 1.15), lens=26, fstop=8)
 sc.camera = SHOTS[0][2]
 for _k in range(1, len(SHOTS)):
