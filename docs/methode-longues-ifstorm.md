@@ -404,3 +404,31 @@ puis seulement faire une scène de ~15 s montée comme TOI. Outils (tous dans `s
 - **Temps de fabrication** : ≈ 9 s par image en local (4 cœurs) ; `blender-scene.yml` (pousser `.github/blender_scene.json`)
   rend en morceaux sur 20 machines puis monte et mixe → release `rendus-3d`. Essai : 4 s en 7 min tout compris. Ne rendre que
   les images que le montage utilise ; le fond d'un insert est flouté, il peut être rendu en petit.
+
+## 19. Décors, matières et lumière au niveau de TOI (21/12), pour les longues ET les Shorts
+
+Bryan (21/12) : « analyse-la image par image, et je veux atteindre le même niveau de qualité pour les Shorts et les longues »
+(TOI « grand-mère »). Relevé sur 1 197 images (une par seconde, 14:29-14:50 non captées) : nos persos étaient déjà proches.
+L'écart venait des **surfaces, des plantes et du soleil**. Outils dans `scripts/blender/`, exemple `exemples/jardin_une_nuit/`.
+
+- **Jamais un aplat.** `matieres_peintes.matiere('pierre' | 'moellons' | 'planches' | 'dalles' | 'damier' | 'gravier' | 'terre' |
+  'herbe' | 'crepi', teinte=…)` : chaque pierre a sa teinte, son arête claire en haut, son joint sombre ; chaque planche ses
+  veines et ses nœuds. `teinte` recolore (volets bleus, porte jaune) sans perdre les détails.
+- **De vraies feuilles.** `nature_toi` : `arbre`, `buisson`, `sapin`, `grimpant`, `gazon`, `fleurs`, `tournesol`, saisons
+  (`ete`, `printemps`, `automne`…). Jamais une boule verte lisse.
+- **Trois couches dans chaque extérieur** : devant (muret, herbe, fleurs), milieu (maison, potager), fond (sapins, collines,
+  `montagnes`, `ciel` peint). Net en plan large, flou seulement en gros plan et derrière les inserts.
+- **Soleil bas, chaud, ombres nettes** : `soleil(sc, azimut, hauteur)`. Fin de journée = hauteur 16°, ciel `soir`.
+- **Un accent de couleur répété** (volets, table, lanterne) et le héros devant un fond qui le détache : sweat vert → mur de
+  pierre ou bois, pas un buisson.
+- **Raconter le temps sans un mot** : même cadre fixe, la lumière et le décor changent (`ciel(cles=[(image, 'jour'), (image, 'nuit')…])`,
+  soleil animé). TOI le fait à 3:27 (les saisons passent, le héros porte de mieux en mieux). Le cadre revient à la fin avec la
+  nouvelle conséquence.
+- **Autres sortes de plans relevées** : vue rayons X d'un objet, schéma en coupe sur une carte crème, carte vue du ciel avec le
+  trajet, flash-back sépia, foule serrée, caméra au ras du sol. En prendre 2 ou 3 par longue.
+- **Une scène, deux formats** : `3_scene.py A` (16:9) et `V` (9:16) partagent décor et jeu, avec des cadrages écrits pour chacun
+  (jamais un 16:9 recadré). `"montage_v"` dans `.github/blender_scene.json` sort aussi `NAME_v.mp4`.
+
+Pièges Cycles : deux faces confondues donnent des plaques noires (`boite` évite le cas) ; une feuille dont la face est à l'envers
+de sa normale devient presque noire (`maille` la retourne) ; `use_persistent_data = True` garde parfois l'ancien dessin d'une
+carte qui vient d'apparaître → le laisser à False avec les cartes.
