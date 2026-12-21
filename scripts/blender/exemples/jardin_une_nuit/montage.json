@@ -5,7 +5,15 @@
   1080
  ],
  "son": "rendus/son.wav",
- "finition": false,
+ "finition": {
+  "gamma": 0.88,
+  "rb": 0,
+  "halo": 0.08,
+  "voile": 0,
+  "sat": 1.0,
+  "contraste": 0,
+  "net": 0.4
+ },
  "plans": [
   {
    "src": "rendus/A",
