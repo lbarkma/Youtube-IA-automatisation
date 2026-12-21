@@ -65,7 +65,7 @@ def _flou(im, r):
 
 def image_plan(P, t, fps, W, H, cache):
     src = cache.setdefault(P["src"], Source(P["src"]))
-    n = round((P["de"] + t) * fps) + 1
+    n = math.floor((P["de"] + t) * fps + 1e-6) + 1   # image affichée à l'instant t (jamais une de trop en fin de source)
     im = src.image(n).convert("RGB")
     im = _cadre(im, W, H, P["cadre"], t / max(1e-6, P["duree"])) if "cadre" in P else im.resize((W, H), Image.LANCZOS)
     if "insert" in P:
@@ -74,10 +74,10 @@ def image_plan(P, t, fps, W, H, cache):
             e = cache.setdefault(P["ecran"], Source(P["ecran"]))
             x0, y0, x1, y1 = P.get("ecran_rect", [0.12, 0.13, 0.88, 0.87]); m = 12
             box = (round(x0 * W) - m, round(y0 * H) - m, round(x1 * W) + m, round(y1 * H) + m)
-            ec = e.image(round((P.get("ecran_de", 0) + t) * fps) + 1).convert("RGB").resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
+            ec = e.image(math.floor((P.get("ecran_de", 0) + t) * fps + 1e-6) + 1, tenir=True).convert("RGB").resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
             im.paste(ec, box[:2])
         ins = cache.setdefault(P["insert"], Source(P["insert"]))
-        cal = ins.image(round(t * fps) + 1, tenir=True).convert("RGBA").resize((W, H), Image.LANCZOS)
+        cal = ins.image(math.floor(t * fps + 1e-6) + 1, tenir=True).convert("RGBA").resize((W, H), Image.LANCZOS)
         im = im.convert("RGBA"); im.alpha_composite(cal); im = im.convert("RGB")
     if "secousse" in P:
         a, b, px = P["secousse"]
