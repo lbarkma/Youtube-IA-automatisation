@@ -15,6 +15,8 @@ import decor_hall_gare as DG
 M = json.load(open(os.path.join(HERE, 'minutage.json')))
 T = [l['t0'] for l in M['lignes']]; E = [l['t1'] for l in M['lignes']]; D = M['duree']
 MINUIT, AUBE = E[5], T[12]
+FIN0 = T[11]   # fin de la scène 0 = début du plan suivant (jamais E[i] + marge : trou entre deux plans → image vide)
+OUV = 1.9     # plan 1 = la règle montée en image (la rue après minuit), avant le compte à rebours
 sc = bpy.context.scene
 for m in list(sc.timeline_markers): sc.timeline_markers.remove(m)
 FPS = 24; N = int(round(D * FPS)); F = lambda t: int(round(t * FPS)) + 1
@@ -107,8 +109,8 @@ lv = carte('lila_vole', (-3.0, -0.5, 0), fixe=G, ombre=0)
 LV_FIN = (CHEVILLE.x - 0.06, CHEVILLE.y - 0.06, CHEVILLE.z - 0.12)   # Lila DERRIÈRE la main (sinon ses jambes cachent la main qui la tient)
 poser(lv, [(T[7], (-2.5, -0.6, 0.0))], 'LINEAR'); poser(lv, [(DECOLLE, LV_FIN)])
 gar = carte('garnier', (R.GARNIER[0] + 0.35, R.GARNIER[1], -0.05), fixe=Dr, ombre=0)
-visible(hc, [(0, DECOLLE)]); visible(lc, [(0, T[7])]); visible(hp, [(DECOLLE, E[10] + 0.3)]); visible(lv, [(T[7], E[10] + 0.3)])
-visible(gar, [(0, E[10] + 0.3)])
+visible(hc, [(OUV, DECOLLE)]); visible(lc, [(OUV, T[7])]); visible(hp, [(DECOLLE, FIN0)]); visible(lv, [(T[7], FIN0)])
+visible(gar, [(0, FIN0)])
 # voisins accrochés (debout avant minuit, tête en bas après)
 VOIS = [('v_boulanger', 1, 8.4), ('v_dame', 1, 3.6), ('v_mere', 1, -6.0), ('v_papi', -1, 4.8), ('v_ado', -1, -8.4), ('v_chien', -1, 10.8)]
 # 21/12 cartes à 40° du bout de la rue (pas à plat contre la façade : vues de profil, elles disparaissaient) ; la main
@@ -119,7 +121,7 @@ for n, cote, y in VOIS:
     poig = (cote * (R.XF - 0.06), y, 1.15)
     d = carte(n + '_d', accroche(*MAIN_TENDUE, poig, yaw, miroir=mir), fixe=yaw)
     p = carte(n + '_p', accroche(*MAIN_HAUTE, poig, yaw, True, miroir=mir), fixe=yaw, bas=True)
-    visible(d, [(0, MINUIT)]); visible(p, [(MINUIT, E[10] + 0.3)])
+    visible(d, [(OUV, MINUIT)]); visible(p, [(0, OUV), (MINUIT, FIN0)])   # plan 1 : la règle en image (tête en bas)
 
 # ballon rouge de Lila (s'échappe vers le haut, puis file vers le Filet à minuit)
 ballon = DG.sphere('ballon', 0.22, (0, 0, 0), DG.mat('ballon', '#e8303a', 0.25)); ballon.scale = (1, 1, 1.18)
@@ -140,7 +142,7 @@ CHUTE = T[14] + 1.25
 # vitesse constante pendant les plans où on la suit (8 m/s : la caméra la garde au centre), plus vite hors champ
 G0 = Vector(LV_FIN[:2] + (LV_FIN[2] + 1.2,)); GF = Vector(FILET_GLACE); GC = Vector(CASQUETTE)
 GHAUT = G0 + Vector((0, 0, 12.0)); GBAS = GC + Vector((0, 0, 8.0 * (CHUTE - T[14])))
-T_HAUT = T[9] - 0.05 + 1.55; T_FIL = T_HAUT + (GF - GHAUT).length / 20.0; T_DEP = T[14] - (GF - GBAS).length / 20.0
+T_HAUT = T[9] - 0.05 + 1.55; T_FIL = T_HAUT + (GF - GHAUT).length / 40.0   # hors champ entre les plans 18 et 19 : vite, pour qu'elle arrive au Filet au début du plan 19; T_DEP = T[14] - (GF - GBAS).length / 20.0
 assert T_FIL < T_DEP
 poser(glace, [(0, (0, -300, 0)), (T[9] - 0.05, tuple(G0)), (T_HAUT, tuple(GHAUT)), (T_FIL, tuple(GF)), (T_DEP, tuple(GF)),
               (T[14], tuple(GBAS)), (CHUTE, tuple(GC))], 'LINEAR')
@@ -184,7 +186,7 @@ visible(gt, [(T[11], T[11] + 2.3)])
 FEN = (R.GARNIER[0] - 0.35, R.GARNIER[1] - 0.2, 1.35)
 poser(hp, [(T[11], accroche(*MAIN_HAUTE, FEN, Dr, True))])
 poser(lv, [(T[11], tuple(Vector(accroche(*MAIN_HAUTE, FEN, Dr, True)) + point_dessin(*MAIN_TENDUE, Dr, True) + Vector((0, 0.1, -0.1))))])
-visible(hp, [(DECOLLE, E[10] + 0.3), (T[11], T[11] + 2.3)]); visible(lv, [(T[7], E[10] + 0.3), (T[11], T[11] + 2.3)])
+visible(hp, [(DECOLLE, FIN0), (T[11], T[11] + 2.3)]); visible(lv, [(T[7], FIN0), (T[11], T[11] + 2.3)])
 # 1b dedans : tout le monde dort sur le plafond matelassé (cartes à plat, face vers le sol)
 gx, gy = R.GARNIER
 for n, p in (('hero_dort', (gx + 0.9, gy + 0.95, 2.78)), ('lila_dort', (gx + 1.6, gy + 0.7, 2.79)), ('garnier_dort', (gx + 2.35, gy + 0.95, 2.77))):   # pieds avant les pots suspendus (y + 1,2)
@@ -263,8 +265,9 @@ P = Plans(sc, fps=FPS)
 S = P.shot
 o = lambda n: CAR[n]
 # -- réplique 0 : « Dans cette ville, la gravité s'inverse chaque nuit à minuit. »
-P.aerien(0.0, 1.9, (0, -2, 2), rayon=40, haut=34, azimut_deg=8, arrivee=0.55, lens=24)   # sous le Filet (au-dessus, la grille mange l'image)                         # 1 la ville et le Filet, du ciel
-S(1.9, T[1], (0.3, 22, 9), (0.2, 24, 10.5), (0, 42, 30), (0, 42, 31), lens=40, fstop=8)                        # 2 la tour, contre-plongée sur l'horloge
+# 21/12 v2 : la 1re image MONTRE la règle (voisins tête en bas accrochés aux murs, le Filet au-dessus) ; l'aérien sans perso ne disait rien
+S(0.0, OUV, (2.1, 1.3, 1.0), (2.2, 1.55, 1.05), (3.6, 3.9, 2.0), (3.5, 4.1, 2.45), lens=24, fstop=4, focus=CAR['v_dame_p'])            # 1 la règle : la rue après minuit
+S(OUV, T[1], (0.3, 22, 9), (0.2, 24, 10.5), (0, 42, 30), (0, 42, 31), lens=40, fstop=8)                        # 2 la tour, contre-plongée sur l'horloge
 # -- réplique 1 : « 23 h 59 et 50 secondes. Ta petite sœur n'est pas attachée. »
 S(T[1], T[1] + 1.4, (0, 31.2, 30), (0, 31.6, 30), (0, 38.3, 30), lens=45, fstop=8)                             # 3 cadran plein cadre
 S(T[1] + 1.4, E[1] + 0.35, (1.6, -9.2, 0.55), (1.2, -5.5, 0.7), (-0.7, -2.6, 1.6), (-1.0, 0.5, 2.0), lens=24, fstop=4, focus=lc)   # 4 Lila court après son ballon
@@ -294,13 +297,14 @@ def pos(o, t):
     return tuple(fc.evaluate(F(t)) for fc in fcs)
 # -- réplique 9 : la glace file au Filet
 DC = Vector((2.4, -3.2, -0.6))   # grue qui monte AVEC la glace (même vitesse) : elle reste au centre, la façade défile
-S(T[9], T[9] + 1.5, tuple(Vector(pos(glace, T[9])) + DC), tuple(Vector(pos(glace, T[9] + 1.5)) + DC), pos(glace, T[9]), pos(glace, T[9] + 1.5), lens=35, fstop=8)    # 18 on la suit vers le ciel
-P.plongee(T[9] + 1.5, E[9] + 0.35, FILET_GLACE, haut=6.0, tour_deg=10, lens=30, fstop=11)                           # 19 vue du Filet : la ville en bas
+S(T[9], T[9] + 1.5, tuple(Vector(pos(glace, T[9])) + DC), tuple(Vector(pos(glace, T[9] + 1.5)) + DC), pos(glace, T[9]), pos(glace, T[9] + 1.5), lens=35, fstop=8, lineaire=True)    # 18 on la suit vers le ciel
+S(T[9] + 1.5, E[9] + 0.35, tuple(GF + Vector((0.5, -0.8, 1.6))), tuple(GF + Vector((0.45, -0.72, 1.45))), tuple(GF), lens=24, fstop=11)   # 19 la glace collée au Filet, la rue tout en bas                           # 19 vue du Filet : la ville en bas
 # -- réplique 10 : « Ma glace ! »
 S(T[10], E[10] + 0.3, (-2.9, -0.7, 2.8), (-2.95, -0.7, 2.75), (-4.2, -0.94, 2.65), lens=40, fstop=2.0, focus=lv)     # 20 gros plan Lila
 # -- réplique 11 : chez Garnier, la nuit
 S(T[11], T[11] + 2.3, (1.0, -4.0, 1.9), (1.15, -3.85, 1.9), (4.3, -1.6, 1.7), lens=24, fstop=4, focus=gt)             # 21 elle vous tire par la fenêtre
-S(T[11] + 2.3, E[11] + 0.35, (gx + 1.65, gy - 1.7, 0.9), (gx + 1.65, gy - 1.6, 1.0), (gx + 1.65, gy + 0.5, 2.8), lens=20, fstop=5.6)   # 22 au plafond, entre les géraniums
+S(T[11] + 2.3, T[11] + 4.2, (gx + 1.65, gy - 1.7, 0.9), (gx + 1.65, gy - 1.6, 1.0), (gx + 1.65, gy + 0.5, 2.8), lens=20, fstop=5.6)
+S(T[11] + 4.2, E[11] + 0.35, (gx + 1.1, gy - 1.0, 1.55), (gx + 1.15, gy - 0.95, 1.6), (gx + 1.6, gy - 0.15, 2.78), lens=30, fstop=2.8, focus=CAR['lila_dort'])   # 22b Lila endormie, gros plan   # 22 au plafond, entre les géraniums
 # -- réplique 12 : « À six heures pile, la gravité revient. Et il pleut. »
 S(T[12], T[12] + 1.4, (0, 31.2, 30), (0, 31.6, 30), (0, 38.3, 30), lens=45, fstop=8)                         # 23 6 h 00
 S(T[12] + 1.4, E[12] + 0.35, (0.8, -9.0, 1.4), (0.8, -9.2, 1.3), (0.2, 4.0, 12.0), lens=20, fstop=8)              # 24 la pluie d'objets
@@ -313,7 +317,8 @@ for k, (pc, look) in enumerate([((1.4, -8.2, 1.3), (0.6, -6.3, 1.7)), ((0.6, -4.
     l0 = (l0[0], l0[1], min(l0[2], 4.5)); l1 = (l1[0], l1[1], max(l1[2], 0.5))
     S(a, b, pc, pc, l0, l1, lens=30, fstop=4)                                                                          # 25-28
 # -- réplique 14 : la glace retombe pile sur la casquette de Gérard
-S(T[14], CHUTE + 0.15, (0.8, -2.5, 1.2), (0.75, -2.4, 1.2), pos(glace, T[14]), CASQUETTE, lens=35, fstop=5.6)   # 29 elle tombe…
+DC2 = Vector((1.5, -2.6, -0.25))
+S(T[14], CHUTE + 0.15, tuple(Vector(pos(glace, T[14])) + DC2), tuple(GC + DC2), pos(glace, T[14]), CASQUETTE, lens=35, fstop=8, lineaire=True)   # 29 elle tombe…
 S(CHUTE + 0.15, E[14] + 0.35, (-0.6, 0.6, 1.75), (-0.65, 0.65, 1.75), (GERARD[0], GERARD[1], 1.75), lens=30, fstop=4, focus=ge)          # 30 … sur la casquette
 # -- réplique 15 : « Objet non attaché. Quinze euros. »
 S(T[15], E[15] + 0.3, (-1.0, 0.2, 1.45), (-1.05, 0.3, 1.45), (GERARD[0], GERARD[1], 1.45), lens=32, fstop=2.8, focus=ge)  # 31
@@ -323,10 +328,10 @@ S(T[16], E[16] + 0.6, (-2.6, -1.4, 0.9), (-2.5, -1.3, 0.95), (GERARD[0] + 1.6, G
 S(T[17], T[17] + 2.4, (ox + 2.4, oy - 2.5, 1.6), (ox + 2.2, oy - 2.3, 1.55), (ox - 0.3, oy + 2.6, 1.2), (ox - 0.2, oy + 1.6, 1.2), lens=22, fstop=5.6)   # 33 la porte s'ouvre
 S(T[17] + 2.4, E[17] + 0.35, (ox + 0.2, oy + 0.0, 1.45), (ox + 0.18, oy + 0.05, 1.45), (ox - 0.15, oy + 1.55, 1.2), lens=38, fstop=2.8, focus=papa)   # 34 le harnais rouge
 # -- réplique 18 : « Papa est Gardien du Filet. Le seul métier qui a le droit de sortir après minuit. »
-S(T[18], FLASH[0], (ox - 1.1, oy + 0.3, 0.5), (ox - 1.08, oy + 0.33, 0.55), (ox - 0.15, oy + 1.55, 1.6), lens=24, fstop=4, focus=papa)   # 35 contre-plongée héroïque
-S(FLASH[0], FLASH[1], (1.6, -4.4, ZF - 1.6), (1.5, -3.4, ZF - 1.5), (0.5, -2.8, ZF - 1.0), (0.5, -1.6, ZF - 1.0), lens=30, fstop=4, focus=pfl)   # 36 pensée : sous le Filet
+S(T[18], FLASH[0], (ox - 0.6, oy + 0.55, 0.5), (ox - 0.58, oy + 0.6, 0.52), (ox - 0.15, oy + 1.55, 1.3), (ox - 0.15, oy + 1.55, 1.4), lens=22, fstop=4, focus=papa)   # 35 contre-plongée héroïque
+S(FLASH[0], FLASH[1], (1.9, -5.4, ZF - 2.5), (1.8, -4.2, ZF - 2.4), (0.5, -3.0, ZF - 1.0), (0.5, -1.6, ZF - 1.0), lens=30, fstop=4, focus=pfl)   # 36 pensée : sous le Filet
 # -- réplique 19 : Lila « Papa, samedi j'ai huit ans. Tu m'emmènes sur le Filet ? »
-S(FLASH[1], E[19] + 0.3, (ox + 1.6, oy - 0.2, 1.2), (ox + 1.5, oy - 0.1, 1.2), (ox + 0.1, oy + 1.45, 1.1), lens=30, fstop=2.8, focus=lcu)   # 37 elle tire sa manche
+S(FLASH[1], E[19] + 0.3, (ox + 0.25, oy - 0.7, 1.1), (ox + 0.2, oy - 0.55, 1.1), (ox + 0.15, oy + 1.45, 1.1), lens=30, fstop=2.8, focus=lcu)   # 37 elle tire sa manche
 # -- réplique 20 : Papa « Samedi, à minuit. Promis. »
 S(T[20], E[20] + 0.3, (ox + 0.7, oy + 0.2, 1.55), (ox + 0.68, oy + 0.25, 1.55), (ox - 0.15, oy + 1.55, 1.5), lens=42, fstop=2.0, focus=papa)   # 38
 # -- réplique 21 : les deux petits coups (insert au montage), puis vous trois
@@ -337,6 +342,7 @@ S(T[22], T[22] + 1.4, (ox + 2.0, oy - 1.9, 1.15), (ox + 2.05, oy - 1.9, 1.12), (
 S(T[22] + 1.4, T[22] + 2.5, (ox + 0.6, oy + 0.5, 1.4), (ox + 0.6, oy + 0.5, 1.4), (ox - 0.15, oy + 1.55, 1.5), lens=55, fstop=2.0, focus=papa)   # 42 Papa
 S(T[22] + 2.5, D, (ox - 0.2, oy - 1.0, 1.0), (ox - 0.3, oy - 0.9, 1.0), (ox - 1.0, oy - 0.3, 1.05), lens=50, fstop=2.0, focus=hcu)   # 43 toi
 C.installer()
+json.dump(sorted(m.frame for m in sc.timeline_markers), open(os.path.join(HERE, 'debuts.json'), 'w'))   # lu par 4_montage.py
 # regards (méthode §17) : les cartes qui tournent avec la caméra regardent ce qui les intéresse
 CIBLES = {'hero_court': [[0, 'marche'], [E[4], (P47[0], P47[1], 1.4)]], 'lila_court': [[0, (-1.0, 2.0, 3.0)], [MINUIT, (-1.6, 1.0, 3.6)]],
           'gerard': [[0, (GERARD[0] + 1.6, GERARD[1] - 1.0, 1.0)]], 'lila_matin': 'gerard', 'hero_matin': [[0, 'gerard'], [T[16], 'lila_matin']],

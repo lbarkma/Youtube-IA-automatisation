@@ -22,7 +22,7 @@ import bpy
 from mathutils import Vector
 
 
-def _ease_all(o):
+def _ease_all(o, mode="BEZIER"):
     ad = o.animation_data
     if not ad or not ad.action:
         return
@@ -31,7 +31,7 @@ def _ease_all(o):
         fcs = [fc for layer in ad.action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
     for fc in fcs:
         for kp in fc.keyframe_points:
-            kp.interpolation = "BEZIER"; kp.easing = "EASE_IN_OUT"
+            kp.interpolation = mode; kp.easing = "EASE_IN_OUT"
 
 
 class Plans:
@@ -72,14 +72,16 @@ class Plans:
         for i, fc in enumerate(fc for fc in fcs if fc.data_path == "location"):
             mod = fc.modifiers.new("NOISE"); mod.scale = self.fps / vitesse; mod.strength = amp * 2; mod.phase = 13 * i + self.n
 
-    def shot(self, t0, t1, p0, p1, look0, look1=None, lens=35, fstop=2.8, focus=None, tremble=0.0):
-        """Plan classique : la caméra va de p0 à p1 en visant look0 → look1 (mise au point sur la cible)."""
+    def shot(self, t0, t1, p0, p1, look0, look1=None, lens=35, fstop=2.8, focus=None, tremble=0.0, lineaire=False):
+        """Plan classique : la caméra va de p0 à p1 en visant look0 → look1 (mise au point sur la cible).
+        lineaire=True : vitesse constante (caméra qui suit un objet lancé/qui tombe à vitesse constante ; avec
+        l'accélération douce par défaut, l'objet sort du cadre au début et à la fin du plan)."""
         tgt = bpy.data.objects.new(f"pt_vise{self.n}", None); self.sc.collection.objects.link(tgt)
         cam = self._cam(lens, fstop, focus_obj=focus or tgt)
         for t, p, lk in ((t0, p0, look0), (t1, p1 or p0, look1 or look0)):
             cam.location = p; cam.keyframe_insert("location", frame=self.F(t))
             tgt.location = lk; tgt.keyframe_insert("location", frame=self.F(t))
-        _ease_all(cam); _ease_all(tgt)
+        _ease_all(cam, "LINEAR" if lineaire else "BEZIER"); _ease_all(tgt, "LINEAR" if lineaire else "BEZIER")
         c = cam.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
         self._cut(t0, cam)
         if tremble:

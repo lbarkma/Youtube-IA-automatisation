@@ -1,3 +1,1 @@
-{"name": "gravite_minute1_sans_voix", "dossier": "scripts/blender/exemples/gravite_minute1",
- "prep": ["python 0_minutage.py", "python 1_decor.py", "python 2_persos.py"],
- "rendus": {"A": [1, 1876]}, "chunks": 20, "montage": "montage.json", "son": "son.json"}
+{"name": "gravite_minute1_sans_voix_v2", "dossier": "scripts/blender/exemples/gravite_minute1", "prep": ["python 0_minutage.py", "python 1_decor.py", "python 2_persos.py"], "rendus": {"A": [[1, 46], [663, 792], [848, 941], [1086, 1119], [1393, 1605]]}, "chunks": 16, "montage": "montage.json", "son": "son.json", "base": 50800395572}
