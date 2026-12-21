@@ -142,7 +142,8 @@ CHUTE = T[14] + 1.25
 # vitesse constante pendant les plans où on la suit (8 m/s : la caméra la garde au centre), plus vite hors champ
 G0 = Vector(LV_FIN[:2] + (LV_FIN[2] + 1.2,)); GF = Vector(FILET_GLACE); GC = Vector(CASQUETTE)
 GHAUT = G0 + Vector((0, 0, 12.0)); GBAS = GC + Vector((0, 0, 8.0 * (CHUTE - T[14])))
-T_HAUT = T[9] - 0.05 + 1.55; T_FIL = T_HAUT + (GF - GHAUT).length / 40.0   # hors champ entre les plans 18 et 19 : vite, pour qu'elle arrive au Filet au début du plan 19; T_DEP = T[14] - (GF - GBAS).length / 20.0
+T_HAUT = T[9] - 0.05 + 1.55; T_FIL = T_HAUT + (GF - GHAUT).length / 40.0   # hors champ entre les plans 18 et 19 : vite, pour qu'elle arrive au Filet au début du plan 19
+T_DEP = T[14] - (GF - GBAS).length / 20.0
 assert T_FIL < T_DEP
 poser(glace, [(0, (0, -300, 0)), (T[9] - 0.05, tuple(G0)), (T_HAUT, tuple(GHAUT)), (T_FIL, tuple(GF)), (T_DEP, tuple(GF)),
               (T[14], tuple(GBAS)), (CHUTE, tuple(GC))], 'LINEAR')
