@@ -1,0 +1,186 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de FOIS il te reste à voir chaque personne ? 🥺",
+ "concept_source": "demande de Bryan 21/12 (TikTok viral façon TOI) : formule NOTE (chiffre au-dessus des têtes) + émotion famille (TOI « grand-mère », 11 M)",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "mere": "FA",
+  "lea": "F",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "table",
+    "mere": "counter"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de FOIS il te reste à voir chaque personne ?",
+     "on": "mere"
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère : six mille. Tranquille.",
+     "on": "mere"
+    },
+    {
+     "who": "mere",
+     "text": "[annoyed] Ta mamie a encore appelé ! Va la voir, un peu !",
+     "to": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Demain, maman !",
+     "to": "mere"
+    }
+   ]
+  },
+  {
+   "set": "station_real",
+   "cast": {
+    "hero": "hall",
+    "theo": "hall_b",
+    "lea": "hall_c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la gare, chacun a son chiffre. Théo, ton meilleur pote : trois mille.",
+     "on": "theo"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et Léa, ta crush, avec son billet de train : une seule fois.",
+     "on": "lea"
+    },
+    {
+     "who": "lea",
+     "text": "[sad] Je déménage ce soir. Mon train part à dix-huit heures… Tu viendras me dire au revoir ?",
+     "to": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Promis !",
+     "to": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero": "path",
+    "mamie": "door"
+   },
+   "lines": [
+    {
+     "who": "mamie",
+     "text": "[warmly] Coucou mon grand ! J'ai fait ton gâteau préféré. Mais si t'es occupé, c'est pas grave…",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Une seule fois ? Tu imagines le pire. Tu cours chez elle.",
+     "on": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "[panicked] Mamie ! T'es malade ?!",
+     "to": "mamie"
+    },
+    {
+     "who": "mamie",
+     "text": "[laughs] Malade ? Moi ? Non ! C'est juste que tu ne viens plus jamais.",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, tu comprends. Ce chiffre, ce n'est pas le temps qu'il lui reste. C'est le nombre de fois où TOI, tu viendras.",
+     "on": "mamie"
+    },
+    {
+     "who": "hero",
+     "text": "Alors je viens tous les dimanches. Promis !",
+     "to": "mamie"
+    },
+    {
+     "who": "narr",
+     "text": "[excited] Dix ! Cent ! CINQ CENTS !",
+     "on": "mamie"
+    },
+    {
+     "who": "mamie",
+     "text": "[happy] Reste ! On coupe le gâteau !",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Sauf qu'il est dix-sept heures cinquante. Si tu ne pars pas maintenant, tu ne reverras jamais Léa.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Tu fais quoi ? A : tu restes avec Mamie. B : tu cours dire au revoir à Léa.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et ta mamie à toi… il te reste combien de fois ?",
+     "on": "mamie"
+    }
+   ]
+  }
+ ]
+}
