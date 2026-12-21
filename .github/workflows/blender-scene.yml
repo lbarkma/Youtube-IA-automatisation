@@ -8,7 +8,8 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 # {"name": "scene_15s", "dossier": "scripts/blender/exemples/scene_15s",
 #  "prep": ["python 1_decor.py", "python 2_persos.py"],       # lancés dans le dossier, sur chaque machine (décor, cartes)
 #  "rendus": {"A": [1, 120], "B": [1, 96]},                    # caméra → images à rendre (scène : python 3_scene.py <cam> <sortie>)
-#  "chunks": 12, "montage": "montage.json", "son": "son.json"}
+#  "chunks": 12, "montage": "montage.json", "son": "son.json",
+#  "base": 50703843584}    # option : reprend les images de ce run ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
 # La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
 on:
   workflow_dispatch:
@@ -41,7 +42,8 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           c = json.load(open('.github/blender_scene.json'))
-          tout = [(cam, f) for cam, (a, b) in c['rendus'].items() for f in range(a, b + 1)]
+          plages = lambda v: [v] if isinstance(v[0], int) else v   # [a, b] ou [[a, b], [c, d]] (ne refaire que quelques plans)
+          tout = [(cam, f) for cam, v in c['rendus'].items() for a, b in plages(v) for f in range(a, b + 1)]
           n = max(1, min(int(c.get('chunks', 20)), len(tout))); pas = -(-len(tout) // n)
           m = []
           for i in range(0, len(tout), pas):
@@ -102,6 +104,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: "Images d un rendu précédent (clé base : seuls les plans refaits sont rendus cette fois)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASE=$(python3 -c "import json; print(json.load(open('.github/blender_scene.json')).get('base', ''))")
+          [ -z "$BASE" ] && exit 0
+          gh run download "$BASE" -p 'images-*' -D /tmp/base -R "$GITHUB_REPOSITORY"
+          mkdir -p rendus && for d in /tmp/base/images-*; do cp -r "$d"/. rendus/; done; find rendus -name "f*.jpg" | wc -l
       - uses: actions/download-artifact@v4
         with:
           pattern: images-*
@@ -120,9 +130,10 @@ jobs:
           python3 - <<PY
           import json, os
           c = json.load(open('.github/blender_scene.json'))
-          for cam, (a, b) in c['rendus'].items():
-              manque = [f for f in range(a, b + 1) if not os.path.exists(f'rendus/{cam}/f{f:03d}.jpg')]
-              print(cam, b - a + 1 - len(manque), '/', b - a + 1, 'images'); assert not manque, f'{cam} : images manquantes {manque[:10]}'
+          for cam, v in c['rendus'].items():
+              for a, b in ([v] if isinstance(v[0], int) else v):
+                  manque = [f for f in range(a, b + 1) if not os.path.exists(f'rendus/{cam}/f{f:03d}.jpg')]
+                  print(cam, a, b, b - a + 1 - len(manque), '/', b - a + 1, 'images'); assert not manque, f'{cam} : images manquantes {manque[:10]}'
           PY
           # inserts 2D (mains géantes, téléphone) décrits dans le dossier : inserts/<nom>.json → rendus/inserts/<nom>/
           for j in "$D"/inserts/*.json; do [ -f "$j" ] && node scripts/blender/inserts_toi.js "$j" "rendus/inserts/$(basename "$j" .json)"; done

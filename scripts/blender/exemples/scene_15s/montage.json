@@ -1,6 +1,6 @@
 {"fps": 24, "taille": [1280, 720], "son": "rendus/son.wav", "plans": [
   {"src": "rendus/A", "de": 0.0, "duree": 1.7},
-  {"src": "rendus/A", "de": 1.7, "duree": 0.7, "insert": "rendus/inserts/touches", "flou": 24},
+  {"src": "rendus/A", "de": 0.3, "duree": 0.7, "insert": "rendus/inserts/touches", "flou": 24},
   {"src": "rendus/A", "de": 2.4, "duree": 1.1, "cadre": [0.5, 0.45, 1.0, 1.12]},
   {"src": "rendus/A", "de": 3.5, "duree": 1.0, "secousse": [0.0, 0.18, 8]},
   {"src": "rendus/A", "de": 4.5, "duree": 1.2, "insert": "rendus/inserts/tel", "flou": 22, "ecran": "rendus/A", "ecran_de": 4.5},

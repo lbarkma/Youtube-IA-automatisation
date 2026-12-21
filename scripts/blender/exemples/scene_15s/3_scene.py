@@ -5,7 +5,7 @@
 #  1 0,0-1,7 large, les passants pressés    2 1,7-2,4 insert clavier (mains géantes, montage)   3 2,4-3,5 contre-plongée sur toi
 #  4 3,5-4,5 le gamin, mains sur la bouche   5 4,5-5,7 vue à travers un téléphone (montage)      6 5,7-7,3 elle lui tape l'épaule
 #  7 7,3-8,1 insert pièce dans le chapeau    8 8,1-9,9 café passé sans regarder               9 9,9-10,9 gros plan, accord final
-# 10 10,9-13,3 contrechamp large, toute la gare applaudit                                     11 13,3-15,0 plongée qui recule
+# 10 10,9-13,3 toi de dos, bras levés, la gare applaudit                                    11 13,3-15,0 plongée qui recule
 import bpy, sys, os, math, subprocess, json
 from pathlib import Path
 REPO = str(Path(__file__).resolve().parents[4])   # racine du dépôt (marche aussi sur GitHub)
@@ -31,7 +31,7 @@ if not os.path.isdir(f'{K}/hero_face'):   # 1er passage : UNE image par perso su
         subprocess.run(['node', REPO + '/scripts/blender/cartes_toi.js', js + '.1.json', K], check=True)
 C = Cartes(sc)
 pos = {'enfant': (-1.3, -1.9), 'filmeuse': (-2.0, -0.55), 'couple_a': (-3.7, 2.6), 'couple_b': (-3.0, 2.8), 'vendeur': (3.2, -1.7),
-       'client': (3.95, -1.5), 'clappeur': (2.8, 1.7), 'glace': (-2.7, 0.7), 'bouquet': (1.6, -1.45), 'agent': (5.4, -3.6),
+       'client': (3.95, -1.5), 'clappeur': (2.8, 1.7), 'glace': (-2.7, 0.7), 'bouquet': (2.2, 0.4), 'agent': (5.4, -3.6),
        'lecteur': (-3.8, -6.5), 'terrasse_a': (-5.82, -10.6), 'terrasse_b': (-4.6, -11.1), 'borne': (7.0, -8.9),
        'kiosque': (-7.0, -4.6), 'voyageur_a': (-5.6, 11.8), 'voyageur_b': (5.9, 12.2), 'banc_tel': (2.6, 9.4)}
 for n, (x, y) in pos.items():
@@ -58,10 +58,10 @@ P.shot(5.7, 7.3, (-2.75, 1.15, 1.4), (-2.8, 1.27, 1.4), (-3.35, 2.7, 1.2), lens=
 P.shot(7.3, 8.1, (1.05, -1.45, 1.3), (1.02, -1.4, 1.25), (0.9, -0.85, 0.3), lens=35, fstop=2.0)                               # 7 (insert pièce)
 P.shot(8.1, 9.9, (3.45, -4.1, 1.3), (3.5, -3.9, 1.3), (3.55, -1.6, 1.1), lens=35, fstop=2.8, focus=C._ob('vendeur'))          # 8 café
 P.shot(9.9, 10.9, (0.9, -0.05, 1.35), (0.86, -0.1, 1.33), (0.0, -0.6, 1.15), lens=42, fstop=2.0, focus=hf)                    # 9 gros plan
-P.shot(10.9, 13.3, (3.7, 1.3, 1.55), (3.45, 1.0, 1.55), (-0.6, -3.0, 1.2), lens=26, fstop=5.6)                                # 10 contrechamp
+P.shot(10.9, 13.3, (1.9, -3.4, 1.2), (1.7, -3.1, 1.25), (0.2, -0.5, 1.3), lens=28, fstop=4.0, focus=hd)                       # 10 toi, bras levés, la gare applaudit
 P.shot(13.3, D, (-2.3, -5.0, 3.6), (-2.9, -6.2, 4.4), (0.0, -0.5, 0.7), lens=24, fstop=8.0)                                   # 11 plongée
 # toi au piano : de dos quand la caméra est derrière, de profil vers le clavier quand elle est devant
-FACE = [(2.4, 3.5), (4.5, 5.7), (9.9, 10.9), (10.9, 13.3)]
+FACE = [(2.4, 3.5), (4.5, 5.7), (9.9, 10.9)]
 def visible(ob, plages):
     cles = [(1, False)]
     for a, b in plages:
@@ -70,7 +70,7 @@ def visible(ob, plages):
         for f, v in sorted(cles):
             o.hide_render = not v; o.keyframe_insert('hide_render', frame=f)
 visible(hf, FACE)
-visible(hd, [(0.0, 2.4), (3.5, 4.5), (5.7, 9.9), (13.3, D + 0.1)])
+visible(hd, [(0.0, 2.4), (3.5, 4.5), (5.7, 9.9), (10.9, D + 0.1)])
 C.installer()
 # RÈGLE regards (méthode §17) : chacun regarde ce qui l'intéresse, cibles qui changent dans le temps
 PIANO, CLAVIER = (0.0, -0.3, 1.1), (0.0, -0.2, 0.85)

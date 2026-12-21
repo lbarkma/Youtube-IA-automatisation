@@ -27,7 +27,7 @@ pres = [
     bras_d=[[0, 'telephone'], [3.9, 'filme']], expr=[[0, 'neutral'], [3.0, 'shock'], [6.5, 'smile'], [10.8, 'laugh']]),
   P('couple_a', '#8a4ad0', H1, {'topStyle': 'shirt'}, bras_d=[[0, 'repos'], [0.6, 'paume'], [1.8, 'repos'], [10.9, 'victoire']],
     expr=[[0, 'talk'], [2.2, 'smile'], [6.4, 'shock'], [8.5, 'grin'], [10.8, 'laugh']], parle=[[0.4, 2.0]]),
-  P('couple_b', '#d04a8a', H4, {'longHair': True, 'lashes': True}, tient=['sac', None], bras_g=[[0, 'porte']],
+  P('couple_b', '#d04a8a', H4, {'longHair': True, 'lashes': True},   # mains libres : celle qui touche ne tient rien
     expr=[[0, 'smile'], [3.0, 'shock'], [5.8, 'talk'], [6.8, 'grin'], [10.8, 'laugh']], parle=[[5.9, 6.6]], applaudit=[[11.1, D]]),
   P('vendeur', '#2aa0a0', CAP, {'topStyle': 'zip'}, tient=[None, 'cafe'], tient_t=[[0, [None, 'cafe']], [9.2, [None, None]]],
     bras_d=[[0, 'gobelet'], [9.25, 'repos']], expr=[[0, 'smile'], [8.3, 'talk'], [9.4, 'smile'], [10.8, 'laugh']], parle=[[8.3, 8.8]],
