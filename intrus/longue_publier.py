@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import json
 import random
+import re
 import os
 import subprocess
 import time
@@ -65,7 +66,18 @@ def fmt(t: float) -> str:
     return f"{t // 60}:{t % 60:02d}"
 
 
-def metadata(seed: int, segs) -> tuple[str, str]:
+def used_names(hist: dict | None, seed: int) -> set[str]:
+    """Objets déjà cités dans le titre d'une longue précédente (21/12 : « Deer » du 16/12 repris le 21/12)."""
+    out = set()
+    for v in (hist or {}).get("videos", []):
+        if v["seed"] < seed:
+            m = re.search(r"[^\x00-\x7f]+\s*(.+?) & More", v.get("title", ""))
+            if m:
+                out.update(w.strip() for w in m.group(1).split(","))
+    return out
+
+
+def metadata(seed: int, segs, hist: dict | None = None) -> tuple[str, str]:
     ed, icon = edition(seed)
     n = max(s.data["n"] for s in segs if s.kind == "level")
     # 17/12 : le titre « défi » (« Can You Reach Level N? », 15-16/12) a coupé les longues des suggestions (96 % des vues) :
@@ -78,7 +90,11 @@ def metadata(seed: int, segs) -> tuple[str, str]:
             w = longue.ename(sg.data["normal"]).title()
             if w not in stars:
                 stars.append(w)
-    pick = random.Random(seed).sample(stars[:12], min(3, len(stars)))
+    used = used_names(hist, seed)
+    fresh = [w for w in stars if w not in used][:12]
+    pick = random.Random(seed).sample(fresh, min(3, len(fresh)))
+    if len(pick) < 3:
+        pick += [w for w in stars if w not in pick][:3 - len(pick)]
     title = f"Find the ODD One Out - {name} Edition {icon} {', '.join(pick)} & More | {n} Levels"
     if len(title) > 100:
         title = f"Find the ODD One Out - {name} Edition {icon} | {n} Levels | Easy to Impossible"
@@ -181,10 +197,10 @@ def main() -> int:
         from googleapiclient.http import MediaFileUpload
         yt = yt_client()
         for v in hist["videos"]:
-            if v["seed"] < 3:
+            if v["seed"] < 3 or (a.seed >= 3 and v["seed"] != a.seed):
                 continue  # Winter et Christmas ont déjà l'ancien titre qui marche
             segs = longue.build(v["seed"])
-            title, desc = metadata(v["seed"], segs)
+            title, desc = metadata(v["seed"], segs, hist)
             it = yt.videos().list(part="snippet", id=v["video_id"]).execute()["items"][0]
             sn = it["snippet"]
             sn.update(title=title, description=desc)
@@ -218,7 +234,7 @@ def main() -> int:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(thumb)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/25,scale=320:-1,tile=8x6",
                     "-frames:v", "1", str(a.out / f"planche_{a.seed}.jpg")], check=False)
-    title, desc = metadata(a.seed, segs)
+    title, desc = metadata(a.seed, segs, hist)
     summary(f"## Longue Odd Hunt (graine {a.seed}) : {fmt(total)}\n\nTitre : {title}\n\n```\n{desc}\n```")
     probs = check(video, total)
     if probs:

@@ -63,6 +63,7 @@ jobs:
             echo "auto=$(jq -r 'if .auto == true then "true" else "false" end' $f)" >> "$GITHUB_OUTPUT"
           elif [ "${{ inputs.retitle }}" = "true" ]; then
             echo "retitle=true" >> "$GITHUB_OUTPUT"
+            echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
             echo "dry=false" >> "$GITHUB_OUTPUT"
           elif [ "${{ inputs.auto }}" = "true" ]; then
             echo "auto=true" >> "$GITHUB_OUTPUT"
@@ -81,7 +82,7 @@ jobs:
         run: |
           args="--seed ${{ steps.p.outputs.seed || 1 }}"
           [ "${{ steps.p.outputs.auto }}" = "true" ] && args="--auto"
-          [ "${{ steps.p.outputs.retitle }}" = "true" ] && args="--retitle"
+          [ "${{ steps.p.outputs.retitle }}" = "true" ] && args="--retitle --seed ${{ steps.p.outputs.seed || 1 }}"
           [ "${{ steps.p.outputs.dry }}" = "true" ] && args="$args --dry-run"
           [ -n "${{ steps.p.outputs.at }}" ] && args="$args --publish-at ${{ steps.p.outputs.at }}"
           [ -n "${{ steps.p.outputs.replace }}" ] && args="$args --replace ${{ steps.p.outputs.replace }}"
