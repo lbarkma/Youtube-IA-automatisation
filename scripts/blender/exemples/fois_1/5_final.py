@@ -26,7 +26,7 @@ def son():
     P += [[t, 'tic', .55] for t in np.arange(R['g3'] + .1, un4, .09)] + [[unm, 'cloche', .4, 3.0], [unm - .05, 'tenue', .5, 3.0]]
     P += [[R['m1'], 'pas_suite', .7, FIN['m1'] - R['m1']], [R['m3'], 'pop', .4], [w(12, 'TOI'), 'cloche', .22, 2.5]]
     P += [[w(14, 'Dix'), 'piece', .5], [c1, 'piece', .6], [c2 + .05, 'piece', .7], [c2 + .1, 'ouah', .5, 1.3], [c2 + .15, 'applaudissements', .25, 1.4]] + [[t, 'tic', .5] for t in np.arange(c1 - .2, c2 + .35, .055)]
-    P += [[R['ph4'] + .05, 'bip_rec', .7], [R['ph4'] + .1, 'tenue', .4, 3.0]] + [[t, 'tic', .8] for t in np.arange(R['ph4'] + .5, T[17], .5)] + [[R['m14b'] + .05, 'pas_suite', .4, .6]]
+    P += [[R['ph4'] + .05, 'bip_rec', .7], [R['ph5'], 'pop', .5], [R['ph4'] + .1, 'tenue', .4, 3.0]] + [[t, 'tic', .8] for t in np.arange(R['ph5'] + .4, T[17], .5)] + [[R['m14b'] + .05, 'pas_suite', .4, .6]]
     P += [[w(18, 'Mamie') + .1, 'chute', .3, .7], [w(18, 'cinq'), 'piece', .7], [k1, 'pop', .6], [kd, 'pop', .6], [k2, 'cloche', .5, 3.0], [w(19, 'A'), 'pop', .8], [w(19, 'B'), 'pop', .8], [w(20, 'combien'), 'pop', .6]]
     cues = {'duree': D, 'bpm': 100, 'reverb': .1, 'bruits': [[float(x) if not isinstance(x, str) else x for x in b] for b in P],
             'ambiances': [[0, T[1], 'aube', .1], [T[1], T[4], 'interieur', .3], [T[4], R['m1'], 'gare', .22], [R['m1'], D, 'aube', .28]]}

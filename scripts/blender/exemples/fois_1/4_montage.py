@@ -10,7 +10,7 @@ for y in range(1280):
     k = y / 1280; d.line([0, y, 720, y], fill=(int(70 + 185 * k), int(60 + 80 * k), int(170 - 40 * k)))
 d.text((360, 330), '17:50', font=f(230), fill='#ffffff', anchor='mm', stroke_width=6, stroke_fill='#2b2470')
 d.rounded_rectangle([30, 560, 690, 860], 44, fill='#ffffff', outline='#2b2470', width=7); d.ellipse([60, 590, 150, 680], fill='#ff5f8f', outline='#2b2470', width=6); d.text((105, 636), 'L', font=f(60), fill='#ffffff', anchor='mm')
-d.text((175, 604), 'Léa', font=f(58), fill='#2b2470'); d.text((60, 700), 'Pars avec moi ! J’ai', font=f(58), fill='#2b2470'); d.text((60, 772), 'un billet pour toi.', font=f(58), fill='#e8203a'); im.save(ICI + '/ecran_msg/0001.png')
+d.text((175, 604), 'Léa', font=f(58), fill='#2b2470'); d.text((60, 700), 'Ta surprise : 1 billet', font=f(58), fill='#2b2470'); d.text((60, 772), 'Pars vivre avec moi !', font=f(58), fill='#e8203a'); im.save(ICI + '/ecran_msg/0001.png')
 plans = []
 for i, (t, s, n) in enumerate(PLANS):
     p = {'src': 'rendus/' + s, 'de': t, 'duree': round(FIN[n] - t, 5)}
