@@ -1,3 +1,0 @@
-{"name": "scene_15s_piano_gare_v2", "dossier": "scripts/blender/exemples/scene_15s",
- "prep": ["python ../gare_vivante/1_decor.py", "python 2_persos.py"],
- "rendus": {"A": [1, 360]}, "chunks": 20, "montage": "montage.json", "son": "son.json"}
