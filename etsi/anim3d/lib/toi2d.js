@@ -387,9 +387,9 @@ export function drawTOI(g, o, x, P, opts) {
   if (J) {
     for (const s of [-bs, bs]) {
       const an = ((P.phase || 0) + (s > 0 ? 0.5 : 0)) * Math.PI * 2, ph = walk ? Math.sin(an) : 0, sw = walk ? Math.max(0, Math.cos(an)) : 0;
-      const pas = ph * (22 + 66 * ba) * (ba > 0.3 ? bs : 1), loin = ba > 0.3 && s === -bs;
+      const pas = ph * (22 + 66 * ba) * (J.foulee || 1) * (ba > 0.3 ? bs : 1), loin = ba > 0.3 && s === -bs;
       const ec = walk ? 1 - 0.6 * ba : J.ecart * (1 - 0.35 * ba);
-      const top = [cx + s * 44 * S * (1 - 0.6 * ba), hip - 10], foot = [300 + s * 46 * S * ec + (walk ? pas : 0), sole - 32 - sw * (16 + 20 * ba) - (loin && !walk ? 7 : 0)];
+      const top = [cx + s * 44 * S * (1 - 0.6 * ba), hip - 10], foot = [300 + s * 46 * S * ec + (walk ? pas : 0), sole - 32 - sw * (16 + 20 * ba) * (J.foulee ? J.foulee * 2 : 1) - (loin && !walk ? 7 : 0)];
       jambeSouple(g, top, foot, ba > 0.3 ? bs : s, 0.2 + 0.8 * ba, 316 * (kid ? 0.72 : 1), S, loin ? mul(legCol, 0.82) : legCol, loin ? mul(o.boots ? shoe : '#e6e9f5', 0.86) : (o.boots ? shoe : '#e6e9f5'), mul(jacket, loin ? 0.8 : 1),
         ba > 0.3 ? bs * (0.4 + 0.6 * ba) : s * 0.3, walk ? -ph * 0.8 * Math.sqrt(sw) * ba : 0);
     }

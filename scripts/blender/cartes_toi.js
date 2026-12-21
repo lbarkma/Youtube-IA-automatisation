@@ -16,7 +16,7 @@
 //                 "tient": [null, "phone"], "regard": [[0, -0.45], [1.1, -0.15]], "corps": -0.2,
 //                 "expr": [[0, "smile"], [1.1, "talk"]], "parle": [[0.3, 0.75], [1.05, 1.7]], "sourcils": [[1.15, 1.4]],
 //                 "jambes": [[0, "droit"], [1, "choc"]],   // posture (JAMBES) ; absente = déduite du geste et de l'expression ; false = corps droit
-//                 "marche": 1.6, "marche_t": [[0, 2]],     // pas par seconde (la carte est déplacée dans Blender)
+//                 "marche": 1.6, "marche_t": [[0, 2]],     // pas par seconde ; ≥ 2,5 = course (la carte est déplacée dans Blender)
 //                 "applaudit": [[0.8, 3]], "joue": [[0, 4]] } ] }   // applaudit ; joue du piano / tape au clavier
 //   "orient": [[k, dos], …]  une valeur par image, écrite par Cartes.orienter() (cartes_toi.py) : le perso est dessiné
 //                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
@@ -177,6 +177,8 @@ async function main() {
     if (dans(P.applaudit, t)) {   // applaudit : les deux mains se rejoignent ~4 fois par seconde
       const k = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 3.6 + sd), a = L(POSES.clap_a, POSES.clap_b, k);
       g_ = [a[0], a[1], a[2], a[3], 1, 0]; d_ = [a[0], a[1], a[2], a[3], 1, 0]; }
+    const cours = P.marche >= 2.5 && (!P.marche_t || dans(P.marche_t, t));   // ≥ 2,5 pas/s = il COURT : grandes foulées, buste en avant, coudes pliés qui pompent
+    if (cours) { const s_ = Math.sin(t * P.marche * Math.PI * 2), a = (k) => [0.10 + 0.22 * k, 0.40, 0.22 + 0.38 * k, 0.22 - 0.26 * k, 1, 1]; g_ = a(-s_); d_ = a(s_); }
     const talk = dans(P.parle, t) ? Math.max(0, Math.sin(t * 17 + sd) * 0.6 + Math.sin(t * 7.3) * 0.4) : 0;
     const marche = P.marche && (!P.marche_t || dans(P.marche_t, t));   // pas par seconde (≈ 0,9) ; marche_t = plages de marche
     // orient (calculé dans Blender par Cartes.orienter, une valeur par image) : [k, dos] ; k = 0 face caméra … 1 profil.
@@ -197,6 +199,7 @@ async function main() {
       const v = suite(jk.map(([u, n]) => [u, typeof n === 'string' ? JAMBES[n] || JAMBES.droit : n]), t, fps), nj = at(jk, t, 'droit'), t0 = jk.filter(e => e[0] <= t).slice(-1)[0]?.[0] || 0;
       legs = { plie: Math.max(0, v[0] + 0.03 * Math.sin(t * 2.2 + sd)), decal: v[2] + 5 * Math.sin(t * 0.9 + sd * 2), ecart: v[3] }; bendJ = v[1] + 0.8 * Math.sin(t * 1.4 + sd);
       if (marche) { legs = { plie: 0, decal: 0, ecart: 1 }; bendJ = 5; }
+      if (cours) { legs = { plie: 0.22, decal: 0, ecart: 1, foulee: 1.45 }; bendJ = 15; }
       if (nj === 'saute') { const u = ((t - t0) / 0.5) % 1, h = Math.max(0, Math.sin((u - 0.22) / 0.56 * Math.PI)) * (u > 0.22 && u < 0.78 ? 1 : 0);   // saute de joie : s'accroupit, s'envole, retombe en pliant
         legs.plie = h > 0 ? 0.05 : 0.5 * Math.sin(Math.PI * (u >= 0.78 ? (u - 0.78) / 0.44 : 0.5 + u / 0.44)); g.translate(0, -h * 46); }
       if (nj === 'danse') { const w = (t - t0) * Math.PI * 2 * (P.rythme || 110) / 120; legs.decal = 22 * Math.sin(w); legs.plie = 0.18 + 0.16 * Math.abs(Math.cos(w)); bendJ = -5 * Math.sin(w); }
