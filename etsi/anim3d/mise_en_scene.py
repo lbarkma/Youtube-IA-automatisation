@@ -1106,6 +1106,8 @@ def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
                 if t1 <= s["start"] + 0.05:   # déjà effacé avant ce plan
                     continue
                 lab = {k: L[k] for k in ("icon", "text", "hours", "scale") if k in L}
+                if len(ev) > 1 and ev[-2][2].get("text") != L.get("text"):   # 21/12 valeur précédente : le chiffre défile (10 → 0)
+                    lab["prev"] = ev[-2][2].get("text")
                 lab.update(t0=round(t0, 3), t1=round(t1, 3))
                 if t0 >= s["start"] - 0.01:
                     lab["at"] = round(t0 - s["start"], 2)
