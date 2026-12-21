@@ -24,7 +24,7 @@ PX = 0.00196
 # 21/12 Bryan : « on voit parfois que c'est juste un perso en 2D », « quand la caméra se baisse (contre-plongée) on voit
 # bien que c'est du 2D ». Une carte vue de biais se tasse (dessin écrasé, tête plus petite que les pieds) : c'est ce qui
 # trahit le carton. RÈGLE : une carte est toujours vue de face, à ±BIAIS_MAX près, quel que soit l'angle de la caméra.
-INCLINE_MAX = 55.0   # cartes tournées vers la caméra : basculées (autour des pieds) jusqu'à 55° pour faire face en plongée/contre-plongée
+INCLINE_MAX = 55.0   # cartes tournées vers la caméra : basculées (autour du point visé par la caméra) jusqu'à 55° pour faire face en plongée/contre-plongée
 BIAIS_MAX = 25.0     # cartes fixes (accrochées, couchées, de dos voulu) : ramenées à 25° max de la caméra, autour de leur pivot
 
 
@@ -132,27 +132,57 @@ class Cartes:
             if ob.name in self.fixes:
                 self._face(ob, cp)
                 continue
-            base = Vector(ob['base']) if 'avance' in ob else ob.matrix_world.translation
+            base = Vector(ob['base']) if 'avance' in ob else ob.location.copy()   # location : sans le décalage de bascule
             d = cp - base
             ob.rotation_euler.z = math.atan2(d.x, -d.y)   # la face (-Y) regarde la caméra : jamais le dos (image en miroir)
-            # contre-plongée / plongée : la carte bascule autour de ses pieds pour rester perpendiculaire au regard
-            b = ob.get('boite', [0, 0, 0, 1.7]); hc = (b[1] + b[3]) / 2 * abs(ob.scale.z)
-            dz = cp.z - (base.z + hc); dh = math.hypot(d.x, d.y)
-            th = max(-INCLINE_MAX, min(INCLINE_MAX, -math.degrees(math.atan2(dz, max(0.05, dh)))))
-            ob.rotation_euler.x = math.radians(th)
-            for ch in ob.children:   # l'ombre au sol reste à plat
-                if ch.name.startswith('o_'):
-                    ch.rotation_euler.x = -math.radians(th)
             if 'avance' in ob:   # passe DEVANT un autre perso sans changer à l'écran : glissé vers la caméra le long du rayon
                 av = ob['avance']; a = av[max(0, min(len(av) - 1, sc.frame_current - 1))]
                 k = max(0.2, 1 - a / max(0.01, d.length))
                 ob.location = cp + (base - cp) * k
                 ob.scale = (math.copysign(k, ob.scale.x), 1, k)
+            # contre-plongée / plongée : la carte bascule pour rester perpendiculaire au regard. Pieds dans le cadre : autour
+            # des pieds (ils restent au sol). Pieds hors cadre (gros plan) : autour du point que la caméra VISE, pour que ce
+            # qui est cadré ne descende pas et ne sorte pas du net. Passage continu (aucun saut quand les pieds sortent).
+            b = ob.get('boite', [0, 0, 0, 1.7]); sz = abs(ob.scale.z)
+            pos = ob.location.copy(); dp = cp - pos
+            h = self._vise(cam, cp, pos, dp, b[1] * sz, b[3] * sz) * self._pieds_hors(sc, cam, pos)
+            dz = cp.z - (pos.z + h); dh = math.hypot(dp.x, dp.y)
+            th = math.radians(max(-INCLINE_MAX, min(INCLINE_MAX, -math.degrees(math.atan2(dz, max(0.05, dh))))))
+            ob.rotation_euler.x = th
+            Rz = Matrix.Rotation(ob.rotation_euler.z, 3, 'Z'); R = Rz @ Matrix.Rotation(th, 3, 'X')
+            ob.delta_location = Rz @ Vector((0, 0, h)) - R @ Vector((0, 0, h))
+            for ch in ob.children:   # l'ombre au sol reste à plat, sous les pieds d'origine
+                if ch.name.startswith('o_'):
+                    ch.rotation_euler.x = -th
+                    S = Matrix.Diagonal(Vector(ob.scale))
+                    ch.location = (R @ S).inverted() @ (Vector((0, 0, 0.012)) - ob.delta_location)
             if 'sens' in ob:   # orienté par orienter() : retourné quand ce qu'il regarde est à gauche de l'image
                 sens = ob['sens']; i = max(0, min(len(sens) - 1, sc.frame_current - 1))
                 ob.scale.x = abs(ob.scale.x) * (1 if sens[i] >= 0 else -1)
             elif ob.get('miroir', 1):
                 ob.scale.x = -abs(ob.scale.x) if droite.x < 0 else abs(ob.scale.x)
+
+    @staticmethod
+    def _pieds_hors(sc, cam, pos):
+        """0 = pieds dans le cadre, 1 = pieds sortis d'au moins 30 % de la hauteur d'image (ou derrière la caméra)."""
+        from bpy_extras.object_utils import world_to_camera_view
+        x, y, z = world_to_camera_view(sc, cam, pos)
+        if z <= 0:
+            return 1.0
+        return max(0.0, min(1.0, max(0.0, -y, x - 1, -x) / 0.3))
+
+    @staticmethod
+    def _vise(cam, cp, base, d, bas, haut):
+        """Hauteur (m, depuis les pieds) où l'axe de la caméra croise le plan vertical de la carte, bornée au dessin."""
+        f = cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
+        nh = Vector((d.x, d.y, 0))
+        if nh.length < 1e-6:
+            return (bas + haut) / 2
+        nh.normalize(); k = f.dot(nh)
+        if k > -1e-3:   # la caméra ne regarde pas vers la carte
+            return (bas + haut) / 2
+        t = (base - cp).dot(nh) / k
+        return max(bas, min(haut, cp.z + t * f.z - base.z))
 
     def pivot(self, nom, x, y, biais_max=None):
         """Point du dessin (px de cartes_toi.js) qui ne bouge pas quand une carte FIXE est ramenée face à la caméra :
