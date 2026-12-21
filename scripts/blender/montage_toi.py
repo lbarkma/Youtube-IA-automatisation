@@ -15,7 +15,8 @@ montage.json = {
     {"src": "rendus/B", "de": 2.7, "duree": 1.0, "insert": "inserts/tel",                    # vue téléphone : le plan C passe
      "ecran": "rendus/C", "ecran_de": 3.0, "ecran_rect": [0.12, 0.13, 0.88, 0.87]},           # dans l'écran (rect en 0-1)
     {"src": "rendus/D", "de": 3.7, "duree": 0.9, "secousse": [0.0, 0.25, 14]}               # secousse : t0, t1 (dans le plan), px
-  ]}
+  ],
+  "habillage": [{"type": "cartouche", "t0": 0.1, "t1": 1.6, "texte": "Lundi, 8 h 02"}]}   # habillage_toi.py (temps de la vidéo)
 - "de" = seconde de la source (image n° round(de*fps)+1 ; noms de fichiers numérotés, ex. f001.jpg ou 0001.png).
 - Un insert est une suite de PNG transparents (scripts/blender/inserts_toi.js) ; s'il est plus court que le plan, il tient
   sa dernière image. Le flou du fond est fait en petit (rapide) puis agrandi.
@@ -64,7 +65,7 @@ def _flou(im, r):
 
 def image_plan(P, t, fps, W, H, cache):
     src = cache.setdefault(P["src"], Source(P["src"]))
-    n = round((P["de"] + t) * fps) + 1
+    n = math.floor((P["de"] + t) * fps + 1e-6) + 1   # image affichée à l'instant t (jamais une de trop en fin de source)
     im = src.image(n).convert("RGB")
     im = _cadre(im, W, H, P["cadre"], t / max(1e-6, P["duree"])) if "cadre" in P else im.resize((W, H), Image.LANCZOS)
     if "insert" in P:
@@ -73,10 +74,10 @@ def image_plan(P, t, fps, W, H, cache):
             e = cache.setdefault(P["ecran"], Source(P["ecran"]))
             x0, y0, x1, y1 = P.get("ecran_rect", [0.12, 0.13, 0.88, 0.87]); m = 12
             box = (round(x0 * W) - m, round(y0 * H) - m, round(x1 * W) + m, round(y1 * H) + m)
-            ec = e.image(round((P.get("ecran_de", 0) + t) * fps) + 1).convert("RGB").resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
+            ec = e.image(math.floor((P.get("ecran_de", 0) + t) * fps + 1e-6) + 1, tenir=True).convert("RGB").resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
             im.paste(ec, box[:2])
         ins = cache.setdefault(P["insert"], Source(P["insert"]))
-        cal = ins.image(round(t * fps) + 1, tenir=True).convert("RGBA").resize((W, H), Image.LANCZOS)
+        cal = ins.image(math.floor(t * fps + 1e-6) + 1, tenir=True).convert("RGBA").resize((W, H), Image.LANCZOS)
         im = im.convert("RGBA"); im.alpha_composite(cal); im = im.convert("RGB")
     if "secousse" in P:
         a, b, px = P["secousse"]
@@ -91,13 +92,19 @@ def monter(M, sortie):
     avert = [f"plan {i + 1} : {P['duree']:.2f} s" for i, P in enumerate(M["plans"]) if not 0.4 <= P["duree"] <= 7.0]
     for a in avert:
         print("ATTENTION durée hors TOI (0,7-6,8 s) →", a)
+    hab = M.get("habillage", [])   # cartouches, bulles… de habillage_toi.py, en temps de la VIDÉO montée
+    if hab:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from habillage_toi import habiller
     tmp = tempfile.mkdtemp(prefix="montage_"); k = 0
     for P in M["plans"]:
         for i in range(round(P["duree"] * fps)):
-            k += 1; image_plan(P, (i + 0.5) / fps, fps, W, H, cache).save(os.path.join(tmp, f"{k:05d}.jpg"), quality=92)
+            k += 1; im = image_plan(P, (i + 0.5) / fps, fps, W, H, cache); T = (k - 0.5) / fps
+            if any(c["t0"] <= T < c["t1"] for c in hab):
+                im = habiller(im, T, hab)
+            im.save(os.path.join(tmp, f"{k:05d}.jpg"), quality=92)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", os.path.join(tmp, "%05d.jpg")]
     if M.get("son"):
-        cmd += ["-i", M["son"], "-c:a", "aac", "-b:a", "192k", "-shortest"]
+        cmd += ["-i", M["son"], "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest"]   # −14 LUFS (YouTube)
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium", sortie]
     subprocess.run(cmd, check=True)
     print("OK", k, "images,", len(M["plans"]), "plans,", f"{k / fps:.1f} s", "→", sortie, "| images :", tmp)

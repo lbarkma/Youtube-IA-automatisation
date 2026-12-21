@@ -46,7 +46,7 @@ class Cartes:
         """images = dossier de PNG numérotés (suite animée) ou un PNG. pos = pieds du perso (x, y, z)."""
         seq = os.path.isdir(images)
         first = os.path.join(images, sorted(f for f in os.listdir(images) if f.endswith('.png'))[0]) if seq else images
-        n = len([f for f in os.listdir(images) if f.endswith('.png')]) if seq else 0
+        n = max(int(f[:-4]) for f in os.listdir(images) if f.endswith('.png') and f[:-4].isdigit()) if seq else 0   # n° max (images partielles)
         from PIL import Image
         with Image.open(first) as im0:
             wpx = 1000.0 * im0.width / im0.height        # largeur de la carte en px de dessin (marges de cartes_toi.js comprises)
@@ -140,10 +140,11 @@ class Cartes:
             elif ob.get('miroir', 1):
                 ob.scale.x = -abs(ob.scale.x) if droite.x < 0 else abs(ob.scale.x)
 
-    def orienter(self, cibles, persos_json, nb_images, tete=1.45):
+    def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24):
         """RÈGLE (20/12, Bryan : « impressionné mais il ne regarde même pas le piano ») : chaque perso regarde ce qui
         l'intéresse, dans CHAQUE plan. cibles = {nom: cible} ; cible = (x, y, z) fixe, nom d'un autre perso (« c_nom » ou
-        « nom »), ou 'marche' (sens de la marche). Pour chaque image : on passe la caméra du plan, on exprime la direction
+        « nom »), ou 'marche' (sens de la marche), ou une suite dans le temps [[t, cible], …] (21/12 : il marche, s'arrête,
+        puis regarde le piano ; elle regarde son ami puis le piano). Pour chaque image : on passe la caméra du plan, on exprime la direction
         perso → cible dans le repère de la caméra et on en tire
           - sens : +1 cible à droite de l'image, -1 à gauche (la carte est retournée, le dessin est fait « vers la droite »),
           - k : 0 = la cible est vers la caméra (face), 1 = de côté (profil),
@@ -170,6 +171,8 @@ class Cartes:
                 if R is None:
                     ori.append([0, 0]); sens.append(1); continue
                 p = pos[n][i] + Vector((0, 0, tete)); c = cibles[n]
+                if isinstance(c, list) and c and isinstance(c[0], (list, tuple)) and isinstance(c[0][0], (int, float)) and len(c[0]) == 2 and not isinstance(c[0][1], (int, float)):
+                    c = [cc for tt, cc in c if tt <= i / fps][-1] if any(tt <= i / fps for tt, _ in c) else c[0][1]
                 if c == 'marche':
                     q = p + (pos[n][min(i + 1, nb_images - 1)] - pos[n][max(0, i - 1)]) * 10
                 elif isinstance(c, str):
@@ -265,6 +268,8 @@ class Cartes:
                 if nd.type == 'TEX_IMAGE' and nd.image:
                     nd.image.reload()
                     d = os.path.dirname(bpy.path.abspath(nd.image.filepath))
+                    if nd.image.source == 'SEQUENCE':   # le nombre d'images a pu changer (1er passage avec une seule image)
+                        nd.image_user.frame_duration = max(int(f[:-4]) for f in os.listdir(d) if f.endswith('.png') and f[:-4].isdigit())
                     ob['boite'] = self._boite(d, bpy.path.abspath(nd.image.filepath))
 
     def retirer_persos_3d(self):

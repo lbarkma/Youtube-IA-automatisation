@@ -1,0 +1,14 @@
+{"fps": 24, "taille": [1280, 720], "son": "rendus/son.wav", "plans": [
+  {"src": "rendus/A", "de": 0.0, "duree": 1.7},
+  {"src": "rendus/A", "de": 0.3, "duree": 0.7, "insert": "rendus/inserts/touches", "flou": 24},
+  {"src": "rendus/A", "de": 2.4, "duree": 1.1, "cadre": [0.5, 0.45, 1.0, 1.12]},
+  {"src": "rendus/A", "de": 3.5, "duree": 1.0, "secousse": [0.0, 0.18, 8]},
+  {"src": "rendus/A", "de": 4.5, "duree": 1.2, "insert": "rendus/inserts/tel", "flou": 22, "ecran": "rendus/A", "ecran_de": 4.5},
+  {"src": "rendus/A", "de": 5.7, "duree": 1.6},
+  {"src": "rendus/A", "de": 7.3, "duree": 0.8, "insert": "rendus/inserts/piece", "flou": 18},
+  {"src": "rendus/A", "de": 8.1, "duree": 1.8},
+  {"src": "rendus/A", "de": 9.9, "duree": 1.0, "cadre": [0.45, 0.5, 1.0, 1.18], "secousse": [0.68, 0.95, 12]},
+  {"src": "rendus/A", "de": 10.9, "duree": 2.4},
+  {"src": "rendus/A", "de": 13.3, "duree": 1.7}
+],
+ "habillage": [{"type": "cartouche", "t0": 0.1, "t1": 1.6, "texte": "Lundi, 8 h 02"}]}
