@@ -1,8 +1,10 @@
 # Scène test : hall de gare façon TOI + piano + (option) cartes ; rend des vues fixes
 import bpy, sys, os, math
-sys.path.insert(0, '/home/claude/moteur/scripts/blender')
+from pathlib import Path
+REPO = str(Path(__file__).resolve().parents[4])   # racine du dépôt (marche aussi sur GitHub)
+sys.path.insert(0, REPO + '/scripts/blender')
 import decor_hall_gare as D
-PH = '/home/claude/moteur/etsi/anim3d/ph'
+PH = REPO + '/etsi/anim3d/ph'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 6; sc.cycles.use_denoising = True
@@ -10,6 +12,7 @@ sc.cycles.adaptive_threshold = 0.05
 try: sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 16
+os.makedirs('/tmp/hall/tex', exist_ok=True)
 D.hall(sc, PH, '/tmp/hall/tex')
 D.lumiere_toi(sc, PH)
 # piano droit (clavier vers -Y) + tabouret

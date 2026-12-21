@@ -126,8 +126,14 @@ class Cartes:
         for ob in self.cartes:
             if ob.name in self.fixes:
                 continue
-            d = cp - ob.matrix_world.translation
+            base = Vector(ob['base']) if 'avance' in ob else ob.matrix_world.translation
+            d = cp - base
             ob.rotation_euler.z = math.atan2(d.x, -d.y)   # la face (-Y) regarde la caméra : jamais le dos (image en miroir)
+            if 'avance' in ob:   # passe DEVANT un autre perso sans changer à l'écran : glissé vers la caméra le long du rayon
+                av = ob['avance']; a = av[max(0, min(len(av) - 1, sc.frame_current - 1))]
+                k = max(0.2, 1 - a / max(0.01, d.length))
+                ob.location = cp + (base - cp) * k
+                ob.scale = (math.copysign(k, ob.scale.x), 1, k)
             if 'sens' in ob:   # orienté par orienter() : retourné quand ce qu'il regarde est à gauche de l'image
                 sens = ob['sens']; i = max(0, min(len(sens) - 1, sc.frame_current - 1))
                 ob.scale.x = abs(ob.scale.x) * (1 if sens[i] >= 0 else -1)
@@ -182,6 +188,73 @@ class Cartes:
                 par_nom[P['nom']]['sens'] = res[P['nom']][1]
         json.dump(cfg, open(persos_json, 'w'))
         return list(res)
+
+    def avancer(self, nom, plages, metres=0.35, fps=24, rampe=3):
+        """Pendant les plages [(t0, t1), …] (s), la carte passe `metres` plus près de la caméra le long du rayon : même
+        taille et même place à l'écran, mais dessinée DEVANT les persos voisins (main posée sur l'épaule d'un perso plus
+        proche de la caméra, objet tendu par-dessus quelqu'un). Seulement pour un perso immobile."""
+        ob = self._ob(nom); n = self.sc.frame_end + 1
+        ob['base'] = list(ob.location)
+        av = [0.0] * n
+        for t0, t1 in plages:
+            for f in range(int(t0 * fps) + 1, int(t1 * fps) + 2):
+                if 1 <= f <= n:
+                    av[f - 1] = metres
+        ob['avance'] = av
+
+    def _ob(self, nom):
+        for o in self.cartes:
+            if o.name in (nom, 'c_' + nom):
+                return o
+        raise KeyError(nom)
+
+    def point_carte(self, nom, x, y):
+        """Point 3D d'un dessin : (x, y) en px du dessin de cartes_toi.js (600 × 1000, centre x = 300, semelles y = 975).
+        Repères utiles (adulte de face) : épaules (300 ± 95, 400), mains au repos (300 ± 115, 640), tête (300, 240)."""
+        ob = self._ob(nom)
+        return ob.matrix_world @ Vector(((x - 300) * self.px, 0, (975 - y) * self.px))
+
+    def atteindre(self, persos_json, gestes, nb_images, fps=24):
+        """RÈGLE (21/12, TOI : les persos se TOUCHENT et se passent des objets) : une main va toucher un point précis du
+        monde à l'écran, quelle que soit la caméra. gestes = [{qui, bras: 'g'|'d'|None, cible, t0, t1, montee}] où cible =
+        (x, y, z) ou (autre_perso, x_px, y_px) (un point de son dessin : épaule, main, tête…) ou une fonction f(frame) → Vector.
+        Pour chaque image : rayon caméra → cible, coupé par le plan de la carte → point du dessin en px → opts.reach de toi2d
+        (la main y va, le coude se plie). bras None = le bras du côté de la cible dans le dessin. La main part à t0, touche de
+        t0 + montee à t1, puis revient (montee = durée de l'aller et du retour, s). À appeler APRÈS orienter() (la carte peut être retournée). Écrit "atteint" dans persos_json."""
+        import json
+        cfg = json.load(open(persos_json)); sc, f0 = self.sc, self.sc.frame_current
+        par = {P['nom']: P for P in cfg['persos']}
+        res = {}
+        for f in range(1, nb_images + 1):
+            sc.frame_set(f); self.tourner(sc)
+            cam = sc.camera
+            if not cam:
+                continue
+            cp = cam.matrix_world.translation
+            for g in gestes:
+                if g['qui'] not in par:
+                    continue
+                t = (f - 1) / fps; m = g.get('montee', 0.25)
+                w = max(0.0, min(1.0, (t - g['t0']) / m, (g['t1'] + m - t) / m))   # part à t0, y est de t0 + montee à t1, revient
+                if w <= 0:
+                    continue
+                w = w * w * (3 - 2 * w)   # départ et arrivée en douceur
+                c = g['cible']
+                q = c(f) if callable(c) else (self.point_carte(c[0], c[1], c[2]) if isinstance(c[0], str) else Vector(c))
+                ob = self._ob(g['qui']); M = ob.matrix_world; n = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
+                o = M.translation; r = q - cp; den = r.dot(n)
+                if abs(den) < 1e-6:
+                    continue
+                pt = cp + r * ((o - cp).dot(n) / den)
+                loc = M.inverted() @ pt
+                x, y = 300 + loc.x / self.px, 975 - loc.z / self.px
+                i = {'g': 0, 'd': 1}.get(g.get('bras'), 1 if x >= 300 else 0)
+                res.setdefault(g['qui'], {})[f] = [i, round(x, 1), round(y, 1), round(w, 3)]
+        sc.frame_set(f0)
+        for nom, d in res.items():
+            par[nom]['atteint'] = [d.get(f) for f in range(1, nb_images + 1)]
+        json.dump(cfg, open(persos_json, 'w'))
+        return res
 
     def recharger(self):
         """Après avoir redessiné les PNG (cartes_toi.js) : relit les images et le rectangle du dessin de chaque carte."""

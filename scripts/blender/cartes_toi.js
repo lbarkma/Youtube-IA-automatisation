@@ -33,7 +33,27 @@ const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête dep
   poing: [0.40, 0.25, 0.20, -0.30], paume: [0.30, 0.40, 0.42, 0.30], joue: [0.30, 0.30, 0.08, -0.55],
   boit: [0.32, 0.34, 0.04, -0.42], gobelet: [0.24, 0.48, 0.20, 0.30], lit: [0.30, 0.46, 0.12, 0.16], porte: [0.12, 0.48, 0.26, 0.92],
   clap_a: [0.36, 0.40, 0.14, 0.12], clap_b: [0.26, 0.44, -0.22, 0.14], bras_haut: [0.40, -0.15, 0.48, -0.75],
+  // 21/12 bibliothèque façon TOI (x < 0 = vers le milieu du corps ; la tête est vers y ≈ -0,64, la bouche vers -0,42)
+  bouche: [0.22, 0.20, -0.36, -0.36], croise_a: [0.14, 0.40, -0.52, 0.30], croise_b: [0.16, 0.44, -0.48, 0.40],
+  gratte: [0.62, -0.30, 0.02, -1.02], menton: [0.18, 0.44, -0.34, -0.20], victoire: [0.30, -0.42, 0.36, -1.08],
+  hausse: [0.40, 0.30, 0.66, 0.06], pointe: [0.56, 0.04, 1.06, -0.04], pouce: [0.40, 0.36, 0.52, 0.02],
+  v: [0.38, -0.02, 0.44, -0.58], coeur: [0.18, 0.44, -0.28, 0.26], visiere: [0.48, -0.22, -0.18, -0.80],
+  supplie: [0.24, 0.42, -0.40, 0.10], facepalm: [0.24, 0.10, -0.40, -0.62], chut: [-0.18, 0.36, -0.40, -0.06],
+  frotte: [0.20, 0.46, -0.36, 0.28], oreille: [0.58, -0.10, 0.10, -0.70], sangle: [0.12, 0.32, 0.00, 0.10],
+  index_haut: [0.40, 0.10, 0.44, -0.62], dos: [0.10, 0.50, -0.10, 0.70], tend: [0.36, 0.26, 0.78, 0.20],
+  danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00],
 };
+// forme de la main et poing pour une pose (le reste : main ouverte)
+const FORMES = { poing: ['', 1], hanche: ['', 1], victoire: ['', 1], pointe: ['point', 1], pouce: ['pouce', 1], v: ['v', 0],
+  chut: ['point', 1], index_haut: ['point', 1], sangle: ['', 1], menton: ['', 1], dos: ['', 1, 0] };   // 3e valeur 0 = bras DERRIÈRE le corps
+// gestes à deux bras : "geste": [[t, "bras_croises"], …] remplace bras_g / bras_d (bras gauche, bras droit de l'IMAGE)
+const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche', 'hanche'], mains_bouche: ['bouche', 'bouche'],
+  victoire: ['victoire', 'victoire'], hausse: ['hausse', 'hausse'], supplie: ['supplie', 'supplie'], joues: ['joue', 'joue'],
+  frotte: ['frotte', 'frotte'], dos: ['dos', 'dos'], repos: ['repos', 'repos'], danse: ['danse_a', 'danse_b'],
+  reflechit: ['croise_a', 'menton'], gratte: ['repos', 'gratte'], pouce: ['repos', 'pouce'], v: ['repos', 'v'],
+  facepalm: ['repos', 'facepalm'], chut: ['repos', 'chut'], coeur: ['repos', 'coeur'], visiere: ['repos', 'visiere'],
+  oreille: ['repos', 'oreille'], pointe: ['repos', 'pointe'], index_haut: ['repos', 'index_haut'], coucou: ['repos', 'salut'],
+  deux_pouces: ['pouce', 'pouce'] };
 
 // Objets DESSINÉS dans le gant (toi2d appelle window.__propSprite.get(nom) → { img, w, h } en mètres).
 // Petits objets (h ≤ 0,3 m) : dessinés au-dessus de la main qui les serre ; grands : centrés sur la main (anse en haut).
@@ -88,7 +108,7 @@ async function main() {
   const b = await chromium.launch(); const p = await b.newPage();
   await p.setContent(`<canvas id=c width=${(600 + 2 * M) * K} height=${1000 * K}></canvas>`);
   await p.addScriptTag({ content: SPRITES_JS + src + `
-  const POSES = ${JSON.stringify(POSES)};
+  const POSES = ${JSON.stringify(POSES)}; const FORMES = ${JSON.stringify(FORMES)}; const GESTES = ${JSON.stringify(GESTES)};
   const L = (a, c, k) => a.map((v, i) => v + (c[i] - v) * k);
   const pose = (v) => typeof v === 'string' ? POSES[v] : v;
   // pose à pose : 4 images pour arriver (sortie rapide + petit dépassement), puis la pose tient
@@ -102,9 +122,12 @@ async function main() {
     const t = f / fps, sd = P.graine || 1;
     const micro = (k) => Math.sin(t * 3.1 + k + sd) * 0.012;   // la pose tient mais vit
     const joue = dans(P.joue, t);   // joue du piano / tape au clavier : les mains sautillent vite, chacune à son rythme
-    const bras = (keys, k) => { const a = suite(keys || [[0, 'repos']], t, fps);
+    const bras = (keys, k) => { keys = keys || [[0, 'repos']]; const a = suite(keys, t, fps);
       const jx = joue ? Math.sin(t * 19 + k * 2.1) * 0.06 : 0, jy = joue ? Math.max(0, Math.sin(t * 23 + k)) * -0.05 : 0;
-      return [a[0], a[1] + micro(k), a[2] + micro(k + 1) + jx, a[3] + micro(k + 2) + jy, 1, 0]; };
+      const nom = at(keys, t, 'repos'), fo = typeof nom === 'string' && FORMES[nom] || ['', 0];
+      return [a[0], a[1] + micro(k), a[2] + micro(k + 1) + jx, a[3] + micro(k + 2) + jy, fo[2] ?? 1, fo[1], null, fo[0] || null]; };
+    if (P.geste && !P._geste) {   // gestes à deux bras → clés de chaque bras
+      P._geste = 1; P.bras_g = P.geste.map(([t0, n]) => [t0, GESTES[n] ? GESTES[n][0] : n]); P.bras_d = P.geste.map(([t0, n]) => [t0, GESTES[n] ? GESTES[n][1] : n]); }
     let g_ = bras(P.bras_g, 1), d_ = bras(P.bras_d, 4);
     if (dans(P.applaudit, t)) {   // applaudit : les deux mains se rejoignent ~4 fois par seconde
       const k = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 3.6 + sd), a = L(POSES.clap_a, POSES.clap_b, k);
@@ -128,9 +151,12 @@ async function main() {
     const cligne = ((t + sd * 0.37) % 2.3) < 0.12;
     // téléphone : qui filme montre l'écran allumé, sinon on voit le dos (bloc photo en haut) ; toujours droit dans le gant
     const tel = (h, keys) => h !== 'phone' ? h : (at(keys, t, 'repos') === 'filme' ? 'tel_filme' : 'tel');
-    const held = P.tient ? [tel(P.tient[0], P.bras_g), tel(P.tient[1], P.bras_d)] : [null, null];
+    const tient = at(P.tient_t, t, P.tient);   // tient_t : [[t, [g, d]], …] l'objet change de main (passé de main à main)
+    const held = tient ? [tel(tient[0], P.bras_g), tel(tient[1], P.bras_d)] : [null, null];
+    const at_ = P.atteint ? P.atteint[Math.min(f, P.atteint.length - 1)] : null;   // Cartes.atteindre : la main va à un point précis
+    const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3] } : undefined;
     drawTOI(g, P.o || {}, P.x || {}, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
-      bodyTurn: bt, blink: cligne ? 1 : 0, held, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
+      bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
     return cv.toDataURL('image/png');
   };` });
   for (const P of cfg.persos) {

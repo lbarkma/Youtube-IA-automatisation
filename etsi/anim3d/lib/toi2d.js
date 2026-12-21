@@ -190,7 +190,9 @@ function hairFront(g, H, hc, col, style, x, seed, facing) {
  * o : tenue (outfitOf de chars2d), x : détails, P : pose (look() de chars2d), opts : { facing, blink, t, seed, armPose, onArms, white, hairStyle, hoodie }
  */
 // 11/12 gant blanc à 4 doigts façon TOI (paume + 3 doigts visibles + pouce, poignet à revers), orienté dans l'axe de l'avant-bras
-export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
+// forme (21/12, poses façon TOI) : 'point' (index tendu), 'pouce' (pouce levé), 'v' (deux doigts), sinon main ouverte / poing
+export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
+  if (forme === 'point' || forme === 'pouce' || forme === 'v') fist = true;
   const ang = Math.atan2(hy - elbow[1], hx - elbow[0]);
   g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2); const k = S * 1.4;
   const shade = mul(col, 0.86);
@@ -241,9 +243,16 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held) {
     for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; g.fillRect(Math.sin(an) * 25 * k - 1.2 * k, cy - Math.cos(an) * 25 * k - 1.2 * k, 2.4 * k, 2.4 * k); }
     g.restore(); stroke(g, [[0, cy], [0, cy - 20 * k]], 4, '#2a2a3a'); stroke(g, [[0, cy], [13 * k, cy + 6 * k]], 4, '#2a2a3a');
     ell(g, 0, cy, 4 * k, 4 * k, '#d8433a', 0); shape(g, c => rrect(c, -8 * k, cy - 52 * k, 8 * k, cy - 42 * k, 3 * k), '#9aa0aa', 4); }
-  // pouce
-  g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
-  shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6); g.restore();
+  if (forme === 'point') {   // index tendu dans l'axe de l'avant-bras, devant le poing
+    g.save(); g.translate(-side * 9 * k, 16 * k); shape(g, c => rrect(c, -9.5 * k, 0, 9.5 * k, 60 * k, 9.5 * k), col, 6); g.restore(); }
+  if (forme === 'v') {   // deux doigts écartés (V)
+    for (const [dx, rot] of [[-12, 0.28], [4, -0.12]]) { g.save(); g.translate(dx * k * side, 14 * k); g.rotate(rot * side);
+      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, 44 * k, 8.5 * k), col, 6); g.restore(); } }
+  if (forme === 'pouce') {   // pouce levé : toujours vers le HAUT de l'image, quel que soit l'angle du bras
+    g.save(); g.rotate(-(ang - Math.PI / 2)); shape(g, c => rrect(c, -9 * k, -40 * k, 9 * k, 2 * k, 9 * k), col, 6); g.restore();
+  } else {   // pouce
+    g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
+    shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6); g.restore(); }
   g.restore();
 }
 
@@ -319,12 +328,14 @@ export function drawTOI(g, o, x, P, opts) {
         hnd = [hnd[0] + (tgt[0] - hnd[0]) * wc, hnd[1] + (tgt[1] - hnd[1]) * wc]; e = [e[0] + s * 18 * wc, e[1]]; } }
     let RC = opts.reach;
     if (RC && bend) { const c = Math.cos(-bs * bend), sn = Math.sin(-bs * bend), dx = RC.x - cx, dy = RC.y - hip; RC = { ...RC, x: cx + dx * c - dy * sn, y: hip + dx * sn + dy * c }; }   // cible ramenée dans le repère penché   // 12/12 main qui va À un point précis (donner / prendre la pièce : les mains se touchent)
-    if (RC && RC.w > 0 && RC.i === (s < 0 ? 0 : 1)) { const w = RC.w, tx = hnd[0] + (RC.x - hnd[0]) * w, ty = hnd[1] + (RC.y - hnd[1]) * w;
+    if (RC && RC.w > 0 && RC.i === (s < 0 ? 0 : 1)) {   // 21/12 c'est la PAUME (pas le poignet) qui se pose sur la cible : le gant dépasse de ~24k devant le poignet
+      const du = Math.hypot(RC.x - S0[0], RC.y - S0[1]) || 1, kg = S * 1.4 * 24, rx = RC.x - (RC.x - S0[0]) / du * kg, ry = RC.y - (RC.y - S0[1]) / du * kg;
+      const w = RC.w, tx = hnd[0] + (rx - hnd[0]) * w, ty = hnd[1] + (ry - hnd[1]) * w;
       const L = Math.hypot(tx - S0[0], ty - S0[1]), full = 2 * HH * S * 0.5, mx = (S0[0] + tx) / 2, my = (S0[1] + ty) / 2;
       const bend = Math.sqrt(Math.max(0, full * full - (L / 2) * (L / 2))) * 0.6;   // coude plié vers le bas quand la main est proche
       const nx = -(ty - S0[1]) / (L || 1), ny = (tx - S0[0]) / (L || 1), sg = ny >= 0 ? 1 : -1;
       const e2 = [mx + nx * bend * sg, my + ny * bend * sg]; e = [e[0] + (e2[0] - e[0]) * w, e[1] + (e2[1] - e[1]) * w]; hnd = [tx, ty]; }
-    armPts.push({ pts: [S0, e, hnd], front: ba > 0.75 ? s === bs : (ap[4] === 1 || ap[3] < 0.3), side: s, fist: ap[5] === 1, heldX: ap[6] || null, far: ba > 0.75 && s === -bs });
+    armPts.push({ pts: [S0, e, hnd], front: ba > 0.75 ? s === bs : (ap[4] === 1 || ap[3] < 0.3), side: s, fist: ap[5] === 1, heldX: ap[6] || null, forme: ap[7] || null, far: ba > 0.75 && s === -bs });
   }
   const sleeve = jacket;
   const drawArm = (a) => {
@@ -332,7 +343,7 @@ export function drawTOI(g, o, x, P, opts) {
     const [hx, hy] = a.pts[2], s = a.side;
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
     const hcol = opts.white ? '#ffffff' : headCol;
-    glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX);
+    glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX, a.forme);
   };
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
   const armOn = (a) => !(opts.armOff && opts.armOff[a.side < 0 ? 0 : 1]);   // 14/12 bras caché : c'est le bras 3D d'un objet qui joue (la mère verse le jus)
