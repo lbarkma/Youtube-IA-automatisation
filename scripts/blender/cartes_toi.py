@@ -18,9 +18,14 @@ import math
 import os
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 PX = 0.00196
+# 21/12 Bryan : « on voit parfois que c'est juste un perso en 2D », « quand la caméra se baisse (contre-plongée) on voit
+# bien que c'est du 2D ». Une carte vue de biais se tasse (dessin écrasé, tête plus petite que les pieds) : c'est ce qui
+# trahit le carton. RÈGLE : une carte est toujours vue de face, à ±BIAIS_MAX près, quel que soit l'angle de la caméra.
+INCLINE_MAX = 55.0   # cartes tournées vers la caméra : basculées (autour des pieds) jusqu'à 55° pour faire face en plongée/contre-plongée
+BIAIS_MAX = 25.0     # cartes fixes (accrochées, couchées, de dos voulu) : ramenées à 25° max de la caméra, autour de leur pivot
 
 
 def _plan(nom, w, h, z0, plan='XZ'):
@@ -125,10 +130,19 @@ class Cartes:
         droite = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
         for ob in self.cartes:
             if ob.name in self.fixes:
+                self._face(ob, cp)
                 continue
             base = Vector(ob['base']) if 'avance' in ob else ob.matrix_world.translation
             d = cp - base
             ob.rotation_euler.z = math.atan2(d.x, -d.y)   # la face (-Y) regarde la caméra : jamais le dos (image en miroir)
+            # contre-plongée / plongée : la carte bascule autour de ses pieds pour rester perpendiculaire au regard
+            b = ob.get('boite', [0, 0, 0, 1.7]); hc = (b[1] + b[3]) / 2 * abs(ob.scale.z)
+            dz = cp.z - (base.z + hc); dh = math.hypot(d.x, d.y)
+            th = max(-INCLINE_MAX, min(INCLINE_MAX, -math.degrees(math.atan2(dz, max(0.05, dh)))))
+            ob.rotation_euler.x = math.radians(th)
+            for ch in ob.children:   # l'ombre au sol reste à plat
+                if ch.name.startswith('o_'):
+                    ch.rotation_euler.x = -math.radians(th)
             if 'avance' in ob:   # passe DEVANT un autre perso sans changer à l'écran : glissé vers la caméra le long du rayon
                 av = ob['avance']; a = av[max(0, min(len(av) - 1, sc.frame_current - 1))]
                 k = max(0.2, 1 - a / max(0.01, d.length))
@@ -139,6 +153,55 @@ class Cartes:
                 ob.scale.x = abs(ob.scale.x) * (1 if sens[i] >= 0 else -1)
             elif ob.get('miroir', 1):
                 ob.scale.x = -abs(ob.scale.x) if droite.x < 0 else abs(ob.scale.x)
+
+    def pivot(self, nom, x, y, biais_max=None):
+        """Point du dessin (px de cartes_toi.js) qui ne bouge pas quand une carte FIXE est ramenée face à la caméra :
+        la main sur la poignée, le dos posé au plafond… biais_max (°) : 180 = jamais ramenée."""
+        ob = self._ob(nom); ob['pivot'] = [(x - 300) * self.px, 0.0, (975 - y) * self.px]
+        if biais_max is not None:
+            ob['biais_max'] = biais_max
+
+    def _face(self, ob, cp):
+        """Carte fixe : rotation de départ gardée, sauf si la caméra la voit à plus de biais_max (dessin écrasé) : elle
+        tourne alors du surplus, autour de son pivot (par défaut le milieu du dessin)."""
+        if 'rot0' not in ob:
+            ob['rot0'] = list(ob.rotation_euler)
+        anim = ob.animation_data and ob.animation_data.action and any(
+            getattr(fc, 'data_path', '') == 'location' for fc in self._fcs(ob))
+        if not anim:
+            if 'loc0' not in ob:
+                ob['loc0'] = list(ob.location)
+            L0 = Vector(ob['loc0'])
+        else:
+            L0 = Vector(ob.location)   # courbes déjà évaluées pour cette image (frame_change_post)
+            if 'loc_cle' in ob and (Vector(ob['loc_cle']) - ob.location).length < 1e-5:
+                L0 = Vector(ob['loc_dec'])   # même image rappelée : location déjà décalée par nous
+        from mathutils import Euler
+        R0 = Euler(ob['rot0']).to_matrix()
+        S = Matrix.Diagonal(Vector(ob.scale))
+        b = ob.get('boite', [0, 0, 0, 1.7])
+        p = Vector(ob['pivot']) if 'pivot' in ob else Vector(((b[0] + b[2]) / 2, 0, (b[1] + b[3]) / 2))
+        P = L0 + R0 @ (S @ p)
+        n0 = R0 @ Vector((0, -1, 0)); v = (cp - P).normalized()
+        a = math.degrees(n0.angle(v)); amax = ob.get('biais_max', BIAIS_MAX)
+        R = R0
+        if amax < a <= 100.0:   # au-delà de 100° la caméra est derrière : carte de dos voulue, on n'y touche pas
+            ax = n0.cross(v)
+            if ax.length > 1e-6:
+                R = Matrix.Rotation(math.radians(a - amax), 3, ax.normalized()) @ R0
+        ob.rotation_euler = R.to_euler('XYZ')
+        loc = P - R @ (S @ p)
+        if anim:
+            ob['loc_dec'] = list(L0); ob['loc_cle'] = list(loc)
+        ob.location = loc
+        for ch in ob.children:   # l'ombre garde son orientation de départ
+            if ch.name.startswith('o_'):
+                ch.rotation_euler = (R.inverted() @ R0).to_euler('XYZ')
+
+    @staticmethod
+    def _fcs(ob):
+        a = ob.animation_data.action
+        return list(a.fcurves) if hasattr(a, 'fcurves') else [fc for l in a.layers for s in l.strips for bag in s.channelbags for fc in bag.fcurves]
 
     def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24, pas=1):
         """RÈGLE (20/12, Bryan : « impressionné mais il ne regarde même pas le piano ») : chaque perso regarde ce qui
