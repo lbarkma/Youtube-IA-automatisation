@@ -44,7 +44,7 @@ def mixer_voix(voix, tmp):
 
 FT = lambda n: ImageFont.truetype(str(ICI.parents[3] / 'assets/fonts/Fredoka-Bold.ttf'), n)
 JAUNE = re.compile(r"^(\d+|un|deux|dix|cent|cents|cinq|mille|jamais|toi|demain|promis|fois)[!?.…,:»]*$", re.I)
-def sous_titre(im, txt, dt):
+def sous_titre(im, txt, dt, y0=1372):
     d = ImageDraw.Draw(im); mots = txt.split(); n = 96; f = FT(n)
     lignes, cur = [], []
     for m in mots:
@@ -52,7 +52,7 @@ def sous_titre(im, txt, dt):
         cur.append(m)
     lignes.append(cur)
     while max(d.textlength(' '.join(l), font=f) for l in lignes) > 960: n -= 4; f = FT(n)
-    k = 1 + .10 * max(0, 1 - dt / .12); f = FT(int(n * k)); y = 1372 - 56 * (len(lignes) - 1)
+    k = 1 + .10 * max(0, 1 - dt / .12); f = FT(int(n * k)); y = y0 - 56 * (len(lignes) - 1)
     for l in lignes:
         x = 540 - d.textlength(' '.join(l), font=f) / 2
         for m in l:
@@ -61,9 +61,9 @@ def sous_titre(im, txt, dt):
         y += 118
 def choix(im, t):
     d = ImageDraw.Draw(im); tA, tB = w(19, 'A') - .05, w(19, 'B') - .05
-    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1010), (tB, 'B', 'Partir avec Léa', '#3f8cff', 1160)):
+    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1200), (tB, 'B', 'Partir avec Léa', '#3f8cff', 1335)):
         if not t0 <= t < T[20]: continue
-        k = min(1, (t - t0) / .16); k = k + .12 * math.sin(math.pi * k); ww, h = 880 * k, 122 * k; x0, y0 = 540 - ww / 2, y - h / 2
+        k = max(.4, min(1, (t - t0) / .16)); k = k + .12 * math.sin(math.pi * k); ww, h = 840 * k, 122 * k; x0, y0 = 540 - ww / 2, y - h / 2
         d.rounded_rectangle([x0, y0 + 9, x0 + ww, y0 + h + 9], h / 2, fill='#2b2470'); d.rounded_rectangle([x0, y0, x0 + ww, y0 + h], h / 2, fill=col, outline='#2b2470', width=8)
         r = h / 2 - 14; cx, cy = x0 + h / 2 + 4, y0 + h / 2; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill='#ffffff'); d.text((cx, cy), lettre, font=FT(int(72 * k)), fill=col, anchor='mm'); d.text((cx + r + 30, cy), txt, font=FT(int(66 * k)), fill='#ffffff', anchor='lm')
 def main(src, voix, caps, sortie):
@@ -78,7 +78,7 @@ def main(src, voix, caps, sortie):
         if len(b) < W * H * 3: break
         t = (n + .5) / 24; im = Image.frombytes('RGB', (W, H), b)
         c = [c for c in caps if c['s'] - .02 <= t < c['e'] + .10]
-        if c: sous_titre(im, c[-1]['w'], t - c[-1]['s'])
+        if c: sous_titre(im, c[-1]['w'], t - c[-1]['s'], 1470 if w(19, 'A') - .1 <= t < T[20] else 1372)
         choix(im, t); o.stdin.write(im.tobytes()); n += 1
     o.stdin.close(); o.wait(); print(n, 'images', round(n / 24, 2), 's', os.path.getsize(sortie) // 1000, 'ko')
 if __name__ == '__main__': main(*sys.argv[1:5])
