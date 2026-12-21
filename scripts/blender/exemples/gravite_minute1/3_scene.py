@@ -154,6 +154,11 @@ for fc in _fcurves(glace):
 glace.rotation_euler = (0, 0, 0); glace.keyframe_insert('rotation_euler', frame=F(0))
 glace.rotation_euler = (0, math.pi, 0); glace.keyframe_insert('rotation_euler', frame=F(CHUTE - 4.6))   # retombe la boule en bas
 interp(glace, 'CONSTANT', 'rotation_euler')
+# RÈGLE objets mous (physique_toi) : à l'impact la boule s'écrase sur la casquette, le cornet s'enfonce, des gouttes
+# roses jaillissent et coulent (boule retournée : son +Z local pointe vers la casquette)
+from physique_toi import ecraser, suivre, eclaboussures
+suivre(gc, ecraser(gb, F(CHUTE), 0.07, axe=2, signe=+1))
+eclaboussures('glace_goutte', GC + Vector((0, 0, 0.02)), 0.17, boule, F(CHUTE), n=7, taille=0.03, coulure=0.18)
 # horloge : 23 h 59 min 50 s → minuit, puis 6 h 00 → 6 h 05
 def heure(t, h, m, s):
     # angles CONTINUS (secondes depuis 0 h) : avec h % 12, 23 h 59 → 0 h faisait faire un tour complet à l'envers aux aiguilles
