@@ -60,7 +60,7 @@ if DEC == 'K':
     S('k2', Q(-.35, -2.0, 1.25), Q(-.4, -1.85, 1.25), Q(-1.0, -.3, 1.12), lens=38, focus=co('hero_assis'))
     S('k3', Q(.45, -.45, 1.45), Q(.55, -.32, 1.45), Q(1.55, .75, 1.58), lens=34, focus=co('mere'))
     S('k4', Q(-1.5, -2.75, 1.65), Q(-1.42, -2.62, 1.63), Q(.3, .3, 1.2), lens=27, fstop=5.6)
-    S('k5', Q(1.0, -1.6, 1.5), Q(.95, -1.4, 1.5), Q(.62, 1.5, 1.42), lens=25, fstop=4, focus=co('hero_part'))
+    S('k5', Q(1.0, -1.6, 1.5), Q(.95, -1.5, 1.5), Q(.8, 1.5, 1.42), lens=23, fstop=4, focus=co('hero_part'))
     C.installer(); X = Chiffres(sc, C, REPO)
     X.poser('mere', [(0, '6000'), (T[3] + .55, '5999')], haut=75)
     VISE = {'mere': [[0, Q(.05, -1, 1.5)], [T[2] - .1, 'hero_assis'], [T[3], 'hero_part']], 'hero_assis': [[0, Q(-.2, -2, 1.1)], [T[2], 'mere']], 'hero_part': [[0, 'mere']]}
@@ -175,7 +175,7 @@ if DEC == 'M':
     S('m13d', (-4.75, -.25, 1.5), (-4.68, -.05, 1.52), (-4.36, .85, 1.55), lens=36, focus=co('hero'))
     S('ph5', (-4.7, -.6, 1.6), (-4.7, -.5, 1.6), (-5.2, 1.5, 1.0), lens=30, fstop=2)
     S('m14', (-4.9, -.75, 1.5), (-4.8, -.55, 1.52), (-4.42, .85, 1.5), lens=34, focus=co('hero'))
-    S('m14b', (-4.25, -2.3, 1.45), (-4.15, -2.15, 1.45), (-4.3, .9, 1.45), lens=28, fstop=4, focus=co('hero'))
+    S('m14b', (-4.25, -2.3, 1.45), (-4.15, -2.2, 1.45), (-4.25, .9, 1.45), lens=25, fstop=4, focus=co('hero'))
     k0, k1, kd, k2 = w(18, 'Mamie') + .1, w(18, 'Cent'), w(18, 'Dix'), w(18, 'UN')
     S('m14c', (-5.15, -.6, 1.6), (-5.18, -.45, 1.62), (-5.4, 1.34, 1.72), lens=34, focus=co('mamie'))
     S('m15c', (-3.2, -1.35, 1.5), (-3.25, -1.2, 1.5), (-3.5, .7, 1.5), lens=30, fstop=4, focus=co('hero'))
@@ -183,7 +183,7 @@ if DEC == 'M':
     P.shot(k1, k2, (-5.25, -.12, 1.7), (-5.28, -.05, 1.72), (-5.4, 1.34, 1.86), lens=36, focus=co('mamie'))
     P.shot(k2, FIN['m15'], (-5.35, .02, 1.78), (-5.35, .15, 1.8), (-5.4, 1.34, 1.92), lens=36, focus=co('mamie'))
     S('m15b', (-3.55, -1.0, 1.5), (-3.5, -.8, 1.52), (-3.35, .35, 1.5), lens=34, focus=co('hero'))
-    S('m16', (-5.1, -.85, 1.55), (-5.15, -.65, 1.5), (-5.4, 1.1, 1.42), lens=34, focus=co('mamie'))
+    S('m16', (-5.1, -.85, 1.55), (-5.15, -.7, 1.55), (-5.4, 1.1, 1.58), lens=31, focus=co('mamie'))
     S('m17', (-5.15, -.5, 1.68), *sel[1:], lens=33, focus=co('mamie'))
     C.installer(); X = Chiffres(sc, C, REPO, avance=.55); d = w(14, 'Dix')
     X.poser('mamie', [(0, '1'), (d, '10'), *roule(c1 - .22, c1 + .02, 10, 100, .05), *roule(c2 - .1, c2 + .35, 100, 500, .05), *roule(k0, k1 + .02, 500, 100, .06), (kd, '10'), (k2, '1'), *roule(w(19, 'remonte') - .1, w(19, 'remonte') + .4, 1, 500, .05), (T[20], '1'), (w(20, 'combien'), '?')], haut=20,
@@ -196,7 +196,7 @@ for js in JS: C.orienter(VISE, js, N, pas=2, seules=SEUL)
 for js in JS:   # jamais un profil pur : de 3/4 on voit les deux yeux, donc l'émotion (sauf ceux qui marchent)
     cfg = json.load(open(js))
     for p in cfg['persos']:
-        if 'orient' in p and not p['nom'].startswith('x_marche'): p['orient'] = [[min(k, .55), d_] for k, d_ in p['orient']]
+        if 'orient' in p and not p['nom'].startswith('x_marche'): p['orient'] = [[k if p['nom'] == 'hero' and any(a <= i / 24 < b for a, b in p.get('marche_t') or []) else min(k, .55), d_] for i, (k, d_) in enumerate(p['orient'])]   # il court : de profil
     json.dump(cfg, open(js, 'w'))
 if os.environ.get('REDESSINE', '1') == '1':
     ps = [subprocess.Popen(['node', REPO + '/scripts/blender/cartes_toi.js', js, f'/tmp/fois/cartes_{DEC}'], env=dict(os.environ, IMAGES=','.join(map(str, SEUL)))) for js in JS]
