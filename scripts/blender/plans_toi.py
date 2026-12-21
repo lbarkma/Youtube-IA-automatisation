@@ -35,8 +35,9 @@ def _ease_all(o, mode="BEZIER"):
 
 
 class Plans:
-    def __init__(self, sc, fps=24, sensor=36.0, flou_toi=1.4):
-        """flou_toi : ouverture max (f/) d'un plan dont la mise au point est sur un perso (None = libre)."""
+    def __init__(self, sc, fps=24, sensor=36.0, flou_toi=2.8):
+        """flou_toi : ouverture max (f/) d'un plan dont la mise au point est sur un perso (None = libre). 2,8 et pas 1,4 :
+        21/12 Bryan trouvait l'image « un peu floue » à f/1,4 (décor trop fondu)."""
         self.sc, self.fps, self.sensor, self.flou_toi = sc, fps, sensor, flou_toi
         self.n = 0; self.cuts = []
 

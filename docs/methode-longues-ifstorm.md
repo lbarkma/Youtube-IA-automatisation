@@ -405,7 +405,20 @@ puis seulement faire une scène de ~15 s montée comme TOI. Outils (tous dans `s
   rend en morceaux sur 20 machines puis monte et mixe → release `rendus-3d`. Essai : 4 s en 7 min tout compris. Ne rendre que
   les images que le montage utilise ; le fond d'un insert est flouté, il peut être rendu en petit.
 
-## 19. Décors, matières et lumière au niveau de TOI (21/12), pour les longues ET les Shorts
+## 19. Persos dans la pièce, couleurs, objets mous (21/12, retours de Bryan sur la minute « gravité »)
+
+- **Une carte se voit toujours de face** (`cartes_toi.tourner`) : elle bascule vers la caméra en plongée et en
+  contre-plongée (55° max), autour des pieds quand ils sont dans le cadre, autour du point visé en gros plan (sinon
+  le visage recule et sort du net). Les cartes fixes (accrochées, allongées) sont ramenées à 25° max de la caméra
+  autour de leur `Cartes.pivot` (la main sur la poignée, le dos au plafond).
+- **Couleurs** : la finition du montage (`finition_toi.py`) peut éclaircir, mais ne baisse JAMAIS la saturation ni la
+  netteté. Bryan a rejeté une image « pâle et un peu floue » (−30 % de saturation, voile flou). TOI est à la fois
+  clair, saturé et net. Fond derrière un perso : f/2,8 max (`Plans.flou_toi`), pas plus flou.
+- **Objets mous** (`physique_toi.py`) : une glace, un gâteau, une boule de neige… qui tombe ou est lancée ne reste
+  jamais intacte. Elle s'écrase (`ecraser`), ce qui est posé dessus suit (`suivre`), des gouttes jaillissent et
+  coulent (`eclaboussures`). Un objet dur rebondit ou se casse. Jamais un arrêt net sans réaction.
+
+## 20. Décors, matières et lumière au niveau de TOI (21/12), pour les longues ET les Shorts
 
 Bryan (21/12) : « analyse-la image par image, et je veux atteindre le même niveau de qualité pour les Shorts et les longues »
 (TOI « grand-mère »). Relevé sur 1 197 images (une par seconde, 14:29-14:50 non captées) : nos persos étaient déjà proches.

@@ -91,5 +91,5 @@ Chiffres Studio au 13/12 14h30 (vues, « ont continué de regarder », part moye
 
 ## Décors des Shorts Blender (21/12)
 
-Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §19).
+Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §20).
 Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet choc entre en entier dans l'image.
