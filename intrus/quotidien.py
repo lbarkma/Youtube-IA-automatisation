@@ -154,6 +154,21 @@ def unique_title(episode: int, objs: list[str], used: set[str]) -> str:
     return f"Find The Odd One Out! Puzzle Number {episode}"
 
 
+# 21/12 : description différente d'un Short à l'autre (la même depuis le 01/12 = signal de contenu répétitif)
+DESCS = [
+    "5 levels, each one harder. Level 5 is impossible... can you beat it?\nToday: {names}.\n\n"
+    "Comment your level!\n\n#shorts #oddoneout #puzzle #braintest",
+    "Only sharp eyes reach level 5. Spot the emoji that is different before the timer ends!\nIn this one: {names}.\n\n"
+    "Which level stopped you? Tell me in the comments.\n\n#shorts #findtheoddoneout #emojipuzzle #eyetest",
+    "One emoji is not like the others. Can you find it in every level?\nEmojis: {names}.\n\n"
+    "Follow for a new odd one out puzzle every day!\n\n#shorts #oddoneout #emojichallenge #visualpuzzle",
+    "Quick eye test: find the odd emoji in 5 levels, from easy to impossible.\nToday's emojis: {names}.\n\n"
+    "Comment the level you reached!\n\n#shorts #spotthedifference #oddoneout #brainteaser",
+    "Level 1 is easy. Level 5 breaks almost everyone. How far can you go?\nFeaturing: {names}.\n\n"
+    "Drop your level below and challenge a friend!\n\n#shorts #oddoneout #puzzlegame #iqtest",
+]
+
+
 def metadata(episode: int, ep, used: set[str] | None = None) -> tuple[str, str]:
     used = used or set()
     if ep.theme in ("noel", "cahier"):
@@ -161,8 +176,10 @@ def metadata(episode: int, ep, used: set[str] | None = None) -> tuple[str, str]:
         title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
     else:
         title = f"{unique_title(episode, [lv.obj for lv in ep.levels], used)} #{episode}"
-    names = ", ".join(lv.obj for lv in ep.levels)
+    names = ", ".join(lv.obj.replace("_", " ").replace("-", " ") for lv in ep.levels)
     intro = "Christmas edition! " if ep.theme == "noel" else ""
+    if ep.theme == "emoji":
+        return title[:100], DESCS[episode % len(DESCS)].format(names=names)
     if ep.theme == "cahier":
         intro = "Try to find the odd one before my marker does! "
     desc = (intro + "5 levels, each one harder. Level 5 is impossible... can you beat it?\n"
@@ -235,6 +252,8 @@ def main() -> int:
     # de l'avant-dernier (13/12 : on alternait 2 groupes fixes d'objets → Shorts presque identiques à 2 épisodes d'écart).
     avoid = same[-1]["objects"] if same and theme != "noel" else []
     prefer_not = same[-2]["objects"] if len(same) > 1 and theme != "noel" else []
+    if theme == "":  # 21/12 Shorts emojis : aucun emoji des ~20 derniers Shorts (200 images en réserve)
+        avoid = [o for e in history["episodes"][-20:] for o in e.get("objects", [])]
     seed = seed_for(episode)
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}.mp4"
