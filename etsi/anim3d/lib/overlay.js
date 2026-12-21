@@ -33,6 +33,9 @@ function drop(g, x, y, s) { g.fillStyle = '#7fd3ff'; g.strokeStyle = '#1b3f9b'; 
 /** Dessine le calque pour l'instant t. ctx : {shot, u, tShot, focusScreen: [x,y] | null, spec} */
 export function drawOverlay(O, ctx) {
   const { g, W, H } = O; const { shot, u, t, tShot, spec, heads } = ctx;
+  // 21/12 : sur GitHub (Chrome logiciel, ~30 s par image) le calque n'était plus effacé d'une image à l'autre :
+  // panneaux « 214 » empilés et sous-titres superposés. On remet le canevas à zéro (taille + état + transformation).
+  O.c.width = W; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   g.clearRect(0, 0, W, H);
   const P = W < H;   // vertical 9:16 (Shorts)
   const S = P ? W / 1080 * 1.5 : H / 1080;
