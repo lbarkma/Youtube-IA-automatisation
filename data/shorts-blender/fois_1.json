@@ -71,7 +71,7 @@
     },
     {
      "who": "hero",
-     "text": "Demain, maman !",
+     "text": "Dimanche prochain, maman !",
      "to": "mere"
     }
    ],
@@ -165,7 +165,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu manges, tu ris, tu ne vois pas l'heure passer… Dix-sept heures cinquante ! La gare est à dix minutes. Si tu restes, tu ne reverras jamais Léa.",
+     "text": "Tu manges, tu ris, tu ne vois pas l'heure passer… Dix-sept heures cinquante ! La gare est à dix minutes. Si tu restes, tu ne reverras jamais Léa. Tu te lèves d'un bond.",
      "on": "hero",
      "show": "le téléphone du héros affiche 17:50 et un message de Léa"
     },
@@ -177,7 +177,7 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Et son chiffre retombe. Cent. Dix. UN. Parce que tu pars déjà. Comme à chaque « dimanche prochain ».",
+     "text": "[whispers] Et son chiffre retombe. Cent. Dix. UN. Parce que tu te connais. Si tu pars, ce sera encore « dimanche prochain »… et encore.",
      "on": "mamie",
      "show": "le compteur de Mamie, monté à 500 avec la promesse, dégringole"
     },

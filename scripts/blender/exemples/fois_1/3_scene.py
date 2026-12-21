@@ -112,7 +112,7 @@ if DEC == 'G':
     C.installer(); X = Chiffres(sc, C, REPO)
     un = w(4, 'deux')
     X.poser('lea', [(0, ''), (R['g3'] + .1, '57'), *roule(R['g3'] + .18, un, 57, 3, .09), (un + .02, '2'), (w(7, 'un'), '1')], haut=75, pulse=[(un, T[5]), (w(7, 'un'), R['g9b'])], plages=[(0, R['g5']), (R['g5b'], R['g8']), (R['g9'], R['g9b'])])
-    X.poser('lea_quai', [(0, '1')], haut=75, pulse=[(0, T[1]), (R['g12'], D)])
+    X.poser('lea_quai', [(0, '1')], haut=75, plages=[(0, T[1]), (R['g12'], D)], pulse=[(0, T[1]), (R['g12'], D)])
     for n, v, h in (('x_agent', '240', 75), ('x_filme', '3', 75), ('x_gamin', '12', 330), ('x_papa', '12', 85), ('x_cafe', '58', 75), ('x_bob', '4', 75), ('x_marche1', '2', 75), ('x_marche2', '7', 40), ('x_marche3', '31', 75)): X.poser(n, [(0, v)], haut=h, taille=.85, fois=False, plages=[(0, T[1]), (R['g1'], R['g2'])])
     TRAIN = (3.0, 17, 1.8); tel = lambda: None
     VISE = {'lea': [[0, (3, -2, 1.4)], [R['g3'], (1.0, 0, 1.45)], [T[5] - .1, 'hero']], 'lea_quai': [[0, (-.6, 9, 1.5)], [R['g12'], (-2.5, 8.5, 1.5)], [R['g12'] + .7, TRAIN], [R['g13'], (-.3, 9, 1.5)], [w(19, 'dire'), (.1, 9.6, 1.5)]],
@@ -152,7 +152,7 @@ if DEC == 'M':
     sel = [(-5.22, -.42, 1.7), (-5.22, -.36, 1.7), (-5.36, 1.34, 1.7)]   # cadrage de l'accroche, de l'appel et de la fin (la vidéo boucle)
     S('a0', *sel, lens=33, focus=co('mamie'))
     for a, b in APPEL[:2]: P.shot(a, b, (-5.3, -0.32, 1.72), (-5.3, -0.32, 1.72), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
-    S('m0', (-5.0, -.55, 1.5), (-5.1, -.2, 1.42), (-5.4, 1.3, 1.3), lens=36, focus=co('mamie'))
+    S('m0', (-5.0, -.55, 1.5), (-5.1, -.35, 1.46), (-5.4, 1.3, 1.5), lens=32, focus=co('mamie'))
     P.shot(*APPEL[2], (-5.3, -0.32, 1.72), (-5.3, -0.24, 1.72), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
     S('m1', (-.6, -3.9, 1.0), (-3.6, -3.9, 1.0), (-.8, -.55, 1.1), (-3.8, -.55, 1.1), lens=30, fstop=4, focus=co('hero'), lineaire=True)
     S('m2', (-5.15, -1.05, 1.4), (-5.05, -.85, 1.42), (-4.55, .85, 1.42), lens=34, focus=co('hero'))
@@ -161,7 +161,7 @@ if DEC == 'M':
     S('m5', (-4.95, -.75, 1.5), (-4.85, -.45, 1.55), (-4.42, .85, 1.52), lens=36, focus=co('hero'))
     S('m6', (-5.3, -0.32, 1.6), (-5.35, 0.08, 1.78), (-5.4, 1.34, 1.75), (-5.4, 1.34, 1.95), lens=36, focus=co('mamie'))
     S('m7', (-3.95, -.9, 1.15), (-4.05, -.7, 1.12), (-5.0, 1.4, 1.35), lens=30, fstop=5.6, focus=bpy.data.objects['ch_d'] if 'ch_d' in bpy.data.objects else None)
-    S('m8', (-4.8, -.3, 1.55), (-4.72, .0, 1.58), (-4.42, .85, 1.56), lens=36, focus=co('hero'))
+    S('m8', (-4.8, -.3, 1.55), (-4.72, .0, 1.58), (-4.36, .85, 1.58), lens=36, focus=co('hero'))
     S('m9', (-4.95, -1.75, 1.5), (-4.95, -1.55, 1.5), (-4.92, 1.2, 1.4), lens=30, fstop=4, focus=co('hero'))
     c1, c2 = w(14, 'Cent'), w(14, 'CINQ')
     P.shot(R['m10'], c1, (-5.3, -0.42, 1.65), (-5.3, -0.32, 1.67), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
@@ -172,17 +172,17 @@ if DEC == 'M':
     S('m13c', (-4.8, -.7, 1.35), (-4.95, -.55, 1.4), (-5.3, 1.2, 1.45), lens=30, fstop=4, focus=co('mamie'))
     S('ph4', (-4.7, -.6, 1.6), (-4.7, -.5, 1.6), (-5.2, 1.5, 1.0), lens=30, fstop=2)
     S('m14', (-4.9, -.75, 1.5), (-4.8, -.55, 1.52), (-4.42, .85, 1.5), lens=34, focus=co('hero'))
-    S('m14b', (-4.25, -2.3, 1.45), (-4.15, -2.15, 1.45), (-4.55, .9, 1.45), lens=28, fstop=4, focus=co('hero'))
+    S('m14b', (-4.25, -2.3, 1.45), (-4.15, -2.15, 1.45), (-4.3, .9, 1.45), lens=28, fstop=4, focus=co('hero'))
     k0, k1, kd, k2 = w(18, 'retombe'), w(18, 'Cent'), w(18, 'Dix'), w(18, 'UN')
     S('m14c', (-5.15, -.6, 1.6), (-5.18, -.45, 1.62), (-5.4, 1.34, 1.72), lens=34, focus=co('mamie'))
     P.shot(R['m15'], k1, (-5.3, -.35, 1.65), (-5.3, -.2, 1.67), (-5.4, 1.34, 1.8), lens=35, focus=co('mamie'))
     P.shot(k1, k2, (-5.25, -.12, 1.7), (-5.28, -.05, 1.72), (-5.4, 1.34, 1.86), lens=36, focus=co('mamie'))
     P.shot(k2, FIN['m15'], (-5.35, .02, 1.78), (-5.35, .15, 1.8), (-5.4, 1.34, 1.92), lens=36, focus=co('mamie'))
-    S('m15c', (-3.2, -1.35, 1.5), (-3.25, -1.2, 1.5), (-3.75, .7, 1.5), lens=30, fstop=4, focus=co('hero'))
+    S('m15c', (-3.2, -1.35, 1.5), (-3.25, -1.2, 1.5), (-3.5, .7, 1.5), lens=30, fstop=4, focus=co('hero'))
     S('m15b', (-3.55, -1.0, 1.5), (-3.5, -.8, 1.52), (-3.35, .35, 1.5), lens=34, focus=co('hero'))
     S('m16', (-5.1, -.85, 1.55), (-5.15, -.65, 1.5), (-5.4, 1.1, 1.42), lens=34, focus=co('mamie'))
     S('m17', (-5.15, -.5, 1.68), *sel[1:], lens=33, focus=co('mamie'))
-    C.installer(); X = Chiffres(sc, C, REPO); d = w(14, 'Dix')
+    C.installer(); X = Chiffres(sc, C, REPO, avance=.55); d = w(14, 'Dix')
     X.poser('mamie', [(0, '1'), (d, '10'), *roule(c1 - .22, c1 + .02, 10, 100, .05), *roule(c2 - .1, c2 + .35, 100, 500, .05), *roule(k0, k1 + .02, 500, 100, .06), (kd, '10'), (k2, '1'), (T[20], '1'), (w(20, 'combien'), '?')], haut=20,
             pulse=[(0, T[1]), (R['m6'], R['m7']), (k2, R['m15b']), (w(20, 'combien'), D)], plages=[(0, T[10]), (R['m3'], R['m5']), (R['m6'], R['m8']), (R['m9'], R['ph4']), (R['m14b'], R['m15b']), (R['m16'], D)])
     VISE = {'mamie': [[0, (-5.2, 0, 1.6)], [T[10], 'hero'], [R['m4'], (-4.7, .6, .9)], [T[13], 'hero'], [R['ph4'], 'hero'], [R['m16'], (-5.1, 0, 1.5)]], 'hero': [[0, 'marche'], [R['m2'], 'mamie'], [R['m14'], (-3.2, -1, 1.4)], [R['m14b'], (-2, -1, 1.3)], [R['m14b'] + .8, 'mamie'], [R['m15b'] + .25, (-3.5, -.9, 1.5)]]}
@@ -195,7 +195,6 @@ for js in JS:   # jamais un profil pur : de 3/4 on voit les deux yeux, donc l'é
     for p in cfg['persos']:
         if 'orient' in p and not p['nom'].startswith('x_marche'): p['orient'] = [[min(k, .55), d_] for k, d_ in p['orient']]
     json.dump(cfg, open(js, 'w'))
-if DEC == 'M': C.atteindre(JS[0], [{'qui': 'hero', 'cible': ('mamie', 400, 440), 't0': R['m9'] - .25, 't1': FIN['m9'] - .3, 'montee': .25, 'pose': True}], N) if any(F(R['m9']) <= f < F(FIN['m9']) for f in FR) else None
 if os.environ.get('REDESSINE', '1') == '1':
     ps = [subprocess.Popen(['node', REPO + '/scripts/blender/cartes_toi.js', js, f'/tmp/fois/cartes_{DEC}'], env=dict(os.environ, IMAGES=','.join(map(str, SEUL)))) for js in JS]
     assert all(p.wait() == 0 for p in ps)

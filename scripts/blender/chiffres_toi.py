@@ -54,8 +54,9 @@ def dessiner(txt, police, dossier, fois=True):
 
 
 class Chiffres:
-    def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46):
+    def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46, avance=0.0):
         self.sc, self.C, self.fps, self.taille = sc, cartes, fps, taille
+        self.avance = avance   # 0 à 0,8 : rapproche le chiffre de la caméra sans changer sa taille à l'image (toit, auvent ou poutre qui le couperait)
         self.police = os.path.join(repo, 'assets/fonts/Fredoka-Bold.ttf'); self.dossier = dossier; os.makedirs(dossier, exist_ok=True)
         self.liste = []
 
@@ -104,6 +105,7 @@ class Chiffres:
                 pop *= 1 + 0.13 * max(0.0, math.sin(t * 2 * math.pi * 1.9)) ** 2
             h1 = h * pop
             base = tete + haut_cam * (0.02 * d ** 0.5 + 0.018 * math.sin(t * 2.4 + c['ph'])) + (cp - tete).normalized() * 0.06
+            base = base.lerp(cp, self.avance); h1 *= 1 - self.avance
             o = c['obs'][v]; o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))
 
     def installer(self):

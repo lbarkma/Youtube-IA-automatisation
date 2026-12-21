@@ -35,7 +35,7 @@ json.dump({'fps': 24, 'duree': D, 'echelle': 2, 'marge': 300, 'persos': G}, open
 CAP = {'hat': 'cap', 'cap': '#1a3a8a'}
 G2 = [
   P('x_agent', '#1f3f8a', CAP, {'topStyle': 'zip'}, geste=[[0, 'mains_hanches'], [T[4] + 1, 'pointe']], expr=[[0, 'smile']]),
-  P('x_filme', '#e86a9a', {'hair': '#e0b050'}, {'longHair': True, 'lashes': True}, tient=[None, 'phone'], bras_d=[[0, 'telephone']], expr=[[0, 'smile']]),
+  P('x_filme', '#2fb0a0', {'hair': '#e0b050'}, {'longHair': True, 'lashes': True}, tient=[None, 'phone'], bras_d=[[0, 'telephone']], expr=[[0, 'smile']]),
   P('x_gamin', '#f05a3a', {'hair': '#e0b050', 'build': 'kid'}, {'hairStyle': 'curly'}, tient=['glace', None], bras_g=[[0, 'gobelet']], bras_d=[[0, 'pointe']], expr=[[0, 'grin']]),
   P('x_papa', '#2aa0a0', {'hair': '#1a1410'}, {'topStyle': 'shirt', 'mustache': '#1a1410'}, bras_g=[[0, 'repos']], bras_d=[[0, 'hanche']], expr=[[0, 'smile']]),
   P('x_cafe', '#e0b040', {'hair': '#a0522d'}, {}, tient=[None, 'cafe'], bras_d=[[0, 'gobelet'], [T[4] + .6, 'boit'], [T[4] + 1.6, 'gobelet']], expr=[[0, 'content']]),
@@ -44,7 +44,7 @@ G2 = [
   P('x_marche2', '#3a7ad0', {'hair': '#e0b050'}, {'bun': True, 'lashes': True}, marche=1.7, tient=['sac', 'phone'], bras_g=[[0, 'porte']], bras_d=[[0, 'joue']], expr=[[0, 'talk']], parle=[[0, D]]),
   P('x_marche3', '#4aa050', {'hair': '#a0522d'}, {'glasses': True}, marche=1.5, tient=['croissant', None], bras_g=[[0, 'gobelet']], expr=[[0, 'whistle']]),
   P('x_quai1', '#2a5bd0', {'hair': '#1a1410'}, {'topStyle': 'zip'}, tient=['valise', None], bras_g=[[0, 'porte']], bras_d=[[0, 'telephone']], expr=[[0, 'neutral']]),
-  P('x_quai2', '#f0c030', {'hair': '#a0522d'}, {'longHair': True, 'lashes': True}, tient=[None, 'sac'], bras_d=[[0, 'porte']], bras_g=[[0, 'salut']], expr=[[0, 'smile']]),
+  P('x_quai2', '#f0c030', {'hair': '#1a1410'}, {'bun': True, 'lashes': True}, tient=[None, 'sac'], bras_d=[[0, 'porte']], bras_g=[[0, 'salut']], expr=[[0, 'smile']]),
 ]
 json.dump({'fps': 24, 'duree': D, 'echelle': 1, 'marge': 250, 'persos': G2}, open('/tmp/fois/p_G2.json', 'w'))
 M = [
