@@ -75,7 +75,7 @@ function serve() {
         // 2e essai : encore plus de temps
         const limite = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('bloquée')), essai === 2 ? FRAME_MAX * 1.5 : FRAME_MAX); });
         try {
-          const buf = await Promise.race([(async () => { await page.evaluate(x => window.render(x), t); return page.screenshot({ type: 'jpeg', quality: 92 }); })(), limite]);
+          const buf = await Promise.race([(async () => { await page.evaluate(x => window.render(x), t); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); return page.screenshot({ type: 'jpeg', quality: 92 }); })(), limite]);
           clearTimeout(timer);
           if (onBundled) await open();   // image de secours faite : on revient au Chrome du runner pour la suite
           return buf;
