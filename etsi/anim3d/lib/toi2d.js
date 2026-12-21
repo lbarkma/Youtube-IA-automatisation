@@ -495,7 +495,7 @@ export function drawTOI(g, o, x, P, opts) {
         const n = 7; for (let i = 1; i <= n; i++) { const xa = H.cx + rxH * 1.08 - (i - 0.5) * rxH * 2.16 / n, xb = H.cx + rxH * 1.08 - i * rxH * 2.16 / n; c.quadraticCurveTo(xa, hc + low * (0.95 + 0.05 * (i % 2)), xb, hc + low * 0.72); } c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
       stroke(g, [[H.cx - rxH * 0.35, hc - ryH * 0.1], [H.cx - rxH * 0.42, hc + ryH * 0.35]], 12, 'rgba(255,255,255,0.28)');   // reflet
-    } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.45 : ryH * 0.38;
+    } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.8 : ryH * 0.92;   // 21/12 cheveux courts vus de dos : jusqu'à la nuque (à 0,38 le bas blanc ressemblait à un visage sans yeux)
       const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.03, hc + low * 0.6); c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }

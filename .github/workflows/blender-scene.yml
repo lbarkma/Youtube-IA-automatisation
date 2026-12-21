@@ -9,7 +9,7 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 #  "prep": ["python 1_decor.py", "python 2_persos.py"],       # lancés dans le dossier, sur chaque machine (décor, cartes)
 #  "rendus": {"A": [1, 120], "B": [1, 96]},                    # caméra → images à rendre (scène : python 3_scene.py <cam> <sortie>)
 #  "chunks": 12, "montage": "montage.json", "son": "son.json",
-#  "base": 50703843584}    # option : reprend les images de ce run ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
+#  "base": 50703843584}    # option : reprend les images de ce run (ou d'une liste de runs, du plus ancien au plus récent) ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
 # La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
 on:
   workflow_dispatch:
@@ -108,10 +108,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          BASE=$(python3 -c "import json; print(json.load(open('.github/blender_scene.json')).get('base', ''))")
-          [ -z "$BASE" ] && exit 0
-          gh run download "$BASE" -p 'images-*' -D /tmp/base -R "$GITHUB_REPOSITORY"
-          mkdir -p rendus && for d in /tmp/base/images-*; do cp -r "$d"/. rendus/; done; find rendus -name "f*.jpg" | wc -l
+          # base = un id de run, ou une liste [plus ancien, …, plus récent] : chaque run n'a gardé que ses plans refaits,
+          # les plus récents écrasent les plus anciens
+          BASES=$(python3 -c "import json; b = json.load(open('.github/blender_scene.json')).get('base', ''); print(' '.join(map(str, b if isinstance(b, list) else ([b] if b else []))))")
+          [ -z "$BASES" ] && exit 0
+          mkdir -p rendus
+          for B in $BASES; do
+            rm -rf /tmp/base && gh run download "$B" -p 'images-*' -D /tmp/base -R "$GITHUB_REPOSITORY"
+            for d in /tmp/base/images-*; do cp -r "$d"/. rendus/; done
+          done
+          find rendus -name "f*.jpg" | wc -l
       - uses: actions/download-artifact@v4
         with:
           pattern: images-*
@@ -132,7 +138,7 @@ jobs:
           c = json.load(open('.github/blender_scene.json'))
           for cam, v in c['rendus'].items():
               for a, b in ([v] if isinstance(v[0], int) else v):
-                  manque = [f for f in range(a, b + 1) if not os.path.exists(f'rendus/{cam}/f{f:03d}.jpg')]
+                  manque = [f for f in range(a, b + 1) if not any(os.path.exists(f'rendus/{cam}/f{f:0{n}d}.jpg') for n in (3, 4))]   # f001 ou f0001 (montage_toi lit les deux)
                   print(cam, a, b, b - a + 1 - len(manque), '/', b - a + 1, 'images'); assert not manque, f'{cam} : images manquantes {manque[:10]}'
           PY
           # inserts 2D (mains géantes, téléphone) décrits dans le dossier : inserts/<nom>.json → rendus/inserts/<nom>/

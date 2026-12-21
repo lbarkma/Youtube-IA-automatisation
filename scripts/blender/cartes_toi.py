@@ -140,7 +140,7 @@ class Cartes:
             elif ob.get('miroir', 1):
                 ob.scale.x = -abs(ob.scale.x) if droite.x < 0 else abs(ob.scale.x)
 
-    def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24):
+    def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24, pas=1):
         """RÈGLE (20/12, Bryan : « impressionné mais il ne regarde même pas le piano ») : chaque perso regarde ce qui
         l'intéresse, dans CHAQUE plan. cibles = {nom: cible} ; cible = (x, y, z) fixe, nom d'un autre perso (« c_nom » ou
         « nom »), ou 'marche' (sens de la marche), ou une suite dans le temps [[t, cible], …] (21/12 : il marche, s'arrête,
@@ -150,6 +150,9 @@ class Cartes:
           - k : 0 = la cible est vers la caméra (face), 1 = de côté (profil),
           - dos : la cible est presque dans l'axe derrière lui (plus de 150°) → on le voit de dos.
         Écrit "orient": [[k, dos], …] dans persos_json pour cartes_toi.js et obj['sens'] pour tourner().
+        pas > 1 (longues scènes dans un grand décor, 21/12 : 1 876 images = 13 min) : la frise n'est évaluée qu'une image
+        sur `pas`, plus les deux images de chaque coupe (jamais un regard de l'ancien plan après la coupe) ; les autres
+        reprennent la dernière valeur calculée (≤ 0,1 s de retard sur un mouvement lent, invisible).
         Renvoie la liste des persos orientés."""
         import json
         cfg = json.load(open(persos_json))
@@ -158,11 +161,19 @@ class Cartes:
         noms = [n for n in cibles if n in par_nom]
         # une seule passe sur la frise (frame_set coûte cher dans un grand décor) : caméra + position de chaque perso
         cams, pos = [], {o.name[2:]: [] for o in self.cartes}
+        calc = set(range(1, nb_images + 1, max(1, pas))) | {nb_images}
+        for m in sc.timeline_markers:
+            calc |= {m.frame - 1, m.frame}
         for f in range(1, nb_images + 1):
-            sc.frame_set(f); self.tourner(sc)
-            cams.append(sc.camera.matrix_world.to_3x3().normalized().transposed() if sc.camera else None)
-            for o in self.cartes:
-                pos[o.name[2:]].append(o.matrix_world.translation.copy())
+            if f in calc or not cams:
+                sc.frame_set(f); self.tourner(sc)
+                cams.append(sc.camera.matrix_world.to_3x3().normalized().transposed() if sc.camera else None)
+                for o in self.cartes:
+                    pos[o.name[2:]].append(o.matrix_world.translation.copy())
+            else:
+                cams.append(cams[-1])
+                for o in self.cartes:
+                    pos[o.name[2:]].append(pos[o.name[2:]][-1])
         res = {n: ([], []) for n in noms}
         for i in range(nb_images):
             R = cams[i]
@@ -174,7 +185,7 @@ class Cartes:
                 if isinstance(c, list) and c and isinstance(c[0], (list, tuple)) and isinstance(c[0][0], (int, float)) and len(c[0]) == 2 and not isinstance(c[0][1], (int, float)):
                     c = [cc for tt, cc in c if tt <= i / fps][-1] if any(tt <= i / fps for tt, _ in c) else c[0][1]
                 if c == 'marche':
-                    q = p + (pos[n][min(i + 1, nb_images - 1)] - pos[n][max(0, i - 1)]) * 10
+                    q = p + (pos[n][min(i + max(1, pas), nb_images - 1)] - pos[n][max(0, i - max(1, pas))]) * 10
                 elif isinstance(c, str):
                     c2 = c[2:] if c.startswith('c_') else c
                     q = (pos[c2][i] if c2 in pos else bpy.data.objects[c].matrix_world.translation) + Vector((0, 0, tete))
@@ -229,7 +240,12 @@ class Cartes:
         cfg = json.load(open(persos_json)); sc, f0 = self.sc, self.sc.frame_current
         par = {P['nom']: P for P in cfg['persos']}
         res = {}
-        for f in range(1, nb_images + 1):
+        # seulement les images où un geste est en cours (21/12 : frame_set coûte cher sur une longue scène)
+        utiles = set()
+        for g in gestes:
+            a = max(1, int(g['t0'] * fps)); b = min(nb_images, int((g['t1'] + g.get('montee', 0.3)) * fps) + 3)
+            utiles |= set(range(a, b + 1))
+        for f in sorted(utiles):
             sc.frame_set(f); self.tourner(sc)
             cam = sc.camera
             if not cam:
