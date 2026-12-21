@@ -132,7 +132,7 @@ jobs:
           c = json.load(open('.github/blender_scene.json'))
           for cam, v in c['rendus'].items():
               for a, b in ([v] if isinstance(v[0], int) else v):
-                  manque = [f for f in range(a, b + 1) if not os.path.exists(f'rendus/{cam}/f{f:03d}.jpg')]
+                  manque = [f for f in range(a, b + 1) if not any(os.path.exists(f'rendus/{cam}/f{f:0{n}d}.jpg') for n in (3, 4))]   # f001 ou f0001 (montage_toi lit les deux)
                   print(cam, a, b, b - a + 1 - len(manque), '/', b - a + 1, 'images'); assert not manque, f'{cam} : images manquantes {manque[:10]}'
           PY
           # inserts 2D (mains géantes, téléphone) décrits dans le dossier : inserts/<nom>.json → rendus/inserts/<nom>/
