@@ -1,8 +1,8 @@
-# « Et si tout ce que tu plantes poussait en une nuit ? » : 13 s sans un mot, 10 plans, montés comme TOI (21/12).
+# « Et si tout ce que tu plantes poussait en une nuit ? » : 13 s sans un mot, 11 plans, montés comme TOI (21/12).
 # Usage : FR=1,2,… python 3_scene.py A|V <sortie>     A = 16:9 (longues), V = 9:16 (Shorts) : MÊME scène, cadrages propres à chacun.
 #  1 il arrive avec l'arrosoir    2 insert graine (montage)      3 il arrose            4 même cadre : la nuit passe, ça pousse
 #  5 au réveil, café, choc        6 contre-plongée sur la fleur   7 la voisine           8 l'idée (un billet)
-#  9 insert billet (montage)     10 même cadre qu'en 4 : l'arbre à billets
+#  9 insert billet (montage)     10 même cadre qu'en 4 : l'arbre à billets      11 il exulte sous la pluie de billets
 import json, math, os, subprocess, sys
 from pathlib import Path
 import bpy
@@ -52,6 +52,11 @@ def texture_billet(p='/tmp/jardin/billet.png'):
     d.rectangle([6, 6, 505, 249], outline='#2b2470', width=9); d.rectangle([30, 30, 481, 225], outline='#2f8a4c', width=8); d.ellipse([186, 58, 326, 198], fill='#f7f3d6', outline='#2f8a4c', width=8)
     d.text((256, 128), '100', font=ft(74), fill='#1f6a3a', anchor='mm'); d.text((108, 180), '100', font=ft(48), fill='#1f6a3a', anchor='mm'); d.text((404, 76), '100', font=ft(48), fill='#1f6a3a', anchor='mm'); im.save(p); return p
 mb = bpy.data.materials.new('billet'); mb.use_nodes = True; nt = mb.node_tree; tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = bpy.data.images.load(texture_billet())
+# dos d'un billet : U retourné, sinon « 100 » se lit à l'envers
+uvn, geo, sep, com, inv = (nt.nodes.new('ShaderNode' + n) for n in ('UVMap', 'NewGeometry', 'SeparateXYZ', 'CombineXYZ', 'Mix'))
+u1 = nt.nodes.new('ShaderNodeMath'); u1.operation = 'SUBTRACT'; u1.inputs[0].default_value = 1; lk = nt.links.new
+lk(uvn.outputs[0], sep.inputs[0]); lk(sep.outputs[0], u1.inputs[1]); lk(geo.outputs['Backfacing'], inv.inputs[0]); lk(sep.outputs[0], inv.inputs[2]); lk(u1.outputs[0], inv.inputs[3])
+lk(inv.outputs[0], com.inputs[0]); lk(sep.outputs[1], com.inputs[1]); lk(com.outputs[0], tx.inputs[0])
 b_ = nt.nodes['Principled BSDF']; nt.links.new(tx.outputs[0], b_.inputs['Base Color']); nt.links.new(tx.outputs[0], b_.inputs['Emission Color']); b_.inputs['Emission Strength'].default_value = .18; b_.inputs['Roughness'].default_value = .9
 def billets(nom, P, Nn, taille, rng):
     """Vrais billets (rectangle 2:1 courbé, texture), un par point."""
@@ -81,7 +86,7 @@ K = f'/tmp/jardin/cartes_{CAM}'; JS = f'/tmp/jardin/p_{CAM}.json'; cfg = json.lo
 if not os.path.isdir(K + '/gagne'):
     json.dump(dict(cfg, duree=1 / FPS), open(JS + '.1', 'w')); subprocess.run(['node', REPO + '/scripts/blender/cartes_toi.js', JS + '.1', K], check=True)
 C = Cartes(sc)
-QUI = {'marche': ((.6, -.8, .02), [0]), 'arrose': ((2.45, -.55, .10), [2]), 'matin': ((-2.2, .95, .15), [4]), 'dos': ((2.35, -1.55, .02), [5]), 'garnier': ((4.75, 5.05, 0), [6, 9]), 'idee': ((-.4, -.6, .012), [7]), 'gagne': ((4.35, -1.1, .02), [9])}
+QUI = {'marche': ((.6, -.8, .02), [0]), 'arrose': ((2.45, -.55, .10), [2]), 'matin': ((-2.2, .95, .15), [4]), 'dos': ((2.35, -1.55, .02), [5]), 'garnier': ((4.75, 5.05, 0), [6, 9, 10]), 'idee': ((-.4, -.6, .012), [7]), 'gagne': ((4.35, -1.1, .02), [9, 10])}
 for n, (p, plans) in QUI.items():
     ob = C.carte(n, f'{K}/{n}', p)
     for o in [ob] + list(ob.children):
@@ -105,16 +110,17 @@ CADRES = [
     (((4.75, -2.75, 1.15), (4.6, -2.6, 1.1), (2.75, -.35, .92), (2.8, -.35, .9), 35), ((4.35, -3.3, 1.2), (4.2, -3.1, 1.15), (2.85, -.4, .9), (2.9, -.4, .88), 40), 2.8, 'arrose'),
     (((3.0, -8.6, 1.75), (3.0, -8.2, 1.75), (2.7, 1, 2.55), (2.7, 1, 2.7), 24), ((4.0, -8.6, 1.7), (4.0, -8.3, 1.7), (4.0, 1, 2.3), (4.0, 1, 2.4), 30), 11, None),
     (((-.55, -1.35, 1.35), (-.95, -.85, 1.45), (-2.1, .95, 1.25), (-2.15, .95, 1.4), 34), ((-.7, -1.7, 1.4), (-1.1, -1.1, 1.45), (-2.2, .95, 1.2), (-2.2, .95, 1.3), 38), 2.8, 'matin'),
-    (((1.75, -3.7, .35), (1.7, -3.9, .5), (2.95, .1, 1.7), (3.2, .1, 3.05), 20), ((2.1, -4.0, .35), (2.1, -4.1, .45), (2.9, .1, 1.6), (3.0, .1, 2.6), 24), 8, None),
+    (((1.75, -3.7, .35), (1.7, -3.9, .5), (2.95, .1, 2.35), (3.2, .1, 3.1), 20), ((2.1, -4.0, .35), (2.1, -4.1, .45), (2.9, .1, 1.6), (3.0, .1, 2.6), 24), 8, None),
     (((4.0, 1.5, 1.5), (4.25, 2.0, 1.5), (4.75, 5.0, 1.3), (4.75, 5.0, 1.38), 38), ((4.3, 1.2, 1.5), (4.45, 1.9, 1.5), (4.75, 5.0, 1.15), (4.75, 5.0, 1.3), 42), 2.8, 'garnier'),
     (((.35, -2.75, 1.4), (.2, -2.35, 1.42), (-.35, -.6, 1.28), (-.35, -.6, 1.35), 38), ((.2, -2.9, 1.4), (.1, -2.5, 1.4), (-.4, -.6, 1.2), (-.38, -.6, 1.28), 40), 2.8, 'idee'),
     (((5.7, -1.0, .8), (5.7, -.98, .78), trou2, trou2, 35),) * 2 + (2.0, None),
-    (((3.0, -8.6, 1.75), (4.0, -6.9, 1.6), (2.7, 1, 2.55), (4.4, 1, 2.3), 24), ((4.0, -8.6, 1.7), (4.5, -7.2, 1.6), (4.0, 1, 2.3), (4.6, 1, 2.2), 30), 11, None)]
+    (((3.0, -8.6, 1.75), (4.0, -6.9, 1.6), (2.7, 1, 2.55), (4.4, 1, 2.3), 24), ((4.0, -8.6, 1.7), (4.5, -7.2, 1.6), (4.0, 1, 2.3), (4.6, 1, 2.2), 30), 11, None),
+    (((3.75, -4.3, .75), (3.9, -3.75, .8), (4.75, -.6, 1.75), (4.7, -.6, 1.7), 27), ((4.0, -4.7, .75), (4.1, -4.1, .8), (4.55, -.6, 1.75), (4.5, -.6, 1.65), 30), 5.6, None)]
 for i, (h, v, fs, qui) in enumerate(CADRES):
     p0, p1, l0, l1, foc = v if V else h
-    P.shot(T[i], T[i + 1], p0, p1, tuple(l0), tuple(l1), lens=foc, fstop=fs, focus=co(qui) if qui else None, tremble=.03 if i == 9 else 0)
+    P.shot(T[i], T[i + 1], p0, p1, tuple(l0), tuple(l1), lens=foc, fstop=fs, focus=co(qui) if qui else None, tremble=.03 if i >= 9 else 0)
 for o in [o for o in bpy.data.objects if o.name.startswith('muret')]:   # le muret ne sert qu'aux plans larges
-    for i in range(10): o.hide_render = i not in (3, 9); o.keyframe_insert('hide_render', frame=F(T[i]))
+    for i in range(11): o.hide_render = i not in (3, 9); o.keyframe_insert('hide_render', frame=F(T[i]))
 VISE = {'marche': 'marche', 'arrose': tuple(trou), 'matin': TF, 'dos': TF, 'garnier': [[0, 'arrose'], [T[4], TF], [T[9], tuple(trou2 + Vector((0, 0, 3)))]], 'gagne': tuple(trou2 + Vector((-1.2, -3.0, 2.6)))}
 if os.environ.get('REDESSINE', '1') == '1':
     C.orienter(VISE, JS, N, pas=4); subprocess.run(['node', REPO + '/scripts/blender/cartes_toi.js', JS, K], check=True, env=dict(os.environ, IMAGES=os.environ['FR']) if os.environ.get('FR') else None)
@@ -132,5 +138,5 @@ r.engine = 'CYCLES'; c = sc.cycles; c.samples = int(os.environ.get('ECH', 8)); c
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93; r.resolution_percentage = int(os.environ.get('PCT', 100))
 if os.environ.get('SAUVE'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['SAUVE'])
 os.makedirs(OUT, exist_ok=True)
-for f in [int(x) for x in os.environ.get('FR', ','.join(str(F((T[i] + T[i + 1]) / 2)) for i in range(10))).split(',')]:
+for f in [int(x) for x in os.environ.get('FR', ','.join(str(F((T[i] + T[i + 1]) / 2)) for i in range(11))).split(',')]:
     sc.frame_set(f); r.filepath = f'{OUT}/f{f:03d}.jpg'; bpy.ops.render.render(write_still=True); print('IMG', f, flush=True)

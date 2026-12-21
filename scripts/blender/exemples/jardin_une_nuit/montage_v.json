@@ -64,7 +64,12 @@
   {
    "src": "rendus/V",
    "de": 10.7,
-   "duree": 2.3
+   "duree": 1.05
+  },
+  {
+   "src": "rendus/V",
+   "de": 11.75,
+   "duree": 1.25
   }
  ]
 }

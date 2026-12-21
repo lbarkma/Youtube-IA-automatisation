@@ -14,6 +14,6 @@ pers = [
     hero('dos', dos=True, bras_g=[[0, 'repos'], [T[5] + 0.45, 'gratte']], bras_d=[[0, 'repos']], expr=[[0, 'shock']]),
     garn('garnier', geste=[[0, 'repos'], [T[6] + 0.3, 'joues']], expr=[[0, 'content'], [T[6] + 0.25, 'shock']], sourcils=[[T[6] + 0.25, T[7]]]),
     hero('idee', tient=[None, 'argent'], bras_d=[[0, 'gobelet'], [T[7] + 0.15, 'poing']], bras_g=[[0, 'repos'], [T[7] + 0.5, 'index_haut']], expr=[[0, 'think'], [T[7] + 0.5, 'grin']], sourcils=[[T[7] + 0.45, T[7] + 0.7]]),
-    hero('gagne', geste=[[0, 'repos'], [T[9] + 0.25, 'victoire'], [T[9] + 0.9, 'danse'], [T[9] + 1.4, 'victoire']], rythme=120, expr=[[0, 'shock'], [T[9] + 0.25, 'laugh']]),
+    hero('gagne', geste=[[0, 'repos'], [T[9] + 0.25, 'victoire'], [T[9] + 0.9, 'danse'], [T[10] + 0.3, 'victoire']], rythme=120, expr=[[0, 'shock'], [T[9] + 0.25, 'laugh']]),
 ]
 json.dump({'fps': 24, 'duree': D, 'echelle': 2, 'marge': 330, 'persos': pers}, open('/tmp/jardin/p.json', 'w'))

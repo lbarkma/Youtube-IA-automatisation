@@ -1,1 +1,1 @@
-{"name": "jardin_une_nuit", "dossier": "scripts/blender/exemples/jardin_une_nuit", "prep": ["python 2_persos.py"], "rendus": {"A": [1, 312], "V": [1, 312]}, "chunks": 20, "montage": "montage.json", "montage_v": "montage_v.json", "son": "son.json"}
+{"name": "jardin_une_nuit", "dossier": "scripts/blender/exemples/jardin_une_nuit", "prep": ["python 2_persos.py"], "rendus": {"A": [[152, 183], [257, 312]], "V": [257, 312]}, "chunks": 12, "montage": "montage.json", "montage_v": "montage_v.json", "son": "son.json", "base": 50894369828}
