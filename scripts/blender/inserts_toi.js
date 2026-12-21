@@ -157,7 +157,7 @@ window.dessine = (P, f) => {
       forme(g, c => c.ellipse(x, y, r * 1.3, r, r0(i) * 3, 0, 7), i % 3 ? '#6e3f24' : '#a56a42', 0); forme(g, c => c.ellipse(x - r * 0.3, y - r * 0.35, r * 0.6, r * 0.35, 0, 0, 7), i % 3 ? '#8a5432' : '#c48a5c', 0); }
     const tx = 230 * u, ty = 70 * u, tyc = yt + 46 * u;
     forme(g, c => c.ellipse(cx, tyc, tx * 1.18, ty * 1.35, 0, 0, 7), '#a56a42', 10); forme(g, c => c.ellipse(cx, tyc, tx, ty, 0, 0, 7), '#341a10', 8);
-    const s = 1.75 * u, y0 = yt - 210 * u, hy = y0 - s * (170 + 195 * 0.56) - (1 - e) * 700 - Math.max(0, t - L - 0.12) * 900, tc = Math.max(0, t - L - 0.04), yo = y0 + 30 * u + 0.5 * 4200 * u * tc * tc;
+    const s = 1.75 * u, y0 = yt - 210 * u, hy = y0 - s * (170 + 195 * 0.56) - (1 - e) * 700 - Math.max(0, t - L - 0.12) * 900, tc = Math.max(0, t - L - 0.04), yo = y0 + (P.objet === 'argent' ? 30 : -14) * u - (1 - e) * 700 + 0.5 * 4200 * u * tc * tc;   // tenu : il arrive AVEC la main
     const objet = () => { g.save(); g.beginPath(); g.rect(0, 0, W, tyc); g.ellipse(cx, tyc, tx, ty, 0, 0, Math.PI); g.clip(); g.translate(cx, yo); g.scale(u, u);
       if (P.objet === 'argent') { g.rotate(Math.PI / 2 - 0.12 + Math.sin(tc * 14) * 0.25); forme(g, c => c.roundRect(-190, -88, 380, 176, 14), '#7fd08a', 11); g.lineWidth = 6; g.strokeStyle = '#2f8a4c'; g.strokeRect(-168, -66, 336, 132);
         forme(g, c => c.arc(0, 0, 56, 0, 7), '#f7f3d6', 7); g.fillStyle = '#1f6a3a'; g.font = '900 58px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, 21); g.font = '900 36px sans-serif'; g.fillText('100', -118, 54); g.fillText('100', 118, -28); }
