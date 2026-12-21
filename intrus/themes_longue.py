@@ -243,9 +243,10 @@ ORDER = [WINTER, CHRISTMAS, ANIMALS, SWEETS, OCEAN, FRUIT, SPORTS, SPACE, FARM, 
 SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
             CHRISTMAS, SWEETS, CHRISTMAS, WINTER, CHRISTMAS,
             # 20/12 : Winter = le plus faible deux fois (178 vues/24 h vs 515 Noël) → plus de Winter ; Noël jusqu'au 25/12
-            CHRISTMAS, SWEETS, CHRISTMAS, CHRISTMAS, CHRISTMAS]
+            # 21/12 : Noël 20/12 110 vues/19 h (deux Noël d'affilée se cannibalisent ?) → Noël un jour sur deux
+            CHRISTMAS, SWEETS, CHRISTMAS, ANIMALS, CHRISTMAS]
 # Après le 25/12 : ni Noël ni Winter ; d'abord les thèmes qui ont marché (Animals, Sweets)
-AFTER = [ANIMALS, SWEETS, FRUIT, OCEAN, SPORTS, SPACE, FARM, FACES]
+AFTER = [SWEETS, ANIMALS, FRUIT, OCEAN, SPORTS, SPACE, FARM, FACES]
 
 
 def _edition(seed: int) -> tuple[dict, int]:
