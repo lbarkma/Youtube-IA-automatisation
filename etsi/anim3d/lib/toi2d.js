@@ -18,9 +18,52 @@ function mul(c, k) {
 const rnd = (s, k) => { const x = Math.sin(s * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // ------------------------------------------------------------------ primitives
-function shape(g, build, fill, lw = LW) {
+// 21/12 RELIEF façon TOI (activé par globalThis.__toiSoft, cartes Blender) : chaque aplat reçoit une ombre DOUCE froide
+// (violacée, jamais grise) sur le bord opposé à la lumière (lumière en haut à gauche) : le centre reste clair, les bords
+// tournent → les persos et les gants ont du volume au lieu d'être plats. Règle générale : tout ce qui passe par shape(),
+// celShade() et tube() est ombré, sans rien changer aux formes ni aux contours ; shape(…, rim) seulement pour les volumes
+// (tête, torse, gants, chaussures, col), jamais les yeux, la bouche ou les petits détails qui restent en aplat.
+const SOFT = () => typeof globalThis !== 'undefined' && !!globalThis.__toiSoft;
+const SHADOW_TINT = [70, 52, 140];
+function rgbOf(c) {
+  if (c.startsWith('rgb')) return c.match(/[\d.]+/g).slice(0, 3).map(Number);
+  const h = hx2(c), n = parseInt(h.length === 3 ? h.split('').map(x => x + x).join('') : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function shadeCol(c, k = 0.3) {   // ombre froide : la couleur assombrie et tirée vers le violet (TOI)
+  const v = rgbOf(c), L = (v[0] + v[1] + v[2]) / 765;
+  return `rgb(${v.map((x, i) => Math.round(x * (1 - k * 0.55) * (1 - k * 0.45) + SHADOW_TINT[i] * k * 0.45 * (0.6 + 0.4 * L))).join(',')})`;
+}
+const devScale = (g) => { const m = g.getTransform(); return Math.hypot(m.a, m.b) || 1; };
+// flou RAPIDE (sigma en unités du dessin) : seule l'ombre floutée d'un tracé déporté hors champ tombe à sa place (ctx.filter = 8× plus lent dans Chromium)
+function softDraw(g, sigma, color, alpha, draw) {
+  const m = g.getTransform(), sc = Math.hypot(m.a, m.b) || 1, D = 30000;
+  g.save(); g.setTransform(m.a, m.b, m.c, m.d, m.e + D, m.f);
+  g.shadowColor = color; g.shadowBlur = sigma * sc * 2; g.shadowOffsetX = -D; g.shadowOffsetY = 0; g.globalAlpha = alpha;
+  g.fillStyle = '#000'; g.strokeStyle = '#000'; draw(); g.restore();
+}
+function softRim(g, build, col, r = 16) {   // bande d'ombre floue à l'intérieur du bord, décalée vers le bas à droite
+  g.save(); g.beginPath(); build(g); g.clip();
+  softDraw(g, r * 0.55, shadeCol(col, 0.42), 0.9, () => { g.translate(r * 0.55, r * 0.7); g.beginPath(); build(g); g.lineWidth = r * 2; g.stroke(); });
+  g.restore();
+}
+let DEF_RIM = 0;   // rim par défaut le temps d'un bloc (cheveux)
+let HAIR = null;   // { cx, top, rx, ry, col } le temps du dessin des cheveux : mèches dessinées dans chaque forme de cette couleur
+const withRim = (fn, r) => (...a) => { const p = DEF_RIM, ph = HAIR; DEF_RIM = r; const [, H, hc, col] = a; HAIR = H && H.rx ? { cx: H.cx, hc, rx: H.rx, ry: H.ry, col } : null;
+  try { return fn(...a); } finally { DEF_RIM = p; HAIR = ph; } };
+function strands(g, build, col) {   // 21/12 mèches façon TOI : traits fins plus sombres qui partent du sommet du crâne + un reflet clair
+  const { cx, hc, rx, ry } = HAIR, top = hc - ry * 1.02;
+  g.save(); g.beginPath(); build(g); g.clip(); g.lineCap = 'round';
+  g.strokeStyle = shadeCol(col, 0.5); g.lineWidth = 3;
+  for (const f of [-0.82, -0.5, -0.2, 0.1, 0.42, 0.74]) { g.beginPath(); g.moveTo(cx + f * rx * 0.25, top + ry * 0.05);
+    g.quadraticCurveTo(cx + f * rx * 0.95, top + ry * 0.35, cx + f * rx * 1.15, hc + ry * (0.15 + 0.7 * Math.abs(f) * Math.abs(f))); g.stroke(); }
+  const v = rgbOf(col).map(x => Math.round(x + (255 - x) * 0.35));
+  g.strokeStyle = `rgba(${v.join(',')},0.55)`; g.lineWidth = 9; g.beginPath(); g.ellipse(cx - rx * 0.1, hc - ry * 0.12, rx * 0.72, ry * 0.72, 0, Math.PI * 1.12, Math.PI * 1.42); g.stroke();
+  g.restore();
+}
+function shape(g, build, fill, lw = LW, rim = DEF_RIM) {
   g.beginPath(); build(g);
-  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (fill) { g.fillStyle = fill; g.fill(); if (rim && SOFT()) { softRim(g, build, fill, rim); if (HAIR && fill === HAIR.col) strands(g, build, fill); g.beginPath(); build(g); } }
   if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); }
 }
 const ell = (g, x, y, rx, ry, fill, lw = LW, rot = 0) => shape(g, c => c.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2), fill, lw);
@@ -39,13 +82,23 @@ function tube(g, pts, w, col) {
   const path = () => { g.beginPath(); g.moveTo(...pts[0]); if (pts.length === 3) g.quadraticCurveTo(...pts[1], ...pts[2]); else for (const p of pts.slice(1)) g.lineTo(...p); };
   g.lineCap = 'round'; g.lineJoin = 'round';
   path(); g.lineWidth = w + LW * 2; g.strokeStyle = INK; g.stroke();
-  path(); g.lineWidth = w; g.strokeStyle = col; g.stroke();
+  if (!SOFT()) { path(); g.lineWidth = w; g.strokeStyle = col; g.stroke(); return; }
+  // relief : tube dans sa couleur d'ombre, puis cœur clair décalé vers la lumière (haut gauche), bords fondus
+  path(); g.lineWidth = w; g.strokeStyle = shadeCol(col, 0.3); g.stroke();
+  softDraw(g, w * 0.07, col, 1, () => { g.translate(-w * 0.07, -w * 0.07); path(); g.lineWidth = w * 0.66; g.stroke(); });
 }
 // ombre cel : on peint une version plus sombre décalée, coupée par la forme
-function celShade(g, build, col, dx, dy) {
+function celShade(g, build, col, dx, dy, base, rim = DEF_RIM) {
+  if (SOFT() && base) {   // ombre douce : toute la forme passe à l'ombre, puis la partie éclairée (la forme décalée) revient en fondu
+    g.save(); g.beginPath(); build(g); g.clip(); g.globalAlpha = 0.8; g.fillStyle = col; g.fill();
+    softDraw(g, Math.hypot(dx, dy) * 0.4, base, 1, () => { g.translate(dx, dy); g.beginPath(); build(g); g.fill(); });
+    g.restore();
+    if (rim) { softRim(g, build, base, rim); if (HAIR && base === HAIR.col) strands(g, build, base); }   // la partie éclairée recouvre tout : le relief des bords se pose APRÈS
+    return; }
   g.save(); g.beginPath(); build(g); g.clip();
   g.beginPath(); g.rect(-5000, -5000, 10000, 10000);
   g.save(); g.translate(dx, dy); build(g); g.restore();
+  if (SOFT()) { g.filter = `blur(${(Math.hypot(dx, dy) * 0.4 * devScale(g)).toFixed(1)}px)`; g.globalAlpha = 0.8; }   // ombre douce, pas un aplat découpé
   g.fillStyle = col; g.fill('evenodd'); g.restore();
 }
 
@@ -130,7 +183,8 @@ function mouthTOI(g, kind, x, y, t) {
 }
 
 // ------------------------------------------------------------------ cheveux
-function hairBack(g, H, hc, col, x) {
+const hairBack = withRim(_hairBack, 14), hairFront = withRim(_hairFront, 14);
+function _hairBack(g, H, hc, col, x) {
   if (x.longHair || x.pigtails) {
     shape(g, c => { c.moveTo(H.cx - H.rx * 1.08, hc - 10); c.quadraticCurveTo(H.cx - H.rx * 1.25, hc + H.ry * 1.3, H.cx - H.rx * 0.95, hc + H.ry * 1.55);
       c.lineTo(H.cx + H.rx * 0.95, hc + H.ry * 1.55); c.quadraticCurveTo(H.cx + H.rx * 1.25, hc + H.ry * 1.3, H.cx + H.rx * 1.08, hc - 10); c.closePath(); }, col);
@@ -142,7 +196,7 @@ function hairBack(g, H, hc, col, x) {
       c.quadraticCurveTo(H.cx + s * H.rx * 1.05, hc + H.ry * 0.5, H.cx + s * H.rx * 0.8, hc - H.ry * 0.2); c.closePath(); }, col);
   }
 }
-function hairFront(g, H, hc, col, style, x, seed, facing) {
+function _hairFront(g, H, hc, col, style, x, seed, facing) {
   const { cx, rx, ry } = H, top = hc - ry;
   if (style === 'cap') {
     shape(g, c => { c.moveTo(cx - rx * 1.02, hc - ry * 0.2); c.bezierCurveTo(cx - rx, top - 30, cx + rx, top - 30, cx + rx * 1.02, hc - ry * 0.2); c.closePath(); }, x.cap || '#c83a3a');
@@ -167,7 +221,7 @@ function hairFront(g, H, hc, col, style, x, seed, facing) {
     shape(g, c => { c.moveTo(cx - rx * 1.04, hc - ry * 0.05); c.bezierCurveTo(cx - rx * 1.15, top - 50, cx + rx * 1.15, top - 50, cx + rx * 1.04, hc - ry * 0.05);
       c.lineTo(cx + rx * 0.82, hc - ry * 0.42); c.lineTo(cx + rx * 0.5, hc - ry * 0.38); c.lineTo(cx + rx * 0.2, hc - ry * 0.52); c.lineTo(cx + 6 + facing * 10, hc - ry * 0.12);
       c.lineTo(cx - rx * 0.12, hc - ry * 0.5); c.lineTo(cx - rx * 0.5, hc - ry * 0.4); c.lineTo(cx - rx * 0.85, hc - ry * 0.45); c.closePath(); }, col);
-    celShade(g, c => { c.ellipse(cx, top + 30, rx * 0.95, 60, 0, 0, Math.PI * 2); }, mul(col, 0.82), 0, 16);
+    celShade(g, c => { c.ellipse(cx, top + 30, rx * 0.95, 60, 0, 0, Math.PI * 2); }, mul(col, 0.82), 0, 16, col);
     shape(g, c => { c.moveTo(cx - 20, top - 12); c.quadraticCurveTo(cx + 10, top - 50, cx + 40, top - 30); }, null, 6);
     return;
   }
@@ -197,7 +251,7 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2); const k = S * 1.4;
   const shade = mul(col, 0.86);
   // revers du gant (poignet)
-  shape(g, c => rrect(c, -26 * k, -30 * k, 26 * k, -12 * k, 8 * k), col, 6);
+  shape(g, c => rrect(c, -26 * k, -30 * k, 26 * k, -12 * k, 8 * k), col, 6, 5 * k);
   if (held === 'juice_bottle') {   // 14/12 Bryan : bouteille de jus TENUE (dessinée derrière la main, doigts refermés dessus, toujours droite)
     fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const b = k * 1.15;
     shape(g, c => { c.moveTo(-9 * b, -118 * b); c.lineTo(-9 * b, -104 * b); c.quadraticCurveTo(-22 * b, -96 * b, -22 * b, -80 * b); c.lineTo(-22 * b, 40 * b); c.quadraticCurveTo(-22 * b, 46 * b, -16 * b, 46 * b);
@@ -212,13 +266,20 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   if (!fist) {   // doigts (derrière la paume), légèrement écartés
     for (const [dx, len, rot] of [[-17, 34, 0.22], [-2, 40, 0.04], [13, 36, -0.14]]) {
       g.save(); g.translate(dx * k * side, 10 * k); g.rotate(rot * side);
-      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, len * k, 8.5 * k), col, 6); g.restore(); }
+      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, len * k, 8.5 * k), col, 6, 5 * k); g.restore(); }
   }
   // paume
-  shape(g, c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2), col, 6);
-  g.save(); g.beginPath(); g.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2); g.clip();
+  const palm = c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2);
+  if (SOFT()) {   // 21/12 gant façon TOI : blanc lavande, bords qui tournent (ombre douce), plis du dos de la main
+    shape(g, palm, col, 0, 9 * k);
+    for (const [x0, y0, x1, y1, cxq, cyq] of [[-12, -4, -2, -6, -7, -8], [2, -6, 12, -3, 7, -7], [-15, 14, -4, 18, -10, 19]])
+      quadStroke(g, [x0 * k * side, y0 * k], [cxq * k * side, cyq * k], [x1 * k * side, y1 * k], 2.2, shadeCol(col, 0.45));
+    shape(g, palm, null, 6);
+  } else {
+  shape(g, palm, col, 6);
+  g.save(); g.beginPath(); palm(g); g.clip();
   g.fillStyle = shade; g.beginPath(); g.ellipse(side * 14 * k, 14 * k, 18 * k, 20 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();
-  shape(g, c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2), null, 6);
+  shape(g, palm, null, 6); }
   if (fist) for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
   if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
     const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
@@ -244,15 +305,15 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
     g.restore(); stroke(g, [[0, cy], [0, cy - 20 * k]], 4, '#2a2a3a'); stroke(g, [[0, cy], [13 * k, cy + 6 * k]], 4, '#2a2a3a');
     ell(g, 0, cy, 4 * k, 4 * k, '#d8433a', 0); shape(g, c => rrect(c, -8 * k, cy - 52 * k, 8 * k, cy - 42 * k, 3 * k), '#9aa0aa', 4); }
   if (forme === 'point') {   // index tendu dans l'axe de l'avant-bras, devant le poing
-    g.save(); g.translate(-side * 9 * k, 16 * k); shape(g, c => rrect(c, -9.5 * k, 0, 9.5 * k, 60 * k, 9.5 * k), col, 6); g.restore(); }
+    g.save(); g.translate(-side * 9 * k, 16 * k); shape(g, c => rrect(c, -9.5 * k, 0, 9.5 * k, 60 * k, 9.5 * k), col, 6, 5 * k); g.restore(); }
   if (forme === 'v') {   // deux doigts écartés (V)
     for (const [dx, rot] of [[-12, 0.28], [4, -0.12]]) { g.save(); g.translate(dx * k * side, 14 * k); g.rotate(rot * side);
-      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, 44 * k, 8.5 * k), col, 6); g.restore(); } }
+      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, 44 * k, 8.5 * k), col, 6, 5 * k); g.restore(); } }
   if (forme === 'pouce') {   // pouce levé : toujours vers le HAUT de l'image, quel que soit l'angle du bras
-    g.save(); g.rotate(-(ang - Math.PI / 2)); shape(g, c => rrect(c, -9 * k, -40 * k, 9 * k, 2 * k, 9 * k), col, 6); g.restore();
+    g.save(); g.rotate(-(ang - Math.PI / 2)); shape(g, c => rrect(c, -9 * k, -40 * k, 9 * k, 2 * k, 9 * k), col, 6, 5 * k); g.restore();
   } else {   // pouce
     g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
-    shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6); g.restore(); }
+    shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6, 5 * k); g.restore(); }
   g.restore();
 }
 
@@ -296,7 +357,7 @@ export function drawTOI(g, o, x, P, opts) {
       const knee = [(top[0] + foot[0]) / 2 + s * 4 * (1 - ba) + bs * ba * Math.abs(ph) * 14, (top[1] + foot[1]) / 2];
       const lc = ba > 0.3 && s === -bs ? mul(legCol, 0.85) : legCol, sx = s * 10 * (1 - ba) + bs * 18 * ba, sl = 38 * S * (1 + 0.15 * ba);
       tube(g, [top, knee, foot], 62 * S, lc);
-      shape(g, c => rrect(c, foot[0] - sl + sx, foot[1] - 8, foot[0] + sl + sx, foot[1] + 32, 16), ba > 0.3 && s === -bs ? mul(shoe, 0.9) : shoe);
+      shape(g, c => rrect(c, foot[0] - sl + sx, foot[1] - 8, foot[0] + sl + sx, foot[1] + 32, 16), ba > 0.3 && s === -bs ? mul(shoe, 0.9) : shoe, LW, 10);
       stroke(g, [[foot[0] - sl + 8 + sx, foot[1] + 20], [foot[0] + sl - 8 + sx, foot[1] + 20]], 4, mul(shoe, 0.6));
     }
   } else {
@@ -304,7 +365,7 @@ export function drawTOI(g, o, x, P, opts) {
       const knee = [cx + s * 50 * S * (1 - 0.6 * ba) + bs * ba * 60, hip + 30], foot = [cx + s * 56 * S * (1 - 0.6 * ba) + bs * ba * 70, sole - 30];
       tube(g, [knee, [knee[0] + s * 2, (knee[1] + foot[1]) / 2], foot], 60 * S, legCol);
       ell(g, knee[0], knee[1], 40 * S, 34, legCol);
-      shape(g, c => rrect(c, foot[0] - 36 * S, foot[1] - 8, foot[0] + 36 * S, foot[1] + 32, 16), shoe);
+      shape(g, c => rrect(c, foot[0] - 36 * S, foot[1] - 8, foot[0] + 36 * S, foot[1] + 32, 16), shoe, LW, 10);
     }
   }
   // ---- bras (calcul) : gestes en HH depuis l'épaule
@@ -341,6 +402,13 @@ export function drawTOI(g, o, x, P, opts) {
   const drawArm = (a) => {
     tube(g, [a.pts[0], a.pts[1], a.pts[2]], 50 * S, a.far ? mul(sleeve, 0.85) : sleeve);
     const [hx, hy] = a.pts[2], s = a.side;
+    if (SOFT()) {   // 21/12 poignet de sweat côtelé d'où sort le gant (TOI)
+      const dx = hx - a.pts[1][0], dy = hy - a.pts[1][1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, cc = mul(a.far ? mul(sleeve, 0.85) : sleeve, 0.9);
+      const c0 = Math.min(62 * S, 0.75 * L), c1 = Math.min(34 * S, 0.45 * L);   // jamais au-delà du coude (avant-bras court, raccourci)
+      const p0 = [hx - ux * c0, hy - uy * c0], p1 = [hx - ux * c1, hy - uy * c1];
+      if (c0 - c1 > 8 * S) tube(g, [p0, p1], 52 * S, cc);
+      if (c0 - c1 > 8 * S) for (const f of [-0.5, -0.17, 0.17, 0.5]) { const ox = -uy * f * 46 * S, oy = ux * f * 46 * S;
+        stroke(g, [[p0[0] + ox + ux * 6 * S, p0[1] + oy + uy * 6 * S], [p1[0] + ox - ux * 2 * S, p1[1] + oy - uy * 2 * S]], 2.2, shadeCol(cc, 0.5)); } }
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
     const hcol = opts.white ? '#ffffff' : headCol;
     glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX, a.forme);
@@ -352,8 +420,8 @@ export function drawTOI(g, o, x, P, opts) {
   const tw = (kid ? 92 : 108) * nar, bw0 = (kid ? 86 : 100), bw = bw0 * (1 - 0.3 * ba);
   const torso = (c) => { c.moveTo(cx - tw + lean * 0.3, shoulderY + 18); c.quadraticCurveTo(cx + lean * 0.3, shoulderY - 14, cx + tw + lean * 0.3, shoulderY + 18);
     c.quadraticCurveTo(cx + bw + 14, (shoulderY + hip) / 2, cx + bw, hip + 6); c.quadraticCurveTo(cx, hip + 20, cx - bw, hip + 6); c.quadraticCurveTo(cx - bw - 14, (shoulderY + hip) / 2, cx - tw + lean * 0.3, shoulderY + 18); c.closePath(); };
-  shape(g, torso, jacket, 0);
-  celShade(g, torso, mul(jacket, 0.78), -34, 0);
+  shape(g, torso, jacket, 0, 0);
+  celShade(g, torso, mul(jacket, 0.78), -34, 0, jacket, 26);
   shape(g, torso, null);
   g.save(); if (ba > 0.02) { g.translate(cx + bs * ba * 34, 0); g.scale(1 - 0.55 * ba, 1); g.translate(-cx, 0); }   // détails du devant (col, cordons, poche) qui glissent vers l'avant quand le corps tourne
   if (BACK) {   // capuche dans le dos
@@ -387,7 +455,7 @@ export function drawTOI(g, o, x, P, opts) {
     }
   } else if (!o.dress) {
     // capuche roulée autour du cou + cordons + poche ventrale
-    shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 10, 74 * S, 26, 0, 0, Math.PI * 2); }, mul(jacket, 0.88), 6);
+    shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 10, 74 * S, 26, 0, 0, Math.PI * 2); }, mul(jacket, 0.88), 6, 10);
     for (const s of [-1, 1]) { stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 9, INK); stroke(g, [[cx + s * 22, shoulderY + 26], [cx + s * 26, shoulderY + 110]], 4, x.strings || '#f4f4f8'); }
     if (!sit) shape(g, c => { c.moveTo(cx - 70 * S, hip - 92); c.lineTo(cx + 70 * S, hip - 92); c.lineTo(cx + 84 * S, hip - 18); c.lineTo(cx - 84 * S, hip - 18); c.closePath(); }, mul(jacket, 0.9), 5);
   }
@@ -404,7 +472,7 @@ export function drawTOI(g, o, x, P, opts) {
   if (o.longDress && !sit) {   // robe longue (prof) : jupe évasée jusqu'aux chevilles + ceinture
     const bw = bw0 * (1 - 0.5 * ba);
     const sk = (c) => { c.moveTo(cx - bw, hip - 20); c.lineTo(cx + bw, hip - 20); c.quadraticCurveTo(cx + bw + 40, sole - 120, cx + bw + 34, sole - 55); c.lineTo(cx - bw - 34, sole - 55); c.quadraticCurveTo(cx - bw - 40, sole - 120, cx - bw, hip - 20); c.closePath(); };
-    shape(g, sk, jacket, 0); celShade(g, sk, mul(jacket, 0.8), -30, 0); shape(g, sk, null);
+    shape(g, sk, jacket, 0, 0); celShade(g, sk, mul(jacket, 0.8), -30, 0, jacket, 24); shape(g, sk, null);
     stroke(g, [[cx - bw + 4, hip - 22], [cx + bw - 4, hip - 22]], 7, mul(jacket, 0.6));
   }
   if (!BACK && x.ribbon) { shape(g, c => { c.moveTo(cx - 14, shoulderY + 10); c.lineTo(cx + 14, shoulderY + 10); c.lineTo(cx + 6, shoulderY + 30); c.closePath(); }, x.ribbon, 4);
@@ -417,19 +485,19 @@ export function drawTOI(g, o, x, P, opts) {
   g.save();
   if (P.headTilt) { g.translate(H.cx, shoulderY); g.rotate(P.headTilt * Math.PI / 180 * 0.8); g.translate(-H.cx, -shoulderY); }
   const head = (c) => c.ellipse(H.cx, hc, rxH, ryH, 0, 0, Math.PI * 2);
-  shape(g, head, headCol, 0);
-  celShade(g, head, opts.white ? '#dcd8ee' : mul(headCol, 0.86), -26, -14);
+  shape(g, head, headCol, 0, 0);
+  celShade(g, head, opts.white ? (SOFT() ? '#cdc6ea' : '#dcd8ee') : mul(headCol, SOFT() ? 0.8 : 0.86), -26, -14, headCol, 22);
   shape(g, head, null, LW + 1);
   if (BACK) {   // arrière de la tête : cheveux qui couvrent le crâne (rien pour le héros chauve)
     const hasHair = (!opts.white || opts.hairOnWhite) && o.hat !== null, hcol = o.hat === 'cap' ? (o.cap || '#3a3a5a') : (o.hair || '#3a2416');
     if (hasHair && x.hairStyle === 'bob') {   // 11/12 carré vu de dos (TOI) : casque noir qui descend sous le menton, bas festonné
       const low = ryH * 1.05, hb = (c) => { c.moveTo(H.cx - rxH * 1.08, hc + low * 0.7); c.bezierCurveTo(H.cx - rxH * 1.2, hc - ryH * 1.3, H.cx + rxH * 1.2, hc - ryH * 1.3, H.cx + rxH * 1.08, hc + low * 0.7);
         const n = 7; for (let i = 1; i <= n; i++) { const xa = H.cx + rxH * 1.08 - (i - 0.5) * rxH * 2.16 / n, xb = H.cx + rxH * 1.08 - i * rxH * 2.16 / n; c.quadraticCurveTo(xa, hc + low * (0.95 + 0.05 * (i % 2)), xb, hc + low * 0.72); } c.closePath(); };
-      shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
+      shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
       stroke(g, [[H.cx - rxH * 0.35, hc - ryH * 0.1], [H.cx - rxH * 0.42, hc + ryH * 0.35]], 12, 'rgba(255,255,255,0.28)');   // reflet
     } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.45 : ryH * 0.38;
       const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.03, hc + low * 0.6); c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
-      shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10); shape(g, hb, null, LW);
+      shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
     if (opts.extraHead) opts.extraHead(g, { H, hc });
     g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); if (opts.onHead) opts.onHead(H.cx, hc, ryH); return;

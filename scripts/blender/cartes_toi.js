@@ -107,7 +107,8 @@ async function main() {
   const src = fs.readFileSync(LIB, 'utf8').replace(/^export /gm, '');
   const b = await chromium.launch(); const p = await b.newPage();
   await p.setContent(`<canvas id=c width=${(600 + 2 * M) * K} height=${1000 * K}></canvas>`);
-  await p.addScriptTag({ content: SPRITES_JS + src + `
+  // 21/12 relief façon TOI (ombres douces froides, gants qui tournent) ; "relief": false pour l'ancien rendu en aplats
+  await p.addScriptTag({ content: `globalThis.__toiSoft = ${cfg.relief !== false};\n` + SPRITES_JS + src + `
   const POSES = ${JSON.stringify(POSES)}; const FORMES = ${JSON.stringify(FORMES)}; const GESTES = ${JSON.stringify(GESTES)};
   const L = (a, c, k) => a.map((v, i) => v + (c[i] - v) * k);
   const pose = (v) => typeof v === 'string' ? POSES[v] : v;

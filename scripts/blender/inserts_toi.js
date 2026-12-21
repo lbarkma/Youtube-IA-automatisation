@@ -19,33 +19,45 @@ const INK = '#2b2470';
 const mul = (c, k) => { const n = parseInt(c.slice(1), 16); const f = (v) => Math.max(0, Math.min(255, Math.round(v * k)));
   return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join(''); };
 function forme(g, build, fill, lw) { g.beginPath(); build(g); if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); } }
+// 21/12 relief façon TOI : bords qui tournent en lavande fondue (flou par ombre portée d'un tracé hors champ, rapide)
+function flou(g, sigma, col, alpha, draw) { const m = g.getTransform(), sc = Math.hypot(m.a, m.b) || 1, D = 30000;
+  g.save(); g.setTransform(m.a, m.b, m.c, m.d, m.e + D, m.f); g.shadowColor = col; g.shadowBlur = sigma * sc * 2; g.shadowOffsetX = -D;
+  g.globalAlpha = alpha; g.fillStyle = '#000'; g.strokeStyle = '#000'; draw(); g.restore(); }
+function relief(g, build, col, r) { g.save(); g.beginPath(); build(g); g.clip();
+  flou(g, r * 0.6, col, 0.95, () => { g.translate(r * 0.5, r * 0.55); g.beginPath(); build(g); g.lineWidth = r * 2; g.stroke(); }); g.restore(); }
+function pli(g, x0, y0, cx, cy, x1, y1, w, col) { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.lineWidth = w; g.strokeStyle = col; g.lineCap = 'round'; g.stroke(); }
 const capsule = (c, x0, y0, x1, y1, r) => { c.roundRect(Math.min(x0, x1) - r, Math.min(y0, y1), Math.abs(x1 - x0) + 2 * r, Math.abs(y1 - y0), r); };
 // Grande main gantée (TOI) : poignet en bas (0, 0), doigts vers le haut (-y). s = échelle (1 ≈ main de 420 px de haut).
 // o = { manche, doigts: [plié 0..1 ×4 (index → auriculaire)], pouce: angle, cote: 1 main droite / -1 main gauche, pince: 0..1 }
 function grandeMain(g, x, y, ang, s, o) {
-  const cote = o.cote || 1, lw = 11, blanc = '#ffffff', ombre = '#d9d8f2';
+  const cote = o.cote || 1, lw = 11, blanc = '#fdfcff', ombre = '#c9c1ec', trait = '#b8b0de';
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(s * cote, s);
   const pouce = () => { const pa = o.pouce ?? 0.75; g.save(); g.translate(-112, -40); g.rotate(-pa);
-    forme(g, c => c.roundRect(-30, -150, 60, 170, 30), blanc, lw); forme(g, c => c.roundRect(4, -140, 16, 120, 8), ombre, 0); g.restore(); };
+    const P = c => c.roundRect(-30, -150, 60, 170, 30);
+    forme(g, P, blanc, 0); relief(g, P, ombre, 15); pli(g, -14, -70, -2, -64, 12, -70, 4, trait); forme(g, P, null, lw); g.restore(); };
   if (o.seulPouce) { pouce(); g.restore(); return; }
-  // manche (part hors champ) + revers
-  forme(g, c => c.roundRect(-120, 40, 240, 700, 40), o.manche || '#3f6fb5', lw);
-  forme(g, c => c.roundRect(-100, 40, 30, 700, 14), mul(o.manche || '#3f6fb5', 0.82), 0);
-  forme(g, c => c.roundRect(-112, 10, 224, 64, 26), mul(o.manche || '#3f6fb5', 0.9), lw);
-  // doigts (derrière la paume) : index, majeur, annulaire, auriculaire
+  // manche (part hors champ) : tissu ombré sur les bords + poignet côtelé (TOI)
+  const man = o.manche || '#3f6fb5', M = c => c.roundRect(-120, 40, 240, 700, 40), R = c => c.roundRect(-112, 10, 224, 64, 26);
+  forme(g, M, man, 0); relief(g, M, mul(man, 0.62), 44); forme(g, M, null, lw);
+  pli(g, -60, 120, -20, 150, 30, 130, 5, mul(man, 0.7)); pli(g, 20, 200, 60, 230, 90, 215, 5, mul(man, 0.7));
+  forme(g, R, mul(man, 0.92), 0); relief(g, R, mul(man, 0.62), 18);
+  for (let xx = -92; xx <= 92; xx += 23) pli(g, xx, 16, xx + 1, 42, xx, 68, 4, mul(man, 0.68));
+  forme(g, R, null, lw);
+  // doigts (derrière la paume) : index, majeur, annulaire, auriculaire, avec les plis des articulations
   const D = [[-62, 175, -0.10], [-8, 195, -0.02], [44, 182, 0.06], [92, 140, 0.16]], pl = o.doigts || [0, 0, 0, 0];
   D.forEach(([dx, L, r], i) => { const k = pl[i] || 0, l = L * (1 - 0.55 * k);
     g.save(); g.translate(dx, -170); g.rotate(r + 0.35 * k * (i < 2 ? -0.3 : 0.3));
-    forme(g, c => c.roundRect(-27, -l, 54, l + 30, 27), blanc, lw);
-    forme(g, c => c.roundRect(4, -l + 10, 18, l, 9), ombre, 0);
+    const F = c => c.roundRect(-27, -l, 54, l + 30, 27);
+    forme(g, F, blanc, 0); relief(g, F, ombre, 14);
     if (k > 0.3) forme(g, c => c.ellipse(0, -l + 22, 22, 12, 0, 0, 7), ombre, 0);   // bout plié : on voit l'ongle du gant
-    g.restore(); });
-  // paume
+    else for (const f of [0.42, 0.7]) pli(g, -14, -l * f, 0, -l * f + 6, 14, -l * f, 4, trait);
+    forme(g, F, null, lw); g.restore(); });
+  // paume : centre clair, bords lavande fondus, quelques plis comme les mains de TOI
   const paume = c => { c.moveTo(-118, -150); c.quadraticCurveTo(-130, -40, -96, 20); c.lineTo(96, 20); c.quadraticCurveTo(132, -40, 120, -160); c.quadraticCurveTo(0, -200, -118, -150); c.closePath(); };
-  forme(g, paume, blanc, 0);
-  g.save(); g.beginPath(); paume(g); g.clip(); forme(g, c => c.ellipse(120, -60, 80, 150, 0, 0, 7), ombre, 0); g.restore();
+  forme(g, paume, blanc, 0); relief(g, paume, ombre, 24);
+  for (const xx of [-40, 8, 56]) pli(g, xx, -150, xx + 6, -100, xx + 2, -60, 4, trait);   // tendons / coutures du gant
+  pli(g, -70, -10, -20, -22, 30, -8, 4, trait); pli(g, -50, 6, -10, -2, 20, 8, 3, trait);   // plis du poignet
   forme(g, paume, null, lw);
-  for (const xx of [-40, 8, 56]) { g.beginPath(); g.moveTo(xx, -150); g.quadraticCurveTo(xx + 6, -100, xx + 2, -60); g.lineWidth = 6; g.strokeStyle = '#b9b6e2'; g.stroke(); }   // coutures du gant
   if (!o.sansPouce) pouce();
   g.restore();
 }
