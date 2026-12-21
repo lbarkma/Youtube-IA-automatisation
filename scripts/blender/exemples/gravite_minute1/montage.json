@@ -1,0 +1,443 @@
+{
+ "fps": 24,
+ "taille": [
+  1280,
+  720
+ ],
+ "son": "rendus/son.wav",
+ "plans": [
+  {
+   "src": "rendus/A",
+   "de": 0.0,
+   "duree": 1.9167
+  },
+  {
+   "src": "rendus/A",
+   "de": 1.9167,
+   "duree": 2.0833
+  },
+  {
+   "src": "rendus/A",
+   "de": 4.0,
+   "duree": 1.375
+  },
+  {
+   "src": "rendus/A",
+   "de": 5.375,
+   "duree": 2.7917
+  },
+  {
+   "src": "rendus/A",
+   "de": 8.1667,
+   "duree": 1.2083
+  },
+  {
+   "src": "rendus/A",
+   "de": 9.375,
+   "duree": 1.875
+  },
+  {
+   "src": "rendus/A",
+   "de": 11.25,
+   "duree": 2.0
+  },
+  {
+   "src": "rendus/A",
+   "de": 13.25,
+   "duree": 1.4583
+  },
+  {
+   "src": "rendus/A",
+   "de": 14.7083,
+   "duree": 0.75
+  },
+  {
+   "src": "rendus/A",
+   "de": 15.4583,
+   "duree": 0.75
+  },
+  {
+   "src": "rendus/A",
+   "de": 16.2083,
+   "duree": 0.9167
+  },
+  {
+   "src": "rendus/A",
+   "de": 17.125,
+   "duree": 1.9167,
+   "secousse": [
+    0.0,
+    0.35,
+    12
+   ]
+  },
+  {
+   "src": "rendus/A",
+   "de": 19.0417,
+   "duree": 2.5833,
+   "secousse": [
+    0.25,
+    0.5,
+    6
+   ]
+  },
+  {
+   "src": "rendus/A",
+   "de": 21.625,
+   "duree": 1.25
+  },
+  {
+   "src": "rendus/A",
+   "de": 22.875,
+   "duree": 1.3333
+  },
+  {
+   "src": "rendus/A",
+   "de": 24.2083,
+   "duree": 2.2083,
+   "insert": "rendus/inserts/poignee",
+   "flou": 22
+  },
+  {
+   "src": "rendus/A",
+   "de": 26.4167,
+   "duree": 1.1667
+  },
+  {
+   "src": "rendus/A",
+   "de": 27.5833,
+   "duree": 1.5
+  },
+  {
+   "src": "rendus/A",
+   "de": 29.0833,
+   "duree": 2.4167
+  },
+  {
+   "src": "rendus/A",
+   "de": 31.5,
+   "duree": 1.5,
+   "cadre": [
+    0.5,
+    0.42,
+    1.0,
+    1.15
+   ]
+  },
+  {
+   "src": "rendus/A",
+   "de": 33.0,
+   "duree": 2.2917
+  },
+  {
+   "src": "rendus/A",
+   "de": 35.2917,
+   "duree": 3.9167
+  },
+  {
+   "src": "rendus/A",
+   "de": 39.2083,
+   "duree": 1.4167
+  },
+  {
+   "src": "rendus/A",
+   "de": 40.625,
+   "duree": 1.875
+  },
+  {
+   "src": "rendus/A",
+   "de": 42.5,
+   "duree": 0.625
+  },
+  {
+   "src": "rendus/A",
+   "de": 43.125,
+   "duree": 0.625
+  },
+  {
+   "src": "rendus/A",
+   "de": 43.75,
+   "duree": 0.625
+  },
+  {
+   "src": "rendus/A",
+   "de": 44.375,
+   "duree": 0.8333
+  },
+  {
+   "src": "rendus/A",
+   "de": 45.2083,
+   "duree": 1.4167
+  },
+  {
+   "src": "rendus/A",
+   "de": 46.625,
+   "duree": 3.0417,
+   "secousse": [
+    0.0,
+    0.25,
+    8
+   ]
+  },
+  {
+   "src": "rendus/A",
+   "de": 49.6667,
+   "duree": 1.7917
+  },
+  {
+   "src": "rendus/A",
+   "de": 51.4583,
+   "duree": 2.0417,
+   "cadre": [
+    0.5,
+    0.42,
+    1.0,
+    1.15
+   ]
+  },
+  {
+   "src": "rendus/A",
+   "de": 53.5,
+   "duree": 2.4167
+  },
+  {
+   "src": "rendus/A",
+   "de": 55.9167,
+   "duree": 2.0833
+  },
+  {
+   "src": "rendus/A",
+   "de": 58.0,
+   "duree": 1.875
+  },
+  {
+   "src": "rendus/A",
+   "de": 59.875,
+   "duree": 3.0
+  },
+  {
+   "src": "rendus/A",
+   "de": 62.875,
+   "duree": 4.0
+  },
+  {
+   "src": "rendus/A",
+   "de": 66.875,
+   "duree": 1.4583
+  },
+  {
+   "src": "rendus/A",
+   "de": 68.3333,
+   "duree": 2.125,
+   "insert": "rendus/inserts/toque",
+   "flou": 22
+  },
+  {
+   "src": "rendus/A",
+   "de": 70.4583,
+   "duree": 2.9583
+  },
+  {
+   "src": "rendus/A",
+   "de": 73.4167,
+   "duree": 1.375
+  },
+  {
+   "src": "rendus/A",
+   "de": 74.7917,
+   "duree": 1.125
+  },
+  {
+   "src": "rendus/A",
+   "de": 75.9167,
+   "duree": 2.25,
+   "cadre": [
+    0.5,
+    0.45,
+    1.0,
+    1.12
+   ]
+  }
+ ],
+ "habillage": [
+  {
+   "type": "cartouche",
+   "t0": 3.99,
+   "t1": 6.19,
+   "texte": "23 h 59 min 50 s"
+  },
+  {
+   "type": "cartouche",
+   "t0": 39.31,
+   "t1": 41.21,
+   "texte": "6 h 00"
+  },
+  {
+   "type": "cartouche",
+   "t0": 53.61,
+   "t1": 55.51,
+   "texte": "6 h 05"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 0.4,
+   "t1": 3.89,
+   "texte": "Dans cette ville, la gravité s'inverse chaque nuit à minuit.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 3.99,
+   "t1": 8.059999999999999,
+   "texte": "23 h 59 et 50 secondes. Ta petite sœur n'est pas attachée.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 8.16,
+   "t1": 9.31,
+   "texte": "Lila : Mon ballon !",
+   "qui": "lila"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 9.36,
+   "t1": 13.14,
+   "texte": "Toute la rue est accrochée aux poignées des murs. Sauf vous deux.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 13.24,
+   "t1": 14.66,
+   "texte": "Mme Garnier : Les petits ! Les poignées !",
+   "qui": "garnier"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 14.71,
+   "t1": 17.36,
+   "texte": "Trois. Deux. Un.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 17.46,
+   "t1": 21.54,
+   "texte": "L'arrosoir de Madame Garnier se vide vers le haut. Dans sa figure.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 21.64,
+   "t1": 26.3,
+   "texte": "Lila décolle. Tu attrapes sa cheville d'une main, la poignée 47 de l'autre.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 26.4,
+   "t1": 27.55,
+   "texte": "Lila : Encore ! Encore !",
+   "qui": "lila"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 27.6,
+   "t1": 31.38,
+   "texte": "Sa glace file vers le Filet, quarante mètres au-dessus des toits.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 31.48,
+   "t1": 32.63,
+   "texte": "Lila : Ma glace !",
+   "qui": "lila"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 32.98,
+   "t1": 39.11,
+   "texte": "Cette nuit-là, Madame Garnier vous tire chez elle par la fenêtre. Vous dormez sur son plafond, entre ses géraniums.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 39.21,
+   "t1": 42.4,
+   "texte": "À six heures pile, la gravité revient. Et il pleut.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 42.5,
+   "t1": 45.11,
+   "texte": "Des chaussettes. Des ballons. Deux chats. Un trampoline.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 45.21,
+   "t1": 49.57,
+   "texte": "Et la glace de Lila, qui atterrit pile sur la casquette du policier Gérard.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 49.67,
+   "t1": 51.39,
+   "texte": "Gérard : Objet non attaché. Quinze euros.",
+   "qui": "gerard"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 51.44,
+   "t1": 53.16,
+   "texte": "Lila : Elle était attachée à MOI !",
+   "qui": "lila"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 53.51,
+   "t1": 57.88,
+   "texte": "Six heures cinq. Ton père rentre du travail, son harnais rouge sur l'épaule.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 57.98,
+   "t1": 62.94,
+   "texte": "Papa est Gardien du Filet. Le seul métier qui a le droit de sortir après minuit.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 63.04,
+   "t1": 66.82,
+   "texte": "Lila : Papa, samedi j'ai huit ans. Tu m'emmènes sur le Filet ?",
+   "qui": "lila"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 66.87,
+   "t1": 68.29,
+   "texte": "Papa : Samedi, à minuit. Promis.",
+   "qui": "papa"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 68.34,
+   "t1": 73.3,
+   "texte": "Il tape deux petits coups sur la table. Chez vous, ça veut dire : je suis là.",
+   "qui": "narr"
+  },
+  {
+   "type": "sous_titre",
+   "t0": 73.4,
+   "t1": 77.77,
+   "texte": "Mais à la radio, on annonce la tempête du siècle. Samedi. À minuit pile.",
+   "qui": "narr"
+  }
+ ]
+}

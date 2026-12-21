@@ -5,7 +5,7 @@
 // ombre en aplat, sur un décor très flou.
 //
 // Usage : node scripts/blender/inserts_toi.js insert.json dossier_sortie   → PNG transparents 0001.png… (1920 × 1080)
-// insert.json = { "type": "touches" | "piece" | "telephone", "fps": 24, "duree": 1.0, "manche": "#a0522d",
+// insert.json = { "type": "touches" | "piece" | "telephone" | "toque" | "poignee", "fps": 24, "duree": 1.0, "manche": "#a0522d",
 //                 "bpm": 104,                                    // touches : les doigts tapent en rythme
 //                 "lache": 0.35, "chute": [x, y0, y1],           // piece : instant où la main s'ouvre, chute de la pièce (px)
 //                 "ecran": [x0, y0, x1, y1], "rec": true }       // telephone : rectangle de l'écran (laissé TRANSPARENT)
@@ -129,6 +129,42 @@ window.dessine = (P, f) => {
       forme(g, c => c.ellipse(0, -150, 20, 26, 0, 0, 7), '#eceaf8', 0);   // bout du pouce
       g.restore(); }
     g.restore();
+  }
+  if (P.type === 'toque') {   // 21/12 deux petits coups sur la table (code de la famille « je suis là ») : le poing tombe d'en haut
+    const yt = H * 0.5, coups = P.coups || [0.35, 0.75];
+    forme(g, c => { c.moveTo(-20, yt); c.lineTo(W + 20, yt); c.lineTo(W + 20, H + 20); c.lineTo(-20, H + 20); c.closePath(); }, '#c8844a', 10);   // plateau
+    for (const yy of [yt + 90, yt + 220, yt + 380]) pli(g, -20, yy, W / 2, yy + 16, W + 20, yy - 8, 6, '#a8683a');                           // veines
+    forme(g, c => c.rect(-20, yt - 10, W + 40, 18), '#e0a060', 0);
+    let lev = 1;   // 1 = poing levé, 0 = poing sur la table
+    for (const tc of coups) { const k = (t - tc) / 0.14; if (k > -1 && k < 1.8) lev = Math.min(lev, k < 0 ? -k : Math.min(1, k / 1.8)); }
+    const hx = W * 0.5 + (P.x || 0), s = 1.7, bout = s * (170 + 195 * (1 - 0.55 * 0.95));   // bout des doigts pliés (jointures)
+    const yImpact = yt + 140, hy = yImpact - bout - lev * 300;
+    forme(g, c => c.ellipse(hx, yImpact + 30, 260 - lev * 80, 50 - lev * 14, 0, 0, 7), 'rgba(90,40,20,0.35)', 0);   // ombre du poing
+    grandeMain(g, hx, hy, Math.PI, s, { manche: P.manche, cote: 1, doigts: [0.95, 0.95, 0.95, 0.95], pouce: 0.15 });   // pouce rentré contre le poing (1,3 = pouce tendu : on aurait dit une tape, pas un coup)
+    for (const tc of coups) { const k = (t - tc) / 0.24; if (k >= 0 && k < 1) {   // traits d'impact « toc »
+      g.save(); g.globalAlpha = 1 - k; g.strokeStyle = INK; g.lineWidth = 14; g.lineCap = 'round';
+      for (const a of [-2.7, -2.2, -0.95, -0.45]) { const r = 300 + 140 * k;
+        g.beginPath(); g.moveTo(hx + Math.cos(a) * r * 0.8, yImpact + Math.sin(a) * r * 0.4); g.lineTo(hx + Math.cos(a) * r * 1.1, yImpact + Math.sin(a) * r * 0.55); g.stroke(); }
+      g.restore(); } }
+  }
+  if (P.type === 'poignee') {   // 21/12 la main se referme sur la poignée numérotée (plaque émaillée bleue au-dessus)
+    const yb = H * 0.62, serre = Math.max(0, Math.min(1, (t - (P.serre ?? 0.25)) / 0.12)), arr = Math.min(1, t / 0.22), e = 1 - Math.pow(1 - arr, 3);
+    const pw = 360, ph = 250, px = W * 0.5 - pw / 2, py = H * 0.08;                                        // plaque « 47 »
+    forme(g, c => c.roundRect(px, py, pw, ph, 30), '#1f3fa0', 12);
+    g.strokeStyle = '#ffffff'; g.lineWidth = 10; g.beginPath(); g.roundRect(px + 20, py + 20, pw - 40, ph - 40, 20); g.stroke();
+    g.fillStyle = '#ffffff'; g.font = '800 170px sans-serif'; g.textAlign = 'center'; g.fillText(String(P.num || 47), W * 0.5, py + 190);
+    for (const x of [W * 0.16, W * 0.84]) forme(g, c => c.roundRect(x - 34, yb - 70, 68, 140, 20), '#c8901a', 10);   // pieds de la poignée
+    const s = 1.6, hx = W * 0.52, hy = yb + 300 + (1 - e) * 520;
+    const ferme = serre > 0.2 && e > 0.95;
+    g.save(); if (ferme) { g.beginPath(); g.rect(0, yb - 6, W, H); g.clip(); }   // doigts refermés : on ne voit plus que les bouts, par-dessus la barre
+    grandeMain(g, hx, hy, -0.04, s, { manche: P.manche, cote: -1, doigts: [0.2 + 0.7 * serre, 0.2 + 0.7 * serre, 0.25 + 0.65 * serre, 0.3 + 0.6 * serre], pouce: 0.45 + 0.6 * serre });
+    g.restore();
+    forme(g, c => c.roundRect(W * 0.14, yb - 34, W * 0.72, 68, 34), '#e8b030', 10);                          // barre, DEVANT la paume
+    forme(g, c => c.roundRect(W * 0.18, yb - 22, W * 0.64, 14, 7), '#fff0b0', 0);
+    if (ferme) for (const dx of [-62, -8, 44, 92]) {   // bouts des doigts refermés PAR-DESSUS la barre (jointures arrondies)
+      const x = hx - dx * s, h = 70 + 50 * serre, w = 50 * s;
+      forme(g, c => c.roundRect(x - w / 2, yb - 62, w, h, w / 2), '#fdfcff', 11);
+      forme(g, c => c.ellipse(x, yb - 62 + h - 20, w * 0.3, 11, 0, 0, 7), '#c9c1ec', 0); }
   }
   return cv.toDataURL('image/png');
 };`;

@@ -107,7 +107,67 @@ def piano_joyeux(duree, bpm=104):
     return buf[:int(duree * SR)]
 
 
+def note_marimba(m, vel=0.6, duree=1.2):
+    """Lame de marimba : fondamentale + harmonique 4 (accord des lames) qui s'éteint vite, attaque de mailloche douce."""
+    t = _t(duree); f = hz(m)
+    s = np.sin(2 * np.pi * f * t) * np.exp(-t * (3.2 + f / 700)) + 0.35 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t * 14)
+    s += 0.12 * np.sin(2 * np.pi * f * 9.2 * t) * np.exp(-t * 40)
+    return s * np.minimum(1, t / 0.002) * vel
+
+
+def marimba_leger(duree, bpm=96, mineur=False):
+    """Fond léger majeur au marimba (validé par Bryan pour les longues, 14/12) : arpèges doux sur I-vi-IV-V, basse ronde,
+    petite mélodie qui revient toutes les 4 mesures. mineur=True : même chose en la mineur (tension, tempête)."""
+    buf = np.zeros((int((duree + 2) * SR), 2)); b = 60.0 / bpm
+    grille = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [52, 55, 59]] if mineur else [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]]
+    air = [[0, 4], [1.5, 2], [2, 0], [3, 2], [4, 4], [5.5, 5], [6, 4], [7, 2], [8, 0], [9.5, 2], [10, 4], [11, 7], [12, 5], [14, 4]]
+    t, mes = 0.0, 0
+    while t < duree + 1:
+        ch = grille[mes % 4]
+        _place(buf, note_marimba(ch[0] - 12, 0.7, 1.6), t, 0.5, -0.2)
+        _place(buf, note_marimba(ch[0] - 12 + 7, 0.5, 1.2), t + 2 * b, 0.4, -0.2)
+        for k, m in enumerate([ch[0], ch[1], ch[2], ch[1] + 12, ch[2], ch[1], ch[2] + 12, ch[1]]):   # arpège en croches
+            _place(buf, note_marimba(m + 12, 0.45, 0.9), t + k * b / 2, 0.3, 0.15 * (1 if k % 2 else -1))
+        t += 4 * b; mes += 1
+    gamme = [72, 74, 76, 77, 79, 81, 83, 84] if not mineur else [69, 71, 72, 74, 76, 77, 79, 81]
+    for r in range(int(duree / (16 * b)) + 1):
+        for pos, deg in air:
+            tk = r * 16 * b + pos * b
+            if tk < duree:
+                _place(buf, note_marimba(gamme[deg], 0.6, 1.0), tk, 0.33, 0.25)
+    return buf[:int(duree * SR)]
+
+
 # ------------------------------------------------------------------ ambiance
+def ambiance(nom, duree):
+    """Ambiances de lieu (21/12) : 'nuit' (rue la nuit : grillons, vent doux, chien au loin), 'aube' (oiseaux, ville qui
+    s'éveille), 'interieur' (pièce calme : frigo qui ronronne, horloge), 'gare'."""
+    if nom == 'gare':
+        return ambiance_gare(duree)
+    n = int(duree * SR); buf = np.zeros((n, 2)); t = _t(duree)
+    for c in range(2):   # fond : bruit rose très doux (air, ville lointaine)
+        w = np.cumsum(RNG.standard_normal(n)); w -= np.convolve(w, np.ones(6000) / 6000, mode='same')
+        w = _bande(w, 60, 900 if nom != 'interieur' else 300); w /= np.abs(w).max() + 1e-9
+        buf[:, c] += w * (0.25 if nom == 'nuit' else 0.18 if nom == 'aube' else 0.08)
+    if nom == 'nuit':
+        for _ in range(int(duree * 3)):   # grillons : trilles aigus courts
+            t0 = RNG.random() * duree; tt = _t(0.18); f = 4200 + RNG.random() * 600
+            g = np.sin(2 * np.pi * f * tt) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 38 * tt))) * np.sin(np.pi * tt / 0.18)
+            _place(buf, g, t0, 0.05, RNG.uniform(-0.9, 0.9))
+    if nom == 'aube':
+        for _ in range(int(duree * 1.2)):   # oiseaux : glissandos rapides
+            t0 = RNG.random() * duree; d = 0.08 + RNG.random() * 0.12; tt = _t(d); f0 = 2600 + RNG.random() * 1800
+            g = np.sin(2 * np.pi * (f0 * tt + (RNG.random() - 0.3) * 9000 * tt ** 2)) * np.sin(np.pi * tt / d) ** 2
+            for k in range(RNG.integers(1, 4)):
+                _place(buf, g, t0 + k * (d + 0.04), 0.07, RNG.uniform(-0.9, 0.9))
+    if nom == 'interieur':
+        hum = np.sin(2 * np.pi * 50 * t) * 0.05 + np.sin(2 * np.pi * 100 * t) * 0.03
+        buf += hum[:, None]
+        for k in range(int(duree)):   # horloge de la cuisine
+            _place(buf, bruit('tic'), k + 0.0, 0.08, -0.5)
+    return buf
+
+
 def ambiance_gare(duree):
     """Foule d'un grand hall : brouhaha (bruit rose filtré qui respire), éclats de voix lointains, pas, carillon d'annonce."""
     n = int(duree * SR)
@@ -179,6 +239,50 @@ def bruit(nom, duree=None):
             out += sum(np.sin(2 * np.pi * f0 * (1 + 0.08 * t / d) * h * t) / h ** 1.3 for h in range(1, 6))
         out = _bande(out * np.sin(np.pi * t / d) ** 1.5, 200, 1400)
         return out / (np.abs(out).max() + 1e-9)
+    if nom == 'tic':   # trotteuse : petit clic de bois
+        t = _t(0.03); return _bande(RNG.standard_normal(len(t)) * np.exp(-t * 400), 1500, 7000) * 0.8
+    if nom == 'cloche':   # grosse cloche de la tour (minuit, 6 h) : partiels inharmoniques graves, longue tenue
+        t = _t(duree or 3.5); f = 196
+        out = sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * dk) for r, a, dk in
+                  [(0.5, 0.6, 0.6), (1, 1, 0.9), (1.19, 0.5, 1.2), (1.5, 0.4, 1.4), (2, 0.35, 1.8), (2.74, 0.2, 2.5)])
+        return out * np.minimum(1, t / 0.004) / 2.2
+    if nom == 'bascule':   # la gravité s'inverse : glissando montant « tchouiiiip » + souffle
+        d = duree or 0.9; t = _t(d); f = 180 * (1 + 7 * (t / d) ** 2)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 0.7
+        return x * 0.7 + _bande(RNG.standard_normal(len(t)), 500, 5000) * np.sin(np.pi * t / d) ** 2 * 0.3
+    if nom == 'eau':   # jet d'eau + éclaboussure dans la figure
+        d = duree or 1.2; t = _t(d); x = _bande(RNG.standard_normal(len(t)), 900, 7000) * np.minimum(1, t / 0.05) * np.exp(-t * 1.5)
+        sp = _bande(RNG.standard_normal(len(t)), 300, 5000) * np.exp(-np.maximum(0, t - d * 0.6) * 9) * (t > d * 0.6)
+        return x * 0.6 + sp * 0.8
+    if nom == 'chute':   # sifflet de chute (objet qui tombe) : glissando descendant
+        d = duree or 0.8; t = _t(d); f = 2400 * (1 - 0.7 * t / d)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.05) * 0.5
+    if nom == 'plop':   # glace qui s'écrase / objet mou qui atterrit
+        t = _t(0.25); return (np.sin(2 * np.pi * (320 - 700 * t) * t) * np.exp(-t * 18) + _bande(RNG.standard_normal(len(t)), 200, 2500) * np.exp(-t * 30) * 0.5)
+    if nom == 'boing':   # trampoline
+        t = _t(0.7); return np.sin(2 * np.pi * (140 + 60 * np.sin(2 * np.pi * 9 * t)) * t) * np.exp(-t * 5)
+    if nom == 'miaou':   # chat surpris (synthèse formantique, court)
+        d = 0.5; t = _t(d); f0 = 520 + 260 * np.sin(np.pi * t / d)
+        v = sum(np.sin(2 * np.pi * np.cumsum(f0 * h) / SR) / h for h in range(1, 7)) * np.sin(np.pi * t / d) ** 1.5
+        return _bande(v, 400, 3600)
+    if nom == 'porte':   # porte qui s'ouvre (grincement court + clenche)
+        t = _t(0.7); g = np.sin(2 * np.pi * np.cumsum(300 + 80 * np.sin(2 * np.pi * 7 * t)) / SR) * np.exp(-t * 3) * 0.4
+        c = _bande(RNG.standard_normal(len(t)) * np.exp(-t * 120), 800, 6000)
+        return g + c
+    if nom == 'toc':   # un coup de poing sur la table en bois
+        t = _t(0.18); return np.sin(2 * np.pi * 190 * t) * np.exp(-t * 35) + _bande(RNG.standard_normal(len(t)) * np.exp(-t * 90), 300, 3000) * 0.6
+    if nom == 'radio':   # radio : petit grésillement + bip d'annonce
+        d = duree or 1.0; t = _t(d); g = _bande(RNG.standard_normal(len(t)), 1000, 6000) * 0.25 * np.exp(-t * 3)
+        bip = np.sin(2 * np.pi * 880 * t) * ((t > 0.15) & (t < 0.35)) + np.sin(2 * np.pi * 660 * t) * ((t > 0.4) & (t < 0.6))
+        return g + bip * 0.5
+    if nom == 'tonnerre':   # grondement lointain (tempête annoncée)
+        d = duree or 3.0; t = _t(d); x = np.cumsum(RNG.standard_normal(len(t))); x -= np.convolve(x, np.ones(2000) / 2000, mode='same')
+        x = _bande(x, 25, 400); x /= np.abs(x).max() + 1e-9
+        return x * np.minimum(1, t / 0.3) * np.exp(-t * 0.9)
+    if nom == 'tenue':   # note de tension (cordes graves synthétiques) sous une révélation
+        d = duree or 2.5; t = _t(d)
+        x = sum(np.sin(2 * np.pi * f * t + RNG.random() * 6) for f in (55, 55.4, 82.4, 110.3)) / 4
+        return x * np.minimum(1, t / 0.6) * np.minimum(1, (d - t) / 0.4)
     raise KeyError(nom)
 
 
@@ -197,6 +301,14 @@ def reverb_hall(x, mix=0.22):
 
 def mixer(cues):
     D = cues['duree']; buf = np.zeros((int(D * SR), 2))
+    for m in cues.get('musiques', []):   # [{type: marimba|marimba_mineur, debut, fin, volume}] : fondu de 0,3 s aux bords
+        d0, d1 = m['debut'], m.get('fin', D); x = marimba_leger(d1 - d0 + 0.3, cues.get('bpm', 96), m['type'] == 'marimba_mineur')
+        g = int(0.3 * SR); x[:g] *= np.linspace(0, 1, g)[:, None]; x[-g:] *= np.linspace(1, 0, g)[:, None]
+        _place(buf, x, d0, m.get('volume', 0.5))
+    for a in cues.get('ambiances', []):   # [[t0, t1, nom, volume]]
+        t0, t1, nom, vol = a; x = ambiance(nom, t1 - t0 + 0.3); g = int(0.25 * SR)
+        x[:g] *= np.linspace(0, 1, g)[:, None]; x[-g:] *= np.linspace(1, 0, g)[:, None]
+        _place(buf, x, t0, vol)
     m = cues.get('musique')
     if m:
         d0 = m.get('debut', 0); fin = m.get('fin')   # fin : le pianiste s'arrête sur un grand accord final (do majeur)
