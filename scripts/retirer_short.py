@@ -2,6 +2,7 @@
 
 Lancé par le workflow retirer-short.yml quand .github/retirer_short.json change.
 Format : liste de {"video_id": "...", "raison": "..."}.
+Avec "publish_at": "2026-12-22T11:00:00Z", le Short reste privé et sa mise en ligne est (re)programmée à cette heure.
 """
 
 from __future__ import annotations
@@ -39,7 +40,13 @@ def main(path: Path) -> None:
             raise SystemExit(f"{vid} introuvable sur Ifstorm")
         st = items[0]["status"]
         # Un Short programmé (publishAt) est déjà « private » : on retire aussi la programmation.
-        if st.get("privacyStatus") != "private" or st.get("publishAt"):
+        if t.get("publish_at"):      # reprogrammer : privé + nouvelle heure de mise en ligne
+            body = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable",
+                                       "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+            body["privacyStatus"] = "private"
+            body["publishAt"] = t["publish_at"]
+            yt.videos().update(part="status", body={"id": vid, "status": body}).execute()
+        elif st.get("privacyStatus") != "private" or st.get("publishAt"):
             body = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable",
                                        "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
             body["privacyStatus"] = "private"
