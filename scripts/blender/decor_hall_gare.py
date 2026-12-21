@@ -45,8 +45,27 @@ def mat(nom, col, rough=0.6, metal=0.0, emit=None, emit_str=1.0, alpha=1.0):
         b.inputs['Emission Strength'].default_value = emit_str
     if alpha < 1:
         b.inputs['Alpha'].default_value = alpha
+    if VARIATION and not emit and alpha >= 1 and metal < 0.5:
+        _varier(m, b)
     _M[k] = m
     return m
+
+
+VARIATION = 0.09   # 21/12 Bryan « ses décors sont plus beaux » : un aplat parfait fait plastique/maquette ; TOI = surfaces
+                   # peintes, légèrement nuancées. Nuance douce (±9 % de clarté, grandes taches) sur chaque matière unie.
+
+
+def _varier(m, b):
+    nt = m.node_tree; col = tuple(b.inputs['Base Color'].default_value)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 0.9; nz.inputs['Detail'].default_value = 3.0
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mp = nt.nodes.new('ShaderNodeMapRange'); mp.inputs['From Min'].default_value = 0.3; mp.inputs['From Max'].default_value = 0.7
+    mp.inputs['To Min'].default_value = 1 - VARIATION; mp.inputs['To Max'].default_value = 1 + VARIATION * 0.6
+    nt.links.new(nz.outputs['Fac'], mp.inputs['Value'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+    mx.inputs['Factor'].default_value = 1.0; mx.inputs[6].default_value = col
+    nt.links.new(mp.outputs['Result'], mx.inputs[7]); nt.links.new(mx.outputs[2], b.inputs['Base Color'])
 
 
 def mat_tex(tex, ph, scale=1.0, tint=None, nom=None):

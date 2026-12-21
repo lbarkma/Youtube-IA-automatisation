@@ -35,8 +35,9 @@ def _ease_all(o, mode="BEZIER"):
 
 
 class Plans:
-    def __init__(self, sc, fps=24, sensor=36.0):
-        self.sc, self.fps, self.sensor = sc, fps, sensor
+    def __init__(self, sc, fps=24, sensor=36.0, flou_toi=1.4):
+        """flou_toi : ouverture max (f/) d'un plan dont la mise au point est sur un perso (None = libre)."""
+        self.sc, self.fps, self.sensor, self.flou_toi = sc, fps, sensor, flou_toi
         self.n = 0; self.cuts = []
 
     def F(self, t):
@@ -77,6 +78,8 @@ class Plans:
         lineaire=True : vitesse constante (caméra qui suit un objet lancé/qui tombe à vitesse constante ; avec
         l'accélération douce par défaut, l'objet sort du cadre au début et à la fin du plan)."""
         tgt = bpy.data.objects.new(f"pt_vise{self.n}", None); self.sc.collection.objects.link(tgt)
+        if focus is not None and focus.get("perso") and self.flou_toi:
+            fstop = min(fstop, self.flou_toi)   # 21/12 TOI : perso net, décor derrière flou (sinon le perso fait « collé »)
         cam = self._cam(lens, fstop, focus_obj=focus or tgt)
         for t, p, lk in ((t0, p0, look0), (t1, p1 or p0, look1 or look0)):
             cam.location = p; cam.keyframe_insert("location", frame=self.F(t))
