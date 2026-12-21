@@ -119,6 +119,9 @@ const SPR = {
           for (let i = 0; i < 5; i++) g.quadraticCurveTo(198 - i * 35, i % 2 ? 168 : 182, 181 - i * 35, 150); g.closePath(); g.fill(); g.stroke();
           for (const x of [74, 182]) { g.fillStyle = '#e8203a'; g.beginPath(); g.arc(x, 104, 15, 0, 7); g.fill(); g.stroke(); }
           g.fillStyle = '#5ab8ff'; g.fillRect(120, 62, 16, 52); g.strokeRect(120, 62, 16, 52); g.fillStyle = '#ffc02a'; g.beginPath(); g.ellipse(128, 40, 11, 19, 0, 0, 7); g.fill(); g.stroke(); }],
+  part: [0.20, (g) => { g.fillStyle = '#f4f7ff'; g.beginPath(); g.ellipse(128, 222, 108, 20, 0, 0, 7); g.fill(); g.stroke();   // part de gâteau sur une assiette
+          g.fillStyle = '#e8a45a'; g.beginPath(); g.moveTo(52, 214); g.lineTo(52, 128); g.lineTo(204, 150); g.lineTo(204, 214); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ff8fb0'; g.fillRect(57, 168, 142, 14);
+          g.fillStyle = '#fff6ea'; g.beginPath(); g.moveTo(46, 142); g.lineTo(46, 112); g.lineTo(210, 134); g.lineTo(210, 160); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(84, 98, 20, 0, 7); g.fill(); g.stroke(); }],
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
@@ -162,7 +165,8 @@ async function main() {
       const nom = at(keys, t, 'repos'), fo = typeof nom === 'string' && FORMES[nom] || ['', 0];
       return [a[0], a[1] + micro(k), a[2] + micro(k + 1) + jx, a[3] + micro(k + 2) + jy, fo[2] ?? 1, fo[1], null, fo[0] || null]; };
     if (P.geste && !P._geste) {   // gestes à deux bras → clés de chaque bras
-      P._geste = 1; P.bras_g = P.geste.map(([t0, n]) => [t0, GESTES[n] ? GESTES[n][0] : n]); P.bras_d = P.geste.map(([t0, n]) => [t0, GESTES[n] ? GESTES[n][1] : n]); }
+      P._geste = 1; const duo = (n) => GESTES[n] || (Array.isArray(n) && typeof n[0] === 'string' ? n : [n, n]);   // ["repos", "gobelet"] = une pose par bras
+      P.bras_g = P.geste.map(([t0, n]) => [t0, duo(n)[0]]); P.bras_d = P.geste.map(([t0, n]) => [t0, duo(n)[1]]); }
     if (P.jambes === undefined && !P._jambes) {   // posture déduite : expression forte d'abord, puis le geste
       const ts = [...new Set([0, ...[P.geste, P.bras_g, P.bras_d, P.expr].flatMap(k => (k || []).map(e => e[0]))])].sort((a, c) => a - c);
       const cle = (D, n) => Object.keys(D).find(k => D[k].includes(n));

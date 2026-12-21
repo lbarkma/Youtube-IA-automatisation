@@ -20,14 +20,15 @@ K = [
 json.dump({'fps': 24, 'duree': D, 'echelle': 2, 'marge': 300, 'persos': K}, open('/tmp/fois/p_K.json', 'w'))
 G = [
   lea('lea', parle=parle(5), tient=[None, 'billet'], bras_d=[[0, 'gobelet'], [T[4] - .1, 'gobelet'], [R['g2'] + .35, 'poing'], [R['g3'], 'gobelet'], [w(5, 'Mon'), 'poing'], [R['g7'], 'coeur']],
-      bras_g=[[0, 'coeur'], [T[4] - .1, 'repos'], [T[5], 'coeur'], [R['g5b'], 'hausse'], [R['g7'], 'supplie'], [R['g8'] + .15, 'coeur']],
-      expr=[[0, 'sad'], [T[4] - .1, 'smile'], [R['g3'], 'content'], [R['g4'], 'sad'], [R['g5b'], 'nervous'], [w(5, 'Mon'), 'sad'], [R['g8'], 'smile']]),
-  lea('lea_quai', tient=['valise', None], bras_g=[[0, 'porte']], bras_d=[[0, 'coeur'], [T[1], 'visiere'], [R['g12'] + .7, 'coeur'], [R['g13'], 'coeur'], [w(18, 'dire'), 'salut']],
-      expr=[[0, 'sad'], [T[1], 'nervous'], [R['g12'] + .7, 'sad'], [R['g13'], 'sad'], [w(18, 'dire'), 'cry']]),
-  hero('hero', parle=parle(6), tient=[None, None], tient_t=[[0, [None, None]], [T[7] + .12, [None, 'phone']]],
-       bras_d=[[0, 'repos'], [R['a3'] + .05, 'joue'], [T[1], 'repos'], [T[6], 'coeur'], [T[7] + .1, 'telephone'], [R['g11'], 'telephone']],
+      bras_g=[[0, 'coeur'], [T[4] - .1, 'repos'], [T[5], 'coeur'], [R['g5b'], 'hausse'], [R['g7'], 'supplie'], [R['g8'] + .15, 'coeur'], [T[7], 'salut']],
+      marche=1.9, marche_t=[[R['g9'] + .1, R['g9b']]],
+      expr=[[0, 'triste'], [T[4] - .1, 'smile'], [R['g3'], 'content'], [R['g4'], 'smile'], [T[5] - .05, 'triste'], [R['g5b'], 'nervous'], [w(5, 'Mon'), 'triste'], [R['g8'], 'smile']]),
+  lea('lea_quai', tient=['valise', None], bras_g=[[0, 'porte']], bras_d=[[0, 'coeur'], [T[1], 'visiere'], [R['g12'] + .7, 'coeur'], [R['g13'], 'coeur'], [w(19, 'dire'), 'salut']],
+      expr=[[0, 'triste'], [T[1], 'nervous'], [R['g12'] + .7, 'triste'], [R['g13'], 'triste'], [w(19, 'dire'), 'larme']]),
+  hero('hero', parle=parle(6), tient=[None, None], tient_t=[[0, [None, None]], [R['g9b'], [None, 'phone']]],
+       bras_d=[[0, 'repos'], [R['a3'] + .05, 'joue'], [T[1], 'repos'], [T[6], 'coeur'], [R['g9b'], 'telephone'], [R['g11'], 'telephone']],
        bras_g=[[0, 'repos'], [R['a3'] + .05, 'joue'], [T[1], 'repos'], [R['g4'], 'bouche'], [T[5], 'repos'], [T[6] - .02, 'pouce'], [T[7], 'repos'], [R['g10'], 'joue'], [R['g11'] + .7, 'gratte']],
-       expr=[[0, 'shock'], [T[1], 'smile'], [R['g4'], 'shock'], [T[5] + .2, 'sad'], [T[6] - .05, 'grin'], [T[7], 'think'], [T[7] + .5, 'smile'], [R['g10'], 'shock'], [R['g11'], 'nervous'], [w(9, 'imagines'), 'scared']],
+       expr=[[0, 'shock'], [T[1], 'smile'], [R['g4'], 'think'], [T[5] + .2, 'triste'], [T[6] - .05, 'grin'], [T[7], 'triste'], [R['g9b'], 'smile'], [R['g10'], 'shock'], [R['g11'], 'nervous'], [w(9, 'imagines'), 'scared']],
        sourcils=[[R['g10'], R['g10'] + .3]]),
 ]
 json.dump({'fps': 24, 'duree': D, 'echelle': 2, 'marge': 300, 'persos': G}, open('/tmp/fois/p_G.json', 'w'))
@@ -47,13 +48,13 @@ G2 = [
 ]
 json.dump({'fps': 24, 'duree': D, 'echelle': 1, 'marge': 250, 'persos': G2}, open('/tmp/fois/p_G2.json', 'w'))
 M = [
-  mamie('mamie', parle=parle(8, 11, 15),
+  mamie('mamie', parle=parle(8, 11, 15, 17),
     geste=[[0, 'coucou'], [T[1], 'repos'], [T[7], 'coucou'], [R['m0'], 'mains_hanches'], [R['ph3'], 'frotte'], [T[9], 'repos'], [T[11] - .1, 'joues'], [T[11] + .45, 'mains_hanches'], [w(11, 'Non'), 'victoire'], [R['m4'], 'frotte'],
-           [T[13] + .5, 'supplie'], [T[14], 'joues'], [w(14, 'Cent'), 'mains_bouche'], [w(14, 'CINQ'), 'victoire'], [T[15], 'pointe'], [T[17], 'coucou'], [R['m15'], 'repos'], [w(17, 'Dix'), 'coeur'], [R['m15b'], 'frotte'], [R['m16'], 'coucou'], [T[19] - .05, 'coucou']],
-    expr=[[0, 'smile'], [T[1], 'smile'], [T[8], 'grin'], [R['ph3'], 'sad'], [T[10], 'neutral'], [T[11] - .1, 'shock'], [T[11] + .4, 'laugh'], [R['m4'], 'sad'], [T[13] + .5, 'shock'], [w(13, 'dimanches', fin=True), 'cry'], [w(14, 'CINQ'), 'laugh'],
-          [T[15], 'grin'], [T[16], 'content'], [R['m15'], 'nervous'], [w(17, 'Dix'), 'sad'], [R['m16'], 'smile'], [T[19] - .05, 'smile']]),
-  hero('hero', parle=parle(10, 13), tient=[None, None], tient_t=[[0, [None, None]], [T[16] - .3, [None, 'phone']], [T[17], [None, None]]], marche=3.4, marche_t=[[R['m1'] - .2, R['m2']], [R['m14'] + .25, R['m14'] + 1.0]],
-       geste=[[0, 'repos'], [T[10], 'joues'], [T[11] + .2, 'supplie'], [w(11, 'Non'), 'repos'], [R['m5'] + .2, 'frotte'], [R['m8'], 'coeur'], [T[13], 'coeur'], [w(13, 'Promis'), 'pouce'], [T[14], 'victoire'], [T[15], 'repos'], [R['m14'], 'repos'], [R['m15'] , 'gratte'], [R['m15b'], 'joues'], [R['m16'], 'repos']],
-       expr=[[0, 'scared'], [T[11] + .4, 'dazed'], [R['m4'], 'sad'], [R['m8'], 'shock'], [T[13], 'smile'], [T[14], 'laugh'], [T[15], 'grin'], [T[16] - .2, 'shock'], [T[17], 'nervous'], [R['m15'], 'shock'], [R['m15b'], 'scared'], [R['m16'], 'sad']]),
+           [T[13] + .5, 'supplie'], [T[14], 'joues'], [w(14, 'Cent'), 'mains_bouche'], [w(14, 'CINQ'), 'victoire'], [T[15], 'pointe'], [T[16], 'coeur'], [R['ph4'], 'repos'], [T[17], 'supplie'], [R['m15'], 'repos'], [w(18, 'Dix'), 'coeur'], [R['m15b'], 'frotte'], [R['m16'], 'coucou'], [T[20] - .05, 'coucou']],
+    expr=[[0, 'smile'], [T[1], 'smile'], [T[8], 'grin'], [R['ph3'], 'triste'], [T[10], 'neutral'], [T[11] - .1, 'shock'], [T[11] + .4, 'laugh'], [R['m4'], 'triste'], [T[13] + .5, 'shock'], [w(13, 'dimanches', fin=True), 'relief_open'], [w(14, 'CINQ'), 'laugh'],
+          [T[15], 'grin'], [T[16], 'laugh'], [R['ph4'], 'content'], [T[17] - .05, 'nervous'], [R['m15'], 'triste'], [w(18, 'Dix'), 'larme'], [R['m16'], 'smile'], [T[20] - .05, 'smile']]),
+  hero('hero', parle=parle(10, 13), tient=[None, None], tient_t=[[0, [None, None]], [T[16] - .05, [None, 'part']], [R['ph4'], [None, 'phone']], [R['m14b'], [None, None]]], marche=3.4, marche_t=[[R['m1'] - .2, R['m2']], [R['m14b'] + .05, R['m14b'] + .7]],
+       geste=[[0, 'repos'], [T[10], 'joues'], [T[11] + .2, 'supplie'], [w(11, 'Non'), 'repos'], [R['m5'] + .2, 'frotte'], [R['m8'], 'coeur'], [T[13], 'coeur'], [w(13, 'Promis'), 'pouce'], [T[14], 'victoire'], [T[15], 'repos'], [T[16] - .05, ['repos', 'gobelet']], [R['ph4'], ['gratte', 'telephone']], [R['m14'], ['joue', 'telephone']], [R['m14b'], 'repos'], [R['m14c'], 'gratte'], [R['m15b'], 'joues'], [R['m16'], 'repos']],
+       expr=[[0, 'scared'], [T[11] + .4, 'dazed'], [R['m4'], 'triste'], [R['m8'], 'shock'], [T[13], 'smile'], [T[14], 'laugh'], [T[15], 'grin'], [T[16], 'laugh'], [R['ph4'], 'shock'], [R['m14'] + .5, 'nervous'], [R['m15'], 'shock'], [R['m15b'], 'scared'], [R['m16'], 'triste']]),
 ]
 json.dump({'fps': 24, 'duree': D, 'echelle': 2, 'marge': 330, 'persos': M}, open('/tmp/fois/p_M.json', 'w'))

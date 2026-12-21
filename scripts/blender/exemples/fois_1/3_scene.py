@@ -42,7 +42,8 @@ co = C._ob; V = Vector
 if DEC == 'K':
     import decor_hall_gare as DG, decor_rue_minuit as DR
     DR.cuisine(sc, PH, TMP); DG.lumiere_toi(sc, PH, soleil=2.5)
-    for o in [o for o in bpy.data.objects if any(m in o.name for m in ('cui_cap_', 'sangle', 'poignee', 'cui_vis', 'calendrier', 'cui_dehors', 'cui_etagere'))]: bpy.data.objects.remove(o, do_unlink=True)
+    for o in [o for o in bpy.data.objects if any(m in o.name for m in ('cui_cap_', 'sangle', 'poignee', 'cui_vis', 'calendrier', 'cui_dehors', 'cui_etagere', 'cui_casserole', 'cui_dos0'))]: bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.lights['cui_appoint'].energy = 620
     ox, oy = DR.CUISINE; Q = lambda x, y, z: (ox + x, oy + y, z)
     bpy.data.objects['cui_porte'].location.x -= .95; bpy.data.objects['cui_porte'].location.y -= .5; bpy.data.objects['cui_porte'].rotation_euler.z = math.radians(-80)   # porte ouverte
     DR.box('dehors_ciel', (5, .1, 2.6), Q(-.3, 6.5, 2.3), DR.mat('ciel_dehors', '#8fd4ff', .6, emit='#8fd4ff', emit_str=.75)); DR.box('dehors_haie', (5, .4, 1.3), Q(-.3, 6.0, .55), DR.mat('haie', '#4fa83e', .9, emit='#4fa83e', emit_str=.35)); DR.box('dehors_sol', (5, 3.2, .1), Q(-.3, 4.8, -.06), DR.mat('allee_dehors', '#e8c890', .9, emit='#e8c890', emit_str=.3))
@@ -57,7 +58,7 @@ if DEC == 'K':
     S('k2', Q(-.35, -2.0, 1.25), Q(-.4, -1.85, 1.25), Q(-1.0, -.3, 1.12), lens=38, focus=co('hero_assis'))
     S('k3', Q(.45, -.45, 1.45), Q(.55, -.32, 1.45), Q(1.55, .75, 1.58), lens=34, focus=co('mere'))
     S('k4', Q(-1.5, -2.75, 1.65), Q(-1.42, -2.62, 1.63), Q(.3, .3, 1.2), lens=27, fstop=5.6)
-    S('k5', Q(1.0, -1.6, 1.5), Q(.95, -1.4, 1.5), Q(.45, 1.5, 1.42), lens=27, fstop=4, focus=co('hero_part'))
+    S('k5', Q(1.0, -1.6, 1.5), Q(.95, -1.4, 1.5), Q(.62, 1.5, 1.42), lens=25, fstop=4, focus=co('hero_part'))
     C.installer(); X = Chiffres(sc, C, REPO)
     X.poser('mere', [(0, '6000'), (T[3] + .55, '5999')], haut=75)
     VISE = {'mere': [[0, Q(.05, -1, 1.5)], [T[2] - .1, 'hero_assis'], [T[3], 'hero_part']], 'hero_assis': [[0, Q(-.2, -2, 1.1)], [T[2], 'mere']], 'hero_part': [[0, 'mere']]}
@@ -82,7 +83,8 @@ if DEC == 'G':
     X0 = {'x_agent': (-2.6, 5.2, 0), 'x_filme': (2.9, 4.4, 0), 'x_gamin': (-1.5, 3.6, 0), 'x_papa': (-2.1, 3.9, 0), 'x_cafe': (2.1, 6.6, 0), 'x_bob': (-.7, 7.2, 0), 'x_marche1': (-4, 8.6, 0), 'x_marche2': (4, 5.6, 0), 'x_marche3': (-4, -3.5, 0), 'x_quai1': (-1.3, 13.2, 0), 'x_quai2': (1.75, 13.4, 0)}
     cartes(JS[1], X0)
     chemin('x_marche1', [(0, (-3.5, 8.6, 0)), (T[4], (-3.6, 8.6, 0)), (T[7], (4.5, 8.6, 0)), (D, (-4, 8.6, 0))]); chemin('x_marche2', [(0, (3.4, 5.6, 0)), (T[1], (-.5, 5.6, 0)), (T[4], (3.6, 5.6, 0)), (T[6], (-4.5, 5.6, 0)), (D, (5, 5.6, 0))]); chemin('x_marche3', [(0, (-4, -3.5, 0)), (T[5], (-3.0, -3.5, 0)), (T[7], (2.5, -3.5, 0)), (T[10], (-3, -3.5, 0)), (D, (3, -3.5, 0))])
-    visible('lea', [(R['g1'], D)]); visible('lea_quai', [(0, T[1]), (R['g12'], D)])
+    chemin('lea', [(0, LEA), (R['g9'] + .1, LEA), (R['g9b'], (1.5, 3.9, 0)), (R['g9b'] + 2, (3.6, 8.0, 0))])
+    visible('lea', [(R['g1'], R['ph1'])]); visible('lea_quai', [(0, T[1]), (R['g12'], D)])
     visible('hero', [(R['a3'], R['g12'])]); C._ob('hero')
     S('a1', (.02, 9.9, 1.5), (.08, 10.15, 1.5), (.35, 12.4, 1.62), lens=38, focus=co('lea_quai'))
     S('a2', (.35, -1.6, 1.9), (.35, -.9, 1.85), (.05, 5.5, 1.85), lens=30, fstop=8)
@@ -96,7 +98,8 @@ if DEC == 'G':
     S('g6', (.5, 4.3, 2.0), (.35, 5.0, 2.4), (0, 9.0, 4.3), lens=36, fstop=8)
     S('g7', (.55, .75, 1.62), (.62, .95, 1.62), (.95, 2.5, 1.55), lens=42, focus=co('lea'))
     S('g8', (.6, 3.3, 1.5), (.52, 3.1, 1.5), (-.15, 1.2, 1.42), lens=38, focus=co('hero'))
-    S('g9', (.55, -.75, 1.35), (.5, -.6, 1.35), (-.15, 1.2, 1.3), lens=36, focus=co('hero'))
+    S('g9', (.35, -.35, 1.55), (.5, .1, 1.55), (1.2, 2.9, 1.6), (1.35, 3.6, 1.65), lens=34, focus=co('lea'))
+    S('g9b', (.55, -.75, 1.35), (.5, -.6, 1.35), (-.15, 1.2, 1.3), lens=36, focus=co('hero'))
     S('ph1', (-.3, 0, 1.4), (-.3, .15, 1.4), (.2, 5, 1.2), lens=32, fstop=2)
     S('g10', (.1, -.15, 1.5), (.06, .1, 1.5), (-.15, 1.2, 1.46), lens=38, focus=co('hero'))
     S('ph2', (-.3, .15, 1.4), (-.3, .25, 1.4), (.2, 5, 1.2), lens=32, fstop=2)
@@ -105,12 +108,12 @@ if DEC == 'G':
     S('g12', (-.55, 8.9, 1.5), (-.3, 9.4, 1.5), (.35, 12.4, 1.45), lens=32, fstop=4, focus=co('lea_quai'))
     S('g13', (.05, 9.9, 1.5), (.12, 10.3, 1.5), (.35, 12.4, 1.55), lens=36, focus=co('lea_quai'))
     C.installer(); X = Chiffres(sc, C, REPO)
-    un = w(4, 'une')
-    X.poser('lea', [(0, ''), (R['g3'] + .1, '57'), *roule(R['g3'] + .18, un, 57, 2, .09), (un + .02, '1')], haut=75, pulse=[(un, T[5])], plages=[(0, R['g5']), (R['g5b'], R['g8'])])
+    un = w(4, 'deux')
+    X.poser('lea', [(0, ''), (R['g3'] + .1, '57'), *roule(R['g3'] + .18, un, 57, 3, .09), (un + .02, '2'), (w(7, 'un'), '1')], haut=75, pulse=[(un, T[5]), (w(7, 'un'), R['g9b'])], plages=[(0, R['g5']), (R['g5b'], R['g8']), (R['g9'], R['g9b'])])
     X.poser('lea_quai', [(0, '1')], haut=75, pulse=[(0, T[1]), (R['g12'], D)])
     for n, v, h in (('x_agent', '240', 75), ('x_filme', '3', 75), ('x_gamin', '12', 330), ('x_papa', '12', 85), ('x_cafe', '58', 75), ('x_bob', '4', 75), ('x_marche1', '2', 75), ('x_marche2', '7', 40), ('x_marche3', '31', 75)): X.poser(n, [(0, v)], haut=h, taille=.85, fois=False, plages=[(0, T[1]), (R['g1'], R['g2'])])
     TRAIN = (3.0, 17, 1.8); tel = lambda: None
-    VISE = {'lea': [[0, (3, -2, 1.4)], [R['g3'], (1.0, 0, 1.45)], [T[5] - .1, 'hero']], 'lea_quai': [[0, (-.6, 9, 1.5)], [R['g12'], (-2.5, 8.5, 1.5)], [R['g12'] + .7, TRAIN], [R['g13'], (-.3, 9, 1.5)], [w(18, 'dire'), (.1, 9.6, 1.5)]],
+    VISE = {'lea': [[0, (3, -2, 1.4)], [R['g3'], (1.0, 0, 1.45)], [T[5] - .1, 'hero']], 'lea_quai': [[0, (-.6, 9, 1.5)], [R['g12'], (-2.5, 8.5, 1.5)], [R['g12'] + .7, TRAIN], [R['g13'], (-.3, 9, 1.5)], [w(19, 'dire'), (.1, 9.6, 1.5)]],
             'hero': [[0, (1.2, 0, 1.6)], [R['g1'], 'lea'], [T[7], (.7, -.6, 1.1)], [R['g10'], (.25, -.4, 1.35)]],
             'x_agent': (-1, 20, 2), 'x_filme': (2.2, 2, 1.2), 'x_gamin': 'x_papa', 'x_papa': 'x_gamin', 'x_cafe': (.5, 3, 1.4), 'x_bob': 'x_cafe', 'x_marche1': 'marche', 'x_marche2': 'marche', 'x_marche3': 'marche', 'x_quai1': (-3, 18, 2), 'x_quai2': (3, 18, 2)}
 
@@ -118,9 +121,9 @@ if DEC == 'G':
 if DEC == 'M':
     import decor_maison_campagne as DM, nature_toi as NT
     DM.maison(sc)
-    NT.ciel(sc, cles=[(1, 'jour'), (F(T[1]), 'jour'), (F(T[16]) - 1, 'jour'), (F(T[16]), 'soir'), (F(T[19]) - 1, 'soir'), (F(T[19]), 'jour')])
+    NT.ciel(sc, cles=[(1, 'jour'), (F(T[1]), 'jour'), (F(R['ph4']) - 1, 'jour'), (F(R['ph4']), 'soir'), (F(T[20]) - 1, 'soir'), (F(T[20]), 'jour')])
     S_ = NT.soleil(sc)
-    for f, a, h, e, c in ((1, -35, 42, 4.6, '#ffe3b0'), (F(T[16]) - 1, -35, 42, 4.6, '#ffe3b0'), (F(T[16]), -52, 24, 4.6, '#ffc07a'), (F(T[19]) - 1, -52, 24, 4.6, '#ffc07a'), (F(T[19]), -35, 42, 4.6, '#ffe3b0')):
+    for f, a, h, e, c in ((1, -35, 42, 4.6, '#ffe3b0'), (F(R['ph4']) - 1, -35, 42, 4.6, '#ffe3b0'), (F(R['ph4']), -52, 24, 4.6, '#ffc07a'), (F(T[19]) - 1, -52, 24, 4.6, '#ffc07a'), (F(T[20]), -35, 42, 4.6, '#ffe3b0')):
         NT.orienter_soleil(S_, a, h); S_.keyframe_insert('rotation_euler', frame=f); S_.data.energy = e; S_.data.keyframe_insert('energy', frame=f); S_.data.color = tuple(NT.lin(c)); S_.data.keyframe_insert('color', frame=f)
     lineaire(S_); lineaire(S_.data)
     A = bpy.data.lights.new('visage', 'AREA'); A.energy = 90; A.size = 2.5; A.color = (1, .93, .82); ao = bpy.data.objects.new('visage', A); ao.location = (-4.9, -1.2, 2.3); ao.rotation_euler = (math.radians(65), 0, 0); sc.collection.objects.link(ao)   # débouche l'ombre de l'auvent
@@ -140,7 +143,7 @@ if DEC == 'M':
     cartes(JS[0], {'mamie': MAM, 'hero': HER})
     chemin('hero', [(0, HER), (R['m1'] - .1, (-.6, -.55, .012)), (R['m2'], (-3.7, -.55, .012))], 'LINEAR')
     ob = co('hero'); f2 = F(R['m2'])
-    for f, p in ((f2, HER), (F(R['m14'] + .25), HER), (F(R['m14'] + 1.0), (-3.35, .35, .15)), (F(R['m16']), (-3.35, .35, .15)), (F(R['m17']), HER)): ob.location = p; ob.keyframe_insert('location', frame=f)
+    for f, p in ((f2, HER), (F(R['m14b'] + .05), HER), (F(R['m14b'] + .7), (-3.35, .35, .15)), (F(R['m16']), (-3.35, .35, .15)), (F(R['m17']), HER)): ob.location = p; ob.keyframe_insert('location', frame=f)
     lineaire(ob)
     visible('hero', [(R['m1'], R['m4']), (R['m5'], R['m6']), (R['m8'], R['m16'])])
     sel = [(-5.22, -.42, 1.7), (-5.22, -.36, 1.7), (-5.36, 1.34, 1.7)]   # cadrage de l'accroche, de l'appel et de la fin (la vidéo boucle)
@@ -162,19 +165,23 @@ if DEC == 'M':
     P.shot(c1, c2, (-5.35, -0.04, 1.75), (-5.35, 0.01, 1.76), (-5.4, 1.34, 1.88), lens=36, focus=co('mamie'))
     P.shot(c2, FIN['m10'], (-4.95, -1.9, 1.1), (-4.95, -2.15, 1.05), (-4.95, 1.2, 1.55), lens=28, fstop=4, focus=co('mamie'))
     S('m13', (-4.85, -.75, 1.75), (-4.9, -.55, 1.72), (-5.2, 1.3, 1.28), lens=30, fstop=4, focus=co('mamie'))
+    S('m13b', (-4.95, -1.75, 1.45), (-4.92, -1.55, 1.45), (-4.92, 1.1, 1.38), lens=30, fstop=4, focus=co('hero'))
     S('ph4', (-4.7, -.6, 1.6), (-4.7, -.5, 1.6), (-5.2, 1.5, 1.0), lens=30, fstop=2)
-    S('m14', (-4.0, -2.3, 1.45), (-3.85, -2.2, 1.45), (-4.45, .9, 1.4), lens=30, fstop=4, focus=co('hero'))
-    k1, k2 = w(17, 'Cent'), w(17, 'UN', 1)
-    P.shot(R['m15'], k1, (-5.15, -0.57, 1.6), (-5.18, -0.42, 1.62), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
-    P.shot(k1, k2, (-5.25, -0.17, 1.7), (-5.28, -0.07, 1.72), (-5.4, 1.34, 1.85), lens=36, focus=co('mamie'))
-    P.shot(k2, FIN['m15'], (-5.35, 0.03, 1.78), (-5.35, 0.18, 1.8), (-5.4, 1.34, 1.92), lens=38, focus=co('mamie'))
+    S('m14', (-4.9, -.75, 1.5), (-4.8, -.55, 1.52), (-4.42, .85, 1.5), lens=34, focus=co('hero'))
+    S('m14b', (-4.25, -2.3, 1.45), (-4.15, -2.15, 1.45), (-4.55, .9, 1.45), lens=28, fstop=4, focus=co('hero'))
+    k0, k1, kd, k2 = w(18, 'retombe'), w(18, 'Cent'), w(18, 'Dix'), w(18, 'UN')
+    S('m14c', (-5.15, -.6, 1.6), (-5.18, -.45, 1.62), (-5.4, 1.34, 1.72), lens=34, focus=co('mamie'))
+    P.shot(R['m15'], k1, (-5.3, -.35, 1.65), (-5.3, -.2, 1.67), (-5.4, 1.34, 1.8), lens=35, focus=co('mamie'))
+    P.shot(k1, k2, (-5.25, -.12, 1.7), (-5.28, -.05, 1.72), (-5.4, 1.34, 1.86), lens=36, focus=co('mamie'))
+    P.shot(k2, FIN['m15'], (-5.35, .02, 1.78), (-5.35, .15, 1.8), (-5.4, 1.34, 1.92), lens=36, focus=co('mamie'))
+    S('m15c', (-3.2, -1.35, 1.5), (-3.25, -1.2, 1.5), (-3.75, .7, 1.5), lens=30, fstop=4, focus=co('hero'))
     S('m15b', (-3.55, -1.0, 1.5), (-3.5, -.8, 1.52), (-3.35, .35, 1.5), lens=34, focus=co('hero'))
-    S('m16', (-5.1, -0.87, 1.55), (-5.15, -0.67, 1.5), (-5.4, 1.08, 1.42), lens=34, focus=co('mamie'))
-    S('m17', (-5.15, -0.42, 1.68), *sel[1:], lens=33, focus=co('mamie'))
+    S('m16', (-5.1, -.85, 1.55), (-5.15, -.65, 1.5), (-5.4, 1.1, 1.42), lens=34, focus=co('mamie'))
+    S('m17', (-5.15, -.5, 1.68), *sel[1:], lens=33, focus=co('mamie'))
     C.installer(); X = Chiffres(sc, C, REPO); d = w(14, 'Dix')
-    X.poser('mamie', [(0, '1'), (d, '10'), *roule(c1 - .22, c1 + .02, 10, 100, .05), *roule(c2 - .1, c2 + .35, 100, 500, .05), *roule(k1 - .35, k1 + .02, 500, 100, .06), (w(17, 'Dix'), '10'), (k2, '1'), (T[19], '1'), (w(19, 'combien'), '?')], haut=20,
-            pulse=[(0, T[1]), (R['m6'], R['m7']), (k2, T[19]), (w(19, 'combien'), D)], plages=[(0, T[10]), (R['m3'], R['m5']), (R['m6'], R['m8']), (R['m9'], R['ph4']), (R['m14'], R['m15b']), (R['m16'], D)])
-    VISE = {'mamie': [[0, (-5.2, 0, 1.6)], [T[10], 'hero'], [R['m4'], (-4.7, .6, .9)], [T[13], 'hero'], [R['ph4'], 'hero'], [R['m16'], (-5.1, 0, 1.5)]], 'hero': [[0, 'marche'], [R['m2'], 'mamie'], [T[17], (-2, -1, 1.3)], [R['m15'], 'mamie'], [R['m15b'] + .25, (-3.5, -.9, 1.5)]]}
+    X.poser('mamie', [(0, '1'), (d, '10'), *roule(c1 - .22, c1 + .02, 10, 100, .05), *roule(c2 - .1, c2 + .35, 100, 500, .05), *roule(k0, k1 + .02, 500, 100, .06), (kd, '10'), (k2, '1'), (T[20], '1'), (w(20, 'combien'), '?')], haut=20,
+            pulse=[(0, T[1]), (R['m6'], R['m7']), (k2, R['m15b']), (w(20, 'combien'), D)], plages=[(0, T[10]), (R['m3'], R['m5']), (R['m6'], R['m8']), (R['m9'], R['ph4']), (R['m14b'], R['m15b']), (R['m16'], D)])
+    VISE = {'mamie': [[0, (-5.2, 0, 1.6)], [T[10], 'hero'], [R['m4'], (-4.7, .6, .9)], [T[13], 'hero'], [R['ph4'], 'hero'], [R['m16'], (-5.1, 0, 1.5)]], 'hero': [[0, 'marche'], [R['m2'], 'mamie'], [R['m14'], (-3.2, -1, 1.4)], [R['m14b'], (-2, -1, 1.3)], [R['m14b'] + .8, 'mamie'], [R['m15b'] + .25, (-3.5, -.9, 1.5)]]}
 
 # ================================================================================================== regards, dessin, rendu
 SEUL = sorted(FR); X.installer()

@@ -165,7 +165,7 @@
     },
     {
      "who": "narr",
-     "text": "Sauf qu'il est dix-sept heures cinquante. La gare est à dix minutes. Si tu restes, tu ne reverras jamais Léa.",
+     "text": "Tu manges, tu ris, tu ne vois pas l'heure passer… Dix-sept heures cinquante ! La gare est à dix minutes. Si tu restes, tu ne reverras jamais Léa.",
      "on": "hero",
      "show": "le téléphone du héros affiche 17:50 et un message de Léa"
     },
@@ -177,7 +177,7 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Mais elle n'y croit pas… et son chiffre retombe. Cent. Dix. UN.",
+     "text": "[whispers] Et son chiffre retombe. Cent. Dix. UN. Parce que « dimanche », tu l'as déjà dit cent fois.",
      "on": "mamie",
      "show": "le compteur de Mamie, monté à 500 avec la promesse, dégringole"
     },

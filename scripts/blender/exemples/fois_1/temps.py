@@ -18,6 +18,7 @@ _n = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).
 def w(i, mot, k=0, fin=False):
     """Instant où le mot est dit dans la réplique i (k-ième fois)."""
     r = [x for x in L[i]['words'] if _n(x['word']) == _n(mot)]
+    if not r and mot == 'dix': r = [x for x in L[i]['words'] if _n(x['word']).startswith('dix')]
     if not r: r = [x for x in L[i]['words'] if _n(mot) in _n(x['word'])]
     assert len(r) > k, (i, mot, [x['word'] for x in L[i]['words']])
     return r[k]['end' if fin else 'start']
@@ -27,13 +28,13 @@ q = lambda t: round(t * FPS) / FPS
 H = E[0]   # accroche : un plan toutes les ~0,9 s
 PLANS = [(0, 'M', 'a0'), (H * .27, 'G', 'a1'), (H * .52, 'G', 'a2'), (H * .77, 'G', 'a3'),
   (T[1], 'K', 'k1'), (w(1, 'Tranquille'), 'K', 'k2'), (T[2], 'K', 'k3'), (w(2, 'Va'), 'K', 'k4'), (T[3], 'K', 'k5'),
-  (T[4], 'G', 'g1'), (w(4, 'Léa'), 'G', 'g2'), (w(4, 'Au'), 'G', 'g3'), (w(4, 'une'), 'G', 'g4'),
+  (T[4], 'G', 'g1'), (w(4, 'Léa'), 'G', 'g2'), (w(4, 'Au'), 'G', 'g3'), (w(4, 'deux') - .08, 'G', 'g4'),
   (T[5], 'G', 'g5'), (w(5, 'Là'), 'G', 'g5b'), (w(5, 'Mon'), 'G', 'g6'), (w(5, 'Tu'), 'G', 'g7'), (T[6], 'G', 'g8'),
-  (T[7], 'G', 'g9'), (w(7, "t'appelle"), 'G', 'ph1'), (w(7, 'un'), 'G', 'g10'), (T[8], 'G', 'ph2'), (w(8, "J'ai"), 'M', 'm0'), (w(8, 'Mais'), 'G', 'ph3'),
+  (T[7], 'G', 'g9'), (w(7, 'Et'), 'G', 'g9b'), (w(7, "t'appelle"), 'G', 'ph1'), (w(7, 'un', 1), 'G', 'g10'), (T[8], 'G', 'ph2'), (w(8, "J'ai"), 'M', 'm0'), (w(8, 'Mais'), 'G', 'ph3'),
   (T[9], 'G', 'g11'), (w(9, 'cours'), 'M', 'm1'), (T[10], 'M', 'm2'), (T[11], 'M', 'm3'), (w(11, "C'est"), 'M', 'm4'),
   (T[12], 'M', 'm5'), (w(12, 'Ce'), 'M', 'm6'), (w(12, "C'est"), 'M', 'm7'), (w(12, 'TOI'), 'M', 'm8'), (T[13], 'M', 'm9'),
-  (T[14], 'M', 'm10'), (T[15], 'M', 'm13'), (T[16], 'M', 'ph4'), (w(16, 'Si'), 'G', 'g12'), (T[17], 'M', 'm14'), (w(17, 'chiffre'), 'M', 'm15'),
-  (T[18], 'M', 'm15b'), (w(18, 'A') - .05, 'M', 'm16'), (w(18, 'B') - .05, 'G', 'g13'), (T[19], 'M', 'm17')]
+  (T[14], 'M', 'm10'), (T[15], 'M', 'm13'), (T[16], 'M', 'm13b'), (w(16, 'dix') - .05, 'M', 'ph4'), (w(16, 'La'), 'M', 'm14'), (w(16, 'Si'), 'G', 'g12'), (T[17], 'M', 'm14b'), (w(17, 'Tu', 1), 'M', 'm14c'), (T[18], 'M', 'm15'), (w(18, 'Parce'), 'M', 'm15c'),
+  (T[19], 'M', 'm15b'), (w(19, 'A') - .05, 'M', 'm16'), (w(19, 'B') - .05, 'G', 'g13'), (T[20], 'M', 'm17')]
 PLANS = [(q(t), s, n) for t, s, n in PLANS]
 DEB = {n: t for t, _, n in PLANS}; FIN = {n: (PLANS[i + 1][0] if i + 1 < len(PLANS) else D) for i, (_, _, n) in enumerate(PLANS)}
 APPEL = [(DEB[n], FIN[n]) for n in ('ph1', 'ph2', 'ph3')]   # Mamie est aussi rendue (décor M) pour l'écran du téléphone
