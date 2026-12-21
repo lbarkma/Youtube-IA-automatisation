@@ -735,6 +735,22 @@
     "star",
     "rocket"
    ]
+  },
+  {
+   "ep": 48,
+   "date": "2026-12-21",
+   "slot": 20,
+   "seed": 48007,
+   "video_id": "pC0PyCsfMXs",
+   "title": "Spot The Odd One Out! Level 5 Will Break You #48",
+   "theme": "",
+   "objects": [
+    "horse_face",
+    "hamster",
+    "fire",
+    "fireworks",
+    "bell"
+   ]
   }
  ]
 }
