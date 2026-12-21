@@ -35,7 +35,7 @@ jobs:
           import json
           c = json.load(open('.github/blender_scene.json'))
           tout = [(cam, f) for cam, (a, b) in c['rendus'].items() for f in range(a, b + 1)]
-          n = max(1, min(int(c.get('chunks', 12)), len(tout))); pas = -(-len(tout) // n)
+          n = max(1, min(int(c.get('chunks', 20)), len(tout))); pas = -(-len(tout) // n)
           m = []
           for i in range(0, len(tout), pas):
               part = tout[i:i + pas]; d = {}
@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 20
       matrix:
         morceau: ${{ fromJson(needs.plan.outputs.morceaux) }}
     steps:

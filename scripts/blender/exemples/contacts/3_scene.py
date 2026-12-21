@@ -26,7 +26,7 @@ C.orienter({'lui': 'elle', 'elle': 'lui', 'vendeur': 'client', 'client': 'vendeu
 C.avancer('elle', [(0.0, 2.0)], metres=0.4)
 mi = lambda f: (C.point_carte('vendeur', 300, 600) + C.point_carte('client', 300, 600)) / 2   # les deux mains se rejoignent
 C.atteindre(JS, [
-    {'qui': 'elle', 'cible': ('lui', 385, 418), 't0': 0.45, 't1': 1.7, 'montee': 0.25},
+    {'qui': 'elle', 'cible': ('lui', 385, 418), 't0': 0.45, 't1': 1.7, 'montee': 0.25, 'pose': True},
     {'qui': 'vendeur', 'cible': mi, 't0': 2.45, 't1': 3.1, 'montee': 0.3},
     {'qui': 'client', 'cible': mi, 't0': 2.6, 't1': 3.1, 'montee': 0.3},
 ], N)

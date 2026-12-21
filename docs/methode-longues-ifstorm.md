@@ -378,3 +378,29 @@ est pile derrière). On écrit donc chaque perso « tourné vers la droite » : 
 Téléphone : toujours droit dans le gant ; qui filme tend le bras vers ce qu'il filme et on voit l'écran allumé (l'image
 filmée + point rouge) ; sinon on voit le dos (coque de couleur, bloc photo EN HAUT). Spectateurs d'une musique :
 `"rythme": bpm` (tête et corps en mesure). Contrôle : planche de toutes les images en regardant les yeux de chacun.
+
+## 18. Les 5 derniers écarts avec TOI : contacts, poses, montage, son, temps de fabrication (21/12)
+
+Bryan (21/12 00h46) : retravailler ces 5 points jusqu'à ce que ce soit parfait, vérifié image par image ET en vidéo,
+puis seulement faire une scène de ~15 s montée comme TOI. Outils (tous dans `scripts/blender/`, exemple complet :
+`exemples/contacts/`) :
+
+- **Les persos se touchent et se passent des objets** : `Cartes.atteindre(json, gestes, n)` envoie une main sur un point du
+  monde (épaule de l'autre `('lui', 385, 418)`, main de l'autre, objet), quelle que soit la caméra. C'est la PAUME qui se pose
+  sur la cible. `'pose': True` pour une main posée sur quelqu'un (épaule, bras, dos) : le coude se lève et les doigts
+  retombent ; sans ça, une paume dressée ressemble à un « coucou ». Passage de main à main : les deux mains vont au MÊME
+  point (milieu des deux mains), puis `tient_t` change de main l'objet à l'instant où elles se touchent ; celui qui a donné
+  baisse le bras (`repos`) juste après, sinon on croit qu'il salue. `Cartes.avancer()` rapproche une carte de la caméra sans
+  changer sa taille à l'écran (pour qu'un bras passe DEVANT l'autre perso).
+- **Poses** : `"geste": [[t, nom]]` dans le JSON des persos (bras croisés, mains sur les hanches, mains sur la bouche, victoire,
+  hausse les épaules, supplie, mains sur les joues, se frotte les mains, mains dans le dos, réfléchit, se gratte la tête,
+  pouce, V, facepalm, chut, cœur, visière, oreille, pointe, index levé, coucou, deux pouces, danse). Chaque perso d'un plan
+  a son geste ; deux persos voisins jamais le même.
+- **Montage** : `montage_toi.py montage.json sortie.mp4` (coupes 0,7-6,8 s, `cadre` = recadrage qui pousse, `secousse`,
+  `insert` = mains géantes de `inserts_toi.js` sur le plan TRÈS flouté, `ecran` = vue à travers le téléphone avec le plan
+  filmé dedans). L'insert doit montrer une action vraie de la scène (le pianiste joue → insert clavier).
+- **Son** : `son_toi.py cues.json son.wav` : piano joyeux, ambiance de hall, bruitages (applaudissements, pièce, bip REC,
+  whoosh, pop, carillon, pas, « ouah »). 0 crédit ElevenLabs, −14 LUFS, contrôlé sans clic.
+- **Temps de fabrication** : ≈ 9 s par image en local (4 cœurs) ; `blender-scene.yml` (pousser `.github/blender_scene.json`)
+  rend en morceaux sur 20 machines puis monte et mixe → release `rendus-3d`. Essai : 4 s en 7 min tout compris. Ne rendre que
+  les images que le montage utilise ; le fond d'un insert est flouté, il peut être rendu en petit.

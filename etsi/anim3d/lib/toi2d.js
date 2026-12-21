@@ -329,11 +329,11 @@ export function drawTOI(g, o, x, P, opts) {
     let RC = opts.reach;
     if (RC && bend) { const c = Math.cos(-bs * bend), sn = Math.sin(-bs * bend), dx = RC.x - cx, dy = RC.y - hip; RC = { ...RC, x: cx + dx * c - dy * sn, y: hip + dx * sn + dy * c }; }   // cible ramenée dans le repère penché   // 12/12 main qui va À un point précis (donner / prendre la pièce : les mains se touchent)
     if (RC && RC.w > 0 && RC.i === (s < 0 ? 0 : 1)) {   // 21/12 c'est la PAUME (pas le poignet) qui se pose sur la cible : le gant dépasse de ~24k devant le poignet
-      const du = Math.hypot(RC.x - S0[0], RC.y - S0[1]) || 1, kg = S * 1.4 * 24, rx = RC.x - (RC.x - S0[0]) / du * kg, ry = RC.y - (RC.y - S0[1]) / du * kg;
+      const du = Math.hypot(RC.x - S0[0], RC.y - S0[1]) || 1, kg = S * 1.4 * 24, rx = RC.pose ? RC.x : RC.x - (RC.x - S0[0]) / du * kg, ry = RC.pose ? RC.y - kg : RC.y - (RC.y - S0[1]) / du * kg;   // main posée : le gant pend sous le poignet
       const w = RC.w, tx = hnd[0] + (rx - hnd[0]) * w, ty = hnd[1] + (ry - hnd[1]) * w;
       const L = Math.hypot(tx - S0[0], ty - S0[1]), full = 2 * HH * S * 0.5, mx = (S0[0] + tx) / 2, my = (S0[1] + ty) / 2;
-      const bend = Math.sqrt(Math.max(0, full * full - (L / 2) * (L / 2))) * 0.6;   // coude plié vers le bas quand la main est proche
-      const nx = -(ty - S0[1]) / (L || 1), ny = (tx - S0[0]) / (L || 1), sg = ny >= 0 ? 1 : -1;
+      const bend = Math.sqrt(Math.max(0, full * full - (L / 2) * (L / 2))) * (RC.pose ? 0.32 : 0.6);   // coude plié vers le bas quand la main est proche
+      const nx = -(ty - S0[1]) / (L || 1), ny = (tx - S0[0]) / (L || 1), sg = (ny >= 0 ? 1 : -1) * (RC.pose ? -1 : 1);   // main posée : coude AU-DESSUS, le gant pointe vers le bas
       const e2 = [mx + nx * bend * sg, my + ny * bend * sg]; e = [e[0] + (e2[0] - e[0]) * w, e[1] + (e2[1] - e[1]) * w]; hnd = [tx, ty]; }
     armPts.push({ pts: [S0, e, hnd], front: ba > 0.75 ? s === bs : (ap[4] === 1 || ap[3] < 0.3), side: s, fist: ap[5] === 1, heldX: ap[6] || null, forme: ap[7] || null, far: ba > 0.75 && s === -bs });
   }

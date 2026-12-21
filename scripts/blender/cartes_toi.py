@@ -220,7 +220,8 @@ class Cartes:
         (x, y, z) ou (autre_perso, x_px, y_px) (un point de son dessin : épaule, main, tête…) ou une fonction f(frame) → Vector.
         Pour chaque image : rayon caméra → cible, coupé par le plan de la carte → point du dessin en px → opts.reach de toi2d
         (la main y va, le coude se plie). bras None = le bras du côté de la cible dans le dessin. La main part à t0, touche de
-        t0 + montee à t1, puis revient (montee = durée de l'aller et du retour, s). À appeler APRÈS orienter() (la carte peut être retournée). Écrit "atteint" dans persos_json."""
+        t0 + montee à t1, puis revient (montee = durée de l'aller et du retour, s). pose=True : main POSÉE sur quelqu'un
+        (épaule, bras, dos) : le coude se lève et les doigts retombent sur lui, au lieu d'une paume dressée qui ressemble à un coucou. À appeler APRÈS orienter() (la carte peut être retournée). Écrit "atteint" dans persos_json."""
         import json
         cfg = json.load(open(persos_json)); sc, f0 = self.sc, self.sc.frame_current
         par = {P['nom']: P for P in cfg['persos']}
@@ -249,7 +250,7 @@ class Cartes:
                 loc = M.inverted() @ pt
                 x, y = 300 + loc.x / self.px, 975 - loc.z / self.px
                 i = {'g': 0, 'd': 1}.get(g.get('bras'), 1 if x >= 300 else 0)
-                res.setdefault(g['qui'], {})[f] = [i, round(x, 1), round(y, 1), round(w, 3)]
+                res.setdefault(g['qui'], {})[f] = [i, round(x, 1), round(y, 1), round(w, 3)] + ([1] if g.get('pose') else [])
         sc.frame_set(f0)
         for nom, d in res.items():
             par[nom]['atteint'] = [d.get(f) for f in range(1, nb_images + 1)]
