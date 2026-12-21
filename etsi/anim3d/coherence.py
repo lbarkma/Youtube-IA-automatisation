@@ -84,7 +84,7 @@ def _texte(script: dict) -> str:
         out.append(f"MINIATURE (vue avant de cliquer) : {json.dumps(mini, ensure_ascii=False)}")
     for si, sc in enumerate(script.get("scenes", [])):
         cast = ", ".join(sorted(sc.get("cast", {})))
-        out.append(f"\n=== SCÈNE {si} — décor {sc.get('set', '?')} — présents : {cast}")
+        out.append(f"\n=== SCÈNE {si} — décor {sc.get('decor') or sc.get('set', '?')} — présents : {cast}")
         for li, ln in enumerate(sc.get("lines", [])):
             extra = {k: ln[k] for k in ("do", "show", "lieu") if ln.get(k)}
             who = "VOIX OFF" if ln.get("who") == "narr" else ln.get("who")

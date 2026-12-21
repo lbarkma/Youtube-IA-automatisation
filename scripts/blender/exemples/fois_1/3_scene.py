@@ -42,17 +42,22 @@ co = C._ob; V = Vector
 if DEC == 'K':
     import decor_hall_gare as DG, decor_rue_minuit as DR
     DR.cuisine(sc, PH, TMP); DG.lumiere_toi(sc, PH, soleil=2.5)
-    for o in [o for o in bpy.data.objects if any(m in o.name for m in ('cui_cap_', 'sangle', 'poignee', 'cui_vis', 'calendrier'))]: bpy.data.objects.remove(o, do_unlink=True)
+    for o in [o for o in bpy.data.objects if any(m in o.name for m in ('cui_cap_', 'sangle', 'poignee', 'cui_vis', 'calendrier', 'cui_dehors', 'cui_etagere'))]: bpy.data.objects.remove(o, do_unlink=True)
     ox, oy = DR.CUISINE; Q = lambda x, y, z: (ox + x, oy + y, z)
     bpy.data.objects['cui_porte'].location.x -= .95; bpy.data.objects['cui_porte'].location.y -= .5; bpy.data.objects['cui_porte'].rotation_euler.z = math.radians(-80)   # porte ouverte
-    JS = ['/tmp/fois/p_K.json']; cartes(JS[0], {'mere': Q(.62, 1.15, 0), 'hero_assis': Q(-1.0, -.3, .02), 'hero_part': Q(-.35, 1.2, 0)})
+    DR.box('dehors_ciel', (5, .1, 2.6), Q(-.3, 6.5, 2.3), DR.mat('ciel_dehors', '#8fd4ff', .6, emit='#8fd4ff', emit_str=.75)); DR.box('dehors_haie', (5, .4, 1.3), Q(-.3, 6.0, .55), DR.mat('haie', '#4fa83e', .9, emit='#4fa83e', emit_str=.35)); DR.box('dehors_sol', (5, 3.2, .1), Q(-.3, 4.8, -.06), DR.mat('allee_dehors', '#e8c890', .9, emit='#e8c890', emit_str=.3))
+    from PIL import Image, ImageDraw   # dessins d'enfant et photos au mur : une vraie maison
+    for k, (x, z, c, g) in enumerate(((1.25, 1.75, '#fff6df', '#e8506a'), (1.85, 1.62, '#dff2ff', '#3f8fd0'), (2.4, 1.8, '#fff0c8', '#4ab07a'))):
+        im = Image.new('RGB', (300, 360), c); d = ImageDraw.Draw(im); d.ellipse([80, 60, 220, 200], fill=g, outline='#2b2470', width=8); d.rectangle([70, 210, 230, 330], fill=g, outline='#2b2470', width=8); im.save(f'{TMP}/cadre{k}.png')
+        DR.box(f'cadre_{k}', (.46, .04, .54), Q(x, 2.98, z), DR.mat('cadre_bois', '#8a4a2a', .5), bevel=.01); DR.image(f'photo_{k}', f'{TMP}/cadre{k}.png', .38, .46, Q(x, 2.95, z), (math.pi / 2, 0, 0), emit=.3)
+    JS = ['/tmp/fois/p_K.json']; cartes(JS[0], {'mere': Q(1.55, .75, 0), 'hero_assis': Q(-1.0, -.3, .02), 'hero_part': Q(-.4, .9, 0)})
     visible('hero_assis', [(0, R['k5'])]); visible('hero_part', [(R['k5'], D)])
-    chemin('hero_part', [(R['k5'], Q(-.4, .75, 0)), (FIN['k5'] + .3, Q(-.35, 2.75, 0))])
-    S('k1', Q(.05, -1.15, 1.5), Q(.12, -.85, 1.5), Q(.62, 1.15, 1.58), lens=36, focus=co('mere'))
+    chemin('hero_part', [(R['k5'], Q(-.4, .75, 0)), (FIN['k5'] + .3, Q(-.3, 2.9, 0))])
+    S('k1', Q(.1, -1.05, 1.5), Q(.22, -.82, 1.5), Q(1.6, .75, 1.6), lens=34, focus=co('mere'))
     S('k2', Q(-.35, -2.0, 1.25), Q(-.4, -1.85, 1.25), Q(-1.0, -.3, 1.12), lens=38, focus=co('hero_assis'))
-    S('k3', Q(.3, -.45, 1.4), Q(.35, -.25, 1.4), Q(.62, 1.15, 1.5), lens=38, focus=co('mere'))
-    S('k4', Q(.35, -2.75, 1.5), Q(.3, -2.6, 1.5), Q(-.2, .5, 1.25), lens=26, fstop=5.6)
-    S('k5', Q(.2, -1.1, 1.5), Q(.15, -.9, 1.5), Q(.1, 1.6, 1.45), lens=30, fstop=4, focus=co('hero_part'))
+    S('k3', Q(.45, -.45, 1.45), Q(.55, -.32, 1.45), Q(1.55, .75, 1.58), lens=34, focus=co('mere'))
+    S('k4', Q(-1.5, -2.75, 1.65), Q(-1.42, -2.62, 1.63), Q(.3, .3, 1.2), lens=27, fstop=5.6)
+    S('k5', Q(1.0, -1.6, 1.5), Q(.95, -1.4, 1.5), Q(.45, 1.5, 1.42), lens=27, fstop=4, focus=co('hero_part'))
     C.installer(); X = Chiffres(sc, C, REPO)
     X.poser('mere', [(0, '6000'), (T[3] + .55, '5999')], haut=75)
     VISE = {'mere': [[0, Q(.05, -1, 1.5)], [T[2] - .1, 'hero_assis'], [T[3], 'hero_part']], 'hero_assis': [[0, Q(-.2, -2, 1.1)], [T[2], 'mere']], 'hero_part': [[0, 'mere']]}
@@ -69,7 +74,8 @@ if DEC == 'G':
         y = 175 + i * 240; d.rectangle([0, y, 1000, y + 222], fill=(255, 214, 70) if c else (22, 36, 92)); d.text((40, y + 45), h, font=ft(120), fill=(20, 26, 70) if c else (255, 214, 70)); d.text((500, y + 45), v, font=ft(110), fill=(20, 26, 70) if c else (255, 255, 255))
     im.save(TMP + '/depart18.png'); DG.box('dep18_cadre', (2.3, .2, 2.62), (0, 9.0, 4.35), DG.mat('noir', '#1d1f2a', .4), bevel=.04); DG.image('dep18', TMP + '/depart18.png', 2.15, 2.47, (0, 8.88, 4.35), (math.pi / 2, 0, 0), emit=1.0)
     for x in (-.9, .9): DG.cyl(f'dep18_t{x}', .02, 4.2, (x, 9.0, 7.7), DG.mat('fer', '#178a6c', .45, .3))
-    for o in [o for o in bpy.data.objects if o.name.startswith('susp_pan_0') or o.name.startswith('susp_tige_0')]: bpy.data.objects.remove(o, do_unlink=True)
+    hf = bpy.data.materials['halle_fond'].node_tree.nodes['Principled BSDF']; hf.inputs['Emission Strength'].default_value = .25; hf.inputs['Base Color'].default_value = DG.hexc('#5fb4e8'); hf.inputs['Emission Color'].default_value = DG.hexc('#6cc0f0')   # fond des quais : ciel bleu, pas un trou blanc
+    for o in [o for o in bpy.data.objects if o.name.startswith('sol_bord') or o.name.startswith('susp_pan_0') or o.name.startswith('susp_tige_0')]: bpy.data.objects.remove(o, do_unlink=True)
     JS = ['/tmp/fois/p_G.json', '/tmp/fois/p_G2.json']
     LEA, HER, QUAI = (.95, 2.5, 0), (-.15, 1.2, 0), (.35, 12.4, 0)
     cartes(JS[0], {'lea': LEA, 'lea_quai': QUAI, 'hero': HER})
@@ -85,7 +91,7 @@ if DEC == 'G':
     S('g2', (.15, .35, 1.5), (.25, .55, 1.5), (.95, 2.5, 1.35), lens=34, focus=co('lea'))
     S('g3', (.55, .1, 1.35), (.6, .3, 1.35), (.95, 2.5, 1.65), lens=36, focus=co('lea'))
     S('g4', (.75, .75, 1.6), (.8, 1.05, 1.65), (.95, 2.5, 1.72), lens=42, focus=co('lea'))
-    S('g5', (-.62, -.45, 1.6), (-.55, -.3, 1.6), (.62, 2.2, 1.5), lens=34, focus=co('lea'))
+    S('g5', (.5, -.75, 1.6), (.54, -.6, 1.6), (.68, 2.3, 1.6), lens=34, focus=co('lea'))
     S('g5b', (1.55, .55, 1.45), (1.5, .6, 1.45), (.95, 2.5, 1.45), lens=36, focus=co('lea'))
     S('g6', (.5, 4.3, 2.0), (.35, 5.0, 2.4), (0, 9.0, 4.3), lens=36, fstop=8)
     S('g7', (.55, .75, 1.62), (.62, .95, 1.62), (.95, 2.5, 1.55), lens=42, focus=co('lea'))
@@ -118,8 +124,10 @@ if DEC == 'M':
         NT.orienter_soleil(S_, a, h); S_.keyframe_insert('rotation_euler', frame=f); S_.data.energy = e; S_.data.keyframe_insert('energy', frame=f); S_.data.color = tuple(NT.lin(c)); S_.data.keyframe_insert('color', frame=f)
     lineaire(S_); lineaire(S_.data)
     A = bpy.data.lights.new('visage', 'AREA'); A.energy = 90; A.size = 2.5; A.color = (1, .93, .82); ao = bpy.data.objects.new('visage', A); ao.location = (-4.9, -1.2, 2.3); ao.rotation_euler = (math.radians(65), 0, 0); sc.collection.objects.link(ao)   # débouche l'ombre de l'auvent
+    for o in list(bpy.data.objects):   # la table avance : Mamie se tient derrière, DEVANT la jardinière
+        if o.name.split('.')[0] in ('table', 't_pied', 't_p') and o.name[0] == 't': o.location.y -= .18
     # le gâteau, en vrai, sur la table ; deux assiettes
-    tx, ty, tz = -5.4, 1.05, .865; u = DM.uni
+    tx, ty, tz = -5.4, .87, .865; u = DM.uni
     DM.cylindre('plat', (tx, ty, tz), .2, .22, .02, u('#f4f7ff', .25), 40, .005); DM.cylindre('g_bas', (tx, ty, tz + .02), .165, .165, .075, u('#e8a45a', .8), 40, .012); DM.cylindre('g_rose', (tx, ty, tz + .05), .169, .169, .016, u('#ff8fb0', .6), 40, .004)
     DM.cylindre('g_creme', (tx, ty, tz + .095), .172, .165, .035, u('#fff3e2', .5), 40, .014)
     for i in range(9):
@@ -127,50 +135,55 @@ if DEC == 'M':
         bpy.ops.mesh.primitive_uv_sphere_add(radius=.026, location=(tx + .168 * math.cos(a + .3), ty + .168 * math.sin(a + .3), tz + .1), segments=16, ring_count=10); o = bpy.context.object; o.scale.z = 1.5; o.data.materials.append(u('#fff3e2', .5)); bpy.ops.object.shade_smooth()
     for k, (dx, c) in enumerate(((-.045, '#5ab8ff'), (.0, '#ffd23a'), (.045, '#7fe08a'))):
         DM.cylindre('bougie', (tx + dx, ty, tz + .13), .008, .008, .075, u(c, .5), 12); DM.cylindre('flamme', (tx + dx, ty, tz + .208), .009, .001, .03, u('#ffb030', .4, 0, 6), 10)
-    for x, y in ((-5.12, .82), (-5.66, .84)): DM.cylindre('assiette', (x, y, tz), .075, .095, .012, u('#7fc4ff', .3), 30, .004)
-    JS = ['/tmp/fois/p_M.json']; MAM = (-5.4, 1.66, .15); HER = (-4.42, .85, .15)
+    for x, y in ((-5.12, .64), (-5.66, .66)): DM.cylindre('assiette', (x, y, tz), .075, .095, .012, u('#7fc4ff', .3), 30, .004)
+    JS = ['/tmp/fois/p_M.json']; MAM = (-5.4, 1.34, .15); HER = (-4.42, .85, .15)
     cartes(JS[0], {'mamie': MAM, 'hero': HER})
     chemin('hero', [(0, HER), (R['m1'] - .1, (-.6, -.55, .012)), (R['m2'], (-3.7, -.55, .012))], 'LINEAR')
     ob = co('hero'); f2 = F(R['m2'])
     for f, p in ((f2, HER), (F(R['m14'] + .25), HER), (F(R['m14'] + 1.0), (-3.35, .35, .15)), (F(R['m16']), (-3.35, .35, .15)), (F(R['m17']), HER)): ob.location = p; ob.keyframe_insert('location', frame=f)
     lineaire(ob)
     visible('hero', [(R['m1'], R['m4']), (R['m5'], R['m6']), (R['m8'], R['m16'])])
-    sel = [(-5.25, .2, 1.72), (-5.25, .26, 1.72), (-5.4, 1.66, 1.78)]   # cadrage de l'accroche, de l'appel et de la fin (la vidéo boucle)
-    S('a0', *sel, lens=36, focus=co('mamie'))
-    for a, b in APPEL[:2]: P.shot(a, b, (-5.3, .0, 1.72), (-5.3, .0, 1.72), (-5.4, 1.66, 1.75), lens=34, focus=co('mamie'))
+    sel = [(-5.22, -.42, 1.7), (-5.22, -.36, 1.7), (-5.36, 1.34, 1.7)]   # cadrage de l'accroche, de l'appel et de la fin (la vidéo boucle)
+    S('a0', *sel, lens=33, focus=co('mamie'))
+    for a, b in APPEL[:2]: P.shot(a, b, (-5.3, -0.32, 1.72), (-5.3, -0.32, 1.72), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
     S('m0', (-5.0, -.55, 1.5), (-5.1, -.2, 1.42), (-5.4, 1.3, 1.3), lens=36, focus=co('mamie'))
-    P.shot(*APPEL[2], (-5.3, .0, 1.72), (-5.3, .08, 1.72), (-5.4, 1.66, 1.75), lens=34, focus=co('mamie'))
+    P.shot(*APPEL[2], (-5.3, -0.32, 1.72), (-5.3, -0.24, 1.72), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
     S('m1', (-.6, -3.9, 1.0), (-3.6, -3.9, 1.0), (-.8, -.55, 1.1), (-3.8, -.55, 1.1), lens=30, fstop=4, focus=co('hero'), lineaire=True)
     S('m2', (-5.15, -1.05, 1.4), (-5.05, -.85, 1.42), (-4.55, .85, 1.42), lens=34, focus=co('hero'))
-    S('m3', (-5.05, -.45, 1.55), (-5.1, -.3, 1.55), (-5.4, 1.66, 1.62), lens=34, focus=co('mamie'))
-    S('m4', (-5.15, -.1, 1.65), (-5.2, .15, 1.68), (-5.4, 1.66, 1.72), lens=36, focus=co('mamie'))
+    S('m3', (-5.05, -0.77, 1.55), (-5.1, -0.62, 1.55), (-5.4, 1.34, 1.62), lens=34, focus=co('mamie'))
+    S('m4', (-5.15, -0.42, 1.65), (-5.2, -0.17, 1.68), (-5.4, 1.34, 1.72), lens=36, focus=co('mamie'))
     S('m5', (-4.95, -.75, 1.5), (-4.85, -.45, 1.55), (-4.42, .85, 1.52), lens=36, focus=co('hero'))
-    S('m6', (-5.3, .0, 1.6), (-5.35, .4, 1.78), (-5.4, 1.66, 1.75), (-5.4, 1.66, 1.95), lens=36, focus=co('mamie'))
+    S('m6', (-5.3, -0.32, 1.6), (-5.35, 0.08, 1.78), (-5.4, 1.34, 1.75), (-5.4, 1.34, 1.95), lens=36, focus=co('mamie'))
     S('m7', (-3.95, -.9, 1.15), (-4.05, -.7, 1.12), (-5.0, 1.4, 1.35), lens=30, fstop=5.6, focus=bpy.data.objects['ch_d'] if 'ch_d' in bpy.data.objects else None)
     S('m8', (-4.8, -.3, 1.55), (-4.72, .0, 1.58), (-4.42, .85, 1.56), lens=36, focus=co('hero'))
     S('m9', (-4.95, -1.75, 1.5), (-4.95, -1.55, 1.5), (-4.92, 1.2, 1.4), lens=30, fstop=4, focus=co('hero'))
     c1, c2 = w(14, 'Cent'), w(14, 'CINQ')
-    P.shot(R['m10'], c1, (-5.3, -.1, 1.65), (-5.3, .0, 1.67), (-5.4, 1.66, 1.75), lens=34, focus=co('mamie'))
-    P.shot(c1, c2, (-5.35, .28, 1.75), (-5.35, .33, 1.76), (-5.4, 1.66, 1.88), lens=36, focus=co('mamie'))
+    P.shot(R['m10'], c1, (-5.3, -0.42, 1.65), (-5.3, -0.32, 1.67), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
+    P.shot(c1, c2, (-5.35, -0.04, 1.75), (-5.35, 0.01, 1.76), (-5.4, 1.34, 1.88), lens=36, focus=co('mamie'))
     P.shot(c2, FIN['m10'], (-4.95, -1.9, 1.1), (-4.95, -2.15, 1.05), (-4.95, 1.2, 1.55), lens=28, fstop=4, focus=co('mamie'))
     S('m13', (-4.85, -.75, 1.75), (-4.9, -.55, 1.72), (-5.2, 1.3, 1.28), lens=30, fstop=4, focus=co('mamie'))
     S('ph4', (-4.7, -.6, 1.6), (-4.7, -.5, 1.6), (-5.2, 1.5, 1.0), lens=30, fstop=2)
     S('m14', (-4.0, -2.3, 1.45), (-3.85, -2.2, 1.45), (-4.45, .9, 1.4), lens=30, fstop=4, focus=co('hero'))
     k1, k2 = w(17, 'Cent'), w(17, 'UN', 1)
-    P.shot(R['m15'], k1, (-5.15, -.25, 1.6), (-5.18, -.1, 1.62), (-5.4, 1.66, 1.75), lens=34, focus=co('mamie'))
-    P.shot(k1, k2, (-5.25, .15, 1.7), (-5.28, .25, 1.72), (-5.4, 1.66, 1.85), lens=36, focus=co('mamie'))
-    P.shot(k2, FIN['m15'], (-5.35, .35, 1.78), (-5.35, .5, 1.8), (-5.4, 1.66, 1.92), lens=38, focus=co('mamie'))
+    P.shot(R['m15'], k1, (-5.15, -0.57, 1.6), (-5.18, -0.42, 1.62), (-5.4, 1.34, 1.75), lens=34, focus=co('mamie'))
+    P.shot(k1, k2, (-5.25, -0.17, 1.7), (-5.28, -0.07, 1.72), (-5.4, 1.34, 1.85), lens=36, focus=co('mamie'))
+    P.shot(k2, FIN['m15'], (-5.35, 0.03, 1.78), (-5.35, 0.18, 1.8), (-5.4, 1.34, 1.92), lens=38, focus=co('mamie'))
     S('m15b', (-3.55, -1.0, 1.5), (-3.5, -.8, 1.52), (-3.35, .35, 1.5), lens=34, focus=co('hero'))
-    S('m16', (-5.1, -.55, 1.55), (-5.15, -.35, 1.5), (-5.4, 1.4, 1.42), lens=34, focus=co('mamie'))
-    S('m17', (-5.15, -.1, 1.68), *sel[1:], lens=36, focus=co('mamie'))
+    S('m16', (-5.1, -0.87, 1.55), (-5.15, -0.67, 1.5), (-5.4, 1.08, 1.42), lens=34, focus=co('mamie'))
+    S('m17', (-5.15, -0.42, 1.68), *sel[1:], lens=33, focus=co('mamie'))
     C.installer(); X = Chiffres(sc, C, REPO); d = w(14, 'Dix')
     X.poser('mamie', [(0, '1'), (d, '10'), *roule(c1 - .22, c1 + .02, 10, 100, .05), *roule(c2 - .1, c2 + .35, 100, 500, .05), *roule(k1 - .35, k1 + .02, 500, 100, .06), (w(17, 'Dix'), '10'), (k2, '1'), (T[19], '1'), (w(19, 'combien'), '?')], haut=20,
             pulse=[(0, T[1]), (R['m6'], R['m7']), (k2, T[19]), (w(19, 'combien'), D)], plages=[(0, T[10]), (R['m3'], R['m5']), (R['m6'], R['m8']), (R['m9'], R['ph4']), (R['m14'], R['m15b']), (R['m16'], D)])
     VISE = {'mamie': [[0, (-5.2, 0, 1.6)], [T[10], 'hero'], [R['m4'], (-4.7, .6, .9)], [T[13], 'hero'], [R['ph4'], 'hero'], [R['m16'], (-5.1, 0, 1.5)]], 'hero': [[0, 'marche'], [R['m2'], 'mamie'], [T[17], (-2, -1, 1.3)], [R['m15'], 'mamie'], [R['m15b'] + .25, (-3.5, -.9, 1.5)]]}
 
 # ================================================================================================== regards, dessin, rendu
-SEUL = sorted(FR)
+SEUL = sorted(FR); X.installer()
 for js in JS: C.orienter(VISE, js, N, pas=2, seules=SEUL)
+for js in JS:   # jamais un profil pur : de 3/4 on voit les deux yeux, donc l'émotion (sauf ceux qui marchent)
+    cfg = json.load(open(js))
+    for p in cfg['persos']:
+        if 'orient' in p and not p['nom'].startswith('x_marche'): p['orient'] = [[min(k, .55), d_] for k, d_ in p['orient']]
+    json.dump(cfg, open(js, 'w'))
 if DEC == 'M': C.atteindre(JS[0], [{'qui': 'hero', 'cible': ('mamie', 400, 440), 't0': R['m9'] - .25, 't1': FIN['m9'] - .3, 'montee': .25, 'pose': True}], N) if any(F(R['m9']) <= f < F(FIN['m9']) for f in FR) else None
 if os.environ.get('REDESSINE', '1') == '1':
     ps = [subprocess.Popen(['node', REPO + '/scripts/blender/cartes_toi.js', js, f'/tmp/fois/cartes_{DEC}'], env=dict(os.environ, IMAGES=','.join(map(str, SEUL)))) for js in JS]

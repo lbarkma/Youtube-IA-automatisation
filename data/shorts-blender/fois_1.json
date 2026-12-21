@@ -74,7 +74,8 @@
      "text": "Demain, maman !",
      "to": "mere"
     }
-   ]
+   ],
+   "decor": "la cuisine de la famille (mise en scène à la main dans Blender)"
   },
   {
    "set": "station_real",
@@ -86,9 +87,9 @@
    "lines": [
     {
      "who": "narr",
-     "text": "À la gare, Léa, ta crush, vient d'acheter son billet de train. Au-dessus de sa tête : une seule fois.",
+     "text": "À la gare, Léa, ta crush, vient d'acheter son billet de train. Au-dessus de sa tête : deux.",
      "on": "lea",
-     "show": "le chiffre 1 apparaît en rouge au-dessus de Léa ; autour, les passants ont tous un chiffre"
+     "show": "le chiffre 2 au-dessus de Léa ; autour, les passants ont tous un chiffre"
     },
     {
      "who": "lea",
@@ -103,9 +104,9 @@
     },
     {
      "who": "narr",
-     "text": "Ce soir : ta seule fois. Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
+     "text": "Elle s'en va. Le chiffre tombe : un. Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
      "on": "hero",
-     "show": "gros plan du téléphone du héros : appel vidéo de Mamie, chiffre 1 au-dessus de sa tête"
+     "show": "Léa s'éloigne avec un signe de la main, son chiffre passe de 2 à 1 ; puis gros plan du téléphone : appel vidéo de Mamie, chiffre 1 au-dessus de sa tête"
     },
     {
      "who": "mamie",
@@ -119,7 +120,8 @@
      "on": "hero",
      "show": "le héros quitte la gare en courant, puis arrive devant la maison de Mamie"
     }
-   ]
+   ],
+   "decor": "le hall de la gare du village"
   },
   {
    "set": "park_real",
@@ -163,14 +165,21 @@
     },
     {
      "who": "narr",
-     "text": "Sauf qu'il est dix-sept heures cinquante. Si tu restes, tu ne reverras jamais Léa.",
-     "on": "hero"
+     "text": "Sauf qu'il est dix-sept heures cinquante. La gare est à dix minutes. Si tu restes, tu ne reverras jamais Léa.",
+     "on": "hero",
+     "show": "le téléphone du héros affiche 17:50 et un message de Léa"
+    },
+    {
+     "who": "mamie",
+     "text": "[sad] Tu pars déjà ? Tu reviendras dimanche, hein ?",
+     "to": "hero",
+     "show": "le héros a fait un pas pour partir"
     },
     {
      "who": "narr",
-     "text": "[whispers] Mais tu fais un pas pour partir… et le chiffre de Mamie retombe. Cent. Dix. UN. Parce qu'avec toi, c'est toujours « demain ».",
+     "text": "[whispers] Mais elle n'y croit pas… et son chiffre retombe. Cent. Dix. UN.",
      "on": "mamie",
-     "show": "le compteur de Mamie, monté à 500 avec la promesse, chute dès que le héros se retourne pour partir"
+     "show": "le compteur de Mamie, monté à 500 avec la promesse, dégringole"
     },
     {
      "who": "narr",
@@ -183,7 +192,8 @@
      "on": "mamie"
     }
    ],
-   "note": "devant la maison de Mamie, le gâteau est posé sur la table de la terrasse"
+   "note": "devant la maison de Mamie, le gâteau est posé sur la table de la terrasse",
+   "decor": "la terrasse de la petite maison en pierre de Mamie, à dix minutes à pied de la gare ; gâteau sur la table"
   }
  ]
 }
