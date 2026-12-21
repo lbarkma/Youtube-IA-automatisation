@@ -1,0 +1,138 @@
+// Inserts façon TOI (21/12) : très gros plans de MAINS dessinées en grand par-dessus un fond 3D flou, et la vue à travers
+// un téléphone (le téléphone remplit l'image, tenu par deux mains, l'écran montre ce qu'il filme).
+// Relevé TOI « grand-mère » 0-60 s : une main de bébé qui attrape un doigt, une main qui tient un doudou, un téléphone plein
+// cadre tenu à deux mains avec la barre de lecture : des gants blancs énormes (4 doigts, revers, couture), trait indigo,
+// ombre en aplat, sur un décor très flou.
+//
+// Usage : node scripts/blender/inserts_toi.js insert.json dossier_sortie   → PNG transparents 0001.png… (1920 × 1080)
+// insert.json = { "type": "touches" | "piece" | "telephone", "fps": 24, "duree": 1.0, "manche": "#a0522d",
+//                 "bpm": 104,                                    // touches : les doigts tapent en rythme
+//                 "lache": 0.35, "chute": [x, y0, y1],           // piece : instant où la main s'ouvre, chute de la pièce (px)
+//                 "ecran": [x0, y0, x1, y1], "rec": true }       // telephone : rectangle de l'écran (laissé TRANSPARENT)
+// Le montage met ensuite : fond 3D flou, puis (telephone) la vidéo filmée dans le rectangle « ecran », puis ces PNG.
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const DESSIN = `
+const INK = '#2b2470';
+const mul = (c, k) => { const n = parseInt(c.slice(1), 16); const f = (v) => Math.max(0, Math.min(255, Math.round(v * k)));
+  return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join(''); };
+function forme(g, build, fill, lw) { g.beginPath(); build(g); if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); } }
+const capsule = (c, x0, y0, x1, y1, r) => { c.roundRect(Math.min(x0, x1) - r, Math.min(y0, y1), Math.abs(x1 - x0) + 2 * r, Math.abs(y1 - y0), r); };
+// Grande main gantée (TOI) : poignet en bas (0, 0), doigts vers le haut (-y). s = échelle (1 ≈ main de 420 px de haut).
+// o = { manche, doigts: [plié 0..1 ×4 (index → auriculaire)], pouce: angle, cote: 1 main droite / -1 main gauche, pince: 0..1 }
+function grandeMain(g, x, y, ang, s, o) {
+  const cote = o.cote || 1, lw = 11, blanc = '#ffffff', ombre = '#d9d8f2';
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(s * cote, s);
+  const pouce = () => { const pa = o.pouce ?? 0.75; g.save(); g.translate(-112, -40); g.rotate(-pa);
+    forme(g, c => c.roundRect(-30, -150, 60, 170, 30), blanc, lw); forme(g, c => c.roundRect(4, -140, 16, 120, 8), ombre, 0); g.restore(); };
+  if (o.seulPouce) { pouce(); g.restore(); return; }
+  // manche (part hors champ) + revers
+  forme(g, c => c.roundRect(-120, 40, 240, 700, 40), o.manche || '#3f6fb5', lw);
+  forme(g, c => c.roundRect(-100, 40, 30, 700, 14), mul(o.manche || '#3f6fb5', 0.82), 0);
+  forme(g, c => c.roundRect(-112, 10, 224, 64, 26), mul(o.manche || '#3f6fb5', 0.9), lw);
+  // doigts (derrière la paume) : index, majeur, annulaire, auriculaire
+  const D = [[-62, 175, -0.10], [-8, 195, -0.02], [44, 182, 0.06], [92, 140, 0.16]], pl = o.doigts || [0, 0, 0, 0];
+  D.forEach(([dx, L, r], i) => { const k = pl[i] || 0, l = L * (1 - 0.55 * k);
+    g.save(); g.translate(dx, -170); g.rotate(r + 0.35 * k * (i < 2 ? -0.3 : 0.3));
+    forme(g, c => c.roundRect(-27, -l, 54, l + 30, 27), blanc, lw);
+    forme(g, c => c.roundRect(4, -l + 10, 18, l, 9), ombre, 0);
+    if (k > 0.3) forme(g, c => c.ellipse(0, -l + 22, 22, 12, 0, 0, 7), ombre, 0);   // bout plié : on voit l'ongle du gant
+    g.restore(); });
+  // paume
+  const paume = c => { c.moveTo(-118, -150); c.quadraticCurveTo(-130, -40, -96, 20); c.lineTo(96, 20); c.quadraticCurveTo(132, -40, 120, -160); c.quadraticCurveTo(0, -200, -118, -150); c.closePath(); };
+  forme(g, paume, blanc, 0);
+  g.save(); g.beginPath(); paume(g); g.clip(); forme(g, c => c.ellipse(120, -60, 80, 150, 0, 0, 7), ombre, 0); g.restore();
+  forme(g, paume, null, lw);
+  for (const xx of [-40, 8, 56]) { g.beginPath(); g.moveTo(xx, -150); g.quadraticCurveTo(xx + 6, -100, xx + 2, -60); g.lineWidth = 6; g.strokeStyle = '#b9b6e2'; g.stroke(); }   // coutures du gant
+  if (!o.sansPouce) pouce();
+  g.restore();
+}
+function piece(g, x, y, r, tourne) {   // pièce dorée qui tourne en tombant (ellipse qui s'écrase), reflet et tranche
+  const k = Math.max(0.14, Math.abs(Math.cos(tourne)));
+  g.save(); g.translate(x, y);
+  forme(g, c => c.ellipse(0, 0, r * k, r, 0, 0, 7), '#e9a92a', 8);
+  if (k > 0.3) { forme(g, c => c.ellipse(0, 0, r * 0.72 * k, r * 0.72, 0, 0, 7), '#ffd65c', 5);
+    forme(g, c => c.ellipse(-r * 0.25 * k, -r * 0.3, r * 0.16 * k, r * 0.26, -0.4, 0, 7), '#fff3c4', 0); }
+  g.restore();
+}
+window.dessine = (P, f) => {
+  const cv = document.getElementById('c'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H); const t = f / P.fps, d = P.duree;
+  if (P.type === 'touches') {   // gros plan clavier : touches en perspective + deux mains dont les doigts appuient en rythme
+    const b = 60 / (P.bpm || 104), ph = t / (b / 2), yf = H * 0.47, yn = H * 1.08, wf = W * 1.25, wn = W * 1.75, n = 13;
+    const X = (u, y) => { const k = (y - yf) / (yn - yf); return W / 2 + (u - 0.5) * (wf + (wn - wf) * k); };
+    const mains = [-1, 1].map(cote => { const dip = (i) => Math.max(0, Math.sin(ph * Math.PI + i * 1.7 + (cote > 0 ? 1.1 : 0)));
+      return { cote, pl: [0, 1, 2, 3].map(i => 0.3 + 0.55 * dip(i)), x: W / 2 + cote * (400 + 40 * Math.sin(t * 2.2 + cote)), y: H * 1.17 + 16 * Math.sin(ph * Math.PI) }; });
+    const yt = H * 0.62, enf = new Set();   // touches enfoncées : sous chaque doigt bien plié
+    for (const m of mains) [-62, -8, 44, 92].forEach((dx, i) => { if (m.pl[i] > 0.7) { const xt = m.x + m.cote * dx * 2.0 * 0.95;
+      const k = (yt - yf) / (yn - yf), u = (xt - W / 2) / (wf + (wn - wf) * k) + 0.5; enf.add(Math.floor(u * n)); } });
+    forme(g, c => c.rect(-20, yf - H * 0.12, W + 40, H * 0.12), '#4a2c1c', 10);                        // corps du piano au fond
+    forme(g, c => c.rect(-20, yf - 26, W + 40, 26), '#2e1a10', 0);
+    for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n;
+      forme(g, c => { c.moveTo(X(u0, yf), yf); c.lineTo(X(u1, yf), yf); c.lineTo(X(u1, yn), yn); c.lineTo(X(u0, yn), yn); c.closePath(); }, enf.has(i) ? '#d6d3ea' : '#fbfaff', 8); }
+    for (let i = 0; i < n - 1; i++) { if ([2, 6].includes(i % 7)) continue;   // touches noires (2 puis 3)
+      const uc = (i + 1) / n, hw = 0.3 / n, ye = yf + (yn - yf) * 0.42;
+      forme(g, c => { c.moveTo(X(uc - hw, yf), yf); c.lineTo(X(uc + hw, yf), yf); c.lineTo(X(uc + hw, ye), ye); c.lineTo(X(uc - hw, ye), ye); c.closePath(); }, '#262338', 6);
+      forme(g, c => { c.moveTo(X(uc - hw * 0.5, yf), yf); c.lineTo(X(uc + hw * 0.1, yf), yf); c.lineTo(X(uc + hw * 0.1, ye - 8), ye - 8); c.lineTo(X(uc - hw * 0.5, ye - 8), ye - 8); c.closePath(); }, '#4a4766', 0); }
+    for (const m of mains) grandeMain(g, m.x, m.y, m.cote * -0.12, 2.0, { manche: P.manche, cote: -m.cote, doigts: m.pl, pouce: 0.5 });
+  }
+  if (P.type === 'piece') {   // une main arrive d'en haut, pince la pièce, s'ouvre au-dessus du bocal, la pièce tombe dedans
+    const L = P.lache ?? 0.35, arr = Math.min(1, t / 0.18), e = 1 - Math.pow(1 - arr, 3);
+    const [cx, y0, y1] = P.chute || [W * 0.52, H * 0.38, H * 0.78];
+    const ouvre = Math.max(0, Math.min(1, (t - L) / 0.1));
+    // poignet placé pour que le bout des doigts pliés (majeur plié à 0,8) tombe pile sur la pièce en y0
+    const hy = y0 - 1.75 * (170 + 195 * (1 - 0.55 * 0.8)) - (1 - e) * 700 - Math.max(0, t - L - 0.15) * 320;
+    const tc = t - L - 0.05, yc = y0 + 0.5 * 5200 * Math.max(0, tc) ** 2;
+    grandeMain(g, cx + 14, hy, Math.PI, 1.75, { manche: P.manche, cote: 1, doigts: [0.85 - 0.8 * ouvre, 0.8 - 0.75 * ouvre, 0.6, 0.5], pouce: 1.15 - 0.5 * ouvre });
+    if (tc < 0) piece(g, cx, hy + 1.75 * (170 + 195 * 0.56) + 10, 78, 0.25 + t * 2);   // tenue au bout des doigts, devant
+    else if (yc < y1) piece(g, cx, y0 + 10 + (yc - y0), 78, tc * 22);   // lâchée : elle tombe
+  }
+  if (P.type === 'telephone') {   // vue « à travers le téléphone » : écran transparent (la vidéo filmée passe dessous)
+    const [x0, y0, x1, y1] = P.ecran || [W * 0.12, H * 0.13, W * 0.88, H * 0.87], bz = 34;
+    const by = Math.sin(t * 2.3) * 6, bx = Math.sin(t * 1.7) * 5;   // tenu à la main : il vit un peu
+    g.save(); g.translate(bx, by);
+    forme(g, c => { c.roundRect(x0 - bz, y0 - bz, x1 - x0 + 2 * bz, y1 - y0 + 2 * bz, 70); c.roundRect(x1, y0, x0 - x1, y1 - y0, 26); }, '#1c1f30', 12);
+    g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.roundRect(x0, y0, x1 - x0, y1 - y0, 26); g.fill(); g.globalCompositeOperation = 'source-over';
+    forme(g, c => c.roundRect(x0 - bz * 0.62, (y0 + y1) / 2 - 70, 14, 140, 7), '#3a3f5a', 0);   // encoche caméra (paysage)
+    if (P.rec) {   // interface d'enregistrement : point rouge qui clignote, chrono, gros bouton
+      const on = Math.floor(t * 2) % 2 === 0, sec = Math.floor(t + (P.chrono || 0));
+      if (on) forme(g, c => c.arc(x0 + 70, y0 + 64, 20, 0, 7), '#ff2a3a', 0);
+      g.font = '700 46px sans-serif'; g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 6;
+      const txt = '00:' + String(sec).padStart(2, '0'); g.strokeText(txt, x0 + 108, y0 + 80); g.fillText(txt, x0 + 108, y0 + 80);
+      forme(g, c => c.arc(x1 - 90, (y0 + y1) / 2, 52, 0, 7), 'rgba(255,255,255,0.9)', 0);
+      forme(g, c => c.roundRect(x1 - 112, (y0 + y1) / 2 - 22, 44, 44, 8), '#ff2a3a', 0);
+    }
+    // deux mains qui tiennent les bouts : paume et manche visibles HORS du téléphone (jamais dans l'écran), pouces devant sur le bord
+    const bord = c => c.roundRect(x0 - bz, y0 - bz, x1 - x0 + 2 * bz, y1 - y0 + 2 * bz, 70);
+    g.save(); g.beginPath(); g.rect(-W, -H, 3 * W, 3 * H); bord(g); g.clip('evenodd');
+    for (const cote of [-1, 1]) grandeMain(g, cote < 0 ? x0 - bz + 40 : x1 + bz - 40, y1 + 250, cote * -0.42, 1.9, { manche: P.manche, cote: -cote, doigts: [0.2, 0.25, 0.3, 0.35], sansPouce: true });
+    g.restore();
+    for (const cote of [-1, 1]) {   // pouce posé sur le bord de l'écran
+      const px = cote < 0 ? x0 - bz * 0.5 : x1 + bz * 0.5, py = y1 - 40;
+      g.save(); g.translate(px, py); g.rotate(cote * -0.62);
+      forme(g, c => c.roundRect(-34, -190, 68, 250, 34), '#ffffff', 11);
+      forme(g, c => c.roundRect(cote < 0 ? 6 : -24, -176, 18, 200, 9), '#d9d8f2', 0);
+      forme(g, c => c.ellipse(0, -150, 20, 26, 0, 0, 7), '#eceaf8', 0);   // bout du pouce
+      g.restore(); }
+    g.restore();
+  }
+  return cv.toDataURL('image/png');
+};`;
+
+async function main() {
+  const [cfgPath, out] = process.argv.slice(2);
+  const P = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); P.fps = P.fps || 24; P.duree = P.duree || 1;
+  const b = await chromium.launch(); const p = await b.newPage();
+  await p.setContent(`<canvas id=c width=${P.largeur || 1920} height=${P.hauteur || 1080}></canvas>`);
+  await p.addScriptTag({ content: DESSIN });
+  fs.mkdirSync(out, { recursive: true });
+  const n = Math.round(P.duree * P.fps);
+  for (let f = 0; f < n; f++) {
+    const d = await p.evaluate(([P, f]) => window.dessine(P, f), [P, f]);
+    fs.writeFileSync(path.join(out, String(f + 1).padStart(4, '0') + '.png'), Buffer.from(d.split(',')[1], 'base64'));
+  }
+  await b.close(); console.log(P.type, n, 'images');
+}
+main().catch((e) => { console.error(e); process.exit(1); });

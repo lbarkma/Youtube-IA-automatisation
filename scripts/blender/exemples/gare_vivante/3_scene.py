@@ -1,7 +1,9 @@
 # Test « gare vivante » : hall façon TOI + 25 persos 2D qui vivent, 3 plans (large, moyen, contrechamp large)
 import bpy, sys, os, math
+from pathlib import Path
+REPO = str(Path(__file__).resolve().parents[4])   # racine du dépôt (marche aussi sur GitHub)
 from mathutils import Vector
-sys.path.insert(0, '/home/claude/moteur/scripts/blender')
+sys.path.insert(0, REPO + '/scripts/blender')
 bpy.ops.wm.open_mainfile(filepath='/tmp/hall/hall.blend')
 from plans_toi import Plans
 from cartes_toi import Cartes
@@ -55,7 +57,7 @@ N = F(D) - 1
 for js in ('/tmp/hall/p/pres.json', '/tmp/hall/p/loin.json'):
     C.orienter(CIBLES, js, N)
     if os.environ.get('REDESSINE', '1') == '1':
-        subprocess.run(['node', '/home/claude/moteur/scripts/blender/cartes_toi.js', js, K], check=True)
+        subprocess.run(['node', REPO + '/scripts/blender/cartes_toi.js', js, K], check=True)
 C.recharger()
 sc.frame_start, sc.frame_end = 1, F(D) - 1
 r = sc.render; r.resolution_x, r.resolution_y = 960, 540; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 92
