@@ -153,7 +153,7 @@
     },
     {
      "who": "narr",
-     "text": "[excited] Dix ! Cent ! CINQ CENTS !",
+     "text": "[excited] Dix ! Cent ! CINQ CENTS ! À chaque choix, le chiffre bouge.",
      "on": "mamie",
      "show": "le chiffre au-dessus de la tête de Mamie grimpe en direct : 1, 10, 100, 500"
     },
@@ -165,9 +165,9 @@
     },
     {
      "who": "narr",
-     "text": "Tu manges, tu ris… et tu oublies Léa. Dix-sept heures cinquante ! Elle t'écrit : « T'es où ? » La gare est à dix minutes. Si tu restes, tu ne la reverras jamais. Tu te lèves d'un bond.",
+     "text": "Tu manges, tu ris… et tu oublies Léa. Dix-sept heures cinquante ! Elle t'écrit : « Pars avec moi ! J'ai un billet pour toi. » La gare est à dix minutes. Tu te lèves d'un bond.",
      "on": "hero",
-     "show": "le téléphone du héros affiche 17:50 et le message de Léa : « T'es où ? »"
+     "show": "le téléphone du héros affiche 17:50 et le message de Léa : « Pars avec moi ! J'ai un billet pour toi. »"
     },
     {
      "who": "mamie",
@@ -177,13 +177,13 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Tu dis : « Je reviens ! » Mais son chiffre retombe. Cent. Dix. UN. Il connaît l'avenir : si tu rejoins Léa, tes dimanches seront pour elle.",
+     "text": "[whispers] Et là, les chiffres changent. Léa : cinq cents fois ! Et Mamie… Cent. Dix. UN.",
      "on": "mamie",
-     "show": "le compteur de Mamie, monté à 500 avec la promesse, dégringole"
+     "show": "le héros a fait un pas vers la gare : le chiffre de Léa grimpe de 1 à 500, celui de Mamie dégringole de 500 à 1"
     },
     {
      "who": "narr",
-     "text": "Alors, tu choisis qui ? A : Mamie, tu restes, et son chiffre remonte. B : Léa, et tu cours à la gare.",
+     "text": "Alors, tu choisis qui ? A : Mamie, tu restes, et son chiffre remonte. B : Léa, tu montes dans le train.",
      "on": "hero"
     },
     {

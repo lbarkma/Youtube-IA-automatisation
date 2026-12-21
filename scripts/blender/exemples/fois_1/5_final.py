@@ -21,13 +21,13 @@ def sonnerie(d):
 def son():
     k1, kd, k2 = w(18, 'Cent'), w(18, 'Dix'), w(18, 'UN'); c1, c2 = w(14, 'Cent'), w(14, 'CINQ')
     un4, un7, unm = w(4, 'deux'), w(7, 'un'), w(7, 'un', 1)
-    P = [[.02, 'pop', .8], [.05, 'cloche', .22, 2.0]] + [[R[n] - .1, 'whoosh', .28] for n in ('a1', 'a2', 'a3', 'k1', 'g1', 'm1', 'm7', 'm10', 'g12', 'm14b', 'g13')]
+    P = [[.02, 'pop', .8], [.05, 'cloche', .22, 2.0]] + [[R[n] - .1, 'whoosh', .28] for n in ('a1', 'a2', 'a3', 'k1', 'g1', 'm1', 'm7', 'm10', 'g12', 'm14b', 'g14', 'g13')]
     P += [[R['a3'] + .03, 'pop', .4], [T[1] + .05, 'pop', .6], [T[3] + .55, 'tic', 1.0], [T[3] + .58, 'pop', .35], [R['k5'] + .5, 'pas_suite', .3, .8], [R['g4'] + .02, 'pop', .8], [R['g9'] + .1, 'pas_suite', .3, 1.2], [un7, 'cloche', .30, 2.0], [un7, 'pop', .7]]
     P += [[t, 'tic', .55] for t in np.arange(R['g3'] + .1, un4, .09)] + [[unm, 'cloche', .4, 3.0], [unm - .05, 'tenue', .5, 3.0]]
     P += [[R['m1'], 'pas_suite', .7, FIN['m1'] - R['m1']], [R['m3'], 'pop', .4], [w(12, 'TOI'), 'cloche', .22, 2.5]]
     P += [[w(14, 'Dix'), 'piece', .5], [c1, 'piece', .6], [c2 + .05, 'piece', .7], [c2 + .1, 'ouah', .5, 1.3], [c2 + .15, 'applaudissements', .25, 1.4]] + [[t, 'tic', .5] for t in np.arange(c1 - .2, c2 + .35, .055)]
     P += [[R['ph4'] + .05, 'bip_rec', .7], [R['ph4'] + .1, 'tenue', .4, 3.0]] + [[t, 'tic', .8] for t in np.arange(R['ph4'] + .5, T[17], .5)] + [[R['m14b'] + .05, 'pas_suite', .4, .6]]
-    P += [[w(18, 'retombe'), 'chute', .3, .7], [k1, 'pop', .6], [kd, 'pop', .6], [k2, 'cloche', .5, 3.0], [w(19, 'A'), 'pop', .8], [w(19, 'B'), 'pop', .8], [w(20, 'combien'), 'pop', .6]]
+    P += [[w(18, 'Mamie') + .1, 'chute', .3, .7], [w(18, 'cinq'), 'piece', .7], [k1, 'pop', .6], [kd, 'pop', .6], [k2, 'cloche', .5, 3.0], [w(19, 'A'), 'pop', .8], [w(19, 'B'), 'pop', .8], [w(20, 'combien'), 'pop', .6]]
     cues = {'duree': D, 'bpm': 100, 'reverb': .1, 'bruits': [[float(x) if not isinstance(x, str) else x for x in b] for b in P],
             'ambiances': [[0, T[1], 'aube', .1], [T[1], T[4], 'interieur', .3], [T[4], R['m1'], 'gare', .22], [R['m1'], D, 'aube', .28]]}
     fx = ST.mixer(cues); s = sonnerie(R['ph2'] - R['g9b'] - .35); s = s[:int((unm - R['g9b'] - .1) * SR)]; f = int(.1 * SR); s[-f:] *= np.linspace(1, 0, f)[:, None]; ST._place(fx, s, R['g9b'] + .05, .35)
@@ -61,7 +61,7 @@ def sous_titre(im, txt, dt):
         y += 118
 def choix(im, t):
     d = ImageDraw.Draw(im); tA, tB = w(19, 'A') - .05, w(19, 'B') - .05
-    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1010), (tB, 'B', 'Courir vers Léa', '#3f8cff', 1160)):
+    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1010), (tB, 'B', 'Partir avec Léa', '#3f8cff', 1160)):
         if not t0 <= t < T[20]: continue
         k = min(1, (t - t0) / .16); k = k + .12 * math.sin(math.pi * k); ww, h = 880 * k, 122 * k; x0, y0 = 540 - ww / 2, y - h / 2
         d.rounded_rectangle([x0, y0 + 9, x0 + ww, y0 + h + 9], h / 2, fill='#2b2470'); d.rounded_rectangle([x0, y0, x0 + ww, y0 + h], h / 2, fill=col, outline='#2b2470', width=8)
