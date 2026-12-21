@@ -121,7 +121,7 @@
      "show": "le héros quitte la gare en courant, puis arrive devant la maison de Mamie"
     }
    ],
-   "decor": "le hall de la gare du village"
+   "decor": "le hall de la gare du village ; Mamie n'y est PAS : on la voit seulement sur l'écran du téléphone, elle est chez elle"
   },
   {
    "set": "park_real",
@@ -177,13 +177,13 @@
     },
     {
      "who": "narr",
-     "text": "[whispers] Et son chiffre retombe. Cent. Dix. UN. Parce que si tu pars, ce sera encore « dimanche prochain ». Comme d'habitude.",
+     "text": "[whispers] Tu dis : « Je reviens ! » Mais son chiffre retombe. Cent. Dix. UN. Lui, il sait que tu ne reviendras pas. Comme d'habitude.",
      "on": "mamie",
      "show": "le compteur de Mamie, monté à 500 avec la promesse, dégringole"
     },
     {
      "who": "narr",
-     "text": "Tu fais quoi ? A : tu te rassois, tu tiens ta promesse, et son chiffre remonte. B : tu cours dire au revoir à Léa.",
+     "text": "Deux promesses, une seule possible. A : tu te rassois avec Mamie, et son chiffre remonte. B : tu cours dire au revoir à Léa. Tu fais quoi ?",
      "on": "hero"
     },
     {
