@@ -15,6 +15,7 @@
 //                 "bras_d": [[0, [0.20, 0.50, 0.08, 0.30]]],                                     // ou [coude x, y, main x, y] en têtes
 //                 "tient": [null, "phone"], "regard": [[0, -0.45], [1.1, -0.15]], "corps": -0.2,
 //                 "expr": [[0, "smile"], [1.1, "talk"]], "parle": [[0.3, 0.75], [1.05, 1.7]], "sourcils": [[1.15, 1.4]],
+//                 "jambes": [[0, "droit"], [1, "choc"]],   // posture (JAMBES) ; absente = déduite du geste et de l'expression ; false = corps droit
 //                 "marche": 1.6, "marche_t": [[0, 2]],     // pas par seconde (la carte est déplacée dans Blender)
 //                 "applaudit": [[0.8, 3]], "joue": [[0, 4]] } ] }   // applaudit ; joue du piano / tape au clavier
 //   "orient": [[k, dos], …]  une valeur par image, écrite par Cartes.orienter() (cartes_toi.py) : le perso est dessiné
@@ -54,6 +55,14 @@ const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche
   facepalm: ['repos', 'facepalm'], chut: ['repos', 'chut'], coeur: ['repos', 'coeur'], visiere: ['repos', 'visiere'],
   oreille: ['repos', 'oreille'], pointe: ['repos', 'pointe'], index_haut: ['repos', 'index_haut'], coucou: ['repos', 'salut'],
   deux_pouces: ['pouce', 'pouce'] };
+
+// 21/12 corps souple (TOI « grand-mère » : genoux qui plient, buste qui se penche ou recule, poids sur une jambe, sauts).
+// [plie 0..1, penche en degrés (+ = vers ce qu'il regarde), décalage des hanches px, écart des pieds]
+// "jambes": [[t, "choc"], …] l'impose ; sinon la posture est DÉDUITE du geste et de l'expression. "jambes": false = ancien corps droit.
+const JAMBES = { droit: [0.05, 0, 0, 1.05], hanche: [0.12, 2, 16, 1.2], choc: [0.42, -9, -14, 1.45], penche: [0.26, 9, 12, 1.4], fier: [0.03, -4, 0, 1.35],
+  effort: [0.6, -16, -30, 1.7], fatigue: [0.2, 7, 6, 1.0], accroupi: [1, 12, 0, 1.5], saute: [0.12, 0, 0, 1.3], danse: [0.3, 0, 0, 1.45] };
+const DEDUIT = { saute: ['victoire'], danse: ['danse'], penche: ['tend', 'montre', 'pointe', 'visiere', 'filme'], hanche: ['hanche', 'mains_hanches', 'index_haut', 'menton', 'reflechit', 'gratte', 'pouce'] };
+const DEDUIT_EXPR = { choc: ['shock', 'scared', 'fear', 'panic'], fatigue: ['tired', 'sad', 'sleepy'] };
 
 // Objets DESSINÉS dans le gant (toi2d appelle window.__propSprite.get(nom) → { img, w, h } en mètres).
 // Petits objets (h ≤ 0,3 m) : dessinés au-dessus de la main qui les serre ; grands : centrés sur la main (anse en haut).
@@ -127,6 +136,7 @@ async function main() {
   // 21/12 relief façon TOI (ombres douces froides, gants qui tournent) ; "relief": false pour l'ancien rendu en aplats
   await p.addScriptTag({ content: `globalThis.__toiSoft = ${cfg.relief !== false};\n` + SPRITES_JS + src + `
   const POSES = ${JSON.stringify(POSES)}; const FORMES = ${JSON.stringify(FORMES)}; const GESTES = ${JSON.stringify(GESTES)};
+  const JAMBES = ${JSON.stringify(JAMBES)}; const DEDUIT = ${JSON.stringify(DEDUIT)}; const DEDUIT_EXPR = ${JSON.stringify(DEDUIT_EXPR)};
   const L = (a, c, k) => a.map((v, i) => v + (c[i] - v) * k);
   const pose = (v) => typeof v === 'string' ? POSES[v] : v;
   // pose à pose : 4 images pour arriver (sortie rapide + petit dépassement), puis la pose tient
@@ -146,6 +156,12 @@ async function main() {
       return [a[0], a[1] + micro(k), a[2] + micro(k + 1) + jx, a[3] + micro(k + 2) + jy, fo[2] ?? 1, fo[1], null, fo[0] || null]; };
     if (P.geste && !P._geste) {   // gestes à deux bras → clés de chaque bras
       P._geste = 1; P.bras_g = P.geste.map(([t0, n]) => [t0, GESTES[n] ? GESTES[n][0] : n]); P.bras_d = P.geste.map(([t0, n]) => [t0, GESTES[n] ? GESTES[n][1] : n]); }
+    if (P.jambes === undefined && !P._jambes) {   // posture déduite : expression forte d'abord, puis le geste
+      const ts = [...new Set([0, ...[P.geste, P.bras_g, P.bras_d, P.expr].flatMap(k => (k || []).map(e => e[0]))])].sort((a, c) => a - c);
+      const cle = (D, n) => Object.keys(D).find(k => D[k].includes(n));
+      P._jambes = ts.map(u => { const gs = [at(P.geste, u), at(P.bras_d, u), at(P.bras_g, u)];
+        return [u, cle(DEDUIT_EXPR, at(P.expr, u)) || gs.map(n => cle(DEDUIT, n)).find(Boolean) || 'droit']; }).filter((e, i, a) => !i || a[i - 1][1] !== e[1]); }
+    const jk = P.jambes === false ? null : (P.jambes || P._jambes);
     let g_ = bras(P.bras_g, 1), d_ = bras(P.bras_d, 4);
     if (dans(P.applaudit, t)) {   // applaudit : les deux mains se rejoignent ~4 fois par seconde
       const k = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 3.6 + sd), a = L(POSES.clap_a, POSES.clap_b, k);
@@ -165,6 +181,15 @@ async function main() {
     const pose2 = { mode: P.mode === 'sit' ? 'sit' : marche ? 'stroll' : undefined, phase: marche ? t * P.marche : 0, expr: at(P.expr, t, 'neutral'), talkOpen: talk,
       browLift: dans(P.sourcils, t) ? -6 : 0, headTilt: 3 * Math.sin(t * 1.7 + sd) + (bpm ? 7 * Math.sin(ph) : 0), tilt: 1.5 * Math.sin(t * 1.3 + sd * 2) + (bpm ? 1.5 * Math.sin(ph / 2) : 0),
       look: o_ && kO >= 0.06 ? 1 : (P.yeux || 0) };
+    let legs, bendJ = 0;
+    if (jk && P.mode !== 'sit') {
+      const v = suite(jk.map(([u, n]) => [u, typeof n === 'string' ? JAMBES[n] || JAMBES.droit : n]), t, fps), nj = at(jk, t, 'droit'), t0 = jk.filter(e => e[0] <= t).slice(-1)[0]?.[0] || 0;
+      legs = { plie: Math.max(0, v[0] + 0.03 * Math.sin(t * 2.2 + sd)), decal: v[2] + 5 * Math.sin(t * 0.9 + sd * 2), ecart: v[3] }; bendJ = v[1] + 0.8 * Math.sin(t * 1.4 + sd);
+      if (marche) { legs = { plie: 0, decal: 0, ecart: 1 }; bendJ = 5; }
+      if (nj === 'saute') { const u = ((t - t0) / 0.5) % 1, h = Math.max(0, Math.sin((u - 0.22) / 0.56 * Math.PI)) * (u > 0.22 && u < 0.78 ? 1 : 0);   // saute de joie : s'accroupit, s'envole, retombe en pliant
+        legs.plie = h > 0 ? 0.05 : 0.5 * Math.sin(Math.PI * (u >= 0.78 ? (u - 0.78) / 0.44 : 0.5 + u / 0.44)); g.translate(0, -h * 46); }
+      if (nj === 'danse') { const w = (t - t0) * Math.PI * 2 * (P.rythme || 110) / 120; legs.decal = 22 * Math.sin(w); legs.plie = 0.18 + 0.16 * Math.abs(Math.cos(w)); bendJ = -5 * Math.sin(w); }
+    }
     if (bob) g.translate(0, bob);
     const cligne = ((t + sd * 0.37) % 2.3) < 0.12;
     // téléphone : qui filme montre l'écran allumé, sinon on voit le dos (bloc photo en haut) ; toujours droit dans le gant
@@ -174,7 +199,7 @@ async function main() {
     const at_ = P.atteint ? P.atteint[Math.min(f, P.atteint.length - 1)] : null;   // Cartes.atteindre : la main va à un point précis
     const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3], pose: at_[4] === 1 } : undefined;   // pose : main POSÉE (épaule, bras) : coude levé, doigts qui retombent
     drawTOI(g, P.o || {}, P.x || {}, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
-      bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
+      bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, legs, bend: bendJ, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
     return cv.toDataURL('image/png');
   };` });
   const seules = process.env.IMAGES ? new Set(process.env.IMAGES.split(',').map(Number)) : null;

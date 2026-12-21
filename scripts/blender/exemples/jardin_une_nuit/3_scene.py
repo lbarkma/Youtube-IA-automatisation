@@ -97,7 +97,7 @@ for fc in C._fcs(ob):
     if fc.data_path == 'location':
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 gv = C._ob('garnier')   # au dernier plan elle est à droite de l'arbre, jamais cachée derrière lui
-for f, x in ((1, 4.75), (F(T[9]), 7.3)): gv.location.x = x; gv.keyframe_insert('location', frame=f)
+for f, x in ((1, 4.75), (F(T[9]), 9.3)): gv.location.x = x; gv.keyframe_insert('location', frame=f)
 for fc in C._fcs(gv):
     if fc.data_path == 'location':
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
@@ -128,12 +128,13 @@ else:
     C.orienter(VISE, JS, N, pas=24)
 C.recharger()
 # l'eau : gouttes qui partent de la pomme de l'arrosoir et tombent au pied (plan 3)
-eau = DM.uni('#8fd8ff', .1, 0, .5); f0 = F(T[2] + .28); sc.frame_set(f0 + 4); C.tourner(sc); bec = C.point_carte('arrose', *json.loads(os.environ.get('BEC', '[760,487]')))
+eau = DM.uni('#8fd8ff', .1, 0, .5); f0 = F(T[2] + .28); sc.frame_set(f0 + 4); C.tourner(sc); bec = C.point_carte('arrose', *json.loads(os.environ.get('BEC', '[803,540]')))
 for i in range(70):
     fd = f0 + i * (F(T[3]) - f0) / 70; bm_ = bpy.data.meshes.get('goutte') or DM.cylindre('goutte', (0, 0, 0), .010, .004, .07, eau, 9).data; bm_.name = 'goutte'; o = NT.lier(bpy.data.objects.new(f'g{i}', bm_)); d = Vector((rng.uniform(-.05, .05), rng.uniform(-.05, .05), 0)); vise = trou - bec
     o.hide_render = True; o.keyframe_insert('hide_render', frame=1); o.hide_render = False; o.keyframe_insert('hide_render', frame=math.ceil(fd)); o.hide_render = True; o.keyframe_insert('hide_render', frame=min(F(T[3]), math.ceil(fd + 10)))
     for k in range(0, 11): t = k / 10; o.location = bec + d * (.4 + t) + Vector((vise.x * t, vise.y * t, vise.z * t * t)); o.keyframe_insert('location', frame=fd + k)
 
+if 'goutte' in bpy.data.objects: bpy.data.objects['goutte'].hide_render = True   # le modèle des gouttes restait posé à l'origine
 r.engine = 'CYCLES'; c = sc.cycles; c.samples = int(os.environ.get('ECH', 8)); c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.transparent_max_bounces = 12; r.use_persistent_data = False   # True gardait parfois l'ancien dessin d'une carte qui vient d'apparaître
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93; r.resolution_percentage = int(os.environ.get('PCT', 100))
 if os.environ.get('SAUVE'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['SAUVE'])

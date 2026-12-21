@@ -437,6 +437,11 @@ L'écart venait des **surfaces, des plantes et du soleil**. Outils dans `scripts
 - **Raconter le temps sans un mot** : même cadre fixe, la lumière et le décor changent (`ciel(cles=[(image, 'jour'), (image, 'nuit')…])`,
   soleil animé). TOI le fait à 3:27 (les saisons passent, le héros porte de mieux en mieux). Le cadre revient à la fin avec la
   nouvelle conséquence.
+- **Des corps souples, jamais des quilles** : `cartes_toi.js` plie les genoux, penche ou recule le buste, met le poids sur une jambe,
+  fait sauter de joie et marcher en levant le talon. La posture est déduite du geste et de l'expression (choc → recule, `tend` →
+  se penche, `victoire` → saute) ; `"jambes": [[t, "effort"]]` l'impose (`droit, hanche, choc, penche, fier, effort, fatigue,
+  accroupi, saute, danse`). Un perso qui tire, pousse ou porte lourd = `effort`. Pantalon en jean moyen (plis visibles), pas noir.
+  Un objet 3D calé sur la main (eau, fumée…) se recale après tout changement de posture.
 - **Autres sortes de plans relevées** : vue rayons X d'un objet, schéma en coupe sur une carte crème, carte vue du ciel avec le
   trajet, flash-back sépia, foule serrée, caméra au ras du sol. En prendre 2 ou 3 par longue.
 - **Une scène, deux formats** : `3_scene.py A` (16:9) et `V` (9:16) partagent décor et jeu, avec des cadrages écrits pour chacun

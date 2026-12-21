@@ -4,7 +4,7 @@ from temps import T, D
 os.makedirs('/tmp/jardin', exist_ok=True)
 W = {'white': True, 'hairOnWhite': True}
 def P(nom, jacket, hair, x, **k):
-    d = {'nom': nom, 'o': dict({'jacket': jacket, 'pants': k.pop('pants', '#2a2f45')}, **hair), 'x': x, 'opts': W, 'graine': k.pop('graine', 1)}; d.update(k); return d
+    d = {'nom': nom, 'o': dict({'jacket': jacket, 'pants': k.pop('pants', '#3a5088')}, **hair), 'x': x, 'opts': W, 'graine': k.pop('graine', 1)}; d.update(k); return d
 hero = lambda nom, **k: P(nom, '#2f9a4a', {'hair': '#3a2416'}, {'strings': '#e8f4e8'}, **k)
 garn = lambda nom, **k: P(nom, '#a85aa0', {'hair': '#d8d8de'}, {'bun': True, 'glasses': True, 'wrinkles': True, 'cardigan': True, 'lashes': True}, graine=5, **k)
 pers = [
