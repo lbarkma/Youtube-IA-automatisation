@@ -345,10 +345,12 @@ def hand_over(g, gpos, gth, r, rpos, rth, t):
     """Don de la main à la main : g tend la boîte (t → t+0.35), r la prend (t+0.35 → t+0.7)."""
     pose(g, F(t), 'give'); pose(r, F(t + 0.1), 'give')
     gift_at(F(t), g, gpos, gth)
-    mid_ = (chest(g, gpos, gth) + chest(r, rpos, rth)) / 2
+    gift_at(F(t + 0.15), g, gpos, gth, 0.1)          # il la soulève vers ses mains tendues
+    mid_ = (chest(g, gpos, gth) + chest(r, rpos, rth)) / 2 + Vector((0, 0, 0.14))
     key_loc(gift, F(t + 0.35), tuple(mid_)); key_rot(gift, F(t + 0.35), (0.1, 0, (gth + rth) / 2))
-    gift_at(F(t + 0.7), r, rpos, rth)
-    pose(r, F(t + 0.7), 'cross'); pose(g, F(t + 0.75), 'stand')
+    gift_at(F(t + 0.55), r, rpos, rth, 0.1)
+    gift_at(F(t + 0.75), r, rpos, rth)
+    pose(r, F(t + 0.75), 'cross'); pose(g, F(t + 0.75), 'stand')
 
 # --- héros : face à Léa
 place(hero, 1, *HERO, H2L); pose(hero, 1, 'stand')
