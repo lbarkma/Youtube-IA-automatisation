@@ -1,0 +1,70 @@
+{
+ "fps": 24,
+ "taille": [
+  1080,
+  1920
+ ],
+ "son": "rendus/son.wav",
+ "finition": false,
+ "plans": [
+  {
+   "src": "rendus/V",
+   "de": 0.0,
+   "duree": 0.9
+  },
+  {
+   "src": "rendus/V",
+   "de": 0.9,
+   "duree": 0.8,
+   "insert": "rendus/inserts/graine_v",
+   "flou": 16
+  },
+  {
+   "src": "rendus/V",
+   "de": 1.7,
+   "duree": 1.1
+  },
+  {
+   "src": "rendus/V",
+   "de": 2.8,
+   "duree": 2.4
+  },
+  {
+   "src": "rendus/V",
+   "de": 5.2,
+   "duree": 1.1,
+   "secousse": [
+    0.32,
+    0.55,
+    10
+   ]
+  },
+  {
+   "src": "rendus/V",
+   "de": 6.3,
+   "duree": 1.3
+  },
+  {
+   "src": "rendus/V",
+   "de": 7.6,
+   "duree": 1.2
+  },
+  {
+   "src": "rendus/V",
+   "de": 8.8,
+   "duree": 1.1
+  },
+  {
+   "src": "rendus/V",
+   "de": 9.9,
+   "duree": 0.8,
+   "insert": "rendus/inserts/argent_v",
+   "flou": 16
+  },
+  {
+   "src": "rendus/V",
+   "de": 10.7,
+   "duree": 2.3
+  }
+ ]
+}

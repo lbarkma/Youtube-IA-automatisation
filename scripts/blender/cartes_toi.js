@@ -98,6 +98,11 @@ const SPR = {
           g.beginPath(); g.ellipse(128, 222, 26, 36, 0, 0, 7); g.lineWidth = 10; g.strokeStyle = '#c8ccd8'; g.stroke(); g.lineWidth = 5; g.strokeStyle = INK_; g.stroke(); }],
   carnet: [0.18, (g) => { g.fillStyle = '#f6f2e4'; g.fillRect(56, 40, 144, 196); g.strokeRect(56, 40, 144, 196); g.fillStyle = '#3f5fb0'; g.fillRect(56, 40, 144, 34); g.strokeRect(56, 40, 144, 34);
           g.fillStyle = '#9aa0b4'; for (let y = 96; y < 220; y += 22) g.fillRect(72, y, 112, 6); g.fillStyle = '#d8302a'; g.font = 'bold 40px sans-serif'; g.fillText('15 €', 84, 210); }],
+  // 21/12 extérieur « jardin en une nuit » : arrosoir qui verse (penché, pomme en bas) et billet de banque inventé (soleil + 100)
+  arrosoir_verse: [0.50, (g) => { g.translate(128, 128); g.rotate(0.62); g.scale(0.86, 0.86); g.translate(-150, -160); SPR.arrosoir[1](g); }],
+  argent: [0.30, (g) => { g.translate(128, 150); g.rotate(-0.10); g.fillStyle = '#7fd08a'; g.beginPath(); g.roundRect(-112, -58, 224, 116, 10); g.fill(); g.stroke();
+          g.lineWidth = 5; g.strokeStyle = '#2f8a4c'; g.strokeRect(-98, -44, 196, 88); g.fillStyle = '#f7f3d6'; g.beginPath(); g.arc(0, 0, 36, 0, 7); g.fill(); g.stroke();
+          g.fillStyle = '#1f6a3a'; g.font = '900 40px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, 14); g.font = '900 26px sans-serif'; g.fillText('100', -70, 38); g.fillText('100', 70, -20); }],
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
