@@ -22,7 +22,7 @@
 //                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
 //                             remplace "corps" et "regard". Auteur : bras_d = bras du côté de la cible (montre, filme…).
 //   "rythme": 104            la musique fait bouger la tête et rebondir le corps (spectateurs) ; "yeux": décalage des yeux sans orient.
-// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet.
+// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture.
 // phone → toujours droit : bras en pose « filme » = écran allumé vers nous (ce qu'il filme + point rouge), sinon le dos (bloc photo en haut).
 const fs = require('fs');
 const path = require('path');
@@ -124,10 +124,25 @@ const SPR = {
   part: [0.20, (g) => { g.fillStyle = '#f4f7ff'; g.beginPath(); g.ellipse(128, 222, 108, 20, 0, 0, 7); g.fill(); g.stroke();   // part de gâteau sur une assiette
           g.fillStyle = '#e8a45a'; g.beginPath(); g.moveTo(52, 214); g.lineTo(52, 128); g.lineTo(204, 150); g.lineTo(204, 214); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ff8fb0'; g.fillRect(57, 168, 142, 14);
           g.fillStyle = '#fff6ea'; g.beginPath(); g.moveTo(46, 142); g.lineTo(46, 112); g.lineTo(210, 134); g.lineTo(210, 160); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(84, 98, 20, 0, 7); g.fill(); g.stroke(); }],
+  // 22/12 réveillon « combien de mensonges » : cadeau emballé, console neuve dans sa boîte, paire de skis, liasse d'économies
+  cadeau: [0.34, (g) => { g.fillStyle = '#3f7ac8'; g.beginPath(); g.roundRect(30, 92, 196, 148, 10); g.fill(); g.stroke(); g.fillStyle = '#5a94e0'; g.fillRect(24, 84, 208, 36); g.strokeRect(24, 84, 208, 36);
+          g.fillStyle = '#ffd23a'; g.fillRect(112, 84, 32, 156); g.strokeRect(112, 84, 32, 156);
+          for (const s of [-1, 1]) { g.beginPath(); g.ellipse(128 + s * 38, 58, 38, 22, s * -0.35, 0, 7); g.fill(); g.stroke(); } g.beginPath(); g.arc(128, 70, 15, 0, 7); g.fill(); g.stroke(); }],
+  console: [0.40, (g) => { g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(14, 60, 228, 176, 12); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.fillRect(18, 64, 220, 40);
+          g.fillStyle = '#ffffff'; g.font = '900 32px sans-serif'; g.textAlign = 'center'; g.fillText('CONSOLE', 128, 96); g.fillStyle = '#2b2f45'; g.beginPath(); g.roundRect(38, 124, 180, 92, 26); g.fill(); g.stroke();
+          g.fillStyle = '#5ad0ff'; g.fillRect(82, 138, 92, 64); g.strokeRect(82, 138, 92, 64); g.fillStyle = '#ffffff'; g.fillRect(52, 164, 24, 8); g.fillRect(60, 156, 8, 24); g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(196, 160, 9, 0, 7); g.fill(); g.fillStyle = '#ff5f8f'; g.beginPath(); g.arc(196, 182, 9, 0, 7); g.fill(); }],
+  skis: [1.10, (g) => { for (const [x, c] of [[104, '#ff5f8f'], [144, '#3f8cff']]) { g.fillStyle = c; g.beginPath(); g.moveTo(x - 13, 250); g.lineTo(x - 13, 34); g.quadraticCurveTo(x - 10, 6, x + 4, 6); g.quadraticCurveTo(x + 13, 10, x + 13, 34); g.lineTo(x + 13, 250); g.closePath(); g.fill(); g.lineWidth = 5; g.stroke();
+          g.fillStyle = '#ffffff'; g.fillRect(x - 9, 60, 18, 12); g.fillRect(x - 9, 84, 18, 6); g.fillStyle = '#2b2f45'; g.fillRect(x - 14, 132, 28, 34); } }],
+  facture: [0.30, (g) => { g.fillStyle = '#fffdf4'; g.fillRect(44, 14, 168, 230); g.strokeRect(44, 14, 168, 230); g.fillStyle = '#e8203a'; g.fillRect(49, 19, 158, 48); g.fillStyle = '#ffffff'; g.font = '900 32px sans-serif'; g.textAlign = 'center'; g.fillText('FACTURE', 128, 54);
+          g.fillStyle = '#9aa0b4'; for (let y = 88; y < 170; y += 20) g.fillRect(62, y, y % 40 ? 132 : 96, 7); g.fillStyle = '#e8203a'; g.font = '900 44px sans-serif'; g.fillText('312 €', 128, 222); }],
+  liasse: [0.26, (g) => { for (let i = 3; i >= 0; i--) { g.save(); g.translate(128, 200); g.rotate(-0.42 + i * 0.28); g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(-44, -178, 88, 178, 8); g.fill(); g.lineWidth = 8; g.stroke();
+          g.lineWidth = 4; g.strokeStyle = '#2f8a4c'; g.strokeRect(-32, -166, 64, 150); g.strokeStyle = INK_; g.fillStyle = '#1f6a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, -132); g.beginPath(); g.fillStyle = '#f7f3d6'; g.arc(0, -86, 20, 0, 7); g.fill(); g.restore(); } }],
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
-window.__propSprite = { has: (n) => n in SPR, get(n) {
+// « nom_m » = même objet dessiné en miroir : à demander quand la carte du perso est retournée (il regarde à gauche), pour que le texte reste lisible.
+window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
+  if (n.endsWith('_m') && !(n in SPR) && !CACHE_.has(n)) { const b = this.get(n.slice(0, -2)); if (!b) return null; const c = document.createElement('canvas'); c.width = b.img.width; c.height = b.img.height; const h = c.getContext('2d'); h.translate(c.width, 0); h.scale(-1, 1); h.drawImage(b.img, 0, 0); CACHE_.set(n, { img: c, w: b.w, h: b.h }); }
   if (CACHE_.has(n)) return CACHE_.get(n); if (!(n in SPR)) return null;
   const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
   g.strokeStyle = INK_; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; SPR[n][1](g);
@@ -167,7 +182,7 @@ async function main() {
       const nom = at(keys, t, 'repos'), fo = typeof nom === 'string' && FORMES[nom] || ['', 0];
       return [a[0], a[1] + micro(k), a[2] + micro(k + 1) + jx, a[3] + micro(k + 2) + jy, fo[2] ?? 1, fo[1], null, fo[0] || null]; };
     if (P.geste && !P._geste) {   // gestes à deux bras → clés de chaque bras
-      P._geste = 1; const duo = (n) => GESTES[n] || (Array.isArray(n) && typeof n[0] === 'string' ? n : [n, n]);   // ["repos", "gobelet"] = une pose par bras
+      P._geste = 1; const duo = (n) => GESTES[n] || (Array.isArray(n) && n.length === 2 ? n : [n, n]);   // ["repos", "gobelet"] ou [[4 nombres], [4 nombres]] = une pose par bras
       P.bras_g = P.geste.map(([t0, n]) => [t0, duo(n)[0]]); P.bras_d = P.geste.map(([t0, n]) => [t0, duo(n)[1]]); }
     if (P.jambes === undefined && !P._jambes) {   // posture déduite : expression forte d'abord, puis le geste
       const ts = [...new Set([0, ...[P.geste, P.bras_g, P.bras_d, P.expr].flatMap(k => (k || []).map(e => e[0]))])].sort((a, c) => a - c);

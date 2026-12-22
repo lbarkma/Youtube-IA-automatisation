@@ -8,6 +8,7 @@
 - Toujours face à la caméra, jamais en miroir (il n'est pas parenté à la carte, qui se retourne), net avec le visage.
 - Il « saute » à chaque changement, flotte un peu, et grossit avec la distance pour rester lisible dans un plan large.
 - 1 = rouge, 2-99 = orange, au-delà = vert ; « fois » écrit dessous (le chiffre se comprend sans le son).
+- fois = True (« fois »), False (chiffre seul) ou un mot (« mensonges ») ; Chiffres(couleur=f) : f(n) → ROUGE, ORANGE ou VERT.
 - cles = [(t, texte), …] ; texte '' = caché. plages = [(t0, t1), …] : visible seulement là (sinon toujours).
 """
 import math
@@ -35,33 +36,34 @@ def _joli(txt):
     return f'{int(txt):,}'.replace(',', '\u202f') if txt.isdigit() and int(txt) >= 1000 else txt
 
 
-def dessiner(txt, police, dossier, fois=True):
+def dessiner(txt, police, dossier, fois=True, couleur=None):
     from PIL import Image, ImageDraw, ImageFont
-    p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois else ''}.png")
+    p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois is True else fois or ''}.png")   # un dossier par vidéo : les couleurs n'entrent pas dans le nom
     n = int(txt) if txt.isdigit() else 1
-    clair, fonce = ROUGE if n <= 1 else ORANGE if n < 100 else VERT
-    F = ImageFont.truetype(police, 330); f = ImageFont.truetype(police, 120); t = _joli(txt).replace('\u202f', ' ')
-    w = int(max(F.getlength(t), f.getlength('fois') if fois else 0)) + 130; h = 560 if fois else 430
+    clair, fonce = couleur(n) if couleur else ROUGE if n <= 1 else ORANGE if n < 100 else VERT
+    mot = 'fois' if fois is True else fois or ''
+    F = ImageFont.truetype(police, 330); f = ImageFont.truetype(police, 120 if len(mot) < 6 else 104); t = _joli(txt).replace('\u202f', ' ')
+    w = int(max(F.getlength(t), f.getlength(mot) if fois else 0)) + 130; h = 560 if fois else 430
     if not os.path.exists(p):
         im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         for dy, col, sw in ((16, '#2b2470', 44), (0, '#2b2470', 40), (0, '#ffffff', 22)):
             d.text((w / 2, 215 + dy), t, font=F, fill=col, anchor='mm', stroke_width=sw, stroke_fill=col)
         d.text((w / 2, 223), t, font=F, fill=fonce, anchor='mm'); d.text((w / 2, 215), t, font=F, fill=clair, anchor='mm')
         if fois:
-            d.text((w / 2, 468), 'fois', font=f, fill='#ffffff', anchor='mm', stroke_width=20, stroke_fill='#2b2470')
+            d.text((w / 2, 468), mot, font=f, fill='#ffffff', anchor='mm', stroke_width=20, stroke_fill='#2b2470')
         im.save(p)
     return p, w / h
 
 
 class Chiffres:
-    def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46, avance=0.0):
+    def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46, avance=0.0, couleur=None):
         self.sc, self.C, self.fps, self.taille = sc, cartes, fps, taille
         self.avance = avance   # 0 à 0,8 : rapproche le chiffre de la caméra sans changer sa taille à l'image (toit, auvent ou poutre qui le couperait)
         self.police = os.path.join(repo, 'assets/fonts/Fredoka-Bold.ttf'); self.dossier = dossier; os.makedirs(dossier, exist_ok=True)
-        self.liste = []
+        self.liste = []; self.couleur = couleur
 
     def _plan(self, txt, fois):
-        png, r = dessiner(txt, self.police, self.dossier, fois)
+        png, r = dessiner(txt, self.police, self.dossier, fois, self.couleur)
         me = bpy.data.meshes.new('ch_' + txt); me.from_pydata([(-r / 2, 0, 0), (r / 2, 0, 0), (r / 2, 1, 0), (-r / 2, 1, 0)], [], [(0, 1, 2, 3)])
         uv = me.uv_layers.new()
         for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):

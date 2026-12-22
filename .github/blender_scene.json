@@ -1,0 +1,1 @@
+{"name": "short_mensonges", "dossier": "scripts/blender/exemples/mensonges_1", "prep": ["python 2_persos.py"], "rendus": {"S": [[1, 879], [974, 1208]], "K": [880, 973]}, "chunks": 20, "montage": "montage.json"}
