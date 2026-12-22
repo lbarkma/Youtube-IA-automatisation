@@ -465,3 +465,14 @@ Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gr
   à l'histoire), jamais un disque uni : `_cadran_img` dans `decor_rue_minuit.py` ;
 - une rue de façades toutes en crépi paraît pauvre à côté de la maison du jardin : une maison sur trois en pierre de taille,
   massifs fleuris au pied des murs (`NT.buisson`, jamais devant une porte ou une fenêtre basse), rosiers grimpants.
+- une pièce derrière une façade commence DERRIÈRE le mur : cloisons, sol ou marche au même niveau qu'une autre face = plaques et
+  bandes noires (vu sur la maison de Madame Garnier, la marche des portes, le plafond de la cuisine) ;
+- deux cartes de persos ne sont jamais dans le même plan : l'une devient transparente. Les séparer d'au moins 8 cm en profondeur,
+  et garder 60 cm entre une carte et une façade (elle bascule vers la caméra et traverse le mur) ;
+- vu d'en haut, un décor de rue montre ses toits (tuiles, cheminées), le corps des maisons et le terrain autour (herbe, arbres) ;
+- un intérieur n'a jamais de grand mur nu ni de rectangle blanc : lambris, cadres, fanions, ville peinte derrière la porte et la
+  fenêtre (`_tableau`), lampes faibles (la finition éclaircit encore) ;
+- mise en scène rapide : décor fixe dans une collection exclue pendant `orienter`/`atteindre` (`decor_fixe` dans `3_scene.py`),
+  20 min → 4 min de préparation, sur chaque machine ;
+- on relit un rendu sur des images d'au moins 480 px de large, et chaque plan au moins une fois en pleine taille : sur des vignettes
+  de 320 px, des bandes noires et un corps transparent sont passés inaperçus.

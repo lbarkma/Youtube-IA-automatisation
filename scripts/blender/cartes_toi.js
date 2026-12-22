@@ -101,10 +101,12 @@ const SPR = {
           g.fillStyle = '#2a7ab0'; g.beginPath(); g.ellipse(240, 100, 14, 22, -0.8, 0, 7); g.fill(); g.stroke();
           g.lineWidth = 12; g.beginPath(); g.moveTo(70, 124); g.quadraticCurveTo(116, 40, 162, 124); g.stroke(); g.lineWidth = 9;
           g.fillStyle = '#7fd0ff'; g.fillRect(70, 136, 92, 14); }],
-  harnais: [0.55, (g) => { g.lineWidth = 22; g.strokeStyle = '#2b2470'; g.beginPath(); g.moveTo(96, 30); g.lineTo(80, 240); g.moveTo(160, 30); g.lineTo(176, 240); g.moveTo(80, 150); g.lineTo(176, 150); g.stroke();
-          g.lineWidth = 14; g.strokeStyle = '#e0302a'; g.beginPath(); g.moveTo(96, 30); g.lineTo(80, 240); g.moveTo(160, 30); g.lineTo(176, 240); g.moveTo(80, 150); g.lineTo(176, 150); g.stroke();
-          g.strokeStyle = INK_; g.lineWidth = 8; g.fillStyle = '#c8ccd8'; g.beginPath(); g.roundRect(108, 134, 40, 34, 8); g.fill(); g.stroke();
-          g.beginPath(); g.ellipse(128, 222, 26, 36, 0, 0, 7); g.lineWidth = 10; g.strokeStyle = '#c8ccd8'; g.stroke(); g.lineWidth = 5; g.strokeStyle = INK_; g.stroke(); }],
+  // 22/12 : la sangle part du poing (41, 128), passe PAR-DESSUS l'épaule et le harnais pend le long du bras (avant : un H qui flottait à côté de la main)
+  harnais: [0.55, (g) => { const tr = (w, c) => { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(41, 128); g.bezierCurveTo(44, 60, 104, 50, 112, 122); g.stroke();
+          g.beginPath(); g.moveTo(112, 118); g.bezierCurveTo(72, 128, 70, 150, 74, 176); g.moveTo(112, 118); g.bezierCurveTo(152, 128, 154, 150, 150, 176); g.moveTo(66, 176); g.lineTo(158, 176); g.stroke();
+          for (const x of [86, 138]) { g.beginPath(); g.ellipse(x, 208, 22, 32, 0, 0, 7); g.stroke(); } };   // ceinture + deux tours de cuisse
+          tr(26, INK_); tr(15, '#e0302a'); g.strokeStyle = INK_; g.lineWidth = 6; g.fillStyle = '#e8c04a'; g.beginPath(); g.roundRect(97, 162, 30, 28, 6); g.fill(); g.stroke();
+          g.beginPath(); g.arc(112, 116, 13, 0, 7); g.lineWidth = 13; g.strokeStyle = INK_; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#d8dce8'; g.stroke(); }],
   carnet: [0.18, (g) => { g.fillStyle = '#f6f2e4'; g.fillRect(56, 40, 144, 196); g.strokeRect(56, 40, 144, 196); g.fillStyle = '#3f5fb0'; g.fillRect(56, 40, 144, 34); g.strokeRect(56, 40, 144, 34);
           g.fillStyle = '#9aa0b4'; for (let y = 96; y < 220; y += 22) g.fillRect(72, y, 112, 6); g.fillStyle = '#d8302a'; g.font = 'bold 40px sans-serif'; g.fillText('15 €', 84, 210); }],
   // 21/12 extérieur « jardin en une nuit » : arrosoir qui verse (penché, pomme en bas) et billet de banque inventé (soleil + 100)
