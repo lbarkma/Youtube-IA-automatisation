@@ -56,3 +56,13 @@ def test_historique_rate(tmp_path, monkeypatch):
     assert longue_publier.rattraper(hist, [v], tmp_path) == []
     with pytest.raises(SystemExit):
         longue_publier.rattraper(hist, [{**v, "id": "c"}], tmp_path)
+
+
+def test_debut_direct():
+    # 23/12 : niveau 1 jouable à 0 s, 3 niveaux courts, mini-jeu après le niveau 2 ; les longues publiées ne changent pas
+    segs = longue.build(11)
+    assert [s.kind for s in segs[:2]] == ["level", "level"] and segs[2].kind in longue.DRAW
+    assert segs[0].t0 == 0 and [round(s.dur, 1) for s in segs if s.kind == "level"][:4] == [7.6, 7.6, 7.6, 9.6]
+    chaps = longue.chapters(segs)
+    assert chaps[0] == (0.0, "Easy (Levels 1-9)") and all(b[0] - a[0] >= 10 for a, b in zip(chaps, chaps[1:]))
+    assert longue.build(10)[0].kind == "intro"

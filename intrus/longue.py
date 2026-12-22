@@ -69,6 +69,12 @@ def style_for(seed: int) -> dict:
     return {"bg": PATTERNS[seed % len(PATTERNS)], "hue": round((seed * 0.381966) % 1, 3), "grids": GRID_SETS[seed % 3]}
 
 
+# 22/12 point stats : 17 à 25 % des spectateurs partaient avant 12 s, alors que le 1er niveau n'arrivait qu'à 14 s.
+# À partir de la graine 11 (23/12) : niveau 1 à la 1re image, règles en bandeau, 3 niveaux courts, mini-jeu après le niveau 2.
+DEBUT_DIRECT = 11
+SEARCH_DEBUT = 5.0
+
+
 def set_theme(seed: int) -> dict:
     global TH, STYLE
     TH = themes_longue.for_seed(seed)
@@ -601,7 +607,8 @@ def build(seed: int = 1, levels: int | None = None, salt: int = 0, seen: set | N
     rest = [m for m in minis if m != "shell"] * 2
     rng.shuffle(rest)
     seq = rest[:1] + ["shell"] + rest[1:5] + ["shell"] + rest[5:9] + ["shell"] + rest[9:]
-    segs = [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub=f"LEVELS 1-{levels // 4}"))]
+    direct = seed >= DEBUT_DIRECT
+    segs = [] if direct else [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub=f"LEVELS 1-{levels // 4}"))]
     recent: list = []
     used: dict = {}
     kcount = {}
@@ -616,8 +623,12 @@ def build(seed: int = 1, levels: int | None = None, salt: int = 0, seen: set | N
         for e in (lv.data["normal"], lv.data["odd"]):
             used[e] = used.get(e, 0) + 1
         recent = (recent + [lv.data["normal"], lv.data["odd"]])[-14:]
+        if direct and n <= 3:
+            lv.data["search"] = SEARCH_DEBUT; lv.dur = SEARCH_DEBUT + REVEAL
+        if direct and n <= 2:
+            lv.data["bandeau"] = n
         segs.append(lv)
-        if n % 4 == 0 and n < levels and seq:
+        if n % 4 == (2 if direct else 0) and n < levels and seq:
             kind = seq.pop(0)
             k = kcount.get(kind, 0); kcount[kind] = k + 1
             segs.append(make_mini(kind, k, rng))
@@ -631,6 +642,9 @@ def build(seed: int = 1, levels: int | None = None, salt: int = 0, seen: set | N
 
 def chapters(segs) -> list[tuple[float, str]]:
     out = [(0.0, "Intro")]
+    if segs[0].kind == "level":  # début direct : les niveaux faciles commencent à 0:00
+        last = max(s.data["n"] for s in segs if s.kind == "level" and s.data["diff"] == "EASY")
+        out = [(0.0, f"Easy (Levels 1-{last})")]
     for s in segs:
         if s.kind == "chapter":
             out.append((s.t0, f"{s.data['name'].title()} ({s.data['sub'].title()})"))
@@ -670,8 +684,8 @@ def grid_surface(seg: Seg):
 
 def draw_level(ctx, seg: Seg, tl: float, total: int):
     d = seg.data
-    search = SEARCH[d["diff"]]
-    dx = (1 - ease(tl / SLIDE)) * W if tl < SLIDE else 0
+    search = d.get("search", SEARCH[d["diff"]])
+    dx = (1 - ease(tl / SLIDE)) * W if tl < SLIDE and seg.t0 > 0 else 0  # la toute 1re image montre déjà la grille
     panel(ctx, dx)
     ctx.save(); ctx.translate(dx, 0); ctx.set_source_surface(grid_surface(seg), 0, 0); ctx.paint(); ctx.restore()
     rev = tl - search
@@ -774,6 +788,15 @@ def relaunch_pop(ctx, tl, msg, col=(0.2, 0.75, 0.35)):
         return
     a = ease(tl * 4) * (1 - ease((tl - 3.6) * 3))
     pill(ctx, msg, W / 2, 1040 + (1 - a) * 120, col, 40)
+
+
+def bandeau_regles(ctx, k, total, tl):
+    """Règles en une ligne sous la grille pendant les niveaux 1 et 2 (à la place de l'intro)."""
+    parts = [[("ONE EMOJI IS DIFFERENT.  ", (1, 1, 1)), ("FIND IT BEFORE THE TIMER ENDS!", YEL)],
+             [("1 FIND = 1 POINT.  ", (1, 1, 1)), (f"CAN YOU REACH LEVEL {total}?", YEL)]][k - 1]
+    a = 1.0 if k == 1 else ease(tl * 4)
+    rrect(ctx, W / 2 - 560, 1017, 1120, 56, 28); ctx.set_source_rgba(0.12, 0.1, 0.2, 0.88 * a); ctx.fill()
+    rich(ctx, parts, W / 2, 1046, 36, outline=6, alpha=a)
 
 
 def progress_bar(ctx, n, total):
@@ -1075,6 +1098,8 @@ def draw_frame(ctx, segs, t, total):
             DRAW[seg.kind](ctx, seg, tl)
     if seg.kind == "level":
         progress_bar(ctx, seg.data["n"], total)
+        if seg.data.get("bandeau"):
+            bandeau_regles(ctx, seg.data["bandeau"], total, tl)
     # rappels « SUBSCRIBE » : au 2e niveau et vers la moitié ; relances (14/12) au 1er quart et aux 2/3
     for s in segs:
         if s.kind == "level" and s.data["n"] in (3, total // 2 + 1):
@@ -1229,7 +1254,7 @@ def build_audio(segs, path: Path, seed: int, t_from=0.0, t_to=None):
     for s in segs:
         add(whoosh(), s.t0)
         if s.kind == "level":
-            search = SEARCH[s.data["diff"]]
+            search = s.data.get("search", SEARCH[s.data["diff"]])
             for k in range(int(search)):
                 add(tick(2300 if search - k <= 3 else 1800), s.t0 + k)
             add(ding(), s.t0 + search)
