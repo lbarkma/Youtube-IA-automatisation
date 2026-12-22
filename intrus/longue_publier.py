@@ -19,7 +19,7 @@ import time
 import sys
 from pathlib import Path
 
-from intrus import longue, themes_longue
+from intrus import doublons, longue, themes_longue
 from intrus.quotidien import CHANNEL_ID, summary
 
 HISTORY = Path(__file__).with_name("historique_longues.json")
@@ -66,6 +66,38 @@ def fmt(t: float) -> str:
     return f"{t // 60}:{t % 60:02d}"
 
 
+# 22/12 : une description différente d'une longue à l'autre (les 9 premières avaient toutes le texte n° 0)
+DESCS = [
+    "Can you find the odd one out? {icon} In every grid, ONE emoji is different. Spot it before the timer runs out!\n"
+    "{n} {theme} levels from Easy to Impossible, with mini-games in between: shell game, memory, "
+    "correct shadow, find the pair, spot 3 differences, guess the zoomed emoji and count the emojis.\n\n"
+    "Count your points and tell us your score out of {n} in the comments! 👇\n\n{chaps}\n\n"
+    "Subscribe to Odd Hunt for a new puzzle every day.\n\n#findtheoddoneout #emojiquiz #oddoneout #quiz #puzzle",
+    "{icon} One of these is not like the others... This time the hidden objects are {names} and more.\n"
+    "Every picture gets smaller, every difference gets harder to see. Pause if you must, but the clock keeps going!\n\n"
+    "{chaps}\n\nWhich level beat you? Write it below 👇\n\n#oddoneout #emojichallenge #findthedifference #braintest",
+    "Sharp eyes only {icon} {n} rounds with {names}.\n\n"
+    "How to play: scan the grid, point at the one that does not match, then check your answer. One point per find. "
+    "Between rounds you get a short bonus game to rest your eyes.\n\n{chaps}\n\n"
+    "Play it with your family and compare your totals!\n\n#findtheoddoneout #familyquiz #eyetest #emojiquiz",
+    "Is your brain faster than the timer? {icon} We hid {n} intruders among {names}.\n"
+    "The first ones are a warm-up. The last ones are a tiny tilt, a slightly wrong colour or a flipped picture.\n\n"
+    "{chaps}\n\nMore than 25 correct answers? You are officially an eagle 🦅 Tell us in the comments.\n\n"
+    "#puzzle #oddoneout #visualpuzzle #concentration",
+    "Welcome to the {theme} round of Odd Hunt {icon} On screen today: {names}.\n\n"
+    "✔ {n} grids to search\n✔ 4 difficulty steps\n✔ bonus games: cups, memory, shadows, pairs and counting\n\n"
+    "{chaps}\n\nNew video tomorrow, with a completely different theme.\n\n#oddhunt #findtheoddoneout #quiztime #spotthedifference",
+    "Look closely at {names}: in each grid, exactly one is wrong {icon}\n\n"
+    "Train your attention for ten minutes. Kids usually win the first half, but almost nobody clears the final part "
+    "without a mistake. Will you?\n\n{chaps}\n\nShare this with someone who says they notice everything 👀\n\n"
+    "#eyetest #emojipuzzle #oddoneout #attention",
+    "Ten minutes, {n} questions, zero second chances {icon}\n"
+    "Find what does not belong among {names}. Keep track of your points on your fingers or on paper, and be honest!\n\n"
+    "{chaps}\n\nWhich theme should come back next? Tell us in the comments.\n\n"
+    "#findtheoddoneout #braingames #quiz #puzzlevideo",
+]
+
+
 def used_names(hist: dict | None, seed: int) -> set[str]:
     """Objets déjà cités dans le titre d'une longue précédente (21/12 : « Deer » du 16/12 repris le 21/12)."""
     out = set()
@@ -91,21 +123,23 @@ def metadata(seed: int, segs, hist: dict | None = None) -> tuple[str, str]:
             if w not in stars:
                 stars.append(w)
     used = used_names(hist, seed)
-    fresh = [w for w in stars if w not in used][:12]
-    pick = random.Random(seed).sample(fresh, min(3, len(fresh)))
-    if len(pick) < 3:
-        pick += [w for w in stars if w not in pick][:3 - len(pick)]
-    title = f"Find the ODD One Out - {name} Edition {icon} {', '.join(pick)} & More | {n} Levels"
-    if len(title) > 100:
-        title = f"Find the ODD One Out - {name} Edition {icon} | {n} Levels | Easy to Impossible"
+    fresh = [w for w in stars if w not in used]
+    if seed < longue.NEUF:
+        fresh = fresh[:12]
+    rng = random.Random(seed)
+    title = ""
+    for k in (3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1):  # jamais d'objet déjà cité ; 2 ou 1 objets si le titre dépasse 100 caractères
+        pick = rng.sample(fresh, min(k, len(fresh)))
+        t = f"Find the ODD One Out - {name} Edition {icon} {', '.join(pick)} & More | {n} Levels"
+        if pick and len(t) <= 100:
+            title = t
+            break
+    if not title:
+        title = f"Find the ODD One Out - {name} Edition {icon} #{themes_longue.round_of(seed)} | {n} Levels | Easy to Impossible"
     chaps = "\n".join(f"{fmt(t)} {c}" for t, c in longue.chapters(segs))
-    desc = (f"Can you find the odd one out? {icon} In every grid, ONE emoji is different. Spot it before the timer runs out!\n"
-            f"{n} {themes_longue.for_seed(seed)['name'].lower()} levels from Easy to Impossible, with mini-games in between: shell game, memory, "
-            "correct shadow, find the pair, spot 3 differences, guess the zoomed emoji and count the emojis.\n\n"
-            f"Count your points and tell us your score out of {n} in the comments! 👇\n\n"
-            f"{chaps}\n\n"
-            "Subscribe to Odd Hunt for a new puzzle every day.\n\n"
-            "#findtheoddoneout #emojiquiz #oddoneout #quiz #puzzle")
+    names = ", ".join(w.lower() for w in stars[:8])
+    desc = DESCS[0 if seed < longue.NEUF else 1 + seed % (len(DESCS) - 1)].format(
+        icon=icon, n=n, theme=name.lower(), names=names, chaps=chaps)
     return title[:100], desc
 
 
@@ -199,13 +233,14 @@ def main() -> int:
         for v in hist["videos"]:
             if v["seed"] < 3 or (a.seed >= 3 and v["seed"] != a.seed):
                 continue  # Winter et Christmas ont déjà l'ancien titre qui marche
-            segs = longue.build(v["seed"])
+            f = next((f for f in doublons.charger() if f["seed"] == v["seed"]), {})
+            segs = longue.build(v["seed"], salt=f.get("salt", 0))
             title, desc = metadata(v["seed"], segs, hist)
             it = yt.videos().list(part="snippet", id=v["video_id"]).execute()["items"][0]
             sn = it["snippet"]
             sn.update(title=title, description=desc)
             yt.videos().update(part="snippet", body={"id": v["video_id"], "snippet": sn}).execute()
-            png = longue.thumbnail(a.out / f"miniature_{v['seed']}.png", v["seed"])
+            png = longue.thumbnail(a.out / f"miniature_{v['seed']}.png", v["seed"], salt=f.get("salt_mini", 0))
             jpg = png.with_suffix(".jpg")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
             yt.thumbnails().set(videoId=v["video_id"], media_body=MediaFileUpload(str(jpg), mimetype="image/jpeg")).execute()
@@ -225,16 +260,26 @@ def main() -> int:
         summary(f"Longue graine {a.seed} déjà publiée : rien à faire.")
         return 0
     TAGS.append(f"{themes_longue.for_seed(a.seed)['name'].lower()} quiz")
-    segs = longue.build(a.seed)
+    png, salt_mini = doublons.miniature(a.out / f"miniature_{a.seed}.png", a.seed)
+    # 22/12 : contrôle anti-doublon AVANT le rendu ; on retire au sort jusqu'à 25 fois, sinon on ne publie pas
+    for salt in range(25):
+        segs = longue.build(a.seed, salt=salt)
+        title, desc = metadata(a.seed, segs, hist)
+        fiche = doublons.fiche(a.seed, segs, title, desc, png, salt, salt_mini)
+        probs = doublons.problemes(fiche)
+        if not probs:
+            break
+    if probs:
+        summary("⛔ Doublon : longue NON publiée.\n\n- " + "\n- ".join(probs))
+        return 1
+    summary("✅ Anti-doublon : " + doublons.resume(fiche))
     total = segs[-1].t0 + segs[-1].dur
     video = a.out / f"longue_{a.seed}.mp4"
     longue.produce(segs, video, a.seed)
-    png = longue.thumbnail(a.out / f"miniature_{a.seed}.png", a.seed)
     thumb = png.with_suffix(".jpg")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(thumb)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/25,scale=320:-1,tile=8x6",
                     "-frames:v", "1", str(a.out / f"planche_{a.seed}.jpg")], check=False)
-    title, desc = metadata(a.seed, segs, hist)
     summary(f"## Longue Odd Hunt (graine {a.seed}) : {fmt(total)}\n\nTitre : {title}\n\n```\n{desc}\n```")
     probs = check(video, total)
     if probs:
@@ -258,6 +303,7 @@ def main() -> int:
                            "publish_at": a.publish_at, "duration": round(total),
                            "day": paris_now().date().isoformat(), "edition": edition(a.seed)[0]})
     HISTORY.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n")
+    doublons.enregistrer(fiche)
     return 0
 
 
