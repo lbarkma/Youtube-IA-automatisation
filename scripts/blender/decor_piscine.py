@@ -1,7 +1,7 @@
 """Piscine de la fac façon TOI (22/12), pour les Shorts ET les longues : vue EN COUPE, on voit sous l'eau et le bord en même temps.
 
     import decor_piscine as PI
-    P = PI.piscine(sc, fps, duree)     # P['fond'] : assis au fond du bassin ; P['fond_d'] à côté ; P['bord_g'], P['bord'], P['bord_d'] : debout sur la plage
+    P = PI.piscine(sc, fps, duree)     # P['fond'] : assis (mode 'sit') sur un transat au fond du bassin ; P['fond_d'] à côté ; P['bord_g'], P['bord'], P['bord_d'] : debout sur la plage
     PI.lumiere(sc)
     PI.bulles(sc, fps, duree, (x, y, z), nom)   # colonne de bulles qui monte de la bouche
 
@@ -22,7 +22,7 @@ from decor_hall_gare import _font, image
 from decor_maison_campagne import boite, cylindre, tuyau, uni
 from decor_salon_noel import boule
 
-TMP = '/tmp/decor_piscine'; ENCRE = '#2b2470'; R90 = math.pi / 2; FOND, LARGE = 1.95, 1.9
+TMP = '/tmp/decor_piscine'; ENCRE = '#2b2470'; R90 = math.pi / 2; FOND, LARGE = 2.25, 1.9
 
 
 def _verre(nom, haut, bas, a_haut, a_bas, z0, z1):
@@ -54,7 +54,7 @@ def _caustiques():
 def _carreaux(fps, duree):
     """Carrelage du bassin : joints clairs, turquoise, reflets de lumière qui bougent."""
     m = bpy.data.materials.new('carreaux_eau'); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N['Principled BSDF']; b.inputs['Roughness'].default_value = .5
-    geo = N.new('ShaderNodeNewGeometry'); tc = N.new('ShaderNodeTexCoord'); br = N.new('ShaderNodeTexBrick'); br.offset = 0; br.inputs['Color1'].default_value = (*NT.lin('#4fd0e8'), 1); br.inputs['Color2'].default_value = (*NT.lin('#3fc0e0'), 1); br.inputs['Mortar'].default_value = (*NT.lin('#c8f6ff'), 1); br.inputs['Scale'].default_value = 1; br.inputs['Mortar Size'].default_value = .012; br.inputs['Brick Width'].default_value = br.inputs['Row Height'].default_value = .22
+    geo = N.new('ShaderNodeNewGeometry'); tc = N.new('ShaderNodeTexCoord'); br = N.new('ShaderNodeTexBrick'); br.offset = 0; br.inputs['Color1'].default_value = (*NT.lin('#35bfe4'), 1); br.inputs['Color2'].default_value = (*NT.lin('#28acdc'), 1); br.inputs['Mortar'].default_value = (*NT.lin('#c8f6ff'), 1); br.inputs['Scale'].default_value = 1; br.inputs['Mortar Size'].default_value = .012; br.inputs['Brick Width'].default_value = br.inputs['Row Height'].default_value = .22
     im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(_caustiques(), check_existing=True); im.projection = 'BOX'; im.projection_blend = .2; mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.62, .62, .62); L.new(geo.outputs['Position'], mp.inputs[0]); L.new(mp.outputs[0], im.inputs[0])
     for f, v in ((1, (0, 0, 0)), (int(duree * fps) + 1, (.05 * duree, .035 * duree, .02 * duree))): mp.inputs['Location'].default_value = v; mp.inputs['Location'].keyframe_insert('default_value', frame=f)
     for layer in nt.animation_data.action.layers:
@@ -98,7 +98,7 @@ def _panneau(L, nom, fond, encre='#ffffff', w=1200, h=300, taille=150):
     im.save(p); return p
 
 
-def piscine(sc, fps=24, duree=10):
+def piscine(sc, fps=24, duree=10, transats=((-.05, .84),)):
     X, Y1, H = 4.6, 6.4, 4.4; eau = _carreaux(fps, duree); bl, inox, fo = uni('#fff8ea', .4), uni('#d8dfe8', .18, .9), uni('#2b3a6a', .4, .3); dal = MP.matiere('dalles', '#ffe2b0', .55, varie=.08); mur = MP.matiere('crepi', '#ffd9a0', .8, varie=.08); bleu = uni('#1f7fc8', .4)
     # bassin (coupe) : fond, mur du fond, côtés ; margelle ; ligne noire du couloir au sol, échelle
     boite('b_fond', (-X, 0, -FOND - .1), (X, LARGE, -FOND), eau, 0); boite('b_mur', (-X, LARGE, -FOND), (X, LARGE + .1, -.02), eau, 0); [boite('b_cote', (s * X - .05, 0, -FOND), (s * X + .05, LARGE, 0), eau, 0) for s in (-1, 1)]
@@ -111,8 +111,12 @@ def piscine(sc, fps=24, duree=10):
     [boule('c_cail', (g.uniform(-3, 3), .02, -FOND - g.uniform(.5, 1.6)), g.uniform(.05, .13), uni(('#d8b48a', '#8a5030', '#c89060')[i % 3], .8), (1.3, .3, .9), 14) for i in range(34)]
     # objets coulés au fond : anneaux de plongée, lunettes, pièce
     for i, (x, y, c) in enumerate(((-1.15, 1.2, '#ff5a4a'), (-.95, 1.42, '#ffd23a'), (1.2, 1.35, '#ff8ac0'))): tuyau(f'anneau{i}', [(x + .1 * math.cos(a), y + .1 * math.sin(a), -FOND + .03) for a in np.linspace(0, 6.3, 28)], .022, uni(c, .4))
+    for x, y in transats:   # transats posés au fond du bassin : on s'y assoit comme à la plage (assise à 0,33 m)
+        z = -FOND; toile = [uni('#ff6a4a', .6), uni('#fff6e4', .6)]
+        for k in range(5): boite('tr_a', (x - .25 + .1 * k, y - .02, z + .30), (x - .15 + .1 * k, y + .42, z + .335), toile[k % 2], .008); d = boite('tr_d', (-.05, 0, 0), (.05, .03, .86), toile[k % 2], .008); d.location = (x - .20 + .1 * k, y + .40, z + .30); d.rotation_euler.x = -.42
+        for sd in (-1, 1): boite('tr_p', (x + sd * .27 - .02, y - .02, z + .29), (x + sd * .27 + .02, y + .44, z + .34), bl, .01); [boite('tr_p', (x + sd * .27 - .02, q, z), (x + sd * .27 + .02, q + .04, z + .30), bl, .008) for q in (y, y + .38)]; d = boite('tr_m', (-.02, 0, 0), (.02, .04, .92), bl, .008); d.location = (x + sd * .27, y + .40, z + .29); d.rotation_euler.x = -.42
     # eau : voile de la vitre, voile près du mur (profondeur), surface vue par la tranche, rayons de lumière
-    v = _verre('eau_v', '#7fe6f6', '#1a7ac8', .16, .42, -FOND, 0); _plan('eau_vitre', [(-X, 0, -FOND), (X, 0, -FOND), (X, 0, 0), (-X, 0, 0)], v); v2 = _verre('eau_v2', '#8feaf8', '#2288d0', .10, .34, -FOND, 0); _plan('eau_fond', [(-X, LARGE - .16, -FOND), (X, LARGE - .16, -FOND), (X, LARGE - .16, -.02), (-X, LARGE - .16, -.02)], v2)
+    v = _verre('eau_v', '#6fe0f6', '#1468c0', .10, .26, -FOND, 0); _plan('eau_vitre', [(-X, 0, -FOND), (X, 0, -FOND), (X, 0, 0), (-X, 0, 0)], v); v2 = _verre('eau_v2', '#7fe4f8', '#1a78cc', .10, .44, -FOND, 0); _plan('eau_fond', [(-X, LARGE - .16, -FOND), (X, LARGE - .16, -FOND), (X, LARGE - .16, -.02), (-X, LARGE - .16, -.02)], v2)
     s = bpy.data.materials.new('surface'); s.use_nodes = True; b = s.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*NT.lin('#5fdcf0'), 1); b.inputs['Roughness'].default_value = .06; b.inputs['Alpha'].default_value = .62; b.inputs['Emission Color'].default_value = (*NT.lin('#8ff0ff'), 1); b.inputs['Emission Strength'].default_value = .22
     nx, ny = 150, 26; xs, ys = np.linspace(-X, X, nx), np.linspace(0, LARGE - .1, ny); me = bpy.data.meshes.new('surf'); me.from_pydata([(x, y, 0) for y in ys for x in xs], [], [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]); me.materials.append(s); [setattr(p, 'use_smooth', True) for p in me.polygons]; so = NT.lier(bpy.data.objects.new('surface', me)); so.visible_shadow = False
     for k, (h, ec, vi) in enumerate(((.030, .95, .035), (.016, .42, -.055))):   # deux vagues qui se croisent
@@ -144,7 +148,7 @@ def piscine(sc, fps=24, duree=10):
     for i, (x, y) in enumerate(((-1.7, 2.6), (.0, 3.6), (1.7, 2.6), (0, 1.0))): tuyau('su_f', [(x, y, H), (x, y, 3.75)], .009, fo); cylindre('su', (x, y, 3.52), .24, .08, .24, uni('#ff7a4a', .4), 28, .01); boule('su_a', (x, y, 3.53), .10, uni('#fff0c0', .3, 0, 5), seg=18)
     # lumières : plage chaude, bassin froid éclairé d'en haut et de face
     _l = FAC._lampe; _l('pi_haut', 170, 3.6, (1, .93, .80), (0, 3.0, 4.2)); _l('pi_dev', 95, 2.6, (1, .95, .88), (-.8, -1.9, 2.9), (52, 0, -10)); _l('pi_baie', 60, 3, (.82, .92, 1), (-2.4, Y1 - .4, 2.8), (-78, 0, 0)); _l('pi_eau', 90, 2.4, (.72, .96, 1), (0, .95, -.05)); _l('pi_eau_d', 62, 2.4, (.82, .97, 1), (.2, -2.2, -.6), (84, 0, 0))
-    return {'fond': (-.05, .82, -FOND - .12), 'fond_g': (-.52, .80, -FOND - .12), 'fond_d': (.52, .86, -FOND - .12), 'bord_g': (-.62, LARGE + .62, .15), 'bord': (0, LARGE + .75, .15), 'bord_d': (.62, LARGE + .62, .15)}
+    return {'fond': (-.05, .80, -FOND), 'fond_g': (-.46, .80, -FOND), 'fond_d': (.46, .88, -FOND), 'bord_g': (-.62, LARGE + .62, .15), 'bord': (0, LARGE + .75, .15), 'bord_d': (.62, LARGE + .62, .15)}
 
 
 def lumiere(sc): FAC.lumiere(sc)
