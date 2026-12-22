@@ -1,0 +1,148 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si chaque RÉSOLUTION du Nouvel An devenait OBLIGATOIRE ? 🎆",
+ "concept_source": "pouvoir du soir du 31 + compte à rebours (Short du 31/12)",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a5a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#ff8a3a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#5a3a1a"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#4a6ab8",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#8a8a96"
+   }
+  }
+ },
+ "voices": {
+  "mere": "FA",
+  "lea": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "lea": "stove",
+    "mere": "chair",
+    "prof": "door_k",
+    "theo": "chair"
+   },
+   "lines": [
+    {
+     "who": "theo",
+     "text": "[shouting] Au secours, mon gâteau s'envole !",
+     "show": "le gâteau lui échappe des mains"
+    },
+    {
+     "who": "narr",
+     "text": "Et si chaque RÉSOLUTION du Nouvel An devenait OBLIGATOIRE ?"
+    },
+    {
+     "who": "narr",
+     "text": "Théo avait dit : plus jamais de sucre.",
+     "show": "étiquette PLUS DE SUCRE"
+    },
+    {
+     "who": "theo",
+     "text": "[crying] Mais c'était pour rire !"
+    },
+    {
+     "who": "narr",
+     "text": "Ton prof : ne plus jamais crier.",
+     "show": "étiquette NE PLUS CRIER"
+    },
+    {
+     "who": "prof",
+     "text": "[whispers] Rendez-moi… vos copies…",
+     "show": "il chuchote, tout rouge"
+    },
+    {
+     "who": "narr",
+     "text": "Maman : du sport tous les jours.",
+     "show": "étiquette DU SPORT"
+    },
+    {
+     "who": "mere",
+     "text": "[breathless] Je peux plus m'arrêter de courir !",
+     "show": "elle court autour de la table"
+    },
+    {
+     "who": "narr",
+     "text": "Léa, ta crush : toujours dire la vérité.",
+     "show": "étiquette LA VÉRITÉ"
+    },
+    {
+     "who": "lea",
+     "text": "[shocked] Je t'aime depuis deux ans ! Oh non…"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi ? Ne plus jamais dire non.",
+     "show": "étiquette NE PLUS DIRE NON"
+    },
+    {
+     "who": "theo",
+     "text": "[playfully] Tu me donnes ta console ?"
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Oui… Mais arrêtez !"
+    },
+    {
+     "who": "mere",
+     "text": "[exhausted] Mon grand… aide-moi…",
+     "show": "elle court toujours, épuisée"
+    },
+    {
+     "who": "narr",
+     "text": "À minuit, tu peux en effacer une seule.",
+     "show": "compte à rebours 10, 9, 8…"
+    },
+    {
+     "who": "narr",
+     "text": "A : celle de Maman. B : la tienne."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, ta résolution, c'est quoi ?"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}
