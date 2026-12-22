@@ -109,6 +109,9 @@ def fenetre_rue(x, y, z, cote, volet, allumee, fleurs, graine, vitre_on, vitre_o
 
 
 _TOITS = {}
+_VITRES_BASSES = []   # (côté, y) des fenêtres du rez-de-chaussée : pas de plaque ni de poignée sur une vitre
+_PORTES = []          # (côté, y) des portes : pas de poignée en travers
+TENUES = {(-1, 4.8), (-1, -8.4), (-1, 10.8), (-1, 0.0), (1, 8.4), (1, 3.6), (1, -6.0)}   # poignées où un perso s'accroche
 
 
 def _toit(nom, x, y0, y1, cote, h, enduit):
@@ -183,7 +186,7 @@ def maison(tmp, ph, nom, y0, y1, cote, h, coul, volet, rdc='porte', seed=0, ombr
                         mat('sangle', '#e8402a', 0.6))
     # rez-de-chaussée
     if rdc == 'porte':
-        y = y0 + w * rnd.uniform(0.25, 0.4)
+        y = y0 + w * rnd.uniform(0.25, 0.4); _PORTES.append((cote, y))
         # porte en saillie de 2,5 cm sur le soubassement : face avant du socle = x - 0,06 → deux faces confondues = plaque NOIRE
         box(f'{nom}_porte', (0.1, 1.1, 2.2), (x - cote * 0.035, y, 1.1), MP.matiere('planches', teinte=volet, echelle=0.5))
         box(f'{nom}_imposte', (0.1, 1.1, 0.4), (x - cote * 0.035, y, 2.45), vitre_on)
@@ -204,11 +207,20 @@ def maison(tmp, ph, nom, y0, y1, cote, h, coul, volet, rdc='porte', seed=0, ombr
             if rnd.random() < 0.6 and y0 + 0.4 < yy < y1 - 0.4 and abs(yy - y) > 1.2:
                 NT.buisson(f'{nom}_massif{k}', (x - cote * 0.45, yy, 0.16), r=rnd.uniform(0.32, 0.45), graine=abs(seed) + k,
                            fleurs=rnd.choice([None, ['#f58ab0', '#ffd0dc', '#e8608c'], ['#b9a0f0', '#d8c8ff', '#9478e0'], ['#f0412c', '#ff6a3c', '#d42a30']]), part=0.3)
+        prec = -1e9
         for k in range(2):
             yy = y + 1.65 + k * 2.0   # volets ouverts compris : 1,9 m par fenêtre
             if yy < y1 - 1.0:
+                allumee = rnd.random() < 0.6
+                for c, yp in TENUES:   # une poignée où un perso s'accroche reste sur le mur nu : la fenêtre se décale (la 47 était DERRIÈRE un volet)
+                    if c == cote and abs(yy - yp) < 1.25 and yp + 1.25 < y1 - 0.95:
+                        yy = yp + 1.25
+                if yy - prec < 1.95:
+                    continue
+                prec = yy
                 # même fenêtre que les étages (jambages, volets, rideaux) : jamais un aplat de couleur au rez-de-chaussée
-                fenetre_rue(x, yy, 1.75, cote, volet, rnd.random() < 0.6, False, abs(seed) * 13 + k, vitre_on, vitre_off,
+                _VITRES_BASSES.append((cote, yy))
+                fenetre_rue(x, yy, 1.75, cote, volet, allumee, False, abs(seed) * 13 + k, vitre_on, vitre_off,
                             mat('sangle', '#e8402a', 0.6), dl=0.4, dh=0.6)
     return enduit
 
@@ -288,6 +300,8 @@ def rue(sc, ph, tmp):
                 if yy < GARNIER[1] + 1.4:
                     continue
                 yy += 0.5
+            if (cote, round(yy, 2)) not in TENUES and any(c == cote and abs(yy - v) < 0.6 for c, v in _VITRES_BASSES + _PORTES):
+                continue
             if num > 0 and abs(yy - BOULANGERIE[1]) > 0.1:
                 poignee(tmp, num, cote * (XF - 0.04), yy, cote)
     # mobilier : lampadaires (chauds), bancs ATTACHÉS, poubelles sanglées, bouche d'incendie, plantes, vélos cadenassés
@@ -663,7 +677,7 @@ def cuisine(sc, ph, tmp):
     for dz in (0.5, 1.4):
         box(f'cui_frigo_sangle{dz}', (0.84, 0.79, 0.08), (ox - 2.55, oy + 2.55, dz), mat('sangle', '#e8402a', 0.6))
     for k, c in enumerate(['#f2c12e', '#e8506a', '#4aa0e0']):
-        box(f'cui_magnet{k}', (0.02, 0.12, 0.12), (ox - 2.14, oy + 2.4 + k * 0.15, 1.3 + 0.1 * (k % 2)), mat(f'magnet{k}', c, 0.5))
+        box(f'cui_magnet{k}', (0.02, 0.12, 0.12), (ox - 2.14, oy + 2.4 + k * 0.15, 1.08 + 0.1 * (k % 2)), mat(f'magnet{k}', c, 0.5))
     # table au milieu (assiettes VISSÉES : petites vis), chaises
     bt = MP.matiere('planches', teinte='#c98a50', echelle=0.4, rot=(0, 0, 90))
     box('cui_table', (1.6, 0.95, 0.06), (ox, oy - 0.3, 0.76), bt, bevel=0.02)

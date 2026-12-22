@@ -103,18 +103,26 @@ def carte(n, pos=(0, -200, 0), fixe=None, bas=False, ombre=0.75):
 # ===================================================================================== scène 0 : la rue, 23 h 59 → minuit
 G, Dr = 90.0, -90.0          # cartes fixes face à la rue : façade gauche (regarde +x) / façade droite (regarde -x)
 hc = carte('hero_court', (-1.4, -8.5, 0))
+def tient_47(cam):
+    """Pieds du héros debout pour que sa main tendue soit SUR la poignée 47, vue par une caméra en `cam` (la carte la regarde)."""
+    p = Vector((-3.9, -0.5, 0))
+    for _ in range(30):
+        yaw = math.degrees(math.atan2(cam[0] - p.x, p.y - cam[1])); p = Vector(accroche(*MAIN_TENDUE, (P47[0] + 0.14, P47[1] + 0.1, P47[2]), yaw))
+    return tuple(p)
 poser(hc, [(0, (-1.4, -8.5, 0)), (T[1], (-1.4, -8.5, 0)), (E[4], (-3.75, -0.85, 0))], 'LINEAR')
+poser(hc, [(T[5], tient_47((-2.3, 0.8, 1.45))), (T[7], tient_47((-1.2, 0.9, 0.5)))])   # caméras du côté +y de la poignée : de l'autre côté, le corps serait dans le mur
+print('hero 47', tient_47((-2.3, 0.8, 1.45)), tient_47((-1.2, 0.9, 0.5)))
 lc = carte('lila_court', (-0.6, -4.0, 0))
 poser(lc, [(0, (-0.6, -4.0, 0)), (T[1], (-0.6, -4.0, 0)), (E[2] + 0.3, (-1.2, 1.2, 0)), (T[3] + 1.6, (-1.2, 1.2, 0)), (MINUIT, (-2.4, -0.2, 0))], 'LINEAR')
 DECOLLE = T[7] + 1.25          # « Tu attrapes sa cheville » : le héros se retourne, accroché
-DECOL = Vector((0.15, 0, 0))   # cartes à ≥ 0,15 m de la façade : à 0,05 m, vitres et encadrements les coupaient
-HP0 = tuple(Vector(accroche(*MAIN_HAUTE, P47, G, True)) + DECOL)
+DECOL = Vector((0.15, 0, 0))   # cartes à ≥ 0,15 m de la façade : à 0,05 m, vitres et encadrements les coupaient (volets ouverts : 30 cm, donc jamais de volet à côté d'une poignée TENUE)
+HP0 = tuple(Vector(accroche(*MAIN_HAUTE, P47, G, True)) + DECOL + Vector((0, 0.15, 0.05)))   # la carte est devant la barre : décalée pour que la main tombe dessus vue des caméras
 hp = carte('hero_pend', HP0, fixe=G, bas=True)
 poser(hp, [(0, HP0)])
 CHEVILLE = Vector(HP0) + point_dessin(*MAIN_TENDUE, G, True)
 lv = carte('lila_vole', (-3.0, -0.5, 0), fixe=G, ombre=0)
 LV_FIN = (CHEVILLE.x - 0.06, CHEVILLE.y - 0.06, CHEVILLE.z - 0.12)   # Lila DERRIÈRE la main (sinon ses jambes cachent la main qui la tient)
-poser(lv, [(T[7], (-2.5, -0.6, 0.0))], 'LINEAR'); poser(lv, [(DECOLLE, LV_FIN)])
+poser(lv, [(T[7], (-3.3, -1.5, 0.0))], 'LINEAR'); poser(lv, [(DECOLLE, LV_FIN)])
 gar = carte('garnier', (R.GARNIER[0] + 0.35, R.GARNIER[1], -0.05), fixe=Dr, ombre=0)
 visible(hc, [(OUV, DECOLLE)]); visible(lc, [(OUV, T[7])]); visible(hp, [(DECOLLE, FIN0)]); visible(lv, [(T[7], FIN0)])
 visible(gar, [(0, FIN0)])
@@ -235,7 +243,7 @@ for k in range(26):
 CH = sprite('vedette_chaussette', f'{SPR}/chaussette0.png', 0.45); tombe(CH, 0.6, -6.3, T[13] - 4.0, vitesse=11, tour=2.5)
 BA = [DG.sphere(f'vedette_ballon{k}', 0.24, (0, 0, 0), DG.mat(f'balv{k}', c, 0.25)) for k, c in enumerate(['#e8303a', '#3f8fd0', '#f2c12e'])]
 for k, b in enumerate(BA):
-    b.scale = (1, 1, 1.15); tombe(b, -0.6 + k * 0.6, -1.6 + k * 0.4, T[13] + 0.62 - 4.1 + k * 0.12, vitesse=11)
+    b.scale = (1, 1, 1.15); tombe(b, 0.3 + k * 0.6, -1.6 + k * 0.4, T[13] + 0.62 - 4.1 + k * 0.12, vitesse=11)
 CHATS = [sprite('vedette_chat0', f'{SPR}/chat0.png', 0.6), sprite('vedette_chat1', f'{SPR}/chat1.png', 0.6)]
 for k, c in enumerate(CHATS):
     tombe(c, 1.0 + k * 0.9, 3.0, T[13] + 1.24 - 4.1 + k * 0.1, vitesse=11)
@@ -263,6 +271,7 @@ for t, a in ((0, 0), (T[17] + 0.2, 0), (T[17] + 0.8, 1.9), (D, 1.9)):
     porte.rotation_euler.z = a; porte.keyframe_insert('rotation_euler', frame=F(t))
 for o in (papa, lcu, hcu):
     visible(o, [(T[17], D + 0.1)])
+visible(lcu, [(T[17], T[20]), (T[21], D + 0.1)])   # gros plan de Papa : seul le haut de ses cheveux dépassait en bas de l'image
 # pensée : Papa la nuit, tête en bas, marche sous le Filet avec sa lampe frontale
 pf = carte('papa', (0, -300, 0), fixe=0, bas=True, ombre=0) if False else None
 pfl = C.carte('papa_filet', f'{K}/papa', (0, -300, 0), face_camera=False, yaw_deg=0, ombre=0); pfl.rotation_euler = (0, math.pi, math.radians(10))
@@ -289,7 +298,7 @@ S(OUV, T[1], (0.3, 22, 9), (0.2, 24, 10.5), (0, 42, 30), (0, 42, 31), lens=40, f
 S(T[1], T[1] + 1.4, (0, 31.2, 30), (0, 31.6, 30), (0, 38.3, 30), lens=45, fstop=8)                             # 3 cadran plein cadre
 S(T[1] + 1.4, E[1] + 0.35, (1.6, -9.2, 0.55), (1.2, -5.5, 0.7), (-0.7, -2.6, 1.6), (-1.0, 0.5, 2.0), lens=24, fstop=4, focus=lc)   # 4 Lila court après son ballon
 # -- réplique 2 : « Mon ballon ! »
-S(T[2], E[2] + 0.3, (0.4, 3.6, 1.1), (0.35, 3.4, 1.15), (-1.0, 1.6, 2.2), lens=32, fstop=2.8, focus=lc)          # 5 contrechamp : elle tend le bras
+S(T[2], E[2] + 0.3, (1.0, 4.6, 0.9), (0.9, 4.4, 0.92), (-1.1, 1.5, 1.75), lens=26, fstop=4, focus=lc)          # 5 contrechamp : elle tend le bras
 # -- réplique 3 : « Toute la rue est accrochée aux poignées des murs. Sauf vous deux. »
 S(T[3], T[3] + 1.9, (0.3, -7.0, 1.6), (0.3, -4.0, 1.6), (2.2, 6.0, 1.5), (-2.2, 6.0, 1.5), lens=26, fstop=5.6)   # le long de la façade droite : voisins accrochés        # 6 les voisins accrochés, travelling
 S(T[3] + 1.9, E[3] + 0.35, (0.2, -5.6, 1.0), (0.2, -5.2, 1.0), (-2.0, 0.3, 1.2), lens=26, fstop=4, focus=hc)      # 7 « sauf vous deux » (miniature)
@@ -297,13 +306,13 @@ S(T[3] + 1.9, E[3] + 0.35, (0.2, -5.6, 1.0), (0.2, -5.2, 1.0), (-2.0, 0.3, 1.2),
 S(T[4], E[4] + 0.3, (2.4, -3.0, 1.45), (2.55, -2.8, 1.5), (4.6, -1.5, 1.6), lens=34, fstop=2.8, focus=gar)        # 8 Garnier à sa fenêtre
 # -- réplique 5 : « Trois. Deux. Un. » (3 coupes au rythme du décompte)
 S(T[5], T[5] + 0.75, (0, 33.4, 30.4), (0, 33.6, 30.4), (0, 38.3, 30.9), lens=50, fstop=8)                          # 9 aiguille
-S(T[5] + 0.75, T[5] + 1.5, (-2.3, 0.8, 1.45), (-2.35, 0.75, 1.45), (-3.9, -0.6, 1.35), lens=40, fstop=2.0, focus=hc)  # 10 toi, la main sur la 47
+S(T[5] + 0.75, T[5] + 1.5, (-2.3, 0.8, 1.45), (-2.35, 0.75, 1.45), (-4.0, -0.4, 1.35), lens=36, fstop=2.0, focus=hc)  # 10 toi, la main sur la 47
 S(T[5] + 1.5, MINUIT, (-0.6, 1.5, 0.6), (-0.65, 1.4, 0.6), (-2.4, -0.2, 1.1), lens=35, fstop=2.0, focus=lc)       # 11 Lila, contre-plongée
 # -- réplique 6 : l'arrosoir se vide vers le haut, dans sa figure
 S(MINUIT, T[6] + 1.6, (0.0, -4.8, 1.5), (0.0, -4.2, 1.7), (0.0, 6.0, 2.3), (0.0, 6.0, 3.0), lens=22, fstop=5.6)   # du côté où les cartes regardent   # 12 minuit : toute la rue bascule
 S(T[6] + 1.6, E[6] + 0.35, (2.2, -2.5, 1.6), (2.3, -2.4, 1.6), (4.7, -1.4, 1.62), lens=32, fstop=2.8, focus=gar)  # 13 l'eau dans la figure
 # -- réplique 7 : « Lila décolle. Tu attrapes sa cheville d'une main, la poignée 47 de l'autre. »
-S(T[7], DECOLLE, (-1.0, -2.6, 0.4), (-1.1, -2.4, 0.5), (-3.0, -0.6, 1.0), (-3.8, -0.7, 2.0), lens=24, fstop=4, focus=lv)   # 14 elle décolle
+S(T[7], DECOLLE, (-1.2, 0.9, 0.5), (-1.25, 0.8, 0.55), (-4.0, -0.7, 1.0), (-4.0, -0.75, 1.9), lens=24, fstop=4, focus=lv)   # 14 elle décolle
 S(DECOLLE, DECOLLE + 1.3, (-2.3, -1.0, 1.9), (-2.35, -0.9, 1.95), tuple(CHEVILLE), lens=38, fstop=2.0, focus=lv)   # 15 la cheville
 S(DECOLLE + 1.3, E[7] + 0.35, (-3.7, -0.9, 1.25), (-3.75, -0.82, 1.22), P47, lens=45, fstop=2.0, focus=hp)          # 16 la main sur la 47
 # -- réplique 8 : « Encore ! Encore ! »
@@ -350,7 +359,7 @@ S(FLASH[0], FLASH[1], (1.9, -5.4, ZF - 2.5), (1.8, -4.2, ZF - 2.4), (0.5, -3.0, 
 # -- réplique 19 : Lila « Papa, samedi j'ai huit ans. Tu m'emmènes sur le Filet ? »
 S(FLASH[1], E[19] + 0.3, (ox + 0.25, oy - 0.7, 1.1), (ox + 0.2, oy - 0.55, 1.1), (ox + 0.15, oy + 1.45, 1.1), lens=30, fstop=2.8, focus=lcu)   # 37 elle tire sa manche
 # -- réplique 20 : Papa « Samedi, à minuit. Promis. »
-S(T[20], E[20] + 0.3, (ox + 0.7, oy + 0.2, 1.55), (ox + 0.68, oy + 0.25, 1.55), (ox - 0.15, oy + 1.55, 1.5), lens=42, fstop=2.0, focus=papa)   # 38
+S(T[20], E[20] + 0.3, (ox + 0.42, oy + 0.2, 1.58), (ox + 0.4, oy + 0.25, 1.58), (ox - 0.12, oy + 1.55, 1.5), lens=44, fstop=2.0, focus=papa)   # 38
 # -- réplique 21 : les deux petits coups (insert au montage), puis vous trois
 S(T[21], T[21] + 2.1, (ox + 0.2, oy - 0.9, 1.3), (ox + 0.2, oy - 0.85, 1.25), (ox + 0.1, oy - 0.2, 0.8), lens=35, fstop=2.0)   # 39 (insert)
 S(T[21] + 2.1, E[21] + 0.35, (ox + 1.9, oy - 1.9, 1.5), (ox + 1.8, oy - 1.8, 1.5), (ox - 0.3, oy + 0.6, 1.1), lens=24, fstop=4)   # 40 tous les trois
