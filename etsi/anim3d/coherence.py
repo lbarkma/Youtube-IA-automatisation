@@ -56,6 +56,18 @@ Pour chaque réplique, vérifie :
    (b) toute explication de règle de plus de 2 répliques d'affilée qui n'est pas montrée EN ACTION ; (c) l'absence, entre
    1:30 et 2:00, d'une nouvelle menace qui redit l'enjeu ; (d) une 1re utilisation spectaculaire du pouvoir après 0:45
    (le teaser d'ouverture compte). Pour chacun, la correction = couper, montrer en action ou avancer l'événement.
+7. PREMIÈRE MINUTE (objectif de Bryan, 19/12 : 80 % des spectateurs encore là à 1:00 ; « talent » en perdait la moitié entre
+   0:30 et 0:45, pendant que Mamie EXPLIQUAIT la règle). Les temps [m:ss] sont estimés. Comme les longues de TOI à millions
+   de vues, signale dans les 60 premières secondes :
+   (a) la 1re ou la 2e phrase (avant 0:06) ne met pas « tu » DÉJÀ en plein pouvoir ou en plein danger, de façon concrète
+       (« Aujourd'hui, t'as choisi 500 km/h. », « Tu es à 10 m de l'arrivée, ton compteur passe de 3 à 2. ») ;
+   (b) une présentation du héros ou du contexte (âge, tenue, ce qu'il sait faire, famille, d'où vient l'objet) AVANT que le
+       pouvoir ait été montré en action ;
+   (c) plus de ~10 s sans chute (gag, rival humilié, surprise, chiffre qui tombe) ou une phrase qui ne décrit rien de visible ;
+   (d) la règle donnée par un personnage qui l'explique (cours magistral), au lieu d'être découverte par ce qui arrive au
+       héros (compteur qui baisse, effet visible, « Bip. Tu viens de payer pour ça. ») ;
+   (e) ce que promettent le titre et la miniature n'est pas montré avant 0:30 (mêmes personnages, même lieu) ;
+   (f) rien entre 0:45 et 1:00 qui ouvre une nouvelle question (danger plus proche, promesse chiffrée, « tu vas… »).
 Ne signale QUE les vrais problèmes qu'un spectateur remarquerait (pas le style, pas les blagues absurdes assumées, pas ce qui sera
 expliqué juste après de façon évidente). Pour chacun, propose une correction concrète et courte, dans le ton du script
 (réplique à ajouter AVANT, à déplacer, ou à réécrire). Si tout est clair, renvoie une liste vide."""
@@ -66,14 +78,19 @@ HAND_WORDS = re.compile(r"serr\w* la main|poignée de main|main tendue|tend la m
 
 
 def _texte(script: dict) -> str:
-    out = []
+    out, t = [], 0.0
+    mini = script.get("miniature")
+    if mini:
+        out.append(f"MINIATURE (vue avant de cliquer) : {json.dumps(mini, ensure_ascii=False)}")
     for si, sc in enumerate(script.get("scenes", [])):
         cast = ", ".join(sorted(sc.get("cast", {})))
-        out.append(f"\n=== SCÈNE {si} — décor {sc.get('set', '?')} — présents : {cast}")
+        out.append(f"\n=== SCÈNE {si} — décor {sc.get('decor') or sc.get('set', '?')} — présents : {cast}")
         for li, ln in enumerate(sc.get("lines", [])):
             extra = {k: ln[k] for k in ("do", "show", "lieu") if ln.get(k)}
             who = "VOIX OFF" if ln.get("who") == "narr" else ln.get("who")
-            out.append(f"[{si}.{li}] {who} : {ln.get('text', '')}" + (f"   (mise en scène : {json.dumps(extra, ensure_ascii=False)})" if extra else ""))
+            out.append(f"[{si}.{li}] [{int(t) // 60}:{int(t) % 60:02d}] {who} : {ln.get('text', '')}"
+                       + (f"   (mise en scène : {json.dumps(extra, ensure_ascii=False)})" if extra else ""))
+            t += len(str(ln.get("text", "")).split()) / MOTS_PAR_S
     return "\n".join(out)
 
 
@@ -103,6 +120,7 @@ MOTS_PAR_S = 3.4          # débit mesuré sur « talent » (1 838 mots en 9:03)
 TEASER_MAX_S = 25         # ouverture : le moment le plus fort de l'histoire, puis le retour en arrière
 SCENE_MAX_S = 45          # dans les 2:30 premières, une scène plus longue est découpée (nouveau lieu ou nouvel événement)
 DEBUT_S = 150
+DUREE_MIN_S = 15 * 60     # 20/12, Bryan : « ses vidéos sont beaucoup plus longues que les nôtres » (TOI 15-20 min, nous 9)
 RETOUR = re.compile(r"plus tôt|revenons|avant[- ]hier|la veille|ce matin|il y a \w+ (jours?|heures?|semaines?)", re.I)
 
 
@@ -118,9 +136,15 @@ def controle_retention(script: dict) -> list[dict]:
     if script.get("short") or script.get("format") == "short" or not scenes:   # Shorts : pas de cold open
         return res
     s0 = scenes[0]
-    if not s0.get("cold_open"):
+    total = sum(_mots(sc) for sc in scenes) / MOTS_PAR_S
+    if not script.get("test") and total < DUREE_MIN_S:
+        res.append(dict(scene=len(scenes) - 1, ligne=0, texte="", probleme=f"longue de {total / 60:.0f} min : TOI fait 15 à 20 min (grand-mère, 20/12 : 20 min, 4 400 mots).",
+                        correction=f"viser {DUREE_MIN_S // 60}-20 min : plus d'étapes dans l'histoire (âges, épreuves), pas des scènes plus longues (\"test\": true pour un essai)"))
+    if s0.get("ouverture_directe"):
+        pass   # TOI grand-mère (20/12) : la 1re phrase = le titre, la 1re scène = le concept déjà en action, sans teaser ni retour en arrière
+    elif not s0.get("cold_open"):
         res.append(dict(scene=0, ligne=0, texte=(s0.get("lines") or [{}])[0].get("text", ""),
-                        probleme="la vidéo n'ouvre pas sur le moment le plus fort de l'histoire (scène \"cold_open\").",
+                        probleme="la vidéo n'ouvre ni sur le moment le plus fort (\"cold_open\"), ni directement sur le concept en action (\"ouverture_directe\").",
                         correction=f"ajouter une scène 0 \"cold_open\": true de {TEASER_MAX_S} s max = le pouvoir au maximum + la conséquence, puis « 3 jours plus tôt »"))
     else:
         d = _mots(s0) / MOTS_PAR_S
@@ -138,6 +162,72 @@ def controle_retention(script: dict) -> list[dict]:
                             probleme=f"scène de {d:.0f} s dans les {DEBUT_S // 60}:{DEBUT_S % 60:02d} premières (max {SCENE_MAX_S} s) : on perd les gens ici.",
                             correction="découper : nouveau lieu ou nouvel événement (danger, gag, pouvoir) toutes les 30-45 s, règle montrée en action"))
         t += d
+    res += controle_premiere_minute(script)
+    return res
+
+
+PREMIERE_MIN_S = 60
+PROMESSE_S = 30           # ce que montre la miniature doit être à l'écran avant 0:30
+_NB = r"(?:\d+|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|vingt(?:[- ]quatre)?|trente|cent|mille)"
+REGLE = re.compile(r"\bsi tu\b|\bà la fois\b|\bpour toujours\b|\bil faut\b|\btu dois\b|\btu ne peux\b|\btant que\b|\binterdit|\brègle"
+                   r"|\bchaque (?:fois|jour|matin|soir|nuit|heure)\b|\bpendant " + _NB + r"\b"
+                   r"|\b" + _NB + r" (?:secondes?|minutes?|heures?|jours?|fois)\b", re.I)
+
+
+def _minutage(script: dict):
+    """(scène, ligne, début estimé en s, réplique) pour chaque réplique, au débit moyen."""
+    t = 0.0
+    for si, sc in enumerate(script.get("scenes", [])):
+        for li, ln in enumerate(sc.get("lines", [])):
+            yield si, li, t, ln
+            t += len(str(ln.get("text", "")).split()) / MOTS_PAR_S
+
+
+def controle_premiere_minute(script: dict) -> list[dict]:
+    """19/12, objectif de Bryan : garder 80 % des gens à 1:00. « talent » en perdait la moitié entre 0:30 et 0:45 :
+    Mamie y explique la règle (3 s, 24 h, un seul à la fois, la 2e bague), et la miniature (le piano à la gare) n'arrive
+    qu'à 3:52. Les 4 longues de TOI relevées (1 à 9 M de vues) ne font jamais expliquer la règle par un perso dans la
+    1re minute : le héros la découvre en la subissant. Contrôles mesurables, sans IA."""
+    res, scenes = [], script.get("scenes", [])
+    if script.get("short") or not scenes:
+        return res
+    # 1) la promesse de la miniature (mêmes persos, même lieu) est à l'écran avant 0:30
+    mini = script.get("miniature")
+    if not mini:
+        res.append(dict(scene=0, ligne=0, texte=(scenes[0].get("lines") or [{}])[0].get("text", ""),
+                        probleme="le script ne dit pas ce que montre la miniature : impossible de vérifier qu'on la voit avant 0:30.",
+                        correction='ajouter "miniature": {"set": <décor>, "persos": [<rôles>], "texte": <mots écrits>} et ouvrir sur ce moment'))
+    else:
+        vus = {(sc.get("set"), r) for si, li, t, ln in _minutage(script) if t < PROMESSE_S
+               for sc in [scenes[si]] for r in (sc.get("cast") or {})}
+        lieux = {s for s, _ in vus}
+        manque = [r for r in mini.get("persos", []) if (mini.get("set"), r) not in vus]
+        if scenes[0].get("set") != mini.get("set"):   # courbe réelle de talent : 27 % partis dès 0:10
+            res.append(dict(scene=0, ligne=0, texte=(scenes[0].get("lines") or [{}])[0].get("text", ""),
+                            probleme=f"la 1re image n'est pas le lieu de la miniature ({mini.get('set')}) : « talent » perdait 27 % des gens dans les 10 premières secondes.",
+                            correction="la scène 0 (cold_open) se passe dans le lieu de la miniature, avec ses persos"))
+        elif mini.get("set") not in lieux or manque:
+            res.append(dict(scene=0, ligne=0, texte=(scenes[0].get("lines") or [{}])[0].get("text", ""),
+                            probleme=f"la miniature promet {mini.get('set')} avec {', '.join(mini.get('persos', []))}, mais on ne le voit pas avant 0:{PROMESSE_S}"
+                                     + (f" (manque : {', '.join(manque)})" if manque and mini.get("set") in lieux else "") + " : sentiment d'arnaque, on part.",
+                            correction="ouvrir (cold_open) sur le moment de la miniature, mêmes persos, même lieu"))
+    # 2) pas de cours magistral dans la 1re minute
+    suite = 0
+    for si, li, t, ln in _minutage(script):
+        if t >= PREMIERE_MIN_S:
+            break
+        who, txt = ln.get("who"), str(ln.get("text", ""))
+        n = len(REGLE.findall(txt))
+        expl = n >= 2
+        if expl and who not in ("narr", "hero", None):
+            res.append(dict(scene=si, ligne=li, texte=txt,
+                            probleme=f"à {int(t) // 60}:{int(t) % 60:02d}, {who} EXPLIQUE la règle : c'est là que « talent » perdait la moitié des gens.",
+                            correction="supprimer l'explication : le héros découvre la règle en la subissant (effet visible, compteur, chute), une seule phrase de voix off au plus"))
+        suite = suite + 1 if expl else 0
+        if suite == 2 and who in ("narr", "hero", None):
+            res.append(dict(scene=si, ligne=li, texte=txt,
+                            probleme=f"à {int(t) // 60}:{int(t) % 60:02d}, deux phrases d'explication de règle d'affilée dans la 1re minute.",
+                            correction="garder une seule phrase, la suivante montre ce qui arrive (gag, danger)"))
     return res
 
 

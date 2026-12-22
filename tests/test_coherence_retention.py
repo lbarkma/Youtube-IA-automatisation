@@ -15,8 +15,66 @@ def test_ouverture_calme_refusee():
 def test_teaser_puis_retour_accepte():
     s1 = _sc(100)
     s1["lines"][0]["text"] = "Trois jours plus tôt. " + s1["lines"][0]["text"]
-    assert controle_retention(dict(scenes=[_sc(70, cold_open=True), s1, _sc(120)])) == []
+    assert controle_retention(dict(test=True, miniature={"set": "x", "persos": ["hero"]},
+                                   scenes=[_sc(70, cold_open=True), s1, _sc(120)])) == []
 
 
 def test_short_ignore():
     assert controle_retention(dict(short=True, scenes=[_sc(300)])) == []
+
+
+# 19/12 : 1re minute (objectif 80 % à 1:00)
+from etsi.anim3d.coherence import controle_premiere_minute
+
+
+def _l(who, text):
+    return dict(who=who, text=text)
+
+
+def _script(lines0, mini=None, set0="gare"):
+    s = dict(scenes=[dict(set=set0, cold_open=True, cast={"hero": "a", "gus": "b", "mamie": "c"}, lines=lines0)])
+    if mini is not None:
+        s["miniature"] = mini
+    return s
+
+
+MINI = {"set": "gare", "persos": ["hero", "gus"], "texte": "3 SECONDES"}
+
+
+def test_mentor_qui_explique_refuse():
+    pb = controle_premiere_minute(_script([
+        _l("narr", "Tu serres la main du pianiste. Tes doigts filent sur le clavier."),
+        _l("mamie", "Tu serres une main trois secondes. Tu as son talent pendant 24 heures. Un seul à la fois."),
+    ], MINI))
+    assert any("EXPLIQUE" in p["probleme"] for p in pb)
+
+
+def test_regle_subie_en_action_acceptee():
+    assert controle_premiere_minute(_script([
+        _l("narr", "Tu es à dix mètres de l'arrivée. Au-dessus de ta tête, le compteur passe de 3 à 2."),
+        _l("narr", "Tu fonces sur ton sac. La pièce. Clic. Tu reprends ton souffle."),
+        _l("gus", "Bah alors, l'escargot ?"),
+    ], MINI)) == []
+
+
+def test_miniature_absente_ou_pas_montree():
+    assert any("miniature" in p["probleme"] for p in controle_premiere_minute(_script([_l("narr", "Bonjour.")])))
+    pb = controle_premiere_minute(_script([_l("narr", "Bonjour.")], MINI, set0="creperie"))
+    assert any("1re image" in p["probleme"] or "ne le voit pas" in p["probleme"] for p in pb)
+
+
+def test_premiere_image_hors_miniature_refusee():
+    s = _script([_l("narr", "Bonjour.")], MINI, set0="creperie")
+    s["scenes"].append(dict(set="gare", cast={"hero": "a", "gus": "b"}, lines=[_l("narr", "Gare.")]))
+    assert any("1re image" in p["probleme"] for p in controle_premiere_minute(s))
+
+
+# 20/12 : longues de 15-20 min (TOI grand-mère), ouverture directe sur le concept permise
+def test_longue_trop_courte_signalee():
+    pb = controle_retention(dict(miniature={"set": "x", "persos": ["hero"]}, scenes=[_sc(70, cold_open=True)] + [_sc(120) for _ in range(10)]))
+    assert any("TOI fait 15 à 20 min" in p["probleme"] for p in pb)
+
+
+def test_ouverture_directe_acceptee():
+    sc = [_sc(100, ouverture_directe=True)] + [_sc(140) for _ in range(23)]   # ~16 min, scènes de 41 s
+    assert controle_retention(dict(miniature={"set": "x", "persos": ["hero"]}, scenes=sc)) == []

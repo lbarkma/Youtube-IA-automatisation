@@ -63,6 +63,7 @@ jobs:
             echo "auto=$(jq -r 'if .auto == true then "true" else "false" end' $f)" >> "$GITHUB_OUTPUT"
           elif [ "${{ inputs.retitle }}" = "true" ]; then
             echo "retitle=true" >> "$GITHUB_OUTPUT"
+            echo "seed=${{ inputs.seed }}" >> "$GITHUB_OUTPUT"
             echo "dry=false" >> "$GITHUB_OUTPUT"
           elif [ "${{ inputs.auto }}" = "true" ]; then
             echo "auto=true" >> "$GITHUB_OUTPUT"
@@ -81,7 +82,7 @@ jobs:
         run: |
           args="--seed ${{ steps.p.outputs.seed || 1 }}"
           [ "${{ steps.p.outputs.auto }}" = "true" ] && args="--auto"
-          [ "${{ steps.p.outputs.retitle }}" = "true" ] && args="--retitle"
+          [ "${{ steps.p.outputs.retitle }}" = "true" ] && args="--retitle --seed ${{ steps.p.outputs.seed || 1 }}"
           [ "${{ steps.p.outputs.dry }}" = "true" ] && args="$args --dry-run"
           [ -n "${{ steps.p.outputs.at }}" ] && args="$args --publish-at ${{ steps.p.outputs.at }}"
           [ -n "${{ steps.p.outputs.replace }}" ] && args="$args --replace ${{ steps.p.outputs.replace }}"
@@ -96,7 +97,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add intrus/historique_longues.json 2>/dev/null || exit 0
+          git add intrus/historique_longues.json intrus/longues_contenu.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -m "Odd Hunt : historique des longues"
           for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 5)); done

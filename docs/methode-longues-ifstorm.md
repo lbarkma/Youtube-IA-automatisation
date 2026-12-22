@@ -218,3 +218,265 @@ Règles (vérifiées par `coherence.controle_retention` + la relecture « RYTHME
    ne dégrade JAMAIS la miniature pour coller à la vidéo (essai refusé, ancienne miniature remise) ; on améliore le moteur
    jusqu'à ce que la vidéo ait le rendu de la miniature illustrée, comme TOI. Ne jamais changer une miniature publiée
    sans l'accord de Bryan.
+
+## 15. La 1re minute : garder 80 % des gens à 1:00 (objectif de Bryan, 19/12)
+
+« talent » à 45 h : 322 vues, puis plus rien. La moitié des gens part entre 0:30 et 0:45, ensuite un plateau vers 15 %.
+YouTube arrête de proposer une vidéo que les gens quittent aussi vite : la 1re minute décide de tout le reste.
+
+**Courbe réelle de « talent » (Studio, 19/12, 322 vues) :** 0:10 73 % · 0:21 61 % · 0:30 57 % · 0:43 50 % · 1:00 38 % ·
+1:22 31 % · 2:00 26 %. Trois pentes : 27 points perdus dans les 10 premières secondes (1re image = crêperie, la miniature
+montre la gare et le piano) ; 12 points entre 0:43 et 1:00, la pente la plus forte après le début (Mamie explique la
+règle) ; et la courbe se calme pendant l'action (le facteur 0:21-0:30, Marco aux fourneaux 1:22-2:00). Donc : 1re image =
+le lieu de la miniature (contrôlé), et de l'action à la place de chaque explication.
+
+**Ce qui se passe dans « talent » à ce moment-là (minutage réel du rendu) :**
+- 0:06-0:16 : présentation du héros (19 ans, sweat vert, ne sait rien faire, les crêpes de Mamie) AVANT d'avoir vu le pouvoir.
+- 0:17-0:32 : le pouvoir, montré par un petit gag (répéter la phrase du facteur). Rien qui ressemble à la miniature.
+- **0:36 et 0:53 : Mamie EXPLIQUE la règle** (3 s, 24 h, un seul à la fois, les manies, la 2e bague). C'est là qu'on perd la moitié.
+- La miniature (le piano à la gare, « 20 ANS DE PIANO ») n'est montrée qu'à 3:52.
+
+**Les 4 longues de TOI relevées (sous-titres, 19/12) :** VITESSE (8,7 M), Respirer sous l'eau (2,5 M), Ville sans sol (2,2 M),
+Payer pour respirer (1,3 M).
+1. **Phrase 2, avant 0:06, « tu » est déjà en plein pouvoir ou en plein danger, avec un chiffre** : t'as choisi 500 km/h ;
+   tu es au fond de la piscine ; si tu ne tournes pas dans 3 secondes… ; à 10 m de l'arrivée, ton compteur passe de 3 à 2.
+2. **Puis une mini-scène où le pouvoir sert tout de suite, avec une chute toutes les 5 à 10 s** (le rival encore au départ,
+   le prof qui galère avec son ruban, « deuxième… derrière qui ? », le petit coucou). Chaque phrase décrit une chose visible.
+3. **La présentation vient APRÈS** (le surnom de primaire vers 0:35, la montre achetée par la petite sœur vers 0:46),
+   et elle est elle-même drôle.
+4. **Jamais un perso qui explique la règle.** Le héros la découvre en la subissant (« Bip. Tu viens de payer pour ça. »,
+   la poignée de la porte encore dans la main). La voix off donne au plus une phrase de règle, suivie d'un gag.
+5. Le retour en arrière est un outil, pas une obligation : 2 sur 4 n'en ont pas, parce qu'elles commencent déjà dans le pouvoir.
+6. Question au public vers 1:30-1:40 (« Et toi, tu choisirais quelle vitesse ? »).
+
+**Règles (contrôlées avant les voix : `coherence.controle_premiere_minute` sans IA + critère « PREMIÈRE MINUTE » de la relecture) :**
+1. Le script dit ce que montre la miniature : `"miniature": {"set": <décor>, "persos": [<rôles>], "texte": <mots écrits>}`.
+   La 1re scène (`cold_open`) se passe dans ce lieu, et ces persos sont à l'écran **avant 0:30**. Sinon : refus.
+2. Aucun perso n'explique la règle dans la 1re minute (réplique avec 2 marques de règle ou plus : durée, « si tu »,
+   « à la fois », « pour toujours », « chaque matin »…), et jamais 2 phrases de règle d'affilée. Sinon : refus.
+3. Phrase 1 = le titre ; phrase 2 = « tu » en plein pouvoir ou en danger, avec un chiffre.
+4. Rien sur le héros (âge, tenue, famille, d'où vient l'objet) avant qu'on ait vu le pouvoir en action.
+5. Une chute toutes les ~10 s jusqu'à 1:00 ; entre 0:45 et 1:00, une nouvelle question ouverte (danger plus proche,
+   promesse chiffrée : « avant samedi, tu vas devoir… »).
+6. Test avant les voix : lire la 1re minute minutée par `coherence._texte` ; à chaque phrase, se demander « est-ce qu'on
+   voit quelque chose de nouveau ? ». Si non, couper.
+
+**Exemple : la 1re minute de « talent » réécrite avec ces règles.**
+- 0:00 Gare, piano (= la miniature). « Et si tu pouvais copier n'importe quel talent, juste en serrant une main ? »
+- 0:04 « Tu serres la main de Gus trois secondes. Lui, il joue du piano depuis 20 ans. Toi, depuis trois secondes. »
+- 0:09 Tes doigts partent tout seuls, 600 personnes sortent leur téléphone ; Gus regarde ses propres mains ; chute.
+- 0:22 « Trois jours plus tôt. » Crêperie : le facteur te serre la main, tu réponds « Recommandé, signez ici » avec SA voix,
+  la bague chauffe (la règle se découvre ainsi, sans explication).
+- 0:35 Gag de la manie qui revient au pire moment (devant Mamie), puis la lettre : 15 000 € avant le 31, sinon la crêperie ferme.
+- 0:50 « Et si tu copiais quelqu'un qui sait VRAIMENT faire de l'argent ? » (nouvelle question avant 1:00).
+- Les détails (24 h, un seul à la fois, la 2e bague) arrivent plus tard, chacun au moment où il pose un problème au héros.
+
+## 16. La nouvelle TOI « Et si ta GRAND-MÈRE t'entraînait en secret depuis 10 ANS… » (20/12, 20 min)
+
+Bryan, 20/12 : « TOI a encore amélioré ses vidéos… il faut absolument qu'on arrive à la même qualité », « ses vidéos sont
+beaucoup plus longues que les nôtres ». Relevé : sous-titres complets + 0:00-2:05 image par image (63 plans).
+Planche TOI / nous : `/mnt/project-files/ifstorm/analyse-toi-grandmere/toi_vs_nous.jpg`.
+
+**Script (20 min, 4 400 mots, 3,7 mots/s)**
+1. **Ouverture directe** : phrase 1 = le titre, phrase 2 = « tu viens à peine de naître », et le concept est déjà en action
+   (le petit doigt de mamie dans ta main, elle chronomètre : « 3 secondes et demie. Bon, maintenant la main gauche. »).
+   Pas de teaser ni de retour en arrière : c'est permis par le contrôle avec `"ouverture_directe": true` sur la scène 0,
+   à condition que la 1re scène SOIT le concept en action.
+2. **Une échelle d'étapes** : naissance, 6 mois, 1 an, 5 ans, 6, 7, 9, 13 ans. Chaque étape = une épreuve nouvelle,
+   plus dure, + son gag (les lapins en peluche : « tu n'en as que deux » → tu coinces le 1er entre tes pieds).
+   C'est ce qui rend une vidéo de 20 min possible : on ajoute des étapes, pas des scènes plus longues.
+3. **Un gag toutes les ~5 s**, chaque phrase montre une chose (voir §15).
+4. **L'abonnement fait partie de l'histoire (2:00)** : « Toi derrière ton écran… à chaque fois que quelqu'un s'abonne,
+   je rajoute 1 kg dans son seau », puis le héros : « Mamie, pourquoi c'est de plus en plus lourd ? ».
+5. **Milieu = la révélation** (13 ans, collège) : le héros découvre qu'il est hors normes (il soulève un bus, la vidéo
+   fait 1 M de vues), puis découvre le secret de mamie (la balance, le seau lesté).
+6. **Climax = toutes les étapes servent** (sauvetage du téléphérique : « comme ta main quand tu rattrapais les œufs »).
+7. **Fin = la 1re image** : mamie glisse son petit doigt dans ta main. Boucle début/fin (déjà en §12).
+8. Durée : **15-20 min** (contrôlé : `coherence` refuse une longue de moins de 15 min, sauf `"test": true`).
+
+**Montage (même cadence que nous, ~30 plans/min, mais beaucoup plus de sortes de plans)**
+- Très gros plans de mains et d'objets (1 plan sur 4 au début) : la montre « 3,5 », le doigt, la corde.
+- L'écran du téléphone de la mère, avec la barre de lecture (« sur la vidéo que ta mère a gardée »).
+- Plongées (le tapis vu d'en haut, la tasse de café vue d'en haut), plans d'ensemble aériens (le village).
+- **Raccord par la forme** : la tasse de café vue d'en haut devient le puits vu d'en haut.
+- Cartouche « 5 ans » en haut à gauche à chaque nouvelle étape ; bulle de pensée ; mini-perso + pouce levé
+  dans le coin pendant l'appel à s'abonner.
+
+**Son** : voix très en avant, musique presque inaudible, ~1 vrai silence (0,2-0,7 s) toutes les 2,5 s. Mesuré sur
+nos 2 premières minutes de « talent » : même niveau de voix, musique encore plus basse et plus de silences. Le son n'est
+donc PAS un écart à corriger (ne pas baisser la musique davantage).
+
+**Outils (scripts/blender/)** : `plans_toi.py` (insert, plongée, plan aérien, raccord par la forme, caméra à la main ;
+testé en Cycles) et `habillage_toi.py` (cartouche d'étape, vidéo en lecture, téléphone qui filme, abonnement, bulle de
+pensée ; à passer sur les images rendues avant les sous-titres). Chaque longue utilise au moins : 1 insert toutes les
+~10 s au début, 1 plan aérien à chaque nouveau lieu, 1 raccord par la forme, 1 cartouche par étape, l'abonnement à ~2:00.
+
+**Images et décors** : pièces pleines (meubles, jouets, livres, cadres, plantes), lumière chaude, arrière-plan très flou ;
+vêtements ombrés avec plis. **Animation** : bras en 3 parties, mains énormes qui changent de forme à chaque phrase,
+clignements, sourcils sur les syllabes (relevé transmis au fil Blender, qui gère `scripts/blender/toi_lib.py`).
+
+## 17. Plans lisibles et persos 2D comme TOI (20/12, Bryan : « on comprend toujours ses plans, nous on a des gros zooms où on voit rien »)
+
+Relevé plan par plan des 2 premières minutes : TOI « grand-mère » (61 plans) contre notre « talent » (75 plans), puis
+TOI « Et si tu pouvais REVENIR 60 SECONDES en arrière ? » (youtu.be/25ANo1A7lY4, 1,7 M vues en 1 jour) image par image.
+Planche : project-files `ifstorm/analyse-toi-grandmere/plans_toi_vs_nous.jpg`. Même cadence de coupe, mais :
+
+| | TOI | nous (talent) |
+|---|---|---|
+| plans larges (perso en entier + objet + lieu) | ~4 sur 10 | ~1 sur 10 |
+| gros plans de visage qui parle | ~1 sur 5 | ~1 sur 2 (devant un mur) |
+| même angle qui revient | le plan large du puits 6 fois en 50 s, l'insert des mains 8 fois en 30 s | un nouvel angle à chaque plan |
+| objet montré | dans la main du perso, le perso à l'image | souvent seul (pièce qui brille sur fond marron, couteau sans personne) |
+| caméra | à hauteur du perso, lent travelling, pas de zoom | contre-plongées, coups de zoom, amorces floues qui cachent l'image |
+| lumière | claire, ensoleillée, saturée | brune, sombre |
+
+**Règles de plans** (contrôlées par `scripts/blender/verifier_plans.py`, à lancer avant CHAQUE rendu, 0 défaut exigé) :
+R1 chaque scène commence par un plan large (lieu + persos en entier) ; R2 ≥ 30 % de plans larges, ≤ 35 % de gros plans
+de visage, jamais 4 gros plans de suite ; R3 un insert d'objet est collé à un plan qui montre qui le tient ; R4 tête
+entière en plan moyen ; R5 caméra ≤ 25° d'inclinaison (sauf plongée / vue du ciel voulues) ; R6 le sujet change de moins
+de 25 % de taille pendant un plan ; R7 une amorce (perso de dos au premier plan, TOI le fait souvent) ne cache jamais la
+tête du sujet et ≤ 45 % de l'image ; R8 dans une scène de 8 plans ou plus, 1 plan sur 3 reprend un angle déjà vu ;
+R9 aucun perso ni objet ne saute de plus de 0,5 m d'une image à l'autre pendant un plan (bug d'animation).
+Sur la scène de la gare (Blender main, 18/12) : 22 défauts, dont 12 % de plans larges, 2 caméras penchées de 31°,
+6 zooms, 2 figurants qui se téléportent.
+
+**Persos comme TOI** (Bryan : « en 2D comme lui, surtout pour les animations ») :
+- ce sont des CARTES dessinées posées dans le décor 3D (ombre douce au sol ; quand le perso plonge, toute la carte bascule
+  à l'horizontale), toujours tournées vers la caméra ; on garde le dessin de `etsi/anim3d/lib/toi2d.js` (tête blanche,
+  contour indigo, gants à 4 doigts, objets dessinés DANS le gant) rendu en images, plaqué sur un plan dans Blender ;
+- POSE À POSE : un geste atteint sa pose en 3-4 images (léger dépassement), puis la pose TIENT avec de petits mouvements
+  (doigts, respiration, tête) ; jamais un bras qui flotte lentement d'un point à l'autre ;
+- tout le monde bouge tout le temps (celui qui écoute aussi : mains, sourcils, tête), clignement toutes les 2-3 s ;
+- l'objet tenu fait partie du dessin de la main (micro, feuille, téléphone) : jamais d'objet qui flotte ou traverse ;
+- une action se fait avec tout le corps (shoot avec la jambe, plongeon de toute la carte).
+
+**Outils** (`scripts/blender/`) :
+1. `node cartes_toi.js persos.json dossier` : une suite de PNG par perso (bras en poses nommées ou [coude x, y, main x, y],
+   `tient` = objet dans le gant, `parle`, `expr`, `regard`, `dos`, `mode: "sit"`). Marge de 250 px autour du perso pour
+   qu'un bras tendu ne soit jamais coupé ; « ATTENTION … touche le bord » = augmenter `marge`.
+2. Dans la scène : `C = Cartes(sc)` ; `C.retirer_persos_3d()` AVANT de poser les cartes (supprime aussi les calques de
+   visage, qu'un simple hide_render n'éteint pas car ils sont animés) ; `C.carte(nom, dossier, (x, y, 0))` ; `C.installer()`.
+3. `python verifier_plans.py scene.blend --fin <s>` : 0 défaut avant tout rendu ; puis planche de toutes les images.
+Test du 20/12 (gare, 2,5 s, 2 plans) : 0 défaut, rendu Cycles ~7 s/image en 960x540.
+
+**Décors pleins et couleurs vives** (Bryan 20/12 19h18 : « on dirait qu'on est à ciel ouvert, pas assez de détails ;
+chez TOI énormément d'éléments ; nos couleurs plus sombres ») : un lieu se construit d'après des photos du vrai lieu
+(gare : verrière, arcades, boutiques éclairées, tableaux, panneaux suspendus, composteurs, bornes, bancs, plantes, chariots,
+affiches) ; le ciel ne se voit JAMAIS dans un intérieur (verrière = verre lumineux pour la caméra, transparent pour le
+soleil) ; vue « Standard » (pas AgX), sol à motif, pierre chaude, aplats saturés. Modèle : `scripts/blender/decor_hall_gare.py`
+et `scripts/blender/exemples/gare_vivante/`.
+
+
+**Chacun regarde ce qui l'intéresse, dans chaque plan** (Bryan 20/12 23h42 : « il a l'air impressionné sauf qu'il ne regarde
+même pas le piano », « il tient le téléphone à l'envers », « ça ne ressemble pas à un téléphone ») : chez TOI on voit
+toujours QUI regarde QUOI (corps de 3/4 ou de profil vers l'autre, visage décalé, pupilles au bord de l'œil). Règle :
+donner une cible à chaque perso qui a une raison de regarder quelque chose (`C.orienter({nom: (x, y, z) | 'autre_perso'
+| 'marche'}, persos.json, nb_images)`, après les plans et AVANT de dessiner les cartes, puis `node cartes_toi.js` et
+`C.recharger()`). Pour chaque image, la direction perso → cible dans le repère de la caméra donne : carte retournée si la
+cible est à gauche, corps/tête/yeux tournés (face si la cible est vers la caméra, profil si elle est de côté, dos si elle
+est pile derrière). On écrit donc chaque perso « tourné vers la droite » : `bras_d` = le bras qui montre, filme, tend.
+Téléphone : toujours droit dans le gant ; qui filme tend le bras vers ce qu'il filme et on voit l'écran allumé (l'image
+filmée + point rouge) ; sinon on voit le dos (coque de couleur, bloc photo EN HAUT). Spectateurs d'une musique :
+`"rythme": bpm` (tête et corps en mesure). Contrôle : planche de toutes les images en regardant les yeux de chacun.
+
+## 18. Les 5 derniers écarts avec TOI : contacts, poses, montage, son, temps de fabrication (21/12)
+
+Bryan (21/12 00h46) : retravailler ces 5 points jusqu'à ce que ce soit parfait, vérifié image par image ET en vidéo,
+puis seulement faire une scène de ~15 s montée comme TOI. Outils (tous dans `scripts/blender/`, exemple complet :
+`exemples/contacts/`) :
+
+- **Les persos se touchent et se passent des objets** : `Cartes.atteindre(json, gestes, n)` envoie une main sur un point du
+  monde (épaule de l'autre `('lui', 385, 418)`, main de l'autre, objet), quelle que soit la caméra. C'est la PAUME qui se pose
+  sur la cible. `'pose': True` pour une main posée sur quelqu'un (épaule, bras, dos) : le coude se lève et les doigts
+  retombent ; sans ça, une paume dressée ressemble à un « coucou ». Passage de main à main : les deux mains vont au MÊME
+  point (milieu des deux mains), puis `tient_t` change de main l'objet à l'instant où elles se touchent ; celui qui a donné
+  baisse le bras (`repos`) juste après, sinon on croit qu'il salue. `Cartes.avancer()` rapproche une carte de la caméra sans
+  changer sa taille à l'écran (pour qu'un bras passe DEVANT l'autre perso).
+- **Poses** : `"geste": [[t, nom]]` dans le JSON des persos (bras croisés, mains sur les hanches, mains sur la bouche, victoire,
+  hausse les épaules, supplie, mains sur les joues, se frotte les mains, mains dans le dos, réfléchit, se gratte la tête,
+  pouce, V, facepalm, chut, cœur, visière, oreille, pointe, index levé, coucou, deux pouces, danse). Chaque perso d'un plan
+  a son geste ; deux persos voisins jamais le même.
+- **Montage** : `montage_toi.py montage.json sortie.mp4` (coupes 0,7-6,8 s, `cadre` = recadrage qui pousse, `secousse`,
+  `insert` = mains géantes de `inserts_toi.js` sur le plan TRÈS flouté, `ecran` = vue à travers le téléphone avec le plan
+  filmé dedans). L'insert doit montrer une action vraie de la scène (le pianiste joue → insert clavier).
+- **Son** : `son_toi.py cues.json son.wav` : piano joyeux, ambiance de hall, bruitages (applaudissements, pièce, bip REC,
+  whoosh, pop, carillon, pas, « ouah »). 0 crédit ElevenLabs, −14 LUFS, contrôlé sans clic.
+- **Temps de fabrication** : ≈ 9 s par image en local (4 cœurs) ; `blender-scene.yml` (pousser `.github/blender_scene.json`)
+  rend en morceaux sur 20 machines puis monte et mixe → release `rendus-3d`. Essai : 4 s en 7 min tout compris. Ne rendre que
+  les images que le montage utilise ; le fond d'un insert est flouté, il peut être rendu en petit.
+
+## 19. Persos dans la pièce, couleurs, objets mous (21/12, retours de Bryan sur la minute « gravité »)
+
+- **Une carte se voit toujours de face** (`cartes_toi.tourner`) : elle bascule vers la caméra en plongée et en
+  contre-plongée (55° max), autour des pieds quand ils sont dans le cadre, autour du point visé en gros plan (sinon
+  le visage recule et sort du net). Les cartes fixes (accrochées, allongées) sont ramenées à 25° max de la caméra
+  autour de leur `Cartes.pivot` (la main sur la poignée, le dos au plafond).
+- **Couleurs** : la finition du montage (`finition_toi.py`) peut éclaircir, mais ne baisse JAMAIS la saturation ni la
+  netteté. Bryan a rejeté une image « pâle et un peu floue » (−30 % de saturation, voile flou). TOI est à la fois
+  clair, saturé et net. Fond derrière un perso : f/2,8 max (`Plans.flou_toi`), pas plus flou.
+- **Objets mous** (`physique_toi.py`) : une glace, un gâteau, une boule de neige… qui tombe ou est lancée ne reste
+  jamais intacte. Elle s'écrase (`ecraser`), ce qui est posé dessus suit (`suivre`), des gouttes jaillissent et
+  coulent (`eclaboussures`). Un objet dur rebondit ou se casse. Jamais un arrêt net sans réaction.
+
+## 20. Décors, matières et lumière au niveau de TOI (21/12), pour les longues ET les Shorts
+
+Bryan (21/12) : « analyse-la image par image, et je veux atteindre le même niveau de qualité pour les Shorts et les longues »
+(TOI « grand-mère »). Relevé sur 1 197 images (une par seconde, 14:29-14:50 non captées) : nos persos étaient déjà proches.
+L'écart venait des **surfaces, des plantes et du soleil**. Outils dans `scripts/blender/`, exemple `exemples/jardin_une_nuit/`.
+
+- **Jamais un aplat.** `matieres_peintes.matiere('pierre' | 'moellons' | 'planches' | 'dalles' | 'damier' | 'gravier' | 'terre' |
+  'herbe' | 'crepi', teinte=…)` : chaque pierre a sa teinte, son arête claire en haut, son joint sombre ; chaque planche ses
+  veines et ses nœuds. `teinte` recolore (volets bleus, porte jaune) sans perdre les détails.
+- **De vraies feuilles.** `nature_toi` : `arbre`, `buisson`, `sapin`, `grimpant`, `gazon`, `fleurs`, `tournesol`, saisons
+  (`ete`, `printemps`, `automne`…). Jamais une boule verte lisse.
+- **Trois couches dans chaque extérieur** : devant (muret, herbe, fleurs), milieu (maison, potager), fond (sapins, collines,
+  `montagnes`, `ciel` peint). Net en plan large, flou seulement en gros plan et derrière les inserts.
+- **Soleil bas, chaud, ombres nettes** : `soleil(sc, azimut, hauteur)`. Fin de journée = hauteur 16°, ciel `soir`.
+- **Un accent de couleur répété** (volets, table, lanterne) et le héros devant un fond qui le détache : sweat vert → mur de
+  pierre ou bois, pas un buisson.
+- **Raconter le temps sans un mot** : même cadre fixe, la lumière et le décor changent (`ciel(cles=[(image, 'jour'), (image, 'nuit')…])`,
+  soleil animé). TOI le fait à 3:27 (les saisons passent, le héros porte de mieux en mieux). Le cadre revient à la fin avec la
+  nouvelle conséquence.
+- **Des corps souples, jamais des quilles** : `cartes_toi.js` plie les genoux, penche ou recule le buste, met le poids sur une jambe,
+  fait sauter de joie et marcher en levant le talon. La posture est déduite du geste et de l'expression (choc → recule, `tend` →
+  se penche, `victoire` → saute) ; `"jambes": [[t, "effort"]]` l'impose (`droit, hanche, choc, penche, fier, effort, fatigue,
+  accroupi, saute, danse`). Un perso qui tire, pousse ou porte lourd = `effort`. Pantalon en jean moyen (plis visibles), pas noir.
+  Un objet 3D calé sur la main (eau, fumée…) se recale après tout changement de posture.
+- **Autres sortes de plans relevées** : vue rayons X d'un objet, schéma en coupe sur une carte crème, carte vue du ciel avec le
+  trajet, flash-back sépia, foule serrée, caméra au ras du sol. En prendre 2 ou 3 par longue.
+- **Une scène, deux formats** : `3_scene.py A` (16:9) et `V` (9:16) partagent décor et jeu, avec des cadrages écrits pour chacun
+  (jamais un 16:9 recadré). `"montage_v"` dans `.github/blender_scene.json` sort aussi `NAME_v.mp4`.
+
+Pièges Cycles : deux faces confondues donnent des plaques noires (`boite` évite le cas) ; une feuille dont la face est à l'envers
+de sa normale devient presque noire (`maille` la retourne) ; `use_persistent_data = True` garde parfois l'ancien dessin d'une
+carte qui vient d'apparaître → le laisser à False avec les cartes.
+
+Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gravité », `decor_rue_minuit.py`) :
+- chaque aplat devient une matière peinte (`MP.matiere`) : crépi teinté pour les façades, moellons pour les soubassements, pierre
+  à petite échelle pour les pavés, dalles chaudes pour les trottoirs, planches teintées pour portes, devantures et meubles,
+  damier pour un sol de cuisine ;
+- une fenêtre de façade de rue = `DMC.fenetre` construite face à -Y puis rattachée à un vide tourné de ±90° (`fenetre_rue`),
+  rez-de-chaussée compris : jamais un rectangle de couleur ; compter 1,9 m par fenêtre, volets ouverts compris ;
+- une vitre, vitrine ou fenêtre d'aube éclairée : émission ≤ 1 (2,5 = rectangle blanc brûlé) et quelque chose derrière la vitre
+  (étagères garnies, petits bois) ; laisser clair le haut d'une vitrine qui sert de fond à des têtes ;
+- un objet posé SUR un autre (porte sur soubassement, petit bois sur imposte) se décale d'au moins 2 cm : faces confondues = noir ;
+- un objet du récit garde sa vraie forme (un cornet est un cône, pas un cylindre : sinon on voit une boîte).
+- un objet que le récit montre en gros plan (cadran du décompte) est PEINT comme une illustration (chiffres, couronnes, motif lié
+  à l'histoire), jamais un disque uni : `_cadran_img` dans `decor_rue_minuit.py` ;
+- une rue de façades toutes en crépi paraît pauvre à côté de la maison du jardin : une maison sur trois en pierre de taille,
+  massifs fleuris au pied des murs (`NT.buisson`, jamais devant une porte ou une fenêtre basse), rosiers grimpants.
+- une pièce derrière une façade commence DERRIÈRE le mur : cloisons, sol ou marche au même niveau qu'une autre face = plaques et
+  bandes noires (vu sur la maison de Madame Garnier, la marche des portes, le plafond de la cuisine) ;
+- deux cartes de persos ne sont jamais dans le même plan : l'une devient transparente. Les séparer d'au moins 8 cm en profondeur,
+  et garder 60 cm entre une carte et une façade (elle bascule vers la caméra et traverse le mur) ;
+- vu d'en haut, un décor de rue montre ses toits (tuiles, cheminées), le corps des maisons et le terrain autour (herbe, arbres) ;
+- un intérieur n'a jamais de grand mur nu ni de rectangle blanc : lambris, cadres, fanions, ville peinte derrière la porte et la
+  fenêtre (`_tableau`), lampes faibles (la finition éclaircit encore) ;
+- mise en scène rapide : décor fixe dans une collection exclue pendant `orienter`/`atteindre` (`decor_fixe` dans `3_scene.py`),
+  20 min → 4 min de préparation, sur chaque machine ;
+- on relit un rendu sur des images d'au moins 480 px de large, et chaque plan au moins une fois en pleine taille : sur des vignettes
+  de 320 px, des bandes noires et un corps transparent sont passés inaperçus.
+- un objet que l'histoire nomme (« la poignée 47 ») se voit et se lit dans CHAQUE plan où un perso le tient, main dessus : le décor
+  (fenêtre, volet, porte) se décale autour de lui (`TENUES` dans `decor_rue_minuit.py`), jamais l'inverse ;
+- pas de poignée ni de plaque devant une vitre ou en travers d'une porte ;
+- celui qui parle est dans l'image, même quand la phrase parle d'un objet (« Mon ballon ! » : Lila ET le ballon).

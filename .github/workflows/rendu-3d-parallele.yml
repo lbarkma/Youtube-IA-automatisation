@@ -105,7 +105,7 @@ jobs:
           python-version: "3.11"
       # voix déjà payées : on les reprend (cache GitHub, ou l'artefact « prep » d'un rendu précédent : "reuse_run" dans rendu3d.json)
       - if: steps.p.outputs.script != ''
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: prep/voix
           key: voix-${{ github.run_id }}
@@ -163,6 +163,12 @@ jobs:
           CFG=$(python3 -c "import json, sys; print(json.dumps({'name': sys.argv[1], 'spec_asset': sys.argv[1] + '.spec.json', 'audio_asset': sys.argv[2] or '-', 't0': 0, 'fps': 30, 'res': '1280x720', 'samples': 4}))" "$NAME" "$A")
           echo "$CFG"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/blender-longue.yml/dispatches" -f ref="${{ github.ref_name }}" -f "inputs[config]=$CFG"
+      # 21/12 voix payées gardées MÊME si la suite plante (sinon la relance les repaie)
+      - if: always() && steps.p.outputs.script != '' && hashFiles('prep/voix/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: prep/voix
+          key: voix-${{ github.run_id }}-${{ github.run_attempt }}
       - if: steps.p.outputs.script != ''
         uses: actions/upload-artifact@v4
         with:

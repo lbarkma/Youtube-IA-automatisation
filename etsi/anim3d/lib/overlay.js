@@ -33,6 +33,9 @@ function drop(g, x, y, s) { g.fillStyle = '#7fd3ff'; g.strokeStyle = '#1b3f9b'; 
 /** Dessine le calque pour l'instant t. ctx : {shot, u, tShot, focusScreen: [x,y] | null, spec} */
 export function drawOverlay(O, ctx) {
   const { g, W, H } = O; const { shot, u, t, tShot, spec, heads } = ctx;
+  // 21/12 : sur GitHub (Chrome logiciel, ~30 s par image) le calque n'était plus effacé d'une image à l'autre :
+  // panneaux « 214 » empilés et sous-titres superposés. On remet le canevas à zéro (taille + état + transformation).
+  O.c.width = W; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   g.clearRect(0, 0, W, H);
   const P = W < H;   // vertical 9:16 (Shorts)
   const S = P ? W / 1080 * 1.5 : H / 1080;
@@ -207,6 +210,7 @@ export function drawOverlay(O, ctx) {
 // pastille « compteur » au-dessus d'un perso (style TOI) : fond bleu nuit translucide ou rouge, icône blanche, nombre gras
 function drawBadge(g, b, S) {
   const fs = Math.max(14 * S, Math.min(110 * S, b.size * 0.36));
+  { const sc = parseScore(b.text); if (sc && b.icon === 'score') return drawScorePanel(g, b.x, b.y, fs * 1.15, sc, sc.v, 0, b.W || 1e9, b.H || 1e9, S); }   // 21/12 note de la foule (style « la NOTE »)
   g.save(); g.font = `800 ${fs}px Montserrat, DejaVu Sans, sans-serif`;
   const tw = g.measureText(b.text).width, ic = fs * 1.05, padX = fs * 0.42, w = padX * 2 + ic + fs * 0.25 + tw, h = fs * 1.45;
   const x = b.x - w / 2, y = Math.max(b.delta ? fs * 2.7 : fs * 0.5, b.y - h);   // gros plan : reste dans l'image (13/12 : avec un « +delta », on garde sa place au-dessus du badge)
@@ -319,7 +323,39 @@ function drawIcon(g, name, x, y, r) {
   }
   g.restore();
 }
+// 21/12 (Short « la NOTE » : 56 k vues, +177 abonnés) : un pouvoir CHIFFRÉ (« 2/10 », « 75 % », « -3 ») se lit sans le son
+// sur un grand panneau blanc au-dessus de la tête, chiffre coloré (rouge bas, orange moyen, vert haut) qui DÉFILE quand il change.
+const SCORE_RE = /^\s*([+-]?\d+(?:[.,]\d+)?)\s*(\/\s*(\d+)|%)?\s*$/;
+export function parseScore(txt) { const m = SCORE_RE.exec(String(txt || '')); if (!m) return null;
+  const v = parseFloat(m[1].replace(',', '.')), den = m[3] ? parseFloat(m[3]) : (m[2] === '%' ? 100 : null);
+  return { v, den, pct: m[2] === '%', dec: /[.,]/.test(m[1]) }; }
+function scoreColor(v, den) { if (den == null) return '#2b2b3a'; const r = v / den; return r < 0.35 ? '#e8443a' : r < 0.65 ? '#f0a020' : '#3cb043'; }
+function drawScorePanel(g, cx, bottom, fs, sc, val, pop, W, H, S) {
+  const num = sc.dec ? val.toFixed(1).replace('.', ',') : String(Math.round(val)), tail = sc.pct ? ' %' : sc.den != null ? '/' + sc.den : '';
+  g.save(); g.font = `900 ${fs}px Montserrat, DejaVu Sans, sans-serif`; const nw = g.measureText(num).width;
+  g.font = `800 ${fs * 0.48}px Montserrat, DejaVu Sans, sans-serif`; const tw = g.measureText(tail).width;
+  const w = nw + tw + fs * 0.75, h = fs * 1.28, k = 1 + 0.18 * pop;
+  let x = Math.max(w / 2 + 12 * S, Math.min(W - w / 2 - 12 * S, cx)), y = Math.max(h / 2 + 12 * S, Math.min(H - h / 2 - 12 * S, bottom - h / 2));
+  g.translate(x, y); g.scale(k, k);
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = fs * 0.25; g.shadowOffsetY = fs * 0.06;
+  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, fs * 0.22); g.fill();
+  g.shadowColor = 'transparent'; g.lineWidth = Math.max(2, fs * 0.08); g.strokeStyle = '#2a2a33'; g.stroke();
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left'; const base = fs * 0.36, x0 = -w / 2 + fs * 0.36;
+  g.font = `900 ${fs}px Montserrat, DejaVu Sans, sans-serif`; g.fillStyle = scoreColor(val, sc.den); g.fillText(num, x0, base);
+  g.font = `800 ${fs * 0.48}px Montserrat, DejaVu Sans, sans-serif`; g.fillStyle = '#6a6a78'; g.fillText(tail, x0 + nw + fs * 0.06, base);
+  g.restore(); }
+function drawScoreLabel(g, L, S, tShot, sc) {
+  const ap = L.at != null ? clamp((tShot - L.at) / 0.3) : 1, prev = parseScore(L.prev);
+  const fs = 150 * S * (L.scale || 1), o = L.own;   // grand comme dans « la NOTE » (~1/4 de la largeur)
+  // la valeur DÉFILE de l'ancienne à la nouvelle (10 → 0 : on voit la note de Théo s'effondrer)
+  const kv = L.at != null && prev ? clamp((tShot - L.at) / 0.9) : 1, e = kv * kv * (3 - 2 * kv);
+  const val = prev ? prev.v + (sc.v - prev.v) * e : sc.v;
+  if (!prev && ap <= 0) return;
+  const pop = L.at != null ? Math.max(0, 1 - Math.abs(tShot - L.at - (prev ? 0.9 : 0.15)) / 0.3) : 0;
+  const cx = o ? o[0] : L.x, bottom = o ? o[1] - o[2] * 1.15 : L.y - 40 * S;
+  g.save(); if (!prev) g.globalAlpha = ap; drawScorePanel(g, cx, bottom, fs, sc, val, pop, L.W, L.H, S); g.restore(); }
 function drawTalentLabel(g, L, S, tShot) {
+  { const sc = parseScore(L.text); if (sc && !L.off_at) return drawScoreLabel(g, L, S, tShot, sc); }
   const ap = L.at != null ? clamp((tShot - L.at) / 0.35) : 1; if (ap <= 0) return;
   const off = L.off_at != null ? clamp((tShot - L.off_at) / 0.9) : 0; if (off >= 1) return;   // 14/12 talent qui s'efface : l'étiquette pâlit, se fissure et part en miettes
   const k = (ap < 1 ? easeBack(ap) : 1) * (1 - 0.25 * off), txt = String(L.text || '');

@@ -1123,14 +1123,14 @@ window.render = function (t) {
     if (s0.z > 1) continue;   // derrière la caméra : ne cache rien
     heads.push({ ch, x: (s0.x + 1) / 2 * RW, y: (1 - s0.y) / 2 * RH, r: Math.abs((a.y - s0.y) / 2 * RH), d: camera.position.distanceTo(hp), a }); }
   const FOC = built.chars[built.shot.focus || 0];
-  for (const hd of heads) { const ch = hd.ch, a = hd.a; const eb = SPEC.film ? false : (built.shot.extras_badges ?? SPEC.extras_badges), ei = (built.extras || []).indexOf(ch);
-    if (SPEC.film && built.shot.framing !== 'wide' && ch !== FOC && !(ch.spec && ch.spec.badge_to !== undefined)) continue;   // 13/12 « film » : un seul sujet par plan, badge seulement sur lui (ou sur qui voit son compteur changer)
+  for (const hd of heads) { const ch = hd.ch, a = hd.a; const eb = SPEC.film ? (Array.isArray(SPEC.extras_badges) ? SPEC.extras_badges : false) : (built.shot.extras_badges ?? SPEC.extras_badges), ei = (built.extras || []).indexOf(ch);
+    if (SPEC.film && built.shot.framing !== 'wide' && ch !== FOC && !(ch.spec && ch.spec.badge_to !== undefined) && !(ch.spec && ch.spec.extra && eb)) continue;   // 21/12 sauf la foule notée (« la NOTE » : tout le couloir porte un chiffre)   // 13/12 « film » : un seul sujet par plan, badge seulement sur lui (ou sur qui voit son compteur changer)
     const b = ch.spec && (ch.spec.badge ?? (built.shot.badges || {})[ch.spec.role] ?? (ch.spec.extra && eb ? (Array.isArray(eb) ? eb[ei % eb.length] : String(Math.round(300 + ((ei * 7919 + 13) % 997) * 1.2)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) : undefined)); if (b === undefined || b === null) continue;
     const bx = (a.x + 1) / 2 * RW, by = (1 - a.y) / 2 * RH;
     // caché par un perso plus proche (tête ou corps) : pas de badge, comme chez TOI
     if (heads.some(o => o !== hd && o.d < hd.d - 0.2 && ((Math.hypot(o.x - bx, o.y - by) < o.r * 1.25) || (Math.abs(o.x - bx) < o.r * 1.5 && by > o.y)))) continue;
     const bt = ch.spec.badge_to, bat = ch.spec.badge_at ?? 0.5, rk = bt !== undefined ? clamp((tShot - bat) / 0.35) : 1;
-    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', red: !!(ch.spec.badge_red), bad: !!(ch.spec.badge_bad), delta: bt !== undefined && tShot < bat ? undefined : ch.spec.badge_delta, k: bt !== undefined ? clamp((tShot - bat) / 1.1) : Math.min(1, tShot / 0.9) }); }
+    if (a.z < 1 && a.x > -1.2 && a.x < 1.2) badges.push({ x: bx, y: by, d: hd.d, size: hd.r, text: bt !== undefined && rk > 0 ? String(bt) : String(b), roll: bt !== undefined && rk > 0 && rk < 1 ? { from: String(b), to: String(bt), k: rk } : null, icon: ch.spec.badge_icon || built.shot.badge_icon || SPEC.badge_icon || 'breath', W: RW, H: RH, red: !!(ch.spec.badge_red), bad: !!(ch.spec.badge_bad), delta: bt !== undefined && tShot < bat ? undefined : ch.spec.badge_delta, k: bt !== undefined ? clamp((tShot - bat) / 1.1) : Math.min(1, tShot / 0.9) }); }
   badges.sort((p, q) => q.d - p.d);
   const labels = [];   // 14/12 étiquette « talent copié » : posée au-dessus de la main droite du perso (sinon de la tête)
   // 16/12 l'étiquette ne va jamais sur un plan d'insert (gros plan dessiné : la main n'est plus celle du perso) et ne couvre jamais un visage

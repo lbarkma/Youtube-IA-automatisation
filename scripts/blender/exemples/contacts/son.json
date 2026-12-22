@@ -1,0 +1,2 @@
+{"duree": 7.2, "bpm": 104, "musique": {"type": "piano_joyeux", "debut": 0.0, "volume": 0.8}, "ambiance": {"type": "gare", "volume": 0.4},
+ "bruits": [[2.0, "pop", 0.5], [3.2, "whoosh", 0.3], [4.4, "piece", 0.7], [5.4, "bip_rec", 0.4, null, 0.2], [0.2, "pas_suite", 0.25, 2.0, -0.4]]}

@@ -9,6 +9,8 @@ etsi.anim3d.longue_auto (format "short") → voix ElevenLabs + mise en scène au
 
 from __future__ import annotations
 
+import re
+
 import json
 import os
 from pathlib import Path
@@ -91,7 +93,8 @@ class FilmShort(BaseModel):
     short_title: str = Field(description="Titre YouTube du Short (< 70 caractères) = la question « Et si tu … ? » de la 1re réplique, "
                              "mot clé en MAJUSCULES, 1 emoji à la fin, sans #Shorts")
     tags: list[str]
-    vote: str = Field(description="Le choix A ou B posé à la fin, en une phrase (« A : … / B : … »)")
+    vote: str = Field(description="Le dilemme A ou B posé à la fin, entre DEUX PERSONNES qu'on aime, en une phrase "
+                      "(« A : tu vas au café avec Léa / B : tu rattrapes Théo »). Jamais garder ou non le pouvoir.")
     roles: list[FilmRole] = Field(description="Tous les personnages SAUF hero (déjà défini : toi, sweat bleu)")
     scenes: list[FilmScene] = Field(description="1 à 3 scènes (lieux)")
 
@@ -101,19 +104,31 @@ SYSTEM = """Tu écris des Shorts YouTube français de 30 à 40 secondes pour la 
 Le spectateur est « tu » (le héros, rôle hero). Le narrateur (who = narr) lui parle à la 2e personne.
 
 RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
-1. Une idée en une phrase, sur « toi » : un pouvoir rêvé, compréhensible sans contexte.
-2. 1re réplique (17/12, stats Studio) = la QUESTION du concept dite par le narrateur (who = narr, on = hero) :
-   « Et si tu … ? » en 12 mots max, mot clé en MAJUSCULES, et l'étiquette (label_role + label_text) du pouvoir sur un
-   AUTRE perso visible dès cette 1re image. Nos 5 Shorts à 10-32 k vues ouvraient tous ainsi (75-78 % « ont continué ») ;
+1. Une idée en une phrase, sur « toi » : un pouvoir rêvé, compréhensible sans contexte. Le pouvoir est de préférence un
+   CHIFFRE ou un MOT visible au-dessus des personnes (note /10, jauge, compteur, mot) qui CHANGE EN DIRECT (2 → 7, 10 → 0)
+   au fil des répliques (label_text mis à jour sur le même perso) : il se lit sans le son, sur tout le monde.
+   Pour un chiffre, label_text = la VALEUR SEULE (« 2/10 », « 75 % », « 3 ») : le moteur l'affiche en grand panneau
+   coloré au-dessus de la tête, fait défiler le chiffre quand il change (10/10 → 0/10) et note aussi toute la foule.
+2. 1re réplique (17/12, stats Studio) = la QUESTION du concept dite par le narrateur (who = narr) :
+   « Et si tu … ? » en 12 mots max, mot clé en MAJUSCULES. on = la PERSONNE VISÉE (ta crush, pas hero) et son
+   étiquette (label_role = cette personne, label_text = son chiffre) : la 1re image est SON visage avec le chiffre
+   au-dessus (21/12 : « la NOTE » ouvre sur le visage de Léa avec « 2/10 » dès l'image 1 → 75,7 % ont continué ;
+   « combien de FOIS » ouvrait sur le héros seul, sans chiffre pendant 2,5 s → 56 %). Nos 5 Shorts à 10-32 k vues ouvraient tous ainsi (75-78 % « ont continué ») ;
    ceux qui ouvraient au milieu d'un dialogue (« Madame, j'ai volé… ») plafonnent à 1-2 k (62-69 % « ont continué »).
 3. 2e réplique (avant 4 s) : le pouvoir EN ACTION sur cette autre personne (sa pensée, son secret, sa réaction), choc ou
    gêne immédiat. Jamais de réveil, de plan vide ou d'heure seule.
 4. Ça monte toutes les ~10 s : 3 situations de plus en plus fortes, chacune avec une personne qui RÉAGIT (gêne, choc, rire).
-5. Retournement avant la fin (un ami, la crush, la famille : la révélation qui change tout).
-6. Dernière réplique (narr, on = hero) : un choix A ou B clair + « Dis-le en commentaire. »
-7. Humour et gêne d'abord, ton léger. Pas de mort, pas d'accident, pas de petite sœur en danger.
-8. Personnages de 18 ans et plus (étudiants, coloc, premier job) ou famille ; rien de séduisant ni d'explicite.
-9. CE QUE DIT LA VOIX SE VOIT (Bryan, 14/12 : « les images ne suivent pas la voix ») :
+5. Trois personnages que tout le monde connaît : TA CRUSH, TON MEILLEUR AMI, un adulte (prof, parent, patron).
+6. RETOURNEMENT SOCIAL dans les 10 dernières secondes (20/12, « la NOTE » : 40,5 k vues, 136 commentaires, +159 abonnés) :
+   ce que le pouvoir t'a fait gagner BLESSE quelqu'un que tu aimes (ton meilleur ami l'aimait aussi : sa note passe de
+   10 à 0 parce que TU as dit oui à ta crush). La victoire se paie, le spectateur se sent coupable et veut trancher.
+7. Dernière réplique (narr, on = hero) : un DILEMME A/B entre DEUX PERSONNES qu'on aime (ta crush ou ton meilleur ami,
+   ta famille ou ta crush, toi ou ton ami), sans bonne réponse, + « Dis-le en commentaire. » JAMAIS « tu gardes le
+   pouvoir ou pas », « tout lire ou rien », « une grosse chance ou une petite » : ces fins sans personne à choisir font
+   2 à 14 commentaires (« MENSONGES » : 78,7 % ont continué mais 8,5 k vues, 2 commentaires).
+8. Humour et gêne d'abord, ton léger. Pas de mort, pas d'accident, pas de petite sœur en danger.
+9. Personnages de 18 ans et plus (étudiants, coloc, premier job) ou famille ; rien de séduisant ni d'explicite.
+10. CE QUE DIT LA VOIX SE VOIT (Bryan, 14/12 : « les images ne suivent pas la voix ») :
    - tout ce que la voix dit lire, voir écrit, voir au-dessus de quelqu'un (secret, pensée, chiffre) est AFFICHÉ :
      label_role + label_text sur la réplique où on le découvre (le texte affiché = ce que dit la voix, en court) ;
    - un objet nommé est montré (show) ou tenu ; une action dite (manger, tomber, brûler, courir) est jouée (do) ;
@@ -122,7 +137,7 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
      objet de la liste (jamais un objet qu'on ne verra pas) ;
    - une sensation physique (douleur, pincement, brûlure, faim) se voit : la réplique montre (on) celui qui la CAUSE en
      train d'agir (do), puis celui qui la RESSENT qui réagit (do + expr) ; celui qui agit est bien celui qu'on montre.
-10. LE POUVOIR SE VOIT DANS L'IMAGE (16/12, Short « respirer sous l'eau » bloqué : on voyait le héros debout et SEC au
+11. LE POUVOIR SE VOIT DANS L'IMAGE (16/12, Short « respirer sous l'eau » bloqué : on voyait le héros debout et SEC au
    bord du bassin pendant « vingt minutes sous l'eau ! ») : le moteur ne montre que des persos debout, assis ou qui marchent
    dans un décor, des objets dans la main, des étiquettes, des bulles, des effets (hearts, stars, money, confetti, rain).
    Il ne sait PAS montrer : sous l'eau, voler, rapetisser/grandir, se transformer, devenir invisible, se téléporter,
@@ -141,22 +156,42 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
     sets = "\n".join(f"- {k} : {v}" for k, v in SETS_HELP.items())
     prompt = (f"Concept (déjà un succès en vidéo longue chez TOI / MrCoolBoy) : {question}\n\n"
               f"Écris le Short. Décors disponibles et leurs places :\n{sets}\n\n"
-              "Vérifie avant de répondre : 1re réplique = narr « Et si tu … ? » avec l'étiquette du pouvoir sur une autre personne ; "
-              "2e réplique = le pouvoir en action ; fin A/B ; "
+              "Vérifie avant de répondre : 1re réplique = narr « Et si tu … ? » filmée sur la personne visée (on = elle) avec son chiffre (label) ; "
+              "2e réplique = le pouvoir en action ; retournement où quelqu'un que tu aimes paie le prix ; "
+              "fin = dilemme A/B entre deux PERSONNES (jamais garder ou non le pouvoir) ; "
               "chaque perso a une raison crédible d'agir ; 30-40 s.")
     fs = ask_structured(cfg, SYSTEM, prompt, FilmShort)
     for _ in range(2):   # 14-15/12 : tout ce que dit la voix doit être à l'image, sinon le script est réécrit
-        bad = unseen_lines(fs) + invalid_lines(fs)
+        bad = unseen_lines(fs) + invalid_lines(fs) + power_vote(fs) + static_score(fs)
         if not bad:
             bad = review_visible(cfg, fs)
         if not bad:
             break
         log.warning("Short film : %d réplique(s) dont l'image ne suit pas la voix, réécriture : %s", len(bad), bad)
         fs = ask_structured(cfg, SYSTEM, prompt + "\n\nATTENTION, version précédente REFUSÉE car l'image ne montrerait pas ce que "
-                            "dit la voix (règle 9). Problèmes : " + " | ".join(bad), FilmShort)
+                            "dit la voix (règle 10) ou que la fin n'est pas un dilemme entre deux personnes (règle 7). Problèmes : " + " | ".join(bad), FilmShort)
     fs.question = question
     _force_question_hook(fs)
+    _hook_on_target(fs)
     return fs
+
+
+def _hook_on_target(fs: FilmShort) -> None:
+    """21/12 (Short « combien de FOIS » : 56 % ont continué contre 75,7 % pour « la NOTE ») : la 1re image doit montrer
+    le pouvoir. La 1re réplique filme donc la personne visée avec son étiquette (chiffre) dès l'image 1, jamais le héros
+    seul. On prend la 1re étiquette d'un perso de la 1re scène."""
+    if not fs.scenes or not fs.scenes[0].lines:
+        return
+    first = fs.scenes[0].lines[0]
+    cast0 = {c.partition("=")[0].strip() for c in fs.scenes[0].cast}
+    lab = next((ln for ln in fs.scenes[0].lines if ln.label_text.strip() and ln.label_role and ln.label_role != "hero"
+                and ln.label_role in cast0), None)
+    if lab is None:
+        return
+    if first.on in ("", "hero") or not first.label_text.strip():
+        fs.scenes[0].lines[0] = first.model_copy(update={"on": (first.label_role if first.label_role in cast0 and first.label_role != "hero" else lab.label_role) if first.on in ("", "hero") else first.on,
+                                                          "label_role": first.label_role or lab.label_role,
+                                                          "label_text": first.label_text or lab.label_text})
 
 
 def _force_question_hook(fs: FilmShort) -> None:
@@ -179,6 +214,32 @@ def _force_question_hook(fs: FilmShort) -> None:
     if not fs.short_title.strip().lower().startswith("et si"):
         emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", fs.short_title)
         fs.short_title = (q + (" " + emo[-1] if emo else ""))[:95]
+
+
+POWER_VOTE = ("pouvoir", "garder", "garde ", "rien du tout", "rien lire", "ne rien", "toute ta vie", "petite chance",
+              "grosse chance", "jamais mentir", "perdre ton", "rester normal", "redevenir")
+
+
+def static_score(fs: FilmShort) -> list[str]:
+    """21/12 (« la NOTE ») : un pouvoir chiffré doit CHANGER en direct sur au moins une personne (Théo 10 → 0)."""
+    vals: dict[str, set[str]] = {}
+    for sc in fs.scenes:
+        for ln in sc.lines:
+            if ln.label_role and SCORE_RE.match(ln.label_text or ""):
+                vals.setdefault(ln.label_role, set()).add(ln.label_text.strip())
+    if vals and max(len(v) for v in vals.values()) < 2:
+        return ["le chiffre au-dessus des têtes ne change jamais : fais-le monter ou chuter en direct sur un proche "
+                "(même label_role, nouvelle valeur) au moment du retournement (règle 1 et 6)"]
+    return []
+
+
+def power_vote(fs: FilmShort) -> list[str]:
+    """20/12 (« la NOTE » 136 commentaires vs « MENSONGES » 2) : la fin doit opposer deux PERSONNES, jamais
+    « garder le pouvoir ou pas ». Renvoie le vote s'il a la forme refusée."""
+    v = fs.vote.lower()
+    if any(w in v for w in POWER_VOTE):
+        return [f"fin A/B refusée (règle 7, doit opposer deux personnes) : {fs.vote}"]
+    return []
 
 
 SEEN_WORDS = ("tu lis", "lis :", "c'est écrit", "est écrit", "écrit :", "au-dessus", "clignote", "s'affiche", "affiché", "tu vois écrit")
@@ -295,10 +356,30 @@ def to_longue_script(fs: FilmShort) -> dict:
                 cast[d["who"]] = next((p for p in ("a", "b", "c", "d") if p not in cast.values()), "a")
         scenes.append({"set": sc.set, "cast": cast, "lines": lines})
     _label_from_first_image(scenes)
+    crowd = crowd_scores(scenes)
     return {"format": "short", "title": fs.question,
-            "spec": {"real": True, "exposure": 1.1, "extras_badges": False, "skin": "beige",
+            "spec": {"real": True, "exposure": 1.1, "extras_badges": crowd or False, **({"badge_icon": "score"} if crowd else {}), "skin": "beige",
                      "grade": {"tintH": [0.035, 0.015, -0.03], "sat": [1.0, 1.12, 1.04]}, "roles": roles},
             "voices": voices, "scenes": scenes}
+
+
+SCORE_RE = re.compile(r"^\s*[+-]?\d+(?:[.,]\d+)?\s*(/\s*(\d+)|%)?\s*$")
+
+
+def crowd_scores(scenes: list[dict]) -> list[str]:
+    """21/12 (« la NOTE », 56 k vues) : quand le pouvoir est un CHIFFRE au-dessus des têtes, toute la foule en porte un
+    (le couloir entier noté) : le pouvoir se lit sur tout le monde dès le plan large. Renvoie les valeurs des figurants."""
+    for sc in scenes:
+        for d in sc["lines"]:
+            m = SCORE_RE.match(str((d.get("label") or {}).get("text", "")))
+            if m:
+                if m.group(2):
+                    n = int(m.group(2))
+                    return [f"{max(0, min(n, round(n * f)))}/{n}" for f in (0.4, 0.7, 0.2, 0.8, 0.5, 0.3, 0.6, 0.9)]
+                if m.group(1) and "%" in m.group(1):
+                    return [f"{v} %" for v in (35, 72, 18, 84, 51, 27, 63, 91)]
+                return [str(v) for v in (4, 7, 2, 8, 5, 3, 6, 9)]
+    return []
 
 
 def _label_from_first_image(scenes: list[dict]) -> None:

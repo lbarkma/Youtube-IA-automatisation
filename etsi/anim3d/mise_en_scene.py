@@ -847,7 +847,7 @@ class Stage:
                     self.add(s0, s1, fr, [self.char(new, "shock" if i == 1 else "look_around", "shock" if i == 1 else "nervous")], focus=0, **({"fx": ["sparkle"]} if i == 1 else {}))
             return
 
-        if do == "write":
+        if do == "write" and "board_write" in self.G["slots"]:   # 19/12 RÈGLE : écrire AU TABLEAU seulement dans un décor qui a un tableau ; ailleurs (crêperie…) « write » = geste générique (écrit sur une feuille), jamais de plantage
             if bt.get("board"):
                 self.board = {"text": bt["board"], "write_start": round(a + 0.3, 2), "write_end": round(b - 0.2, 2)}
             self.pos[who] = self.G["slots"]["board_write"]; self.seated[who] = False; self.slot[who] = None
@@ -1106,8 +1106,15 @@ def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
                 if t1 <= s["start"] + 0.05:   # déjà effacé avant ce plan
                     continue
                 lab = {k: L[k] for k in ("icon", "text", "hours", "scale") if k in L}
+                if len(ev) > 1 and ev[-2][2].get("text") != L.get("text"):   # 21/12 valeur précédente : le chiffre défile (10 → 0)
+                    lab["prev"] = ev[-2][2].get("text")
                 lab.update(t0=round(t0, 3), t1=round(t1, 3))
-                if t0 >= s["start"] - 0.01:
+                # 22/12 : déjà là dès la 1re image du Short (sinon on ouvre sur un perso sans chiffre), et pas de
+                # nouvelle apparition quand la même valeur est redite (le « 12 % » s'effaçait puis revenait)
+                same = (len(ev) > 1 and ev[-2][2].get("text") == L.get("text")
+                        and not any(e[1] == c["role"] and e[2].get("off") and ev[-2][0] < e[0] <= t0 for e in labs))
+                first = s["start"] < 0.3
+                if t0 >= s["start"] - 0.01 and not same and not first:
                     lab["at"] = round(t0 - s["start"], 2)
                 if t1 < s["end"] - 0.05 and t1 < end_all:   # 14/12 le talent S'EFFACE pendant ce plan (l'étiquette se désagrège)
                     lab["off_at"] = round(max(0.0, t1 - s["start"]), 2)

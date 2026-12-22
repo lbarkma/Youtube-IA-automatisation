@@ -113,3 +113,25 @@ Donc, pour chaque prochain Short :
 2. Un retournement social avant la fin : quelqu'un que tu aimes est blessé par ce que le pouvoir t'a fait gagner.
 3. Le pouvoir est un chiffre ou un mot visible au-dessus des personnes et qui change en direct (note, jauge, compteur, mot).
 4. Trois personnages connus de tous : la crush, le meilleur ami, un adulte (prof, parent).
+
+## Shorts faits à la main au niveau du jardin (22/12)
+
+Bryan (22/12) : « à partir de maintenant tous les Shorts seront faits comme Jardin, avec Blender, de nouveaux décors, des persos
+plus souples », puis « tu fais tout à la main comme tu as fait pour Jardin pour tous les prochains Shorts ».
+
+- **Tous les Shorts Ifstorm** sont mis en scène à la main dans Blender, plan par plan. Le Short automatique en 2D n'est plus
+  programmé (`video-quotidienne.yml` et `ifstorm-relais.yml` ne partent plus tout seuls). Absurville n'est pas concernée.
+- **La référence** : `scripts/blender/exemples/jardin_une_nuit/` (image, angles, montage, animation) et
+  `scripts/blender/exemples/fois_1/` (le même niveau sur une histoire complète avec voix, chiffres et choix A/B).
+- **Persos** : cartes souples (`cartes_toi.js` / `cartes_toi.py`), qui regardent ce dont ils parlent, tiennent et se passent les
+  objets. Pas les persos 3D de `toi_lib.py`, pas l'ancien moteur 2D.
+- **Décors** : matières peintes, vraies plantes, soleil (section suivante). Un nouveau lieu ou un lieu rhabillé à chaque Short :
+  le même décor nu ne revient pas deux Shorts de suite.
+- **Fabrication** : script relu → voix → `1_serrer.py` → persos → scène → une image fixe par plan, corrigée jusqu'à ce qu'elle
+  soit bonne → `verifier_plans.py` → rendu GitHub (`blender-scene.yml`) → revue de toute la vidéo avec le son → programmation.
+- **Aucun Short ne sort pour remplir un créneau** : s'il n'est pas au niveau, on décale.
+
+## Décors des Shorts Blender (21/12)
+
+Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §20).
+Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet choc entre en entier dans l'image.
