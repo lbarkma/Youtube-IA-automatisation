@@ -1,0 +1,154 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ? 💸",
+ "concept_source": "formule NOTE : un prix au-dessus de chaque tête (Short du 29/12)",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a5a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#ff8a3a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#5a3a1a"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "soeur": {
+    "top": "cardigan",
+    "color": "#ffc21e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#4a6ab8",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#8a8a96"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "soeur": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "lea": "stove",
+    "prof": "chair",
+    "soeur": "door_k",
+    "theo": "chair"
+   },
+   "lines": [
+    {
+     "who": "theo",
+     "text": "[offended] Moi, te trahir ? Jamais de la vie !",
+     "show": "au-dessus de Théo : 20 €"
+    },
+    {
+     "who": "narr",
+     "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?"
+    },
+    {
+     "who": "narr",
+     "text": "Théo, ton meilleur ami : vingt euros.",
+     "show": "20 €"
+    },
+    {
+     "who": "theo",
+     "text": "[whispers] Quinze, si c'est en espèces.",
+     "show": "20 € devient 15 €"
+    },
+    {
+     "who": "narr",
+     "text": "Ta petite sœur : un bonbon.",
+     "show": "un bonbon au-dessus de sa tête"
+    },
+    {
+     "who": "soeur",
+     "text": "[excited] Maman ! C'est lui qui a cassé la télé !",
+     "show": "elle a déjà le bonbon"
+    },
+    {
+     "who": "narr",
+     "text": "Ton prof : zéro.",
+     "show": "0 €"
+    },
+    {
+     "who": "prof",
+     "text": "[proudly] Il copie, au fond à gauche. C'est gratuit !"
+    },
+    {
+     "who": "narr",
+     "text": "Et Léa, ta crush : un million.",
+     "show": "1 000 000 €"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Un million ? Elle m'adore !"
+    },
+    {
+     "who": "narr",
+     "text": "Sauf que son chiffre s'effondre.",
+     "show": "1 000 000 devient 0"
+    },
+    {
+     "who": "lea",
+     "text": "[whispers] Théo prépare un truc dans ton dos."
+    },
+    {
+     "who": "hero",
+     "text": "[angry] Il me trahit… pour quinze euros ?"
+    },
+    {
+     "who": "lea",
+     "text": "[sad] Il a vendu sa console pour ta fête surprise. Il lui manquait quinze euros.",
+     "show": "la pancarte « à vendre » et la console"
+    },
+    {
+     "who": "narr",
+     "text": "Et le chiffre de Théo devient : jamais.",
+     "show": "15 € devient JAMAIS"
+    },
+    {
+     "who": "lea",
+     "text": "[playfully] Ce soir, c'est ciné, toi et moi ?",
+     "show": "deux places de cinéma"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu pars avec Léa. B : tu vas à la fête de Théo."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, ton prix… c'est combien ?",
+     "show": "? au-dessus du héros"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}
