@@ -1,1 +1,0 @@
-{"name": "short_fois_1", "dossier": "scripts/blender/exemples/fois_1", "prep": ["python 2_persos.py"], "rendus": {"K": [[71, 200]], "G": [[19, 70], [201, 588], [623, 727], [1351, 1375], [1518, 1553], [1695, 1736]], "M": [[1, 18], [498, 544], [566, 670], [728, 1350], [1376, 1517], [1554, 1694], [1737, 1799]]}, "chunks": 20, "montage": "montage.json"}

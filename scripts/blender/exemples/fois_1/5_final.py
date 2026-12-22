@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parents[1])]
 import son_toi as ST
-from temps import D, DEB, E, FIN, L, T, w
+from temps import D, DEB, E, F, FIN, L, T, w
 SR = ST.SR; R = DEB
 
 def sonnerie(d):
@@ -44,7 +44,7 @@ def mixer_voix(voix, tmp):
 
 FT = lambda n: ImageFont.truetype(str(ICI.parents[3] / 'assets/fonts/Fredoka-Bold.ttf'), n)
 JAUNE = re.compile(r"^(\d+|un|deux|dix|cent|cents|cinq|mille|jamais|toi|demain|promis|fois)[!?.…,:»]*$", re.I)
-def sous_titre(im, txt, dt, y0=1372):
+def sous_titre(im, txt, dt, y0=1500):
     d = ImageDraw.Draw(im); mots = txt.split(); n = 96; f = FT(n)
     lignes, cur = [], []
     for m in mots:
@@ -61,7 +61,7 @@ def sous_titre(im, txt, dt, y0=1372):
         y += 118
 def choix(im, t):
     d = ImageDraw.Draw(im); tA, tB = w(19, 'A') - .05, w(19, 'B') - .05
-    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1200), (tB, 'B', 'Partir avec Léa', '#3f8cff', 1335)):
+    for t0, lettre, txt, col, y in ((tA, 'A', 'Rester avec Mamie', '#ff4f6a', 1325), (tB, 'B', 'Partir avec Léa', '#3f8cff', 1455)):
         if not t0 <= t < T[20]: continue
         k = max(.4, min(1, (t - t0) / .16)); k = k + .12 * math.sin(math.pi * k); ww, h = 840 * k, 122 * k; x0, y0 = 540 - ww / 2, y - h / 2
         d.rounded_rectangle([x0, y0 + 9, x0 + ww, y0 + h + 9], h / 2, fill='#2b2470'); d.rounded_rectangle([x0, y0, x0 + ww, y0 + h], h / 2, fill=col, outline='#2b2470', width=8)
@@ -71,14 +71,17 @@ def main(src, voix, caps, sortie):
     a = mixer_voix(voix, tmp); a = a / (np.abs(a).max() + 1e-9) * .89; ST.ecrire(a, tmp + '/s.wav')
     caps = json.load(open(caps)) if caps != '-' else []
     i = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-'], stdout=subprocess.PIPE)
-    o = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', '-i', tmp + '/s.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '2500k', '-bufsize', '5000k', '-pix_fmt', 'yuv420p', '-map_metadata', '-1', '-movflags', '+faststart', '-shortest', sortie], stdin=subprocess.PIPE)
-    n = 0
+    o = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', '-i', tmp + '/s.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '2250k', '-bufsize', '4500k', '-pix_fmt', 'yuv420p', '-map_metadata', '-1', '-movflags', '+faststart', '-shortest', sortie], stdin=subprocess.PIPE)
+    n, garde = 0, None; tete = [i.stdout.read(W * H * 3) for _ in range(12)]
+    tete = tete[:5:-1] + tete[6:]   # 1re image de la vidéo = chiffre déjà en place (au rendu il grossit pendant 6 images) : on joue 11 → 6 puis 6 → 11
     while True:
-        b = i.stdout.read(W * H * 3)
+        b, garde = garde or (tete.pop(0) if tete else i.stdout.read(W * H * 3)), None
         if len(b) < W * H * 3: break
-        t = (n + .5) / 24; im = Image.frombytes('RGB', (W, H), b)
+        t = (n + .5) / 24
+        if n + 1 == F(DEB['m17']): b = garde = i.stdout.read(W * H * 3)   # 1re image du dernier plan : le chiffre y est encore à 500 → on montre deux fois la suivante
+        im = Image.frombytes('RGB', (W, H), b)
         c = [c for c in caps if c['s'] - .02 <= t < c['e'] + .10]
-        if c: sous_titre(im, c[-1]['w'], t - c[-1]['s'], 1470 if w(19, 'A') - .1 <= t < T[20] else 1372)
+        if c and not (c[-1]['w'].rstrip('. ') in ('deux', 'Cent', 'Dix', 'UN') and any(DEB[p] <= t < FIN[p] for p in ('g4', 'm15'))): sous_titre(im, c[-1]['w'], t - c[-1]['s'], 1580 if w(19, 'A') - .1 <= t < T[20] else 1500)
         choix(im, t); o.stdin.write(im.tobytes()); n += 1
     o.stdin.close(); o.wait(); print(n, 'images', round(n / 24, 2), 's', os.path.getsize(sortie) // 1000, 'ko')
 if __name__ == '__main__': main(*sys.argv[1:5])
