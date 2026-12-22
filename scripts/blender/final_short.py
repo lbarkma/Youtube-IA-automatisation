@@ -66,6 +66,9 @@ def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix
         b = tete.pop(0) if tete else lire()
         if len(b) < W * H * 3: break
         t = (n + .5) / fps; im = Image.frombytes('RGB', (W, H), b); c = [c for c in caps if c['s'] - .02 <= t < c['e'] + .10]
-        if c: sous_titre(im, c[-1]['w'], t - c[-1]['s'], J, next((y for a, b, y in hauteurs if a - 1e-6 <= t < b), 1605 if vote[0] - .05 <= t < vote[1] else 1500))
+        if c:
+            y = next((y for a, b, y in hauteurs if a - 1e-6 <= t < b), 1605 if vote[0] - .05 <= t < vote[1] else 1500); nb = sum(k[0] <= t < k[1] for k in choix); haut = min(y_choix[len(y_choix) - nb:], default=9e9)
+            if nb and abs(y - haut) < 125 or nb and haut < y < max(y_choix) + 125: y = haut - 140   # jamais derrière un bouton de vote
+            sous_titre(im, c[-1]['w'], t - c[-1]['s'], J, y)
         cartouches(im, t, choix, y_choix); o.stdin.write(im.tobytes()); n += 1
     o.stdin.close(); assert o.wait() == 0; print(n, 'images', round(n / fps, 2), 's', os.path.getsize(sortie) // 1000, 'ko')
