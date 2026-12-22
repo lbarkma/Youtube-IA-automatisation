@@ -41,7 +41,9 @@ function serve() {
   // bundled = Chromium de Playwright : secours quand Chrome du runner bloque sur une image (14/12, GitHub seulement)
   const launch = (bundled = false) => chromium.launch({
     ...(process.env.CHROME_PATH && !bundled ? { executablePath: process.env.CHROME_PATH } : {}),
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+    // 22/12 : canevas 2D dessinés par le processeur. Accélérés, sur GitHub, ils n'étaient plus effacés d'une image à l'autre
+    // (panneaux et sous-titres empilés). Essai comparé sur GitHub, mêmes 14 images : sans = défaut, avec = propre et 40 % plus rapide.
+    args: ['--disable-accelerated-2d-canvas', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
   const browsers = [];
   const per = Math.ceil(total / par);
