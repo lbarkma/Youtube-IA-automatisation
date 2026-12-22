@@ -1,1 +1,1 @@
-{"name": "short_sous_eau", "dossier": "scripts/blender/exemples/sous_eau_1", "prep": ["python 2_persos.py"], "rendus": {"P": [1, 429], "A": [430, 641], "Q": [642, 829]}, "chunks": 20, "montage": "montage.json", "essai": 2}
+{"name": "short_sous_eau", "dossier": "scripts/blender/exemples/sous_eau_1", "prep": ["python 2_persos.py"], "rendus": {"P": [1, 429], "A": [430, 641], "Q": [642, 829]}, "chunks": 20, "montage": "montage.json", "essai": 3}
