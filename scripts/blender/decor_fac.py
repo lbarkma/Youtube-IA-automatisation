@@ -33,25 +33,25 @@ def _lampe(nom, e, s, col, lo, ro=(0, 0, 0), genre='AREA'):
     return o
 
 
-def _tableau_noir(titre, sous):
+def _tableau_noir(titre, sous, camembert='3 % = tout'):
     p = f'{TMP}/tableau.png'; os.makedirs(TMP, exist_ok=True); W, H = 1680, 620; r = np.random.default_rng(4); im = Image.new('RGB', (W, H), '#1f6a58'); d = ImageDraw.Draw(im)
     for _ in range(26):   # traces d'éponge
         x, y = r.integers(-100, W), r.integers(0, H); d.line([x, y, x + r.integers(200, 700), y + r.integers(-30, 30)], fill='#2a7864', width=int(r.integers(20, 70)))
     im = im.filter(ImageFilter.GaussianBlur(14)); d = ImageDraw.Draw(im); c = '#f6fff6'
     d.text((90, 60), 'CHAPITRE 7', font=_font(76), fill='#ffe27a'); d.text((90, 160), titre, font=_font(170), fill=c); d.line([92, 356, 92 + d.textlength(titre, font=_font(170)), 350], fill='#ff9a8a', width=12)
     for i, t in enumerate(sous): d.ellipse([100, 418 + 84 * i, 126, 444 + 84 * i], fill='#ffe27a'); d.text((156, 392 + 84 * i), t, font=_font(62), fill=c)
-    d.ellipse([1290, 90, 1590, 390], outline=c, width=8); [d.line([1440, 240, 1440 + 150 * math.cos(a), 240 + 150 * math.sin(a)], fill=c, width=7) for a in (-1.57, .4, 2.3)]; d.text((1330, 420), '3 % = tout', font=_font(50), fill='#9fe0ff')
+    d.ellipse([1290, 90, 1590, 390], outline=c, width=8); [d.line([1440, 240, 1440 + 150 * math.cos(a), 240 + 150 * math.sin(a)], fill=c, width=7) for a in (-1.57, .4, 2.3)]; d.text((1330, 420), camembert, font=_font(50), fill='#9fe0ff')
     im.save(p); return p
 
 
-def amphi(sc, titre='LA TRICHE', sous=("Pourquoi c'est mal", 'Les conséquences'), rangs=5):
+def amphi(sc, titre='LA TRICHE', sous=("Pourquoi c'est mal", 'Les conséquences'), rangs=5, camembert='3 % = tout'):
     """Amphi en bois clair : tableau, pupitre, gradins qui montent, hautes fenêtres à gauche, appliques."""
     bois, clair, mur = MP.matiere('planches', '#c8803f', .55, (0, 90, 0)), MP.matiere('planches', '#e8b070', .45, (0, 90, 0)), MP.matiere('crepi', '#f6dcae', .8, varie=.10); lam = MP.matiere('planches', '#2f7f8f', .5); sol = MP.matiere('planches', '#a8663a', .9)
     X, H, YF, YB = 4.2, 5.6, 5.0, -7.2; blanc = uni('#fff6e4', .5)
     boite('sol', (-X, YB, -.1), (X, YF, 0), sol, 0); boite('plafond', (-X, YB, H), (X, YF, H + .1), MP.matiere('crepi', '#fff0d4', .9), 0); boite('estrade', (-X, 2.9, 0), (X, YF, .16), bois, .02)
     # mur du tableau
     boite('mur_t', (-X, YF, 0), (X, YF + .2, H), mur, 0); boite('lam_t', (-X, YF - .05, .16), (X, YF, 1.05), lam, .006); boite('cim_t', (-X, YF - .08, 1.05), (X, YF, 1.13), clair, .012)
-    boite('tab_cadre', (-2.2, YF - .10, 1.28), (2.2, YF - .02, 2.96), bois, .02); image('tableau', _tableau_noir(titre, sous), 4.2, 1.55, (0, YF - .112, 2.12), (R90, 0, 0), emit=.12); boite('tab_craie', (-2.1, YF - .22, 1.24), (2.1, YF - .08, 1.29), bois, .012)
+    boite('tab_cadre', (-2.2, YF - .10, 1.28), (2.2, YF - .02, 2.96), bois, .02); image('tableau', _tableau_noir(titre, sous, camembert), 4.2, 1.55, (0, YF - .112, 2.12), (R90, 0, 0), emit=.12); boite('tab_craie', (-2.1, YF - .22, 1.24), (2.1, YF - .08, 1.29), bois, .012)
     [boite(f'craie{i}', (-1.6 + .22 * i, YF - .18, 1.29), (-1.52 + .22 * i, YF - .16, 1.31), uni(c, .8), .004) for i, c in enumerate(('#ffffff', '#ffe27a', '#ff9a8a', '#9fe0ff'))]; boite('eponge', (1.2, YF - .19, 1.29), (1.4, YF - .11, 1.35), uni('#ffd23a', .9), .015)
     cylindre('horloge', (3.05, YF - .06, 2.6), .27, .27, .05, uni('#2b3a6a', .4), 40, .01, axe=(0, 1, 0)); cylindre('horloge_f', (3.05, YF - .075, 2.6), .235, .235, .02, uni('#fffaf0', .5), 40, 0, axe=(0, 1, 0)); [tuyau('aig', [(3.05, YF - .085, 2.6), (3.05 + dx, YF - .085, 2.6 + dz)], .010, uni(ENCRE, .5)) for dx, dz in ((.09, .10), (-.03, .18))]
     for i, (x, c) in enumerate(((-3.35, '#e8503a'), (-2.75, '#3f7ac8'))): boite(f'affiche{i}', (x - .22, YF - .03, 1.75), (x + .22, YF - .01, 2.4), uni(c, .7), .004); boite(f'aff_b{i}', (x - .15, YF - .04, 1.95), (x + .15, YF - .03, 2.25), uni('#fff0c8', .7), .003)

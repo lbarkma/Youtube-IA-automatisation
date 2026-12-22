@@ -121,11 +121,11 @@
     },
     {
      "who": "hero",
-     "text": "[angry] Il me trahit… pour vingt euros ?"
+     "text": "[angry] Il me trahit… pour quinze euros ?"
     },
     {
      "who": "lea",
-     "text": "[sad] Il a vendu sa console pour ta fête surprise. Il lui manquait vingt euros.",
+     "text": "[sad] Il a vendu sa console pour ta fête surprise. Il lui manquait quinze euros.",
      "show": "la pancarte « à vendre » et la console"
     },
     {

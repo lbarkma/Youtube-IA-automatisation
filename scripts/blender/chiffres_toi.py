@@ -141,6 +141,8 @@ class Chiffres:
             r = max(v2.co.x for v2 in o.data.vertices) * 2
             if demi > 0 and abs(q.x) < demi:   # tête dans l'image : le chiffre reste ENTIER à l'écran (réduit s'il est trop large, décalé s'il touche le bord)
                 h1 = min(h1, 2 * demi * .90 / r); lim = demi * .97 - h1 * r / 2; base = base + (Rc @ Vector((1, 0, 0))) * (max(-lim, min(lim, q.x)) - q.x)
+            elif demi > 0:   # tête hors du cadre : pas de bout de chiffre qui dépasse au bord de l'image
+                o.scale = (0, 0, 0); continue
             o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))
 
     def installer(self):

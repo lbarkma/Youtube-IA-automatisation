@@ -141,6 +141,10 @@ const SPR = {
           g.fillStyle = '#ffd6e4'; g.beginPath(); g.ellipse(128, 84, 78, 20, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(128, 168, 17, 0, 7); g.fill(); }],
   piment: [0.30, (g) => { g.fillStyle = '#e8203a'; g.beginPath(); g.moveTo(108, 238); g.bezierCurveTo(60, 190, 78, 100, 118, 66); g.bezierCurveTo(150, 52, 176, 76, 168, 108); g.bezierCurveTo(156, 160, 158, 200, 108, 238); g.closePath(); g.fill(); g.stroke();
           g.lineWidth = 8; g.strokeStyle = '#ff9aa8'; g.beginPath(); g.moveTo(104, 172); g.quadraticCurveTo(100, 128, 122, 98); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9; g.fillStyle = '#5cc04a'; g.beginPath(); g.moveTo(100, 78); g.quadraticCurveTo(140, 30, 184, 84); g.quadraticCurveTo(142, 66, 100, 78); g.fill(); g.stroke(); g.lineWidth = 16; g.beginPath(); g.moveTo(146, 52); g.quadraticCurveTo(150, 22, 184, 16); g.stroke(); g.lineWidth = 6; g.strokeStyle = '#5cc04a'; g.stroke(); }],
+  bonbon: [0.24, (g) => { g.fillStyle = '#ff5a9a'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 58, 128); g.lineTo(128 + k * 118, 76); g.lineTo(128 + k * 104, 128); g.lineTo(128 + k * 118, 180); g.closePath(); g.fill(); g.stroke(); }   // 29/12 bonbon
+          g.beginPath(); g.arc(128, 128, 68, 0, 7); g.fill(); g.save(); g.clip(); g.strokeStyle = '#ffffff'; g.lineWidth = 17; for (const x of [70, 116, 162, 208]) { g.beginPath(); g.moveTo(x, 40); g.lineTo(x - 40, 216); g.stroke(); } g.restore(); g.strokeStyle = INK_; g.lineWidth = 11; g.beginPath(); g.arc(128, 128, 68, 0, 7); g.stroke(); }],
+  cine: [0.40, (g) => { for (const [a, x, y, c] of [[-0.22, 104, 130, '#ffb21e'], [0.16, 150, 124, '#ff5a6e']]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.beginPath(); g.roundRect(-46, -104, 92, 208, 12); g.fill(); g.stroke();   // 29/12 deux places de cinéma
+          g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(-14, -56); g.lineTo(22, -34); g.lineTo(-14, -12); g.closePath(); g.fill(); g.font = 'bold 34px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('CINÉ', 0, 44); g.fillRect(-28, 62, 56, 9); g.restore(); } }],
   basket: [0.27, (g) => { g.fillStyle = '#ff8a2e'; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill(); g.stroke(); g.lineWidth = 8;   // 28/12 ballon de basket
           g.beginPath(); g.moveTo(24, 128); g.lineTo(232, 128); g.moveTo(128, 24); g.lineTo(128, 232); g.stroke();
           for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 76, 58); g.quadraticCurveTo(128 + k * 22, 128, 128 + k * 76, 198); g.stroke(); }
@@ -257,6 +261,10 @@ async function main() {
     return cv.toDataURL('image/png');
   };` });
   const seules = process.env.IMAGES ? new Set(process.env.IMAGES.split(',').map(Number)) : null;
+  for (const P of cfg.persos) for (const [u, n] of P.geste || []) {   // un nom de geste mal écrit : message clair, avant de dessiner
+    const bras = Array.isArray(n) ? n : GESTES[n] || [n], faux = bras.filter((b) => typeof b === 'string' && !POSES[b]);
+    if (faux.length || (typeof n === 'string' && !GESTES[n] && !POSES[n])) throw new Error(`${P.nom} à ${u} s : geste inconnu ${JSON.stringify(n)} (deux bras : ${Object.keys(GESTES).join(', ')} ; un par bras : ${Object.keys(POSES).join(', ')})`);
+  }
   for (const P of cfg.persos) {
     const dir = path.join(out, P.nom); fs.mkdirSync(dir, { recursive: true });
     for (let f = 0; f < n; f++) {

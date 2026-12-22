@@ -42,10 +42,10 @@ def recaler(mots, a, b, sil):
 
 def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0):
     """decale : n° de la 1re phrase neuve dans la bande neuve (quand un même passage de voix sert à deux Shorts)."""
-    Path(out).mkdir(parents=True, exist_ok=True); W = [dict(w=c['w'], s=c['s'], e=c['e']) for c in json.load(open(spec))['words']]
+    Path(out).mkdir(parents=True, exist_ok=True); W = [dict(w=c['w'], s=c['s'], e=c['e']) for c in json.load(open(spec))['words']] if spec else []
     cap = lambda a, b: [c for c in W if a - .01 <= c['s'] < b - .02]
     if neuf: vn = niveau(lire(neuf[0])); MN = json.load(open(neuf[1] + '/minutage.json'))['lines'][decale:]; CN = json.load(open(neuf[1] + '/captions.json')); SIL = pauses(neuf[0])
-    vo = niveau(lire(old))
+    vo = niveau(lire(old)) if old else None
     S, L, C, t = [], [], [], 0.0
     for p in PLAN:
         if len(p) == 3: v = vo[int(p[1] * SR):int(p[2] * SR)].copy(); cs = [dict(w=c['w'], s=max(0, c['s'] - p[1]), e=min(p[2], c['e']) - p[1]) for c in cap(p[1] - .15, p[2] - .1)]
@@ -88,3 +88,10 @@ def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', str(out) + '/voix.wav'], input=x.tobytes(), check=True)
     json.dump({'duration': L[-1]['end'] + .55, 'lines': L}, open(Path(ici) / 'minutage.json', 'w'), ensure_ascii=False, indent=1); json.dump(C, open(str(out) + '/captions.json', 'w'), ensure_ascii=False)
     for i, l in enumerate(L): print(i, l['who'], l['start'], l['end'], l['text'])
+
+
+def assembler_script(script, out, ici, neuf=None):
+    """Short aux voix toutes neuves : tout vient du script JSON (data/shorts-blender/…). Sans « neuf » : brouillon muet aux durées estimées,
+    pour régler les plans avant de payer les voix ; les plans sont calés sur les mots, ils suivent tout seuls quand les vraies voix arrivent."""
+    L = [l for s in json.load(open(script))['scenes'] for l in s['lines']]; T = [re.sub(r'\[[^\]]*\]\s*', '', l['text']) for l in L]
+    assembler([(l['who'], i) for i, l in enumerate(L)], T, None, None, out, ici, neuf)
