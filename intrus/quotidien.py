@@ -15,11 +15,15 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import re
 import os
+import random
+import re
 import subprocess
 import sys
 from pathlib import Path
+
+from intrus import anti_doublon
+from intrus.anti_doublon import base_title, title_hook
 
 HISTORY = Path(__file__).with_name("historique.json")
 # ID de la chaîne, rempli à sa création : l'envoi est refusé si le jeton n'est pas celui de cette chaîne.
@@ -108,8 +112,9 @@ def is_due(history: dict, now: dt.datetime) -> bool:
     return slot <= now.hour < slot + WINDOW_H
 
 
-def seed_for(episode: int) -> int:
-    return 7 if episode == 1 else episode * 1000 + 7  # ép. 1 = graine validée par Bryan le 01/12
+def seed_for(episode: int, attempt: int = 0) -> int:
+    base = 7 if episode == 1 else episode * 1000 + 7  # ép. 1 = graine validée par Bryan le 01/12
+    return base + attempt * 1_000_000  # nouvel essai si le contrôle anti-doublon refuse le Short
 
 
 # 15/12 : un titre déjà publié (au « #N » près) fait chuter le Short à quelques vues (#26 « Only 1% » 16 vues,
@@ -123,6 +128,11 @@ TITLE_HOOKS = [
     "Level 5 Is Impossible", "Can You Reach Level 5?", "Can You Beat Level 5?", "Only Geniuses Pass Level 5",
     "99% Fail Level 5", "How Far Can You Go?", "Test Your Eyes!", "Level 5 Is Insane", "Nobody Beats Level 5",
     "Are Your Eyes Sharp Enough?", "Beat Level 5 If You Can", "Level 5 Will Break You",
+    # 22/12 : plus d'accroches, pour ne pas revoir la même avant longtemps
+    "Your Brain Will Lie To You", "Level 3 Already Hurts", "Eagle Eyes Only", "Don't Blink", "Beat The Clock",
+    "The Last One Is Evil", "Most People Quit At Level 4", "Trust Your Eyes", "It's Harder Than It Looks",
+    "How Fast Are You?", "Which Level Stops You?", "Level 5 Took Me Forever", "Can You Get All 5?",
+    "Prove You Have Sharp Eyes", "Your Friends Will Fail This", "It Was Right In Front Of You",
 ]
 
 
@@ -138,19 +148,15 @@ def _title_candidates() -> list[str]:
     return out
 
 
-def base_title(title: str) -> str:
-    """Titre sans le « #N » final ni la casse, pour comparer avec l'historique."""
-    return re.sub(r"\s*#\d+\s*$", "", title).strip().lower()
-
-
-def unique_title(episode: int, objs: list[str], used: set[str]) -> str:
-    """Titre jamais publié, toujours avec « Find/Spot The Odd One Out » (objs gardé pour la compatibilité)."""
+def unique_title(episode: int, objs: list[str], used: set[str], recent_hooks: set[str] = frozenset()) -> str:
+    """Titre jamais publié, toujours avec « Find/Spot The Odd One Out », accroche absente des derniers Shorts
+    (objs gardé pour la compatibilité)."""
     cands = _title_candidates()
-    n = len(cands)
-    for k in range(n):
-        t = cands[(episode * 7 + k) % n]
-        if base_title(t) not in used:
-            return t
+    random.Random(episode).shuffle(cands)
+    for hooks in (recent_hooks, set()):
+        for t in cands:
+            if base_title(t) not in used and title_hook(t) not in hooks:
+                return t
     return f"Find The Odd One Out! Puzzle Number {episode}"
 
 
@@ -166,20 +172,32 @@ DESCS = [
     "Comment the level you reached!\n\n#shorts #spotthedifference #oddoneout #brainteaser",
     "Level 1 is easy. Level 5 breaks almost everyone. How far can you go?\nFeaturing: {names}.\n\n"
     "Drop your level below and challenge a friend!\n\n#shorts #oddoneout #puzzlegame #iqtest",
+    "Five grids, five hidden intruders. The clock is ticking!\nHidden among: {names}.\n\n"
+    "What was your last level? Write it below.\n\n#shorts #findtheoddoneout #observation #eyetest",
+    "Most of these look identical. One of them is lying to you.\nThis puzzle: {names}.\n\n"
+    "Send this to someone with sharp eyes!\n\n#shorts #oddoneout #opticalpuzzle #challenge",
+    "Can your eyes beat the timer? Find the different emoji on each screen.\nEmoji list: {names}.\n\n"
+    "Tell me: too easy or too hard?\n\n#shorts #spottheoddone #emojigame #braintest",
+    "Colour, angle, size or mirror: something is off in every grid.\nLook closely at: {names}.\n\n"
+    "New puzzles every day on Odd Hunt.\n\n#shorts #oddoneout #findthedifference #focus",
 ]
 
 
-def metadata(episode: int, ep, used: set[str] | None = None) -> tuple[str, str]:
+def desc_id(episode: int) -> int:
+    return episode % len(DESCS)
+
+
+def metadata(episode: int, ep, used: set[str] | None = None, recent_hooks: set[str] = frozenset()) -> tuple[str, str]:
     used = used or set()
     if ep.theme in ("noel", "cahier"):
         pool = {"noel": TITLES_NOEL, "cahier": CAHIER_TITLES}[ep.theme]
         title = f"{pool[(episode - 1) % len(pool)]} #{episode}"
     else:
-        title = f"{unique_title(episode, [lv.obj for lv in ep.levels], used)} #{episode}"
+        title = f"{unique_title(episode, [lv.obj for lv in ep.levels], used, recent_hooks)} #{episode}"
     names = ", ".join(lv.obj.replace("_", " ").replace("-", " ") for lv in ep.levels)
     intro = "Christmas edition! " if ep.theme == "noel" else ""
     if ep.theme == "emoji":
-        return title[:100], DESCS[episode % len(DESCS)].format(names=names)
+        return title[:100], DESCS[desc_id(episode)].format(names=names)
     if ep.theme == "cahier":
         intro = "Try to find the odd one before my marker does! "
     desc = (intro + "5 levels, each one harder. Level 5 is impossible... can you beat it?\n"
@@ -194,14 +212,44 @@ def check_video(path: Path) -> list[str]:
     return rb_check(path)
 
 
-def upload(path: Path, title: str, desc: str, tags: list[str] = TAGS) -> str:
+def client():
+    """API YouTube, refusée si le jeton n'est pas celui d'Odd Hunt."""
     os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN", "")
-    from googleapiclient.http import MediaFileUpload
     from etsi.youtube import _client
     yt = _client()
     chans = [c["id"] for c in yt.channels().list(part="id", mine=True).execute().get("items", [])]
     if not CHANNEL_ID or CHANNEL_ID not in chans:
         raise RuntimeError(f"le jeton INTRUS_YOUTUBE_REFRESH_TOKEN n'est pas celui de la chaîne attendue ({chans})")
+    return yt
+
+
+def online_videos(yt) -> list[dict]:
+    """Les 50 dernières mises en ligne de la chaîne (id, titre, date UTC)."""
+    items = yt.playlistItems().list(part="snippet", playlistId="UU" + CHANNEL_ID[2:], maxResults=50).execute()["items"]
+    return [{"id": i["snippet"]["resourceId"]["videoId"], "title": i["snippet"]["title"],
+             "at": i["snippet"]["publishedAt"]} for i in items]
+
+
+def sync_history(history: dict, online: list[dict]) -> list[int]:
+    """Ajoute à l'historique les Shorts « #N » en ligne qui y manquent (historique pas enregistré après l'envoi) :
+    sans ça, le passage suivant republierait exactement la même vidéo. Renvoie les numéros ajoutés."""
+    known, ids = {e["ep"] for e in history["episodes"]}, {e.get("video_id") for e in history["episodes"]}
+    added = []
+    for v in sorted(online, key=lambda v: v["at"]):
+        m = re.search(r"#(\d+)\s*$", v["title"])
+        if not m or v["id"] in ids or int(m[1]) in known or not 0 < int(m[1]) - max(known, default=0) <= 3:
+            continue
+        at = dt.datetime.fromisoformat(v["at"].replace("Z", "+00:00"))
+        history["episodes"].append({"ep": int(m[1]), "date": at.date().isoformat(), "slot": current_slot(at),
+                                    "seed": seed_for(int(m[1])), "video_id": v["id"], "title": v["title"],
+                                    "theme": "", "objects": []})
+        known.add(int(m[1])); added.append(int(m[1]))
+    return added
+
+
+def upload(path: Path, title: str, desc: str, tags: list[str] = TAGS, yt=None) -> str:
+    from googleapiclient.http import MediaFileUpload
+    yt = yt or client()
     body = {
         "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "24",
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
@@ -224,6 +272,22 @@ def summary(text: str) -> None:
             fh.write(text + "\n")
 
 
+def plan_short(episode: int, past: list[dict], used: set[str], attempts: int = 120):
+    """Cherche une version de l'épisode qui ne répète aucun Short passé. Renvoie (ep, titre, description, fiche)."""
+    from intrus import short
+    recent_hooks = {title_hook(e.get("title", "")) for e in past[-anti_doublon.HOOK_LAST:]}
+    pbs: list[str] = []
+    for k in range(attempts):
+        ep = short.build(episode, seed_for(episode, k), past=past)
+        title, desc = metadata(episode, ep, used, recent_hooks)
+        fiche = {"seed": ep.seed, "title": title, "objects": [lv.obj for lv in ep.levels], "look": ep.look,
+                 "desc_id": desc_id(episode), "sig": anti_doublon.signature(short.first_frame(ep))}
+        pbs = anti_doublon.problems(fiche, past)
+        if not pbs:
+            return ep, title, desc, fiche
+    raise RuntimeError(f"Short bloqué, trop proche d'un ancien après {attempts} essais : " + " ; ".join(pbs))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -238,6 +302,17 @@ def main() -> int:
         print("yes" if is_due(history, now) else "no")
         return 0
     today = now.date().isoformat()
+    yt, online = None, []
+    if not a.dry_run:
+        yt = client()
+        try:
+            online = online_videos(yt)
+        except Exception as err:  # la liste ne doit pas empêcher la publication : le contrôle sur l'historique reste
+            summary(f"⚠️ Liste des vidéos en ligne illisible ({err}) : contrôle sur l'historique seulement")
+        added = sync_history(history, online)
+        if added:
+            save_history(history)
+            summary(f"⚠️ Déjà en ligne mais absents de l'historique, ajoutés : {added}")
     if not a.dry_run and already_published(history, now):
         summary("Épisode de ce créneau déjà publié : rien à faire.")
         return 0
@@ -252,34 +327,47 @@ def main() -> int:
     # de l'avant-dernier (13/12 : on alternait 2 groupes fixes d'objets → Shorts presque identiques à 2 épisodes d'écart).
     avoid = same[-1]["objects"] if same and theme != "noel" else []
     prefer_not = same[-2]["objects"] if len(same) > 1 and theme != "noel" else []
-    if theme == "":  # 21/12 Shorts emojis : aucun emoji des ~20 derniers Shorts (200 images en réserve)
-        avoid = [o for e in history["episodes"][-20:] for o in e.get("objects", [])]
     seed = seed_for(episode)
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}.mp4"
-    if theme == "cahier":
+    fiche: dict = {}
+    past = [e for e in history["episodes"] if e["ep"] < episode] if a.dry_run else history["episodes"]
+    used = {base_title(t) for t in [e.get("title", "") for e in past] + [v["title"] for v in online]}
+    if theme == "":
+        try:
+            ep, title, desc, fiche = plan_short(episode, past, used)
+        except RuntimeError as err:
+            summary(f"❌ {err}")
+            return 1
+        seed = ep.seed
+        short.produce(ep, video)
+    elif theme == "cahier":
         from intrus import cahier
         ep = cahier.build(episode, seed, avoid)
         cahier.produce(ep, video)
     else:
         ep = short.build(episode, seed, avoid, theme, prefer_not)
         short.produce(ep, video)
-    used = {base_title(e.get("title", "")) for e in history["episodes"]}
-    title, desc = metadata(episode, ep, used)
+    if theme:
+        title, desc = metadata(episode, ep, used)
     summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps([lv.obj for lv in ep.levels], ensure_ascii=False)}")
     problems = check_video(video)
+    if fiche:  # dernier contrôle, sur le vrai fichier vidéo
+        fiche["sig"] = anti_doublon.video_signature(video)
+        problems += [f"doublon : {p}" for p in anti_doublon.problems(fiche, past)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/2,scale=216:-1,tile=10x2",
                     "-frames:v", "1", str(video.with_suffix(".jpg"))], check=False)
     if problems:
         summary("❌ Vérification échouée : " + " ; ".join(problems))
         return 1
-    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement)")
+    summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement" + (", aucun doublon)" if fiche else ")"))
     if a.dry_run:
         return 0
-    vid = upload(video, title, desc, TAGS + TAGS_NOEL if theme else TAGS)
+    vid = upload(video, title, desc, TAGS + TAGS_NOEL if theme else TAGS, yt)
     summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
     history["episodes"].append({"ep": episode, "date": today, "slot": current_slot(now), "seed": seed, "video_id": vid, "title": title,
-                                "theme": theme, "objects": [lv.obj for lv in ep.levels]})
+                                "theme": theme, "objects": [lv.obj for lv in ep.levels],
+                                **{k: fiche[k] for k in ("look", "desc_id", "sig") if k in fiche}})
     save_history(history)
     return 0
 

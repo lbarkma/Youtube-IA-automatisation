@@ -58,7 +58,7 @@ CHRISTMAS = {
               ("candy", "lollipop"), ("bell", "candle")],
     "thumb": ("GIFT", "wrapped_gift", "ribbon"),
     "thumbs": [("GIFT", "wrapped_gift", "ribbon"), ("SANTA", "mx_claus", "snowman"), ("TREE", "christmas_tree", "evergreen_tree"),
-               ("BELL", "bell", "candle"), ("SOCK", "socks", "gloves"), ("STAR", "glowing_star", "star"),
+               ("BELL", "bell", "candle"), ("SOCK", "socks", "gloves"), ("DEER", "deer", "fox"), ("STAR", "glowing_star", "star"),
                ("COOKIE", "cookie", "doughnut")],
     "intro": ["christmas_tree", "wrapped_gift", "mx_claus", "bell"],
 }
@@ -236,6 +236,116 @@ FACES = {
     "intro": ["star-struck", "smiling_face_with_sunglasses", "ghost", "nerd_face"],
 }
 
+# 22/12 (Bryan : « fais attention aux doublons sur Odd Hunt ») : dernière Noël sur une réserve presque toute neuve
+# (jouets, fête, repas de Noël) au lieu des 27 objets déjà passés dans les 5 éditions précédentes.
+CHRISTMAS2 = {
+    "name": "Christmas", "icon": "🎄", "color": (0.05, 0.5, 0.28),
+    "pool": ["mrs_claus", "baby_angel", "church", "turkey", "bottle_with_popping_cork", "house_with_garden",
+             "drum", "trumpet", "violin", "locomotive", "nesting_dolls", "package", "love_letter", "yo-yo", "kite", "video_game",
+             "postbox", "top_hat", "puzzle_piece", "light_bulb", "musical_notes", "wood", "poultry_leg", "guitar", "robot", "teddy_bear",
+             "christmas_tree", "mx_claus"],
+    "pairs": {
+        "EASY": [("mrs_claus", "mx_claus"), ("drum", "trumpet"), ("church", "house"), ("turkey", "poultry_leg"),
+                 ("package", "love_letter"), ("yo-yo", "puzzle_piece"), ("violin", "guitar"), ("locomotive", "robot"),
+                 ("baby_angel", "mrs_claus"), ("video_game", "joystick"), ("kite", "bottle_with_popping_cork")],
+        "MEDIUM": [("house_with_garden", "house"), ("love_letter", "envelope"), ("musical_notes", "musical_note"),
+                   ("trumpet", "saxophone"), ("violin", "guitar"), ("poultry_leg", "meat_on_bone")],
+        "HARD": [("house_with_garden", "house"), ("love_letter", "envelope"), ("musical_notes", "musical_note")],
+    },
+    "prizes": ["yo-yo", "nesting_dolls", "package", "love_letter", "drum", "light_bulb"],
+    "zoom": ["mrs_claus", "turkey", "drum", "trumpet", "violin", "locomotive", "nesting_dolls", "yo-yo", "kite", "video_game",
+             "church", "postbox"],
+    "count": [("drum", "yo-yo"), ("package", "love_letter"), ("violin", "trumpet"), ("mrs_claus", "baby_angel")],
+    "thumb": ("MRS CLAUS", "mrs_claus", "mx_claus"),
+    "intro": ["mrs_claus", "nesting_dolls", "drum", "package"],
+}
+
+VEHICLES = {
+    "name": "Vehicles", "icon": "🚗", "color": (0.95, 0.45, 0.1),
+    "pool": ["automobile", "taxi", "police_car", "ambulance", "fire_engine", "delivery_truck", "articulated_lorry", "bus",
+             "trolleybus", "minibus", "racing_car", "sport_utility_vehicle", "pickup_truck", "motorcycle", "motor_scooter",
+             "bicycle", "kick_scooter", "locomotive", "high-speed_train", "tram", "helicopter", "airplane", "small_airplane",
+             "sailboat", "speedboat", "ship", "ferry", "canoe", "skateboard", "tractor"],
+    "pairs": {
+        "EASY": [("helicopter", "airplane"), ("bicycle", "kick_scooter"), ("sailboat", "speedboat"), ("tractor", "locomotive"),
+                 ("fire_engine", "ambulance"), ("motorcycle", "bicycle"), ("tram", "bus"), ("canoe", "sailboat")],
+        "MEDIUM": [("airplane", "small_airplane"), ("motorcycle", "motor_scooter"), ("bullet_train", "high-speed_train"),
+                   ("bus", "trolleybus"), ("ship", "ferry"), ("delivery_truck", "articulated_lorry"), ("taxi", "police_car"),
+                   ("automobile", "pickup_truck")],
+        "HARD": [("bus", "minibus"), ("oncoming_automobile", "oncoming_taxi"), ("trolleybus", "minibus"),
+                 ("automobile", "sport_utility_vehicle"), ("oncoming_police_car", "oncoming_taxi")],
+    },
+    "prizes": ["automobile", "taxi", "racing_car", "airplane", "skateboard", "helicopter"],
+    "zoom": ["taxi", "police_car", "fire_engine", "ambulance", "racing_car", "helicopter", "tractor", "sailboat", "bicycle",
+             "locomotive", "tram", "motorcycle"],
+    "count": [("taxi", "police_car"), ("helicopter", "airplane"), ("bicycle", "motorcycle"), ("sailboat", "speedboat")],
+    "thumb": ("CAR", "automobile", "taxi"),
+    "intro": ["racing_car", "airplane", "taxi", "locomotive"],
+}
+
+OBJECTS = {
+    "name": "Everyday Objects", "icon": "💡", "color": (0.45, 0.35, 0.9),
+    "pool": ["light_bulb", "key", "locked", "scissors", "hammer", "backpack", "handbag", "briefcase", "umbrella",
+             "glasses", "alarm_clock", "watch", "mobile_phone", "laptop", "camera", "television", "books", "pencil", "paperclip",
+             "broom", "toothbrush", "soap", "bathtub", "chair", "door", "magnet", "battery", "flashlight", "basket", "bucket"],
+    "pairs": {
+        "EASY": [("key", "scissors"), ("hammer", "wrench"), ("chair", "door"), ("bucket", "basket"), ("alarm_clock", "watch"),
+                 ("backpack", "umbrella"), ("light_bulb", "flashlight"), ("laptop", "television"), ("pencil", "toothbrush")],
+        "MEDIUM": [("key", "old_key"), ("glasses", "sunglasses"), ("handbag", "briefcase"), ("mobile_phone", "battery"),
+                   ("broom", "toothbrush")],
+        "HARD": [("locked", "unlocked"), ("camera", "camera_with_flash"), ("key", "old_key"), ("glasses", "sunglasses")],
+    },
+    "prizes": ["key", "watch", "light_bulb", "magnet", "soap", "camera"],
+    "zoom": ["alarm_clock", "scissors", "camera", "backpack", "television", "books", "umbrella", "hammer", "magnet", "watch",
+             "flashlight", "bathtub"],
+    "count": [("key", "scissors"), ("alarm_clock", "watch"), ("hammer", "wrench"), ("backpack", "handbag")],
+    "thumb": ("KEY", "key", "scissors"),
+    "intro": ["light_bulb", "alarm_clock", "key", "camera"],
+}
+
+GARDEN = {
+    "name": "Garden", "icon": "🌻", "color": (0.9, 0.3, 0.6),
+    "pool": ["sunflower", "rose", "tulip", "hibiscus", "blossom", "cherry_blossom", "bouquet", "wilted_flower",
+             "four_leaf_clover", "herb", "maple_leaf", "fallen_leaf", "seedling", "potted_plant", "deciduous_tree", "palm_tree",
+             "cactus", "mushroom", "butterfly", "honeybee", "lady_beetle", "ant", "snail", "bug", "cricket", "spider", "worm",
+             "beetle"],
+    "pairs": {
+        "EASY": [("sunflower", "rose"), ("butterfly", "honeybee"), ("cactus", "palm_tree"), ("mushroom", "snail"),
+                 ("lady_beetle", "spider"), ("tulip", "blossom"), ("bug", "worm"), ("maple_leaf", "herb")],
+        "MEDIUM": [("rose", "tulip"), ("cherry_blossom", "hibiscus"), ("lady_beetle", "beetle"), ("sunflower", "blossom"),
+                   ("seedling", "potted_plant"), ("ant", "spider"), ("rose", "wilted_flower"), ("maple_leaf", "fallen_leaf")],
+        "HARD": [("four_leaf_clover", "shamrock"), ("rose", "tulip"), ("deciduous_tree", "evergreen_tree")],
+    },
+    "prizes": ["lady_beetle", "rose", "mushroom", "butterfly", "cherry_blossom", "snail"],
+    "zoom": ["sunflower", "rose", "hibiscus", "cactus", "mushroom", "butterfly", "honeybee", "lady_beetle", "snail", "beetle",
+             "palm_tree", "bouquet"],
+    "count": [("rose", "sunflower"), ("butterfly", "honeybee"), ("lady_beetle", "snail"), ("mushroom", "cactus")],
+    "thumb": ("LADYBUG", "lady_beetle", "beetle"),
+    "intro": ["sunflower", "lady_beetle", "mushroom", "butterfly"],
+}
+
+FOOD = {
+    "name": "Food", "icon": "🍔", "color": (0.85, 0.2, 0.15),
+    "pool": ["hamburger", "burrito", "sandwich", "stuffed_flatbread", "bacon", "cheese_wedge", "meat_on_bone", "poultry_leg",
+             "cut_of_meat", "cooking", "pancakes", "waffle", "croissant", "baguette_bread", "bread", "bagel", "pretzel",
+             "spaghetti", "sushi", "bento_box", "rice_ball", "cooked_rice", "steaming_bowl", "curry_rice", "dumpling",
+             "green_salad", "falafel", "broccoli", "fried_shrimp", "pot_of_food"],
+    "pairs": {
+        "EASY": [("hamburger", "sandwich"), ("croissant", "pretzel"), ("cheese_wedge", "bread"), ("sushi", "rice_ball"),
+                 ("broccoli", "bacon"), ("pancakes", "bagel"), ("spaghetti", "steaming_bowl"), ("cooking", "pot_of_food")],
+        "MEDIUM": [("pancakes", "waffle"), ("meat_on_bone", "poultry_leg"), ("bread", "baguette_bread"),
+                   ("burrito", "stuffed_flatbread"), ("green_salad", "curry_rice"), ("cooked_rice", "steaming_bowl"),
+                   ("croissant", "dumpling")],
+        "HARD": [("cooked_rice", "curry_rice"), ("green_salad", "cooked_rice"), ("meat_on_bone", "poultry_leg")],
+    },
+    "prizes": ["hamburger", "croissant", "sushi", "cheese_wedge", "pretzel", "bagel"],
+    "zoom": ["hamburger", "sandwich", "sushi", "croissant", "pretzel", "broccoli", "bacon", "cheese_wedge", "spaghetti",
+             "waffle", "cooking", "bento_box"],
+    "count": [("hamburger", "sandwich"), ("croissant", "pretzel"), ("sushi", "rice_ball"), ("broccoli", "cheese_wedge")],
+    "thumb": ("BURGER", "hamburger", "sandwich"),
+    "intro": ["hamburger", "sushi", "croissant", "pancakes"],
+}
+
 # Ordre des éditions (graine 1 = Winter 13/12, 2 = Christmas 14/12, 3 = Animals 15/12).
 # 15/12 point stats : Christmas fait 3x les vues de Winter au même âge → éditions de Noël un jour sur deux
 # jusqu'au 25/12 (graines 4 à 13 = 16 au 25/12), puis la rotation normale.
@@ -243,10 +353,14 @@ ORDER = [WINTER, CHRISTMAS, ANIMALS, SWEETS, OCEAN, FRUIT, SPORTS, SPACE, FARM, 
 SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
             CHRISTMAS, SWEETS, CHRISTMAS, WINTER, CHRISTMAS,
             # 20/12 : Winter = le plus faible deux fois (178 vues/24 h vs 515 Noël) → plus de Winter ; Noël jusqu'au 25/12
-            # 21/12 : Noël 20/12 110 vues/19 h (deux Noël d'affilée se cannibalisent ?) → Noël un jour sur deux
-            CHRISTMAS, SWEETS, CHRISTMAS, ANIMALS, CHRISTMAS]
-# Après le 25/12 : ni Noël ni Winter ; d'abord les thèmes qui ont marché (Animals, Sweets)
-AFTER = [SWEETS, ANIMALS, FRUIT, OCEAN, SPORTS, SPACE, FARM, FACES]
+            CHRISTMAS,
+            # 22/12 : chaque reprise d'un thème démarre plus bas (Noël 1,8 k → 569 → 876 → 228 → 7 vues, Winter 796 → 357)
+            # et 27 grilles sur 32 du 21/12 étaient déjà dans celle du 16/12 → d'abord les thèmes jamais sortis,
+            # une seule longue de Noël, le 24/12, et jamais deux fois le même thème à moins de ~8 jours.
+            OCEAN, FRUIT, CHRISTMAS2, SPACE]
+# Après le 25/12 : ni Noël ni Winter. 12 thèmes qui tournent : un thème ne revient que 12 jours plus tard, avec des
+# grilles jamais montrées (longue.build) et le contrôle anti-doublon (intrus/doublons.py) avant chaque publication.
+AFTER = [FARM, SPORTS, VEHICLES, FACES, GARDEN, OBJECTS, FOOD, ANIMALS, SWEETS, OCEAN, FRUIT, SPACE]
 
 
 def _edition(seed: int) -> tuple[dict, int]:

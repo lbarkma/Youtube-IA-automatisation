@@ -750,7 +750,24 @@
     "fire",
     "fireworks",
     "bell"
-   ]
+   ],
+   "look": {
+    "plan": 0,
+    "head": 0,
+    "sub": 1,
+    "tile": 0,
+    "timer": 0,
+    "band": 0,
+    "end": 0,
+    "style": 2,
+    "prog": 0,
+    "tempo": 0,
+    "base": 0,
+    "patt": 0,
+    "hue": 0
+   },
+   "desc_id": 3,
+   "sig": "tYXynHvIln64oIHKl3nDmH3AnH/FmX3BooHNmoC9mHnAq4Lgr3vwpX3Yln2rknWYkXWZjXWKj3WWj3mOkHKZl32upH7Urnrvr3zvsXv1m3bObXGCeXKWh3OmcnKMeXCUbXOEmXbNtH72r3zvs4LwxZ/1y67zxqzvvZ/ry7bwx6zwv5/uybPtyKb1r3vvs4PwrXjw4tLsmYJ5xrzH7eLxl354yL/K7OHuln53yL7Lt4f0q3bus4Py3cXjhWVshXaM5tLlgWFpiXmQ6NPmgGJpiXiSuIf2soDwr3zv28T73tDr2cXw38r73dDr2cXxy7PmxbTS1sDvsX7wsH7vrnrx383pkXVwvbO+6dztjnJuxbzHl4meb05T3cXWtofzrHjutYXy3sbli212iHeQ59Lnh2lzjHuV2s/jo46N4tTps4HxtIPwrHfu3Mb739Pr3Mj04c783tHr3Mj149D96d735NL8sX/vrXnusX/y3szmiWxmtau26NrqhmhkuK6659jnhGZhtqu6t4f1r3zvs4Py3sboknWBi3qV59LqjnF+j36Z59Lpi297kH2bt4b1s4Hwq3Xu3Mf739Pp4M334tD83tHp4c7349H83dHo4c/4soHwrHfutYXz3szkg2NeraOt59jngGBbsKay5tbkf19ar6Ozt4b1s4HwsH3w4cftm3yNlH6f7NPwmHeLmIGj7NPvlHWImIKkt4f1r3zvrnjwpqTYnLvGmbHGnLbImrfEmbLGnLbImrjFo6nSsX7wrnrutIPxpoTloorep5DfoIbdd4uioY7ZoYfeppDfpoXjrnvvtITwrXjusn/wsn7xrnfwtYDyq3nqsHrwtYDyrnfwsn7wsoDvrXjusX/vr33vsH3vsX/vr3zvsX7wsH7vr3zvsX/vsH3vr33vsX/vsoDvr3zvsHzvsoDvrnvvsH/vsH/vrnvvsoDvsHzvr3zvsoDvrHfusoDvsYDvrHjutIPwr3vvr3vvtIPwrHjusYDvsoDvrHfu"
   }
  ]
 }

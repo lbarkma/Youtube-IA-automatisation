@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import colorsys
+import functools
 import json
 import math
 import random
@@ -52,10 +53,32 @@ from intrus import themes_longue  # noqa: E402
 TH = themes_longue.WINTER
 
 
+# 22/12 : jusqu'à la graine 9, toutes les longues avaient la MÊME musique, le même fond à flocons, les mêmes couleurs dans
+# le même ordre et les mêmes tailles de grille. À partir de la graine 10, tout ça change d'une longue à l'autre.
+NEUF = 10
+PATTERNS = ["bubbles", "stripes", "checks", "rings", "dots", "waves", "confetti"]
+GRID_SETS = [GRIDS,
+             {"EASY": (9, 4), "MEDIUM": (13, 6), "HARD": (17, 8), "IMPOSSIBLE": (18, 9)},
+             {"EASY": (12, 5), "MEDIUM": (15, 7), "HARD": (15, 8), "IMPOSSIBLE": (20, 9)}]
+STYLE = {"bg": "snow", "hue": None, "grids": GRIDS}
+
+
+def style_for(seed: int) -> dict:
+    if seed < NEUF:
+        return {"bg": "snow", "hue": None, "grids": GRIDS}
+    return {"bg": PATTERNS[seed % len(PATTERNS)], "hue": round((seed * 0.381966) % 1, 3), "grids": GRID_SETS[seed % 3]}
+
+
 def set_theme(seed: int) -> dict:
-    global TH
+    global TH, STYLE
     TH = themes_longue.for_seed(seed)
+    STYLE = style_for(seed)
     return TH
+
+
+def grid_key(normal: str, odd: str, mut) -> str:
+    """Identité d'une grille : les deux emojis (dans n'importe quel ordre) et la mutation."""
+    return "|".join(sorted({normal, odd})) + "|" + ("" if not mut else ":".join(str(m) for m in mut))
 
 
 NAMES = {"mx_claus": "SANTA", "hot_beverage": "HOT COCOA", "christmas_tree": "CHRISTMAS TREE", "polar_bear": "POLAR BEAR",
@@ -63,13 +86,23 @@ NAMES = {"mx_claus": "SANTA", "hot_beverage": "HOT COCOA", "christmas_tree": "CH
          "glowing_star": "STAR", "teddy_bear": "TEDDY BEAR", "evergreen_tree": "PINE TREE", "snowboarder": "SNOWBOARDER",
          "1st_place_medal": "MEDAL", "sports_medal": "MEDAL", "globe_showing_americas": "EARTH", "tropical_fish": "FISH",
          "red_apple": "APPLE", "green_apple": "APPLE", "kiwi_fruit": "KIWI", "soccer_ball": "BALL", "doughnut": "DONUT",
-         "baby_chick": "CHICK", "hatching_chick": "CHICK", "front-facing_baby_chick": "CHICK", "shortcake": "CAKE",
+         "baby_chick": "CHICK", "lady_beetle": "LADYBUG", "bug": "CATERPILLAR", "automobile": "CAR",
+         "high-speed_train": "TRAIN", "bullet_train": "TRAIN", "sport_utility_vehicle": "SUV", "articulated_lorry": "TRUCK",
+         "delivery_truck": "TRUCK", "stuffed_flatbread": "KEBAB", "deciduous_tree": "TREE", "house_with_garden": "HOUSE",
+         "bottle_with_popping_cork": "BOTTLE", "clinking_glasses": "GLASSES", "locomotive": "STEAM TRAIN", "locked": "LOCK",
+         "cut_of_meat": "STEAK", "cooking": "FRIED EGG", "steaming_bowl": "NOODLES", "wood": "LOG", "nesting_dolls": "DOLL", "musical_notes": "MUSIC NOTE", "yo-yo": "YO-YO", "hatching_chick": "CHICK", "front-facing_baby_chick": "CHICK", "shortcake": "CAKE",
          "birthday_cake": "CAKE", "spiral_shell": "SHELL", "spouting_whale": "WHALE", "honey_pot": "HONEY",
          "flying_saucer": "UFO", "sun_with_face": "SUN", "glass_of_milk": "MILK", "ear_of_corn": "CORN",
          "cat_face": "CAT", "dog_face": "DOG", "rabbit_face": "RABBIT", "mouse_face": "MOUSE", "tiger_face": "TIGER",
          "cow_face": "COW", "pig_face": "PIG", "monkey_face": "MONKEY", "horse_face": "HORSE", "ewe": "SHEEP",
          "star-struck": "STAR EYES", "grinning_face": "SMILEY", "american_football": "FOOTBALL",
          "rugby_football": "RUGBY BALL", "chocolate_bar": "CHOCOLATE", "soft_ice_cream": "ICE CREAM"}
+
+
+def plural(w: str) -> str:
+    if w == "SHEEP":
+        return w
+    return w + "ES" if w.endswith(("S", "SH", "CH", "X")) else w[:-1] + "IES" if w.endswith("Y") and w[-2] not in "AEIOU" else w + "S"
 
 
 def ename(e: str) -> str:
@@ -162,6 +195,7 @@ def put(ctx, name, cx, cy, size, mut=None, alpha=1.0):
     ctx.paint_with_alpha(alpha) if alpha < 1 else ctx.paint()
 
 
+@functools.lru_cache(maxsize=None)
 def img_diff(a, ma, b, mb) -> float:
     """Écart visuel moyen (0-255) entre deux emojis mutés, à 64 px : sert à refuser un intrus invisible."""
     from PIL import Image
@@ -231,6 +265,8 @@ def background(ctx, rgb, t):
     g = cairo.LinearGradient(0, 0, 0, H)
     g.add_color_stop_rgb(0, *[min(1, c * 1.12) for c in rgb]); g.add_color_stop_rgb(1, *[c * 0.78 for c in rgb])
     ctx.set_source(g); ctx.paint()
+    if STYLE["bg"] != "snow":
+        return pattern(ctx, STYLE["bg"], t)
     # flocons qui tombent doucement (le fond bouge toujours)
     ctx.set_source_rgba(1, 1, 1, 0.22)
     rng = random.Random(4)
@@ -240,6 +276,59 @@ def background(ctx, rgb, t):
         x = x0 + 12 * math.sin(t * 0.6 + k)
         ctx.new_sub_path(); ctx.arc(x, y, r, 0, 2 * math.pi)
     ctx.fill()
+
+
+def pattern(ctx, kind: str, t: float):
+    """Motif de fond en mouvement lent, différent d'une longue à l'autre."""
+    ctx.new_path()
+    if kind == "bubbles":
+        rng = random.Random(9)
+        ctx.set_source_rgba(1, 1, 1, 0.16)
+        for k in range(38):
+            x, sp, r = rng.random() * W, 20 + rng.random() * 40, 10 + rng.random() * 38
+            y = H + 50 - (rng.random() * H + t * sp) % (H + 100)
+            ctx.new_sub_path(); ctx.arc(x + 14 * math.sin(t * 0.7 + k), y, r, 0, 2 * math.pi)
+        ctx.fill()
+    elif kind == "stripes":
+        ctx.set_source_rgba(1, 1, 1, 0.11)
+        for x in range(-H - 160, W + 160, 160):
+            x += (t * 22) % 160
+            ctx.move_to(x, 0); ctx.line_to(x + 80, 0); ctx.line_to(x + 80 + H, H); ctx.line_to(x + H, H); ctx.close_path()
+        ctx.fill()
+    elif kind == "checks":
+        ctx.set_source_rgba(1, 1, 1, 0.10)
+        o = (t * 18) % 240
+        for r in range(-2, H // 120 + 1):
+            for x in range(-240, W + 240, 240):
+                ctx.rectangle(x + (r % 2) * 120 + o, r * 120 + o, 120, 120)
+        ctx.fill()
+    elif kind == "rings":
+        ctx.set_source_rgba(1, 1, 1, 0.13); ctx.set_line_width(20)
+        for k in range(11):
+            ctx.new_sub_path(); ctx.arc(W / 2, H / 2, 20 + k * 120 + (t * 16) % 120, 0, 2 * math.pi)
+        ctx.stroke()
+    elif kind == "dots":
+        ctx.set_source_rgba(1, 1, 1, 0.17)
+        o = (t * 16) % 180
+        for r in range(-2, H // 90 + 1):
+            for x in range(-180, W + 180, 90):
+                ctx.new_sub_path(); ctx.arc(x + (r % 2) * 45 + o, r * 90 + o, 11, 0, 2 * math.pi)
+        ctx.fill()
+    elif kind == "waves":
+        ctx.set_source_rgba(1, 1, 1, 0.13); ctx.set_line_width(24)
+        for r in range(8):
+            ctx.new_sub_path()
+            for x in range(-40, W + 80, 40):
+                ctx.line_to(x, 60 + r * 140 + 30 * math.sin(x / 130 + t * 0.6 + r))
+        ctx.stroke()
+    else:  # confetti
+        rng = random.Random(12)
+        for k in range(60):
+            x, sp, a = rng.random() * W, 24 + rng.random() * 36, rng.random() * 6
+            y = (rng.random() * H + t * sp) % (H + 60) - 30
+            ctx.save(); ctx.translate(x, y); ctx.rotate(a + t * 0.5)
+            ctx.set_source_rgba(1, 1, 1, 0.12 + 0.12 * (k % 2)); ctx.rectangle(-13, -7, 26, 14); ctx.fill(); ctx.restore()
+    ctx.new_path()
 
 
 def panel(ctx, dx=0.0, x=PX, y=PY, w=PW, h=PH):
@@ -325,20 +414,33 @@ class Seg:
 
 def palette(i):
     h = [0.58, 0.72, 0.5, 0.83, 0.62, 0.95, 0.45, 0.66, 0.02, 0.54][i % 10]
+    if STYLE["hue"] is not None:
+        return colorsys.hsv_to_rgb((0.4 + 0.68 * ((h * 0.6 + STYLE["hue"]) % 1)) % 1, 0.58, 0.88)  # sans jaune/olive (textes jaunes)
     return colorsys.hsv_to_rgb(h, 0.55, 0.88)
 
 
-def make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict | None = None) -> Seg:
-    for _ in range(60):
+def make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict | None = None, seen: set | None = None,
+               strict: set | None = None) -> Seg:
+    """seen (22/12) : grilles déjà montrées dans une longue publiée, à éviter ; strict : longues récentes et vidéo en
+    cours, interdites. Une vieille grille ne sert que s'il ne reste plus aucun intrus visible et neuf."""
+    vieux = None
+    for k in range(60 if seen is None else 1500):
         seg = _make_level(n, diff, rng, recent, used or {})
         d = seg.data
+        key = grid_key(d["normal"], d["odd"], d["mut"])
+        if seen is not None and (key in strict or (key in seen and vieux)):
+            continue
         if img_diff(d["normal"], None, d["odd"], d["mut"]) >= MIN_DIFF[diff]:
-            return seg
-    return seg
+            if seen is None or key not in seen:
+                return seg
+            vieux = seg
+        if vieux and k > 400:
+            break
+    return vieux or seg
 
 
 def _make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict) -> Seg:
-    cols, rows = GRIDS[diff]
+    cols, rows = STYLE["grids"][diff]
     roll = rng.random()
     pool_pairs = TH["pairs"]["HARD" if diff == "IMPOSSIBLE" else diff]
     if roll < 0.5:
@@ -441,7 +543,11 @@ def make_mini(kind: str, k: int, rng: random.Random) -> Seg:
         return Seg("diff", 18 + REVEAL + 1, dict(left=items, right=right, changes=changes, search=18))
     if kind == "zoom":
         target = rng.choice(TH["zoom"])
-        others = distinct_sample([e for e in TH["zoom"] if e != target and img_diff(e, None, target, None) >= 10], 2, rng)
+        cand = [e for e in TH["zoom"] if ename(e) != ename(target) and img_diff(e, None, target, None) >= 10]
+        while True:  # jamais deux réponses avec le même nom (22/12 : « A FISH / B FISH »)
+            others = distinct_sample(cand, 2, rng)
+            if ename(others[0]) != ename(others[1]):
+                break
         choices = [target] + others
         rng.shuffle(choices)
         al = np.asarray(pil(target).resize((64, 64)))[..., 3]
@@ -476,10 +582,18 @@ def levels_for(seed: int) -> int:
     return 60 if seed in (1, 2, 4) else 36
 
 
-def build(seed: int = 1, levels: int | None = None) -> list[Seg]:
+def build(seed: int = 1, levels: int | None = None, salt: int = 0, seen: set | None = None) -> list[Seg]:
+    """seen : grilles des longues déjà publiées (doublons.grilles_vues) ; salt : autre tirage pour la même graine."""
     levels = levels or levels_for(seed)
     set_theme(seed)
-    rng = random.Random(seed)
+    rng = random.Random(seed if not salt else seed * 1000003 + salt)
+    if seed >= NEUF:
+        from intrus import doublons
+        if seen is None:
+            seen = doublons.grilles_vues(seed)
+        strict = set(doublons.grilles_vues(seed, recentes=True))
+    else:
+        seen = strict = None
     order = ["shell", "memory", "shadow", "pair", "diff", "zoom", "count"]
     minis = order[:]
     rng.shuffle(minis)
@@ -496,7 +610,9 @@ def build(seed: int = 1, levels: int | None = None) -> list[Seg]:
         diff = ["EASY", "MEDIUM", "HARD", "IMPOSSIBLE"][min(3, (n - 1) // per)]
         if n > 1 and (n - 1) % per == 0:
             segs.append(Seg("chapter", 3.0, dict(name=diff, sub=f"LEVELS {n}-{min(levels, n + per - 1)}")))
-        lv = make_level(n, diff, rng, recent, used)
+        lv = make_level(n, diff, rng, recent, used, seen, strict)
+        if seen is not None:
+            strict.add(grid_key(lv.data["normal"], lv.data["odd"], lv.data["mut"]))
         for e in (lv.data["normal"], lv.data["odd"]):
             used[e] = used.get(e, 0) + 1
         recent = (recent + [lv.data["normal"], lv.data["odd"]])[-14:]
@@ -633,8 +749,9 @@ def draw_outro(ctx, seg, tl):
     total = seg.data["total"]
     loupe(ctx, 300, 600, 140, tl)
     rich(ctx, [("WHAT'S YOUR ", (1, 1, 1)), ("SCORE?", YEL)], W / 2 + 130, 170, 104, outline=20, alpha=ease(tl * 3))
-    rows = [(f"{total - 5}-{total}", "EAGLE EYES 🦅", (0.3, 0.85, 0.4)), (f"40-{total - 6}", "GENIUS", (1, 0.8, 0.15)),
-            ("20-39", "GOOD", (1, 0.5, 0.15)), ("0-19", "TRY AGAIN!", (0.95, 0.2, 0.3))]
+    h1, h2 = round(total / 3), round(total * 2 / 3)  # 22/12 : à 36 niveaux, on affichait « 40-30 GENIUS »
+    rows = [(f"{total - 5}-{total}", "EAGLE EYES 🦅", (0.3, 0.85, 0.4)), (f"{h2}-{total - 6}", "GENIUS", (1, 0.8, 0.15)),
+            (f"{h1}-{h2 - 1}", "GOOD", (1, 0.5, 0.15)), (f"0-{h1 - 1}", "TRY AGAIN!", (0.95, 0.2, 0.3))]
     for k, (a_, b_, col) in enumerate(rows):
         a = ease((tl - 0.6 - k * 0.4) * 3)
         if a <= 0:
@@ -882,9 +999,9 @@ def draw_zoom(ctx, seg, tl):
     for k, name in enumerate(d["choices"]):
         y = 360 + k * 190
         ok = tl > search and name == d["target"]
-        rrect(ctx, W / 2 + 60, y - 70, 720, 140, 70)
+        rrect(ctx, W / 2 + 40, y - 70, 690, 140, 70)
         ctx.set_source_rgb(*((0.2, 0.8, 0.35) if ok else (0.25, 0.22, 0.45))); ctx.fill()
-        text(ctx, f"{'ABC'[k]}   {ename(name)}", W / 2 + 120, y, 58, (1, 1, 1), outline=8, align="l")
+        text(ctx, f"{'ABC'[k]}   {ename(name)}", W / 2 + 100, y, 58, (1, 1, 1), outline=8, align="l")
     if tl < search:
         timer_bar(ctx, 1 - tl / search, search - tl)
     else:
@@ -894,7 +1011,7 @@ def draw_zoom(ctx, seg, tl):
 def draw_count(ctx, seg, tl):
     d = seg.data
     panel(ctx)
-    header(ctx, [("HOW MANY ", (1, 1, 1)), (ename(d["target"]) + "S?", YEL)], "MINI-GAME", ("COUNT", (0.85, 0.3, 0.6)))
+    header(ctx, [("HOW MANY ", (1, 1, 1)), (plural(ename(d["target"])) + "?", YEL)], "MINI-GAME", ("COUNT", (0.85, 0.3, 0.6)))
     search = d["search"]
     pw = 1080
     for i, (name, x, y) in enumerate(d["items"]):
@@ -1033,32 +1150,61 @@ def fanfare(amp=0.25):
     return out
 
 
+MELODIES = [[0, 2, 4, 7, 4, 2, 9, 7], [0, 4, 7, 4, 9, 7, 4, 2], [7, 4, 0, 4, 2, 4, 7, 12], [0, 7, 4, 7, 2, 9, 7, 4],
+            [12, 9, 7, 4, 7, 4, 2, 0], [0, 0, 7, 7, 9, 9, 7, 4], [4, 7, 12, 7, 4, 2, 0, 2]]
+TIMBRES = [(1, 0.3, 0.1), (1, 0.0, 0.35, 0.0, 0.1), (1, 0.6, 0.0, 0.2), (1, 0.15), (1, 0.45, 0.3, 0.15, 0.08)]
+PROGS = [[[0, 5, 3, 4], [0, 3, 4, 5], [5, 3, 0, 4]], [[0, 4, 5, 3], [5, 4, 3, 4], [0, 5, 0, 4]],
+         [[0, 3, 0, 4], [5, 0, 3, 4], [3, 4, 0, 5]], [[3, 0, 4, 5], [0, 4, 3, 0], [5, 4, 0, 3]]]
+DEGRES = {0: 0, 3: 5, 4: 7, 5: 9}  # I, IV, V, vi en demi-tons
+
+
+def music_params(seed: int) -> dict:
+    """22/12 : tempo, tonalité, mélodie, accords, timbre et rythme propres à chaque longue (avant : le même morceau partout)."""
+    if seed < NEUF:
+        return dict(v=1)
+    return dict(v=2, bpm=[96, 112, 104, 120, 90, 108, 116, 100][seed % 8], key=(seed * 5) % 12, mel=seed % 7,
+                tim=seed % 5, prog=seed % 4, perc=seed % 3)
+
+
 def music(total_s: float, seed: int) -> np.ndarray:
-    """Fond musical doux, en boucle de 8 mesures, change de tonalité à chaque chapitre (~4 min)."""
-    rng = random.Random(seed)
+    """Fond musical doux, en boucle de 8 mesures, change de tonalité à chaque chapitre (~4 min ; ~2 min 30 depuis la graine 10)."""
+    mp = music_params(seed)
     n = int(SR * total_s)
     buf = np.zeros(n, np.float32)
-    bpm = 104
-    beat = 60 / bpm
-    PENTA = [0, 2, 4, 7, 9, 12, 14, 16]
-    progs = [[0, 5, 3, 4], [0, 3, 4, 5], [5, 3, 0, 4]]
+    v2 = mp["v"] == 2
+    beat = 60 / (mp["bpm"] if v2 else 104)
+    base = 220 * 2 ** ((mp["key"] - 6) / 12) if v2 else 220
+    mel = MELODIES[mp["mel"]] if v2 else MELODIES[0]
+    harm = TIMBRES[mp["tim"]] if v2 else (1, 0.3, 0.1)
+    progs = PROGS[mp["prog"]] if v2 else PROGS[0]
     t = 0.0
     b = 0
     pad_cache = {}
+    note_cache = {}
     while t < total_s:
-        sect = int(t // 240)
-        key = 220 * 2 ** ([0, 2, -3, 5, 0][sect % 5] / 12)
-        prog = progs[sect % 3]
-        root = prog[(b // 8) % 4]
-        deg = [0, 2, 4, 7, 4, 2, 9, 7][b % 8] + [0, 5, 3, 4, 9][root % 5]
-        f = key * 2 ** (deg / 12) * 2
-        s = tone(f, 0.4, 0.06, 0.18)
-        i = int(t * SR); j = min(n, i + len(s)); buf[i:j] += s[: j - i]
-        if b % 2 == 0:  # petite percu douce
+        sect = int(t // (150 if v2 else 240))
+        key = base * 2 ** ([0, 2, -3, 5, 0][sect % 5] / 12)
+        root = progs[sect % 3][(b // 8) % 4]
+        shift = DEGRES[root] if v2 else [0, 5, 3, 4, 9][root % 5]
+        i = int(t * SR)
+        # version 2 : la mélodie est jouée une mesure sur deux à l'endroit puis à l'envers, avec un silence qui la fait respirer
+        m = mel if not v2 or (b // 8) % 2 == 0 else mel[::-1]
+        deg = m[b % 8]
+        if v2 and root == 5:  # accord mineur : gamme pentatonique mineure, pour rester dans la tonalité
+            deg = {2: 3, 4: 5, 9: 10}.get(deg, deg)
+        deg += shift
+        if not (v2 and b % 16 == 15):
+            f = key * 2 ** (deg / 12) * 2
+            if deg not in note_cache or note_cache[deg][0] != f:
+                note_cache[deg] = (f, tone(f, 0.4, 0.06, 0.18, harm))
+            s = note_cache[deg][1]
+            j = min(n, i + len(s)); buf[i:j] += s[: j - i]
+        hit = b % 2 == 0 if not v2 else [b % 2 == 0, b % 8 in (0, 3, 6), b % 4 == 0][mp["perc"]]
+        if hit:  # petite percu douce
             k = tone(70, 0.18, 0.12, 0.06, (1,))
             j = min(n, i + len(k)); buf[i:j] += k[: j - i]
         if b % 8 == 0:
-            fk = round(key * 2 ** ([0, 5, 3, 4, 9][root % 5] / 12), 2)
+            fk = round(key * 2 ** (shift / 12), 2)
             if fk not in pad_cache:
                 pad_cache[fk] = (tone(fk, beat * 8, 0.05, 2.5, (1, 0.5, 0.25)) + tone(fk * 1.5, beat * 8, 0.03, 2.5, (1, 0.3)))
             s = pad_cache[fk]
@@ -1115,13 +1261,27 @@ def build_audio(segs, path: Path, seed: int, t_from=0.0, t_to=None):
 
 
 # ------------------------------------------------------------------ miniature
-def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, odds=None):
+def thumb_choice(seed: int) -> tuple[str, str, str]:
+    """(mot, emoji normal, intrus) de la miniature."""
+    th = themes_longue.for_seed(seed)
+    # sans liste "thumbs", on complète avec les paires du thème (22/12 : Sweets #2 reprenait la miniature DONUT de Sweets)
+    opts = th.get("thumbs") or [th["thumb"]] + [
+        (ename(p[0]), p[0], p[1]) for p in th["pairs"]["EASY"] + th["pairs"]["MEDIUM"] + [(b, a) for a, b in th["pairs"]["EASY"]]
+        if p[0] != th["thumb"][1] and len(ename(p[0])) <= 10]
+    if seed >= NEUF:  # jamais un mot déjà utilisé par une longue publiée
+        from intrus import doublons
+        pris = {f["mot"] for f in doublons.charger() if f["seed"] < seed}
+        opts = [o for o in opts if o[0] not in pris] or opts
+        return opts[0]
+    return opts[(themes_longue.round_of(seed) - 1) % len(opts)]
+
+
+def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, odds=None, salt: int = 0):
     """Miniature 1280x720 façon gagnants : bandeau « FIND THE ODD X » + grille 3x8 où 2 intrus se voient."""
     import cairo
     th = themes_longue.for_seed(seed)
     if word is None:
-        opts = th.get("thumbs", [th["thumb"]])
-        word, normal, other = opts[(themes_longue.round_of(seed) - 1) % len(opts)]
+        word, normal, other = thumb_choice(seed)
         odds = ((other, None), (normal, ("hue", 0.5)))
     Wt, Ht = 1280, 720
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, Wt, Ht)
@@ -1129,7 +1289,7 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     # 17/12 : fond différent à chaque longue (sinon 2 éditions du même thème se ressemblent en suggestion)
     import colorsys
     h, l, sat = colorsys.rgb_to_hls(*th["color"])
-    h = (h + 0.11 * (themes_longue.round_of(seed) - 1)) % 1
+    h = (h + 0.11 * (themes_longue.round_of(seed) - 1) + 0.23 * salt) % 1  # salt : autre couleur si trop proche d'une autre
     ctx.set_source_rgb(*colorsys.hls_to_rgb(h, min(0.55, max(0.38, l)), max(0.6, sat))); ctx.paint()
     rich(ctx, [("FIND THE ODD ", (1, 1, 1)), (word, YEL)], Wt / 2, 70,
          84 * min(1.0, 20 / len("FIND THE ODD " + word)), outline=14)
@@ -1137,7 +1297,11 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     cols, rows = 8, 3
     cs = min((Wt - 100) / cols, (Ht - 200) / rows)
     x0 = Wt / 2 - cols * cs / 2; y0 = 140 + (Ht - 165 - rows * cs) / 2
-    spots = {(1, 2): odds[0], (5, 1): odds[1]}
+    # 22/12 : intrus placés ailleurs à chaque longue (ils étaient toujours aux deux mêmes cases)
+    rng = random.Random(seed * 7919 + salt)
+    c1, c2 = rng.sample(range(1, cols - 1), 2)
+    r1, r2 = rng.sample(range(rows), 2)
+    spots = {(c1, r1): odds[0], (c2, r2): odds[1]}
     for r in range(rows):
         for c in range(cols):
             name, mut = spots.get((c, r), (normal, None))
