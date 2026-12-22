@@ -4,34 +4,17 @@ on:
     branches: [claude/project-thread-jb4lh9]
     paths: [".github/workflows/diag-calque.yml"]
 permissions:
-  contents: write
+  contents: read
+  actions: read
 jobs:
-  essai:
+  planche:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        v: [base, sans_accel, chromium]
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
+      - uses: actions/download-artifact@v4
+        with: { run-id: 51010681337, github-token: "${{ secrets.GITHUB_TOKEN }}", path: d, merge-multiple: true }
       - run: |
-          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji fonts-montserrat && break; [ $i = 3 ] && exit 1; sleep 20; done
-          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5 @fontsource/noto-sans-jp@5
-          npx playwright install --with-deps chromium
-          google-chrome --version
-      - env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
-          tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d
-          git fetch -q --depth 1 origin shorts && git show FETCH_HEAD:2026-12-22/short_anim.spec.json > /tmp/spec.json
-      - env: { V: "${{ matrix.v }}" }
-        run: |
-          export RENDER3D_SCALE=1; [ "$V" = chromium ] || export CHROME_PATH=/usr/bin/google-chrome
-          [ "$V" = sans_accel ] && sed -i "s/args: \['--use-gl=angle'/args: ['--disable-accelerated-2d-canvas', '--use-gl=angle'/" etsi/anim3d/render3d.js
-          grep -n "use-gl=angle" etsi/anim3d/render3d.js
-          node etsi/anim3d/render3d.js /tmp/spec.json /tmp/$V.mp4 30 1 750 764
-      - uses: actions/upload-artifact@v4
-        with: { name: "diag-${{ matrix.v }}", path: "/tmp/${{ matrix.v }}.mp4", retention-days: 1 }
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          cd d; for v in base sans_accel chromium; do ffmpeg -v error -y -i $v.mp4 -vf "select='gte(n\,6)',scale=200:356,tile=8x1" -frames:v 1 $v.png; done
+          ffmpeg -v error -y -i base.png -i sans_accel.png -i chromium.png -filter_complex vstack=3 -q:v 5 all.jpg
+          echo DEBUT; base64 -w 200 all.jpg | sed 's/^/B64:/'; echo FIN
