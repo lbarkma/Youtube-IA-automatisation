@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from temps_main import Temps
 m = Temps(__file__); T, E, D, N, F, FPS, ICI, L, w, parle = m.T, m.E, m.D, m.N, m.F, m.FPS, m.ICI, m.L, m.w, m.parle
 # P = piscine (jour 1), A = amphi, Q = piscine (Léa au fond, puis le choix)
-PLANS, DEB, FIN = m.plans([(0, 'P', 'p1'), (w(0, 'Remonte') - .05, 'P', 'p2'), (w(0, "c'est") - .02, 'P', 'p3'), (T[1], 'P', 'h1'), (w(1, 'sous') - .1, 'P', 'h2'),
+PLANS, DEB, FIN = m.plans([(0, 'P', 'p1'), (w(0, "l'eau") + .1, 'P', 'p2'), (w(0, "c'est") - .02, 'P', 'p3'), (T[1], 'P', 'h1'), (w(1, 'sous') - .1, 'P', 'h2'),
   (T[2], 'P', 'q1'), (w(2, 'tu') - .05, 'P', 'q2'), (w(2, 'Pour') - .1, 'P', 'q3'), (T[3], 'P', 'r1'), (w(3, 'je') - .1, 'P', 'r2'), (w(3, 'ici') - .1, 'P', 'r3'),
   (T[4], 'P', 's0'), (w(4, 'Quarante') - .1, 'P', 's1'), (w(4, 'Record') - .1, 'P', 's2'), (T[5], 'P', 't1'), (w(5, 'appelle') - .1, 'P', 't2'), (T[6], 'P', 'u1'), (w(6, 'poisson') - .1, 'P', 'u2'),
   (T[7], 'A', 'a1'), (w(7, 'ta', 1) - .1, 'A', 'a2'), (w(7, 'tout') - .1, 'A', 'a3'), (T[8], 'A', 'b1'), (w(8, "l'étudiant") - .05, 'A', 'b2'), (w(8, 'Une') - .1, 'A', 'b3'),

@@ -7,11 +7,13 @@
     s.rendre(VISE, X)                                     # VISE = {perso: cible ou [[t, cible], …]}
 
 Variables : FR=1,2,… (images) ou PLAN=a1,d2:.9 (essais), PCT, ECH, SAUVE=scene.blend.
+HAUT=hauteurs_A.json : ne rend rien, écrit la hauteur des sous-titres de chaque plan (à passer à final_short.assembler).
 """
 import json, os, subprocess, sys
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 import cartes_toi
 from cartes_toi import Cartes
@@ -42,9 +44,33 @@ class Scene:
 
     def plan(self, n, *a, **k): return self.P.shot(self.t.DEB[n], self.t.FIN[n], *a, **k)
 
+    def hauteurs(self, chiffres, sortie):
+        """Écrit {plan: y des sous-titres} : la bande de texte ne couvre jamais un visage, et le moins possible un chiffre (mesuré, pas deviné)."""
+        from bpy_extras.object_utils import world_to_camera_view as vue
+        sc, F, t = self.sc, self.t.F, self.t; px = self.C.px; res = {}
+        ecran = lambda pts: (lambda v: None if min(q.z for q in v) < .05 else (min(q.x for q in v) * 1080, (1 - max(q.y for q in v)) * 1920, max(q.x for q in v) * 1080, (1 - min(q.y for q in v)) * 1920))([vue(sc, sc.camera, p) for p in pts])
+        for t0, s, n in t.PLANS:
+            if s != self.dec or n[:2] == 'i_': continue
+            tetes, nombres = [], []
+            for k in (.05, .35, .65, .95):
+                sc.frame_set(F(t0 + k * (t.FIN[n] - t0))); bpy.context.view_layer.update()
+                for ob in self.C.cartes:
+                    if ob.hide_render: continue
+                    b = ecran([ob.matrix_world @ Vector((x * px, 0, (975 - y) * px)) for x in (-140, 140) for y in (95, 345)])
+                    if b and b[2] - b[0] > 90: tetes.append(b)
+                for c in (chiffres.liste if chiffres else []):
+                    for o in c['obs'].values():
+                        if o.scale.x > .001: b = ecran([o.matrix_world @ v.co for v in o.data.vertices]); b and nombres.append(b)
+            def cout(y):
+                a = lambda b: max(0, min(b[2], 900) - max(b[0], 180)) * max(0, min(b[3], y + 72) - max(b[1], y - 72)) / (720 * 144)
+                return 10 * max(map(a, tetes), default=0) + 6 * max(map(a, nombres), default=0) + abs(y - 1500) / 1500
+            res[n] = min(range(420, 1621, 20), key=cout); print('SOUS-TITRE', n, res[n], round(cout(res[n]), 2), flush=True)
+        json.dump(res, open(sortie, 'w'), indent=1)
+
     def rendre(self, vise, chiffres=None, profil=.55, bounces=4):
         sc, r, N = self.sc, self.sc.render, self.t.N; seul = sorted(self.fr)
         if chiffres: chiffres.installer()
+        if os.environ.get('HAUT'): return self.hauteurs(chiffres, os.environ['HAUT'])
         for js in self.js: self.C.orienter(vise, js, N, pas=2, seules=seul)
         for js in self.js:   # jamais un profil pur : de 3/4 on voit les deux yeux, donc l'émotion
             cfg = json.load(open(js))

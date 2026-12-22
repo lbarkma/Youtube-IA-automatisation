@@ -37,9 +37,21 @@ def _joli(txt):
     return f'{int(txt):,}'.replace(',', '\u202f') if txt.isdigit() and int(txt) >= 1000 else txt
 
 
+def _contour(im, xy, t, F, col, sw):
+    """Contour épais dont les tout petits trous (boucle du 8, du 9) sont bouchés : sinon un point sombre parasite au milieu du chiffre."""
+    from PIL import Image, ImageDraw
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).text(xy, t, font=F, fill=255, anchor='mm', stroke_width=sw, stroke_fill=255)
+    fond = m.point(lambda v: 255 if v > 127 else 0); ImageDraw.floodfill(fond, (0, 0), 128); trous = fond.point(lambda v: 255 if v == 0 else 0)
+    while trous.getbbox():   # un trou à la fois : bouché s'il est petit
+        x0, y0, x1, y1 = trous.getbbox(); ligne = trous.crop((x0, y0, x1, y0 + 1)); x = x0 + ligne.getbbox()[0]; un = trous.copy(); ImageDraw.floodfill(un, (x, y0), 100); un = un.point(lambda v: 255 if v == 100 else 0); b = un.getbbox()
+        if min(b[2] - b[0], b[3] - b[1]) < 46: m.paste(255, (b[0] - 3, b[1] - 3, b[2] + 3, b[3] + 3))
+        trous.paste(0, None, un)
+    im.paste(Image.new('RGBA', im.size, col), (0, 0), m)
+
+
 def dessiner(txt, police, dossier, fois=True, couleur=None):
     from PIL import Image, ImageDraw, ImageFont
-    p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois is True else fois or ''}.png")   # un dossier par vidéo : les couleurs n'entrent pas dans le nom
+    p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois is True else ''.join(c for c in fois or '' if c.isalnum())}.png")   # un dossier par vidéo : les couleurs n'entrent pas dans le nom
     n = int(txt) if txt.isdigit() else 1
     clair, fonce = couleur(n) if couleur else ROUGE if n <= 1 else ORANGE if n < 100 else VERT
     mot = 'fois' if fois is True else fois or ''
@@ -48,10 +60,10 @@ def dessiner(txt, police, dossier, fois=True, couleur=None):
     if not os.path.exists(p):
         im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         for dy, col, sw in ((16, '#2b2470', 44), (0, '#2b2470', 40), (0, '#ffffff', 22)):
-            d.text((w / 2, 215 + dy), t, font=F, fill=col, anchor='mm', stroke_width=sw, stroke_fill=col)
+            _contour(im, (w / 2, 215 + dy), t, F, col, sw)
         d.text((w / 2, 223), t, font=F, fill=fonce, anchor='mm'); d.text((w / 2, 215), t, font=F, fill=clair, anchor='mm')
         if fois:
-            d.text((w / 2, 468), mot, font=f, fill='#ffffff', anchor='mm', stroke_width=20, stroke_fill='#2b2470')
+            _contour(im, (w / 2, 468), mot, f, '#2b2470', 20); d.text((w / 2, 468), mot, font=f, fill='#ffffff', anchor='mm')
         im.save(p)
     return p, w / h
 
@@ -125,7 +137,11 @@ class Chiffres:
             h1 = h * pop
             base = tete + haut_cam * (0.02 * d ** 0.5 + 0.018 * math.sin(t * 2.4 + c['ph'])) + (cp - tete).normalized() * 0.06
             base = base.lerp(cp, self.avance); h1 *= 1 - self.avance
-            o = c['obs'][v]; o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))
+            o = c['obs'][v]; q = M.inverted() @ base; demi = -q.z * math.tan(cam.data.angle_x / 2) if cam.data.sensor_fit != 'AUTO' or sc.render.resolution_x >= sc.render.resolution_y else -q.z * math.tan(cam.data.angle / 2) * sc.render.resolution_x / sc.render.resolution_y
+            r = max(v2.co.x for v2 in o.data.vertices) * 2
+            if demi > 0 and abs(q.x) < demi:   # tête dans l'image : le chiffre reste ENTIER à l'écran (réduit s'il est trop large, décalé s'il touche le bord)
+                h1 = min(h1, 2 * demi * .90 / r); lim = demi * .97 - h1 * r / 2; base = base + (Rc @ Vector((1, 0, 0))) * (max(-lim, min(lim, q.x)) - q.x)
+            o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))
 
     def installer(self):
         bpy.app.handlers.frame_change_post.append(self.maj); self.maj(self.sc)
