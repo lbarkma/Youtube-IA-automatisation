@@ -113,7 +113,10 @@ def maison(tmp, ph, nom, y0, y1, cote, h, coul, volet, rdc='porte', seed=0, ombr
     toit en tuiles, cheminée, gouttière, enseigne du rez-de-chaussée. cote = -1 (façade gauche) / +1 (droite)."""
     rnd = random.Random(seed)
     w = y1 - y0; yc = (y0 + y1) / 2; x = cote * XF
-    enduit = MP.matiere('crepi', teinte=coul, echelle=0.8, varie=0.14)   # 21/12 §20 : jamais un aplat
+    # 21/12 §20 : jamais un aplat. 22/12 : une maison sur trois en pierre de taille chaude (comme la maison du jardin)
+    pierre_ = rnd.random() < 0.33
+    enduit = (MP.matiere('pierre', teinte=rnd.choice(['#ecd6ae', '#e2c49a', '#f0dcc0']), echelle=0.75) if pierre_ else
+              MP.matiere('crepi', teinte=coul, echelle=0.8, varie=0.14))
     if trou is None:
         box(f'{nom}_mur', (0.5, w, h), (x + cote * 0.25, yc, h / 2), enduit)
     else:   # fenêtre ouverte sur une pièce : mur en 4 morceaux autour de l'ouverture (1,5 × 1,45 m)
@@ -164,10 +167,15 @@ def maison(tmp, ph, nom, y0, y1, cote, h, coul, volet, rdc='porte', seed=0, ombr
             for s_ in (-1, 1):
                 DMC.pot(f'{nom}_pot{s_}', (x - cote * 0.32, y + s_ * 0.78, 0.16), r=0.17, graine=abs(seed) + s_ + 6,
                         fleurs=rnd.choice([('#e8402e', '#ff7a50', '#c82a2a'), ('#f6b0be', '#fbd8dc', '#e8788e'), ('#ffd23a', '#fff0a0', '#f5b020')]))
-        if rnd.random() < 0.45:  # rosier grimpant à côté de la porte jusqu'au 1er étage
+        if rnd.random() < 0.65:  # rosier grimpant à côté de la porte jusqu'au 1er étage
             yy = y - 0.95; rnd.random()   # côté opposé aux fenêtres du rez-de-chaussée
             NT.grimpant(f'{nom}_rosier', [(x, yy, 0.2, 0.18), (x, yy, 1.6, 0.3), (x, yy + 0.2, 3.0, 0.36), (x, yy + 0.6, 4.0, 0.28)],
                         n=1800, graine=abs(seed) + 3, normale=(-cote, 0, 0))
+        # massifs au pied du mur (feuilles et fleurs une par une), jamais devant la porte ni les fenêtres basses
+        for k, yy in enumerate([y0 + 0.6, y - 1.6, y1 - 0.6]):
+            if rnd.random() < 0.6 and y0 + 0.4 < yy < y1 - 0.4 and abs(yy - y) > 1.2:
+                NT.buisson(f'{nom}_massif{k}', (x - cote * 0.45, yy, 0.16), r=rnd.uniform(0.32, 0.45), graine=abs(seed) + k,
+                           fleurs=rnd.choice([None, ['#f58ab0', '#ffd0dc', '#e8608c'], ['#b9a0f0', '#d8c8ff', '#9478e0'], ['#f0412c', '#ff6a3c', '#d42a30']]), part=0.3)
         for k in range(2):
             yy = y + 1.65 + k * 2.0   # volets ouverts compris : 1,9 m par fenêtre
             if yy < y1 - 1.0:
@@ -282,6 +290,49 @@ def rue(sc, ph, tmp):
     garnier_piece(tmp, ph)
 
 
+def _cadran_img(tmp):
+    """Face d'horloge peinte façon TOI : crème chaud dégradé, couronne bleue à points dorés, chiffres ronds, minutes,
+    ciel étoilé et petite ville tête en bas au centre (la règle de la ville se lit même sur l'horloge)."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    S = 1024; im = Image.new('RGB', (S, S), (255, 244, 214)); d = ImageDraw.Draw(im); c = S / 2
+    for k in range(60, 0, -1):   # dégradé radial crème → abricot au bord
+        r = c * k / 60; t = k / 60; col = tuple(int(a + (b - a) * t ** 2) for a, b in zip((255, 248, 226), (250, 214, 160)))
+        d.ellipse([c - r, c - r, c + r, c + r], fill=col)
+    d.ellipse([c - 500, c - 500, c + 500, c + 500], outline=(43, 36, 112), width=26)
+    d.ellipse([c - 455, c - 455, c + 455, c + 455], outline=(63, 95, 176), width=34)
+    for k in range(60):   # points dorés sur la couronne + minutes
+        a = k * math.pi / 30; R = 455
+        if k % 5:
+            d.ellipse([c + R * math.sin(a) - 7, c - R * math.cos(a) - 7, c + R * math.sin(a) + 7, c - R * math.cos(a) + 7], fill=(242, 193, 46))
+        r1, r2 = 405, 385 if k % 5 else 365
+        d.line([c + r1 * math.sin(a), c - r1 * math.cos(a), c + r2 * math.sin(a), c - r2 * math.cos(a)], fill=(43, 36, 112), width=6 if k % 5 else 12)
+    f = _font(92)
+    for h in range(1, 13):
+        a = h * math.pi / 6; R = 300; tx = str(h)
+        w_ = d.textlength(tx, font=f); d.text((c + R * math.sin(a) - w_ / 2, c - R * math.cos(a) - 58), tx, font=f, fill=(43, 36, 112),
+                                             stroke_width=4, stroke_fill=(255, 250, 236))
+    base = im; im = Image.new('RGB', (S, S), (46, 52, 128)); d = ImageDraw.Draw(im)   # médaillon : ciel de nuit, dessiné à part puis découpé en rond
+    rnd = random.Random(12)
+    for _ in range(40):
+        xx, yy = c + rnd.uniform(-150, 150), c + rnd.uniform(-150, 40)
+        if (xx - c) ** 2 + (yy - c) ** 2 < 165 ** 2:
+            r = rnd.choice([2, 3, 4]); d.ellipse([xx - r, yy - r, xx + r, yy + r], fill=(255, 246, 210))
+    cols = [(232, 80, 106), (242, 193, 46), (63, 143, 208), (74, 176, 122), (240, 122, 58)]
+    for k, (dx, hh) in enumerate([(-120, 70), (-75, 95), (-25, 60), (25, 105), (75, 80), (118, 60)]):   # maisons pendues au haut du médaillon
+        x0 = c + dx - 22; y0 = c - 200
+        d.rectangle([x0, y0, x0 + 44, y0 + hh], fill=cols[k % 5], outline=(43, 36, 112), width=4)
+        d.polygon([(x0 - 4, y0 + hh), (x0 + 48, y0 + hh), (x0 + 22, y0 + hh + 28)], fill=(200, 85, 58), outline=(43, 36, 112))
+        d.rectangle([x0 + 14, y0 + 14, x0 + 30, y0 + 32], fill=(255, 216, 144))
+    d.ellipse([c + 70, c + 40, c + 130, c + 100], fill=(255, 244, 214))   # lune
+    d.ellipse([c + 88, c + 30, c + 148, c + 90], fill=(46, 52, 128))
+    m = Image.new('L', (S, S), 0); ImageDraw.Draw(m).ellipse([c - 185, c - 185, c + 185, c + 185], fill=255)
+    base.paste(im, (0, 0), m); im = base; d = ImageDraw.Draw(im)
+    d.ellipse([c - 190, c - 190, c + 190, c + 190], outline=(242, 193, 46), width=10)
+    im = im.filter(ImageFilter.SMOOTH)
+    p = os.path.join(tmp, 'cadran_peint.png'); im.save(p)
+    return p
+
+
 def tour(sc, tmp):
     """Tour de l'horloge au bout de la rue : cadran éclairé (aiguilles animables : objets 'aig_h', 'aig_m'), échelle jusqu'au Filet."""
     x, y = TOUR
@@ -292,10 +343,21 @@ def tour(sc, tmp):
     box('tour_toit', (8, 8, 1.2), (x, y, 50.6), mat('zinc_tour', '#3a7a8a', 0.4, 0.3))
     cyl('cadran', 2.4, 0.2, (x, y - 3.55, 30), mat('cadran', '#fff6dc', 0.4, emit='#fff0c8', emit_str=1.1), rot=(math.pi / 2, 0, 0), n=48)   # 21/12 3.0 = cadran brûlé (blanc) en gros plan
     cyl('cadran_bord', 2.6, 0.12, (x, y - 3.52, 30), mat('laiton', '#e8b030', 0.3, 0.6), rot=(math.pi / 2, 0, 0), n=48)
-    for k in range(12):
-        a = k * math.pi / 6
-        box(f'graduation_{k}', (0.12, 0.05, 0.45 if k % 3 == 0 else 0.25), (x + 2.05 * math.sin(a), y - 3.68, 30 + 2.05 * math.cos(a)),
-            mat('encre', '#2b2470', 0.5), rot=(0, a, 0))
+    # 22/12 : cadran PEINT (chiffres, couronnes, étoiles, ville à l'envers) plaqué sur la face : en gros plan, plus jamais un disque blanc vide
+    p = _cadran_img(tmp)
+    mc = bpy.data.materials.new('cadran_peint'); mc.use_nodes = True; nt = mc.node_tree; b = nt.nodes['Principled BSDF']
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p)
+    nt.links.new(t.outputs['Color'], b.inputs['Base Color']); nt.links.new(t.outputs['Color'], b.inputs['Emission Color'])
+    b.inputs['Emission Strength'].default_value = 0.55; b.inputs['Roughness'].default_value = 0.45
+    def disque(bm, r=2.38, n=96):
+        c = bm.verts.new((0, 0, 0)); vs = [bm.verts.new((r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n), 0)) for k in range(n)]
+        uv = bm.loops.layers.uv.new()
+        for k in range(n):
+            f = bm.faces.new((c, vs[k], vs[(k + 1) % n]))
+            for l in f.loops:
+                l[uv].uv = (0.5 + l.vert.co.x / (2 * r), 0.5 + l.vert.co.y / (2 * r))
+    o = DG._obj('cadran_face', disque, mc); o.location = (x, y - 3.657, 30); o.rotation_euler = (math.pi / 2, 0, 0)
+    # 22/12 : plus de graduations en boîtes (elles doublaient les traits peints de cadran_face)
     for nom, L, ep in (('aig_h', 1.25, 0.16), ('aig_m', 1.95, 0.1), ('aig_s', 2.05, 0.04)):
         piv = bpy.data.objects.new(nom, None); piv.location = (x, y - 3.72 - (0.02 if nom == 'aig_s' else 0), 30); sc.collection.objects.link(piv)
         a = box(nom + '_geo', (ep, 0.04, L), (0, 0, L / 2 - 0.15), mat('aig_rouge' if nom == 'aig_s' else 'encre', '#d8302a' if nom == 'aig_s' else '#2b2470', 0.4))

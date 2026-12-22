@@ -461,3 +461,7 @@ Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gr
   (étagères garnies, petits bois) ; laisser clair le haut d'une vitrine qui sert de fond à des têtes ;
 - un objet posé SUR un autre (porte sur soubassement, petit bois sur imposte) se décale d'au moins 2 cm : faces confondues = noir ;
 - un objet du récit garde sa vraie forme (un cornet est un cône, pas un cylindre : sinon on voit une boîte).
+- un objet que le récit montre en gros plan (cadran du décompte) est PEINT comme une illustration (chiffres, couronnes, motif lié
+  à l'histoire), jamais un disque uni : `_cadran_img` dans `decor_rue_minuit.py` ;
+- une rue de façades toutes en crépi paraît pauvre à côté de la maison du jardin : une maison sur trois en pierre de taille,
+  massifs fleuris au pied des murs (`NT.buisson`, jamais devant une porte ou une fenêtre basse), rosiers grimpants.
