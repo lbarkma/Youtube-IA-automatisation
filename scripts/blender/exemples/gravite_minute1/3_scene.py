@@ -110,7 +110,7 @@ def tient_47(cam):
         yaw = math.degrees(math.atan2(cam[0] - p.x, p.y - cam[1])); p = Vector(accroche(*MAIN_TENDUE, (P47[0] + 0.14, P47[1] + 0.1, P47[2]), yaw))
     return tuple(p)
 poser(hc, [(0, (-1.4, -8.5, 0)), (T[1], (-1.4, -8.5, 0)), (E[4], (-3.75, -0.85, 0))], 'LINEAR')
-poser(hc, [(T[5], tient_47((-2.3, 0.8, 1.45))), (T[7], tient_47((-1.2, 0.9, 0.5)))])   # caméras du côté +y de la poignée : de l'autre côté, le corps serait dans le mur
+poser(hc, [(T[5], tient_47((-2.3, 0.8, 1.45))), (MINUIT, (-3.75, -0.95, 0)), (T[7], tient_47((-1.2, 0.9, 0.5)))])   # caméras du côté +y de la poignée : de l'autre côté, le corps serait dans le mur
 print('hero 47', tient_47((-2.3, 0.8, 1.45)), tient_47((-1.2, 0.9, 0.5)))
 lc = carte('lila_court', (-0.6, -4.0, 0))
 poser(lc, [(0, (-0.6, -4.0, 0)), (T[1], (-0.6, -4.0, 0)), (E[2] + 0.3, (-1.2, 1.2, 0)), (T[3] + 1.6, (-1.2, 1.2, 0)), (MINUIT, (-2.4, -0.2, 0))], 'LINEAR')

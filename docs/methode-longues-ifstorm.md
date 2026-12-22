@@ -476,3 +476,7 @@ Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gr
   20 min → 4 min de préparation, sur chaque machine ;
 - on relit un rendu sur des images d'au moins 480 px de large, et chaque plan au moins une fois en pleine taille : sur des vignettes
   de 320 px, des bandes noires et un corps transparent sont passés inaperçus.
+- un objet que l'histoire nomme (« la poignée 47 ») se voit et se lit dans CHAQUE plan où un perso le tient, main dessus : le décor
+  (fenêtre, volet, porte) se décale autour de lui (`TENUES` dans `decor_rue_minuit.py`), jamais l'inverse ;
+- pas de poignée ni de plaque devant une vitre ou en travers d'une porte ;
+- celui qui parle est dans l'image, même quand la phrase parle d'un objet (« Mon ballon ! » : Lila ET le ballon).
