@@ -480,3 +480,12 @@ Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gr
   (fenêtre, volet, porte) se décale autour de lui (`TENUES` dans `decor_rue_minuit.py`), jamais l'inverse ;
 - pas de poignée ni de plaque devant une vitre ou en travers d'une porte ;
 - celui qui parle est dans l'image, même quand la phrase parle d'un objet (« Mon ballon ! » : Lila ET le ballon).
+
+## Piste audio espagnole (test, à partir du 26/12)
+
+YouTube ne double automatiquement une vidéo française qu'en anglais. Pour une autre langue, on importe notre piste (`etsi/doublage.py`).
+Au montage de la longue, garder deux fichiers dans la release `rendus-3d` : le minutage des répliques (JSON) et le **fond**
+(musique + bruitages SANS la voix, à la durée exacte de la vidéo publiée). Puis pousser `.github/doublage.json`
+`{"nom", "lang": "es", "minutage_asset", "fond_asset", "voix", "personnages"}` : traduction + devis, sans crédit ElevenLabs.
+Relire la traduction, puis `"voix_go": true` : les voix ne partent que si les crédits couvrent aussi les Shorts d'Ifstorm et d'Absurville
+jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues > Espagnol > Audio.

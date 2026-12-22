@@ -1,0 +1,68 @@
+name: Piste doublée d'une longue Ifstorm
+
+# Lancé en poussant .github/doublage.json (voir etsi/doublage.py). Sans "voix_go": true : traduction + devis seulement,
+# aucun crédit ElevenLabs dépensé. "minutage_asset" et "fond_asset" = fichiers de la release rendus-3d.
+# Résultat dans la release rendus-3d : NOM_LANG.m4a, .srt, .lignes.json, .bilan.md (+ voix déjà payées, jamais repayées).
+# L'import dans YouTube se fait dans Studio > Langues > langue > Audio > Ajouter.
+on:
+  push:
+    paths: [".github/doublage.json"]
+
+permissions:
+  contents: write
+
+concurrency: doublage
+
+jobs:
+  piste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Récupérer les fichiers
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json, re
+          d = json.load(open('.github/doublage.json'))
+          nom, lang = d['nom'], d.get('lang', 'es')
+          assert re.fullmatch(r'[\w-]+', nom) and re.fullmatch(r'[a-z]{2,3}', lang), 'nom ou langue invalide'
+          print(f'NOM={nom}_{lang}')
+          print('GO=' + ('--voix' if d.get('voix_go') is True else ''))
+          for k in ('minutage', 'fond'):
+              a = d.get(k + '_asset', '')
+              assert re.fullmatch(r'[\w.-]*', a), a
+              print(f'{k.upper()}_ASSET={a}')
+          PY
+          mkdir -p sortie/voix entree
+      - name: Télécharger minutage, fond et voix déjà payées
+        run: |
+          for a in "$MINUTAGE_ASSET" "$FOND_ASSET"; do [ -z "$a" ] || gh release download rendus-3d -p "$a" -D entree --clobber; done
+          if gh release view rendus-3d --json assets --jq '.assets[].name' | grep -qx "$NOM.voix.tar"; then
+            gh release download rendus-3d -p "$NOM.voix.tar" -D entree --clobber && tar -xf "entree/$NOM.voix.tar" -C sortie/voix
+          fi
+          python - <<'PY'
+          import json, os
+          d = json.load(open('.github/doublage.json'))
+          for k in ('minutage', 'fond'):
+              a = os.environ[k.upper() + '_ASSET']
+              if a: d[k] = 'entree/' + a
+          json.dump(d, open('entree/demande.json', 'w'), ensure_ascii=False)
+          PY
+      - name: Traduction, devis (et voix si demandées)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python -m etsi.doublage entree/demande.json sortie $GO
+      - name: Ranger les fichiers
+        if: always()
+        run: |
+          if ls sortie/voix/*.mp3 >/dev/null 2>&1; then tar -cf "sortie/$NOM.voix.tar" -C sortie/voix .; fi
+          for f in sortie/"$NOM".*; do [ -f "$f" ] && gh release upload rendus-3d "$f" --clobber; done

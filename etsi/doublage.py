@@ -1,0 +1,281 @@
+"""Piste audio doublée d'une LONGUE Ifstorm déjà montée (22/12, test espagnol) : même image, mêmes bruitages, autre langue.
+
+    python -m etsi.doublage .github/doublage.json dossier            → traduction + devis (0 crédit ElevenLabs)
+    python -m etsi.doublage .github/doublage.json dossier --voix     → voix + piste (seulement si les crédits suffisent)
+    … --dry-run                                                      → sans Claude ni ElevenLabs (texte français, voix muette)
+
+Le JSON : {"nom", "lang": "es", "minutage": chemin, "fond": chemin (musique + bruitages SANS voix, durée exacte de la vidéo),
+"voix": {rôle: F|FA|G|H|V|id}, "personnages": {rôle: "qui c'est"}, "lignes": traduction relue (facultatif)}.
+Minutage accepté : liste [{t, dur, who, text}] (longue_auto) ou {"duree", "lignes": [{t0, t1, qui, texte}]} (Blender),
+ou {"duration", "lines": [{start, end, who, text}]} (voix_main).
+
+Le doublage automatique de YouTube ne fait que l'anglais depuis le français : les autres langues s'importent à la main
+dans Studio > Langues > langue > Audio > Ajouter (pas d'API).
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from pydantic import BaseModel
+
+from .config import Config, load_config
+from .models import AudioSegment, WordTiming
+from .subtitles import build_srt
+from .utils import media_duration, run
+from .voice import EMOTIONS, get_voice, strip_emotion_tags
+
+LANGUES = {"es": "espagnol d'Amérique latine neutre (tuteo, jamais « vosotros » ni « vos »)"}
+# Voix natives par langue. Choisies le 22/12 d'après leur fiche ElevenLabs, PAS ENCORE ÉCOUTÉES : à valider au 1er essai.
+VOIX = {"es": {
+    "main": "YKUjKbMlejgvkOZlnnvt",   # Alejandro Ballesteros : Mexicain vif et chaleureux (narrateur + héros)
+    "F": "zJtOCbdQjTZt7YZtkRDP",      # Natalia : juvénile, doublage
+    "FA": "4SvoAvHFF1wAZU7uCg9D",     # Guadalupe : femme d'âge mûr, expressive
+    "G": "15bJsujCI3tcDWeoZsQP",      # Santiago : jeune Latino-Américain
+    "H": "MS8Qo3Hvu9TAfl6zv8lS",      # Ernesto : homme, dessin animé
+    "V": "w1rsvPqUG3rlqfR8qlTU",      # Lalo : grand-père
+}}
+PRINCIPAUX = {"narr", "hero", "main"}
+ETIRE_MAX = 1.25        # accélération max d'une réplique (au-delà, la voix devient artificielle)
+CAR_PAR_S = 17.0        # débit estimé une fois la vitesse de base appliquée
+RESERVE_JOUR = 2900     # Short Ifstorm (~1 400) + Short Absurville (~1 500) à ne jamais bloquer
+
+
+class Ligne(BaseModel):
+    n: int
+    text: str
+
+
+class Traduction(BaseModel):
+    lignes: list[Ligne]
+
+
+def lire_minutage(data, duree: float | None = None) -> tuple[list[dict], float | None]:
+    """→ [{n, t, fin, who, text}], durée de la vidéo (None si le fichier ne la donne pas)."""
+    if isinstance(data, dict):
+        duree = duree or data.get("duree") or data.get("duration")
+        data = data.get("lignes") or data.get("lines") or []
+    out = []
+    for x in data:
+        t = float(x.get("t", x.get("t0", x.get("start", 0))))
+        fin = x.get("t1", x.get("end"))
+        fin = float(fin) if fin is not None else t + float(x["dur"])
+        out.append({"t": t, "fin": fin, "who": x.get("who") or x.get("qui"), "emo": x.get("emo"),
+                    "text": x.get("text") or x.get("texte")})
+    out.sort(key=lambda x: x["t"])
+    return [{"n": i, **x} for i, x in enumerate(out)], duree
+
+
+def creneaux(lignes: list[dict], duree: float) -> list[float]:
+    """Temps disponible pour chaque réplique : jusqu'au début de la suivante (petite respiration gardée)."""
+    suites = [x["t"] for x in lignes[1:]] + [duree]
+    return [max(0.3, s - x["t"] - 0.06) for x, s in zip(lignes, suites)]
+
+
+def traduire(cfg: Config, lignes: list[dict], places: list[float], lang: str, persos: dict) -> list[str]:
+    from .llm import ask_structured
+
+    system = ("Tu es adaptateur-dialoguiste : tu écris le doublage d'histoires animées YouTube « Et si tu… ? » "
+              "(le spectateur est le héros). Tu écris pour l'oreille, comme un créateur natif, jamais mot à mot.")
+    data = [{"n": x["n"], "qui": x["who"], "max": max(6, int(p * CAR_PAR_S)), "text": x["text"]}
+            for x, p in zip(lignes, places)]
+    prompt = (f"Langue : {LANGUES.get(lang, lang)}.\nPersonnages : {json.dumps(persos, ensure_ascii=False)}\n"
+              "L'image ne change pas : chaque réplique garde son sens et ce qu'elle montre. « max » = nombre de caractères "
+              "à ne pas dépasser (sinon la voix doit accélérer) ; raccourcis la tournure plutôt que de perdre l'idée. "
+              "Garde les balises d'émotion anglaises entre crochets ([whispers]…). Tutoiement. Accorde selon le "
+              "personnage qui parle et à qui. Nombres écrits comme ils se disent. Garde les noms propres. Même nombre de lignes, "
+              f"mêmes « n ».\n\n{json.dumps(data, ensure_ascii=False)}")
+    res = {x.n: x.text.strip() for x in ask_structured(cfg, system, prompt, Traduction).lignes}
+    manque = [x["n"] for x in lignes if not res.get(x["n"])]
+    if manque:
+        raise SystemExit(f"Traduction incomplète, répliques manquantes : {manque}")
+    return [res[x["n"]] for x in lignes]
+
+
+def devis(textes: list[str], places: list[float], faites: int = 0) -> tuple[int, list[int]]:
+    """(crédits restant à payer, répliques trop longues pour leur créneau). 1 crédit par caractère, prix plein."""
+    longues = [i for i, (t, p) in enumerate(zip(textes, places))
+               if len(strip_emotion_tags(t)) / CAR_PAR_S > p * ETIRE_MAX]
+    return sum(map(len, textes)) - faites, longues
+
+
+def credits_ok(besoin: int, sub: dict, now: float | None = None) -> tuple[bool, str]:
+    """Les crédits doivent couvrir la piste ET les Shorts quotidiens Ifstorm + Absurville jusqu'au renouvellement."""
+    now = now or time.time()
+    reste = max(0, int(sub.get("character_limit", 0)) - int(sub.get("character_count", 0)))
+    fin = sub.get("next_character_count_reset_unix") or now + 30 * 86400   # date inconnue : un mois entier de réserve
+    jours = max(0, int((fin - now) // 86400) + 1)
+    reserve, marge = jours * RESERVE_JOUR, int(besoin * 1.1)
+    ok = reste >= marge + reserve
+    return ok, (f"Crédits : {reste} restants ; piste ≈ {besoin} (+10 % de marge) ; réserve des Shorts {jours} j × "
+                f"{RESERVE_JOUR} = {reserve}. " + ("OK." if ok else f"STOP : il manque {marge + reserve - reste}, aucune voix lancée."))
+
+
+def id_voix(who: str, voix: dict, lang: str) -> str:
+    table = VOIX.get(lang, {})
+    tag = str(voix.get("main", "main") if who in PRINCIPAUX else voix.get(who, "G")).partition(":")[0]
+    vid = table.get(tag, tag if len(tag) > 12 else None)
+    if not vid:
+        raise SystemExit(f"Pas de voix {lang} pour « {who} » ({tag}) : la choisir avant de lancer.")
+    return vid
+
+
+def cache_voix(dossier: Path, texte: str, vid: str, emo: str | None, modele: str) -> Path:
+    h = hashlib.sha1(json.dumps([texte, vid, emo, modele], ensure_ascii=False).encode()).hexdigest()[:14]
+    return dossier / f"{h}.mp3"
+
+
+def deja_payee(mp3: Path) -> bool:
+    return mp3.exists() and mp3.with_suffix(".json").exists()
+
+
+def dire(voice, texte: str, vid: str, emo: str | None, mp3: Path) -> AudioSegment:
+    meta = mp3.with_suffix(".json")
+    if deja_payee(mp3):
+        return AudioSegment.model_validate({**json.loads(meta.read_text(encoding="utf-8")), "path": str(mp3)})
+    e = EMOTIONS.get(emo or "")
+    seg = voice.synthesize(texte, mp3, voice_id=vid, **({"emotion": e} if e else {}))
+    meta.write_text(seg.model_dump_json(), encoding="utf-8")
+    return seg
+
+
+def bords(path: str, duree: float) -> tuple[float, float]:
+    """Début et fin réels de la voix (silences du fichier ôtés). Voix muette (essai à blanc) : tout le fichier."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "silencedetect=noise=-45dB:d=0.05", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    s = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", err)]
+    f = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    a = f[0] if s and f and s[0] <= 0.01 else 0.0
+    b = s[-1] if s and (len(f) < len(s) or f[-1] >= duree - 0.03) and s[-1] > a else duree
+    return (max(0.0, a - 0.02), min(duree, b + 0.04)) if b - a > 0.1 else (0.0, duree)
+
+
+def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fond: Path, duree: float,
+          out: Path, nom: str) -> tuple[Path, list[WordTiming], list[str]]:
+    """Pose chaque voix à l'instant de la réplique française, ajoute le fond, renvoie (piste, mots, avertissements)."""
+    calees = out / "calees"
+    calees.mkdir(exist_ok=True)
+    mots, soucis, entrees, filtres = [], [], [], []
+    for i, (seg, x, place) in enumerate(zip(segs, lignes, places)):
+        a, b = bords(seg.path, media_duration(seg.path))
+        vite = max(1.0, (b - a) / place)
+        if vite > ETIRE_MAX:
+            soucis.append(f"réplique {i} ({x['t']:.1f} s) : ×{vite:.2f}, texte à raccourcir")
+        w = calees / f"{i:03d}.wav"
+        tempo = ",".join(["atempo=2.0"] * int(vite > 2) + [f"atempo={vite / (2 if vite > 2 else 1):.4f}"])
+        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", seg.path, "-af",
+             f"{tempo},loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,atrim=0:{place:.3f}", "-ac", "1", w])
+        mots += [WordTiming(word=m.word, start=round(x["t"] + max(0, m.start - a) / vite, 3),
+                            end=round(x["t"] + max(0.05, m.end - a) / vite, 3)) for m in seg.words]
+        entrees.append((w, x["t"]))
+    # voix posées par paquets : une seule commande à 240 entrées serait lente et fragile
+    bandes = []
+    for k in range(0, len(entrees), 40):
+        lot, bande = entrees[k:k + 40], calees / f"bande_{k:03d}.wav"
+        ins = [y for w, _ in lot for y in ("-i", str(w))]
+        filtres = [f"[{j}:a]adelay={round(t * 1000)}:all=1[v{j}]" for j, (_, t) in enumerate(lot)]
+        run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filtres) + ";"
+             + "".join(f"[v{j}]" for j in range(len(lot))) + f"amix=inputs={len(lot)}:normalize=0,apad=whole_dur={duree}[a]",
+             "-map", "[a]", "-t", f"{duree}", bande])
+        bandes.append(bande)
+    ins = [y for b in bandes for y in ("-i", str(b))]
+    n, brut = len(bandes), out / "brut.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-i", fond, "-filter_complex",
+         "".join(f"[{j}:a]" for j in range(n)) + f"amix=inputs={n}:normalize=0,aformat=channel_layouts=stereo,asplit=2[v][k];"
+         f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={duree}[f];"
+         "[f][k]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[fd];[v][fd]amix=inputs=2:normalize=0[o]",
+         "-map", "[o]", "-ar", "48000", "-t", f"{duree}", brut])
+    # -14 LUFS par simple gain + limiteur (le loudnorm dynamique fait pomper le souffle, retour de Bryan 13/12)
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(brut), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mes = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
+    gain = max(-12.0, min(12.0, -14.0 - float(mes[-1]))) if mes else 0.0
+    final = out / f"{nom}.m4a"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", brut, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:attack=5:release=60:level=disabled",
+         "-c:a", "aac", "-b:a", "192k", "-t", f"{duree}", final])
+    brut.unlink()
+    return final, mots, soucis
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("demande")
+    ap.add_argument("dossier")
+    ap.add_argument("--voix", action="store_true", help="générer les voix (dépense des crédits ElevenLabs)")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    d, out = json.loads(Path(a.demande).read_text(encoding="utf-8")), Path(a.dossier)
+    (out / "voix").mkdir(parents=True, exist_ok=True)
+    lang, nom = d.get("lang", "es"), f"{d['nom']}_{d.get('lang', 'es')}"
+    if lang not in VOIX:
+        raise SystemExit(f"Langue « {lang} » pas encore prête : ajouter ses voix dans etsi/doublage.py.")
+    lignes, duree = lire_minutage(json.loads(Path(d["minutage"]).read_text(encoding="utf-8")))
+    if d.get("fond") and Path(d["fond"]).exists():
+        duree = media_duration(d["fond"])   # le fond a la durée exacte de la vidéo publiée
+    duree = duree or lignes[-1]["fin"] + 0.5
+    places = creneaux(lignes, duree)
+    base = load_config()
+    cfg = Config(copy.deepcopy(dict(base)))
+    cfg["channel"]["language"] = lang
+
+    trad = out / f"{nom}.lignes.json"
+    relu = Path(d["lignes"]) if d.get("lignes") else trad
+    if relu.exists():
+        textes = [x["trad"] for x in json.loads(relu.read_text(encoding="utf-8"))]
+        if len(textes) != len(lignes):
+            raise SystemExit(f"{relu} : {len(textes)} répliques pour {len(lignes)} dans le minutage.")
+    else:
+        textes = [x["text"] for x in lignes] if a.dry_run else traduire(base, lignes, places, lang, d.get("personnages", {}))
+    trad.write_text(json.dumps([{**x, "trad": t} for x, t in zip(lignes, textes)], ensure_ascii=False, indent=1), encoding="utf-8")
+
+    modele = "essai" if a.dry_run else str(base.get_path("voice.model_id", ""))
+    ids = [id_voix(x["who"], d.get("voix", {}), lang) for x in lignes]
+    fichiers = [cache_voix(out / "voix", t, v, x["emo"], modele) for t, v, x in zip(textes, ids, lignes)]
+    paye = sum(len(t) for t, f in zip(textes, fichiers) if deja_payee(f))
+    besoin, longues = devis(textes, places, paye)
+    bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} déjà payés)."]
+    if longues:
+        bilan.append("Trop longues pour leur créneau (à raccourcir) : " + ", ".join(f"{i} ({lignes[i]['t']:.1f} s)" for i in longues))
+    code = 0
+    if a.voix or a.dry_run:
+        if not d.get("fond") or not Path(d["fond"]).exists():
+            raise SystemExit("« fond » manquant : exporter la musique + les bruitages sans la voix, à la durée exacte de la vidéo.")
+        ok = True
+        if not a.dry_run:
+            if longues and not d.get("forcer"):
+                ok = False
+                bilan.append("STOP : raccourcir ces répliques avant de payer les voix.")
+            elif besoin:
+                from .credits import subscription
+
+                ok, msg = credits_ok(besoin, subscription(os.environ["ELEVENLABS_API_KEY"]))
+                bilan.append(msg)
+        if ok:
+            voice = get_voice(cfg, a.dry_run)
+            segs = [dire(voice, t, v, x["emo"], f) for t, v, x, f in zip(textes, ids, lignes, fichiers)]
+            final, mots, soucis = piste(segs, lignes, places, Path(d["fond"]), duree, out, nom)
+            build_srt([m.model_copy(update={"word": strip_emotion_tags(m.word)}) for m in mots if strip_emotion_tags(m.word).strip()],
+                      out / f"{nom}.srt")
+            bilan.append(f"Piste prête : {final.name} ({media_duration(final):.2f} s pour {duree:.2f} s).")
+            bilan += soucis
+        else:
+            code = 1
+    texte = "\n".join(bilan)
+    (out / f"{nom}.bilan.md").write_text(texte + "\n", encoding="utf-8")
+    print(texte)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(texte.replace("\n", "  \n") + "\n")
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
