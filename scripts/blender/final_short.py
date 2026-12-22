@@ -45,16 +45,17 @@ def sous_titre(im, txt, dt, jaune, y0=1500):
         y += 118
 
 
-def cartouches(im, t, choix):
+def cartouches(im, t, choix, ys=(1325, 1455)):
     d = ImageDraw.Draw(im)
-    for (t0, t1, lettre, txt, col), y in zip(choix, (1325, 1455)):
-        if not t0 <= t < t1: continue
+    vus = [c for c in choix if c[0] <= t < c[1]]
+    for (t0, t1, lettre, txt, col), y in zip(vus, ys[len(ys) - len(vus):]):   # A seul : en bas (sous le visage) ; il monte quand B arrive
         k = max(.4, min(1, (t - t0) / .16)); k = k + .12 * math.sin(math.pi * k); ww, h = 880 * k, 122 * k; x0, y0 = 540 - ww / 2, y - h / 2
         d.rounded_rectangle([x0, y0 + 9, x0 + ww, y0 + h + 9], h / 2, fill=ENCRE); d.rounded_rectangle([x0, y0, x0 + ww, y0 + h], h / 2, fill=col, outline=ENCRE, width=8)
         r = h / 2 - 14; cx, cy = x0 + h / 2 + 4, y0 + h / 2; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill='#ffffff'); d.text((cx, cy), lettre, font=FT(int(72 * k)), fill=col, anchor='mm'); d.text((cx + r + 30, cy), txt, font=FT(int(66 * k)), fill='#ffffff', anchor='lm')
 
 
-def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix=(), jaune='', bpm=100, fps=24):
+def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix=(), jaune='', bpm=100, fps=24, hauteurs=(), y_choix=(1325, 1455)):
+    """hauteurs = [(t0, t1, y)] : sous-titres placés ailleurs pendant ces plans (jamais sur un visage : souvent entre le chiffre et la tête)."""
     tmp = tempfile.mkdtemp(); ST.ecrire(mixer(voix, D, bruits, ambiances, musiques, bpm), tmp + '/s.wav'); caps = json.load(open(captions))
     J = re.compile(rf"^(\d+|{jaune})[!?.…,:»]*$" if jaune else r'^\d+$', re.I); vote = (choix[0][0], choix[0][1]) if choix else (1e9, 1e9)
     i = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-'], stdout=subprocess.PIPE)
@@ -65,6 +66,9 @@ def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix
         b = tete.pop(0) if tete else lire()
         if len(b) < W * H * 3: break
         t = (n + .5) / fps; im = Image.frombytes('RGB', (W, H), b); c = [c for c in caps if c['s'] - .02 <= t < c['e'] + .10]
-        if c: sous_titre(im, c[-1]['w'], t - c[-1]['s'], J, 1605 if vote[0] - .05 <= t < vote[1] else 1500)
-        cartouches(im, t, choix); o.stdin.write(im.tobytes()); n += 1
+        if c:
+            y = next((y for a, b, y in hauteurs if a - 1e-6 <= t < b), 1605 if vote[0] - .05 <= t < vote[1] else 1500); nb = sum(k[0] <= t < k[1] for k in choix); haut = min(y_choix[len(y_choix) - nb:], default=9e9)
+            if nb and abs(y - haut) < 125 or nb and haut < y < max(y_choix) + 125: y = haut - 140   # jamais derrière un bouton de vote
+            sous_titre(im, c[-1]['w'], t - c[-1]['s'], J, y)
+        cartouches(im, t, choix, y_choix); o.stdin.write(im.tobytes()); n += 1
     o.stdin.close(); assert o.wait() == 0; print(n, 'images', round(n / fps, 2), 's', os.path.getsize(sortie) // 1000, 'ko')

@@ -1,9 +1,9 @@
 # Assemblage final : python 5_final.py <montage.mp4> <voix.wav> <captions.json> <sortie.mp4>
-import sys
+import json, sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parents[1])]
 import final_short as FS
-from temps import D, DEB as R, T, w
+from temps import D, DEB as R, FIN, T, w
 def coeur(a, b, bpm):   # poum-poum : le même cœur pour deux
     t, out = a, []
     while t < b - .15: out += [[t, 'toc', .42], [t + .13, 'toc', .26]]; t += 60 / bpm
@@ -15,4 +15,5 @@ B += [[T[7], 'pop', .4], [T[8] + .1, 'pop', .5], [R['x5'], 'toc', .7], [T[10], '
 M = lambda k, a, b, v=.5: {'type': k, 'debut': a, 'fin': b, 'volume': v}
 FS.assembler(*sys.argv[1:5], D, B, [[0, T[4], 'interieur', .22], [T[4], T[7], 'interieur', .32], [T[7], D, 'nuit', .26]], [M('marimba', 0, T[7]), M('marimba_mineur', T[7], T[10], .5), M('marimba', T[10], D)],
              [(w(11, 'A') - .05, D, 'A', 'Garder ce lien', FS.ROUGE), (w(11, 'B') - .05, D, 'B', "L'effacer", FS.BLEU)],
-             "crush|ressentait|ressens|tout|pincer|faim|loup|piment|brûle|l'eau|pleure|cœur|toi|surprise|deux|sens|toujours|l'effacer")
+             "crush|ressentait|ressens|tout|pincer|faim|loup|piment|brûle|l'eau|pleure|cœur|toi|surprise|deux|sens|toujours|l'effacer",
+             hauteurs=[(R[n], FIN[n], y) for n, y in json.load(open(ICI / 'hauteurs.json')).items()], y_choix=(1500, 1630))   # hauteurs mesurées dans la scène (HAUT=…)
