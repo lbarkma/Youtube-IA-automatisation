@@ -112,8 +112,8 @@ const FACES = {
   grin: { lid: 1, happy: true, brow: [-3, -4], mouth: 'grin' },
   laugh: { lid: 1, happy: true, brow: [-5, -5], mouth: 'laugh' },
   shock: { lid: 0, wide: true, brow: [-14, -12], mouth: 'O' },
-  scared: { lid: 0.05, small: true, brow: [-12, 6], mouth: 'wave', sweat: true },
-  nervous: { lid: 0.2, small: true, brow: [-8, 4], mouth: 'wave', sweat: true },
+  scared: { lid: 0.05, small: true, chute: 6, brow: [-12, 6], mouth: 'wave', sweat: true },
+  nervous: { lid: 0.2, small: true, chute: 7, brow: [-8, 4], mouth: 'wave', sweat: true },
   angry: { lid: 0.42, slant: -1, brow: [10, -6], mouth: 'teeth' },
   stern: { lid: 0.5, brow: [8, -3], mouth: 'frown' },
   sad: { lid: 0.45, slant: 1, brow: [-10, 6], mouth: 'frown' },
@@ -132,6 +132,9 @@ const FACES = {
   calm: { lid: 0.38, brow: [3, -2], mouth: 'none', lookDown: true },               // paupières lourdes, regard baissé
   content: { lid: 1, happy: true, brow: [-3, -3], mouth: 'smile' },             // yeux fermés heureux, petit sourire
   sly: { lid: 0.42, brow: [2, -4], mouth: 'smile', lookDown: true },
+  // 21/12 TikTok « combien de fois » : 'sad' (paupière à 45 %, penchée du même côté sur les deux yeux) se lisait « blasé » avec des cils → vrais yeux tristes, sourcils en accent, larme
+  triste: { lid: 0.24, chute: 9, brow: [-16, 14], mouth: 'frown' },
+  larme: { lid: 0.24, chute: 10, brow: [-16, 15], mouth: 'wave', tear: true },
   suspicious: { lid: 0.62, slant: -0.5, brow: [8, -2], mouth: 'flat' },   // 14/12 yeux plissés, méfiant (manque relevé par le réalisateur)
 };
 
@@ -153,7 +156,7 @@ function eyeTOI(g, x, y, side, F, lid, look, headCol) {
   ell(g, lx - side * 5 - 1, y - Ry * 0.35 + 2, 3.6, 4, 'rgba(255,255,255,0.9)', 0);   // petit reflet
   // paupière : trait courbe épais qui suit le haut de l'iris, prolongé au coin extérieur (TOI)
   const cut = y - Ry + 2 * Ry * Math.max(0.06, lid), tilt = (F.slant || 0) * side * 6, inX = x - side * (Rx + 1), outX = x + side * (Rx + 8);
-  const yIn = cut + tilt + 1, yOut = cut - tilt + 3, arch = 7 * (1 - Math.min(1, lid * 1.4)) + 2;
+  const ch = F.chute || 0, yIn = cut + tilt + 1 - ch, yOut = cut - tilt + 3 + ch, arch = 7 * (1 - Math.min(1, lid * 1.4)) + 2;
   g.save(); g.beginPath(); g.ellipse(lx, y, Rx + 2, Ry + 2, 0, 0, Math.PI * 2); g.clip();
   const inF = inX - side * 14, outF = outX + side * 14; g.fillStyle = headCol; g.beginPath(); g.moveTo(inF, y - Ry - 8); g.lineTo(outF, y - Ry - 8); g.lineTo(outF, yOut); g.lineTo(outX, yOut); g.quadraticCurveTo(x, cut - arch, inX, yIn); g.lineTo(inF, yIn); g.closePath(); g.fill(); g.restore();
   quadStroke(g, [inX, yIn], [x, cut - arch], [outX, yOut], 8);
@@ -384,9 +387,9 @@ export function drawTOI(g, o, x, P, opts) {
   if (J) {
     for (const s of [-bs, bs]) {
       const an = ((P.phase || 0) + (s > 0 ? 0.5 : 0)) * Math.PI * 2, ph = walk ? Math.sin(an) : 0, sw = walk ? Math.max(0, Math.cos(an)) : 0;
-      const pas = ph * (22 + 66 * ba) * (ba > 0.3 ? bs : 1), loin = ba > 0.3 && s === -bs;
+      const pas = ph * (22 + 66 * ba) * (J.foulee || 1) * (ba > 0.3 ? bs : 1), loin = ba > 0.3 && s === -bs;
       const ec = walk ? 1 - 0.6 * ba : J.ecart * (1 - 0.35 * ba);
-      const top = [cx + s * 44 * S * (1 - 0.6 * ba), hip - 10], foot = [300 + s * 46 * S * ec + (walk ? pas : 0), sole - 32 - sw * (16 + 20 * ba) - (loin && !walk ? 7 : 0)];
+      const top = [cx + s * 44 * S * (1 - 0.6 * ba), hip - 10], foot = [300 + s * 46 * S * ec + (walk ? pas : 0), sole - 32 - sw * (16 + 20 * ba) * (J.foulee ? J.foulee * 2 : 1) - (loin && !walk ? 7 : 0)];
       jambeSouple(g, top, foot, ba > 0.3 ? bs : s, 0.2 + 0.8 * ba, 316 * (kid ? 0.72 : 1), S, loin ? mul(legCol, 0.82) : legCol, loin ? mul(o.boots ? shoe : '#e6e9f5', 0.86) : (o.boots ? shoe : '#e6e9f5'), mul(jacket, loin ? 0.8 : 1),
         ba > 0.3 ? bs * (0.4 + 0.6 * ba) : s * 0.3, walk ? -ph * 0.8 * Math.sqrt(sw) * ba : 0);
     }
@@ -618,6 +621,8 @@ export function drawTOI(g, o, x, P, opts) {
   if (x.headband) { const y0 = hc - 0.62 * ryH, y1 = hc - 0.38 * ryH;   // 13/12 bandeau de cuisinier japonais + nœud sur le côté
     shape(g, c => { c.moveTo(H.cx - rxH * 0.97, y1 + 6); c.quadraticCurveTo(H.cx, y1 + 22, H.cx + rxH * 0.97, y1 + 6); c.lineTo(H.cx + rxH * 0.9, y0); c.quadraticCurveTo(H.cx, y0 + 16, H.cx - rxH * 0.9, y0); c.closePath(); }, x.headband, 6);
     ell(g, H.cx + rxH * 0.95, (y0 + y1) / 2 + 6, 16, 14, x.headband, 5); shape(g, c => { c.moveTo(H.cx + rxH * 0.98, (y0 + y1) / 2); c.lineTo(H.cx + rxH * 1.3, y0 - 20); c.lineTo(H.cx + rxH * 1.24, y1 + 10); c.closePath(); }, x.headband, 5); }
+  if (F.tear) for (const k of [-1, 1]) { if (ts && k === ts && at > 0.3) continue; const lx = eyeX(k) + k * 6, ly = ey + 26 + ((opts.t || 0) * 0.9 % 1) * 26;   // larme qui coule
+    shape(g, c => { c.moveTo(lx, ly - 15); c.quadraticCurveTo(lx + 13, ly + 5, lx, ly + 12); c.quadraticCurveTo(lx - 13, ly + 5, lx, ly - 15); }, '#7fd0ff', 5); }
   if (F.sweat || P.expr === 'nervous') shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);
   if (P.notes) for (let i = 0; i < 2; i++) { const k = (t * 0.6 + i * 0.5) % 1, nx = H.cx + rxH * (0.6 + 0.3 * i) + Math.sin((t + i) * 3) * 12, ny = hc - ryH * 0.9 - k * 90;   // 14/12 notes de musique (fredonne / joue)
     g.globalAlpha = 1 - k; g.fillStyle = INK; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.ellipse(nx, ny, 11, 8, -0.4, 0, Math.PI * 2); g.fill();

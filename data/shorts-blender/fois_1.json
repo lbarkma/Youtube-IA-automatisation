@@ -1,0 +1,200 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de FOIS il te reste à voir chaque personne ? 🥺",
+ "concept_source": "demande de Bryan 21/12 (TikTok viral façon TOI) : formule NOTE (chiffre au-dessus des têtes) + émotion famille (TOI « grand-mère », 11 M)",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "mere": "FA",
+  "lea": "F",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "table",
+    "mere": "stove"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de FOIS il te reste à voir chaque personne ?",
+     "on": "mere"
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère : six mille. Tranquille.",
+     "on": "mere"
+    },
+    {
+     "who": "mere",
+     "text": "[annoyed] Ta mamie a encore appelé ! Va la voir, un peu !",
+     "to": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "Dimanche prochain, maman !",
+     "to": "mere"
+    }
+   ],
+   "decor": "la cuisine de la famille (mise en scène à la main dans Blender)"
+  },
+  {
+   "set": "station_real",
+   "cast": {
+    "hero": "a",
+    "lea": "c",
+    "mamie": "d"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la gare, tu croises Léa, ta crush, un billet de train à la main. Au-dessus de sa tête : deux.",
+     "on": "lea",
+     "show": "le chiffre 2 au-dessus de Léa ; autour, les passants ont tous un chiffre"
+    },
+    {
+     "who": "lea",
+     "text": "[sad] Je déménage ce soir… Mon train part à dix-huit heures. Tu viendras ? J'ai une surprise pour toi.",
+     "to": "hero",
+     "show": "Léa a déjà un pied vers la sortie, son billet à la main"
+    },
+    {
+     "who": "hero",
+     "text": "Promis !",
+     "to": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "Elle s'en va. Le chiffre tombe : un. Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
+     "on": "hero",
+     "show": "Léa s'éloigne avec un signe de la main, son chiffre passe de 2 à 1 ; puis gros plan du téléphone : appel vidéo de Mamie, chiffre 1 au-dessus de sa tête"
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Coucou mon grand ! J'ai fait ton gâteau préféré. Mais si t'es occupé, c'est pas grave…",
+     "to": "hero",
+     "show": "sur l'écran du téléphone du héros, toujours à la gare : Mamie en appel vidéo devant sa maison, le gâteau sur la table"
+    },
+    {
+     "who": "narr",
+     "text": "Une seule fois ? Tu imagines le pire. Tu cours jusqu'à sa maison.",
+     "on": "hero",
+     "show": "le héros quitte la gare en courant, puis arrive devant la maison de Mamie"
+    }
+   ],
+   "decor": "le hall de la gare du village ; Mamie n'y est PAS : on la voit seulement sur l'écran du téléphone, elle est chez elle"
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "b"
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "[panicked] Mamie ! T'es malade ?!",
+     "to": "mamie",
+     "show": "extérieur : la maison de Mamie à la campagne, sa terrasse, le gâteau posé sur la table ; le héros arrive en courant"
+    },
+    {
+     "who": "mamie",
+     "text": "[laughs] Malade ? Moi ? Non ! Mais tu dis toujours « dimanche prochain »… et tu ne viens jamais.",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, tu comprends. Ce n'est pas le temps qu'il lui reste. C'est le nombre de fois où TOI, tu viendras.",
+     "on": "mamie"
+    },
+    {
+     "who": "hero",
+     "text": "Alors je viens tous les dimanches. Promis !",
+     "to": "mamie"
+    },
+    {
+     "who": "narr",
+     "text": "[excited] Dix ! Cent ! CINQ CENTS ! À chaque choix, le chiffre bouge.",
+     "on": "mamie",
+     "show": "le chiffre au-dessus de la tête de Mamie grimpe en direct : 1, 10, 100, 500"
+    },
+    {
+     "who": "mamie",
+     "text": "[happy] Reste ! On coupe le gâteau !",
+     "to": "hero",
+     "show": "Mamie coupe le gâteau, le héros rit avec elle"
+    },
+    {
+     "who": "narr",
+     "text": "Tu manges, tu ris… et tu oublies Léa. Dix-sept heures cinquante ! Elle t'écrit : « Ta surprise : un billet. Pars vivre avec moi ! » La gare est à dix minutes. Tu te lèves d'un bond.",
+     "on": "hero",
+     "show": "le téléphone du héros affiche 17:50 et le message de Léa : « Ta surprise : un billet. Pars vivre avec moi ! »"
+    },
+    {
+     "who": "mamie",
+     "text": "[sad] Tu pars déjà ? Tu reviendras… dimanche prochain ?",
+     "to": "hero",
+     "show": "le héros a fait un pas pour partir"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Partir avec elle, c'est partir loin d'ici. Léa : cinq cents fois ! Et Mamie… Cent. Dix. UN.",
+     "on": "mamie",
+     "show": "le héros a fait un pas vers la gare : le chiffre de Léa grimpe de 1 à 500, celui de Mamie dégringole de 500 à 1"
+    },
+    {
+     "who": "narr",
+     "text": "Alors, tu choisis qui ? A : Mamie, tu restes, et son chiffre remonte. B : Léa, tu montes dans le train.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et ta mamie à toi… il te reste combien de fois ?",
+     "on": "mamie"
+    }
+   ],
+   "note": "devant la maison de Mamie, le gâteau est posé sur la table de la terrasse",
+   "decor": "la terrasse de la petite maison en pierre de Mamie, à dix minutes à pied de la gare ; gâteau sur la table"
+  }
+ ],
+ "coherence": false
+}

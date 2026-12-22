@@ -233,7 +233,7 @@ class Cartes:
         a = ob.animation_data.action
         return list(a.fcurves) if hasattr(a, 'fcurves') else [fc for l in a.layers for s in l.strips for bag in s.channelbags for fc in bag.fcurves]
 
-    def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24, pas=1):
+    def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24, pas=1, seules=None):
         """RÈGLE (20/12, Bryan : « impressionné mais il ne regarde même pas le piano ») : chaque perso regarde ce qui
         l'intéresse, dans CHAQUE plan. cibles = {nom: cible} ; cible = (x, y, z) fixe, nom d'un autre perso (« c_nom » ou
         « nom »), ou 'marche' (sens de la marche), ou une suite dans le temps [[t, cible], …] (21/12 : il marche, s'arrête,
@@ -246,6 +246,7 @@ class Cartes:
         pas > 1 (longues scènes dans un grand décor, 21/12 : 1 876 images = 13 min) : la frise n'est évaluée qu'une image
         sur `pas`, plus les deux images de chaque coupe (jamais un regard de l'ancien plan après la coupe) ; les autres
         reprennent la dernière valeur calculée (≤ 0,1 s de retard sur un mouvement lent, invisible).
+        seules = images à rendre sur cette machine : la frise n'est évaluée que là (et juste autour, pour le sens de marche).
         Renvoie la liste des persos orientés."""
         import json
         cfg = json.load(open(persos_json))
@@ -257,6 +258,8 @@ class Cartes:
         calc = set(range(1, nb_images + 1, max(1, pas))) | {nb_images}
         for m in sc.timeline_markers:
             calc |= {m.frame - 1, m.frame}
+        if seules:
+            calc = {g for f in seules for g in (f - pas, f, f + pas) if 1 <= g <= nb_images}
         for f in range(1, nb_images + 1):
             if f in calc or not cams:
                 sc.frame_set(f); self.tourner(sc)

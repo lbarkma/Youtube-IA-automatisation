@@ -96,7 +96,7 @@ jobs:
           python-version: "3.11"
       # voix déjà payées : on les reprend (cache GitHub, ou l'artefact « prep » d'un rendu précédent : "reuse_run" dans rendu3d.json)
       - if: steps.p.outputs.script != ''
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: prep/voix
           key: voix-${{ github.run_id }}
@@ -138,6 +138,12 @@ jobs:
             GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh release upload rendus-3d "$NAME.audio.m4a" "$NAME.voix.m4a" "$NAME.minutage.json" --clobber
           fi
           rm -rf prep/sfx prep/voix.wav; ls prep/voix | wc -l
+      # 21/12 voix payées gardées MÊME si la suite plante (sinon la relance les repaie)
+      - if: always() && steps.p.outputs.script != '' && hashFiles('prep/voix/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: prep/voix
+          key: voix-${{ github.run_id }}-${{ github.run_attempt }}
       - if: steps.p.outputs.script != ''
         uses: actions/upload-artifact@v4
         with:

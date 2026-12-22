@@ -9,6 +9,7 @@
 //                 "bpm": 104,                                    // touches : les doigts tapent en rythme
 //                 "lache": 0.35, "chute": [x, y0, y1],           // piece : instant où la main s'ouvre, chute de la pièce (px)
 //                 "objet": "graine" | "argent", "lache": 0.4,     // planter : la main lâche l'objet dans le trou
+//                 "appel": "Mamie", "chrono": 2,                  // telephone : interface d'appel vidéo (nom, durée, raccrocher)
 //                 "ecran": [x0, y0, x1, y1], "rec": true }       // telephone : rectangle de l'écran (laissé TRANSPARENT)
 // Le montage met ensuite : fond 3D flou, puis (telephone) la vidéo filmée dans le rectangle « ecran », puis ces PNG.
 const fs = require('fs');
@@ -108,7 +109,14 @@ window.dessine = (P, f) => {
     g.save(); g.translate(bx, by);
     forme(g, c => { c.roundRect(x0 - bz, y0 - bz, x1 - x0 + 2 * bz, y1 - y0 + 2 * bz, 70); c.roundRect(x1, y0, x0 - x1, y1 - y0, 26); }, '#1c1f30', 12);
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.roundRect(x0, y0, x1 - x0, y1 - y0, 26); g.fill(); g.globalCompositeOperation = 'source-over';
-    forme(g, c => c.roundRect(x0 - bz * 0.62, (y0 + y1) / 2 - 70, 14, 140, 7), '#3a3f5a', 0);   // encoche caméra (paysage)
+    if (y1 - y0 > x1 - x0) forme(g, c => c.roundRect((x0 + x1) / 2 - 90, y0 + 22, 180, 44, 22), '#1c1f30', 0);   // encoche en haut (téléphone tenu debout, 9:16)
+    else forme(g, c => c.roundRect(x0 - bz * 0.62, (y0 + y1) / 2 - 70, 14, 140, 7), '#3a3f5a', 0);   // encoche caméra (paysage)
+    if (P.appel) {   // appel vidéo : nom, durée, bouton rouge pour raccrocher
+      g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(20,16,50,0.75)'; g.lineWidth = 9; g.lineJoin = 'round';
+      const ec = (s, y, f) => { g.font = f; g.strokeText(s, (x0 + x1) / 2, y); g.fillText(s, (x0 + x1) / 2, y); };
+      ec(P.appel, y1 - 250, '700 62px Fredoka, sans-serif'); ec('00:' + String(Math.floor(t + (P.chrono || 0))).padStart(2, '0'), y1 - 196, '600 40px Fredoka, sans-serif');
+      forme(g, c => c.arc((x0 + x1) / 2, y1 - 96, 62, 0, 7), '#ff2f45', 0);
+      g.save(); g.translate((x0 + x1) / 2, y1 - 92); forme(g, c => { c.roundRect(-36, -12, 72, 18, 9); c.roundRect(-38, -8, 22, 26, 7); c.roundRect(16, -8, 22, 26, 7); }, '#ffffff', 0); g.restore(); g.textAlign = 'left'; }
     if (P.rec) {   // interface d'enregistrement : point rouge qui clignote, chrono, gros bouton
       const on = Math.floor(t * 2) % 2 === 0, sec = Math.floor(t + (P.chrono || 0));
       if (on) forme(g, c => c.arc(x0 + 70, y0 + 64, 20, 0, 7), '#ff2a3a', 0);
