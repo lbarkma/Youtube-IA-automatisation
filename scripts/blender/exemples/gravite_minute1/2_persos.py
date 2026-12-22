@@ -41,8 +41,8 @@ pres = [
   # ---------------------------------------------------------------- scène 1 : la nuit chez Garnier, puis 6 h
   P('garnier_tire', *GARN, bras_g=[[0, 'repos']], bras_d=[[0, 'tend']], expr=[[0, 'pained']], graine=5),
   hero('hero_dort', bras_g=[[0, 'repos']], bras_d=[[0, 'repos']], expr=[[0, 'content']]),
-  lila('lila_dort', bras_g=[[0, 'joue']], expr=[[0, 'content']]),
-  P('garnier_dort', *GARN, geste=[[0, 'bras_croises']], expr=[[0, 'tired']], graine=5),
+  lila('lila_dort', bras_g=[[0, 'repos']], bras_d=[[0, 'repos']], expr=[[0, 'content']]),
+  P('garnier_dort', *GARN, geste=[[0, 'bras_croises']], expr=[[0, 'content']], graine=5),
   P('gerard', *GERA, tient=['carnet', 'pen'], bras_g=[[0, 'repos'], [T[14] + 2.0, 'lit']], bras_d=[[0, 'repos'], [T[14] + 2.0, 'lit']],
     parle=parle(15), expr=[[0, 'stern'], [T[14] + 1.3, 'dazed'], [T[15] - 0.1, 'stern']], graine=9),
   lila('lila_matin', bras_d=[[0, 'repos'], [T[16] - 0.1, 'pointe']], bras_g=[[0, 'repos'], [T[16] - 0.1, 'poing']], parle=parle(16),

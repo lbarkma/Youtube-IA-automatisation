@@ -214,9 +214,14 @@ poser(lv, [(T[11], tuple(Vector(accroche(*MAIN_HAUTE, FEN, G, True)) + point_des
 visible(hp, [(DECOLLE, FIN0), (T[11], T[11] + 2.3)]); visible(lv, [(T[7], FIN0), (T[11], T[11] + 2.3)])
 # 1b dedans : tout le monde dort sur le plafond matelassé (cartes à plat, face vers le sol)
 gx, gy = R.GARNIER
-for n, p in (('hero_dort', (gx + 0.9, gy + 0.95, 2.62)), ('lila_dort', (gx + 1.6, gy + 0.7, 2.63)), ('garnier_dort', (gx + 2.35, gy + 0.95, 2.61))):   # pieds avant les pots suspendus (y + 1,2)
+for n, p in (('hero_dort', (gx + 0.9, gy + 0.95, 2.62)), ('lila_dort', (gx + 1.6, gy + 0.86, 2.63)), ('garnier_dort', (gx + 2.35, gy + 0.95, 2.61))):   # pieds avant les pots suspendus (y + 1,2)
     o = carte(n, p, fixe=0, ombre=0); o.rotation_euler = (math.radians(90), 0, 0)   # à plat, visage vers le sol, tête vers -y (dans la pièce)
     visible(o, [(T[11] + 2.3, E[11] + 0.35)])
+# la lampe de la pièce est à 70 cm du visage de Lila couchée au plafond : elle la brûlait (toute blanche) → reculée le temps de ces plans
+la = bpy.data.objects['garnier_lampe']
+for t_, dy_ in ((0, 0.0), (T[11] + 2.3, -0.45), (E[11] + 0.35, 0.0)):
+    la.location = (gx + 1.6, gy + dy_, 2.3 if dy_ == 0 else 1.9); la.keyframe_insert('location', frame=F(t_))
+interp(la)
 # 6 h : la pluie (chaussettes, ballons, chats, trampoline) + objets déjà tombés
 rnd = random.Random(6)
 def tombe(o, x, y, t0, vitesse=11.0, z0=50.0, sol=0.15, tour=0.0):

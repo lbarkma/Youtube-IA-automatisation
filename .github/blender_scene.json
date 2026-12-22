@@ -1,1 +1,1 @@
-{"name": "gravite_minute1_v11_poignee47", "dossier": "scripts/blender/exemples/gravite_minute1", "prep": ["python 0_minutage.py", "python 1_decor.py", "python 2_persos.py"], "rendus": {"A": [1, 1876]}, "chunks": 20, "montage": "montage.json", "son": "son.json"}
+{"name": "gravite_minute1_v12", "dossier": "scripts/blender/exemples/gravite_minute1", "prep": ["python 0_minutage.py", "python 1_decor.py", "python 2_persos.py"], "rendus": {"A": [[412, 457], [848, 941]]}, "base": [50980437863], "chunks": 14, "montage": "montage.json", "son": "son.json"}
