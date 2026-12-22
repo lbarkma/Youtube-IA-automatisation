@@ -22,7 +22,7 @@
 //                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
 //                             remplace "corps" et "regard". Auteur : bras_d = bras du côté de la cible (montre, filme…).
 //   "rythme": 104            la musique fait bouger la tête et rebondir le corps (spectateurs) ; "yeux": décalage des yeux sans orient.
-// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto.
+// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto, piment, verre.
 // phone → toujours droit : bras en pose « filme » = écran allumé vers nous (ce qu'il filme + point rouge), sinon le dos (bloc photo en haut).
 const fs = require('fs');
 const path = require('path');
@@ -139,6 +139,10 @@ const SPR = {
   yaourt: [0.22, (g) => { g.strokeStyle = '#8a92a8'; g.lineWidth = 14; g.beginPath(); g.moveTo(150, 120); g.lineTo(204, 18); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9;
           g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(52, 84); g.lineTo(204, 84); g.lineTo(186, 242); g.lineTo(70, 242); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ff6fa0'; g.beginPath(); g.moveTo(58, 134); g.lineTo(198, 134); g.lineTo(190, 200); g.lineTo(66, 200); g.closePath(); g.fill(); g.stroke();
           g.fillStyle = '#ffd6e4'; g.beginPath(); g.ellipse(128, 84, 78, 20, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(128, 168, 17, 0, 7); g.fill(); }],
+  piment: [0.30, (g) => { g.fillStyle = '#e8203a'; g.beginPath(); g.moveTo(108, 238); g.bezierCurveTo(60, 190, 78, 100, 118, 66); g.bezierCurveTo(150, 52, 176, 76, 168, 108); g.bezierCurveTo(156, 160, 158, 200, 108, 238); g.closePath(); g.fill(); g.stroke();
+          g.lineWidth = 8; g.strokeStyle = '#ff9aa8'; g.beginPath(); g.moveTo(104, 172); g.quadraticCurveTo(100, 128, 122, 98); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9; g.fillStyle = '#5cc04a'; g.beginPath(); g.moveTo(100, 78); g.quadraticCurveTo(140, 30, 184, 84); g.quadraticCurveTo(142, 66, 100, 78); g.fill(); g.stroke(); g.lineWidth = 16; g.beginPath(); g.moveTo(146, 52); g.quadraticCurveTo(150, 22, 184, 16); g.stroke(); g.lineWidth = 6; g.strokeStyle = '#5cc04a'; g.stroke(); }],
+  verre: [0.24, (g) => { g.fillStyle = '#e4f6ff'; g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill(); g.fillStyle = '#4fb4ff'; g.beginPath(); g.moveTo(68, 96); g.quadraticCurveTo(98, 82, 128, 96); g.quadraticCurveTo(158, 110, 189, 96); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.moveTo(88, 66); g.lineTo(98, 200); g.stroke(); }],
   loto: [0.40, (g) => { g.fillStyle = '#fffaf0'; g.beginPath(); g.roundRect(12, 56, 232, 150, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc21e'; g.fillRect(17, 61, 222, 44); g.fillStyle = INK_; g.font = '900 38px sans-serif'; g.textAlign = 'center'; g.fillText('LOTO', 128, 97);
           for (const [i, n] of [7, 12, 25, 31, 49].entries()) { g.lineWidth = 5; g.fillStyle = '#3f8cff'; g.beginPath(); g.arc(44 + i * 42, 134, 18, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.font = '900 20px sans-serif'; g.fillText(n, 44 + i * 42, 141); } g.lineWidth = 9;
           g.fillStyle = '#e8203a'; g.font = '900 38px sans-serif'; g.fillText('GAGNÉ !', 128, 194); }],

@@ -3,6 +3,7 @@
     import decor_fac as FAC
     P = FAC.amphi(sc, titre='LA TRICHE')      # P['prof'], P['rangs'][k] = [(x, y, z), …] pieds des étudiants (assis) au rang k
     P = FAC.coloc(sc)                         # P['frigo'] devant le frigo ouvert, P['gauche'] à côté
+    P = FAC.cantine(sc)                       # P['g'], P['d'], P['gg'], P['dd'] : assis derrière les tables ; P['fond'] : rangée du fond
     P = FAC.campus(sc, fps, duree)            # P['g'], P['d'] : deux persos debout sous le lampadaire
     FAC.lumiere(sc, 'jour' | 'soir')
 
@@ -92,9 +93,9 @@ def yaourt(nom, pos, coul='#ff6fa0', vide=False, couche=False):
     elif not couche: tuyau(nom + '_c', [(x, y, z + .03), (x + .03, y - .01, z + .15)], .006, uni('#c8ccd8', .2, .9))
 
 
-def _post_it(txt, coul, nom):
+def _post_it(txt, coul, nom, taille=84):
     p = f'{TMP}/{nom}.png'; os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (420, 420), coul); d = ImageDraw.Draw(im); L = txt.split('|')
-    for i, t in enumerate(L): d.text((210, 210 + (i - (len(L) - 1) / 2) * 105), t, font=_font(84), fill=ENCRE, anchor='mm')
+    for i, t in enumerate(L): d.text((210, 210 + (i - (len(L) - 1) / 2) * 105), t, font=_font(taille), fill=ENCRE, anchor='mm')
     im.save(p); return p
 
 
@@ -135,6 +136,44 @@ def coloc(sc):
     P = [(-2.4 + 4.8 * u, Y - .09, 2.42 - .13 * abs(math.sin(u * math.pi * 3))) for u in np.linspace(0, 1, 60)]; tuyau('guir_fil', P, .006, uni(ENCRE, .6)); [boule('guir_a', (p[0], p[1], p[2] - .035), .028, uni(('#ffd070', '#ff8a5a', '#8fd0ff', '#ff9ac0')[i % 4], .3, 0, 4), seg=12) for i, p in enumerate(P[1:-1:3])]
     _lampe('co_haut', 75, 1.6, (1, .86, .62), (-.3, .6, 2.6)); _lampe('co_dev', 62, 2.6, (1, .93, .84), (-.6, -2.0, 2.2), (58, 0, -10)); _lampe('co_frigo', 8, .35, (.8, .94, 1), ((fx0 + fx1) / 2, fy + .16, fz - .12)); _lampe('co_frigo2', 5, .5, (.8, .94, 1), ((fx0 + fx1) / 2, fy + .1, 1.1), (90, 0, 180))
     return {'frigo': (.42, 1.22, 0), 'gauche': (-.62, 1.3, 0)}
+
+def cantine(sc, menu=('CHILI', 'TRÈS PIQUANT')):
+    """Cantine de fac : deux tables face à nous, self vitré avec plats qui fument, ardoise du menu, baies vitrées sur la neige."""
+    mur, lam = MP.matiere('crepi', '#ffe3a6', .8, varie=.08), uni('#2fa39a', .5); bo, ro = MP.matiere('planches', '#e0a060', .45, (0, 90, 0)), uni('#ff7a4a', .4); inox, bl, fo = uni('#cfd6e0', .22, .85), uni('#fff8ea', .4), uni('#2b3a6a', .4, .3); X, Y, H = 4.0, 5.6, 3.15
+    boite('sol', (-X, -4.5, -.1), (X, Y, 0), MP.matiere('damier', None, .9, varie=.05), 0); boite('mur_f', (-X, Y, 0), (X, Y + .2, H), mur, 0); boite('lam_f', (-X, Y - .03, 0), (X, Y, 1.15), lam, .004); boite('lam_l', (-X, Y - .05, 1.15), (X, Y, 1.22), bl, .01); boite('plafond', (-X, -4.5, H), (X, Y, H + .1), MP.matiere('planches', '#fff0d0', .8, varie=.05), 0); [boite('poutre', (-X, y, H - .16), (X, y + .2, H + .01), bo, .015) for y in (.2, 2.2, 4.2)]
+    for s in (-1, 1): boite('mur_c', (s * X - .1, -4.5, 0), (s * X + .1, Y, H), mur, 0); boite('lam_c', (s * (X - .1) - .02, -4.5, 0), (s * (X - .1) + .02, Y, 1.15), lam, .004)
+    # self au fond à droite : comptoir, bacs de nourriture, vitre bombée, lampes chauffantes
+    boite('self', (.1, 4.2, 0), (3.8, 5.0, .92), uni('#ff9a4a', .5), .02); [boite('self_p', (.2 + .6 * i, 4.17, .1), (.72 + .6 * i, 4.21, .82), uni('#ffb76a', .5), .015) for i in range(6)]; boite('self_h', (.05, 4.1, .92), (3.85, 5.05, .97), inox, .012); [tuyau('rail', [(.1, 3.98 - .09 * i, .84), (3.8, 3.98 - .09 * i, .84)], .014, inox) for i in range(3)]
+    r = np.random.default_rng(5)
+    for i, c in enumerate(('#d8401e', '#ffd23a', '#6abf4a', '#e8803a', '#fff0c8', '#c83a2a')):
+        x = .22 + .6 * i; boite('bac', (x, 4.3, .965), (x + .52, 4.85, 1.0), inox, .01); [boule('plat', (x + r.uniform(.07, .45), r.uniform(4.37, 4.78), 1.0), r.uniform(.05, .085), uni(c, .6), (1, 1, .7), 12) for _ in range(12)]
+    boite('vitre_t', (.1, 4.25, 1.52), (3.8, 4.75, 1.55), uni('#d8f0ff', .1, 0, .25), .01); [cylindre('mont', (x, 4.3, .97), .015, .015, .56, inox, 12) for x in (.15, 1.35, 2.55, 3.75)]
+    for i in range(4): x = .55 + .95 * i; tuyau('lc_f', [(x, 4.55, H), (x, 4.55, 2.25)], .01, fo); cylindre('lc', (x, 4.55, 2.0), .17, .05, .26, uni('#e8503a', .4), 24, .008); boule('lc_a', (x, 4.55, 2.02), .06, uni('#ffd890', .3, 0, 6), seg=14)
+    # ardoise du menu
+    p = f'{TMP}/menu.png'; os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (900, 640), '#26345e'); d = ImageDraw.Draw(im); d.text((450, 80), 'MENU DU JOUR', font=_font(92), fill='#ffe27a', anchor='mm'); d.line([120, 145, 780, 145], fill='#ffffff', width=7); d.text((450, 270), menu[0], font=_font(190), fill='#ffffff', anchor='mm'); d.text((450, 420), menu[1], font=_font(104), fill='#ff8a6a', anchor='mm')
+    for i in range(3): x = 300 + 150 * i; d.pieslice([x - 60, 480, x + 60, 640], 200, 340, fill='#e8203a'); d.polygon([(x - 57, 538), (x + 57, 538), (x + 10, 612)], fill='#e8203a'); d.line([x, 486, x + 14, 466], fill='#6abf4a', width=14)
+    im.save(p); boite('ard_c', (-1.72, Y - .06, 1.62), (-.08, Y - .01, 2.82), bo, .02); image('ardoise', p, 1.54, 1.10, (-.9, Y - .07, 2.22), (R90, 0, 0), emit=.2)
+    # baie vitrée à gauche au fond, neige dehors
+    boite('baie_v', (-3.75, Y - .03, 1.35), (-1.95, Y - .015, 3.05), uni('#bfe0ff', .3, 0, 1.0), 0); [boite('baie_m', (a, Y - .09, b), (c, Y, e), bl, .012) for a, b, c, e in ((-3.82, 1.28, -3.72, 3.12), (-1.98, 1.28, -1.88, 3.12), (-3.82, 3.02, -1.88, 3.12), (-3.82, 1.28, -1.88, 1.38), (-2.88, 1.35, -2.82, 3.05), (-3.75, 2.4, -1.95, 2.46))]; [boule('b_ng', (-3.7 + .16 * i, Y - .03, 1.40), .09 + .03 * math.sin(i * 1.7), uni('#ffffff', .9), (1.3, .3, .8), 14) for i in range(12)]
+    # suspensions rondes, fanions
+    for i, (x, y) in enumerate(((-1.5, 1.9), (.1, 3.2), (1.6, 1.9), (-2.2, 3.6))): tuyau('su_f', [(x, y, H), (x, y, 2.6)], .009, fo); boule('su', (x, y, 2.45), .17, uni('#fff0c0', .4, 0, 1.7), seg=24)
+    P = [(-3.9 + 7.8 * u, 3.4, 2.92 - .34 * abs(math.sin(u * math.pi * 3))) for u in np.linspace(0, 1, 70)]; tuyau('fan_f', P, .007, bl)
+    for i, q in enumerate(P[1:-1:2]): me = bpy.data.meshes.new('fan'); me.from_pydata([(q[0] - .09, q[1], q[2]), (q[0] + .09, q[1], q[2]), (q[0], q[1], q[2] - .22)], [], [(0, 1, 2)]); me.materials.append(uni(('#e8203a', '#ffc21e', '#2f9a4a', '#3f8cff', '#fff6e4')[i % 5], .7, 0, .12)); NT.lier(bpy.data.objects.new('fan', me))
+    for i, (x, t, k) in enumerate(((.62, '5 FRUITS|PAR JOUR', '#ff9ac0'), (1.5, 'MERCI DE|DÉBARRASSER', '#8fe0c8'), (2.45, 'SOIRÉE|JEUDI', '#ffe27a'))): boite('af_c', (x - .33, Y - .04, 1.92), (x + .33, Y - .01, 2.58), bl, .01); image(f'af{i}', _post_it(t, k, f'cant{i}') if len(t) < 16 else _post_it(t, k, f'cant{i}', 62), .6, .6, (x, Y - .05, 2.25), (R90, 0, 0), emit=.15)
+    boite('jard', (-.75, 4.2, 0), (-.15, 4.6, .7), bo, .02); [NT.poser(NT.touffe(f'jard_p{i}', [(0, 0, 0, .2), (.08, .05, .22, .15), (-.06, 0, .3, .12)], 1500, .1, ['#1f7a3a', '#58ae50', '#a8e08a'], None, 0, i), f'jard_p{i}', (-.6 + .3 * i, 4.4, .85)) for i in range(2)]
+    # tables : la nôtre (y .35 → .95), panneau plein devant (les jambes assises ne se voient pas), bancs ; une rangée derrière
+    def table(x0, x1, y, k):
+        boite(f'ta{k}', (x0, y, .72), (x1, y + .62, .765), bl, .018); boite(f'ta_c{k}', (x0 - .006, y - .006, .705), (x1 + .006, y + .626, .735), ro, .012); boite(f'ta_p{k}', (x0 + .08, y + .08, .06), (x1 - .08, y + .12, .71), uni('#3fb8ae', .5), .015); [boite(f'ta_b{k}', (x, y + .06, 0), (x + .07, y + .56, .71), fo, .012) for x in (x0 + .1, x1 - .17)]
+    table(-1.95, .12, .35, 0); table(.38, 2.3, .35, 1); table(-2.6, -.3, 2.75, 2); table(.3, 2.6, 2.75, 3)
+    def plateau(x, y, c, k, vide=False):
+        z = .766; boite(f'pl{k}', (x - .2, y - .14, z), (x + .2, y + .14, z + .014), uni(c, .5), .008); cylindre(f'pl_a{k}', (x - .05, y, z + .014), .075, .105, .022, uni('#ffffff', .3), 28, .004)
+        if not vide: [boule(f'pl_n{k}', (x - .05 + .045 * math.cos(a), y + .045 * math.sin(a), z + .045), .034, uni(('#d8401e', '#a82a1a', '#6abf4a')[j % 3], .5), (1, 1, .7), 12) for j, a in enumerate(np.arange(0, 6.2, .9))]
+        cylindre(f'pl_v{k}', (x + .13, y + .06, z + .014), .026, .033, .09, uni('#bfe6ff', .08, 0, .2), 18, .003); boite(f'pl_p{k}', (x + .07, y - .11, z + .014), (x + .15, y - .05, z + .05), uni('#e0a050', .8), .015); tuyau(f'pl_f{k}', [(x - .185, y - .08, z + .02), (x - .185, y + .07, z + .02)], .006, inox)
+    for k, (x, y, c) in enumerate(((-1.25, .62, '#ffc21e'), (-.42, .60, '#e8503a'), (.92, .62, '#3f8cff'), (1.75, .62, '#8a5ad0'), (-1.5, 3.05, '#3f8cff'), (1.1, 3.05, '#ffc21e'), (2.0, 3.05, '#e8503a'))): plateau(x, y, c, k, k == 3)
+    cylindre('carafe', (.62, .72, .766), .05, .06, .16, uni('#9fdcff', .08, 0, .25), 24, .004); cylindre('carafe_h', (.62, .72, .926), .06, .035, .05, uni('#d8f2ff', .08, 0, .2), 24, .003)
+    _lampe('cn_haut', 150, 3.4, (1, .92, .78), (0, 1.2, 3.4)); _lampe('cn_dev', 84, 2.8, (1, .94, .86), (-.8, -2.4, 2.5), (56, 0, -12)); _lampe('cn_self', 66, 2.2, (1, .84, .6), (1.8, 3.6, 3.1), (28, 0, 0)); _lampe('cn_baie', 40, 2.0, (.8, .9, 1), (-2.8, 5.0, 2.4), (-80, 0, 0))
+    return {'g': (-.42, 1.18, -.26), 'd': (.92, 1.18, -.26), 'gg': (-1.27, 1.24, -.26), 'dd': (1.75, 1.28, -.26), 'fond': [(-1.5, 3.62, -.26), (1.1, 3.62, -.26), (2.0, 3.7, -.26)]}
+
 
 
 def neige(sc, fps, duree, boite_, n=160, graine=2, r=(.010, .024), v=(.45, .8)):
@@ -189,11 +228,11 @@ def lumiere(sc, heure='jour'):
     vs = sc.view_settings; vs.view_transform = 'Standard'; vs.look = 'None'; vs.exposure = 0
 
 
-if __name__ == '__main__':   # contrôle : python decor_fac.py amphi|coloc|campus sortie_dir [pct]
+if __name__ == '__main__':   # contrôle : python decor_fac.py amphi|coloc|cantine|campus sortie_dir [pct]
     import sys
     from mathutils import Vector
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; q, out = sys.argv[1:3]; {'amphi': amphi, 'coloc': coloc, 'campus': campus}[q](sc); lumiere(sc, 'soir' if q == 'campus' else 'jour')
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; q, out = sys.argv[1:3]; {'amphi': amphi, 'coloc': coloc, 'campus': campus, 'cantine': cantine}[q](sc); lumiere(sc, 'soir' if q == 'campus' else 'jour')
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 720, 1280; r.resolution_percentage = int(sys.argv[3]) if len(sys.argv) > 3 else 50; c = sc.cycles; c.samples = 8; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; r.image_settings.file_format = 'JPEG'
-    V = {'amphi': (('prof', (.3, 1.0, 1.75), (.1, 5, 1.75), 24), ('salle', (.2, 4.3, 1.9), (0, -3, 1.35), 20)), 'coloc': (('large', (-.2, -2.0, 1.6), (-.1, 1.8, 1.15), 24), ('frigo', (.3, -.2, 1.5), (.75, 1.8, 1.2), 24)), 'campus': (('large', (0, -2.8, 1.5), (0, 3, 1.9), 24), ('pres', (-.3, -.6, 1.5), (.4, 2.4, 1.6), 24))}[q]
+    V = {'amphi': (('prof', (.3, 1.0, 1.75), (.1, 5, 1.75), 24), ('salle', (.2, 4.3, 1.9), (0, -3, 1.35), 20)), 'cantine': (('large', (.2, -2.3, 1.6), (.2, 2, 1.25), 22), ('pres', (-.2, -.6, 1.4), (.2, 2.4, 1.25), 24)), 'coloc': (('large', (-.2, -2.0, 1.6), (-.1, 1.8, 1.15), 24), ('frigo', (.3, -.2, 1.5), (.75, 1.8, 1.2), 24)), 'campus': (('large', (0, -2.8, 1.5), (0, 3, 1.9), 24), ('pres', (-.3, -.6, 1.5), (.4, 2.4, 1.6), 24))}[q]
     for n, p, v, l in V:
         k = bpy.data.cameras.new(n); k.lens = l; k.sensor_fit = 'HORIZONTAL'; k.sensor_width = 24; o = NT.lier(bpy.data.objects.new(n, k)); o.location = p; o.rotation_euler = (Vector(v) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.camera = o; r.filepath = f'{out}/{q}_{n}.jpg'; bpy.ops.render.render(write_still=True)
