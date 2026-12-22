@@ -32,7 +32,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
       - name: Crédits ElevenLabs (avant toute dépense)
-        run: python -m etsi.credits --minutes 1.2
+        run: python -m etsi.credits --lignes "$(head -1 .github/voix-lignes.txt | tr -d '[:space:]')" --reserve 2000
       - name: Voix
         run: |
           f=$(head -1 .github/voix-lignes.txt | tr -d '[:space:]')

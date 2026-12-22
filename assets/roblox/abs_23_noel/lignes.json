@@ -13,85 +13,70 @@
   [
    "01",
    "NARR",
-   "Dans cette ville, à Noël, tu reçois exactement ce que tu as offert l'année d'avant. Et moi, l'année dernière… j'ai offert une chaussette. Une seule."
+   "Dans cette ville, à Noël, tu reçois ce que tu as offert l'année d'avant. Et moi, j'avais offert une chaussette. Une seule."
   ],
   [
    "02",
    "NARR",
-   "Tonton avait offert des bisous. Il en reçoit quatre cents. Par la même tata."
+   "Tonton avait offert des bisous. Il en a reçu quatre cents."
   ],
   [
    "03",
    "NARR",
-   "Kévin avait offert un caillou. Ça fait trois ans qu'il reçoit un caillou. Et qu'il le réoffre."
+   "Kévin, un caillou. Ça fait trois ans qu'il reçoit le même caillou."
   ],
   [
    "04",
    "NARR",
-   "Moi, c'est Nino. Ma chaussette, je l'avais donnée à papa. Il l'a portée toute l'année. L'autre pied avait froid."
+   "Moi, c'est Nino. Ma chaussette, papa l'a portée toute l'année. L'autre pied avait froid."
   ],
   [
    "05",
    "NARR",
-   "[sad] Mais papa, chaque Noël, sa boîte est vide. Et ici, une boîte vide, ça veut dire que tu n'as rien offert à personne."
+   "[sad] Mais lui, à Noël, sa boîte est toujours vide. Toute la ville l'appelle le radin. Même le chien du facteur."
   ],
   [
    "06",
    "NARR",
-   "Toute la ville l'appelle le radin. Même le facteur. Même le chien du facteur."
+   "[curious] Alors cette nuit, je l'ai suivi."
   ],
   [
    "07",
    "NARR",
-   "[curious] Alors cette nuit, je l'ai suivi. Il est sorti par la fenêtre. Avec un sac énorme. Et une seule chaussette."
+   "Un vélo chez Kévin. Un manteau pour la voisine. Quarante cadeaux. Et aucun nom dessus."
   ],
   [
    "08",
    "NARR",
-   "Un vélo devant chez Kévin. Un manteau pour la voisine. Du bois pour Mamie Rose. Quarante cadeaux. Et sur les paquets… aucun nom."
+   "[whispers] Si tu ne signes pas, tu ne reçois rien. Papa le savait."
   ],
   [
    "09",
    "NARR",
-   "[whispers] C'est la règle : si tu ne signes pas, tu ne reçois rien. Papa le savait."
+   "[determined] Alors j'ai signé tous les paquets. À sa place."
   ],
   [
    "10",
    "NARR",
-   "[sad] [softly] Douze ans qu'il offrait Noël à toute la ville. Douze ans qu'on l'appelait le radin."
+   "Le matin, papa a ouvert sa boîte. Il souriait déjà, pour rien."
   ],
   [
    "11",
    "NARR",
-   "[determined] Alors j'ai pris un feutre. Et j'ai signé tous les paquets. À sa place."
+   "[gasps] Dedans, j'avais mis la chaussette que j'ai reçue. La deuxième."
   ],
   [
    "12",
-   "NARR",
-   "Le matin, papa a ouvert sa boîte. Il souriait déjà, comme d'habitude, pour rien."
-  ],
-  [
-   "13",
-   "NARR",
-   "[gasps] Dedans, il y avait une chaussette. La deuxième."
-  ],
-  [
-   "14",
    "PAPA",
    "[crying softly] Elles vont ensemble."
   ],
   [
-   "15",
+   "13",
    "NARR",
-   "[warmly] Et dehors, toute la ville attendait devant la porte. Avec le facteur devant. Et son chien."
+   "[excited] Par contre, l'an prochain, il va recevoir quarante cadeaux. Dont neuf vélos. On n'a pas de garage."
   ],
   [
-   "16",
-   "NARR",
-   "[excited] Par contre, l'année prochaine, papa va recevoir quarante cadeaux. Dont neuf vélos. On n'a pas de garage."
-  ],
-  [
-   "17",
+   "14",
    "NARR",
    "[curious] Et toi, avec ce que tu as offert cette année… tu vas recevoir quoi ?"
   ]
