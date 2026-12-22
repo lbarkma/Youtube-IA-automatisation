@@ -1,0 +1,99 @@
+{
+ "dossier": "assets/roblox/abs_23_noel",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, à Noël, tu reçois exactement ce que tu as offert l'année d'avant. Et moi, l'année dernière… j'ai offert une chaussette. Une seule."
+  ],
+  [
+   "02",
+   "NARR",
+   "Tonton avait offert des bisous. Il en reçoit quatre cents. Par la même tata."
+  ],
+  [
+   "03",
+   "NARR",
+   "Kévin avait offert un caillou. Ça fait trois ans qu'il reçoit un caillou. Et qu'il le réoffre."
+  ],
+  [
+   "04",
+   "NARR",
+   "Moi, c'est Nino. Ma chaussette, je l'avais donnée à papa. Il l'a portée toute l'année. L'autre pied avait froid."
+  ],
+  [
+   "05",
+   "NARR",
+   "[sad] Mais papa, chaque Noël, sa boîte est vide. Et ici, une boîte vide, ça veut dire que tu n'as rien offert à personne."
+  ],
+  [
+   "06",
+   "NARR",
+   "Toute la ville l'appelle le radin. Même le facteur. Même le chien du facteur."
+  ],
+  [
+   "07",
+   "NARR",
+   "[curious] Alors cette nuit, je l'ai suivi. Il est sorti par la fenêtre. Avec un sac énorme. Et une seule chaussette."
+  ],
+  [
+   "08",
+   "NARR",
+   "Un vélo devant chez Kévin. Un manteau pour la voisine. Du bois pour Mamie Rose. Quarante cadeaux. Et sur les paquets… aucun nom."
+  ],
+  [
+   "09",
+   "NARR",
+   "[whispers] C'est la règle : si tu ne signes pas, tu ne reçois rien. Papa le savait."
+  ],
+  [
+   "10",
+   "NARR",
+   "[sad] [softly] Douze ans qu'il offrait Noël à toute la ville. Douze ans qu'on l'appelait le radin."
+  ],
+  [
+   "11",
+   "NARR",
+   "[determined] Alors j'ai pris un feutre. Et j'ai signé tous les paquets. À sa place."
+  ],
+  [
+   "12",
+   "NARR",
+   "Le matin, papa a ouvert sa boîte. Il souriait déjà, comme d'habitude, pour rien."
+  ],
+  [
+   "13",
+   "NARR",
+   "[gasps] Dedans, il y avait une chaussette. La deuxième."
+  ],
+  [
+   "14",
+   "PAPA",
+   "[crying softly] Elles vont ensemble."
+  ],
+  [
+   "15",
+   "NARR",
+   "[warmly] Et dehors, toute la ville attendait devant la porte. Avec le facteur devant. Et son chien."
+  ],
+  [
+   "16",
+   "NARR",
+   "[excited] Par contre, l'année prochaine, papa va recevoir quarante cadeaux. Dont neuf vélos. On n'a pas de garage."
+  ],
+  [
+   "17",
+   "NARR",
+   "[curious] Et toi, avec ce que tu as offert cette année… tu vas recevoir quoi ?"
+  ]
+ ]
+}
