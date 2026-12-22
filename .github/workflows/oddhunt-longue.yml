@@ -97,7 +97,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add intrus/historique_longues.json 2>/dev/null || exit 0
+          git add intrus/historique_longues.json intrus/longues_contenu.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -m "Odd Hunt : historique des longues"
           for i in 1 2 3 4; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((i * 5)); done
