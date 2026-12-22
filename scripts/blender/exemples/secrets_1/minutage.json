@@ -1,0 +1,772 @@
+{
+ "duration": 38.73,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Au-dessus de ton prof, tu lis : il a triché au bac.",
+   "start": 0.0,
+   "end": 2.55,
+   "words": [
+    {
+     "word": "Au-dessus",
+     "start": 0.08,
+     "end": 0.482
+    },
+    {
+     "word": "de",
+     "start": 0.482,
+     "end": 0.572
+    },
+    {
+     "word": "ton",
+     "start": 0.572,
+     "end": 0.706
+    },
+    {
+     "word": "prof,",
+     "start": 0.706,
+     "end": 1.193
+    },
+    {
+     "word": "tu",
+     "start": 1.193,
+     "end": 1.346
+    },
+    {
+     "word": "lis :",
+     "start": 1.346,
+     "end": 1.575
+    },
+    {
+     "word": "il",
+     "start": 1.652,
+     "end": 1.77
+    },
+    {
+     "word": "a",
+     "start": 1.77,
+     "end": 1.83
+    },
+    {
+     "word": "triché",
+     "start": 1.83,
+     "end": 2.185
+    },
+    {
+     "word": "au",
+     "start": 2.185,
+     "end": 2.307
+    },
+    {
+     "word": "bac.",
+     "start": 2.307,
+     "end": 2.55
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et si tu voyais le plus gros SECRET de chaque personne ?",
+   "start": 2.64,
+   "end": 5.17,
+   "words": [
+    {
+     "word": "Et",
+     "start": 2.64,
+     "end": 2.779
+    },
+    {
+     "word": "si",
+     "start": 2.779,
+     "end": 2.919
+    },
+    {
+     "word": "tu",
+     "start": 2.919,
+     "end": 3.058
+    },
+    {
+     "word": "voyais",
+     "start": 3.058,
+     "end": 3.355
+    },
+    {
+     "word": "le",
+     "start": 3.355,
+     "end": 3.454
+    },
+    {
+     "word": "plus",
+     "start": 3.454,
+     "end": 3.652
+    },
+    {
+     "word": "gros",
+     "start": 3.652,
+     "end": 3.92
+    },
+    {
+     "word": "SECRET",
+     "start": 3.92,
+     "end": 4.321
+    },
+    {
+     "word": "de",
+     "start": 4.321,
+     "end": 4.455
+    },
+    {
+     "word": "chaque",
+     "start": 4.455,
+     "end": 4.741
+    },
+    {
+     "word": "personne ?",
+     "start": 4.741,
+     "end": 5.122
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Monsieur, vous voulez vraiment parler de triche ?",
+   "start": 5.26,
+   "end": 7.9,
+   "words": [
+    {
+     "word": "Monsieur,",
+     "start": 5.436,
+     "end": 6.112
+    },
+    {
+     "word": "vous",
+     "start": 6.112,
+     "end": 6.293
+    },
+    {
+     "word": "voulez",
+     "start": 6.293,
+     "end": 6.564
+    },
+    {
+     "word": "vraiment",
+     "start": 6.564,
+     "end": 6.946
+    },
+    {
+     "word": "parler",
+     "start": 6.946,
+     "end": 7.233
+    },
+    {
+     "word": "de",
+     "start": 7.233,
+     "end": 7.329
+    },
+    {
+     "word": "triche ?",
+     "start": 7.329,
+     "end": 7.818
+    }
+   ]
+  },
+  {
+   "who": "prof",
+   "text": "Euh… chapitre suivant. Tout de suite.",
+   "start": 7.99,
+   "end": 9.99,
+   "words": [
+    {
+     "word": "Euh…",
+     "start": 7.997,
+     "end": 8.693
+    },
+    {
+     "word": "chapitre",
+     "start": 8.693,
+     "end": 9.154
+    },
+    {
+     "word": "suivant.",
+     "start": 9.154,
+     "end": 9.615
+    },
+    {
+     "word": "Tout",
+     "start": 9.615,
+     "end": 9.74
+    },
+    {
+     "word": "de",
+     "start": 9.74,
+     "end": 9.802
+    },
+    {
+     "word": "suite.",
+     "start": 9.802,
+     "end": 9.99
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton coloc Théo, c'est pire.",
+   "start": 10.08,
+   "end": 11.74,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 10.108,
+     "end": 10.357
+    },
+    {
+     "word": "coloc",
+     "start": 10.357,
+     "end": 10.771
+    },
+    {
+     "word": "Théo,",
+     "start": 10.771,
+     "end": 11.186
+    },
+    {
+     "word": "c'est",
+     "start": 11.186,
+     "end": 11.463
+    },
+    {
+     "word": "pire.",
+     "start": 11.463,
+     "end": 11.74
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Théo… tu manges mes yaourts depuis deux mois ?",
+   "start": 11.83,
+   "end": 14.17,
+   "words": [
+    {
+     "word": "Théo…",
+     "start": 11.846,
+     "end": 12.611
+    },
+    {
+     "word": "tu",
+     "start": 12.611,
+     "end": 12.7
+    },
+    {
+     "word": "manges",
+     "start": 12.7,
+     "end": 12.965
+    },
+    {
+     "word": "mes",
+     "start": 12.965,
+     "end": 13.098
+    },
+    {
+     "word": "yaourts",
+     "start": 13.098,
+     "end": 13.454
+    },
+    {
+     "word": "depuis",
+     "start": 13.454,
+     "end": 13.759
+    },
+    {
+     "word": "deux",
+     "start": 13.759,
+     "end": 13.942
+    },
+    {
+     "word": "mois ?",
+     "start": 13.942,
+     "end": 14.124
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Quoi ? Qui t'a dit ça ?",
+   "start": 14.26,
+   "end": 15.53,
+   "words": [
+    {
+     "word": "Quoi ?",
+     "start": 14.323,
+     "end": 14.759
+    },
+    {
+     "word": "Qui",
+     "start": 14.868,
+     "end": 15.007
+    },
+    {
+     "word": "t'a",
+     "start": 15.007,
+     "end": 15.147
+    },
+    {
+     "word": "dit",
+     "start": 15.147,
+     "end": 15.286
+    },
+    {
+     "word": "ça ?",
+     "start": 15.286,
+     "end": 15.449
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta grand-mère : c'est elle, la gagnante du Loto.",
+   "start": 15.62,
+   "end": 17.81,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 15.62,
+     "end": 15.736
+    },
+    {
+     "word": "grand-mère :",
+     "start": 15.736,
+     "end": 16.316
+    },
+    {
+     "word": "c'est",
+     "start": 16.374,
+     "end": 16.657
+    },
+    {
+     "word": "elle,",
+     "start": 16.657,
+     "end": 16.939
+    },
+    {
+     "word": "la",
+     "start": 16.939,
+     "end": 17.022
+    },
+    {
+     "word": "gagnante",
+     "start": 17.022,
+     "end": 17.351
+    },
+    {
+     "word": "du",
+     "start": 17.351,
+     "end": 17.433
+    },
+    {
+     "word": "Loto.",
+     "start": 17.433,
+     "end": 17.81
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais au-dessus de Sofia, ta meilleure amie, le secret clignote.",
+   "start": 17.9,
+   "end": 21.26,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 17.914,
+     "end": 18.118
+    },
+    {
+     "word": "au-dessus",
+     "start": 18.118,
+     "end": 18.577
+    },
+    {
+     "word": "de",
+     "start": 18.577,
+     "end": 18.679
+    },
+    {
+     "word": "Sofia,",
+     "start": 18.679,
+     "end": 19.201
+    },
+    {
+     "word": "ta",
+     "start": 19.201,
+     "end": 19.288
+    },
+    {
+     "word": "meilleure",
+     "start": 19.288,
+     "end": 19.679
+    },
+    {
+     "word": "amie,",
+     "start": 19.679,
+     "end": 19.896
+    },
+    {
+     "word": "le",
+     "start": 19.896,
+     "end": 20.026
+    },
+    {
+     "word": "secret",
+     "start": 20.026,
+     "end": 20.417
+    },
+    {
+     "word": "clignote.",
+     "start": 20.417,
+     "end": 21.26
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Sofia… pourquoi c'est écrit : Elle sait déjà tout ?",
+   "start": 21.35,
+   "end": 24.27,
+   "words": [
+    {
+     "word": "Sofia…",
+     "start": 21.372,
+     "end": 22.187
+    },
+    {
+     "word": "pourquoi",
+     "start": 22.187,
+     "end": 22.487
+    },
+    {
+     "word": "c'est",
+     "start": 22.487,
+     "end": 22.674
+    },
+    {
+     "word": "écrit :",
+     "start": 22.674,
+     "end": 23.109
+    },
+    {
+     "word": "Elle",
+     "start": 23.196,
+     "end": 23.467
+    },
+    {
+     "word": "sait",
+     "start": 23.467,
+     "end": 23.739
+    },
+    {
+     "word": "déjà",
+     "start": 23.739,
+     "end": 24.01
+    },
+    {
+     "word": "tout ?",
+     "start": 24.01,
+     "end": 24.2
+    }
+   ]
+  },
+  {
+   "who": "sofia",
+   "text": "Parce que moi aussi, je vois les secrets. Depuis toujours. Et le tien… je l'ai jamais répété.",
+   "start": 24.36,
+   "end": 29.65,
+   "words": [
+    {
+     "word": "Parce",
+     "start": 24.36,
+     "end": 24.634
+    },
+    {
+     "word": "que",
+     "start": 24.634,
+     "end": 24.799
+    },
+    {
+     "word": "moi",
+     "start": 24.799,
+     "end": 24.963
+    },
+    {
+     "word": "aussi,",
+     "start": 24.963,
+     "end": 25.416
+    },
+    {
+     "word": "je",
+     "start": 25.416,
+     "end": 25.516
+    },
+    {
+     "word": "vois",
+     "start": 25.516,
+     "end": 25.717
+    },
+    {
+     "word": "les",
+     "start": 25.717,
+     "end": 25.868
+    },
+    {
+     "word": "secrets.",
+     "start": 25.868,
+     "end": 26.478
+    },
+    {
+     "word": "Depuis",
+     "start": 26.478,
+     "end": 26.977
+    },
+    {
+     "word": "toujours.",
+     "start": 26.977,
+     "end": 27.726
+    },
+    {
+     "word": "Et",
+     "start": 27.726,
+     "end": 27.933
+    },
+    {
+     "word": "le",
+     "start": 27.933,
+     "end": 28.141
+    },
+    {
+     "word": "tien…",
+     "start": 28.141,
+     "end": 28.659
+    },
+    {
+     "word": "je",
+     "start": 28.659,
+     "end": 28.763
+    },
+    {
+     "word": "l'ai",
+     "start": 28.763,
+     "end": 28.972
+    },
+    {
+     "word": "jamais",
+     "start": 28.972,
+     "end": 29.285
+    },
+    {
+     "word": "répété.",
+     "start": 29.285,
+     "end": 29.65
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Au-dessus de ta tête, un seul secret : tu l'aimes depuis trois ans.",
+   "start": 29.74,
+   "end": 32.5,
+   "words": [
+    {
+     "word": "Au-dessus",
+     "start": 29.74,
+     "end": 30.122
+    },
+    {
+     "word": "de",
+     "start": 30.122,
+     "end": 30.207
+    },
+    {
+     "word": "ta",
+     "start": 30.207,
+     "end": 30.292
+    },
+    {
+     "word": "tête,",
+     "start": 30.292,
+     "end": 30.784
+    },
+    {
+     "word": "un",
+     "start": 30.784,
+     "end": 30.915
+    },
+    {
+     "word": "seul",
+     "start": 30.915,
+     "end": 31.177
+    },
+    {
+     "word": "secret :",
+     "start": 31.177,
+     "end": 31.57
+    },
+    {
+     "word": "tu",
+     "start": 31.625,
+     "end": 31.703
+    },
+    {
+     "word": "l'aimes",
+     "start": 31.703,
+     "end": 31.975
+    },
+    {
+     "word": "depuis",
+     "start": 31.975,
+     "end": 32.209
+    },
+    {
+     "word": "trois",
+     "start": 32.209,
+     "end": 32.37
+    },
+    {
+     "word": "ans.",
+     "start": 32.37,
+     "end": 32.5
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu fais quoi ? A : tu lui avoues tout. B : tu gardes ton amie.",
+   "start": 32.59,
+   "end": 35.58,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 32.59,
+     "end": 32.698
+    },
+    {
+     "word": "fais",
+     "start": 32.698,
+     "end": 32.914
+    },
+    {
+     "word": "quoi ?",
+     "start": 32.914,
+     "end": 33.13
+    },
+    {
+     "word": "A :",
+     "start": 33.182,
+     "end": 33.337
+    },
+    {
+     "word": "tu",
+     "start": 33.491,
+     "end": 33.593
+    },
+    {
+     "word": "lui",
+     "start": 33.593,
+     "end": 33.745
+    },
+    {
+     "word": "avoues",
+     "start": 33.745,
+     "end": 34.049
+    },
+    {
+     "word": "tout.",
+     "start": 34.049,
+     "end": 34.369
+    },
+    {
+     "word": "B :",
+     "start": 34.369,
+     "end": 34.58
+    },
+    {
+     "word": "tu",
+     "start": 34.791,
+     "end": 34.905
+    },
+    {
+     "word": "gardes",
+     "start": 34.905,
+     "end": 35.245
+    },
+    {
+     "word": "ton",
+     "start": 35.245,
+     "end": 35.415
+    },
+    {
+     "word": "amie.",
+     "start": 35.415,
+     "end": 35.58
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… c'est quoi, le secret au-dessus de ta tête ?",
+   "start": 35.67,
+   "end": 38.18,
+   "words": [
+    {
+     "word": "Et",
+     "start": 35.67,
+     "end": 35.941
+    },
+    {
+     "word": "toi…",
+     "start": 35.941,
+     "end": 36.484
+    },
+    {
+     "word": "c'est",
+     "start": 36.484,
+     "end": 36.723
+    },
+    {
+     "word": "quoi,",
+     "start": 36.723,
+     "end": 36.962
+    },
+    {
+     "word": "le",
+     "start": 36.962,
+     "end": 37.084
+    },
+    {
+     "word": "secret",
+     "start": 37.084,
+     "end": 37.451
+    },
+    {
+     "word": "au-dessus",
+     "start": 37.451,
+     "end": 37.765
+    },
+    {
+     "word": "de",
+     "start": 37.765,
+     "end": 37.835
+    },
+    {
+     "word": "ta",
+     "start": 37.835,
+     "end": 37.905
+    },
+    {
+     "word": "tête ?",
+     "start": 37.905,
+     "end": 38.125
+    }
+   ]
+  }
+ ]
+}
