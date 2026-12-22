@@ -260,6 +260,15 @@ class Cartes:
             calc |= {m.frame - 1, m.frame}
         if seules:
             calc = {g for f in seules for g in (f - pas, f, f + pas) if 1 <= g <= nb_images}
+        # morceaux de plan : une même cible dans un même plan → un seul sens de regard (22/12 : cible presque derrière la caméra,
+        # la carte se retournait en plein plan). Le sens est lu à la 1re image du morceau, la même pour toutes les machines.
+        coupes = sorted({1} | {m.frame for m in sc.timeline_markers if 1 <= m.frame <= nb_images}); debut = {}
+        for n in noms:
+            c = cibles[n]; bords = set(coupes)
+            if isinstance(c, list) and c and isinstance(c[0], (list, tuple)) and len(c[0]) == 2 and not isinstance(c[0][1], (int, float)):
+                bords |= {min(nb_images, max(1, math.ceil(tt * fps - 1e-6) + 1)) for tt, _ in c}
+            bords = sorted(bords); debut[n] = [max(b for b in bords if b <= f) for f in range(1, nb_images + 1)]
+            calc |= {debut[n][f - 1] for f in (seules or range(1, nb_images + 1))}
         for f in range(1, nb_images + 1):
             if f in calc or not cams:
                 sc.frame_set(f); self.tourner(sc)
@@ -289,7 +298,8 @@ class Cartes:
                     q = Vector(c)
                 v = R @ (q - p)   # repère caméra : x droite, z vers le spectateur
                 a = math.degrees(math.atan2(v.x, v.z))
-                sens.append(1 if v.x >= 0 else -1)
+                k0 = debut[n][i] - 1   # même morceau : on garde le sens du début, sauf vrai demi-tour (plus de 30° de l'autre côté)
+                sens.append(sens[k0] if k0 < i and c != 'marche' and (abs(a) < 30 or abs(a) > 150) else 1 if v.x >= 0 else -1)
                 ori.append([round(min(1.0, abs(a) / 90.0), 3), 1 if abs(a) > 150 else 0])
         sc.frame_set(f0)
         for P in cfg['persos']:

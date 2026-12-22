@@ -78,7 +78,7 @@ if s.dec == 'N':
     s.C.installer(); X = Chiffres(s.sc, s.C, s.repo, dossier='/tmp/secrets/ch', couleur=COUL)
     X.poser('sofia', [(0, 'ELLE SAIT|DÉJÀ TOUT')], haut=70, fois='secret', plages=[(R['n1'], R['n4']), (R['n5'], R['n6'])], clignote=[(R['n1'], w(8, 'clignote') + .35)], pulse=[(R['n5'], R['n6'])])
     X.poser('hero', [(0, 'AIME SOFIA|DEPUIS 3 ANS'), (T[13], '?')], haut=70, fois='secret', plages=[(w(11, 'tête') - .1, R['q1']), (T[13], D)], pulse=[(R['p2'], R['q1'])])
-    VISE = {'hero': [[0, 'sofia'], [R['n7'], (hx + .3, -1, 1.3)], [R['n9'], 'sofia'], [R['p1'], (hx + .3, -1, 1.3)], [R['p2'], 'sofia'], [R['q3'], (hx - 1.5, 0, 1.1)], [R['r1'], (hx + .25, -1, 1.35)]],
-            'sofia': [[0, (sx - .4, -1, 1.3)], [T[9], 'hero'], [T[10] + .8, (sx - .3, -1, 1.3)], [R['n8'], 'hero'], [R['r1'], 'hero']]}
+    VISE = {'hero': [[0, 'sofia'], [R['n7'], (hx + 1.0, -1, 1.3)], [R['n9'], 'sofia'], [R['p1'], (hx + 1.0, -1, 1.3)], [R['p2'], 'sofia'], [R['q3'], (hx - 1.5, 0, 1.1)], [R['r1'], (hx + .9, -1, 1.35)]],
+            'sofia': [[0, (sx - 1.1, -1, 1.3)], [T[9], 'hero'], [T[10] + .8, (sx - 1.1, -1, 1.3)], [R['n8'], 'hero'], [R['r1'], 'hero']]}
 
 s.rendre(VISE, X)
