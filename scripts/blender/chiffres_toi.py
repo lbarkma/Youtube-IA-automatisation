@@ -117,7 +117,7 @@ class Chiffres:
         M = cam.matrix_world; Rc = M.to_3x3().normalized(); cp = M.translation; haut_cam = Rc @ Vector((0, 1, 0))
         for c in self.liste:
             ob = c['ob']; passe = [(a, v) for a, v in c['cles'] if a <= t + 1e-4]
-            v = passe[-1][1] if passe else ''
+            v = passe[-1][1] if passe and not ob.hide_render else ''   # perso caché : son chiffre aussi
             if c['plages'] is not None and not any(a <= t < b for a, b in c['plages']):
                 v = ''
             if any(a <= t < b and (t - a) % .44 > .28 for a, b in c['clignote']):

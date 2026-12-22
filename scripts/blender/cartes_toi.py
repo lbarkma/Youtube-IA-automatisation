@@ -304,7 +304,7 @@ class Cartes:
         sc.frame_set(f0)
         for P in cfg['persos']:
             if P['nom'] in res:
-                P['orient'] = res[P['nom']][0]
+                P['orient'] = res[P['nom']][0]; P['sens'] = res[P['nom']][1]   # sens : pour garder lisible le texte des objets tenus
                 par_nom[P['nom']]['sens'] = res[P['nom']][1]
         json.dump(cfg, open(persos_json, 'w'))
         return list(res)
