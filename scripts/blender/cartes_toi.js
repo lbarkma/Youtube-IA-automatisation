@@ -22,7 +22,7 @@
 //                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
 //                             remplace "corps" et "regard". Auteur : bras_d = bras du côté de la cible (montre, filme…).
 //   "rythme": 104            la musique fait bouger la tête et rebondir le corps (spectateurs) ; "yeux": décalage des yeux sans orient.
-// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture.
+// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto.
 // phone → toujours droit : bras en pose « filme » = écran allumé vers nous (ce qu'il filme + point rouge), sinon le dos (bloc photo en haut).
 const fs = require('fs');
 const path = require('path');
@@ -135,6 +135,13 @@ const SPR = {
           g.fillStyle = '#ffffff'; g.fillRect(x - 9, 60, 18, 12); g.fillRect(x - 9, 84, 18, 6); g.fillStyle = '#2b2f45'; g.fillRect(x - 14, 132, 28, 34); } }],
   facture: [0.30, (g) => { g.fillStyle = '#fffdf4'; g.fillRect(44, 14, 168, 230); g.strokeRect(44, 14, 168, 230); g.fillStyle = '#e8203a'; g.fillRect(49, 19, 158, 48); g.fillStyle = '#ffffff'; g.font = '900 32px sans-serif'; g.textAlign = 'center'; g.fillText('FACTURE', 128, 54);
           g.fillStyle = '#9aa0b4'; for (let y = 88; y < 170; y += 20) g.fillRect(62, y, y % 40 ? 132 : 96, 7); g.fillStyle = '#e8203a'; g.font = '900 44px sans-serif'; g.fillText('312 €', 128, 222); }],
+  // 22/12 « secrets » : yaourt entamé avec sa cuillère, ticket de Loto gagnant
+  yaourt: [0.22, (g) => { g.strokeStyle = '#8a92a8'; g.lineWidth = 14; g.beginPath(); g.moveTo(150, 120); g.lineTo(204, 18); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9;
+          g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(52, 84); g.lineTo(204, 84); g.lineTo(186, 242); g.lineTo(70, 242); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ff6fa0'; g.beginPath(); g.moveTo(58, 134); g.lineTo(198, 134); g.lineTo(190, 200); g.lineTo(66, 200); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = '#ffd6e4'; g.beginPath(); g.ellipse(128, 84, 78, 20, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(128, 168, 17, 0, 7); g.fill(); }],
+  loto: [0.40, (g) => { g.fillStyle = '#fffaf0'; g.beginPath(); g.roundRect(12, 56, 232, 150, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc21e'; g.fillRect(17, 61, 222, 44); g.fillStyle = INK_; g.font = '900 38px sans-serif'; g.textAlign = 'center'; g.fillText('LOTO', 128, 97);
+          for (const [i, n] of [7, 12, 25, 31, 49].entries()) { g.lineWidth = 5; g.fillStyle = '#3f8cff'; g.beginPath(); g.arc(44 + i * 42, 134, 18, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.font = '900 20px sans-serif'; g.fillText(n, 44 + i * 42, 141); } g.lineWidth = 9;
+          g.fillStyle = '#e8203a'; g.font = '900 38px sans-serif'; g.fillText('GAGNÉ !', 128, 194); }],
   liasse: [0.26, (g) => { for (let i = 3; i >= 0; i--) { g.save(); g.translate(128, 200); g.rotate(-0.42 + i * 0.28); g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(-44, -178, 88, 178, 8); g.fill(); g.lineWidth = 8; g.stroke();
           g.lineWidth = 4; g.strokeStyle = '#2f8a4c'; g.strokeRect(-32, -166, 64, 150); g.strokeStyle = INK_; g.fillStyle = '#1f6a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, -132); g.beginPath(); g.fillStyle = '#f7f3d6'; g.arc(0, -86, 20, 0, 7); g.fill(); g.restore(); } }],
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],

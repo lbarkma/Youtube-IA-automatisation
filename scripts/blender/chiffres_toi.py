@@ -9,6 +9,7 @@
 - Il « saute » à chaque changement, flotte un peu, et grossit avec la distance pour rester lisible dans un plan large.
 - 1 = rouge, 2-99 = orange, au-delà = vert ; « fois » écrit dessous (le chiffre se comprend sans le son).
 - fois = True (« fois »), False (chiffre seul) ou un mot (« mensonges ») ; Chiffres(couleur=f) : f(n) → ROUGE, ORANGE ou VERT.
+- fois = 'secret' : étiquette « SECRET » (texte libre, | = à la ligne) ; couleur(texte) → (clair, foncé) ; clignote = [(t0, t1)] : elle s'allume et s'éteint.
 - cles = [(t, texte), …] ; texte '' = caché. plages = [(t0, t1), …] : visible seulement là (sinon toujours).
 """
 import math
@@ -55,6 +56,20 @@ def dessiner(txt, police, dossier, fois=True, couleur=None):
     return p, w / h
 
 
+def dessiner_secret(txt, police, dossier, couleur=None):
+    """Étiquette « SECRET » : bandeau de couleur, puis le secret en une ou deux lignes (coupées par |)."""
+    from PIL import Image, ImageDraw, ImageFont
+    p = os.path.join(dossier, f"se_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}.png"); L = txt.split('|')
+    F = lambda n: ImageFont.truetype(police, n); f = F(150); w = int(max([f.getlength(l) for l in L] + [520])) + 130; h = 150 + 160 * len(L) + 70; clair, fonce = couleur(txt) if couleur else ROUGE
+    if not os.path.exists(p):
+        im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x1, y1 = w - 12, h - 60
+        d.polygon([(w / 2 - 52, y1 - 20), (w / 2 + 52, y1 - 20), (w / 2, h - 2)], fill='#2b2470'); d.rounded_rectangle([12, 14, x1, y1 + 8], 54, fill='#2b2470'); d.rounded_rectangle([28, 28, x1 - 16, y1 - 12], 42, fill='#ffffff'); d.polygon([(w / 2 - 34, y1 - 13), (w / 2 + 34, y1 - 13), (w / 2, h - 26)], fill='#ffffff')
+        d.rounded_rectangle([28, 28, x1 - 16, 130], 42, fill=clair, corners=(True, True, False, False)); d.text((w / 2, 80), 'SECRET', font=F(84), fill='#ffffff', anchor='mm', stroke_width=5, stroke_fill=fonce)
+        for i, l in enumerate(L): d.text((w / 2, 208 + 152 * i), l, font=f, fill='#2b2470', anchor='mm')
+        im.save(p)
+    return p, w / h
+
+
 class Chiffres:
     def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46, avance=0.0, couleur=None):
         self.sc, self.C, self.fps, self.taille = sc, cartes, fps, taille
@@ -63,7 +78,7 @@ class Chiffres:
         self.liste = []; self.couleur = couleur
 
     def _plan(self, txt, fois):
-        png, r = dessiner(txt, self.police, self.dossier, fois, self.couleur)
+        png, r = dessiner_secret(txt, self.police, self.dossier, self.couleur) if fois == 'secret' else dessiner(txt, self.police, self.dossier, fois, self.couleur)
         me = bpy.data.meshes.new('ch_' + txt); me.from_pydata([(-r / 2, 0, 0), (r / 2, 0, 0), (r / 2, 1, 0), (-r / 2, 1, 0)], [], [(0, 1, 2, 3)])
         uv = me.uv_layers.new()
         for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
@@ -77,11 +92,11 @@ class Chiffres:
         o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False
         return o
 
-    def poser(self, nom, cles, haut=95, plages=None, taille=1.0, fois=True, pulse=()):
+    def poser(self, nom, cles, haut=95, plages=None, taille=1.0, fois=True, pulse=(), clignote=()):
         """haut = y (px du dessin) du sommet de la tête ; pulse = [(t0, t1)] : le chiffre bat (danger)."""
         ob = self.C._ob(nom); cles = sorted((t, str(v)) for t, v in cles)
         obs = {v: self._plan(v, fois) for v in {v for _, v in cles} if v}
-        self.liste.append(dict(ob=ob, cles=cles, obs=obs, haut=haut, plages=plages, taille=taille, pulse=pulse, ph=len(self.liste) * 1.7))
+        self.liste.append(dict(ob=ob, cles=cles, obs=obs, haut=haut, plages=plages, taille=taille, pulse=pulse, clignote=clignote, ph=len(self.liste) * 1.7))
 
     def maj(self, scene=None, *_):
         sc = scene or self.sc; t = (sc.frame_current - 1) / self.fps; cam = sc.camera
@@ -92,6 +107,8 @@ class Chiffres:
             ob = c['ob']; passe = [(a, v) for a, v in c['cles'] if a <= t + 1e-4]
             v = passe[-1][1] if passe else ''
             if c['plages'] is not None and not any(a <= t < b for a, b in c['plages']):
+                v = ''
+            if any(a <= t < b and (t - a) % .44 > .28 for a, b in c['clignote']):
                 v = ''
             for k, o in c['obs'].items():
                 if k != v:
