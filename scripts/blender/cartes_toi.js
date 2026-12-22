@@ -22,7 +22,7 @@
 //                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
 //                             remplace "corps" et "regard". Auteur : bras_d = bras du côté de la cible (montre, filme…).
 //   "rythme": 104            la musique fait bouger la tête et rebondir le corps (spectateurs) ; "yeux": décalage des yeux sans orient.
-// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto, piment, verre, coupe, basket, pain.
+// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto, piment, verre, coupe, basket, pain, bonbon, cine, portefeuille, gouter.
 // phone → toujours droit : bras en pose « filme » = écran allumé vers nous (ce qu'il filme + point rouge), sinon le dos (bloc photo en haut).
 const fs = require('fs');
 const path = require('path');
@@ -39,7 +39,7 @@ const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête dep
   gratte: [0.62, -0.30, 0.02, -1.02], menton: [0.18, 0.44, -0.34, -0.20], victoire: [0.30, -0.42, 0.36, -1.08],
   hausse: [0.40, 0.30, 0.66, 0.06], pointe: [0.56, 0.04, 1.06, -0.04], pouce: [0.40, 0.36, 0.52, 0.02],
   v: [0.38, -0.02, 0.44, -0.58], coeur: [0.18, 0.44, -0.28, 0.26], visiere: [0.48, -0.22, -0.18, -0.80],
-  supplie: [0.24, 0.42, -0.40, 0.10], facepalm: [0.24, 0.10, -0.40, -0.62], chut: [-0.18, 0.36, -0.40, -0.06],
+  supplie: [0.24, 0.42, -0.40, 0.10], facepalm: [0.24, 0.10, -0.40, -0.62], chut: [-0.30, 0.56, -0.44, 0.06],
   frotte: [0.20, 0.46, -0.36, 0.28], oreille: [0.58, -0.10, 0.10, -0.70], sangle: [0.12, 0.32, 0.00, 0.10],
   index_haut: [0.40, 0.10, 0.44, -0.62], dos: [0.10, 0.50, -0.10, 0.70], tend: [0.36, 0.26, 0.78, 0.20],
   danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00],
@@ -111,6 +111,14 @@ const SPR = {
           g.fillStyle = '#9aa0b4'; for (let y = 96; y < 220; y += 22) g.fillRect(72, y, 112, 6); g.fillStyle = '#d8302a'; g.font = 'bold 40px sans-serif'; g.fillText('15 €', 84, 210); }],
   // 21/12 extérieur « jardin en une nuit » : arrosoir qui verse (penché, pomme en bas) et billet de banque inventé (soleil + 100)
   arrosoir_verse: [0.50, (g) => { g.translate(128, 128); g.rotate(0.62); g.scale(0.86, 0.86); g.translate(-150, -160); SPR.arrosoir[1](g); }],
+  // portefeuille vide grand ouvert, un papillon de nuit s'en échappe (sans texte : lisible dans les deux sens)
+  portefeuille: [0.30, (g) => { g.translate(128, 170); const r = (x, y, w, h, c, k = 12) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, k); g.fill(); g.stroke(); };
+    r(-66, -30, 132, 92, '#6e3b20'); r(-54, -20, 108, 30, '#2c1710', 6); r(-66, 2, 63, 62, '#a8623a'); r(3, 2, 63, 62, '#a8623a');
+    g.fillStyle = '#f6ecd6'; for (const d of [-1, 1]) { g.beginPath(); g.ellipse(d * 22, -98, 22, 16, d * -0.5, 0, 7); g.fill(); g.stroke(); } g.fillStyle = '#8a7660'; g.beginPath(); g.ellipse(0, -94, 7, 17, 0, 0, 7); g.fill(); g.stroke(); }],
+  // boîte à goûter vide : couvercle ouvert avec un dinosaure, trois miettes (Short « âge mental »)
+  gouter: [0.30, (g) => { const b = (x, y, w, h, c, k = 16) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, k); g.fill(); g.stroke(); };
+    b(36, 26, 184, 120, '#ffb21e'); g.fillStyle = '#3fae5a'; g.beginPath(); g.moveTo(66, 126); g.quadraticCurveTo(76, 84, 116, 80); g.quadraticCurveTo(140, 76, 146, 46); g.quadraticCurveTo(176, 34, 188, 56); g.lineTo(166, 66); g.quadraticCurveTo(170, 100, 156, 126); g.lineTo(142, 126); g.lineTo(138, 108); g.lineTo(112, 108); g.lineTo(108, 126); g.closePath(); g.fill(); g.lineWidth = 6; g.stroke(); g.lineWidth = 9;
+    g.fillStyle = '#2b2470'; g.beginPath(); g.arc(163, 52, 5, 0, 7); g.fill(); b(30, 150, 196, 84, '#ff7a3a'); b(48, 160, 160, 34, '#7a2f16', 8); g.fillStyle = '#e0a050'; for (const [x, y] of [[84, 180], [126, 184], [168, 178]]) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }],
   argent: [0.30, (g) => { g.translate(128, 150); g.rotate(-0.10); g.fillStyle = '#7fd08a'; g.beginPath(); g.roundRect(-112, -58, 224, 116, 10); g.fill(); g.stroke();
           g.lineWidth = 5; g.strokeStyle = '#2f8a4c'; g.strokeRect(-98, -44, 196, 88); g.fillStyle = '#f7f3d6'; g.beginPath(); g.arc(0, 0, 36, 0, 7); g.fill(); g.stroke();
           g.fillStyle = '#1f6a3a'; g.font = '900 40px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, 14); g.font = '900 26px sans-serif'; g.fillText('100', -70, 38); g.fillText('100', 70, -20); }],
@@ -141,6 +149,10 @@ const SPR = {
           g.fillStyle = '#ffd6e4'; g.beginPath(); g.ellipse(128, 84, 78, 20, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(128, 168, 17, 0, 7); g.fill(); }],
   piment: [0.30, (g) => { g.fillStyle = '#e8203a'; g.beginPath(); g.moveTo(108, 238); g.bezierCurveTo(60, 190, 78, 100, 118, 66); g.bezierCurveTo(150, 52, 176, 76, 168, 108); g.bezierCurveTo(156, 160, 158, 200, 108, 238); g.closePath(); g.fill(); g.stroke();
           g.lineWidth = 8; g.strokeStyle = '#ff9aa8'; g.beginPath(); g.moveTo(104, 172); g.quadraticCurveTo(100, 128, 122, 98); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9; g.fillStyle = '#5cc04a'; g.beginPath(); g.moveTo(100, 78); g.quadraticCurveTo(140, 30, 184, 84); g.quadraticCurveTo(142, 66, 100, 78); g.fill(); g.stroke(); g.lineWidth = 16; g.beginPath(); g.moveTo(146, 52); g.quadraticCurveTo(150, 22, 184, 16); g.stroke(); g.lineWidth = 6; g.strokeStyle = '#5cc04a'; g.stroke(); }],
+  bonbon: [0.24, (g) => { g.fillStyle = '#ff5a9a'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 58, 128); g.lineTo(128 + k * 118, 76); g.lineTo(128 + k * 104, 128); g.lineTo(128 + k * 118, 180); g.closePath(); g.fill(); g.stroke(); }   // 29/12 bonbon
+          g.beginPath(); g.arc(128, 128, 68, 0, 7); g.fill(); g.save(); g.clip(); g.strokeStyle = '#ffffff'; g.lineWidth = 17; for (const x of [70, 116, 162, 208]) { g.beginPath(); g.moveTo(x, 40); g.lineTo(x - 40, 216); g.stroke(); } g.restore(); g.strokeStyle = INK_; g.lineWidth = 11; g.beginPath(); g.arc(128, 128, 68, 0, 7); g.stroke(); }],
+  cine: [0.40, (g) => { for (const [a, x, y, c] of [[-0.22, 104, 130, '#ffb21e'], [0.16, 150, 124, '#ff5a6e']]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.beginPath(); g.roundRect(-46, -104, 92, 208, 12); g.fill(); g.stroke();   // 29/12 deux places de cinéma
+          g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(-14, -56); g.lineTo(22, -34); g.lineTo(-14, -12); g.closePath(); g.fill(); g.font = 'bold 34px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('CINÉ', 0, 44); g.fillRect(-28, 62, 56, 9); g.restore(); } }],
   basket: [0.27, (g) => { g.fillStyle = '#ff8a2e'; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill(); g.stroke(); g.lineWidth = 8;   // 28/12 ballon de basket
           g.beginPath(); g.moveTo(24, 128); g.lineTo(232, 128); g.moveTo(128, 24); g.lineTo(128, 232); g.stroke();
           for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 76, 58); g.quadraticCurveTo(128 + k * 22, 128, 128 + k * 76, 198); g.stroke(); }
@@ -163,6 +175,7 @@ const SPR = {
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
+const TEXTES = new Set(Object.keys(SPR).filter((k) => String(SPR[k][1]).includes('fillText')));
 // « nom_m » = même objet dessiné en miroir : à demander quand la carte du perso est retournée (il regarde à gauche), pour que le texte reste lisible.
 window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
   if (n.endsWith('_m') && !(n in SPR) && !CACHE_.has(n)) { const b = this.get(n.slice(0, -2)); if (!b) return null; const c = document.createElement('canvas'); c.width = b.img.width; c.height = b.img.height; const h = c.getContext('2d'); h.translate(c.width, 0); h.scale(-1, 1); h.drawImage(b.img, 0, 0); CACHE_.set(n, { img: c, w: b.w, h: b.h }); }
@@ -249,7 +262,9 @@ async function main() {
     // téléphone : qui filme montre l'écran allumé, sinon on voit le dos (bloc photo en haut) ; toujours droit dans le gant
     const tel = (h, keys) => h !== 'phone' ? h : (at(keys, t, 'repos') === 'filme' ? 'tel_filme' : 'tel');
     const tient = at(P.tient_t, t, P.tient);   // tient_t : [[t, [g, d]], …] l'objet change de main (passé de main à main)
-    const held = tient ? [tel(tient[0], P.bras_g), tel(tient[1], P.bras_d)] : [null, null];
+    // carte retournée (il regarde à gauche) : un objet avec du texte est dessiné en miroir, donc il se lit toujours à l'endroit
+    const sens = P.sens ? P.sens[Math.min(f, P.sens.length - 1)] : 0, lisible = (h) => { if (!h || !sens) return h; const b = h.replace(/_m$/, ''); return b !== h || TEXTES.has(b) ? (sens < 0 ? b + '_m' : b) : h; };
+    const held = tient ? [lisible(tel(tient[0], P.bras_g)), lisible(tel(tient[1], P.bras_d))] : [null, null];
     const at_ = P.atteint ? P.atteint[Math.min(f, P.atteint.length - 1)] : null;   // Cartes.atteindre : la main va à un point précis
     const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3], pose: at_[4] === 1 } : undefined;   // pose : main POSÉE (épaule, bras) : coude levé, doigts qui retombent
     drawTOI(g, P.o || {}, P.x || {}, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
@@ -257,6 +272,10 @@ async function main() {
     return cv.toDataURL('image/png');
   };` });
   const seules = process.env.IMAGES ? new Set(process.env.IMAGES.split(',').map(Number)) : null;
+  for (const P of cfg.persos) for (const [u, n] of P.geste || []) {   // un nom de geste mal écrit : message clair, avant de dessiner
+    const bras = Array.isArray(n) ? n : GESTES[n] || [n], faux = bras.filter((b) => typeof b === 'string' && !POSES[b]);
+    if (faux.length || (typeof n === 'string' && !GESTES[n] && !POSES[n])) throw new Error(`${P.nom} à ${u} s : geste inconnu ${JSON.stringify(n)} (deux bras : ${Object.keys(GESTES).join(', ')} ; un par bras : ${Object.keys(POSES).join(', ')})`);
+  }
   for (const P of cfg.persos) {
     const dir = path.join(out, P.nom); fs.mkdirSync(dir, { recursive: true });
     for (let f = 0; f < n; f++) {

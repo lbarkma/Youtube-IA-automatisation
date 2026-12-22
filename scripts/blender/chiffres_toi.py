@@ -68,29 +68,29 @@ def dessiner(txt, police, dossier, fois=True, couleur=None):
     return p, w / h
 
 
-def dessiner_secret(txt, police, dossier, couleur=None):
-    """Étiquette « SECRET » : bandeau de couleur, puis le secret en une ou deux lignes (coupées par |)."""
+def dessiner_secret(txt, police, dossier, couleur=None, bandeau='SECRET'):
+    """Étiquette « SECRET » (ou un autre mot, ex. « RÉSOLUTION ») : bandeau de couleur, puis le secret en une ou deux lignes (coupées par |)."""
     from PIL import Image, ImageDraw, ImageFont
     p = os.path.join(dossier, f"se_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}.png"); L = txt.split('|')
     F = lambda n: ImageFont.truetype(police, n); f = F(150); w = int(max([f.getlength(l) for l in L] + [520])) + 130; h = 150 + 160 * len(L) + 70; clair, fonce = couleur(txt) if couleur else ROUGE
     if not os.path.exists(p):
         im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x1, y1 = w - 12, h - 60
         d.polygon([(w / 2 - 52, y1 - 20), (w / 2 + 52, y1 - 20), (w / 2, h - 2)], fill='#2b2470'); d.rounded_rectangle([12, 14, x1, y1 + 8], 54, fill='#2b2470'); d.rounded_rectangle([28, 28, x1 - 16, y1 - 12], 42, fill='#ffffff'); d.polygon([(w / 2 - 34, y1 - 13), (w / 2 + 34, y1 - 13), (w / 2, h - 26)], fill='#ffffff')
-        d.rounded_rectangle([28, 28, x1 - 16, 130], 42, fill=clair, corners=(True, True, False, False)); d.text((w / 2, 80), 'SECRET', font=F(84), fill='#ffffff', anchor='mm', stroke_width=5, stroke_fill=fonce)
+        d.rounded_rectangle([28, 28, x1 - 16, 130], 42, fill=clair, corners=(True, True, False, False)); d.text((w / 2, 80), bandeau, font=F(84), fill='#ffffff', anchor='mm', stroke_width=5, stroke_fill=fonce)
         for i, l in enumerate(L): d.text((w / 2, 208 + 152 * i), l, font=f, fill='#2b2470', anchor='mm')
         im.save(p)
     return p, w / h
 
 
 class Chiffres:
-    def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46, avance=0.0, couleur=None):
+    def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46, avance=0.0, couleur=None, bandeau='SECRET'):
         self.sc, self.C, self.fps, self.taille = sc, cartes, fps, taille
         self.avance = avance   # 0 à 0,8 : rapproche le chiffre de la caméra sans changer sa taille à l'image (toit, auvent ou poutre qui le couperait)
         self.police = os.path.join(repo, 'assets/fonts/Fredoka-Bold.ttf'); self.dossier = dossier; os.makedirs(dossier, exist_ok=True)
-        self.liste = []; self.couleur = couleur
+        self.liste = []; self.couleur = couleur; self.bandeau = bandeau   # mot en haut des étiquettes (fois='secret')
 
     def _plan(self, txt, fois):
-        png, r = dessiner_secret(txt, self.police, self.dossier, self.couleur) if fois == 'secret' else dessiner(txt, self.police, self.dossier, fois, self.couleur)
+        png, r = dessiner_secret(txt, self.police, self.dossier, self.couleur, self.bandeau) if fois == 'secret' else dessiner(txt, self.police, self.dossier, fois, self.couleur)
         me = bpy.data.meshes.new('ch_' + txt); me.from_pydata([(-r / 2, 0, 0), (r / 2, 0, 0), (r / 2, 1, 0), (-r / 2, 1, 0)], [], [(0, 1, 2, 3)])
         uv = me.uv_layers.new()
         for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
@@ -117,7 +117,7 @@ class Chiffres:
         M = cam.matrix_world; Rc = M.to_3x3().normalized(); cp = M.translation; haut_cam = Rc @ Vector((0, 1, 0))
         for c in self.liste:
             ob = c['ob']; passe = [(a, v) for a, v in c['cles'] if a <= t + 1e-4]
-            v = passe[-1][1] if passe else ''
+            v = passe[-1][1] if passe and not ob.hide_render else ''   # perso caché : son chiffre aussi
             if c['plages'] is not None and not any(a <= t < b for a, b in c['plages']):
                 v = ''
             if any(a <= t < b and (t - a) % .44 > .28 for a, b in c['clignote']):
@@ -141,6 +141,8 @@ class Chiffres:
             r = max(v2.co.x for v2 in o.data.vertices) * 2
             if demi > 0 and abs(q.x) < demi:   # tête dans l'image : le chiffre reste ENTIER à l'écran (réduit s'il est trop large, décalé s'il touche le bord)
                 h1 = min(h1, 2 * demi * .90 / r); lim = demi * .97 - h1 * r / 2; base = base + (Rc @ Vector((1, 0, 0))) * (max(-lim, min(lim, q.x)) - q.x)
+            elif demi > 0:   # tête hors du cadre : pas de bout de chiffre qui dépasse au bord de l'image
+                o.scale = (0, 0, 0); continue
             o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))
 
     def installer(self):

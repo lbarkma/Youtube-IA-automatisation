@@ -1,0 +1,161 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais l'ÂGE MENTAL de chacun ? 🧠",
+ "concept_source": "formule NOTE : un âge au-dessus de chaque tête (Short du 30/12)",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a5a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#ff8a3a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#5a3a1a"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   },
+   "soeur": {
+    "top": "cardigan",
+    "color": "#ffc21e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#4a6ab8",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#8a8a96"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "soeur": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "lea": "stove",
+    "mamie": "chair",
+    "prof": "door_k",
+    "soeur": "chair",
+    "theo": "stove"
+   },
+   "lines": [
+    {
+     "who": "prof",
+     "text": "[furious] Qui a mangé mon goûter ?!",
+     "show": "au-dessus du prof : 6 ans"
+    },
+    {
+     "who": "narr",
+     "text": "Et si tu voyais l'ÂGE MENTAL de chacun ?"
+    },
+    {
+     "who": "narr",
+     "text": "Ton prof de droit : six ans.",
+     "show": "6 ans"
+    },
+    {
+     "who": "prof",
+     "text": "[sad] C'était un gâteau dinosaure…",
+     "show": "la boîte à goûter vide"
+    },
+    {
+     "who": "narr",
+     "text": "Théo, ton coloc : quatre ans.",
+     "show": "4 ans"
+    },
+    {
+     "who": "theo",
+     "text": "[excited] J'ai fait une cabane avec tes draps !",
+     "show": "la cabane"
+    },
+    {
+     "who": "narr",
+     "text": "Ta petite sœur : quarante-sept.",
+     "show": "47 ans"
+    },
+    {
+     "who": "soeur",
+     "text": "[sighs] Tu as payé ton loyer, au moins ?",
+     "show": "elle tient la facture"
+    },
+    {
+     "who": "narr",
+     "text": "Et Mamie : dix-neuf.",
+     "show": "19 ans"
+    },
+    {
+     "who": "mamie",
+     "text": "[playfully] Je sors danser. M'attends pas !"
+    },
+    {
+     "who": "narr",
+     "text": "Mais devant Léa, ton âge à toi s'écroule.",
+     "show": "au-dessus du héros : 20 devient 3"
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Moi… aimer… toi… beaucoup.",
+     "show": "3 ans"
+    },
+    {
+     "who": "lea",
+     "text": "[laughs] Trop mignon. Tu viens au ciné, ce soir ?"
+    },
+    {
+     "who": "narr",
+     "text": "Au même moment, Mamie passe de dix-neuf… à quatre-vingt-deux.",
+     "show": "19 devient 82"
+    },
+    {
+     "who": "mamie",
+     "text": "[sad] Personne n'est venu danser avec moi.",
+     "show": "seule sur la piste"
+    },
+    {
+     "who": "narr",
+     "text": "A : le ciné avec Léa. B : une danse avec Mamie."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, ton âge mental… c'est combien ?",
+     "show": "? au-dessus du héros"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}
