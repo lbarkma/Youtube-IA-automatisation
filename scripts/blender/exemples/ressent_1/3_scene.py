@@ -33,7 +33,7 @@ if s.dec == 'A':
     S('b2', (LX + .25, y0 + 1.75, 1.42), (LX + .22, y0 + 1.6, 1.42), (LX + .03, y0, z0 + F + .24), lens=31, focus=co('lea'))
     S('b3', (M + .05, y0 + 2.45, 1.5), (M + .05, y0 + 2.3, 1.5), (M, y0, z0 + F + .2), lens=27, fstop=5.6)
     s.C.installer(); X = Chiffres(s.sc, s.C, s.repo, dossier='/tmp/ressent/ch', couleur=COUL); battements(X, {'lea': [(0, D)], 'hero': [(0, D)]})
-    VISE = {'lea': [[0, (LX + .4, 4, 1.3)], [R['a0b'], (LX - 1.0, 2, 1.3)], [T[1], 'hero'], [R['a3'], (LX + .4, 4, 1.3)], [T[2], 'prof']], 'hero': [[0, 'lea'], [R['a2'], (HX - .4, 4, 1.3)], [R['a3'], 'lea'], [T[2], 'prof'], [R['b3'], 'lea']],
+    VISE = {'lea': [[0, (LX - .9, 3, 1.3)], [R['a0b'], (LX - 1.0, 2, 1.3)], [T[1], 'hero'], [R['a3'], (LX + 1.3, 3, 1.3)], [T[2], 'prof']], 'hero': [[0, 'lea'], [R['a2'], (HX - 1.2, 3, 1.3)], [R['a3'], 'lea'], [T[2], 'prof'], [R['b3'], 'lea']],
             'prof': 'lea', 'e1': 'lea', 'e2': 'lea', 'e3': 'lea', 'e4': 'hero'}
 
 if s.dec == 'K':
@@ -47,7 +47,7 @@ if s.dec == 'K':
     S('k5', (hx - .3, -.85, 1.42), (hx - .32, -.72, 1.42), (hx - .4, hy, F + .14), lens=26, fstop=5.6)
     S('k6', (lx - .28, ly - 1.65, 1.36), (lx - .25, ly - 1.5, 1.36), (lx - .02, ly, F + .2), lens=31, focus=co('lea'))
     s.C.installer(); X = Chiffres(s.sc, s.C, s.repo, dossier='/tmp/ressent/ch', couleur=COUL); battements(X, {'lea': [(0, D)], 'hero': [(0, D)]})
-    VISE = {'hero': [[0, (hx + .4, -1.5, 1.1)], [R['k3'], 'lea'], [T[6], 'karim'], [R['k6'], 'lea']], 'lea': [[0, 'hero'], [T[5], (lx - .4, -1.5, 1.1)], [R['k4'] + .5, 'hero'], [R['k6'], (lx - .5, -1.5, 1.1)]], 'karim': [[0, 'hero'], [T[5], 'lea'], [T[6], 'hero'], [w(6, 'et') - .05, 'lea']], 'e1': 'lea', 'e2': 'lea'}
+    VISE = {'hero': [[0, (hx + .4, -1.5, 1.1)], [R['k3'], 'lea'], [T[6], 'karim'], [R['k6'], 'lea']], 'lea': [[0, 'hero'], [T[5], (lx - 1.2, -1.2, 1.1)], [R['k4'] + .5, 'hero'], [R['k6'], (lx - 1.3, -1.2, 1.1)]], 'karim': [[0, 'hero'], [T[5], 'lea'], [T[6], 'hero'], [w(6, 'et') - .05, 'lea']], 'e1': 'lea', 'e2': 'lea'}
 
 if s.dec == 'X':
     import decor_marche_noel as MN
