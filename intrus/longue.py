@@ -1120,7 +1120,10 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     import cairo
     th = themes_longue.for_seed(seed)
     if word is None:
-        opts = th.get("thumbs", [th["thumb"]])
+        # sans liste "thumbs", on complète avec les paires du thème (22/12 : Sweets #2 reprenait la miniature DONUT de Sweets)
+        opts = th.get("thumbs") or [th["thumb"]] + [
+            (ename(p[0]), p[0], p[1]) for p in th["pairs"]["EASY"] + th["pairs"]["MEDIUM"]
+            if p[0] != th["thumb"][1] and len(ename(p[0])) <= 10]
         word, normal, other = opts[(themes_longue.round_of(seed) - 1) % len(opts)]
         odds = ((other, None), (normal, ("hue", 0.5)))
     Wt, Ht = 1280, 720
@@ -1137,7 +1140,11 @@ def thumbnail(out: Path, seed: int = 1, word: str | None = None, normal=None, od
     cols, rows = 8, 3
     cs = min((Wt - 100) / cols, (Ht - 200) / rows)
     x0 = Wt / 2 - cols * cs / 2; y0 = 140 + (Ht - 165 - rows * cs) / 2
-    spots = {(1, 2): odds[0], (5, 1): odds[1]}
+    # 22/12 : intrus placés ailleurs à chaque longue (ils étaient toujours aux deux mêmes cases)
+    rng = random.Random(seed * 7919)
+    c1, c2 = rng.sample(range(1, cols - 1), 2)
+    r1, r2 = rng.sample(range(rows), 2)
+    spots = {(c1, r1): odds[0], (c2, r2): odds[1]}
     for r in range(rows):
         for c in range(cols):
             name, mut = spots.get((c, r), (normal, None))

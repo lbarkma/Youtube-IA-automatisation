@@ -58,7 +58,7 @@ CHRISTMAS = {
               ("candy", "lollipop"), ("bell", "candle")],
     "thumb": ("GIFT", "wrapped_gift", "ribbon"),
     "thumbs": [("GIFT", "wrapped_gift", "ribbon"), ("SANTA", "mx_claus", "snowman"), ("TREE", "christmas_tree", "evergreen_tree"),
-               ("BELL", "bell", "candle"), ("SOCK", "socks", "gloves"), ("STAR", "glowing_star", "star"),
+               ("BELL", "bell", "candle"), ("SOCK", "socks", "gloves"), ("DEER", "deer", "fox"), ("STAR", "glowing_star", "star"),
                ("COOKIE", "cookie", "doughnut")],
     "intro": ["christmas_tree", "wrapped_gift", "mx_claus", "bell"],
 }
@@ -243,10 +243,13 @@ ORDER = [WINTER, CHRISTMAS, ANIMALS, SWEETS, OCEAN, FRUIT, SPORTS, SPACE, FARM, 
 SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
             CHRISTMAS, SWEETS, CHRISTMAS, WINTER, CHRISTMAS,
             # 20/12 : Winter = le plus faible deux fois (178 vues/24 h vs 515 Noël) → plus de Winter ; Noël jusqu'au 25/12
-            # 21/12 : Noël 20/12 110 vues/19 h (deux Noël d'affilée se cannibalisent ?) → Noël un jour sur deux
-            CHRISTMAS, SWEETS, CHRISTMAS, ANIMALS, CHRISTMAS]
-# Après le 25/12 : ni Noël ni Winter ; d'abord les thèmes qui ont marché (Animals, Sweets)
-AFTER = [SWEETS, ANIMALS, FRUIT, OCEAN, SPORTS, SPACE, FARM, FACES]
+            CHRISTMAS,
+            # 22/12 : chaque reprise d'un thème démarre plus bas (Noël 1,8 k → 569 → 876 → 228 → 7 vues, Winter 796 → 357)
+            # et 27 grilles sur 32 du 21/12 étaient déjà dans celle du 16/12 → d'abord les thèmes jamais sortis,
+            # une seule longue de Noël, le 24/12, et jamais deux fois le même thème à moins de ~8 jours.
+            OCEAN, FRUIT, CHRISTMAS, SPACE]
+# Après le 25/12 : ni Noël ni Winter ; les thèmes jamais sortis avant les reprises
+AFTER = [FARM, SPORTS, FACES, ANIMALS, SWEETS, OCEAN, FRUIT, SPACE]
 
 
 def _edition(seed: int) -> tuple[dict, int]:
