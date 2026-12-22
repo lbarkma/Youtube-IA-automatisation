@@ -1,1 +1,1 @@
-{"name": "short_secrets", "dossier": "scripts/blender/exemples/secrets_1", "prep": ["python 2_persos.py"], "rendus": {"A": [1, 242], "C": [243, 375], "M": [376, 430], "N": [431, 930]}, "chunks": 20, "montage": "montage.json", "essai": 2}
+{"name": "short_ressent", "dossier": "scripts/blender/exemples/ressent_1", "prep": ["python 2_persos.py"], "rendus": {"A": [1, 184], "K": [185, 353], "X": [354, 692]}, "chunks": 20, "montage": "montage.json"}
