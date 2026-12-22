@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from intrus import doublons, longue, longue_publier
 
 
@@ -40,3 +42,17 @@ def test_zoom_reponses_distinctes():
         for s in longue.build(seed):
             if s.kind == "zoom":
                 assert len({longue.ename(c) for c in s.data["choices"]}) == 3
+
+
+def test_historique_rate(tmp_path, monkeypatch):
+    # longue envoyée mais historique pas enregistré : elle est rattrapée, la graine n'est pas refaite
+    monkeypatch.setattr(doublons, "REGISTRE", tmp_path / "r.json")
+    hist = {"videos": [{"seed": 9, "video_id": "a", "title": "x"}]}
+    v = {"id": "b", "title": "Find the ODD One Out - Ocean Edition 🐠 Crab, Seal, Whale & More | 36 Levels",
+         "at": "2026-12-22T11:08:00Z", "publish_at": "2026-12-22T18:30:00Z", "duration": 600}
+    assert longue_publier.rattraper(hist, [v], tmp_path) == ["b"]
+    assert hist["videos"][-1]["seed"] == 10 and hist["videos"][-1]["day"] == "2026-12-22"
+    assert doublons.charger()[-1]["titre"] == v["title"]
+    assert longue_publier.rattraper(hist, [v], tmp_path) == []
+    with pytest.raises(SystemExit):
+        longue_publier.rattraper(hist, [{**v, "id": "c"}], tmp_path)

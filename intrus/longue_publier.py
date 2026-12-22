@@ -169,6 +169,53 @@ def yt_client():
     return _client()
 
 
+def longues_en_ligne(yt) -> list[dict]:
+    """Longues présentes sur la chaîne (programmées comprises), parmi les 30 derniers envois."""
+    items = yt.playlistItems().list(part="contentDetails", playlistId="UU" + CHANNEL_ID[2:], maxResults=30).execute().get("items", [])
+    ids = [i["contentDetails"]["videoId"] for i in items]
+    if not ids:
+        return []
+    out = []
+    for v in yt.videos().list(part="snippet,status,contentDetails", id=",".join(ids)).execute().get("items", []):
+        m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"].get("duration", ""))
+        dur = sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+        if v["snippet"]["title"].startswith("Find the ODD One Out") and v["status"].get("uploadStatus") not in (
+                "failed", "rejected", "deleted") and (dur > 480 or not dur):
+            out.append({"id": v["id"], "title": v["snippet"]["title"], "at": v["snippet"]["publishedAt"],
+                        "publish_at": v["status"].get("publishAt", ""), "duration": dur})
+    return sorted(out, key=lambda v: v["at"])
+
+
+def rattraper(hist: dict, online: list[dict], out: Path) -> list[str]:
+    """22/12 : longue envoyée mais absente de l'historique (enregistrement raté) → on l'ajoute, sinon le passage suivant
+    referait la même graine, donc exactement la même vidéo. Lève une erreur si on ne sait pas quelle graine c'était."""
+    from zoneinfo import ZoneInfo
+    connus, ajoutees = {v.get("video_id") for v in hist["videos"]}, []
+    for v in online:
+        if v["id"] in connus:
+            continue
+        seed = max((x["seed"] for x in hist["videos"]), default=0) + 1
+        m = re.search(r" - (.+?) Edition", v["title"])
+        if not m or m[1] != themes_longue.for_seed(seed)["name"]:
+            raise SystemExit(f"⛔ {v['id']} « {v['title']} » est sur la chaîne mais pas dans l'historique : rien n'est publié, "
+                             "à ajouter à la main dans intrus/historique_longues.json")
+        png, salt_mini = doublons.miniature(out / f"miniature_{seed}.png", seed)
+        fiches = []
+        for salt in range(25):
+            segs = longue.build(seed, salt=salt)
+            title, desc = metadata(seed, segs, hist)
+            fiches.append(doublons.fiche(seed, segs, title, desc, png, salt, salt_mini))
+            if title == v["title"]:
+                break
+        doublons.enregistrer(fiches[-1] if fiches[-1]["titre"] == v["title"] else {**fiches[0], "titre": v["title"]})
+        at = dt.datetime.fromisoformat(v["at"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Paris"))
+        hist["videos"].append({"seed": seed, "video_id": v["id"], "title": v["title"], "date": at.date().isoformat(),
+                               "publish_at": v["publish_at"], "duration": v["duration"], "day": at.date().isoformat(),
+                               "edition": edition(seed)[0]})
+        ajoutees.append(v["id"])
+    return ajoutees
+
+
 def upload(path: Path, thumb: Path, title: str, desc: str, publish_at: str | None) -> str:
     os.environ["YOUTUBE_REFRESH_TOKEN"] = os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN", "")
     from googleapiclient.http import MediaFileUpload
@@ -248,6 +295,15 @@ def main() -> int:
             summary(f"✏️ {v['video_id']} → {title}")
         HISTORY.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n")
         return 0
+    if a.dry_run and os.environ.get("INTRUS_YOUTUBE_REFRESH_TOKEN"):  # essai : on lit la chaîne sans rien modifier
+        connus = {v.get("video_id") for v in hist["videos"]}
+        online = longues_en_ligne(yt_client())
+        summary(f"Chaîne relue : {len(online)} longues, hors historique : {[v['id'] for v in online if v['id'] not in connus] or 'aucune'}")
+    if not a.dry_run and not a.replace:
+        ajoutees = rattraper(hist, longues_en_ligne(yt_client()), a.out)
+        if ajoutees:
+            HISTORY.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n")
+            summary("🔁 Retrouvée(s) sur la chaîne et ajoutée(s) à l'historique : " + ", ".join(ajoutees))
     if a.auto:
         seed, at = auto_slot(hist)
         if seed is None:
