@@ -5,7 +5,7 @@
 // ombre en aplat, sur un décor très flou.
 //
 // Usage : node scripts/blender/inserts_toi.js insert.json dossier_sortie   → PNG transparents 0001.png… (1920 × 1080)
-// insert.json = { "type": "touches" | "piece" | "telephone" | "toque" | "poignee" | "planter", "fps": 24, "duree": 1.0, "manche": "#a0522d",
+// insert.json = { "type": "touches" | "piece" | "telephone" | "toque" | "poignee" | "planter" | "bague" | "recu" | "etiquette", "fps": 24, "duree": 1.0, "manche": "#a0522d",
 //                 "bpm": 104,                                    // touches : les doigts tapent en rythme
 //                 "lache": 0.35, "chute": [x, y0, y1],           // piece : instant où la main s'ouvre, chute de la pièce (px)
 //                 "objet": "graine" | "argent", "lache": 0.4,     // planter : la main lâche l'objet dans le trou
@@ -198,6 +198,37 @@ window.dessine = (P, f) => {
       forme(g, c => c.roundRect(x - w / 2, yb - 62, w, h, w / 2), '#fdfcff', 11);
       forme(g, c => c.ellipse(x, yb - 62 + h - 20, w * 0.3, 11, 0, 0, 7), '#c9c1ec', 0); }
   }
+  if (P.type === 'bague') {   // 22/12 la main sans sa bague : la bague dorée s'efface, il reste sa trace en pointillés
+    const u = Math.min(W, H) / 1080, e = 1 - Math.pow(1 - Math.min(1, t / 0.22), 3), s = 2.55 * u, hx = W * 0.47 + 6 * Math.sin(t * 2), hy = H * 0.66 + (1 - e) * 900 + 5 * Math.sin(t * 2.6), an = -0.05;
+    grandeMain(g, hx, hy, an, s, { manche: P.manche, cote: 1, doigts: [0.02, 0, 0.02, 0.04], pouce: 0.7 });
+    const dx = 48 * s, dy = -238 * s, rx = hx + dx * Math.cos(an) - dy * Math.sin(an), ry = hy + dx * Math.sin(an) + dy * Math.cos(an), k = Math.max(0, Math.min(1, (t - (P.efface ?? 0.35)) / 0.45));   // bas de l'annulaire
+    g.save(); g.translate(rx, ry); g.rotate(an + 0.06); const lw = 34 * s, lh = 13 * s;
+    g.globalAlpha = 1; forme(g, c => c.ellipse(0, 0, lw * 0.80, lh * 0.9, 0, 0, 7), 'rgba(255,170,190,0.75)', 0);   // marque rose laissée sur le doigt
+    if (k < 1) { g.globalAlpha = e * (1 - k); g.translate(0, -k * 120 * u); forme(g, c => c.roundRect(-lw, -lh, lw * 2, lh * 2, lh), '#ffc02a', 9 * u); forme(g, c => c.roundRect(-lw * 0.7, -lh * 0.6, lw * 1.1, lh * 0.5, 6), '#fff0b0', 0);
+      forme(g, c => { c.moveTo(-26 * s, -lh); c.lineTo(-15 * s, -lh - 26 * s); c.lineTo(15 * s, -lh - 26 * s); c.lineTo(26 * s, -lh); c.lineTo(0, lh * 0.3); c.closePath(); }, '#b8f0ff', 9 * u); g.translate(0, k * 120 * u); }
+    if (k > 0.25) { g.globalAlpha = Math.min(1, (k - 0.25) * 2) * (0.7 + 0.3 * Math.sin(t * 9)); g.setLineDash([20 * u, 14 * u]); g.lineWidth = 11 * u; g.strokeStyle = '#ff2f45'; g.beginPath(); g.ellipse(0, -6 * s, lw * 1.5, lw * 1.35, 0, 0, 7); g.stroke(); g.setLineDash([]); }
+    g.restore(); }
+  if (P.type === 'recu') {   // 22/12 une main sort un reçu : trois lignes, lisibles en une seconde
+    const u = Math.min(W, H) / 1080, e = 1 - Math.pow(1 - Math.min(1, t / 0.24), 3), L = P.lignes || ['BIJOUTERIE', '1 bague en or', 'VENDUE', '400 €'], w = 700 * u, h = 900 * u, x = W / 2, y = H * 0.40 + (1 - e) * 1300;
+    grandeMain(g, x + 290 * u, y + h * 0.5 + 350 * u, -0.10, 1.75 * u, { manche: P.manche, cote: 1, doigts: [0.5, 0.55, 0.6, 0.65], sansPouce: true });
+    g.save(); g.translate(x, y); g.rotate(-0.045 + 0.012 * Math.sin(t * 2.4));
+    const papier = c => { c.moveTo(-w / 2, -h / 2); for (let i = 0; i < 14; i++) c.lineTo(-w / 2 + (i + 0.5) * w / 14, -h / 2 + (i % 2 ? 0 : 20 * u)); c.lineTo(w / 2, -h / 2); c.lineTo(w / 2, h / 2); for (let i = 13; i >= 0; i--) c.lineTo(-w / 2 + (i + 0.5) * w / 14, h / 2 + (i % 2 ? 0 : 20 * u)); c.lineTo(-w / 2, h / 2); c.closePath(); };
+    forme(g, papier, '#fffdf4', 12 * u); relief(g, papier, '#d8d2ea', 26 * u); g.textAlign = 'center'; g.textBaseline = 'middle';
+    const ec = (tx, yy, n, col) => { g.fillStyle = col; g.font = '700 ' + n * u + 'px Fredoka, sans-serif'; g.fillText(tx, 0, yy * u); };
+    ec(L[0], -340, 92, INK); g.setLineDash([22 * u, 14 * u]); g.lineWidth = 7 * u; g.strokeStyle = '#b8b0de'; for (const yy of [-262, 120]) { g.beginPath(); g.moveTo(-w * 0.42, yy * u); g.lineTo(w * 0.42, yy * u); g.stroke(); } g.setLineDash([]);
+    ec(L[1], -160, 84, INK); const kv = Math.max(0, Math.min(1, (t - (P.tampon ?? 0.35)) / 0.12)); if (kv > 0) { g.save(); g.translate(0, 0); g.rotate(-0.10); g.scale(2 - kv, 2 - kv); g.globalAlpha = kv; g.lineWidth = 12 * u; g.strokeStyle = '#e8203a'; g.beginPath(); g.roundRect(-235 * u, -72 * u, 470 * u, 144 * u, 20 * u); g.stroke(); ec(L[2], 4, 112, '#e8203a'); g.restore(); }
+    ec(L[3], 270, 190, '#e8203a'); g.restore();
+    g.save(); g.translate(x + 285 * u, y + h * 0.5 - 10 * u); g.rotate(-0.5); const po = c => c.roundRect(-50 * u, -130 * u, 100 * u, 300 * u, 50 * u); forme(g, po, '#fdfcff', 0); relief(g, po, '#c9c1ec', 22 * u); forme(g, po, null, 14 * u); g.restore(); }
+  if (P.type === 'etiquette') {   // 22/12 l'étiquette du magasin qui pend encore du pull « tricoté main » (plein cadre)
+    const u = Math.min(W, H) / 1080, c1 = P.laine || '#c8323a', m = 46 * u; g.fillStyle = mul(c1, 0.8); g.fillRect(0, 0, W, H);
+    const motif = (i, j) => { const b = Math.floor(j / 9) % 2, y = j % 9, x = ((i % 10) + 10) % 10 - 5; if (y === 0) return '#ffffff'; return b ? (Math.abs(x) + Math.abs(y - 4) === 3 || (x === 0 && y === 4) ? '#ffffff' : null) : ((x + y) % 5 === 0 && y > 2 && y < 7 ? '#ffd23a' : null); };
+    for (let j = -1; j < H / (m * 0.8) + 1; j++) for (let i = -1; i < W / m + 1; i++) { const cl = motif(i, j + 40) || c1, x = i * m + m / 2, y = j * m * 0.8;   // mailles en V
+      for (const s of [-1, 1]) { g.save(); g.translate(x + s * m * 0.23, y); g.rotate(-s * 0.42); g.beginPath(); g.ellipse(0, 0, m * 0.24, m * 0.52, 0, 0, 7); g.fillStyle = s < 0 ? cl : mul(cl, 0.9); g.fill(); g.lineWidth = 2.5 * u; g.strokeStyle = mul(c1, 0.6); g.stroke(); g.restore(); } }
+    const a = 0.10 + 0.20 * Math.exp(-t * 1.6) * Math.cos(t * 9), px = W * 0.5, py = H * 0.17; g.save(); g.translate(px, py); g.rotate(a); g.lineWidth = 12 * u; g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-26 * u, 80 * u, 0, 170 * u); g.stroke();
+    const tag = c => { c.moveTo(-110 * u, 130 * u); c.lineTo(110 * u, 130 * u); c.lineTo(300 * u, 300 * u); c.lineTo(300 * u, 860 * u); c.lineTo(-300 * u, 860 * u); c.lineTo(-300 * u, 300 * u); c.closePath(); };
+    g.save(); g.translate(26 * u, 30 * u); forme(g, tag, 'rgba(60,10,40,0.35)', 0); g.restore(); forme(g, tag, '#fffaf0', 13 * u); relief(g, tag, '#d8d2ea', 24 * u); forme(g, c => c.arc(0, 190 * u, 26 * u, 0, 7), mul(c1, 0.8), 9 * u);
+    const T_ = P.lignes || ['SUPERMARCHÉ', 'PULL', '19,99 €']; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#3f7ac8'; g.fillRect(-294 * u, 330 * u, 588 * u, 120 * u); g.fillStyle = '#ffffff'; g.font = '700 ' + 78 * u + 'px Fredoka, sans-serif'; g.fillText(T_[0], 0, 394 * u);
+    g.fillStyle = INK; g.font = '700 ' + 120 * u + 'px Fredoka, sans-serif'; g.fillText(T_[1], 0, 540 * u); g.fillStyle = '#e8203a'; g.font = '700 ' + 150 * u + 'px Fredoka, sans-serif'; g.fillText(T_[2], 0, 700 * u); for (let i = 0; i < 22; i++) { g.fillStyle = INK; g.fillRect((-200 + i * 18.5) * u, 780 * u, (i % 3 ? 6 : 11) * u, 54 * u); } g.restore(); }
   return cv.toDataURL('image/png');
 };`;
 
@@ -206,6 +237,8 @@ async function main() {
   const P = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); P.fps = P.fps || 24; P.duree = P.duree || 1;
   const b = await chromium.launch(); const p = await b.newPage();
   await p.setContent(`<canvas id=c width=${P.largeur || 1920} height=${P.hauteur || 1080}></canvas>`);
+  const po = path.join(__dirname, '..', '..', 'assets', 'fonts', 'Fredoka-Bold.ttf');   // la police du dépôt : une machine neuve ne l'a pas
+  if (fs.existsSync(po)) await p.evaluate(async (b64) => { const f = new FontFace('Fredoka', `url(data:font/ttf;base64,${b64})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); }, fs.readFileSync(po).toString('base64'));
   await p.addScriptTag({ content: DESSIN });
   fs.mkdirSync(out, { recursive: true });
   const n = Math.round(P.duree * P.fps);

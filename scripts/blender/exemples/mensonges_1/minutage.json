@@ -1,0 +1,1048 @@
+{
+ "duration": 50.32,
+ "lines": [
+  {
+   "who": "mere",
+   "text": "Moi, te mentir ? Jamais de la vie !",
+   "start": 0.05,
+   "end": 3.03,
+   "words": [
+    {
+     "word": "Moi,",
+     "start": 0.05,
+     "end": 0.706
+    },
+    {
+     "word": "te",
+     "start": 0.706,
+     "end": 1.022
+    },
+    {
+     "word": "mentir ?",
+     "start": 1.022,
+     "end": 1.968
+    },
+    {
+     "word": "Jamais",
+     "start": 2.056,
+     "end": 2.493
+    },
+    {
+     "word": "de",
+     "start": 2.493,
+     "end": 2.639
+    },
+    {
+     "word": "la",
+     "start": 2.639,
+     "end": 2.785
+    },
+    {
+     "word": "vie !",
+     "start": 2.785,
+     "end": 3.03
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de MENSONGES chacun t'a dits ?",
+   "start": 3.11,
+   "end": 5.64,
+   "words": [
+    {
+     "word": "Et",
+     "start": 3.11,
+     "end": 3.282
+    },
+    {
+     "word": "si",
+     "start": 3.282,
+     "end": 3.453
+    },
+    {
+     "word": "tu",
+     "start": 3.453,
+     "end": 3.625
+    },
+    {
+     "word": "voyais",
+     "start": 3.625,
+     "end": 3.941
+    },
+    {
+     "word": "combien",
+     "start": 3.941,
+     "end": 4.31
+    },
+    {
+     "word": "de",
+     "start": 4.31,
+     "end": 4.415
+    },
+    {
+     "word": "MENSONGES",
+     "start": 4.415,
+     "end": 4.95
+    },
+    {
+     "word": "chacun",
+     "start": 4.95,
+     "end": 5.307
+    },
+    {
+     "word": "t'a",
+     "start": 5.307,
+     "end": 5.45
+    },
+    {
+     "word": "dits ?",
+     "start": 5.45,
+     "end": 5.64
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mamie : trente-sept.",
+   "start": 5.72,
+   "end": 6.808,
+   "words": [
+    {
+     "word": "Mamie :",
+     "start": 5.72,
+     "end": 6.107
+    },
+    {
+     "word": "trente-sept.",
+     "start": 6.167,
+     "end": 6.808
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Ton pull ? Je l'ai tricoté moi-même !",
+   "start": 6.888,
+   "end": 8.786,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 6.888,
+     "end": 7.179
+    },
+    {
+     "word": "pull ?",
+     "start": 7.179,
+     "end": 7.499
+    },
+    {
+     "word": "Je",
+     "start": 7.561,
+     "end": 7.674
+    },
+    {
+     "word": "l'ai",
+     "start": 7.674,
+     "end": 7.899
+    },
+    {
+     "word": "tricoté",
+     "start": 7.899,
+     "end": 8.294
+    },
+    {
+     "word": "moi-même !",
+     "start": 8.294,
+     "end": 8.786
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Trente-huit.",
+   "start": 8.866,
+   "end": 9.446,
+   "words": [
+    {
+     "word": "Trente-huit.",
+     "start": 8.866,
+     "end": 9.446
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Demain, on part au ski ! T'as bien tes quatre cents euros ?",
+   "start": 9.536,
+   "end": 11.986,
+   "words": [
+    {
+     "word": "Demain,",
+     "start": 9.536,
+     "end": 10.01
+    },
+    {
+     "word": "on",
+     "start": 10.01,
+     "end": 10.129
+    },
+    {
+     "word": "part",
+     "start": 10.129,
+     "end": 10.366
+    },
+    {
+     "word": "au",
+     "start": 10.366,
+     "end": 10.485
+    },
+    {
+     "word": "ski !",
+     "start": 10.485,
+     "end": 10.823
+    },
+    {
+     "word": "T'as",
+     "start": 10.935,
+     "end": 11.104
+    },
+    {
+     "word": "bien",
+     "start": 11.104,
+     "end": 11.273
+    },
+    {
+     "word": "tes",
+     "start": 11.273,
+     "end": 11.4
+    },
+    {
+     "word": "quatre",
+     "start": 11.4,
+     "end": 11.62
+    },
+    {
+     "word": "cents",
+     "start": 11.62,
+     "end": 11.803
+    },
+    {
+     "word": "euros ?",
+     "start": 11.803,
+     "end": 11.986
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Léa, ta copine : zéro.",
+   "start": 12.066,
+   "end": 13.625,
+   "words": [
+    {
+     "word": "Léa,",
+     "start": 12.066,
+     "end": 12.586
+    },
+    {
+     "word": "ta",
+     "start": 12.586,
+     "end": 12.772
+    },
+    {
+     "word": "copine :",
+     "start": 12.772,
+     "end": 13.116
+    },
+    {
+     "word": "zéro.",
+     "start": 13.177,
+     "end": 13.625
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais Maman… quatre mille huit cent treize !",
+   "start": 13.705,
+   "end": 16.045,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 13.705,
+     "end": 14.082
+    },
+    {
+     "word": "Maman…",
+     "start": 14.082,
+     "end": 14.647
+    },
+    {
+     "word": "quatre",
+     "start": 14.647,
+     "end": 14.906
+    },
+    {
+     "word": "mille",
+     "start": 14.906,
+     "end": 15.121
+    },
+    {
+     "word": "huit",
+     "start": 15.121,
+     "end": 15.293
+    },
+    {
+     "word": "cent",
+     "start": 15.293,
+     "end": 15.594
+    },
+    {
+     "word": "treize !",
+     "start": 15.594,
+     "end": 16.045
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Maman ! Tu me mens depuis que je suis né ?!",
+   "start": 16.125,
+   "end": 18.149,
+   "words": [
+    {
+     "word": "Maman !",
+     "start": 16.125,
+     "end": 16.699
+    },
+    {
+     "word": "Tu",
+     "start": 16.76,
+     "end": 16.877
+    },
+    {
+     "word": "me",
+     "start": 16.877,
+     "end": 16.994
+    },
+    {
+     "word": "mens",
+     "start": 16.994,
+     "end": 17.228
+    },
+    {
+     "word": "depuis",
+     "start": 17.228,
+     "end": 17.457
+    },
+    {
+     "word": "que",
+     "start": 17.457,
+     "end": 17.572
+    },
+    {
+     "word": "je",
+     "start": 17.572,
+     "end": 17.649
+    },
+    {
+     "word": "suis",
+     "start": 17.649,
+     "end": 17.982
+    },
+    {
+     "word": "né?!",
+     "start": 17.982,
+     "end": 18.149
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Mais non… Allez, ouvre ton cadeau !",
+   "start": 18.229,
+   "end": 20.439,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 18.229,
+     "end": 18.708
+    },
+    {
+     "word": "non…",
+     "start": 18.708,
+     "end": 19.187
+    },
+    {
+     "word": "Allez,",
+     "start": 19.187,
+     "end": 19.628
+    },
+    {
+     "word": "ouvre",
+     "start": 19.628,
+     "end": 19.918
+    },
+    {
+     "word": "ton",
+     "start": 19.918,
+     "end": 20.092
+    },
+    {
+     "word": "cadeau !",
+     "start": 20.092,
+     "end": 20.439
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "La console ! Mais… elle coûte super cher !",
+   "start": 20.519,
+   "end": 22.817,
+   "words": [
+    {
+     "word": "La",
+     "start": 20.519,
+     "end": 20.707
+    },
+    {
+     "word": "console !",
+     "start": 20.707,
+     "end": 21.365
+    },
+    {
+     "word": "Mais…",
+     "start": 21.459,
+     "end": 21.723
+    },
+    {
+     "word": "elle",
+     "start": 21.723,
+     "end": 21.955
+    },
+    {
+     "word": "coûte",
+     "start": 21.955,
+     "end": 22.245
+    },
+    {
+     "word": "super",
+     "start": 22.245,
+     "end": 22.535
+    },
+    {
+     "word": "cher !",
+     "start": 22.535,
+     "end": 22.817
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Elle était en promo !",
+   "start": 22.897,
+   "end": 23.847,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 22.897,
+     "end": 23.112
+    },
+    {
+     "word": "était",
+     "start": 23.112,
+     "end": 23.381
+    },
+    {
+     "word": "en",
+     "start": 23.381,
+     "end": 23.489
+    },
+    {
+     "word": "promo !",
+     "start": 23.489,
+     "end": 23.847
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Un de plus. Et là, tu vois sa main. Sa bague a disparu.",
+   "start": 23.927,
+   "end": 27.14,
+   "words": [
+    {
+     "word": "Un",
+     "start": 23.927,
+     "end": 24.13
+    },
+    {
+     "word": "de",
+     "start": 24.13,
+     "end": 24.332
+    },
+    {
+     "word": "plus.",
+     "start": 24.332,
+     "end": 24.723
+    },
+    {
+     "word": "Et",
+     "start": 24.723,
+     "end": 24.926
+    },
+    {
+     "word": "là,",
+     "start": 24.926,
+     "end": 25.171
+    },
+    {
+     "word": "tu",
+     "start": 25.171,
+     "end": 25.283
+    },
+    {
+     "word": "vois",
+     "start": 25.283,
+     "end": 25.508
+    },
+    {
+     "word": "sa",
+     "start": 25.508,
+     "end": 25.62
+    },
+    {
+     "word": "main.",
+     "start": 25.62,
+     "end": 25.955
+    },
+    {
+     "word": "Sa",
+     "start": 25.955,
+     "end": 26.107
+    },
+    {
+     "word": "bague",
+     "start": 26.107,
+     "end": 26.488
+    },
+    {
+     "word": "a",
+     "start": 26.488,
+     "end": 26.564
+    },
+    {
+     "word": "disparu.",
+     "start": 26.564,
+     "end": 27.14
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Maman… elle est où, ta bague ?",
+   "start": 27.23,
+   "end": 28.81,
+   "words": [
+    {
+     "word": "Maman…",
+     "start": 27.23,
+     "end": 27.899
+    },
+    {
+     "word": "elle",
+     "start": 27.899,
+     "end": 28.033
+    },
+    {
+     "word": "est",
+     "start": 28.033,
+     "end": 28.134
+    },
+    {
+     "word": "où,",
+     "start": 28.134,
+     "end": 28.235
+    },
+    {
+     "word": "ta",
+     "start": 28.235,
+     "end": 28.399
+    },
+    {
+     "word": "bague ?",
+     "start": 28.399,
+     "end": 28.81
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Je l'ai… perdue.",
+   "start": 28.88,
+   "end": 30.36,
+   "words": [
+    {
+     "word": "Je",
+     "start": 28.88,
+     "end": 29.145
+    },
+    {
+     "word": "l'ai…",
+     "start": 29.145,
+     "end": 29.808
+    },
+    {
+     "word": "perdue.",
+     "start": 29.808,
+     "end": 30.36
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Encore un. Au fond du paquet, il y a un reçu : une bague, vendue quatre cents euros.",
+   "start": 30.44,
+   "end": 34.642,
+   "words": [
+    {
+     "word": "Encore",
+     "start": 30.44,
+     "end": 30.952
+    },
+    {
+     "word": "un.",
+     "start": 30.952,
+     "end": 31.013
+    },
+    {
+     "word": "Au",
+     "start": 31.013,
+     "end": 31.114
+    },
+    {
+     "word": "fond",
+     "start": 31.114,
+     "end": 31.316
+    },
+    {
+     "word": "du",
+     "start": 31.316,
+     "end": 31.417
+    },
+    {
+     "word": "paquet,",
+     "start": 31.417,
+     "end": 31.888
+    },
+    {
+     "word": "il",
+     "start": 31.888,
+     "end": 31.989
+    },
+    {
+     "word": "y",
+     "start": 31.989,
+     "end": 32.039
+    },
+    {
+     "word": "a",
+     "start": 32.039,
+     "end": 32.09
+    },
+    {
+     "word": "un",
+     "start": 32.09,
+     "end": 32.327
+    },
+    {
+     "word": "reçu :",
+     "start": 32.327,
+     "end": 32.741
+    },
+    {
+     "word": "une",
+     "start": 32.801,
+     "end": 33.024
+    },
+    {
+     "word": "bague,",
+     "start": 33.024,
+     "end": 33.435
+    },
+    {
+     "word": "vendue",
+     "start": 33.435,
+     "end": 33.841
+    },
+    {
+     "word": "quatre",
+     "start": 33.841,
+     "end": 34.246
+    },
+    {
+     "word": "cents",
+     "start": 34.246,
+     "end": 34.426
+    },
+    {
+     "word": "euros.",
+     "start": 34.426,
+     "end": 34.642
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et tous ses autres mensonges te reviennent.",
+   "start": 34.722,
+   "end": 36.562,
+   "words": [
+    {
+     "word": "Et",
+     "start": 34.722,
+     "end": 34.847
+    },
+    {
+     "word": "tous",
+     "start": 34.847,
+     "end": 35.095
+    },
+    {
+     "word": "ses",
+     "start": 35.095,
+     "end": 35.281
+    },
+    {
+     "word": "autres",
+     "start": 35.281,
+     "end": 35.517
+    },
+    {
+     "word": "mensonges",
+     "start": 35.517,
+     "end": 35.87
+    },
+    {
+     "word": "te",
+     "start": 35.87,
+     "end": 35.977
+    },
+    {
+     "word": "reviennent.",
+     "start": 35.977,
+     "end": 36.562
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "J'ai pas faim, finis mon assiette… Je suis pas fatiguée… Tout va bien, mon cœur.",
+   "start": 36.642,
+   "end": 40.479,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 36.642,
+     "end": 36.918
+    },
+    {
+     "word": "pas",
+     "start": 36.918,
+     "end": 37.125
+    },
+    {
+     "word": "faim,",
+     "start": 37.125,
+     "end": 37.469
+    },
+    {
+     "word": "finis",
+     "start": 37.469,
+     "end": 37.749
+    },
+    {
+     "word": "mon",
+     "start": 37.749,
+     "end": 37.917
+    },
+    {
+     "word": "assiette…",
+     "start": 37.917,
+     "end": 38.532
+    },
+    {
+     "word": "Je",
+     "start": 38.532,
+     "end": 38.636
+    },
+    {
+     "word": "suis",
+     "start": 38.636,
+     "end": 38.844
+    },
+    {
+     "word": "pas",
+     "start": 38.844,
+     "end": 39.001
+    },
+    {
+     "word": "fatiguée…",
+     "start": 39.001,
+     "end": 39.708
+    },
+    {
+     "word": "Tout",
+     "start": 39.708,
+     "end": 39.908
+    },
+    {
+     "word": "va",
+     "start": 39.908,
+     "end": 40.008
+    },
+    {
+     "word": "bien,",
+     "start": 40.008,
+     "end": 40.257
+    },
+    {
+     "word": "mon",
+     "start": 40.257,
+     "end": 40.34
+    },
+    {
+     "word": "cœur.",
+     "start": 40.34,
+     "end": 40.479
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "La bijouterie ferme dans dix minutes. Et tu as quatre cents euros.",
+   "start": 40.559,
+   "end": 43.356,
+   "words": [
+    {
+     "word": "La",
+     "start": 40.559,
+     "end": 40.663
+    },
+    {
+     "word": "bijouterie",
+     "start": 40.663,
+     "end": 41.182
+    },
+    {
+     "word": "ferme",
+     "start": 41.182,
+     "end": 41.412
+    },
+    {
+     "word": "dans",
+     "start": 41.412,
+     "end": 41.597
+    },
+    {
+     "word": "dix",
+     "start": 41.597,
+     "end": 41.735
+    },
+    {
+     "word": "minutes.",
+     "start": 41.735,
+     "end": 42.234
+    },
+    {
+     "word": "Et",
+     "start": 42.234,
+     "end": 42.366
+    },
+    {
+     "word": "tu",
+     "start": 42.366,
+     "end": 42.497
+    },
+    {
+     "word": "as",
+     "start": 42.497,
+     "end": 42.628
+    },
+    {
+     "word": "quatre",
+     "start": 42.628,
+     "end": 42.843
+    },
+    {
+     "word": "cents",
+     "start": 42.843,
+     "end": 43.021
+    },
+    {
+     "word": "euros.",
+     "start": 43.021,
+     "end": 43.356
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu fais quoi ? A : tu rachètes la bague de Maman. B : tu pars au ski avec Léa.",
+   "start": 43.436,
+   "end": 47.149,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 43.436,
+     "end": 43.558
+    },
+    {
+     "word": "fais",
+     "start": 43.558,
+     "end": 43.804
+    },
+    {
+     "word": "quoi ?",
+     "start": 43.804,
+     "end": 43.965
+    },
+    {
+     "word": "A :",
+     "start": 44.028,
+     "end": 44.305
+    },
+    {
+     "word": "tu",
+     "start": 44.368,
+     "end": 44.453
+    },
+    {
+     "word": "rachètes",
+     "start": 44.453,
+     "end": 44.793
+    },
+    {
+     "word": "la",
+     "start": 44.793,
+     "end": 44.879
+    },
+    {
+     "word": "bague",
+     "start": 44.879,
+     "end": 45.263
+    },
+    {
+     "word": "de",
+     "start": 45.263,
+     "end": 45.417
+    },
+    {
+     "word": "Maman.",
+     "start": 45.417,
+     "end": 45.569
+    },
+    {
+     "word": "B :",
+     "start": 45.569,
+     "end": 45.885
+    },
+    {
+     "word": "tu",
+     "start": 46.014,
+     "end": 46.126
+    },
+    {
+     "word": "pars",
+     "start": 46.126,
+     "end": 46.349
+    },
+    {
+     "word": "au",
+     "start": 46.349,
+     "end": 46.461
+    },
+    {
+     "word": "ski",
+     "start": 46.461,
+     "end": 46.649
+    },
+    {
+     "word": "avec",
+     "start": 46.649,
+     "end": 46.899
+    },
+    {
+     "word": "Léa.",
+     "start": 46.899,
+     "end": 47.149
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et ta mère à toi… c'était quoi, son plus beau mensonge ?",
+   "start": 47.229,
+   "end": 49.77,
+   "words": [
+    {
+     "word": "Et",
+     "start": 47.229,
+     "end": 47.334
+    },
+    {
+     "word": "ta",
+     "start": 47.334,
+     "end": 47.438
+    },
+    {
+     "word": "mère",
+     "start": 47.438,
+     "end": 47.646
+    },
+    {
+     "word": "à",
+     "start": 47.646,
+     "end": 47.781
+    },
+    {
+     "word": "toi…",
+     "start": 47.781,
+     "end": 48.189
+    },
+    {
+     "word": "c'était",
+     "start": 48.189,
+     "end": 48.605
+    },
+    {
+     "word": "quoi,",
+     "start": 48.605,
+     "end": 48.902
+    },
+    {
+     "word": "son",
+     "start": 48.902,
+     "end": 49.01
+    },
+    {
+     "word": "plus",
+     "start": 49.01,
+     "end": 49.155
+    },
+    {
+     "word": "beau",
+     "start": 49.155,
+     "end": 49.299
+    },
+    {
+     "word": "mensonge ?",
+     "start": 49.299,
+     "end": 49.77
+    }
+   ]
+  }
+ ]
+}

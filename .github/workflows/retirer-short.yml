@@ -3,6 +3,7 @@ name: Retirer un Short Ifstorm (passer en privé)
 # Passe en privé (réversible) les Shorts listés dans .github/retirer_short.json (voir scripts/retirer_short.py).
 on:
   push:
+    branches: [main]   # 22/12 : fusionner main dans une branche de travail relançait la dernière demande
     paths: [".github/retirer_short.json"]
   workflow_dispatch:
 
