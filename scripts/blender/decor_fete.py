@@ -67,6 +67,14 @@ def confettis(sc, fps, t0, dur=2.5, n=150, zone=(-1.8, 1.8, .2, 3.6), haut=3.6, 
         for u in np.linspace(0, 1, 7): o.location = (x + .14 * math.sin(6 * u + i), y, haut + g.uniform(-.02, .02) - (haut - .01) * u); o.rotation_euler = tuple(r * u); f = a + int(L * u); o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
 
 
+def compte(sc, fps, cles, pos=(0, 4.60, 3.42), larg=3.3, haut=1.02):
+    """Grand panneau lumineux qui change de texte (compte à rebours), devant le titre de la salle : cles = [(t, '10'), (t, '9'), …, (t, '')]."""
+    for i, (t, txt) in enumerate(cles):
+        if not txt: continue
+        t1 = cles[i + 1][0] if i + 1 < len(cles) else None; o = image(f'compte{i}', _panneau([txt], f'compte_{txt}', '#2b2470', '#ffd23a', 1650, int(1650 * haut / larg), 440 if len(txt) < 3 else 230), larg, haut, pos, (R90, 0, 0), emit=1.0)
+        for f, v in ((1, t > 0), (int(t * fps) + 1, False)) + (((int(t1 * fps) + 1, True),) if t1 else ()): o.hide_render = v; o.keyframe_insert('hide_render', frame=f)
+
+
 def gateau(pos, bougies=5):
     x, y, z = pos; cylindre('plat', (x, y, z), .27, .27, .02, uni('#ffffff', .3), 36, .008)
     for r, h, dz, c in ((.23, .13, .02, '#fff0dc'), (.15, .11, .15, '#ffb0c4')): cylindre('gat', (x, y, z + dz), r, r, h, uni(c, .5), 36, .02); [boule('gat_c', (x + r * math.cos(a), y + r * math.sin(a), z + dz + .02), .026, uni('#ff6a8a', .5), seg=12) for a in np.linspace(0, 6.283, int(r * 80))[:-1]]
