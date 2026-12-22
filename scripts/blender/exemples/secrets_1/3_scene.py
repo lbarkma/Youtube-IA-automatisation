@@ -24,7 +24,7 @@ if s.dec == 'A':
     S('a1', (.1, hy + 3.2, 1.95), (.1, hy + 3.0, 1.92), (.1, hy, hz + F + .1), lens=20, fstop=8)
     S('a2', (hx - .8, hy + 1.65, 1.35), (hx - .85, hy + 1.5, 1.36), (hx - .95, hy, hz + F + .28), lens=31, focus=co('e1'))
     S('a3', (hx + .9, hy + 1.65, 1.35), (hx + .95, hy + 1.5, 1.36), (hx + 1.05, hy, hz + F + .28), lens=31, focus=co('e2'))
-    S('a4', (hx + .05, hy + 1.6, 1.25), (hx + .02, hy + 1.3, 1.22), (hx, hy, hz + F + .06), lens=33, focus=co('hero'))
+    S('a4', (hx + .05, hy + 1.6, 1.25), (hx + .03, hy + 1.42, 1.23), (hx, hy, hz + F + .06), lens=34, focus=co('hero'))
     S('b1', (hx - .2, hy + 1.6, 1.3), (hx - .16, hy + 1.5, 1.3), (hx - .05, hy, hz + F + .08), lens=32, focus=co('hero'))
     S('b2', (hx + .45, hy + 1.85, 1.3), (hx + .4, hy + 1.7, 1.3), (hx + .1, hy, hz + F + .05), lens=31, focus=co('hero'))
     S('b3', (px + .25, py - 1.6, 1.52), (px + .2, py - 1.35, 1.54), (px, py, 1.76), lens=31, focus=co('prof'))
@@ -51,7 +51,7 @@ if s.dec == 'C':
 if s.dec == 'M':
     import decor_salon_noel as SN
     cartes_toi.INCLINE_MAX = 12.0; pl = SN.salon(s.sc, FPS, D)['places']; SN.lumiere(s.sc); s.cartes(JS, {'mamie': pl['g']}); MA = pl['g'][0]; Y = 1.6
-    S('m1', (MA + .55, -.4, 1.42), (MA + .46, -.22, 1.38), (MA + .06, Y, 1.33), lens=33, focus=co('mamie'))
+    S('m1', (MA + .62, -.75, 1.5), (MA + .55, -.6, 1.47), (MA + .12, Y, 1.3), lens=28, focus=co('mamie'))
     S('m2', (MA - .02, -.1, 1.2), (MA + .04, .04, 1.2), (MA + .15, Y, 1.3), lens=31, focus=co('mamie'))
     s.C.installer(); X = Chiffres(s.sc, s.C, s.repo, dossier='/tmp/secrets/ch', couleur=COUL); X.poser('mamie', [(0, 'A GAGNÉ|AU LOTO')], haut=45, fois='secret', plages=[(w(7, 'grand-mère') + .1, T[8])], pulse=[(R['m2'], T[8])])
     VISE = {'mamie': (MA + .4, -.6, 1.2)}
@@ -59,17 +59,17 @@ if s.dec == 'M':
 if s.dec == 'N':
     import decor_fac as FAC
     pl = FAC.campus(s.sc, FPS, D); FAC.lumiere(s.sc, 'soir'); s.cartes(JS, {'hero': pl['g'], 'sofia': pl['d']}); (hx, hy, _), (sx, sy, _) = pl['g'], pl['d']; F = 1.42
-    s.visible('hero', [(R['n4'], R['n8']), (R['n9'], D)])
+    s.visible('hero', [(R['n4'], R['n8']), (R['n9'], D)]); s.visible('sofia', [(0, R['n7']), (R['n8'], D)])
     S('n1', (-.55, -1.7, 1.35), (-.3, -1.3, 1.35), (sx - .12, sy, 1.72), lens=25, fstop=5.6)
     S('n2', (sx - .35, sy - 1.6, 1.4), (sx - .28, sy - 1.45, 1.4), (sx, sy, F + .25), lens=32, focus=co('sofia'))
-    S('n3', (sx + .12, sy - 1.35, 1.42), (sx + .1, sy - 1.15, 1.44), (sx, sy, F + .28), lens=32, focus=co('sofia'))
+    S('n3', (sx + .12, sy - 1.35, 1.42), (sx + .11, sy - 1.25, 1.43), (sx, sy, F + .28), lens=32, focus=co('sofia'))
     S('n4', (hx + .3, hy - 1.45, 1.4), (hx + .26, hy - 1.3, 1.4), (hx + .04, hy, F + .08), lens=33, focus=co('hero'))
     S('n5', (-.02, -1.15, 1.42), (0, -1.0, 1.42), (.0, hy, 1.6), lens=25, fstop=5.6)
     S('n6', (sx - .3, sy - 1.5, 1.4), (sx - .26, sy - 1.35, 1.4), (sx, sy, F + .08), lens=33, focus=co('sofia'))
-    S('n7', (hx - .12, hy - 1.35, 1.35), (hx - .06, hy - 1.05, 1.38), (hx, hy, F + .05), lens=33, focus=co('hero'))
+    S('n7', (hx - .12, hy - 1.35, 1.35), (hx - .09, hy - 1.18, 1.36), (hx, hy, F + .05), lens=33, focus=co('hero'))
     S('n8', (sx + .3, sy - 1.35, 1.42), (sx + .24, sy - 1.15, 1.43), (sx, sy, F + .06), lens=34, focus=co('sofia'))
     S('n9', (.12, -.95, 1.42), (.1, -.85, 1.42), (.03, hy, 1.42), lens=29, fstop=5.6)
-    S('p1', (hx + .16, hy - 1.75, 1.35), (hx + .1, hy - 1.45, 1.38), (hx, hy, F + .28), lens=31, focus=co('hero'))
+    S('p1', (hx + .16, hy - 1.75, 1.35), (hx + .13, hy - 1.58, 1.36), (hx, hy, F + .28), lens=31, focus=co('hero'))
     S('p2', (-.1, -1.2, 1.4), (-.08, -1.05, 1.42), (-.08, hy, 1.6), lens=23, fstop=5.6)
     S('q1', (0, -1.6, 1.5), (0, -1.45, 1.5), (0, hy, 1.4), lens=26, fstop=5.6)
     S('q2', (-.25, -.85, 1.4), (-.2, -.7, 1.4), (.03, hy, 1.30), lens=29, fstop=5.6)
