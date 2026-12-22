@@ -768,6 +768,39 @@
    },
    "desc_id": 3,
    "sig": "tYXynHvIln64oIHKl3nDmH3AnH/FmX3BooHNmoC9mHnAq4Lgr3vwpX3Yln2rknWYkXWZjXWKj3WWj3mOkHKZl32upH7Urnrvr3zvsXv1m3bObXGCeXKWh3OmcnKMeXCUbXOEmXbNtH72r3zvs4LwxZ/1y67zxqzvvZ/ry7bwx6zwv5/uybPtyKb1r3vvs4PwrXjw4tLsmYJ5xrzH7eLxl354yL/K7OHuln53yL7Lt4f0q3bus4Py3cXjhWVshXaM5tLlgWFpiXmQ6NPmgGJpiXiSuIf2soDwr3zv28T73tDr2cXw38r73dDr2cXxy7PmxbTS1sDvsX7wsH7vrnrx383pkXVwvbO+6dztjnJuxbzHl4meb05T3cXWtofzrHjutYXy3sbli212iHeQ59Lnh2lzjHuV2s/jo46N4tTps4HxtIPwrHfu3Mb739Pr3Mj04c783tHr3Mj149D96d735NL8sX/vrXnusX/y3szmiWxmtau26NrqhmhkuK6659jnhGZhtqu6t4f1r3zvs4Py3sboknWBi3qV59LqjnF+j36Z59Lpi297kH2bt4b1s4Hwq3Xu3Mf739Pp4M334tD83tHp4c7349H83dHo4c/4soHwrHfutYXz3szkg2NeraOt59jngGBbsKay5tbkf19ar6Ozt4b1s4HwsH3w4cftm3yNlH6f7NPwmHeLmIGj7NPvlHWImIKkt4f1r3zvrnjwpqTYnLvGmbHGnLbImrfEmbLGnLbImrjFo6nSsX7wrnrutIPxpoTloorep5DfoIbdd4uioY7ZoYfeppDfpoXjrnvvtITwrXjusn/wsn7xrnfwtYDyq3nqsHrwtYDyrnfwsn7wsoDvrXjusX/vr33vsH3vsX/vr3zvsX7wsH7vr3zvsX/vsH3vr33vsX/vsoDvr3zvsHzvsoDvrnvvsH/vsH/vrnvvsoDvsHzvr3zvsoDvrHfusoDvsYDvrHjutIPwr3vvr3vvtIPwrHjusYDvsoDvrHfu"
+  },
+  {
+   "ep": 49,
+   "date": "2026-12-22",
+   "slot": 11,
+   "seed": 49007,
+   "video_id": "OKMPFWlO874",
+   "title": "Spot The Odd One Out! Most People Quit At Level 4 #49",
+   "theme": "",
+   "objects": [
+    "bento_box",
+    "deciduous_tree",
+    "shaved_ice",
+    "snowboarder",
+    "books"
+   ],
+   "look": {
+    "plan": 1,
+    "head": 1,
+    "sub": 3,
+    "tile": 3,
+    "timer": 2,
+    "band": 2,
+    "end": 1,
+    "style": 4,
+    "prog": 1,
+    "tempo": 2,
+    "base": 2,
+    "patt": 1,
+    "hue": 3
+   },
+   "desc_id": 4,
+   "sig": "fO6tfeytfu2tftOjeLmWe72ae7+bebeXfNelfu6ue+Wqe92mfu2vfqdmg6Jffahwe6Frfo9WfJpkgo9TgKlthKBcfqRjfOyugu6xguapWZ9yRYZYSI5cQ3xRSYpYSIdUSIhXWp5whOWpgu6xiu+3rfvPpezDnOS6pufAnOS6qejDn+a9j8+uk9G2kPO8he+0mO++sLCktc3EwMu9qbetxt7Sqq2hvtrQqLq7mY2SnOq9h/C1lfK9p8C8qsXBstrIo7G5tuPNpLS5r9PHzv3i0/bcnfLCie+2mfG/xt7Ex+3WyubPw+TJzO/axN3CyvHbxdzFxeXQoPHFivC3mfC/l5menK2yrMC2jY+etdPGj4yYqsS/oKinlp2pnu3CjfG5mvLBzvbbzfjezfjd0PXczfrg0PTczfrfz/fc0PffovTGjvC5nfDBmpSUobO0sbmwj5OYvNDHkYqNr8bDpKKdmqKnoezEj/G6mfLAwOfWv+XUwvPZwN3UxPXaweDWwu3XwuzYweHVoPPEjvC5nPDBsbWmtdDEv8u8qbutxt3QqrGivtzQt7ytsca7ou/FjPG4lvK+pr26qcPAstjHoa63t+LMorG2sNTHrMjApri8m+/Bi/C3mPG+x+DGx+/XyufQxebLzPDaxeDFyvLcyeLJyevTnvHDiO+1lfC8mJeenqy0rb62jo2etdLHkIqYqsPAoaanl5yqmOy+h/C1h++2ifGwhvCph/SriO+rhvKpiPGsh/Krh/OsivCui/C3he60gu6xf++tf++sgfCtgu+uZcWGgO2qg/CugfCtge+uhO6zgu6xf+6vge6wg+6yhO6zhe60g+qwhu60he+0hO6zg+6yge6wf+6ve+6tfe6uf+6vgO6vge6wgu+xge6wge6wgO6vf+6vfe6ue+6td+2qee2re+6sfO6tfe6ufe6ufe6ufe6ufO6te+6see2rd+2pde2odu2pd+2peO2qee2qee2ree2ree2qeO2qd+2pdu2ode2o"
   }
  ]
 }
