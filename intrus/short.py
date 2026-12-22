@@ -108,9 +108,26 @@ EMO_DIFF = ["EASY", "MEDIUM", "HARD", "IMPOSSIBLE"]
 EMO_EXCLUDE = {"LICENSE"}
 
 
-def emoji_pool() -> list[str]:
+MIN_VISIBLE = 0.13  # part de la case nettement différente du blanc ; en dessous (enveloppe, clé plate, nuage) = trop pâle
+
+
+def visible_share(name: str) -> float:
+    from PIL import Image
+    from intrus.longue import pil
+    a = np.asarray(pil(name).resize((64, 64), Image.LANCZOS)).astype(float)
+    al = a[..., 3:] / 255
+    return float(((255 - (a[..., :3] * al + 255 * (1 - al))).max(-1) > 60).mean())
+
+
+@lru_cache(maxsize=1)
+def _pool() -> tuple[str, ...]:
     from intrus.longue import EMO_DIR
-    return sorted(p.stem for p in EMO_DIR.glob("*.png") if p.stem not in EMO_EXCLUDE)
+    return tuple(e for e in sorted(p.stem for p in EMO_DIR.glob("*.png")) if e not in EMO_EXCLUDE
+                 and visible_share(e) >= MIN_VISIBLE)
+
+
+def emoji_pool() -> list[str]:
+    return list(_pool())
 
 
 def emoji_mut(name: str, d: int, rng: random.Random):
