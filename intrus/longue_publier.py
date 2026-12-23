@@ -98,6 +98,25 @@ DESCS = [
 ]
 
 
+TAGS_CHIFFRES = ["find the odd one out", "odd one out", "numbers and letters", "find the odd number", "find the odd letter",
+                 "spot the odd one out", "easy medium hard impossible", "eye test", "brain test", "observation test", "math quiz",
+                 "puzzle", "quiz", "odd hunt"]
+DESCS_CHIFFRES = [
+    "{icon} One number or letter is hiding in every grid. It starts with {names}, and it ends with codes that look exactly the same.\n\n"
+    "{n} levels, plus quick breaks: mental math, number sequences, the missing number and a cup game.\n\n{chaps}\n\n"
+    "How many did you find out of {n}? Tell us below 👇\n\n#findtheoddoneout #numbers #letters #eyetest",
+    "Test your eyes with {names} {icon}\n\nOne character is wrong in each picture: swapped, flipped or replaced by its lookalike. "
+    "Score 1 point each time you beat the clock.\n\n{chaps}\n\nBelow 12: warm up again. Above 28: your eyes are razor sharp.\n\n"
+    "#oddoneout #observationtest #brainteaser #quiz",
+    "Think you can read fast? {icon} Tonight's lookalikes: {names}.\nThe last nine grids only use codes of 3 or 4 characters, "
+    "so take a deep breath before you start them.\n\n{chaps}\n\nPlay against a friend: first to point at the screen wins the round.\n\n"
+    "#numbersandletters #puzzle #focus #oddoneout",
+    "{icon} From single digits to tricky codes: {n} grids, one mistake in each of them.\nWatch out for {names}.\n\n"
+    "Bonus rounds: solve the sum, continue the sequence, find what is missing.\n\n{chaps}\n\n"
+    "Which one took you the longest? Write the level number in the comments.\n\n#eyetest #mathquiz #findtheoddoneout #braintraining",
+]
+
+
 def used_names(hist: dict | None, seed: int) -> set[str]:
     """Objets déjà cités dans le titre d'une longue précédente (21/12 : « Deer » du 16/12 repris le 21/12)."""
     out = set()
@@ -123,13 +142,19 @@ def metadata(seed: int, segs, hist: dict | None = None) -> tuple[str, str]:
             if w not in stars:
                 stars.append(w)
     used = used_names(hist, seed)
+    glyphes = bool(themes_longue.for_seed(seed).get("glyphes"))
+    if glyphes:  # « 6 or 9, B or 8 » : de vraies paires de la vidéo, les sosies d'abord
+        stars = [f"{longue.ename(d['normal'])} or {longue.ename(d['odd'])}" for d in (s.data for s in segs if s.kind == "level")
+                 if d["normal"] != d["odd"] and d["diff"] in ("MEDIUM", "HARD") and len(longue.ename(d["odd"])) < 3]
     fresh = [w for w in stars if w not in used]
     if seed < longue.NEUF:
         fresh = fresh[:12]
     rng = random.Random(seed)
     title = ""
-    for k in (3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1):  # jamais d'objet déjà cité ; 2 ou 1 objets si le titre dépasse 100 caractères
-        pick = rng.sample(fresh, min(k, len(fresh)))
+    for k in (2, 2, 2, 1, 1) if glyphes else (3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1):  # jamais d'objet déjà cité ; 2 ou 1 objets si le titre dépasse 100 caractères
+        courts = [w for w in fresh if len(w) < 8] if glyphes else fresh  # « 6 or 9 » plutôt que « 82 or 62 » tant qu'il en reste
+        pick = rng.sample(fresh, min(k, len(fresh))) if len(courts) == len(fresh) else rng.sample(courts, min(k, len(courts)))
+        pick += [w for w in fresh if w not in pick][:k - len(pick)]
         t = f"Find the ODD One Out - {name} Edition {icon} {', '.join(pick)} & More | {n} Levels"
         if pick and len(t) <= 100:
             title = t
@@ -137,8 +162,10 @@ def metadata(seed: int, segs, hist: dict | None = None) -> tuple[str, str]:
     if not title:
         title = f"Find the ODD One Out - {name} Edition {icon} #{themes_longue.round_of(seed)} | {n} Levels | Easy to Impossible"
     chaps = "\n".join(f"{fmt(t)} {c}" for t, c in longue.chapters(segs))
-    names = ", ".join(w.lower() for w in stars[:8])
-    desc = DESCS[0 if seed < longue.NEUF else 1 + seed % (len(DESCS) - 1)].format(
+    names = ", ".join(w if glyphes else w.lower() for w in stars[:8])
+    modele = DESCS_CHIFFRES[(themes_longue.round_of(seed) - 1) % len(DESCS_CHIFFRES)] if glyphes else DESCS[
+        0 if seed < longue.NEUF else 1 + seed % (len(DESCS) - 1)]
+    desc = modele.format(
         icon=icon, n=n, theme=name.lower(), names=names, chaps=chaps)
     return title[:100], desc
 
@@ -315,6 +342,8 @@ def main() -> int:
     if not a.dry_run and any(v["seed"] == a.seed for v in hist["videos"]):
         summary(f"Longue graine {a.seed} déjà publiée : rien à faire.")
         return 0
+    if themes_longue.for_seed(a.seed).get("glyphes"):
+        TAGS[:] = TAGS_CHIFFRES
     TAGS.append(f"{themes_longue.for_seed(a.seed)['name'].lower()} quiz")
     png, salt_mini = doublons.miniature(a.out / f"miniature_{a.seed}.png", a.seed)
     # 22/12 : contrôle anti-doublon AVANT le rendu ; on retire au sort jusqu'à 25 fois, sinon on ne publie pas
