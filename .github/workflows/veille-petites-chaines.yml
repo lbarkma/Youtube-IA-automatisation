@@ -1,0 +1,31 @@
+name: Veille des petites chaînes (longues françaises)
+
+# Lecture seule, données publiques : le tableau est dans le journal du job. Environ 1 600 unités de quota par lancement.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-lydj2k]
+    paths: [scripts/veille_petites_chaines.py]
+
+permissions:
+  contents: read
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            etsi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth PyYAML pydantic requests
+      - name: Relever
+        env:
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/veille_petites_chaines.py
