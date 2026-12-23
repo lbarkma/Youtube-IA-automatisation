@@ -1,0 +1,148 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tout le monde voyait ton COMPTE EN BANQUE ? 💳",
+ "concept_source": "concept « ton compte en banque sur ton front » (idée seulement, texte original) + formule NOTE : un solde au-dessus de chaque tête",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "soeur": {
+    "top": "cardigan",
+    "color": "#ffc21e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "pere": {
+    "top": "shirt",
+    "color": "#7a8a5a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#5a4a3a"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "soeur": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "theo": "stove",
+    "prof": "chair",
+    "lea": "door_k",
+    "soeur": "table",
+    "pere": "stove"
+   },
+   "lines": [
+    {
+     "who": "theo",
+     "text": "[shocked] Trois euros douze ? C'est tout ?",
+     "show": "au-dessus du héros : 3,12 €"
+    },
+    {
+     "who": "narr",
+     "text": "Et si tout le monde voyait ton COMPTE EN BANQUE ?",
+     "show": "un solde au-dessus de chaque tête"
+    },
+    {
+     "who": "narr",
+     "text": "Ton prof, avec son vieux pull : quatre millions.",
+     "show": "4 000 000 €"
+    },
+    {
+     "who": "prof",
+     "text": "[calm] J'enseigne… pour le plaisir.",
+     "show": "il range un trousseau de clés de voiture de luxe"
+    },
+    {
+     "who": "narr",
+     "text": "Léa, avec son sac de marque : douze euros.",
+     "show": "12 €"
+    },
+    {
+     "who": "lea",
+     "text": "[whispers] Le sac est faux. Tu le dis à personne.",
+     "show": "l'étiquette du sac, mal écrite"
+    },
+    {
+     "who": "narr",
+     "text": "Ta petite sœur : huit mille.",
+     "show": "8 000 €"
+    },
+    {
+     "who": "soeur",
+     "text": "[proudly] Tu me dois encore cinq euros.",
+     "show": "son carnet de comptes"
+    },
+    {
+     "who": "narr",
+     "text": "Et Papa, qui dit toujours que tout va bien : moins neuf mille.",
+     "show": "−9 000 €"
+    },
+    {
+     "who": "pere",
+     "text": "[gently] C'est rien, mon grand. C'est tes études.",
+     "show": "il cache la facture dans son dos"
+    },
+    {
+     "who": "narr",
+     "text": "Théo aussi est dans le rouge. Il dort dans sa voiture.",
+     "show": "−600 €, un oreiller et une couverture sur la banquette"
+    },
+    {
+     "who": "prof",
+     "text": "[serious] Je peux en aider un. Un seul.",
+     "show": "il ouvre son carnet de chèques"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu choisis Papa. B : tu choisis Théo."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, au-dessus de ta tête… il y a combien ?",
+     "show": "? € au-dessus du héros"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}

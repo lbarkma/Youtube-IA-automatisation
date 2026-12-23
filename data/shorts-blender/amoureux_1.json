@@ -1,0 +1,156 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais de QUI chacun est AMOUREUX ? 💘",
+ "concept_source": "concept « voir qui est amoureux de qui » (idée seulement, texte original) + formule NOTE : un prénom au-dessus de chaque tête",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   },
+   "soeur": {
+    "top": "cardigan",
+    "color": "#ffc21e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "sofia": {
+    "top": "hoodie",
+    "color": "#e23a4e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#241a3a",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "soeur": "F",
+  "sofia": "F",
+  "lea": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "prof": "stove",
+    "soeur": "chair",
+    "theo": "door_k",
+    "sofia": "table",
+    "lea": "stove"
+   },
+   "lines": [
+    {
+     "who": "prof",
+     "text": "[panicked] Effacez ça tout de suite !",
+     "show": "au-dessus du prof : ♥ LA CANTINIÈRE, tout l'amphi le voit"
+    },
+    {
+     "who": "narr",
+     "text": "Et si tu voyais de QUI chacun est AMOUREUX ?",
+     "show": "un prénom au-dessus de chaque tête de l'amphi"
+    },
+    {
+     "who": "narr",
+     "text": "Ton prof : la dame de la cantine.",
+     "show": "♥ LA CANTINIÈRE"
+    },
+    {
+     "who": "prof",
+     "text": "[embarrassed] Ses frites sont… exceptionnelles.",
+     "show": "il tient une barquette de frites"
+    },
+    {
+     "who": "narr",
+     "text": "Ta petite sœur : Kevin.",
+     "show": "♥ KEVIN"
+    },
+    {
+     "who": "soeur",
+     "text": "[proudly] C'est un dinosaure.",
+     "show": "elle montre le dinosaure en peluche"
+    },
+    {
+     "who": "narr",
+     "text": "Théo, ton meilleur ami : Théo.",
+     "show": "♥ THÉO au-dessus de Théo"
+    },
+    {
+     "who": "theo",
+     "text": "[playfully] Quelqu'un doit bien s'en occuper.",
+     "show": "il se regarde dans son téléphone"
+    },
+    {
+     "who": "narr",
+     "text": "Et Léa, ta crush…",
+     "show": "♥ … les lettres défilent"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] C'est mon prénom !",
+     "show": "♥ TOI"
+    },
+    {
+     "who": "narr",
+     "text": "Mais derrière toi, Sofia, ta meilleure amie, cache sa tête.",
+     "show": "Sofia, les deux mains au-dessus des cheveux"
+    },
+    {
+     "who": "sofia",
+     "text": "[sad] Ne regarde pas. S'il te plaît.",
+     "show": "entre ses doigts : ♥ TOI, depuis 10 ans"
+    },
+    {
+     "who": "lea",
+     "text": "[playfully] Tu danses avec moi, ce soir ?",
+     "show": "Léa tend la main"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu danses avec Léa. B : tu rattrapes Sofia.",
+     "show": "Sofia s'en va sous la neige"
+    },
+    {
+     "who": "narr",
+     "text": "Et au-dessus de ta tête… il y a quel prénom ?",
+     "show": "♥ ? au-dessus du héros"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}
