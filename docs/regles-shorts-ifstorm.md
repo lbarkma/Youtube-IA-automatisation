@@ -138,9 +138,11 @@ Contrôle à passer avant de payer les voix. Il croise nos mesures (Studio, TikT
 
 1. **La voix ouvre sur la question « Et si tu… ? », dès 0 s**, sur l'image choc : le chiffre le plus inquiétant, au-dessus de quelqu'un
    qui réagit. La réplique drôle vient juste après. Nos Shorts ouverts sur une réplique ont gardé 62 à 69 % des gens, ceux ouverts
-   sur la question le plus souvent 72 à 79 % (YouTube) ; MAMIE, question dès 0 s : 80,1 %. C'est nécessaire, pas suffisant : sur TikTok,
-   CHANCES a ce début rapide et reste à 154 vues en 15 h, comme MENSONGES (138), contre 9 017 pour « combien de FOIS ». **Le sujet compte
-   donc plus que le début** : la piste la plus forte au 23/12 est « le temps qui reste + la famille » (3 vidéos TikTok seulement, pas une preuve).
+   sur la question le plus souvent 72 à 79 % (YouTube) ; MAMIE, question dès 0 s : 80,1 %. Ça ne suffit pas :
+   sur TikTok, CHANCES a ce début rapide et reste à 154 vues en 15 h, contre 9 017 pour « combien de FOIS ». Le sujet « famille + temps qui
+   reste » n'explique pas tout non plus (« 1 an avant la mort de ta mère » : 175 vues TikTok, 13 000 YouTube). Supposition au 23/12 :
+   la 1re image de FOIS se comprend seule (Mamie + « 1 fois ») et chacun répond avec sa propre famille. Viser les deux. Le succès
+   sur YouTube et celui sur TikTok ne vont pas ensemble dans nos chiffres : juger chaque plateforme à part.
 2. **1er changement de plan avant 0,8 s**, 3 plans dans les 3 premières secondes. Jamais de bouche qui bouge pendant la question.
 3. **Une relance vers le milieu** : une phrase qui annonce un secret sans le donner (« Une seule personne cache le sien »), payée plus loin.
 4. **La dernière image ramène à la première** (même cadre ou même geste), pour que la vidéo reboucle sans coupure. Le vote A ou B reste.
