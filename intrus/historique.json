@@ -834,6 +834,35 @@
    },
    "desc_id": 5,
    "sig": "+/v71M3V0svT1tDY3tvg0cvT1M/W29fd2tXcz8fQ1M7V5+bo/P784d/i4Nje38LM5cvU28HK3cPO4srT4sjS3dXc6ejq/v/+757x9KL22Zvdmo2bqo+rwJbAoZOjrI6tm5Od16Db86D27p7x6Xrt6Xft5o7s4a3l25Lg3Hrh3ZLh5K3o2ZDf43fn6Xrt6Xrt6Xvt7Y/z5MK+2vbd//j/8qv07tnv9Pfu//j87ZXx6Xvt6X7t6Xns8Kj39dq4vN/D7vHw+ef69PT0uuXO7M+l87b46Xjs6X7t6Xzt64ru++r89/Tx7dju76Px/On85Pbo4MS/7pLy6Xvt6X7t6X7t6Xns76b0/eX98rL06HTs76r0/+X+8rD36Hns6X7t6X7t6Xvt7pT04r+0z/DV//r+87f44Lyx0fLZ//r+7Zrw6Xrt6X7t6Xns8Kb2+OLBweDF6+7u+ef99du9weHI7fLv8rT06Xjs6X7t6Xzt64fu+eH8+fT279Tv7Zrw+uL9+fP179Tw7I3u6Xzt6X7t6X7t6Xns7qjx/Ob78rX16Hbs7qzy/Ob88rL06Xrs6X3t6X7t6Xrs75j14r+tyO7R//7+9cD54LupyvDV//7+7p/x6Xrt6X7t6Xns76X1+unLx+LH6evs+OP8+OPHx+PK6+/t8rP06Xns6X7t6X3t7YLv/Nf///P89dD18Y/z/dn///P89c/17obw6Xzt6X7t63zvypTTtarBurjFuKzEs6K/t6nDurnFtq3DxJnO6n3u6n3t6n3u3Yfj1Y3c1ovc1YvclY6h0I3X1ovd1Y3c24nh6n3t6n7t6X7t6nzu63zv63zv63zv5Hvo63zu63zv63zv63zu6X7t6X7t6n7t6X7t6X3t6X7t6X7t6n7u6X7t6X3t6X7t6X7t6X3t6X7t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X3t6X7t6X7t6X7t"
+  },
+  {
+   "ep": 51,
+   "date": "2026-12-23",
+   "slot": 11,
+   "seed": 51007,
+   "video_id": "ngXw4w2b5P0",
+   "title": "Trust Your Eyes! Find The Odd One Out #51",
+   "theme": "",
+   "objects": [
+    "hamburger",
+    "cactus",
+    "glasses",
+    "candle",
+    "bagel"
+   ],
+   "look": {
+    "plan": 3,
+    "sub": 0,
+    "end": 3,
+    "style": 2,
+    "prog": 3,
+    "tempo": 3,
+    "base": 4,
+    "patt": 2,
+    "hue": 9
+   },
+   "desc_id": 6,
+   "sig": "7325w3qkrn2cwX6nu3yjt3yhvX6muICkxH6os4CgvHmg3nqw7n+60n2twoCns3yKq3aFoXSCpXl9p3uDtnqSw4Knzn6r73+77oO884O+2X+tiHZxmHd9rnmNjHhzmnd8iXh01YCr9IbB7oO87oW99KnS8LjY6K7O6a7O7r7Z67PS7K7Q6bjU8K7S7om/7oa98IvC5MrQzrqR6NrR59XXzriR6dvT5dTVz7qR59bQ8ZLF7om/8pHGzqivt4Raz7CozrK1uINZ0bKszLCxuIRZz6yo8pfJ74vA743B9cjf8dfl9dPm9tDj8djl9tPm9tHk8dfl9dDl8JPE747C8ZPG4cbLybCF5NXK4tDSya+E5dbN4dDPybCF49HK8pnK75DC85bI0Kqyu4di0bKs0bW4u4Zh07Wwz7O1u4di0a6r85zL75HC75DC98zi89vo99jq+Nbn8d7p+Nrp+Nfo89zp99Tn8JbF75LD8pXH3sLHxKl54tHC0M7ffKLNys3k383Ixal54M3E8pvL75HC8pXI06u1v4ts1rKuv7zPaZ2+tr3S1bO1v4tr06+v8prK75DC743B983j893p99nq+Nbo8+Hp+dnq+Nbo8t7p+NXp8JPD747B8o/F2r3Cv6Nv3cy+28jIwKFt3s7B2cfFwKNu3Mi98ZbJ74u/8Y3E2Ku6x45427K327TAyI543LS62bO9yI542a+28ZLG7om/8IS+0Kq2ub+uvLyuvbytuL+uvL2uvb2tucCvy7G074i/7oa974K84oy22ZSz2pW02pa1l5GK1Jex25a12Za035C27oW97oK87X+574C88IG98IO+8IS+6YS68IW+8IS+8IO+74K97YG77X+57Xy47X647X+67YC67YG774K87oG77YG77YC67X+67X647Xy47Hi27Xq37Xy37X247X247X647X657X247X247Xy37Xq37Hi27Xa17He17Hi27Hm37Xm37Xq37Xq37Xq37Xm27Hi27Ha17Xa1"
   }
  ]
 }
