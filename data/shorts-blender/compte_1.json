@@ -73,14 +73,14 @@
    },
    "lines": [
     {
-     "who": "theo",
-     "text": "[shocked] Trois euros douze ? C'est tout ?",
-     "show": "au-dessus du héros : 3,12 €"
-    },
-    {
      "who": "narr",
      "text": "Et si tout le monde voyait ton COMPTE EN BANQUE ?",
-     "show": "un solde au-dessus de chaque tête"
+     "show": "1re image : 3,12 € en énorme au-dessus du héros, Théo éclate de rire ; puis un solde au-dessus de chaque tête"
+    },
+    {
+     "who": "theo",
+     "text": "[laughs] Trois euros douze ? C'est tout ?",
+     "show": "Théo cache son propre solde avec sa main"
     },
     {
      "who": "narr",
@@ -89,8 +89,8 @@
     },
     {
      "who": "prof",
-     "text": "[calm] J'enseigne… pour le plaisir.",
-     "show": "il range un trousseau de clés de voiture de luxe"
+     "text": "[calm] Non. Je ne prête pas.",
+     "show": "toute la classe se penche déjà vers lui"
     },
     {
      "who": "narr",
@@ -114,8 +114,8 @@
     },
     {
      "who": "narr",
-     "text": "Et Papa, qui dit toujours que tout va bien : moins neuf mille.",
-     "show": "−9 000 €"
+     "text": "Et Papa, qui dit toujours que tout va bien : moins huit mille.",
+     "show": "−8 000 €"
     },
     {
      "who": "pere",
@@ -124,22 +124,23 @@
     },
     {
      "who": "narr",
-     "text": "Théo aussi est dans le rouge. Il dort dans sa voiture.",
-     "show": "−600 €, un oreiller et une couverture sur la banquette"
+     "text": "Et Théo, qui rigolait : pareil. Il dort dans sa voiture.",
+     "show": "il baisse la main : −8 000 €, un oreiller et une couverture sur la banquette"
     },
     {
-     "who": "prof",
-     "text": "[serious] Je peux en aider un. Un seul.",
-     "show": "il ouvre son carnet de chèques"
+     "who": "soeur",
+     "text": "[serious] J'ai de quoi en sauver un. Un seul.",
+     "show": "elle pose sa tirelire sur la table : 8 000 €"
     },
     {
      "who": "narr",
-     "text": "A : tu choisis Papa. B : tu choisis Théo."
+     "text": "A : tu sauves Papa. B : tu sauves Théo.",
+     "show": "le solde de celui qui est nommé remonte à 0 €, celui de la petite sœur tombe à 0 €"
     },
     {
      "who": "narr",
      "text": "Et toi, au-dessus de ta tête… il y a combien ?",
-     "show": "? € au-dessus du héros"
+     "show": "? € en énorme au-dessus du héros, même cadre que la 1re image, la vidéo reboucle"
     }
    ]
   }

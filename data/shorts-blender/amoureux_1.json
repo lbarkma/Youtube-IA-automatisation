@@ -75,24 +75,19 @@
    },
    "lines": [
     {
-     "who": "prof",
-     "text": "[panicked] Effacez ça tout de suite !",
-     "show": "au-dessus du prof : ♥ LA CANTINIÈRE, tout l'amphi le voit"
-    },
-    {
      "who": "narr",
      "text": "Et si tu voyais de QUI chacun est AMOUREUX ?",
-     "show": "un prénom au-dessus de chaque tête de l'amphi"
+     "show": "1re image : le prof frotte au-dessus de sa tête avec l'effaceur du tableau, ♥ LA CANTINIÈRE reste ; puis un prénom au-dessus de chaque tête de l'amphi"
     },
     {
      "who": "narr",
      "text": "Ton prof : la dame de la cantine.",
-     "show": "♥ LA CANTINIÈRE"
+     "show": "♥ LA CANTINIÈRE, tout l'amphi le voit"
     },
     {
      "who": "prof",
-     "text": "[embarrassed] Ses frites sont… exceptionnelles.",
-     "show": "il tient une barquette de frites"
+     "text": "[panicked] Effacez ça ! [embarrassed] Ses frites sont exceptionnelles, c'est tout.",
+     "show": "il cache une barquette de frites dans son dos"
     },
     {
      "who": "narr",
@@ -117,7 +112,7 @@
     {
      "who": "narr",
      "text": "Et Léa, ta crush…",
-     "show": "♥ … les lettres défilent"
+     "show": "♥ … les lettres défilent en direct"
     },
     {
      "who": "hero",
@@ -132,12 +127,12 @@
     {
      "who": "sofia",
      "text": "[sad] Ne regarde pas. S'il te plaît.",
-     "show": "entre ses doigts : ♥ TOI, depuis 10 ans"
+     "show": "entre ses doigts : ♥ TOI, puis DEPUIS 10 ANS"
     },
     {
      "who": "lea",
      "text": "[playfully] Tu danses avec moi, ce soir ?",
-     "show": "Léa tend la main"
+     "show": "Léa tend la main ; derrière, le cœur de Sofia se fend en direct"
     },
     {
      "who": "narr",
@@ -147,7 +142,7 @@
     {
      "who": "narr",
      "text": "Et au-dessus de ta tête… il y a quel prénom ?",
-     "show": "♥ ? au-dessus du héros"
+     "show": "♥ ? au-dessus du héros, qui frotte avec l'effaceur : même geste que la 1re image, la vidéo reboucle"
     }
    ]
   }

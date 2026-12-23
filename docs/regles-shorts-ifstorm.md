@@ -131,6 +131,19 @@ plus souples », puis « tu fais tout à la main comme tu as fait pour Jardin po
   soit bonne → `verifier_plans.py` → rendu GitHub (`blender-scene.yml`) → revue de toute la vidéo avec le son → programmation.
 - **Aucun Short ne sort pour remplir un créneau** : s'il n'est pas au niveau, on décale.
 
+## Relecture des scripts (23/12)
+
+Contrôle à passer avant de payer les voix. Il croise nos mesures Studio et les conseils des skills « Social Media Skills »
+(hook-writer, youtube-shorts, short-form-video-script). En cas de désaccord, nos mesures et les règles de Bryan passent avant.
+
+1. **La voix ouvre sur la question « Et si tu… ? », pas sur une réplique.** Nos Shorts ouverts sur une réplique ont gardé 62 à 69 %
+   des gens, ceux ouverts sur la question le plus souvent 72 à 79 %. L'image choc (le chiffre sur quelqu'un qui réagit) est là en même temps.
+   Exception à l'essai : le 24/12 ouvre sur une réplique avec le chiffre déjà visible. À comparer avec le 23, le 25 et le 26.
+2. **La dernière image ramène à la première** (même cadre ou même geste), pour que la vidéo reboucle sans coupure.
+3. **Sans le son, on comprend tout** : chaque idée a son chiffre, son mot ou son objet à l'écran (champ `show` de chaque réplique).
+4. **Pas de trou de logique dans le dilemme** : si quelqu'un pourrait régler le problème sans choisir, une réplique dit pourquoi il ne le fait pas.
+5. **Pas de rafale du même principe** : varier avec autre chose qu'un chiffre au-dessus des têtes, même quand la formule marche.
+
 ## Décors des Shorts Blender (21/12)
 
 Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §20).
