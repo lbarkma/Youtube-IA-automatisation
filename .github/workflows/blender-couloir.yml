@@ -1,0 +1,76 @@
+name: Blender — scène courte dans le couloir du lycée (toi_lib)
+
+# Rend une scène écrite avec toi_lib.py (comme short_chances.py) en morceaux, puis la remonte en vidéo muette sans sous-titres
+# → NAME.mp4 dans la release rendus-3d. Lancé en poussant .github/blender_couloir.json :
+# {"scene": "scripts/blender/short_chances_suite.py", "prep": "scripts/blender/exemples/chances_suite", "name": "short_chances_suite", "morceaux": 16}
+on:
+  push:
+    branches-ignore: [main]
+    paths: [".github/blender_couloir.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      morceaux: ${{ steps.p.outputs.morceaux }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open('.github/blender_couloir.json'))
+          nf = int(round(json.load(open(c['prep'] + '/minutage.json'))['duration'] * 30)); pas = -(-nf // int(c.get('morceaux', 16)))
+          print('morceaux=' + json.dumps([f'{x}-{min(nf, x + pas - 1)}' for x in range(1, nf + 1, pas)]))
+          PY
+
+  rendu:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        images: ${{ fromJson(needs.plan.outputs.morceaux) }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Rendu ${{ matrix.images }}
+        run: |
+          sudo apt-get install -y -q fonts-dejavu-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 >/dev/null 2>&1 || true
+          pip install -q bpy==5.3.1 pillow numpy
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp && tar xzf /tmp/polyhaven-assets.tar.gz -C /tmp && rm /tmp/polyhaven-assets.tar.gz
+          read SCENE PREP < <(python3 -c "import json; c = json.load(open('.github/blender_couloir.json')); print(c['scene'], c['prep'])")
+          python "$SCENE" --ph /tmp/ph --out out --minutage "$PREP/minutage.json" --envelope "$PREP/env.json" --frames ${{ matrix.images }} --res 720x1280 --samples 4 2>&1 | grep -E "\] |Error|Traceback|line [0-9]+" || true
+          python3 -c "import os; a, b = map(int, '${{ matrix.images }}'.split('-')); assert len(os.listdir('out/frames')) == b - a + 1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.images }}
+          path: out/frames
+          retention-days: 3
+
+  montage:
+    needs: rendu
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+          NAME=$(python3 -c "import json; print(json.load(open('.github/blender_couloir.json'))['name'])")
+          ffmpeg -y -loglevel error -framerate 30 -i frames/%05d.jpg -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset medium -crf 14 -pix_fmt yuv420p -map_metadata -1 -movflags +faststart "$NAME.mp4"
+          ls -l "$NAME.mp4"; gh release upload rendus-3d "$NAME.mp4" --clobber

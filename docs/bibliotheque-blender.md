@@ -48,6 +48,15 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 
 Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se déplacent, 3 décors), `exemples/sous_eau_1`, `exemples/ressent_1` (le plus court).
 
+## Allonger un Short pour TikTok (plus de 60 s, règle de Bryan du 23/12)
+
+1. Images sans sous-titres : `.github/images_sans_texte.json` (images d'un rendu de moins de 3 jours), ou la vidéo déjà dans la release `rendus-3d`.
+2. Écrire une vraie scène en plus (12 à 15 s : un retournement, puis un vote de 3 s), pas du remplissage. Voix seules par `.github/rendu3d.json` (`audio_only`).
+3. Scène du couloir du lycée (`toi_lib.py`, `visages.py`) : copier `short_chances_suite.py`, rendre par `.github/blender_couloir.json`.
+4. Montage : garder le Short jusqu'à la dernière phrase avant son vote, puis la scène en plus. Refaire musique, bruitages, sous-titres et boutons avec `final_short.py`.
+   Boutons A et B en haut (y 200 et 335), affichés ensemble dès « Tu réponds quoi ? », rien d'important sous y 1550, moins de 25 Mo.
+5. La vidéo s'arrête juste après la réponse B : sur « combien de FOIS », les gens partent dès que le vote commence.
+
 ## Pièges
 
 - Deux cartes à moins de 8 cm l'une de l'autre en profondeur se traversent. Devant un meuble (frigo, mur), baisser `cartes_toi.INCLINE_MAX`.
