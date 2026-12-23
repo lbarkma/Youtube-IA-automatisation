@@ -1,0 +1,1020 @@
+{
+ "title": "Et Si Tu Étais Le DERNIER HUMAIN Dans Un Monde De ROBOTS ?",
+ "test": true,
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "titre et angle validés par Bryan le 23/12/2026 (21h53) ; idée du dernier humain qui se fait passer pour un robot, histoire, scènes et retournements à nous",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "maman": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#f0803a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.24
+   },
+   "puce": {
+    "robot": true,
+    "top": "coat",
+    "color": "#ffc62e",
+    "pants": "#3a5a9a",
+    "girl": true,
+    "tall": 0.86
+   },
+   "turbine": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.12
+   },
+   "klaxon": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2f5fc0",
+    "pants": "#2a2f45",
+    "tall": 1.3
+   },
+   "boulon": {
+    "robot": true,
+    "top": "tshirt",
+    "color": "#f4f1ea",
+    "pants": "#4a4a52",
+    "tall": 1.3
+   },
+   "ampoule": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#2a7a78",
+    "pants": "#3a3a4a",
+    "tall": 1.28
+   },
+   "lea": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.2
+   },
+   "inspecteur": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2b2b3a",
+    "pants": "#1e1e2a",
+    "tall": 1.36
+   }
+  }
+ },
+ "miniature": {
+  "set": "portique",
+  "persos": [
+   "hero",
+   "inspecteur"
+  ],
+  "texte": "HUMAIN ?"
+ },
+ "voices": {
+  "maman": "FA",
+  "puce": "F",
+  "turbine": "EMuO6fFLrXKOryHzij6K",
+  "klaxon": "H",
+  "boulon": "H",
+  "ampoule": "G",
+  "lea": "F",
+  "inspecteur": "H"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "portique",
+   "cast": {
+    "hero": "",
+    "inspecteur": "",
+    "klaxon": "",
+    "turbine": "",
+    "boulon": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?"
+    },
+    {
+     "who": "narr",
+     "text": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Suivant."
+    },
+    {
+     "who": "narr",
+     "text": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle."
+    },
+    {
+     "who": "narr",
+     "text": "Un pas. Deux pas. Il reste vert.",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "text": "Et là, ton ventre gargouille.",
+     "pause": 0.4
+    },
+    {
+     "who": "inspecteur",
+     "text": "C'était quoi, ce bruit ?"
+    },
+    {
+     "who": "hero",
+     "text": "Une… mise à jour.",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "text": "Tout devient rouge."
+    }
+   ],
+   "cold_open": true
+  },
+  {
+   "set": "appart",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "puce": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup."
+    },
+    {
+     "who": "narr",
+     "text": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai."
+    },
+    {
+     "who": "maman",
+     "text": "Passoire ?"
+    },
+    {
+     "who": "hero",
+     "text": "Passoire."
+    },
+    {
+     "who": "maman",
+     "text": "Peinture ?"
+    },
+    {
+     "who": "hero",
+     "text": "Peinture."
+    },
+    {
+     "who": "maman",
+     "text": "Bip ?"
+    },
+    {
+     "who": "hero",
+     "text": "Bip."
+    },
+    {
+     "who": "maman",
+     "text": "Avec le cœur, mon chéri."
+    },
+    {
+     "who": "hero",
+     "text": "BIP."
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère est une nounou, modèle N-4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi."
+    },
+    {
+     "who": "puce",
+     "text": "Pourquoi mon frère, il coule du front ?"
+    },
+    {
+     "who": "maman",
+     "text": "C'est un vieux modèle."
+    },
+    {
+     "who": "narr",
+     "text": "Puce, ta petite sœur. Elle a trois ans. Elle ne sait rien. Et elle répète tout."
+    }
+   ]
+  },
+  {
+   "set": "rue_jour",
+   "cast": {
+    "hero": "",
+    "turbine": "",
+    "klaxon": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Les humains sont partis il y a cent ans. Sur une autre planète. Ils ont laissé un mot sur un frigo : « On revient vite. »"
+    },
+    {
+     "who": "narr",
+     "text": "Alors les robots attendent. Et ils font tout comme nous. Sans savoir pourquoi."
+    },
+    {
+     "who": "narr",
+     "text": "Ils promènent des laisses. Ils arrosent des fleurs en plastique."
+    },
+    {
+     "who": "turbine",
+     "text": "Quel temps !"
+    },
+    {
+     "who": "hero",
+     "text": "Il fait beau, Madame Turbine."
+    },
+    {
+     "who": "turbine",
+     "text": "Oui. Quel temps !"
+    },
+    {
+     "who": "klaxon",
+     "text": "TUT ! Contrôle !"
+    },
+    {
+     "who": "narr",
+     "text": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+     "pause": 0.3
+    },
+    {
+     "who": "klaxon",
+     "text": "Ah. En panne. Circulez."
+    },
+    {
+     "who": "narr",
+     "text": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "text": "Elle s'arrête aujourd'hui. À 8 h 12."
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "cast": {
+    "hero": "",
+    "boulon": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la boulangerie, les robots font la queue pour des boulons chauds."
+    },
+    {
+     "who": "boulon",
+     "text": "Oh non. J'ai encore raté une fournée."
+    },
+    {
+     "who": "narr",
+     "text": "Raté, chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Avec du beurre."
+    },
+    {
+     "who": "boulon",
+     "text": "C'est immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur."
+    },
+    {
+     "who": "narr",
+     "text": "Tous les matins, il en rate un. Quel mauvais boulanger."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis-le en commentaire."
+    }
+   ]
+  },
+  {
+   "set": "gare",
+   "cast": {
+    "hero": "",
+    "puce": "",
+    "inspecteur": "",
+    "klaxon": "",
+    "turbine": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "8 h 12. Un train arrive de la capitale. Il n'y a jamais de train de la capitale."
+    },
+    {
+     "who": "narr",
+     "text": "Un robot en descend. Grand. Casque noir. Gants noirs. Écharpe."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Inspecteur Zéro. D'après nos calculs, il reste UN humain sur Terre. Et il est dans cette ville."
+    },
+    {
+     "who": "narr",
+     "text": "Toute la gare fait « oh ». Toi, tu le fais un peu tard."
+    },
+    {
+     "who": "hero",
+     "text": "Oh."
+    },
+    {
+     "who": "narr",
+     "text": "Il sort une machine. Elle compte les humains autour d'elle. L'écran affiche : 2."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Toujours un de trop. Elle est mal réglée."
+    },
+    {
+     "who": "puce",
+     "text": "Ven-dre-di. Dix-huit heures. Tout le monde passe au portique. TOUT LE MONDE !"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "cast": {
+    "hero": "",
+    "puce": "",
+    "inspecteur": "",
+    "boulon": "",
+    "klaxon": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Sur la place, il déballe une énorme bulle en verre."
+    },
+    {
+     "who": "inspecteur",
+     "text": "N'ayez pas peur pour l'humain. On ne lui fera aucun mal. On va le PROTÉGER."
+    },
+    {
+     "who": "narr",
+     "text": "Deux mètres sur deux. Des murs en mousse. De la soupe tiède, trois fois par jour."
+    },
+    {
+     "who": "puce",
+     "text": "Et il sort quand ?"
+    },
+    {
+     "who": "inspecteur",
+     "text": "Jamais. Dehors, il y a des escaliers."
+    },
+    {
+     "who": "narr",
+     "text": "Un humain, c'est fragile. C'est écrit dans leur programme. Alors ils l'emballent."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Et celui qui le cache sera remis à zéro. Mémoire effacée."
+    },
+    {
+     "who": "narr",
+     "text": "Remis à zéro. Ta mère t'oublierait.",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire. Il en manque beaucoup."
+    }
+   ]
+  },
+  {
+   "set": "cantine",
+   "cast": {
+    "hero": "",
+    "lea": "",
+    "inspecteur": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lundi midi, à la fac. Les robots mangent des piles. Toi, tu branches ton câble. Dans ta poche."
+    },
+    {
+     "who": "lea",
+     "text": "C'est libre ? Hic."
+    },
+    {
+     "who": "narr",
+     "text": "Léa. Modèle récent. Des yeux incroyables. Et un petit bug de son."
+    },
+    {
+     "who": "hero",
+     "text": "Tu as fait « hic » ?"
+    },
+    {
+     "who": "lea",
+     "text": "Non. Hic."
+    },
+    {
+     "who": "narr",
+     "text": "Elle ne mange jamais devant les autres. Tu trouves ça mignon."
+    },
+    {
+     "who": "narr",
+     "text": "L'inspecteur passe entre les tables. Sa machine affiche : 3."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Trois. N'importe quoi."
+    },
+    {
+     "who": "narr",
+     "text": "Il lui donne une claque. À la machine. Toi, tu avales ta pile en réglisse sans mâcher."
+    }
+   ]
+  },
+  {
+   "set": "amphi",
+   "cast": {
+    "hero": "",
+    "lea": "",
+    "ampoule": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi, cours d'histoire des humains. Le professeur Ampoule te montre une brosse à dents."
+    },
+    {
+     "who": "ampoule",
+     "text": "Ceci servait à peindre l'intérieur de la bouche."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne dis rien. C'est très dur."
+    },
+    {
+     "who": "ampoule",
+     "text": "L'humain rit en montrant les dents. L'humain fuit par les yeux. Et parfois, il explose par le nez."
+    },
+    {
+     "who": "ampoule",
+     "text": "Cela fait : A, T, C, H, O, U, M."
+    },
+    {
+     "who": "narr",
+     "text": "Deux cents robots le notent. Personne ici ne l'a jamais entendu en vrai."
+    },
+    {
+     "who": "ampoule",
+     "text": "Une question ?"
+    },
+    {
+     "who": "narr",
+     "text": "Le chauffage est à fond. La peinture commence à couler. Tu sors en courant."
+    },
+    {
+     "who": "narr",
+     "text": "Derrière toi, le professeur ouvre la fenêtre. Il fait moins quatre."
+    }
+   ]
+  },
+  {
+   "set": "appart",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "puce": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Pour tromper le portique, il faut cacher trois choses."
+    },
+    {
+     "who": "maman",
+     "text": "Un : tu es chaud."
+    },
+    {
+     "who": "narr",
+     "text": "Des petits pois surgelés dans le pull. Deux kilos."
+    },
+    {
+     "who": "maman",
+     "text": "Deux : ton cœur fait du bruit."
+    },
+    {
+     "who": "narr",
+     "text": "Un gros réveil autour du cou. Tic, tac. Comme ça, on n'entend que lui."
+    },
+    {
+     "who": "maman",
+     "text": "Trois : tu pleures."
+    },
+    {
+     "who": "hero",
+     "text": "Je pleure jamais."
+    },
+    {
+     "who": "narr",
+     "text": "Elle te chante la chanson de quand tu étais petit.",
+     "pause": 0.6
+    },
+    {
+     "who": "hero",
+     "text": "C'est… c'est les petits pois."
+    },
+    {
+     "who": "maman",
+     "text": "Trois jours. On a trois jours pour réparer ça."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "puce": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+     "pause": 0.5
+    },
+    {
+     "who": "puce",
+     "text": "Ça fait poum poum."
+    },
+    {
+     "who": "hero",
+     "text": "C'est mon moteur."
+    },
+    {
+     "who": "puce",
+     "text": "Le mien, il fait bzzz. Le tien, il est plus joli."
+    },
+    {
+     "who": "hero",
+     "text": "Puce. C'est un secret. Tu le dis à personne."
+    },
+    {
+     "who": "puce",
+     "text": "À personne."
+    },
+    {
+     "who": "narr",
+     "text": "Elle le jure sur sa batterie.",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "text": "Mercredi, 8 h. Elle l'a dit à tout le monde."
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "cast": {
+    "hero": "",
+    "puce": "",
+    "boulon": "",
+    "klaxon": "",
+    "turbine": ""
+   },
+   "lines": [
+    {
+     "who": "puce",
+     "text": "Et même que mon frère, il a un POUM POUM !"
+    },
+    {
+     "who": "narr",
+     "text": "Toute la boulangerie s'arrête. Tu ne respires plus.",
+     "pause": 0.6
+    },
+    {
+     "who": "boulon",
+     "text": "Moi aussi. J'ai un poum poum. C'est… mon four."
+    },
+    {
+     "who": "klaxon",
+     "text": "Moi aussi ! TUT ! Depuis hier !"
+    },
+    {
+     "who": "turbine",
+     "text": "Quel poum poum !"
+    },
+    {
+     "who": "narr",
+     "text": "Onze clients. Onze poum poum. Quelle épidémie."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ressors avec un croissant raté. Tu te dis que ces robots sont vraiment bêtes."
+    }
+   ]
+  },
+  {
+   "set": "appart",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "puce": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi soir. Dernier essai. Tu passes sous le détecteur de fumée. Il sonne."
+    },
+    {
+     "who": "narr",
+     "text": "Tu recommences. Il sonne. Même le grille-pain te regarde bizarrement."
+    },
+    {
+     "who": "puce",
+     "text": "Si l'inspecteur trouve l'humain, il efface qui ?"
+    },
+    {
+     "who": "maman",
+     "text": "Personne, ma Puce. Au lit."
+    },
+    {
+     "who": "narr",
+     "text": "Elle ment très bien, ta mère. Mais ses mains tremblent. Un robot, ça ne tremble pas."
+    },
+    {
+     "who": "narr",
+     "text": "Demain, 18 heures, tout le monde passe. Si tu sonnes, elle ne saura plus ton prénom."
+    },
+    {
+     "who": "narr",
+     "text": "Sauf si tu n'es plus là."
+    }
+   ]
+  },
+  {
+   "set": "gare",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "23 h 50. La gare est vide. Tu as un sac, une passoire, et un billet pour n'importe où."
+    },
+    {
+     "who": "narr",
+     "text": "Tu passes devant les consignes. La 12. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée."
+    },
+    {
+     "who": "narr",
+     "text": "Tu as toujours la clé autour du cou. À côté, la 11 est ouverte. La 13 aussi. Vides.",
+     "pause": 0.4
+    },
+    {
+     "who": "maman",
+     "text": "Tu as oublié tes petits pois."
+    },
+    {
+     "who": "hero",
+     "text": "Si je reste, ils t'effacent. Tu m'oublieras."
+    },
+    {
+     "who": "maman",
+     "text": "Tu avais trois jours, tu tenais dans ma main. J'étais programmée pour garder des enfants. Mais des enfants, il n'y en avait plus."
+    },
+    {
+     "who": "maman",
+     "text": "Ils peuvent effacer ma mémoire. Toi, je t'ai rangé ailleurs.",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "text": "Le train part. Sans toi."
+    },
+    {
+     "who": "hero",
+     "text": "Tu trembles."
+    },
+    {
+     "who": "maman",
+     "text": "C'est un vieux modèle."
+    }
+   ]
+  },
+  {
+   "set": "portique",
+   "cast": {
+    "hero": "",
+    "inspecteur": "",
+    "maman": "",
+    "puce": "",
+    "klaxon": "",
+    "turbine": "",
+    "boulon": "",
+    "ampoule": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi, 17 h 58. 412 robots font la queue. Il manque juste Léa. En panne, paraît-il."
+    },
+    {
+     "who": "narr",
+     "text": "À chaque passage, l'écran affiche 1. Vert. Suivant. Personne ne demande pourquoi 1."
+    },
+    {
+     "who": "narr",
+     "text": "Tu as deux kilos de petits pois sous le pull. Le réveil fait tic, tac."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Suivant."
+    },
+    {
+     "who": "narr",
+     "text": "Un pas. Deux pas. Ça reste vert.",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "text": "Ton ventre gargouille.",
+     "pause": 0.3
+    },
+    {
+     "who": "inspecteur",
+     "text": "C'était quoi, ce bruit ?"
+    },
+    {
+     "who": "hero",
+     "text": "Une… mise à jour."
+    },
+    {
+     "who": "narr",
+     "text": "Un petit pois roule par terre. Puis deux. Puis tous.",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "text": "L'écran passe au rouge. Il affiche : 2."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Deux. Moins un. Il en reste un. Ici."
+    },
+    {
+     "who": "narr",
+     "text": "Moins un ? Tu n'as pas le temps de réfléchir. Un petit pois froid remonte dans ta manche. Et ton nez te pique."
+    },
+    {
+     "who": "hero",
+     "text": "Non. Non non non. A… a…"
+    },
+    {
+     "who": "hero",
+     "text": "ATCHOUM !",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "set": "portique",
+   "cast": {
+    "hero": "",
+    "inspecteur": "",
+    "maman": "",
+    "puce": "",
+    "klaxon": "",
+    "turbine": "",
+    "boulon": "",
+    "ampoule": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "412 têtes se tournent vers toi. Ta passoire tombe. Elle roule. Longtemps.",
+     "pause": 0.6
+    },
+    {
+     "who": "boulon",
+     "text": "A-tchoum."
+    },
+    {
+     "who": "boulon",
+     "text": "Pardon. C'était moi."
+    },
+    {
+     "who": "klaxon",
+     "text": "A-tchoum. TUT ! C'était moi !"
+    },
+    {
+     "who": "turbine",
+     "text": "Quel a-tchoum ! C'était moi."
+    },
+    {
+     "who": "ampoule",
+     "text": "A, T, C, H, O, U, M. Moi."
+    },
+    {
+     "who": "puce",
+     "text": "Atchoum, atchoum, atchoum ! Ça fait trois !"
+    },
+    {
+     "who": "narr",
+     "text": "Et toute la queue s'y met. 412 robots qui éternuent. Très, très mal.",
+     "pause": 0.4
+    },
+    {
+     "who": "hero",
+     "text": "Vous… vous saviez ?"
+    },
+    {
+     "who": "boulon",
+     "text": "Mon grand. C'est une PASSOIRE."
+    }
+   ]
+  },
+  {
+   "set": "souvenirs",
+   "cast": {
+    "hero": "",
+    "boulon": "",
+    "klaxon": "",
+    "ampoule": "",
+    "turbine": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "boulon",
+     "text": "Cinquante ans que je suis boulanger. Tu crois que je rate un croissant par jour ? Un seul ? Avec du beurre ?"
+    },
+    {
+     "who": "klaxon",
+     "text": "Onze ans que j'enlève les piles du détecteur. Tous les matins. TUT."
+    },
+    {
+     "who": "ampoule",
+     "text": "J'ai ouvert la fenêtre par moins quatre. J'ai gelé deux cents étudiants."
+    },
+    {
+     "who": "hero",
+     "text": "Maman ? Tu leur avais dit ?"
+    },
+    {
+     "who": "maman",
+     "text": "À personne. Ils ont tous deviné. Le premier jour."
+    },
+    {
+     "who": "narr",
+     "text": "Dix-neuf ans. Tu croyais te cacher d'eux. C'est eux qui te cachaient.",
+     "pause": 0.6
+    },
+    {
+     "who": "turbine",
+     "text": "Cent ans qu'on garde la maison. Tu es le premier à rentrer.",
+     "pause": 1.0
+    }
+   ],
+   "replay": true
+  },
+  {
+   "set": "portique",
+   "cast": {
+    "hero": "",
+    "inspecteur": "",
+    "puce": "",
+    "maman": "",
+    "boulon": ""
+   },
+   "lines": [
+    {
+     "who": "inspecteur",
+     "text": "Vous l'avez caché. Tous. Je devrais tous vous effacer."
+    },
+    {
+     "who": "narr",
+     "text": "Sa voix fait un drôle de bruit. Derrière lui, l'écran affiche toujours 2."
+    },
+    {
+     "who": "hero",
+     "text": "Tout à l'heure, vous avez dit « moins un ». Pourquoi moins un ?",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "text": "Il ne répond pas. Il recule. Une goutte coule sous son casque."
+    },
+    {
+     "who": "puce",
+     "text": "Monsieur. Vous fuyez.",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Il enlève un gant. Puis l'autre. Puis le casque.",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "text": "Dessous, il y a un homme. Avec les cheveux en pétard, et le nez rouge."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Atchoum.",
+     "pause": 0.4
+    },
+    {
+     "who": "inspecteur",
+     "text": "Trente ans que je cherche. Inspecteur, c'est le seul métier où on a le droit de chercher un humain."
+    },
+    {
+     "who": "inspecteur",
+     "text": "Je ne voulais pas t'enfermer. Je voulais juste ne plus être le dernier."
+    },
+    {
+     "who": "narr",
+     "text": "Autour de son cou, il y a une clé. Numéro 11."
+    }
+   ]
+  },
+  {
+   "set": "fete",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "puce": "",
+    "inspecteur": "",
+    "boulon": "",
+    "klaxon": "",
+    "turbine": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, tout le quartier est chez toi. Monsieur Boulon a raté quarante croissants."
+    },
+    {
+     "who": "narr",
+     "text": "L'inspecteur remplit son rapport. « Humains trouvés : zéro. Machine cassée. »"
+    },
+    {
+     "who": "klaxon",
+     "text": "Et la bulle ? TUT ?"
+    },
+    {
+     "who": "puce",
+     "text": "C'est MON trampoline !"
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère sert la soupe. Deux assiettes, au lieu d'une. Ses mains ne tremblent plus."
+    },
+    {
+     "who": "narr",
+     "text": "Sur le frigo, il y a toujours le vieux mot. « On revient vite. » Dessous, elle a écrit : « Il est rentré. »",
+     "pause": 0.5
+    },
+    {
+     "who": "hero",
+     "text": "Alors on est deux."
+    },
+    {
+     "who": "inspecteur",
+     "text": "On est deux."
+    },
+    {
+     "who": "narr",
+     "text": "Sur la table, la machine fait bip. L'écran affiche : 3.",
+     "pause": 0.5
+    },
+    {
+     "who": "inspecteur",
+     "text": "Elle est vraiment mal réglée."
+    },
+    {
+     "who": "narr",
+     "text": "Personne ne bouge. La porte est restée ouverte. Et dans l'entrée, tout doucement…",
+     "pause": 0.6
+    },
+    {
+     "who": "lea",
+     "text": "Hic."
+    }
+   ]
+  }
+ ]
+}
