@@ -48,7 +48,7 @@ GRIDS = {"EASY": (11, 5), "MEDIUM": (14, 7), "HARD": (16, 8), "IMPOSSIBLE": (19,
 
 # Thème de l'édition (réserve d'emojis, paires « presque pareilles » par difficulté, mini-jeux, miniature) :
 # voir intrus/themes_longue.py. Les mutations d'image (couleur, miroir, rotation, taille) complètent.
-from intrus import themes_longue  # noqa: E402
+from intrus import chiffres, themes_longue  # noqa: E402
 
 TH = themes_longue.WINTER
 
@@ -84,6 +84,7 @@ def set_theme(seed: int) -> dict:
 
 def grid_key(normal: str, odd: str, mut) -> str:
     """Identité d'une grille : les deux emojis (dans n'importe quel ordre) et la mutation."""
+    normal, odd = chiffres.base(normal), chiffres.base(odd)
     return "|".join(sorted({normal, odd})) + "|" + ("" if not mut else ":".join(str(m) for m in mut))
 
 
@@ -106,12 +107,16 @@ NAMES = {"mx_claus": "SANTA", "hot_beverage": "HOT COCOA", "christmas_tree": "CH
 
 
 def plural(w: str) -> str:
+    if len(w) == 1:
+        return w + "s"
     if w == "SHEEP":
         return w
     return w + "ES" if w.endswith(("S", "SH", "CH", "X")) else w[:-1] + "IES" if w.endswith("Y") and w[-2] not in "AEIOU" else w + "S"
 
 
 def ename(e: str) -> str:
+    if chiffres.est(e):
+        return chiffres.texte(e)
     return NAMES.get(e, e.replace("_", " ").replace("-", " ").upper())
 
 
@@ -122,6 +127,8 @@ _SURF = {}
 
 def pil(name):
     from PIL import Image
+    if chiffres.est(name):
+        return chiffres.image(name)
     if name not in _PIL:
         _PIL[name] = Image.open(EMO_DIR / f"{name}.png").convert("RGBA")
     return _PIL[name]
@@ -195,7 +202,9 @@ def emoji(name, size, mut=None):
     return _SURF[key]
 
 
-def put(ctx, name, cx, cy, size, mut=None, alpha=1.0):
+def put(ctx, name, cx, cy, size, mut=None, alpha=1.0, ar=1.0):
+    if chiffres.est(name) and mut in (None, ("mirror",)):
+        return chiffres.dessiner(ctx, name, cx, cy, size * ar, size, bool(mut), alpha)
     s = emoji(name, size, mut)
     ctx.set_source_surface(s, cx - s.get_width() / 2, cy - s.get_height() / 2)
     ctx.paint_with_alpha(alpha) if alpha < 1 else ctx.paint()
@@ -430,6 +439,8 @@ def make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict |
     """seen (22/12) : grilles déjà montrées dans une longue publiée, à éviter ; strict : longues récentes et vidéo en
     cours, interdites. Une vieille grille ne sert que s'il ne reste plus aucun intrus visible et neuf."""
     vieux = None
+    if TH.get("glyphes"):
+        return _niveau_glyphes(n, diff, rng, recent, seen or set(), strict or set())
     for k in range(60 if seen is None else 1500):
         seg = _make_level(n, diff, rng, recent, used or {})
         d = seg.data
@@ -443,6 +454,21 @@ def make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict |
         if vieux and k > 400:
             break
     return vieux or seg
+
+
+def _niveau_glyphes(n: int, diff: str, rng: random.Random, recent: list, seen: set, strict: set) -> Seg:
+    vieux = None
+    for _ in range(3000):
+        d = chiffres.niveau(diff, rng, recent)
+        key = grid_key(d["normal"], d["odd"], d["mut"])
+        if not d.pop("ok") or key in strict or img_diff(d["normal"], None, d["odd"], d["mut"]) < MIN_DIFF[diff]:
+            continue
+        seg = Seg("level", SEARCH[diff] + REVEAL, dict(n=n, diff=diff, idx=rng.randrange(d["rows"] * d["cols"]), how="glyphe", **d))
+        if key not in seen:
+            return seg
+        vieux = seg
+    assert vieux, "aucune grille de chiffres possible"
+    return vieux
 
 
 def _make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict) -> Seg:
@@ -476,8 +502,9 @@ def _make_level(n: int, diff: str, rng: random.Random, recent: list, used: dict)
 
 
 def grid_geom(d):
-    cs = min((PW - 60) / d["cols"], (PH - 50) / d["rows"])
-    x0 = PX + (PW - cs * d["cols"]) / 2; y0 = PY + (PH - cs * d["rows"]) / 2
+    ar = d.get("ar", 1.0)  # largeur des cases (codes de 2 à 4 caractères)
+    cs = min((PW - 60) / (d["cols"] * ar), (PH - 50) / d["rows"])
+    x0 = PX + (PW - cs * ar * d["cols"]) / 2; y0 = PY + (PH - cs * d["rows"]) / 2
     return cs, x0, y0
 
 
@@ -494,6 +521,15 @@ def distinct_sample(pool: list, k: int, rng: random.Random, min_d: float = 10) -
 
 def make_mini(kind: str, k: int, rng: random.Random) -> Seg:
     pool = list(TH["pool"])
+    if TH.get("glyphes"):  # une seule couleur par mini-jeu : elle ne doit pas trahir la réponse
+        col = rng.randrange(len(chiffres.COULEURS))
+        pool = [chiffres.nom(c, col) for c in chiffres.MAJ + chiffres.CHIF]
+    if kind == "math" or kind == "next":
+        d = (chiffres.calcul if kind == "math" else chiffres.suite)(k, rng)
+        return Seg(kind, d["search"] + REVEAL, dict(target=d["q"], **d))
+    if kind == "missing":
+        d = chiffres.manquant(k, rng)
+        return Seg(kind, d["search"] + REVEAL, dict(target=d["manque"], **d))
     if kind == "shell":
         prize = rng.choice(TH["prizes"])
         swaps = [rng.sample([0, 1, 2], 2) for _ in range(6 + 3 * k)]
@@ -601,6 +637,8 @@ def build(seed: int = 1, levels: int | None = None, salt: int = 0, seen: set | N
     else:
         seen = strict = None
     order = ["shell", "memory", "shadow", "pair", "diff", "zoom", "count"]
+    if TH.get("glyphes"):
+        order = ["shell", "math", "next", "missing", "count", "memory", "pair"]
     minis = order[:]
     rng.shuffle(minis)
     # le bonneteau (pic de « plus revus ») revient 3 fois : 2e, 7e et 12e mini-jeu
@@ -677,7 +715,7 @@ def grid_surface(seg: Seg):
             for k in range(d["cols"]):
                 i = r * d["cols"] + k
                 name, mut = (d["odd"], d["mut"]) if i == d["idx"] else (d["normal"], None)
-                put(c, name, x0 + (k + 0.5) * cs, y0 + (r + 0.5) * cs, cs * 0.86, mut)
+                put(c, name, x0 + (k + 0.5) * cs * d.get("ar", 1), y0 + (r + 0.5) * cs, cs * 0.86, mut, ar=d.get("ar", 1))
         _GRID_CACHE[key] = s
     return _GRID_CACHE[key]
 
@@ -690,15 +728,17 @@ def draw_level(ctx, seg: Seg, tl: float, total: int):
     ctx.save(); ctx.translate(dx, 0); ctx.set_source_surface(grid_surface(seg), 0, 0); ctx.paint(); ctx.restore()
     rev = tl - search
     if rev < 0:
-        header(ctx, [("FIND THE ", (1, 1, 1)), ("ODD", YEL), (" ONE OUT", (1, 1, 1))],
+        titre = [("FIND ", (1, 1, 1)), (d["cherche"], YEL)] if d.get("cherche") else [
+            ("FIND THE ", (1, 1, 1)), ("ODD", YEL), (" ONE OUT", (1, 1, 1))]
+        header(ctx, titre,
                f"LEVEL {d['n']}/{total}", (d["diff"], DIFF_COL[d["diff"]]))
         timer_bar(ctx, 1 - tl / search, search - tl)
     else:
         a = ease(rev * 4)
         rrect(ctx, PX, PY, PW, PH, 38); ctx.set_source_rgba(0.12, 0.1, 0.2, 0.6 * a); ctx.fill()
         cs, x0, y0 = grid_geom(d)
-        ox = x0 + (d["idx"] % d["cols"] + 0.5) * cs; oy = y0 + (d["idx"] // d["cols"] + 0.5) * cs
-        z = 1 + (max(2.2, 190 / cs) - 1) * back(rev * 3)
+        ox = x0 + (d["idx"] % d["cols"] + 0.5) * cs * d.get("ar", 1); oy = y0 + (d["idx"] // d["cols"] + 0.5) * cs
+        z = 1 + (max(2.2, (300 if d.get("ar", 1) > 1 else 190) / cs) - 1) * back(rev * 3)
         m = ease(rev * 4)
         rz = cs * 0.62 * z + 14
         ox = ox + (min(max(ox, PX + rz), PX + PW - rz) - ox) * m
@@ -792,7 +832,7 @@ def relaunch_pop(ctx, tl, msg, col=(0.2, 0.75, 0.35)):
 
 def bandeau_regles(ctx, k, total, tl):
     """Règles en une ligne sous la grille pendant les niveaux 1 et 2 (à la place de l'intro)."""
-    parts = [[("ONE EMOJI IS DIFFERENT.  ", (1, 1, 1)), ("FIND IT BEFORE THE TIMER ENDS!", YEL)],
+    parts = [[("ONE IS DIFFERENT.  " if TH.get("glyphes") else "ONE EMOJI IS DIFFERENT.  ", (1, 1, 1)), ("FIND IT BEFORE THE TIMER ENDS!", YEL)],
              [("1 FIND = 1 POINT.  ", (1, 1, 1)), (f"CAN YOU REACH LEVEL {total}?", YEL)]][k - 1]
     a = 1.0 if k == 1 else ease(tl * 4)
     rrect(ctx, W / 2 - 560, 1017, 1120, 56, 28); ctx.set_source_rgba(0.12, 0.1, 0.2, 0.88 * a); ctx.fill()
@@ -899,7 +939,7 @@ def draw_memory(ctx, seg, tl):
     ask_t = look + 1.0
     search_end = ask_t + d["search"]
     if tl < look:
-        header(ctx, [("REMEMBER ", (1, 1, 1)), ("THE EMOJIS!", YEL)], "MINI-GAME", ("MEMORY", (0.2, 0.7, 0.9)))
+        header(ctx, [("REMEMBER ", (1, 1, 1)), ("THE CARDS!" if TH.get("glyphes") else "THE EMOJIS!", YEL)], "MINI-GAME", ("MEMORY", (0.2, 0.7, 0.9)))
         timer_bar(ctx, 1 - tl / look, look - tl)
     else:
         header(ctx, [("WHERE WAS THE ", (1, 1, 1)), (ename(d["items"][d["ask"]]) + "?", YEL)], "MINI-GAME", ("MEMORY", (0.2, 0.7, 0.9)))
@@ -1058,6 +1098,41 @@ def draw_count(ctx, seg, tl):
         text(ctx, f"{d['n']}! +1 POINT", W / 2, 985, 52, YEL, outline=10)
 
 
+def draw_qcm(ctx, seg, tl):
+    """Calcul ou suite de nombres : la question en grand, trois réponses."""
+    d = seg.data
+    panel(ctx)
+    header(ctx, [(d["titre"][0], (1, 1, 1)), (d["titre"][1], YEL)], "MINI-GAME", (d["etiquette"], (0.95, 0.4, 0.1)))
+    fini = tl > d["search"]
+    text(ctx, d["q"].replace("?", str(d["rep"])) if fini else d["q"], W / 2, 420, 170 if len(d["q"]) < 15 else 130, (0.16, 0.12, 0.42))
+    for k, o in enumerate(d["opts"]):
+        x = W / 2 + (k - 1) * 470
+        ok = fini and o == d["rep"]
+        rrect(ctx, x - 200, 690, 400, 150, 75); ctx.set_source_rgb(*((0.2, 0.8, 0.35) if ok else (0.25, 0.22, 0.45))); ctx.fill()
+        text(ctx, f"{'ABC'[k]}   {o}", x, 765, 76, (1, 1, 1), outline=8)
+        if ok:
+            check_mark(ctx, x + 190, 700, 40)
+    if not fini:
+        timer_bar(ctx, 1 - tl / d["search"], d["search"] - tl)
+    else:
+        text(ctx, "+1 POINT IF YOU GOT IT!", W / 2, 985, 52, YEL, outline=10)
+
+
+def draw_missing(ctx, seg, tl):
+    d = seg.data
+    panel(ctx)
+    header(ctx, [(f"WHICH {d['mot']} IS ", (1, 1, 1)), ("MISSING?", YEL)], f"{d['bornes'][0]} TO {d['bornes'][1]}", ("MISSING", (0.85, 0.3, 0.6)))
+    rev = tl - d["search"]
+    for name, x, y in d["items"]:
+        put(ctx, name, PX + 40 + x * (PW - 80), PY + 20 + y * (PH - 40), 118, alpha=1 if rev < 0 else 0.18)
+    if rev < 0:
+        timer_bar(ctx, 1 - tl / d["search"], -rev)
+    else:
+        put(ctx, d["manque"], W / 2, PY + PH / 2, 360 * (0.7 + 0.3 * back(rev * 3)))
+        ring(ctx, W / 2, PY + PH / 2, 270, ease(rev * 2.5), rev, 16)
+        text(ctx, "+1 POINT IF YOU GOT IT!", W / 2, 985, 52, YEL, outline=10)
+
+
 def shadow_mut_fix():
     """Mutations d'ombre composées (miroir/rotation + ombre)."""
     orig = mutate
@@ -1074,7 +1149,7 @@ def shadow_mut_fix():
 mutate = shadow_mut_fix()
 
 DRAW = {"shell": draw_shell, "memory": draw_memory, "shadow": draw_shadow, "pair": draw_pair, "diff": draw_diff,
-        "zoom": draw_zoom, "count": draw_count}
+        "zoom": draw_zoom, "count": draw_count, "math": draw_qcm, "next": draw_qcm, "missing": draw_missing}
 
 
 def draw_frame(ctx, segs, t, total):

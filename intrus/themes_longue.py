@@ -346,6 +346,8 @@ FOOD = {
     "intro": ["hamburger", "sushi", "croissant", "pancakes"],
 }
 
+from intrus.chiffres import THEME as CHIFFRES  # noqa: E402
+
 # Ordre des éditions (graine 1 = Winter 13/12, 2 = Christmas 14/12, 3 = Animals 15/12).
 # 15/12 point stats : Christmas fait 3x les vues de Winter au même âge → éditions de Noël un jour sur deux
 # jusqu'au 25/12 (graines 4 à 13 = 16 au 25/12), puis la rotation normale.
@@ -357,22 +359,25 @@ SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
             # 22/12 : chaque reprise d'un thème démarre plus bas (Noël 1,8 k → 569 → 876 → 228 → 7 vues, Winter 796 → 357)
             # et 27 grilles sur 32 du 21/12 étaient déjà dans celle du 16/12 → d'abord les thèmes jamais sortis,
             # une seule longue de Noël, le 24/12, et jamais deux fois le même thème à moins de ~8 jours.
-            OCEAN, FRUIT, CHRISTMAS2, SPACE]
+            # 23/12 : plus jamais le même jeu deux jours de suite → chiffres et lettres un jour sur deux.
+            OCEAN, FRUIT, CHIFFRES, CHRISTMAS2]
 # Après le 25/12 : ni Noël ni Winter. 12 thèmes qui tournent : un thème ne revient que 12 jours plus tard, avec des
 # grilles jamais montrées (longue.build) et le contrôle anti-doublon (intrus/doublons.py) avant chaque publication.
-AFTER = [FARM, SPORTS, VEHICLES, FACES, GARDEN, OBJECTS, FOOD, ANIMALS, SWEETS, OCEAN, FRUIT, SPACE]
+# 23/12 : une longue sur deux est en chiffres et lettres (graines paires), donc un thème d'emojis revient tous les 24 jours.
+AFTER = [SPACE, FARM, SPORTS, VEHICLES, FACES, GARDEN, OBJECTS, FOOD, ANIMALS, SWEETS, OCEAN, FRUIT]
+
+
+def _theme(seed: int) -> dict:
+    if seed <= len(SCHEDULE):
+        return SCHEDULE[seed - 1]
+    if seed % 2 == 0:
+        return CHIFFRES
+    return AFTER[(seed - len(SCHEDULE)) // 2 % len(AFTER) - 1]
 
 
 def _edition(seed: int) -> tuple[dict, int]:
-    if seed <= len(SCHEDULE):
-        th = SCHEDULE[seed - 1]
-        return th, sum(1 for t in SCHEDULE[:seed] if t is th)
-    after = AFTER
-    k = seed - len(SCHEDULE) - 1
-    off = 0
-    th = after[(k + off) % len(after)]
-    before = sum(1 for t in SCHEDULE if t is th)
-    return th, before + sum(1 for j in range(k + 1) if after[(j + off) % len(after)] is th)
+    th = _theme(seed)
+    return th, sum(1 for s in range(1, seed + 1) if _theme(s) is th)
 
 
 def for_seed(seed: int) -> dict:
