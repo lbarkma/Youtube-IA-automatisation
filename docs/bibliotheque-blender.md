@@ -22,6 +22,8 @@ Tout ce qui est réutilisable d'une vidéo à l'autre, dans `scripts/blender/`. 
 | Salle des fêtes (`anniversaire`, `bal` ou `nouvel_an`, titre au choix) | `decor_fete.py` : `salle`, `confettis`, `ballon`, `gateau`, `compte` (compte à rebours) | `g`, `c`, `d`, `dd`, `fond_g`, `fond_d`, `table`, `chaise` |
 | Chambre d'étudiant, avec ou sans cabane de draps | `decor_chambre.py` : `chambre`, `cabane` (seule, dans n'importe quel décor), `drap` | `cabane`, `g`, `c`, `d`, `porte`, `lit` |
 | Appartement de famille en hiver (cuisine, table, buffet, porte d'entrée), fait pour le 16:9 | `decor_appart.py` : `appart(sc, fete='19 ANS')` ou `fete=None`, `lumiere` | `devant_g`, `devant_d`, `table[0..3]`, `cuisine`, `frigo`, `porte`, `bocal` |
+| Ville des robots (rue en fête, 7 façades, horloge, bornes de recharge, banderole « BON RETOUR LES HUMAINS »), 16:9 | `decor_ville_robots.py` : `ville(sc, fps, duree, heures=[(t, '8:11')])`, `portique(sc, fps, [(t, 'attente' ou 'vert' ou 'rouge')])`, `bulle(pos)`, `foule(...)` + `file_attente()`, `frigo_mot(pos)`, `fusee(...)`, `lumiere` | exemple `exemples/dernier_humain/min1` |
+| Appartement de la famille robot (celui de `decor_appart`, vue sur la ville, liste « Avant de sortir ») | `decor_ville_robots.appart_robots(sc, vue=image, heure='7:00')` | même exemple, décor B |
 
 Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `python decor_marche_noel.py sortie 50`.
 
@@ -39,6 +41,14 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - Pourcentages : `Chiffres.poser(nom, [(0, '40 %')], fois=False)`, et `roule(…, suffixe=' %')` pour le faire défiler. Le chiffre reste toujours entier à l'image.
 - `animaux_toi.js` : animaux animés. Un chien pour l'instant (assis ou dressé ; content, juge, triste, joie, lèche ; queue qui bat ; couleurs au choix). Dans la scène : `s.animaux(json, {nom: position})`.
 - `inserts_toi.js` : gros plans dessinés (bague, reçu, étiquette de prix…).
+
+### Robots et déguisement (longue « dernier humain », 23/12)
+
+- `exemples/dernier_humain/roles.py` : `robot(nom, metal, graine, forme=, dessus=, coiffe=, torse=, klaxon=, moustache=)`, `passant(i)` (figurants tous
+  différents), `hero(deguise=True)` (passoire + peinture grise + carton), et les rôles Maman, Puce, Turbine, Klaxon, Boulon, inspecteur.
+- Cartes : `dort` (plages où le perso dort debout), `coule` (plages où la peinture coule), `passoire`, `peinture`, `carton`.
+- Sprites tenus : laisse, detecteur, detecteur_x (« PANNE »), pinceau, passoire. Sons : gargouille, pouet, alarme, bip, allume, fusee.
+- `voix_robot.py` : effet robot léger sur des voix déjà faites (0 crédit), une dose par personnage.
 
 ## Fabriquer un Short à la main
 
@@ -83,3 +93,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Un perso qui court : une ligne droite par plan et la caméra qui le suit (`suit()` dans `exemples/resolutions_1/3_scene.py`), les coupes cachent les virages.
 - Script sans voix (crédits à attendre) : `voix_main.assembler_script(script, sortie, ICI)` donne un minutage estimé, assez juste pour poser tous les plans.
 - Premier changement de plan avant 1 s.
+- Foule de cartes transparentes : `transparent_max_bounces` à 48, sinon des trous noirs là où beaucoup de cartes se recouvrent.
+- Lampe de couleur près d'un perso (portique rouge) : rester faible, sinon le visage et ses traits disparaissent.
+- Une coiffe portée par un personnage important (le melon de l'inspecteur) ne se donne jamais à un figurant.
+- Geste d'un seul bras dans une paire `['repos', …]` : prendre un nom à un bras (`salut`, pas `coucou`).
