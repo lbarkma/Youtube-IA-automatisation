@@ -84,7 +84,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Deux cartes à moins de 8 cm l'une de l'autre en profondeur se traversent. Devant un meuble (frigo, mur), baisser `cartes_toi.INCLINE_MAX`.
 - Un bras trop bas est caché par la table : monter les mains au-dessus du plateau.
 - Le chiffre doit être déjà en place à la 1re image : `final_short.py` s'en occupe.
-- Pousser `.github/blender_scene.json` ou `.github/rendu3d.json` lance un rendu. Un seul rendu en attente par branche : le suivant remplace celui qui attend.
+- Pousser `.github/blender_scene.json` ou `.github/rendu3d.json` lance un rendu. Plusieurs rendus d'une même branche peuvent tourner ensemble (20 machines au total).
 - Un perso ne regarde jamais une cible presque dans l'axe de la caméra (il se retournerait sans arrêt) ni quelqu'un placé plus loin que lui
   (on ne verrait que l'arrière de sa tête) : viser un point sur le côté, devant lui.
 - Sous l'eau, la caméra reste devant la vitre (y < 0) et les chiffres passent devant avec `Chiffres(avance=.62)`.

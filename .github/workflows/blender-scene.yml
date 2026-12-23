@@ -27,7 +27,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: blender-scene-${{ github.ref_name }}   # deux scènes de deux branches peuvent se rendre en même temps
+  group: blender-scene-${{ github.run_id }}   # chaque rendu part tout de suite (GitHub limite déjà à 20 machines) ; avec "base", attendre que les images du run de base soient faites
   cancel-in-progress: false
 
 jobs:
