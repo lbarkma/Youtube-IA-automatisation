@@ -140,6 +140,15 @@ const SPR = {
   // 23/12 longue « déteste » : manche en feu (alterner feu1 / feu2 / feu3 toutes les 3 images), carafe d'eau, carafe qui se vide
   feu1: [0.34, (g) => FEU(g, 0)], feu2: [0.34, (g) => FEU(g, 1)], feu3: [0.34, (g) => FEU(g, 2)],
   carafe: [0.30, (g) => CARAFE(g, 0)], carafe_verse: [0.34, (g) => { g.translate(128, 128); g.rotate(1.15); g.scale(0.9, 0.9); g.translate(-128, -128); CARAFE(g, 1); }],
+  // pile d'assiettes sales, robe blanche devenue rose par plaques (« lavée avec tes chaussettes »), sac-poubelle noué
+  assiettes: [0.32, (g) => { for (let i = 0; i < 5; i++) { const y = 206 - i * 30; g.fillStyle = ['#ffffff', '#ffd9a0', '#ffffff', '#bfe4ff', '#ffffff'][i]; g.beginPath(); g.ellipse(128 + (i % 2 ? 6 : -4), y, 104, 24, 0, 0, 7); g.fill(); g.stroke(); }
+          g.fillStyle = '#ff8fb0'; g.beginPath(); g.ellipse(112, 82, 34, 14, 0, 0, 7); g.fill(); g.lineWidth = 11; g.strokeStyle = '#8a92a8'; g.beginPath(); g.moveTo(150, 84); g.lineTo(226, 46); g.stroke(); }],
+  robe: [0.62, (g) => { g.lineWidth = 7; g.beginPath(); g.moveTo(128, 30); g.quadraticCurveTo(128, 6, 144, 12); g.stroke(); g.fillStyle = '#ffffff'; const d = () => { g.beginPath(); g.moveTo(92, 34); g.lineTo(112, 28); g.quadraticCurveTo(128, 60, 144, 28); g.lineTo(164, 34); g.lineTo(158, 104); g.bezierCurveTo(176, 150, 206, 190, 216, 236); g.quadraticCurveTo(128, 262, 40, 236); g.bezierCurveTo(50, 190, 80, 150, 98, 104); g.closePath(); };
+          d(); g.fill(); g.save(); g.clip(); for (const [x, y, r, c] of [[80, 206, 34, '#ff9ac0'], [160, 150, 28, '#ffb6d2'], [186, 222, 32, '#8fd0ff'], [112, 74, 18, '#ff9ac0'], [120, 180, 22, '#8fd0ff']]) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, r, r * .8, .4, 0, 7); g.fill(); } g.restore();
+          d(); g.lineWidth = 8; g.stroke(); g.fillStyle = '#ffd23a'; g.fillRect(97, 98, 62, 13); g.strokeRect(97, 98, 62, 13); }],
+  poubelle: [0.58, (g) => { g.fillStyle = '#4a4f78'; g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 100, 14, 190, 50, 236); g.quadraticCurveTo(128, 258, 206, 236); g.bezierCurveTo(242, 190, 216, 100, 144, 74); g.closePath(); g.fill(); g.stroke();
+          for (const s of [-1, 1]) { g.beginPath(); g.moveTo(128, 74); g.quadraticCurveTo(128 + s * 30, 14, 128 + s * 56, 34); g.quadraticCurveTo(128 + s * 44, 62, 128, 76); g.fill(); g.stroke(); } g.fillStyle = '#e8203a'; g.beginPath(); g.roundRect(108, 66, 40, 16, 7); g.fill(); g.stroke();
+          g.strokeStyle = '#8a90c0'; g.lineWidth = 9; g.beginPath(); g.moveTo(68, 176); g.quadraticCurveTo(72, 132, 102, 108); g.stroke(); }],
   // 22/12 réveillon « combien de mensonges » : cadeau emballé, console neuve dans sa boîte, paire de skis, liasse d'économies
   cadeau: [0.34, (g) => { g.fillStyle = '#3f7ac8'; g.beginPath(); g.roundRect(30, 92, 196, 148, 10); g.fill(); g.stroke(); g.fillStyle = '#5a94e0'; g.fillRect(24, 84, 208, 36); g.strokeRect(24, 84, 208, 36);
           g.fillStyle = '#ffd23a'; g.fillRect(112, 84, 32, 156); g.strokeRect(112, 84, 32, 156);
