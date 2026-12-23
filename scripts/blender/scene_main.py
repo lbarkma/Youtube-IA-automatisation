@@ -21,12 +21,12 @@ from plans_toi import Plans
 
 
 class Scene:
-    def __init__(self, temps, tmp, flou=2.8):
+    def __init__(self, temps, tmp, flou=2.8, format=(720, 1280)):   # format=(1920, 1080) pour une longue
         self.t = temps; self.tmp = tmp; self.dec, self.out = sys.argv[-2:]; self.repo = str(Path(__file__).resolve().parents[2]); os.makedirs(tmp, exist_ok=True); F, D0, D1 = temps.F, temps.DEB, temps.FIN
         if os.environ.get('PLAN'): self.fr = [F(D0[n] + float(k or .55) * (D1[n] - D0[n])) for n, _, k in (p.partition(':') for p in os.environ['PLAN'].split(','))]
         elif os.environ.get('FR'): self.fr = [int(x) for x in os.environ['FR'].split(',')]
         else: self.fr = [F(t + .55 * (D1[n] - t)) for t, s, n in temps.PLANS if s == self.dec and n[:2] != 'i_']
-        bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; sc.render.fps = temps.FPS; sc.frame_start, sc.frame_end = 1, temps.N; sc.render.resolution_x, sc.render.resolution_y = 720, 1280
+        bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; sc.render.fps = temps.FPS; sc.frame_start, sc.frame_end = 1, temps.N; sc.render.resolution_x, sc.render.resolution_y = format
         self.C = Cartes(sc); self.P = Plans(sc, fps=temps.FPS, flou_toi=flou); self.co = self.C._ob; self.js = []
 
     def cartes(self, js, pos):

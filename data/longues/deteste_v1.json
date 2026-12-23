@@ -143,11 +143,13 @@
     },
     {
      "who": "maman",
-     "text": "MAIS T'ES MALADE ?! TA MANCHE !"
+     "text": "MAIS T'ES MALADE ?! TA MANCHE !",
+     "pause": 0.2
     },
     {
      "who": "narr",
-     "text": "Ta mère. 40. 98 !"
+     "text": "Ta mère. 40. 98 !",
+     "pause": 0.3
     },
     {
      "who": "narr",
@@ -155,7 +157,8 @@
     },
     {
      "who": "theo",
-     "text": "Refais-le ! J'avais pas cadré !"
+     "text": "Refais-le ! J'avais pas cadré !",
+     "pause": 0.3
     },
     {
      "who": "narr",
@@ -167,7 +170,8 @@
     },
     {
      "who": "narr",
-     "text": "T'as compris. Ce chiffre, c'est la haine."
+     "text": "T'as compris. Ce chiffre, c'est la haine.",
+     "pause": 0.8
     }
    ],
    "ouverture_directe": true

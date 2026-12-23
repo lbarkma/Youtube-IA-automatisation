@@ -68,6 +68,11 @@ const DEDUIT_EXPR = { choc: ['shock', 'scared', 'fear', 'panic'], fatigue: ['tir
 // Petits objets (h ≤ 0,3 m) : dessinés au-dessus de la main qui les serre ; grands : centrés sur la main (anse en haut).
 const SPRITES_JS = `
 const INK_ = '#2b2470';
+const FEU = (g, k) => { const f = (c, s, w) => { g.save(); g.translate(128, 246); g.scale(s, s); g.fillStyle = c; g.beginPath(); const d = [[-14, 18], [16, -10], [2, 24]][k];
+  g.moveTo(-84, 0); g.bezierCurveTo(-112, -70, -70, -96, -62 + d[0], -150); g.bezierCurveTo(-40, -120, -34, -108, -24, -96); g.bezierCurveTo(-22, -150, -10, -186, 10 + d[1], -232); g.bezierCurveTo(22, -170, 44, -150, 46, -104);
+  g.bezierCurveTo(56, -118, 62, -132, 66 + d[0] / 2, -160); g.bezierCurveTo(92, -100, 108, -62, 84, 0); g.closePath(); g.fill(); if (w) g.stroke(); g.restore(); }; f('#ff5a1e', 1, 1); f('#ffa21e', 0.72, 0); f('#ffe45a', 0.44, 0); };
+const CARAFE = (g, vide) => { g.fillStyle = '#e4f6ff'; g.beginPath(); g.moveTo(92, 30); g.lineTo(164, 30); g.quadraticCurveTo(160, 90, 196, 130); g.quadraticCurveTo(214, 220, 180, 242); g.lineTo(76, 242); g.quadraticCurveTo(42, 220, 60, 130); g.quadraticCurveTo(96, 90, 92, 30); g.closePath(); g.fill();
+  g.save(); g.clip(); g.fillStyle = '#4fb4ff'; if (vide) g.fillRect(150, 0, 106, 256); else g.fillRect(0, 118, 256, 140); g.restore(); g.stroke(); g.lineWidth = 13; g.beginPath(); g.moveTo(190, 120); g.quadraticCurveTo(246, 130, 200, 206); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(82, 146); g.lineTo(80, 206); g.stroke(); };
 const SPR = {
   cafe: [0.13, (g) => { g.fillStyle = '#f6efe2'; g.beginPath(); g.moveTo(70, 40); g.lineTo(186, 40); g.lineTo(168, 236); g.lineTo(88, 236); g.closePath(); g.fill(); g.stroke();
           g.fillStyle = '#b5582e'; g.fillRect(80, 110, 98, 56); g.strokeRect(80, 110, 98, 56); g.fillStyle = '#4a2a1e'; g.fillRect(60, 20, 136, 26); g.strokeRect(60, 20, 136, 26); }],
@@ -132,6 +137,9 @@ const SPR = {
   part: [0.20, (g) => { g.fillStyle = '#f4f7ff'; g.beginPath(); g.ellipse(128, 222, 108, 20, 0, 0, 7); g.fill(); g.stroke();   // part de gâteau sur une assiette
           g.fillStyle = '#e8a45a'; g.beginPath(); g.moveTo(52, 214); g.lineTo(52, 128); g.lineTo(204, 150); g.lineTo(204, 214); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ff8fb0'; g.fillRect(57, 168, 142, 14);
           g.fillStyle = '#fff6ea'; g.beginPath(); g.moveTo(46, 142); g.lineTo(46, 112); g.lineTo(210, 134); g.lineTo(210, 160); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(84, 98, 20, 0, 7); g.fill(); g.stroke(); }],
+  // 23/12 longue « déteste » : manche en feu (alterner feu1 / feu2 / feu3 toutes les 3 images), carafe d'eau, carafe qui se vide
+  feu1: [0.34, (g) => FEU(g, 0)], feu2: [0.34, (g) => FEU(g, 1)], feu3: [0.34, (g) => FEU(g, 2)],
+  carafe: [0.30, (g) => CARAFE(g, 0)], carafe_verse: [0.34, (g) => { g.translate(128, 128); g.rotate(1.15); g.scale(0.9, 0.9); g.translate(-128, -128); CARAFE(g, 1); }],
   // 22/12 réveillon « combien de mensonges » : cadeau emballé, console neuve dans sa boîte, paire de skis, liasse d'économies
   cadeau: [0.34, (g) => { g.fillStyle = '#3f7ac8'; g.beginPath(); g.roundRect(30, 92, 196, 148, 10); g.fill(); g.stroke(); g.fillStyle = '#5a94e0'; g.fillRect(24, 84, 208, 36); g.strokeRect(24, 84, 208, 36);
           g.fillStyle = '#ffd23a'; g.fillRect(112, 84, 32, 156); g.strokeRect(112, 84, 32, 156);
