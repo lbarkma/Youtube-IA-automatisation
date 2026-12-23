@@ -57,7 +57,7 @@ jobs:
   rendu:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -94,6 +94,7 @@ jobs:
           done
           cd "$GITHUB_WORKSPACE"; find out -name "f*.jpg" | wc -l; test "$(find out -name 'f*.jpg' | wc -l)" -gt 0
       - uses: actions/upload-artifact@v4
+        if: always()   # une machine trop lente garde au moins les images déjà faites
         with:
           name: images-${{ strategy.job-index }}
           path: out
