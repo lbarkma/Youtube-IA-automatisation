@@ -1180,7 +1180,8 @@ def draw_frame(ctx, segs, t, total):
         if s.kind == "level" and s.data["n"] in (3, total // 2 + 1):
             subscribe_pop(ctx, t - s.t0 - 1.0)
         if s.kind == "level" and s.data["n"] == total // 4 + 2:
-            relaunch_pop(ctx, t - s.t0 - 1.0, "COMMENT THE LEVEL YOU REACHED!", (0.25, 0.45, 0.95))
+            # 23/12 : question à laquelle on peut répondre tout de suite (0 commentaire sur Ocean, Cupcake et Snowflake)
+            relaunch_pop(ctx, t - s.t0 - 1.0, f"HOW MANY SO FAR? COMMENT YOUR SCORE OUT OF {s.data['n'] - 1}!", (0.25, 0.45, 0.95))
         if s.kind == "level" and s.data["n"] == (2 * total) // 3:
             relaunch_pop(ctx, t - s.t0 - 1.0, "STILL HERE? YOU'RE IN THE TOP 10%!")
 

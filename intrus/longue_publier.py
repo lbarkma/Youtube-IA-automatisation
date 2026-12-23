@@ -141,7 +141,7 @@ def metadata(seed: int, segs, hist: dict | None = None) -> tuple[str, str]:
             w = longue.ename(sg.data["normal"]).title()
             if w not in stars:
                 stars.append(w)
-    used = used_names(hist, seed)
+    used = used_names(hist, seed) | {longue.ename(e).title() for e in themes_longue.for_seed(seed).get("hors_titre", ())}
     glyphes = bool(themes_longue.for_seed(seed).get("glyphes"))
     if glyphes:  # « 6 or 9, B or 8 » : de vraies paires de la vidéo, les sosies d'abord
         stars = [f"{longue.ename(d['normal'])} or {longue.ename(d['odd'])}" for d in (s.data for s in segs if s.kind == "level")
