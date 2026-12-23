@@ -37,6 +37,7 @@ GRID_W, GRID_CX = 880, 500  # à gauche des boutons YouTube (like, commentaires)
 LEVELS = [(3, 4, 0, 2.5, "90%"), (5, 7, 1, 3.0, "50%"), (6, 9, 2, 3.2, "20%"),
           (7, 10, 2, 3.4, "5%"), (8, 12, 3, 3.8, "1%")]
 REVEAL, SWIPE, END = 0.8, 0.2, 1.6
+OVER = 1.5  # emojis dessinés 1,5 fois plus grands que leur case, pour rester nets
 
 
 @dataclass
@@ -53,7 +54,6 @@ class Level:
     odd_index: int
     bg: tuple
     t0: float = 0.0
-    tile: str = "white"
 
 
 @dataclass
@@ -132,8 +132,8 @@ def emoji_pool() -> list[str]:
 
 def emoji_mut(name: str, d: int, rng: random.Random):
     from intrus import longue as L
-    if d == 0:  # accroche : autre couleur franche, ou tête en bas
-        return rng.choice([("hue", rng.choice([0.33, 0.5, 0.66]))] * 3 + [("rot", 180)])
+    if d == 0:  # accroche : toujours une autre couleur franche (jamais tourné : 40-45 % « ont continué » le 22/12)
+        return ("hue", rng.choice(HOOK_HUES))
     if d == 1:
         return rng.choice([("hue", rng.choice([0.2, 0.8])), ("rot", 90), ("mirror",) if L.is_asym(name) else ("rot", -90)])
     if d == 2:
@@ -143,32 +143,32 @@ def emoji_mut(name: str, d: int, rng: random.Random):
                        ("mirror",) if L.is_asym(name) else ("rot", 20)])
 
 
-# 22/12 (Bryan : « attention aux possibles doublons ») : changer les emojis ne suffisait pas, la 1re image gardait
-# toujours la même mise en page (même titre, grille 3x4, cases blanches, barre de temps). Chaque élément ci-dessous
-# est tiré parmi ceux que les derniers Shorts n'ont PAS utilisés, puis intrus/anti_doublon.py vérifie le résultat.
-PLANS = [  # grilles des 5 niveaux (colonnes, lignes)
+# 23/12, chiffres Studio (« ont continué ») : 1re image d'origine (titre blanc à contour noir, grille 3x4, cases
+# blanches, barre de temps, intrus d'une AUTRE COULEUR) = 70-77 % ; #48, mise en page d'origine en emojis = 64 % ;
+# #49 et #50, mise en page tirée au sort et intrus seulement retourné = 44,5 % et 39,9 %, les pires de la chaîne.
+# → la mise en page de la 1re image ne change PLUS. Contre les doublons (Bryan, 22/12), ce qui change à chaque Short :
+# les 5 emojis, les couleurs, le sous-titre, les grilles des niveaux 2 à 5, la fin, la musique, le titre et la
+# description. intrus/anti_doublon.py vérifie le résultat.
+PLANS = [  # grilles des 5 niveaux (colonnes, lignes) : la 1re est toujours 3x4
     [(3, 4), (5, 7), (6, 9), (7, 10), (8, 12)],
-    [(4, 5), (5, 6), (6, 8), (8, 10), (9, 12)],
-    [(2, 3), (4, 6), (6, 7), (7, 9), (8, 11)],
-    [(3, 3), (4, 5), (5, 8), (7, 9), (9, 11)],
-    [(4, 4), (5, 5), (7, 8), (8, 9), (9, 12)],
+    [(3, 4), (5, 6), (6, 8), (8, 10), (9, 12)],
+    [(3, 4), (4, 6), (6, 7), (7, 9), (8, 11)],
+    [(3, 4), (4, 5), (5, 8), (7, 9), (9, 11)],
+    [(3, 4), (5, 5), (7, 8), (8, 9), (9, 12)],
 ]
-HEADS = ["FIND THE ODD ONE", "SPOT THE ODD ONE", "WHICH ONE IS ODD?", "ONE IS DIFFERENT", "FIND THE ODD EMOJI",
-         "SPOT THE IMPOSTOR"]
+HOOK_DIFF = 30.0  # niveau 1 : écart de couleur minimum entre l'intrus et les autres (~120 emojis y arrivent)
+HOOK_HUES = (0.33, 0.5, 0.66)
 SUBS = ["ONLY 1% FIND ALL 5", "CAN YOU BEAT LEVEL 5?", "LEVEL 5 IS IMPOSSIBLE", "99% FAIL LEVEL 5",
         "HOW FAR CAN YOU GO?", "TEST YOUR EYES"]
-TILES = ["white", "round", "border", "soft", "panel"]
-TIMERS = ["bar", "ring", "blocks"]
-BANDS = ["outline", "band", "pill"]
 ENDS = [("COMMENT", "YOUR LEVEL"), ("WHICH LEVEL", "STOPPED YOU?"), ("HOW FAR", "DID YOU GET?"), ("LEVEL 5?", "TELL ME BELOW")]
-PATTERNS = ["dots", "stripes", "checks", "rings", "plain_glow"]
+PATTERNS = ["dots", "rings", "plain_glow"]
 PROGS = [[0, 3, 4, 2], [0, 2, 3, 4], [0, 4, 3, 1], [0, 1, 3, 2], [0, 3, 1, 4]]
 TEMPOS = [100, 110, 118, 126]
 BASES = [220.0, 246.94, 261.63, 293.66, 329.63]
 PATTS = [[0, 2, 4, 2, 5, 4, 2, 4], [0, 4, 2, 5, 4, 7, 5, 2], [0, 1, 2, 4, 5, 4, 2, 1]]
-LOOK = {"plan": len(PLANS), "head": len(HEADS), "sub": len(SUBS), "tile": len(TILES), "timer": len(TIMERS),
-        "band": len(BANDS), "end": len(ENDS), "style": len(PATTERNS), "prog": len(PROGS), "tempo": len(TEMPOS),
-        "base": len(BASES), "patt": len(PATTS), "hue": 8}
+LOOK = {"plan": len(PLANS), "sub": len(SUBS), "end": len(ENDS), "style": len(PATTERNS), "prog": len(PROGS), "tempo": len(TEMPOS),
+        "base": len(BASES), "patt": len(PATTS), "hue": 10}
+FIRST_LAST = 50   # un emoji n'ouvre pas deux fois un Short en 50 Shorts (25 jours)
 AVOID_LAST = 30   # un emoji ne revient pas avant 30 Shorts (150 emojis sur 200)
 LOOKALIKE = 28.5  # en dessous, deux emojis se ressemblent trop (sapins, bonshommes de neige, smileys jaunes, pommes)
 
@@ -189,16 +189,27 @@ def emoji_gap(a: str, b: str) -> float:
     return L.img_diff(a, None, b, None)
 
 
+@lru_cache(maxsize=None)
+def hook_gap(name: str) -> float:
+    """Écart de couleur entre l'emoji et sa meilleure recoloration : au niveau 1, l'intrus doit sauter aux yeux."""
+    from intrus import longue as L
+    return max(L.img_diff(name, None, name, ("hue", h)) for h in HOOK_HUES)
+
+
 def choose_emojis(rng: random.Random, past: list[dict]) -> list[str]:
     from intrus import longue as L
     seen = {o for e in past[-AVOID_LAST:] for o in e.get("objects", [])}
-    firsts = {e["objects"][0] for e in past[-120:] if e.get("objects")}  # 1re grille = 1re image : pas de reprise
+    firsts = {e["objects"][0] for e in past[-FIRST_LAST:] if e.get("objects")}  # 1re grille = 1re image : pas de reprise
     near = [o for e in past[-6:] for o in e.get("objects", []) if (L.EMO_DIR / f"{o}.png").exists()]
     pool = [e for e in emoji_pool() if e not in seen]
     rng.shuffle(pool)
-    out: list[str] = []
-    for e in sorted(pool, key=lambda e: e in firsts):  # tri stable : les emojis jamais ouverts passent d'abord
-        if all(emoji_gap(*sorted((e, o))) >= LOOKALIKE for o in out + near):
+    first = next((e for e in pool if e not in firsts and hook_gap(e) >= HOOK_DIFF
+                  and all(emoji_gap(*sorted((e, o))) >= LOOKALIKE for o in near)), None)
+    if not first:
+        raise RuntimeError("plus assez d'emojis très colorés pour le niveau 1 : en ajouter dans intrus/emojis")
+    out = [first]
+    for e in pool:
+        if e != first and all(emoji_gap(*sorted((e, o))) >= LOOKALIKE for o in out + near):
             out.append(e)
         if len(out) == len(LEVELS):
             break
@@ -217,8 +228,8 @@ def build_emoji(number: int, seed: int, past: list[dict] | None = None) -> Episo
     ep = Episode(number, seed, theme="emoji", style=look["style"], look=look)
     t = 0.0
     for i, ((_, _, d, secs, lab), (c, r), name) in enumerate(zip(LEVELS, PLANS[look["plan"]], names)):
-        # niveau 1 = accroche : l'intrus doit sauter aux yeux (un ballon retourné ne se voyait pas)
-        need, best, mut = 24 if d == 0 else L.MIN_DIFF[EMO_DIFF[d]], -1.0, None
+        # niveau 1 = accroche : l'intrus doit sauter aux yeux
+        need, best, mut = HOOK_DIFF if d == 0 else L.MIN_DIFF[EMO_DIFF[d]], -1.0, None
         for _ in range(40):
             m = emoji_mut(name, d, rng)
             diff = L.img_diff(name, None, name, m)
@@ -229,34 +240,44 @@ def build_emoji(number: int, seed: int, past: list[dict] | None = None) -> Episo
         bg = hsv((hue0 + i * step) % 1, 0.5, 0.93)
         how = {"hue": "other colour", "rot": "rotated", "mirror": "mirrored", "scale": "smaller"}[mut[0]]
         lv = Level(name, c, r, d, secs, lab, {"emo": name, "mut": None}, {"emo": name, "mut": mut}, how,
-                   rng.randrange(c * r), bg, t, TILES[look["tile"]])
+                   rng.randrange(c * r), bg, t)
         ep.levels.append(lv)
         t += secs + REVEAL + SWIPE
     ep.total = t + END
     return ep
 
 
-def draw_tile(ctx, lv: Level, cs: float, zoom: bool = False):
-    """Case derrière l'objet, centrée en (0, 0)."""
-    if lv.tile == "panel" and not zoom:  # un seul grand panneau, dessiné sous toute la grille
-        return
-    if lv.tile == "round":
-        ctx.new_path(); ctx.arc(0, 0, cs * 0.48, 0, 2 * math.pi)
-    else:
-        rrect(ctx, -cs * 0.46, -cs * 0.46, cs * 0.92, cs * 0.92, cs * (0.05 if lv.tile == "border" else 0.14))
-    if lv.tile == "soft":
-        ctx.set_source_rgb(*[0.8 + 0.2 * v for v in lv.bg]); ctx.fill()
-    elif lv.tile == "border":
-        ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve()
-        ctx.set_source_rgb(*[v * 0.45 for v in lv.bg]); ctx.set_line_width(max(3, cs * 0.045)); ctx.stroke()
-    else:
-        ctx.set_source_rgb(1, 1, 1); ctx.fill()
+@lru_cache(maxsize=256)
+def sticker(name: str, mut, size: int):
+    """Emoji avec un contour foncé épais, comme les objets dessinés des meilleurs Shorts (#4, #7, #9, #11)."""
+    from PIL import Image, ImageFilter
+    from intrus import longue as L
+    k = 2  # dessiné deux fois plus grand puis réduit : contour lisse
+    n = size * k
+    w = max(2, round(n * 0.028))
+    img = L.mutate(L.pil(name), mut).resize((n - 4 * w, n - 4 * w), Image.LANCZOS)
+    full = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    full.paste(img, (2 * w, 2 * w))
+    solid = full.getchannel("A").point(lambda v: 255 if v > 110 else 0)
+    edge = solid.filter(ImageFilter.GaussianBlur(w / 1.4)).point(lambda v: min(255, max(0, (v - 12) * 9)))
+    out = Image.new("RGBA", (n, n), (28, 22, 42, 0))
+    out.putalpha(edge)
+    out.alpha_composite(full)
+    return L.surf_of(out.resize((size, size), Image.LANCZOS))
+
+
+def draw_tile(ctx, lv: Level, cs: float):
+    """Case blanche derrière l'objet, centrée en (0, 0)."""
+    rrect(ctx, -cs * 0.46, -cs * 0.46, cs * 0.92, cs * 0.92, cs * 0.14)
+    ctx.set_source_rgb(1, 1, 1); ctx.fill()
 
 
 def draw_obj(ctx, lv: Level, size: float, params: dict):
     if "emo" in params:
-        from intrus import longue as L
-        L.put(ctx, params["emo"], 0, 0, size * (0.86 if lv.tile == "round" else 1.05), params["mut"])
+        n = max(8, round(size * 1.1 * OVER))
+        ctx.save(); ctx.scale(1 / OVER, 1 / OVER)
+        ctx.set_source_surface(sticker(params["emo"], params["mut"], n), -n / 2, -n / 2); ctx.paint()
+        ctx.restore()
     else:
         TOUS[lv.obj][1](ctx, size, params)
 
@@ -292,9 +313,6 @@ def draw_level(ctx, lv: Level, t_local: float, xoff: float = 0.0, cascade: bool 
     """t_local = temps depuis le début du niveau."""
     cs, x0, y0 = cell_geom(lv)
     reveal = t_local - lv.secs
-    if lv.tile == "panel":
-        rrect(ctx, x0 - 14 + xoff, y0 - 14, cs * lv.cols + 28, cs * lv.rows + 28, 40)
-        ctx.set_source_rgb(1, 1, 1); ctx.fill()
     k = 0
     ox = oy = 0
     for r in range(lv.rows):
@@ -321,7 +339,7 @@ def draw_level(ctx, lv: Level, t_local: float, xoff: float = 0.0, cascade: bool 
         zy = min(max(oy, GRID_TOP + zc), GRID_BOT - zc)
         m = ease(reveal * 6)
         ctx.save(); ctx.translate(ox + (zx - ox) * m, oy + (zy - oy) * m); ctx.scale(z, z)
-        draw_tile(ctx, lv, cs, zoom=True)
+        draw_tile(ctx, lv, cs)
         draw_obj(ctx, lv, cs * 0.8, lv.odd)
         ctx.new_path()
         ctx.arc(0, 0, cs * 0.62, -math.pi / 2, -math.pi / 2 + 2 * math.pi * ease(reveal * 5))
@@ -341,35 +359,19 @@ def fit(ctx, s, size, wmax=900):
 
 
 def header(ctx, ep: Episode, i: int, lv: Level, t: float):
-    head, sub, band = "FIND THE ODD ONE", "ONLY 1% FIND ALL 5", "outline"
-    if ep.theme == "noel":
-        sub = "CHRISTMAS EDITION"
-    if ep.look:
-        head, sub, band = HEADS[ep.look["head"]], SUBS[ep.look["sub"]], BANDS[ep.look["band"]]
-    dark, lvl = tuple(v * 0.3 for v in lv.bg), f"LEVEL {i + 1} · {lv.label} PASS"
-    if band == "band":  # bandeau blanc sur toute la largeur, texte foncé
-        ctx.rectangle(0, 0, W, 205); ctx.set_source_rgb(1, 1, 1); ctx.fill()
-        text(ctx, head, W / 2, 118, fit(ctx, head, 88), dark)
-        text(ctx, sub, W / 2, 180, 46, (0.9, 0.2, 0.3))
-        text(ctx, lvl, W / 2, 268, 60, LEVEL_COLS[i], outline=12)
-    elif band == "pill":  # sous-titre en haut, niveau dans une pastille
-        text(ctx, sub, W / 2, 84, 50, (1, 1, 1), outline=10)
-        text(ctx, head, W / 2, 178, fit(ctx, head, 88), (1, 0.88, 0.2), outline=16)
-        rrect(ctx, W / 2 - 330, 204, 660, 74, 37); ctx.set_source_rgb(*dark); ctx.fill()
-        text(ctx, lvl, W / 2, 260, 52, LEVEL_COLS[i])
-    else:
-        text(ctx, head, W / 2, 118, fit(ctx, head, 88), (1, 1, 1), outline=16)
-        text(ctx, sub, W / 2, 186, 50, (1, 0.88, 0.2), outline=10)
-        text(ctx, lvl, W / 2, 262, 60, LEVEL_COLS[i], outline=12)
+    sub = "CHRISTMAS EDITION" if ep.theme == "noel" else SUBS[ep.look.get("sub", 0)]
+    text(ctx, "FIND THE ODD ONE", W / 2, 118, 88, (1, 1, 1), outline=16)
+    text(ctx, sub, W / 2, 186, 50, (1, 0.88, 0.2), outline=10)
+    text(ctx, f"LEVEL {i + 1} · {lv.label} PASS", W / 2, 262, 60, LEVEL_COLS[i], outline=12)
     n = len(ep.levels)
     for k in range(n):  # points de progression
         x = W / 2 + (k - (n - 1) / 2) * 34
         ctx.new_sub_path(); ctx.arc(x, 296, 9, 0, 2 * math.pi)
         ctx.set_source_rgba(*(LEVEL_COLS[k] if k <= i else (1, 1, 1)), 1 if k <= i else 0.45); ctx.fill()
-    text(ctx, f"#{ep.number}", W - 70, 40 if ep.look else 60, 30, (1, 1, 1), outline=6, alpha=0.85)
+    text(ctx, f"#{ep.number}", W - 70, 40, 30, (1, 1, 1), outline=6, alpha=0.85)
 
 
-def footer(ctx, lv: Level, t_local: float, kind: str = "bar"):
+def footer(ctx, lv: Level, t_local: float):
     if t_local < lv.secs:
         left = lv.secs - t_local
         frac = left / lv.secs
@@ -377,22 +379,9 @@ def footer(ctx, lv: Level, t_local: float, kind: str = "bar"):
         col = (0.35, 0.95, 0.45) if frac > 0.5 else (1, 0.8, 0.2) if frac > 0.25 else (1, 0.25, 0.3)
         n = math.ceil(left)
         pulse = 1 + 0.2 * max(0, 1 - (n - left) * 5)
-        if kind == "ring":  # chrono rond
-            ctx.new_path(); ctx.arc(GRID_CX, 1512, 84, 0, 2 * math.pi)
-            ctx.set_source_rgba(0, 0, 0, 0.3); ctx.fill()
-            ctx.arc(GRID_CX, 1512, 84, -math.pi / 2, -math.pi / 2 + 2 * math.pi * frac)
-            ctx.set_source_rgb(*col); ctx.set_line_width(20); ctx.stroke()
-            text(ctx, str(n), GRID_CX, 1544, 90 * pulse, (1, 1, 1), outline=12)
-            return
-        if kind == "blocks":  # 10 blocs qui s'éteignent
-            for k in range(10):
-                rrect(ctx, bx + k * 77, by, 65, bh, 10)
-                ctx.set_source_rgb(*col) if k < math.ceil(frac * 10) else ctx.set_source_rgba(0, 0, 0, 0.25)
-                ctx.fill()
-        else:
-            rrect(ctx, bx, by, bw, bh, 20); ctx.set_source_rgba(0, 0, 0, 0.25); ctx.fill()
-            if bw * frac > 40:
-                rrect(ctx, bx, by, bw * frac, bh, 20); ctx.set_source_rgb(*col); ctx.fill()
+        rrect(ctx, bx, by, bw, bh, 20); ctx.set_source_rgba(0, 0, 0, 0.25); ctx.fill()
+        if bw * frac > 40:
+            rrect(ctx, bx, by, bw * frac, bh, 20); ctx.set_source_rgb(*col); ctx.fill()
         text(ctx, str(n), GRID_CX, 1545, 90 * pulse, col, outline=12)
     else:
         s = ease((t_local - lv.secs) * 6)
@@ -407,17 +396,6 @@ def background(ctx, rgb, style: int = 0):
         for yy in range(0, H, 90):
             for xx in range((yy // 90 % 2) * 45, W, 90):
                 ctx.arc(xx, yy, 6, 0, 2 * math.pi); ctx.new_sub_path()
-        ctx.fill()
-    elif kind == "stripes":
-        ctx.set_source_rgba(1, 1, 1, 0.12)
-        for k in range(-H, W, 120):
-            ctx.move_to(k, 0); ctx.line_to(k + 60, 0); ctx.line_to(k + 60 + H, H); ctx.line_to(k + H, H); ctx.close_path()
-        ctx.fill()
-    elif kind == "checks":
-        ctx.set_source_rgba(1, 1, 1, 0.10)
-        for yy in range(0, H, 120):
-            for xx in range((yy // 120 % 2) * 120, W, 240):
-                ctx.rectangle(xx, yy, 120, 120)
         ctx.fill()
     elif kind == "rings":
         ctx.set_source_rgba(1, 1, 1, 0.14); ctx.set_line_width(14)
@@ -441,7 +419,7 @@ def first_frame(ep: Episode):
     background(ctx, lv.bg, ep.style)
     draw_level(ctx, lv, 0.0)
     header(ctx, ep, 0, lv, 0.0)
-    footer(ctx, lv, 0.0, TIMERS[ep.look.get("timer", 0)])
+    footer(ctx, lv, 0.0)
     return Image.frombuffer("RGB", (W, H), bytes(surf.get_data()), "raw", "BGRX", 0, 1)
 
 
@@ -476,7 +454,7 @@ def render(ep: Episode, out: Path):
             draw_level(ctx, lv, tl)
             header(ctx, ep, i, lv, t)
             if t < end_t:
-                footer(ctx, lv, tl, TIMERS[ep.look.get("timer", 0)])
+                footer(ctx, lv, tl)
         if t >= end_t:
             # fin : on revient sur la grille du niveau 1 (boucle sans coupure) avec l'appel à commenter
             e = t - end_t
