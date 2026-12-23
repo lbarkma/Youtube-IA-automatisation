@@ -1,0 +1,94 @@
+{
+ "dossier": "assets/roblox/abs_26_rang",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, tout le monde a un rang sur le front. Et ma mère est dernière. Derrière un pigeon."
+  ],
+  [
+   "02",
+   "NARR",
+   "Le maire est numéro un. Il passe devant tout le monde. Même aux toilettes."
+  ],
+  [
+   "03",
+   "NARR",
+   "Kévin est numéro quarante. Il l'a écrit sur son sac, sur ses chaussettes, et sur son chien."
+  ],
+  [
+   "04",
+   "NARR",
+   "Le pigeon de la place : huit mille onze. Ma mère : huit mille douze."
+  ],
+  [
+   "05",
+   "NARR",
+   "[sad] Moi, c'est Nino. Et à l'école, on me demande si c'est de famille."
+  ],
+  [
+   "06",
+   "NARR",
+   "[determined] Alors j'ai suivi ma mère toute une journée, pour voir ce qu'elle faisait de mal."
+  ],
+  [
+   "07",
+   "NARR",
+   "Indice un : à la boulangerie, elle laisse passer une dame pressée. Ding. La dame gagne une place."
+  ],
+  [
+   "08",
+   "NARR",
+   "Indice deux : dans le bus, elle donne son siège. Ding. Le monsieur gagne une place."
+  ],
+  [
+   "09",
+   "NARR",
+   "[curious] Indice trois : le soir, il reste une seule part de gâteau. Elle dit qu'elle n'a plus faim. Et là… c'est mon front qui a fait ding."
+  ],
+  [
+   "10",
+   "NARR",
+   "[gasps] J'ai couru à la mairie. J'ai ouvert le grand livre. Le rang, ce n'est pas ce que tu vaux. C'est combien de gens t'ont laissé passer devant eux."
+  ],
+  [
+   "11",
+   "NARR",
+   "[softly] Ma mère n'était pas dernière. Elle avait fait passer toute la ville."
+  ],
+  [
+   "12",
+   "NARR",
+   "[softly] Le lendemain, j'ai coupé le gâteau. La dernière part, je l'ai mise devant elle."
+  ],
+  [
+   "13",
+   "MAMAN",
+   "[softly] Et toi, mon cœur ?"
+  ],
+  [
+   "14",
+   "NARR",
+   "[warmly] Moi ? J'ai plus faim. Ding. Je suis tombé derrière le pigeon. Juste à côté d'elle."
+  ],
+  [
+   "15",
+   "NARR",
+   "[excited] Depuis que tout le monde le sait, toute la ville veut être dernière. À la boulangerie, ça fait trois jours que personne n'avance."
+  ],
+  [
+   "16",
+   "NARR",
+   "[curious] Et toi, qui t'a toujours laissé passer devant ?"
+  ]
+ ]
+}

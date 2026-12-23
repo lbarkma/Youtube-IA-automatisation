@@ -1,0 +1,89 @@
+{
+ "dossier": "assets/roblox/abs_25_peurs",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, tu peux prendre la peur de quelqu'un. Pour toujours. Et mon père a peur des aspirateurs."
+  ],
+  [
+   "02",
+   "NARR",
+   "Le boulanger a pris la peur des pigeons de sa femme. Il livre le pain avec un casque."
+  ],
+  [
+   "03",
+   "NARR",
+   "Kévin a donné sa peur des contrôles. Depuis, il a zéro partout. Mais il est très détendu."
+  ],
+  [
+   "04",
+   "NARR",
+   "Moi, c'est Nino. Et mon père a peur de tout. Du noir. Des clowns. Des ascenseurs. Alors qu'il est gardien de nuit. Dans une tour. En face d'un cirque."
+  ],
+  [
+   "05",
+   "NARR",
+   "[sad] À l'école, on l'appelle papa poule mouillée. Et moi, j'avais un peu honte."
+  ],
+  [
+   "06",
+   "NARR",
+   "[curious] Puis un soir, je me suis demandé : et moi, j'ai peur de quoi ? De rien. Depuis toujours. C'est bizarre, non ?"
+  ],
+  [
+   "07",
+   "NARR",
+   "Indice un : une photo de moi à trois ans. Je hurle devant l'aspirateur."
+  ],
+  [
+   "08",
+   "NARR",
+   "Indice deux : moi à cinq ans. Je hurle devant un clown."
+  ],
+  [
+   "09",
+   "NARR",
+   "[nervous] J'ai couru à la mairie. J'ai ouvert le registre des peurs."
+  ],
+  [
+   "10",
+   "NARR",
+   "[whispers] Peur du noir. Donnée par : Nino. Prise par : son père. Peur des clowns. Prise par : son père. Il y en avait vingt-six."
+  ],
+  [
+   "11",
+   "PAPA",
+   "[softly] Toi, tu dormais bien. C'est tout ce que je voulais."
+  ],
+  [
+   "12",
+   "NARR",
+   "[softly] Et tout en bas, il y avait la sienne. La seule que personne n'a le droit de prendre : peur de perdre Nino."
+  ],
+  [
+   "13",
+   "NARR",
+   "[warmly] Alors j'ai repris le noir. Et ce soir-là, on a dormi avec la veilleuse. Tous les deux."
+  ],
+  [
+   "14",
+   "NARR",
+   "[excited] Par contre, l'aspirateur, je lui ai laissé. C'était mon tour de faire le ménage."
+  ],
+  [
+   "15",
+   "NARR",
+   "[curious] Et toi, tu donnerais quelle peur ? Et à qui ?"
+  ]
+ ]
+}
