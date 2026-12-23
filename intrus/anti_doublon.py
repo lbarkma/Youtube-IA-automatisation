@@ -15,13 +15,16 @@ from pathlib import Path
 
 SIG_W, SIG_H = 12, 21
 MIN_SIG_DIFF = 20.0   # écart moyen (0-255) entre deux 1res images réduites ; en dessous = même image au coup d'œil
-IMAGE_LAST = 30       # 1re image comparée aux 30 derniers Shorts
+IMAGE_LAST = 6        # 1re image comparée aux 6 derniers Shorts (3 jours) : l'emoji, lui, ne revient pas avant 50
+MUSIC_LAST = 30       # même musique interdite sur 30 Shorts
 OBJ_LAST = 30         # aucun emoji commun avec les 30 derniers Shorts
-FIRST_LAST = 120      # même emoji sur la 1re grille interdit pendant 120 Shorts (~2 mois)
+FIRST_LAST = 50       # même emoji sur la 1re grille interdit pendant 50 Shorts (~25 jours)
 HOOK_LAST = 8         # même accroche de titre interdite sur 8 Shorts
 DESC_LAST = 4         # même modèle de description interdit sur 4 Shorts
-LOOK_KEYS = ("plan", "head", "sub", "tile", "timer", "band", "end", "style")
-MAX_SAME_LOOK = 3     # au plus 3 éléments de présentation sur 8 en commun avec chacun des 5 derniers Shorts
+# 23/12 : la mise en page de la 1re image est fixe (la changer a fait tomber « ont continué » de 64 % à 40-45 %) ;
+# la variété vient des emojis, des couleurs et des éléments ci-dessous.
+LOOK_KEYS = ("plan", "sub", "end", "style", "hue")
+MAX_SAME_LOOK = 2     # au plus 2 de ces 5 éléments en commun avec chacun des 5 derniers Shorts
 MUSIC_KEYS = ("prog", "tempo", "base", "patt")
 
 
@@ -78,12 +81,13 @@ def problems(new: dict, past: list[dict]) -> list[str]:
             out.append(f"même description que #{e['ep']}")
     for e in past[-5:]:
         if e.get("look"):
-            same = [k for k in LOOK_KEYS if e["look"].get(k) == new["look"][k]]
+            same = [k for k in LOOK_KEYS if e["look"].get(k) == new["look"].get(k)]
             if len(same) > MAX_SAME_LOOK:
                 out.append(f"présentation trop proche de #{e['ep']} ({', '.join(same)})")
-    for e in past[-IMAGE_LAST:]:
-        if e.get("look") and all(e["look"].get(k) == new["look"][k] for k in MUSIC_KEYS):
+    for e in past[-MUSIC_LAST:]:
+        if e.get("look") and all(e["look"].get(k) == new["look"].get(k) for k in MUSIC_KEYS):
             out.append(f"même musique que #{e['ep']}")
+    for e in past[-IMAGE_LAST:]:
         if e.get("sig") and new.get("sig"):
             d = sig_diff(e["sig"], new["sig"])
             if d < MIN_SIG_DIFF:
