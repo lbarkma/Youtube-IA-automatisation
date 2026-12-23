@@ -133,16 +133,21 @@ plus souples », puis « tu fais tout à la main comme tu as fait pour Jardin po
 
 ## Relecture des scripts (23/12)
 
-Contrôle à passer avant de payer les voix. Il croise nos mesures Studio et les conseils des skills « Social Media Skills »
+Contrôle à passer avant de payer les voix. Il croise nos mesures (Studio, TikTok) et les conseils des skills « Social Media Skills »
 (hook-writer, youtube-shorts, short-form-video-script). En cas de désaccord, nos mesures et les règles de Bryan passent avant.
 
-1. **La voix ouvre sur la question « Et si tu… ? », pas sur une réplique.** Nos Shorts ouverts sur une réplique ont gardé 62 à 69 %
-   des gens, ceux ouverts sur la question le plus souvent 72 à 79 %. L'image choc (le chiffre sur quelqu'un qui réagit) est là en même temps.
-   Exception à l'essai : le 24/12 ouvre sur une réplique avec le chiffre déjà visible. À comparer avec le 23, le 25 et le 26.
-2. **La dernière image ramène à la première** (même cadre ou même geste), pour que la vidéo reboucle sans coupure.
-3. **Sans le son, on comprend tout** : chaque idée a son chiffre, son mot ou son objet à l'écran (champ `show` de chaque réplique).
-4. **Pas de trou de logique dans le dilemme** : si quelqu'un pourrait régler le problème sans choisir, une réplique dit pourquoi il ne le fait pas.
-5. **Pas de rafale du même principe** : varier avec autre chose qu'un chiffre au-dessus des têtes, même quand la formule marche.
+1. **La voix ouvre sur la question « Et si tu… ? », dès 0 s**, sur l'image choc : le chiffre le plus inquiétant, au-dessus de quelqu'un
+   qui réagit. La réplique drôle vient juste après. Nos Shorts ouverts sur une réplique ont gardé 62 à 69 % des gens, ceux ouverts
+   sur la question le plus souvent 72 à 79 %. « MENSONGES » ouvrait sur une réplique : 102 vues TikTok en 6 h 40, contre plusieurs milliers
+   pour « FOIS » (piste, pas une preuve : les Shorts des 25 au 28/12 ouvrent encore sur une réplique, à comparer).
+2. **1er changement de plan avant 0,8 s**, 3 plans dans les 3 premières secondes. Jamais de bouche qui bouge pendant la question.
+3. **Une relance vers le milieu** : une phrase qui annonce un secret sans le donner (« Une seule personne cache le sien »), payée plus loin.
+4. **La dernière image ramène à la première** (même cadre ou même geste), pour que la vidéo reboucle sans coupure. Le vote A ou B reste.
+5. **Sans le son, on comprend tout** : chaque idée a son chiffre, son mot ou son objet à l'écran (champ `show` de chaque réplique).
+6. **Pas de trou de logique dans le dilemme** : si quelqu'un pourrait régler le problème sans choisir, une réplique dit pourquoi il ne le fait pas.
+7. **Pas plus de 2 Shorts de suite avec un chiffre ou un nom au-dessus des têtes** : intercaler une autre idée.
+
+Un Short déjà rendu se corrige sans rendu ni voix : `scripts/blender/exemples/mensonges_1/6_debut_rapide.py` remonte les 6 premières secondes.
 
 ## Décors des Shorts Blender (21/12)
 

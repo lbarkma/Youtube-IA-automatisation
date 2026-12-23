@@ -17,16 +17,17 @@ if s.dec == 'A':
     pl = FAC.amphi(s.sc, 'LE DROIT', ('Être sérieux', 'Être adulte'), camembert='100 % adulte'); FAC.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; r0 = pl['rangs'][0]; y0, z0 = r0[0][1:]; HX = -.42; PR = (.55, 4.35, .16); FA = 1.36; px, py = PR[:2]
     s.cartes(JS, {'prof': PR, 'hero': (HX, y0, z0), 'e1': (.55, y0, z0), 'e2': (-1.40, y0, z0)})
     S('a0', (px + .12, py - 1.85, 1.60), (px + .10, py - 1.70, 1.60), (px, py, 1.80), lens=27, focus=co('prof'))
-    S('a1', (px - .25, py - 2.7, 1.6), (px - .22, py - 2.5, 1.6), (px - .1, py, 1.80), lens=25, fstop=5.6)
     S('h1', (HX + .4, y0 + 3.4, 1.85), (HX + .4, y0 + 3.15, 1.83), (HX, y0, z0 + FA + .12), lens=23, fstop=8)
     S('h2', (.75, y0 + 2.0, 1.55), (.72, y0 + 1.85, 1.55), (.55, y0, z0 + FA + .18), lens=28, focus=co('e1'))
     S('h3', (HX - .2, y0 + 1.7, 1.52), (HX - .18, y0 + 1.58, 1.52), (HX, y0, z0 + FA + .06), lens=29, focus=co('hero'))
+    S('a1', (px - .25, py - 2.7, 1.6), (px - .22, py - 2.5, 1.6), (px - .1, py, 1.80), lens=25, fstop=5.6)
+    S('a2', (px + .18, py - 1.75, 1.6), (px + .15, py - 1.6, 1.6), (px, py, 1.80), lens=27, focus=co('prof'))
     S('d1', (px - .1, py - 2.35, 1.55), (px - .08, py - 2.2, 1.55), (px, py, 1.84), lens=25, focus=co('prof'))
     S('d2', (px + .2, py - 1.8, 1.6), (px + .18, py - 1.68, 1.6), (px, py, 1.82), lens=27, focus=co('prof'))
     S('d3', (px - .22, py - 1.9, 1.58), (px - .20, py - 1.78, 1.58), (px, py, 1.74), lens=27, focus=co('prof'))
     S('d4', (px + .1, py - 1.6, 1.6), (px + .08, py - 1.48, 1.6), (px, py, 1.82), lens=27, focus=co('prof'))
-    s.C.installer(); X = CH(); X.poser('prof', [(0, '6')], **ANS); X.poser('e1', [(T[1], '9')], **ANS); X.poser('e2', [(T[1], '61')], **ANS)
-    VISE = {'prof': [[0, (.9, 1.5, 1.6)], [R['a1'], (-.4, 1.0, 1.4)], [T[2], (1.1, 2.0, 1.5)], [T[3], (.2, 2.2, 1.1)]], 'hero': [[0, 'prof'], [T[1], 'e1'], [R['h3'], (HX + .7, y0 + 1.3, 1.3)]], 'e1': [[0, (.9, y0 + 1.5, 1.4)]], 'e2': [[0, 'hero']]}
+    s.C.installer(); X = CH(); X.poser('prof', [(0, '6')], **ANS); X.poser('e1', [(R['h1'], '9')], **ANS); X.poser('e2', [(R['h1'], '61')], **ANS)
+    VISE = {'prof': [[0, (.9, 1.5, 1.6)], [T[1], (-.4, 1.0, 1.4)], [T[2], (1.1, 2.0, 1.5)], [T[3], (.2, 2.2, 1.1)]], 'hero': [[0, 'e1'], [R['h3'], (HX + .7, y0 + 1.3, 1.3)]], 'e1': [[0, (.9, y0 + 1.5, 1.4)]], 'e2': [[0, 'hero']]}
 
 if s.dec == 'K':
     import decor_chambre as DC

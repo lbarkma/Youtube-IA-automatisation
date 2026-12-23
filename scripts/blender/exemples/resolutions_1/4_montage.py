@@ -1,7 +1,7 @@
 # Écrit montage.json à partir de temps.py. À relancer si minutage.json change.
 import json
 from temps import D, FIN, ICI, PLANS
-SECOUSSE = {'a0': [0, .3, 14], 'a1': [0, .25, 12], 'h3': [.05, .35, 14], 'd3': [0, .3, 10], 'e5': [0, .3, 14], 'f6': [0, .3, 14]}
+SECOUSSE = {'a1': [0, .3, 14], 'h3': [.05, .35, 14], 'd3': [0, .3, 10], 'e5': [0, .3, 14], 'f6': [0, .3, 14]}
 plans = []
 for t, s, n in PLANS:
     p = {'src': 'rendus/' + s, 'de': t, 'duree': round(FIN[n] - t, 5)}

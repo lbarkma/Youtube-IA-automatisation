@@ -2,98 +2,98 @@
  "duration": 40.961999999999996,
  "lines": [
   {
-   "who": "theo",
-   "text": "Moi, te trahir ? Jamais de la vie !",
+   "who": "narr",
+   "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?",
    "start": 0.0,
-   "end": 2.059,
+   "end": 2.941,
    "words": [
     {
-     "word": "Moi,",
+     "word": "Et",
      "start": 0.0,
-     "end": 0.291
+     "end": 0.167
+    },
+    {
+     "word": "si",
+     "start": 0.167,
+     "end": 0.334
+    },
+    {
+     "word": "tu",
+     "start": 0.334,
+     "end": 0.501
+    },
+    {
+     "word": "voyais",
+     "start": 0.501,
+     "end": 0.92
+    },
+    {
+     "word": "pour",
+     "start": 0.92,
+     "end": 1.2
+    },
+    {
+     "word": "COMBIEN",
+     "start": 1.2,
+     "end": 1.69
+    },
+    {
+     "word": "chacun",
+     "start": 1.69,
+     "end": 2.109
     },
     {
      "word": "te",
-     "start": 0.291,
-     "end": 0.437
+     "start": 2.109,
+     "end": 2.249
     },
     {
-     "word": "trahir ?",
-     "start": 0.437,
-     "end": 0.873
-    },
-    {
-     "word": "Jamais",
-     "start": 0.95,
-     "end": 1.407
-    },
-    {
-     "word": "de",
-     "start": 1.407,
-     "end": 1.56
-    },
-    {
-     "word": "la",
-     "start": 1.56,
-     "end": 1.726
-    },
-    {
-     "word": "vie !",
-     "start": 1.726,
-     "end": 1.976
+     "word": "TRAHIRAIT ?",
+     "start": 2.249,
+     "end": 2.879
     }
    ]
   },
   {
-   "who": "narr",
-   "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?",
-   "start": 2.149,
+   "who": "theo",
+   "text": "Moi, te trahir ? Jamais de la vie !",
+   "start": 3.031,
    "end": 5.09,
    "words": [
     {
-     "word": "Et",
-     "start": 2.149,
-     "end": 2.316
-    },
-    {
-     "word": "si",
-     "start": 2.316,
-     "end": 2.483
-    },
-    {
-     "word": "tu",
-     "start": 2.483,
-     "end": 2.649
-    },
-    {
-     "word": "voyais",
-     "start": 2.649,
-     "end": 3.069
-    },
-    {
-     "word": "pour",
-     "start": 3.069,
-     "end": 3.349
-    },
-    {
-     "word": "COMBIEN",
-     "start": 3.349,
-     "end": 3.838
-    },
-    {
-     "word": "chacun",
-     "start": 3.838,
-     "end": 4.258
+     "word": "Moi,",
+     "start": 3.031,
+     "end": 3.322
     },
     {
      "word": "te",
-     "start": 4.258,
-     "end": 4.398
+     "start": 3.322,
+     "end": 3.468
     },
     {
-     "word": "TRAHIRAIT ?",
-     "start": 4.398,
-     "end": 5.027
+     "word": "trahir ?",
+     "start": 3.468,
+     "end": 3.905
+    },
+    {
+     "word": "Jamais",
+     "start": 3.981,
+     "end": 4.438
+    },
+    {
+     "word": "de",
+     "start": 4.438,
+     "end": 4.591
+    },
+    {
+     "word": "la",
+     "start": 4.591,
+     "end": 4.757
+    },
+    {
+     "word": "vie !",
+     "start": 4.757,
+     "end": 5.007
     }
    ]
   },

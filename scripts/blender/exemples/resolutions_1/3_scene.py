@@ -28,14 +28,15 @@ if s.dec == 'F':
     for o in set(bpy.data.objects) - av - {g}: o.parent = g
     g.scale = (.95,) * 3
     for i in range(int(D * 6) + 1):
-        t = i / 6; k = min(1, t / 1.5); k = k * k * (3 - 2 * k); a = max(0, t - 1.5) * .9; rr = min(1, max(0, t - T[4]) / 2) * .9
-        g.location = (TH[0] + rr * math.sin(a) + .05 * math.sin(3 * t), TH[1] - .28 + rr * .5 * math.cos(a), 1.72 + .62 * k + min(.45, max(0, t - T[4]) * .2) + .05 * math.sin(4 * t)); g.rotation_euler = (.16 * math.sin(3.1 * t), .16 * math.cos(2.7 * t), 1.5 * t); [g.keyframe_insert(c, frame=F(t)) for c in ('location', 'rotation_euler')]
+        t = i / 6; k = min(1, (t + 1.2) / 2.1); k = k * k * (3 - 2 * k); a = max(0, t - 1.5) * .9; rr = min(1, max(0, t - T[4]) / 2) * .9
+        g.location = (TH[0] + rr * math.sin(a) + .05 * math.sin(3 * t), TH[1] - .28 + rr * .5 * math.cos(a), 1.72 + .70 * k + min(.45, max(0, t - T[4]) * .2) + .05 * math.sin(4 * t)); g.rotation_euler = (.16 * math.sin(3.1 * t), .16 * math.cos(2.7 * t), 1.5 * t); [g.keyframe_insert(c, frame=F(t)) for c in ('location', 'rotation_euler')]
     FE.compte(s.sc, FPS, [(T[14], '10')] + [(T[14] + (R['v1'] - T[14]) * i / 8, str(10 - i)) for i in range(1, 8)] + [(R['v2'], '3'), (R['v2'] + .5, '2'), (T[16], '1')])
     S('a0', (TH[0] - .05, TH[1] - 2.35, 1.45), (TH[0] - .04, TH[1] - 2.2, 1.50), (TH[0], TH[1], F0 + .28), (TH[0], TH[1], F0 + .42), lens=26, focus=co('theo'))
-    S('a1', (.05, -1.75, 1.5), (.05, -1.95, 1.55), (.04, 1.8, 1.62), (.04, 1.8, 1.78), lens=23, fstop=8)
     S('h1', (M, -1.75, 1.5), (M, -1.55, 1.5), (M, 1.3, 1.62), lens=23, fstop=8)
     S('h2', (LE[0] + .15, LE[1] - 1.85, 1.42), (LE[0] + .13, LE[1] - 1.7, 1.42), (LE[0], LE[1], F0 + .18), lens=28, focus=co('lea'))
     S('h3', (HE[0] - .2, HE[1] - 1.7, 1.42), (HE[0] - .17, HE[1] - 1.55, 1.42), (HE[0], HE[1], F0 + .06), lens=29, focus=co('hero'))
+    S('a1', (.05, -1.75, 1.5), (.05, -1.95, 1.55), (.04, 1.8, 1.62), (.04, 1.8, 1.78), lens=23, fstop=8)
+    S('a2', (TH[0] + .18, TH[1] - 2.0, 1.42), (TH[0] + .15, TH[1] - 1.85, 1.44), (TH[0], TH[1], F0 + .32), lens=26, focus=co('theo'))
     S('b1', (TH[0] + .1, TH[1] - 2.5, 1.45), (TH[0] + .08, TH[1] - 2.3, 1.45), (TH[0], TH[1], F0 + .38), lens=25, focus=co('theo'))
     S('b2', (TH[0] - .2, TH[1] - 1.95, 1.42), (TH[0] - .17, TH[1] - 1.75, 1.42), (TH[0], TH[1], F0 + .26), lens=28, focus=co('theo'))
     S('b3', (TH[0] + .2, TH[1] - 1.85, 1.42), (TH[0] + .18, TH[1] - 1.72, 1.42), (TH[0], TH[1], F0 + .24), lens=28, focus=co('theo'))
@@ -57,7 +58,7 @@ if s.dec == 'F':
     S('v2', (HE[0] - .15, HE[1] - 1.85, 1.40), (HE[0] - .13, HE[1] - 1.75, 1.40), (HE[0], HE[1], F0 + .10), lens=27, focus=co('hero'))
     S('q1', (HE[0] + .2, HE[1] - 1.8, 1.42), (HE[0] + .18, HE[1] - 1.65, 1.42), (HE[0], HE[1], F0 + .22), lens=28, focus=co('hero'))
     S('q2', (M, -1.8, 1.48), (M, -1.45, 1.48), (M, 1.3, 1.56), lens=23, fstop=8)
-    s.C.installer(); X = CH(); poser(X, 'theo', 'PLUS DE|SUCRE', [(T[2], T[4]), (R['i1'], R['i2']), (R['i3'], R['v1']), (R['q2'], D)]); poser(X, 'lea', 'TOUJOURS|LA VÉRITÉ', [(T[8], T[10]), (T[16], D)]); poser(X, 'hero', 'NE JAMAIS|DIRE NON', [(T[10], T[16])], pulse=[(R['v2'], T[16])]); poser(X, 'hero', '?', [(T[16], D)])
+    s.C.installer(); X = CH(); poser(X, 'theo', 'PLUS DE|SUCRE', [(0, R['h2']), (T[1], T[4]), (R['i1'], R['i2']), (R['i3'], R['v1']), (R['q2'], D)]); poser(X, 'lea', 'TOUJOURS|LA VÉRITÉ', [(T[8], T[10]), (T[16], D)]); poser(X, 'hero', 'NE JAMAIS|DIRE NON', [(T[10], T[16])], pulse=[(R['v2'], T[16])]); poser(X, 'hero', '?', [(T[16], D)])
     haut = (TH[0], TH[1] - .9, 2.6)
     VISE = {'theo': [[0, (TH[0] + .5, .6, 2.2)], [T[3], (TH[0] + .8, .2, 1.3)], [T[8], 'lea'], [T[11], 'hero'], [T[14], (.9, 0, 1.4)]], 'hero': [[0, 'theo'], [R['h3'], (HE[0] + .8, -.6, 1.3)], [T[8], 'lea'], [R['e4'], (HE[0] + .9, -.5, 1.3)], [T[10], (HE[0] + .8, -.7, 1.3)], [T[11], 'theo'], [R['f5'], (HE[0] + .9, -.6, 1.3)], [T[14], (HE[0] + .8, -.6, 1.4)]],
             'lea': [[0, 'theo'], [R['h2'], (LE[0] - .8, -.5, 1.3)], [T[8], 'hero'], [R['e2'], (LE[0] - .8, -.5, 1.3)], [T[10], 'hero'], [T[14], (LE[0] - .8, -.5, 1.4)]], 'i1': [[0, (-.6, 0, 1.4)]], 'i2': [[0, (.5, 0, 1.4)]]}

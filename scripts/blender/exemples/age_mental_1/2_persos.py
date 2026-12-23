@@ -11,9 +11,9 @@ lea = lambda **k: P('lea', '#ff5a9a', {'hair': '#7a3c1c'}, {'longHair': True, 'l
 mamie = lambda **k: P('mamie', '#a85aa0', {'hair': '#e2e2ea'}, {'bun': True, 'glasses': True, 'wrinkles': True, 'cardigan': True, 'lashes': True}, graine=5, pants='#4a4468', **k)
 def ecrire(n, persos): json.dump({'fps': 24, 'duree': D, 'echelle': 2, 'marge': 330, 'persos': persos}, open(f'/tmp/age/p_{n}.json', 'w'))
 ecrire('A', [
-  P('prof', '#4a6ab8', {'hair': '#8a8a96'}, {'topStyle': 'shirt', 'glasses': True, 'mustache': '#8a8a96'}, pants='#3a3a52', graine=4, parle=parle(0, 3), tient_t=[[0, [None, 'gouter']]],
-    geste=[[0, ['victoire', 'gobelet']], [R['a1'], ['pointe', 'gobelet']], [R['d1'], ['hanche', 'gobelet']], [T[3], ['repos', 'gobelet']], [R['d4'], ['joue', 'gobelet']]], expr=[[0, 'angry'], [R['d1'], 'sad'], [R['d4'], 'pained']]),
-  hero(geste=[[0, 'bras_croises'], [R['h1'], ['repos', 'menton']], [R['h3'], 'joues'], [R['d4'], 'mains_bouche']], expr=[[0, 'nervous'], [R['h1'], 'think'], [R['h3'], 'shock']]),
+  P('prof', '#4a6ab8', {'hair': '#8a8a96'}, {'topStyle': 'shirt', 'glasses': True, 'mustache': '#8a8a96'}, pants='#3a3a52', graine=4, parle=parle(1, 3), tient_t=[[0, [None, 'gouter']]],
+    geste=[[0, ['hanche', 'gobelet']], [T[1], ['victoire', 'gobelet']], [R['a2'], ['pointe', 'gobelet']], [R['d1'], ['hanche', 'gobelet']], [T[3], ['repos', 'gobelet']], [R['d4'], ['joue', 'gobelet']]], expr=[[0, 'angry'], [R['d1'], 'sad'], [R['d4'], 'pained']]),
+  hero(geste=[[0, ['repos', 'menton']], [R['h3'], 'joues'], [T[1], 'joues'], [R['d4'], 'mains_bouche']], expr=[[0, 'think'], [R['h3'], 'shock']]),
   P('e1', '#3f7ac8', {'hair': '#4a2c18'}, {'curly': True, 'strings': '#ffffff'}, graine=9, geste=[[0, 'coucou'], [R['h2'], 'victoire']], expr=[[0, 'grin'], [R['h2'], 'laugh']]),
   P('e2', '#e8503a', {'hair': '#e8a53a'}, {'longHair': True, 'lashes': True, 'strings': '#ffffff'}, graine=13, geste=[[0, 'menton'], [R['h2'], 'bras_croises']], expr=[[0, 'neutral'], [R['h2'], 'think']]),
 ])

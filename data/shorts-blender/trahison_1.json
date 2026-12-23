@@ -64,13 +64,13 @@
    },
    "lines": [
     {
+     "who": "narr",
+     "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?"
+    },
+    {
      "who": "theo",
      "text": "[offended] Moi, te trahir ? Jamais de la vie !",
      "show": "au-dessus de Théo : 20 €"
-    },
-    {
-     "who": "narr",
-     "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?"
     },
     {
      "who": "narr",

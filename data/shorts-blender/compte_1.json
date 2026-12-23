@@ -104,6 +104,11 @@
     },
     {
      "who": "narr",
+     "text": "Et quelqu'un, chez toi, te ment depuis un an.",
+     "show": "la porte de la maison, un solde rouge caché par une main (relance du milieu)"
+    },
+    {
+     "who": "narr",
      "text": "Ta petite sœur : huit mille.",
      "show": "8 000 €"
     },
@@ -114,7 +119,7 @@
     },
     {
      "who": "narr",
-     "text": "Et Papa, qui dit toujours que tout va bien : moins huit mille.",
+     "text": "Celui qui te ment, c'est Papa : moins huit mille.",
      "show": "−8 000 €"
     },
     {

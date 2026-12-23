@@ -74,13 +74,13 @@
    },
    "lines": [
     {
+     "who": "narr",
+     "text": "Et si tu voyais l'ÂGE MENTAL de chacun ?"
+    },
+    {
      "who": "prof",
      "text": "[furious] Qui a mangé mon goûter ?!",
      "show": "au-dessus du prof : 6 ans"
-    },
-    {
-     "who": "narr",
-     "text": "Et si tu voyais l'ÂGE MENTAL de chacun ?"
     },
     {
      "who": "narr",

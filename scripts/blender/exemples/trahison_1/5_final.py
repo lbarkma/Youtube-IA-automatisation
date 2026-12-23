@@ -5,8 +5,8 @@ ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parents
 import final_short as FS
 from temps import D, DEB as R, FIN, T, w
 B = [[.0, 'whoosh', .7], [.03, 'pop', .7], [.05, 'cloche', .2, 1.6]]
-B += [[R[n] - .1, 'whoosh', .28] for n in ('h1', 'h3', 'b1', 'c1', 'd1', 'e1', 'f1', 'g3', 'k1', 'm1', 'n1', 'v1', 'v3', 'q1')]
-B += [[w(1, 'COMBIEN') - .05, 'pop', .6], [w(2, 'vingt') - .05, 'piece', .55], [R['b3'], 'toc', .5], [R['b4'], 'piece', .5], [w(4, 'un') - .05, 'pop', .6], [R['c3'], 'toc', .7], [w(6, 'zéro') - .05, 'toc', .8], [R['d4'], 'pop', .5]]
+B += [[R[n] - .1, 'whoosh', .28] for n in ('h1', 'h3', 'a1', 'b1', 'c1', 'd1', 'e1', 'f1', 'g3', 'k1', 'm1', 'n1', 'v1', 'v3', 'q1')]
+B += [[w(0, 'COMBIEN') - .05, 'pop', .6], [w(2, 'vingt') - .05, 'piece', .55], [R['b3'], 'toc', .5], [R['b4'], 'piece', .5], [w(4, 'un') - .05, 'pop', .6], [R['c3'], 'toc', .7], [w(6, 'zéro') - .05, 'toc', .8], [R['d4'], 'pop', .5]]
 B += [[w(8, 'un') - .05, 'carillon', .32], [w(8, 'un') + .1, 'piece', .5], [R['f2'], 'chute', .5], [R['g3'], 'tenue', .5, 2.2], [w(12, 'quinze') - .05, 'piece', .45]]   # le million, puis le chiffre qui tombe
 B += [[R['k3'], 'applaudissements', .22, 1.6], [R['k3'] + .05, 'carillon', .3], [w(13, 'quinze') - .05, 'piece', .45], [R['m2'], 'cloche', .25, 1.8], [R['n2'], 'pop', .5], [w(16, 'A'), 'pop', .8], [w(16, 'B'), 'pop', .8], [R['q2'], 'cloche', .22, 1.6]]
 M = lambda k, a, b, v=.5: {'type': k, 'debut': a, 'fin': b, 'volume': v}

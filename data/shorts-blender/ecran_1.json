@@ -115,6 +115,11 @@
     },
     {
      "who": "narr",
+     "text": "Une seule personne est à zéro. Et c'est ta faute.",
+     "show": "un 0 h vert, de dos, sans montrer qui (relance du milieu)"
+    },
+    {
+     "who": "narr",
      "text": "Et Léa, ta crush : six heures… sur ton profil.",
      "show": "6 h, son écran montre la photo du héros"
     },
@@ -125,7 +130,7 @@
     },
     {
      "who": "narr",
-     "text": "Mais au-dessus de ta petite sœur : zéro.",
+     "text": "Le zéro, c'est ta petite sœur.",
      "show": "0 h, elle est assise par terre avec un jeu de société"
     },
     {
