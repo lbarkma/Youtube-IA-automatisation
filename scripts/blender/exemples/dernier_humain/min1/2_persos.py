@@ -8,7 +8,7 @@ K = '/tmp/min1/'; VENTRE = [[.16, .46, -.30, .62], [.16, .46, -.34, .54]]
 # ---- A : le portique, vendredi
 RO.ecrire(K + 'p_A.json', [
   RO.hero(parle=parle(7), marche=2.0, marche_t=[[R['e1'], R['e3']]], jambes=[[0, 'droit'], [R['f1'], 'penche'], [R['f2'], 'choc'], [R['g1'], 'droit'], [R['i1'], 'choc']],
-    geste=[[0, 'repos'], [R['b2'] + .15, ['repos', 'gratte']], [R['b3'], ['repos', 'pouce']], [R['d2'], 'joues'], [R['e1'], 'repos'], [R['e3'], 'coeur'], [R['f1'], VENTRE], [R['h1'], 'gratte'], [R['h2'], 'hausse'], [R['i1'], 'joues']],
+    geste=[[0, 'repos'], [R['b2'] + .15, ['repos', 'gratte']], [R['b3'], ['repos', 'pouce']], [R['d2'], 'frotte'], [R['e1'], 'repos'], [R['e3'], 'coeur'], [R['f1'], VENTRE], [R['h1'], 'gratte'], [R['h2'], 'hausse'], [R['i1'], 'joues']],
     expr=[[0, 'nervous'], [R['a1'], 'scared'], [R['a2'], 'nervous'], [R['b3'], 'grin'], [R['d1'], 'nervous'], [R['d2'], 'scared'], [R['e1'], 'nervous'], [R['e3'], 'relief_open'], [R['f1'], 'shock'], [R['f2'], 'scared'], [R['h1'], 'nervous'], [w(7, 'jour'), 'grin'], [R['i1'], 'shock']]),
   RO.inspecteur(parle=parle(2, 6), tient_t=[[0, [None, 'carnet']], [R['g1'], [None, None]]], geste=[[0, ['hanche', 'gobelet']], [R['c1'], ['index_haut', 'gobelet']], [R['d1'], ['hanche', 'gobelet']], [R['g1'], ['hanche', 'menton']], [R['i1'], ['hanche', 'pointe']]], expr=[[0, 'stern'], [R['g1'], 'think'], [R['i1'], 'angry']]),
   RO.turbine(geste=[[0, 'coeur'], [R['b1'], 'coucou'], [R['f3'], 'mains_bouche'], [R['i1'], 'joues']], expr=[[0, 'smile'], [R['b1'], 'grin'], [R['b2'], 'smile'], [R['f3'], 'shock']]),
@@ -36,7 +36,7 @@ RO.ecrire(K + 'p_B.json', [
 REV = w(9, 's\'allume')
 dodo = lambda i: RO.passant((0, 1, 2, 4, 5)[i], f'dodo{i}', dort=[[0, REV + .06 * i]], geste=[[0, 'repos'], [REV + .06 * i, 'victoire']], expr=[[0, 'calm'], [REV + .06 * i, 'laugh']], jambes=[[0, 'droit'], [REV + .06 * i + .1, 'saute']])
 RO.ecrire(K + 'p_C.json', [dodo(i) for i in range(5)] + [
-  RO.hero(parle=parle(27), marche=1.8, marche_t=[[R['x2'], R['y1'] + .55]], geste=[[0, 'repos'], [R['s2'], ['repos', 'salut']], [R['s3'], 'repos'], [R['u1'], 'supplie'], [R['u2'], 'joues'], [R['v1'], 'repos'], [R['x2'], ['repos', 'pouce']], [R['y1'], 'repos']],
+  RO.hero(parle=parle(27), marche=1.8, marche_t=[[R['x2'], R['y1'] + .55]], geste=[[0, 'repos'], [R['s2'], ['repos', 'salut']], [R['s3'], 'repos'], [R['u1'], 'supplie'], [R['u2'], 'frotte'], [R['v1'], 'repos'], [R['x2'], ['repos', 'pouce']], [R['y1'], 'repos']],
     expr=[[0, 'smile'], [R['s2'], 'grin'], [R['s3'], 'smile'], [R['t1'], 'shock'], [R['u1'], 'nervous'], [R['u2'], 'scared'], [R['v1'], 'shock'], [R['v2'], 'relief'], [R['x2'], 'grin'], [R['y1'], 'grin'], [w(33, "s'arrête"), 'nervous']]),
   RO.turbine(parle=parle(26, 28), geste=[[0, 'coucou'], [R['s2'], 'coeur'], [R['s3'], 'coucou']], expr=[[0, 'grin']]),
   RO.klaxon(parle=parle(29, 31), tient_t=[[0, [None, None]], [R['u1'], [None, 'detecteur']], [R['v1'], [None, 'detecteur_x']]], geste=[[0, ['hanche', 'salut']], [R['t1'], ['hanche', 'bras_haut']], [R['u1'], ['hanche', 'tend']], [R['v1'], ['repos', 'gobelet']], [R['v2'], ['salut', 'gobelet']], [R['x1'], ['chut', 'gobelet']]],
