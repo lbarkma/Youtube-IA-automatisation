@@ -1,0 +1,1 @@
+{"name": "dernier_humain_min1_images", "dossier": "scripts/blender/exemples/dernier_humain/min1", "prep": ["python 2_persos.py"], "rendus": {"A": [[1, 509]], "C": [[510, 586], [1107, 1753]], "B": [[587, 1106]]}, "chunks": 20, "montage": "montage.json"}

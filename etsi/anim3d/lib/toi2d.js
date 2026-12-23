@@ -286,7 +286,7 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   if (fist) for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
   if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
     const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
-    if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
+    if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(sp.max || 330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
       const big = sp.h > 0.3, dx = big ? side * u * 0.34 : 0;   // 16/12 grand objet (poêle) : la main le tient par le bord, il part VERS L'EXTÉRIEUR (jamais devant le visage)
       g.drawImage(sp.img, -u / 2 + dx, -u * (big ? 0.5 : 0.62), u, u); g.restore(); } }
   if (held === 'pen') {   // stylo tenu (TOI : stylo rose, pointe dorée)
@@ -434,6 +434,15 @@ function peintureTete(g, { H, hc, rxH, ryH, back }) {
   g.lineTo(H.cx + rxH * 1.1, hc + ryH * 0.30); g.lineTo(H.cx + rxH * 1.1, hc + ryH * 1.2); g.lineTo(H.cx - rxH * 1.1, hc + ryH * 1.2); g.closePath(); g.fill();
   g.globalAlpha = 0.5; for (const [a, b, l] of [[-0.62, -0.2, 0.4], [-0.72, 0.12, 0.3], [0.45, -0.32, 0.4], [0.58, 0.16, 0.3]]) stroke(g, [[H.cx + a * rxH, hc + b * ryH], [H.cx + (a + l * 0.5) * rxH, hc + (b - 0.05) * ryH]], 6, '#ffffff'); g.restore();   // traces de poils du pinceau
   if (!back) { g.save(); g.fillStyle = 'rgba(255,255,255,0)'; g.restore(); }
+}
+
+// La sueur emporte la peinture : les coulures descendent du front, la peau blanche apparaît derrière. u = secondes depuis le début.
+function peintureCoule(g, u, col, { H, hc, rxH, ryH }) {
+  g.save(); g.beginPath(); g.ellipse(H.cx, hc, rxH - 3, ryH - 3, 0, 0, Math.PI * 2); g.clip();
+  for (const [a, l, d, w] of [[-0.70, 1.00, 0, 21], [-0.26, 0.20, 0.15, 15], [0.34, 0.26, 0.3, 14], [0.68, 0.84, 0.05, 23]]) {
+    const k = Math.min(1, Math.max(0, 0.45 + (u - d) / 1.6)), x0 = H.cx + a * rxH, y0 = hc - ryH * 0.48, y1 = y0 + l * k * ryH;
+    stroke(g, [[x0, y0], [x0 + 3, (y0 + y1) / 2], [x0, y1]], w, WHITE_HEAD); ell(g, x0, y1 + 3, w * 0.72, w * 0.95, mul(col, 0.86), 5); }
+  g.restore();
 }
 
 function passoire(g, col, { H, hc, rxH, ryH, turn }) {
@@ -656,6 +665,7 @@ export function drawTOI(g, o, x, P, opts) {
   shape(g, head, headCol, 0, 0);
   celShade(g, head, opts.white ? (SOFT() ? '#cdc6ea' : '#dcd8ee') : mul(headCol, SOFT() ? 0.8 : 0.86), -26, -14, headCol, 22);
   if (x.peinture) peintureTete(g, { H, hc, rxH, ryH, back: BACK });
+  if (x.peinture && x.coule !== undefined && !BACK) peintureCoule(g, x.coule, x.peinture, { H, hc, rxH, ryH });
   shape(g, head, null, LW + 1); }
   if (BACK && R) { robotCoiffe(g, R, { H, hc, rxH, ryH, t, seed, turn: 0, back: true });
     g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); if (opts.onHead) opts.onHead(H.cx, hc, ryH); return; }

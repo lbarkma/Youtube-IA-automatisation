@@ -2,7 +2,7 @@
 import json, os
 
 W = {'white': True, 'hairOnWhite': True}
-GRIS = '#c3cbda'   # la peinture grise du héros
+GRIS = '#8f9cba'   # la peinture grise du héros
 
 
 def P(nom, haut, x, graine=1, o=None, pants='#4a5478', opts=None, **k):
@@ -17,8 +17,8 @@ def robot(nom, metal, graine, o=None, x=None, habit=None, pants=None, **r):
 
 def hero(nom='hero', deguise=True, passoire=None, **k):   # sweat vert de la chaîne ; déguisé = passoire + peinture + carton
     x = {'strings': '#e8f4e8'}
-    if deguise: x.update(passoire=True, peinture=GRIS, carton=True)
-    if passoire is not None: x['passoire'] = passoire
+    if deguise: x.update(passoire='#9aa7bf', peinture=GRIS, carton=True)
+    if passoire is not None: x['passoire'] = passoire and '#9aa7bf'
     return P(nom, '#2f9a4a', x, 1, {'hair': '#3a2416'}, '#3a5088', W, **k)
 def maman(nom='maman', **k): return robot(nom, '#ff8a7a', 8, x={'lashes': True}, plaque='#fff1e8', forme='dome', dessus='ressort', torse='tablier', voyant='#ffd23a', **k)
 def puce(nom='puce', **k): return robot(nom, '#ffd23a', 12, o={'build': 'kid'}, x={'lashes': True}, plaque='#fffbe6', dessus='couettes', voyant='#ff6fa0', **k)
@@ -33,7 +33,7 @@ TEINTES = ('#ff7a6a', '#5ac8e8', '#ffb83a', '#7ed98a', '#c08af0', '#ff9ac0', '#6
 
 def passant(i, nom=None, **k):
     """Robot figurant n° i : dix couleurs, trois têtes, cinq coiffes, jamais deux voisins pareils."""
-    return robot(nom or f'passant{i}', TEINTES[i % 10], 50 + i * 7, forme=('boite', 'dome', 'tv')[i % 3], dessus=('antenne', 'helice', None, 'ampoule', 'antenne', 'couettes', None)[i % 7], coiffe=(None, None, 'paille', None, None, None, 'melon')[i % 7], voyant=TEINTES[(i + 4) % 10], x={'lashes': i % 3 == 1}, **k)
+    return robot(nom or f'passant{i}', TEINTES[i % 10], 50 + i * 7, forme=('boite', 'dome', 'tv')[i % 3], dessus=('antenne', 'helice', None, 'ampoule', 'antenne', 'couettes', None)[i % 7], coiffe=(None, None, 'paille', None, None, None, 'paille')[i % 7], voyant=TEINTES[(i + 4) % 10], x={'lashes': i % 3 == 1}, **k)
 
 
 def ecrire(fichier, persos, duree, echelle=2, marge=330):

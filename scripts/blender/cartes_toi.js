@@ -16,6 +16,8 @@
 //                 "tient": [null, "phone"], "regard": [[0, -0.45], [1.1, -0.15]], "corps": -0.2,
 //                 "expr": [[0, "smile"], [1.1, "talk"]], "parle": [[0.3, 0.75], [1.05, 1.7]], "sourcils": [[1.15, 1.4]],
 //                 "jambes": [[0, "droit"], [1, "choc"]],   // posture (JAMBES) ; absente = déduite du geste et de l'expression ; false = corps droit
+//                 "dort": [[0, 2.3]],                      // yeux fermés + « z » qui montent
+//                 "coule": [[3, 6]],                       // peinture du front qui dégouline (héros déguisé en robot)
 //                 "marche": 1.6, "marche_t": [[0, 2]],     // pas par seconde ; ≥ 2,5 = course (la carte est déplacée dans Blender)
 //                 "applaudit": [[0.8, 3]], "joue": [[0, 4]] } ] }   // applaudit ; joue du piano / tape au clavier
 //   "orient": [[k, dos], …]  une valeur par image, écrite par Cartes.orienter() (cartes_toi.py) : le perso est dessiné
@@ -73,6 +75,9 @@ const FEU = (g, k) => { const f = (c, s, w) => { g.save(); g.translate(128, 246)
   g.bezierCurveTo(56, -118, 62, -132, 66 + d[0] / 2, -160); g.bezierCurveTo(92, -100, 108, -62, 84, 0); g.closePath(); g.fill(); if (w) g.stroke(); g.restore(); }; f('#ff5a1e', 1, 1); f('#ffa21e', 0.72, 0); f('#ffe45a', 0.44, 0); };
 const CARAFE = (g, vide) => { g.fillStyle = '#e4f6ff'; g.beginPath(); g.moveTo(92, 30); g.lineTo(164, 30); g.quadraticCurveTo(160, 90, 196, 130); g.quadraticCurveTo(214, 220, 180, 242); g.lineTo(76, 242); g.quadraticCurveTo(42, 220, 60, 130); g.quadraticCurveTo(96, 90, 92, 30); g.closePath(); g.fill();
   g.save(); g.clip(); g.fillStyle = '#4fb4ff'; if (vide) g.fillRect(150, 0, 106, 256); else g.fillRect(0, 118, 256, 140); g.restore(); g.stroke(); g.lineWidth = 13; g.beginPath(); g.moveTo(190, 120); g.quadraticCurveTo(246, 130, 200, 206); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(82, 146); g.lineTo(80, 206); g.stroke(); };
+const DETECT = (g, x) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect(56, 128, 40, 104, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc62e'; g.beginPath(); g.roundRect(34, 66, 146, 72, 18); g.fill(); g.stroke();   // pistolet-radar : écran + parabole vers l'avant
+  g.fillStyle = x ? '#4a4f68' : '#8ff5b0'; g.beginPath(); g.roundRect(56, 80, 100, 44, 9); g.fill(); g.stroke(); if (!x) { g.lineWidth = 6; g.strokeStyle = '#1f8a4c'; g.beginPath(); g.moveTo(66, 104); g.lineTo(86, 104); g.lineTo(96, 88); g.lineTo(108, 116); g.lineTo(120, 104); g.lineTo(146, 104); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9; }
+  g.fillStyle = '#ff5a6e'; g.beginPath(); g.moveTo(182, 88); g.lineTo(232, 50); g.quadraticCurveTo(252, 102, 232, 154); g.lineTo(182, 116); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(104, 66); g.lineTo(104, 34); g.stroke(); g.fillStyle = x ? '#8a90a8' : '#ff3a4a'; g.beginPath(); g.arc(104, 28, 14, 0, 7); g.fill(); g.stroke(); };
 const SPR = {
   cafe: [0.13, (g) => { g.fillStyle = '#f6efe2'; g.beginPath(); g.moveTo(70, 40); g.lineTo(186, 40); g.lineTo(168, 236); g.lineTo(88, 236); g.closePath(); g.fill(); g.stroke();
           g.fillStyle = '#b5582e'; g.fillRect(80, 110, 98, 56); g.strokeRect(80, 110, 98, 56); g.fillStyle = '#4a2a1e'; g.fillRect(60, 20, 136, 26); g.strokeRect(60, 20, 136, 26); }],
@@ -170,6 +175,15 @@ const SPR = {
           g.beginPath(); g.arc(128, 128, 68, 0, 7); g.fill(); g.save(); g.clip(); g.strokeStyle = '#ffffff'; g.lineWidth = 17; for (const x of [70, 116, 162, 208]) { g.beginPath(); g.moveTo(x, 40); g.lineTo(x - 40, 216); g.stroke(); } g.restore(); g.strokeStyle = INK_; g.lineWidth = 11; g.beginPath(); g.arc(128, 128, 68, 0, 7); g.stroke(); }],
   cine: [0.40, (g) => { for (const [a, x, y, c] of [[-0.22, 104, 130, '#ffb21e'], [0.16, 150, 124, '#ff5a6e']]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.beginPath(); g.roundRect(-46, -104, 92, 208, 12); g.fill(); g.stroke();   // 29/12 deux places de cinéma
           g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(-14, -56); g.lineTo(22, -34); g.lineTo(-14, -12); g.closePath(); g.fill(); g.font = 'bold 34px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('CINÉ', 0, 44); g.fillRect(-28, 62, 56, 9); g.restore(); } }],
+  // 23/12 longue « dernier humain » : laisse raide avec un collier vide (aucun chien), détecteur d'humains (en marche / en panne), pinceau de peinture grise, passoire
+  laisse: [1.15, (g) => { g.lineWidth = 7; g.strokeStyle = INK_; const l = () => { g.beginPath(); g.moveTo(41, 128); g.bezierCurveTo(70, 160, 104, 196, 139, 217); g.stroke(); }; l(); g.lineWidth = 3.6; g.strokeStyle = '#ff4a6a'; l();
+          const c = (w, s) => { g.lineWidth = w; g.strokeStyle = s; g.beginPath(); g.ellipse(154, 223, 16, 11, 0.25, 0, 7); g.stroke(); }; c(9, INK_); c(5, '#ff4a6a'); g.lineWidth = 2.2; g.strokeStyle = INK_; g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(158, 239, 5.5, 0, 7); g.fill(); g.stroke(); }, 800],
+  detecteur: [0.40, (g) => DETECT(g, 0)], detecteur_x: [0.40, (g) => { DETECT(g, 1); g.fillStyle = '#ffffff'; g.font = '900 25px sans-serif'; g.textAlign = 'center'; g.fillText('PANNE', 106, 111); }],
+  pinceau: [0.34, (g) => { g.fillStyle = '#ffb21e'; g.beginPath(); g.roundRect(114, 122, 28, 122, 13); g.fill(); g.stroke(); g.fillStyle = '#e4e9f2'; g.beginPath(); g.roundRect(94, 86, 68, 42, 6); g.fill(); g.stroke();
+          g.fillStyle = '#aeb8cc'; g.beginPath(); g.moveTo(94, 88); g.quadraticCurveTo(88, 40, 104, 14); g.lineTo(122, 26); g.lineTo(136, 8); g.lineTo(156, 24); g.quadraticCurveTo(168, 50, 162, 88); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.ellipse(176, 74, 8, 13, 0, 0, 7); g.fill(); g.stroke(); }],
+  passoire: [0.42, (g) => { for (const s of [-1, 1]) { g.lineWidth = 16; g.strokeStyle = INK_; g.beginPath(); g.ellipse(128 + s * 100, 116, 20, 14, 0, 0, 7); g.stroke(); g.lineWidth = 7; g.strokeStyle = '#9aa6bc'; g.stroke(); } g.lineWidth = 9; g.strokeStyle = INK_;
+          g.fillStyle = '#b9c4d6'; g.beginPath(); g.moveTo(30, 108); g.bezierCurveTo(34, 250, 222, 250, 226, 108); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#e4eaf4'; g.beginPath(); g.ellipse(128, 108, 98, 22, 0, 0, 7); g.fill(); g.stroke();
+          g.fillStyle = '#4c5670'; for (let r = 0; r < 3; r++) for (let i = -3 + (r > 1 ? 1 : 0); i <= 3 - (r > 1 ? 1 : 0); i++) { g.beginPath(); g.arc(128 + i * (24 - r * 2) + (r % 2) * 9, 150 + r * 24, 5.5, 0, 7); g.fill(); } }],
   basket: [0.27, (g) => { g.fillStyle = '#ff8a2e'; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill(); g.stroke(); g.lineWidth = 8;   // 28/12 ballon de basket
           g.beginPath(); g.moveTo(24, 128); g.lineTo(232, 128); g.moveTo(128, 24); g.lineTo(128, 232); g.stroke();
           for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 76, 58); g.quadraticCurveTo(128 + k * 22, 128, 128 + k * 76, 198); g.stroke(); }
@@ -197,9 +211,9 @@ const TEXTES = new Set(Object.keys(SPR).filter((k) => String(SPR[k][1]).includes
 window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
   if (n.endsWith('_m') && !(n in SPR) && !CACHE_.has(n)) { const b = this.get(n.slice(0, -2)); if (!b) return null; const c = document.createElement('canvas'); c.width = b.img.width; c.height = b.img.height; const h = c.getContext('2d'); h.translate(c.width, 0); h.scale(-1, 1); h.drawImage(b.img, 0, 0); CACHE_.set(n, { img: c, w: b.w, h: b.h }); }
   if (CACHE_.has(n)) return CACHE_.get(n); if (!(n in SPR)) return null;
-  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+  const r = SPR[n][2] ? 4 : 1, cv = document.createElement('canvas'); cv.width = cv.height = 256 * r; const g = cv.getContext('2d'); g.scale(r, r);   // 3e valeur = taille max en px de dessin (objet plus grand que le perso, ex. laisse)
   g.strokeStyle = INK_; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; SPR[n][1](g);
-  const o = { img: cv, w: SPR[n][0], h: SPR[n][0] }; CACHE_.set(n, o); return o; } };
+  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2] }; CACHE_.set(n, o); return o; } };
 `;
 
 const LIB = path.join(__dirname, '..', '..', 'etsi', 'anim3d', 'lib', 'toi2d.js');
@@ -262,7 +276,7 @@ async function main() {
     const bpm = P.rythme || 0, ph = bpm ? t * bpm / 60 * Math.PI * 2 + sd : 0;
     const bob = bpm ? Math.abs(Math.sin(ph / 2)) * -10 : 0;
     const pose2 = { mode: P.mode === 'sit' ? 'sit' : marche ? 'stroll' : undefined, phase: marche ? t * P.marche : 0, expr: at(P.expr, t, 'neutral'), talkOpen: talk,
-      browLift: dans(P.sourcils, t) ? -6 : 0, headTilt: 3 * Math.sin(t * 1.7 + sd) + (bpm ? 7 * Math.sin(ph) : 0), tilt: 1.5 * Math.sin(t * 1.3 + sd * 2) + (bpm ? 1.5 * Math.sin(ph / 2) : 0),
+      browLift: dans(P.sourcils, t) ? -6 : 0, sleep: dans(P.dort, t), headTilt: 3 * Math.sin(t * 1.7 + sd) + (bpm ? 7 * Math.sin(ph) : 0), tilt: 1.5 * Math.sin(t * 1.3 + sd * 2) + (bpm ? 1.5 * Math.sin(ph / 2) : 0),
       look: o_ && kO >= 0.06 ? 1 : (P.yeux || 0) };
     let legs, bendJ = 0;
     if (jk && P.mode !== 'sit') {
@@ -284,7 +298,8 @@ async function main() {
     const held = tient ? [lisible(tel(tient[0], P.bras_g)), lisible(tel(tient[1], P.bras_d))] : [null, null];
     const at_ = P.atteint ? P.atteint[Math.min(f, P.atteint.length - 1)] : null;   // Cartes.atteindre : la main va à un point précis
     const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3], pose: at_[4] === 1 } : undefined;   // pose : main POSÉE (épaule, bras) : coude levé, doigts qui retombent
-    drawTOI(g, P.o || {}, P.x || {}, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
+    const x_ = P.coule ? Object.assign({}, P.x, { coule: P.coule.filter(([a, c]) => t >= a && t < c).map(([a]) => t - a)[0] }) : (P.x || {});   // coule : [[t0, t1]] la peinture du front dégouline
+    drawTOI(g, P.o || {}, x_, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
       bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, legs, bend: bendJ, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
     return cv.toDataURL('image/png');
   };` });

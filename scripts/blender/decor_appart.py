@@ -69,9 +69,9 @@ def _murs():
     boite('corniche', (-X, Y - .07, H - .12), (X, Y + .01, H - .02), creme, .012)
 
 
-def _fenetre():
+def _fenetre(vue=None):
     x0, x1, z0, z1 = FEN; bl = uni('#fff6e4', .5); m = (x0 + x1) / 2
-    image('dehors', _dehors(f'{TMP}/dehors.png'), 3.8, 3.8, (m, Y + 1.7, 1.8), (R90, 0, 0), emit=.8)
+    image('dehors', vue or _dehors(f'{TMP}/dehors.png'), 3.8, 3.8, (m, Y + 1.7, 1.8), (R90, 0, 0), emit=.8)
     for a, b in (((x0, z0), (x0 + .07, z1)), ((x1 - .07, z0), (x1, z1)), ((x0, z1 - .07), (x1, z1)), ((x0, z0), (x1, z0 + .07)), ((m - .035, z0), (m + .035, z1)), ((x0, 1.80), (x1, 1.84))):
         boite('fen', (a[0], Y - .02, a[1]), (b[0], Y + .07, b[1]), bl, .01)
     boite('appui', (x0 - .1, Y - .2, z0 - .06), (x1 + .1, Y + .02, z0), bl, .015); [boule('neige_app', (x, Y + .13, z0 + .02), .12, uni('#ffffff', .9), (1.3, .6, .5), 14) for x in np.arange(x0 + .1, x1, .2)]
@@ -106,7 +106,7 @@ def _cuisine():
         p = f'{TMP}/dessin{k}.png'; im.save(p); image(f'dessin{k}', p, .27, .216, (x, Y - .732, z), (R90, (-.06, .08)[k], 0), emit=.35); boule('aimant', (x, Y - .74, z + .09), .02, uni(('#e8203a', '#3f8cff')[k], .3), seg=10)
 
 
-def _buffet():
+def _buffet(photos=True):
     """Buffet avec le bocal du poisson rouge ; photos de famille au-dessus (Papi porte les lunettes)."""
     x0, x1 = 1.45, 2.52; bo = MP.matiere('planches', '#b06a38', .45, (0, 90, 0)); laiton = uni('#ffd23a', .3, .5)
     boite('buffet', (x0, Y - .46, .06), (x1, Y - .02, .84), bo, .02); boite('buffet_h', (x0 - .03, Y - .49, .84), (x1 + .03, Y - .01, .885), MP.matiere('planches', '#c88048', .35, (0, 90, 0)), .012)
@@ -120,6 +120,7 @@ def _buffet():
     for o in (boule('poi_c', (0, 0, 0), .048, orange, (1.25, .6, .9), 18), boule('poi_q', (.075, 0, .005), .032, orange, (.8, .25, 1.2), 14), boule('poi_o', (-.034, -.024, .012), .011, uni('#ffffff', .3), seg=10), boule('poi_i', (-.038, -.032, .012), .006, encre, seg=8)): o.parent = p
     tuyau('bocal_b', [(c[0] + r * .62 * math.cos(a), c[1] + r * .62 * math.sin(a), c[2] + r * 1.60) for a in np.linspace(0, 2 * math.pi, 29)], .009, uni('#e4f6ff', .1))
     cylindre('lampe_p', (2.28, Y - .24, .885), .07, .03, .20, uni('#3f7ac8', .3), 24, .01); cylindre('lampe_a', (2.28, Y - .24, 1.07), .15, .09, .19, uni('#ffe2a0', .6, 0, 1.3), 24, .004)
+    if not photos: return
     _cadre('papi', _portrait('papi', [(240, 1.0, '#4a6ab8', '#e2e2ea', True, True)], '#d6efff'), 1.72, 1.72, .36)
     _cadre('famille', _portrait('famille', [(130, .86, '#a85aa0', '#e2e2ea', False, False), (350, .92, '#f0803a', '#4a2c1a', False, False), (240, .62, '#ffc62e', '#4a2c1a', False, False)], '#ffe9c0'), 2.25, 1.80, .30)
 
@@ -174,8 +175,9 @@ def _decorer(texte):
     for i, (x, y3, z) in enumerate(((-1.55, 2.75, 1.75), (-1.30, 2.85, 2.02), (-1.72, 2.9, 2.12), (1.22, 2.75, 1.70), (1.05, 2.9, 1.98), (1.40, 2.92, 2.08), (-3.4, .9, 2.0), (-3.15, 1.1, 2.3), (3.35, .9, 2.0), (3.12, 1.1, 2.3))): ballon(f'bal{i}', (x, y3, z), VIF[i % 6], .17, z - .8)
 
 
-def appart(sc, fete=None, soir=True):
-    _murs(); _fenetre(); _cuisine(); _buffet(); _porte(); _table(fete)
+def appart(sc, fete=None, soir=True, vue=None, photos=True):
+    """vue = image carrée vue par la fenêtre (None : village sous la neige) ; photos=False : mur libre au-dessus du buffet."""
+    _murs(); _fenetre(vue); _cuisine(); _buffet(photos); _porte(); _table(fete)
     if fete: _decorer(fete)
     if not fete: tuyau('susp_f', [(0, 1.35, H), (0, 1.35, 2.18)], .008, uni('#2b2470', .5)); cylindre('susp', (0, 1.35, 1.98), .24, .06, .20, uni('#ffb21e', .35, 0, .25), 36, .01); boule('susp_a', (0, 1.35, 1.99), .07, uni('#fff0c0', .3, 0, 5), seg=16)
     L = FAC._lampe; L('ap_haut', 120, 3.4, (1, .90, .74), (0, 1.0, 2.55)); L('ap_devant', 170, 3.6, (1, .95, .87), (-.6, -2.6, 2.6), (54, 0, -8)); L('ap_cuisine', 34, 1.2, (1, .92, .78), (-2.2, 2.4, 2.5)); L('ap_porte', 26, 1.2, (1, .88, .72), (2.9, 2.2, 2.5)); L('ap_fenetre', 26, 1.2, (.66, .78, 1), (.1, Y - .2, 1.7), (-90, 0, 0))

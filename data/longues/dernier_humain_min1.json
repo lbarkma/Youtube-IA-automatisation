@@ -137,7 +137,7 @@
     {
      "who": "narr",
      "text": "Et là, ton ventre gargouille.",
-     "pause": 0.4,
+     "pause": 1.0,
      "cut": false
     },
     {
@@ -148,7 +148,7 @@
     {
      "who": "hero",
      "text": "Une… mise à jour.",
-     "pause": 0.3
+     "pause": 0.45
     },
     {
      "who": "narr",
@@ -207,7 +207,8 @@
     },
     {
      "who": "hero",
-     "text": "BIP."
+     "text": "BIP.",
+     "pause": 0.25
     },
     {
      "who": "narr",
