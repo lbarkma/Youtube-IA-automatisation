@@ -162,7 +162,7 @@ def metadata(seed: int, segs, hist: dict | None = None) -> tuple[str, str]:
     if not title:
         title = f"Find the ODD One Out - {name} Edition {icon} #{themes_longue.round_of(seed)} | {n} Levels | Easy to Impossible"
     chaps = "\n".join(f"{fmt(t)} {c}" for t, c in longue.chapters(segs))
-    names = ", ".join(w if glyphes else w.lower() for w in stars[:8])
+    names = ", ".join([w for w in stars if len(w) < 8][:5] if glyphes else [w.lower() for w in stars[:8]])
     modele = DESCS_CHIFFRES[(themes_longue.round_of(seed) - 1) % len(DESCS_CHIFFRES)] if glyphes else DESCS[
         0 if seed < longue.NEUF else 1 + seed % (len(DESCS) - 1)]
     desc = modele.format(
