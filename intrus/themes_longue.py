@@ -134,6 +134,7 @@ FRUIT = {
     "pool": ["red_apple", "green_apple", "pear", "tangerine", "lemon", "banana", "watermelon", "grapes", "strawberry",
              "cherries", "peach", "pineapple", "mango", "kiwi_fruit", "coconut", "blueberries", "melon", "avocado", "carrot",
              "ear_of_corn", "potato"],
+    "hors_titre": {"carrot", "ear_of_corn", "potato"},  # légumes : dans les grilles, jamais dans le titre (« Potato » le 23/12)
     "pairs": {
         "EASY": [("banana", "lemon"), ("watermelon", "melon"), ("grapes", "blueberries"), ("pineapple", "coconut"),
                  ("strawberry", "cherries"), ("carrot", "ear_of_corn"), ("avocado", "kiwi_fruit"), ("potato", "coconut")],
