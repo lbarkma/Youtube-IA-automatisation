@@ -21,6 +21,7 @@ Tout ce qui est réutilisable d'une vidéo à l'autre, dans `scripts/blender/`. 
 | Gymnase (panier, gradins, tableau de score) | `decor_gymnase.py` : `gymnase`, `ballon` | `g`, `d`, `dd`, `panier`, `gradin` |
 | Salle des fêtes (`anniversaire`, `bal` ou `nouvel_an`, titre au choix) | `decor_fete.py` : `salle`, `confettis`, `ballon`, `gateau`, `compte` (compte à rebours) | `g`, `c`, `d`, `dd`, `fond_g`, `fond_d`, `table`, `chaise` |
 | Chambre d'étudiant, avec ou sans cabane de draps | `decor_chambre.py` : `chambre`, `cabane` (seule, dans n'importe quel décor), `drap` | `cabane`, `g`, `c`, `d`, `porte`, `lit` |
+| Appartement de famille en hiver (cuisine, table, buffet, porte d'entrée), fait pour le 16:9 | `decor_appart.py` : `appart(sc, fete='19 ANS')` ou `fete=None`, `lumiere` | `devant_g`, `devant_d`, `table[0..3]`, `cuisine`, `frigo`, `porte`, `bocal` |
 
 Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `python decor_marche_noel.py sortie 50`.
 
@@ -33,6 +34,10 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
   Le chiffre disparaît avec son perso, et quand la tête sort du cadre.
 - `effets_toi.py` : traits de vitesse (`trainee`, avec `plat=True` si la caméra regarde dans l'axe de la course), nuage de poussière (`poussiere`), fumée (`fumee`).
   Déplacer un perso d'un coup : voir `aller()` dans `exemples/vitesse_1/3_scene.py`.
+- `effets_toi.eau` : une carafe d'eau lancée (jet liquide, éclaboussure, ruissellement). Avec les objets `carafe` puis `carafe_verse`.
+- Manche en feu : alterner les objets tenus `feu1`, `feu2`, `feu3` toutes les 3 images. Autres objets du 23/12 : `assiettes`, `robe` (tachée), `poubelle`.
+- Pourcentages : `Chiffres.poser(nom, [(0, '40 %')], fois=False)`, et `roule(…, suffixe=' %')` pour le faire défiler. Le chiffre reste toujours entier à l'image.
+- `animaux_toi.js` : animaux animés. Un chien pour l'instant (assis ou dressé ; content, juge, triste, joie, lèche ; queue qui bat ; couleurs au choix). Dans la scène : `s.animaux(json, {nom: position})`.
 - `inserts_toi.js` : gros plans dessinés (bague, reçu, étiquette de prix…).
 
 ## Fabriquer un Short à la main
@@ -47,6 +52,13 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 6. Relire la vidéo entière avec le son, et les 3 premières secondes sans le son.
 
 Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se déplacent, 3 décors), `exemples/sous_eau_1`, `exemples/ressent_1` (le plus court).
+
+## Fabriquer une longue (16:9)
+
+- Un dossier par scène du script (« chapitre ») : `exemples/deteste/c01_…`, `c02_…`. Les persos communs sont dans un seul fichier (`exemples/deteste/roles.py`), donc la tenue ne change jamais d'un chapitre à l'autre.
+- `Scene(…, format=(1920, 1080))`, `assembler_script(…, scenes=[k])` pour la voix d'un seul chapitre, `"pause": 0.3` sur une réplique du script pour un silence après elle.
+- `s.placer(nom, [(t, position), …])` change un perso de place pile à la coupe.
+- Aucun plan sous 0,5 s : vérifier avec `python temps.py`.
 
 ## Allonger un Short pour TikTok (plus de 60 s, règle de Bryan du 23/12)
 

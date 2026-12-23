@@ -78,7 +78,8 @@ def compte(sc, fps, cles, pos=(0, 4.60, 3.42), larg=3.3, haut=1.02):
 def gateau(pos, bougies=5):
     x, y, z = pos; cylindre('plat', (x, y, z), .27, .27, .02, uni('#ffffff', .3), 36, .008)
     for r, h, dz, c in ((.23, .13, .02, '#fff0dc'), (.15, .11, .15, '#ffb0c4')): cylindre('gat', (x, y, z + dz), r, r, h, uni(c, .5), 36, .02); [boule('gat_c', (x + r * math.cos(a), y + r * math.sin(a), z + dz + .02), .026, uni('#ff6a8a', .5), seg=12) for a in np.linspace(0, 6.283, int(r * 80))[:-1]]
-    for i in range(bougies): a = 6.283 * i / bougies; q = (x + .09 * math.cos(a), y + .09 * math.sin(a), z + .26); cylindre('bou', q, .010, .010, .09, uni(VIF[i % 6], .5), 10); boule('bou_f', (q[0], q[1], q[2] + .115), .017, uni('#ffd23a', .4, 0, 6), (1, 1, 1.7), 10)
+    ext = bougies if bougies < 9 else round(bougies * .62)   # beaucoup de bougies : deux couronnes
+    for i in range(bougies): a = 6.283 * i / ext if i < ext else 6.283 * (i - ext) / (bougies - ext); rb = (.09 if bougies < 9 else .122) if i < ext else .055; q = (x + rb * math.cos(a), y + rb * math.sin(a), z + .26); cylindre('bou', q, .010, .010, .09, uni(VIF[i % 6], .5), 10); boule('bou_f', (q[0], q[1], q[2] + .115), .017, uni('#ffa21e', .4, 0, 1.6), (1, 1, 1.7), 10)
 
 
 def salle(sc, titre='SOIRÉE DANSANTE', ambiance='bal', fps=24, duree=30):

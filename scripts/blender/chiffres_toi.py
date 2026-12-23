@@ -10,6 +10,7 @@
 - 1 = rouge, 2-99 = orange, au-delà = vert ; « fois » écrit dessous (le chiffre se comprend sans le son).
 - fois = True (« fois »), False (chiffre seul) ou un mot (« mensonges ») ; Chiffres(couleur=f) : f(n) → ROUGE, ORANGE ou VERT.
 - fois = 'secret' : étiquette « SECRET » (texte libre, | = à la ligne) ; couleur(texte) → (clair, foncé) ; clignote = [(t0, t1)] : elle s'allume et s'éteint.
+- Un pourcentage s'écrit « 98 % » (fois=False) ; roule(…, suffixe=' %') le fait défiler.
 - cles = [(t, texte), …] ; texte '' = caché. plages = [(t0, t1), …] : visible seulement là (sinon toujours).
 """
 import math
@@ -21,13 +22,13 @@ from mathutils import Matrix, Vector
 ROUGE, ORANGE, VERT = ('#ff2f45', '#8e0f2c'), ('#ffb21e', '#a8560a'), ('#4fdc6a', '#126b3a')
 
 
-def roule(t0, t1, a, b, pas=0.07):
+def roule(t0, t1, a, b, pas=0.07, suffixe=''):
     """Compteur qui défile de a à b (accélère puis ralentit)."""
     n = max(2, int((t1 - t0) / pas))
     out = []
     for i in range(1, n + 1):
         k = i / n; k = k * k * (3 - 2 * k)
-        v = str(int(round(a + (b - a) * k)))
+        v = str(int(round(a + (b - a) * k))) + suffixe
         if not out or out[-1][1] != v:
             out.append((t0 + (t1 - t0) * i / n, v))
     return out
@@ -52,7 +53,7 @@ def _contour(im, xy, t, F, col, sw):
 def dessiner(txt, police, dossier, fois=True, couleur=None):
     from PIL import Image, ImageDraw, ImageFont
     p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois is True else ''.join(c for c in fois or '' if c.isalnum())}.png")   # un dossier par vidéo : les couleurs n'entrent pas dans le nom
-    n = int(txt) if txt.isdigit() else 1
+    n = int(txt.rstrip(' %')) if txt.rstrip(' %').isdigit() else 1
     clair, fonce = couleur(n) if couleur else ROUGE if n <= 1 else ORANGE if n < 100 else VERT
     mot = 'fois' if fois is True else fois or ''
     F = ImageFont.truetype(police, 330); f = ImageFont.truetype(police, 120 if len(mot) < 6 else 104); t = _joli(txt).replace('\u202f', ' ')
@@ -141,6 +142,9 @@ class Chiffres:
             r = max(v2.co.x for v2 in o.data.vertices) * 2
             if demi > 0 and abs(q.x) < demi:   # tête dans l'image : le chiffre reste ENTIER à l'écran (réduit s'il est trop large, décalé s'il touche le bord)
                 h1 = min(h1, 2 * demi * .90 / r); lim = demi * .97 - h1 * r / 2; base = base + (Rc @ Vector((1, 0, 0))) * (max(-lim, min(lim, q.x)) - q.x)
+                dv = demi * sc.render.resolution_y / sc.render.resolution_x   # entier aussi en hauteur : un peu réduit, puis descendu sur les cheveux ; tête coupée = pas de chiffre
+                if q.y > dv: o.scale = (0, 0, 0); continue
+                h1 = max(h1 * .8, min(h1, dv * .97 - q.y)); base = base + haut_cam * min(0, dv * .97 - h1 - q.y)
             elif demi > 0:   # tête hors du cadre : pas de bout de chiffre qui dépasse au bord de l'image
                 o.scale = (0, 0, 0); continue
             o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))

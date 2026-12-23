@@ -62,3 +62,24 @@ def fumee(sc, fps, plages, pos, n=9, h=.55, r=.045, coul='#ffffff', graine=1):
                 for u in (0, .25, .5, .75, 1): o.location = (pos[0] + x + .05 * math.sin(5 * u + ph), pos[1] + y, pos[2] + h * u); s = (.2, .8, 1.1, .8, 0)[int(u * 4)]; o.scale = (s,) * 3; o.keyframe_insert('location', frame=f + int(u * v)); o.keyframe_insert('scale', frame=f + int(u * v))
                 f += v + 1
             _montrer(o, d, fin)
+
+
+def eau(sc, fps, t0, p0, p1, n=70, dur=.26, chute=.55, graine=1, arc=.20):
+    """Une carafe d'eau lancée : un jet LIQUIDE (metaballs qui se fondent) part de p0 (le bec), frappe p1 (la tête), éclate en couronne et ruisselle."""
+    g = np.random.default_rng(graine); m = bpy.data.materials.new('eau'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    for k, v in (('Base Color', (.16, .56, 1, 1)), ('Roughness', .04), ('Emission Color', (.10, .46, 1, 1)), ('Emission Strength', .35), ('Alpha', .72), ('Coat Weight', 1.0)): b.inputs[k].default_value = v
+    F = lambda t: t * fps + 1; a, c = np.array(p0, float), np.array(p1, float); nom = f'eau{graine}goutte'; col = sc.collection
+
+    def meta(r):
+        d = bpy.data.metaballs.new(nom); d.resolution, d.render_resolution, d.threshold = .06, .022, .35; e = d.elements.new(); e.radius = r; d.materials.append(m)
+        o = bpy.data.objects.new(nom, d); col.objects.link(o); o.visible_shadow = False; return o
+    meta(.05).location = (0, 0, -30)   # la base de la famille : fixe, hors champ (c'est elle qui porte le maillage)
+    for i in range(n):
+        jet = i < n * .72; r = float(g.uniform(.075, .125) if jet else g.uniform(.045, .075)); o = meta(r); d = .30 * i / n if jet else float(g.uniform(.04, .34)); e = g.normal(0, .028 if jet else .075, 3); ang = g.uniform(0, 2 * np.pi)
+        s = np.array([.42 * np.cos(ang), -.10 - .22 * abs(np.sin(ang)), g.uniform(.10, .34)]) * g.uniform(.55, 1.15)
+        def cle(t, q, ech):
+            o.location = tuple(q); o.scale = (ech,) * 3; o.keyframe_insert('location', frame=F(t)); o.keyframe_insert('scale', frame=F(t))
+        cle(t0 + d - .02, a, .001)
+        for k in range(5): u = k / 4; cle(t0 + d + dur * u, a + (c + e - a) * u + (0, 0, arc * 4 * u * (1 - u)), .55 + .45 * u)
+        for k in range(1, 7): u = k / 6; cle(t0 + d + dur + chute * u, c + e + s * u + (0, 0, -1.5 * u * u), 1 - .55 * u if k < 6 else .001)
+        _lineaire(o)

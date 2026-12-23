@@ -40,14 +40,15 @@ def recaler(mots, a, b, sil):
     X, Y = zip(*([(mots[0][1], a)] + [(mots[j][1], s) for j, s in best[(len(J), len(S))][1]] + [(max(m[2] for m in mots), b)])); return lambda t: float(np.interp(t, X, Y))
 
 
-def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0):
-    """decale : n° de la 1re phrase neuve dans la bande neuve (quand un même passage de voix sert à deux Shorts)."""
+def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=None):
+    """silences = {n° de réplique: secondes} : temps de jeu muet après la réplique (gag, regard). decale : n° de la 1re phrase neuve dans la bande neuve (quand un même passage de voix sert à deux Shorts)."""
     Path(out).mkdir(parents=True, exist_ok=True); W = [dict(w=c['w'], s=c['s'], e=c['e']) for c in json.load(open(spec))['words']] if spec else []
     cap = lambda a, b: [c for c in W if a - .01 <= c['s'] < b - .02]
     if neuf: vn = niveau(lire(neuf[0])); MN = json.load(open(neuf[1] + '/minutage.json'))['lines'][decale:]; CN = json.load(open(neuf[1] + '/captions.json')); SIL = pauses(neuf[0])
     vo = niveau(lire(old)) if old else None
     S, L, C, t = [], [], [], 0.0
-    for p in PLAN:
+    for ip, p in enumerate(PLAN):
+        vide = .09 + (silences or {}).get(ip, 0)
         if len(p) == 3: v = vo[int(p[1] * SR):int(p[2] * SR)].copy(); cs = [dict(w=c['w'], s=max(0, c['s'] - p[1]), e=min(p[2], c['e']) - p[1]) for c in cap(p[1] - .15, p[2] - .1)]
         elif neuf:
             a, b = MN[p[1]]['start'], MN[p[1]]['end'] + .06; v = vn[int(max(0, a - .03) * SR):int(b * SR)].copy(); a = max(0, a - .03); cs = [dict(w=c['w'], s=c['s'] - a, e=c['e'] - a) for c in CN if a - .05 <= c['s'] < b - .1]
@@ -79,7 +80,7 @@ def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0):
                 elif mots: mots[-1]['word'] += ' ' + w
                 x += h
             C.append({'w': c['w'], 's': round(t + c['s'], 3), 'e': round(t + c['e'], 3)})
-        L.append({'who': p[0], 'text': ' '.join(w['word'] for w in mots), 'start': round(t, 3), 'end': round(t + d, 3), 'words': mots}); S.append(v); t += d + .09; S.append(np.zeros(int(.09 * SR)))
+        L.append({'who': p[0], 'text': ' '.join(w['word'] for w in mots), 'start': round(t, 3), 'end': round(t + d, 3), 'words': mots}); S.append(v); t += d + vide; S.append(np.zeros(int(vide * SR)))
     G = []   # un signe seul (« ? », « : ») ne fait pas un sous-titre : il rejoint le mot d'avant
     for c in C:
         if G and not re.search(r'\w', c['w']): G[-1]['w'] += ' ' + c['w']; G[-1]['e'] = c['e']
@@ -90,8 +91,9 @@ def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0):
     for i, l in enumerate(L): print(i, l['who'], l['start'], l['end'], l['text'])
 
 
-def assembler_script(script, out, ici, neuf=None):
+def assembler_script(script, out, ici, neuf=None, scenes=None):
     """Short aux voix toutes neuves : tout vient du script JSON (data/shorts-blender/…). Sans « neuf » : brouillon muet aux durées estimées,
-    pour régler les plans avant de payer les voix ; les plans sont calés sur les mots, ils suivent tout seuls quand les vraies voix arrivent."""
-    L = [l for s in json.load(open(script))['scenes'] for l in s['lines']]; T = [re.sub(r'\[[^\]]*\]\s*', '', l['text']) for l in L]
-    assembler([(l['who'], i) for i, l in enumerate(L)], T, None, None, out, ici, neuf)
+    pour régler les plans avant de payer les voix ; les plans sont calés sur les mots, ils suivent tout seuls quand les vraies voix arrivent.
+    scenes = [0, 1] : seulement ces scènes, à la suite (longue découpée en chapitres). Dans le script, "pause": 0.4 = silence joué après la réplique."""
+    S = json.load(open(script))['scenes']; k = scenes or range(len(S)); L = [l for i in k for l in S[i]['lines']]; avant = sum(len(s['lines']) for s in S[:k[0]]); T = [re.sub(r'\[[^\]]*\]\s*', '', l['text']) for l in L]
+    assembler([(l['who'], i) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l['pause'] for i, l in enumerate(L) if l.get('pause')})

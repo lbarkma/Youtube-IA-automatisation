@@ -21,13 +21,13 @@ from plans_toi import Plans
 
 
 class Scene:
-    def __init__(self, temps, tmp, flou=2.8):
+    def __init__(self, temps, tmp, flou=2.8, format=(720, 1280)):   # format=(1920, 1080) pour une longue
         self.t = temps; self.tmp = tmp; self.dec, self.out = sys.argv[-2:]; self.repo = str(Path(__file__).resolve().parents[2]); os.makedirs(tmp, exist_ok=True); F, D0, D1 = temps.F, temps.DEB, temps.FIN
         if os.environ.get('PLAN'): self.fr = [F(D0[n] + float(k or .55) * (D1[n] - D0[n])) for n, _, k in (p.partition(':') for p in os.environ['PLAN'].split(','))]
         elif os.environ.get('FR'): self.fr = [int(x) for x in os.environ['FR'].split(',')]
         else: self.fr = [F(t + .55 * (D1[n] - t)) for t, s, n in temps.PLANS if s == self.dec and n[:2] != 'i_']
-        bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; sc.render.fps = temps.FPS; sc.frame_start, sc.frame_end = 1, temps.N; sc.render.resolution_x, sc.render.resolution_y = 720, 1280
-        self.C = Cartes(sc); self.P = Plans(sc, fps=temps.FPS, flou_toi=flou); self.co = self.C._ob; self.js = []
+        bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; sc.render.fps = temps.FPS; sc.frame_start, sc.frame_end = 1, temps.N; sc.render.resolution_x, sc.render.resolution_y = format
+        self.C = Cartes(sc); self.P = Plans(sc, fps=temps.FPS, flou_toi=flou); self.co = self.C._ob; self.js = []; self.jsa = None
 
     def cartes(self, js, pos):
         """Dessine la 1re image de chaque perso (taille de la carte) et le pose : pos = {nom: pieds}."""
@@ -35,6 +35,22 @@ class Scene:
         if not all(os.path.isdir(f"{K}/{p['nom']}") for p in cfg['persos']):
             json.dump(dict(cfg, duree=1 / self.t.FPS), open(js + '.1', 'w')); subprocess.run(['node', self.repo + '/scripts/blender/cartes_toi.js', js + '.1', K], check=True)
         for p in cfg['persos']: self.C.carte(p['nom'], f"{K}/{p['nom']}", pos[p['nom']])
+
+    def animaux(self, js, pos, ombre=.6):
+        """Animaux dessinés par animaux_toi.js : posés comme des cartes ; pos = {nom: pattes} ; sens dans le json (« gauche » : [[t, True], …])."""
+        cfg = json.load(open(js)); K = f'{self.tmp}/animaux_{self.dec}'; self.jsa = js
+        if not all(os.path.isdir(f"{K}/{p['nom']}") for p in cfg['animaux']):
+            json.dump(dict(cfg, duree=1 / self.t.FPS), open(js + '.1', 'w')); subprocess.run(['node', self.repo + '/scripts/blender/animaux_toi.js', js + '.1', K], check=True)
+        for p in cfg['animaux']:
+            ob = self.C.carte(p['nom'], f"{K}/{p['nom']}", pos[p['nom']], ombre=ombre); g = p.get('gauche') or [[0, False]]
+            ob['sens'] = [-1 if [v for u, v in g if u <= i / self.t.FPS][-1] else 1 for i in range(self.t.N)]
+
+    def placer(self, nom, cles):
+        """Change de place d'un coup à la coupe : cles = [(t, (x, y, z)), …]."""
+        ob = self.co(nom)
+        for t, p in cles: ob.location = p; ob.keyframe_insert('location', frame=self.t.F(t))
+        for fc in self.C._fcs(ob):
+            if fc.data_path == 'location': [setattr(k, 'interpolation', 'CONSTANT') for k in fc.keyframe_points]
 
     def visible(self, nom, plages):
         ob = self.co(nom); F = self.t.F
@@ -78,6 +94,7 @@ class Scene:
                 if 'orient' in p: p['orient'] = [[min(k, profil), d] for k, d in p['orient']]
             json.dump(cfg, open(js, 'w'))
         ps = [subprocess.Popen(['node', self.repo + '/scripts/blender/cartes_toi.js', js, f'{self.tmp}/cartes_{self.dec}'], env=dict(os.environ, IMAGES=','.join(map(str, seul)))) for js in self.js]
+        if self.jsa: ps.append(subprocess.Popen(['node', self.repo + '/scripts/blender/animaux_toi.js', self.jsa, f'{self.tmp}/animaux_{self.dec}'], env=dict(os.environ, IMAGES=','.join(map(str, seul)))))
         assert all(p.wait() == 0 for p in ps); self.C.recharger()
         r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = int(os.environ.get('ECH', 8)); c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.max_bounces = bounces; c.diffuse_bounces = 2; c.transparent_max_bounces = 16
         r.use_persistent_data = False; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93; r.resolution_percentage = int(os.environ.get('PCT', 100))
