@@ -350,6 +350,113 @@ function jambeSouple(g, top, foot, av, kn, len, S, col, shoe, bande, dir, pitch)
   g.save(); g.globalAlpha = 0.35 + 0.65 * pk; for (const k of [-1, 1]) quadStroke(g, [knee[0] - nx * 24 * S, knee[1] - ny * 24 * S + k * 9], [knee[0] - nx * 8, knee[1] - ny * 8 + k * 5], [knee[0] + nx * 6, knee[1] + ny * 6 + k * 13], 4, pc); g.restore();
 }
 
+// ------------------------------------------------------------------ robots et faux robot (23/12, longue « dernier humain »)
+// Un robot garde les YEUX, sourcils et bouches des persos (l'émotion se lit pareil) sur une plaque claire ; tout le reste est en métal.
+// x.robot = { metal, plaque, gant, forme: 'boite' | 'dome' | 'tv', dessus: 'antenne' | 'helice' | 'couettes' | 'ampoule' | 'ressort' | null,
+//             coiffe: 'kepi' | 'toque' | 'melon' | 'paille' | null, klaxon: true, moustache: '#…', torse: 'cadran' | 'tablier' | 'manteau', voyant: '#…' }
+const boulon = (g, px, py, r, col) => { ell(g, px, py, r, r, mul(col, 1.15), 4); stroke(g, [[px - r * 0.5, py - r * 0.5], [px + r * 0.5, py + r * 0.5]], 3.5, INK); };
+
+function robotBras(g, a, S, col) {   // tuyau annelé : anneaux en travers du bras
+  const [q0, q1, q2] = a.pts, L = Math.hypot(q2[0] - q0[0], q2[1] - q0[1]) + 1, pc = mul(col, 0.66);
+  const B = (u) => [(1 - u) * (1 - u) * q0[0] + 2 * u * (1 - u) * q1[0] + u * u * q2[0], (1 - u) * (1 - u) * q0[1] + 2 * u * (1 - u) * q1[1] + u * u * q2[1]];
+  const n = Math.max(3, Math.round(L / 26));
+  for (let i = 1; i < n; i++) { const u = 0.1 + 0.72 * i / n, p = B(u), q = B(u + 0.02), dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * 21 * S, ny = dx / l * 21 * S;
+    quadStroke(g, [p[0] - nx, p[1] - ny], [p[0] + dx / l * 9, p[1] + dy / l * 9], [p[0] + nx, p[1] + ny], 5, pc); }
+}
+
+function robotTorse(g, R, { cx, shoulderY, hip, S, bw, tw, jacket, t, seed, back, sit }) {
+  const dk = mul(jacket, 0.72), y0 = shoulderY + 34, y1 = hip - 26, w = 66 * S;
+  for (const s of [-1, 1]) { boulon(g, cx + s * (tw - 24), shoulderY + 34, 8, jacket); boulon(g, cx + s * (bw - 20), hip - 18, 7, jacket); }
+  if (back) { shape(g, c => rrect(c, cx - w * 0.8, y0 + 10, cx + w * 0.8, y1 - 30, 14), dk, 5); for (let i = 0; i < 4; i++) stroke(g, [[cx - w * 0.5, y0 + 40 + i * 26], [cx + w * 0.5, y0 + 40 + i * 26]], 8, INK); return; }
+  if (R.torse === 'manteau') {   // grand manteau d'inspecteur : revers, ceinture, badge
+    shape(g, c => { c.moveTo(cx - 30, shoulderY + 6); c.lineTo(cx, shoulderY + 96); c.lineTo(cx + 30, shoulderY + 6); c.closePath(); }, '#d6dae6', 5);
+    shape(g, c => { c.moveTo(cx - 9, shoulderY + 16); c.lineTo(cx + 9, shoulderY + 16); c.lineTo(cx + 12, shoulderY + 76); c.lineTo(cx, shoulderY + 90); c.lineTo(cx - 12, shoulderY + 76); c.closePath(); }, '#e8203a', 4);
+    for (const s of [-1, 1]) shape(g, c => { c.moveTo(cx + s * 30, shoulderY); c.lineTo(cx + s * 72, shoulderY + 20); c.lineTo(cx + s * 56, shoulderY + 58); c.lineTo(cx + s * 66, shoulderY + 72); c.lineTo(cx, shoulderY + 128); c.closePath(); }, mul(jacket, 1.18), 5);
+    stroke(g, [[cx, shoulderY + 128], [cx, hip + 6]], 5, dk); shape(g, c => rrect(c, cx - bw - 6, hip - 76, cx + bw + 6, hip - 50, 6), dk, 5); shape(g, c => rrect(c, cx - 20, hip - 82, cx + 20, hip - 44, 6), '#ffc62e', 5);
+    shape(g, c => { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 9 : 20; c[i ? 'lineTo' : 'moveTo'](cx + 62 + r * Math.cos(a), shoulderY + 112 + r * Math.sin(a)); } c.closePath(); }, '#ffc62e', 4); return; }
+  if (R.torse === 'tablier') {   // tablier à cœur (Maman nounou)
+    for (const s of [-1, 1]) stroke(g, [[cx + s * 46, shoulderY + 4], [cx + s * 50, shoulderY + 66]], 12, INK), stroke(g, [[cx + s * 46, shoulderY + 4], [cx + s * 50, shoulderY + 66]], 6, '#ffffff');
+    shape(g, c => { c.moveTo(cx - 62 * S, shoulderY + 58); c.lineTo(cx + 62 * S, shoulderY + 58); c.lineTo(cx + 70 * S, hip - 96); c.lineTo(cx + 92 * S, hip + 4); c.quadraticCurveTo(cx, hip + 30, cx - 92 * S, hip + 4); c.lineTo(cx - 70 * S, hip - 96); c.closePath(); }, '#ffffff', 6, 12);
+    const hx = cx, hy = shoulderY + 112, k = 1.35 + 0.08 * Math.sin(t * 6); shape(g, c => { c.moveTo(hx, hy + 24 * k); c.bezierCurveTo(hx - 40 * k, hy - 4 * k, hx - 20 * k, hy - 32 * k, hx, hy - 12 * k); c.bezierCurveTo(hx + 20 * k, hy - 32 * k, hx + 40 * k, hy - 4 * k, hx, hy + 24 * k); c.closePath(); }, '#ff4a6a', 5);
+    shape(g, c => rrect(c, cx - 44, hip - 66, cx + 44, hip - 18, 8), '#ffe9f0', 4); return; }
+  // cadran : jauge dont l'aiguille tremble, trois voyants, grille
+  shape(g, c => rrect(c, cx - w, y0, cx + w, y1, 20), mul(jacket, 1.22), 6, 8); const gy = y0 + 52, an = -Math.PI / 2 + 0.7 * Math.sin(t * 1.9 + seed) + 0.08 * Math.sin(t * 17);
+  shape(g, c => c.ellipse(cx - 18, gy, 35, 35, 0, 0, Math.PI * 2), '#fffdf2', 5); for (let i = -2; i <= 2; i++) { const a = -Math.PI / 2 + i * 0.5; stroke(g, [[cx - 18 + 24 * Math.cos(a), gy + 24 * Math.sin(a)], [cx - 18 + 30 * Math.cos(a), gy + 30 * Math.sin(a)]], 4, INK); }
+  stroke(g, [[cx - 18, gy + 6], [cx - 18 + 25 * Math.cos(an), gy + 25 * Math.sin(an)]], 6, '#e8203a'); ell(g, cx - 18, gy + 4, 6, 6, INK, 0);
+  ['#ff4a5a', '#ffc62e', '#4ad06a'].forEach((c, i) => ell(g, cx + 42, y0 + 26 + i * 27, 10, 10, Math.sin(t * 5 + i * 2.1 + seed) > -0.2 ? c : mul(c, 0.55), 4));
+  for (let i = 0; i < 3; i++) if (y0 + 112 + i * 20 < y1 - 10) stroke(g, [[cx - w + 20, y0 + 112 + i * 20], [cx + w - 20, y0 + 112 + i * 20]], 8, dk);
+}
+
+function robotForme(R, H, hc, rxH, ryH) {
+  const w = rxH * (R.forme === 'tv' ? 1.16 : 1.04), y0 = hc - ryH * (R.forme === 'tv' ? 0.88 : 1), y1 = hc + ryH * 0.98;
+  return R.forme === 'dome' ? (c) => { c.moveTo(H.cx - w, y1 - 26); c.lineTo(H.cx - w, hc - 4); c.bezierCurveTo(H.cx - w, y0 - 26, H.cx + w, y0 - 26, H.cx + w, hc - 4); c.lineTo(H.cx + w, y1 - 26); c.quadraticCurveTo(H.cx + w, y1, H.cx + w - 26, y1); c.lineTo(H.cx - w + 26, y1); c.quadraticCurveTo(H.cx - w, y1, H.cx - w, y1 - 26); c.closePath(); }
+    : (c) => rrect(c, H.cx - w, y0, H.cx + w, y1, R.forme === 'tv' ? 34 : 46);
+}
+
+function robotTete(g, R, { H, hc, rxH, ryH, turn, back }) {
+  const m = R.metal, dk = mul(m, 0.74), at = Math.min(1, Math.abs(turn)), ts = Math.sign(turn), w = rxH * (R.forme === 'tv' ? 1.16 : 1.04), yb = hc + ryH * 0.98;
+  for (let i = 0; i < 2; i++) shape(g, c => rrect(c, H.cx - 40 + i * 5, yb - 8 + i * 13, H.cx + 40 - i * 5, yb + 12 + i * 13, 9), i ? mul(m, 0.62) : mul(m, 0.8), 5);   // cou
+  for (const s of [-1, 1]) { if (ts && s === ts && at > 0.6) continue; const ex = H.cx + s * (w + 7), ey2 = hc + 10; shape(g, c => rrect(c, ex - 15, ey2 - 30, ex + 15, ey2 + 30, 11), dk, 6); shape(g, c => rrect(c, ex + s * 12 - 8, ey2 - 16, ex + s * 12 + 8, ey2 + 16, 7), R.voyant || '#ffc62e', 5); }   // oreilles rondes
+  const f = robotForme(R, H, hc, rxH, ryH); shape(g, f, m, 0, 0); celShade(g, f, dk, -20, -12, m, 9);
+  g.save(); g.beginPath(); f(g); g.clip(); g.globalAlpha = 0.55; stroke(g, [[H.cx - w * 0.72, hc - ryH * 0.62], [H.cx - w * 0.42, hc - ryH * 0.88]], 15, '#ffffff'); g.restore();   // reflet du métal
+  if (back) { for (let i = 0; i < 4; i++) stroke(g, [[H.cx - 46, hc - 24 + i * 24], [H.cx + 46, hc - 24 + i * 24]], 9, dk); }
+  else {   // plaque du visage : elle glisse du côté où il regarde
+    const px = H.cx + ts * at * rxH * 0.20, pw = w * (0.80 - 0.10 * at), pl = (c) => rrect(c, px - pw, hc - ryH * 0.58, px + pw, hc + ryH * 0.80, 40);
+    shape(g, pl, R.plaque || '#eef6ff', 0, 0); celShade(g, pl, mul(R.plaque || '#eef6ff', 0.88), -14, -10, R.plaque || '#eef6ff', 10); shape(g, pl, null, 6); }
+  for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) if (R.forme !== 'dome' || b > 0) boulon(g, H.cx + a * (w - 17), hc + (b < 0 ? -ryH * (R.forme === 'tv' ? 0.70 : 0.80) : ryH * 0.82), 7, m);
+  shape(g, f, null, LW + 1);
+}
+
+function robotCoiffe(g, R, { H, hc, rxH, ryH, t, seed, turn, back }) {
+  const m = R.metal, top = hc - ryH * (R.forme === 'tv' ? 0.88 : R.forme === 'dome' ? 0.93 : 1), cx = H.cx, sw = 5 * Math.sin(t * 5 + seed), av = Math.sign(turn) * Math.min(1, Math.abs(turn)) * 16;
+  if (R.moustache && !back) { const fx = cx + av * 3.2, y = hc + 44; shape(g, c => { c.moveTo(fx, y); c.bezierCurveTo(fx - 16, y - 16, fx - 44, y - 12, fx - 58, y + 10); c.bezierCurveTo(fx - 40, y + 14, fx - 20, y + 16, fx, y + 8); c.bezierCurveTo(fx + 20, y + 16, fx + 40, y + 14, fx + 58, y + 10); c.bezierCurveTo(fx + 44, y - 12, fx + 16, y - 16, fx, y); c.closePath(); }, R.moustache, 5); }
+  if (R.dessus === 'antenne') { stroke(g, [[cx, top + 4], [cx + sw * 0.4, top - 30], [cx + sw, top - 54]], 15, INK); stroke(g, [[cx, top + 4], [cx + sw * 0.4, top - 30], [cx + sw, top - 54]], 6, '#c9d0de'); shape(g, c => rrect(c, cx - 20, top - 10, cx + 20, top + 8, 7), mul(m, 0.74), 5); ell(g, cx + sw, top - 62, 17, 17, R.voyant || '#ff4a5a', 6); ell(g, cx + sw - 5, top - 68, 5, 4, '#ffffff', 0); }
+  if (R.dessus === 'ressort') { const n = 5; for (let i = 0; i < n; i++) { const y = top - 4 - i * 10; g.save(); g.lineWidth = 11; g.strokeStyle = INK; g.beginPath(); g.ellipse(cx + sw * i / n, y, 20, 7, 0, 0, Math.PI * 2); g.stroke(); g.lineWidth = 5; g.strokeStyle = '#d6dcea'; g.stroke(); g.restore(); }
+    const hx = cx + sw, hy = top - 72, k = 1.05; shape(g, c => { c.moveTo(hx, hy + 24 * k); c.bezierCurveTo(hx - 40 * k, hy - 4 * k, hx - 20 * k, hy - 32 * k, hx, hy - 12 * k); c.bezierCurveTo(hx + 20 * k, hy - 32 * k, hx + 40 * k, hy - 4 * k, hx, hy + 24 * k); c.closePath(); }, '#ff4a6a', 6); }
+  if (R.dessus === 'couettes') for (const s of [-1, 1]) { const x0 = cx + s * rxH * 0.72, y0 = hc - ryH * 0.86, x1 = x0 + s * 34 + sw, y1 = y0 - 46; stroke(g, [[x0, y0], [x0 + s * 24, y0 - 14], [x1, y1]], 15, INK); stroke(g, [[x0, y0], [x0 + s * 24, y0 - 14], [x1, y1]], 6, '#d6dcea'); ell(g, x1, y1, 20, 20, R.voyant || '#ff6fa0', 6); ell(g, x1 - 6, y1 - 7, 6, 5, '#ffffff', 0); }
+  if (R.dessus === 'ampoule') { shape(g, c => rrect(c, cx - 24, top - 24, cx + 24, top + 6, 8), '#c9d0de', 6); stroke(g, [[cx - 22, top - 10], [cx + 22, top - 10]], 4); shape(g, c => { c.moveTo(cx - 20, top - 24); c.bezierCurveTo(cx - 60, top - 62, cx - 36, top - 112, cx, top - 112); c.bezierCurveTo(cx + 36, top - 112, cx + 60, top - 62, cx + 20, top - 24); c.closePath(); }, '#fff3a0', 6); stroke(g, [[cx - 10, top - 30], [cx - 12, top - 62], [cx, top - 50], [cx + 12, top - 62], [cx + 10, top - 30]], 4, '#e88a1e'); }
+  if (R.coiffe === 'paille') {   // chapeau de paille à fleur en plastique ; l'hélice éventuelle est plantée dessus
+    shape(g, c => c.ellipse(cx, top + 14, rxH * 1.36, 25, 0, 0, Math.PI * 2), '#ffd98a', 7, 8); shape(g, c => { c.moveTo(cx - rxH * 0.74, top + 10); c.bezierCurveTo(cx - rxH * 0.7, top - 66, cx + rxH * 0.7, top - 66, cx + rxH * 0.74, top + 10); c.quadraticCurveTo(cx, top + 28, cx - rxH * 0.74, top + 10); c.closePath(); }, '#ffe2a0', 7, 10);
+    stroke(g, [[cx - rxH * 0.72, top - 2], [cx, top + 14], [cx + rxH * 0.72, top - 2]], 16, '#ff5a8a'); const fx = cx + rxH * 0.5, fy = top - 8; for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + 0.3; ell(g, fx + 17 * Math.cos(a), fy + 17 * Math.sin(a), 12, 12, '#ffffff', 4); } ell(g, fx, fy, 10, 10, '#ffc62e', 4); }
+  if (R.dessus === 'helice') { const y = top - (R.coiffe === 'paille' ? 78 : 30), k = Math.cos(t * 13 + seed); stroke(g, [[cx, y + 26], [cx, y]], 14, INK); stroke(g, [[cx, y + 26], [cx, y]], 6, '#c9d0de'); for (const s of [-1, 1]) shape(g, c => c.ellipse(cx + s * 38 * k, y, Math.abs(38 * k) + 5, 11, s * 0.06, 0, Math.PI * 2), s > 0 ? '#ff5a5a' : '#5ad0ff', 5); ell(g, cx, y, 10, 10, '#ffc62e', 5); }
+  if (R.coiffe === 'kepi') { shape(g, c => { c.moveTo(cx - rxH * 0.92, top + 22); c.lineTo(cx - rxH * 1.04, top - 40); c.quadraticCurveTo(cx, top - 84, cx + rxH * 1.04, top - 40); c.lineTo(cx + rxH * 0.92, top + 22); c.quadraticCurveTo(cx, top + 40, cx - rxH * 0.92, top + 22); c.closePath(); }, '#2a3a8a', 7, 10);
+    stroke(g, [[cx - rxH * 0.92, top + 6], [cx, top + 22], [cx + rxH * 0.92, top + 6]], 15, '#ffc62e'); if (!back) { shape(g, c => { c.moveTo(cx - rxH * 0.8 + av, top + 22); c.quadraticCurveTo(cx + av, top + 38, cx + rxH * 0.8 + av, top + 22); c.quadraticCurveTo(cx + av * 1.5, top + 74, cx - rxH * 0.8 + av, top + 22); c.closePath(); }, '#1c2450', 6); ell(g, cx + av, top - 24, 17, 17, '#ffc62e', 5); }
+    const on = Math.sin(t * 14) > 0; shape(g, c => { c.moveTo(cx - 24, top - 60); c.bezierCurveTo(cx - 24, top - 104, cx + 24, top - 104, cx + 24, top - 60); c.closePath(); }, on ? '#5ab8ff' : '#ff4a5a', 6); }
+  if (R.coiffe === 'toque') { shape(g, c => { c.moveTo(cx - rxH * 0.72, top + 18); c.lineTo(cx - rxH * 0.72, top - 28); c.bezierCurveTo(cx - rxH * 1.3, top - 40, cx - rxH * 0.95, top - 122, cx - rxH * 0.4, top - 98); c.bezierCurveTo(cx - rxH * 0.2, top - 140, cx + rxH * 0.3, top - 138, cx + rxH * 0.42, top - 98); c.bezierCurveTo(cx + rxH * 1.0, top - 120, cx + rxH * 1.28, top - 40, cx + rxH * 0.72, top - 28); c.lineTo(cx + rxH * 0.72, top + 18); c.quadraticCurveTo(cx, top + 34, cx - rxH * 0.72, top + 18); c.closePath(); }, '#ffffff', 7, 14); quadStroke(g, [cx - rxH * 0.7, top - 22], [cx, top - 8], [cx + rxH * 0.7, top - 22], 5, '#b8bcd8'); for (const k of [-0.3, 0.05, 0.36]) stroke(g, [[cx + k * rxH, top - 34], [cx + k * rxH * 1.15, top - 72]], 5, '#b8bcd8'); }
+  if (R.coiffe === 'melon') { shape(g, c => c.ellipse(cx, top + 14, rxH * 1.22, 22, 0, 0, Math.PI * 2), '#23263f', 7, 8); shape(g, c => { c.moveTo(cx - rxH * 0.82, top + 8); c.bezierCurveTo(cx - rxH * 0.84, top - 98, cx + rxH * 0.84, top - 98, cx + rxH * 0.82, top + 8); c.quadraticCurveTo(cx, top + 24, cx - rxH * 0.82, top + 8); c.closePath(); }, '#2d3152', 7, 12); stroke(g, [[cx - rxH * 0.8, top - 6], [cx, top + 9], [cx + rxH * 0.8, top - 6]], 14, '#e8203a'); }
+  if (R.klaxon) { const s = turn > 0.3 ? -1 : 1, kx = cx + s * rxH * 1.12, ky = hc - ryH * 0.42; stroke(g, [[kx - s * 6, ky + 6], [kx + s * 34, ky - 12]], 22, INK); stroke(g, [[kx - s * 6, ky + 6], [kx + s * 34, ky - 12]], 12, '#ffc62e'); shape(g, c => { c.moveTo(kx + s * 28, ky - 18); c.lineTo(kx + s * 66, ky - 50); c.quadraticCurveTo(kx + s * 86, ky - 22, kx + s * 74, ky + 14); c.lineTo(kx + s * 32, ky - 2); c.closePath(); }, '#ffc62e', 6); shape(g, c => c.ellipse(kx - s * 10, ky + 12, 17, 15, 0, 0, Math.PI * 2), '#e8203a', 5); }
+}
+
+// Le héros déguisé : passoire retournée sur la tête, peinture grise mal étalée, carton sur le ventre avec un cadran au feutre et des capsules.
+function peintureTete(g, { H, hc, rxH, ryH, back }) {
+  g.save(); g.beginPath(); g.ellipse(H.cx, hc, rxH - 3, ryH - 3, 0, 0, Math.PI * 2); g.clip(); g.fillStyle = WHITE_HEAD; g.beginPath(); g.moveTo(H.cx - rxH * 1.1, hc + ryH * 0.30); const n = 11;   // bas du visage : le blanc dépasse, bord de pinceau
+  for (let i = 0; i <= n; i++) { const u = i / n, px = H.cx - rxH + u * rxH * 2, e = Math.abs(u - 0.5) * 2; g.lineTo(px, hc + ryH * (0.94 - 0.50 * e * e) + (i % 2 ? 9 : -8)); }
+  g.lineTo(H.cx + rxH * 1.1, hc + ryH * 0.30); g.lineTo(H.cx + rxH * 1.1, hc + ryH * 1.2); g.lineTo(H.cx - rxH * 1.1, hc + ryH * 1.2); g.closePath(); g.fill();
+  g.globalAlpha = 0.5; for (const [a, b, l] of [[-0.62, -0.2, 0.4], [-0.72, 0.12, 0.3], [0.45, -0.32, 0.4], [0.58, 0.16, 0.3]]) stroke(g, [[H.cx + a * rxH, hc + b * ryH], [H.cx + (a + l * 0.5) * rxH, hc + (b - 0.05) * ryH]], 6, '#ffffff'); g.restore();   // traces de poils du pinceau
+  if (!back) { g.save(); g.fillStyle = 'rgba(255,255,255,0)'; g.restore(); }
+}
+
+function passoire(g, col, { H, hc, rxH, ryH, turn }) {
+  const c0 = col === true ? '#b9c4d6' : col, cx = H.cx, y = hc - ryH * 0.44, w = rxH * 1.13, top = hc - ryH * 1.42, dx = turn * 10;
+  for (const s of [-1, 1]) { g.save(); g.lineWidth = 20; g.strokeStyle = INK; g.beginPath(); g.ellipse(cx + s * (w + 8), y - 6, 22, 15, 0, 0, Math.PI * 2); g.stroke(); g.lineWidth = 9; g.strokeStyle = mul(c0, 0.86); g.stroke(); g.restore(); }   // deux anses
+  const d = (c) => { c.moveTo(cx - w, y); c.bezierCurveTo(cx - w * 1.0, top - 8, cx + w * 1.0, top - 8, cx + w, y); c.quadraticCurveTo(cx, y + 26, cx - w, y); c.closePath(); };
+  shape(g, d, c0, 0, 0); celShade(g, d, mul(c0, 0.78), -20, -12, c0, 8);
+  g.save(); g.beginPath(); d(g); g.clip(); for (let r = 0; r < 4; r++) for (let i = -4; i <= 4; i++) { const v = (r + 0.7) / 4.4, k = Math.sin(Math.min(1, v + 0.18) * Math.PI / 2), px = cx + dx + (i + (r % 2) * 0.5) * 30 * k; ell(g, px, top + 14 + v * (y - top - 8) + 8 * Math.cos(i / 4) * v, 6.5, 6.5, mul(c0, 0.42), 0); }
+  g.globalAlpha = 0.65; stroke(g, [[cx - w * 0.66, y - 40], [cx - w * 0.36, top + 22]], 13, '#ffffff'); g.restore();
+  shape(g, d, null, LW + 1);
+  const b = (c) => { c.moveTo(cx - w - 9, y - 12); c.quadraticCurveTo(cx, y + 18, cx + w + 9, y - 12); c.lineTo(cx + w + 9, y + 9); c.quadraticCurveTo(cx, y + 42, cx - w - 9, y + 9); c.closePath(); }; shape(g, b, mul(c0, 1.08), 7, 8);
+}
+
+function cartonTorse(g, col, { cx, shoulderY, hip, S, bw, back }) {
+  const c0 = col === true ? '#d9a566' : col, w = 101 * S, y0 = shoulderY + 40, y1 = hip + 4, f = '#3a2a6a';
+  shape(g, c => rrect(c, cx - w, y0, cx + w, y1, 7), c0, 7, 12); shape(g, c => rrect(c, cx - w, y0, cx + w, y0 + 22, 5), mul(c0, 0.86), 5);   // rabat
+  for (const s of [-1, 1]) stroke(g, [[cx + s * 58, y0 + 4], [cx + s * 52, shoulderY + 6]], 16, INK), stroke(g, [[cx + s * 58, y0 + 4], [cx + s * 52, shoulderY + 6]], 9, '#cfd6e4');   // bretelles en ruban adhésif
+  if (back) { shape(g, c => rrect(c, cx - 14, y0 + 22, cx + 14, y1, 2), '#e9dcc0', 3); return; }
+  const gy = y0 + 74; g.save(); g.lineWidth = 6; g.strokeStyle = f; g.beginPath(); g.ellipse(cx - 34, gy, 35, 33, 0.1, 0, Math.PI * 1.96); g.stroke(); g.restore(); stroke(g, [[cx - 35, gy + 3], [cx - 18, gy - 17]], 6, '#e8203a'); for (const a of [-2.5, -2.0, -1.57, -1.1, -0.6]) stroke(g, [[cx - 34 + 23 * Math.cos(a), gy + 22 * Math.sin(a)], [cx - 34 + 30 * Math.cos(a), gy + 29 * Math.sin(a)]], 4, f);   // cadran au feutre
+  ['#e8203a', '#3fae5a', '#3f8cff'].forEach((k, i) => { ell(g, cx + 34 + (i % 2) * 28, y0 + 48 + i * 30, 13, 13, k, 5); ell(g, cx + 34 + (i % 2) * 28, y0 + 48 + i * 30, 6, 6, mul(k, 1.3), 0); });   // capsules
+  for (let i = 0; i < 2; i++) stroke(g, [[cx - 68, y0 + 130 + i * 18], [cx - 30, y0 + 126 + i * 18], [cx + 8, y0 + 131 + i * 18]], 5, f);
+}
+
 export function drawTOI(g, o, x, P, opts) {
   const t = opts.t || 0, seed = opts.seed || 1, facing = opts.facing || 0;
   const sit = P.mode === 'sit', walk = P.mode === 'stroll' || P.mode === 'march';
@@ -365,7 +472,8 @@ export function drawTOI(g, o, x, P, opts) {
   const torsoH = (kid ? 230 : 290);
   const shoulderY = hip - torsoH + breathe;
   const rxH = kid ? 118 : 122, ryH = kid ? 112 : 116;
-  const headCol = opts.white ? WHITE_HEAD : (o.skin || '#f2caa8');
+  const R = x.robot || null;   // 23/12 robots (longue « dernier humain ») : { metal, plaque, gant, forme, dessus, coiffe, torse } ; voir robotTete / robotTorse
+  const headCol = R ? (R.plaque || '#eef6ff') : x.peinture ? x.peinture : opts.white ? WHITE_HEAD : (o.skin || '#f2caa8');
   const lean = (P.tilt || 0) * 1.8;
   const cx = 300 + lean * 0.4 + (J ? J.decal * S : 0);
   const hc = shoulderY - ryH * 0.92 + (P.headTilt || 0) * 0.6;
@@ -457,7 +565,8 @@ export function drawTOI(g, o, x, P, opts) {
       if (c0 - c1 > 8 * S) for (const f of [-0.5, -0.17, 0.17, 0.5]) { const ox = -uy * f * 46 * S, oy = ux * f * 46 * S;
         stroke(g, [[p0[0] + ox + ux * 6 * S, p0[1] + oy + uy * 6 * S], [p1[0] + ox - ux * 2 * S, p1[1] + oy - uy * 2 * S]], 2.2, shadeCol(cc, 0.5)); } }
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
-    const hcol = opts.white ? '#ffffff' : headCol;
+    if (R) robotBras(g, a, S, a.far ? mul(sleeve, 0.85) : sleeve);
+    const hcol = R ? (R.gant || mul(R.metal, 1.12)) : opts.white ? '#ffffff' : headCol;
     glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX, a.forme);
   };
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
@@ -470,7 +579,7 @@ export function drawTOI(g, o, x, P, opts) {
   shape(g, torso, jacket, 0, 0);
   celShade(g, torso, mul(jacket, 0.78), -34, 0, jacket, 26);
   shape(g, torso, null);
-  if (J && !o.dress) {   // 21/12 bas du sweat côtelé et plis (taille, aisselles) : le tissu vit, ce n'est plus un aplat
+  if (J && !o.dress && !R) {   // 21/12 bas du sweat côtelé et plis (taille, aisselles) : le tissu vit, ce n'est plus un aplat
     const pc = shadeCol(jacket, 0.5), yb = hip - 18;
     if (!x.topStyle && !x.cardigan) { g.save(); g.beginPath(); torso(g); g.clip();
       quadStroke(g, [cx - bw - 12, yb], [cx, yb + 15], [cx + bw + 12, yb], 5, pc);
@@ -479,7 +588,8 @@ export function drawTOI(g, o, x, P, opts) {
       quadStroke(g, [cx + k * (tw - 8), shoulderY + 92], [cx + k * (tw - 22), shoulderY + 100], [cx + k * (tw - 34), shoulderY + 92], 4, pc); }
   }
   g.save(); if (ba > 0.02) { g.translate(cx + bs * ba * 34, 0); g.scale(1 - 0.55 * ba, 1); g.translate(-cx, 0); }   // détails du devant (col, cordons, poche) qui glissent vers l'avant quand le corps tourne
-  if (BACK) {   // capuche dans le dos
+  if (R) robotTorse(g, R, { cx, shoulderY, hip, S, bw, tw, jacket, t, seed, back: BACK, sit });
+  else if (BACK) {   // capuche dans le dos
     if (!o.dress && !x.tie) { shape(g, c => { c.moveTo(cx - 58 * S, shoulderY + 4); c.quadraticCurveTo(cx, shoulderY - 18, cx + 58 * S, shoulderY + 4); c.quadraticCurveTo(cx + 50 * S, shoulderY + 92, cx, shoulderY + 104); c.quadraticCurveTo(cx - 50 * S, shoulderY + 92, cx - 58 * S, shoulderY + 4); c.closePath(); }, mul(jacket, 0.86), 6);
       stroke(g, [[cx, shoulderY + 104], [cx, hip - 10]], 4, mul(jacket, 0.7)); }
   } else if (x.tie) {   // chemise + cravate (prof, patron)
@@ -540,9 +650,15 @@ export function drawTOI(g, o, x, P, opts) {
   g.save();
   if (P.headTilt) { g.translate(H.cx, shoulderY); g.rotate(P.headTilt * Math.PI / 180 * 0.8); g.translate(-H.cx, -shoulderY); }
   const head = (c) => c.ellipse(H.cx, hc, rxH, ryH, 0, 0, Math.PI * 2);
+  if (x.carton) cartonTorse(g, x.carton, { cx, shoulderY, hip, S, bw, back: BACK });
+  if (R) { robotTete(g, R, { H, hc, rxH, ryH, turn: BACK ? 0 : (opts.turn ?? facing * 0.6), back: BACK, t, seed, parle: P.talkOpen || 0 }); }
+  else {
   shape(g, head, headCol, 0, 0);
   celShade(g, head, opts.white ? (SOFT() ? '#cdc6ea' : '#dcd8ee') : mul(headCol, SOFT() ? 0.8 : 0.86), -26, -14, headCol, 22);
-  shape(g, head, null, LW + 1);
+  if (x.peinture) peintureTete(g, { H, hc, rxH, ryH, back: BACK });
+  shape(g, head, null, LW + 1); }
+  if (BACK && R) { robotCoiffe(g, R, { H, hc, rxH, ryH, t, seed, turn: 0, back: true });
+    g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); if (opts.onHead) opts.onHead(H.cx, hc, ryH); return; }
   if (BACK) {   // arrière de la tête : cheveux qui couvrent le crâne (rien pour le héros chauve)
     const hasHair = (!opts.white || opts.hairOnWhite) && o.hat !== null, hcol = o.hat === 'cap' ? (o.cap || '#3a3a5a') : (o.hair || '#3a2416');
     if (hasHair && x.hairStyle === 'bob') {   // 11/12 carré vu de dos (TOI) : casque noir qui descend sous le menton, bas festonné
@@ -554,6 +670,7 @@ export function drawTOI(g, o, x, P, opts) {
       const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.03, hc + low * 0.6); c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
+    if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: 0 });
     if (opts.extraHead) opts.extraHead(g, { H, hc });
     g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); if (opts.onHead) opts.onHead(H.cx, hc, ryH); return;
   }
@@ -623,7 +740,7 @@ export function drawTOI(g, o, x, P, opts) {
     ell(g, H.cx + rxH * 0.95, (y0 + y1) / 2 + 6, 16, 14, x.headband, 5); shape(g, c => { c.moveTo(H.cx + rxH * 0.98, (y0 + y1) / 2); c.lineTo(H.cx + rxH * 1.3, y0 - 20); c.lineTo(H.cx + rxH * 1.24, y1 + 10); c.closePath(); }, x.headband, 5); }
   if (F.tear) for (const k of [-1, 1]) { if (ts && k === ts && at > 0.3) continue; const lx = eyeX(k) + k * 6, ly = ey + 26 + ((opts.t || 0) * 0.9 % 1) * 26;   // larme qui coule
     shape(g, c => { c.moveTo(lx, ly - 15); c.quadraticCurveTo(lx + 13, ly + 5, lx, ly + 12); c.quadraticCurveTo(lx - 13, ly + 5, lx, ly - 15); }, '#7fd0ff', 5); }
-  if (F.sweat || P.expr === 'nervous') shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);
+  if (!R && (F.sweat || P.expr === 'nervous')) shape(g, c => { const sx = H.cx + rxH * 0.78, sy = hc - ryH * 0.55; c.moveTo(sx, sy - 22); c.quadraticCurveTo(sx + 16, sy, sx, sy + 10); c.quadraticCurveTo(sx - 16, sy, sx, sy - 22); }, '#9fd8ff', 5);
   if (P.notes) for (let i = 0; i < 2; i++) { const k = (t * 0.6 + i * 0.5) % 1, nx = H.cx + rxH * (0.6 + 0.3 * i) + Math.sin((t + i) * 3) * 12, ny = hc - ryH * 0.9 - k * 90;   // 14/12 notes de musique (fredonne / joue)
     g.globalAlpha = 1 - k; g.fillStyle = INK; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.ellipse(nx, ny, 11, 8, -0.4, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.moveTo(nx + 9, ny - 2); g.lineTo(nx + 9, ny - 42); g.lineTo(nx + 24, ny - 32); g.stroke(); g.globalAlpha = 1; }
@@ -643,6 +760,8 @@ export function drawTOI(g, o, x, P, opts) {
   if (x.oldHair) for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.6) continue; const hx = H.cx + s2 * rxH * 0.93, hy = hc - ryH * 0.05;
     shape(g, c => { c.moveTo(hx, hy - 40); c.quadraticCurveTo(hx + s2 * 34, hy - 30, hx + s2 * 26, hy + 6); c.quadraticCurveTo(hx + s2 * 36, hy + 14, hx + s2 * 14, hy + 34); c.quadraticCurveTo(hx - s2 * 4, hy + 10, hx, hy - 40); c.closePath(); }, x.oldHair, 5); }
   if (x.bandage) { g.save(); g.translate(H.cx + 40, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -40, -12, 40, 12, 6), '#f2cfa6', 5); g.restore(); }
+  if (R) robotCoiffe(g, R, { H, hc, rxH, ryH, t, seed, turn: opts.turn ?? facing * 0.6, back: false });
+  if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: opts.turn ?? facing * 0.6 });
   if (opts.extraHead) opts.extraHead(g, { H, hc });
   g.restore();
   // ---- bras devant (gestes)

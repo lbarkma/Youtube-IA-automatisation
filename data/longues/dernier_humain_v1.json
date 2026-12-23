@@ -90,7 +90,7 @@
   "maman": "FA",
   "puce": "F",
   "turbine": "EMuO6fFLrXKOryHzij6K",
-  "klaxon": "H",
+  "klaxon": "V",
   "boulon": "H",
   "ampoule": "G",
   "lea": "F",
@@ -200,7 +200,7 @@
     },
     {
      "who": "narr",
-     "text": "Ta mère est une nounou, modèle N-4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi."
+     "text": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi."
     },
     {
      "who": "puce",
@@ -268,7 +268,7 @@
     },
     {
      "who": "narr",
-     "text": "Elle s'arrête aujourd'hui. À 8 h 12."
+     "text": "Elle s'arrête aujourd'hui. À 8 heures 12."
     }
    ]
   },
