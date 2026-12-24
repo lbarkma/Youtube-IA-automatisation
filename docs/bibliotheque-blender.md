@@ -97,3 +97,4 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Lampe de couleur près d'un perso (portique rouge) : rester faible, sinon le visage et ses traits disparaissent.
 - Une coiffe portée par un personnage important (le melon de l'inspecteur) ne se donne jamais à un figurant.
 - Geste d'un seul bras dans une paire `['repos', …]` : prendre un nom à un bras (`salut`, pas `coucou`).
+- Relecture de « dernier humain » (24/12) : `mains_bouche` et `joues` couvrent les yeux des têtes de robot (écran bas) → `supplie`, `frotte` ou `hausse` ; tasse au visage : garder `gobelet`, pas `boit` ; fumée d'un plat entre la caméra et un visage : couper la plage de ce plan ; « IV » se touchent dans la police des panneaux → `_texte()` de `decor_ville_robots` écarte les lettres ; objet `liste` (cases cochées, sans texte) pour un contrôleur, `carnet` porte un prix « 15 € » ; `coule` ne passe plus sur les yeux (joue opposée au regard).
