@@ -152,7 +152,53 @@ Contrôle à passer avant de payer les voix. Il croise nos mesures (Studio, TikT
 
 Un Short déjà rendu se corrige sans rendu ni voix : `scripts/blender/exemples/mensonges_1/6_debut_rapide.py` remonte les 6 premières secondes.
 
+## Pourquoi MAMIE a marché (24/12), et comment refaire ces chiffres
+
+Bryan (24/12) : « Pourquoi le short mamie a bien marché ? Analyse-le, il faut qu'on fasse beaucoup plus souvent ce genre de stats. »
+
+Relevé Studio du 24/12 vers 14h20 :
+
+| Short | Vues | Ont continué | Durée vue | J'aime | Abonnés | Fabrication |
+|---|---|---|---|---|---|---|
+| MAMIE (1:15, sorti le 23/12) | 108 200 en 26 h | 77,8 % | 1:01 (81 %) | 1 900 | +199 | Blender |
+| NOTE (0:43, 19/12) | 59 500 | 75,6 % | 0:39 (89 %) | 1 400 | +179 | Blender |
+| CHANCES (0:55, 22/12) | 21 800 | 73,9 % | 0:48 (85 %) | 685 | +60 | Blender |
+| Pensées des PARENTS (0:39, 14/12) | 25 500 | 78,0 % | 0:37 (93 %) | 1 000 | | 2D |
+| 1 an avant la mort de ta MÈRE (0:51, 6/12) | 13 000 | 75,1 % | 0:36 (70 %) | 268 | | 2D |
+| FOIS on pense à toi (0:31, 21/12) | 4 300 | 73,6 % | 0:38 | 85 | | 2D |
+| POURCENTAGE (0:33, 22/12) | 2 700 | 65,8 % | 0:28 (85 %) | 84 | | 2D |
+| MENSONGES (0:51, 24/12, seulement 2 h 30) | 1 600 | 63,4 % | 0:43 (84 %) | 65 | +8 | Blender |
+
+**Ce qui est mesuré**
+- MAMIE est le Short qu'on regarde le plus longtemps : 1:01 en moyenne. Il est long ET il tient, ce que nos Shorts longs d'avant ne faisaient pas (bus, 74 s : 40 %).
+- 343 commentaires lus : environ 220 choisissent Mamie, 65 choisissent Léa, 15 veulent les deux. Une vingtaine répondent avec LEUR mamie (« 0, elle est morte », « elle a toujours été là quand j'étais triste »).
+- Les gens défendent leur vote avec une phrase que tout le monde connaît : « une crush, ça se remplace, pas une mamie » (une vingtaine), « les potes avant les meufs » (16 sous NOTE, 7 sous CHANCES).
+- Le public n'est pas surtout ado : sous NOTE, 48 % des vues viennent des 35-54 ans et 22 % des 13-17 ans. La télé est le 1er appareil (47 % du temps de visionnage pour NOTE, 48 % pour MAMIE). Ça ressemble à des familles qui regardent ensemble.
+- Ailleurs, en français, le même thème marche aussi (vidIQ, 24/12) : « Il ne te reste que 30 dimanches avec ta grand-mère » 771 000 vues, « Il ne frappera pas toujours à ta porte » (papa) 1,2 million, tous les deux environ 1 min.
+
+**Ce qui est supposé** (un seul gros succès ne prouve rien ; Noël et le hasard ont pu aider)
+- MAMIE, NOTE et CHANCES sont construits pareil. TRAHISON, ÂGE MENTAL, ÉCRAN et COMPTE EN BANQUE sont plutôt des galeries : 5 ou 6 personnes, une blague chacune, et un choix qui arrive dans les dernières secondes. MENSONGES est entre les deux (galerie au début, histoire de la bague ensuite).
+- La courbe de rétention de MAMIE n'est pas encore dans Studio. À relire à partir du 25/12.
+
+**La structure à reprendre**
+1. **Quelqu'un que tout le monde a** (mamie, papa, petite sœur, chien, meilleur ami), seul dans la 1re image, avec un petit chiffre rouge qui fait mal.
+2. **Trois personnes, pas plus** : une qui rassure ou fait rire, la crush, et celle qu'on néglige.
+3. **Le chiffre bouge à cause de TOI.** Tu agis, il monte ; tu négliges quelqu'un, il tombe. Un chiffre qui ne fait que s'afficher est une blague, pas une histoire.
+4. **Une petite faute ordinaire au début** (« Dimanche prochain ! »), qui revient plus loin.
+5. **Un retournement vers la moitié** : le chiffre ne voulait pas dire ce qu'on croyait, et c'est ta faute (« Ce n'est pas le temps qu'il lui reste. C'est le nombre de fois où TOI, tu viendras. »).
+6. **Un choix entre deux personnes**, avec une heure limite. Le bon test : le spectateur peut défendre son vote avec une phrase que sa famille dit déjà.
+7. **La dernière phrase demande sa réponse à lui** (« Et ta mamie à toi… il te reste combien de fois ? »).
+8. **60 à 75 s si l'histoire le mérite.** On ne coupe plus une bonne histoire à 35 s, et on n'allonge jamais une galerie.
+
+**Rythme** : viser un Short sur deux de ce type. Changer à chaque fois la personne, l'unité du chiffre et la faute, parce qu'une copie fait moins que l'original (NOTE 59 500, puis CHANCES 21 800).
+
+**Contrôle avant de payer les voix** : barrer le chiffre du script. S'il reste une suite de blagues, c'est une galerie, on réécrit. S'il reste quelqu'un qu'on a blessé et qu'on peut encore rattraper, on garde.
+
+Scripts prêts dans ce format : `data/shorts-blender/appel_1.json` (Papa attend ton appel, soir du 31/12) et `data/shorts-blender/chien_1.json` (combien de promenades avec ton chien).
+
 ## Décors des Shorts Blender (21/12)
 
 Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §20).
 Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet choc entre en entier dans l'image.
+
+Décors, gestes, objets et étapes déjà prêts : `docs/bibliotheque-blender.md`. À compléter à chaque Short.

@@ -57,7 +57,10 @@
  },
  "voices": {
   "lea": "F",
-  "soeur": "F"
+  "soeur": "F",
+  "pere": "H",
+  "prof": "H",
+  "theo": "G"
  },
  "scenes": [
   {

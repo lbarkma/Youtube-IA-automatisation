@@ -49,7 +49,9 @@
  },
  "voices": {
   "mere": "FA",
-  "lea": "F"
+  "lea": "F",
+  "prof": "H",
+  "theo": "G"
  },
  "scenes": [
   {
