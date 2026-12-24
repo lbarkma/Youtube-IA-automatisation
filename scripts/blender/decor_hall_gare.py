@@ -161,12 +161,12 @@ def sphere(nom, r, loc, m):
     return o
 
 
-def image(nom, path, w, h, loc, rot, emit=0.0):
+def image(nom, path, w, h, loc, rot, emit=0.0, rond=False):
     """Panneau plat portant une image (enseigne, affiche, tableau). rot=(pi/2, 0, a) : debout, face vers -Y tournée de a."""
     def fn(bm):
-        vs = [bm.verts.new(v) for v in [(-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0)]]
-        f = bm.faces.new(vs); uv = bm.loops.layers.uv.new()
-        for l, c in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+        cs = [(0.5 + 0.5 * math.cos(i * math.pi / 24), 0.5 + 0.5 * math.sin(i * math.pi / 24)) for i in range(48)] if rond else [(0, 0), (1, 0), (1, 1), (0, 1)]
+        f = bm.faces.new([bm.verts.new(((u - 0.5) * w, (v - 0.5) * h, 0)) for u, v in cs]); uv = bm.loops.layers.uv.new()
+        for l, c in zip(f.loops, cs):
             l[uv].uv = c
     m = bpy.data.materials.new(nom); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path)
@@ -373,7 +373,7 @@ def hall(sc, ph, tmp='/tmp/hall', piano=(0.0, 0.0), heure=(5, 0)):   # heure = c
     for k, x in enumerate((-3.0, 3.0)):
         box(f'tab_cadre_{k}', (3.4, 0.25, 1.6), (x, Y1 - 0.5, 7.2), noir, bevel=0.04)
         image(f'tableau_{k}', tableau_img(tmp, f'tableau_{k}', lignes[k * 3:k * 3 + 3] + lignes[:3] if k else lignes), 3.2, 1.4, (x, Y1 - 0.64, 7.2), (math.pi / 2, 0, 0), emit=1.3)
-    cyl('horloge_bord', 0.75, 0.22, (0, Y1 - 0.55, 7.6), fer, rot=(math.pi / 2, 0, 0), n=48)
+    cyl('horloge_bord', 0.75, 0.22, (0, Y1 - 0.55, 7.05), fer, rot=(math.pi / 2, 0, 0), n=48)
     from PIL import Image, ImageDraw
     im = Image.new('RGB', (512, 512), (252, 248, 238)); d = ImageDraw.Draw(im)
     for i in range(12):
@@ -382,7 +382,7 @@ def hall(sc, ph, tmp='/tmp/hall', piano=(0.0, 0.0), heure=(5, 0)):   # heure = c
     am, ah = heure[1] * math.pi / 30, (heure[0] % 12 + heure[1] / 60) * math.pi / 6
     d.line([256, 256, 256 + 176 * math.sin(am), 256 - 176 * math.cos(am)], fill=(30, 30, 40), width=14); d.line([256, 256, 256 + 120 * math.sin(ah), 256 - 120 * math.cos(ah)], fill=(30, 30, 40), width=20)
     d.line([256, 256, 256 + 190 * math.sin(4.1), 256 - 190 * math.cos(4.1)], fill=(210, 40, 40), width=6); im.save(os.path.join(tmp, 'cadran.png'))
-    image('cadran', os.path.join(tmp, 'cadran.png'), 1.3, 1.3, (0, Y1 - 0.67, 7.6), (math.pi / 2, 0, 0), emit=0.6)
+    image('cadran', os.path.join(tmp, 'cadran.png'), 1.3, 1.3, (0, Y1 - 0.67, 7.05), (math.pi / 2, 0, 0), emit=0.6, rond=True)   # sous l'enseigne : ne cache pas « GARE CENTRALE »
     p = panneau_img(tmp, 'gare_centrale', 'GARE CENTRALE', 2000, 240, (36, 90, 74), encre=(250, 226, 150))
     image('enseigne_gare', p, 7.0, 0.84, (0, Y1 - 0.34, 8.45), (math.pi / 2, 0, 0), emit=0.5)
 

@@ -68,7 +68,7 @@ if s.dec == 'U':
 
 if s.dec == 'S':
     import decor_fete as FE
-    pl = FE.salle(s.sc, 'BONNE ANNÉE', 'nouvel_an', FPS, D); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 12.0; LE = (-.05, 1.2, 0)
+    pl = FE.salle(s.sc, 'BONNE ANNÉE', 'nouvel_an', FPS, D, haut_titre=.34); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 12.0; LE = (-.05, 1.2, 0)
     s.cartes(JS, {'lea': LE, 'ami1': pl['fond_g'], 'ami2': pl['fond_d']}); lx, ly = LE[:2]
     S('a2', (lx + .18, ly - 1.75, 1.42), (lx + .15, ly - 1.55, 1.42), (lx, ly, F0 + .20), lens=28, focus=co('lea'))
     S('l1', (lx - .1, ly - 2.7, 1.45), (lx - .08, ly - 2.45, 1.45), (lx, ly, F0 + .12), lens=25, fstop=5.6, focus=co('lea'))
@@ -78,7 +78,7 @@ if s.dec == 'S':
     S('l5', (lx + .1, ly - 2.3, 1.42), (lx + .08, ly - 2.05, 1.44), (lx, ly, F0 + .14), lens=25, fstop=4, focus=co('lea'))
     S('l6', (lx + .2, ly - 1.6, 1.42), (lx + .18, ly - 1.5, 1.42), (lx, ly, F0), lens=29, focus=co('lea'))
     S('l7', (lx - .1, ly - 1.45, 1.42), (lx - .08, ly - 1.28, 1.42), (lx, ly, F0 + .02), lens=30, focus=co('lea'))
-    s.C.installer(); X = CH(); t0 = R['i_lea']; X.poser('lea', [(0, '3'), (t0 + .28, '2'), (t0 + .55, '0')], plages=[(0, R['l4'])], **J)
+    s.C.installer(); X = CH(); t0 = R['i_lea']; X.poser('lea', [(0, '3'), (t0 + .28, '2'), (t0 + .55, '0')], plages=[(0, R['l4'])], **dict(J, haut=121))
     VISE = {'lea': [[0, (lx - .9, -1.0, 1.1)], [R['l2'], (lx + .8, -1.0, 1.1)], [t0, (lx - .5, -1.6, 1.4)], [R['l6'], (lx + .7, -1.0, 1.4)]], 'ami1': (-.6, 1.0, 1.4), 'ami2': (.4, 1.0, 1.4)}
 
 if s.dec == 'G':
