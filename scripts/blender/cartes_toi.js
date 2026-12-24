@@ -229,7 +229,7 @@ const SPR = {
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
-const TEXTES = new Set(Object.keys(SPR).filter((k) => String(SPR[k][1]).includes('fillText')));
+const TEXTES = new Set(Object.keys(SPR).filter((k) => ['fillText', 'COMPTEUR('].some((m) => String(SPR[k][1]).includes(m))));
 // « nom_m » = même objet dessiné en miroir : à demander quand la carte du perso est retournée (il regarde à gauche), pour que le texte reste lisible.
 window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
   if (n.endsWith('_m') && !(n in SPR) && !CACHE_.has(n)) { const b = this.get(n.slice(0, -2)); if (!b) return null; const c = document.createElement('canvas'); c.width = b.img.width; c.height = b.img.height; const h = c.getContext('2d'); h.translate(c.width, 0); h.scale(-1, 1); h.drawImage(b.img, 0, 0); CACHE_.set(n, { img: c, w: b.w, h: b.h }); }

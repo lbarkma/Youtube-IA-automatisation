@@ -2,7 +2,7 @@
 import math, sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI.parents[2]), str(ICI), str(ICI.parent)]
-import bpy
+import bpy, mathutils
 import temps
 from temps import D, DEB as R, E, FIN, FPS, T, w
 import cartes_toi
@@ -88,18 +88,20 @@ if s.dec == 'C':
 
 if s.dec == 'S':
     P = LR.appart_soir(s.sc, heure='21:00'); LR._effacer('tb_pois', 'tb_pois_b', 'tb_pois_e', 'tb_rev', 'tb_rev_f', 'tb_rev_c', 'tb_rev_p', 'tb_rev_a', 'tb_mou', 'tb_mou_p'); DF = (-.10, .30, 2.74); BIP = [(R['aa3'], FIN['aa3']), (R['bb2'], FIN['bb2']), (R['bb4'], FIN['bb4'])]; LR.detecteur_fumee(DF, FPS, BIP)
+    bpy.context.view_layer.update()   # la chaise de gauche passe devant le tablier de Maman : on l'enlève
+    for o in [o for o in bpy.data.objects if o.name.split('.')[0] in ('ass', 'dos', 'pied') and (o.matrix_world @ mathutils.Vector(o.bound_box[0])).x < -1]: bpy.data.objects.remove(o)
     H0, H1, MA, PU, MD, ME, HD = (-.10, .32, 0), (-1.35, .28, 0), (-1.75, 1.35, 0), (1.15, .75, 0), (1.95, .85, 0), (-1.75, 1.55, 0), (-.55, .55, 0)
     s.cartes(JS, {'hero': H0, 'puce': PU, 'maman': MA}); h = co('hero')
     s.placer('maman', [(0, MA), (R['cc1'], (2.0, 1.0, 0)), (R['ee1'], ME)] + tremble(ME, (R['ee2'], R['ee3']), a=.007)[1:] + [(R['ff2'], (-1.35, 1.75, 0))]); s.placer('puce', [(0, (1.35, 1.65, 0)), (R['cc1'], PU), (R['ff2'], (-.75, 1.80, 0))])
-    k.aller('hero', [(0, H0), (R['bb1'] - .06, H0), (R['bb1'], H1), (FIN['bb1'] - .05, (-.35, .30, 0)), (R['bb3'] - .06, (-.35, .30, 0)), (R['bb3'], (-1.0, .28, 0)), (FIN['bb3'] - .05, (-.25, .28, 0)), (R['cc1'] - .06, (-.15, .28, 0)), (R['cc1'], (.35, .72, 0)), (R['ee1'] - .06, (.35, .72, 0)), (R['ee1'], HD), (R['gg1'] - .06, HD), (R['gg1'], (1.35, .85, 0))])
+    k.aller('hero', [(0, H0), (R['bb1'] - .06, H0), (R['bb1'], H1), (FIN['bb1'] - .05, (-.35, .30, 0)), (R['bb3'] - .06, (-.35, .30, 0)), (R['bb3'], (-.80, 1.78, -.32)), (FIN['bb3'] - .05, (.10, 1.78, -.32)), (R['cc1'] - .06, (-.15, .28, 0)), (R['cc1'], (.35, .72, 0)), (R['ee1'] - .06, (.35, .72, 0)), (R['ee1'], HD), (R['gg1'] - .06, HD), (R['gg1'], (1.35, .85, 0))])
     x, y, z = DF
     S('aa1', (x + .35, y - 1.15, 1.95), (x + .28, y - 1.0, 2.0), (x, y, 2.66), lens=36, fstop=5.6)
     S('aa2', (-1.05, -1.75, .78), (-.92, -1.60, .82), (-.08, .35, 1.72), lens=24, fstop=8)
-    fixe('aa3', (.28, -1.02, 1.42), (-.06, .32, 1.98), lens=25, fstop=8)
+    fixe('aa3', (.28, -1.02, 1.42), (-.06, .32, 2.12), lens=21, fstop=8)
     fixe('bb1', (-.55, -1.55, 1.10), (-.55, .30, 1.28), lens=27, fstop=8)
     fixe('bb2', (-.05, -.95, 1.46), (-.33, .30, 1.56), lens=30, focus=h)
-    S('bb3', (-.30, -1.45, .42), (-.12, -1.40, .42), (-.58, .28, .82), (-.30, .28, .82), lens=28, fstop=5.6)
-    fixe('bb4', (.55, -1.35, .70), (-.10, .30, 1.62), lens=23, fstop=8)
+    fixe('bb3', (-.38, -.46, 1.10), (-.38, 1.16, 1.16), lens=38, fstop=5.6)   # la passoire qui file derrière la table
+    fixe('bb4', (.55, -1.35, .70), (-.10, .30, 1.80), lens=22, fstop=8)
     fixe('cc1', (.98, -.60, 1.00), (1.15, .75, 1.04), lens=33, focus=co('puce'))
     S('cc2', (1.32, -.62, 1.02), (1.28, -.50, 1.02), (1.15, .75, 1.04), lens=34, focus=co('puce'))
     fixe('cc3', (1.12, -1.55, 1.36), (1.15, .82, 1.28), lens=27, fstop=5.6)

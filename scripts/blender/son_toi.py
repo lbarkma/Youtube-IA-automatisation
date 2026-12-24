@@ -156,7 +156,7 @@ def berceuse(duree, bpm=66):
         for pos, m in air:
             tk = (r * 16 + pos) * b
             if tk < duree: _place(buf, note_piano(m, .5, 3.0), tk, .42, .2); _place(buf, note_marimba(m, .4, 1.4), tk, .16, .3)
-    return buf[:int(duree * SR)]
+    return buf[:int(duree * SR)] * 1.6
 
 
 # ------------------------------------------------------------------ ambiance

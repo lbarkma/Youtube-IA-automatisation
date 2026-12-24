@@ -5,7 +5,7 @@ import importlib.util, json, sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent
 # petites secousses sur les chocs : plan → [début, fin (dans le plan), pixels]
-SECOUSSE = {'ch2': {}, 'ch3': {}, 'ch4': {'aa3': [0, .3, 6], 'bb2': [0, .3, 6], 'jj3': [.05, .3, 6]}, 'ch5': {'l2': [0, .35, 16], 'k2': [0, .25, 6], 'zz2': [.1, .3, 6]}}
+SECOUSSE = {'ch2': {}, 'ch3': {}, 'ch4': {'aa3': [0, .3, 6], 'bb2': [0, .3, 6], 'jj3': [.05, .3, 6]}, 'ch5': {'m1': [0, .5, 18], 'k2': [0, .25, 6], 'zz2': [.1, .3, 6]}}
 
 
 def ecrire(ch, plus=None):
