@@ -40,6 +40,20 @@ def recaler(mots, a, b, sil):
     X, Y = zip(*([(mots[0][1], a)] + [(mots[j][1], s) for j, s in best[(len(J), len(S))][1]] + [(max(m[2] for m in mots), b)])); return lambda t: float(np.interp(t, X, Y))
 
 
+def extraits(v, ligne, plages):
+    """Garde seulement des bouts d'une réplique déjà enregistrée. ligne = réplique du minutage (mots datés), plages = [[1er mot, dernier mot], …]
+    en numéros. La coupe tombe au creux de voix le plus proche de la frontière estimée entre deux mots (±0,16 s), jamais au milieu d'un son."""
+    M = ligne['words']; h = SR // 200
+    def creux(t, lo, hi):
+        ks = np.arange(max(lo, t - .16), min(hi, t + .16), .005); r = [np.sqrt((v[max(0, int(k * SR) - 2 * h):int(k * SR) + 2 * h] ** 2).mean()) + .02 * abs(k - t) for k in ks]; return float(ks[int(np.argmin(r))])
+    out, cs, t = [], [], 0.0
+    for i, j in plages:
+        a = max(0, ligne['start'] - .03) if i == 0 else creux(M[i]['start'], M[i - 1]['start'], M[i]['end']); b = ligne['end'] + .06 if j == len(M) - 1 else creux(M[j]['end'], M[j]['start'], M[j + 1]['end'])
+        x = v[int(a * SR):int(b * SR)].copy(); f = int(.012 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); out.append(x)
+        cs += [dict(w=m['word'], s=max(0, m['start'] - a) + t, e=min(b, m['end']) - a + t) for m in M[i:j + 1]]; t += len(x) / SR
+    return np.concatenate(out), cs
+
+
 def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=None):
     """silences = {n° de réplique: secondes} : temps de jeu muet après la réplique (gag, regard). decale : n° de la 1re phrase neuve dans la bande neuve (quand un même passage de voix sert à deux Shorts)."""
     Path(out).mkdir(parents=True, exist_ok=True); W = [dict(w=c['w'], s=c['s'], e=c['e']) for c in json.load(open(spec))['words']] if spec else []
@@ -50,6 +64,7 @@ def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=Non
     for ip, p in enumerate(PLAN):
         vide = .09 + (silences or {}).get(ip, 0)
         if len(p) == 3: v = vo[int(p[1] * SR):int(p[2] * SR)].copy(); cs = [dict(w=c['w'], s=max(0, c['s'] - p[1]), e=min(p[2], c['e']) - p[1]) for c in cap(p[1] - .15, p[2] - .1)]
+        elif neuf and len(p) == 4: v, cs = extraits(vn, MN[p[1]], p[3])
         elif neuf:
             a, b = MN[p[1]]['start'], MN[p[1]]['end'] + .06; v = vn[int(max(0, a - .03) * SR):int(b * SR)].copy(); a = max(0, a - .03); cs = [dict(w=c['w'], s=c['s'] - a, e=c['e'] - a) for c in CN if a - .05 <= c['s'] < b - .1]
             mots = []
@@ -95,5 +110,6 @@ def assembler_script(script, out, ici, neuf=None, scenes=None):
     """Short aux voix toutes neuves : tout vient du script JSON (data/shorts-blender/…). Sans « neuf » : brouillon muet aux durées estimées,
     pour régler les plans avant de payer les voix ; les plans sont calés sur les mots, ils suivent tout seuls quand les vraies voix arrivent.
     scenes = [0, 1] : seulement ces scènes, à la suite (longue découpée en chapitres). Dans le script, "pause": 0.4 = silence joué après la réplique."""
+    # "src": n et "mots": [[i, j], …] : la réplique reprend la voix n° n déjà payée, ou seulement ces mots-là (remontage sans crédit).
     S = json.load(open(script))['scenes']; k = scenes or range(len(S)); L = [l for i in k for l in S[i]['lines']]; avant = sum(len(s['lines']) for s in S[:k[0]]); T = [re.sub(r'\[[^\]]*\]\s*', '', l['text']) for l in L]
-    assembler([(l['who'], i) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l['pause'] for i, l in enumerate(L) if l.get('pause')})
+    assembler([(l['who'], l.get('src', i)) + ((None, l['mots']) if l.get('mots') else ()) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l['pause'] for i, l in enumerate(L) if l.get('pause')})

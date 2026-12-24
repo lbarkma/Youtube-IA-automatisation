@@ -107,126 +107,69 @@
     "turbine": "d",
     "boulon": "far"
    },
+   "cold_open": true,
    "lines": [
     {
      "who": "narr",
      "text": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?",
-     "cut": false
+     "cut": false,
+     "src": 0,
+     "pause": 0.1
     },
     {
      "who": "narr",
      "text": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
-     "cut": false
+     "cut": false,
+     "src": 1,
+     "pause": 0.4
     },
     {
      "who": "inspecteur",
      "text": "Suivant.",
-     "emo": "froid"
+     "emo": "froid",
+     "src": 2,
+     "pause": 0.12
     },
     {
      "who": "narr",
      "text": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
-     "cut": false
+     "cut": false,
+     "src": 3,
+     "pause": 0.1
     },
     {
      "who": "narr",
      "text": "Un pas. Deux pas. Il reste vert.",
-     "pause": 0.3,
-     "cut": false
+     "cut": false,
+     "src": 4,
+     "pause": 0.35
     },
     {
      "who": "narr",
      "text": "Et là, ton ventre gargouille.",
-     "pause": 1.0,
-     "cut": false
+     "cut": false,
+     "src": 5,
+     "pause": 1.0
     },
     {
      "who": "inspecteur",
      "text": "C'était quoi, ce bruit ?",
-     "emo": "froid"
+     "emo": "froid",
+     "src": 6,
+     "pause": 0.3
     },
     {
      "who": "hero",
      "text": "Une… mise à jour.",
-     "pause": 0.45
+     "src": 7,
+     "pause": 0.75
     },
     {
      "who": "narr",
      "text": "Tout devient rouge.",
-     "cut": false
-    }
-   ],
-   "cold_open": true
-  },
-  {
-   "set": "kitchen_real",
-   "cast": {
-    "hero": "a",
-    "maman": "b",
-    "puce": "c"
-   },
-   "lines": [
-    {
-     "who": "narr",
-     "text": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
-     "cut": false
-    },
-    {
-     "who": "narr",
-     "text": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
-     "cut": false
-    },
-    {
-     "who": "maman",
-     "text": "Passoire ?"
-    },
-    {
-     "who": "hero",
-     "text": "Passoire."
-    },
-    {
-     "who": "maman",
-     "text": "Peinture ?"
-    },
-    {
-     "who": "hero",
-     "text": "Peinture."
-    },
-    {
-     "who": "maman",
-     "text": "Bip ?"
-    },
-    {
-     "who": "hero",
-     "text": "Bip."
-    },
-    {
-     "who": "maman",
-     "text": "Avec le cœur, mon chéri.",
-     "emo": "doux"
-    },
-    {
-     "who": "hero",
-     "text": "BIP.",
-     "pause": 0.25
-    },
-    {
-     "who": "narr",
-     "text": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
-     "cut": false
-    },
-    {
-     "who": "puce",
-     "text": "Pourquoi mon frère, il coule du front ?"
-    },
-    {
-     "who": "maman",
-     "text": "C'est un vieux modèle."
-    },
-    {
-     "who": "narr",
-     "text": "Puce, ta petite sœur. Elle a trois ans. Elle ne sait rien. Et elle répète tout.",
-     "cut": false
+     "cut": false,
+     "src": 8,
+     "pause": 0.35
     }
    ]
   },
@@ -240,60 +183,193 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Les humains sont partis il y a cent ans. Sur une autre planète. Ils ont laissé un mot sur un frigo : « On revient vite. »",
-     "cut": false
+     "text": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+     "cut": false,
+     "src": 9,
+     "pause": 0.1
     },
     {
      "who": "narr",
-     "text": "Alors les robots attendent. Et ils font tout comme nous. Sans savoir pourquoi.",
-     "cut": false
+     "text": "Et ils font tout comme nous. Sans savoir pourquoi.",
+     "cut": false,
+     "src": 24,
+     "mots": [
+      [
+       4,
+       12
+      ]
+     ],
+     "pause": 0.1
     },
     {
      "who": "narr",
      "text": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
-     "cut": false
+     "cut": false,
+     "src": 25,
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "maman": "b",
+    "puce": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+     "cut": false,
+     "src": 10,
+     "pause": 0.45
     },
     {
-     "who": "turbine",
-     "text": "Quel temps !"
+     "who": "maman",
+     "text": "Passoire ?",
+     "src": 11
     },
     {
      "who": "hero",
-     "text": "Il fait beau, Madame Turbine."
+     "text": "Passoire.",
+     "src": 12
+    },
+    {
+     "who": "maman",
+     "text": "Peinture ?",
+     "src": 13
+    },
+    {
+     "who": "hero",
+     "text": "Peinture.",
+     "src": 14
+    },
+    {
+     "who": "maman",
+     "text": "Bip ?",
+     "src": 15
+    },
+    {
+     "who": "hero",
+     "text": "Bip.",
+     "src": 16,
+     "pause": 0.12
+    },
+    {
+     "who": "maman",
+     "text": "Avec le cœur, mon chéri.",
+     "emo": "doux",
+     "src": 17,
+     "pause": 0.1
+    },
+    {
+     "who": "hero",
+     "text": "BIP.",
+     "src": 18,
+     "pause": 0.55
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
+     "cut": false,
+     "src": 19,
+     "pause": 0.55
+    },
+    {
+     "who": "puce",
+     "text": "Pourquoi mon frère, il coule du front ?",
+     "src": 20,
+     "pause": 0.12
+    },
+    {
+     "who": "maman",
+     "text": "C'est un vieux modèle.",
+     "src": 21,
+     "pause": 0.65
+    },
+    {
+     "who": "narr",
+     "text": "Puce, ta petite sœur. Elle ne sait rien. Et elle répète tout.",
+     "cut": false,
+     "src": 22,
+     "mots": [
+      [
+       0,
+       3
+      ],
+      [
+       8,
+       15
+      ]
+     ],
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero": "a",
+    "turbine": "b",
+    "klaxon": "c"
+   },
+   "lines": [
+    {
+     "who": "turbine",
+     "text": "Quel temps !",
+     "src": 26,
+     "pause": 0.1
+    },
+    {
+     "who": "hero",
+     "text": "Il fait beau, Madame Turbine.",
+     "src": 27,
+     "pause": 0.12
     },
     {
      "who": "turbine",
-     "text": "Oui. Quel temps !"
+     "text": "Oui. Quel temps !",
+     "src": 28,
+     "pause": 0.6
     },
     {
      "who": "klaxon",
-     "text": "TUT ! Contrôle !"
+     "text": "TUT ! Contrôle !",
+     "src": 29,
+     "pause": 0.1
     },
     {
      "who": "narr",
      "text": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
-     "pause": 0.3,
-     "cut": false
+     "cut": false,
+     "src": 30,
+     "pause": 0.35
     },
     {
      "who": "klaxon",
-     "text": "Ah. En panne. Circulez."
+     "text": "Ah. En panne. Circulez.",
+     "src": 31,
+     "pause": 0.5
     },
     {
      "who": "narr",
      "text": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
-     "pause": 0.4,
-     "cut": false
+     "cut": false,
+     "src": 32,
+     "pause": 0.5
     },
     {
      "who": "narr",
      "text": "Elle s'arrête aujourd'hui. À 8 heures 12.",
-     "cut": false
+     "cut": false,
+     "src": 33
     }
    ]
   }
  ],
  "coherence": false,
  "format": "short",
- "short": true
+ "short": true,
+ "version": "v2 (24/12) : remontée après comparaison avec TOI. Les robots qui nous imitent passent avant ton réveil, l’explication du départ des humains sort de la 1re minute, silence de jeu après chaque blague. Voix de la v1 (src = n° de la réplique enregistrée)."
 }
