@@ -31,13 +31,14 @@ if s.dec == 'P':
     H0, H1, IN, IP, INg = (0, 3.25, 0), (0, 2.1, .045), (1.72, 1.55, 0), (.66, 1.30, 0), (.25, -1.05, 0)
     f_ = {'maman': (-1.95, 3.75, 0), 'puce': (-1.32, 3.50, 0), 'boulon': (.98, 3.85, 0), 'klaxon': (1.95, 3.75, 0), 'turbine': (-.78, 3.95, 0), 'ampoule': (2.75, 4.05, 0), 'cric': (-2.80, 4.05, 0)}   # dans la file
     g_ = {'maman': (-.88, 1.12, 0), 'puce': (.62, .82, 0), 'boulon': (1.25, 1.22, 0), 'klaxon': (2.02, 1.35, 0), 'turbine': (-1.66, 1.28, 0), 'ampoule': (-2.45, 1.45, 0), 'cric': (2.85, 1.50, 0)}   # autour de toi
-    KS = (6.1, -1.0, 0); s.cartes(JS, dict(f_, hero=H0, hero_n=H1, inspecteur=IN, humain11=INg, passant1=(0, 2.75, .045)))
+    KS = (6.1, -1.0, 0); s.cartes(JS, dict(f_, hero=H0, hero_n=H1, inspecteur=IN, insp_g=(.25, -1.30, 0), insp_t=(.25, -1.30, 0), humain11=INg, passant1=(0, 2.75, .045)))
     for n in f_: s.placer(n, [(0, f_[n]), (R['w1'], g_[n])] + ([(R['z1'], KS), (R['cc1'], g_[n])] if n == 'klaxon' else []))
     HG = (0, .95, 0); k.aller('hero', [(0, H0), (R['e1'], H0), (R['e2'] - .05, H1), (D, H1)]); s.placer('hero_n', [(0, H1), (R['w1'], HG)]); k.aller('passant1', [(0, (0, 2.75, .045)), (R['b1'], (0, 2.75, .045)), (R['b1'] + 1.0, (0, 2.1, .045)), (D, (0, 2.1, .045))])
     s.placer('inspecteur', [(0, IN), (R['d1'], (.72, .85, 0)), (R['e1'], IN), (R['f1'], IP), (R['j1'], (.55, .95, 0)), (R['o1'], IN), (R['w1'], INg), (R['jj1'], (.25, -1.30, 0))]); s.placer('humain11', [(0, (.25, -1.30, 0))])
     k.seulement('passant1', ('b1', 'b3')); s.visible('hero_n', [(R['n2'], R['o1']), (R['v1'], R['y1']), (R['cc1'], R['ww1'])]); s.visible('hero', [(0, R['b1']), (R['c1'], R['n2'])])
+    a, b, c = R['ll1'] + .75, R['ll2'] + .30, R['ll3'] + .30   # un gant, l'autre, le chapeau
     s.visible('puce', [(0, R['x1']), (R['cc1'], D)])   # elle cachait la passoire que montre Monsieur Boulon
-    s.visible('inspecteur', [(0, R['c1']), (R['d1'], R['e1']), (R['f1'], R['h1']), (R['i2'], R['k1']), (R['n1'], R['n2']), (R['w1'], R['y1']), (R['gg1'], R['mm1'])]); s.visible('humain11', [(R['mm1'], R['ww1'])])
+    s.visible('inspecteur', [(0, R['c1']), (R['d1'], R['e1']), (R['f1'], R['h1']), (R['i2'], R['k1']), (R['n1'], R['n2']), (R['w1'], R['y1']), (R['gg1'], a)]); s.visible('insp_g', [(a, c)]); s.visible('insp_t', [(c, R['mm1'])]); s.visible('humain11', [(R['mm1'], R['ww1'])])
     pl = [p for p in V.file_attente() if not (abs(p[0]) < 3.3 and p[1] < 4.70)]; fo = V.foule(s.C, figurants(), pl, FPS, D, graine=5); [k.voir(enfants(o), (0, R['y1']), (R['cc1'], R['ww1'])) for o in fo]
     # les petits pois : du bas du carton jusque devant le portique
     FX.poussiere(s.sc, FPS, T[12] + .08, (0, 1.88, 1.28), n=10, r=.055, dur=.45, coul='#ffffff')   # le nuage de l'éternuement
@@ -46,12 +47,12 @@ if s.dec == 'P':
     pa, t = LR.passoire_3d(), R['n2']; r = .21; x0, x1, y = -.05, 2.85, 1.05; tr = lambda x: (0, (x - x0) / r, 0)
     cles(pa, [(0, (0, 0, -5), None), (t - .05, (0, 0, -5), (0, 0, 0)), (t, (x0, y, 1.55), (0, -.5, 0)), (t + .22, (x0, y, r), (0, 0, 0)), (t + .36, (x0 + .10, y, r + .16), tr(x0 + .10)), (t + .50, (x0 + .22, y, r), tr(x0 + .22)), (R['n3'], (1.55, y, r), tr(1.55)), (FIN['n3'] - .25, (x1, y, r), tr(x1)), (FIN['n3'], (x1 + .02, y, r), tr(x1 + .02))]); k.voir(enfants(pa), (R['n2'], R['o1']))
     # le chapeau, les gants et la tête de robot de l'inspecteur, par terre
-    me, g1, g2 = LR.melon_3d(), LR.gant_3d('gant1'), LR.gant_3d('gant2'); a, b, c = R['ll1'] + .75, R['ll2'] + .30, R['ll3'] + .30; X, Y = .25, -.72
+    me, g1, g2 = LR.melon_3d(), LR.gant_3d('gant1'), LR.gant_3d('gant2'); X, Y = .25, -.72
     cles(g1, [(0, (X - .2, Y, 1.1), None), (a, (X - .20, Y, 1.05), (.6, .3, .2)), (a + .34, (X - .30, Y, .02), (0, 0, .9))]); k.voir(enfants(g1), (a, R['ww1'])); cles(g2, [(0, (X, Y, 1.1), None), (b, (X + .10, Y, 1.05), (.2, -.6, 0)), (b + .34, (X + .16, Y - .05, .02), (0, 0, 2.3))]); k.voir(enfants(g2), (b, R['ww1']))
     cles(me, [(0, (X, Y, 1.9), None), (c, (X + .02, Y + .1, 1.75), (.1, .2, 0)), (c + .42, (X + .42, Y + .12, .10), (.2, .5, .6)), (c + .55, (X + .50, Y + .12, .02), (0, 0, .8))]); k.voir(enfants(me), (c, R['ww1']))
     av = {o.name for o in bpy.data.objects}; LR.tete_robot((0, 0, 0), '#7a84a8', 1.25, '-'); te = LR._groupe('tete11', av, (X - .62, Y + .02, .0), .35); k.voir(enfants(te), (R['mm1'], R['ww1']))
     # le frigo : le mot d'il y a cent ans, et celui de Maman
-    LR.image('rentre', V._affiche('rentre', [('IL EST RENTRÉ.', 92, 130), ('♥', 100, 250)], 760, 330, '#ffd0dc', '#e8203a'), .60, .26, (60.02, -.022, .54), (LR.R90, .04, 0), emit=.12); LR.cylindre('ren_a', (60.02, -.05, .655), .028, .028, .03, LR.uni('#3f8cff', .3), 20, .004, (0, -1, 0))
+    LR.image('rentre', V._affiche('rentre', [('IL EST RENTRÉ.', 92, 130), ('Maman', 78, 250)], 760, 330, '#ffd0dc', '#e8203a'), .60, .26, (60.02, -.022, .54), (LR.R90, .04, 0), emit=.12); LR.cylindre('ren_a', (60.27, -.05, .645), .028, .028, .03, LR.uni('#3f8cff', .3), 20, .004, (0, -1, 0))
     # décor de Klaxon qui enlève les piles : une caisse pleine de piles
     ca = LR.uni('#e0853a', .6); LR.boite('kpi', (6.55, -1.25, 0), (7.15, -.75, .62), ca, .02); [LR.pile(6.62 + .11 * (i % 5), -1.18 + .13 * (i // 5), .62 + .03 * (i % 3), .045, .13, ('#ffc62e', '#ff5a8a', '#5ac8e8', '#7ed98a')[i % 4], couche=i % 3 == 0, a=i) for i in range(20)]
     S('a1', (-3.9, -1.6, 4.6), (-2.6, -1.2, 3.2), (.6, 5.2, .9), (.3, 4.2, 1.15), lens=25, fstop=11)
@@ -109,26 +110,27 @@ if s.dec == 'P':
     S('ff1', (-1.45, -.25, 1.44), (-1.50, -.10, 1.44), (-1.65, 1.28, 1.48), lens=32, focus=co('turbine'))
     S('ff2', (-1.25, -.72, 1.46), (-1.12, -.62, 1.46), (-.80, 1.15, 1.38), lens=28, fstop=5.6)
     epaule('gg1', HG, INg, cote=-1, recul=.85, ecart=.78, z=1.66, vise=1.40, lens=27, focus=co('inspecteur'))
-    S('gg2', (.15, -1.45, 1.50), (.15, -1.30, 1.48), (.12, 1.2, 1.32), lens=26, fstop=8)
+    S('gg2', (-.62, -2.15, 1.62), (-.60, -2.0, 1.60), (.15, 1.2, 1.26), lens=26, fstop=8)
     S('gg3', (.02, .35, 1.42), (.06, .18, 1.42), (.25, -1.05, 1.50), lens=32, focus=co('inspecteur'))
     S('hh1', (.42, .22, 1.44), (.38, .06, 1.45), (.25, -1.05, 1.52), lens=35, focus=co('inspecteur'))
     S('hh2', (.55, .28, 1.22), (.48, .06, 1.16), (.10, -1.05, 1.05), lens=37, focus=co('inspecteur'))
     S('ii1', (.35, -.48, 1.42), (.28, -.32, 1.43), (.02, .95, 1.45), lens=32, focus=co('hero_n'))
     epaule('ii2', INg, HG, cote=1, recul=.72, ecart=.78, z=1.66, vise=1.40, lens=27, focus=co('hero_n'))
     S('jj1', (.10, .35, 1.42), (.10, .60, 1.42), (.25, -1.20, 1.40), lens=30, focus=co('inspecteur'))
-    S('jj2', (.36, -.12, 1.52), (.32, -.28, 1.53), (.25, -1.30, 1.60), lens=37, focus=co('inspecteur'))
+    S('jj2', (.36, -.12, 1.50), (.32, -.26, 1.50), (.25, -1.30, 1.50), lens=35, focus=co('inspecteur'))
+    gt, g0 = LR.boule('goutte11', (0, 0, 0), .022, LR.uni('#5ac8ff', .15, 0, .35), (.8, .8, 1.35)), w(35, 'coule') - .15; k.bouger(gt, [(0, (.36, -1.17, 1.62)), (g0, (.36, -1.17, 1.62)), (g0 + 1.0, (.37, -1.17, 1.38)), (g0 + 1.25, (.37, -1.17, 1.0))]); k.voir([gt], (g0, FIN['jj2']))
     S('kk1', (.50, -.62, 1.02), (.52, -.48, 1.02), (.62, .82, 1.06), lens=32, focus=co('puce'))
     S('ll1', (.45, .12, 1.10), (.40, .02, 1.02), (.18, -1.20, 1.00), lens=33, focus=co('inspecteur'))
     S('ll2', (-.10, .10, .72), (-.06, .0, .62), (.20, -.95, .52), lens=32, fstop=5.6)
     fixe('ll3', (.72, .55, .85), (.38, -1.0, .92), lens=28, fstop=5.6)
     S('ll4', (.05, .22, 1.40), (.10, .02, 1.42), (.25, -1.30, 1.50), lens=33, focus=co('inspecteur'))
     S('mm1', (.05, .15, .95), (.10, .30, 1.35), (.10, -1.25, .45), (.25, -1.30, 1.36), lens=30, focus=co('humain11'))
-    S('mm2', (.10, -1.55, 1.50), (.10, -1.25, 1.48), (.10, 1.2, 1.32), lens=25, fstop=8)
+    S('mm2', (-.66, -2.50, 1.62), (-.62, -2.30, 1.60), (.15, 1.2, 1.26), lens=26, fstop=8)
     fixe('nn1', (.18, .02, 1.42), (.25, -1.30, 1.44), lens=32, focus=co('humain11'))
     fixe('nn2', (.18, .02, 1.42), (.25, -1.30, 1.44), lens=32, focus=co('humain11'))
     S('oo1', (.55, .12, 1.44), (.50, -.02, 1.44), (.25, -1.30, 1.44), lens=33, focus=co('humain11'))
     S('oo2', (-.15, .10, 1.40), (-.10, -.02, 1.41), (.25, -1.30, 1.40), lens=31, focus=co('humain11'))
-    epaule('oo3', HG, (.25, -1.30), cote=-1, recul=.80, ecart=.80, z=1.66, vise=1.38, lens=27, focus=co('humain11'))
+    S('oo3', (.62, -.36, 1.44), (.55, -.44, 1.44), (.25, -1.30, 1.44), lens=34, focus=co('humain11'))
     S('pp1', (-3.35, -1.85, 1.50), (-3.30, -1.60, 1.50), (-3.0, 2.3, 1.20), lens=28, fstop=8)
     S('pp2', (.10, .02, 1.42), (.14, -.12, 1.43), (.25, -1.30, 1.45), lens=34, focus=co('humain11'))
     S('pp3', (.30, -.10, 1.44), (.28, -.42, 1.44), (.25, -1.30, 1.44), lens=36, focus=co('humain11'))
@@ -140,7 +142,7 @@ if s.dec == 'P':
     s.C.installer(); FI = (.2, -3, 1.45)
     VISE = {'hero': [[0, (.3, 0, 1.4)], [R['a2'], (1.6, 2.9, 1.3)], [R['a3'], 'turbine'], [R['c1'], (.3, 1.4, .6)], [R['c2'], (.8, 0, 1.4)], [R['d1'], 'inspecteur'], [R['e1'], (0, -4, 1.4)], [R['e2'], (.4, 0, .3)], [R['f1'], 'inspecteur'], [R['h1'], (.2, .9, .1)], [R['i1'], (-.8, -1.5, 1.8)], [R['j2'], 'inspecteur'], [R['k1'], (-.9, 0, 1.9)], [R['k2'], (.9, 0, 1.5)], [R['k4'], (.6, 1.2, .9)], [R['k3'], (.02, .9, 1.35)], [R['n1'], (0, -4, 1.4)]],
             'hero_n': [[0, (2.4, .8, .2)], [R['v1'], 'boulon'], [R['w1'], (1.2, -.6, 1.4)], [R['x1'], 'boulon'], [R['cc1'], 'maman'], [R['ee1'], (-1.2, -.6, 1.4)], [R['ee2'], (.8, -1.2, 1.4)], [R['ff1'], 'turbine'], [R['gg1'], 'inspecteur'], [R['mm1'], 'humain11'], [R['qq2'], (.1, -.4, .9)]],
-            'inspecteur': [[0, (0, 2.5, 1.4)], [R['d1'], 'hero'], [R['i2'], (.4, .3, .9)], [R['j1'], (.2, -1, 1.4)], [R['j2'], 'hero'], [R['w1'], 'hero_n'], [R['gg3'], (.7, .8, 1.4)], [R['hh1'], (-.6, .6, .9)], [R['ii1'], 'hero_n'], [R['jj2'], (.3, 0, 2.2)], [R['kk1'], 'puce'], [R['ll1'], (.3, -.4, .8)], [R['ll4'], 'hero_n']], 'humain11': [[0, (.3, 1, 1.3)], [R['nn2'], 'hero_n'], [R['pp1'], (-3, 2.4, 1.3)], [R['pp2'], 'hero_n'], [R['qq1'], (.3, -.4, .9)]],
+            'insp_g': (.3, -.4, .8), 'insp_t': 'hero_n', 'inspecteur': [[0, (0, 2.5, 1.4)], [R['d1'], 'hero'], [R['i2'], (.4, .3, .9)], [R['j1'], (.2, -1, 1.4)], [R['j2'], 'hero'], [R['w1'], 'hero_n'], [R['gg3'], (.7, .8, 1.4)], [R['hh1'], (-.6, .6, .9)], [R['ii1'], 'hero_n'], [R['jj2'], (.3, 0, 2.2)], [R['kk1'], 'puce'], [R['ll1'], (.3, -.4, .8)], [R['ll4'], 'hero_n']], 'humain11': [[0, (.3, 1, 1.3)], [R['nn2'], 'hero_n'], [R['pp1'], (-3, 2.4, 1.3)], [R['pp2'], 'hero_n'], [R['qq1'], (.3, -.4, .9)]],
             'puce': [[0, 'hero'], [R['u1'], (-.9, 1.5, 1.2)], [R['w1'], 'hero_n'], [R['gg1'], 'inspecteur'], [R['mm1'], 'humain11']], 'klaxon': [[0, 'hero'], [R['q1'], (1.4, 1.6, 1.4)], [R['w1'], 'hero_n'], [R['z1'], (6.6, -2.0, .9)], [R['z2'], (5.4, -2.2, 1.5)], [R['cc1'], 'hero_n'], [R['gg1'], 'inspecteur'], [R['mm1'], 'humain11']], 'passant1': (.2, -2, 1.4),
             **{n: [[0, 'hero'], [t_, (x_, 1.4, 1.4)], [R['w1'], 'hero_n'], [R['gg1'], 'inspecteur'], [R['mm1'], 'humain11']] for n, t_, x_ in (('boulon', R['o1'], .4), ('turbine', R['r1'], -.3), ('ampoule', R['s1'], 2.3), ('cric', R['t1'], -2.2), ('maman', R['dd1'], -.4))}}
 

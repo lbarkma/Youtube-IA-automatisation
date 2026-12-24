@@ -20,7 +20,7 @@ if s.dec == 'A':
     s.cartes(JS, {'hero': HE, 'turbine': TU, 'boulon': BA, 'passant2': P2, 'passant4': P4, 'passant7': P7})
     s.placer('boulon', [(0, BA), (R['d1'], BP), (R['f1'], BA), (R['f2'], (.55, 3.25, .02))]); s.placer('hero', [(0, HE), (R['d3'], HP), (R['g1'], HG)]); s.placer('turbine', [(0, TU), (R['g1'], (-1.0, 1.75, 0))])
     k.seulement('passant2 passant4 passant7', ('a1', 'd1'))
-    [BO.croissant('cr_or', (-.18, 2.55, 1.075 + .001), 2.3)]; ass = [LR.cylindre('cr_as', (-.18, 2.55, 1.04), .24, .20, .025, LR.uni('#ffffff', .3), 36, .006)]; k.voir([o for o in bpy.data.objects if o.name.startswith(('cr_or', 'cr_as'))], (0, R['d1']))
+    [BO.croissant('cr_or', (-.18, 2.55, 1.075 + .001), 2.3)]; ass = [LR.cylindre('cr_as', (-.18, 2.55, 1.04), .24, .20, .025, LR.uni('#d8cdb8', .4), 36, .006)]; [o.data.materials.__setitem__(0, LR.uni('#c87a26' if i % 2 else '#d88f38', .5)) for i, o in enumerate(o for o in bpy.data.objects if o.name.startswith('cr_or'))]; k.voir([o for o in bpy.data.objects if o.name.startswith(('cr_or', 'cr_as'))], (0, R['d1']))
     # le croissant tombe dans la poubelle, puis la serviette se pose dessus
     c, t = k.groupe('chute_cr', 'pp_c'), R['d2'] + .55; k.bouger(c, [(0, (0, 0, 1.1)), (t - .34, (0, 0, 1.1)), (t, (0, 0, 0)), (t + .10, (0, 0, .07)), (t + .20, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_c')], (R['d2'], R['f1'] + .5))
     q, t = k.groupe('chute_se', 'pp_s'), T[5] + .75; k.bouger(q, [(0, (0, 0, .9)), (T[5] + .05, (0, 0, .9)), (T[5] + .30, (.10, 0, .55)), (T[5] + .55, (-.08, 0, .22)), (t, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_s')], (R['e1'], D))

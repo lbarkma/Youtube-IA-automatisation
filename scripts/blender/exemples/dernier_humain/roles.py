@@ -27,7 +27,8 @@ def puce(nom='puce', **k): return robot(nom, '#ffd23a', 12, o={'build': 'kid'}, 
 def turbine(nom='turbine', **k): return robot(nom, '#a07af0', 21, x={'lashes': True}, plaque='#f6f0ff', forme='dome', coiffe='paille', dessus='helice', voyant='#ff5a8a', **k)
 def klaxon(nom='klaxon', **k): return robot(nom, '#4f9af0', 17, plaque='#eaf5ff', coiffe='kepi', klaxon=True, habit='#3558c0', pants='#2a3a8a', **k)
 def boulon(nom='boulon', **k): return robot(nom, '#f0964a', 31, plaque='#fff3e0', forme='tv', coiffe='toque', moustache='#8a4218', habit='#fff6ea', **k)
-def inspecteur(nom='inspecteur', **k): return robot(nom, '#7a84a8', 41, plaque='#e6eaf4', coiffe='melon', torse='manteau', habit='#4a4f78', pants='#2d3152', voyant='#e8203a', gant='#3a3f5c', **k)
+def inspecteur(nom='inspecteur', chapeau=True, gants=True, **k):   # au portique il enlève un gant, l'autre, puis le chapeau : trois tenues
+    return robot(nom, '#7a84a8', 41, plaque='#e6eaf4', coiffe='melon' if chapeau else None, torse='manteau', habit='#4a4f78', pants='#2d3152', voyant='#e8203a', gant='#3a3f5c' if gants else '#ffffff', **k)
 def inspecteur_humain(nom='humain11', **k):   # sous la coque : un homme, cheveux en pétard, clé 11 au cou, encore ses gants jusqu'à ce qu'il les enlève
     return P(nom, '#4a4f78', {'torse': 'manteau', 'collier': '11', 'petard': True, 'nezRouge': True, 'stubble': True}, 43, {'hair': '#6a5a4a'}, '#2d3152', W, **k)
 def cric(nom='cric', **k): return robot(nom, '#4fc0a0', 47, plaque='#eafff6', coiffe='casquette', habit='#3f7ac8', pants='#34549a', voyant='#ffc62e', **k)

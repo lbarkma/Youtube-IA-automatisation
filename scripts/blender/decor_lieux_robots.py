@@ -216,7 +216,7 @@ def boulangerie(sc):
     for i in range(9): boulon(-2.55 + .13 * i, Y - .32, 1.30, .05, ja if i % 3 == 0 else fe)
     cylindre('plat_b', (.28, y0 + .30, 1.04), .24, .20, .03, uni('#fff6e4', .4), 36, .008); [boulon(.28 + .12 * math.cos(a), y0 + .30 + .10 * math.sin(a), 1.07, .055, ja if i % 2 else fe) for i, a in enumerate(np.arange(0, 6.2, 1.05))]; boulon(.28, y0 + .30, 1.09, .065, ja)
     # la poubelle « toute propre », à ta hauteur : le croissant, la serviette pliée
-    px, py = 1.95, 2.35; cylindre('pp', (px, py, 0), .20, .25, .78, uni('#5ac8e8', .25), 32, .02); cylindre('pp_b', (px, py, .78), .275, .275, .04, ja, 32, .01); cylindre('pp_i', (px, py, .815), .235, .235, .006, uni('#fff6e4', .5), 32, 0); BO.croissant('pp_c', (px - .02, py - .04, .875), 1.9); boite('pp_s', (px - .21, py + .05, .82), (px + .19, py + .20, .835), uni('#ff8fa8', .8), .004); [boule('pp_e', (px + dx, py - .23, z), .016, uni('#ffffff', .1, 0, 1.5), seg=8) for dx, z in ((-.12, .60), (.10, .48))]
+    px, py = 1.95, 2.35; cylindre('pp', (px, py, 0), .20, .25, .78, uni('#5ac8e8', .25), 32, .02); cylindre('pp_b', (px, py, .78), .275, .275, .04, ja, 32, .01); cylindre('pp_i', (px, py, .815), .235, .235, .006, uni('#fff6e4', .5), 32, 0); BO.croissant('pp_c', (px - .02, py - .04, .875), 1.9); boite('pp_s', (px - .21, py + .05, .82), (px + .19, py + .20, .835), uni('#ff8fa8', .8), .004);
     # grille-pain qui sourit sur le comptoir (il s'arrête aussi au « poum poum »)
     gx, gy = -1.35, y0 + .30; boite('gp', (gx - .17, gy - .10, 1.04), (gx + .17, gy + .10, 1.28), uni('#ff7a6a', .25), .05, seg=4); [boite('gp_f', (gx - .11, gy + s * .035 - .012, 1.275), (gx + .11, gy + s * .035 + .012, 1.285), uni(ENCRE, .6), 0) for s in (-1, 1)]; [boule('gp_o', (gx + s * .06, gy - .105, 1.19), .022, uni(ENCRE, .3), (1, .4, 1.2), 12) for s in (-1, 1)]; tuyau('gp_b', [(gx + .05 * math.cos(a), gy - .107, 1.13 + .03 * math.sin(a)) for a in np.linspace(math.pi, 2 * math.pi, 9)], .006, uni(ENCRE, .4), 6)
     # le côté clients, vu du comptoir : mur du fond, affiches, table haute
@@ -356,7 +356,10 @@ def melon_3d(nom='melon'):
 
 def gant_3d(nom='gant'):
     """Un gant noir de robot, à plat, doigts vers +X."""
-    av = {o.name for o in bpy.data.objects}; n = uni('#3a3f5c', .5); boule('ga_p', (0, 0, .04), .075, n, (1.15, .95, .5), 20); [tuyau('ga_d', [(.05, -.05 + .05 * i, .04), (.13, -.06 + .06 * i, .05), (.17, -.065 + .065 * i, .03)], .024, n, 10) for i in range(3)]; tuyau('ga_d', [(-.01, -.05, .04), (.03, -.11, .04)], .022, n, 10); cylindre('ga_m', (-.14, 0, .04), .055, .065, .07, uni('#5a6088', .5), 24, .01, (1, 0, 0)); return _groupe(nom, av)
+    av = {o.name for o in bpy.data.objects}; n, d = uni('#4a5078', .6), uni('#363b5c', .6); boule('ga_p', (0, 0, .045), .085, n, (1.1, 1.0, .55), 24)   # paume, trois doigts ronds, pouce, manchette
+    for i, y in enumerate((-.055, 0, .055)): o = boule('ga_d', (0, 0, 0), .030, n, (2.3, 1, .95), 20); o.location = (.115, y * 1.15, .045); o.rotation_euler.z = y * 4
+    o = boule('ga_d', (0, 0, 0), .028, n, (1.9, 1, .95), 20); o.location = (.02, -.095, .045); o.rotation_euler.z = -.9
+    cylindre('ga_m', (-.115, 0, .045), .066, .058, .075, d, 28, .016, (1, 0, 0)); return _groupe(nom, av)
 
 
 def petits_pois(fps, t0, depart, vers, n=26, ecart=.09, graine=3):
