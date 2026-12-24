@@ -21,7 +21,7 @@ def poser(X, nom, txt, plages=None, **k): X.poser(nom, [(0, txt)], haut=70, fois
 
 if s.dec == 'F':
     import decor_fete as FE
-    pl = FE.salle(s.sc, 'BONNE ANNÉE !', 'nouvel_an', FPS, D); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; TH, HE, LE = (.10, 1.75, 0), (-.68, 1.15, 0), (.76, 1.25, 0); M = .04
+    pl = FE.salle(s.sc, 'BONNE ANNÉE !', 'nouvel_an', FPS, D, haut_titre=.34); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; TH, HE, LE = (.10, 1.75, 0), (-.68, 1.15, 0), (.76, 1.25, 0); M = .04
     s.cartes(JS, {'theo': TH, 'hero': HE, 'lea': LE, 'i1': (-1.45, 3.0, 0), 'i2': (1.40, 2.95, 0)})
     # le gâteau s'envole des mains de Théo, puis tourne autour de la boule à facettes
     av = set(bpy.data.objects); FE.gateau((0, 0, 0)); g = bpy.data.objects.new('gateau_vol', None); s.sc.collection.objects.link(g)

@@ -58,7 +58,7 @@ if s.dec == 'C':
 
 if s.dec == 'F':
     import decor_fete as FE
-    pl = FE.salle(s.sc, 'SURPRISE !', 'anniversaire', FPS, D); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; TH, LE, HE = (.10, 2.0, 0), (-.66, 1.05, 0), (.06, 1.25, 0); TH2 = (.86, 1.55, 0); F0 = 1.42; M = .06
+    pl = FE.salle(s.sc, 'SURPRISE !', 'anniversaire', FPS, D, haut_titre=.34); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; TH, LE, HE = (.10, 2.0, 0), (-.66, 1.05, 0), (.06, 1.25, 0); TH2 = (.86, 1.55, 0); F0 = 1.42; M = .06
     s.cartes(JS, {'theo': TH, 'lea': LE, 'hero': HE}); [s.visible(n, [(T[15], D + 1)]) for n in ('lea', 'hero')]; FE.confettis(s.sc, FPS, R['m2'] - .5, 2.2, 130); FE.confettis(s.sc, FPS, R['v3'] - .6, 3.0, 150, graine=2)
     ob = co('theo')
     for t, p in ((0, TH), (T[15] - 1 / FPS, TH), (T[15], TH2), (D, TH2)): ob.location = p; ob.keyframe_insert('location', frame=F(t))

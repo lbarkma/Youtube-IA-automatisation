@@ -70,7 +70,7 @@ if s.dec == 'C':
 
 if s.dec == 'B':
     import decor_fete as FE
-    pl = FE.salle(s.sc, 'SOIRÉE DE LA FAC', 'bal', FPS, D); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; HE, LE = (.42, 1.25, 0), (-.40, 1.20, 0)
+    pl = FE.salle(s.sc, 'SOIRÉE DE LA FAC', 'bal', FPS, D, haut_titre=.34); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; HE, LE = (.42, 1.25, 0), (-.40, 1.20, 0)
     s.cartes(JS, {'hero': HE, 'lea': LE, 'theo': (1.0, 2.9, 0)}); FE.confettis(s.sc, FPS, R['v1'] - 1.4, 2.5, 90, graine=4)
     S('v1', (.0, -1.7, 1.45), (.0, -1.45, 1.45), (.0, 1.3, 1.30), lens=24, fstop=8)
     S('v2', (LE[0] + .2, LE[1] - 1.75, 1.42), (LE[0] + .18, LE[1] - 1.6, 1.42), (LE[0], LE[1], F0 - .02), lens=28, focus=co('lea'))
