@@ -27,7 +27,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: blender-scene-${{ github.ref_name }}   # deux scènes de deux branches peuvent se rendre en même temps
+  group: blender-scene-${{ github.run_id }}   # chaque rendu part tout de suite (GitHub limite déjà à 20 machines) ; avec "base", attendre que les images du run de base soient faites
   cancel-in-progress: false
 
 jobs:
@@ -57,7 +57,7 @@ jobs:
   rendu:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -94,6 +94,7 @@ jobs:
           done
           cd "$GITHUB_WORKSPACE"; find out -name "f*.jpg" | wc -l; test "$(find out -name 'f*.jpg' | wc -l)" -gt 0
       - uses: actions/upload-artifact@v4
+        if: always()   # une machine trop lente garde au moins les images déjà faites
         with:
           name: images-${{ strategy.job-index }}
           path: out

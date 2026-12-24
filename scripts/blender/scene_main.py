@@ -96,7 +96,7 @@ class Scene:
         ps = [subprocess.Popen(['node', self.repo + '/scripts/blender/cartes_toi.js', js, f'{self.tmp}/cartes_{self.dec}'], env=dict(os.environ, IMAGES=','.join(map(str, seul)))) for js in self.js]
         if self.jsa: ps.append(subprocess.Popen(['node', self.repo + '/scripts/blender/animaux_toi.js', self.jsa, f'{self.tmp}/animaux_{self.dec}'], env=dict(os.environ, IMAGES=','.join(map(str, seul)))))
         assert all(p.wait() == 0 for p in ps); self.C.recharger()
-        r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = int(os.environ.get('ECH', 8)); c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.max_bounces = bounces; c.diffuse_bounces = 2; c.transparent_max_bounces = 16
+        r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = int(os.environ.get('ECH', 8)); c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.max_bounces = bounces; c.diffuse_bounces = 2; c.transparent_max_bounces = 48
         r.use_persistent_data = False; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93; r.resolution_percentage = int(os.environ.get('PCT', 100))
         if os.environ.get('SAUVE'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['SAUVE'])
         os.makedirs(self.out, exist_ok=True)

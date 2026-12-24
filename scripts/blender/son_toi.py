@@ -283,6 +283,19 @@ def bruit(nom, duree=None):
         d = duree or 2.5; t = _t(d)
         x = sum(np.sin(2 * np.pi * f * t + RNG.random() * 6) for f in (55, 55.4, 82.4, 110.3)) / 4
         return x * np.minimum(1, t / 0.6) * np.minimum(1, (d - t) / 0.4)
+    if nom == 'gargouille':   # ventre qui gargouille : bulles graves qui montent et redescendent (23/12)
+        d = duree or 1.0; t = _t(d); f = 95 + 45 * np.sin(2 * np.pi * 1.7 * t) + 28 * np.sin(2 * np.pi * 5.3 * t + 1); x = sum(np.sin(2 * np.pi * np.cumsum(f * h) / SR) / h for h in range(1, 6))
+        g = np.clip(np.sin(2 * np.pi * (9 + 5 * np.sin(2 * np.pi * 1.1 * t)) * t), 0, 1) ** .6; x = _bande(x * (.25 + g) * np.sin(np.pi * t / d) ** .5, 60, 1200); return x / (np.abs(x).max() + 1e-9)
+    if nom == 'pouet':   # klaxon à poire : « TUT »
+        d = duree or .32; t = _t(d); x = sum(np.sign(np.sin(2 * np.pi * f * t)) * a for f, a in ((392, .5), (494, .4), (784, .15))); return _bande(x * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .05), 250, 3200) * .7
+    if nom == 'alarme':   # portique qui passe au rouge : deux tons qui alternent
+        d = duree or 1.2; t = _t(d); f = np.where((t * 5).astype(int) % 2, 660, 990); x = np.sin(2 * np.pi * np.cumsum(f) / SR); return _bande(x + .35 * np.sign(x), 300, 5000) * np.minimum(1, t / .005) * np.minimum(1, (d - t) / .1) * .7
+    if nom == 'bip':   # bip de robot, une note ronde
+        d = duree or .13; t = _t(d); return np.sin(2 * np.pi * 1175 * t) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .03) * .7
+    if nom == 'allume':   # une machine qui s'allume : accord qui monte
+        d = duree or .7; t = _t(d); f = 180 + 520 * np.minimum(1, t / (d * .7)) ** 1.5; x = np.sin(2 * np.pi * np.cumsum(f) / SR) + .4 * np.sin(4 * np.pi * np.cumsum(f) / SR); return x * np.sin(np.pi * t / d) ** .6 * .5
+    if nom == 'fusee':   # grondement de fusée au loin
+        d = duree or 2.0; t = _t(d); x = _bande(np.cumsum(RNG.standard_normal(len(t))), 40, 900); return x / (np.abs(x).max() + 1e-9) * np.minimum(1, t / .3) * np.minimum(1, (d - t) / .5)
     raise KeyError(nom)
 
 

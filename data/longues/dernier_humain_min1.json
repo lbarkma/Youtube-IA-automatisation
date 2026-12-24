@@ -1,0 +1,299 @@
+{
+ "title": "Et Si Tu Étais Le DERNIER HUMAIN Dans Un Monde De ROBOTS ?",
+ "test": true,
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "titre et angle validés par Bryan le 23/12/2026 (21h53) ; idée du dernier humain qui se fait passer pour un robot, histoire, scènes et retournements à nous",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "maman": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#f0803a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.24
+   },
+   "puce": {
+    "robot": true,
+    "top": "coat",
+    "color": "#ffc62e",
+    "pants": "#3a5a9a",
+    "girl": true,
+    "tall": 0.86
+   },
+   "turbine": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.12
+   },
+   "klaxon": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2f5fc0",
+    "pants": "#2a2f45",
+    "tall": 1.3
+   },
+   "boulon": {
+    "robot": true,
+    "top": "tshirt",
+    "color": "#f4f1ea",
+    "pants": "#4a4a52",
+    "tall": 1.3
+   },
+   "ampoule": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#2a7a78",
+    "pants": "#3a3a4a",
+    "tall": 1.28
+   },
+   "lea": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.2
+   },
+   "inspecteur": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2b2b3a",
+    "pants": "#1e1e2a",
+    "tall": 1.36
+   }
+  }
+ },
+ "miniature": {
+  "set": "portique",
+  "persos": [
+   "hero",
+   "inspecteur"
+  ],
+  "texte": "HUMAIN ?"
+ },
+ "voices": {
+  "maman": "FA",
+  "puce": "F",
+  "turbine": "EMuO6fFLrXKOryHzij6K",
+  "klaxon": "V",
+  "boulon": "H",
+  "ampoule": "G",
+  "lea": "F",
+  "inspecteur": "H"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "inspecteur": "b",
+    "klaxon": "c",
+    "turbine": "d",
+    "boulon": "far"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?",
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "Suivant.",
+     "emo": "froid"
+    },
+    {
+     "who": "narr",
+     "text": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Un pas. Deux pas. Il reste vert.",
+     "pause": 0.3,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Et là, ton ventre gargouille.",
+     "pause": 1.0,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "C'était quoi, ce bruit ?",
+     "emo": "froid"
+    },
+    {
+     "who": "hero",
+     "text": "Une… mise à jour.",
+     "pause": 0.45
+    },
+    {
+     "who": "narr",
+     "text": "Tout devient rouge.",
+     "cut": false
+    }
+   ],
+   "cold_open": true
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "maman": "b",
+    "puce": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "Passoire ?"
+    },
+    {
+     "who": "hero",
+     "text": "Passoire."
+    },
+    {
+     "who": "maman",
+     "text": "Peinture ?"
+    },
+    {
+     "who": "hero",
+     "text": "Peinture."
+    },
+    {
+     "who": "maman",
+     "text": "Bip ?"
+    },
+    {
+     "who": "hero",
+     "text": "Bip."
+    },
+    {
+     "who": "maman",
+     "text": "Avec le cœur, mon chéri.",
+     "emo": "doux"
+    },
+    {
+     "who": "hero",
+     "text": "BIP.",
+     "pause": 0.25
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "Pourquoi mon frère, il coule du front ?"
+    },
+    {
+     "who": "maman",
+     "text": "C'est un vieux modèle."
+    },
+    {
+     "who": "narr",
+     "text": "Puce, ta petite sœur. Elle a trois ans. Elle ne sait rien. Et elle répète tout.",
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero": "a",
+    "turbine": "b",
+    "klaxon": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Les humains sont partis il y a cent ans. Sur une autre planète. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Alors les robots attendent. Et ils font tout comme nous. Sans savoir pourquoi.",
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+     "cut": false
+    },
+    {
+     "who": "turbine",
+     "text": "Quel temps !"
+    },
+    {
+     "who": "hero",
+     "text": "Il fait beau, Madame Turbine."
+    },
+    {
+     "who": "turbine",
+     "text": "Oui. Quel temps !"
+    },
+    {
+     "who": "klaxon",
+     "text": "TUT ! Contrôle !"
+    },
+    {
+     "who": "narr",
+     "text": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+     "pause": 0.3,
+     "cut": false
+    },
+    {
+     "who": "klaxon",
+     "text": "Ah. En panne. Circulez."
+    },
+    {
+     "who": "narr",
+     "text": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+     "pause": 0.4,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Elle s'arrête aujourd'hui. À 8 heures 12.",
+     "cut": false
+    }
+   ]
+  }
+ ],
+ "coherence": false,
+ "format": "short",
+ "short": true
+}
