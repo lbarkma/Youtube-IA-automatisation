@@ -34,9 +34,9 @@ if s.dec == 'P':
     g_ = {'maman': (-.88, 1.12, 0), 'puce': (.62, .82, 0), 'boulon': (1.25, 1.22, 0), 'klaxon': (2.02, 1.35, 0), 'turbine': (-1.66, 1.28, 0), 'ampoule': (-2.45, 1.45, 0), 'cric': (2.85, 1.50, 0)}   # autour de toi
     KS = (6.1, -1.0, 0); s.cartes(JS, dict(f_, hero=H0, hero_o=H0, hero_n=H1, inspecteur=IN, insp_g=(.25, -1.30, 0), insp_t=(.25, -1.30, 0), humain11=INg, passant1=(0, 2.75, .045)))
     for n in f_: s.placer(n, [(0, f_[n]), (R['w1'], g_[n])] + ([(R['z1'], KS), (R['cc1'], g_[n])] if n == 'klaxon' else []))
-    HG = (0, .95, 0); k.aller('hero', [(0, H0), (R['e1'], H0), (R['e2'] - .05, H1), (D, H1)]); s.placer('hero_n', [(0, H1), (R['w1'], HG)]); k.aller('passant1', [(0, (0, 2.75, .045)), (R['b1'], (0, 2.75, .045)), (R['b1'] + 1.0, (0, 2.1, .045)), (D, (0, 2.1, .045))])
+    HG = (0, .95, 0); [k.aller(n, [(0, H0), (R['e1'], H0), (R['e2'] - .05, H1), (D, H1)]) for n in ('hero', 'hero_o')]; s.placer('hero_n', [(0, H1), (R['w1'], HG)]); k.aller('passant1', [(0, (0, 2.75, .045)), (R['b1'], (0, 2.75, .045)), (R['b1'] + 1.0, (0, 2.1, .045)), (D, (0, 2.1, .045))])
     s.placer('inspecteur', [(0, IN), (R['d1'], (.72, .85, 0)), (R['e1'], IN), (R['f1'], IP), (R['j1'], (.55, .95, 0)), (R['o1'], IN), (R['w1'], INg), (R['jj1'], (.25, -1.30, 0))]); s.placer('humain11', [(0, (.25, -1.30, 0))])
-    k.seulement('passant1', ('b1', 'b3')); s.visible('hero_n', [(R['n2'], R['o1']), (R['v1'], R['y1']), (R['cc1'], R['ww1'])]); s.visible('hero_o', [(0, R['b1']), (R['c1'], R['e1'])]); s.visible('hero', [(R['e1'], R['n2'])])
+    k.seulement('passant1', ('b1', 'b3')); s.visible('hero_n', [(R['n2'], R['o1']), (R['v1'], R['y1']), (R['cc1'], R['ww1'])]); s.visible('hero_o', [(0, R['b1']), (R['c1'], R['e2'])]); s.visible('hero', [(R['e2'], R['n2'])])
     a, b, c = R['ll1'] + .75, R['ll2'] + .30, R['ll3'] + .30   # un gant, l'autre, le chapeau
     s.visible('puce', [(0, R['x1']), (R['cc1'], D)])   # elle cachait la passoire que montre Monsieur Boulon
     s.visible('inspecteur', [(0, R['c1']), (R['d1'], R['e1']), (R['f1'], R['h1']), (R['i2'], R['k1']), (R['n1'], R['n2']), (R['w1'], R['y1']), (R['gg1'], a)]); s.visible('insp_g', [(a, c)]); s.visible('insp_t', [(c, R['mm1'])]); s.visible('humain11', [(R['mm1'], R['ww1'])])
