@@ -56,7 +56,7 @@ class Scene:
                 sc.frame_set(F(t0 + k * (t.FIN[n] - t0))); bpy.context.view_layer.update()
                 for ob in self.C.cartes:
                     if ob.hide_render: continue
-                    b = ecran([ob.matrix_world @ Vector((x * px, 0, (975 - y) * px)) for x in (-140, 140) for y in (95, 345)])
+                    b = ecran([ob.matrix_world @ Vector((x * px, 0, (975 - y) * px)) for x in (-140, 140) for y in ob.get('tete', (95, 345))])   # tete : haut et bas du visage dans le dessin (un chien : (500, 725))
                     if b and b[2] - b[0] > 90: tetes.append(b)
                 for c in (chiffres.liste if chiffres else []):
                     for o in c['obs'].values():
