@@ -64,6 +64,26 @@ def fumee(sc, fps, plages, pos, n=9, h=.55, r=.045, coul='#ffffff', graine=1):
             _montrer(o, d, fin)
 
 
+def vapeur(fps, pos, plages, n=3, h=.34, ecart=.10, r=.011, coul='#ffffff'):
+    """Vapeur de dessin animé : n filets ondulés qui montent et ondulent (deux dessins par filet, changés quatre fois par seconde). À préférer à fumee(), dont les boules se voient."""
+    m = uni(coul, .9, 0, .55)
+    for i in range(n):
+        x = pos[0] + (i - (n - 1) / 2) * ecart; hh = h * (1 if i % 2 else .78)
+        for q in (0, 1):
+            c = bpy.data.curves.new('vapeur', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 3; c.use_fill_caps = True; sp = c.splines.new('POLY'); K = 26; sp.points.add(K - 1)
+            for k in range(K):
+                u = k / (K - 1); sp.points[k].co = (.030 * math.sin(2 * math.pi * 1.25 * u + math.pi * q + i), 0, hh * u, 1); sp.points[k].radius = .25 + 1.1 * math.sin(math.pi * min(1, .08 + .92 * u)) ** .7
+            o = bpy.data.objects.new('vapeur', c); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m); o.location = (x, pos[1], pos[2] + .03); o.visible_shadow = False
+            vu = lambda f, v: (setattr(o, 'hide_render', not v), o.keyframe_insert('hide_render', frame=f)); vu(1, False)
+            for a, b in plages:
+                f, fin, k = int(a * fps) + 1, int(b * fps) + 1, i
+                while f < fin: vu(f, k % 2 == q); f += max(2, fps // 4); k += 1
+                vu(fin, False)
+            for la in o.animation_data.action.layers:
+                for fc in la.strips[0].channelbags[0].fcurves:
+                    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+
+
 def eau(sc, fps, t0, p0, p1, n=70, dur=.26, chute=.55, graine=1, arc=.20):
     """Une carafe d'eau lancée : un jet LIQUIDE (metaballs qui se fondent) part de p0 (le bec), frappe p1 (la tête), éclate en couronne et ruisselle."""
     g = np.random.default_rng(graine); m = bpy.data.materials.new('eau'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']

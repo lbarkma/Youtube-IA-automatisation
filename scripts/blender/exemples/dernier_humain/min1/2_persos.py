@@ -1,7 +1,7 @@
 # Persos de la 1re minute (cartes 2D façon TOI) : /tmp/min1/p_A.json (portique), p_B.json (appartement), p_C.json (ville), et les figurants fixes de la foule.
 import os, sys
 from pathlib import Path
-from temps import D, DEB as R, E, T, parle, w
+from temps import CH, D, DEB as R, E, T, parle, w
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import roles as RO
 K = '/tmp/min1/'; VENTRE = [[.16, .46, -.30, .62], [.16, .46, -.34, .54]]
 
@@ -11,7 +11,7 @@ RO.ecrire(K + 'p_A.json', [   # ombre=True : images 1 à 203 seulement (a0 à c1
     geste=[[0, 'repos'], [R['b2'] + .10, ['repos', 'gratte']], [R['b3'], ['repos', 'pouce']], [R['c1'], 'repos'], [R['d3'], 'frotte'], [R['e1'], 'repos'], [R['e3'], 'coeur'], [R['f1'], VENTRE], [R['f3'], 'repos'], [R['g1'], VENTRE], [R['h1'], 'gratte'], [w(7, 'mise') - .05, 'hausse'], [R['i1'], 'joues']],
     expr=[[0, 'nervous'], [w(0, 'HUMAIN') - .1, 'scared'], [R['a1'], 'nervous'], [R['b3'], 'grin'], [R['d1'], 'nervous'], [R['e3'], 'relief_open'], [R['f1'], 'shock'], [R['f2'], 'scared'], [R['h1'], 'nervous'], [w(7, 'jour'), 'grin'], [E[7] + .4, 'nervous'], [R['i1'], 'shock']]),
   RO.inspecteur(parle=parle(2, 6), tient_t=[[0, [None, 'liste']], [R['g1'], [None, None]]], geste=[[0, ['hanche', 'gobelet']], [R['c1'], ['index_haut', 'gobelet']], [R['d1'], ['hanche', 'gobelet']], [R['g1'], ['hanche', 'menton']], [R['i1'], ['hanche', 'pointe']]], expr=[[0, 'stern'], [R['d3'], 'sly'], [R['e1'], 'stern'], [R['g1'], 'think'], [R['i1'], 'angry']]),
-  RO.turbine(geste=[[0, 'coeur'], [R['f3'], 'supplie'], [R['i1'], 'frotte']], expr=[[0, 'smile'], [R['f3'], 'shock']]),
+  RO.turbine(parle=[[CH['start'] + .03, CH['end'] - .04]], geste=[[0, 'coeur'], [CH['start'] - .08, 'supplie'], [R['c1'], 'coeur'], [R['f3'], 'supplie'], [R['i1'], 'frotte']], expr=[[0, 'smile'], [CH['start'] - .08, 'grin'], [R['c1'], 'smile'], [R['f3'], 'shock']]),
   RO.boulon(geste=[[0, 'mains_hanches'], [R['f3'], 'gratte'], [R['i1'], 'hausse']], expr=[[0, 'smile'], [R['f3'], 'shock']]),
   RO.passant(1, marche=1.6, marche_t=[[R['d1'], R['d3']]], geste=[[0, 'repos'], [R['d1'] + .5, 'coucou']], expr=[[0, 'smile'], [R['d1'] + .5, 'grin']]),
   RO.passant(3, geste=[[0, 'repos'], [R['f3'], 'hausse'], [R['i1'], 'frotte']], expr=[[0, 'smile'], [R['f3'], 'shock']]), RO.passant(5, geste=[[0, 'coeur'], [R['f3'], 'supplie'], [R['i1'], 'hausse']], expr=[[0, 'smile'], [R['f3'], 'shock']]),
@@ -36,7 +36,7 @@ RO.ecrire(K + 'p_B.json', [
 REV = w(9, 's\'allume')
 dodo = lambda i: RO.passant((0, 1, 2, 4, 5)[i], f'dodo{i}', dort=[[0, REV + .06 * i]], geste=[[0, 'repos'], [REV + .06 * i, 'victoire']], expr=[[0, 'calm'], [REV + .06 * i, 'laugh']], jambes=[[0, 'droit'], [REV + .06 * i + .1, 'saute']])
 RO.ecrire(K + 'p_C.json', [dodo(i) for i in range(5)] + [
-  RO.hero(parle=parle(26), marche=1.8, marche_t=[[R['x2'], R['y1'] + .55]], geste=[[0, 'repos'], [R['s2'], ['repos', 'salut']], [R['s3'], 'repos'], [R['u1'], 'supplie'], [R['u2'], 'frotte'], [R['x1'], 'coeur'], [R['x2'], ['repos', 'pouce']], [R['y1'], 'repos']],
+  RO.hero(parle=parle(26), marche=1.8, marche_t=[[R['x2'], R['y1'] + .55]], geste=[[0, 'repos'], [R['s2'], ['repos', 'salut']], [R['s3'], 'repos'], [R['u1'], 'supplie'], [R['u2'], 'frotte'], [R['x1'], 'coeur'], [R['x2'], ['repos', 'pouce']], [R['y1'], 'repos'], [w(32, "s'arrête") - .05, ['dos', 'salut']]],
     expr=[[0, 'smile'], [R['s2'], 'grin'], [R['s3'], 'smile'], [R['u1'], 'shock'], [R['u2'], 'scared'], [R['x1'], 'relief'], [R['x2'], 'grin'], [w(32, "s'arrête"), 'nervous']]),
   RO.turbine(parle=parle(25, 27), geste=[[0, 'coucou'], [R['s2'], 'coeur'], [R['s3'], 'coucou'], [E[27] + .1, 'coeur']], expr=[[0, 'grin']]),
   RO.klaxon(parle=parle(28, 30), tient_t=[[0, [None, None]], [R['u1'], [None, 'detecteur']], [R['v1'], [None, 'detecteur_x']]], geste=[[0, ['hanche', 'bras_haut']], [R['u1'], ['hanche', 'tend']], [R['v1'], ['repos', 'gobelet']], [w(30, 'Circulez') - .06, ['salut', 'gobelet']], [R['x1'], ['pouce', 'gobelet']]],

@@ -13,8 +13,9 @@ _n = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower().r
 
 
 class Temps:
-    def __init__(self, fichier, fps=24):
-        self.ICI = os.path.dirname(os.path.abspath(fichier)); self.FPS = fps; M = json.load(open(self.ICI + '/minutage.json')); self.L = M['lines']
+    def __init__(self, fichier, fps=24, ajouts=()):
+        """ajouts = n° (dans minutage.json) des répliques ajoutées après coup : elles vont dans self.AJ, les autres gardent leur ancien numéro."""
+        self.ICI = os.path.dirname(os.path.abspath(fichier)); self.FPS = fps; M = json.load(open(self.ICI + '/minutage.json')); self.L = [l for i, l in enumerate(M['lines']) if i not in ajouts]; self.AJ = [M['lines'][i] for i in ajouts]
         self.T = [l['start'] for l in self.L]; self.E = [l['end'] for l in self.L]; self.D = round(M['duration'] * fps) / fps; self.N = int(round(self.D * fps))
 
     def F(self, t): return int(round(t * self.FPS)) + 1

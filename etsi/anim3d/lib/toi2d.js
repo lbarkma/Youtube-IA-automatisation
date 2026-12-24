@@ -283,7 +283,7 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   g.save(); g.beginPath(); palm(g); g.clip();
   g.fillStyle = shade; g.beginPath(); g.ellipse(side * 14 * k, 14 * k, 18 * k, 20 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();
   shape(g, palm, null, 6); }
-  if (fist && forme !== 'point') for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
+  if (fist && forme !== 'point' && forme !== 'pouce') for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
   if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
     const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
     if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(sp.max || 330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
@@ -314,7 +314,9 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
     for (const [dx, rot] of [[-12, 0.28], [4, -0.12]]) { g.save(); g.translate(dx * k * side, 14 * k); g.rotate(rot * side);
       shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, 44 * k, 8.5 * k), col, 6, 5 * k); g.restore(); } }
   if (forme === 'pouce') {   // pouce levé : toujours vers le HAUT de l'image, quel que soit l'angle du bras
-    g.save(); g.rotate(-(ang - Math.PI / 2)); shape(g, c => rrect(c, -9 * k, -40 * k, 9 * k, 2 * k, 9 * k), col, 6, 5 * k); g.restore();
+    g.save(); g.rotate(-(ang - Math.PI / 2)); g.save(); g.translate(-side * 9 * k, -8 * k); g.rotate(-side * 0.16);   // 24/12 : pouce épais au bord, doigts repliés à l'horizontale (au centre du poing il se lisait comme un doigt)
+    shape(g, c => rrect(c, -11 * k, -36 * k, 11 * k, 12 * k, 11 * k), col, 6, 5 * k); g.restore();
+    for (let i = 0; i < 3; i++) { const x0 = (side > 0 ? -12 : -27) * k; shape(g, c => rrect(c, x0, (-9 + 13 * i) * k, x0 + 39 * k, (5 + 13 * i) * k, 7 * k), col, 5, 3 * k); } g.restore();
   } else {   // pouce
     const L = forme === 'point';
     g.save(); g.translate(-side * 22 * k, L ? 4 * k : 0); g.rotate(side * (L ? 1.05 : 0.9));
