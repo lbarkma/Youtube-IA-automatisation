@@ -54,7 +54,7 @@ if s.dec == 'A':
 if s.dec == 'B':
     P = V.appart_robots(s.sc, vue=str(ICI / 'vue_ville.jpg')); MM, HE, PU = (-.98, 1.98, 0), (-.18, 2.05, 0), (.52, 2.02, 0)
     s.cartes(JS, {'hero1': HE, 'hero2': HE, 'hero3': HE, 'hero': HE, 'maman': MM, 'puce': PU}); s.visible('hero1', [(R['k1'], R['l2'])]); s.visible('hero2', [(R['l2'], R['l4'])]); s.visible('hero3', [(R['l4'], R['l6'])]); s.visible('hero', [(R['l6'], D + 1)]); s.placer('maman', [(0, MM), (R['m3'], (-.70, 2.14, 0)), (R['m4'], MM)])
-    FX.fumee(s.sc, FPS, [(R['m1'], R['n1'])], P['soupe'], n=8, h=.40, r=.034); FX.poussiere(s.sc, FPS, R['l2'], (HE[0], HE[1] - .15, 1.62), n=9, r=.07, dur=.4); FX.poussiere(s.sc, FPS, R['l4'], (HE[0], HE[1] - .2, 1.35), n=10, r=.08, dur=.4, coul='#c3cbda')
+    FX.fumee(s.sc, FPS, [(R['m1'], R['m2']), (R['m3'], R['n1'])], P['soupe'], n=8, h=.40, r=.034); FX.poussiere(s.sc, FPS, R['l2'], (HE[0], HE[1] - .15, 1.62), n=9, r=.07, dur=.4)
     S('k1', (.15, -1.55, 1.62), (.05, -1.30, 1.60), (-.15, 2.1, 1.28), lens=25, fstop=8)
     pres('k2', HE, 1.35, .1, focus=co('hero1'))
     for i, q in enumerate(('hero2', 'hero3', 'hero', None)):   # Passoire ? Passoire. Peinture ? Peinture. Bip ? Bip. : toujours les deux mêmes angles
@@ -67,7 +67,7 @@ if s.dec == 'B':
     duo('m3', (-.70, 2.14), HE, 1.75, vise=HT + .06, focus=co('hero'))
     pres('m4', MM, 1.45, -.1, vise=HT + .14, focus=co('maman'))
     duo('n1', HE, PU, 1.75, vise=1.22, dx=.1, focus=co('puce'))
-    pres('n2', HE, 1.20, .06, vise=HT + .13, focus=co('hero'))
+    pres('n2', HE, 1.45, .06, vise=HT + .06, focus=co('hero'))
     duo('n3', MM, HE, 1.85, vise=HT + .06, focus=co('maman'))
     pres('o1', PU, 1.60, .1, vise=1.18, z=1.25, focus=co('puce'))
     pres('o2', PU, 1.15, -.05, vise=1.13, z=1.2, focus=co('puce'))

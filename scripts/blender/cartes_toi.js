@@ -119,6 +119,9 @@ const SPR = {
           g.beginPath(); g.arc(112, 116, 13, 0, 7); g.lineWidth = 13; g.strokeStyle = INK_; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#d8dce8'; g.stroke(); }],
   carnet: [0.18, (g) => { g.fillStyle = '#f6f2e4'; g.fillRect(56, 40, 144, 196); g.strokeRect(56, 40, 144, 196); g.fillStyle = '#3f5fb0'; g.fillRect(56, 40, 144, 34); g.strokeRect(56, 40, 144, 34);
           g.fillStyle = '#9aa0b4'; for (let y = 96; y < 220; y += 22) g.fillRect(72, y, 112, 6); g.fillStyle = '#d8302a'; g.font = 'bold 40px sans-serif'; g.fillText('15 €', 84, 210); }],
+  // liste d'inspection (cases cochées, sans texte : lisible dans les deux sens)
+  liste: [0.18, (g) => { g.fillStyle = '#c98a4a'; g.beginPath(); g.roundRect(48, 34, 160, 208, 12); g.fill(); g.stroke(); g.fillStyle = '#fffdf4'; g.fillRect(64, 60, 128, 168); g.fillStyle = '#c8ced8'; g.beginPath(); g.roundRect(94, 22, 68, 34, 8); g.fill(); g.stroke();
+          for (let y = 84; y < 220; y += 36) { g.fillStyle = '#9aa0b4'; g.fillRect(108, y, 70, 8); g.save(); g.lineWidth = 9; g.strokeStyle = '#1fae54'; g.beginPath(); g.moveTo(74, y + 2); g.lineTo(83, y + 12); g.lineTo(98, y - 8); g.stroke(); g.restore(); } }],
   // 21/12 extérieur « jardin en une nuit » : arrosoir qui verse (penché, pomme en bas) et billet de banque inventé (soleil + 100)
   arrosoir_verse: [0.50, (g) => { g.translate(128, 128); g.rotate(0.62); g.scale(0.86, 0.86); g.translate(-150, -160); SPR.arrosoir[1](g); }],
   // portefeuille vide grand ouvert, un papillon de nuit s'en échappe (sans texte : lisible dans les deux sens)

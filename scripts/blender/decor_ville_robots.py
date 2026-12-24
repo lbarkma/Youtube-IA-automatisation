@@ -33,6 +33,13 @@ MAISONS = (   # x0, largeur, hauteur, mur, bois, enseigne, store
     (4.4, 4.2, 6.8, '#9ade8c', '#e8503a', 'CORDONNIER', '#ff5a6e'), (8.6, 4.8, 5.8, '#c3a2f4', '#fff4de', 'ÉCOLE', '#8a5ad0'))
 
 
+def _texte(d, c, t, sz, encre):
+    """Texte centré en c. « IV » se touchent dans cette police (SUIVANT se lisait SUMANT) : là, on écarte les lettres."""
+    if 'IV' not in t: d.text(c, t, font=_font(sz), fill=encre, anchor='mm'); return
+    L = [d.textlength(k, font=_font(sz)) for k in t]; e = sz * .11; x = c[0] - (sum(L) + e * (len(t) - 1)) / 2
+    for k, l in zip(t, L): d.text((x, c[1]), k, font=_font(sz), fill=encre, anchor='lm'); x += l + e
+
+
 def _affiche(nom, lignes, w, h, fond, encre='#ffffff', bord=None, dessin=None):
     """Panneau peint : lignes = [(texte, taille, y)] centrées."""
     os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (w, h), fond); d = ImageDraw.Draw(im)
@@ -40,7 +47,7 @@ def _affiche(nom, lignes, w, h, fond, encre='#ffffff', bord=None, dessin=None):
     if dessin: dessin(d, w, h)
     for t, sz, y in lignes:
         while d.textlength(t, font=_font(sz)) > w - 60: sz -= 3
-        d.text((w / 2, y), t, font=_font(sz), fill=encre, anchor='mm')
+        _texte(d, (w / 2, y), t, sz, encre)
     p = f'{TMP}/{nom}.png'; im.save(p); return p
 
 
@@ -203,7 +210,7 @@ def portique(sc, fps, etats, pos=(0, PY, 0)):
             if e == 'rouge': d.polygon([(135, 40), (240, 220), (30, 220)], fill='#ffffff'); d.rectangle([124, 95, 146, 165], fill=fond); d.ellipse([122, 178, 148, 204], fill=fond)
         os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (1060, 250), fond); d = ImageDraw.Draw(im); picto(d, 1060, 250); sz = 176; larg = 1060 - (270 if e != 'attente' else 40) - 30
         while d.textlength(txt, font=_font(sz)) > larg: sz -= 4
-        d.text(((1060 + (250 if e != 'attente' else 0)) / 2, 122), txt, font=_font(sz), fill=encre, anchor='mm'); [d.line([0, k, 1060, k], fill=tuple(max(0, int(int(fond[i:i + 2], 16) * .9)) for i in (1, 3, 5)), width=1) for k in range(0, 250, 8)]; p = f'{TMP}/ecran_{e}.png'; im.save(p)
+        _texte(d, ((1060 + (250 if e != 'attente' else 0)) / 2, 122), txt, sz, encre); [d.line([0, k, 1060, k], fill=tuple(max(0, int(int(fond[i:i + 2], 16) * .9)) for i in (1, 3, 5)), width=1) for k in range(0, 250, 8)]; p = f'{TMP}/ecran_{e}.png'; im.save(p)
         obs = [image(f'po_ecr_{e}', p, 2.46, .58, (x, y - .405, 3.11), (R90, 0, 0), emit=1.0)]; lu = uni(fond, .3, 0, 2.6)
         for s in (-1, 1): obs += [boite('po_led', (x + s * .925 - .022, y - .24, .30), (x + s * .925 + .022, y + .24, 2.66), lu, .015), boite('po_led2', (x + s * 1.18 - .03, y - .325, 1.55), (x + s * 1.18 + .03, y - .30, 2.55), lu, .01), boule('po_gyro', (x + s * 1.05, y, 3.62), .15, lu, (1, 1, 1.1), 18)]
         cr = {'attente': (.35, .55, 1), 'vert': (.3, 1, .5), 'rouge': (1, .12, .12)}[e]; n = {'attente': 4, 'vert': 9, 'rouge': 34}[e]; obs += [FAC._lampe(f'po_l_{e}', n, .5, cr, (x, y - .1, 2.55), genre='AREA')]
@@ -261,7 +268,7 @@ def frigo_mot(pos):
     x, y, _ = pos; boite('fm_m', (x - 3, y + .75, 0), (x + 3, y + .9, 3.2), MP.matiere('crepi', '#8fd0c4', .8), 0); boite('fm_s', (x - 3, y - 3, -.1), (x + 3, y + .9, 0), MP.matiere('damier', None, .7), 0); boite('fm_l', (x - 3, y + .70, 0), (x + 3, y + .76, .95), MP.matiere('planches', '#ff9a5a', .5), .01)
     boite('fm_f', (x - .62, y, .06), (x + .62, y + .72, 2.05), uni('#fff6e4', .3), .10, seg=5); boite('fm_j', (x - .61, y - .008, 1.42), (x + .61, y + .01, 1.45), uni('#b8a888', .5), .002); [tuyau('fm_p', [(x + .48, y - .01, a), (x + .48, y - .08, a + .04), (x + .48, y - .08, b - .04), (x + .48, y - .01, b)], .018, uni('#c8d0dc', .2, .8)) for a, b in ((.80, 1.30), (1.55, 1.85))]
     os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (760, 620), '#fff2a8'); d = ImageDraw.Draw(im); d.rectangle([0, 0, 760, 70], fill='#f4dc80')
-    for t, s, yy in (('On revient vite !', 104, 200), ('Gardez la maison.', 74, 335)): d.text((380, yy), t, font=_font(s), fill='#3a4ab8', anchor='mm')
+    for t, s, yy in (('On revient vite !', 88, 200), ('Gardez la maison.', 70, 335)): d.text((380, yy), t, font=_font(s), fill='#3a4ab8', anchor='mm')
     d.text((380, 470), 'Les humains', font=_font(72), fill='#3a4ab8', anchor='mm'); d.line([180, 530, 580, 522], fill='#3a4ab8', width=7); d.polygon([(690, 620), (760, 540), (760, 620)], fill='#c8a850'); im.save(f'{TMP}/mot.png'); image('fm_mot', f'{TMP}/mot.png', .74, .60, (x - .12, y - .016, 1.02), (R90, .04, 0), emit=.35)
     z = 1.33; cylindre('fm_a1', (x - .12, y - .04, z - .05), .035, .035, .10, uni('#ff5a5a', .3), 14, .004); cylindre('fm_a2', (x - .12, y - .04, z + .05), .035, .004, .06, uni('#ffffff', .3), 14); [boite('fm_a3', (x - .12 + s * .045 - .012, y - .05, z - .07), (x - .12 + s * .045 + .012, y - .03, z - .01), uni('#5a8af0', .4), .004) for s in (-1, 1)]
     [tuyau('fm_t', [(x + .62, y - .01, 2.04), (x + .62 - r * math.cos(a), y - .012, 2.04 - r * math.sin(a))], .0025, uni('#ffffff', .8), 4) for a, r in ((.1, .36), (.5, .40), (.9, .42), (1.3, .36))]; [tuyau('fm_t2', [(x + .62 - r * math.cos(a), y - .012, 2.04 - r * math.sin(a) * (1 - .04 * math.sin(a * 6))) for a in np.linspace(.1, 1.3, 9)], .0022, uni('#ffffff', .8), 4) for r in (.12, .21, .30)]
