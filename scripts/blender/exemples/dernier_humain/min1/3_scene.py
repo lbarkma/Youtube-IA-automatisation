@@ -63,7 +63,7 @@ if s.dec == 'B':
     P = V.appart_robots(s.sc, vue=str(ICI / 'vue_ville.jpg')); MM, HE, PU = (-.98, 1.98, 0), (-.18, 2.05, 0), (.52, 2.02, 0); ML = (-1.62, 1.95, 0)
     s.cartes(JS, {'hero1': HE, 'hero2': HE, 'hero3': HE, 'hero': HE, 'maman': MM, 'puce': PU}); s.visible('hero1', [(R['k1'], T[14])]); s.visible('hero2', [(T[14], T[16])]); s.visible('hero3', [(T[16], R['l5'])]); s.visible('hero', [(R['l5'], D + 1)])
     s.visible('puce', [(R['k1'], R['k2']), (R['l8'], R['m1']), (R['m2'], R['m4']), (R['n1'], D + 1)]); s.placer('maman', [(0, MM), (R['l0'], ML), (R['l3'], MM), (R['l5'], ML), (R['l7'], MM), (R['m3'], (-.70, 2.14, 0)), (R['m4'], MM)]); s.placer('puce', [(0, PU), (R['m2'], (.98, 2.12, 0)), (R['m3'], PU), (R['o3'], (.80, 1.98, 0))])
-    FX.vapeur(FPS, P['soupe'], [(R['m1'], R['m3'])]); [FX.poussiere(s.sc, FPS, t, (HE[0], HE[1] + .16, 1.60), n=10, r=.085, dur=.3, ecart=.62) for t in (T[14], T[16])]
+    FX.vapeur(FPS, P['soupe'], [(R['m1'], R['m3'])]); [FX.poussiere(s.sc, FPS, t, (HE[0], HE[1] + .16, 1.47), n=12, r=.08, dur=.3, ecart=.9) for t in (T[14], T[16])]
     S('k1', (2.6, -1.1, 2.40), (2.25, -.85, 2.32), (-.32, 2.0, 1.08), lens=29, fstop=8)
     S('k2', (.62, .95, 1.36), (.52, 1.02, 1.38), (-.16, 2.05, 1.50), lens=31, focus=co('hero1'))
     fixe('l0', (-1.05, 1.02, 1.30), (-1.36, 1.95, 1.18), lens=34, focus=co('maman'))   # la passoire, en grand
