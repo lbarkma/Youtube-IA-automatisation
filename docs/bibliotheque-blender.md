@@ -24,6 +24,8 @@ Tout ce qui est réutilisable d'une vidéo à l'autre, dans `scripts/blender/`. 
 | Appartement de famille en hiver (cuisine, table, buffet, porte d'entrée), fait pour le 16:9 | `decor_appart.py` : `appart(sc, fete='19 ANS')` ou `fete=None`, `lumiere` | `devant_g`, `devant_d`, `table[0..3]`, `cuisine`, `frigo`, `porte`, `bocal` |
 | Ville des robots (rue en fête, 7 façades, horloge, bornes de recharge, banderole « BON RETOUR LES HUMAINS »), 16:9 | `decor_ville_robots.py` : `ville(sc, fps, duree, heures=[(t, '8:11')])`, `portique(sc, fps, [(t, 'attente' ou 'vert' ou 'rouge')])`, `bulle(pos)`, `foule(...)` + `file_attente()`, `frigo_mot(pos)`, `fusee(...)`, `lumiere` | exemple `exemples/dernier_humain/min1` |
 | Appartement de la famille robot (celui de `decor_appart`, vue sur la ville, liste « Avant de sortir ») | `decor_ville_robots.appart_robots(sc, vue=image, heure='7:00')` | même exemple, décor B |
+| Appartement le soir (ville allumée par la fenêtre), chambre d'enfant, garage, gare de jour ou de nuit avec consignes numérotées, boulangerie, cantine, amphi | `decor_lieux_robots.py` : `appart_soir(sc, heure)`, `chambre(sc)`, `garage(sc, fps, duree)`, `gare(sc, fps, duree, heures=, arrive=, part=, nuit=, ouvertes=)`, `boulangerie(sc)`, `cantine(sc)`, `amphi(sc)` ; chacun rend les positions utiles (`P['poubelle']`…). Puis `lumiere(sc, 'interieur' / 'jour' / 'nuit')` | `exemples/dernier_humain/ch2` à `ch5` |
+| Fête à l'appartement (« BIENVENUE », fanions, ballons, porte ouverte sur le palier) | `appart_soir` + `decor_appart._decorer('BIENVENUE')` + `decor_lieux_robots.porte_ouverte()` (rend la place de celui qui entre) | `ch5`, décor F |
 
 Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `python decor_marche_noel.py sortie 50`.
 
@@ -56,6 +58,11 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - Remonter une histoire sans racheter de voix : dans le JSON du script, `"src": n` reprend la réplique n déjà enregistrée et `"mots": [[i, j], …]` n'en garde
   que ces mots (`voix_main.extraits`, coupe à l'endroit le plus calme). Vérifier les coupes sur un spectrogramme.
 
+- Objets animables de `decor_lieux_robots.py` : `passoire_3d` (roule en tournant autour de Y), `melon_3d`, `gant_3d`, `tete_robot`, `petits_pois(fps, t0, départ, vers)` (tombent et roulent), `machine_3d(fps, pos, bascule)` (écran 2 puis 3), `detecteur_fumee(pos, fps, sonne=[[t0, t1]])`, `couveuse(pos)`, `pile`. `V._affiche(...)` + `image(...)` = n'importe quel papier lisible en gros plan.
+- Vapeur : `effets_toi.vapeur(fps, pos, [[t0, t1]])` (filets ondulés dessinés). `fumee()` fait des boules blanches visibles dès que le plan est serré.
+- Mains (24/12) : `pouce` et `index_haut` ont été redessinés dans `toi2d.glove` parce que, vus de près, on lisait un doigt d'honneur. Un geste à un seul doigt se vérifie toujours en gros plan.
+- `collier='12'` (clé de consigne) se lit à l'endroit même quand la carte est retournée.
+
 ## Fabriquer un Short à la main
 
 1. Script dans `data/shorts-blender/`, voix par `.github/rendu3d.json` (`audio_only`). Voix déjà payées : `voix_main.py` mélange une ancienne bande et des phrases neuves.
@@ -75,6 +82,11 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - `Scene(…, format=(1920, 1080))`, `assembler_script(…, scenes=[k])` pour la voix d'un seul chapitre, `"pause": 0.3` sur une réplique du script pour un silence après elle.
 - `s.placer(nom, [(t, position), …])` change un perso de place pile à la coupe.
 - Aucun plan sous 0,5 s : vérifier avec `python temps.py`.
+
+- Cadrages communs d'une longue : `exemples/dernier_humain/cadres.py` (`k = Cadres(s)` : `pres`, `fixe`, `duo`, `epaule`, `aller`, `seulement(noms, plans…)`, `voir(objets, plages…)`, `groupe`, `bouger`). `seulement` : une seule fois par perso.
+- Préparer les plans AVANT les voix : `1_assembler.py` sans voix écrit un minutage estimé (17 caractères par seconde), les plans sont calés sur les mots et suivront les vraies voix. Le rendu complet se fait seulement après les voix.
+- Réplique ajoutée après coup dans un chapitre déjà réglé : `Temps(__file__, ajouts=(2,))` la sort de la numérotation (`m.AJ[0]`), les autres gardent leur numéro.
+- `montage_chap.py chN` écrit `montage.json` et la demande de rendu GitHub. Contrôle avant rendu : milieu, début (4 %) et fin (95 %) de chaque plan.
 
 ## Allonger un Short pour TikTok (plus de 60 s, règle de Bryan du 23/12)
 
@@ -105,3 +117,6 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Un index levé seul face caméra se lit comme un geste grossier : prendre `pouce`, `salut` ou `hanche`.
 - Geste d'un seul bras dans une paire `['repos', …]` : prendre un nom à un bras (`salut`, pas `coucou`).
 - Relecture de « dernier humain » (24/12) : `mains_bouche` et `joues` couvrent les yeux des têtes de robot (écran bas) → `supplie`, `frotte` ou `hausse` ; tasse au visage : garder `gobelet`, pas `boit` ; fumée d'un plat entre la caméra et un visage : couper la plage de ce plan ; « IV » se touchent dans la police des panneaux → `_texte()` de `decor_ville_robots` écarte les lettres ; objet `liste` (cases cochées, sans texte) pour un contrôleur, `carnet` porte un prix « 15 € » ; `coule` ne passe plus sur les yeux (joue opposée au regard).
+- Lecture de la frise lente (1 s par image dans un grand décor) : `scene_main.sans_decor` met de côté tout ce qui ne bouge pas pendant `orienter` (260 s → moins de 90 s sur la place).
+- Deux cartes qui se touchent (câlin) : au moins 0,18 m d'écart en y, sinon l'une coupe le visage de l'autre d'un trait vertical.
+- Un décor dont la lettre n'est pas dans `temps.py` dessinait toutes les cartes de la vidéo pour rien : `Scene` s'arrête maintenant avec un message.
