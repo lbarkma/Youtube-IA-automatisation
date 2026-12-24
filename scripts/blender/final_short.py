@@ -30,6 +30,8 @@ def mixer(voix, D, bruits, ambiances, musiques, bpm=100):
 
 def sous_titre(im, txt, dt, jaune, y0=1500):
     d = ImageDraw.Draw(im); n = 96; f = FT(n); lignes, cur = [], []
+    while n > 84 and 900 < d.textlength(txt, font=f): n -= 4; f = FT(n)   # un peu plus petit plutôt qu'un mot seul sur sa ligne
+    if d.textlength(txt, font=f) > 900: n = 96; f = FT(n)
     for m in re.split(r'[ \n]+', txt.strip(' \n')):   # l'espace insécable de « argent ? » ne coupe pas la ligne
         if cur and d.textlength(' '.join(cur + [m]), font=f) > 900: lignes.append(cur); cur = []
         cur.append(m)
