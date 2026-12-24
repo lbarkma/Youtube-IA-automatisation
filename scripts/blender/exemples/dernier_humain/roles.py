@@ -32,7 +32,7 @@ def inspecteur_humain(nom='humain11', **k):   # sous la coque : un homme, cheveu
     return P(nom, '#4a4f78', {'torse': 'manteau', 'collier': '11', 'petard': True, 'nezRouge': True, 'stubble': True}, 43, {'hair': '#6a5a4a'}, '#2d3152', W, **k)
 def cric(nom='cric', **k): return robot(nom, '#4fc0a0', 47, plaque='#eafff6', coiffe='casquette', habit='#3f7ac8', pants='#34549a', voyant='#ffc62e', **k)
 def ampoule(nom='ampoule', gel=False, **k): return robot(nom, '#e8c25a', 53, x={'glasses': True}, plaque='#fffbe8', dessus='ampoule', habit='#fdfcf6', pants='#8a5a3a', gel=gel, **k)
-def lea(nom='lea', **k): return robot(nom, '#fbf3ff', 59, x={'lashes': True}, plaque='#ffeef4', forme='dome', dessus='antenne', habit='#ff8fb8', pants='#5a6ad0', voyant='#ff5a9a', meche='#a8542a', **k)   # la mèche rousse qui dépasse = l'indice
+def lea(nom='lea', collier=None, **k): return robot(nom, '#e4daf2', 59, x={'lashes': True, **({'collier': collier} if collier else {})}, plaque='#ffeef4', forme='dome', dessus='antenne', habit='#ff8fb8', pants='#5a6ad0', voyant='#ff5a9a', meche='#a8542a', **k)   # la mèche rousse qui dépasse = l'indice
 
 
 TEINTES = ('#ff7a6a', '#5ac8e8', '#ffb83a', '#7ed98a', '#c08af0', '#ff9ac0', '#6a9af0', '#e8d25a', '#4ad0b0', '#f0a070')

@@ -26,6 +26,7 @@ class Scene:
         if os.environ.get('PLAN'): self.fr = [F(D0[n] + float(k or .55) * (D1[n] - D0[n])) for n, _, k in (p.partition(':') for p in os.environ['PLAN'].split(','))]
         elif os.environ.get('FR'): self.fr = [int(x) for x in os.environ['FR'].split(',')]
         else: self.fr = [F(t + .55 * (D1[n] - t)) for t, s, n in temps.PLANS if s == self.dec and n[:2] != 'i_']
+        assert self.fr, f'décor {self.dec} : aucun plan à rendre (lettre absente de temps.py ?)'   # sinon toutes les cartes de la vidéo seraient dessinées
         bpy.ops.wm.read_factory_settings(use_empty=True); sc = self.sc = bpy.context.scene; sc.render.fps = temps.FPS; sc.frame_start, sc.frame_end = 1, temps.N; sc.render.resolution_x, sc.render.resolution_y = format
         self.C = Cartes(sc); self.P = Plans(sc, fps=temps.FPS, flou_toi=flou); self.co = self.C._ob; self.js = []; self.jsa = None
 

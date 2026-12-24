@@ -321,7 +321,8 @@ async function main() {
     const held = tient ? [lisible(tel(tient[0], P.bras_g)), lisible(tel(tient[1], P.bras_d))] : [null, null];
     const at_ = P.atteint ? P.atteint[Math.min(f, P.atteint.length - 1)] : null;   // Cartes.atteindre : la main va à un point précis
     const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3], pose: at_[4] === 1 } : undefined;   // pose : main POSÉE (épaule, bras) : coude levé, doigts qui retombent
-    const x_ = P.coule ? Object.assign({}, P.x, { coule: P.coule.filter(([a, c]) => t >= a && t < c).map(([a]) => t - a)[0] }) : (P.x || {});   // coule : [[t0, t1]] la peinture du front dégouline
+    const x_ = P.coule ? Object.assign({}, P.x, { coule: P.coule.filter(([a, c]) => t >= a && t < c).map(([a]) => t - a)[0] }) : Object.assign({}, P.x);   // coule : [[t0, t1]] la peinture du front dégouline
+    if (x_.collier && sens < 0) x_.collier = x_.collier.replace(/_m$/, '') + '_m';   // le numéro de la clé se lit toujours à l'endroit
     drawTOI(g, P.o || {}, x_, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
       bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, legs, bend: bendJ, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
     return cv.toDataURL('image/png');

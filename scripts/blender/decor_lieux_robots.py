@@ -268,6 +268,9 @@ def amphi(sc, objets=True):
     """Le cours « Histoire des humains » : un humain à la craie, la brosse à dents et le mouchoir exposés comme au musée, affiches, robots de l'ancien temps."""
     P = FAC.amphi(sc, titre='LES HUMAINS', sous=('', ''), camembert=''); _effacer('tasse', 'pomme', 'livre0', 'livre1', 'livre2', 'tableau', 'affiche0', 'affiche1', 'aff_b0', 'aff_b1'); YF = 5.0
     image('tableau', _tableau_humains(), 4.2, 1.55, (0, YF - .112, 2.12), (R90, 0, 0), emit=.12)
+    os.makedirs(V.TMP, exist_ok=True); im = Image.open(VUE).convert('RGB'); lw, lh = im.size; dw = int(lh * .46)   # par les hautes fenêtres : la ville, un morceau différent à chacune
+    for i, o in enumerate([o for o in bpy.data.objects if o.name.split('.')[0] == 'fen_v']):
+        q = [o.matrix_world @ v.co for v in o.data.vertices]; x, y, z = max(v.x for v in q), sum(v.y for v in q) / len(q), sum(v.z for v in q) / len(q); x0 = int((lw - dw) * (.12 + .38 * (i % 3))); im.crop((x0, 0, x0 + dw, lh)).save(f'{V.TMP}/vue_am{i}.jpg', quality=92); image(f'vue_am{i}', f'{V.TMP}/vue_am{i}.jpg', 1.18, 2.48, (x + .006, y, z), (R90, 0, R90), emit=1.0)
     for x, n, l, c in ((-3.45, 'pied', [('LE PIED', 90, 90), ('(il y en a 2)', 56, 520)], '#ff7a5a'), (-2.72, 'nez', [('LE NEZ', 90, 90), ('(danger)', 56, 520)], '#3f8cc8')):
         def dessin(d, w, h, n=n):
             if n == 'pied': d.rounded_rectangle([130, 280, 330, 420], 60, fill='#ffd9b0', outline=ENCRE, width=8); d.rounded_rectangle([130, 170, 215, 380], 40, fill='#ffd9b0', outline=ENCRE, width=8); d.rectangle([138, 290, 207, 372], fill='#ffd9b0'); [d.ellipse([300 + 0 * i, 270 + 32 * i, 340, 304 + 32 * i], fill='#ffd9b0', outline=ENCRE, width=6) for i in range(4)]
@@ -327,10 +330,63 @@ def chambre(sc):
 
 def couveuse(pos, a=0.0):
     """La couveuse oubliée : berceau de verre sur roulettes, bébé emmailloté au bonnet rouge, clé n° 12 accrochée."""
-    av = {o.name for o in bpy.data.objects}; bl, en, ve = uni('#eef2ff', .35), uni('#3a3478', .5), uni('#ffe9b0', .9); boite('cv_s', (-.46, -.27, .56), (.46, .27, .66), bl, .03); [(tuyau('cv_p', [(x, y, .10), (x, y, .56)], .022, en, 8), boule('cv_r', (x, y, .07), .07, en, seg=14)) for x in (-.38, .38) for y in (-.19, .19)]
-    boite('cv_m', (-.40, -.22, .66), (.40, .22, .73), uni('#ffffff', .9), .03, seg=4); boule('cv_b', (.02, -.02, .80), .15, ve, (1.75, .85, .72), 24); boule('cv_t', (-.25, -.04, .84), .115, uni('#ffd3b0', .6), seg=24); boule('cv_bo', (-.31, -.03, .87), .108, uni('#f0503a', .9), (1, 1.05, 1), 22); boule('cv_po', (-.43, -.03, .92), .038, uni('#ffffff', .9), seg=12); [boule('cv_y', (-.225 + .055 * s, -.150, .845), .011, uni(ENCRE, .4), (1.7, .5, .6), 10) for s in (-1, 1)]; [boule('cv_j', (-.225 + .075 * s, -.140, .815), .018, uni('#ff9a8a', .8), (1, .4, .7), 10) for s in (-1, 1)]
+    av = {o.name for o in bpy.data.objects}; bl, en, ve = uni('#eef2ff', .35), uni('#3a3478', .5), uni('#7cc4f4', .9); boite('cv_s', (-.46, -.27, .56), (.46, .27, .66), bl, .03); [(tuyau('cv_p', [(x, y, .10), (x, y, .56)], .022, en, 8), boule('cv_r', (x, y, .07), .07, en, seg=14)) for x in (-.38, .38) for y in (-.19, .19)]
+    boite('cv_m', (-.40, -.22, .66), (.40, .22, .73), uni('#ffffff', .9), .03, seg=4); boule('cv_b', (.02, -.02, .80), .15, ve, (1.75, .85, .72), 24); boule('cv_t', (-.25, -.04, .84), .115, uni('#fff3ec', .6), seg=24); boule('cv_bo', (-.31, -.03, .87), .108, uni('#f0503a', .9), (1, 1.05, 1), 22); boule('cv_po', (-.43, -.03, .92), .038, uni('#ffffff', .9), seg=12); [boule('cv_y', (-.225 + .055 * s, -.150, .845), .011, uni(ENCRE, .4), (1.7, .5, .6), 10) for s in (-1, 1)]; [boule('cv_j', (-.225 + .075 * s, -.140, .815), .018, uni('#ff9a8a', .8), (1, .4, .7), 10) for s in (-1, 1)]
+    boule('cv_col', (-.15, -.03, .815), .125, uni('#fff6e4', .9), (.55, 1.12, 1.0), 22); tuyau('cv_so', [(-.245 + .022 * u, -.158, .800 - .010 * (1 - u * u)) for u in np.linspace(-1, 1, 9)], .0045, uni(ENCRE, .4), 6)   # col de la couverture, petit sourire
+    for i, (u, v) in enumerate([(-.18, .35), (.05, .75), (.30, .30), (.52, .78), (.72, .40), (.12, .05), (.45, 1.15), (-.05, 1.2)]):   # étoiles (pois blancs) cousues sur la couverture
+        b_ = 1.35 * v; boule('cv_et', (.02 + .2625 * u, -.02 - .1275 * math.sqrt(1 - u * u) * math.cos(b_), .80 + .108 * math.sqrt(1 - u * u) * math.sin(b_)), .017, uni('#ffffff', .9), seg=10)
     tuyau('cv_a', [(-.42 + .84 * t, -.24, .68 + .50 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 24)], .012, uni('#8fd8ff', .2, 0, .6), 8); tuyau('cv_a', [(-.42 + .84 * t, .24, .68 + .50 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 24)], .012, uni('#8fd8ff', .2, 0, .6), 8)
     image('cv_n', V._affiche('cv12', [('12', 170, 125)], 250, 250, '#ffc62e', ENCRE), .15, .15, (.30, -.275, .61), (R90, 0, 0), emit=.3); FAC._lampe('cv_l', 9, .3, (1, .82, .5), (0, -.35, 1.35)); g = NT.lier(bpy.data.objects.new('couveuse', None)); g.location = pos; g.rotation_euler.z = a; obs = [o for o in bpy.data.objects if o.name not in av and o is not g]; [setattr(o, 'parent', g) for o in obs if o.parent is None]; return obs
+
+
+# ------------------------------------------------------------------------------------------------ petits objets animables (chacun rend un repère à déplacer)
+def passoire_3d(nom='passoire'):
+    """La passoire du héros, debout sur sa tranche (l'axe vers la caméra) : tourner autour de Y = elle roule. Rayon 0,21, centre à l'origine."""
+    av = {o.name for o in bpy.data.objects}; m, f = uni('#9aa7bf', .25, .55), uni('#4c5670', .6); cylindre('pa3', (0, .09, 0), .205, .10, .17, m, 44, .02, (0, -1, 0)); tuyau('pa3_b', [(.21 * math.cos(a), .09, .21 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 41)], .014, m, 10)
+    for k in (-1, 1): tuyau('pa3_a', [(k * (.21 + .055 * math.sin(math.pi * u)), .09, -.06 + .12 * u) for u in np.linspace(0, 1, 11)], .012, m, 8)
+    for r, n in ((.03, 5), (.07, 10)): [boule('pa3_t', (r * math.cos(a), -.082, r * math.sin(a)), .010, f, (1, .25, 1), 10) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+    for y, r, n in ((-.045, .127, 14), (.0, .155, 16), (.045, .182, 18)): [boule('pa3_t', (r * math.cos(a), y, r * math.sin(a)), .012, f, (.9, .9, .9), 10) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+    return _groupe(nom, av)
+
+
+def melon_3d(nom='melon'):
+    """Le chapeau melon de l'inspecteur, posé sur l'origine."""
+    av = {o.name for o in bpy.data.objects}; n = uni('#2b2f52', .55); cylindre('me_b', (0, 0, 0), .25, .25, .025, n, 44, .010); boule('me_d', (0, 0, .05), .165, n, (1, 1, .95), 32); cylindre('me_r', (0, 0, .025), .170, .168, .045, uni('#e8203a', .5), 44, .003); return _groupe(nom, av)
+
+
+def gant_3d(nom='gant'):
+    """Un gant noir de robot, à plat, doigts vers +X."""
+    av = {o.name for o in bpy.data.objects}; n = uni('#3a3f5c', .5); boule('ga_p', (0, 0, .04), .075, n, (1.15, .95, .5), 20); [tuyau('ga_d', [(.05, -.05 + .05 * i, .04), (.13, -.06 + .06 * i, .05), (.17, -.065 + .065 * i, .03)], .024, n, 10) for i in range(3)]; tuyau('ga_d', [(-.01, -.05, .04), (.03, -.11, .04)], .022, n, 10); cylindre('ga_m', (-.14, 0, .04), .055, .065, .07, uni('#5a6088', .5), 24, .01, (1, 0, 0)); return _groupe(nom, av)
+
+
+def petits_pois(fps, t0, depart, vers, n=26, ecart=.09, graine=3):
+    """Des petits pois gelés qui tombent et roulent : le premier part à t0, puis un toutes les « ecart » secondes. depart (x, y, z) = sous le carton ; vers = (dx, dy) moyen."""
+    r = np.random.default_rng(graine); m = [uni(c, .35) for c in ('#5cc85a', '#7ad95a', '#48b060')]; res = []
+    for i in range(n):
+        t = t0 + (0 if i == 0 else .9 + .30 * min(i - 1, 1) + ecart * i); R = .034; o = boule('pp_r', (0, 0, 0), R, m[i % 3], seg=14); a = math.atan2(vers[1], vers[0]) + (0 if i == 0 else r.uniform(-.9, .9)); l = math.hypot(*vers) * (1 if i == 0 else r.uniform(.35, 1.25)); x, y, z = depart[:3]; zs = depart[3] if len(depart) > 3 else 0; o.scale = (0, 0, 0); f = lambda u: int(u * fps) + 1; o.keyframe_insert('scale', frame=f(t) - 1); o.scale = (1, 1, 1); o.keyframe_insert('scale', frame=f(t))
+        for u, d, h in ((0, 0, z), (.22, .05, zs + R), (.32, .10, zs + R + .07), (.42, .16, zs + R), (.9, .55, R), (1.5, .85, R), (2.4, 1.0, R)): o.location = (x + d * l * math.cos(a), y + d * l * math.sin(a), h); o.keyframe_insert('location', frame=f(t + u))
+        for fc in [fc for la in o.animation_data.action.layers for fc in la.strips[0].channelbags[0].fcurves]: [setattr(k, 'interpolation', 'CONSTANT' if fc.data_path == 'scale' else 'LINEAR') for k in fc.keyframe_points]
+        res.append(o)
+    return res
+
+
+def machine_3d(fps, pos, bascule):
+    """La machine à compter posée sur une table : l'écran affiche 2, puis 3 à partir de « bascule »."""
+    x, y, z = pos; ja, en = uni('#ffc62e', .35), uni('#2b2470', .5); boite('ma', (x - .19, y - .07, z), (x + .19, y + .07, z + .27), ja, .035, seg=4); boite('ma_e', (x - .145, y - .078, z + .045), (x + .075, y - .06, z + .225), en, .01); [boule('ma_b', (x + .135, y - .072, z + .07 + .065 * i), .021, uni(c, .3, 0, .6), (1, .5, 1), 14) for i, c in enumerate(('#ff5a6e', '#5ad0ff', '#7ed957'))]
+    tuyau('ma_a', [(x - .12, y, z + .26), (x - .12, y, z + .36)], .008, en, 6); g = boule('ma_v', (x - .12, y, z + .38), .030, uni('#ff3a4a', .2, 0, 4), seg=16); [boite('ma_p', (x + k * .13 - .025, y - .06, z - .012), (x + k * .13 + .025, y + .06, z + .01), en, .004) for k in (-1, 1)]
+    for n, p in (('2', [(0, bascule)]), ('3', [(bascule, 10 ** 4)])): V._voir(image(f'ma_n{n}', V._affiche('mach' + n, [(n, 250, 150)], 330, 270, '#1a1f45', '#ff5a5a'), .205, .168, (x - .035, y - .0795, z + .135), (R90, 0, 0), emit=1.2), fps, p)
+    for i in range(8): g.scale = (1.5,) * 3 if i % 2 else (.8,) * 3; g.keyframe_insert('scale', frame=int((bascule - .1 + i * .16) * fps) + 1)
+    return x, y, z + .14
+
+
+def porte_ouverte():
+    """La porte d'entrée de l'appartement, grande ouverte sur le palier éclairé."""
+    import decor_appart as AP
+    p0, p1, ph = AP.PORTE; Y = AP.Y; _effacer('porte', 'porte_p', 'porte_b', 'judas'); im = Image.new('RGB', (400, 1050), '#5a4a9a'); d = ImageDraw.Draw(im)
+    for i in range(1050): c = i / 1050; d.line([0, i, 400, i], fill=(int(70 + 175 * c ** 1.4), int(62 + 110 * c ** 1.4), int(140 + 5 * c)))
+    d.rectangle([0, 860, 400, 1050], fill='#b8703a'); [d.line([k, 860, 200 + (k - 200) * 1.7, 1050], fill='#94552a', width=4) for k in range(0, 401, 66)]; d.rectangle([0, 838, 400, 862], fill='#fff0d0'); d.ellipse([140, 120, 260, 240], fill='#fff2c0'); d.rectangle([195, 0, 205, 124], fill='#2b2470'); d.rounded_rectangle([40, 420, 130, 838], 8, fill='#e8503a', outline='#2b2470', width=6); d.ellipse([108, 630, 122, 644], fill='#ffc62e')
+    im.save(f'{V.TMP}/palier.png'); image('palier', f'{V.TMP}/palier.png', p1 - p0 - .02, ph - .02, ((p0 + p1) / 2, Y - .016, ph / 2), (R90, 0, 0), emit=.9)
+    v = uni('#5a9ae8', .5); av = {o.name for o in bpy.data.objects}; boite('pov', (0, -.03, 0), (p1 - p0, .03, ph), v, .01); [boite('pov_p', (.10, -.045, a), (p1 - p0 - .10, .045, b), uni('#4a8ad0', .5), .012) for a, b in ((.14, .92), (1.06, 1.96))]; [boule('pov_b', (p1 - p0 - .07, k * .06, 1.0), .035, uni('#ffc62e', .25, .7), seg=16) for k in (-1, 1)]; _groupe('porte_ouv', av, (p1, Y - .03, 0), math.radians(-94)); FAC._lampe('pal_l', 26, .6, (1, .78, .45), ((p0 + p1) / 2, Y - .5, 1.9)); return ((p0 + p1) / 2, Y - .38, 0)
 
 
 def lumiere(sc, heure='interieur'):

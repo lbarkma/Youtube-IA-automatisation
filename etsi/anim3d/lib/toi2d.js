@@ -283,7 +283,7 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   g.save(); g.beginPath(); palm(g); g.clip();
   g.fillStyle = shade; g.beginPath(); g.ellipse(side * 14 * k, 14 * k, 18 * k, 20 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();
   shape(g, palm, null, 6); }
-  if (fist) for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
+  if (fist && forme !== 'point') for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
   if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
     const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
     if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(sp.max || 330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
@@ -307,16 +307,18 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
     for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; g.fillRect(Math.sin(an) * 25 * k - 1.2 * k, cy - Math.cos(an) * 25 * k - 1.2 * k, 2.4 * k, 2.4 * k); }
     g.restore(); stroke(g, [[0, cy], [0, cy - 20 * k]], 4, '#2a2a3a'); stroke(g, [[0, cy], [13 * k, cy + 6 * k]], 4, '#2a2a3a');
     ell(g, 0, cy, 4 * k, 4 * k, '#d8433a', 0); shape(g, c => rrect(c, -8 * k, cy - 52 * k, 8 * k, cy - 42 * k, 3 * k), '#9aa0aa', 4); }
-  if (forme === 'point') {   // index tendu dans l'axe de l'avant-bras, devant le poing
-    g.save(); g.translate(-side * 9 * k, 16 * k); shape(g, c => rrect(c, -9.5 * k, 0, 9.5 * k, 60 * k, 9.5 * k), col, 6, 5 * k); g.restore(); }
+  if (forme === 'point') {   // index tendu au BORD de la main, deux doigts repliés à côté, pouce écarté en L (24/12 : au centre du poing, on lisait un doigt d'honneur)
+    for (const [dx, len] of [[17, 17], [3, 21]]) shape(g, c => rrect(c, (dx * side - 8) * k, 6 * k, (dx * side + 8) * k, (12 + len) * k, 8 * k), col, 5, 4 * k);
+    g.save(); g.translate(-side * 14 * k, 12 * k); shape(g, c => rrect(c, -9.5 * k, 0, 9.5 * k, 58 * k, 9.5 * k), col, 6, 5 * k); g.restore(); }
   if (forme === 'v') {   // deux doigts écartés (V)
     for (const [dx, rot] of [[-12, 0.28], [4, -0.12]]) { g.save(); g.translate(dx * k * side, 14 * k); g.rotate(rot * side);
       shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, 44 * k, 8.5 * k), col, 6, 5 * k); g.restore(); } }
   if (forme === 'pouce') {   // pouce levé : toujours vers le HAUT de l'image, quel que soit l'angle du bras
     g.save(); g.rotate(-(ang - Math.PI / 2)); shape(g, c => rrect(c, -9 * k, -40 * k, 9 * k, 2 * k, 9 * k), col, 6, 5 * k); g.restore();
   } else {   // pouce
-    g.save(); g.translate(-side * 22 * k, 0); g.rotate(side * 0.9);
-    shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, 26 * k, 8 * k), col, 6, 5 * k); g.restore(); }
+    const L = forme === 'point';
+    g.save(); g.translate(-side * 22 * k, L ? 4 * k : 0); g.rotate(side * (L ? 1.05 : 0.9));
+    shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, (L ? 29 : 26) * k, 8 * k), col, 6, 5 * k); g.restore(); }
   g.restore();
 }
 
@@ -466,12 +468,13 @@ function passoire(g, col, { H, hc, rxH, ryH, turn }) {
 
 // Au bout d'un cordon : une clé de consigne et son étiquette (collier = '12') ou un gros réveil qui tremble (collier = 'reveil').
 function collier(g, q, { cx, shoulderY, t }) {
+  const m = /_m$/.test(q); q = q.replace(/_m$/, '');   // « 12_m » : carte retournée, le numéro est écrit en miroir pour se lire à l'endroit
   const y = shoulderY + (q === 'reveil' ? 104 : 74); for (const s of [-1, 1]) { stroke(g, [[cx + s * 44, shoulderY - 2], [cx, y - 14]], 11, INK); stroke(g, [[cx + s * 44, shoulderY - 2], [cx, y - 14]], 5, q === 'reveil' ? '#ff5a6e' : '#e8203a'); }
   if (q === 'reveil') { const k = 3 * Math.sin(t * 40); g.save(); g.translate(cx + k * 0.5, y); g.rotate(k * 0.012); for (const s of [-1, 1]) { stroke(g, [[s * 26, 38], [s * 38, 56]], 12, INK); shape(g, c => c.ellipse(s * 30, -44, 21, 15, s * 0.6, 0, Math.PI * 2), '#ffc62e', 5); }
     ell(g, 0, 0, 52, 52, '#ff5a6e', 7); ell(g, 0, 0, 39, 39, '#fffdf2', 5); for (let i = 0; i < 12; i += 3) { const a = i * Math.PI / 6; stroke(g, [[28 * Math.cos(a), 28 * Math.sin(a)], [34 * Math.cos(a), 34 * Math.sin(a)]], 5, INK); }
     const a = Math.floor(t * 2) * Math.PI / 6; stroke(g, [[0, 0], [28 * Math.cos(a), 28 * Math.sin(a)]], 5, INK); stroke(g, [[0, 0], [-6, -20]], 7, INK); g.restore(); return; }
   g.save(); g.translate(cx, y); g.rotate(0.10 * Math.sin(t * 2.4)); g.lineWidth = 15; g.strokeStyle = INK; g.beginPath(); g.ellipse(0, 4, 15, 15, 0, 0, Math.PI * 2); g.stroke(); g.lineWidth = 7; g.strokeStyle = '#ffc62e'; g.stroke(); stroke(g, [[0, 18], [0, 58]], 16, INK); stroke(g, [[2, 46], [16, 46]], 15, INK); stroke(g, [[2, 57], [16, 57]], 13, INK); stroke(g, [[0, 18], [0, 58]], 7, '#ffc62e'); stroke(g, [[2, 46], [15, 46]], 6, '#ffc62e'); stroke(g, [[2, 57], [15, 57]], 5, '#ffc62e');
-  shape(g, c => rrect(c, -58, 14, -12, 50, 8), '#fff6e4', 5); g.fillStyle = INK; g.font = '900 30px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText(q, -35, 43); g.textAlign = 'left'; g.restore();
+  shape(g, c => rrect(c, -58, 14, -12, 50, 8), '#fff6e4', 5); g.fillStyle = INK; g.font = '900 30px Fredoka, sans-serif'; g.textAlign = 'center'; g.save(); g.translate(-35, 43); if (m) g.scale(-1, 1); g.fillText(q, 0, 0); g.restore(); g.textAlign = 'left'; g.restore();
 }
 
 function cartonTorse(g, col, { cx, shoulderY, hip, S, bw, back }) {

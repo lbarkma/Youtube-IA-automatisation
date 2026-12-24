@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[k]) for k in (1, 3)]
 from temps_main import Temps
 m = Temps(__file__); T, E, D, N, F, FPS, ICI, L, w, parle = m.T, m.E, m.D, m.N, m.F, m.FPS, m.ICI, m.L, m.w, m.parle
-A, B, C, S, G = [(lambda d: lambda t, n: (t, d, n))(d) for d in 'ABCDG']
+A, B, C, S, G = [(lambda d: lambda t, n: (t, d, n))(d) for d in 'ABCSG']
 PLANS, DEB, FIN = m.plans([
   # mercredi soir : trois choses à cacher
   A(0, 'a1'), A(w(0, 'Pour') - .08, 'a2'), A(w(0, 'il') - .08, 'a3'), A(T[1] - .05, 'b1'), A(T[2] - .05, 'c1'), A(w(2, 'Dans') - .10, 'c2'), A(T[3] - .20, 'd1'), A(T[4] - .05, 'e1'), A(T[5] - .05, 'f1'), A(w(5, 'Tic') - .10, 'f2'), A(w(5, 'On') - .08, 'f3'),
