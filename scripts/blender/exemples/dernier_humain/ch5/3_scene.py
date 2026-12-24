@@ -31,11 +31,11 @@ if s.dec == 'P':
     H0, H1, IN, IP, INg = (0, 3.25, 0), (0, 2.1, .045), (1.72, 1.55, 0), (.66, 1.30, 0), (.25, -1.05, 0)
     f_ = {'maman': (-1.95, 3.75, 0), 'puce': (-1.32, 3.50, 0), 'boulon': (.98, 3.85, 0), 'klaxon': (1.95, 3.75, 0), 'turbine': (-.78, 3.95, 0), 'ampoule': (2.75, 4.05, 0), 'cric': (-2.80, 4.05, 0)}   # dans la file
     g_ = {'maman': (-.88, 1.12, 0), 'puce': (.62, .82, 0), 'boulon': (1.25, 1.22, 0), 'klaxon': (2.02, 1.35, 0), 'turbine': (-1.66, 1.28, 0), 'ampoule': (-2.45, 1.45, 0), 'cric': (2.85, 1.50, 0)}   # autour de toi
-    KS = (6.1, -1.0, 0); s.cartes(JS, dict(f_, hero=H0, hero_n=H1, inspecteur=IN, insp_g=(.25, -1.30, 0), insp_t=(.25, -1.30, 0), humain11=INg, passant1=(0, 2.75, .045)))
+    KS = (6.1, -1.0, 0); s.cartes(JS, dict(f_, hero=H0, hero_o=H0, hero_n=H1, inspecteur=IN, insp_g=(.25, -1.30, 0), insp_t=(.25, -1.30, 0), humain11=INg, passant1=(0, 2.75, .045)))
     for n in f_: s.placer(n, [(0, f_[n]), (R['w1'], g_[n])] + ([(R['z1'], KS), (R['cc1'], g_[n])] if n == 'klaxon' else []))
     HG = (0, .95, 0); k.aller('hero', [(0, H0), (R['e1'], H0), (R['e2'] - .05, H1), (D, H1)]); s.placer('hero_n', [(0, H1), (R['w1'], HG)]); k.aller('passant1', [(0, (0, 2.75, .045)), (R['b1'], (0, 2.75, .045)), (R['b1'] + 1.0, (0, 2.1, .045)), (D, (0, 2.1, .045))])
     s.placer('inspecteur', [(0, IN), (R['d1'], (.72, .85, 0)), (R['e1'], IN), (R['f1'], IP), (R['j1'], (.55, .95, 0)), (R['o1'], IN), (R['w1'], INg), (R['jj1'], (.25, -1.30, 0))]); s.placer('humain11', [(0, (.25, -1.30, 0))])
-    k.seulement('passant1', ('b1', 'b3')); s.visible('hero_n', [(R['n2'], R['o1']), (R['v1'], R['y1']), (R['cc1'], R['ww1'])]); s.visible('hero', [(0, R['b1']), (R['c1'], R['n2'])])
+    k.seulement('passant1', ('b1', 'b3')); s.visible('hero_n', [(R['n2'], R['o1']), (R['v1'], R['y1']), (R['cc1'], R['ww1'])]); s.visible('hero_o', [(0, R['b1']), (R['c1'], R['e1'])]); s.visible('hero', [(R['e1'], R['n2'])])
     a, b, c = R['ll1'] + .75, R['ll2'] + .30, R['ll3'] + .30   # un gant, l'autre, le chapeau
     s.visible('puce', [(0, R['x1']), (R['cc1'], D)])   # elle cachait la passoire que montre Monsieur Boulon
     s.visible('inspecteur', [(0, R['c1']), (R['d1'], R['e1']), (R['f1'], R['h1']), (R['i2'], R['k1']), (R['n1'], R['n2']), (R['w1'], R['y1']), (R['gg1'], a)]); s.visible('insp_g', [(a, c)]); s.visible('insp_t', [(c, R['mm1'])]); s.visible('humain11', [(R['mm1'], R['ww1'])])
@@ -145,6 +145,7 @@ if s.dec == 'P':
             'insp_g': (.3, -.4, .8), 'insp_t': 'hero_n', 'inspecteur': [[0, (0, 2.5, 1.4)], [R['d1'], 'hero'], [R['i2'], (.4, .3, .9)], [R['j1'], (.2, -1, 1.4)], [R['j2'], 'hero'], [R['w1'], 'hero_n'], [R['gg3'], (.7, .8, 1.4)], [R['hh1'], (-.6, .6, .9)], [R['ii1'], 'hero_n'], [R['jj2'], (.3, 0, 2.2)], [R['kk1'], 'puce'], [R['ll1'], (.3, -.4, .8)], [R['ll4'], 'hero_n']], 'humain11': [[0, (.3, 1, 1.3)], [R['nn2'], 'hero_n'], [R['pp1'], (-3, 2.4, 1.3)], [R['pp2'], 'hero_n'], [R['qq1'], (.3, -.4, .9)]],
             'puce': [[0, 'hero'], [R['u1'], (-.9, 1.5, 1.2)], [R['w1'], 'hero_n'], [R['gg1'], 'inspecteur'], [R['mm1'], 'humain11']], 'klaxon': [[0, 'hero'], [R['q1'], (1.4, 1.6, 1.4)], [R['w1'], 'hero_n'], [R['z1'], (6.6, -2.0, .9)], [R['z2'], (5.4, -2.2, 1.5)], [R['cc1'], 'hero_n'], [R['gg1'], 'inspecteur'], [R['mm1'], 'humain11']], 'passant1': (.2, -2, 1.4),
             **{n: [[0, 'hero'], [t_, (x_, 1.4, 1.4)], [R['w1'], 'hero_n'], [R['gg1'], 'inspecteur'], [R['mm1'], 'humain11']] for n, t_, x_ in (('boulon', R['o1'], .4), ('turbine', R['r1'], -.3), ('ampoule', R['s1'], 2.3), ('cric', R['t1'], -2.2), ('maman', R['dd1'], -.4))}}
+    VISE['hero_o'] = VISE['hero']
 
 if s.dec == 'B':
     P = LR.boulangerie(s.sc); LR.lumiere(s.sc); px, py, pz = P['poubelle']; BA, BP = (-.62, 3.28, .02), (1.18, 3.22, .02); s.cartes(JS, {'boulon': BA}); s.placer('boulon', [(0, BA), (R['y2'], BP)])

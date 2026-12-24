@@ -40,7 +40,7 @@ if s.dec == 'A':
     V.foule(s.C, '/tmp/min1/foule', [p for p in V.file_attente() if not (abs(p[0]) < 2.1 and p[1] < 4.75)], FPS, FIN['i1'])
     S('a0', (-.62, 2.02, 1.46), (-.55, 2.10, 1.47), (.06, 3.25, 1.53), lens=32, focus=co('hero'))
     S('a1', (3.7, -2.7, 5.0), (1.5, -1.3, 2.7), (-.5, 4.6, .9), (-.1, 4.0, 1.1), lens=25, fstop=11)
-    S('b2', (.46, 2.30, 2.02), (.38, 2.40, 1.99), (.02, 3.25, 1.70), lens=33, focus=co('hero'))   # la main qui tapote la passoire
+    S('b2', (.46, 2.24, 1.92), (.38, 2.32, 1.89), (.02, 3.25, 1.60), lens=31, focus=co('hero'))   # la main qui tapote la passoire
     epaule('b3', IS, H0, vise=1.42, focus=co('hero'))
     fixe('b4', (.10, 2.35, 1.46), (-.40, 3.45, 1.50), lens=29, focus=co('turbine'))
     epaule('c1', H0, IS, vise=1.46, focus=co('inspecteur'))
