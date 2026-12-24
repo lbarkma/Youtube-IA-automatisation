@@ -49,6 +49,12 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - Cartes : `dort` (plages où le perso dort debout), `coule` (plages où la peinture coule), `passoire`, `peinture`, `carton`.
 - Sprites tenus : laisse, detecteur, detecteur_x (« PANNE »), pinceau, passoire. Sons : gargouille, pouet, alarme, bip, allume, fusee.
 - `voix_robot.py` : effet robot léger sur des voix déjà faites (0 crédit), une dose par personnage.
+- `decor_ville_robots.py` : `ville(en_face=True)` construit les deux côtés de la place (sinon les contre-champs montrent le vide), `_fanions` (guirlandes),
+  `tache_soleil(pos, vise, …)` (soleil à quatre carreaux qui entre par une fenêtre hors champ ; placer la lampe SOUS le plafond).
+- `exemples/dernier_humain/min1/3_scene.py` : `fixe(plan, position, vise)` = caméra posée ; `epaule(plan, dos, sujet, cote)` = par-dessus l'épaule, l'amorce
+  au bord du cadre, sans cacher celui qui parle.
+- Remonter une histoire sans racheter de voix : dans le JSON du script, `"src": n` reprend la réplique n déjà enregistrée et `"mots": [[i, j], …]` n'en garde
+  que ces mots (`voix_main.extraits`, coupe à l'endroit le plus calme). Vérifier les coupes sur un spectrogramme.
 
 ## Fabriquer un Short à la main
 
@@ -96,5 +102,6 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Foule de cartes transparentes : `transparent_max_bounces` à 48, sinon des trous noirs là où beaucoup de cartes se recouvrent.
 - Lampe de couleur près d'un perso (portique rouge) : rester faible, sinon le visage et ses traits disparaissent.
 - Une coiffe portée par un personnage important (le melon de l'inspecteur) ne se donne jamais à un figurant.
+- Un index levé seul face caméra se lit comme un geste grossier : prendre `pouce`, `salut` ou `hanche`.
 - Geste d'un seul bras dans une paire `['repos', …]` : prendre un nom à un bras (`salut`, pas `coucou`).
 - Relecture de « dernier humain » (24/12) : `mains_bouche` et `joues` couvrent les yeux des têtes de robot (écran bas) → `supplie`, `frotte` ou `hausse` ; tasse au visage : garder `gobelet`, pas `boit` ; fumée d'un plat entre la caméra et un visage : couper la plage de ce plan ; « IV » se touchent dans la police des panneaux → `_texte()` de `decor_ville_robots` écarte les lettres ; objet `liste` (cases cochées, sans texte) pour un contrôleur, `carnet` porte un prix « 15 € » ; `coule` ne passe plus sur les yeux (joue opposée au regard).

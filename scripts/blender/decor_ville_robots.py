@@ -81,8 +81,14 @@ def fleur_plastique(pos, h=.34, coul='#ff5a8a', petit=False):
     [boule('fl_p', (x + r * 1.25 * math.cos(a), y - .01, z + h + r * 1.25 * math.sin(a)), r, m, (1, .5, 1), 10) for a in np.arange(0, 6.2, 2 * math.pi / 5)]; boule('fl_c', (x, y - .02, z + h), r * .8, uni('#ffd23a' if coul != '#ffd23a' else '#ff7a3a', .2), (1, .7, 1), 10)
 
 
-def _maison(k, fps, duree):
-    x0, w, h, mur, bois, titre, store = MAISONS[k]; x1 = x0 + w; m = (x0 + x1) / 2; y = YF; cr = uni('#fff4de', .5); mm = MP.matiere('crepi', mur, .8, varie=.06); laiton = uni('#ffd23a', .3, .5); encre = uni('#3a3478', .5)
+EN_FACE = (   # l'autre côté de la place, vu quand la caméra se retourne
+    (-13.2, 4.4, 5.8, '#7fd0c0', '#e8503a', 'RÉVEILS', '#ffc62e'), (-8.8, 4.2, 7.0, '#ffb0a0', '#4a6ad0', 'CINÉMA', '#c08af0'),
+    (-4.6, 4.4, 5.8, '#ffe08a', '#3f8f86', 'FLEURS EN PLASTIQUE', '#ff7ab0'), (-.2, 4.6, 7.0, '#8ab4ff', '#fff4de', 'PILES FRAÎCHES', '#ff7a4a'),
+    (4.4, 4.2, 5.6, '#ffa060', '#8a5ad0', 'LAVERIE', '#3fae9a'), (8.6, 4.8, 6.6, '#b8e08a', '#e8643a', 'GARAGE', '#5a8af0'))
+
+
+def _maison(k, fps, duree, rue=None):
+    x0, w, h, mur, bois, titre, store = (rue or MAISONS)[k]; x1 = x0 + w; m = (x0 + x1) / 2; y = YF; cr = uni('#fff4de', .5); mm = MP.matiere('crepi', mur, .8, varie=.06); laiton = uni('#ffd23a', .3, .5); encre = uni('#3a3478', .5)
     boite('m_mur', (x0, y, 0), (x1, y + 1.2, h), mm, 0); [boite('m_chaine', (x - .13, y - .05, 0), (x + .13, y + .02, h), cr, .012) for x in (x0 + .13, x1 - .13)]
     boite('m_corn', (x0 - .06, y - .22, h - .06), (x1 + .06, y + 1.2, h + .16), cr, .03); boite('m_band', (x0, y - .10, 2.92), (x1, y + .01, 3.10), cr, .02)
     [boule('m_boulon', (x, y - .06, z), .05, laiton, (1, .6, 1), 12) for x in (x0 + .13, x1 - .13) for z in np.arange(.5, h - .2, .85)]
@@ -105,7 +111,7 @@ def _maison(k, fps, duree):
     n = 9; L = (x1 - x0 - .3) / n
     for i in range(n):   # store : bandes qui penchent, bout arrondi
         c = uni(store if i % 2 == 0 else '#ffffff', .7); a = x0 + .15 + i * L; me = bpy.data.meshes.new('m_store'); me.from_pydata([(a, y - .02, 2.80), (a + L, y - .02, 2.80), (a + L, y - .85, 2.42), (a, y - .85, 2.42)], [], [(0, 1, 2, 3)]); me.materials.append(c); NT.lier(bpy.data.objects.new('m_store', me)); cylindre('m_fest', (a + L / 2, y - .86, 2.42), L / 2, L / 2, .015, c, 18, 0, (0, 1, 0))
-    p = _affiche(f'ens{k}', [(titre, 150, 118)], 1100, 230, '#2b2f6a' if k % 2 else '#fff4de', '#ffe27a' if k % 2 else ENCRE, '#ffc62e'); boite('m_ens_c', (m - 1.42, y - .16, 3.02), (m + 1.42, y - .06, 3.64), laiton, .02); image(f'm_ens{k}', p, 2.76, .57, (m, y - .17, 3.33), (R90, 0, 0), emit=.3)
+    p = _affiche(f"ens{'f' if rue else ''}{k}", [(titre, 150, 118)], 1100, 230, '#2b2f6a' if k % 2 else '#fff4de', '#ffe27a' if k % 2 else ENCRE, '#ffc62e'); boite('m_ens_c', (m - 1.42, y - .16, 3.02), (m + 1.42, y - .06, 3.64), laiton, .02); image(f'm_ens{k}', p, 2.76, .57, (m, y - .17, 3.33), (R90, 0, 0), emit=.3)
     # étages
     for e in range(int((h - 3.7) / 1.75) + 1):
         for i, x in enumerate((m - w * .27, m + w * .27)): _fenetre(x, 4.62 + e * 1.75, y, bois, k * 5 + e * 2 + i) if 4.62 + e * 1.75 + .8 < h else None
@@ -171,7 +177,32 @@ def _fond():
         else: boite('fo_t', (x - l, y, 0), (x + l, y + 2, h), m, .04); [boite('fo_f', (x + a - .16, y - .03, z), (x + a + .16, y, z + .42), uni('#fff2b8', .3, 0, .5), 0) for a in (-.5, 0, .5) for z in np.arange(5.4, h - .5, .9)]; cylindre('fo_a', (x, y + .5, h), .05, .02, 1.3, uni('#8a94b8', .4), 8); boule('fo_l', (x, y + .5, h + 1.35), .12, uni('#ff5a6e', .3, 0, 1.5), seg=10)
 
 
-def ville(sc, fps=24, duree=10, heures=((0, '8:11'),)):
+def _retourner(avant, y):
+    """Tout ce qui a été construit depuis « avant » fait face à la caméra qui regarde vers -Y : demi-tour, façade posée en y."""
+    r = NT.lier(bpy.data.objects.new('en_face', None)); r.location = (0, y + YF, 0); r.rotation_euler.z = math.pi
+    for o in list(bpy.data.objects):
+        if o.name not in avant and o is not r and o.parent is None: o.parent = r
+
+
+def _fanions():
+    """Guirlandes de fanions au-dessus de la place : de la couleur en haut du cadre et de petites ombres pointues au sol."""
+    fil = uni('#3a3478', .5); C = ('#ff5a6e', '#ffc62e', '#4fb4ff', '#7ed957', '#ffffff', '#c08af0')
+    for k, (a, b) in enumerate((((-11.5, YF, 5.2), (3.0, -9.9, 5.2)), ((11.5, YF, 5.4), (-1.5, -9.9, 5.0)), ((-9, 1.5, 4.9), (10, 4.2, 5.0)))):
+        n = 34; P = [tuple(a[i] + (b[i] - a[i]) * u - (1.0 * 4 * u * (1 - u) if i == 2 else 0) for i in range(3)) for u in np.linspace(0, 1, n + 1)]; tuyau('fan_f', P, .012, fil, 6)
+        for i in range(1, n):
+            p, q = P[i], P[i + 1]; e = [(q[j] - p[j]) for j in range(3)]; l = math.hypot(*e); e = [v / l * .17 for v in e]; me = bpy.data.meshes.new('fanion'); me.from_pydata([tuple(p[j] - e[j] for j in range(3)), tuple(p[j] + e[j] for j in range(3)), (p[0], p[1], p[2] - .44)], [], [(0, 1, 2)]); me.materials.append(uni(C[(i + k) % 6], .7)); NT.lier(bpy.data.objects.new('fanion', me))
+
+
+def ville(sc, fps=24, duree=10, heures=((0, '8:11'),), en_face=True):
+    """en_face=True : la place a ses deux côtés (façades aussi en y = -10), la caméra peut donc se retourner ; arbres et fanions font de vraies ombres."""
+    if en_face:
+        av = {o.name for o in bpy.data.objects}; boite('trottoir_f', (-17, 8.3, -.02), (17, YF + .1, .13), MP.matiere('dalles', '#ffe2ba', .8), .02); [_maison(k, fps, duree, EN_FACE) for k in range(len(EN_FACE))]
+        for i, x in enumerate((-5.6, 5.0)): boite('j_b', (x - .75, 8.95, .12), (x + .75, 9.45, .60), uni(('#ff7a5a', '#5a8af0')[i], .5), .04); [fleur_plastique((x - .6 + .2 * j, 9.12 + .16 * (j % 2), .60), .34, ('#ff5a8a', '#ffd23a', '#ffffff', '#8a6af0')[(j + i) % 4]) for j in range(7)]
+        [_lampadaire(x, 8.0) for x in (-7.2, 1.9, 7.8)]; _retourner(av, -10.0); _fanions()
+        for i, (x, y, h) in enumerate(((-7.4, -1.6, 4.6), (7.6, .8, 4.8), (-9.6, 4.6, 4.2))): NT.arbre(f'arb{i}', (x, y, 0), h, 'ete', i + 1); cylindre('arb_b', (x, y, 0), .75, .70, .30, uni('#fff6e4', .6), 28, .03)
+        boite('sol2', (-60, -60, -.14), (60, 60, -.04), uni('#e8c79a', .9), 0); g = np.random.default_rng(4); C = ('#a8d8f0', '#ffc8a8', '#c8b8f0', '#b8e8c8', '#ffe0a0')
+        for i, (x, y) in enumerate([(s * (18.5 + 2 * (j % 2)), -15 + 3.1 * j) for s in (-1, 1) for j in range(10)] + [(-17 + 3.2 * j, -15.5 - 2 * (j % 2)) for j in range(11)]):   # la ville continue aussi sur les côtés et derrière
+            h = g.uniform(6.5, 10.5); boite('fo_c', (x - 1.45, y - 1.45, 0), (x + 1.45, y + 1.45, h), uni(C[i % 5], .8), .05); [boite('fo_cf', (x + a - .2 if abs(x) < 17.5 else x - 1.48 * np.sign(x) - .02, y + 1.46 if abs(x) < 17.5 else y + a - .2, z), (x + a + .2 if abs(x) < 17.5 else x - 1.48 * np.sign(x) + .02, y + 1.49 if abs(x) < 17.5 else y + a + .2, z + .6), uni('#fff2b8', .3, 0, .4), 0) for a in (-.7, .1, .9) for z in np.arange(1.2, h - .8, 1.35)]
     da = MP.matiere('dalles', '#f0c896', 1.1); boite('sol', (-17, -9, -.1), (17, YF + .1, 0), da, 0); boite('trottoir', (-17, 8.3, -.02), (17, YF + .1, .13), MP.matiere('dalles', '#ffe2ba', .8), .02); boite('trot_b', (-17, 8.18, -.02), (17, 8.32, .15), uni('#fff6e4', .7), .02)
     [_maison(k, fps, duree) for k in range(len(MAISONS))]; _fond(); regler(_horloge(-2.9, 13.4, None), fps, heures); _banderole()
     B = [(-9.6 + 1.25 * i, 9.75) for i in range(5)]; [_borne(x, y, i) for i, (x, y) in enumerate(B)]; [_lampadaire(x, 8.0) for x in (-10.8, -3.2, 3.4, 10.4)]
@@ -201,6 +232,7 @@ def portique(sc, fps, etats, pos=(0, PY, 0)):
     for s in (-1, 1):
         a = x + s * 1.18; boite('po_pil', (a - .24, y - .30, 0), (a + .24, y + .30, 2.75), bl, .06, seg=4); boite('po_base', (a - .34, y - .42, 0), (a + .34, y + .42, .26), enc, .04)
         for i in range(5): boite('po_raye', (a - .245, y - .306, .34 + i * .13), (a + .245, y - .296, .40 + i * .13), ja if i % 2 == 0 else enc, .002)
+        [boite('po_raye', (a - .245, y + .296, .34 + i * .13), (a + .245, y + .306, .40 + i * .13), ja if i % 2 == 0 else enc, .002) for i in range(5)]; cylindre('po_oeil', (a, y + .30, 1.30), .13, .13, .05, enc, 24, .01, (0, 1, 0)); boule('po_len', (a, y + .34, 1.30), .085, uni('#5ad0ff', .1, 0, .8), (1, .5, 1), 18)   # le dos aussi est habillé (on le voit de la file)
         [boule('po_vis', (a + e * .17, y - .305, z), .025, uni('#8a94b8', .3, .6), (1, .6, 1), 8) for e in (-1, 1) for z in (1.15, 2.6)]; cylindre('po_oeil', (a, y - .30, 1.30), .13, .13, .05, enc, 24, .01, (0, -1, 0)); boule('po_len', (a, y - .34, 1.30), .085, uni('#5ad0ff', .1, 0, .8), (1, .5, 1), 18)
     boite('po_haut', (x - 1.52, y - .36, 2.70), (x + 1.52, y + .36, 3.52), bl, .08, seg=4); boite('po_cad', (x - 1.28, y - .40, 2.80), (x + 1.28, y - .34, 3.42), enc, .03); [_engrenage('po_eng', (x + s * 1.52, y - .10, 3.42), .30, ja, 9, .14, fps, 200, .12 * s) for s in (-1, 1)]
     boite('po_sol', (x - .95, y - .95, 0), (x + .95, y + .95, .035), enc, .01); boite('po_sol2', (x - .86, y - .86, .02), (x + .86, y + .86, .045), uni('#c8d0ea', .5), .01)
@@ -211,7 +243,7 @@ def portique(sc, fps, etats, pos=(0, PY, 0)):
         os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (1060, 250), fond); d = ImageDraw.Draw(im); picto(d, 1060, 250); sz = 176; larg = 1060 - (270 if e != 'attente' else 40) - 30
         while d.textlength(txt, font=_font(sz)) > larg: sz -= 4
         _texte(d, ((1060 + (250 if e != 'attente' else 0)) / 2, 122), txt, sz, encre); [d.line([0, k, 1060, k], fill=tuple(max(0, int(int(fond[i:i + 2], 16) * .9)) for i in (1, 3, 5)), width=1) for k in range(0, 250, 8)]; p = f'{TMP}/ecran_{e}.png'; im.save(p)
-        obs = [image(f'po_ecr_{e}', p, 2.46, .58, (x, y - .405, 3.11), (R90, 0, 0), emit=1.0)]; lu = uni(fond, .3, 0, 2.6)
+        obs = [image(f'po_ecr_{e}', p, 2.46, .58, (x, y - .405, 3.11), (R90, 0, 0), emit=1.0), image(f'po_ecd_{e}', p, 2.46, .58, (x, y + .375, 3.11), (R90, 0, math.pi), emit=1.0)]; lu = uni(fond, .3, 0, 2.6)
         for s in (-1, 1): obs += [boite('po_led', (x + s * .925 - .022, y - .24, .30), (x + s * .925 + .022, y + .24, 2.66), lu, .015), boite('po_led2', (x + s * 1.18 - .03, y - .325, 1.55), (x + s * 1.18 + .03, y - .30, 2.55), lu, .01), boule('po_gyro', (x + s * 1.05, y, 3.62), .15, lu, (1, 1, 1.1), 18)]
         cr = {'attente': (.35, .55, 1), 'vert': (.3, 1, .5), 'rouge': (1, .12, .12)}[e]; n = {'attente': 4, 'vert': 9, 'rouge': 34}[e]; obs += [FAC._lampe(f'po_l_{e}', n, .5, cr, (x, y - .1, 2.55), genre='AREA')]
         if e == 'rouge': obs += [FAC._lampe('po_l_r2', 130, 1.6, cr, (x - 1.2, y - 3.2, 3.6), (52, 0, -18))]
@@ -291,13 +323,28 @@ def fusee(sc, fps, t0, t1, p0=(2.0, 26, 9), p1=(5.5, 34, 30)):
 
 
 def lumiere(sc, matin=False):
-    NT.ciel(sc, 'jour', force=.95); NT.soleil(sc, -38, 40, 3.6, '#ffe6bc', 1.2); FAC._lampe('vi_dev', 260, 6, (1, .95, .88), (0, -5.5, 5.5), (52, 0, 0))
+    """24/12, comparé à TOI (plus de contraste, ombres franches) : moins de ciel, plus de soleil. La lampe douce ne fait que déboucher."""
+    NT.ciel(sc, 'jour', force=.78); NT.soleil(sc, -38, 40, 4.6, '#ffe0a8', .8); FAC._lampe('vi_dev', 110, 6, (1, .95, .88), (0, -5.5, 5.5), (52, 0, 0))
+
+
+def tache_soleil(pos, vise, energie=900, larg=.9, haut=1.1, recul=1.4, coul=(1, .80, .48)):
+    """Soleil qui entre par une fenêtre hors champ : tache de lumière à quatre carreaux sur le mur et les meubles. La plaque découpée est invisible à la caméra."""
+    from mathutils import Vector
+    p, v = Vector(pos), Vector(vise); d = (v - p).normalized(); L = bpy.data.lights.new('tache', 'SPOT'); L.energy = energie; L.color = coul; L.shadow_soft_size = .012; L.spot_size = math.radians(75); L.spot_blend = 0
+    q = d.to_track_quat('-Z', 'Y'); o = NT.lier(bpy.data.objects.new('tache', L)); o.location = p; o.rotation_quaternion = q; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
+    g = NT.lier(bpy.data.objects.new('tache_plaque', None)); g.location = p + d * recul; g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = q; a, b, B, n = larg / 2, haut / 2, 3.2, uni('#222222', 1)
+    for u, w in (((-B, -B), (-a, B)), ((a, -B), (B, B)), ((-a, b), (a, B)), ((-a, -B), (a, -b)), ((-.035, -b), (.035, b)), ((-a, -.03), (a, .03))):
+        k = boite('tache_b', (u[0], u[1], -.01), (w[0], w[1], .01), n, 0); k.parent = g; k.visible_camera = k.visible_diffuse = k.visible_glossy = k.visible_transmission = False
 
 
 def appart_robots(sc, vue=None, heure='7:00'):
     """L'appartement de Maman : celui de decor_appart, avec la ville par la fenêtre, la liste « avant de sortir » au mur et l'atelier de déguisement sur la table."""
     import decor_appart as AP
-    P = AP.appart(sc, vue=vue, photos=False); AP.lumiere(sc); z, yb, enc = .76, AP.Y, uni('#3a3478', .5)
+    P = AP.appart(sc, vue=vue, photos=False); AP.lumiere(sc)
+    for n, e in (('ap_haut', 44), ('ap_devant', 40), ('ap_cuisine', 20), ('ap_porte', 16)): bpy.data.objects[n].data.energy = e   # 24/12 : pénombre chaude + taches de soleil (TOI), au lieu d'une lumière égale partout
+    d = bpy.data.objects['dehors']
+    for k in (-1, 1): c = d.copy(); c.location.x += k * 3.79; NT.lier(c)   # vue de biais : la ville continue de chaque côté de la fenêtre
+    sc.world.node_tree.nodes['Background'].inputs[1].default_value = .27; tache_soleil((-2.6, -4.4, 2.3), (1.55, 3.4, 1.15), 1700); tache_soleil((2.4, -4.6, 2.35), (-3.0, 3.4, .55), 900, 1.1, .8); z, yb, enc = .76, AP.Y, uni('#3a3478', .5)
     os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (900, 760), '#fff6dc'); d = ImageDraw.Draw(im); d.rounded_rectangle([12, 12, 888, 748], 30, outline='#e8503a', width=16); d.rectangle([12, 40, 888, 170], fill='#e8503a'); d.text((450, 104), 'AVANT DE SORTIR', font=_font(86), fill='#ffffff', anchor='mm')
     for i, t in enumerate(('PASSOIRE', 'PEINTURE', 'BIP')): y = 270 + 165 * i; d.rounded_rectangle([90, y - 50, 190, y + 50], 18, outline=ENCRE, width=12, fill='#ffffff'); d.line([110, y, 138, y + 28, 186, y - 44], fill='#1fae54', width=20, joint='curve'); d.text((240, y), t, font=_font(108), fill=ENCRE, anchor='lm')
     im.save(f'{TMP}/liste.png'); boite('ar_lc', (1.42, yb - .05, 1.36), (2.40, yb - .005, 2.19), uni('#8a4e28', .5), .015); image('ar_l', f'{TMP}/liste.png', .92, .777, (1.91, yb - .056, 1.775), (R90, 0, 0), emit=.35)
@@ -318,5 +365,7 @@ if __name__ == '__main__':   # contrôle : python decor_ville_robots.py sortie_d
     from mathutils import Vector
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; ville(sc); G = portique(sc, 24, [(0, 'vert'), (1, 'rouge')]); bulle(G['bulle']); frigo_mot((60, 0, 0)); fusee(sc, 24, 0, 2); lumiere(sc)
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1920, 1080; r.resolution_percentage = int(sys.argv[2]) if len(sys.argv) > 2 else 50; c = sc.cycles; c.samples = 8; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.transparent_max_bounces = 16; r.image_settings.file_format = 'JPEG'
-    for n, p, v, l, f in (('large', (0, -5.2, 1.7), (0, 4, 2.6), 24, 1), ('rouge', (.5, -2.6, 1.5), (0, 2.2, 1.9), 26, 30), ('bulle', (-2.2, -2.0, 1.5), (-3.0, 2.5, 1.2), 30, 1), ('rue', (.2, 2.5, 1.5), (-.2, 10, 1.9), 26, 1), ('bornes', (-6.4, 5.0, 1.5), (-7.2, 10, 1.4), 26, 1), ('horloge', (-1.5, 3.2, 1.4), (-2.9, 13, 6.6), 40, 1), ('frigo', (60.2, -2.3, 1.4), (60, 0, 1.25), 30, 1), ('fusee', (0, 1, 1.6), (3.5, 30, 14), 26, 24)):
+    V_ = os.environ.get('VUES', '').split(',') if os.environ.get('VUES') else None
+    for n, p, v, l, f in (('large', (0, -5.2, 1.7), (0, 4, 2.6), 24, 1), ('rouge', (.5, -2.6, 1.5), (0, 2.2, 1.9), 26, 30), ('bulle', (-2.2, -2.0, 1.5), (-3.0, 2.5, 1.2), 30, 1), ('rue', (.2, 2.5, 1.5), (-.2, 10, 1.9), 26, 1), ('bornes', (-6.4, 5.0, 1.5), (-7.2, 10, 1.4), 26, 1), ('horloge', (-1.5, 3.2, 1.4), (-2.9, 13, 6.6), 40, 1), ('frigo', (60.2, -2.3, 1.4), (60, 0, 1.25), 30, 1), ('fusee', (0, 1, 1.6), (3.5, 30, 14), 26, 24), ('retour', (-.6, 6.2, 1.6), (.6, 0, 1.7), 24, 1), ('biais', (-3.4, .2, 1.5), (3, 10, 2.0), 26, 1), ('biais2', (3.5, 5.5, 1.5), (-3, -8, 2.0), 26, 1), ('haut', (4.8, -3.6, 5.6), (-.8, 4.6, .6), 24, 1)):
+        if V_ and n not in V_: continue
         k = bpy.data.cameras.new(n); k.lens = l; o = NT.lier(bpy.data.objects.new(n, k)); o.location = p; o.rotation_euler = (Vector(v) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.camera = o; sc.frame_set(f); r.filepath = f'{sys.argv[1]}/v_{n}.jpg'; bpy.ops.render.render(write_still=True)
