@@ -1,0 +1,80 @@
+{
+ "format": "short",
+ "title": "Et si tu voyais tes CHANCES qu'on te dise OUI ? 😳",
+ "concept_source": "Suite de chances_1 pour TikTok (plus de 60 s, règle de Bryan du 23/12) : ces 4 répliques remplacent le vote de la fin",
+ "rendu": "blender_main",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F"
+ },
+ "scenes": [
+  {
+   "set": "hallway_real",
+   "cast": {
+    "hero": "hall_a",
+    "lea": "hall_b",
+    "theo": "locker",
+    "prof": "door"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, Léa revient en courant. Dans le cadeau, il y avait un mot : « Tu viens au bal avec moi ? »",
+     "on": "lea"
+    },
+    {
+     "who": "lea",
+     "text": "[shy] C'est toi qui as écrit ça ?",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Si tu dis oui, elle reste à cent pour cent. Si tu dis la vérité… tu retombes à trois.",
+     "on": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "Tu réponds quoi ? A : oui, c'est moi. B : non, c'est Théo.",
+     "on": "hero"
+    }
+   ]
+  }
+ ],
+ "short": true,
+ "realisateur": false,
+ "coherence": false
+}

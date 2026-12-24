@@ -21,7 +21,7 @@ def test_default_is_french_hugo_without_dub_and_manual():
     assert cfg["channel"]["language"] == "fr"  # retour au français (Bryan, 30/11)
     assert cfg.get_path("voice.voice_id") == "3Tp5mYhT9wrfnry9pzvV"  # Hugo
     assert cfg.get_path("voice.dub.enabled") is False
-    assert cfg.get_path("video.short.engine") == "3d"
+    assert cfg.get_path("video.short.engine") == "film"  # moteur des longues (Bryan, 14/12)
     assert cfg.get_path("voice.dub.language") == "fr"
     assert cfg.get_path("voice.dub.voice_id") == "3Tp5mYhT9wrfnry9pzvV"  # Hugo sur la piste française
     assert cfg["publish"]["mode"] == "manual"
@@ -156,3 +156,12 @@ def test_dub_fit_track_matches_original_timing(tmp_path):
     track, words = fit_track(segs, [0.0, 2.5], 4.0, tmp_path, "t")
     assert abs(media_duration(track) - 4.0) < 0.05
     assert words[0].end <= 2.5 and words[1].start == 2.5
+
+
+def test_regle_20000_vues_dans_le_prompt_du_short():
+    """Règle de Bryan du 11/12 : le Short auto suit les règles des Shorts à plus de 20 000 vues."""
+    from etsi.scriptwriter import PROMPT
+
+    assert "RÈGLE DES 20 000 VUES" in PROMPT["fr"]
+    assert "CHOC DÈS LA 1re SECONDE" in PROMPT["fr"]
+    assert "20,000-VIEW RULE" in PROMPT["en"]

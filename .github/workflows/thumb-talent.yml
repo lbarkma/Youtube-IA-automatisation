@@ -1,0 +1,30 @@
+name: Miniature longue talent (Runware)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/talent-longue-1797400764]
+    paths: [scripts/thumb_talent.py]
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Générer l'illustration
+        env:
+          RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+        run: python scripts/thumb_talent.py
+      - name: Publier dans la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in assets/thumb_talent/*.png; do gh release upload rendus-3d "$f" --clobber; done
+          cat assets/thumb_talent/rapport.txt

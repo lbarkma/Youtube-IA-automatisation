@@ -409,7 +409,7 @@ const mouth = (p, kind, mx, my, u, k = 1) => {
   }
 };
 const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, stout = false) => {
-  const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
+  const u = W / 100, F = typeof expr === "object" ? expr : FACE[expr], fx = cx + 7 * u * facing;   // expr peut être un visage composé {eye, brow, mouth} (jeu d'acteur « pro », 09/12)
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
@@ -426,7 +426,7 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
 const faceSide = (p, hx, hy, W, expr, lid, brim, skin, moustache, stout = false) => {
-  const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
+  const u = W / 100, F = typeof expr === "object" ? expr : FACE[expr], ex = hx + 27 * u, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
   const by = ey - (brim ? 17 : 20) * u, [dI, dO] = F.brow;
@@ -1027,6 +1027,7 @@ const fxBlob = (p, col) => {
   g.fillRect(0, 0, 128, 128);
 };
 export {
+  FACE,
   INK,
   KID,
   OFFICER,

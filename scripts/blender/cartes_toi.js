@@ -1,0 +1,329 @@
+// Persos 2D façon TOI pour les scènes Blender (20/12) : dessine chaque perso image par image avec etsi/anim3d/lib/toi2d.js
+// (tête blanche, contour indigo, gants à 4 doigts, objets dessinés DANS le gant) et écrit une suite de PNG transparents
+// que scripts/blender/cartes_toi.py plaque sur une carte posée dans le décor 3D (comme TOI : des dessins plats dans la 3D).
+//
+// Animation POSE À POSE (relevé TOI « revenir 60 secondes ») : chaque geste atteint sa pose en 4 images avec un léger
+// dépassement, puis la pose TIENT avec de petits mouvements (doigts, respiration, tête) ; tout le monde bouge tout le temps
+// (tête qui se balance, clignement toutes les ~2,3 s, bouche qui bat quand il parle).
+//
+// Usage : node scripts/blender/cartes_toi.js persos.json dossier_sortie
+// persos.json :
+// { "fps": 24, "duree": 2.5, "echelle": 2,
+//   "persos": [ { "nom": "hero", "o": {"jacket": "#2f9a4a", "pants": "#2a2f45"}, "x": {"strings": "#e8f4e8"},
+//                 "opts": {"white": true}, "mode": "stand|sit", "dos": false,
+//                 "bras_g": [[0, "repos"], [0.25, "salut"], [0.8, "repos"], [1.8, "montre"]],    // bras gauche de l'IMAGE
+//                 "bras_d": [[0, [0.20, 0.50, 0.08, 0.30]]],                                     // ou [coude x, y, main x, y] en têtes
+//                 "tient": [null, "phone"], "regard": [[0, -0.45], [1.1, -0.15]], "corps": -0.2,
+//                 "expr": [[0, "smile"], [1.1, "talk"]], "parle": [[0.3, 0.75], [1.05, 1.7]], "sourcils": [[1.15, 1.4]],
+//                 "jambes": [[0, "droit"], [1, "choc"]],   // posture (JAMBES) ; absente = déduite du geste et de l'expression ; false = corps droit
+//                 "dort": [[0, 2.3]],                      // yeux fermés + « z » qui montent
+//                 "coule": [[3, 6]],                       // peinture du front qui dégouline (héros déguisé en robot)
+//                 "marche": 1.6, "marche_t": [[0, 2]],     // pas par seconde ; ≥ 2,5 = course (la carte est déplacée dans Blender)
+//                 "applaudit": [[0.8, 3]], "joue": [[0, 4]] } ] }   // applaudit ; joue du piano / tape au clavier
+//   "orient": [[k, dos], …]  une valeur par image, écrite par Cartes.orienter() (cartes_toi.py) : le perso est dessiné
+//                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
+//                             remplace "corps" et "regard". Auteur : bras_d = bras du côté de la cible (montre, filme…).
+//   "rythme": 104            la musique fait bouger la tête et rebondir le corps (spectateurs) ; "yeux": décalage des yeux sans orient.
+// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto, piment, verre, coupe, basket, pain, bonbon, cine, portefeuille, gouter.
+// phone → toujours droit : bras en pose « filme » = écran allumé vers nous (ce qu'il filme + point rouge), sinon le dos (bloc photo en haut).
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête depuis l'épaule (x vers l'extérieur)
+  repos: [0.14, 0.46, 0.17, 0.88], salut: [0.42, 0.30, 0.40, -0.22], montre: [0.58, 0.06, 1.08, -0.02],
+  telephone: [0.20, 0.50, 0.08, 0.30], filme: [0.42, 0.06, 0.80, -0.12], hanche: [0.45, 0.40, 0.18, 0.62],
+  poing: [0.40, 0.25, 0.20, -0.30], paume: [0.30, 0.40, 0.42, 0.30], joue: [0.30, 0.30, 0.08, -0.55],
+  boit: [0.32, 0.34, 0.04, -0.42], gobelet: [0.24, 0.48, 0.20, 0.30], lit: [0.30, 0.46, 0.12, 0.16], porte: [0.12, 0.48, 0.26, 0.92],
+  clap_a: [0.36, 0.40, 0.14, 0.12], clap_b: [0.26, 0.44, -0.22, 0.14], bras_haut: [0.40, -0.15, 0.48, -0.75],
+  // 21/12 bibliothèque façon TOI (x < 0 = vers le milieu du corps ; la tête est vers y ≈ -0,64, la bouche vers -0,42)
+  bouche: [0.22, 0.20, -0.36, -0.36], croise_a: [0.14, 0.40, -0.52, 0.30], croise_b: [0.16, 0.44, -0.48, 0.40],
+  gratte: [0.62, -0.30, 0.02, -1.02], menton: [0.18, 0.44, -0.34, -0.20], victoire: [0.30, -0.42, 0.36, -1.08],
+  hausse: [0.40, 0.30, 0.66, 0.06], pointe: [0.56, 0.04, 1.06, -0.04], pouce: [0.40, 0.36, 0.52, 0.02],
+  v: [0.38, -0.02, 0.44, -0.58], coeur: [0.18, 0.44, -0.28, 0.26], visiere: [0.48, -0.22, -0.18, -0.80],
+  supplie: [0.24, 0.42, -0.40, 0.10], facepalm: [0.24, 0.10, -0.40, -0.62], chut: [-0.30, 0.56, -0.44, 0.06],
+  frotte: [0.20, 0.46, -0.36, 0.28], oreille: [0.58, -0.10, 0.10, -0.70], sangle: [0.12, 0.32, 0.00, 0.10],
+  index_haut: [0.40, 0.10, 0.44, -0.62], dos: [0.10, 0.50, -0.10, 0.70], tend: [0.36, 0.26, 0.78, 0.20],
+  danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00],
+};
+// forme de la main et poing pour une pose (le reste : main ouverte)
+const FORMES = { poing: ['', 1], hanche: ['', 1], victoire: ['', 1], pointe: ['point', 1], pouce: ['pouce', 1], v: ['v', 0],
+  chut: ['point', 1], index_haut: ['point', 1], sangle: ['', 1], menton: ['', 1], dos: ['', 1, 0] };   // 3e valeur 0 = bras DERRIÈRE le corps
+// gestes à deux bras : "geste": [[t, "bras_croises"], …] remplace bras_g / bras_d (bras gauche, bras droit de l'IMAGE)
+const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche', 'hanche'], mains_bouche: ['bouche', 'bouche'],
+  victoire: ['victoire', 'victoire'], hausse: ['hausse', 'hausse'], supplie: ['supplie', 'supplie'], joues: ['joue', 'joue'],
+  frotte: ['frotte', 'frotte'], dos: ['dos', 'dos'], repos: ['repos', 'repos'], danse: ['danse_a', 'danse_b'],
+  reflechit: ['croise_a', 'menton'], gratte: ['repos', 'gratte'], pouce: ['repos', 'pouce'], v: ['repos', 'v'],
+  facepalm: ['repos', 'facepalm'], chut: ['repos', 'chut'], coeur: ['repos', 'coeur'], visiere: ['repos', 'visiere'],
+  oreille: ['repos', 'oreille'], pointe: ['repos', 'pointe'], index_haut: ['repos', 'index_haut'], coucou: ['repos', 'salut'],
+  deux_pouces: ['pouce', 'pouce'] };
+
+// 21/12 corps souple (TOI « grand-mère » : genoux qui plient, buste qui se penche ou recule, poids sur une jambe, sauts).
+// [plie 0..1, penche en degrés (+ = vers ce qu'il regarde), décalage des hanches px, écart des pieds]
+// "jambes": [[t, "choc"], …] l'impose ; sinon la posture est DÉDUITE du geste et de l'expression. "jambes": false = ancien corps droit.
+const JAMBES = { droit: [0.05, 0, 0, 1.05], hanche: [0.12, 2, 16, 1.2], choc: [0.42, -9, -14, 1.45], penche: [0.26, 9, 12, 1.4], fier: [0.03, -4, 0, 1.35],
+  effort: [0.6, -16, -30, 1.7], fatigue: [0.2, 7, 6, 1.0], accroupi: [1, 12, 0, 1.5], saute: [0.12, 0, 0, 1.3], danse: [0.3, 0, 0, 1.45] };
+const DEDUIT = { saute: ['victoire'], danse: ['danse'], penche: ['tend', 'montre', 'pointe', 'visiere', 'filme'], hanche: ['hanche', 'mains_hanches', 'index_haut', 'menton', 'reflechit', 'gratte', 'pouce'] };
+const DEDUIT_EXPR = { choc: ['shock', 'scared', 'fear', 'panic'], fatigue: ['tired', 'sad', 'sleepy'] };
+
+// Objets DESSINÉS dans le gant (toi2d appelle window.__propSprite.get(nom) → { img, w, h } en mètres).
+// Petits objets (h ≤ 0,3 m) : dessinés au-dessus de la main qui les serre ; grands : centrés sur la main (anse en haut).
+const SPRITES_JS = `
+const INK_ = '#2b2470';
+const FEU = (g, k) => { const f = (c, s, w) => { g.save(); g.translate(128, 246); g.scale(s, s); g.fillStyle = c; g.beginPath(); const d = [[-14, 18], [16, -10], [2, 24]][k];
+  g.moveTo(-84, 0); g.bezierCurveTo(-112, -70, -70, -96, -62 + d[0], -150); g.bezierCurveTo(-40, -120, -34, -108, -24, -96); g.bezierCurveTo(-22, -150, -10, -186, 10 + d[1], -232); g.bezierCurveTo(22, -170, 44, -150, 46, -104);
+  g.bezierCurveTo(56, -118, 62, -132, 66 + d[0] / 2, -160); g.bezierCurveTo(92, -100, 108, -62, 84, 0); g.closePath(); g.fill(); if (w) g.stroke(); g.restore(); }; f('#ff5a1e', 1, 1); f('#ffa21e', 0.72, 0); f('#ffe45a', 0.44, 0); };
+const CARAFE = (g, vide) => { g.fillStyle = '#e4f6ff'; g.beginPath(); g.moveTo(92, 30); g.lineTo(164, 30); g.quadraticCurveTo(160, 90, 196, 130); g.quadraticCurveTo(214, 220, 180, 242); g.lineTo(76, 242); g.quadraticCurveTo(42, 220, 60, 130); g.quadraticCurveTo(96, 90, 92, 30); g.closePath(); g.fill();
+  g.save(); g.clip(); g.fillStyle = '#4fb4ff'; if (vide) g.fillRect(150, 0, 106, 256); else g.fillRect(0, 118, 256, 140); g.restore(); g.stroke(); g.lineWidth = 13; g.beginPath(); g.moveTo(190, 120); g.quadraticCurveTo(246, 130, 200, 206); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(82, 146); g.lineTo(80, 206); g.stroke(); };
+const DETECT = (g, x) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect(56, 128, 40, 104, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc62e'; g.beginPath(); g.roundRect(34, 66, 146, 72, 18); g.fill(); g.stroke();   // pistolet-radar : écran + parabole vers l'avant
+  g.fillStyle = x ? '#4a4f68' : '#8ff5b0'; g.beginPath(); g.roundRect(56, 80, 100, 44, 9); g.fill(); g.stroke(); if (!x) { g.lineWidth = 6; g.strokeStyle = '#1f8a4c'; g.beginPath(); g.moveTo(66, 104); g.lineTo(86, 104); g.lineTo(96, 88); g.lineTo(108, 116); g.lineTo(120, 104); g.lineTo(146, 104); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9; }
+  g.fillStyle = '#ff5a6e'; g.beginPath(); g.moveTo(182, 88); g.lineTo(232, 50); g.quadraticCurveTo(252, 102, 232, 154); g.lineTo(182, 116); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(104, 66); g.lineTo(104, 34); g.stroke(); g.fillStyle = x ? '#8a90a8' : '#ff3a4a'; g.beginPath(); g.arc(104, 28, 14, 0, 7); g.fill(); g.stroke(); };
+const SPR = {
+  cafe: [0.13, (g) => { g.fillStyle = '#f6efe2'; g.beginPath(); g.moveTo(70, 40); g.lineTo(186, 40); g.lineTo(168, 236); g.lineTo(88, 236); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = '#b5582e'; g.fillRect(80, 110, 98, 56); g.strokeRect(80, 110, 98, 56); g.fillStyle = '#4a2a1e'; g.fillRect(60, 20, 136, 26); g.strokeRect(60, 20, 136, 26); }],
+  journal: [0.30, (g) => { g.fillStyle = '#f2efe6'; g.fillRect(40, 20, 176, 220); g.strokeRect(40, 20, 176, 220); g.fillStyle = '#2b2b3a'; g.fillRect(56, 34, 144, 26);
+          g.fillStyle = '#9aa0b4'; for (let y = 76; y < 220; y += 18) g.fillRect(56, y, y < 140 ? 64 : 144, 7); g.fillStyle = '#d86a3a'; g.fillRect(132, 76, 68, 56); }],
+  sac: [0.55, (g) => { g.lineWidth = 12; g.beginPath(); g.moveTo(90, 128); g.quadraticCurveTo(128, 70, 166, 128); g.stroke(); g.lineWidth = 9;
+          g.fillStyle = '#c0453a'; g.beginPath(); g.roundRect(36, 128, 184, 112, 26); g.fill(); g.stroke(); g.fillStyle = '#8e2e28'; g.fillRect(36, 170, 184, 14); }],
+  valise: [0.55, (g) => { g.lineWidth = 12; g.strokeRect(100, 118, 56, 22); g.lineWidth = 9;
+          g.fillStyle = '#2f6fb0'; g.beginPath(); g.roundRect(44, 138, 168, 108, 16); g.fill(); g.stroke(); g.fillStyle = '#e8c03a'; g.fillRect(84, 138, 14, 108); g.fillRect(158, 138, 14, 108); }],
+  bouquet: [0.30, (g) => { g.fillStyle = '#4aa050'; g.beginPath(); g.moveTo(100, 140); g.lineTo(156, 140); g.lineTo(136, 240); g.lineTo(120, 240); g.closePath(); g.fill(); g.stroke();
+          for (const [x, y, c] of [[96, 96, '#e8506a'], [160, 96, '#f2c040'], [128, 64, '#e8506a'], [118, 118, '#f6f0f0'], [150, 128, '#a05ad0']]) { g.fillStyle = c; g.beginPath(); g.arc(x, y, 26, 0, 7); g.fill(); g.stroke(); } }],
+  glace: [0.18, (g) => { g.fillStyle = '#e0a860'; g.beginPath(); g.moveTo(92, 120); g.lineTo(164, 120); g.lineTo(128, 240); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = '#f4a6c0'; g.beginPath(); g.arc(128, 96, 44, 0, 7); g.fill(); g.stroke(); }],
+  croissant: [0.12, (g) => { g.fillStyle = '#e8a848'; g.beginPath(); g.ellipse(128, 150, 96, 48, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+          for (const x of [92, 128, 164]) { g.beginPath(); g.moveTo(x, 104); g.lineTo(x - 8, 150); g.stroke(); } }],
+  // 20/12 Bryan : « il tient le téléphone à l'envers », « ça ne ressemble pas à un téléphone » → téléphone toujours droit,
+  // dos = coque de couleur + bloc photo EN HAUT ; qui filme = on voit l'écran allumé (ce qu'il filme + point rouge)
+  tel: [0.20, (g) => { g.fillStyle = '#3d4fa0'; g.beginPath(); g.roundRect(76, 16, 104, 224, 22); g.fill(); g.stroke();
+          g.fillStyle = '#2a3270'; g.beginPath(); g.roundRect(88, 30, 50, 58, 14); g.fill(); g.stroke();
+          for (const [x, y] of [[103, 47], [123, 71], [103, 71]]) { g.fillStyle = '#111428'; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.fillStyle = '#9fb0ff'; g.beginPath(); g.arc(x - 2, y - 2, 2.5, 0, 7); g.fill(); }
+          g.fillStyle = '#f2f2f2'; g.beginPath(); g.arc(158, 40, 5, 0, 7); g.fill(); }],
+  tel_filme: [0.20, (g) => { g.fillStyle = '#1c1f30'; g.beginPath(); g.roundRect(70, 10, 116, 236, 24); g.fill(); g.stroke();   // bord noir épais : se lit de loin
+          const gr = g.createLinearGradient(0, 28, 0, 228); gr.addColorStop(0, '#7fd0ff'); gr.addColorStop(1, '#3f7fe0'); g.fillStyle = gr;
+          g.beginPath(); g.roundRect(86, 30, 84, 196, 10); g.fill();
+          g.save(); g.fillStyle = '#2b2440'; g.fillRect(96, 122, 64, 56); g.fillStyle = '#ffffff'; g.fillRect(99, 156, 58, 12);   // le piano filmé
+          g.beginPath(); g.arc(128, 104, 15, 0, 7); g.fill(); g.strokeStyle = INK_; g.lineWidth = 4; g.stroke();
+          g.fillStyle = '#ff2a3a'; g.beginPath(); g.arc(150, 50, 11, 0, 7); g.fill(); g.restore(); }],
+  // 21/12 longue « gravité à minuit » : arrosoir (Madame Garnier), harnais rouge des Gardiens (sur l'épaule), carnet d'amendes
+  arrosoir: [0.42, (g) => { g.fillStyle = '#3aa0d8'; g.beginPath(); g.roundRect(56, 120, 120, 112, 14); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(170, 150); g.lineTo(236, 96); g.lineTo(246, 108); g.lineTo(176, 176); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = '#2a7ab0'; g.beginPath(); g.ellipse(240, 100, 14, 22, -0.8, 0, 7); g.fill(); g.stroke();
+          g.lineWidth = 12; g.beginPath(); g.moveTo(70, 124); g.quadraticCurveTo(116, 40, 162, 124); g.stroke(); g.lineWidth = 9;
+          g.fillStyle = '#7fd0ff'; g.fillRect(70, 136, 92, 14); }],
+  // 22/12 : la sangle part du poing (41, 128), passe PAR-DESSUS l'épaule et le harnais pend le long du bras (avant : un H qui flottait à côté de la main)
+  harnais: [0.55, (g) => { const tr = (w, c) => { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(41, 128); g.bezierCurveTo(44, 60, 104, 50, 112, 122); g.stroke();
+          g.beginPath(); g.moveTo(112, 118); g.bezierCurveTo(72, 128, 70, 150, 74, 176); g.moveTo(112, 118); g.bezierCurveTo(152, 128, 154, 150, 150, 176); g.moveTo(66, 176); g.lineTo(158, 176); g.stroke();
+          for (const x of [86, 138]) { g.beginPath(); g.ellipse(x, 208, 22, 32, 0, 0, 7); g.stroke(); } };   // ceinture + deux tours de cuisse
+          tr(26, INK_); tr(15, '#e0302a'); g.strokeStyle = INK_; g.lineWidth = 6; g.fillStyle = '#e8c04a'; g.beginPath(); g.roundRect(97, 162, 30, 28, 6); g.fill(); g.stroke();
+          g.beginPath(); g.arc(112, 116, 13, 0, 7); g.lineWidth = 13; g.strokeStyle = INK_; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#d8dce8'; g.stroke(); }],
+  carnet: [0.18, (g) => { g.fillStyle = '#f6f2e4'; g.fillRect(56, 40, 144, 196); g.strokeRect(56, 40, 144, 196); g.fillStyle = '#3f5fb0'; g.fillRect(56, 40, 144, 34); g.strokeRect(56, 40, 144, 34);
+          g.fillStyle = '#9aa0b4'; for (let y = 96; y < 220; y += 22) g.fillRect(72, y, 112, 6); g.fillStyle = '#d8302a'; g.font = 'bold 40px sans-serif'; g.fillText('15 €', 84, 210); }],
+  // liste d'inspection (cases cochées, sans texte : lisible dans les deux sens)
+  liste: [0.18, (g) => { g.fillStyle = '#c98a4a'; g.beginPath(); g.roundRect(48, 34, 160, 208, 12); g.fill(); g.stroke(); g.fillStyle = '#fffdf4'; g.fillRect(64, 60, 128, 168); g.fillStyle = '#c8ced8'; g.beginPath(); g.roundRect(94, 22, 68, 34, 8); g.fill(); g.stroke();
+          for (let y = 84; y < 220; y += 36) { g.fillStyle = '#9aa0b4'; g.fillRect(108, y, 70, 8); g.save(); g.lineWidth = 9; g.strokeStyle = '#1fae54'; g.beginPath(); g.moveTo(74, y + 2); g.lineTo(83, y + 12); g.lineTo(98, y - 8); g.stroke(); g.restore(); } }],
+  // 21/12 extérieur « jardin en une nuit » : arrosoir qui verse (penché, pomme en bas) et billet de banque inventé (soleil + 100)
+  arrosoir_verse: [0.50, (g) => { g.translate(128, 128); g.rotate(0.62); g.scale(0.86, 0.86); g.translate(-150, -160); SPR.arrosoir[1](g); }],
+  // portefeuille vide grand ouvert, un papillon de nuit s'en échappe (sans texte : lisible dans les deux sens)
+  portefeuille: [0.30, (g) => { g.translate(128, 170); const r = (x, y, w, h, c, k = 12) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, k); g.fill(); g.stroke(); };
+    r(-66, -30, 132, 92, '#6e3b20'); r(-54, -20, 108, 30, '#2c1710', 6); r(-66, 2, 63, 62, '#a8623a'); r(3, 2, 63, 62, '#a8623a');
+    g.fillStyle = '#f6ecd6'; for (const d of [-1, 1]) { g.beginPath(); g.ellipse(d * 22, -98, 22, 16, d * -0.5, 0, 7); g.fill(); g.stroke(); } g.fillStyle = '#8a7660'; g.beginPath(); g.ellipse(0, -94, 7, 17, 0, 0, 7); g.fill(); g.stroke(); }],
+  // boîte à goûter vide : couvercle ouvert avec un dinosaure, trois miettes (Short « âge mental »)
+  gouter: [0.30, (g) => { const b = (x, y, w, h, c, k = 16) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, k); g.fill(); g.stroke(); };
+    b(36, 26, 184, 120, '#ffb21e'); g.fillStyle = '#3fae5a'; g.beginPath(); g.moveTo(66, 126); g.quadraticCurveTo(76, 84, 116, 80); g.quadraticCurveTo(140, 76, 146, 46); g.quadraticCurveTo(176, 34, 188, 56); g.lineTo(166, 66); g.quadraticCurveTo(170, 100, 156, 126); g.lineTo(142, 126); g.lineTo(138, 108); g.lineTo(112, 108); g.lineTo(108, 126); g.closePath(); g.fill(); g.lineWidth = 6; g.stroke(); g.lineWidth = 9;
+    g.fillStyle = '#2b2470'; g.beginPath(); g.arc(163, 52, 5, 0, 7); g.fill(); b(30, 150, 196, 84, '#ff7a3a'); b(48, 160, 160, 34, '#7a2f16', 8); g.fillStyle = '#e0a050'; for (const [x, y] of [[84, 180], [126, 184], [168, 178]]) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }],
+  argent: [0.30, (g) => { g.translate(128, 150); g.rotate(-0.10); g.fillStyle = '#7fd08a'; g.beginPath(); g.roundRect(-112, -58, 224, 116, 10); g.fill(); g.stroke();
+          g.lineWidth = 5; g.strokeStyle = '#2f8a4c'; g.strokeRect(-98, -44, 196, 88); g.fillStyle = '#f7f3d6'; g.beginPath(); g.arc(0, 0, 36, 0, 7); g.fill(); g.stroke();
+          g.fillStyle = '#1f6a3a'; g.font = '900 40px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, 14); g.font = '900 26px sans-serif'; g.fillText('100', -70, 38); g.fillText('100', 70, -20); }],
+  // 21/12 TikTok « combien de fois » : gâteau de Mamie sur son assiette (crème, cerises, bougie)
+  gateau: [0.42, (g) => { g.fillStyle = '#f4f7ff'; g.beginPath(); g.ellipse(128, 226, 112, 20, 0, 0, 7); g.fill(); g.stroke();
+          g.fillStyle = '#e8a45a'; g.beginPath(); g.roundRect(44, 130, 168, 92, 16); g.fill(); g.stroke(); g.fillStyle = '#ff8fb0'; g.fillRect(48, 168, 160, 14);
+          g.fillStyle = '#fff6ea'; g.beginPath(); g.moveTo(40, 150); g.quadraticCurveTo(40, 112, 128, 112); g.quadraticCurveTo(216, 112, 216, 150);
+          for (let i = 0; i < 5; i++) g.quadraticCurveTo(198 - i * 35, i % 2 ? 168 : 182, 181 - i * 35, 150); g.closePath(); g.fill(); g.stroke();
+          for (const x of [74, 182]) { g.fillStyle = '#e8203a'; g.beginPath(); g.arc(x, 104, 15, 0, 7); g.fill(); g.stroke(); }
+          g.fillStyle = '#5ab8ff'; g.fillRect(120, 62, 16, 52); g.strokeRect(120, 62, 16, 52); g.fillStyle = '#ffc02a'; g.beginPath(); g.ellipse(128, 40, 11, 19, 0, 0, 7); g.fill(); g.stroke(); }],
+  part: [0.20, (g) => { g.fillStyle = '#f4f7ff'; g.beginPath(); g.ellipse(128, 222, 108, 20, 0, 0, 7); g.fill(); g.stroke();   // part de gâteau sur une assiette
+          g.fillStyle = '#e8a45a'; g.beginPath(); g.moveTo(52, 214); g.lineTo(52, 128); g.lineTo(204, 150); g.lineTo(204, 214); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ff8fb0'; g.fillRect(57, 168, 142, 14);
+          g.fillStyle = '#fff6ea'; g.beginPath(); g.moveTo(46, 142); g.lineTo(46, 112); g.lineTo(210, 134); g.lineTo(210, 160); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(84, 98, 20, 0, 7); g.fill(); g.stroke(); }],
+  // 23/12 longue « déteste » : manche en feu (alterner feu1 / feu2 / feu3 toutes les 3 images), carafe d'eau, carafe qui se vide
+  feu1: [0.34, (g) => FEU(g, 0)], feu2: [0.34, (g) => FEU(g, 1)], feu3: [0.34, (g) => FEU(g, 2)],
+  carafe: [0.30, (g) => CARAFE(g, 0)], carafe_verse: [0.34, (g) => { g.translate(128, 128); g.rotate(1.15); g.scale(0.9, 0.9); g.translate(-128, -128); CARAFE(g, 1); }],
+  // pile d'assiettes sales, robe blanche devenue rose par plaques (« lavée avec tes chaussettes »), sac-poubelle noué
+  assiettes: [0.32, (g) => { for (let i = 0; i < 5; i++) { const y = 206 - i * 30; g.fillStyle = ['#ffffff', '#ffd9a0', '#ffffff', '#bfe4ff', '#ffffff'][i]; g.beginPath(); g.ellipse(128 + (i % 2 ? 6 : -4), y, 104, 24, 0, 0, 7); g.fill(); g.stroke(); }
+          g.fillStyle = '#ff8fb0'; g.beginPath(); g.ellipse(112, 82, 34, 14, 0, 0, 7); g.fill(); g.lineWidth = 11; g.strokeStyle = '#8a92a8'; g.beginPath(); g.moveTo(150, 84); g.lineTo(226, 46); g.stroke(); }],
+  robe: [0.62, (g) => { g.lineWidth = 7; g.beginPath(); g.moveTo(128, 30); g.quadraticCurveTo(128, 6, 144, 12); g.stroke(); g.fillStyle = '#ffffff'; const d = () => { g.beginPath(); g.moveTo(92, 34); g.lineTo(112, 28); g.quadraticCurveTo(128, 60, 144, 28); g.lineTo(164, 34); g.lineTo(158, 104); g.bezierCurveTo(176, 150, 206, 190, 216, 236); g.quadraticCurveTo(128, 262, 40, 236); g.bezierCurveTo(50, 190, 80, 150, 98, 104); g.closePath(); };
+          d(); g.fill(); g.save(); g.clip(); for (const [x, y, r, c] of [[80, 206, 34, '#ff9ac0'], [160, 150, 28, '#ffb6d2'], [186, 222, 32, '#8fd0ff'], [112, 74, 18, '#ff9ac0'], [120, 180, 22, '#8fd0ff']]) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, r, r * .8, .4, 0, 7); g.fill(); } g.restore();
+          d(); g.lineWidth = 8; g.stroke(); g.fillStyle = '#ffd23a'; g.fillRect(97, 98, 62, 13); g.strokeRect(97, 98, 62, 13); }],
+  poubelle: [0.58, (g) => { g.fillStyle = '#4a4f78'; g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 100, 14, 190, 50, 236); g.quadraticCurveTo(128, 258, 206, 236); g.bezierCurveTo(242, 190, 216, 100, 144, 74); g.closePath(); g.fill(); g.stroke();
+          for (const s of [-1, 1]) { g.beginPath(); g.moveTo(128, 74); g.quadraticCurveTo(128 + s * 30, 14, 128 + s * 56, 34); g.quadraticCurveTo(128 + s * 44, 62, 128, 76); g.fill(); g.stroke(); } g.fillStyle = '#e8203a'; g.beginPath(); g.roundRect(108, 66, 40, 16, 7); g.fill(); g.stroke();
+          g.strokeStyle = '#8a90c0'; g.lineWidth = 9; g.beginPath(); g.moveTo(68, 176); g.quadraticCurveTo(72, 132, 102, 108); g.stroke(); }],
+  // 22/12 réveillon « combien de mensonges » : cadeau emballé, console neuve dans sa boîte, paire de skis, liasse d'économies
+  cadeau: [0.34, (g) => { g.fillStyle = '#3f7ac8'; g.beginPath(); g.roundRect(30, 92, 196, 148, 10); g.fill(); g.stroke(); g.fillStyle = '#5a94e0'; g.fillRect(24, 84, 208, 36); g.strokeRect(24, 84, 208, 36);
+          g.fillStyle = '#ffd23a'; g.fillRect(112, 84, 32, 156); g.strokeRect(112, 84, 32, 156);
+          for (const s of [-1, 1]) { g.beginPath(); g.ellipse(128 + s * 38, 58, 38, 22, s * -0.35, 0, 7); g.fill(); g.stroke(); } g.beginPath(); g.arc(128, 70, 15, 0, 7); g.fill(); g.stroke(); }],
+  console: [0.40, (g) => { g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(14, 60, 228, 176, 12); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.fillRect(18, 64, 220, 40);
+          g.fillStyle = '#ffffff'; g.font = '900 32px sans-serif'; g.textAlign = 'center'; g.fillText('CONSOLE', 128, 96); g.fillStyle = '#2b2f45'; g.beginPath(); g.roundRect(38, 124, 180, 92, 26); g.fill(); g.stroke();
+          g.fillStyle = '#5ad0ff'; g.fillRect(82, 138, 92, 64); g.strokeRect(82, 138, 92, 64); g.fillStyle = '#ffffff'; g.fillRect(52, 164, 24, 8); g.fillRect(60, 156, 8, 24); g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(196, 160, 9, 0, 7); g.fill(); g.fillStyle = '#ff5f8f'; g.beginPath(); g.arc(196, 182, 9, 0, 7); g.fill(); }],
+  skis: [1.10, (g) => { for (const [x, c] of [[104, '#ff5f8f'], [144, '#3f8cff']]) { g.fillStyle = c; g.beginPath(); g.moveTo(x - 13, 250); g.lineTo(x - 13, 34); g.quadraticCurveTo(x - 10, 6, x + 4, 6); g.quadraticCurveTo(x + 13, 10, x + 13, 34); g.lineTo(x + 13, 250); g.closePath(); g.fill(); g.lineWidth = 5; g.stroke();
+          g.fillStyle = '#ffffff'; g.fillRect(x - 9, 60, 18, 12); g.fillRect(x - 9, 84, 18, 6); g.fillStyle = '#2b2f45'; g.fillRect(x - 14, 132, 28, 34); } }],
+  facture: [0.30, (g) => { g.fillStyle = '#fffdf4'; g.fillRect(44, 14, 168, 230); g.strokeRect(44, 14, 168, 230); g.fillStyle = '#e8203a'; g.fillRect(49, 19, 158, 48); g.fillStyle = '#ffffff'; g.font = '900 32px sans-serif'; g.textAlign = 'center'; g.fillText('FACTURE', 128, 54);
+          g.fillStyle = '#9aa0b4'; for (let y = 88; y < 170; y += 20) g.fillRect(62, y, y % 40 ? 132 : 96, 7); g.fillStyle = '#e8203a'; g.font = '900 44px sans-serif'; g.fillText('312 €', 128, 222); }],
+  // 22/12 « secrets » : yaourt entamé avec sa cuillère, ticket de Loto gagnant
+  yaourt: [0.22, (g) => { g.strokeStyle = '#8a92a8'; g.lineWidth = 14; g.beginPath(); g.moveTo(150, 120); g.lineTo(204, 18); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9;
+          g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(52, 84); g.lineTo(204, 84); g.lineTo(186, 242); g.lineTo(70, 242); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ff6fa0'; g.beginPath(); g.moveTo(58, 134); g.lineTo(198, 134); g.lineTo(190, 200); g.lineTo(66, 200); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = '#ffd6e4'; g.beginPath(); g.ellipse(128, 84, 78, 20, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#e8203a'; g.beginPath(); g.arc(128, 168, 17, 0, 7); g.fill(); }],
+  piment: [0.30, (g) => { g.fillStyle = '#e8203a'; g.beginPath(); g.moveTo(108, 238); g.bezierCurveTo(60, 190, 78, 100, 118, 66); g.bezierCurveTo(150, 52, 176, 76, 168, 108); g.bezierCurveTo(156, 160, 158, 200, 108, 238); g.closePath(); g.fill(); g.stroke();
+          g.lineWidth = 8; g.strokeStyle = '#ff9aa8'; g.beginPath(); g.moveTo(104, 172); g.quadraticCurveTo(100, 128, 122, 98); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9; g.fillStyle = '#5cc04a'; g.beginPath(); g.moveTo(100, 78); g.quadraticCurveTo(140, 30, 184, 84); g.quadraticCurveTo(142, 66, 100, 78); g.fill(); g.stroke(); g.lineWidth = 16; g.beginPath(); g.moveTo(146, 52); g.quadraticCurveTo(150, 22, 184, 16); g.stroke(); g.lineWidth = 6; g.strokeStyle = '#5cc04a'; g.stroke(); }],
+  bonbon: [0.24, (g) => { g.fillStyle = '#ff5a9a'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 58, 128); g.lineTo(128 + k * 118, 76); g.lineTo(128 + k * 104, 128); g.lineTo(128 + k * 118, 180); g.closePath(); g.fill(); g.stroke(); }   // 29/12 bonbon
+          g.beginPath(); g.arc(128, 128, 68, 0, 7); g.fill(); g.save(); g.clip(); g.strokeStyle = '#ffffff'; g.lineWidth = 17; for (const x of [70, 116, 162, 208]) { g.beginPath(); g.moveTo(x, 40); g.lineTo(x - 40, 216); g.stroke(); } g.restore(); g.strokeStyle = INK_; g.lineWidth = 11; g.beginPath(); g.arc(128, 128, 68, 0, 7); g.stroke(); }],
+  cine: [0.40, (g) => { for (const [a, x, y, c] of [[-0.22, 104, 130, '#ffb21e'], [0.16, 150, 124, '#ff5a6e']]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.beginPath(); g.roundRect(-46, -104, 92, 208, 12); g.fill(); g.stroke();   // 29/12 deux places de cinéma
+          g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(-14, -56); g.lineTo(22, -34); g.lineTo(-14, -12); g.closePath(); g.fill(); g.font = 'bold 34px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('CINÉ', 0, 44); g.fillRect(-28, 62, 56, 9); g.restore(); } }],
+  // 23/12 longue « dernier humain » : laisse raide avec un collier vide (aucun chien), détecteur d'humains (en marche / en panne), pinceau de peinture grise, passoire
+  laisse: [1.15, (g) => { g.lineWidth = 7; g.strokeStyle = INK_; const l = () => { g.beginPath(); g.moveTo(41, 128); g.bezierCurveTo(70, 160, 104, 196, 139, 217); g.stroke(); }; l(); g.lineWidth = 3.6; g.strokeStyle = '#ff4a6a'; l();
+          const c = (w, s) => { g.lineWidth = w; g.strokeStyle = s; g.beginPath(); g.ellipse(154, 223, 16, 11, 0.25, 0, 7); g.stroke(); }; c(9, INK_); c(5, '#ff4a6a'); g.lineWidth = 2.2; g.strokeStyle = INK_; g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(158, 239, 5.5, 0, 7); g.fill(); g.stroke(); }, 800],
+  detecteur: [0.40, (g) => DETECT(g, 0)], detecteur_x: [0.40, (g) => { DETECT(g, 1); g.fillStyle = '#ffffff'; g.font = '900 25px sans-serif'; g.textAlign = 'center'; g.fillText('PANNE', 106, 111); }],
+  pinceau: [0.34, (g) => { g.fillStyle = '#ffb21e'; g.beginPath(); g.roundRect(114, 122, 28, 122, 13); g.fill(); g.stroke(); g.fillStyle = '#e4e9f2'; g.beginPath(); g.roundRect(94, 86, 68, 42, 6); g.fill(); g.stroke();
+          g.fillStyle = '#aeb8cc'; g.beginPath(); g.moveTo(94, 88); g.quadraticCurveTo(88, 40, 104, 14); g.lineTo(122, 26); g.lineTo(136, 8); g.lineTo(156, 24); g.quadraticCurveTo(168, 50, 162, 88); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.ellipse(176, 74, 8, 13, 0, 0, 7); g.fill(); g.stroke(); }],
+  passoire: [0.42, (g) => { for (const s of [-1, 1]) { g.lineWidth = 16; g.strokeStyle = INK_; g.beginPath(); g.ellipse(128 + s * 100, 116, 20, 14, 0, 0, 7); g.stroke(); g.lineWidth = 7; g.strokeStyle = '#9aa6bc'; g.stroke(); } g.lineWidth = 9; g.strokeStyle = INK_;
+          g.fillStyle = '#b9c4d6'; g.beginPath(); g.moveTo(30, 108); g.bezierCurveTo(34, 250, 222, 250, 226, 108); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#e4eaf4'; g.beginPath(); g.ellipse(128, 108, 98, 22, 0, 0, 7); g.fill(); g.stroke();
+          g.fillStyle = '#4c5670'; for (let r = 0; r < 3; r++) for (let i = -3 + (r > 1 ? 1 : 0); i <= 3 - (r > 1 ? 1 : 0); i++) { g.beginPath(); g.arc(128 + i * (24 - r * 2) + (r % 2) * 9, 150 + r * 24, 5.5, 0, 7); g.fill(); } }],
+  basket: [0.27, (g) => { g.fillStyle = '#ff8a2e'; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill(); g.stroke(); g.lineWidth = 8;   // 28/12 ballon de basket
+          g.beginPath(); g.moveTo(24, 128); g.lineTo(232, 128); g.moveTo(128, 24); g.lineTo(128, 232); g.stroke();
+          for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 76, 58); g.quadraticCurveTo(128 + k * 22, 128, 128 + k * 76, 198); g.stroke(); }
+          g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(88, 72, 22, 12, -0.7, 0, 7); g.fill(); g.lineWidth = 9; }],
+  pain: [0.52, (g) => { g.fillStyle = '#e8a04a'; g.beginPath(); g.roundRect(100, 8, 52, 176, 26); g.fill(); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#ffe6b0';   // 28/12 baguette dans son sachet
+          for (const y of [44, 78, 112]) { g.beginPath(); g.moveTo(112, y + 10); g.lineTo(140, y - 10); g.stroke(); } g.strokeStyle = INK_; g.lineWidth = 9;
+          g.fillStyle = '#fff6e4'; g.beginPath(); g.moveTo(86, 128); g.lineTo(166, 128); g.lineTo(158, 246); g.lineTo(94, 246); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#2f8f86'; g.fillRect(96, 172, 62, 26); }],
+  coupe: [0.34, (g) => { const or = '#ffc62e', f = '#e09a10';   // 27/12 trophée doré (champion)
+          g.lineWidth = 14; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(128 + k * 58, 44); g.bezierCurveTo(128 + k * 122, 40, 128 + k * 112, 122, 128 + k * 40, 120); g.strokeStyle = INK_; g.lineWidth = 22; g.stroke(); g.strokeStyle = or; g.lineWidth = 9; g.stroke(); }
+          g.strokeStyle = INK_; g.lineWidth = 9; g.fillStyle = or; g.beginPath(); g.moveTo(64, 24); g.lineTo(192, 24); g.bezierCurveTo(192, 110, 168, 146, 140, 154); g.lineTo(140, 192); g.lineTo(116, 192); g.lineTo(116, 154); g.bezierCurveTo(88, 146, 64, 110, 64, 24); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = f; g.beginPath(); g.roundRect(84, 190, 88, 26, 6); g.fill(); g.stroke(); g.fillStyle = '#8a4e28'; g.beginPath(); g.roundRect(70, 214, 116, 28, 6); g.fill(); g.stroke();
+          g.fillStyle = '#fff6d0'; g.fillRect(82, 40, 12, 54); g.fillStyle = '#ffffff'; g.font = 'bold 66px sans-serif'; g.textAlign = 'center'; g.lineWidth = 7; g.strokeText('1', 132, 106); g.fillText('1', 132, 106); g.textAlign = 'left'; }],
+  verre: [0.24, (g) => { g.fillStyle = '#e4f6ff'; g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill(); g.fillStyle = '#4fb4ff'; g.beginPath(); g.moveTo(68, 96); g.quadraticCurveTo(98, 82, 128, 96); g.quadraticCurveTo(158, 110, 189, 96); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.moveTo(88, 66); g.lineTo(98, 200); g.stroke(); }],
+  loto: [0.40, (g) => { g.fillStyle = '#fffaf0'; g.beginPath(); g.roundRect(12, 56, 232, 150, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc21e'; g.fillRect(17, 61, 222, 44); g.fillStyle = INK_; g.font = '900 38px sans-serif'; g.textAlign = 'center'; g.fillText('LOTO', 128, 97);
+          for (const [i, n] of [7, 12, 25, 31, 49].entries()) { g.lineWidth = 5; g.fillStyle = '#3f8cff'; g.beginPath(); g.arc(44 + i * 42, 134, 18, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.font = '900 20px sans-serif'; g.fillText(n, 44 + i * 42, 141); } g.lineWidth = 9;
+          g.fillStyle = '#e8203a'; g.font = '900 38px sans-serif'; g.fillText('GAGNÉ !', 128, 194); }],
+  liasse: [0.26, (g) => { for (let i = 3; i >= 0; i--) { g.save(); g.translate(128, 200); g.rotate(-0.42 + i * 0.28); g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(-44, -178, 88, 178, 8); g.fill(); g.lineWidth = 8; g.stroke();
+          g.lineWidth = 4; g.strokeStyle = '#2f8a4c'; g.strokeRect(-32, -166, 64, 150); g.strokeStyle = INK_; g.fillStyle = '#1f6a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, -132); g.beginPath(); g.fillStyle = '#f7f3d6'; g.arc(0, -86, 20, 0, 7); g.fill(); g.restore(); } }],
+  billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
+};
+const CACHE_ = new Map();
+const TEXTES = new Set(Object.keys(SPR).filter((k) => String(SPR[k][1]).includes('fillText')));
+// « nom_m » = même objet dessiné en miroir : à demander quand la carte du perso est retournée (il regarde à gauche), pour que le texte reste lisible.
+window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
+  if (n.endsWith('_m') && !(n in SPR) && !CACHE_.has(n)) { const b = this.get(n.slice(0, -2)); if (!b) return null; const c = document.createElement('canvas'); c.width = b.img.width; c.height = b.img.height; const h = c.getContext('2d'); h.translate(c.width, 0); h.scale(-1, 1); h.drawImage(b.img, 0, 0); CACHE_.set(n, { img: c, w: b.w, h: b.h }); }
+  if (CACHE_.has(n)) return CACHE_.get(n); if (!(n in SPR)) return null;
+  const r = SPR[n][2] ? 4 : 1, cv = document.createElement('canvas'); cv.width = cv.height = 256 * r; const g = cv.getContext('2d'); g.scale(r, r);   // 3e valeur = taille max en px de dessin (objet plus grand que le perso, ex. laisse)
+  g.strokeStyle = INK_; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; SPR[n][1](g);
+  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2] }; CACHE_.set(n, o); return o; } };
+`;
+
+const LIB = path.join(__dirname, '..', '..', 'etsi', 'anim3d', 'lib', 'toi2d.js');
+
+async function main() {
+  const [cfgPath, out] = process.argv.slice(2);
+  const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+  const fps = cfg.fps || 24, n = Math.round((cfg.duree || 2) * fps), K = cfg.echelle || 2;
+  // marge de chaque côté du perso (600 px de dessin) : un bras tendu ou un objet tenu loin ne doit jamais être coupé par le bord de la carte
+  const M = cfg.marge ?? 250;
+  const src = fs.readFileSync(LIB, 'utf8').replace(/^export /gm, '');
+  const b = await chromium.launch(); const p = await b.newPage();
+  await p.setContent(`<canvas id=c width=${(600 + 2 * M) * K} height=${1000 * K}></canvas>`);
+  // 21/12 relief façon TOI (ombres douces froides, gants qui tournent) ; "relief": false pour l'ancien rendu en aplats
+  await p.addScriptTag({ content: `globalThis.__toiSoft = ${cfg.relief !== false};\n` + SPRITES_JS + src + `
+  const POSES = ${JSON.stringify(POSES)}; const FORMES = ${JSON.stringify(FORMES)}; const GESTES = ${JSON.stringify(GESTES)};
+  const JAMBES = ${JSON.stringify(JAMBES)}; const DEDUIT = ${JSON.stringify(DEDUIT)}; const DEDUIT_EXPR = ${JSON.stringify(DEDUIT_EXPR)};
+  const L = (a, c, k) => a.map((v, i) => v + (c[i] - v) * k);
+  const pose = (v) => typeof v === 'string' ? POSES[v] : v;
+  // pose à pose : 4 images pour arriver (sortie rapide + petit dépassement), puis la pose tient
+  const snap = (t, t0, fps) => { const k = Math.max(0, Math.min(1, (t - t0) / (4 / fps))); return k >= 1 ? 1 : 1 - Math.pow(1 - k, 3) + Math.sin(k * Math.PI) * 0.12; };
+  const suite = (keys, t, fps) => { let a = pose(keys[0][1]); for (let i = 1; i < keys.length; i++) a = L(a, pose(keys[i][1]), snap(t, keys[i][0], fps)); return a; };
+  const at = (keys, t, def) => { let v = def; for (const [k, x] of keys || []) if (t >= k) v = x; return v; };
+  const dans = (rs, t) => (rs || []).some(([a, c]) => t >= a && t < c);
+  window.render = (P, f, fps) => {
+    const cv = document.getElementById('c'), g = cv.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(${K}, 0, 0, ${K}, ${M * K}, 0);
+    const t = f / fps, sd = P.graine || 1;
+    const micro = (k) => Math.sin(t * 3.1 + k + sd) * 0.012;   // la pose tient mais vit
+    const joue = dans(P.joue, t);   // joue du piano / tape au clavier : les mains sautillent vite, chacune à son rythme
+    const bras = (keys, k) => { keys = keys || [[0, 'repos']]; const a = suite(keys, t, fps);
+      const jx = joue ? Math.sin(t * 19 + k * 2.1) * 0.06 : 0, jy = joue ? Math.max(0, Math.sin(t * 23 + k)) * -0.05 : 0;
+      const nom = at(keys, t, 'repos'), fo = typeof nom === 'string' && FORMES[nom] || ['', 0];
+      return [a[0], a[1] + micro(k), a[2] + micro(k + 1) + jx, a[3] + micro(k + 2) + jy, fo[2] ?? 1, fo[1], null, fo[0] || null]; };
+    if (P.geste && !P._geste) {   // gestes à deux bras → clés de chaque bras
+      P._geste = 1; const duo = (n) => GESTES[n] || (Array.isArray(n) && n.length === 2 ? n : [n, n]);   // ["repos", "gobelet"] ou [[4 nombres], [4 nombres]] = une pose par bras
+      P.bras_g = P.geste.map(([t0, n]) => [t0, duo(n)[0]]); P.bras_d = P.geste.map(([t0, n]) => [t0, duo(n)[1]]); }
+    if (P.jambes === undefined && !P._jambes) {   // posture déduite : expression forte d'abord, puis le geste
+      const ts = [...new Set([0, ...[P.geste, P.bras_g, P.bras_d, P.expr].flatMap(k => (k || []).map(e => e[0]))])].sort((a, c) => a - c);
+      const cle = (D, n) => Object.keys(D).find(k => D[k].includes(n));
+      P._jambes = ts.map(u => { const gs = [at(P.geste, u), at(P.bras_d, u), at(P.bras_g, u)];
+        return [u, cle(DEDUIT_EXPR, at(P.expr, u)) || gs.map(n => cle(DEDUIT, n)).find(Boolean) || 'droit']; }).filter((e, i, a) => !i || a[i - 1][1] !== e[1]); }
+    const jk = P.jambes === false ? null : (P.jambes || P._jambes);
+    let g_ = bras(P.bras_g, 1), d_ = bras(P.bras_d, 4);
+    if (dans(P.applaudit, t)) {   // applaudit : les deux mains se rejoignent ~4 fois par seconde
+      const k = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 3.6 + sd), a = L(POSES.clap_a, POSES.clap_b, k);
+      g_ = [a[0], a[1], a[2], a[3], 1, 0]; d_ = [a[0], a[1], a[2], a[3], 1, 0]; }
+    const cours = P.marche >= 2.5 && (!P.marche_t || dans(P.marche_t, t));   // ≥ 2,5 pas/s = il COURT : grandes foulées, buste en avant, coudes pliés qui pompent
+    if (cours) { const s_ = Math.sin(t * P.marche * Math.PI * 2), a = (k) => [0.10 + 0.22 * k, 0.40, 0.22 + 0.38 * k, 0.22 - 0.26 * k, 1, 1]; g_ = a(-s_); d_ = a(s_); }
+    const talk = dans(P.parle, t) ? Math.max(0, Math.sin(t * 17 + sd) * 0.6 + Math.sin(t * 7.3) * 0.4) : 0;
+    const marche = P.marche && (!P.marche_t || dans(P.marche_t, t));   // pas par seconde (≈ 0,9) ; marche_t = plages de marche
+    // orient (calculé dans Blender par Cartes.orienter, une valeur par image) : [k, dos] ; k = 0 face caméra … 1 profil.
+    // Le perso est dessiné tourné vers la DROITE de l'image (ce qu'il regarde est à droite) ; Blender retourne la carte
+    // quand la cible est à gauche. Le corps suit à 80 %, la tête mène, les yeux vont au bout (TOI : on voit qui regarde quoi).
+    const o_ = P.orient ? P.orient[Math.min(f, P.orient.length - 1)] : null;
+    const kO = o_ ? o_[0] : 0, dosO = o_ ? !!o_[1] : !!P.dos;
+    const bt = o_ ? Math.min(0.85, kO * 0.95) : (P.corps || 0);
+    const tn = o_ ? (kO < 0.06 ? 0 : Math.min(1, 0.35 + kO * 0.8)) : at(P.regard, t, 0);
+    // rythme (bpm) : la musique du piano fait bouger la tête et rebondir le corps (spectateurs qui vivent la scène)
+    const bpm = P.rythme || 0, ph = bpm ? t * bpm / 60 * Math.PI * 2 + sd : 0;
+    const bob = bpm ? Math.abs(Math.sin(ph / 2)) * -10 : 0;
+    const pose2 = { mode: P.mode === 'sit' ? 'sit' : marche ? 'stroll' : undefined, phase: marche ? t * P.marche : 0, expr: at(P.expr, t, 'neutral'), talkOpen: talk,
+      browLift: dans(P.sourcils, t) ? -6 : 0, sleep: dans(P.dort, t), headTilt: 3 * Math.sin(t * 1.7 + sd) + (bpm ? 7 * Math.sin(ph) : 0), tilt: 1.5 * Math.sin(t * 1.3 + sd * 2) + (bpm ? 1.5 * Math.sin(ph / 2) : 0),
+      look: o_ && kO >= 0.06 ? 1 : (P.yeux || 0) };
+    let legs, bendJ = 0;
+    if (jk && P.mode !== 'sit') {
+      const v = suite(jk.map(([u, n]) => [u, typeof n === 'string' ? JAMBES[n] || JAMBES.droit : n]), t, fps), nj = at(jk, t, 'droit'), t0 = jk.filter(e => e[0] <= t).slice(-1)[0]?.[0] || 0;
+      legs = { plie: Math.max(0, v[0] + 0.03 * Math.sin(t * 2.2 + sd)), decal: v[2] + 5 * Math.sin(t * 0.9 + sd * 2), ecart: v[3] }; bendJ = v[1] + 0.8 * Math.sin(t * 1.4 + sd);
+      if (marche) { legs = { plie: 0, decal: 0, ecart: 1 }; bendJ = 5; }
+      if (cours) { legs = { plie: 0.22, decal: 0, ecart: 1, foulee: 1.45 }; bendJ = 15; }
+      if (nj === 'saute') { const u = ((t - t0) / 0.5) % 1, h = Math.max(0, Math.sin((u - 0.22) / 0.56 * Math.PI)) * (u > 0.22 && u < 0.78 ? 1 : 0);   // saute de joie : s'accroupit, s'envole, retombe en pliant
+        legs.plie = h > 0 ? 0.05 : 0.5 * Math.sin(Math.PI * (u >= 0.78 ? (u - 0.78) / 0.44 : 0.5 + u / 0.44)); g.translate(0, -h * 46); }
+      if (nj === 'danse') { const w = (t - t0) * Math.PI * 2 * (P.rythme || 110) / 120; legs.decal = 22 * Math.sin(w); legs.plie = 0.18 + 0.16 * Math.abs(Math.cos(w)); bendJ = -5 * Math.sin(w); }
+    }
+    if (bob) g.translate(0, bob);
+    const cligne = ((t + sd * 0.37) % 2.3) < 0.12;
+    // téléphone : qui filme montre l'écran allumé, sinon on voit le dos (bloc photo en haut) ; toujours droit dans le gant
+    const tel = (h, keys) => h !== 'phone' ? h : (at(keys, t, 'repos') === 'filme' ? 'tel_filme' : 'tel');
+    const tient = at(P.tient_t, t, P.tient);   // tient_t : [[t, [g, d]], …] l'objet change de main (passé de main à main)
+    // carte retournée (il regarde à gauche) : un objet avec du texte est dessiné en miroir, donc il se lit toujours à l'endroit
+    const sens = P.sens ? P.sens[Math.min(f, P.sens.length - 1)] : 0, lisible = (h) => { if (!h || !sens) return h; const b = h.replace(/_m$/, ''); return b !== h || TEXTES.has(b) ? (sens < 0 ? b + '_m' : b) : h; };
+    const held = tient ? [lisible(tel(tient[0], P.bras_g)), lisible(tel(tient[1], P.bras_d))] : [null, null];
+    const at_ = P.atteint ? P.atteint[Math.min(f, P.atteint.length - 1)] : null;   // Cartes.atteindre : la main va à un point précis
+    const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3], pose: at_[4] === 1 } : undefined;   // pose : main POSÉE (épaule, bras) : coude levé, doigts qui retombent
+    const x_ = P.coule ? Object.assign({}, P.x, { coule: P.coule.filter(([a, c]) => t >= a && t < c).map(([a]) => t - a)[0] }) : (P.x || {});   // coule : [[t0, t1]] la peinture du front dégouline
+    drawTOI(g, P.o || {}, x_, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
+      bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, legs, bend: bendJ, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
+    return cv.toDataURL('image/png');
+  };` });
+  const seules = process.env.IMAGES ? new Set(process.env.IMAGES.split(',').map(Number)) : null;
+  for (const P of cfg.persos) for (const [u, n] of P.geste || []) {   // un nom de geste mal écrit : message clair, avant de dessiner
+    const bras = Array.isArray(n) ? n : GESTES[n] || [n], faux = bras.filter((b) => typeof b === 'string' && !POSES[b]);
+    if (faux.length || (typeof n === 'string' && !GESTES[n] && !POSES[n])) throw new Error(`${P.nom} à ${u} s : geste inconnu ${JSON.stringify(n)} (deux bras : ${Object.keys(GESTES).join(', ')} ; un par bras : ${Object.keys(POSES).join(', ')})`);
+  }
+  for (const P of cfg.persos) {
+    const dir = path.join(out, P.nom); fs.mkdirSync(dir, { recursive: true });
+    for (let f = 0; f < n; f++) {
+      if (seules && !seules.has(f + 1)) continue;   // IMAGES=50,51,… : une machine de rendu ne dessine que SES images
+      const d = await p.evaluate(([P, f, fps]) => window.render(P, f, fps), [P, f, fps]);
+      fs.writeFileSync(path.join(dir, String(f + 1).padStart(4, '0') + '.png'), Buffer.from(d.split(',')[1], 'base64'));
+      const bord = await p.evaluate(() => { const c = document.getElementById('c'), g = c.getContext('2d'), w = c.width, h = c.height;
+        const a = (x, y, W, H) => g.getImageData(x, y, W, H).data.some((v, i) => i % 4 === 3 && v > 8);
+        return a(0, 0, 2, h) || a(w - 2, 0, 2, h) || a(0, 0, w, 2); });
+      if (bord) console.warn(`ATTENTION ${P.nom} image ${f + 1} : le dessin touche le bord de la carte (augmenter "marge")`);
+    }
+    console.log(P.nom, seules ? [...seules].filter(f => f <= n).length : n, 'images');
+  }
+  await b.close();
+}
+main().catch((e) => { console.error(e); process.exit(1); });

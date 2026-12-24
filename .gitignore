@@ -9,3 +9,4 @@ token*.json
 proto/out/
 node_modules/
 node_modules
+etsi/anim3d/ph/

@@ -1,0 +1,125 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de PROMENADES il te reste avec ton CHIEN ? 🐶",
+ "concept_source": "structure de MAMIE ; un chien, c'est quelqu'un que presque tout le monde a ou a eu (relevé vidIQ du 24/12 : « Ton père est rentré, mais ton chien lui grogne dessus », 758 k). Le concept seulement, pas le texte.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "janvier 2027, à la place d'un script « galerie » (écran ou compte en banque)",
+ "vote": "Tu choisis qui ? A : tu restes avec Biscuit 🐶 / B : tu emménages avec Léa 🔑",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "veto": {
+    "top": "jacket",
+    "color": "#ffffff",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#5a3218",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "veto": "FA"
+ },
+ "scenes": [
+  {
+   "set": "park_real",
+   "decor": "le parc, puis le cabinet de la vétérinaire",
+   "cast": {
+    "hero": "a",
+    "lea": "c",
+    "veto": "d"
+   },
+   "note": "le chien Biscuit ne parle pas : ses oreilles, sa queue et sa laisse racontent tout",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de PROMENADES il te reste avec ton CHIEN ?",
+     "show": "0 s : Biscuit assis, sa laisse dans la gueule, « 1 promenade » en rouge ; 0,75 s : un vieux monsieur et son chien, « 12 » ; 1,5 s : le parc, un chiffre sur chaque chien ; 2,2 s : le héros choqué"
+    },
+    {
+     "who": "narr",
+     "text": "Biscuit, ton chien : trois mille.",
+     "show": "3 000 ; il tourne sur lui-même de joie"
+    },
+    {
+     "who": "hero",
+     "text": "[playfully] Demain, Biscuit !",
+     "show": "le héros sur son téléphone ; la laisse retombe par terre ; 2 999"
+    },
+    {
+     "who": "narr",
+     "text": "Et là, Léa, ta copine, te montre des clés.",
+     "show": "les clés brillent"
+    },
+    {
+     "who": "lea",
+     "text": "[excited] J'ai trouvé notre appart ! On signe ce soir ?"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Oui !"
+    },
+    {
+     "who": "narr",
+     "text": "Derrière toi, le chiffre s'effondre. Mille. Cent. UN.",
+     "show": "3 000 devient 1000, 100, 1 au-dessus de Biscuit"
+    },
+    {
+     "who": "hero",
+     "text": "[panicked] Docteur ! Il est malade ?!",
+     "show": "il court, Biscuit dans les bras"
+    },
+    {
+     "who": "veto",
+     "text": "[laughs] Lui ? Il est en pleine forme !",
+     "show": "Biscuit lèche la vétérinaire ; le chiffre reste à 1"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Alors tu relis le contrat. Animaux interdits.",
+     "show": "la ligne du contrat, surlignée"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Ce n'est pas lui qui s'en va. C'est toi.",
+     "show": "Biscuit pose sa laisse sur tes pieds"
+    },
+    {
+     "who": "lea",
+     "text": "[sad] C'est le seul qu'on peut payer… Je dois répondre avant dix-huit heures.",
+     "show": "horloge 17:55"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu restes avec Biscuit. B : tu emménages avec Léa.",
+     "show": "A Biscuit / B Léa, deux visages ; 3 000 sur A, 1 sur B"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… qui t'attend derrière la porte, ce soir ?",
+     "show": "retour au cadre exact de la 1re image : Biscuit et sa laisse"
+    }
+   ]
+  }
+ ]
+}

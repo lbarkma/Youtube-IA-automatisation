@@ -103,7 +103,7 @@ class Scene(BaseModel):
 
 class ShortScene(BaseModel):
     narration: str
-    shots: list[AnimShot] = Field(description="1 à 3 plans animés, un toutes les 2 à 3 secondes de narration")
+    shots: list[AnimShot] = Field(description="1 à 3 plans animés, un toutes les 2 à 3 secondes de narration (la 1re short_scene : 3 ou 4 plans très courts)")
     keywords: list[str] = Field(default_factory=list, description="1 à 3 mots de la narration à surligner en jaune")
 
 

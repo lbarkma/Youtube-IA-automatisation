@@ -1,0 +1,31 @@
+name: Miniatures style TOI (Runware)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-b6jdn7]
+    paths: [scripts/thumb_toi.py, .github/workflows/thumb-toi.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Générer les illustrations
+        env:
+          RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+        run: python scripts/thumb_toi.py
+      - name: Enregistrer
+        run: |
+          git config user.name "etsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f assets/thumb_toi
+          git commit -m "Miniatures style TOI : illustrations" || exit 0
+          git pull --rebase --autostash -q && git push

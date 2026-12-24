@@ -1,0 +1,509 @@
+# Méthode d'écriture des longues Ifstorm (niveau TOI / MrCoolBoy)
+
+Établie le 13/12/2026 à partir des transcriptions complètes de 4 longues à succès :
+- TOI « Et si tu pouvais choisir ta VITESSE chaque matin ? » (15:48, 2,1 M vues en 3 jours)
+- TOI « Dans cette VILLE, personne ne marche JAMAIS sur le SOL » (15:06, 1,4 M en 4 jours)
+- TOI « Et si tu devais PAYER pour RESPIRER ? » (13:30, 1,0 M)
+- MrCoolBoy « Et si ta CRUSH ressentait TOUT ce que tu ressens ? » (13:18, 966 k)
+
+À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
+`data/veille-longues/concepts-AAAA-MM-JJ.md`.
+
+## 1. Le concept : une règle chiffrée + un objet + un verrou
+
+- Une seule règle, dite en une phrase, avec un chiffre : « de 1 à 20 000 km/h », « 1 pièce = 102 respirations »,
+  « si ton pied touche le sol, le sol t'avale ».
+- Un objet qui porte le pouvoir et qu'on voit à l'image : montre orange à molette, bracelet à pièces, échasses.
+  C'est lui qu'on montre dans la miniature et qu'on retrouve à la fin.
+- Un verrou ou un coût : cadenas jusqu'à minuit, compteur au-dessus de la tête qui descend.
+  Sans coût, il n'y a pas d'histoire.
+- Pas de concept « coincé avec ta crush » : chez TOI ils font 0,2 à 0,5 fois la médiane (tente, menottés, ascenseur).
+  Ce qui marche en ce moment, c'est un pouvoir du quotidien qu'on règle, ou une ville avec une loi absurde.
+
+### Contrôle de logique (obligatoire, 13/12, Bryan)
+
+Bryan a rejeté un concept parce qu'il n'avait aucune logique (« pourquoi tout le monde mentirait si ça coûte de
+l'argent, et pourquoi personne ne dirait la vérité ? »). Avant de garder un concept, réponds par écrit à ces 6 questions.
+Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le concept.
+
+1. **Qui est touché ?** Toi seul (objet secret) ou tout le monde (loi de la ville) ? Si c'est tout le monde,
+   la règle existe depuis toujours et la société s'y est adaptée.
+2. **Les gens réagissent-ils comme de vraies personnes ?** Si une chose coûte, on l'évite ; si une chose est
+   dangereuse, on s'en protège. Personne ne fait l'idiot juste pour que l'histoire marche.
+3. **Le monde s'est-il adapté ?** Écris 3 adaptations concrètes (chez TOI : les profs miment pour économiser l'air,
+   les maisons sont reliées par des ponts, le facteur pêche le courrier). Ces adaptations sont les gags.
+4. **Pas d'échappatoire évidente ?** Si le spectateur trouve en 2 s un moyen de contourner la règle (écrire au lieu
+   de parler, enlever la montre), la règle le bloque (le cadenas reste fermé même sans la montre) ou on change de règle.
+5. **Le coût reste réel du début à la fin ?** Le verrou ne disparaît pas quand il gêne le scénario.
+6. **Chaque scène respecte la règle ?** Relis le script scène par scène : aucune scène ne la contredit.
+
+## 2. L'ouverture (0:00 à 0:55)
+
+1. La 1re phrase est le titre : « Et si tu pouvais… ? » ou « Dans cette ville, … ».
+2. La 2e phrase te met DÉJÀ en plein pouvoir, avec un chiffre et un danger ou un gag :
+   « Aujourd'hui, tu as choisi 500 km/h. » / « Si tu ne tournes pas dans 3 secondes, tu prends ton petit-déjeuner chez les voisins. »
+3. De 0:05 à 0:30, une mini-scène qui se finit sur une réplique drôle d'un autre perso (le rival humilié, la voisine).
+4. Variante MrCoolBoy : promesse au futur précis (« dans 7 minutes, tu vas faire un truc qui va lui donner envie
+   de traverser la ville pour te tuer », « avant demain soir, vous allez découvrir 3 choses »).
+5. Puis « Revenons à ce matin » (entre 0:20 et 0:55) : l'objet arrive, la règle s'explique EN ACTION,
+   jamais en cours magistral.
+6. Vers 1:30-1:45 : question au public. « Et toi, tu choisirais quelle vitesse ? Dis-le en commentaire. »
+
+## 3. La distribution (toujours la même recette)
+
+- Toi (narrateur « tu », 2e personne, présent).
+- Un petit frère ou une petite sœur, ou un parent, avec une mission émotionnelle (Zoé veut apprendre le vélo,
+  Gaspard veut faire le gâteau de maman). C'est le cœur de la vidéo.
+- Un rival ou un pote qui fait des blagues (Lucas « l'escargot », Nils, Tom). Il évolue : le rival devient un allié.
+- Une crush légère, en option (Léa, Maë), jamais le sujet principal chez TOI.
+- 2 ou 3 adultes à tic qui reviennent : le policier Gérard, Mme Dupont et son bol de café, mamie en tyrolienne.
+- Chaque perso a un prénom, une manie et une réplique qui revient.
+
+## 4. Le moteur : un objectif avec une heure
+
+- Avant 3:00, on pose un objectif daté : « ce soir, le gâteau de maman », « dimanche 16h30, l'anniversaire de Zoé »,
+  « le championnat dimanche à 16h ». On le rappelle par l'heure (« 13h02 », « 23h47 »).
+- Vers 9:00-10:00 arrive un dilemme : le pouvoir contre une promesse (la course contre l'anniversaire).
+- Le pouvoir a un prix qu'on n'avait pas vu : bloqué à 20 000 km/h, la fête dure des semaines pour toi.
+
+## 5. Les gags : un toutes les 10 à 15 s, une scène toutes les 30 à 60 s
+
+- Chaque scène applique le pouvoir à un moment banal (brosser les dents, cantine, ping-pong, prof, bus)
+  et se finit sur une réplique de chute d'un autre perso : « — Il me reste 32 minutes. — Ah, ça va. »
+- La règle du monde change aussi les autres : les profs miment pour économiser l'air, le facteur pêche le courrier.
+- Escalade par 3 : « Au 1er arrêt… au 2e, tu promènes le chien… au 3e, tu es sur un banc avec ta grand-mère. »
+- Chiffres précis partout : 52 secondes, 3 cm, 12 assiettes, 40 pigeons.
+- Zéro cours, zéro fait scientifique récité (au contraire de notre forêt).
+
+## 6. Les graines et les récoltes (ce qui fait pleurer à la fin)
+
+- Plante 4 à 6 détails l'air de rien dans le 1er tiers : un code secret (les « deux petits coups » de sonnette,
+  présent dans DEUX vidéos TOI), un passage (la porte des cuisines vers le ponton), un objet (la bougie rose,
+  la croix verte), une phrase.
+- Le final les récolte TOUS : le raccourci sauve la petite sœur, le code dit « je suis là ».
+
+## 7. Le final (12:00 à la fin)
+
+1. Le pouvoir lâche ou se bloque au pire moment (cadenas fermé, compteur à zéro).
+2. Un proche en danger de mort (la petite sœur vers le lac, ton âme qui monte).
+3. Tu t'en sors avec TES moyens + une graine plantée avant.
+4. Résolution chaude (tu finis 5e à la force de tes jambes, le gâteau est servi).
+5. Dernière réplique-gag qui retourne tout : papi a la montre (« La boulangerie, elle est fermée »),
+   le géant « Un peu plus à gauche, s'il te plaît ».
+   Variante MrCoolBoy : nouvelle règle + cliffhanger (« vos cœurs sont synchronisés, 23:59:59 ») → partie 2.
+
+## 8. L'écriture phrase par phrase
+
+- 2e personne, présent, phrases de 5 à 12 mots. Environ 215 mots par minute, soit 3 200 à 3 400 mots pour 15 min.
+- Environ la moitié du texte en répliques courtes entre persos.
+- Le narrateur commente avec un petit sarcasme : « Il a une haleine incroyable. Il veut plus que tu le touches. »
+- Montrer, pas expliquer : chaque phrase doit pouvoir devenir un plan.
+
+## 9. Le titre et la durée
+
+- « Et si tu + pouvoir/paradoxe ? » ou « Dans cette VILLE, + loi absurde... ». MAJUSCULES sur 1 à 3 mots-clés.
+- Mots qui surperforment : QI / infini, secrètement, famille. Pas de durée dans le titre.
+- Durée 14 à 16 minutes.
+
+## 10. Notre écart (scripts forêt, ascenseur, Monstre)
+
+Ce qu'on fait déjà bien : ouverture au milieu puis « X heures plus tôt », un objet callback (la boussole),
+des heures affichées, une règle de jeu qui revient (action ou vérité), ~205 mots/min.
+
+Ce qui manque :
+1. Le concept. Les nôtres sont des situations (perdus en forêt, coincés dans l'ascenseur), pas des pouvoirs.
+2. La densité de gags. La forêt raconte et décrit ; TOI enchaîne des scènes-gags qui finissent sur une réplique.
+3. La famille. Aucune mission de petit frère ou de petite sœur, donc pas d'émotion au final.
+4. Les seconds rôles à tic qui reviennent.
+5. Les graines : une seule (la boussole) contre 4 à 6.
+6. On récite des faits (règle des 3, écorce de bouleau) : TOI n'en met jamais.
+7. Le Monstre en longue = des Shorts recollés, avec un cliffhanger par minute et pas un seul arc sur 15 min.
+
+## 11. Modèle de script (15 min)
+
+| Temps | Bloc | Contenu obligatoire |
+|---|---|---|
+| 0:00-0:08 | Titre + pouvoir en action | 1re phrase = titre. 2e = chiffre + gag ou danger. |
+| 0:08-0:30 | Mini-scène | Le rival ou un voisin, chute sur une réplique. |
+| 0:30-0:55 | « Revenons à ce matin » | L'objet arrive (offert par un proche), 1re graine plantée. |
+| 0:55-1:30 | La règle en action | Chiffre min/max, verrou, 1er gag domestique. |
+| 1:30-1:45 | Question au public | « Et toi, tu choisirais… ? Dis-le en commentaire. » |
+| 1:45-3:00 | 2 scènes-gags | Le pouvoir dans le quotidien. Un adulte à tic entre en scène. |
+| 3:00-3:30 | Objectif daté | Mission du petit frère ou de la petite sœur, heure fixée. 2e graine. |
+| 3:30-6:00 | 4 scènes-gags | École, sport, cantine. Escalades par 3. Le rival se rapproche. |
+| 6:00-9:00 | Le pouvoir au maximum | Exploit énorme (traverser un pays, sauver un service). 3e et 4e graines. |
+| 9:00-10:00 | Dilemme | Le pouvoir contre une promesse. Le prix caché apparaît. |
+| 10:00-12:00 | Victoire et prix payé | Tu gagnes grâce au pouvoir, mais ça coûte. Moment tendre. |
+| 12:00-14:00 | Climax | Pouvoir bloqué + proche en danger, sauvetage avec une graine. |
+| 14:00-15:00 | Résolution | Tu réussis à la force de tes jambes. Toutes les graines récoltées. |
+| 15:00-15:30 | Chute | Dernière réplique-gag (ou cliffhanger + nouvelle règle pour une partie 2). |
+
+Format pour le pipeline : chaque ligne devient une entrée `lines` de `etsi.anim3d.longue_auto`
+(`who` = narr ou le rôle, `badge` = le chiffre de la règle au-dessus de la tête, `show` = l'objet en gros plan).
+
+## 12. Ce que montre « Et si tu pouvais comprendre TOUTES les langues ? » (TOI, 13/12, 15:17)
+
+Analysée le 13/12 (transcription complète + images). Bryan la trouve « vraiment mieux que nous ».
+Elle corrige trois points de cette méthode.
+
+**Histoire**
+- Pas de verrou, pas de danger de mort. Le coût est social et doux : tu entends ce qu'on ne voulait pas que tu
+  entendes (la surprise d'Anna gâchée, deux garçons qui se moquent de ton rire, une grossesse encore secrète).
+  Le §1 « sans coût, pas d'histoire » et le §7 « proche en danger » ne sont donc PAS obligatoires : une comédie
+  tendre marche aussi chez TOI.
+- Le concept est une machine à gags : chaque scène = une nouvelle langue dans un nouveau lieu (japonais dans l'avion,
+  portugais dans le taxi, mandarin au resto, russe en jeu en ligne, arabe au marché, espagnol au foot,
+  langage des bébés, langue des signes, hiéroglyphes, langue inventée). Choisir des concepts qui se déclinent
+  ainsi à l'infini, sans effort d'écriture.
+- Pas de « Revenons à ce matin » : on est dans la situation dès la 1re phrase et on avance dans l'ordre.
+- Escalade par l'audience : 20/20 en classe → vidéo 300 000 vues → 8 millions → défi en direct devant
+  3 millions → émission télé à 1 million d'euros.
+- Romance légère (Anna, la nouvelle venue du Japon) avec un geste qui revient (le signe « merci », elle garde ta main).
+- Moment moral au 4/5 : la lettre du voisin (« tu sais lire, et pourtant tu la rapportes ») → tu choisis de ne
+  pas écouter la fin du message. C'est l'émotion de la vidéo, sans mort ni accident.
+- Retournement final qui relit toute la vidéo : ta mère a le même pouvoir. Le billet de 10 sorti trop tôt au
+  marché, son rire derrière le mur pendant la partie, sa question sur le courrier prennent un nouveau sens.
+  Les graines sont récoltées par la RÉVÉLATION, pas par un sauvetage.
+- Boucle parfaite : début et fin dans l'avion avec le même jus de pomme renversé. Dernière réplique-gag
+  (« Nikita avait raison, tu as une visée catastrophique »).
+- La tenue du héros fait partie de l'histoire (« le garçon au sweat bleu » : l'hôtesse, Anna, la maquette finale).
+- ~230 mots/min, 25 scènes environ, une toutes les 35 s, chacune finit sur une réplique de chute.
+
+**Image**
+- Le procédé visuel du concept remplace le badge : une BULLE DE TRADUCTION (drapeau + nom de la langue,
+  phrase d'origine en petit, traduction française en gros). Toujours chercher le procédé visuel propre au concept ;
+  le badge chiffré n'est qu'un cas.
+- Beaucoup d'écrans inventés plein cadre : photo sur téléphone, interface de jeu en ligne (pseudos, score, chrono),
+  direct avec tchat, écran de cinéma. Ils racontent sans perso.
+- ~16 lieux différents en 15 min (avion, taxi, rue, classe, couloir, resto, chambre, marché, stade, métro, salon,
+  cinéma, centre commercial, musée, plateau télé). Chaque lieu a son ambiance lumineuse (cinéma bleu nuit,
+  galerie violette, avion crème).
+- Persos très variés : coiffures, couleurs de peau, gabarits (le n° 9 « cuisses de rugbyman »), bébés.
+  Le visage change de couleur avec le texte (« rouge tomate » = tête rouge).
+- Rythme mesuré : ~33 coupes/min sur la 1re minute, image immobile seulement 16 % du temps. Notre test v9 :
+  30 coupes/min, ~1 % immobile. Le rythme n'est plus notre écart ; la variété (lieux, persos, écrans) l'est.
+
+## 13. Leçons de notre 1re longue auto « choisir ton ÂGE » (stats du 14/12)
+
+254 vues, CTR 3,9 % (notre meilleur), mais durée moyenne 1:58 (13 %) : la miniature et le titre marchent, on perd les gens dans les 2 premières minutes.
+
+À appliquer à chaque nouvelle longue, sans attendre :
+1. **Ouvrir sur le moment le plus fort** (teaser du danger ou de l'effet le plus extrême du pouvoir), puis seulement le contexte. Aucune intro calme.
+2. **Promesse + enjeu dès la 1re phrase** : ce que le pouvoir donne ET ce que « tu » risques de perdre.
+3. **Relancer toutes les 30-45 s** : une nouvelle question, un danger ou un gag qui monte (les plans changent déjà toutes les ~2 s).
+4. **8-10 min** tant que la rétention reste sous 30 % (pas 15 min).
+5. Concepts déjà prouvés en Short en priorité (« Et si tu entendais X penser » : PROF 31 k, CRUSH 24 k), en longue avec plusieurs personnages.
+
+## 14. Leçons de la longue « talent » (stats du 17/12, 6 h après la sortie)
+
+320 vues, 5,8 k impressions, CTR 3,7 %, durée moyenne 1:57 (21 %), 0 abonné, 93 % via suggestions, puis 3 vues/h.
+Même mur que « âge » (1:58) : **les gens partent avant 2:00, à chaque fois**. Ce n'est donc ni le concept ni l'image.
+
+Où ça casse, script en main (~3,4 mots/s) :
+- 0:00-1:19 : une seule scène calme dans la crêperie. La règle est EXPLIQUÉE par Mamie (3 secondes, 24 h, un seul à
+  la fois, les manies, la 2e bague, la lettre de loyer), le pouvoir n'est montré qu'avec un petit gag (le facteur).
+- 1:19-2:03 : enfin le moment fort (six poêles en l'air, « SERVICE ! »). Il arrive juste quand le spectateur moyen part.
+- TOI au même moment : 0:00-0:08 pouvoir déjà au maximum, 0:08-0:30 mini-scène avec chute, puis « Revenons à ce matin »
+  et la règle montrée en action ; à 1:30 la question au public ; nouveau lieu toutes les ~50 s.
+
+Règles (vérifiées par `coherence.controle_retention` + la relecture « RYTHME » de `coherence.controle`, avant les voix) :
+1. Scène 0 `"cold_open": true`, 25 s max : le pouvoir au maximum + sa conséquence (le moment le plus fort de l'histoire).
+2. Scène 1 commence par le retour en arrière (« 3 jours plus tôt. », « Revenons à ce matin. »).
+3. Dans les 2:30 premières, aucune scène de plus de 45 s : nouveau lieu ou nouvel événement toutes les 30-45 s.
+4. Jamais plus de 2 répliques d'explication de règle d'affilée : la règle se découvre en action (le héros la subit).
+5. Entre 1:30 et 2:00 : nouvelle menace qui redit l'enjeu (« 15 000 € avant le 31 », plus proche, plus grave).
+6. Appel à s'abonner juste après le 1er gros retournement, pas à la fin.
+7. **La VIDÉO doit atteindre le rendu de la miniature (règle de Bryan, 17/12, remplace la règle « miniature = image du
+   moteur »).** 1er commentaire sur « talent » : « vous arnaquez les gens, c'est pas les mêmes personnages ». Bryan : on
+   ne dégrade JAMAIS la miniature pour coller à la vidéo (essai refusé, ancienne miniature remise) ; on améliore le moteur
+   jusqu'à ce que la vidéo ait le rendu de la miniature illustrée, comme TOI. Ne jamais changer une miniature publiée
+   sans l'accord de Bryan.
+
+## 15. La 1re minute : garder 80 % des gens à 1:00 (objectif de Bryan, 19/12)
+
+« talent » à 45 h : 322 vues, puis plus rien. La moitié des gens part entre 0:30 et 0:45, ensuite un plateau vers 15 %.
+YouTube arrête de proposer une vidéo que les gens quittent aussi vite : la 1re minute décide de tout le reste.
+
+**Courbe réelle de « talent » (Studio, 19/12, 322 vues) :** 0:10 73 % · 0:21 61 % · 0:30 57 % · 0:43 50 % · 1:00 38 % ·
+1:22 31 % · 2:00 26 %. Trois pentes : 27 points perdus dans les 10 premières secondes (1re image = crêperie, la miniature
+montre la gare et le piano) ; 12 points entre 0:43 et 1:00, la pente la plus forte après le début (Mamie explique la
+règle) ; et la courbe se calme pendant l'action (le facteur 0:21-0:30, Marco aux fourneaux 1:22-2:00). Donc : 1re image =
+le lieu de la miniature (contrôlé), et de l'action à la place de chaque explication.
+
+**Ce qui se passe dans « talent » à ce moment-là (minutage réel du rendu) :**
+- 0:06-0:16 : présentation du héros (19 ans, sweat vert, ne sait rien faire, les crêpes de Mamie) AVANT d'avoir vu le pouvoir.
+- 0:17-0:32 : le pouvoir, montré par un petit gag (répéter la phrase du facteur). Rien qui ressemble à la miniature.
+- **0:36 et 0:53 : Mamie EXPLIQUE la règle** (3 s, 24 h, un seul à la fois, les manies, la 2e bague). C'est là qu'on perd la moitié.
+- La miniature (le piano à la gare, « 20 ANS DE PIANO ») n'est montrée qu'à 3:52.
+
+**Les 4 longues de TOI relevées (sous-titres, 19/12) :** VITESSE (8,7 M), Respirer sous l'eau (2,5 M), Ville sans sol (2,2 M),
+Payer pour respirer (1,3 M).
+1. **Phrase 2, avant 0:06, « tu » est déjà en plein pouvoir ou en plein danger, avec un chiffre** : t'as choisi 500 km/h ;
+   tu es au fond de la piscine ; si tu ne tournes pas dans 3 secondes… ; à 10 m de l'arrivée, ton compteur passe de 3 à 2.
+2. **Puis une mini-scène où le pouvoir sert tout de suite, avec une chute toutes les 5 à 10 s** (le rival encore au départ,
+   le prof qui galère avec son ruban, « deuxième… derrière qui ? », le petit coucou). Chaque phrase décrit une chose visible.
+3. **La présentation vient APRÈS** (le surnom de primaire vers 0:35, la montre achetée par la petite sœur vers 0:46),
+   et elle est elle-même drôle.
+4. **Jamais un perso qui explique la règle.** Le héros la découvre en la subissant (« Bip. Tu viens de payer pour ça. »,
+   la poignée de la porte encore dans la main). La voix off donne au plus une phrase de règle, suivie d'un gag.
+5. Le retour en arrière est un outil, pas une obligation : 2 sur 4 n'en ont pas, parce qu'elles commencent déjà dans le pouvoir.
+6. Question au public vers 1:30-1:40 (« Et toi, tu choisirais quelle vitesse ? »).
+
+**Règles (contrôlées avant les voix : `coherence.controle_premiere_minute` sans IA + critère « PREMIÈRE MINUTE » de la relecture) :**
+1. Le script dit ce que montre la miniature : `"miniature": {"set": <décor>, "persos": [<rôles>], "texte": <mots écrits>}`.
+   La 1re scène (`cold_open`) se passe dans ce lieu, et ces persos sont à l'écran **avant 0:30**. Sinon : refus.
+2. Aucun perso n'explique la règle dans la 1re minute (réplique avec 2 marques de règle ou plus : durée, « si tu »,
+   « à la fois », « pour toujours », « chaque matin »…), et jamais 2 phrases de règle d'affilée. Sinon : refus.
+3. Phrase 1 = le titre ; phrase 2 = « tu » en plein pouvoir ou en danger, avec un chiffre.
+4. Rien sur le héros (âge, tenue, famille, d'où vient l'objet) avant qu'on ait vu le pouvoir en action.
+5. Une chute toutes les ~10 s jusqu'à 1:00 ; entre 0:45 et 1:00, une nouvelle question ouverte (danger plus proche,
+   promesse chiffrée : « avant samedi, tu vas devoir… »).
+6. Test avant les voix : lire la 1re minute minutée par `coherence._texte` ; à chaque phrase, se demander « est-ce qu'on
+   voit quelque chose de nouveau ? ». Si non, couper.
+
+**Exemple : la 1re minute de « talent » réécrite avec ces règles.**
+- 0:00 Gare, piano (= la miniature). « Et si tu pouvais copier n'importe quel talent, juste en serrant une main ? »
+- 0:04 « Tu serres la main de Gus trois secondes. Lui, il joue du piano depuis 20 ans. Toi, depuis trois secondes. »
+- 0:09 Tes doigts partent tout seuls, 600 personnes sortent leur téléphone ; Gus regarde ses propres mains ; chute.
+- 0:22 « Trois jours plus tôt. » Crêperie : le facteur te serre la main, tu réponds « Recommandé, signez ici » avec SA voix,
+  la bague chauffe (la règle se découvre ainsi, sans explication).
+- 0:35 Gag de la manie qui revient au pire moment (devant Mamie), puis la lettre : 15 000 € avant le 31, sinon la crêperie ferme.
+- 0:50 « Et si tu copiais quelqu'un qui sait VRAIMENT faire de l'argent ? » (nouvelle question avant 1:00).
+- Les détails (24 h, un seul à la fois, la 2e bague) arrivent plus tard, chacun au moment où il pose un problème au héros.
+
+## 16. La nouvelle TOI « Et si ta GRAND-MÈRE t'entraînait en secret depuis 10 ANS… » (20/12, 20 min)
+
+Bryan, 20/12 : « TOI a encore amélioré ses vidéos… il faut absolument qu'on arrive à la même qualité », « ses vidéos sont
+beaucoup plus longues que les nôtres ». Relevé : sous-titres complets + 0:00-2:05 image par image (63 plans).
+Planche TOI / nous : `/mnt/project-files/ifstorm/analyse-toi-grandmere/toi_vs_nous.jpg`.
+
+**Script (20 min, 4 400 mots, 3,7 mots/s)**
+1. **Ouverture directe** : phrase 1 = le titre, phrase 2 = « tu viens à peine de naître », et le concept est déjà en action
+   (le petit doigt de mamie dans ta main, elle chronomètre : « 3 secondes et demie. Bon, maintenant la main gauche. »).
+   Pas de teaser ni de retour en arrière : c'est permis par le contrôle avec `"ouverture_directe": true` sur la scène 0,
+   à condition que la 1re scène SOIT le concept en action.
+2. **Une échelle d'étapes** : naissance, 6 mois, 1 an, 5 ans, 6, 7, 9, 13 ans. Chaque étape = une épreuve nouvelle,
+   plus dure, + son gag (les lapins en peluche : « tu n'en as que deux » → tu coinces le 1er entre tes pieds).
+   C'est ce qui rend une vidéo de 20 min possible : on ajoute des étapes, pas des scènes plus longues.
+3. **Un gag toutes les ~5 s**, chaque phrase montre une chose (voir §15).
+4. **L'abonnement fait partie de l'histoire (2:00)** : « Toi derrière ton écran… à chaque fois que quelqu'un s'abonne,
+   je rajoute 1 kg dans son seau », puis le héros : « Mamie, pourquoi c'est de plus en plus lourd ? ».
+5. **Milieu = la révélation** (13 ans, collège) : le héros découvre qu'il est hors normes (il soulève un bus, la vidéo
+   fait 1 M de vues), puis découvre le secret de mamie (la balance, le seau lesté).
+6. **Climax = toutes les étapes servent** (sauvetage du téléphérique : « comme ta main quand tu rattrapais les œufs »).
+7. **Fin = la 1re image** : mamie glisse son petit doigt dans ta main. Boucle début/fin (déjà en §12).
+8. Durée : **15-20 min** (contrôlé : `coherence` refuse une longue de moins de 15 min, sauf `"test": true`).
+
+**Montage (même cadence que nous, ~30 plans/min, mais beaucoup plus de sortes de plans)**
+- Très gros plans de mains et d'objets (1 plan sur 4 au début) : la montre « 3,5 », le doigt, la corde.
+- L'écran du téléphone de la mère, avec la barre de lecture (« sur la vidéo que ta mère a gardée »).
+- Plongées (le tapis vu d'en haut, la tasse de café vue d'en haut), plans d'ensemble aériens (le village).
+- **Raccord par la forme** : la tasse de café vue d'en haut devient le puits vu d'en haut.
+- Cartouche « 5 ans » en haut à gauche à chaque nouvelle étape ; bulle de pensée ; mini-perso + pouce levé
+  dans le coin pendant l'appel à s'abonner.
+
+**Son** : voix très en avant, musique presque inaudible, ~1 vrai silence (0,2-0,7 s) toutes les 2,5 s. Mesuré sur
+nos 2 premières minutes de « talent » : même niveau de voix, musique encore plus basse et plus de silences. Le son n'est
+donc PAS un écart à corriger (ne pas baisser la musique davantage).
+
+**Outils (scripts/blender/)** : `plans_toi.py` (insert, plongée, plan aérien, raccord par la forme, caméra à la main ;
+testé en Cycles) et `habillage_toi.py` (cartouche d'étape, vidéo en lecture, téléphone qui filme, abonnement, bulle de
+pensée ; à passer sur les images rendues avant les sous-titres). Chaque longue utilise au moins : 1 insert toutes les
+~10 s au début, 1 plan aérien à chaque nouveau lieu, 1 raccord par la forme, 1 cartouche par étape, l'abonnement à ~2:00.
+
+**Images et décors** : pièces pleines (meubles, jouets, livres, cadres, plantes), lumière chaude, arrière-plan très flou ;
+vêtements ombrés avec plis. **Animation** : bras en 3 parties, mains énormes qui changent de forme à chaque phrase,
+clignements, sourcils sur les syllabes (relevé transmis au fil Blender, qui gère `scripts/blender/toi_lib.py`).
+
+## 17. Plans lisibles et persos 2D comme TOI (20/12, Bryan : « on comprend toujours ses plans, nous on a des gros zooms où on voit rien »)
+
+Relevé plan par plan des 2 premières minutes : TOI « grand-mère » (61 plans) contre notre « talent » (75 plans), puis
+TOI « Et si tu pouvais REVENIR 60 SECONDES en arrière ? » (youtu.be/25ANo1A7lY4, 1,7 M vues en 1 jour) image par image.
+Planche : project-files `ifstorm/analyse-toi-grandmere/plans_toi_vs_nous.jpg`. Même cadence de coupe, mais :
+
+| | TOI | nous (talent) |
+|---|---|---|
+| plans larges (perso en entier + objet + lieu) | ~4 sur 10 | ~1 sur 10 |
+| gros plans de visage qui parle | ~1 sur 5 | ~1 sur 2 (devant un mur) |
+| même angle qui revient | le plan large du puits 6 fois en 50 s, l'insert des mains 8 fois en 30 s | un nouvel angle à chaque plan |
+| objet montré | dans la main du perso, le perso à l'image | souvent seul (pièce qui brille sur fond marron, couteau sans personne) |
+| caméra | à hauteur du perso, lent travelling, pas de zoom | contre-plongées, coups de zoom, amorces floues qui cachent l'image |
+| lumière | claire, ensoleillée, saturée | brune, sombre |
+
+**Règles de plans** (contrôlées par `scripts/blender/verifier_plans.py`, à lancer avant CHAQUE rendu, 0 défaut exigé) :
+R1 chaque scène commence par un plan large (lieu + persos en entier) ; R2 ≥ 30 % de plans larges, ≤ 35 % de gros plans
+de visage, jamais 4 gros plans de suite ; R3 un insert d'objet est collé à un plan qui montre qui le tient ; R4 tête
+entière en plan moyen ; R5 caméra ≤ 25° d'inclinaison (sauf plongée / vue du ciel voulues) ; R6 le sujet change de moins
+de 25 % de taille pendant un plan ; R7 une amorce (perso de dos au premier plan, TOI le fait souvent) ne cache jamais la
+tête du sujet et ≤ 45 % de l'image ; R8 dans une scène de 8 plans ou plus, 1 plan sur 3 reprend un angle déjà vu ;
+R9 aucun perso ni objet ne saute de plus de 0,5 m d'une image à l'autre pendant un plan (bug d'animation).
+Sur la scène de la gare (Blender main, 18/12) : 22 défauts, dont 12 % de plans larges, 2 caméras penchées de 31°,
+6 zooms, 2 figurants qui se téléportent.
+
+**Persos comme TOI** (Bryan : « en 2D comme lui, surtout pour les animations ») :
+- ce sont des CARTES dessinées posées dans le décor 3D (ombre douce au sol ; quand le perso plonge, toute la carte bascule
+  à l'horizontale), toujours tournées vers la caméra ; on garde le dessin de `etsi/anim3d/lib/toi2d.js` (tête blanche,
+  contour indigo, gants à 4 doigts, objets dessinés DANS le gant) rendu en images, plaqué sur un plan dans Blender ;
+- POSE À POSE : un geste atteint sa pose en 3-4 images (léger dépassement), puis la pose TIENT avec de petits mouvements
+  (doigts, respiration, tête) ; jamais un bras qui flotte lentement d'un point à l'autre ;
+- tout le monde bouge tout le temps (celui qui écoute aussi : mains, sourcils, tête), clignement toutes les 2-3 s ;
+- l'objet tenu fait partie du dessin de la main (micro, feuille, téléphone) : jamais d'objet qui flotte ou traverse ;
+- une action se fait avec tout le corps (shoot avec la jambe, plongeon de toute la carte).
+
+**Outils** (`scripts/blender/`) :
+1. `node cartes_toi.js persos.json dossier` : une suite de PNG par perso (bras en poses nommées ou [coude x, y, main x, y],
+   `tient` = objet dans le gant, `parle`, `expr`, `regard`, `dos`, `mode: "sit"`). Marge de 250 px autour du perso pour
+   qu'un bras tendu ne soit jamais coupé ; « ATTENTION … touche le bord » = augmenter `marge`.
+2. Dans la scène : `C = Cartes(sc)` ; `C.retirer_persos_3d()` AVANT de poser les cartes (supprime aussi les calques de
+   visage, qu'un simple hide_render n'éteint pas car ils sont animés) ; `C.carte(nom, dossier, (x, y, 0))` ; `C.installer()`.
+3. `python verifier_plans.py scene.blend --fin <s>` : 0 défaut avant tout rendu ; puis planche de toutes les images.
+Test du 20/12 (gare, 2,5 s, 2 plans) : 0 défaut, rendu Cycles ~7 s/image en 960x540.
+
+**Décors pleins et couleurs vives** (Bryan 20/12 19h18 : « on dirait qu'on est à ciel ouvert, pas assez de détails ;
+chez TOI énormément d'éléments ; nos couleurs plus sombres ») : un lieu se construit d'après des photos du vrai lieu
+(gare : verrière, arcades, boutiques éclairées, tableaux, panneaux suspendus, composteurs, bornes, bancs, plantes, chariots,
+affiches) ; le ciel ne se voit JAMAIS dans un intérieur (verrière = verre lumineux pour la caméra, transparent pour le
+soleil) ; vue « Standard » (pas AgX), sol à motif, pierre chaude, aplats saturés. Modèle : `scripts/blender/decor_hall_gare.py`
+et `scripts/blender/exemples/gare_vivante/`.
+
+
+**Chacun regarde ce qui l'intéresse, dans chaque plan** (Bryan 20/12 23h42 : « il a l'air impressionné sauf qu'il ne regarde
+même pas le piano », « il tient le téléphone à l'envers », « ça ne ressemble pas à un téléphone ») : chez TOI on voit
+toujours QUI regarde QUOI (corps de 3/4 ou de profil vers l'autre, visage décalé, pupilles au bord de l'œil). Règle :
+donner une cible à chaque perso qui a une raison de regarder quelque chose (`C.orienter({nom: (x, y, z) | 'autre_perso'
+| 'marche'}, persos.json, nb_images)`, après les plans et AVANT de dessiner les cartes, puis `node cartes_toi.js` et
+`C.recharger()`). Pour chaque image, la direction perso → cible dans le repère de la caméra donne : carte retournée si la
+cible est à gauche, corps/tête/yeux tournés (face si la cible est vers la caméra, profil si elle est de côté, dos si elle
+est pile derrière). On écrit donc chaque perso « tourné vers la droite » : `bras_d` = le bras qui montre, filme, tend.
+Téléphone : toujours droit dans le gant ; qui filme tend le bras vers ce qu'il filme et on voit l'écran allumé (l'image
+filmée + point rouge) ; sinon on voit le dos (coque de couleur, bloc photo EN HAUT). Spectateurs d'une musique :
+`"rythme": bpm` (tête et corps en mesure). Contrôle : planche de toutes les images en regardant les yeux de chacun.
+
+## 18. Les 5 derniers écarts avec TOI : contacts, poses, montage, son, temps de fabrication (21/12)
+
+Bryan (21/12 00h46) : retravailler ces 5 points jusqu'à ce que ce soit parfait, vérifié image par image ET en vidéo,
+puis seulement faire une scène de ~15 s montée comme TOI. Outils (tous dans `scripts/blender/`, exemple complet :
+`exemples/contacts/`) :
+
+- **Les persos se touchent et se passent des objets** : `Cartes.atteindre(json, gestes, n)` envoie une main sur un point du
+  monde (épaule de l'autre `('lui', 385, 418)`, main de l'autre, objet), quelle que soit la caméra. C'est la PAUME qui se pose
+  sur la cible. `'pose': True` pour une main posée sur quelqu'un (épaule, bras, dos) : le coude se lève et les doigts
+  retombent ; sans ça, une paume dressée ressemble à un « coucou ». Passage de main à main : les deux mains vont au MÊME
+  point (milieu des deux mains), puis `tient_t` change de main l'objet à l'instant où elles se touchent ; celui qui a donné
+  baisse le bras (`repos`) juste après, sinon on croit qu'il salue. `Cartes.avancer()` rapproche une carte de la caméra sans
+  changer sa taille à l'écran (pour qu'un bras passe DEVANT l'autre perso).
+- **Poses** : `"geste": [[t, nom]]` dans le JSON des persos (bras croisés, mains sur les hanches, mains sur la bouche, victoire,
+  hausse les épaules, supplie, mains sur les joues, se frotte les mains, mains dans le dos, réfléchit, se gratte la tête,
+  pouce, V, facepalm, chut, cœur, visière, oreille, pointe, index levé, coucou, deux pouces, danse). Chaque perso d'un plan
+  a son geste ; deux persos voisins jamais le même.
+- **Montage** : `montage_toi.py montage.json sortie.mp4` (coupes 0,7-6,8 s, `cadre` = recadrage qui pousse, `secousse`,
+  `insert` = mains géantes de `inserts_toi.js` sur le plan TRÈS flouté, `ecran` = vue à travers le téléphone avec le plan
+  filmé dedans). L'insert doit montrer une action vraie de la scène (le pianiste joue → insert clavier).
+- **Son** : `son_toi.py cues.json son.wav` : piano joyeux, ambiance de hall, bruitages (applaudissements, pièce, bip REC,
+  whoosh, pop, carillon, pas, « ouah »). 0 crédit ElevenLabs, −14 LUFS, contrôlé sans clic.
+- **Temps de fabrication** : ≈ 9 s par image en local (4 cœurs) ; `blender-scene.yml` (pousser `.github/blender_scene.json`)
+  rend en morceaux sur 20 machines puis monte et mixe → release `rendus-3d`. Essai : 4 s en 7 min tout compris. Ne rendre que
+  les images que le montage utilise ; le fond d'un insert est flouté, il peut être rendu en petit.
+
+## 19. Persos dans la pièce, couleurs, objets mous (21/12, retours de Bryan sur la minute « gravité »)
+
+- **Une carte se voit toujours de face** (`cartes_toi.tourner`) : elle bascule vers la caméra en plongée et en
+  contre-plongée (55° max), autour des pieds quand ils sont dans le cadre, autour du point visé en gros plan (sinon
+  le visage recule et sort du net). Les cartes fixes (accrochées, allongées) sont ramenées à 25° max de la caméra
+  autour de leur `Cartes.pivot` (la main sur la poignée, le dos au plafond).
+- **Couleurs** : la finition du montage (`finition_toi.py`) peut éclaircir, mais ne baisse JAMAIS la saturation ni la
+  netteté. Bryan a rejeté une image « pâle et un peu floue » (−30 % de saturation, voile flou). TOI est à la fois
+  clair, saturé et net. Fond derrière un perso : f/2,8 max (`Plans.flou_toi`), pas plus flou.
+- **Objets mous** (`physique_toi.py`) : une glace, un gâteau, une boule de neige… qui tombe ou est lancée ne reste
+  jamais intacte. Elle s'écrase (`ecraser`), ce qui est posé dessus suit (`suivre`), des gouttes jaillissent et
+  coulent (`eclaboussures`). Un objet dur rebondit ou se casse. Jamais un arrêt net sans réaction.
+
+## 20. Décors, matières et lumière au niveau de TOI (21/12), pour les longues ET les Shorts
+
+Bryan (21/12) : « analyse-la image par image, et je veux atteindre le même niveau de qualité pour les Shorts et les longues »
+(TOI « grand-mère »). Relevé sur 1 197 images (une par seconde, 14:29-14:50 non captées) : nos persos étaient déjà proches.
+L'écart venait des **surfaces, des plantes et du soleil**. Outils dans `scripts/blender/`, exemple `exemples/jardin_une_nuit/`.
+
+- **Jamais un aplat.** `matieres_peintes.matiere('pierre' | 'moellons' | 'planches' | 'dalles' | 'damier' | 'gravier' | 'terre' |
+  'herbe' | 'crepi', teinte=…)` : chaque pierre a sa teinte, son arête claire en haut, son joint sombre ; chaque planche ses
+  veines et ses nœuds. `teinte` recolore (volets bleus, porte jaune) sans perdre les détails.
+- **De vraies feuilles.** `nature_toi` : `arbre`, `buisson`, `sapin`, `grimpant`, `gazon`, `fleurs`, `tournesol`, saisons
+  (`ete`, `printemps`, `automne`…). Jamais une boule verte lisse.
+- **Trois couches dans chaque extérieur** : devant (muret, herbe, fleurs), milieu (maison, potager), fond (sapins, collines,
+  `montagnes`, `ciel` peint). Net en plan large, flou seulement en gros plan et derrière les inserts.
+- **Soleil bas, chaud, ombres nettes** : `soleil(sc, azimut, hauteur)`. Fin de journée = hauteur 16°, ciel `soir`.
+- **Un accent de couleur répété** (volets, table, lanterne) et le héros devant un fond qui le détache : sweat vert → mur de
+  pierre ou bois, pas un buisson.
+- **Raconter le temps sans un mot** : même cadre fixe, la lumière et le décor changent (`ciel(cles=[(image, 'jour'), (image, 'nuit')…])`,
+  soleil animé). TOI le fait à 3:27 (les saisons passent, le héros porte de mieux en mieux). Le cadre revient à la fin avec la
+  nouvelle conséquence.
+- **Des corps souples, jamais des quilles** : `cartes_toi.js` plie les genoux, penche ou recule le buste, met le poids sur une jambe,
+  fait sauter de joie et marcher en levant le talon. La posture est déduite du geste et de l'expression (choc → recule, `tend` →
+  se penche, `victoire` → saute) ; `"jambes": [[t, "effort"]]` l'impose (`droit, hanche, choc, penche, fier, effort, fatigue,
+  accroupi, saute, danse`). Un perso qui tire, pousse ou porte lourd = `effort`. Pantalon en jean moyen (plis visibles), pas noir.
+  Un objet 3D calé sur la main (eau, fumée…) se recale après tout changement de posture.
+- **Autres sortes de plans relevées** : vue rayons X d'un objet, schéma en coupe sur une carte crème, carte vue du ciel avec le
+  trajet, flash-back sépia, foule serrée, caméra au ras du sol. En prendre 2 ou 3 par longue.
+- **Une scène, deux formats** : `3_scene.py A` (16:9) et `V` (9:16) partagent décor et jeu, avec des cadrages écrits pour chacun
+  (jamais un 16:9 recadré). `"montage_v"` dans `.github/blender_scene.json` sort aussi `NAME_v.mp4`.
+
+Pièges Cycles : deux faces confondues donnent des plaques noires (`boite` évite le cas) ; une feuille dont la face est à l'envers
+de sa normale devient presque noire (`maille` la retourne) ; `use_persistent_data = True` garde parfois l'ancien dessin d'une
+carte qui vient d'apparaître → le laisser à False avec les cartes.
+
+Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gravité », `decor_rue_minuit.py`) :
+- chaque aplat devient une matière peinte (`MP.matiere`) : crépi teinté pour les façades, moellons pour les soubassements, pierre
+  à petite échelle pour les pavés, dalles chaudes pour les trottoirs, planches teintées pour portes, devantures et meubles,
+  damier pour un sol de cuisine ;
+- une fenêtre de façade de rue = `DMC.fenetre` construite face à -Y puis rattachée à un vide tourné de ±90° (`fenetre_rue`),
+  rez-de-chaussée compris : jamais un rectangle de couleur ; compter 1,9 m par fenêtre, volets ouverts compris ;
+- une vitre, vitrine ou fenêtre d'aube éclairée : émission ≤ 1 (2,5 = rectangle blanc brûlé) et quelque chose derrière la vitre
+  (étagères garnies, petits bois) ; laisser clair le haut d'une vitrine qui sert de fond à des têtes ;
+- un objet posé SUR un autre (porte sur soubassement, petit bois sur imposte) se décale d'au moins 2 cm : faces confondues = noir ;
+- un objet du récit garde sa vraie forme (un cornet est un cône, pas un cylindre : sinon on voit une boîte).
+- un objet que le récit montre en gros plan (cadran du décompte) est PEINT comme une illustration (chiffres, couronnes, motif lié
+  à l'histoire), jamais un disque uni : `_cadran_img` dans `decor_rue_minuit.py` ;
+- une rue de façades toutes en crépi paraît pauvre à côté de la maison du jardin : une maison sur trois en pierre de taille,
+  massifs fleuris au pied des murs (`NT.buisson`, jamais devant une porte ou une fenêtre basse), rosiers grimpants.
+- une pièce derrière une façade commence DERRIÈRE le mur : cloisons, sol ou marche au même niveau qu'une autre face = plaques et
+  bandes noires (vu sur la maison de Madame Garnier, la marche des portes, le plafond de la cuisine) ;
+- deux cartes de persos ne sont jamais dans le même plan : l'une devient transparente. Les séparer d'au moins 8 cm en profondeur,
+  et garder 60 cm entre une carte et une façade (elle bascule vers la caméra et traverse le mur) ;
+- vu d'en haut, un décor de rue montre ses toits (tuiles, cheminées), le corps des maisons et le terrain autour (herbe, arbres) ;
+- un intérieur n'a jamais de grand mur nu ni de rectangle blanc : lambris, cadres, fanions, ville peinte derrière la porte et la
+  fenêtre (`_tableau`), lampes faibles (la finition éclaircit encore) ;
+- mise en scène rapide : décor fixe dans une collection exclue pendant `orienter`/`atteindre` (`decor_fixe` dans `3_scene.py`),
+  20 min → 4 min de préparation, sur chaque machine ;
+- on relit un rendu sur des images d'au moins 480 px de large, et chaque plan au moins une fois en pleine taille : sur des vignettes
+  de 320 px, des bandes noires et un corps transparent sont passés inaperçus.
+- un objet que l'histoire nomme (« la poignée 47 ») se voit et se lit dans CHAQUE plan où un perso le tient, main dessus : le décor
+  (fenêtre, volet, porte) se décale autour de lui (`TENUES` dans `decor_rue_minuit.py`), jamais l'inverse ;
+- pas de poignée ni de plaque devant une vitre ou en travers d'une porte ;
+- celui qui parle est dans l'image, même quand la phrase parle d'un objet (« Mon ballon ! » : Lila ET le ballon).
+
+## 21. Comparer à TOI AVANT d'envoyer (24/12, 1re minute « dernier humain »)
+
+Bryan : « Tu la vérifier et comparer au vidéo longue de TOI qui marche ? » La v1 était partie sans cette comparaison. Mesures sur les 60 premières secondes :
+
+| | v1 | TOI (deux longues) |
+|---|---|---|
+| coupes par minute | 53 | 35 |
+| image immobile | 0 % | 22 % |
+| silences | 0 | 6 à 14 (2 à 5 s en tout) |
+| mots | 214 | 218 |
+| saturation | 92 | 95 à 144 |
+
+- 35 à 40 plans par minute, dont un sur cinq à un sur trois avec la caméra POSÉE : quand tout bouge, rien ne se remarque ;
+- pas de bloc d'explication dans la première minute : une règle se montre dans une scène ou se dit en une phrase ;
+- après une chute, la musique s'arrête et on laisse un petit silence avec la tête du personnage ;
+- varier les angles : par-dessus l'épaule, de dos, plongée, contre-plongée ; le décor doit donc exister des deux côtés ;
+- avant chaque envoi : mêmes mesures sur notre vidéo et sur TOI, planche côte à côte, et verdict honnête. S'il reste un écart qu'on sait corriger, on le corrige d'abord.
+
+## Piste audio espagnole (test, à partir du 26/12)
+
+YouTube ne double automatiquement une vidéo française qu'en anglais. Pour une autre langue, on importe notre piste (`etsi/doublage.py`).
+Au montage de la longue, garder deux fichiers dans la release `rendus-3d` : le minutage des répliques (JSON) et le **fond**
+(musique + bruitages SANS la voix, à la durée exacte de la vidéo publiée). Puis pousser `.github/doublage.json`
+`{"nom", "lang": "es", "minutage_asset", "fond_asset", "voix", "personnages"}` : traduction + devis, sans crédit ElevenLabs.
+Relire la traduction, puis `"voix_go": true` : les voix ne partent que si les crédits couvrent aussi les Shorts d'Ifstorm et d'Absurville
+jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues > Espagnol > Audio.

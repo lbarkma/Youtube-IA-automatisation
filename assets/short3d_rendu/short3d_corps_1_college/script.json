@@ -1,0 +1,673 @@
+{
+ "question": "Et si tu te réveillais dans le corps d'un collégien harcelé ?",
+ "scenes": [],
+ "short_scenes": [
+  {
+   "narration": "Tu te réveilles dans le corps d'un gamin de douze ans. Dans six minutes, trois mecs vont le tabasser.",
+   "shots": [
+    {
+     "says": "Tu te réveilles",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "shock",
+       "pos": "center"
+      }
+     ],
+     "fx": [
+      "exclamation"
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "09:54 · PLUS QUE 6 MIN"
+    },
+    {
+     "says": "douze ans",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "scared"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "09:54 · PLUS QUE 6 MIN"
+    },
+    {
+     "says": "Dans six minutes",
+     "bg": "school",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "dylan",
+       "action": "laugh",
+       "pos": "left"
+      },
+      {
+       "role": "kevin",
+       "action": "angry",
+       "pos": "center"
+      },
+      {
+       "role": "sami",
+       "action": "point",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "gloomy",
+     "tag": "09:54 · PLUS QUE 6 MIN"
+    },
+    {
+     "says": "vont le tabasser",
+     "bg": "school_toilets",
+     "framing": "wide",
+     "chars": [],
+     "camera": "zoom_in",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tag": "09:54 · PLUS QUE 6 MIN"
+    }
+   ],
+   "keywords": [
+    "douze ans",
+    "tabasser"
+   ]
+  },
+  {
+   "narration": "Sur sa table, quelqu'un a gravé : Lucas le boloss. Derrière toi, ils rigolent déjà.",
+   "shots": [
+    {
+     "says": "Sur sa table",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "desk_carved",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "09:54 · PLUS QUE 6 MIN"
+    },
+    {
+     "says": "Derrière toi",
+     "bg": "school",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "sad",
+       "pos": "left"
+      },
+      {
+       "role": "dylan",
+       "action": "laugh",
+       "pos": "center"
+      },
+      {
+       "role": "sami",
+       "action": "laugh",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "gloomy",
+     "tag": "09:54 · PLUS QUE 6 MIN",
+     "focus": 1
+    }
+   ],
+   "keywords": [
+    "Lucas le boloss",
+    "rigolent"
+   ]
+  },
+  {
+   "narration": "Son téléphone vibre. Quarante-sept messages. Toilettes. Dix heures. Viens seul.",
+   "shots": [
+    {
+     "says": "Son téléphone vibre",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "phone",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "phone_threats",
+       "place": "hand"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "09:56 · PLUS QUE 4 MIN"
+    },
+    {
+     "says": "Quarante-sept messages",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_threats",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "09:56 · PLUS QUE 4 MIN"
+    },
+    {
+     "says": "Viens seul",
+     "bg": "school",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "tremble"
+      }
+     ],
+     "fx": [
+      "sweat"
+     ],
+     "mood": "gloomy",
+     "tag": "09:56 · PLUS QUE 4 MIN"
+    }
+   ],
+   "keywords": [
+    "Quarante-sept",
+    "Viens seul"
+   ]
+  },
+  {
+   "narration": "Tu remontes sa manche. Son bras est couvert de bleus. Des vieux… et des tout neufs.",
+   "shots": [
+    {
+     "says": "Tu remontes sa manche",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "arm_bruises",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "09:56 · PLUS QUE 4 MIN"
+    },
+    {
+     "says": "Des vieux",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "cry",
+       "pos": "center"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "09:56 · PLUS QUE 4 MIN"
+    }
+   ],
+   "keywords": [
+    "couvert de bleus",
+    "tout neufs"
+   ]
+  },
+  {
+   "narration": "Dans son sac, un mot pour sa mère, jamais donné. Maman, je veux plus y aller.",
+   "shots": [
+    {
+     "says": "Dans son sac",
+     "bg": "school",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "pack",
+       "pos": "center"
+      }
+     ],
+     "items": [
+      {
+       "name": "school_bag",
+       "place": "ground"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "09:56 · PLUS QUE 4 MIN"
+    },
+    {
+     "says": "un mot pour sa mère",
+     "bg": "school",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "mom_note",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "09:56 · PLUS QUE 4 MIN"
+    }
+   ],
+   "keywords": [
+    "jamais donné",
+    "je veux plus y aller"
+   ]
+  },
+  {
+   "narration": "Sa mère est infirmière de nuit. Ce matin, épuisée, elle lui a demandé : « [FA:doux] Ça va, l'école, mon cœur ? » Il a répondu oui. Comme tous les matins.",
+   "shots": [
+    {
+     "says": "infirmière de nuit",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "tired",
+       "pos": "left"
+      },
+      {
+       "role": "lucas",
+       "action": "sad",
+       "pos": "right"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "CE MATIN · 7:10",
+     "focus": 0
+    },
+    {
+     "says": "Ça va, l'école",
+     "bg": "kitchen",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "nurse_mom",
+       "action": "talk",
+       "pos": "left"
+      },
+      {
+       "role": "lucas",
+       "action": "sad",
+       "pos": "right"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "warm",
+     "tag": "CE MATIN · 7:10",
+     "focus": 0
+    },
+    {
+     "says": "Il a répondu oui",
+     "bg": "kitchen",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "sad"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "warm",
+     "tag": "CE MATIN · 7:10"
+    }
+   ],
+   "keywords": [
+    "infirmière de nuit",
+    "Comme tous les matins"
+   ]
+  },
+  {
+   "narration": "Dring. Dans le couloir, Dylan, le chef, te plaque contre un casier : « [G:menace] Dix heures. Oublie pas. »",
+   "shots": [
+    {
+     "says": "Dring",
+     "bg": "hallway",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "walk",
+       "pos": "left",
+       "move": "enter_left"
+      }
+     ],
+     "sfx": [
+      "bell"
+     ],
+     "mood": "gloomy",
+     "tag": "09:58 · PLUS QUE 2 MIN"
+    },
+    {
+     "says": "te plaque",
+     "bg": "hallway",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "cower",
+       "pos": "left"
+      },
+      {
+       "role": "dylan",
+       "action": "push",
+       "pos": "right"
+      }
+     ],
+     "items": [
+      {
+       "name": "locker_dented",
+       "place": "ground"
+      }
+     ],
+     "camera": "shake",
+     "mood": "gloomy",
+     "tag": "09:58 · PLUS QUE 2 MIN",
+     "focus": 1
+    },
+    {
+     "says": "Dix heures",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "dylan",
+       "action": "angry"
+      }
+     ],
+     "camera": "zoom_in",
+     "mood": "gloomy",
+     "tag": "09:58 · PLUS QUE 2 MIN"
+    }
+   ],
+   "keywords": [
+    "Dylan",
+    "Oublie pas"
+   ]
+  },
+  {
+   "narration": "Tout le monde regarde. Personne ne bouge.",
+   "shots": [
+    {
+     "says": "Tout le monde regarde",
+     "bg": "hallway",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "stranger",
+       "action": "idle",
+       "pos": "far_left"
+      },
+      {
+       "role": "girl",
+       "action": "shock",
+       "pos": "left"
+      },
+      {
+       "role": "lucas",
+       "action": "cower",
+       "pos": "center"
+      },
+      {
+       "role": "boy",
+       "action": "idle",
+       "pos": "right"
+      },
+      {
+       "role": "cousin",
+       "action": "phone",
+       "pos": "far_right"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "gloomy",
+     "tag": "09:58 · PLUS QUE 2 MIN",
+     "focus": 2
+    }
+   ],
+   "keywords": [
+    "Personne ne bouge"
+   ]
+  },
+  {
+   "narration": "Lui se serait caché à l'infirmerie. Toi, tu lances l'enregistrement du téléphone… et tu pousses la porte des toilettes.",
+   "shots": [
+    {
+     "says": "Lui se serait caché",
+     "bg": "hallway",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "look_around",
+       "pos": "center"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "09:59 · PLUS QUE 1 MIN"
+    },
+    {
+     "says": "tu lances l'enregistrement",
+     "bg": "hallway",
+     "framing": "closeup",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "phone"
+      }
+     ],
+     "items": [
+      {
+       "name": "phone_rec_toilets",
+       "place": "hand"
+      }
+     ],
+     "mood": "gloomy",
+     "tag": "09:59 · PLUS QUE 1 MIN"
+    },
+    {
+     "says": "tu pousses la porte",
+     "bg": "school_toilets",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "walk",
+       "pos": "center",
+       "move": "enter_left"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "camera": "zoom_in",
+     "tag": "10:00 · C'EST L'HEURE"
+    }
+   ],
+   "keywords": [
+    "l'enregistrement",
+    "la porte des toilettes"
+   ]
+  },
+  {
+   "narration": "Ils sont trois. Dylan ferme le verrou : « [G:menace] Alors… t'es venu, en fait. »",
+   "shots": [
+    {
+     "says": "Ils sont trois",
+     "bg": "school_toilets",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "dylan",
+       "action": "angry",
+       "pos": "left"
+      },
+      {
+       "role": "kevin",
+       "action": "laugh",
+       "pos": "center"
+      },
+      {
+       "role": "sami",
+       "action": "laugh",
+       "pos": "right"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "10:00 · C'EST L'HEURE"
+    },
+    {
+     "says": "ferme le verrou",
+     "bg": "school_toilets",
+     "framing": "medium",
+     "chars": [
+      {
+       "role": "dylan",
+       "action": "talk",
+       "pos": "center"
+      }
+     ],
+     "sfx": [
+      "door"
+     ],
+     "tag": "10:00 · C'EST L'HEURE"
+    }
+   ],
+   "keywords": [
+    "trois",
+    "t'es venu"
+   ]
+  },
+  {
+   "narration": "Tu frappes le premier… ou tu leur montres ce que ton téléphone filme ? Et vous, quel choix feriez-vous ?",
+   "shots": [
+    {
+     "says": "Tu frappes le premier",
+     "bg": "school_toilets",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "lucas",
+       "action": "angry",
+       "pos": "left"
+      },
+      {
+       "role": "dylan",
+       "action": "laugh",
+       "pos": "right"
+      }
+     ],
+     "camera": "shake",
+     "tag": "10:00 · C'EST L'HEURE",
+     "focus": 0
+    },
+    {
+     "says": "ce que ton téléphone filme",
+     "bg": "school_toilets",
+     "framing": "insert",
+     "chars": [],
+     "items": [
+      {
+       "name": "phone_rec_toilets",
+       "place": "big"
+      }
+     ],
+     "camera": "zoom_in",
+     "tag": "10:00 · C'EST L'HEURE"
+    },
+    {
+     "says": "Et vous",
+     "bg": "school_toilets",
+     "framing": "wide",
+     "chars": [
+      {
+       "role": "dylan",
+       "action": "angry",
+       "pos": "left"
+      },
+      {
+       "role": "lucas",
+       "action": "think",
+       "pos": "center"
+      },
+      {
+       "role": "kevin",
+       "action": "angry",
+       "pos": "right"
+      }
+     ],
+     "thought": "?",
+     "camera": "zoom_in",
+     "tag": "10:00 · C'EST L'HEURE",
+     "focus": 1
+    }
+   ],
+   "keywords": [
+    "le premier",
+    "quel choix"
+   ]
+  }
+ ],
+ "youtube_title": "Tu te réveilles dans le corps d'un collégien harcelé",
+ "youtube_description": "",
+ "tags": [
+  "et si",
+  "tu te réveilles dans le corps de",
+  "harcèlement",
+  "collège",
+  "histoire",
+  "émotion",
+  "animation 3D",
+  "ifstorm"
+ ],
+ "short_title": "Tu te réveilles dans le corps d'un collégien harcelé 😨 #Shorts",
+ "thumbnail_text": "10H",
+ "thumbnail_thoughts": [
+  "?!"
+ ],
+ "thumbnail_prompt": "Toon-shaded 3D school toilets, three bullies waiting, no text.",
+ "thumbnail_other_label": "DYLAN",
+ "thumbnail_shot": {
+  "says": "",
+  "bg": "school_toilets",
+  "framing": "wide",
+  "chars": [
+   {
+    "role": "dylan",
+    "action": "angry",
+    "pos": "left"
+   },
+   {
+    "role": "lucas",
+    "action": "scared",
+    "pos": "center"
+   },
+   {
+    "role": "kevin",
+    "action": "laugh",
+    "pos": "right"
+   }
+  ]
+ },
+ "next_episode_teaser": "Dylan"
+}

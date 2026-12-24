@@ -14,6 +14,10 @@ on:
         description: "Dossier de la branche shorts (ex. 2026-11-30)"
         type: string
         required: true
+      publish_at:
+        description: "Heure de mise en ligne (ISO UTC, ex. 2026-12-17T11:00:00Z) : envoyé en privé, YouTube le rend public à l'heure. Vide = tout de suite"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -45,6 +49,9 @@ jobs:
           test -f "sh/$d/short.mp4"
           if [ -f "sh/$d/video_id.txt" ]; then echo "::error::Déjà publié : $(cat sh/$d/video_id.txt)"; exit 1; fi
       - name: Envoyer sur YouTube
+        env:
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # titres traduits (etsi/localize.py)
         run: python scripts/publier_short.py "sh/$DOSSIER"
       - name: Noter l'identifiant sur la branche shorts
         run: |

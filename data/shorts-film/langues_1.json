@@ -1,0 +1,226 @@
+{
+ "format": "short",
+ "title": "Et si tu comprenais TOUTES les langues ?",
+ "concept_source": "TOI « Et si tu pouvais comprendre TOUTES les langues ? » (1,35 M en 1 jour, veille du 14/12) : concept repris, scènes et texte à nous",
+ "spec": {
+  "real": true,
+  "exposure": 1.1,
+  "extras_badges": false,
+  "skin": "beige",
+  "grade": {
+   "tintH": [
+    0.035,
+    0.015,
+    -0.03
+   ],
+   "sat": [
+    1.0,
+    1.12,
+    1.04
+   ]
+  },
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "bald",
+    "strings": "#7fd0ff"
+   },
+   "sofia": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "inner": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true,
+    "earrings": true
+   },
+   "chef": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f6a3a",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a",
+    "strings": "#2f6a3a"
+   }
+  }
+ },
+ "voices": {
+  "sofia": "F",
+  "chef": "H",
+  "theo": "G"
+ },
+ "scenes": [
+  {
+   "set": "crepe_real",
+   "cast": {
+    "hero": "a",
+    "sofia": "b",
+    "chef": "counter"
+   },
+   "lines": [
+    {
+     "who": "sofia",
+     "text": "[whispers] El chico de azul… es muy guapo.",
+     "to": "hero",
+     "expr": "smile",
+     "react": "smile",
+     "translate": {
+      "lang": "es",
+      "vo": "El chico de azul… es muy guapo.",
+      "vf": "Le garçon en bleu… il est trop mignon."
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Depuis ce matin, tu comprends TOUTES les langues du monde. Et personne ne le sait.",
+     "on": "hero",
+     "do": "think",
+     "expr": "shy",
+     "keys": [
+      "toutes",
+      "langues"
+     ]
+    },
+    {
+     "who": "hero",
+     "text": "[shy] Gracias… tú también.",
+     "to": "sofia",
+     "expr": "shy",
+     "react": "shock",
+     "translate": {
+      "lang": "es",
+      "vo": "Gracias… tú también.",
+      "vf": "Merci… toi aussi."
+     }
+    },
+    {
+     "who": "sofia",
+     "text": "[shocked] ¿¡Hablas español!?",
+     "to": "hero",
+     "expr": "shock",
+     "react": "laugh",
+     "flush": "red",
+     "translate": {
+      "lang": "es",
+      "vo": "¿¡Hablas español!?",
+      "vf": "Tu parles espagnol ?!"
+     }
+    },
+    {
+     "who": "chef",
+     "text": "[sly] Quella crêpe è caduta per terra. La do al ragazzo.",
+     "to": "sofia",
+     "expr": "sly",
+     "react": "nervous",
+     "translate": {
+      "lang": "it",
+      "vo": "Quella crêpe è caduta per terra. La do al ragazzo.",
+      "vf": "Celle-là est tombée par terre. Je la donne au gamin."
+     }
+    },
+    {
+     "who": "hero",
+     "text": "[calm] Una nuova, per favore. Grazie.",
+     "to": "chef",
+     "expr": "smug",
+     "react": "shock",
+     "translate": {
+      "lang": "it",
+      "vo": "Una nuova, per favore. Grazie.",
+      "vf": "Une neuve, s'il vous plaît. Merci."
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Le chef devient tout blanc.",
+     "on": "chef",
+     "do": "shock",
+     "expr": "shock",
+     "flush": "pale",
+     "flush_who": "chef",
+     "keys": [
+      "blanc"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Sofia éclate de rire.",
+     "on": "sofia",
+     "do": "laugh",
+     "expr": "laugh",
+     "keys": [
+      "rire"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "amphi_real",
+   "cast": {
+    "hero": "a",
+    "theo": "b",
+    "sofia": "d"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mais en amphi, ton meilleur pote Théo téléphone… en russe.",
+     "on": "theo",
+     "do": "phone",
+     "expr": "sly",
+     "keys": [
+      "théo",
+      "russe"
+     ]
+    },
+    {
+     "who": "theo",
+     "text": "[whispers] Он ничего не понимает. В субботу я заберу у него Софию.",
+     "do": "phone",
+     "expr": "sly",
+     "show": "phone",
+     "translate": {
+      "lang": "ru",
+      "vo": "Он ничего не понимает. В субботу я заберу у него Софию.",
+      "vf": "Il ne comprend rien. Samedi, je lui pique Sofia."
+     }
+    },
+    {
+     "who": "narr",
+     "text": "Il ne sait pas que tu as tout compris.",
+     "on": "hero",
+     "do": "shock",
+     "expr": "angry",
+     "keys": [
+      "tout",
+      "compris"
+     ]
+    },
+    {
+     "who": "narr",
+     "text": "Alors… tu lui réponds en russe devant tout le monde, ou tu fais semblant jusqu'à samedi ? Dis-le en commentaire.",
+     "on": "hero",
+     "do": "think",
+     "expr": "sly",
+     "keys": [
+      "russe",
+      "semblant",
+      "commentaire"
+     ]
+    }
+   ]
+  }
+ ]
+}

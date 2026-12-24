@@ -1,0 +1,171 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de MENSONGES chacun t'a dits ? 🎄",
+ "concept_source": "formule NOTE (chiffre au-dessus des têtes) + émotion famille + réveillon (Short du 24/12)",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#c8323a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "mere": "FA",
+  "lea": "F",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "le salon de Noël (mise en scène à la main dans Blender) : sapin, cheminée, table du réveillon, neige à la fenêtre",
+   "cast": {
+    "hero": "table",
+    "mere": "stove",
+    "mamie": "chair",
+    "lea": "door_k"
+   },
+   "lines": [
+    {
+     "who": "mere",
+     "text": "[laughs] Moi, te mentir ? Jamais de la vie !",
+     "to": "hero",
+     "show": "au-dessus de Maman : 4 812, qui passe à 4 813 quand elle parle"
+    },
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de MENSONGES chacun t'a dits ?",
+     "on": "mere"
+    },
+    {
+     "who": "narr",
+     "text": "Mamie : trente-sept.",
+     "on": "mamie"
+    },
+    {
+     "who": "mamie",
+     "text": "[proudly] Ton pull ? Je l'ai tricoté moi-même !",
+     "to": "hero",
+     "show": "l'étiquette du magasin pend encore du pull"
+    },
+    {
+     "who": "narr",
+     "text": "Trente-huit.",
+     "on": "mamie"
+    },
+    {
+     "who": "lea",
+     "text": "[excited] Demain, on part au ski ! T'as bien tes quatre cents euros ?",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Léa, ta copine : zéro.",
+     "on": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "Mais Maman… quatre mille huit cent treize !",
+     "on": "mere"
+    },
+    {
+     "who": "hero",
+     "text": "[shocked] Maman ! Tu me mens depuis que je suis né ?!",
+     "to": "mere"
+    },
+    {
+     "who": "mere",
+     "text": "[nervous] Mais non… Allez, ouvre ton cadeau !",
+     "to": "hero"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] La console ! Mais… elle coûte super cher !",
+     "to": "mere"
+    },
+    {
+     "who": "mere",
+     "text": "[cheerful] Elle était en promo !",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Un de plus. Et là, tu vois sa main. Sa bague a disparu.",
+     "on": "mere"
+    },
+    {
+     "who": "hero",
+     "text": "Maman… elle est où, ta bague ?",
+     "to": "mere"
+    },
+    {
+     "who": "mere",
+     "text": "[sad] Je l'ai… perdue.",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Encore un. Au fond du paquet, il y a un reçu : une bague, vendue quatre cents euros.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Et tous ses autres mensonges te reviennent.",
+     "on": "hero"
+    },
+    {
+     "who": "mere",
+     "text": "[softly] J'ai pas faim, finis mon assiette… Je suis pas fatiguée… Tout va bien, mon cœur.",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "La bijouterie ferme dans dix minutes. Et tu as quatre cents euros.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Tu fais quoi ? A : tu rachètes la bague de Maman. B : tu pars au ski avec Léa.",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et ta mère à toi… c'était quoi, son plus beau mensonge ?",
+     "on": "mere"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}

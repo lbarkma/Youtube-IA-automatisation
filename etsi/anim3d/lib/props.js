@@ -3,8 +3,11 @@
 import { PROPS2, PROP_ALIASES2 } from './props2.js';
 import { PROPS3, PROP_ALIASES3 } from './props3.js';
 import { PROPS4, PROP_ALIASES4 } from './props4.js';
+import { PROPS5, PROP_ALIASES5 } from './props5.js';
 import { PROPS6, PROP_ALIASES6 } from './props6.js';
+import { PROPS7, PROP_ALIASES7 } from './props7.js';
 import { PROPS_FOREST, PROP_ALIASES_FOREST } from './props_forest.js';
+import { juiceBottleMesh } from './props_act.js';
 import { THREE, toon, basic, glow, mesh, box, cyl, sph, cap, canvasTex, textPanel, tr } from './core.js';
 
 const T = (c, o) => toon(c, o);
@@ -38,7 +41,7 @@ export const PROPS = {
   phone_cracked: (g, l) => { PROPS.phone(g, l); const t = canvasTex(64, 128, (c) => { c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(10, 20); c.lineTo(34, 60); c.lineTo(20, 100); c.moveTo(34, 60); c.lineTo(56, 80); c.stroke(); }); mesh(new THREE.PlaneGeometry(0.064, 0.13), basic('#fff', { map: t, transparent: true }), g, [0, 0.075, 0.008]); },
   book: (g, l) => { mesh(box(0.17, 0.035, 0.24, 0.006), T('#c8302a'), g, [0, 0.0175, 0]); mesh(box(0.16, 0.03, 0.23), T('#f4efe2', { ov: false }), g, [0.008, 0.0175, 0]); if (l) textPanel(g, l, 0.14, 0.08, { bg: '#c8302a', fg: '#fff', pos: [0, 0.036, 0], rot: [-Math.PI / 2, 0, 0] }); },
   paper: (g, l) => { mesh(box(0.21, 0.004, 0.297), T('#ffffff'), g, [0, 0.002, 0]); textPanel(g, l || '', 0.19, 0.27, { bg: '#ffffff', fg: '#d8302a', pos: [0, 0.005, 0], rot: [-Math.PI / 2, 0, 0], size: 0.8 }); },
-  envelope: (g, l) => { mesh(box(0.22, 0.01, 0.12), T('#f4e8c8'), g, [0, 0.005, 0]); mesh(new THREE.ConeGeometry(0.11, 0.06, 3), T('#e8d8b0'), g, [0, 0.012, -0.03], [Math.PI / 2, 0, Math.PI]); if (l) textPanel(g, l, 0.16, 0.05, { bg: '#f4e8c8', pos: [0, 0.012, 0.02], rot: [-Math.PI / 2, 0, 0] }); },
+  envelope: (g, l) => { mesh(box(0.22, 0.01, 0.12), T('#f4e8c8'), g, [0, 0.005, 0]); mesh(new THREE.ConeGeometry(0.11, 0.06, 3), T('#e8d8b0'), g, [0, 0.012, -0.03], [Math.PI / 2, 0, Math.PI], [1, 1, 0.06]);   /* 16/12 rabat À PLAT (il se dressait : lettre vue de profil = un trait + un triangle) */ if (l) textPanel(g, l, 0.16, 0.05, { bg: '#f4e8c8', pos: [0, 0.012, 0.02], rot: [-Math.PI / 2, 0, 0] }); },
   laptop: (g, l) => { mesh(box(0.34, 0.02, 0.24, 0.01), T('#b8c0cc'), g, [0, 0.01, 0]); const s = new THREE.Group(); s.position.set(0, 0.02, -0.12); s.rotation.x = -0.3; g.add(s); mesh(box(0.34, 0.23, 0.012, 0.008), T('#b8c0cc'), s, [0, 0.115, 0]); screen(s, 0.31, 0.2, [0, 0.115, 0.007], '#4a7bd8', l); },
   tv: (g, l) => { mesh(box(1.1, 0.65, 0.06, 0.02), T('#1a1a22'), g, [0, 0.45, 0]); screen(g, 1.02, 0.57, [0, 0.45, 0.031], '#ff7a3a', l); mesh(box(0.3, 0.12, 0.2), T('#1a1a22'), g, [0, 0.06, 0]); },
   console: (g) => { mesh(box(0.3, 0.06, 0.22, 0.02), T('#f4f4f4'), g, [0, 0.03, 0]); mesh(box(0.2, 0.01, 0.15), T('#1a1a22', { ov: false }), g, [0, 0.061, 0]); },
@@ -126,6 +129,7 @@ export const PROPS = {
   ghost: (g) => { mesh(cap(0.25, 0.4, 8, 14), basic('#f4f4ff', { transparent: true, opacity: 0.85 }), g, [0, 0.6, 0]); for (const s of [-1, 1]) mesh(sph(0.04), basic('#1a1a22'), g, [s * 0.08, 0.75, 0.24]); },
   skull: (g) => { mesh(sph(0.12), T('#f4f0e0'), g, [0, 0.12, 0]); for (const s of [-1, 1]) mesh(sph(0.03), basic('#1a1a22'), g, [s * 0.045, 0.13, 0.1]); },
   brain: (g) => { mesh(sph(0.15), T('#f4a0b8'), g, [0, 0.15, 0], [0, 0, 0], [1.2, 0.85, 1]); },
+  juice_bottle: (g) => { const b = juiceBottleMesh({ flat: true }); b.scale.setScalar(1.5); b.position.y = -0.1; b.rotation.y = 0.5; g.add(b); },   // 14/12 bouteille de jus du gag de l'avion
   bottle: (g) => { mesh(cyl(0.035, 0.035, 0.2, 14), T('#8fd0ff'), g, [0, 0.1, 0]); mesh(cyl(0.015, 0.015, 0.05), T('#3a7ad8'), g, [0, 0.22, 0]); },
   sandwich: (g) => { mesh(box(0.12, 0.012, 0.12), T('#f0d8a0'), g, [0, 0.006, 0]); mesh(box(0.125, 0.012, 0.125), T('#5ac85a', { ov: false }), g, [0, 0.018, 0]); mesh(box(0.12, 0.012, 0.12), T('#f0d8a0'), g, [0, 0.03, 0]); },
   cards: (g) => { for (let i = 0; i < 4; i++) mesh(box(0.06, 0.003, 0.09), T(i % 2 ? '#ffffff' : '#f4e8c8'), g, [i * 0.004, 0.002 + i * 0.003, 0], [0, i * 0.2, 0]); },
@@ -174,7 +178,9 @@ export const PROP_ALIASES = { telephone: 'phone', livre: 'book', copie: 'paper',
 Object.assign(PROPS, PROPS2); Object.assign(PROP_ALIASES, PROP_ALIASES2);   // série « Le monstre » (01/12)
 Object.assign(PROPS, PROPS3); Object.assign(PROP_ALIASES, PROP_ALIASES3);   // série « TA crush » (01/12)
 Object.assign(PROPS, PROPS4); Object.assign(PROP_ALIASES, PROP_ALIASES4);   // « Le monstre » partie 2 (01/12)
+Object.assign(PROPS, PROPS5); Object.assign(PROP_ALIASES, PROP_ALIASES5);   // « Tu te réveilles dans le corps de… » ép. 1 (02/12)
 Object.assign(PROPS, PROPS6); Object.assign(PROP_ALIASES, PROP_ALIASES6);   // série « Le patron tyran » (02/12)
+Object.assign(PROPS, PROPS7); Object.assign(PROP_ALIASES, PROP_ALIASES7);   // longue « copier un talent » (14/12)
 Object.assign(PROPS, PROPS_FOREST); Object.assign(PROP_ALIASES, PROP_ALIASES_FOREST);   // forêt (03/12)
 
 /** Construit l'objet (repli : paquet-cadeau avec étiquette si le nom est inconnu). */

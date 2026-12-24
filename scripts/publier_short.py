@@ -29,7 +29,7 @@ def summary(text: str) -> None:
             fh.write(text + "\n")
 
 
-def main(folder: Path) -> None:
+def main(folder: Path, publish_at: str = "") -> None:
     m = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
     yt = _client()
     chans = [c["id"] for c in yt.channels().list(part="id", mine=True).execute().get("items", [])]
@@ -41,7 +41,7 @@ def main(folder: Path) -> None:
            if dub.get("short_title") else None)
     tags = m.get("tags") or []
     vid = upload_video(cfg, folder / "short.mp4", m["short_title"], m["short_description"], tags, "public",
-                       short=True, localizations=loc)
+                       short=True, localizations=loc, publish_at=publish_at or None)
     from googleapiclient.http import MediaFileUpload
 
     for lang, name in (("en", "Anglais"), ("fr", "Français")):
@@ -53,9 +53,10 @@ def main(folder: Path) -> None:
             except Exception as exc:  # les sous-titres sont un plus : la vidéo reste en ligne
                 summary(f"Sous-titres {lang} refusés : {exc}")
     st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
-    summary(f"Short Ifstorm en ligne : https://youtube.com/shorts/{vid} (statut : {st.get('privacyStatus')})")
+    when = f", mise en ligne programmée : {st['publishAt']}" if st.get("publishAt") else ""
+    summary(f"Short Ifstorm en ligne : https://youtube.com/shorts/{vid} (statut : {st.get('privacyStatus')}{when})")
     (folder / "video_id.txt").write_text(vid + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else os.environ.get("PUBLISH_AT", ""))

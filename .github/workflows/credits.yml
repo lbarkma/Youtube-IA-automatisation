@@ -1,0 +1,16 @@
+name: Crédits ElevenLabs
+on:
+  push:
+    paths: [".github/credits.json"]
+  workflow_dispatch:
+jobs:
+  credits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python -m etsi.credits --minutes $(python -c "import json;print(json.load(open('.github/credits.json')).get('minutes',9))") || true

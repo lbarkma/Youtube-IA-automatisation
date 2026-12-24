@@ -1,0 +1,107 @@
+# Bibliothèque Blender Ifstorm (Shorts et longues)
+
+Tout ce qui est réutilisable d'une vidéo à l'autre, dans `scripts/blender/`. Avant de construire un décor ou un geste, regarde ici.
+À chaque Short, on ajoute ce qui est nouveau. Quand la liste sera assez longue, le moteur automatique piochera dedans (Bryan, 22/12/2026).
+
+## Décors
+
+| Décor | Module | Places des persos |
+| --- | --- | --- |
+| Maison de campagne, jardin, moulin | `decor_maison_campagne.py` | exemple `exemples/jardin_une_nuit` |
+| Hall de gare | `decor_hall_gare.py` | exemple `exemples/fois_1` |
+| Rue et cuisine « gravité à minuit » | `decor_rue_minuit.py` | exemple `exemples/gravite_minute1` |
+| Salon de Noël (cheminée, sapin, table) et vitrine de bijoutier | `decor_salon_noel.py` : `salon`, `vitrine` | `salon(...)['places']` |
+| Amphi (titre du tableau au choix) | `decor_fac.py` : `amphi` | `prof`, `rangs[k][i]` (assis) |
+| Cuisine de coloc, frigo ouvert | `decor_fac.py` : `coloc` | `frigo`, `gauche` |
+| Cantine (menu au choix) | `decor_fac.py` : `cantine` | `g`, `d`, `gg`, `dd`, `fond` (assis) |
+| Campus sous la neige, le soir | `decor_fac.py` : `campus` | `g`, `d` |
+| Marché de Noël, le soir | `decor_marche_noel.py` : `marche`, `chalet` | `g`, `d` |
+| Piscine vue en coupe (dessus et sous l'eau) | `decor_piscine.py` : `piscine`, `bulles`, `lumiere` | `fond`, `fond_g`, `fond_d` (assis sur un transat), `bord_g`, `bord`, `bord_d` |
+| Boulangerie (comptoir, pains, ardoise) | `decor_boulangerie.py` : `boulangerie`, `baguette`, `croissant` | `comptoir`, `g`, `d`, `dd`, `porte` |
+| Gymnase (panier, gradins, tableau de score) | `decor_gymnase.py` : `gymnase`, `ballon` | `g`, `d`, `dd`, `panier`, `gradin` |
+| Salle des fêtes (`anniversaire`, `bal` ou `nouvel_an`, titre au choix) | `decor_fete.py` : `salle`, `confettis`, `ballon`, `gateau`, `compte` (compte à rebours) | `g`, `c`, `d`, `dd`, `fond_g`, `fond_d`, `table`, `chaise` |
+| Chambre d'étudiant, avec ou sans cabane de draps | `decor_chambre.py` : `chambre`, `cabane` (seule, dans n'importe quel décor), `drap` | `cabane`, `g`, `c`, `d`, `porte`, `lit` |
+| Appartement de famille en hiver (cuisine, table, buffet, porte d'entrée), fait pour le 16:9 | `decor_appart.py` : `appart(sc, fete='19 ANS')` ou `fete=None`, `lumiere` | `devant_g`, `devant_d`, `table[0..3]`, `cuisine`, `frigo`, `porte`, `bocal` |
+| Ville des robots (rue en fête, 7 façades, horloge, bornes de recharge, banderole « BON RETOUR LES HUMAINS »), 16:9 | `decor_ville_robots.py` : `ville(sc, fps, duree, heures=[(t, '8:11')])`, `portique(sc, fps, [(t, 'attente' ou 'vert' ou 'rouge')])`, `bulle(pos)`, `foule(...)` + `file_attente()`, `frigo_mot(pos)`, `fusee(...)`, `lumiere` | exemple `exemples/dernier_humain/min1` |
+| Appartement de la famille robot (celui de `decor_appart`, vue sur la ville, liste « Avant de sortir ») | `decor_ville_robots.appart_robots(sc, vue=image, heure='7:00')` | même exemple, décor B |
+
+Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `python decor_marche_noel.py sortie 50`.
+
+## Persos, objets, étiquettes
+
+- `cartes_toi.js` : gestes (`POSES`, `GESTES`), jambes (`JAMBES`), objets tenus (`SPR` : téléphone, billet, cadeau, yaourt, loto, piment, verre, coupe, ballon de basket, baguette…).
+  Une pose sur mesure s'écrit `[[4 nombres], [4 nombres]]` (bras gauche, bras droit de l'image).
+  Le texte d'un objet tenu (facture, tickets, console) se lit toujours à l'endroit, même quand le perso regarde à gauche. Un geste mal écrit arrête le dessin avec la liste des gestes possibles.
+- `chiffres_toi.py` : chiffre au-dessus de la tête (« 3 fois », « 37 mensonges », « 128 battements ») ou étiquette « SECRET » (`fois='secret'` ; `Chiffres(bandeau='RÉSOLUTION')` pour un autre mot).
+  Le chiffre disparaît avec son perso, et quand la tête sort du cadre.
+- `effets_toi.py` : traits de vitesse (`trainee`, avec `plat=True` si la caméra regarde dans l'axe de la course), nuage de poussière (`poussiere`), fumée (`fumee`).
+  Déplacer un perso d'un coup : voir `aller()` dans `exemples/vitesse_1/3_scene.py`.
+- `effets_toi.eau` : une carafe d'eau lancée (jet liquide, éclaboussure, ruissellement). Avec les objets `carafe` puis `carafe_verse`.
+- Manche en feu : alterner les objets tenus `feu1`, `feu2`, `feu3` toutes les 3 images. Autres objets du 23/12 : `assiettes`, `robe` (tachée), `poubelle`.
+- Pourcentages : `Chiffres.poser(nom, [(0, '40 %')], fois=False)`, et `roule(…, suffixe=' %')` pour le faire défiler. Le chiffre reste toujours entier à l'image.
+- `animaux_toi.js` : animaux animés. Un chien pour l'instant (assis ou dressé ; content, juge, triste, joie, lèche ; queue qui bat ; couleurs au choix). Dans la scène : `s.animaux(json, {nom: position})`.
+- `inserts_toi.js` : gros plans dessinés (bague, reçu, étiquette de prix…).
+
+### Robots et déguisement (longue « dernier humain », 23/12)
+
+- `exemples/dernier_humain/roles.py` : `robot(nom, metal, graine, forme=, dessus=, coiffe=, torse=, klaxon=, moustache=)`, `passant(i)` (figurants tous
+  différents), `hero(deguise=True)` (passoire + peinture grise + carton), et les rôles Maman, Puce, Turbine, Klaxon, Boulon, inspecteur.
+- Cartes : `dort` (plages où le perso dort debout), `coule` (plages où la peinture coule), `passoire`, `peinture`, `carton`.
+- Sprites tenus : laisse, detecteur, detecteur_x (« PANNE »), pinceau, passoire. Sons : gargouille, pouet, alarme, bip, allume, fusee.
+- `voix_robot.py` : effet robot léger sur des voix déjà faites (0 crédit), une dose par personnage.
+- `decor_ville_robots.py` : `ville(en_face=True)` construit les deux côtés de la place (sinon les contre-champs montrent le vide), `_fanions` (guirlandes),
+  `tache_soleil(pos, vise, …)` (soleil à quatre carreaux qui entre par une fenêtre hors champ ; placer la lampe SOUS le plafond).
+- `exemples/dernier_humain/min1/3_scene.py` : `fixe(plan, position, vise)` = caméra posée ; `epaule(plan, dos, sujet, cote)` = par-dessus l'épaule, l'amorce
+  au bord du cadre, sans cacher celui qui parle.
+- Remonter une histoire sans racheter de voix : dans le JSON du script, `"src": n` reprend la réplique n déjà enregistrée et `"mots": [[i, j], …]` n'en garde
+  que ces mots (`voix_main.extraits`, coupe à l'endroit le plus calme). Vérifier les coupes sur un spectrogramme.
+
+## Fabriquer un Short à la main
+
+1. Script dans `data/shorts-blender/`, voix par `.github/rendu3d.json` (`audio_only`). Voix déjà payées : `voix_main.py` mélange une ancienne bande et des phrases neuves.
+2. `temps.py` (avec `temps_main.py`) : découpage en plans calé sur les mots.
+3. `2_persos.py` : gestes, expressions, objets. `3_scene.py` (avec `scene_main.py`) : décor, caméras, regards, chiffres.
+4. Images d'essai : `PLAN=a1,b2:.9 PCT=40 python 3_scene.py A sortie`. Regarder TOUS les plans, puis `verifier_plans.py`.
+5. `4_montage.py`, puis rendu GitHub par `.github/blender_scene.json`. `5_final.py` (avec `final_short.py`) : musique, bruitages, sous-titres, choix A/B, −14 LUFS.
+   Avant : `HAUT=hauteurs.json python 3_scene.py A x` mesure où poser les sous-titres de chaque plan pour qu'ils ne couvrent jamais un visage
+   (quelques secondes, rien n'est rendu) ; `5_final.py` lit ce fichier.
+6. Relire la vidéo entière avec le son, et les 3 premières secondes sans le son.
+
+Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se déplacent, 3 décors), `exemples/sous_eau_1`, `exemples/ressent_1` (le plus court).
+
+## Fabriquer une longue (16:9)
+
+- Un dossier par scène du script (« chapitre ») : `exemples/deteste/c01_…`, `c02_…`. Les persos communs sont dans un seul fichier (`exemples/deteste/roles.py`), donc la tenue ne change jamais d'un chapitre à l'autre.
+- `Scene(…, format=(1920, 1080))`, `assembler_script(…, scenes=[k])` pour la voix d'un seul chapitre, `"pause": 0.3` sur une réplique du script pour un silence après elle.
+- `s.placer(nom, [(t, position), …])` change un perso de place pile à la coupe.
+- Aucun plan sous 0,5 s : vérifier avec `python temps.py`.
+
+## Allonger un Short pour TikTok (plus de 60 s, règle de Bryan du 23/12)
+
+1. Images sans sous-titres : `.github/images_sans_texte.json` (images d'un rendu de moins de 3 jours), ou la vidéo déjà dans la release `rendus-3d`.
+2. Écrire une vraie scène en plus (12 à 15 s : un retournement, puis un vote de 3 s), pas du remplissage. Voix seules par `.github/rendu3d.json` (`audio_only`).
+3. Scène du couloir du lycée (`toi_lib.py`, `visages.py`) : copier `short_chances_suite.py`, rendre par `.github/blender_couloir.json`.
+4. Montage : garder le Short jusqu'à la dernière phrase avant son vote, puis la scène en plus. Refaire musique, bruitages, sous-titres et boutons avec `final_short.py`.
+   Boutons A et B en haut (y 200 et 335), affichés ensemble dès « Tu réponds quoi ? », rien d'important sous y 1550, moins de 25 Mo.
+5. La vidéo s'arrête juste après la réponse B : sur « combien de FOIS », les gens partent dès que le vote commence.
+
+## Pièges
+
+- Deux cartes à moins de 8 cm l'une de l'autre en profondeur se traversent. Devant un meuble (frigo, mur), baisser `cartes_toi.INCLINE_MAX`.
+- Un bras trop bas est caché par la table : monter les mains au-dessus du plateau.
+- Le chiffre doit être déjà en place à la 1re image : `final_short.py` s'en occupe.
+- Pousser `.github/blender_scene.json` ou `.github/rendu3d.json` lance un rendu. Plusieurs rendus d'une même branche peuvent tourner ensemble (20 machines au total).
+- Un perso ne regarde jamais une cible presque dans l'axe de la caméra (il se retournerait sans arrêt) ni quelqu'un placé plus loin que lui
+  (on ne verrait que l'arrière de sa tête) : viser un point sur le côté, devant lui.
+- Sous l'eau, la caméra reste devant la vitre (y < 0) et les chiffres passent devant avec `Chiffres(avance=.62)`.
+- La fumée ou un objet posé devant un perso ne doit pas passer devant sa bouche : le décaler de 40 cm sur le côté.
+- Objet tenu en gros plan : geste `gobelet` (devant le ventre). Avec `tend`, l'objet sort du cadre en 9:16.
+- Un perso qui court : une ligne droite par plan et la caméra qui le suit (`suit()` dans `exemples/resolutions_1/3_scene.py`), les coupes cachent les virages.
+- Script sans voix (crédits à attendre) : `voix_main.assembler_script(script, sortie, ICI)` donne un minutage estimé, assez juste pour poser tous les plans.
+- Premier changement de plan avant 1 s.
+- Foule de cartes transparentes : `transparent_max_bounces` à 48, sinon des trous noirs là où beaucoup de cartes se recouvrent.
+- Lampe de couleur près d'un perso (portique rouge) : rester faible, sinon le visage et ses traits disparaissent.
+- Une coiffe portée par un personnage important (le melon de l'inspecteur) ne se donne jamais à un figurant.
+- Un index levé seul face caméra se lit comme un geste grossier : prendre `pouce`, `salut` ou `hanche`.
+- Geste d'un seul bras dans une paire `['repos', …]` : prendre un nom à un bras (`salut`, pas `coucou`).
+- Relecture de « dernier humain » (24/12) : `mains_bouche` et `joues` couvrent les yeux des têtes de robot (écran bas) → `supplie`, `frotte` ou `hausse` ; tasse au visage : garder `gobelet`, pas `boit` ; fumée d'un plat entre la caméra et un visage : couper la plage de ce plan ; « IV » se touchent dans la police des panneaux → `_texte()` de `decor_ville_robots` écarte les lettres ; objet `liste` (cases cochées, sans texte) pour un contrôleur, `carnet` porte un prix « 15 € » ; `coule` ne passe plus sur les yeux (joue opposée au regard).

@@ -1,0 +1,166 @@
+{
+ "duree": 78.17,
+ "lignes": [
+  {
+   "scene": 0,
+   "qui": "narr",
+   "texte": "Dans cette ville, la gravité s'inverse chaque nuit à minuit.",
+   "t0": 0.4,
+   "t1": 3.64
+  },
+  {
+   "scene": 0,
+   "qui": "narr",
+   "texte": "23 h 59 et 50 secondes. Ta petite sœur n'est pas attachée.",
+   "t0": 3.99,
+   "t1": 7.81
+  },
+  {
+   "scene": 0,
+   "qui": "lila",
+   "texte": "Mon ballon !",
+   "t0": 8.16,
+   "t1": 9.06
+  },
+  {
+   "scene": 0,
+   "qui": "narr",
+   "texte": "Toute la rue est accrochée aux poignées des murs. Sauf vous deux.",
+   "t0": 9.36,
+   "t1": 12.89
+  },
+  {
+   "scene": 0,
+   "qui": "garnier",
+   "texte": "Les petits ! Les poignées !",
+   "t0": 13.24,
+   "t1": 14.41
+  },
+  {
+   "scene": 0,
+   "qui": "narr",
+   "texte": "Trois. Deux. Un.",
+   "t0": 14.71,
+   "t1": 17.11
+  },
+  {
+   "scene": 0,
+   "qui": "narr",
+   "texte": "L'arrosoir de Madame Garnier se vide vers le haut. Dans sa figure.",
+   "t0": 17.46,
+   "t1": 21.29
+  },
+  {
+   "scene": 0,
+   "qui": "narr",
+   "texte": "Lila décolle. Tu attrapes sa cheville d'une main, la poignée 47 de l'autre.",
+   "t0": 21.64,
+   "t1": 26.05
+  },
+  {
+   "scene": 0,
+   "qui": "lila",
+   "texte": "Encore ! Encore !",
+   "t0": 26.4,
+   "t1": 27.3
+  },
+  {
+   "scene": 0,
+   "qui": "narr",
+   "texte": "Sa glace file vers le Filet, quarante mètres au-dessus des toits.",
+   "t0": 27.6,
+   "t1": 31.13
+  },
+  {
+   "scene": 0,
+   "qui": "lila",
+   "texte": "Ma glace !",
+   "t0": 31.48,
+   "t1": 32.38
+  },
+  {
+   "scene": 1,
+   "qui": "narr",
+   "texte": "Cette nuit-là, Madame Garnier vous tire chez elle par la fenêtre. Vous dormez sur son plafond, entre ses géraniums.",
+   "t0": 32.98,
+   "t1": 38.86
+  },
+  {
+   "scene": 1,
+   "qui": "narr",
+   "texte": "À six heures pile, la gravité revient. Et il pleut.",
+   "t0": 39.21,
+   "t1": 42.15
+  },
+  {
+   "scene": 1,
+   "qui": "narr",
+   "texte": "Des chaussettes. Des ballons. Deux chats. Un trampoline.",
+   "t0": 42.5,
+   "t1": 44.86
+  },
+  {
+   "scene": 1,
+   "qui": "narr",
+   "texte": "Et la glace de Lila, qui atterrit pile sur la casquette du policier Gérard.",
+   "t0": 45.21,
+   "t1": 49.32
+  },
+  {
+   "scene": 1,
+   "qui": "gerard",
+   "texte": "Objet non attaché. Quinze euros.",
+   "t0": 49.67,
+   "t1": 51.14
+  },
+  {
+   "scene": 1,
+   "qui": "lila",
+   "texte": "Elle était attachée à MOI !",
+   "t0": 51.44,
+   "t1": 52.91
+  },
+  {
+   "scene": 2,
+   "qui": "narr",
+   "texte": "Six heures cinq. Ton père rentre du travail, son harnais rouge sur l'épaule.",
+   "t0": 53.51,
+   "t1": 57.63
+  },
+  {
+   "scene": 2,
+   "qui": "narr",
+   "texte": "Papa est Gardien du Filet. Le seul métier qui a le droit de sortir après minuit.",
+   "t0": 57.98,
+   "t1": 62.69
+  },
+  {
+   "scene": 2,
+   "qui": "lila",
+   "texte": "Papa, samedi j'ai huit ans. Tu m'emmènes sur le Filet ?",
+   "t0": 63.04,
+   "t1": 66.57
+  },
+  {
+   "scene": 2,
+   "qui": "papa",
+   "texte": "Samedi, à minuit. Promis.",
+   "t0": 66.87,
+   "t1": 68.04
+  },
+  {
+   "scene": 2,
+   "qui": "narr",
+   "texte": "Il tape deux petits coups sur la table. Chez vous, ça veut dire : je suis là.",
+   "t0": 68.34,
+   "t1": 73.05
+  },
+  {
+   "scene": 2,
+   "qui": "narr",
+   "texte": "Mais à la radio, on annonce la tempête du siècle. Samedi. À minuit pile.",
+   "t0": 73.4,
+   "t1": 77.52
+  }
+ ]
+}

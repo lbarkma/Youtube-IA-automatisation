@@ -1,0 +1,40 @@
+name: Images d'un rendu → vidéo sans sous-titres
+
+# Les images d'un rendu Blender restent 3 jours dans les artefacts du run. Ce workflow les remonte en vidéo muette 1080x1920,
+# sans sous-titres ni boutons de vote, pour refaire un montage (TikTok, autre langue) sans relancer le rendu.
+# Lancé en poussant .github/images_sans_texte.json : {"run": 50839083390, "name": "short_chances", "fps": 30}
+# → NAME.mp4 dans la release rendus-3d
+on:
+  push:
+    branches-ignore: [main]
+    paths: [".github/images_sans_texte.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  monter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Images → vidéo → release
+        run: |
+          read RUN NAME FPS < <(python3 -c "import json; c = json.load(open('.github/images_sans_texte.json')); print(int(c['run']), c['name'], int(c.get('fps', 30)))")
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+          gh run download "$RUN" -p 'frames-*' -D brut
+          python3 - <<'PY'
+          import glob, os, re
+          im = sorted(glob.glob('brut/**/*.jpg', recursive=True), key=lambda p: int(re.sub(r'\D', '', os.path.basename(p))))
+          nums = [int(re.sub(r'\D', '', os.path.basename(p))) for p in im]
+          assert nums and nums == list(range(nums[0], nums[0] + len(nums))), 'images manquantes ou en double'
+          os.makedirs('suite'); [os.rename(p, f'suite/{i:05d}.jpg') for i, p in enumerate(im)]
+          print(len(im), 'images')
+          PY
+          ffmpeg -y -loglevel error -framerate "$FPS" -i suite/%05d.jpg -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset medium -crf 14 -pix_fmt yuv420p -map_metadata -1 -movflags +faststart "$NAME.mp4"
+          ls -l "$NAME.mp4"
+          gh release upload rendus-3d "$NAME.mp4" --clobber

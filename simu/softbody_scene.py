@@ -35,8 +35,8 @@ PALETTES = [
 
 STIFF = {0: 300, 25: 75, 50: 52, 75: 20, 100: 3}
 
-OBJECTS = ["sphere", "cylinder", "capsule"]
-STAGES = ["ring", "plate", "funnel", "pipe"]
+OBJECTS = ["sphere", "capsule"]  # 03/12 : le cylindre mou s'écrasait en crêpe sur les trous
+STAGES = ["ring", "plate"]  # 03/12 : entonnoirs et tubes retenaient les objets mous au hasard, retirés
 
 
 # ---------------------------------------------------------------- matériaux
@@ -282,7 +282,7 @@ def soft_object(kind, z, size, mat, soft, frames):
     s.bending_stiffness = 0.2 + T / 6
     s.tension_damping = s.compression_damping = 4
     s.use_pressure = True
-    s.uniform_pressure_force = 0.4 + T / 15
+    s.uniform_pressure_force = 2.0 + T / 15  # les plus mous gardent du volume, sinon crêpe posée sur les trous
     s.pressure_factor = 1.0
     s.use_internal_springs = False
     cs = c.collision_settings
@@ -344,7 +344,7 @@ def label_text(txt, z, color=(1, 1, 1)):
 
 # ---------------------------------------------------------------- scène complète
 
-HOLES = [0.85, 0.62, 0.45, 0.30]  # du plus large au plus étroit : chaque niveau de mollesse va plus loin
+HOLES = [0.95, 0.80, 0.65, 0.50]  # du plus large au plus étroit
 
 
 def plan(seed: int) -> dict:
