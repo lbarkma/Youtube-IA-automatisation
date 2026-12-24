@@ -151,6 +151,27 @@ FRUIT = {
     "intro": ["strawberry", "banana", "watermelon", "pineapple"],
 }
 
+VEGETABLES = {  # 24/12 : « Vegetables » marche chez 3 chaînes de quiz en décembre (346 k, 36 k, 24 k vues)
+    "name": "Vegetables", "icon": "🥕", "color": (0.3, 0.7, 0.25),
+    "pool": ["eggplant", "hot_pepper", "cucumber", "tomato", "garlic", "onion", "bell_pepper", "leafy_green", "beans",
+             "ginger_root", "pea_pod", "olive", "chestnut", "roasted_sweet_potato", "peanuts", "broccoli", "carrot",
+             "mushroom", "green_salad", "potato", "ear_of_corn"],
+    "pairs": {
+        "EASY": [("eggplant", "hot_pepper"), ("tomato", "onion"), ("broccoli", "mushroom"), ("cucumber", "carrot"),
+                 ("garlic", "chestnut"), ("pea_pod", "ear_of_corn"), ("bell_pepper", "tomato"), ("leafy_green", "green_salad")],
+        "MEDIUM": [("onion", "garlic"), ("potato", "peanuts"), ("leafy_green", "broccoli"), ("cucumber", "pea_pod"),
+                   ("carrot", "roasted_sweet_potato"), ("olive", "bell_pepper"), ("ginger_root", "peanuts")],
+        "HARD": [("onion", "garlic"), ("cucumber", "pea_pod"), ("leafy_green", "broccoli")],
+    },
+    "prizes": ["tomato", "carrot", "eggplant", "broccoli", "hot_pepper", "mushroom"],
+    "zoom": ["eggplant", "hot_pepper", "cucumber", "tomato", "garlic", "onion", "broccoli", "ginger_root", "pea_pod",
+             "beans", "mushroom", "olive", "peanuts"],
+    "count": [("tomato", "hot_pepper"), ("onion", "garlic"), ("cucumber", "pea_pod"), ("broccoli", "leafy_green"),
+              ("carrot", "roasted_sweet_potato")],
+    "thumb": ("CARROT", "carrot", "broccoli"),  # pas la tomate : trop proche des pommes rouges de Fruit
+    "intro": ["carrot", "tomato", "broccoli", "eggplant"],
+}
+
 SPORTS = {
     "name": "Sports", "icon": "⚽", "color": (0.15, 0.6, 0.3),
     "pool": ["soccer_ball", "basketball", "volleyball", "baseball", "softball", "american_football", "rugby_football",
@@ -364,8 +385,8 @@ SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
             OCEAN, FRUIT, CHIFFRES, CHRISTMAS2]
 # Après le 25/12 : ni Noël ni Winter. 12 thèmes qui tournent : un thème ne revient que 12 jours plus tard, avec des
 # grilles jamais montrées (longue.build) et le contrôle anti-doublon (intrus/doublons.py) avant chaque publication.
-# 23/12 : une longue sur deux est en chiffres et lettres (graines paires), donc un thème d'emojis revient tous les 24 jours.
-AFTER = [SPACE, FARM, SPORTS, VEHICLES, FACES, GARDEN, OBJECTS, FOOD, ANIMALS, SWEETS, OCEAN, FRUIT]
+# 23/12 : une longue sur deux est en chiffres et lettres (graines paires), donc un thème d'emojis revient tous les 26 jours.
+AFTER = [VEGETABLES, SPACE, FARM, SPORTS, VEHICLES, FACES, GARDEN, OBJECTS, FOOD, ANIMALS, SWEETS, OCEAN, FRUIT]
 
 
 def _theme(seed: int) -> dict:

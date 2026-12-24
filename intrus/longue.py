@@ -103,14 +103,17 @@ NAMES = {"mx_claus": "SANTA", "hot_beverage": "HOT COCOA", "christmas_tree": "CH
          "cat_face": "CAT", "dog_face": "DOG", "rabbit_face": "RABBIT", "mouse_face": "MOUSE", "tiger_face": "TIGER",
          "cow_face": "COW", "pig_face": "PIG", "monkey_face": "MONKEY", "horse_face": "HORSE", "ewe": "SHEEP",
          "star-struck": "STAR EYES", "grinning_face": "SMILEY", "american_football": "FOOTBALL",
-         "rugby_football": "RUGBY BALL", "chocolate_bar": "CHOCOLATE", "soft_ice_cream": "ICE CREAM"}
+         "rugby_football": "RUGBY BALL", "chocolate_bar": "CHOCOLATE", "soft_ice_cream": "ICE CREAM",
+         "leafy_green": "LETTUCE", "ginger_root": "GINGER", "roasted_sweet_potato": "SWEET POTATO"}
 
 
 def plural(w: str) -> str:
     if len(w) == 1:
         return w + "s"
-    if w == "SHEEP":
+    if w in ("SHEEP", "BEANS", "PEANUTS"):
         return w
+    if w.endswith("ATO"):  # tomatoes, potatoes
+        return w + "ES"
     return w + "ES" if w.endswith(("S", "SH", "CH", "X")) else w[:-1] + "IES" if w.endswith("Y") and w[-2] not in "AEIOU" else w + "S"
 
 
