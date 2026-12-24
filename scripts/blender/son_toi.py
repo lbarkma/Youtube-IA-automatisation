@@ -208,6 +208,17 @@ def bruit(nom, duree=None):
             t = _t(0.6); s = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * (6 + i * 3)) for i, f in enumerate([2350, 3920, 5480, 6910]))
             i0 = int(t0 * SR); out[i0:i0 + len(t)] += a * s * np.minimum(1, t / 0.001)
         return out / (np.abs(out).max() + 1e-9)
+    if nom == 'tonalite':   # « ça sonne » dans l'oreille : la note continue du téléphone français (440 Hz)
+        t = _t(duree or 1.2); return (np.sin(2 * np.pi * 440 * t) + .12 * np.sin(2 * np.pi * 880 * t)) * np.clip(np.minimum(t / .02, (t[-1] - t) / .03), 0, 1) * .7
+    if nom == 'sonnerie':   # sonnerie d'appel générique : quatre notes claires qui se répètent
+        n = int((duree or 1.2) * SR); b = np.zeros(n + 2 * SR)
+        for k in range(int(n / SR / .62) + 1):
+            for j, m in enumerate((76, 81, 83, 88)):
+                x = np.asarray(note_marimba(m, .8, .5), float); x = x.mean(1) if x.ndim > 1 else x; i0 = int((k * .62 + j * .11) * SR)
+                if i0 < n: b[i0:i0 + len(x)] += x[:len(b) - i0]
+        b = b[:n]; f = min(n // 4, int(.08 * SR)); b[-f:] *= np.linspace(1, 0, f); return b / (np.abs(b).max() + 1e-9)
+    if nom == 'vibreur':   # téléphone qui vibre sur la table : bourdonnement grave haché
+        t = _t(duree or .5); return np.sign(np.sin(2 * np.pi * 155 * t)) * .25 * (.6 + .4 * np.sin(2 * np.pi * 27 * t)) + .5 * np.sin(2 * np.pi * 155 * t)
     if nom == 'bip_rec':   # début d'enregistrement du téléphone : deux bips doux
         t = _t(0.32); env = np.zeros_like(t)
         for a, b in ((0.0, 0.1), (0.16, 0.26)):   # deux bips avec attaque et relâche douces (pas de clic)

@@ -1,0 +1,919 @@
+{
+ "duration": 48.769999999999996,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais depuis combien de JOURS chacun attend ton appel ?",
+   "start": 0.0,
+   "end": 2.84,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.129
+    },
+    {
+     "word": "si",
+     "start": 0.129,
+     "end": 0.258
+    },
+    {
+     "word": "tu",
+     "start": 0.258,
+     "end": 0.387
+    },
+    {
+     "word": "voyais",
+     "start": 0.387,
+     "end": 0.686
+    },
+    {
+     "word": "depuis",
+     "start": 0.686,
+     "end": 0.985
+    },
+    {
+     "word": "combien",
+     "start": 0.985,
+     "end": 1.334
+    },
+    {
+     "word": "de",
+     "start": 1.334,
+     "end": 1.44
+    },
+    {
+     "word": "JOURS",
+     "start": 1.44,
+     "end": 1.705
+    },
+    {
+     "word": "chacun",
+     "start": 1.705,
+     "end": 2.022
+    },
+    {
+     "word": "attend",
+     "start": 2.022,
+     "end": 2.329
+    },
+    {
+     "word": "ton",
+     "start": 2.329,
+     "end": 2.482
+    },
+    {
+     "word": "appel ?",
+     "start": 2.482,
+     "end": 2.84
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Théo, ton meilleur ami : zéro.",
+   "start": 2.93,
+   "end": 4.52,
+   "words": [
+    {
+     "word": "Théo,",
+     "start": 2.93,
+     "end": 3.368
+    },
+    {
+     "word": "ton",
+     "start": 3.368,
+     "end": 3.51
+    },
+    {
+     "word": "meilleur",
+     "start": 3.51,
+     "end": 3.89
+    },
+    {
+     "word": "ami :",
+     "start": 3.89,
+     "end": 4.128
+    },
+    {
+     "word": "zéro.",
+     "start": 4.128,
+     "end": 4.52
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "J'ai trouvé un pigeon qui me ressemble !",
+   "start": 4.61,
+   "end": 6.22,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 4.61,
+     "end": 4.806
+    },
+    {
+     "word": "trouvé",
+     "start": 4.806,
+     "end": 5.101
+    },
+    {
+     "word": "un",
+     "start": 5.101,
+     "end": 5.199
+    },
+    {
+     "word": "pigeon",
+     "start": 5.199,
+     "end": 5.499
+    },
+    {
+     "word": "qui",
+     "start": 5.499,
+     "end": 5.649
+    },
+    {
+     "word": "me",
+     "start": 5.649,
+     "end": 5.749
+    },
+    {
+     "word": "ressemble !",
+     "start": 5.749,
+     "end": 6.22
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Léa, ta crush : trois jours. Tu l'appelles tout de suite.",
+   "start": 6.31,
+   "end": 8.84,
+   "words": [
+    {
+     "word": "Léa,",
+     "start": 6.31,
+     "end": 6.519
+    },
+    {
+     "word": "ta",
+     "start": 6.519,
+     "end": 6.621
+    },
+    {
+     "word": "crush :",
+     "start": 6.621,
+     "end": 6.978
+    },
+    {
+     "word": "trois",
+     "start": 6.978,
+     "end": 7.175
+    },
+    {
+     "word": "jours.",
+     "start": 7.175,
+     "end": 7.411
+    },
+    {
+     "word": "Tu",
+     "start": 7.411,
+     "end": 7.52
+    },
+    {
+     "word": "l'appelles",
+     "start": 7.52,
+     "end": 8.064
+    },
+    {
+     "word": "tout",
+     "start": 8.064,
+     "end": 8.282
+    },
+    {
+     "word": "de",
+     "start": 8.282,
+     "end": 8.421
+    },
+    {
+     "word": "suite.",
+     "start": 8.421,
+     "end": 8.84
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Enfin ! Ce soir, c'est le Nouvel An. Tu viens… avec moi ?",
+   "start": 8.93,
+   "end": 12.52,
+   "words": [
+    {
+     "word": "Enfin !",
+     "start": 8.93,
+     "end": 9.504
+    },
+    {
+     "word": "Ce",
+     "start": 9.504,
+     "end": 9.688
+    },
+    {
+     "word": "soir,",
+     "start": 9.688,
+     "end": 10.149
+    },
+    {
+     "word": "c'est",
+     "start": 10.149,
+     "end": 10.591
+    },
+    {
+     "word": "le",
+     "start": 10.591,
+     "end": 10.768
+    },
+    {
+     "word": "Nouvel",
+     "start": 10.768,
+     "end": 11.297
+    },
+    {
+     "word": "An.",
+     "start": 11.297,
+     "end": 11.584
+    },
+    {
+     "word": "Tu",
+     "start": 11.584,
+     "end": 11.715
+    },
+    {
+     "word": "viens…",
+     "start": 11.715,
+     "end": 12.106
+    },
+    {
+     "word": "avec",
+     "start": 12.106,
+     "end": 12.29
+    },
+    {
+     "word": "moi ?",
+     "start": 12.29,
+     "end": 12.52
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "J'arrive !",
+   "start": 12.61,
+   "end": 13.41,
+   "words": [
+    {
+     "word": "J'arrive !",
+     "start": 12.61,
+     "end": 13.41
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais dans ton téléphone, il y a aussi Papa. Deux cent douze jours.",
+   "start": 13.65,
+   "end": 16.65,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 13.65,
+     "end": 13.889
+    },
+    {
+     "word": "dans",
+     "start": 13.889,
+     "end": 14.128
+    },
+    {
+     "word": "ton",
+     "start": 14.128,
+     "end": 14.307
+    },
+    {
+     "word": "téléphone,",
+     "start": 14.307,
+     "end": 14.824
+    },
+    {
+     "word": "il",
+     "start": 14.824,
+     "end": 14.988
+    },
+    {
+     "word": "y",
+     "start": 14.988,
+     "end": 15.07
+    },
+    {
+     "word": "a",
+     "start": 15.07,
+     "end": 15.152
+    },
+    {
+     "word": "aussi",
+     "start": 15.152,
+     "end": 15.354
+    },
+    {
+     "word": "Papa.",
+     "start": 15.354,
+     "end": 15.556
+    },
+    {
+     "word": "Deux",
+     "start": 15.556,
+     "end": 15.79
+    },
+    {
+     "word": "cent",
+     "start": 15.79,
+     "end": 16.024
+    },
+    {
+     "word": "douze",
+     "start": 16.024,
+     "end": 16.317
+    },
+    {
+     "word": "jours.",
+     "start": 16.317,
+     "end": 16.65
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Il doit être furieux…",
+   "start": 16.74,
+   "end": 18.29,
+   "words": [
+    {
+     "word": "Il",
+     "start": 16.74,
+     "end": 16.923
+    },
+    {
+     "word": "doit",
+     "start": 16.923,
+     "end": 17.29
+    },
+    {
+     "word": "être",
+     "start": 17.29,
+     "end": 17.656
+    },
+    {
+     "word": "furieux…",
+     "start": 17.656,
+     "end": 18.29
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Mon grand ?! T'as un souci ? T'as besoin d'argent ?",
+   "start": 19.38,
+   "end": 21.48,
+   "words": [
+    {
+     "word": "Mon",
+     "start": 19.38,
+     "end": 19.539
+    },
+    {
+     "word": "grand ?!",
+     "start": 19.539,
+     "end": 19.962
+    },
+    {
+     "word": "T'as",
+     "start": 19.962,
+     "end": 20.184
+    },
+    {
+     "word": "un",
+     "start": 20.184,
+     "end": 20.295
+    },
+    {
+     "word": "souci ?",
+     "start": 20.295,
+     "end": 20.683
+    },
+    {
+     "word": "T'as",
+     "start": 20.683,
+     "end": 20.842
+    },
+    {
+     "word": "besoin",
+     "start": 20.842,
+     "end": 21.081
+    },
+    {
+     "word": "d'argent ?",
+     "start": 21.081,
+     "end": 21.48
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mais non ! Pourquoi tu m'appelles jamais ?",
+   "start": 21.57,
+   "end": 23.52,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 21.57,
+     "end": 21.792
+    },
+    {
+     "word": "non !",
+     "start": 21.792,
+     "end": 22.069
+    },
+    {
+     "word": "Pourquoi",
+     "start": 22.069,
+     "end": 22.486
+    },
+    {
+     "word": "tu",
+     "start": 22.486,
+     "end": 22.59
+    },
+    {
+     "word": "m'appelles",
+     "start": 22.59,
+     "end": 23.112
+    },
+    {
+     "word": "jamais ?",
+     "start": 23.112,
+     "end": 23.52
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "T'as ta vie, toi. Je voulais pas te déranger.",
+   "start": 23.71,
+   "end": 25.8,
+   "words": [
+    {
+     "word": "T'as",
+     "start": 23.71,
+     "end": 24.055
+    },
+    {
+     "word": "ta",
+     "start": 24.055,
+     "end": 24.227
+    },
+    {
+     "word": "vie,",
+     "start": 24.227,
+     "end": 24.572
+    },
+    {
+     "word": "toi.",
+     "start": 24.572,
+     "end": 24.904
+    },
+    {
+     "word": "Je",
+     "start": 24.904,
+     "end": 24.984
+    },
+    {
+     "word": "voulais",
+     "start": 24.984,
+     "end": 25.264
+    },
+    {
+     "word": "pas",
+     "start": 25.264,
+     "end": 25.384
+    },
+    {
+     "word": "te",
+     "start": 25.384,
+     "end": 25.46
+    },
+    {
+     "word": "déranger.",
+     "start": 25.46,
+     "end": 25.8
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu comprends. Chaque soir, il a cherché ton prénom… et il a reposé le téléphone.",
+   "start": 26.59,
+   "end": 31.16,
+   "words": [
+    {
+     "word": "Et",
+     "start": 26.59,
+     "end": 26.791
+    },
+    {
+     "word": "là,",
+     "start": 26.791,
+     "end": 27.093
+    },
+    {
+     "word": "tu",
+     "start": 27.093,
+     "end": 27.235
+    },
+    {
+     "word": "comprends.",
+     "start": 27.235,
+     "end": 27.944
+    },
+    {
+     "word": "Chaque",
+     "start": 27.944,
+     "end": 28.365
+    },
+    {
+     "word": "soir,",
+     "start": 28.365,
+     "end": 28.715
+    },
+    {
+     "word": "il",
+     "start": 28.715,
+     "end": 28.862
+    },
+    {
+     "word": "a",
+     "start": 28.862,
+     "end": 28.936
+    },
+    {
+     "word": "cherché",
+     "start": 28.936,
+     "end": 29.45
+    },
+    {
+     "word": "ton",
+     "start": 29.45,
+     "end": 29.654
+    },
+    {
+     "word": "prénom…",
+     "start": 29.654,
+     "end": 30.129
+    },
+    {
+     "word": "et",
+     "start": 30.129,
+     "end": 30.243
+    },
+    {
+     "word": "il",
+     "start": 30.243,
+     "end": 30.357
+    },
+    {
+     "word": "a",
+     "start": 30.357,
+     "end": 30.413
+    },
+    {
+     "word": "reposé",
+     "start": 30.413,
+     "end": 30.662
+    },
+    {
+     "word": "le",
+     "start": 30.662,
+     "end": 30.745
+    },
+    {
+     "word": "téléphone.",
+     "start": 30.745,
+     "end": 31.16
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Derrière lui, la table est mise. Deux assiettes.",
+   "start": 31.6,
+   "end": 34.1,
+   "words": [
+    {
+     "word": "Derrière",
+     "start": 31.6,
+     "end": 32.142
+    },
+    {
+     "word": "lui,",
+     "start": 32.142,
+     "end": 32.413
+    },
+    {
+     "word": "la",
+     "start": 32.413,
+     "end": 32.551
+    },
+    {
+     "word": "table",
+     "start": 32.551,
+     "end": 32.895
+    },
+    {
+     "word": "est",
+     "start": 32.895,
+     "end": 33.101
+    },
+    {
+     "word": "mise.",
+     "start": 33.101,
+     "end": 33.419
+    },
+    {
+     "word": "Deux",
+     "start": 33.419,
+     "end": 33.613
+    },
+    {
+     "word": "assiettes.",
+     "start": 33.613,
+     "end": 34.1
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Papa… t'attends quelqu'un ?",
+   "start": 35.09,
+   "end": 36.42,
+   "words": [
+    {
+     "word": "Papa…",
+     "start": 35.09,
+     "end": 35.85
+    },
+    {
+     "word": "t'attends",
+     "start": 35.85,
+     "end": 36.107
+    },
+    {
+     "word": "quelqu'un ?",
+     "start": 36.107,
+     "end": 36.42
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Non, non… C'est au cas où.",
+   "start": 36.76,
+   "end": 38.75,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 36.76,
+     "end": 37.319
+    },
+    {
+     "word": "non…",
+     "start": 37.319,
+     "end": 37.879
+    },
+    {
+     "word": "C'est",
+     "start": 37.879,
+     "end": 38.212
+    },
+    {
+     "word": "au",
+     "start": 38.212,
+     "end": 38.345
+    },
+    {
+     "word": "cas",
+     "start": 38.345,
+     "end": 38.545
+    },
+    {
+     "word": "où.",
+     "start": 38.545,
+     "end": 38.75
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le dernier train pour chez lui part dans dix minutes. Et derrière toi, Léa t'attend.",
+   "start": 39.64,
+   "end": 43.33,
+   "words": [
+    {
+     "word": "Le",
+     "start": 39.64,
+     "end": 39.742
+    },
+    {
+     "word": "dernier",
+     "start": 39.742,
+     "end": 40.097
+    },
+    {
+     "word": "train",
+     "start": 40.097,
+     "end": 40.352
+    },
+    {
+     "word": "pour",
+     "start": 40.352,
+     "end": 40.565
+    },
+    {
+     "word": "chez",
+     "start": 40.565,
+     "end": 40.778
+    },
+    {
+     "word": "lui",
+     "start": 40.778,
+     "end": 40.938
+    },
+    {
+     "word": "part",
+     "start": 40.938,
+     "end": 41.151
+    },
+    {
+     "word": "dans",
+     "start": 41.151,
+     "end": 41.364
+    },
+    {
+     "word": "dix",
+     "start": 41.364,
+     "end": 41.524
+    },
+    {
+     "word": "minutes.",
+     "start": 41.524,
+     "end": 41.79
+    },
+    {
+     "word": "Et",
+     "start": 41.79,
+     "end": 41.911
+    },
+    {
+     "word": "derrière",
+     "start": 41.911,
+     "end": 42.393
+    },
+    {
+     "word": "toi,",
+     "start": 42.393,
+     "end": 42.635
+    },
+    {
+     "word": "Léa",
+     "start": 42.635,
+     "end": 42.809
+    },
+    {
+     "word": "t'attend.",
+     "start": 42.809,
+     "end": 43.33
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu montes dans le train. B : tu pars avec Léa.",
+   "start": 43.62,
+   "end": 46.19,
+   "words": [
+    {
+     "word": "A :",
+     "start": 43.62,
+     "end": 43.976
+    },
+    {
+     "word": "tu",
+     "start": 43.976,
+     "end": 44.111
+    },
+    {
+     "word": "montes",
+     "start": 44.111,
+     "end": 44.516
+    },
+    {
+     "word": "dans",
+     "start": 44.516,
+     "end": 44.787
+    },
+    {
+     "word": "le",
+     "start": 44.787,
+     "end": 44.827
+    },
+    {
+     "word": "train.",
+     "start": 44.827,
+     "end": 44.947
+    },
+    {
+     "word": "B :",
+     "start": 44.947,
+     "end": 45.335
+    },
+    {
+     "word": "tu",
+     "start": 45.335,
+     "end": 45.459
+    },
+    {
+     "word": "pars",
+     "start": 45.459,
+     "end": 45.706
+    },
+    {
+     "word": "avec",
+     "start": 45.706,
+     "end": 45.953
+    },
+    {
+     "word": "Léa.",
+     "start": 45.953,
+     "end": 46.19
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… qui attend ton appel, ce soir ?",
+   "start": 46.28,
+   "end": 48.22,
+   "words": [
+    {
+     "word": "Et",
+     "start": 46.28,
+     "end": 46.531
+    },
+    {
+     "word": "toi…",
+     "start": 46.531,
+     "end": 47.034
+    },
+    {
+     "word": "qui",
+     "start": 47.034,
+     "end": 47.173
+    },
+    {
+     "word": "attend",
+     "start": 47.173,
+     "end": 47.451
+    },
+    {
+     "word": "ton",
+     "start": 47.451,
+     "end": 47.59
+    },
+    {
+     "word": "appel,",
+     "start": 47.59,
+     "end": 47.849
+    },
+    {
+     "word": "ce",
+     "start": 47.849,
+     "end": 47.942
+    },
+    {
+     "word": "soir ?",
+     "start": 47.942,
+     "end": 48.22
+    }
+   ]
+  }
+ ]
+}

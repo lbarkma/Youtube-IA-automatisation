@@ -637,7 +637,7 @@ export function drawTOI(g, o, x, P, opts) {
       if (py < hc + ryH * 0.22) continue; ell(g, px, py, 2.4, 2.4, bc, 0); } }
   if (x.mustache) { const mx = fx + turn * 14, my = hc + 50; shape(g, c => { c.moveTo(mx, my - 2); c.quadraticCurveTo(mx - 22, my - 10, mx - 34, my + 8); c.quadraticCurveTo(mx - 16, my + 4, mx, my + 6); c.quadraticCurveTo(mx + 16, my + 4, mx + 34, my + 8); c.quadraticCurveTo(mx + 22, my - 10, mx, my - 2); c.closePath(); }, x.mustache, 4); }
   if (x.wrinkles) { const wc = 'rgba(60,40,90,0.55)';
-    for (const k of [0, 1, 2]) quadStroke(g, [fx - 42 + k * 6, hc - ryH * 0.5 - k * 13], [fx, hc - ryH * 0.56 - k * 13 - 6], [fx + 42 - k * 6, hc - ryH * 0.5 - k * 13], 3.5, wc);
+    if (x.oldHair) for (const k of [0, 1, 2]) quadStroke(g, [fx - 42 + k * 6, hc - ryH * 0.5 - k * 13], [fx, hc - ryH * 0.56 - k * 13 - 6], [fx + 42 - k * 6, hc - ryH * 0.5 - k * 13], 3.5, wc);
     for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.5) continue; const ex3 = eyeX(s2) + s2 * 30; for (const k of [-1, 0, 1]) stroke(g, [[ex3, ey + k * 7], [ex3 + s2 * 14, ey + k * 11]], 3, wc); }
     for (const s2 of [-1, 1]) quadStroke(g, [fx + s2 * 30, hc + 40], [fx + s2 * 42, hc + 58], [fx + s2 * 34, hc + 78], 3.5, wc); }
   if (x.oldHair) for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.6) continue; const hx = H.cx + s2 * rxH * 0.93, hy = hc - ryH * 0.05;
