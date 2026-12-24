@@ -280,7 +280,7 @@ def _arche(nom, x, y, w, h, ep, m, axe='x'):
     return o
 
 
-def hall(sc, ph, tmp='/tmp/hall', piano=(0.0, 0.0)):
+def hall(sc, ph, tmp='/tmp/hall', piano=(0.0, 0.0), heure=(5, 0)):   # heure = ce que montre la grande horloge
     os.makedirs(tmp, exist_ok=True)
     pierre = mat_tex('painted_plaster_wall', ph, 0.5, '#ffd9a0', 'pierre')        # pierre chaude, saturée (TOI)
     pierre_f = mat('pierre_fonce', '#e0a05e', 0.8)
@@ -379,7 +379,8 @@ def hall(sc, ph, tmp='/tmp/hall', piano=(0.0, 0.0)):
     for i in range(12):
         a = i * math.pi / 6
         d.line([256 + 200 * math.sin(a), 256 - 200 * math.cos(a), 256 + 236 * math.sin(a), 256 - 236 * math.cos(a)], fill=(30, 30, 40), width=16)
-    d.line([256, 256, 256, 80], fill=(30, 30, 40), width=14); d.line([256, 256, 256 + 120 * math.sin(2.6), 256 - 120 * math.cos(2.6)], fill=(30, 30, 40), width=20)
+    am, ah = heure[1] * math.pi / 30, (heure[0] % 12 + heure[1] / 60) * math.pi / 6
+    d.line([256, 256, 256 + 176 * math.sin(am), 256 - 176 * math.cos(am)], fill=(30, 30, 40), width=14); d.line([256, 256, 256 + 120 * math.sin(ah), 256 - 120 * math.cos(ah)], fill=(30, 30, 40), width=20)
     d.line([256, 256, 256 + 190 * math.sin(4.1), 256 - 190 * math.cos(4.1)], fill=(210, 40, 40), width=6); im.save(os.path.join(tmp, 'cadran.png'))
     image('cadran', os.path.join(tmp, 'cadran.png'), 1.3, 1.3, (0, Y1 - 0.67, 7.6), (math.pi / 2, 0, 0), emit=0.6)
     p = panneau_img(tmp, 'gare_centrale', 'GARE CENTRALE', 2000, 240, (36, 90, 74), encre=(250, 226, 150))

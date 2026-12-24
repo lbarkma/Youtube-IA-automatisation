@@ -10,7 +10,7 @@ from temps import D, DEB as R, E, F, FIN, FPS, T, w
 import cartes_toi
 from chiffres_toi import ORANGE, ROUGE, VERT, Chiffres, roule
 from scene_main import Scene
-s = Scene(temps, '/tmp/app'); S, co = s.plan, s.co; JS = f'/tmp/app/p_{s.dec}.json'; F0 = 1.42; PH = s.repo + '/etsi/anim3d/ph'; TMP = '/tmp/app/tex'
+s = Scene(temps, '/tmp/app'); S, co = s.plan, s.co; JS = f'/tmp/app/p_{s.dec}.json'; F0 = 1.42; PH = s.repo + '/etsi/anim3d/ph'; TMP = f'/tmp/app/tex_{s.dec}'
 CH = lambda **k: Chiffres(s.sc, s.C, s.repo, dossier=f'/tmp/app/ch_{s.dec}', couleur=lambda n: VERT if n == 0 else ORANGE if n < 10 else ROUGE, **dict(dict(avance=.3), **k)); J = dict(haut=80, fois='jours')
 
 def lineaire(ob):
@@ -84,7 +84,7 @@ if s.dec == 'S':
 if s.dec == 'G':
     import decor_hall_gare as DG
     from PIL import Image, ImageDraw
-    DG.hall(s.sc, PH, TMP); DG.lumiere_toi(s.sc, PH, soleil=.5, expo=0); cartes_toi.INCLINE_MAX = 12.0
+    DG.hall(s.sc, PH, TMP, heure=(20, 0)); DG.lumiere_toi(s.sc, PH, soleil=.5, expo=0); cartes_toi.INCLINE_MAX = 12.0
     # la nuit : ciel bleu nuit derrière la verrière et au bout des quais, lumière chaude des lampes
     nt = s.sc.world.node_tree; b = nt.nodes['Background']
     for l in list(b.inputs['Color'].links): nt.links.remove(l)

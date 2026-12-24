@@ -1,6 +1,6 @@
 """Écrans fixes des téléphones (contacts de « toi », appel vers Papa, téléphone de Papa) → ecran_*/0001.png, gardés dans le dépôt.
-  python 2_persos.py puis rendre au moins une image de P, U, S et G (les visages viennent des cartes /tmp/app/cartes_*), puis python ecrans.py"""
-import glob, os, sys
+  python 2_persos.py, puis python ecrans.py (les visages sont dessinés exprès : souriants, bras le long du corps)"""
+import json, os, subprocess, sys
 from PIL import Image, ImageDraw
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI + '/../..')
@@ -9,8 +9,16 @@ from ecrans_tel import ENCRE, H, ROUGE, VERT, W, avatar, degrade, f
 def garder(im, nom):
     os.makedirs(f'{ICI}/ecran_{nom}', exist_ok=True); im.convert('RGB').save(f'{ICI}/ecran_{nom}/0001.png')
 
-T = '/tmp/app/cartes_'
-THEO, LEA, PAPA, HERO = avatar(T + 'U/theo/0001.png', 150, '#ffe0b8'), avatar(T + 'G/lea/0001.png', 150, '#ffd0e2'), T + 'P/pere/1075.png', sorted(glob.glob(T + 'U/hero/*.png'))[1]   # « toi » souriant (ligne 1)
+def visages(dossier='/tmp/app/avatars'):
+    """Une carte souriante par perso, pour les pastilles de contact."""
+    vus = {}
+    for c in 'PUSG':
+        for p in json.load(open(f'/tmp/app/p_{c}.json'))['persos']: vus.setdefault(p['nom'], p)
+    P = [{**{k: v for k, v in vus[n].items() if k in ('nom', 'o', 'x', 'opts', 'graine')}, 'tient': [None, None], 'geste': [[0, 'repos']], 'expr': [[0, 'smile']], 'jambes': False} for n in ('hero', 'theo', 'lea', 'pere')]
+    json.dump({'fps': 24, 'duree': .05, 'echelle': 2, 'marge': 330, 'persos': P}, open('/tmp/app/avatars.json', 'w')); subprocess.run(['node', ICI + '/../../cartes_toi.js', '/tmp/app/avatars.json', dossier], check=True, stdout=subprocess.DEVNULL)
+    return lambda n: f'{dossier}/{n}/0001.png'
+
+V = visages(); THEO, LEA, PAPA, HERO = avatar(V('theo'), 150, '#ffe0b8'), avatar(V('lea'), 150, '#ffd0e2'), V('pere'), V('hero')
 
 def contacts(papa=False):
     im = Image.new('RGBA', (W, H), '#f4f6ff'); d = ImageDraw.Draw(im)
@@ -22,7 +30,7 @@ def contacts(papa=False):
     if papa:   # la ligne de Papa sort de la liste
         im.alpha_composite(Image.new('RGBA', (W, H), (30, 22, 80, 150))); d = ImageDraw.Draw(im); y = 640
         d.rounded_rectangle([10, y, W - 10, y + 400], 60, fill='#fff6d6', outline=ROUGE, width=14); im.alpha_composite(avatar(PAPA, 250, '#ffe7a8'), (40, y + 75))
-        d.text((316, y + 120), 'Papa', font=f(120), fill=ENCRE, anchor='lm'); d.text((316, y + 262), '212', font=f(150), fill=ROUGE, anchor='lm'); d.text((582, y + 282), 'jours', font=f(48), fill=ROUGE, anchor='lm')
+        d.text((316, y + 120), 'Papa', font=f(120), fill=ENCRE, anchor='lm'); d.text((316, y + 262), '212', font=f(150), fill=ROUGE, anchor='lm'); d.text((566, y + 282), 'jours', font=f(48), fill=ROUGE, anchor='lm')
     return im
 
 garder(contacts(), 'liste'); garder(contacts(True), 'papa')

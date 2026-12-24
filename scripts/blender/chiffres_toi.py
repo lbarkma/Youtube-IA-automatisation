@@ -9,6 +9,7 @@
 - Il « saute » à chaque changement, flotte un peu, et grossit avec la distance pour rester lisible dans un plan large.
 - 1 = rouge, 2-99 = orange, au-delà = vert ; « fois » écrit dessous (le chiffre se comprend sans le son).
 - fois = True (« fois »), False (chiffre seul) ou un mot (« mensonges ») ; Chiffres(couleur=f) : f(n) → ROUGE, ORANGE ou VERT.
+- « jours », « euros »… perdent leur s tout seuls devant 0 et 1 (0 jour, 1 euro).
 - fois = 'secret' : étiquette « SECRET » (texte libre, | = à la ligne) ; couleur(texte) → (clair, foncé) ; clignote = [(t0, t1)] : elle s'allume et s'éteint.
 - cles = [(t, texte), …] ; texte '' = caché. plages = [(t0, t1), …] : visible seulement là (sinon toujours).
 """
@@ -51,6 +52,7 @@ def _contour(im, xy, t, F, col, sw):
 
 def dessiner(txt, police, dossier, fois=True, couleur=None):
     from PIL import Image, ImageDraw, ImageFont
+    if txt in ('0', '1') and isinstance(fois, str) and fois.endswith('s'): fois = fois[:-1]   # « 0 jour », « 1 euro »
     p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois is True else ''.join(c for c in fois or '' if c.isalnum())}.png")   # un dossier par vidéo : les couleurs n'entrent pas dans le nom
     n = int(txt) if txt.isdigit() else 1
     clair, fonce = couleur(n) if couleur else ROUGE if n <= 1 else ORANGE if n < 100 else VERT
