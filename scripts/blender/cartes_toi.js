@@ -204,7 +204,7 @@ async function main() {
   const b = await chromium.launch(); const p = await b.newPage();
   await p.setContent(`<canvas id=c width=${(600 + 2 * M) * K} height=${1000 * K}></canvas>`);
   // 21/12 relief façon TOI (ombres douces froides, gants qui tournent) ; "relief": false pour l'ancien rendu en aplats
-  await p.addScriptTag({ content: `globalThis.__toiSoft = ${cfg.relief !== false};\n` + SPRITES_JS + src + `
+  await p.addScriptTag({ content: `globalThis.__toiSoft = ${cfg.relief !== false};\n` + SPRITES_JS + src + require('./chien_toi.js') + `
   const POSES = ${JSON.stringify(POSES)}; const FORMES = ${JSON.stringify(FORMES)}; const GESTES = ${JSON.stringify(GESTES)};
   const JAMBES = ${JSON.stringify(JAMBES)}; const DEDUIT = ${JSON.stringify(DEDUIT)}; const DEDUIT_EXPR = ${JSON.stringify(DEDUIT_EXPR)};
   const L = (a, c, k) => a.map((v, i) => v + (c[i] - v) * k);
@@ -217,6 +217,7 @@ async function main() {
   window.render = (P, f, fps) => {
     const cv = document.getElementById('c'), g = cv.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(${K}, 0, 0, ${K}, ${M * K}, 0);
+    if (P.type === 'chien') { dessinerChien(g, P, f, fps); return cv.toDataURL('image/png'); }
     const t = f / fps, sd = P.graine || 1;
     const micro = (k) => Math.sin(t * 3.1 + k + sd) * 0.012;   // la pose tient mais vit
     const joue = dans(P.joue, t);   // joue du piano / tape au clavier : les mains sautillent vite, chacune à son rythme
