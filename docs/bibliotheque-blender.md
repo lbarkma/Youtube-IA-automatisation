@@ -76,3 +76,4 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - `decor_chien.py` : `entree(sc, nom='BISCUIT')` (porte rouge, manteaux, panier au nom du chien), `parc(sc)` (allée, bancs, étang, ville au loin, fin d'après-midi), `veto(sc)` (table d'examen, affiches, horloge à 17 h 55), puis `lumiere(sc, 'entree'|'parc'|'veto')`.
 - Gestes `cache_tete` (deux mains sur le crâne) et `efface` (frotte au-dessus de sa tête) ; objets tenus `cle`, `dino`, `frites`, `effaceur`. Étiquette au-dessus des têtes avec un autre mot en haut : `Chiffres(bandeau='AIME')`.
 - Exemples prêts sans voix (24/12) : `chien_1` (41 plans), `amoureux_1` (38 plans). Il reste : voix, `1_assembler.py` avec la voix, relire les plans, hauteurs, `4_montage.py`, rendu.
+- Piège : un panneau à LIRE (heure, « DERNIÈRE DANSE ») ne doit jamais être derrière une tête qui porte un chiffre : le poser plus haut ou le décaler sur le côté.
