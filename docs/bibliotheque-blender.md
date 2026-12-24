@@ -37,6 +37,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - `chiffres_toi.py` : chiffre au-dessus de la tête (« 3 fois », « 37 mensonges », « 128 battements ») ou étiquette « SECRET » (`fois='secret'` ; `Chiffres(bandeau='RÉSOLUTION')` pour un autre mot).
   Le chiffre disparaît avec son perso, et quand la tête sort du cadre.
 - `effets_toi.py` : traits de vitesse (`trainee`, avec `plat=True` si la caméra regarde dans l'axe de la course), nuage de poussière (`poussiere`), fumée (`fumee`).
+  Options du 24/12 : `poussiere(..., ecart=.6)` resserre le nuage ; `fumee(..., lum=.18)` pour une vapeur modelée et pas blanche ; `gouttelettes(sc, fps, t0, pos, n, r, portee)` pour un éternuement ou des éclaboussures.
   Déplacer un perso d'un coup : voir `aller()` dans `exemples/vitesse_1/3_scene.py`.
 - `effets_toi.eau` : une carafe d'eau lancée (jet liquide, éclaboussure, ruissellement). Avec les objets `carafe` puis `carafe_verse`.
 - Manche en feu : alterner les objets tenus `feu1`, `feu2`, `feu3` toutes les 3 images. Autres objets du 23/12 : `assiettes`, `robe` (tachée), `poubelle`.
@@ -128,6 +129,11 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Deux cartes qui se touchent (câlin) : au moins 0,18 m d'écart en y, sinon l'une coupe le visage de l'autre d'un trait vertical.
 - Un décor dont la lettre n'est pas dans `temps.py` dessinait toutes les cartes de la vidéo pour rien : `Scene` s'arrête maintenant avec un message.
 - Nuage d'impact en gros plan : `FX.poussiere(..., ecart=.6)`, sinon on voit des boules blanches séparées.
+- Grand objet tenu qui cache le pouce ou l'écran : 4e valeur de l'objet dans `cartes_toi.js` = `bord` (part de la largeur entre la main et le centre, 0.34 par défaut, 0.45 = tenu par le bord). Les copies en miroir `nom_m` la gardent.
+- Visage bleu à l'ombre : un héros au visage peint placé à l'ombre a besoin de sa propre carte `RO.hero('hero_o', ombre=True)`, visible seulement pendant ces plans.
+- Vitre ou bulle de verre entre la caméra et les persos = image voilée : masquer le verre pendant ces plans (`k.voir([...], plages)`).
+- Éternuement : petites gouttes bleu clair (r ≈ .010). En blanc et plus gros, on voit une moustache ou des boules.
+- Ne jamais lancer deux rendus du même décor en même temps : ils effacent leurs cartes (images magenta).
 - Une carte de personnage change d'allure en cours de scène (chapeau, gants ôtés) : une carte par tenue (`RO.inspecteur(nom, chapeau=False, gants=False)`), et `seulement` pour n'en montrer qu'une.
 - Relire le DÉBUT et la FIN de chaque plan, pas seulement le milieu : un bras coupé par une porte ou un pilier devant la caméra n'apparaît souvent qu'à un bout.
 - Les plans s'écrivent dans l'ordre du temps dans `3_scene.py` (sinon « plans dans le désordre »).
