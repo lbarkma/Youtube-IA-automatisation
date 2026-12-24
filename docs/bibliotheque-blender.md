@@ -68,7 +68,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - `decor_cuisine.py` : cuisine du soir de Papa, `cuisine(sc, ph, tmp, saisons=[(image, 'hiver'|'ete'|'automne')], carte='MON GRAND')` puis `lumiere(sc)`. Table mise pour deux, carte sur la 2e assiette, chaise vide, photo et dessins du fils ; la fenêtre change de saison à l'image voulue (une ellipse sans texte).
 - Gare de nuit : voir `exemples/appel_1/3_scene.py` (verrière bleu nuit, lumières baissées, lampes `quai`, tableau « DERNIER TRAIN » qui n'apparaît qu'au bon moment).
 - `voix_main.assembler(..., attente={ligne: s}, garde=(lignes))` : silence de plus après une réplique, et lignes dont on garde les pauses (scènes émues). Les sous-titres sont reconstruits depuis le texte : plus de fin de phrase perdue.
-- `inserts_toi.js`, téléphone : `"etat": "Ça sonne…"` remplace la durée d'appel. Écrans fixes (contacts, appel) : `exemples/appel_1/ecrans.py`, rangés dans `ecran_*/0001.png`.
+- `inserts_toi.js`, téléphone : `"etat": "Ça sonne…"` remplace la durée d'appel. Écrans fixes (contacts, appel) : `exemples/appel_1/ecrans.py`, rangés dans `ecran_*/0001.png` ; outils communs (police, pastille avec la tête d’un perso) dans `ecrans_tel.py`.
 - `son_toi.py` : `tonalite` (« ça sonne »), `sonnerie`, `vibreur` ; durée en 4e valeur.
 - `cartes_toi.js` : objet tenu `pigeon` (avec la casquette de Théo).
 - PIÈGE voix : un personnage absent de « voices » dans le script reçoit la voix de Noé (jeune garçon). Toujours donner une voix à chaque perso ; `prof` et `pere` = H, `mamie` = EMuO6fFLrXKOryHzij6K.
