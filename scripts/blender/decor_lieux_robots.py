@@ -282,6 +282,57 @@ def amphi(sc, objets=True):
     return P
 
 
+def _vue_nuit():
+    """La vue de la ville, de nuit : même dessin, bleu nuit, fenêtres allumées et lune."""
+    p = f'{V.TMP}/vue_nuit.jpg'; os.makedirs(V.TMP, exist_ok=True); im = Image.open(VUE).convert('RGB'); w, h = im.size; a = np.asarray(im, dtype=np.float32) / 255; g = a.mean(2, keepdims=True); a = (a * .45 + g * .55) * np.array([.24, .30, .62]) + np.array([.02, .03, .09]); im = Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8')); d = ImageDraw.Draw(im); r = np.random.default_rng(3); e = w / 100
+    d.ellipse([w * .74, h * .07, w * .86, h * .07 + w * .12], fill='#fff3c8'); [d.ellipse([x - e * .22, y - e * .22, x + e * .22, y + e * .22], fill='#dfe8ff') for x, y in zip(r.uniform(0, w, 26), r.uniform(0, h * .30, 26))]
+    for _ in range(46): x, y = r.uniform(0, w), r.uniform(h * .46, h * .92); d.rounded_rectangle([x, y, x + e * 1.7, y + e * 2.3], e * .3, fill=('#ffd36a', '#ffb84a', '#ffe9a8')[int(r.integers(0, 3))])
+    im.save(p, quality=92); return p
+
+
+def detecteur_fumee(pos, fps, sonne):
+    """Détecteur de fumée au plafond ; sonne = [(t0, t1), …] : voyant rouge et lumière qui clignotent."""
+    x, y, z = pos; cylindre('df', (x, y, z - .07), .17, .20, .07, uni('#fff6e4', .4), 40, .015); [cylindre('df_f', (x, y, z - .075 - .001 * i), .125 - .03 * i, .125 - .03 * i, .008, uni('#c8ccdc' if i % 2 == 0 else '#fff6e4', .5), 36, 0) for i in range(3)]
+    boule('df_v', (x + .10, y - .10, z - .085), .026, uni('#5aff8a', .3, 0, 2), seg=12); a = boule('df_r', (x, y - .02, z - .10), .075, uni('#ff2a3a', .2, 0, 7), (1, 1, .6), 20); l = FAC._lampe('df_l', 0, .4, (1, .10, .10), (x, y - .1, z - .25)); V._voir(a, fps, sonne); l.data.energy = 0; l.data.keyframe_insert('energy', frame=1)
+    for t0, t1 in sonne:
+        for i in range(int((t1 - t0) * 6)): l.data.energy = 90 if i % 2 == 0 else 8; l.data.keyframe_insert('energy', frame=int((t0 + i / 6) * fps) + 1)
+        l.data.energy = 0; l.data.keyframe_insert('energy', frame=int(t1 * fps) + 1)
+    return a
+
+
+def appart_soir(sc, heure='20:00'):
+    """L'appartement de Maman, le soir : lampes chaudes, ville allumée par la fenêtre. Sur la table, les trois objets du plan : petits pois, réveil, mouchoirs."""
+    P = V.appart_robots(sc, vue=_vue_nuit(), heure=heure); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('tache')]; sc.world.node_tree.nodes['Background'].inputs[1].default_value = .16
+    for n, e in (('ap_haut', 78), ('ap_devant', 62), ('ap_cuisine', 34), ('ap_porte', 24)): bpy.data.objects[n].data.energy = e
+    _effacer('ar_pp', 'ar_pi', 'ar_ta', 'ar_pe', 'ar_c', 'ar_sc', 'ar_sc2'); z = .762
+    ve = uni('#4fae5a', .5); o = boite('tb_pois', (-.17, -.055, 0), (.17, .055, .27), ve, .045, seg=4); o.location = (-.34, 1.18, z); boite('tb_pois_b', (-.51, 1.13, z + .262), (-.17, 1.23, z + .30), uni('#2f8a44', .5), .008); image('tb_pois_e', V._affiche('pois', [('PETITS POIS', 78, 80), ('- 18 °', 100, 190)], 500, 290, '#fff6e4', '#2f8a44', '#ffc62e'), .27, .157, (-.34, 1.122, z + .135), (R90, 0, 0), emit=.3)
+    ro, cr = uni('#f0503a', .3, .2), uni('#fffdf2', .5, 0, .2); c = (.10, 1.16, z + .145); cylindre('tb_rev', (c[0], c[1] + .04, c[2]), .125, .125, .08, ro, 40, .02, (0, -1, 0)); cylindre('tb_rev_f', (c[0], c[1] - .042, c[2]), .102, .102, .008, cr, 40, 0, (0, -1, 0)); [boule('tb_rev_c', (c[0] + s * .085, c[1], c[2] + .125), .052, uni('#ffc62e', .25, .6), (1, .8, .8), 18) for s in (-1, 1)]; [boite('tb_rev_p', (c[0] + s * .07 - .015, c[1] - .02, z), (c[0] + s * .07 + .015, c[1] + .02, z + .045), ro, .006) for s in (-1, 1)]
+    for a, l, e in ((2.1, .055, .009), (0, .080, .006)): h = boite('tb_rev_a', (-e, -.004, -.008), (e, .004, l), uni(ENCRE, .5), .002); h.location = (c[0], c[1] - .052, c[2]); h.rotation_euler = (0, a, 0)
+    boite('tb_mou', (.36, 1.09, z), (.62, 1.23, z + .115), uni('#5ac8e8', .5), .012); [boule('tb_mou_p', (.49 + dx, 1.16, z + .13 + dz), r, uni('#ffffff', .9), (1, .4, 1.3), 12) for dx, dz, r in ((-.028, 0, .05), (.03, .012, .046), (0, .05, .038))]; P['objets'] = (.10, 1.16, z + .12); return P
+
+
+def chambre(sc):
+    """La chambre du héros, le soir : le lit sous la fenêtre, couette, veilleuse en forme de pile, affiches de robots."""
+    import decor_chambre as CH
+    P = CH.chambre(sc, 'soir', cabane_=False, porte_ouverte=False); CH.lumiere(sc, 'soir'); _effacer('vue', 'aff0', 'aff1'); Y = 3.1
+    image('vue', _vue_nuit(), 1.20, 1.10, (2.02, Y - .015, 1.77), (R90, 0, 0), emit=.95)
+    for i, (l, c, e, x, a) in enumerate(((['ROBOT', 'DU MOIS'], '#ff5a6e', '#ffffff', -1.36, -.06), (['BIP', 'BIP', 'BIP'], '#ffc62e', ENCRE, .86, .05))):
+        def dessin(d, w, h, i=i):
+            if i == 0: d.rounded_rectangle([110, 290, 310, 460], 30, fill='#5ac8e8', outline=ENCRE, width=9); d.rounded_rectangle([140, 325, 280, 425], 16, fill='#ffffff', outline=ENCRE, width=6); [d.ellipse([x_ - 13, 355, x_ + 13, 381], fill=ENCRE) for x_ in (180, 240)]; d.line([210, 290, 210, 250], fill=ENCRE, width=9); d.ellipse([196, 226, 224, 254], fill='#ffc62e', outline=ENCRE, width=6)
+        image(f'aff_r{i}', V._affiche(f'ch_r{i}', [(t, 92, 90 + 105 * j) for j, t in enumerate(l)], 420, 560, c, e, None, dessin), .46, .61, (x, Y - .012, 1.62 + .08 * i), (R90, a, 0), emit=.12)
+    co, r = uni('#4fb4ff', .9), np.random.default_rng(2); boite('couette', (1.50, .84, .52), (2.82, 2.28, .64), co, .055, seg=4); boite('couette_r', (1.495, 2.14, .60), (2.825, 2.32, .665), uni('#ffffff', .9), .03, seg=4); [boule('co_p', (1.62 + .27 * i, .834, .565), .035, uni('#ffd23a', .8), (1, .2, 1), 12) for i in range(5)]; [cylindre('co_p2', (x, y, .635), .045, .045, .008, uni(('#ffd23a', '#ffffff', '#ff8fa8')[k % 3], .9), 18, 0) for k, (x, y) in enumerate(zip(r.uniform(1.62, 2.72, 16), r.uniform(1.0, 2.05, 16)))]
+    # veilleuse : une grosse pile qui sourit
+    cylindre('ve', (.62, 2.70, 0), .16, .16, .50, uni('#7ed98a', .4, 0, 1.4), 36, .02); cylindre('ve_h', (.62, 2.70, .50), .07, .07, .07, uni('#ffc62e', .3, .4), 24, .01); [boule('ve_o', (.62 + s * .055, 2.545, .32), .018, uni(ENCRE, .4), seg=10) for s in (-1, 1)]; return P
+
+
+def couveuse(pos, a=0.0):
+    """La couveuse oubliée : berceau de verre sur roulettes, bébé emmailloté au bonnet rouge, clé n° 12 accrochée."""
+    av = {o.name for o in bpy.data.objects}; bl, en, ve = uni('#eef2ff', .35), uni('#3a3478', .5), uni('#ffe9b0', .9); boite('cv_s', (-.46, -.27, .56), (.46, .27, .66), bl, .03); [(tuyau('cv_p', [(x, y, .10), (x, y, .56)], .022, en, 8), boule('cv_r', (x, y, .07), .07, en, seg=14)) for x in (-.38, .38) for y in (-.19, .19)]
+    boite('cv_m', (-.40, -.22, .66), (.40, .22, .73), uni('#ffffff', .9), .03, seg=4); boule('cv_b', (.02, -.02, .80), .15, ve, (1.75, .85, .72), 24); boule('cv_t', (-.25, -.04, .84), .115, uni('#ffd3b0', .6), seg=24); boule('cv_bo', (-.31, -.03, .87), .108, uni('#f0503a', .9), (1, 1.05, 1), 22); boule('cv_po', (-.43, -.03, .92), .038, uni('#ffffff', .9), seg=12); [boule('cv_y', (-.225 + .055 * s, -.150, .845), .011, uni(ENCRE, .4), (1.7, .5, .6), 10) for s in (-1, 1)]; [boule('cv_j', (-.225 + .075 * s, -.140, .815), .018, uni('#ff9a8a', .8), (1, .4, .7), 10) for s in (-1, 1)]
+    tuyau('cv_a', [(-.42 + .84 * t, -.24, .68 + .50 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 24)], .012, uni('#8fd8ff', .2, 0, .6), 8); tuyau('cv_a', [(-.42 + .84 * t, .24, .68 + .50 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 24)], .012, uni('#8fd8ff', .2, 0, .6), 8)
+    image('cv_n', V._affiche('cv12', [('12', 170, 125)], 250, 250, '#ffc62e', ENCRE), .15, .15, (.30, -.275, .61), (R90, 0, 0), emit=.3); FAC._lampe('cv_l', 9, .3, (1, .82, .5), (0, -.35, 1.35)); g = NT.lier(bpy.data.objects.new('couveuse', None)); g.location = pos; g.rotation_euler.z = a; obs = [o for o in bpy.data.objects if o.name not in av and o is not g]; [setattr(o, 'parent', g) for o in obs if o.parent is None]; return obs
+
+
 def lumiere(sc, heure='interieur'):
     if heure == 'interieur': FAC.lumiere(sc)
     elif heure == 'nuit': NT.ciel(sc, 'nuit', force=2.2); vs = sc.view_settings; vs.view_transform = 'Standard'; vs.look = 'None'; vs.exposure = 0; FAC._lampe('nu_dev', 60, 6, (.62, .72, 1), (0, -2.0, 3.6), (30, 0, 0))
@@ -293,6 +344,7 @@ VUES = {
     'gare': (('large', (-2.6, -3.0, 1.7), (1.4, 4.2, 1.6), 24), ('axe', (-7.0, -.6, 1.6), (3, 1.6, 1.6), 24), ('consignes', (.6, .4, 1.6), (0, -4, 1.4), 26), ('loco', (-11.5, .6, 1.4), (-6, 4.4, 1.2), 26), ('haut', (6.5, -3.6, 3.4), (-3, 3, .6), 22)),
     'boulangerie': (('large', (0, -2.6, 1.6), (0, 2.6, 1.4), 24), ('poubelle', (1.2, 1.2, 1.5), (1.95, 2.35, .8), 32), ('clients', (-.8, 3.6, 1.6), (0, -2, 1.3), 24)),
     'cantine': (('large', (0, -2.6, 1.7), (0, 3, 1.3), 24), ('biais', (-2.4, .4, 1.6), (1.6, 4, 1.2), 26)),
+    'appart_soir': (('large', (2.6, -1.1, 2.2), (-.3, 2.0, 1.1), 26), ('objets', (.45, .42, 1.16), (.08, 1.16, .88), 32)), 'chambre': (('large', (-.9, -1.9, 1.7), (1.2, 2.2, 1.0), 24), ('lit', (1.2, -1.0, 1.35), (1.9, 1.2, .95), 28)),
     'amphi': (('large', (.5, -1.0, 2.4), (0, 4.6, 1.6), 26), ('prof', (.4, 2.3, 1.6), (.1, 4.6, 1.6), 28), ('salle', (.3, 4.3, 1.9), (0, -3, 1.5), 24)),
 }
 
@@ -301,6 +353,7 @@ if __name__ == '__main__':
     from mathutils import Vector
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; q, out = sys.argv[1:3]; nuit = q == 'gare_nuit'; q = 'gare' if nuit else q
     if q == 'gare': gare(sc, nuit=nuit, ouvertes=(11, 13) if nuit else (), heures=((0, '23:50' if nuit else '8:12'),)); lumiere(sc, 'nuit' if nuit else 'jour')
+    elif q in ('appart_soir', 'chambre'): globals()[q](sc)
     else: globals()[q](sc); lumiere(sc)
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1920, 1080; r.resolution_percentage = int(sys.argv[3]) if len(sys.argv) > 3 else 40; c = sc.cycles; c.samples = 8; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; r.image_settings.file_format = 'JPEG'
     for n, p, v, l in VUES[q]:

@@ -112,4 +112,4 @@ def assembler_script(script, out, ici, neuf=None, scenes=None):
     scenes = [0, 1] : seulement ces scènes, à la suite (longue découpée en chapitres). Dans le script, "pause": 0.4 = silence joué après la réplique."""
     # "src": n et "mots": [[i, j], …] : la réplique reprend la voix n° n déjà payée, ou seulement ces mots-là (remontage sans crédit).
     S = json.load(open(script))['scenes']; k = scenes or range(len(S)); L = [l for i in k for l in S[i]['lines']]; avant = sum(len(s['lines']) for s in S[:k[0]]); T = [re.sub(r'\[[^\]]*\]\s*', '', l['text']) for l in L]
-    assembler([(l['who'], l.get('src', i)) + ((None, l['mots']) if l.get('mots') else ()) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l['pause'] for i, l in enumerate(L) if l.get('pause')})
+    assembler([(l['who'], l.get('src', i) if neuf else i) + ((None, l['mots']) if l.get('mots') else ()) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l['pause'] for i, l in enumerate(L) if l.get('pause')})

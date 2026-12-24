@@ -45,3 +45,12 @@ def passant(i, nom=None, **k):
 
 def ecrire(fichier, persos, duree, echelle=2, marge=330):
     os.makedirs(os.path.dirname(fichier), exist_ok=True); json.dump({'fps': 24, 'duree': duree, 'echelle': echelle, 'marge': marge, 'persos': persos}, open(fichier, 'w'))
+
+
+def figurants(tmp='/tmp/dh_foule'):
+    """Vingt robots figurants dessinés une seule fois (foule), partagés par tous les chapitres."""
+    import subprocess
+    if not os.path.isdir(tmp + '/f19'):
+        ecrire(tmp + '.json', [passant(i, f'f{i:02d}', geste=[[0, ('repos', 'coeur', 'repos', 'mains_hanches')[i % 4]]], expr=[[0, ('smile', 'neutral', 'content')[i % 3]]]) for i in range(20)], 1 / 24, 1)
+        subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../cartes_toi.js'), tmp + '.json', tmp], check=True)
+    return tmp

@@ -96,6 +96,8 @@ const SPR = {
           g.fillStyle = '#f4a6c0'; g.beginPath(); g.arc(128, 96, 44, 0, 7); g.fill(); g.stroke(); }],
   croissant: [0.12, (g) => { g.fillStyle = '#e8a848'; g.beginPath(); g.ellipse(128, 150, 96, 48, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
           for (const x of [92, 128, 164]) { g.beginPath(); g.moveTo(x, 104); g.lineTo(x - 8, 150); g.stroke(); } }],
+  gros_croissant: [0.27, (g) => { g.fillStyle = '#eda93f'; for (const [x, y, r] of [[34, 172, 22], [222, 172, 22], [68, 146, 34], [188, 146, 34], [104, 126, 42], [152, 126, 42], [128, 118, 48]]) { g.beginPath(); g.ellipse(x, y, r * 0.82, r, 0, 0, 7); g.fill(); g.stroke(); }
+          g.strokeStyle = '#ffdc8a'; g.lineWidth = 8; g.lineCap = 'round'; for (const [x, y] of [[118, 92], [84, 122], [166, 104]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 14, y - 5); g.stroke(); } }],
   // 20/12 Bryan : « il tient le téléphone à l'envers », « ça ne ressemble pas à un téléphone » → téléphone toujours droit,
   // dos = coque de couleur + bloc photo EN HAUT ; qui filme = on voit l'écran allumé (ce qu'il filme + point rouge)
   tel: [0.20, (g) => { g.fillStyle = '#3d4fa0'; g.beginPath(); g.roundRect(76, 16, 104, 224, 22); g.fill(); g.stroke();
