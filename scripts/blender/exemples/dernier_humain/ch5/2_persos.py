@@ -52,5 +52,5 @@ RO.ecrire(K + 'p_F.json', [
   RO.boulon(tient_t=[[0, [None, 'gros_croissant']]], geste=[[0, ['hanche', 'gobelet']]], expr=[[0, 'smug'], [R['ss1'], 'content']]),
   RO.klaxon(parle=parle(45), geste=[[0, 'danse'], [R['tt1'], ['hanche', 'pointe']], [w(45, 'TUT') - .1, 'hausse'], [R['uu1'], 'danse']], expr=[[0, 'laugh'], [R['tt1'], 'think'], [R['uu1'], 'laugh']], jambes=[[0, 'danse'], [R['tt1'], 'droit'], [R['uu1'], 'danse']]),
   RO.turbine(geste=[[0, 'danse']], expr=[[0, 'laugh']], jambes=[[0, 'danse']]), RO.cric(geste=[[0, 'bras_croises']], expr=[[0, 'content']]), RO.ampoule(geste=[[0, ['hanche', 'index_haut']]], expr=[[0, 'smile']]),
-  RO.lea(collier='13', parle=[[T[54], E[54]]], jambes=[[0, 'droit'], [T[54] - .04, 'saute'], [E[54] + .05, 'droit']], geste=[[0, 'supplie'], [T[54] - .04, ['hausse', 'hausse']], [E[54] + .1, ['salut', 'repos']]], expr=[[0, 'nervous'], [T[54] - .04, 'shock'], [E[54] + .1, 'smile']]),
+  RO.lea(collier='13', parle=[[T[54], E[54]]], jambes=[[0, 'droit'], [T[54] - .04, 'saute'], [E[54] + .05, 'droit']], geste=[[0, 'supplie'], [T[54] - .04, ['dos', 'dos']], [E[54] + .1, ['salut', 'repos']]], expr=[[0, 'nervous'], [T[54] - .04, 'shock'], [E[54] + .1, 'smile']]),
 ], D)

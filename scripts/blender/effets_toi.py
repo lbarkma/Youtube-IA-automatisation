@@ -45,10 +45,11 @@ def trainee(sc, fps, t0, p0, p1, dur=.45, haut=1.55, n=11, couls=('#fff6c8', '#f
         for k, v in ((f0, .95), (f0 + (f1 - f0) // 3, .8), (f1, 0)): f.outputs[0].default_value = v; f.outputs[0].keyframe_insert('default_value', frame=k)
 
 
-def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1):
+def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1, ecart=1.0):
+    """Nuage d'impact. ecart < 1 = boules serrées qui se fondent en un seul nuage : à prendre en gros plan, où des boules écartées se voient une à une."""
     g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; f1 = f0 + int(dur * fps); m = uni(coul, .9, 0, .45)
     for i in range(n):
-        a = math.pi * 2 * i / n; o = boule('pouf', (0, 0, 0), r * g.uniform(.6, 1.15), m, seg=16); o.visible_shadow = False; d = g.uniform(.22, .48)
+        a = math.pi * 2 * i / n; o = boule('pouf', (0, 0, 0), r * g.uniform(.6, 1.15), m, seg=16); o.visible_shadow = False; d = g.uniform(.22, .48) * ecart
         for f, k, s in ((f0, .1, .35), (f0 + (f1 - f0) // 3, .75, 1), (f1, 1, 0)): o.location = (pos[0] + d * k * math.cos(a), pos[1] + d * k * math.sin(a) * .6, pos[2] + r * .6 + .16 * k * g.uniform(.4, 1)); o.scale = (s,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
         _montrer(o, f0, f1)
 

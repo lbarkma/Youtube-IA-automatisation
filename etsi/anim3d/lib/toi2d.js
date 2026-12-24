@@ -800,7 +800,7 @@ export function drawTOI(g, o, x, P, opts) {
     const hcol = o.hair || '#6a5a4a', n = 12, ep = (c) => { c.moveTo(H.cx - rxH * 1.04, hc - ryH * 0.02); for (let i = 0; i < n; i++) { const a = Math.PI * (1.02 + 0.96 * (i + 0.5) / n), b = Math.PI * (1.02 + 0.96 * (i + 1) / n), l = 1.42 + 0.20 * Math.sin(i * 2.7) + 0.02 * Math.sin(t * 3 + i), d = 0.10 * Math.sin(i * 1.9); c.lineTo(H.cx + rxH * l * Math.cos(a + d), hc + ryH * l * Math.sin(a + d)); if (i < n - 1) c.lineTo(H.cx + rxH * 1.04 * Math.cos(b), hc + ryH * 1.04 * Math.sin(b)); }
       c.lineTo(H.cx + rxH * 1.04, hc - ryH * 0.02); c.lineTo(H.cx + rxH * 0.84, hc - ryH * 0.42); c.lineTo(H.cx + rxH * 0.5, hc - ryH * 0.60); c.lineTo(H.cx + rxH * 0.3, hc - ryH * 0.42); c.lineTo(H.cx + rxH * 0.02, hc - ryH * 0.64); c.lineTo(H.cx - rxH * 0.3, hc - ryH * 0.46); c.lineTo(H.cx - rxH * 0.5, hc - ryH * 0.62); c.lineTo(H.cx - rxH * 0.84, hc - ryH * 0.40); c.closePath(); };
     shape(g, ep, hcol, 0, 0); celShade(g, ep, mul(hcol, 0.76), -20, -12, hcol, 10); shape(g, ep, null, LW); }
-  if (x.nezRouge) { const at_ = Math.max(-1, Math.min(1, opts.turn ?? facing * 0.6)), nx = H.cx + at_ * rxH * 0.42, ny = hc + ryH * 0.26; ell(g, nx, ny, 17, 14, '#ff4a4a', 5); ell(g, nx - 5, ny - 5, 5, 4, '#ffc8c0', 0); }
+  if (x.nezRouge) { const at_ = Math.max(-1, Math.min(1, opts.turn ?? facing * 0.6)), nx = H.cx + at_ * rxH * 0.42, ny = hc + ryH * 0.26; ell(g, nx, ny, 22, 15, 'rgba(255,90,90,.35)', 0); ell(g, nx, ny, 12, 9, '#ff7f7a', 3.5); ell(g, nx - 4, ny - 3, 3.5, 2.5, '#ffd8d2', 0); }
   if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: opts.turn ?? facing * 0.6 });
   if (opts.extraHead) opts.extraHead(g, { H, hc });
   g.restore();

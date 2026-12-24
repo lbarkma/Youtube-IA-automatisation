@@ -41,8 +41,8 @@ if s.dec == 'A':
     S('a0', (-.62, 2.02, 1.46), (-.55, 2.10, 1.47), (.06, 3.25, 1.53), lens=32, focus=co('hero'))
     S('a1', (3.7, -2.7, 5.0), (1.5, -1.3, 2.7), (-.5, 4.6, .9), (-.1, 4.0, 1.1), lens=25, fstop=11)
     S('b2', (.46, 2.30, 2.02), (.38, 2.40, 1.99), (.02, 3.25, 1.70), lens=33, focus=co('hero'))   # la main qui tapote la passoire
-    fixe('b4', (.10, 2.35, 1.46), (-.40, 3.45, 1.50), lens=29, focus=co('turbine'))
     epaule('b3', IS, H0, vise=1.42, focus=co('hero'))
+    fixe('b4', (.10, 2.35, 1.46), (-.40, 3.45, 1.50), lens=29, focus=co('turbine'))
     epaule('c1', H0, IS, vise=1.46, focus=co('inspecteur'))
     S('d1', (-1.75, -1.35, .75), (-1.6, -1.15, .85), (.05, 2.2, 1.92), lens=25, fstop=8)
     S('d3', (-4.55, -1.55, 1.30), (-4.35, -1.25, 1.30), (-2.55, 2.4, 1.14), lens=27, fstop=8)
@@ -63,7 +63,7 @@ if s.dec == 'B':
     P = V.appart_robots(s.sc, vue=str(ICI / 'vue_ville.jpg')); MM, HE, PU = (-.98, 1.98, 0), (-.18, 2.05, 0), (.52, 2.02, 0); ML = (-1.62, 1.95, 0)
     s.cartes(JS, {'hero1': HE, 'hero2': HE, 'hero3': HE, 'hero': HE, 'maman': MM, 'puce': PU}); s.visible('hero1', [(R['k1'], T[14])]); s.visible('hero2', [(T[14], T[16])]); s.visible('hero3', [(T[16], R['l5'])]); s.visible('hero', [(R['l5'], D + 1)])
     s.visible('puce', [(R['k1'], R['k2']), (R['l8'], R['m1']), (R['m2'], R['m4']), (R['n1'], D + 1)]); s.placer('maman', [(0, MM), (R['l0'], ML), (R['l3'], MM), (R['l5'], ML), (R['l7'], MM), (R['m3'], (-.70, 2.14, 0)), (R['m4'], MM)]); s.placer('puce', [(0, PU), (R['m2'], (.98, 2.12, 0)), (R['m3'], PU), (R['o3'], (.80, 1.98, 0))])
-    FX.vapeur(FPS, P['soupe'], [(R['m1'], R['m3'])]); [FX.poussiere(s.sc, FPS, t, (HE[0], HE[1] - .15, 1.62), n=9, r=.07, dur=.4) for t in (T[14], T[16])]
+    FX.vapeur(FPS, P['soupe'], [(R['m1'], R['m3'])]); [FX.poussiere(s.sc, FPS, t, (HE[0], HE[1] + .16, 1.60), n=10, r=.085, dur=.3, ecart=.62) for t in (T[14], T[16])]
     S('k1', (2.6, -1.1, 2.40), (2.25, -.85, 2.32), (-.32, 2.0, 1.08), lens=29, fstop=8)
     S('k2', (.62, .95, 1.36), (.52, 1.02, 1.38), (-.16, 2.05, 1.50), lens=31, focus=co('hero1'))
     fixe('l0', (-1.05, 1.02, 1.30), (-1.36, 1.95, 1.18), lens=34, focus=co('maman'))   # la passoire, en grand

@@ -88,6 +88,13 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Réplique ajoutée après coup dans un chapitre déjà réglé : `Temps(__file__, ajouts=(2,))` la sort de la numérotation (`m.AJ[0]`), les autres gardent leur numéro.
 - `montage_chap.py chN` écrit `montage.json` et la demande de rendu GitHub. Contrôle avant rendu : milieu, début (4 %) et fin (95 %) de chaque plan.
 
+### Son d'un chapitre de longue (24/12)
+
+- `exemples/dernier_humain/son_chap.py chN muet.mp4 voix.wav sortie.mp4` mixe voix, bruits, musique et ambiances du fichier `chN/sons.py` (listes `B`, `MUS`, `AMB`). `--essai out.wav` vérifie sans voix ni image que chaque mot cité existe et que rien ne tombe hors du chapitre.
+- Chaque bruit est calé sur un mot (`w(réplique, 'mot')`), un plan (`R['b2']`) ou une réplique (`T[8]`), jamais sur une seconde : quand les vraies voix remplacent le minutage estimé, le fichier ne change pas.
+- Sons ajoutés à `son_toi.py` : `coeur`, `metal`, `roule`, `billes`, `train`, `souffle`, `tampon`, `tchi` (éternuement), `gel`, `chuchotis` ; musique `berceuse` (piano tendre, pour les moments d'émotion). Alarme : volume 0,2 à 0,4 ; au-dessus elle couvre tout.
+- `son_toi.moyenne(x, n)` remplace `np.convolve(x, np.ones(n) / n, 'same')` : même résultat, des centaines de fois plus rapide sur une longue.
+
 ## Allonger un Short pour TikTok (plus de 60 s, règle de Bryan du 23/12)
 
 1. Images sans sous-titres : `.github/images_sans_texte.json` (images d'un rendu de moins de 3 jours), ou la vidéo déjà dans la release `rendus-3d`.
@@ -120,3 +127,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Lecture de la frise lente (1 s par image dans un grand décor) : `scene_main.sans_decor` met de côté tout ce qui ne bouge pas pendant `orienter` (260 s → moins de 90 s sur la place).
 - Deux cartes qui se touchent (câlin) : au moins 0,18 m d'écart en y, sinon l'une coupe le visage de l'autre d'un trait vertical.
 - Un décor dont la lettre n'est pas dans `temps.py` dessinait toutes les cartes de la vidéo pour rien : `Scene` s'arrête maintenant avec un message.
+- Nuage d'impact en gros plan : `FX.poussiere(..., ecart=.6)`, sinon on voit des boules blanches séparées.
+- Une carte de personnage change d'allure en cours de scène (chapeau, gants ôtés) : une carte par tenue (`RO.inspecteur(nom, chapeau=False, gants=False)`), et `seulement` pour n'en montrer qu'une.
+- Relire le DÉBUT et la FIN de chaque plan, pas seulement le milieu : un bras coupé par une porte ou un pilier devant la caméra n'apparaît souvent qu'à un bout.
+- Les plans s'écrivent dans l'ordre du temps dans `3_scene.py` (sinon « plans dans le désordre »).
