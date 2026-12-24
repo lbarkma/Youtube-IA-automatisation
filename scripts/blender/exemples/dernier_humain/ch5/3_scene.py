@@ -28,6 +28,7 @@ def enfants(o): return [o] + [e for c in o.children for e in enfants(c)]
 
 if s.dec == 'P':
     P = V.ville(s.sc, FPS, D, heures=((0, '18:00'),)); V.lumiere(s.sc); RG = w(8, 'devient'); G = V.portique(s.sc, FPS, [(0, 'attente'), (w(1, 'Vert') - .05, 'vert'), (R['c1'], 'attente'), (RG, 'rouge'), (R['o1'], 'attente')]); V.bulle(G['bulle']); V.frigo_mot((60, 0, 0))
+    k.voir([o for o in bpy.data.objects if o.name.startswith(('bu_v', 'bu_ref'))], (0, R['t1']), (R['u1'], R['v2']), (R['w1'], D))   # le verre se trouvait entre la caméra et la foule : image voilée
     H0, H1, IN, IP, INg = (0, 3.25, 0), (0, 2.1, .045), (1.72, 1.55, 0), (.66, 1.30, 0), (.25, -1.05, 0)
     f_ = {'maman': (-1.95, 3.75, 0), 'puce': (-1.32, 3.50, 0), 'boulon': (.98, 3.85, 0), 'klaxon': (1.95, 3.75, 0), 'turbine': (-.78, 3.95, 0), 'ampoule': (2.75, 4.05, 0), 'cric': (-2.80, 4.05, 0)}   # dans la file
     g_ = {'maman': (-.88, 1.12, 0), 'puce': (.62, .82, 0), 'boulon': (1.25, 1.22, 0), 'klaxon': (2.02, 1.35, 0), 'turbine': (-1.66, 1.28, 0), 'ampoule': (-2.45, 1.45, 0), 'cric': (2.85, 1.50, 0)}   # autour de toi
