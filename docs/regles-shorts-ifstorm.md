@@ -131,7 +131,7 @@ Relevé Studio du 24/12 vers 14h20 :
 - Ailleurs, en français, le même thème marche aussi (vidIQ, 24/12) : « Il ne te reste que 30 dimanches avec ta grand-mère » 771 000 vues, « Il ne frappera pas toujours à ta porte » (papa) 1,2 million, tous les deux environ 1 min.
 
 **Ce qui est supposé** (un seul gros succès ne prouve rien ; Noël et le hasard ont pu aider)
-- MAMIE, NOTE et CHANCES sont construits pareil. MENSONGES, TRAHISON, ÂGE MENTAL, ÉCRAN et COMPTE EN BANQUE sont plutôt des galeries : 5 ou 6 personnes, une blague chacune, et un choix qui arrive dans les dernières secondes.
+- MAMIE, NOTE et CHANCES sont construits pareil. TRAHISON, ÂGE MENTAL, ÉCRAN et COMPTE EN BANQUE sont plutôt des galeries : 5 ou 6 personnes, une blague chacune, et un choix qui arrive dans les dernières secondes. MENSONGES est entre les deux (galerie au début, histoire de la bague ensuite).
 - La courbe de rétention de MAMIE n'est pas encore dans Studio. À relire à partir du 25/12.
 
 **La structure à reprendre**
