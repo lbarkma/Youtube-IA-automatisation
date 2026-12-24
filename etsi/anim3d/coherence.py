@@ -102,7 +102,7 @@ def controle_local(script: dict) -> list[dict]:
         cast = set(sc.get("cast", {}))
         for li, ln in enumerate(sc.get("lines", [])):
             who, txt, do = ln.get("who"), ln.get("text", ""), str(ln.get("do") or "")
-            if who and who != "narr" and cast and who not in cast:
+            if who and who != "narr" and cast and who not in cast and not ln.get("off"):   # "off": voix entendue au téléphone ou sur un répondeur
                 res.append(dict(scene=si, ligne=li, texte=txt, probleme=f"« {who} » parle mais n'est pas dans la scène.", correction=f"ajouter {who} au cast ou changer qui parle"))
             if ":" in do:
                 g, other = do.split(":", 1)

@@ -23,7 +23,7 @@ def mixer(voix, D, bruits, ambiances, musiques, bpm=100):
     mus = ST.mixer({'duree': D, 'bpm': bpm, 'reverb': .15, 'musiques': musiques}); n = int(D * SR); fx, mus = fx[:n], mus[:n]
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', voix, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.float32).astype(float); v = np.pad(v, (0, max(0, n - len(v))))[:n]; v /= np.abs(v).max() + 1e-9
-    pas = SR // 50; e = np.sqrt(np.convolve(v ** 2, np.ones(pas) / pas, 'same')); a = np.clip(np.convolve((e > .02).astype(float), np.ones(SR // 4) / (SR // 4), 'same') * 1.5, 0, 1)   # voix présente (lissée)
+    pas = SR // 50; e = np.sqrt(np.maximum(ST.moyenne(v ** 2, pas), 0)); a = np.clip(ST.moyenne((e > .02).astype(float), SR // 4) * 1.5, 0, 1)   # voix présente (lissée)
     s = v[:, None] * .95 + mus * (.24 - .12 * a)[:, None] + fx * (.62 - .2 * a)[:, None]
     return s / (np.abs(s).max() + 1e-9) * .89
 

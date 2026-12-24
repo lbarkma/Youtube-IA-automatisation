@@ -46,6 +46,12 @@ def _place(buf, sig, t0, vol=1.0, pan=0.0):
         buf[i0:i0 + k] += vol * sig[:k]
 
 
+def moyenne(x, n):
+    """Moyenne glissante sur n points (même résultat que np.convolve(x, ones(n)/n, 'same'), en temps constant par point)."""
+    c = np.concatenate([[0.0], np.cumsum(x, dtype=float)]); k = np.arange(len(x)) + (n - 1) // 2 + 1
+    return (c[np.minimum(k, len(x))] - c[np.clip(k - n, 0, len(x))]) / n
+
+
 def _bande(x, f1, f2):
     """Filtre passe-bande par FFT (bruits)."""
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
@@ -138,6 +144,21 @@ def marimba_leger(duree, bpm=96, mineur=False):
     return buf[:int(duree * SR)]
 
 
+def berceuse(duree, bpm=66):
+    """Moment tendre : piano doux en do majeur (arpège lent, trois notes de mélodie par mesure, marimba très léger dessus)."""
+    buf = np.zeros((int((duree + 4) * SR), 2)); b = 60.0 / bpm; grille = [[48, 55, 64], [45, 52, 60], [41, 48, 57], [43, 50, 59]]
+    air = [[0, 76], [2, 79], [3, 77], [4, 76], [6, 72], [8, 69], [10, 72], [11, 74], [12, 74], [14, 71]]; t, mes = 0.0, 0
+    while t < duree + 1:
+        c = grille[mes % 4]
+        for k, m in enumerate([c[0], c[1], c[2], c[1] + 12]): _place(buf, note_piano(m, .4, 3.2), t + k * b, .42, -.15)
+        t += 4 * b; mes += 1
+    for r in range(int(duree / (16 * b)) + 1):
+        for pos, m in air:
+            tk = (r * 16 + pos) * b
+            if tk < duree: _place(buf, note_piano(m, .5, 3.0), tk, .42, .2); _place(buf, note_marimba(m, .4, 1.4), tk, .16, .3)
+    return buf[:int(duree * SR)] * 1.6
+
+
 # ------------------------------------------------------------------ ambiance
 def ambiance(nom, duree):
     """Ambiances de lieu (21/12) : 'nuit' (rue la nuit : grillons, vent doux, chien au loin), 'aube' (oiseaux, ville qui
@@ -146,7 +167,7 @@ def ambiance(nom, duree):
         return ambiance_gare(duree)
     n = int(duree * SR); buf = np.zeros((n, 2)); t = _t(duree)
     for c in range(2):   # fond : bruit rose très doux (air, ville lointaine)
-        w = np.cumsum(RNG.standard_normal(n)); w -= np.convolve(w, np.ones(6000) / 6000, mode='same')
+        w = np.cumsum(RNG.standard_normal(n)); w -= moyenne(w, 6000)
         w = _bande(w, 60, 900 if nom != 'interieur' else 300); w /= np.abs(w).max() + 1e-9
         buf[:, c] += w * (0.25 if nom == 'nuit' else 0.18 if nom == 'aube' else 0.08)
     if nom == 'nuit':
@@ -174,7 +195,7 @@ def ambiance_gare(duree):
     buf = np.zeros((n, 2))
     for c in range(2):
         w = RNG.standard_normal(n)
-        rose = np.cumsum(w); rose -= np.convolve(rose, np.ones(4000) / 4000, mode='same')
+        rose = np.cumsum(w); rose -= moyenne(rose, 4000)
         rose = _bande(rose, 180, 2600); rose /= np.abs(rose).max() + 1e-9
         resp = 0.75 + 0.25 * np.sin(2 * np.pi * (0.13 + 0.05 * c) * _t(duree) + c)
         buf[:, c] += rose * resp * 0.5
@@ -287,13 +308,56 @@ def bruit(nom, duree=None):
         bip = np.sin(2 * np.pi * 880 * t) * ((t > 0.15) & (t < 0.35)) + np.sin(2 * np.pi * 660 * t) * ((t > 0.4) & (t < 0.6))
         return g + bip * 0.5
     if nom == 'tonnerre':   # grondement lointain (tempête annoncée)
-        d = duree or 3.0; t = _t(d); x = np.cumsum(RNG.standard_normal(len(t))); x -= np.convolve(x, np.ones(2000) / 2000, mode='same')
+        d = duree or 3.0; t = _t(d); x = np.cumsum(RNG.standard_normal(len(t))); x -= moyenne(x, 2000)
         x = _bande(x, 25, 400); x /= np.abs(x).max() + 1e-9
         return x * np.minimum(1, t / 0.3) * np.exp(-t * 0.9)
     if nom == 'tenue':   # note de tension (cordes graves synthétiques) sous une révélation
         d = duree or 2.5; t = _t(d)
         x = sum(np.sin(2 * np.pi * f * t + RNG.random() * 6) for f in (55, 55.4, 82.4, 110.3)) / 4
         return x * np.minimum(1, t / 0.6) * np.minimum(1, (d - t) / 0.4)
+    if nom == 'gargouille':   # ventre qui gargouille : bulles graves qui montent et redescendent (23/12)
+        d = duree or 1.0; t = _t(d); f = 95 + 45 * np.sin(2 * np.pi * 1.7 * t) + 28 * np.sin(2 * np.pi * 5.3 * t + 1); x = sum(np.sin(2 * np.pi * np.cumsum(f * h) / SR) / h for h in range(1, 6))
+        g = np.clip(np.sin(2 * np.pi * (9 + 5 * np.sin(2 * np.pi * 1.1 * t)) * t), 0, 1) ** .6; x = _bande(x * (.25 + g) * np.sin(np.pi * t / d) ** .5, 60, 1200); return x / (np.abs(x).max() + 1e-9)
+    if nom == 'pouet':   # klaxon à poire : « TUT »
+        d = duree or .32; t = _t(d); x = sum(np.sign(np.sin(2 * np.pi * f * t)) * a for f, a in ((392, .5), (494, .4), (784, .15))); return _bande(x * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .05), 250, 3200) * .7
+    if nom == 'alarme':   # portique qui passe au rouge : deux tons qui alternent
+        d = duree or 1.2; t = _t(d); f = np.where((t * 5).astype(int) % 2, 660, 990); x = np.sin(2 * np.pi * np.cumsum(f) / SR); return _bande(x + .35 * np.sign(x), 300, 5000) * np.minimum(1, t / .005) * np.minimum(1, (d - t) / .1) * .7
+    if nom == 'bip':   # bip de robot, une note ronde
+        d = duree or .13; t = _t(d); return np.sin(2 * np.pi * 1175 * t) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .03) * .7
+    if nom == 'allume':   # une machine qui s'allume : accord qui monte
+        d = duree or .7; t = _t(d); f = 180 + 520 * np.minimum(1, t / (d * .7)) ** 1.5; x = np.sin(2 * np.pi * np.cumsum(f) / SR) + .4 * np.sin(4 * np.pi * np.cumsum(f) / SR); return x * np.sin(np.pi * t / d) ** .6 * .5
+    if nom == 'fusee':   # grondement de fusée au loin
+        d = duree or 2.0; t = _t(d); x = _bande(np.cumsum(RNG.standard_normal(len(t))), 40, 900); return x / (np.abs(x).max() + 1e-9) * np.minimum(1, t / .3) * np.minimum(1, (d - t) / .5)
+    if nom == 'coeur':   # un battement « poum poum »
+        d = duree or .5; t = _t(d); c = lambda t0, f: np.where(t >= t0, np.sin(2 * np.pi * f * (t - t0) * (1 - .5 * np.clip(t - t0, 0, .3))) * np.exp(-np.maximum(t - t0, 0) * 19), 0); return (c(0, 78) + .75 * c(.19, 66)) * .9
+    if nom == 'metal':   # objet creux en métal (passoire, casserole) qui tape : partiels inharmoniques courts
+        d = duree or .5; t = _t(d); return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in ((620, .5, 9), (1490, .4, 13), (2370, .28, 18), (3810, .16, 26))) * np.minimum(1, t / .001) * .7
+    if nom == 'roule':   # objet en métal qui roule par terre et ralentit
+        d = duree or 2.0; t = _t(d); ph = 2 * np.pi * (9 * t - 3.2 * t ** 2 / d); x = _bande(RNG.standard_normal(len(t)), 500, 3600); x /= np.abs(x).max() + 1e-9
+        return (x * .5 + .3 * np.sin(2 * np.pi * 1490 * t)) * (.25 + .75 * np.clip(np.sin(ph), 0, 1) ** 2) * (1 - t / d) ** .5 * .6
+    if nom == 'billes':   # petits pois gelés qui tombent et rebondissent (duree = longueur de la pluie)
+        d = duree or 1.0; x = np.zeros(int((d + .1) * SR)); n = max(3, int(16 * d))
+        for t0 in np.sort(RNG.random(n)) * d:
+            tt = _t(.05); g = np.sin(2 * np.pi * (1900 + 900 * RNG.random()) * tt) * np.exp(-tt * 90); i = int(t0 * SR); x[i:i + len(g)] += g * (.4 + .6 * RNG.random())
+        return x * .7
+    if nom == 'train':   # un train passe ou démarre : roulement + « tac-tac » des rails qui s'accélère
+        d = duree or 2.5; t = _t(d); x = _bande(np.cumsum(RNG.standard_normal(len(t))), 50, 700); x /= np.abs(x).max() + 1e-9; pos, k = .1, .42
+        while pos < d - .2:
+            for dt in (0, .09): tt = _t(.07); i = int((pos + dt) * SR); g = np.sin(2 * np.pi * 170 * tt) * np.exp(-tt * 55); g = g[:len(x) - i]; x[i:i + len(g)] += g * .8
+            pos += k; k = max(.24, k * .93)
+        return x * np.minimum(1, t / .4) * np.minimum(1, (d - t) / .5) * .7
+    if nom == 'souffle':   # climatisation, bouffée d'air froid
+        d = duree or 1.4; t = _t(d); x = _bande(RNG.standard_normal(len(t)), 300, 2600); return x / (np.abs(x).max() + 1e-9) * np.sin(np.pi * t / d) ** .7 * .6
+    if nom == 'tampon':   # coup de tampon sur une feuille : choc mou + ressort
+        d = duree or .22; t = _t(d); x = _bande(RNG.standard_normal(len(t)) * np.exp(-t * 70), 80, 1500); return x / (np.abs(x).max() + 1e-9) * .8 + .35 * np.sin(2 * np.pi * 110 * t) * np.exp(-t * 30)
+    if nom == 'tchi':   # éternuement mal imité par un robot : souffle court + bip (jamais une voix)
+        d = duree or .26; t = _t(d); x = _bande(RNG.standard_normal(len(t)), 1400, 7000); x /= np.abs(x).max() + 1e-9; f = RNG.choice([523, 587, 659, 784, 880]); return x * np.exp(-((t - .06) / .035) ** 2) * .7 + .35 * np.sign(np.sin(2 * np.pi * f * t)) * np.exp(-((t - .10) / .05) ** 2) * .5
+    if nom == 'gel':   # quelque chose qui gèle : petits cristaux aigus qui montent
+        d = duree or .8; t = _t(d); x = np.zeros_like(t)
+        for k in range(9): t0 = k * d / 11; x += np.where(t >= t0, np.sin(2 * np.pi * (1700 + 260 * k) * (t - t0)) * np.exp(-np.maximum(t - t0, 0) * 24), 0) * .4
+        return x
+    if nom == 'chuchotis':   # foule qui murmure, au loin (souffle modulé, aucun mot)
+        d = duree or 1.5; t = _t(d); x = _bande(RNG.standard_normal(len(t)), 300, 1900); m = _bande(RNG.standard_normal(len(t)), 2, 9); x *= .4 + .6 * np.clip(m / (np.abs(m).max() + 1e-9) + .3, 0, 1); return x / (np.abs(x).max() + 1e-9) * np.sin(np.pi * t / d) ** .5 * .5
     raise KeyError(nom)
 
 
@@ -312,8 +376,8 @@ def reverb_hall(x, mix=0.22):
 
 def mixer(cues):
     D = cues['duree']; buf = np.zeros((int(D * SR), 2))
-    for m in cues.get('musiques', []):   # [{type: marimba|marimba_mineur, debut, fin, volume}] : fondu de 0,3 s aux bords
-        d0, d1 = m['debut'], m.get('fin', D); x = marimba_leger(d1 - d0 + 0.3, cues.get('bpm', 96), m['type'] == 'marimba_mineur')
+    for m in cues.get('musiques', []):   # [{type: marimba|marimba_mineur|berceuse, debut, fin, volume}] : fondu de 0,3 s aux bords
+        d0, d1 = m['debut'], m.get('fin', D); x = berceuse(d1 - d0 + 0.3) if m['type'] == 'berceuse' else marimba_leger(d1 - d0 + 0.3, cues.get('bpm', 96), m['type'] == 'marimba_mineur')
         g = int(0.3 * SR); x[:g] *= np.linspace(0, 1, g)[:, None]; x[-g:] *= np.linspace(1, 0, g)[:, None]
         _place(buf, x, d0, m.get('volume', 0.5))
     for a in cues.get('ambiances', []):   # [[t0, t1, nom, volume]]

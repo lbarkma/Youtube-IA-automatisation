@@ -480,3 +480,30 @@ Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gr
   (fenêtre, volet, porte) se décale autour de lui (`TENUES` dans `decor_rue_minuit.py`), jamais l'inverse ;
 - pas de poignée ni de plaque devant une vitre ou en travers d'une porte ;
 - celui qui parle est dans l'image, même quand la phrase parle d'un objet (« Mon ballon ! » : Lila ET le ballon).
+
+## 21. Comparer à TOI AVANT d'envoyer (24/12, 1re minute « dernier humain »)
+
+Bryan : « Tu la vérifier et comparer au vidéo longue de TOI qui marche ? » La v1 était partie sans cette comparaison. Mesures sur les 60 premières secondes :
+
+| | v1 | TOI (deux longues) |
+|---|---|---|
+| coupes par minute | 53 | 35 |
+| image immobile | 0 % | 22 % |
+| silences | 0 | 6 à 14 (2 à 5 s en tout) |
+| mots | 214 | 218 |
+| saturation | 92 | 95 à 144 |
+
+- 35 à 40 plans par minute, dont un sur cinq à un sur trois avec la caméra POSÉE : quand tout bouge, rien ne se remarque ;
+- pas de bloc d'explication dans la première minute : une règle se montre dans une scène ou se dit en une phrase ;
+- après une chute, la musique s'arrête et on laisse un petit silence avec la tête du personnage ;
+- varier les angles : par-dessus l'épaule, de dos, plongée, contre-plongée ; le décor doit donc exister des deux côtés ;
+- avant chaque envoi : mêmes mesures sur notre vidéo et sur TOI, planche côte à côte, et verdict honnête. S'il reste un écart qu'on sait corriger, on le corrige d'abord.
+
+## Piste audio espagnole (test, à partir du 26/12)
+
+YouTube ne double automatiquement une vidéo française qu'en anglais. Pour une autre langue, on importe notre piste (`etsi/doublage.py`).
+Au montage de la longue, garder deux fichiers dans la release `rendus-3d` : le minutage des répliques (JSON) et le **fond**
+(musique + bruitages SANS la voix, à la durée exacte de la vidéo publiée). Puis pousser `.github/doublage.json`
+`{"nom", "lang": "es", "minutage_asset", "fond_asset", "voix", "personnages"}` : traduction + devis, sans crédit ElevenLabs.
+Relire la traduction, puis `"voix_go": true` : les voix ne partent que si les crédits couvrent aussi les Shorts d'Ifstorm et d'Absurville
+jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues > Espagnol > Audio.

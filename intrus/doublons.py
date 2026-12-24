@@ -82,7 +82,7 @@ def fiche(seed: int, segs, titre: str, desc: str, png, salt: int = 0, salt_mini:
     return {"seed": seed, "salt": salt, "salt_mini": salt_mini, "theme": themes_longue.for_seed(seed)["name"], "titre": titre,
             "desc": texte_desc(desc), "grilles": [longue.grid_key(d["normal"], d["odd"], d["mut"]) for d in niveaux],
             "invisibles": sum(longue.img_diff(d["normal"], None, d["odd"], d["mut"]) < longue.MIN_DIFF[d["diff"]] for d in niveaux),
-            "emojis": sorted({d["normal"] for d in niveaux}), "minijeux": minis,
+            "emojis": sorted({longue.chiffres.base(d["normal"]) for d in niveaux}), "minijeux": minis,
             "musique": longue.music_params(seed), "decor": {k: longue.style_for(seed)[k] for k in ("bg", "hue")},
             "mot": longue.thumb_choice(seed)[0], "miniature": mini_image(png)}
 

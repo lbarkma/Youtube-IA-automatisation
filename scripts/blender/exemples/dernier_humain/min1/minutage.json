@@ -1,0 +1,1332 @@
+{
+ "duration": 73.814,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS",
+   "start": 0.0,
+   "end": 2.64,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.139
+    },
+    {
+     "word": "si",
+     "start": 0.139,
+     "end": 0.278
+    },
+    {
+     "word": "tu",
+     "start": 0.278,
+     "end": 0.417
+    },
+    {
+     "word": "étais",
+     "start": 0.417,
+     "end": 0.702
+    },
+    {
+     "word": "le",
+     "start": 0.702,
+     "end": 0.816
+    },
+    {
+     "word": "DERNIER",
+     "start": 0.816,
+     "end": 1.216
+    },
+    {
+     "word": "HUMAIN",
+     "start": 1.216,
+     "end": 1.546
+    },
+    {
+     "word": "dans",
+     "start": 1.546,
+     "end": 1.766
+    },
+    {
+     "word": "un",
+     "start": 1.766,
+     "end": 1.876
+    },
+    {
+     "word": "monde",
+     "start": 1.876,
+     "end": 2.17
+    },
+    {
+     "word": "de",
+     "start": 2.17,
+     "end": 2.287
+    },
+    {
+     "word": "ROBOTS",
+     "start": 2.287,
+     "end": 2.64
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
+   "start": 2.83,
+   "end": 7.27,
+   "words": [
+    {
+     "word": "Autour",
+     "start": 2.83,
+     "end": 3.225
+    },
+    {
+     "word": "de",
+     "start": 3.225,
+     "end": 3.356
+    },
+    {
+     "word": "toi,",
+     "start": 3.356,
+     "end": 3.619
+    },
+    {
+     "word": "412",
+     "start": 3.619,
+     "end": 3.961
+    },
+    {
+     "word": "robots.",
+     "start": 3.961,
+     "end": 4.758
+    },
+    {
+     "word": "Sur",
+     "start": 4.758,
+     "end": 4.966
+    },
+    {
+     "word": "ta",
+     "start": 4.966,
+     "end": 5.105
+    },
+    {
+     "word": "tête,",
+     "start": 5.105,
+     "end": 5.452
+    },
+    {
+     "word": "une",
+     "start": 5.452,
+     "end": 5.594
+    },
+    {
+     "word": "passoire.",
+     "start": 5.594,
+     "end": 6.019
+    },
+    {
+     "word": "Pour",
+     "start": 6.019,
+     "end": 6.211
+    },
+    {
+     "word": "l'instant,",
+     "start": 6.211,
+     "end": 6.691
+    },
+    {
+     "word": "ça",
+     "start": 6.691,
+     "end": 6.836
+    },
+    {
+     "word": "passe.",
+     "start": 6.836,
+     "end": 7.27
+    }
+   ]
+  },
+  {
+   "who": "turbine",
+   "text": "Quel joli chapeau !",
+   "start": 7.57,
+   "end": 8.62,
+   "words": [
+    {
+     "word": "Quel",
+     "start": 7.57,
+     "end": 7.79
+    },
+    {
+     "word": "joli",
+     "start": 7.79,
+     "end": 8.09
+    },
+    {
+     "word": "chapeau",
+     "start": 8.09,
+     "end": 8.62
+    }
+   ]
+  },
+  {
+   "who": "inspecteur",
+   "text": "Suivant.",
+   "start": 8.97,
+   "end": 9.52,
+   "words": [
+    {
+     "word": "Suivant.",
+     "start": 8.97,
+     "end": 9.52
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
+   "start": 9.73,
+   "end": 13.26,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 9.73,
+     "end": 9.862
+    },
+    {
+     "word": "portique",
+     "start": 9.862,
+     "end": 10.392
+    },
+    {
+     "word": "repère",
+     "start": 10.392,
+     "end": 10.789
+    },
+    {
+     "word": "les",
+     "start": 10.789,
+     "end": 10.91
+    },
+    {
+     "word": "humains.",
+     "start": 10.91,
+     "end": 11.234
+    },
+    {
+     "word": "S'il",
+     "start": 11.234,
+     "end": 11.538
+    },
+    {
+     "word": "sonne,",
+     "start": 11.538,
+     "end": 11.994
+    },
+    {
+     "word": "tu",
+     "start": 11.994,
+     "end": 12.117
+    },
+    {
+     "word": "finis",
+     "start": 12.117,
+     "end": 12.423
+    },
+    {
+     "word": "ta",
+     "start": 12.423,
+     "end": 12.546
+    },
+    {
+     "word": "vie",
+     "start": 12.546,
+     "end": 12.65
+    },
+    {
+     "word": "dans",
+     "start": 12.65,
+     "end": 12.788
+    },
+    {
+     "word": "cette",
+     "start": 12.788,
+     "end": 12.961
+    },
+    {
+     "word": "bulle.",
+     "start": 12.961,
+     "end": 13.26
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Un pas. Deux pas. Il reste vert.",
+   "start": 13.45,
+   "end": 15.26,
+   "words": [
+    {
+     "word": "Un",
+     "start": 13.45,
+     "end": 13.628
+    },
+    {
+     "word": "pas.",
+     "start": 13.628,
+     "end": 13.985
+    },
+    {
+     "word": "Deux",
+     "start": 13.985,
+     "end": 14.266
+    },
+    {
+     "word": "pas.",
+     "start": 14.266,
+     "end": 14.547
+    },
+    {
+     "word": "Il",
+     "start": 14.547,
+     "end": 14.666
+    },
+    {
+     "word": "reste",
+     "start": 14.666,
+     "end": 14.963
+    },
+    {
+     "word": "vert.",
+     "start": 14.963,
+     "end": 15.26
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, ton ventre gargouille.",
+   "start": 15.7,
+   "end": 17.66,
+   "words": [
+    {
+     "word": "Et",
+     "start": 15.7,
+     "end": 15.921
+    },
+    {
+     "word": "là,",
+     "start": 15.921,
+     "end": 16.252
+    },
+    {
+     "word": "ton",
+     "start": 16.252,
+     "end": 16.417
+    },
+    {
+     "word": "ventre",
+     "start": 16.417,
+     "end": 16.746
+    },
+    {
+     "word": "gargouille.",
+     "start": 16.746,
+     "end": 17.66
+    }
+   ]
+  },
+  {
+   "who": "inspecteur",
+   "text": "C'était quoi, ce bruit ?",
+   "start": 18.75,
+   "end": 19.9,
+   "words": [
+    {
+     "word": "C'était",
+     "start": 18.75,
+     "end": 19.184
+    },
+    {
+     "word": "quoi,",
+     "start": 19.184,
+     "end": 19.494
+    },
+    {
+     "word": "ce",
+     "start": 19.494,
+     "end": 19.595
+    },
+    {
+     "word": "bruit ?",
+     "start": 19.595,
+     "end": 19.849
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Une… mise à jour.",
+   "start": 20.29,
+   "end": 21.82,
+   "words": [
+    {
+     "word": "Une…",
+     "start": 20.29,
+     "end": 20.98
+    },
+    {
+     "word": "mise",
+     "start": 20.98,
+     "end": 21.316
+    },
+    {
+     "word": "à",
+     "start": 21.316,
+     "end": 21.4
+    },
+    {
+     "word": "jour.",
+     "start": 21.4,
+     "end": 21.82
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tout devient rouge.",
+   "start": 22.66,
+   "end": 23.73,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 22.66,
+     "end": 22.864
+    },
+    {
+     "word": "devient",
+     "start": 22.864,
+     "end": 23.22
+    },
+    {
+     "word": "rouge.",
+     "start": 23.22,
+     "end": 23.73
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+   "start": 24.17,
+   "end": 27.29,
+   "words": [
+    {
+     "word": "Quatre",
+     "start": 24.17,
+     "end": 24.408
+    },
+    {
+     "word": "jours",
+     "start": 24.408,
+     "end": 24.607
+    },
+    {
+     "word": "plus",
+     "start": 24.607,
+     "end": 24.765
+    },
+    {
+     "word": "tôt.",
+     "start": 24.765,
+     "end": 25.024
+    },
+    {
+     "word": "7",
+     "start": 25.024,
+     "end": 25.093
+    },
+    {
+     "word": "heures",
+     "start": 25.093,
+     "end": 25.504
+    },
+    {
+     "word": "pile.",
+     "start": 25.504,
+     "end": 25.847
+    },
+    {
+     "word": "Toute",
+     "start": 25.847,
+     "end": 26.136
+    },
+    {
+     "word": "la",
+     "start": 26.136,
+     "end": 26.251
+    },
+    {
+     "word": "ville",
+     "start": 26.251,
+     "end": 26.54
+    },
+    {
+     "word": "s'allume",
+     "start": 26.54,
+     "end": 26.863
+    },
+    {
+     "word": "d'un",
+     "start": 26.863,
+     "end": 27.024
+    },
+    {
+     "word": "coup.",
+     "start": 27.024,
+     "end": 27.29
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et ils font tout comme nous. Sans savoir pourquoi.",
+   "start": 27.48,
+   "end": 29.369,
+   "words": [
+    {
+     "word": "Et",
+     "start": 27.56,
+     "end": 27.668
+    },
+    {
+     "word": "ils",
+     "start": 27.668,
+     "end": 27.831
+    },
+    {
+     "word": "font",
+     "start": 27.831,
+     "end": 28.047
+    },
+    {
+     "word": "tout",
+     "start": 28.047,
+     "end": 28.266
+    },
+    {
+     "word": "comme",
+     "start": 28.266,
+     "end": 28.47
+    },
+    {
+     "word": "nous.",
+     "start": 28.47,
+     "end": 28.593
+    },
+    {
+     "word": "Sans",
+     "start": 28.593,
+     "end": 28.76
+    },
+    {
+     "word": "savoir",
+     "start": 28.76,
+     "end": 29.01
+    },
+    {
+     "word": "pourquoi.",
+     "start": 29.01,
+     "end": 29.369
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+   "start": 29.559,
+   "end": 32.249,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 29.559,
+     "end": 29.701
+    },
+    {
+     "word": "promènent",
+     "start": 29.701,
+     "end": 30.128
+    },
+    {
+     "word": "des",
+     "start": 30.128,
+     "end": 30.27
+    },
+    {
+     "word": "laisses.",
+     "start": 30.27,
+     "end": 30.735
+    },
+    {
+     "word": "Ils",
+     "start": 30.735,
+     "end": 30.882
+    },
+    {
+     "word": "arrosent",
+     "start": 30.882,
+     "end": 31.274
+    },
+    {
+     "word": "des",
+     "start": 31.274,
+     "end": 31.421
+    },
+    {
+     "word": "fleurs",
+     "start": 31.421,
+     "end": 31.627
+    },
+    {
+     "word": "en",
+     "start": 31.627,
+     "end": 31.696
+    },
+    {
+     "word": "plastique.",
+     "start": 31.696,
+     "end": 32.249
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+   "start": 32.789,
+   "end": 35.889,
+   "words": [
+    {
+     "word": "Toi,",
+     "start": 32.789,
+     "end": 33.261
+    },
+    {
+     "word": "il",
+     "start": 33.261,
+     "end": 33.381
+    },
+    {
+     "word": "te",
+     "start": 33.381,
+     "end": 33.502
+    },
+    {
+     "word": "faut",
+     "start": 33.502,
+     "end": 33.743
+    },
+    {
+     "word": "douze",
+     "start": 33.743,
+     "end": 34.032
+    },
+    {
+     "word": "minutes.",
+     "start": 34.032,
+     "end": 34.495
+    },
+    {
+     "word": "Toi,",
+     "start": 34.495,
+     "end": 34.925
+    },
+    {
+     "word": "tu",
+     "start": 34.925,
+     "end": 35.032
+    },
+    {
+     "word": "dors",
+     "start": 35.032,
+     "end": 35.247
+    },
+    {
+     "word": "pour",
+     "start": 35.247,
+     "end": 35.461
+    },
+    {
+     "word": "de",
+     "start": 35.461,
+     "end": 35.583
+    },
+    {
+     "word": "vrai.",
+     "start": 35.583,
+     "end": 35.889
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Passoire ?",
+   "start": 36.429,
+   "end": 36.959,
+   "words": [
+    {
+     "word": "Passoire ?",
+     "start": 36.429,
+     "end": 36.9
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Passoire.",
+   "start": 37.049,
+   "end": 37.759,
+   "words": [
+    {
+     "word": "Passoire.",
+     "start": 37.049,
+     "end": 37.759
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Peinture ?",
+   "start": 37.849,
+   "end": 38.369,
+   "words": [
+    {
+     "word": "Peinture ?",
+     "start": 37.849,
+     "end": 38.311
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Peinture.",
+   "start": 38.459,
+   "end": 39.039,
+   "words": [
+    {
+     "word": "Peinture.",
+     "start": 38.459,
+     "end": 39.039
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Bip ?",
+   "start": 39.129,
+   "end": 39.569,
+   "words": [
+    {
+     "word": "Bip ?",
+     "start": 39.129,
+     "end": 39.459
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Bip.",
+   "start": 39.659,
+   "end": 40.159,
+   "words": [
+    {
+     "word": "Bip.",
+     "start": 39.659,
+     "end": 40.159
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Avec le cœur, mon chéri.",
+   "start": 40.369,
+   "end": 41.719,
+   "words": [
+    {
+     "word": "Avec",
+     "start": 40.369,
+     "end": 40.766
+    },
+    {
+     "word": "le",
+     "start": 40.766,
+     "end": 40.965
+    },
+    {
+     "word": "cœur,",
+     "start": 40.965,
+     "end": 41.461
+    },
+    {
+     "word": "mon",
+     "start": 41.461,
+     "end": 41.547
+    },
+    {
+     "word": "chéri.",
+     "start": 41.547,
+     "end": 41.719
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "BIP.",
+   "start": 41.909,
+   "end": 42.929,
+   "words": [
+    {
+     "word": "BIP.",
+     "start": 41.909,
+     "end": 42.929
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour",
+   "start": 43.569,
+   "end": 48.549,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 43.569,
+     "end": 43.688
+    },
+    {
+     "word": "mère",
+     "start": 43.688,
+     "end": 43.928
+    },
+    {
+     "word": "est",
+     "start": 43.928,
+     "end": 44.107
+    },
+    {
+     "word": "une",
+     "start": 44.107,
+     "end": 44.269
+    },
+    {
+     "word": "nounou,",
+     "start": 44.269,
+     "end": 44.646
+    },
+    {
+     "word": "modèle",
+     "start": 44.646,
+     "end": 45.19
+    },
+    {
+     "word": "N",
+     "start": 45.19,
+     "end": 45.281
+    },
+    {
+     "word": "4.",
+     "start": 45.281,
+     "end": 45.462
+    },
+    {
+     "word": "Elle",
+     "start": 45.462,
+     "end": 45.624
+    },
+    {
+     "word": "sait",
+     "start": 45.624,
+     "end": 45.785
+    },
+    {
+     "word": "faire",
+     "start": 45.785,
+     "end": 45.987
+    },
+    {
+     "word": "trois",
+     "start": 45.987,
+     "end": 46.24
+    },
+    {
+     "word": "choses :",
+     "start": 46.24,
+     "end": 46.544
+    },
+    {
+     "word": "la",
+     "start": 46.595,
+     "end": 46.738
+    },
+    {
+     "word": "soupe,",
+     "start": 46.738,
+     "end": 47.165
+    },
+    {
+     "word": "les",
+     "start": 47.165,
+     "end": 47.339
+    },
+    {
+     "word": "câlins,",
+     "start": 47.339,
+     "end": 47.746
+    },
+    {
+     "word": "et",
+     "start": 47.746,
+     "end": 47.88
+    },
+    {
+     "word": "mentir",
+     "start": 47.88,
+     "end": 48.281
+    },
+    {
+     "word": "pour",
+     "start": 48.281,
+     "end": 48.549
+    }
+   ]
+  },
+  {
+   "who": "puce",
+   "text": "Pourquoi mon frère, il coule du front ?",
+   "start": 49.189,
+   "end": 50.989,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 49.189,
+     "end": 49.595
+    },
+    {
+     "word": "mon",
+     "start": 49.595,
+     "end": 49.748
+    },
+    {
+     "word": "frère,",
+     "start": 49.748,
+     "end": 50.235
+    },
+    {
+     "word": "il",
+     "start": 50.235,
+     "end": 50.375
+    },
+    {
+     "word": "coule",
+     "start": 50.375,
+     "end": 50.725
+    },
+    {
+     "word": "du",
+     "start": 50.725,
+     "end": 50.864
+    },
+    {
+     "word": "front ?",
+     "start": 50.864,
+     "end": 50.968
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "C'est un vieux modèle.",
+   "start": 51.199,
+   "end": 52.279,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 51.199,
+     "end": 51.462
+    },
+    {
+     "word": "un",
+     "start": 51.462,
+     "end": 51.567
+    },
+    {
+     "word": "vieux",
+     "start": 51.567,
+     "end": 51.831
+    },
+    {
+     "word": "modèle.",
+     "start": 51.831,
+     "end": 52.279
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Puce, ta petite sœur. Elle ne sait rien. Et elle répète tout.",
+   "start": 53.019,
+   "end": 55.994,
+   "words": [
+    {
+     "word": "Puce,",
+     "start": 53.051,
+     "end": 53.608
+    },
+    {
+     "word": "ta",
+     "start": 53.608,
+     "end": 53.747
+    },
+    {
+     "word": "petite",
+     "start": 53.747,
+     "end": 54.164
+    },
+    {
+     "word": "sœur.",
+     "start": 54.164,
+     "end": 54.252
+    },
+    {
+     "word": "Elle",
+     "start": 54.342,
+     "end": 54.536
+    },
+    {
+     "word": "ne",
+     "start": 54.536,
+     "end": 54.634
+    },
+    {
+     "word": "sait",
+     "start": 54.634,
+     "end": 54.828
+    },
+    {
+     "word": "rien.",
+     "start": 54.828,
+     "end": 55.111
+    },
+    {
+     "word": "Et",
+     "start": 55.111,
+     "end": 55.227
+    },
+    {
+     "word": "elle",
+     "start": 55.227,
+     "end": 55.459
+    },
+    {
+     "word": "répète",
+     "start": 55.459,
+     "end": 55.806
+    },
+    {
+     "word": "tout.",
+     "start": 55.806,
+     "end": 55.994
+    }
+   ]
+  },
+  {
+   "who": "turbine",
+   "text": "Quel temps !",
+   "start": 56.534,
+   "end": 57.364,
+   "words": [
+    {
+     "word": "Quel",
+     "start": 56.534,
+     "end": 56.866
+    },
+    {
+     "word": "temps !",
+     "start": 56.866,
+     "end": 57.281
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Il fait beau, Madame Turbine.",
+   "start": 57.554,
+   "end": 58.904,
+   "words": [
+    {
+     "word": "Il",
+     "start": 57.554,
+     "end": 57.669
+    },
+    {
+     "word": "fait",
+     "start": 57.669,
+     "end": 57.899
+    },
+    {
+     "word": "beau,",
+     "start": 57.899,
+     "end": 58.187
+    },
+    {
+     "word": "Madame",
+     "start": 58.187,
+     "end": 58.494
+    },
+    {
+     "word": "Turbine.",
+     "start": 58.494,
+     "end": 58.904
+    }
+   ]
+  },
+  {
+   "who": "turbine",
+   "text": "Oui. Quel temps !",
+   "start": 59.114,
+   "end": 60.414,
+   "words": [
+    {
+     "word": "Oui.",
+     "start": 59.114,
+     "end": 59.716
+    },
+    {
+     "word": "Quel",
+     "start": 59.716,
+     "end": 59.995
+    },
+    {
+     "word": "temps !",
+     "start": 59.995,
+     "end": 60.344
+    }
+   ]
+  },
+  {
+   "who": "klaxon",
+   "text": "TUT ! Contrôle !",
+   "start": 61.104,
+   "end": 62.184,
+   "words": [
+    {
+     "word": "TUT !",
+     "start": 61.104,
+     "end": 61.474
+    },
+    {
+     "word": "Contrôle !",
+     "start": 61.598,
+     "end": 62.119
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+   "start": 62.374,
+   "end": 65.324,
+   "words": [
+    {
+     "word": "L'agent",
+     "start": 62.374,
+     "end": 62.792
+    },
+    {
+     "word": "Klaxon",
+     "start": 62.792,
+     "end": 63.15
+    },
+    {
+     "word": "pointe",
+     "start": 63.15,
+     "end": 63.431
+    },
+    {
+     "word": "son",
+     "start": 63.431,
+     "end": 63.572
+    },
+    {
+     "word": "détecteur",
+     "start": 63.572,
+     "end": 64.106
+    },
+    {
+     "word": "sur",
+     "start": 64.106,
+     "end": 64.284
+    },
+    {
+     "word": "toi.",
+     "start": 64.284,
+     "end": 64.522
+    },
+    {
+     "word": "Comme",
+     "start": 64.522,
+     "end": 64.651
+    },
+    {
+     "word": "tous",
+     "start": 64.651,
+     "end": 64.755
+    },
+    {
+     "word": "les",
+     "start": 64.755,
+     "end": 64.832
+    },
+    {
+     "word": "matins.",
+     "start": 64.832,
+     "end": 65.324
+    }
+   ]
+  },
+  {
+   "who": "klaxon",
+   "text": "Ah. En panne. Circulez.",
+   "start": 65.764,
+   "end": 67.414,
+   "words": [
+    {
+     "word": "Ah.",
+     "start": 65.764,
+     "end": 66.226
+    },
+    {
+     "word": "En",
+     "start": 66.226,
+     "end": 66.379
+    },
+    {
+     "word": "panne.",
+     "start": 66.379,
+     "end": 66.837
+    },
+    {
+     "word": "Circulez.",
+     "start": 66.837,
+     "end": 67.414
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+   "start": 68.004,
+   "end": 70.774,
+   "words": [
+    {
+     "word": "Onze",
+     "start": 68.004,
+     "end": 68.222
+    },
+    {
+     "word": "ans",
+     "start": 68.222,
+     "end": 68.385
+    },
+    {
+     "word": "qu'il",
+     "start": 68.385,
+     "end": 68.658
+    },
+    {
+     "word": "est",
+     "start": 68.658,
+     "end": 68.824
+    },
+    {
+     "word": "en",
+     "start": 68.824,
+     "end": 68.935
+    },
+    {
+     "word": "panne.",
+     "start": 68.935,
+     "end": 69.267
+    },
+    {
+     "word": "Tu",
+     "start": 69.267,
+     "end": 69.348
+    },
+    {
+     "word": "as",
+     "start": 69.348,
+     "end": 69.43
+    },
+    {
+     "word": "une",
+     "start": 69.43,
+     "end": 69.551
+    },
+    {
+     "word": "chance",
+     "start": 69.551,
+     "end": 69.983
+    },
+    {
+     "word": "incroyable.",
+     "start": 69.983,
+     "end": 70.774
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle s'arrête aujourd'hui. À 8 heures 12.",
+   "start": 71.364,
+   "end": 73.264,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 71.364,
+     "end": 71.555
+    },
+    {
+     "word": "s'arrête",
+     "start": 71.555,
+     "end": 71.937
+    },
+    {
+     "word": "aujourd'hui.",
+     "start": 71.937,
+     "end": 72.534
+    },
+    {
+     "word": "À",
+     "start": 72.534,
+     "end": 72.577
+    },
+    {
+     "word": "8",
+     "start": 72.577,
+     "end": 72.619
+    },
+    {
+     "word": "heures",
+     "start": 72.619,
+     "end": 72.873
+    },
+    {
+     "word": "12.",
+     "start": 72.873,
+     "end": 73.264
+    }
+   ]
+  }
+ ]
+}

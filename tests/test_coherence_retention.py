@@ -1,5 +1,5 @@
 """17/12 : contrôle de rythme des longues (ouverture forte, pas de longue scène calme au début)."""
-from etsi.anim3d.coherence import controle_retention
+from etsi.anim3d.coherence import controle_local, controle_retention
 
 
 def _sc(n_mots, **kw):
@@ -78,3 +78,11 @@ def test_longue_trop_courte_signalee():
 def test_ouverture_directe_acceptee():
     sc = [_sc(100, ouverture_directe=True)] + [_sc(140) for _ in range(23)]   # ~16 min, scènes de 41 s
     assert controle_retention(dict(miniature={"set": "x", "persos": ["hero"]}, scenes=sc)) == []
+
+
+def test_voix_au_telephone_sans_etre_dans_la_scene():
+    ligne = {"who": "mamie", "text": "C'est encore moi."}
+    scene = {"set": "chambre", "cast": {"hero": ""}, "lines": [ligne]}
+    assert controle_local({"scenes": [scene]})
+    ligne["off"] = True
+    assert not controle_local({"scenes": [scene]})
