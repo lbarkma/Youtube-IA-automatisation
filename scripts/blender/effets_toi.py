@@ -45,16 +45,29 @@ def trainee(sc, fps, t0, p0, p1, dur=.45, haut=1.55, n=11, couls=('#fff6c8', '#f
         for k, v in ((f0, .95), (f0 + (f1 - f0) // 3, .8), (f1, 0)): f.outputs[0].default_value = v; f.outputs[0].keyframe_insert('default_value', frame=k)
 
 
-def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1):
+def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1, ecart=1.0):
+    """Nuage d'impact. ecart < 1 = boules serrées qui se fondent en un seul nuage : à prendre en gros plan, où des boules écartées se voient une à une."""
     g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; f1 = f0 + int(dur * fps); m = uni(coul, .9, 0, .45)
     for i in range(n):
-        a = math.pi * 2 * i / n; o = boule('pouf', (0, 0, 0), r * g.uniform(.6, 1.15), m, seg=16); o.visible_shadow = False; d = g.uniform(.22, .48)
+        a = math.pi * 2 * i / n; o = boule('pouf', (0, 0, 0), r * g.uniform(.6, 1.15), m, seg=16); o.visible_shadow = False; d = g.uniform(.22, .48) * ecart
         for f, k, s in ((f0, .1, .35), (f0 + (f1 - f0) // 3, .75, 1), (f1, 1, 0)): o.location = (pos[0] + d * k * math.cos(a), pos[1] + d * k * math.sin(a) * .6, pos[2] + r * .6 + .16 * k * g.uniform(.4, 1)); o.scale = (s,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
         _montrer(o, f0, f1)
 
 
-def fumee(sc, fps, plages, pos, n=9, h=.55, r=.045, coul='#ffffff', graine=1):
-    g = np.random.default_rng(graine); m = uni(coul, .9, 0, .7)
+def gouttelettes(sc, fps, t0, pos, n=18, r=.022, dur=.42, portee=.42, coul='#e4f6ff', graine=1):
+    """Postillons d'un éternuement ou petit éclat d'eau : des gouttes partent en éventail dans le plan de l'image (caméra vers +y), ralentissent et tombent.
+    À préférer à poussiere() devant un visage, dont l'anneau vu par la tranche ressemble à une moustache blanche."""
+    g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; nb = max(4, int(dur * fps)); m = uni(coul, .35, 0, .35)
+    for i in range(n):
+        a = math.pi * 2 * (i + g.uniform(-.3, .3)) / n; d = portee * g.uniform(.55, 1.1); k = g.uniform(.55, 1.25); o = boule('goutte', (0, 0, 0), r * k, m, seg=14); o.visible_shadow = False
+        for j in range(nb + 1):
+            u = j / nb; e = 1 - (1 - u) ** 3; o.location = (pos[0] + d * e * math.cos(a), pos[1] - .10 * e, pos[2] + d * .7 * e * math.sin(a) - .22 * u * u); s = min(1, u * 5) * (1 - max(0, u - .6) / .4) + .001; o.scale = (s,) * 3; o.keyframe_insert('location', frame=f0 + j); o.keyframe_insert('scale', frame=f0 + j)
+        _montrer(o, f0, f0 + nb)
+
+
+def fumee(sc, fps, plages, pos, n=9, h=.55, r=.045, coul='#ffffff', graine=1, lum=.7):
+    """lum = lumière propre des volutes : .7 = blanc plat ; .2 = nuage modelé par le soleil (vapeur de train, grosses volutes)."""
+    g = np.random.default_rng(graine); m = uni(coul, .9, 0, lum)
     for a, b in plages:
         for i in range(n):
             v = int(g.uniform(.7, 1.0) * fps); f = int(round(a * fps)) + 1 + int(i * v / n); fin = int(round(b * fps)) + 1; o = boule('fumee', (0, 0, 0), r * g.uniform(.7, 1.3), m, seg=14); o.visible_shadow = False; x, y = g.uniform(-.09, .09), g.uniform(-.05, .05); ph = g.uniform(0, 6); d = f
@@ -62,6 +75,26 @@ def fumee(sc, fps, plages, pos, n=9, h=.55, r=.045, coul='#ffffff', graine=1):
                 for u in (0, .25, .5, .75, 1): o.location = (pos[0] + x + .05 * math.sin(5 * u + ph), pos[1] + y, pos[2] + h * u); s = (.2, .8, 1.1, .8, 0)[int(u * 4)]; o.scale = (s,) * 3; o.keyframe_insert('location', frame=f + int(u * v)); o.keyframe_insert('scale', frame=f + int(u * v))
                 f += v + 1
             _montrer(o, d, fin)
+
+
+def vapeur(fps, pos, plages, n=3, h=.34, ecart=.10, r=.011, coul='#ffffff'):
+    """Vapeur de dessin animé : n filets ondulés qui montent et ondulent (deux dessins par filet, changés quatre fois par seconde). À préférer à fumee(), dont les boules se voient."""
+    m = uni(coul, .9, 0, .55)
+    for i in range(n):
+        x = pos[0] + (i - (n - 1) / 2) * ecart; hh = h * (1 if i % 2 else .78)
+        for q in (0, 1):
+            c = bpy.data.curves.new('vapeur', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 3; c.use_fill_caps = True; sp = c.splines.new('POLY'); K = 26; sp.points.add(K - 1)
+            for k in range(K):
+                u = k / (K - 1); sp.points[k].co = (.030 * math.sin(2 * math.pi * 1.25 * u + math.pi * q + i), 0, hh * u, 1); sp.points[k].radius = .25 + 1.1 * math.sin(math.pi * min(1, .08 + .92 * u)) ** .7
+            o = bpy.data.objects.new('vapeur', c); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m); o.location = (x, pos[1], pos[2] + .03); o.visible_shadow = False
+            vu = lambda f, v: (setattr(o, 'hide_render', not v), o.keyframe_insert('hide_render', frame=f)); vu(1, False)
+            for a, b in plages:
+                f, fin, k = int(a * fps) + 1, int(b * fps) + 1, i
+                while f < fin: vu(f, k % 2 == q); f += max(2, fps // 4); k += 1
+                vu(fin, False)
+            for la in o.animation_data.action.layers:
+                for fc in la.strips[0].channelbags[0].fcurves:
+                    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 
 
 def eau(sc, fps, t0, p0, p1, n=70, dur=.26, chute=.55, graine=1, arc=.20):

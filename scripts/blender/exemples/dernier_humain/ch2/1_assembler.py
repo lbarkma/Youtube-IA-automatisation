@@ -1,0 +1,8 @@
+"""Bande voix du chapitre 2 (scènes 4 à 6 : boulangerie, gare, bulle). python 1_assembler.py sortie [voix.wav dossier_prep]
+Sans voix : durées estimées (minutage.json), pour régler les plans avant de payer. Les plans sont calés sur les mots : ils suivront les vraies voix."""
+import os, sys
+from pathlib import Path
+ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parents[2]))
+from voix_main import assembler_script
+out = sys.argv[1]; os.makedirs(out, exist_ok=True)
+assembler_script(ICI.parents[4] / 'data/longues/dernier_humain_v2.json', out, ICI, sys.argv[2:4] or None, scenes=[4, 5, 6])

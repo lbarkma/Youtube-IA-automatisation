@@ -1,0 +1,16 @@
+# Sons du chapitre 5 (le portique, l'éternuement, les aveux, l'inspecteur, la fête).
+from temps import D, DEB as R, E, FIN, T, w
+M = lambda a, b, v=.5: {'type': 'marimba', 'debut': a, 'fin': b, 'volume': v}
+X = lambda a, b, v=.55: {'type': 'berceuse', 'debut': a, 'fin': b, 'volume': v}
+B = [[0, 'cloche', .4, 2.0], [R['a2'], 'chuchotis', .2, 1.6], [w(1, '1') - .05, 'bip', .6], [w(1, 'Vert') - .03, 'allume', .45], [T[3] - .04, 'toc', .4], [w(2, 'pois') - .05, 'billes', .2, .4], [w(2, 'tic') - .02, 'tic', .6], [w(2, 'tac') - .02, 'tic', .5], [E[2] + .3, 'tic', .5],
+     [w(4, 'gargouille') - .05, 'gargouille', 1.0, 1.1], [E[6] + .05, 'tic', .4], [E[6] + .3, 'tic', .4], [w(7, 'roule') - .1, 'tic', .5], [w(7, 'Puis') + .15, 'tic', .5], [w(7, 'Puis') + .30, 'tic', .5], [w(7, 'Puis', 1), 'billes', .8, 1.4],
+     [w(8, 'rouge') - .1, 'alarme', .42, 1.0], [w(8, '2') - .05, 'bip', .7], [w(9, 'Moins') - .05, 'tic', .6], [w(9, 'Ici') - .04, 'toc', .6], [w(10, 'gelé') - .1, 'gel', .4, .6], [E[11] - .3, 'souffle', .4, .7]]
+B += [[T[12] - .02, 'tonnerre', .5, 1.2], [T[12] + .02, 'souffle', .8, .9], [E[12] + .1, 'metal', .5], [w(13, 'tombe') - .05, 'metal', .8], [w(13, 'roule') - .1, 'roule', .8, max(1.6, E[13] + .3 - w(13, 'roule'))], [E[13] + .3, 'metal', .3]]   # puis plus un bruit
+B += [[w(16, 'TUT') - .03, 'pouet', .7], [w(19, 'Courroie') - .02, 'metal', .3]] + [[T[21] + .3 + .11 * k + .05 * ((k * 7) % 3), 'tchi', .28 + .05 * (k % 3), .26, ((k * 5) % 9 - 4) / 5] for k in range(int((E[21] - T[21]) / .115))]
+B += [[w(23, 'PASSOIRE') - .02, 'metal', .5], [R['y1'], 'bascule', .15], [w(24, 'serviette') - .05, 'pop', .4], [w(25, 'piles') - .05, 'bip', .35], [w(25, 'TUT') - .03, 'pouet', .55], [R['aa1'], 'gel', .45], [w(27, 'grille') - .25, 'tampon', .8], [E[27] + .02, 'tic', .4],
+      [w(32, 'effacer') - .02, 'chute', .3], [w(33, 'bruit') - .05, 'bip', .4, .3], [w(33, '2') - .05, 'bip', .6], [w(34, 'un') - .05, 'tic', .4], [T[35] - .4, 'pas', .6], [T[35] - .05, 'pas', .6], [w(35, 'goutte') + .1, 'plop', .5]]
+B += [[T[37] - .1, 'pop', .4], [w(37, 'Puis') + .05, 'pop', .4], [w(37, 'Puis', 1) + .1, 'pop', .4], [w(37, 'tête') - .05, 'metal', .6], [T[39] - .02, 'souffle', .5, .5], [w(42, 'clé') - .05, 'metal', .25, .3], [w(42, '11') - .05, 'cloche', .22, 1.4],
+      [R['rr1'], 'whoosh', .25], [T[43], 'applaudissements', .12, 1.6], [w(43, 'quarante') - .02, 'pop', .35], [w(44, 'zéro') - .02, 'tampon', .8], [w(44, 'cassée') - .02, 'toc', .4], [w(45, 'TUT') - .03, 'pouet', .5], [T[46] - .05, 'boing', .5], [T[46] + .45, 'boing', .5], [T[46] + .95, 'boing', .5],
+      [w(47, 'assiettes') - .1, 'toc', .3], [w(47, 'assiettes') + .1, 'toc', .3], [w(51, 'bip') - .05, 'bip', .7], [w(51, '3') - .05, 'bip', .7], [E[52] + .05, 'tic', .4], [T[53] - .2, 'porte', .4], [E[54] + .02, 'pop', .3]]
+MUS = [M(0, T[3] - .1), M(T[5] - .2, w(7, 'roule') - .15), X(T[23], T[24] - .35, .4), M(T[24] - .35, T[28] - .3), X(T[29], T[32] - .65, .6), M(T[36], T[37] - .5, .45), X(w(40, 'Trente'), T[43] - .45, .6), M(T[43] - .4, T[47] - .2, .6), X(T[47] - .1, T[51] - .35, .65), M(T[52] - .3, T[53] - .45)]
+AMB = [[0, T[12] - .1, 'aube', .12], [T[12] + 1.2, R['y1'], 'aube', .05], [R['y1'], R['rr1'], 'aube', .10], [R['rr1'], D, 'interieur', .12]]

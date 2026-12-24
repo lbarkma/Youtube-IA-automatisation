@@ -1,0 +1,2164 @@
+{
+ "duration": 130.324,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Mercredi soir. Pour tromper le portique, il faut cacher trois choses.",
+   "start": 0.0,
+   "end": 4.059,
+   "words": [
+    {
+     "word": "Mercredi",
+     "start": 0.0,
+     "end": 0.55
+    },
+    {
+     "word": "soir.",
+     "start": 0.55,
+     "end": 0.894
+    },
+    {
+     "word": "Pour",
+     "start": 0.894,
+     "end": 1.168
+    },
+    {
+     "word": "tromper",
+     "start": 1.168,
+     "end": 1.647
+    },
+    {
+     "word": "le",
+     "start": 1.647,
+     "end": 1.783
+    },
+    {
+     "word": "portique,",
+     "start": 1.783,
+     "end": 2.398
+    },
+    {
+     "word": "il",
+     "start": 2.398,
+     "end": 2.542
+    },
+    {
+     "word": "faut",
+     "start": 2.542,
+     "end": 2.829
+    },
+    {
+     "word": "cacher",
+     "start": 2.829,
+     "end": 3.259
+    },
+    {
+     "word": "trois",
+     "start": 3.259,
+     "end": 3.592
+    },
+    {
+     "word": "choses.",
+     "start": 3.592,
+     "end": 4.059
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Un : tu es chaud.",
+   "start": 4.149,
+   "end": 5.149,
+   "words": [
+    {
+     "word": "Un :",
+     "start": 4.149,
+     "end": 4.324
+    },
+    {
+     "word": "tu",
+     "start": 4.411,
+     "end": 4.586
+    },
+    {
+     "word": "es",
+     "start": 4.586,
+     "end": 4.727
+    },
+    {
+     "word": "chaud.",
+     "start": 4.727,
+     "end": 5.149
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Deux kilos de petits pois surgelés. Dans le pull.",
+   "start": 5.239,
+   "end": 8.121,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 5.239,
+     "end": 5.529
+    },
+    {
+     "word": "kilos",
+     "start": 5.529,
+     "end": 5.891
+    },
+    {
+     "word": "de",
+     "start": 5.891,
+     "end": 6.036
+    },
+    {
+     "word": "petits",
+     "start": 6.036,
+     "end": 6.443
+    },
+    {
+     "word": "pois",
+     "start": 6.443,
+     "end": 6.714
+    },
+    {
+     "word": "surgelés.",
+     "start": 6.714,
+     "end": 7.324
+    },
+    {
+     "word": "Dans",
+     "start": 7.324,
+     "end": 7.614
+    },
+    {
+     "word": "le",
+     "start": 7.614,
+     "end": 7.759
+    },
+    {
+     "word": "pull.",
+     "start": 7.759,
+     "end": 8.121
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "C'est f-f-froid.",
+   "start": 8.411,
+   "end": 9.352,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 8.411,
+     "end": 8.725
+    },
+    {
+     "word": "f-f-froid.",
+     "start": 8.725,
+     "end": 9.352
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Deux : ton cœur fait du bruit.",
+   "start": 9.442,
+   "end": 11.207,
+   "words": [
+    {
+     "word": "Deux :",
+     "start": 9.442,
+     "end": 9.757
+    },
+    {
+     "word": "ton",
+     "start": 9.836,
+     "end": 10.073
+    },
+    {
+     "word": "cœur",
+     "start": 10.073,
+     "end": 10.375
+    },
+    {
+     "word": "fait",
+     "start": 10.375,
+     "end": 10.678
+    },
+    {
+     "word": "du",
+     "start": 10.678,
+     "end": 10.829
+    },
+    {
+     "word": "bruit.",
+     "start": 10.829,
+     "end": 11.207
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Un gros réveil autour du cou. Tic, tac. On n'entend plus que lui.",
+   "start": 11.297,
+   "end": 15.121,
+   "words": [
+    {
+     "word": "Un",
+     "start": 11.297,
+     "end": 11.443
+    },
+    {
+     "word": "gros",
+     "start": 11.443,
+     "end": 11.736
+    },
+    {
+     "word": "réveil",
+     "start": 11.736,
+     "end": 12.175
+    },
+    {
+     "word": "autour",
+     "start": 12.175,
+     "end": 12.613
+    },
+    {
+     "word": "du",
+     "start": 12.613,
+     "end": 12.76
+    },
+    {
+     "word": "cou.",
+     "start": 12.76,
+     "end": 13.052
+    },
+    {
+     "word": "Tic,",
+     "start": 13.052,
+     "end": 13.353
+    },
+    {
+     "word": "tac.",
+     "start": 13.353,
+     "end": 13.654
+    },
+    {
+     "word": "On",
+     "start": 13.654,
+     "end": 13.804
+    },
+    {
+     "word": "n'entend",
+     "start": 13.804,
+     "end": 14.373
+    },
+    {
+     "word": "plus",
+     "start": 14.373,
+     "end": 14.657
+    },
+    {
+     "word": "que",
+     "start": 14.657,
+     "end": 14.87
+    },
+    {
+     "word": "lui.",
+     "start": 14.87,
+     "end": 15.121
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Trois : tu pleures.",
+   "start": 15.511,
+   "end": 16.628,
+   "words": [
+    {
+     "word": "Trois :",
+     "start": 15.511,
+     "end": 15.899
+    },
+    {
+     "word": "tu",
+     "start": 15.976,
+     "end": 16.131
+    },
+    {
+     "word": "pleures.",
+     "start": 16.131,
+     "end": 16.628
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Moi ? Je pleure jamais.",
+   "start": 16.718,
+   "end": 18.071,
+   "words": [
+    {
+     "word": "Moi ?",
+     "start": 16.718,
+     "end": 16.964
+    },
+    {
+     "word": "Je",
+     "start": 17.046,
+     "end": 17.21
+    },
+    {
+     "word": "pleure",
+     "start": 17.21,
+     "end": 17.608
+    },
+    {
+     "word": "jamais.",
+     "start": 17.608,
+     "end": 18.071
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle te chante la chanson de quand tu étais petit.",
+   "start": 18.561,
+   "end": 21.502,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 18.561,
+     "end": 18.853
+    },
+    {
+     "word": "te",
+     "start": 18.853,
+     "end": 18.999
+    },
+    {
+     "word": "chante",
+     "start": 18.999,
+     "end": 19.437
+    },
+    {
+     "word": "la",
+     "start": 19.437,
+     "end": 19.585
+    },
+    {
+     "word": "chanson",
+     "start": 19.585,
+     "end": 20.103
+    },
+    {
+     "word": "de",
+     "start": 20.103,
+     "end": 20.251
+    },
+    {
+     "word": "quand",
+     "start": 20.251,
+     "end": 20.616
+    },
+    {
+     "word": "tu",
+     "start": 20.616,
+     "end": 20.762
+    },
+    {
+     "word": "étais",
+     "start": 20.762,
+     "end": 21.127
+    },
+    {
+     "word": "petit.",
+     "start": 21.127,
+     "end": 21.502
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "C'est… c'est les petits pois.",
+   "start": 22.792,
+   "end": 24.498,
+   "words": [
+    {
+     "word": "C'est…",
+     "start": 22.792,
+     "end": 23.21
+    },
+    {
+     "word": "c'est",
+     "start": 23.21,
+     "end": 23.558
+    },
+    {
+     "word": "les",
+     "start": 23.558,
+     "end": 23.767
+    },
+    {
+     "word": "petits",
+     "start": 23.767,
+     "end": 24.166
+    },
+    {
+     "word": "pois.",
+     "start": 24.166,
+     "end": 24.498
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+   "start": 25.188,
+   "end": 28.659,
+   "words": [
+    {
+     "word": "Puce",
+     "start": 25.188,
+     "end": 25.474
+    },
+    {
+     "word": "grimpe",
+     "start": 25.474,
+     "end": 25.903
+    },
+    {
+     "word": "sur",
+     "start": 25.903,
+     "end": 26.118
+    },
+    {
+     "word": "ton",
+     "start": 26.118,
+     "end": 26.337
+    },
+    {
+     "word": "lit.",
+     "start": 26.337,
+     "end": 26.63
+    },
+    {
+     "word": "Elle",
+     "start": 26.63,
+     "end": 26.923
+    },
+    {
+     "word": "colle",
+     "start": 26.923,
+     "end": 27.275
+    },
+    {
+     "word": "son",
+     "start": 27.275,
+     "end": 27.485
+    },
+    {
+     "word": "oreille",
+     "start": 27.485,
+     "end": 27.977
+    },
+    {
+     "word": "contre",
+     "start": 27.977,
+     "end": 28.386
+    },
+    {
+     "word": "toi.",
+     "start": 28.386,
+     "end": 28.659
+    }
+   ]
+  },
+  {
+   "who": "puce",
+   "text": "Ça fait poum poum.",
+   "start": 29.349,
+   "end": 30.408,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 29.349,
+     "end": 29.498
+    },
+    {
+     "word": "fait",
+     "start": 29.498,
+     "end": 29.797
+    },
+    {
+     "word": "poum",
+     "start": 29.797,
+     "end": 30.096
+    },
+    {
+     "word": "poum.",
+     "start": 30.096,
+     "end": 30.408
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "C'est mon moteur.",
+   "start": 30.498,
+   "end": 31.498,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 30.498,
+     "end": 30.831
+    },
+    {
+     "word": "mon",
+     "start": 30.831,
+     "end": 31.031
+    },
+    {
+     "word": "moteur.",
+     "start": 31.031,
+     "end": 31.498
+    }
+   ]
+  },
+  {
+   "who": "puce",
+   "text": "Le mien, il fait bzzz. Le tien, il est plus joli.",
+   "start": 31.588,
+   "end": 34.47,
+   "words": [
+    {
+     "word": "Le",
+     "start": 31.588,
+     "end": 31.741
+    },
+    {
+     "word": "mien,",
+     "start": 31.741,
+     "end": 32.124
+    },
+    {
+     "word": "il",
+     "start": 32.124,
+     "end": 32.277
+    },
+    {
+     "word": "fait",
+     "start": 32.277,
+     "end": 32.573
+    },
+    {
+     "word": "bzzz.",
+     "start": 32.573,
+     "end": 32.943
+    },
+    {
+     "word": "Le",
+     "start": 32.943,
+     "end": 33.091
+    },
+    {
+     "word": "tien,",
+     "start": 33.091,
+     "end": 33.467
+    },
+    {
+     "word": "il",
+     "start": 33.467,
+     "end": 33.618
+    },
+    {
+     "word": "est",
+     "start": 33.618,
+     "end": 33.843
+    },
+    {
+     "word": "plus",
+     "start": 33.843,
+     "end": 34.122
+    },
+    {
+     "word": "joli.",
+     "start": 34.122,
+     "end": 34.47
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Puce. C'est un secret. Tu le dis à personne.",
+   "start": 35.06,
+   "end": 37.648,
+   "words": [
+    {
+     "word": "Puce.",
+     "start": 35.06,
+     "end": 35.419
+    },
+    {
+     "word": "C'est",
+     "start": 35.419,
+     "end": 35.779
+    },
+    {
+     "word": "un",
+     "start": 35.779,
+     "end": 35.923
+    },
+    {
+     "word": "secret.",
+     "start": 35.923,
+     "end": 36.432
+    },
+    {
+     "word": "Tu",
+     "start": 36.432,
+     "end": 36.578
+    },
+    {
+     "word": "le",
+     "start": 36.578,
+     "end": 36.724
+    },
+    {
+     "word": "dis",
+     "start": 36.724,
+     "end": 36.937
+    },
+    {
+     "word": "à",
+     "start": 36.937,
+     "end": 37.008
+    },
+    {
+     "word": "personne.",
+     "start": 37.008,
+     "end": 37.648
+    }
+   ]
+  },
+  {
+   "who": "puce",
+   "text": "À personne.",
+   "start": 37.738,
+   "end": 38.385,
+   "words": [
+    {
+     "word": "À",
+     "start": 37.738,
+     "end": 37.803
+    },
+    {
+     "word": "personne.",
+     "start": 37.803,
+     "end": 38.385
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle le jure sur sa batterie.",
+   "start": 38.775,
+   "end": 40.481,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 38.775,
+     "end": 39.068
+    },
+    {
+     "word": "le",
+     "start": 39.068,
+     "end": 39.214
+    },
+    {
+     "word": "jure",
+     "start": 39.214,
+     "end": 39.506
+    },
+    {
+     "word": "sur",
+     "start": 39.506,
+     "end": 39.715
+    },
+    {
+     "word": "sa",
+     "start": 39.715,
+     "end": 39.854
+    },
+    {
+     "word": "batterie.",
+     "start": 39.854,
+     "end": 40.481
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Jeudi, 8 h. Elle l'a dit à tout le monde.",
+   "start": 40.871,
+   "end": 43.283,
+   "words": [
+    {
+     "word": "Jeudi,",
+     "start": 40.871,
+     "end": 41.336
+    },
+    {
+     "word": "8",
+     "start": 41.336,
+     "end": 41.414
+    },
+    {
+     "word": "h.",
+     "start": 41.414,
+     "end": 41.569
+    },
+    {
+     "word": "Elle",
+     "start": 41.569,
+     "end": 41.874
+    },
+    {
+     "word": "l'a",
+     "start": 41.874,
+     "end": 42.102
+    },
+    {
+     "word": "dit",
+     "start": 42.102,
+     "end": 42.331
+    },
+    {
+     "word": "à",
+     "start": 42.331,
+     "end": 42.412
+    },
+    {
+     "word": "tout",
+     "start": 42.412,
+     "end": 42.739
+    },
+    {
+     "word": "le",
+     "start": 42.739,
+     "end": 42.902
+    },
+    {
+     "word": "monde.",
+     "start": 42.902,
+     "end": 43.283
+    }
+   ]
+  },
+  {
+   "who": "puce",
+   "text": "Et même que mon frère, il a un POUM POUM !",
+   "start": 43.373,
+   "end": 45.843,
+   "words": [
+    {
+     "word": "Et",
+     "start": 43.373,
+     "end": 43.528
+    },
+    {
+     "word": "même",
+     "start": 43.528,
+     "end": 43.837
+    },
+    {
+     "word": "que",
+     "start": 43.837,
+     "end": 44.07
+    },
+    {
+     "word": "mon",
+     "start": 44.07,
+     "end": 44.294
+    },
+    {
+     "word": "frère,",
+     "start": 44.294,
+     "end": 44.743
+    },
+    {
+     "word": "il",
+     "start": 44.743,
+     "end": 44.893
+    },
+    {
+     "word": "a",
+     "start": 44.893,
+     "end": 44.975
+    },
+    {
+     "word": "un",
+     "start": 44.975,
+     "end": 45.137
+    },
+    {
+     "word": "POUM",
+     "start": 45.137,
+     "end": 45.463
+    },
+    {
+     "word": "POUM !",
+     "start": 45.463,
+     "end": 45.767
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Toute la boulangerie s'arrête. Même le grille-pain.",
+   "start": 46.833,
+   "end": 49.833,
+   "words": [
+    {
+     "word": "Toute",
+     "start": 46.833,
+     "end": 47.173
+    },
+    {
+     "word": "la",
+     "start": 47.173,
+     "end": 47.31
+    },
+    {
+     "word": "boulangerie",
+     "start": 47.31,
+     "end": 48.058
+    },
+    {
+     "word": "s'arrête.",
+     "start": 48.058,
+     "end": 48.682
+    },
+    {
+     "word": "Même",
+     "start": 48.682,
+     "end": 48.96
+    },
+    {
+     "word": "le",
+     "start": 48.96,
+     "end": 49.099
+    },
+    {
+     "word": "grille-pain.",
+     "start": 49.099,
+     "end": 49.833
+    }
+   ]
+  },
+  {
+   "who": "boulon",
+   "text": "Moi aussi. J'ai un poum poum. C'est… mon four.",
+   "start": 50.623,
+   "end": 53.329,
+   "words": [
+    {
+     "word": "Moi",
+     "start": 50.623,
+     "end": 50.836
+    },
+    {
+     "word": "aussi.",
+     "start": 50.836,
+     "end": 51.262
+    },
+    {
+     "word": "J'ai",
+     "start": 51.262,
+     "end": 51.546
+    },
+    {
+     "word": "un",
+     "start": 51.546,
+     "end": 51.691
+    },
+    {
+     "word": "poum",
+     "start": 51.691,
+     "end": 51.982
+    },
+    {
+     "word": "poum.",
+     "start": 51.982,
+     "end": 52.345
+    },
+    {
+     "word": "C'est…",
+     "start": 52.345,
+     "end": 52.767
+    },
+    {
+     "word": "mon",
+     "start": 52.767,
+     "end": 52.978
+    },
+    {
+     "word": "four.",
+     "start": 52.978,
+     "end": 53.329
+    }
+   ]
+  },
+  {
+   "who": "klaxon",
+   "text": "Moi aussi ! TUT ! Depuis hier !",
+   "start": 53.419,
+   "end": 55.243,
+   "words": [
+    {
+     "word": "Moi",
+     "start": 53.419,
+     "end": 53.65
+    },
+    {
+     "word": "aussi !",
+     "start": 53.65,
+     "end": 54.034
+    },
+    {
+     "word": "TUT !",
+     "start": 54.111,
+     "end": 54.337
+    },
+    {
+     "word": "Depuis",
+     "start": 54.413,
+     "end": 54.865
+    },
+    {
+     "word": "hier !",
+     "start": 54.865,
+     "end": 55.167
+    }
+   ]
+  },
+  {
+   "who": "turbine",
+   "text": "Quel poum poum !",
+   "start": 55.333,
+   "end": 56.274,
+   "words": [
+    {
+     "word": "Quel",
+     "start": 55.333,
+     "end": 55.626
+    },
+    {
+     "word": "poum",
+     "start": 55.626,
+     "end": 55.918
+    },
+    {
+     "word": "poum !",
+     "start": 55.918,
+     "end": 56.211
+    }
+   ]
+  },
+  {
+   "who": "cric",
+   "text": "Courroie. Rien de grave.",
+   "start": 56.364,
+   "end": 57.776,
+   "words": [
+    {
+     "word": "Courroie.",
+     "start": 56.364,
+     "end": 56.99
+    },
+    {
+     "word": "Rien",
+     "start": 56.99,
+     "end": 57.268
+    },
+    {
+     "word": "de",
+     "start": 57.268,
+     "end": 57.407
+    },
+    {
+     "word": "grave.",
+     "start": 57.407,
+     "end": 57.776
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Onze clients. Onze poum poum. Quelle épidémie.",
+   "start": 58.166,
+   "end": 60.872,
+   "words": [
+    {
+     "word": "Onze",
+     "start": 58.166,
+     "end": 58.442
+    },
+    {
+     "word": "clients.",
+     "start": 58.442,
+     "end": 58.996
+    },
+    {
+     "word": "Onze",
+     "start": 58.996,
+     "end": 59.273
+    },
+    {
+     "word": "poum",
+     "start": 59.273,
+     "end": 59.551
+    },
+    {
+     "word": "poum.",
+     "start": 59.551,
+     "end": 59.9
+    },
+    {
+     "word": "Quelle",
+     "start": 59.9,
+     "end": 60.318
+    },
+    {
+     "word": "épidémie.",
+     "start": 60.318,
+     "end": 60.872
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu ressors avec ton croissant raté. Tu te dis que ces robots sont vraiment bêtes.",
+   "start": 61.262,
+   "end": 66.026,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 61.262,
+     "end": 61.404
+    },
+    {
+     "word": "ressors",
+     "start": 61.404,
+     "end": 61.904
+    },
+    {
+     "word": "avec",
+     "start": 61.904,
+     "end": 62.19
+    },
+    {
+     "word": "ton",
+     "start": 62.19,
+     "end": 62.397
+    },
+    {
+     "word": "croissant",
+     "start": 62.397,
+     "end": 63.02
+    },
+    {
+     "word": "raté.",
+     "start": 63.02,
+     "end": 63.365
+    },
+    {
+     "word": "Tu",
+     "start": 63.365,
+     "end": 63.525
+    },
+    {
+     "word": "te",
+     "start": 63.525,
+     "end": 63.684
+    },
+    {
+     "word": "dis",
+     "start": 63.684,
+     "end": 63.922
+    },
+    {
+     "word": "que",
+     "start": 63.922,
+     "end": 64.139
+    },
+    {
+     "word": "ces",
+     "start": 64.139,
+     "end": 64.356
+    },
+    {
+     "word": "robots",
+     "start": 64.356,
+     "end": 64.789
+    },
+    {
+     "word": "sont",
+     "start": 64.789,
+     "end": 65.064
+    },
+    {
+     "word": "vraiment",
+     "start": 65.064,
+     "end": 65.614
+    },
+    {
+     "word": "bêtes.",
+     "start": 65.614,
+     "end": 66.026
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Jeudi soir. Dernier essai, sous le détecteur de fumée. Il sonne.",
+   "start": 66.116,
+   "end": 69.881,
+   "words": [
+    {
+     "word": "Jeudi",
+     "start": 66.116,
+     "end": 66.461
+    },
+    {
+     "word": "soir.",
+     "start": 66.461,
+     "end": 66.806
+    },
+    {
+     "word": "Dernier",
+     "start": 66.806,
+     "end": 67.289
+    },
+    {
+     "word": "essai,",
+     "start": 67.289,
+     "end": 67.721
+    },
+    {
+     "word": "sous",
+     "start": 67.721,
+     "end": 68.009
+    },
+    {
+     "word": "le",
+     "start": 68.009,
+     "end": 68.153
+    },
+    {
+     "word": "détecteur",
+     "start": 68.153,
+     "end": 68.774
+    },
+    {
+     "word": "de",
+     "start": 68.774,
+     "end": 68.912
+    },
+    {
+     "word": "fumée.",
+     "start": 68.912,
+     "end": 69.325
+    },
+    {
+     "word": "Il",
+     "start": 69.325,
+     "end": 69.464
+    },
+    {
+     "word": "sonne.",
+     "start": 69.464,
+     "end": 69.881
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu recommences. Il sonne. Tu passes en rampant. Il sonne plus fort.",
+   "start": 70.171,
+   "end": 74.112,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 70.171,
+     "end": 70.309
+    },
+    {
+     "word": "recommences.",
+     "start": 70.309,
+     "end": 71.141
+    },
+    {
+     "word": "Il",
+     "start": 71.141,
+     "end": 71.279
+    },
+    {
+     "word": "sonne.",
+     "start": 71.279,
+     "end": 71.702
+    },
+    {
+     "word": "Tu",
+     "start": 71.702,
+     "end": 71.842
+    },
+    {
+     "word": "passes",
+     "start": 71.842,
+     "end": 72.265
+    },
+    {
+     "word": "en",
+     "start": 72.265,
+     "end": 72.408
+    },
+    {
+     "word": "rampant.",
+     "start": 72.408,
+     "end": 72.983
+    },
+    {
+     "word": "Il",
+     "start": 72.983,
+     "end": 73.127
+    },
+    {
+     "word": "sonne",
+     "start": 73.127,
+     "end": 73.479
+    },
+    {
+     "word": "plus",
+     "start": 73.479,
+     "end": 73.76
+    },
+    {
+     "word": "fort.",
+     "start": 73.76,
+     "end": 74.112
+    }
+   ]
+  },
+  {
+   "who": "puce",
+   "text": "Maman ? Si le monsieur trouve l'humain, il efface qui ?",
+   "start": 74.602,
+   "end": 77.837,
+   "words": [
+    {
+     "word": "Maman ?",
+     "start": 74.602,
+     "end": 74.991
+    },
+    {
+     "word": "Si",
+     "start": 75.069,
+     "end": 75.224
+    },
+    {
+     "word": "le",
+     "start": 75.224,
+     "end": 75.364
+    },
+    {
+     "word": "monsieur",
+     "start": 75.364,
+     "end": 75.924
+    },
+    {
+     "word": "trouve",
+     "start": 75.924,
+     "end": 76.344
+    },
+    {
+     "word": "l'humain,",
+     "start": 76.344,
+     "end": 76.97
+    },
+    {
+     "word": "il",
+     "start": 76.97,
+     "end": 77.109
+    },
+    {
+     "word": "efface",
+     "start": 77.109,
+     "end": 77.526
+    },
+    {
+     "word": "qui ?",
+     "start": 77.526,
+     "end": 77.76
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Personne, ma Puce. Au lit.",
+   "start": 78.527,
+   "end": 80.057,
+   "words": [
+    {
+     "word": "Personne,",
+     "start": 78.527,
+     "end": 79.147
+    },
+    {
+     "word": "ma",
+     "start": 79.147,
+     "end": 79.284
+    },
+    {
+     "word": "Puce.",
+     "start": 79.284,
+     "end": 79.629
+    },
+    {
+     "word": "Au",
+     "start": 79.629,
+     "end": 79.771
+    },
+    {
+     "word": "lit.",
+     "start": 79.771,
+     "end": 80.057
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle ment très bien, ta mère. Mais ses mains tremblent. Un robot, ça ne tremble pas.",
+   "start": 80.447,
+   "end": 85.388,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 80.447,
+     "end": 80.739
+    },
+    {
+     "word": "ment",
+     "start": 80.739,
+     "end": 81.031
+    },
+    {
+     "word": "très",
+     "start": 81.031,
+     "end": 81.322
+    },
+    {
+     "word": "bien,",
+     "start": 81.322,
+     "end": 81.687
+    },
+    {
+     "word": "ta",
+     "start": 81.687,
+     "end": 81.833
+    },
+    {
+     "word": "mère.",
+     "start": 81.833,
+     "end": 82.198
+    },
+    {
+     "word": "Mais",
+     "start": 82.198,
+     "end": 82.49
+    },
+    {
+     "word": "ses",
+     "start": 82.49,
+     "end": 82.709
+    },
+    {
+     "word": "mains",
+     "start": 82.709,
+     "end": 83.074
+    },
+    {
+     "word": "tremblent.",
+     "start": 83.074,
+     "end": 83.769
+    },
+    {
+     "word": "Un",
+     "start": 83.769,
+     "end": 83.908
+    },
+    {
+     "word": "robot,",
+     "start": 83.908,
+     "end": 84.325
+    },
+    {
+     "word": "ça",
+     "start": 84.325,
+     "end": 84.472
+    },
+    {
+     "word": "ne",
+     "start": 84.472,
+     "end": 84.62
+    },
+    {
+     "word": "tremble",
+     "start": 84.62,
+     "end": 85.138
+    },
+    {
+     "word": "pas.",
+     "start": 85.138,
+     "end": 85.388
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Demain, si tu sonnes, elle ne saura plus ton prénom.",
+   "start": 85.978,
+   "end": 89.037,
+   "words": [
+    {
+     "word": "Demain,",
+     "start": 85.978,
+     "end": 86.494
+    },
+    {
+     "word": "si",
+     "start": 86.494,
+     "end": 86.642
+    },
+    {
+     "word": "tu",
+     "start": 86.642,
+     "end": 86.789
+    },
+    {
+     "word": "sonnes,",
+     "start": 86.789,
+     "end": 87.294
+    },
+    {
+     "word": "elle",
+     "start": 87.294,
+     "end": 87.582
+    },
+    {
+     "word": "ne",
+     "start": 87.582,
+     "end": 87.726
+    },
+    {
+     "word": "saura",
+     "start": 87.726,
+     "end": 88.09
+    },
+    {
+     "word": "plus",
+     "start": 88.09,
+     "end": 88.381
+    },
+    {
+     "word": "ton",
+     "start": 88.381,
+     "end": 88.6
+    },
+    {
+     "word": "prénom.",
+     "start": 88.6,
+     "end": 89.037
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Sauf si tu n'es plus là.",
+   "start": 89.527,
+   "end": 90.939,
+   "words": [
+    {
+     "word": "Sauf",
+     "start": 89.527,
+     "end": 89.834
+    },
+    {
+     "word": "si",
+     "start": 89.834,
+     "end": 89.987
+    },
+    {
+     "word": "tu",
+     "start": 89.987,
+     "end": 90.141
+    },
+    {
+     "word": "n'es",
+     "start": 90.141,
+     "end": 90.431
+    },
+    {
+     "word": "plus",
+     "start": 90.431,
+     "end": 90.721
+    },
+    {
+     "word": "là.",
+     "start": 90.721,
+     "end": 90.939
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "23 h 50. La gare est vide. Tu as un sac, une passoire, et un billet pour n'importe où.",
+   "start": 91.629,
+   "end": 96.687,
+   "words": [
+    {
+     "word": "23",
+     "start": 91.629,
+     "end": 91.797
+    },
+    {
+     "word": "h",
+     "start": 91.797,
+     "end": 91.881
+    },
+    {
+     "word": "50.",
+     "start": 91.881,
+     "end": 92.134
+    },
+    {
+     "word": "La",
+     "start": 92.134,
+     "end": 92.289
+    },
+    {
+     "word": "gare",
+     "start": 92.289,
+     "end": 92.598
+    },
+    {
+     "word": "est",
+     "start": 92.598,
+     "end": 92.83
+    },
+    {
+     "word": "vide.",
+     "start": 92.83,
+     "end": 93.216
+    },
+    {
+     "word": "Tu",
+     "start": 93.216,
+     "end": 93.371
+    },
+    {
+     "word": "as",
+     "start": 93.371,
+     "end": 93.526
+    },
+    {
+     "word": "un",
+     "start": 93.526,
+     "end": 93.68
+    },
+    {
+     "word": "sac,",
+     "start": 93.68,
+     "end": 93.989
+    },
+    {
+     "word": "une",
+     "start": 93.989,
+     "end": 94.221
+    },
+    {
+     "word": "passoire,",
+     "start": 94.221,
+     "end": 94.878
+    },
+    {
+     "word": "et",
+     "start": 94.878,
+     "end": 95.024
+    },
+    {
+     "word": "un",
+     "start": 95.024,
+     "end": 95.17
+    },
+    {
+     "word": "billet",
+     "start": 95.17,
+     "end": 95.589
+    },
+    {
+     "word": "pour",
+     "start": 95.589,
+     "end": 95.869
+    },
+    {
+     "word": "n'importe",
+     "start": 95.869,
+     "end": 96.498
+    },
+    {
+     "word": "où.",
+     "start": 96.498,
+     "end": 96.687
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu passes devant les consignes. La 12. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée.",
+   "start": 96.777,
+   "end": 103.542,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 96.777,
+     "end": 96.919
+    },
+    {
+     "word": "passes",
+     "start": 96.919,
+     "end": 97.345
+    },
+    {
+     "word": "devant",
+     "start": 97.345,
+     "end": 97.77
+    },
+    {
+     "word": "les",
+     "start": 97.77,
+     "end": 97.981
+    },
+    {
+     "word": "consignes.",
+     "start": 97.981,
+     "end": 98.685
+    },
+    {
+     "word": "La",
+     "start": 98.685,
+     "end": 98.825
+    },
+    {
+     "word": "12.",
+     "start": 98.825,
+     "end": 99.049
+    },
+    {
+     "word": "C'est",
+     "start": 99.049,
+     "end": 99.421
+    },
+    {
+     "word": "là",
+     "start": 99.421,
+     "end": 99.57
+    },
+    {
+     "word": "qu'elle",
+     "start": 99.57,
+     "end": 100.056
+    },
+    {
+     "word": "t'a",
+     "start": 100.056,
+     "end": 100.264
+    },
+    {
+     "word": "trouvé,",
+     "start": 100.264,
+     "end": 100.749
+    },
+    {
+     "word": "il",
+     "start": 100.749,
+     "end": 100.935
+    },
+    {
+     "word": "y",
+     "start": 100.935,
+     "end": 101.029
+    },
+    {
+     "word": "a",
+     "start": 101.029,
+     "end": 101.122
+    },
+    {
+     "word": "dix-neuf",
+     "start": 101.122,
+     "end": 101.68
+    },
+    {
+     "word": "ans.",
+     "start": 101.68,
+     "end": 101.959
+    },
+    {
+     "word": "Dans",
+     "start": 101.959,
+     "end": 102.239
+    },
+    {
+     "word": "une",
+     "start": 102.239,
+     "end": 102.445
+    },
+    {
+     "word": "couveuse",
+     "start": 102.445,
+     "end": 102.993
+    },
+    {
+     "word": "oubliée.",
+     "start": 102.993,
+     "end": 103.542
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu as toujours la clé autour du cou. À côté, la 11 est ouverte. La 13 aussi. Vides.",
+   "start": 103.632,
+   "end": 108.514,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 103.632,
+     "end": 103.778
+    },
+    {
+     "word": "as",
+     "start": 103.778,
+     "end": 103.924
+    },
+    {
+     "word": "toujours",
+     "start": 103.924,
+     "end": 104.508
+    },
+    {
+     "word": "la",
+     "start": 104.508,
+     "end": 104.656
+    },
+    {
+     "word": "clé",
+     "start": 104.656,
+     "end": 104.878
+    },
+    {
+     "word": "autour",
+     "start": 104.878,
+     "end": 105.322
+    },
+    {
+     "word": "du",
+     "start": 105.322,
+     "end": 105.483
+    },
+    {
+     "word": "cou.",
+     "start": 105.483,
+     "end": 105.805
+    },
+    {
+     "word": "À",
+     "start": 105.805,
+     "end": 105.885
+    },
+    {
+     "word": "côté,",
+     "start": 105.885,
+     "end": 106.268
+    },
+    {
+     "word": "la",
+     "start": 106.268,
+     "end": 106.421
+    },
+    {
+     "word": "11",
+     "start": 106.421,
+     "end": 106.574
+    },
+    {
+     "word": "est",
+     "start": 106.574,
+     "end": 106.791
+    },
+    {
+     "word": "ouverte.",
+     "start": 106.791,
+     "end": 107.368
+    },
+    {
+     "word": "La",
+     "start": 107.368,
+     "end": 107.513
+    },
+    {
+     "word": "13",
+     "start": 107.513,
+     "end": 107.656
+    },
+    {
+     "word": "aussi.",
+     "start": 107.656,
+     "end": 108.085
+    },
+    {
+     "word": "Vides.",
+     "start": 108.085,
+     "end": 108.514
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Tu as oublié tes petits pois.",
+   "start": 109.104,
+   "end": 110.81,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 109.104,
+     "end": 109.251
+    },
+    {
+     "word": "as",
+     "start": 109.251,
+     "end": 109.397
+    },
+    {
+     "word": "oublié",
+     "start": 109.397,
+     "end": 109.835
+    },
+    {
+     "word": "tes",
+     "start": 109.835,
+     "end": 110.044
+    },
+    {
+     "word": "petits",
+     "start": 110.044,
+     "end": 110.462
+    },
+    {
+     "word": "pois.",
+     "start": 110.462,
+     "end": 110.81
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Si je reste, ils t'effacent. Tu m'oublieras.",
+   "start": 111.6,
+   "end": 114.188,
+   "words": [
+    {
+     "word": "Si",
+     "start": 111.6,
+     "end": 111.748
+    },
+    {
+     "word": "je",
+     "start": 111.748,
+     "end": 111.896
+    },
+    {
+     "word": "reste,",
+     "start": 111.896,
+     "end": 112.34
+    },
+    {
+     "word": "ils",
+     "start": 112.34,
+     "end": 112.548
+    },
+    {
+     "word": "t'effacent.",
+     "start": 112.548,
+     "end": 113.31
+    },
+    {
+     "word": "Tu",
+     "start": 113.31,
+     "end": 113.449
+    },
+    {
+     "word": "m'oublieras.",
+     "start": 113.449,
+     "end": 114.188
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Tu tenais dans ma main. J'étais programmée pour garder des enfants. Mais des enfants, il n'y en avait plus.",
+   "start": 114.678,
+   "end": 120.973,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 114.678,
+     "end": 114.824
+    },
+    {
+     "word": "tenais",
+     "start": 114.824,
+     "end": 115.26
+    },
+    {
+     "word": "dans",
+     "start": 115.26,
+     "end": 115.551
+    },
+    {
+     "word": "ma",
+     "start": 115.551,
+     "end": 115.693
+    },
+    {
+     "word": "main.",
+     "start": 115.693,
+     "end": 116.049
+    },
+    {
+     "word": "J'étais",
+     "start": 116.049,
+     "end": 116.548
+    },
+    {
+     "word": "programmée",
+     "start": 116.548,
+     "end": 117.233
+    },
+    {
+     "word": "pour",
+     "start": 117.233,
+     "end": 117.508
+    },
+    {
+     "word": "garder",
+     "start": 117.508,
+     "end": 117.919
+    },
+    {
+     "word": "des",
+     "start": 117.919,
+     "end": 118.131
+    },
+    {
+     "word": "enfants.",
+     "start": 118.131,
+     "end": 118.696
+    },
+    {
+     "word": "Mais",
+     "start": 118.696,
+     "end": 118.978
+    },
+    {
+     "word": "des",
+     "start": 118.978,
+     "end": 119.194
+    },
+    {
+     "word": "enfants,",
+     "start": 119.194,
+     "end": 119.769
+    },
+    {
+     "word": "il",
+     "start": 119.769,
+     "end": 119.913
+    },
+    {
+     "word": "n'y",
+     "start": 119.913,
+     "end": 120.137
+    },
+    {
+     "word": "en",
+     "start": 120.137,
+     "end": 120.287
+    },
+    {
+     "word": "avait",
+     "start": 120.287,
+     "end": 120.661
+    },
+    {
+     "word": "plus.",
+     "start": 120.661,
+     "end": 120.973
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Ils peuvent effacer ma mémoire. Toi, je t'ai rangé ailleurs.",
+   "start": 121.063,
+   "end": 124.592,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 121.063,
+     "end": 121.27
+    },
+    {
+     "word": "peuvent",
+     "start": 121.27,
+     "end": 121.755
+    },
+    {
+     "word": "effacer",
+     "start": 121.755,
+     "end": 122.239
+    },
+    {
+     "word": "ma",
+     "start": 122.239,
+     "end": 122.381
+    },
+    {
+     "word": "mémoire.",
+     "start": 122.381,
+     "end": 122.947
+    },
+    {
+     "word": "Toi,",
+     "start": 122.947,
+     "end": 123.23
+    },
+    {
+     "word": "je",
+     "start": 123.23,
+     "end": 123.376
+    },
+    {
+     "word": "t'ai",
+     "start": 123.376,
+     "end": 123.669
+    },
+    {
+     "word": "rangé",
+     "start": 123.669,
+     "end": 124.035
+    },
+    {
+     "word": "ailleurs.",
+     "start": 124.035,
+     "end": 124.592
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le train part. Sans toi.",
+   "start": 125.682,
+   "end": 127.094,
+   "words": [
+    {
+     "word": "Le",
+     "start": 125.682,
+     "end": 125.825
+    },
+    {
+     "word": "train",
+     "start": 125.825,
+     "end": 126.183
+    },
+    {
+     "word": "part.",
+     "start": 126.183,
+     "end": 126.541
+    },
+    {
+     "word": "Sans",
+     "start": 126.541,
+     "end": 126.817
+    },
+    {
+     "word": "toi.",
+     "start": 126.817,
+     "end": 127.094
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Tu trembles.",
+   "start": 127.684,
+   "end": 128.39,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 127.684,
+     "end": 127.812
+    },
+    {
+     "word": "trembles.",
+     "start": 127.812,
+     "end": 128.39
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "C'est un vieux modèle.",
+   "start": 128.48,
+   "end": 129.774,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 128.48,
+     "end": 128.839
+    },
+    {
+     "word": "un",
+     "start": 128.839,
+     "end": 128.983
+    },
+    {
+     "word": "vieux",
+     "start": 128.983,
+     "end": 129.342
+    },
+    {
+     "word": "modèle.",
+     "start": 129.342,
+     "end": 129.774
+    }
+   ]
+  }
+ ]
+}
