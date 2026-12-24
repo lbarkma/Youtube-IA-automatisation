@@ -6,8 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import roles as RO
 K = '/tmp/min1/'; VENTRE = [[.16, .46, -.30, .62], [.16, .46, -.34, .54]]
 
 # ---- A : le portique, vendredi
-RO.ecrire(K + 'p_A.json', [
-  RO.hero(parle=parle(7), marche=2.0, marche_t=[[R['e1'], R['e3']]], jambes=[[0, 'droit'], [R['f1'], 'penche'], [R['f2'], 'choc'], [R['g1'], 'droit'], [R['i1'], 'choc']],
+RO.ecrire(K + 'p_A.json', [   # ombre=True : images 1 à 203 seulement (a0 à c1) ; après, le portique vert jaunirait ce gris, les images viennent du rendu avec ombre=False
+  RO.hero(ombre=True, parle=parle(7), marche=2.0, marche_t=[[R['e1'], R['e3']]], jambes=[[0, 'droit'], [R['f1'], 'penche'], [R['f2'], 'choc'], [R['g1'], 'droit'], [R['i1'], 'choc']],
     geste=[[0, 'repos'], [R['b2'] + .10, ['repos', 'gratte']], [R['b3'], ['repos', 'pouce']], [R['c1'], 'repos'], [R['d3'], 'frotte'], [R['e1'], 'repos'], [R['e3'], 'coeur'], [R['f1'], VENTRE], [R['f3'], 'repos'], [R['g1'], VENTRE], [R['h1'], 'gratte'], [w(7, 'mise') - .05, 'hausse'], [R['i1'], 'joues']],
     expr=[[0, 'nervous'], [w(0, 'HUMAIN') - .1, 'scared'], [R['a1'], 'nervous'], [R['b3'], 'grin'], [R['d1'], 'nervous'], [R['e3'], 'relief_open'], [R['f1'], 'shock'], [R['f2'], 'scared'], [R['h1'], 'nervous'], [w(7, 'jour'), 'grin'], [E[7] + .4, 'nervous'], [R['i1'], 'shock']]),
   RO.inspecteur(parle=parle(2, 6), tient_t=[[0, [None, 'liste']], [R['g1'], [None, None]]], geste=[[0, ['hanche', 'gobelet']], [R['c1'], ['index_haut', 'gobelet']], [R['d1'], ['hanche', 'gobelet']], [R['g1'], ['hanche', 'menton']], [R['i1'], ['hanche', 'pointe']]], expr=[[0, 'stern'], [R['d3'], 'sly'], [R['e1'], 'stern'], [R['g1'], 'think'], [R['i1'], 'angry']]),

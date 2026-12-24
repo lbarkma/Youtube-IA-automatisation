@@ -15,10 +15,11 @@ def robot(nom, metal, graine, o=None, x=None, habit=None, pants=None, **r):
     return P(nom, habit or metal, dict({'robot': dict({'metal': metal}, **r)}, **(x or {})), graine, dict({'hat': None, 'boots': '#5a6488'}, **(o or {})), pants or '#6a7498', **perso)
 
 
-def hero(nom='hero', deguise=True, passoire=None, **k):   # sweat vert de la chaîne ; déguisé = passoire + peinture + carton
+def hero(nom='hero', deguise=True, passoire=None, ombre=False, **k):   # sweat vert de la chaîne ; déguisé = passoire + peinture + carton
     x = {'strings': '#e8f4e8'}
     if deguise: x.update(passoire='#9aa7bf', peinture=GRIS, carton=True)
     if passoire is not None: x['passoire'] = passoire and '#9aa7bf'
+    if ombre: x.update(passoire='#aba9a2', peinture='#a5a199')   # à l'ombre, le ciel bleuit tout : gris plus chaud, sinon le visage paraît bleu
     return P(nom, '#2f9a4a', x, 1, {'hair': '#3a2416'}, '#3a5088', W, **k)
 def maman(nom='maman', **k): return robot(nom, '#ff8a7a', 8, x={'lashes': True}, plaque='#fff1e8', forme='dome', dessus='ressort', torse='tablier', voyant='#ffd23a', **k)
 def puce(nom='puce', **k): return robot(nom, '#ffd23a', 12, o={'build': 'kid'}, x={'lashes': True}, plaque='#fffbe6', dessus='couettes', voyant='#ff6fa0', **k)
