@@ -83,3 +83,12 @@ def test_chiffres_un_jour_sur_deux(tmp_path):
             if s.kind == "missing":
                 assert len(d["items"]) == (25 if d["mot"] == "LETTER" else 23)
                 assert d["manque"].split(":")[1] not in {i[0].split(":")[1] for i in d["items"]}
+
+
+def test_legumes_apres_noel(tmp_path):
+    # 24/12 : édition légumes (graine 15), tous les emojis existent et les pluriels sont justes
+    from intrus import themes_longue
+    th = themes_longue.for_seed(15)
+    assert th["name"] == "Vegetables" and all((longue.EMO_DIR / f"{e}.png").exists() for e in th["pool"])
+    assert [longue.plural(w) for w in ("TOMATO", "BEANS", "CARROT")] == ["TOMATOES", "BEANS", "CARROTS"]
+    assert doublons.problemes(_fiche(15, tmp_path)) == []
