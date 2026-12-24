@@ -41,7 +41,7 @@ if s.dec == 'P':
     s.visible('inspecteur', [(0, R['c1']), (R['d1'], R['e1']), (R['f1'], R['h1']), (R['i2'], R['k1']), (R['n1'], R['n2']), (R['w1'], R['y1']), (R['gg1'], a)]); s.visible('insp_g', [(a, c)]); s.visible('insp_t', [(c, R['mm1'])]); s.visible('humain11', [(R['mm1'], R['ww1'])])
     pl = [p for p in V.file_attente() if not (abs(p[0]) < 3.3 and p[1] < 4.70)]; fo = V.foule(s.C, figurants(), pl, FPS, D, graine=5); [k.voir(enfants(o), (0, R['y1']), (R['cc1'], R['ww1'])) for o in fo]
     # les petits pois : du bas du carton jusque devant le portique
-    FX.poussiere(s.sc, FPS, T[12] + .08, (0, 1.88, 1.28), n=10, r=.055, dur=.45, coul='#ffffff')   # le nuage de l'éternuement
+    FX.gouttelettes(s.sc, FPS, T[12] + .06, (.0, 1.90, 1.22), n=22, r=.024)   # le nuage de l'éternuement
     pp = LR.petits_pois(FPS, R['h1'] + .12, (.02, 1.92, .55, .045), (.25, -1.55), n=30); k.voir(pp, (R['h1'], R['o1']))
     # la passoire tombe, roule longtemps, et s'arrête aux pieds de Boulon
     pa, t = LR.passoire_3d(), R['n2']; r = .21; x0, x1, y = -.05, 2.85, 1.05; tr = lambda x: (0, (x - x0) / r, 0)

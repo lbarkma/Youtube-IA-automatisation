@@ -54,8 +54,20 @@ def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1, e
         _montrer(o, f0, f1)
 
 
-def fumee(sc, fps, plages, pos, n=9, h=.55, r=.045, coul='#ffffff', graine=1):
-    g = np.random.default_rng(graine); m = uni(coul, .9, 0, .7)
+def gouttelettes(sc, fps, t0, pos, n=18, r=.022, dur=.42, portee=.42, coul='#e4f6ff', graine=1):
+    """Postillons d'un éternuement ou petit éclat d'eau : des gouttes partent en éventail dans le plan de l'image (caméra vers +y), ralentissent et tombent.
+    À préférer à poussiere() devant un visage, dont l'anneau vu par la tranche ressemble à une moustache blanche."""
+    g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; nb = max(4, int(dur * fps)); m = uni(coul, .35, 0, .35)
+    for i in range(n):
+        a = math.pi * 2 * (i + g.uniform(-.3, .3)) / n; d = portee * g.uniform(.55, 1.1); k = g.uniform(.55, 1.25); o = boule('goutte', (0, 0, 0), r * k, m, seg=14); o.visible_shadow = False
+        for j in range(nb + 1):
+            u = j / nb; e = 1 - (1 - u) ** 3; o.location = (pos[0] + d * e * math.cos(a), pos[1] - .10 * e, pos[2] + d * .7 * e * math.sin(a) - .22 * u * u); s = min(1, u * 5) * (1 - max(0, u - .6) / .4) + .001; o.scale = (s,) * 3; o.keyframe_insert('location', frame=f0 + j); o.keyframe_insert('scale', frame=f0 + j)
+        _montrer(o, f0, f0 + nb)
+
+
+def fumee(sc, fps, plages, pos, n=9, h=.55, r=.045, coul='#ffffff', graine=1, lum=.7):
+    """lum = lumière propre des volutes : .7 = blanc plat ; .2 = nuage modelé par le soleil (vapeur de train, grosses volutes)."""
+    g = np.random.default_rng(graine); m = uni(coul, .9, 0, lum)
     for a, b in plages:
         for i in range(n):
             v = int(g.uniform(.7, 1.0) * fps); f = int(round(a * fps)) + 1 + int(i * v / n); fin = int(round(b * fps)) + 1; o = boule('fumee', (0, 0, 0), r * g.uniform(.7, 1.3), m, seg=14); o.visible_shadow = False; x, y = g.uniform(-.09, .09), g.uniform(-.05, .05); ph = g.uniform(0, 6); d = f

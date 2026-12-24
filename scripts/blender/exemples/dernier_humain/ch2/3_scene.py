@@ -49,7 +49,7 @@ if s.dec == 'B':
     s.cartes(JS, pos); s.visible('inspecteur', [(R['i1'], D + 1)]); k.aller('inspecteur', [(0, I0), (R['i1'], I0), (FIN['i1'], I1), (R['o3'] - .06, I1), (R['o3'], IP), (D, IP)])
     s.placer('turbine', [(0, TU), (R['p1'], (.62, .02, 0)), (R['p3'], (.32, -.25, 0))]); s.placer('klaxon', [(0, KL), (R['p2'], (1.32, .08, 0)), (R['p3'], (1.62, -.10, 0))]); s.placer('puce', [(0, PU), (R['o1'], (1.42, -.30, 0)), (R['p3'], (2.12, -.28, 0))])
     V.foule(s.C, figurants(), [(-3.1, -1.5, 0), (-2.4, -2.0, 0), (-1.0, -2.1, 0), (.6, -2.2, 0), (1.9, -1.9, 0), (2.8, -1.8, 0), (4.6, -1.7, 0), (5.4, -1.2, 0)], FPS, D, graine=7)
-    [FX.fumee(s.sc, FPS, [(TA - .8, TA + 3.5)], (x, 3.35, .15), n=9, h=.9, r=.13) for x in (-7.6, -1.6, 1.6)]
+    [FX.fumee(s.sc, FPS, [(TA - .8, TA + 3.5)], (x, 3.35, .15), n=14, h=.8, r=.15, lum=.18, coul='#f4f1f6') for x in (-7.6, -1.6, 1.6)]
     ci = [LR.boite('ciel_bleu', (-30, -30, 26), (30, 30, 26.1), LR.uni('#4fb4ff', .9, 0, .9), 0)]; so = (2.4, 4.5, 23); ci += [LR.boule('soleil', so, 1.7, LR.uni('#ffd93a', .5, 0, 1.6), seg=32)] + [LR.boite('rayon', (-.22, 2.2, -.1), (.22, 3.3, .1), LR.uni('#ffc62e', .5, 0, 1.3), .1) for _ in range(12)]
     for i, o in enumerate(ci[2:]): o.location = so; o.rotation_euler.z = i * math.pi / 6; o.rotation_euler.z = i * math.pi / 6; o.keyframe_insert('rotation_euler', frame=1); o.rotation_euler.z += D * .6; o.keyframe_insert('rotation_euler', frame=temps.N); FX._lineaire(o)
     k.voir(ci, (R['q1'], D))
@@ -71,7 +71,7 @@ if s.dec == 'B':
     S('l3', (1.32, 1.18, 1.14), (1.32, 1.26, 1.12), (1.33, 2.1, 1.04), lens=38, fstop=5.6)
     pres('m1', I1, d=1.50, dx=.38, vise=1.27, z=1.38, lens=32, focus=co('inspecteur'))
     fixe('m2', (.60, .78, 1.36), (1.06, 2.15, 1.26), lens=32, focus=co('inspecteur'))
-    pres('n1', I1, d=.88, dx=.10, vise=1.56, z=1.52, av=.16, lens=40, focus=co('inspecteur'))
+    pres('n1', I1, d=.92, dx=.10, vise=1.47, z=1.46, av=.10, lens=38, focus=co('inspecteur'))
     S('n2', (-.45, .72, 1.50), (.65, .72, 1.50), (-.80, -.8, 1.42), (.85, -.8, 1.42), lens=26, fstop=5.6, lineaire=True)
     S('n3', (.95, .50, 1.46), (.95, .24, 1.47), (.95, -.72, 1.50), lens=32, focus=co('hero'))
     S('o1', (1.62, 1.02, .82), (1.56, .90, .86), (1.38, -.30, 1.05), lens=28, focus=co('puce'))

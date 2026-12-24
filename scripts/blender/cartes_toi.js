@@ -195,7 +195,7 @@ const SPR = {
   // 24/12 longue « dernier humain », chapitres 2 à 5 : pile à la fraise, machine à compter (compteur1/2/3), clé, brosse à dents, cahier trempé, tampon, petits pois, réveil, soupe, câble, boulons chauds, rapport
   pile: [0.16, (g) => { g.fillStyle = '#d8dce8'; g.beginPath(); g.roundRect(108, 10, 40, 30, 6); g.fill(); g.stroke(); g.fillStyle = '#ff5a7a'; g.beginPath(); g.roundRect(70, 34, 116, 206, 18); g.fill(); g.stroke(); g.fillStyle = '#2b3350'; g.beginPath(); g.roundRect(70, 146, 116, 94, 18); g.fill(); g.stroke();
           g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(128, 122); g.bezierCurveTo(88, 98, 100, 62, 128, 74); g.bezierCurveTo(156, 62, 168, 98, 128, 122); g.fill(); g.fillStyle = '#3fae5a'; g.beginPath(); g.ellipse(128, 70, 20, 8, 0, 0, 7); g.fill(); g.fillStyle = '#ffd23a'; g.beginPath(); g.moveTo(136, 158); g.lineTo(108, 198); g.lineTo(126, 198); g.lineTo(118, 230); g.lineTo(150, 188); g.lineTo(131, 188); g.closePath(); g.fill(); }],
-  compteur1: [0.42, (g) => COMPTEUR(g, 1)], compteur2: [0.42, (g) => COMPTEUR(g, 2)], compteur3: [0.42, (g) => COMPTEUR(g, 3)],
+  compteur1: [0.42, (g) => COMPTEUR(g, 1), undefined, 0.50], compteur2: [0.42, (g) => COMPTEUR(g, 2), undefined, 0.50], compteur3: [0.42, (g) => COMPTEUR(g, 3), undefined, 0.50],
   cle: [0.18, (g) => { g.lineWidth = 34; g.beginPath(); g.arc(128, 62, 34, 0, 7); g.stroke(); g.lineWidth = 17; g.strokeStyle = '#ffc62e'; g.stroke(); g.strokeStyle = INK_; g.lineWidth = 9; g.fillStyle = '#ffc62e'; g.beginPath(); g.moveTo(118, 100); g.lineTo(138, 100); g.lineTo(138, 178); g.lineTo(168, 178); g.lineTo(168, 198); g.lineTo(138, 198); g.lineTo(138, 212); g.lineTo(162, 212); g.lineTo(162, 232); g.lineTo(118, 232); g.closePath(); g.fill(); g.stroke(); }],
   brosse: [0.30, (g) => { g.fillStyle = '#ff5a8a'; g.beginPath(); g.roundRect(114, 70, 28, 178, 12); g.fill(); g.stroke(); g.beginPath(); g.roundRect(110, 8, 34, 74, 12); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(62, 14, 50, 60, 5); g.fill(); g.stroke(); g.fillStyle = '#8fe0ff'; g.fillRect(66, 34, 42, 20); g.lineWidth = 4; for (const y of [30, 44, 58]) { g.beginPath(); g.moveTo(64, y); g.lineTo(108, y); g.stroke(); } }],
   feuille: [0.30, (g) => { g.fillStyle = '#fffdf4'; g.beginPath(); g.roundRect(44, 16, 168, 224, 8); g.fill(); g.stroke(); g.fillStyle = '#9aa0b4'; for (let y = 52; y < 210; y += 26) g.fillRect(66, y, 124 - (y % 3) * 14, 8); g.fillStyle = '#8f9cba'; for (const [x, y, r] of [[98, 96, 17], [150, 140, 23], [116, 186, 13]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - r * 0.4, y); g.lineTo(x, y + r * 2.2); g.lineTo(x + r * 0.4, y); g.fill(); } }],
@@ -236,7 +236,7 @@ window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
   if (CACHE_.has(n)) return CACHE_.get(n); if (!(n in SPR)) return null;
   const r = SPR[n][2] ? 4 : 1, cv = document.createElement('canvas'); cv.width = cv.height = 256 * r; const g = cv.getContext('2d'); g.scale(r, r);   // 3e valeur = taille max en px de dessin (objet plus grand que le perso, ex. laisse)
   g.strokeStyle = INK_; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; SPR[n][1](g);
-  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2] }; CACHE_.set(n, o); return o; } };
+  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2], bord: SPR[n][3] }; CACHE_.set(n, o); return o; } };
 `;
 
 const LIB = path.join(__dirname, '..', '..', 'etsi', 'anim3d', 'lib', 'toi2d.js');
