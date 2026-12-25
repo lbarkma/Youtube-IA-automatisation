@@ -1,0 +1,1 @@
+{"name": "short_appel_tiktok", "dossier": "scripts/blender/exemples/appel_tiktok", "prep": ["python 2_persos.py"], "rendus": {"G": [[1, 32], [77, 119], [145, 167], [369, 397]], "P": [[33, 76], [120, 144], [168, 368]]}, "chunks": 20, "montage": "montage.json"}

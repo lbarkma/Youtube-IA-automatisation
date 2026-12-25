@@ -1,0 +1,130 @@
+{
+ "fps": 24,
+ "taille": [
+  1080,
+  1920
+ ],
+ "finition": {
+  "halo": 0.05,
+  "sat": 1.05,
+  "contraste": 0.05,
+  "net": 0.4
+ },
+ "plans": [
+  {
+   "src": "rendus/G",
+   "de": 0.0,
+   "duree": 1.33333
+  },
+  {
+   "src": "rendus/P",
+   "de": 1.3333333333333333,
+   "duree": 1.125
+  },
+  {
+   "src": "rendus/P",
+   "de": 2.4583333333333335,
+   "duree": 0.70833,
+   "secousse": [
+    0,
+    0.35,
+    14
+   ]
+  },
+  {
+   "src": "rendus/G",
+   "de": 3.1666666666666665,
+   "duree": 0.79167,
+   "insert": "rendus/inserts/i_notif",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.15625,
+    0.8009259259259259,
+    0.7583333333333333
+   ],
+   "ecran": "scripts/blender/exemples/appel_tiktok/ecran_notif",
+   "ecran_de": 0,
+   "secousse": [
+    0,
+    0.35,
+    14
+   ]
+  },
+  {
+   "src": "rendus/G",
+   "de": 3.9583333333333335,
+   "duree": 1.0,
+   "insert": "rendus/inserts/i_liste",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.15625,
+    0.8009259259259259,
+    0.7583333333333333
+   ],
+   "ecran": "scripts/blender/exemples/appel_tiktok/ecran_liste",
+   "ecran_de": 0
+  },
+  {
+   "src": "rendus/P",
+   "de": 4.958333333333333,
+   "duree": 1.04167
+  },
+  {
+   "src": "rendus/G",
+   "de": 6.0,
+   "duree": 0.95833
+  },
+  {
+   "src": "rendus/P",
+   "de": 6.958333333333333,
+   "duree": 1.25
+  },
+  {
+   "src": "rendus/P",
+   "de": 8.208333333333334,
+   "duree": 1.41667
+  },
+  {
+   "src": "rendus/P",
+   "de": 9.625,
+   "duree": 1.41667
+  },
+  {
+   "src": "rendus/P",
+   "de": 11.041666666666666,
+   "duree": 1.08333
+  },
+  {
+   "src": "rendus/P",
+   "de": 12.125,
+   "duree": 1.16667
+  },
+  {
+   "src": "rendus/P",
+   "de": 13.291666666666666,
+   "duree": 0.75
+  },
+  {
+   "src": "rendus/P",
+   "de": 14.041666666666666,
+   "duree": 1.29167,
+   "insert": "rendus/inserts/i_mot",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.15625,
+    0.8009259259259259,
+    0.7583333333333333
+   ],
+   "ecran": "scripts/blender/exemples/appel_tiktok/ecran_mot",
+   "ecran_de": 0
+  },
+  {
+   "src": "rendus/G",
+   "de": 15.333333333333334,
+   "duree": 1.20833
+  }
+ ]
+}
