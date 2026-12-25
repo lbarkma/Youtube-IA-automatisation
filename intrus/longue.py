@@ -72,6 +72,10 @@ def style_for(seed: int) -> dict:
 # 22/12 point stats : 17 à 25 % des spectateurs partaient avant 12 s, alors que le 1er niveau n'arrivait qu'à 14 s.
 # À partir de la graine 11 (23/12) : niveau 1 à la 1re image, règles en bandeau, 3 niveaux courts, mini-jeu après le niveau 2.
 DEBUT_DIRECT = 11
+# 25/12 : Fruit perd 12 points entre 15 et 36 s, pendant le mini-jeu « 3 différences » de 22 s placé après le niveau 2
+# (6 à 8 points pour Ocean et Cupcake, qui enchaînaient des niveaux) → 1er mini-jeu après le niveau 4, et un court.
+MINI_TARDIF = 15
+MINIS_COURTS = ("shadow", "zoom", "math", "next")
 SEARCH_DEBUT = 5.0
 
 
@@ -647,6 +651,9 @@ def build(seed: int = 1, levels: int | None = None, salt: int = 0, seen: set | N
     # le bonneteau (pic de « plus revus ») revient 3 fois : 2e, 7e et 12e mini-jeu
     rest = [m for m in minis if m != "shell"] * 2
     rng.shuffle(rest)
+    if seed >= MINI_TARDIF:
+        i = next(i for i, m in enumerate(rest) if m in MINIS_COURTS)
+        rest[0], rest[i] = rest[i], rest[0]
     seq = rest[:1] + ["shell"] + rest[1:5] + ["shell"] + rest[5:9] + ["shell"] + rest[9:]
     direct = seed >= DEBUT_DIRECT
     segs = [] if direct else [Seg("intro", 11.0), Seg("chapter", 3.0, dict(name="EASY", sub=f"LEVELS 1-{levels // 4}"))]
@@ -669,7 +676,7 @@ def build(seed: int = 1, levels: int | None = None, salt: int = 0, seen: set | N
         if direct and n <= 2:
             lv.data["bandeau"] = n
         segs.append(lv)
-        if n % 4 == (2 if direct else 0) and n < levels and seq:
+        if n % 4 == (2 if direct and seed < MINI_TARDIF else 0) and n < levels and seq:
             kind = seq.pop(0)
             k = kcount.get(kind, 0); kcount[kind] = k + 1
             segs.append(make_mini(kind, k, rng))

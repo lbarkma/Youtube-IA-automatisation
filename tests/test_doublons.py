@@ -92,3 +92,11 @@ def test_legumes_apres_noel(tmp_path):
     assert th["name"] == "Vegetables" and all((longue.EMO_DIR / f"{e}.png").exists() for e in th["pool"])
     assert [longue.plural(w) for w in ("TOMATO", "BEANS", "CARROT")] == ["TOMATOES", "BEANS", "CARROTS"]
     assert doublons.problemes(_fiche(15, tmp_path)) == []
+
+
+def test_premier_mini_jeu_apres_le_niveau_4():
+    # 25/12 : dès la graine 15, 4 niveaux d'affilée puis un mini-jeu court ; les longues d'avant ne changent pas
+    for seed in range(15, 25):
+        segs = longue.build(seed)
+        assert [s.kind for s in segs[:4]] == ["level"] * 4 and segs[4].kind in longue.MINIS_COURTS and segs[4].dur <= 14
+    assert longue.build(13)[2].kind == "pair" and longue.build(14)[2].kind in longue.DRAW
