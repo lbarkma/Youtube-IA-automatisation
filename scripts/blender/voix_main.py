@@ -54,9 +54,9 @@ def extraits(v, ligne, plages):
     return np.concatenate(out), cs
 
 
-def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=None, attente=None, garde=()):
+def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=None, attente=None, garde=(), fin=.55):
     """silences (ou attente, même chose) = {n° de réplique: secondes} : temps de jeu muet après la réplique (gag, regard). decale : n° de la 1re phrase neuve dans la bande neuve (quand un même passage de voix sert à deux Shorts).
-    garde : répliques dont on garde les silences (émotion)."""
+    garde : répliques dont on garde les silences (émotion). fin = secondes d'image après le dernier mot (.2 = coupe nette après le vote)."""
     silences = {**(silences or {}), **(attente or {})}
     Path(out).mkdir(parents=True, exist_ok=True); W = [dict(w=c['w'], s=c['s'], e=c['e']) for c in json.load(open(spec))['words']] if spec else []
     cap = lambda a, b: [c for c in W if a - .01 <= c['s'] < b - .02]
@@ -111,7 +111,7 @@ def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=Non
         else: G.append(c)
     C = G; S.append(np.zeros(int(.5 * SR))); x = np.concatenate(S).astype(np.float32)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', str(out) + '/voix.wav'], input=x.tobytes(), check=True)
-    json.dump({'duration': L[-1]['end'] + .55, 'lines': L}, open(Path(ici) / 'minutage.json', 'w'), ensure_ascii=False, indent=1); json.dump(C, open(str(out) + '/captions.json', 'w'), ensure_ascii=False)
+    json.dump({'duration': L[-1]['end'] + fin, 'lines': L}, open(Path(ici) / 'minutage.json', 'w'), ensure_ascii=False, indent=1); json.dump(C, open(str(out) + '/captions.json', 'w'), ensure_ascii=False)
     for i, l in enumerate(L): print(i, l['who'], l['start'], l['end'], l['text'])
 
 

@@ -1,5 +1,5 @@
 {
- "duration": 40.961999999999996,
+ "duration": 40.612,
  "lines": [
   {
    "who": "narr",
@@ -622,156 +622,156 @@
    ]
   },
   {
-   "who": "lea",
-   "text": "Ce soir, c'est ciné, toi et moi ?",
+   "who": "narr",
+   "text": "Et toi, ton prix… c'est combien ?",
    "start": 33.35,
    "end": 35.291,
    "words": [
     {
-     "word": "Ce",
+     "word": "Et",
      "start": 33.35,
-     "end": 33.496
+     "end": 33.503
     },
     {
-     "word": "soir,",
-     "start": 33.496,
-     "end": 33.861
+     "word": "toi,",
+     "start": 33.503,
+     "end": 33.809
+    },
+    {
+     "word": "ton",
+     "start": 33.809,
+     "end": 34.039
+    },
+    {
+     "word": "prix…",
+     "start": 34.039,
+     "end": 34.389
     },
     {
      "word": "c'est",
-     "start": 33.861,
-     "end": 34.226
+     "start": 34.389,
+     "end": 34.738
+    },
+    {
+     "word": "combien ?",
+     "start": 34.738,
+     "end": 35.228
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Ce soir, c'est ciné, toi et moi ?",
+   "start": 35.381,
+   "end": 37.322,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 35.381,
+     "end": 35.527
+    },
+    {
+     "word": "soir,",
+     "start": 35.527,
+     "end": 35.892
+    },
+    {
+     "word": "c'est",
+     "start": 35.892,
+     "end": 36.258
     },
     {
      "word": "ciné,",
-     "start": 34.226,
-     "end": 34.602
+     "start": 36.258,
+     "end": 36.633
     },
     {
      "word": "toi",
-     "start": 34.602,
-     "end": 34.828
+     "start": 36.633,
+     "end": 36.859
     },
     {
      "word": "et",
-     "start": 34.828,
-     "end": 34.978
+     "start": 36.859,
+     "end": 37.009
     },
     {
      "word": "moi ?",
-     "start": 34.978,
-     "end": 35.213
+     "start": 37.009,
+     "end": 37.244
     }
    ]
   },
   {
    "who": "narr",
    "text": "A : tu pars avec Léa. B : tu vas à la fête de Théo.",
-   "start": 35.381,
-   "end": 38.381,
-   "words": [
-    {
-     "word": "A :",
-     "start": 35.381,
-     "end": 35.477
-    },
-    {
-     "word": "tu",
-     "start": 35.572,
-     "end": 35.764
-    },
-    {
-     "word": "pars",
-     "start": 35.764,
-     "end": 36.062
-    },
-    {
-     "word": "avec",
-     "start": 36.062,
-     "end": 36.36
-    },
-    {
-     "word": "Léa.",
-     "start": 36.36,
-     "end": 36.658
-    },
-    {
-     "word": "B :",
-     "start": 36.658,
-     "end": 36.753
-    },
-    {
-     "word": "tu",
-     "start": 36.849,
-     "end": 37.041
-    },
-    {
-     "word": "vas",
-     "start": 37.041,
-     "end": 37.296
-    },
-    {
-     "word": "à",
-     "start": 37.296,
-     "end": 37.381
-    },
-    {
-     "word": "la",
-     "start": 37.381,
-     "end": 37.551
-    },
-    {
-     "word": "fête",
-     "start": 37.551,
-     "end": 37.853
-    },
-    {
-     "word": "de",
-     "start": 37.853,
-     "end": 38.004
-    },
-    {
-     "word": "Théo.",
-     "start": 38.004,
-     "end": 38.381
-    }
-   ]
-  },
-  {
-   "who": "narr",
-   "text": "Et toi, ton prix… c'est combien ?",
-   "start": 38.471,
+   "start": 37.412,
    "end": 40.412,
    "words": [
     {
-     "word": "Et",
-     "start": 38.471,
-     "end": 38.624
+     "word": "A :",
+     "start": 37.412,
+     "end": 37.508
     },
     {
-     "word": "toi,",
-     "start": 38.624,
-     "end": 38.93
+     "word": "tu",
+     "start": 37.604,
+     "end": 37.795
     },
     {
-     "word": "ton",
-     "start": 38.93,
-     "end": 39.16
+     "word": "pars",
+     "start": 37.795,
+     "end": 38.093
     },
     {
-     "word": "prix…",
-     "start": 39.16,
-     "end": 39.51
+     "word": "avec",
+     "start": 38.093,
+     "end": 38.391
     },
     {
-     "word": "c'est",
-     "start": 39.51,
-     "end": 39.86
+     "word": "Léa.",
+     "start": 38.391,
+     "end": 38.689
     },
     {
-     "word": "combien ?",
-     "start": 39.86,
-     "end": 40.35
+     "word": "B :",
+     "start": 38.689,
+     "end": 38.785
+    },
+    {
+     "word": "tu",
+     "start": 38.88,
+     "end": 39.072
+    },
+    {
+     "word": "vas",
+     "start": 39.072,
+     "end": 39.327
+    },
+    {
+     "word": "à",
+     "start": 39.327,
+     "end": 39.412
+    },
+    {
+     "word": "la",
+     "start": 39.412,
+     "end": 39.582
+    },
+    {
+     "word": "fête",
+     "start": 39.582,
+     "end": 39.884
+    },
+    {
+     "word": "de",
+     "start": 39.884,
+     "end": 40.035
+    },
+    {
+     "word": "Théo.",
+     "start": 40.035,
+     "end": 40.412
     }
    ]
   }

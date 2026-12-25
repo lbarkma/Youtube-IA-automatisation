@@ -280,7 +280,7 @@ def plan_short(episode: int, past: list[dict], used: set[str], attempts: int = 1
     for k in range(attempts):
         ep = short.build(episode, seed_for(episode, k), past=past)
         title, desc = metadata(episode, ep, used, recent_hooks)
-        fiche = {"seed": ep.seed, "title": title, "objects": [lv.obj for lv in ep.levels], "look": ep.look,
+        fiche = {"seed": ep.seed, "title": title, "objects": [lv.obj for lv in ep.levels], "look": ep.look, "hook": ep.hook,
                  "desc_id": desc_id(episode), "sig": anti_doublon.signature(short.first_frame(ep))}
         pbs = anti_doublon.problems(fiche, past)
         if not pbs:
@@ -367,7 +367,7 @@ def main() -> int:
     summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
     history["episodes"].append({"ep": episode, "date": today, "slot": current_slot(now), "seed": seed, "video_id": vid, "title": title,
                                 "theme": theme, "objects": [lv.obj for lv in ep.levels],
-                                **{k: fiche[k] for k in ("look", "desc_id", "sig") if k in fiche}})
+                                **{k: fiche[k] for k in ("look", "hook", "desc_id", "sig") if k in fiche}})
     save_history(history)
     return 0
 

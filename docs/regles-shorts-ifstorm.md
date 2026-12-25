@@ -178,7 +178,19 @@ Relevé Studio du 24/12 vers 14h20 :
 
 **Ce qui est supposé** (un seul gros succès ne prouve rien ; Noël et le hasard ont pu aider)
 - MAMIE, NOTE et CHANCES sont construits pareil. TRAHISON, ÂGE MENTAL, ÉCRAN et COMPTE EN BANQUE sont plutôt des galeries : 5 ou 6 personnes, une blague chacune, et un choix qui arrive dans les dernières secondes. MENSONGES est entre les deux (galerie au début, histoire de la bague ensuite).
-- La courbe de rétention de MAMIE n'est pas encore dans Studio. À relire à partir du 25/12.
+
+**Relevé du 25/12 à 12h10 (48 h après la sortie de MAMIE)**
+- MAMIE : 122 700 vues, 76,8 % ont continué, 1:01 regardée sur 1:15 (81 %), +236 abonnés. Public : 45 % de 35-54 ans, 23 % de 13-17 ans, 99,7 % du temps vu par des non-abonnés, télé 46 % du temps.
+- MENSONGES à 24 h : 17 200 vues, 72,6 % ont continué, 0:45 sur 0:50 (90 %), +47 abonnés. À 2 h 30 il en était à 1 600 vues et 63,4 % : **ne jamais juger un Short avant 24 h**.
+- Courbe de MAMIE (un chiffre au-dessus de 100 % = des gens la revoient) : 128 % au départ, 101 % à 10 s, 91 % à 20 s, 87 % à 30 s, 83 % à 40 s, 80 % à 50 s, 76 % à 60 s, 72 % à 68 s. Aucune réplique ne fait partir les gens : seulement 15 points perdus entre 30 et 68 s.
+- **La chute arrive au vote** : 72 % quand « A : Mamie… » commence (68 s), 42 % à 72 s, 35 % à la fin. La dernière question (« Et ta mamie à toi… ») n'est donc entendue que par 4 personnes sur 10.
+- CHANCES : la même marche, plus petite (73 % à 49 s, 55 % à la fin) ; TikTok FOIS : 29 % puis 11 % pendant un vote de 6 s.
+
+**À appliquer au vote** (déduit de 3 courbes, à confirmer avec les Shorts du 29 au 31/12)
+- Pas de « Alors, tu choisis qui ? » qui annonce la fin : enchaîner directement sur « A : … B : … ».
+- A et B en 3 à 4 s au total, sans expliquer ce que chaque choix change.
+- La question au spectateur se pose AVANT le vote, quand 7 personnes sur 10 sont encore là. Le vote est la dernière chose qu'on entend, puis coupe nette.
+- Essai : TRAHISON (29/12) finit sur le vote ; ÂGE MENTAL (30/12) et APPEL (31/12) gardent la question à la fin. Comparer les dernières secondes des trois courbes.
 
 **La structure à reprendre**
 1. **Quelqu'un que tout le monde a** (mamie, papa, petite sœur, chien, meilleur ami), seul dans la 1re image, avec un petit chiffre rouge qui fait mal.
@@ -187,7 +199,7 @@ Relevé Studio du 24/12 vers 14h20 :
 4. **Une petite faute ordinaire au début** (« Dimanche prochain ! »), qui revient plus loin.
 5. **Un retournement vers la moitié** : le chiffre ne voulait pas dire ce qu'on croyait, et c'est ta faute (« Ce n'est pas le temps qu'il lui reste. C'est le nombre de fois où TOI, tu viendras. »).
 6. **Un choix entre deux personnes**, avec une heure limite. Le bon test : le spectateur peut défendre son vote avec une phrase que sa famille dit déjà.
-7. **La dernière phrase demande sa réponse à lui** (« Et ta mamie à toi… il te reste combien de fois ? »).
+7. **Une phrase demande sa réponse à lui** (« Et ta mamie à toi… il te reste combien de fois ? »), juste avant le vote plutôt qu'après (voir la courbe ci-dessus).
 8. **60 à 75 s si l'histoire le mérite.** On ne coupe plus une bonne histoire à 35 s, et on n'allonge jamais une galerie.
 
 **Rythme** : viser un Short sur deux de ce type. Changer à chaque fois la personne, l'unité du chiffre et la faute, parce qu'une copie fait moins que l'original (NOTE 59 500, puis CHANCES 21 800).
