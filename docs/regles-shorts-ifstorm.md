@@ -140,6 +140,12 @@ Relevé Studio du 24/12 vers 14h20 :
 - **La chute arrive au vote** : 72 % quand « A : Mamie… » commence (68 s), 42 % à 72 s, 35 % à la fin. La dernière question (« Et ta mamie à toi… ») n'est donc entendue que par 4 personnes sur 10.
 - CHANCES : la même marche, plus petite (73 % à 49 s, 55 % à la fin) ; TikTok FOIS : 29 % puis 11 % pendant un vote de 6 s.
 
+**La question « Et si… » s'entend dès 0 s** (25/12 au soir)
+- SECRET ouvre sur une réplique (« Au-dessus de ton prof… ») et la question n'arrive qu'à 2,5 s : 60 % ont continué, 1 200 vues à 7 h 30. MENSONGES en avait 10 500 et MAMIE 25 100 au même âge, avec la question dès 0 s. Noël a pu jouer aussi.
+- La 1re image montre une seule personne en grand avec son chiffre, la 1re coupe tombe vers 0,5 s, et aucun plan large fixe avant 3 s.
+- Un Short déjà monté se corrige sans rendu ni voix : `scripts/blender/debut_rapide.py` échange la 1re réplique et la question. Fait pour les 26, 27 et 28/12.
+- MENSONGES : sur 26 commentaires lus, 21 choisissent A et 1 choisit B. Un vote trop facile fait moins parler que MAMIE : les deux choix doivent pouvoir se défendre.
+
 **À appliquer au vote** (déduit de 3 courbes, à confirmer avec les Shorts du 29 au 31/12)
 - Pas de « Alors, tu choisis qui ? » qui annonce la fin : enchaîner directement sur « A : … B : … ».
 - A et B en 3 à 4 s au total, sans expliquer ce que chaque choix change.
