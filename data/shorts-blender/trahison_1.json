@@ -134,6 +134,11 @@
      "show": "15 € devient JAMAIS"
     },
     {
+     "who": "narr",
+     "text": "Et toi, ton prix… c'est combien ?",
+     "show": "? au-dessus du héros"
+    },
+    {
      "who": "lea",
      "text": "[playfully] Ce soir, c'est ciné, toi et moi ?",
      "show": "deux places de cinéma"
@@ -141,11 +146,6 @@
     {
      "who": "narr",
      "text": "A : tu pars avec Léa. B : tu vas à la fête de Théo."
-    },
-    {
-     "who": "narr",
-     "text": "Et toi, ton prix… c'est combien ?",
-     "show": "? au-dessus du héros"
     }
    ]
   }
