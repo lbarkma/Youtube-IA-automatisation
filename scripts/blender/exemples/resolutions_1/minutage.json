@@ -2,88 +2,88 @@
  "duration": 34.637,
  "lines": [
   {
-   "who": "narr",
-   "text": "Et si chaque RÉSOLUTION du Nouvel An devenait OBLIGATOIRE ?",
+   "who": "theo",
+   "text": "Au secours, mon gâteau s'envole !",
    "start": 0.0,
-   "end": 3.471,
+   "end": 1.941,
    "words": [
     {
-     "word": "Et",
+     "word": "Au",
      "start": 0.0,
-     "end": 0.149
+     "end": 0.14
     },
     {
-     "word": "si",
-     "start": 0.149,
-     "end": 0.297
+     "word": "secours,",
+     "start": 0.14,
+     "end": 0.7
     },
     {
-     "word": "chaque",
-     "start": 0.297,
-     "end": 0.744
+     "word": "mon",
+     "start": 0.7,
+     "end": 0.91
     },
     {
-     "word": "RÉSOLUTION",
-     "start": 0.744,
-     "end": 1.432
+     "word": "gâteau",
+     "start": 0.91,
+     "end": 1.322
     },
     {
-     "word": "du",
-     "start": 1.432,
-     "end": 1.57
-    },
-    {
-     "word": "Nouvel",
-     "start": 1.57,
-     "end": 1.983
-    },
-    {
-     "word": "An",
-     "start": 1.983,
-     "end": 2.119
-    },
-    {
-     "word": "devenait",
-     "start": 2.119,
-     "end": 2.662
-    },
-    {
-     "word": "OBLIGATOIRE ?",
-     "start": 2.662,
-     "end": 3.409
+     "word": "s'envole !",
+     "start": 1.322,
+     "end": 1.872
     }
    ]
   },
   {
-   "who": "theo",
-   "text": "Au secours, mon gâteau s'envole !",
-   "start": 3.561,
+   "who": "narr",
+   "text": "Et si chaque RÉSOLUTION du Nouvel An devenait OBLIGATOIRE ?",
+   "start": 2.031,
    "end": 5.502,
    "words": [
     {
-     "word": "Au",
-     "start": 3.561,
-     "end": 3.701
+     "word": "Et",
+     "start": 2.031,
+     "end": 2.18
     },
     {
-     "word": "secours,",
-     "start": 3.701,
-     "end": 4.261
+     "word": "si",
+     "start": 2.18,
+     "end": 2.329
     },
     {
-     "word": "mon",
-     "start": 4.261,
-     "end": 4.471
+     "word": "chaque",
+     "start": 2.329,
+     "end": 2.775
     },
     {
-     "word": "gâteau",
-     "start": 4.471,
-     "end": 4.883
+     "word": "RÉSOLUTION",
+     "start": 2.775,
+     "end": 3.463
     },
     {
-     "word": "s'envole !",
-     "start": 4.883,
-     "end": 5.433
+     "word": "du",
+     "start": 3.463,
+     "end": 3.601
+    },
+    {
+     "word": "Nouvel",
+     "start": 3.601,
+     "end": 4.014
+    },
+    {
+     "word": "An",
+     "start": 4.014,
+     "end": 4.15
+    },
+    {
+     "word": "devenait",
+     "start": 4.15,
+     "end": 4.693
+    },
+    {
+     "word": "OBLIGATOIRE ?",
+     "start": 4.693,
+     "end": 5.44
     }
    ]
   },

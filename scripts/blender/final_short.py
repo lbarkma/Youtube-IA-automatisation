@@ -30,9 +30,7 @@ def mixer(voix, D, bruits, ambiances, musiques, bpm=100):
 
 def sous_titre(im, txt, dt, jaune, y0=1500):
     d = ImageDraw.Draw(im); n = 96; f = FT(n); lignes, cur = [], []
-    while n > 84 and 900 < d.textlength(txt, font=f): n -= 4; f = FT(n)   # un peu plus petit plutôt qu'un mot seul sur sa ligne
-    if d.textlength(txt, font=f) > 900: n = 96; f = FT(n)
-    for m in re.split(r'[ \n]+', txt.strip(' \n')):   # l'espace insécable de « argent ? » ne coupe pas la ligne
+    for m in txt.split():
         if cur and d.textlength(' '.join(cur + [m]), font=f) > 900: lignes.append(cur); cur = []
         cur.append(m)
     lignes.append(cur)
@@ -59,7 +57,7 @@ def cartouches(im, t, choix, ys=(1325, 1455)):
 def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix=(), jaune='', bpm=100, fps=24, hauteurs=(), y_choix=(1325, 1455)):
     """hauteurs = [(t0, t1, y)] : sous-titres placés ailleurs pendant ces plans (jamais sur un visage : souvent entre le chiffre et la tête)."""
     tmp = tempfile.mkdtemp(); ST.ecrire(mixer(voix, D, bruits, ambiances, musiques, bpm), tmp + '/s.wav'); caps = json.load(open(captions))
-    J = re.compile(rf"^(\d+|{jaune})[!?.…,:»\s]*$" if jaune else r'^\d+$', re.I); vote = (choix[0][0], choix[0][1]) if choix else (1e9, 1e9)
+    J = re.compile(rf"^(\d+|{jaune})[!?.…,:»]*$" if jaune else r'^\d+$', re.I); vote = (choix[0][0], choix[0][1]) if choix else (1e9, 1e9)
     i = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-'], stdout=subprocess.PIPE)
     o = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', tmp + '/s.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-map_metadata', '-1', '-movflags', '+faststart', '-shortest', sortie], stdin=subprocess.PIPE)

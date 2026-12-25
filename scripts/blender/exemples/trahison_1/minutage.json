@@ -1,99 +1,99 @@
 {
- "duration": 40.612,
+ "duration": 40.961999999999996,
  "lines": [
   {
-   "who": "narr",
-   "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?",
+   "who": "theo",
+   "text": "Moi, te trahir ? Jamais de la vie !",
    "start": 0.0,
-   "end": 2.941,
+   "end": 2.059,
    "words": [
     {
-     "word": "Et",
+     "word": "Moi,",
      "start": 0.0,
-     "end": 0.167
-    },
-    {
-     "word": "si",
-     "start": 0.167,
-     "end": 0.334
-    },
-    {
-     "word": "tu",
-     "start": 0.334,
-     "end": 0.501
-    },
-    {
-     "word": "voyais",
-     "start": 0.501,
-     "end": 0.92
-    },
-    {
-     "word": "pour",
-     "start": 0.92,
-     "end": 1.2
-    },
-    {
-     "word": "COMBIEN",
-     "start": 1.2,
-     "end": 1.69
-    },
-    {
-     "word": "chacun",
-     "start": 1.69,
-     "end": 2.109
+     "end": 0.291
     },
     {
      "word": "te",
-     "start": 2.109,
-     "end": 2.249
+     "start": 0.291,
+     "end": 0.437
     },
     {
-     "word": "TRAHIRAIT ?",
-     "start": 2.249,
-     "end": 2.879
+     "word": "trahir ?",
+     "start": 0.437,
+     "end": 0.873
+    },
+    {
+     "word": "Jamais",
+     "start": 0.95,
+     "end": 1.407
+    },
+    {
+     "word": "de",
+     "start": 1.407,
+     "end": 1.56
+    },
+    {
+     "word": "la",
+     "start": 1.56,
+     "end": 1.726
+    },
+    {
+     "word": "vie !",
+     "start": 1.726,
+     "end": 1.976
     }
    ]
   },
   {
-   "who": "theo",
-   "text": "Moi, te trahir ? Jamais de la vie !",
-   "start": 3.031,
+   "who": "narr",
+   "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?",
+   "start": 2.149,
    "end": 5.09,
    "words": [
     {
-     "word": "Moi,",
-     "start": 3.031,
-     "end": 3.322
+     "word": "Et",
+     "start": 2.149,
+     "end": 2.316
+    },
+    {
+     "word": "si",
+     "start": 2.316,
+     "end": 2.483
+    },
+    {
+     "word": "tu",
+     "start": 2.483,
+     "end": 2.649
+    },
+    {
+     "word": "voyais",
+     "start": 2.649,
+     "end": 3.069
+    },
+    {
+     "word": "pour",
+     "start": 3.069,
+     "end": 3.349
+    },
+    {
+     "word": "COMBIEN",
+     "start": 3.349,
+     "end": 3.838
+    },
+    {
+     "word": "chacun",
+     "start": 3.838,
+     "end": 4.258
     },
     {
      "word": "te",
-     "start": 3.322,
-     "end": 3.468
+     "start": 4.258,
+     "end": 4.398
     },
     {
-     "word": "trahir ?",
-     "start": 3.468,
-     "end": 3.905
-    },
-    {
-     "word": "Jamais",
-     "start": 3.981,
-     "end": 4.438
-    },
-    {
-     "word": "de",
-     "start": 4.438,
-     "end": 4.591
-    },
-    {
-     "word": "la",
-     "start": 4.591,
-     "end": 4.757
-    },
-    {
-     "word": "vie !",
-     "start": 4.757,
-     "end": 5.007
+     "word": "TRAHIRAIT ?",
+     "start": 4.398,
+     "end": 5.027
     }
    ]
   },
@@ -622,156 +622,156 @@
    ]
   },
   {
-   "who": "narr",
-   "text": "Et toi, ton prix… c'est combien ?",
+   "who": "lea",
+   "text": "Ce soir, c'est ciné, toi et moi ?",
    "start": 33.35,
    "end": 35.291,
    "words": [
     {
-     "word": "Et",
-     "start": 33.35,
-     "end": 33.503
-    },
-    {
-     "word": "toi,",
-     "start": 33.503,
-     "end": 33.809
-    },
-    {
-     "word": "ton",
-     "start": 33.809,
-     "end": 34.039
-    },
-    {
-     "word": "prix…",
-     "start": 34.039,
-     "end": 34.389
-    },
-    {
-     "word": "c'est",
-     "start": 34.389,
-     "end": 34.738
-    },
-    {
-     "word": "combien ?",
-     "start": 34.738,
-     "end": 35.228
-    }
-   ]
-  },
-  {
-   "who": "lea",
-   "text": "Ce soir, c'est ciné, toi et moi ?",
-   "start": 35.381,
-   "end": 37.322,
-   "words": [
-    {
      "word": "Ce",
-     "start": 35.381,
-     "end": 35.527
+     "start": 33.35,
+     "end": 33.496
     },
     {
      "word": "soir,",
-     "start": 35.527,
-     "end": 35.892
+     "start": 33.496,
+     "end": 33.861
     },
     {
      "word": "c'est",
-     "start": 35.892,
-     "end": 36.258
+     "start": 33.861,
+     "end": 34.226
     },
     {
      "word": "ciné,",
-     "start": 36.258,
-     "end": 36.633
+     "start": 34.226,
+     "end": 34.602
     },
     {
      "word": "toi",
-     "start": 36.633,
-     "end": 36.859
+     "start": 34.602,
+     "end": 34.828
     },
     {
      "word": "et",
-     "start": 36.859,
-     "end": 37.009
+     "start": 34.828,
+     "end": 34.978
     },
     {
      "word": "moi ?",
-     "start": 37.009,
-     "end": 37.244
+     "start": 34.978,
+     "end": 35.213
     }
    ]
   },
   {
    "who": "narr",
    "text": "A : tu pars avec Léa. B : tu vas à la fête de Théo.",
-   "start": 37.412,
-   "end": 40.412,
+   "start": 35.381,
+   "end": 38.381,
    "words": [
     {
      "word": "A :",
-     "start": 37.412,
-     "end": 37.508
+     "start": 35.381,
+     "end": 35.477
     },
     {
      "word": "tu",
-     "start": 37.604,
-     "end": 37.795
+     "start": 35.572,
+     "end": 35.764
     },
     {
      "word": "pars",
-     "start": 37.795,
-     "end": 38.093
+     "start": 35.764,
+     "end": 36.062
     },
     {
      "word": "avec",
-     "start": 38.093,
-     "end": 38.391
+     "start": 36.062,
+     "end": 36.36
     },
     {
      "word": "Léa.",
-     "start": 38.391,
-     "end": 38.689
+     "start": 36.36,
+     "end": 36.658
     },
     {
      "word": "B :",
-     "start": 38.689,
-     "end": 38.785
+     "start": 36.658,
+     "end": 36.753
     },
     {
      "word": "tu",
-     "start": 38.88,
-     "end": 39.072
+     "start": 36.849,
+     "end": 37.041
     },
     {
      "word": "vas",
-     "start": 39.072,
-     "end": 39.327
+     "start": 37.041,
+     "end": 37.296
     },
     {
      "word": "à",
-     "start": 39.327,
-     "end": 39.412
+     "start": 37.296,
+     "end": 37.381
     },
     {
      "word": "la",
-     "start": 39.412,
-     "end": 39.582
+     "start": 37.381,
+     "end": 37.551
     },
     {
      "word": "fête",
-     "start": 39.582,
-     "end": 39.884
+     "start": 37.551,
+     "end": 37.853
     },
     {
      "word": "de",
-     "start": 39.884,
-     "end": 40.035
+     "start": 37.853,
+     "end": 38.004
     },
     {
      "word": "Théo.",
-     "start": 40.035,
-     "end": 40.412
+     "start": 38.004,
+     "end": 38.381
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi, ton prix… c'est combien ?",
+   "start": 38.471,
+   "end": 40.412,
+   "words": [
+    {
+     "word": "Et",
+     "start": 38.471,
+     "end": 38.624
+    },
+    {
+     "word": "toi,",
+     "start": 38.624,
+     "end": 38.93
+    },
+    {
+     "word": "ton",
+     "start": 38.93,
+     "end": 39.16
+    },
+    {
+     "word": "prix…",
+     "start": 39.16,
+     "end": 39.51
+    },
+    {
+     "word": "c'est",
+     "start": 39.51,
+     "end": 39.86
+    },
+    {
+     "word": "combien ?",
+     "start": 39.86,
+     "end": 40.35
     }
    ]
   }

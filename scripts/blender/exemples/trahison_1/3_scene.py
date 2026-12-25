@@ -18,11 +18,10 @@ if s.dec == 'A':
     pl = FAC.amphi(s.sc, 'AMITIÉ', ('Les vrais', 'Les faux'), camembert='1 ami sur 3'); FAC.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; r0 = pl['rangs'][0]; y0, z0 = r0[0][1:]; HX, TX, LX, PR = -.42, .52, -1.36, (.55, 4.35, .16); F0 = 1.36; M = (HX + TX) / 2; ML = (HX + LX) / 2
     s.cartes(JS, {'hero': (HX, y0, z0), 'theo': (TX, y0, z0), 'lea': (LX, y0, z0), 'prof': PR})
     S('a0', (TX + .24, y0 + 1.95, 1.55), (TX + .21, y0 + 1.8, 1.55), (TX, y0, z0 + F0 + .20), lens=29, focus=co('theo'))
+    S('a1', (M + .05, y0 + 2.5, 1.6), (M + .05, y0 + 2.3, 1.6), (M, y0, z0 + F0 + .18), lens=26, fstop=5.6)
     S('h1', (HX - .22, y0 + 1.9, 1.55), (HX - .20, y0 + 1.75, 1.55), (HX, y0, z0 + F0 + .12), lens=29, focus=co('hero'))
     S('h2', (ML + .4, y0 + 3.4, 1.85), (ML + .4, y0 + 3.15, 1.83), (HX, y0, z0 + F0 + .10), lens=22, fstop=8)
     S('h3', (HX + .18, y0 + 1.6, 1.52), (HX + .16, y0 + 1.48, 1.52), (HX, y0, z0 + F0 + .06), lens=30, focus=co('hero'))
-    S('a1', (M + .05, y0 + 2.5, 1.6), (M + .05, y0 + 2.3, 1.6), (M, y0, z0 + F0 + .18), lens=26, fstop=5.6)
-    S('a2', (TX - .22, y0 + 1.75, 1.53), (TX - .19, y0 + 1.6, 1.53), (TX, y0, z0 + F0 + .20), lens=29, focus=co('theo'))
     S('b1', (TX - .25, y0 + 1.95, 1.55), (TX - .22, y0 + 1.8, 1.55), (TX, y0, z0 + F0 + .20), lens=29, focus=co('theo'))
     S('b2', (M + .05, y0 + 2.5, 1.6), (M + .05, y0 + 2.35, 1.6), (M, y0, z0 + F0 + .18), lens=26, fstop=5.6)
     S('b3', (TX + .20, y0 + 1.75, 1.53), (TX + .18, y0 + 1.62, 1.53), (TX, y0, z0 + F0 + .20), lens=29, focus=co('theo'))
@@ -40,9 +39,9 @@ if s.dec == 'A':
     S('g2', (ML, y0 + 2.45, 1.6), (ML, y0 + 2.3, 1.6), (ML, y0, z0 + F0 + .16), lens=26, fstop=5.6)
     S('g3', (HX - .2, y0 + 1.75, 1.52), (HX - .18, y0 + 1.65, 1.52), (HX, y0, z0 + F0 + .10), lens=29, focus=co('hero'))
     S('g4', (M - .4, y0 + 3.3, 1.8), (M - .4, y0 + 3.05, 1.78), (HX, y0, z0 + F0 + .12), lens=23, fstop=8)
-    s.C.installer(); X = CH(); X.poser('theo', [(0, '20'), (w(3, 'Quinze') + .15, '15')], **EUR); X.poser('lea', [(R['h1'], '1000000'), *roule(*CHUTE, 1000000, 0, pas=.07)], **EUR); X.poser('prof', [(T[6], '0')], **EUR)
+    s.C.installer(); X = CH(); X.poser('theo', [(0, '20'), (w(3, 'Quinze') + .15, '15')], **EUR); X.poser('lea', [(T[1], '1000000'), *roule(*CHUTE, 1000000, 0, pas=.07)], **EUR); X.poser('prof', [(T[6], '0')], **EUR)
     av = lambda x, d: (x + d, y0 + 1.3, 1.3)
-    VISE = {'hero': [[0, 'theo'], [R['h2'], 'lea'], [R['h3'], av(HX, .7)], [T[1], 'theo'], [T[7], av(HX, -.6)], [T[8], 'lea'], [R['e3'], av(HX, .7)], [T[10], 'lea'], [T[12], 'lea']], 'theo': 'hero', 'lea': 'hero', 'prof': [[0, (.6, 2.6, 1.5)]]}
+    VISE = {'hero': [[0, 'theo'], [T[1], av(HX, .7)], [R['h2'], 'lea'], [R['h3'], av(HX, .7)], [T[2], 'theo'], [T[7], av(HX, -.6)], [T[8], 'lea'], [R['e3'], av(HX, .7)], [T[10], 'lea'], [T[12], 'lea']], 'theo': 'hero', 'lea': 'hero', 'prof': [[0, (.6, 2.6, 1.5)]]}
 
 if s.dec == 'C':
     import decor_fac as FAC
@@ -58,8 +57,8 @@ if s.dec == 'C':
 
 if s.dec == 'F':
     import decor_fete as FE
-    pl = FE.salle(s.sc, 'SURPRISE !', 'anniversaire', FPS, D, haut_titre=.34); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; TH, LE, HE = (.10, 2.0, 0), (-.66, 1.05, 0), (.06, 1.25, 0); TH2 = (.86, 1.55, 0); F0 = 1.42; M = .06
-    s.cartes(JS, {'theo': TH, 'lea': LE, 'hero': HE}); s.visible('hero', [(T[15], D + 1)]); s.visible('lea', [(T[16], D + 1)]); FE.confettis(s.sc, FPS, R['m2'] - .5, 2.2, 130); FE.confettis(s.sc, FPS, R['v3'] - .6, 3.0, 150, graine=2)
+    pl = FE.salle(s.sc, 'SURPRISE !', 'anniversaire', FPS, D); FE.lumiere(s.sc); cartes_toi.INCLINE_MAX = 14.0; TH, LE, HE = (.10, 2.0, 0), (-.66, 1.05, 0), (.06, 1.25, 0); TH2 = (.86, 1.55, 0); F0 = 1.42; M = .06
+    s.cartes(JS, {'theo': TH, 'lea': LE, 'hero': HE}); [s.visible(n, [(T[15], D + 1)]) for n in ('lea', 'hero')]; FE.confettis(s.sc, FPS, R['m2'] - .5, 2.2, 130); FE.confettis(s.sc, FPS, R['v3'] - .6, 3.0, 150, graine=2)
     ob = co('theo')
     for t, p in ((0, TH), (T[15] - 1 / FPS, TH), (T[15], TH2), (D, TH2)): ob.location = p; ob.keyframe_insert('location', frame=F(t))
     S('k1', (.1, -1.9, 1.5), (.1, -1.75, 1.5), (.05, 2.4, 1.72), lens=22, fstop=8)
@@ -69,8 +68,6 @@ if s.dec == 'F':
     S('k5', (TH[0] + .15, TH[1] - 1.6, 1.42), (TH[0] + .13, TH[1] - 1.45, 1.42), (TH[0], TH[1], F0 + .16), lens=28, focus=co('theo'))
     S('m1', (TH[0] - .1, TH[1] - 2.2, 1.45), (TH[0] - .08, TH[1] - 1.95, 1.45), (TH[0], TH[1], F0 + .16), lens=26, fstop=5.6)
     S('m2', (.1, -.9, 1.45), (.1, -.5, 1.45), (.06, 2.2, 1.72), lens=24, fstop=8)
-    S('q1', (HE[0] - .22, HE[1] - 1.8, 1.42), (HE[0] - .2, HE[1] - 1.65, 1.42), (HE[0], HE[1], F0 + .14), lens=29, focus=co('hero'))
-    S('q2', (.40, -.95, 1.45), (.40, -.75, 1.45), (.40, 1.4, 1.50), lens=24, fstop=8)
     S('n1', (LE[0] + .24, LE[1] - 1.8, 1.42), (LE[0] + .22, LE[1] - 1.7, 1.42), (LE[0], LE[1], F0 + .04), lens=29, focus=co('lea'))
     S('n2', (-.3, -1.35, 1.42), (-.3, -1.2, 1.42), (-.30, 1.15, 1.40), lens=25, fstop=5.6)
     S('n3', (LE[0] - .2, LE[1] - 1.65, 1.42), (LE[0] - .18, LE[1] - 1.5, 1.42), (LE[0], LE[1], F0 + .04), lens=29, focus=co('lea'))
@@ -78,7 +75,9 @@ if s.dec == 'F':
     S('v2', (LE[0] + .2, LE[1] - 1.8, 1.42), (LE[0] + .19, LE[1] - 1.72, 1.42), (LE[0], LE[1], F0 - .04), lens=28, focus=co('lea'))
     S('v3', (TH2[0] - .24, TH2[1] - 1.9, 1.42), (TH2[0] - .21, TH2[1] - 1.75, 1.42), (TH2[0], TH2[1], F0 - .02), lens=28, focus=co('theo'))
     S('v4', (M, -1.85, 1.45), (M, -1.65, 1.45), (M, 1.3, 1.34), lens=23, fstop=8)
-    s.C.installer(); X = CH(); X.poser('theo', [(R['k4'], '15'), (w(14, 'jamais') - .1, 'JAMAIS')], haut=80, fois='euros', plages=[(R['k4'], w(14, 'jamais') - .1)]); X.poser('theo', [(w(14, 'jamais') - .1, 'JAMAIS')], haut=80, fois=False, plages=[(0, T[15]), (T[16], D + 1)]); X.poser('lea', [(T[16], '0')], **dict(EUR, haut=112)); X.poser('hero', [(T[15], '?')], haut=110, fois='euros', plages=[(T[15], T[16])])
-    VISE = {'theo': [[0, (.9, .3, 1.3)], [R['k4'], (-.7, .3, 1.2)], [T[14], (.9, .3, 1.3)], [T[15], (.2, .0, 1.3)], [R['v4'], 'hero']], 'lea': [[0, 'hero']], 'hero': [[0, (HE[0] + .9, -1, 1.3)], [T[16], 'lea'], [R['v3'], 'theo']]}
+    S('q1', (HE[0] - .22, HE[1] - 1.8, 1.42), (HE[0] - .2, HE[1] - 1.65, 1.42), (HE[0], HE[1], F0 + .14), lens=29, focus=co('hero'))
+    S('q2', (M, -1.75, 1.45), (M, -1.4, 1.45), (M, 1.3, 1.42), lens=23, fstop=8)
+    s.C.installer(); X = CH(); X.poser('theo', [(R['k4'], '15'), (w(14, 'jamais') - .1, 'JAMAIS')], haut=80, fois='euros', plages=[(R['k4'], w(14, 'jamais') - .1)]); X.poser('theo', [(w(14, 'jamais') - .1, 'JAMAIS')], haut=80, fois=False); X.poser('lea', [(T[15], '0')], **EUR); X.poser('hero', [(T[17], '?')], haut=80, fois='euros', plages=[(T[17], R['q2'])]); X.poser('hero', [(R['q2'], '?')], haut=-190, fois='euros')
+    VISE = {'theo': [[0, (.9, .3, 1.3)], [R['k4'], (-.7, .3, 1.2)], [T[14], (.9, .3, 1.3)], [T[15], (.2, .0, 1.3)], [R['v4'], 'hero']], 'lea': [[0, 'hero']], 'hero': [[0, 'lea'], [R['v3'], 'theo'], [T[17], (HE[0] + .9, -1, 1.3)]]}
 
 s.rendre(VISE, X)

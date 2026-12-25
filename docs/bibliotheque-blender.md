@@ -104,6 +104,9 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 4. Montage : garder le Short jusqu'à la dernière phrase avant son vote, puis la scène en plus. Refaire musique, bruitages, sous-titres et boutons avec `final_short.py`.
    Boutons A et B en haut (y 200 et 335), affichés ensemble dès « Tu réponds quoi ? », rien d'important sous y 1550, moins de 25 Mo.
 5. La vidéo s'arrête juste après la réponse B : sur « combien de FOIS », les gens partent dès que le vote commence.
+6. Exemple complet pour un Short fait à la main (sans couloir) : `exemples/appel_tiktok` (scène neuve de 16 s glissée dans `appel_1`, question au spectateur juste avant le vote, tout recalé par la table `SEG` de `5_final.py`).
+   Quand un chiffre occupe le haut de l'image pendant le vote, mettre les boutons plus bas : `y_choix=(1215, 1350)`, sous-titres à 1490.
+   La sortie fait environ 65 Mo : la réencoder en 2 passes à 2 700 kb/s pour rester sous 25 Mo.
 
 ## Pièges
 
