@@ -1,6 +1,7 @@
 """Version TikTok : le Short « appel » jusqu'à « C'est au cas où », la scène des messages, la question au spectateur, le dernier train, puis le vote (coupe nette).
   python 5_final.py <short_appel.mp4 sans texte> <dossier voix du Short> <suite.mp4> <dossier voix de la suite> <sortie.mp4>
-(dossiers voix = sorties de 1_assembler.py : voix.wav, captions.json). Tout est recalé par la table SEG."""
+(dossiers voix = sorties de 1_assembler.py : voix.wav, captions.json). Tout est recalé par la table SEG.
+Besoin de exemples/appel_1/temps.py (minutage du Short d'origine). Sortie d'environ 65 Mo : la réencoder à 2 700 kb/s pour TikTok (moins de 25 Mo)."""
 import importlib.util, json, os, subprocess, sys, tempfile
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parents[1])]
