@@ -1,0 +1,280 @@
+{
+ "fps": 24,
+ "taille": [
+  1080,
+  1920
+ ],
+ "finition": {
+  "halo": 0.05,
+  "sat": 1.05,
+  "contraste": 0.05,
+  "net": 0.4
+ },
+ "plans": [
+  {
+   "src": "rendus/B",
+   "de": 0.0,
+   "duree": 0.625
+  },
+  {
+   "src": "rendus/B",
+   "de": 0.625,
+   "duree": 0.375
+  },
+  {
+   "src": "rendus/A",
+   "de": 1.0,
+   "duree": 0.5,
+   "secousse": [
+    0,
+    0.3,
+    14
+   ]
+  },
+  {
+   "src": "rendus/A",
+   "de": 1.5,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/A",
+   "de": 2.0833333333333335,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/A",
+   "de": 2.6666666666666665,
+   "duree": 0.75
+  },
+  {
+   "src": "rendus/A",
+   "de": 3.4166666666666665,
+   "duree": 0.70833
+  },
+  {
+   "src": "rendus/A",
+   "de": 4.125,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/A",
+   "de": 4.708333333333333,
+   "duree": 0.83333
+  },
+  {
+   "src": "rendus/A",
+   "de": 5.541666666666667,
+   "duree": 0.75
+  },
+  {
+   "src": "rendus/K",
+   "de": 6.291666666666667,
+   "duree": 0.875
+  },
+  {
+   "src": "rendus/K",
+   "de": 7.166666666666667,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/K",
+   "de": 7.75,
+   "duree": 0.41667
+  },
+  {
+   "src": "rendus/K",
+   "de": 8.166666666666666,
+   "duree": 0.66667
+  },
+  {
+   "src": "rendus/K",
+   "de": 8.833333333333334,
+   "duree": 0.5,
+   "secousse": [
+    0,
+    0.3,
+    12
+   ]
+  },
+  {
+   "src": "rendus/K",
+   "de": 9.333333333333334,
+   "duree": 0.45833
+  },
+  {
+   "src": "rendus/K",
+   "de": 9.791666666666666,
+   "duree": 0.83333
+  },
+  {
+   "src": "rendus/K",
+   "de": 10.625,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/K",
+   "de": 11.208333333333334,
+   "duree": 0.91667
+  },
+  {
+   "src": "rendus/K",
+   "de": 12.125,
+   "duree": 0.95833
+  },
+  {
+   "src": "rendus/K",
+   "de": 13.083333333333334,
+   "duree": 0.5
+  },
+  {
+   "src": "rendus/K",
+   "de": 13.583333333333334,
+   "duree": 0.79167
+  },
+  {
+   "src": "rendus/U",
+   "de": 14.375,
+   "duree": 1.16667
+  },
+  {
+   "src": "rendus/U",
+   "de": 15.541666666666666,
+   "duree": 1.375,
+   "secousse": [
+    0.1,
+    0.4,
+    12
+   ]
+  },
+  {
+   "src": "rendus/U",
+   "de": 16.916666666666668,
+   "duree": 1.25
+  },
+  {
+   "src": "rendus/U",
+   "de": 18.166666666666668,
+   "duree": 0.33333
+  },
+  {
+   "src": "rendus/U",
+   "de": 18.5,
+   "duree": 1.375
+  },
+  {
+   "src": "rendus/U",
+   "de": 19.875,
+   "duree": 0.5
+  },
+  {
+   "src": "rendus/U",
+   "de": 20.375,
+   "duree": 0.70833
+  },
+  {
+   "src": "rendus/U",
+   "de": 21.083333333333332,
+   "duree": 1.33333
+  },
+  {
+   "src": "rendus/U",
+   "de": 22.416666666666668,
+   "duree": 0.79167
+  },
+  {
+   "src": "rendus/U",
+   "de": 23.208333333333332,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/U",
+   "de": 23.791666666666668,
+   "duree": 1.29167,
+   "insert": "rendus/inserts/i_msg",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.15625,
+    0.8009259259259259,
+    0.7583333333333333
+   ],
+   "ecran": "scripts/blender/exemples/age_mental_1/ecran_msg",
+   "ecran_de": 0
+  },
+  {
+   "src": "rendus/B",
+   "de": 25.083333333333332,
+   "duree": 0.91667
+  },
+  {
+   "src": "rendus/B",
+   "de": 26.0,
+   "duree": 0.625
+  },
+  {
+   "src": "rendus/B",
+   "de": 26.625,
+   "duree": 1.25,
+   "secousse": [
+    0.05,
+    0.4,
+    12
+   ]
+  },
+  {
+   "src": "rendus/B",
+   "de": 27.875,
+   "duree": 1.16667
+  },
+  {
+   "src": "rendus/B",
+   "de": 29.041666666666668,
+   "duree": 1.33333
+  },
+  {
+   "src": "rendus/B",
+   "de": 30.375,
+   "duree": 1.25
+  },
+  {
+   "src": "rendus/B",
+   "de": 31.625,
+   "duree": 0.875
+  },
+  {
+   "src": "rendus/B",
+   "de": 32.5,
+   "duree": 1.29167
+  },
+  {
+   "src": "rendus/U",
+   "de": 33.791666666666664,
+   "duree": 0.95833
+  },
+  {
+   "src": "rendus/U",
+   "de": 34.75,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/B",
+   "de": 35.333333333333336,
+   "duree": 1.16667
+  },
+  {
+   "src": "rendus/B",
+   "de": 36.5,
+   "duree": 0.58333
+  },
+  {
+   "src": "rendus/B",
+   "de": 37.083333333333336,
+   "duree": 0.91667
+  },
+  {
+   "src": "rendus/B",
+   "de": 38.0,
+   "duree": 1.75
+  }
+ ]
+}

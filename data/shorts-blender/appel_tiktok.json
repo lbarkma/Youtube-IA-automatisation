@@ -1,0 +1,85 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais depuis combien de JOURS chacun attend ton APPEL ? 📞",
+ "concept_source": "Suite de appel_1 pour TikTok (plus de 60 s, règle de Bryan du 23/12) : ces répliques passent après « C'est au cas où », avant le dernier train",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "vote": "Tu choisis qui ? A : tu prends le train pour voir Papa 🚆 / B : tu fais la fête avec Léa 🎉",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#ff8a3a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#5a3a1a"
+   },
+   "pere": {
+    "top": "shirt",
+    "color": "#4a6ab8",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#8a8a96"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "pere": "H",
+  "theo": "G"
+ },
+ "scenes": [
+  {
+   "set": "station_real",
+   "decor": "le téléphone du héros en appel vidéo ; Papa est chez lui, loin, dans sa petite cuisine",
+   "cast": {
+    "hero": "a",
+    "pere": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Puis ton téléphone vibre. Papa vient d'appuyer sur le mauvais bouton."
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Deux cent douze messages. Un chaque soir. Jamais envoyés."
+    },
+    {
+     "who": "pere",
+     "text": "[softly] Jour douze. Tu manges bien, au moins ?"
+    },
+    {
+     "who": "pere",
+     "text": "[softly] Jour cent. Je t'ai gardé du gâteau."
+    },
+    {
+     "who": "pere",
+     "text": "[softly] Jour deux cent onze. Tu me manques, mon grand."
+    },
+    {
+     "who": "hero",
+     "text": "[whispers] Papa…"
+    }
+   ]
+  }
+ ]
+}
