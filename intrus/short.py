@@ -64,6 +64,7 @@ class Episode:
     total: float = 0.0
     theme: str = ""
     style: int = 0
+    hook: str = ""  # accroche testée : "move" = les objets du niveau 1 dansent dès la 1re image (voir hook_of)
     look: dict = field(default_factory=dict)  # présentation tirée au sort (voir LOOK), enregistrée dans l'historique
 
 
@@ -218,6 +219,12 @@ def choose_emojis(rng: random.Random, past: list[dict]) -> list[str]:
     return out
 
 
+def hook_of(number: int) -> str:
+    """Test du 25/12 : un Short sur deux bouge dès la 1re image. #51-#54 (mise en page d'origine, image fixe) = 58-68 %
+    « ont continué », contre 75 % pour les meilleurs. Deux numéros de suite par version : chacune passe à 12 h et à 21 h."""
+    return "move" if number % 4 in (0, 1) else ""
+
+
 def build_emoji(number: int, seed: int, past: list[dict] | None = None) -> Episode:
     from intrus import longue as L
     rng = random.Random(seed)
@@ -225,7 +232,7 @@ def build_emoji(number: int, seed: int, past: list[dict] | None = None) -> Episo
     names = choose_emojis(rng, past)
     look = choose_look(rng, past)
     hue0, step = (look["hue"] + rng.random()) / LOOK["hue"], rng.choice([0.13, 0.17, 0.23, -0.17])
-    ep = Episode(number, seed, theme="emoji", style=look["style"], look=look)
+    ep = Episode(number, seed, theme="emoji", style=look["style"], hook=hook_of(number), look=look)
     t = 0.0
     for i, ((_, _, d, secs, lab), (c, r), name) in enumerate(zip(LEVELS, PLANS[look["plan"]], names)):
         # niveau 1 = accroche : l'intrus doit sauter aux yeux
@@ -309,8 +316,8 @@ def ease(x):
     return 1 - (1 - x) ** 3
 
 
-def draw_level(ctx, lv: Level, t_local: float, xoff: float = 0.0, cascade: bool = False):
-    """t_local = temps depuis le début du niveau."""
+def draw_level(ctx, lv: Level, t_local: float, xoff: float = 0.0, cascade: bool = False, move: bool = False):
+    """t_local = temps depuis le début du niveau ; move = les objets dansent sur place, en vague."""
     cs, x0, y0 = cell_geom(lv)
     reveal = t_local - lv.secs
     k = 0
@@ -326,6 +333,9 @@ def draw_level(ctx, lv: Level, t_local: float, xoff: float = 0.0, cascade: bool 
             if pop > 0 and not (is_odd and reveal > 0):
                 ctx.save(); ctx.translate(cx, cy); ctx.scale(pop, pop)
                 draw_tile(ctx, lv, cs)
+                if move:
+                    w = 2 * math.pi * 1.8 * t_local + (r + c) * 0.9
+                    ctx.rotate(0.16 * math.sin(w)); ctx.scale(*[1 + 0.05 * math.sin(2 * w)] * 2)
                 draw_obj(ctx, lv, cs * 0.8, lv.odd if is_odd else lv.normal)
                 ctx.restore()
             k += 1
@@ -417,7 +427,7 @@ def first_frame(ep: Episode):
     ctx = cairo.Context(surf)
     lv = ep.levels[0]
     background(ctx, lv.bg, ep.style)
-    draw_level(ctx, lv, 0.0)
+    draw_level(ctx, lv, 0.0, move=ep.hook == "move")
     header(ctx, ep, 0, lv, 0.0)
     footer(ctx, lv, 0.0)
     return Image.frombuffer("RGB", (W, H), bytes(surf.get_data()), "raw", "BGRX", 0, 1)
@@ -446,12 +456,12 @@ def render(ep: Episode, out: Path):
         if t < end_t and swipe_t > 0 and i + 1 < len(ep.levels):
             # glissement vers le niveau suivant
             a = ease(swipe_t / SWIPE)
-            draw_level(ctx, lv, lv.secs + REVEAL, -a * W)
+            draw_level(ctx, lv, lv.secs + REVEAL, -a * W, move=i == 0 and ep.hook == "move")
             nxt = ep.levels[i + 1]
             draw_level(ctx, nxt, 0.0, (1 - a) * W)
             header(ctx, ep, i, lv, t)
         else:
-            draw_level(ctx, lv, tl)
+            draw_level(ctx, lv, tl, move=i == 0 and ep.hook == "move")
             header(ctx, ep, i, lv, t)
             if t < end_t:
                 footer(ctx, lv, tl)
@@ -461,7 +471,7 @@ def render(ep: Episode, out: Path):
             a = ease(e * 5)
             ctx.set_operator(0); ctx.paint(); ctx.set_operator(2)
             background(ctx, ep.levels[0].bg, ep.style)
-            draw_level(ctx, ep.levels[0], 0.0)
+            draw_level(ctx, ep.levels[0], 0.0, move=ep.hook == "move")
             header(ctx, ep, 0, ep.levels[0], t)
             ctx.set_source_rgba(0.08, 0.06, 0.12, 0.6 * a)
             ctx.rectangle(0, GRID_TOP - 20, W, GRID_BOT - GRID_TOP + 40); ctx.fill()
@@ -553,7 +563,7 @@ def build_audio(ep: Episode, path: Path, seed: int):
 
 
 def describe(ep: Episode) -> dict:
-    return {"episode": ep.number, "seed": ep.seed, "theme": ep.theme, "look": ep.look, "duration": round(ep.total, 2),
+    return {"episode": ep.number, "seed": ep.seed, "theme": ep.theme, "hook": ep.hook, "look": ep.look, "duration": round(ep.total, 2),
             "levels": [{"object": lv.obj, "grid": f"{lv.cols}x{lv.rows}", "difference": lv.diff_name,
                         "odd_index": lv.odd_index, "label": lv.label} for lv in ep.levels]}
 
