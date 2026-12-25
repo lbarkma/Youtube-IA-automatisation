@@ -980,6 +980,36 @@
    "hook": "",
    "desc_id": 1,
    "sig": "nvB5jsJ6i61/kMF/jrt/jbZ/j72AkLiDkcR+jrOBjLp5ltx3ne94ktJ4kMB9jK5phqZmgpxniJ9kiaFri7JtkcJ9ks55nfB4nO14nfJ2j+BuZqFUbatXerxeaKNTb6xWaKZWjN1sn/J5nO14nO14tvKZreWesuicsuuZrOWeteqfs+yaqOCct+6ene55ne14o/J6osW4Ube8quLiq8XBUbi8rePhp8PAUrq/qN7bpe99nO13o/J6o8O6RYnJpNfSq8LGR4nHqNjSqL/FR4rIpNXOpfB9nO14m+51z/S+zc/C1e/G1PbDvtvE0/LF1PXDvtvE0/LDnu55nO13oPN/vbyV2GRr6rihnMLAR7W5puDenr27SLa8oNzYpe99nO14n/F9xNCez41X38OorcnKUIzHrdrRrcXGUY3IqdfMpfB9nO14nO13zPS8vOLD0fTJ1PXCvN7D0/PG0/TCvN3E0vPEnu56ne14pPN7lbyxQK27nt3fnru8QK+6od7embi6QbG9m9rXpu99nO14ofJ6rs69XI/Ir9rPts3HW5DHstzPs8rHW5DIr9rMo/B9nO14m+52zfO7uN/D0vLI0vTCt97C0vLH0/PDt97C0fLGnu56nO13pfN8kbmxOqi8mtvemre7Oqq8ntzelrS6O6y+mNjXpvB9nO14oPF4ttLAZpLJt9zRvtLKZZPIut7RvM/LZZPJttzNo/B9nO13ne14mfKDlfKIkfKEkPODk++HkvKFkPSEk/GGmPGFnO14ne15ne14lu52ku52ku51ku12bcVkj+p1k+92ke51le52ne14nO14nO14ne15ne14nu15nu14muh3ne14nu14nu14ne14ne15ne14ne15ne14ne14ne14ne14ne55ne14ne14ne14ne14nO14ne15ne14ne14ne14ne14ne14ne14ne14ne14ne14ne14ne14ne14nO13ne15ne15ne14nO13nO13nO13nO13ne14ne15ne15nO13"
+  },
+  {
+   "ep": 56,
+   "date": "2026-12-25",
+   "slot": 20,
+   "seed": 6056007,
+   "video_id": "j5E0FDJ7TrM",
+   "title": "Don't Blink! Spot The Odd One Out #56",
+   "theme": "",
+   "objects": [
+    "cherries",
+    "oncoming_bus",
+    "seal",
+    "tram",
+    "flying_saucer"
+   ],
+   "look": {
+    "plan": 3,
+    "sub": 2,
+    "end": 1,
+    "style": 2,
+    "prog": 0,
+    "tempo": 1,
+    "base": 2,
+    "patt": 1,
+    "hue": 3
+   },
+   "hook": "move",
+   "desc_id": 2,
+   "sig": "hfB8gMJ9gq6EhcOEgruDgreCg72EhrmHhMaEhbSFfrt8gt57iO+AhdSAhLh+gaNofqZqf5xphKBpgpppgqNnhbl/hdCBiPB/i++CjPSDf914X5xXZ6pec7xoZaRdaateYKBXftp3j/WGi++Cje+FrvWps+6tquqlr/CttO2vruqosfGus+yvrvCpkfCKju+GkfGK2+zVqKSHw8+q5efdpKGDu86g5+fgqqWJwdSqmvOUkO+IlfiRwamewENv0pSiw5OZvT1p0ZiiyqGmwERv0aiqm/eXk/CKlPCLy/PI1eLNzOnE1PXS2ODQzuPD1/rX2ebTzuvGmvGTlfCNmPKR1d7Jopp9t8ea5OLapZ2AwdKq5ubepJt9w9GroPWclu+OmfiVvJWRwUJw0pOhy6mrw0p12Kyzzq6vxU551Ketn/mcl/CQlvCPz/nO1+fSz+bG2/3c2+zW0+7N2/vc0ObIy+7EnvOXmPCRmfOT1tnHppF8v8qk5OLbo5B3x8yt4eTZm41vwL+gofadl/CQmPeTwauix1N+16qxzbayyVh/2a60x6WkxUt5zY6bnfiZl/COlO+L0f3S1u/Tz+/I2/zawt7YxOnR2ffVyOC+yfLEmvGTlfCNlPOO1drHpYZ1xcOm0+rXaZmOnsyy4uLWnYRsxLOfnPWXkvCKkfaNxbepzWCJ3Ke1qd+YgcdUpeSHzq2vyVOAzpehlvWRkO+Iju+FjvSQjPiWifSQifGNju+UjfGSiPGNi/SUjvaTkO+Jju+Gi++Ch++BhfCCh/CEiO+FZ8ZuheyDiPGFhvCEiO+Eje+Ei++CiO5/i+6CjO+Dje+Eju+Gi+qEju+Gju+Gje+EjO+Diu6BiO5/hO58hu59iO5/ie6Biu+Bi++Ciu+Ciu+Bie6BiO5/hu59hO58gO14gu56g+57he58hu59hu59hu59hu59he58hO57gu56gO15f+12f+13gO14ge15ge16gu56gu56gu16ge15gO14f+12f+12"
   }
  ]
 }
