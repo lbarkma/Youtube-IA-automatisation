@@ -149,3 +149,12 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Une carte de personnage change d'allure en cours de scène (chapeau, gants ôtés) : une carte par tenue (`RO.inspecteur(nom, chapeau=False, gants=False)`), et `seulement` pour n'en montrer qu'une.
 - Relire le DÉBUT et la FIN de chaque plan, pas seulement le milieu : un bras coupé par une porte ou un pilier devant la caméra n'apparaît souvent qu'à un bout.
 - Les plans s'écrivent dans l'ordre du temps dans `3_scene.py` (sinon « plans dans le désordre »).
+
+## Miniature d'une longue (27/12, « dernier humain »)
+
+- `exemples/dernier_humain/miniature/` : `1_image.py` (vrai décor, vrais persos, une image + une 2e passe des deux persos
+  principaux sur fond transparent) puis `2_texte.py` (couleurs franches, liseré blanc, deux étiquettes opposées avec flèches,
+  gouttes, traits de surprise, 1280 × 720). Codes repris des miniatures de TOI : deux persos énormes à mi-corps, un duo
+  d'étiquettes qui raconte l'idée (« HUMAIN » / « 412 ROBOTS »), témoins choqués derrière. Aucun crédit d'image.
+- `coule: [[-200, fin]]` sur un perso peint : tout le visage déteint (peau blanche, peinture qui pend du front).
+- Pour isoler des persos : RETIRER les autres objets (les cacher ne suffit pas, les voyants ont une visibilité animée).
