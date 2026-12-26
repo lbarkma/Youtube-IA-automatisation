@@ -122,7 +122,8 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
 
 - « Et si tu + pouvoir/paradoxe ? » ou « Dans cette VILLE, + loi absurde... ». MAJUSCULES sur 1 à 3 mots-clés.
 - Mots qui surperforment : QI / infini, secrètement, famille. Pas de durée dans le titre.
-- Durée 14 à 16 minutes.
+- Durée 15 à 20 minutes (règle de Bryan du 26/12/2026). Le concept doit fournir assez d'étapes pour tenir cette durée :
+  on ajoute des étapes, on ne rallonge pas les scènes.
 
 ## 10. Notre écart (scripts forêt, ascenseur, Monstre)
 
@@ -169,7 +170,8 @@ Script : `data/longues/age/script_v2.md`, comparaison détaillée : `data/longue
 2. Le verrou de la règle tombe pendant le climax. Le héros l'a prévu (sa marge), puis la perd par 3 retards.
 3. La faiblesse du début sauve à la fin (le plus petit de la classe est le seul à passer la grille).
 4. Le rival a une scène humaine au milieu (il avoue pourquoi il est méchant), sinon son changement final ne tient pas.
-5. Compter les scènes : 20 à 25 pour 15 minutes, environ 3 000 à 3 400 mots.
+5. Compter les scènes : 20 à 25 pour 15 minutes, environ 3 000 à 3 400 mots (pour 20 minutes : 27 à 33 scènes, environ
+   4 000 à 4 400 mots).
 6. Un proche qui cache un secret donne la chute finale : l'annoncer 3 fois l'air de rien.
 7. Façon MrCoolBoy : un perso qui fait des « tests » de la règle (test n°1, n°2…) l'explique vite et en riant.
 
@@ -223,7 +225,7 @@ Elle corrige trois points de cette méthode.
 1. **Ouvrir sur le moment le plus fort** (teaser du danger ou de l'effet le plus extrême du pouvoir), puis seulement le contexte. Aucune intro calme.
 2. **Promesse + enjeu dès la 1re phrase** : ce que le pouvoir donne ET ce que « tu » risques de perdre.
 3. **Relancer toutes les 30-45 s** : une nouvelle question, un danger ou un gag qui monte (les plans changent déjà toutes les ~2 s).
-4. **8-10 min** tant que la rétention reste sous 30 % (pas 15 min).
+4. **15 à 20 min** (règle de Bryan du 26/12/2026, comme TOI). Remplace l'ancienne consigne de 8-10 min.
 5. Concepts déjà prouvés en Short en priorité (« Et si tu entendais X penser » : PROF 31 k, CRUSH 24 k), en longue avec plusieurs personnages.
 
 ## 14. Leçons de la longue « talent » (stats du 17/12, 6 h après la sortie)
