@@ -5,4 +5,4 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parents[2]))
 from voix_main import assembler_script
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-assembler_script(ICI.parents[4] / 'data/longues/dernier_humain_v2.json', out, ICI, sys.argv[2:4] or None, scenes=[4, 5, 6], complete=True)
+assembler_script(ICI.parents[4] / 'data/longues/dernier_humain_v2.json', out, ICI, sys.argv[2:4] or None, scenes=[4, 5, 6], complete=True, souffle=.16)

@@ -224,20 +224,14 @@
    "cast": {
     "hero": "a",
     "puce": "b",
-    "turbine": "c",
-    "klaxon": "d"
+    "klaxon": "c",
+    "inspecteur": "d"
    },
    "lines": [
     {
      "who": "puce",
      "text": "[excited] Monsieur ! Mon frère, il coule du front !",
      "n": 50,
-     "cut": false
-    },
-    {
-     "who": "turbine",
-     "text": "[panicked] Quel temps !",
-     "n": 51,
      "cut": false
     },
     {
@@ -257,21 +251,10 @@
      "text": "Sur la place, il déballe une énorme bulle en verre.",
      "n": 54,
      "cut": false
-    }
-   ]
-  },
-  {
-   "set": "plaza_night_real",
-   "cast": {
-    "hero": "a",
-    "inspecteur": "b",
-    "puce": "c",
-    "klaxon": "d"
-   },
-   "lines": [
+    },
     {
      "who": "inspecteur",
-     "text": "[solemnly] N'ayez pas peur pour l'humain. On va le PROTÉGER.",
+     "text": "[solemnly] N'ayez pas peur, pour l'humain. On va le PROTÉGER.",
      "n": 55,
      "cut": false
     },
@@ -348,7 +331,7 @@
    "lines": [
     {
      "who": "lea",
-     "text": "[shyly] C'est libre ? Hic.",
+     "text": "[shyly] C'est libre ? [hiccups] Hic !",
      "n": 66,
      "cut": false
     },
@@ -647,7 +630,7 @@
     },
     {
      "who": "hero",
-     "text": "[whispers] Puce. C'est un secret. Tu le dis à personne.",
+     "text": "[softly] Puce ! C'est un secret. Tu le dis à personne.",
      "n": 114,
      "cut": false
     },
@@ -677,7 +660,7 @@
     },
     {
      "who": "narr",
-     "text": "[tense] Toute la boulangerie s'arrête. Même le grille-pain.",
+     "text": "[deadpan] Toute la boulangerie s'arrête. Même, le grille-pain.",
      "n": 119,
      "cut": false
     }
@@ -759,7 +742,7 @@
     },
     {
      "who": "maman",
-     "text": "[softly] Personne, ma Puce. Au lit.",
+     "text": "[gently] Personne, ma Puce. Au lit !",
      "n": 129,
      "cut": false
     },
@@ -949,7 +932,7 @@
    "lines": [
     {
      "who": "turbine",
-     "text": "[cheerful] Quel a-tchoum ! C'était moi.",
+     "text": "[cheerful] Quel atchoum ! C'était moi.",
      "n": 160,
      "cut": false
     },
@@ -1031,7 +1014,7 @@
     },
     {
      "who": "cric",
-     "text": "[deadpan] Sur ta fiche, j'ai écrit : grille-pain.",
+     "text": "[deadpan] Sur ta fiche, j'ai écrit : GRILLE-PAIN.",
      "n": 170,
      "cut": false
     },
@@ -1191,7 +1174,7 @@
     },
     {
      "who": "inspecteur",
-     "text": "[warmly] On est deux.",
+     "text": "[warmly] Oui, on est deux.",
      "n": 193,
      "cut": false
     },
