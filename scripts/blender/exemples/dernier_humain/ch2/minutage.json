@@ -1,1771 +1,1771 @@
 {
- "duration": 108.008,
+ "duration": 90.34,
  "lines": [
   {
    "who": "narr",
    "text": "7 h 40. À la boulangerie, on fait la queue pour des boulons chauds.",
    "start": 0.0,
-   "end": 3.941,
+   "end": 3.25,
    "words": [
     {
      "word": "7",
      "start": 0.0,
-     "end": 0.088
+     "end": 0.21
     },
     {
      "word": "h",
-     "start": 0.088,
-     "end": 0.175
+     "start": 0.21,
+     "end": 0.421
     },
     {
      "word": "40.",
-     "start": 0.175,
-     "end": 0.438
+     "start": 0.421,
+     "end": 0.957
     },
     {
      "word": "À",
-     "start": 0.438,
-     "end": 0.509
+     "start": 0.957,
+     "end": 1.013
     },
     {
      "word": "la",
-     "start": 0.509,
-     "end": 0.651
+     "start": 1.013,
+     "end": 1.125
     },
     {
      "word": "boulangerie,",
-     "start": 0.651,
-     "end": 1.501
+     "start": 1.125,
+     "end": 1.799
     },
     {
      "word": "on",
-     "start": 1.501,
-     "end": 1.658
+     "start": 1.799,
+     "end": 1.876
     },
     {
      "word": "fait",
-     "start": 1.658,
-     "end": 1.971
+     "start": 1.876,
+     "end": 2.03
     },
     {
      "word": "la",
-     "start": 1.971,
-     "end": 2.127
+     "start": 2.03,
+     "end": 2.108
     },
     {
      "word": "queue",
-     "start": 2.127,
-     "end": 2.492
+     "start": 2.108,
+     "end": 2.306
     },
     {
      "word": "pour",
-     "start": 2.492,
-     "end": 2.784
+     "start": 2.306,
+     "end": 2.464
     },
     {
      "word": "des",
-     "start": 2.784,
-     "end": 3.003
+     "start": 2.464,
+     "end": 2.583
     },
     {
      "word": "boulons",
-     "start": 3.003,
-     "end": 3.472
+     "start": 2.583,
+     "end": 2.916
     },
     {
      "word": "chauds.",
-     "start": 3.472,
-     "end": 3.941
+     "start": 2.916,
+     "end": 3.25
     }
    ]
   },
   {
    "who": "turbine",
    "text": "Deux boulons bien cuits.",
-   "start": 4.031,
-   "end": 5.443,
+   "start": 3.34,
+   "end": 4.66,
    "words": [
     {
      "word": "Deux",
-     "start": 4.031,
-     "end": 4.309
+     "start": 3.34,
+     "end": 3.578
     },
     {
      "word": "boulons",
-     "start": 4.309,
-     "end": 4.796
+     "start": 3.578,
+     "end": 3.993
     },
     {
      "word": "bien",
-     "start": 4.796,
-     "end": 5.075
+     "start": 3.993,
+     "end": 4.231
     },
     {
      "word": "cuits.",
-     "start": 5.075,
-     "end": 5.443
+     "start": 4.231,
+     "end": 4.66
     }
    ]
   },
   {
    "who": "boulon",
    "text": "Oh non. J'ai encore raté une fournée.",
-   "start": 5.533,
-   "end": 7.709,
+   "start": 4.75,
+   "end": 7.13,
    "words": [
     {
      "word": "Oh",
-     "start": 5.533,
-     "end": 5.682
+     "start": 4.75,
+     "end": 5.077
     },
     {
      "word": "non.",
-     "start": 5.682,
-     "end": 5.981
+     "start": 5.077,
+     "end": 5.731
     },
     {
      "word": "J'ai",
-     "start": 5.981,
-     "end": 6.279
+     "start": 5.731,
+     "end": 5.948
     },
     {
      "word": "encore",
-     "start": 6.279,
-     "end": 6.71
+     "start": 5.948,
+     "end": 6.273
     },
     {
      "word": "raté",
-     "start": 6.71,
-     "end": 6.997
+     "start": 6.273,
+     "end": 6.49
     },
     {
      "word": "une",
-     "start": 6.997,
-     "end": 7.212
+     "start": 6.49,
+     "end": 6.664
     },
     {
      "word": "fournée.",
-     "start": 7.212,
-     "end": 7.709
+     "start": 6.664,
+     "end": 7.13
     }
    ]
   },
   {
    "who": "narr",
    "text": "Raté, chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Au beurre.",
-   "start": 7.999,
-   "end": 12.882,
+   "start": 7.42,
+   "end": 12.09,
    "words": [
     {
      "word": "Raté,",
-     "start": 7.999,
-     "end": 8.345
+     "start": 7.42,
+     "end": 8.135
     },
     {
      "word": "chez",
-     "start": 8.345,
-     "end": 8.621
+     "start": 8.135,
+     "end": 8.302
     },
     {
      "word": "Monsieur",
-     "start": 8.621,
-     "end": 9.174
+     "start": 8.302,
+     "end": 8.635
     },
     {
      "word": "Boulon,",
-     "start": 9.174,
-     "end": 9.673
+     "start": 8.635,
+     "end": 9.207
     },
     {
      "word": "ça",
-     "start": 9.673,
-     "end": 9.815
+     "start": 9.207,
+     "end": 9.293
     },
     {
      "word": "veut",
-     "start": 9.815,
-     "end": 10.101
+     "start": 9.293,
+     "end": 9.465
     },
     {
      "word": "dire",
-     "start": 10.101,
-     "end": 10.397
+     "start": 9.465,
+     "end": 9.636
     },
     {
      "word": "un",
-     "start": 10.397,
-     "end": 10.546
+     "start": 9.636,
+     "end": 9.761
     },
     {
      "word": "vrai",
-     "start": 10.546,
-     "end": 10.842
+     "start": 9.761,
+     "end": 10.011
     },
     {
      "word": "croissant.",
-     "start": 10.842,
-     "end": 11.519
+     "start": 10.011,
+     "end": 10.635
     },
     {
      "word": "Doré.",
-     "start": 11.519,
-     "end": 11.858
+     "start": 10.635,
+     "end": 11.126
     },
     {
      "word": "Tiède.",
-     "start": 11.858,
-     "end": 12.264
+     "start": 11.126,
+     "end": 11.647
     },
     {
      "word": "Au",
-     "start": 12.264,
-     "end": 12.401
+     "start": 11.647,
+     "end": 11.745
     },
     {
      "word": "beurre.",
-     "start": 12.401,
-     "end": 12.882
+     "start": 11.745,
+     "end": 12.09
     }
    ]
   },
   {
    "who": "boulon",
    "text": "Immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur.",
-   "start": 12.972,
-   "end": 17.325,
+   "start": 12.18,
+   "end": 15.66,
    "words": [
     {
      "word": "Immangeable.",
-     "start": 12.972,
-     "end": 13.799
+     "start": 12.18,
+     "end": 12.972
     },
     {
      "word": "Je",
-     "start": 13.799,
-     "end": 13.937
+     "start": 12.972,
+     "end": 13.108
     },
     {
      "word": "le",
-     "start": 13.937,
-     "end": 14.075
+     "start": 13.108,
+     "end": 13.244
     },
     {
      "word": "jette.",
-     "start": 14.075,
-     "end": 14.492
+     "start": 13.244,
+     "end": 13.652
     },
     {
      "word": "Dans",
-     "start": 14.492,
-     "end": 14.77
+     "start": 13.652,
+     "end": 13.8
     },
     {
      "word": "cette",
-     "start": 14.77,
-     "end": 15.118
+     "start": 13.8,
+     "end": 13.985
     },
     {
      "word": "poubelle.",
-     "start": 15.118,
-     "end": 15.722
+     "start": 13.985,
+     "end": 14.454
     },
     {
      "word": "Toute",
-     "start": 15.722,
-     "end": 16.058
+     "start": 14.454,
+     "end": 14.712
     },
     {
      "word": "propre.",
-     "start": 16.058,
-     "end": 16.528
+     "start": 14.712,
+     "end": 15.073
     },
     {
      "word": "À",
-     "start": 16.528,
-     "end": 16.6
+     "start": 15.073,
+     "end": 15.126
     },
     {
      "word": "ta",
-     "start": 16.6,
-     "end": 16.745
+     "start": 15.126,
+     "end": 15.233
     },
     {
      "word": "hauteur.",
-     "start": 16.745,
-     "end": 17.325
+     "start": 15.233,
+     "end": 15.66
     }
    ]
   },
   {
    "who": "boulon",
    "text": "Avec une serviette.",
-   "start": 17.715,
-   "end": 18.832,
+   "start": 16.05,
+   "end": 17.09,
    "words": [
     {
      "word": "Avec",
-     "start": 17.715,
-     "end": 17.978
+     "start": 16.05,
+     "end": 16.308
     },
     {
      "word": "une",
-     "start": 17.978,
-     "end": 18.175
+     "start": 16.308,
+     "end": 16.502
     },
     {
      "word": "serviette.",
-     "start": 18.175,
-     "end": 18.832
+     "start": 16.502,
+     "end": 17.09
     }
    ]
   },
   {
    "who": "narr",
    "text": "Tous les matins, il en rate un. Quel mauvais boulanger.",
-   "start": 19.422,
-   "end": 22.658,
+   "start": 17.68,
+   "end": 20.34,
    "words": [
     {
      "word": "Tous",
-     "start": 19.422,
-     "end": 19.707
+     "start": 17.68,
+     "end": 17.919
     },
     {
      "word": "les",
-     "start": 19.707,
-     "end": 19.92
+     "start": 17.919,
+     "end": 18.098
     },
     {
      "word": "matins,",
-     "start": 19.92,
-     "end": 20.418
+     "start": 18.098,
+     "end": 18.516
     },
     {
      "word": "il",
-     "start": 20.418,
-     "end": 20.573
+     "start": 18.516,
+     "end": 18.638
     },
     {
      "word": "en",
-     "start": 20.573,
-     "end": 20.729
+     "start": 18.638,
+     "end": 18.76
     },
     {
      "word": "rate",
-     "start": 20.729,
-     "end": 21.04
+     "start": 18.76,
+     "end": 19.004
     },
     {
      "word": "un.",
-     "start": 21.04,
-     "end": 21.253
+     "start": 19.004,
+     "end": 19.192
     },
     {
      "word": "Quel",
-     "start": 21.253,
-     "end": 21.538
+     "start": 19.192,
+     "end": 19.433
     },
     {
      "word": "mauvais",
-     "start": 21.538,
-     "end": 22.035
+     "start": 19.433,
+     "end": 19.854
     },
     {
      "word": "boulanger.",
-     "start": 22.035,
-     "end": 22.658
+     "start": 19.854,
+     "end": 20.34
     }
    ]
   },
   {
    "who": "narr",
    "text": "Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis-le en commentaire.",
-   "start": 23.048,
-   "end": 27.989,
+   "start": 20.73,
+   "end": 24.13,
    "words": [
     {
      "word": "Et",
-     "start": 23.048,
-     "end": 23.202
+     "start": 20.73,
+     "end": 20.959
     },
     {
      "word": "toi,",
-     "start": 23.202,
-     "end": 23.511
+     "start": 20.959,
+     "end": 21.416
     },
     {
      "word": "tu",
-     "start": 23.511,
-     "end": 23.665
+     "start": 21.416,
+     "end": 21.503
     },
     {
      "word": "tiendrais",
-     "start": 23.665,
-     "end": 24.283
+     "start": 21.503,
+     "end": 21.896
     },
     {
      "word": "combien",
-     "start": 24.283,
-     "end": 24.763
+     "start": 21.896,
+     "end": 22.136
     },
     {
      "word": "de",
-     "start": 24.763,
-     "end": 24.901
+     "start": 22.136,
+     "end": 22.204
     },
     {
      "word": "jours",
-     "start": 24.901,
-     "end": 25.265
+     "start": 22.204,
+     "end": 22.376
     },
     {
      "word": "sans",
-     "start": 25.265,
-     "end": 25.557
+     "start": 22.376,
+     "end": 22.513
     },
     {
      "word": "te",
-     "start": 25.557,
-     "end": 25.703
+     "start": 22.513,
+     "end": 22.582
     },
     {
      "word": "faire",
-     "start": 25.703,
-     "end": 26.06
+     "start": 22.582,
+     "end": 22.753
     },
     {
      "word": "repérer ?",
-     "start": 26.06,
-     "end": 26.559
+     "start": 22.753,
+     "end": 23.183
     },
     {
      "word": "Dis-le",
-     "start": 26.63,
-     "end": 27.038
+     "start": 23.244,
+     "end": 23.551
     },
     {
      "word": "en",
-     "start": 27.038,
-     "end": 27.173
+     "start": 23.551,
+     "end": 23.653
     },
     {
      "word": "commentaire.",
-     "start": 27.173,
-     "end": 27.989
+     "start": 23.653,
+     "end": 24.13
     }
    ]
   },
   {
    "who": "narr",
    "text": "8 h 12. Un train arrive de la capitale. Il n'y a jamais de train de la capitale.",
-   "start": 28.079,
-   "end": 32.785,
+   "start": 24.22,
+   "end": 28.07,
    "words": [
     {
      "word": "8",
-     "start": 28.079,
-     "end": 28.167
+     "start": 24.22,
+     "end": 24.43
     },
     {
      "word": "h",
-     "start": 28.167,
-     "end": 28.254
+     "start": 24.43,
+     "end": 24.641
     },
     {
      "word": "12.",
-     "start": 28.254,
-     "end": 28.518
+     "start": 24.641,
+     "end": 25.272
     },
     {
      "word": "Un",
-     "start": 28.518,
-     "end": 28.663
+     "start": 25.272,
+     "end": 25.355
     },
     {
      "word": "train",
-     "start": 28.663,
-     "end": 29.025
+     "start": 25.355,
+     "end": 25.563
     },
     {
      "word": "arrive",
-     "start": 29.025,
-     "end": 29.459
+     "start": 25.563,
+     "end": 25.812
     },
     {
      "word": "de",
-     "start": 29.459,
-     "end": 29.604
+     "start": 25.812,
+     "end": 25.937
     },
     {
      "word": "la",
-     "start": 29.604,
-     "end": 29.749
+     "start": 25.937,
+     "end": 26.062
     },
     {
      "word": "capitale.",
-     "start": 29.749,
-     "end": 30.4
+     "start": 26.062,
+     "end": 26.625
     },
     {
      "word": "Il",
-     "start": 30.4,
-     "end": 30.568
+     "start": 26.625,
+     "end": 26.737
     },
     {
      "word": "n'y",
-     "start": 30.568,
-     "end": 30.819
+     "start": 26.737,
+     "end": 26.906
     },
     {
      "word": "a",
-     "start": 30.819,
-     "end": 30.902
+     "start": 26.906,
+     "end": 26.962
     },
     {
      "word": "jamais",
-     "start": 30.902,
-     "end": 31.337
+     "start": 26.962,
+     "end": 27.192
     },
     {
      "word": "de",
-     "start": 31.337,
-     "end": 31.481
+     "start": 27.192,
+     "end": 27.269
     },
     {
      "word": "train",
-     "start": 31.481,
-     "end": 31.843
+     "start": 27.269,
+     "end": 27.461
     },
     {
      "word": "de",
-     "start": 31.843,
-     "end": 31.988
+     "start": 27.461,
+     "end": 27.554
     },
     {
      "word": "la",
-     "start": 31.988,
-     "end": 32.133
+     "start": 27.554,
+     "end": 27.648
     },
     {
      "word": "capitale.",
-     "start": 32.133,
-     "end": 32.785
+     "start": 27.648,
+     "end": 28.07
     }
    ]
   },
   {
    "who": "narr",
    "text": "Un robot en descend. Chapeau noir. Gants noirs. Grand manteau. En plein mois de juin.",
-   "start": 32.875,
-   "end": 37.875,
+   "start": 28.16,
+   "end": 32.03,
    "words": [
     {
      "word": "Un",
-     "start": 32.875,
-     "end": 33.026
+     "start": 28.16,
+     "end": 28.27
     },
     {
      "word": "robot",
-     "start": 33.026,
-     "end": 33.403
+     "start": 28.27,
+     "end": 28.544
     },
     {
      "word": "en",
-     "start": 33.403,
-     "end": 33.554
+     "start": 28.544,
+     "end": 28.654
     },
     {
      "word": "descend.",
-     "start": 33.554,
-     "end": 34.097
+     "start": 28.654,
+     "end": 29.1
     },
     {
      "word": "Chapeau",
-     "start": 34.097,
-     "end": 34.572
+     "start": 29.1,
+     "end": 29.549
     },
     {
      "word": "noir.",
-     "start": 34.572,
-     "end": 34.912
+     "start": 29.549,
+     "end": 29.87
     },
     {
      "word": "Gants",
-     "start": 34.912,
-     "end": 35.259
+     "start": 29.87,
+     "end": 30.19
     },
     {
      "word": "noirs.",
-     "start": 35.259,
-     "end": 35.676
+     "start": 30.19,
+     "end": 30.574
     },
     {
      "word": "Grand",
-     "start": 35.676,
-     "end": 36.023
+     "start": 30.574,
+     "end": 30.831
     },
     {
      "word": "manteau.",
-     "start": 36.023,
-     "end": 36.582
+     "start": 30.831,
+     "end": 31.242
     },
     {
      "word": "En",
-     "start": 36.582,
-     "end": 36.722
+     "start": 31.242,
+     "end": 31.322
     },
     {
      "word": "plein",
-     "start": 36.722,
-     "end": 37.072
+     "start": 31.322,
+     "end": 31.521
     },
     {
      "word": "mois",
-     "start": 37.072,
-     "end": 37.364
+     "start": 31.521,
+     "end": 31.68
     },
     {
      "word": "de",
-     "start": 37.364,
-     "end": 37.51
+     "start": 31.68,
+     "end": 31.78
     },
     {
      "word": "juin.",
-     "start": 37.51,
-     "end": 37.875
+     "start": 31.78,
+     "end": 32.03
     }
    ]
   },
   {
    "who": "inspecteur",
    "text": "Inspecteur Zéro. D'après nos calculs, il reste UN humain sur Terre. Et il est dans cette ville.",
-   "start": 38.165,
-   "end": 43.753,
+   "start": 32.32,
+   "end": 36.69,
    "words": [
     {
      "word": "Inspecteur",
-     "start": 38.165,
-     "end": 38.842
+     "start": 32.32,
+     "end": 32.951
     },
     {
      "word": "Zéro.",
-     "start": 38.842,
-     "end": 39.181
+     "start": 32.951,
+     "end": 33.266
     },
     {
      "word": "D'après",
-     "start": 39.181,
-     "end": 39.655
+     "start": 33.266,
+     "end": 33.66
     },
     {
      "word": "nos",
-     "start": 39.655,
-     "end": 39.87
+     "start": 33.66,
+     "end": 33.829
     },
     {
      "word": "calculs,",
-     "start": 39.87,
-     "end": 40.443
+     "start": 33.829,
+     "end": 34.323
     },
     {
      "word": "il",
-     "start": 40.443,
-     "end": 40.586
+     "start": 34.323,
+     "end": 34.464
     },
     {
      "word": "reste",
-     "start": 40.586,
-     "end": 40.944
+     "start": 34.464,
+     "end": 34.816
     },
     {
      "word": "UN",
-     "start": 40.944,
-     "end": 41.088
+     "start": 34.816,
+     "end": 34.957
     },
     {
      "word": "humain",
-     "start": 41.088,
-     "end": 41.518
+     "start": 34.957,
+     "end": 35.286
     },
     {
      "word": "sur",
-     "start": 41.518,
-     "end": 41.738
+     "start": 35.286,
+     "end": 35.451
     },
     {
      "word": "Terre.",
-     "start": 41.738,
-     "end": 42.178
+     "start": 35.451,
+     "end": 35.78
     },
     {
      "word": "Et",
-     "start": 42.178,
-     "end": 42.325
+     "start": 35.78,
+     "end": 35.869
     },
     {
      "word": "il",
-     "start": 42.325,
-     "end": 42.477
+     "start": 35.869,
+     "end": 35.959
     },
     {
      "word": "est",
-     "start": 42.477,
-     "end": 42.704
+     "start": 35.959,
+     "end": 36.093
     },
     {
      "word": "dans",
-     "start": 42.704,
-     "end": 43.008
+     "start": 36.093,
+     "end": 36.252
     },
     {
      "word": "cette",
-     "start": 43.008,
-     "end": 43.346
+     "start": 36.252,
+     "end": 36.451
     },
     {
      "word": "ville.",
-     "start": 43.346,
-     "end": 43.753
+     "start": 36.451,
+     "end": 36.69
     }
    ]
   },
   {
    "who": "narr",
    "text": "Toute la gare fait « oh ».",
-   "start": 44.143,
-   "end": 45.672,
+   "start": 37.08,
+   "end": 38.89,
    "words": [
     {
      "word": "Toute",
-     "start": 44.143,
-     "end": 44.519
+     "start": 37.08,
+     "end": 37.365
     },
     {
      "word": "la",
-     "start": 44.519,
-     "end": 44.67
+     "start": 37.365,
+     "end": 37.478
     },
     {
      "word": "gare",
-     "start": 44.67,
-     "end": 44.971
+     "start": 37.478,
+     "end": 37.706
     },
     {
      "word": "fait «",
-     "start": 44.971,
-     "end": 45.299
+     "start": 37.706,
+     "end": 38.232
     },
     {
      "word": "oh ».",
-     "start": 45.381,
-     "end": 45.545
+     "start": 38.364,
+     "end": 38.627
     }
    ]
   },
   {
    "who": "hero",
    "text": "Oh.",
-   "start": 46.262,
-   "end": 46.439,
+   "start": 39.48,
+   "end": 40.04,
    "words": [
     {
      "word": "Oh.",
-     "start": 46.262,
-     "end": 46.439
+     "start": 39.48,
+     "end": 40.04
     }
    ]
   },
   {
    "who": "narr",
    "text": "Il sort une machine. Elle compte les humains autour de lui. Elle affiche : 2.",
-   "start": 47.129,
-   "end": 51.658,
+   "start": 40.73,
+   "end": 44.25,
    "words": [
     {
      "word": "Il",
-     "start": 47.129,
-     "end": 47.28
+     "start": 40.73,
+     "end": 40.869
     },
     {
      "word": "sort",
-     "start": 47.28,
-     "end": 47.584
+     "start": 40.869,
+     "end": 41.147
     },
     {
      "word": "une",
-     "start": 47.584,
-     "end": 47.811
+     "start": 41.147,
+     "end": 41.356
     },
     {
      "word": "machine.",
-     "start": 47.811,
-     "end": 48.363
+     "start": 41.356,
+     "end": 41.789
     },
     {
      "word": "Elle",
-     "start": 48.363,
-     "end": 48.639
+     "start": 41.789,
+     "end": 41.981
     },
     {
      "word": "compte",
-     "start": 48.639,
-     "end": 49.052
+     "start": 41.981,
+     "end": 42.268
     },
     {
      "word": "les",
-     "start": 49.052,
-     "end": 49.262
+     "start": 42.268,
+     "end": 42.412
     },
     {
      "word": "humains",
-     "start": 49.262,
-     "end": 49.75
+     "start": 42.412,
+     "end": 42.666
     },
     {
      "word": "autour",
-     "start": 49.75,
-     "end": 50.169
+     "start": 42.666,
+     "end": 42.883
     },
     {
      "word": "de",
-     "start": 50.169,
-     "end": 50.318
+     "start": 42.883,
+     "end": 42.956
     },
     {
      "word": "lui.",
-     "start": 50.318,
-     "end": 50.616
+     "start": 42.956,
+     "end": 43.31
     },
     {
      "word": "Elle",
-     "start": 50.616,
-     "end": 50.914
+     "start": 43.31,
+     "end": 43.517
     },
     {
      "word": "affiche :",
-     "start": 50.914,
-     "end": 51.435
+     "start": 43.517,
+     "end": 43.88
     },
     {
      "word": "2.",
-     "start": 51.509,
-     "end": 51.658
+     "start": 43.932,
+     "end": 44.25
     }
    ]
   },
   {
    "who": "inspecteur",
    "text": "Toujours un de trop. Je retire un. Voilà.",
-   "start": 51.948,
-   "end": 54.36,
+   "start": 44.54,
+   "end": 46.59,
    "words": [
     {
      "word": "Toujours",
-     "start": 51.948,
-     "end": 52.525
+     "start": 44.54,
+     "end": 44.927
     },
     {
      "word": "un",
-     "start": 52.525,
-     "end": 52.67
+     "start": 44.927,
+     "end": 45.024
     },
     {
      "word": "de",
-     "start": 52.67,
-     "end": 52.814
+     "start": 45.024,
+     "end": 45.121
     },
     {
      "word": "trop.",
-     "start": 52.814,
-     "end": 53.171
+     "start": 45.121,
+     "end": 45.5
     },
     {
      "word": "Je",
-     "start": 53.171,
-     "end": 53.313
+     "start": 45.5,
+     "end": 45.626
     },
     {
      "word": "retire",
-     "start": 53.313,
-     "end": 53.741
+     "start": 45.626,
+     "end": 46.003
     },
     {
      "word": "un.",
-     "start": 53.741,
-     "end": 53.948
+     "start": 46.003,
+     "end": 46.192
     },
     {
      "word": "Voilà.",
-     "start": 53.948,
-     "end": 54.36
+     "start": 46.192,
+     "end": 46.59
     }
    ]
   },
   {
    "who": "narr",
    "text": "Il regarde la foule. Lentement. Il s'arrête sur toi.",
-   "start": 54.75,
-   "end": 57.809,
+   "start": 46.98,
+   "end": 49.7,
    "words": [
     {
      "word": "Il",
-     "start": 54.75,
-     "end": 54.894
+     "start": 46.98,
+     "end": 47.087
     },
     {
      "word": "regarde",
-     "start": 54.894,
-     "end": 55.401
+     "start": 47.087,
+     "end": 47.462
     },
     {
      "word": "la",
-     "start": 55.401,
-     "end": 55.545
+     "start": 47.462,
+     "end": 47.569
     },
     {
      "word": "foule.",
-     "start": 55.545,
-     "end": 55.953
+     "start": 47.569,
+     "end": 48.09
     },
     {
      "word": "Lentement.",
-     "start": 55.953,
-     "end": 56.633
+     "start": 48.09,
+     "end": 48.803
     },
     {
      "word": "Il",
-     "start": 56.633,
-     "end": 56.769
+     "start": 48.803,
+     "end": 48.908
     },
     {
      "word": "s'arrête",
-     "start": 56.769,
-     "end": 57.323
+     "start": 48.908,
+     "end": 49.329
     },
     {
      "word": "sur",
-     "start": 57.323,
-     "end": 57.531
+     "start": 49.329,
+     "end": 49.487
     },
     {
      "word": "toi.",
-     "start": 57.531,
-     "end": 57.809
+     "start": 49.487,
+     "end": 49.7
     }
    ]
   },
   {
    "who": "puce",
    "text": "Monsieur ! Mon frère, il coule du front !",
-   "start": 58.099,
-   "end": 60.51,
+   "start": 49.99,
+   "end": 52.1,
    "words": [
     {
      "word": "Monsieur !",
-     "start": 58.099,
-     "end": 58.676
+     "start": 49.99,
+     "end": 50.549
     },
     {
      "word": "Mon",
-     "start": 58.748,
-     "end": 58.964
+     "start": 50.619,
+     "end": 50.826
     },
     {
      "word": "frère,",
-     "start": 58.964,
-     "end": 59.393
+     "start": 50.826,
+     "end": 51.24
     },
     {
      "word": "il",
-     "start": 59.393,
-     "end": 59.535
+     "start": 51.24,
+     "end": 51.349
     },
     {
      "word": "coule",
-     "start": 59.535,
-     "end": 59.892
+     "start": 51.349,
+     "end": 51.621
     },
     {
      "word": "du",
-     "start": 59.892,
-     "end": 60.047
+     "start": 51.621,
+     "end": 51.729
     },
     {
      "word": "front !",
-     "start": 60.047,
-     "end": 60.433
+     "start": 51.729,
+     "end": 52.038
     }
    ]
   },
   {
    "who": "turbine",
    "text": "Quel temps !",
-   "start": 61.3,
-   "end": 62.006,
+   "start": 52.89,
+   "end": 53.64,
    "words": [
     {
      "word": "Quel",
-     "start": 61.3,
-     "end": 61.583
+     "start": 52.89,
+     "end": 53.19
     },
     {
      "word": "temps !",
-     "start": 61.583,
-     "end": 61.936
+     "start": 53.19,
+     "end": 53.565
     }
    ]
   },
   {
    "who": "klaxon",
    "text": "TUT ! Tout le monde coule ! C'est la pluie !",
-   "start": 62.096,
-   "end": 64.685,
+   "start": 53.73,
+   "end": 55.54,
    "words": [
     {
      "word": "TUT !",
-     "start": 62.096,
-     "end": 62.333
+     "start": 53.73,
+     "end": 53.97
     },
     {
      "word": "Tout",
-     "start": 62.412,
-     "end": 62.728
+     "start": 54.05,
+     "end": 54.173
     },
     {
      "word": "le",
-     "start": 62.728,
-     "end": 62.875
+     "start": 54.173,
+     "end": 54.235
     },
     {
      "word": "monde",
-     "start": 62.875,
-     "end": 63.243
+     "start": 54.235,
+     "end": 54.388
     },
     {
      "word": "coule !",
-     "start": 63.243,
-     "end": 63.611
+     "start": 54.388,
+     "end": 54.74
     },
     {
      "word": "C'est",
-     "start": 63.69,
-     "end": 64.085
+     "start": 54.81,
+     "end": 55.091
     },
     {
      "word": "la",
-     "start": 64.085,
-     "end": 64.243
+     "start": 55.091,
+     "end": 55.203
     },
     {
      "word": "pluie !",
-     "start": 64.243,
-     "end": 64.611
+     "start": 55.203,
+     "end": 55.484
     }
    ]
   },
   {
    "who": "narr",
    "text": "Il n'y a pas un nuage.",
-   "start": 65.075,
-   "end": 66.369,
+   "start": 55.93,
+   "end": 57.05,
    "words": [
     {
      "word": "Il",
-     "start": 65.075,
-     "end": 65.239
+     "start": 55.93,
+     "end": 56.064
     },
     {
      "word": "n'y",
-     "start": 65.239,
-     "end": 65.485
+     "start": 56.064,
+     "end": 56.265
     },
     {
      "word": "a",
-     "start": 65.485,
-     "end": 65.568
+     "start": 56.265,
+     "end": 56.331
     },
     {
      "word": "pas",
-     "start": 65.568,
-     "end": 65.786
+     "start": 56.331,
+     "end": 56.527
     },
     {
      "word": "un",
-     "start": 65.786,
-     "end": 65.932
+     "start": 56.527,
+     "end": 56.658
     },
     {
      "word": "nuage.",
-     "start": 65.932,
-     "end": 66.369
+     "start": 56.658,
+     "end": 57.05
     }
    ]
   },
   {
    "who": "narr",
    "text": "Sur la place, il déballe une énorme bulle en verre.",
-   "start": 66.459,
-   "end": 69.459,
+   "start": 57.14,
+   "end": 59.95,
    "words": [
     {
      "word": "Sur",
-     "start": 66.459,
-     "end": 66.68
+     "start": 57.14,
+     "end": 57.353
     },
     {
      "word": "la",
-     "start": 66.68,
-     "end": 66.828
+     "start": 57.353,
+     "end": 57.494
     },
     {
      "word": "place,",
-     "start": 66.828,
-     "end": 67.271
+     "start": 57.494,
+     "end": 57.919
     },
     {
      "word": "il",
-     "start": 67.271,
-     "end": 67.417
+     "start": 57.919,
+     "end": 58.049
     },
     {
      "word": "déballe",
-     "start": 67.417,
-     "end": 67.927
+     "start": 58.049,
+     "end": 58.504
     },
     {
      "word": "une",
-     "start": 67.927,
-     "end": 68.146
+     "start": 58.504,
+     "end": 58.699
     },
     {
      "word": "énorme",
-     "start": 68.146,
-     "end": 68.579
+     "start": 58.699,
+     "end": 59.044
     },
     {
      "word": "bulle",
-     "start": 68.579,
-     "end": 68.939
+     "start": 59.044,
+     "end": 59.332
     },
     {
      "word": "en",
-     "start": 68.939,
-     "end": 69.084
+     "start": 59.332,
+     "end": 59.447
     },
     {
      "word": "verre.",
-     "start": 69.084,
-     "end": 69.459
+     "start": 59.447,
+     "end": 59.95
     }
    ]
   },
   {
    "who": "inspecteur",
    "text": "N'ayez pas peur pour l'humain. On va le PROTÉGER.",
-   "start": 69.549,
-   "end": 72.431,
+   "start": 60.04,
+   "end": 62.1,
    "words": [
     {
      "word": "N'ayez",
-     "start": 69.549,
-     "end": 69.973
+     "start": 60.04,
+     "end": 60.366
     },
     {
      "word": "pas",
-     "start": 69.973,
-     "end": 70.185
+     "start": 60.366,
+     "end": 60.528
     },
     {
      "word": "peur",
-     "start": 70.185,
-     "end": 70.469
+     "start": 60.528,
+     "end": 60.746
     },
     {
      "word": "pour",
-     "start": 70.469,
-     "end": 70.747
+     "start": 60.746,
+     "end": 60.914
     },
     {
      "word": "l'humain.",
-     "start": 70.747,
-     "end": 71.372
+     "start": 60.914,
+     "end": 61.293
     },
     {
      "word": "On",
-     "start": 71.372,
-     "end": 71.511
+     "start": 61.293,
+     "end": 61.445
     },
     {
      "word": "va",
-     "start": 71.511,
-     "end": 71.653
+     "start": 61.445,
+     "end": 61.598
     },
     {
      "word": "le",
-     "start": 71.653,
-     "end": 71.794
+     "start": 61.598,
+     "end": 61.75
     },
     {
      "word": "PROTÉGER.",
-     "start": 71.794,
-     "end": 72.431
+     "start": 61.75,
+     "end": 62.1
     }
    ]
   },
   {
    "who": "narr",
    "text": "Deux mètres sur deux. Des murs en mousse. De la soupe tiède, trois fois par jour.",
-   "start": 72.721,
-   "end": 77.486,
+   "start": 62.39,
+   "end": 65.93,
    "words": [
     {
      "word": "Deux",
-     "start": 72.721,
-     "end": 73.01
+     "start": 62.39,
+     "end": 62.6
     },
     {
      "word": "mètres",
-     "start": 73.01,
-     "end": 73.444
+     "start": 62.6,
+     "end": 62.915
     },
     {
      "word": "sur",
-     "start": 73.444,
-     "end": 73.661
+     "start": 62.915,
+     "end": 63.073
     },
     {
      "word": "deux.",
-     "start": 73.661,
-     "end": 74.027
+     "start": 63.073,
+     "end": 63.345
     },
     {
      "word": "Des",
-     "start": 74.027,
-     "end": 74.247
+     "start": 63.345,
+     "end": 63.482
     },
     {
      "word": "murs",
-     "start": 74.247,
-     "end": 74.539
+     "start": 63.482,
+     "end": 63.664
     },
     {
      "word": "en",
-     "start": 74.539,
-     "end": 74.687
+     "start": 63.664,
+     "end": 63.755
     },
     {
      "word": "mousse.",
-     "start": 74.687,
-     "end": 75.206
+     "start": 63.755,
+     "end": 64.355
     },
     {
      "word": "De",
-     "start": 75.206,
-     "end": 75.354
+     "start": 64.355,
+     "end": 64.442
     },
     {
      "word": "la",
-     "start": 75.354,
-     "end": 75.499
+     "start": 64.442,
+     "end": 64.528
     },
     {
      "word": "soupe",
-     "start": 75.499,
-     "end": 75.86
+     "start": 64.528,
+     "end": 64.745
     },
     {
      "word": "tiède,",
-     "start": 75.86,
-     "end": 76.294
+     "start": 64.745,
+     "end": 65.278
     },
     {
      "word": "trois",
-     "start": 76.294,
-     "end": 76.66
+     "start": 65.278,
+     "end": 65.448
     },
     {
      "word": "fois",
-     "start": 76.66,
-     "end": 76.953
+     "start": 65.448,
+     "end": 65.584
     },
     {
      "word": "par",
-     "start": 76.953,
-     "end": 77.172
+     "start": 65.584,
+     "end": 65.686
     },
     {
      "word": "jour.",
-     "start": 77.172,
-     "end": 77.486
+     "start": 65.686,
+     "end": 65.93
     }
    ]
   },
   {
    "who": "puce",
    "text": "Et il sort quand ?",
-   "start": 77.576,
-   "end": 78.634,
+   "start": 66.02,
+   "end": 66.76,
    "words": [
     {
      "word": "Et",
-     "start": 77.576,
-     "end": 77.731
+     "start": 66.02,
+     "end": 66.123
     },
     {
      "word": "il",
-     "start": 77.731,
-     "end": 77.887
+     "start": 66.123,
+     "end": 66.226
     },
     {
      "word": "sort",
-     "start": 77.887,
-     "end": 78.198
+     "start": 66.226,
+     "end": 66.431
     },
     {
      "word": "quand ?",
-     "start": 78.198,
-     "end": 78.562
+     "start": 66.431,
+     "end": 66.705
     }
    ]
   },
   {
    "who": "inspecteur",
    "text": "Jamais. Dehors, il y a des escaliers.",
-   "start": 78.724,
-   "end": 80.901,
+   "start": 66.85,
+   "end": 68.87,
    "words": [
     {
      "word": "Jamais.",
-     "start": 78.724,
-     "end": 79.214
+     "start": 66.85,
+     "end": 67.401
     },
     {
      "word": "Dehors,",
-     "start": 79.214,
-     "end": 79.704
+     "start": 67.401,
+     "end": 68.024
     },
     {
      "word": "il",
-     "start": 79.704,
-     "end": 79.844
+     "start": 68.024,
+     "end": 68.167
     },
     {
      "word": "y",
-     "start": 79.844,
-     "end": 79.931
+     "start": 68.167,
+     "end": 68.238
     },
     {
      "word": "a",
-     "start": 79.931,
-     "end": 80.018
+     "start": 68.238,
+     "end": 68.309
     },
     {
      "word": "des",
-     "start": 80.018,
-     "end": 80.279
+     "start": 68.309,
+     "end": 68.439
     },
     {
      "word": "escaliers.",
-     "start": 80.279,
-     "end": 80.901
+     "start": 68.439,
+     "end": 68.87
     }
    ]
   },
   {
    "who": "narr",
    "text": "Les humains sont partis il y a cent ans. Ils ont laissé un mot sur un frigo : « On revient vite. »",
-   "start": 81.591,
-   "end": 87.356,
+   "start": 69.56,
+   "end": 73.39,
    "words": [
     {
      "word": "Les",
-     "start": 81.591,
-     "end": 81.808
+     "start": 69.56,
+     "end": 69.695
     },
     {
      "word": "humains",
-     "start": 81.808,
-     "end": 82.315
+     "start": 69.695,
+     "end": 70.01
     },
     {
      "word": "sont",
-     "start": 82.315,
-     "end": 82.604
+     "start": 70.01,
+     "end": 70.19
     },
     {
      "word": "partis",
-     "start": 82.604,
-     "end": 83.069
+     "start": 70.19,
+     "end": 70.57
     },
     {
      "word": "il",
-     "start": 83.069,
-     "end": 83.224
+     "start": 70.57,
+     "end": 70.696
     },
     {
      "word": "y",
-     "start": 83.224,
-     "end": 83.301
+     "start": 70.696,
+     "end": 70.759
     },
     {
      "word": "a",
-     "start": 83.301,
-     "end": 83.379
+     "start": 70.759,
+     "end": 70.824
     },
     {
      "word": "cent",
-     "start": 83.379,
-     "end": 83.688
+     "start": 70.824,
+     "end": 71.085
     },
     {
      "word": "ans.",
-     "start": 83.688,
-     "end": 83.998
+     "start": 71.085,
+     "end": 71.345
     },
     {
      "word": "Ils",
-     "start": 83.998,
-     "end": 84.22
+     "start": 71.345,
+     "end": 71.472
     },
     {
      "word": "ont",
-     "start": 84.22,
-     "end": 84.442
+     "start": 71.472,
+     "end": 71.599
     },
     {
      "word": "laissé",
-     "start": 84.442,
-     "end": 84.885
+     "start": 71.599,
+     "end": 71.853
     },
     {
      "word": "un",
-     "start": 84.885,
-     "end": 85.043
+     "start": 71.853,
+     "end": 71.961
     },
     {
      "word": "mot",
-     "start": 85.043,
-     "end": 85.281
+     "start": 71.961,
+     "end": 72.124
     },
     {
      "word": "sur",
-     "start": 85.281,
-     "end": 85.519
+     "start": 72.124,
+     "end": 72.287
     },
     {
      "word": "un",
-     "start": 85.519,
-     "end": 85.677
+     "start": 72.287,
+     "end": 72.41
     },
     {
      "word": "frigo : «",
-     "start": 85.677,
-     "end": 86.073
+     "start": 72.41,
+     "end": 72.716
     },
     {
      "word": "On",
-     "start": 86.228,
-     "end": 86.38
+     "start": 72.816,
+     "end": 72.893
     },
     {
      "word": "revient",
-     "start": 86.38,
-     "end": 86.912
+     "start": 72.893,
+     "end": 73.161
     },
     {
      "word": "vite. »",
-     "start": 86.912,
-     "end": 87.282
+     "start": 73.161,
+     "end": 73.352
     }
    ]
   },
   {
    "who": "narr",
    "text": "Depuis, chaque matin, Klaxon redresse la banderole.",
-   "start": 87.446,
-   "end": 90.446,
+   "start": 73.48,
+   "end": 76.23,
    "words": [
     {
      "word": "Depuis,",
-     "start": 87.446,
-     "end": 87.919
+     "start": 73.48,
+     "end": 74.194
     },
     {
      "word": "chaque",
-     "start": 87.919,
-     "end": 88.325
+     "start": 74.194,
+     "end": 74.519
     },
     {
      "word": "matin,",
-     "start": 88.325,
-     "end": 88.731
+     "start": 74.519,
+     "end": 74.843
     },
     {
      "word": "Klaxon",
-     "start": 88.731,
-     "end": 89.145
+     "start": 74.843,
+     "end": 75.172
     },
     {
      "word": "redresse",
-     "start": 89.145,
-     "end": 89.696
+     "start": 75.172,
+     "end": 75.61
     },
     {
      "word": "la",
-     "start": 89.696,
-     "end": 89.833
+     "start": 75.61,
+     "end": 75.72
     },
     {
      "word": "banderole.",
-     "start": 89.833,
-     "end": 90.446
+     "start": 75.72,
+     "end": 76.23
     }
    ]
   },
   {
    "who": "klaxon",
    "text": "C'est peut-être aujourd'hui ! TUT !",
-   "start": 90.736,
-   "end": 92.794,
+   "start": 76.52,
+   "end": 78.08,
    "words": [
     {
      "word": "C'est",
-     "start": 90.736,
-     "end": 91.063
+     "start": 76.52,
+     "end": 76.68
     },
     {
      "word": "peut-être",
-     "start": 91.063,
-     "end": 91.651
+     "start": 76.68,
+     "end": 76.968
     },
     {
      "word": "aujourd'hui !",
-     "start": 91.651,
-     "end": 92.371
+     "start": 76.968,
+     "end": 77.603
     },
     {
      "word": "TUT !",
-     "start": 92.455,
-     "end": 92.71
+     "start": 77.66,
+     "end": 77.975
     }
    ]
   },
   {
    "who": "inspecteur",
    "text": "Vendredi, 18 heures. Tout le monde passe au portique. Et celui qui cache l'humain sera remis à zéro.",
-   "start": 93.284,
-   "end": 99.167,
+   "start": 78.57,
+   "end": 83.02,
    "words": [
     {
      "word": "Vendredi,",
-     "start": 93.284,
-     "end": 93.904
+     "start": 78.57,
+     "end": 79.291
     },
     {
      "word": "18",
-     "start": 93.904,
-     "end": 94.041
+     "start": 79.291,
+     "end": 79.446
     },
     {
      "word": "heures.",
-     "start": 94.041,
-     "end": 94.523
+     "start": 79.446,
+     "end": 79.988
     },
     {
      "word": "Tout",
-     "start": 94.523,
-     "end": 94.816
+     "start": 79.988,
+     "end": 80.128
     },
     {
      "word": "le",
-     "start": 94.816,
-     "end": 94.962
+     "start": 80.128,
+     "end": 80.198
     },
     {
      "word": "monde",
-     "start": 94.962,
-     "end": 95.328
+     "start": 80.198,
+     "end": 80.373
     },
     {
      "word": "passe",
-     "start": 95.328,
-     "end": 95.676
+     "start": 80.373,
+     "end": 80.613
     },
     {
      "word": "au",
-     "start": 95.676,
-     "end": 95.815
+     "start": 80.613,
+     "end": 80.708
     },
     {
      "word": "portique.",
-     "start": 95.815,
-     "end": 96.442
+     "start": 80.708,
+     "end": 81.14
     },
     {
      "word": "Et",
-     "start": 96.442,
-     "end": 96.591
+     "start": 81.14,
+     "end": 81.247
     },
     {
      "word": "celui",
-     "start": 96.591,
-     "end": 96.962
+     "start": 81.247,
+     "end": 81.513
     },
     {
      "word": "qui",
-     "start": 96.962,
-     "end": 97.185
+     "start": 81.513,
+     "end": 81.673
     },
     {
      "word": "cache",
-     "start": 97.185,
-     "end": 97.531
+     "start": 81.673,
+     "end": 81.829
     },
     {
      "word": "l'humain",
-     "start": 97.531,
-     "end": 98.085
+     "start": 81.829,
+     "end": 82.079
     },
     {
      "word": "sera",
-     "start": 98.085,
-     "end": 98.362
+     "start": 82.079,
+     "end": 82.292
     },
     {
      "word": "remis",
-     "start": 98.362,
-     "end": 98.728
+     "start": 82.292,
+     "end": 82.558
     },
     {
      "word": "à",
-     "start": 98.728,
-     "end": 98.801
+     "start": 82.558,
+     "end": 82.612
     },
     {
      "word": "zéro.",
-     "start": 98.801,
-     "end": 99.167
+     "start": 82.612,
+     "end": 83.02
     }
    ]
   },
   {
    "who": "narr",
    "text": "Remis à zéro. Ta mère t'oublierait.",
-   "start": 99.257,
-   "end": 101.316,
+   "start": 83.11,
+   "end": 85.03,
    "words": [
     {
      "word": "Remis",
-     "start": 99.257,
-     "end": 99.615
+     "start": 83.11,
+     "end": 83.604
     },
     {
      "word": "à",
-     "start": 99.615,
-     "end": 99.686
+     "start": 83.604,
+     "end": 83.703
     },
     {
      "word": "zéro.",
-     "start": 99.686,
-     "end": 100.044
+     "start": 83.703,
+     "end": 84.196
     },
     {
      "word": "Ta",
-     "start": 100.044,
-     "end": 100.178
+     "start": 84.196,
+     "end": 84.317
     },
     {
      "word": "mère",
-     "start": 100.178,
-     "end": 100.446
+     "start": 84.317,
+     "end": 84.559
     },
     {
      "word": "t'oublierait.",
-     "start": 100.446,
-     "end": 101.316
+     "start": 84.559,
+     "end": 85.03
     }
    ]
   },
   {
    "who": "narr",
    "text": "Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire. Il en manque beaucoup.",
-   "start": 102.106,
-   "end": 107.458,
+   "start": 85.82,
+   "end": 89.79,
    "words": [
     {
      "word": "Chaque",
-     "start": 102.106,
-     "end": 102.516
+     "start": 85.82,
+     "end": 86.104
     },
     {
      "word": "abonné",
-     "start": 102.516,
-     "end": 102.926
+     "start": 86.104,
+     "end": 86.388
     },
     {
      "word": "ajoute",
-     "start": 102.926,
-     "end": 103.336
+     "start": 86.388,
+     "end": 86.685
     },
     {
      "word": "une",
-     "start": 103.336,
-     "end": 103.573
+     "start": 86.685,
+     "end": 86.833
     },
     {
      "word": "vis",
-     "start": 103.573,
-     "end": 103.811
+     "start": 86.833,
+     "end": 86.982
     },
     {
      "word": "à",
-     "start": 103.811,
-     "end": 103.89
+     "start": 86.982,
+     "end": 87.038
     },
     {
      "word": "ton",
-     "start": 103.89,
-     "end": 104.091
+     "start": 87.038,
+     "end": 87.207
     },
     {
      "word": "déguisement.",
-     "start": 104.091,
-     "end": 104.897
+     "start": 87.207,
+     "end": 87.883
     },
     {
      "word": "Regarde",
-     "start": 104.897,
-     "end": 105.367
+     "start": 87.883,
+     "end": 88.213
     },
     {
      "word": "ta",
-     "start": 105.367,
-     "end": 105.509
+     "start": 88.213,
+     "end": 88.307
     },
     {
      "word": "passoire.",
-     "start": 105.509,
-     "end": 106.147
+     "start": 88.307,
+     "end": 88.918
     },
     {
      "word": "Il",
-     "start": 106.147,
-     "end": 106.289
+     "start": 88.918,
+     "end": 89.008
     },
     {
      "word": "en",
-     "start": 106.289,
-     "end": 106.427
+     "start": 89.008,
+     "end": 89.099
     },
     {
      "word": "manque",
-     "start": 106.427,
-     "end": 106.84
+     "start": 89.099,
+     "end": 89.37
     },
     {
      "word": "beaucoup.",
-     "start": 106.84,
-     "end": 107.458
+     "start": 89.37,
+     "end": 89.79
     }
    ]
   }
