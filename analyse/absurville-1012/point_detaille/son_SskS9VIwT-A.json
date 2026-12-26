@@ -1,0 +1,125 @@
+{
+ "id": "SskS9VIwT-A",
+ "duree": 141.01,
+ "voix_db": -20.4,
+ "fond_pendant_voix_db": -32.9,
+ "fond_hors_voix_db": null,
+ "ecart_voix_fond_db": 12.5,
+ "trous_fond": [],
+ "f0_mediane_hz": 223.9,
+ "f0_p10_p90": [
+  160.2,
+  305.9
+ ],
+ "f0_variation_demi_tons": 11.2,
+ "bruitages": [
+  {
+   "t": 44.64,
+   "fin": 44.64,
+   "son": "Meow",
+   "p": 0.12,
+   "db": -29.8
+  },
+  {
+   "t": 69.12,
+   "fin": 69.12,
+   "son": "Electronic organ",
+   "p": 0.14,
+   "db": -32.3
+  },
+  {
+   "t": 84.96,
+   "fin": 84.96,
+   "son": "Fly, housefly",
+   "p": 0.35,
+   "db": -29.4
+  },
+  {
+   "t": 91.68,
+   "fin": 92.16,
+   "son": "Fly, housefly",
+   "p": 0.453,
+   "db": -26.8
+  },
+  {
+   "t": 102.24,
+   "fin": 102.24,
+   "son": "Fly, housefly",
+   "p": 0.18,
+   "db": -27.1
+  },
+  {
+   "t": 104.16,
+   "fin": 104.16,
+   "son": "Fly, housefly",
+   "p": 0.25,
+   "db": -27.6
+  },
+  {
+   "t": 114.24,
+   "fin": 114.24,
+   "son": "Fly, housefly",
+   "p": 0.31,
+   "db": -26.7
+  },
+  {
+   "t": 121.92,
+   "fin": 121.92,
+   "son": "Fly, housefly",
+   "p": 0.21,
+   "db": -24.7
+  },
+  {
+   "t": 125.28,
+   "fin": 125.28,
+   "son": "Fly, housefly",
+   "p": 0.2,
+   "db": -25.5
+  },
+  {
+   "t": 136.8,
+   "fin": 136.8,
+   "son": "Fly, housefly",
+   "p": 0.39,
+   "db": -25.9
+  }
+ ],
+ "bruitages_par_min": 4.3,
+ "bruitages_types": [
+  [
+   "Fly, housefly",
+   8
+  ],
+  [
+   "Meow",
+   1
+  ],
+  [
+   "Electronic organ",
+   1
+  ]
+ ],
+ "humeur_par_10s": {
+  "80": "Tender music"
+ },
+ "instruments": [
+  "Flute",
+  "Wind instrument, woodwind instrument",
+  "Violin, fiddle",
+  "Organ",
+  "Clarinet",
+  "Classical music",
+  "Piano",
+  "Keyboard (musical)"
+ ],
+ "voix_etiquettes": {
+  "Male speech, man speaking": 0.081,
+  "Female speech, woman speaking": 0.005,
+  "Child speech, kid speaking": 0.0,
+  "Speech synthesizer": 0.001,
+  "Narration, monologue": 0.041
+ },
+ "mots_par_s": 4.59,
+ "pauses_sup_0_5s": 34,
+ "pause_max_s": 0.78
+}

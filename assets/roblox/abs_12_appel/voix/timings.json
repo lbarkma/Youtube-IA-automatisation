@@ -1,0 +1,1650 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, il y a une cabine téléphonique dorée. Une fois par an, elle te laisse appeler quelqu'un qui est mort.",
+  "duree": 4.96907,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "cette",
+    "debut": 0.221,
+    "fin": 0.383
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.418,
+    "fin": 0.697
+   },
+   {
+    "mot": "il",
+    "debut": 0.813,
+    "fin": 0.94
+   },
+   {
+    "mot": "y",
+    "debut": 0.987,
+    "fin": 1.01
+   },
+   {
+    "mot": "a",
+    "debut": 1.033,
+    "fin": 1.057
+   },
+   {
+    "mot": "une",
+    "debut": 1.091,
+    "fin": 1.184
+   },
+   {
+    "mot": "cabine",
+    "debut": 1.207,
+    "fin": 1.463
+   },
+   {
+    "mot": "téléphonique",
+    "debut": 1.486,
+    "fin": 1.962
+   },
+   {
+    "mot": "dorée.",
+    "debut": 1.985,
+    "fin": 2.322
+   },
+   {
+    "mot": "Une",
+    "debut": 2.473,
+    "fin": 2.635
+   },
+   {
+    "mot": "fois",
+    "debut": 2.67,
+    "fin": 2.798
+   },
+   {
+    "mot": "par",
+    "debut": 2.821,
+    "fin": 2.984
+   },
+   {
+    "mot": "an,",
+    "debut": 3.007,
+    "fin": 3.193
+   },
+   {
+    "mot": "elle",
+    "debut": 3.251,
+    "fin": 3.402
+   },
+   {
+    "mot": "te",
+    "debut": 3.425,
+    "fin": 3.483
+   },
+   {
+    "mot": "laisse",
+    "debut": 3.529,
+    "fin": 3.692
+   },
+   {
+    "mot": "appeler",
+    "debut": 3.715,
+    "fin": 3.924
+   },
+   {
+    "mot": "quelqu'un",
+    "debut": 3.947,
+    "fin": 4.238
+   },
+   {
+    "mot": "qui",
+    "debut": 4.272,
+    "fin": 4.365
+   },
+   {
+    "mot": "est",
+    "debut": 4.4,
+    "fin": 4.47
+   },
+   {
+    "mot": "mort.",
+    "debut": 4.493,
+    "fin": 4.969
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Le boulanger appelle son père pour la recette du pain. Elle est toujours meilleure le lendemain.",
+  "duree": 3.900952,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "boulanger",
+    "debut": 0.163,
+    "fin": 0.511
+   },
+   {
+    "mot": "appelle",
+    "debut": 0.534,
+    "fin": 0.731
+   },
+   {
+    "mot": "son",
+    "debut": 0.766,
+    "fin": 0.871
+   },
+   {
+    "mot": "père",
+    "debut": 0.917,
+    "fin": 1.184
+   },
+   {
+    "mot": "pour",
+    "debut": 1.207,
+    "fin": 1.324
+   },
+   {
+    "mot": "la",
+    "debut": 1.347,
+    "fin": 1.405
+   },
+   {
+    "mot": "recette",
+    "debut": 1.44,
+    "fin": 1.672
+   },
+   {
+    "mot": "du",
+    "debut": 1.695,
+    "fin": 1.776
+   },
+   {
+    "mot": "pain.",
+    "debut": 1.811,
+    "fin": 2.055
+   },
+   {
+    "mot": "Elle",
+    "debut": 2.241,
+    "fin": 2.392
+   },
+   {
+    "mot": "est",
+    "debut": 2.415,
+    "fin": 2.485
+   },
+   {
+    "mot": "toujours",
+    "debut": 2.531,
+    "fin": 2.902
+   },
+   {
+    "mot": "meilleure",
+    "debut": 2.926,
+    "fin": 3.239
+   },
+   {
+    "mot": "le",
+    "debut": 3.262,
+    "fin": 3.32
+   },
+   {
+    "mot": "lendemain.",
+    "debut": 3.367,
+    "fin": 3.901
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Madame Lucie appelle son mari. Elle lui raconte toute l'année en trois minutes. Elle parle très vite.",
+  "duree": 4.643991,
+  "mots": [
+   {
+    "mot": "Madame",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "Lucie",
+    "debut": 0.279,
+    "fin": 0.546
+   },
+   {
+    "mot": "appelle",
+    "debut": 0.569,
+    "fin": 0.778
+   },
+   {
+    "mot": "son",
+    "debut": 0.813,
+    "fin": 0.917
+   },
+   {
+    "mot": "mari.",
+    "debut": 0.94,
+    "fin": 1.254
+   },
+   {
+    "mot": "Elle",
+    "debut": 1.405,
+    "fin": 1.556
+   },
+   {
+    "mot": "lui",
+    "debut": 1.579,
+    "fin": 1.66
+   },
+   {
+    "mot": "raconte",
+    "debut": 1.695,
+    "fin": 2.032
+   },
+   {
+    "mot": "toute",
+    "debut": 2.067,
+    "fin": 2.299
+   },
+   {
+    "mot": "l'année",
+    "debut": 2.334,
+    "fin": 2.624
+   },
+   {
+    "mot": "en",
+    "debut": 2.659,
+    "fin": 2.786
+   },
+   {
+    "mot": "trois",
+    "debut": 2.821,
+    "fin": 3.019
+   },
+   {
+    "mot": "minutes.",
+    "debut": 3.042,
+    "fin": 3.425
+   },
+   {
+    "mot": "Elle",
+    "debut": 3.576,
+    "fin": 3.773
+   },
+   {
+    "mot": "parle",
+    "debut": 3.796,
+    "fin": 3.994
+   },
+   {
+    "mot": "très",
+    "debut": 4.029,
+    "fin": 4.214
+   },
+   {
+    "mot": "vite.",
+    "debut": 4.238,
+    "fin": 4.644
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Le petit Tom appelle son chien. Le chien aboie. Tom rigole pendant une semaine.",
+  "duree": 4.411791,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "petit",
+    "debut": 0.139,
+    "fin": 0.383
+   },
+   {
+    "mot": "Tom",
+    "debut": 0.406,
+    "fin": 0.557
+   },
+   {
+    "mot": "appelle",
+    "debut": 0.604,
+    "fin": 0.813
+   },
+   {
+    "mot": "son",
+    "debut": 0.836,
+    "fin": 0.964
+   },
+   {
+    "mot": "chien.",
+    "debut": 0.998,
+    "fin": 1.219
+   },
+   {
+    "mot": "Le",
+    "debut": 1.324,
+    "fin": 1.44
+   },
+   {
+    "mot": "chien",
+    "debut": 1.474,
+    "fin": 1.718
+   },
+   {
+    "mot": "aboie.",
+    "debut": 1.823,
+    "fin": 2.322
+   },
+   {
+    "mot": "Tom",
+    "debut": 2.705,
+    "fin": 2.879
+   },
+   {
+    "mot": "rigole",
+    "debut": 2.949,
+    "fin": 3.274
+   },
+   {
+    "mot": "pendant",
+    "debut": 3.309,
+    "fin": 3.564
+   },
+   {
+    "mot": "une",
+    "debut": 3.669,
+    "fin": 3.831
+   },
+   {
+    "mot": "semaine.",
+    "debut": 3.866,
+    "fin": 4.412
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Les règles sont simples. Trois minutes. Un appel par an. Et on ne parle jamais de l'avenir.",
+  "duree": 4.411791,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "règles",
+    "debut": 0.174,
+    "fin": 0.406
+   },
+   {
+    "mot": "sont",
+    "debut": 0.43,
+    "fin": 0.569
+   },
+   {
+    "mot": "simples.",
+    "debut": 0.604,
+    "fin": 0.987
+   },
+   {
+    "mot": "Trois",
+    "debut": 1.138,
+    "fin": 1.393
+   },
+   {
+    "mot": "minutes.",
+    "debut": 1.416,
+    "fin": 1.869
+   },
+   {
+    "mot": "Un",
+    "debut": 2.055,
+    "fin": 2.159
+   },
+   {
+    "mot": "appel",
+    "debut": 2.206,
+    "fin": 2.403
+   },
+   {
+    "mot": "par",
+    "debut": 2.461,
+    "fin": 2.612
+   },
+   {
+    "mot": "an.",
+    "debut": 2.647,
+    "fin": 2.81
+   },
+   {
+    "mot": "Et",
+    "debut": 2.937,
+    "fin": 3.053
+   },
+   {
+    "mot": "on",
+    "debut": 3.077,
+    "fin": 3.135
+   },
+   {
+    "mot": "ne",
+    "debut": 3.158,
+    "fin": 3.228
+   },
+   {
+    "mot": "parle",
+    "debut": 3.262,
+    "fin": 3.437
+   },
+   {
+    "mot": "jamais",
+    "debut": 3.518,
+    "fin": 3.773
+   },
+   {
+    "mot": "de",
+    "debut": 3.796,
+    "fin": 3.866
+   },
+   {
+    "mot": "l'avenir.",
+    "debut": 3.901,
+    "fin": 4.412
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Mon père est parti quand j'avais six ans. Cette année, j'en ai dix-huit. C'est mon premier appel.",
+  "duree": 4.458231,
+  "mots": [
+   {
+    "mot": "Mon",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "père",
+    "debut": 0.197,
+    "fin": 0.348
+   },
+   {
+    "mot": "est",
+    "debut": 0.372,
+    "fin": 0.441
+   },
+   {
+    "mot": "parti",
+    "debut": 0.464,
+    "fin": 0.72
+   },
+   {
+    "mot": "quand",
+    "debut": 0.755,
+    "fin": 0.882
+   },
+   {
+    "mot": "j'avais",
+    "debut": 0.906,
+    "fin": 1.103
+   },
+   {
+    "mot": "six",
+    "debut": 1.138,
+    "fin": 1.312
+   },
+   {
+    "mot": "ans.",
+    "debut": 1.358,
+    "fin": 1.556
+   },
+   {
+    "mot": "Cette",
+    "debut": 1.637,
+    "fin": 1.869
+   },
+   {
+    "mot": "année,",
+    "debut": 1.892,
+    "fin": 2.183
+   },
+   {
+    "mot": "j'en",
+    "debut": 2.299,
+    "fin": 2.438
+   },
+   {
+    "mot": "ai",
+    "debut": 2.485,
+    "fin": 2.531
+   },
+   {
+    "mot": "dix-huit.",
+    "debut": 2.577,
+    "fin": 3.1
+   },
+   {
+    "mot": "C'est",
+    "debut": 3.251,
+    "fin": 3.413
+   },
+   {
+    "mot": "mon",
+    "debut": 3.437,
+    "fin": 3.529
+   },
+   {
+    "mot": "premier",
+    "debut": 3.576,
+    "fin": 3.913
+   },
+   {
+    "mot": "appel.",
+    "debut": 3.947,
+    "fin": 4.458
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "La file faisait tout le tour de la place. J'ai attendu six heures. Et j'ai composé le numéro.",
+  "duree": 4.133152,
+  "mots": [
+   {
+    "mot": "La",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "file",
+    "debut": 0.163,
+    "fin": 0.325
+   },
+   {
+    "mot": "faisait",
+    "debut": 0.348,
+    "fin": 0.569
+   },
+   {
+    "mot": "tout",
+    "debut": 0.604,
+    "fin": 0.755
+   },
+   {
+    "mot": "le",
+    "debut": 0.778,
+    "fin": 0.848
+   },
+   {
+    "mot": "tour",
+    "debut": 0.882,
+    "fin": 1.01
+   },
+   {
+    "mot": "de",
+    "debut": 1.045,
+    "fin": 1.103
+   },
+   {
+    "mot": "la",
+    "debut": 1.138,
+    "fin": 1.196
+   },
+   {
+    "mot": "place.",
+    "debut": 1.231,
+    "fin": 1.544
+   },
+   {
+    "mot": "J'ai",
+    "debut": 1.649,
+    "fin": 1.788
+   },
+   {
+    "mot": "attendu",
+    "debut": 1.846,
+    "fin": 2.171
+   },
+   {
+    "mot": "six",
+    "debut": 2.241,
+    "fin": 2.403
+   },
+   {
+    "mot": "heures.",
+    "debut": 2.461,
+    "fin": 2.74
+   },
+   {
+    "mot": "Et",
+    "debut": 2.891,
+    "fin": 2.984
+   },
+   {
+    "mot": "j'ai",
+    "debut": 3.019,
+    "fin": 3.123
+   },
+   {
+    "mot": "composé",
+    "debut": 3.158,
+    "fin": 3.46
+   },
+   {
+    "mot": "le",
+    "debut": 3.483,
+    "fin": 3.529
+   },
+   {
+    "mot": "numéro.",
+    "debut": 3.564,
+    "fin": 4.133
+   }
+  ]
+ },
+ "08": {
+  "perso": "PAPA",
+  "texte": "Allô ? C'est toi, mon grand ? Tu as une voix d'homme maintenant.",
+  "duree": 4.133152,
+  "mots": [
+   {
+    "mot": "Allô",
+    "debut": 0.0,
+    "fin": 0.43
+   },
+   {
+    "mot": "?",
+    "debut": 0.557,
+    "fin": 0.58
+   },
+   {
+    "mot": "C'est",
+    "debut": 0.848,
+    "fin": 1.08
+   },
+   {
+    "mot": "toi,",
+    "debut": 1.103,
+    "fin": 1.324
+   },
+   {
+    "mot": "mon",
+    "debut": 1.347,
+    "fin": 1.474
+   },
+   {
+    "mot": "grand",
+    "debut": 1.521,
+    "fin": 1.718
+   },
+   {
+    "mot": "?",
+    "debut": 1.846,
+    "fin": 1.869
+   },
+   {
+    "mot": "Tu",
+    "debut": 2.299,
+    "fin": 2.485
+   },
+   {
+    "mot": "as",
+    "debut": 2.531,
+    "fin": 2.589
+   },
+   {
+    "mot": "une",
+    "debut": 2.612,
+    "fin": 2.717
+   },
+   {
+    "mot": "voix",
+    "debut": 2.752,
+    "fin": 2.961
+   },
+   {
+    "mot": "d'homme",
+    "debut": 2.995,
+    "fin": 3.262
+   },
+   {
+    "mot": "maintenant.",
+    "debut": 3.297,
+    "fin": 4.133
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Je ne savais pas quoi dire. Alors je lui ai tout raconté. L'école, maman, mon premier boulot.",
+  "duree": 4.318912,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "ne",
+    "debut": 0.174,
+    "fin": 0.232
+   },
+   {
+    "mot": "savais",
+    "debut": 0.255,
+    "fin": 0.453
+   },
+   {
+    "mot": "pas",
+    "debut": 0.476,
+    "fin": 0.58
+   },
+   {
+    "mot": "quoi",
+    "debut": 0.604,
+    "fin": 0.731
+   },
+   {
+    "mot": "dire.",
+    "debut": 0.755,
+    "fin": 1.045
+   },
+   {
+    "mot": "Alors",
+    "debut": 1.161,
+    "fin": 1.382
+   },
+   {
+    "mot": "je",
+    "debut": 1.405,
+    "fin": 1.463
+   },
+   {
+    "mot": "lui",
+    "debut": 1.486,
+    "fin": 1.579
+   },
+   {
+    "mot": "ai",
+    "debut": 1.602,
+    "fin": 1.649
+   },
+   {
+    "mot": "tout",
+    "debut": 1.695,
+    "fin": 1.846
+   },
+   {
+    "mot": "raconté.",
+    "debut": 1.869,
+    "fin": 2.334
+   },
+   {
+    "mot": "L'école,",
+    "debut": 2.461,
+    "fin": 2.879
+   },
+   {
+    "mot": "maman,",
+    "debut": 2.984,
+    "fin": 3.355
+   },
+   {
+    "mot": "mon",
+    "debut": 3.39,
+    "fin": 3.495
+   },
+   {
+    "mot": "premier",
+    "debut": 3.529,
+    "fin": 3.855
+   },
+   {
+    "mot": "boulot.",
+    "debut": 3.889,
+    "fin": 4.319
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "Il restait trente secondes. Et là, il a dit une chose qui n'avait aucun sens.",
+  "duree": 3.854512,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "restait",
+    "debut": 0.174,
+    "fin": 0.441
+   },
+   {
+    "mot": "trente",
+    "debut": 0.476,
+    "fin": 0.731
+   },
+   {
+    "mot": "secondes.",
+    "debut": 0.755,
+    "fin": 1.161
+   },
+   {
+    "mot": "Et",
+    "debut": 1.347,
+    "fin": 1.463
+   },
+   {
+    "mot": "là,",
+    "debut": 1.498,
+    "fin": 1.741
+   },
+   {
+    "mot": "il",
+    "debut": 1.776,
+    "fin": 1.892
+   },
+   {
+    "mot": "a",
+    "debut": 1.95,
+    "fin": 1.974
+   },
+   {
+    "mot": "dit",
+    "debut": 2.02,
+    "fin": 2.136
+   },
+   {
+    "mot": "une",
+    "debut": 2.206,
+    "fin": 2.334
+   },
+   {
+    "mot": "chose",
+    "debut": 2.357,
+    "fin": 2.577
+   },
+   {
+    "mot": "qui",
+    "debut": 2.601,
+    "fin": 2.682
+   },
+   {
+    "mot": "n'avait",
+    "debut": 2.717,
+    "fin": 2.937
+   },
+   {
+    "mot": "aucun",
+    "debut": 2.972,
+    "fin": 3.297
+   },
+   {
+    "mot": "sens.",
+    "debut": 3.355,
+    "fin": 3.855
+   }
+  ]
+ },
+ "11": {
+  "perso": "PAPA",
+  "texte": "Ne prends pas le bus de 8 heures demain. Promets-le moi.",
+  "duree": 3.065034,
+  "mots": [
+   {
+    "mot": "Ne",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "prends",
+    "debut": 0.197,
+    "fin": 0.372
+   },
+   {
+    "mot": "pas",
+    "debut": 0.395,
+    "fin": 0.511
+   },
+   {
+    "mot": "le",
+    "debut": 0.534,
+    "fin": 0.604
+   },
+   {
+    "mot": "bus",
+    "debut": 0.662,
+    "fin": 0.813
+   },
+   {
+    "mot": "de",
+    "debut": 0.859,
+    "fin": 0.917
+   },
+   {
+    "mot": "8",
+    "debut": 1.045,
+    "fin": 1.184
+   },
+   {
+    "mot": "heures",
+    "debut": 1.231,
+    "fin": 1.405
+   },
+   {
+    "mot": "demain.",
+    "debut": 1.428,
+    "fin": 1.811
+   },
+   {
+    "mot": "Promets-le",
+    "debut": 2.032,
+    "fin": 2.496
+   },
+   {
+    "mot": "moi.",
+    "debut": 2.543,
+    "fin": 3.065
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "La ligne a coupé. L'opératrice m'a regardé, toute pâle.",
+  "duree": 2.879274,
+  "mots": [
+   {
+    "mot": "La",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "ligne",
+    "debut": 0.151,
+    "fin": 0.313
+   },
+   {
+    "mot": "a",
+    "debut": 0.337,
+    "fin": 0.36
+   },
+   {
+    "mot": "coupé.",
+    "debut": 0.395,
+    "fin": 0.801
+   },
+   {
+    "mot": "L'opératrice",
+    "debut": 0.952,
+    "fin": 1.44
+   },
+   {
+    "mot": "m'a",
+    "debut": 1.463,
+    "fin": 1.544
+   },
+   {
+    "mot": "regardé,",
+    "debut": 1.591,
+    "fin": 2.101
+   },
+   {
+    "mot": "toute",
+    "debut": 2.183,
+    "fin": 2.415
+   },
+   {
+    "mot": "pâle.",
+    "debut": 2.45,
+    "fin": 2.879
+   }
+  ]
+ },
+ "13": {
+  "perso": "OPE",
+  "texte": "Il a parlé de l'avenir. Ça n'arrive jamais. Personne n'est censé pouvoir le faire.",
+  "duree": 4.92263,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "a",
+    "debut": 0.232,
+    "fin": 0.255
+   },
+   {
+    "mot": "parlé",
+    "debut": 0.313,
+    "fin": 0.731
+   },
+   {
+    "mot": "de",
+    "debut": 0.789,
+    "fin": 0.859
+   },
+   {
+    "mot": "l'avenir.",
+    "debut": 0.906,
+    "fin": 1.498
+   },
+   {
+    "mot": "Ça",
+    "debut": 1.544,
+    "fin": 1.649
+   },
+   {
+    "mot": "n'arrive",
+    "debut": 1.707,
+    "fin": 1.985
+   },
+   {
+    "mot": "jamais.",
+    "debut": 2.02,
+    "fin": 2.438
+   },
+   {
+    "mot": "Personne",
+    "debut": 2.659,
+    "fin": 3.135
+   },
+   {
+    "mot": "n'est",
+    "debut": 3.262,
+    "fin": 3.46
+   },
+   {
+    "mot": "censé",
+    "debut": 3.483,
+    "fin": 3.831
+   },
+   {
+    "mot": "pouvoir",
+    "debut": 3.878,
+    "fin": 4.133
+   },
+   {
+    "mot": "le",
+    "debut": 4.18,
+    "fin": 4.238
+   },
+   {
+    "mot": "faire.",
+    "debut": 4.296,
+    "fin": 4.923
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "Le lendemain, je n'ai pas pris le bus de 8 heures. J'ai marché. Et à 8 heures 12, le bus a quitté la route sur le pont glacé.",
+  "duree": 6.315828,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "lendemain,",
+    "debut": 0.163,
+    "fin": 0.534
+   },
+   {
+    "mot": "je",
+    "debut": 0.592,
+    "fin": 0.673
+   },
+   {
+    "mot": "n'ai",
+    "debut": 0.708,
+    "fin": 0.801
+   },
+   {
+    "mot": "pas",
+    "debut": 0.836,
+    "fin": 0.94
+   },
+   {
+    "mot": "pris",
+    "debut": 0.964,
+    "fin": 1.115
+   },
+   {
+    "mot": "le",
+    "debut": 1.138,
+    "fin": 1.207
+   },
+   {
+    "mot": "bus",
+    "debut": 1.242,
+    "fin": 1.416
+   },
+   {
+    "mot": "de",
+    "debut": 1.451,
+    "fin": 1.521
+   },
+   {
+    "mot": "8",
+    "debut": 1.637,
+    "fin": 1.741
+   },
+   {
+    "mot": "heures.",
+    "debut": 1.811,
+    "fin": 2.02
+   },
+   {
+    "mot": "J'ai",
+    "debut": 2.229,
+    "fin": 2.368
+   },
+   {
+    "mot": "marché.",
+    "debut": 2.403,
+    "fin": 2.844
+   },
+   {
+    "mot": "Et",
+    "debut": 3.03,
+    "fin": 3.158
+   },
+   {
+    "mot": "à",
+    "debut": 3.181,
+    "fin": 3.204
+   },
+   {
+    "mot": "8",
+    "debut": 3.355,
+    "fin": 3.46
+   },
+   {
+    "mot": "heures",
+    "debut": 3.506,
+    "fin": 3.692
+   },
+   {
+    "mot": "12,",
+    "debut": 3.715,
+    "fin": 4.063
+   },
+   {
+    "mot": "le",
+    "debut": 4.214,
+    "fin": 4.307
+   },
+   {
+    "mot": "bus",
+    "debut": 4.342,
+    "fin": 4.481
+   },
+   {
+    "mot": "a",
+    "debut": 4.551,
+    "fin": 4.574
+   },
+   {
+    "mot": "quitté",
+    "debut": 4.621,
+    "fin": 4.841
+   },
+   {
+    "mot": "la",
+    "debut": 4.876,
+    "fin": 4.946
+   },
+   {
+    "mot": "route",
+    "debut": 4.992,
+    "fin": 5.201
+   },
+   {
+    "mot": "sur",
+    "debut": 5.236,
+    "fin": 5.364
+   },
+   {
+    "mot": "le",
+    "debut": 5.399,
+    "fin": 5.457
+   },
+   {
+    "mot": "pont",
+    "debut": 5.492,
+    "fin": 5.654
+   },
+   {
+    "mot": "glacé.",
+    "debut": 5.689,
+    "fin": 6.316
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Tout le monde s'en est sorti. Mais ma place, au premier rang, était écrasée.",
+  "duree": 3.808073,
+  "mots": [
+   {
+    "mot": "Tout",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "le",
+    "debut": 0.209,
+    "fin": 0.255
+   },
+   {
+    "mot": "monde",
+    "debut": 0.29,
+    "fin": 0.43
+   },
+   {
+    "mot": "s'en",
+    "debut": 0.453,
+    "fin": 0.569
+   },
+   {
+    "mot": "est",
+    "debut": 0.627,
+    "fin": 0.778
+   },
+   {
+    "mot": "sorti.",
+    "debut": 0.801,
+    "fin": 1.231
+   },
+   {
+    "mot": "Mais",
+    "debut": 1.416,
+    "fin": 1.556
+   },
+   {
+    "mot": "ma",
+    "debut": 1.591,
+    "fin": 1.672
+   },
+   {
+    "mot": "place,",
+    "debut": 1.707,
+    "fin": 2.101
+   },
+   {
+    "mot": "au",
+    "debut": 2.125,
+    "fin": 2.229
+   },
+   {
+    "mot": "premier",
+    "debut": 2.276,
+    "fin": 2.566
+   },
+   {
+    "mot": "rang,",
+    "debut": 2.589,
+    "fin": 2.786
+   },
+   {
+    "mot": "était",
+    "debut": 2.891,
+    "fin": 3.135
+   },
+   {
+    "mot": "écrasée.",
+    "debut": 3.216,
+    "fin": 3.808
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Ce soir-là, j'ai trouvé dans le grenier une vieille lettre de mon père. Datée de douze ans.",
+  "duree": 4.318912,
+  "mots": [
+   {
+    "mot": "Ce",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "soir-là,",
+    "debut": 0.139,
+    "fin": 0.522
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.627,
+    "fin": 0.743
+   },
+   {
+    "mot": "trouvé",
+    "debut": 0.778,
+    "fin": 0.975
+   },
+   {
+    "mot": "dans",
+    "debut": 1.01,
+    "fin": 1.115
+   },
+   {
+    "mot": "le",
+    "debut": 1.138,
+    "fin": 1.196
+   },
+   {
+    "mot": "grenier",
+    "debut": 1.231,
+    "fin": 1.533
+   },
+   {
+    "mot": "une",
+    "debut": 1.567,
+    "fin": 1.741
+   },
+   {
+    "mot": "vieille",
+    "debut": 1.776,
+    "fin": 2.09
+   },
+   {
+    "mot": "lettre",
+    "debut": 2.113,
+    "fin": 2.345
+   },
+   {
+    "mot": "de",
+    "debut": 2.38,
+    "fin": 2.438
+   },
+   {
+    "mot": "mon",
+    "debut": 2.473,
+    "fin": 2.566
+   },
+   {
+    "mot": "père.",
+    "debut": 2.601,
+    "fin": 2.926
+   },
+   {
+    "mot": "Datée",
+    "debut": 3.204,
+    "fin": 3.506
+   },
+   {
+    "mot": "de",
+    "debut": 3.541,
+    "fin": 3.611
+   },
+   {
+    "mot": "douze",
+    "debut": 3.646,
+    "fin": 3.878
+   },
+   {
+    "mot": "ans.",
+    "debut": 3.901,
+    "fin": 4.319
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Dessus, il avait écrit : si un jour je t'appelle, c'est que j'ai trouvé un moyen de veiller sur toi.",
+  "duree": 4.643991,
+  "mots": [
+   {
+    "mot": "Dessus,",
+    "debut": 0.0,
+    "fin": 0.43
+   },
+   {
+    "mot": "il",
+    "debut": 0.464,
+    "fin": 0.569
+   },
+   {
+    "mot": "avait",
+    "debut": 0.627,
+    "fin": 0.778
+   },
+   {
+    "mot": "écrit",
+    "debut": 0.801,
+    "fin": 1.068
+   },
+   {
+    "mot": ":",
+    "debut": 1.126,
+    "fin": 1.149
+   },
+   {
+    "mot": "si",
+    "debut": 1.277,
+    "fin": 1.428
+   },
+   {
+    "mot": "un",
+    "debut": 1.463,
+    "fin": 1.509
+   },
+   {
+    "mot": "jour",
+    "debut": 1.556,
+    "fin": 1.695
+   },
+   {
+    "mot": "je",
+    "debut": 1.73,
+    "fin": 1.8
+   },
+   {
+    "mot": "t'appelle,",
+    "debut": 1.834,
+    "fin": 2.299
+   },
+   {
+    "mot": "c'est",
+    "debut": 2.334,
+    "fin": 2.496
+   },
+   {
+    "mot": "que",
+    "debut": 2.519,
+    "fin": 2.612
+   },
+   {
+    "mot": "j'ai",
+    "debut": 2.647,
+    "fin": 2.74
+   },
+   {
+    "mot": "trouvé",
+    "debut": 2.763,
+    "fin": 3.135
+   },
+   {
+    "mot": "un",
+    "debut": 3.204,
+    "fin": 3.274
+   },
+   {
+    "mot": "moyen",
+    "debut": 3.309,
+    "fin": 3.669
+   },
+   {
+    "mot": "de",
+    "debut": 3.715,
+    "fin": 3.785
+   },
+   {
+    "mot": "veiller",
+    "debut": 3.831,
+    "fin": 4.075
+   },
+   {
+    "mot": "sur",
+    "debut": 4.11,
+    "fin": 4.238
+   },
+   {
+    "mot": "toi.",
+    "debut": 4.272,
+    "fin": 4.644
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "Et ce matin, la cabine a sonné toute seule. Alors que mon appel de l'année était déjà passé.",
+  "duree": 4.504671,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "ce",
+    "debut": 0.186,
+    "fin": 0.244
+   },
+   {
+    "mot": "matin,",
+    "debut": 0.279,
+    "fin": 0.639
+   },
+   {
+    "mot": "la",
+    "debut": 0.72,
+    "fin": 0.801
+   },
+   {
+    "mot": "cabine",
+    "debut": 0.836,
+    "fin": 1.126
+   },
+   {
+    "mot": "a",
+    "debut": 1.149,
+    "fin": 1.173
+   },
+   {
+    "mot": "sonné",
+    "debut": 1.207,
+    "fin": 1.486
+   },
+   {
+    "mot": "toute",
+    "debut": 1.544,
+    "fin": 1.776
+   },
+   {
+    "mot": "seule.",
+    "debut": 1.8,
+    "fin": 2.113
+   },
+   {
+    "mot": "Alors",
+    "debut": 2.264,
+    "fin": 2.496
+   },
+   {
+    "mot": "que",
+    "debut": 2.519,
+    "fin": 2.589
+   },
+   {
+    "mot": "mon",
+    "debut": 2.624,
+    "fin": 2.717
+   },
+   {
+    "mot": "appel",
+    "debut": 2.775,
+    "fin": 2.995
+   },
+   {
+    "mot": "de",
+    "debut": 3.042,
+    "fin": 3.1
+   },
+   {
+    "mot": "l'année",
+    "debut": 3.135,
+    "fin": 3.413
+   },
+   {
+    "mot": "était",
+    "debut": 3.448,
+    "fin": 3.692
+   },
+   {
+    "mot": "déjà",
+    "debut": 3.727,
+    "fin": 3.982
+   },
+   {
+    "mot": "passé.",
+    "debut": 4.017,
+    "fin": 4.505
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "Tu décrocherais ? Dis-le en commentaire.",
+  "duree": 1.857596,
+  "mots": [
+   {
+    "mot": "Tu",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "décrocherais",
+    "debut": 0.186,
+    "fin": 0.604
+   },
+   {
+    "mot": "?",
+    "debut": 0.662,
+    "fin": 0.72
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 0.871,
+    "fin": 1.08
+   },
+   {
+    "mot": "en",
+    "debut": 1.115,
+    "fin": 1.173
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 1.207,
+    "fin": 1.858
+   }
+  ]
+ }
+}

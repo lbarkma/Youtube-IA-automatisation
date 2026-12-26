@@ -1,0 +1,84 @@
+{
+ "dossier": "assets/roblox/abs_23_noel",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, à Noël, tu reçois ce que tu as offert l'année d'avant. Et moi, j'avais offert une chaussette. Une seule."
+  ],
+  [
+   "02",
+   "NARR",
+   "Tonton avait offert des bisous. Il en a reçu quatre cents."
+  ],
+  [
+   "03",
+   "NARR",
+   "Kévin, un caillou. Ça fait trois ans qu'il reçoit le même caillou."
+  ],
+  [
+   "04",
+   "NARR",
+   "Moi, c'est Nino. Ma chaussette, papa l'a portée toute l'année. L'autre pied avait froid."
+  ],
+  [
+   "05",
+   "NARR",
+   "[sad] Mais lui, à Noël, sa boîte est toujours vide. Toute la ville l'appelle le radin. Même le chien du facteur."
+  ],
+  [
+   "06",
+   "NARR",
+   "[curious] Alors cette nuit, je l'ai suivi."
+  ],
+  [
+   "07",
+   "NARR",
+   "Un vélo chez Kévin. Un manteau pour la voisine. Quarante cadeaux. Et aucun nom dessus."
+  ],
+  [
+   "08",
+   "NARR",
+   "[whispers] Si tu ne signes pas, tu ne reçois rien. Papa le savait."
+  ],
+  [
+   "09",
+   "NARR",
+   "[determined] Alors j'ai signé tous les paquets. À sa place."
+  ],
+  [
+   "10",
+   "NARR",
+   "Le matin, papa a ouvert sa boîte. Il souriait déjà, pour rien."
+  ],
+  [
+   "11",
+   "NARR",
+   "[gasps] Dedans, j'avais mis la chaussette que j'ai reçue. La deuxième."
+  ],
+  [
+   "12",
+   "PAPA",
+   "[crying softly] Elles vont ensemble."
+  ],
+  [
+   "13",
+   "NARR",
+   "[excited] Par contre, l'an prochain, il va recevoir quarante cadeaux. Dont neuf vélos. On n'a pas de garage."
+  ],
+  [
+   "14",
+   "NARR",
+   "[curious] Et toi, avec ce que tu as offert cette année… tu vas recevoir quoi ?"
+  ]
+ ]
+}

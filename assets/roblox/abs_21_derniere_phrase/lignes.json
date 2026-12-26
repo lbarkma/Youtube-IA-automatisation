@@ -1,0 +1,100 @@
+{
+ "dossier": "assets/roblox/abs_21_derniere_phrase",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPI": "GFj5Qf6cNQ3Lgp8VKBwc",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "[curious] Dans cette ville, tu peux entendre la dernière phrase que quelqu'un dira avant de mourir. Et ce matin, j'ai écouté celle de mon grand-père."
+  ],
+  [
+   "02",
+   "NARR",
+   "Le boulanger a écouté celle de sa femme : « Tu as encore brûlé les croissants. » Ils ont cinquante ans de mariage devant eux."
+  ],
+  [
+   "03",
+   "NARR",
+   "[softly] La voisine a écouté celle de son chat. C'était un miaulement. Elle pleure quand même."
+  ],
+  [
+   "04",
+   "NARR",
+   "Mon père, lui, refuse d'écouter. Il dit que ça porte malheur."
+  ],
+  [
+   "05",
+   "NARR",
+   "[nervous] Papi Marcel était à l'hôpital depuis une semaine. Alors j'ai posé ma main sur son cœur. Et j'ai entendu."
+  ],
+  [
+   "06",
+   "PAPI",
+   "[softly] Dis à ton père que je lui pardonne."
+  ],
+  [
+   "07",
+   "NARR",
+   "[whispers] Je ne savais pas que mon père et lui étaient fâchés. Ça faisait quinze ans qu'ils ne se parlaient plus."
+  ],
+  [
+   "08",
+   "NARR",
+   "[nervous] J'ai couru jusqu'à la maison. Papa réparait la voiture. Il n'a même pas levé la tête."
+  ],
+  [
+   "09",
+   "PAPA",
+   "[coldly] Je ne vais pas à l'hôpital. Point final."
+  ],
+  [
+   "10",
+   "NARR",
+   "Alors j'ai compris un truc. Si Papi ne voyait jamais mon père… il ne pourrait jamais dire cette phrase."
+  ],
+  [
+   "11",
+   "NARR",
+   "[determined] J'ai volé les clés de la voiture. Je les ai jetées dans la rivière. Et j'ai dit à Papa : il n'y a plus que le bus. Le bus qui passe devant l'hôpital."
+  ],
+  [
+   "12",
+   "NARR",
+   "[softly] Il est monté. Il est descendu à l'arrêt de l'hôpital. Il est resté dix minutes devant la porte."
+  ],
+  [
+   "13",
+   "NARR",
+   "[whispers] Et il est entré."
+  ],
+  [
+   "14",
+   "NARR",
+   "[sad] [softly] Ils ont parlé toute la nuit. Moi, j'attendais dans le couloir."
+  ],
+  [
+   "15",
+   "NARR",
+   "[crying softly] Au matin, Papi a pris la main de mon père. Et il a dit sa dernière phrase. Exactement celle que j'avais entendue."
+  ],
+  [
+   "16",
+   "NARR",
+   "[softly] Mais cette fois, mon père était là pour l'entendre."
+  ],
+  [
+   "17",
+   "NARR",
+   "[curious] Et toi, tu voudrais entendre la dernière phrase de qui ? Dis-le en commentaire."
+  ]
+ ]
+}

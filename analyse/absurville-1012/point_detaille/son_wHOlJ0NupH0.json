@@ -1,0 +1,113 @@
+{
+ "id": "wHOlJ0NupH0",
+ "duree": 167.0,
+ "voix_db": -21.2,
+ "fond_pendant_voix_db": -34.6,
+ "fond_hors_voix_db": null,
+ "ecart_voix_fond_db": 13.4,
+ "trous_fond": [],
+ "f0_mediane_hz": 230.5,
+ "f0_p10_p90": [
+  166.8,
+  329.7
+ ],
+ "f0_variation_demi_tons": 11.8,
+ "bruitages": [
+  {
+   "t": 4.32,
+   "fin": 4.32,
+   "son": "Meow",
+   "p": 0.17,
+   "db": -29.5
+  },
+  {
+   "t": 19.2,
+   "fin": 19.68,
+   "son": "Whistling",
+   "p": 0.198,
+   "db": -31.1
+  },
+  {
+   "t": 40.32,
+   "fin": 40.32,
+   "son": "Meow",
+   "p": 0.17,
+   "db": -32.8
+  },
+  {
+   "t": 60.0,
+   "fin": 60.48,
+   "son": "Whistling",
+   "p": 0.16,
+   "db": -32.4
+  },
+  {
+   "t": 81.12,
+   "fin": 81.12,
+   "son": "Whistling",
+   "p": 0.15,
+   "db": -32.8
+  },
+  {
+   "t": 93.6,
+   "fin": 93.6,
+   "son": "Squeak",
+   "p": 0.14,
+   "db": -31.3
+  },
+  {
+   "t": 98.88,
+   "fin": 98.88,
+   "son": "Electronic organ",
+   "p": 0.14,
+   "db": -32.0
+  },
+  {
+   "t": 124.32,
+   "fin": 124.32,
+   "son": "Meow",
+   "p": 0.46,
+   "db": -30.9
+  }
+ ],
+ "bruitages_par_min": 2.9,
+ "bruitages_types": [
+  [
+   "Meow",
+   3
+  ],
+  [
+   "Whistling",
+   3
+  ],
+  [
+   "Squeak",
+   1
+  ],
+  [
+   "Electronic organ",
+   1
+  ]
+ ],
+ "humeur_par_10s": {},
+ "instruments": [
+  "Flute",
+  "Wind instrument, woodwind instrument",
+  "Violin, fiddle",
+  "Clarinet",
+  "Classical music",
+  "Piano",
+  "Keyboard (musical)",
+  "Organ"
+ ],
+ "voix_etiquettes": {
+  "Male speech, man speaking": 0.07,
+  "Female speech, woman speaking": 0.005,
+  "Child speech, kid speaking": 0.0,
+  "Speech synthesizer": 0.001,
+  "Narration, monologue": 0.038
+ },
+ "mots_par_s": 4.42,
+ "pauses_sup_0_5s": 40,
+ "pause_max_s": 0.78
+}

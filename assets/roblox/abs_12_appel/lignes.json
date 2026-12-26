@@ -1,0 +1,108 @@
+{
+ "dossier": "assets/roblox/abs_12_appel",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG",
+  "OPE": "PSVUmed8NvS8aUA3d5oO"
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, il y a une cabine téléphonique dorée. Une fois par an, elle te laisse appeler quelqu'un qui est mort."
+  ],
+  [
+   "02",
+   "NARR",
+   "Le boulanger appelle son père pour la recette du pain. Elle est toujours meilleure le lendemain."
+  ],
+  [
+   "03",
+   "NARR",
+   "Madame Lucie appelle son mari. Elle lui raconte toute l'année en trois minutes. Elle parle très vite."
+  ],
+  [
+   "04",
+   "NARR",
+   "Le petit Tom appelle son chien. Le chien aboie. Tom rigole pendant une semaine."
+  ],
+  [
+   "05",
+   "NARR",
+   "Les règles sont simples. Trois minutes. Un appel par an. Et on ne parle jamais de l'avenir."
+  ],
+  [
+   "06",
+   "NARR",
+   "Mon père est parti quand j'avais six ans. Cette année, j'en ai dix-huit. C'est mon premier appel."
+  ],
+  [
+   "07",
+   "NARR",
+   "La file faisait tout le tour de la place. J'ai attendu six heures. Et j'ai composé le numéro."
+  ],
+  [
+   "08",
+   "PAPA",
+   "Allô ? C'est toi, mon grand ? Tu as une voix d'homme maintenant.",
+   "triste"
+  ],
+  [
+   "09",
+   "NARR",
+   "Je ne savais pas quoi dire. Alors je lui ai tout raconté. L'école, maman, mon premier boulot."
+  ],
+  [
+   "10",
+   "NARR",
+   "Il restait trente secondes. Et là, il a dit une chose qui n'avait aucun sens."
+  ],
+  [
+   "11",
+   "PAPA",
+   "Ne prends pas le bus de 8 heures demain. Promets-le moi.",
+   "peur"
+  ],
+  [
+   "12",
+   "NARR",
+   "La ligne a coupé. L'opératrice m'a regardé, toute pâle."
+  ],
+  [
+   "13",
+   "OPE",
+   "Il a parlé de l'avenir. Ça n'arrive jamais. Personne n'est censé pouvoir le faire.",
+   "peur"
+  ],
+  [
+   "14",
+   "NARR",
+   "Le lendemain, je n'ai pas pris le bus de 8 heures. J'ai marché. Et à 8 heures 12, le bus a quitté la route sur le pont glacé."
+  ],
+  [
+   "15",
+   "NARR",
+   "Tout le monde s'en est sorti. Mais ma place, au premier rang, était écrasée."
+  ],
+  [
+   "16",
+   "NARR",
+   "Ce soir-là, j'ai trouvé dans le grenier une vieille lettre de mon père. Datée de douze ans."
+  ],
+  [
+   "17",
+   "NARR",
+   "Dessus, il avait écrit : si un jour je t'appelle, c'est que j'ai trouvé un moyen de veiller sur toi."
+  ],
+  [
+   "18",
+   "NARR",
+   "Et ce matin, la cabine a sonné toute seule. Alors que mon appel de l'année était déjà passé."
+  ],
+  [
+   "19",
+   "NARR",
+   "Tu décrocherais ? Dis-le en commentaire."
+  ]
+ ]
+}

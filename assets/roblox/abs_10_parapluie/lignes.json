@@ -1,0 +1,97 @@
+{
+ "dossier": "assets/roblox/abs_10_parapluie",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAIRE": "papd083UqIoSWdSkh3fG",
+  "MAMIE": "PSVUmed8NvS8aUA3d5oO"
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, il ne pleut pas de l'eau. Il pleut des objets. Et la météo te dit lesquels."
+  ],
+  [
+   "02",
+   "NARR",
+   "Lundi, il a plu des chaussettes. Toutes dépareillées. Mardi, des pizzas. Tout le monde est sorti avec une assiette."
+  ],
+  [
+   "03",
+   "NARR",
+   "Mercredi, des chatons. Le refuge a débordé. Jeudi, des briques. On a refait l'école en une matinée."
+  ],
+  [
+   "04",
+   "NARR",
+   "Les parapluies sont en acier. Les toits sont en trampoline. Et le facteur porte un casque de chantier."
+  ],
+  [
+   "05",
+   "NARR",
+   "Ma grand-mère, Mamie Rose, collectionnait tout ce qui tombait. Sa maison était un vrai musée."
+  ],
+  [
+   "06",
+   "MAMIE",
+   "Un jour, il pleuvra exactement ce dont tu as besoin. Il suffit d'attendre."
+  ],
+  [
+   "07",
+   "NARR",
+   "Mais cette semaine, la météo a annoncé quelque chose d'impossible. Vendredi, il pleuvra des enclumes."
+  ],
+  [
+   "08",
+   "MAIRE",
+   "Tout le monde aux abris ! Personne dehors ! Je répète : des enclumes !",
+   "peur"
+  ],
+  [
+   "09",
+   "NARR",
+   "Toute la ville s'est enfermée. Sauf Mamie Rose. Elle était partie chercher son chat. Et le ciel devenait noir."
+  ],
+  [
+   "10",
+   "NARR",
+   "J'ai pris le seul objet de son musée qui pouvait servir. Un parapluie tombé il y a cinquante ans. Le jour de ma naissance."
+  ],
+  [
+   "11",
+   "NARR",
+   "La première enclume est tombée à deux mètres de moi. Puis dix. Puis cent."
+  ],
+  [
+   "12",
+   "NARR",
+   "J'ai couru. J'ai ouvert le parapluie au-dessus de Mamie et du chat. Et les enclumes ont rebondi. Comme des balles en caoutchouc."
+  ],
+  [
+   "13",
+   "NARR",
+   "Ce n'était pas un parapluie normal. Sur le manche, il y avait écrit : pour le jour où tu en auras besoin."
+  ],
+  [
+   "14",
+   "MAMIE",
+   "Je te l'avais dit. Il suffisait d'attendre.",
+   "triste"
+  ],
+  [
+   "15",
+   "NARR",
+   "Le lendemain, la ville a construit un nouveau toit avec toutes les enclumes. Le plus solide du monde."
+  ],
+  [
+   "16",
+   "NARR",
+   "Mais la météo du soir a encore annoncé quelque chose. Demain, il ne pleuvra rien. Demain... il pleuvra vers le haut."
+  ],
+  [
+   "17",
+   "NARR",
+   "Et toi, tu voudrais qu'il pleuve quoi ? Dis-le en commentaire."
+  ]
+ ]
+}

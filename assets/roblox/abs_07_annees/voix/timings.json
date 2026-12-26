@@ -1,0 +1,1792 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, tout le monde a un compteur au-dessus de la tête. Les années qu'il te reste à vivre. Et tu peux en donner à qui tu veux.",
+  "duree": 6.826667,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "cette",
+    "debut": 0.209,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.395,
+    "fin": 0.778
+   },
+   {
+    "mot": "tout",
+    "debut": 0.964,
+    "fin": 1.149
+   },
+   {
+    "mot": "le",
+    "debut": 1.173,
+    "fin": 1.231
+   },
+   {
+    "mot": "monde",
+    "debut": 1.265,
+    "fin": 1.44
+   },
+   {
+    "mot": "a",
+    "debut": 1.463,
+    "fin": 1.498
+   },
+   {
+    "mot": "un",
+    "debut": 1.521,
+    "fin": 1.591
+   },
+   {
+    "mot": "compteur",
+    "debut": 1.637,
+    "fin": 2.055
+   },
+   {
+    "mot": "au-dessus",
+    "debut": 2.101,
+    "fin": 2.577
+   },
+   {
+    "mot": "de",
+    "debut": 2.601,
+    "fin": 2.659
+   },
+   {
+    "mot": "la",
+    "debut": 2.694,
+    "fin": 2.763
+   },
+   {
+    "mot": "tête.",
+    "debut": 2.81,
+    "fin": 3.158
+   },
+   {
+    "mot": "Les",
+    "debut": 3.437,
+    "fin": 3.622
+   },
+   {
+    "mot": "années",
+    "debut": 3.692,
+    "fin": 3.878
+   },
+   {
+    "mot": "qu'il",
+    "debut": 3.901,
+    "fin": 4.04
+   },
+   {
+    "mot": "te",
+    "debut": 4.087,
+    "fin": 4.156
+   },
+   {
+    "mot": "reste",
+    "debut": 4.203,
+    "fin": 4.4
+   },
+   {
+    "mot": "à",
+    "debut": 4.423,
+    "fin": 4.447
+   },
+   {
+    "mot": "vivre.",
+    "debut": 4.481,
+    "fin": 4.807
+   },
+   {
+    "mot": "Et",
+    "debut": 5.085,
+    "fin": 5.224
+   },
+   {
+    "mot": "tu",
+    "debut": 5.259,
+    "fin": 5.341
+   },
+   {
+    "mot": "peux",
+    "debut": 5.399,
+    "fin": 5.561
+   },
+   {
+    "mot": "en",
+    "debut": 5.608,
+    "fin": 5.654
+   },
+   {
+    "mot": "donner",
+    "debut": 5.7,
+    "fin": 5.944
+   },
+   {
+    "mot": "à",
+    "debut": 5.979,
+    "fin": 6.037
+   },
+   {
+    "mot": "qui",
+    "debut": 6.153,
+    "fin": 6.293
+   },
+   {
+    "mot": "tu",
+    "debut": 6.327,
+    "fin": 6.42
+   },
+   {
+    "mot": "veux.",
+    "debut": 6.455,
+    "fin": 6.827
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Le boulanger en a donné dix à sa femme, le jour de leur mariage. Le voisin en a vendu trois, pour payer sa voiture.",
+  "duree": 5.433469,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "boulanger",
+    "debut": 0.151,
+    "fin": 0.499
+   },
+   {
+    "mot": "en",
+    "debut": 0.534,
+    "fin": 0.58
+   },
+   {
+    "mot": "a",
+    "debut": 0.639,
+    "fin": 0.662
+   },
+   {
+    "mot": "donné",
+    "debut": 0.697,
+    "fin": 0.894
+   },
+   {
+    "mot": "dix",
+    "debut": 0.952,
+    "fin": 1.138
+   },
+   {
+    "mot": "à",
+    "debut": 1.196,
+    "fin": 1.231
+   },
+   {
+    "mot": "sa",
+    "debut": 1.265,
+    "fin": 1.347
+   },
+   {
+    "mot": "femme,",
+    "debut": 1.416,
+    "fin": 1.683
+   },
+   {
+    "mot": "le",
+    "debut": 1.788,
+    "fin": 1.858
+   },
+   {
+    "mot": "jour",
+    "debut": 1.904,
+    "fin": 2.032
+   },
+   {
+    "mot": "de",
+    "debut": 2.067,
+    "fin": 2.113
+   },
+   {
+    "mot": "leur",
+    "debut": 2.148,
+    "fin": 2.241
+   },
+   {
+    "mot": "mariage.",
+    "debut": 2.276,
+    "fin": 2.728
+   },
+   {
+    "mot": "Le",
+    "debut": 2.914,
+    "fin": 3.007
+   },
+   {
+    "mot": "voisin",
+    "debut": 3.053,
+    "fin": 3.32
+   },
+   {
+    "mot": "en",
+    "debut": 3.355,
+    "fin": 3.437
+   },
+   {
+    "mot": "a",
+    "debut": 3.495,
+    "fin": 3.518
+   },
+   {
+    "mot": "vendu",
+    "debut": 3.564,
+    "fin": 3.773
+   },
+   {
+    "mot": "trois,",
+    "debut": 3.808,
+    "fin": 4.122
+   },
+   {
+    "mot": "pour",
+    "debut": 4.272,
+    "fin": 4.4
+   },
+   {
+    "mot": "payer",
+    "debut": 4.47,
+    "fin": 4.702
+   },
+   {
+    "mot": "sa",
+    "debut": 4.737,
+    "fin": 4.807
+   },
+   {
+    "mot": "voiture.",
+    "debut": 4.841,
+    "fin": 5.433
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Moi, j'avais soixante-huit ans au compteur. Papi Jean, lui... il lui restait un jour.",
+  "duree": 4.504671,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.302
+   },
+   {
+    "mot": "j'avais",
+    "debut": 0.406,
+    "fin": 0.615
+   },
+   {
+    "mot": "soixante-huit",
+    "debut": 0.65,
+    "fin": 1.126
+   },
+   {
+    "mot": "ans",
+    "debut": 1.173,
+    "fin": 1.254
+   },
+   {
+    "mot": "au",
+    "debut": 1.289,
+    "fin": 1.347
+   },
+   {
+    "mot": "compteur.",
+    "debut": 1.382,
+    "fin": 1.8
+   },
+   {
+    "mot": "Papi",
+    "debut": 2.043,
+    "fin": 2.31
+   },
+   {
+    "mot": "Jean,",
+    "debut": 2.357,
+    "fin": 2.635
+   },
+   {
+    "mot": "lui...",
+    "debut": 2.67,
+    "fin": 3.053
+   },
+   {
+    "mot": "il",
+    "debut": 3.39,
+    "fin": 3.518
+   },
+   {
+    "mot": "lui",
+    "debut": 3.541,
+    "fin": 3.634
+   },
+   {
+    "mot": "restait",
+    "debut": 3.692,
+    "fin": 3.947
+   },
+   {
+    "mot": "un",
+    "debut": 3.982,
+    "fin": 4.04
+   },
+   {
+    "mot": "jour.",
+    "debut": 4.087,
+    "fin": 4.505
+   }
+  ]
+ },
+ "04": {
+  "perso": "PAPI",
+  "texte": "Un jour, c'est parfait. Juste le temps de te faire un dernier gâteau.",
+  "duree": 3.343673,
+  "mots": [
+   {
+    "mot": "Un",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "jour,",
+    "debut": 0.174,
+    "fin": 0.395
+   },
+   {
+    "mot": "c'est",
+    "debut": 0.418,
+    "fin": 0.569
+   },
+   {
+    "mot": "parfait.",
+    "debut": 0.592,
+    "fin": 1.033
+   },
+   {
+    "mot": "Juste",
+    "debut": 1.312,
+    "fin": 1.579
+   },
+   {
+    "mot": "le",
+    "debut": 1.614,
+    "fin": 1.683
+   },
+   {
+    "mot": "temps",
+    "debut": 1.73,
+    "fin": 1.927
+   },
+   {
+    "mot": "de",
+    "debut": 1.95,
+    "fin": 2.02
+   },
+   {
+    "mot": "te",
+    "debut": 2.055,
+    "fin": 2.125
+   },
+   {
+    "mot": "faire",
+    "debut": 2.194,
+    "fin": 2.368
+   },
+   {
+    "mot": "un",
+    "debut": 2.392,
+    "fin": 2.45
+   },
+   {
+    "mot": "dernier",
+    "debut": 2.485,
+    "fin": 2.74
+   },
+   {
+    "mot": "gâteau.",
+    "debut": 2.775,
+    "fin": 3.344
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "J'ai couru à la mairie. Je voulais lui en donner dix. Vingt. Tout ce qu'il fallait.",
+  "duree": 4.040272,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "couru",
+    "debut": 0.209,
+    "fin": 0.464
+   },
+   {
+    "mot": "à",
+    "debut": 0.499,
+    "fin": 0.522
+   },
+   {
+    "mot": "la",
+    "debut": 0.557,
+    "fin": 0.615
+   },
+   {
+    "mot": "mairie.",
+    "debut": 0.662,
+    "fin": 1.033
+   },
+   {
+    "mot": "Je",
+    "debut": 1.312,
+    "fin": 1.393
+   },
+   {
+    "mot": "voulais",
+    "debut": 1.428,
+    "fin": 1.614
+   },
+   {
+    "mot": "lui",
+    "debut": 1.649,
+    "fin": 1.73
+   },
+   {
+    "mot": "en",
+    "debut": 1.753,
+    "fin": 1.8
+   },
+   {
+    "mot": "donner",
+    "debut": 1.834,
+    "fin": 2.02
+   },
+   {
+    "mot": "dix.",
+    "debut": 2.055,
+    "fin": 2.519
+   },
+   {
+    "mot": "Vingt.",
+    "debut": 2.67,
+    "fin": 2.949
+   },
+   {
+    "mot": "Tout",
+    "debut": 3.053,
+    "fin": 3.251
+   },
+   {
+    "mot": "ce",
+    "debut": 3.274,
+    "fin": 3.32
+   },
+   {
+    "mot": "qu'il",
+    "debut": 3.355,
+    "fin": 3.495
+   },
+   {
+    "mot": "fallait.",
+    "debut": 3.541,
+    "fin": 4.04
+   }
+  ]
+ },
+ "06": {
+  "perso": "GUICHET",
+  "texte": "Désolée. Ton grand-père a signé un papier. Il refuse toutes les années qu'on lui donne.",
+  "duree": 4.086712,
+  "mots": [
+   {
+    "mot": "Désolée.",
+    "debut": 0.0,
+    "fin": 0.476
+   },
+   {
+    "mot": "Ton",
+    "debut": 0.522,
+    "fin": 0.673
+   },
+   {
+    "mot": "grand-père",
+    "debut": 0.708,
+    "fin": 1.045
+   },
+   {
+    "mot": "a",
+    "debut": 1.068,
+    "fin": 1.091
+   },
+   {
+    "mot": "signé",
+    "debut": 1.138,
+    "fin": 1.335
+   },
+   {
+    "mot": "un",
+    "debut": 1.358,
+    "fin": 1.405
+   },
+   {
+    "mot": "papier.",
+    "debut": 1.44,
+    "fin": 1.834
+   },
+   {
+    "mot": "Il",
+    "debut": 2.043,
+    "fin": 2.159
+   },
+   {
+    "mot": "refuse",
+    "debut": 2.241,
+    "fin": 2.519
+   },
+   {
+    "mot": "toutes",
+    "debut": 2.543,
+    "fin": 2.763
+   },
+   {
+    "mot": "les",
+    "debut": 2.798,
+    "fin": 2.972
+   },
+   {
+    "mot": "années",
+    "debut": 3.123,
+    "fin": 3.332
+   },
+   {
+    "mot": "qu'on",
+    "debut": 3.355,
+    "fin": 3.506
+   },
+   {
+    "mot": "lui",
+    "debut": 3.529,
+    "fin": 3.622
+   },
+   {
+    "mot": "donne.",
+    "debut": 3.657,
+    "fin": 4.087
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "Je ne comprenais pas. Pourquoi est-ce qu'on refuserait de vivre ?",
+  "duree": 3.250794,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "ne",
+    "debut": 0.151,
+    "fin": 0.197
+   },
+   {
+    "mot": "comprenais",
+    "debut": 0.221,
+    "fin": 0.569
+   },
+   {
+    "mot": "pas.",
+    "debut": 0.604,
+    "fin": 0.836
+   },
+   {
+    "mot": "Pourquoi",
+    "debut": 1.045,
+    "fin": 1.44
+   },
+   {
+    "mot": "est-ce",
+    "debut": 1.498,
+    "fin": 1.718
+   },
+   {
+    "mot": "qu'on",
+    "debut": 1.741,
+    "fin": 1.869
+   },
+   {
+    "mot": "refuserait",
+    "debut": 1.927,
+    "fin": 2.473
+   },
+   {
+    "mot": "de",
+    "debut": 2.508,
+    "fin": 2.566
+   },
+   {
+    "mot": "vivre",
+    "debut": 2.612,
+    "fin": 2.926
+   },
+   {
+    "mot": "?",
+    "debut": 2.984,
+    "fin": 3.251
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Ce soir-là, j'ai fouillé son garage. Sous son vieil établi, il y avait une boîte en fer. Et un carnet.",
+  "duree": 5.15483,
+  "mots": [
+   {
+    "mot": "Ce",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "soir-là,",
+    "debut": 0.174,
+    "fin": 0.557
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.662,
+    "fin": 0.778
+   },
+   {
+    "mot": "fouillé",
+    "debut": 0.813,
+    "fin": 1.033
+   },
+   {
+    "mot": "son",
+    "debut": 1.068,
+    "fin": 1.173
+   },
+   {
+    "mot": "garage.",
+    "debut": 1.207,
+    "fin": 1.637
+   },
+   {
+    "mot": "Sous",
+    "debut": 1.846,
+    "fin": 2.02
+   },
+   {
+    "mot": "son",
+    "debut": 2.043,
+    "fin": 2.148
+   },
+   {
+    "mot": "vieil",
+    "debut": 2.183,
+    "fin": 2.368
+   },
+   {
+    "mot": "établi,",
+    "debut": 2.415,
+    "fin": 2.844
+   },
+   {
+    "mot": "il",
+    "debut": 2.891,
+    "fin": 3.042
+   },
+   {
+    "mot": "y",
+    "debut": 3.1,
+    "fin": 3.135
+   },
+   {
+    "mot": "avait",
+    "debut": 3.17,
+    "fin": 3.332
+   },
+   {
+    "mot": "une",
+    "debut": 3.355,
+    "fin": 3.448
+   },
+   {
+    "mot": "boîte",
+    "debut": 3.483,
+    "fin": 3.669
+   },
+   {
+    "mot": "en",
+    "debut": 3.692,
+    "fin": 3.738
+   },
+   {
+    "mot": "fer.",
+    "debut": 3.785,
+    "fin": 4.133
+   },
+   {
+    "mot": "Et",
+    "debut": 4.377,
+    "fin": 4.505
+   },
+   {
+    "mot": "un",
+    "debut": 4.54,
+    "fin": 4.598
+   },
+   {
+    "mot": "carnet.",
+    "debut": 4.632,
+    "fin": 5.155
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Première page. La date de ma naissance. Et une seule ligne : le bébé est né avec deux ans au compteur. Je lui en donne cinq.",
+  "duree": 6.501587,
+  "mots": [
+   {
+    "mot": "Première",
+    "debut": 0.0,
+    "fin": 0.337
+   },
+   {
+    "mot": "page.",
+    "debut": 0.36,
+    "fin": 0.697
+   },
+   {
+    "mot": "La",
+    "debut": 0.882,
+    "fin": 0.987
+   },
+   {
+    "mot": "date",
+    "debut": 1.033,
+    "fin": 1.231
+   },
+   {
+    "mot": "de",
+    "debut": 1.254,
+    "fin": 1.312
+   },
+   {
+    "mot": "ma",
+    "debut": 1.347,
+    "fin": 1.416
+   },
+   {
+    "mot": "naissance.",
+    "debut": 1.463,
+    "fin": 1.997
+   },
+   {
+    "mot": "Et",
+    "debut": 2.148,
+    "fin": 2.276
+   },
+   {
+    "mot": "une",
+    "debut": 2.38,
+    "fin": 2.554
+   },
+   {
+    "mot": "seule",
+    "debut": 2.589,
+    "fin": 2.775
+   },
+   {
+    "mot": "ligne",
+    "debut": 2.798,
+    "fin": 3.03
+   },
+   {
+    "mot": ":",
+    "debut": 3.1,
+    "fin": 3.135
+   },
+   {
+    "mot": "le",
+    "debut": 3.379,
+    "fin": 3.471
+   },
+   {
+    "mot": "bébé",
+    "debut": 3.529,
+    "fin": 3.843
+   },
+   {
+    "mot": "est",
+    "debut": 3.889,
+    "fin": 3.971
+   },
+   {
+    "mot": "né",
+    "debut": 4.005,
+    "fin": 4.133
+   },
+   {
+    "mot": "avec",
+    "debut": 4.18,
+    "fin": 4.377
+   },
+   {
+    "mot": "deux",
+    "debut": 4.458,
+    "fin": 4.598
+   },
+   {
+    "mot": "ans",
+    "debut": 4.679,
+    "fin": 4.783
+   },
+   {
+    "mot": "au",
+    "debut": 4.807,
+    "fin": 4.876
+   },
+   {
+    "mot": "compteur.",
+    "debut": 4.911,
+    "fin": 5.352
+   },
+   {
+    "mot": "Je",
+    "debut": 5.538,
+    "fin": 5.619
+   },
+   {
+    "mot": "lui",
+    "debut": 5.642,
+    "fin": 5.724
+   },
+   {
+    "mot": "en",
+    "debut": 5.759,
+    "fin": 5.805
+   },
+   {
+    "mot": "donne",
+    "debut": 5.84,
+    "fin": 5.991
+   },
+   {
+    "mot": "cinq.",
+    "debut": 6.026,
+    "fin": 6.502
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "Page suivante. Il a de la fièvre. Je lui en donne dix.",
+  "duree": 3.204354,
+  "mots": [
+   {
+    "mot": "Page",
+    "debut": 0.0,
+    "fin": 0.279
+   },
+   {
+    "mot": "suivante.",
+    "debut": 0.313,
+    "fin": 0.813
+   },
+   {
+    "mot": "Il",
+    "debut": 1.091,
+    "fin": 1.207
+   },
+   {
+    "mot": "a",
+    "debut": 1.265,
+    "fin": 1.289
+   },
+   {
+    "mot": "de",
+    "debut": 1.335,
+    "fin": 1.382
+   },
+   {
+    "mot": "la",
+    "debut": 1.405,
+    "fin": 1.463
+   },
+   {
+    "mot": "fièvre.",
+    "debut": 1.533,
+    "fin": 1.916
+   },
+   {
+    "mot": "Je",
+    "debut": 2.043,
+    "fin": 2.125
+   },
+   {
+    "mot": "lui",
+    "debut": 2.159,
+    "fin": 2.264
+   },
+   {
+    "mot": "en",
+    "debut": 2.287,
+    "fin": 2.334
+   },
+   {
+    "mot": "donne",
+    "debut": 2.368,
+    "fin": 2.566
+   },
+   {
+    "mot": "dix.",
+    "debut": 2.601,
+    "fin": 3.204
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Et encore. Et encore. Toute ma vie, Papi m'avait donné ses années. En cachette.",
+  "duree": 4.458231,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "encore.",
+    "debut": 0.186,
+    "fin": 0.65
+   },
+   {
+    "mot": "Et",
+    "debut": 0.801,
+    "fin": 0.929
+   },
+   {
+    "mot": "encore.",
+    "debut": 0.975,
+    "fin": 1.451
+   },
+   {
+    "mot": "Toute",
+    "debut": 1.695,
+    "fin": 1.916
+   },
+   {
+    "mot": "ma",
+    "debut": 1.939,
+    "fin": 2.009
+   },
+   {
+    "mot": "vie,",
+    "debut": 2.055,
+    "fin": 2.218
+   },
+   {
+    "mot": "Papi",
+    "debut": 2.287,
+    "fin": 2.519
+   },
+   {
+    "mot": "m'avait",
+    "debut": 2.554,
+    "fin": 2.74
+   },
+   {
+    "mot": "donné",
+    "debut": 2.775,
+    "fin": 2.926
+   },
+   {
+    "mot": "ses",
+    "debut": 2.961,
+    "fin": 3.088
+   },
+   {
+    "mot": "années.",
+    "debut": 3.146,
+    "fin": 3.437
+   },
+   {
+    "mot": "En",
+    "debut": 3.587,
+    "fin": 3.727
+   },
+   {
+    "mot": "cachette.",
+    "debut": 3.762,
+    "fin": 4.458
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Soixante ans. Il m'avait donné soixante ans.",
+  "duree": 1.904036,
+  "mots": [
+   {
+    "mot": "Soixante",
+    "debut": 0.0,
+    "fin": 0.36
+   },
+   {
+    "mot": "ans.",
+    "debut": 0.383,
+    "fin": 0.534
+   },
+   {
+    "mot": "Il",
+    "debut": 0.72,
+    "fin": 0.824
+   },
+   {
+    "mot": "m'avait",
+    "debut": 0.859,
+    "fin": 1.045
+   },
+   {
+    "mot": "donné",
+    "debut": 1.068,
+    "fin": 1.231
+   },
+   {
+    "mot": "soixante",
+    "debut": 1.265,
+    "fin": 1.591
+   },
+   {
+    "mot": "ans.",
+    "debut": 1.614,
+    "fin": 1.904
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Je suis rentré en courant. Papi était dans la cuisine, avec un gâteau un peu brûlé.",
+  "duree": 3.715193,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "suis",
+    "debut": 0.174,
+    "fin": 0.267
+   },
+   {
+    "mot": "rentré",
+    "debut": 0.29,
+    "fin": 0.499
+   },
+   {
+    "mot": "en",
+    "debut": 0.534,
+    "fin": 0.58
+   },
+   {
+    "mot": "courant.",
+    "debut": 0.615,
+    "fin": 0.894
+   },
+   {
+    "mot": "Papi",
+    "debut": 1.08,
+    "fin": 1.335
+   },
+   {
+    "mot": "était",
+    "debut": 1.37,
+    "fin": 1.509
+   },
+   {
+    "mot": "dans",
+    "debut": 1.533,
+    "fin": 1.637
+   },
+   {
+    "mot": "la",
+    "debut": 1.66,
+    "fin": 1.707
+   },
+   {
+    "mot": "cuisine,",
+    "debut": 1.741,
+    "fin": 2.183
+   },
+   {
+    "mot": "avec",
+    "debut": 2.252,
+    "fin": 2.45
+   },
+   {
+    "mot": "un",
+    "debut": 2.508,
+    "fin": 2.554
+   },
+   {
+    "mot": "gâteau",
+    "debut": 2.589,
+    "fin": 2.868
+   },
+   {
+    "mot": "un",
+    "debut": 2.972,
+    "fin": 3.065
+   },
+   {
+    "mot": "peu",
+    "debut": 3.1,
+    "fin": 3.193
+   },
+   {
+    "mot": "brûlé.",
+    "debut": 3.228,
+    "fin": 3.715
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "Pourquoi tu ne me l'as jamais dit ?",
+  "duree": 1.625397,
+  "mots": [
+   {
+    "mot": "Pourquoi",
+    "debut": 0.0,
+    "fin": 0.36
+   },
+   {
+    "mot": "tu",
+    "debut": 0.383,
+    "fin": 0.464
+   },
+   {
+    "mot": "ne",
+    "debut": 0.499,
+    "fin": 0.546
+   },
+   {
+    "mot": "me",
+    "debut": 0.569,
+    "fin": 0.639
+   },
+   {
+    "mot": "l'as",
+    "debut": 0.673,
+    "fin": 0.778
+   },
+   {
+    "mot": "jamais",
+    "debut": 0.801,
+    "fin": 1.115
+   },
+   {
+    "mot": "dit",
+    "debut": 1.138,
+    "fin": 1.335
+   },
+   {
+    "mot": "?",
+    "debut": 1.37,
+    "fin": 1.625
+   }
+  ]
+ },
+ "15": {
+  "perso": "PAPI",
+  "texte": "Parce que tu me les aurais rendues. Et moi, je voulais te regarder grandir. Pas compter.",
+  "duree": 6.176508,
+  "mots": [
+   {
+    "mot": "Parce",
+    "debut": 0.0,
+    "fin": 0.29
+   },
+   {
+    "mot": "que",
+    "debut": 0.325,
+    "fin": 0.418
+   },
+   {
+    "mot": "tu",
+    "debut": 0.464,
+    "fin": 0.592
+   },
+   {
+    "mot": "me",
+    "debut": 0.627,
+    "fin": 0.743
+   },
+   {
+    "mot": "les",
+    "debut": 0.813,
+    "fin": 0.975
+   },
+   {
+    "mot": "aurais",
+    "debut": 1.103,
+    "fin": 1.37
+   },
+   {
+    "mot": "rendues.",
+    "debut": 1.416,
+    "fin": 1.974
+   },
+   {
+    "mot": "Et",
+    "debut": 2.136,
+    "fin": 2.322
+   },
+   {
+    "mot": "moi,",
+    "debut": 2.357,
+    "fin": 2.752
+   },
+   {
+    "mot": "je",
+    "debut": 2.786,
+    "fin": 2.891
+   },
+   {
+    "mot": "voulais",
+    "debut": 2.926,
+    "fin": 3.204
+   },
+   {
+    "mot": "te",
+    "debut": 3.239,
+    "fin": 3.332
+   },
+   {
+    "mot": "regarder",
+    "debut": 3.413,
+    "fin": 3.971
+   },
+   {
+    "mot": "grandir.",
+    "debut": 4.017,
+    "fin": 4.853
+   },
+   {
+    "mot": "Pas",
+    "debut": 5.085,
+    "fin": 5.317
+   },
+   {
+    "mot": "compter.",
+    "debut": 5.352,
+    "fin": 6.177
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Son compteur affichait une heure. Alors je ne lui ai pas donné d'années. Je lui ai donné ma soirée. Toute entière.",
+  "duree": 5.433469,
+  "mots": [
+   {
+    "mot": "Son",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "compteur",
+    "debut": 0.209,
+    "fin": 0.453
+   },
+   {
+    "mot": "affichait",
+    "debut": 0.476,
+    "fin": 0.801
+   },
+   {
+    "mot": "une",
+    "debut": 0.929,
+    "fin": 1.126
+   },
+   {
+    "mot": "heure.",
+    "debut": 1.149,
+    "fin": 1.556
+   },
+   {
+    "mot": "Alors",
+    "debut": 1.741,
+    "fin": 2.009
+   },
+   {
+    "mot": "je",
+    "debut": 2.043,
+    "fin": 2.113
+   },
+   {
+    "mot": "ne",
+    "debut": 2.148,
+    "fin": 2.194
+   },
+   {
+    "mot": "lui",
+    "debut": 2.218,
+    "fin": 2.31
+   },
+   {
+    "mot": "ai",
+    "debut": 2.334,
+    "fin": 2.38
+   },
+   {
+    "mot": "pas",
+    "debut": 2.415,
+    "fin": 2.508
+   },
+   {
+    "mot": "donné",
+    "debut": 2.531,
+    "fin": 2.694
+   },
+   {
+    "mot": "d'années.",
+    "debut": 2.728,
+    "fin": 3.088
+   },
+   {
+    "mot": "Je",
+    "debut": 3.239,
+    "fin": 3.32
+   },
+   {
+    "mot": "lui",
+    "debut": 3.367,
+    "fin": 3.448
+   },
+   {
+    "mot": "ai",
+    "debut": 3.483,
+    "fin": 3.529
+   },
+   {
+    "mot": "donné",
+    "debut": 3.564,
+    "fin": 3.762
+   },
+   {
+    "mot": "ma",
+    "debut": 3.796,
+    "fin": 3.866
+   },
+   {
+    "mot": "soirée.",
+    "debut": 3.913,
+    "fin": 4.423
+   },
+   {
+    "mot": "Toute",
+    "debut": 4.609,
+    "fin": 4.818
+   },
+   {
+    "mot": "entière.",
+    "debut": 4.841,
+    "fin": 5.433
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "On a mangé le gâteau brûlé. Il m'a appris à faire un nœud de pêcheur. Il a ri comme un enfant.",
+  "duree": 4.92263,
+  "mots": [
+   {
+    "mot": "On",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "a",
+    "debut": 0.197,
+    "fin": 0.221
+   },
+   {
+    "mot": "mangé",
+    "debut": 0.279,
+    "fin": 0.534
+   },
+   {
+    "mot": "le",
+    "debut": 0.569,
+    "fin": 0.639
+   },
+   {
+    "mot": "gâteau",
+    "debut": 0.685,
+    "fin": 0.929
+   },
+   {
+    "mot": "brûlé.",
+    "debut": 0.964,
+    "fin": 1.393
+   },
+   {
+    "mot": "Il",
+    "debut": 1.73,
+    "fin": 1.846
+   },
+   {
+    "mot": "m'a",
+    "debut": 1.892,
+    "fin": 1.985
+   },
+   {
+    "mot": "appris",
+    "debut": 2.032,
+    "fin": 2.264
+   },
+   {
+    "mot": "à",
+    "debut": 2.299,
+    "fin": 2.322
+   },
+   {
+    "mot": "faire",
+    "debut": 2.357,
+    "fin": 2.519
+   },
+   {
+    "mot": "un",
+    "debut": 2.543,
+    "fin": 2.589
+   },
+   {
+    "mot": "nœud",
+    "debut": 2.624,
+    "fin": 2.74
+   },
+   {
+    "mot": "de",
+    "debut": 2.763,
+    "fin": 2.833
+   },
+   {
+    "mot": "pêcheur.",
+    "debut": 2.868,
+    "fin": 3.355
+   },
+   {
+    "mot": "Il",
+    "debut": 3.506,
+    "fin": 3.634
+   },
+   {
+    "mot": "a",
+    "debut": 3.704,
+    "fin": 3.727
+   },
+   {
+    "mot": "ri",
+    "debut": 3.773,
+    "fin": 3.947
+   },
+   {
+    "mot": "comme",
+    "debut": 4.017,
+    "fin": 4.226
+   },
+   {
+    "mot": "un",
+    "debut": 4.249,
+    "fin": 4.307
+   },
+   {
+    "mot": "enfant.",
+    "debut": 4.365,
+    "fin": 4.923
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "À minuit, je me suis endormi sur son épaule. Persuadé que c'était fini.",
+  "duree": 3.343673,
+  "mots": [
+   {
+    "mot": "À",
+    "debut": 0.0,
+    "fin": 0.081
+   },
+   {
+    "mot": "minuit,",
+    "debut": 0.186,
+    "fin": 0.522
+   },
+   {
+    "mot": "je",
+    "debut": 0.627,
+    "fin": 0.708
+   },
+   {
+    "mot": "me",
+    "debut": 0.755,
+    "fin": 0.813
+   },
+   {
+    "mot": "suis",
+    "debut": 0.836,
+    "fin": 0.952
+   },
+   {
+    "mot": "endormi",
+    "debut": 0.998,
+    "fin": 1.242
+   },
+   {
+    "mot": "sur",
+    "debut": 1.277,
+    "fin": 1.393
+   },
+   {
+    "mot": "son",
+    "debut": 1.428,
+    "fin": 1.544
+   },
+   {
+    "mot": "épaule.",
+    "debut": 1.591,
+    "fin": 1.904
+   },
+   {
+    "mot": "Persuadé",
+    "debut": 2.055,
+    "fin": 2.496
+   },
+   {
+    "mot": "que",
+    "debut": 2.531,
+    "fin": 2.624
+   },
+   {
+    "mot": "c'était",
+    "debut": 2.659,
+    "fin": 2.879
+   },
+   {
+    "mot": "fini.",
+    "debut": 2.902,
+    "fin": 3.344
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "Mais le matin, son compteur affichait un an. Quelqu'un lui en avait donné un. Et ce n'était pas moi.",
+  "duree": 4.690431,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "le",
+    "debut": 0.174,
+    "fin": 0.232
+   },
+   {
+    "mot": "matin,",
+    "debut": 0.267,
+    "fin": 0.58
+   },
+   {
+    "mot": "son",
+    "debut": 0.65,
+    "fin": 0.813
+   },
+   {
+    "mot": "compteur",
+    "debut": 0.848,
+    "fin": 1.115
+   },
+   {
+    "mot": "affichait",
+    "debut": 1.149,
+    "fin": 1.509
+   },
+   {
+    "mot": "un",
+    "debut": 1.614,
+    "fin": 1.753
+   },
+   {
+    "mot": "an.",
+    "debut": 1.834,
+    "fin": 2.043
+   },
+   {
+    "mot": "Quelqu'un",
+    "debut": 2.194,
+    "fin": 2.531
+   },
+   {
+    "mot": "lui",
+    "debut": 2.554,
+    "fin": 2.635
+   },
+   {
+    "mot": "en",
+    "debut": 2.67,
+    "fin": 2.728
+   },
+   {
+    "mot": "avait",
+    "debut": 2.775,
+    "fin": 2.937
+   },
+   {
+    "mot": "donné",
+    "debut": 2.961,
+    "fin": 3.239
+   },
+   {
+    "mot": "un.",
+    "debut": 3.32,
+    "fin": 3.529
+   },
+   {
+    "mot": "Et",
+    "debut": 3.611,
+    "fin": 3.738
+   },
+   {
+    "mot": "ce",
+    "debut": 3.762,
+    "fin": 3.808
+   },
+   {
+    "mot": "n'était",
+    "debut": 3.831,
+    "fin": 4.04
+   },
+   {
+    "mot": "pas",
+    "debut": 4.063,
+    "fin": 4.191
+   },
+   {
+    "mot": "moi.",
+    "debut": 4.226,
+    "fin": 4.69
+   }
+  ]
+ },
+ "20": {
+  "perso": "NARR",
+  "texte": "Et toi, tu donnerais combien d'années à quelqu'un que tu aimes ? Dis-le en commentaire.",
+  "duree": 3.808073,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.232,
+    "fin": 0.488
+   },
+   {
+    "mot": "tu",
+    "debut": 0.522,
+    "fin": 0.604
+   },
+   {
+    "mot": "donnerais",
+    "debut": 0.65,
+    "fin": 0.894
+   },
+   {
+    "mot": "combien",
+    "debut": 0.929,
+    "fin": 1.196
+   },
+   {
+    "mot": "d'années",
+    "debut": 1.242,
+    "fin": 1.533
+   },
+   {
+    "mot": "à",
+    "debut": 1.579,
+    "fin": 1.614
+   },
+   {
+    "mot": "quelqu'un",
+    "debut": 1.66,
+    "fin": 1.974
+   },
+   {
+    "mot": "que",
+    "debut": 2.009,
+    "fin": 2.09
+   },
+   {
+    "mot": "tu",
+    "debut": 2.125,
+    "fin": 2.229
+   },
+   {
+    "mot": "aimes",
+    "debut": 2.276,
+    "fin": 2.473
+   },
+   {
+    "mot": "?",
+    "debut": 2.508,
+    "fin": 2.566
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.81,
+    "fin": 3.077
+   },
+   {
+    "mot": "en",
+    "debut": 3.111,
+    "fin": 3.17
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 3.204,
+    "fin": 3.808
+   }
+  ]
+ }
+}

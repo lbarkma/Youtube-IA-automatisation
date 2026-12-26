@@ -1,0 +1,694 @@
+{
+ "appel": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, tu peux appeler un mort une fois par an. Et cette année, c'est mon père qui m'a dit de ne pas prendre le bus.",
+  "duree": 5.15483,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "cette",
+    "debut": 0.197,
+    "fin": 0.36
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.383,
+    "fin": 0.673
+   },
+   {
+    "mot": "tu",
+    "debut": 0.697,
+    "fin": 0.813
+   },
+   {
+    "mot": "peux",
+    "debut": 0.882,
+    "fin": 0.998
+   },
+   {
+    "mot": "appeler",
+    "debut": 1.033,
+    "fin": 1.254
+   },
+   {
+    "mot": "un",
+    "debut": 1.289,
+    "fin": 1.335
+   },
+   {
+    "mot": "mort",
+    "debut": 1.37,
+    "fin": 1.602
+   },
+   {
+    "mot": "une",
+    "debut": 1.637,
+    "fin": 1.73
+   },
+   {
+    "mot": "fois",
+    "debut": 1.765,
+    "fin": 1.892
+   },
+   {
+    "mot": "par",
+    "debut": 1.916,
+    "fin": 2.043
+   },
+   {
+    "mot": "an.",
+    "debut": 2.067,
+    "fin": 2.194
+   },
+   {
+    "mot": "Et",
+    "debut": 2.403,
+    "fin": 2.519
+   },
+   {
+    "mot": "cette",
+    "debut": 2.554,
+    "fin": 2.752
+   },
+   {
+    "mot": "année,",
+    "debut": 2.775,
+    "fin": 2.984
+   },
+   {
+    "mot": "c'est",
+    "debut": 3.019,
+    "fin": 3.193
+   },
+   {
+    "mot": "mon",
+    "debut": 3.216,
+    "fin": 3.332
+   },
+   {
+    "mot": "père",
+    "debut": 3.367,
+    "fin": 3.611
+   },
+   {
+    "mot": "qui",
+    "debut": 3.646,
+    "fin": 3.738
+   },
+   {
+    "mot": "m'a",
+    "debut": 3.773,
+    "fin": 3.855
+   },
+   {
+    "mot": "dit",
+    "debut": 3.889,
+    "fin": 3.982
+   },
+   {
+    "mot": "de",
+    "debut": 4.005,
+    "fin": 4.052
+   },
+   {
+    "mot": "ne",
+    "debut": 4.087,
+    "fin": 4.145
+   },
+   {
+    "mot": "pas",
+    "debut": 4.18,
+    "fin": 4.296
+   },
+   {
+    "mot": "prendre",
+    "debut": 4.319,
+    "fin": 4.54
+   },
+   {
+    "mot": "le",
+    "debut": 4.574,
+    "fin": 4.644
+   },
+   {
+    "mot": "bus.",
+    "debut": 4.679,
+    "fin": 5.155
+   }
+  ]
+ },
+ "ombres": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, ton ombre vit sa propre vie. Et le soir où la mienne n'est pas rentrée, ma mère a arrêté de me voir.",
+  "duree": 5.712109,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "cette",
+    "debut": 0.209,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.395,
+    "fin": 0.708
+   },
+   {
+    "mot": "ton",
+    "debut": 0.755,
+    "fin": 0.94
+   },
+   {
+    "mot": "ombre",
+    "debut": 1.01,
+    "fin": 1.207
+   },
+   {
+    "mot": "vit",
+    "debut": 1.254,
+    "fin": 1.358
+   },
+   {
+    "mot": "sa",
+    "debut": 1.382,
+    "fin": 1.463
+   },
+   {
+    "mot": "propre",
+    "debut": 1.498,
+    "fin": 1.811
+   },
+   {
+    "mot": "vie.",
+    "debut": 1.846,
+    "fin": 2.09
+   },
+   {
+    "mot": "Et",
+    "debut": 2.368,
+    "fin": 2.461
+   },
+   {
+    "mot": "le",
+    "debut": 2.496,
+    "fin": 2.554
+   },
+   {
+    "mot": "soir",
+    "debut": 2.589,
+    "fin": 2.763
+   },
+   {
+    "mot": "où",
+    "debut": 2.798,
+    "fin": 2.844
+   },
+   {
+    "mot": "la",
+    "debut": 2.879,
+    "fin": 2.937
+   },
+   {
+    "mot": "mienne",
+    "debut": 2.984,
+    "fin": 3.204
+   },
+   {
+    "mot": "n'est",
+    "debut": 3.228,
+    "fin": 3.355
+   },
+   {
+    "mot": "pas",
+    "debut": 3.402,
+    "fin": 3.541
+   },
+   {
+    "mot": "rentrée,",
+    "debut": 3.564,
+    "fin": 4.087
+   },
+   {
+    "mot": "ma",
+    "debut": 4.238,
+    "fin": 4.307
+   },
+   {
+    "mot": "mère",
+    "debut": 4.354,
+    "fin": 4.574
+   },
+   {
+    "mot": "a",
+    "debut": 4.621,
+    "fin": 4.69
+   },
+   {
+    "mot": "arrêté",
+    "debut": 4.725,
+    "fin": 4.981
+   },
+   {
+    "mot": "de",
+    "debut": 5.016,
+    "fin": 5.074
+   },
+   {
+    "mot": "me",
+    "debut": 5.097,
+    "fin": 5.166
+   },
+   {
+    "mot": "voir.",
+    "debut": 5.201,
+    "fin": 5.712
+   }
+  ]
+ },
+ "parapluie": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, il pleut des objets. Et vendredi, il a plu des enclumes. Pendant que ma grand-mère était dehors.",
+  "duree": 5.34059,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "cette",
+    "debut": 0.221,
+    "fin": 0.395
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.418,
+    "fin": 0.697
+   },
+   {
+    "mot": "il",
+    "debut": 0.743,
+    "fin": 0.882
+   },
+   {
+    "mot": "pleut",
+    "debut": 0.94,
+    "fin": 1.149
+   },
+   {
+    "mot": "des",
+    "debut": 1.173,
+    "fin": 1.265
+   },
+   {
+    "mot": "objets.",
+    "debut": 1.324,
+    "fin": 1.602
+   },
+   {
+    "mot": "Et",
+    "debut": 1.811,
+    "fin": 1.916
+   },
+   {
+    "mot": "vendredi,",
+    "debut": 1.95,
+    "fin": 2.426
+   },
+   {
+    "mot": "il",
+    "debut": 2.461,
+    "fin": 2.589
+   },
+   {
+    "mot": "a",
+    "debut": 2.647,
+    "fin": 2.67
+   },
+   {
+    "mot": "plu",
+    "debut": 2.74,
+    "fin": 2.902
+   },
+   {
+    "mot": "des",
+    "debut": 2.937,
+    "fin": 3.042
+   },
+   {
+    "mot": "enclumes.",
+    "debut": 3.1,
+    "fin": 3.506
+   },
+   {
+    "mot": "Pendant",
+    "debut": 3.715,
+    "fin": 3.959
+   },
+   {
+    "mot": "que",
+    "debut": 3.982,
+    "fin": 4.052
+   },
+   {
+    "mot": "ma",
+    "debut": 4.087,
+    "fin": 4.156
+   },
+   {
+    "mot": "grand-mère",
+    "debut": 4.203,
+    "fin": 4.598
+   },
+   {
+    "mot": "était",
+    "debut": 4.644,
+    "fin": 4.795
+   },
+   {
+    "mot": "dehors.",
+    "debut": 4.818,
+    "fin": 5.341
+   }
+  ]
+ },
+ "tortue": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, on vit sur le dos d'une tortue géante. Et dans trois jours, elle va couler. Avec nous dessus.",
+  "duree": 5.758549,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "cette",
+    "debut": 0.221,
+    "fin": 0.395
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.418,
+    "fin": 0.731
+   },
+   {
+    "mot": "on",
+    "debut": 0.766,
+    "fin": 0.894
+   },
+   {
+    "mot": "vit",
+    "debut": 0.952,
+    "fin": 1.068
+   },
+   {
+    "mot": "sur",
+    "debut": 1.091,
+    "fin": 1.231
+   },
+   {
+    "mot": "le",
+    "debut": 1.265,
+    "fin": 1.324
+   },
+   {
+    "mot": "dos",
+    "debut": 1.358,
+    "fin": 1.474
+   },
+   {
+    "mot": "d'une",
+    "debut": 1.498,
+    "fin": 1.66
+   },
+   {
+    "mot": "tortue",
+    "debut": 1.695,
+    "fin": 2.067
+   },
+   {
+    "mot": "géante.",
+    "debut": 2.148,
+    "fin": 2.74
+   },
+   {
+    "mot": "Et",
+    "debut": 2.891,
+    "fin": 2.995
+   },
+   {
+    "mot": "dans",
+    "debut": 3.019,
+    "fin": 3.181
+   },
+   {
+    "mot": "trois",
+    "debut": 3.216,
+    "fin": 3.448
+   },
+   {
+    "mot": "jours,",
+    "debut": 3.483,
+    "fin": 3.773
+   },
+   {
+    "mot": "elle",
+    "debut": 3.924,
+    "fin": 4.11
+   },
+   {
+    "mot": "va",
+    "debut": 4.145,
+    "fin": 4.238
+   },
+   {
+    "mot": "couler.",
+    "debut": 4.284,
+    "fin": 4.725
+   },
+   {
+    "mot": "Avec",
+    "debut": 4.934,
+    "fin": 5.166
+   },
+   {
+    "mot": "nous",
+    "debut": 5.224,
+    "fin": 5.329
+   },
+   {
+    "mot": "dessus.",
+    "debut": 5.352,
+    "fin": 5.759
+   }
+  ]
+ },
+ "mensonges": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, chaque mensonge te fait rétrécir. Et mon père rétrécit un peu plus chaque jour.",
+  "duree": 4.96907,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "cette",
+    "debut": 0.221,
+    "fin": 0.395
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.43,
+    "fin": 0.708
+   },
+   {
+    "mot": "chaque",
+    "debut": 0.824,
+    "fin": 1.126
+   },
+   {
+    "mot": "mensonge",
+    "debut": 1.161,
+    "fin": 1.672
+   },
+   {
+    "mot": "te",
+    "debut": 1.695,
+    "fin": 1.765
+   },
+   {
+    "mot": "fait",
+    "debut": 1.811,
+    "fin": 1.927
+   },
+   {
+    "mot": "rétrécir.",
+    "debut": 1.95,
+    "fin": 2.566
+   },
+   {
+    "mot": "Et",
+    "debut": 2.775,
+    "fin": 2.914
+   },
+   {
+    "mot": "mon",
+    "debut": 2.937,
+    "fin": 3.042
+   },
+   {
+    "mot": "père",
+    "debut": 3.077,
+    "fin": 3.286
+   },
+   {
+    "mot": "rétrécit",
+    "debut": 3.32,
+    "fin": 3.785
+   },
+   {
+    "mot": "un",
+    "debut": 3.831,
+    "fin": 3.913
+   },
+   {
+    "mot": "peu",
+    "debut": 3.947,
+    "fin": 4.04
+   },
+   {
+    "mot": "plus",
+    "debut": 4.075,
+    "fin": 4.238
+   },
+   {
+    "mot": "chaque",
+    "debut": 4.272,
+    "fin": 4.481
+   },
+   {
+    "mot": "jour.",
+    "debut": 4.505,
+    "fin": 4.969
+   }
+  ]
+ },
+ "aquarium": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, on vit au fond d'un aquarium géant. Et un matin, l'œil qui nous regardait n'est plus venu.",
+  "duree": 5.29415,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "cette",
+    "debut": 0.186,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.395,
+    "fin": 0.673
+   },
+   {
+    "mot": "on",
+    "debut": 0.708,
+    "fin": 0.789
+   },
+   {
+    "mot": "vit",
+    "debut": 0.836,
+    "fin": 0.975
+   },
+   {
+    "mot": "au",
+    "debut": 1.022,
+    "fin": 1.138
+   },
+   {
+    "mot": "fond",
+    "debut": 1.196,
+    "fin": 1.428
+   },
+   {
+    "mot": "d'un",
+    "debut": 1.451,
+    "fin": 1.579
+   },
+   {
+    "mot": "aquarium",
+    "debut": 1.625,
+    "fin": 1.997
+   },
+   {
+    "mot": "géant.",
+    "debut": 2.067,
+    "fin": 2.45
+   },
+   {
+    "mot": "Et",
+    "debut": 2.601,
+    "fin": 2.705
+   },
+   {
+    "mot": "un",
+    "debut": 2.74,
+    "fin": 2.798
+   },
+   {
+    "mot": "matin,",
+    "debut": 2.833,
+    "fin": 3.204
+   },
+   {
+    "mot": "l'œil",
+    "debut": 3.413,
+    "fin": 3.611
+   },
+   {
+    "mot": "qui",
+    "debut": 3.646,
+    "fin": 3.727
+   },
+   {
+    "mot": "nous",
+    "debut": 3.762,
+    "fin": 3.855
+   },
+   {
+    "mot": "regardait",
+    "debut": 3.878,
+    "fin": 4.272
+   },
+   {
+    "mot": "n'est",
+    "debut": 4.377,
+    "fin": 4.539
+   },
+   {
+    "mot": "plus",
+    "debut": 4.574,
+    "fin": 4.818
+   },
+   {
+    "mot": "venu.",
+    "debut": 4.841,
+    "fin": 5.294
+   }
+  ]
+ }
+}
