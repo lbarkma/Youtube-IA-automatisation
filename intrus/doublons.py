@@ -149,8 +149,10 @@ def problemes(f: dict, publiees: list[dict] | None = None) -> list[str]:
         if p["mot"] == f["mot"]:
             out.append(f"miniature : mot {f['mot']} déjà utilisé par la longue {p['seed']}")
     for p in avant[-RECENTES:]:
-        # les émojis en commun ne comptent qu'entre deux longues du même type : dans deux jeux différents, l'image n'a rien à voir
-        e = _part(f["emojis"], p["emojis"]) if p.get("format", "intrus") == f.get("format", "intrus") else 0
+        # émojis et thème ne se comparent qu'entre deux « trouve l'intrus » : dans les autres quiz, c'est la question qui compte
+        # (contrôlée plus haut avec « grilles ») et deux types différents n'ont rien en commun
+        intrus = p.get("format", "intrus") == f.get("format", "intrus") == "intrus"
+        e = _part(f["emojis"], p["emojis"]) if intrus else 0
         if e > MAX_EMOJIS:
             out.append(f"{e:.0%} des emojis déjà dans la longue {p['seed']} ({p['theme']})")
         m = _part(f["minijeux"], p["minijeux"])
@@ -158,7 +160,7 @@ def problemes(f: dict, publiees: list[dict] | None = None) -> list[str]:
             out.append(f"{m:.0%} des mini-jeux déjà dans la longue {p['seed']}")
         if p["musique"] == f["musique"]:
             out.append(f"même musique que la longue {p['seed']}")
-        if p["theme"] == f["theme"] and _part(f["emojis"], p["emojis"]) > 0.3:
+        if intrus and p["theme"] == f["theme"] and _part(f["emojis"], p["emojis"]) > 0.3:
             out.append(f"même thème que la longue {p['seed']}, trop récente")
     for p in avant[-5:]:
         r = difflib.SequenceMatcher(None, p["desc"], f["desc"], autojunk=False).ratio()

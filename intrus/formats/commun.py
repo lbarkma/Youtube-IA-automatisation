@@ -63,20 +63,19 @@ def ecrire(ctx, nom: str, s: str, x: float, y: float, taille: float, rgb, contou
 
 
 def lignes(ctx, nom: str, s: str, taille: float, larg: float) -> list[str]:
-    """Coupe une phrase en lignes équilibrées qui tiennent dans `larg`."""
-    mots, n = s.split(), 1
-    while True:
-        cible, out, cur = largeur(ctx, nom, s, taille) / n, [], ""
-        for m in mots:
-            essai = f"{cur} {m}".strip()
-            if cur and len(out) < n - 1 and largeur(ctx, nom, essai, taille) > cible * 1.06:
-                out.append(cur); cur = m
-            else:
-                cur = essai
-        out.append(cur)
-        if max(largeur(ctx, nom, l, taille) for l in out) <= larg or n >= len(mots):
+    """Coupe une phrase en aussi peu de lignes que possible dans `larg`, la plus longue étant la plus courte possible."""
+    from itertools import combinations
+    mots = s.split()
+    for n in range(1, len(mots) + 1):
+        essais = []
+        for c in combinations(range(1, len(mots)), n - 1):
+            b = (0, *c, len(mots))
+            out = [" ".join(mots[u:v]) for u, v in zip(b, b[1:])]
+            essais.append((max(largeur(ctx, nom, l, taille) for l in out), out))
+        l_max, out = min(essais)
+        if l_max <= larg or n == len(mots):
             return out
-        n += 1
+    return [s]
 
 
 def carte(ctx, x, y, w, h, r, fond, encre=(0.1, 0.08, 0.16), trait=8, ombre=12):
