@@ -1,0 +1,47 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de FOIS ta petite sœur te demandera encore de JOUER ? 🧸",
+ "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md) : un proche que presque tout le monde a, un petit chiffre qui baisse à cause de toi, un choix difficile entre deux personnes. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "30/12/2026 à 12h (à la place de VITESSE), sinon début janvier",
+ "vote": "Tu fais quoi ? A : tu restes jouer avec elle 🦖 / B : tu accompagnes Théo ✈️",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {"top": "hoodie", "color": "#2f9e4a", "pants": "#3a5088", "hair": "short", "hairColor": "#3a2416"},
+   "soeur": {"top": "cardigan", "color": "#ffc21e", "pants": "#7a4ac8", "hair": "long", "hairColor": "#3a2416", "girl": true},
+   "theo": {"top": "hoodie", "color": "#ff8a3a", "pants": "#4a4468", "hair": "spiky", "hairColor": "#3f7ac8"}
+  }
+ },
+ "voices": {"soeur": "F", "theo": "G"},
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la chambre du héros, la chambre de la petite sœur (cabane de draps), l'entrée de la maison ; mise en scène à la main dans Blender",
+   "cast": {"hero": "table", "soeur": "chair", "theo": "door_k"},
+   "note": "le chiffre baisse à chaque « plus tard » ; à la fin, c'est elle qui dit « plus tard »",
+   "lines": [
+    {"who": "narr", "text": "Et si tu voyais combien de FOIS ta petite sœur te demandera encore de JOUER ?", "show": "0 s : elle tend son dinosaure, « 1 fois » en rouge au-dessus de sa tête ; le héros choqué"},
+    {"who": "narr", "text": "Ce matin, tout va bien : trois cents.", "show": "elle saute sur place, 300"},
+    {"who": "soeur", "text": "[excited] Tu joues avec moi ?", "show": "elle passe la tête par la porte, son dinosaure à la main"},
+    {"who": "hero", "text": "[distracted] Plus tard, je révise !", "show": "il ne lève même pas les yeux de son téléphone"},
+    {"who": "narr", "text": "Deux cents.", "show": "300 devient 200"},
+    {"who": "soeur", "text": "[hopeful] Et maintenant ?"},
+    {"who": "hero", "text": "[annoyed] Plus tard, j'ai dit !"},
+    {"who": "narr", "text": "Cinquante. Et là… elle ne demande plus rien.", "show": "50 ; elle repart, le dinosaure traîne"},
+    {"who": "narr", "text": "[whispers] Tu vas voir. Elle joue avec ton vieux sweat.", "show": "dans la cabane : un faux grand frère, ton sweat vert rempli de coussins, une assiette en carton avec ton visage dessiné au feutre"},
+    {"who": "soeur", "text": "[proudly] Lui, il dit jamais « plus tard ».", "show": "elle le serre dans ses bras"},
+    {"who": "narr", "text": "Et son chiffre tombe : UN.", "show": "50 devient 1"},
+    {"who": "hero", "text": "[panicked] Non, non ! On joue ! Maintenant !"},
+    {"who": "narr", "text": "Mais on sonne. C'est Théo, ton meilleur ami, avec sa valise.", "show": "la porte d'entrée s'ouvre"},
+    {"who": "theo", "text": "[sad] Mon avion part dans deux heures. Un an en Australie… Tu m'accompagnes ?"},
+    {"who": "soeur", "text": "[softly] C'est pas grave… On jouera plus tard.", "show": "cette fois, c'est elle qui le dit ; elle baisse son dinosaure"},
+    {"who": "narr", "text": "[softly] Et toi… à qui tu dis toujours « plus tard » ?", "show": "le héros entre les deux"},
+    {"who": "narr", "text": "A : tu restes jouer avec elle. B : tu accompagnes Théo.", "show": "A la petite sœur, B Théo ; retour au cadre de la 1re image"}
+   ]
+  }
+ ]
+}
