@@ -1,0 +1,1700 @@
+[
+ {
+  "i": 0,
+  "who": "narr",
+  "texte": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?",
+  "entendu": "Et si tu étais le dernier humain dans un monde de robots ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    -0.2,
+    0.12
+   ],
+   [
+    "si",
+    0.12,
+    0.32
+   ],
+   [
+    "tu",
+    0.32,
+    0.42
+   ],
+   [
+    "étais",
+    0.42,
+    0.68
+   ],
+   [
+    "le",
+    0.68,
+    0.8
+   ],
+   [
+    "dernier",
+    0.8,
+    1.14
+   ],
+   [
+    "humain",
+    1.14,
+    1.5
+   ],
+   [
+    "dans",
+    1.5,
+    1.66
+   ],
+   [
+    "un",
+    1.66,
+    1.84
+   ],
+   [
+    "monde",
+    1.84,
+    2.08
+   ],
+   [
+    "de",
+    2.08,
+    2.24
+   ],
+   [
+    "robots",
+    2.24,
+    2.52
+   ],
+   [
+    "?",
+    2.52,
+    2.64
+   ]
+  ],
+  "brut": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?",
+  "t": 0.05,
+  "dur": 2.55
+ },
+ {
+  "i": 1,
+  "who": "narr",
+  "texte": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
+  "entendu": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l 'instant, ça passe.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Autour",
+    2.43,
+    2.93
+   ],
+   [
+    "de",
+    2.93,
+    3.01
+   ],
+   [
+    "toi,",
+    3.01,
+    3.23
+   ],
+   [
+    "412",
+    3.47,
+    4.17
+   ],
+   [
+    "robots.",
+    4.17,
+    4.55
+   ],
+   [
+    "Sur",
+    4.77,
+    5.07
+   ],
+   [
+    "ta",
+    5.07,
+    5.19
+   ],
+   [
+    "tête,",
+    5.19,
+    5.45
+   ],
+   [
+    "une",
+    5.73,
+    5.81
+   ],
+   [
+    "passoire.",
+    5.81,
+    6.27
+   ],
+   [
+    "Pour",
+    6.47,
+    6.73
+   ],
+   [
+    "l",
+    6.73,
+    6.83
+   ],
+   [
+    "'instant,",
+    6.83,
+    7.03
+   ],
+   [
+    "ça",
+    7.37,
+    7.47
+   ],
+   [
+    "passe.",
+    7.47,
+    7.75
+   ]
+  ],
+  "brut": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
+  "t": 2.68,
+  "dur": 5.17
+ },
+ {
+  "i": 2,
+  "who": "inspecteur",
+  "texte": "Suivant.",
+  "entendu": "Suivant.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Suivant.",
+    7.68,
+    8.3
+   ]
+  ],
+  "brut": "Suivant.",
+  "t": 7.93,
+  "dur": 0.46
+ },
+ {
+  "i": 3,
+  "who": "narr",
+  "texte": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
+  "entendu": "Ce portique repère les humains. S 'il sonne, tu finis ta vie dans cette bulle.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Ce",
+    8.22,
+    8.64
+   ],
+   [
+    "portique",
+    8.64,
+    9.0
+   ],
+   [
+    "repère",
+    9.0,
+    9.46
+   ],
+   [
+    "les",
+    9.46,
+    9.56
+   ],
+   [
+    "humains.",
+    9.56,
+    9.88
+   ],
+   [
+    "S",
+    10.2,
+    10.34
+   ],
+   [
+    "'il",
+    10.34,
+    10.46
+   ],
+   [
+    "sonne,",
+    10.46,
+    10.7
+   ],
+   [
+    "tu",
+    10.92,
+    11.0
+   ],
+   [
+    "finis",
+    11.0,
+    11.32
+   ],
+   [
+    "ta",
+    11.32,
+    11.42
+   ],
+   [
+    "vie",
+    11.42,
+    11.58
+   ],
+   [
+    "dans",
+    11.58,
+    11.7
+   ],
+   [
+    "cette",
+    11.7,
+    11.86
+   ],
+   [
+    "bulle.",
+    11.86,
+    12.12
+   ]
+  ],
+  "brut": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
+  "t": 8.47,
+  "dur": 3.7
+ },
+ {
+  "i": 4,
+  "who": "narr",
+  "texte": "Un pas. Deux pas. Il reste vert.",
+  "entendu": "Un pas, deux pas, il reste vert.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Un",
+    12.0,
+    12.4
+   ],
+   [
+    "pas,",
+    12.4,
+    12.58
+   ],
+   [
+    "deux",
+    12.98,
+    13.28
+   ],
+   [
+    "pas,",
+    13.28,
+    13.52
+   ],
+   [
+    "il",
+    13.78,
+    14.1
+   ],
+   [
+    "reste",
+    14.1,
+    14.34
+   ],
+   [
+    "vert.",
+    14.34,
+    14.58
+   ]
+  ],
+  "brut": "Un pas. Deux pas. Il reste vert.",
+  "t": 12.25,
+  "dur": 2.41
+ },
+ {
+  "i": 5,
+  "who": "narr",
+  "texte": "Et là, ton ventre gargouille.",
+  "entendu": "Et là, ton ventre gargouille.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    14.74,
+    15.12
+   ],
+   [
+    "là,",
+    15.12,
+    15.28
+   ],
+   [
+    "ton",
+    15.48,
+    15.7
+   ],
+   [
+    "ventre",
+    15.7,
+    16.08
+   ],
+   [
+    "gargouille.",
+    16.08,
+    16.7
+   ]
+  ],
+  "brut": "Et là, ton ventre gargouille.",
+  "t": 14.99,
+  "dur": 1.87
+ },
+ {
+  "i": 6,
+  "who": "inspecteur",
+  "texte": "C'était quoi, ce bruit ?",
+  "entendu": "C 'était quoi, ce bruit ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    16.95,
+    17.27
+   ],
+   [
+    "'était",
+    17.27,
+    17.37
+   ],
+   [
+    "quoi,",
+    17.37,
+    17.63
+   ],
+   [
+    "ce",
+    17.75,
+    17.95
+   ],
+   [
+    "bruit",
+    17.95,
+    18.19
+   ],
+   [
+    "?",
+    18.19,
+    18.23
+   ]
+  ],
+  "brut": "C'était quoi, ce bruit ?",
+  "t": 17.2,
+  "dur": 1.06
+ },
+ {
+  "i": 7,
+  "who": "hero",
+  "texte": "Une… mise à jour.",
+  "entendu": "Une mise à jour.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Une",
+    18.09,
+    18.69
+   ],
+   [
+    "mise",
+    18.69,
+    19.37
+   ],
+   [
+    "à",
+    19.37,
+    19.49
+   ],
+   [
+    "jour.",
+    19.49,
+    19.69
+   ]
+  ],
+  "brut": "Une… mise à jour.",
+  "t": 18.34,
+  "dur": 1.55
+ },
+ {
+  "i": 8,
+  "who": "narr",
+  "texte": "Tout devient rouge.",
+  "entendu": "Tout devient rouge.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tout",
+    19.96,
+    20.32
+   ],
+   [
+    "devient",
+    20.32,
+    20.64
+   ],
+   [
+    "rouge.",
+    20.64,
+    21.04
+   ]
+  ],
+  "brut": "Tout devient rouge.",
+  "t": 20.21,
+  "dur": 0.98
+ },
+ {
+  "i": 9,
+  "who": "narr",
+  "texte": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+  "entendu": "Quatre jours plus tôt, 7h pile, toute la ville s 'allume d 'un coup.",
+  "score": 0.95,
+  "mots": [
+   [
+    "Quatre",
+    21.03,
+    21.47
+   ],
+   [
+    "jours",
+    21.47,
+    21.65
+   ],
+   [
+    "plus",
+    21.65,
+    21.87
+   ],
+   [
+    "tôt,",
+    21.87,
+    22.05
+   ],
+   [
+    "7h",
+    22.41,
+    22.73
+   ],
+   [
+    "pile,",
+    22.73,
+    22.99
+   ],
+   [
+    "toute",
+    23.41,
+    23.57
+   ],
+   [
+    "la",
+    23.57,
+    23.75
+   ],
+   [
+    "ville",
+    23.75,
+    23.95
+   ],
+   [
+    "s",
+    23.95,
+    24.19
+   ],
+   [
+    "'allume",
+    24.19,
+    24.37
+   ],
+   [
+    "d",
+    24.37,
+    24.49
+   ],
+   [
+    "'un",
+    24.49,
+    24.55
+   ],
+   [
+    "coup.",
+    24.55,
+    24.69
+   ]
+  ],
+  "brut": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+  "t": 21.28,
+  "dur": 3.53
+ },
+ {
+  "i": 10,
+  "who": "narr",
+  "texte": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+  "entendu": "Toi, il te faut 12 minutes. Toi, tu dors pour de vrai.",
+  "score": 0.91,
+  "mots": [
+   [
+    "Toi,",
+    24.63,
+    25.15
+   ],
+   [
+    "il",
+    25.29,
+    25.43
+   ],
+   [
+    "te",
+    25.43,
+    25.55
+   ],
+   [
+    "faut",
+    25.55,
+    25.71
+   ],
+   [
+    "12",
+    25.71,
+    25.97
+   ],
+   [
+    "minutes.",
+    25.97,
+    26.31
+   ],
+   [
+    "Toi,",
+    26.71,
+    27.09
+   ],
+   [
+    "tu",
+    27.27,
+    27.35
+   ],
+   [
+    "dors",
+    27.35,
+    27.61
+   ],
+   [
+    "pour",
+    27.61,
+    27.75
+   ],
+   [
+    "de",
+    27.75,
+    27.87
+   ],
+   [
+    "vrai.",
+    27.87,
+    28.07
+   ]
+  ],
+  "brut": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+  "t": 24.88,
+  "dur": 3.29
+ },
+ {
+  "i": 11,
+  "who": "maman",
+  "texte": "Passoire ?",
+  "entendu": "On va s 'asseoir.",
+  "score": 0.6,
+  "mots": [
+   [
+    "On",
+    28.0,
+    28.36
+   ],
+   [
+    "va",
+    28.36,
+    28.36
+   ],
+   [
+    "s",
+    28.36,
+    28.44
+   ],
+   [
+    "'asseoir.",
+    28.44,
+    28.66
+   ]
+  ],
+  "brut": "Passoire ?",
+  "t": 28.25,
+  "dur": 0.44
+ },
+ {
+  "i": 12,
+  "who": "hero",
+  "texte": "Passoire.",
+  "entendu": "Passeoir",
+  "score": 0.88,
+  "mots": [
+   [
+    "Passeoir",
+    28.53,
+    29.33
+   ]
+  ],
+  "brut": "Passoire.",
+  "t": 28.78,
+  "dur": 0.62
+ },
+ {
+  "i": 13,
+  "who": "maman",
+  "texte": "Peinture ?",
+  "entendu": "Teinture.",
+  "score": 0.88,
+  "mots": [
+   [
+    "Teinture.",
+    29.23,
+    29.87
+   ]
+  ],
+  "brut": "Peinture ?",
+  "t": 29.48,
+  "dur": 0.43
+ },
+ {
+  "i": 14,
+  "who": "hero",
+  "texte": "Peinture.",
+  "entendu": "Peinture",
+  "score": 1.0,
+  "mots": [
+   [
+    "Peinture",
+    29.74,
+    30.52
+   ]
+  ],
+  "brut": "Peinture.",
+  "t": 29.99,
+  "dur": 0.56
+ },
+ {
+  "i": 15,
+  "who": "maman",
+  "texte": "Bip ?",
+  "entendu": "Bip.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Bip.",
+    30.38,
+    30.9
+   ]
+  ],
+  "brut": "Bip ?",
+  "t": 30.63,
+  "dur": 0.35
+ },
+ {
+  "i": 16,
+  "who": "hero",
+  "texte": "Bip.",
+  "entendu": "EAT",
+  "score": 0.0,
+  "mots": [
+   [
+    "EAT",
+    30.88,
+    31.48
+   ]
+  ],
+  "brut": "Bip.",
+  "t": 31.13,
+  "dur": 0.43
+ },
+ {
+  "i": 17,
+  "who": "maman",
+  "texte": "Avec le cœur, mon chéri.",
+  "entendu": "Avec le cœur, mon chéri.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Avec",
+    31.39,
+    31.83
+   ],
+   [
+    "le",
+    31.83,
+    32.05
+   ],
+   [
+    "cœur,",
+    32.05,
+    32.27
+   ],
+   [
+    "mon",
+    32.57,
+    32.71
+   ],
+   [
+    "chéri.",
+    32.71,
+    32.95
+   ]
+  ],
+  "brut": "Avec le cœur, mon chéri.",
+  "t": 31.64,
+  "dur": 1.34
+ },
+ {
+  "i": 18,
+  "who": "hero",
+  "texte": "BIP.",
+  "entendu": "BIP",
+  "score": 1.0,
+  "mots": [
+   [
+    "BIP",
+    32.81,
+    33.85
+   ]
+  ],
+  "brut": "BIP.",
+  "t": 33.06,
+  "dur": 0.93
+ },
+ {
+  "i": 19,
+  "who": "narr",
+  "texte": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
+  "entendu": "Ta mère est une nounou, modèle N4. Elle sait faire trois choses. La soupe, les câlins et mentir pour toi.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Ta",
+    33.82,
+    34.12
+   ],
+   [
+    "mère",
+    34.12,
+    34.34
+   ],
+   [
+    "est",
+    34.34,
+    34.46
+   ],
+   [
+    "une",
+    34.46,
+    34.6
+   ],
+   [
+    "nounou,",
+    34.6,
+    34.92
+   ],
+   [
+    "modèle",
+    35.06,
+    35.26
+   ],
+   [
+    "N4.",
+    35.26,
+    35.74
+   ],
+   [
+    "Elle",
+    36.02,
+    36.18
+   ],
+   [
+    "sait",
+    36.18,
+    36.32
+   ],
+   [
+    "faire",
+    36.32,
+    36.54
+   ],
+   [
+    "trois",
+    36.54,
+    36.72
+   ],
+   [
+    "choses.",
+    36.72,
+    37.1
+   ],
+   [
+    "La",
+    37.26,
+    37.54
+   ],
+   [
+    "soupe,",
+    37.54,
+    37.88
+   ],
+   [
+    "les",
+    38.06,
+    38.28
+   ],
+   [
+    "câlins",
+    38.28,
+    38.56
+   ],
+   [
+    "et",
+    38.56,
+    38.96
+   ],
+   [
+    "mentir",
+    38.96,
+    39.26
+   ],
+   [
+    "pour",
+    39.26,
+    39.42
+   ],
+   [
+    "toi.",
+    39.42,
+    39.58
+   ]
+  ],
+  "brut": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
+  "t": 34.07,
+  "dur": 5.56
+ },
+ {
+  "i": 20,
+  "who": "puce",
+  "texte": "Pourquoi mon frère, il coule du front ?",
+  "entendu": "Pourquoi mon frère, il coule du front ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Pourquoi",
+    39.46,
+    39.9
+   ],
+   [
+    "mon",
+    39.9,
+    40.08
+   ],
+   [
+    "frère,",
+    40.08,
+    40.44
+   ],
+   [
+    "il",
+    40.46,
+    40.76
+   ],
+   [
+    "coule",
+    40.76,
+    40.96
+   ],
+   [
+    "du",
+    40.96,
+    41.14
+   ],
+   [
+    "front",
+    41.14,
+    41.34
+   ],
+   [
+    "?",
+    41.34,
+    41.68
+   ]
+  ],
+  "brut": "Pourquoi mon frère, il coule du front ?",
+  "t": 39.71,
+  "dur": 1.71
+ },
+ {
+  "i": 21,
+  "who": "maman",
+  "texte": "C'est un vieux modèle.",
+  "entendu": "C 'est un vieux modèle.",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    41.25,
+    41.59
+   ],
+   [
+    "'est",
+    41.59,
+    41.69
+   ],
+   [
+    "un",
+    41.69,
+    41.81
+   ],
+   [
+    "vieux",
+    41.81,
+    42.07
+   ],
+   [
+    "modèle.",
+    42.07,
+    42.31
+   ]
+  ],
+  "brut": "C'est un vieux modèle.",
+  "t": 41.5,
+  "dur": 0.99
+ },
+ {
+  "i": 22,
+  "who": "narr",
+  "texte": "Puce, ta petite sœur. Elle a trois ans. Elle ne sait rien. Et elle répète tout.",
+  "entendu": "Puce, ta petite sœur, elle a 3 ans, elle ne sait rien, et elle répète tout.",
+  "score": 0.95,
+  "mots": [
+   [
+    "Puce,",
+    42.32,
+    42.82
+   ],
+   [
+    "ta",
+    43.02,
+    43.12
+   ],
+   [
+    "petite",
+    43.12,
+    43.38
+   ],
+   [
+    "sœur,",
+    43.38,
+    43.72
+   ],
+   [
+    "elle",
+    43.92,
+    44.1
+   ],
+   [
+    "a",
+    44.1,
+    44.2
+   ],
+   [
+    "3",
+    44.2,
+    44.38
+   ],
+   [
+    "ans,",
+    44.38,
+    44.58
+   ],
+   [
+    "elle",
+    44.9,
+    44.96
+   ],
+   [
+    "ne",
+    44.96,
+    45.1
+   ],
+   [
+    "sait",
+    45.1,
+    45.22
+   ],
+   [
+    "rien,",
+    45.22,
+    45.46
+   ],
+   [
+    "et",
+    45.64,
+    45.88
+   ],
+   [
+    "elle",
+    45.88,
+    46.02
+   ],
+   [
+    "répète",
+    46.02,
+    46.34
+   ],
+   [
+    "tout.",
+    46.34,
+    46.54
+   ]
+  ],
+  "brut": "Puce, ta petite sœur. Elle a trois ans. Elle ne sait rien. Et elle répète tout.",
+  "t": 42.57,
+  "dur": 4.13
+ },
+ {
+  "i": 23,
+  "who": "narr",
+  "texte": "Les humains sont partis il y a cent ans. Sur une autre planète. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+  "entendu": "Les humains sont partis il y a 100 ans, sur une autre planète. Ils ont laissé un mot sur un frigo. On revient vite !",
+  "score": 0.96,
+  "mots": [
+   [
+    "Les",
+    46.53,
+    46.91
+   ],
+   [
+    "humains",
+    46.91,
+    47.17
+   ],
+   [
+    "sont",
+    47.17,
+    47.33
+   ],
+   [
+    "partis",
+    47.33,
+    47.63
+   ],
+   [
+    "il",
+    47.63,
+    47.87
+   ],
+   [
+    "y",
+    47.87,
+    47.97
+   ],
+   [
+    "a",
+    47.97,
+    48.07
+   ],
+   [
+    "100",
+    48.07,
+    48.21
+   ],
+   [
+    "ans,",
+    48.21,
+    48.41
+   ],
+   [
+    "sur",
+    48.51,
+    48.83
+   ],
+   [
+    "une",
+    48.83,
+    48.95
+   ],
+   [
+    "autre",
+    48.95,
+    49.11
+   ],
+   [
+    "planète.",
+    49.11,
+    49.49
+   ],
+   [
+    "Ils",
+    49.71,
+    50.05
+   ],
+   [
+    "ont",
+    50.05,
+    50.17
+   ],
+   [
+    "laissé",
+    50.17,
+    50.41
+   ],
+   [
+    "un",
+    50.41,
+    50.53
+   ],
+   [
+    "mot",
+    50.53,
+    50.67
+   ],
+   [
+    "sur",
+    50.67,
+    50.85
+   ],
+   [
+    "un",
+    50.85,
+    50.97
+   ],
+   [
+    "frigo.",
+    50.97,
+    51.23
+   ],
+   [
+    "On",
+    51.47,
+    51.73
+   ],
+   [
+    "revient",
+    51.73,
+    51.99
+   ],
+   [
+    "vite",
+    51.99,
+    52.19
+   ],
+   [
+    "!",
+    52.19,
+    52.53
+   ]
+  ],
+  "brut": "Les humains sont partis il y a cent ans. Sur une autre planète. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+  "t": 46.78,
+  "dur": 5.53
+ },
+ {
+  "i": 24,
+  "who": "narr",
+  "texte": "Alors les robots attendent. Et ils font tout comme nous. Sans savoir pourquoi.",
+  "entendu": "Alors, les robots attendent. Et ils font tout comme nous, sans savoir pourquoi.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Alors,",
+    52.14,
+    52.64
+   ],
+   [
+    "les",
+    52.96,
+    53.0
+   ],
+   [
+    "robots",
+    53.0,
+    53.24
+   ],
+   [
+    "attendent.",
+    53.24,
+    53.7
+   ],
+   [
+    "Et",
+    53.78,
+    54.1
+   ],
+   [
+    "ils",
+    54.1,
+    54.2
+   ],
+   [
+    "font",
+    54.2,
+    54.38
+   ],
+   [
+    "tout",
+    54.38,
+    54.56
+   ],
+   [
+    "comme",
+    54.56,
+    54.74
+   ],
+   [
+    "nous,",
+    54.74,
+    54.92
+   ],
+   [
+    "sans",
+    55.14,
+    55.36
+   ],
+   [
+    "savoir",
+    55.36,
+    55.64
+   ],
+   [
+    "pourquoi.",
+    55.64,
+    55.9
+   ]
+  ],
+  "brut": "Alors les robots attendent. Et ils font tout comme nous. Sans savoir pourquoi.",
+  "t": 52.39,
+  "dur": 3.64
+ },
+ {
+  "i": 25,
+  "who": "narr",
+  "texte": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+  "entendu": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Ils",
+    55.86,
+    56.22
+   ],
+   [
+    "promènent",
+    56.22,
+    56.6
+   ],
+   [
+    "des",
+    56.6,
+    56.76
+   ],
+   [
+    "laisses.",
+    56.76,
+    57.08
+   ],
+   [
+    "Ils",
+    57.56,
+    57.66
+   ],
+   [
+    "arrosent",
+    57.66,
+    58.04
+   ],
+   [
+    "des",
+    58.04,
+    58.16
+   ],
+   [
+    "fleurs",
+    58.16,
+    58.4
+   ],
+   [
+    "en",
+    58.4,
+    58.5
+   ],
+   [
+    "plastique.",
+    58.5,
+    58.92
+   ]
+  ],
+  "brut": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+  "t": 56.11,
+  "dur": 2.88
+ },
+ {
+  "i": 26,
+  "who": "turbine",
+  "texte": "Quel temps !",
+  "entendu": "Quel temps !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Quel",
+    58.82,
+    59.32
+   ],
+   [
+    "temps",
+    59.32,
+    59.68
+   ],
+   [
+    "!",
+    59.68,
+    60.1
+   ]
+  ],
+  "brut": "Quel temps !",
+  "t": 59.07,
+  "dur": 0.74
+ },
+ {
+  "i": 27,
+  "who": "hero",
+  "texte": "Il fait beau, Madame Turbine.",
+  "entendu": "Il fait beau, Madame Turbine.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    59.65,
+    59.99
+   ],
+   [
+    "fait",
+    59.99,
+    60.13
+   ],
+   [
+    "beau,",
+    60.13,
+    60.33
+   ],
+   [
+    "Madame",
+    60.51,
+    60.63
+   ],
+   [
+    "Turbine.",
+    60.63,
+    61.05
+   ]
+  ],
+  "brut": "Il fait beau, Madame Turbine.",
+  "t": 59.9,
+  "dur": 1.26
+ },
+ {
+  "i": 28,
+  "who": "turbine",
+  "texte": "Oui. Quel temps !",
+  "entendu": "Oui, quel temps !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Oui,",
+    60.98,
+    61.44
+   ],
+   [
+    "quel",
+    62.0,
+    62.22
+   ],
+   [
+    "temps",
+    62.22,
+    62.52
+   ],
+   [
+    "!",
+    62.52,
+    62.88
+   ]
+  ],
+  "brut": "Oui. Quel temps !",
+  "t": 61.23,
+  "dur": 1.38
+ },
+ {
+  "i": 29,
+  "who": "klaxon",
+  "texte": "TUT ! Contrôle !",
+  "entendu": "TUT. Contrôle.",
+  "score": 1.0,
+  "mots": [
+   [
+    "TUT.",
+    62.44,
+    62.98
+   ],
+   [
+    "Contrôle.",
+    63.2,
+    63.78
+   ]
+  ],
+  "brut": "TUT ! Contrôle !",
+  "t": 62.69,
+  "dur": 1.17
+ },
+ {
+  "i": 30,
+  "who": "narr",
+  "texte": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+  "entendu": "L 'agent Klaxon pointe son détecteur sur toi, comme tous les matins.",
+  "score": 1.0,
+  "mots": [
+   [
+    "L",
+    63.68,
+    64.02
+   ],
+   [
+    "'agent",
+    64.02,
+    64.22
+   ],
+   [
+    "Klaxon",
+    64.22,
+    64.58
+   ],
+   [
+    "pointe",
+    64.58,
+    65.0
+   ],
+   [
+    "son",
+    65.0,
+    65.04
+   ],
+   [
+    "détecteur",
+    65.04,
+    65.48
+   ],
+   [
+    "sur",
+    65.48,
+    65.64
+   ],
+   [
+    "toi,",
+    65.64,
+    65.84
+   ],
+   [
+    "comme",
+    66.12,
+    66.42
+   ],
+   [
+    "tous",
+    66.42,
+    66.56
+   ],
+   [
+    "les",
+    66.56,
+    66.68
+   ],
+   [
+    "matins.",
+    66.68,
+    66.92
+   ]
+  ],
+  "brut": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+  "t": 63.93,
+  "dur": 3.11
+ },
+ {
+  "i": 31,
+  "who": "klaxon",
+  "texte": "Ah. En panne. Circulez.",
+  "entendu": "Ah, en panne, circulez !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Ah,",
+    67.13,
+    67.57
+   ],
+   [
+    "en",
+    67.89,
+    68.13
+   ],
+   [
+    "panne,",
+    68.13,
+    68.51
+   ],
+   [
+    "circulez",
+    68.77,
+    69.21
+   ],
+   [
+    "!",
+    69.21,
+    69.49
+   ]
+  ],
+  "brut": "Ah. En panne. Circulez.",
+  "t": 67.38,
+  "dur": 1.87
+ },
+ {
+  "i": 32,
+  "who": "narr",
+  "texte": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+  "entendu": "11 ans qu 'il est en panne, tu as une chance incroyable !",
+  "score": 0.93,
+  "mots": [
+   [
+    "11",
+    69.08,
+    69.56
+   ],
+   [
+    "ans",
+    69.56,
+    69.78
+   ],
+   [
+    "qu",
+    69.78,
+    69.86
+   ],
+   [
+    "'il",
+    69.86,
+    69.96
+   ],
+   [
+    "est",
+    69.96,
+    70.02
+   ],
+   [
+    "en",
+    70.02,
+    70.16
+   ],
+   [
+    "panne,",
+    70.16,
+    70.5
+   ],
+   [
+    "tu",
+    70.7,
+    70.8
+   ],
+   [
+    "as",
+    70.8,
+    70.92
+   ],
+   [
+    "une",
+    70.92,
+    71.0
+   ],
+   [
+    "chance",
+    71.0,
+    71.26
+   ],
+   [
+    "incroyable",
+    71.26,
+    72.02
+   ],
+   [
+    "!",
+    72.02,
+    72.36
+   ]
+  ],
+  "brut": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+  "t": 69.33,
+  "dur": 2.79
+ },
+ {
+  "i": 33,
+  "who": "narr",
+  "texte": "Elle s'arrête aujourd'hui. À 8 heures 12.",
+  "entendu": "Elle s 'arrête aujourd 'hui, à 8h12.",
+  "score": 0.91,
+  "mots": [
+   [
+    "Elle",
+    72.2,
+    72.56
+   ],
+   [
+    "s",
+    72.56,
+    72.74
+   ],
+   [
+    "'arrête",
+    72.74,
+    72.88
+   ],
+   [
+    "aujourd",
+    72.88,
+    73.08
+   ],
+   [
+    "'hui,",
+    73.08,
+    73.38
+   ],
+   [
+    "à",
+    73.54,
+    73.84
+   ],
+   [
+    "8h12.",
+    73.84,
+    74.36
+   ]
+  ],
+  "brut": "Elle s'arrête aujourd'hui. À 8 heures 12.",
+  "t": 72.45,
+  "dur": 2.0
+ }
+]

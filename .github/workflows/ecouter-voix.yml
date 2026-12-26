@@ -27,6 +27,6 @@ jobs:
         run: |
           for N in $(python3 -c "import json; print(*json.load(open('.github/ecoute.json'))['noms'])"); do
             gh release download rendus-3d -p "$N.voix.m4a" -p "$N.minutage.json" --clobber
-            python scripts/ecouter_voix.py "$N.voix.m4a" "$N.minutage.json" "$N.ecoute.json"
+            python scripts/ecouter_voix.py "$N.voix.m4a" "$N.minutage.json" "$N.ecoute.json" "data/longues/voix/$N.ecoute.json"   # écoute précédente gardée dans le dépôt : seules les répliques nouvelles sont réécoutées
             gh release upload rendus-3d "$N.ecoute.json" --clobber
           done
