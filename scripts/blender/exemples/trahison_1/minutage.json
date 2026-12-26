@@ -1,777 +1,777 @@
 {
- "duration": 40.612,
+ "duration": 36.260000000000005,
  "lines": [
   {
    "who": "narr",
-   "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?",
+   "text": "Et si tu voyais pour COMBIEN chacun te TRAHIRAIT ?",
    "start": 0.0,
-   "end": 2.941,
+   "end": 2.54,
    "words": [
     {
      "word": "Et",
      "start": 0.0,
-     "end": 0.167
+     "end": 0.149
     },
     {
      "word": "si",
-     "start": 0.167,
-     "end": 0.334
+     "start": 0.149,
+     "end": 0.299
     },
     {
      "word": "tu",
-     "start": 0.334,
-     "end": 0.501
+     "start": 0.299,
+     "end": 0.448
     },
     {
      "word": "voyais",
-     "start": 0.501,
-     "end": 0.92
+     "start": 0.448,
+     "end": 0.8
     },
     {
      "word": "pour",
-     "start": 0.92,
-     "end": 1.2
+     "start": 0.8,
+     "end": 1.034
     },
     {
      "word": "COMBIEN",
-     "start": 1.2,
-     "end": 1.69
+     "start": 1.034,
+     "end": 1.444
     },
     {
      "word": "chacun",
-     "start": 1.69,
-     "end": 2.109
+     "start": 1.444,
+     "end": 1.79
     },
     {
      "word": "te",
-     "start": 2.109,
-     "end": 2.249
+     "start": 1.79,
+     "end": 1.906
     },
     {
-     "word": "TRAHIRAIT ?",
-     "start": 2.249,
-     "end": 2.879
+     "word": "TRAHIRAIT ?",
+     "start": 1.906,
+     "end": 2.54
     }
    ]
   },
   {
    "who": "theo",
-   "text": "Moi, te trahir ? Jamais de la vie !",
-   "start": 3.031,
-   "end": 5.09,
+   "text": "Moi, te trahir ? Jamais de la vie !",
+   "start": 2.63,
+   "end": 4.69,
    "words": [
     {
      "word": "Moi,",
-     "start": 3.031,
-     "end": 3.322
+     "start": 2.63,
+     "end": 3.012
     },
     {
      "word": "te",
-     "start": 3.322,
-     "end": 3.468
+     "start": 3.012,
+     "end": 3.177
     },
     {
-     "word": "trahir ?",
-     "start": 3.468,
-     "end": 3.905
+     "word": "trahir ?",
+     "start": 3.177,
+     "end": 3.838
     },
     {
      "word": "Jamais",
-     "start": 3.981,
-     "end": 4.438
+     "start": 3.838,
+     "end": 4.188
     },
     {
      "word": "de",
-     "start": 4.438,
-     "end": 4.591
+     "start": 4.188,
+     "end": 4.305
     },
     {
      "word": "la",
-     "start": 4.591,
-     "end": 4.757
+     "start": 4.305,
+     "end": 4.421
     },
     {
-     "word": "vie !",
-     "start": 4.757,
-     "end": 5.007
+     "word": "vie !",
+     "start": 4.421,
+     "end": 4.69
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Théo, ton meilleur ami : vingt euros.",
-   "start": 5.18,
-   "end": 7.356,
+   "text": "Théo, ton meilleur ami : vingt euros.",
+   "start": 4.78,
+   "end": 6.46,
    "words": [
     {
      "word": "Théo,",
-     "start": 5.18,
-     "end": 5.53
+     "start": 4.78,
+     "end": 5.201
     },
     {
      "word": "ton",
-     "start": 5.53,
-     "end": 5.74
+     "start": 5.201,
+     "end": 5.347
     },
     {
      "word": "meilleur",
-     "start": 5.74,
-     "end": 6.299
+     "start": 5.347,
+     "end": 5.736
     },
     {
-     "word": "ami :",
-     "start": 6.299,
-     "end": 6.527
+     "word": "ami :",
+     "start": 5.736,
+     "end": 5.979
     },
     {
      "word": "vingt",
-     "start": 6.603,
-     "end": 6.983
+     "start": 5.979,
+     "end": 6.198
     },
     {
      "word": "euros.",
-     "start": 6.983,
-     "end": 7.356
+     "start": 6.198,
+     "end": 6.46
     }
    ]
   },
   {
    "who": "theo",
    "text": "Quinze, si c'est en espèces.",
-   "start": 7.446,
-   "end": 9.093,
+   "start": 6.55,
+   "end": 8.09,
    "words": [
     {
      "word": "Quinze,",
-     "start": 7.446,
-     "end": 7.934
+     "start": 6.55,
+     "end": 7.107
     },
     {
      "word": "si",
-     "start": 7.934,
-     "end": 8.074
+     "start": 7.107,
+     "end": 7.232
     },
     {
      "word": "c'est",
-     "start": 8.074,
-     "end": 8.422
+     "start": 7.232,
+     "end": 7.544
     },
     {
      "word": "en",
-     "start": 8.422,
-     "end": 8.557
+     "start": 7.544,
+     "end": 7.669
     },
     {
      "word": "espèces.",
-     "start": 8.557,
-     "end": 9.093
+     "start": 7.669,
+     "end": 8.09
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Ta petite sœur : un bonbon.",
-   "start": 9.183,
-   "end": 10.772,
+   "text": "Ta petite sœur : un bonbon.",
+   "start": 8.18,
+   "end": 9.56,
    "words": [
     {
      "word": "Ta",
-     "start": 9.183,
-     "end": 9.326
+     "start": 8.18,
+     "end": 8.307
     },
     {
      "word": "petite",
-     "start": 9.326,
-     "end": 9.754
+     "start": 8.307,
+     "end": 8.688
     },
     {
-     "word": "sœur :",
-     "start": 9.754,
-     "end": 10.039
+     "word": "sœur :",
+     "start": 8.688,
+     "end": 9.068
     },
     {
      "word": "un",
-     "start": 10.112,
-     "end": 10.259
+     "start": 9.068,
+     "end": 9.177
     },
     {
      "word": "bonbon.",
-     "start": 10.259,
-     "end": 10.772
+     "start": 9.177,
+     "end": 9.56
     }
    ]
   },
   {
    "who": "soeur",
-   "text": "Maman ! C'est lui qui a cassé la télé !",
-   "start": 10.862,
-   "end": 13.156,
+   "text": "Maman ! C'est lui qui a cassé la télé !",
+   "start": 9.65,
+   "end": 11.69,
    "words": [
     {
-     "word": "Maman !",
-     "start": 10.862,
-     "end": 11.238
+     "word": "Maman !",
+     "start": 9.65,
+     "end": 10.22
     },
     {
      "word": "C'est",
-     "start": 11.314,
-     "end": 11.69
+     "start": 10.22,
+     "end": 10.508
     },
     {
      "word": "lui",
-     "start": 11.69,
-     "end": 11.936
+     "start": 10.508,
+     "end": 10.681
     },
     {
      "word": "qui",
-     "start": 11.936,
-     "end": 12.182
+     "start": 10.681,
+     "end": 10.854
     },
     {
      "word": "a",
-     "start": 12.182,
-     "end": 12.264
+     "start": 10.854,
+     "end": 10.918
     },
     {
      "word": "cassé",
-     "start": 12.264,
-     "end": 12.64
+     "start": 10.918,
+     "end": 11.237
     },
     {
      "word": "la",
-     "start": 12.64,
-     "end": 12.791
+     "start": 11.237,
+     "end": 11.365
     },
     {
-     "word": "télé !",
-     "start": 12.791,
-     "end": 13.092
+     "word": "télé !",
+     "start": 11.365,
+     "end": 11.69
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Ton prof : zéro.",
-   "start": 13.246,
-   "end": 14.187,
+   "text": "Ton prof : zéro.",
+   "start": 11.78,
+   "end": 12.91,
    "words": [
     {
      "word": "Ton",
-     "start": 13.246,
-     "end": 13.481
+     "start": 11.78,
+     "end": 11.996
     },
     {
-     "word": "prof :",
-     "start": 13.481,
-     "end": 13.795
+     "word": "prof :",
+     "start": 11.996,
+     "end": 12.429
     },
     {
      "word": "zéro.",
-     "start": 13.873,
-     "end": 14.187
+     "start": 12.429,
+     "end": 12.91
     }
    ]
   },
   {
    "who": "prof",
-   "text": "Il copie, au fond à gauche. C'est gratuit !",
-   "start": 14.277,
-   "end": 16.806,
+   "text": "Il copie, au fond à gauche. C'est gratuit !",
+   "start": 13.0,
+   "end": 15.19,
    "words": [
     {
      "word": "Il",
-     "start": 14.277,
-     "end": 14.425
+     "start": 13.0,
+     "end": 13.183
     },
     {
      "word": "copie,",
-     "start": 14.425,
-     "end": 14.869
+     "start": 13.183,
+     "end": 13.732
     },
     {
      "word": "au",
-     "start": 14.869,
-     "end": 15.017
+     "start": 13.732,
+     "end": 13.889
     },
     {
      "word": "fond",
-     "start": 15.017,
-     "end": 15.305
+     "start": 13.889,
+     "end": 14.202
     },
     {
      "word": "à",
-     "start": 15.305,
-     "end": 15.377
+     "start": 14.202,
+     "end": 14.28
     },
     {
      "word": "gauche.",
-     "start": 15.377,
-     "end": 15.881
+     "start": 14.28,
+     "end": 14.578
     },
     {
      "word": "C'est",
-     "start": 15.881,
-     "end": 16.237
+     "start": 14.578,
+     "end": 14.797
     },
     {
-     "word": "gratuit !",
-     "start": 16.237,
-     "end": 16.735
+     "word": "gratuit !",
+     "start": 14.797,
+     "end": 15.19
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Et Léa, ta crush : un million.",
-   "start": 16.896,
-   "end": 18.661,
+   "text": "Et Léa, ta crush : un million.",
+   "start": 15.28,
+   "end": 17.0,
    "words": [
     {
      "word": "Et",
-     "start": 16.896,
-     "end": 17.054
+     "start": 15.28,
+     "end": 15.489
     },
     {
      "word": "Léa,",
-     "start": 17.054,
-     "end": 17.369
+     "start": 15.489,
+     "end": 15.907
     },
     {
      "word": "ta",
-     "start": 17.369,
-     "end": 17.527
+     "start": 15.907,
+     "end": 16.056
     },
     {
-     "word": "crush :",
-     "start": 17.527,
-     "end": 17.921
+     "word": "crush :",
+     "start": 16.056,
+     "end": 16.578
     },
     {
      "word": "un",
-     "start": 17.999,
-     "end": 18.157
+     "start": 16.578,
+     "end": 16.663
     },
     {
      "word": "million.",
-     "start": 18.157,
-     "end": 18.661
+     "start": 16.663,
+     "end": 17.0
     }
    ]
   },
   {
    "who": "hero",
-   "text": "Un million ? Elle m'adore !",
-   "start": 18.751,
-   "end": 20.339,
+   "text": "Un million ? Elle m'adore !",
+   "start": 17.09,
+   "end": 18.68,
    "words": [
     {
      "word": "Un",
-     "start": 18.751,
-     "end": 18.898
+     "start": 17.09,
+     "end": 17.224
     },
     {
-     "word": "million ?",
-     "start": 18.898,
-     "end": 19.411
+     "word": "million ?",
+     "start": 17.224,
+     "end": 17.826
     },
     {
      "word": "Elle",
-     "start": 19.484,
-     "end": 19.769
+     "start": 17.826,
+     "end": 18.089
     },
     {
-     "word": "m'adore !",
-     "start": 19.769,
-     "end": 20.268
+     "word": "m'adore !",
+     "start": 18.089,
+     "end": 18.68
     }
    ]
   },
   {
    "who": "narr",
    "text": "Sauf que son chiffre s'effondre.",
-   "start": 20.429,
-   "end": 22.312,
+   "start": 18.77,
+   "end": 20.43,
    "words": [
     {
      "word": "Sauf",
-     "start": 20.429,
-     "end": 20.721
+     "start": 18.77,
+     "end": 19.032
     },
     {
      "word": "que",
-     "start": 20.721,
-     "end": 20.939
+     "start": 19.032,
+     "end": 19.228
     },
     {
      "word": "son",
-     "start": 20.939,
-     "end": 21.158
+     "start": 19.228,
+     "end": 19.424
     },
     {
      "word": "chiffre",
-     "start": 21.158,
-     "end": 21.607
+     "start": 19.424,
+     "end": 19.815
     },
     {
      "word": "s'effondre.",
-     "start": 21.607,
-     "end": 22.312
+     "start": 19.815,
+     "end": 20.43
     }
    ]
   },
   {
    "who": "lea",
    "text": "Théo prépare un truc dans ton dos.",
-   "start": 22.402,
-   "end": 24.402,
+   "start": 20.52,
+   "end": 22.07,
    "words": [
     {
      "word": "Théo",
-     "start": 22.402,
-     "end": 22.69
+     "start": 20.52,
+     "end": 20.738
     },
     {
      "word": "prépare",
-     "start": 22.69,
-     "end": 23.195
+     "start": 20.738,
+     "end": 21.12
     },
     {
      "word": "un",
-     "start": 23.195,
-     "end": 23.339
+     "start": 21.12,
+     "end": 21.229
     },
     {
      "word": "truc",
-     "start": 23.339,
-     "end": 23.635
+     "start": 21.229,
+     "end": 21.454
     },
     {
      "word": "dans",
-     "start": 23.635,
-     "end": 23.93
+     "start": 21.454,
+     "end": 21.679
     },
     {
      "word": "ton",
-     "start": 23.93,
-     "end": 24.152
+     "start": 21.679,
+     "end": 21.849
     },
     {
      "word": "dos.",
-     "start": 24.152,
-     "end": 24.402
+     "start": 21.849,
+     "end": 22.07
     }
    ]
   },
   {
    "who": "hero",
-   "text": "Il me trahit… pour quinze euros ?",
-   "start": 24.492,
-   "end": 26.433,
+   "text": "Il me trahit… pour quinze euros ?",
+   "start": 22.16,
+   "end": 23.82,
    "words": [
     {
      "word": "Il",
-     "start": 24.492,
-     "end": 24.64
+     "start": 22.16,
+     "end": 22.322
     },
     {
      "word": "me",
-     "start": 24.64,
-     "end": 24.788
+     "start": 22.322,
+     "end": 22.484
     },
     {
      "word": "trahit…",
-     "start": 24.788,
-     "end": 25.306
+     "start": 22.484,
+     "end": 23.05
     },
     {
      "word": "pour",
-     "start": 25.306,
-     "end": 25.59
+     "start": 23.05,
+     "end": 23.231
     },
     {
      "word": "quinze",
-     "start": 25.59,
-     "end": 26.015
+     "start": 23.231,
+     "end": 23.503
     },
     {
-     "word": "euros ?",
-     "start": 26.015,
-     "end": 26.37
+     "word": "euros ?",
+     "start": 23.503,
+     "end": 23.82
     }
    ]
   },
   {
    "who": "lea",
    "text": "Il a vendu sa console pour ta fête surprise. Il lui manquait quinze euros.",
-   "start": 26.523,
-   "end": 30.876,
+   "start": 23.91,
+   "end": 27.28,
    "words": [
     {
      "word": "Il",
-     "start": 26.523,
-     "end": 26.678
+     "start": 23.91,
+     "end": 24.066
     },
     {
      "word": "a",
-     "start": 26.678,
-     "end": 26.756
+     "start": 24.066,
+     "end": 24.145
     },
     {
      "word": "vendu",
-     "start": 26.756,
-     "end": 27.145
+     "start": 24.145,
+     "end": 24.536
     },
     {
      "word": "sa",
-     "start": 27.145,
-     "end": 27.288
+     "start": 24.536,
+     "end": 24.676
     },
     {
      "word": "console",
-     "start": 27.288,
-     "end": 27.79
+     "start": 24.676,
+     "end": 25.166
     },
     {
      "word": "pour",
-     "start": 27.79,
-     "end": 28.077
+     "start": 25.166,
+     "end": 25.446
     },
     {
      "word": "ta",
-     "start": 28.077,
-     "end": 28.218
+     "start": 25.446,
+     "end": 25.544
     },
     {
      "word": "fête",
-     "start": 28.218,
-     "end": 28.5
+     "start": 25.544,
+     "end": 25.74
     },
     {
      "word": "surprise.",
-     "start": 28.5,
-     "end": 29.135
+     "start": 25.74,
+     "end": 26.181
     },
     {
      "word": "Il",
-     "start": 29.135,
-     "end": 29.278
+     "start": 26.181,
+     "end": 26.271
     },
     {
      "word": "lui",
-     "start": 29.278,
-     "end": 29.493
+     "start": 26.271,
+     "end": 26.406
     },
     {
      "word": "manquait",
-     "start": 29.493,
-     "end": 30.067
+     "start": 26.406,
+     "end": 26.767
     },
     {
      "word": "quinze",
-     "start": 30.067,
-     "end": 30.472
+     "start": 26.767,
+     "end": 27.023
     },
     {
      "word": "euros.",
-     "start": 30.472,
-     "end": 30.876
+     "start": 27.023,
+     "end": 27.28
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Et le chiffre de Théo devient : jamais.",
-   "start": 30.966,
-   "end": 33.26,
+   "text": "Et le chiffre de Théo devient : jamais.",
+   "start": 27.37,
+   "end": 29.35,
    "words": [
     {
      "word": "Et",
-     "start": 30.966,
-     "end": 31.112
+     "start": 27.37,
+     "end": 27.504
     },
     {
      "word": "le",
-     "start": 31.112,
-     "end": 31.259
+     "start": 27.504,
+     "end": 27.638
     },
     {
      "word": "chiffre",
-     "start": 31.259,
-     "end": 31.772
+     "start": 27.638,
+     "end": 28.108
     },
     {
      "word": "de",
-     "start": 31.772,
-     "end": 31.915
+     "start": 28.108,
+     "end": 28.203
     },
     {
      "word": "Théo",
-     "start": 31.915,
-     "end": 32.201
+     "start": 28.203,
+     "end": 28.392
     },
     {
-     "word": "devient :",
-     "start": 32.201,
-     "end": 32.702
+     "word": "devient :",
+     "start": 28.392,
+     "end": 28.818
     },
     {
      "word": "jamais.",
-     "start": 32.772,
-     "end": 33.26
+     "start": 28.818,
+     "end": 29.35
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Et toi, ton prix… c'est combien ?",
-   "start": 33.35,
-   "end": 35.291,
+   "text": "Et toi, ton prix… c'est combien ?",
+   "start": 29.44,
+   "end": 31.37,
    "words": [
     {
      "word": "Et",
-     "start": 33.35,
-     "end": 33.503
+     "start": 29.44,
+     "end": 29.591
     },
     {
      "word": "toi,",
-     "start": 33.503,
-     "end": 33.809
+     "start": 29.591,
+     "end": 29.894
     },
     {
      "word": "ton",
-     "start": 33.809,
-     "end": 34.039
+     "start": 29.894,
+     "end": 30.107
     },
     {
      "word": "prix…",
-     "start": 34.039,
-     "end": 34.389
+     "start": 30.107,
+     "end": 30.462
     },
     {
      "word": "c'est",
-     "start": 34.389,
-     "end": 34.738
+     "start": 30.462,
+     "end": 30.786
     },
     {
-     "word": "combien ?",
-     "start": 34.738,
-     "end": 35.228
+     "word": "combien ?",
+     "start": 30.786,
+     "end": 31.37
     }
    ]
   },
   {
    "who": "lea",
-   "text": "Ce soir, c'est ciné, toi et moi ?",
-   "start": 35.381,
-   "end": 37.322,
+   "text": "Ce soir, c'est ciné, toi et moi ?",
+   "start": 31.46,
+   "end": 33.28,
    "words": [
     {
      "word": "Ce",
-     "start": 35.381,
-     "end": 35.527
+     "start": 31.46,
+     "end": 31.67
     },
     {
      "word": "soir,",
-     "start": 35.527,
-     "end": 35.892
+     "start": 31.67,
+     "end": 32.193
     },
     {
      "word": "c'est",
-     "start": 35.892,
-     "end": 36.258
+     "start": 32.193,
+     "end": 32.522
     },
     {
      "word": "ciné,",
-     "start": 36.258,
-     "end": 36.633
+     "start": 32.522,
+     "end": 32.85
     },
     {
      "word": "toi",
-     "start": 36.633,
-     "end": 36.859
+     "start": 32.85,
+     "end": 32.979
     },
     {
      "word": "et",
-     "start": 36.859,
-     "end": 37.009
+     "start": 32.979,
+     "end": 33.065
     },
     {
-     "word": "moi ?",
-     "start": 37.009,
-     "end": 37.244
+     "word": "moi ?",
+     "start": 33.065,
+     "end": 33.28
     }
    ]
   },
   {
    "who": "narr",
-   "text": "A : tu pars avec Léa. B : tu vas à la fête de Théo.",
-   "start": 37.412,
-   "end": 40.412,
+   "text": "A : tu pars avec Léa. B : tu vas à la fête de Théo.",
+   "start": 33.37,
+   "end": 36.06,
    "words": [
     {
-     "word": "A :",
-     "start": 37.412,
-     "end": 37.508
+     "word": "A :",
+     "start": 33.37,
+     "end": 33.727
     },
     {
      "word": "tu",
-     "start": 37.604,
-     "end": 37.795
+     "start": 33.727,
+     "end": 33.883
     },
     {
      "word": "pars",
-     "start": 37.795,
-     "end": 38.093
+     "start": 33.883,
+     "end": 34.195
     },
     {
      "word": "avec",
-     "start": 38.093,
-     "end": 38.391
+     "start": 34.195,
+     "end": 34.508
     },
     {
      "word": "Léa.",
-     "start": 38.391,
-     "end": 38.689
+     "start": 34.508,
+     "end": 34.56
     },
     {
-     "word": "B :",
-     "start": 38.689,
-     "end": 38.785
+     "word": "B :",
+     "start": 34.56,
+     "end": 34.609
     },
     {
      "word": "tu",
-     "start": 38.88,
-     "end": 39.072
+     "start": 34.609,
+     "end": 34.729
     },
     {
      "word": "vas",
-     "start": 39.072,
-     "end": 39.327
+     "start": 34.729,
+     "end": 34.91
     },
     {
      "word": "à",
-     "start": 39.327,
-     "end": 39.412
+     "start": 34.91,
+     "end": 34.97
     },
     {
      "word": "la",
-     "start": 39.412,
-     "end": 39.582
+     "start": 34.97,
+     "end": 35.144
     },
     {
      "word": "fête",
-     "start": 39.582,
-     "end": 39.884
+     "start": 35.144,
+     "end": 35.493
     },
     {
      "word": "de",
-     "start": 39.884,
-     "end": 40.035
+     "start": 35.493,
+     "end": 35.667
     },
     {
      "word": "Théo.",
-     "start": 40.035,
-     "end": 40.412
+     "start": 35.667,
+     "end": 36.06
     }
    ]
   }
