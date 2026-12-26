@@ -10,6 +10,7 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 #  "rendus": {"A": [1, 120], "B": [1, 96]},                    # caméra → images à rendre (scène : python 3_scene.py <cam> <sortie>)
 #  "chunks": 12, "montage": "montage.json", "son": "son.json",
 #  "montage_v": "montage_v.json",   # option : 2e montage, 9:16 (Shorts), à partir d'une autre caméra de la même scène → NAME_v.mp4
+#  "machines": 10,                  # option : jamais plus de 10 machines à la fois (20 par défaut), pour en laisser à un autre rendu
 #  "base": 50703843584}    # option : reprend les images de ce run (ou d'une liste de runs, du plus ancien au plus récent) ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
 # La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
 on:
@@ -36,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       morceaux: ${{ steps.p.outputs.morceaux }}
+      machines: ${{ steps.p.outputs.machines }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -51,7 +53,7 @@ jobs:
               part = tout[i:i + pas]; d = {}
               for cam, f in part: d.setdefault(cam, []).append(f)
               m.append(';'.join(f"{cam}:{','.join(map(str, fs))}" for cam, fs in d.items()))
-          print('morceaux=' + json.dumps(m))
+          print('morceaux=' + json.dumps(m)); print('machines=' + str(max(1, min(20, int(c.get('machines', 20))))))
           PY
 
   rendu:
@@ -60,7 +62,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: ${{ fromJson(needs.plan.outputs.machines) }}
       matrix:
         morceau: ${{ fromJson(needs.plan.outputs.morceaux) }}
     steps:
