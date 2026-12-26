@@ -17,6 +17,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 # une vidéo connue par chaîne suffit à retrouver la chaîne (analyse du 13/12)
 REPERES = {"0MCDEq9cL1Q": "Alien Quiz", "xMRS-0j3kYM": "Quiz Dino", "d5ANmsZ_AqE": "Quiz Blitz", "b7POCFbJPgs": "Quiz Plug"}
 RECHERCHES = ["find the odd one out emoji edition", "find the odd one out christmas edition", "find the odd emoji out"]
+FORMATS = {"Mot par émojis": "guess the word by emoji quiz", "Tu préfères": "would you rather quiz hardest choices",
+           "Vrai ou faux": "true or false quiz general knowledge", "Calcul": "math quiz challenge easy to impossible",
+           "Drapeaux": "guess the country by flag quiz"}
 MIN_LONGUE = 240  # secondes
 
 
@@ -82,6 +85,16 @@ def main() -> int:
     for v in sorted(vids, key=lambda v: -int(v.get("statistics", {}).get("viewCount", 0))):
         s = v["snippet"]
         print(ligne(v, now, f"[{s['channelTitle'][:24]}, {abo.get(s['channelId'])} ab.] "))
+    # 27/12 : les autres types de quiz, pour ne plus faire que des intrus (une recherche par type, 10 meilleures longues)
+    for nom, q in FORMATS.items():
+        r = yt.search().list(part="id", q=q, type="video", order="viewCount", publishedAfter=depuis, maxResults=50,
+                             relevanceLanguage="en").execute()
+        vids = [v for v in details(yt, [i["id"]["videoId"] for i in r["items"]])
+                if MIN_LONGUE <= secondes(v["contentDetails"]["duration"]) <= 3600]
+        vids.sort(key=lambda v: -int(v.get("statistics", {}).get("viewCount", 0)))
+        print(f"\n## {nom} : {len(vids)} longues trouvées")
+        for v in vids[:10]:
+            print(ligne(v, now, f"[{v['snippet']['channelTitle'][:24]}] "))
     return 0
 
 
