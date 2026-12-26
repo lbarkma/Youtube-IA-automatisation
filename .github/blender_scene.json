@@ -1,1 +1,1 @@
-{"name": "short_resolutions", "dossier": "scripts/blender/exemples/resolutions_1", "prep": ["python 2_persos.py"], "rendus": {"A": [[214, 298]], "F": [[1, 213], [379, 599], [644, 694], [719, 796]], "S": [[299, 378], [600, 643], [695, 718]]}, "chunks": 20, "montage": "montage.json"}
+{"name": "short_amoureux", "dossier": "scripts/blender/exemples/amoureux_1", "prep": ["python 2_persos.py"], "rendus": {"A": [[1, 24], [35, 160], [224, 599], [663, 734]], "B": [[600, 629]], "C": [[25, 34], [161, 223]], "N": [[630, 662]]}, "chunks": 9, "montage": "montage.json"}
