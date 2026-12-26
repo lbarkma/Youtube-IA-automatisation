@@ -158,3 +158,6 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
   d'étiquettes qui raconte l'idée (« HUMAIN » / « 412 ROBOTS »), témoins choqués derrière. Aucun crédit d'image.
 - `coule: [[-200, fin]]` sur un perso peint : tout le visage déteint (peau blanche, peinture qui pend du front).
 - Pour isoler des persos : RETIRER les autres objets (les cacher ne suffit pas, les voyants ont une visibilité animée).
+- **27/12, Bryan : la miniature d'une longue n'est JAMAIS une image du moteur.** Elle est illustrée avec Runware
+  (`scripts/miniature_runware.py`, une seule image), avec deux vraies miniatures de TOI en référence de style. L'image Blender
+  ci-dessus sert seulement de référence pour que la miniature montre les vrais personnages de la vidéo.
