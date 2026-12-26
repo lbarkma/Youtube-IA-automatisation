@@ -1,0 +1,124 @@
+{
+ "format": "short",
+ "title": "Et si tu voyais tes CHANCES qu'on te dise OUI ? 😳",
+ "concept_source": "formule NOTE (21/12) : chiffre au-dessus des têtes qui change en direct ; idée « les CHANCES que chacun te dise oui »",
+ "rendu": "blender_main",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "theo": "G",
+  "prof": "H"
+ },
+ "scenes": [
+  {
+   "set": "hallway_real",
+   "cast": {
+    "hero": "hall_a",
+    "lea": "hall_b",
+    "theo": "locker",
+    "prof": "door"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais tes CHANCES que chaque personne te dise OUI… juste au-dessus de sa tête ?",
+     "on": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "Léa, ta crush, si tu l'invites au bal de Noël : trois pour cent.",
+     "on": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "[laughs] Théo, ton meilleur pote : cent pour cent. Pour tout. Toujours.",
+     "on": "theo"
+    },
+    {
+     "who": "narr",
+     "text": "Le prof de maths… zéro. Évidemment.",
+     "on": "prof"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu tentes un truc : offrir un cadeau à Léa. Théo en tient un… et il jette un œil vers Léa. Tu lui demandes. Il hésite… puis il te le donne, sans poser de question.",
+     "on": "theo"
+    },
+    {
+     "who": "narr",
+     "text": "[excited] Tu l'offres à Léa. Vingt ! Cinquante ! QUATRE-VINGT-DIX pour cent !",
+     "on": "lea"
+    },
+    {
+     "who": "lea",
+     "text": "[shy] C'est pour moi ? T'es trop mignon…",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Tu l'invites au bal. Cent pour cent !",
+     "on": "lea"
+    },
+    {
+     "who": "lea",
+     "text": "[excited] Oui ! Vendredi, dix-neuf heures !",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Léa file en classe, toute contente. Mais ce cadeau… Théo l'avait acheté pour elle. Il allait l'inviter ce soir. Et il a tout vu.",
+     "on": "theo"
+    },
+    {
+     "who": "theo",
+     "text": "[sad] Je te l'ai donné parce que t'es mon pote. Et toi, tu l'offres à Léa ?",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Tu lui demandes pardon. Au-dessus de sa tête, ses chances qu'il te pardonne : cent pour cent… cinquante… zéro.",
+     "on": "theo"
+    },
+    {
+     "who": "narr",
+     "text": "Tu choisis quoi ? A : tu vas au bal avec Léa. B : tu dis à Léa que le cadeau vient de Théo. Dis-le en commentaire !",
+     "on": "hero"
+    }
+   ]
+  }
+ ]
+}

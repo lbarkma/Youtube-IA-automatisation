@@ -1,0 +1,143 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu devenais INVISIBLE pendant 7 jours ? 👻",
+ "concept_source": "pouvoir rêvé (invisible) + concept « découvrir qui tient à toi en sept jours » (idée seulement, texte original) ; pas de chiffre au-dessus des têtes, pour varier",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "prof": "H",
+  "theo": "G"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "prof": "stove",
+    "theo": "chair",
+    "mamie": "door_k",
+    "lea": "table"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu devenais INVISIBLE pendant sept jours ?",
+     "show": "1re image : ton sweat vert marche tout seul au milieu de l'amphi, sans tête ni mains ; tout le monde hurle"
+    },
+    {
+     "who": "prof",
+     "text": "[scared] La copie… elle marche toute seule !",
+     "show": "une feuille flotte jusqu'au bureau du prof"
+    },
+    {
+     "who": "narr",
+     "text": "Jour un : zéro devoir, zéro punition.",
+     "show": "le stylo rouge du prof s'envole et se met un 20/20"
+    },
+    {
+     "who": "narr",
+     "text": "Jour deux : Théo, ton coloc, mange ton dîner.",
+     "show": "Théo, la bouche pleine"
+    },
+    {
+     "who": "theo",
+     "text": "[playfully] Il est pas là, il dira rien.",
+     "show": "l'assiette recule toute seule, il mord dans le vide"
+    },
+    {
+     "who": "narr",
+     "text": "Jour quatre : personne ne te cherche. Enfin… presque.",
+     "show": "ton téléphone : 0 message ; une lumière s'allume à une fenêtre, sans montrer qui (relance du milieu)"
+    },
+    {
+     "who": "narr",
+     "text": "Jour cinq : Léa, ta crush, parle toute seule.",
+     "show": "Léa sur le banc, à côté du sweat vide qu'elle ne voit pas"
+    },
+    {
+     "who": "lea",
+     "text": "[softly] Samedi, je lui dis que je l'aime. S'il revient.",
+     "show": "elle répète devant son écran noir"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Je suis là ! Juste là !",
+     "show": "il fait de grands gestes, transparent, elle regarde à travers lui"
+    },
+    {
+     "who": "narr",
+     "text": "Et chaque soir, Mamie met ton assiette.",
+     "show": "sept assiettes l'une après l'autre, la même table, la bougie qui baisse"
+    },
+    {
+     "who": "mamie",
+     "text": "[sad] Il va rentrer. Il rentre toujours.",
+     "show": "elle remet l'assiette pleine au frigo, à côté des six autres"
+    },
+    {
+     "who": "narr",
+     "text": "Samedi soir, tu redeviens visible. Tu vas chez qui ?",
+     "show": "tes mains réapparaissent ; deux lumières dans la nuit, le banc et la fenêtre"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu rejoins Léa. B : tu rentres chez Mamie.",
+     "show": "Léa seule sur le banc / Mamie devant deux assiettes"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, qui remarquerait ton absence en premier ?",
+     "show": "le sweat vert s'efface de nouveau, même cadre que la 1re image, la vidéo reboucle"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}

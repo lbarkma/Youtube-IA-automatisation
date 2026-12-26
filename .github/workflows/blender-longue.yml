@@ -1,0 +1,223 @@
+name: Blender — longue rendue automatiquement (moteur → Blender)
+
+# 18/12 Bryan : « fais en sorte que ce genre de rendu soit automatique dans le moteur ».
+# 1) export : le moteur 3D (toutes ses règles de mise en scène) rejoue le SPEC et écrit caméra / persos / décor / calque 2D
+#    image par image (etsi/anim3d/export_blender.js) ;
+# 2) rendu : Blender (Cycles) refait chaque image en style TOI (scripts/blender/rejouer.py), en morceaux, 8 machines à la fois ;
+# 3) montage : images + calque 2D du moteur + son de la longue → release rendus-3d.
+# Lancé en poussant .github/blender_longue.json :
+#   {"name", "spec_asset", "audio_asset", "t0", "t1", "res", "samples", "chunks", "fps"}
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Réglages JSON (remplace .github/blender_longue.json) ; lancé ainsi par rendu-3d-parallele.yml quand moteur = blender"
+        required: false
+        default: ""
+  push:
+    paths: [".github/blender_longue.json"]
+
+permissions:
+  contents: write
+
+# une longue Blender à la fois : jamais plus de 8 machines (règle de Bryan)
+concurrency:
+  group: blender-longue
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
+      - id: p
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -c "import json; c = json.load(open('.github/blender_longue.json')); print(c['spec_asset'])" > /tmp/spec_name
+          gh release download rendus-3d -p "$(cat /tmp/spec_name)" -O /tmp/spec.json
+          # l'export du moteur prend ~3 s par image sur GitHub : découpé aux changements de plan, ~400 images par machine
+          read T0 T1 FPS N < <(python3 -c "import json; c = json.load(open('.github/blender_longue.json')); t0 = c.get('t0', 0); t1 = min(c.get('t1', 1e9), json.load(open('/tmp/spec.json'))['duration']); print(t0, t1, c.get('fps', 30), max(1, min(20, c.get('export_parts', round((t1 - t0) * c.get('fps', 30) / 400) or 1))))")
+          echo "parts=$(python3 scripts/blender/fusion_export.py parts /tmp/spec.json $T0 $T1 $FPS $N)" >> "$GITHUB_OUTPUT"
+
+  export:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      max-parallel: 8
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Moteur 3D (three, polices, Chrome)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-liberation fonts-noto-color-emoji >/dev/null
+          npm install --no-save --no-package-lock playwright@1.49.1 three@0.170.0 @fontsource/caveat@5 @fontsource/noto-sans-jp@5
+      - name: SPEC et assets Poly Haven
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -c "import json; c = json.load(open('.github/blender_longue.json')); print(c['spec_asset'])" > /tmp/spec_name
+          gh release download rendus-3d -p "$(cat /tmp/spec_name)" -O /tmp/spec.json
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          tar xzf /tmp/polyhaven-assets.tar.gz -C etsi/anim3d && rm /tmp/polyhaven-assets.tar.gz
+      - name: Export du moteur ${{ matrix.part[0] }} → ${{ matrix.part[1] }} s
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          FPS=$(python3 -c "import json; print(json.load(open('.github/blender_longue.json')).get('fps', 30))")
+          node etsi/anim3d/export_blender.js /tmp/spec.json export ${{ matrix.part[0] }} ${{ matrix.part[1] }} $FPS 2>&1 | grep -v "^\s*at " | tail -n 40
+          test -f export/scene.json
+          echo "calque : $(ls export/calque | wc -l) images"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: export-${{ matrix.part[0] }}
+          path: export
+          retention-days: 3
+
+  fusion:
+    needs: export
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.c.outputs.chunks }}
+      name: ${{ steps.c.outputs.name }}
+      res: ${{ steps.c.outputs.res }}
+      samples: ${{ steps.c.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: export-*
+          path: parts
+      - name: Recollage des morceaux d'export (dans l'ordre du temps)
+        run: |
+          python3 scripts/blender/fusion_export.py fusion export $(ls -d parts/export-* | python3 -c "import sys; print(' '.join(sorted(sys.stdin.read().split(), key=lambda p: float(p.split('export-')[1]))))")
+          ls -la export export/sets export/props | head -40
+      # calque 2D (étiquettes) à part : seul le montage en a besoin, les machines de rendu ne le téléchargent pas
+      - uses: actions/upload-artifact@v4
+        with:
+          name: export
+          path: |
+            export
+            !export/calque
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calque
+          path: export/calque
+          if-no-files-found: ignore
+          retention-days: 3
+      - id: c
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open('.github/blender_longue.json'))
+          nf = len(json.load(open('export/scene.json'))['frames'])
+          # ~8 s par image sur GitHub : ~400 images par machine (~1 h), sauf nombre de morceaux imposé
+          n = int(c.get('chunks') or max(1, round(nf / 400))); step = -(-nf // n)
+          print('chunks=' + json.dumps([f"{x}-{min(nf, x + step - 1)}" for x in range(1, nf + 1, step)]))
+          print('name=' + c.get('name', 'blender_longue'))
+          print('res=' + c.get('res', '1280x720'))
+          print('samples=' + str(c.get('samples', 4)))
+          PY
+
+  rendu:
+    needs: fusion
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        frames: ${{ fromJson(needs.fusion.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender (bpy 5.3) + libs
+        run: |
+          sudo apt-get install -y -q fonts-dejavu-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 >/dev/null 2>&1 || true
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Assets Poly Haven
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download polyhaven-assets -p polyhaven-assets.tar.gz -D /tmp
+          mkdir -p /tmp/ph && tar xzf /tmp/polyhaven-assets.tar.gz -C /tmp && rm /tmp/polyhaven-assets.tar.gz
+      - uses: actions/download-artifact@v4
+        with:
+          name: export
+          path: export
+      - name: Rendu Cycles ${{ matrix.frames }}
+        run: |
+          python scripts/blender/rejouer.py --scene export --ph /tmp/ph --out out --frames ${{ matrix.frames }} \
+            --res ${{ needs.fusion.outputs.res }} --samples ${{ needs.fusion.outputs.samples }} 2>&1 | grep -E "\[rejouer\]|Error|Traceback|line [0-9]+" || true
+          ls out/frames | wc -l
+          test "$(ls out/frames | wc -l)" -gt 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.frames }}
+          path: out/frames
+          retention-days: 3
+
+  montage:
+    needs: [fusion, rendu]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Réglages
+        env:
+          CFG: ${{ inputs.config }}
+        run: if [ -n "$CFG" ]; then printf '%s' "$CFG" > .github/blender_longue.json; fi; cat .github/blender_longue.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: export
+          path: export
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: calque
+          path: export/calque
+      - name: Montage (calque 2D du moteur, son) et publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+          pip install -q pillow
+          NF=$(python3 -c "import json; print(len(json.load(open('export/scene.json'))['frames']))")
+          echo "images : $(ls frames | wc -l) / $NF"; test "$(ls frames | wc -l)" -eq "$NF"
+          read AUDIO T0 FPS < <(python3 -c "import json; c = json.load(open('.github/blender_longue.json')); print(c.get('audio_asset', '-'), c.get('t0', 0), c.get('fps', 30))")
+          [ "$AUDIO" != "-" ] && gh release download rendus-3d -p "$AUDIO" -O /tmp/son.bin || true
+          NAME=${{ needs.fusion.outputs.name }}
+          python scripts/blender/montage_longue.py frames export /tmp/son.bin $T0 $FPS "$NAME.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
+          gh release upload rendus-3d "$NAME.mp4" --clobber

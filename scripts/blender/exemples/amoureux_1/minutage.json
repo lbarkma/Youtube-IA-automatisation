@@ -1,0 +1,600 @@
+{
+ "duration": 33.922,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais de QUI chacun est AMOUREUX ?",
+   "start": 0.0,
+   "end": 2.588,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.168
+    },
+    {
+     "word": "si",
+     "start": 0.168,
+     "end": 0.337
+    },
+    {
+     "word": "tu",
+     "start": 0.337,
+     "end": 0.505
+    },
+    {
+     "word": "voyais",
+     "start": 0.505,
+     "end": 0.953
+    },
+    {
+     "word": "de",
+     "start": 0.953,
+     "end": 1.102
+    },
+    {
+     "word": "QUI",
+     "start": 1.102,
+     "end": 1.326
+    },
+    {
+     "word": "chacun",
+     "start": 1.326,
+     "end": 1.749
+    },
+    {
+     "word": "est",
+     "start": 1.749,
+     "end": 1.961
+    },
+    {
+     "word": "AMOUREUX ?",
+     "start": 1.961,
+     "end": 2.525
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton prof : la dame de la cantine.",
+   "start": 2.678,
+   "end": 4.619,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 2.678,
+     "end": 2.913
+    },
+    {
+     "word": "prof :",
+     "start": 2.913,
+     "end": 3.226
+    },
+    {
+     "word": "la",
+     "start": 3.304,
+     "end": 3.461
+    },
+    {
+     "word": "dame",
+     "start": 3.461,
+     "end": 3.774
+    },
+    {
+     "word": "de",
+     "start": 3.774,
+     "end": 3.931
+    },
+    {
+     "word": "la",
+     "start": 3.931,
+     "end": 4.068
+    },
+    {
+     "word": "cantine.",
+     "start": 4.068,
+     "end": 4.619
+    }
+   ]
+  },
+  {
+   "who": "prof",
+   "text": "Effacez ça ! Ses frites sont exceptionnelles, c'est tout.",
+   "start": 4.709,
+   "end": 8.062,
+   "words": [
+    {
+     "word": "Effacez",
+     "start": 4.709,
+     "end": 5.221
+    },
+    {
+     "word": "ça !",
+     "start": 5.221,
+     "end": 5.368
+    },
+    {
+     "word": "Ses",
+     "start": 5.441,
+     "end": 5.652
+    },
+    {
+     "word": "frites",
+     "start": 5.652,
+     "end": 6.074
+    },
+    {
+     "word": "sont",
+     "start": 6.074,
+     "end": 6.355
+    },
+    {
+     "word": "exceptionnelles,",
+     "start": 6.355,
+     "end": 7.406
+    },
+    {
+     "word": "c'est",
+     "start": 7.406,
+     "end": 7.734
+    },
+    {
+     "word": "tout.",
+     "start": 7.734,
+     "end": 8.062
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta petite sœur : Kevin.",
+   "start": 8.152,
+   "end": 9.505,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 8.152,
+     "end": 8.296
+    },
+    {
+     "word": "petite",
+     "start": 8.296,
+     "end": 8.726
+    },
+    {
+     "word": "sœur :",
+     "start": 8.726,
+     "end": 9.013
+    },
+    {
+     "word": "Kevin.",
+     "start": 9.084,
+     "end": 9.505
+    }
+   ]
+  },
+  {
+   "who": "soeur",
+   "text": "C'est un dinosaure.",
+   "start": 9.595,
+   "end": 10.713,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 9.595,
+     "end": 9.924
+    },
+    {
+     "word": "un",
+     "start": 9.924,
+     "end": 10.055
+    },
+    {
+     "word": "dinosaure.",
+     "start": 10.055,
+     "end": 10.713
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Théo, ton meilleur ami : Théo.",
+   "start": 10.803,
+   "end": 12.568,
+   "words": [
+    {
+     "word": "Théo,",
+     "start": 10.803,
+     "end": 11.145
+    },
+    {
+     "word": "ton",
+     "start": 11.145,
+     "end": 11.351
+    },
+    {
+     "word": "meilleur",
+     "start": 11.351,
+     "end": 11.898
+    },
+    {
+     "word": "ami :",
+     "start": 11.898,
+     "end": 12.121
+    },
+    {
+     "word": "Théo.",
+     "start": 12.196,
+     "end": 12.568
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Quelqu'un doit bien s'en occuper.",
+   "start": 12.658,
+   "end": 14.599,
+   "words": [
+    {
+     "word": "Quelqu'un",
+     "start": 12.658,
+     "end": 13.268
+    },
+    {
+     "word": "doit",
+     "start": 13.268,
+     "end": 13.539
+    },
+    {
+     "word": "bien",
+     "start": 13.539,
+     "end": 13.81
+    },
+    {
+     "word": "s'en",
+     "start": 13.81,
+     "end": 14.073
+    },
+    {
+     "word": "occuper.",
+     "start": 14.073,
+     "end": 14.599
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Une seule personne cache le sien.",
+   "start": 14.689,
+   "end": 16.63,
+   "words": [
+    {
+     "word": "Une",
+     "start": 14.689,
+     "end": 14.894
+    },
+    {
+     "word": "seule",
+     "start": 14.894,
+     "end": 15.235
+    },
+    {
+     "word": "personne",
+     "start": 15.235,
+     "end": 15.781
+    },
+    {
+     "word": "cache",
+     "start": 15.781,
+     "end": 16.135
+    },
+    {
+     "word": "le",
+     "start": 16.135,
+     "end": 16.276
+    },
+    {
+     "word": "sien.",
+     "start": 16.276,
+     "end": 16.63
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et Léa, ta crush…",
+   "start": 17.12,
+   "end": 18.12,
+   "words": [
+    {
+     "word": "Et",
+     "start": 17.12,
+     "end": 17.276
+    },
+    {
+     "word": "Léa,",
+     "start": 17.276,
+     "end": 17.589
+    },
+    {
+     "word": "ta",
+     "start": 17.589,
+     "end": 17.745
+    },
+    {
+     "word": "crush…",
+     "start": 17.745,
+     "end": 18.12
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "C'est mon prénom !",
+   "start": 18.71,
+   "end": 19.769,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 18.71,
+     "end": 19.066
+    },
+    {
+     "word": "mon",
+     "start": 19.066,
+     "end": 19.279
+    },
+    {
+     "word": "prénom !",
+     "start": 19.279,
+     "end": 19.706
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais derrière toi, Sofia, ta meilleure amie, cache sa tête.",
+   "start": 19.859,
+   "end": 23.329,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 19.859,
+     "end": 20.138
+    },
+    {
+     "word": "derrière",
+     "start": 20.138,
+     "end": 20.695
+    },
+    {
+     "word": "toi,",
+     "start": 20.695,
+     "end": 20.974
+    },
+    {
+     "word": "Sofia,",
+     "start": 20.974,
+     "end": 21.39
+    },
+    {
+     "word": "ta",
+     "start": 21.39,
+     "end": 21.528
+    },
+    {
+     "word": "meilleure",
+     "start": 21.528,
+     "end": 22.152
+    },
+    {
+     "word": "amie,",
+     "start": 22.152,
+     "end": 22.513
+    },
+    {
+     "word": "cache",
+     "start": 22.513,
+     "end": 22.875
+    },
+    {
+     "word": "sa",
+     "start": 22.875,
+     "end": 23.019
+    },
+    {
+     "word": "tête.",
+     "start": 23.019,
+     "end": 23.329
+    }
+   ]
+  },
+  {
+   "who": "sofia",
+   "text": "Ne regarde pas. S'il te plaît.",
+   "start": 23.719,
+   "end": 25.484,
+   "words": [
+    {
+     "word": "Ne",
+     "start": 23.719,
+     "end": 23.86
+    },
+    {
+     "word": "regarde",
+     "start": 23.86,
+     "end": 24.351
+    },
+    {
+     "word": "pas.",
+     "start": 24.351,
+     "end": 24.632
+    },
+    {
+     "word": "S'il",
+     "start": 24.632,
+     "end": 24.916
+    },
+    {
+     "word": "te",
+     "start": 24.916,
+     "end": 25.058
+    },
+    {
+     "word": "plaît.",
+     "start": 25.058,
+     "end": 25.484
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Tu danses avec moi, ce soir ?",
+   "start": 26.074,
+   "end": 27.78,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 26.074,
+     "end": 26.221
+    },
+    {
+     "word": "danses",
+     "start": 26.221,
+     "end": 26.664
+    },
+    {
+     "word": "avec",
+     "start": 26.664,
+     "end": 26.959
+    },
+    {
+     "word": "moi,",
+     "start": 26.959,
+     "end": 27.262
+    },
+    {
+     "word": "ce",
+     "start": 27.262,
+     "end": 27.413
+    },
+    {
+     "word": "soir ?",
+     "start": 27.413,
+     "end": 27.717
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu danses avec Léa. B : tu rattrapes Sofia.",
+   "start": 27.87,
+   "end": 30.635,
+   "words": [
+    {
+     "word": "A :",
+     "start": 27.87,
+     "end": 27.964
+    },
+    {
+     "word": "tu",
+     "start": 28.058,
+     "end": 28.247
+    },
+    {
+     "word": "danses",
+     "start": 28.247,
+     "end": 28.678
+    },
+    {
+     "word": "avec",
+     "start": 28.678,
+     "end": 28.965
+    },
+    {
+     "word": "Léa.",
+     "start": 28.965,
+     "end": 29.252
+    },
+    {
+     "word": "B :",
+     "start": 29.252,
+     "end": 29.347
+    },
+    {
+     "word": "tu",
+     "start": 29.441,
+     "end": 29.629
+    },
+    {
+     "word": "rattrapes",
+     "start": 29.629,
+     "end": 30.232
+    },
+    {
+     "word": "Sofia.",
+     "start": 30.232,
+     "end": 30.635
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et au-dessus de ta tête… il y a quel prénom ?",
+   "start": 30.725,
+   "end": 33.372,
+   "words": [
+    {
+     "word": "Et",
+     "start": 30.725,
+     "end": 30.87
+    },
+    {
+     "word": "au-dessus",
+     "start": 30.87,
+     "end": 31.525
+    },
+    {
+     "word": "de",
+     "start": 31.525,
+     "end": 31.67
+    },
+    {
+     "word": "ta",
+     "start": 31.67,
+     "end": 31.824
+    },
+    {
+     "word": "tête…",
+     "start": 31.824,
+     "end": 32.209
+    },
+    {
+     "word": "il",
+     "start": 32.209,
+     "end": 32.363
+    },
+    {
+     "word": "y",
+     "start": 32.363,
+     "end": 32.447
+    },
+    {
+     "word": "a",
+     "start": 32.447,
+     "end": 32.531
+    },
+    {
+     "word": "quel",
+     "start": 32.531,
+     "end": 32.867
+    },
+    {
+     "word": "prénom ?",
+     "start": 32.867,
+     "end": 33.3
+    }
+   ]
+  }
+ ]
+}

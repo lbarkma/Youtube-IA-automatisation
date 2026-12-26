@@ -1,0 +1,163 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tout le monde voyait ton TEMPS D'ÉCRAN ? 📱",
+ "concept_source": "concept « tout le monde voit ton temps d'écran » (idée seulement, texte original) + formule NOTE : des heures au-dessus de chaque tête",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "soeur": {
+    "top": "cardigan",
+    "color": "#ffc21e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "soeur": "F",
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "prof": "H",
+  "theo": "G"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "prof": "stove",
+    "theo": "chair",
+    "mamie": "door_k",
+    "lea": "table",
+    "soeur": "stove"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tout le monde voyait ton TEMPS D'ÉCRAN ?",
+     "show": "1re image : 11 h en énorme au-dessus du héros, toute la classe se retourne vers lui"
+    },
+    {
+     "who": "prof",
+     "text": "[shocked] Onze heures… par jour ?!",
+     "show": "il montre le chiffre du doigt"
+    },
+    {
+     "who": "narr",
+     "text": "Ton prof, lui : douze heures.",
+     "show": "12 h apparaît au-dessus du prof, la classe se tourne vers lui"
+    },
+    {
+     "who": "prof",
+     "text": "[nervous] Je… corrige des copies !",
+     "show": "son téléphone montre un jeu de bonbons"
+    },
+    {
+     "who": "narr",
+     "text": "Théo, ton coloc : neuf heures.",
+     "show": "9 h"
+    },
+    {
+     "who": "theo",
+     "text": "[proudly] Dont huit sur des vidéos de hamsters.",
+     "show": "il montre son téléphone"
+    },
+    {
+     "who": "narr",
+     "text": "Mamie : dix-neuf heures.",
+     "show": "19 h"
+    },
+    {
+     "who": "mamie",
+     "text": "[whispers] Chut ! Je suis en finale.",
+     "show": "casque de joueur sur les oreilles, manette en main"
+    },
+    {
+     "who": "narr",
+     "text": "Une seule personne est à zéro. Et c'est ta faute.",
+     "show": "un 0 h vert, de dos, sans montrer qui (relance du milieu)"
+    },
+    {
+     "who": "narr",
+     "text": "Et Léa, ta crush : six heures… sur ton profil.",
+     "show": "6 h, son écran montre la photo du héros"
+    },
+    {
+     "who": "lea",
+     "text": "[embarrassed] C'était pour… un exposé.",
+     "show": "elle cache son téléphone"
+    },
+    {
+     "who": "narr",
+     "text": "Le zéro, c'est ta petite sœur.",
+     "show": "0 h, elle est assise par terre avec un jeu de société"
+    },
+    {
+     "who": "soeur",
+     "text": "[sad] J'attends que tu lâches le tien. Depuis lundi.",
+     "show": "deux pions posés, un seul joueur ; le 11 h du héros passe à 12 h en direct"
+    },
+    {
+     "who": "lea",
+     "text": "[playfully] Tu viens au ciné avec moi, ce soir ?",
+     "show": "deux places de cinéma"
+    },
+    {
+     "who": "narr",
+     "text": "A : le ciné avec Léa. B : une partie avec ta petite sœur.",
+     "show": "sur B, le chiffre du héros retombe vers 0"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, ton temps d'écran… c'est combien ?",
+     "show": "? h en énorme au-dessus du héros, même cadre que la 1re image, la vidéo reboucle"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}

@@ -533,14 +533,14 @@ export function draw2d(ch, camera, tint) {
     drawTOI(g, ch.o, ch.x, PL, { headProp: ch.spec && ch.spec.head_prop, armOff: ch.armOff, flush: ch.flushNow, reach, bodyTurn, bend, t: ch.t, seed: ch.seed, facing: back ? -facing : facing, turn, back, white, held, hairOnWhite: !['hero', 'toi', 'you'].includes(ch.role), blink: P.sleep ? 1 : blink(ch.t, ch.seed),
       armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
       onHead: (x, y, r) => { ch.head2d = { x: ((mir ? 600 - x : x) - 300) * SU, y: (975 - y) * SU, r: r * SU }; },
-      onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
+      onArms: (arms) => arms.forEach((a, i) => { const [hx0, hy] = a.pts[2], hx = mir ? 600 - hx0 : hx0, hd = ch.arms[i] && ch.arms[i].hand; if (hd) { hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); const [sx0, sy] = a.pts[0]; hd.userData.sh = [((mir ? 600 - sx0 : sx0) - 300) * SU, (975 - sy) * SU]; hd.userData.mir = mir; } }) });   // 18/12 épaule + miroir : lus par export_blender.js
     if (ch.clipY != null) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, Math.max(0, ch.clipY * K), ch.cv.width, ch.cv.height); }
     ch.tex.needsUpdate = true; if (tint) ch.mat.color.copy(tint); return;
   }
   bodyFront(new Pen(g), ch.o, { phase: P.phase || 0, expr: P.expr, mode: P.mode, look: P.look * (facing || 1), blink: P.sleep ? 1 : blink(ch.t, ch.seed), tilt: P.tilt, headTilt: P.headTilt,
     wave: P.wave, facing, seed: ch.seed, light: -2.2, ...drawExtras(ch.o, ch.x, P, ch.t),
     armPose: P.arms ? (side) => P.arms[side < 0 ? 0 : 1] : undefined,
-    onArms: (arms) => arms.forEach((a, i) => { const [hx, hy] = a.pts[2], hd = ch.arms[i] && ch.arms[i].hand; if (hd) hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); }) });
+    onArms: (arms) => arms.forEach((a, i) => { const [hx, hy] = a.pts[2], hd = ch.arms[i] && ch.arms[i].hand; if (hd) { hd.position.set((hx - 300) * SU, (975 - hy) * SU, 0.06); const [sx0, sy] = a.pts[0]; hd.userData.sh = [(sx0 - 300) * SU, (975 - sy) * SU]; hd.userData.mir = false; } }) });   // 18/12 épaule + miroir : lus par export_blender.js
   ch.tex.needsUpdate = true;
   if (tint) ch.mat.color.copy(tint);
 }

@@ -122,6 +122,21 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Un perso qui court : une ligne droite par plan et la caméra qui le suit (`suit()` dans `exemples/resolutions_1/3_scene.py`), les coupes cachent les virages.
 - Script sans voix (crédits à attendre) : `voix_main.assembler_script(script, sortie, ICI)` donne un minutage estimé, assez juste pour poser tous les plans.
 - Premier changement de plan avant 1 s.
+
+## Ajouts du 24/12 (Short « Papa attend ton appel »)
+
+- `decor_cuisine.py` : cuisine du soir de Papa, `cuisine(sc, ph, tmp, saisons=[(image, 'hiver'|'ete'|'automne')], carte='MON GRAND')` puis `lumiere(sc)`. Table mise pour deux, carte sur la 2e assiette, chaise vide, photo et dessins du fils ; la fenêtre change de saison à l'image voulue (une ellipse sans texte).
+- Gare de nuit : voir `exemples/appel_1/3_scene.py` (verrière bleu nuit, lumières baissées, lampes `quai`, tableau « DERNIER TRAIN » qui n'apparaît qu'au bon moment).
+- `voix_main.assembler(..., attente={ligne: s}, garde=(lignes))` : silence de plus après une réplique, et lignes dont on garde les pauses (scènes émues). Les sous-titres sont reconstruits depuis le texte : plus de fin de phrase perdue.
+- `inserts_toi.js`, téléphone : `"etat": "Ça sonne…"` remplace la durée d'appel. Écrans fixes (contacts, appel) : `exemples/appel_1/ecrans.py`, rangés dans `ecran_*/0001.png` ; outils communs (police, pastille avec la tête d’un perso) dans `ecrans_tel.py`.
+- `son_toi.py` : `tonalite` (« ça sonne »), `sonnerie`, `vibreur` ; durée en 4e valeur.
+- `cartes_toi.js` : objet tenu `pigeon` (avec la casquette de Théo).
+- PIÈGE voix : un personnage absent de « voices » dans le script reçoit la voix de Noé (jeune garçon). Toujours donner une voix à chaque perso ; `prof` et `pere` = H, `mamie` = EMuO6fFLrXKOryHzij6K.
+- `chien_toi.js` : un CHIEN animé (même encre que les persos). Dans 2_persos.py : `{'nom': 'biscuit', 'type': 'chien', 'pose': [[0, 'assis']], 'expr': [[0, 'content']], 'queue': [[0, 2]], 'tient_t': [[0, 'laisse']]}`. Poses : assis, patte, saute, debout (avec `marche`), couche ; expressions : content, triste, surpris, malin, dort ; dans la gueule : laisse, cle, papier. Il se pose, regarde (VISE) et reçoit un chiffre comme un perso.
+- `decor_chien.py` : `entree(sc, nom='BISCUIT')` (porte rouge, manteaux, panier au nom du chien), `parc(sc)` (allée, bancs, étang, ville au loin, fin d'après-midi), `veto(sc)` (table d'examen, affiches, horloge à 17 h 55), puis `lumiere(sc, 'entree'|'parc'|'veto')`.
+- Gestes `cache_tete` (deux mains sur le crâne) et `efface` (frotte au-dessus de sa tête) ; objets tenus `cle`, `dino`, `frites`, `effaceur`. Étiquette au-dessus des têtes avec un autre mot en haut : `Chiffres(bandeau='AIME')`.
+- Exemples prêts sans voix (24/12) : `chien_1` (41 plans), `amoureux_1` (38 plans). Il reste : voix, `1_assembler.py` avec la voix, relire les plans, hauteurs, `4_montage.py`, rendu.
+- Piège : un panneau à LIRE (heure, « DERNIÈRE DANSE ») ne doit jamais être derrière une tête qui porte un chiffre : le poser plus haut ou le décaler sur le côté.
 - Foule de cartes transparentes : `transparent_max_bounces` à 48, sinon des trous noirs là où beaucoup de cartes se recouvrent.
 - Lampe de couleur près d'un perso (portique rouge) : rester faible, sinon le visage et ses traits disparaissent.
 - Une coiffe portée par un personnage important (le melon de l'inspecteur) ne se donne jamais à un figurant.
