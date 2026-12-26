@@ -1,1 +1,1 @@
-{"name": "short_trahison", "dossier": "scripts/blender/exemples/trahison_1", "prep": ["python 2_persos.py"], "rendus": {"A": [[1, 196], [284, 574]], "C": [[197, 283]], "F": [[575, 870]]}, "chunks": 20, "montage": "montage.json"}
+{"name": "short_resolutions", "dossier": "scripts/blender/exemples/resolutions_1", "prep": ["python 2_persos.py"], "rendus": {"A": [[214, 298]], "F": [[1, 213], [379, 599], [644, 694], [719, 796]], "S": [[299, 378], [600, 643], [695, 718]]}, "chunks": 20, "montage": "montage.json"}
