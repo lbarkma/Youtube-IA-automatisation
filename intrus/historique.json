@@ -1010,6 +1010,36 @@
    "hook": "move",
    "desc_id": 2,
    "sig": "hfB8gMJ9gq6EhcOEgruDgreCg72EhrmHhMaEhbSFfrt8gt57iO+AhdSAhLh+gaNofqZqf5xphKBpgpppgqNnhbl/hdCBiPB/i++CjPSDf914X5xXZ6pec7xoZaRdaateYKBXftp3j/WGi++Cje+FrvWps+6tquqlr/CttO2vruqosfGus+yvrvCpkfCKju+GkfGK2+zVqKSHw8+q5efdpKGDu86g5+fgqqWJwdSqmvOUkO+IlfiRwamewENv0pSiw5OZvT1p0ZiiyqGmwERv0aiqm/eXk/CKlPCLy/PI1eLNzOnE1PXS2ODQzuPD1/rX2ebTzuvGmvGTlfCNmPKR1d7Jopp9t8ea5OLapZ2AwdKq5ubepJt9w9GroPWclu+OmfiVvJWRwUJw0pOhy6mrw0p12Kyzzq6vxU551Ketn/mcl/CQlvCPz/nO1+fSz+bG2/3c2+zW0+7N2/vc0ObIy+7EnvOXmPCRmfOT1tnHppF8v8qk5OLbo5B3x8yt4eTZm41vwL+gofadl/CQmPeTwauix1N+16qxzbayyVh/2a60x6WkxUt5zY6bnfiZl/COlO+L0f3S1u/Tz+/I2/zawt7YxOnR2ffVyOC+yfLEmvGTlfCNlPOO1drHpYZ1xcOm0+rXaZmOnsyy4uLWnYRsxLOfnPWXkvCKkfaNxbepzWCJ3Ke1qd+YgcdUpeSHzq2vyVOAzpehlvWRkO+Iju+FjvSQjPiWifSQifGNju+UjfGSiPGNi/SUjvaTkO+Jju+Gi++Ch++BhfCCh/CEiO+FZ8ZuheyDiPGFhvCEiO+Eje+Ei++CiO5/i+6CjO+Dje+Eju+Gi+qEju+Gju+Gje+EjO+Diu6BiO5/hO58hu59iO5/ie6Biu+Bi++Ciu+Ciu+Bie6BiO5/hu59hO58gO14gu56g+57he58hu59hu59hu59hu59he58hO57gu56gO15f+12f+13gO14ge15ge16gu56gu56gu16ge15gO14f+12f+12"
+  },
+  {
+   "ep": 57,
+   "date": "2026-12-26",
+   "slot": 11,
+   "seed": 2057007,
+   "video_id": "svU4pCRcsgM",
+   "title": "Find The Odd One Out! The Last One Is Evil #57",
+   "theme": "",
+   "objects": [
+    "french_fries",
+    "oncoming_automobile",
+    "baguette_bread",
+    "leafy_green",
+    "fox"
+   ],
+   "look": {
+    "plan": 4,
+    "sub": 3,
+    "end": 2,
+    "style": 1,
+    "prog": 1,
+    "tempo": 3,
+    "base": 0,
+    "patt": 2,
+    "hue": 0
+   },
+   "hook": "move",
+   "desc_id": 3,
+   "sig": "7495woR6rYN/wIZ+u4Z/t4R/vYaAuYmDw4d+s4aAu4J53Yl37Y540YZ4wod+voRwpnlkoXplp3tnnntmv4JxxIh/zYZ47o547I548o1224lujntXlXhWrn9fi3lUl3hUkH9b1Ydt8o957I547Y547qeX1qGc36ia4qaV1pyM4qiZ56qa16GU6qyd7Y957I558pN5uqfCfUPar6bb3auk0Yo726SW3bS00YpF3aqf7peD7I1385N6wrPFP3PfrMLg46Op2j1m56W44a+12kdv6a+87peA7I547Y127L+1yrCr6MO78Me+2amt7sS+8crB3ra38MjA7ZB67I1375V/15mX1IU22p2N3LGy0YI83qug3LGv0YM+3qmi7peC7I5475V93p6j2UBw6KW55La52Up367bE5bi72k5767LA7peA7I547Y537sG22K6r7MW+8crA3Lmz78nA7cS616+m68G37ZB77I5475V/3KSj0nw63aeb3LKy0no54Kyn0p6Y1YA03JiY7piD7I547pN85K2v2lKC7LbE576/2lSD7brI47K110R356G27pd/7I547Yx278O527qu7ci+7MO61q+e6cG27MS71Kqc6sG37pF77I1375V/26Sj0nQ536ej06Cc1nky35yf0qCY13k135mg7piD7I547pF66ra43FiJ8bfJ6be72kZ77KW96ru+2Up96qK47pd/7I137o14z66Dt8WMur2EuruDs72Gub6FuryDtb+GyLWG7Y147Y557Y144JV32Jt22Jp12Jp2lpRl0pp12Zt22Jp13pd27Y547I547I547o1474x47o147o1454x37o147o147o147o147I547I547I557I547I547I547I547Y547I547I547I547I547I547I557I547I547I547I547I547I547I547I547I547I547I547I547I137I557I957I547I137I137I137I137I547I957I557I13"
   }
  ]
 }
