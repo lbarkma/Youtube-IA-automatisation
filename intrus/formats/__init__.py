@@ -6,7 +6,7 @@ from __future__ import annotations
 import importlib
 
 PREMIERE = 15
-ROTATION = ["mots", "intrus", "intrus", "intrus", "intrus"]
+ROTATION = ["mots", "choix", "vraifaux", "calcul", "intrus"]
 INTRUS = "intrus"
 
 

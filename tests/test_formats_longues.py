@@ -6,14 +6,18 @@ import pytest
 from intrus import doublons, formats, longue_publier
 from intrus.formats.mots_banque import MOTS
 
-EMOJIS = Path(formats.__file__).parents[1] / "emojis"
+DOSSIERS = [Path(formats.__file__).parents[1] / d for d in ("emojis", "emojis_quiz")]
 NOUVEAUX = [formats.PREMIERE + i for i, n in enumerate(formats.ROTATION) if n != formats.INTRUS]
+
+
+def existe(e):
+    return any((d / f"{e}.png").exists() for d in DOSSIERS)
 
 
 def _fiche(seed, dossier):
     segs = longue_publier.construire(seed)
     png, sm = doublons.miniature(dossier / f"{seed}.png", seed)
-    titre, desc = longue_publier.metadata(seed, segs, {"videos": []})
+    titre, desc = longue_publier.metadata(seed, segs, {"videos": [{"seed": p["seed"], "title": p["titre"]} for p in doublons.charger()]})
     return doublons.fiche(seed, segs, titre, desc, png, 0, sm), segs
 
 
@@ -26,7 +30,7 @@ def test_format_publiable(seed, tmp_path):
     chaps = longue_publier.commun.chapitres(segs)
     assert chaps[0][0] == 0 and len(chaps) >= 3
     assert all(b[0] - a[0] >= 10 for a, b in zip(chaps, chaps[1:]))  # YouTube ignore les chapitres de moins de 10 s
-    assert all((EMOJIS / f"{e}.png").exists() for e in f["emojis"])
+    assert all(existe(e) for e in f["emojis"])
 
 
 @pytest.mark.parametrize("seed", NOUVEAUX)
@@ -51,7 +55,17 @@ def test_intrus_apres_intrus_bloque():
     assert any("même type de quiz (intrus)" in p for p in pb)
 
 
+def test_suite_des_sorties(monkeypatch, tmp_path):
+    """Les dix prochaines longues, l'une après l'autre, passent toutes le contrôle anti-doublon."""
+    fiches = [p for p in doublons.charger() if p["seed"] < formats.PREMIERE]
+    monkeypatch.setattr(doublons, "charger", lambda: fiches)
+    for seed in range(formats.PREMIERE, formats.PREMIERE + 10):
+        f, _ = _fiche(seed, tmp_path)
+        assert doublons.problemes(f, fiches) == [], f"graine {seed}"
+        fiches.append(f)
+
+
 def test_mots_bien_formes():
     for rep, parts, _ in MOTS:
-        assert all((EMOJIS / f"{e}.png").exists() for e, _ in parts), rep
+        assert all(existe(e) for e, _ in parts), rep
         assert 2 <= len(parts) <= 3
