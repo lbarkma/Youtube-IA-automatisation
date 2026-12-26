@@ -103,7 +103,8 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
 
 - « Et si tu + pouvoir/paradoxe ? » ou « Dans cette VILLE, + loi absurde... ». MAJUSCULES sur 1 à 3 mots-clés.
 - Mots qui surperforment : QI / infini, secrètement, famille. Pas de durée dans le titre.
-- Durée 14 à 16 minutes.
+- Durée **15 à 20 minutes** pour toutes les longues après « Dernier humain » (Bryan, 26/12). Compter 3 200 à 3 700 mots :
+  à notre débit réel avec les silences (~180 mots/min), 3 200 mots donnent 16 à 18 min.
 
 ## 10. Notre écart (scripts forêt, ascenseur, Monstre)
 
@@ -191,7 +192,7 @@ Elle corrige trois points de cette méthode.
 1. **Ouvrir sur le moment le plus fort** (teaser du danger ou de l'effet le plus extrême du pouvoir), puis seulement le contexte. Aucune intro calme.
 2. **Promesse + enjeu dès la 1re phrase** : ce que le pouvoir donne ET ce que « tu » risques de perdre.
 3. **Relancer toutes les 30-45 s** : une nouvelle question, un danger ou un gag qui monte (les plans changent déjà toutes les ~2 s).
-4. **8-10 min** tant que la rétention reste sous 30 % (pas 15 min).
+4. ~~8-10 min tant que la rétention reste sous 30 %~~ : remplacé le 26/12 par 15 à 20 min (§9).
 5. Concepts déjà prouvés en Short en priorité (« Et si tu entendais X penser » : PROF 31 k, CRUSH 24 k), en longue avec plusieurs personnages.
 
 ## 14. Leçons de la longue « talent » (stats du 17/12, 6 h après la sortie)
@@ -507,3 +508,12 @@ Au montage de la longue, garder deux fichiers dans la release `rendus-3d` : le m
 `{"nom", "lang": "es", "minutage_asset", "fond_asset", "voix", "personnages"}` : traduction + devis, sans crédit ElevenLabs.
 Relire la traduction, puis `"voix_go": true` : les voix ne partent que si les crédits couvrent aussi les Shorts d'Ifstorm et d'Absurville
 jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues > Espagnol > Audio.
+
+## 22. Passer un script de 10 à 16 minutes sans le délayer (26/12, « déteste » v1 → v2)
+
+On n'étire aucune scène : on ajoute des scènes qui ont chacune un gag complet ET qui servent plus tard. Exemple `data/longues/deteste_v2.json` :
+- un nouveau personnage avec sa propre petite histoire (Monsieur Gaston : baguettes, sifflet, tartine) qui sauve le final ;
+- une capacité cachée de l'objet, montrée dans une scène légère (les chiffres traversent les murs : cache-cache), indispensable au climax ;
+- des indices que le héros interprète mal (onze conducteurs l'insultent, tous à 0) : le spectateur comprend avant lui ;
+- une scène calme juste avant la révélation (la cuisine dans le noir) et une après le climax (Papi et les lunettes) ;
+- tout ce qui est ajouté revient dans le montage souvenir, le climax ou l'épilogue. Une scène qu'on peut retirer sans rien casser est à retirer.
