@@ -19,7 +19,7 @@ import nature_toi as NT
 from decor_boulangerie import _panneau
 from decor_hall_gare import _font, image
 from decor_maison_campagne import boite, cylindre, pot, tuyau, uni
-from decor_salon_noel import boule
+from decor_salon_noel import _dehors, boule
 
 TMP = '/tmp/decor_chien'; ENCRE = '#2b2470'; R90 = math.pi / 2
 
@@ -35,6 +35,13 @@ def _affiche(nom, fond, dessin, titre=None, w=520, h=680, encre=ENCRE):
     p = f'{TMP}/{nom}.png'; im.save(p); return p
 
 
+def _bonshommes(d, w, h):
+    for x, c, k in ((w * .34, '#2f9e4a', 1.0), (w * .66, '#ffc21e', .70)):
+        y = h * .92; e = dict(fill=ENCRE, width=9); b = y - 120 * k; d.line([x, b, x - 34 * k, y], **e); d.line([x, b, x + 34 * k, y], **e); d.rectangle([x - 38 * k, b - 110 * k, x + 38 * k, b], fill=c, outline=ENCRE, width=8)
+        d.ellipse([x - 58 * k, b - 220 * k, x + 58 * k, b - 104 * k], fill='#ffffff', outline=ENCRE, width=8); [d.ellipse([x + q * 22 * k - 6, b - 176 * k, x + q * 22 * k + 6, b - 162 * k], fill=ENCRE) for q in (-1, 1)]; d.arc([x - 28 * k, b - 168 * k, x + 28 * k, b - 124 * k], 20, 160, fill='#e8203a', width=8)
+    d.line([w * .40, h * .60, w * .62, h * .70], fill=ENCRE, width=9); d.ellipse([w * .06, h * .06, w * .20, h * .23], fill='#ffc62e', outline=ENCRE, width=6)
+
+
 def _tete_chien(d, x, y, k, poil='#e39a4a', ore='#a85f28'):
     e = dict(outline=ENCRE, width=max(3, int(k * .08)))
     for s in (-1, 1): d.ellipse([x + s * k * .95 - k * .34, y - k * .75, x + s * k * .95 + k * .34, y + k * .55], fill=ore, **e)
@@ -42,7 +49,8 @@ def _tete_chien(d, x, y, k, poil='#e39a4a', ore='#a85f28'):
     for s in (-1, 1): d.ellipse([x + s * k * .4 - k * .12, y - k * .42, x + s * k * .4 + k * .12, y - k * .08], fill='#3a2468')
 
 
-def entree(sc, nom='BISCUIT'):
+def entree(sc, nom='BISCUIT', ouverte=False):
+    """nom=None : la même entrée sans rien pour le chien. ouverte=True : la porte est ouverte sur la rue enneigée, le soir."""
     X, Y, H = 2.3, 2.7, 2.8; os.makedirs(TMP, exist_ok=True); cr = uni('#fbf3e6', .55); bo = MP.matiere('planches', '#b8743a', .45, (0, 90, 0)); mur = MP.matiere('crepi', '#8fcfb4', .8, varie=.10); lam = MP.matiere('planches', '#fff0d4', .42, (0, 90, 0)); fo = uni('#3a2f7a', .5)
     boite('sol', (-X, -4, -.1), (X, Y, 0), MP.matiere('planches', '#d09a5c', .7), 0); boite('mur_f', (-X, Y, 0), (X, Y + .2, H), mur, 0); [boite('mur_c', (s * X - .1, -4, 0), (s * X + .1, Y, H), mur, 0) for s in (-1, 1)]; boite('plaf', (-X, -4, H), (X, Y, H + .1), uni('#ffeacc', .9), 0)
     boite('lambris', (-X, Y - .03, 0), (X, Y, .92), lam, .004); boite('cimaise', (-X, Y - .06, .92), (X, Y, .99), cr, .012); boite('corn', (-X, Y - .06, H - .12), (X, Y, H), cr, .015)
@@ -62,12 +70,25 @@ def entree(sc, nom='BISCUIT'):
         [boule('bouton', (x, Y - .275 - .012 * i, 1.52 - .16 * i), .016, or_, seg=10) for i in range(3)]
     boite('banc', (-2.0, Y - .42, .34), (-.84, Y - .06, .40), bo, .012); [boite('banc_p', (x, y, 0), (x + .06, y + .06, .34), bo, .006) for x in (-1.96, -.94) for y in (Y - .40, Y - .16)]
     for x, c in ((-1.78, '#e8203a'), (-1.36, '#4a4468')): [(boite('botte', (x + s * .08 - .055, Y - .34, 0), (x + s * .08 + .055, Y - .10, .10), uni(c, .4), .03), boite('botte_t', (x + s * .08 - .05, Y - .20, .06), (x + s * .08 + .05, Y - .10, .30), uni(c, .4), .03)) for s in (-1, 1)]
-    cylindre('panier', (1.42, 1.95, 0), .44, .50, .17, uni('#8a5ad0', .9), 40, .05); cylindre('panier_i', (1.42, 1.95, .10), .37, .40, .08, uni('#ffe3b8', .95), 40, .03); boule('os', (1.30, 1.80, .22), .05, uni('#fff8ea', .6), (2.2, .8, .8)); [boule('os_b', (1.30 + s * .11, 1.80 + t * .035, .22), .045, uni('#fff8ea', .6)) for s in (-1, 1) for t in (-1, 1)]
-    image('panier_n', _panneau([nom], 'panier', '#fff6e4', ENCRE, 900, 240, 170), .46, .123, (1.42, 1.425, .115), (math.radians(80), 0, 0), emit=.15); cylindre('gam', (.80, 2.18, 0), .16, .13, .08, uni('#e8203a', .35), 32, .01); cylindre('gam_i', (.80, 2.18, .07), .11, .115, .015, uni('#8a5230', .9), 32)
-    boite('etag', (.86, Y - .22, 1.62), (2.02, Y - .02, 1.67), bo, .01); pot('plante', (1.86, Y - .13, 1.67), .08, .13, ('#58ae50', '#3f8f2c', '#8fd06a'), 3, '#fbf0dc'); boite('croq', (.94, Y - .19, 1.67), (1.16, Y - .06, 1.98), uni('#ffb02e', .6), .01)
-    image('croq_i', _affiche('croq', '#ffb02e', lambda d, w, h: _tete_chien(d, w / 2, h * .42, w * .27), 'CROQ'), .20, .27, (1.05, Y - .195, 1.82), (R90, 0, 0), emit=.12)
-    boule('balle', (1.42, Y - .13, 1.74), .07, uni('#b8e03a', .8)); image('photo', _affiche('photo', '#bfe6ff', lambda d, w, h: (d.rectangle([0, h * .7, w, h], fill='#7fce6a'), _tete_chien(d, w * .5, h * .52, w * .26)), None, 600, 480), .56, .45, (1.44, Y - .03, 2.12), (R90, 0, 0), emit=.12); boite('photo_c', (1.12, Y - .025, 1.86), (1.76, Y - .005, 2.38), bo, .012)
-    boule('laisse_c', (.72, Y - .06, 1.62), .03, or_); tuyau('laisse', [(.72 + .10 * math.sin(6.283 * u), Y - .05, 1.62 - .42 * (1 - math.cos(6.283 * u)) / 2 - (.20 * u)) for u in np.linspace(0, 1, 30)], .012, uni('#e8203a', .6), 8)
+    if nom:
+        cylindre('panier', (1.42, 1.95, 0), .44, .50, .17, uni('#8a5ad0', .9), 40, .05); cylindre('panier_i', (1.42, 1.95, .10), .37, .40, .08, uni('#ffe3b8', .95), 40, .03); boule('os', (1.30, 1.80, .22), .05, uni('#fff8ea', .6), (2.2, .8, .8)); [boule('os_b', (1.30 + s * .11, 1.80 + t * .035, .22), .045, uni('#fff8ea', .6)) for s in (-1, 1) for t in (-1, 1)]
+        image('panier_n', _panneau([nom], 'panier', '#fff6e4', ENCRE, 900, 240, 170), .46, .123, (1.42, 1.425, .115), (math.radians(80), 0, 0), emit=.15); cylindre('gam', (.80, 2.18, 0), .16, .13, .08, uni('#e8203a', .35), 32, .01); cylindre('gam_i', (.80, 2.18, .07), .11, .115, .015, uni('#8a5230', .9), 32)
+    boite('etag', (.86, Y - .22, 1.62), (2.02, Y - .02, 1.67), bo, .01); pot('plante', (1.86, Y - .13, 1.67), .08, .13, ('#58ae50', '#3f8f2c', '#8fd06a'), 3, '#fbf0dc')
+    if nom: boite('croq', (.94, Y - .19, 1.67), (1.16, Y - .06, 1.98), uni('#ffb02e', .6), .01)
+    if nom: image('croq_i', _affiche('croq', '#ffb02e', lambda d, w, h: _tete_chien(d, w / 2, h * .42, w * .27), 'CROQ'), .20, .27, (1.05, Y - .195, 1.82), (R90, 0, 0), emit=.12)
+    boule('balle', (1.42, Y - .13, 1.74), .07, uni('#b8e03a', .8))
+    if nom:
+        image('photo', _affiche('photo', '#bfe6ff', lambda d, w, h: (d.rectangle([0, h * .7, w, h], fill='#7fce6a'), _tete_chien(d, w * .5, h * .52, w * .26)), None, 600, 480), .56, .45, (1.44, Y - .03, 2.12), (R90, 0, 0), emit=.12); boite('photo_c', (1.12, Y - .025, 1.86), (1.76, Y - .005, 2.38), bo, .012)
+        boule('laisse_c', (.72, Y - .06, 1.62), .03, or_); tuyau('laisse', [(.72 + .10 * math.sin(6.283 * u), Y - .05, 1.62 - .42 * (1 - math.cos(6.283 * u)) / 2 - (.20 * u)) for u in np.linspace(0, 1, 30)], .012, uni('#e8203a', .6), 8)
+    else:   # dessin d'enfant encadré : le grand frère et la petite sœur, main dans la main
+        image('photo', _affiche('dessin_famille', '#fff8ea', _bonshommes, None, 600, 480), .56, .45, (1.44, Y - .03, 2.12), (R90, 0, 0), emit=.12); boite('photo_c', (1.12, Y - .025, 1.86), (1.76, Y - .005, 2.38), bo, .012)
+    if ouverte:
+        im = Image.open(_dehors(TMP + '/dehors.png')).convert('RGB').crop((330, 0, 945, 1200)); d = ImageDraw.Draw(im); d.polygon([(235, 1200), (270, 960), (345, 960), (430, 1200)], fill='#b9c2ee')   # l'allée du jardin dans la neige
+        d.rectangle([470, 640, 484, 1010], fill='#3a3478'); d.ellipse([452, 590, 502, 650], fill='#ffe08a', outline=ENCRE, width=6); Image.blend(im, Image.new('RGB', im.size, '#5a5fc0'), .22).save(TMP + '/rue.png')
+        image('dehors', TMP + '/rue.png', 1.04, 2.03, (0, Y - .068, 1.035), (R90, 0, 0), emit=.55)
+        g = NT.lier(bpy.data.objects.new('gond', None)); g.location = (a, Y - .05, 0); bpy.context.view_layer.update()
+        for o in [o for o in bpy.data.objects if o.name.split('.')[0] in ('porte', 'porte_p', 'poignee', 'poig_r', 'judas', 'courrier')]: o.parent = g; o.matrix_parent_inverse = g.matrix_world.inverted()
+        g.rotation_euler.z = -math.radians(84); FAC._lampe('en_dehors', 9, 1.0, (.72, .82, 1), (0, Y - .5, 2.3), (40, 0, 0))
     # plafonnier
     cylindre('plaf_f', (0, 1.0, H - .30), .008, .008, .3, uni(ENCRE), 8); boule('plaf_a', (0, 1.0, H - .40), .15, uni('#fff0c0', .4, 0, 3), seg=24)
     FAC._lampe('en_haut', 78, 2.0, (1, .88, .68), (0, .8, H - .1)); FAC._lampe('en_dev', 88, 2.6, (1, .94, .86), (-.8, -2.6, 2.4), (58, 0, -12))
@@ -133,7 +154,7 @@ def lumiere(sc, lieu='entree'):
 if __name__ == '__main__':   # contrôle : python decor_chien.py entree|parc|veto sortie_dir [pct]
     import sys
     from mathutils import Vector
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; q, out = sys.argv[1:3]; {'entree': entree, 'parc': parc, 'veto': veto}[q](sc); lumiere(sc, q)
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; q, out = sys.argv[1:3]; {'entree': entree, 'porte': lambda sc: entree(sc, None, True), 'parc': parc, 'veto': veto}[q](sc); lumiere(sc, 'entree' if q == 'porte' else q)
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 720, 1280; r.resolution_percentage = int(sys.argv[3]) if len(sys.argv) > 3 else 50; c = sc.cycles; c.samples = 8; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; r.image_settings.file_format = 'JPEG'
     for n, p, v, l in (('large', (.1, -2.2, 1.5), (0, 2.4, 1.25), 23), ('bas', (.25, -.55, .75), (.15, 1.5, .62), 26)):
         k = bpy.data.cameras.new(n); k.lens = l; k.sensor_fit = 'HORIZONTAL'; k.sensor_width = 24; o = NT.lier(bpy.data.objects.new(n, k)); o.location = p; o.rotation_euler = (Vector(v) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.camera = o; r.filepath = f'{out}/{q}_{n}.jpg'; bpy.ops.render.render(write_still=True)

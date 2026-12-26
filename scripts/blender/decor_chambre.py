@@ -61,10 +61,11 @@ def cabane(pos=(0, 1.5, 0), larg=1.15, haut=2.02, prof=1.35, pancarte=('INTERDIT
     return (x0, y0 + .16, z0)
 
 
-def chambre(sc, heure='soir', cabane_=True, porte_ouverte=True):
-    X, Y, H = 2.95, 3.1, 2.95; os.makedirs(TMP, exist_ok=True); soir = heure == 'soir'; cr = uni('#fbf3e6', .55); bo = MP.matiere('planches', '#c8803f', .45, (0, 90, 0)); mur = MP.matiere('crepi', '#86b9ea', .8, varie=.10); r = np.random.default_rng(4)
+def chambre(sc, heure='soir', cabane_=True, porte_ouverte=True, mur='#86b9ea', raie='#9ccbf2', affiches=((('ROCK', 'BAND'), '#ff5a6e', '#ffffff'), (('SUPER', 'ÉTUDIANT'), '#ffc62e', ENCRE)), places=((-1.36, 1.62, -.06), (.86, 1.70, .05)), pancarte=('INTERDIT', 'AUX ADULTES')):
+    """mur, raie (papier peint), affiches (mots, fond, encre), places des affiches (x, z, inclinaison) et pancarte de la cabane : pour une 2e chambre dans la même vidéo."""
+    X, Y, H = 2.95, 3.1, 2.95; os.makedirs(TMP, exist_ok=True); soir = heure == 'soir'; cr = uni('#fbf3e6', .55); bo = MP.matiere('planches', '#c8803f', .45, (0, 90, 0)); mur = MP.matiere('crepi', mur, .8, varie=.10); r = np.random.default_rng(4)
     boite('sol', (-X, -4, -.1), (X, Y, 0), MP.matiere('planches', '#d09a5c', .7), 0); boite('mur_f', (-X, Y, 0), (X, Y + .2, H), mur, 0); [boite('mur_c', (s * X - .1, -4, 0), (s * X + .1, Y, H), mur, 0) for s in (-1, 1)]; boite('plaf', (-X, -4, H), (X, Y, H + .1), uni('#ffe6c8', .9, 0, .30 if soir else .45), 0)
-    boite('plinthe', (-X, Y - .03, 0), (X, Y, .14), cr, .01); boite('corn', (-X, Y - .05, H - .10), (X, Y, H), cr, .015); [boite('raie', (x - .055, Y - .006, .14), (x + .055, Y - .001, H - .1), uni('#9ccbf2', .8), 0) for x in np.arange(-X + .2, X, .42)]
+    boite('plinthe', (-X, Y - .03, 0), (X, Y, .14), cr, .01); boite('corn', (-X, Y - .05, H - .10), (X, Y, H), cr, .015); [boite('raie', (x - .055, Y - .006, .14), (x + .055, Y - .001, H - .1), uni(raie, .8), 0) for x in np.arange(-X + .2, X, .42)]
     # porte
     px0, px1 = -2.62, -1.78; boite('porte_v', (px0, Y - .012, 0), (px1, Y + .01, 2.12), uni('#ffd9a0' if soir else '#fff0d0', .8, 0, .55), 0); [boite('porte_c', a, b, cr, .012) for a, b in (((px0 - .09, Y - .07, 0), (px0, Y, 2.21)), ((px1, Y - .07, 0), (px1 + .09, Y, 2.21)), ((px0 - .09, Y - .07, 2.12), (px1 + .09, Y, 2.21)))]
     o = boite('porte', (0, -.04, .01), (.82, 0, 2.10), uni('#ff8a5a', .5), .012); q = [boite('porte_p', (.10, -.052, z0), (.72, -.038, z1), uni('#ffa27a', .5), .012) for z0, z1 in ((.18, .95), (1.10, 1.95))] + [boule('poignee', (.74, -.075, 1.02), .035, uni('#ffd23a', .25, .8))]
@@ -84,13 +85,13 @@ def chambre(sc, heure='soir', cabane_=True, porte_ouverte=True):
     while x < .30:
         e, h = r.uniform(.035, .065), r.uniform(.19, .30); boite('livre', (x, Y - .20, 2.30), (x + e, Y - .02, 2.30 + h), uni(('#e8503a', '#3f7ac8', '#2f9a4a', '#ffc21e', '#8a5ad0', '#ff8fa8')[r.integers(0, 6)], .7), .004); x += e + .006
     pot('plante_e', (.52, Y - .12, 2.30), .08, .13, ('#58ae50', '#3f8f2c', '#8fd06a'), 2, '#fbf0dc'); boule('globe', (.86, Y - .12, 2.44), .11, uni('#4fb4ff', .4)); cylindre('globe_p', (.86, Y - .12, 2.30), .07, .03, .04, bo, 20)
-    for i, (L, c, e, x, z, a) in enumerate(((('ROCK', 'BAND'), '#ff5a6e', '#ffffff', -1.36, 1.62, -.06), (('SUPER', 'ÉTUDIANT'), '#ffc62e', ENCRE, .86, 1.70, .05))):
-        image(f'aff{i}', _panneau(list(L), f'aff{i}', c, e, 420, 560, 108), .46, .61, (x, Y - .012, z), (R90, a, 0), emit=.12)
+    for i, ((L, c, e), (x, z, a)) in enumerate(zip(affiches, places)):
+        image(f'aff{i}', _panneau(list(L), 'aff_' + '_'.join(L), c, e, 420, 560, 108), .46, .61, (x, Y - .012, z), (R90, a, 0), emit=.12)
     fan = [(-X + .1, 1.0, H - .12), (0, .9, H - .52), (X - .1, 1.0, H - .12)]; Q = [tuple((1 - u) ** 2 * a + 2 * u * (1 - u) * (2 * b - (a + c) / 2) + u * u * c for a, b, c in zip(*fan)) for u in np.linspace(0, 1, 23)]; tuyau('fan_f', Q, .008, uni(ENCRE, .6), 6)
     for i, q in enumerate(Q[1:-1]): me = bpy.data.meshes.new('fan'); me.from_pydata([(q[0] - .10, q[1], q[2]), (q[0] + .10, q[1], q[2]), (q[0], q[1], q[2] - .22)], [], [(0, 1, 2)]); me.materials.append(uni(('#ff5a6e', '#ffc62e', '#4fb4ff', '#7ed957', '#b06aff')[i % 5], .6, 0, .25)); NT.lier(bpy.data.objects.new('fan', me))
     P = [(-X + .1 + (2 * X - .2) * u, Y - .10, H - .20 - .16 * abs(math.sin(u * math.pi * 4))) for u in np.linspace(0, 1, 80)]; tuyau('guir', P, .006, uni(ENCRE, .6)); [boule('guir_a', (p[0], p[1], p[2] - .035), .030, uni(('#ffe49a', '#ff9ac0', '#8fd0ff', '#b8f08a')[i % 4], .3, 0, 4), seg=12) for i, p in enumerate(P[1:-1:3])]
     T = ((1, .86, .66), (1, .92, .82)) if soir else ((1, .96, .88), (1, .97, .92)); FAC._lampe('ch_haut', 95 if soir else 130, 2.2, T[0], (0, .8, 2.85)); FAC._lampe('ch_dev', 85 if soir else 105, 2.8, T[1], (-.7, -2.4, 2.4), (58, 0, -12))
-    c = cabane((0, 1.35, 0)) if cabane_ else (0, 1.6, 0)
+    c = cabane((0, 1.35, 0), pancarte=pancarte) if cabane_ else (0, 1.6, 0)
     return {'cabane': c, 'g': (-.62, .95, 0), 'c': (0, .9, 0), 'd': (.66, .95, 0), 'porte': (-1.95, 2.45, 0), 'lit': (1.72, 1.0, -.30)}
 
 
