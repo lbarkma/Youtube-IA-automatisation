@@ -33,7 +33,7 @@
   195
  ],
  "ecoute": true,
- "voix_go": true,
+ "voix_go": false,
  "fond_asset": "dernier_humain_fond.m4a",
  "fond_pret": true
 }

@@ -508,6 +508,10 @@ Au montage de la longue, garder deux fichiers dans la release `rendus-3d` : le m
 `{"nom", "lang": "es", "minutage_asset", "fond_asset", "voix", "personnages"}` : traduction + devis, sans crédit ElevenLabs.
 Relire la traduction, puis `"voix_go": true` : les voix ne partent que si les crédits couvrent aussi les Shorts d'Ifstorm et d'Absurville
 jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues > Espagnol > Audio.
+Longue en chapitres (« Dernier humain ») : `6_longue.py` sort `repliques.json` et `fond.m4a` ; ajouter `"fond_pret": true` (le fond est déjà mixé).
+Ordre qui marche : 1) texte écrit au débit réel (13 à 16 caractères par seconde selon la voix, pas 17) ; 2) `"essai": [une réplique par personnage]`
++ `"ecoute": true` ; 3) toutes les voix ; 4) reprendre seulement les répliques signalées (> ×1,25 ou mal comprises), les autres ne sont jamais repayées.
+Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), la moitié du devis.
 
 ## 22. Passer un script de 10 à 16 minutes sans le délayer (26/12, « déteste » v1 → v2)
 
