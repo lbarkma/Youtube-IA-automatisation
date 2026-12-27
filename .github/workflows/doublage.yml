@@ -37,6 +37,7 @@ jobs:
           assert re.fullmatch(r'[\w-]+', nom) and re.fullmatch(r'[a-z]{2,3}', lang), 'nom ou langue invalide'
           print(f'NOM={nom}_{lang}')
           print('GO=' + ('--voix' if d.get('voix_go') is True else ''))
+          print('ECOUTE=' + ('oui' if d.get('ecoute') is True and d.get('voix_go') is True else ''))
           for k in ('minutage', 'fond'):
               a = d.get(k + '_asset', '')
               assert re.fullmatch(r'[\w.-]*', a), a
@@ -57,6 +58,9 @@ jobs:
               if a: d[k] = 'entree/' + a
           json.dump(d, open('entree/demande.json', 'w'), ensure_ascii=False)
           PY
+      - name: Réécoute automatique (Whisper, sans crédit)
+        if: env.ECOUTE == 'oui'
+        run: pip install -q faster-whisper
       - name: Traduction, devis (et voix si demandées)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -65,4 +69,4 @@ jobs:
         if: always()
         run: |
           if ls sortie/voix/*.mp3 >/dev/null 2>&1; then tar -cf "sortie/$NOM.voix.tar" -C sortie/voix .; fi
-          for f in sortie/"$NOM".*; do [ -f "$f" ] && gh release upload rendus-3d "$f" --clobber; done
+          for f in sortie/"$NOM".* sortie/"$NOM"_essai.*; do [ -f "$f" ] && gh release upload rendus-3d "$f" --clobber; done
