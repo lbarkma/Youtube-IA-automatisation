@@ -10,7 +10,8 @@ n'ajoute aucun événement que le texte ne dit pas.
 Deux niveaux :
 - controle_local(script) : vérifications sans IA (perso qui parle absent de la scène, geste à deux avec un absent,
   geste qui a un effet dans l'histoire alors que le texte n'en parle pas).
-- controle_ecriture(script) : phrases reliées, une image par réplique, chaque scène provoquée par une autre (27/12) ;
+- controle_ecriture(script) : phrases reliées, une image par réplique, chaque scène provoquée par une autre (27/12).
+  Champs attendus dans une longue : « voir » sur chaque réplique (ce qu'on voit), « lien » sur chaque scène sauf la 1re (sa cause) ;
 - controle_retention(script) : rythme mesurable (17/12) : ouverture sur le moment le plus fort, puis retour en arrière ;
   aucune scène de plus de 45 s dans les 2:30 premières.
 - controle(script) : Claude relit tout le script comme un spectateur et liste les vrais problèmes (avec une correction).
