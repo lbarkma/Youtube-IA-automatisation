@@ -1094,6 +1094,30 @@
    },
    "desc_id": "shell0",
    "sig": "CzUgEzknEzgnDjYiEzknEjcmFDkoEzgnEjgmEjcmFjopGj0tDDokRVpUWmdmSltXX2ppWGdjSVtWY2xtS1pYX2lqUWNeCjkiDkAnEkEpHUo1LFI5TVw0TVw0PlQyQlY1JEw0FkQuEUEpD0AnEkgrHVA1H1E3IFI4JVU8KFc+JlY9IVI5H1I3HlA2EkgsD0UpHlU5IVc7JVs/LmFHMGNJMGNJMGNJL2FHJltAIVc7HlU5EUwuIlw/I108MGZFMmhLMWdJMWZFMWhKMWhLMGZFJV4+Ilw/GVY3ImA/LWhyMWqLL2VSMmtkM26TLmJfMWlTNXCRKF9tI2BAH14+I2FBNX7FM33fKF1lNHSYOYnwJ16HMGpsPI3yJ2WtImBFIWZDKGdOT5DYTI7iN2Z8RoKvUpjwPG6cPXKEVZ31Q3i/KWZSImpFJ2lSSIS4TYbCNGV1QXqbUY7MOmuMOG59U5HPQHOlKGdVH2xFIXVOIHJOJnRUL31aL3xaLXlbL3taMH1bJnNVH3BOIHVOFW1FW3FEX3RHX3RHZHdLaHpPaHpOaHpPYnVLhIE4dn9CWXFFVm9AtGw4tGw4tGw4s2w3s2w3s2w3s2w4sGg1z4gmzocxsWo4tG04pmY1pmY1pmY1pmY1pmY1pmY1pmY1pWY1pmUypmU0pmY1pmY1nF8wm18xmWA0nF8wnF8wmGA1m18wnF8wmGA1mmAynF8wnF8wlloulVoukVs0llotlVotjlw4lVoullotj1s1k1syllotlloujFUpjFUpjVUpjFUpjFUpjVUpjFUpjFUpjVUpjFUpjFUpjFUphU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0c"
+  },
+  {
+   "ep": 60,
+   "date": "2026-12-27",
+   "slot": 20,
+   "seed": 60007,
+   "video_id": "LACFPOtokl0",
+   "title": "Find These 3 Emojis! So Close, Look Again #60",
+   "theme": "",
+   "objects": [
+    "scarf",
+    "basketball",
+    "tomato"
+   ],
+   "game": "crowd",
+   "look": {
+    "hue": 8,
+    "prog": 2,
+    "tempo": 0,
+    "base": 0,
+    "patt": 2
+   },
+   "desc_id": "crowd0",
+   "sig": "lShbkylcg01tiFt3iEpshUdqhlRyf1NvgUxrgz5kki1dkTNgkSZYlTJbo3Z6pouJqXyApXJ6pISFoYSCpYSGo3R6ljJbkSZYix9Sunh/7szK2nmN//352aGO466T/vz4ybCP69vFunZ+ix9SghxKqmxw27Gy24mR7+ze1KOU3KyW7u3fz3OB4a+rqmxwghxKr5mZq7Sdusynu9Ott8ijt8untsupucumudGqt82oqrSgrpiZucPm0Mzhwr7Ctamm6+HmzLm/27qkspSlwaavyqGg3caw+PD2zrWeya2cpnh3eoKIxJKjyZCX06aOxoecyp6wxImM1rSc8+vw0aaj1bOm1J2euKe81Zur3ZqH0amIsbHUvaCyuoyK3r2j8urvsJrNy6uu38S9waS4z8auzLGUoqStiMS8tbOsmn5cu6WW8urv38Kt1K2N0Zqez6y+wcW2trvJiLPSlKKWv8a7maCXrYut8ebq1LW11p+kuoygpJukyqKszsDNqp7CuoyEy7vDwKe06aLB7uDnurTkvrzCxLV0r76Ruq+Qs6a4oZ/G38GqtbXDl5SU0LiY8OvvxLm5jHmvt6HJ0ZWC0J6b0brC07ikhoaJu7Cq1L6p4MGK7eTj3MSwwZNl07CnzaWiy73BrbK6xbu5vXd1roaVxLGz6se17efq3Kyj05aB07bB27Kg16+OwqaVjouZqY+gwK+9o6GfpsWv8unsv8vaq53E0qjKx7y+v4p6vp+Ui3+KrLnNsaOvqaCkpb+q8Onqr8Tcp6vRxLXQ0MTRybW5z73Cx7e9trXKxrnH0MfM0s7L5dvecDFKcTNMbzJMbjFMbzNObzJOcDNOcDJMbzJMbzJMbzFNbC9KWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzVxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0UxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcy"
   }
  ]
 }
