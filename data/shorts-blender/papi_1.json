@@ -42,12 +42,12 @@
  },
  "scenes": [
   {
-   "set": "living_real",
+   "set": "kitchen_real",
    "decor": "le salon de Papi (fauteuil, mur de photos, poêle, horloge), l'étang du souvenir (été, vélo rouge), le pas de la porte le soir ; mise en scène à la main dans Blender",
    "cast": {
-    "hero": "sofa",
-    "papi": "armchair",
-    "lea": "door"
+    "hero": "table",
+    "papi": "chair",
+    "lea": "door_k"
    },
    "note": "les photos du mur s'effacent quand le chiffre baisse et reviennent quand il remonte ; ne jamais dire qu'une maladie se soigne : il lui reste des souvenirs, il attendait quelqu'un pour les raconter",
    "lines": [
