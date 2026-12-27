@@ -1,1 +1,1 @@
-{"name": "dernier_humain_min1_images", "dossier": "scripts/blender/exemples/dernier_humain/min1", "prep": ["python 2_persos.py"], "rendus": {"B": [[854, 968]]}, "chunks": 1, "montage": "montage.json", "machines": 1, "ech": 5, "debruit": "FAST", "sans_montage": true}
+{"name": "dernier_humain_min1_images", "dossier": "scripts/blender/exemples/dernier_humain/min1", "prep": ["python 2_persos.py"], "rendus": {"B": [[969, 1198]]}, "chunks": 2, "montage": "montage.json", "machines": 2, "ech": 5, "debruit": "FAST", "sans_montage": true}
