@@ -20,6 +20,7 @@ MUSIC_LAST = 30       # même musique interdite sur 30 Shorts
 OBJ_LAST = 30         # aucun emoji commun avec les 30 derniers Shorts
 FIRST_LAST = 50       # même emoji sur la 1re grille interdit pendant 50 Shorts (~25 jours)
 HOOK_LAST = 8         # même accroche de titre interdite sur 8 Shorts
+GAME_LAST = 3         # même jeu interdit dans les 3 derniers Shorts (27/12, voir intrus/jeux.py)
 DESC_LAST = 4         # même modèle de description interdit sur 4 Shorts
 # 23/12 : la mise en page de la 1re image est fixe (la changer a fait tomber « ont continué » de 64 % à 40-45 %) ;
 # la variété vient des emojis, des couleurs et des éléments ci-dessous.
@@ -58,14 +59,21 @@ def title_hook(title: str) -> str:
     return re.sub(r"[^a-z0-9% ]", "", t).strip()
 
 
+def game_of(e: dict) -> str:
+    return e.get("game") or "odd"  # avant le 27/12, tous les Shorts étaient « trouve l'intrus »
+
+
 def problems(new: dict, past: list[dict]) -> list[str]:
-    """new = {seed, title, objects, look, sig, desc_id} ; past = épisodes publiés, du plus ancien au plus récent."""
+    """new = {seed, title, game, objects, look, sig, desc_id} ; past = épisodes publiés, du plus ancien au plus récent."""
     out = []
     for e in past:
         if e.get("seed") == new["seed"]:
             out.append(f"même vidéo que #{e['ep']} (même graine)")
         if base_title(e.get("title", "")) == base_title(new["title"]):
             out.append(f"même titre que #{e['ep']}")
+    for e in past[-GAME_LAST:]:
+        if game_of(e) == game_of(new):
+            out.append(f"même jeu que #{e['ep']} ({game_of(new)})")
     for e in past[-FIRST_LAST:]:
         if e.get("objects") and e["objects"][0] == new["objects"][0]:
             out.append(f"même 1er emoji que #{e['ep']} ({new['objects'][0]})")
@@ -80,7 +88,7 @@ def problems(new: dict, past: list[dict]) -> list[str]:
         if e.get("desc_id") is not None and e["desc_id"] == new["desc_id"]:
             out.append(f"même description que #{e['ep']}")
     for e in past[-5:]:
-        if e.get("look"):
+        if e.get("look") and game_of(e) == game_of(new):
             same = [k for k in LOOK_KEYS if e["look"].get(k) == new["look"].get(k)]
             if len(same) > MAX_SAME_LOOK:
                 out.append(f"présentation trop proche de #{e['ep']} ({', '.join(same)})")
