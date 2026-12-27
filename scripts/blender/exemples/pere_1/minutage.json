@@ -1,0 +1,876 @@
+{
+ "duration": 46.54,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de FOIS ton PÈRE a pleuré en cachette ?",
+   "start": 0.0,
+   "end": 2.85,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.134
+    },
+    {
+     "word": "si",
+     "start": 0.134,
+     "end": 0.267
+    },
+    {
+     "word": "tu",
+     "start": 0.267,
+     "end": 0.401
+    },
+    {
+     "word": "voyais",
+     "start": 0.401,
+     "end": 0.721
+    },
+    {
+     "word": "combien",
+     "start": 0.721,
+     "end": 1.095
+    },
+    {
+     "word": "de",
+     "start": 1.095,
+     "end": 1.202
+    },
+    {
+     "word": "FOIS",
+     "start": 1.202,
+     "end": 1.429
+    },
+    {
+     "word": "ton",
+     "start": 1.429,
+     "end": 1.599
+    },
+    {
+     "word": "PÈRE",
+     "start": 1.599,
+     "end": 1.826
+    },
+    {
+     "word": "a",
+     "start": 1.826,
+     "end": 1.885
+    },
+    {
+     "word": "pleuré",
+     "start": 1.885,
+     "end": 2.241
+    },
+    {
+     "word": "en",
+     "start": 2.241,
+     "end": 2.36
+    },
+    {
+     "word": "cachette ?",
+     "start": 2.36,
+     "end": 2.85
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta naissance : un.",
+   "start": 2.94,
+   "end": 3.94,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 2.94,
+     "end": 3.062
+    },
+    {
+     "word": "naissance :",
+     "start": 3.062,
+     "end": 3.733
+    },
+    {
+     "word": "un.",
+     "start": 3.733,
+     "end": 3.94
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "C'est rien ! C'est l'oignon !",
+   "start": 4.13,
+   "end": 5.76,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 4.13,
+     "end": 4.521
+    },
+    {
+     "word": "rien !",
+     "start": 4.521,
+     "end": 4.99
+    },
+    {
+     "word": "C'est",
+     "start": 4.99,
+     "end": 5.247
+    },
+    {
+     "word": "l'oignon !",
+     "start": 5.247,
+     "end": 5.76
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta première rentrée : deux.",
+   "start": 6.0,
+   "end": 7.32,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 6.0,
+     "end": 6.103
+    },
+    {
+     "word": "première",
+     "start": 6.103,
+     "end": 6.516
+    },
+    {
+     "word": "rentrée :",
+     "start": 6.516,
+     "end": 6.981
+    },
+    {
+     "word": "deux.",
+     "start": 6.981,
+     "end": 7.32
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ce soir : quarante.",
+   "start": 7.56,
+   "end": 8.8,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 7.56,
+     "end": 7.746
+    },
+    {
+     "word": "soir :",
+     "start": 7.746,
+     "end": 8.305
+    },
+    {
+     "word": "quarante.",
+     "start": 8.305,
+     "end": 8.8
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Je reprends la route, mon grand. Trois semaines.",
+   "start": 9.04,
+   "end": 10.94,
+   "words": [
+    {
+     "word": "Je",
+     "start": 9.04,
+     "end": 9.157
+    },
+    {
+     "word": "reprends",
+     "start": 9.157,
+     "end": 9.623
+    },
+    {
+     "word": "la",
+     "start": 9.623,
+     "end": 9.739
+    },
+    {
+     "word": "route,",
+     "start": 9.739,
+     "end": 10.065
+    },
+    {
+     "word": "mon",
+     "start": 10.065,
+     "end": 10.143
+    },
+    {
+     "word": "grand.",
+     "start": 10.143,
+     "end": 10.298
+    },
+    {
+     "word": "Trois",
+     "start": 10.298,
+     "end": 10.527
+    },
+    {
+     "word": "semaines.",
+     "start": 10.527,
+     "end": 10.94
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Comme d'habitude. T'es jamais là !",
+   "start": 11.13,
+   "end": 12.84,
+   "words": [
+    {
+     "word": "Comme",
+     "start": 11.13,
+     "end": 11.402
+    },
+    {
+     "word": "d'habitude.",
+     "start": 11.402,
+     "end": 11.999
+    },
+    {
+     "word": "T'es",
+     "start": 11.999,
+     "end": 12.239
+    },
+    {
+     "word": "jamais",
+     "start": 12.239,
+     "end": 12.6
+    },
+    {
+     "word": "là !",
+     "start": 12.6,
+     "end": 12.84
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Je sais… Mange bien, hein.",
+   "start": 13.03,
+   "end": 14.61,
+   "words": [
+    {
+     "word": "Je",
+     "start": 13.03,
+     "end": 13.146
+    },
+    {
+     "word": "sais…",
+     "start": 13.146,
+     "end": 13.437
+    },
+    {
+     "word": "Mange",
+     "start": 13.437,
+     "end": 13.709
+    },
+    {
+     "word": "bien,",
+     "start": 13.709,
+     "end": 13.981
+    },
+    {
+     "word": "hein.",
+     "start": 13.981,
+     "end": 14.61
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il ferme la porte. Quarante et un.",
+   "start": 15.0,
+   "end": 16.59,
+   "words": [
+    {
+     "word": "Il",
+     "start": 15.0,
+     "end": 15.206
+    },
+    {
+     "word": "ferme",
+     "start": 15.206,
+     "end": 15.72
+    },
+    {
+     "word": "la",
+     "start": 15.72,
+     "end": 15.926
+    },
+    {
+     "word": "porte.",
+     "start": 15.926,
+     "end": 16.057
+    },
+    {
+     "word": "Quarante",
+     "start": 16.057,
+     "end": 16.385
+    },
+    {
+     "word": "et",
+     "start": 16.385,
+     "end": 16.467
+    },
+    {
+     "word": "un.",
+     "start": 16.467,
+     "end": 16.59
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il a oublié son repas. Alors tu cours jusqu'au camion.",
+   "start": 16.88,
+   "end": 19.44,
+   "words": [
+    {
+     "word": "Il",
+     "start": 16.88,
+     "end": 17.034
+    },
+    {
+     "word": "a",
+     "start": 17.034,
+     "end": 17.111
+    },
+    {
+     "word": "oublié",
+     "start": 17.111,
+     "end": 17.574
+    },
+    {
+     "word": "son",
+     "start": 17.574,
+     "end": 17.746
+    },
+    {
+     "word": "repas.",
+     "start": 17.746,
+     "end": 18.09
+    },
+    {
+     "word": "Alors",
+     "start": 18.09,
+     "end": 18.354
+    },
+    {
+     "word": "tu",
+     "start": 18.354,
+     "end": 18.459
+    },
+    {
+     "word": "cours",
+     "start": 18.459,
+     "end": 18.723
+    },
+    {
+     "word": "jusqu'au",
+     "start": 18.723,
+     "end": 19.105
+    },
+    {
+     "word": "camion.",
+     "start": 19.105,
+     "end": 19.44
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu comprends. Sur le tableau de bord, tous tes dessins. Et tous tes anniversaires, entourés en rouge. Ceux qu'il a ratés.",
+   "start": 19.68,
+   "end": 26.41,
+   "words": [
+    {
+     "word": "Et",
+     "start": 19.68,
+     "end": 19.891
+    },
+    {
+     "word": "là,",
+     "start": 19.891,
+     "end": 20.208
+    },
+    {
+     "word": "tu",
+     "start": 20.208,
+     "end": 20.384
+    },
+    {
+     "word": "comprends.",
+     "start": 20.384,
+     "end": 21.263
+    },
+    {
+     "word": "Sur",
+     "start": 21.263,
+     "end": 21.454
+    },
+    {
+     "word": "le",
+     "start": 21.454,
+     "end": 21.582
+    },
+    {
+     "word": "tableau",
+     "start": 21.582,
+     "end": 22.027
+    },
+    {
+     "word": "de",
+     "start": 22.027,
+     "end": 22.158
+    },
+    {
+     "word": "bord,",
+     "start": 22.158,
+     "end": 22.485
+    },
+    {
+     "word": "tous",
+     "start": 22.485,
+     "end": 22.73
+    },
+    {
+     "word": "tes",
+     "start": 22.73,
+     "end": 22.913
+    },
+    {
+     "word": "dessins.",
+     "start": 22.913,
+     "end": 23.402
+    },
+    {
+     "word": "Et",
+     "start": 23.402,
+     "end": 23.526
+    },
+    {
+     "word": "tous",
+     "start": 23.526,
+     "end": 23.776
+    },
+    {
+     "word": "tes",
+     "start": 23.776,
+     "end": 23.963
+    },
+    {
+     "word": "anniversaires,",
+     "start": 23.963,
+     "end": 24.665
+    },
+    {
+     "word": "entourés",
+     "start": 24.665,
+     "end": 25.216
+    },
+    {
+     "word": "en",
+     "start": 25.216,
+     "end": 25.353
+    },
+    {
+     "word": "rouge.",
+     "start": 25.353,
+     "end": 25.766
+    },
+    {
+     "word": "Ceux",
+     "start": 25.766,
+     "end": 25.934
+    },
+    {
+     "word": "qu'il",
+     "start": 25.934,
+     "end": 26.143
+    },
+    {
+     "word": "a",
+     "start": 26.143,
+     "end": 26.185
+    },
+    {
+     "word": "ratés.",
+     "start": 26.185,
+     "end": 26.41
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Papa… pourquoi tu m'as rien dit ?",
+   "start": 26.8,
+   "end": 28.76,
+   "words": [
+    {
+     "word": "Papa…",
+     "start": 26.8,
+     "end": 27.758
+    },
+    {
+     "word": "pourquoi",
+     "start": 27.758,
+     "end": 28.106
+    },
+    {
+     "word": "tu",
+     "start": 28.106,
+     "end": 28.193
+    },
+    {
+     "word": "m'as",
+     "start": 28.193,
+     "end": 28.366
+    },
+    {
+     "word": "rien",
+     "start": 28.366,
+     "end": 28.541
+    },
+    {
+     "word": "dit ?",
+     "start": 28.541,
+     "end": 28.76
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Un camionneur, ça pleure pas ! … Tu montes ? Comme quand t'étais petit. Juste cette nuit.",
+   "start": 29.2,
+   "end": 33.52,
+   "words": [
+    {
+     "word": "Un",
+     "start": 29.2,
+     "end": 29.34
+    },
+    {
+     "word": "camionneur,",
+     "start": 29.34,
+     "end": 30.11
+    },
+    {
+     "word": "ça",
+     "start": 30.11,
+     "end": 30.259
+    },
+    {
+     "word": "pleure",
+     "start": 30.259,
+     "end": 30.707
+    },
+    {
+     "word": "pas ! …",
+     "start": 30.707,
+     "end": 31.08
+    },
+    {
+     "word": "Tu",
+     "start": 31.201,
+     "end": 31.255
+    },
+    {
+     "word": "montes ?",
+     "start": 31.255,
+     "end": 31.469
+    },
+    {
+     "word": "Comme",
+     "start": 31.469,
+     "end": 31.793
+    },
+    {
+     "word": "quand",
+     "start": 31.793,
+     "end": 32.118
+    },
+    {
+     "word": "t'étais",
+     "start": 32.118,
+     "end": 32.572
+    },
+    {
+     "word": "petit.",
+     "start": 32.572,
+     "end": 32.806
+    },
+    {
+     "word": "Juste",
+     "start": 32.806,
+     "end": 33.044
+    },
+    {
+     "word": "cette",
+     "start": 33.044,
+     "end": 33.282
+    },
+    {
+     "word": "nuit.",
+     "start": 33.282,
+     "end": 33.52
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "T'es où ?! Le spectacle commence ! Sans toi, je coupe qui en deux ?!",
+   "start": 33.86,
+   "end": 36.92,
+   "words": [
+    {
+     "word": "T'es",
+     "start": 33.86,
+     "end": 34.06
+    },
+    {
+     "word": "où ?!",
+     "start": 34.06,
+     "end": 34.31
+    },
+    {
+     "word": "Le",
+     "start": 34.31,
+     "end": 34.417
+    },
+    {
+     "word": "spectacle",
+     "start": 34.417,
+     "end": 34.897
+    },
+    {
+     "word": "commence !",
+     "start": 34.897,
+     "end": 35.43
+    },
+    {
+     "word": "Sans",
+     "start": 35.43,
+     "end": 35.607
+    },
+    {
+     "word": "toi,",
+     "start": 35.607,
+     "end": 35.783
+    },
+    {
+     "word": "je",
+     "start": 35.783,
+     "end": 35.907
+    },
+    {
+     "word": "coupe",
+     "start": 35.907,
+     "end": 36.214
+    },
+    {
+     "word": "qui",
+     "start": 36.214,
+     "end": 36.399
+    },
+    {
+     "word": "en",
+     "start": 36.399,
+     "end": 36.515
+    },
+    {
+     "word": "deux ?!",
+     "start": 36.515,
+     "end": 36.92
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu lui as promis. Et le camion part dans cinq minutes.",
+   "start": 37.26,
+   "end": 39.73,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 37.26,
+     "end": 37.444
+    },
+    {
+     "word": "lui",
+     "start": 37.444,
+     "end": 37.721
+    },
+    {
+     "word": "as",
+     "start": 37.721,
+     "end": 37.906
+    },
+    {
+     "word": "promis.",
+     "start": 37.906,
+     "end": 38.242
+    },
+    {
+     "word": "Et",
+     "start": 38.242,
+     "end": 38.347
+    },
+    {
+     "word": "le",
+     "start": 38.347,
+     "end": 38.451
+    },
+    {
+     "word": "camion",
+     "start": 38.451,
+     "end": 38.765
+    },
+    {
+     "word": "part",
+     "start": 38.765,
+     "end": 38.966
+    },
+    {
+     "word": "dans",
+     "start": 38.966,
+     "end": 39.167
+    },
+    {
+     "word": "cinq",
+     "start": 39.167,
+     "end": 39.368
+    },
+    {
+     "word": "minutes.",
+     "start": 39.368,
+     "end": 39.73
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… tu as déjà vu ton père pleurer ?",
+   "start": 39.97,
+   "end": 42.08,
+   "words": [
+    {
+     "word": "Et",
+     "start": 39.97,
+     "end": 40.25
+    },
+    {
+     "word": "toi…",
+     "start": 40.25,
+     "end": 40.81
+    },
+    {
+     "word": "tu",
+     "start": 40.81,
+     "end": 40.916
+    },
+    {
+     "word": "as",
+     "start": 40.916,
+     "end": 41.022
+    },
+    {
+     "word": "déjà",
+     "start": 41.022,
+     "end": 41.234
+    },
+    {
+     "word": "vu",
+     "start": 41.234,
+     "end": 41.336
+    },
+    {
+     "word": "ton",
+     "start": 41.336,
+     "end": 41.49
+    },
+    {
+     "word": "père",
+     "start": 41.49,
+     "end": 41.695
+    },
+    {
+     "word": "pleurer ?",
+     "start": 41.695,
+     "end": 42.08
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu montes avec Papa. B : tu cours aider Théo.",
+   "start": 42.47,
+   "end": 45.74,
+   "words": [
+    {
+     "word": "A :",
+     "start": 42.47,
+     "end": 43.027
+    },
+    {
+     "word": "tu",
+     "start": 43.027,
+     "end": 43.178
+    },
+    {
+     "word": "montes",
+     "start": 43.178,
+     "end": 43.63
+    },
+    {
+     "word": "avec",
+     "start": 43.63,
+     "end": 43.931
+    },
+    {
+     "word": "Papa.",
+     "start": 43.931,
+     "end": 44.293
+    },
+    {
+     "word": "B :",
+     "start": 44.293,
+     "end": 44.896
+    },
+    {
+     "word": "tu",
+     "start": 44.896,
+     "end": 44.996
+    },
+    {
+     "word": "cours",
+     "start": 44.996,
+     "end": 45.247
+    },
+    {
+     "word": "aider",
+     "start": 45.247,
+     "end": 45.499
+    },
+    {
+     "word": "Théo.",
+     "start": 45.499,
+     "end": 45.74
+    }
+   ]
+  }
+ ]
+}
