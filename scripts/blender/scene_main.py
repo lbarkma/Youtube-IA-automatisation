@@ -6,7 +6,8 @@
     s.C.installer(); X = Chiffres(s.sc, s.C, s.repo, …); X.poser(…)
     s.rendre(VISE, X)                                     # VISE = {perso: cible ou [[t, cible], …]}
 
-Variables : FR=1,2,… (images) ou PLAN=a1,d2:.9 (essais), PCT, ECH, SAUVE=scene.blend.
+Variables : FR=1,2,… (images) ou PLAN=a1,d2:.9 (essais), PCT, ECH, DEBRUIT=FAST, SAUVE=scene.blend.
+ECH=5 DEBRUIT=FAST : presque 2 fois plus rapide (67 → 37 s en 1080p), écart invisible à l'œil (comparé le 27/12, écart moyen 1,8/255).
 HAUT=hauteurs_A.json : ne rend rien, écrit la hauteur des sous-titres de chaque plan (à passer à final_short.assembler).
 """
 import contextlib, json, os, subprocess, sys
@@ -117,7 +118,7 @@ class Scene:
         ps = [subprocess.Popen(['node', self.repo + '/scripts/blender/cartes_toi.js', js, f'{self.tmp}/cartes_{self.dec}'], env=dict(os.environ, IMAGES=','.join(map(str, seul)))) for js in self.js]
         if self.jsa: ps.append(subprocess.Popen(['node', self.repo + '/scripts/blender/animaux_toi.js', self.jsa, f'{self.tmp}/animaux_{self.dec}'], env=dict(os.environ, IMAGES=','.join(map(str, seul)))))
         assert all(p.wait() == 0 for p in ps); self.C.recharger()
-        r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = int(os.environ.get('ECH', 8)); c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.max_bounces = bounces; c.diffuse_bounces = 2; c.transparent_max_bounces = 48
+        r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = int(os.environ.get('ECH', 8)); c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.denoising_quality = os.environ.get('DEBRUIT', 'HIGH'); c.max_bounces = bounces; c.diffuse_bounces = 2; c.transparent_max_bounces = 48
         r.use_persistent_data = False; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93; r.resolution_percentage = int(os.environ.get('PCT', 100))
         if os.environ.get('SAUVE'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['SAUVE'])
         os.makedirs(self.out, exist_ok=True)
