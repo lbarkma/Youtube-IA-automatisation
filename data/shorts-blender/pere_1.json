@@ -1,0 +1,137 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de FOIS ton PÈRE a pleuré en cachette ? 🚚",
+ "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md) : un proche que tout le monde a, un chiffre qui monte à cause de toi, un choix difficile entre deux promesses. Idée validée le 27/12 (aucun titre existant avec ce compteur). Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "8/01/2027 ou après, à 12h (à éloigner d'APPEL le 31/12 et de MAMAN le 3/01)",
+ "vote": "Tu fais quoi ? A : tu montes dans le camion de Papa 🚚 / B : tu aides Théo sur scène 🎩",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "pere": {
+    "top": "shirt",
+    "color": "#3f6fb8",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#4a3626"
+   },
+   "theo": {
+    "top": "shirt",
+    "color": "#7a3fb8",
+    "pants": "#2f3a5a",
+    "hair": "short",
+    "hairColor": "#d8a03a"
+   }
+  }
+ },
+ "voices": {
+  "pere": "H",
+  "theo": "G"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la cuisine le soir, l'allée devant la maison avec le camion de Papa, la cabine du camion (décor neuf : volant, tableau de bord, dessins, calendrier), une petite scène de spectacle (décor neuf) ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "pere": "door_k",
+    "theo": "chair"
+   },
+   "note": "3 personnes ; Papa ne pleure jamais face à toi, on ne voit ses larmes que de l'extérieur ; les dessins doivent se voir dès la 1re image sans qu'on en parle ; jamais de camion qui roule avec Papa en larmes",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de FOIS ton PÈRE a pleuré en cachette ?",
+     "show": "0 s : Papa seul au volant de son camion, de dos au quai, « 41 fois » en rouge au-dessus de lui ; il s'essuie les yeux"
+    },
+    {
+     "who": "narr",
+     "text": "Ta naissance : un.",
+     "show": "Papa tient un bébé, une larme"
+    },
+    {
+     "who": "pere",
+     "text": "[nervous] C'est rien ! C'est l'oignon !",
+     "show": "aucun oignon dans la pièce, juste le bébé"
+    },
+    {
+     "who": "narr",
+     "text": "Ta première rentrée : deux.",
+     "show": "toi, petit, cartable trop grand ; Papa caché derrière un arbre, mouchoir"
+    },
+    {
+     "who": "narr",
+     "text": "Ce soir : quarante.",
+     "show": "la cuisine, le sac de voyage de Papa près de la porte, le camion par la fenêtre"
+    },
+    {
+     "who": "pere",
+     "text": "[warmly] Je reprends la route, mon grand. Trois semaines."
+    },
+    {
+     "who": "hero",
+     "text": "[annoyed] Comme d'habitude. T'es jamais là !",
+     "show": "la petite faute ordinaire : tu ne lèves pas les yeux du téléphone"
+    },
+    {
+     "who": "pere",
+     "text": "[softly] Je sais… Mange bien, hein."
+    },
+    {
+     "who": "narr",
+     "text": "Il ferme la porte. Quarante et un.",
+     "show": "le chiffre se voit à travers la fenêtre de la cabine"
+    },
+    {
+     "who": "narr",
+     "text": "Il a oublié son repas. Alors tu cours jusqu'au camion.",
+     "show": "le sac du repas à la main, toi en chaussettes"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, tu comprends. Sur le tableau de bord, tous tes dessins. Et tous tes anniversaires, entourés en rouge. Ceux qu'il a ratés.",
+     "show": "dessins d'enfant scotchés, calendrier avec les dates en rouge"
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Papa… pourquoi tu m'as rien dit ?"
+    },
+    {
+     "who": "pere",
+     "text": "[laughs] Un camionneur, ça pleure pas ! … Tu montes ? Comme quand t'étais petit. Juste cette nuit.",
+     "show": "la place du passager, avec ton petit coussin de quand tu avais six ans"
+    },
+    {
+     "who": "theo",
+     "text": "[panicked] T'es où ?! Le spectacle commence ! Sans toi, je coupe qui en deux ?!",
+     "show": "Théo au téléphone, chapeau de magicien, boîte à scier vide"
+    },
+    {
+     "who": "narr",
+     "text": "Tu lui as promis. Et le camion part dans cinq minutes.",
+     "show": "le compte à rebours, le moteur qui tourne"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… tu as déjà vu ton père pleurer ?",
+     "show": "Papa et toi, face à face, à la lumière de la cabine"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu montes avec Papa. B : tu cours aider Théo.",
+     "show": "vote, deux boutons"
+    }
+   ]
+  }
+ ]
+}
