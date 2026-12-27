@@ -132,6 +132,8 @@ Le schéma est dans `docs/regles-shorts-ifstorm.md`, « TikTok : une histoire av
 
 - Une page d'album, une lettre, un écran : la dessiner au montage plutôt que la rendre. Dans `temps.py`, ces plans ont le décor `I` ; `4_montage.py` les saute, `5_final.py` les remet à leur place (`ecrans.py`, mots écrits au stylo en même temps que la voix). Ici, 10 secondes de rendu en moins, et on peut les corriger sans rien relancer.
 - Changer une photo du mur de Papi : remplacer les deux images de sa matière (la photo et sa version effacée), voir `Mur` dans `3_scene.py`.
+- Rien d'important à droite de x = 930 entre y = 800 et 1 600 : les boutons de TikTok passent devant (estimation).
+- Un geste qui change au début d'un plan part 0,3 s avant la coupe quand le perso n'était pas à l'image, sinon il bouge encore sur la première image.
 - Deux persos ne tiennent jamais le même objet unique dans un plan : vérifier `tient_t` des deux quand il passe de main en main.
 
 ## Pièges

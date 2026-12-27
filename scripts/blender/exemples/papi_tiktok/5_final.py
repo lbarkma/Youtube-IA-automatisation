@@ -8,14 +8,15 @@ import final_short as FS
 from ecrans import Pages
 from temps import D, DEB as R, E, FIN, PLANS, T, w
 src, voix, caps, sortie = sys.argv[1:5]; tmp = tempfile.mkdtemp()
-L1, L2 = ['Celle-là, je lui ai racontée.', 'Elle est sauvée.'], ['Celle-là, je la garde', 'pour moi.']; A = Pages(); doux = lambda k: (lambda k: k * k * (3 - 2 * k))(min(1, max(0, k)))
+# mots écrits : rien après x = 930, là où TikTok pose ses boutons
+L1, L2 = ['Celle-là,', 'je lui ai racontée.', 'Elle est sauvée.'], ['Celle-là, je la garde', 'pour moi.']; A = Pages(); doux = lambda k: (lambda k: k * k * (3 - 2 * k))(min(1, max(0, k)))
 interp = lambda t, *c: float(np.interp(t, *zip(*c)))
 def page(n, t):
     """L'image de la page n à l'instant t de la vidéo."""
     u, k = t - R[n], (t - R[n]) / (FIN[n] - R[n])
     if n == 'o2': return A.image(2, z=1 + .10 * k, vise=(548, 700), dx=1080 * (1 - doux(u / .24)))
-    if n == 'o3': return A.image(2, L1, interp(t, (w(16, 'Celle'), 0), (w(16, 'racontée', fin=True), 1), (w(16, 'Elle'), 1), (E[16], 2)), z=1.10 + .06 * k, vise=(540, 1010))
-    if n == 'p3': i = min(3, int(k * 4)); return A.image((0, 1, 4, 7)[i], L1, 2, z=1.02, vise=(540, 900), dx=1080 * (1 - doux((k * 4 - i) * 2.6)))
+    if n == 'o3': return A.image(2, L1, interp(t, (w(16, 'Celle'), 0), (w(16, 'Celle', fin=True), 1), (w(16, 'je'), 1), (w(16, 'racontée', fin=True), 2), (w(16, 'Elle'), 2), (E[16], 3)), z=1.10 + .06 * k, vise=(540, 1010))
+    if n == 'p3': i = min(3, int(k * 4)); return A.image((0, 1, 4, 7)[i], L1, 3, z=1.10, vise=(540, 1050), dx=1080 * (1 - doux((k * 4 - i) * 2.6)))
     if n == 'q1': return A.image('naissance', L2, interp(t, (w(18, 'Celle'), 0), (w(18, 'garde', fin=True), 1), (w(18, 'pour'), 1), (E[18], 2)), z=1.08 + .05 * k, vise=(540, 1010), calque=1, dx=1080 * (1 - doux(u / .2)))
     if n == 'q2': return A.image('naissance', L2, 2, z=1.04 + .14 * doux(k), vise=(540, 780), calque=1 - doux((u - .05) / .5))
     if n == 'q4': return A.image('naissance', z=2.1 + .45 * doux(k), vise=(500, 860))
