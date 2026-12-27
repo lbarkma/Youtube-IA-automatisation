@@ -61,7 +61,7 @@ def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix
     tmp = tempfile.mkdtemp(); ST.ecrire(mixer(voix, D, bruits, ambiances, musiques, bpm), tmp + '/s.wav'); caps = json.load(open(captions))
     J = re.compile(rf"^(\d+|{jaune})[!?.…,:»\s]*$" if jaune else r'^\d+$', re.I); vote = (choix[0][0], choix[0][1]) if choix else (1e9, 1e9)
     i = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-'], stdout=subprocess.PIPE)
-    o = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', tmp + '/s.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k',
+    o = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', tmp + '/s.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=.80:attack=2:release=60:level=disabled:latency=1', '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-aac_pns', '0', '-aac_tns', '0',   # limiteur + ces réglages : sans eux l'AAC ajoute des pointes au-dessus de 0 dB
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-map_metadata', '-1', '-movflags', '+faststart', '-shortest', sortie], stdin=subprocess.PIPE)
     lire = lambda: i.stdout.read(W * H * 3); tete = [lire() for _ in range(12)]; tete = tete[:5:-1] + tete[6:]; n = 0
     while True:
