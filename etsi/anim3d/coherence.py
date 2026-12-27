@@ -10,6 +10,8 @@ n'ajoute aucun événement que le texte ne dit pas.
 Deux niveaux :
 - controle_local(script) : vérifications sans IA (perso qui parle absent de la scène, geste à deux avec un absent,
   geste qui a un effet dans l'histoire alors que le texte n'en parle pas).
+- controle_ecriture(script) : phrases reliées, une image par réplique, chaque scène provoquée par une autre (27/12).
+  Champs attendus dans une longue : « voir » sur chaque réplique (ce qu'on voit), « lien » sur chaque scène sauf la 1re (sa cause) ;
 - controle_retention(script) : rythme mesurable (17/12) : ouverture sur le moment le plus fort, puis retour en arrière ;
   aucune scène de plus de 45 s dans les 2:30 premières.
 - controle(script) : Claude relit tout le script comme un spectateur et liste les vrais problèmes (avec une correction).
@@ -86,7 +88,7 @@ def _texte(script: dict) -> str:
         cast = ", ".join(sorted(sc.get("cast", {})))
         out.append(f"\n=== SCÈNE {si} — décor {sc.get('decor') or sc.get('set', '?')} — présents : {cast}")
         for li, ln in enumerate(sc.get("lines", [])):
-            extra = {k: ln[k] for k in ("do", "show", "lieu") if ln.get(k)}
+            extra = {k: ln[k] for k in ("do", "show", "lieu", "voir") if ln.get(k)}
             who = "VOIX OFF" if ln.get("who") == "narr" else ln.get("who")
             out.append(f"[{si}.{li}] [{int(t) // 60}:{int(t) % 60:02d}] {who} : {ln.get('text', '')}"
                        + (f"   (mise en scène : {json.dumps(extra, ensure_ascii=False)})" if extra else ""))
@@ -231,9 +233,61 @@ def controle_premiere_minute(script: dict) -> list[dict]:
     return res
 
 
+LIENS = re.compile(r"(?<!\w)(alors|sauf que|parce que|quand|jusqu'|pour|pendant|puis|mais|donc|dès que|du coup|comme)(?!\w)", re.I)
+MOTS_PAR_PHRASE_MIN = 6.5   # TOI « grand-mère » : 9,2 ; « Dernier humain » : 4,3 (Bryan, 27/12 : « texte bizarre et souvent incohérent »)
+PHRASES_COURTES_MAX = 0.25  # part des phrases de 3 mots ou moins : TOI 10 %, « Dernier humain » 43 %
+LIENS_POUR_1000_MIN = 17    # mots qui relient les phrases, comptés avec LIENS : TOI 20,3 pour 1 000 mots, « Dernier humain » 14,0, « déteste » v2 10,9
+JOUR_SEUL = re.compile(r"^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|le lendemain)( matin| midi| soir)?,", re.I)
+LIEUX_REVUS_MIN = 0.5       # part des scènes (après la 1re) dans un lieu déjà vu : « Dernier humain » donnait l'impression de vidéos collées
+
+
+def controle_ecriture(script: dict) -> list[dict]:
+    """Longues : phrases reliées (pas de style télégramme) et une image écrite en face de chaque réplique (champ « voir »)."""
+    if script.get("short"):   # pas d'exception pour « test » : « Dernier humain » portait ce drapeau et y échappait
+        return []
+    lignes = [(si, li, ln) for si, sc in enumerate(script.get("scenes", [])) for li, ln in enumerate(sc.get("lines", []))]
+    texte = " ".join(str(ln.get("text", "")) for _, _, ln in lignes)
+    mots = len(texte.split())
+    if mots < 1000:
+        return []
+    longueurs = [len(p.split()) for p in re.split(r"(?<=[.!?…])\s+", texte) if p.strip()]
+    res = []
+
+    def signale(probleme, correction, si=0, li=0, extrait=""):
+        res.append(dict(scene=si, ligne=li, texte=extrait, probleme=probleme, correction=correction))
+
+    moyenne, courtes = sum(longueurs) / len(longueurs), sum(n <= 3 for n in longueurs) / len(longueurs)
+    liens = len(LIENS.findall(texte)) / mots * 1000
+    if moyenne < MOTS_PAR_PHRASE_MIN or courtes > PHRASES_COURTES_MAX:
+        signale(f"texte haché : {moyenne:.1f} mots par phrase, {courtes:.0%} de phrases de 3 mots ou moins (TOI : 9,2 et 10 %).",
+                "regrouper les morceaux en vraies phrases : qui fait quoi, et ce que ça provoque")
+    if liens < LIENS_POUR_1000_MIN:
+        signale(f"phrases empilées : {liens:.0f} mots de liaison pour 1 000 mots (TOI : 20).",
+                "relier chaque phrase à la précédente : alors, sauf que, parce que, pour, quand")
+    sans = [(si, li, ln) for si, li, ln in lignes if not ln.get("voir")]
+    if sans:
+        si, li, ln = sans[0]
+        signale(f"{len(sans)} réplique(s) sans image écrite (champ « voir »).",
+                "écrire ce qu'on voit pendant la réplique ; si on ne trouve pas, la réplique est à couper", si, li, str(ln.get("text", "")))
+    scenes = script.get("scenes", [])
+    for i, sc in enumerate(scenes[1:], 1):
+        debut = str((sc.get("lines") or [{}])[0].get("text", ""))
+        if not sc.get("lien"):
+            signale("scène sans « lien » : rien ne dit quelle scène la provoque (effet « plusieurs vidéos collées »).",
+                    "écrire dans « lien » ce qui, dans une scène d'avant, provoque celle-ci ; sinon la couper", i, 0, debut)
+        elif JOUR_SEUL.match(debut) and not LIENS.search(debut):
+            signale("la scène s'ouvre sur un simple nom de jour.", "ouvrir sur la cause : « Comme tu n'as pas répondu, … »", i, 0, debut)
+    lieux = [re.sub(r"_(jour|nuit|soir|matin)$", "", str(sc.get("set") or sc.get("decor") or "?")) for sc in scenes]
+    revus = sum(lieu in lieux[:i] for i, lieu in enumerate(lieux) if i)
+    if len(lieux) > 1 and revus / (len(lieux) - 1) < LIEUX_REVUS_MIN:
+        signale(f"trop de lieux nouveaux : {len(set(lieux))} lieux pour {len(lieux)} scènes, {revus} scène(s) seulement dans un lieu déjà vu.",
+                "regrouper les scènes dans quelques lieux et y revenir")
+    return res
+
+
 def controle(script: dict) -> list[dict]:
     """Contrôle complet : local + rythme + relecture par Claude comme un spectateur sans contexte."""
-    res = controle_local(script) + controle_retention(script)
+    res = controle_local(script) + controle_retention(script) + controle_ecriture(script)
     from ..config import load_config
     from ..llm import ask_structured
     titre = script.get("title", "")
@@ -255,6 +309,6 @@ def rapport(problemes: list[dict]) -> str:
 
 if __name__ == "__main__":
     s = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    pb = controle_local(s) + controle_retention(s) if "--local" in sys.argv else controle(s)
+    pb = controle_local(s) + controle_retention(s) + controle_ecriture(s) if "--local" in sys.argv else controle(s)
     print(rapport(pb))
     sys.exit(1 if pb else 0)

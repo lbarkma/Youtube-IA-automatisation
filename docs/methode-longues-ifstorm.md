@@ -94,7 +94,7 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
 
 ## 8. L'écriture phrase par phrase
 
-- 2e personne, présent, phrases de 5 à 12 mots. Environ 215 mots par minute, soit 3 200 à 3 400 mots pour 15 min.
+- 2e personne, présent, phrases reliées de 9 mots en moyenne (« alors », « parce que », « sauf que »), pas de style télégramme (§23). Environ 215 mots par minute, soit 3 200 à 3 400 mots pour 15 min.
 - Environ la moitié du texte en répliques courtes entre persos.
 - Le narrateur commente avec un petit sarcasme : « Il a une haleine incroyable. Il veut plus que tu le touches. »
 - Montrer, pas expliquer : chaque phrase doit pouvoir devenir un plan.
@@ -521,3 +521,32 @@ On n'étire aucune scène : on ajoute des scènes qui ont chacune un gag complet
 - des indices que le héros interprète mal (onze conducteurs l'insultent, tous à 0) : le spectateur comprend avant lui ;
 - une scène calme juste avant la révélation (la cuisine dans le noir) et une après le climax (Papi et les lunettes) ;
 - tout ce qui est ajouté revient dans le montage souvenir, le climax ou l'épilogue. Une scène qu'on peut retirer sans rien casser est à retirer.
+
+## 23. Une histoire qu'on suit, pas des sketchs collés (27/12, retours de Bryan sur « Dernier humain »)
+
+Bryan : « on ne comprend pas tout », « le texte des personnages est bizarre », « on a l'impression que c'est plusieurs vidéos
+différentes assemblées en une seule ». Comparaison avec TOI « grand-mère » (Pzto4sN0fkM, texte entier et images) :
+
+| | TOI « grand-mère » | « Dernier humain » |
+|---|---|---|
+| mots par phrase | 9,2 | 4,2 |
+| phrases de 3 mots ou moins | 10 % | 46 % |
+| mots de liaison pour 1 000 mots | 20 | 14 |
+| lieux | autour de la même maison de 2:56 à 5:30 | 19 changements en 9 min 31, 12 lieux |
+| passage d'une scène à l'autre | la scène d'avant provoque la suivante | un nom de jour (« Lundi », « Mardi ») |
+
+Règles :
+1. **Le spectateur connaît le secret avant le héros**, dès la 1re minute. Sinon les répliques des autres semblent absurdes.
+2. **Chaque réplique se comprend sur le moment**, sans connaître la fin. Une phrase codée est à réécrire.
+3. **Une image écrite par réplique** (champ `voir`). Si on ne sait pas quoi montrer, on coupe la réplique.
+4. **Chaque scène est provoquée par une scène d'avant** (champ `lien`). Test : si on peut échanger deux scènes, le lien manque.
+   La 1re phrase dit la cause (« Comme tu n'as pas répondu, Mamie a appelé ta mère »), jamais un simple nom de jour.
+5. **Peu de lieux, et on y revient** : au moins la moitié des scènes dans un lieu déjà vu. Un lieu neuf doit servir plus tard.
+6. **Un objet ou une action passe la coupe** : le casque, le sachet de croissants, le sifflet dans la poche.
+7. **La logique du monde est dite** : qui, pourquoi, depuis quand. Une même scène montrée deux fois est identique.
+8. **Le héros agit** et gagne avec ce qu'il a appris dans des scènes légères.
+9. **Une seule bande musicale** pour toute la vidéo : elle change d'humeur, mais ne repart pas de zéro à chaque scène et ne
+   laisse pas de trou entre deux scènes. Même lumière et mêmes couleurs dans un lieu où l'on revient, même si on calcule par morceaux.
+
+Contrôle : `python -m etsi.anim3d.coherence <script.json> --local` (`controle_ecriture`) refuse les points 3, 4 et 5 et le texte haché.
+Les autres points se relisent à la main. Exemple : `data/longues/deteste_v3.json`.
