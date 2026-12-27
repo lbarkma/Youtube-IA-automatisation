@@ -357,6 +357,15 @@ def passoire_3d(nom='passoire'):
     return _groupe(nom, av)
 
 
+def reveil_3d(nom='reveil'):
+    """Le gros réveil du héros (rond rouge, cadran blanc, deux cloches), cadran vers la caméra : tourner autour de Y = il roule. Rayon 0,115, centre à l'origine."""
+    av = {o.name for o in bpy.data.objects}; r, b, n = uni('#ff4a4a', .3), uni('#fffdf4', .5), uni('#2d2350', .6); ja = uni('#ffc62e', .3, .5)
+    cylindre('rv_c', (0, .045, 0), .115, .115, .09, r, 44, .012, (0, -1, 0)); cylindre('rv_f', (0, -.046, 0), .092, .092, .006, b, 44, .001, (0, -1, 0)); [boule('rv_h', (.074 * math.cos(a), -.053, .074 * math.sin(a)), .008, n, (1, .3, 1), 10) for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
+    tuyau('rv_a', [(0, -.055, 0), (0, -.055, .058)], .006, n, 8); tuyau('rv_a', [(0, -.055, 0), (.036, -.055, -.022)], .007, n, 8); boule('rv_h', (0, -.055, 0), .012, n, (1, .4, 1), 12)
+    for k in (-1, 1): boule('rv_b', (k * .068, .0, .118), .042, ja, (1, .9, .85), 20); tuyau('rv_p', [(k * .060, 0, -.09), (k * .092, 0, -.138)], .011, n, 8)
+    tuyau('rv_n', [(-.05 + .10 * u, 0, .150 + .035 * math.sin(math.pi * u)) for u in np.linspace(0, 1, 11)], .007, n, 8); return _groupe(nom, av)
+
+
 def melon_3d(nom='melon'):
     """Le chapeau melon de l'inspecteur, posé sur l'origine."""
     av = {o.name for o in bpy.data.objects}; n = uni('#2b2f52', .55); cylindre('me_b', (0, 0, 0), .25, .25, .025, n, 44, .010); boule('me_d', (0, 0, .05), .165, n, (1, 1, .95), 32); cylindre('me_r', (0, 0, .025), .170, .168, .045, uni('#e8203a', .5), 44, .003); return _groupe(nom, av)
