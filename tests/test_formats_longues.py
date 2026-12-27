@@ -7,7 +7,7 @@ from intrus import doublons, formats, longue_publier
 from intrus.formats.mots_banque import MOTS
 
 DOSSIERS = [Path(formats.__file__).parents[1] / d for d in ("emojis", "emojis_quiz")]
-NOUVEAUX = [formats.PREMIERE + i for i, n in enumerate(formats.ROTATION) if n != formats.INTRUS]
+NOUVEAUX = [formats.PREMIERE + formats.ROTATION.index(n) for n in formats.AUTRES]
 
 
 def existe(e):
@@ -37,7 +37,9 @@ def test_format_publiable(seed, tmp_path):
 def test_edition_suivante_differente(seed):
     a = longue_publier.construire(seed)
     mod = formats.module(seed)
-    b = mod.build(seed + len(formats.ROTATION), vus=set(mod.contenu(a)))
+    suivante = next(s for s in range(seed + 1, seed + 20) if formats.nom_de(s) == formats.nom_de(seed))
+    assert suivante - seed > doublons.REPOS_FORMAT
+    b = mod.build(suivante, vus=set(mod.contenu(a)))
     assert not set(mod.contenu(a)) & set(mod.contenu(b))
     assert len(mod.contenu(b)) == len(mod.contenu(a))
 

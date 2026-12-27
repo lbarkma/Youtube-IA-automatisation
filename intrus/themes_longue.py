@@ -368,6 +368,7 @@ FOOD = {
     "intro": ["hamburger", "sushi", "croissant", "pancakes"],
 }
 
+from intrus import formats  # noqa: E402
 from intrus.chiffres import THEME as CHIFFRES  # noqa: E402
 
 # Ordre des éditions (graine 1 = Winter 13/12, 2 = Christmas 14/12, 3 = Animals 15/12).
@@ -385,21 +386,23 @@ SCHEDULE = [WINTER, CHRISTMAS, ANIMALS,
             OCEAN, FRUIT, CHIFFRES, CHRISTMAS2]
 # Après le 25/12 : ni Noël ni Winter. 12 thèmes qui tournent : un thème ne revient que 12 jours plus tard, avec des
 # grilles jamais montrées (longue.build) et le contrôle anti-doublon (intrus/doublons.py) avant chaque publication.
-# 23/12 : une longue sur deux est en chiffres et lettres (graines paires), donc un thème d'emojis revient tous les 26 jours.
+# 27/12 : « trouve l'intrus » n'est plus qu'une longue sur quatre (intrus/formats) ; parmi elles, une sur quatre est en chiffres
+# et lettres et les autres suivent AFTER dans l'ordre.
 AFTER = [VEGETABLES, SPACE, FARM, SPORTS, VEHICLES, FACES, GARDEN, OBJECTS, FOOD, ANIMALS, SWEETS, OCEAN, FRUIT]
 
 
 def _theme(seed: int) -> dict:
     if seed <= len(SCHEDULE):
         return SCHEDULE[seed - 1]
-    if seed % 2 == 0:
+    if seed < formats.PREMIERE:  # graine 14, déjà publiée
         return CHIFFRES
-    return AFTER[(seed - len(SCHEDULE)) // 2 % len(AFTER) - 1]
+    n = formats.rang_intrus(seed)
+    return CHIFFRES if n % 4 == 3 else AFTER[(n - n // 4) % len(AFTER)]
 
 
 def _edition(seed: int) -> tuple[dict, int]:
     th = _theme(seed)
-    return th, sum(1 for s in range(1, seed + 1) if _theme(s) is th)
+    return th, 1 + sum(1 for s in range(1, seed) if formats.nom_de(s) == formats.INTRUS and _theme(s) is th)
 
 
 def for_seed(seed: int) -> dict:
