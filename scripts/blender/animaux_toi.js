@@ -6,6 +6,8 @@
 //     "pose": [[0, "assis"], [2, "debout"]],            assis | debout (dressé sur ses pattes arrière, pattes avant posées à droite, haut ≈ 1,45 m)
 //     "expr": [[0, "juge"], [2, "leche"]],              content (langue, yeux ronds) | juge (paupières mi-closes) | triste (oreilles basses, yeux humides) | joie (yeux fermés, langue) | leche (grande langue qui lèche)
 //     "queue": [[0, 0], [2, 5]] } ] }                   battements par seconde
+// "espece": "chat" (27/12) : chat assis, de face, tête à y ≈ 545-770 → ob['tete'] = (545, 770). expr : juge (blasé, paupières lourdes) | content
+//     (yeux fermés, ronronne) | rond (yeux grands ouverts) | dort ; "regard": [[t, -1 à 1], …] où vont les pupilles ; queue lente (0,3 à 0,6).
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 
 const DESSIN = `
@@ -56,9 +58,49 @@ function tete(g, x, y, e, t, c, inc) {
   g.restore();
 }
 function collier(g, x, y, w, c, a = 0) { g.save(); g.translate(x, y); g.rotate(a); forme(g, () => { g.beginPath(); g.roundRect(-w, -13, 2 * w, 26, 12); }, c.collier, 7); forme(g, ell(g, w * .45, 26, 17, 17), '#ffc62e', 6); g.restore(); }
+function teteChat(g, x, y, e, t, c, look) {
+  g.save(); g.translate(x, y); g.rotate(Math.sin(t * 1.3) * .035);
+  for (const s of [-1, 1]) {   // oreilles pointues, l'une frémit
+    g.save(); g.translate(s * 66, -62); g.rotate(s * .16 + (s > 0 && t % 2.3 < .22 ? Math.sin(t * 60) * .10 : 0));
+    const tri = (k) => () => { g.beginPath(); g.moveTo(-44 * k, 22 * k); g.quadraticCurveTo(-s * 4 - 22 * k * (s > 0 ? .4 : 1), -58 * k, s * 14, -84 * k); g.quadraticCurveTo(s * 14 + 26 * k * (s > 0 ? 1 : .4), -46 * k, 44 * k, 22 * k); g.closePath(); };
+    forme(g, tri(1), c.poil); g.save(); g.translate(s * 2, 4); tri(.55)(); g.fillStyle = c.rose; g.fill(); g.restore(); g.restore();
+  }
+  const crane = () => { g.beginPath(); g.moveTo(-122, 6); g.bezierCurveTo(-122, -66, -66, -96, 0, -96); g.bezierCurveTo(66, -96, 122, -66, 122, 6); g.bezierCurveTo(122, 66, 66, 92, 0, 92); g.bezierCurveTo(-66, 92, -122, 66, -122, 6); g.closePath(); };
+  forme(g, crane, c.poil); g.save(); crane(); g.clip(); g.fillStyle = c.tache;   // rayures du front et des joues
+  for (const [a, w, h] of [[-30, 15, 40], [0, 17, 52], [30, 15, 40]]) { g.beginPath(); g.moveTo(a - w / 2, -100); g.lineTo(a + w / 2, -100); g.quadraticCurveTo(a + w * .3, -100 + h * .7, a * .8, -100 + h); g.quadraticCurveTo(a - w * .3, -100 + h * .7, a - w / 2, -100); g.fill(); }
+  for (const s of [-1, 1]) for (const k of [0, 1]) { g.beginPath(); g.moveTo(s * 126, 6 + 26 * k); g.lineTo(s * 126, 20 + 26 * k); g.quadraticCurveTo(s * 100, 14 + 26 * k, s * 84, 10 + 24 * k); g.closePath(); g.fill(); }
+  g.fillStyle = c.clair; g.beginPath(); g.ellipse(-22, 46, 32, 26, 0, 0, TAU); g.ellipse(22, 46, 32, 26, 0, 0, TAU); g.ellipse(0, 66, 26, 22, 0, 0, TAU); g.fill(); g.restore();
+  g.save(); g.strokeStyle = INK; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 6; g.beginPath();   // museau : nez rose, bouche en w (à l'envers quand il juge)
+  if (e === 'juge') { g.moveTo(-24, 62); g.quadraticCurveTo(-10, 50, 0, 50); g.quadraticCurveTo(10, 50, 24, 62); } else { g.moveTo(-26, 50); g.quadraticCurveTo(-12, 66, 0, 48); g.quadraticCurveTo(12, 66, 26, 50); }
+  g.stroke(); g.lineWidth = 4.5; for (const s of [-1, 1]) for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(s * 58, 40 + 9 * k); g.quadraticCurveTo(s * 100, 34 + 14 * k, s * 146, 36 + 22 * k + 2 * Math.sin(t * 2 + k)); g.stroke(); } g.restore();
+  forme(g, () => { g.beginPath(); g.moveTo(-13, 24); g.quadraticCurveTo(0, 18, 13, 24); g.quadraticCurveTo(8, 38, 0, 40); g.quadraticCurveTo(-8, 38, -13, 24); g.closePath(); }, c.rose, 5);
+  const cl = (t + .4) % 3.4 < .20;
+  for (const s of [-1, 1]) {
+    const X = s * 50, Y = -4; g.save(); g.strokeStyle = INK; g.lineCap = 'round';
+    if (e === 'content' || e === 'dort' || cl) { g.lineWidth = 8; g.beginPath(); e === 'content' && !cl ? g.arc(X, Y + 14, 22, Math.PI * 1.12, Math.PI * 1.88) : g.arc(X, Y - 10, 22, Math.PI * .15, Math.PI * .85); g.stroke(); }
+    else {
+      g.beginPath(); g.ellipse(X, Y, 29, 30, 0, 0, TAU); g.save(); g.fillStyle = c.oeil; g.fill(); g.clip(); g.fillStyle = INK; g.beginPath(); g.ellipse(X + look * 11, Y + 3, e === 'rond' ? 17 : 11, 23, 0, 0, TAU); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.ellipse(X + look * 11 - 6, Y - 6, 6, 8, 0, 0, TAU); g.fill();
+      if (e === 'juge') { g.fillStyle = c.poil; g.beginPath(); g.moveTo(X - 40, Y - 44); g.lineTo(X + 40, Y - 44); g.lineTo(X + 40, Y - 2 - s * 4); g.lineTo(X - 40, Y - 2 + s * 4); g.closePath(); g.fill(); g.lineWidth = 9; g.beginPath(); g.moveTo(X - 34, Y - 2 + s * 4); g.lineTo(X + 34, Y - 2 - s * 4); g.stroke(); }
+      g.restore(); g.lineWidth = 7; g.beginPath(); g.ellipse(X, Y, 29, 30, 0, 0, TAU); g.stroke();
+    }
+    g.restore();
+  }
+  g.restore();
+}
+function chat(g, P, t, e, q, c) {   // assis de face, la queue enroulée dont le bout bat
+  const r = Math.sin(t * 2.6) * 3, b = Math.sin(t * q * TAU), look = at(P.regard, t, 0);
+  tube(g, [[388, 930], [478, 936], [506, 868 - 10 * b], [470 + 26 * b, 800 - 12 * b]], 34, c.poil); tube(g, [[486 + 8 * b, 836 - 11 * b], [470 + 26 * b, 798 - 12 * b]], 32, c.tache);
+  const corps = () => { g.beginPath(); g.moveTo(236, 730 + r); g.bezierCurveTo(196, 800, 168, 890, 190, 940); g.bezierCurveTo(214, 976, 386, 976, 410, 940); g.bezierCurveTo(432, 890, 404, 800, 364, 730 + r); g.closePath(); };
+  forme(g, corps, c.poil); g.save(); corps(); g.clip(); g.fillStyle = c.tache; for (const s of [-1, 1]) for (const k of [0, 1, 2]) { g.beginPath(); g.ellipse(300 + s * 122, 830 + 40 * k, 34, 8, s * .35, 0, TAU); g.fill(); }
+  g.fillStyle = c.clair; g.beginPath(); g.ellipse(300, 822, 46, 76, 0, 0, TAU); g.fill(); g.restore();
+  for (const s of [-1, 1]) { tube(g, [[300 + s * 30, 850], [300 + s * 34, 940]], 40, c.poil); forme(g, ell(g, 300 + s * 36, 952, 36, 21), c.clair); g.save(); g.strokeStyle = INK; g.lineWidth = 4.5; g.lineCap = 'round'; for (const k of [-10, 6]) { g.beginPath(); g.moveTo(300 + s * 36 + k, 950); g.lineTo(300 + s * 36 + k + 1, 962); g.stroke(); } g.restore(); }
+  collier(g, 300, 760 + r, 62, c); teteChat(g, 300, 662 + r, e, t, c, look);
+}
 window.render = (P, f, fps, K, M) => {
   const cv = document.getElementById('c'), g = cv.getContext('2d'), t = f / fps, e = at(P.expr, t, 'content'), pose = at(P.pose, t, 'assis'), q = at(P.queue, t, 2), c = Object.assign({ poil: '#eeb066', tache: '#a8602e', clair: '#fff0d6', collier: '#e8203a' }, P.couleurs);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, M * K, 0);
+  if (P.espece === 'chat') { chat(g, P, t, e, q, Object.assign({ poil: '#8f96bd', tache: '#5d6394', clair: '#ffffff', rose: '#ff9db4', oeil: '#ffe36a', collier: '#e8203a' }, P.couleurs)); return cv.toDataURL('image/png'); }
   const wag = Math.sin(t * q * TAU) * (q ? .42 : 0), r = Math.sin(t * 3.4) * 3;
   if (pose === 'debout') {
     const b = Math.abs(Math.sin(t * 9)) * 7;
