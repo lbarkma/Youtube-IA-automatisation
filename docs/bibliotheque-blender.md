@@ -103,6 +103,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - `exemples/dernier_humain/0_bande.py` : une seule bande dans l'ordre du script, à partir de plusieurs enregistrements, effet robot par personnage, mots datés par la réécoute (bien plus juste que l'estimation).
 - `assembler_script(…, complete=True, souffle=.16)` : la bande a déjà toutes les répliques ; `souffle` ajoute un petit silence après chacune.
 - `exemples/dernier_humain/6_longue.py images voix sortie` : tous les chapitres au même volume, −14 LUFS, plus `fond.m4a` (sans voix) et `repliques.json` pour les autres langues.
+- `.github/monter_longue.json` → `scripts/monter_longue.py` : chapitres + son, couleurs bt709 pour YouTube, dépose l'asset final. Puis `scripts/blender/planche_son.py video repliques.json dossier` : une image par réplique avec son texte, à regarder en entier avant de publier.
 - Rendu partagé avec un autre fil : `"machines": 10` dans `.github/blender_scene.json`.
 
 ### Son d'un chapitre de longue (24/12)
