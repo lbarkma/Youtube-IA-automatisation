@@ -34,5 +34,6 @@
  ],
  "ecoute": true,
  "voix_go": true,
- "fond_asset": "dernier_humain_fond.m4a"
+ "fond_asset": "dernier_humain_fond.m4a",
+ "fond_pret": true
 }

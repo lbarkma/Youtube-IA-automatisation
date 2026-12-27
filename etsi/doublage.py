@@ -7,7 +7,8 @@
 Le JSON : {"nom", "lang": "es", "minutage": chemin, "fond": chemin (musique + bruitages SANS voix, durée exacte de la vidéo),
 "voix": {rôle: F|FA|G|H|V|id}, "personnages": {rôle: "qui c'est"}, "lignes": traduction relue (facultatif : [texte, …] ou [{trad}, …])}.
 Facultatif : "robots": {rôle: dose} (même effet que la piste française, scripts/blender/voix_robot.py), "robots_sauf": [n° de réplique sans effet],
-"essai": [n° de réplique] (ne paie que ces répliques, pour choisir les voix), "ecoute": true (Whisper réécoute chaque voix, sans crédit).
+"essai": [n° de réplique] (ne paie que ces répliques, pour choisir les voix), "ecoute": true (Whisper réécoute les voix nouvelles, sans crédit).
+"fond_pret": true si le fond sort de 6_longue.py (volume final, déjà baissé sous les voix) : seul le volume des voix est réglé.
 Sans « fond » : la piste sort avec les voix seules, pour contrôle ; relancée avec le fond, elle ne repaie rien.
 Minutage accepté : liste [{t, dur, who, text}] (longue_auto), {"duree", "lignes": [{t0, t1, qui, texte}]} (Blender),
 {"duration", "lines": [{start, end, who, text}]} (voix_main) ou [{debut, fin, qui, texte}] (repliques.json des longues par chapitres).
@@ -175,6 +176,12 @@ def en_robot(wav: Path, dose: float) -> None:
                    input=x.tobytes(), check=True)
 
 
+def lufs(son: Path) -> float | None:
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(son), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mes = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
+    return float(mes[-1]) if mes else None
+
+
 def ecouter(segs: list[AudioSegment], textes: list[str], ns: list[int], lang: str) -> list[str]:
     """Whisper réécrit ce qu'il entend dans chaque voix : balise lue à voix haute, mot avalé, mauvaise langue."""
     import difflib
@@ -201,7 +208,7 @@ def ecouter(segs: list[AudioSegment], textes: list[str], ns: list[int], lang: st
 
 
 def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fond: Path | None, duree: float,
-          out: Path, nom: str, robots: dict[int, float] | None = None) -> tuple[Path, list[WordTiming], list[str]]:
+          out: Path, nom: str, robots: dict[int, float] | None = None, fond_pret: bool = False) -> tuple[Path, list[WordTiming], list[str]]:
     """Pose chaque voix à l'instant de la réplique française, ajoute le fond, renvoie (piste, mots, avertissements)."""
     calees = out / "calees"
     calees.mkdir(exist_ok=True)
@@ -231,20 +238,33 @@ def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fon
              "-map", "[a]", "-t", f"{duree}", bande])
         bandes.append(bande)
     ins = [y for b in bandes for y in ("-i", str(b))]
-    n, brut = len(bandes), out / "brut.wav"
+    n, brut, final = len(bandes), out / "brut.wav", out / f"{nom}.m4a"
     entree_fond = ["-i", fond] if fond else ["-f", "lavfi", "-t", f"{duree}", "-i", "anullsrc=r=48000:cl=stereo"]
-    run(["ffmpeg", "-y", "-loglevel", "error", *ins, *entree_fond, "-filter_complex",
-         "".join(f"[{j}:a]" for j in range(n)) + f"amix=inputs={n}:normalize=0,aformat=channel_layouts=stereo,asplit=2[v][k];"
-         f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={duree}[f];"
-         "[f][k]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[fd];[v][fd]amix=inputs=2:normalize=0[o]",
-         "-map", "[o]", "-ar", "48000", "-t", f"{duree}", brut])
-    # -14 LUFS par simple gain + limiteur (le loudnorm dynamique fait pomper le souffle, retour de Bryan 13/12)
-    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(brut), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
-    mes = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
-    gain = max(-12.0, min(12.0, -14.0 - float(mes[-1]))) if mes else 0.0
-    final = out / f"{nom}.m4a"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", brut, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:attack=5:release=60:level=disabled",
-         "-c:a", "aac", "-b:a", "192k", "-t", f"{duree}", final])
+    voix_f = "".join(f"[{j}:a]" for j in range(n)) + f"amix=inputs={n}:normalize=0,aformat=channel_layouts=stereo"
+    fond_f = f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={duree}"
+    limite = "alimiter=limit=0.89:attack=5:release=60:level=disabled"
+    if fond and fond_pret:
+        # fond déjà au volume final et déjà baissé sous les voix françaises : on ne règle que les voix, jusqu'à -14 LUFS au total
+        gain = 2.5
+        for _ in range(4):
+            run(["ffmpeg", "-y", "-loglevel", "error", *ins, *entree_fond, "-filter_complex",
+                 f"{voix_f},volume={gain:.2f}dB[v];{fond_f}[f];[v][f]amix=inputs=2:normalize=0,{limite}[o]",
+                 "-map", "[o]", "-ar", "48000", "-t", f"{duree}", brut])
+            ecart = -14.0 - (lufs(brut) or -14.0)
+            if abs(ecart) < 0.15:
+                break
+            gain = max(-12.0, min(12.0, gain + ecart))
+        finition = "anull"
+    else:
+        run(["ffmpeg", "-y", "-loglevel", "error", *ins, *entree_fond, "-filter_complex",
+             f"{voix_f},asplit=2[v][k];{fond_f}[f];"
+             "[f][k]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[fd];[v][fd]amix=inputs=2:normalize=0[o]",
+             "-map", "[o]", "-ar", "48000", "-t", f"{duree}", brut])
+        # -14 LUFS par simple gain + limiteur (le loudnorm dynamique fait pomper le souffle, retour de Bryan 13/12)
+        mes = lufs(brut)
+        gain = max(-12.0, min(12.0, -14.0 - mes)) if mes is not None else 0.0
+        finition = f"volume={gain:.2f}dB,{limite}"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", brut, "-af", finition, "-c:a", "aac", "-b:a", "192k", "-t", f"{duree}", final])
     brut.unlink()
     return final, mots, soucis
 
@@ -290,6 +310,7 @@ def main(argv: list[str] | None = None) -> int:
     modele = "essai" if a.dry_run else str(base.get_path("voice.model_id", ""))
     ids = [id_voix(x["who"], d.get("voix", {}), lang) for x in lignes]
     fichiers = [cache_voix(out / "voix", t, v, x["emo"], modele) for t, v, x in zip(textes, ids, lignes)]
+    neuves = [i for i, f in enumerate(fichiers) if not deja_payee(f)]
     paye = sum(len(t) for t, f in zip(textes, fichiers) if deja_payee(f))
     besoin, longues = devis(textes, places, paye)
     bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} déjà payés)."]
@@ -313,15 +334,15 @@ def main(argv: list[str] | None = None) -> int:
         if ok:
             voice = get_voice(cfg, a.dry_run)
             segs = [dire(voice, t, v, x["emo"], f) for t, v, x, f in zip(textes, ids, lignes, fichiers)]
-            final, mots, soucis = piste(segs, lignes, places, fond, duree, out, nom, robots)
+            final, mots, soucis = piste(segs, lignes, places, fond, duree, out, nom, robots, d.get("fond_pret") is True)
             build_srt([m.model_copy(update={"word": strip_emotion_tags(m.word)}) for m in mots if strip_emotion_tags(m.word).strip()],
                       out / f"{nom}.srt")
             bilan.append(f"Piste prête : {final.name} ({media_duration(final):.2f} s pour {duree:.2f} s).")
             if not fond:
                 bilan.append("VOIX SEULES : il manque le fond (musique + bruitages sans voix, à la durée exacte de la vidéo), ne pas publier.")
             bilan += soucis
-            if d.get("ecoute") and not a.dry_run:
-                bilan += ecouter(segs, textes, [x["n"] for x in lignes], lang)
+            if d.get("ecoute") and neuves and not a.dry_run:
+                bilan += ecouter([segs[i] for i in neuves], [textes[i] for i in neuves], [lignes[i]["n"] for i in neuves], lang)
         else:
             code = 1
     texte = "\n".join(bilan)

@@ -69,4 +69,4 @@ jobs:
         if: always()
         run: |
           if ls sortie/voix/*.mp3 >/dev/null 2>&1; then tar -cf "sortie/$NOM.voix.tar" -C sortie/voix .; fi
-          for f in sortie/"$NOM".* sortie/"$NOM"_essai.*; do [ -f "$f" ] && gh release upload rendus-3d "$f" --clobber; done
+          for f in sortie/"$NOM".* sortie/"$NOM"_essai.*; do if [ -f "$f" ]; then gh release upload rendus-3d "$f" --clobber; fi; done

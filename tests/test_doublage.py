@@ -74,3 +74,17 @@ def test_essai_ne_paie_que_les_repliques_choisies(tmp_path, monkeypatch):
     p.write_text(json.dumps({**json.loads(p.read_text()), "essai": [1]}))
     assert D.main([str(p), str(tmp_path / "o"), "--dry-run"]) == 0
     assert (tmp_path / "o/essai_es_essai.bilan.md").read_text().startswith("1 répliques")
+
+
+def test_fond_pret_ne_touche_pas_au_fond(tmp_path):
+    voix, fond = tmp_path / "v.wav", tmp_path / "f.m4a"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=300:r=48000", "-t", "2", "-ac", "1", voix])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=900:r=48000", "-t", "8", "-af", "volume=-12dB", "-ac", "2", fond])
+    final, _, _ = D.piste([D.AudioSegment(path=str(voix), duration=2, words=[])], [{"n": 0, "t": 1.0, "fin": 3.0, "who": "narr"}], [6.9],
+                          fond, 8.0, tmp_path, "x", fond_pret=True)
+    fin = tmp_path / "fin.wav"
+    avant = tmp_path / "avant.wav"
+    for src, w in ((final, fin), (fond, avant)):
+        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "4", "-i", src, "-t", "3", w])
+    assert abs(D.lufs(fin) - D.lufs(avant)) < 0.5
+    assert abs(D.lufs(final) + 14) < 1.5
