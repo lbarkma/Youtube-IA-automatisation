@@ -44,6 +44,7 @@ const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête dep
   supplie: [0.24, 0.42, -0.40, 0.10], facepalm: [0.24, 0.10, -0.40, -0.62], chut: [-0.30, 0.56, -0.44, 0.06],
   frotte: [0.20, 0.46, -0.36, 0.28], oreille: [0.58, -0.10, 0.10, -0.70], sangle: [0.12, 0.32, 0.00, 0.10],
   index_haut: [0.40, 0.10, 0.44, -0.62], dos: [0.10, 0.50, -0.10, 0.70], tend: [0.36, 0.26, 0.78, 0.20],
+  claque: [-0.35, 0.40, -1.80, 0.10],   // 27/12 bras lancé à travers le corps : tape l'objet que tient l'autre main
   danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00],
 };
 // forme de la main et poing pour une pose (le reste : main ouverte)
@@ -63,7 +64,7 @@ const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche
 // "jambes": [[t, "choc"], …] l'impose ; sinon la posture est DÉDUITE du geste et de l'expression. "jambes": false = ancien corps droit.
 const JAMBES = { droit: [0.05, 0, 0, 1.05], hanche: [0.12, 2, 16, 1.2], choc: [0.42, -9, -14, 1.45], penche: [0.26, 9, 12, 1.4], fier: [0.03, -4, 0, 1.35],
   effort: [0.6, -16, -30, 1.7], fatigue: [0.2, 7, 6, 1.0], accroupi: [1, 12, 0, 1.5], saute: [0.12, 0, 0, 1.3], danse: [0.3, 0, 0, 1.45] };
-const DEDUIT = { saute: ['victoire'], danse: ['danse'], penche: ['tend', 'montre', 'pointe', 'visiere', 'filme'], hanche: ['hanche', 'mains_hanches', 'index_haut', 'menton', 'reflechit', 'gratte', 'pouce'] };
+const DEDUIT = { saute: ['victoire'], danse: ['danse'], penche: ['tend', 'claque', 'montre', 'pointe', 'visiere', 'filme'], hanche: ['hanche', 'mains_hanches', 'index_haut', 'menton', 'reflechit', 'gratte', 'pouce'] };
 const DEDUIT_EXPR = { choc: ['shock', 'scared', 'fear', 'panic'], fatigue: ['tired', 'sad', 'sleepy'] };
 
 // Objets DESSINÉS dans le gant (toi2d appelle window.__propSprite.get(nom) → { img, w, h } en mètres).

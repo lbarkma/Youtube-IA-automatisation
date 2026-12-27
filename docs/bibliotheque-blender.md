@@ -148,6 +148,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Lecture de la frise lente (1 s par image dans un grand décor) : `scene_main.sans_decor` met de côté tout ce qui ne bouge pas pendant `orienter` (260 s → moins de 90 s sur la place).
 - Deux cartes qui se touchent (câlin) : au moins 0,18 m d'écart en y, sinon l'une coupe le visage de l'autre d'un trait vertical.
 - Un décor dont la lettre n'est pas dans `temps.py` dessinait toutes les cartes de la vidéo pour rien : `Scene` s'arrête maintenant avec un message.
+- Coup, claque, choc sur du dur : `FX.choc(sc, fps, t0, pos)` (étoile de BD cernée d'encre + traits), jamais `poussiere` en couleur (on voit des boules jaunes). Geste `claque` (cartes_toi.js) : le bras traverse le corps et tape l'objet tenu par l'autre main ; étoile posée sur cet objet. Exemple : dernier_humain/ch3 plans i1 et i2.
 - Nuage d'impact en gros plan : `FX.poussiere(..., ecart=.6)`, sinon on voit des boules blanches séparées.
 - Grand objet tenu qui cache le pouce ou l'écran : 4e valeur de l'objet dans `cartes_toi.js` = `bord` (part de la largeur entre la main et le centre, 0.34 par défaut, 0.45 = tenu par le bord). Les copies en miroir `nom_m` la gardent.
 - Visage bleu à l'ombre : un héros au visage peint placé à l'ombre a besoin de sa propre carte `RO.hero('hero_o', ombre=True)`, visible seulement pendant ces plans.
