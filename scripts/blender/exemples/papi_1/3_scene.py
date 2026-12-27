@@ -22,7 +22,11 @@ class Mur:
     def __init__(self, P): self.P = P; self.v = {i: None for i in range(10)}
     def met(self, t, i, v, dure):
         if self.v[i] != v: DP.efface(self.P, FPS, i, t, v, dure); self.v[i] = v
-    def allume(self, t, quelles): [self.met(t - 1.6 / FPS, i, int(i in quelles), .01) for i in range(10)]
+    def allume(self, t, quelles):   # change pile à la 1re image du plan : une image trop tôt, on voit un éclair juste avant la coupe
+        for i in range(10):
+            v = int(i in quelles)
+            if self.v[i] is None: self.P['photos'][i].default_value = v; self.P['photos'][i].keyframe_insert('default_value', frame=1); self.v[i] = v
+            else: self.met(t - 1 / FPS, i, v, .01)
     def part(self, t, *ii, pas=.12, dure=.3): [self.met(t + pas * k, i, 0, dure) for k, i in enumerate(ii)]
     def vient(self, t, *ii, pas=.08, dure=.2): [self.met(t + pas * k, i, 1, dure) for k, i in enumerate(ii)]
 
