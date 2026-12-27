@@ -205,6 +205,14 @@ def _prise(x, y, z, coul, rot=0.0):
     av = {o.name for o in bpy.data.objects}; boite('pr', (-.11, -.05, -.14), (.11, 0, .14), uni(coul, .4), .02); cylindre('pr_c', (0, -.05, -.01), .065, .065, .015, uni('#fff6e4', .4), 24, .004, (0, -1, 0)); [boule('pr_t', (s * .022, -.068, -.01), .009, uni(ENCRE, .4), seg=8) for s in (-1, 1)]; boule('pr_v', (0, -.055, .095), .018, uni('#5aff8a', .2, 0, 2.5), seg=10); return _groupe('prise', av, (x, y, z), rot)
 
 
+def serviette_poubelle(k, pos, t0, t1, plage, pris=None):
+    """La serviette de Monsieur Boulon tombe en planant (t0 → t1), se pose sur le croissant et pend au bord de la poubelle."""
+    from physique_toi import tissu_tombe
+    px, py = pos[:2]; _effacer('pp_s')
+    ob = tissu_tombe('pp_serviette', (px + .01, py + .10, .823), (.40, .31), (uni('#ff8fa8', .85), uni('#fff6ee', .85)), [o for o in bpy.data.objects if o.name.split('.')[0] == 'pp_c'], k.F(t0), k.F(t1), .9, (px, py, .262), retire=k.F(pris) if pris else None)
+    k.voir([ob], plage); return ob
+
+
 def boulangerie(sc):
     """La boulangerie de Monsieur Boulon : mêmes meubles que decor_boulangerie, des boulons au milieu des pains, la poubelle toute propre."""
     import decor_boulangerie as BO

@@ -151,7 +151,7 @@ if s.dec == 'P':
 if s.dec == 'B':
     P = LR.boulangerie(s.sc); LR.lumiere(s.sc); px, py, pz = P['poubelle']; BA, BP = (-.62, 3.28, .02), (1.18, 3.22, .02); s.cartes(JS, {'boulon': BA}); s.placer('boulon', [(0, BA), (R['y2'], BP)])
     c, t = k.groupe('chute_cr', 'pp_c'), w(24, 'croissant') + .45; k.bouger(c, [(0, (0, 0, 1.1)), (t - .34, (0, 0, 1.1)), (t, (0, 0, 0)), (t + .10, (0, 0, .07)), (t + .20, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_c')], (t - .34, D))
-    q, t = k.groupe('chute_se', 'pp_s'), R['y3'] + .55; k.bouger(q, [(0, (0, 0, .9)), (R['y3'], (0, 0, .9)), (t - .2, (.08, 0, .35)), (t, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_s')], (R['y3'], D))
+    LR.serviette_poubelle(k, P['poubelle'], R['y3'] - .15, R['y3'] + .70, (R['y3'], D))
     pres('y1', BA, d=1.65, dx=.35, vise=1.38, z=1.50, av=.16, lens=31, focus=co('boulon')); fixe('y2', (2.75, .85, 1.62), (1.38, 2.75, 1.26), lens=27, fstop=5.6); S('y3', (1.35, 1.32, 1.60), (1.45, 1.42, 1.52), (px, py, .88), lens=33, fstop=5.6)
     s.C.installer(); VISE = {'boulon': [[0, (0, 1.5, 1.4)], [R['y2'], (2.6, 1.2, 1.4)]]}
 
