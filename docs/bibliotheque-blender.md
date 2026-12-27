@@ -37,6 +37,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
   Le texte d'un objet tenu (facture, tickets, console) se lit toujours à l'endroit, même quand le perso regarde à gauche. Un geste mal écrit arrête le dessin avec la liste des gestes possibles.
 - Objets tenus du 27/12 : `bebe` (emmailloté, pose des deux bras `BERCE` dans `exemples/maman_1`), `guitare` (en bandoulière, pose `JOUE` : une main sur le manche, l'autre gratte), `affiche` (concours, déchirée).
   Un objet dessiné doit tenir dans 256 × 256, sinon il est coupé net : le réduire et augmenter sa taille max (3e valeur de `SPR`).
+- Avant de livrer : `python scripts/blender/eclair.py <exemple> montage.mp4`. Il signale l'éclair d'une image quand un réglage du plan suivant change une image trop tôt. Un changement à une coupe se cale sur la 1re image du nouveau plan, pas avant.
 - Volumes posés l'un sur l'autre : jamais deux faces exactement au même plan (Blender y fait des taches noires) ; décaler d'un millimètre.
 - `chiffres_toi.py` : chiffre au-dessus de la tête (« 3 fois », « 37 mensonges », « 128 battements ») ou étiquette « SECRET » (`fois='secret'` ; `Chiffres(bandeau='RÉSOLUTION')` pour un autre mot).
   Le chiffre disparaît avec son perso, et quand la tête sort du cadre.
