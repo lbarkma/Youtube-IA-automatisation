@@ -32,23 +32,7 @@
   193,
   195
  ],
- "essai": [
-  0,
-  1,
-  107,
-  138,
-  50,
-  35,
-  52,
-  155,
-  44,
-  38,
-  167,
-  81,
-  91,
-  72,
-  183
- ],
  "ecoute": true,
- "voix_go": true
+ "voix_go": true,
+ "fond_asset": "dernier_humain_fond.m4a"
 }
