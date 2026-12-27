@@ -12,6 +12,7 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 #  "montage_v": "montage_v.json",   # option : 2e montage, 9:16 (Shorts), à partir d'une autre caméra de la même scène → NAME_v.mp4
 #  "machines": 10,                  # option : jamais plus de 10 machines à la fois (20 par défaut), pour en laisser à un autre rendu
 #  "ech": 5, "debruit": "FAST",     # option : presque 2 fois plus rapide, écart invisible (comparé le 27/12) ; sans : 8 échantillons, HIGH
+#  "sans_montage": true,            # option : seulement des images (un lot d'un long chapitre) ; le montage vient avec un dernier rendu "completer" + "base": [tous les lots]
 #  "completer": true,               # option, avec "base" : ne rend que les images de "rendus" absentes des runs de base (machine coupée en route)
 #  "base": 50703843584}    # option : reprend les images de ce run (ou d'une liste de runs, du plus ancien au plus récent) ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
 # La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
@@ -40,6 +41,7 @@ jobs:
     outputs:
       morceaux: ${{ steps.p.outputs.morceaux }}
       machines: ${{ steps.p.outputs.machines }}
+      montage: ${{ steps.p.outputs.montage }}
     steps:
       - uses: actions/checkout@v4
       - name: Images déjà faites (option completer)
@@ -65,14 +67,14 @@ jobs:
                   for n in (3, 4):
                       p = f'/tmp/faites/{cam}/f{f:0{n}d}.jpg'
                       if os.path.exists(p) and os.path.getsize(p) > 5000 and open(p, 'rb').read()[-2:] == b'\xff\xd9': return True
-              tout = [x for x in tout if not faite(*x)]; print('à refaire :', len(tout), tout[:400], file=sys.stderr)
+              tout = [x for x in tout if not faite(*x)] or tout[:1]; print('à refaire :', len(tout), tout[:400], file=sys.stderr)
           n = max(1, min(int(c.get('chunks', 20)), len(tout))); pas = -(-len(tout) // n)
           m = []
           for i in range(0, len(tout), pas):
               part = tout[i:i + pas]; d = {}
               for cam, f in part: d.setdefault(cam, []).append(f)
               m.append(';'.join(f"{cam}:{','.join(map(str, fs))}" for cam, fs in d.items()))
-          print('morceaux=' + json.dumps(m)); print('machines=' + str(max(1, min(20, int(c.get('machines', 20))))))
+          print('morceaux=' + json.dumps(m)); print('montage=' + ('non' if c.get('sans_montage') else 'oui')); print('machines=' + str(max(1, min(20, int(c.get('machines', 20))))))
           PY
 
   rendu:
@@ -124,8 +126,8 @@ jobs:
           retention-days: 3
 
   montage:
-    needs: rendu
-    if: ${{ always() && (needs.rendu.result == 'success' || inputs.reprendre) }}
+    needs: [plan, rendu]
+    if: ${{ always() && ((needs.rendu.result == 'success' && needs.plan.outputs.montage != 'non') || inputs.reprendre) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
