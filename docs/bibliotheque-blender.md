@@ -89,6 +89,13 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Réplique ajoutée après coup dans un chapitre déjà réglé : `Temps(__file__, ajouts=(2,))` la sort de la numérotation (`m.AJ[0]`), les autres gardent leur numéro.
 - `montage_chap.py chN` écrit `montage.json` et la demande de rendu GitHub. Contrôle avant rendu : milieu, début (4 %) et fin (95 %) de chaque plan.
 
+### Rendu rapide et par lots d'une longue (27/12)
+
+- `.github/blender_scene.json` : `"ech": 5, "debruit": "FAST"` = environ 37 s par image en 1080p au lieu de 67, écart invisible (comparé côte à côte sur deux décors).
+- Un long chapitre se rend en lots d'environ 115 images par machine (`"sans_montage": true`), puis un dernier rendu `"completer": true` + `"base": [tous les lots]` ne calcule que les images absentes et fait le montage.
+- Refaire quelques plans : `"rendus"` ne liste que ces images et `"base"` les lots d'avant, du plus ancien au plus récent (le plus récent gagne).
+- Relire chaque chapitre sur planches (1 image sur 6 + la 1re de chaque plan), puis regarder image par image les endroits où quelque chose tombe, se pose ou change de main.
+
 ### Voix d'une longue (26/12)
 
 - Un personnage = une voix. Deux personnages qui partagent une voix se confondent dès qu'ils sont dans la même scène : vérifier la table des voix avant d'enregistrer.
@@ -120,6 +127,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 ## Pièges
 
 - Deux cartes à moins de 8 cm l'une de l'autre en profondeur se traversent. Devant un meuble (frigo, mur), baisser `cartes_toi.INCLINE_MAX`.
+- Un tissu (serviette, nappe, foulard) ne tombe jamais raide : `physique_toi.tissu_tombe(nom, centre, taille, mats, dessous, f0, f1, bord=, retire=)`. Il plane, épouse ce qu'il recouvre, pend au bord, et retombe à plat quand on prend l'objet qui était dessous.
 - Un bras trop bas est caché par la table : monter les mains au-dessus du plateau.
 - Le chiffre doit être déjà en place à la 1re image : `final_short.py` s'en occupe.
 - Pousser `.github/blender_scene.json` ou `.github/rendu3d.json` lance un rendu. Plusieurs rendus d'une même branche peuvent tourner ensemble (20 machines au total).
