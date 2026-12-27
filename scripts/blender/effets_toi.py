@@ -3,7 +3,6 @@
     import effets_toi as FX
     FX.trainee(sc, fps, t0, (x0, y0, z0), (x1, y1, z1), dur=.45)     # traits lumineux derrière un perso qui vient de filer de p0 à p1
     FX.poussiere(sc, fps, t0, (x, y, z))                             # « pouf » au sol au départ ou à l'arrivée
-    FX.choc(sc, fps, t0, (x, y, z))                                  # coup, claque, choc sur du dur : étoile de BD cernée d'encre + traits qui jaillissent
     FX.fumee(sc, fps, [(t0, t1)], (x, y, z))                         # volutes qui montent (feuille brûlante, plat chaud…)
 """
 import math
@@ -53,29 +52,6 @@ def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1, e
         a = math.pi * 2 * i / n; o = boule('pouf', (0, 0, 0), r * g.uniform(.6, 1.15), m, seg=16); o.visible_shadow = False; d = g.uniform(.22, .48) * ecart
         for f, k, s in ((f0, .1, .35), (f0 + (f1 - f0) // 3, .75, 1), (f1, 1, 0)): o.location = (pos[0] + d * k * math.cos(a), pos[1] + d * k * math.sin(a) * .6, pos[2] + r * .6 + .16 * k * g.uniform(.4, 1)); o.scale = (s,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
         _montrer(o, f0, f1)
-
-
-def _pointes(nom, n, r, creux, m, tour=0.0):
-    """Étoile plate à n branches, dessinée dans le plan (x, z) et tournée vers -y."""
-    P = [(q * math.sin(a), 0, q * math.cos(a)) for k in range(2 * n) for a, q in ((tour + math.pi * k / n, r * (creux if k % 2 else 1)),)]
-    me = bpy.data.meshes.new(nom); me.from_pydata([(0, 0, 0)] + P, [], [(0, 1 + (k + 1) % (2 * n), 1 + k) for k in range(2 * n)]); me.materials.append(m)
-    o = NT.lier(bpy.data.objects.new(nom, me)); o.visible_shadow = False; o.visible_diffuse = False; return o
-
-
-def choc(sc, fps, t0, pos, r=.17, dur=.36, vers=(0, -1, 0), coul='#ffd23a', coeur='#fff6c8', encre='#2b1c4a', graine=1):
-    """Coup sur du dur : une étoile de BD cernée d'encre éclate, des traits et trois petites étoiles jaillissent. vers = direction de la caméra."""
-    g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; f1 = f0 + max(6, int(dur * fps)); c = np.array(pos, float); v = np.array(vers, float); v /= np.linalg.norm(v); lac = math.atan2(v[0], -v[1])
-    J, B, K = (uni(q, .9, 0, .9) for q in (coul, coeur, encre)); dx = np.array((math.cos(lac), math.sin(lac), 0)); dz = np.array((0, 0, 1.))
-    def pose(o, etapes):
-        o.rotation_euler = (0, 0, lac)
-        for f, p, q in etapes: o.location = tuple(p); o.scale = (q,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
-        _montrer(o, f0, f1)
-    for k, (m, q) in enumerate(((K, 1.16), (J, 1), (B, .55))): pose(_pointes('choc', 9, r * q, .56, m, .2), [(f, c + v * .004 * k, s) for f, s in ((f0, .45), (f0 + 1, 1.12), (f0 + 3, 1), (f1, 0))])
-    for i in range(9):
-        a = 2 * math.pi * (i + .5) / 9 + g.uniform(-.12, .12); d = dx * math.sin(a) + dz * math.cos(a); petit = i % 3 == 0; R = r * (.30 if petit else .34) * g.uniform(.85, 1.15)
-        for k, (m, q) in enumerate(((K, 1.35), (J if petit else B, 1))):
-            o = _pointes('choc_e', 5 if petit else 2, R * q, .45 if petit else .16, m, 0 if petit else a)
-            pose(o, [(f, c + v * (.014 + .003 * k) + d * r * e, s) for f, e, s in ((f0, .7, .4), (f0 + 2, 1.45, 1), (f0 + (f1 - f0) * 2 // 3, 1.85, .85), (f1, 2.0, 0))])
 
 
 def gouttelettes(sc, fps, t0, pos, n=18, r=.022, dur=.42, portee=.42, coul='#e4f6ff', graine=1):

@@ -1,0 +1,96 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ? 📷",
+ "concept_source": "Suite de papi_1 pour TikTok (plus de 60 s, règle de Bryan du 23/12) : ces répliques passent après « je m'en souviendrai… je crois », avant la question au spectateur",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "début janvier 2027, à 12h",
+ "vote": "Tu fais quoi ? A : tu restes avec Papi 📷 / B : tu pars au concert avec Léa 🎤",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "papi": {
+    "top": "cardigan",
+    "color": "#8a5a3a",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "glasses": true
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "papi": "GFj5Qf6cNQ3Lgp8VKBwc"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "le salon de Papi, porte ouverte sur Léa ; la feuille que Papi s'est écrite, en gros plan",
+   "cast": {
+    "hero": "table",
+    "papi": "chair"
+   },
+   "note": "« J'ai ta place ! » de Léa répond à « moi aussi, je t'ai gardé ta place » de Papi ; le pull vert est celui du héros",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu attrapes ton manteau. Et une feuille tombe de l'album.",
+     "show": "la feuille glisse au sol"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] C'est son écriture.",
+     "show": "gros plan sur le héros qui la lit"
+    },
+    {
+     "who": "papi",
+     "text": "[softly] Si tu lis ça, c'est que tu as encore oublié.",
+     "show": "la feuille en plein écran, l'écriture de Papi"
+    },
+    {
+     "who": "papi",
+     "text": "[softly] Le garçon au pull vert, c'est ton petit-fils.",
+     "show": "un dessin du garçon au pull vert"
+    },
+    {
+     "who": "papi",
+     "text": "[softly] Il a beaucoup de travail. Mais il viendra.",
+     "show": "Papi seul dans son fauteuil, il attend"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Il l'a relue cinquante-deux dimanches.",
+     "show": "les bâtons comptés au bas de la feuille : 52"
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Papi… tu m'attendais ?",
+     "show": "larme"
+    },
+    {
+     "who": "papi",
+     "text": "[warmly] Tous les dimanches. Moi aussi, je t'ai gardé ta place.",
+     "show": "il tapote le pouf à côté de lui"
+    }
+   ]
+  }
+ ]
+}

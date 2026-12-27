@@ -23,7 +23,7 @@ if s.dec == 'A':
     [BO.croissant('cr_or', (-.18, 2.55, 1.075 + .001), 2.3)]; ass = [LR.cylindre('cr_as', (-.18, 2.55, 1.04), .24, .20, .025, LR.uni('#d8cdb8', .4), 36, .006)]; [o.data.materials.__setitem__(0, LR.uni('#c87a26' if i % 2 else '#d88f38', .5)) for i, o in enumerate(o for o in bpy.data.objects if o.name.startswith('cr_or'))]; k.voir([o for o in bpy.data.objects if o.name.startswith(('cr_or', 'cr_as'))], (0, R['d1']))
     # le croissant tombe dans la poubelle, puis la serviette se pose dessus
     c, t = k.groupe('chute_cr', 'pp_c'), R['d2'] + .55; k.bouger(c, [(0, (0, 0, 1.1)), (t - .34, (0, 0, 1.1)), (t, (0, 0, 0)), (t + .10, (0, 0, .07)), (t + .20, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_c')], (R['d2'], R['f1'] + .5))
-    LR.serviette_poubelle(k, P['poubelle'], T[5] + .02, T[5] + .95, (R['e1'], D), R['f1'] + .5)
+    q, t = k.groupe('chute_se', 'pp_s'), T[5] + .75; k.bouger(q, [(0, (0, 0, .9)), (T[5] + .05, (0, 0, .9)), (T[5] + .30, (.10, 0, .55)), (T[5] + .55, (-.08, 0, .22)), (t, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_s')], (R['e1'], D))
     S('a1', (-2.35, -2.35, 2.45), (-2.10, -2.0, 2.30), (.15, 2.2, 1.05), lens=25, fstop=8)
     S('a2', (.52, 3.62, 1.74), (.42, 3.50, 1.70), (-.05, .95, 1.30), lens=25, fstop=5.6)
     S('a3', (.02, 1.92, 1.40), (.10, 2.02, 1.34), (.30, 2.66, 1.10), lens=34, fstop=4)

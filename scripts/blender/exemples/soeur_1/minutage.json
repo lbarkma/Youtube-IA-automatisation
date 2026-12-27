@@ -1,0 +1,741 @@
+{
+ "duration": 38.19,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de FOIS ta petite sœur te demandera encore de JOUER ?",
+   "start": 0.0,
+   "end": 3.54,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.136
+    },
+    {
+     "word": "si",
+     "start": 0.136,
+     "end": 0.272
+    },
+    {
+     "word": "tu",
+     "start": 0.272,
+     "end": 0.408
+    },
+    {
+     "word": "voyais",
+     "start": 0.408,
+     "end": 0.735
+    },
+    {
+     "word": "combien",
+     "start": 0.735,
+     "end": 1.116
+    },
+    {
+     "word": "de",
+     "start": 1.116,
+     "end": 1.225
+    },
+    {
+     "word": "FOIS",
+     "start": 1.225,
+     "end": 1.452
+    },
+    {
+     "word": "ta",
+     "start": 1.452,
+     "end": 1.566
+    },
+    {
+     "word": "petite",
+     "start": 1.566,
+     "end": 1.906
+    },
+    {
+     "word": "sœur",
+     "start": 1.906,
+     "end": 2.124
+    },
+    {
+     "word": "te",
+     "start": 2.124,
+     "end": 2.233
+    },
+    {
+     "word": "demandera",
+     "start": 2.233,
+     "end": 2.723
+    },
+    {
+     "word": "encore",
+     "start": 2.723,
+     "end": 3.05
+    },
+    {
+     "word": "de",
+     "start": 3.05,
+     "end": 3.159
+    },
+    {
+     "word": "JOUER ?",
+     "start": 3.159,
+     "end": 3.54
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ce matin, tout va bien : trois cents.",
+   "start": 3.63,
+   "end": 5.31,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 3.63,
+     "end": 3.784
+    },
+    {
+     "word": "matin,",
+     "start": 3.784,
+     "end": 4.244
+    },
+    {
+     "word": "tout",
+     "start": 4.244,
+     "end": 4.468
+    },
+    {
+     "word": "va",
+     "start": 4.468,
+     "end": 4.58
+    },
+    {
+     "word": "bien :",
+     "start": 4.58,
+     "end": 4.915
+    },
+    {
+     "word": "trois",
+     "start": 4.915,
+     "end": 5.095
+    },
+    {
+     "word": "cents.",
+     "start": 5.095,
+     "end": 5.31
+    }
+   ]
+  },
+  {
+   "who": "soeur",
+   "text": "Tu joues avec moi ?",
+   "start": 5.4,
+   "end": 6.22,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 5.4,
+     "end": 5.504
+    },
+    {
+     "word": "joues",
+     "start": 5.504,
+     "end": 5.765
+    },
+    {
+     "word": "avec",
+     "start": 5.765,
+     "end": 5.974
+    },
+    {
+     "word": "moi ?",
+     "start": 5.974,
+     "end": 6.22
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Plus tard, je révise !",
+   "start": 6.31,
+   "end": 7.56,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 6.31,
+     "end": 6.578
+    },
+    {
+     "word": "tard,",
+     "start": 6.578,
+     "end": 6.913
+    },
+    {
+     "word": "je",
+     "start": 6.913,
+     "end": 7.042
+    },
+    {
+     "word": "révise !",
+     "start": 7.042,
+     "end": 7.56
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Deux cents.",
+   "start": 7.8,
+   "end": 8.32,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 7.8,
+     "end": 8.008
+    },
+    {
+     "word": "cents.",
+     "start": 8.008,
+     "end": 8.32
+    }
+   ]
+  },
+  {
+   "who": "soeur",
+   "text": "Et maintenant ?",
+   "start": 8.61,
+   "end": 9.19,
+   "words": [
+    {
+     "word": "Et",
+     "start": 8.61,
+     "end": 8.693
+    },
+    {
+     "word": "maintenant ?",
+     "start": 8.693,
+     "end": 9.19
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Plus tard, j'ai dit !",
+   "start": 9.28,
+   "end": 10.37,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 9.28,
+     "end": 9.527
+    },
+    {
+     "word": "tard,",
+     "start": 9.527,
+     "end": 9.835
+    },
+    {
+     "word": "j'ai",
+     "start": 9.835,
+     "end": 10.073
+    },
+    {
+     "word": "dit !",
+     "start": 10.073,
+     "end": 10.37
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Cinquante. Et là… elle ne demande plus rien.",
+   "start": 10.56,
+   "end": 13.39,
+   "words": [
+    {
+     "word": "Cinquante.",
+     "start": 10.56,
+     "end": 11.173
+    },
+    {
+     "word": "Et",
+     "start": 11.173,
+     "end": 11.329
+    },
+    {
+     "word": "là…",
+     "start": 11.329,
+     "end": 11.563
+    },
+    {
+     "word": "elle",
+     "start": 11.563,
+     "end": 11.896
+    },
+    {
+     "word": "ne",
+     "start": 11.896,
+     "end": 12.063
+    },
+    {
+     "word": "demande",
+     "start": 12.063,
+     "end": 12.646
+    },
+    {
+     "word": "plus",
+     "start": 12.646,
+     "end": 12.977
+    },
+    {
+     "word": "rien.",
+     "start": 12.977,
+     "end": 13.39
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu vas voir. Elle joue avec ton vieux sweat.",
+   "start": 13.93,
+   "end": 16.14,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 13.93,
+     "end": 14.106
+    },
+    {
+     "word": "vas",
+     "start": 14.106,
+     "end": 14.37
+    },
+    {
+     "word": "voir.",
+     "start": 14.37,
+     "end": 14.81
+    },
+    {
+     "word": "Elle",
+     "start": 14.81,
+     "end": 15.018
+    },
+    {
+     "word": "joue",
+     "start": 15.018,
+     "end": 15.225
+    },
+    {
+     "word": "avec",
+     "start": 15.225,
+     "end": 15.433
+    },
+    {
+     "word": "ton",
+     "start": 15.433,
+     "end": 15.585
+    },
+    {
+     "word": "vieux",
+     "start": 15.585,
+     "end": 15.837
+    },
+    {
+     "word": "sweat.",
+     "start": 15.837,
+     "end": 16.14
+    }
+   ]
+  },
+  {
+   "who": "soeur",
+   "text": "Lui, il dit jamais « plus tard ».",
+   "start": 16.33,
+   "end": 18.21,
+   "words": [
+    {
+     "word": "Lui,",
+     "start": 16.33,
+     "end": 16.862
+    },
+    {
+     "word": "il",
+     "start": 16.862,
+     "end": 16.98
+    },
+    {
+     "word": "dit",
+     "start": 16.98,
+     "end": 17.158
+    },
+    {
+     "word": "jamais «",
+     "start": 17.158,
+     "end": 17.513
+    },
+    {
+     "word": "plus",
+     "start": 17.571,
+     "end": 17.803
+    },
+    {
+     "word": "tard ».",
+     "start": 17.803,
+     "end": 18.21
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et son chiffre tombe : UN.",
+   "start": 18.55,
+   "end": 19.88,
+   "words": [
+    {
+     "word": "Et",
+     "start": 18.55,
+     "end": 18.695
+    },
+    {
+     "word": "son",
+     "start": 18.695,
+     "end": 18.913
+    },
+    {
+     "word": "chiffre",
+     "start": 18.913,
+     "end": 19.421
+    },
+    {
+     "word": "tombe :",
+     "start": 19.421,
+     "end": 19.575
+    },
+    {
+     "word": "UN.",
+     "start": 19.575,
+     "end": 19.88
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Non, non ! On joue ! Maintenant !",
+   "start": 20.42,
+   "end": 22.59,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 20.42,
+     "end": 20.749
+    },
+    {
+     "word": "non !",
+     "start": 20.749,
+     "end": 21.145
+    },
+    {
+     "word": "On",
+     "start": 21.145,
+     "end": 21.292
+    },
+    {
+     "word": "joue !",
+     "start": 21.292,
+     "end": 21.734
+    },
+    {
+     "word": "Maintenant !",
+     "start": 21.734,
+     "end": 22.59
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais on sonne. C'est Théo, ton meilleur ami, avec sa valise.",
+   "start": 22.68,
+   "end": 25.51,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 22.68,
+     "end": 22.877
+    },
+    {
+     "word": "on",
+     "start": 22.877,
+     "end": 22.976
+    },
+    {
+     "word": "sonne.",
+     "start": 22.976,
+     "end": 23.272
+    },
+    {
+     "word": "C'est",
+     "start": 23.272,
+     "end": 23.424
+    },
+    {
+     "word": "Théo,",
+     "start": 23.424,
+     "end": 23.576
+    },
+    {
+     "word": "ton",
+     "start": 23.576,
+     "end": 23.781
+    },
+    {
+     "word": "meilleur",
+     "start": 23.781,
+     "end": 24.327
+    },
+    {
+     "word": "ami,",
+     "start": 24.327,
+     "end": 24.6
+    },
+    {
+     "word": "avec",
+     "start": 24.6,
+     "end": 24.88
+    },
+    {
+     "word": "sa",
+     "start": 24.88,
+     "end": 25.02
+    },
+    {
+     "word": "valise.",
+     "start": 25.02,
+     "end": 25.51
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Mon avion part dans deux heures. Un an en Australie… Tu m'accompagnes ?",
+   "start": 25.6,
+   "end": 29.27,
+   "words": [
+    {
+     "word": "Mon",
+     "start": 25.6,
+     "end": 25.785
+    },
+    {
+     "word": "avion",
+     "start": 25.785,
+     "end": 26.094
+    },
+    {
+     "word": "part",
+     "start": 26.094,
+     "end": 26.342
+    },
+    {
+     "word": "dans",
+     "start": 26.342,
+     "end": 26.579
+    },
+    {
+     "word": "deux",
+     "start": 26.579,
+     "end": 26.816
+    },
+    {
+     "word": "heures.",
+     "start": 26.816,
+     "end": 27.232
+    },
+    {
+     "word": "Un",
+     "start": 27.232,
+     "end": 27.45
+    },
+    {
+     "word": "an",
+     "start": 27.45,
+     "end": 27.668
+    },
+    {
+     "word": "en",
+     "start": 27.668,
+     "end": 27.887
+    },
+    {
+     "word": "Australie…",
+     "start": 27.887,
+     "end": 28.687
+    },
+    {
+     "word": "Tu",
+     "start": 28.687,
+     "end": 28.756
+    },
+    {
+     "word": "m'accompagnes ?",
+     "start": 28.756,
+     "end": 29.27
+    }
+   ]
+  },
+  {
+   "who": "soeur",
+   "text": "C'est pas grave… On jouera plus tard.",
+   "start": 29.51,
+   "end": 31.19,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 29.51,
+     "end": 29.9
+    },
+    {
+     "word": "pas",
+     "start": 29.9,
+     "end": 30.133
+    },
+    {
+     "word": "grave…",
+     "start": 30.133,
+     "end": 30.601
+    },
+    {
+     "word": "On",
+     "start": 30.601,
+     "end": 30.671
+    },
+    {
+     "word": "jouera",
+     "start": 30.671,
+     "end": 30.881
+    },
+    {
+     "word": "plus",
+     "start": 30.881,
+     "end": 31.022
+    },
+    {
+     "word": "tard.",
+     "start": 31.022,
+     "end": 31.19
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… à qui tu dis toujours « plus tard » ?",
+   "start": 31.98,
+   "end": 34.3,
+   "words": [
+    {
+     "word": "Et",
+     "start": 31.98,
+     "end": 32.237
+    },
+    {
+     "word": "toi…",
+     "start": 32.237,
+     "end": 32.752
+    },
+    {
+     "word": "à",
+     "start": 32.752,
+     "end": 32.813
+    },
+    {
+     "word": "qui",
+     "start": 32.813,
+     "end": 32.996
+    },
+    {
+     "word": "tu",
+     "start": 32.996,
+     "end": 33.118
+    },
+    {
+     "word": "dis",
+     "start": 33.118,
+     "end": 33.271
+    },
+    {
+     "word": "toujours «",
+     "start": 33.271,
+     "end": 33.679
+    },
+    {
+     "word": "plus",
+     "start": 33.73,
+     "end": 33.92
+    },
+    {
+     "word": "tard » ?",
+     "start": 33.92,
+     "end": 34.3
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu restes jouer avec elle. B : tu accompagnes Théo.",
+   "start": 34.64,
+   "end": 37.39,
+   "words": [
+    {
+     "word": "A :",
+     "start": 34.64,
+     "end": 34.97
+    },
+    {
+     "word": "tu",
+     "start": 34.97,
+     "end": 35.105
+    },
+    {
+     "word": "restes",
+     "start": 35.105,
+     "end": 35.509
+    },
+    {
+     "word": "jouer",
+     "start": 35.509,
+     "end": 35.846
+    },
+    {
+     "word": "avec",
+     "start": 35.846,
+     "end": 35.945
+    },
+    {
+     "word": "elle.",
+     "start": 35.945,
+     "end": 36.069
+    },
+    {
+     "word": "B :",
+     "start": 36.069,
+     "end": 36.489
+    },
+    {
+     "word": "tu",
+     "start": 36.489,
+     "end": 36.589
+    },
+    {
+     "word": "accompagnes",
+     "start": 36.589,
+     "end": 37.14
+    },
+    {
+     "word": "Théo.",
+     "start": 37.14,
+     "end": 37.39
+    }
+   ]
+  }
+ ]
+}

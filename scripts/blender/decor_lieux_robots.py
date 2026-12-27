@@ -205,14 +205,6 @@ def _prise(x, y, z, coul, rot=0.0):
     av = {o.name for o in bpy.data.objects}; boite('pr', (-.11, -.05, -.14), (.11, 0, .14), uni(coul, .4), .02); cylindre('pr_c', (0, -.05, -.01), .065, .065, .015, uni('#fff6e4', .4), 24, .004, (0, -1, 0)); [boule('pr_t', (s * .022, -.068, -.01), .009, uni(ENCRE, .4), seg=8) for s in (-1, 1)]; boule('pr_v', (0, -.055, .095), .018, uni('#5aff8a', .2, 0, 2.5), seg=10); return _groupe('prise', av, (x, y, z), rot)
 
 
-def serviette_poubelle(k, pos, t0, t1, plage, pris=None):
-    """La serviette de Monsieur Boulon tombe en planant (t0 → t1), se pose sur le croissant et pend au bord de la poubelle."""
-    from physique_toi import tissu_tombe
-    px, py = pos[:2]; _effacer('pp_s')
-    ob = tissu_tombe('pp_serviette', (px + .01, py + .10, .823), (.40, .31), (uni('#ff8fa8', .85), uni('#fff6ee', .85)), [o for o in bpy.data.objects if o.name.split('.')[0] == 'pp_c'], k.F(t0), k.F(t1), .9, (px, py, .262), retire=k.F(pris) if pris else None)
-    k.voir([ob], plage); return ob
-
-
 def boulangerie(sc):
     """La boulangerie de Monsieur Boulon : mêmes meubles que decor_boulangerie, des boulons au milieu des pains, la poubelle toute propre."""
     import decor_boulangerie as BO
@@ -355,15 +347,6 @@ def passoire_3d(nom='passoire'):
     for r, n in ((.03, 5), (.07, 10)): [boule('pa3_t', (r * math.cos(a), -.082, r * math.sin(a)), .010, f, (1, .25, 1), 10) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
     for y, r, n in ((-.045, .127, 14), (.0, .155, 16), (.045, .182, 18)): [boule('pa3_t', (r * math.cos(a), y, r * math.sin(a)), .012, f, (.9, .9, .9), 10) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
     return _groupe(nom, av)
-
-
-def reveil_3d(nom='reveil'):
-    """Le gros réveil du héros (rond rouge, cadran blanc, deux cloches), cadran vers la caméra : tourner autour de Y = il roule. Rayon 0,115, centre à l'origine."""
-    av = {o.name for o in bpy.data.objects}; r, b, n = uni('#ff4a4a', .3), uni('#fffdf4', .5), uni('#2d2350', .6); ja = uni('#ffc62e', .3, .5)
-    cylindre('rv_c', (0, .045, 0), .115, .115, .09, r, 44, .012, (0, -1, 0)); cylindre('rv_f', (0, -.046, 0), .092, .092, .006, b, 44, .001, (0, -1, 0)); [boule('rv_h', (.074 * math.cos(a), -.053, .074 * math.sin(a)), .008, n, (1, .3, 1), 10) for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
-    tuyau('rv_a', [(0, -.055, 0), (0, -.055, .058)], .006, n, 8); tuyau('rv_a', [(0, -.055, 0), (.036, -.055, -.022)], .007, n, 8); boule('rv_h', (0, -.055, 0), .012, n, (1, .4, 1), 12)
-    for k in (-1, 1): boule('rv_b', (k * .068, .0, .118), .042, ja, (1, .9, .85), 20); tuyau('rv_p', [(k * .060, 0, -.09), (k * .092, 0, -.138)], .011, n, 8)
-    tuyau('rv_n', [(-.05 + .10 * u, 0, .150 + .035 * math.sin(math.pi * u)) for u in np.linspace(0, 1, 11)], .007, n, 8); return _groupe(nom, av)
 
 
 def melon_3d(nom='melon'):

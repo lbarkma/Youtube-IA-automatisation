@@ -69,12 +69,23 @@ def _murs():
     boite('corniche', (-X, Y - .07, H - .12), (X, Y + .01, H - .02), creme, .012)
 
 
-def _fenetre(vue=None):
+def _jour(p):
+    """Vue de jour : ciel bleu, soleil, nuages, collines vertes et maisons du village."""
+    if os.path.exists(p): return p
+    W = 1200; t = np.linspace(0, 1, W)[:, None, None]; a, b = (np.array(MP.rgb(c)) for c in ('#5fbcf6', '#d8f3ff')); im = Image.fromarray((np.broadcast_to(a + (b - a) * t, (W, W, 3)) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    d.ellipse([820, 130, 980, 290], fill='#ffe27a')
+    for x, y, k in ((250, 250, 1.0), (620, 170, .7), (900, 420, .9), (420, 480, .6)): [d.ellipse([x + q * k - r * k, y - r * k * .8, x + q * k + r * k, y + r * k * .8], fill='#ffffff') for q, r in ((-80, 44), (-20, 66), (50, 56), (105, 38))]
+    for y0, h, c in ((690, 60, '#9ad878'), (800, 50, '#74c05a'), (930, 40, '#54a848')): xs = np.arange(0, W + 20, 20); ys = y0 + h * np.sin(xs / (150 + y0 / 8) + y0); d.polygon([(0, W)] + list(zip(xs.tolist(), ys.tolist())) + [(W, W)], fill=c)
+    for x, y, k, c in ((250, 850, 90, '#ffb27a'), (560, 800, 74, '#ffe0a0'), (860, 870, 96, '#ff9a8a')): d.rectangle([x, y - k, x + k * 1.5, y], fill=c, outline='#2b2470', width=4); d.polygon([(x - k * .2, y - k), (x + k * 1.7, y - k), (x + k * .75, y - k * 1.7)], fill='#e8503a', outline='#2b2470'); [d.rectangle([x + k * q, y - k * .7, x + k * (q + .32), y - k * .3], fill='#bfeaff', outline='#2b2470', width=3) for q in (.22, .92)]
+    os.makedirs(os.path.dirname(p), exist_ok=True); im.save(p); return p
+
+
+def _fenetre(vue=None, soir=True):
     x0, x1, z0, z1 = FEN; bl = uni('#fff6e4', .5); m = (x0 + x1) / 2
-    image('dehors', vue or _dehors(f'{TMP}/dehors.png'), 3.8, 3.8, (m, Y + 1.7, 1.8), (R90, 0, 0), emit=.8)
+    image('dehors', vue or (_dehors(f'{TMP}/dehors.png') if soir else _jour(f'{TMP}/jour.png')), 3.8, 3.8, (m, Y + 1.7, 1.8), (R90, 0, 0), emit=.8)
     for a, b in (((x0, z0), (x0 + .07, z1)), ((x1 - .07, z0), (x1, z1)), ((x0, z1 - .07), (x1, z1)), ((x0, z0), (x1, z0 + .07)), ((m - .035, z0), (m + .035, z1)), ((x0, 1.80), (x1, 1.84))):
         boite('fen', (a[0], Y - .02, a[1]), (b[0], Y + .07, b[1]), bl, .01)
-    boite('appui', (x0 - .1, Y - .2, z0 - .06), (x1 + .1, Y + .02, z0), bl, .015); [boule('neige_app', (x, Y + .13, z0 + .02), .12, uni('#ffffff', .9), (1.3, .6, .5), 14) for x in np.arange(x0 + .1, x1, .2)]
+    boite('appui', (x0 - .1, Y - .2, z0 - .06), (x1 + .1, Y + .02, z0), bl, .015); soir and [boule('neige_app', (x, Y + .13, z0 + .02), .12, uni('#ffffff', .9), (1.3, .6, .5), 14) for x in np.arange(x0 + .1, x1, .2)]
     cylindre('tringle', (x0 - .35, Y - .12, 2.40), .018, .018, x1 - x0 + .7, uni('#c8902e', .3, .7), 14, axe=(1, 0, 0)); tissu = uni('#ff7a5a', .8)
     for s, x in ((1, x0 - .28), (-1, x1 + .28)):
         for i in range(7): cylindre('rideau', (x + s * .068 * i, Y - .13 - .03 * (i % 2), .98), .046, .040, 1.42, tissu, 14)
@@ -176,8 +187,8 @@ def _decorer(texte):
 
 
 def appart(sc, fete=None, soir=True, vue=None, photos=True):
-    """vue = image carrée vue par la fenêtre (None : village sous la neige) ; photos=False : mur libre au-dessus du buffet."""
-    _murs(); _fenetre(vue); _cuisine(); _buffet(photos); _porte(); _table(fete)
+    """vue = image carrée vue par la fenêtre (None : village sous la neige, ou de jour au soleil si soir=False) ; photos=False : mur libre au-dessus du buffet."""
+    _murs(); _fenetre(vue, soir); _cuisine(); _buffet(photos); _porte(); _table(fete)
     if fete: _decorer(fete)
     if not fete: tuyau('susp_f', [(0, 1.35, H), (0, 1.35, 2.18)], .008, uni('#2b2470', .5)); cylindre('susp', (0, 1.35, 1.98), .24, .06, .20, uni('#ffb21e', .35, 0, .25), 36, .01); boule('susp_a', (0, 1.35, 1.99), .07, uni('#fff0c0', .3, 0, 5), seg=16)
     L = FAC._lampe; L('ap_haut', 120, 3.4, (1, .90, .74), (0, 1.0, 2.55)); L('ap_devant', 170, 3.6, (1, .95, .87), (-.6, -2.6, 2.6), (54, 0, -8)); L('ap_cuisine', 34, 1.2, (1, .92, .78), (-2.2, 2.4, 2.5)); L('ap_porte', 26, 1.2, (1, .88, .72), (2.9, 2.2, 2.5)); L('ap_fenetre', 26, 1.2, (.66, .78, 1), (.1, Y - .2, 1.7), (-90, 0, 0))

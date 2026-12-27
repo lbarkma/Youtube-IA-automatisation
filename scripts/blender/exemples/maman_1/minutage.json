@@ -1,0 +1,876 @@
+{
+ "duration": 48.69,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de RÊVES ta MÈRE a abandonnés pour toi ?",
+   "start": 0.0,
+   "end": 2.98,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.138
+    },
+    {
+     "word": "si",
+     "start": 0.138,
+     "end": 0.275
+    },
+    {
+     "word": "tu",
+     "start": 0.275,
+     "end": 0.413
+    },
+    {
+     "word": "voyais",
+     "start": 0.413,
+     "end": 0.743
+    },
+    {
+     "word": "combien",
+     "start": 0.743,
+     "end": 1.128
+    },
+    {
+     "word": "de",
+     "start": 1.128,
+     "end": 1.238
+    },
+    {
+     "word": "RÊVES",
+     "start": 1.238,
+     "end": 1.53
+    },
+    {
+     "word": "ta",
+     "start": 1.53,
+     "end": 1.646
+    },
+    {
+     "word": "MÈRE",
+     "start": 1.646,
+     "end": 1.88
+    },
+    {
+     "word": "a",
+     "start": 1.88,
+     "end": 1.935
+    },
+    {
+     "word": "abandonnés",
+     "start": 1.935,
+     "end": 2.485
+    },
+    {
+     "word": "pour",
+     "start": 2.485,
+     "end": 2.705
+    },
+    {
+     "word": "toi ?",
+     "start": 2.705,
+     "end": 2.98
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le jour de ta naissance : un. Sa guitare, au placard.",
+   "start": 3.07,
+   "end": 6.06,
+   "words": [
+    {
+     "word": "Le",
+     "start": 3.07,
+     "end": 3.233
+    },
+    {
+     "word": "jour",
+     "start": 3.233,
+     "end": 3.558
+    },
+    {
+     "word": "de",
+     "start": 3.558,
+     "end": 3.721
+    },
+    {
+     "word": "ta",
+     "start": 3.721,
+     "end": 3.819
+    },
+    {
+     "word": "naissance :",
+     "start": 3.819,
+     "end": 4.359
+    },
+    {
+     "word": "un.",
+     "start": 4.359,
+     "end": 4.612
+    },
+    {
+     "word": "Sa",
+     "start": 4.612,
+     "end": 4.775
+    },
+    {
+     "word": "guitare,",
+     "start": 4.775,
+     "end": 5.426
+    },
+    {
+     "word": "au",
+     "start": 5.426,
+     "end": 5.553
+    },
+    {
+     "word": "placard.",
+     "start": 5.553,
+     "end": 6.06
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton premier vélo : deux. Ses vacances à la mer.",
+   "start": 6.25,
+   "end": 8.51,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 6.25,
+     "end": 6.409
+    },
+    {
+     "word": "premier",
+     "start": 6.409,
+     "end": 6.779
+    },
+    {
+     "word": "vélo :",
+     "start": 6.779,
+     "end": 7.096
+    },
+    {
+     "word": "deux.",
+     "start": 7.096,
+     "end": 7.495
+    },
+    {
+     "word": "Ses",
+     "start": 7.495,
+     "end": 7.662
+    },
+    {
+     "word": "vacances",
+     "start": 7.662,
+     "end": 8.108
+    },
+    {
+     "word": "à",
+     "start": 8.108,
+     "end": 8.163
+    },
+    {
+     "word": "la",
+     "start": 8.163,
+     "end": 8.279
+    },
+    {
+     "word": "mer.",
+     "start": 8.279,
+     "end": 8.51
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tes études : six !",
+   "start": 8.6,
+   "end": 9.94,
+   "words": [
+    {
+     "word": "Tes",
+     "start": 8.6,
+     "end": 8.809
+    },
+    {
+     "word": "études :",
+     "start": 8.809,
+     "end": 9.368
+    },
+    {
+     "word": "six !",
+     "start": 9.368,
+     "end": 9.94
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Mes rêves ? Oh, c'est loin, tout ça !",
+   "start": 10.03,
+   "end": 13.12,
+   "words": [
+    {
+     "word": "Mes",
+     "start": 10.03,
+     "end": 10.323
+    },
+    {
+     "word": "rêves ?",
+     "start": 10.323,
+     "end": 11.006
+    },
+    {
+     "word": "Oh,",
+     "start": 11.006,
+     "end": 11.331
+    },
+    {
+     "word": "c'est",
+     "start": 11.331,
+     "end": 11.819
+    },
+    {
+     "word": "loin,",
+     "start": 11.819,
+     "end": 12.307
+    },
+    {
+     "word": "tout",
+     "start": 12.307,
+     "end": 12.713
+    },
+    {
+     "word": "ça !",
+     "start": 12.713,
+     "end": 13.12
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Maman… Ce soir, je danse la finale avec Léa. Il me faut un costume. Deux cents euros.",
+   "start": 13.36,
+   "end": 18.49,
+   "words": [
+    {
+     "word": "Maman…",
+     "start": 13.36,
+     "end": 13.812
+    },
+    {
+     "word": "Ce",
+     "start": 13.812,
+     "end": 13.989
+    },
+    {
+     "word": "soir,",
+     "start": 13.989,
+     "end": 14.431
+    },
+    {
+     "word": "je",
+     "start": 14.431,
+     "end": 14.614
+    },
+    {
+     "word": "danse",
+     "start": 14.614,
+     "end": 15.073
+    },
+    {
+     "word": "la",
+     "start": 15.073,
+     "end": 15.257
+    },
+    {
+     "word": "finale",
+     "start": 15.257,
+     "end": 15.758
+    },
+    {
+     "word": "avec",
+     "start": 15.758,
+     "end": 16.092
+    },
+    {
+     "word": "Léa.",
+     "start": 16.092,
+     "end": 16.426
+    },
+    {
+     "word": "Il",
+     "start": 16.426,
+     "end": 16.616
+    },
+    {
+     "word": "me",
+     "start": 16.616,
+     "end": 16.805
+    },
+    {
+     "word": "faut",
+     "start": 16.805,
+     "end": 17.183
+    },
+    {
+     "word": "un",
+     "start": 17.183,
+     "end": 17.312
+    },
+    {
+     "word": "costume.",
+     "start": 17.312,
+     "end": 17.829
+    },
+    {
+     "word": "Deux",
+     "start": 17.829,
+     "end": 18.005
+    },
+    {
+     "word": "cents",
+     "start": 18.005,
+     "end": 18.226
+    },
+    {
+     "word": "euros.",
+     "start": 18.226,
+     "end": 18.49
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Bien sûr, mon cœur.",
+   "start": 18.68,
+   "end": 19.92,
+   "words": [
+    {
+     "word": "Bien",
+     "start": 18.68,
+     "end": 18.99
+    },
+    {
+     "word": "sûr,",
+     "start": 18.99,
+     "end": 19.3
+    },
+    {
+     "word": "mon",
+     "start": 19.3,
+     "end": 19.532
+    },
+    {
+     "word": "cœur.",
+     "start": 19.532,
+     "end": 19.92
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Sept.",
+   "start": 20.01,
+   "end": 20.71,
+   "words": [
+    {
+     "word": "Sept.",
+     "start": 20.01,
+     "end": 20.71
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Sept ? Attends… t'as renoncé à quoi ?",
+   "start": 21.1,
+   "end": 23.4,
+   "words": [
+    {
+     "word": "Sept ?",
+     "start": 21.1,
+     "end": 21.486
+    },
+    {
+     "word": "Attends…",
+     "start": 21.486,
+     "end": 21.982
+    },
+    {
+     "word": "t'as",
+     "start": 21.982,
+     "end": 22.304
+    },
+    {
+     "word": "renoncé",
+     "start": 22.304,
+     "end": 22.868
+    },
+    {
+     "word": "à",
+     "start": 22.868,
+     "end": 22.949
+    },
+    {
+     "word": "quoi ?",
+     "start": 22.949,
+     "end": 23.4
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Dans la poubelle, un papier déchiré. Concours de chant. Ce soir, vingt heures.",
+   "start": 23.64,
+   "end": 27.46,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 23.64,
+     "end": 23.874
+    },
+    {
+     "word": "la",
+     "start": 23.874,
+     "end": 23.992
+    },
+    {
+     "word": "poubelle,",
+     "start": 23.992,
+     "end": 24.519
+    },
+    {
+     "word": "un",
+     "start": 24.519,
+     "end": 24.641
+    },
+    {
+     "word": "papier",
+     "start": 24.641,
+     "end": 25.009
+    },
+    {
+     "word": "déchiré.",
+     "start": 25.009,
+     "end": 25.499
+    },
+    {
+     "word": "Concours",
+     "start": 25.499,
+     "end": 25.869
+    },
+    {
+     "word": "de",
+     "start": 25.869,
+     "end": 25.961
+    },
+    {
+     "word": "chant.",
+     "start": 25.961,
+     "end": 26.239
+    },
+    {
+     "word": "Ce",
+     "start": 26.239,
+     "end": 26.38
+    },
+    {
+     "word": "soir,",
+     "start": 26.38,
+     "end": 26.733
+    },
+    {
+     "word": "vingt",
+     "start": 26.733,
+     "end": 27.036
+    },
+    {
+     "word": "heures.",
+     "start": 27.036,
+     "end": 27.46
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu comprends. Elle ne les a jamais oubliés, ses rêves. Elle te les a donnés, un par un.",
+   "start": 27.85,
+   "end": 32.77,
+   "words": [
+    {
+     "word": "Et",
+     "start": 27.85,
+     "end": 28.084
+    },
+    {
+     "word": "là,",
+     "start": 28.084,
+     "end": 28.434
+    },
+    {
+     "word": "tu",
+     "start": 28.434,
+     "end": 28.585
+    },
+    {
+     "word": "comprends.",
+     "start": 28.585,
+     "end": 29.342
+    },
+    {
+     "word": "Elle",
+     "start": 29.342,
+     "end": 29.591
+    },
+    {
+     "word": "ne",
+     "start": 29.591,
+     "end": 29.715
+    },
+    {
+     "word": "les",
+     "start": 29.715,
+     "end": 29.902
+    },
+    {
+     "word": "a",
+     "start": 29.902,
+     "end": 29.958
+    },
+    {
+     "word": "jamais",
+     "start": 29.958,
+     "end": 30.294
+    },
+    {
+     "word": "oubliés,",
+     "start": 30.294,
+     "end": 30.742
+    },
+    {
+     "word": "ses",
+     "start": 30.742,
+     "end": 30.913
+    },
+    {
+     "word": "rêves.",
+     "start": 30.913,
+     "end": 31.256
+    },
+    {
+     "word": "Elle",
+     "start": 31.256,
+     "end": 31.495
+    },
+    {
+     "word": "te",
+     "start": 31.495,
+     "end": 31.614
+    },
+    {
+     "word": "les",
+     "start": 31.614,
+     "end": 31.793
+    },
+    {
+     "word": "a",
+     "start": 31.793,
+     "end": 31.849
+    },
+    {
+     "word": "donnés,",
+     "start": 31.849,
+     "end": 32.241
+    },
+    {
+     "word": "un",
+     "start": 32.241,
+     "end": 32.374
+    },
+    {
+     "word": "par",
+     "start": 32.374,
+     "end": 32.572
+    },
+    {
+     "word": "un.",
+     "start": 32.572,
+     "end": 32.77
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Maman, prends ta guitare !",
+   "start": 33.16,
+   "end": 34.57,
+   "words": [
+    {
+     "word": "Maman,",
+     "start": 33.16,
+     "end": 33.526
+    },
+    {
+     "word": "prends",
+     "start": 33.526,
+     "end": 33.894
+    },
+    {
+     "word": "ta",
+     "start": 33.894,
+     "end": 34.017
+    },
+    {
+     "word": "guitare !",
+     "start": 34.017,
+     "end": 34.57
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Mais… ta finale ? C'est à la même heure !",
+   "start": 34.96,
+   "end": 36.83,
+   "words": [
+    {
+     "word": "Mais…",
+     "start": 34.96,
+     "end": 35.266
+    },
+    {
+     "word": "ta",
+     "start": 35.266,
+     "end": 35.419
+    },
+    {
+     "word": "finale ?",
+     "start": 35.419,
+     "end": 36.029
+    },
+    {
+     "word": "C'est",
+     "start": 36.029,
+     "end": 36.259
+    },
+    {
+     "word": "à",
+     "start": 36.259,
+     "end": 36.305
+    },
+    {
+     "word": "la",
+     "start": 36.305,
+     "end": 36.396
+    },
+    {
+     "word": "même",
+     "start": 36.396,
+     "end": 36.554
+    },
+    {
+     "word": "heure !",
+     "start": 36.554,
+     "end": 36.83
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "T'es où ?! Sans toi, je peux pas danser !",
+   "start": 36.92,
+   "end": 39.05,
+   "words": [
+    {
+     "word": "T'es",
+     "start": 36.92,
+     "end": 37.219
+    },
+    {
+     "word": "où ?!",
+     "start": 37.219,
+     "end": 37.593
+    },
+    {
+     "word": "Sans",
+     "start": 37.593,
+     "end": 37.828
+    },
+    {
+     "word": "toi,",
+     "start": 37.828,
+     "end": 38.063
+    },
+    {
+     "word": "je",
+     "start": 38.063,
+     "end": 38.189
+    },
+    {
+     "word": "peux",
+     "start": 38.189,
+     "end": 38.439
+    },
+    {
+     "word": "pas",
+     "start": 38.439,
+     "end": 38.627
+    },
+    {
+     "word": "danser !",
+     "start": 38.627,
+     "end": 39.05
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Va la rejoindre. Moi… j'ai l'habitude.",
+   "start": 39.34,
+   "end": 41.78,
+   "words": [
+    {
+     "word": "Va",
+     "start": 39.34,
+     "end": 39.503
+    },
+    {
+     "word": "la",
+     "start": 39.503,
+     "end": 39.666
+    },
+    {
+     "word": "rejoindre.",
+     "start": 39.666,
+     "end": 40.482
+    },
+    {
+     "word": "Moi…",
+     "start": 40.482,
+     "end": 41.153
+    },
+    {
+     "word": "j'ai",
+     "start": 41.153,
+     "end": 41.32
+    },
+    {
+     "word": "l'habitude.",
+     "start": 41.32,
+     "end": 41.78
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et ta mère à toi… c'était quoi, son rêve ?",
+   "start": 42.02,
+   "end": 44.11,
+   "words": [
+    {
+     "word": "Et",
+     "start": 42.02,
+     "end": 42.194
+    },
+    {
+     "word": "ta",
+     "start": 42.194,
+     "end": 42.367
+    },
+    {
+     "word": "mère",
+     "start": 42.367,
+     "end": 42.715
+    },
+    {
+     "word": "à",
+     "start": 42.715,
+     "end": 42.803
+    },
+    {
+     "word": "toi…",
+     "start": 42.803,
+     "end": 43.157
+    },
+    {
+     "word": "c'était",
+     "start": 43.157,
+     "end": 43.468
+    },
+    {
+     "word": "quoi,",
+     "start": 43.468,
+     "end": 43.691
+    },
+    {
+     "word": "son",
+     "start": 43.691,
+     "end": 43.831
+    },
+    {
+     "word": "rêve ?",
+     "start": 43.831,
+     "end": 44.11
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu l'emmènes chanter. B : tu danses avec Léa.",
+   "start": 44.65,
+   "end": 47.89,
+   "words": [
+    {
+     "word": "A :",
+     "start": 44.65,
+     "end": 45.214
+    },
+    {
+     "word": "tu",
+     "start": 45.214,
+     "end": 45.339
+    },
+    {
+     "word": "l'emmènes",
+     "start": 45.339,
+     "end": 45.904
+    },
+    {
+     "word": "chanter.",
+     "start": 45.904,
+     "end": 46.406
+    },
+    {
+     "word": "B :",
+     "start": 46.406,
+     "end": 47.026
+    },
+    {
+     "word": "tu",
+     "start": 47.026,
+     "end": 47.134
+    },
+    {
+     "word": "danses",
+     "start": 47.134,
+     "end": 47.458
+    },
+    {
+     "word": "avec",
+     "start": 47.458,
+     "end": 47.674
+    },
+    {
+     "word": "Léa.",
+     "start": 47.674,
+     "end": 47.89
+    }
+   ]
+  }
+ ]
+}

@@ -631,6 +631,7 @@ function animate(B, t) {
     // 12/12 lèvres calées sur la VRAIE voix : SPEC.speech[role] = { t0, fps, env: "0359…" } (ouverture 0-9 par image, tirée de l'audio)
     const SP = SPEC.speech && ch.spec.role && SPEC.speech[ch.spec.role]; let talkOpen;
     if (SP && !frozen) { const j = Math.floor((t - SP.t0) * SP.fps); talkOpen = j >= 0 && j < SP.env.length ? (+SP.env[j]) / 9 : 0; }
+    ch._st = { act: action, expr: exprNow, talk: talkOpen ?? (speaking ? -1 : 0), flush: ch.flushNow, seated: !!ch.seated };   // 18/12 état lu par export_blender.js
     if (ch.is2d) pose2d(ch, action, frozen ? shot.start + 0.37 : t, { beat: PRO && !frozen ? beatAt(t) : null, env: PRO ? envAt(t) : 0, talkOpen, expr: exprNow, u: frozen ? 0.3 : u, shrinkTo: ch.spec.shrink_to, seated: ch.seated && !['walk', 'run'].includes(action),
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12 }); else pose(ch, action, frozen ? shot.start + 0.37 : t, frozen ? 0.3 : u, { seated: ch.seated && !['walk', 'run'].includes(action), seatY: ch.seatY, speaking,
       lieY: info.bed && (isLying(action) || Math.abs(ch.base.x - info.bed[0]) < 1) ? info.bed[1] : 0.12, lieZ: info.bed ? -0.75 : 0.55 });
@@ -1160,6 +1161,7 @@ window.render = function (t) {
     pov: built.focus && built.focus.pov ? { jacket: built.focus.o?.dress || built.focus.o?.jacket, skin: (SPEC.real || SPEC.all_white) ? '#ffffff' : built.focus.o?.skin, pose: built.shot.pov_hands || built.focus.action } : null });
   return true;
 };
+window.__state = () => ({ built, camera, scene, headPos, overlay: overlay.c });   // 18/12 export vers Blender (export_blender.js)
 window.LIBRARY = { sets: Object.keys(SETS), set_aliases: Object.keys(SET_ALIASES), props: Object.keys(PROPS), prop_aliases: Object.keys(PROP_ALIASES), roles: Object.keys(ROLES) };
 window.MISSING = missing;
 // 13/12 texte japonais (bulles de traduction, étiquettes) : on charge les morceaux de police qui contiennent ces caractères

@@ -19,7 +19,7 @@ if s.dec == 'A':
     s.cartes(JS, {'hero': HE, 'lea': LE, 'inspecteur': IA, 'passant4': GG, 'passant2': F1, 'passant6': F2, 'passant7': F3, 'passant9': DD})
     s.placer('lea', [(0, DB), (R['c1'], LE)]); s.visible('lea', [(R['b1'], D + 1)]); s.visible('inspecteur', [(R['g1'], D + 1)]); k.aller('inspecteur', [(0, IA), (R['g1'], IA), (FIN['g1'], IB), (D, IB)]); k.seulement('passant9', ('a1', 'b2'), ('g1', 'i4'))
     V.foule(s.C, figurants(), [(-2.3, 3.62, -.26), (-.75, 3.62, -.26), (.45, 3.62, -.26)], FPS, D, graine=4)
-    c = (.68, 1.90, 1.15); [FX.choc(s.sc, FPS, t, c, graine=i + 3) for i, t in enumerate((w(11, 'claque') + .02, w(11, 'claque') + .52))]
+    c = (.62, 1.80, 1.42); [FX.poussiere(s.sc, FPS, t, c, n=9, r=.07, dur=.4, coul='#ffd23a', graine=i + 3) for i, t in enumerate((w(11, 'claque') + .02, w(11, 'claque') + .52))]
     S('a1', (2.5, -2.3, 2.25), (2.2, -2.0, 2.05), (.0, 1.7, 1.05), lens=24, fstop=8)
     S('a2', (-1.02, -.62, 1.52), (-1.10, -.45, 1.50), (-1.32, 1.3, 1.20), lens=28, fstop=5.6)
     S('a3', (hx + .30, HE[1] - 1.65, 1.38), (hx + .27, HE[1] - 1.52, 1.38), (hx + .03, HE[1], 1.28), lens=30, focus=co('hero'))

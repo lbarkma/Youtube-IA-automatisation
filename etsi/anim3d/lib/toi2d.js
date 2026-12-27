@@ -207,6 +207,19 @@ function _hairFront(g, H, hc, col, style, x, seed, facing) {
     ell(g, cx + (facing || 0.35) * rx * 0.55, hc - ry * 0.22, rx * 0.72, 17, mul(x.cap || '#c83a3a', 0.8));   // visière
     return;
   }
+  if (style === 'magicien') {   // 27/12 haut-de-forme de magicien (Théo sur scène) : mèches qui dépassent, ruban, bord large
+    for (const sd of [-1, 1]) ell(g, cx + sd * rx * 0.86, hc - ry * 0.34, 24, 34, col, LW, sd * 0.3);
+    shape(g, c => { c.moveTo(cx - rx * 0.66, hc - ry * 0.62); c.lineTo(cx - rx * 0.76, top - 104); c.quadraticCurveTo(cx, top - 126, cx + rx * 0.76, top - 104); c.lineTo(cx + rx * 0.66, hc - ry * 0.62); c.quadraticCurveTo(cx, hc - ry * 0.46, cx - rx * 0.66, hc - ry * 0.62); c.closePath(); }, x.chapeau || '#3a2f78');
+    shape(g, c => { c.moveTo(cx - rx * 0.69, top - 22); c.quadraticCurveTo(cx, top - 6, cx + rx * 0.69, top - 22); c.lineTo(cx + rx * 0.66, hc - ry * 0.62); c.quadraticCurveTo(cx, hc - ry * 0.46, cx - rx * 0.66, hc - ry * 0.62); c.closePath(); }, x.ruban || '#ffd23a', 6);
+    ell(g, cx, hc - ry * 0.56, rx * 1.16, 19, x.chapeau || '#3a2f78', LW);
+    return;
+  }
+  if (style === 'papi') {   // 27/12 grand-père : crâne dégarni, touffes blanches sur les côtés, trois mèches sur le dessus (pas de frange en V, qui donnait l'air fâché)
+    for (const sd of [-1, 1]) { const q = sd === Math.sign(facing || 0) ? 0.8 : 1; shape(g, c => { c.moveTo(cx + sd * rx * 0.74, hc - ry * 0.74); c.bezierCurveTo(cx + sd * rx * (0.9 + 0.32 * q), hc - ry * 0.86, cx + sd * rx * (0.95 + 0.4 * q), hc - ry * 0.42, cx + sd * rx * (0.98 + 0.24 * q), hc - ry * 0.2);
+      c.quadraticCurveTo(cx + sd * rx * (1 + 0.32 * q), hc + ry * 0.04, cx + sd * rx * (0.98 + 0.12 * q), hc + ry * 0.24); c.quadraticCurveTo(cx + sd * rx * 0.96, hc + ry * 0.3, cx + sd * rx * 0.9, hc + ry * 0.16); c.quadraticCurveTo(cx + sd * rx * 0.86, hc - ry * 0.3, cx + sd * rx * 0.74, hc - ry * 0.74); c.closePath(); }, col); }
+    for (const [d, h] of [[-26, 20], [2, 30], [28, 18]]) quadStroke(g, [cx + d * 0.5, top + 5], [cx + d * 0.9 - 6, top - h * 0.8], [cx + d * 1.5 + 6, top - h], 7);
+    return;
+  }
   if (style === 'curly') {
     for (let i = 0; i < 11; i++) { const a = Math.PI * (1.02 + 0.96 * i / 10); ell(g, cx + Math.cos(a) * rx * 0.98, hc + Math.sin(a) * ry * 0.98 - 4, 34, 30, col, LW); }
     ell(g, cx, top + 18, rx * 0.8, 34, col, 0);
@@ -452,13 +465,6 @@ function peintureTete(g, { H, hc, rxH, ryH, back }) {
 // La sueur emporte la peinture : les coulures descendent du front, la peau blanche apparaît derrière. u = secondes depuis le début.
 function peintureCoule(g, u, col, { H, hc, rxH, ryH, turn = 0 }) {   // jamais sur un œil ni sur la bouche : coulures sur la joue libre, du côté opposé au regard
   g.save(); g.beginPath(); g.ellipse(H.cx, hc, rxH - 3, ryH - 3, 0, 0, Math.PI * 2); g.clip();
-  if (u >= 100) {   // tout le visage déteint (miniature) : peau blanche, la peinture ne tient plus qu'au front et sur un côté, et pend en gouttes
-    const X = (a) => H.cx + a * rxH, Y = (b) => hc + b * ryH, s = turn < 0 ? -1 : 1, y0 = Y(-0.36);
-    const gouttes = [[-0.93, 0.52, 0.15], [-0.60, 0.16, 0.085], [-0.32, -0.08, 0.075], [-0.02, 0.0, 0.08], [0.30, -0.09, 0.075], [0.60, 0.06, 0.085], [0.93, 0.80, 0.16]];
-    shape(g, c => c.rect(X(-1.1), Y(-1.1), 2.2 * rxH, 2.2 * ryH), WHITE_HEAD, 0, 0);
-    const d = (c) => { c.moveTo(X(-1.15 * s), Y(-1.1)); c.lineTo(X(-1.15 * s), y0); for (const [a, b, w] of gouttes) { const x0 = X((a - w) * s), x1 = X((a + w) * s), r = w * rxH; c.quadraticCurveTo(x0, y0, x0, Math.min(Y(b) - r, y0 + 999)); c.bezierCurveTo(x0, Y(b) + r * 0.7, x1, Y(b) + r * 0.7, x1, Y(b) - r); c.quadraticCurveTo(x1, y0, X((a + w + 0.05) * s), y0); } c.lineTo(X(1.15 * s), y0); c.lineTo(X(1.15 * s), Y(-1.1)); c.closePath(); };
-    shape(g, d, col, 7); g.restore(); return;
-  }
   for (const [a, l, d, w] of (turn > 0.15 ? [[-0.88, 0.80, 0.1, 19], [-0.62, 1.12, 0, 21], [0.88, 0.34, 0.05, 19]] : turn < -0.15 ? [[0.88, 0.80, 0.1, 19], [0.62, 1.12, 0, 21], [-0.88, 0.34, 0.05, 19]] : [[-0.86, 0.98, 0, 20], [0.86, 0.80, 0.05, 21]])) {
     const k = Math.min(1, Math.max(0, 0.45 + (u - d) / 1.6)), x0 = H.cx + a * rxH, y0 = hc - ryH * 0.48, y1 = y0 + l * k * ryH;
     stroke(g, [[x0, y0], [x0 + 3, (y0 + y1) / 2], [x0, y1]], w, WHITE_HEAD); ell(g, x0, y1 + 3, w * 0.72, w * 0.95, mul(col, 0.86), 5); }
@@ -797,7 +803,7 @@ export function drawTOI(g, o, x, P, opts) {
       if (py < hc + ryH * 0.22) continue; ell(g, px, py, 2.4, 2.4, bc, 0); } }
   if (x.mustache) { const mx = fx + turn * 14, my = hc + 50; shape(g, c => { c.moveTo(mx, my - 2); c.quadraticCurveTo(mx - 22, my - 10, mx - 34, my + 8); c.quadraticCurveTo(mx - 16, my + 4, mx, my + 6); c.quadraticCurveTo(mx + 16, my + 4, mx + 34, my + 8); c.quadraticCurveTo(mx + 22, my - 10, mx, my - 2); c.closePath(); }, x.mustache, 4); }
   if (x.wrinkles) { const wc = 'rgba(60,40,90,0.55)';
-    for (const k of [0, 1, 2]) quadStroke(g, [fx - 42 + k * 6, hc - ryH * 0.5 - k * 13], [fx, hc - ryH * 0.56 - k * 13 - 6], [fx + 42 - k * 6, hc - ryH * 0.5 - k * 13], 3.5, wc);
+    if (x.oldHair) for (const k of [0, 1, 2]) quadStroke(g, [fx - 42 + k * 6, hc - ryH * 0.5 - k * 13], [fx, hc - ryH * 0.56 - k * 13 - 6], [fx + 42 - k * 6, hc - ryH * 0.5 - k * 13], 3.5, wc);
     for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.5) continue; const ex3 = eyeX(s2) + s2 * 30; for (const k of [-1, 0, 1]) stroke(g, [[ex3, ey + k * 7], [ex3 + s2 * 14, ey + k * 11]], 3, wc); }
     for (const s2 of [-1, 1]) quadStroke(g, [fx + s2 * 30, hc + 40], [fx + s2 * 42, hc + 58], [fx + s2 * 34, hc + 78], 3.5, wc); }
   if (x.oldHair) for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.6) continue; const hx = H.cx + s2 * rxH * 0.93, hy = hc - ryH * 0.05;
