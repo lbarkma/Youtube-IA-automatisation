@@ -22,6 +22,9 @@ MAX_EMOJIS = 0.60        # emojis de grille en commun avec UNE longue récente
 MAX_MINIJEUX = 0.35      # mini-jeux identiques (même jeu, même objet) à ceux d'UNE longue récente
 MAX_DESC = 0.80          # ressemblance du texte de description (sans les chapitres) avec les 5 dernières
 MIN_MINIATURE = 18.0     # écart moyen (0-255) avec les miniatures récentes
+REPOS_FORMAT = 3         # 27/12 : un même type de quiz ne revient pas avant 3 autres longues...
+MAX_TITRE = 0.62         # ... et le moule du titre (sans chiffres ni émojis) ne ressemble pas à celui des 3 dernières
+FORMAT_DEPUIS = 15       # première longue concernée (avant, toutes étaient « trouve l'intrus »)
 MIN_MINIATURE_VIEILLE = 8.0  # ... et avec toutes les autres
 
 
@@ -55,23 +58,38 @@ def ecart_image(a: str, b: str) -> float:
     return sum(abs(i - j) for i, j in zip(x, y)) / len(x)
 
 
+def moule_titre(titre: str) -> str:
+    return " ".join(re.findall(r"[a-z]+", titre.lower()))
+
+
+def _dessine_miniature(out, seed: int, salt: int):
+    from intrus import formats, longue
+    return (formats.module(seed) or longue).thumbnail(Path(out), seed, salt=salt)
+
+
 def miniature(out, seed: int) -> tuple[Path, int]:
     """Miniature assez différente des précédentes : on change la couleur et les places jusqu'à passer le contrôle."""
-    from intrus import longue
     essais = []
     for salt in range(12):
-        png = longue.thumbnail(Path(out), seed, salt=salt)
+        png = _dessine_miniature(out, seed, salt)
         img = mini_image(png)
         pire = min((ecart_image(img, p["miniature"]) for p in charger()[-RECENTES:] if p["seed"] < seed), default=99)
         if pire >= MIN_MINIATURE:
             return png, salt
         essais.append((pire, salt))
     salt = max(essais)[1]
-    return longue.thumbnail(Path(out), seed, salt=salt), salt
+    return _dessine_miniature(out, seed, salt), salt
 
 
 def fiche(seed: int, segs, titre: str, desc: str, png, salt: int = 0, salt_mini: int = 0) -> dict:
-    from intrus import longue, themes_longue
+    from intrus import formats, longue, themes_longue
+    mod = formats.module(seed)
+    if mod:
+        contenu = mod.contenu(segs)
+        return {"seed": seed, "format": mod.NOM, "salt": salt, "salt_mini": salt_mini, "theme": mod.TYPE, "titre": titre,
+                "desc": texte_desc(desc), "grilles": contenu, "invisibles": 0, "emojis": sorted(mod.emojis(segs)), "minijeux": [],
+                "musique": mod.reglage_musique(seed), "decor": {"bg": mod.NOM, "hue": None}, "mot": mod.cle_miniature(seed),
+                "miniature": mini_image(png)}
     niveaux = [s.data for s in segs if s.kind == "level"]
     minis = []
     for s in segs:
@@ -79,7 +97,7 @@ def fiche(seed: int, segs, titre: str, desc: str, png, salt: int = 0, salt_mini:
             d = s.data
             minis.append(s.kind + ":" + str(d.get("prize") or d.get("target") or d.get("dup")
                                             or (d["items"][d["ask"]] if s.kind == "memory" else "")))
-    return {"seed": seed, "salt": salt, "salt_mini": salt_mini, "theme": themes_longue.for_seed(seed)["name"], "titre": titre,
+    return {"seed": seed, "format": formats.INTRUS, "salt": salt, "salt_mini": salt_mini, "theme": themes_longue.for_seed(seed)["name"], "titre": titre,
             "desc": texte_desc(desc), "grilles": [longue.grid_key(d["normal"], d["odd"], d["mut"]) for d in niveaux],
             "invisibles": sum(longue.img_diff(d["normal"], None, d["odd"], d["mut"]) < longue.MIN_DIFF[d["diff"]] for d in niveaux),
             "emojis": sorted({longue.chiffres.base(d["normal"]) for d in niveaux}), "minijeux": minis,
@@ -106,6 +124,13 @@ def problemes(f: dict, publiees: list[dict] | None = None) -> list[str]:
         out.append(f"{f['invisibles']} grille(s) où l'intrus ne se voit pas assez")
     if len(set(f["grilles"])) < nb:
         out.append(f"{nb - len(set(f['grilles']))} grille(s) répétée(s) dans la vidéo elle-même")
+    if f["seed"] >= FORMAT_DEPUIS:
+        for p in avant[-REPOS_FORMAT:]:
+            if p.get("format", "intrus") == f.get("format", "intrus"):
+                out.append(f"même type de quiz ({f.get('format', 'intrus')}) que la longue {p['seed']}, trop récente")
+            r = difflib.SequenceMatcher(None, moule_titre(p["titre"]), moule_titre(f["titre"]), autojunk=False).ratio()
+            if r > MAX_TITRE:
+                out.append(f"titre bâti comme celui de la longue {p['seed']} ({r:.0%})")
     for lot, limite in ((avant[-FENETRE_GRILLES:], MAX_GRILLES), (avant, MAX_GRILLES_VIEILLES)):
         vues = {g: p["seed"] for p in lot for g in p["grilles"]}
         deja = [g for g in f["grilles"] if g in vues]
@@ -124,7 +149,10 @@ def problemes(f: dict, publiees: list[dict] | None = None) -> list[str]:
         if p["mot"] == f["mot"]:
             out.append(f"miniature : mot {f['mot']} déjà utilisé par la longue {p['seed']}")
     for p in avant[-RECENTES:]:
-        e = _part(f["emojis"], p["emojis"])
+        # émojis et thème ne se comparent qu'entre deux « trouve l'intrus » : dans les autres quiz, c'est la question qui compte
+        # (contrôlée plus haut avec « grilles ») et deux types différents n'ont rien en commun
+        intrus = p.get("format", "intrus") == f.get("format", "intrus") == "intrus"
+        e = _part(f["emojis"], p["emojis"]) if intrus else 0
         if e > MAX_EMOJIS:
             out.append(f"{e:.0%} des emojis déjà dans la longue {p['seed']} ({p['theme']})")
         m = _part(f["minijeux"], p["minijeux"])
@@ -132,7 +160,7 @@ def problemes(f: dict, publiees: list[dict] | None = None) -> list[str]:
             out.append(f"{m:.0%} des mini-jeux déjà dans la longue {p['seed']}")
         if p["musique"] == f["musique"]:
             out.append(f"même musique que la longue {p['seed']}")
-        if p["theme"] == f["theme"] and _part(f["emojis"], p["emojis"]) > 0.3:
+        if intrus and p["theme"] == f["theme"] and _part(f["emojis"], p["emojis"]) > 0.3:
             out.append(f"même thème que la longue {p['seed']}, trop récente")
     for p in avant[-5:]:
         r = difflib.SequenceMatcher(None, p["desc"], f["desc"], autojunk=False).ratio()
@@ -148,6 +176,11 @@ def resume(f: dict, publiees: list[dict] | None = None) -> str:
     if not avant:
         return "aucune longue à comparer"
     vues = {g for p in avant for g in p["grilles"]}
+    if f.get("format", "intrus") != "intrus":
+        types = [p.get("format", "intrus") for p in avant[-REPOS_FORMAT:]]
+        m, qm = min((ecart_image(f["miniature"], p["miniature"]), p["seed"]) for p in avant)
+        return (f"type « {f['format']} » ({len(f['grilles'])} questions, {sum(g in vues for g in f['grilles'])} déjà vues) ; "
+                f"3 dernières longues : {', '.join(types)} ; miniature la plus proche : longue {qm} (écart {m:.0f})")
     e, qui = max((_part(f["emojis"], p["emojis"]), p["seed"]) for p in avant)
     m, qm = min((ecart_image(f["miniature"], p["miniature"]), p["seed"]) for p in avant)
     return (f"comparée à {len(avant)} longues : {sum(g in vues for g in f['grilles'])}/{len(f['grilles'])} grilles déjà vues, "

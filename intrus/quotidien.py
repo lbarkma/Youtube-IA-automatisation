@@ -207,9 +207,9 @@ def metadata(episode: int, ep, used: set[str] | None = None, recent_hooks: set[s
     return title[:100], desc
 
 
-def check_video(path: Path) -> list[str]:
+def check_video(path: Path, min_dur: float = 15) -> list[str]:
     from simu.ruleball import check_video as rb_check  # mêmes contrôles que RuleBall
-    return rb_check(path)
+    return rb_check(path, min_dur)
 
 
 def client():
@@ -272,20 +272,33 @@ def summary(text: str) -> None:
             fh.write(text + "\n")
 
 
-def plan_short(episode: int, past: list[dict], used: set[str], attempts: int = 120):
-    """Cherche une version de l'épisode qui ne répète aucun Short passé. Renvoie (ep, titre, description, fiche)."""
-    from intrus import short
+def plan_short(episode: int, past: list[dict], used: set[str], attempts: int = 60, games: list[str] | None = None):
+    """Cherche une version de l'épisode qui ne répète aucun Short passé. Renvoie (ep, titre, description, fiche).
+
+    Le jeu change à chaque Short (intrus/jeux.py) : le moins récent d'abord, le suivant s'il n'a plus rien de neuf."""
+    from intrus import jeux, short
     recent_hooks = {title_hook(e.get("title", "")) for e in past[-anti_doublon.HOOK_LAST:]}
     pbs: list[str] = []
-    for k in range(attempts):
-        ep = short.build(episode, seed_for(episode, k), past=past)
-        title, desc = metadata(episode, ep, used, recent_hooks)
-        fiche = {"seed": ep.seed, "title": title, "objects": [lv.obj for lv in ep.levels], "look": ep.look, "hook": ep.hook,
-                 "desc_id": desc_id(episode), "sig": anti_doublon.signature(short.first_frame(ep))}
-        pbs = anti_doublon.problems(fiche, past)
-        if not pbs:
-            return ep, title, desc, fiche
-    raise RuntimeError(f"Short bloqué, trop proche d'un ancien après {attempts} essais : " + " ; ".join(pbs))
+    for game in games or jeux.game_order(past)[:-anti_doublon.GAME_LAST]:
+        for k in range(attempts):
+            if game == "odd":
+                ep = short.build(episode, seed_for(episode, k), past=past)
+                title, desc = metadata(episode, ep, used, recent_hooks)
+                objects, did, frame = [lv.obj for lv in ep.levels], desc_id(episode), short.first_frame
+            else:
+                try:
+                    ep = jeux.build(game, episode, seed_for(episode, k), past)
+                except RuntimeError as err:  # plus assez d'emojis neufs pour ce jeu
+                    pbs = [f"{game} : {err}"]
+                    break
+                title, desc = jeux.metadata(ep, used)
+                objects, did, frame = ep.objects, f"{game}{jeux.desc_index(ep)}", jeux.first_frame
+            fiche = {"seed": ep.seed, "title": title, "game": game, "objects": objects, "look": ep.look,
+                     "desc_id": did, "sig": anti_doublon.signature(frame(ep))}
+            pbs = anti_doublon.problems(fiche, past)
+            if not pbs:
+                return ep, title, desc, fiche
+    raise RuntimeError(f"Short bloqué, trop proche d'un ancien après {attempts} essais par jeu : " + " ; ".join(pbs))
 
 
 def main() -> int:
@@ -331,6 +344,7 @@ def main() -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     video = a.out / f"ep{episode}.mp4"
     fiche: dict = {}
+    tags = TAGS + TAGS_NOEL if theme else TAGS
     past = [e for e in history["episodes"] if e["ep"] < episode] if a.dry_run else history["episodes"]
     used = {base_title(t) for t in [e.get("title", "") for e in past] + [v["title"] for v in online]}
     if theme == "":
@@ -340,7 +354,12 @@ def main() -> int:
             summary(f"❌ {err}")
             return 1
         seed = ep.seed
-        short.produce(ep, video)
+        if fiche["game"] == "odd":
+            short.produce(ep, video)
+        else:
+            from intrus import jeux
+            jeux.produce(ep, video)
+            tags = ep.tags + [t for t in TAGS if "odd" not in t]
     elif theme == "cahier":
         from intrus import cahier
         ep = cahier.build(episode, seed, avoid)
@@ -350,8 +369,10 @@ def main() -> int:
         short.produce(ep, video)
     if theme:
         title, desc = metadata(episode, ep, used)
-    summary(f"## Odd one out ép. {episode} (graine {seed})\n\nTitre : {title}\n\n{json.dumps([lv.obj for lv in ep.levels], ensure_ascii=False)}")
-    problems = check_video(video)
+    objects = fiche["objects"] if fiche else [lv.obj for lv in ep.levels]
+    game = fiche.get("game", "odd")
+    summary(f"## Short ép. {episode}, jeu « {game} » (graine {seed})\n\nTitre : {title}\n\n{json.dumps(objects, ensure_ascii=False)}")
+    problems = check_video(video, 15 if game == "odd" else 10)  # « crowd » : un seul écran, ~12 s
     if fiche:  # dernier contrôle, sur le vrai fichier vidéo
         fiche["sig"] = anti_doublon.video_signature(video)
         problems += [f"doublon : {p}" for p in anti_doublon.problems(fiche, past)]
@@ -363,11 +384,11 @@ def main() -> int:
     summary("✅ Vérifications OK (durée, 1080x1920, son, mouvement" + (", aucun doublon)" if fiche else ")"))
     if a.dry_run:
         return 0
-    vid = upload(video, title, desc, TAGS + TAGS_NOEL if theme else TAGS, yt)
+    vid = upload(video, title, desc, tags, yt)
     summary(f"🚀 Publié : https://youtube.com/shorts/{vid}")
     history["episodes"].append({"ep": episode, "date": today, "slot": current_slot(now), "seed": seed, "video_id": vid, "title": title,
-                                "theme": theme, "objects": [lv.obj for lv in ep.levels],
-                                **{k: fiche[k] for k in ("look", "hook", "desc_id", "sig") if k in fiche}})
+                                "theme": theme, "objects": objects,
+                                **{k: fiche[k] for k in ("game", "look", "desc_id", "sig") if k in fiche}})
     save_history(history)
     return 0
 

@@ -1,4 +1,4 @@
-"""Odd Hunt — rendre, vérifier et publier une LONGUE « Find the ODD One Out » (intrus/longue.py).
+"""Odd Hunt — rendre, vérifier et publier la LONGUE du jour : le type de quiz change chaque jour (intrus/formats).
 
 Usage (GitHub Actions, workflow oddhunt-longue.yml) :
   python -m intrus.longue_publier --seed 1 --dry-run              # rendre + vérifier, sans publier
@@ -19,7 +19,8 @@ import time
 import sys
 from pathlib import Path
 
-from intrus import doublons, longue, themes_longue
+from intrus import doublons, formats, longue, themes_longue
+from intrus.formats import commun
 from intrus.quotidien import CHANNEL_ID, summary
 
 HISTORY = Path(__file__).with_name("historique_longues.json")
@@ -31,6 +32,8 @@ PUBLISH_PARIS_HOUR, PUBLISH_PARIS_MIN = 19, 30  # 17/12 : sortie 19h30 Paris (An
 
 
 def edition(seed: int) -> tuple[str, str]:
+    if formats.module(seed):
+        return formats.nom_de(seed), ""
     th = themes_longue.for_seed(seed)
     r = themes_longue.round_of(seed)
     return th["name"] + (f" #{r}" if r > 1 else ""), th["icon"]
@@ -129,6 +132,9 @@ def used_names(hist: dict | None, seed: int) -> set[str]:
 
 
 def metadata(seed: int, segs, hist: dict | None = None) -> tuple[str, str]:
+    mod = formats.module(seed)
+    if mod:  # 27/12 : chaque type de quiz a son propre moule de titre et ses descriptions
+        return mod.metadata(seed, segs, "\n".join(f"{fmt(t)} {c}" for t, c in commun.chapitres(segs)))
     ed, icon = edition(seed)
     n = max(s.data["n"] for s in segs if s.kind == "level")
     # 17/12 : le titre « défi » (« Can You Reach Level N? », 15-16/12) a coupé les longues des suggestions (96 % des vues) :
@@ -206,11 +212,25 @@ def longues_en_ligne(yt) -> list[dict]:
     for v in yt.videos().list(part="snippet,status,contentDetails", id=",".join(ids)).execute().get("items", []):
         m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"].get("duration", ""))
         dur = sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
-        if v["snippet"]["title"].startswith("Find the ODD One Out") and v["status"].get("uploadStatus") not in (
-                "failed", "rejected", "deleted") and (dur > 480 or not dur):
+        # un Short dure au plus 3 min ; durée encore inconnue (envoi en cours) → on reconnaît la longue à ses chapitres
+        est_longue = dur > 480 or (not dur and re.search(r"^0:00 ", v["snippet"].get("description", ""), re.M))
+        if est_longue and v["status"].get("uploadStatus") not in ("failed", "rejected", "deleted"):
             out.append({"id": v["id"], "title": v["snippet"]["title"], "at": v["snippet"]["publishedAt"],
                         "publish_at": v["status"].get("publishAt", ""), "duration": dur})
     return sorted(out, key=lambda v: v["at"])
+
+
+def meme_edition(seed: int, titre: str, hist: dict) -> bool:
+    """Ce titre, lu sur la chaîne, est-il celui de la graine `seed` ?"""
+    if formats.module(seed):
+        return metadata(seed, construire(seed), hist)[0] == titre
+    m = re.search(r" - (.+?) Edition", titre)
+    return bool(m) and m[1] == themes_longue.for_seed(seed)["name"]
+
+
+def construire(seed: int, salt: int = 0):
+    mod = formats.module(seed)
+    return mod.build(seed, salt=salt) if mod else longue.build(seed, salt=salt)
 
 
 def rattraper(hist: dict, online: list[dict], out: Path) -> list[str]:
@@ -222,14 +242,13 @@ def rattraper(hist: dict, online: list[dict], out: Path) -> list[str]:
         if v["id"] in connus:
             continue
         seed = max((x["seed"] for x in hist["videos"]), default=0) + 1
-        m = re.search(r" - (.+?) Edition", v["title"])
-        if not m or m[1] != themes_longue.for_seed(seed)["name"]:
+        if not meme_edition(seed, v["title"], hist):
             raise SystemExit(f"⛔ {v['id']} « {v['title']} » est sur la chaîne mais pas dans l'historique : rien n'est publié, "
                              "à ajouter à la main dans intrus/historique_longues.json")
         png, salt_mini = doublons.miniature(out / f"miniature_{seed}.png", seed)
         fiches = []
         for salt in range(25):
-            segs = longue.build(seed, salt=salt)
+            segs = construire(seed, salt)
             title, desc = metadata(seed, segs, hist)
             fiches.append(doublons.fiche(seed, segs, title, desc, png, salt, salt_mini))
             if title == v["title"]:
@@ -305,7 +324,7 @@ def main() -> int:
         from googleapiclient.http import MediaFileUpload
         yt = yt_client()
         for v in hist["videos"]:
-            if v["seed"] < 3 or (a.seed >= 3 and v["seed"] != a.seed):
+            if formats.module(v["seed"]) or v["seed"] < 3 or (a.seed >= 3 and v["seed"] != a.seed):
                 continue  # Winter et Christmas ont déjà l'ancien titre qui marche
             f = next((f for f in doublons.charger() if f["seed"] == v["seed"]), {})
             segs = longue.build(v["seed"], salt=f.get("salt", 0))
@@ -342,13 +361,17 @@ def main() -> int:
     if not a.dry_run and any(v["seed"] == a.seed for v in hist["videos"]):
         summary(f"Longue graine {a.seed} déjà publiée : rien à faire.")
         return 0
-    if themes_longue.for_seed(a.seed).get("glyphes"):
-        TAGS[:] = TAGS_CHIFFRES
-    TAGS.append(f"{themes_longue.for_seed(a.seed)['name'].lower()} quiz")
+    mod = formats.module(a.seed)
+    if mod:
+        TAGS[:] = mod.TAGS
+    else:
+        if themes_longue.for_seed(a.seed).get("glyphes"):
+            TAGS[:] = TAGS_CHIFFRES
+        TAGS.append(f"{themes_longue.for_seed(a.seed)['name'].lower()} quiz")
     png, salt_mini = doublons.miniature(a.out / f"miniature_{a.seed}.png", a.seed)
     # 22/12 : contrôle anti-doublon AVANT le rendu ; on retire au sort jusqu'à 25 fois, sinon on ne publie pas
     for salt in range(25):
-        segs = longue.build(a.seed, salt=salt)
+        segs = construire(a.seed, salt)
         title, desc = metadata(a.seed, segs, hist)
         fiche = doublons.fiche(a.seed, segs, title, desc, png, salt, salt_mini)
         probs = doublons.problemes(fiche)
@@ -360,7 +383,7 @@ def main() -> int:
     summary("✅ Anti-doublon : " + doublons.resume(fiche))
     total = segs[-1].t0 + segs[-1].dur
     video = a.out / f"longue_{a.seed}.mp4"
-    longue.produce(segs, video, a.seed)
+    (mod or longue).produce(segs, video, a.seed)
     thumb = png.with_suffix(".jpg")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(thumb)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1/25,scale=320:-1,tile=8x6",

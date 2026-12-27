@@ -35,6 +35,7 @@ FPS = 30
 SR = 44100
 FONT = "Inter"
 EMO_DIR = Path(__file__).with_name("emojis")
+EMO_QUIZ = Path(__file__).with_name("emojis_quiz")  # 27/12 : images des autres quiz, à part car les Shorts piochent dans tout « emojis »
 INK = (0.1, 0.08, 0.16)
 YEL = (1, 0.86, 0.15)
 
@@ -137,7 +138,7 @@ def pil(name):
     if chiffres.est(name):
         return chiffres.image(name)
     if name not in _PIL:
-        _PIL[name] = Image.open(EMO_DIR / f"{name}.png").convert("RGBA")
+        _PIL[name] = Image.open(next(d / f"{name}.png" for d in (EMO_DIR, EMO_QUIZ) if (d / f"{name}.png").exists())).convert("RGBA")
     return _PIL[name]
 
 
