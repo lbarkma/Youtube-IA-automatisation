@@ -81,6 +81,8 @@ const DETECT = (g, x) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect(5
 const COMPTEUR = (g, n) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect(106, 186, 44, 64, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc62e'; g.beginPath(); g.roundRect(34, 40, 188, 156, 26); g.fill(); g.stroke();   // machine à compter les humains : gros chiffre, antenne qui tourne
   g.fillStyle = '#16203a'; g.beginPath(); g.roundRect(54, 62, 122, 112, 14); g.fill(); g.stroke(); g.fillStyle = n > 1 ? '#ff5a5a' : '#8ff5b0'; g.font = '900 104px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText(String(n), 114, 156); for (const [y, c] of [[84, '#ff5a6e'], [118, '#5ac8e8'], [152, '#7ed98a']]) { g.fillStyle = c; g.beginPath(); g.arc(199, y, 10, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); g.lineWidth = 9; }
   g.beginPath(); g.moveTo(128, 40); g.lineTo(128, 16); g.stroke(); g.fillStyle = '#ff3a4a'; g.beginPath(); g.arc(128, 14, 12, 0, 7); g.fill(); g.stroke(); };
+const liasse = (valeur) => (g) => { for (let i = 3; i >= 0; i--) { g.save(); g.translate(128, 200); g.rotate(-0.42 + i * 0.28); g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(-44, -178, 88, 178, 8); g.fill(); g.lineWidth = 8; g.stroke();
+          g.lineWidth = 4; g.strokeStyle = '#2f8a4c'; g.strokeRect(-32, -166, 64, 150); g.strokeStyle = INK_; g.fillStyle = '#1f6a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText(valeur, 0, -132); g.beginPath(); g.fillStyle = '#f7f3d6'; g.arc(0, -86, 20, 0, 7); g.fill(); g.restore(); } };
 const SPR = {
   // bébé emmailloté (tête à gauche de l'image), guitare en bandoulière (manche vers le haut à gauche, la main gratte la rosace), affiche de concours déchirée
   bebe: [0.40, (g) => { g.save(); g.translate(128, 140); g.rotate(-0.22); g.fillStyle = '#8fd0ff'; g.beginPath(); g.moveTo(-40, -54); g.bezierCurveTo(30, -74, 104, -44, 112, 10); g.bezierCurveTo(104, 58, 20, 76, -44, 58); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(-14, 60); g.quadraticCurveTo(34, 20, 30, -62); g.stroke();
@@ -254,8 +256,7 @@ const SPR = {
   loto: [0.40, (g) => { g.fillStyle = '#fffaf0'; g.beginPath(); g.roundRect(12, 56, 232, 150, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc21e'; g.fillRect(17, 61, 222, 44); g.fillStyle = INK_; g.font = '900 38px sans-serif'; g.textAlign = 'center'; g.fillText('LOTO', 128, 97);
           for (const [i, n] of [7, 12, 25, 31, 49].entries()) { g.lineWidth = 5; g.fillStyle = '#3f8cff'; g.beginPath(); g.arc(44 + i * 42, 134, 18, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.font = '900 20px sans-serif'; g.fillText(n, 44 + i * 42, 141); } g.lineWidth = 9;
           g.fillStyle = '#e8203a'; g.font = '900 38px sans-serif'; g.fillText('GAGNÉ !', 128, 194); }],
-  liasse: [0.26, (g) => { for (let i = 3; i >= 0; i--) { g.save(); g.translate(128, 200); g.rotate(-0.42 + i * 0.28); g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(-44, -178, 88, 178, 8); g.fill(); g.lineWidth = 8; g.stroke();
-          g.lineWidth = 4; g.strokeStyle = '#2f8a4c'; g.strokeRect(-32, -166, 64, 150); g.strokeStyle = INK_; g.fillStyle = '#1f6a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText('100', 0, -132); g.beginPath(); g.fillStyle = '#f7f3d6'; g.arc(0, -86, 20, 0, 7); g.fill(); g.restore(); } }],
+  liasse: [0.26, liasse('100')], liasse50: [0.26, liasse('50')],   // quatre billets : 400 € ou 200 €
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();

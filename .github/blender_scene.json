@@ -1,1 +1,1 @@
-{"name": "short_papi", "dossier": "scripts/blender/exemples/papi_1", "prep": ["python 2_persos.py"], "rendus": {"S": [[1060, 1068]]}, "base": 52112590226, "chunks": 2, "machines": 2, "ech": 5, "debruit": "FAST", "montage": "montage.json"}
+{"name": "short_papi", "dossier": "scripts/blender/exemples/papi_1", "rendus": {"S": [[1, 2], [26, 26], [71, 71], [639, 639], [658, 658], [1060, 1068]]}, "base": 52105880827, "chunks": 3, "machines": 3, "prep": ["python 2_persos.py"], "ech": 5, "debruit": "FAST", "montage": "montage.json"}

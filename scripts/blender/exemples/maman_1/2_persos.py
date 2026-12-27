@@ -14,11 +14,11 @@ JOUE = [[.36, .20, .50, -.09], [.30, .52, -.16, .52]]   # guitare en bandoulièr
 DONNE = [BAS[0], [.34, .30, .62, .16]]
 BERCE = [[.14, .46, -.30, .44], [.20, .46, -.20, .30]]
 ecrire('K', [
-  mere(parle=parle(4, 6, 12, 14), tient_t=[[0, VIDE], [R['g1'], T_('liasse')], [R['g2'] + .22, VIDE], [R['l2'], T_('guitare')], [R['z'], VIDE]],
+  mere(parle=parle(4, 6, 12, 14), tient_t=[[0, VIDE], [R['g1'], T_('liasse50')], [R['g2'] + .22, VIDE], [R['l2'], T_('guitare')], [R['z'], VIDE]],
     geste=[[0, ['repos', 'coeur']], [R['d1'], ['repos', 'menton']], [R['e1'], ['hausse', 'hausse']], [R['e2'], ['repos', 'salut']], [R['e3'], ['coeur', 'salut']], [R['f4'], BAS], [R['g1'], DONNE], [R['h2'], ['repos', 'coeur']], [R['i2'], ['frotte', 'frotte']], [R['i3'], ['gratte', 'repos']],
            [R['k3'], ['repos', 'coeur']], [R['k5'], ['coeur', 'tend']], [R['l1'], 'joues'], [R['l2'], JOUE], [R['z'], ['repos', 'coeur']]],
     expr=[[0, 'triste'], [R['a4'], 'smile'], [R['d1'], 'triste'], [R['e1'], 'laugh'], [R['e3'], 'smile'], [R['e4'], 'smile'], [R['f4'], 'smile'], [R['g1'], 'content'], [R['h2'], 'triste'], [R['i2'], 'nervous'], [R['k3'], 'smile'], [R['l1'], 'shock'], [R['l2'], 'grin'], [R['m1'], 'nervous'], [R['m2'], 'nervous'], [R['o1'], 'smile'], [R['o2'], 'triste'], [R['q1'], 'triste'], [R['q2'] + .5, 'smile'], [R['z'], 'triste']]),
-  hero(parle=parle(5, 8, 11), tient_t=[[0, VIDE], [R['g2'] + .22, T_('liasse')], [R['j1'], VIDE], [R['k1'], T_('affiche')], [R['l1'], T_('guitare')], [R['l2'], VIDE], [R['n3'], T_('tel')], [R['o1'], VIDE]],
+  hero(parle=parle(5, 8, 11), tient_t=[[0, VIDE], [R['g2'] + .22, T_('liasse50')], [R['j1'], VIDE], [R['k1'], T_('affiche')], [R['l1'], T_('guitare')], [R['l2'], VIDE], [R['n3'], T_('tel')], [R['o1'], VIDE]],
     geste=[[0, 'joues'], [R['d1'], BAS], [R['e2'], ['menton', 'repos']], [R['f1'], ['repos', 'gratte']], [R['f4'], 'supplie'], [R['f5'], ['coeur', 'paume']], [R['g2'], ['repos', 'tend']], [R['g2'] + .26, ['victoire', 'gobelet']], [R['i1'], ['joue', 'gobelet']], [R['i2'], ['hausse', 'gobelet']], [R['j1'], ['repos', 'tend']], [R['k1'], ['coeur', 'lit']], [R['k5'], ['repos', 'gobelet']],
            [R['l1'], ['victoire', [.24, .50, .34, .78]]], [R['l2'], ['victoire', 'poing']], [R['m2'], 'cache_tete'], [R['n3'], ['joue', 'gobelet']], [R['o1'], ['repos', 'coeur']], [R['q1'], ['repos', 'gratte']]],
     expr=[[0, 'shock'], [R['e2'], 'think'], [R['f1'], 'nervous'], [R['f4'], 'nervous'], [R['f5'], 'grin'], [R['g2'], 'laugh'], [R['i1'], 'shock'], [R['j1'], 'nervous'], [R['k1'], 'triste'], [R['k5'], 'triste'], [R['l1'], 'laugh'], [R['m2'], 'shock'], [R['n3'], 'scared'], [R['o1'], 'triste'], [R['q1'], 'nervous']]),
