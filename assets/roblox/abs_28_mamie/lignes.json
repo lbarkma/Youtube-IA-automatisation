@@ -1,0 +1,84 @@
+{
+ "dossier": "assets/roblox/abs_28_mamie",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAMIE": "EMuO6fFLrXKOryHzij6K"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, à soixante-dix ans, tu retournes à l'école. Et hier, ma mamie est arrivée dans ma classe."
+  ],
+  [
+   "02",
+   "MAMIE",
+   "[excited] Pousse-toi, mon chéri. Je prends la fenêtre."
+  ],
+  [
+   "03",
+   "NARR",
+   "Pendant la dictée, elle a sorti un gâteau. Pour toute la classe."
+  ],
+  [
+   "04",
+   "NARR",
+   "Un grand m'a volé mon goûter. Elle a appelé sa mamie à lui."
+  ],
+  [
+   "05",
+   "NARR",
+   "[amused] À la récré, elle a gagné toutes les billes. Même celles de la maîtresse."
+  ],
+  [
+   "06",
+   "NARR",
+   "Alors elle a eu une heure de colle. Elle a tricoté une écharpe. Pour toute l'école."
+  ],
+  [
+   "07",
+   "NARR",
+   "[curious] Mais quand il fallait lire à voix haute, elle toussait. À chaque fois."
+  ],
+  [
+   "08",
+   "NARR",
+   "[nervous] J'ai ouvert son cahier. Un seul mot, recopié cent fois. Mon prénom."
+  ],
+  [
+   "09",
+   "MAMIE",
+   "[softly] À ton âge, je travaillais déjà. Personne ne m'a appris à lire."
+  ],
+  [
+   "10",
+   "MAMIE",
+   "[warmly] Toutes tes cartes, je les ai gardées. Sans savoir ce qu'elles disaient."
+  ],
+  [
+   "11",
+   "NARR",
+   "[softly] Alors, chaque soir, je lui ai appris. Et elle a lu ma première carte. Il y avait trois mots."
+  ],
+  [
+   "12",
+   "MAMIE",
+   "[emotional] Je... t'aime... mamie."
+  ],
+  [
+   "13",
+   "NARR",
+   "Demain, c'est l'examen. Si elle réussit, elle quitte ma classe."
+  ],
+  [
+   "14",
+   "NARR",
+   "[curious] Je l'aide, ou je la garde avec moi ? Écris réussir, ou rester."
+  ]
+ ]
+}

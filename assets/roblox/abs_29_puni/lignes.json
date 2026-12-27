@@ -1,0 +1,89 @@
+{
+ "dossier": "assets/roblox/abs_29_puni",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, un jour par an, les enfants punissent les parents. Et hier, j'ai mis mon père au coin."
+  ],
+  [
+   "02",
+   "PAPA",
+   "[whining] Mais j'ai rien fait !"
+  ],
+  [
+   "03",
+   "NARR",
+   "[deadpan] Je compte jusqu'à trois. Un. Deux."
+  ],
+  [
+   "04",
+   "NARR",
+   "J'ai confisqué son téléphone. Il a dit que tous ses copains en avaient un."
+  ],
+  [
+   "05",
+   "NARR",
+   "À table : tu finis tes brocolis, sinon pas de match."
+  ],
+  [
+   "06",
+   "PAPA",
+   "[outraged] Mais c'est la finale !"
+  ],
+  [
+   "07",
+   "NARR",
+   "[deadpan] Et on ne répond pas."
+  ],
+  [
+   "08",
+   "NARR",
+   "[amused] Dans la rue, c'était pareil. Le voisin, privé de barbecue. Le directeur, privé de récré."
+  ],
+  [
+   "09",
+   "NARR",
+   "Maman n'avait rien fait. Elle s'est dénoncée quand même. Pour être enfermée dans sa chambre. Au calme."
+  ],
+  [
+   "10",
+   "NARR",
+   "[curious] Il me restait la plus grosse punition. Trois fois, papa avait promis de venir à mon match. Trois fois, sa chaise était vide."
+  ],
+  [
+   "11",
+   "NARR",
+   "[nervous] J'ai fouillé son manteau. Dedans, il y avait trois billets du stade. Déchirés à l'entrée."
+  ],
+  [
+   "12",
+   "PAPA",
+   "[softly] J'arrivais toujours trop tard. Alors je te regardais de loin, derrière le grillage."
+  ],
+  [
+   "13",
+   "NARR",
+   "[softly] Il ne m'avait rien dit. Et il est retourné au coin. Tout seul."
+  ],
+  [
+   "14",
+   "NARR",
+   "Il est presque minuit. Je déchire sa punition, ou je le condamne à venir à tous mes matchs ?"
+  ],
+  [
+   "15",
+   "NARR",
+   "[curious] Écris pardonné, ou puni."
+  ]
+ ]
+}
