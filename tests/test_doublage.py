@@ -43,3 +43,48 @@ def test_credits_insuffisants_aucune_voix(tmp_path, monkeypatch):
     monkeypatch.setattr("etsi.credits.subscription", lambda k: {"character_limit": 131000, "character_count": 128033})
     monkeypatch.setattr(D, "get_voice", lambda *a: (_ for _ in ()).throw(AssertionError("voix lancée")))
     assert D.main([str(_demande(tmp_path)), str(tmp_path / "o"), "--voix"]) == 1
+
+
+def test_repliques_par_chapitre_robots_et_voix_seules(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    m, trad, p = tmp_path / "repliques.json", tmp_path / "trad.json", tmp_path / "d.json"
+    m.write_text(json.dumps([{"chapitre": "min1", "qui": "narr", "texte": "Quatre cents robots.", "debut": 0.0, "fin": 1.5},
+                             {"chapitre": "ch2", "qui": "puce", "texte": "Ça fait poum poum.", "debut": 2.0, "fin": 3.5}]))
+    trad.write_text(json.dumps(["Cuatrocientos robots.", "Hace pum pum."]))
+    p.write_text(json.dumps({"nom": "r", "lang": "es", "minutage": str(m), "lignes": str(trad), "voix": {"puce": "F"},
+                             "robots": {"puce": 0.9}}))
+    poses = []
+    monkeypatch.setattr(D, "en_robot", lambda w, dose: poses.append(dose))
+    assert D.main([str(p), str(tmp_path / "o"), "--dry-run"]) == 0
+    assert poses == [0.9]
+    assert "VOIX SEULES" in (tmp_path / "o/r_es.bilan.md").read_text()
+    assert [x["trad"] for x in json.loads((tmp_path / "o/r_es.lignes.json").read_text())] == ["Cuatrocientos robots.", "Hace pum pum."]
+
+
+def test_effet_robot_garde_la_duree(tmp_path):
+    w = tmp_path / "v.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=220:r=48000", "-t", "1", "-ac", "1", w])
+    D.en_robot(w, 1.0)
+    assert abs(media_duration(w) - 1.0) < 0.01
+
+
+def test_essai_ne_paie_que_les_repliques_choisies(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    p = _demande(tmp_path)
+    p.write_text(json.dumps({**json.loads(p.read_text()), "essai": [1]}))
+    assert D.main([str(p), str(tmp_path / "o"), "--dry-run"]) == 0
+    assert (tmp_path / "o/essai_es_essai.bilan.md").read_text().startswith("1 répliques")
+
+
+def test_fond_pret_ne_touche_pas_au_fond(tmp_path):
+    voix, fond = tmp_path / "v.wav", tmp_path / "f.m4a"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=300:r=48000", "-t", "2", "-ac", "1", voix])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=900:r=48000", "-t", "8", "-af", "volume=-12dB", "-ac", "2", fond])
+    final, _, _ = D.piste([D.AudioSegment(path=str(voix), duration=2, words=[])], [{"n": 0, "t": 1.0, "fin": 3.0, "who": "narr"}], [6.9],
+                          fond, 8.0, tmp_path, "x", fond_pret=True)
+    fin = tmp_path / "fin.wav"
+    avant = tmp_path / "avant.wav"
+    for src, w in ((final, fin), (fond, avant)):
+        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "4", "-i", src, "-t", "3", w])
+    assert abs(D.lufs(fin) - D.lufs(avant)) < 0.5
+    assert abs(D.lufs(final) + 14) < 1.5
