@@ -50,7 +50,7 @@ def test_meme_type_trop_tot_bloque(tmp_path):
 
 
 def test_intrus_apres_intrus_bloque():
-    vieux = doublons.charger()[-1]
+    vieux = [p for p in doublons.charger() if p["seed"] < formats.PREMIERE][-1]  # dernière « trouve l'intrus » d'avant la rotation
     pb = doublons.problemes({**vieux, "seed": formats.PREMIERE}, [vieux])
     assert any("même type de quiz (intrus)" in p for p in pb)
 
