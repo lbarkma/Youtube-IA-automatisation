@@ -1,0 +1,1388 @@
+[
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?",
+  "debut": 0.0,
+  "fin": 2.64
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
+  "debut": 2.73,
+  "fin": 7.17
+ },
+ {
+  "chapitre": "min1",
+  "qui": "turbine",
+  "texte": "Quel joli chapeau !",
+  "debut": 7.56,
+  "fin": 8.81
+ },
+ {
+  "chapitre": "min1",
+  "qui": "inspecteur",
+  "texte": "Suivant.",
+  "debut": 9.25,
+  "fin": 9.8
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
+  "debut": 9.89,
+  "fin": 13.47
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Un pas. Deux pas. Il reste vert.",
+  "debut": 13.56,
+  "fin": 15.37
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Et là, ton ventre gargouille.",
+  "debut": 15.81,
+  "fin": 17.77
+ },
+ {
+  "chapitre": "min1",
+  "qui": "inspecteur",
+  "texte": "C'était quoi, ce bruit ?",
+  "debut": 18.86,
+  "fin": 20.01
+ },
+ {
+  "chapitre": "min1",
+  "qui": "hero",
+  "texte": "Une… mise à jour.",
+  "debut": 20.4,
+  "fin": 21.93
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Tout devient rouge.",
+  "debut": 22.77,
+  "fin": 23.84
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+  "debut": 24.28,
+  "fin": 27.4
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Et ils font tout comme nous. Sans savoir pourquoi.",
+  "debut": 27.49,
+  "fin": 29.415
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+  "debut": 29.505,
+  "fin": 32.195
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+  "debut": 32.735,
+  "fin": 35.835
+ },
+ {
+  "chapitre": "min1",
+  "qui": "maman",
+  "texte": "Passoire ?",
+  "debut": 36.375,
+  "fin": 36.905
+ },
+ {
+  "chapitre": "min1",
+  "qui": "hero",
+  "texte": "Passoire.",
+  "debut": 36.995,
+  "fin": 37.705
+ },
+ {
+  "chapitre": "min1",
+  "qui": "maman",
+  "texte": "Peinture ?",
+  "debut": 37.795,
+  "fin": 38.315
+ },
+ {
+  "chapitre": "min1",
+  "qui": "hero",
+  "texte": "Peinture.",
+  "debut": 38.405,
+  "fin": 38.985
+ },
+ {
+  "chapitre": "min1",
+  "qui": "maman",
+  "texte": "Bip ?",
+  "debut": 39.075,
+  "fin": 39.515
+ },
+ {
+  "chapitre": "min1",
+  "qui": "hero",
+  "texte": "Bip.",
+  "debut": 39.605,
+  "fin": 40.095
+ },
+ {
+  "chapitre": "min1",
+  "qui": "maman",
+  "texte": "Avec le cœur, mon chéri.",
+  "debut": 40.185,
+  "fin": 41.615
+ },
+ {
+  "chapitre": "min1",
+  "qui": "hero",
+  "texte": "BIP.",
+  "debut": 41.705,
+  "fin": 42.725
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
+  "debut": 43.365,
+  "fin": 48.345
+ },
+ {
+  "chapitre": "min1",
+  "qui": "puce",
+  "texte": "Pourquoi mon frère, il coule du front ?",
+  "debut": 48.735,
+  "fin": 50.535
+ },
+ {
+  "chapitre": "min1",
+  "qui": "maman",
+  "texte": "C'est un vieux modèle.",
+  "debut": 50.625,
+  "fin": 51.705
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Puce, ta petite sœur. Elle ne sait rien. Et elle répète tout.",
+  "debut": 52.445,
+  "fin": 55.425
+ },
+ {
+  "chapitre": "min1",
+  "qui": "turbine",
+  "texte": "Quel temps !",
+  "debut": 55.965,
+  "fin": 56.795
+ },
+ {
+  "chapitre": "min1",
+  "qui": "hero",
+  "texte": "Il fait beau, Madame Turbine.",
+  "debut": 56.885,
+  "fin": 58.235
+ },
+ {
+  "chapitre": "min1",
+  "qui": "turbine",
+  "texte": "Oui. Quel temps !",
+  "debut": 58.325,
+  "fin": 59.615
+ },
+ {
+  "chapitre": "min1",
+  "qui": "klaxon",
+  "texte": "TUT ! Contrôle !",
+  "debut": 60.305,
+  "fin": 61.375
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+  "debut": 61.465,
+  "fin": 64.415
+ },
+ {
+  "chapitre": "min1",
+  "qui": "klaxon",
+  "texte": "Ah. En panne. Circulez.",
+  "debut": 64.855,
+  "fin": 66.455
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+  "debut": 67.045,
+  "fin": 69.815
+ },
+ {
+  "chapitre": "min1",
+  "qui": "narr",
+  "texte": "Elle s'arrête aujourd'hui. À 8 heures 12.",
+  "debut": 70.405,
+  "fin": 72.305
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "7 h 40. À la boulangerie, on fait la queue pour des boulons chauds.",
+  "debut": 72.875,
+  "fin": 76.125
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "turbine",
+  "texte": "Deux boulons bien cuits.",
+  "debut": 76.375,
+  "fin": 77.695
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "boulon",
+  "texte": "Oh non. J'ai encore raté une fournée.",
+  "debut": 77.945,
+  "fin": 80.325
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Raté, chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Au beurre.",
+  "debut": 80.775,
+  "fin": 85.445
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "boulon",
+  "texte": "Immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur.",
+  "debut": 85.695,
+  "fin": 89.175
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "boulon",
+  "texte": "Avec une serviette.",
+  "debut": 89.725,
+  "fin": 90.765
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Tous les matins, il en rate un. Quel mauvais boulanger.",
+  "debut": 91.515,
+  "fin": 94.175
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis-le en commentaire.",
+  "debut": 94.725,
+  "fin": 98.125
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "8 h 12. Un train arrive de la capitale. Il n'y a jamais de train de la capitale.",
+  "debut": 98.375,
+  "fin": 102.225
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Un robot en descend. Chapeau noir. Gants noirs. Grand manteau. En plein mois de juin.",
+  "debut": 102.475,
+  "fin": 106.345
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "inspecteur",
+  "texte": "Inspecteur Zéro. D'après nos calculs, il reste UN humain sur Terre. Et il est dans cette ville.",
+  "debut": 106.795,
+  "fin": 111.165
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Toute la gare fait « oh ».",
+  "debut": 111.715,
+  "fin": 113.525
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "hero",
+  "texte": "Oh.",
+  "debut": 114.275,
+  "fin": 114.835
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Il sort une machine. Elle compte les humains autour de lui. Elle affiche : 2.",
+  "debut": 115.685,
+  "fin": 119.205
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "inspecteur",
+  "texte": "Toujours un de trop. Je retire un. Voilà.",
+  "debut": 119.655,
+  "fin": 121.705
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Il regarde la foule. Lentement. Il s'arrête sur toi.",
+  "debut": 122.255,
+  "fin": 124.975
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "puce",
+  "texte": "Monsieur ! Mon frère, il coule du front !",
+  "debut": 125.425,
+  "fin": 127.535
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "turbine",
+  "texte": "Quel temps !",
+  "debut": 128.485,
+  "fin": 129.315
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "klaxon",
+  "texte": "TUT ! Tout le monde coule ! C'est la pluie !",
+  "debut": 129.565,
+  "fin": 131.465
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Il n'y a pas un nuage.",
+  "debut": 132.015,
+  "fin": 133.135
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Sur la place, il déballe une énorme bulle en verre.",
+  "debut": 133.385,
+  "fin": 136.195
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "inspecteur",
+  "texte": "N'ayez pas peur pour l'humain. On va le PROTÉGER.",
+  "debut": 136.445,
+  "fin": 138.695
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Deux mètres sur deux. Des murs en mousse. De la soupe tiède, trois fois par jour.",
+  "debut": 139.145,
+  "fin": 142.675
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "puce",
+  "texte": "Et il sort quand ?",
+  "debut": 142.925,
+  "fin": 143.665
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "inspecteur",
+  "texte": "Jamais. Dehors, il y a des escaliers.",
+  "debut": 143.915,
+  "fin": 145.925
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Les humains sont partis il y a cent ans. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+  "debut": 146.775,
+  "fin": 150.595
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Depuis, chaque matin, Klaxon redresse la banderole.",
+  "debut": 150.845,
+  "fin": 153.595
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "klaxon",
+  "texte": "C'est peut-être aujourd'hui ! TUT !",
+  "debut": 154.045,
+  "fin": 155.605
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "inspecteur",
+  "texte": "Vendredi, 18 heures. Tout le monde passe au portique. Et celui qui cache l'humain sera remis à zéro.",
+  "debut": 156.255,
+  "fin": 160.715
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Remis à zéro. Ta mère t'oublierait.",
+  "debut": 160.965,
+  "fin": 162.875
+ },
+ {
+  "chapitre": "ch2",
+  "qui": "narr",
+  "texte": "Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire. Il en manque beaucoup.",
+  "debut": 163.825,
+  "fin": 167.795
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Lundi midi, à la fac. Les robots branchent leur câble au mur. Toi, tu branches le tien. Dans ta poche.",
+  "debut": 168.333,
+  "fin": 172.803
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "lea",
+  "texte": "C'est libre ? Hic.",
+  "debut": 173.053,
+  "fin": 174.483
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Léa. Modèle récent. Des yeux incroyables. Et un petit bug de son.",
+  "debut": 175.133,
+  "fin": 179.443
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "hero",
+  "texte": "Tu as fait « hic » ?",
+  "debut": 179.693,
+  "fin": 180.683
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "lea",
+  "texte": "Non.",
+  "debut": 180.933,
+  "fin": 181.273
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "lea",
+  "texte": "Hic.",
+  "debut": 181.923,
+  "fin": 182.573
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "hero",
+  "texte": "Tu ne manges pas ?",
+  "debut": 183.323,
+  "fin": 183.993
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "lea",
+  "texte": "J'ai déjà… chargé. Et toi, ta pile, elle sent la fraise.",
+  "debut": 184.243,
+  "fin": 188.163
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "hero",
+  "texte": "C'est une pile bio.",
+  "debut": 188.413,
+  "fin": 189.693
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "L'inspecteur passe entre les tables. Sa machine affiche : 3.",
+  "debut": 190.443,
+  "fin": 193.503
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "inspecteur",
+  "texte": "Trois ? N'importe quoi.",
+  "debut": 193.953,
+  "fin": 195.323
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Il lui donne une claque. À la machine. Toi, tu avales ta pile. Tout rond.",
+  "debut": 195.773,
+  "fin": 199.833
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Mardi. Histoire des humains. Le professeur Ampoule te montre une brosse à dents.",
+  "debut": 200.083,
+  "fin": 203.583
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "ampoule",
+  "texte": "Ceci servait à peindre l'intérieur de la bouche.",
+  "debut": 203.833,
+  "fin": 206.263
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Tu ne dis rien. C'est très dur.",
+  "debut": 207.113,
+  "fin": 208.673
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "ampoule",
+  "texte": "L'humain dort huit heures. Puis il dit qu'il est fatigué.",
+  "debut": 208.923,
+  "fin": 211.723
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "ampoule",
+  "texte": "L'humain rit avec les dents. Il fuit par les yeux. Et parfois, il explose par le nez.",
+  "debut": 212.273,
+  "fin": 216.933
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "ampoule",
+  "texte": "Cela fait : A, T, C, H, O, U, M.",
+  "debut": 217.383,
+  "fin": 221.153
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Deux cents robots le notent. Personne ici ne l'a jamais entendu en vrai.",
+  "debut": 221.703,
+  "fin": 224.863
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Le chauffage est à fond. Ta peinture coule sur ta feuille. Une goutte. Deux gouttes.",
+  "debut": 225.113,
+  "fin": 229.343
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "ampoule",
+  "texte": "Il fait un peu chaud, non ?",
+  "debut": 229.893,
+  "fin": 230.973
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Il ouvre toutes les fenêtres. Il allume la climatisation. Le prof se met à geler.",
+  "debut": 231.223,
+  "fin": 235.233
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "ampoule",
+  "texte": "V-v-voilà. On est b-b-bien.",
+  "debut": 235.783,
+  "fin": 238.603
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Mercredi. Mauvaise surprise : contrôle technique obligatoire. Avec un vrai mécanicien.",
+  "debut": 239.253,
+  "fin": 243.763
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "cric",
+  "texte": "Ouvrez le capot.",
+  "debut": 244.013,
+  "fin": 244.823
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "hero",
+  "texte": "Il est… coincé.",
+  "debut": 245.473,
+  "fin": 247.083
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "cric",
+  "texte": "Ouvrez la bouche, alors. Oh. C'est humide, là-dedans.",
+  "debut": 247.333,
+  "fin": 249.863
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "hero",
+  "texte": "C'est la climatisation.",
+  "debut": 250.113,
+  "fin": 251.683
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "cric",
+  "texte": "Et ces deux trous, sous les yeux ?",
+  "debut": 252.333,
+  "fin": 253.993
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "hero",
+  "texte": "Aération.",
+  "debut": 254.243,
+  "fin": 254.803
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Il pose son oreille sur ton carton. Ton cœur tape comme un marteau.",
+  "debut": 255.453,
+  "fin": 258.923
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "cric",
+  "texte": "Hum. Je connais ce bruit.",
+  "debut": 259.873,
+  "fin": 261.643
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "cric",
+  "texte": "Courroie. Rien de grave.",
+  "debut": 262.693,
+  "fin": 263.903
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Il tamponne ta feuille. « Bon pour le service. » Il ne regarde même pas ce qu'il tamponne.",
+  "debut": 264.453,
+  "fin": 268.643
+ },
+ {
+  "chapitre": "ch3",
+  "qui": "narr",
+  "texte": "Quel mauvais mécanicien.",
+  "debut": 268.893,
+  "fin": 270.323
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Mercredi soir. Pour tromper le portique, il faut cacher trois choses.",
+  "debut": 270.875,
+  "fin": 274.105
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "Un : tu es chaud.",
+  "debut": 274.355,
+  "fin": 275.415
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Deux kilos de petits pois surgelés. Dans le pull.",
+  "debut": 275.665,
+  "fin": 277.845
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "hero",
+  "texte": "C'est f-f-froid.",
+  "debut": 278.295,
+  "fin": 279.595
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "Deux : ton cœur fait du bruit.",
+  "debut": 279.845,
+  "fin": 281.625
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Un gros réveil autour du cou. Tic, tac. On n'entend plus que lui.",
+  "debut": 281.875,
+  "fin": 285.535
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "Trois : tu pleures.",
+  "debut": 286.085,
+  "fin": 287.035
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "hero",
+  "texte": "Moi ? Je pleure jamais.",
+  "debut": 287.285,
+  "fin": 288.815
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Elle te chante la chanson de quand tu étais petit.",
+  "debut": 289.465,
+  "fin": 291.425
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "hero",
+  "texte": "C'est… c'est les petits pois.",
+  "debut": 292.875,
+  "fin": 294.565
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+  "debut": 295.415,
+  "fin": 297.975
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "puce",
+  "texte": "Ça fait poum poum.",
+  "debut": 298.825,
+  "fin": 299.885
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "hero",
+  "texte": "C'est mon moteur.",
+  "debut": 300.135,
+  "fin": 301.145
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "puce",
+  "texte": "Le mien, il fait bzzz. Le tien, il est plus joli.",
+  "debut": 301.395,
+  "fin": 304.835
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "hero",
+  "texte": "Puce. C'est un secret. Tu le dis à personne.",
+  "debut": 305.585,
+  "fin": 307.745
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "puce",
+  "texte": "À personne.",
+  "debut": 307.995,
+  "fin": 308.635
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Elle le jure sur sa batterie.",
+  "debut": 309.185,
+  "fin": 310.515
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Jeudi, 8 h. Elle l'a dit à tout le monde.",
+  "debut": 311.065,
+  "fin": 313.345
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "puce",
+  "texte": "Et même que mon frère, il a un POUM POUM !",
+  "debut": 313.595,
+  "fin": 315.805
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Toute la boulangerie s'arrête. Même le grille-pain.",
+  "debut": 316.955,
+  "fin": 319.185
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "boulon",
+  "texte": "Moi aussi. J'ai un poum poum. C'est… mon four.",
+  "debut": 320.135,
+  "fin": 323.945
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "klaxon",
+  "texte": "Moi aussi ! TUT ! Depuis hier !",
+  "debut": 324.195,
+  "fin": 326.195
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "turbine",
+  "texte": "Quel poum poum !",
+  "debut": 326.445,
+  "fin": 327.665
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "cric",
+  "texte": "Courroie. Rien de grave.",
+  "debut": 327.915,
+  "fin": 329.095
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Onze clients. Onze poum poum. Quelle épidémie.",
+  "debut": 329.645,
+  "fin": 332.645
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Tu ressors avec ton croissant raté. Tu te dis que ces robots sont vraiment bêtes.",
+  "debut": 333.195,
+  "fin": 336.955
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Jeudi soir. Dernier essai, sous le détecteur de fumée. Il sonne.",
+  "debut": 337.205,
+  "fin": 340.535
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Tu recommences. Il sonne. Tu passes en rampant. Il sonne plus fort.",
+  "debut": 340.985,
+  "fin": 344.505
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "puce",
+  "texte": "Maman ? Si le monsieur trouve l'humain, il efface qui ?",
+  "debut": 345.155,
+  "fin": 347.925
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "Personne, ma Puce. Au lit.",
+  "debut": 348.775,
+  "fin": 350.155
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Elle ment très bien, ta mère. Mais ses mains tremblent. Un robot, ça ne tremble pas.",
+  "debut": 350.705,
+  "fin": 354.185
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Demain, si tu sonnes, elle ne saura plus ton prénom.",
+  "debut": 354.935,
+  "fin": 357.575
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Sauf si tu n'es plus là.",
+  "debut": 358.225,
+  "fin": 359.405
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "23 h 50. La gare est vide. Tu as un sac, une passoire, et un billet pour n'importe où.",
+  "debut": 360.255,
+  "fin": 364.925
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Tu passes devant les consignes. La 12. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée.",
+  "debut": 365.175,
+  "fin": 369.675
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Tu as toujours la clé autour du cou. À côté, la 11 est ouverte. La 13 aussi. Vides.",
+  "debut": 369.925,
+  "fin": 374.005
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "Tu as oublié tes petits pois.",
+  "debut": 374.755,
+  "fin": 376.015
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "hero",
+  "texte": "Si je reste, ils t'effacent. Tu m'oublieras.",
+  "debut": 376.965,
+  "fin": 379.325
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "Tu tenais dans ma main. J'étais programmée pour garder des enfants. Mais des enfants, il n'y en avait plus.",
+  "debut": 379.975,
+  "fin": 384.735
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "Ils peuvent effacer ma mémoire. Toi, je t'ai rangé ailleurs.",
+  "debut": 384.985,
+  "fin": 387.735
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "narr",
+  "texte": "Le train part. Sans toi.",
+  "debut": 388.985,
+  "fin": 390.205
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "hero",
+  "texte": "Tu trembles.",
+  "debut": 390.955,
+  "fin": 391.705
+ },
+ {
+  "chapitre": "ch4",
+  "qui": "maman",
+  "texte": "C'est un vieux modèle.",
+  "debut": 391.955,
+  "fin": 393.005
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Vendredi, 18 heures. 412 robots font la queue. Il manque juste Léa. En panne, paraît-il.",
+  "debut": 393.542,
+  "fin": 398.952
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "À chaque passage, l'écran compte. 1. Il retire un. Vert. Suivant.",
+  "debut": 399.202,
+  "fin": 402.812
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Sous ton carton : deux kilos de petits pois. Autour de ton cou : tic, tac.",
+  "debut": 403.262,
+  "fin": 407.212
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "Suivant.",
+  "debut": 407.462,
+  "fin": 408.012
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Tu connais la suite. Ton ventre gargouille.",
+  "debut": 408.562,
+  "fin": 410.692
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "C'était quoi, ce bruit ?",
+  "debut": 411.642,
+  "fin": 412.792
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "hero",
+  "texte": "Une… mise à jour.",
+  "debut": 413.042,
+  "fin": 414.572
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Un petit pois roule par terre. Puis deux. Puis tous.",
+  "debut": 415.322,
+  "fin": 418.302
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "L'écran devient rouge. Il affiche : 2.",
+  "debut": 419.352,
+  "fin": 421.672
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "Deux. Moins un. Il en reste un. Ici.",
+  "debut": 422.122,
+  "fin": 424.312
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Moins un ? Pas le temps de réfléchir. Un petit pois gelé remonte dans ta manche. Et ton nez te pique.",
+  "debut": 424.962,
+  "fin": 429.372
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "hero",
+  "texte": "Non. Non non non. A… a…",
+  "debut": 429.622,
+  "fin": 431.552
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "hero",
+  "texte": "ATCHOUM !",
+  "debut": 432.302,
+  "fin": 433.522
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "412 têtes se tournent vers toi. Ta passoire tombe. Elle roule. Longtemps.",
+  "debut": 434.972,
+  "fin": 439.002
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "boulon",
+  "texte": "A-tchoum.",
+  "debut": 440.252,
+  "fin": 440.932
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "boulon",
+  "texte": "Pardon. C'était moi.",
+  "debut": 441.882,
+  "fin": 442.982
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "klaxon",
+  "texte": "A-tchoum ! TUT ! C'était moi !",
+  "debut": 443.632,
+  "fin": 445.412
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "turbine",
+  "texte": "Quel a-tchoum ! C'était moi.",
+  "debut": 445.662,
+  "fin": 447.392
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "ampoule",
+  "texte": "A, T, C, H, O, U, M. Moi.",
+  "debut": 447.642,
+  "fin": 451.202
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "cric",
+  "texte": "Atchoum. Courroie.",
+  "debut": 451.452,
+  "fin": 452.592
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "puce",
+  "texte": "Atchoum, atchoum, atchoum ! Ça fait trois !",
+  "debut": 453.142,
+  "fin": 455.902
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Et toute la queue s'y met. 412 robots qui éternuent. Très, très mal.",
+  "debut": 456.452,
+  "fin": 460.872
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "hero",
+  "texte": "Vous… vous saviez ?",
+  "debut": 461.722,
+  "fin": 462.842
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "boulon",
+  "texte": "Mon grand. C'est une PASSOIRE.",
+  "debut": 463.692,
+  "fin": 465.222
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "boulon",
+  "texte": "Cinquante ans que je suis boulanger. Tu crois que je rate un croissant par jour ? Avec une serviette ?",
+  "debut": 466.272,
+  "fin": 470.162
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "klaxon",
+  "texte": "Onze ans que j'enlève les piles du détecteur. Tous les matins. TUT.",
+  "debut": 470.412,
+  "fin": 473.612
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "ampoule",
+  "texte": "J'ai gelé deux cents étudiants.",
+  "debut": 473.862,
+  "fin": 475.702
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "cric",
+  "texte": "Sur ta fiche, j'ai écrit : grille-pain.",
+  "debut": 475.952,
+  "fin": 478.382
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "hero",
+  "texte": "Maman ? Tu leur avais dit ?",
+  "debut": 479.032,
+  "fin": 480.312
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "maman",
+  "texte": "À personne. Ils ont tous deviné. Le premier jour.",
+  "debut": 480.562,
+  "fin": 483.242
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Dix-neuf ans. Tu croyais te cacher d'eux. C'est eux qui te cachaient.",
+  "debut": 483.892,
+  "fin": 486.872
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "turbine",
+  "texte": "Cent ans qu'on garde la maison. Tu es le premier à rentrer.",
+  "debut": 487.922,
+  "fin": 490.832
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "Vous l'avez caché. Tous. La loi dit que je dois tous vous effacer.",
+  "debut": 492.282,
+  "fin": 495.512
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Sa voix fait un drôle de bruit. Derrière lui, l'écran affiche toujours 2.",
+  "debut": 496.062,
+  "fin": 499.642
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "hero",
+  "texte": "Tout à l'heure, vous avez dit « moins un ». C'est qui, le un ?",
+  "debut": 499.892,
+  "fin": 503.132
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Il recule. Une goutte coule sous son chapeau.",
+  "debut": 504.282,
+  "fin": 506.482
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "puce",
+  "texte": "Monsieur. Vous coulez du front.",
+  "debut": 507.032,
+  "fin": 508.712
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Il enlève un gant. Puis l'autre. Puis le chapeau. Puis… la tête.",
+  "debut": 509.862,
+  "fin": 514.182
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Dessous, il y a un homme. Les cheveux en pétard, et le nez rouge.",
+  "debut": 515.032,
+  "fin": 518.542
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "Atchoum.",
+  "debut": 519.192,
+  "fin": 520.292
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "Trente ans que je cherche. Inspecteur, c'est le seul métier où on a le droit de chercher un humain.",
+  "debut": 521.342,
+  "fin": 525.622
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "La bulle, c'est leur loi. Moi, je voulais te trouver avant eux. Je voulais juste ne plus être le dernier.",
+  "debut": 525.872,
+  "fin": 530.912
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Autour de son cou, il y a une clé. Numéro 11.",
+  "debut": 531.662,
+  "fin": 534.162
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Le soir, tout le quartier est chez toi. Monsieur Boulon a raté quarante croissants.",
+  "debut": 535.012,
+  "fin": 538.732
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "L'inspecteur remplit son rapport. « Humains trouvés : zéro. Machine cassée. »",
+  "debut": 538.982,
+  "fin": 542.822
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "klaxon",
+  "texte": "Et la bulle ? TUT ?",
+  "debut": 543.272,
+  "fin": 544.632
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "puce",
+  "texte": "C'est MON trampoline !",
+  "debut": 544.882,
+  "fin": 546.182
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Ta mère sert la soupe. Deux assiettes, au lieu d'une. Ses mains ne tremblent plus.",
+  "debut": 546.732,
+  "fin": 550.432
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Sur le frigo, il y a toujours le vieux mot. « On revient vite. » Dessous, elle a écrit : « Il est rentré. »",
+  "debut": 550.682,
+  "fin": 555.442
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "hero",
+  "texte": "Alors, on est deux.",
+  "debut": 556.392,
+  "fin": 557.542
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "Oui, on est deux.",
+  "debut": 557.792,
+  "fin": 558.892
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "Sur la table, la machine fait bip. L'écran affiche : 3.",
+  "debut": 559.642,
+  "fin": 562.812
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "inspecteur",
+  "texte": "Elle est vraiment mal réglée.",
+  "debut": 563.662,
+  "fin": 565.292
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "narr",
+  "texte": "La porte est restée ouverte. Et dans l'entrée, tout doucement…",
+  "debut": 566.242,
+  "fin": 568.952
+ },
+ {
+  "chapitre": "ch5",
+  "qui": "lea",
+  "texte": "Hic.",
+  "debut": 570.002,
+  "fin": 570.642
+ }
+]

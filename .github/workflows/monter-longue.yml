@@ -1,0 +1,25 @@
+name: Monter une longue (images + son)
+
+# Met bout à bout les chapitres muets de la release rendus-3d et leur pose le son final (6_longue.py, fait à la main).
+# Lancé en poussant .github/monter_longue.json :
+#   {"nom": "dernier_humain_final.mp4", "images": ["dernier_humain_min1_images.mp4", …], "son": ".github/longue/son.m4a",
+#    "joindre": {"dernier_humain_fond.m4a": ".github/longue/fond.m4a"}}      # joindre : fichiers à déposer tels quels dans la release
+# Les fichiers .github/longue/ se retirent avant de fusionner.
+on:
+  push:
+    paths: [".github/monter_longue.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  monter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Monter et déposer
+        run: python3 scripts/monter_longue.py .github/monter_longue.json
