@@ -1,2 +1,11 @@
-{"nom": "dernier_humain_essai_montage.mp4", "images": ["dernier_humain_ch2_images.mp4", "dernier_humain_ch3_images.mp4"], "son": ".github/longue/essai.m4a",
- "joindre": {"dernier_humain_fond.m4a": ".github/longue/fond.m4a", "dernier_humain_repliques.json": ".github/longue/repliques.json"}}
+{
+ "nom": "dernier_humain_final.mp4",
+ "images": [
+  "dernier_humain_min1_images.mp4",
+  "dernier_humain_ch2_images.mp4",
+  "dernier_humain_ch3_images.mp4",
+  "dernier_humain_ch4_images.mp4",
+  "dernier_humain_ch5_images.mp4"
+ ],
+ "son": ".github/longue/son.m4a"
+}
