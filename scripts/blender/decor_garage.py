@@ -52,10 +52,10 @@ def voiture(pos=(0, 2.05, 0), coul='#fff3dc', prof=1.55):
 
 
 def rayure(v, x0=-.70, x1=.06, z=.63, coul='#e8102a'):
-    """Trois traits rouges qui se croisent sur la portière avant, avec deux petites bosses. Renvoie les objets (à cacher ou montrer)."""
+    """Des traits rouges parallèles, comme un guidon qui frotte, sur la portière avant. Renvoie les objets (à cacher ou montrer)."""
     m = uni(coul, .5, 0, .12); r = np.random.default_rng(3); L = []
-    for k, (dz, a, b, e) in enumerate(((0, 0, 1, .017), (.050, .10, .82, .011), (-.045, .26, .94, .009))):
-        q = np.linspace(a, b, 26); L.append(tuyau('rayure', [(x0 + (x1 - x0) * u, -.004, z + dz + .06 * u + .010 * math.sin(u * 19 + k * 2) + r.uniform(-.004, .004)) for u in q], e, m, 8))
+    for k, (dz, a, b, e) in enumerate(((0, 0, 1, .013), (.030, .08, .90, .008), (-.028, .14, .97, .009), (.056, .30, .78, .005), (-.052, .40, .88, .005), (.014, .55, 1.06, .006))):
+        q = np.linspace(a, b, 22); L.append(tuyau('rayure', [(x0 + (x1 - x0) * u, .002, z + dz + .10 * u + r.uniform(-.004, .004)) for u in q], e, m, 8))
     for o in L: o.parent = v
     return L
 
@@ -63,7 +63,7 @@ def rayure(v, x0=-.70, x1=.06, z=.63, coul='#e8102a'):
 def velo_raye(pos, rot=0.0, k=.92, creme='#fff3dc'):
     """Le vélo rouge : la peinture claire de la voiture est restée sur la poignée et le guidon."""
     import decor_papi as DP
-    r = DP.velo(pos, rot, k); c = uni(creme, .5, 0, .1); L = [boule('trace', (.15 + .01 * i, -.225 - .012 * i, .765 - .012 * i), .017, c, (1.5, .8, .6), 12) for i in range(3)] + [tuyau('trace_g', [(.03, -.021, .562), (.09, -.022, .566), (.15, -.021, .560)], .010, c, 8)]
+    r = DP.velo(pos, rot, k); c = uni(creme, .5, 0, .1); L = [tuyau('trace', [(.16, -.20, .74), (.19, -.15, .73), (.215, -.11, .721)], .0175, c, 10), boule('trace_p', (.15, -.245, .74), .030, c, (.85, .9, .85), 14)] + [tuyau('trace_g', [(x, -.012, z), (x + d, -.012, z + .003)], .0165, c, 10) for x, z, d in ((-.06, .546, .09), (.08, .554, .11))]
     for o in L: o.parent = r
     return r
 
@@ -89,9 +89,9 @@ def _bouquet(p, couche=False):
 
 def vase_casse(pos=(0, 1.4, 0), k=1.25):
     """Le vase en morceaux : fond debout, éclats bleus, flaque, fleurs tombées."""
-    r = NT.lier(bpy.data.objects.new('vase_casse', None)); m, b, e = uni('#4a8af0', .15), uni('#eaf2ff', .4), uni('#a8dcff', .05, 0, .12); g = np.random.default_rng(9); L = [cylindre('flaque', (.03, 0, .002), .34, .34, .005, e, 40, .002), cylindre('flaque2', (.30, -.08, .002), .16, .16, .0055, e, 30, .002), cylindre('fond', (0, .02, .006), .085, .14, .11, m, 9), cylindre('fond_i', (0, .02, .118), .125, .125, .004, b, 9)]
+    r = NT.lier(bpy.data.objects.new('vase_casse', None)); m, b, e = uni('#4a8af0', .15), uni('#eaf2ff', .4), uni('#a8dcff', .05, 0, .12); g = np.random.default_rng(9); L = [cylindre('flaque', (.03, 0, .002), .25, .25, .005, e, 40, .002), cylindre('flaque2', (.22, -.06, .002), .12, .12, .0055, e, 30, .002), cylindre('fond', (0, .02, .006), .085, .14, .11, m, 9), cylindre('fond_i', (0, .02, .118), .125, .125, .004, b, 9)]
     for i in range(17):
-        a, d, t = g.uniform(0, 6.28), g.uniform(.16, .42), g.uniform(.035, .085); bm = bmesh.new(); q = [(t * math.cos(u) * g.uniform(.6, 1.2), t * math.sin(u) * g.uniform(.6, 1.2)) for u in (0, 1.9, 3.8)]; lo = [bm.verts.new((*p, 0)) for p in q]; hi = [bm.verts.new((*p, .014)) for p in q]; bm.faces.new(lo[::-1]); bm.faces.new(hi); [bm.faces.new((lo[j], lo[(j + 1) % 3], hi[(j + 1) % 3], hi[j])) for j in range(3)]
+        a, d, t = g.uniform(0, 6.28), g.uniform(.16, .36), g.uniform(.035, .085); bm = bmesh.new(); q = [(t * math.cos(u) * g.uniform(.6, 1.2), t * math.sin(u) * g.uniform(.6, 1.2)) for u in (0, 1.9, 3.8)]; lo = [bm.verts.new((*p, 0)) for p in q]; hi = [bm.verts.new((*p, .014)) for p in q]; bm.faces.new(lo[::-1]); bm.faces.new(hi); [bm.faces.new((lo[j], lo[(j + 1) % 3], hi[(j + 1) % 3], hi[j])) for j in range(3)]
         o = _obj('eclat', bm, m if i % 3 else b); o.location = (d * math.cos(a), d * .62 * math.sin(a), .012 + .02 * (i % 3)); o.rotation_euler = (g.uniform(-.7, .7), g.uniform(-.7, .7), a); L.append(o)
     f = NT.lier(bpy.data.objects.new('fleurs', None))
     for o in _bouquet((0, 0, 0)): o.parent = f
@@ -108,7 +108,8 @@ def frites(c, r=.17):
     return L
 
 
-def garage(sc, coul='#fff3dc'):
+def garage(sc, coul='#fff3dc', enseigne=False):
+    """enseigne=True : « GARAGE DE PAPA » au-dessus des outils (format large ; en 9:16 un chiffre passerait devant)."""
     mur, bo = MP.matiere('crepi', '#6fc0b8', .8, varie=.08), MP.matiere('planches', '#c8803f', .45, (0, 90, 0)); cr, me = uni('#fff4de', .5), uni('#8a90b0', .4, .4)
     boite('sol', (-X, -4, -.1), (X, Y, 0), MP.matiere('crepi', '#b4b0c4', .8, varie=.10), 0); boite('mur_f', (-X, Y, 0), (X, Y + .2, H), mur, 0); [boite('mur_c', (s * X - .1, -4, 0), (s * X + .1, Y, H), mur, 0) for s in (-1, 1)]; boite('plaf', (-X, -4, H), (X, Y, H + .1), uni('#ffe6c8', .9, 0, .25), 0)
     boite('soub', (-X, Y - .03, 0), (X, Y, 1.0), uni('#4a9a98', .7), .01); boite('cim', (-X, Y - .05, 1.0), (X, Y, 1.06), cr, .01); [boite('poutre', (-X, y, H - .14), (X, y + .15, H + .01), bo, .02) for y in (.2, 2.0, 3.6)]
@@ -124,7 +125,7 @@ def garage(sc, coul='#fff3dc'):
     for x, c in ((1.34, '#ff5a6e'), (1.62, '#4fb4ff'), (1.90, '#ffc62e')): cylindre('pot_p', (x, Y - .2, 1.83), .10, .10, .20, uni('#e8ecf6', .3, .4), 24, .008); cylindre('pot_c', (x, Y - .2, 1.90), .102, .102, .07, uni(c, .6), 24); cylindre('pot_h', (x, Y - .2, 2.03), .09, .09, .008, uni(c, .4), 24)
     [boite('carton', (x, Y - .36, z), (x + w, Y - .04, z + h), uni(c, .85), .012) for x, z, w, h, c in ((2.12, 1.83, .56, .34, '#d8a060'), (1.25, 2.41, .60, .30, '#e0ac70'), (1.98, 2.41, .46, .24, '#c8904f'))]
     for i in range(3): cylindre('pneu_s', (-2.35, 3.55, .02 + .21 * i), .36, .36, .19, uni('#3a3450', .85), 36, .05); cylindre('pneu_t', (-2.35, 3.55, .205 + .21 * i), .17, .17, .008, uni('#1f1a34', .9), 28)
-    image('nom', _panneau(['GARAGE DE PAPA'], 'garage_papa', '#e8503a', '#ffffff', 1200, 220, 118), 1.55, .285, (-.15, Y - .012, 2.62), (R90, 0, 0), emit=.12)
+    enseigne and image('nom', _panneau(['GARAGE DE PAPA'], 'garage_papa', '#e8503a', '#ffffff', 1200, 220, 118), 1.55, .285, (-.15, Y - .012, 2.62), (R90, 0, 0), emit=.12)
     [(boite('neon', (x - .55, 1.55, H - .10), (x + .55, 1.67, H - .04), uni('#fff8e8', .4, 0, 4), .02)) for x in (-1.0, 1.0)]
     v = voiture((.10, 2.10, 0), coul); L = FAC._lampe
     L('ga_haut', 130, 3.0, (1, .93, .80), (0, 1.0, 2.75)); L('ga_dev', 150, 3.2, (1, .95, .88), (-.7, -2.5, 2.6), (56, 0, -12)); L('ga_fond', 40, 1.8, (.95, .95, 1), (0, 3.5, 2.7))
