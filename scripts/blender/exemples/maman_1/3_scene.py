@@ -30,13 +30,13 @@ if s.dec == 'K':
     s.visible('hero', [(R['a4'], R['d1']), (R['e2'], R['e3']), (R['e4'], R['g1']), (R['g2'], R['h1']), (R['i1'], R['i3']), (R['j1'], R['j2']), (R['k1'], R['k2']), (R['k4'], R['l2']), (R['m2'], R['o1']), (R['q1'], R['q2'])])
     al(6, 0)
     for i in range(6): et(i, 0)
-    for k, i in enumerate((1, 2, 3)): al(i, R['a1'] - .03); et(i, R['a1'] + .10 + .13 * k)      # les rêves s'éteignent
-    for i in (2, 3, 4, 5): al(i, R['d1'] - .03)
+    for k, i in enumerate((1, 2, 3)): al(i, R['a1']); et(i, R['a1'] + .10 + .13 * k)      # les rêves s'éteignent
+    for i in (2, 3, 4, 5): al(i, R['d1'])
     for k, i in enumerate((2, 3, 4, 5)): et(i, R['d1'] + .14 + .15 * k)
     et(6, T[7] + .06)
     for k, i in enumerate((1, 4, 2, 5, 3, 6, 0)): al(i, R['k4'] + .05 + .21 * k)                  # elle te les a donnés, un par un
-    for i in range(1, 7): et(i, R['l1'] - .03)
-    DM.prend(P, FPS, 0, R['l1'] - .03); et(0, R['z'] - .03)
+    for i in range(1, 7): et(i, R['l1'])
+    DM.prend(P, FPS, 0, R['l1']); et(0, R['z'])
     BOUCLE = dict(lens=26, fstop=8)   # 1re et dernière image : même cadre
     S('a0', (.05, 1.20 - 1.95, 1.50), (.04, 1.20 - 1.75, 1.50), (.02, 1.20, F0 + .30), **BOUCLE)
     S('a1', (.26, .55, 1.80), (.30, .75, 1.78), (.24, 2.5, 1.70), lens=25, fstop=8)

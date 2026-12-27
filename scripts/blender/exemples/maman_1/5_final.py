@@ -9,8 +9,8 @@ B = [[.02, 'pop', .8], [.05, 'cloche', .22, 2.0]] + [[R[n] - .1, 'whoosh', .26] 
 B += sum((ETEINT(R['a1'] + .10 + .13 * k, .4) for k in range(3)), [])
 B += [[R['b1'] + .1, 'carillon', .3], [w(1, 'un') - .02, 'pop', .9], [w(1, 'un'), 'cloche', .3, 1.4]] + ETEINT(w(1, 'guitare') + .42, .7) + [[R['c1'] + .1, 'carillon', .3], [w(2, 'deux') - .02, 'pop', .9]] + ETEINT(w(2, 'mer') - .02, .7)
 B += sum((ETEINT(R['d1'] + .14 + .15 * k, .5) for k in range(4)), []) + [[R['d2'], 'cloche', .34, 1.6]]
-B += [[R['g2'] + .22, 'pop', .6]] + ETEINT(T[7] + .06, .9) + [[T[7] + .08, 'cloche', .42, 2.2], [R['i1'], 'tenue', .22, 1.0], [R['j2'], 'pop', .6], [R['j3'], 'pop', .5], [R['j4'], 'pop', .6]] + [[R['j5'] + .22 * k, 'tic', .8] for k in range(4)]
-B += [[R['k2'], 'tenue', .18, 1.8]] + [[R['k4'] + .05 + .21 * k, 'pop', .4] for k in range(7)] + [[R['k4'] + .05, 'carillon', .3], [R['k4'] + 1.35, 'carillon', .3], [R['l1'], 'pop', .8], [R['l2'], 'carillon', .3], [R['m2'], 'pop', .6], [R['o2'], 'cloche', .26, 1.8]]
+B += [[R['g2'] + .22, 'pop', .6]] + ETEINT(T[7] - .06, .5) + [[E[7] - .12, 'cloche', .42, 2.2], [R['i1'], 'tenue', .22, 1.0], [R['j2'], 'pop', .6], [R['j3'], 'pop', .5], [R['j4'], 'pop', .6]] + [[R['j5'] + .22 * k, 'tic', .8] for k in range(4)]
+B += [[R['k2'], 'tenue', .11, 1.8]] + [[R['k4'] + .05 + .21 * k, 'pop', .24] for k in range(7)] + [[R['k4'] + .05, 'carillon', .16], [E[10] - .1, 'carillon', .3], [R['l1'], 'pop', .8], [R['l2'], 'carillon', .3], [R['m2'], 'pop', .6], [R['o2'], 'cloche', .26, 1.8]]
 B += [[w(16, 'A'), 'pop', .8], [w(16, 'B'), 'pop', .8], [R['v1'] + .1, 'carillon', .3], [R['z'], 'pop', .7]]
 M = lambda k, a, b, v=.5: {'type': k, 'debut': a, 'fin': b, 'volume': v}
 FS.assembler(*sys.argv[1:5], D, B, [[0, D, 'interieur', .16]],

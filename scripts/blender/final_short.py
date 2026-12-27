@@ -53,7 +53,7 @@ def cartouches(im, t, choix, ys=(1325, 1455)):
     for (t0, t1, lettre, txt, col), y in zip(vus, ys[len(ys) - len(vus):]):   # A seul : en bas (sous le visage) ; il monte quand B arrive
         k = max(.4, min(1, (t - t0) / .16)); k = k + .12 * math.sin(math.pi * k); ww, h = 880 * k, 122 * k; x0, y0 = 540 - ww / 2, y - h / 2
         d.rounded_rectangle([x0, y0 + 9, x0 + ww, y0 + h + 9], h / 2, fill=ENCRE); d.rounded_rectangle([x0, y0, x0 + ww, y0 + h], h / 2, fill=col, outline=ENCRE, width=8)
-        r = h / 2 - 14; cx, cy = x0 + h / 2 + 4, y0 + h / 2; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill='#ffffff'); d.text((cx, cy), lettre, font=FT(int(72 * k)), fill=col, anchor='mm'); d.text((cx + r + 30, cy), txt, font=FT(int(66 * k)), fill='#ffffff', anchor='lm')
+        r = h / 2 - 14; cx, cy = x0 + h / 2 + 4, y0 + h / 2; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill='#ffffff'); d.text((cx, cy), lettre, font=FT(int(72 * k)), fill=col, anchor='mm'); gx = cx + r + 30; f = FT(int(66 * k)); f = FT(int(66 * k * min(1, (x0 + ww - 48 * k - gx) / d.textlength(txt, font=f)))); d.text((gx, cy), txt, font=f, fill='#ffffff', anchor='lm')   # un texte long rétrécit au lieu de dépasser
 
 
 def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix=(), jaune='', bpm=100, fps=24, hauteurs=(), y_choix=(1325, 1455)):
