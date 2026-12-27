@@ -61,4 +61,10 @@ jobs:
           git checkout -q -B shorts origin/shorts
           git add "$DOSSIER/video_id.txt"
           git commit -qm "Short $DOSSIER publié : $(cat $DOSSIER/video_id.txt)"
-          git push -q origin shorts
+          # un autre dépôt sur shorts pendant l'envoi ne doit pas faire perdre l'identifiant (doublon YouTube sinon)
+          for i in 1 2 3 4 5; do
+            if git push -q origin shorts; then exit 0; fi
+            sleep 5
+            git fetch -q origin shorts && git rebase -q FETCH_HEAD
+          done
+          echo "::error::Vidéo envoyée mais identifiant non noté : $(cat $DOSSIER/video_id.txt). Ne pas relancer."; exit 1
