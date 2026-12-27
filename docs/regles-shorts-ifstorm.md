@@ -174,3 +174,18 @@ Même niveau d'image que les longues : matières peintes, vraies plantes, soleil
 Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet choc entre en entier dans l'image.
 
 Décors, gestes, objets et étapes déjà prêts : `docs/bibliotheque-blender.md`. À compléter à chaque Short.
+
+## TikTok : une histoire avant une idée (27/12/2026)
+
+Demande de Bryan : jouer sur les émotions, avec une bonne histoire. Textes de 24 TikTok français lus en entier (22 au-dessus d'un million de vues).
+Limite : on n'a étudié que des succès, c'est donc une piste sérieuse, pas une preuve.
+
+1. La règle du monde en 3 secondes, puis trois exemples rapides et drôles.
+2. La famille, avec un détail concret : un objet, un rituel du dimanche.
+3. Le héros se trompe sur quelqu'un qui l'aime. Les indices sont déjà à l'image.
+4. La phrase cruelle, entre la moitié et les trois quarts.
+5. Un objet révèle l'amour caché et change le sens de tous les indices.
+6. Le héros rend le geste. Dernière phrase courte, ou une question au spectateur.
+
+Aucun des 24 ne finit sur un vote A ou B. Sur TikTok, on essaie donc sans vote (premier essai : Papi, 82 s). La règle du choix A ou B reste valable pour les Shorts YouTube.
+La durée reste au-dessus de 60 s, et la légende invite à envoyer la vidéo à la personne dont on parle.

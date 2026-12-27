@@ -1,0 +1,1327 @@
+{
+ "duration": 81.86,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ?",
+   "start": 0.0,
+   "end": 2.96,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.135
+    },
+    {
+     "word": "si",
+     "start": 0.135,
+     "end": 0.269
+    },
+    {
+     "word": "tu",
+     "start": 0.269,
+     "end": 0.404
+    },
+    {
+     "word": "voyais",
+     "start": 0.404,
+     "end": 0.727
+    },
+    {
+     "word": "combien",
+     "start": 0.727,
+     "end": 1.103
+    },
+    {
+     "word": "de",
+     "start": 1.103,
+     "end": 1.211
+    },
+    {
+     "word": "SOUVENIRS",
+     "start": 1.211,
+     "end": 1.701
+    },
+    {
+     "word": "de",
+     "start": 1.701,
+     "end": 1.81
+    },
+    {
+     "word": "toi",
+     "start": 1.81,
+     "end": 1.973
+    },
+    {
+     "word": "il",
+     "start": 1.973,
+     "end": 2.097
+    },
+    {
+     "word": "reste",
+     "start": 2.097,
+     "end": 2.405
+    },
+    {
+     "word": "à",
+     "start": 2.405,
+     "end": 2.467
+    },
+    {
+     "word": "ton",
+     "start": 2.467,
+     "end": 2.631
+    },
+    {
+     "word": "PAPI ?",
+     "start": 2.631,
+     "end": 2.96
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Avant, il en avait mille. Son chat, lui : zéro. Il s'en fiche.",
+   "start": 3.15,
+   "end": 6.53,
+   "words": [
+    {
+     "word": "Avant,",
+     "start": 3.15,
+     "end": 3.68
+    },
+    {
+     "word": "il",
+     "start": 3.68,
+     "end": 3.834
+    },
+    {
+     "word": "en",
+     "start": 3.834,
+     "end": 3.988
+    },
+    {
+     "word": "avait",
+     "start": 3.988,
+     "end": 4.374
+    },
+    {
+     "word": "mille.",
+     "start": 4.374,
+     "end": 4.559
+    },
+    {
+     "word": "Son",
+     "start": 4.559,
+     "end": 4.782
+    },
+    {
+     "word": "chat,",
+     "start": 4.782,
+     "end": 5.155
+    },
+    {
+     "word": "lui :",
+     "start": 5.155,
+     "end": 5.353
+    },
+    {
+     "word": "zéro.",
+     "start": 5.353,
+     "end": 5.867
+    },
+    {
+     "word": "Il",
+     "start": 5.867,
+     "end": 5.978
+    },
+    {
+     "word": "s'en",
+     "start": 5.978,
+     "end": 6.199
+    },
+    {
+     "word": "fiche.",
+     "start": 6.199,
+     "end": 6.53
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Chaque dimanche, Papi te raconte un souvenir.",
+   "start": 6.97,
+   "end": 9.14,
+   "words": [
+    {
+     "word": "Chaque",
+     "start": 6.97,
+     "end": 7.324
+    },
+    {
+     "word": "dimanche,",
+     "start": 7.324,
+     "end": 7.856
+    },
+    {
+     "word": "Papi",
+     "start": 7.856,
+     "end": 8.074
+    },
+    {
+     "word": "te",
+     "start": 8.074,
+     "end": 8.183
+    },
+    {
+     "word": "raconte",
+     "start": 8.183,
+     "end": 8.564
+    },
+    {
+     "word": "un",
+     "start": 8.564,
+     "end": 8.669
+    },
+    {
+     "word": "souvenir.",
+     "start": 8.669,
+     "end": 9.14
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "L'étang ! Ton vélo… et toi… plouf !",
+   "start": 9.33,
+   "end": 13.23,
+   "words": [
+    {
+     "word": "L'étang !",
+     "start": 9.33,
+     "end": 10.684
+    },
+    {
+     "word": "Ton",
+     "start": 10.684,
+     "end": 11.146
+    },
+    {
+     "word": "vélo…",
+     "start": 11.146,
+     "end": 11.916
+    },
+    {
+     "word": "et",
+     "start": 11.916,
+     "end": 12.2
+    },
+    {
+     "word": "toi…",
+     "start": 12.2,
+     "end": 12.767
+    },
+    {
+     "word": "plouf !",
+     "start": 12.767,
+     "end": 13.23
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Puis il écrit un mot sous la photo. Et il cache la page.",
+   "start": 13.67,
+   "end": 16.24,
+   "words": [
+    {
+     "word": "Puis",
+     "start": 13.67,
+     "end": 13.946
+    },
+    {
+     "word": "il",
+     "start": 13.946,
+     "end": 14.084
+    },
+    {
+     "word": "écrit",
+     "start": 14.084,
+     "end": 14.429
+    },
+    {
+     "word": "un",
+     "start": 14.429,
+     "end": 14.573
+    },
+    {
+     "word": "mot",
+     "start": 14.573,
+     "end": 14.79
+    },
+    {
+     "word": "sous",
+     "start": 14.79,
+     "end": 15.079
+    },
+    {
+     "word": "la",
+     "start": 15.079,
+     "end": 15.132
+    },
+    {
+     "word": "photo.",
+     "start": 15.132,
+     "end": 15.29
+    },
+    {
+     "word": "Et",
+     "start": 15.29,
+     "end": 15.411
+    },
+    {
+     "word": "il",
+     "start": 15.411,
+     "end": 15.532
+    },
+    {
+     "word": "cache",
+     "start": 15.532,
+     "end": 15.833
+    },
+    {
+     "word": "la",
+     "start": 15.833,
+     "end": 15.949
+    },
+    {
+     "word": "page.",
+     "start": 15.949,
+     "end": 16.24
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais chaque dimanche, son chiffre baisse. Six cents. Cent. Dix.",
+   "start": 16.68,
+   "end": 20.16,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 16.68,
+     "end": 16.932
+    },
+    {
+     "word": "chaque",
+     "start": 16.932,
+     "end": 17.311
+    },
+    {
+     "word": "dimanche,",
+     "start": 17.311,
+     "end": 17.878
+    },
+    {
+     "word": "son",
+     "start": 17.878,
+     "end": 18.028
+    },
+    {
+     "word": "chiffre",
+     "start": 18.028,
+     "end": 18.378
+    },
+    {
+     "word": "baisse.",
+     "start": 18.378,
+     "end": 18.728
+    },
+    {
+     "word": "Six",
+     "start": 18.728,
+     "end": 18.901
+    },
+    {
+     "word": "cents.",
+     "start": 18.901,
+     "end": 19.246
+    },
+    {
+     "word": "Cent.",
+     "start": 19.246,
+     "end": 19.637
+    },
+    {
+     "word": "Dix.",
+     "start": 19.637,
+     "end": 20.16
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors tu comprends. C'est ta faute. Plus il te raconte, plus il t'oublie.",
+   "start": 20.75,
+   "end": 24.33,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 20.75,
+     "end": 21.057
+    },
+    {
+     "word": "tu",
+     "start": 21.057,
+     "end": 21.179
+    },
+    {
+     "word": "comprends.",
+     "start": 21.179,
+     "end": 21.793
+    },
+    {
+     "word": "C'est",
+     "start": 21.793,
+     "end": 22.117
+    },
+    {
+     "word": "ta",
+     "start": 22.117,
+     "end": 22.246
+    },
+    {
+     "word": "faute.",
+     "start": 22.246,
+     "end": 22.635
+    },
+    {
+     "word": "Plus",
+     "start": 22.635,
+     "end": 22.903
+    },
+    {
+     "word": "il",
+     "start": 22.903,
+     "end": 23.037
+    },
+    {
+     "word": "te",
+     "start": 23.037,
+     "end": 23.171
+    },
+    {
+     "word": "raconte,",
+     "start": 23.171,
+     "end": 23.609
+    },
+    {
+     "word": "plus",
+     "start": 23.609,
+     "end": 23.801
+    },
+    {
+     "word": "il",
+     "start": 23.801,
+     "end": 23.898
+    },
+    {
+     "word": "t'oublie.",
+     "start": 23.898,
+     "end": 24.33
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Encore une histoire, mon petit ?",
+   "start": 24.62,
+   "end": 25.88,
+   "words": [
+    {
+     "word": "Encore",
+     "start": 24.62,
+     "end": 24.887
+    },
+    {
+     "word": "une",
+     "start": 24.887,
+     "end": 25.021
+    },
+    {
+     "word": "histoire,",
+     "start": 25.021,
+     "end": 25.422
+    },
+    {
+     "word": "mon",
+     "start": 25.422,
+     "end": 25.559
+    },
+    {
+     "word": "petit ?",
+     "start": 25.559,
+     "end": 25.88
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Non ! J'en peux plus de tes histoires !",
+   "start": 26.07,
+   "end": 28.06,
+   "words": [
+    {
+     "word": "Non !",
+     "start": 26.07,
+     "end": 26.787
+    },
+    {
+     "word": "J'en",
+     "start": 26.787,
+     "end": 26.983
+    },
+    {
+     "word": "peux",
+     "start": 26.983,
+     "end": 27.179
+    },
+    {
+     "word": "plus",
+     "start": 27.179,
+     "end": 27.375
+    },
+    {
+     "word": "de",
+     "start": 27.375,
+     "end": 27.461
+    },
+    {
+     "word": "tes",
+     "start": 27.461,
+     "end": 27.589
+    },
+    {
+     "word": "histoires !",
+     "start": 27.589,
+     "end": 28.06
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu claques la porte. Et tu ne reviens plus. Pour le sauver.",
+   "start": 29.05,
+   "end": 32.09,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 29.05,
+     "end": 29.206
+    },
+    {
+     "word": "claques",
+     "start": 29.206,
+     "end": 29.75
+    },
+    {
+     "word": "la",
+     "start": 29.75,
+     "end": 29.905
+    },
+    {
+     "word": "porte.",
+     "start": 29.905,
+     "end": 30.333
+    },
+    {
+     "word": "Et",
+     "start": 30.333,
+     "end": 30.484
+    },
+    {
+     "word": "tu",
+     "start": 30.484,
+     "end": 30.635
+    },
+    {
+     "word": "ne",
+     "start": 30.635,
+     "end": 30.786
+    },
+    {
+     "word": "reviens",
+     "start": 30.786,
+     "end": 31.198
+    },
+    {
+     "word": "plus.",
+     "start": 31.198,
+     "end": 31.492
+    },
+    {
+     "word": "Pour",
+     "start": 31.492,
+     "end": 31.676
+    },
+    {
+     "word": "le",
+     "start": 31.676,
+     "end": 31.768
+    },
+    {
+     "word": "sauver.",
+     "start": 31.768,
+     "end": 32.09
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Lui, chaque dimanche, il ressort l'album.",
+   "start": 32.48,
+   "end": 34.53,
+   "words": [
+    {
+     "word": "Lui,",
+     "start": 32.48,
+     "end": 32.893
+    },
+    {
+     "word": "chaque",
+     "start": 32.893,
+     "end": 33.212
+    },
+    {
+     "word": "dimanche,",
+     "start": 33.212,
+     "end": 33.69
+    },
+    {
+     "word": "il",
+     "start": 33.69,
+     "end": 33.789
+    },
+    {
+     "word": "ressort",
+     "start": 33.789,
+     "end": 34.135
+    },
+    {
+     "word": "l'album.",
+     "start": 34.135,
+     "end": 34.53
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Trois mois plus tard, tu craques. Au-dessus de Papi, il en reste… un.",
+   "start": 35.92,
+   "end": 39.95,
+   "words": [
+    {
+     "word": "Trois",
+     "start": 35.92,
+     "end": 36.255
+    },
+    {
+     "word": "mois",
+     "start": 36.255,
+     "end": 36.523
+    },
+    {
+     "word": "plus",
+     "start": 36.523,
+     "end": 36.791
+    },
+    {
+     "word": "tard,",
+     "start": 36.791,
+     "end": 37.118
+    },
+    {
+     "word": "tu",
+     "start": 37.118,
+     "end": 37.248
+    },
+    {
+     "word": "craques.",
+     "start": 37.248,
+     "end": 37.771
+    },
+    {
+     "word": "Au-dessus",
+     "start": 37.771,
+     "end": 38.415
+    },
+    {
+     "word": "de",
+     "start": 38.415,
+     "end": 38.558
+    },
+    {
+     "word": "Papi,",
+     "start": 38.558,
+     "end": 38.916
+    },
+    {
+     "word": "il",
+     "start": 38.916,
+     "end": 39.072
+    },
+    {
+     "word": "en",
+     "start": 39.072,
+     "end": 39.229
+    },
+    {
+     "word": "reste…",
+     "start": 39.229,
+     "end": 39.699
+    },
+    {
+     "word": "un.",
+     "start": 39.699,
+     "end": 39.95
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Bonjour, jeune homme. C'est pour le pain ?",
+   "start": 40.54,
+   "end": 42.42,
+   "words": [
+    {
+     "word": "Bonjour,",
+     "start": 40.54,
+     "end": 41.033
+    },
+    {
+     "word": "jeune",
+     "start": 41.033,
+     "end": 41.356
+    },
+    {
+     "word": "homme.",
+     "start": 41.356,
+     "end": 41.745
+    },
+    {
+     "word": "C'est",
+     "start": 41.745,
+     "end": 41.949
+    },
+    {
+     "word": "pour",
+     "start": 41.949,
+     "end": 42.113
+    },
+    {
+     "word": "le",
+     "start": 42.113,
+     "end": 42.195
+    },
+    {
+     "word": "pain ?",
+     "start": 42.195,
+     "end": 42.42
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Papi… c'est moi.",
+   "start": 43.21,
+   "end": 44.76,
+   "words": [
+    {
+     "word": "Papi…",
+     "start": 43.21,
+     "end": 44.203
+    },
+    {
+     "word": "c'est",
+     "start": 44.203,
+     "end": 44.513
+    },
+    {
+     "word": "moi.",
+     "start": 44.513,
+     "end": 44.76
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Cet album, c'est pour mon petit-fils. S'il revient, vous lui donnerez ?",
+   "start": 45.2,
+   "end": 49.05,
+   "words": [
+    {
+     "word": "Cet",
+     "start": 45.2,
+     "end": 45.497
+    },
+    {
+     "word": "album,",
+     "start": 45.497,
+     "end": 46.091
+    },
+    {
+     "word": "c'est",
+     "start": 46.091,
+     "end": 46.443
+    },
+    {
+     "word": "pour",
+     "start": 46.443,
+     "end": 46.726
+    },
+    {
+     "word": "mon",
+     "start": 46.726,
+     "end": 46.937
+    },
+    {
+     "word": "petit-fils.",
+     "start": 46.937,
+     "end": 47.615
+    },
+    {
+     "word": "S'il",
+     "start": 47.615,
+     "end": 47.896
+    },
+    {
+     "word": "revient,",
+     "start": 47.896,
+     "end": 48.458
+    },
+    {
+     "word": "vous",
+     "start": 48.458,
+     "end": 48.597
+    },
+    {
+     "word": "lui",
+     "start": 48.597,
+     "end": 48.702
+    },
+    {
+     "word": "donnerez ?",
+     "start": 48.702,
+     "end": 49.05
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu l'ouvres. Sous chaque photo, il y a son écriture.",
+   "start": 49.64,
+   "end": 52.05,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 49.64,
+     "end": 49.751
+    },
+    {
+     "word": "l'ouvres.",
+     "start": 49.751,
+     "end": 50.249
+    },
+    {
+     "word": "Sous",
+     "start": 50.249,
+     "end": 50.486
+    },
+    {
+     "word": "chaque",
+     "start": 50.486,
+     "end": 50.842
+    },
+    {
+     "word": "photo,",
+     "start": 50.842,
+     "end": 51.198
+    },
+    {
+     "word": "il",
+     "start": 51.198,
+     "end": 51.34
+    },
+    {
+     "word": "y",
+     "start": 51.34,
+     "end": 51.411
+    },
+    {
+     "word": "a",
+     "start": 51.411,
+     "end": 51.482
+    },
+    {
+     "word": "son",
+     "start": 51.482,
+     "end": 51.624
+    },
+    {
+     "word": "écriture.",
+     "start": 51.624,
+     "end": 52.05
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Celle-là, je lui ai racontée. Elle est sauvée.",
+   "start": 52.39,
+   "end": 54.79,
+   "words": [
+    {
+     "word": "Celle-là,",
+     "start": 52.39,
+     "end": 53.094
+    },
+    {
+     "word": "je",
+     "start": 53.094,
+     "end": 53.265
+    },
+    {
+     "word": "lui",
+     "start": 53.265,
+     "end": 53.521
+    },
+    {
+     "word": "ai",
+     "start": 53.521,
+     "end": 53.692
+    },
+    {
+     "word": "racontée.",
+     "start": 53.692,
+     "end": 54.289
+    },
+    {
+     "word": "Elle",
+     "start": 54.289,
+     "end": 54.433
+    },
+    {
+     "word": "est",
+     "start": 54.433,
+     "end": 54.54
+    },
+    {
+     "word": "sauvée.",
+     "start": 54.54,
+     "end": 54.79
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il savait qu'il allait tout oublier. Tu croyais lui voler ses souvenirs… Il te les donnait.",
+   "start": 55.38,
+   "end": 59.61,
+   "words": [
+    {
+     "word": "Il",
+     "start": 55.38,
+     "end": 55.501
+    },
+    {
+     "word": "savait",
+     "start": 55.501,
+     "end": 55.862
+    },
+    {
+     "word": "qu'il",
+     "start": 55.862,
+     "end": 56.163
+    },
+    {
+     "word": "allait",
+     "start": 56.163,
+     "end": 56.506
+    },
+    {
+     "word": "tout",
+     "start": 56.506,
+     "end": 56.734
+    },
+    {
+     "word": "oublier.",
+     "start": 56.734,
+     "end": 57.191
+    },
+    {
+     "word": "Tu",
+     "start": 57.191,
+     "end": 57.314
+    },
+    {
+     "word": "croyais",
+     "start": 57.314,
+     "end": 57.747
+    },
+    {
+     "word": "lui",
+     "start": 57.747,
+     "end": 57.932
+    },
+    {
+     "word": "voler",
+     "start": 57.932,
+     "end": 58.221
+    },
+    {
+     "word": "ses",
+     "start": 58.221,
+     "end": 58.394
+    },
+    {
+     "word": "souvenirs…",
+     "start": 58.394,
+     "end": 58.971
+    },
+    {
+     "word": "Il",
+     "start": 58.971,
+     "end": 59.067
+    },
+    {
+     "word": "te",
+     "start": 59.067,
+     "end": 59.163
+    },
+    {
+     "word": "les",
+     "start": 59.163,
+     "end": 59.307
+    },
+    {
+     "word": "donnait.",
+     "start": 59.307,
+     "end": 59.61
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Celle-là, je la garde pour moi.",
+   "start": 60.6,
+   "end": 62.2,
+   "words": [
+    {
+     "word": "Celle-là,",
+     "start": 60.6,
+     "end": 61.401
+    },
+    {
+     "word": "je",
+     "start": 61.401,
+     "end": 61.497
+    },
+    {
+     "word": "la",
+     "start": 61.497,
+     "end": 61.594
+    },
+    {
+     "word": "garde",
+     "start": 61.594,
+     "end": 61.837
+    },
+    {
+     "word": "pour",
+     "start": 61.837,
+     "end": 62.018
+    },
+    {
+     "word": "moi.",
+     "start": 62.018,
+     "end": 62.2
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le jour de ta naissance. Voilà pourquoi il ne te reconnaît pas : il attend un bébé.",
+   "start": 62.69,
+   "end": 66.63,
+   "words": [
+    {
+     "word": "Le",
+     "start": 62.69,
+     "end": 62.852
+    },
+    {
+     "word": "jour",
+     "start": 62.852,
+     "end": 63.177
+    },
+    {
+     "word": "de",
+     "start": 63.177,
+     "end": 63.339
+    },
+    {
+     "word": "ta",
+     "start": 63.339,
+     "end": 63.476
+    },
+    {
+     "word": "naissance.",
+     "start": 63.476,
+     "end": 64.164
+    },
+    {
+     "word": "Voilà",
+     "start": 64.164,
+     "end": 64.421
+    },
+    {
+     "word": "pourquoi",
+     "start": 64.421,
+     "end": 64.832
+    },
+    {
+     "word": "il",
+     "start": 64.832,
+     "end": 64.934
+    },
+    {
+     "word": "ne",
+     "start": 64.934,
+     "end": 65.04
+    },
+    {
+     "word": "te",
+     "start": 65.04,
+     "end": 65.145
+    },
+    {
+     "word": "reconnaît",
+     "start": 65.145,
+     "end": 65.619
+    },
+    {
+     "word": "pas :",
+     "start": 65.619,
+     "end": 65.875
+    },
+    {
+     "word": "il",
+     "start": 65.875,
+     "end": 65.979
+    },
+    {
+     "word": "attend",
+     "start": 65.979,
+     "end": 66.289
+    },
+    {
+     "word": "un",
+     "start": 66.289,
+     "end": 66.392
+    },
+    {
+     "word": "bébé.",
+     "start": 66.392,
+     "end": 66.63
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Vous connaissez l'histoire de l'étang ? Le vélo… et moi… plouf !",
+   "start": 67.52,
+   "end": 71.62,
+   "words": [
+    {
+     "word": "Vous",
+     "start": 67.52,
+     "end": 67.739
+    },
+    {
+     "word": "connaissez",
+     "start": 67.739,
+     "end": 68.288
+    },
+    {
+     "word": "l'histoire",
+     "start": 68.288,
+     "end": 68.836
+    },
+    {
+     "word": "de",
+     "start": 68.836,
+     "end": 68.951
+    },
+    {
+     "word": "l'étang ?",
+     "start": 68.951,
+     "end": 69.469
+    },
+    {
+     "word": "Le",
+     "start": 69.469,
+     "end": 69.714
+    },
+    {
+     "word": "vélo…",
+     "start": 69.714,
+     "end": 70.324
+    },
+    {
+     "word": "et",
+     "start": 70.324,
+     "end": 70.609
+    },
+    {
+     "word": "moi…",
+     "start": 70.609,
+     "end": 71.178
+    },
+    {
+     "word": "plouf !",
+     "start": 71.178,
+     "end": 71.62
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Ha ha ! Vous racontez bien, jeune homme. Vous avez un papi ?",
+   "start": 72.01,
+   "end": 75.47,
+   "words": [
+    {
+     "word": "Ha",
+     "start": 72.01,
+     "end": 72.18
+    },
+    {
+     "word": "ha !",
+     "start": 72.18,
+     "end": 72.519
+    },
+    {
+     "word": "Vous",
+     "start": 72.519,
+     "end": 72.819
+    },
+    {
+     "word": "racontez",
+     "start": 72.819,
+     "end": 73.418
+    },
+    {
+     "word": "bien,",
+     "start": 73.418,
+     "end": 73.792
+    },
+    {
+     "word": "jeune",
+     "start": 73.792,
+     "end": 74.169
+    },
+    {
+     "word": "homme.",
+     "start": 74.169,
+     "end": 74.62
+    },
+    {
+     "word": "Vous",
+     "start": 74.62,
+     "end": 74.841
+    },
+    {
+     "word": "avez",
+     "start": 74.841,
+     "end": 75.062
+    },
+    {
+     "word": "un",
+     "start": 75.062,
+     "end": 75.173
+    },
+    {
+     "word": "papi ?",
+     "start": 75.173,
+     "end": 75.47
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Oui. Le meilleur.",
+   "start": 76.06,
+   "end": 77.66,
+   "words": [
+    {
+     "word": "Oui.",
+     "start": 76.06,
+     "end": 77.05
+    },
+    {
+     "word": "Le",
+     "start": 77.05,
+     "end": 77.161
+    },
+    {
+     "word": "meilleur.",
+     "start": 77.161,
+     "end": 77.66
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… quel souvenir tu lui raconterais ?",
+   "start": 78.85,
+   "end": 80.86,
+   "words": [
+    {
+     "word": "Et",
+     "start": 78.85,
+     "end": 79.099
+    },
+    {
+     "word": "toi…",
+     "start": 79.099,
+     "end": 79.597
+    },
+    {
+     "word": "quel",
+     "start": 79.597,
+     "end": 79.772
+    },
+    {
+     "word": "souvenir",
+     "start": 79.772,
+     "end": 80.123
+    },
+    {
+     "word": "tu",
+     "start": 80.123,
+     "end": 80.21
+    },
+    {
+     "word": "lui",
+     "start": 80.21,
+     "end": 80.332
+    },
+    {
+     "word": "raconterais ?",
+     "start": 80.332,
+     "end": 80.86
+    }
+   ]
+  }
+ ]
+}
