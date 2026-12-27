@@ -43,6 +43,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - Manche en feu : alterner les objets tenus `feu1`, `feu2`, `feu3` toutes les 3 images. Autres objets du 23/12 : `assiettes`, `robe` (tachée), `poubelle`.
 - Pourcentages : `Chiffres.poser(nom, [(0, '40 %')], fois=False)`, et `roule(…, suffixe=' %')` pour le faire défiler. Le chiffre reste toujours entier à l'image.
 - `animaux_toi.js` : animaux animés. Un chien pour l'instant (assis ou dressé ; content, juge, triste, joie, lèche ; queue qui bat ; couleurs au choix). Dans la scène : `s.animaux(json, {nom: position})`.
+  Depuis le 27/12, un chat aussi (`"espece": "chat"` : juge, content, rond, dort ; `regard` pour les pupilles). Le poser à l'échelle .72, avec `ob['tete'] = (545, 770)`.
 - `inserts_toi.js` : gros plans dessinés (bague, reçu, étiquette de prix…).
 
 ### Robots et déguisement (longue « dernier humain », 23/12)
@@ -124,6 +125,14 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 6. Exemple complet pour un Short fait à la main (sans couloir) : `exemples/appel_tiktok` (scène neuve de 16 s glissée dans `appel_1`, question au spectateur juste avant le vote, tout recalé par la table `SEG` de `5_final.py`).
    Quand un chiffre occupe le haut de l'image pendant le vote, mettre les boutons plus bas : `y_choix=(1215, 1350)`, sous-titres à 1490.
    La sortie fait environ 65 Mo : la réencoder en 2 passes à 2 700 kb/s pour rester sous 25 Mo.
+
+## Écrire un TikTok comme une vraie histoire (27/12)
+
+Le schéma est dans `docs/regles-shorts-ifstorm.md`, « TikTok : une histoire avant une idée ». Exemple complet : `exemples/papi_tiktok` (82 s, 72 plans rendus et 6 plans de pages d'album).
+
+- Une page d'album, une lettre, un écran : la dessiner au montage plutôt que la rendre. Dans `temps.py`, ces plans ont le décor `I` ; `4_montage.py` les saute, `5_final.py` les remet à leur place (`ecrans.py`, mots écrits au stylo en même temps que la voix). Ici, 10 secondes de rendu en moins, et on peut les corriger sans rien relancer.
+- Changer une photo du mur de Papi : remplacer les deux images de sa matière (la photo et sa version effacée), voir `Mur` dans `3_scene.py`.
+- Deux persos ne tiennent jamais le même objet unique dans un plan : vérifier `tient_t` des deux quand il passe de main en main.
 
 ## Pièges
 

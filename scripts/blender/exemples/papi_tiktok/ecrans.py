@@ -2,9 +2,9 @@
 
     from ecrans import naissance, Pages
     naissance()                                   # la photo du jour de ta naissance (560 × 460), aussi accrochée au mur dans 3_scene.py
-    Pages().page(photo, lignes, ecrit, zoom, …)   # une page 1080 × 1920 : photo collée, coins dorés, mots écrits à la main (Caveat, licence OFL)
+    Pages().image(2, ['Celle-là…'], 1.0, z=1.2)   # une page 1080 × 1920 : photo collée, coins dorés, mots écrits à la main (Caveat, licence OFL)
 """
-import math, os, subprocess, sys
+import math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -45,42 +45,42 @@ def _hd(k):
     return Image.open(_photo(k)).convert('RGB').resize((1680, 1380), Image.LANCZOS).filter(ImageFilter.UnsharpMask(5, 160, 2))
 
 
-def police(n):
-    return ImageFont.truetype(str(ICI / 'Caveat-Bold.ttf'), n)
-
-
 class Pages:
-    W, H = 1080, 1920
+    """Dessinées en 2160 × 3840 (S = 2) pour rester nettes de près ; toutes les positions sont données en 1080 × 1920."""
+    W, H, S = 1080, 1920, 2
 
     def __init__(self): self.c = {}
 
-    def fond(self, k, titre=''):
-        """La page sans les mots, en 1080 × 1920 : papier crème, reliure, photo collée de travers, coins dorés."""
-        if (k, titre) in self.c: return self.c[k, titre]
-        W, H = self.W, self.H; r = np.random.default_rng(3); a = np.full((H, W, 3), (252, 243, 220), np.float32) + r.normal(0, 1.6, (H, W, 1)); a -= (np.clip(150 - np.arange(W), 0, 150)[None, :, None] / 150) ** 2 * np.array([46, 50, 60])
-        im = Image.fromarray(a.clip(0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        for y in (1130, 1262, 1394): d.line([120, y + 34, 960, y + 34], fill='#e6d6b4', width=4)
-        for y in (300, 960, 1620): d.ellipse([22, y - 22, 66, y + 22], fill='#8a3040', outline=ENCRE, width=7)
-        ph = _hd(k).resize((800, 657), Image.LANCZOS); cad = Image.new('RGBA', (900, 757), (0, 0, 0, 0)); dc = ImageDraw.Draw(cad); dc.rounded_rectangle([14, 14, 886, 743], 10, fill='#ffffff', outline=ENCRE, width=8); cad.paste(ph, (50, 50)); dc.rectangle([50, 50, 850, 707], outline=ENCRE, width=6)
-        for x, y, sx, sy in ((0, 0, 1, 1), (900, 0, -1, 1), (0, 757, 1, -1), (900, 757, -1, -1)): dc.polygon([(x, y), (x + sx * 120, y), (x, y + sy * 120)], fill='#ffc62e', outline=ENCRE, width=7)
-        cad = cad.rotate(2.2 if k != 'naissance' else -1.6, Image.BICUBIC, expand=True); om = Image.new('RGBA', im.size, (0, 0, 0, 0)); x, y = 548 - cad.width // 2, 660 - cad.height // 2
-        om.paste((60, 36, 20, 120), (x + 12, y + 22), cad.getchannel('A')); im = im.convert('RGBA'); im.alpha_composite(om.filter(ImageFilter.GaussianBlur(16))); im.alpha_composite(cad, (x, y)); self.c[k, titre] = im.convert('RGB'); return self.c[k, titre]
+    def fond(self, k, calque=False):
+        """La page sans les mots : papier crème, reliure, photo collée de travers, coins dorés. calque = feuille de papier fin posée sur la photo."""
+        if (k, calque) in self.c: return self.c[k, calque]
+        S = self.S; W, H = self.W, self.H; r = np.random.default_rng(3); a = np.full((H, W, 3), (252, 243, 220), np.float32) + r.normal(0, 1.6, (H, W, 1)); a -= (np.clip(150 - np.arange(W), 0, 150)[None, :, None] / 150) ** 2 * np.array([46, 50, 60])
+        im = Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((W * S, H * S), Image.BILINEAR); d = ImageDraw.Draw(im); q = lambda *v: [x * S for x in v]
+        for y in (1130, 1262, 1394): d.line(q(120, y + 34, 960, y + 34), fill='#e6d6b4', width=4 * S)
+        for y in (300, 960, 1620): d.ellipse(q(22, y - 22, 66, y + 22), fill='#8a3040', outline=ENCRE, width=7 * S)
+        ph = _hd(k).resize((800 * S, 657 * S), Image.LANCZOS); cad = Image.new('RGBA', (900 * S, 757 * S), (0, 0, 0, 0)); dc = ImageDraw.Draw(cad); dc.rounded_rectangle(q(14, 14, 886, 743), 10 * S, fill='#ffffff', outline=ENCRE, width=8 * S); cad.paste(ph, (50 * S, 50 * S)); dc.rectangle(q(50, 50, 850, 707), outline=ENCRE, width=6 * S)
+        if calque: v = Image.new('RGBA', cad.size, (0, 0, 0, 0)); ImageDraw.Draw(v).rectangle(q(56, 56, 844, 701), fill=(250, 246, 236, 246)); cad.alpha_composite(v)
+        for x, y, sx, sy in ((0, 0, 1, 1), (900, 0, -1, 1), (0, 757, 1, -1), (900, 757, -1, -1)): dc.polygon([(x * S, y * S), ((x + sx * 120) * S, y * S), (x * S, (y + sy * 120) * S)], fill='#ffc62e', outline=ENCRE, width=7 * S)
+        cad = cad.rotate(2.2 if k != 'naissance' else -1.6, Image.BICUBIC, expand=True); om = Image.new('L', im.size, 0); x, y = 548 * S - cad.width // 2, 660 * S - cad.height // 2
+        om.paste(cad.getchannel('A').point(lambda v: v * 120 // 255), (x + 12 * S, y + 22 * S)); om = om.resize((W // 2, H // 2)).filter(ImageFilter.GaussianBlur(8)).resize(im.size, Image.BILINEAR); im.paste((60, 36, 20), (0, 0), om); im.paste(cad, (x, y), cad); self.c[k, calque] = im; return im
 
-    def image(self, k, lignes, fait, z=1.0, vise=(540, 760), dx=0, taille=122):
-        """fait = part déjà écrite (0 à 1) des lignes ; z = zoom, vise = point qui reste au centre ; dx = glissement (page qui arrive)."""
-        im = self.fond(k).copy(); f = police(taille); d = ImageDraw.Draw(im); L = [f.getlength(l) for l in lignes]; reste = fait * sum(L)
-        while max(L, default=0) > 850: taille -= 4; f = police(taille); L = [f.getlength(l) for l in lignes]; reste = fait * sum(L)
-        for i, (l, n) in enumerate(zip(lignes, L)):
-            if reste <= 0: break
-            x0, y = 110, 1130 + 132 * i; c = Image.new('L', im.size, 0); ImageDraw.Draw(c).text((x0, y), l, font=f, fill=255, anchor='lm', stroke_width=2, stroke_fill=255)
-            if reste < n: c.paste(0, (int(x0 + reste), 0, self.W, self.H)); bout = (x0 + reste, y + 14 * math.sin(reste * .16))
+    def image(self, k, lignes=(), fait=1, z=1.0, vise=(540, 960), dx=0, calque=0, taille=122):
+        """fait = lignes déjà écrites (1,5 = la 1re et la moitié de la 2e) ; z = zoom, vise = point gardé au centre ; dx = page qui glisse (px) ; calque : 1 = posé sur la photo, 0 = levé."""
+        S = self.S; im = (self.fond(k, True) if calque >= 1 else self.fond(k)).copy(); police = lambda n: ImageFont.truetype(str(ICI / 'Caveat-Bold.ttf'), n * S)
+        if 0 < calque < 1: c = self.fond(k, True); y = int(1080 * S * calque); im.paste(c.crop((0, 0, im.width, y)), (0, 0)); ImageDraw.Draw(im).rectangle([110 * S, y - 5 * S, 990 * S, y + 3 * S], fill='#d8cdb4')   # la feuille se soulève
+        f = police(taille)
+        while max((f.getlength(l) for l in lignes), default=0) > 850 * S: taille -= 4; f = police(taille)
+        for i, l in enumerate(lignes):
+            e = min(1, fait - i)
+            if e <= 0: break
+            n = f.getlength(l); x0, y = 110 * S, (1130 + 132 * i) * S; c = Image.new('L', im.size, 0); ImageDraw.Draw(c).text((x0, y), l, font=f, fill=255, anchor='lm', stroke_width=S, stroke_fill=255); x = x0 + e * n
+            if e < 1: c.paste(0, (int(x), 0, *im.size))
             im.paste(STYLO, (0, 0), c)
-            if reste < n: self._stylo(im, *bout)
-            reste -= n
-        if z != 1 or dx:
-            w, h = self.W / z, self.H / z; cx = min(max(vise[0], w / 2), self.W - w / 2); cy = min(max(vise[1], h / 2), self.H - h / 2); im = im.crop((round(cx - w / 2), round(cy - h / 2), round(cx + w / 2), round(cy + h / 2))).resize((self.W, self.H), Image.LANCZOS)
+            if e < 1: self._stylo(im, x, y + 14 * S * math.sin(e * n / S * .16))
+        w, h = self.W / z, self.H / z; cx = min(max(vise[0], w / 2), self.W - w / 2); cy = min(max(vise[1], h / 2), self.H - h / 2); im = im.resize((self.W, self.H), Image.LANCZOS, box=((cx - w / 2) * S, (cy - h / 2) * S, (cx + w / 2) * S, (cy + h / 2) * S))
+        if dx: o = Image.new('RGB', im.size, '#f3e6c4'); o.paste(im, (round(dx), 0)); ImageDraw.Draw(o).rectangle([dx - 10, 0, dx, self.H], fill='#c9b48a'); im = o
         return im
 
     def _stylo(self, im, x, y):
-        d = ImageDraw.Draw(im); q = lambda a, b: (x + a, y + b)
-        d.polygon([q(0, 0), q(14, -44), q(150, -330), q(204, -304), q(62, -22)], fill='#e8203a', outline=ENCRE, width=8); d.polygon([q(0, 0), q(14, -44), q(62, -22)], fill='#ffe2a0', outline=ENCRE, width=7)
+        q = lambda a, b: (x + a * self.S, y + b * self.S); d = ImageDraw.Draw(im); L = 7 * self.S
+        d.polygon([q(0, 0), q(14, -44), q(150, -330), q(204, -304), q(62, -22)], fill='#e8203a', outline=ENCRE, width=L); d.polygon([q(0, 0), q(14, -44), q(62, -22)], fill='#ffe2a0', outline=ENCRE, width=L)

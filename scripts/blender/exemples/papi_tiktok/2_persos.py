@@ -1,3 +1,4 @@
+# Quand le perso n'est pas dans le plan d'avant, son geste part 0,3 s avant la coupe : il est déjà en place à la 1re image.
 # Persos (cartes 2D façon TOI) et le chat : /tmp/papt/p_{S,P,G}.json, /tmp/papt/a_{S,P}.json
 import json, os
 from temps import D, DEB as R, E, T, parle, w
@@ -15,12 +16,12 @@ ecrire('S', [
   papi(mode='sit', parle=parle(3, 7, 21), tient_t=[[0, VIDE], [R['b1'], ALBUM], [R['e1'], STYLO], [R['e3'], ALBUM], [R['o1'], VIDE], [R['p1'], STYLO], [R['p2'], VIDE]],
     geste=[[0, ['repos', 'menton']], [R['a3'], ['repos', 'gratte']], [R['b1'], ['victoire', 'gobelet']], [R['c1'], LIT], [R['c2'], ['bras_haut', 'gobelet']], [R['e1'], ECRIT], [R['e3'], ['coeur', 'gobelet']],
            [R['f1'], ['bras_haut', 'gobelet']], [R['f3'], ['victoire', 'gobelet']], [R['f4'], ['salut', 'gobelet']], [R['f5'], ['gratte', 'gobelet']], [R['g3'], ['bras_haut', 'gobelet']], [R['g3'] + .5, ['victoire', 'gobelet']], [R['h1'], ['paume', 'tend']], [R['h4'], ['paume', 'tend']], [R['h5'] + .25, LIT],
-           [R['j1'], LIT], [R['j2'], ['coeur', 'gobelet']], [R['j3'], LIT], [R['o1'], BAS], [R['p1'], ECRIT], [R['p2'], BAS], [R['q3'], ['menton', 'repos']], [R['r1'], BAS], [R['r2'], ['menton', 'repos']], [R['s1'], ['victoire', 'coeur']], [R['s2'], ['salut', 'repos']], [R['s3'], ['paume', 'repos']], [R['t3'], BAS], [R['u1'], ['repos', 'coeur']]],
+           [R['j1'], LIT], [R['j2'], ['coeur', 'gobelet']], [R['j3'], LIT], [R['o1'], BAS], [R['p1'] - .3, ECRIT], [R['p2'], BAS], [R['q3'], ['menton', 'repos']], [R['r1'], BAS], [R['r2'], ['menton', 'repos']], [R['s1'], ['victoire', 'coeur']], [R['s2'], ['salut', 'repos']], [R['s3'], ['paume', 'repos']], [R['t3'], BAS], [R['u1'], ['repos', 'coeur']]],
     expr=[[0, 'triste'], [R['b1'], 'laugh'], [R['c1'], 'smile'], [R['c2'], 'laugh'], [R['e1'], 'content'], [R['e3'], 'smug'], [R['f1'], 'laugh'], [R['f3'], 'smile'], [R['f4'], 'smile'], [R['f5'], 'nervous'], [R['g3'], 'laugh'], [R['g4'] + .3, 'triste'], [R['h1'], 'smile'], [R['h4'], 'shock'], [R['h5'] + .25, 'triste'],
           [R['j1'], 'smile'], [R['j2'], 'content'], [R['j3'], 'triste'], [R['p1'], 'triste'], [R['p1'] + 1.0, 'content'], [R['q3'], 'smile'], [R['r1'], 'neutral'], [R['r2'], 'think'], [R['r4'], 'smile'], [R['s1'], 'laugh'], [R['s2'], 'grin'], [R['s3'], 'smile'], [R['u1'], 'content']]),
-  hero(parle=parle(8), tient_t=[[0, VIDE], [R['o1'], ALBUM]], geste=[[0, 'joues'], [R['g1'], ['repos', 'menton']], [R['g2'], 'joues'], [R['h2'], ['poing', 'poing']], [R['h3'], ['hausse', 'hausse']], [R['h4'], ['efface', 'poing']], [R['o1'], LIT], [R['p2'], ['coeur', 'gobelet']]],
+  hero(parle=parle(8), tient_t=[[0, VIDE], [R['o1'], ALBUM]], geste=[[0, 'joues'], [R['g1'] - .3, ['repos', 'menton']], [R['g2'], 'joues'], [R['h2'], ['poing', 'poing']], [R['h3'], ['hausse', 'hausse']], [R['h4'], ['efface', 'poing']], [R['o1'] - .3, LIT], [R['p2'], ['coeur', 'gobelet']]],
     expr=[[0, 'shock'], [R['g1'], 'think'], [R['g2'], 'shock'], [R['h2'], 'angry'], [R['o1'], 'triste'], [R['p2'], 'larme'], [R['q5'], 'larme']]),
-  hero('assis', mode='sit', parle=parle(20, 22), geste=[[0, BAS], [R['c1'], ['repos', 'gobelet']], [R['e1'], ['repos', 'menton']], [R['e3'], ['paume', 'repos']], [R['f1'], ['coeur', 'repos']], [R['r1'], ['repos', 'paume']], [R['r4'], ['bras_haut', 'victoire']], [R['s2'], ['repos', 'gratte']], [R['t1'], ['coeur', 'repos']], [R['t3'], BAS], [R['u1'], ['repos', 'coeur']]],
+  hero('assis', mode='sit', parle=parle(20, 22), geste=[[0, BAS], [R['c1'], ['repos', 'gobelet']], [R['e1'], ['repos', 'menton']], [R['e3'], ['paume', 'repos']], [R['f1'], ['coeur', 'repos']], [R['r1'], ['repos', 'paume']], [R['r4'] - .3, ['bras_haut', 'victoire']], [R['s2'], ['repos', 'gratte']], [R['t1'] - .3, ['coeur', 'repos']], [R['t3'], BAS], [R['u1'], ['repos', 'coeur']]],
     expr=[[0, 'smile'], [R['e1'], 'think'], [R['e3'], 'nervous'], [R['f1'], 'laugh'], [R['f2'], 'nervous'], [R['r1'], 'smile'], [R['r4'], 'laugh'], [R['s2'], 'smile'], [R['t1'], 'larme'], [R['t2'], 'content'], [R['t3'], 'content'], [R['u1'], 'smile']]),
 ])
 ecrire('P', [

@@ -15,7 +15,7 @@ from chiffres_toi import ORANGE, ROUGE, VERT, Chiffres, roule
 from scene_main import Scene
 s = Scene(temps, '/tmp/papt'); S, co = s.plan, s.co; JS, JA = f'/tmp/papt/p_{s.dec}.json', f'/tmp/papt/a_{s.dec}.json'; F0, TA = 1.42, 1.16   # hauteur des visages : debout, assis
 CH = lambda: Chiffres(s.sc, s.C, s.repo, dossier=f'/tmp/papt/ch_{s.dec}', couleur=lambda n: ROUGE if n <= 10 else ORANGE if n <= 100 else VERT, avance=.3)
-PA, HD, HC, HA = (0, 1.24, 0), (-.74, .90, 0), (-1.06, .90, 0), (-.86, .92, 0); POUF, SOL, KC = (-.86, 1.34, .37), (.36, .60, 0), .72; NEE, ETANG = 9, 3; cartes_toi.INCLINE_MAX = 12.0
+PA, HD, HC, HA = (0, 1.24, 0), (-.74, .90, 0), (-1.06, .90, 0), (-.86, .92, 0); POUF, SOL, KC = (-.86, 1.34, .37), (.31, .95, 0), .72; NEE, ETANG = 9, 3; cartes_toi.INCLINE_MAX = 12.0
 def pres(n, ob, p, dx, d0, d1, dz=0., z=None, lens=28, vx=0.):
     """Gros plan : caméra devant p, décalée de dx, qui avance de d0 à d1 ; dz = hauteur visée au-dessus du visage."""
     h = z or F0; S(n, (p[0] + dx, p[1] - d0, h + .02), (p[0] + dx * .85, p[1] - d1, h + .02), (p[0] + vx, p[1], h + dz), lens=lens, focus=co(ob))
@@ -41,6 +41,7 @@ if s.dec == 'S':
     P = DP.salon(s.sc); DP.lumiere(s.sc); DP.pouf((-.86, 1.36, 0)); M = Mur(P); TOUT = range(10)
     s.cartes(JS, {'papi': PA, 'hero': HC, 'assis': HA}); poser_chat([(0, POUF), (R['c1'], SOL), (R['i2'], POUF), (R['r1'], SOL)])
     s.placer('hero', [(0, HC), (R['h2'], HC), (R['h4'], HD), (R['h5'], HC)])
+    s.placer('papi', [(0, PA), (R['i3'], (0, 1.02, 0)), (R['i4'], PA)])   # i3 vu de biais : un pas devant, sinon l'accoudoir traverse l'album
     s.visible('hero', [(R['a1'], R['a2']), (R['g1'], R['g3']), (R['h2'], R['h5']), (R['o1'], R['o2']), (R['p2'], R['p3']), (R['p4'], R['q1']), (R['q5'], R['r1'])])
     s.visible('assis', [(R['c1'], R['f3']), (R['r1'], D)]); s.visible('chat', [(R['b1'], R['g1']), (R['i2'], R['o1']), (R['r1'], D)])
     M.allume(.1, (NEE,)); M.allume(R['a2'], TOUT); M.part(R['a2'] + .08, 5, 1, 8, 0, 7, 2, 3, 4, 6, pas=.08); M.allume(R['a3'], (NEE,)); M.allume(R['b1'], TOUT)
@@ -76,7 +77,7 @@ if s.dec == 'S':
     S('h4', (-.32, -1.30, 1.44), (-.33, -1.20, 1.44), (-.34, 1.1, 1.24), lens=25, fstop=8)
     pres('h5', 'papi', PA, -.10, 1.44, 1.26, .0, TA)
     S('i2', (1.62, -.60, 1.36), (1.62, -.45, 1.36), (1.76, 2.7, 1.16), lens=26, fstop=8)
-    S('i3', (-.95, -.75, 1.10), (-.93, -.45, 1.02), (-.62, 1.5, .84), lens=26, fstop=8)
+    S('i3', (-.62, -1.20, 1.16), (-.60, -.95, 1.12), (-.46, 1.5, .96), lens=26, fstop=8)
     # j : il est seul, et le chiffre baisse quand même
     S('j1', (-.36, -1.35, 1.36), (-.36, -1.12, 1.34), (-.36, 1.2, 1.22), lens=25, fstop=8)
     pres('j2', 'papi', PA, .12, 1.85, 1.68, .30, TA)
