@@ -86,3 +86,46 @@ def test_voix_au_telephone_sans_etre_dans_la_scene():
     assert controle_local({"scenes": [scene]})
     ligne["off"] = True
     assert not controle_local({"scenes": [scene]})
+
+
+from etsi.anim3d.coherence import controle_ecriture
+
+
+def _ecrit(phrase, n, **kw):
+    return dict(scenes=[dict(set="x", lines=[dict(who="narr", text=phrase, **kw) for _ in range(n)])])
+
+
+def test_ecriture_hachee_refusee():
+    pb = [p["probleme"] for p in controle_ecriture(_ecrit("Il monte. Six étages. Une baguette. Encore.", 200))]
+    assert any("haché" in p for p in pb) and any("empilées" in p for p in pb) and any("voir" in p for p in pb)
+
+
+def test_ecriture_reliee_acceptee():
+    s = _ecrit("Il te fait monter six étages tous les matins, parce que personne d'autre ne vient le voir.", 100, voir="tu montes l'escalier")
+    assert controle_ecriture(s) == []
+
+
+def test_ecriture_ignore_shorts_et_petits_essais():
+    s = _ecrit("Il monte. Six étages.", 400)
+    assert controle_ecriture({**s, "short": True}) == []
+    assert controle_ecriture({**_ecrit("Il monte. Six étages.", 100), "test": True}) == []   # essai court
+    assert controle_ecriture({**s, "test": True})   # script complet : contrôlé même marqué « test »
+
+
+def _scenes(lieux, debut="Comme elle a crié, tu montes te cacher au sixième étage avec le chien.", **kw):
+    ligne = dict(who="narr", text="Il te fait monter six étages tous les matins, parce que personne d'autre ne vient le voir.", voir="l'escalier")
+    return dict(scenes=[dict(set=x, lines=[dict(ligne, text=debut)] + [dict(ligne) for _ in range(20)], **kw) for x in lieux])
+
+
+def test_scenes_reliees_acceptees():
+    assert controle_ecriture(_scenes(["cuisine", "rue", "cuisine_nuit", "rue", "cuisine"], lien="elle a crié")) == []
+
+
+def test_scenes_collees_refusees():
+    pb = [p["probleme"] for p in controle_ecriture(_scenes(["gare", "cantine", "garage", "place", "amphi"], debut="Mardi, tu manges à la cantine."))]
+    assert sum("sans « lien »" in p for p in pb) == 4 and any("lieux nouveaux" in p for p in pb)
+
+
+def test_scene_ouverte_sur_un_jour_refusee():
+    pb = controle_ecriture(_scenes(["cuisine"] * 4, debut="Mardi matin, tu manges une tartine.", lien="x"))
+    assert [p["scene"] for p in pb] == [1, 2, 3]
