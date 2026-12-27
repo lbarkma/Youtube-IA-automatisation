@@ -59,7 +59,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - Remonter une histoire sans racheter de voix : dans le JSON du script, `"src": n` reprend la réplique n déjà enregistrée et `"mots": [[i, j], …]` n'en garde
   que ces mots (`voix_main.extraits`, coupe à l'endroit le plus calme). Vérifier les coupes sur un spectrogramme.
 
-- Objets animables de `decor_lieux_robots.py` : `passoire_3d` (roule en tournant autour de Y), `melon_3d`, `gant_3d`, `tete_robot`, `petits_pois(fps, t0, départ, vers)` (tombent et roulent), `machine_3d(fps, pos, bascule)` (écran 2 puis 3), `detecteur_fumee(pos, fps, sonne=[[t0, t1]])`, `couveuse(pos)`, `pile`. `V._affiche(...)` + `image(...)` = n'importe quel papier lisible en gros plan.
+- Objets animables de `decor_lieux_robots.py` : `passoire_3d` (roule en tournant autour de Y), `reveil_3d` (le gros réveil rouge, il roule autour de Y), `melon_3d`, `gant_3d`, `tete_robot`, `petits_pois(fps, t0, départ, vers)` (tombent et roulent), `machine_3d(fps, pos, bascule)` (écran 2 puis 3), `detecteur_fumee(pos, fps, sonne=[[t0, t1]])`, `couveuse(pos)`, `pile`. `V._affiche(...)` + `image(...)` = n'importe quel papier lisible en gros plan.
 - Vapeur : `effets_toi.vapeur(fps, pos, [[t0, t1]])` (filets ondulés dessinés). `fumee()` fait des boules blanches visibles dès que le plan est serré.
 - Mains (24/12) : `pouce` et `index_haut` ont été redessinés dans `toi2d.glove` parce que, vus de près, on lisait un doigt d'honneur. Un geste à un seul doigt se vérifie toujours en gros plan.
 - `collier='12'` (clé de consigne) se lit à l'endroit même quand la carte est retournée.
