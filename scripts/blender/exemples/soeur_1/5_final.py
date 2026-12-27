@@ -16,6 +16,6 @@ B += [[w(16, 'A'), 'pop', .8], [w(16, 'B'), 'pop', .8], [R['v2'], 'carillon', .2
 M = lambda k, a, b, v=.5: {'type': k, 'debut': a, 'fin': b, 'volume': v}
 FS.assembler(*sys.argv[1:5], D, B, [[0, D, 'interieur', .16]],
              [M('marimba', 0, R['e2']), M('marimba_mineur', R['e2'], T[9], .5), M('marimba', T[9], R['h1'], .45), M('marimba_mineur', R['h1'], R['h3'], .52), M('marimba', R['h3'], R['k1']), M('marimba_mineur', R['k1'], D, .5)],
-             [(w(16, 'A') - .05, E[16] - .10, 'A', 'Rester jouer avec elle', FS.ROUGE), (w(16, 'B') - .05, E[16] - .10, 'B', 'Accompagner Théo', FS.BLEU)],
+             [(w(16, 'A') - .05, R['z'], 'A', 'Rester jouer avec elle', FS.ROUGE), (w(16, 'B') - .05, R['z'], 'B', 'Accompagner Théo', FS.BLEU)],
              'fois|sœur|jouer|joues|trois|cents|deux|cinquante|un|plus|tard|sweat|jamais|rien|maintenant|théo|avion|an|australie|valise',
              hauteurs=[(R[n], FIN[n], y) for n, y in json.load(open(ICI / 'hauteurs.json')).items()], y_choix=(1500, 1630))   # hauteurs mesurées dans la scène (HAUT=…)

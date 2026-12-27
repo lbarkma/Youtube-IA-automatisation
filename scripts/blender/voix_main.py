@@ -54,9 +54,15 @@ def extraits(v, ligne, plages):
     return np.concatenate(out), cs
 
 
-def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=None, attente=None, garde=(), fin=.55):
+def remonter(v, db, haut):
+    """Réplique dite trop bas : +db décibels, pointes arrondies pour ne pas dépasser « haut » (la pointe la plus forte de la bande, sur laquelle le mélange est calé)."""
+    v = v * 10 ** (db / 20); k = .6 * haut; a = np.abs(v); return np.where(a > k, np.sign(v) * (k + (haut - k) * np.tanh((a - k) / (haut - k))), v)
+
+
+def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=None, attente=None, garde=(), fin=.55, gains=None):
     """silences (ou attente, même chose) = {n° de réplique: secondes} : temps de jeu muet après la réplique (gag, regard). decale : n° de la 1re phrase neuve dans la bande neuve (quand un même passage de voix sert à deux Shorts).
-    garde : répliques dont on garde les silences (émotion). fin = secondes d'image après le dernier mot (.2 = coupe nette après le vote)."""
+    garde : répliques dont on garde les silences (émotion). fin = secondes d'image après le dernier mot (.2 = coupe nette après le vote).
+    gains = {n° de réplique: décibels} : remonte une réplique chuchotée."""
     silences = {**(silences or {}), **(attente or {})}
     Path(out).mkdir(parents=True, exist_ok=True); W = [dict(w=c['w'], s=c['s'], e=c['e']) for c in json.load(open(spec))['words']] if spec else []
     cap = lambda a, b: [c for c in W if a - .01 <= c['s'] < b - .02]
@@ -83,6 +89,7 @@ def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=Non
         else:
             ws = NEUF[p[1]].split(); g = [ws[i:i + 3] for i in range(0, len(ws), 3)]; d = len(NEUF[p[1]]) / 17; v = np.zeros(int(d * SR)); k = d / sum(len(' '.join(x)) for x in g); z = 0; cs = []
             for x in g: h = len(' '.join(x)) * k; cs.append(dict(w=' '.join(x), s=z, e=z + h)); z += h
+        if gains and ip in gains and neuf: v = remonter(v, gains[ip], np.abs(vn).max())
         # silences > 0,18 s ramenés à 0,13 s
         n = SR // 100; r = np.sqrt((v[:len(v) // n * n].reshape(-1, n) ** 2).mean(1)) if neuf or len(p) == 3 else np.ones(1); q = r < .008; co = []; i = 0
         long = 60 if ip in garde else 18

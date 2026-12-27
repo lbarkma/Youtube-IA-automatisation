@@ -20,13 +20,13 @@ ecrire('H', [
     marche=1.6, marche_t=[[R['e2'], R['e3']]]),
 ])
 ecrire('C', [
-  hero(parle=parle(11), geste=[[0, 'joues'], [R['f1'], ['coeur', 'visiere']], [R['h3'], 'joues'], [R['h4'], ['victoire', 'tend']], [R['k1'], ['repos', 'salut']], [R['v1'], ['victoire', 'poing']]],
+  hero(parle=parle(11), geste=[[0, 'joues'], [R['f1'], ['menton', 'repos']], [R['h3'], 'joues'], [R['h4'], ['victoire', 'tend']], [R['k1'], ['repos', 'salut']], [R['v1'], ['victoire', 'poing']]],
     expr=[[0, 'shock'], [R['f1'], 'think'], [R['h3'], 'scared'], [R['h4'], 'nervous'], [R['k1'], 'shock'], [R['v1'], 'laugh']]),
   soeur(parle=parle(9), tient_t=[[0, DINO]], geste=[[0, OFFRE], [R['a3'], ['coeur', OFFRE[1]]], [R['f2'], ['tend', 'bras_haut']], [R['g1'], ['hanche', OFFRE[1]]], [R['g2'], ['tend', 'poing']], [R['h1'], ['tend', 'gobelet']], [R['h4'], ['hanche', 'gobelet']], [R['v1'], ['victoire', 'bras_haut']], [R['z'], OFFRE]],
     expr=[[0, 'smile'], [R['a3'], 'triste'], [R['f2'], 'laugh'], [R['g1'], 'smile'], [R['g2'], 'content'], [R['h1'], 'content'], [R['h2'], 'smile'], [R['h4'], 'shock'], [R['k1'], 'shock'], [R['v1'], 'laugh'], [R['z'], 'smile']]),
 ])
 ecrire('E', [
-  hero(geste=[[0, ['repos', 'coeur']], [R['k5'], 'joues'], [R['l3'], ['coeur', 'bouche']], [R['m1'], 'hausse'], [R['m2'], ['menton', 'repos']], [R['v3'], ['repos', 'salut']]], expr=[[0, 'shock'], [R['k5'], 'sad'], [R['l3'], 'shock'], [R['m1'], 'nervous'], [R['m2'], 'triste'], [R['v3'], 'nervous']]),
+  hero(geste=[[0, ['repos', 'coeur']], [R['k5'], 'joues'], [R['l3'], ['repos', 'coeur']], [R['m1'], 'hausse'], [R['m2'], ['menton', 'repos']], [R['v3'], ['repos', 'salut']]], expr=[[0, 'shock'], [R['k5'], 'sad'], [R['l3'], 'shock'], [R['m1'], 'nervous'], [R['m2'], 'triste'], [R['v3'], 'nervous']]),
   theo(parle=parle(13), tient_t=[[0, ['valise', None]]], geste=[[0, ['porte', 'salut']], [R['k3'], ['porte', 'coeur']], [R['k4'], ['porte', 'gratte']], [R['k5'], ['porte', 'hausse']], [R['k6'], ['porte', 'paume']], [R['l1'], ['porte', 'coeur']], [R['v3'], ['porte', 'tend']]], expr=[[0, 'smile'], [R['k4'], 'sad'], [R['k5'], 'triste'], [R['k6'], 'nervous'], [R['v3'], 'smile']]),
   soeur(parle=parle(14), tient_t=[[0, DINO]], geste=[[0, BAS], [R['l1'], ['frotte', 'gobelet']], [R['l2'], ['salut', 'gobelet']], [R['m1'], BAS]], expr=[[0, 'triste'], [R['l1'], 'triste'], [R['l2'], 'smile'], [E[14] - .1, 'triste']]),
 ])
