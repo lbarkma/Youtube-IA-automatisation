@@ -11,6 +11,8 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 #  "chunks": 12, "montage": "montage.json", "son": "son.json",
 #  "montage_v": "montage_v.json",   # option : 2e montage, 9:16 (Shorts), à partir d'une autre caméra de la même scène → NAME_v.mp4
 #  "machines": 10,                  # option : jamais plus de 10 machines à la fois (20 par défaut), pour en laisser à un autre rendu
+#  "ech": 5, "debruit": "FAST",     # option : presque 2 fois plus rapide, écart invisible (comparé le 27/12) ; sans : 8 échantillons, HIGH
+#  "completer": true,               # option, avec "base" : ne rend que les images de "rendus" absentes des runs de base (machine coupée en route)
 #  "base": 50703843584}    # option : reprend les images de ce run (ou d'une liste de runs, du plus ancien au plus récent) ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
 # La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
 on:
@@ -40,13 +42,30 @@ jobs:
       machines: ${{ steps.p.outputs.machines }}
     steps:
       - uses: actions/checkout@v4
+      - name: Images déjà faites (option completer)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASES=$(python3 -c "import json; c = json.load(open('.github/blender_scene.json')); b = c.get('base', '') if c.get('completer') else ''; print(' '.join(map(str, b if isinstance(b, list) else ([b] if b else []))))")
+          mkdir -p /tmp/faites
+          for B in $BASES; do
+            gh run download "$B" -p 'images-*' -D "/tmp/base/$B" -R "$GITHUB_REPOSITORY"
+            for d in /tmp/base/"$B"/images-*; do cp -r "$d"/. /tmp/faites/; done
+          done
+          find /tmp/faites -name "f*.jpg" | wc -l
       - id: p
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
+          import json, os, sys
           c = json.load(open('.github/blender_scene.json'))
           plages = lambda v: [v] if isinstance(v[0], int) else v   # [a, b] ou [[a, b], [c, d]] (ne refaire que quelques plans)
           tout = [(cam, f) for cam, v in c['rendus'].items() for a, b in plages(v) for f in range(a, b + 1)]
+          if c.get('completer'):   # une image coupée en pleine écriture (trop petite ou sans fin de fichier) est refaite
+              def faite(cam, f):
+                  for n in (3, 4):
+                      p = f'/tmp/faites/{cam}/f{f:0{n}d}.jpg'
+                      if os.path.exists(p) and os.path.getsize(p) > 5000 and open(p, 'rb').read()[-2:] == b'\xff\xd9': return True
+              tout = [x for x in tout if not faite(*x)]; print('à refaire :', len(tout), tout[:400], file=sys.stderr)
           n = max(1, min(int(c.get('chunks', 20)), len(tout))); pas = -(-len(tout) // n)
           m = []
           for i in range(0, len(tout), pas):
@@ -59,7 +78,7 @@ jobs:
   rendu:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 340   # 27/12 : à 150, 7 machines lentes sur 18 ont été coupées avant la fin (jusqu'à 80 s par image)
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJson(needs.plan.outputs.machines) }}
@@ -89,10 +108,12 @@ jobs:
           python3 -c "import json; [print(x) for x in json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('prep', [])]" | while read -r cmd; do
             echo "== $cmd"; eval "$cmd"
           done
+          export ECH=$(python3 -c "import json; print(json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('ech', 8))")
+          export DEBRUIT=$(python3 -c "import json; print(json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('debruit', 'HIGH'))")
           IFS=';' read -ra parts <<< "${{ matrix.morceau }}"
           for p in "${parts[@]}"; do
             cam="${p%%:*}"; fr="${p#*:}"
-            FR="$fr" python 3_scene.py "$cam" "$GITHUB_WORKSPACE/out/$cam" 2>&1 | grep -E "^IMG|Error|Traceback|line [0-9]+|ATTENTION" || true
+            FR="$fr" python 3_scene.py "$cam" "$GITHUB_WORKSPACE/out/$cam" 2>&1 | grep --line-buffered -E "^IMG|Error|Traceback|line [0-9]+|ATTENTION" || true
           done
           cd "$GITHUB_WORKSPACE"; find out -name "f*.jpg" | wc -l; test "$(find out -name 'f*.jpg' | wc -l)" -gt 0
       - uses: actions/upload-artifact@v4
