@@ -46,7 +46,7 @@ if s.dec == 'H':
 
 if s.dec == 'C':
     DCH.chambre(s.sc, 'soir', mur='#f2a0bc', raie='#f8b8cc', affiches=((('DINO', 'CLUB'), '#4fc06a', '#ffffff'),), pancarte=('ON JOUE', 'ICI !')); DCH.lumiere(s.sc, 'soir'); cartes_toi.INCLINE_MAX = 12.0
-    A0, A2, G = (0, 1.28, 0), (.36, 1.08, 0), (.38, .96, 0); HG, HD = (-.60, .95, 0), (1.04, .70, 0); FX = (-.36, .98, 0)
+    A0, A2, G = (0, 1.28, 0), (.36, .80, 0), (.38, .96, 0); HG, HD = (-.60, .95, 0), (1.04, .70, 0); FX = (-.36, .98, 0)
     s.cartes(JS, {'hero': HG, 'soeur': A0}); co('soeur').scale = (.72, .72, .72)
     s.C.carte('faux', str(ICI / 'faux_frere.png'), FX); co('faux').scale = (.66, .66, .66)
     s.placer('soeur', [(0, A0), (R['a2'], A2), (R['f1'], G), (R['v1'], (.38, .90, 0)), (R['z'], A0)]); s.placer('hero', [(0, HG), (R['f1'], HD), (R['v1'], (-.40, .82, 0))])
