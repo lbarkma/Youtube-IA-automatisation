@@ -68,14 +68,17 @@ def test_debut_direct():
     assert longue.build(10)[0].kind == "intro"
 
 
-def test_chiffres_un_jour_sur_deux(tmp_path):
-    # 23/12 : jamais deux fois de suite le même jeu ; la réponse des questions est toujours proposée, une seule fois
-    from intrus import themes_longue
-    jeux = [bool(themes_longue.for_seed(s).get("glyphes")) for s in range(11, 60)]
-    assert all(a != b for a, b in zip(jeux, jeux[1:]))
+def test_themes_des_intrus(tmp_path):
+    # 27/12 : une « trouve l'intrus » sur quatre est en chiffres et lettres, aucun thème d'emojis ne revient dans les 12 premières ;
+    # la réponse des questions est toujours proposée, une seule fois
+    from intrus import formats, themes_longue
+    noms = [themes_longue.for_seed(s)["name"] for s in range(formats.PREMIERE, 80) if formats.nom_de(s) == formats.INTRUS]
+    assert [n == "Numbers & Letters" for n in noms[:8]] == [False, False, False, True] * 2
+    emojis = [n for n in noms if n != "Numbers & Letters"][:12]
+    assert len(set(emojis)) == len(emojis)
     f = _fiche(12, tmp_path)
     assert doublons.problemes(f) == []
-    for seed in (12, 14, 16, 18):
+    for seed in (12, 14, 30, 46):
         for s in longue.build(seed):
             d = s.data
             if s.kind in ("math", "next"):
@@ -85,13 +88,13 @@ def test_chiffres_un_jour_sur_deux(tmp_path):
                 assert d["manque"].split(":")[1] not in {i[0].split(":")[1] for i in d["items"]}
 
 
-def test_legumes_apres_noel(tmp_path):
-    # 24/12 : édition légumes (graine 15), tous les emojis existent et les pluriels sont justes
+def test_legumes_apres_noel():
+    # 24/12 : édition légumes (graine 18), tous les emojis existent et les pluriels sont justes
     from intrus import themes_longue
-    th = themes_longue.for_seed(15)
+    th = themes_longue.for_seed(18)
     assert th["name"] == "Vegetables" and all((longue.EMO_DIR / f"{e}.png").exists() for e in th["pool"])
     assert [longue.plural(w) for w in ("TOMATO", "BEANS", "CARROT")] == ["TOMATOES", "BEANS", "CARROTS"]
-    assert doublons.problemes(_fiche(15, tmp_path)) == []
+    # le contrôle anti-doublon de cette longue est fait à sa place dans la suite (test_suite_des_sorties)
 
 
 def test_premier_mini_jeu_apres_le_niveau_4():
