@@ -180,6 +180,7 @@ def ecouter(segs: list[AudioSegment], textes: list[str], ns: list[int], lang: st
     import difflib
     import unicodedata
 
+    import numpy as np
     from faster_whisper import WhisperModel
 
     def norme(s: str) -> str:
@@ -188,7 +189,10 @@ def ecouter(segs: list[AudioSegment], textes: list[str], ns: list[int], lang: st
     modele, res = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8"), []
     for n, seg, t in zip(ns, segs, textes):
         dit = strip_emotion_tags(t)
-        entendu = " ".join(s.text.strip() for s in modele.transcribe(seg.path, language=lang, beam_size=5,
+        # lu par ffmpeg : l'ouverture de fichier de faster-whisper casse avec les versions récentes de PyAV
+        son = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(seg.path), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        entendu = " ".join(s.text.strip() for s in modele.transcribe(np.frombuffer(son, np.float32), language=lang, beam_size=5,
                                                                      condition_on_previous_text=False)[0])
         score = difflib.SequenceMatcher(None, norme(dit), norme(entendu)).ratio()
         if score < 0.85:
