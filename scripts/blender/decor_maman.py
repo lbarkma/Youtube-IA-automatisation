@@ -5,6 +5,7 @@
     DM.eteint(P, fps, i, t)                    # le rêve i s'éteint d'un coup : il devient gris, sa niche passe dans l'ombre
     DM.allume(P, fps, i, t)                    # il se rallume
     P['papier'] : l'affiche du concours, déchirée, dans la poubelle ; DM.guitare(pos, rot, k) : une guitare à poser ailleurs
+    DM.prend(P, fps, i, t)                     # l'objet quitte sa niche, qui reste éclairée et vide ; DM.micro_pied(pos) : micro sur pied
     DM.lumiere(sc)
 Rêves : 0 guitare, 1 mer, 2 voyage (globe et avion), 3 pâtisserie, 4 photo, 5 diplôme, 6 micro. On filme vers +Y.
 P['c'], P['g'], P['d'] : debout devant la vitrine ; P['poubelle'] : pied de la poubelle.
@@ -91,6 +92,19 @@ def eteint(P, fps, i, t): _bascule(P, fps, i, t, False)
 
 
 def allume(P, fps, i, t): _bascule(P, fps, i, t, True)
+
+
+def prend(P, fps, i, t):
+    """L'objet quitte sa niche, qui reste éclairée et vide (il est maintenant dans les mains de quelqu'un)."""
+    _bascule(P, fps, i, t, True)
+    for o in P['reves'][i]['vif']:
+        if not o.name.startswith(('fond_v', 'amp', 'objet')): o.hide_render = True; o.keyframe_insert('hide_render', frame=int(round(t * fps)) + 1)
+
+
+def micro_pied(pos, h=1.18):
+    """Micro sur son pied, pour la petite scène."""
+    n, g = uni('#2b2e44', .4), uni('#d8dcec', .25, .4); x, y, z = pos
+    return _pivote([cylindre('mp_b', (0, 0, 0), .16, .14, .03, n, 32, .006), cylindre('mp_t', (0, 0, .02), .012, .012, h, g, 12), cylindre('mp_c', (0, 0, h), .028, .040, .12, n, 20, .006), boule('mp_m', (0, 0, h + .15), .058, g, (1, 1, 1.1))], pos, nom='micro_pied')
 
 
 def _affiche():

@@ -53,7 +53,7 @@ def _contour(im, xy, t, F, col, sw):
 
 def dessiner(txt, police, dossier, fois=True, couleur=None):
     from PIL import Image, ImageDraw, ImageFont
-    if txt in ('0', '1') and isinstance(fois, str) and fois.endswith('s'): fois = fois[:-1]   # « 0 jour », « 1 euro »
+    if txt in ('0', '1') and isinstance(fois, str) and fois.endswith('s'): fois = ' '.join(m.removesuffix('s') for m in fois.split())   # « 0 jour », « 1 euro », « 1 rêve abandonné »
     p = os.path.join(dossier, f"ch_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}{'f' if fois is True else ''.join(c for c in fois or '' if c.isalnum())}.png")   # un dossier par vidéo : les couleurs n'entrent pas dans le nom
     n = int(txt.rstrip(' %')) if txt.rstrip(' %').isdigit() else 1
     clair, fonce = couleur(n) if couleur else ROUGE if n <= 1 else ORANGE if n < 100 else VERT
