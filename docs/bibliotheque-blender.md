@@ -26,6 +26,7 @@ Tout ce qui est réutilisable d'une vidéo à l'autre, dans `scripts/blender/`. 
 | Appartement de la famille robot (celui de `decor_appart`, vue sur la ville, liste « Avant de sortir ») | `decor_ville_robots.appart_robots(sc, vue=image, heure='7:00')` | même exemple, décor B |
 | Appartement le soir (ville allumée par la fenêtre), chambre d'enfant, garage, gare de jour ou de nuit avec consignes numérotées, boulangerie, cantine, amphi | `decor_lieux_robots.py` : `appart_soir(sc, heure)`, `chambre(sc)`, `garage(sc, fps, duree)`, `gare(sc, fps, duree, heures=, arrive=, part=, nuit=, ouvertes=)`, `boulangerie(sc)`, `cantine(sc)`, `amphi(sc)` ; chacun rend les positions utiles (`P['poubelle']`…). Puis `lumiere(sc, 'interieur' / 'jour' / 'nuit')` | `exemples/dernier_humain/ch2` à `ch5` |
 | Fête à l'appartement (« BIENVENUE », fanions, ballons, porte ouverte sur le palier) | `appart_soir` + `decor_appart._decorer('BIENVENUE')` + `decor_lieux_robots.porte_ouverte()` (rend la place de celui qui entre) | `ch5`, décor F |
+| Salle de classe de lycée : pendant le cours (tableau, tables d'élèves, trente photos de classe où le prof vieillit) ou le soir du pot de départ (trente gobelets, gâteau, banderole) | `decor_classe.py` : `classe(sc, pot, sans)`, `papier` (feuille lisible, une ligne entourée), `papiers` (retenues agrafées à un dossier), `gobelet`, `lumiere` | `prof`, `rangs[k][i]`, `porte`, `photos` ; exemple `exemples/prof_1` |
 | Cuisine de Maman et sa vitrine à rêves (sept niches : guitare, mer, voyage, pâtisserie, photo, diplôme, micro), le soir ou le jour | `decor_maman.py` : `cuisine(sc, heure, jour)`, `eteint` / `allume` / `prend(P, fps, i, t)` (un rêve s'éteint, se rallume, quitte sa niche), `guitare`, `micro_pied`, `lumiere` | `c`, `g`, `d`, `poubelle` ; exemple `exemples/maman_1` |
 
 Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `python decor_marche_noel.py sortie 50`.
@@ -35,6 +36,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - `cartes_toi.js` : gestes (`POSES`, `GESTES`), jambes (`JAMBES`), objets tenus (`SPR` : téléphone, billet, cadeau, yaourt, loto, piment, verre, coupe, ballon de basket, baguette…).
   Une pose sur mesure s'écrit `[[4 nombres], [4 nombres]]` (bras gauche, bras droit de l'image).
   Le texte d'un objet tenu (facture, tickets, console) se lit toujours à l'endroit, même quand le perso regarde à gauche. Un geste mal écrit arrête le dessin avec la liste des gestes possibles.
+- Objets tenus du 27/12 (suite) : `gobelet_rouge`, `dossier` (BOURSE, CE SOIR), `fiches` (ORAL), `billet_londres`.
 - Objets tenus du 27/12 : `bebe` (emmailloté, pose des deux bras `BERCE` dans `exemples/maman_1`), `guitare` (en bandoulière, pose `JOUE` : une main sur le manche, l'autre gratte), `affiche` (concours, déchirée).
   Un objet dessiné doit tenir dans 256 × 256, sinon il est coupé net : le réduire et augmenter sa taille max (3e valeur de `SPR`).
 - Refaire quelques images : `"base"` = le 1er rendu COMPLET (pas un rendu partiel, qui ne contient que ses propres images), et `rendus` = toutes les images refaites depuis.
