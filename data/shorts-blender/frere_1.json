@@ -1,0 +1,150 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de FOIS ton GRAND FRÈRE a été puni à ta place ? 🚲",
+ "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md) : un proche que presque tout le monde a, un chiffre qui bouge à cause de toi, un choix difficile entre deux personnes. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "5/01/2027 ou après, à 12h (attendre la recherche vidIQ avant de payer les voix)",
+ "vote": "Tu fais quoi ? A : tu avoues tout à Papa 🚲 / B : tu tiens ta promesse à Léa 🎂",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   },
+   "frere": {
+    "top": "tshirt",
+    "color": "#e8642a",
+    "pants": "#2f3a5a",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "pere": {
+    "top": "shirt",
+    "color": "#3f6fb8",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#4a3626"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "frere": "G",
+  "pere": "H"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "le salon et le couloir de la maison, l'allée du garage le soir (voiture de Papa rayée de rouge, vélo rouge couché), la porte de Léa ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "frere": "chair",
+    "pere": "door_k",
+    "lea": "door_k"
+   },
+   "note": "le chiffre monte à cause de TOI, sans que tu le saches ; la rayure rouge et le vélo rouge doivent se voir AVANT qu'on en parle ; Papa crie mais ne fait jamais peur",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de FOIS ton GRAND FRÈRE a été puni à ta place ?",
+     "show": "0 s : le grand frère assis seul sur son lit, « 40 fois » en rouge au-dessus de lui"
+    },
+    {
+     "who": "narr",
+     "text": "Le vase de Mamie : un.",
+     "show": "toi, petit, un ballon dans les mains, le vase en morceaux"
+    },
+    {
+     "who": "pere",
+     "text": "[angry] Qui a fait ça ?!"
+    },
+    {
+     "who": "frere",
+     "text": "[calm] C'est moi.",
+     "show": "il se met devant toi"
+    },
+    {
+     "who": "narr",
+     "text": "Les frites dans l'aquarium : vingt.",
+     "show": "un poisson passe entre deux frites"
+    },
+    {
+     "who": "frere",
+     "text": "[sighs] Encore moi."
+    },
+    {
+     "who": "narr",
+     "text": "Ce soir : quarante."
+    },
+    {
+     "who": "hero",
+     "text": "[laughs] T'es encore puni ? T'es vraiment nul, toi !",
+     "show": "la petite faute ordinaire"
+    },
+    {
+     "who": "frere",
+     "text": "[softly] Ouais… je suis nul."
+    },
+    {
+     "who": "pere",
+     "text": "[angry] Ma voiture ! Ton voyage, c'est fini !",
+     "show": "le billet de train déchiré en deux"
+    },
+    {
+     "who": "narr",
+     "text": "Quarante et un."
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Sur la portière, une rayure rouge. Rouge… comme ton vélo.",
+     "show": "gros plan rayure, puis le guidon du vélo couché"
+    },
+    {
+     "who": "hero",
+     "text": "[shocked] Mais c'était moi ! Pourquoi t'as rien dit ?!"
+    },
+    {
+     "who": "frere",
+     "text": "[warmly] Parce que t'es mon petit frère."
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Il n'a jamais été nul. Il te protège depuis tes six ans.",
+     "show": "les 41 punitions repassent en photos : à chaque fois, tu es caché derrière lui"
+    },
+    {
+     "who": "lea",
+     "text": "[excited] Mon gâteau est prêt ! T'as promis d'être là !",
+     "show": "Léa au téléphone, chapeau d'anniversaire"
+    },
+    {
+     "who": "narr",
+     "text": "Son train part dans une heure. Si tu parles, c'est toi, le puni."
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… qui a déjà pris à ta place ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu avoues tout à Papa. B : tu te tais, et tu files chez Léa."
+    }
+   ]
+  }
+ ]
+}
