@@ -182,6 +182,7 @@ Relevé Studio du 24/12 vers 14h20 :
 **Relevé du 25/12 à 12h10 (48 h après la sortie de MAMIE)**
 - MAMIE : 122 700 vues, 76,8 % ont continué, 1:01 regardée sur 1:15 (81 %), +236 abonnés. Public : 45 % de 35-54 ans, 23 % de 13-17 ans, 99,7 % du temps vu par des non-abonnés, télé 46 % du temps.
 - MENSONGES à 24 h : 17 200 vues, 72,6 % ont continué, 0:45 sur 0:50 (90 %), +47 abonnés. À 2 h 30 il en était à 1 600 vues et 63,4 % : **ne jamais juger un Short avant 24 h**.
+- MENSONGES, vote trop facile : sur 26 commentaires lus, 21 pour la bague de Maman, 1 pour le ski. Peu de débat, donc moins de commentaires que MAMIE. **Le 2e choix doit aussi être une promesse faite à quelqu'un** (Léa ne peut pas danser seule), jamais un simple loisir.
 - Courbe de MAMIE (un chiffre au-dessus de 100 % = des gens la revoient) : 128 % au départ, 101 % à 10 s, 91 % à 20 s, 87 % à 30 s, 83 % à 40 s, 80 % à 50 s, 76 % à 60 s, 72 % à 68 s. Aucune réplique ne fait partir les gens : seulement 15 points perdus entre 30 et 68 s.
 - **La chute arrive au vote** : 72 % quand « A : Mamie… » commence (68 s), 42 % à 72 s, 35 % à la fin. La dernière question (« Et ta mamie à toi… ») n'est donc entendue que par 4 personnes sur 10.
 - CHANCES : la même marche, plus petite (73 % à 49 s, 55 % à la fin) ; TikTok FOIS : 29 % puis 11 % pendant un vote de 6 s.

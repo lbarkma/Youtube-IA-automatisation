@@ -44,7 +44,7 @@ def _pivote(L, pos, rot=(0, 0, 0), k=1.0, nom='groupe'):
 def _guitare(u):
     """Guitare debout, face à nous, bas de caisse en (0, 0, 0), 1,02 m de haut."""
     b, c, n, o = u('#e8923a', .35), u('#ffcf7a', .4), u('#5a2f1c', .5), u('#fff3dc', .4); V = lambda x, z, r, m, y, e: cylindre('gui', (x, y, z), r, r, e, m, 48, .012, (0, -1, 0))
-    L = [V(0, .20, .200, n, .05, .10), V(0, .43, .150, n, .05, .10), V(0, .20, .188, b, .048, .104), V(0, .43, .138, b, .048, .104), V(0, .355, .062, c, -.054, .006), V(0, .355, .050, n, -.056, .008)]
+    L = [V(0, .20, .200, n, .05, .10), V(0, .43, .150, n, .05, .0985), V(0, .335, .152, n, .05, .0970), V(0, .335, .139, b, .048, .1010), V(0, .20, .188, b, .048, .104), V(0, .43, .138, b, .048, .1025), V(0, .355, .062, c, -.054, .006), V(0, .355, .050, n, -.056, .008)]
     L += [boite('gui_m', (-.026, -.075, .50), (.026, -.045, .90), n, .008), boite('gui_t', (-.048, -.078, .89), (.048, -.045, 1.02), b, .012), boite('gui_c', (-.075, -.078, .135), (.075, -.058, .165), n, .006)]
     L += [tuyau('gui_f', [(x, -.082, .15), (x * .8, -.084, .92)], .0022, o, 6) for x in (-.018, -.006, .006, .018)] + [boule('gui_k', (s * .062, -.06, z), .014, o, seg=10) for s in (-1, 1) for z in (.925, .985)]; return L
 
@@ -115,6 +115,13 @@ def _affiche():
     r = np.random.default_rng(3); m = Image.new('L', (W, H), 255); q = ImageDraw.Draw(m); pts = [(x, 575 - x * .22 + r.uniform(-16, 16)) for x in range(0, W + 40, 36)]; q.line(pts, fill=0, width=15); im.putalpha(m); return _garde(im, 'affiche')
 
 
+def _matin():
+    """Vue de jour par la fenêtre : ciel bleu, soleil, collines vertes."""
+    im = Image.new('RGB', (600, 690), '#9adcff'); d = ImageDraw.Draw(im); d.ellipse([400, 60, 520, 180], fill='#ffe36a')
+    for x, y in ((90, 150), (300, 250)): [d.ellipse([x + a, y - b, x + a + 90, y - b + 60], fill='#ffffff') for a, b in ((0, 0), (45, 24), (90, 0))]
+    d.ellipse([-260, 400, 420, 1000], fill='#8ed85e'); d.ellipse([180, 450, 900, 1050], fill='#5cbc4a'); d.rectangle([110, 390, 210, 470], fill='#fff3dc'); d.polygon([(95, 395), (225, 395), (160, 330)], fill='#ff6a4a'); return _garde(im, 'matin')
+
+
 def cuisine(sc, heure=(19, 40), jour=False):
     X, H = 2.3, 2.95; os.makedirs(TMP, exist_ok=True); mur, bl = uni('#ffd9a8', .9), uni('#fff6e6', .5); bo = MP.matiere('planches', '#c07a40', .45, (0, 90, 0)); ble, fon = uni('#3a86b8', .45), uni('#2f6f9e', .55); or_ = uni('#ffd23a', .35, .3)
     boite('sol', (-X, -4, -.1), (X, Y, 0), MP.matiere('damier', None, .55), 0); boite('mur_f', (-X, Y, 0), (X, Y + .2, H), mur, 0); [boite('mur_c', (s * X - .1, -4, 0), (s * X + .1, Y, H), mur, 0) for s in (-1, 1)]; boite('plaf', (-X, -1.6, H), (X, Y, H + .1), bl, 0)
@@ -136,7 +143,7 @@ def cuisine(sc, heure=(19, 40), jour=False):
     hx, hz = 1.62, 2.26; cylindre('hor_b', (hx, Y - .03, hz), .20, .20, .03, uni('#ff5a6e', .4), 48, .008, (0, -1, 0)); cylindre('hor', (hx, Y - .055, hz), .165, .165, .015, uni('#fffaf0', .5), 48, .003, (0, -1, 0)); hh, mi = heure
     [tuyau('hor_m', [(hx + q * math.sin(j * math.pi / 6), Y - .072, hz + q * math.cos(j * math.pi / 6)) for q in (.122, .148)], .006, uni(ENCRE), 6) for j in range(12)]
     [tuyau('aig', [(hx, Y - .082, hz), (hx + l * math.sin(math.radians(g)), Y - .082, hz + l * math.cos(math.radians(g)))], .010, uni(ENCRE), 8) for l, g in ((.078, (hh % 12 + mi / 60) * 30), (.120, mi * 6))]
-    image('dehors', _dehors(TMP + f'/dehors{os.getpid()}.png', not jour), 1.0, 1.15, (-1.70, Y - .010, 1.72), (R90, 0, 0), emit=1.0); [boite('fen', p, q, bl, .012) for p, q in (((-2.24, Y - .07, 1.10), (-1.16, Y, 1.18)), ((-2.24, Y - .07, 2.26), (-1.16, Y, 2.34)), ((-2.24, Y - .07, 1.10), (-2.16, Y, 2.34)), ((-1.24, Y - .07, 1.10), (-1.16, Y, 2.34)), ((-1.72, Y - .05, 1.12), (-1.68, Y, 2.3)))]
+    image('dehors', _matin() if jour else _dehors(TMP + f'/dehors{os.getpid()}.png', True), 1.0, 1.15, (-1.70, Y - .010, 1.72), (R90, 0, 0), emit=1.0); [boite('fen', p, q, bl, .012) for p, q in (((-2.24, Y - .07, 1.10), (-1.16, Y, 1.18)), ((-2.24, Y - .07, 2.26), (-1.16, Y, 2.34)), ((-2.24, Y - .07, 1.10), (-2.16, Y, 2.34)), ((-1.24, Y - .07, 1.10), (-1.16, Y, 2.34)), ((-1.72, Y - .05, 1.12), (-1.68, Y, 2.3)))]
     boite('reb', (-2.28, Y - .22, 1.06), (-1.14, Y, 1.11), bo, .012); pot('basilic', (-1.42, Y - .13, 1.11), .075, .11, ('#5ccc3a', '#7ed95a', '#3fa044'), 2)
     boite('tab', (1.24, 1.55, .72), (2.2, 2.45, .78), bo, .02); [cylindre('tab_p', (x, y, 0), .035, .03, .72, bo, 16) for x in (1.32, 2.12) for y in (1.64, 2.36)]; cylindre('boi', (1.55, 1.85, .78), .13, .13, .15, uni('#e8303a', .35, .2), 40, .01); cylindre('boi_c', (1.55, 1.85, .925), .137, .137, .03, uni('#ffd23a', .35, .2), 40, .008); cylindre('boi_r', (1.55, 1.85, .835), .1315, .1315, .04, uni('#fff3dc', .5), 40)
     po = (-1.38, 1.85, 0); cylindre('pou', po, .15, .19, .46, uni('#7ed0b8', .4), 40, .01); cylindre('pou_i', (po[0], po[1], .44), .165, .165, .022, uni('#2e4a48', .9), 40); r = np.random.default_rng(2)
