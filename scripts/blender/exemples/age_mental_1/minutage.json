@@ -1,732 +1,669 @@
 {
- "duration": 39.739999999999995,
+ "duration": 36.754999999999995,
  "lines": [
   {
-   "who": "narr",
-   "text": "Et si tu voyais l'ÂGE MENTAL de chacun ?",
-   "start": 0.0,
-   "end": 2.0,
-   "words": [
-    {
-     "word": "Et",
-     "start": 0.0,
-     "end": 0.146
-    },
-    {
-     "word": "si",
-     "start": 0.146,
-     "end": 0.293
-    },
-    {
-     "word": "tu",
-     "start": 0.293,
-     "end": 0.439
-    },
-    {
-     "word": "voyais",
-     "start": 0.439,
-     "end": 0.783
-    },
-    {
-     "word": "l'ÂGE",
-     "start": 0.783,
-     "end": 1.07
-    },
-    {
-     "word": "MENTAL",
-     "start": 1.07,
-     "end": 1.415
-    },
-    {
-     "word": "de",
-     "start": 1.415,
-     "end": 1.532
-    },
-    {
-     "word": "chacun ?",
-     "start": 1.532,
-     "end": 2.0
-    }
-   ]
-  },
-  {
    "who": "prof",
-   "text": "Qui a mangé mon goûter ?!",
-   "start": 2.09,
-   "end": 3.31,
+   "text": "Qui a mangé mon goûter ?!",
+   "start": 0.0,
+   "end": 1.471,
    "words": [
     {
      "word": "Qui",
-     "start": 2.09,
-     "end": 2.278
+     "start": 0.0,
+     "end": 0.225
     },
     {
      "word": "a",
-     "start": 2.278,
-     "end": 2.34
+     "start": 0.225,
+     "end": 0.3
     },
     {
      "word": "mangé",
-     "start": 2.34,
-     "end": 2.653
+     "start": 0.3,
+     "end": 0.674
     },
     {
      "word": "mon",
-     "start": 2.653,
-     "end": 2.817
+     "start": 0.674,
+     "end": 0.891
     },
     {
-     "word": "goûter ?!",
-     "start": 2.817,
-     "end": 3.31
+     "word": "goûter ?!",
+     "start": 0.891,
+     "end": 1.326
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Ton prof de droit : six ans.",
-   "start": 3.4,
-   "end": 4.62,
+   "text": "Et si tu voyais l'ÂGE MENTAL de chacun ?",
+   "start": 1.561,
+   "end": 3.914,
    "words": [
     {
-     "word": "Ton",
-     "start": 3.4,
-     "end": 3.631
+     "word": "Et",
+     "start": 1.561,
+     "end": 1.726
     },
     {
-     "word": "prof",
-     "start": 3.631,
-     "end": 3.939
+     "word": "si",
+     "start": 1.726,
+     "end": 1.891
+    },
+    {
+     "word": "tu",
+     "start": 1.891,
+     "end": 2.056
+    },
+    {
+     "word": "voyais",
+     "start": 2.056,
+     "end": 2.471
+    },
+    {
+     "word": "l'ÂGE",
+     "start": 2.471,
+     "end": 2.817
+    },
+    {
+     "word": "MENTAL",
+     "start": 2.817,
+     "end": 3.232
     },
     {
      "word": "de",
-     "start": 3.939,
-     "end": 4.093
+     "start": 3.232,
+     "end": 3.384
     },
     {
-     "word": "droit :",
-     "start": 4.093,
-     "end": 4.215
+     "word": "chacun ?",
+     "start": 3.384,
+     "end": 3.838
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton prof de droit : six ans.",
+   "start": 4.004,
+   "end": 5.651,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 4.004,
+     "end": 4.236
+    },
+    {
+     "word": "prof",
+     "start": 4.236,
+     "end": 4.546
+    },
+    {
+     "word": "de",
+     "start": 4.546,
+     "end": 4.7
+    },
+    {
+     "word": "droit :",
+     "start": 4.7,
+     "end": 5.087
     },
     {
      "word": "six",
-     "start": 4.215,
-     "end": 4.389
+     "start": 5.165,
+     "end": 5.397
     },
     {
      "word": "ans.",
-     "start": 4.389,
-     "end": 4.62
+     "start": 5.397,
+     "end": 5.651
     }
    ]
   },
   {
    "who": "prof",
    "text": "C'était un gâteau dinosaure…",
-   "start": 4.71,
-   "end": 6.21,
+   "start": 5.741,
+   "end": 7.388,
    "words": [
     {
      "word": "C'était",
-     "start": 4.71,
-     "end": 5.144
+     "start": 5.741,
+     "end": 6.225
     },
     {
      "word": "un",
-     "start": 5.144,
-     "end": 5.269
+     "start": 6.225,
+     "end": 6.363
     },
     {
      "word": "gâteau",
-     "start": 5.269,
-     "end": 5.641
+     "start": 6.363,
+     "end": 6.778
     },
     {
      "word": "dinosaure…",
-     "start": 5.641,
-     "end": 6.21
+     "start": 6.778,
+     "end": 7.388
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Théo, ton coloc : quatre ans.",
-   "start": 6.3,
-   "end": 7.64,
+   "text": "Théo, ton coloc : quatre ans.",
+   "start": 7.478,
+   "end": 9.183,
    "words": [
     {
      "word": "Théo,",
-     "start": 6.3,
-     "end": 6.705
+     "start": 7.478,
+     "end": 7.829
     },
     {
      "word": "ton",
-     "start": 6.705,
-     "end": 6.877
+     "start": 7.829,
+     "end": 8.04
     },
     {
-     "word": "coloc :",
-     "start": 6.877,
-     "end": 7.278
+     "word": "coloc :",
+     "start": 8.04,
+     "end": 8.391
     },
     {
      "word": "quatre",
-     "start": 7.278,
-     "end": 7.495
+     "start": 8.463,
+     "end": 8.895
     },
     {
      "word": "ans.",
-     "start": 7.495,
-     "end": 7.64
+     "start": 8.895,
+     "end": 9.183
     }
    ]
   },
   {
    "who": "theo",
-   "text": "J'ai fait une cabane avec tes draps !",
-   "start": 7.73,
-   "end": 9.24,
+   "text": "J'ai fait une cabane avec tes draps !",
+   "start": 9.273,
+   "end": 11.45,
    "words": [
     {
      "word": "J'ai",
-     "start": 7.73,
-     "end": 7.932
+     "start": 9.273,
+     "end": 9.567
     },
     {
      "word": "fait",
-     "start": 7.932,
-     "end": 8.135
+     "start": 9.567,
+     "end": 9.861
     },
     {
      "word": "une",
-     "start": 8.135,
-     "end": 8.286
+     "start": 9.861,
+     "end": 10.082
     },
     {
      "word": "cabane",
-     "start": 8.286,
-     "end": 8.58
+     "start": 10.082,
+     "end": 10.512
     },
     {
      "word": "avec",
-     "start": 8.58,
-     "end": 8.775
+     "start": 10.512,
+     "end": 10.799
     },
     {
      "word": "tes",
-     "start": 8.775,
-     "end": 8.922
+     "start": 10.799,
+     "end": 11.015
     },
     {
-     "word": "draps !",
-     "start": 8.922,
-     "end": 9.24
+     "word": "draps !",
+     "start": 11.015,
+     "end": 11.377
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Et Mamie : dix-neuf.",
-   "start": 9.33,
-   "end": 10.54,
+   "text": "Ta petite sœur : quarante-sept.",
+   "start": 11.54,
+   "end": 13.363,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 11.54,
+     "end": 11.682
+    },
+    {
+     "word": "petite",
+     "start": 11.682,
+     "end": 12.107
+    },
+    {
+     "word": "sœur :",
+     "start": 12.107,
+     "end": 12.391
+    },
+    {
+     "word": "quarante-sept.",
+     "start": 12.456,
+     "end": 13.363
+    }
+   ]
+  },
+  {
+   "who": "soeur",
+   "text": "Tu as payé ton loyer, au moins ?",
+   "start": 13.453,
+   "end": 15.336,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 13.453,
+     "end": 13.61
+    },
+    {
+     "word": "as",
+     "start": 13.61,
+     "end": 13.767
+    },
+    {
+     "word": "payé",
+     "start": 13.767,
+     "end": 14.081
+    },
+    {
+     "word": "ton",
+     "start": 14.081,
+     "end": 14.303
+    },
+    {
+     "word": "loyer,",
+     "start": 14.303,
+     "end": 14.748
+    },
+    {
+     "word": "au",
+     "start": 14.748,
+     "end": 14.897
+    },
+    {
+     "word": "moins ?",
+     "start": 14.897,
+     "end": 15.263
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et Mamie : dix-neuf.",
+   "start": 15.426,
+   "end": 16.602,
    "words": [
     {
      "word": "Et",
-     "start": 9.33,
-     "end": 9.454
+     "start": 15.426,
+     "end": 15.581
     },
     {
-     "word": "Mamie :",
-     "start": 9.454,
-     "end": 9.89
+     "word": "Mamie :",
+     "start": 15.581,
+     "end": 15.968
     },
     {
      "word": "dix-neuf.",
-     "start": 9.89,
-     "end": 10.54
+     "start": 16.045,
+     "end": 16.602
     }
    ]
   },
   {
    "who": "mamie",
-   "text": "Ce soir, c'est mon bal ! Tu danses avec moi ?",
-   "start": 10.63,
-   "end": 13.0,
+   "text": "Je sors danser. M'attends pas !",
+   "start": 16.692,
+   "end": 18.516,
    "words": [
     {
-     "word": "Ce",
-     "start": 10.63,
-     "end": 10.812
+     "word": "Je",
+     "start": 16.692,
+     "end": 16.833
     },
     {
-     "word": "soir,",
-     "start": 10.812,
-     "end": 11.268
+     "word": "sors",
+     "start": 16.833,
+     "end": 17.113
     },
     {
-     "word": "c'est",
-     "start": 11.268,
-     "end": 11.643
+     "word": "danser.",
+     "start": 17.113,
+     "end": 17.604
     },
     {
-     "word": "mon",
-     "start": 11.643,
-     "end": 11.868
+     "word": "M'attends",
+     "start": 17.604,
+     "end": 18.235
     },
     {
-     "word": "bal !",
-     "start": 11.868,
-     "end": 12.242
-    },
-    {
-     "word": "Tu",
-     "start": 12.242,
-     "end": 12.333
-    },
-    {
-     "word": "danses",
-     "start": 12.333,
-     "end": 12.603
-    },
-    {
-     "word": "avec",
-     "start": 12.603,
-     "end": 12.784
-    },
-    {
-     "word": "moi ?",
-     "start": 12.784,
-     "end": 13.0
-    }
-   ]
-  },
-  {
-   "who": "hero",
-   "text": "Promis, Mamie !",
-   "start": 13.09,
-   "end": 14.22,
-   "words": [
-    {
-     "word": "Promis,",
-     "start": 13.09,
-     "end": 13.655
-    },
-    {
-     "word": "Mamie !",
-     "start": 13.655,
-     "end": 14.22
+     "word": "pas !",
+     "start": 18.235,
+     "end": 18.446
     }
    ]
   },
   {
    "who": "narr",
    "text": "Mais devant Léa, ton âge à toi s'écroule.",
-   "start": 14.41,
-   "end": 16.82,
+   "start": 18.606,
+   "end": 21.018,
    "words": [
     {
      "word": "Mais",
-     "start": 14.41,
-     "end": 14.689
+     "start": 18.606,
+     "end": 18.888
     },
     {
      "word": "devant",
-     "start": 14.689,
-     "end": 15.107
+     "start": 18.888,
+     "end": 19.313
     },
     {
      "word": "Léa,",
-     "start": 15.107,
-     "end": 15.385
+     "start": 19.313,
+     "end": 19.595
     },
     {
      "word": "ton",
-     "start": 15.385,
-     "end": 15.631
+     "start": 19.595,
+     "end": 19.834
     },
     {
      "word": "âge",
-     "start": 15.631,
-     "end": 15.877
+     "start": 19.834,
+     "end": 20.072
     },
     {
      "word": "à",
-     "start": 15.877,
-     "end": 15.959
+     "start": 20.072,
+     "end": 20.152
     },
     {
      "word": "toi",
-     "start": 15.959,
-     "end": 16.158
+     "start": 20.152,
+     "end": 20.352
     },
     {
      "word": "s'écroule.",
-     "start": 16.158,
-     "end": 16.82
+     "start": 20.352,
+     "end": 21.018
     }
    ]
   },
   {
    "who": "hero",
    "text": "Moi… aimer… toi… beaucoup.",
-   "start": 16.91,
-   "end": 19.78,
+   "start": 21.108,
+   "end": 22.637,
    "words": [
     {
      "word": "Moi…",
-     "start": 16.91,
-     "end": 17.779
+     "start": 21.108,
+     "end": 21.387
     },
     {
      "word": "aimer…",
-     "start": 17.779,
-     "end": 18.254
+     "start": 21.387,
+     "end": 21.807
     },
     {
      "word": "toi…",
-     "start": 18.254,
-     "end": 18.594
+     "start": 21.807,
+     "end": 22.086
     },
     {
      "word": "beaucoup.",
-     "start": 18.594,
-     "end": 19.78
+     "start": 22.086,
+     "end": 22.637
     }
    ]
   },
   {
    "who": "lea",
-   "text": "Trop mignon. Tu viens au ciné, ce soir ?",
-   "start": 19.87,
-   "end": 22.33,
+   "text": "Trop mignon. Tu viens au ciné, ce soir ?",
+   "start": 22.727,
+   "end": 25.08,
    "words": [
     {
      "word": "Trop",
-     "start": 19.87,
-     "end": 20.093
+     "start": 22.727,
+     "end": 23.013
     },
     {
      "word": "mignon.",
-     "start": 20.093,
-     "end": 20.483
+     "start": 23.013,
+     "end": 23.513
     },
     {
      "word": "Tu",
-     "start": 20.483,
-     "end": 20.641
+     "start": 23.513,
+     "end": 23.656
     },
     {
      "word": "viens",
-     "start": 20.641,
-     "end": 21.037
+     "start": 23.656,
+     "end": 24.017
     },
     {
      "word": "au",
-     "start": 21.037,
-     "end": 21.195
+     "start": 24.017,
+     "end": 24.161
     },
     {
      "word": "ciné,",
-     "start": 21.195,
-     "end": 21.341
+     "start": 24.161,
+     "end": 24.523
     },
     {
      "word": "ce",
-     "start": 21.341,
-     "end": 21.588
+     "start": 24.523,
+     "end": 24.682
     },
     {
-     "word": "soir ?",
-     "start": 21.588,
-     "end": 22.33
-    }
-   ]
-  },
-  {
-   "who": "hero",
-   "text": "Oui !",
-   "start": 22.42,
-   "end": 23.12,
-   "words": [
-    {
-     "word": "Oui !",
-     "start": 22.42,
-     "end": 23.12
+     "word": "soir ?",
+     "start": 24.682,
+     "end": 25.0
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Tu écris à Mamie : désolé. Et elle passe de dix-neuf… à quatre-vingt-deux.",
-   "start": 23.21,
-   "end": 27.5,
+   "text": "Au même moment, Mamie passe de dix-neuf… à quatre-vingt-deux.",
+   "start": 25.17,
+   "end": 28.758,
    "words": [
     {
-     "word": "Tu",
-     "start": 23.21,
-     "end": 23.371
+     "word": "Au",
+     "start": 25.17,
+     "end": 25.31
     },
     {
-     "word": "écris",
-     "start": 23.371,
-     "end": 23.773
+     "word": "même",
+     "start": 25.31,
+     "end": 25.591
     },
     {
-     "word": "à",
-     "start": 23.773,
-     "end": 23.854
+     "word": "moment,",
+     "start": 25.591,
+     "end": 26.082
     },
     {
-     "word": "Mamie :",
-     "start": 23.854,
-     "end": 24.322
-    },
-    {
-     "word": "désolé.",
-     "start": 24.322,
-     "end": 25.172
-    },
-    {
-     "word": "Et",
-     "start": 25.172,
-     "end": 25.315
-    },
-    {
-     "word": "elle",
-     "start": 25.315,
-     "end": 25.6
+     "word": "Mamie",
+     "start": 26.082,
+     "end": 26.437
     },
     {
      "word": "passe",
-     "start": 25.6,
-     "end": 25.957
+     "start": 26.437,
+     "end": 26.792
     },
     {
      "word": "de",
-     "start": 25.957,
-     "end": 26.089
+     "start": 26.792,
+     "end": 26.934
     },
     {
      "word": "dix-neuf…",
-     "start": 26.089,
-     "end": 26.685
+     "start": 26.934,
+     "end": 27.52
     },
     {
      "word": "à",
-     "start": 26.685,
-     "end": 26.728
+     "start": 27.52,
+     "end": 27.585
     },
     {
      "word": "quatre-vingt-deux.",
-     "start": 26.728,
-     "end": 27.5
+     "start": 27.585,
+     "end": 28.758
     }
    ]
   },
   {
    "who": "mamie",
-   "text": "C'est rien. Tu m'avais promis une danse, c'est tout.",
-   "start": 28.09,
-   "end": 30.98,
+   "text": "Personne n'est venu danser avec moi.",
+   "start": 28.848,
+   "end": 30.966,
    "words": [
     {
-     "word": "C'est",
-     "start": 28.09,
-     "end": 28.615
+     "word": "Personne",
+     "start": 28.848,
+     "end": 29.389
     },
     {
-     "word": "rien.",
-     "start": 28.615,
-     "end": 29.141
+     "word": "n'est",
+     "start": 29.389,
+     "end": 29.727
     },
     {
-     "word": "Tu",
-     "start": 29.141,
-     "end": 29.248
+     "word": "venu",
+     "start": 29.727,
+     "end": 29.998
     },
     {
-     "word": "m'avais",
-     "start": 29.248,
-     "end": 29.625
+     "word": "danser",
+     "start": 29.998,
+     "end": 30.413
     },
     {
-     "word": "promis",
-     "start": 29.625,
-     "end": 29.948
+     "word": "avec",
+     "start": 30.413,
+     "end": 30.689
     },
     {
-     "word": "une",
-     "start": 29.948,
-     "end": 30.113
-    },
-    {
-     "word": "danse,",
-     "start": 30.113,
-     "end": 30.442
-    },
-    {
-     "word": "c'est",
-     "start": 30.442,
-     "end": 30.711
-    },
-    {
-     "word": "tout.",
-     "start": 30.711,
-     "end": 30.98
+     "word": "moi.",
+     "start": 30.689,
+     "end": 30.966
     }
    ]
   },
   {
    "who": "narr",
-   "text": "La dernière danse commence dans dix minutes.",
-   "start": 31.77,
-   "end": 33.72,
+   "text": "A : le ciné avec Léa. B : une danse avec Mamie.",
+   "start": 31.056,
+   "end": 33.82,
    "words": [
     {
-     "word": "La",
-     "start": 31.77,
-     "end": 31.874
-    },
-    {
-     "word": "dernière",
-     "start": 31.874,
-     "end": 32.29
-    },
-    {
-     "word": "danse",
-     "start": 32.29,
-     "end": 32.55
-    },
-    {
-     "word": "commence",
-     "start": 32.55,
-     "end": 32.966
-    },
-    {
-     "word": "dans",
-     "start": 32.966,
-     "end": 33.174
-    },
-    {
-     "word": "dix",
-     "start": 33.174,
-     "end": 33.33
-    },
-    {
-     "word": "minutes.",
-     "start": 33.33,
-     "end": 33.72
-    }
-   ]
-  },
-  {
-   "who": "narr",
-   "text": "A : le ciné avec Léa. B : la danse avec Mamie.",
-   "start": 33.81,
-   "end": 37.0,
-   "words": [
-    {
-     "word": "A :",
-     "start": 33.81,
-     "end": 34.166
+     "word": "A :",
+     "start": 31.056,
+     "end": 31.15
     },
     {
      "word": "le",
-     "start": 34.166,
-     "end": 34.383
+     "start": 31.244,
+     "end": 31.433
     },
     {
      "word": "ciné",
-     "start": 34.383,
-     "end": 34.817
+     "start": 31.433,
+     "end": 31.726
     },
     {
      "word": "avec",
-     "start": 34.817,
-     "end": 35.25
+     "start": 31.726,
+     "end": 32.019
     },
     {
      "word": "Léa.",
-     "start": 35.25,
-     "end": 35.387
+     "start": 32.019,
+     "end": 32.312
     },
     {
-     "word": "B :",
-     "start": 35.387,
-     "end": 35.816
+     "word": "B :",
+     "start": 32.312,
+     "end": 32.4
     },
     {
-     "word": "la",
-     "start": 35.816,
-     "end": 35.959
+     "word": "une",
+     "start": 32.488,
+     "end": 32.752
     },
     {
      "word": "danse",
-     "start": 35.959,
-     "end": 36.318
+     "start": 32.752,
+     "end": 33.108
     },
     {
      "word": "avec",
-     "start": 36.318,
-     "end": 36.605
+     "start": 33.108,
+     "end": 33.393
     },
     {
      "word": "Mamie.",
-     "start": 36.605,
-     "end": 37.0
+     "start": 33.393,
+     "end": 33.82
     }
    ]
   },
   {
    "who": "narr",
-   "text": "Et toi… tu as promis quoi, à ta mamie ?",
-   "start": 37.09,
-   "end": 39.19,
+   "text": "Et toi, ton âge mental… c'est combien ?",
+   "start": 33.91,
+   "end": 36.205,
    "words": [
     {
      "word": "Et",
-     "start": 37.09,
-     "end": 37.344
+     "start": 33.91,
+     "end": 34.062
     },
     {
-     "word": "toi…",
-     "start": 37.344,
-     "end": 37.851
+     "word": "toi,",
+     "start": 34.062,
+     "end": 34.365
     },
     {
-     "word": "tu",
-     "start": 37.851,
-     "end": 37.972
+     "word": "ton",
+     "start": 34.365,
+     "end": 34.592
     },
     {
-     "word": "as",
-     "start": 37.972,
-     "end": 38.092
+     "word": "âge",
+     "start": 34.592,
+     "end": 34.803
     },
     {
-     "word": "promis",
-     "start": 38.092,
-     "end": 38.453
+     "word": "mental…",
+     "start": 34.803,
+     "end": 35.295
     },
     {
-     "word": "quoi,",
-     "start": 38.453,
-     "end": 38.731
+     "word": "c'est",
+     "start": 35.295,
+     "end": 35.647
     },
     {
-     "word": "à",
-     "start": 38.731,
-     "end": 38.777
-    },
-    {
-     "word": "ta",
-     "start": 38.777,
-     "end": 38.869
-    },
-    {
-     "word": "mamie ?",
-     "start": 38.869,
-     "end": 39.19
+     "word": "combien ?",
+     "start": 35.647,
+     "end": 36.135
     }
    ]
   }

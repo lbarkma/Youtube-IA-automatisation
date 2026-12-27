@@ -47,6 +47,8 @@ if s.dec == 'P':
     # la passoire tombe, roule longtemps, et s'arrête aux pieds de Boulon
     pa, t = LR.passoire_3d(), R['n2']; r = .21; x0, x1, y = -.05, 2.85, 1.05; tr = lambda x: (0, (x - x0) / r, 0)
     cles(pa, [(0, (0, 0, -5), None), (t - .05, (0, 0, -5), (0, 0, 0)), (t, (x0, y, 1.55), (0, -.5, 0)), (t + .22, (x0, y, r), (0, 0, 0)), (t + .36, (x0 + .10, y, r + .16), tr(x0 + .10)), (t + .50, (x0 + .22, y, r), tr(x0 + .22)), (R['n3'], (1.55, y, r), tr(1.55)), (FIN['n3'] - .25, (x1, y, r), tr(x1)), (FIN['n3'], (x1 + .02, y, r), tr(x1 + .02))]); k.voir(enfants(pa), (R['n2'], R['o1']))
+    # le réveil saute du cou en même temps : il rebondit de l'autre côté et s'arrête sur le tapis
+    rv, rr = LR.reveil_3d(), .115; cles(rv, [(0, (0, 0, -5), None), (t - .05, (0, 0, -5), (0, 0, 0)), (t, (-0.12, 0.95, 1.02), (0, 0, 0)), (t + 0.2, (-0.3, 0.9, rr + .045), (0, -1.2, 0)), (t + 0.32, (-0.38, 0.88, rr + .045 + 0.2), (0, -2.4, 0)), (t + 0.46, (-0.47, 0.86, rr + .045), (0, -3.7, 0)), (t + 0.56, (-0.53, 0.85, rr + .045 + 0.07), (0, -4.8, 0)), (t + 0.66, (-0.58, 0.84, rr + .045), (0, -5.75, 0)), (t + 0.76, (-0.6, 0.84, rr + .045), (0, -6.45, 0)), (t + 0.86, (-0.595, 0.84, rr + .045), (0, -6.22, 0)), (t + 0.94, (-0.597, 0.84, rr + .045), (0, -6.29, 0))]); k.voir(enfants(rv), (R['n2'], R['o1']))
     # le chapeau, les gants et la tête de robot de l'inspecteur, par terre
     me, g1, g2 = LR.melon_3d(), LR.gant_3d('gant1'), LR.gant_3d('gant2'); X, Y = .25, -.72
     cles(g1, [(0, (X - .2, Y, 1.1), None), (a, (X - .20, Y, 1.05), (.6, .3, .2)), (a + .34, (X - .30, Y, .02), (0, 0, .9))]); k.voir(enfants(g1), (a, R['ww1'])); cles(g2, [(0, (X, Y, 1.1), None), (b, (X + .10, Y, 1.05), (.2, -.6, 0)), (b + .34, (X + .16, Y - .05, .02), (0, 0, 2.3))]); k.voir(enfants(g2), (b, R['ww1']))
@@ -151,7 +153,7 @@ if s.dec == 'P':
 if s.dec == 'B':
     P = LR.boulangerie(s.sc); LR.lumiere(s.sc); px, py, pz = P['poubelle']; BA, BP = (-.62, 3.28, .02), (1.18, 3.22, .02); s.cartes(JS, {'boulon': BA}); s.placer('boulon', [(0, BA), (R['y2'], BP)])
     c, t = k.groupe('chute_cr', 'pp_c'), w(24, 'croissant') + .45; k.bouger(c, [(0, (0, 0, 1.1)), (t - .34, (0, 0, 1.1)), (t, (0, 0, 0)), (t + .10, (0, 0, .07)), (t + .20, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_c')], (t - .34, D))
-    q, t = k.groupe('chute_se', 'pp_s'), R['y3'] + .55; k.bouger(q, [(0, (0, 0, .9)), (R['y3'], (0, 0, .9)), (t - .2, (.08, 0, .35)), (t, (0, 0, 0))]); k.voir([o for o in bpy.data.objects if o.name.startswith('pp_s')], (R['y3'], D))
+    LR.serviette_poubelle(k, P['poubelle'], R['y3'] - .15, R['y3'] + .70, (R['y3'], D))
     pres('y1', BA, d=1.65, dx=.35, vise=1.38, z=1.50, av=.16, lens=31, focus=co('boulon')); fixe('y2', (2.75, .85, 1.62), (1.38, 2.75, 1.26), lens=27, fstop=5.6); S('y3', (1.35, 1.32, 1.60), (1.45, 1.42, 1.52), (px, py, .88), lens=33, fstop=5.6)
     s.C.installer(); VISE = {'boulon': [[0, (0, 1.5, 1.4)], [R['y2'], (2.6, 1.2, 1.4)]]}
 

@@ -93,7 +93,7 @@ class Scene:
                 sc.frame_set(F(t0 + k * (t.FIN[n] - t0))); bpy.context.view_layer.update()
                 for ob in self.C.cartes:
                     if ob.hide_render: continue
-                    b = ecran([ob.matrix_world @ Vector((x * px, 0, (975 - y) * px)) for x in (-140, 140) for y in ob.get('tete', (95, 345))])   # tete : haut et bas du visage dans le dessin (un chien : (500, 725))
+                    b = ecran([ob.matrix_world @ Vector((x * px, 0, (975 - y) * px)) for x in (-140, 140) for y in (95, 345)])
                     if b and b[2] - b[0] > 90: tetes.append(b)
                 for c in (chiffres.liste if chiffres else []):
                     for o in c['obs'].values():
@@ -106,7 +106,6 @@ class Scene:
 
     def rendre(self, vise, chiffres=None, profil=.55, bounces=4):
         sc, r, N = self.sc, self.sc.render, self.t.N; seul = sorted(self.fr)
-        if self.C.tourner not in bpy.app.handlers.frame_change_post: self.C.installer()   # 27/12 oublié dans un exemple : les cartes restaient tournées comme au dernier plan (persos en lame de couteau)
         if chiffres: chiffres.installer()
         if os.environ.get('HAUT'): return self.hauteurs(chiffres, os.environ['HAUT'])
         with sans_decor(sc, vise):
