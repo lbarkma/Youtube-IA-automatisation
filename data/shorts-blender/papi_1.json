@@ -1,46 +1,140 @@
 {
-  "format": "short",
-  "short": true,
-  "title": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ? 📷",
-  "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md) : un proche que presque tout le monde a, un chiffre qui bouge à cause de toi, un choix difficile entre deux personnes. Texte original.",
-  "rendu": "blender_main",
-  "realisateur": false,
-  "coherence": false,
-  "sortie_conseillee": "début janvier 2027, à 12h",
-  "vote": "Tu fais quoi ? A : tu restes avec Papi 📷 / B : tu pars au concert avec Léa 🎤",
-  "spec": {
-    "real": true,
-    "roles": {
-      "hero": {"top": "hoodie", "color": "#2f9e4a", "pants": "#3a5088", "hair": "short", "hairColor": "#3a2416"},
-      "papi": {"top": "cardigan", "color": "#8a5a3a", "pants": "#4a4468", "hair": "short", "hairColor": "#e8e8ee", "glasses": true},
-      "lea": {"top": "jacket", "color": "#ff5a9a", "pants": "#3a5088", "hair": "long", "hairColor": "#c8702a", "girl": true}
-    }
-  },
-  "voices": {"lea": "F"},
-  "scenes": [
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ? 📷",
+ "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md) : un proche que presque tout le monde a, un chiffre qui bouge à cause de toi, un choix difficile entre deux personnes. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "début janvier 2027, à 12h",
+ "vote": "Tu fais quoi ? A : tu restes avec Papi 📷 / B : tu pars au concert avec Léa 🎤",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "papi": {
+    "top": "cardigan",
+    "color": "#8a5a3a",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "glasses": true
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "papi": "GFj5Qf6cNQ3Lgp8VKBwc"
+ },
+ "scenes": [
+  {
+   "set": "living_real",
+   "decor": "le salon de Papi (fauteuil, mur de photos, poêle, horloge), l'étang du souvenir (été, vélo rouge), le pas de la porte le soir ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "sofa",
+    "papi": "armchair",
+    "lea": "door"
+   },
+   "note": "les photos du mur s'effacent quand le chiffre baisse et reviennent quand il remonte ; ne jamais dire qu'une maladie se soigne : il lui reste des souvenirs, il attendait quelqu'un pour les raconter",
+   "lines": [
     {
-      "set": "living_real",
-      "decor": "le salon de Papi (fauteuil, mur de photos, poêle, horloge), l'étang du souvenir (été, vélo rouge), le pas de la porte le soir ; mise en scène à la main dans Blender",
-      "cast": {"hero": "sofa", "papi": "armchair", "lea": "door"},
-      "note": "les photos du mur s'effacent quand le chiffre baisse et reviennent quand il remonte ; ne jamais dire qu'une maladie se soigne : il lui reste des souvenirs, il attendait quelqu'un pour les raconter",
-      "lines": [
-        {"who": "narr", "text": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ?", "show": "0 s : Papi dans son fauteuil, « 3 souvenirs » en rouge au-dessus de lui, le mur de cadres presque tous vides"},
-        {"who": "narr", "text": "L'an dernier : mille.", "show": "le même mur, plein de photos"},
-        {"who": "papi", "text": "[warmly] Viens ! J'ai ressorti nos photos !"},
-        {"who": "hero", "text": "[distracted] Pas le temps, Papi !", "show": "il passe la porte, le téléphone à la main"},
-        {"who": "narr", "text": "Aujourd'hui, il en reste trois.", "show": "le chiffre dégringole, les cadres se vident"},
-        {"who": "papi", "text": "[confused] Bonjour, jeune homme. C'est pour le pain ?"},
-        {"who": "narr", "text": "Deux."},
-        {"who": "hero", "text": "[sad] Papi… c'est moi."},
-        {"who": "narr", "text": "Alors tu ouvres l'album. Le vélo rouge. L'étang. Le grand plouf.", "show": "les images prennent vie une par une"},
-        {"who": "papi", "text": "[laughs] T'avais perdu ton short !"},
-        {"who": "narr", "text": "[excited] Dix ! Cinquante ! Cent !", "show": "les photos reviennent dans les cadres"},
-        {"who": "narr", "text": "[whispers] Et là, tu comprends. Il ne les avait pas tous perdus. Il attendait quelqu'un pour les raconter."},
-        {"who": "lea", "text": "[excited] Le concert commence ! J'ai ta place !", "show": "Léa à la porte, deux billets"},
-        {"who": "papi", "text": "[softly] Vas-y, mon petit. Demain, je m'en souviendrai… je crois.", "show": "le chiffre tremble : 100, 99"},
-        {"who": "narr", "text": "[softly] Et toi… c'est quoi, ton plus beau souvenir avec ton papi ?"},
-        {"who": "narr", "text": "A : tu restes avec Papi. B : tu pars avec Léa."}
-      ]
+     "who": "narr",
+     "text": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ?",
+     "show": "0 s : Papi dans son fauteuil, « 3 souvenirs » en rouge au-dessus de lui, le mur de cadres presque tous vides"
+    },
+    {
+     "who": "narr",
+     "text": "L'an dernier : mille.",
+     "show": "le même mur, plein de photos"
+    },
+    {
+     "who": "papi",
+     "text": "[warmly] Viens ! J'ai ressorti nos photos !"
+    },
+    {
+     "who": "hero",
+     "text": "[distracted] Pas le temps, Papi !",
+     "show": "il passe la porte, le téléphone à la main"
+    },
+    {
+     "who": "narr",
+     "text": "Aujourd'hui, il en reste trois.",
+     "show": "le chiffre dégringole, les cadres se vident"
+    },
+    {
+     "who": "papi",
+     "text": "[confused] Bonjour, jeune homme. C'est pour le pain ?"
+    },
+    {
+     "who": "narr",
+     "text": "Deux."
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Papi… c'est moi."
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu ouvres l'album. Le vélo rouge. L'étang. Le grand plouf.",
+     "show": "les images prennent vie une par une"
+    },
+    {
+     "who": "papi",
+     "text": "[laughs] T'avais une grenouille sur la tête !",
+     "show": "le petit ressort la tête de l'eau, une grenouille posée dessus ; Papi éclate de rire"
+    },
+    {
+     "who": "narr",
+     "text": "[excited] Dix ! Cinquante ! Cent !",
+     "show": "les photos reviennent dans les cadres"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, tu comprends. Il ne les avait pas tous perdus. Il attendait quelqu'un pour les raconter."
+    },
+    {
+     "who": "papi",
+     "text": "[warmly] Reste encore un peu… On n'a pas fait la page des vacances.",
+     "show": "il tourne la page, l'album sur les genoux"
+    },
+    {
+     "who": "lea",
+     "text": "[excited] Le concert commence ! J'ai ta place !",
+     "show": "Léa à la porte, deux billets"
+    },
+    {
+     "who": "narr",
+     "text": "Tu regardes l'heure… et son chiffre redescend. Cinquante. Vingt.",
+     "show": "l'horloge du salon, puis les photos pâlissent une à une"
+    },
+    {
+     "who": "papi",
+     "text": "[softly] Vas-y, mon petit. Demain, je m'en souviendrai… je crois.",
+     "show": "le chiffre tremble : 100, 99"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… c'est quoi, ton plus beau souvenir avec ton papi ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu restes avec Papi. B : tu pars avec Léa."
     }
-  ]
+   ]
+  }
+ ]
 }

@@ -207,6 +207,12 @@ function _hairFront(g, H, hc, col, style, x, seed, facing) {
     ell(g, cx + (facing || 0.35) * rx * 0.55, hc - ry * 0.22, rx * 0.72, 17, mul(x.cap || '#c83a3a', 0.8));   // visière
     return;
   }
+  if (style === 'papi') {   // 27/12 grand-père : crâne dégarni, touffes blanches sur les côtés, trois mèches sur le dessus (pas de frange en V, qui donnait l'air fâché)
+    for (const sd of [-1, 1]) { const q = sd === Math.sign(facing || 0) ? 0.8 : 1; shape(g, c => { c.moveTo(cx + sd * rx * 0.74, hc - ry * 0.74); c.bezierCurveTo(cx + sd * rx * (0.9 + 0.32 * q), hc - ry * 0.86, cx + sd * rx * (0.95 + 0.4 * q), hc - ry * 0.42, cx + sd * rx * (0.98 + 0.24 * q), hc - ry * 0.2);
+      c.quadraticCurveTo(cx + sd * rx * (1 + 0.32 * q), hc + ry * 0.04, cx + sd * rx * (0.98 + 0.12 * q), hc + ry * 0.24); c.quadraticCurveTo(cx + sd * rx * 0.96, hc + ry * 0.3, cx + sd * rx * 0.9, hc + ry * 0.16); c.quadraticCurveTo(cx + sd * rx * 0.86, hc - ry * 0.3, cx + sd * rx * 0.74, hc - ry * 0.74); c.closePath(); }, col); }
+    for (const [d, h] of [[-26, 20], [2, 30], [28, 18]]) quadStroke(g, [cx + d * 0.5, top + 5], [cx + d * 0.9 - 6, top - h * 0.8], [cx + d * 1.5 + 6, top - h], 7);
+    return;
+  }
   if (style === 'curly') {
     for (let i = 0; i < 11; i++) { const a = Math.PI * (1.02 + 0.96 * i / 10); ell(g, cx + Math.cos(a) * rx * 0.98, hc + Math.sin(a) * ry * 0.98 - 4, 34, 30, col, LW); }
     ell(g, cx, top + 18, rx * 0.8, 34, col, 0);

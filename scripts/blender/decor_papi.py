@@ -25,13 +25,20 @@ TMP = '/tmp/decor_papi'; ENCRE = '#2b2470'; R90 = math.pi / 2
 PW, PH = 560, 460
 
 
+def _garde(im, p):
+    """Écrit l'image d'un coup : deux rendus lancés ensemble ne lisent jamais un fichier à moitié écrit."""
+    q = f'{p}.{os.getpid()}.png'; im.save(q); os.replace(q, p); return p
+
+
 def _bonhomme(d, x, y, k, coul, papi=False, bras=((-1, .35), (1, .35)), rire=True):
     """Petit perso de photo : pieds en (x, y), taille k (1 = 300 px)."""
     e = dict(fill=ENCRE, width=max(5, int(9 * k))); b = y - 78 * k; h = b - 112 * k
     for s in (-1, 1): d.line([x + s * 18 * k, b, x + s * 24 * k, y], fill='#3a5088' if not papi else '#6a5a4a', width=int(26 * k))
     for s, m in bras: d.line([x + s * 34 * k, h + 26 * k, x + s * 86 * k, h + (26 + 150 * (m - .35)) * k], fill=ENCRE, width=int(26 * k)); d.line([x + s * 34 * k, h + 26 * k, x + s * 84 * k, h + (26 + 148 * (m - .35)) * k], fill=coul, width=int(15 * k))
     d.rounded_rectangle([x - 40 * k, h, x + 40 * k, b + 8 * k], 18 * k, fill=coul, outline=ENCRE, width=int(8 * k)); r = 66 * k; cy = h - 48 * k
-    d.ellipse([x - r, cy - r, x + r, cy + r], fill='#ffffff', outline=ENCRE, width=int(8 * k)); d.chord([x - r - 3 * k, cy - r - 6 * k, x + r + 3 * k, cy + r * .7], 184, 356, fill='#e2e2ea' if papi else '#3a2416', outline=ENCRE, width=int(7 * k))
+    d.ellipse([x - r, cy - r, x + r, cy + r], fill='#ffffff', outline=ENCRE, width=int(8 * k))
+    if papi: [d.ellipse([x + s * r - 20 * k, cy - 46 * k, x + s * r + 20 * k, cy + 22 * k], fill='#e2e2ea', outline=ENCRE, width=int(7 * k)) for s in (-1, 1)]; [d.line([x + q * k, cy - r, x + 1.8 * q * k, cy - r - 20 * k], fill=ENCRE, width=max(3, int(6 * k))) for q in (-12, 2, 14)]
+    else: d.chord([x - r - 3 * k, cy - r - 6 * k, x + r + 3 * k, cy + r * .7], 184, 356, fill='#3a2416', outline=ENCRE, width=int(7 * k))
     for s in (-1, 1): d.ellipse([x + s * 24 * k - 7 * k, cy + 2 * k, x + s * 24 * k + 7 * k, cy + 18 * k], fill=ENCRE)
     if papi:
         [d.ellipse([x + s * 24 * k - 19 * k, cy - 8 * k, x + s * 24 * k + 19 * k, cy + 28 * k], outline=ENCRE, width=int(5 * k)) for s in (-1, 1)]; d.ellipse([x - 30 * k, cy + 26 * k, x + 30 * k, cy + 44 * k], fill='#e2e2ea', outline=ENCRE, width=int(4 * k))
@@ -51,19 +58,20 @@ def photo(k):
     if k == 0: sol('#7fce6a'); _velo(d, 380, 425, 1.0); toi(255, 430, bras=((-1, .1), (1, .1))); pa(110, 440)
     if k == 1: sol('#7fce6a', .55); d.ellipse([230, 300, 700, 480], fill='#4fb4e8', outline='#ffffff', width=8); pa(110, 410); toi(225, 400); d.line([285, 280, 430, 170], fill='#8a5230', width=9); d.line([430, 170, 430, 370], fill='#ffffff', width=4); d.ellipse([420, 366, 440, 386], fill='#e8203a')
     if k == 2: sol('#7fce6a', .5); d.ellipse([60, 290, 520, 500], fill='#4fb4e8', outline='#ffffff', width=8); [d.ellipse([290 + 150 * math.cos(a) - 18, 330 - 150 * abs(math.sin(a)) - 24, 290 + 150 * math.cos(a) + 18, 330 - 150 * abs(math.sin(a)) + 18], fill='#ffffff', outline='#3f8cff', width=5) for a in np.linspace(.2, 2.94, 8)]; toi(290, 470, 1.1, bras=((-1, -.4), (1, -.4))); d.chord([170, 350, 410, 520], 0, 360, fill='#4fb4e8')
+    if k == 2: [d.ellipse(b, fill=c, outline=ENCRE, width=6) for b, c in (((240, 92, 340, 150), '#5ccc3a'), ((250, 66, 286, 104), '#5ccc3a'), ((294, 66, 330, 104), '#5ccc3a'))]; [d.ellipse([x, 78, x + 12, 92], fill=ENCRE) for x in (262, 306)]   # la grenouille sur la tête
     if k == 3: d.rectangle([0, 0, W, H], fill='#ffd0dc'); pa(150, 440); toi(420, 450, 1.0); d.rectangle([215, 330, 355, 460], fill='#fff6e4', outline=ENCRE, width=8); d.rectangle([215, 330, 355, 366], fill='#ff5a8a', outline=ENCRE, width=8); [(d.line([x, 330, x, 290], fill='#3f8cff', width=9), d.ellipse([x - 9, 266, x + 9, 294], fill='#ffb02e')) for x in (245, 285, 325)]
     if k == 4: d.rectangle([0, 0, W, H], fill='#8f9ae8'); sol('#ffffff', .68); [d.ellipse([x, y, x + 12, y + 12], fill='#ffffff') for x, y in ((40, 60), (150, 30), (300, 70), (430, 40), (520, 120), (90, 160))]; d.ellipse([290, 280, 430, 420], fill='#ffffff', outline=ENCRE, width=8); d.ellipse([312, 180, 408, 284], fill='#ffffff', outline=ENCRE, width=8); d.polygon([(360, 230), (420, 244), (360, 252)], fill='#ff8a1e'); pa(130, 440); toi(490, 445, .85)
     if k == 5: sol('#5cae2e', .62); pa(120, 440); toi(420, 440, 1.0, bras=((-1, -.3), (1, -.3))); d.ellipse([240, 372, 306, 438], fill='#ffffff', outline=ENCRE, width=8); d.ellipse([262, 394, 284, 416], fill=ENCRE)
     if k == 6: sol('#7fce6a', .8); d.rectangle([240, 200, 310, 400], fill='#8a5230', outline=ENCRE, width=8); d.ellipse([90, -60, 470, 250], fill='#4fae52', outline=ENCRE, width=8); d.rectangle([180, 110, 370, 240], fill='#d89a5a', outline=ENCRE, width=8); toi(275, 236, .62); pa(110, 445, 1.1)
-    if k == 7: d.rectangle([0, 0, W, H], fill='#ffe08a'); pa(180, 445, 1.3, bras=((-1, .35), (1, -.1))); toi(420, 450, 1.0); d.line([292, 250, 340, 236], fill=ENCRE, width=14); d.ellipse([318, 216, 420, 246], fill='#4a4468'); d.ellipse([320, 90, 420, 126], fill='#ffc86a', outline=ENCRE, width=7)
+    if k == 7: d.rectangle([0, 0, W, H], fill='#ffe08a'); pa(180, 445, 1.3, bras=((-1, .35), (1, -.1))); toi(488, 450, .95); d.line([292, 250, 340, 236], fill=ENCRE, width=14); d.ellipse([318, 216, 420, 246], fill='#4a4468'); d.ellipse([320, 90, 420, 126], fill='#ffc86a', outline=ENCRE, width=7)
     if k == 8: sol('#ffe0a0', .62); d.rectangle([0, H * .45, W, H * .62], fill='#3f9ae8'); d.ellipse([430, 30, 510, 110], fill='#ffd23a'); pa(130, 440); toi(420, 445, 1.0); d.polygon([(220, 430), (240, 350), (320, 350), (340, 430)], fill='#ffb85a', outline=ENCRE); d.line([280, 350, 280, 300], fill=ENCRE, width=7); d.polygon([(280, 300), (320, 314), (280, 328)], fill='#e8203a')
     if k == 9: d.rectangle([0, 0, W, H], fill='#d8c8ff'); d.rounded_rectangle([110, 140, 450, 470], 60, fill='#b8404a', outline=ENCRE, width=9); pa(280, 480, 1.35); toi(350, 440, .62)
-    im.save(p); return p
+    return _garde(im, p)
 
 
 def _fantome(p):
     """La photo effacée : papier pâle, à peine une trace."""
-    q = p.replace('.png', '_f.png'); im = Image.open(p).convert('L').filter(ImageFilter.GaussianBlur(9)); a = np.asarray(im, float); a = 226 + (a - a.mean()) * .07; Image.fromarray(np.stack([a, a * .985, a * .95], -1).clip(0, 255).astype(np.uint8)).save(q); return q
+    q = p.replace('.png', '_f.png'); im = Image.open(p).convert('L').filter(ImageFilter.GaussianBlur(9)); a = np.asarray(im, float); a = 226 + (a - a.mean()) * .07; return _garde(Image.fromarray(np.stack([a, a * .985, a * .95], -1).clip(0, 255).astype(np.uint8)), q)
 
 
 def _cadre(i, k, x, z, w, y, inc):
@@ -105,6 +113,7 @@ def salon(sc, ouverte=False, heure=(19, 50)):
     boite('radio', (-2.12, 2.36, .80), (-1.62, 2.58, 1.10), uni('#d8803a', .5), .05, seg=4); boite('radio_g', (-2.06, 2.345, .86), (-1.84, 2.362, 1.04), uni('#fff0c8', .7), .01); [boite('radio_l', (-2.05, 2.338, .875 + .03 * i), (-1.85, 2.348, .885 + .03 * i), uni('#8a4e28'), .002) for i in range(6)]; [cylindre('radio_b', (x, 2.36, .93), .03, .03, .025, or_, 20, .004, (0, -1, 0)) for x in (-1.76, -1.68)]
     # horloge
     hx, hz = 1.42, 2.44; cylindre('horl_b', (hx - .02, Y - .03, hz), .16, .16, .025, bo, 40, .006, (0, -1, 0)); cylindre('horl', (hx - .02, Y - .05, hz), .13, .13, .015, uni('#fff8ea', .5), 40, .003, (0, -1, 0)); h, mi = heure
+    [tuyau('horl_m', [(hx - .02 + q * math.sin(j * math.pi / 6), Y - .064, hz + q * math.cos(j * math.pi / 6)) for q in ((.100 if j % 3 else .088), .118)], .005 if j % 3 else .008, uni(ENCRE), 6) for j in range(12)]
     [tuyau('aig', [(hx - .02, Y - .072, hz), (hx - .02 + l * math.sin(math.radians(g)), Y - .072, hz + l * math.cos(math.radians(g)))], .008, uni(ENCRE), 8) for l, g in ((.065, (h % 12 + mi / 60) * 30), (.10, mi * 6))]
     # porte d'entrée à droite
     a, b = 1.42, 2.22; [boite('porte_c', p, q, cr, .015) for p, q in (((a - .10, Y - .10, 0), (a, Y, 2.18)), ((b, Y - .10, 0), (b + .10, Y, 2.18)), ((a - .10, Y - .10, 2.08), (b + .10, Y, 2.20)))]
@@ -126,6 +135,22 @@ def velo(pos, rot=0.0, k=1.0, coul='#e8203a'):
     L += [tuyau('guidon', P((.16, -.20, .74), (.22, -.10, .72), (.22, .10, .72), (.16, .20, .74)), .014, g, 10), boite('selle', (-.26, -.06, .62), (-.06, .06, .67), n, .025), cylindre('pedal', (-.04, -.05, .22), .06, .06, .02, g, 20, .003, (0, -1, 0))]; [L.append(boule('poignee_v', (.15, s * .22, .74), .028, uni('#ffd23a', .6), (.8, 1.6, .8))) for s in (-1, 1)]
     for o in L: o.parent = r
     r.location = pos; r.rotation_euler.z = rot; r.scale = (k, k, k); return r
+
+
+def pouf(pos, coul='#2f8a7a'):
+    """Pouf rond pour s'asseoir à côté de Papi (perso en mode 'sit' : ses pieds devant, le pouf juste derrière lui)."""
+    x, y, z = pos; o = [cylindre('pouf', (x, y, z + .02), .27, .27, .36, uni(coul, .9), 48, .07), cylindre('pouf_j', (x, y, z + .18), .276, .276, .025, uni('#f6da98', .9), 48, .008)]
+    return o + [boule('pouf_b', (x, y, z + .385), .022, uni('#f6da98', .6), seg=12)]
+
+
+def grenouille(pos, k=1.0):
+    """Petite grenouille posée (pattes en `pos`), qui nous regarde. Renvoie sa racine."""
+    r = NT.lier(bpy.data.objects.new('grenouille', None)); v, c, n, w = uni('#5ccc3a', .35), uni('#d8f4a0', .5), uni(ENCRE, .3), uni('#ffffff', .3)
+    L = [boule('gr_c', (0, 0, .075), .10, v, (1.15, .95, .75)), boule('gr_v', (0, -.045, .062), .07, c, (1.1, .75, .75)), boule('gr_t', (0, -.03, .145), .075, v, (1.2, 1, .72))]
+    for s in (-1, 1): L += [boule('gr_o', (s * .050, -.045, .200), .034, v), boule('gr_b', (s * .050, -.066, .203), .025, w), boule('gr_p', (s * .048, -.087, .203), .013, n), boule('gr_j', (s * .105, .0, .045), .055, v, (.8, 1.2, .8)), boule('gr_m', (s * .075, -.09, .012), .030, v, (1.3, 1.2, .45))]
+    L.append(tuyau('gr_s', [(-.045, -.098, .142), (0, -.108, .126), (.045, -.098, .142)], .006, n, 8))
+    for o in L: o.parent = r
+    r.location = pos; r.scale = (k, k, k); return r
 
 
 def etang(sc):
