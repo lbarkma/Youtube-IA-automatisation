@@ -1,0 +1,137 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de MERCIS ton PROF a reçus dans sa vie ? 🍎",
+ "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md) : quelqu'un que tout le monde a, un petit chiffre qui fait mal et qui bouge à cause de toi, un choix entre deux promesses. Sujet « le prof et son secret » repéré avec vidIQ le 27/12 (youtube.com/shorts/Ds4opef9rp4, NEkza7Vqdpc) : concept seulement. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "6/01/2027 à 12h (semaine de la rentrée)",
+ "vote": "Tu fais quoi ? A : tu restes au pot de départ de ton prof 🍎 / B : tu aides Léa pour son oral 📚",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#8a5a34",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#c9c9cf"
+   }
+  }
+ },
+ "voices": {
+  "prof": "H",
+  "lea": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la salle de classe, de jour avec les élèves puis le soir vide (table du pot de départ, trente gobelets, banderole), la chambre de Léa ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "prof": "door_k",
+    "lea": "chair"
+   },
+   "note": "3 personnes ; le prof a l'air sévère mais jamais méchant ; les gobelets et la banderole se voient avant qu'on parle de dernier soir ; le chiffre reste petit, c'est lui qui fait mal",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de MERCIS ton PROF a reçus dans sa vie ?",
+     "show": "0 s : le vieux prof seul à son bureau, salle vide, « 1 merci » en rouge au-dessus de lui"
+    },
+    {
+     "who": "narr",
+     "text": "Trente ans de classe. Trois mille élèves. Un seul merci.",
+     "show": "les photos de classe défilent au mur, le chiffre ne bouge pas"
+    },
+    {
+     "who": "prof",
+     "text": "[angry] Toi, au fond ! Retenue ! Ce soir, dix-huit heures !",
+     "show": "il te montre du doigt avec sa craie"
+    },
+    {
+     "who": "hero",
+     "text": "[playfully] Oh, merci, monsieur !",
+     "show": "la petite faute ordinaire : toute la classe rit"
+    },
+    {
+     "who": "narr",
+     "text": "Toujours un. Celui-là ne compte pas.",
+     "show": "le chiffre tremble, puis reste à 1"
+    },
+    {
+     "who": "narr",
+     "text": "Le soir, tu pousses la porte. Trente gobelets. Zéro invité.",
+     "show": "une table avec trente gobelets, une banderole « BONNE RETRAITE » accrochée de travers"
+    },
+    {
+     "who": "prof",
+     "text": "[nervous] Ah… Assieds-toi. On a un dossier à finir."
+    },
+    {
+     "who": "narr",
+     "text": "Ta bourse. Date limite : ce soir. Tu l'avais oubliée.",
+     "show": "le dossier, ton nom, la date entourée en rouge"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, tu comprends. La retenue, c'était pour t'aider.",
+     "show": "les autres copies de retenue sur le bureau : à chaque fois, un dossier agrafé derrière"
+    },
+    {
+     "who": "hero",
+     "text": "[shocked] Mais pourquoi vous l'avez pas dit ?!"
+    },
+    {
+     "who": "prof",
+     "text": "[laughs] Tu serais pas venu !"
+    },
+    {
+     "who": "hero",
+     "text": "[softly] Merci, monsieur. Pour de vrai."
+    },
+    {
+     "who": "narr",
+     "text": "Deux.",
+     "show": "il enlève ses lunettes et se tourne vers le tableau"
+    },
+    {
+     "who": "prof",
+     "text": "[warmly] C'est mon dernier soir. Tu prends un verre ? J'en ai trente.",
+     "show": "il tend un gobelet"
+    },
+    {
+     "who": "lea",
+     "text": "[worried] T'es où ?! Mon oral, c'est demain ! T'as promis de m'aider !",
+     "show": "Léa au téléphone, fiches partout"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… quel prof tu aimerais remercier ?",
+     "show": "le prof seul devant ses trente gobelets, « 2 mercis »"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu restes avec ton prof. B : tu cours aider Léa.",
+     "show": "vote, deux boutons"
+    }
+   ]
+  }
+ ]
+}
