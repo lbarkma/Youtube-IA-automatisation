@@ -1,0 +1,124 @@
+{
+ "format": "short",
+ "title": "Et si tu voyais la NOTE que chacun te donne ? 😳",
+ "concept_source": "famille « ce que les autres pensent de toi » (prof/parents/crush > 20 k) ; nouveau pouvoir : la note au-dessus des têtes",
+ "rendu": "blender_main",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "theo": "G",
+  "prof": "H"
+ },
+ "scenes": [
+  {
+   "set": "hallway_real",
+   "cast": {
+    "hero": "hall_a",
+    "lea": "hall_b",
+    "theo": "locker",
+    "prof": "door"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais la NOTE que chaque personne te donne… juste au-dessus de sa tête ?",
+     "on": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "Léa, ta crush : deux sur dix.",
+     "on": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "[laughs] Ton meilleur pote, Théo : dix sur dix. Évidemment. Même s'il est fou de Léa depuis la sixième.",
+     "on": "theo"
+    },
+    {
+     "who": "narr",
+     "text": "Le prof de maths… moins trois.",
+     "on": "prof"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu tentes un truc. Léa fait tomber ses cahiers… tu l'aides à les ramasser.",
+     "on": "lea"
+    },
+    {
+     "who": "narr",
+     "text": "[excited] Quatre ! Cinq ! SIX sur dix !",
+     "on": "lea"
+    },
+    {
+     "who": "lea",
+     "text": "[shy] Merci… t'es gentil, en fait.",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Tu lui proposes un café après les cours. Sept !",
+     "on": "lea"
+    },
+    {
+     "who": "lea",
+     "text": "[shy] D'accord… à seize heures ?",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Mais derrière toi… Théo a tout vu. Sa note s'effondre. Dix… cinq… deux.",
+     "on": "theo"
+    },
+    {
+     "who": "theo",
+     "text": "[sad] Tu savais que je l'aimais. Et tu le fais devant moi ?",
+     "to": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Il tourne les talons… et s'en va. Sa note tombe à zéro.",
+     "on": "theo"
+    },
+    {
+     "who": "narr",
+     "text": "Tu choisis quoi ? A : tu vas au café avec Léa. B : tu rattrapes Théo. Dis-le en commentaire !",
+     "on": "hero"
+    }
+   ]
+  }
+ ]
+}

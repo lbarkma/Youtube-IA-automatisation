@@ -1,0 +1,1 @@
+{"name": "short_maman", "dossier": "scripts/blender/exemples/maman_1", "prep": ["python 2_persos.py"], "rendus": {"C": [[1070, 1112]], "D": [[349, 392], [885, 920], [1113, 1154]], "J": [[74, 205]], "K": [[1, 73], [206, 348], [393, 884], [921, 1069], [1155, 1169]]}, "chunks": 10, "machines": 10, "ech": 5, "debruit": "FAST", "montage": "montage.json"}

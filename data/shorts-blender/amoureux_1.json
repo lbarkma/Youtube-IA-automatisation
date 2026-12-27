@@ -1,0 +1,158 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais de QUI chacun est AMOUREUX ? 💘",
+ "concept_source": "concept « voir qui est amoureux de qui » (idée seulement, texte original) + formule NOTE : un prénom au-dessus de chaque tête",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#2a2f45",
+    "hair": "bald"
+   },
+   "prof": {
+    "top": "shirt",
+    "color": "#f4f4f4",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#1a1410",
+    "tall": 1.28,
+    "mustache": "#1a1410"
+   },
+   "soeur": {
+    "top": "cardigan",
+    "color": "#ffc21e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2f5fe0",
+    "pants": "#2a2f45",
+    "hair": "spiky",
+    "hairColor": "#f0782a"
+   },
+   "sofia": {
+    "top": "hoodie",
+    "color": "#e23a4e",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#241a3a",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "soeur": "F",
+  "sofia": "F",
+  "lea": "F",
+  "prof": "H",
+  "theo": "G"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "prof": "stove",
+    "soeur": "chair",
+    "theo": "door_k",
+    "sofia": "table",
+    "lea": "stove"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais de QUI chacun est AMOUREUX ?",
+     "show": "1re image : le prof frotte au-dessus de sa tête avec l'effaceur du tableau, ♥ LA CANTINIÈRE reste ; puis un prénom au-dessus de chaque tête de l'amphi"
+    },
+    {
+     "who": "narr",
+     "text": "Ton prof : la dame de la cantine.",
+     "show": "♥ LA CANTINIÈRE, tout l'amphi le voit"
+    },
+    {
+     "who": "prof",
+     "text": "[panicked] Effacez ça ! [embarrassed] Ses frites sont exceptionnelles, c'est tout.",
+     "show": "il cache une barquette de frites dans son dos"
+    },
+    {
+     "who": "narr",
+     "text": "Ta petite sœur : Kevin.",
+     "show": "♥ KEVIN"
+    },
+    {
+     "who": "soeur",
+     "text": "[proudly] C'est un dinosaure.",
+     "show": "elle montre le dinosaure en peluche"
+    },
+    {
+     "who": "narr",
+     "text": "Théo, ton meilleur ami : Théo.",
+     "show": "♥ THÉO au-dessus de Théo"
+    },
+    {
+     "who": "theo",
+     "text": "[playfully] Quelqu'un doit bien s'en occuper.",
+     "show": "il se regarde dans son téléphone"
+    },
+    {
+     "who": "narr",
+     "text": "Une seule personne cache le sien.",
+     "show": "au fond de l'amphi, une silhouette floue, deux mains au-dessus de la tête (relance du milieu)"
+    },
+    {
+     "who": "narr",
+     "text": "Et Léa, ta crush…",
+     "show": "♥ … les lettres défilent en direct"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] C'est mon prénom !",
+     "show": "♥ TOI"
+    },
+    {
+     "who": "narr",
+     "text": "Mais derrière toi, Sofia, ta meilleure amie, cache sa tête.",
+     "show": "Sofia, les deux mains au-dessus des cheveux"
+    },
+    {
+     "who": "sofia",
+     "text": "[sad] Ne regarde pas. S'il te plaît.",
+     "show": "entre ses doigts : ♥ TOI, puis DEPUIS 10 ANS"
+    },
+    {
+     "who": "lea",
+     "text": "[playfully] Tu danses avec moi, ce soir ?",
+     "show": "Léa tend la main ; derrière, le cœur de Sofia se fend en direct"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu danses avec Léa. B : tu rattrapes Sofia.",
+     "show": "Sofia s'en va sous la neige"
+    },
+    {
+     "who": "narr",
+     "text": "Et au-dessus de ta tête… il y a quel prénom ?",
+     "show": "♥ ? au-dessus du héros, qui frotte avec l'effaceur : même geste que la 1re image, la vidéo reboucle"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}

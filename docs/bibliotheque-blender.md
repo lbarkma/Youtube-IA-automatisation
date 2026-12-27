@@ -26,6 +26,7 @@ Tout ce qui est réutilisable d'une vidéo à l'autre, dans `scripts/blender/`. 
 | Appartement de la famille robot (celui de `decor_appart`, vue sur la ville, liste « Avant de sortir ») | `decor_ville_robots.appart_robots(sc, vue=image, heure='7:00')` | même exemple, décor B |
 | Appartement le soir (ville allumée par la fenêtre), chambre d'enfant, garage, gare de jour ou de nuit avec consignes numérotées, boulangerie, cantine, amphi | `decor_lieux_robots.py` : `appart_soir(sc, heure)`, `chambre(sc)`, `garage(sc, fps, duree)`, `gare(sc, fps, duree, heures=, arrive=, part=, nuit=, ouvertes=)`, `boulangerie(sc)`, `cantine(sc)`, `amphi(sc)` ; chacun rend les positions utiles (`P['poubelle']`…). Puis `lumiere(sc, 'interieur' / 'jour' / 'nuit')` | `exemples/dernier_humain/ch2` à `ch5` |
 | Fête à l'appartement (« BIENVENUE », fanions, ballons, porte ouverte sur le palier) | `appart_soir` + `decor_appart._decorer('BIENVENUE')` + `decor_lieux_robots.porte_ouverte()` (rend la place de celui qui entre) | `ch5`, décor F |
+| Cuisine de Maman et sa vitrine à rêves (sept niches : guitare, mer, voyage, pâtisserie, photo, diplôme, micro), le soir ou le jour | `decor_maman.py` : `cuisine(sc, heure, jour)`, `eteint` / `allume` / `prend(P, fps, i, t)` (un rêve s'éteint, se rallume, quitte sa niche), `guitare`, `micro_pied`, `lumiere` | `c`, `g`, `d`, `poubelle` ; exemple `exemples/maman_1` |
 
 Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `python decor_marche_noel.py sortie 50`.
 
@@ -34,6 +35,9 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - `cartes_toi.js` : gestes (`POSES`, `GESTES`), jambes (`JAMBES`), objets tenus (`SPR` : téléphone, billet, cadeau, yaourt, loto, piment, verre, coupe, ballon de basket, baguette…).
   Une pose sur mesure s'écrit `[[4 nombres], [4 nombres]]` (bras gauche, bras droit de l'image).
   Le texte d'un objet tenu (facture, tickets, console) se lit toujours à l'endroit, même quand le perso regarde à gauche. Un geste mal écrit arrête le dessin avec la liste des gestes possibles.
+- Objets tenus du 27/12 : `bebe` (emmailloté, pose des deux bras `BERCE` dans `exemples/maman_1`), `guitare` (en bandoulière, pose `JOUE` : une main sur le manche, l'autre gratte), `affiche` (concours, déchirée).
+  Un objet dessiné doit tenir dans 256 × 256, sinon il est coupé net : le réduire et augmenter sa taille max (3e valeur de `SPR`).
+- Volumes posés l'un sur l'autre : jamais deux faces exactement au même plan (Blender y fait des taches noires) ; décaler d'un millimètre.
 - `chiffres_toi.py` : chiffre au-dessus de la tête (« 3 fois », « 37 mensonges », « 128 battements ») ou étiquette « SECRET » (`fois='secret'` ; `Chiffres(bandeau='RÉSOLUTION')` pour un autre mot).
   Le chiffre disparaît avec son perso, et quand la tête sort du cadre.
 - `effets_toi.py` : traits de vitesse (`trainee`, avec `plat=True` si la caméra regarde dans l'axe de la course), nuage de poussière (`poussiere`), fumée (`fumee`).
@@ -122,6 +126,29 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Un perso qui court : une ligne droite par plan et la caméra qui le suit (`suit()` dans `exemples/resolutions_1/3_scene.py`), les coupes cachent les virages.
 - Script sans voix (crédits à attendre) : `voix_main.assembler_script(script, sortie, ICI)` donne un minutage estimé, assez juste pour poser tous les plans.
 - Premier changement de plan avant 1 s.
+
+## Ajouts du 24/12 (Short « Papa attend ton appel »)
+
+- `decor_cuisine.py` : cuisine du soir de Papa, `cuisine(sc, ph, tmp, saisons=[(image, 'hiver'|'ete'|'automne')], carte='MON GRAND')` puis `lumiere(sc)`. Table mise pour deux, carte sur la 2e assiette, chaise vide, photo et dessins du fils ; la fenêtre change de saison à l'image voulue (une ellipse sans texte).
+- Gare de nuit : voir `exemples/appel_1/3_scene.py` (verrière bleu nuit, lumières baissées, lampes `quai`, tableau « DERNIER TRAIN » qui n'apparaît qu'au bon moment).
+- `voix_main.assembler(..., attente={ligne: s}, garde=(lignes))` : silence de plus après une réplique, et lignes dont on garde les pauses (scènes émues). Les sous-titres sont reconstruits depuis le texte : plus de fin de phrase perdue.
+- `inserts_toi.js`, téléphone : `"etat": "Ça sonne…"` remplace la durée d'appel. Écrans fixes (contacts, appel) : `exemples/appel_1/ecrans.py`, rangés dans `ecran_*/0001.png` ; outils communs (police, pastille avec la tête d’un perso) dans `ecrans_tel.py`.
+- `son_toi.py` : `tonalite` (« ça sonne »), `sonnerie`, `vibreur` ; durée en 4e valeur.
+- `cartes_toi.js` : objet tenu `pigeon` (avec la casquette de Théo).
+- PIÈGE voix : un personnage absent de « voices » dans le script reçoit la voix de Noé (jeune garçon). Toujours donner une voix à chaque perso ; `prof` et `pere` = H, `mamie` = EMuO6fFLrXKOryHzij6K.
+- `chien_toi.js` : un CHIEN animé (même encre que les persos). Dans 2_persos.py : `{'nom': 'biscuit', 'type': 'chien', 'pose': [[0, 'assis']], 'expr': [[0, 'content']], 'queue': [[0, 2]], 'tient_t': [[0, 'laisse']]}`. Poses : assis, patte, saute, debout (avec `marche`), couche ; expressions : content, triste, surpris, malin, dort ; dans la gueule : laisse, cle, papier. Il se pose, regarde (VISE) et reçoit un chiffre comme un perso.
+- `decor_chien.py` : `entree(sc, nom='BISCUIT')` (porte rouge, manteaux, panier au nom du chien), `parc(sc)` (allée, bancs, étang, ville au loin, fin d'après-midi), `veto(sc)` (table d'examen, affiches, horloge à 17 h 55), puis `lumiere(sc, 'entree'|'parc'|'veto')`.
+  `entree(sc, None, ouverte=True)` : la même entrée sans chien, un dessin d'enfant au mur, porte ouverte sur la rue enneigée le soir.
+- `decor_chambre.py` : `chambre(sc, moment, mur=, raie=, affiches=(((mots), fond, encre),), places=((x, z, inclinaison),), pancarte=)` change la chambre d'occupant (bleue pour toi, rose pour la petite sœur) ; `affiches=()` quand un chiffre passe devant ce mur.
+- `decor_papi.py` (27/12) : `salon(sc, ouverte=False)` = salon de grand-père (fauteuil rouge, dix photos dessinées, horloge, lampadaire, porte fermée ou ouverte sur la neige) ; `efface(P, fps, i, t, 0|1)` fait pâlir ou revenir la photo i ; `pouf(pos)` pour s'asseoir à côté ; `etang(sc)` = étang d'été avec ponton ; `velo(pos)`, `grenouille(pos)`. `lumiere(sc, 'salon'|'etang')`.
+- Coiffure `'hairStyle': 'papi'` (toi2d) : crâne dégarni et touffes blanches. À prendre pour tout grand-père : la frange ordinaire en gris fait un V au milieu du front et lui donne l'air fâché. Objets tenus `album` (photos) et `place` (concert).
+- Voix de grand-père : `GFj5Qf6cNQ3Lgp8VKBwc` (Olivier D). Le champ « set » d'un script doit être un décor connu du moteur (`kitchen_real`…), même si tout est fait dans Blender : sinon l'enregistrement des voix s'arrête.
+- Gros plan d'un perso à côté d'un autre : le décaler (0,3 m) pendant ce plan avec `s.placer`, pour que l'épaule du voisin ne dépasse pas au bord.
+- `exemples/soeur_1/faux_frere.png` : faux grand frère (sweat rempli de coussins, assiette dessinée au feutre), carte posée avec `s.C.carte`.
+- Réplique trop faible (chuchotée) : monter le gain puis arrondir les pointes (limiteur doux `tanh`), jamais au-delà de la pointe la plus forte de la voix ; sinon le mélange, calé sur cette pointe, baisse tout le reste.
+- Gestes `cache_tete` (deux mains sur le crâne) et `efface` (frotte au-dessus de sa tête) ; objets tenus `cle`, `dino`, `frites`, `effaceur`. Étiquette au-dessus des têtes avec un autre mot en haut : `Chiffres(bandeau='AIME')`.
+- Exemples prêts sans voix (24/12) : `chien_1` (41 plans), `amoureux_1` (38 plans). Il reste : voix, `1_assembler.py` avec la voix, relire les plans, hauteurs, `4_montage.py`, rendu.
+- Piège : un panneau à LIRE (heure, « DERNIÈRE DANSE ») ne doit jamais être derrière une tête qui porte un chiffre : le poser plus haut ou le décaler sur le côté.
 - Foule de cartes transparentes : `transparent_max_bounces` à 48, sinon des trous noirs là où beaucoup de cartes se recouvrent.
 - Lampe de couleur près d'un perso (portique rouge) : rester faible, sinon le visage et ses traits disparaissent.
 - Une coiffe portée par un personnage important (le melon de l'inspecteur) ne se donne jamais à un figurant.

@@ -229,6 +229,17 @@ def bruit(nom, duree=None):
             t = _t(0.6); s = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * (6 + i * 3)) for i, f in enumerate([2350, 3920, 5480, 6910]))
             i0 = int(t0 * SR); out[i0:i0 + len(t)] += a * s * np.minimum(1, t / 0.001)
         return out / (np.abs(out).max() + 1e-9)
+    if nom == 'tonalite':   # « ça sonne » dans l'oreille : la note continue du téléphone français (440 Hz)
+        t = _t(duree or 1.2); return (np.sin(2 * np.pi * 440 * t) + .12 * np.sin(2 * np.pi * 880 * t)) * np.clip(np.minimum(t / .02, (t[-1] - t) / .03), 0, 1) * .7
+    if nom == 'sonnerie':   # sonnerie d'appel générique : quatre notes claires qui se répètent
+        n = int((duree or 1.2) * SR); b = np.zeros(n + 2 * SR)
+        for k in range(int(n / SR / .62) + 1):
+            for j, m in enumerate((76, 81, 83, 88)):
+                x = np.asarray(note_marimba(m, .8, .5), float); x = x.mean(1) if x.ndim > 1 else x; i0 = int((k * .62 + j * .11) * SR)
+                if i0 < n: b[i0:i0 + len(x)] += x[:len(b) - i0]
+        b = b[:n]; f = min(n // 4, int(.08 * SR)); b[-f:] *= np.linspace(1, 0, f); return b / (np.abs(b).max() + 1e-9)
+    if nom == 'vibreur':   # téléphone qui vibre sur la table : bourdonnement grave haché
+        t = _t(duree or .5); return np.sign(np.sin(2 * np.pi * 155 * t)) * .25 * (.6 + .4 * np.sin(2 * np.pi * 27 * t)) + .5 * np.sin(2 * np.pi * 155 * t)
     if nom == 'bip_rec':   # début d'enregistrement du téléphone : deux bips doux
         t = _t(0.32); env = np.zeros_like(t)
         for a, b in ((0.0, 0.1), (0.16, 0.26)):   # deux bips avec attaque et relâche douces (pas de clic)
@@ -286,6 +297,15 @@ def bruit(nom, duree=None):
         d = 0.5; t = _t(d); f0 = 520 + 260 * np.sin(np.pi * t / d)
         v = sum(np.sin(2 * np.pi * np.cumsum(f0 * h) / SR) / h for h in range(1, 7)) * np.sin(np.pi * t / d) ** 1.5
         return _bande(v, 400, 3600)
+    if nom in ('ouaf', 'gemit'):   # petit chien : « ouaf ! ouaf ! » (attaque sèche, la hauteur monte puis retombe, souffle rauque) ; « gemit » = petite plainte triste
+        cris = [(0, .15, 430, 420, 1.0), (.24, .17, 450, 380, .9)] if nom == 'ouaf' else [(0, .42, 900, 260, .55), (.5, .34, 820, 200, .4)]
+        out = np.zeros(int(1.0 * SR))
+        for t0, d, f0, df, a in cris:
+            t = _t(d); u = t / d; f = f0 + df * np.sin(np.pi * u ** .6) if nom == 'ouaf' else f0 + df * np.sin(np.pi * u) + 14 * np.sin(2 * np.pi * 9 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+            v = sum(np.sin(ph * h) / h ** (.8 if nom == 'ouaf' else 1.8) for h in range(1, 9)); env = np.minimum(1, t / .008) * (1 - u) ** .7 if nom == 'ouaf' else np.sin(np.pi * u) ** .8
+            x = np.tanh(1.6 * v) * env + (RNG.standard_normal(len(t)) * env * .35 if nom == 'ouaf' else 0)
+            x = _bande(x, 350, 2600) + .5 * _bande(x, 1000, 1700); i = int(t0 * SR); out[i:i + len(x)] += a * x / (np.abs(x).max() + 1e-9)
+        return out
     if nom == 'porte':   # porte qui s'ouvre (grincement court + clenche)
         t = _t(0.7); g = np.sin(2 * np.pi * np.cumsum(300 + 80 * np.sin(2 * np.pi * 7 * t)) / SR) * np.exp(-t * 3) * 0.4
         c = _bande(RNG.standard_normal(len(t)) * np.exp(-t * 120), 800, 6000)

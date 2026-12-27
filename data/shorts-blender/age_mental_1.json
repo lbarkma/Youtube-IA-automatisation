@@ -58,7 +58,9 @@
  "voices": {
   "lea": "F",
   "mamie": "EMuO6fFLrXKOryHzij6K",
-  "soeur": "F"
+  "soeur": "F",
+  "prof": "H",
+  "theo": "G"
  },
  "scenes": [
   {
@@ -74,13 +76,14 @@
    },
    "lines": [
     {
-     "who": "prof",
-     "text": "[furious] Qui a mangé mon goûter ?!",
-     "show": "au-dessus du prof : 6 ans"
+     "who": "narr",
+     "text": "Et si tu voyais l'ÂGE MENTAL de chacun ?",
+     "show": "0 s : Mamie danse, 19 ans au-dessus d'elle ; puis l'amphi (9 et 61 ans) et le héros choqué"
     },
     {
-     "who": "narr",
-     "text": "Et si tu voyais l'ÂGE MENTAL de chacun ?"
+     "who": "prof",
+     "text": "[furious] Qui a mangé mon goûter ?!",
+     "show": "au-dessus du prof : 6 ans, boîte à goûter dinosaure"
     },
     {
      "who": "narr",
@@ -104,22 +107,18 @@
     },
     {
      "who": "narr",
-     "text": "Ta petite sœur : quarante-sept.",
-     "show": "47 ans"
-    },
-    {
-     "who": "soeur",
-     "text": "[sighs] Tu as payé ton loyer, au moins ?",
-     "show": "elle tient la facture"
-    },
-    {
-     "who": "narr",
      "text": "Et Mamie : dix-neuf.",
      "show": "19 ans"
     },
     {
      "who": "mamie",
-     "text": "[playfully] Je sors danser. M'attends pas !"
+     "text": "[playfully] Ce soir, c'est mon bal ! Tu danses avec moi ?",
+     "show": "elle danse sur place"
+    },
+    {
+     "who": "hero",
+     "text": "[playfully] Promis, Mamie !",
+     "show": "il promet, la main sur le cœur (la petite faute)"
     },
     {
      "who": "narr",
@@ -133,26 +132,38 @@
     },
     {
      "who": "lea",
-     "text": "[laughs] Trop mignon. Tu viens au ciné, ce soir ?"
+     "text": "[laughs] Trop mignon. Tu viens au ciné, ce soir ?",
+     "show": "deux places de cinéma"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Oui !",
+     "show": "il oublie sa promesse"
     },
     {
      "who": "narr",
-     "text": "Au même moment, Mamie passe de dix-neuf… à quatre-vingt-deux.",
-     "show": "19 devient 82"
+     "text": "Tu écris à Mamie : désolé. Et elle passe de dix-neuf… à quatre-vingt-deux.",
+     "show": "Mamie lit son téléphone, 19 devient 82 en direct"
     },
     {
      "who": "mamie",
-     "text": "[sad] Personne n'est venu danser avec moi.",
+     "text": "[sad] C'est rien. Tu m'avais promis une danse, c'est tout.",
      "show": "seule sur la piste"
     },
     {
      "who": "narr",
-     "text": "A : le ciné avec Léa. B : une danse avec Mamie."
+     "text": "La dernière danse commence dans dix minutes.",
+     "show": "le bal se vide, une lumière sur Mamie"
     },
     {
      "who": "narr",
-     "text": "Et toi, ton âge mental… c'est combien ?",
-     "show": "? au-dessus du héros"
+     "text": "A : le ciné avec Léa. B : la danse avec Mamie.",
+     "show": "A Léa / B Mamie ; sur B, 82 redescend à 19"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… tu as promis quoi, à ta mamie ?",
+     "show": "Mamie seule sur la piste, même cadre que la 1re image"
     }
    ]
   }

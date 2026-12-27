@@ -207,6 +207,12 @@ function _hairFront(g, H, hc, col, style, x, seed, facing) {
     ell(g, cx + (facing || 0.35) * rx * 0.55, hc - ry * 0.22, rx * 0.72, 17, mul(x.cap || '#c83a3a', 0.8));   // visière
     return;
   }
+  if (style === 'papi') {   // 27/12 grand-père : crâne dégarni, touffes blanches sur les côtés, trois mèches sur le dessus (pas de frange en V, qui donnait l'air fâché)
+    for (const sd of [-1, 1]) { const q = sd === Math.sign(facing || 0) ? 0.8 : 1; shape(g, c => { c.moveTo(cx + sd * rx * 0.74, hc - ry * 0.74); c.bezierCurveTo(cx + sd * rx * (0.9 + 0.32 * q), hc - ry * 0.86, cx + sd * rx * (0.95 + 0.4 * q), hc - ry * 0.42, cx + sd * rx * (0.98 + 0.24 * q), hc - ry * 0.2);
+      c.quadraticCurveTo(cx + sd * rx * (1 + 0.32 * q), hc + ry * 0.04, cx + sd * rx * (0.98 + 0.12 * q), hc + ry * 0.24); c.quadraticCurveTo(cx + sd * rx * 0.96, hc + ry * 0.3, cx + sd * rx * 0.9, hc + ry * 0.16); c.quadraticCurveTo(cx + sd * rx * 0.86, hc - ry * 0.3, cx + sd * rx * 0.74, hc - ry * 0.74); c.closePath(); }, col); }
+    for (const [d, h] of [[-26, 20], [2, 30], [28, 18]]) quadStroke(g, [cx + d * 0.5, top + 5], [cx + d * 0.9 - 6, top - h * 0.8], [cx + d * 1.5 + 6, top - h], 7);
+    return;
+  }
   if (style === 'curly') {
     for (let i = 0; i < 11; i++) { const a = Math.PI * (1.02 + 0.96 * i / 10); ell(g, cx + Math.cos(a) * rx * 0.98, hc + Math.sin(a) * ry * 0.98 - 4, 34, 30, col, LW); }
     ell(g, cx, top + 18, rx * 0.8, 34, col, 0);
@@ -790,7 +796,7 @@ export function drawTOI(g, o, x, P, opts) {
       if (py < hc + ryH * 0.22) continue; ell(g, px, py, 2.4, 2.4, bc, 0); } }
   if (x.mustache) { const mx = fx + turn * 14, my = hc + 50; shape(g, c => { c.moveTo(mx, my - 2); c.quadraticCurveTo(mx - 22, my - 10, mx - 34, my + 8); c.quadraticCurveTo(mx - 16, my + 4, mx, my + 6); c.quadraticCurveTo(mx + 16, my + 4, mx + 34, my + 8); c.quadraticCurveTo(mx + 22, my - 10, mx, my - 2); c.closePath(); }, x.mustache, 4); }
   if (x.wrinkles) { const wc = 'rgba(60,40,90,0.55)';
-    for (const k of [0, 1, 2]) quadStroke(g, [fx - 42 + k * 6, hc - ryH * 0.5 - k * 13], [fx, hc - ryH * 0.56 - k * 13 - 6], [fx + 42 - k * 6, hc - ryH * 0.5 - k * 13], 3.5, wc);
+    if (x.oldHair) for (const k of [0, 1, 2]) quadStroke(g, [fx - 42 + k * 6, hc - ryH * 0.5 - k * 13], [fx, hc - ryH * 0.56 - k * 13 - 6], [fx + 42 - k * 6, hc - ryH * 0.5 - k * 13], 3.5, wc);
     for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.5) continue; const ex3 = eyeX(s2) + s2 * 30; for (const k of [-1, 0, 1]) stroke(g, [[ex3, ey + k * 7], [ex3 + s2 * 14, ey + k * 11]], 3, wc); }
     for (const s2 of [-1, 1]) quadStroke(g, [fx + s2 * 30, hc + 40], [fx + s2 * 42, hc + 58], [fx + s2 * 34, hc + 78], 3.5, wc); }
   if (x.oldHair) for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.6) continue; const hx = H.cx + s2 * rxH * 0.93, hy = hc - ryH * 0.05;

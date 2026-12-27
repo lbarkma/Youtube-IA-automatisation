@@ -1,0 +1,829 @@
+{
+ "duration": 47.58,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ?",
+   "start": 0.0,
+   "end": 2.89,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.131
+    },
+    {
+     "word": "si",
+     "start": 0.131,
+     "end": 0.263
+    },
+    {
+     "word": "tu",
+     "start": 0.263,
+     "end": 0.394
+    },
+    {
+     "word": "voyais",
+     "start": 0.394,
+     "end": 0.709
+    },
+    {
+     "word": "combien",
+     "start": 0.709,
+     "end": 1.077
+    },
+    {
+     "word": "de",
+     "start": 1.077,
+     "end": 1.182
+    },
+    {
+     "word": "SOUVENIRS",
+     "start": 1.182,
+     "end": 1.661
+    },
+    {
+     "word": "de",
+     "start": 1.661,
+     "end": 1.767
+    },
+    {
+     "word": "toi",
+     "start": 1.767,
+     "end": 1.927
+    },
+    {
+     "word": "il",
+     "start": 1.927,
+     "end": 2.047
+    },
+    {
+     "word": "reste",
+     "start": 2.047,
+     "end": 2.348
+    },
+    {
+     "word": "à",
+     "start": 2.348,
+     "end": 2.408
+    },
+    {
+     "word": "ton",
+     "start": 2.408,
+     "end": 2.569
+    },
+    {
+     "word": "PAPI ?",
+     "start": 2.569,
+     "end": 2.89
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "L'an dernier : mille.",
+   "start": 2.98,
+   "end": 4.17,
+   "words": [
+    {
+     "word": "L'an",
+     "start": 2.98,
+     "end": 3.203
+    },
+    {
+     "word": "dernier :",
+     "start": 3.203,
+     "end": 3.704
+    },
+    {
+     "word": "mille.",
+     "start": 3.704,
+     "end": 4.17
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Viens ! J'ai ressorti nos photos !",
+   "start": 4.26,
+   "end": 5.95,
+   "words": [
+    {
+     "word": "Viens !",
+     "start": 4.26,
+     "end": 4.817
+    },
+    {
+     "word": "J'ai",
+     "start": 4.817,
+     "end": 5.018
+    },
+    {
+     "word": "ressorti",
+     "start": 5.018,
+     "end": 5.421
+    },
+    {
+     "word": "nos",
+     "start": 5.421,
+     "end": 5.572
+    },
+    {
+     "word": "photos !",
+     "start": 5.572,
+     "end": 5.95
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Pas le temps, Papi !",
+   "start": 6.04,
+   "end": 7.21,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 6.04,
+     "end": 6.253
+    },
+    {
+     "word": "le",
+     "start": 6.253,
+     "end": 6.395
+    },
+    {
+     "word": "temps,",
+     "start": 6.395,
+     "end": 6.82
+    },
+    {
+     "word": "Papi !",
+     "start": 6.82,
+     "end": 7.21
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Aujourd'hui, il en reste trois.",
+   "start": 7.75,
+   "end": 9.31,
+   "words": [
+    {
+     "word": "Aujourd'hui,",
+     "start": 7.75,
+     "end": 8.455
+    },
+    {
+     "word": "il",
+     "start": 8.455,
+     "end": 8.575
+    },
+    {
+     "word": "en",
+     "start": 8.575,
+     "end": 8.695
+    },
+    {
+     "word": "reste",
+     "start": 8.695,
+     "end": 8.995
+    },
+    {
+     "word": "trois.",
+     "start": 8.995,
+     "end": 9.31
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Bonjour, jeune homme. C'est pour le pain ?",
+   "start": 9.4,
+   "end": 11.34,
+   "words": [
+    {
+     "word": "Bonjour,",
+     "start": 9.4,
+     "end": 9.916
+    },
+    {
+     "word": "jeune",
+     "start": 9.916,
+     "end": 10.254
+    },
+    {
+     "word": "homme.",
+     "start": 10.254,
+     "end": 10.661
+    },
+    {
+     "word": "C'est",
+     "start": 10.661,
+     "end": 10.867
+    },
+    {
+     "word": "pour",
+     "start": 10.867,
+     "end": 11.031
+    },
+    {
+     "word": "le",
+     "start": 11.031,
+     "end": 11.114
+    },
+    {
+     "word": "pain ?",
+     "start": 11.114,
+     "end": 11.34
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Deux.",
+   "start": 11.58,
+   "end": 11.99,
+   "words": [
+    {
+     "word": "Deux.",
+     "start": 11.58,
+     "end": 11.99
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Papi… c'est moi.",
+   "start": 12.08,
+   "end": 13.58,
+   "words": [
+    {
+     "word": "Papi…",
+     "start": 12.08,
+     "end": 13.065
+    },
+    {
+     "word": "c'est",
+     "start": 13.065,
+     "end": 13.351
+    },
+    {
+     "word": "moi.",
+     "start": 13.351,
+     "end": 13.58
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors tu ouvres l'album. Le vélo rouge. L'étang. Le grand plouf.",
+   "start": 14.02,
+   "end": 18.13,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 14.02,
+     "end": 14.44
+    },
+    {
+     "word": "tu",
+     "start": 14.44,
+     "end": 14.608
+    },
+    {
+     "word": "ouvres",
+     "start": 14.608,
+     "end": 15.113
+    },
+    {
+     "word": "l'album.",
+     "start": 15.113,
+     "end": 15.447
+    },
+    {
+     "word": "Le",
+     "start": 15.447,
+     "end": 15.616
+    },
+    {
+     "word": "vélo",
+     "start": 15.616,
+     "end": 15.952
+    },
+    {
+     "word": "rouge.",
+     "start": 15.952,
+     "end": 16.458
+    },
+    {
+     "word": "L'étang.",
+     "start": 16.458,
+     "end": 16.979
+    },
+    {
+     "word": "Le",
+     "start": 16.979,
+     "end": 17.156
+    },
+    {
+     "word": "grand",
+     "start": 17.156,
+     "end": 17.599
+    },
+    {
+     "word": "plouf.",
+     "start": 17.599,
+     "end": 18.13
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "T'avais une grenouille sur la tête !",
+   "start": 18.47,
+   "end": 20.88,
+   "words": [
+    {
+     "word": "T'avais",
+     "start": 18.47,
+     "end": 18.994
+    },
+    {
+     "word": "une",
+     "start": 18.994,
+     "end": 19.219
+    },
+    {
+     "word": "grenouille",
+     "start": 19.219,
+     "end": 19.968
+    },
+    {
+     "word": "sur",
+     "start": 19.968,
+     "end": 20.217
+    },
+    {
+     "word": "la",
+     "start": 20.217,
+     "end": 20.383
+    },
+    {
+     "word": "tête !",
+     "start": 20.383,
+     "end": 20.88
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Dix ! Cinquante ! Cent !",
+   "start": 21.12,
+   "end": 23.24,
+   "words": [
+    {
+     "word": "Dix !",
+     "start": 21.12,
+     "end": 21.643
+    },
+    {
+     "word": "Cinquante !",
+     "start": 21.643,
+     "end": 22.69
+    },
+    {
+     "word": "Cent !",
+     "start": 22.69,
+     "end": 23.24
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu comprends. Il ne les avait pas tous perdus. Il attendait quelqu'un pour les raconter.",
+   "start": 23.63,
+   "end": 28.08,
+   "words": [
+    {
+     "word": "Et",
+     "start": 23.63,
+     "end": 23.861
+    },
+    {
+     "word": "là,",
+     "start": 23.861,
+     "end": 24.208
+    },
+    {
+     "word": "tu",
+     "start": 24.208,
+     "end": 24.357
+    },
+    {
+     "word": "comprends.",
+     "start": 24.357,
+     "end": 25.101
+    },
+    {
+     "word": "Il",
+     "start": 25.101,
+     "end": 25.234
+    },
+    {
+     "word": "ne",
+     "start": 25.234,
+     "end": 25.368
+    },
+    {
+     "word": "les",
+     "start": 25.368,
+     "end": 25.569
+    },
+    {
+     "word": "avait",
+     "start": 25.569,
+     "end": 25.861
+    },
+    {
+     "word": "pas",
+     "start": 25.861,
+     "end": 26.037
+    },
+    {
+     "word": "tous",
+     "start": 26.037,
+     "end": 26.271
+    },
+    {
+     "word": "perdus.",
+     "start": 26.271,
+     "end": 26.645
+    },
+    {
+     "word": "Il",
+     "start": 26.645,
+     "end": 26.723
+    },
+    {
+     "word": "attendait",
+     "start": 26.723,
+     "end": 27.077
+    },
+    {
+     "word": "quelqu'un",
+     "start": 27.077,
+     "end": 27.431
+    },
+    {
+     "word": "pour",
+     "start": 27.431,
+     "end": 27.593
+    },
+    {
+     "word": "les",
+     "start": 27.593,
+     "end": 27.715
+    },
+    {
+     "word": "raconter.",
+     "start": 27.715,
+     "end": 28.08
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Reste encore un peu… On n'a pas fait la page des vacances.",
+   "start": 28.42,
+   "end": 31.24,
+   "words": [
+    {
+     "word": "Reste",
+     "start": 28.42,
+     "end": 28.834
+    },
+    {
+     "word": "encore",
+     "start": 28.834,
+     "end": 29.332
+    },
+    {
+     "word": "un",
+     "start": 29.332,
+     "end": 29.498
+    },
+    {
+     "word": "peu…",
+     "start": 29.498,
+     "end": 29.834
+    },
+    {
+     "word": "On",
+     "start": 29.834,
+     "end": 29.936
+    },
+    {
+     "word": "n'a",
+     "start": 29.936,
+     "end": 30.089
+    },
+    {
+     "word": "pas",
+     "start": 30.089,
+     "end": 30.241
+    },
+    {
+     "word": "fait",
+     "start": 30.241,
+     "end": 30.434
+    },
+    {
+     "word": "la",
+     "start": 30.434,
+     "end": 30.53
+    },
+    {
+     "word": "page",
+     "start": 30.53,
+     "end": 30.722
+    },
+    {
+     "word": "des",
+     "start": 30.722,
+     "end": 30.852
+    },
+    {
+     "word": "vacances.",
+     "start": 30.852,
+     "end": 31.24
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Le concert commence ! J'ai ta place !",
+   "start": 31.43,
+   "end": 33.24,
+   "words": [
+    {
+     "word": "Le",
+     "start": 31.43,
+     "end": 31.539
+    },
+    {
+     "word": "concert",
+     "start": 31.539,
+     "end": 31.922
+    },
+    {
+     "word": "commence !",
+     "start": 31.922,
+     "end": 32.469
+    },
+    {
+     "word": "J'ai",
+     "start": 32.469,
+     "end": 32.706
+    },
+    {
+     "word": "ta",
+     "start": 32.706,
+     "end": 32.825
+    },
+    {
+     "word": "place !",
+     "start": 32.825,
+     "end": 33.24
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu regardes l'heure… et son chiffre redescend. Cinquante. Vingt.",
+   "start": 33.48,
+   "end": 36.87,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 33.48,
+     "end": 33.602
+    },
+    {
+     "word": "regardes",
+     "start": 33.602,
+     "end": 34.089
+    },
+    {
+     "word": "l'heure…",
+     "start": 34.089,
+     "end": 34.577
+    },
+    {
+     "word": "et",
+     "start": 34.577,
+     "end": 34.733
+    },
+    {
+     "word": "son",
+     "start": 34.733,
+     "end": 34.968
+    },
+    {
+     "word": "chiffre",
+     "start": 34.968,
+     "end": 35.516
+    },
+    {
+     "word": "redescend.",
+     "start": 35.516,
+     "end": 35.825
+    },
+    {
+     "word": "Cinquante.",
+     "start": 35.825,
+     "end": 36.482
+    },
+    {
+     "word": "Vingt.",
+     "start": 36.482,
+     "end": 36.87
+    }
+   ]
+  },
+  {
+   "who": "papi",
+   "text": "Vas-y, mon petit. Demain, je m'en souviendrai… je crois.",
+   "start": 37.11,
+   "end": 40.6,
+   "words": [
+    {
+     "word": "Vas-y,",
+     "start": 37.11,
+     "end": 37.598
+    },
+    {
+     "word": "mon",
+     "start": 37.598,
+     "end": 37.854
+    },
+    {
+     "word": "petit.",
+     "start": 37.854,
+     "end": 38.365
+    },
+    {
+     "word": "Demain,",
+     "start": 38.365,
+     "end": 38.867
+    },
+    {
+     "word": "je",
+     "start": 38.867,
+     "end": 39.013
+    },
+    {
+     "word": "m'en",
+     "start": 39.013,
+     "end": 39.306
+    },
+    {
+     "word": "souviendrai…",
+     "start": 39.306,
+     "end": 40.184
+    },
+    {
+     "word": "je",
+     "start": 40.184,
+     "end": 40.288
+    },
+    {
+     "word": "crois.",
+     "start": 40.288,
+     "end": 40.6
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… c'est quoi, ton plus beau souvenir avec ton papi ?",
+   "start": 41.14,
+   "end": 43.85,
+   "words": [
+    {
+     "word": "Et",
+     "start": 41.14,
+     "end": 41.236
+    },
+    {
+     "word": "toi…",
+     "start": 41.236,
+     "end": 41.427
+    },
+    {
+     "word": "c'est",
+     "start": 41.427,
+     "end": 41.642
+    },
+    {
+     "word": "quoi,",
+     "start": 41.642,
+     "end": 41.858
+    },
+    {
+     "word": "ton",
+     "start": 41.858,
+     "end": 42.053
+    },
+    {
+     "word": "plus",
+     "start": 42.053,
+     "end": 42.313
+    },
+    {
+     "word": "beau",
+     "start": 42.313,
+     "end": 42.573
+    },
+    {
+     "word": "souvenir",
+     "start": 42.573,
+     "end": 43.063
+    },
+    {
+     "word": "avec",
+     "start": 43.063,
+     "end": 43.308
+    },
+    {
+     "word": "ton",
+     "start": 43.308,
+     "end": 43.492
+    },
+    {
+     "word": "papi ?",
+     "start": 43.492,
+     "end": 43.85
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu restes avec Papi. B : tu pars avec Léa.",
+   "start": 44.19,
+   "end": 46.78,
+   "words": [
+    {
+     "word": "A :",
+     "start": 44.19,
+     "end": 44.535
+    },
+    {
+     "word": "tu",
+     "start": 44.535,
+     "end": 44.687
+    },
+    {
+     "word": "restes",
+     "start": 44.687,
+     "end": 45.143
+    },
+    {
+     "word": "avec",
+     "start": 45.143,
+     "end": 45.447
+    },
+    {
+     "word": "Papi.",
+     "start": 45.447,
+     "end": 45.531
+    },
+    {
+     "word": "B :",
+     "start": 45.531,
+     "end": 45.954
+    },
+    {
+     "word": "tu",
+     "start": 45.954,
+     "end": 46.074
+    },
+    {
+     "word": "pars",
+     "start": 46.074,
+     "end": 46.312
+    },
+    {
+     "word": "avec",
+     "start": 46.312,
+     "end": 46.551
+    },
+    {
+     "word": "Léa.",
+     "start": 46.551,
+     "end": 46.78
+    }
+   ]
+  }
+ ]
+}

@@ -43,7 +43,9 @@
   }
  },
  "voices": {
-  "lea": "F"
+  "lea": "F",
+  "pere": "H",
+  "theo": "G"
  },
  "scenes": [
   {

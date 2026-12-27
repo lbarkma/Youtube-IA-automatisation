@@ -24,7 +24,7 @@
 //                             tourné vers ce qu'il regarde, à DROITE de l'image (Blender retourne la carte si c'est à gauche) ;
 //                             remplace "corps" et "regard". Auteur : bras_d = bras du côté de la cible (montre, filme…).
 //   "rythme": 104            la musique fait bouger la tête et rebondir le corps (spectateurs) ; "yeux": décalage des yeux sans orient.
-// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto, piment, verre, coupe, basket, pain, bonbon, cine, portefeuille, gouter.
+// Objets dessinés dans le gant (tient) : phone, pen, coin, cafe, journal, sac, valise, bouquet, glace, croissant, billet, gateau, part, cadeau, console, skis, liasse, facture, yaourt, loto, piment, verre, coupe, basket, pain, bonbon, cine, portefeuille, gouter, cle, dino, frites, effaceur.
 // phone → toujours droit : bras en pose « filme » = écran allumé vers nous (ce qu'il filme + point rouge), sinon le dos (bloc photo en haut).
 const fs = require('fs');
 const path = require('path');
@@ -44,7 +44,7 @@ const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête dep
   supplie: [0.24, 0.42, -0.40, 0.10], facepalm: [0.24, 0.10, -0.40, -0.62], chut: [-0.30, 0.56, -0.44, 0.06],
   frotte: [0.20, 0.46, -0.36, 0.28], oreille: [0.58, -0.10, 0.10, -0.70], sangle: [0.12, 0.32, 0.00, 0.10],
   index_haut: [0.40, 0.10, 0.44, -0.62], dos: [0.10, 0.50, -0.10, 0.70], tend: [0.36, 0.26, 0.78, 0.20],
-  danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00],
+  danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00], sur_tete: [0.62, -0.42, -0.14, -1.12], efface: [0.60, -0.40, -0.10, -1.30],
 };
 // forme de la main et poing pour une pose (le reste : main ouverte)
 const FORMES = { poing: ['', 1], hanche: ['', 1], victoire: ['', 1], pointe: ['point', 1], pouce: ['pouce', 1], v: ['v', 0],
@@ -56,7 +56,7 @@ const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche
   reflechit: ['croise_a', 'menton'], gratte: ['repos', 'gratte'], pouce: ['repos', 'pouce'], v: ['repos', 'v'],
   facepalm: ['repos', 'facepalm'], chut: ['repos', 'chut'], coeur: ['repos', 'coeur'], visiere: ['repos', 'visiere'],
   oreille: ['repos', 'oreille'], pointe: ['repos', 'pointe'], index_haut: ['repos', 'index_haut'], coucou: ['repos', 'salut'],
-  deux_pouces: ['pouce', 'pouce'] };
+  deux_pouces: ['pouce', 'pouce'], cache_tete: ['sur_tete', 'sur_tete'], efface: ['repos', 'efface'] };   // cache_tete : les deux mains sur le crâne ; efface : frotte au-dessus de sa tête
 
 // 21/12 corps souple (TOI « grand-mère » : genoux qui plient, buste qui se penche ou recule, poids sur une jambe, sauts).
 // [plie 0..1, penche en degrés (+ = vers ce qu'il regarde), décalage des hanches px, écart des pieds]
@@ -82,6 +82,20 @@ const COMPTEUR = (g, n) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect
   g.fillStyle = '#16203a'; g.beginPath(); g.roundRect(54, 62, 122, 112, 14); g.fill(); g.stroke(); g.fillStyle = n > 1 ? '#ff5a5a' : '#8ff5b0'; g.font = '900 104px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText(String(n), 114, 156); for (const [y, c] of [[84, '#ff5a6e'], [118, '#5ac8e8'], [152, '#7ed98a']]) { g.fillStyle = c; g.beginPath(); g.arc(199, y, 10, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); g.lineWidth = 9; }
   g.beginPath(); g.moveTo(128, 40); g.lineTo(128, 16); g.stroke(); g.fillStyle = '#ff3a4a'; g.beginPath(); g.arc(128, 14, 12, 0, 7); g.fill(); g.stroke(); };
 const SPR = {
+  // bébé emmailloté (tête à gauche de l'image), guitare en bandoulière (manche vers le haut à gauche, la main gratte la rosace), affiche de concours déchirée
+  bebe: [0.40, (g) => { g.save(); g.translate(128, 140); g.rotate(-0.22); g.fillStyle = '#8fd0ff'; g.beginPath(); g.moveTo(-40, -54); g.bezierCurveTo(30, -74, 104, -44, 112, 10); g.bezierCurveTo(104, 58, 20, 76, -44, 58); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(-14, 60); g.quadraticCurveTo(34, 20, 30, -62); g.stroke();
+          g.fillStyle = '#ffffff'; for (const [x, y] of [[62, -20], [70, 24], [2, 34]]) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } g.lineWidth = 9; g.beginPath(); g.ellipse(-52, 0, 56, 52, 0, 0, 7); g.fill(); g.stroke(); g.lineWidth = 8; g.beginPath(); g.moveTo(-60, -50); g.quadraticCurveTo(-40, -84, -28, -60); g.stroke();
+          g.lineWidth = 7; for (const x of [-74, -34]) { g.beginPath(); g.arc(x, 0, 10, Math.PI, 2 * Math.PI); g.stroke(); } g.fillStyle = '#ff9ab8'; for (const x of [-88, -20]) { g.beginPath(); g.ellipse(x, 14, 9, 6, 0, 0, 7); g.fill(); } g.beginPath(); g.arc(-54, 14, 11, 0.1, Math.PI - 0.1); g.stroke(); g.restore(); }, 330, 0.01],
+  guitare: [0.98, (g) => { g.save(); g.translate(152, 146); g.rotate(-0.95); g.scale(0.80, 0.80); g.lineWidth = 7; g.fillStyle = '#5a2f1c'; g.beginPath(); g.roundRect(-9, -176, 18, 130, 4); g.fill(); g.stroke(); g.fillStyle = '#e8923a'; g.beginPath(); g.roundRect(-15, -206, 30, 38, 7); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(0, -60); g.bezierCurveTo(42, -62, 50, -26, 36, -4); g.bezierCurveTo(74, 14, 72, 78, 0, 80); g.bezierCurveTo(-72, 78, -74, 14, -36, -4); g.bezierCurveTo(-50, -26, -42, -62, 0, -60); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#5a2f1c'; g.beginPath(); g.arc(0, 0, 17, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = '#ffcf7a'; g.stroke();
+          g.fillRect(-22, 40, 44, 10); g.strokeStyle = '#fff3dc'; g.lineWidth = 2; for (const x of [-5, 0, 5]) { g.beginPath(); g.moveTo(x, 44); g.lineTo(x, -180); g.stroke(); } g.restore(); }, 580, 0.01],
+  affiche: [0.34, (g) => { g.save(); g.translate(128, 128); g.rotate(-0.05); for (const [y0, y1, dx] of [[-116, 14, -3], [22, 116, 5]]) { g.fillStyle = '#ffd23a'; g.beginPath(); g.moveTo(-88 + dx, y0 + (y0 > 0 ? 8 : 0)); if (y0 > 0) for (let i = 1; i <= 8; i++) g.lineTo(-88 + dx + i * 22, y0 + (i % 2 ? -5 : 7)); else g.lineTo(88 + dx, y0); g.lineTo(88 + dx, y1); if (y0 < 0) for (let i = 7; i >= 0; i--) g.lineTo(-88 + dx + i * 22, y1 + (i % 2 ? -7 : 6)); else g.lineTo(-88 + dx, y1); g.closePath(); g.fill(); g.lineWidth = 7; g.stroke(); }
+          g.fillStyle = INK_; g.textAlign = 'center'; g.font = '900 30px sans-serif'; g.fillText('CONCOURS', -3, -66); g.fillText('DE CHANT', -3, -30); g.fillStyle = '#ff3a7a'; g.font = '900 28px sans-serif'; g.fillText('CE SOIR', 5, 62); g.font = '900 38px sans-serif'; g.fillText('20 H', 5, 102); g.restore(); }, 330, 0.25],
+  place: [0.24, (g) => { g.save(); g.translate(128, 150); g.rotate(-0.12); g.fillStyle = '#ffd23a'; g.beginPath(); g.roundRect(-112, -52, 224, 104, 14); g.fill(); g.stroke(); g.fillStyle = '#ff3a7a'; g.fillRect(-100, -40, 128, 80); g.lineWidth = 5; g.strokeRect(-100, -40, 128, 80);   // place de concert : note de musique + talon détachable
+          g.fillStyle = '#ffffff'; for (const x of [-68, -22]) { g.beginPath(); g.ellipse(x, 20, 15, 11, -0.3, 0, 7); g.fill(); } g.fillRect(-58, -26, 7, 46); g.fillRect(-12, -26, 7, 46); g.fillRect(-58, -30, 53, 13); g.setLineDash([9, 8]); g.beginPath(); g.moveTo(48, -50); g.lineTo(48, 50); g.stroke(); g.setLineDash([]);
+          g.fillStyle = INK_; for (const y of [-26, -8, 10, 28]) g.fillRect(64, y, 32, 7); g.restore(); }],
+  album: [0.36, (g) => { g.fillStyle = '#a83a4a'; g.beginPath(); g.roundRect(8, 60, 240, 150, 12); g.fill(); g.stroke(); g.fillStyle = '#fff6e0'; g.fillRect(20, 70, 104, 128); g.strokeRect(20, 70, 104, 128); g.fillRect(132, 70, 104, 128); g.strokeRect(132, 70, 104, 128);   // album photo ouvert
+          for (const [x, y, c] of [[32, 82, '#8fd0ff'], [32, 142, '#ffd0a0'], [146, 82, '#ffd0dc'], [146, 142, '#a8e0a0']]) { g.fillStyle = c; g.fillRect(x, y, 78, 46); g.lineWidth = 5; g.strokeRect(x, y, 78, 46); g.fillStyle = '#2b2470'; g.beginPath(); g.arc(x + 26, y + 20, 8, 0, 7); g.arc(x + 52, y + 24, 6, 0, 7); g.fill(); g.lineWidth = 9; } }],
   cafe: [0.13, (g) => { g.fillStyle = '#f6efe2'; g.beginPath(); g.moveTo(70, 40); g.lineTo(186, 40); g.lineTo(168, 236); g.lineTo(88, 236); g.closePath(); g.fill(); g.stroke();
           g.fillStyle = '#b5582e'; g.fillRect(80, 110, 98, 56); g.strokeRect(80, 110, 98, 56); g.fillStyle = '#4a2a1e'; g.fillRect(60, 20, 136, 26); g.strokeRect(60, 20, 136, 26); }],
   journal: [0.30, (g) => { g.fillStyle = '#f2efe6'; g.fillRect(40, 20, 176, 220); g.strokeRect(40, 20, 176, 220); g.fillStyle = '#2b2b3a'; g.fillRect(56, 34, 144, 26);
@@ -171,6 +185,22 @@ const SPR = {
           g.fillStyle = '#5ad0ff'; g.fillRect(82, 138, 92, 64); g.strokeRect(82, 138, 92, 64); g.fillStyle = '#ffffff'; g.fillRect(52, 164, 24, 8); g.fillRect(60, 156, 8, 24); g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(196, 160, 9, 0, 7); g.fill(); g.fillStyle = '#ff5f8f'; g.beginPath(); g.arc(196, 182, 9, 0, 7); g.fill(); }],
   skis: [1.10, (g) => { for (const [x, c] of [[104, '#ff5f8f'], [144, '#3f8cff']]) { g.fillStyle = c; g.beginPath(); g.moveTo(x - 13, 250); g.lineTo(x - 13, 34); g.quadraticCurveTo(x - 10, 6, x + 4, 6); g.quadraticCurveTo(x + 13, 10, x + 13, 34); g.lineTo(x + 13, 250); g.closePath(); g.fill(); g.lineWidth = 5; g.stroke();
           g.fillStyle = '#ffffff'; g.fillRect(x - 9, 60, 18, 12); g.fillRect(x - 9, 84, 18, 6); g.fillStyle = '#2b2f45'; g.fillRect(x - 14, 132, 28, 34); } }],
+  // 24/12 « appel » : le pigeon qui ressemble à Théo (même casquette bleue, même sourire) ; tenu contre la joue ou devant soi
+  cle: [0.30, (g) => { g.save(); g.translate(128, 128); g.rotate(0.18); g.fillStyle = '#ffc62e'; g.beginPath(); g.arc(0, -46, 46, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, -56, 15, 0, 7); g.fill(); g.stroke();   // clé d'appartement
+    g.fillStyle = '#ffc62e'; g.beginPath(); g.moveTo(-13, -4); g.lineTo(-13, 104); g.lineTo(13, 112); g.lineTo(13, 92); g.lineTo(38, 92); g.lineTo(38, 70); g.lineTo(13, 70); g.lineTo(13, 52); g.lineTo(32, 52); g.lineTo(32, 30); g.lineTo(13, 30); g.lineTo(13, -4); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#e8503a'; g.beginPath(); g.moveTo(-100, -10); g.lineTo(-62, -48); g.lineTo(-24, -10); g.lineTo(-34, -10); g.lineTo(-34, 34); g.lineTo(-90, 34); g.lineTo(-90, -10); g.closePath(); g.fill(); g.stroke(); g.restore(); }],
+  dino: [0.30, (g) => { g.fillStyle = '#4fc06a'; g.beginPath(); g.moveTo(150, 18); g.quadraticCurveTo(226, 10, 232, 58); g.quadraticCurveTo(232, 92, 186, 92); g.quadraticCurveTo(196, 170, 176, 222); g.lineTo(146, 222); g.lineTo(142, 196); g.lineTo(112, 196); g.lineTo(108, 222); g.lineTo(78, 222); g.quadraticCurveTo(74, 188, 62, 176); g.quadraticCurveTo(30, 178, 10, 130); g.quadraticCurveTo(48, 146, 78, 118); g.quadraticCurveTo(118, 88, 122, 52); g.quadraticCurveTo(126, 22, 150, 18); g.closePath(); g.fill(); g.stroke();   // peluche de dinosaure (Kevin)
+    g.fillStyle = '#ffc62e'; for (const [x, y] of [[124, 30], [108, 66], [86, 98], [56, 126]]) { g.beginPath(); g.moveTo(x + 8, y - 6); g.lineTo(x - 24, y - 8); g.lineTo(x - 6, y + 24); g.closePath(); g.fill(); g.stroke(); }
+    g.fillStyle = '#d8f5c8'; g.beginPath(); g.ellipse(152, 152, 24, 40, 0, 0, 7); g.fill(); g.fillStyle = INK_; g.beginPath(); g.arc(186, 46, 9, 0, 7); g.fill(); g.lineWidth *= .7; g.beginPath(); g.moveTo(196, 74); g.quadraticCurveTo(212, 78, 224, 66); g.stroke(); }],
+  frites: [0.20, (g) => { g.fillStyle = '#ffd23a'; for (const [x, y, a] of [[70, 40, -.16], [98, 20, -.06], [128, 12, .02], [156, 24, .08], [184, 44, .18], [112, 44, -.1], [146, 48, .1]]) { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.rect(-13, 0, 26, 120); g.fill(); g.stroke(); g.restore(); }   // barquette de frites
+    g.fillStyle = '#e8203a'; g.beginPath(); g.moveTo(44, 110); g.quadraticCurveTo(128, 146, 212, 110); g.lineTo(188, 238); g.lineTo(68, 238); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(128, 188, 24, 0, 7); g.fill(); }],
+  effaceur: [0.15, (g) => { g.fillStyle = '#c8803f'; g.beginPath(); g.roundRect(24, 60, 208, 70, 20); g.fill(); g.stroke(); g.fillStyle = '#4a4468'; g.beginPath(); g.roundRect(34, 128, 188, 56, 10); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.fillRect(46, 168, 164, 12); }],   // effaceur du tableau
+  pigeon: [0.40, (g) => { const e = (x, y, a, b, c, r = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); g.stroke(); };
+          g.strokeStyle = '#ff8a3a'; g.lineWidth = 9; for (const x of [108, 148]) { g.beginPath(); g.moveTo(x, 222); g.lineTo(x, 246); g.stroke(); } g.strokeStyle = INK_;
+          e(128, 178, 62, 54, '#8f9cc8'); e(128, 192, 38, 34, '#c4cdec'); e(70, 176, 18, 42, '#6a78ac', 0.25); e(186, 176, 18, 42, '#6a78ac', -0.25); g.fillStyle = '#5fc0a0'; g.beginPath(); g.roundRect(94, 118, 68, 22, 11); g.fill(); g.stroke();
+          e(128, 88, 50, 46, '#8f9cc8'); e(108, 86, 14, 17, '#ffffff'); e(148, 86, 14, 17, '#ffffff'); g.fillStyle = INK_; for (const x of [111, 145]) { g.beginPath(); g.arc(x, 88, 7, 0, 7); g.fill(); }
+          g.fillStyle = '#ffb21e'; g.beginPath(); g.moveTo(112, 106); g.quadraticCurveTo(128, 98, 144, 106); g.quadraticCurveTo(128, 130, 112, 106); g.closePath(); g.lineWidth = 6; g.fill(); g.stroke(); g.lineWidth = 9;
+          g.fillStyle = '#3f7ac8'; g.beginPath(); g.moveTo(80, 62); g.quadraticCurveTo(84, 14, 128, 14); g.quadraticCurveTo(172, 14, 176, 62); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.roundRect(120, 50, 92, 18, 9); g.fill(); g.stroke(); }],
   facture: [0.30, (g) => { g.fillStyle = '#fffdf4'; g.fillRect(44, 14, 168, 230); g.strokeRect(44, 14, 168, 230); g.fillStyle = '#e8203a'; g.fillRect(49, 19, 158, 48); g.fillStyle = '#ffffff'; g.font = '900 32px sans-serif'; g.textAlign = 'center'; g.fillText('FACTURE', 128, 54);
           g.fillStyle = '#9aa0b4'; for (let y = 88; y < 170; y += 20) g.fillRect(62, y, y % 40 ? 132 : 96, 7); g.fillStyle = '#e8203a'; g.font = '900 44px sans-serif'; g.fillText('312 €', 128, 222); }],
   // 22/12 « secrets » : yaourt entamé avec sa cuillère, ticket de Loto gagnant
@@ -251,7 +281,7 @@ async function main() {
   const b = await chromium.launch(); const p = await b.newPage();
   await p.setContent(`<canvas id=c width=${(600 + 2 * M) * K} height=${1000 * K}></canvas>`);
   // 21/12 relief façon TOI (ombres douces froides, gants qui tournent) ; "relief": false pour l'ancien rendu en aplats
-  await p.addScriptTag({ content: `globalThis.__toiSoft = ${cfg.relief !== false};\n` + SPRITES_JS + src + `
+  await p.addScriptTag({ content: `globalThis.__toiSoft = ${cfg.relief !== false};\n` + SPRITES_JS + src + require('./chien_toi.js') + `
   const POSES = ${JSON.stringify(POSES)}; const FORMES = ${JSON.stringify(FORMES)}; const GESTES = ${JSON.stringify(GESTES)};
   const JAMBES = ${JSON.stringify(JAMBES)}; const DEDUIT = ${JSON.stringify(DEDUIT)}; const DEDUIT_EXPR = ${JSON.stringify(DEDUIT_EXPR)};
   const L = (a, c, k) => a.map((v, i) => v + (c[i] - v) * k);
@@ -264,6 +294,7 @@ async function main() {
   window.render = (P, f, fps) => {
     const cv = document.getElementById('c'), g = cv.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(${K}, 0, 0, ${K}, ${M * K}, 0);
+    if (P.type === 'chien') { dessinerChien(g, P, f, fps); return cv.toDataURL('image/png'); }
     const t = f / fps, sd = P.graine || 1;
     const micro = (k) => Math.sin(t * 3.1 + k + sd) * 0.012;   // la pose tient mais vit
     const joue = dans(P.joue, t);   // joue du piano / tape au clavier : les mains sautillent vite, chacune à son rythme

@@ -1,0 +1,70 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu pouvais respirer SOUS L'EAU ? 🌊",
+ "concept_source": "Accroches des Shorts du 27/12 (sous_eau_1) et du 28/12 (vitesse_1) : les autres voix sont déjà payées (sous-l-eau-1.m4a, vitesse.m4a)",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#c8323a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   }
+  }
+ },
+ "voices": {},
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "le salon de Noël (mise en scène à la main dans Blender) : sapin, cheminée, table du réveillon, neige à la fenêtre",
+   "cast": {
+    "hero": "table",
+    "mere": "stove",
+    "mamie": "chair",
+    "lea": "door_k"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu pouvais respirer SOUS L'EAU ?",
+     "on": "hero"
+    },
+    {
+     "who": "narr",
+     "text": "Et si tu choisissais ta VITESSE chaque matin ?",
+     "on": "hero"
+    }
+   ]
+  }
+ ],
+ "coherence": false
+}

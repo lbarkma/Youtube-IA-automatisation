@@ -1,0 +1,142 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de RÊVES ta MÈRE a abandonnés pour toi ? 🎸",
+ "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md) ; sujet « les sacrifices de maman » vérifié sur vidIQ (27/12). Texte original. Les deux choix se défendent : dernier rêve de Maman, ou promesse faite à Léa qui ne peut pas danser seule (leçon de MENSONGES, vote trop facile).",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "vers le 5 janvier 2027, à 12h",
+ "vote": "Tu fais quoi ? A : tu emmènes Maman chanter 🎸 / B : tu danses la finale avec Léa 💃",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "mere": "FA",
+  "lea": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la cuisine de Maman (placard vitré, guitare, boîte à biscuits, horloge), la piste de danse de la finale, la petite scène du concours ; à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "mere": "chair",
+    "lea": "door_k"
+   },
+   "note": "Maman ne reproche jamais rien ; le chiffre compte les rêves abandonnés, il monte à cause de toi",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de RÊVES ta MÈRE a abandonnés pour toi ?",
+     "show": "0 s : Maman fait la vaisselle, « 6 rêves » en rouge au-dessus d'elle ; derrière la vitre du placard, sa guitare couverte de poussière"
+    },
+    {
+     "who": "narr",
+     "text": "Le jour de ta naissance : un. Sa guitare, au placard.",
+     "show": "Maman jeune, toi bébé dans les bras ; la porte du placard se ferme sur la guitare"
+    },
+    {
+     "who": "narr",
+     "text": "Ton premier vélo : deux. Ses vacances à la mer.",
+     "show": "l'affiche de la mer se décroche, le vélo rouge prend sa place"
+    },
+    {
+     "who": "narr",
+     "text": "Tes études : six !",
+     "show": "le chiffre défile ; Maman compte des pièces la nuit"
+    },
+    {
+     "who": "mere",
+     "text": "[laughs] Mes rêves ? Oh, c'est loin, tout ça !",
+     "show": "elle balaie la question de la main"
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Maman… Ce soir, je danse la finale avec Léa. Il me faut un costume. Deux cents euros.",
+     "show": "il montre l'affiche de la finale"
+    },
+    {
+     "who": "mere",
+     "text": "[warmly] Bien sûr, mon cœur.",
+     "show": "elle ouvre une vieille boîte à biscuits et donne tout"
+    },
+    {
+     "who": "narr",
+     "text": "Sept.",
+     "show": "le chiffre tombe comme un coup"
+    },
+    {
+     "who": "hero",
+     "text": "[shocked] Sept ? Attends… t'as renoncé à quoi ?",
+     "show": "il se retourne, billets en main"
+    },
+    {
+     "who": "narr",
+     "text": "Dans la poubelle, un papier déchiré. Concours de chant. Ce soir, vingt heures.",
+     "show": "gros plan : le papier recollé, le nom de Maman dessus"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, tu comprends. Elle ne les a jamais oubliés, ses rêves. Elle te les a donnés, un par un.",
+     "show": "les sept rêves flottent autour d'elle et viennent vers toi"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Maman, prends ta guitare !",
+     "show": "il ouvre le placard, la poussière vole"
+    },
+    {
+     "who": "mere",
+     "text": "[surprised] Mais… ta finale ? C'est à la même heure !",
+     "show": "l'horloge : 19 h 40"
+    },
+    {
+     "who": "lea",
+     "text": "[worried] T'es où ?! Sans toi, je peux pas danser !",
+     "show": "Léa en costume, seule sur la piste, téléphone à l'oreille"
+    },
+    {
+     "who": "mere",
+     "text": "[softly] Va la rejoindre. Moi… j'ai l'habitude.",
+     "show": "elle repose la guitare en souriant, les yeux brillants"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et ta mère à toi… c'était quoi, son rêve ?",
+     "show": "gros plan de Maman, le chiffre 7 au-dessus d'elle"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu l'emmènes chanter. B : tu danses avec Léa.",
+     "show": "A : Maman sur scène, B : Léa sur la piste ; puis retour à la première image"
+    }
+   ]
+  }
+ ]
+}
