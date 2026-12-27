@@ -106,10 +106,12 @@ def assembler(PLAN, NEUF, old, spec, out, ici, neuf=None, decale=0, silences=Non
     for i, l in enumerate(L): print(i, l['who'], l['start'], l['end'], l['text'])
 
 
-def assembler_script(script, out, ici, neuf=None, scenes=None):
+def assembler_script(script, out, ici, neuf=None, scenes=None, complete=False, souffle=0):
     """Short aux voix toutes neuves : tout vient du script JSON (data/shorts-blender/…). Sans « neuf » : brouillon muet aux durées estimées,
     pour régler les plans avant de payer les voix ; les plans sont calés sur les mots, ils suivent tout seuls quand les vraies voix arrivent.
     scenes = [0, 1] : seulement ces scènes, à la suite (longue découpée en chapitres). Dans le script, "pause": 0.4 = silence joué après la réplique."""
     # "src": n et "mots": [[i, j], …] : la réplique reprend la voix n° n déjà payée, ou seulement ces mots-là (remontage sans crédit).
+    # complete=True : la bande a déjà une réplique par réplique du script, dans l'ordre (longue : exemples/dernier_humain/0_bande.py) ; « src » n'est plus lu.
+    # souffle : silence ajouté après chaque réplique, en plus de "pause" (TOI laisse respirer ; nos voix enchaînées donnaient 45 plans/min au lieu de 35).
     S = json.load(open(script))['scenes']; k = scenes or range(len(S)); L = [l for i in k for l in S[i]['lines']]; avant = sum(len(s['lines']) for s in S[:k[0]]); T = [re.sub(r'\[[^\]]*\]\s*', '', l['text']) for l in L]
-    assembler([(l['who'], l.get('src', i) if neuf else i) + ((None, l['mots']) if l.get('mots') else ()) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l['pause'] for i, l in enumerate(L) if l.get('pause')})
+    assembler([(l['who'], l.get('src', i) if neuf and not complete else i) + ((None, l['mots']) if l.get('mots') else ()) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l.get('pause', 0) + souffle for i, l in enumerate(L)})

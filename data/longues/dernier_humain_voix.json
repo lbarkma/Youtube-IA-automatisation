@@ -1,0 +1,1222 @@
+{
+ "title": "Et Si Tu Étais Le DERNIER HUMAIN Dans Un Monde De ROBOTS ?",
+ "test": true,
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "titre et angle validés par Bryan le 23/12/2026 (21h53) ; idée du dernier humain qui se fait passer pour un robot, histoire, scènes et retournements à nous",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "maman": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#f0803a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.24
+   },
+   "puce": {
+    "robot": true,
+    "top": "coat",
+    "color": "#ffc62e",
+    "pants": "#3a5a9a",
+    "girl": true,
+    "tall": 0.86
+   },
+   "turbine": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.12
+   },
+   "klaxon": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2f5fc0",
+    "pants": "#2a2f45",
+    "tall": 1.3
+   },
+   "boulon": {
+    "robot": true,
+    "top": "tshirt",
+    "color": "#f4f1ea",
+    "pants": "#4a4a52",
+    "tall": 1.3
+   },
+   "ampoule": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#2a7a78",
+    "pants": "#3a3a4a",
+    "tall": 1.28
+   },
+   "lea": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.2
+   },
+   "inspecteur": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2b2b3a",
+    "pants": "#1e1e2a",
+    "tall": 1.36
+   },
+   "cric": {
+    "robot": true,
+    "top": "tshirt",
+    "color": "#f4f1ea",
+    "pants": "#4a4a52",
+    "tall": 1.3
+   }
+  }
+ },
+ "miniature": {
+  "set": "portique",
+  "persos": [
+   "hero",
+   "inspecteur"
+  ],
+  "texte": "HUMAIN ?"
+ },
+ "voices": {
+  "maman": "FA",
+  "puce": "F",
+  "turbine": "EMuO6fFLrXKOryHzij6K",
+  "klaxon": "V",
+  "boulon": "33ritDQDbehrbmfcJgxF",
+  "ampoule": "AfbuxQ9DVtS4azaxN1W7",
+  "lea": "1A1lOhlOFIlPyxQ8NgiG",
+  "inspecteur": "H",
+  "cric": "pxxFz70W05uxgTBQoVxE"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "turbine": "b",
+    "boulon": "c",
+    "inspecteur": "d"
+   },
+   "lines": [
+    {
+     "who": "turbine",
+     "text": "[cheerful] Quel joli chapeau !",
+     "n": 2,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Sept heures quarante. À la boulangerie, on fait la queue pour des boulons chauds.",
+     "n": 34,
+     "cut": false
+    },
+    {
+     "who": "turbine",
+     "text": "[cheerful] Deux boulons bien cuits.",
+     "n": 35,
+     "cut": false
+    },
+    {
+     "who": "boulon",
+     "text": "[fake dismay] Oh non. J'ai encore raté une fournée.",
+     "n": 36,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Raté, chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Au beurre.",
+     "n": 37,
+     "cut": false
+    },
+    {
+     "who": "boulon",
+     "text": "[deadpan] Immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur.",
+     "n": 38,
+     "cut": false
+    },
+    {
+     "who": "boulon",
+     "text": "[whispers] Avec une serviette.",
+     "n": 39,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Tous les matins, il en rate un. Quel mauvais boulanger.",
+     "n": 40,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[playful] Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis-le en commentaire.",
+     "n": 41,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[suspicious] Huit heures douze. Un train arrive de la capitale. Il n'y a jamais de train de la capitale.",
+     "n": 42,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[low voice] Un robot en descend. Chapeau noir. Gants noirs. Grand manteau. En plein mois de juin.",
+     "n": 43,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[coldly] Inspecteur Zéro. D'après nos calculs, il reste UN humain sur Terre. Et il est dans cette ville.",
+     "n": 44,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Toute la gare fait « oh ».",
+     "n": 45,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Oh.",
+     "n": 46,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Il sort une machine. Elle compte les humains autour de lui. Elle affiche : deux.",
+     "n": 47,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[annoyed] Toujours un de trop. Je retire un. Voilà.",
+     "n": 48,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Il regarde la foule. Lentement. Il s'arrête sur toi.",
+     "n": 49,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "puce": "b",
+    "klaxon": "c",
+    "inspecteur": "d"
+   },
+   "lines": [
+    {
+     "who": "puce",
+     "text": "[excited] Monsieur ! Mon frère, il coule du front !",
+     "n": 50,
+     "cut": false
+    },
+    {
+     "who": "klaxon",
+     "text": "[panicked] TUT ! Tout le monde coule ! C'est la pluie !",
+     "n": 52,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[deadpan] Il n'y a pas un nuage.",
+     "n": 53,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Sur la place, il déballe une énorme bulle en verre.",
+     "n": 54,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[solemnly] N'ayez pas peur, pour l'humain. On va le PROTÉGER.",
+     "n": 55,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Deux mètres sur deux. Des murs en mousse. De la soupe tiède, trois fois par jour.",
+     "n": 56,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[curious] Et il sort quand ?",
+     "n": 57,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[coldly] Jamais. Dehors, il y a des escaliers.",
+     "n": 58,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[nostalgic] Les humains sont partis il y a cent ans. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+     "n": 59,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Depuis, chaque matin, Klaxon redresse la banderole.",
+     "n": 60,
+     "cut": false
+    },
+    {
+     "who": "klaxon",
+     "text": "[excited] C'est peut-être aujourd'hui ! TUT !",
+     "n": 61,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[coldly] Vendredi, dix-huit heures. Tout le monde passe au portique. Et celui qui cache l'humain sera remis à zéro.",
+     "n": 62,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[sad] Remis à zéro. Ta mère t'oublierait.",
+     "n": 63,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[playful] Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire. Il en manque beaucoup.",
+     "n": 64,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Lundi midi, à la fac. Les robots branchent leur câble au mur. Toi, tu branches le tien. Dans ta poche.",
+     "n": 65,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "lea": "b",
+    "inspecteur": "c",
+    "ampoule": "d"
+   },
+   "lines": [
+    {
+     "who": "lea",
+     "text": "[shyly] C'est libre ? [hiccups] Hic !",
+     "n": 66,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[dreamy] Léa. Modèle récent. Des yeux incroyables. Et un petit bug de son.",
+     "n": 67,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[curious] Tu as fait « hic » ?",
+     "n": 68,
+     "cut": false
+    },
+    {
+     "who": "lea",
+     "text": "[quickly] Non.",
+     "n": 69,
+     "cut": false
+    },
+    {
+     "who": "lea",
+     "text": "[hiccups] Hic.",
+     "n": 70,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[curious] Tu ne manges pas ?",
+     "n": 71,
+     "cut": false
+    },
+    {
+     "who": "lea",
+     "text": "[hesitant] J'ai déjà… chargé. Et toi, ta pile, elle sent la fraise.",
+     "n": 72,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] C'est une pile bio.",
+     "n": 73,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] L'inspecteur passe entre les tables. Sa machine affiche : trois.",
+     "n": 74,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[annoyed] Trois ? N'importe quoi.",
+     "n": 75,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Il lui donne une claque. À la machine. Toi, tu avales ta pile. Tout rond.",
+     "n": 76,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Mardi. Histoire des humains. Le professeur Ampoule te montre une brosse à dents.",
+     "n": 77,
+     "cut": false
+    },
+    {
+     "who": "ampoule",
+     "text": "[professorial] Ceci servait à peindre l'intérieur de la bouche.",
+     "n": 78,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[deadpan] Tu ne dis rien. C'est très dur.",
+     "n": 79,
+     "cut": false
+    },
+    {
+     "who": "ampoule",
+     "text": "[professorial] L'humain dort huit heures. Puis il dit qu'il est fatigué.",
+     "n": 80,
+     "cut": false
+    },
+    {
+     "who": "ampoule",
+     "text": "[fascinated] L'humain rit avec les dents. Il fuit par les yeux. Et parfois, il explose par le nez.",
+     "n": 81,
+     "cut": false
+    },
+    {
+     "who": "ampoule",
+     "text": "[professorial] Cela fait : A, T, C, H, O, U, M.",
+     "n": 82,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Deux cents robots le notent. Personne ici ne l'a jamais entendu en vrai.",
+     "n": 83,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Le chauffage est à fond. Ta peinture coule sur ta feuille. Une goutte. Deux gouttes.",
+     "n": 84,
+     "cut": false
+    },
+    {
+     "who": "ampoule",
+     "text": "[innocently] Il fait un peu chaud, non ?",
+     "n": 85,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Il ouvre toutes les fenêtres. Il allume la climatisation. Le prof se met à geler.",
+     "n": 86,
+     "cut": false
+    },
+    {
+     "who": "ampoule",
+     "text": "[shivering] V-v-voilà. On est b-b-bien.",
+     "n": 87,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Mercredi. Mauvaise surprise : contrôle technique obligatoire. Avec un vrai mécanicien.",
+     "n": 88,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "cric": "b",
+    "maman": "c",
+    "puce": "d"
+   },
+   "lines": [
+    {
+     "who": "cric",
+     "text": "[gruff] Ouvrez le capot.",
+     "n": 89,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Il est… coincé.",
+     "n": 90,
+     "cut": false
+    },
+    {
+     "who": "cric",
+     "text": "[surprised] Ouvrez la bouche, alors. Oh. C'est humide, là-dedans.",
+     "n": 91,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] C'est la climatisation.",
+     "n": 92,
+     "cut": false
+    },
+    {
+     "who": "cric",
+     "text": "[suspicious] Et ces deux trous, sous les yeux ?",
+     "n": 93,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[quickly] Aération.",
+     "n": 94,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Il pose son oreille sur ton carton. Ton cœur tape comme un marteau.",
+     "n": 95,
+     "cut": false
+    },
+    {
+     "who": "cric",
+     "text": "[suspicious] Hum. Je connais ce bruit.",
+     "n": 96,
+     "cut": false
+    },
+    {
+     "who": "cric",
+     "text": "[deadpan] Courroie. Rien de grave.",
+     "n": 97,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Il tamponne ta feuille. « Bon pour le service. » Il ne regarde même pas ce qu'il tamponne.",
+     "n": 98,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Quel mauvais mécanicien.",
+     "n": 99,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Mercredi soir. Pour tromper le portique, il faut cacher trois choses.",
+     "n": 100,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[determined] Un : tu es chaud.",
+     "n": 101,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "Deux kilos de petits pois surgelés. Dans le pull.",
+     "n": 102,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[shivering] C'est f-f-froid.",
+     "n": 103,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[determined] Deux : ton cœur fait du bruit.",
+     "n": 104,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Un gros réveil autour du cou. Tic, tac. On n'entend plus que lui.",
+     "n": 105,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[softly] Trois : tu pleures.",
+     "n": 106,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[proudly] Moi ? Je pleure jamais.",
+     "n": 107,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Elle te chante la chanson de quand tu étais petit.",
+     "n": 108,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[crying softly] C'est… c'est les petits pois.",
+     "n": 109,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+     "n": 110,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[whispers] Ça fait poum poum.",
+     "n": 111,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[whispers] C'est mon moteur.",
+     "n": 112,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[tenderly] Le mien, il fait bzzz. Le tien, il est plus joli.",
+     "n": 113,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[softly] Puce ! C'est un secret. Tu le dis à personne.",
+     "n": 114,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[whispers] À personne.",
+     "n": 115,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Elle le jure sur sa batterie.",
+     "n": 116,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[deadpan] Jeudi, huit heures. Elle l'a dit à tout le monde.",
+     "n": 117,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[shouting] [excited] Et même que mon frère, il a un POUM POUM !",
+     "n": 118,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[deadpan] Toute la boulangerie s'arrête. Même, le grille-pain.",
+     "n": 119,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "boulon": "b",
+    "klaxon": "c",
+    "turbine": "d"
+   },
+   "lines": [
+    {
+     "who": "boulon",
+     "text": "[nervous] Moi aussi. J'ai un poum poum. C'est… mon four.",
+     "n": 120,
+     "cut": false
+    },
+    {
+     "who": "klaxon",
+     "text": "[panicked] Moi aussi ! TUT ! Depuis hier !",
+     "n": 121,
+     "cut": false
+    },
+    {
+     "who": "turbine",
+     "text": "[cheerful] Quel poum poum !",
+     "n": 122,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "cric": "b",
+    "puce": "c",
+    "maman": "d"
+   },
+   "lines": [
+    {
+     "who": "cric",
+     "text": "[deadpan] Courroie. Rien de grave.",
+     "n": 123,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Onze clients. Onze poum poum. Quelle épidémie.",
+     "n": 124,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Tu ressors avec ton croissant raté. Tu te dis que ces robots sont vraiment bêtes.",
+     "n": 125,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Jeudi soir. Dernier essai, sous le détecteur de fumée. Il sonne.",
+     "n": 126,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[discouraged] Tu recommences. Il sonne. Tu passes en rampant. Il sonne plus fort.",
+     "n": 127,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[worried] Maman ? Si le monsieur trouve l'humain, il efface qui ?",
+     "n": 128,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[gently] Personne, ma Puce. Au lit !",
+     "n": 129,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Elle ment très bien, ta mère. Mais ses mains tremblent. Un robot, ça ne tremble pas.",
+     "n": 130,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[sad] Demain, si tu sonnes, elle ne saura plus ton prénom.",
+     "n": 131,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[sad] Sauf si tu n'es plus là.",
+     "n": 132,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[sad] [softly] Vingt-trois heures cinquante. La gare est vide. Tu as un sac, une passoire, et un billet pour n'importe où.",
+     "n": 133,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Tu passes devant les consignes. La douze. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée.",
+     "n": 134,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Tu as toujours la clé autour du cou. À côté, la onze est ouverte. La treize aussi. Vides.",
+     "n": 135,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[tenderly] Tu as oublié tes petits pois.",
+     "n": 136,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[sad] [trembling voice] Si je reste, ils t'effacent. Tu m'oublieras.",
+     "n": 137,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[tenderly] Tu tenais dans ma main. J'étais programmée pour garder des enfants. Mais des enfants, il n'y en avait plus.",
+     "n": 138,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[emotional] [softly] Ils peuvent effacer ma mémoire. Toi, je t'ai rangé ailleurs.",
+     "n": 139,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Le train part. Sans toi.",
+     "n": 140,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[softly] Tu trembles.",
+     "n": 141,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[tenderly] C'est un vieux modèle.",
+     "n": 142,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Vendredi, dix-huit heures. 412 robots font la queue. Il manque juste Léa. En panne, paraît-il.",
+     "n": 143,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] À chaque passage, l'écran compte. Un. Il retire un. Vert. Suivant.",
+     "n": 144,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Sous ton carton : deux kilos de petits pois. Autour de ton cou : tic, tac.",
+     "n": 145,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Tu connais la suite. Ton ventre gargouille.",
+     "n": 147,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Un petit pois roule par terre. Puis deux. Puis tous.",
+     "n": 150,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] L'écran devient rouge. Il affiche : deux.",
+     "n": 151,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "inspecteur": "b",
+    "boulon": "c",
+    "klaxon": "d"
+   },
+   "lines": [
+    {
+     "who": "inspecteur",
+     "text": "[coldly] Deux. Moins un. Il en reste un. Ici.",
+     "n": 152,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[panicked] Moins un ? Pas le temps de réfléchir. Un petit pois gelé remonte dans ta manche. Et ton nez te pique.",
+     "n": 153,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[panicked] Non. Non non non. A… a…",
+     "n": 154,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[sneezes] [shouting] ATCHOUM !",
+     "n": 155,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] 412 têtes se tournent vers toi. Ta passoire tombe. Elle roule. Longtemps.",
+     "n": 156,
+     "cut": false
+    },
+    {
+     "who": "boulon",
+     "text": "[deadpan] A-tchoum.",
+     "n": 157,
+     "cut": false
+    },
+    {
+     "who": "boulon",
+     "text": "[deadpan] Pardon. C'était moi.",
+     "n": 158,
+     "cut": false
+    },
+    {
+     "who": "klaxon",
+     "text": "[shouting] A-tchoum ! TUT ! C'était moi !",
+     "n": 159,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "turbine": "b",
+    "ampoule": "c",
+    "cric": "d"
+   },
+   "lines": [
+    {
+     "who": "turbine",
+     "text": "[cheerful] Quel atchoum ! C'était moi.",
+     "n": 160,
+     "cut": false
+    },
+    {
+     "who": "ampoule",
+     "text": "[professorial] A, T, C, H, O, U, M. Moi.",
+     "n": 161,
+     "cut": false
+    },
+    {
+     "who": "cric",
+     "text": "[deadpan] Atchoum. Courroie.",
+     "n": 162,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "puce": "b",
+    "boulon": "c",
+    "klaxon": "d"
+   },
+   "lines": [
+    {
+     "who": "puce",
+     "text": "[excited] Atchoum, atchoum, atchoum ! Ça fait trois !",
+     "n": 163,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Et toute la queue s'y met. 412 robots qui éternuent. Très, très mal.",
+     "n": 164,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[amazed] [softly] Vous… vous saviez ?",
+     "n": 165,
+     "cut": false
+    },
+    {
+     "who": "boulon",
+     "text": "[tenderly] Mon grand. C'est une PASSOIRE.",
+     "n": 166,
+     "cut": false
+    },
+    {
+     "who": "boulon",
+     "text": "[warmly] Cinquante ans que je suis boulanger. Tu crois que je rate un croissant par jour ? Avec une serviette ?",
+     "n": 167,
+     "cut": false
+    },
+    {
+     "who": "klaxon",
+     "text": "[proudly] Onze ans que j'enlève les piles du détecteur. Tous les matins. TUT.",
+     "n": 168,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "ampoule": "b",
+    "cric": "c",
+    "maman": "d"
+   },
+   "lines": [
+    {
+     "who": "ampoule",
+     "text": "[proudly] J'ai gelé deux cents étudiants.",
+     "n": 169,
+     "cut": false
+    },
+    {
+     "who": "cric",
+     "text": "[deadpan] Sur ta fiche, j'ai écrit : GRILLE-PAIN.",
+     "n": 170,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[emotional] Maman ? Tu leur avais dit ?",
+     "n": 171,
+     "cut": false
+    },
+    {
+     "who": "maman",
+     "text": "[tenderly] À personne. Ils ont tous deviné. Le premier jour.",
+     "n": 172,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[emotional] [softly] Dix-neuf ans. Tu croyais te cacher d'eux. C'est eux qui te cachaient.",
+     "n": 173,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "turbine": "b",
+    "inspecteur": "c",
+    "puce": "d"
+   },
+   "lines": [
+    {
+     "who": "turbine",
+     "text": "[emotional] Cent ans qu'on garde la maison. Tu es le premier à rentrer.",
+     "n": 174,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[coldly] Vous l'avez caché. Tous. La loi dit que je dois tous vous effacer.",
+     "n": 175,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[curious] Sa voix fait un drôle de bruit. Derrière lui, l'écran affiche toujours deux.",
+     "n": 176,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[suspicious] Tout à l'heure, vous avez dit « moins un ». C'est qui, le un ?",
+     "n": 177,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[tense] Il recule. Une goutte coule sous son chapeau.",
+     "n": 178,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[innocently] Monsieur. Vous coulez du front.",
+     "n": 179,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[slowly] Il enlève un gant. Puis l'autre. Puis le chapeau. Puis… la tête.",
+     "n": 180,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amazed] Dessous, il y a un homme. Les cheveux en pétard, et le nez rouge.",
+     "n": 181,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[sneezes] Atchoum.",
+     "n": 182,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[tired] [softly] Trente ans que je cherche. Inspecteur, c'est le seul métier où on a le droit de chercher un humain.",
+     "n": 183,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[emotional] La bulle, c'est leur loi. Moi, je voulais te trouver avant eux. Je voulais juste ne plus être le dernier.",
+     "n": 184,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amazed] [softly] Autour de son cou, il y a une clé. Numéro onze.",
+     "n": 185,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[happy] Le soir, tout le quartier est chez toi. Monsieur Boulon a raté quarante croissants.",
+     "n": 186,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[amused] L'inspecteur remplit son rapport. « Humains trouvés : zéro. Machine cassée. »",
+     "n": 187,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "klaxon": "b",
+    "puce": "c",
+    "inspecteur": "d"
+   },
+   "lines": [
+    {
+     "who": "klaxon",
+     "text": "[curious] Et la bulle ? TUT ?",
+     "n": 188,
+     "cut": false
+    },
+    {
+     "who": "puce",
+     "text": "[excited] C'est MON trampoline !",
+     "n": 189,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Ta mère sert la soupe. Deux assiettes, au lieu d'une. Ses mains ne tremblent plus.",
+     "n": 190,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[emotional] [softly] Sur le frigo, il y a toujours le vieux mot. « On revient vite. » Dessous, elle a écrit : « Il est rentré. »",
+     "n": 191,
+     "cut": false
+    },
+    {
+     "who": "hero",
+     "text": "[softly] Alors, on est deux.",
+     "n": 192,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[warmly] Oui, on est deux.",
+     "n": 193,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[curious] Sur la table, la machine fait bip. L'écran affiche : trois.",
+     "n": 194,
+     "cut": false
+    },
+    {
+     "who": "inspecteur",
+     "text": "[amused] Elle est vraiment mal réglée.",
+     "n": 195,
+     "cut": false
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] La porte est restée ouverte. Et dans l'entrée, tout doucement…",
+     "n": 196,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "lea": "b"
+   },
+   "lines": [
+    {
+     "who": "lea",
+     "text": "[hiccups] Hic.",
+     "n": 197,
+     "cut": false
+    }
+   ]
+  }
+ ],
+ "coherence": false,
+ "format": "short",
+ "short": true,
+ "music": false,
+ "voix_seules": "Répliques nouvelles de dernier_humain_v2.json (n = numéro dans la v2), indications de jeu Eleven v4, nombres en lettres. Les autres viennent de dernier_humain_min1."
+}

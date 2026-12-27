@@ -59,7 +59,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 - Remonter une histoire sans racheter de voix : dans le JSON du script, `"src": n` reprend la réplique n déjà enregistrée et `"mots": [[i, j], …]` n'en garde
   que ces mots (`voix_main.extraits`, coupe à l'endroit le plus calme). Vérifier les coupes sur un spectrogramme.
 
-- Objets animables de `decor_lieux_robots.py` : `passoire_3d` (roule en tournant autour de Y), `melon_3d`, `gant_3d`, `tete_robot`, `petits_pois(fps, t0, départ, vers)` (tombent et roulent), `machine_3d(fps, pos, bascule)` (écran 2 puis 3), `detecteur_fumee(pos, fps, sonne=[[t0, t1]])`, `couveuse(pos)`, `pile`. `V._affiche(...)` + `image(...)` = n'importe quel papier lisible en gros plan.
+- Objets animables de `decor_lieux_robots.py` : `passoire_3d` (roule en tournant autour de Y), `reveil_3d` (le gros réveil rouge, il roule autour de Y), `melon_3d`, `gant_3d`, `tete_robot`, `petits_pois(fps, t0, départ, vers)` (tombent et roulent), `machine_3d(fps, pos, bascule)` (écran 2 puis 3), `detecteur_fumee(pos, fps, sonne=[[t0, t1]])`, `couveuse(pos)`, `pile`. `V._affiche(...)` + `image(...)` = n'importe quel papier lisible en gros plan.
 - Vapeur : `effets_toi.vapeur(fps, pos, [[t0, t1]])` (filets ondulés dessinés). `fumee()` fait des boules blanches visibles dès que le plan est serré.
 - Mains (24/12) : `pouce` et `index_haut` ont été redessinés dans `toi2d.glove` parce que, vus de près, on lisait un doigt d'honneur. Un geste à un seul doigt se vérifie toujours en gros plan.
 - `collier='12'` (clé de consigne) se lit à l'endroit même quand la carte est retournée.
@@ -89,6 +89,23 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Réplique ajoutée après coup dans un chapitre déjà réglé : `Temps(__file__, ajouts=(2,))` la sort de la numérotation (`m.AJ[0]`), les autres gardent leur numéro.
 - `montage_chap.py chN` écrit `montage.json` et la demande de rendu GitHub. Contrôle avant rendu : milieu, début (4 %) et fin (95 %) de chaque plan.
 
+### Rendu rapide et par lots d'une longue (27/12)
+
+- `.github/blender_scene.json` : `"ech": 5, "debruit": "FAST"` = environ 37 s par image en 1080p au lieu de 67, écart invisible (comparé côte à côte sur deux décors).
+- Un long chapitre se rend en lots d'environ 115 images par machine (`"sans_montage": true`), puis un dernier rendu `"completer": true` + `"base": [tous les lots]` ne calcule que les images absentes et fait le montage.
+- Refaire quelques plans : `"rendus"` ne liste que ces images et `"base"` les lots d'avant, du plus ancien au plus récent (le plus récent gagne).
+- Relire chaque chapitre sur planches (1 image sur 6 + la 1re de chaque plan), puis regarder image par image les endroits où quelque chose tombe, se pose ou change de main.
+
+### Voix d'une longue (26/12)
+
+- Un personnage = une voix. Deux personnages qui partagent une voix se confondent dès qu'ils sont dans la même scène : vérifier la table des voix avant d'enregistrer.
+- Réécouter sans oreille : `.github/ecoute.json` `{"noms": ["NOM"]}` lance `ecouter-voix.yml` (Whisper, 0 crédit) et écrit `NOM.ecoute.json` (texte entendu, score, date de chaque mot). Copier le fichier dans `data/longues/voix/` : seules les répliques nouvelles sont réécoutées ensuite. Score bas = réplique à lire ; un « hic » ou un « atchoum » mal transcrit se contrôle au volume, il n'est pas forcément raté.
+- `exemples/dernier_humain/0_bande.py` : une seule bande dans l'ordre du script, à partir de plusieurs enregistrements, effet robot par personnage, mots datés par la réécoute (bien plus juste que l'estimation).
+- `assembler_script(…, complete=True, souffle=.16)` : la bande a déjà toutes les répliques ; `souffle` ajoute un petit silence après chacune.
+- `exemples/dernier_humain/6_longue.py images voix sortie` : tous les chapitres au même volume, −14 LUFS, plus `fond.m4a` (sans voix) et `repliques.json` pour les autres langues.
+- `.github/monter_longue.json` → `scripts/monter_longue.py` : chapitres + son, couleurs bt709 pour YouTube, dépose l'asset final. Puis `scripts/blender/planche_son.py video repliques.json dossier` : une image par réplique avec son texte, à regarder en entier avant de publier.
+- Rendu partagé avec un autre fil : `"machines": 10` dans `.github/blender_scene.json`.
+
 ### Son d'un chapitre de longue (24/12)
 
 - `exemples/dernier_humain/son_chap.py chN muet.mp4 voix.wav sortie.mp4` mixe voix, bruits, musique et ambiances du fichier `chN/sons.py` (listes `B`, `MUS`, `AMB`). `--essai out.wav` vérifie sans voix ni image que chaque mot cité existe et que rien ne tombe hors du chapitre.
@@ -111,6 +128,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 ## Pièges
 
 - Deux cartes à moins de 8 cm l'une de l'autre en profondeur se traversent. Devant un meuble (frigo, mur), baisser `cartes_toi.INCLINE_MAX`.
+- Un tissu (serviette, nappe, foulard) ne tombe jamais raide : `physique_toi.tissu_tombe(nom, centre, taille, mats, dessous, f0, f1, bord=, retire=)`. Il plane, épouse ce qu'il recouvre, pend au bord, et retombe à plat quand on prend l'objet qui était dessous.
 - Un bras trop bas est caché par la table : monter les mains au-dessus du plateau.
 - Le chiffre doit être déjà en place à la 1re image : `final_short.py` s'en occupe.
 - Pousser `.github/blender_scene.json` ou `.github/rendu3d.json` lance un rendu. Plusieurs rendus d'une même branche peuvent tourner ensemble (20 machines au total).
@@ -131,6 +149,7 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Lecture de la frise lente (1 s par image dans un grand décor) : `scene_main.sans_decor` met de côté tout ce qui ne bouge pas pendant `orienter` (260 s → moins de 90 s sur la place).
 - Deux cartes qui se touchent (câlin) : au moins 0,18 m d'écart en y, sinon l'une coupe le visage de l'autre d'un trait vertical.
 - Un décor dont la lettre n'est pas dans `temps.py` dessinait toutes les cartes de la vidéo pour rien : `Scene` s'arrête maintenant avec un message.
+- Coup, claque, choc sur du dur : `FX.choc(sc, fps, t0, pos)` (étoile de BD cernée d'encre + traits), jamais `poussiere` en couleur (on voit des boules jaunes). Geste `claque` (cartes_toi.js) : le bras traverse le corps et tape l'objet tenu par l'autre main ; étoile posée sur cet objet. Exemple : dernier_humain/ch3 plans i1 et i2.
 - Nuage d'impact en gros plan : `FX.poussiere(..., ecart=.6)`, sinon on voit des boules blanches séparées.
 - Grand objet tenu qui cache le pouce ou l'écran : 4e valeur de l'objet dans `cartes_toi.js` = `bord` (part de la largeur entre la main et le centre, 0.34 par défaut, 0.45 = tenu par le bord). Les copies en miroir `nom_m` la gardent.
 - Visage bleu à l'ombre : un héros au visage peint placé à l'ombre a besoin de sa propre carte `RO.hero('hero_o', ombre=True)`, visible seulement pendant ces plans.
@@ -140,3 +159,15 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Une carte de personnage change d'allure en cours de scène (chapeau, gants ôtés) : une carte par tenue (`RO.inspecteur(nom, chapeau=False, gants=False)`), et `seulement` pour n'en montrer qu'une.
 - Relire le DÉBUT et la FIN de chaque plan, pas seulement le milieu : un bras coupé par une porte ou un pilier devant la caméra n'apparaît souvent qu'à un bout.
 - Les plans s'écrivent dans l'ordre du temps dans `3_scene.py` (sinon « plans dans le désordre »).
+
+## Miniature d'une longue (27/12, « dernier humain »)
+
+- `exemples/dernier_humain/miniature/` : `1_image.py` (vrai décor, vrais persos, une image + une 2e passe des deux persos
+  principaux sur fond transparent) puis `2_texte.py` (couleurs franches, liseré blanc, deux étiquettes opposées avec flèches,
+  gouttes, traits de surprise, 1280 × 720). Codes repris des miniatures de TOI : deux persos énormes à mi-corps, un duo
+  d'étiquettes qui raconte l'idée (« HUMAIN » / « 412 ROBOTS »), témoins choqués derrière. Aucun crédit d'image.
+- `coule: [[-200, fin]]` sur un perso peint : tout le visage déteint (peau blanche, peinture qui pend du front).
+- Pour isoler des persos : RETIRER les autres objets (les cacher ne suffit pas, les voyants ont une visibilité animée).
+- **27/12, Bryan : la miniature d'une longue n'est JAMAIS une image du moteur.** Elle est illustrée avec Runware
+  (`scripts/miniature_runware.py`, une seule image), avec deux vraies miniatures de TOI en référence de style. L'image Blender
+  ci-dessus sert seulement de référence pour que la miniature montre les vrais personnages de la vidéo.

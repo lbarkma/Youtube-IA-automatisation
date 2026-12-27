@@ -453,7 +453,8 @@
     },
     {
      "who": "turbine",
-     "text": "Quel temps !"
+     "text": "Quel temps !",
+     "src": 26
     },
     {
      "who": "klaxon",
@@ -542,7 +543,8 @@
     },
     {
      "who": "lea",
-     "text": "C'est libre ? Hic."
+     "text": "C'est libre ? Hic.",
+     "pause": 0.4
     },
     {
      "who": "narr",
@@ -1276,7 +1278,7 @@
     },
     {
      "who": "inspecteur",
-     "text": "On est deux.",
+     "text": "Oui, on est deux.",
      "pause": 0.5
     },
     {

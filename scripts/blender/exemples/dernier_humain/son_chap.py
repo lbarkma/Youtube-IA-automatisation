@@ -1,5 +1,6 @@
 """Son final d'un chapitre : voix + bruitages + musique + ambiances de chN/sons.py.
 python son_chap.py ch3 <montage muet.mp4> <voix.wav> <sortie.mp4>
+python son_chap.py ch3 --pistes <voix.wav> <dossier>      → dossier/ch3.mix.wav et ch3.fond.wav (le même sans la voix), pour 6_longue.py
 python son_chap.py ch3 --essai sortie.wav      (sans voix ni image : vérifie que chaque mot cité existe et que rien ne tombe hors du chapitre)
 Tout est calé sur les mots et les plans : le fichier sons.py ne change pas quand les vraies voix remplacent le minutage estimé."""
 import importlib.util, subprocess, sys, tempfile
@@ -18,5 +19,7 @@ if __name__ == '__main__':
     m, D, pause = charger(sys.argv[1]); sortie = sys.argv[-1]; print(f'{sys.argv[1]} : {len(m.B)} bruits, {len(m.MUS)} musiques, {pause:.0f} s sans musique sur {D:.0f}')
     if sys.argv[2] == '--essai':
         muet = tempfile.mkdtemp() + '/v.wav'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono', '-t', str(D), muet], check=True); ST.ecrire(FS.mixer(muet, D, m.B, m.AMB, m.MUS, 104), sortie); sys.exit()
+    if sys.argv[2] == '--pistes':
+        mix, fond = FS.mixer(sys.argv[3], D, m.B, m.AMB, m.MUS, 104, fond=True); [ST.ecrire(x, f'{sortie}/{sys.argv[1]}.{n}.wav') for n, x in (('mix', mix), ('fond', fond))]; sys.exit()
     src, voix = sys.argv[2:4]; son = tempfile.mkdtemp() + '/s.wav'; ST.ecrire(FS.mixer(voix, D, m.B, m.AMB, m.MUS, 104), son)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-i', son, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-map_metadata', '-1', '-movflags', '+faststart', '-shortest', sortie], check=True)

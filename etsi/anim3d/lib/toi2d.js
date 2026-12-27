@@ -452,6 +452,13 @@ function peintureTete(g, { H, hc, rxH, ryH, back }) {
 // La sueur emporte la peinture : les coulures descendent du front, la peau blanche apparaît derrière. u = secondes depuis le début.
 function peintureCoule(g, u, col, { H, hc, rxH, ryH, turn = 0 }) {   // jamais sur un œil ni sur la bouche : coulures sur la joue libre, du côté opposé au regard
   g.save(); g.beginPath(); g.ellipse(H.cx, hc, rxH - 3, ryH - 3, 0, 0, Math.PI * 2); g.clip();
+  if (u >= 100) {   // tout le visage déteint (miniature) : peau blanche, la peinture ne tient plus qu'au front et sur un côté, et pend en gouttes
+    const X = (a) => H.cx + a * rxH, Y = (b) => hc + b * ryH, s = turn < 0 ? -1 : 1, y0 = Y(-0.36);
+    const gouttes = [[-0.93, 0.52, 0.15], [-0.60, 0.16, 0.085], [-0.32, -0.08, 0.075], [-0.02, 0.0, 0.08], [0.30, -0.09, 0.075], [0.60, 0.06, 0.085], [0.93, 0.80, 0.16]];
+    shape(g, c => c.rect(X(-1.1), Y(-1.1), 2.2 * rxH, 2.2 * ryH), WHITE_HEAD, 0, 0);
+    const d = (c) => { c.moveTo(X(-1.15 * s), Y(-1.1)); c.lineTo(X(-1.15 * s), y0); for (const [a, b, w] of gouttes) { const x0 = X((a - w) * s), x1 = X((a + w) * s), r = w * rxH; c.quadraticCurveTo(x0, y0, x0, Math.min(Y(b) - r, y0 + 999)); c.bezierCurveTo(x0, Y(b) + r * 0.7, x1, Y(b) + r * 0.7, x1, Y(b) - r); c.quadraticCurveTo(x1, y0, X((a + w + 0.05) * s), y0); } c.lineTo(X(1.15 * s), y0); c.lineTo(X(1.15 * s), Y(-1.1)); c.closePath(); };
+    shape(g, d, col, 7); g.restore(); return;
+  }
   for (const [a, l, d, w] of (turn > 0.15 ? [[-0.88, 0.80, 0.1, 19], [-0.62, 1.12, 0, 21], [0.88, 0.34, 0.05, 19]] : turn < -0.15 ? [[0.88, 0.80, 0.1, 19], [0.62, 1.12, 0, 21], [-0.88, 0.34, 0.05, 19]] : [[-0.86, 0.98, 0, 20], [0.86, 0.80, 0.05, 21]])) {
     const k = Math.min(1, Math.max(0, 0.45 + (u - d) / 1.6)), x0 = H.cx + a * rxH, y0 = hc - ryH * 0.48, y1 = y0 + l * k * ryH;
     stroke(g, [[x0, y0], [x0 + 3, (y0 + y1) / 2], [x0, y1]], w, WHITE_HEAD); ell(g, x0, y1 + 3, w * 0.72, w * 0.95, mul(col, 0.86), 5); }
