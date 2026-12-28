@@ -1,0 +1,273 @@
+{
+ "duration": 16.54,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Puis ton téléphone vibre. Papa vient d'appuyer sur le mauvais bouton.",
+   "start": 0.0,
+   "end": 3.12,
+   "words": [
+    {
+     "word": "Puis",
+     "start": 0.0,
+     "end": 0.283
+    },
+    {
+     "word": "ton",
+     "start": 0.283,
+     "end": 0.496
+    },
+    {
+     "word": "téléphone",
+     "start": 0.496,
+     "end": 1.133
+    },
+    {
+     "word": "vibre.",
+     "start": 1.133,
+     "end": 1.39
+    },
+    {
+     "word": "Papa",
+     "start": 1.39,
+     "end": 1.58
+    },
+    {
+     "word": "vient",
+     "start": 1.58,
+     "end": 1.817
+    },
+    {
+     "word": "d'appuyer",
+     "start": 1.817,
+     "end": 2.244
+    },
+    {
+     "word": "sur",
+     "start": 2.244,
+     "end": 2.397
+    },
+    {
+     "word": "le",
+     "start": 2.397,
+     "end": 2.499
+    },
+    {
+     "word": "mauvais",
+     "start": 2.499,
+     "end": 2.855
+    },
+    {
+     "word": "bouton.",
+     "start": 2.855,
+     "end": 3.12
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Deux cent douze messages. Un chaque soir. Jamais envoyés.",
+   "start": 3.41,
+   "end": 6.63,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 3.41,
+     "end": 3.718
+    },
+    {
+     "word": "cent",
+     "start": 3.718,
+     "end": 4.026
+    },
+    {
+     "word": "douze",
+     "start": 4.026,
+     "end": 4.411
+    },
+    {
+     "word": "messages.",
+     "start": 4.411,
+     "end": 5.037
+    },
+    {
+     "word": "Un",
+     "start": 5.037,
+     "end": 5.2
+    },
+    {
+     "word": "chaque",
+     "start": 5.2,
+     "end": 5.688
+    },
+    {
+     "word": "soir.",
+     "start": 5.688,
+     "end": 6.095
+    },
+    {
+     "word": "Jamais",
+     "start": 6.095,
+     "end": 6.324
+    },
+    {
+     "word": "envoyés.",
+     "start": 6.324,
+     "end": 6.63
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Jour douze. Tu manges bien, au moins ?",
+   "start": 7.07,
+   "end": 9.35,
+   "words": [
+    {
+     "word": "Jour",
+     "start": 7.07,
+     "end": 7.396
+    },
+    {
+     "word": "douze.",
+     "start": 7.43,
+     "end": 7.938
+    },
+    {
+     "word": "Tu",
+     "start": 8.302,
+     "end": 8.354
+    },
+    {
+     "word": "manges",
+     "start": 8.366,
+     "end": 8.549
+    },
+    {
+     "word": "bien,",
+     "start": 8.561,
+     "end": 8.711
+    },
+    {
+     "word": "au",
+     "start": 8.723,
+     "end": 8.85
+    },
+    {
+     "word": "moins ?",
+     "start": 8.862,
+     "end": 9.338
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Jour cent. Je t'ai gardé du gâteau.",
+   "start": 9.74,
+   "end": 11.84,
+   "words": [
+    {
+     "word": "Jour",
+     "start": 9.74,
+     "end": 10.239
+    },
+    {
+     "word": "cent.",
+     "start": 10.239,
+     "end": 10.863
+    },
+    {
+     "word": "Je",
+     "start": 10.863,
+     "end": 10.963
+    },
+    {
+     "word": "t'ai",
+     "start": 10.963,
+     "end": 11.162
+    },
+    {
+     "word": "gardé",
+     "start": 11.162,
+     "end": 11.41
+    },
+    {
+     "word": "du",
+     "start": 11.41,
+     "end": 11.506
+    },
+    {
+     "word": "gâteau.",
+     "start": 11.506,
+     "end": 11.84
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Jour deux cent onze. Tu me manques, mon grand.",
+   "start": 12.23,
+   "end": 14.65,
+   "words": [
+    {
+     "word": "Jour",
+     "start": 12.23,
+     "end": 12.457
+    },
+    {
+     "word": "deux",
+     "start": 12.479,
+     "end": 12.706
+    },
+    {
+     "word": "cent",
+     "start": 12.728,
+     "end": 12.955
+    },
+    {
+     "word": "onze.",
+     "start": 12.977,
+     "end": 13.253
+    },
+    {
+     "word": "Tu",
+     "start": 13.605,
+     "end": 13.64
+    },
+    {
+     "word": "me",
+     "start": 13.654,
+     "end": 13.689
+    },
+    {
+     "word": "manques,",
+     "start": 13.703,
+     "end": 13.885
+    },
+    {
+     "word": "mon",
+     "start": 13.899,
+     "end": 14.135
+    },
+    {
+     "word": "grand.",
+     "start": 14.149,
+     "end": 14.636
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Papa…",
+   "start": 15.49,
+   "end": 16.09,
+   "words": [
+    {
+     "word": "Papa…",
+     "start": 15.49,
+     "end": 16.09
+    }
+   ]
+  }
+ ]
+}

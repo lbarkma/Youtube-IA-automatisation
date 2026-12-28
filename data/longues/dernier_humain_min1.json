@@ -1,0 +1,375 @@
+{
+ "title": "Et Si Tu Étais Le DERNIER HUMAIN Dans Un Monde De ROBOTS ?",
+ "test": true,
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "titre et angle validés par Bryan le 23/12/2026 (21h53) ; idée du dernier humain qui se fait passer pour un robot, histoire, scènes et retournements à nous",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "maman": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#f0803a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.24
+   },
+   "puce": {
+    "robot": true,
+    "top": "coat",
+    "color": "#ffc62e",
+    "pants": "#3a5a9a",
+    "girl": true,
+    "tall": 0.86
+   },
+   "turbine": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.12
+   },
+   "klaxon": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2f5fc0",
+    "pants": "#2a2f45",
+    "tall": 1.3
+   },
+   "boulon": {
+    "robot": true,
+    "top": "tshirt",
+    "color": "#f4f1ea",
+    "pants": "#4a4a52",
+    "tall": 1.3
+   },
+   "ampoule": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#2a7a78",
+    "pants": "#3a3a4a",
+    "tall": 1.28
+   },
+   "lea": {
+    "robot": true,
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "girl": true,
+    "tall": 1.2
+   },
+   "inspecteur": {
+    "robot": true,
+    "top": "coat",
+    "color": "#2b2b3a",
+    "pants": "#1e1e2a",
+    "tall": 1.36
+   }
+  }
+ },
+ "miniature": {
+  "set": "portique",
+  "persos": [
+   "hero",
+   "inspecteur"
+  ],
+  "texte": "HUMAIN ?"
+ },
+ "voices": {
+  "maman": "FA",
+  "puce": "F",
+  "turbine": "EMuO6fFLrXKOryHzij6K",
+  "klaxon": "V",
+  "boulon": "H",
+  "ampoule": "G",
+  "lea": "F",
+  "inspecteur": "H"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "inspecteur": "b",
+    "klaxon": "c",
+    "turbine": "d",
+    "boulon": "far"
+   },
+   "cold_open": true,
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?",
+     "cut": false,
+     "src": 0,
+     "pause": 0.1
+    },
+    {
+     "who": "narr",
+     "text": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
+     "cut": false,
+     "src": 1,
+     "pause": 0.4
+    },
+    {
+     "who": "inspecteur",
+     "text": "Suivant.",
+     "emo": "froid",
+     "src": 2,
+     "pause": 0.12
+    },
+    {
+     "who": "narr",
+     "text": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
+     "cut": false,
+     "src": 3,
+     "pause": 0.1
+    },
+    {
+     "who": "narr",
+     "text": "Un pas. Deux pas. Il reste vert.",
+     "cut": false,
+     "src": 4,
+     "pause": 0.35
+    },
+    {
+     "who": "narr",
+     "text": "Et là, ton ventre gargouille.",
+     "cut": false,
+     "src": 5,
+     "pause": 1.0
+    },
+    {
+     "who": "inspecteur",
+     "text": "C'était quoi, ce bruit ?",
+     "emo": "froid",
+     "src": 6,
+     "pause": 0.3
+    },
+    {
+     "who": "hero",
+     "text": "Une… mise à jour.",
+     "src": 7,
+     "pause": 0.75
+    },
+    {
+     "who": "narr",
+     "text": "Tout devient rouge.",
+     "cut": false,
+     "src": 8,
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero": "a",
+    "turbine": "b",
+    "klaxon": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+     "cut": false,
+     "src": 9,
+     "pause": 0.1
+    },
+    {
+     "who": "narr",
+     "text": "Et ils font tout comme nous. Sans savoir pourquoi.",
+     "cut": false,
+     "src": 24,
+     "mots": [
+      [
+       4,
+       12
+      ]
+     ],
+     "pause": 0.1
+    },
+    {
+     "who": "narr",
+     "text": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+     "cut": false,
+     "src": 25,
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "set": "kitchen_real",
+   "cast": {
+    "hero": "a",
+    "maman": "b",
+    "puce": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+     "cut": false,
+     "src": 10,
+     "pause": 0.45
+    },
+    {
+     "who": "maman",
+     "text": "Passoire ?",
+     "src": 11
+    },
+    {
+     "who": "hero",
+     "text": "Passoire.",
+     "src": 12
+    },
+    {
+     "who": "maman",
+     "text": "Peinture ?",
+     "src": 13
+    },
+    {
+     "who": "hero",
+     "text": "Peinture.",
+     "src": 14
+    },
+    {
+     "who": "maman",
+     "text": "Bip ?",
+     "src": 15
+    },
+    {
+     "who": "hero",
+     "text": "Bip.",
+     "src": 16,
+     "pause": 0.12
+    },
+    {
+     "who": "maman",
+     "text": "Avec le cœur, mon chéri.",
+     "emo": "doux",
+     "src": 17,
+     "pause": 0.1
+    },
+    {
+     "who": "hero",
+     "text": "BIP.",
+     "src": 18,
+     "pause": 0.55
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
+     "cut": false,
+     "src": 19,
+     "pause": 0.55
+    },
+    {
+     "who": "puce",
+     "text": "Pourquoi mon frère, il coule du front ?",
+     "src": 20,
+     "pause": 0.12
+    },
+    {
+     "who": "maman",
+     "text": "C'est un vieux modèle.",
+     "src": 21,
+     "pause": 0.65
+    },
+    {
+     "who": "narr",
+     "text": "Puce, ta petite sœur. Elle ne sait rien. Et elle répète tout.",
+     "cut": false,
+     "src": 22,
+     "mots": [
+      [
+       0,
+       3
+      ],
+      [
+       8,
+       15
+      ]
+     ],
+     "pause": 0.45
+    }
+   ]
+  },
+  {
+   "set": "park_real",
+   "cast": {
+    "hero": "a",
+    "turbine": "b",
+    "klaxon": "c"
+   },
+   "lines": [
+    {
+     "who": "turbine",
+     "text": "Quel temps !",
+     "src": 26,
+     "pause": 0.1
+    },
+    {
+     "who": "hero",
+     "text": "Il fait beau, Madame Turbine.",
+     "src": 27,
+     "pause": 0.12
+    },
+    {
+     "who": "turbine",
+     "text": "Oui. Quel temps !",
+     "src": 28,
+     "pause": 0.6
+    },
+    {
+     "who": "klaxon",
+     "text": "TUT ! Contrôle !",
+     "src": 29,
+     "pause": 0.1
+    },
+    {
+     "who": "narr",
+     "text": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+     "cut": false,
+     "src": 30,
+     "pause": 0.35
+    },
+    {
+     "who": "klaxon",
+     "text": "Ah. En panne. Circulez.",
+     "src": 31,
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+     "cut": false,
+     "src": 32,
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Elle s'arrête aujourd'hui. À 8 heures 12.",
+     "cut": false,
+     "src": 33
+    }
+   ]
+  }
+ ],
+ "coherence": false,
+ "format": "short",
+ "short": true,
+ "version": "v2 (24/12) : remontée après comparaison avec TOI. Les robots qui nous imitent passent avant ton réveil, l’explication du départ des humains sort de la 1re minute, silence de jeu après chaque blague. Voix de la v1 (src = n° de la réplique enregistrée)."
+}

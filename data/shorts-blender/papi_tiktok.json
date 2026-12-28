@@ -1,0 +1,163 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ?",
+ "concept_source": "TikTok de 90 s. Schéma relevé le 27/12 sur 24 TikTok français à succès : règle, le héros se trompe sur quelqu'un qui l'aime, phrase cruelle, un objet révèle la vérité, il répare. Pas de vote A/B (essai).",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "papi": {
+    "top": "cardigan",
+    "color": "#8a5a3a",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#e8e8ee",
+    "glasses": true
+   }
+  }
+ },
+ "voices": {
+  "papi": "GFj5Qf6cNQ3Lgp8VKBwc"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "le salon de Papi, son mur de photos ; l'étang du souvenir ; l'album en plein écran",
+   "cast": {
+    "hero": "table",
+    "papi": "chair"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de SOUVENIRS de toi il reste à ton PAPI ?",
+     "show": "Papi seul, « 1 souvenir » en rouge, le mur de photos vides"
+    },
+    {
+     "who": "narr",
+     "text": "Avant, il en avait mille. Son chat, lui : zéro. Il s'en fiche.",
+     "show": "mille au-dessus de Papi, puis le chat, 0"
+    },
+    {
+     "who": "narr",
+     "text": "Chaque dimanche, Papi te raconte un souvenir.",
+     "show": "l'album ouvert"
+    },
+    {
+     "who": "papi",
+     "text": "[laughs] L'étang ! Ton vélo… et toi… plouf !",
+     "show": "l'étang, le vélo, le plouf"
+    },
+    {
+     "who": "narr",
+     "text": "Puis il écrit un mot sous la photo. Et il cache la page.",
+     "show": "il écrit, il referme l'album contre lui"
+    },
+    {
+     "who": "narr",
+     "text": "Mais chaque dimanche, son chiffre baisse. Six cents. Cent. Dix.",
+     "show": "les photos du mur s'effacent"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu comprends. C'est ta faute. Plus il te raconte, plus il t'oublie.",
+     "show": "le héros recule, choqué"
+    },
+    {
+     "who": "papi",
+     "text": "[warmly] Encore une histoire, mon petit ?",
+     "show": "il tend l'album"
+    },
+    {
+     "who": "hero",
+     "text": "[angry] Non ! J'en peux plus de tes histoires !",
+     "show": "il crie, larme à l'œil"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Tu claques la porte. Et tu ne reviens plus. Pour le sauver.",
+     "show": "la porte, le pouf vide"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Lui, chaque dimanche, il ressort l'album.",
+     "show": "Papi seul, le chat à côté"
+    },
+    {
+     "who": "narr",
+     "text": "Trois mois plus tard, tu craques. Au-dessus de Papi, il en reste… un.",
+     "show": "la porte s'ouvre, 1"
+    },
+    {
+     "who": "papi",
+     "text": "Bonjour, jeune homme. C'est pour le pain ?",
+     "show": "il ne te reconnaît pas"
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Papi… c'est moi."
+    },
+    {
+     "who": "papi",
+     "text": "[softly] Cet album, c'est pour mon petit-fils. S'il revient, vous lui donnerez ?",
+     "show": "il tend l'album à un inconnu"
+    },
+    {
+     "who": "narr",
+     "text": "Tu l'ouvres. Sous chaque photo, il y a son écriture.",
+     "show": "l'album en plein écran"
+    },
+    {
+     "who": "papi",
+     "text": "[softly] Celle-là, je lui ai racontée. Elle est sauvée.",
+     "show": "le mot sous la photo de l'étang"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Il savait qu'il allait tout oublier. Tu croyais lui voler ses souvenirs… Il te les donnait.",
+     "show": "les pages tournent, toutes signées"
+    },
+    {
+     "who": "papi",
+     "text": "[softly] Celle-là, je la garde pour moi.",
+     "show": "dernière page : Papi et un bébé"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Le jour de ta naissance. Voilà pourquoi il ne te reconnaît pas : il attend un bébé.",
+     "show": "le bébé, puis Papi qui sourit"
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Vous connaissez l'histoire de l'étang ? Le vélo… et moi… plouf !",
+     "show": "il s'assoit sur le pouf et raconte"
+    },
+    {
+     "who": "papi",
+     "text": "[laughs] Ha ha ! Vous racontez bien, jeune homme. Vous avez un papi ?",
+     "show": "il rit"
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Oui. Le meilleur.",
+     "show": "sourire et larmes"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi… quel souvenir tu lui raconterais ?",
+     "show": "1 devient 2 ; la photo de l'étang revient au mur"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9614 @@
+[
+ {
+  "i": 0,
+  "who": "turbine",
+  "texte": "Quel joli chapeau !",
+  "entendu": "Quel joli chapeau !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Quel",
+    -0.2,
+    0.28
+   ],
+   [
+    "joli",
+    0.28,
+    0.62
+   ],
+   [
+    "chapeau",
+    0.62,
+    1.12
+   ],
+   [
+    "!",
+    1.12,
+    1.26
+   ]
+  ],
+  "brut": "[cheerful] Quel joli chapeau !",
+  "t": 0.05,
+  "dur": 1.16
+ },
+ {
+  "i": 1,
+  "who": "narr",
+  "texte": "Sept heures quarante. À la boulangerie, on fait la queue pour des boulons chauds.",
+  "entendu": "7h40, à la boulangerie, on fait la queue pour des boulons chauds.",
+  "score": 0.83,
+  "mots": [
+   [
+    "7h40,",
+    1.64,
+    2.0
+   ],
+   [
+    "à",
+    2.36,
+    2.54
+   ],
+   [
+    "la",
+    2.54,
+    2.64
+   ],
+   [
+    "boulangerie,",
+    2.64,
+    3.14
+   ],
+   [
+    "on",
+    3.34,
+    3.42
+   ],
+   [
+    "fait",
+    3.42,
+    3.56
+   ],
+   [
+    "la",
+    3.56,
+    3.68
+   ],
+   [
+    "queue",
+    3.68,
+    3.82
+   ],
+   [
+    "pour",
+    3.82,
+    4.02
+   ],
+   [
+    "des",
+    4.02,
+    4.16
+   ],
+   [
+    "boulons",
+    4.16,
+    4.46
+   ],
+   [
+    "chauds.",
+    4.46,
+    4.88
+   ]
+  ],
+  "brut": "Sept heures quarante. À la boulangerie, on fait la queue pour des boulons chauds.",
+  "t": 1.29,
+  "dur": 3.45
+ },
+ {
+  "i": 2,
+  "who": "turbine",
+  "texte": "Deux boulons bien cuits.",
+  "entendu": "Deux boulons bien cuits.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Deux",
+    4.57,
+    5.21
+   ],
+   [
+    "boulons",
+    5.21,
+    5.43
+   ],
+   [
+    "bien",
+    5.43,
+    5.77
+   ],
+   [
+    "cuits.",
+    5.77,
+    6.03
+   ]
+  ],
+  "brut": "[cheerful] Deux boulons bien cuits.",
+  "t": 4.82,
+  "dur": 1.23
+ },
+ {
+  "i": 3,
+  "who": "boulon",
+  "texte": "Oh non. J'ai encore raté une fournée.",
+  "entendu": "Oh non, j 'ai encore raté une fournée.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Oh",
+    5.88,
+    6.34
+   ],
+   [
+    "non,",
+    6.34,
+    6.62
+   ],
+   [
+    "j",
+    7.18,
+    7.32
+   ],
+   [
+    "'ai",
+    7.32,
+    7.42
+   ],
+   [
+    "encore",
+    7.42,
+    7.72
+   ],
+   [
+    "raté",
+    7.72,
+    8.02
+   ],
+   [
+    "une",
+    8.02,
+    8.14
+   ],
+   [
+    "fournée.",
+    8.14,
+    8.46
+   ]
+  ],
+  "brut": "[fake dismay] Oh non. J'ai encore raté une fournée.",
+  "t": 6.13,
+  "dur": 2.43
+ },
+ {
+  "i": 4,
+  "who": "narr",
+  "texte": "Raté, chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Au beurre.",
+  "entendu": "Raté ! Chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Au beurre.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Raté",
+    8.39,
+    9.19
+   ],
+   [
+    "!",
+    9.19,
+    9.37
+   ],
+   [
+    "Chez",
+    9.37,
+    9.71
+   ],
+   [
+    "Monsieur",
+    9.71,
+    9.89
+   ],
+   [
+    "Boulon,",
+    9.89,
+    10.23
+   ],
+   [
+    "ça",
+    10.37,
+    10.63
+   ],
+   [
+    "veut",
+    10.63,
+    10.79
+   ],
+   [
+    "dire",
+    10.79,
+    10.91
+   ],
+   [
+    "un",
+    10.91,
+    11.03
+   ],
+   [
+    "vrai",
+    11.03,
+    11.27
+   ],
+   [
+    "croissant.",
+    11.27,
+    11.71
+   ],
+   [
+    "Doré.",
+    12.09,
+    12.61
+   ],
+   [
+    "Tiède.",
+    12.91,
+    13.43
+   ],
+   [
+    "Au",
+    13.71,
+    13.93
+   ],
+   [
+    "beurre.",
+    13.93,
+    14.29
+   ]
+  ],
+  "brut": "[amused] Raté, chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Au beurre.",
+  "t": 8.64,
+  "dur": 5.66
+ },
+ {
+  "i": 5,
+  "who": "boulon",
+  "texte": "Immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur.",
+  "entendu": "Immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Immangeable.",
+    14.13,
+    14.89
+   ],
+   [
+    "Je",
+    15.15,
+    15.37
+   ],
+   [
+    "le",
+    15.37,
+    15.47
+   ],
+   [
+    "jette.",
+    15.47,
+    15.71
+   ],
+   [
+    "Dans",
+    15.89,
+    16.17
+   ],
+   [
+    "cette",
+    16.17,
+    16.33
+   ],
+   [
+    "poubelle.",
+    16.33,
+    16.67
+   ],
+   [
+    "Toute",
+    16.85,
+    17.21
+   ],
+   [
+    "propre.",
+    17.21,
+    17.49
+   ],
+   [
+    "À",
+    17.67,
+    17.91
+   ],
+   [
+    "ta",
+    17.91,
+    18.03
+   ],
+   [
+    "hauteur.",
+    18.03,
+    18.27
+   ]
+  ],
+  "brut": "[deadpan] Immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur.",
+  "t": 14.38,
+  "dur": 3.99
+ },
+ {
+  "i": 6,
+  "who": "boulon",
+  "texte": "Avec une serviette.",
+  "entendu": "Avec une serviette.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Avec",
+    18.2,
+    18.66
+   ],
+   [
+    "une",
+    18.66,
+    18.86
+   ],
+   [
+    "serviette.",
+    18.86,
+    19.36
+   ]
+  ],
+  "brut": "[whispers] Avec une serviette.",
+  "t": 18.45,
+  "dur": 0.95
+ },
+ {
+  "i": 7,
+  "who": "narr",
+  "texte": "Tous les matins, il en rate un. Quel mauvais boulanger.",
+  "entendu": "Tous les matins, il en rate un ! Quel mauvais boulanger !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tous",
+    19.23,
+    19.63
+   ],
+   [
+    "les",
+    19.63,
+    19.79
+   ],
+   [
+    "matins,",
+    19.79,
+    20.17
+   ],
+   [
+    "il",
+    20.31,
+    20.43
+   ],
+   [
+    "en",
+    20.43,
+    20.53
+   ],
+   [
+    "rate",
+    20.53,
+    20.73
+   ],
+   [
+    "un",
+    20.73,
+    20.83
+   ],
+   [
+    "!",
+    20.83,
+    21.29
+   ],
+   [
+    "Quel",
+    21.29,
+    21.45
+   ],
+   [
+    "mauvais",
+    21.45,
+    21.87
+   ],
+   [
+    "boulanger",
+    21.87,
+    22.27
+   ],
+   [
+    "!",
+    22.27,
+    22.39
+   ]
+  ],
+  "brut": "[amused] Tous les matins, il en rate un. Quel mauvais boulanger.",
+  "t": 19.48,
+  "dur": 2.87
+ },
+ {
+  "i": 8,
+  "who": "narr",
+  "texte": "Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis-le en commentaire.",
+  "entendu": "Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis -le en commentaire.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    22.18,
+    22.6
+   ],
+   [
+    "toi,",
+    22.6,
+    22.8
+   ],
+   [
+    "tu",
+    23.06,
+    23.22
+   ],
+   [
+    "tiendrais",
+    23.22,
+    23.52
+   ],
+   [
+    "combien",
+    23.52,
+    23.72
+   ],
+   [
+    "de",
+    23.72,
+    23.88
+   ],
+   [
+    "jours",
+    23.88,
+    24.04
+   ],
+   [
+    "sans",
+    24.04,
+    24.2
+   ],
+   [
+    "te",
+    24.2,
+    24.28
+   ],
+   [
+    "faire",
+    24.28,
+    24.38
+   ],
+   [
+    "repérer",
+    24.38,
+    24.74
+   ],
+   [
+    "?",
+    24.74,
+    25.0
+   ],
+   [
+    "Dis",
+    25.0,
+    25.22
+   ],
+   [
+    "-le",
+    25.22,
+    25.34
+   ],
+   [
+    "en",
+    25.34,
+    25.44
+   ],
+   [
+    "commentaire.",
+    25.44,
+    25.88
+   ]
+  ],
+  "brut": "[playful] Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis-le en commentaire.",
+  "t": 22.43,
+  "dur": 3.47
+ },
+ {
+  "i": 9,
+  "who": "narr",
+  "texte": "Huit heures douze. Un train arrive de la capitale. Il n'y a jamais de train de la capitale.",
+  "entendu": "8h12. Un train arrive de la capitale. Il n 'y a jamais de train de la capitale.",
+  "score": 0.87,
+  "mots": [
+   [
+    "8h12.",
+    25.73,
+    26.59
+   ],
+   [
+    "Un",
+    26.93,
+    27.23
+   ],
+   [
+    "train",
+    27.23,
+    27.43
+   ],
+   [
+    "arrive",
+    27.43,
+    27.67
+   ],
+   [
+    "de",
+    27.67,
+    27.75
+   ],
+   [
+    "la",
+    27.75,
+    27.89
+   ],
+   [
+    "capitale.",
+    27.89,
+    28.29
+   ],
+   [
+    "Il",
+    28.53,
+    28.79
+   ],
+   [
+    "n",
+    28.79,
+    28.85
+   ],
+   [
+    "'y",
+    28.85,
+    28.91
+   ],
+   [
+    "a",
+    28.91,
+    28.93
+   ],
+   [
+    "jamais",
+    28.93,
+    29.21
+   ],
+   [
+    "de",
+    29.21,
+    29.35
+   ],
+   [
+    "train",
+    29.35,
+    29.51
+   ],
+   [
+    "de",
+    29.51,
+    29.57
+   ],
+   [
+    "la",
+    29.57,
+    29.69
+   ],
+   [
+    "capitale.",
+    29.69,
+    30.05
+   ]
+  ],
+  "brut": "[suspicious] Huit heures douze. Un train arrive de la capitale. Il n'y a jamais de train de la capitale.",
+  "t": 25.98,
+  "dur": 4.12
+ },
+ {
+  "i": 10,
+  "who": "narr",
+  "texte": "Un robot en descend. Chapeau noir. Gants noirs. Grand manteau. En plein mois de juin.",
+  "entendu": "Un robot en descend. Chapeau noir, gants noirs, grands manteaux, en plein mois de juin.",
+  "score": 0.99,
+  "mots": [
+   [
+    "Un",
+    29.93,
+    30.29
+   ],
+   [
+    "robot",
+    30.29,
+    30.53
+   ],
+   [
+    "en",
+    30.53,
+    30.69
+   ],
+   [
+    "descend.",
+    30.69,
+    30.91
+   ],
+   [
+    "Chapeau",
+    31.41,
+    31.71
+   ],
+   [
+    "noir,",
+    31.71,
+    32.03
+   ],
+   [
+    "gants",
+    32.51,
+    32.65
+   ],
+   [
+    "noirs,",
+    32.65,
+    32.99
+   ],
+   [
+    "grands",
+    33.39,
+    33.53
+   ],
+   [
+    "manteaux,",
+    33.53,
+    33.89
+   ],
+   [
+    "en",
+    34.25,
+    34.35
+   ],
+   [
+    "plein",
+    34.35,
+    34.51
+   ],
+   [
+    "mois",
+    34.51,
+    34.67
+   ],
+   [
+    "de",
+    34.67,
+    34.77
+   ],
+   [
+    "juin.",
+    34.77,
+    34.95
+   ]
+  ],
+  "brut": "[low voice] Un robot en descend. Chapeau noir. Gants noirs. Grand manteau. En plein mois de juin.",
+  "t": 30.18,
+  "dur": 4.77
+ },
+ {
+  "i": 11,
+  "who": "inspecteur",
+  "texte": "Inspecteur Zéro. D'après nos calculs, il reste UN humain sur Terre. Et il est dans cette ville.",
+  "entendu": "Inspecteur Zéro, d 'après nos calculs, il reste un humain sur Terre. Et il est dans cette ville.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Inspecteur",
+    34.78,
+    35.48
+   ],
+   [
+    "Zéro,",
+    35.48,
+    35.78
+   ],
+   [
+    "d",
+    36.32,
+    36.42
+   ],
+   [
+    "'après",
+    36.42,
+    36.58
+   ],
+   [
+    "nos",
+    36.58,
+    36.7
+   ],
+   [
+    "calculs,",
+    36.7,
+    37.22
+   ],
+   [
+    "il",
+    37.4,
+    37.46
+   ],
+   [
+    "reste",
+    37.46,
+    37.72
+   ],
+   [
+    "un",
+    37.72,
+    37.94
+   ],
+   [
+    "humain",
+    37.94,
+    38.22
+   ],
+   [
+    "sur",
+    38.22,
+    38.42
+   ],
+   [
+    "Terre.",
+    38.42,
+    38.68
+   ],
+   [
+    "Et",
+    38.86,
+    39.18
+   ],
+   [
+    "il",
+    39.18,
+    39.3
+   ],
+   [
+    "est",
+    39.3,
+    39.38
+   ],
+   [
+    "dans",
+    39.38,
+    39.5
+   ],
+   [
+    "cette",
+    39.5,
+    39.68
+   ],
+   [
+    "ville.",
+    39.68,
+    39.9
+   ]
+  ],
+  "brut": "[coldly] Inspecteur Zéro. D'après nos calculs, il reste UN humain sur Terre. Et il est dans cette ville.",
+  "t": 35.03,
+  "dur": 4.94
+ },
+ {
+  "i": 12,
+  "who": "narr",
+  "texte": "Toute la gare fait « oh ».",
+  "entendu": "Toute la gare fait « Oh ! »",
+  "score": 1.0,
+  "mots": [
+   [
+    "Toute",
+    39.8,
+    40.24
+   ],
+   [
+    "la",
+    40.24,
+    40.42
+   ],
+   [
+    "gare",
+    40.42,
+    40.66
+   ],
+   [
+    "fait",
+    40.66,
+    40.94
+   ],
+   [
+    "«",
+    40.94,
+    41.24
+   ],
+   [
+    "Oh",
+    41.24,
+    41.5
+   ],
+   [
+    "!",
+    41.5,
+    41.82
+   ],
+   [
+    "»",
+    41.82,
+    42.02
+   ]
+  ],
+  "brut": "Toute la gare fait « oh ».",
+  "t": 40.05,
+  "dur": 1.72
+ },
+ {
+  "i": 13,
+  "who": "hero",
+  "texte": "Oh.",
+  "entendu": "Oh",
+  "score": 1.0,
+  "mots": [
+   [
+    "Oh",
+    41.6,
+    42.12
+   ]
+  ],
+  "brut": "[nervous] Oh.",
+  "t": 41.85,
+  "dur": 0.47
+ },
+ {
+  "i": 14,
+  "who": "narr",
+  "texte": "Il sort une machine. Elle compte les humains autour de lui. Elle affiche : deux.",
+  "entendu": "Il sort une machine. Elle compte les humains autour de lui. Elle affiche deux.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    42.15,
+    42.51
+   ],
+   [
+    "sort",
+    42.51,
+    42.71
+   ],
+   [
+    "une",
+    42.71,
+    42.85
+   ],
+   [
+    "machine.",
+    42.85,
+    43.17
+   ],
+   [
+    "Elle",
+    43.51,
+    43.81
+   ],
+   [
+    "compte",
+    43.81,
+    44.03
+   ],
+   [
+    "les",
+    44.03,
+    44.17
+   ],
+   [
+    "humains",
+    44.17,
+    44.43
+   ],
+   [
+    "autour",
+    44.43,
+    44.59
+   ],
+   [
+    "de",
+    44.59,
+    44.73
+   ],
+   [
+    "lui.",
+    44.73,
+    44.89
+   ],
+   [
+    "Elle",
+    45.17,
+    45.35
+   ],
+   [
+    "affiche",
+    45.35,
+    45.73
+   ],
+   [
+    "deux.",
+    45.73,
+    46.27
+   ]
+  ],
+  "brut": "[tense] Il sort une machine. Elle compte les humains autour de lui. Elle affiche : deux.",
+  "t": 42.4,
+  "dur": 3.94
+ },
+ {
+  "i": 15,
+  "who": "inspecteur",
+  "texte": "Toujours un de trop. Je retire un. Voilà.",
+  "entendu": "Toujours un de trop. Je retire un. Voilà.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Toujours",
+    46.18,
+    46.76
+   ],
+   [
+    "un",
+    46.76,
+    46.92
+   ],
+   [
+    "de",
+    46.92,
+    47.0
+   ],
+   [
+    "trop.",
+    47.0,
+    47.14
+   ],
+   [
+    "Je",
+    47.4,
+    47.74
+   ],
+   [
+    "retire",
+    47.74,
+    48.02
+   ],
+   [
+    "un.",
+    48.02,
+    48.2
+   ],
+   [
+    "Voilà.",
+    48.4,
+    48.72
+   ]
+  ],
+  "brut": "[annoyed] Toujours un de trop. Je retire un. Voilà.",
+  "t": 46.43,
+  "dur": 2.41
+ },
+ {
+  "i": 16,
+  "who": "narr",
+  "texte": "Il regarde la foule. Lentement. Il s'arrête sur toi.",
+  "entendu": "Il regarde la foule. Lentement, il s 'arrête sur toi.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    48.67,
+    49.01
+   ],
+   [
+    "regarde",
+    49.01,
+    49.31
+   ],
+   [
+    "la",
+    49.31,
+    49.49
+   ],
+   [
+    "foule.",
+    49.49,
+    49.75
+   ],
+   [
+    "Lentement,",
+    50.29,
+    50.85
+   ],
+   [
+    "il",
+    51.21,
+    51.57
+   ],
+   [
+    "s",
+    51.57,
+    51.73
+   ],
+   [
+    "'arrête",
+    51.73,
+    51.89
+   ],
+   [
+    "sur",
+    51.89,
+    52.05
+   ],
+   [
+    "toi.",
+    52.05,
+    52.23
+   ]
+  ],
+  "brut": "[tense] Il regarde la foule. Lentement. Il s'arrête sur toi.",
+  "t": 48.92,
+  "dur": 3.38
+ },
+ {
+  "i": 17,
+  "who": "puce",
+  "texte": "Monsieur ! Mon frère, il coule du front !",
+  "entendu": "Monsieur, mon frère, il coule du front.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Monsieur,",
+    52.13,
+    52.69
+   ],
+   [
+    "mon",
+    52.95,
+    53.21
+   ],
+   [
+    "frère,",
+    53.21,
+    53.51
+   ],
+   [
+    "il",
+    53.69,
+    53.91
+   ],
+   [
+    "coule",
+    53.91,
+    54.07
+   ],
+   [
+    "du",
+    54.07,
+    54.23
+   ],
+   [
+    "front.",
+    54.23,
+    54.45
+   ]
+  ],
+  "brut": "[excited] Monsieur ! Mon frère, il coule du front !",
+  "t": 52.38,
+  "dur": 2.17
+ },
+ {
+  "i": 18,
+  "who": "klaxon",
+  "texte": "TUT ! Tout le monde coule ! C'est la pluie !",
+  "entendu": "Tu ! Tout le monde coule ! C 'est la pluie !",
+  "score": 0.98,
+  "mots": [
+   [
+    "Tu",
+    54.38,
+    54.76
+   ],
+   [
+    "!",
+    54.76,
+    54.96
+   ],
+   [
+    "Tout",
+    54.96,
+    55.28
+   ],
+   [
+    "le",
+    55.28,
+    55.38
+   ],
+   [
+    "monde",
+    55.38,
+    55.5
+   ],
+   [
+    "coule",
+    55.5,
+    55.78
+   ],
+   [
+    "!",
+    55.78,
+    56.02
+   ],
+   [
+    "C",
+    56.02,
+    56.26
+   ],
+   [
+    "'est",
+    56.26,
+    56.32
+   ],
+   [
+    "la",
+    56.32,
+    56.42
+   ],
+   [
+    "pluie",
+    56.42,
+    56.74
+   ],
+   [
+    "!",
+    56.74,
+    57.0
+   ]
+  ],
+  "brut": "[panicked] TUT ! Tout le monde coule ! C'est la pluie !",
+  "t": 54.63,
+  "dur": 2.16
+ },
+ {
+  "i": 19,
+  "who": "narr",
+  "texte": "Il n'y a pas un nuage.",
+  "entendu": "Il n 'y a pas un nuage.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    56.62,
+    56.94
+   ],
+   [
+    "n",
+    56.94,
+    57.02
+   ],
+   [
+    "'y",
+    57.02,
+    57.08
+   ],
+   [
+    "a",
+    57.08,
+    57.14
+   ],
+   [
+    "pas",
+    57.14,
+    57.22
+   ],
+   [
+    "un",
+    57.22,
+    57.42
+   ],
+   [
+    "nuage.",
+    57.42,
+    57.72
+   ]
+  ],
+  "brut": "[deadpan] Il n'y a pas un nuage.",
+  "t": 56.87,
+  "dur": 1.03
+ },
+ {
+  "i": 20,
+  "who": "narr",
+  "texte": "Sur la place, il déballe une énorme bulle en verre.",
+  "entendu": "Sur la place, il déballe une énorme bulle en verre.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Sur",
+    57.73,
+    58.13
+   ],
+   [
+    "la",
+    58.13,
+    58.25
+   ],
+   [
+    "place,",
+    58.25,
+    58.55
+   ],
+   [
+    "il",
+    58.79,
+    58.85
+   ],
+   [
+    "déballe",
+    58.85,
+    59.23
+   ],
+   [
+    "une",
+    59.23,
+    59.43
+   ],
+   [
+    "énorme",
+    59.43,
+    60.07
+   ],
+   [
+    "bulle",
+    60.07,
+    60.25
+   ],
+   [
+    "en",
+    60.25,
+    60.35
+   ],
+   [
+    "verre.",
+    60.35,
+    60.67
+   ]
+  ],
+  "brut": "Sur la place, il déballe une énorme bulle en verre.",
+  "t": 57.98,
+  "dur": 2.72
+ },
+ {
+  "i": 21,
+  "who": "inspecteur",
+  "texte": "N'ayez pas peur, pour l'humain. On va le PROTÉGER.",
+  "entendu": "N 'ayez pas peur, pour l 'humain. On va le protéger.",
+  "score": 1.0,
+  "mots": [
+   [
+    "N",
+    60.53,
+    60.85
+   ],
+   [
+    "'ayez",
+    60.85,
+    61.03
+   ],
+   [
+    "pas",
+    61.03,
+    61.15
+   ],
+   [
+    "peur,",
+    61.15,
+    61.49
+   ],
+   [
+    "pour",
+    61.65,
+    61.93
+   ],
+   [
+    "l",
+    61.93,
+    62.05
+   ],
+   [
+    "'humain.",
+    62.05,
+    62.25
+   ],
+   [
+    "On",
+    62.53,
+    62.89
+   ],
+   [
+    "va",
+    62.89,
+    63.03
+   ],
+   [
+    "le",
+    63.03,
+    63.13
+   ],
+   [
+    "protéger.",
+    63.13,
+    63.51
+   ]
+  ],
+  "brut": "[solemnly] N'ayez pas peur, pour l'humain. On va le PROTÉGER.",
+  "t": 60.78,
+  "dur": 2.79
+ },
+ {
+  "i": 22,
+  "who": "narr",
+  "texte": "Deux mètres sur deux. Des murs en mousse. De la soupe tiède, trois fois par jour.",
+  "entendu": "2 mètres sur 2, des murs en mousse, de la soupe tiède, 3 fois par jour.",
+  "score": 0.86,
+  "mots": [
+   [
+    "2",
+    63.4,
+    63.84
+   ],
+   [
+    "mètres",
+    63.84,
+    64.08
+   ],
+   [
+    "sur",
+    64.08,
+    64.3
+   ],
+   [
+    "2,",
+    64.3,
+    64.46
+   ],
+   [
+    "des",
+    64.66,
+    65.02
+   ],
+   [
+    "murs",
+    65.02,
+    65.24
+   ],
+   [
+    "en",
+    65.24,
+    65.36
+   ],
+   [
+    "mousse,",
+    65.36,
+    65.64
+   ],
+   [
+    "de",
+    66.08,
+    66.18
+   ],
+   [
+    "la",
+    66.18,
+    66.32
+   ],
+   [
+    "soupe",
+    66.32,
+    66.5
+   ],
+   [
+    "tiède,",
+    66.5,
+    66.76
+   ],
+   [
+    "3",
+    67.06,
+    67.14
+   ],
+   [
+    "fois",
+    67.14,
+    67.26
+   ],
+   [
+    "par",
+    67.26,
+    67.42
+   ],
+   [
+    "jour.",
+    67.42,
+    67.56
+   ]
+  ],
+  "brut": "Deux mètres sur deux. Des murs en mousse. De la soupe tiède, trois fois par jour.",
+  "t": 63.65,
+  "dur": 3.95
+ },
+ {
+  "i": 23,
+  "who": "puce",
+  "texte": "Et il sort quand ?",
+  "entendu": "Et il sort quand?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    67.42,
+    67.74
+   ],
+   [
+    "il",
+    67.74,
+    67.88
+   ],
+   [
+    "sort",
+    67.88,
+    68.12
+   ],
+   [
+    "quand?",
+    68.12,
+    68.28
+   ]
+  ],
+  "brut": "[curious] Et il sort quand ?",
+  "t": 67.67,
+  "dur": 0.65
+ },
+ {
+  "i": 24,
+  "who": "inspecteur",
+  "texte": "Jamais. Dehors, il y a des escaliers.",
+  "entendu": "Jamais. Dehors, il y a des escaliers.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Jamais.",
+    68.16,
+    68.82
+   ],
+   [
+    "Dehors,",
+    69.34,
+    69.8
+   ],
+   [
+    "il",
+    69.96,
+    70.22
+   ],
+   [
+    "y",
+    70.22,
+    70.3
+   ],
+   [
+    "a",
+    70.3,
+    70.34
+   ],
+   [
+    "des",
+    70.34,
+    70.46
+   ],
+   [
+    "escaliers.",
+    70.46,
+    70.88
+   ]
+  ],
+  "brut": "[coldly] Jamais. Dehors, il y a des escaliers.",
+  "t": 68.41,
+  "dur": 2.49
+ },
+ {
+  "i": 25,
+  "who": "narr",
+  "texte": "Les humains sont partis il y a cent ans. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+  "entendu": "Les humains sont partis il y a cent ans. Ils ont laissé un mot sur un frigo. On revient vite.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Les",
+    70.72,
+    71.12
+   ],
+   [
+    "humains",
+    71.12,
+    71.42
+   ],
+   [
+    "sont",
+    71.42,
+    71.58
+   ],
+   [
+    "partis",
+    71.58,
+    71.88
+   ],
+   [
+    "il",
+    71.88,
+    72.08
+   ],
+   [
+    "y",
+    72.08,
+    72.14
+   ],
+   [
+    "a",
+    72.14,
+    72.26
+   ],
+   [
+    "cent",
+    72.26,
+    72.4
+   ],
+   [
+    "ans.",
+    72.4,
+    72.62
+   ],
+   [
+    "Ils",
+    72.84,
+    73.18
+   ],
+   [
+    "ont",
+    73.18,
+    73.32
+   ],
+   [
+    "laissé",
+    73.32,
+    73.56
+   ],
+   [
+    "un",
+    73.56,
+    73.68
+   ],
+   [
+    "mot",
+    73.68,
+    73.78
+   ],
+   [
+    "sur",
+    73.78,
+    73.98
+   ],
+   [
+    "un",
+    73.98,
+    74.1
+   ],
+   [
+    "frigo.",
+    74.1,
+    74.32
+   ],
+   [
+    "On",
+    74.62,
+    74.92
+   ],
+   [
+    "revient",
+    74.92,
+    75.16
+   ],
+   [
+    "vite.",
+    75.16,
+    75.36
+   ]
+  ],
+  "brut": "[nostalgic] Les humains sont partis il y a cent ans. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+  "t": 70.97,
+  "dur": 4.47
+ },
+ {
+  "i": 26,
+  "who": "narr",
+  "texte": "Depuis, chaque matin, Klaxon redresse la banderole.",
+  "entendu": "Depuis, chaque matin, Klaxon redresse la banderole.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Depuis,",
+    75.27,
+    75.89
+   ],
+   [
+    "chaque",
+    76.15,
+    76.31
+   ],
+   [
+    "matin,",
+    76.31,
+    76.61
+   ],
+   [
+    "Klaxon",
+    76.99,
+    77.33
+   ],
+   [
+    "redresse",
+    77.33,
+    77.73
+   ],
+   [
+    "la",
+    77.73,
+    77.87
+   ],
+   [
+    "banderole.",
+    77.87,
+    78.25
+   ]
+  ],
+  "brut": "Depuis, chaque matin, Klaxon redresse la banderole.",
+  "t": 75.52,
+  "dur": 2.76
+ },
+ {
+  "i": 27,
+  "who": "klaxon",
+  "texte": "C'est peut-être aujourd'hui ! TUT !",
+  "entendu": "C 'est peut -être aujourd 'hui ! TUT !",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    78.12,
+    78.48
+   ],
+   [
+    "'est",
+    78.48,
+    78.6
+   ],
+   [
+    "peut",
+    78.6,
+    78.7
+   ],
+   [
+    "-être",
+    78.7,
+    78.84
+   ],
+   [
+    "aujourd",
+    78.84,
+    79.0
+   ],
+   [
+    "'hui",
+    79.0,
+    79.32
+   ],
+   [
+    "!",
+    79.32,
+    79.52
+   ],
+   [
+    "TUT",
+    79.52,
+    79.92
+   ],
+   [
+    "!",
+    79.92,
+    80.22
+   ]
+  ],
+  "brut": "[excited] C'est peut-être aujourd'hui ! TUT !",
+  "t": 78.37,
+  "dur": 1.63
+ },
+ {
+  "i": 28,
+  "who": "inspecteur",
+  "texte": "Vendredi, dix-huit heures. Tout le monde passe au portique. Et celui qui cache l'humain sera remis à zéro.",
+  "entendu": "Vendredi, 18h. Tout le monde passe au portique, et celui qui cache l 'humain sera remis à zéro.",
+  "score": 0.91,
+  "mots": [
+   [
+    "Vendredi,",
+    79.83,
+    80.63
+   ],
+   [
+    "18h.",
+    80.85,
+    81.37
+   ],
+   [
+    "Tout",
+    81.65,
+    81.93
+   ],
+   [
+    "le",
+    81.93,
+    82.03
+   ],
+   [
+    "monde",
+    82.03,
+    82.15
+   ],
+   [
+    "passe",
+    82.15,
+    82.39
+   ],
+   [
+    "au",
+    82.39,
+    82.51
+   ],
+   [
+    "portique,",
+    82.51,
+    82.85
+   ],
+   [
+    "et",
+    83.05,
+    83.39
+   ],
+   [
+    "celui",
+    83.39,
+    83.63
+   ],
+   [
+    "qui",
+    83.63,
+    83.79
+   ],
+   [
+    "cache",
+    83.79,
+    84.01
+   ],
+   [
+    "l",
+    84.01,
+    84.11
+   ],
+   [
+    "'humain",
+    84.11,
+    84.27
+   ],
+   [
+    "sera",
+    84.27,
+    84.55
+   ],
+   [
+    "remis",
+    84.55,
+    84.81
+   ],
+   [
+    "à",
+    84.81,
+    84.89
+   ],
+   [
+    "zéro.",
+    84.89,
+    85.11
+   ]
+  ],
+  "brut": "[coldly] Vendredi, dix-huit heures. Tout le monde passe au portique. Et celui qui cache l'humain sera remis à zéro.",
+  "t": 80.08,
+  "dur": 5.07
+ },
+ {
+  "i": 29,
+  "who": "narr",
+  "texte": "Remis à zéro. Ta mère t'oublierait.",
+  "entendu": "Remis à zéro, ta mère t 'oublierait.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Remis",
+    84.98,
+    85.62
+   ],
+   [
+    "à",
+    85.62,
+    85.74
+   ],
+   [
+    "zéro,",
+    85.74,
+    85.98
+   ],
+   [
+    "ta",
+    86.6,
+    86.8
+   ],
+   [
+    "mère",
+    86.8,
+    86.98
+   ],
+   [
+    "t",
+    86.98,
+    87.1
+   ],
+   [
+    "'oublierait.",
+    87.1,
+    87.48
+   ]
+  ],
+  "brut": "[sad] Remis à zéro. Ta mère t'oublierait.",
+  "t": 85.23,
+  "dur": 2.25
+ },
+ {
+  "i": 30,
+  "who": "narr",
+  "texte": "Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire. Il en manque beaucoup.",
+  "entendu": "Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire, il en manque beaucoup.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Chaque",
+    87.31,
+    87.85
+   ],
+   [
+    "abonné",
+    87.85,
+    88.11
+   ],
+   [
+    "ajoute",
+    88.11,
+    88.37
+   ],
+   [
+    "une",
+    88.37,
+    88.51
+   ],
+   [
+    "vis",
+    88.51,
+    88.69
+   ],
+   [
+    "à",
+    88.69,
+    88.83
+   ],
+   [
+    "ton",
+    88.83,
+    88.93
+   ],
+   [
+    "déguisement.",
+    88.93,
+    89.33
+   ],
+   [
+    "Regarde",
+    89.53,
+    89.91
+   ],
+   [
+    "ta",
+    89.91,
+    90.01
+   ],
+   [
+    "passoire,",
+    90.01,
+    90.43
+   ],
+   [
+    "il",
+    90.59,
+    90.71
+   ],
+   [
+    "en",
+    90.71,
+    90.81
+   ],
+   [
+    "manque",
+    90.81,
+    90.99
+   ],
+   [
+    "beaucoup.",
+    90.99,
+    91.21
+   ]
+  ],
+  "brut": "[playful] Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire. Il en manque beaucoup.",
+  "t": 87.56,
+  "dur": 3.88
+ },
+ {
+  "i": 31,
+  "who": "narr",
+  "texte": "Lundi midi, à la fac. Les robots branchent leur câble au mur. Toi, tu branches le tien. Dans ta poche.",
+  "entendu": "Lundi midi, à la fac. Les robots branchent leurs câbles au mur. Toi, tu branches le tien. Dans ta poche.",
+  "score": 0.99,
+  "mots": [
+   [
+    "Lundi",
+    91.27,
+    91.87
+   ],
+   [
+    "midi,",
+    91.87,
+    92.13
+   ],
+   [
+    "à",
+    92.31,
+    92.37
+   ],
+   [
+    "la",
+    92.37,
+    92.51
+   ],
+   [
+    "fac.",
+    92.51,
+    92.63
+   ],
+   [
+    "Les",
+    92.89,
+    93.19
+   ],
+   [
+    "robots",
+    93.19,
+    93.43
+   ],
+   [
+    "branchent",
+    93.43,
+    93.77
+   ],
+   [
+    "leurs",
+    93.77,
+    93.85
+   ],
+   [
+    "câbles",
+    93.85,
+    94.09
+   ],
+   [
+    "au",
+    94.09,
+    94.17
+   ],
+   [
+    "mur.",
+    94.17,
+    94.37
+   ],
+   [
+    "Toi,",
+    94.61,
+    94.87
+   ],
+   [
+    "tu",
+    95.01,
+    95.09
+   ],
+   [
+    "branches",
+    95.09,
+    95.29
+   ],
+   [
+    "le",
+    95.29,
+    95.43
+   ],
+   [
+    "tien.",
+    95.43,
+    95.57
+   ],
+   [
+    "Dans",
+    95.73,
+    96.03
+   ],
+   [
+    "ta",
+    96.03,
+    96.15
+   ],
+   [
+    "poche.",
+    96.15,
+    96.45
+   ]
+  ],
+  "brut": "Lundi midi, à la fac. Les robots branchent leur câble au mur. Toi, tu branches le tien. Dans ta poche.",
+  "t": 91.52,
+  "dur": 5.01
+ },
+ {
+  "i": 32,
+  "who": "lea",
+  "texte": "C'est libre ? Hic !",
+  "entendu": "C 'est libre !",
+  "score": 0.86,
+  "mots": [
+   [
+    "C",
+    96.35,
+    96.97
+   ],
+   [
+    "'est",
+    96.97,
+    97.07
+   ],
+   [
+    "libre",
+    97.07,
+    97.25
+   ],
+   [
+    "!",
+    97.25,
+    97.71
+   ]
+  ],
+  "brut": "[shyly] C'est libre ? [hiccups] Hic !",
+  "t": 96.6,
+  "dur": 1.84
+ },
+ {
+  "i": 33,
+  "who": "narr",
+  "texte": "Léa. Modèle récent. Des yeux incroyables. Et un petit bug de son.",
+  "entendu": "Léa, modèle récent, des yeux incroyables et un petit bug de son.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Léa,",
+    98.27,
+    99.01
+   ],
+   [
+    "modèle",
+    99.47,
+    99.67
+   ],
+   [
+    "récent,",
+    99.67,
+    100.11
+   ],
+   [
+    "des",
+    100.39,
+    100.63
+   ],
+   [
+    "yeux",
+    100.63,
+    100.85
+   ],
+   [
+    "incroyables",
+    100.85,
+    101.71
+   ],
+   [
+    "et",
+    101.71,
+    102.23
+   ],
+   [
+    "un",
+    102.23,
+    102.45
+   ],
+   [
+    "petit",
+    102.45,
+    102.77
+   ],
+   [
+    "bug",
+    102.77,
+    102.97
+   ],
+   [
+    "de",
+    102.97,
+    103.13
+   ],
+   [
+    "son.",
+    103.13,
+    103.33
+   ]
+  ],
+  "brut": "[dreamy] Léa. Modèle récent. Des yeux incroyables. Et un petit bug de son.",
+  "t": 98.52,
+  "dur": 4.89
+ },
+ {
+  "i": 34,
+  "who": "hero",
+  "texte": "Tu as fait « hic » ?",
+  "entendu": "Tu as fait hic ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    103.24,
+    103.64
+   ],
+   [
+    "as",
+    103.64,
+    103.8
+   ],
+   [
+    "fait",
+    103.8,
+    103.96
+   ],
+   [
+    "hic",
+    103.96,
+    104.32
+   ],
+   [
+    "?",
+    104.32,
+    104.62
+   ]
+  ],
+  "brut": "[curious] Tu as fait « hic » ?",
+  "t": 103.49,
+  "dur": 0.92
+ },
+ {
+  "i": 35,
+  "who": "lea",
+  "texte": "Non.",
+  "entendu": "Non.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Non.",
+    104.23,
+    104.71
+   ]
+  ],
+  "brut": "[quickly] Non.",
+  "t": 104.48,
+  "dur": 0.63
+ },
+ {
+  "i": 36,
+  "who": "lea",
+  "texte": "Hic.",
+  "entendu": "Yuck, tic.",
+  "score": 0.4,
+  "mots": [
+   [
+    "Yuck,",
+    104.94,
+    105.38
+   ],
+   [
+    "tic.",
+    105.72,
+    106.0
+   ]
+  ],
+  "brut": "[hiccups] Hic.",
+  "t": 105.19,
+  "dur": 0.91
+ },
+ {
+  "i": 37,
+  "who": "hero",
+  "texte": "Tu ne manges pas ?",
+  "entendu": "Tu ne manges pas ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    105.93,
+    106.33
+   ],
+   [
+    "ne",
+    106.33,
+    106.43
+   ],
+   [
+    "manges",
+    106.43,
+    106.63
+   ],
+   [
+    "pas",
+    106.63,
+    106.75
+   ],
+   [
+    "?",
+    106.75,
+    106.81
+   ]
+  ],
+  "brut": "[curious] Tu ne manges pas ?",
+  "t": 106.18,
+  "dur": 0.66
+ },
+ {
+  "i": 38,
+  "who": "lea",
+  "texte": "J'ai déjà… chargé. Et toi, ta pile, elle sent la fraise.",
+  "entendu": "J 'ai déjà chargé. Et toi, ta pile, elle sent la fraise.",
+  "score": 1.0,
+  "mots": [
+   [
+    "J",
+    106.67,
+    107.11
+   ],
+   [
+    "'ai",
+    107.11,
+    107.19
+   ],
+   [
+    "déjà",
+    107.19,
+    107.53
+   ],
+   [
+    "chargé.",
+    107.53,
+    108.51
+   ],
+   [
+    "Et",
+    108.83,
+    109.15
+   ],
+   [
+    "toi,",
+    109.15,
+    109.33
+   ],
+   [
+    "ta",
+    109.53,
+    109.67
+   ],
+   [
+    "pile,",
+    109.67,
+    109.91
+   ],
+   [
+    "elle",
+    110.09,
+    110.31
+   ],
+   [
+    "sent",
+    110.31,
+    110.47
+   ],
+   [
+    "la",
+    110.47,
+    110.59
+   ],
+   [
+    "fraise.",
+    110.59,
+    110.91
+   ]
+  ],
+  "brut": "[hesitant] J'ai déjà… chargé. Et toi, ta pile, elle sent la fraise.",
+  "t": 106.92,
+  "dur": 4.04
+ },
+ {
+  "i": 39,
+  "who": "hero",
+  "texte": "C'est une pile bio.",
+  "entendu": "C 'est une pile bio.",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    110.79,
+    111.25
+   ],
+   [
+    "'est",
+    111.25,
+    111.37
+   ],
+   [
+    "une",
+    111.37,
+    111.53
+   ],
+   [
+    "pile",
+    111.53,
+    111.77
+   ],
+   [
+    "bio.",
+    111.77,
+    112.01
+   ]
+  ],
+  "brut": "[nervous] C'est une pile bio.",
+  "t": 111.04,
+  "dur": 1.19
+ },
+ {
+  "i": 40,
+  "who": "narr",
+  "texte": "L'inspecteur passe entre les tables. Sa machine affiche : trois.",
+  "entendu": "L 'inspecteur passe entre les tables. Sa machine affiche 3.",
+  "score": 0.94,
+  "mots": [
+   [
+    "L",
+    112.07,
+    112.43
+   ],
+   [
+    "'inspecteur",
+    112.43,
+    112.89
+   ],
+   [
+    "passe",
+    112.89,
+    113.11
+   ],
+   [
+    "entre",
+    113.11,
+    113.29
+   ],
+   [
+    "les",
+    113.29,
+    113.47
+   ],
+   [
+    "tables.",
+    113.47,
+    113.63
+   ],
+   [
+    "Sa",
+    113.91,
+    114.25
+   ],
+   [
+    "machine",
+    114.25,
+    114.51
+   ],
+   [
+    "affiche",
+    114.51,
+    114.89
+   ],
+   [
+    "3.",
+    114.89,
+    115.35
+   ]
+  ],
+  "brut": "[tense] L'inspecteur passe entre les tables. Sa machine affiche : trois.",
+  "t": 112.32,
+  "dur": 3.18
+ },
+ {
+  "i": 41,
+  "who": "inspecteur",
+  "texte": "Trois ? N'importe quoi.",
+  "entendu": "Trois ? N 'importe quoi.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Trois",
+    115.33,
+    115.91
+   ],
+   [
+    "?",
+    115.91,
+    116.15
+   ],
+   [
+    "N",
+    116.15,
+    116.39
+   ],
+   [
+    "'importe",
+    116.39,
+    116.65
+   ],
+   [
+    "quoi.",
+    116.65,
+    116.95
+   ]
+  ],
+  "brut": "[annoyed] Trois ? N'importe quoi.",
+  "t": 115.58,
+  "dur": 1.47
+ },
+ {
+  "i": 42,
+  "who": "narr",
+  "texte": "Il lui donne une claque. À la machine. Toi, tu avales ta pile. Tout rond.",
+  "entendu": "Il lui donne une claque à la machine. Toi, tu avales ta pile. Tout rond.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    116.87,
+    117.39
+   ],
+   [
+    "lui",
+    117.39,
+    117.57
+   ],
+   [
+    "donne",
+    117.57,
+    117.79
+   ],
+   [
+    "une",
+    117.79,
+    117.99
+   ],
+   [
+    "claque",
+    117.99,
+    118.39
+   ],
+   [
+    "à",
+    118.39,
+    118.81
+   ],
+   [
+    "la",
+    118.81,
+    118.91
+   ],
+   [
+    "machine.",
+    118.91,
+    119.23
+   ],
+   [
+    "Toi,",
+    119.47,
+    119.91
+   ],
+   [
+    "tu",
+    120.05,
+    120.17
+   ],
+   [
+    "avales",
+    120.17,
+    120.45
+   ],
+   [
+    "ta",
+    120.45,
+    120.55
+   ],
+   [
+    "pile.",
+    120.55,
+    120.81
+   ],
+   [
+    "Tout",
+    121.01,
+    121.29
+   ],
+   [
+    "rond.",
+    121.29,
+    121.47
+   ]
+  ],
+  "brut": "[amused] Il lui donne une claque. À la machine. Toi, tu avales ta pile. Tout rond.",
+  "t": 117.12,
+  "dur": 4.38
+ },
+ {
+  "i": 43,
+  "who": "narr",
+  "texte": "Mardi. Histoire des humains. Le professeur Ampoule te montre une brosse à dents.",
+  "entendu": "Mardi, histoire des humains. Le professeur en poule te montre une brosse à dents.",
+  "score": 0.97,
+  "mots": [
+   [
+    "Mardi,",
+    121.33,
+    121.93
+   ],
+   [
+    "histoire",
+    122.29,
+    122.75
+   ],
+   [
+    "des",
+    122.75,
+    122.99
+   ],
+   [
+    "humains.",
+    122.99,
+    123.29
+   ],
+   [
+    "Le",
+    123.49,
+    123.77
+   ],
+   [
+    "professeur",
+    123.77,
+    124.21
+   ],
+   [
+    "en",
+    124.21,
+    124.33
+   ],
+   [
+    "poule",
+    124.33,
+    124.55
+   ],
+   [
+    "te",
+    124.55,
+    124.71
+   ],
+   [
+    "montre",
+    124.71,
+    124.95
+   ],
+   [
+    "une",
+    124.95,
+    125.07
+   ],
+   [
+    "brosse",
+    125.07,
+    125.33
+   ],
+   [
+    "à",
+    125.33,
+    125.47
+   ],
+   [
+    "dents.",
+    125.47,
+    125.55
+   ]
+  ],
+  "brut": "Mardi. Histoire des humains. Le professeur Ampoule te montre une brosse à dents.",
+  "t": 121.58,
+  "dur": 3.97
+ },
+ {
+  "i": 44,
+  "who": "ampoule",
+  "texte": "Ceci servait à peindre l'intérieur de la bouche.",
+  "entendu": "Ceci servait à peindre l 'intérieur de la bouche.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Ceci",
+    125.38,
+    125.96
+   ],
+   [
+    "servait",
+    125.96,
+    126.32
+   ],
+   [
+    "à",
+    126.32,
+    126.42
+   ],
+   [
+    "peindre",
+    126.42,
+    126.72
+   ],
+   [
+    "l",
+    126.72,
+    126.92
+   ],
+   [
+    "'intérieur",
+    126.92,
+    127.18
+   ],
+   [
+    "de",
+    127.18,
+    127.46
+   ],
+   [
+    "la",
+    127.46,
+    127.58
+   ],
+   [
+    "bouche.",
+    127.58,
+    127.9
+   ]
+  ],
+  "brut": "[professorial] Ceci servait à peindre l'intérieur de la bouche.",
+  "t": 125.63,
+  "dur": 2.34
+ },
+ {
+  "i": 45,
+  "who": "narr",
+  "texte": "Tu ne dis rien. C'est très dur.",
+  "entendu": "Tu ne dis rien, c 'est très dur.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    127.81,
+    128.17
+   ],
+   [
+    "ne",
+    128.17,
+    128.23
+   ],
+   [
+    "dis",
+    128.23,
+    128.33
+   ],
+   [
+    "rien,",
+    128.33,
+    128.55
+   ],
+   [
+    "c",
+    128.85,
+    129.19
+   ],
+   [
+    "'est",
+    129.19,
+    129.29
+   ],
+   [
+    "très",
+    129.29,
+    129.41
+   ],
+   [
+    "dur.",
+    129.41,
+    129.61
+   ]
+  ],
+  "brut": "[deadpan] Tu ne dis rien. C'est très dur.",
+  "t": 128.06,
+  "dur": 1.68
+ },
+ {
+  "i": 46,
+  "who": "ampoule",
+  "texte": "L'humain dort huit heures. Puis il dit qu'il est fatigué.",
+  "entendu": "L 'humain dort 8 heures, puis il dit qu 'il est fatigué.",
+  "score": 0.94,
+  "mots": [
+   [
+    "L",
+    129.57,
+    129.95
+   ],
+   [
+    "'humain",
+    129.95,
+    130.19
+   ],
+   [
+    "dort",
+    130.19,
+    130.49
+   ],
+   [
+    "8",
+    130.49,
+    130.73
+   ],
+   [
+    "heures,",
+    130.73,
+    131.11
+   ],
+   [
+    "puis",
+    131.43,
+    131.61
+   ],
+   [
+    "il",
+    131.61,
+    131.83
+   ],
+   [
+    "dit",
+    131.83,
+    131.97
+   ],
+   [
+    "qu",
+    131.97,
+    132.09
+   ],
+   [
+    "'il",
+    132.09,
+    132.17
+   ],
+   [
+    "est",
+    132.17,
+    132.25
+   ],
+   [
+    "fatigué.",
+    132.25,
+    132.69
+   ]
+  ],
+  "brut": "[professorial] L'humain dort huit heures. Puis il dit qu'il est fatigué.",
+  "t": 129.82,
+  "dur": 2.92
+ },
+ {
+  "i": 47,
+  "who": "ampoule",
+  "texte": "L'humain rit avec les dents. Il fuit par les yeux. Et parfois, il explose par le nez.",
+  "entendu": "L 'humain rit avec les dents, il fuit par les yeux, et parfois il explose par le nez.",
+  "score": 1.0,
+  "mots": [
+   [
+    "L",
+    132.57,
+    132.95
+   ],
+   [
+    "'humain",
+    132.95,
+    133.21
+   ],
+   [
+    "rit",
+    133.21,
+    133.49
+   ],
+   [
+    "avec",
+    133.49,
+    133.71
+   ],
+   [
+    "les",
+    133.71,
+    133.95
+   ],
+   [
+    "dents,",
+    133.95,
+    134.15
+   ],
+   [
+    "il",
+    134.57,
+    134.67
+   ],
+   [
+    "fuit",
+    134.67,
+    134.91
+   ],
+   [
+    "par",
+    134.91,
+    135.07
+   ],
+   [
+    "les",
+    135.07,
+    135.21
+   ],
+   [
+    "yeux,",
+    135.21,
+    135.43
+   ],
+   [
+    "et",
+    135.67,
+    135.95
+   ],
+   [
+    "parfois",
+    135.95,
+    136.29
+   ],
+   [
+    "il",
+    136.29,
+    136.73
+   ],
+   [
+    "explose",
+    136.73,
+    137.27
+   ],
+   [
+    "par",
+    137.27,
+    137.41
+   ],
+   [
+    "le",
+    137.41,
+    137.53
+   ],
+   [
+    "nez.",
+    137.53,
+    137.73
+   ]
+  ],
+  "brut": "[fascinated] L'humain rit avec les dents. Il fuit par les yeux. Et parfois, il explose par le nez.",
+  "t": 132.82,
+  "dur": 4.97
+ },
+ {
+  "i": 48,
+  "who": "ampoule",
+  "texte": "Cela fait : A, T, C, H, O, U, M.",
+  "entendu": "Cela fait A T C H O U M.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Cela",
+    137.62,
+    138.1
+   ],
+   [
+    "fait",
+    138.1,
+    138.42
+   ],
+   [
+    "A",
+    138.42,
+    138.96
+   ],
+   [
+    "T",
+    138.96,
+    139.34
+   ],
+   [
+    "C",
+    139.34,
+    139.9
+   ],
+   [
+    "H",
+    139.9,
+    140.52
+   ],
+   [
+    "O",
+    140.52,
+    140.88
+   ],
+   [
+    "U",
+    140.88,
+    141.28
+   ],
+   [
+    "M.",
+    141.28,
+    141.72
+   ]
+  ],
+  "brut": "[professorial] Cela fait : A, T, C, H, O, U, M.",
+  "t": 137.87,
+  "dur": 3.94
+ },
+ {
+  "i": 49,
+  "who": "narr",
+  "texte": "Deux cents robots le notent. Personne ici ne l'a jamais entendu en vrai.",
+  "entendu": "200 robots le notent. Personne ici ne l 'a jamais entendu en vrai.",
+  "score": 0.89,
+  "mots": [
+   [
+    "200",
+    141.64,
+    142.2
+   ],
+   [
+    "robots",
+    142.2,
+    142.56
+   ],
+   [
+    "le",
+    142.56,
+    142.72
+   ],
+   [
+    "notent.",
+    142.72,
+    143.02
+   ],
+   [
+    "Personne",
+    143.34,
+    143.7
+   ],
+   [
+    "ici",
+    143.7,
+    143.86
+   ],
+   [
+    "ne",
+    143.86,
+    144.0
+   ],
+   [
+    "l",
+    144.0,
+    144.08
+   ],
+   [
+    "'a",
+    144.08,
+    144.14
+   ],
+   [
+    "jamais",
+    144.14,
+    144.44
+   ],
+   [
+    "entendu",
+    144.44,
+    144.74
+   ],
+   [
+    "en",
+    144.74,
+    144.92
+   ],
+   [
+    "vrai.",
+    144.92,
+    145.08
+   ]
+  ],
+  "brut": "Deux cents robots le notent. Personne ici ne l'a jamais entendu en vrai.",
+  "t": 141.89,
+  "dur": 3.26
+ },
+ {
+  "i": 50,
+  "who": "narr",
+  "texte": "Le chauffage est à fond. Ta peinture coule sur ta feuille. Une goutte. Deux gouttes.",
+  "entendu": "Le chauffage est à fond. Ta peinture coule sur ta feuille. Une goutte, deux gouttes.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Le",
+    144.98,
+    145.36
+   ],
+   [
+    "chauffage",
+    145.36,
+    145.72
+   ],
+   [
+    "est",
+    145.72,
+    145.82
+   ],
+   [
+    "à",
+    145.82,
+    145.94
+   ],
+   [
+    "fond.",
+    145.94,
+    146.12
+   ],
+   [
+    "Ta",
+    146.42,
+    146.78
+   ],
+   [
+    "peinture",
+    146.78,
+    147.16
+   ],
+   [
+    "coule",
+    147.16,
+    147.4
+   ],
+   [
+    "sur",
+    147.4,
+    147.56
+   ],
+   [
+    "ta",
+    147.56,
+    147.7
+   ],
+   [
+    "feuille.",
+    147.7,
+    148.0
+   ],
+   [
+    "Une",
+    148.32,
+    148.46
+   ],
+   [
+    "goutte,",
+    148.46,
+    148.84
+   ],
+   [
+    "deux",
+    149.02,
+    149.34
+   ],
+   [
+    "gouttes.",
+    149.34,
+    149.68
+   ]
+  ],
+  "brut": "[tense] Le chauffage est à fond. Ta peinture coule sur ta feuille. Une goutte. Deux gouttes.",
+  "t": 145.23,
+  "dur": 4.52
+ },
+ {
+  "i": 51,
+  "who": "ampoule",
+  "texte": "Il fait un peu chaud, non ?",
+  "entendu": "Il fait un peu chaud, non ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    149.58,
+    149.94
+   ],
+   [
+    "fait",
+    149.94,
+    150.08
+   ],
+   [
+    "un",
+    150.08,
+    150.2
+   ],
+   [
+    "peu",
+    150.2,
+    150.3
+   ],
+   [
+    "chaud,",
+    150.3,
+    150.52
+   ],
+   [
+    "non",
+    150.6,
+    150.68
+   ],
+   [
+    "?",
+    150.68,
+    150.88
+   ]
+  ],
+  "brut": "[innocently] Il fait un peu chaud, non ?",
+  "t": 149.83,
+  "dur": 1.03
+ },
+ {
+  "i": 52,
+  "who": "narr",
+  "texte": "Il ouvre toutes les fenêtres. Il allume la climatisation. Le prof se met à geler.",
+  "entendu": "Il ouvre toutes les fenêtres. Il allume la climatisation. Le prof se met à geler.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    150.69,
+    151.05
+   ],
+   [
+    "ouvre",
+    151.05,
+    151.31
+   ],
+   [
+    "toutes",
+    151.31,
+    151.57
+   ],
+   [
+    "les",
+    151.57,
+    151.71
+   ],
+   [
+    "fenêtres.",
+    151.71,
+    152.15
+   ],
+   [
+    "Il",
+    152.29,
+    152.59
+   ],
+   [
+    "allume",
+    152.59,
+    152.83
+   ],
+   [
+    "la",
+    152.83,
+    152.95
+   ],
+   [
+    "climatisation.",
+    152.95,
+    153.53
+   ],
+   [
+    "Le",
+    153.79,
+    154.09
+   ],
+   [
+    "prof",
+    154.09,
+    154.37
+   ],
+   [
+    "se",
+    154.37,
+    154.53
+   ],
+   [
+    "met",
+    154.53,
+    154.65
+   ],
+   [
+    "à",
+    154.65,
+    154.83
+   ],
+   [
+    "geler.",
+    154.83,
+    155.19
+   ]
+  ],
+  "brut": "Il ouvre toutes les fenêtres. Il allume la climatisation. Le prof se met à geler.",
+  "t": 150.94,
+  "dur": 4.36
+ },
+ {
+  "i": 53,
+  "who": "ampoule",
+  "texte": "V-v-voilà. On est b-b-bien.",
+  "entendu": "V -V -V -Voilà, on est bien.",
+  "score": 0.91,
+  "mots": [
+   [
+    "V",
+    155.14,
+    155.7
+   ],
+   [
+    "-V",
+    155.7,
+    155.94
+   ],
+   [
+    "-V",
+    155.94,
+    156.28
+   ],
+   [
+    "-Voilà,",
+    156.28,
+    156.4
+   ],
+   [
+    "on",
+    156.84,
+    157.1
+   ],
+   [
+    "est",
+    157.1,
+    157.26
+   ],
+   [
+    "bien.",
+    157.26,
+    157.84
+   ]
+  ],
+  "brut": "[shivering] V-v-voilà. On est b-b-bien.",
+  "t": 155.39,
+  "dur": 2.73
+ },
+ {
+  "i": 54,
+  "who": "narr",
+  "texte": "Mercredi. Mauvaise surprise : contrôle technique obligatoire. Avec un vrai mécanicien.",
+  "entendu": "Mercredi. Mauvaise surprise. Contrôle technique obligatoire avec un vrai mécanicien.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Mercredi.",
+    157.95,
+    158.79
+   ],
+   [
+    "Mauvaise",
+    159.01,
+    159.59
+   ],
+   [
+    "surprise.",
+    159.59,
+    159.93
+   ],
+   [
+    "Contrôle",
+    160.23,
+    160.67
+   ],
+   [
+    "technique",
+    160.67,
+    160.95
+   ],
+   [
+    "obligatoire",
+    160.95,
+    161.65
+   ],
+   [
+    "avec",
+    161.65,
+    162.11
+   ],
+   [
+    "un",
+    162.11,
+    162.31
+   ],
+   [
+    "vrai",
+    162.31,
+    162.57
+   ],
+   [
+    "mécanicien.",
+    162.57,
+    163.11
+   ]
+  ],
+  "brut": "[tense] Mercredi. Mauvaise surprise : contrôle technique obligatoire. Avec un vrai mécanicien.",
+  "t": 158.2,
+  "dur": 4.96
+ },
+ {
+  "i": 55,
+  "who": "cric",
+  "texte": "Ouvrez le capot.",
+  "entendu": "Ouvrez le capot.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Ouvrez",
+    162.99,
+    163.49
+   ],
+   [
+    "le",
+    163.49,
+    163.59
+   ],
+   [
+    "capot.",
+    163.59,
+    163.87
+   ]
+  ],
+  "brut": "[gruff] Ouvrez le capot.",
+  "t": 163.24,
+  "dur": 0.72
+ },
+ {
+  "i": 56,
+  "who": "hero",
+  "texte": "Il est… coincé.",
+  "entendu": "Il est... coincé.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    163.79,
+    164.29
+   ],
+   [
+    "est...",
+    164.29,
+    164.93
+   ],
+   [
+    "coincé.",
+    164.93,
+    165.37
+   ]
+  ],
+  "brut": "[nervous] Il est… coincé.",
+  "t": 164.04,
+  "dur": 1.52
+ },
+ {
+  "i": 57,
+  "who": "cric",
+  "texte": "Ouvrez la bouche, alors. Oh. C'est humide, là-dedans.",
+  "entendu": "Ouvrez la bouche alors. Oh, c 'est humide là -dedans.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Ouvrez",
+    165.39,
+    165.91
+   ],
+   [
+    "la",
+    165.91,
+    166.03
+   ],
+   [
+    "bouche",
+    166.03,
+    166.25
+   ],
+   [
+    "alors.",
+    166.25,
+    166.43
+   ],
+   [
+    "Oh,",
+    166.75,
+    167.03
+   ],
+   [
+    "c",
+    167.49,
+    167.67
+   ],
+   [
+    "'est",
+    167.67,
+    167.73
+   ],
+   [
+    "humide",
+    167.73,
+    168.07
+   ],
+   [
+    "là",
+    168.07,
+    168.21
+   ],
+   [
+    "-dedans.",
+    168.21,
+    168.43
+   ]
+  ],
+  "brut": "[surprised] Ouvrez la bouche, alors. Oh. C'est humide, là-dedans.",
+  "t": 165.64,
+  "dur": 2.84
+ },
+ {
+  "i": 58,
+  "who": "hero",
+  "texte": "C'est la climatisation.",
+  "entendu": "C 'est la climatisation.",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    168.31,
+    168.79
+   ],
+   [
+    "'est",
+    168.79,
+    168.95
+   ],
+   [
+    "la",
+    168.95,
+    169.23
+   ],
+   [
+    "climatisation.",
+    169.23,
+    169.83
+   ]
+  ],
+  "brut": "[nervous] C'est la climatisation.",
+  "t": 168.56,
+  "dur": 1.48
+ },
+ {
+  "i": 59,
+  "who": "cric",
+  "texte": "Et ces deux trous, sous les yeux ?",
+  "entendu": "Et ces deux trous sous les yeux ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    169.87,
+    170.23
+   ],
+   [
+    "ces",
+    170.23,
+    170.41
+   ],
+   [
+    "deux",
+    170.41,
+    170.57
+   ],
+   [
+    "trous",
+    170.57,
+    170.85
+   ],
+   [
+    "sous",
+    170.85,
+    171.43
+   ],
+   [
+    "les",
+    171.43,
+    171.59
+   ],
+   [
+    "yeux",
+    171.59,
+    171.77
+   ],
+   [
+    "?",
+    171.77,
+    172.05
+   ]
+  ],
+  "brut": "[suspicious] Et ces deux trous, sous les yeux ?",
+  "t": 170.12,
+  "dur": 1.71
+ },
+ {
+  "i": 60,
+  "who": "hero",
+  "texte": "Aération.",
+  "entendu": "Aération.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Aération.",
+    171.66,
+    172.18
+   ]
+  ],
+  "brut": "[quickly] Aération.",
+  "t": 171.91,
+  "dur": 0.52
+ },
+ {
+  "i": 61,
+  "who": "narr",
+  "texte": "Il pose son oreille sur ton carton. Ton cœur tape comme un marteau.",
+  "entendu": "Il pose son oreille sur ton carton. Ton cœur tape comme un marteau.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    172.25,
+    172.59
+   ],
+   [
+    "pose",
+    172.59,
+    172.85
+   ],
+   [
+    "son",
+    172.85,
+    173.03
+   ],
+   [
+    "oreille",
+    173.03,
+    173.29
+   ],
+   [
+    "sur",
+    173.29,
+    173.43
+   ],
+   [
+    "ton",
+    173.43,
+    173.55
+   ],
+   [
+    "carton.",
+    173.55,
+    173.91
+   ],
+   [
+    "Ton",
+    174.19,
+    174.63
+   ],
+   [
+    "cœur",
+    174.63,
+    174.83
+   ],
+   [
+    "tape",
+    174.83,
+    175.15
+   ],
+   [
+    "comme",
+    175.15,
+    175.35
+   ],
+   [
+    "un",
+    175.35,
+    175.49
+   ],
+   [
+    "marteau.",
+    175.49,
+    175.79
+   ]
+  ],
+  "brut": "[tense] Il pose son oreille sur ton carton. Ton cœur tape comme un marteau.",
+  "t": 172.5,
+  "dur": 3.38
+ },
+ {
+  "i": 62,
+  "who": "cric",
+  "texte": "Hum. Je connais ce bruit.",
+  "entendu": "Je connais ce bruit.",
+  "score": 0.91,
+  "mots": [
+   [
+    "Je",
+    175.71,
+    176.87
+   ],
+   [
+    "connais",
+    176.87,
+    177.25
+   ],
+   [
+    "ce",
+    177.25,
+    177.47
+   ],
+   [
+    "bruit.",
+    177.47,
+    177.81
+   ]
+  ],
+  "brut": "[suspicious] Hum. Je connais ce bruit.",
+  "t": 175.96,
+  "dur": 1.94
+ },
+ {
+  "i": 63,
+  "who": "cric",
+  "texte": "Courroie. Rien de grave.",
+  "entendu": "Courroie, rien de grave.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Courroie,",
+    177.73,
+    178.33
+   ],
+   [
+    "rien",
+    178.57,
+    178.93
+   ],
+   [
+    "de",
+    178.93,
+    179.03
+   ],
+   [
+    "grave.",
+    179.03,
+    179.25
+   ]
+  ],
+  "brut": "[deadpan] Courroie. Rien de grave.",
+  "t": 177.98,
+  "dur": 1.39
+ },
+ {
+  "i": 64,
+  "who": "narr",
+  "texte": "Il tamponne ta feuille. « Bon pour le service. » Il ne regarde même pas ce qu'il tamponne.",
+  "entendu": "Il tamponne ta feuille. Bon pour le service. Il ne regarde même pas de ce qu 'il tamponne.",
+  "score": 0.99,
+  "mots": [
+   [
+    "Il",
+    179.2,
+    179.7
+   ],
+   [
+    "tamponne",
+    179.7,
+    180.12
+   ],
+   [
+    "ta",
+    180.12,
+    180.28
+   ],
+   [
+    "feuille.",
+    180.28,
+    180.6
+   ],
+   [
+    "Bon",
+    180.78,
+    181.16
+   ],
+   [
+    "pour",
+    181.16,
+    181.32
+   ],
+   [
+    "le",
+    181.32,
+    181.38
+   ],
+   [
+    "service.",
+    181.38,
+    181.76
+   ],
+   [
+    "Il",
+    182.02,
+    182.32
+   ],
+   [
+    "ne",
+    182.32,
+    182.42
+   ],
+   [
+    "regarde",
+    182.42,
+    182.68
+   ],
+   [
+    "même",
+    182.68,
+    182.88
+   ],
+   [
+    "pas",
+    182.88,
+    183.08
+   ],
+   [
+    "de",
+    183.08,
+    183.14
+   ],
+   [
+    "ce",
+    183.14,
+    183.22
+   ],
+   [
+    "qu",
+    183.22,
+    183.26
+   ],
+   [
+    "'il",
+    183.26,
+    183.32
+   ],
+   [
+    "tamponne.",
+    183.32,
+    183.68
+   ]
+  ],
+  "brut": "[amused] Il tamponne ta feuille. « Bon pour le service. » Il ne regarde même pas ce qu'il tamponne.",
+  "t": 179.45,
+  "dur": 4.27
+ },
+ {
+  "i": 65,
+  "who": "narr",
+  "texte": "Quel mauvais mécanicien.",
+  "entendu": "Quel mauvais mécanicien !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Quel",
+    183.55,
+    184.07
+   ],
+   [
+    "mauvais",
+    184.07,
+    184.49
+   ],
+   [
+    "mécanicien",
+    184.49,
+    185.11
+   ],
+   [
+    "!",
+    185.11,
+    185.39
+   ]
+  ],
+  "brut": "[amused] Quel mauvais mécanicien.",
+  "t": 183.8,
+  "dur": 1.34
+ },
+ {
+  "i": 66,
+  "who": "narr",
+  "texte": "Mercredi soir. Pour tromper le portique, il faut cacher trois choses.",
+  "entendu": "Mercredi soir. Pour tromper le portique, il faut cacher trois choses.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Mercredi",
+    184.97,
+    185.73
+   ],
+   [
+    "soir.",
+    185.73,
+    185.95
+   ],
+   [
+    "Pour",
+    186.15,
+    186.59
+   ],
+   [
+    "tromper",
+    186.59,
+    186.87
+   ],
+   [
+    "le",
+    186.87,
+    186.99
+   ],
+   [
+    "portique,",
+    186.99,
+    187.37
+   ],
+   [
+    "il",
+    187.63,
+    187.69
+   ],
+   [
+    "faut",
+    187.69,
+    187.81
+   ],
+   [
+    "cacher",
+    187.81,
+    188.11
+   ],
+   [
+    "trois",
+    188.11,
+    188.35
+   ],
+   [
+    "choses.",
+    188.35,
+    188.69
+   ]
+  ],
+  "brut": "Mercredi soir. Pour tromper le portique, il faut cacher trois choses.",
+  "t": 185.22,
+  "dur": 3.52
+ },
+ {
+  "i": 67,
+  "who": "maman",
+  "texte": "Un : tu es chaud.",
+  "entendu": "1. Tu es chaud.",
+  "score": 0.86,
+  "mots": [
+   [
+    "1.",
+    188.57,
+    188.99
+   ],
+   [
+    "Tu",
+    189.29,
+    189.53
+   ],
+   [
+    "es",
+    189.53,
+    189.71
+   ],
+   [
+    "chaud.",
+    189.71,
+    189.93
+   ]
+  ],
+  "brut": "[determined] Un : tu es chaud.",
+  "t": 188.82,
+  "dur": 1.23
+ },
+ {
+  "i": 68,
+  "who": "narr",
+  "texte": "Deux kilos de petits pois surgelés. Dans le pull.",
+  "entendu": "2 kg de petits pois surgelés dans le pull.",
+  "score": 0.86,
+  "mots": [
+   [
+    "2",
+    189.89,
+    190.33
+   ],
+   [
+    "kg",
+    190.33,
+    190.55
+   ],
+   [
+    "de",
+    190.55,
+    190.73
+   ],
+   [
+    "petits",
+    190.73,
+    190.95
+   ],
+   [
+    "pois",
+    190.95,
+    191.13
+   ],
+   [
+    "surgelés",
+    191.13,
+    191.63
+   ],
+   [
+    "dans",
+    191.63,
+    192.05
+   ],
+   [
+    "le",
+    192.05,
+    192.19
+   ],
+   [
+    "pull.",
+    192.19,
+    192.39
+   ]
+  ],
+  "brut": "Deux kilos de petits pois surgelés. Dans le pull.",
+  "t": 190.14,
+  "dur": 2.34
+ },
+ {
+  "i": 69,
+  "who": "hero",
+  "texte": "C'est f-f-froid.",
+  "entendu": "C 'est froid.",
+  "score": 0.9,
+  "mots": [
+   [
+    "C",
+    192.31,
+    192.89
+   ],
+   [
+    "'est",
+    192.89,
+    193.01
+   ],
+   [
+    "froid.",
+    193.01,
+    193.61
+   ]
+  ],
+  "brut": "[shivering] C'est f-f-froid.",
+  "t": 192.56,
+  "dur": 1.21
+ },
+ {
+  "i": 70,
+  "who": "maman",
+  "texte": "Deux : ton cœur fait du bruit.",
+  "entendu": "2. Ton cœur fait du bruit.",
+  "score": 0.88,
+  "mots": [
+   [
+    "2.",
+    193.6,
+    194.14
+   ],
+   [
+    "Ton",
+    194.5,
+    194.8
+   ],
+   [
+    "cœur",
+    194.8,
+    195.04
+   ],
+   [
+    "fait",
+    195.04,
+    195.26
+   ],
+   [
+    "du",
+    195.26,
+    195.38
+   ],
+   [
+    "bruit.",
+    195.38,
+    195.72
+   ]
+  ],
+  "brut": "[determined] Deux : ton cœur fait du bruit.",
+  "t": 193.85,
+  "dur": 1.97
+ },
+ {
+  "i": 71,
+  "who": "narr",
+  "texte": "Un gros réveil autour du cou. Tic, tac. On n'entend plus que lui.",
+  "entendu": "Un gros réveil autour du cou. Tic tac. On n 'entend plus que lui.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Un",
+    195.64,
+    196.18
+   ],
+   [
+    "gros",
+    196.18,
+    196.4
+   ],
+   [
+    "réveil",
+    196.4,
+    196.72
+   ],
+   [
+    "autour",
+    196.72,
+    196.88
+   ],
+   [
+    "du",
+    196.88,
+    197.08
+   ],
+   [
+    "cou.",
+    197.08,
+    197.2
+   ],
+   [
+    "Tic",
+    197.6,
+    198.04
+   ],
+   [
+    "tac.",
+    198.04,
+    198.42
+   ],
+   [
+    "On",
+    198.88,
+    199.14
+   ],
+   [
+    "n",
+    199.14,
+    199.22
+   ],
+   [
+    "'entend",
+    199.22,
+    199.38
+   ],
+   [
+    "plus",
+    199.38,
+    199.52
+   ],
+   [
+    "que",
+    199.52,
+    199.64
+   ],
+   [
+    "lui.",
+    199.64,
+    199.8
+   ]
+  ],
+  "brut": "[amused] Un gros réveil autour du cou. Tic, tac. On n'entend plus que lui.",
+  "t": 195.89,
+  "dur": 4.06
+ },
+ {
+  "i": 72,
+  "who": "maman",
+  "texte": "Trois : tu pleures.",
+  "entendu": "3. Tu pleures.",
+  "score": 0.75,
+  "mots": [
+   [
+    "3.",
+    199.79,
+    200.29
+   ],
+   [
+    "Tu",
+    200.57,
+    200.91
+   ],
+   [
+    "pleures.",
+    200.91,
+    201.19
+   ]
+  ],
+  "brut": "[softly] Trois : tu pleures.",
+  "t": 200.04,
+  "dur": 1.13
+ },
+ {
+  "i": 73,
+  "who": "hero",
+  "texte": "Moi ? Je pleure jamais.",
+  "entendu": "Moi, je pleure jamais.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Moi,",
+    201.0,
+    201.5
+   ],
+   [
+    "je",
+    201.76,
+    202.04
+   ],
+   [
+    "pleure",
+    202.04,
+    202.34
+   ],
+   [
+    "jamais.",
+    202.34,
+    202.6
+   ]
+  ],
+  "brut": "[proudly] Moi ? Je pleure jamais.",
+  "t": 201.25,
+  "dur": 1.61
+ },
+ {
+  "i": 74,
+  "who": "narr",
+  "texte": "Elle te chante la chanson de quand tu étais petit.",
+  "entendu": "Elle te chante la chanson de quand tu étais petit.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Elle",
+    202.69,
+    203.07
+   ],
+   [
+    "te",
+    203.07,
+    203.21
+   ],
+   [
+    "chante",
+    203.21,
+    203.47
+   ],
+   [
+    "la",
+    203.47,
+    203.57
+   ],
+   [
+    "chanson",
+    203.57,
+    203.89
+   ],
+   [
+    "de",
+    203.89,
+    204.05
+   ],
+   [
+    "quand",
+    204.05,
+    204.21
+   ],
+   [
+    "tu",
+    204.21,
+    204.31
+   ],
+   [
+    "étais",
+    204.31,
+    204.55
+   ],
+   [
+    "petit.",
+    204.55,
+    204.73
+   ]
+  ],
+  "brut": "[softly] Elle te chante la chanson de quand tu étais petit.",
+  "t": 202.94,
+  "dur": 1.87
+ },
+ {
+  "i": 75,
+  "who": "hero",
+  "texte": "C'est… c'est les petits pois.",
+  "entendu": "C 'est... C 'est les petits pois.",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    205.08,
+    205.46
+   ],
+   [
+    "'est...",
+    205.46,
+    205.64
+   ],
+   [
+    "C",
+    205.64,
+    206.08
+   ],
+   [
+    "'est",
+    206.08,
+    206.16
+   ],
+   [
+    "les",
+    206.16,
+    206.26
+   ],
+   [
+    "petits",
+    206.26,
+    206.46
+   ],
+   [
+    "pois.",
+    206.46,
+    206.72
+   ]
+  ],
+  "brut": "[crying softly] C'est… c'est les petits pois.",
+  "t": 204.89,
+  "dur": 2.0
+ },
+ {
+  "i": 76,
+  "who": "narr",
+  "texte": "Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+  "entendu": "Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Puce",
+    206.72,
+    207.2
+   ],
+   [
+    "grimpe",
+    207.2,
+    207.54
+   ],
+   [
+    "sur",
+    207.54,
+    207.7
+   ],
+   [
+    "ton",
+    207.7,
+    207.86
+   ],
+   [
+    "lit.",
+    207.86,
+    208.04
+   ],
+   [
+    "Elle",
+    208.3,
+    208.68
+   ],
+   [
+    "colle",
+    208.68,
+    208.88
+   ],
+   [
+    "son",
+    208.88,
+    209.06
+   ],
+   [
+    "oreille",
+    209.06,
+    209.36
+   ],
+   [
+    "contre",
+    209.36,
+    209.56
+   ],
+   [
+    "toi.",
+    209.56,
+    209.8
+   ]
+  ],
+  "brut": "[softly] Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+  "t": 206.97,
+  "dur": 2.85
+ },
+ {
+  "i": 77,
+  "who": "puce",
+  "texte": "Ça fait poum poum.",
+  "entendu": "Ça fait pom -pom.",
+  "score": 0.92,
+  "mots": [
+   [
+    "Ça",
+    209.65,
+    210.09
+   ],
+   [
+    "fait",
+    210.09,
+    210.27
+   ],
+   [
+    "pom",
+    210.27,
+    210.57
+   ],
+   [
+    "-pom.",
+    210.57,
+    210.85
+   ]
+  ],
+  "brut": "[whispers] Ça fait poum poum.",
+  "t": 209.9,
+  "dur": 0.97
+ },
+ {
+  "i": 78,
+  "who": "hero",
+  "texte": "C'est mon moteur.",
+  "entendu": "C 'est mon moteur.",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    210.69,
+    211.07
+   ],
+   [
+    "'est",
+    211.07,
+    211.11
+   ],
+   [
+    "mon",
+    211.11,
+    211.25
+   ],
+   [
+    "moteur.",
+    211.25,
+    211.79
+   ]
+  ],
+  "brut": "[whispers] C'est mon moteur.",
+  "t": 210.94,
+  "dur": 0.92
+ },
+ {
+  "i": 79,
+  "who": "puce",
+  "texte": "Le mien, il fait bzzz. Le tien, il est plus joli.",
+  "entendu": "Le mien, il fait zzzz, le tien, il est plus joli.",
+  "score": 0.97,
+  "mots": [
+   [
+    "Le",
+    211.69,
+    212.07
+   ],
+   [
+    "mien,",
+    212.07,
+    212.33
+   ],
+   [
+    "il",
+    212.45,
+    212.77
+   ],
+   [
+    "fait",
+    212.77,
+    213.03
+   ],
+   [
+    "zzzz,",
+    213.03,
+    213.87
+   ],
+   [
+    "le",
+    214.11,
+    214.31
+   ],
+   [
+    "tien,",
+    214.31,
+    214.49
+   ],
+   [
+    "il",
+    214.75,
+    214.97
+   ],
+   [
+    "est",
+    214.97,
+    215.05
+   ],
+   [
+    "plus",
+    215.05,
+    215.21
+   ],
+   [
+    "joli.",
+    215.21,
+    215.45
+   ]
+  ],
+  "brut": "[tenderly] Le mien, il fait bzzz. Le tien, il est plus joli.",
+  "t": 211.94,
+  "dur": 3.56
+ },
+ {
+  "i": 80,
+  "who": "hero",
+  "texte": "Puce ! C'est un secret. Tu le dis à personne.",
+  "entendu": "Puce, c 'est un secret. Tu le dis à personne.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Puce,",
+    215.33,
+    215.89
+   ],
+   [
+    "c",
+    216.15,
+    216.35
+   ],
+   [
+    "'est",
+    216.35,
+    216.43
+   ],
+   [
+    "un",
+    216.43,
+    216.53
+   ],
+   [
+    "secret.",
+    216.53,
+    216.83
+   ],
+   [
+    "Tu",
+    217.07,
+    217.25
+   ],
+   [
+    "le",
+    217.25,
+    217.35
+   ],
+   [
+    "dis",
+    217.35,
+    217.49
+   ],
+   [
+    "à",
+    217.49,
+    217.63
+   ],
+   [
+    "personne.",
+    217.63,
+    217.97
+   ]
+  ],
+  "brut": "[softly] Puce ! C'est un secret. Tu le dis à personne.",
+  "t": 215.58,
+  "dur": 2.41
+ },
+ {
+  "i": 81,
+  "who": "puce",
+  "texte": "À personne.",
+  "entendu": "à personne",
+  "score": 1.0,
+  "mots": [
+   [
+    "à",
+    217.82,
+    218.16
+   ],
+   [
+    "personne",
+    218.16,
+    218.54
+   ]
+  ],
+  "brut": "[whispers] À personne.",
+  "t": 218.07,
+  "dur": 0.55
+ },
+ {
+  "i": 82,
+  "who": "narr",
+  "texte": "Elle le jure sur sa batterie.",
+  "entendu": "Elle le jure sur sa batterie.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Elle",
+    218.45,
+    218.85
+   ],
+   [
+    "le",
+    218.85,
+    218.99
+   ],
+   [
+    "jure",
+    218.99,
+    219.27
+   ],
+   [
+    "sur",
+    219.27,
+    219.43
+   ],
+   [
+    "sa",
+    219.43,
+    219.59
+   ],
+   [
+    "batterie.",
+    219.59,
+    219.95
+   ]
+  ],
+  "brut": "[softly] Elle le jure sur sa batterie.",
+  "t": 218.7,
+  "dur": 1.24
+ },
+ {
+  "i": 83,
+  "who": "narr",
+  "texte": "Jeudi, huit heures. Elle l'a dit à tout le monde.",
+  "entendu": "Jeudi, 8h. Elle l 'a dit à tout le monde.",
+  "score": 0.84,
+  "mots": [
+   [
+    "Jeudi,",
+    220.51,
+    220.79
+   ],
+   [
+    "8h.",
+    220.79,
+    221.07
+   ],
+   [
+    "Elle",
+    221.43,
+    221.71
+   ],
+   [
+    "l",
+    221.71,
+    221.79
+   ],
+   [
+    "'a",
+    221.79,
+    221.85
+   ],
+   [
+    "dit",
+    221.85,
+    221.95
+   ],
+   [
+    "à",
+    221.95,
+    222.03
+   ],
+   [
+    "tout",
+    222.03,
+    222.13
+   ],
+   [
+    "le",
+    222.13,
+    222.23
+   ],
+   [
+    "monde.",
+    222.23,
+    222.37
+   ]
+  ],
+  "brut": "[deadpan] Jeudi, huit heures. Elle l'a dit à tout le monde.",
+  "t": 220.02,
+  "dur": 2.45
+ },
+ {
+  "i": 84,
+  "who": "puce",
+  "texte": "Et même que mon frère, il a un POUM POUM !",
+  "entendu": "Et même que mon frère, il a un poum poum !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    222.3,
+    222.64
+   ],
+   [
+    "même",
+    222.64,
+    222.86
+   ],
+   [
+    "que",
+    222.86,
+    223.0
+   ],
+   [
+    "mon",
+    223.0,
+    223.14
+   ],
+   [
+    "frère,",
+    223.14,
+    223.48
+   ],
+   [
+    "il",
+    223.58,
+    223.84
+   ],
+   [
+    "a",
+    223.84,
+    223.92
+   ],
+   [
+    "un",
+    223.92,
+    224.06
+   ],
+   [
+    "poum",
+    224.06,
+    224.32
+   ],
+   [
+    "poum",
+    224.32,
+    224.68
+   ],
+   [
+    "!",
+    224.68,
+    224.72
+   ]
+  ],
+  "brut": "[shouting] [excited] Et même que mon frère, il a un POUM POUM !",
+  "t": 222.55,
+  "dur": 2.19
+ },
+ {
+  "i": 85,
+  "who": "narr",
+  "texte": "Toute la boulangerie s'arrête. Même, le grille-pain.",
+  "entendu": "Toute la boulangerie s 'arrête, même le grippin.",
+  "score": 0.94,
+  "mots": [
+   [
+    "Toute",
+    224.56,
+    224.94
+   ],
+   [
+    "la",
+    224.94,
+    225.04
+   ],
+   [
+    "boulangerie",
+    225.04,
+    225.46
+   ],
+   [
+    "s",
+    225.46,
+    225.56
+   ],
+   [
+    "'arrête,",
+    225.56,
+    225.76
+   ],
+   [
+    "même",
+    226.04,
+    226.48
+   ],
+   [
+    "le",
+    226.48,
+    226.94
+   ],
+   [
+    "grippin.",
+    226.94,
+    227.26
+   ]
+  ],
+  "brut": "[deadpan] Toute la boulangerie s'arrête. Même, le grille-pain.",
+  "t": 224.81,
+  "dur": 2.48
+ },
+ {
+  "i": 86,
+  "who": "boulon",
+  "texte": "Moi aussi. J'ai un poum poum. C'est… mon four.",
+  "entendu": "Moi aussi. J 'ai un poum -poum. C 'est mon four.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Moi",
+    227.12,
+    227.66
+   ],
+   [
+    "aussi.",
+    227.66,
+    227.92
+   ],
+   [
+    "J",
+    228.24,
+    228.68
+   ],
+   [
+    "'ai",
+    228.68,
+    228.76
+   ],
+   [
+    "un",
+    228.76,
+    228.86
+   ],
+   [
+    "poum",
+    228.86,
+    229.04
+   ],
+   [
+    "-poum.",
+    229.04,
+    229.24
+   ],
+   [
+    "C",
+    229.5,
+    229.86
+   ],
+   [
+    "'est",
+    229.86,
+    230.04
+   ],
+   [
+    "mon",
+    230.04,
+    230.7
+   ],
+   [
+    "four.",
+    230.7,
+    230.94
+   ]
+  ],
+  "brut": "[nervous] Moi aussi. J'ai un poum poum. C'est… mon four.",
+  "t": 227.37,
+  "dur": 3.72
+ },
+ {
+  "i": 87,
+  "who": "klaxon",
+  "texte": "Moi aussi ! TUT ! Depuis hier !",
+  "entendu": "Moi aussi ! TUT ! Depuis hier !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Moi",
+    230.92,
+    231.36
+   ],
+   [
+    "aussi",
+    231.36,
+    231.64
+   ],
+   [
+    "!",
+    231.64,
+    231.88
+   ],
+   [
+    "TUT",
+    231.88,
+    232.28
+   ],
+   [
+    "!",
+    232.28,
+    232.44
+   ],
+   [
+    "Depuis",
+    232.44,
+    232.9
+   ],
+   [
+    "hier",
+    232.9,
+    233.12
+   ],
+   [
+    "!",
+    233.12,
+    233.4
+   ]
+  ],
+  "brut": "[panicked] Moi aussi ! TUT ! Depuis hier !",
+  "t": 231.17,
+  "dur": 2.08
+ },
+ {
+  "i": 88,
+  "who": "turbine",
+  "texte": "Quel poum poum !",
+  "entendu": "Quel poum poum !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Quel",
+    233.08,
+    233.62
+   ],
+   [
+    "poum",
+    233.62,
+    234.0
+   ],
+   [
+    "poum",
+    234.0,
+    234.38
+   ],
+   [
+    "!",
+    234.38,
+    234.48
+   ]
+  ],
+  "brut": "[cheerful] Quel poum poum !",
+  "t": 233.33,
+  "dur": 1.13
+ },
+ {
+  "i": 89,
+  "who": "cric",
+  "texte": "Courroie. Rien de grave.",
+  "entendu": "Courroie, rien de grave.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Courroie,",
+    234.3,
+    234.9
+   ],
+   [
+    "rien",
+    235.14,
+    235.5
+   ],
+   [
+    "de",
+    235.5,
+    235.6
+   ],
+   [
+    "grave.",
+    235.6,
+    235.82
+   ]
+  ],
+  "brut": "[deadpan] Courroie. Rien de grave.",
+  "t": 234.55,
+  "dur": 1.39
+ },
+ {
+  "i": 90,
+  "who": "narr",
+  "texte": "Onze clients. Onze poum poum. Quelle épidémie.",
+  "entendu": "11 clients, 11 poumpoum, quelle épidémie !",
+  "score": 0.83,
+  "mots": [
+   [
+    "11",
+    235.76,
+    236.32
+   ],
+   [
+    "clients,",
+    236.32,
+    236.64
+   ],
+   [
+    "11",
+    237.1,
+    237.36
+   ],
+   [
+    "poumpoum,",
+    237.36,
+    237.96
+   ],
+   [
+    "quelle",
+    238.2,
+    238.48
+   ],
+   [
+    "épidémie",
+    238.48,
+    238.98
+   ],
+   [
+    "!",
+    238.98,
+    239.3
+   ]
+  ],
+  "brut": "[amused] Onze clients. Onze poum poum. Quelle épidémie.",
+  "t": 236.01,
+  "dur": 3.02
+ },
+ {
+  "i": 91,
+  "who": "narr",
+  "texte": "Tu ressors avec ton croissant raté. Tu te dis que ces robots sont vraiment bêtes.",
+  "entendu": "Tu ressors avec ton croissant raté, tu te dis que ces robots sont vraiment bêtes.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    238.87,
+    239.27
+   ],
+   [
+    "ressors",
+    239.27,
+    239.71
+   ],
+   [
+    "avec",
+    239.71,
+    239.87
+   ],
+   [
+    "ton",
+    239.87,
+    240.03
+   ],
+   [
+    "croissant",
+    240.03,
+    240.39
+   ],
+   [
+    "raté,",
+    240.39,
+    240.73
+   ],
+   [
+    "tu",
+    240.91,
+    241.21
+   ],
+   [
+    "te",
+    241.21,
+    241.33
+   ],
+   [
+    "dis",
+    241.33,
+    241.39
+   ],
+   [
+    "que",
+    241.39,
+    241.51
+   ],
+   [
+    "ces",
+    241.51,
+    241.59
+   ],
+   [
+    "robots",
+    241.59,
+    241.81
+   ],
+   [
+    "sont",
+    241.81,
+    242.01
+   ],
+   [
+    "vraiment",
+    242.01,
+    242.35
+   ],
+   [
+    "bêtes.",
+    242.35,
+    242.67
+   ]
+  ],
+  "brut": "[amused] Tu ressors avec ton croissant raté. Tu te dis que ces robots sont vraiment bêtes.",
+  "t": 239.12,
+  "dur": 3.67
+ },
+ {
+  "i": 92,
+  "who": "narr",
+  "texte": "Jeudi soir. Dernier essai, sous le détecteur de fumée. Il sonne.",
+  "entendu": "Jeudi soir. Dernier essai sous le détecteur de fumée. Il sonne.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Jeudi",
+    242.62,
+    243.12
+   ],
+   [
+    "soir.",
+    243.12,
+    243.38
+   ],
+   [
+    "Dernier",
+    243.76,
+    244.34
+   ],
+   [
+    "essai",
+    244.34,
+    244.64
+   ],
+   [
+    "sous",
+    244.64,
+    244.98
+   ],
+   [
+    "le",
+    244.98,
+    245.1
+   ],
+   [
+    "détecteur",
+    245.1,
+    245.44
+   ],
+   [
+    "de",
+    245.44,
+    245.52
+   ],
+   [
+    "fumée.",
+    245.52,
+    245.8
+   ],
+   [
+    "Il",
+    246.0,
+    246.3
+   ],
+   [
+    "sonne.",
+    246.3,
+    246.58
+   ]
+  ],
+  "brut": "[tense] Jeudi soir. Dernier essai, sous le détecteur de fumée. Il sonne.",
+  "t": 242.87,
+  "dur": 3.78
+ },
+ {
+  "i": 93,
+  "who": "narr",
+  "texte": "Tu recommences. Il sonne. Tu passes en rampant. Il sonne plus fort.",
+  "entendu": "Tu recommences. Il sonne. Tu passes en rampant. Il sonne plus fort.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    246.47,
+    246.83
+   ],
+   [
+    "recommences.",
+    246.83,
+    247.39
+   ],
+   [
+    "Il",
+    247.71,
+    248.09
+   ],
+   [
+    "sonne.",
+    248.09,
+    248.43
+   ],
+   [
+    "Tu",
+    248.59,
+    248.89
+   ],
+   [
+    "passes",
+    248.89,
+    249.09
+   ],
+   [
+    "en",
+    249.09,
+    249.21
+   ],
+   [
+    "rampant.",
+    249.21,
+    249.53
+   ],
+   [
+    "Il",
+    249.71,
+    249.97
+   ],
+   [
+    "sonne",
+    249.97,
+    250.19
+   ],
+   [
+    "plus",
+    250.19,
+    250.39
+   ],
+   [
+    "fort.",
+    250.39,
+    250.69
+   ]
+  ],
+  "brut": "[discouraged] Tu recommences. Il sonne. Tu passes en rampant. Il sonne plus fort.",
+  "t": 246.72,
+  "dur": 4.07
+ },
+ {
+  "i": 94,
+  "who": "puce",
+  "texte": "Maman ? Si le monsieur trouve l'humain, il efface qui ?",
+  "entendu": "Maman ? Si le monsieur trouve l 'humain, il efface qui ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Maman",
+    250.62,
+    251.2
+   ],
+   [
+    "?",
+    251.2,
+    251.5
+   ],
+   [
+    "Si",
+    251.5,
+    251.9
+   ],
+   [
+    "le",
+    251.9,
+    252.02
+   ],
+   [
+    "monsieur",
+    252.02,
+    252.24
+   ],
+   [
+    "trouve",
+    252.24,
+    252.48
+   ],
+   [
+    "l",
+    252.48,
+    252.6
+   ],
+   [
+    "'humain,",
+    252.6,
+    252.8
+   ],
+   [
+    "il",
+    252.96,
+    253.2
+   ],
+   [
+    "efface",
+    253.2,
+    253.5
+   ],
+   [
+    "qui",
+    253.5,
+    253.68
+   ],
+   [
+    "?",
+    253.68,
+    254.04
+   ]
+  ],
+  "brut": "[worried] Maman ? Si le monsieur trouve l'humain, il efface qui ?",
+  "t": 250.87,
+  "dur": 2.92
+ },
+ {
+  "i": 95,
+  "who": "maman",
+  "texte": "Personne, ma Puce. Au lit !",
+  "entendu": "Personne m 'abuse. Au lit !",
+  "score": 0.89,
+  "mots": [
+   [
+    "Personne",
+    253.62,
+    254.3
+   ],
+   [
+    "m",
+    254.3,
+    254.4
+   ],
+   [
+    "'abuse.",
+    254.4,
+    254.72
+   ],
+   [
+    "Au",
+    254.96,
+    255.22
+   ],
+   [
+    "lit",
+    255.22,
+    255.34
+   ],
+   [
+    "!",
+    255.34,
+    255.72
+   ]
+  ],
+  "brut": "[gently] Personne, ma Puce. Au lit !",
+  "t": 253.87,
+  "dur": 1.51
+ },
+ {
+  "i": 96,
+  "who": "narr",
+  "texte": "Elle ment très bien, ta mère. Mais ses mains tremblent. Un robot, ça ne tremble pas.",
+  "entendu": "Elle montre très bien ta mère, mais ses mains tremblent. Un robot, ça ne tremble pas.",
+  "score": 0.97,
+  "mots": [
+   [
+    "Elle",
+    255.21,
+    255.57
+   ],
+   [
+    "montre",
+    255.57,
+    255.75
+   ],
+   [
+    "très",
+    255.75,
+    255.91
+   ],
+   [
+    "bien",
+    255.91,
+    256.05
+   ],
+   [
+    "ta",
+    256.05,
+    256.21
+   ],
+   [
+    "mère,",
+    256.21,
+    256.45
+   ],
+   [
+    "mais",
+    256.69,
+    257.05
+   ],
+   [
+    "ses",
+    257.05,
+    257.31
+   ],
+   [
+    "mains",
+    257.31,
+    257.43
+   ],
+   [
+    "tremblent.",
+    257.43,
+    257.89
+   ],
+   [
+    "Un",
+    258.03,
+    258.31
+   ],
+   [
+    "robot,",
+    258.31,
+    258.59
+   ],
+   [
+    "ça",
+    258.73,
+    258.93
+   ],
+   [
+    "ne",
+    258.93,
+    259.01
+   ],
+   [
+    "tremble",
+    259.01,
+    259.25
+   ],
+   [
+    "pas.",
+    259.25,
+    259.39
+   ]
+  ],
+  "brut": "[softly] Elle ment très bien, ta mère. Mais ses mains tremblent. Un robot, ça ne tremble pas.",
+  "t": 255.46,
+  "dur": 3.96
+ },
+ {
+  "i": 97,
+  "who": "narr",
+  "texte": "Demain, si tu sonnes, elle ne saura plus ton prénom.",
+  "entendu": "Demain, si tu sonnes, elle ne saura plus ton prénom.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Demain,",
+    259.26,
+    259.88
+   ],
+   [
+    "si",
+    260.3,
+    260.42
+   ],
+   [
+    "tu",
+    260.42,
+    260.58
+   ],
+   [
+    "sonnes,",
+    260.58,
+    260.9
+   ],
+   [
+    "elle",
+    261.22,
+    261.3
+   ],
+   [
+    "ne",
+    261.3,
+    261.44
+   ],
+   [
+    "saura",
+    261.44,
+    261.62
+   ],
+   [
+    "plus",
+    261.62,
+    261.84
+   ],
+   [
+    "ton",
+    261.84,
+    261.98
+   ],
+   [
+    "prénom.",
+    261.98,
+    262.24
+   ]
+  ],
+  "brut": "[sad] Demain, si tu sonnes, elle ne saura plus ton prénom.",
+  "t": 259.51,
+  "dur": 2.75
+ },
+ {
+  "i": 98,
+  "who": "narr",
+  "texte": "Sauf si tu n'es plus là.",
+  "entendu": "Sauf si tu n 'es plus là.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Sauf",
+    262.09,
+    262.61
+   ],
+   [
+    "si",
+    262.61,
+    262.77
+   ],
+   [
+    "tu",
+    262.77,
+    262.87
+   ],
+   [
+    "n",
+    262.87,
+    262.97
+   ],
+   [
+    "'es",
+    262.97,
+    263.03
+   ],
+   [
+    "plus",
+    263.03,
+    263.19
+   ],
+   [
+    "là.",
+    263.19,
+    263.33
+   ]
+  ],
+  "brut": "[sad] Sauf si tu n'es plus là.",
+  "t": 262.34,
+  "dur": 1.09
+ },
+ {
+  "i": 99,
+  "who": "narr",
+  "texte": "Vingt-trois heures cinquante. La gare est vide. Tu as un sac, une passoire, et un billet pour n'importe où.",
+  "entendu": "23h50 la gare est vide tu as un sac une passoire et un billet pour n 'importe où",
+  "score": 0.81,
+  "mots": [
+   [
+    "23h50",
+    264.32,
+    264.72
+   ],
+   [
+    "la",
+    264.72,
+    265.12
+   ],
+   [
+    "gare",
+    265.12,
+    265.32
+   ],
+   [
+    "est",
+    265.32,
+    265.44
+   ],
+   [
+    "vide",
+    265.44,
+    265.6
+   ],
+   [
+    "tu",
+    265.6,
+    266.32
+   ],
+   [
+    "as",
+    266.32,
+    266.44
+   ],
+   [
+    "un",
+    266.44,
+    266.54
+   ],
+   [
+    "sac",
+    266.54,
+    266.84
+   ],
+   [
+    "une",
+    266.84,
+    267.26
+   ],
+   [
+    "passoire",
+    267.26,
+    267.72
+   ],
+   [
+    "et",
+    267.72,
+    268.12
+   ],
+   [
+    "un",
+    268.12,
+    268.26
+   ],
+   [
+    "billet",
+    268.26,
+    268.48
+   ],
+   [
+    "pour",
+    268.48,
+    268.66
+   ],
+   [
+    "n",
+    268.66,
+    268.78
+   ],
+   [
+    "'importe",
+    268.78,
+    268.98
+   ],
+   [
+    "où",
+    268.98,
+    269.12
+   ]
+  ],
+  "brut": "[sad] [softly] Vingt-trois heures cinquante. La gare est vide. Tu as un sac, une passoire, et un billet pour n'importe où.",
+  "t": 263.51,
+  "dur": 5.59
+ },
+ {
+  "i": 100,
+  "who": "narr",
+  "texte": "Tu passes devant les consignes. La douze. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée.",
+  "entendu": "Tu passes devant les consignes. La douze. C 'est là qu 'elle t 'a trouvé, il y a dix -neuf ans, dans une couveuse oubliée.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    268.93,
+    269.23
+   ],
+   [
+    "passes",
+    269.23,
+    269.45
+   ],
+   [
+    "devant",
+    269.45,
+    269.69
+   ],
+   [
+    "les",
+    269.69,
+    269.81
+   ],
+   [
+    "consignes.",
+    269.81,
+    270.37
+   ],
+   [
+    "La",
+    270.63,
+    271.03
+   ],
+   [
+    "douze.",
+    271.03,
+    271.33
+   ],
+   [
+    "C",
+    271.59,
+    271.93
+   ],
+   [
+    "'est",
+    271.93,
+    272.03
+   ],
+   [
+    "là",
+    272.03,
+    272.09
+   ],
+   [
+    "qu",
+    272.09,
+    272.19
+   ],
+   [
+    "'elle",
+    272.19,
+    272.27
+   ],
+   [
+    "t",
+    272.27,
+    272.33
+   ],
+   [
+    "'a",
+    272.33,
+    272.39
+   ],
+   [
+    "trouvé,",
+    272.39,
+    272.59
+   ],
+   [
+    "il",
+    272.81,
+    273.05
+   ],
+   [
+    "y",
+    273.05,
+    273.13
+   ],
+   [
+    "a",
+    273.13,
+    273.21
+   ],
+   [
+    "dix",
+    273.21,
+    273.33
+   ],
+   [
+    "-neuf",
+    273.33,
+    273.47
+   ],
+   [
+    "ans,",
+    273.47,
+    273.57
+   ],
+   [
+    "dans",
+    273.97,
+    274.07
+   ],
+   [
+    "une",
+    274.07,
+    274.25
+   ],
+   [
+    "couveuse",
+    274.25,
+    274.65
+   ],
+   [
+    "oubliée.",
+    274.65,
+    275.05
+   ]
+  ],
+  "brut": "[softly] Tu passes devant les consignes. La douze. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée.",
+  "t": 269.18,
+  "dur": 5.84
+ },
+ {
+  "i": 101,
+  "who": "narr",
+  "texte": "Tu as toujours la clé autour du cou. À côté, la onze est ouverte. La treize aussi. Vides.",
+  "entendu": "Tu as toujours la clé autour du cou. À côté, la 11 est ouverte, la 13 aussi, vide.",
+  "score": 0.88,
+  "mots": [
+   [
+    "Tu",
+    274.85,
+    275.15
+   ],
+   [
+    "as",
+    275.15,
+    275.27
+   ],
+   [
+    "toujours",
+    275.27,
+    275.55
+   ],
+   [
+    "la",
+    275.55,
+    275.71
+   ],
+   [
+    "clé",
+    275.71,
+    275.91
+   ],
+   [
+    "autour",
+    275.91,
+    276.09
+   ],
+   [
+    "du",
+    276.09,
+    276.27
+   ],
+   [
+    "cou.",
+    276.27,
+    276.41
+   ],
+   [
+    "À",
+    276.67,
+    276.97
+   ],
+   [
+    "côté,",
+    276.97,
+    277.19
+   ],
+   [
+    "la",
+    277.49,
+    277.61
+   ],
+   [
+    "11",
+    277.61,
+    277.81
+   ],
+   [
+    "est",
+    277.81,
+    277.93
+   ],
+   [
+    "ouverte,",
+    277.93,
+    278.29
+   ],
+   [
+    "la",
+    278.51,
+    278.67
+   ],
+   [
+    "13",
+    278.67,
+    278.83
+   ],
+   [
+    "aussi,",
+    278.83,
+    279.13
+   ],
+   [
+    "vide.",
+    279.53,
+    279.75
+   ]
+  ],
+  "brut": "[softly] Tu as toujours la clé autour du cou. À côté, la onze est ouverte. La treize aussi. Vides.",
+  "t": 275.1,
+  "dur": 4.75
+ },
+ {
+  "i": 102,
+  "who": "maman",
+  "texte": "Tu as oublié tes petits pois.",
+  "entendu": "Tu as oublié tes petits poids.",
+  "score": 0.98,
+  "mots": [
+   [
+    "Tu",
+    279.68,
+    280.02
+   ],
+   [
+    "as",
+    280.02,
+    280.14
+   ],
+   [
+    "oublié",
+    280.14,
+    280.46
+   ],
+   [
+    "tes",
+    280.46,
+    280.56
+   ],
+   [
+    "petits",
+    280.56,
+    280.8
+   ],
+   [
+    "poids.",
+    280.8,
+    281.08
+   ]
+  ],
+  "brut": "[tenderly] Tu as oublié tes petits pois.",
+  "t": 279.93,
+  "dur": 1.17
+ },
+ {
+  "i": 103,
+  "who": "hero",
+  "texte": "Si je reste, ils t'effacent. Tu m'oublieras.",
+  "entendu": "Si je reste, il t 'efface, tu m 'oublieras.",
+  "score": 0.95,
+  "mots": [
+   [
+    "Si",
+    280.93,
+    281.35
+   ],
+   [
+    "je",
+    281.35,
+    281.51
+   ],
+   [
+    "reste,",
+    281.51,
+    281.81
+   ],
+   [
+    "il",
+    282.19,
+    282.45
+   ],
+   [
+    "t",
+    282.45,
+    282.57
+   ],
+   [
+    "'efface,",
+    282.57,
+    282.95
+   ],
+   [
+    "tu",
+    283.27,
+    283.63
+   ],
+   [
+    "m",
+    283.63,
+    283.73
+   ],
+   [
+    "'oublieras.",
+    283.73,
+    284.09
+   ]
+  ],
+  "brut": "[sad] [trembling voice] Si je reste, ils t'effacent. Tu m'oublieras.",
+  "t": 281.18,
+  "dur": 2.91
+ },
+ {
+  "i": 104,
+  "who": "maman",
+  "texte": "Tu tenais dans ma main. J'étais programmée pour garder des enfants. Mais des enfants, il n'y en avait plus.",
+  "entendu": "Tu tenais dans ma main. J 'étais programmée pour garder des enfants. Mais des enfants, il n 'y en avait plus.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    283.93,
+    284.27
+   ],
+   [
+    "tenais",
+    284.27,
+    284.53
+   ],
+   [
+    "dans",
+    284.53,
+    284.65
+   ],
+   [
+    "ma",
+    284.65,
+    284.79
+   ],
+   [
+    "main.",
+    284.79,
+    284.99
+   ],
+   [
+    "J",
+    285.23,
+    285.67
+   ],
+   [
+    "'étais",
+    285.67,
+    285.81
+   ],
+   [
+    "programmée",
+    285.81,
+    286.35
+   ],
+   [
+    "pour",
+    286.35,
+    286.49
+   ],
+   [
+    "garder",
+    286.49,
+    286.75
+   ],
+   [
+    "des",
+    286.75,
+    286.89
+   ],
+   [
+    "enfants.",
+    286.89,
+    287.21
+   ],
+   [
+    "Mais",
+    287.47,
+    287.91
+   ],
+   [
+    "des",
+    287.91,
+    288.19
+   ],
+   [
+    "enfants,",
+    288.19,
+    288.55
+   ],
+   [
+    "il",
+    288.75,
+    289.03
+   ],
+   [
+    "n",
+    289.03,
+    289.09
+   ],
+   [
+    "'y",
+    289.09,
+    289.13
+   ],
+   [
+    "en",
+    289.13,
+    289.15
+   ],
+   [
+    "avait",
+    289.15,
+    289.33
+   ],
+   [
+    "plus.",
+    289.33,
+    289.55
+   ]
+  ],
+  "brut": "[tenderly] Tu tenais dans ma main. J'étais programmée pour garder des enfants. Mais des enfants, il n'y en avait plus.",
+  "t": 284.18,
+  "dur": 5.46
+ },
+ {
+  "i": 105,
+  "who": "maman",
+  "texte": "Ils peuvent effacer ma mémoire. Toi, je t'ai rangé ailleurs.",
+  "entendu": "Ils peuvent effacer ma mémoire. Toi, je t 'ai rangée ailleurs.",
+  "score": 0.99,
+  "mots": [
+   [
+    "Ils",
+    289.47,
+    289.79
+   ],
+   [
+    "peuvent",
+    289.79,
+    289.99
+   ],
+   [
+    "effacer",
+    289.99,
+    290.37
+   ],
+   [
+    "ma",
+    290.37,
+    290.49
+   ],
+   [
+    "mémoire.",
+    290.49,
+    290.93
+   ],
+   [
+    "Toi,",
+    291.23,
+    291.77
+   ],
+   [
+    "je",
+    292.09,
+    292.27
+   ],
+   [
+    "t",
+    292.27,
+    292.37
+   ],
+   [
+    "'ai",
+    292.37,
+    292.45
+   ],
+   [
+    "rangée",
+    292.45,
+    292.69
+   ],
+   [
+    "ailleurs.",
+    292.69,
+    292.95
+   ]
+  ],
+  "brut": "[emotional] [softly] Ils peuvent effacer ma mémoire. Toi, je t'ai rangé ailleurs.",
+  "t": 289.72,
+  "dur": 3.26
+ },
+ {
+  "i": 106,
+  "who": "narr",
+  "texte": "Le train part. Sans toi.",
+  "entendu": "Le train part sans toi.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Le",
+    292.81,
+    293.17
+   ],
+   [
+    "train",
+    293.17,
+    293.41
+   ],
+   [
+    "part",
+    293.41,
+    293.71
+   ],
+   [
+    "sans",
+    293.71,
+    294.35
+   ],
+   [
+    "toi.",
+    294.35,
+    294.55
+   ]
+  ],
+  "brut": "[softly] Le train part. Sans toi.",
+  "t": 293.06,
+  "dur": 1.52
+ },
+ {
+  "i": 107,
+  "who": "hero",
+  "texte": "Tu trembles.",
+  "entendu": "Tu trembles.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    294.4,
+    294.8
+   ],
+   [
+    "trembles.",
+    294.8,
+    295.3
+   ]
+  ],
+  "brut": "[softly] Tu trembles.",
+  "t": 294.65,
+  "dur": 0.66
+ },
+ {
+  "i": 108,
+  "who": "maman",
+  "texte": "C'est un vieux modèle.",
+  "entendu": "C 'est un vieux modèle.",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    295.15,
+    295.49
+   ],
+   [
+    "'est",
+    295.49,
+    295.59
+   ],
+   [
+    "un",
+    295.59,
+    295.69
+   ],
+   [
+    "vieux",
+    295.69,
+    295.95
+   ],
+   [
+    "modèle.",
+    295.95,
+    296.21
+   ]
+  ],
+  "brut": "[tenderly] C'est un vieux modèle.",
+  "t": 295.4,
+  "dur": 0.96
+ },
+ {
+  "i": 109,
+  "who": "narr",
+  "texte": "Vendredi, dix-huit heures. 412 robots font la queue. Il manque juste Léa. En panne, paraît-il.",
+  "entendu": "Vendredi, 18h. 412 robots font la queue. Il manque juste Léa. En panne, paraît -il.",
+  "score": 0.9,
+  "mots": [
+   [
+    "Vendredi,",
+    296.18,
+    297.04
+   ],
+   [
+    "18h.",
+    297.22,
+    297.72
+   ],
+   [
+    "412",
+    298.4,
+    298.92
+   ],
+   [
+    "robots",
+    298.92,
+    299.3
+   ],
+   [
+    "font",
+    299.3,
+    299.46
+   ],
+   [
+    "la",
+    299.46,
+    299.6
+   ],
+   [
+    "queue.",
+    299.6,
+    299.72
+   ],
+   [
+    "Il",
+    299.96,
+    300.26
+   ],
+   [
+    "manque",
+    300.26,
+    300.44
+   ],
+   [
+    "juste",
+    300.44,
+    300.7
+   ],
+   [
+    "Léa.",
+    300.7,
+    301.02
+   ],
+   [
+    "En",
+    301.2,
+    301.46
+   ],
+   [
+    "panne,",
+    301.46,
+    301.78
+   ],
+   [
+    "paraît",
+    301.88,
+    302.08
+   ],
+   [
+    "-il.",
+    302.08,
+    302.22
+   ]
+  ],
+  "brut": "[tense] Vendredi, dix-huit heures. 412 robots font la queue. Il manque juste Léa. En panne, paraît-il.",
+  "t": 296.43,
+  "dur": 5.86
+ },
+ {
+  "i": 110,
+  "who": "narr",
+  "texte": "À chaque passage, l'écran compte. Un. Il retire un. Vert. Suivant.",
+  "entendu": "À chaque passage, l 'écran compte. 1. Il retire 1. Vert. Suivant.",
+  "score": 0.94,
+  "mots": [
+   [
+    "À",
+    302.13,
+    302.45
+   ],
+   [
+    "chaque",
+    302.45,
+    302.63
+   ],
+   [
+    "passage,",
+    302.63,
+    303.05
+   ],
+   [
+    "l",
+    303.25,
+    303.39
+   ],
+   [
+    "'écran",
+    303.39,
+    303.59
+   ],
+   [
+    "compte.",
+    303.59,
+    303.87
+   ],
+   [
+    "1.",
+    304.19,
+    304.43
+   ],
+   [
+    "Il",
+    304.65,
+    304.95
+   ],
+   [
+    "retire",
+    304.95,
+    305.25
+   ],
+   [
+    "1.",
+    305.25,
+    305.47
+   ],
+   [
+    "Vert.",
+    305.71,
+    306.05
+   ],
+   [
+    "Suivant.",
+    306.33,
+    306.75
+   ]
+  ],
+  "brut": "[tense] À chaque passage, l'écran compte. Un. Il retire un. Vert. Suivant.",
+  "t": 302.38,
+  "dur": 4.37
+ },
+ {
+  "i": 111,
+  "who": "narr",
+  "texte": "Sous ton carton : deux kilos de petits pois. Autour de ton cou : tic, tac.",
+  "entendu": "Sous ton carton, 2 kilos de petits poids. Autour de ton cou, tic -tac.",
+  "score": 0.94,
+  "mots": [
+   [
+    "Sous",
+    306.58,
+    307.02
+   ],
+   [
+    "ton",
+    307.02,
+    307.12
+   ],
+   [
+    "carton,",
+    307.12,
+    307.48
+   ],
+   [
+    "2",
+    307.94,
+    308.08
+   ],
+   [
+    "kilos",
+    308.08,
+    308.34
+   ],
+   [
+    "de",
+    308.34,
+    308.48
+   ],
+   [
+    "petits",
+    308.48,
+    308.68
+   ],
+   [
+    "poids.",
+    308.68,
+    308.92
+   ],
+   [
+    "Autour",
+    309.22,
+    309.72
+   ],
+   [
+    "de",
+    309.72,
+    309.8
+   ],
+   [
+    "ton",
+    309.8,
+    309.94
+   ],
+   [
+    "cou,",
+    309.94,
+    310.1
+   ],
+   [
+    "tic",
+    310.62,
+    310.92
+   ],
+   [
+    "-tac.",
+    310.92,
+    311.4
+   ]
+  ],
+  "brut": "[tense] Sous ton carton : deux kilos de petits pois. Autour de ton cou : tic, tac.",
+  "t": 306.83,
+  "dur": 4.71
+ },
+ {
+  "i": 112,
+  "who": "narr",
+  "texte": "Tu connais la suite. Ton ventre gargouille.",
+  "entendu": "Tu connais la suite. Ton ventre gargouille.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tu",
+    311.37,
+    311.71
+   ],
+   [
+    "connais",
+    311.71,
+    311.91
+   ],
+   [
+    "la",
+    311.91,
+    312.03
+   ],
+   [
+    "suite.",
+    312.03,
+    312.27
+   ],
+   [
+    "Ton",
+    312.61,
+    312.87
+   ],
+   [
+    "ventre",
+    312.87,
+    313.27
+   ],
+   [
+    "gargouille.",
+    313.27,
+    313.73
+   ]
+  ],
+  "brut": "[tense] Tu connais la suite. Ton ventre gargouille.",
+  "t": 311.62,
+  "dur": 2.21
+ },
+ {
+  "i": 113,
+  "who": "narr",
+  "texte": "Un petit pois roule par terre. Puis deux. Puis tous.",
+  "entendu": "Un petit pois roule par terre, puis deux, puis tous.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Un",
+    313.66,
+    314.16
+   ],
+   [
+    "petit",
+    314.16,
+    314.42
+   ],
+   [
+    "pois",
+    314.42,
+    314.62
+   ],
+   [
+    "roule",
+    314.62,
+    314.88
+   ],
+   [
+    "par",
+    314.88,
+    315.02
+   ],
+   [
+    "terre,",
+    315.02,
+    315.3
+   ],
+   [
+    "puis",
+    315.54,
+    315.92
+   ],
+   [
+    "deux,",
+    315.92,
+    316.1
+   ],
+   [
+    "puis",
+    316.44,
+    316.76
+   ],
+   [
+    "tous.",
+    316.76,
+    317.02
+   ]
+  ],
+  "brut": "[tense] Un petit pois roule par terre. Puis deux. Puis tous.",
+  "t": 313.91,
+  "dur": 3.31
+ },
+ {
+  "i": 114,
+  "who": "narr",
+  "texte": "L'écran devient rouge. Il affiche : deux.",
+  "entendu": "L 'écran devient rouge. Il affiche 2.",
+  "score": 0.92,
+  "mots": [
+   [
+    "L",
+    317.05,
+    317.45
+   ],
+   [
+    "'écran",
+    317.45,
+    317.67
+   ],
+   [
+    "devient",
+    317.67,
+    317.91
+   ],
+   [
+    "rouge.",
+    317.91,
+    318.19
+   ],
+   [
+    "Il",
+    318.45,
+    318.75
+   ],
+   [
+    "affiche",
+    318.75,
+    319.17
+   ],
+   [
+    "2.",
+    319.17,
+    319.65
+   ]
+  ],
+  "brut": "[tense] L'écran devient rouge. Il affiche : deux.",
+  "t": 317.3,
+  "dur": 2.54
+ },
+ {
+  "i": 115,
+  "who": "inspecteur",
+  "texte": "Deux. Moins un. Il en reste un. Ici.",
+  "entendu": "Deux. Moins un. Il en reste un. Ici.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Deux.",
+    319.67,
+    320.29
+   ],
+   [
+    "Moins",
+    320.51,
+    320.99
+   ],
+   [
+    "un.",
+    320.99,
+    321.13
+   ],
+   [
+    "Il",
+    321.37,
+    321.73
+   ],
+   [
+    "en",
+    321.73,
+    321.85
+   ],
+   [
+    "reste",
+    321.85,
+    322.07
+   ],
+   [
+    "un.",
+    322.07,
+    322.21
+   ],
+   [
+    "Ici.",
+    322.45,
+    322.85
+   ]
+  ],
+  "brut": "[coldly] Deux. Moins un. Il en reste un. Ici.",
+  "t": 319.92,
+  "dur": 3.04
+ },
+ {
+  "i": 116,
+  "who": "narr",
+  "texte": "Moins un ? Pas le temps de réfléchir. Un petit pois gelé remonte dans ta manche. Et ton nez te pique.",
+  "entendu": "Moins un ? Pas le temps de réfléchir. Un petit pois gelé remonte dans ta manche, et ton nez te pique.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Moins",
+    322.79,
+    323.35
+   ],
+   [
+    "un",
+    323.35,
+    323.47
+   ],
+   [
+    "?",
+    323.47,
+    323.71
+   ],
+   [
+    "Pas",
+    323.71,
+    323.99
+   ],
+   [
+    "le",
+    323.99,
+    324.07
+   ],
+   [
+    "temps",
+    324.07,
+    324.15
+   ],
+   [
+    "de",
+    324.15,
+    324.23
+   ],
+   [
+    "réfléchir.",
+    324.23,
+    324.65
+   ],
+   [
+    "Un",
+    324.85,
+    325.11
+   ],
+   [
+    "petit",
+    325.11,
+    325.31
+   ],
+   [
+    "pois",
+    325.31,
+    325.47
+   ],
+   [
+    "gelé",
+    325.47,
+    325.75
+   ],
+   [
+    "remonte",
+    325.75,
+    326.07
+   ],
+   [
+    "dans",
+    326.07,
+    326.15
+   ],
+   [
+    "ta",
+    326.15,
+    326.29
+   ],
+   [
+    "manche,",
+    326.29,
+    326.55
+   ],
+   [
+    "et",
+    326.69,
+    326.93
+   ],
+   [
+    "ton",
+    326.93,
+    327.03
+   ],
+   [
+    "nez",
+    327.03,
+    327.17
+   ],
+   [
+    "te",
+    327.17,
+    327.31
+   ],
+   [
+    "pique.",
+    327.31,
+    327.53
+   ]
+  ],
+  "brut": "[panicked] Moins un ? Pas le temps de réfléchir. Un petit pois gelé remonte dans ta manche. Et ton nez te pique.",
+  "t": 323.04,
+  "dur": 4.63
+ },
+ {
+  "i": 117,
+  "who": "hero",
+  "texte": "Non. Non non non. A… a…",
+  "entendu": "Non ! Nononono !",
+  "score": 0.8,
+  "mots": [
+   [
+    "Non",
+    327.5,
+    327.92
+   ],
+   [
+    "!",
+    327.92,
+    328.18
+   ],
+   [
+    "Nononono",
+    328.18,
+    328.7
+   ],
+   [
+    "!",
+    328.7,
+    328.9
+   ]
+  ],
+  "brut": "[panicked] Non. Non non non. A… a…",
+  "t": 327.75,
+  "dur": 1.84
+ },
+ {
+  "i": 118,
+  "who": "hero",
+  "texte": "ATCHOUM !",
+  "entendu": "Achoo! Achooom!",
+  "score": 0.53,
+  "mots": [
+   [
+    "Achoo!",
+    329.41,
+    330.05
+   ],
+   [
+    "Achooom!",
+    330.31,
+    330.93
+   ]
+  ],
+  "brut": "[sneezes] [shouting] ATCHOUM !",
+  "t": 329.66,
+  "dur": 1.32
+ },
+ {
+  "i": 119,
+  "who": "narr",
+  "texte": "412 têtes se tournent vers toi. Ta passoire tombe. Elle roule. Longtemps.",
+  "entendu": "412 têtes se tournent vers toi. Ta passoire tombe. Elle roule. Longtemps.",
+  "score": 1.0,
+  "mots": [
+   [
+    "412",
+    330.81,
+    331.61
+   ],
+   [
+    "têtes",
+    331.61,
+    331.99
+   ],
+   [
+    "se",
+    331.99,
+    332.15
+   ],
+   [
+    "tournent",
+    332.15,
+    332.39
+   ],
+   [
+    "vers",
+    332.39,
+    332.51
+   ],
+   [
+    "toi.",
+    332.51,
+    332.75
+   ],
+   [
+    "Ta",
+    333.09,
+    333.43
+   ],
+   [
+    "passoire",
+    333.43,
+    333.83
+   ],
+   [
+    "tombe.",
+    333.83,
+    334.19
+   ],
+   [
+    "Elle",
+    334.39,
+    334.71
+   ],
+   [
+    "roule.",
+    334.71,
+    335.05
+   ],
+   [
+    "Longtemps.",
+    335.29,
+    335.85
+   ]
+  ],
+  "brut": "[whispers] 412 têtes se tournent vers toi. Ta passoire tombe. Elle roule. Longtemps.",
+  "t": 331.06,
+  "dur": 4.89
+ },
+ {
+  "i": 120,
+  "who": "boulon",
+  "texte": "A-tchoum.",
+  "entendu": "Atchoum !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Atchoum",
+    335.78,
+    336.58
+   ],
+   [
+    "!",
+    336.58,
+    336.86
+   ]
+  ],
+  "brut": "[deadpan] A-tchoum.",
+  "t": 336.03,
+  "dur": 0.59
+ },
+ {
+  "i": 121,
+  "who": "boulon",
+  "texte": "Pardon. C'était moi.",
+  "entendu": "Pardon, c 'était moi.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Pardon,",
+    336.46,
+    336.92
+   ],
+   [
+    "c",
+    337.24,
+    337.66
+   ],
+   [
+    "'était",
+    337.66,
+    337.76
+   ],
+   [
+    "moi.",
+    337.76,
+    337.94
+   ]
+  ],
+  "brut": "[deadpan] Pardon. C'était moi.",
+  "t": 336.71,
+  "dur": 1.3
+ },
+ {
+  "i": 122,
+  "who": "klaxon",
+  "texte": "A-tchoum ! TUT ! C'était moi !",
+  "entendu": "Atchoum ! Tut ! C 'était moi !",
+  "score": 1.0,
+  "mots": [
+   [
+    "Atchoum",
+    337.84,
+    338.68
+   ],
+   [
+    "!",
+    338.68,
+    338.78
+   ],
+   [
+    "Tut",
+    338.78,
+    339.1
+   ],
+   [
+    "!",
+    339.1,
+    339.32
+   ],
+   [
+    "C",
+    339.32,
+    339.64
+   ],
+   [
+    "'était",
+    339.64,
+    339.74
+   ],
+   [
+    "moi",
+    339.74,
+    339.98
+   ],
+   [
+    "!",
+    339.98,
+    340.28
+   ]
+  ],
+  "brut": "[shouting] A-tchoum ! TUT ! C'était moi !",
+  "t": 338.09,
+  "dur": 1.99
+ },
+ {
+  "i": 123,
+  "who": "turbine",
+  "texte": "Quel atchoum ! C'était moi.",
+  "entendu": "Quelle atchoum ! C 'était moi !",
+  "score": 0.95,
+  "mots": [
+   [
+    "Quelle",
+    339.91,
+    340.45
+   ],
+   [
+    "atchoum",
+    340.45,
+    341.01
+   ],
+   [
+    "!",
+    341.01,
+    341.19
+   ],
+   [
+    "C",
+    341.19,
+    341.55
+   ],
+   [
+    "'était",
+    341.55,
+    341.69
+   ],
+   [
+    "moi",
+    341.69,
+    341.91
+   ],
+   [
+    "!",
+    341.91,
+    342.27
+   ]
+  ],
+  "brut": "[cheerful] Quel atchoum ! C'était moi.",
+  "t": 340.16,
+  "dur": 1.82
+ },
+ {
+  "i": 124,
+  "who": "ampoule",
+  "texte": "A, T, C, H, O, U, M. Moi.",
+  "entendu": "A, T, C, H, O, U, N, moi.",
+  "score": 0.9,
+  "mots": [
+   [
+    "A,",
+    341.81,
+    342.27
+   ],
+   [
+    "T,",
+    342.39,
+    342.65
+   ],
+   [
+    "C,",
+    343.11,
+    343.21
+   ],
+   [
+    "H,",
+    343.47,
+    343.85
+   ],
+   [
+    "O,",
+    343.93,
+    344.25
+   ],
+   [
+    "U,",
+    344.51,
+    344.63
+   ],
+   [
+    "N,",
+    344.83,
+    345.09
+   ],
+   [
+    "moi.",
+    345.47,
+    345.75
+   ]
+  ],
+  "brut": "[professorial] A, T, C, H, O, U, M. Moi.",
+  "t": 342.06,
+  "dur": 3.77
+ },
+ {
+  "i": 125,
+  "who": "cric",
+  "texte": "Atchoum. Courroie.",
+  "entendu": "Atchoum, courroie.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Atchoum,",
+    345.66,
+    346.42
+   ],
+   [
+    "courroie.",
+    346.94,
+    347.36
+   ]
+  ],
+  "brut": "[deadpan] Atchoum. Courroie.",
+  "t": 345.91,
+  "dur": 1.49
+ },
+ {
+  "i": 126,
+  "who": "puce",
+  "texte": "Atchoum, atchoum, atchoum ! Ça fait trois !",
+  "entendu": "Atchoum! Atchoum! Atchoum! Ça fait 3!",
+  "score": 0.9,
+  "mots": [
+   [
+    "Atchoum!",
+    347.23,
+    347.95
+   ],
+   [
+    "Atchoum!",
+    348.19,
+    348.65
+   ],
+   [
+    "Atchoum!",
+    348.83,
+    349.29
+   ],
+   [
+    "Ça",
+    349.53,
+    349.73
+   ],
+   [
+    "fait",
+    349.73,
+    349.87
+   ],
+   [
+    "3!",
+    349.87,
+    350.09
+   ]
+  ],
+  "brut": "[excited] Atchoum, atchoum, atchoum ! Ça fait trois !",
+  "t": 347.48,
+  "dur": 2.78
+ },
+ {
+  "i": 127,
+  "who": "narr",
+  "texte": "Et toute la queue s'y met. 412 robots qui éternuent. Très, très mal.",
+  "entendu": "Et toute la queue s 'y met, 412 robots qui éternuent, très très mal.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    350.09,
+    350.57
+   ],
+   [
+    "toute",
+    350.57,
+    350.87
+   ],
+   [
+    "la",
+    350.87,
+    351.07
+   ],
+   [
+    "queue",
+    351.07,
+    351.21
+   ],
+   [
+    "s",
+    351.21,
+    351.37
+   ],
+   [
+    "'y",
+    351.37,
+    351.45
+   ],
+   [
+    "met,",
+    351.45,
+    351.57
+   ],
+   [
+    "412",
+    351.79,
+    352.59
+   ],
+   [
+    "robots",
+    352.59,
+    352.89
+   ],
+   [
+    "qui",
+    352.89,
+    353.07
+   ],
+   [
+    "éternuent,",
+    353.07,
+    353.49
+   ],
+   [
+    "très",
+    353.69,
+    354.11
+   ],
+   [
+    "très",
+    354.11,
+    354.45
+   ],
+   [
+    "mal.",
+    354.45,
+    354.71
+   ]
+  ],
+  "brut": "[amused] Et toute la queue s'y met. 412 robots qui éternuent. Très, très mal.",
+  "t": 350.34,
+  "dur": 4.5
+ },
+ {
+  "i": 128,
+  "who": "hero",
+  "texte": "Vous… vous saviez ?",
+  "entendu": "Vous, vous saviez ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Vous,",
+    354.67,
+    355.13
+   ],
+   [
+    "vous",
+    355.25,
+    355.65
+   ],
+   [
+    "saviez",
+    355.65,
+    356.07
+   ],
+   [
+    "?",
+    356.07,
+    356.33
+   ]
+  ],
+  "brut": "[amazed] [softly] Vous… vous saviez ?",
+  "t": 354.92,
+  "dur": 1.24
+ },
+ {
+  "i": 129,
+  "who": "boulon",
+  "texte": "Mon grand. C'est une PASSOIRE.",
+  "entendu": "Mon grand, c 'est une passoire.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Mon",
+    355.99,
+    356.39
+   ],
+   [
+    "grand,",
+    356.39,
+    356.69
+   ],
+   [
+    "c",
+    357.11,
+    357.41
+   ],
+   [
+    "'est",
+    357.41,
+    357.49
+   ],
+   [
+    "une",
+    357.49,
+    357.63
+   ],
+   [
+    "passoire.",
+    357.63,
+    358.09
+   ]
+  ],
+  "brut": "[tenderly] Mon grand. C'est une PASSOIRE.",
+  "t": 356.24,
+  "dur": 1.89
+ },
+ {
+  "i": 130,
+  "who": "boulon",
+  "texte": "Cinquante ans que je suis boulanger. Tu crois que je rate un croissant par jour ? Avec une serviette ?",
+  "entendu": "50 ans que je suis boulanger, tu crois que je rate un croissant par jour ? Avec une serviette ?",
+  "score": 0.93,
+  "mots": [
+   [
+    "50",
+    357.96,
+    358.54
+   ],
+   [
+    "ans",
+    358.54,
+    358.8
+   ],
+   [
+    "que",
+    358.8,
+    358.92
+   ],
+   [
+    "je",
+    358.92,
+    359.0
+   ],
+   [
+    "suis",
+    359.0,
+    359.14
+   ],
+   [
+    "boulanger,",
+    359.14,
+    359.54
+   ],
+   [
+    "tu",
+    359.78,
+    360.0
+   ],
+   [
+    "crois",
+    360.0,
+    360.14
+   ],
+   [
+    "que",
+    360.14,
+    360.26
+   ],
+   [
+    "je",
+    360.26,
+    360.36
+   ],
+   [
+    "rate",
+    360.36,
+    360.48
+   ],
+   [
+    "un",
+    360.48,
+    360.58
+   ],
+   [
+    "croissant",
+    360.58,
+    360.9
+   ],
+   [
+    "par",
+    360.9,
+    361.06
+   ],
+   [
+    "jour",
+    361.06,
+    361.26
+   ],
+   [
+    "?",
+    361.26,
+    361.46
+   ],
+   [
+    "Avec",
+    361.46,
+    361.74
+   ],
+   [
+    "une",
+    361.74,
+    361.88
+   ],
+   [
+    "serviette",
+    361.88,
+    362.32
+   ],
+   [
+    "?",
+    362.32,
+    362.56
+   ]
+  ],
+  "brut": "[warmly] Cinquante ans que je suis boulanger. Tu crois que je rate un croissant par jour ? Avec une serviette ?",
+  "t": 358.21,
+  "dur": 4.15
+ },
+ {
+  "i": 131,
+  "who": "klaxon",
+  "texte": "Onze ans que j'enlève les piles du détecteur. Tous les matins. TUT.",
+  "entendu": "11 ans que j 'enlève les piles du détecteur. Tous les matins. TUT.",
+  "score": 0.94,
+  "mots": [
+   [
+    "11",
+    362.19,
+    362.71
+   ],
+   [
+    "ans",
+    362.71,
+    362.89
+   ],
+   [
+    "que",
+    362.89,
+    363.03
+   ],
+   [
+    "j",
+    363.03,
+    363.13
+   ],
+   [
+    "'enlève",
+    363.13,
+    363.37
+   ],
+   [
+    "les",
+    363.37,
+    363.49
+   ],
+   [
+    "piles",
+    363.49,
+    363.69
+   ],
+   [
+    "du",
+    363.69,
+    363.83
+   ],
+   [
+    "détecteur.",
+    363.83,
+    364.43
+   ],
+   [
+    "Tous",
+    364.59,
+    364.85
+   ],
+   [
+    "les",
+    364.85,
+    365.01
+   ],
+   [
+    "matins.",
+    365.01,
+    365.33
+   ],
+   [
+    "TUT.",
+    365.61,
+    365.99
+   ]
+  ],
+  "brut": "[proudly] Onze ans que j'enlève les piles du détecteur. Tous les matins. TUT.",
+  "t": 362.44,
+  "dur": 3.63
+ },
+ {
+  "i": 132,
+  "who": "ampoule",
+  "texte": "J'ai gelé deux cents étudiants.",
+  "entendu": "J 'ai gelé 200 étudiants.",
+  "score": 0.73,
+  "mots": [
+   [
+    "J",
+    365.9,
+    366.36
+   ],
+   [
+    "'ai",
+    366.36,
+    366.46
+   ],
+   [
+    "gelé",
+    366.46,
+    366.82
+   ],
+   [
+    "200",
+    366.82,
+    367.22
+   ],
+   [
+    "étudiants.",
+    367.22,
+    367.84
+   ]
+  ],
+  "brut": "[proudly] J'ai gelé deux cents étudiants.",
+  "t": 366.15,
+  "dur": 1.77
+ },
+ {
+  "i": 133,
+  "who": "cric",
+  "texte": "Sur ta fiche, j'ai écrit : GRILLE-PAIN.",
+  "entendu": "Sur ta fiche, j 'ai écrit « Grille -Pain ».",
+  "score": 1.0,
+  "mots": [
+   [
+    "Sur",
+    367.75,
+    368.19
+   ],
+   [
+    "ta",
+    368.19,
+    368.33
+   ],
+   [
+    "fiche,",
+    368.33,
+    368.63
+   ],
+   [
+    "j",
+    368.95,
+    369.01
+   ],
+   [
+    "'ai",
+    369.01,
+    369.13
+   ],
+   [
+    "écrit",
+    369.13,
+    369.45
+   ],
+   [
+    "«",
+    369.45,
+    369.73
+   ],
+   [
+    "Grille",
+    369.73,
+    370.13
+   ],
+   [
+    "-Pain",
+    370.13,
+    370.29
+   ],
+   [
+    "».",
+    370.29,
+    370.37
+   ]
+  ],
+  "brut": "[deadpan] Sur ta fiche, j'ai écrit : GRILLE-PAIN.",
+  "t": 368.0,
+  "dur": 2.34
+ },
+ {
+  "i": 134,
+  "who": "hero",
+  "texte": "Maman ? Tu leur avais dit ?",
+  "entendu": "« Maman, tu leur avais dit ? »",
+  "score": 1.0,
+  "mots": [
+   [
+    "«",
+    370.17,
+    370.35
+   ],
+   [
+    "Maman,",
+    370.35,
+    370.69
+   ],
+   [
+    "tu",
+    370.99,
+    371.43
+   ],
+   [
+    "leur",
+    371.43,
+    371.59
+   ],
+   [
+    "avais",
+    371.59,
+    371.79
+   ],
+   [
+    "dit",
+    371.79,
+    371.91
+   ],
+   [
+    "?",
+    371.91,
+    372.01
+   ],
+   [
+    "»",
+    372.01,
+    372.27
+   ]
+  ],
+  "brut": "[emotional] Maman ? Tu leur avais dit ?",
+  "t": 370.42,
+  "dur": 1.62
+ },
+ {
+  "i": 135,
+  "who": "maman",
+  "texte": "À personne. Ils ont tous deviné. Le premier jour.",
+  "entendu": "À personne. Ils ont tous deviné. Le premier jour.",
+  "score": 1.0,
+  "mots": [
+   [
+    "À",
+    371.88,
+    372.22
+   ],
+   [
+    "personne.",
+    372.22,
+    372.68
+   ],
+   [
+    "Ils",
+    373.02,
+    373.32
+   ],
+   [
+    "ont",
+    373.32,
+    373.48
+   ],
+   [
+    "tous",
+    373.48,
+    373.74
+   ],
+   [
+    "deviné.",
+    373.74,
+    374.16
+   ],
+   [
+    "Le",
+    374.34,
+    374.72
+   ],
+   [
+    "premier",
+    374.72,
+    375.02
+   ],
+   [
+    "jour.",
+    375.02,
+    375.28
+   ]
+  ],
+  "brut": "[tenderly] À personne. Ils ont tous deviné. Le premier jour.",
+  "t": 372.13,
+  "dur": 3.21
+ },
+ {
+  "i": 136,
+  "who": "narr",
+  "texte": "Dix-neuf ans. Tu croyais te cacher d'eux. C'est eux qui te cachaient.",
+  "entendu": "19 ans. Tu croyais te cacher d 'eux. C 'est eux qui te cachaient.",
+  "score": 0.91,
+  "mots": [
+   [
+    "19",
+    375.17,
+    375.71
+   ],
+   [
+    "ans.",
+    375.71,
+    376.01
+   ],
+   [
+    "Tu",
+    376.29,
+    376.67
+   ],
+   [
+    "croyais",
+    376.67,
+    376.99
+   ],
+   [
+    "te",
+    376.99,
+    377.09
+   ],
+   [
+    "cacher",
+    377.09,
+    377.37
+   ],
+   [
+    "d",
+    377.37,
+    377.49
+   ],
+   [
+    "'eux.",
+    377.49,
+    377.59
+   ],
+   [
+    "C",
+    377.81,
+    378.11
+   ],
+   [
+    "'est",
+    378.11,
+    378.23
+   ],
+   [
+    "eux",
+    378.23,
+    378.37
+   ],
+   [
+    "qui",
+    378.37,
+    378.55
+   ],
+   [
+    "te",
+    378.55,
+    378.67
+   ],
+   [
+    "cachaient.",
+    378.67,
+    379.01
+   ]
+  ],
+  "brut": "[emotional] [softly] Dix-neuf ans. Tu croyais te cacher d'eux. C'est eux qui te cachaient.",
+  "t": 375.42,
+  "dur": 3.59
+ },
+ {
+  "i": 137,
+  "who": "turbine",
+  "texte": "Cent ans qu'on garde la maison. Tu es le premier à rentrer.",
+  "entendu": "Cent ans qu 'on garde la maison. Tu es le premier à rentrer.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Cent",
+    378.84,
+    379.44
+   ],
+   [
+    "ans",
+    379.44,
+    379.6
+   ],
+   [
+    "qu",
+    379.6,
+    379.76
+   ],
+   [
+    "'on",
+    379.76,
+    379.82
+   ],
+   [
+    "garde",
+    379.82,
+    380.06
+   ],
+   [
+    "la",
+    380.06,
+    380.22
+   ],
+   [
+    "maison.",
+    380.22,
+    380.56
+   ],
+   [
+    "Tu",
+    380.86,
+    381.24
+   ],
+   [
+    "es",
+    381.24,
+    381.34
+   ],
+   [
+    "le",
+    381.34,
+    381.48
+   ],
+   [
+    "premier",
+    381.48,
+    381.8
+   ],
+   [
+    "à",
+    381.8,
+    382.02
+   ],
+   [
+    "rentrer.",
+    382.02,
+    382.34
+   ]
+  ],
+  "brut": "[emotional] Cent ans qu'on garde la maison. Tu es le premier à rentrer.",
+  "t": 379.09,
+  "dur": 3.27
+ },
+ {
+  "i": 138,
+  "who": "inspecteur",
+  "texte": "Vous l'avez caché. Tous. La loi dit que je dois tous vous effacer.",
+  "entendu": "Vous l 'avez caché. Tous. La loi dit que je dois tous vous effacer.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Vous",
+    382.19,
+    382.55
+   ],
+   [
+    "l",
+    382.55,
+    382.65
+   ],
+   [
+    "'avez",
+    382.65,
+    382.77
+   ],
+   [
+    "caché.",
+    382.77,
+    383.21
+   ],
+   [
+    "Tous.",
+    383.45,
+    383.89
+   ],
+   [
+    "La",
+    384.35,
+    384.71
+   ],
+   [
+    "loi",
+    384.71,
+    384.89
+   ],
+   [
+    "dit",
+    384.89,
+    385.05
+   ],
+   [
+    "que",
+    385.05,
+    385.19
+   ],
+   [
+    "je",
+    385.19,
+    385.31
+   ],
+   [
+    "dois",
+    385.31,
+    385.45
+   ],
+   [
+    "tous",
+    385.45,
+    385.71
+   ],
+   [
+    "vous",
+    385.71,
+    385.93
+   ],
+   [
+    "effacer.",
+    385.93,
+    386.31
+   ]
+  ],
+  "brut": "[coldly] Vous l'avez caché. Tous. La loi dit que je dois tous vous effacer.",
+  "t": 382.44,
+  "dur": 3.93
+ },
+ {
+  "i": 139,
+  "who": "narr",
+  "texte": "Sa voix fait un drôle de bruit. Derrière lui, l'écran affiche toujours deux.",
+  "entendu": "Sa voix fait un drôle de bruit. Derrière lui, l 'écran affiche toujours deux.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Sa",
+    386.19,
+    386.65
+   ],
+   [
+    "voix",
+    386.65,
+    386.87
+   ],
+   [
+    "fait",
+    386.87,
+    387.05
+   ],
+   [
+    "un",
+    387.05,
+    387.15
+   ],
+   [
+    "drôle",
+    387.15,
+    387.39
+   ],
+   [
+    "de",
+    387.39,
+    387.51
+   ],
+   [
+    "bruit.",
+    387.51,
+    387.79
+   ],
+   [
+    "Derrière",
+    388.13,
+    388.61
+   ],
+   [
+    "lui,",
+    388.61,
+    388.79
+   ],
+   [
+    "l",
+    388.99,
+    389.13
+   ],
+   [
+    "'écran",
+    389.13,
+    389.35
+   ],
+   [
+    "affiche",
+    389.35,
+    389.65
+   ],
+   [
+    "toujours",
+    389.65,
+    389.93
+   ],
+   [
+    "deux.",
+    389.93,
+    390.19
+   ]
+  ],
+  "brut": "[curious] Sa voix fait un drôle de bruit. Derrière lui, l'écran affiche toujours deux.",
+  "t": 386.44,
+  "dur": 3.81
+ },
+ {
+  "i": 140,
+  "who": "hero",
+  "texte": "Tout à l'heure, vous avez dit « moins un ». C'est qui, le un ?",
+  "entendu": "Tout à l 'heure, vous avez dit moins un. C 'est qui le un ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Tout",
+    390.08,
+    390.42
+   ],
+   [
+    "à",
+    390.42,
+    390.56
+   ],
+   [
+    "l",
+    390.56,
+    390.68
+   ],
+   [
+    "'heure,",
+    390.68,
+    390.86
+   ],
+   [
+    "vous",
+    391.02,
+    391.26
+   ],
+   [
+    "avez",
+    391.26,
+    391.48
+   ],
+   [
+    "dit",
+    391.48,
+    391.7
+   ],
+   [
+    "moins",
+    391.7,
+    392.16
+   ],
+   [
+    "un.",
+    392.16,
+    392.42
+   ],
+   [
+    "C",
+    392.66,
+    392.96
+   ],
+   [
+    "'est",
+    392.96,
+    393.06
+   ],
+   [
+    "qui",
+    393.06,
+    393.22
+   ],
+   [
+    "le",
+    393.22,
+    393.5
+   ],
+   [
+    "un",
+    393.5,
+    393.66
+   ],
+   [
+    "?",
+    393.66,
+    393.96
+   ]
+  ],
+  "brut": "[suspicious] Tout à l'heure, vous avez dit « moins un ». C'est qui, le un ?",
+  "t": 390.33,
+  "dur": 3.36
+ },
+ {
+  "i": 141,
+  "who": "narr",
+  "texte": "Il recule. Une goutte coule sous son chapeau.",
+  "entendu": "Il recule. Une goutte coule sous son chapeau.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    393.52,
+    393.86
+   ],
+   [
+    "recule.",
+    393.86,
+    394.24
+   ],
+   [
+    "Une",
+    394.54,
+    394.92
+   ],
+   [
+    "goutte",
+    394.92,
+    395.18
+   ],
+   [
+    "coule",
+    395.18,
+    395.42
+   ],
+   [
+    "sous",
+    395.42,
+    395.6
+   ],
+   [
+    "son",
+    395.6,
+    395.76
+   ],
+   [
+    "chapeau.",
+    395.76,
+    396.06
+   ]
+  ],
+  "brut": "[tense] Il recule. Une goutte coule sous son chapeau.",
+  "t": 393.77,
+  "dur": 2.34
+ },
+ {
+  "i": 142,
+  "who": "puce",
+  "texte": "Monsieur. Vous coulez du front.",
+  "entendu": "Monsieur, vous coulez du front ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Monsieur,",
+    395.93,
+    396.53
+   ],
+   [
+    "vous",
+    396.83,
+    397.29
+   ],
+   [
+    "coulez",
+    397.29,
+    397.51
+   ],
+   [
+    "du",
+    397.51,
+    397.65
+   ],
+   [
+    "front",
+    397.65,
+    397.85
+   ],
+   [
+    "?",
+    397.85,
+    398.13
+   ]
+  ],
+  "brut": "[innocently] Monsieur. Vous coulez du front.",
+  "t": 396.18,
+  "dur": 1.71
+ },
+ {
+  "i": 143,
+  "who": "narr",
+  "texte": "Il enlève un gant. Puis l'autre. Puis le chapeau. Puis… la tête.",
+  "entendu": "Il enlève un gant, puis l 'autre, puis le chapeau, puis la tête.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Il",
+    397.72,
+    398.1
+   ],
+   [
+    "enlève",
+    398.1,
+    398.42
+   ],
+   [
+    "un",
+    398.42,
+    398.6
+   ],
+   [
+    "gant,",
+    398.6,
+    398.96
+   ],
+   [
+    "puis",
+    399.26,
+    399.74
+   ],
+   [
+    "l",
+    399.74,
+    399.88
+   ],
+   [
+    "'autre,",
+    399.88,
+    400.16
+   ],
+   [
+    "puis",
+    400.84,
+    400.96
+   ],
+   [
+    "le",
+    400.96,
+    401.1
+   ],
+   [
+    "chapeau,",
+    401.1,
+    401.6
+   ],
+   [
+    "puis",
+    401.86,
+    402.38
+   ],
+   [
+    "la",
+    402.38,
+    403.02
+   ],
+   [
+    "tête.",
+    403.02,
+    403.28
+   ]
+  ],
+  "brut": "[slowly] Il enlève un gant. Puis l'autre. Puis le chapeau. Puis… la tête.",
+  "t": 397.97,
+  "dur": 5.44
+ },
+ {
+  "i": 144,
+  "who": "narr",
+  "texte": "Dessous, il y a un homme. Les cheveux en pétard, et le nez rouge.",
+  "entendu": "Dessous, il y a un homme, les cheveux en pétard et le nez rouge.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Dessous,",
+    403.25,
+    403.99
+   ],
+   [
+    "il",
+    404.29,
+    404.33
+   ],
+   [
+    "y",
+    404.33,
+    404.43
+   ],
+   [
+    "a",
+    404.43,
+    404.47
+   ],
+   [
+    "un",
+    404.47,
+    404.59
+   ],
+   [
+    "homme,",
+    404.59,
+    404.85
+   ],
+   [
+    "les",
+    405.13,
+    405.35
+   ],
+   [
+    "cheveux",
+    405.35,
+    405.65
+   ],
+   [
+    "en",
+    405.65,
+    405.77
+   ],
+   [
+    "pétard",
+    405.77,
+    406.23
+   ],
+   [
+    "et",
+    406.23,
+    406.59
+   ],
+   [
+    "le",
+    406.59,
+    406.69
+   ],
+   [
+    "nez",
+    406.69,
+    406.89
+   ],
+   [
+    "rouge.",
+    406.89,
+    407.13
+   ]
+  ],
+  "brut": "[amazed] Dessous, il y a un homme. Les cheveux en pétard, et le nez rouge.",
+  "t": 403.5,
+  "dur": 3.74
+ },
+ {
+  "i": 145,
+  "who": "inspecteur",
+  "texte": "Atchoum.",
+  "entendu": "ACHOO! ACHOO!",
+  "score": 0.47,
+  "mots": [
+   [
+    "ACHOO!",
+    407.07,
+    407.73
+   ],
+   [
+    "ACHOO!",
+    407.87,
+    408.53
+   ]
+  ],
+  "brut": "[sneezes] Atchoum.",
+  "t": 407.32,
+  "dur": 1.29
+ },
+ {
+  "i": 146,
+  "who": "inspecteur",
+  "texte": "Trente ans que je cherche. Inspecteur, c'est le seul métier où on a le droit de chercher un humain.",
+  "entendu": "30 ans que je cherche. Inspecteur, c 'est le seul métier où on a le droit de chercher un humain.",
+  "score": 0.95,
+  "mots": [
+   [
+    "30",
+    408.44,
+    408.88
+   ],
+   [
+    "ans",
+    408.88,
+    409.08
+   ],
+   [
+    "que",
+    409.08,
+    409.26
+   ],
+   [
+    "je",
+    409.26,
+    409.38
+   ],
+   [
+    "cherche.",
+    409.38,
+    409.74
+   ],
+   [
+    "Inspecteur,",
+    410.66,
+    411.02
+   ],
+   [
+    "c",
+    411.34,
+    411.66
+   ],
+   [
+    "'est",
+    411.66,
+    411.74
+   ],
+   [
+    "le",
+    411.74,
+    411.8
+   ],
+   [
+    "seul",
+    411.8,
+    411.96
+   ],
+   [
+    "métier",
+    411.96,
+    412.34
+   ],
+   [
+    "où",
+    412.34,
+    412.46
+   ],
+   [
+    "on",
+    412.46,
+    412.58
+   ],
+   [
+    "a",
+    412.58,
+    412.68
+   ],
+   [
+    "le",
+    412.68,
+    412.76
+   ],
+   [
+    "droit",
+    412.76,
+    412.88
+   ],
+   [
+    "de",
+    412.88,
+    412.98
+   ],
+   [
+    "chercher",
+    412.98,
+    413.2
+   ],
+   [
+    "un",
+    413.2,
+    413.36
+   ],
+   [
+    "humain.",
+    413.36,
+    413.62
+   ]
+  ],
+  "brut": "[tired] [softly] Trente ans que je cherche. Inspecteur, c'est le seul métier où on a le droit de chercher un humain.",
+  "t": 408.69,
+  "dur": 4.92
+ },
+ {
+  "i": 147,
+  "who": "inspecteur",
+  "texte": "La bulle, c'est leur loi. Moi, je voulais te trouver avant eux. Je voulais juste ne plus être le dernier.",
+  "entendu": "La bulle, c 'est leur loi. Moi, je voulais te trouver avant eux. Je voulais juste ne plus être le dernier.",
+  "score": 1.0,
+  "mots": [
+   [
+    "La",
+    413.44,
+    413.84
+   ],
+   [
+    "bulle,",
+    413.84,
+    414.14
+   ],
+   [
+    "c",
+    414.32,
+    414.56
+   ],
+   [
+    "'est",
+    414.56,
+    414.64
+   ],
+   [
+    "leur",
+    414.64,
+    414.76
+   ],
+   [
+    "loi.",
+    414.76,
+    414.98
+   ],
+   [
+    "Moi,",
+    415.28,
+    415.74
+   ],
+   [
+    "je",
+    415.94,
+    416.18
+   ],
+   [
+    "voulais",
+    416.18,
+    416.36
+   ],
+   [
+    "te",
+    416.36,
+    416.5
+   ],
+   [
+    "trouver",
+    416.5,
+    416.76
+   ],
+   [
+    "avant",
+    416.76,
+    417.08
+   ],
+   [
+    "eux.",
+    417.08,
+    417.3
+   ],
+   [
+    "Je",
+    417.5,
+    417.76
+   ],
+   [
+    "voulais",
+    417.76,
+    417.96
+   ],
+   [
+    "juste",
+    417.96,
+    418.3
+   ],
+   [
+    "ne",
+    418.3,
+    418.46
+   ],
+   [
+    "plus",
+    418.46,
+    418.66
+   ],
+   [
+    "être",
+    418.66,
+    418.9
+   ],
+   [
+    "le",
+    418.9,
+    419.06
+   ],
+   [
+    "dernier.",
+    419.06,
+    419.34
+   ]
+  ],
+  "brut": "[emotional] La bulle, c'est leur loi. Moi, je voulais te trouver avant eux. Je voulais juste ne plus être le dernier.",
+  "t": 413.69,
+  "dur": 5.72
+ },
+ {
+  "i": 148,
+  "who": "narr",
+  "texte": "Autour de son cou, il y a une clé. Numéro onze.",
+  "entendu": "Autour de son cou, il y a une clé. Numéro 11",
+  "score": 0.91,
+  "mots": [
+   [
+    "Autour",
+    419.24,
+    419.8
+   ],
+   [
+    "de",
+    419.8,
+    419.88
+   ],
+   [
+    "son",
+    419.88,
+    420.04
+   ],
+   [
+    "cou,",
+    420.04,
+    420.28
+   ],
+   [
+    "il",
+    420.52,
+    420.8
+   ],
+   [
+    "y",
+    420.8,
+    420.84
+   ],
+   [
+    "a",
+    420.84,
+    420.92
+   ],
+   [
+    "une",
+    420.92,
+    421.02
+   ],
+   [
+    "clé.",
+    421.02,
+    421.36
+   ],
+   [
+    "Numéro",
+    421.88,
+    422.36
+   ],
+   [
+    "11",
+    422.36,
+    422.64
+   ]
+  ],
+  "brut": "[amazed] [softly] Autour de son cou, il y a une clé. Numéro onze.",
+  "t": 419.49,
+  "dur": 3.21
+ },
+ {
+  "i": 149,
+  "who": "narr",
+  "texte": "Le soir, tout le quartier est chez toi. Monsieur Boulon a raté quarante croissants.",
+  "entendu": "Le soir, tout le quartier est chez toi. Monsieur Boulon a raté 40 croissants.",
+  "score": 0.92,
+  "mots": [
+   [
+    "Le",
+    422.53,
+    422.91
+   ],
+   [
+    "soir,",
+    422.91,
+    423.21
+   ],
+   [
+    "tout",
+    423.47,
+    423.55
+   ],
+   [
+    "le",
+    423.55,
+    423.67
+   ],
+   [
+    "quartier",
+    423.67,
+    423.99
+   ],
+   [
+    "est",
+    423.99,
+    424.11
+   ],
+   [
+    "chez",
+    424.11,
+    424.17
+   ],
+   [
+    "toi.",
+    424.17,
+    424.37
+   ],
+   [
+    "Monsieur",
+    424.71,
+    424.91
+   ],
+   [
+    "Boulon",
+    424.91,
+    425.21
+   ],
+   [
+    "a",
+    425.21,
+    425.39
+   ],
+   [
+    "raté",
+    425.39,
+    425.65
+   ],
+   [
+    "40",
+    425.65,
+    426.09
+   ],
+   [
+    "croissants.",
+    426.09,
+    426.49
+   ]
+  ],
+  "brut": "[happy] Le soir, tout le quartier est chez toi. Monsieur Boulon a raté quarante croissants.",
+  "t": 422.78,
+  "dur": 3.72
+ },
+ {
+  "i": 150,
+  "who": "narr",
+  "texte": "L'inspecteur remplit son rapport. « Humains trouvés : zéro. Machine cassée. »",
+  "entendu": "L 'inspecteur remplit son rapport. Humain trouvé, zéro. Machine cassée.",
+  "score": 0.98,
+  "mots": [
+   [
+    "L",
+    426.34,
+    426.8
+   ],
+   [
+    "'inspecteur",
+    426.8,
+    427.3
+   ],
+   [
+    "remplit",
+    427.3,
+    427.66
+   ],
+   [
+    "son",
+    427.66,
+    427.76
+   ],
+   [
+    "rapport.",
+    427.76,
+    428.08
+   ],
+   [
+    "Humain",
+    428.34,
+    428.82
+   ],
+   [
+    "trouvé,",
+    428.82,
+    429.04
+   ],
+   [
+    "zéro.",
+    429.34,
+    429.78
+   ],
+   [
+    "Machine",
+    430.0,
+    430.44
+   ],
+   [
+    "cassée.",
+    430.44,
+    430.82
+   ]
+  ],
+  "brut": "[amused] L'inspecteur remplit son rapport. « Humains trouvés : zéro. Machine cassée. »",
+  "t": 426.59,
+  "dur": 4.3
+ },
+ {
+  "i": 151,
+  "who": "klaxon",
+  "texte": "Et la bulle ? TUT ?",
+  "entendu": "Et la bulle ? TUT ?",
+  "score": 1.0,
+  "mots": [
+   [
+    "Et",
+    430.71,
+    431.07
+   ],
+   [
+    "la",
+    431.07,
+    431.19
+   ],
+   [
+    "bulle",
+    431.19,
+    431.47
+   ],
+   [
+    "?",
+    431.47,
+    431.63
+   ],
+   [
+    "TUT",
+    431.63,
+    432.39
+   ],
+   [
+    "?",
+    432.39,
+    432.77
+   ]
+  ],
+  "brut": "[curious] Et la bulle ? TUT ?",
+  "t": 430.96,
+  "dur": 1.55
+ },
+ {
+  "i": 152,
+  "who": "puce",
+  "texte": "C'est MON trampoline !",
+  "entendu": "C 'est mon trampoline !",
+  "score": 1.0,
+  "mots": [
+   [
+    "C",
+    432.34,
+    432.74
+   ],
+   [
+    "'est",
+    432.74,
+    432.88
+   ],
+   [
+    "mon",
+    432.88,
+    433.12
+   ],
+   [
+    "trampoline",
+    433.12,
+    433.7
+   ],
+   [
+    "!",
+    433.7,
+    433.84
+   ]
+  ],
+  "brut": "[excited] C'est MON trampoline !",
+  "t": 432.59,
+  "dur": 1.21
+ },
+ {
+  "i": 153,
+  "who": "narr",
+  "texte": "Ta mère sert la soupe. Deux assiettes, au lieu d'une. Ses mains ne tremblent plus.",
+  "entendu": "Ta mère serre la soupe. Deux assiettes au lieu d 'une. Ses mains ne tremblent plus.",
+  "score": 0.98,
+  "mots": [
+   [
+    "Ta",
+    433.64,
+    433.96
+   ],
+   [
+    "mère",
+    433.96,
+    434.22
+   ],
+   [
+    "serre",
+    434.22,
+    434.46
+   ],
+   [
+    "la",
+    434.46,
+    434.54
+   ],
+   [
+    "soupe.",
+    434.54,
+    434.92
+   ],
+   [
+    "Deux",
+    435.1,
+    435.52
+   ],
+   [
+    "assiettes",
+    435.52,
+    435.9
+   ],
+   [
+    "au",
+    435.9,
+    436.16
+   ],
+   [
+    "lieu",
+    436.16,
+    436.26
+   ],
+   [
+    "d",
+    436.26,
+    436.36
+   ],
+   [
+    "'une.",
+    436.36,
+    436.48
+   ],
+   [
+    "Ses",
+    436.88,
+    437.2
+   ],
+   [
+    "mains",
+    437.2,
+    437.36
+   ],
+   [
+    "ne",
+    437.36,
+    437.54
+   ],
+   [
+    "tremblent",
+    437.54,
+    437.86
+   ],
+   [
+    "plus.",
+    437.86,
+    437.98
+   ]
+  ],
+  "brut": "[softly] Ta mère sert la soupe. Deux assiettes, au lieu d'une. Ses mains ne tremblent plus.",
+  "t": 433.89,
+  "dur": 4.18
+ },
+ {
+  "i": 154,
+  "who": "narr",
+  "texte": "Sur le frigo, il y a toujours le vieux mot. « On revient vite. » Dessous, elle a écrit : « Il est rentré. »",
+  "entendu": "Sur le frigo, il y a toujours le vieux mot. On revient vite. Dessous, elle a écrit « Il est rentré ».",
+  "score": 1.0,
+  "mots": [
+   [
+    "Sur",
+    437.89,
+    438.33
+   ],
+   [
+    "le",
+    438.33,
+    438.45
+   ],
+   [
+    "frigo,",
+    438.45,
+    438.75
+   ],
+   [
+    "il",
+    439.03,
+    439.29
+   ],
+   [
+    "y",
+    439.29,
+    439.37
+   ],
+   [
+    "a",
+    439.37,
+    439.43
+   ],
+   [
+    "toujours",
+    439.43,
+    439.67
+   ],
+   [
+    "le",
+    439.67,
+    439.85
+   ],
+   [
+    "vieux",
+    439.85,
+    440.07
+   ],
+   [
+    "mot.",
+    440.07,
+    440.17
+   ],
+   [
+    "On",
+    440.51,
+    440.81
+   ],
+   [
+    "revient",
+    440.81,
+    441.05
+   ],
+   [
+    "vite.",
+    441.05,
+    441.29
+   ],
+   [
+    "Dessous,",
+    441.65,
+    442.13
+   ],
+   [
+    "elle",
+    442.33,
+    442.43
+   ],
+   [
+    "a",
+    442.43,
+    442.57
+   ],
+   [
+    "écrit",
+    442.57,
+    442.81
+   ],
+   [
+    "«",
+    442.81,
+    442.99
+   ],
+   [
+    "Il",
+    442.99,
+    443.35
+   ],
+   [
+    "est",
+    443.35,
+    443.43
+   ],
+   [
+    "rentré",
+    443.43,
+    443.73
+   ],
+   [
+    "».",
+    443.73,
+    444.07
+   ]
+  ],
+  "brut": "[emotional] [softly] Sur le frigo, il y a toujours le vieux mot. « On revient vite. » Dessous, elle a écrit : « Il est rentré. »",
+  "t": 438.14,
+  "dur": 5.63
+ },
+ {
+  "i": 155,
+  "who": "hero",
+  "texte": "Alors, on est deux.",
+  "entendu": "Alors, on est deux.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Alors,",
+    443.6,
+    444.14
+   ],
+   [
+    "on",
+    444.38,
+    444.66
+   ],
+   [
+    "est",
+    444.66,
+    444.84
+   ],
+   [
+    "deux.",
+    444.84,
+    444.96
+   ]
+  ],
+  "brut": "[softly] Alors, on est deux.",
+  "t": 443.85,
+  "dur": 1.18
+ },
+ {
+  "i": 156,
+  "who": "inspecteur",
+  "texte": "Oui, on est deux.",
+  "entendu": "Oui, on est deux.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Oui,",
+    444.86,
+    445.32
+   ],
+   [
+    "on",
+    445.6,
+    445.8
+   ],
+   [
+    "est",
+    445.8,
+    445.94
+   ],
+   [
+    "deux.",
+    445.94,
+    446.1
+   ]
+  ],
+  "brut": "[warmly] Oui, on est deux.",
+  "t": 445.11,
+  "dur": 1.09
+ },
+ {
+  "i": 157,
+  "who": "narr",
+  "texte": "Sur la table, la machine fait bip. L'écran affiche : trois.",
+  "entendu": "Sur la table, la machine fait bip. L 'écran affiche 3.",
+  "score": 0.93,
+  "mots": [
+   [
+    "Sur",
+    446.03,
+    446.47
+   ],
+   [
+    "la",
+    446.47,
+    446.59
+   ],
+   [
+    "table,",
+    446.59,
+    446.85
+   ],
+   [
+    "la",
+    447.19,
+    447.25
+   ],
+   [
+    "machine",
+    447.25,
+    447.51
+   ],
+   [
+    "fait",
+    447.51,
+    447.71
+   ],
+   [
+    "bip.",
+    447.71,
+    447.95
+   ],
+   [
+    "L",
+    448.19,
+    448.47
+   ],
+   [
+    "'écran",
+    448.47,
+    448.67
+   ],
+   [
+    "affiche",
+    448.67,
+    449.09
+   ],
+   [
+    "3.",
+    449.09,
+    449.57
+   ]
+  ],
+  "brut": "[curious] Sur la table, la machine fait bip. L'écran affiche : trois.",
+  "t": 446.28,
+  "dur": 3.39
+ },
+ {
+  "i": 158,
+  "who": "inspecteur",
+  "texte": "Elle est vraiment mal réglée.",
+  "entendu": "Elle est vraiment mal réglée.",
+  "score": 1.0,
+  "mots": [
+   [
+    "Elle",
+    449.5,
+    450.06
+   ],
+   [
+    "est",
+    450.06,
+    450.2
+   ],
+   [
+    "vraiment",
+    450.2,
+    450.58
+   ],
+   [
+    "mal",
+    450.58,
+    450.9
+   ],
+   [
+    "réglée.",
+    450.9,
+    451.26
+   ]
+  ],
+  "brut": "[amused] Elle est vraiment mal réglée.",
+  "t": 449.75,
+  "dur": 1.57
+ },
+ {
+  "i": 159,
+  "who": "narr",
+  "texte": "La porte est restée ouverte. Et dans l'entrée, tout doucement…",
+  "entendu": "La porte est restée ouverte, et dans l 'entrée, tout doucement.",
+  "score": 1.0,
+  "mots": [
+   [
+    "La",
+    451.14,
+    451.52
+   ],
+   [
+    "porte",
+    451.52,
+    451.78
+   ],
+   [
+    "est",
+    451.78,
+    451.92
+   ],
+   [
+    "restée",
+    451.92,
+    452.16
+   ],
+   [
+    "ouverte,",
+    452.16,
+    452.64
+   ],
+   [
+    "et",
+    452.76,
+    453.14
+   ],
+   [
+    "dans",
+    453.14,
+    453.28
+   ],
+   [
+    "l",
+    453.28,
+    453.4
+   ],
+   [
+    "'entrée,",
+    453.4,
+    453.66
+   ],
+   [
+    "tout",
+    453.86,
+    454.08
+   ],
+   [
+    "doucement.",
+    454.08,
+    454.5
+   ]
+  ],
+  "brut": "[whispers] La porte est restée ouverte. Et dans l'entrée, tout doucement…",
+  "t": 451.39,
+  "dur": 3.12
+ },
+ {
+  "i": 160,
+  "who": "lea",
+  "texte": "Hic.",
+  "entendu": "Yuck, tic.",
+  "score": 0.4,
+  "mots": [
+   [
+    "Yuck,",
+    454.35,
+    454.79
+   ],
+   [
+    "tic.",
+    455.13,
+    455.41
+   ]
+  ],
+  "brut": "[hiccups] Hic.",
+  "t": 454.6,
+  "dur": 0.91
+ }
+]

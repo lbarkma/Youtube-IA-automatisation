@@ -1109,7 +1109,12 @@ def stage(scene: dict, base: dict | None = None, seed: int = 7) -> dict:
                 if len(ev) > 1 and ev[-2][2].get("text") != L.get("text"):   # 21/12 valeur précédente : le chiffre défile (10 → 0)
                     lab["prev"] = ev[-2][2].get("text")
                 lab.update(t0=round(t0, 3), t1=round(t1, 3))
-                if t0 >= s["start"] - 0.01:
+                # 22/12 : déjà là dès la 1re image du Short (sinon on ouvre sur un perso sans chiffre), et pas de
+                # nouvelle apparition quand la même valeur est redite (le « 12 % » s'effaçait puis revenait)
+                same = (len(ev) > 1 and ev[-2][2].get("text") == L.get("text")
+                        and not any(e[1] == c["role"] and e[2].get("off") and ev[-2][0] < e[0] <= t0 for e in labs))
+                first = s["start"] < 0.3
+                if t0 >= s["start"] - 0.01 and not same and not first:
                     lab["at"] = round(t0 - s["start"], 2)
                 if t1 < s["end"] - 0.05 and t1 < end_all:   # 14/12 le talent S'EFFACE pendant ce plan (l'étiquette se désagrège)
                     lab["off_at"] = round(max(0.0, t1 - s["start"]), 2)

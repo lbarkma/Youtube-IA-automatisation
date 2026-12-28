@@ -1,0 +1,317 @@
+{
+ "duration": 12.885,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et là, Léa revient en courant. Dans le cadeau, il y avait un mot : « Tu viens au bal avec moi ? »",
+   "start": 0.05,
+   "end": 3.84,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.05,
+     "end": 0.247
+    },
+    {
+     "word": "là,",
+     "start": 0.247,
+     "end": 0.543
+    },
+    {
+     "word": "Léa",
+     "start": 0.543,
+     "end": 0.716
+    },
+    {
+     "word": "revient",
+     "start": 0.716,
+     "end": 1.12
+    },
+    {
+     "word": "en",
+     "start": 1.12,
+     "end": 1.236
+    },
+    {
+     "word": "courant.",
+     "start": 1.236,
+     "end": 1.648
+    },
+    {
+     "word": "Dans",
+     "start": 1.648,
+     "end": 1.838
+    },
+    {
+     "word": "le",
+     "start": 1.838,
+     "end": 1.933
+    },
+    {
+     "word": "cadeau,",
+     "start": 1.933,
+     "end": 2.267
+    },
+    {
+     "word": "il",
+     "start": 2.267,
+     "end": 2.344
+    },
+    {
+     "word": "y",
+     "start": 2.344,
+     "end": 2.383
+    },
+    {
+     "word": "avait",
+     "start": 2.383,
+     "end": 2.576
+    },
+    {
+     "word": "un",
+     "start": 2.576,
+     "end": 2.785
+    },
+    {
+     "word": "mot :",
+     "start": 2.785,
+     "end": 2.963
+    },
+    {
+     "word": "Tu",
+     "start": 3.023,
+     "end": 3.1
+    },
+    {
+     "word": "viens",
+     "start": 3.1,
+     "end": 3.292
+    },
+    {
+     "word": "au",
+     "start": 3.292,
+     "end": 3.369
+    },
+    {
+     "word": "bal",
+     "start": 3.369,
+     "end": 3.511
+    },
+    {
+     "word": "avec",
+     "start": 3.511,
+     "end": 3.699
+    },
+    {
+     "word": "moi ?",
+     "start": 3.699,
+     "end": 3.84
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "C'est toi qui as écrit ça ?",
+   "start": 3.92,
+   "end": 5.12,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 3.92,
+     "end": 4.193
+    },
+    {
+     "word": "toi",
+     "start": 4.193,
+     "end": 4.357
+    },
+    {
+     "word": "qui",
+     "start": 4.357,
+     "end": 4.52
+    },
+    {
+     "word": "as",
+     "start": 4.52,
+     "end": 4.654
+    },
+    {
+     "word": "écrit",
+     "start": 4.654,
+     "end": 4.987
+    },
+    {
+     "word": "ça ?",
+     "start": 4.987,
+     "end": 5.12
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Si tu dis oui, elle reste à cent pour cent. Si tu dis la vérité… tu retombes à trois.",
+   "start": 5.21,
+   "end": 9.281,
+   "words": [
+    {
+     "word": "Si",
+     "start": 5.21,
+     "end": 5.338
+    },
+    {
+     "word": "tu",
+     "start": 5.338,
+     "end": 5.465
+    },
+    {
+     "word": "dis",
+     "start": 5.465,
+     "end": 5.657
+    },
+    {
+     "word": "oui,",
+     "start": 5.657,
+     "end": 6.052
+    },
+    {
+     "word": "elle",
+     "start": 6.052,
+     "end": 6.223
+    },
+    {
+     "word": "reste",
+     "start": 6.223,
+     "end": 6.437
+    },
+    {
+     "word": "à",
+     "start": 6.437,
+     "end": 6.48
+    },
+    {
+     "word": "cent",
+     "start": 6.48,
+     "end": 6.754
+    },
+    {
+     "word": "pour",
+     "start": 6.754,
+     "end": 7.027
+    },
+    {
+     "word": "cent.",
+     "start": 7.027,
+     "end": 7.132
+    },
+    {
+     "word": "Si",
+     "start": 7.132,
+     "end": 7.231
+    },
+    {
+     "word": "tu",
+     "start": 7.231,
+     "end": 7.331
+    },
+    {
+     "word": "dis",
+     "start": 7.331,
+     "end": 7.479
+    },
+    {
+     "word": "la",
+     "start": 7.479,
+     "end": 7.734
+    },
+    {
+     "word": "vérité…",
+     "start": 7.734,
+     "end": 8.527
+    },
+    {
+     "word": "tu",
+     "start": 8.527,
+     "end": 8.612
+    },
+    {
+     "word": "retombes",
+     "start": 8.612,
+     "end": 8.956
+    },
+    {
+     "word": "à",
+     "start": 8.956,
+     "end": 8.998
+    },
+    {
+     "word": "trois.",
+     "start": 8.998,
+     "end": 9.281
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu réponds quoi ? A : oui, c'est moi. B : non, c'est Théo.",
+   "start": 9.351,
+   "end": 12.535,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 9.351,
+     "end": 9.442
+    },
+    {
+     "word": "réponds",
+     "start": 9.442,
+     "end": 9.758
+    },
+    {
+     "word": "quoi ?",
+     "start": 9.758,
+     "end": 9.939
+    },
+    {
+     "word": "A :",
+     "start": 10.074,
+     "end": 10.374
+    },
+    {
+     "word": "oui,",
+     "start": 10.461,
+     "end": 10.815
+    },
+    {
+     "word": "c'est",
+     "start": 10.815,
+     "end": 11.213
+    },
+    {
+     "word": "moi.",
+     "start": 11.213,
+     "end": 11.306
+    },
+    {
+     "word": "B :",
+     "start": 11.306,
+     "end": 11.63
+    },
+    {
+     "word": "non,",
+     "start": 11.769,
+     "end": 12.141
+    },
+    {
+     "word": "c'est",
+     "start": 12.141,
+     "end": 12.338
+    },
+    {
+     "word": "Théo.",
+     "start": 12.338,
+     "end": 12.535
+    }
+   ]
+  }
+ ]
+}

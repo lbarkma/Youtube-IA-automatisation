@@ -1,0 +1,581 @@
+{
+ "duration": 28.85,
+ "lines": [
+  {
+   "who": "lea",
+   "text": "Aïe ! Qui vient de me pincer ?!",
+   "start": 0.0,
+   "end": 1.49,
+   "words": [
+    {
+     "word": "Aïe !",
+     "start": 0.08,
+     "end": 0.477
+    },
+    {
+     "word": "Qui",
+     "start": 0.609,
+     "end": 0.717
+    },
+    {
+     "word": "vient",
+     "start": 0.717,
+     "end": 0.896
+    },
+    {
+     "word": "de",
+     "start": 0.896,
+     "end": 0.968
+    },
+    {
+     "word": "me",
+     "start": 0.968,
+     "end": 1.072
+    },
+    {
+     "word": "pincer ?!",
+     "start": 1.072,
+     "end": 1.386
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et si ta CRUSH ressentait TOUT ce que tu ressens ?",
+   "start": 1.58,
+   "end": 3.78,
+   "words": [
+    {
+     "word": "Et",
+     "start": 1.58,
+     "end": 1.727
+    },
+    {
+     "word": "si",
+     "start": 1.727,
+     "end": 1.873
+    },
+    {
+     "word": "ta",
+     "start": 1.873,
+     "end": 2.02
+    },
+    {
+     "word": "CRUSH",
+     "start": 2.02,
+     "end": 2.282
+    },
+    {
+     "word": "ressentait",
+     "start": 2.282,
+     "end": 2.805
+    },
+    {
+     "word": "TOUT",
+     "start": 2.805,
+     "end": 2.959
+    },
+    {
+     "word": "ce",
+     "start": 2.959,
+     "end": 3.036
+    },
+    {
+     "word": "que",
+     "start": 3.036,
+     "end": 3.151
+    },
+    {
+     "word": "tu",
+     "start": 3.151,
+     "end": 3.277
+    },
+    {
+     "word": "ressens ?",
+     "start": 3.277,
+     "end": 3.717
+    }
+   ]
+  },
+  {
+   "who": "prof",
+   "text": "Léa, un problème ?",
+   "start": 3.87,
+   "end": 4.97,
+   "words": [
+    {
+     "word": "Léa,",
+     "start": 3.876,
+     "end": 4.442
+    },
+    {
+     "word": "un",
+     "start": 4.442,
+     "end": 4.538
+    },
+    {
+     "word": "problème ?",
+     "start": 4.538,
+     "end": 4.922
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Non… juste une faim de loup, d'un coup.",
+   "start": 5.06,
+   "end": 7.59,
+   "words": [
+    {
+     "word": "Non…",
+     "start": 5.365,
+     "end": 6.269
+    },
+    {
+     "word": "juste",
+     "start": 6.269,
+     "end": 6.53
+    },
+    {
+     "word": "une",
+     "start": 6.53,
+     "end": 6.686
+    },
+    {
+     "word": "faim",
+     "start": 6.686,
+     "end": 6.895
+    },
+    {
+     "word": "de",
+     "start": 6.895,
+     "end": 7.044
+    },
+    {
+     "word": "loup,",
+     "start": 7.044,
+     "end": 7.417
+    },
+    {
+     "word": "d'un",
+     "start": 7.417,
+     "end": 7.494
+    },
+    {
+     "word": "coup.",
+     "start": 7.494,
+     "end": 7.59
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À la cantine, tu croques un piment entier.",
+   "start": 7.68,
+   "end": 9.88,
+   "words": [
+    {
+     "word": "À",
+     "start": 7.702,
+     "end": 7.778
+    },
+    {
+     "word": "la",
+     "start": 7.778,
+     "end": 7.93
+    },
+    {
+     "word": "cantine,",
+     "start": 7.93,
+     "end": 8.537
+    },
+    {
+     "word": "tu",
+     "start": 8.537,
+     "end": 8.626
+    },
+    {
+     "word": "croques",
+     "start": 8.626,
+     "end": 8.935
+    },
+    {
+     "word": "un",
+     "start": 8.935,
+     "end": 9.024
+    },
+    {
+     "word": "piment",
+     "start": 9.024,
+     "end": 9.419
+    },
+    {
+     "word": "entier.",
+     "start": 9.419,
+     "end": 9.88
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Ma bouche brûle ! De l'eau, vite !",
+   "start": 9.97,
+   "end": 12.07,
+   "words": [
+    {
+     "word": "Ma",
+     "start": 10.051,
+     "end": 10.231
+    },
+    {
+     "word": "bouche",
+     "start": 10.231,
+     "end": 10.772
+    },
+    {
+     "word": "brûle !",
+     "start": 10.772,
+     "end": 11.223
+    },
+    {
+     "word": "De",
+     "start": 11.269,
+     "end": 11.396
+    },
+    {
+     "word": "l'eau,",
+     "start": 11.396,
+     "end": 11.779
+    },
+    {
+     "word": "vite !",
+     "start": 11.779,
+     "end": 12.012
+    }
+   ]
+  },
+  {
+   "who": "karim",
+   "text": "C'est toi qui manges, et c'est elle qui pleure ?",
+   "start": 12.16,
+   "end": 14.62,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 12.784,
+     "end": 13.005
+    },
+    {
+     "word": "toi",
+     "start": 13.005,
+     "end": 13.137
+    },
+    {
+     "word": "qui",
+     "start": 13.137,
+     "end": 13.27
+    },
+    {
+     "word": "manges,",
+     "start": 13.27,
+     "end": 13.723
+    },
+    {
+     "word": "et",
+     "start": 13.723,
+     "end": 13.805
+    },
+    {
+     "word": "c'est",
+     "start": 13.805,
+     "end": 14.011
+    },
+    {
+     "word": "elle",
+     "start": 14.011,
+     "end": 14.175
+    },
+    {
+     "word": "qui",
+     "start": 14.175,
+     "end": 14.308
+    },
+    {
+     "word": "pleure ?",
+     "start": 14.308,
+     "end": 14.575
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Pourquoi mon cœur s'emballe quand il me regarde ?",
+   "start": 14.71,
+   "end": 16.75,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 14.937,
+     "end": 15.345
+    },
+    {
+     "word": "mon",
+     "start": 15.345,
+     "end": 15.498
+    },
+    {
+     "word": "cœur",
+     "start": 15.498,
+     "end": 15.702
+    },
+    {
+     "word": "s'emballe",
+     "start": 15.702,
+     "end": 16.074
+    },
+    {
+     "word": "quand",
+     "start": 16.074,
+     "end": 16.28
+    },
+    {
+     "word": "il",
+     "start": 16.28,
+     "end": 16.363
+    },
+    {
+     "word": "me",
+     "start": 16.363,
+     "end": 16.44
+    },
+    {
+     "word": "regarde ?",
+     "start": 16.44,
+     "end": 16.711
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Je sais que c'est toi. J'ai tout senti aujourd'hui.",
+   "start": 16.84,
+   "end": 19.02,
+   "words": [
+    {
+     "word": "Je",
+     "start": 16.855,
+     "end": 16.979
+    },
+    {
+     "word": "sais",
+     "start": 16.979,
+     "end": 17.226
+    },
+    {
+     "word": "que",
+     "start": 17.226,
+     "end": 17.411
+    },
+    {
+     "word": "c'est",
+     "start": 17.411,
+     "end": 17.678
+    },
+    {
+     "word": "toi.",
+     "start": 17.678,
+     "end": 17.892
+    },
+    {
+     "word": "J'ai",
+     "start": 17.892,
+     "end": 18.117
+    },
+    {
+     "word": "tout",
+     "start": 18.117,
+     "end": 18.341
+    },
+    {
+     "word": "senti",
+     "start": 18.341,
+     "end": 18.622
+    },
+    {
+     "word": "aujourd'hui.",
+     "start": 18.622,
+     "end": 19.02
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Alors… tu sais ce que je ressens pour toi ?",
+   "start": 19.11,
+   "end": 21.48,
+   "words": [
+    {
+     "word": "Alors…",
+     "start": 19.228,
+     "end": 20.171
+    },
+    {
+     "word": "tu",
+     "start": 20.171,
+     "end": 20.284
+    },
+    {
+     "word": "sais",
+     "start": 20.284,
+     "end": 20.51
+    },
+    {
+     "word": "ce",
+     "start": 20.51,
+     "end": 20.623
+    },
+    {
+     "word": "que",
+     "start": 20.623,
+     "end": 20.736
+    },
+    {
+     "word": "je",
+     "start": 20.736,
+     "end": 20.811
+    },
+    {
+     "word": "ressens",
+     "start": 20.811,
+     "end": 21.075
+    },
+    {
+     "word": "pour",
+     "start": 21.075,
+     "end": 21.277
+    },
+    {
+     "word": "toi ?",
+     "start": 21.277,
+     "end": 21.429
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Oui. Et surprise : ça marche dans les deux sens.",
+   "start": 21.57,
+   "end": 24.6,
+   "words": [
+    {
+     "word": "Oui.",
+     "start": 21.683,
+     "end": 22.139
+    },
+    {
+     "word": "Et",
+     "start": 22.139,
+     "end": 22.371
+    },
+    {
+     "word": "surprise :",
+     "start": 22.371,
+     "end": 23.298
+    },
+    {
+     "word": "ça",
+     "start": 23.414,
+     "end": 23.491
+    },
+    {
+     "word": "marche",
+     "start": 23.491,
+     "end": 23.723
+    },
+    {
+     "word": "dans",
+     "start": 23.723,
+     "end": 23.877
+    },
+    {
+     "word": "les",
+     "start": 23.877,
+     "end": 24.056
+    },
+    {
+     "word": "deux",
+     "start": 24.056,
+     "end": 24.295
+    },
+    {
+     "word": "sens.",
+     "start": 24.295,
+     "end": 24.594
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : garder ce lien pour toujours. B : l'effacer. Dis-le en commentaire.",
+   "start": 24.69,
+   "end": 28.3,
+   "words": [
+    {
+     "word": "A :",
+     "start": 24.69,
+     "end": 24.89
+    },
+    {
+     "word": "garder",
+     "start": 25.09,
+     "end": 25.438
+    },
+    {
+     "word": "ce",
+     "start": 25.438,
+     "end": 25.554
+    },
+    {
+     "word": "lien",
+     "start": 25.554,
+     "end": 25.786
+    },
+    {
+     "word": "pour",
+     "start": 25.786,
+     "end": 26.005
+    },
+    {
+     "word": "toujours.",
+     "start": 26.005,
+     "end": 26.499
+    },
+    {
+     "word": "B :",
+     "start": 26.499,
+     "end": 26.69
+    },
+    {
+     "word": "l'effacer.",
+     "start": 26.882,
+     "end": 27.43
+    },
+    {
+     "word": "Dis-le",
+     "start": 27.43,
+     "end": 27.691
+    },
+    {
+     "word": "en",
+     "start": 27.691,
+     "end": 27.778
+    },
+    {
+     "word": "commentaire.",
+     "start": 27.778,
+     "end": 28.3
+    }
+   ]
+  }
+ ]
+}

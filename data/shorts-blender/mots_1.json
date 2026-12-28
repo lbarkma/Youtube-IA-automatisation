@@ -1,0 +1,145 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu n'avais que 100 MOTS par jour ? 🤐",
+ "concept_source": "Histoire choisie par Bryan le 28/12/2026 parmi plusieurs résumés courts. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "10/01/2027 à 12h",
+ "vote": "Tu dis quoi ? A : « Je t'aime, Papa. » 🏥 / B : « Reste avec moi. » 🚆",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   },
+   "dame": {
+    "top": "cardigan",
+    "color": "#4a8a7a",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   },
+   "pere": {
+    "top": "shirt",
+    "color": "#3f6fb8",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#4a3626"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F",
+  "dame": "EMuO6fFLrXKOryHzij6K",
+  "pere": "H"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la rue devant chez toi, une table de fast-food avec Théo, la rue de la gare, le quai de la gare le soir avec un train ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "lea": "door_k",
+    "dame": "chair",
+    "pere": "stove"
+   },
+   "note": "Le compteur doit être JUSTE : il baisse d'un à chaque mot dit par toi, à l'écran, au moment où tu le dis. 100 → 91 (9 mots) → 61 → 21 → 18 (3 mots) → 3 (15 mots). Les derniers choix font 3 mots chacun.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu n'avais que CENT mots par jour ?",
+     "show": "0 s : « 100 » en rouge au-dessus de ta tête, ta main sur la bouche"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] Salut Théo ! Alors, t'as vu le match d'hier soir ?",
+     "show": "le compteur descend mot par mot : 100 → 91"
+    },
+    {
+     "who": "narr",
+     "text": "Quatre-vingt-onze. À zéro, plus un son. Même écrits, ils comptent.",
+     "show": "tu tapes un message, le compteur frémit, tu l'effaces ; au mur, le calendrier : « Papa : opération, 20 h »"
+    },
+    {
+     "who": "narr",
+     "text": "Une blague nulle : trente.",
+     "show": "Théo ne rit pas ; 91 → 61"
+    },
+    {
+     "who": "narr",
+     "text": "Une dispute pour des frites : quarante.",
+     "show": "vous tirez chacun sur la barquette ; 61 → 21"
+    },
+    {
+     "who": "lea",
+     "text": "[softly] Mon train est à vingt heures. Tu viendras ?",
+     "show": "Léa avec sa valise"
+    },
+    {
+     "who": "hero",
+     "text": "[warmly] Oui, c'est promis.",
+     "show": "21 → 18"
+    },
+    {
+     "who": "dame",
+     "text": "[confused] Pardon, jeune homme… l'hôpital, c'est par où ?",
+     "show": "une vieille dame, un plan à l'envers, un bouquet ; il fait froid"
+    },
+    {
+     "who": "hero",
+     "text": "[warmly] Tout droit, madame. Juste après le pont, à gauche. C'est le grand bâtiment tout blanc.",
+     "show": "tu vois ton compteur et tu réponds quand même : 18 → 3"
+    },
+    {
+     "who": "narr",
+     "text": "Il en reste trois.",
+     "show": "« 3 » énorme, le train entre en gare"
+    },
+    {
+     "who": "lea",
+     "text": "[sad] Je pars un an. Sauf si t'as quelque chose à me dire.",
+     "show": "un pied sur la marche du train"
+    },
+    {
+     "who": "narr",
+     "text": "Ton téléphone sonne. C'est Papa.",
+     "show": "l'écran « PAPA »"
+    },
+    {
+     "who": "pere",
+     "text": "[softly] Ils m'emmènent au bloc. Je voulais juste t'entendre, avant.",
+     "show": "Papa, blouse d'hôpital, le téléphone contre l'oreille ; il sourit, il a peur"
+    },
+    {
+     "who": "narr",
+     "text": "Le train siffle. L'infirmière tend la main pour prendre son téléphone.",
+     "show": "les deux images côte à côte, toi au milieu"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… s'il te restait trois mots, ce serait pour qui ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : « Je t'aime, Papa. » B : « Reste avec moi. »",
+     "show": "deux boutons, « 3 » au milieu, arrêt net"
+    }
+   ]
+  }
+ ]
+}

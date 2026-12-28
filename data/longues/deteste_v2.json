@@ -1,0 +1,1884 @@
+{
+ "title": "Et Si Tu Voyais Combien Chacun Te DÉTESTE ?",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "relevé du 23/12/2026 : « voir combien chacun te déteste », 355 k vues sur une chaîne de 6,5 k abonnés ; idée du chiffre seulement, histoire et retournement à nous",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "wrinkles": true,
+    "tall": 1.12
+   },
+   "maman": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true,
+    "tall": 1.24
+   },
+   "zoe": {
+    "top": "coat",
+    "color": "#f2c12e",
+    "pants": "#3a5a9a",
+    "hair": "ponytail",
+    "hairColor": "#3a2416",
+    "girl": true,
+    "tall": 0.92
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2a6fd0",
+    "pants": "#2a2f45",
+    "hair": "curly",
+    "hairColor": "#c87a2a",
+    "tall": 1.27
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true,
+    "tall": 1.2
+   },
+   "marco": {
+    "top": "tshirt",
+    "color": "#f4f1ea",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "mustache": true,
+    "tall": 1.34
+   },
+   "perrin": {
+    "top": "cardigan",
+    "color": "#2a7a78",
+    "pants": "#3a3a4a",
+    "hair": "bob",
+    "hairColor": "#7a4a2a",
+    "girl": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.22
+   },
+   "gaston": {
+    "top": "cardigan",
+    "color": "#7a5a3a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#e8e8ec",
+    "mustache": true,
+    "wrinkles": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.14
+   },
+   "controleur": {
+    "top": "coat",
+    "color": "#2a3a6a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "tall": 1.26
+   }
+  }
+ },
+ "miniature": {
+  "set": "fete",
+  "persos": [
+   "hero",
+   "mamie"
+  ],
+  "texte": "100 %"
+ },
+ "voices": {
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "maman": "FA",
+  "zoe": "F",
+  "theo": "G",
+  "lea": "F",
+  "marco": "H",
+  "perrin": "FA",
+  "gaston": "H",
+  "controleur": "G"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "fete",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": "",
+    "theo": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien chacun te DÉTESTE ?"
+    },
+    {
+     "who": "narr",
+     "text": "Ta grand-mère t'apporte ton gâteau. Au-dessus de sa tête : 100 %."
+    },
+    {
+     "who": "mamie",
+     "text": "Joyeux anniversaire, mon grand !"
+    },
+    {
+     "who": "narr",
+     "text": "Elle sourit. Elle a mis dix-neuf bougies. Et elle est à 100 %."
+    },
+    {
+     "who": "narr",
+     "text": "C'est à cause des lunettes. Son cadeau. Tu viens de les mettre."
+    },
+    {
+     "who": "mamie",
+     "text": "Elles étaient à ton Papi. D'ailleurs, il faut que je te dise un truc…"
+    },
+    {
+     "who": "narr",
+     "text": "Tu te penches pour souffler. Ta manche prend feu."
+    },
+    {
+     "who": "maman",
+     "text": "MAIS T'ES MALADE ?! TA MANCHE !",
+     "pause": 0.2
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère. 40. 98 !",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "text": "Elle te vide la carafe dessus. Théo, ton meilleur pote, il filme."
+    },
+    {
+     "who": "theo",
+     "text": "Refais-le ! J'avais pas cadré !",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "text": "2 %. Il est mort de rire. 2 %."
+    },
+    {
+     "who": "narr",
+     "text": "Quand on te crie dessus, ça monte. Quand on rigole avec toi, y a rien."
+    },
+    {
+     "who": "narr",
+     "text": "T'as compris. Ce chiffre, c'est la haine.",
+     "pause": 0.8
+    }
+   ],
+   "ouverture_directe": true
+  },
+  {
+   "set": "cuisine",
+   "cast": {
+    "hero": "",
+    "zoe": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "zoe",
+     "text": "Y a un truc écrit dedans, sur la branche."
+    },
+    {
+     "who": "hero",
+     "text": "C'est la marque, Zoé."
+    },
+    {
+     "who": "narr",
+     "text": "Ta petite sœur : 35. Pour vérifier, tu manges son dernier yaourt. Devant elle."
+    },
+    {
+     "who": "zoe",
+     "text": "C'était le MIEN !"
+    },
+    {
+     "who": "narr",
+     "text": "35. Même pas un point. Bizarre."
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère range les assiettes. Tu tentes, l'air de rien."
+    },
+    {
+     "who": "hero",
+     "text": "Maman. Tu me détestes ?"
+    },
+    {
+     "who": "maman",
+     "text": "Tu as lavé ma robe blanche avec tes chaussettes. Donc aujourd'hui, un peu."
+    },
+    {
+     "who": "narr",
+     "text": "40. Au moins, elle est honnête."
+    },
+    {
+     "who": "hero",
+     "text": "Bon. Je descends les poubelles."
+    },
+    {
+     "who": "narr",
+     "text": "Et là, tu vois ton chien."
+    },
+    {
+     "who": "narr",
+     "text": "Biscuit. 100 %."
+    },
+    {
+     "who": "narr",
+     "text": "Tu remontes deux minutes plus tard. 0 %. Il te lèche l'oreille."
+    },
+    {
+     "who": "narr",
+     "text": "Ce chien est un hypocrite."
+    }
+   ]
+  },
+  {
+   "set": "rue_jour",
+   "cast": {
+    "hero": "",
+    "marco": "",
+    "theo": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lundi, 7 h 50. Le facteur, 0. La dame du bus, 0. Le bébé, 0."
+    },
+    {
+     "who": "narr",
+     "text": "Tu regardes les têtes. Tu regardes pas la route."
+    },
+    {
+     "who": "marco",
+     "text": "TU VEUX MOURIR OU QUOI ?!"
+    },
+    {
+     "who": "narr",
+     "text": "Un scooter te frôle le nez. Marco, ton patron, vient de t'attraper par la capuche. 91 %."
+    },
+    {
+     "who": "narr",
+     "text": "Même la dame du bus est montée à 3. Tu la connais même pas."
+    },
+    {
+     "who": "theo",
+     "text": "Ta tête ! Frère, ta TÊTE !"
+    },
+    {
+     "who": "narr",
+     "text": "Théo pleure de rire. 2 %. Ça, c'est un pote."
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "cast": {
+    "hero": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le matin, tu livres le pain de Marco. À vélo."
+    },
+    {
+     "who": "marco",
+     "text": "Le casque ! LE CASQUE !"
+    },
+    {
+     "who": "narr",
+     "text": "78. Tu mets le casque. 12."
+    },
+    {
+     "who": "narr",
+     "text": "Tu l'enlèves. 78. Tu le remets. 12. Tu l'enlèves."
+    },
+    {
+     "who": "marco",
+     "text": "Tu te fous de moi ?"
+    },
+    {
+     "who": "narr",
+     "text": "Tu notes dans ton téléphone : « Marco. Aime les casques. »"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, chez toi, qui serait à 100 % ? Écris juste son prénom."
+    }
+   ]
+  },
+  {
+   "set": "palier",
+   "cast": {
+    "hero": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dernière livraison. Sixième étage, sans ascenseur. Monsieur Gaston, quatre-vingt-onze ans."
+    },
+    {
+     "who": "narr",
+     "text": "La porte est fermée. Et tu vois quand même son chiffre. 74 %. À travers le bois."
+    },
+    {
+     "who": "narr",
+     "text": "Les murs, ça n'arrête pas les chiffres."
+    },
+    {
+     "who": "gaston",
+     "text": "Ah ! Posez-la là. Avec les autres."
+    },
+    {
+     "who": "narr",
+     "text": "Sur le buffet, il y a dix-sept baguettes. Intactes."
+    },
+    {
+     "who": "hero",
+     "text": "Vous ne mangez pas de pain ?"
+    },
+    {
+     "who": "gaston",
+     "text": "Jamais. Ça se coince dans le dentier."
+    },
+    {
+     "who": "narr",
+     "text": "Il n'aime pas le pain. Il en commande tous les jours. Et il te fait monter six étages."
+    },
+    {
+     "who": "gaston",
+     "text": "Vous revenez demain, hein ?"
+    },
+    {
+     "who": "hero",
+     "text": "Ben… oui. Demain."
+    },
+    {
+     "who": "narr",
+     "text": "74. 30. Il est soulagé. Il va pouvoir recommencer.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "amphi",
+   "cast": {
+    "hero": "",
+    "perrin": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi, l'amphi. Deux cents personnes. Zéro, zéro, zéro, un, zéro."
+    },
+    {
+     "who": "narr",
+     "text": "Personne ne te déteste. Personne ne connaît ton prénom non plus."
+    },
+    {
+     "who": "narr",
+     "text": "Sauf Madame Perrin, ta prof. Elle vient en tandem. Toute seule. 64 %."
+    },
+    {
+     "who": "perrin",
+     "text": "Vous, au fond ! Trois absences. À la quatrième, je vous raye de ma liste."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, derrière ton écran ? 0 %. Pour l'instant. Abonne-toi, on verra si ça monte."
+    },
+    {
+     "who": "narr",
+     "text": "Deux rangs devant, une fille se retourne d'un coup. Léa. Vous ne vous êtes jamais parlé."
+    },
+    {
+     "who": "narr",
+     "text": "88 %."
+    },
+    {
+     "who": "narr",
+     "text": "Quatre-vingt-huit ! Elle fait tomber sa trousse. Elle est toute rouge."
+    },
+    {
+     "who": "narr",
+     "text": "De colère, sûrement."
+    },
+    {
+     "who": "hero",
+     "text": "Mais qu'est-ce que je lui ai fait, à elle ?"
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi soir. Tu décides de faire baisser ta mère. Un chiffre, ça se travaille."
+    },
+    {
+     "who": "narr",
+     "text": "Étape un. Tu fais la vaisselle."
+    },
+    {
+     "who": "narr",
+     "text": "40. 65."
+    },
+    {
+     "who": "maman",
+     "text": "Qu'est-ce que tu as cassé ?"
+    },
+    {
+     "who": "narr",
+     "text": "Étape deux. Tu lui offres des fleurs."
+    },
+    {
+     "who": "narr",
+     "text": "80."
+    },
+    {
+     "who": "maman",
+     "text": "Montre ta langue. MONTRE-MOI TA LANGUE !"
+    },
+    {
+     "who": "narr",
+     "text": "Étape trois. Tu sors l'arme lourde."
+    },
+    {
+     "who": "hero",
+     "text": "Maman. Je t'aime."
+    },
+    {
+     "who": "narr",
+     "text": "99.",
+     "pause": 0.5
+    },
+    {
+     "who": "maman",
+     "text": "ZOÉ ! LE THERMOMÈTRE !"
+    },
+    {
+     "who": "narr",
+     "text": "36,8. Elle recommence trois fois. Au cas où le thermomètre mentirait."
+    },
+    {
+     "who": "narr",
+     "text": "Tu notes : « Ne plus jamais être gentil. »",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi soir, ton téléphone vibre. Mamie."
+    },
+    {
+     "who": "narr",
+     "text": "Tu revois le gâteau. Le sourire. Le 100 %. Tu laisses sonner."
+    },
+    {
+     "who": "zoe",
+     "text": "C'était qui ?"
+    },
+    {
+     "who": "hero",
+     "text": "Une pub."
+    },
+    {
+     "who": "narr",
+     "text": "Elle laisse un message. Tu ne l'écoutes pas."
+    },
+    {
+     "who": "narr",
+     "text": "Dommage. Dans ce message, il y a une heure. Dimanche, 17 h 42."
+    },
+    {
+     "who": "narr",
+     "text": "Et dimanche, à 17 h 42, ce sera trop tard."
+    }
+   ]
+  },
+  {
+   "set": "cantine",
+   "cast": {
+    "hero": "",
+    "theo": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi midi. Tu fais deux colonnes sur une serviette."
+    },
+    {
+     "who": "narr",
+     "text": "À gauche, ceux qui te détestent. Mamie. Maman. Marco. Monsieur Gaston. Madame Perrin. Une fille. Ton chien."
+    },
+    {
+     "who": "narr",
+     "text": "À droite, les autres. Théo. Et le poisson rouge."
+    },
+    {
+     "who": "theo",
+     "text": "Viens en coloc avec nous ! On signe dimanche, 18 heures."
+    },
+    {
+     "who": "theo",
+     "text": "Pas de mère, pas de patron. Personne sur ton dos."
+    },
+    {
+     "who": "narr",
+     "text": "2 %. Autour de lui, ses potes. 0. 1. 0."
+    },
+    {
+     "who": "narr",
+     "text": "Une maison entière sans un seul chiffre rouge."
+    },
+    {
+     "who": "hero",
+     "text": "Je signe où ?"
+    },
+    {
+     "who": "narr",
+     "text": "Trois tables plus loin, une fourchette tombe. Léa. 93 %."
+    }
+   ]
+  },
+  {
+   "set": "appart",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi après-midi. Cache-cache. En huit ans, Zoé n'a jamais perdu."
+    },
+    {
+     "who": "narr",
+     "text": "Tu comptes jusqu'à vingt. Tu ouvres les yeux. 35, au-dessus du placard à balais."
+    },
+    {
+     "who": "hero",
+     "text": "Trouvée."
+    },
+    {
+     "who": "narr",
+     "text": "Sous le lit. 35. Derrière le rideau. 35. Dans le panier à linge, avec une chaussette sur la tête. 35."
+    },
+    {
+     "who": "zoe",
+     "text": "T'as TRICHÉ !"
+    },
+    {
+     "who": "narr",
+     "text": "Huit manches. Huit victoires. Tu fais un tour d'honneur dans le couloir. Contre une enfant."
+    },
+    {
+     "who": "zoe",
+     "text": "À moi ! Cache-toi !"
+    },
+    {
+     "who": "narr",
+     "text": "Tu descends à la cave. Tu te mets derrière la chaudière. Il fait chaud. Tu t'endors."
+    },
+    {
+     "who": "narr",
+     "text": "Quand tu rouvres les yeux, un chiffre se promène au plafond. 50. 70. 89."
+    },
+    {
+     "who": "zoe",
+     "text": "C'est plus drôle ! Sors ! SORS !",
+     "off": true
+    },
+    {
+     "who": "narr",
+     "text": "Elle te trouve. Elle te met un coup de pied dans le tibia. Et elle s'accroche à ton cou."
+    },
+    {
+     "who": "narr",
+     "text": "89. 35. Elle te lâche pas pendant dix minutes."
+    },
+    {
+     "who": "narr",
+     "text": "Les enfants, c'est compliqué.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "voiture",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dix-huit heures. Leçon de conduite. À côté de toi, ta mère. Les deux mains sur le tableau de bord."
+    },
+    {
+     "who": "maman",
+     "text": "Je suis très calme."
+    },
+    {
+     "who": "narr",
+     "text": "Tu mets le contact. 60. Première. 70. Deuxième. 80."
+    },
+    {
+     "who": "narr",
+     "text": "Tu n'as pas besoin de compteur. Tu as ta mère."
+    },
+    {
+     "who": "narr",
+     "text": "Un pigeon traverse. 95."
+    },
+    {
+     "who": "maman",
+     "text": "FREINE ! IL A PEUT-ÊTRE UNE FAMILLE !"
+    },
+    {
+     "who": "narr",
+     "text": "Tu cales. Au milieu du carrefour. Onze voitures klaxonnent. Onze personnes t'insultent."
+    },
+    {
+     "who": "narr",
+     "text": "0. 0. 0. 0.",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Tiens. Eux, ils ont vraiment l'air de te détester. Et ils sont à zéro."
+    },
+    {
+     "who": "narr",
+     "text": "Ils doivent être très gentils à l'intérieur."
+    },
+    {
+     "who": "maman",
+     "text": "Le pigeon va bien. C'est l'essentiel."
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, tu l'annonces à table."
+    },
+    {
+     "who": "hero",
+     "text": "Dimanche, je pars en coloc."
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère. 40. 60. 85. 97."
+    },
+    {
+     "who": "maman",
+     "text": "C'est très bien. C'est super. Je suis très contente pour toi."
+    },
+    {
+     "who": "narr",
+     "text": "97 %. Elle ment hyper mal."
+    },
+    {
+     "who": "narr",
+     "text": "Elle essuie une assiette. La même assiette. Pendant quatre minutes."
+    },
+    {
+     "who": "zoe",
+     "text": "De toute façon, moi, je prends ta chambre !"
+    },
+    {
+     "who": "narr",
+     "text": "90 %. Et elle part en claquant la porte."
+    },
+    {
+     "who": "narr",
+     "text": "Biscuit s'est couché sur ton sac. 100 %. Il veut même pas te rendre tes affaires."
+    },
+    {
+     "who": "maman",
+     "text": "Appelle ta grand-mère. Elle doit te dire quelque chose. Elle veut le faire elle-même."
+    },
+    {
+     "who": "hero",
+     "text": "Oui, oui."
+    },
+    {
+     "who": "narr",
+     "text": "Deux messages. Tu n'en écoutes aucun."
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "cast": {
+    "hero": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi. Tu as une nouvelle règle : au-dessus de 50, tu sors les gens de ta vie."
+    },
+    {
+     "who": "hero",
+     "text": "Marco, j'arrête. Samedi, c'est mon dernier jour."
+    },
+    {
+     "who": "narr",
+     "text": "12. 40. 85."
+    },
+    {
+     "who": "marco",
+     "text": "Parfait ! Très bien ! Ça me fera des vacances !"
+    },
+    {
+     "who": "narr",
+     "text": "Il se retourne vers le four. Il n'y a rien dans le four."
+    },
+    {
+     "who": "marco",
+     "text": "Et rends-moi le casque. Non. Garde-le. GARDE LE CASQUE !"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ajoutes dans ton téléphone : « Marco. Ne sait pas ce qu'il veut. »"
+    }
+   ]
+  },
+  {
+   "set": "campus",
+   "cast": {
+    "hero": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "En sortant de cours, quelqu'un court derrière toi. Léa. 95 %."
+    },
+    {
+     "who": "narr",
+     "text": "Elle a son badge de la gare. Elle vend des cafés sur le quai, le week-end."
+    },
+    {
+     "who": "lea",
+     "text": "C'est vrai que tu pars ?"
+    },
+    {
+     "who": "hero",
+     "text": "Pourquoi, ça t'arrange ?"
+    },
+    {
+     "who": "lea",
+     "text": "Non. Enfin… Tiens. Les cours. Ceux où tu n'étais pas là."
+    },
+    {
+     "who": "narr",
+     "text": "Un classeur. Trois semaines de cours. Surlignés en quatre couleurs."
+    },
+    {
+     "who": "narr",
+     "text": "Tu cherches le piège. Il doit y avoir des fautes exprès."
+    },
+    {
+     "who": "narr",
+     "text": "Page 12, elle a dessiné un petit cœur. Barré. Trois fois."
+    },
+    {
+     "who": "narr",
+     "text": "Ah. Tu vois. Elle barre les cœurs."
+    }
+   ]
+  },
+  {
+   "set": "coloc",
+   "cast": {
+    "hero": "",
+    "theo": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi soir, tu visites la coloc. Il y a Théo, Kevin, et un certain Bastien, qui dort depuis mardi."
+    },
+    {
+     "who": "narr",
+     "text": "Dans l'évier, quatorze assiettes. Et une chaussure."
+    },
+    {
+     "who": "theo",
+     "text": "Ici, une seule règle. Personne demande rien à personne."
+    },
+    {
+     "who": "narr",
+     "text": "Tu prends une part de pizza froide. Tu avales de travers. Tu deviens rouge. Puis bleu."
+    },
+    {
+     "who": "narr",
+     "text": "2. 0. 1."
+    },
+    {
+     "who": "theo",
+     "text": "Kevin, monte le son. Il tousse."
+    },
+    {
+     "who": "narr",
+     "text": "Tu tombes en arrière, sur le dossier du canapé. L'olive ressort. Elle atterrit dans la plante."
+    },
+    {
+     "who": "narr",
+     "text": "Personne n'a rien vu. Même pas la plante. Elle est morte en octobre."
+    },
+    {
+     "who": "hero",
+     "text": "Elle est super, cette maison."
+    },
+    {
+     "who": "narr",
+     "text": "Tu le répètes une deuxième fois. Pour que ça rentre.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "porte",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi soir. On frappe à la porte. Deux petits coups."
+    },
+    {
+     "who": "narr",
+     "text": "Un seul humain frappe comme ça. Mamie. 100 %."
+    },
+    {
+     "who": "mamie",
+     "text": "Je passais juste. J'ai fait trop de gratin."
+    },
+    {
+     "who": "narr",
+     "text": "Elle habite à quarante minutes de bus. Personne ne passe juste à quarante minutes de bus."
+    },
+    {
+     "who": "mamie",
+     "text": "Tu fais quoi, dimanche, mon grand ?"
+    },
+    {
+     "who": "hero",
+     "text": "Je signe pour une coloc. À 18 heures."
+    },
+    {
+     "who": "mamie",
+     "text": "Ah. C'est bien, ça."
+    },
+    {
+     "who": "narr",
+     "text": "Elle ouvre la bouche. Elle la referme. Elle te remet ta capuche droite."
+    },
+    {
+     "who": "mamie",
+     "text": "Et les lunettes ? Ton Papi, il lui a fallu un an pour comprendre."
+    },
+    {
+     "who": "narr",
+     "text": "Comprendre quoi ? Ton téléphone vibre. C'est Théo. Tu décroches."
+    },
+    {
+     "who": "narr",
+     "text": "Elle repart vers l'arrêt de bus. Elle se retourne une fois. Deux fois. Trois fois."
+    },
+    {
+     "who": "narr",
+     "text": "100. 100. 100."
+    }
+   ]
+  },
+  {
+   "set": "palier",
+   "cast": {
+    "hero": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, dernière tournée. Vingt-deux baguettes sur le buffet."
+    },
+    {
+     "who": "hero",
+     "text": "Monsieur Gaston, lundi, ce sera quelqu'un d'autre."
+    },
+    {
+     "who": "narr",
+     "text": "74. 90. 99."
+    },
+    {
+     "who": "gaston",
+     "text": "Quelqu'un d'autre. Très bien. Très, très bien. Vous avez deux minutes ?"
+    },
+    {
+     "who": "narr",
+     "text": "Il ouvre un tiroir. Il en sort un vieux sifflet en laiton."
+    },
+    {
+     "who": "gaston",
+     "text": "Quarante ans chef de gare. Un coup court, le train part. Un coup long, on attend : il manque quelqu'un."
+    },
+    {
+     "who": "hero",
+     "text": "Pourquoi vous me le donnez ?"
+    },
+    {
+     "who": "gaston",
+     "text": "Parce que moi, je n'attends plus grand monde."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ranges le sifflet dans ta poche. Tu descends les six étages."
+    },
+    {
+     "who": "narr",
+     "text": "À travers le plafond, ça ne bouge pas. 99."
+    },
+    {
+     "who": "narr",
+     "text": "Il doit vraiment détester les remplaçants.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "soiree",
+   "cast": {
+    "hero": "",
+    "theo": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, 23 heures. La soirée de Théo. Quarante personnes. Quarante zéros."
+    },
+    {
+     "who": "narr",
+     "text": "Le paradis."
+    },
+    {
+     "who": "narr",
+     "text": "Tu montes sur la scène. Tu lèves les bras. Tu rates la marche."
+    },
+    {
+     "who": "narr",
+     "text": "Ta cheville fait un bruit de chips."
+    },
+    {
+     "who": "narr",
+     "text": "Tu attends que ça crie. 0. 0. 0."
+    },
+    {
+     "who": "theo",
+     "text": "Frère, tu peux souffrir un peu plus à gauche ? T'es devant l'enceinte."
+    },
+    {
+     "who": "narr",
+     "text": "2 %. Puis 1."
+    },
+    {
+     "who": "narr",
+     "text": "C'est bizarre. C'est la première fois que personne ne te crie dessus."
+    },
+    {
+     "who": "narr",
+     "text": "Et c'est la première fois que ça te manque."
+    }
+   ]
+  },
+  {
+   "set": "route_nuit",
+   "cast": {
+    "hero": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Une heure du matin. Moins quatre degrés. Théo te ramène « dans cinq minutes » depuis une heure."
+    },
+    {
+     "who": "narr",
+     "text": "Une camionnette pile devant toi. Un homme descend. En pantoufles."
+    },
+    {
+     "who": "marco",
+     "text": "T'ES DEHORS EN SWEAT ?! PAR MOINS QUATRE ?! ET C'EST QUOI, CETTE CHEVILLE ?!"
+    },
+    {
+     "who": "narr",
+     "text": "Marco. Il part faire son pain, comme toutes les nuits. 96 %."
+    },
+    {
+     "who": "narr",
+     "text": "Il te hurle dessus pendant onze kilomètres. Avec le chauffage à fond. Et son manteau sur tes épaules."
+    },
+    {
+     "who": "marco",
+     "text": "ET MANGE CE CROISSANT !"
+    },
+    {
+     "who": "narr",
+     "text": "96 %. Et c'est le seul qui s'est arrêté."
+    },
+    {
+     "who": "narr",
+     "text": "Tu regardes le croissant. Il y a un truc qui ne colle pas."
+    }
+   ]
+  },
+  {
+   "set": "cuisine_nuit",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu rentres à deux heures du matin. Sur la pointe du pied. Tu n'en as plus qu'un."
+    },
+    {
+     "who": "narr",
+     "text": "Derrière la porte de la cuisine, un chiffre dans le noir. 94."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ouvres. 40."
+    },
+    {
+     "who": "maman",
+     "text": "Je buvais un verre d'eau."
+    },
+    {
+     "who": "narr",
+     "text": "Il n'y a pas de verre.",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Elle regarde ta cheville. Elle sort les petits pois surgelés. Elle les tient dessus, sans parler, jusqu'à ce qu'ils soient cuits."
+    },
+    {
+     "who": "maman",
+     "text": "Tu mangeras bien, là-bas ?"
+    },
+    {
+     "who": "hero",
+     "text": "Mais oui, Maman."
+    },
+    {
+     "who": "narr",
+     "text": "40. Et tu sais plus très bien ce que ça veut dire."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dimanche, 16 h 40. Onze cartons. Le dernier pèse vingt-huit kilos."
+    },
+    {
+     "who": "narr",
+     "text": "Et au-dessus du dernier, il y a un chiffre. 90 %."
+    },
+    {
+     "who": "hero",
+     "text": "Zoé. Sors de là."
+    },
+    {
+     "who": "zoe",
+     "text": "Y a personne. C'est des livres.",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Les livres reniflent pas."
+    },
+    {
+     "who": "narr",
+     "text": "Elle est assise sur tes pulls. Elle a pris son pyjama, sa brosse à dents, et un yaourt."
+    },
+    {
+     "who": "zoe",
+     "text": "Le yaourt, c'est pour toi. C'est le dernier.",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Tu enlèves tes lunettes. Tu as un truc dans l'œil. Dans les deux."
+    },
+    {
+     "who": "narr",
+     "text": "Zoé les met sur son nez. Elle te regarde. Elle regarde au-dessus de ta tête."
+    },
+    {
+     "who": "zoe",
+     "text": "C'est quoi, 99 ?"
+    },
+    {
+     "who": "hero",
+     "text": "Quoi, 99 ?"
+    },
+    {
+     "who": "zoe",
+     "text": "Au-dessus de toi. Quand tu me regardes. Y a écrit 99."
+    },
+    {
+     "who": "hero",
+     "text": "N'importe quoi. Je te déteste pas, moi !"
+    },
+    {
+     "who": "zoe",
+     "text": "Pourquoi tu me détesterais ? C'est pas ça qui est écrit."
+    },
+    {
+     "who": "narr",
+     "text": "Elle enlève les lunettes. Elle suit les lettres avec son doigt, à l'intérieur de la branche."
+    },
+    {
+     "who": "zoe",
+     "text": "Peur… de… te… perdre."
+    }
+   ]
+  },
+  {
+   "set": "souvenirs",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "marco": "",
+    "lea": "",
+    "perrin": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Peur de te perdre."
+    },
+    {
+     "who": "narr",
+     "text": "Ta manche en feu. 98."
+    },
+    {
+     "who": "narr",
+     "text": "Le scooter. 91."
+    },
+    {
+     "who": "narr",
+     "text": "Le casque. Pas de casque. Le casque."
+    },
+    {
+     "who": "narr",
+     "text": "Trois absences. Un classeur en quatre couleurs. Un four vide."
+    },
+    {
+     "who": "narr",
+     "text": "Le thermomètre. Trois fois."
+    },
+    {
+     "who": "narr",
+     "text": "Vingt-deux baguettes, chez un homme qui n'aime pas le pain."
+    },
+    {
+     "who": "narr",
+     "text": "Une cuisine dans le noir. Et pas de verre."
+    },
+    {
+     "who": "narr",
+     "text": "Ton chien. À chaque fois que tu fermes la porte."
+    },
+    {
+     "who": "narr",
+     "text": "Et les onze voitures qui t'insultaient : zéro."
+    },
+    {
+     "who": "narr",
+     "text": "Ceux qui étaient à zéro… ne te détestaient pas. Ils s'en fichaient."
+    },
+    {
+     "who": "narr",
+     "text": "Reste une question. Les autres, ça montait, ça descendait. Mamie, non."
+    },
+    {
+     "who": "narr",
+     "text": "Pourquoi Mamie était à 100 % tout le temps ?"
+    }
+   ],
+   "replay": true
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quatre messages. Tu appuies."
+    },
+    {
+     "who": "mamie",
+     "text": "C'est Mamie ! J'ai vendu la maison. Je pars vivre chez ma sœur, à Nice. Mon train est dimanche, à 17 h 42.",
+     "off": true
+    },
+    {
+     "who": "mamie",
+     "text": "C'est encore moi. C'est pas grave si tu es occupé.",
+     "off": true
+    },
+    {
+     "who": "mamie",
+     "text": "Je voulais juste te voir avant. Mais je comprends, tu sais.",
+     "off": true
+    },
+    {
+     "who": "narr",
+     "text": "Le quatrième, elle ne parle pas. On entend juste deux petits coups sur le téléphone."
+    },
+    {
+     "who": "narr",
+     "text": "Tu rappelles. Ça sonne… dans ta cuisine. Dans le sac du gratin. Elle l'a oublié vendredi."
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère ? Messagerie. Elle est au volant. C'est elle qui l'emmène."
+    },
+    {
+     "who": "narr",
+     "text": "Ce midi, elle t'a demandé : « Tu viens avec moi ? » Tu as répondu : « J'ai mes cartons. »"
+    },
+    {
+     "who": "zoe",
+     "text": "Il est quelle heure ?"
+    },
+    {
+     "who": "narr",
+     "text": "16 h 58. Tu remets les lunettes."
+    }
+   ]
+  },
+  {
+   "set": "rue_jour",
+   "cast": {
+    "hero": "",
+    "zoe": "",
+    "theo": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "La gare est à douze kilomètres. Tu as une cheville. Une petite sœur. Et un chien."
+    },
+    {
+     "who": "theo",
+     "text": "Allô ? T'es où ? Si t'es pas là à 18 heures, on prend Kevin !",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Prends Kevin."
+    },
+    {
+     "who": "narr",
+     "text": "Une camionnette pile devant toi. Tu connais ce bruit de freins."
+    },
+    {
+     "who": "marco",
+     "text": "MONTE !"
+    },
+    {
+     "who": "narr",
+     "text": "Il ne demande même pas où. 85 %. Et cette fois, ça te fait du bien."
+    },
+    {
+     "who": "narr",
+     "text": "17 h 14. Le pont est fermé. Il y a un marathon. Évidemment."
+    },
+    {
+     "who": "hero",
+     "text": "Je finis à pied !"
+    },
+    {
+     "who": "marco",
+     "text": "AVEC CETTE CHEVILLE ?!"
+    },
+    {
+     "who": "narr",
+     "text": "97 %. Il a presque mal à ta place."
+    }
+   ]
+  },
+  {
+   "set": "pont",
+   "cast": {
+    "hero": "",
+    "perrin": "",
+    "zoe": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Au milieu des coureurs, une sonnette. Un tandem. Une place vide à l'arrière."
+    },
+    {
+     "who": "perrin",
+     "text": "Vous, au fond ! Montez !"
+    },
+    {
+     "who": "narr",
+     "text": "Madame Perrin. 64 %. Elle pédale comme si tu allais rater ton diplôme."
+    },
+    {
+     "who": "marco",
+     "text": "LE CASQUE !"
+    },
+    {
+     "who": "narr",
+     "text": "Il te le lance par-dessus la barrière. Tu l'attrapes. 12 %."
+    },
+    {
+     "who": "narr",
+     "text": "Zoé est dans le panier. Biscuit court devant. Vous doublez quatre cents marathoniens."
+    },
+    {
+     "who": "perrin",
+     "text": "Et lundi, huit heures, vous êtes au premier rang !"
+    },
+    {
+     "who": "hero",
+     "text": "Oui, Madame !"
+    },
+    {
+     "who": "narr",
+     "text": "64. 40. 9."
+    }
+   ]
+  },
+  {
+   "set": "gare",
+   "cast": {
+    "hero": "",
+    "lea": "",
+    "zoe": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "17 h 38. La gare. Vingt voies. Le grand panneau est en panne."
+    },
+    {
+     "who": "narr",
+     "text": "Mille personnes. Mille zéros. Tu ne la trouveras jamais."
+    },
+    {
+     "who": "narr",
+     "text": "Sauf que les murs, ça n'arrête pas les chiffres."
+    },
+    {
+     "who": "narr",
+     "text": "Tu montes sur un banc. Tu regardes au-dessus des trains. 0. 0. 3. 0."
+    },
+    {
+     "who": "narr",
+     "text": "Tout au fond. Derrière quatre trains. 100 %."
+    },
+    {
+     "who": "hero",
+     "text": "ELLE EST LÀ !"
+    },
+    {
+     "who": "lea",
+     "text": "C'est la voie 7 ! Je connais un passage !"
+    },
+    {
+     "who": "narr",
+     "text": "Léa saute par-dessus son comptoir à cafés. Elle te prend la main. Elle court."
+    },
+    {
+     "who": "lea",
+     "text": "Pardon ! Pardon ! Attention, c'est chaud !"
+    },
+    {
+     "who": "narr",
+     "text": "Tu regardes au-dessus d'elle. 88. Et tu comprends enfin pourquoi elle est rouge."
+    },
+    {
+     "who": "hero",
+     "text": "Je pars plus en coloc !"
+    },
+    {
+     "who": "narr",
+     "text": "88. 50. 20. Et elle est encore plus rouge."
+    },
+    {
+     "who": "narr",
+     "text": "Ah. Donc ça, ce n'était vraiment pas la colère."
+    }
+   ]
+  },
+  {
+   "set": "quai",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": "",
+    "controleur": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "17 h 41. Voie 7. Voiture 3. Elle est là, derrière la vitre."
+    },
+    {
+     "who": "narr",
+     "text": "Elle regarde la porte de la gare. 100 %."
+    },
+    {
+     "who": "narr",
+     "text": "Le contrôleur regarde l'heure. Elle regarde sa montre. Elle regarde ses mains."
+    },
+    {
+     "who": "narr",
+     "text": "80."
+    },
+    {
+     "who": "narr",
+     "text": "50."
+    },
+    {
+     "who": "narr",
+     "text": "20."
+    },
+    {
+     "who": "narr",
+     "text": "Non. Non, non, non."
+    },
+    {
+     "who": "narr",
+     "text": "Ça descend. Pas parce qu'elle t'aime moins. Parce qu'elle ne t'attend plus."
+    },
+    {
+     "who": "narr",
+     "text": "Le contrôleur siffle. Un coup court. Le train part."
+    },
+    {
+     "who": "narr",
+     "text": "Il te reste cinquante mètres et une jambe."
+    },
+    {
+     "who": "narr",
+     "text": "Et dans ta poche, un vieux sifflet en laiton.",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Tu souffles. Un coup long."
+    },
+    {
+     "who": "narr",
+     "text": "Tout s'arrête. Le contrôleur. Le conducteur. Même les pigeons."
+    },
+    {
+     "who": "controleur",
+     "text": "ON ATTEND ! IL MANQUE QUELQU'UN !"
+    },
+    {
+     "who": "narr",
+     "text": "Oui. Toi.",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Tu arrives à la vitre. Deux petits coups."
+    }
+   ]
+  },
+  {
+   "set": "train",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": "",
+    "zoe": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Elle lève la tête. 20. 60. 100."
+    },
+    {
+     "who": "hero",
+     "text": "Mamie ! Je croyais que tu me détestais !"
+    },
+    {
+     "who": "mamie",
+     "text": "Que je te… Oh, mon grand."
+    },
+    {
+     "who": "narr",
+     "text": "Elle rit. Elle pleure. Elle fait les deux, elle a toujours été efficace."
+    },
+    {
+     "who": "mamie",
+     "text": "Ton Papi, pareil ! Un an, il a cru que je voulais sa peau !"
+    },
+    {
+     "who": "hero",
+     "text": "Je viendrai. Le premier dimanche de chaque mois. Promis. J'ai un patron qui hurle, il me donnera mes jours."
+    },
+    {
+     "who": "narr",
+     "text": "Elle te regarde. Elle voit que c'est vrai."
+    },
+    {
+     "who": "narr",
+     "text": "100. 70. 30."
+    },
+    {
+     "who": "narr",
+     "text": "0."
+    },
+    {
+     "who": "narr",
+     "text": "Il y a deux sortes de zéro. Celui de quelqu'un qui s'en fiche."
+    },
+    {
+     "who": "narr",
+     "text": "Et celui de quelqu'un qui sait que tu reviendras."
+    },
+    {
+     "who": "narr",
+     "text": "Et là, les portes du train se ferment. Tu es encore dedans."
+    },
+    {
+     "who": "maman",
+     "text": "MAIS T'ES MALADE ?!"
+    },
+    {
+     "who": "narr",
+     "text": "Sur le quai, ils courent tous à côté du train. Ta mère, 98. Zoé, 90. Léa, 88. Biscuit, 100."
+    },
+    {
+     "who": "mamie",
+     "text": "Bon. Prochain arrêt dans deux heures. Il reste du gratin."
+    }
+   ]
+  },
+  {
+   "set": "train",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dehors, la nuit tombe. Mamie tend la main."
+    },
+    {
+     "who": "mamie",
+     "text": "Prête-moi ces lunettes."
+    },
+    {
+     "who": "narr",
+     "text": "Elle les pose sur son nez. Elle regarde au-dessus de ta tête. Elle ne dit plus rien."
+    },
+    {
+     "who": "hero",
+     "text": "Je suis à combien ?"
+    },
+    {
+     "who": "mamie",
+     "text": "Cent.",
+     "pause": 0.5
+    },
+    {
+     "who": "mamie",
+     "text": "Ton Papi les a gardées jusqu'au dernier jour, tu sais. À l'hôpital, il m'a regardée longtemps. J'ai demandé : « Alors ? Combien ? »"
+    },
+    {
+     "who": "hero",
+     "text": "Il a dit quoi ?"
+    },
+    {
+     "who": "mamie",
+     "text": "« Zéro. » J'étais vexée !"
+    },
+    {
+     "who": "narr",
+     "text": "Elle rit toute seule. Elle regarde par la fenêtre."
+    },
+    {
+     "who": "mamie",
+     "text": "Il a dit : « Tant mieux. C'est que tu sais que je reste. »",
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "text": "Le gratin est froid. Vous avez une fourchette pour deux. C'est le meilleur gratin de ta vie."
+    },
+    {
+     "who": "mamie",
+     "text": "Ah. Tu descends. 100. 60. 20."
+    }
+   ]
+  },
+  {
+   "set": "gare_nuit",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "19 h 44. Premier arrêt. Sur le quai, il y a une seule personne."
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère. Elle a roulé deux heures. Elle est arrivée avant le train. Zoé et Biscuit dorment dans la voiture."
+    },
+    {
+     "who": "hero",
+     "text": "Maman, je suis désolé, je…"
+    },
+    {
+     "who": "narr",
+     "text": "Elle ne crie pas. Elle te remet ta capuche droite. Comme Mamie.",
+     "pause": 0.5
+    },
+    {
+     "who": "maman",
+     "text": "On rentre ?"
+    },
+    {
+     "who": "narr",
+     "text": "Derrière la vitre, deux petits coups. Le train repart. 0 %."
+    },
+    {
+     "who": "narr",
+     "text": "Sur la route, à chaque freinage, ta mère met son bras devant toi. Tu as une ceinture. Elle le sait."
+    },
+    {
+     "who": "narr",
+     "text": "12. 40. 12. Tu ne dis rien. Tu laisses le bras."
+    }
+   ]
+  },
+  {
+   "set": "amphi",
+   "cast": {
+    "hero": "",
+    "perrin": "",
+    "lea": "",
+    "theo": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lundi, huit heures. Premier rang. Madame Perrin, 5 %."
+    },
+    {
+     "who": "narr",
+     "text": "Tu t'assois à côté de Léa. 88. 12."
+    },
+    {
+     "who": "narr",
+     "text": "Théo a signé avec Kevin. Il t'envoie un pouce. 2 %. Ce n'est pas un méchant. C'est juste 2 %."
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "cast": {
+    "hero": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "Marco, je peux revenir ?"
+    },
+    {
+     "who": "marco",
+     "text": "J'ai déjà trouvé quelqu'un !"
+    },
+    {
+     "who": "narr",
+     "text": "85 %. Il n'a trouvé personne. Ton tablier est encore accroché. Repassé."
+    }
+   ]
+  },
+  {
+   "set": "palier",
+   "cast": {
+    "hero": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi. Sixième étage. Tu rapportes le sifflet."
+    },
+    {
+     "who": "gaston",
+     "text": "Il a servi ?"
+    },
+    {
+     "who": "hero",
+     "text": "Une fois."
+    },
+    {
+     "who": "gaston",
+     "text": "Alors gardez-le. Il marche."
+    },
+    {
+     "who": "narr",
+     "text": "Sur la table, il y a deux tasses. Et du beurre."
+    },
+    {
+     "who": "hero",
+     "text": "Vous n'aimez pas le pain."
+    },
+    {
+     "who": "gaston",
+     "text": "Trempé, ça va."
+    },
+    {
+     "who": "narr",
+     "text": "74. 20. 0. Tu restes une heure. La dernière livraison, c'est la sienne. Tu l'as fait exprès."
+    }
+   ]
+  },
+  {
+   "set": "fete",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": "",
+    "theo": "",
+    "zoe": "",
+    "lea": "",
+    "marco": "",
+    "perrin": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Un an plus tard. Ta grand-mère t'apporte ton gâteau. Vingt bougies."
+    },
+    {
+     "who": "narr",
+     "text": "Au-dessus de sa tête : 0 %."
+    },
+    {
+     "who": "mamie",
+     "text": "Attention à ta manche, mon grand."
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère a déjà la carafe à la main."
+    },
+    {
+     "who": "narr",
+     "text": "Et Monsieur Gaston a apporté vingt-trois baguettes."
+    },
+    {
+     "who": "narr",
+     "text": "Alors, qui serait à 100 % chez toi ? Va frapper à sa porte. Deux petits coups."
+    },
+    {
+     "who": "hero",
+     "text": "Bon ! Je descends les poubelles !"
+    },
+    {
+     "who": "narr",
+     "text": "Biscuit. 100 %."
+    }
+   ]
+  }
+ ],
+ "voix_a_choisir": "Marco et Monsieur Gaston ne doivent pas avoir la même voix",
+ "remplace": "deteste_v1.json : +10 scènes le 26/12 (Bryan : longues de 15 à 20 min)"
+}

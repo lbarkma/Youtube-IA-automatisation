@@ -1,0 +1,636 @@
+{
+ "duration": 34.637,
+ "lines": [
+  {
+   "who": "theo",
+   "text": "Au secours, mon gâteau s'envole !",
+   "start": 0.0,
+   "end": 1.941,
+   "words": [
+    {
+     "word": "Au",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "word": "secours,",
+     "start": 0.14,
+     "end": 0.7
+    },
+    {
+     "word": "mon",
+     "start": 0.7,
+     "end": 0.91
+    },
+    {
+     "word": "gâteau",
+     "start": 0.91,
+     "end": 1.322
+    },
+    {
+     "word": "s'envole !",
+     "start": 1.322,
+     "end": 1.872
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et si chaque RÉSOLUTION du Nouvel An devenait OBLIGATOIRE ?",
+   "start": 2.031,
+   "end": 5.502,
+   "words": [
+    {
+     "word": "Et",
+     "start": 2.031,
+     "end": 2.18
+    },
+    {
+     "word": "si",
+     "start": 2.18,
+     "end": 2.329
+    },
+    {
+     "word": "chaque",
+     "start": 2.329,
+     "end": 2.775
+    },
+    {
+     "word": "RÉSOLUTION",
+     "start": 2.775,
+     "end": 3.463
+    },
+    {
+     "word": "du",
+     "start": 3.463,
+     "end": 3.601
+    },
+    {
+     "word": "Nouvel",
+     "start": 3.601,
+     "end": 4.014
+    },
+    {
+     "word": "An",
+     "start": 4.014,
+     "end": 4.15
+    },
+    {
+     "word": "devenait",
+     "start": 4.15,
+     "end": 4.693
+    },
+    {
+     "word": "OBLIGATOIRE ?",
+     "start": 4.693,
+     "end": 5.44
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Théo avait dit : plus jamais de sucre.",
+   "start": 5.592,
+   "end": 7.827,
+   "words": [
+    {
+     "word": "Théo",
+     "start": 5.592,
+     "end": 5.882
+    },
+    {
+     "word": "avait",
+     "start": 5.882,
+     "end": 6.244
+    },
+    {
+     "word": "dit :",
+     "start": 6.244,
+     "end": 6.461
+    },
+    {
+     "word": "plus",
+     "start": 6.534,
+     "end": 6.828
+    },
+    {
+     "word": "jamais",
+     "start": 6.828,
+     "end": 7.268
+    },
+    {
+     "word": "de",
+     "start": 7.268,
+     "end": 7.408
+    },
+    {
+     "word": "sucre.",
+     "start": 7.408,
+     "end": 7.827
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Mais c'était pour rire !",
+   "start": 7.917,
+   "end": 9.329,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 7.917,
+     "end": 8.195
+    },
+    {
+     "word": "c'était",
+     "start": 8.195,
+     "end": 8.682
+    },
+    {
+     "word": "pour",
+     "start": 8.682,
+     "end": 8.961
+    },
+    {
+     "word": "rire !",
+     "start": 8.961,
+     "end": 9.255
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton prof : ne plus jamais crier.",
+   "start": 9.419,
+   "end": 11.301,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 9.419,
+     "end": 9.654
+    },
+    {
+     "word": "prof :",
+     "start": 9.654,
+     "end": 9.968
+    },
+    {
+     "word": "ne",
+     "start": 10.046,
+     "end": 10.193
+    },
+    {
+     "word": "plus",
+     "start": 10.193,
+     "end": 10.485
+    },
+    {
+     "word": "jamais",
+     "start": 10.485,
+     "end": 10.925
+    },
+    {
+     "word": "crier.",
+     "start": 10.925,
+     "end": 11.301
+    }
+   ]
+  },
+  {
+   "who": "prof",
+   "text": "Rendez-moi… vos copies…",
+   "start": 11.391,
+   "end": 12.744,
+   "words": [
+    {
+     "word": "Rendez-moi…",
+     "start": 11.391,
+     "end": 12.1
+    },
+    {
+     "word": "vos",
+     "start": 12.1,
+     "end": 12.293
+    },
+    {
+     "word": "copies…",
+     "start": 12.293,
+     "end": 12.744
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Maman : du sport tous les jours.",
+   "start": 12.834,
+   "end": 14.716,
+   "words": [
+    {
+     "word": "Maman :",
+     "start": 12.834,
+     "end": 13.226
+    },
+    {
+     "word": "du",
+     "start": 13.305,
+     "end": 13.462
+    },
+    {
+     "word": "sport",
+     "start": 13.462,
+     "end": 13.828
+    },
+    {
+     "word": "tous",
+     "start": 13.828,
+     "end": 14.12
+    },
+    {
+     "word": "les",
+     "start": 14.12,
+     "end": 14.34
+    },
+    {
+     "word": "jours.",
+     "start": 14.34,
+     "end": 14.716
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Je peux plus m'arrêter de courir !",
+   "start": 14.806,
+   "end": 16.806,
+   "words": [
+    {
+     "word": "Je",
+     "start": 14.806,
+     "end": 14.956
+    },
+    {
+     "word": "peux",
+     "start": 14.956,
+     "end": 15.256
+    },
+    {
+     "word": "plus",
+     "start": 15.256,
+     "end": 15.556
+    },
+    {
+     "word": "m'arrêter",
+     "start": 15.556,
+     "end": 16.185
+    },
+    {
+     "word": "de",
+     "start": 16.185,
+     "end": 16.325
+    },
+    {
+     "word": "courir !",
+     "start": 16.325,
+     "end": 16.744
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Léa, ta crush : toujours dire la vérité.",
+   "start": 16.896,
+   "end": 19.249,
+   "words": [
+    {
+     "word": "Léa,",
+     "start": 16.896,
+     "end": 17.189
+    },
+    {
+     "word": "ta",
+     "start": 17.189,
+     "end": 17.335
+    },
+    {
+     "word": "crush :",
+     "start": 17.335,
+     "end": 17.701
+    },
+    {
+     "word": "toujours",
+     "start": 17.773,
+     "end": 18.344
+    },
+    {
+     "word": "dire",
+     "start": 18.344,
+     "end": 18.63
+    },
+    {
+     "word": "la",
+     "start": 18.63,
+     "end": 18.768
+    },
+    {
+     "word": "vérité.",
+     "start": 18.768,
+     "end": 19.249
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Je t'aime depuis deux ans ! Oh non…",
+   "start": 19.339,
+   "end": 21.398,
+   "words": [
+    {
+     "word": "Je",
+     "start": 19.339,
+     "end": 19.482
+    },
+    {
+     "word": "t'aime",
+     "start": 19.482,
+     "end": 19.91
+    },
+    {
+     "word": "depuis",
+     "start": 19.91,
+     "end": 20.338
+    },
+    {
+     "word": "deux",
+     "start": 20.338,
+     "end": 20.649
+    },
+    {
+     "word": "ans !",
+     "start": 20.649,
+     "end": 20.883
+    },
+    {
+     "word": "Oh",
+     "start": 20.961,
+     "end": 21.107
+    },
+    {
+     "word": "non…",
+     "start": 21.107,
+     "end": 21.398
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi ? Ne plus jamais dire non.",
+   "start": 21.488,
+   "end": 23.429,
+   "words": [
+    {
+     "word": "Et",
+     "start": 21.488,
+     "end": 21.655
+    },
+    {
+     "word": "toi ?",
+     "start": 21.655,
+     "end": 21.906
+    },
+    {
+     "word": "Ne",
+     "start": 21.989,
+     "end": 22.135
+    },
+    {
+     "word": "plus",
+     "start": 22.135,
+     "end": 22.427
+    },
+    {
+     "word": "jamais",
+     "start": 22.427,
+     "end": 22.866
+    },
+    {
+     "word": "dire",
+     "start": 22.866,
+     "end": 23.148
+    },
+    {
+     "word": "non.",
+     "start": 23.148,
+     "end": 23.429
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Tu me donnes ta console ?",
+   "start": 23.519,
+   "end": 24.99,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 23.519,
+     "end": 23.666
+    },
+    {
+     "word": "me",
+     "start": 23.666,
+     "end": 23.813
+    },
+    {
+     "word": "donnes",
+     "start": 23.813,
+     "end": 24.255
+    },
+    {
+     "word": "ta",
+     "start": 24.255,
+     "end": 24.402
+    },
+    {
+     "word": "console ?",
+     "start": 24.402,
+     "end": 24.916
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Oui… Mais arrêtez !",
+   "start": 25.08,
+   "end": 26.198,
+   "words": [
+    {
+     "word": "Oui…",
+     "start": 25.08,
+     "end": 25.361
+    },
+    {
+     "word": "Mais",
+     "start": 25.361,
+     "end": 25.643
+    },
+    {
+     "word": "arrêtez !",
+     "start": 25.643,
+     "end": 26.135
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Mon grand… aide-moi…",
+   "start": 26.288,
+   "end": 27.464,
+   "words": [
+    {
+     "word": "Mon",
+     "start": 26.288,
+     "end": 26.484
+    },
+    {
+     "word": "grand…",
+     "start": 26.484,
+     "end": 26.876
+    },
+    {
+     "word": "aide-moi…",
+     "start": 26.876,
+     "end": 27.464
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À minuit, tu peux en effacer une seule.",
+   "start": 27.554,
+   "end": 29.848,
+   "words": [
+    {
+     "word": "À",
+     "start": 27.554,
+     "end": 27.628
+    },
+    {
+     "word": "minuit,",
+     "start": 27.628,
+     "end": 28.149
+    },
+    {
+     "word": "tu",
+     "start": 28.149,
+     "end": 28.298
+    },
+    {
+     "word": "peux",
+     "start": 28.298,
+     "end": 28.584
+    },
+    {
+     "word": "en",
+     "start": 28.584,
+     "end": 28.727
+    },
+    {
+     "word": "effacer",
+     "start": 28.727,
+     "end": 29.228
+    },
+    {
+     "word": "une",
+     "start": 29.228,
+     "end": 29.435
+    },
+    {
+     "word": "seule.",
+     "start": 29.435,
+     "end": 29.848
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : celle de Maman. B : la tienne.",
+   "start": 29.938,
+   "end": 31.938,
+   "words": [
+    {
+     "word": "A :",
+     "start": 29.938,
+     "end": 30.018
+    },
+    {
+     "word": "celle",
+     "start": 30.099,
+     "end": 30.501
+    },
+    {
+     "word": "de",
+     "start": 30.501,
+     "end": 30.653
+    },
+    {
+     "word": "Maman.",
+     "start": 30.653,
+     "end": 31.112
+    },
+    {
+     "word": "B :",
+     "start": 31.112,
+     "end": 31.188
+    },
+    {
+     "word": "la",
+     "start": 31.263,
+     "end": 31.413
+    },
+    {
+     "word": "tienne.",
+     "start": 31.413,
+     "end": 31.938
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi, ta résolution, c'est quoi ?",
+   "start": 32.028,
+   "end": 34.087,
+   "words": [
+    {
+     "word": "Et",
+     "start": 32.028,
+     "end": 32.184
+    },
+    {
+     "word": "toi,",
+     "start": 32.184,
+     "end": 32.496
+    },
+    {
+     "word": "ta",
+     "start": 32.496,
+     "end": 32.652
+    },
+    {
+     "word": "résolution,",
+     "start": 32.652,
+     "end": 33.407
+    },
+    {
+     "word": "c'est",
+     "start": 33.407,
+     "end": 33.75
+    },
+    {
+     "word": "quoi ?",
+     "start": 33.75,
+     "end": 34.025
+    }
+   ]
+  }
+ ]
+}

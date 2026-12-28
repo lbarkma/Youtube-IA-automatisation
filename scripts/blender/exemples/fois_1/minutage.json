@@ -1,0 +1,1483 @@
+{
+ "duration": 74.965,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de FOIS il te reste à voir chaque personne ?",
+   "start": 0.05,
+   "end": 2.85,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.05,
+     "end": 0.187
+    },
+    {
+     "word": "si",
+     "start": 0.187,
+     "end": 0.325
+    },
+    {
+     "word": "tu",
+     "start": 0.325,
+     "end": 0.462
+    },
+    {
+     "word": "voyais",
+     "start": 0.462,
+     "end": 0.779
+    },
+    {
+     "word": "combien",
+     "start": 0.779,
+     "end": 1.148
+    },
+    {
+     "word": "de",
+     "start": 1.148,
+     "end": 1.253
+    },
+    {
+     "word": "FOIS",
+     "start": 1.253,
+     "end": 1.494
+    },
+    {
+     "word": "il",
+     "start": 1.494,
+     "end": 1.614
+    },
+    {
+     "word": "te",
+     "start": 1.614,
+     "end": 1.734
+    },
+    {
+     "word": "reste",
+     "start": 1.734,
+     "end": 1.992
+    },
+    {
+     "word": "à",
+     "start": 1.992,
+     "end": 2.044
+    },
+    {
+     "word": "voir",
+     "start": 2.044,
+     "end": 2.25
+    },
+    {
+     "word": "chaque",
+     "start": 2.25,
+     "end": 2.507
+    },
+    {
+     "word": "personne ?",
+     "start": 2.507,
+     "end": 2.85
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta mère : six mille. Tranquille.",
+   "start": 2.93,
+   "end": 4.479,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 2.93,
+     "end": 3.141
+    },
+    {
+     "word": "mère :",
+     "start": 3.141,
+     "end": 3.43
+    },
+    {
+     "word": "six",
+     "start": 3.49,
+     "end": 3.714
+    },
+    {
+     "word": "mille.",
+     "start": 3.714,
+     "end": 4.039
+    },
+    {
+     "word": "Tranquille.",
+     "start": 4.039,
+     "end": 4.479
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Ta mamie a encore appelé ! Va la voir, un peu !",
+   "start": 4.559,
+   "end": 7.089,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 4.559,
+     "end": 4.671
+    },
+    {
+     "word": "mamie",
+     "start": 4.671,
+     "end": 4.949
+    },
+    {
+     "word": "a",
+     "start": 4.949,
+     "end": 5.005
+    },
+    {
+     "word": "encore",
+     "start": 5.005,
+     "end": 5.475
+    },
+    {
+     "word": "appelé !",
+     "start": 5.475,
+     "end": 5.945
+    },
+    {
+     "word": "Va",
+     "start": 6.023,
+     "end": 6.156
+    },
+    {
+     "word": "la",
+     "start": 6.156,
+     "end": 6.29
+    },
+    {
+     "word": "voir,",
+     "start": 6.29,
+     "end": 6.623
+    },
+    {
+     "word": "un",
+     "start": 6.623,
+     "end": 6.809
+    },
+    {
+     "word": "peu !",
+     "start": 6.809,
+     "end": 7.089
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Dimanche prochain, maman !",
+   "start": 7.169,
+   "end": 8.249,
+   "words": [
+    {
+     "word": "Dimanche",
+     "start": 7.169,
+     "end": 7.524
+    },
+    {
+     "word": "prochain,",
+     "start": 7.524,
+     "end": 7.924
+    },
+    {
+     "word": "maman !",
+     "start": 7.924,
+     "end": 8.249
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À la gare, tu croises Léa, ta crush, un billet de train à la main. Au-dessus de sa tête : deux.",
+   "start": 8.329,
+   "end": 12.835,
+   "words": [
+    {
+     "word": "À",
+     "start": 8.329,
+     "end": 8.416
+    },
+    {
+     "word": "la",
+     "start": 8.416,
+     "end": 8.589
+    },
+    {
+     "word": "gare,",
+     "start": 8.589,
+     "end": 9.021
+    },
+    {
+     "word": "tu",
+     "start": 9.021,
+     "end": 9.149
+    },
+    {
+     "word": "croises",
+     "start": 9.149,
+     "end": 9.596
+    },
+    {
+     "word": "Léa,",
+     "start": 9.596,
+     "end": 9.851
+    },
+    {
+     "word": "ta",
+     "start": 9.851,
+     "end": 10.015
+    },
+    {
+     "word": "crush,",
+     "start": 10.015,
+     "end": 10.508
+    },
+    {
+     "word": "un",
+     "start": 10.508,
+     "end": 10.604
+    },
+    {
+     "word": "billet",
+     "start": 10.604,
+     "end": 10.894
+    },
+    {
+     "word": "de",
+     "start": 10.894,
+     "end": 10.991
+    },
+    {
+     "word": "train",
+     "start": 10.991,
+     "end": 11.186
+    },
+    {
+     "word": "à",
+     "start": 11.186,
+     "end": 11.225
+    },
+    {
+     "word": "la",
+     "start": 11.225,
+     "end": 11.303
+    },
+    {
+     "word": "main.",
+     "start": 11.303,
+     "end": 11.556
+    },
+    {
+     "word": "Au-dessus",
+     "start": 11.556,
+     "end": 11.907
+    },
+    {
+     "word": "de",
+     "start": 11.907,
+     "end": 11.984
+    },
+    {
+     "word": "sa",
+     "start": 11.984,
+     "end": 12.062
+    },
+    {
+     "word": "tête :",
+     "start": 12.062,
+     "end": 12.487
+    },
+    {
+     "word": "deux.",
+     "start": 12.549,
+     "end": 12.835
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Je déménage ce soir… Mon train part à dix-huit heures. Tu viendras ? J'ai une surprise pour toi.",
+   "start": 12.915,
+   "end": 17.46,
+   "words": [
+    {
+     "word": "Je",
+     "start": 12.915,
+     "end": 13.05
+    },
+    {
+     "word": "déménage",
+     "start": 13.05,
+     "end": 13.594
+    },
+    {
+     "word": "ce",
+     "start": 13.594,
+     "end": 13.729
+    },
+    {
+     "word": "soir…",
+     "start": 13.729,
+     "end": 14.449
+    },
+    {
+     "word": "Mon",
+     "start": 14.449,
+     "end": 14.598
+    },
+    {
+     "word": "train",
+     "start": 14.598,
+     "end": 14.847
+    },
+    {
+     "word": "part",
+     "start": 14.847,
+     "end": 15.045
+    },
+    {
+     "word": "à",
+     "start": 15.045,
+     "end": 15.113
+    },
+    {
+     "word": "dix-huit",
+     "start": 15.113,
+     "end": 15.657
+    },
+    {
+     "word": "heures.",
+     "start": 15.657,
+     "end": 15.893
+    },
+    {
+     "word": "Tu",
+     "start": 15.893,
+     "end": 16.045
+    },
+    {
+     "word": "viendras ?",
+     "start": 16.045,
+     "end": 16.489
+    },
+    {
+     "word": "J'ai",
+     "start": 16.549,
+     "end": 16.77
+    },
+    {
+     "word": "une",
+     "start": 16.77,
+     "end": 16.936
+    },
+    {
+     "word": "surprise",
+     "start": 16.936,
+     "end": 17.38
+    },
+    {
+     "word": "pour",
+     "start": 17.38,
+     "end": 17.42
+    },
+    {
+     "word": "toi.",
+     "start": 17.42,
+     "end": 17.46
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Promis !",
+   "start": 17.54,
+   "end": 18.01,
+   "words": [
+    {
+     "word": "Promis !",
+     "start": 17.54,
+     "end": 18.01
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle s'en va. Le chiffre tombe : un. Et là, Mamie t'appelle en vidéo. Au-dessus de sa tête… un. Elle aussi.",
+   "start": 18.1,
+   "end": 23.464,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 18.1,
+     "end": 18.426
+    },
+    {
+     "word": "s'en",
+     "start": 18.426,
+     "end": 18.751
+    },
+    {
+     "word": "va.",
+     "start": 18.751,
+     "end": 18.814
+    },
+    {
+     "word": "Le",
+     "start": 18.814,
+     "end": 18.946
+    },
+    {
+     "word": "chiffre",
+     "start": 18.946,
+     "end": 19.408
+    },
+    {
+     "word": "tombe :",
+     "start": 19.408,
+     "end": 19.63
+    },
+    {
+     "word": "un.",
+     "start": 19.694,
+     "end": 20.031
+    },
+    {
+     "word": "Et",
+     "start": 20.031,
+     "end": 20.227
+    },
+    {
+     "word": "là,",
+     "start": 20.227,
+     "end": 20.519
+    },
+    {
+     "word": "Mamie",
+     "start": 20.519,
+     "end": 20.715
+    },
+    {
+     "word": "t'appelle",
+     "start": 20.715,
+     "end": 21.068
+    },
+    {
+     "word": "en",
+     "start": 21.068,
+     "end": 21.146
+    },
+    {
+     "word": "vidéo.",
+     "start": 21.146,
+     "end": 21.552
+    },
+    {
+     "word": "Au-dessus",
+     "start": 21.552,
+     "end": 21.926
+    },
+    {
+     "word": "de",
+     "start": 21.926,
+     "end": 22.009
+    },
+    {
+     "word": "sa",
+     "start": 22.009,
+     "end": 22.092
+    },
+    {
+     "word": "tête…",
+     "start": 22.092,
+     "end": 22.66
+    },
+    {
+     "word": "un.",
+     "start": 22.66,
+     "end": 23.02
+    },
+    {
+     "word": "Elle",
+     "start": 23.02,
+     "end": 23.197
+    },
+    {
+     "word": "aussi.",
+     "start": 23.197,
+     "end": 23.464
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Coucou mon grand ! J'ai fait ton gâteau préféré. Mais si t'es occupé, c'est pas grave…",
+   "start": 23.544,
+   "end": 27.822,
+   "words": [
+    {
+     "word": "Coucou",
+     "start": 23.544,
+     "end": 23.95
+    },
+    {
+     "word": "mon",
+     "start": 23.95,
+     "end": 24.154
+    },
+    {
+     "word": "grand !",
+     "start": 24.154,
+     "end": 24.449
+    },
+    {
+     "word": "J'ai",
+     "start": 24.495,
+     "end": 24.649
+    },
+    {
+     "word": "fait",
+     "start": 24.649,
+     "end": 24.803
+    },
+    {
+     "word": "ton",
+     "start": 24.803,
+     "end": 24.918
+    },
+    {
+     "word": "gâteau",
+     "start": 24.918,
+     "end": 25.46
+    },
+    {
+     "word": "préféré.",
+     "start": 25.46,
+     "end": 25.925
+    },
+    {
+     "word": "Mais",
+     "start": 25.925,
+     "end": 26.206
+    },
+    {
+     "word": "si",
+     "start": 26.206,
+     "end": 26.347
+    },
+    {
+     "word": "t'es",
+     "start": 26.347,
+     "end": 26.628
+    },
+    {
+     "word": "occupé,",
+     "start": 26.628,
+     "end": 27.154
+    },
+    {
+     "word": "c'est",
+     "start": 27.154,
+     "end": 27.393
+    },
+    {
+     "word": "pas",
+     "start": 27.393,
+     "end": 27.536
+    },
+    {
+     "word": "grave…",
+     "start": 27.536,
+     "end": 27.822
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Une seule fois ? Tu imagines le pire. Tu cours jusqu'à sa maison.",
+   "start": 27.902,
+   "end": 31.016,
+   "words": [
+    {
+     "word": "Une",
+     "start": 27.902,
+     "end": 28.124
+    },
+    {
+     "word": "seule",
+     "start": 28.124,
+     "end": 28.495
+    },
+    {
+     "word": "fois ?",
+     "start": 28.495,
+     "end": 28.638
+    },
+    {
+     "word": "Tu",
+     "start": 28.701,
+     "end": 28.843
+    },
+    {
+     "word": "imagines",
+     "start": 28.843,
+     "end": 29.41
+    },
+    {
+     "word": "le",
+     "start": 29.41,
+     "end": 29.552
+    },
+    {
+     "word": "pire.",
+     "start": 29.552,
+     "end": 30.23
+    },
+    {
+     "word": "Tu",
+     "start": 30.23,
+     "end": 30.297
+    },
+    {
+     "word": "cours",
+     "start": 30.297,
+     "end": 30.466
+    },
+    {
+     "word": "jusqu'à",
+     "start": 30.466,
+     "end": 30.702
+    },
+    {
+     "word": "sa",
+     "start": 30.702,
+     "end": 30.772
+    },
+    {
+     "word": "maison.",
+     "start": 30.772,
+     "end": 31.016
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mamie ! T'es malade ?!",
+   "start": 31.106,
+   "end": 32.326,
+   "words": [
+    {
+     "word": "Mamie !",
+     "start": 31.106,
+     "end": 31.492
+    },
+    {
+     "word": "T'es",
+     "start": 31.569,
+     "end": 31.872
+    },
+    {
+     "word": "malade?!",
+     "start": 31.872,
+     "end": 32.326
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Malade ? Moi ? Non ! Mais tu dis toujours « dimanche prochain »… et tu ne viens jamais.",
+   "start": 32.396,
+   "end": 37.647,
+   "words": [
+    {
+     "word": "Malade ?",
+     "start": 32.396,
+     "end": 33.905
+    },
+    {
+     "word": "Moi ?",
+     "start": 34.157,
+     "end": 34.519
+    },
+    {
+     "word": "Non !",
+     "start": 34.639,
+     "end": 34.764
+    },
+    {
+     "word": "Mais",
+     "start": 34.824,
+     "end": 34.986
+    },
+    {
+     "word": "tu",
+     "start": 34.986,
+     "end": 35.067
+    },
+    {
+     "word": "dis",
+     "start": 35.067,
+     "end": 35.189
+    },
+    {
+     "word": "toujours",
+     "start": 35.189,
+     "end": 35.666
+    },
+    {
+     "word": "dimanche",
+     "start": 35.666,
+     "end": 36.143
+    },
+    {
+     "word": "prochain…",
+     "start": 36.143,
+     "end": 36.728
+    },
+    {
+     "word": "et",
+     "start": 36.788,
+     "end": 36.915
+    },
+    {
+     "word": "tu",
+     "start": 36.915,
+     "end": 37.042
+    },
+    {
+     "word": "ne",
+     "start": 37.042,
+     "end": 37.169
+    },
+    {
+     "word": "viens",
+     "start": 37.169,
+     "end": 37.368
+    },
+    {
+     "word": "jamais.",
+     "start": 37.368,
+     "end": 37.647
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu comprends. Ce n'est pas le temps qu'il lui reste. C'est le nombre de fois où TOI, tu viendras.",
+   "start": 37.727,
+   "end": 41.976,
+   "words": [
+    {
+     "word": "Et",
+     "start": 37.727,
+     "end": 37.935
+    },
+    {
+     "word": "là,",
+     "start": 37.935,
+     "end": 38.247
+    },
+    {
+     "word": "tu",
+     "start": 38.247,
+     "end": 38.398
+    },
+    {
+     "word": "comprends.",
+     "start": 38.398,
+     "end": 38.906
+    },
+    {
+     "word": "Ce",
+     "start": 38.906,
+     "end": 38.967
+    },
+    {
+     "word": "n'est",
+     "start": 38.967,
+     "end": 39.122
+    },
+    {
+     "word": "pas",
+     "start": 39.122,
+     "end": 39.214
+    },
+    {
+     "word": "le",
+     "start": 39.214,
+     "end": 39.285
+    },
+    {
+     "word": "temps",
+     "start": 39.285,
+     "end": 39.461
+    },
+    {
+     "word": "qu'il",
+     "start": 39.461,
+     "end": 39.637
+    },
+    {
+     "word": "lui",
+     "start": 39.637,
+     "end": 39.873
+    },
+    {
+     "word": "reste.",
+     "start": 39.873,
+     "end": 40.213
+    },
+    {
+     "word": "C'est",
+     "start": 40.213,
+     "end": 40.378
+    },
+    {
+     "word": "le",
+     "start": 40.378,
+     "end": 40.444
+    },
+    {
+     "word": "nombre",
+     "start": 40.444,
+     "end": 40.642
+    },
+    {
+     "word": "de",
+     "start": 40.642,
+     "end": 40.803
+    },
+    {
+     "word": "fois",
+     "start": 40.803,
+     "end": 41.124
+    },
+    {
+     "word": "où",
+     "start": 41.124,
+     "end": 41.285
+    },
+    {
+     "word": "TOI,",
+     "start": 41.285,
+     "end": 41.571
+    },
+    {
+     "word": "tu",
+     "start": 41.571,
+     "end": 41.644
+    },
+    {
+     "word": "viendras.",
+     "start": 41.644,
+     "end": 41.976
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Alors je viens tous les dimanches. Promis !",
+   "start": 42.046,
+   "end": 44.009,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 42.046,
+     "end": 42.392
+    },
+    {
+     "word": "je",
+     "start": 42.392,
+     "end": 42.531
+    },
+    {
+     "word": "viens",
+     "start": 42.531,
+     "end": 42.878
+    },
+    {
+     "word": "tous",
+     "start": 42.878,
+     "end": 43.003
+    },
+    {
+     "word": "les",
+     "start": 43.003,
+     "end": 43.097
+    },
+    {
+     "word": "dimanches.",
+     "start": 43.097,
+     "end": 43.674
+    },
+    {
+     "word": "Promis !",
+     "start": 43.674,
+     "end": 44.009
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Dix ! Cent ! CINQ CENTS ! À chaque choix, le chiffre bouge.",
+   "start": 44.099,
+   "end": 47.854,
+   "words": [
+    {
+     "word": "Dix !",
+     "start": 44.099,
+     "end": 44.645
+    },
+    {
+     "word": "Cent !",
+     "start": 44.827,
+     "end": 45.351
+    },
+    {
+     "word": "CINQ",
+     "start": 45.482,
+     "end": 45.851
+    },
+    {
+     "word": "CENTS !",
+     "start": 45.851,
+     "end": 46.2
+    },
+    {
+     "word": "À",
+     "start": 46.26,
+     "end": 46.31
+    },
+    {
+     "word": "chaque",
+     "start": 46.31,
+     "end": 46.608
+    },
+    {
+     "word": "choix,",
+     "start": 46.608,
+     "end": 46.906
+    },
+    {
+     "word": "le",
+     "start": 46.906,
+     "end": 47.032
+    },
+    {
+     "word": "chiffre",
+     "start": 47.032,
+     "end": 47.475
+    },
+    {
+     "word": "bouge.",
+     "start": 47.475,
+     "end": 47.854
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Reste ! On coupe le gâteau !",
+   "start": 47.934,
+   "end": 49.584,
+   "words": [
+    {
+     "word": "Reste !",
+     "start": 47.934,
+     "end": 48.617
+    },
+    {
+     "word": "On",
+     "start": 48.753,
+     "end": 48.869
+    },
+    {
+     "word": "coupe",
+     "start": 48.869,
+     "end": 49.158
+    },
+    {
+     "word": "le",
+     "start": 49.158,
+     "end": 49.274
+    },
+    {
+     "word": "gâteau !",
+     "start": 49.274,
+     "end": 49.584
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu manges, tu ris… et tu oublies Léa. Dix-sept heures cinquante ! Elle t'écrit : « Ta surprise : un billet. Pars vivre avec moi ! » La gare est à dix minutes. Tu te lèves d'un bond.",
+   "start": 49.654,
+   "end": 58.203,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 49.654,
+     "end": 49.83
+    },
+    {
+     "word": "manges,",
+     "start": 49.83,
+     "end": 50.444
+    },
+    {
+     "word": "tu",
+     "start": 50.444,
+     "end": 50.708
+    },
+    {
+     "word": "ris…",
+     "start": 50.708,
+     "end": 51.235
+    },
+    {
+     "word": "et",
+     "start": 51.235,
+     "end": 51.349
+    },
+    {
+     "word": "tu",
+     "start": 51.349,
+     "end": 51.463
+    },
+    {
+     "word": "oublies",
+     "start": 51.463,
+     "end": 51.862
+    },
+    {
+     "word": "Léa.",
+     "start": 51.862,
+     "end": 52.356
+    },
+    {
+     "word": "Dix-sept",
+     "start": 52.356,
+     "end": 52.647
+    },
+    {
+     "word": "heures",
+     "start": 52.647,
+     "end": 52.865
+    },
+    {
+     "word": "cinquante !",
+     "start": 52.865,
+     "end": 53.361
+    },
+    {
+     "word": "Elle",
+     "start": 53.421,
+     "end": 53.695
+    },
+    {
+     "word": "t'écrit :",
+     "start": 53.695,
+     "end": 53.992
+    },
+    {
+     "word": "Ta",
+     "start": 54.053,
+     "end": 54.193
+    },
+    {
+     "word": "surprise :",
+     "start": 54.193,
+     "end": 54.696
+    },
+    {
+     "word": "un",
+     "start": 54.756,
+     "end": 54.9
+    },
+    {
+     "word": "billet.",
+     "start": 54.9,
+     "end": 55.334
+    },
+    {
+     "word": "Pars",
+     "start": 55.334,
+     "end": 55.498
+    },
+    {
+     "word": "vivre",
+     "start": 55.498,
+     "end": 55.703
+    },
+    {
+     "word": "avec",
+     "start": 55.703,
+     "end": 55.867
+    },
+    {
+     "word": "moi !",
+     "start": 55.867,
+     "end": 56.18
+    },
+    {
+     "word": "La",
+     "start": 56.241,
+     "end": 56.335
+    },
+    {
+     "word": "gare",
+     "start": 56.335,
+     "end": 56.522
+    },
+    {
+     "word": "est",
+     "start": 56.522,
+     "end": 56.663
+    },
+    {
+     "word": "à",
+     "start": 56.663,
+     "end": 56.729
+    },
+    {
+     "word": "dix",
+     "start": 56.729,
+     "end": 56.929
+    },
+    {
+     "word": "minutes.",
+     "start": 56.929,
+     "end": 57.46
+    },
+    {
+     "word": "Tu",
+     "start": 57.46,
+     "end": 57.531
+    },
+    {
+     "word": "te",
+     "start": 57.531,
+     "end": 57.602
+    },
+    {
+     "word": "lèves",
+     "start": 57.602,
+     "end": 57.779
+    },
+    {
+     "word": "d'un",
+     "start": 57.779,
+     "end": 57.967
+    },
+    {
+     "word": "bond.",
+     "start": 57.967,
+     "end": 58.203
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Tu pars déjà ? Tu reviendras… dimanche prochain ?",
+   "start": 58.293,
+   "end": 61.039,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 58.293,
+     "end": 58.422
+    },
+    {
+     "word": "pars",
+     "start": 58.422,
+     "end": 58.681
+    },
+    {
+     "word": "déjà ?",
+     "start": 58.681,
+     "end": 58.939
+    },
+    {
+     "word": "Tu",
+     "start": 59.271,
+     "end": 59.443
+    },
+    {
+     "word": "reviendras…",
+     "start": 59.443,
+     "end": 60.317
+    },
+    {
+     "word": "dimanche",
+     "start": 60.317,
+     "end": 60.678
+    },
+    {
+     "word": "prochain ?",
+     "start": 60.678,
+     "end": 61.039
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Partir avec elle, c'est partir loin d'ici. Léa : cinq cents fois ! Et Mamie… Cent. Dix. UN.",
+   "start": 61.119,
+   "end": 66.806,
+   "words": [
+    {
+     "word": "Partir",
+     "start": 61.119,
+     "end": 61.511
+    },
+    {
+     "word": "avec",
+     "start": 61.511,
+     "end": 61.772
+    },
+    {
+     "word": "elle,",
+     "start": 61.772,
+     "end": 62.098
+    },
+    {
+     "word": "c'est",
+     "start": 62.098,
+     "end": 62.303
+    },
+    {
+     "word": "partir",
+     "start": 62.303,
+     "end": 62.548
+    },
+    {
+     "word": "loin",
+     "start": 62.548,
+     "end": 62.712
+    },
+    {
+     "word": "d'ici.",
+     "start": 62.712,
+     "end": 63.225
+    },
+    {
+     "word": "Léa :",
+     "start": 63.225,
+     "end": 63.621
+    },
+    {
+     "word": "cinq",
+     "start": 63.754,
+     "end": 64.021
+    },
+    {
+     "word": "cents",
+     "start": 64.021,
+     "end": 64.355
+    },
+    {
+     "word": "fois !",
+     "start": 64.355,
+     "end": 64.622
+    },
+    {
+     "word": "Et",
+     "start": 64.718,
+     "end": 64.966
+    },
+    {
+     "word": "Mamie…",
+     "start": 64.966,
+     "end": 65.592
+    },
+    {
+     "word": "Cent.",
+     "start": 65.592,
+     "end": 65.984
+    },
+    {
+     "word": "Dix.",
+     "start": 65.984,
+     "end": 66.546
+    },
+    {
+     "word": "UN.",
+     "start": 66.546,
+     "end": 66.806
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors, tu choisis qui ? A : Mamie, tu restes, et son chiffre remonte. B : Léa, tu montes dans le train.",
+   "start": 66.886,
+   "end": 72.264,
+   "words": [
+    {
+     "word": "Alors,",
+     "start": 66.886,
+     "end": 67.37
+    },
+    {
+     "word": "tu",
+     "start": 67.37,
+     "end": 67.461
+    },
+    {
+     "word": "choisis",
+     "start": 67.461,
+     "end": 67.778
+    },
+    {
+     "word": "qui ?",
+     "start": 67.778,
+     "end": 67.914
+    },
+    {
+     "word": "A :",
+     "start": 68.023,
+     "end": 68.281
+    },
+    {
+     "word": "Mamie,",
+     "start": 68.364,
+     "end": 68.856
+    },
+    {
+     "word": "tu",
+     "start": 68.856,
+     "end": 68.994
+    },
+    {
+     "word": "restes,",
+     "start": 68.994,
+     "end": 69.477
+    },
+    {
+     "word": "et",
+     "start": 69.477,
+     "end": 69.581
+    },
+    {
+     "word": "son",
+     "start": 69.581,
+     "end": 69.738
+    },
+    {
+     "word": "chiffre",
+     "start": 69.738,
+     "end": 70.103
+    },
+    {
+     "word": "remonte.",
+     "start": 70.103,
+     "end": 70.644
+    },
+    {
+     "word": "B :",
+     "start": 70.644,
+     "end": 70.945
+    },
+    {
+     "word": "Léa,",
+     "start": 71.081,
+     "end": 71.575
+    },
+    {
+     "word": "tu",
+     "start": 71.575,
+     "end": 71.633
+    },
+    {
+     "word": "montes",
+     "start": 71.633,
+     "end": 71.809
+    },
+    {
+     "word": "dans",
+     "start": 71.809,
+     "end": 71.926
+    },
+    {
+     "word": "le",
+     "start": 71.926,
+     "end": 72.01
+    },
+    {
+     "word": "train.",
+     "start": 72.01,
+     "end": 72.264
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et ta mamie à toi… il te reste combien de fois ?",
+   "start": 72.334,
+   "end": 74.415,
+   "words": [
+    {
+     "word": "Et",
+     "start": 72.334,
+     "end": 72.451
+    },
+    {
+     "word": "ta",
+     "start": 72.451,
+     "end": 72.568
+    },
+    {
+     "word": "mamie",
+     "start": 72.568,
+     "end": 72.86
+    },
+    {
+     "word": "à",
+     "start": 72.86,
+     "end": 72.993
+    },
+    {
+     "word": "toi…",
+     "start": 72.993,
+     "end": 73.435
+    },
+    {
+     "word": "il",
+     "start": 73.435,
+     "end": 73.536
+    },
+    {
+     "word": "te",
+     "start": 73.536,
+     "end": 73.638
+    },
+    {
+     "word": "reste",
+     "start": 73.638,
+     "end": 73.892
+    },
+    {
+     "word": "combien",
+     "start": 73.892,
+     "end": 74.173
+    },
+    {
+     "word": "de",
+     "start": 74.173,
+     "end": 74.254
+    },
+    {
+     "word": "fois ?",
+     "start": 74.254,
+     "end": 74.415
+    }
+   ]
+  }
+ ]
+}

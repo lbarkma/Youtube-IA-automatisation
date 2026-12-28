@@ -1,0 +1,32 @@
+name: Écouter les voix enregistrées
+
+# Contrôle des voix sans crédit : Whisper réécrit ce qu'il entend, réplique par réplique, et date chaque mot.
+# → release rendus-3d : NOM.ecoute.json [{i, who, texte, entendu, score, mots: [[mot, début, fin], …]}] (instants dans la bande NOM.voix.m4a)
+# Lancement : pousser .github/ecoute.json {"noms": ["dernier_humain_voix"]} (bandes faites par rendu-3d-parallele, audio_only).
+on:
+  push:
+    paths: [".github/ecoute.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  ecoute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for N in $(python3 -c "import json; print(*json.load(open('.github/ecoute.json'))['noms'])"); do
+            gh release download rendus-3d -p "$N.voix.m4a" -p "$N.minutage.json" --clobber
+            python scripts/ecouter_voix.py "$N.voix.m4a" "$N.minutage.json" "$N.ecoute.json" "data/longues/voix/$N.ecoute.json"   # écoute précédente gardée dans le dépôt : seules les répliques nouvelles sont réécoutées
+            gh release upload rendus-3d "$N.ecoute.json" --clobber
+          done

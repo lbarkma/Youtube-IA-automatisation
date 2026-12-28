@@ -9,7 +9,34 @@
 À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
 `data/veille-longues/concepts-AAAA-MM-JJ.md`.
 
-## 0. Âge des personnages et romance (règle de Bryan, 13/12)
+## 0. D'abord l'histoire (28/12, validé par Bryan). Cette partie passe avant toutes les autres
+
+Bryan : « Il va falloir vraiment retravailler tout ce qui est histoire, script, écriture, texte, dialogue. » Puis, sur l'ordre
+ci-dessous : « D'accord, on va faire comme ça. Désormais pour l'écriture de nos histoires. »
+
+**L'ordre de travail**
+1. Écrire plusieurs histoires très courtes (moins de dix phrases, avec la fin).
+2. Éliminer soi-même celles qui ne tiennent pas, avec les cinq questions ci-dessous, relues comme quelqu'un qui ne connaît que le titre.
+3. Montrer les meilleures à Bryan, chacune sous le titre YouTube exact qu'aura la vidéo, en « Et Si Tu… », avec une ou deux phrases d'histoire (Bryan, 28/12, 6 h 07).
+   Il juge d'abord le titre : on garde ceux sur lesquels on cliquerait sans rien lire d'autre.
+   Dans un résumé, chaque étape dit pourquoi elle arrive (« donc », « mais », « parce que »). « PEUR » v1 : « tu fais peur exprès pour le piéger » sans dire quel était
+   le piège, et Bryan n'a pas compris (28/12). Le plan du héros est dit clairement AVANT la scène où il l'applique.
+4. Écrire le script de celle qu'il choisit. Les voix et les images viennent après.
+
+**Les cinq questions**
+1. **Le titre est-il vrai au mot près, du début à la fin ?** « Déteste » v3 a été rejetée parce que le chiffre mesurait la peur de te perdre.
+2. **L'histoire tient-elle avec un héros intelligent ?** Si une phrase dite au bon moment la termine, il faut une autre histoire. Dans « déteste » v3,
+   le chien mangeait la notice et personne n'écoutait les messages.
+3. **Est-ce qu'une vraie personne dirait cette réplique ?** Les gens disent de petites choses pratiques, l'émotion est dessous. Pas de maxime
+   (« Moi, je n'attends plus personne »), pas de phrase fétiche. Chez TOI, la petite fille qui a peur demande si elle peut finir sa tartine.
+4. **L'émotion passe-t-elle par un objet ou un geste vu deux fois**, dont le sens a changé, plutôt que par une phrase qui l'explique ?
+5. **Creuse-t-on une seule idée** avec les mêmes quelques personnes, et quelque chose qui monte ou qui se rapproche à chaque scène ?
+
+Source : textes entiers de TOI « Et si ta MÈRE t'avait entraîné en secret pendant 20 ANS » (iXuoXLEKPcY, 11 M de vues, 21 min) et « Et Si Tu
+Changeais de Corps avec un Père Violent ? » (YsxaXNWyiwQ, 7,5 M, 17 min), comparés à « déteste » v3 et « Dernier humain » v2. On n'a lu que des succès :
+ce sont de fortes pistes, pas des preuves. Exemple d'histoires écrites puis triées : `data/longues/idees-2026-12-28.md`.
+
+## 0 bis. Âge des personnages et romance (règle de Bryan, 13/12)
 
 - Tous les personnages principaux ont **18 ans ou plus** : étudiants (fac, BTS, prépa), coloc, premier appart, premier job,
   permis, soirées étudiantes. Plus de collège ni de lycée. Les enfants n'existent que comme petits frères, petites sœurs
@@ -75,8 +102,8 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
   Gaspard veut faire le gâteau de maman). C'est le cœur de la vidéo.
 - Un rival ou un pote qui fait des blagues (Lucas « l'escargot », Nils, Tom). Il évolue : le rival devient un allié.
 - Une crush légère, en option (Léa, Maë), jamais le sujet principal chez TOI.
-- 2 ou 3 adultes à tic qui reviennent : le policier Gérard, Mme Dupont et son bol de café, mamie en tyrolienne.
-- Chaque perso a un prénom, une manie et une réplique qui revient.
+- Peu de personnages, et chacun veut quelque chose dans l'histoire. Un second rôle drôle peut revenir s'il change ce qui se passe.
+- Un prénom et une façon de réagir, pas une manie ni une réplique fétiche (corrigé le 28/12, voir §0).
 
 ## 4. Le moteur : un objectif avec une heure
 
@@ -107,14 +134,14 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
 2. Un proche en danger de mort (la petite sœur vers le lac, ton âme qui monte).
 3. Tu t'en sors avec TES moyens + une graine plantée avant.
 4. Résolution chaude (tu finis 5e à la force de tes jambes, le gâteau est servi).
-5. Dernière réplique-gag qui retourne tout : papi a la montre (« La boulangerie, elle est fermée »),
+5. Dernière réplique courte, dans le ton de l'histoire, drôle ou tendre (corrigé le 28/12 : le gag n'est plus obligatoire). Exemples drôles : papi a la montre (« La boulangerie, elle est fermée »),
    le géant « Un peu plus à gauche, s'il te plaît ».
    Variante MrCoolBoy : nouvelle règle + cliffhanger (« vos cœurs sont synchronisés, 23:59:59 ») → partie 2.
 
 ## 8. L'écriture phrase par phrase
 
-- 2e personne, présent, phrases de 5 à 12 mots. Environ 215 mots par minute, soit 3 200 à 3 400 mots pour 15 min.
-- Répliques très courtes : ~20 % du texte chez TOI, ~40 % chez MrCoolBoy (histoires de crush, ping-pong rapide).
+- 2e personne, présent, phrases reliées de 9 mots en moyenne (« alors », « parce que », « sauf que »), pas de style télégramme (§23). Environ 215 mots par minute, soit 3 200 à 3 400 mots pour 15 min.
+- Environ la moitié du texte en répliques courtes entre persos.
 - Le narrateur commente avec un petit sarcasme : « Il a une haleine incroyable. Il veut plus que tu le touches. »
 - Montrer, pas expliquer : chaque phrase doit pouvoir devenir un plan.
 
@@ -122,8 +149,8 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
 
 - « Et si tu + pouvoir/paradoxe ? » ou « Dans cette VILLE, + loi absurde... ». MAJUSCULES sur 1 à 3 mots-clés.
 - Mots qui surperforment : QI / infini, secrètement, famille. Pas de durée dans le titre.
-- Durée 15 à 20 minutes (règle de Bryan du 26/12/2026). Le concept doit fournir assez d'étapes pour tenir cette durée :
-  on ajoute des étapes, on ne rallonge pas les scènes.
+- Durée **15 à 20 minutes** pour toutes les longues après « Dernier humain » (Bryan, 26/12). Compter 3 200 à 3 700 mots :
+  à notre débit réel avec les silences (~180 mots/min), 3 200 mots donnent 16 à 18 min.
 
 ## 10. Notre écart (scripts forêt, ascenseur, Monstre)
 
@@ -134,7 +161,7 @@ Ce qui manque :
 1. Le concept. Les nôtres sont des situations (perdus en forêt, coincés dans l'ascenseur), pas des pouvoirs.
 2. La densité de gags. La forêt raconte et décrit ; TOI enchaîne des scènes-gags qui finissent sur une réplique.
 3. La famille. Aucune mission de petit frère ou de petite sœur, donc pas d'émotion au final.
-4. Les seconds rôles à tic qui reviennent.
+4. Les seconds rôles qui reviennent et comptent dans l'histoire.
 5. Les graines : une seule (la boussole) contre 4 à 6.
 6. On récite des faits (règle des 3, écorce de bouleau) : TOI n'en met jamais.
 7. Le Monstre en longue = des Shorts recollés, avec un cliffhanger par minute et pas un seul arc sur 15 min.
@@ -148,7 +175,7 @@ Ce qui manque :
 | 0:30-0:55 | « Revenons à ce matin » | L'objet arrive (offert par un proche), 1re graine plantée. |
 | 0:55-1:30 | La règle en action | Chiffre min/max, verrou, 1er gag domestique. |
 | 1:30-1:45 | Question au public | « Et toi, tu choisirais… ? Dis-le en commentaire. » |
-| 1:45-3:00 | 2 scènes-gags | Le pouvoir dans le quotidien. Un adulte à tic entre en scène. |
+| 1:45-3:00 | 2 scènes-gags | Le pouvoir dans le quotidien. Un second rôle utile à la suite entre en scène. |
 | 3:00-3:30 | Objectif daté | Mission du petit frère ou de la petite sœur, heure fixée. 2e graine. |
 | 3:30-6:00 | 4 scènes-gags | École, sport, cantine. Escalades par 3. Le rival se rapproche. |
 | 6:00-9:00 | Le pouvoir au maximum | Exploit énorme (traverser un pays, sauver un service). 3e et 4e graines. |
@@ -156,7 +183,7 @@ Ce qui manque :
 | 10:00-12:00 | Victoire et prix payé | Tu gagnes grâce au pouvoir, mais ça coûte. Moment tendre. |
 | 12:00-14:00 | Climax | Pouvoir bloqué + proche en danger, sauvetage avec une graine. |
 | 14:00-15:00 | Résolution | Tu réussis à la force de tes jambes. Toutes les graines récoltées. |
-| 15:00-15:30 | Chute | Dernière réplique-gag (ou cliffhanger + nouvelle règle pour une partie 2). |
+| 15:00-15:30 | Chute | Dernière réplique courte, drôle ou tendre (ou cliffhanger + nouvelle règle pour une partie 2). |
 
 Format pour le pipeline : chaque ligne devient une entrée `lines` de `etsi.anim3d.longue_auto`
 (`who` = narr ou le rôle, `badge` = le chiffre de la règle au-dessus de la tête, `show` = l'objet en gros plan).
@@ -170,8 +197,8 @@ Script : `data/longues/age/script_v2.md`, comparaison détaillée : `data/longue
 2. Le verrou de la règle tombe pendant le climax. Le héros l'a prévu (sa marge), puis la perd par 3 retards.
 3. La faiblesse du début sauve à la fin (le plus petit de la classe est le seul à passer la grille).
 4. Le rival a une scène humaine au milieu (il avoue pourquoi il est méchant), sinon son changement final ne tient pas.
-5. Compter les scènes : 20 à 25 pour 15 minutes, environ 3 000 à 3 400 mots (pour 20 minutes : 27 à 33 scènes, environ
-   4 000 à 4 400 mots).
+5. Compter les scènes : 20 à 25 pour 15 minutes, environ 3 000 à 3 400 mots (pour 20 minutes : 27 à 33 scènes,
+   nombre de mots au §9).
 6. Un proche qui cache un secret donne la chute finale : l'annoncer 3 fois l'air de rien.
 7. Façon MrCoolBoy : un perso qui fait des « tests » de la règle (test n°1, n°2…) l'explique vite et en riant.
 
@@ -225,7 +252,7 @@ Elle corrige trois points de cette méthode.
 1. **Ouvrir sur le moment le plus fort** (teaser du danger ou de l'effet le plus extrême du pouvoir), puis seulement le contexte. Aucune intro calme.
 2. **Promesse + enjeu dès la 1re phrase** : ce que le pouvoir donne ET ce que « tu » risques de perdre.
 3. **Relancer toutes les 30-45 s** : une nouvelle question, un danger ou un gag qui monte (les plans changent déjà toutes les ~2 s).
-4. **15 à 20 min** (règle de Bryan du 26/12/2026, comme TOI). Remplace l'ancienne consigne de 8-10 min.
+4. ~~8-10 min tant que la rétention reste sous 30 %~~ : remplacé le 26/12 par 15 à 20 min (§9).
 5. Concepts déjà prouvés en Short en priorité (« Et si tu entendais X penser » : PROF 31 k, CRUSH 24 k), en longue avec plusieurs personnages.
 
 ## 14. Leçons de la longue « talent » (stats du 17/12, 6 h après la sortie)
@@ -438,3 +465,172 @@ puis seulement faire une scène de ~15 s montée comme TOI. Outils (tous dans `s
 - **Temps de fabrication** : ≈ 9 s par image en local (4 cœurs) ; `blender-scene.yml` (pousser `.github/blender_scene.json`)
   rend en morceaux sur 20 machines puis monte et mixe → release `rendus-3d`. Essai : 4 s en 7 min tout compris. Ne rendre que
   les images que le montage utilise ; le fond d'un insert est flouté, il peut être rendu en petit.
+
+## 19. Persos dans la pièce, couleurs, objets mous (21/12, retours de Bryan sur la minute « gravité »)
+
+- **Une carte se voit toujours de face** (`cartes_toi.tourner`) : elle bascule vers la caméra en plongée et en
+  contre-plongée (55° max), autour des pieds quand ils sont dans le cadre, autour du point visé en gros plan (sinon
+  le visage recule et sort du net). Les cartes fixes (accrochées, allongées) sont ramenées à 25° max de la caméra
+  autour de leur `Cartes.pivot` (la main sur la poignée, le dos au plafond).
+- **Couleurs** : la finition du montage (`finition_toi.py`) peut éclaircir, mais ne baisse JAMAIS la saturation ni la
+  netteté. Bryan a rejeté une image « pâle et un peu floue » (−30 % de saturation, voile flou). TOI est à la fois
+  clair, saturé et net. Fond derrière un perso : f/2,8 max (`Plans.flou_toi`), pas plus flou.
+- **Objets mous** (`physique_toi.py`) : une glace, un gâteau, une boule de neige… qui tombe ou est lancée ne reste
+  jamais intacte. Elle s'écrase (`ecraser`), ce qui est posé dessus suit (`suivre`), des gouttes jaillissent et
+  coulent (`eclaboussures`). Un objet dur rebondit ou se casse. Jamais un arrêt net sans réaction.
+
+## 20. Décors, matières et lumière au niveau de TOI (21/12), pour les longues ET les Shorts
+
+Bryan (21/12) : « analyse-la image par image, et je veux atteindre le même niveau de qualité pour les Shorts et les longues »
+(TOI « grand-mère »). Relevé sur 1 197 images (une par seconde, 14:29-14:50 non captées) : nos persos étaient déjà proches.
+L'écart venait des **surfaces, des plantes et du soleil**. Outils dans `scripts/blender/`, exemple `exemples/jardin_une_nuit/`.
+
+- **Jamais un aplat.** `matieres_peintes.matiere('pierre' | 'moellons' | 'planches' | 'dalles' | 'damier' | 'gravier' | 'terre' |
+  'herbe' | 'crepi', teinte=…)` : chaque pierre a sa teinte, son arête claire en haut, son joint sombre ; chaque planche ses
+  veines et ses nœuds. `teinte` recolore (volets bleus, porte jaune) sans perdre les détails.
+- **De vraies feuilles.** `nature_toi` : `arbre`, `buisson`, `sapin`, `grimpant`, `gazon`, `fleurs`, `tournesol`, saisons
+  (`ete`, `printemps`, `automne`…). Jamais une boule verte lisse.
+- **Trois couches dans chaque extérieur** : devant (muret, herbe, fleurs), milieu (maison, potager), fond (sapins, collines,
+  `montagnes`, `ciel` peint). Net en plan large, flou seulement en gros plan et derrière les inserts.
+- **Soleil bas, chaud, ombres nettes** : `soleil(sc, azimut, hauteur)`. Fin de journée = hauteur 16°, ciel `soir`.
+- **Un accent de couleur répété** (volets, table, lanterne) et le héros devant un fond qui le détache : sweat vert → mur de
+  pierre ou bois, pas un buisson.
+- **Raconter le temps sans un mot** : même cadre fixe, la lumière et le décor changent (`ciel(cles=[(image, 'jour'), (image, 'nuit')…])`,
+  soleil animé). TOI le fait à 3:27 (les saisons passent, le héros porte de mieux en mieux). Le cadre revient à la fin avec la
+  nouvelle conséquence.
+- **Des corps souples, jamais des quilles** : `cartes_toi.js` plie les genoux, penche ou recule le buste, met le poids sur une jambe,
+  fait sauter de joie et marcher en levant le talon. La posture est déduite du geste et de l'expression (choc → recule, `tend` →
+  se penche, `victoire` → saute) ; `"jambes": [[t, "effort"]]` l'impose (`droit, hanche, choc, penche, fier, effort, fatigue,
+  accroupi, saute, danse`). Un perso qui tire, pousse ou porte lourd = `effort`. Pantalon en jean moyen (plis visibles), pas noir.
+  Un objet 3D calé sur la main (eau, fumée…) se recale après tout changement de posture.
+- **Autres sortes de plans relevées** : vue rayons X d'un objet, schéma en coupe sur une carte crème, carte vue du ciel avec le
+  trajet, flash-back sépia, foule serrée, caméra au ras du sol. En prendre 2 ou 3 par longue.
+- **Une scène, deux formats** : `3_scene.py A` (16:9) et `V` (9:16) partagent décor et jeu, avec des cadrages écrits pour chacun
+  (jamais un 16:9 recadré). `"montage_v"` dans `.github/blender_scene.json` sort aussi `NAME_v.mp4`.
+
+Pièges Cycles : deux faces confondues donnent des plaques noires (`boite` évite le cas) ; une feuille dont la face est à l'envers
+de sa normale devient presque noire (`maille` la retourne) ; `use_persistent_data = True` garde parfois l'ancien dessin d'une
+carte qui vient d'apparaître → le laisser à False avec les cartes.
+
+Passer un décor existant à ce niveau (21/12, rue et cuisine de la minute « gravité », `decor_rue_minuit.py`) :
+- chaque aplat devient une matière peinte (`MP.matiere`) : crépi teinté pour les façades, moellons pour les soubassements, pierre
+  à petite échelle pour les pavés, dalles chaudes pour les trottoirs, planches teintées pour portes, devantures et meubles,
+  damier pour un sol de cuisine ;
+- une fenêtre de façade de rue = `DMC.fenetre` construite face à -Y puis rattachée à un vide tourné de ±90° (`fenetre_rue`),
+  rez-de-chaussée compris : jamais un rectangle de couleur ; compter 1,9 m par fenêtre, volets ouverts compris ;
+- une vitre, vitrine ou fenêtre d'aube éclairée : émission ≤ 1 (2,5 = rectangle blanc brûlé) et quelque chose derrière la vitre
+  (étagères garnies, petits bois) ; laisser clair le haut d'une vitrine qui sert de fond à des têtes ;
+- un objet posé SUR un autre (porte sur soubassement, petit bois sur imposte) se décale d'au moins 2 cm : faces confondues = noir ;
+- un objet du récit garde sa vraie forme (un cornet est un cône, pas un cylindre : sinon on voit une boîte).
+- un objet que le récit montre en gros plan (cadran du décompte) est PEINT comme une illustration (chiffres, couronnes, motif lié
+  à l'histoire), jamais un disque uni : `_cadran_img` dans `decor_rue_minuit.py` ;
+- une rue de façades toutes en crépi paraît pauvre à côté de la maison du jardin : une maison sur trois en pierre de taille,
+  massifs fleuris au pied des murs (`NT.buisson`, jamais devant une porte ou une fenêtre basse), rosiers grimpants.
+- une pièce derrière une façade commence DERRIÈRE le mur : cloisons, sol ou marche au même niveau qu'une autre face = plaques et
+  bandes noires (vu sur la maison de Madame Garnier, la marche des portes, le plafond de la cuisine) ;
+- deux cartes de persos ne sont jamais dans le même plan : l'une devient transparente. Les séparer d'au moins 8 cm en profondeur,
+  et garder 60 cm entre une carte et une façade (elle bascule vers la caméra et traverse le mur) ;
+- vu d'en haut, un décor de rue montre ses toits (tuiles, cheminées), le corps des maisons et le terrain autour (herbe, arbres) ;
+- un intérieur n'a jamais de grand mur nu ni de rectangle blanc : lambris, cadres, fanions, ville peinte derrière la porte et la
+  fenêtre (`_tableau`), lampes faibles (la finition éclaircit encore) ;
+- mise en scène rapide : décor fixe dans une collection exclue pendant `orienter`/`atteindre` (`decor_fixe` dans `3_scene.py`),
+  20 min → 4 min de préparation, sur chaque machine ;
+- on relit un rendu sur des images d'au moins 480 px de large, et chaque plan au moins une fois en pleine taille : sur des vignettes
+  de 320 px, des bandes noires et un corps transparent sont passés inaperçus.
+- un objet que l'histoire nomme (« la poignée 47 ») se voit et se lit dans CHAQUE plan où un perso le tient, main dessus : le décor
+  (fenêtre, volet, porte) se décale autour de lui (`TENUES` dans `decor_rue_minuit.py`), jamais l'inverse ;
+- pas de poignée ni de plaque devant une vitre ou en travers d'une porte ;
+- celui qui parle est dans l'image, même quand la phrase parle d'un objet (« Mon ballon ! » : Lila ET le ballon).
+
+## 21. Comparer à TOI AVANT d'envoyer (24/12, 1re minute « dernier humain »)
+
+Bryan : « Tu la vérifier et comparer au vidéo longue de TOI qui marche ? » La v1 était partie sans cette comparaison. Mesures sur les 60 premières secondes :
+
+| | v1 | TOI (deux longues) |
+|---|---|---|
+| coupes par minute | 53 | 35 |
+| image immobile | 0 % | 22 % |
+| silences | 0 | 6 à 14 (2 à 5 s en tout) |
+| mots | 214 | 218 |
+| saturation | 92 | 95 à 144 |
+
+- 35 à 40 plans par minute, dont un sur cinq à un sur trois avec la caméra POSÉE : quand tout bouge, rien ne se remarque ;
+- pas de bloc d'explication dans la première minute : une règle se montre dans une scène ou se dit en une phrase ;
+- après une chute, la musique s'arrête et on laisse un petit silence avec la tête du personnage ;
+- varier les angles : par-dessus l'épaule, de dos, plongée, contre-plongée ; le décor doit donc exister des deux côtés ;
+- avant chaque envoi : mêmes mesures sur notre vidéo et sur TOI, planche côte à côte, et verdict honnête. S'il reste un écart qu'on sait corriger, on le corrige d'abord.
+
+## Piste audio espagnole (test, à partir du 26/12)
+
+YouTube ne double automatiquement une vidéo française qu'en anglais. Pour une autre langue, on importe notre piste (`etsi/doublage.py`).
+Au montage de la longue, garder deux fichiers dans la release `rendus-3d` : le minutage des répliques (JSON) et le **fond**
+(musique + bruitages SANS la voix, à la durée exacte de la vidéo publiée). Puis pousser `.github/doublage.json`
+`{"nom", "lang": "es", "minutage_asset", "fond_asset", "voix", "personnages"}` : traduction + devis, sans crédit ElevenLabs.
+Relire la traduction, puis `"voix_go": true` : les voix ne partent que si les crédits couvrent aussi les Shorts d'Ifstorm et d'Absurville
+jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues > Espagnol > Audio.
+Longue en chapitres (« Dernier humain ») : `6_longue.py` sort `repliques.json` et `fond.m4a` ; ajouter `"fond_pret": true` (le fond est déjà mixé).
+Ordre qui marche : 1) texte écrit au débit réel (13 à 16 caractères par seconde selon la voix, pas 17) ; 2) `"essai": [une réplique par personnage]`
++ `"ecoute": true` ; 3) toutes les voix ; 4) reprendre seulement les répliques signalées (> ×1,25 ou mal comprises), les autres ne sont jamais repayées.
+Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), la moitié du devis.
+
+## 22. Passer un script de 10 à 16 minutes sans le délayer (26/12, « déteste » v1 → v2)
+
+Corrigé le 28/12 : ajouter des personnages et des lieux n'a pas sauvé « déteste », l'histoire de départ ne tenait pas. Une histoire de 15 à 20 minutes
+se choisit assez riche dès le résumé (§0) : on l'allonge en creusant la même idée avec les mêmes personnes. Ce qui suit reste utile pour les détails,
+pas comme recette pour gagner des minutes. Exemples tirés de `data/longues/deteste_v2.json` (rejetée) :
+- un nouveau personnage avec sa propre petite histoire (Monsieur Gaston : baguettes, sifflet, tartine) qui sauve le final ;
+- une capacité cachée de l'objet, montrée dans une scène légère (les chiffres traversent les murs : cache-cache), indispensable au climax ;
+- des indices que n'importe qui interpréterait mal à la place du héros (sinon il a l'air bête) ;
+- une scène calme juste avant la révélation (la cuisine dans le noir) et une après le climax (Papi et les lunettes) ;
+- tout ce qui est ajouté revient dans le montage souvenir, le climax ou l'épilogue. Une scène qu'on peut retirer sans rien casser est à retirer.
+
+## 23. Une histoire qu'on suit, pas des sketchs collés (27/12, retours de Bryan sur « Dernier humain »)
+
+Bryan : « on ne comprend pas tout », « le texte des personnages est bizarre », « on a l'impression que c'est plusieurs vidéos
+différentes assemblées en une seule ». Comparaison avec TOI « grand-mère » (Pzto4sN0fkM, texte entier et images) :
+
+| | TOI « grand-mère » | « Dernier humain » |
+|---|---|---|
+| mots par phrase | 9,2 | 4,2 |
+| phrases de 3 mots ou moins | 10 % | 46 % |
+| mots de liaison pour 1 000 mots | 20 | 14 |
+| lieux | autour de la même maison de 2:56 à 5:30 | 19 changements en 9 min 31, 12 lieux |
+| passage d'une scène à l'autre | la scène d'avant provoque la suivante | un nom de jour (« Lundi », « Mardi ») |
+
+Règles :
+1. **Le spectateur comprend toujours la situation**, dès la 1re minute. Corrigé le 28/12 : il n'a pas besoin de connaître le secret avant le héros. Dans
+   « déteste » v3, ça donnait un héros qui ne comprend rien pendant 15 minutes. S'il y a un secret, le héros a une bonne raison de l'ignorer, et il finit par le trouver lui-même.
+2. **Chaque réplique se comprend sur le moment**, sans connaître la fin. Une phrase codée est à réécrire.
+3. **Une image écrite par réplique** (champ `voir`). Si on ne sait pas quoi montrer, on coupe la réplique.
+4. **Chaque scène est provoquée par une scène d'avant** (champ `lien`). Test : si on peut échanger deux scènes, le lien manque.
+   La 1re phrase dit la cause (« Comme tu n'as pas répondu, Mamie a appelé ta mère »), jamais un simple nom de jour.
+5. **Peu de lieux, et on y revient** : au moins la moitié des scènes dans un lieu déjà vu. Un lieu neuf doit servir plus tard.
+6. **Un objet ou une action passe la coupe** : le casque, le sachet de croissants, le sifflet dans la poche.
+7. **La logique du monde est dite** : qui, pourquoi, depuis quand. Une même scène montrée deux fois est identique.
+8. **Le héros agit** et gagne avec ce qu'il a appris dans des scènes légères.
+9. **Une seule bande musicale** pour toute la vidéo : elle change d'humeur, mais ne repart pas de zéro à chaque scène et ne
+   laisse pas de trou entre deux scènes. Même lumière et mêmes couleurs dans un lieu où l'on revient, même si on calcule par morceaux.
+
+Contrôle : `python -m etsi.anim3d.coherence <script.json> --local` (`controle_ecriture`) refuse les points 3, 4 et 5 et le texte haché.
+Les autres points se relisent à la main. Ce contrôle ne juge pas l'histoire : `data/longues/deteste_v3.json` le passait et a été rejetée. L'histoire se juge avec §0.
+
+## 24. Description et tags d'une longue (28/12, relevé des 38 vidéos de TOI)
+
+Demande de Bryan : faire comme TOI. Ce qu'il fait : aucune vidéo sans description, environ 400 caractères, aucun hashtag, aucun lien,
+catégorie Divertissement, et presque toujours les 11 mêmes tags (les mêmes pour une vidéo à 188 000 vues et une à 41 millions).
+
+Description, dans cet ordre, avec nos mots :
+1. le titre exact de la vidéo, seul sur la 1re ligne ;
+2. un petit mot au public (« J'espère que vous allez adorer… »), qui rappelle une vidéo qui a marché, puis « imagine que… » ;
+3. « Voici mes autres vidéos : » et 3 titres. On ajoute les liens (TOI ne met que les titres) ;
+4. une question, à laquelle on répond en commentaire ;
+5. « Si vous avez aimé cette vidéo, n'hésitez pas à me le dire… Merci à vous ! »
+
+Pas de hashtags. Ne citer que des chiffres vrais et des vidéos publiques.
+
+Tags : 3 à 5 tags du sujet, puis les tags fixes (`publish.tags_longues`, ajoutés tout seuls par `scripts/publier_longue.py`).
+Jamais le nom d'une autre chaîne (MrCoolBoy, TOI) : ça ne décrit pas notre vidéo. D'après l'aide YouTube, les tags jouent un rôle minime,
+derrière le titre, la miniature et la description. Notre longue « ÂGE » avait exactement les 11 tags de TOI : 464 vues en 15 jours.
+
+Corriger une vidéo déjà envoyée : `.github/metadonnees.json` avec `maj` (`scripts/metadonnees.py`), sans toucher à l'heure de sortie.
+Shorts : on garde le titre en 1re ligne et la question A ou B ; TOI n'a pas de Shorts à copier. Seule la catégorie passe à Divertissement.

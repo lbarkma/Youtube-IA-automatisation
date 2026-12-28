@@ -1,17 +1,8 @@
 name: Vidéo quotidienne
 
 on:
-  schedule:
-    # Short automatique de midi (Paris) ; le Short auto de 18h est lancé par ifstorm-relais.yml (14/12). GitHub saute
-    # parfois ses tâches programmées : 3 créneaux de secours par Short (11h13/11h43/12h13 puis 17h13/17h43/18h13
-    # à Paris en hiver) ; le job « verifier » empêche de faire 2 Shorts dans le même créneau.
-    # La vidéo longue hebdomadaire passe par video-longue-test.yml (rendu réparti, samedi).
-    # Budget ElevenLabs Creator (100 000 crédits/mois) : ~30 Shorts de 90 s (~50 000) + ~4 longues de 7 min (~40 000).
-    - cron: "13 10 * * *"
-    - cron: "43 10 * * *"
-    - cron: "13 11 * * *"
-    # Les crons GitHub de ce dépôt ne partent plus de façon fiable : ifstorm-relais.yml lance ce workflow chaque jour
-    # à 10h13 UTC (Short auto de midi) et à 16h40 UTC (Short auto de 18h, depuis le 14/12).
+  # 22/12 Bryan : tous les Shorts Ifstorm sont faits à la main dans Blender (docs/regles-shorts-ifstorm.md, « Shorts faits à
+  # la main au niveau du jardin »). Plus aucun lancement programmé du Short automatique en 2D : seulement à la main, en secours.
   workflow_dispatch:
     inputs:
       question:

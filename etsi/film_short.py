@@ -109,9 +109,11 @@ RÈGLES DES 20 000 VUES (Bryan, obligatoires) :
    au fil des répliques (label_text mis à jour sur le même perso) : il se lit sans le son, sur tout le monde.
    Pour un chiffre, label_text = la VALEUR SEULE (« 2/10 », « 75 % », « 3 ») : le moteur l'affiche en grand panneau
    coloré au-dessus de la tête, fait défiler le chiffre quand il change (10/10 → 0/10) et note aussi toute la foule.
-2. 1re réplique (17/12, stats Studio) = la QUESTION du concept dite par le narrateur (who = narr, on = hero) :
-   « Et si tu … ? » en 12 mots max, mot clé en MAJUSCULES, et l'étiquette (label_role + label_text) du pouvoir sur un
-   AUTRE perso visible dès cette 1re image. Nos 5 Shorts à 10-32 k vues ouvraient tous ainsi (75-78 % « ont continué ») ;
+2. 1re réplique (17/12, stats Studio) = la QUESTION du concept dite par le narrateur (who = narr) :
+   « Et si tu … ? » en 12 mots max, mot clé en MAJUSCULES. on = la PERSONNE VISÉE (ta crush, pas hero) et son
+   étiquette (label_role = cette personne, label_text = son chiffre) : la 1re image est SON visage avec le chiffre
+   au-dessus (21/12 : « la NOTE » ouvre sur le visage de Léa avec « 2/10 » dès l'image 1 → 75,7 % ont continué ;
+   « combien de FOIS » ouvrait sur le héros seul, sans chiffre pendant 2,5 s → 56 %). Nos 5 Shorts à 10-32 k vues ouvraient tous ainsi (75-78 % « ont continué ») ;
    ceux qui ouvraient au milieu d'un dialogue (« Madame, j'ai volé… ») plafonnent à 1-2 k (62-69 % « ont continué »).
 3. 2e réplique (avant 4 s) : le pouvoir EN ACTION sur cette autre personne (sa pensée, son secret, sa réaction), choc ou
    gêne immédiat. Jamais de réveil, de plan vide ou d'heure seule.
@@ -154,7 +156,7 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
     sets = "\n".join(f"- {k} : {v}" for k, v in SETS_HELP.items())
     prompt = (f"Concept (déjà un succès en vidéo longue chez TOI / MrCoolBoy) : {question}\n\n"
               f"Écris le Short. Décors disponibles et leurs places :\n{sets}\n\n"
-              "Vérifie avant de répondre : 1re réplique = narr « Et si tu … ? » avec l'étiquette du pouvoir sur une autre personne ; "
+              "Vérifie avant de répondre : 1re réplique = narr « Et si tu … ? » filmée sur la personne visée (on = elle) avec son chiffre (label) ; "
               "2e réplique = le pouvoir en action ; retournement où quelqu'un que tu aimes paie le prix ; "
               "fin = dilemme A/B entre deux PERSONNES (jamais garder ou non le pouvoir) ; "
               "chaque perso a une raison crédible d'agir ; 30-40 s.")
@@ -170,7 +172,26 @@ def write_film_short(cfg: Config, question: str) -> FilmShort:
                             "dit la voix (règle 10) ou que la fin n'est pas un dilemme entre deux personnes (règle 7). Problèmes : " + " | ".join(bad), FilmShort)
     fs.question = question
     _force_question_hook(fs)
+    _hook_on_target(fs)
     return fs
+
+
+def _hook_on_target(fs: FilmShort) -> None:
+    """21/12 (Short « combien de FOIS » : 56 % ont continué contre 75,7 % pour « la NOTE ») : la 1re image doit montrer
+    le pouvoir. La 1re réplique filme donc la personne visée avec son étiquette (chiffre) dès l'image 1, jamais le héros
+    seul. On prend la 1re étiquette d'un perso de la 1re scène."""
+    if not fs.scenes or not fs.scenes[0].lines:
+        return
+    first = fs.scenes[0].lines[0]
+    cast0 = {c.partition("=")[0].strip() for c in fs.scenes[0].cast}
+    lab = next((ln for ln in fs.scenes[0].lines if ln.label_text.strip() and ln.label_role and ln.label_role != "hero"
+                and ln.label_role in cast0), None)
+    if lab is None:
+        return
+    if first.on in ("", "hero") or not first.label_text.strip():
+        fs.scenes[0].lines[0] = first.model_copy(update={"on": (first.label_role if first.label_role in cast0 and first.label_role != "hero" else lab.label_role) if first.on in ("", "hero") else first.on,
+                                                          "label_role": first.label_role or lab.label_role,
+                                                          "label_text": first.label_text or lab.label_text})
 
 
 def _force_question_hook(fs: FilmShort) -> None:

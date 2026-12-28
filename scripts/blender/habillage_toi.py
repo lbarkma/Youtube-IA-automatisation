@@ -181,8 +181,29 @@ def pensee(im, t, c):
     return im
 
 
-ORDRE = {"filme": 0, "lecture": 1, "pensee": 2, "cartouche": 3, "abonnement": 4}   # le téléphone remplace l'image : d'abord
-FX = {"cartouche": cartouche, "lecture": lecture, "filme": filme, "abonnement": abonnement, "pensee": pensee}
+ORDRE = {"filme": 0, "lecture": 1, "pensee": 2, "cartouche": 3, "abonnement": 4, "sous_titre": 5}   # le téléphone remplace l'image : d'abord
+def sous_titre(im, t, c):
+    """Sous-titre provisoire (épreuve SANS voix, 21/12) : le texte de la réplique en bas, blanc cerné, pour suivre
+    l'histoire avant l'enregistrement des voix. Jamais dans une vidéo publiée (la voix le remplace)."""
+    W, H = im.size; u = H / 1080; f = _font(int(46 * u)); txt = c["texte"]
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    mots, lignes, cur = txt.split(), [], ""
+    for m in mots:   # coupe en lignes de 70 % de la largeur
+        e = (cur + " " + m).strip()
+        if d.textlength(e, font=f) > W * 0.7 and cur:
+            lignes.append(cur); cur = m
+        else:
+            cur = e
+    lignes.append(cur)
+    y = H - int(60 * u) - len(lignes) * int(58 * u)
+    for l in lignes:
+        w = d.textlength(l, font=f); d.text(((W - w) / 2, y), l, font=f, fill=WHITE if c.get("qui", "narr") == "narr" else YELLOW,
+                                            stroke_width=int(6 * u), stroke_fill=INK); y += int(58 * u)
+    im.alpha_composite(ov)
+    return im
+
+
+FX = {"sous_titre": sous_titre, "cartouche": cartouche, "lecture": lecture, "filme": filme, "abonnement": abonnement, "pensee": pensee}
 
 
 def habiller(im, t, plan):

@@ -3,6 +3,9 @@
 Règle de Bryan du 11/12/2026 : on ne fait que des Shorts qui ont tout ce qu'il faut pour dépasser 20 000 vues.
 Ces règles viennent de la comparaison des 27 premiers Shorts de la chaîne (5 au-dessus de 20 000 vues, 12 sous 5 000).
 
+**Avant ces règles (28/12)** : on choisit d'abord l'histoire, avec Bryan, et on la trie avec les cinq questions du §0 de
+`docs/methode-longues-ifstorm.md`. Les règles ci-dessous servent ensuite à la mettre en forme.
+
 ## Les 7 règles
 
 1. **Une idée en une phrase, sur « toi ».**
@@ -88,3 +91,104 @@ Chiffres Studio au 13/12 14h30 (vues, « ont continué de regarder », part moye
 - Jamais deux fois le même pouvoir.
 - Humour et gêne d'abord. Le danger seulement s'il est lié au pouvoir dès la 1re seconde (comme le QI infini).
 - 35-45 s, pas de partie 2 tant qu'une partie 1 n'a pas dépassé 20 k.
+
+## Shorts faits à la main au niveau du jardin (22/12)
+
+Bryan (22/12) : « à partir de maintenant tous les Shorts seront faits comme Jardin, avec Blender, de nouveaux décors, des persos
+plus souples », puis « tu fais tout à la main comme tu as fait pour Jardin pour tous les prochains Shorts ».
+
+- **Tous les Shorts Ifstorm** sont mis en scène à la main dans Blender, plan par plan. Le Short automatique en 2D n'est plus
+  programmé (`video-quotidienne.yml` et `ifstorm-relais.yml` ne partent plus tout seuls). Absurville n'est pas concernée.
+- **La référence** : `scripts/blender/exemples/jardin_une_nuit/` (image, angles, montage, animation) et
+  `scripts/blender/exemples/fois_1/` (le même niveau sur une histoire complète avec voix, chiffres et choix A/B).
+- **Persos** : cartes souples (`cartes_toi.js` / `cartes_toi.py`), qui regardent ce dont ils parlent, tiennent et se passent les
+  objets. Pas les persos 3D de `toi_lib.py`, pas l'ancien moteur 2D.
+- **Décors** : matières peintes, vraies plantes, soleil (section suivante). Un nouveau lieu ou un lieu rhabillé à chaque Short :
+  le même décor nu ne revient pas deux Shorts de suite.
+- **Fabrication** : script relu → voix → `1_serrer.py` → persos → scène → une image fixe par plan, corrigée jusqu'à ce qu'elle
+  soit bonne → `verifier_plans.py` → rendu GitHub (`blender-scene.yml`) → revue de toute la vidéo avec le son → programmation.
+- **Aucun Short ne sort pour remplir un créneau** : s'il n'est pas au niveau, on décale.
+
+## Pourquoi MAMIE a marché (24/12), et comment refaire ces chiffres
+
+Bryan (24/12) : « Pourquoi le short mamie a bien marché ? Analyse-le, il faut qu'on fasse beaucoup plus souvent ce genre de stats. »
+
+Relevé Studio du 24/12 vers 14h20 :
+
+| Short | Vues | Ont continué | Durée vue | J'aime | Abonnés | Fabrication |
+|---|---|---|---|---|---|---|
+| MAMIE (1:15, sorti le 23/12) | 108 200 en 26 h | 77,8 % | 1:01 (81 %) | 1 900 | +199 | Blender |
+| NOTE (0:43, 19/12) | 59 500 | 75,6 % | 0:39 (89 %) | 1 400 | +179 | Blender |
+| CHANCES (0:55, 22/12) | 21 800 | 73,9 % | 0:48 (85 %) | 685 | +60 | Blender |
+| Pensées des PARENTS (0:39, 14/12) | 25 500 | 78,0 % | 0:37 (93 %) | 1 000 | | 2D |
+| 1 an avant la mort de ta MÈRE (0:51, 6/12) | 13 000 | 75,1 % | 0:36 (70 %) | 268 | | 2D |
+| FOIS on pense à toi (0:31, 21/12) | 4 300 | 73,6 % | 0:38 | 85 | | 2D |
+| POURCENTAGE (0:33, 22/12) | 2 700 | 65,8 % | 0:28 (85 %) | 84 | | 2D |
+| MENSONGES (0:51, 24/12, seulement 2 h 30) | 1 600 | 63,4 % | 0:43 (84 %) | 65 | +8 | Blender |
+
+**Ce qui est mesuré**
+- MAMIE est le Short qu'on regarde le plus longtemps : 1:01 en moyenne. Il est long ET il tient, ce que nos Shorts longs d'avant ne faisaient pas (bus, 74 s : 40 %).
+- 343 commentaires lus : environ 220 choisissent Mamie, 65 choisissent Léa, 15 veulent les deux. Une vingtaine répondent avec LEUR mamie (« 0, elle est morte », « elle a toujours été là quand j'étais triste »).
+- Les gens défendent leur vote avec une phrase que tout le monde connaît : « une crush, ça se remplace, pas une mamie » (une vingtaine), « les potes avant les meufs » (16 sous NOTE, 7 sous CHANCES).
+- Le public n'est pas surtout ado : sous NOTE, 48 % des vues viennent des 35-54 ans et 22 % des 13-17 ans. La télé est le 1er appareil (47 % du temps de visionnage pour NOTE, 48 % pour MAMIE). Ça ressemble à des familles qui regardent ensemble.
+- Ailleurs, en français, le même thème marche aussi (vidIQ, 24/12) : « Il ne te reste que 30 dimanches avec ta grand-mère » 771 000 vues, « Il ne frappera pas toujours à ta porte » (papa) 1,2 million, tous les deux environ 1 min.
+
+**Ce qui est supposé** (un seul gros succès ne prouve rien ; Noël et le hasard ont pu aider)
+- MAMIE, NOTE et CHANCES sont construits pareil. TRAHISON, ÂGE MENTAL, ÉCRAN et COMPTE EN BANQUE sont plutôt des galeries : 5 ou 6 personnes, une blague chacune, et un choix qui arrive dans les dernières secondes. MENSONGES est entre les deux (galerie au début, histoire de la bague ensuite).
+
+**Relevé du 25/12 à 12h10 (48 h après la sortie de MAMIE)**
+- MAMIE : 122 700 vues, 76,8 % ont continué, 1:01 regardée sur 1:15 (81 %), +236 abonnés. Public : 45 % de 35-54 ans, 23 % de 13-17 ans, 99,7 % du temps vu par des non-abonnés, télé 46 % du temps.
+- MENSONGES à 24 h : 17 200 vues, 72,6 % ont continué, 0:45 sur 0:50 (90 %), +47 abonnés. À 2 h 30 il en était à 1 600 vues et 63,4 % : **ne jamais juger un Short avant 24 h**.
+- Courbe de MAMIE (un chiffre au-dessus de 100 % = des gens la revoient) : 128 % au départ, 101 % à 10 s, 91 % à 20 s, 87 % à 30 s, 83 % à 40 s, 80 % à 50 s, 76 % à 60 s, 72 % à 68 s. Aucune réplique ne fait partir les gens : seulement 15 points perdus entre 30 et 68 s.
+- **La chute arrive au vote** : 72 % quand « A : Mamie… » commence (68 s), 42 % à 72 s, 35 % à la fin. La dernière question (« Et ta mamie à toi… ») n'est donc entendue que par 4 personnes sur 10.
+- CHANCES : la même marche, plus petite (73 % à 49 s, 55 % à la fin) ; TikTok FOIS : 29 % puis 11 % pendant un vote de 6 s.
+
+**La question « Et si… » s'entend dès 0 s** (25/12 au soir)
+- SECRET ouvre sur une réplique (« Au-dessus de ton prof… ») et la question n'arrive qu'à 2,5 s : 60 % ont continué, 1 200 vues à 7 h 30. MENSONGES en avait 10 500 et MAMIE 25 100 au même âge, avec la question dès 0 s. Noël a pu jouer aussi.
+- La 1re image montre une seule personne en grand avec son chiffre, la 1re coupe tombe vers 0,5 s, et aucun plan large fixe avant 3 s.
+- Un Short déjà monté se corrige sans rendu ni voix : `scripts/blender/debut_rapide.py` échange la 1re réplique et la question. Fait pour les 26, 27 et 28/12.
+- MENSONGES : sur 26 commentaires lus, 21 choisissent A et 1 choisit B. Un vote trop facile fait moins parler que MAMIE : les deux choix doivent pouvoir se défendre.
+
+**À appliquer au vote** (déduit de 3 courbes, à confirmer avec les Shorts du 29 au 31/12)
+- Pas de « Alors, tu choisis qui ? » qui annonce la fin : enchaîner directement sur « A : … B : … ».
+- A et B en 3 à 4 s au total, sans expliquer ce que chaque choix change.
+- La question au spectateur se pose AVANT le vote, quand 7 personnes sur 10 sont encore là. Le vote est la dernière chose qu'on entend, puis coupe nette.
+- Essai : TRAHISON (29/12) finit sur le vote ; ÂGE MENTAL (30/12) et APPEL (31/12) gardent la question à la fin. Comparer les dernières secondes des trois courbes.
+
+**La structure à reprendre**
+1. **Quelqu'un que tout le monde a** (mamie, papa, petite sœur, chien, meilleur ami), seul dans la 1re image, avec un petit chiffre rouge qui fait mal.
+2. **Trois personnes, pas plus** : une qui rassure ou fait rire, la crush, et celle qu'on néglige.
+3. **Le chiffre bouge à cause de TOI.** Tu agis, il monte ; tu négliges quelqu'un, il tombe. Un chiffre qui ne fait que s'afficher est une blague, pas une histoire.
+4. **Une petite faute ordinaire au début** (« Dimanche prochain ! »), qui revient plus loin.
+5. **Un retournement vers la moitié** : le chiffre ne voulait pas dire ce qu'on croyait, et c'est ta faute (« Ce n'est pas le temps qu'il lui reste. C'est le nombre de fois où TOI, tu viendras. »).
+6. **Un choix entre deux personnes**, avec une heure limite. Le bon test : le spectateur peut défendre son vote avec une phrase que sa famille dit déjà.
+7. **Une phrase demande sa réponse à lui** (« Et ta mamie à toi… il te reste combien de fois ? »), juste avant le vote plutôt qu'après (voir la courbe ci-dessus).
+8. **60 à 75 s si l'histoire le mérite.** On ne coupe plus une bonne histoire à 35 s, et on n'allonge jamais une galerie.
+
+**Rythme** : viser un Short sur deux de ce type. Changer à chaque fois la personne, l'unité du chiffre et la faute, parce qu'une copie fait moins que l'original (NOTE 59 500, puis CHANCES 21 800).
+
+**Contrôle avant de payer les voix** : barrer le chiffre du script. S'il reste une suite de blagues, c'est une galerie, on réécrit. S'il reste quelqu'un qu'on a blessé et qu'on peut encore rattraper, on garde.
+
+Scripts prêts dans ce format : `data/shorts-blender/appel_1.json` (Papa attend ton appel, soir du 31/12) et `data/shorts-blender/chien_1.json` (combien de promenades avec ton chien).
+
+## Décors des Shorts Blender (21/12)
+
+Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §20).
+Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet choc entre en entier dans l'image.
+
+Décors, gestes, objets et étapes déjà prêts : `docs/bibliotheque-blender.md`. À compléter à chaque Short.
+
+## TikTok : une histoire avant une idée (27/12/2026)
+
+Demande de Bryan : jouer sur les émotions, avec une bonne histoire. Textes de 24 TikTok français lus en entier (22 au-dessus d'un million de vues).
+Limite : on n'a étudié que des succès, c'est donc une piste sérieuse, pas une preuve.
+
+1. La règle du monde en 3 secondes, puis trois exemples rapides et drôles.
+2. La famille, avec un détail concret : un objet, un rituel du dimanche.
+3. Le héros se trompe sur quelqu'un qui l'aime. Les indices sont déjà à l'image.
+4. La phrase cruelle, entre la moitié et les trois quarts.
+5. Un objet révèle l'amour caché et change le sens de tous les indices.
+6. Le héros rend le geste. Dernière phrase courte, ou une question au spectateur.
+
+Aucun des 24 ne finit sur un vote A ou B. Sur TikTok, on essaie donc sans vote (premier essai : Papi, 82 s). La règle du choix A ou B reste valable pour les Shorts YouTube.
+La durée reste au-dessus de 60 s, et la légende invite à envoyer la vidéo à la personne dont on parle.

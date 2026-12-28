@@ -719,6 +719,405 @@
     "cat",
     "cupcake"
    ]
+  },
+  {
+   "ep": 47,
+   "date": "2026-12-21",
+   "slot": 11,
+   "seed": 47007,
+   "video_id": "s0wXIW5bEuM",
+   "title": "Beat Level 5 If You Can! Find The Odd One Out #47",
+   "theme": "",
+   "objects": [
+    "umbrella",
+    "fish",
+    "apple",
+    "star",
+    "rocket"
+   ]
+  },
+  {
+   "ep": 48,
+   "date": "2026-12-21",
+   "slot": 20,
+   "seed": 48007,
+   "video_id": "pC0PyCsfMXs",
+   "title": "Spot The Odd One Out! Level 5 Will Break You #48",
+   "theme": "",
+   "objects": [
+    "horse_face",
+    "hamster",
+    "fire",
+    "fireworks",
+    "bell"
+   ],
+   "look": {
+    "plan": 0,
+    "head": 0,
+    "sub": 1,
+    "tile": 0,
+    "timer": 0,
+    "band": 0,
+    "end": 0,
+    "style": 2,
+    "prog": 0,
+    "tempo": 0,
+    "base": 0,
+    "patt": 0,
+    "hue": 0
+   },
+   "desc_id": 3,
+   "sig": "tYXynHvIln64oIHKl3nDmH3AnH/FmX3BooHNmoC9mHnAq4Lgr3vwpX3Yln2rknWYkXWZjXWKj3WWj3mOkHKZl32upH7Urnrvr3zvsXv1m3bObXGCeXKWh3OmcnKMeXCUbXOEmXbNtH72r3zvs4LwxZ/1y67zxqzvvZ/ry7bwx6zwv5/uybPtyKb1r3vvs4PwrXjw4tLsmYJ5xrzH7eLxl354yL/K7OHuln53yL7Lt4f0q3bus4Py3cXjhWVshXaM5tLlgWFpiXmQ6NPmgGJpiXiSuIf2soDwr3zv28T73tDr2cXw38r73dDr2cXxy7PmxbTS1sDvsX7wsH7vrnrx383pkXVwvbO+6dztjnJuxbzHl4meb05T3cXWtofzrHjutYXy3sbli212iHeQ59Lnh2lzjHuV2s/jo46N4tTps4HxtIPwrHfu3Mb739Pr3Mj04c783tHr3Mj149D96d735NL8sX/vrXnusX/y3szmiWxmtau26NrqhmhkuK6659jnhGZhtqu6t4f1r3zvs4Py3sboknWBi3qV59LqjnF+j36Z59Lpi297kH2bt4b1s4Hwq3Xu3Mf739Pp4M334tD83tHp4c7349H83dHo4c/4soHwrHfutYXz3szkg2NeraOt59jngGBbsKay5tbkf19ar6Ozt4b1s4HwsH3w4cftm3yNlH6f7NPwmHeLmIGj7NPvlHWImIKkt4f1r3zvrnjwpqTYnLvGmbHGnLbImrfEmbLGnLbImrjFo6nSsX7wrnrutIPxpoTloorep5DfoIbdd4uioY7ZoYfeppDfpoXjrnvvtITwrXjusn/wsn7xrnfwtYDyq3nqsHrwtYDyrnfwsn7wsoDvrXjusX/vr33vsH3vsX/vr3zvsX7wsH7vr3zvsX/vsH3vr33vsX/vsoDvr3zvsHzvsoDvrnvvsH/vsH/vrnvvsoDvsHzvr3zvsoDvrHfusoDvsYDvrHjutIPwr3vvr3vvtIPwrHjusYDvsoDvrHfu"
+  },
+  {
+   "ep": 49,
+   "date": "2026-12-22",
+   "slot": 11,
+   "seed": 49007,
+   "video_id": "OKMPFWlO874",
+   "title": "Spot The Odd One Out! Most People Quit At Level 4 #49",
+   "theme": "",
+   "objects": [
+    "bento_box",
+    "deciduous_tree",
+    "shaved_ice",
+    "snowboarder",
+    "books"
+   ],
+   "look": {
+    "plan": 1,
+    "head": 1,
+    "sub": 3,
+    "tile": 3,
+    "timer": 2,
+    "band": 2,
+    "end": 1,
+    "style": 4,
+    "prog": 1,
+    "tempo": 2,
+    "base": 2,
+    "patt": 1,
+    "hue": 3
+   },
+   "desc_id": 4,
+   "sig": "fO6tfeytfu2tftOjeLmWe72ae7+bebeXfNelfu6ue+Wqe92mfu2vfqdmg6Jffahwe6Frfo9WfJpkgo9TgKlthKBcfqRjfOyugu6xguapWZ9yRYZYSI5cQ3xRSYpYSIdUSIhXWp5whOWpgu6xiu+3rfvPpezDnOS6pufAnOS6qejDn+a9j8+uk9G2kPO8he+0mO++sLCktc3EwMu9qbetxt7Sqq2hvtrQqLq7mY2SnOq9h/C1lfK9p8C8qsXBstrIo7G5tuPNpLS5r9PHzv3i0/bcnfLCie+2mfG/xt7Ex+3WyubPw+TJzO/axN3CyvHbxdzFxeXQoPHFivC3mfC/l5menK2yrMC2jY+etdPGj4yYqsS/oKinlp2pnu3CjfG5mvLBzvbbzfjezfjd0PXczfrg0PTczfrfz/fc0PffovTGjvC5nfDBmpSUobO0sbmwj5OYvNDHkYqNr8bDpKKdmqKnoezEj/G6mfLAwOfWv+XUwvPZwN3UxPXaweDWwu3XwuzYweHVoPPEjvC5nPDBsbWmtdDEv8u8qbutxt3QqrGivtzQt7ytsca7ou/FjPG4lvK+pr26qcPAstjHoa63t+LMorG2sNTHrMjApri8m+/Bi/C3mPG+x+DGx+/XyufQxebLzPDaxeDFyvLcyeLJyevTnvHDiO+1lfC8mJeenqy0rb62jo2etdLHkIqYqsPAoaanl5yqmOy+h/C1h++2ifGwhvCph/SriO+rhvKpiPGsh/Krh/OsivCui/C3he60gu6xf++tf++sgfCtgu+uZcWGgO2qg/CugfCtge+uhO6zgu6xf+6vge6wg+6yhO6zhe60g+qwhu60he+0hO6zg+6yge6wf+6ve+6tfe6uf+6vgO6vge6wgu+xge6wge6wgO6vf+6vfe6ue+6td+2qee2re+6sfO6tfe6ufe6ufe6ufe6ufO6te+6see2rd+2pde2odu2pd+2peO2qee2qee2ree2ree2qeO2qd+2pdu2ode2o"
+  },
+  {
+   "ep": 50,
+   "date": "2026-12-22",
+   "slot": 20,
+   "seed": 50007,
+   "video_id": "wayCWDVlhZw",
+   "title": "Find The Odd One Out! Only Geniuses Pass Level 5 #50",
+   "theme": "",
+   "objects": [
+    "kite",
+    "thermometer",
+    "magnet",
+    "balloon",
+    "trophy"
+   ],
+   "look": {
+    "plan": 2,
+    "head": 2,
+    "sub": 4,
+    "tile": 1,
+    "timer": 0,
+    "band": 1,
+    "end": 2,
+    "style": 1,
+    "prog": 4,
+    "tempo": 1,
+    "base": 3,
+    "patt": 0,
+    "hue": 6
+   },
+   "desc_id": 5,
+   "sig": "+/v71M3V0svT1tDY3tvg0cvT1M/W29fd2tXcz8fQ1M7V5+bo/P784d/i4Nje38LM5cvU28HK3cPO4srT4sjS3dXc6ejq/v/+757x9KL22Zvdmo2bqo+rwJbAoZOjrI6tm5Od16Db86D27p7x6Xrt6Xft5o7s4a3l25Lg3Hrh3ZLh5K3o2ZDf43fn6Xrt6Xrt6Xvt7Y/z5MK+2vbd//j/8qv07tnv9Pfu//j87ZXx6Xvt6X7t6Xns8Kj39dq4vN/D7vHw+ef69PT0uuXO7M+l87b46Xjs6X7t6Xzt64ru++r89/Tx7dju76Px/On85Pbo4MS/7pLy6Xvt6X7t6X7t6Xns76b0/eX98rL06HTs76r0/+X+8rD36Hns6X7t6X7t6Xvt7pT04r+0z/DV//r+87f44Lyx0fLZ//r+7Zrw6Xrt6X7t6Xns8Kb2+OLBweDF6+7u+ef99du9weHI7fLv8rT06Xjs6X7t6Xzt64fu+eH8+fT279Tv7Zrw+uL9+fP179Tw7I3u6Xzt6X7t6X7t6Xns7qjx/Ob78rX16Hbs7qzy/Ob88rL06Xrs6X3t6X7t6Xrs75j14r+tyO7R//7+9cD54LupyvDV//7+7p/x6Xrt6X7t6Xns76X1+unLx+LH6evs+OP8+OPHx+PK6+/t8rP06Xns6X7t6X3t7YLv/Nf///P89dD18Y/z/dn///P89c/17obw6Xzt6X7t63zvypTTtarBurjFuKzEs6K/t6nDurnFtq3DxJnO6n3u6n3t6n3u3Yfj1Y3c1ovc1YvclY6h0I3X1ovd1Y3c24nh6n3t6n7t6X7t6nzu63zv63zv63zv5Hvo63zu63zv63zv63zu6X7t6X7t6n7t6X7t6X3t6X7t6X7t6n7u6X7t6X3t6X7t6X7t6X3t6X7t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X3t6X7t6X7t6X7t6X3t6X7t6X7t6X7t"
+  },
+  {
+   "ep": 51,
+   "date": "2026-12-23",
+   "slot": 11,
+   "seed": 51007,
+   "video_id": "ngXw4w2b5P0",
+   "title": "Trust Your Eyes! Find The Odd One Out #51",
+   "theme": "",
+   "objects": [
+    "hamburger",
+    "cactus",
+    "glasses",
+    "candle",
+    "bagel"
+   ],
+   "look": {
+    "plan": 3,
+    "sub": 0,
+    "end": 3,
+    "style": 2,
+    "prog": 3,
+    "tempo": 3,
+    "base": 4,
+    "patt": 2,
+    "hue": 9
+   },
+   "desc_id": 6,
+   "sig": "7325w3qkrn2cwX6nu3yjt3yhvX6muICkxH6os4CgvHmg3nqw7n+60n2twoCns3yKq3aFoXSCpXl9p3uDtnqSw4Knzn6r73+77oO884O+2X+tiHZxmHd9rnmNjHhzmnd8iXh01YCr9IbB7oO87oW99KnS8LjY6K7O6a7O7r7Z67PS7K7Q6bjU8K7S7om/7oa98IvC5MrQzrqR6NrR59XXzriR6dvT5dTVz7qR59bQ8ZLF7om/8pHGzqivt4Raz7CozrK1uINZ0bKszLCxuIRZz6yo8pfJ74vA743B9cjf8dfl9dPm9tDj8djl9tPm9tHk8dfl9dDl8JPE747C8ZPG4cbLybCF5NXK4tDSya+E5dbN4dDPybCF49HK8pnK75DC85bI0Kqyu4di0bKs0bW4u4Zh07Wwz7O1u4di0a6r85zL75HC75DC98zi89vo99jq+Nbn8d7p+Nrp+Nfo89zp99Tn8JbF75LD8pXH3sLHxKl54tHC0M7ffKLNys3k383Ixal54M3E8pvL75HC8pXI06u1v4ts1rKuv7zPaZ2+tr3S1bO1v4tr06+v8prK75DC743B983j893p99nq+Nbo8+Hp+dnq+Nbo8t7p+NXp8JPD747B8o/F2r3Cv6Nv3cy+28jIwKFt3s7B2cfFwKNu3Mi98ZbJ74u/8Y3E2Ku6x45427K327TAyI543LS62bO9yI542a+28ZLG7om/8IS+0Kq2ub+uvLyuvbytuL+uvL2uvb2tucCvy7G074i/7oa974K84oy22ZSz2pW02pa1l5GK1Jex25a12Za035C27oW97oK87X+574C88IG98IO+8IS+6YS68IW+8IS+8IO+74K97YG77X+57Xy47X647X+67YC67YG774K87oG77YG77YC67X+67X647Xy47Hi27Xq37Xy37X247X247X647X657X247X247Xy37Xq37Hi27Xa17He17Hi27Hm37Xm37Xq37Xq37Xq37Xm27Hi27Ha17Xa1"
+  },
+  {
+   "ep": 52,
+   "date": "2026-12-23",
+   "slot": 20,
+   "seed": 52007,
+   "video_id": "grNCZmtenvA",
+   "title": "Can You Find The Odd One Out? It Was Right In Front Of You #52",
+   "theme": "",
+   "objects": [
+    "bucket",
+    "poultry_leg",
+    "spaghetti",
+    "otter",
+    "blueberries"
+   ],
+   "look": {
+    "plan": 0,
+    "sub": 2,
+    "end": 1,
+    "style": 0,
+    "prog": 0,
+    "tempo": 2,
+    "base": 0,
+    "patt": 1,
+    "hue": 1
+   },
+   "desc_id": 7,
+   "sig": "7sx1wqt4rp5/wax9uqZ8tqN8vKh9uKaBxK59tKOBuqV427107ct10rd2uKR3p5RhqZVioI9jppNjn45kqZVhuaV3zrR47sx17Mp18c1z07togo1PlZdUraNajJRTmJhUhJFPz7ln8s527Mp17Mp08NeY7Nmn5NOc5tOZ6dup59Wf6NSa5dak7Nac7Mt27Mp18c17x9Ciotxe4eulu8DPVJ3jttriusDJVZ/ms9Xc88567Mp08c16w8Wim9VV5u6svbrCUJTZwuDhvbm8UJbbwNvb88567Mp07Mpz8eK65+XO7+TE8uTA5eHU7+TE8uTB5OHU7+PD7ct27Mp18893t7q6Spbhrdbgub3ESpffsdjftbrESpnhr9PZ88567Mp08c53xL2zW5nZwt/gxsC9W5nZxuHfwr28W5vbxdza8s567Mp07Mpz8OG75OLV7eTG8eTB4+HV7uPF8eTC5OLV7uPD7ct27Mp189B4s7a4QJHfqtbhtrnDQJLfr9fhsbbDQZThrNLa9M567Mp08c53ycG0aJ/Yx+DezMS9Z5/Yy+HdyMG9Z6HZyt3Y8s157Mp07Mpz7uC74ODX6+PH7+PC3+DW6+PG7+PD3+DX6+LE7ct37Mp19NB4sLS2OI3fqNbjs7fCOI3frdfirrPBOZDhqtLb9M977Mp08M520MS3daLaz+De1MfBdaPa0uHd0cTAdaTb0N7Y8c157Mp07sl10NmCvOGGvN2BvN+Cu9+Fu92BvN+CvOCFytmB7cp17Mp17cp24M10189z2M9z2M5zlrJj0s1y2c9z189z3s1z7Mp17Mp17Mp17cp17sl17sp17sl158Z07sl17sp17sl17sp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17ct27Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp17Mp1"
+  },
+  {
+   "ep": 53,
+   "date": "2026-12-24",
+   "slot": 11,
+   "seed": 53007,
+   "video_id": "zkVMDJhce9E",
+   "title": "Spot The Odd One Out! Prove You Have Sharp Eyes #53",
+   "theme": "",
+   "objects": [
+    "grinning_face_with_big_eyes",
+    "helicopter",
+    "police_car",
+    "snowflake",
+    "small_airplane"
+   ],
+   "look": {
+    "plan": 4,
+    "sub": 1,
+    "end": 0,
+    "style": 1,
+    "prog": 1,
+    "tempo": 0,
+    "base": 1,
+    "patt": 2,
+    "hue": 4
+   },
+   "desc_id": 8,
+   "sig": "ePDZdsK4e6+resK6eru0ebexer22frm0esW8fbWvdbqxdd3Ld+/YddTFeK2feaePdqWPeZqDeKGNe5uGdqWOea+idtDCd/DZd+7XdfPcati8VZ55WqyJY7uaV6SAWqqIVaF7adW5efTdd+7Xd+7YmPLhoufOmunYl+vaoebLnevamOzcnuLIne/feO/YeO7YePLdxcq2xIdn1M+z0cy6wodn1NK20Mm3xIhoz8+yffLedu7XePPdxMi322R518avz8m72GN81smzz8W42GN80sewfPLed+7Xde7Xu/TqvdTexPDrwvXszeDIxPPpwvTszODIw/Ppee/Zdu7XfvLalsnWVIShmLnY0Mexvn9k0M2vzMSwv39kzMusffLed+7XffHZndjcU8KvmtDh1My+2WyC1sy4z8q+2myC0su1fPLdd+7Xdu7XvfPozOHLyfPnwvTszODExfPowvTrzODEw/Poee/Zd+7XefPewMOswXVh0cenzcOvv3Vh0cqrzMCrwHZizMinffLed+7XePLcxNHD2naK1c27ztLG2XaJ1dC+zs/E2naJ0s+8e/Ldd+7Xde7Xu/Loy96/xvHlw/Pqyt++xfLnxPLpyt6+xPLnee/Zdu7XefPfwMCowm1g0cSjzcCrwG1g0cenzLyowW5gzcWjffLed+7XdvLbxtXK3X6P2NHE0NbP3H6P2NTG0dPM3H6P09PDfPLcdu7XeO7ZfPLIfvW6efO7efO7fPK5e/O7efO7fPW6ffPFd+7YeO7Yd+7YdO7Pce/Kce/Kce7JWcWWcOvFcu/KcO/Jc+7NeO7Yd+7Xd+7XeO7YeO7ZeO7ZeO7ZdenTeO7ZeO7ZeO7ZeO7YeO7Xd+7YeO7Yd+7Yd+7YeO7YeO7YeO/Yd+7YeO7YeO7Yd+7Yd+7XeO7Xd+7Yd+7YeO7YeO7YeO7Yd+7YeO7YeO7Yd+7YeO7Yd+7Xd+7Ydu7XeO7YeO7YeO7Yd+7Xdu7Xdu7Xd+7XeO7YeO7YeO7Ydu7X"
+  },
+  {
+   "ep": 54,
+   "date": "2026-12-24",
+   "slot": 20,
+   "seed": 6054007,
+   "video_id": "M_3_uBQRh0I",
+   "title": "Level 5 Is Insane! Spot The Odd One Out #54",
+   "theme": "",
+   "objects": [
+    "ear_of_corn",
+    "wilted_flower",
+    "camera",
+    "ice_skate",
+    "unicorn"
+   ],
+   "look": {
+    "plan": 1,
+    "sub": 5,
+    "end": 2,
+    "style": 2,
+    "prog": 2,
+    "tempo": 3,
+    "base": 3,
+    "patt": 0,
+    "hue": 5
+   },
+   "desc_id": 0,
+   "sig": "fMvveqvGfp6yfqvEfajBfaS8fqnDgae/fq3HgaK3eaW+er7ff8zufbjUga7Hgau7epKQe5KUfpOQfY2JgKi3g7HKfrXQf8zvgs3ug9DzeMPdXZuVY5iRbqqvYZaIY5mSXpySeMLahtH0gs3uhM3uqt32stnqos7ZqtvttNvop9LdrNvwrtTipdPhic/whc7vi9DxzOTjz7dQ39Ke1+vnzrZO39Sj1urk0LZL2dKkkNP3iM7uktT2mb+1XJ1Cz+PUo8K2XJ5D0uTYnr+wX6BFyuDUlNXzis/vi9DuxeX01OHo0OPlzuj11uLo0OTmz+j11eHnzePnkdTwjNDvkdTyx+LfxbJE3NGc0efhxLFB3NOi0ObexbE/19Gjl9j4jtLvltf2m8C4XqBQ0OXapcO4X6FS1OfeocGzY6RRzePYmtf0j9LvjtLvy+n43OPn0uPf1u353uPm1OPh1+/4zN7xvdnyl9XwkNPvk9Xzwt7Zu6443NGdzePbuq013NWh2NLqTFnPmbDln9vyj9LvlNb1nMG7YqRg0OffpcS7YqVh0erhtKrFllik1dfsl9jxjtLvitDuzev64ePi0N/Y1u774eLh0eDa2O/64eXZzeDZkdTyjNDvjtL0vNrTsaot2tKfxt/Vsakr29SlxN3Rs6kp1NGlk9X3is/vjtP0n8LBa6dv0ubkqcTDbKhx1OfmpcK+bqlyzePjkNLyiM7uhc3wiNrWjOPKh+LIheDGjeLJiOLIheDGjePLi97UiM7vhc7vgs3uf9HkftLegNPegdLeY7WiftDYgtPff9PdgNHjhM7vgs3uf8vtgczug83whc3whs3wg8rqhs3whs3whc3wg83vgcztf8vte8ntfcrtf8vtgMztgcztgs3ugc3ugcztgMztf8vtfcrte8nteMjtecnte8ntfMntfcrtfcrtfcrtfcrtfMnte8ntecnteMjtdMjtdsjtd8jteMntecntecntecntecnteMntd8jtdsjtdMjt"
+  },
+  {
+   "ep": 55,
+   "date": "2026-12-25",
+   "slot": 11,
+   "seed": 55007,
+   "video_id": "cAvIpQo2pl4",
+   "title": "Are Your Eyes Sharp Enough? Can You Find The Odd One Out? #55",
+   "theme": "",
+   "objects": [
+    "globe_showing_americas",
+    "water_wave",
+    "broccoli",
+    "jellyfish",
+    "robot"
+   ],
+   "look": {
+    "plan": 2,
+    "sub": 0,
+    "end": 3,
+    "style": 1,
+    "prog": 4,
+    "tempo": 2,
+    "base": 4,
+    "patt": 2,
+    "hue": 2
+   },
+   "hook": "",
+   "desc_id": 1,
+   "sig": "nvB5jsJ6i61/kMF/jrt/jbZ/j72AkLiDkcR+jrOBjLp5ltx3ne94ktJ4kMB9jK5phqZmgpxniJ9kiaFri7JtkcJ9ks55nfB4nO14nfJ2j+BuZqFUbatXerxeaKNTb6xWaKZWjN1sn/J5nO14nO14tvKZreWesuicsuuZrOWeteqfs+yaqOCct+6ene55ne14o/J6osW4Ube8quLiq8XBUbi8rePhp8PAUrq/qN7bpe99nO13o/J6o8O6RYnJpNfSq8LGR4nHqNjSqL/FR4rIpNXOpfB9nO14m+51z/S+zc/C1e/G1PbDvtvE0/LF1PXDvtvE0/LDnu55nO13oPN/vbyV2GRr6rihnMLAR7W5puDenr27SLa8oNzYpe99nO14n/F9xNCez41X38OorcnKUIzHrdrRrcXGUY3IqdfMpfB9nO14nO13zPS8vOLD0fTJ1PXCvN7D0/PG0/TCvN3E0vPEnu56ne14pPN7lbyxQK27nt3fnru8QK+6od7embi6QbG9m9rXpu99nO14ofJ6rs69XI/Ir9rPts3HW5DHstzPs8rHW5DIr9rMo/B9nO14m+52zfO7uN/D0vLI0vTCt97C0vLH0/PDt97C0fLGnu56nO13pfN8kbmxOqi8mtvemre7Oqq8ntzelrS6O6y+mNjXpvB9nO14oPF4ttLAZpLJt9zRvtLKZZPIut7RvM/LZZPJttzNo/B9nO13ne14mfKDlfKIkfKEkPODk++HkvKFkPSEk/GGmPGFnO14ne15ne14lu52ku52ku51ku12bcVkj+p1k+92ke51le52ne14nO14nO14ne15ne14nu15nu14muh3ne14nu14nu14ne14ne15ne14ne15ne14ne14ne14ne14ne55ne14ne14ne14ne14nO14ne15ne14ne14ne14ne14ne14ne14ne14ne14ne14ne14ne14ne14nO13ne15ne15ne14nO13nO13nO13nO13ne14ne15ne15nO13"
+  },
+  {
+   "ep": 56,
+   "date": "2026-12-25",
+   "slot": 20,
+   "seed": 6056007,
+   "video_id": "j5E0FDJ7TrM",
+   "title": "Don't Blink! Spot The Odd One Out #56",
+   "theme": "",
+   "objects": [
+    "cherries",
+    "oncoming_bus",
+    "seal",
+    "tram",
+    "flying_saucer"
+   ],
+   "look": {
+    "plan": 3,
+    "sub": 2,
+    "end": 1,
+    "style": 2,
+    "prog": 0,
+    "tempo": 1,
+    "base": 2,
+    "patt": 1,
+    "hue": 3
+   },
+   "hook": "move",
+   "desc_id": 2,
+   "sig": "hfB8gMJ9gq6EhcOEgruDgreCg72EhrmHhMaEhbSFfrt8gt57iO+AhdSAhLh+gaNofqZqf5xphKBpgpppgqNnhbl/hdCBiPB/i++CjPSDf914X5xXZ6pec7xoZaRdaateYKBXftp3j/WGi++Cje+FrvWps+6tquqlr/CttO2vruqosfGus+yvrvCpkfCKju+GkfGK2+zVqKSHw8+q5efdpKGDu86g5+fgqqWJwdSqmvOUkO+IlfiRwamewENv0pSiw5OZvT1p0ZiiyqGmwERv0aiqm/eXk/CKlPCLy/PI1eLNzOnE1PXS2ODQzuPD1/rX2ebTzuvGmvGTlfCNmPKR1d7Jopp9t8ea5OLapZ2AwdKq5ubepJt9w9GroPWclu+OmfiVvJWRwUJw0pOhy6mrw0p12Kyzzq6vxU551Ketn/mcl/CQlvCPz/nO1+fSz+bG2/3c2+zW0+7N2/vc0ObIy+7EnvOXmPCRmfOT1tnHppF8v8qk5OLbo5B3x8yt4eTZm41vwL+gofadl/CQmPeTwauix1N+16qxzbayyVh/2a60x6WkxUt5zY6bnfiZl/COlO+L0f3S1u/Tz+/I2/zawt7YxOnR2ffVyOC+yfLEmvGTlfCNlPOO1drHpYZ1xcOm0+rXaZmOnsyy4uLWnYRsxLOfnPWXkvCKkfaNxbepzWCJ3Ke1qd+YgcdUpeSHzq2vyVOAzpehlvWRkO+Iju+FjvSQjPiWifSQifGNju+UjfGSiPGNi/SUjvaTkO+Jju+Gi++Ch++BhfCCh/CEiO+FZ8ZuheyDiPGFhvCEiO+Eje+Ei++CiO5/i+6CjO+Dje+Eju+Gi+qEju+Gju+Gje+EjO+Diu6BiO5/hO58hu59iO5/ie6Biu+Bi++Ciu+Ciu+Bie6BiO5/hu59hO58gO14gu56g+57he58hu59hu59hu59hu59he58hO57gu56gO15f+12f+13gO14ge15ge16gu56gu56gu16ge15gO14f+12f+12"
+  },
+  {
+   "ep": 57,
+   "date": "2026-12-26",
+   "slot": 11,
+   "seed": 2057007,
+   "video_id": "svU4pCRcsgM",
+   "title": "Find The Odd One Out! The Last One Is Evil #57",
+   "theme": "",
+   "objects": [
+    "french_fries",
+    "oncoming_automobile",
+    "baguette_bread",
+    "leafy_green",
+    "fox"
+   ],
+   "look": {
+    "plan": 4,
+    "sub": 3,
+    "end": 2,
+    "style": 1,
+    "prog": 1,
+    "tempo": 3,
+    "base": 0,
+    "patt": 2,
+    "hue": 0
+   },
+   "hook": "move",
+   "desc_id": 3,
+   "sig": "7495woR6rYN/wIZ+u4Z/t4R/vYaAuYmDw4d+s4aAu4J53Yl37Y540YZ4wod+voRwpnlkoXplp3tnnntmv4JxxIh/zYZ47o547I548o1224lujntXlXhWrn9fi3lUl3hUkH9b1Ydt8o957I547Y547qeX1qGc36ia4qaV1pyM4qiZ56qa16GU6qyd7Y957I558pN5uqfCfUPar6bb3auk0Yo726SW3bS00YpF3aqf7peD7I1385N6wrPFP3PfrMLg46Op2j1m56W44a+12kdv6a+87peA7I547Y127L+1yrCr6MO78Me+2amt7sS+8crB3ra38MjA7ZB67I1375V/15mX1IU22p2N3LGy0YI83qug3LGv0YM+3qmi7peC7I5475V93p6j2UBw6KW55La52Up367bE5bi72k5767LA7peA7I547Y537sG22K6r7MW+8crA3Lmz78nA7cS616+m68G37ZB77I5475V/3KSj0nw63aeb3LKy0no54Kyn0p6Y1YA03JiY7piD7I547pN85K2v2lKC7LbE576/2lSD7brI47K110R356G27pd/7I547Yx278O527qu7ci+7MO61q+e6cG27MS71Kqc6sG37pF77I1375V/26Sj0nQ536ej06Cc1nky35yf0qCY13k135mg7piD7I547pF66ra43FiJ8bfJ6be72kZ77KW96ru+2Up96qK47pd/7I137o14z66Dt8WMur2EuruDs72Gub6FuryDtb+GyLWG7Y147Y557Y144JV32Jt22Jp12Jp2lpRl0pp12Zt22Jp13pd27Y547I547I547o1474x47o147o1454x37o147o147o147o147I547I547I557I547I547I547I547Y547I547I547I547I547I547I557I547I547I547I547I547I547I547I547I547I547I547I547I137I557I957I547I137I137I137I137I547I957I557I13"
+  },
+  {
+   "ep": 58,
+   "date": "2026-12-26",
+   "slot": 20,
+   "seed": 1058007,
+   "video_id": "aO4EWbogogY",
+   "title": "Find The Odd One Out! Level 5 Is Impossible #58",
+   "theme": "",
+   "objects": [
+    "pretzel",
+    "airplane",
+    "ribbon",
+    "fried_shrimp",
+    "paperclip"
+   ],
+   "look": {
+    "plan": 1,
+    "sub": 5,
+    "end": 3,
+    "style": 0,
+    "prog": 2,
+    "tempo": 0,
+    "base": 3,
+    "patt": 0,
+    "hue": 6
+   },
+   "hook": "",
+   "desc_id": 4,
+   "sig": "doHudnzFe3+xeH7Dd3zAd3y7eH7Ce4C+eH7HfYG3dXu9dX7ddoHtdX3TeX/GeHu6dHKPdXSTeHaPeHWId3q2eoDIdn3PdoHudoHsdH7waHrZVHOSWXGQYHSsV3OFWXCRVHaPaHvWd4LxdoHsdYDsm6Pzq7X1najpmaXrrLrzoavtm6btqLTvn6jwd4HsdoHsd4Pvz8rY27uP3NHM3NXb2bqP3NLO3NXY2rqP2M7MfIfwdYDsd4Xyvq28wHlQyKunybi+vndPyK2ryba6v3dPxKmqfInydYDsdH/rvcP32Nbwys73w8j319bwyM33xMr319bwx8z4d4LsdoHsd4Pwy8TT07GD18rD18/V0q+D18vH187S07CC0sbGfIjwdYDsd4Txvq7AwHtYx6ysybjBv3pXyK+wyLa+v3pXxKqufInydYDsdH/rv8X429z1zNH5xsv33dvyzM/3xsz529z0yc/5d4LsdoHsd4PwycHO0Kh218a6vczod6HOsMTk2MvK0Kd10MK/fIjxdYDsd4Txva/EwX9iyq2vqcHkW5/FnLzgy7a/wH5hxKy0e4jxdYDsdH/rwcf43eD3ztP6yc333+L1ztL3yM753eD3y9H6d4LsdoHsd4TxyL7JzqBq08G21MnLzZ5q08O61MjHzZ9qzr64fYjxdYDsd4TwwbHMxYNwy7C8y7rOxIJwy7K/y7jLxIJvyK+9e4jxdYDsdn/tfKXXfLvGerfHeLXGe7nEebfHeLbGfLvGfazTdoDtdoHsd4HtconicI/bcI/ccI7bWIyhbo/WcI/ccI/bcYrgdoHsdoHsdoHsd4Dtd4Dud4Dud4DudH/nd4Dtd4Dud4Dud4DtdoHsdoHsdoHsdoHsdoHsdoHsdoHsd4HtdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHsdoHs"
+  },
+  {
+   "ep": 59,
+   "date": "2026-12-27",
+   "slot": 11,
+   "seed": 59007,
+   "video_id": "q7vekrTaTSw",
+   "title": "Follow The Cup! Left, Middle Or Right? #59",
+   "theme": "",
+   "objects": [
+    "sun_with_face",
+    "grinning_face",
+    "full_moon"
+   ],
+   "game": "shell",
+   "look": {
+    "hue": 6,
+    "prog": 4,
+    "tempo": 0,
+    "base": 1,
+    "patt": 2
+   },
+   "desc_id": "shell0",
+   "sig": "CzUgEzknEzgnDjYiEzknEjcmFDkoEzgnEjgmEjcmFjopGj0tDDokRVpUWmdmSltXX2ppWGdjSVtWY2xtS1pYX2lqUWNeCjkiDkAnEkEpHUo1LFI5TVw0TVw0PlQyQlY1JEw0FkQuEUEpD0AnEkgrHVA1H1E3IFI4JVU8KFc+JlY9IVI5H1I3HlA2EkgsD0UpHlU5IVc7JVs/LmFHMGNJMGNJMGNJL2FHJltAIVc7HlU5EUwuIlw/I108MGZFMmhLMWdJMWZFMWhKMWhLMGZFJV4+Ilw/GVY3ImA/LWhyMWqLL2VSMmtkM26TLmJfMWlTNXCRKF9tI2BAH14+I2FBNX7FM33fKF1lNHSYOYnwJ16HMGpsPI3yJ2WtImBFIWZDKGdOT5DYTI7iN2Z8RoKvUpjwPG6cPXKEVZ31Q3i/KWZSImpFJ2lSSIS4TYbCNGV1QXqbUY7MOmuMOG59U5HPQHOlKGdVH2xFIXVOIHJOJnRUL31aL3xaLXlbL3taMH1bJnNVH3BOIHVOFW1FW3FEX3RHX3RHZHdLaHpPaHpOaHpPYnVLhIE4dn9CWXFFVm9AtGw4tGw4tGw4s2w3s2w3s2w3s2w4sGg1z4gmzocxsWo4tG04pmY1pmY1pmY1pmY1pmY1pmY1pmY1pWY1pmUypmU0pmY1pmY1nF8wm18xmWA0nF8wnF8wmGA1m18wnF8wmGA1mmAynF8wnF8wlloulVoukVs0llotlVotjlw4lVoullotj1s1k1syllotlloujFUpjFUpjVUpjFUpjFUpjVUpjFUpjFUpjVUpjFUpjFUpjFUphU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mhU4mfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjfUgjdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgdUMgbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0cbj0c"
+  },
+  {
+   "ep": 60,
+   "date": "2026-12-27",
+   "slot": 20,
+   "seed": 60007,
+   "video_id": "LACFPOtokl0",
+   "title": "Find These 3 Emojis! So Close, Look Again #60",
+   "theme": "",
+   "objects": [
+    "scarf",
+    "basketball",
+    "tomato"
+   ],
+   "game": "crowd",
+   "look": {
+    "hue": 8,
+    "prog": 2,
+    "tempo": 0,
+    "base": 0,
+    "patt": 2
+   },
+   "desc_id": "crowd0",
+   "sig": "lShbkylcg01tiFt3iEpshUdqhlRyf1NvgUxrgz5kki1dkTNgkSZYlTJbo3Z6pouJqXyApXJ6pISFoYSCpYSGo3R6ljJbkSZYix9Sunh/7szK2nmN//352aGO466T/vz4ybCP69vFunZ+ix9SghxKqmxw27Gy24mR7+ze1KOU3KyW7u3fz3OB4a+rqmxwghxKr5mZq7Sdusynu9Ott8ijt8untsupucumudGqt82oqrSgrpiZucPm0Mzhwr7Ctamm6+HmzLm/27qkspSlwaavyqGg3caw+PD2zrWeya2cpnh3eoKIxJKjyZCX06aOxoecyp6wxImM1rSc8+vw0aaj1bOm1J2euKe81Zur3ZqH0amIsbHUvaCyuoyK3r2j8urvsJrNy6uu38S9waS4z8auzLGUoqStiMS8tbOsmn5cu6WW8urv38Kt1K2N0Zqez6y+wcW2trvJiLPSlKKWv8a7maCXrYut8ebq1LW11p+kuoygpJukyqKszsDNqp7CuoyEy7vDwKe06aLB7uDnurTkvrzCxLV0r76Ruq+Qs6a4oZ/G38GqtbXDl5SU0LiY8OvvxLm5jHmvt6HJ0ZWC0J6b0brC07ikhoaJu7Cq1L6p4MGK7eTj3MSwwZNl07CnzaWiy73BrbK6xbu5vXd1roaVxLGz6se17efq3Kyj05aB07bB27Kg16+OwqaVjouZqY+gwK+9o6GfpsWv8unsv8vaq53E0qjKx7y+v4p6vp+Ui3+KrLnNsaOvqaCkpb+q8Onqr8Tcp6vRxLXQ0MTRybW5z73Cx7e9trXKxrnH0MfM0s7L5dvecDFKcTNMbzJMbjFMbzNObzJOcDNOcDJMbzJMbzJMbzFNbC9KWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzVxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0UxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcy"
   }
  ]
 }

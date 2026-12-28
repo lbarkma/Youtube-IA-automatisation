@@ -1,0 +1,142 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu connaissais la DERNIÈRE phrase que chacun te dira ? 📞",
+ "concept_source": "Histoire choisie par Bryan le 28/12/2026 parmi plusieurs résumés courts. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "8/01/2027 à 12h",
+ "vote": "Tu fais quoi ? A : tu laisses Mamie finir sa phrase 📞 / B : tu l'interromps encore 🏃",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "theo": {
+    "top": "shirt",
+    "color": "#7a3fb8",
+    "pants": "#2f3a5a",
+    "hair": "short",
+    "hairColor": "#d8a03a"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "theo": "G",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "l'entrée de chez Mamie (porte, portemanteau), une rue en pente, le palier du voisin, le coin téléphone de Mamie avec sa chaise et sa couverture ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "theo": "door_k",
+    "mamie": "chair"
+   },
+   "note": "La dernière phrase s'affiche en rouge au-dessus de chaque tête. Le coin téléphone (chaise + couverture) se voit au fond dès la 1re visite, sans qu'on en parle : il prend son sens à la fin. Ne jamais montrer Mamie malade ni mourante.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu connaissais la DERNIÈRE phrase que chacun te dira ?",
+     "show": "0 s : Mamie à sa porte, sourire, sa phrase en rouge au-dessus d'elle ; toi, figé"
+    },
+    {
+     "who": "theo",
+     "text": "[excited] Regarde, sans les mains !",
+     "show": "Théo à pied à côté de son vélo, en haut d'une rue en pente ; la phrase s'écrit en rouge au-dessus de lui pendant qu'on l'entend (voix qui résonne) : il ne la dit PAS pour de vrai"
+    },
+    {
+     "who": "narr",
+     "text": "Pour Théo, c'est celle-là. Donc tu lui as caché son vélo.",
+     "show": "le vélo dans ton placard, sous tes manteaux"
+    },
+    {
+     "who": "narr",
+     "text": "Et pour Mamie…",
+     "show": "sa phrase rouge apparaît mot à mot"
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Rappelle-moi quand t'es arrivé !",
+     "show": "elle remonte ton col, elle le dit exactement comme la phrase affichée"
+    },
+    {
+     "who": "narr",
+     "text": "Elle te le dit chaque dimanche.",
+     "show": "trois dimanches, trois manteaux, le même geste sur le col"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Alors tu as une idée. Si elle ne la dit plus… elle ne peut pas mourir.",
+     "show": "ton regard va de la phrase à Mamie"
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Rappelle-moi quand…"
+    },
+    {
+     "who": "hero",
+     "text": "[panicked] J'ai un train ! Salut, Mamie !",
+     "show": "la porte claque avant la fin"
+    },
+    {
+     "who": "narr",
+     "text": "Et ça marche. Un an. Deux ans.",
+     "show": "les saisons passent derrière la fenêtre, Mamie en forme, toi qui files à chaque fois"
+    },
+    {
+     "who": "narr",
+     "text": "Mais ce soir, elle te tend ton manteau sans rien dire.",
+     "show": "pas de main sur le col, cette fois"
+    },
+    {
+     "who": "mamie",
+     "text": "[softly] Je parle trop, hein ?"
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Mais non, Mamie…"
+    },
+    {
+     "who": "mamie",
+     "text": "[softly] C'est que moi, je dors pas tant que ça a pas sonné.",
+     "show": "le coin téléphone : la chaise, la couverture, la petite lampe allumée"
+    },
+    {
+     "who": "narr",
+     "text": "Deux ans que tu pars en courant. Deux ans que tu n'as pas appelé.",
+     "show": "la chaise vide près du téléphone, la nuit"
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Allez, laisse-moi finir, pour une fois. Rappelle-moi…",
+     "show": "elle remonte ton col, comme avant ; ta main se lève"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… c'est quoi, la phrase que ta mamie te dit toujours ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu la laisses finir. B : tu l'interromps encore.",
+     "show": "deux boutons, arrêt net"
+    }
+   ]
+  }
+ ]
+}

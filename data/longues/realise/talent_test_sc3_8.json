@@ -252,21 +252,21 @@
     {
      "who": "bastien",
      "text": "Attends, je lance la vidéo. 212 abonnés, mec. Ils attendent.",
-     "show": "phone",
+     "show": "phone_rec",
      "do": "film",
      "expr": "grin",
-     "react": "suspicious",
+     "react": "neutral",
      "to": "hero",
-     "_idee": "Bastien braque son téléphone sur le héros : il lance sa vidéo devant ses 212 abonnés, le héros méfiant."
+     "_idee": "Bastien lance l'enregistrement : on voit l'écran qui filme, on comprend la vidéo pour ses abonnés."
     },
     {
      "who": "hero",
      "text": "Ils attendent quoi ?",
-     "do": "shrug",
+     "do": "scratch_head",
      "expr": "suspicious",
-     "react": "smug",
+     "react": "sly",
      "to": "bastien",
-     "_idee": "Le héros hausse les épaules face à l'objectif. Bastien, sûr de son coup, attend sa réplique."
+     "_idee": "Le héros ne comprend pas ; Bastien a déjà son petit air de plan."
     },
     {
      "who": "bastien",
@@ -278,31 +278,30 @@
       "hours": 24
      },
      "do": "hand_out",
-     "expr": "grin",
+     "expr": "smug",
      "react": "nervous",
      "to": "hero",
-     "_idee": "Bastien tend la main bien en évidence. Le héros, nerveux, hésite."
+     "_idee": "La réplique dit « serre la main » : Bastien tend la main, le héros hésite."
     },
     {
      "who": "narr",
      "text": "Talent copié : roter l'alphabet. Le chef ? Effacé.",
      "on": "hero",
      "do": "handshake:bastien",
-     "expr": "nervous",
+     "expr": "shock",
      "react": "grin",
      "to": "bastien",
-     "show": "ring",
-     "_idee": "La poignée de main a lieu et la bague apparaît en gros plan pendant la copie du talent. C'est le seul insert de la séquence."
+     "_idee": "La poignée de main est demandée en 2 et la copie se fait ici. Le héros encaisse la perte de son talent de chef."
     },
     {
      "who": "hero",
      "text": "[shouting] A, B, C, D, E…",
-     "do": "cheeks",
-     "expr": "dazed",
+     "do": "count",
+     "expr": "shock",
      "react": "laugh",
      "to": "bastien",
-     "flush": "green",
-     "_idee": "Le héros gonfle les joues pour roter l'alphabet et vire au vert. Bastien est mort de rire."
+     "flush": "red",
+     "_idee": "Il rote les lettres en les comptant sur ses doigts, rouge de honte. Bastien est ravi."
     },
     {
      "who": "bastien",
@@ -311,67 +310,64 @@
      "expr": "laugh",
      "react": "dazed",
      "to": "hero",
-     "flush": "blush",
-     "_idee": "Bastien exulte et rougit de fierté devant ses quatre ans d'entraînement. Le héros reste sonné."
+     "_idee": "Bastien exulte, fier de ses quatre ans d'entraînement ; le héros est sonné."
     },
     {
      "who": "hero",
      "text": "Et si on se fait la bise ?",
-     "do": "beckon",
+     "do": "think",
      "expr": "sly",
      "react": "suspicious",
      "to": "bastien",
-     "_idee": "Le héros, l'air rusé, fait signe à Bastien d'approcher pour tester la bise."
+     "_idee": "Le héros cherche une parade, malin ; Bastien se méfie."
     },
     {
      "who": "narr",
      "text": "Bastien te fait la bise. Rien. La bague veut une main. Pas une joue.",
      "on": "bastien",
      "show": "ring",
-     "do": "bise",
-     "expr": "smile_closed",
-     "react": "dazed",
+     "do": "bise:hero",
+     "expr": "neutral",
+     "react": "think",
      "to": "hero",
-     "flush": "red",
-     "_idee": "Bastien fait la bise et rougit de gêne. Le héros attend un effet qui ne vient pas. Pas d'insert de la bague pour ne pas en abuser."
+     "_idee": "La voix dit que Bastien fait la bise : on la montre. Puis gros plan sur la bague, qui ne réagit pas."
     },
     {
      "who": "bastien",
      "text": "Donc si quelqu'un te fait la bise, t'es foutu.",
      "do": "point",
-     "expr": "stern",
-     "react": "scared",
+     "expr": "sly",
+     "react": "nervous",
      "to": "hero",
-     "_idee": "Bastien pointe un doigt accusateur pour prononcer son verdict. Le héros prend peur."
+     "_idee": "Bastien pointe la faille du doigt ; le héros commence à paniquer."
     },
     {
      "who": "hero",
      "text": "On est en France, Bastien. Tout le monde fait la bise.",
-     "do": "hands_up",
+     "do": "shrug",
      "expr": "nervous",
      "react": "smug",
      "to": "bastien",
-     "_idee": "Le héros lève les mains, paniqué : en France, tout le monde fait la bise."
+     "_idee": "Le héros minimise, mais il est mal à l'aise ; Bastien savoure."
     },
     {
      "who": "bastien",
      "text": "T'es foutu.",
      "do": "arms_crossed",
-     "expr": "smug",
-     "react": "shock",
+     "expr": "stern",
+     "react": "scared",
      "to": "hero",
-     "_idee": "Bastien croise les bras, sans pitié. La chute repose sur le choc du héros."
+     "flush": "pale",
+     "_idee": "Verdict sec de Bastien, bras croisés ; le héros pâlit."
     }
    ],
    "_manques": [
-    "tenir le téléphone tendu vers l'autre en filmant (pendant qu'on parle)",
-    "écran du téléphone avec compteur d'abonnés",
-    "roter : onde ou bulle sortant de la bouche",
-    "bague qui brille pendant la poignée de main",
-    "regarder la bague au doigt après la bise",
-    "faire pâlir celui qui écoute (flush sur la réaction)",
-    "tendre la joue vers l'autre",
-    "s'essuyer la joue après la bise"
+    "roter (bouche ouverte, onde sonore)",
+    "tenir le téléphone en mode selfie pour filmer les deux",
+    "bague qui brille au moment de la poignée de main",
+    "bague qui reste éteinte après la bise",
+    "se toucher la joue après la bise",
+    "talent qui s'efface (toque de chef qui disparaît)"
    ]
   },
   {
@@ -386,66 +382,68 @@
     {
      "who": "paulo",
      "text": "Carte étudiante.",
-     "do": "hand_out",
+     "do": "talk",
      "expr": "stern",
      "react": "tired",
      "to": "hero",
-     "_idee": "Paulo tend la main d'un air fermé, comme un douanier ; le héros, blasé, montre qu'il connaît le rituel."
+     "show": "student_card",
+     "_idee": "Paulo tend la main pour réclamer la carte ; l'insert montre la carte qu'il exige."
     },
     {
      "who": "hero",
      "text": "Paulo, tu me vois tous les jours depuis septembre.",
      "do": "point_self",
-     "expr": "tired",
+     "expr": "dazed",
      "react": "neutral",
      "to": "paulo",
-     "_idee": "Le héros se désigne lui-même, exaspéré. Paulo reste impassible, ce qui fait le gag."
+     "_idee": "Le héros se désigne : « tu me vois tous les jours ». Paulo reste de marbre."
     },
     {
      "who": "paulo",
      "text": "Carte étudiante.",
-     "do": "arms_crossed",
-     "expr": "stern",
-     "react": "dazed",
+     "do": "talk",
+     "expr": "neutral",
+     "react": "tired",
      "to": "hero",
-     "_idee": "Paulo répète sa phrase en croisant les bras, plus fermé encore ; le héros reste sonné par ce mur."
+     "_idee": "Gag de répétition : exactement le même geste, le même visage fermé. Le héros est las."
     },
     {
      "who": "narr",
      "text": "Paulo connaît les 12 000 visages de la fac. Il demande quand même.",
      "on": "paulo",
-     "do": "count",
-     "expr": "smug",
+     "do": "read",
+     "expr": "stern",
      "react": "tired",
-     "_idee": "Paulo compte sur ses doigts, fier de sa mémoire de 12 000 visages : on illustre le chiffre absurde."
+     "to": "hero",
+     "_idee": "Paulo vérifie la carte avec le plus grand sérieux alors qu'il connaît tout le monde : il demande quand même."
     },
     {
      "who": "narr",
      "text": "Devant toi, une fille en manteau rouge. Des gants en laine. Inès, nouvelle en musique.",
      "on": "ines",
-     "do": "walk_to:entrance",
+     "do": "rub_hands",
      "expr": "calm",
-     "_idee": "Inès entre dans le plan et traverse vers l'entrée : présentation du personnage par le mouvement."
+     "_idee": "Inès se frotte les mains gantées : on voit les gants en laine et le froid, présentation calme."
     },
     {
      "who": "narr",
      "text": "Elle enlève un gant. Juste un. Elle serre la main d'une vieille dame. Trois secondes. Puis elle remet son gant.",
      "on": "hero",
      "do": "think",
-     "expr": "suspicious",
-     "react": "calm",
+     "expr": "think",
+     "react": "neutral",
      "to": "ines",
      "show": "glove",
-     "_idee": "Gros plan sur le gant, l'objet clé du mystère ; le héros observe, intrigué par ce rituel étrange."
+     "_idee": "Le héros observe la scène ; l'insert sur le gant retiré montre le geste raconté. Pas de poignée de main, faute de vieille dame à l'image."
     },
     {
      "who": "bastien",
      "text": "C'est Mme Lemaire, sa prof de piano. Elle fait ça tous les matins.",
      "do": "point",
-     "expr": "sly",
-     "react": "think",
+     "expr": "smile",
+     "react": "suspicious",
      "to": "hero",
-     "_idee": "Bastien désigne Inès du doigt en glissant l'info au héros, qui réfléchit."
+     "_idee": "Bastien désigne Inès du doigt pour expliquer. Le héros reste intrigué par ce rituel."
     },
     {
      "who": "hero",
@@ -454,59 +452,56 @@
      "expr": "nervous",
      "react": "smile_closed",
      "to": "ines",
-     "flush": "red",
-     "_idee": "Petit salut maladroit de la main et visage qui rougit : l'hésitation se voit."
+     "flush": "blush",
+     "_idee": "« Salut » hésitant : petit signe gauche de la main, le héros rougit. Inès sourit à peine."
     },
     {
      "who": "ines",
      "text": "Je sais. Le gars au sweat vert. J'ai les mains froides.",
-     "do": "rub_hands",
+     "do": "point",
      "expr": "smile",
      "react": "shock",
      "to": "hero",
-     "_idee": "Inès frotte ses mains froides en souriant ; le héros est choqué qu'elle le connaisse déjà."
+     "_idee": "« Le gars au sweat vert » : elle le désigne. Le héros est surpris qu'elle le connaisse."
     },
     {
      "who": "narr",
      "text": "Check du coude. Elle regarde ta bague. Longtemps. Puis elle part très vite.",
      "on": "hero",
-     "expr": "nervous",
+     "expr": "dazed",
      "show": "ring",
-     "do": "elbow",
+     "do": "elbow:ines",
      "react": "think",
      "to": "ines",
-     "_idee": "Le check du coude, puis gros plan sur la bague qu'Inès fixe longuement : l'objet porte le mystère."
+     "_idee": "Le check du coude est dit dans le texte, sans contact de mains. L'insert sur la bague montre ce qu'elle fixe longtemps."
     },
     {
      "who": "bastien",
      "text": "Elle t'a regardé la main. C'est bon signe ?",
-     "do": "elbow",
-     "expr": "sly",
+     "do": "scratch_head",
+     "expr": "think",
      "react": "dazed",
      "to": "hero",
-     "_idee": "Bastien donne un coup de coude complice au héros, encore sonné par le départ d'Inès."
+     "_idee": "Bastien est perplexe et se gratte la tête. Le héros est encore sonné."
     },
     {
      "who": "hero",
      "text": "Personne ne m'a jamais regardé la main.",
      "do": "look_hand",
-     "expr": "smile",
-     "react": "laugh",
+     "expr": "dazed",
+     "react": "suspicious",
+     "to": "bastien",
      "flush": "blush",
-     "_idee": "Le héros contemple sa propre main et rougit de plaisir ; Bastien se moque gentiment."
+     "_idee": "Le héros regarde sa propre main comme si c'était la première fois. Il rougit un peu."
     }
    ],
    "_manques": [
-    "retirer un gant",
-    "remettre un gant",
-    "serrer la main d'une figurante (vieille dame)",
-    "rôle figurant vieille dame / prof de piano",
-    "check du coude entre deux persos (geste à deux)",
-    "partir en courant / sortir vite du plan",
-    "fixer longuement un objet porté par l'autre",
-    "tendre sa carte étudiante à quelqu'un",
-    "costume manteau rouge et gants en laine",
-    "tapoter le badge d'accès / guichet de vigile"
+    "enlever un gant / remettre un gant",
+    "figurante vieille dame (prof de piano) pour serrer la main",
+    "partir très vite en courant hors champ",
+    "regard insistant vers la main de l'autre",
+    "se frotter les mains pour se réchauffer (souffler dedans)",
+    "montrer sa carte étudiante à quelqu'un"
    ]
   },
   {
@@ -523,7 +518,9 @@
      "on": "vidal",
      "do": "count",
      "expr": "smug",
-     "_idee": "Vidal compte à toute vitesse sur ses doigts, air suffisant : on voit qu'il calcule plus vite que sa machine."
+     "react": "neutral",
+     "show": "calculator",
+     "_idee": "Plan d'ouverture sur Vidal : il compte sur ses doigts, sa calculatrice en gros plan dans la main pour montrer qu'il va plus vite qu'elle."
     },
     {
      "who": "narr",
@@ -539,16 +536,16 @@
      "expr": "smile",
      "react": "neutral",
      "to": "vidal",
-     "_idee": "La poignée de main est l'action même de la phrase ; Vidal reste neutre, il ne se doute de rien."
+     "_idee": "Le texte dit « tu lui serres la main » : c'est le geste qui copie le talent, on le garde tel quel."
     },
     {
      "who": "vidal",
      "text": "Quelqu'un sait combien font 47 fois 38 ?",
-     "do": "point",
-     "expr": "sly",
+     "do": "hips",
+     "expr": "smug",
      "react": "think",
      "to": "hero",
-     "_idee": "Vidal pointe l'amphi comme un défi. Le héros réfléchit déjà, ce qui prépare la réplique suivante."
+     "_idee": "Vidal, mains sur les hanches, défie l'amphi ; le héros réfléchit, et c'est sa réaction qui prépare le gag."
     },
     {
      "who": "hero",
@@ -557,7 +554,7 @@
      "expr": "smug",
      "react": "shock",
      "to": "vidal",
-     "_idee": "Le héros lève la main et répond du tac au tac. Le choc de Vidal fait le gag, renforcé par son propre tic « n'est-ce pas » repris."
+     "_idee": "Le héros lève la main et répond du tac au tac avec le tic de Vidal ; Vidal est sous le choc."
     },
     {
      "who": "vidal",
@@ -566,18 +563,16 @@
      "expr": "nervous",
      "react": "calm",
      "to": "hero",
-     "flush": "pale",
-     "_idee": "Vidal hésite et pâlit en tentant une question plus dure. Le calme du héros accentue le contraste."
+     "_idee": "Vidal hésite et se trouble ; en face, le héros reste calme pour accentuer le contraste."
     },
     {
      "who": "hero",
      "text": "87, n'est-ce pas. Et votre calculatrice est à l'envers, n'est-ce pas.",
      "do": "point",
-     "expr": "smug",
+     "expr": "grin",
      "react": "shock",
      "to": "vidal",
-     "show": "calculator",
-     "_idee": "Le héros désigne la calculatrice : un seul gros plan d'objet dans la scène, pour révéler qu'elle est à l'envers."
+     "_idee": "Le héros pointe la calculatrice de Vidal ; Vidal est choqué. On garde le gros plan d'objet pour la réplique suivante."
     },
     {
      "who": "narr",
@@ -585,38 +580,38 @@
      "on": "ines",
      "do": "shock",
      "expr": "shock",
+     "react": "dazed",
      "to": "hero",
-     "flush": "blush",
-     "_idee": "Inès se fige en regardant le héros, puis rougit d'admiration : c'est la réaction qui compte sur cette voix off."
+     "show": "calculator",
+     "_idee": "Insert sur la calculatrice (« elle était à l'envers »), puis Inès, la bouche ouverte, se tourne vers le héros."
     },
     {
      "who": "vidal",
      "text": "Jeune homme, vous voulez mon poste ?",
-     "do": "hips",
+     "do": "arms_crossed",
      "expr": "stern",
-     "react": "grin",
+     "react": "nervous",
      "to": "hero",
      "flush": "red",
-     "_idee": "Vidal, mains sur les hanches et rouge de vexation, joue l'autorité blessée. Le héros sourit en face."
+     "_idee": "Vidal, vexé, croise les bras et rougit de gêne ; le héros devient nerveux."
     },
     {
      "who": "hero",
      "text": "Non merci, n'est-ce pas.",
      "do": "shrug",
-     "expr": "smug",
+     "expr": "smile_closed",
      "react": "dazed",
      "to": "vidal",
-     "_idee": "Haussement d'épaules nonchalant pour la chute. Vidal reste sonné, privé de son propre tic."
+     "_idee": "Refus poli et détaché, avec un haussement d'épaules ; Vidal reste sonné par le dernier « n'est-ce pas »."
     }
    ],
    "_manques": [
-    "se retourner sur son siège",
-    "foule d'étudiants qui se retournent en même temps",
-    "retourner une calculatrice dans sa main",
-    "tapoter frénétiquement une calculatrice",
-    "écrire un calcul au tableau à la craie",
-    "s'asseoir dans les gradins de l'amphi",
-    "ajuster ses lunettes d'un air vexé"
+    "se retourner sur son siège (foule de 300 étudiants qui se retourne)",
+    "retourner une calculatrice dans la main (objet à l'envers)",
+    "calculatrice qui fume ou qui rame face au prof",
+    "écrire un calcul au tableau",
+    "plongée de grue sur tout l'amphi jusqu'au visage du prof",
+    "s'éponger le front de gêne"
    ]
   },
   {
@@ -629,60 +624,59 @@
     {
      "who": "hero",
      "text": "Mamie a fermé à 14 h hier. Elle a toujours fermé à 22 h.",
-     "do": "head_down",
+     "do": "sad",
      "expr": "sad",
-     "react": "neutral",
+     "react": "think",
      "to": "bastien",
-     "show": "clock",
-     "_idee": "Le héros baisse la tête, abattu ; gros plan sur l'horloge pour rendre les horaires concrets."
+     "_idee": "La voix parle du stand de Mamie : on coupe sur la crêperie, le héros est abattu devant le stand fermé."
     },
     {
      "who": "bastien",
      "text": "Elle est fatiguée ?",
-     "do": "eat",
-     "expr": "neutral",
+     "do": "think",
+     "expr": "think",
      "react": "sad",
      "to": "hero",
-     "_idee": "Bastien mange tranquillement et pose la question naïve ; le contraste avec la tristesse du héros fait sourire."
+     "_idee": "Retour à la cafétéria. Bastien cherche une explication simple, le héros reste triste."
     },
     {
      "who": "hero",
      "text": "Elle doit 15 000 euros. À 6 euros la crêpe, ça fait 2 500 crêpes. Elle en vend 30 par jour. Il lui faut 83 jours, n'est-ce pas.",
-     "show": "pan",
+     "show": "debt_notebook",
      "do": "count",
-     "expr": "think",
-     "react": "dazed",
+     "expr": "stern",
+     "react": "shock",
      "to": "bastien",
-     "_idee": "Le héros compte sur ses doigts à toute vitesse ; Bastien a la tête qui tourne devant les chiffres."
+     "_idee": "La dette apparaît dans le carnet qui la réclame, pas en billets. Le héros compte sur ses doigts et Bastien est choqué par les chiffres."
     },
     {
      "who": "bastien",
      "text": "Et il lui en reste ?",
-     "do": "think",
+     "do": "nervous",
      "expr": "nervous",
-     "react": "think",
+     "react": "sad",
      "to": "hero",
-     "_idee": "Bastien réfléchit à son tour et comprend que ça sent mauvais."
+     "_idee": "Bastien pose la question en redoutant la réponse."
     },
     {
      "who": "hero",
      "text": "17.",
-     "do": "sad",
+     "do": "head_down",
      "expr": "sad",
      "react": "shock",
      "to": "bastien",
      "flush": "pale",
-     "_idee": "Le chiffre tombe : le héros s'effondre, Bastien pâlit de choc. La réaction de celui qui écoute porte le gag."
+     "_idee": "Le chiffre tombe. Le héros baisse la tête et pâlit, Bastien est sonné."
     },
     {
      "who": "bastien",
      "text": "Regarde. « Le Grand Talent ». En direct à la télé. Finale samedi, 20 h. 50 000 euros.",
      "do": "phone",
      "expr": "grin",
-     "react": "suspicious",
+     "react": "dazed",
      "to": "hero",
      "show": "phone",
-     "_idee": "Bastien brandit son téléphone avec l'annonce de l'émission ; gros plan sur l'écran pendant qu'il lit les infos."
+     "_idee": "Le « Regarde » de Bastien : il tend son téléphone avec la pub de l'émission. La télé ne tient pas dans la main, on montre donc le téléphone."
     },
     {
      "who": "hero",
@@ -691,16 +685,16 @@
      "expr": "stern",
      "react": "sly",
      "to": "bastien",
-     "_idee": "Le héros croise les bras, moralisateur ; Bastien sourit en coin, il a déjà une idée."
+     "_idee": "Le héros refuse par principe en croisant les bras, Bastien sourit en coin."
     },
     {
      "who": "bastien",
      "text": "C'est de la poignée de main.",
-     "do": "handshake:hero",
+     "do": "rub_hands",
      "expr": "sly",
-     "react": "shock",
+     "react": "suspicious",
      "to": "hero",
-     "_idee": "Bastien lui serre la main en jouant sur les mots : il montre littéralement la poignée de main, le héros est pris de court."
+     "_idee": "Bastien manigance en se frottant les mains, sans serrer la main de personne pour ne pas activer le pouvoir. Le héros est méfiant."
     },
     {
      "who": "narr",
@@ -709,17 +703,19 @@
      "do": "look_hand",
      "expr": "think",
      "react": "neutral",
-     "_idee": "Pendant la voix off, le héros regarde sa main, conscient de son pouvoir : l'image illustre « la bonne main »."
+     "cut": {
+      "set": "tv_backstage_real"
+     },
+     "_idee": "La voix off annonce le casting : on coupe sur les coulisses télé, où le héros regarde sa main quand on entend « la bonne main »."
     }
    ],
    "_manques": [
-    "regarder l'horloge au mur",
-    "plan souvenir de la crêperie de Mamie rideau baissé",
+    "afficher sur l'écran du téléphone la pub de l'émission télé",
+    "rideau de fer ou panneau « fermé » qui se baisse sur le stand",
+    "tapoter une calculatrice en faisant le calcul",
     "tendre son téléphone vers l'autre",
-    "faire un calcul sur une serviette",
-    "chiffres qui apparaissent en schéma 2D au-dessus de la tête",
-    "main qui brille / s'illumine",
-    "affiche du Grand Talent sur un mur"
+    "regarder sa propre main ouverte en gros plan",
+    "pendule qui avance de 22 h à 14 h"
    ]
   },
   {
@@ -736,10 +732,8 @@
      "text": "À la gare, Monsieur Gus joue du piano depuis vingt ans. Il fredonne en même temps. Fort.",
      "on": "gus",
      "do": "piano",
-     "expr": "grin",
-     "react": "smile",
-     "to": "hero",
-     "_idee": "On découvre Gus en plein jeu, bouche grande ouverte comme s'il chantait fort ; le héros sourit devant lui."
+     "expr": "content",
+     "_idee": "Plan d'ouverture : Gus au piano de la gare, bouche ouverte, il joue et chante fort comme le dit la voix."
     },
     {
      "who": "hero",
@@ -748,7 +742,7 @@
      "expr": "smile",
      "react": "suspicious",
      "to": "gus",
-     "_idee": "Le héros s'approche du piano, plein d'espoir. Gus le regarde de travers."
+     "_idee": "Le héros s'approche du piano en tendant le cou. Gus le regarde de travers, méfiant."
     },
     {
      "who": "gus",
@@ -761,19 +755,19 @@
      },
      "do": "handshake:hero",
      "expr": "sly",
-     "react": "laugh",
+     "react": "grin",
      "to": "hero",
-     "_idee": "Gus serre quand même la main en lançant sa vanne. Le héros rit."
+     "_idee": "Gus accepte la demande et serre la main du héros. Le serrage est voulu par le texte : c'est le moment où le talent passe."
     },
     {
      "who": "narr",
      "text": "Tes doigts partent tout seuls. Et tu fredonnes. Faux. Comme lui.",
      "on": "hero",
      "do": "piano",
-     "expr": "dazed",
+     "expr": "smile_closed",
      "react": "shock",
      "to": "gus",
-     "_idee": "Le héros joue, l'air hébété, comme si ses mains bougeaient seules. Gus reste bouche bée en reconnaissant son propre style."
+     "_idee": "Les doigts du héros jouent tout seuls et il chante faux. Gus, juste à côté, est sidéré de s'entendre."
     },
     {
      "who": "bastien",
@@ -781,39 +775,37 @@
      "show": "phone_rec",
      "do": "film",
      "expr": "grin",
-     "react": "dazed",
      "to": "hero",
-     "_idee": "Bastien braque son téléphone. Gros plan sur l'enregistrement qui démarre, pour annoncer la suite."
+     "_idee": "Bastien braque son téléphone sur le héros. Gros plan sur l'écran qui enregistre."
     },
     {
      "who": "narr",
      "text": "Au premier morceau, trois voyageurs s'arrêtent. Au deuxième, quarante. Au troisième, le train pour Lyon part vide.",
      "on": "hero",
      "do": "piano",
-     "expr": "smile_closed",
+     "expr": "grin",
      "react": "shock",
      "to": "bastien",
-     "_idee": "Le héros, en transe, enchaîne les morceaux. Bastien, qui filme, est de plus en plus estomaqué par la foule."
+     "_idee": "Le héros enchaîne les morceaux, de plus en plus lancé. Bastien n'en revient pas que la foule grossisse."
     },
     {
      "who": "gus",
      "text": "Il joue comme moi. Mais en plus jeune.",
      "do": "point",
      "expr": "smug",
-     "react": "smile_closed",
+     "react": "smile",
      "to": "hero",
-     "_idee": "Gus montre le héros du doigt, fier comme s'il se voyait jeune."
+     "_idee": "Gus montre le héros du doigt, fier et un peu vexé. Le héros sourit."
     },
     {
      "who": "narr",
      "text": "Dans la foule, Inès ne filme pas. Elle fixe tes mains. Et elle remet son gant.",
      "on": "ines",
      "expr": "suspicious",
-     "do": "look_hand",
-     "react": "neutral",
+     "do": "arms_crossed",
      "to": "hero",
      "show": "glove",
-     "_idee": "Inès, seule à ne pas sourire, fixe les mains du héros. Gros plan sur son gant : c'est l'indice inquiétant."
+     "_idee": "Inès ne filme pas : elle garde les bras croisés et fixe les mains du héros. Gros plan sur le gant qu'elle remet, comme le dit la voix."
     },
     {
      "who": "bastien",
@@ -822,18 +814,16 @@
      "expr": "laugh",
      "react": "shock",
      "to": "hero",
-     "flush": "red",
-     "_idee": "Bastien explose de joie en hurlant les chiffres, tout rouge d'excitation. Le héros reste sidéré."
+     "_idee": "Bastien explose de joie en criant les chiffres. Le héros est abasourdi. Pas de gros plan d'objet, le gant vient d'être montré."
     }
    ],
    "_manques": [
-    "enfiler un gant",
-    "fredonner en jouant du piano (piano + hum ensemble)",
-    "doigts qui bougent tout seuls sur le clavier",
-    "foule de voyageurs qui s'attroupe",
-    "train qui part vide sur le quai",
-    "écran de téléphone avec compteur de vues qui grimpe",
-    "lever le téléphone au-dessus de la foule pour filmer"
+    "jouer du piano en fredonnant (bouche chantante animée)",
+    "enfiler / remettre un gant",
+    "foule de voyageurs qui s'arrête et grossit",
+    "train qui part du quai vide",
+    "regarder ses propres mains avec surprise",
+    "téléphone qui affiche un compteur de vues qui grimpe"
    ]
   },
   {
@@ -850,7 +840,7 @@
      "expr": "grin",
      "react": "nervous",
      "to": "hero",
-     "_idee": "Marco présente fièrement le petit à la brigade en le désignant ; le héros, mal à l'aise dans le tablier trop grand, répond par un sourire crispé."
+     "_idee": "Marco présente fièrement le petit en le désignant à la brigade ; le héros, qui sait que son talent a changé, se crispe."
     },
     {
      "who": "narr",
@@ -858,9 +848,8 @@
      "on": "hero",
      "do": "count",
      "expr": "nervous",
-     "react": "neutral",
      "flush": "pale",
-     "_idee": "Le héros compte sur ses doigts les trois mains serrées et pâlit : il sait que les talents de cuisine du chef ne sont plus en lui."
+     "_idee": "Le héros compte sur ses doigts les trois mains serrées et pâlit : le talent du chef s'est envolé. Pas de handshake, la scène n'en montre pas un nouveau."
     },
     {
      "who": "narr",
@@ -868,48 +857,52 @@
      "on": "hero",
      "do": "hum",
      "expr": "content",
-     "react": "suspicious",
      "show": "onion",
-     "_idee": "Un gros plan sur l'oignon dans sa main, puis il fredonne, l'air ravi, sans se rendre compte de rien. Marco le regarde de travers."
+     "_idee": "Gros plan sur l'oignon qu'il prend, puis il fredonne joyeusement en le manipulant, l'air ailleurs."
     },
     {
      "who": "marco",
      "text": "Pourquoi tu chantes ?",
      "do": "hips",
      "expr": "suspicious",
-     "react": "nervous",
+     "react": "smile_closed",
      "to": "hero",
-     "_idee": "Marco s'approche, poings sur les hanches, et le soupçonne. Le héros se fige, pris en faute."
+     "_idee": "Marco, poings sur les hanches, le dévisage ; le héros sourit bêtement, pris en flagrant délit de chanson."
     },
     {
      "who": "narr",
      "text": "Le deuxième, dans la soupe de la table 4. Le troisième, dans le tablier de Marco.",
      "on": "marco",
      "do": "wipe_apron",
-     "expr": "angry",
+     "expr": "shock",
      "react": "nervous",
+     "to": "hero",
+     "show": {
+      "act": "spill",
+      "name": "bowl"
+     },
      "flush": "red",
-     "_idee": "Marco frotte rageusement son tablier taché d'oignon et rougit de colère. Pas d'insert ici pour respecter l'écart avec le gros plan sur l'oignon."
+     "_idee": "Insert : le bol de soupe éclabousse ; puis Marco, choqué et rouge, essuie l'oignon écrasé sur son tablier."
     },
     {
      "who": "marco",
      "text": "[shouting] SERVICE !",
-     "do": "clap",
+     "do": "angry",
      "expr": "angry",
      "react": "scared",
      "to": "hero",
      "flush": "red",
-     "_idee": "Un claquement de mains sec pour rappeler l'ordre en cuisine ; le héros sursaute, terrorisé."
+     "_idee": "Marco hurle SERVICE, rouge de colère ; le héros sursaute, terrorisé."
     },
     {
      "who": "hero",
      "text": "[hesitant] Je… je peux vous jouer un petit air ?",
-     "do": "guitar",
+     "do": "nervous",
      "expr": "nervous",
      "react": "stern",
      "to": "marco",
      "flush": "red",
-     "_idee": "Le héros mime timidement une guitare en rougissant. Le visage de Marco se ferme complètement : c'est le contraste qui fait le gag."
+     "_idee": "Le héros se tortille les mains, gêné, en proposant timidement son air ; Marco reste de marbre."
     },
     {
      "who": "marco",
@@ -917,70 +910,56 @@
      "do": "point",
      "expr": "stern",
      "react": "sad",
-     "_idee": "Marco montre sèchement l'évier sans un regard ; le héros baisse la tête, dépité."
+     "to": "hero",
+     "_idee": "Marco pointe sèchement vers l'évier de la plonge ; le héros baisse les yeux, triste."
     }
    ],
    "_manques": [
-    "lancer un oignon au plafond",
-    "oignon collé au plafond",
-    "oignon qui tombe dans une soupe (éclaboussure)",
-    "oignon qui atterrit dans un tablier",
-    "bol de soupe / marmite",
-    "tirer fièrement sur le tablier d'un autre",
-    "poser la main sur l'épaule",
-    "brigade de cuisiniers figurants",
-    "repartir tête basse vers l'évier"
+    "souvenir de trois poignées de main avec des inconnus",
+    "oignon lancé qui vole jusqu'au plafond",
+    "oignon qui tombe dans une assiette de soupe en salle",
+    "oignon qui s'écrase sur le tablier",
+    "héros qui part tête basse vers la plonge",
+    "mimer de jouer d'un instrument sans en jouer vraiment"
    ]
   }
  ],
  "_manques": [
-  "affiche du Grand Talent sur un mur",
-  "ajuster ses lunettes d'un air vexé",
-  "bague qui brille pendant la poignée de main",
-  "bol de soupe / marmite",
-  "brigade de cuisiniers figurants",
-  "check du coude entre deux persos (geste à deux)",
-  "chiffres qui apparaissent en schéma 2D au-dessus de la tête",
-  "costume manteau rouge et gants en laine",
-  "doigts qui bougent tout seuls sur le clavier",
-  "enfiler un gant",
-  "faire pâlir celui qui écoute (flush sur la réaction)",
-  "faire un calcul sur une serviette",
-  "fixer longuement un objet porté par l'autre",
-  "foule d'étudiants qui se retournent en même temps",
-  "foule de voyageurs qui s'attroupe",
-  "fredonner en jouant du piano (piano + hum ensemble)",
-  "lancer un oignon au plafond",
-  "lever le téléphone au-dessus de la foule pour filmer",
-  "main qui brille / s'illumine",
-  "oignon collé au plafond",
-  "oignon qui atterrit dans un tablier",
-  "oignon qui tombe dans une soupe (éclaboussure)",
-  "partir en courant / sortir vite du plan",
-  "plan souvenir de la crêperie de Mamie rideau baissé",
-  "poser la main sur l'épaule",
-  "regarder l'horloge au mur",
-  "regarder la bague au doigt après la bise",
-  "remettre un gant",
-  "repartir tête basse vers l'évier",
-  "retirer un gant",
-  "retourner une calculatrice dans sa main",
-  "roter : onde ou bulle sortant de la bouche",
-  "rôle figurant vieille dame / prof de piano",
-  "s'asseoir dans les gradins de l'amphi",
-  "s'essuyer la joue après la bise",
-  "se retourner sur son siège",
-  "serrer la main d'une figurante (vieille dame)",
-  "tapoter frénétiquement une calculatrice",
-  "tapoter le badge d'accès / guichet de vigile",
-  "tendre la joue vers l'autre",
-  "tendre sa carte étudiante à quelqu'un",
+  "afficher sur l'écran du téléphone la pub de l'émission télé",
+  "bague qui brille au moment de la poignée de main",
+  "bague qui reste éteinte après la bise",
+  "calculatrice qui fume ou qui rame face au prof",
+  "enfiler / remettre un gant",
+  "enlever un gant / remettre un gant",
+  "figurante vieille dame (prof de piano) pour serrer la main",
+  "foule de voyageurs qui s'arrête et grossit",
+  "héros qui part tête basse vers la plonge",
+  "jouer du piano en fredonnant (bouche chantante animée)",
+  "mimer de jouer d'un instrument sans en jouer vraiment",
+  "montrer sa carte étudiante à quelqu'un",
+  "oignon lancé qui vole jusqu'au plafond",
+  "oignon qui s'écrase sur le tablier",
+  "oignon qui tombe dans une assiette de soupe en salle",
+  "partir très vite en courant hors champ",
+  "pendule qui avance de 22 h à 14 h",
+  "plongée de grue sur tout l'amphi jusqu'au visage du prof",
+  "regard insistant vers la main de l'autre",
+  "regarder sa propre main ouverte en gros plan",
+  "regarder ses propres mains avec surprise",
+  "retourner une calculatrice dans la main (objet à l'envers)",
+  "rideau de fer ou panneau « fermé » qui se baisse sur le stand",
+  "roter (bouche ouverte, onde sonore)",
+  "s'éponger le front de gêne",
+  "se frotter les mains pour se réchauffer (souffler dedans)",
+  "se retourner sur son siège (foule de 300 étudiants qui se retourne)",
+  "se toucher la joue après la bise",
+  "souvenir de trois poignées de main avec des inconnus",
+  "talent qui s'efface (toque de chef qui disparaît)",
+  "tapoter une calculatrice en faisant le calcul",
   "tendre son téléphone vers l'autre",
-  "tenir le téléphone tendu vers l'autre en filmant (pendant qu'on parle)",
-  "tirer fièrement sur le tablier d'un autre",
-  "train qui part vide sur le quai",
-  "écran de téléphone avec compteur de vues qui grimpe",
-  "écran du téléphone avec compteur d'abonnés",
-  "écrire un calcul au tableau à la craie"
+  "tenir le téléphone en mode selfie pour filmer les deux",
+  "train qui part du quai vide",
+  "téléphone qui affiche un compteur de vues qui grimpe",
+  "écrire un calcul au tableau"
  ]
 }

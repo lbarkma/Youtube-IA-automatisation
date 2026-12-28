@@ -9,7 +9,12 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 #  "prep": ["python 1_decor.py", "python 2_persos.py"],       # lancés dans le dossier, sur chaque machine (décor, cartes)
 #  "rendus": {"A": [1, 120], "B": [1, 96]},                    # caméra → images à rendre (scène : python 3_scene.py <cam> <sortie>)
 #  "chunks": 12, "montage": "montage.json", "son": "son.json",
-#  "base": 50703843584}    # option : reprend les images de ce run ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
+#  "montage_v": "montage_v.json",   # option : 2e montage, 9:16 (Shorts), à partir d'une autre caméra de la même scène → NAME_v.mp4
+#  "machines": 10,                  # option : jamais plus de 10 machines à la fois (20 par défaut), pour en laisser à un autre rendu
+#  "ech": 5, "debruit": "FAST",     # option : presque 2 fois plus rapide, écart invisible (comparé le 27/12) ; sans : 8 échantillons, HIGH
+#  "sans_montage": true,            # option : seulement des images (un lot d'un long chapitre) ; le montage vient avec un dernier rendu "completer" + "base": [tous les lots]
+#  "completer": true,               # option, avec "base" : ne rend que les images de "rendus" absentes des runs de base (machine coupée en route)
+#  "base": 50703843584}    # option : reprend les images de ce run (ou d'une liste de runs, du plus ancien au plus récent) ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
 # La scène lit FR="a,b,c" (images à rendre) et écrit <sortie>/fNNN.jpg ; montage.json cite les rendus en "rendus/<cam>".
 on:
   workflow_dispatch:
@@ -26,7 +31,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: blender-scene
+  group: blender-scene-${{ github.run_id }}   # chaque rendu part tout de suite (GitHub limite déjà à 20 machines) ; avec "base", attendre que les images du run de base soient faites
   cancel-in-progress: false
 
 jobs:
@@ -35,31 +40,50 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       morceaux: ${{ steps.p.outputs.morceaux }}
+      machines: ${{ steps.p.outputs.machines }}
+      montage: ${{ steps.p.outputs.montage }}
     steps:
       - uses: actions/checkout@v4
+      - name: Images déjà faites (option completer)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASES=$(python3 -c "import json; c = json.load(open('.github/blender_scene.json')); b = c.get('base', '') if c.get('completer') else ''; print(' '.join(map(str, b if isinstance(b, list) else ([b] if b else []))))")
+          mkdir -p /tmp/faites
+          for B in $BASES; do
+            gh run download "$B" -p 'images-*' -D "/tmp/base/$B" -R "$GITHUB_REPOSITORY"
+            for d in /tmp/base/"$B"/images-*; do cp -r "$d"/. /tmp/faites/; done
+          done
+          find /tmp/faites -name "f*.jpg" | wc -l
       - id: p
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
+          import json, os, sys
           c = json.load(open('.github/blender_scene.json'))
           plages = lambda v: [v] if isinstance(v[0], int) else v   # [a, b] ou [[a, b], [c, d]] (ne refaire que quelques plans)
           tout = [(cam, f) for cam, v in c['rendus'].items() for a, b in plages(v) for f in range(a, b + 1)]
+          if c.get('completer'):   # une image coupée en pleine écriture (trop petite ou sans fin de fichier) est refaite
+              def faite(cam, f):
+                  for n in (3, 4):
+                      p = f'/tmp/faites/{cam}/f{f:0{n}d}.jpg'
+                      if os.path.exists(p) and os.path.getsize(p) > 5000 and open(p, 'rb').read()[-2:] == b'\xff\xd9': return True
+              tout = [x for x in tout if not faite(*x)] or tout[:1]; print('à refaire :', len(tout), tout[:400], file=sys.stderr)
           n = max(1, min(int(c.get('chunks', 20)), len(tout))); pas = -(-len(tout) // n)
           m = []
           for i in range(0, len(tout), pas):
               part = tout[i:i + pas]; d = {}
               for cam, f in part: d.setdefault(cam, []).append(f)
               m.append(';'.join(f"{cam}:{','.join(map(str, fs))}" for cam, fs in d.items()))
-          print('morceaux=' + json.dumps(m))
+          print('morceaux=' + json.dumps(m)); print('montage=' + ('non' if c.get('sans_montage') else 'oui')); print('machines=' + str(max(1, min(20, int(c.get('machines', 20))))))
           PY
 
   rendu:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340   # 27/12 : à 150, 7 machines lentes sur 18 ont été coupées avant la fin (jusqu'à 80 s par image)
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: ${{ fromJson(needs.plan.outputs.machines) }}
       matrix:
         morceau: ${{ fromJson(needs.plan.outputs.morceaux) }}
     steps:
@@ -86,21 +110,24 @@ jobs:
           python3 -c "import json; [print(x) for x in json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('prep', [])]" | while read -r cmd; do
             echo "== $cmd"; eval "$cmd"
           done
+          export ECH=$(python3 -c "import json; print(json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('ech', 8))")
+          export DEBRUIT=$(python3 -c "import json; print(json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('debruit', 'HIGH'))")
           IFS=';' read -ra parts <<< "${{ matrix.morceau }}"
           for p in "${parts[@]}"; do
             cam="${p%%:*}"; fr="${p#*:}"
-            FR="$fr" python 3_scene.py "$cam" "$GITHUB_WORKSPACE/out/$cam" 2>&1 | grep -E "^IMG|Error|Traceback|line [0-9]+|ATTENTION" || true
+            FR="$fr" python 3_scene.py "$cam" "$GITHUB_WORKSPACE/out/$cam" 2>&1 | grep --line-buffered -E "^IMG|Error|Traceback|line [0-9]+|ATTENTION" || true
           done
           cd "$GITHUB_WORKSPACE"; find out -name "f*.jpg" | wc -l; test "$(find out -name 'f*.jpg' | wc -l)" -gt 0
       - uses: actions/upload-artifact@v4
+        if: always()   # une machine trop lente garde au moins les images déjà faites
         with:
           name: images-${{ strategy.job-index }}
           path: out
           retention-days: 3
 
   montage:
-    needs: rendu
-    if: ${{ always() && (needs.rendu.result == 'success' || inputs.reprendre) }}
+    needs: [plan, rendu]
+    if: ${{ always() && ((needs.rendu.result == 'success' && needs.plan.outputs.montage != 'non') || inputs.reprendre) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -108,10 +135,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          BASE=$(python3 -c "import json; print(json.load(open('.github/blender_scene.json')).get('base', ''))")
-          [ -z "$BASE" ] && exit 0
-          gh run download "$BASE" -p 'images-*' -D /tmp/base -R "$GITHUB_REPOSITORY"
-          mkdir -p rendus && for d in /tmp/base/images-*; do cp -r "$d"/. rendus/; done; find rendus -name "f*.jpg" | wc -l
+          # base = un id de run, ou une liste [plus ancien, …, plus récent] : chaque run n'a gardé que ses plans refaits,
+          # les plus récents écrasent les plus anciens
+          BASES=$(python3 -c "import json; b = json.load(open('.github/blender_scene.json')).get('base', ''); print(' '.join(map(str, b if isinstance(b, list) else ([b] if b else []))))")
+          [ -z "$BASES" ] && exit 0
+          mkdir -p rendus
+          for B in $BASES; do
+            rm -rf /tmp/base && gh run download "$B" -p 'images-*' -D /tmp/base -R "$GITHUB_REPOSITORY"
+            for d in /tmp/base/images-*; do cp -r "$d"/. rendus/; done
+          done
+          find rendus -name "f*.jpg" | wc -l
       - uses: actions/download-artifact@v4
         with:
           pattern: images-*
@@ -132,7 +165,7 @@ jobs:
           c = json.load(open('.github/blender_scene.json'))
           for cam, v in c['rendus'].items():
               for a, b in ([v] if isinstance(v[0], int) else v):
-                  manque = [f for f in range(a, b + 1) if not os.path.exists(f'rendus/{cam}/f{f:03d}.jpg')]
+                  manque = [f for f in range(a, b + 1) if not any(os.path.exists(f'rendus/{cam}/f{f:0{n}d}.jpg') for n in (3, 4))]   # f001 ou f0001 (montage_toi lit les deux)
                   print(cam, a, b, b - a + 1 - len(manque), '/', b - a + 1, 'images'); assert not manque, f'{cam} : images manquantes {manque[:10]}'
           PY
           # inserts 2D (mains géantes, téléphone) décrits dans le dossier : inserts/<nom>.json → rendus/inserts/<nom>/
@@ -141,3 +174,6 @@ jobs:
           python3 scripts/blender/montage_toi.py "$D/$MONT" "$NAME.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
           gh release upload rendus-3d "$NAME.mp4" --clobber
+          # montage_v (option) : la même scène en 9:16 pour les Shorts → NAME_v.mp4
+          MV=$(python3 -c "import json; print(json.load(open('.github/blender_scene.json')).get('montage_v', ''))")
+          if [ -n "$MV" ]; then python3 scripts/blender/montage_toi.py "$D/$MV" "${NAME}_v.mp4"; gh release upload rendus-3d "${NAME}_v.mp4" --clobber; fi

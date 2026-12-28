@@ -1,0 +1,636 @@
+{
+ "duration": 34.559999999999995,
+ "lines": [
+  {
+   "who": "nageur",
+   "text": "Vingt minutes sous l'eau ! Remonte, c'est impossible !",
+   "start": 0.0,
+   "end": 2.57,
+   "words": [
+    {
+     "word": "Vingt",
+     "start": 0.149,
+     "end": 0.366
+    },
+    {
+     "word": "minutes",
+     "start": 0.366,
+     "end": 0.671
+    },
+    {
+     "word": "sous",
+     "start": 0.671,
+     "end": 0.845
+    },
+    {
+     "word": "l'eau !",
+     "start": 0.845,
+     "end": 1.232
+    },
+    {
+     "word": "Remonte,",
+     "start": 1.31,
+     "end": 1.843
+    },
+    {
+     "word": "c'est",
+     "start": 1.843,
+     "end": 2.07
+    },
+    {
+     "word": "impossible !",
+     "start": 2.07,
+     "end": 2.525
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et si tu pouvais respirer SOUS L'EAU ?",
+   "start": 2.66,
+   "end": 4.39,
+   "words": [
+    {
+     "word": "Et",
+     "start": 2.66,
+     "end": 2.816
+    },
+    {
+     "word": "si",
+     "start": 2.816,
+     "end": 2.971
+    },
+    {
+     "word": "tu",
+     "start": 2.971,
+     "end": 3.127
+    },
+    {
+     "word": "pouvais",
+     "start": 3.127,
+     "end": 3.548
+    },
+    {
+     "word": "respirer",
+     "start": 3.548,
+     "end": 4.029
+    },
+    {
+     "word": "SOUS",
+     "start": 4.029,
+     "end": 4.173
+    },
+    {
+     "word": "L'EAU ?",
+     "start": 4.173,
+     "end": 4.354
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Depuis ce matin, tu respires sous l'eau. Pour toujours.",
+   "start": 4.48,
+   "end": 6.9,
+   "words": [
+    {
+     "word": "Depuis",
+     "start": 4.48,
+     "end": 4.861
+    },
+    {
+     "word": "ce",
+     "start": 4.861,
+     "end": 4.987
+    },
+    {
+     "word": "matin,",
+     "start": 4.987,
+     "end": 5.368
+    },
+    {
+     "word": "tu",
+     "start": 5.368,
+     "end": 5.467
+    },
+    {
+     "word": "respires",
+     "start": 5.467,
+     "end": 5.864
+    },
+    {
+     "word": "sous",
+     "start": 5.864,
+     "end": 6.063
+    },
+    {
+     "word": "l'eau.",
+     "start": 6.063,
+     "end": 6.36
+    },
+    {
+     "word": "Pour",
+     "start": 6.36,
+     "end": 6.526
+    },
+    {
+     "word": "toujours.",
+     "start": 6.526,
+     "end": 6.9
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Détendez-vous, je respire mieux ici qu'à la surface.",
+   "start": 6.99,
+   "end": 9.59,
+   "words": [
+    {
+     "word": "Détendez-vous,",
+     "start": 6.99,
+     "end": 7.94
+    },
+    {
+     "word": "je",
+     "start": 7.94,
+     "end": 8.049
+    },
+    {
+     "word": "respire",
+     "start": 8.049,
+     "end": 8.432
+    },
+    {
+     "word": "mieux",
+     "start": 8.432,
+     "end": 8.705
+    },
+    {
+     "word": "ici",
+     "start": 8.705,
+     "end": 8.844
+    },
+    {
+     "word": "qu'à",
+     "start": 8.844,
+     "end": 9.03
+    },
+    {
+     "word": "la",
+     "start": 9.03,
+     "end": 9.123
+    },
+    {
+     "word": "surface.",
+     "start": 9.123,
+     "end": 9.59
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Quarante minutes à ma montre ! Record du monde",
+   "start": 9.68,
+   "end": 12.64,
+   "words": [
+    {
+     "word": "Quarante",
+     "start": 10.369,
+     "end": 10.716
+    },
+    {
+     "word": "minutes",
+     "start": 10.716,
+     "end": 11.021
+    },
+    {
+     "word": "à",
+     "start": 11.021,
+     "end": 11.064
+    },
+    {
+     "word": "ma",
+     "start": 11.064,
+     "end": 11.219
+    },
+    {
+     "word": "montre !",
+     "start": 11.219,
+     "end": 11.683
+    },
+    {
+     "word": "Record",
+     "start": 11.76,
+     "end": 12.166
+    },
+    {
+     "word": "du",
+     "start": 12.166,
+     "end": 12.302
+    },
+    {
+     "word": "monde",
+     "start": 12.302,
+     "end": 12.64
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le maître-nageur, lui, appelle direct l'équipe de France.",
+   "start": 12.73,
+   "end": 15.49,
+   "words": [
+    {
+     "word": "Le",
+     "start": 12.73,
+     "end": 12.851
+    },
+    {
+     "word": "maître-nageur,",
+     "start": 12.851,
+     "end": 13.698
+    },
+    {
+     "word": "lui,",
+     "start": 13.698,
+     "end": 14.046
+    },
+    {
+     "word": "appelle",
+     "start": 14.046,
+     "end": 14.458
+    },
+    {
+     "word": "direct",
+     "start": 14.458,
+     "end": 14.811
+    },
+    {
+     "word": "l'équipe",
+     "start": 14.811,
+     "end": 15.229
+    },
+    {
+     "word": "de",
+     "start": 15.229,
+     "end": 15.333
+    },
+    {
+     "word": "France.",
+     "start": 15.333,
+     "end": 15.49
+    }
+   ]
+  },
+  {
+   "who": "nageur",
+   "text": "Allô ? J'ai un poisson humain dans mon bassin !",
+   "start": 15.58,
+   "end": 17.79,
+   "words": [
+    {
+     "word": "Allô ?",
+     "start": 15.613,
+     "end": 16.025
+    },
+    {
+     "word": "J'ai",
+     "start": 16.128,
+     "end": 16.342
+    },
+    {
+     "word": "un",
+     "start": 16.342,
+     "end": 16.449
+    },
+    {
+     "word": "poisson",
+     "start": 16.449,
+     "end": 16.823
+    },
+    {
+     "word": "humain",
+     "start": 16.823,
+     "end": 17.112
+    },
+    {
+     "word": "dans",
+     "start": 17.112,
+     "end": 17.305
+    },
+    {
+     "word": "mon",
+     "start": 17.305,
+     "end": 17.45
+    },
+    {
+     "word": "bassin !",
+     "start": 17.45,
+     "end": 17.741
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le lendemain, ta prof montre ta photo à tout l'amphi.",
+   "start": 17.88,
+   "end": 20.55,
+   "words": [
+    {
+     "word": "Le",
+     "start": 17.882,
+     "end": 18.009
+    },
+    {
+     "word": "lendemain,",
+     "start": 18.009,
+     "end": 18.647
+    },
+    {
+     "word": "ta",
+     "start": 18.647,
+     "end": 18.774
+    },
+    {
+     "word": "prof",
+     "start": 18.774,
+     "end": 19.029
+    },
+    {
+     "word": "montre",
+     "start": 19.029,
+     "end": 19.412
+    },
+    {
+     "word": "ta",
+     "start": 19.412,
+     "end": 19.586
+    },
+    {
+     "word": "photo",
+     "start": 19.586,
+     "end": 20.021
+    },
+    {
+     "word": "à",
+     "start": 20.021,
+     "end": 20.108
+    },
+    {
+     "word": "tout",
+     "start": 20.108,
+     "end": 20.255
+    },
+    {
+     "word": "l'amphi.",
+     "start": 20.255,
+     "end": 20.55
+    }
+   ]
+  },
+  {
+   "who": "prof",
+   "text": "C'est toi, l'étudiant-poisson de la photo ? Une dédicace ?",
+   "start": 20.64,
+   "end": 23.01,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 20.64,
+     "end": 20.958
+    },
+    {
+     "word": "toi,",
+     "start": 20.958,
+     "end": 21.213
+    },
+    {
+     "word": "l'étudiant-poisson",
+     "start": 21.213,
+     "end": 21.839
+    },
+    {
+     "word": "de",
+     "start": 21.839,
+     "end": 21.937
+    },
+    {
+     "word": "la",
+     "start": 21.937,
+     "end": 22.035
+    },
+    {
+     "word": "photo ?",
+     "start": 22.035,
+     "end": 22.28
+    },
+    {
+     "word": "Une",
+     "start": 22.319,
+     "end": 22.492
+    },
+    {
+     "word": "dédicace ?",
+     "start": 22.492,
+     "end": 22.952
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Euh… oui, mais je préfère rester discret.",
+   "start": 23.1,
+   "end": 26.11,
+   "words": [
+    {
+     "word": "Euh…",
+     "start": 23.184,
+     "end": 24.088
+    },
+    {
+     "word": "oui,",
+     "start": 24.088,
+     "end": 24.471
+    },
+    {
+     "word": "mais",
+     "start": 24.471,
+     "end": 24.738
+    },
+    {
+     "word": "je",
+     "start": 24.738,
+     "end": 24.872
+    },
+    {
+     "word": "préfère",
+     "start": 24.872,
+     "end": 25.34
+    },
+    {
+     "word": "rester",
+     "start": 25.34,
+     "end": 25.67
+    },
+    {
+     "word": "discret.",
+     "start": 25.67,
+     "end": 26.11
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Discret ? Moi je respire sous l'eau depuis dix ans. Bienvenue au club des poissons.",
+   "start": 26.2,
+   "end": 29.78,
+   "words": [
+    {
+     "word": "Discret ?",
+     "start": 26.2,
+     "end": 26.703
+    },
+    {
+     "word": "Moi",
+     "start": 26.775,
+     "end": 26.943
+    },
+    {
+     "word": "je",
+     "start": 26.943,
+     "end": 27.055
+    },
+    {
+     "word": "respire",
+     "start": 27.055,
+     "end": 27.447
+    },
+    {
+     "word": "sous",
+     "start": 27.447,
+     "end": 27.611
+    },
+    {
+     "word": "l'eau",
+     "start": 27.611,
+     "end": 27.816
+    },
+    {
+     "word": "depuis",
+     "start": 27.816,
+     "end": 28.062
+    },
+    {
+     "word": "dix",
+     "start": 28.062,
+     "end": 28.257
+    },
+    {
+     "word": "ans.",
+     "start": 28.257,
+     "end": 28.516
+    },
+    {
+     "word": "Bienvenue",
+     "start": 28.516,
+     "end": 28.975
+    },
+    {
+     "word": "au",
+     "start": 28.975,
+     "end": 29.077
+    },
+    {
+     "word": "club",
+     "start": 29.077,
+     "end": 29.281
+    },
+    {
+     "word": "des",
+     "start": 29.281,
+     "end": 29.39
+    },
+    {
+     "word": "poissons.",
+     "start": 29.39,
+     "end": 29.717
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors : A, champion olympique. B, tu caches tout comme Léa. Dis-le en commentaire.",
+   "start": 29.87,
+   "end": 34.01,
+   "words": [
+    {
+     "word": "Alors :",
+     "start": 29.87,
+     "end": 30.155
+    },
+    {
+     "word": "A,",
+     "start": 30.212,
+     "end": 30.559
+    },
+    {
+     "word": "champion",
+     "start": 30.559,
+     "end": 30.977
+    },
+    {
+     "word": "olympique.",
+     "start": 30.977,
+     "end": 31.671
+    },
+    {
+     "word": "B,",
+     "start": 31.671,
+     "end": 31.988
+    },
+    {
+     "word": "tu",
+     "start": 31.988,
+     "end": 32.086
+    },
+    {
+     "word": "caches",
+     "start": 32.086,
+     "end": 32.382
+    },
+    {
+     "word": "tout",
+     "start": 32.382,
+     "end": 32.579
+    },
+    {
+     "word": "comme",
+     "start": 32.579,
+     "end": 32.907
+    },
+    {
+     "word": "Léa.",
+     "start": 32.907,
+     "end": 33.17
+    },
+    {
+     "word": "Dis-le",
+     "start": 33.17,
+     "end": 33.483
+    },
+    {
+     "word": "en",
+     "start": 33.483,
+     "end": 33.587
+    },
+    {
+     "word": "commentaire.",
+     "start": 33.587,
+     "end": 34.01
+    }
+   ]
+  }
+ ]
+}

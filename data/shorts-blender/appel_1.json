@@ -1,0 +1,157 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu voyais depuis combien de JOURS chacun attend ton APPEL ? 📞",
+ "concept_source": "structure de MAMIE (docs/regles-shorts-ifstorm.md, « Pourquoi MAMIE a marché ») ; sujet « parent qu'on n'appelle pas », vu en français chez Déclic.mp3 (papa : 1,2 M ; dimanches avec ta grand-mère : 771 k). Le concept seulement, pas le texte.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "31/12/2026 12:00, l'histoire se passe le soir du Nouvel An",
+ "vote": "Tu choisis qui ? A : tu prends le train pour voir Papa 🚆 / B : tu fais la fête avec Léa 🎉",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#ff8a3a",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#5a3a1a"
+   },
+   "pere": {
+    "top": "shirt",
+    "color": "#4a6ab8",
+    "pants": "#3a3a4a",
+    "hair": "short",
+    "hairColor": "#8a8a96"
+   }
+  }
+ },
+ "voices": {
+  "lea": "F"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la rue enneigée du héros, puis l'écran de son téléphone",
+   "cast": {
+    "hero": "a",
+    "lea": "c",
+    "theo": "d"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais depuis combien de JOURS chacun attend ton appel ?",
+     "show": "0 s : Papa seul à table devant son téléphone, « 212 jours » en rouge au-dessus de lui ; 0,75 s : Léa, « 3 jours » ; 1,5 s : la rue, un chiffre sur chaque passant ; 2,2 s : le héros choqué"
+    },
+    {
+     "who": "narr",
+     "text": "Théo, ton meilleur ami : zéro.",
+     "show": "0 jour"
+    },
+    {
+     "who": "theo",
+     "text": "[excited] J'ai trouvé un pigeon qui me ressemble !",
+     "show": "Théo colle le pigeon contre sa joue"
+    },
+    {
+     "who": "narr",
+     "text": "Léa, ta crush : trois jours. Tu l'appelles tout de suite.",
+     "show": "3 jours ; le héros appuie sur « Appeler »"
+    },
+    {
+     "who": "lea",
+     "text": "[playfully] Enfin ! Ce soir, c'est le Nouvel An. Tu viens… avec moi ?",
+     "show": "le chiffre tombe en direct : 3, 2, 1, 0"
+    },
+    {
+     "who": "hero",
+     "text": "[excited] J'arrive !"
+    }
+   ]
+  },
+  {
+   "set": "station_real",
+   "decor": "le téléphone du héros en appel vidéo ; Papa est chez lui, loin, dans sa petite cuisine",
+   "cast": {
+    "hero": "a",
+    "pere": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mais dans ton téléphone, il y a aussi Papa. Deux cent douze jours.",
+     "show": "la liste des contacts : Théo 0, Léa 0, Papa 212 en rouge"
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Il doit être furieux…",
+     "show": "son pouce hésite au-dessus du bouton"
+    },
+    {
+     "who": "pere",
+     "text": "[surprised] Mon grand ?! T'as un souci ? T'as besoin d'argent ?",
+     "show": "appel vidéo : Papa se redresse d'un coup, tout content"
+    },
+    {
+     "who": "hero",
+     "text": "Mais non ! Pourquoi tu m'appelles jamais ?"
+    },
+    {
+     "who": "pere",
+     "text": "[softly] T'as ta vie, toi. Je voulais pas te déranger."
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Et là, tu comprends. Chaque soir, il a cherché ton prénom… et il a reposé le téléphone.",
+     "show": "même chaise, même geste, trois saisons à la fenêtre ; le chiffre monte : 1, 90, 212"
+    },
+    {
+     "who": "narr",
+     "text": "Derrière lui, la table est mise. Deux assiettes.",
+     "show": "l'image glisse vers la 2e assiette, vide"
+    },
+    {
+     "who": "hero",
+     "text": "[softly] Papa… t'attends quelqu'un ?"
+    },
+    {
+     "who": "pere",
+     "text": "[nervous] Non, non… C'est au cas où.",
+     "show": "il cache la 2e assiette derrière lui"
+    },
+    {
+     "who": "narr",
+     "text": "Le dernier train pour chez lui part dans dix minutes. Et derrière toi, Léa t'attend.",
+     "show": "panneau de la gare : DERNIER TRAIN 20:10, horloge 20:00 ; Léa en tenue de fête"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu montes dans le train. B : tu pars avec Léa.",
+     "show": "A Papa / B Léa, deux visages, chacun son chiffre ; Papa passe de 212 à 0 sur A, à 213 sur B"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… qui attend ton appel, ce soir ?",
+     "show": "retour au cadre exact de la 1re image : Papa seul devant son téléphone"
+    }
+   ]
+  }
+ ]
+}

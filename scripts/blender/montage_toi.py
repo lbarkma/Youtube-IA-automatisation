@@ -16,7 +16,8 @@ montage.json = {
      "ecran": "rendus/C", "ecran_de": 3.0, "ecran_rect": [0.12, 0.13, 0.88, 0.87]},           # dans l'écran (rect en 0-1)
     {"src": "rendus/D", "de": 3.7, "duree": 0.9, "secousse": [0.0, 0.25, 14]}               # secousse : t0, t1 (dans le plan), px
   ],
-  "habillage": [{"type": "cartouche", "t0": 0.1, "t1": 1.6, "texte": "Lundi, 8 h 02"}]}   # habillage_toi.py (temps de la vidéo)
+  "habillage": [{"type": "cartouche", "t0": 0.1, "t1": 1.6, "texte": "Lundi, 8 h 02"}],   # habillage_toi.py (temps de la vidéo)
+  "finition": true}   # finition_toi.py (défaut) : false pour la couper, ou {"halo": 0.3, …} ; un plan peut avoir sa "finition"
 - "de" = seconde de la source (image n° round(de*fps)+1 ; noms de fichiers numérotés, ex. f001.jpg ou 0001.png).
 - Un insert est une suite de PNG transparents (scripts/blender/inserts_toi.js) ; s'il est plus court que le plan, il tient
   sa dernière image. Le flou du fond est fait en petit (rapide) puis agrandi.
@@ -95,10 +96,18 @@ def monter(M, sortie):
     hab = M.get("habillage", [])   # cartouches, bulles… de habillage_toi.py, en temps de la VIDÉO montée
     if hab:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from habillage_toi import habiller
+    fin = M.get("finition", True)   # finition_toi : expo, balance des blancs, halo doux (réglée une fois par plan)
+    if fin:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from finition_toi import reglages, finir
     tmp = tempfile.mkdtemp(prefix="montage_"); k = 0
     for P in M["plans"]:
+        r = None
+        if fin:
+            r = dict(reglages(image_plan(P, P["duree"] / 2, fps, W, H, cache)), **(fin if isinstance(fin, dict) else {}), **P.get("finition", {}))
         for i in range(round(P["duree"] * fps)):
             k += 1; im = image_plan(P, (i + 0.5) / fps, fps, W, H, cache); T = (k - 0.5) / fps
+            if r:
+                im = finir(im, r)
             if any(c["t0"] <= T < c["t1"] for c in hab):
                 im = habiller(im, T, hab)
             im.save(os.path.join(tmp, f"{k:05d}.jpg"), quality=92)

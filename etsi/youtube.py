@@ -65,6 +65,19 @@ def _client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+AUTRES_CHAINES = ("mrcoolboy", "toi", "histoire toi", "mrluckyguy", "mrgoldrush", "mrcrazyace")
+
+
+def tags_longue(cfg: Config, tags: list[str]) -> list[str]:
+    """Tags d'une longue : ceux du sujet, puis les tags fixes de la chaîne (publish.tags_longues), sans doublon ni nom d'une autre chaîne."""
+    vus: dict[str, str] = {}
+    for t in [*tags, *cfg.section("publish").get("tags_longues", [])]:
+        cle = t.strip().lower()
+        if cle and cle.rstrip("0123456789") not in AUTRES_CHAINES:
+            vus.setdefault(cle, t.strip())
+    return list(vus.values())
+
+
 def build_body(cfg: Config, title: str, description: str, tags: list[str], privacy: str,
                short: bool = False) -> dict:
     lang = cfg["channel"]["language"]

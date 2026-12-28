@@ -41,7 +41,9 @@ function serve() {
   // bundled = Chromium de Playwright : secours quand Chrome du runner bloque sur une image (14/12, GitHub seulement)
   const launch = (bundled = false) => chromium.launch({
     ...(process.env.CHROME_PATH && !bundled ? { executablePath: process.env.CHROME_PATH } : {}),
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+    // 22/12 : canevas 2D dessinés par le processeur. Accélérés, sur GitHub, ils n'étaient plus effacés d'une image à l'autre
+    // (panneaux et sous-titres empilés). Essai comparé sur GitHub, mêmes 14 images : sans = défaut, avec = propre et 40 % plus rapide.
+    args: ['--disable-accelerated-2d-canvas', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
   const browsers = [];
   const per = Math.ceil(total / par);
@@ -75,7 +77,7 @@ function serve() {
         // 2e essai : encore plus de temps
         const limite = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('bloquée')), essai === 2 ? FRAME_MAX * 1.5 : FRAME_MAX); });
         try {
-          const buf = await Promise.race([(async () => { await page.evaluate(x => window.render(x), t); return page.screenshot({ type: 'jpeg', quality: 92 }); })(), limite]);
+          const buf = await Promise.race([(async () => { await page.evaluate(x => window.render(x), t); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); return page.screenshot({ type: 'jpeg', quality: 92 }); })(), limite]);
           clearTimeout(timer);
           if (onBundled) await open();   // image de secours faite : on revient au Chrome du runner pour la suite
           return buf;

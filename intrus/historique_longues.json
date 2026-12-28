@@ -77,6 +77,76 @@
    "duration": 605,
    "day": "2026-12-20",
    "edition": "Christmas #4"
+  },
+  {
+   "seed": 9,
+   "video_id": "ZnmAuWA3jII",
+   "title": "Find the ODD One Out - Christmas Edition 🎄 Cupcake, Sparkles, Party Popper & More | 36 Levels",
+   "date": "2026-12-21",
+   "publish_at": "2026-12-21T18:30:00Z",
+   "duration": 587,
+   "day": "2026-12-21",
+   "edition": "Christmas #5"
+  },
+  {
+   "seed": 10,
+   "video_id": "cQNzzWMEQYA",
+   "title": "Find the ODD One Out - Ocean Edition 🐠 Dolphin, Shell, Fish & More | 36 Levels",
+   "date": "2026-12-22",
+   "publish_at": "2026-12-22T18:30:00Z",
+   "duration": 602,
+   "day": "2026-12-22",
+   "edition": "Ocean"
+  },
+  {
+   "seed": 11,
+   "video_id": "ZpyraGGvrYY",
+   "title": "Find the ODD One Out - Fruit Edition 🍓 Cherries, Melon, Potato & More | 36 Levels",
+   "date": "2026-12-23",
+   "publish_at": "2026-12-23T18:30:00Z",
+   "duration": 606,
+   "day": "2026-12-23",
+   "edition": "Fruit"
+  },
+  {
+   "seed": 12,
+   "video_id": "urZgyLiCFE0",
+   "title": "Find the ODD One Out - Numbers & Letters Edition 🔢 H or N, J or U & More | 36 Levels",
+   "date": "2026-12-24",
+   "publish_at": "2026-12-24T18:30:00Z",
+   "duration": 592,
+   "day": "2026-12-24",
+   "edition": "Numbers & Letters"
+  },
+  {
+   "seed": 13,
+   "video_id": "ow2RN8umKSc",
+   "title": "Find the ODD One Out - Christmas Edition 🎄 House, Doll, Bottle & More | 36 Levels",
+   "date": "2026-12-25",
+   "publish_at": "2026-12-25T18:30:00Z",
+   "duration": 588,
+   "day": "2026-12-25",
+   "edition": "Christmas"
+  },
+  {
+   "seed": 14,
+   "video_id": "5bEP3wPrktw",
+   "title": "Find the ODD One Out - Numbers & Letters Edition 🔢 W or M, S or 5 & More | 36 Levels",
+   "date": "2026-12-26",
+   "publish_at": "2026-12-26T18:30:00Z",
+   "duration": 595,
+   "day": "2026-12-26",
+   "edition": "Numbers & Letters #2"
+  },
+  {
+   "seed": 15,
+   "video_id": "_Tckr24cPvs",
+   "title": "Guess the WORD by Emojis! 🧈 + 🪰 = ? | 48 Word Puzzles",
+   "date": "2026-12-27",
+   "publish_at": "2026-12-27T18:30:00Z",
+   "duration": 526,
+   "day": "2026-12-27",
+   "edition": "mots"
   }
  ]
 }

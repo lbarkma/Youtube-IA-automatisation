@@ -1,0 +1,2018 @@
+{
+ "title": "Et Si Tu Voyais Combien Chacun Te DÉTESTE ?",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "relevé du 23/12/2026 : « voir combien chacun te déteste », 355 k vues sur une chaîne de 6,5 k abonnés ; idée du chiffre seulement, histoire et retournement à nous",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "wrinkles": true,
+    "tall": 1.12
+   },
+   "maman": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true,
+    "tall": 1.24
+   },
+   "zoe": {
+    "top": "coat",
+    "color": "#f2c12e",
+    "pants": "#3a5a9a",
+    "hair": "ponytail",
+    "hairColor": "#3a2416",
+    "girl": true,
+    "tall": 0.92
+   },
+   "theo": {
+    "top": "hoodie",
+    "color": "#2a6fd0",
+    "pants": "#2a2f45",
+    "hair": "curly",
+    "hairColor": "#c87a2a",
+    "tall": 1.27
+   },
+   "lea": {
+    "top": "cardigan",
+    "color": "#e8503a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#2a1812",
+    "girl": true,
+    "tall": 1.2
+   },
+   "marco": {
+    "top": "tshirt",
+    "color": "#f4f1ea",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "mustache": true,
+    "tall": 1.34
+   },
+   "gaston": {
+    "top": "cardigan",
+    "color": "#7a5a3a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#e8e8ec",
+    "mustache": true,
+    "wrinkles": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.14
+   },
+   "controleur": {
+    "top": "coat",
+    "color": "#2a3a6a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "tall": 1.26
+   }
+  }
+ },
+ "miniature": {
+  "set": "fete",
+  "persos": [
+   "hero",
+   "mamie"
+  ],
+  "texte": "100 %"
+ },
+ "voices": {
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "maman": "FA",
+  "zoe": "F",
+  "theo": "G",
+  "lea": "F",
+  "marco": "H",
+  "gaston": "H",
+  "controleur": "G"
+ },
+ "music_style": "light_toi",
+ "voix_a_choisir": "Marco et Monsieur Gaston ne doivent pas avoir la même voix",
+ "remplace": "deteste_v2.json : réécrite le 27/12 (Bryan sur « Dernier humain » : histoire et textes incohérents). Méthode §23 : le spectateur connaît le secret, phrases reliées, chaque scène provoquée par la précédente (champ lien), une image par réplique (champ voir).",
+ "scenes": [
+  {
+   "set": "fete",
+   "cold_open": true,
+   "ouverture_directe": true,
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": "",
+    "theo": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien chacun te DÉTESTE ?",
+     "voir": "Mamie tout sourire, le gâteau dans les mains, un énorme 100 % rouge au-dessus de sa tête ; toi, choqué"
+    },
+    {
+     "who": "narr",
+     "text": "Le jour de tes dix-neuf ans, ta grand-mère t'offre les vieilles lunettes de ton Papi.",
+     "voir": "le papier cadeau s'ouvre, les lunettes dans l'étui"
+    },
+    {
+     "who": "mamie",
+     "text": "Mets-les, mon grand. Elles montrent ce que les gens n'arrivent pas à te dire.",
+     "voir": "Mamie te tend les lunettes"
+    },
+    {
+     "who": "narr",
+     "text": "Tu les mets, et un chiffre s'allume au-dessus de sa tête : 100 %.",
+     "voir": "vue subjective : le 100 % s'allume"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, pourquoi tu as un cent au-dessus de la tête ?",
+     "voir": "tu montres le chiffre du doigt"
+    },
+    {
+     "who": "mamie",
+     "text": "Ah ! Justement, il faut que je t'explique.",
+     "voir": "Mamie pose le gâteau devant toi"
+    },
+    {
+     "who": "narr",
+     "text": "Tu te penches pour mieux entendre. Dommage, le gâteau est juste en dessous, avec ses dix-neuf bougies.",
+     "voir": "ta manche passe au-dessus des flammes"
+    },
+    {
+     "who": "maman",
+     "text": "TA MANCHE ! MAIS T'ES MALADE ?!",
+     "voir": "la manche fume, ta mère bondit"
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère passe de 40 à 98 %, et elle te vide toute la carafe sur la tête.",
+     "voir": "le chiffre grimpe, l'eau tombe"
+    },
+    {
+     "who": "theo",
+     "text": "Attends, refais-le, j'avais pas lancé la vidéo !",
+     "voir": "Théo, téléphone en main, plié en deux, 2 % au-dessus de lui"
+    },
+    {
+     "who": "narr",
+     "text": "Ton pote Théo, lui, il est mort de rire, et il est à 2 %.",
+     "voir": "gros plan du 2 %"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu fais le calcul. Quand on te crie dessus, le chiffre est énorme. Quand on rigole avec toi, il n'y a presque rien.",
+     "voir": "à gauche ta mère 98, à droite Théo 2, toi au milieu qui regardes l'un puis l'autre"
+    },
+    {
+     "who": "hero",
+     "text": "Attends… Ce chiffre, c'est à quel point ils me détestent !",
+     "voir": "ta tête quand tu crois comprendre"
+    },
+    {
+     "who": "narr",
+     "text": "C'est logique. Et c'est complètement faux.",
+     "voir": "arrêt sur ton visage sûr de lui"
+    },
+    {
+     "who": "narr",
+     "text": "Parce que pendant qu'on t'arrosait, la notice est tombée de l'étui. Dessus, c'est marqué : « Le chiffre montre à quel point quelqu'un a peur de te perdre. »",
+     "voir": "la notice par terre, lisible plein cadre"
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu ne l'as pas vue. Ton chien Biscuit, si. Il l'a mangée.",
+     "voir": "Biscuit avale la notice et regarde ailleurs"
+    }
+   ]
+  },
+  {
+   "set": "fete",
+   "lien": "Mamie revient te parler, mais tu ne vois plus que son chiffre",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "mamie",
+     "text": "Bon, je reprends. Ces lunettes, ton Papi…",
+     "voir": "Mamie s'approche avec une part de gâteau"
+    },
+    {
+     "who": "narr",
+     "text": "Elle te sourit, mais toi, tu ne vois que son 100 %. Ta propre grand-mère te déteste au maximum.",
+     "voir": "le 100 % cache presque son visage"
+    },
+    {
+     "who": "hero",
+     "text": "Je… je vais manger ma part aux toilettes.",
+     "voir": "tu prends l'assiette et tu recules"
+    },
+    {
+     "who": "mamie",
+     "text": "Aux toilettes ?",
+     "voir": "Mamie, seule, la cuillère à la main"
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "lien": "tu veux vérifier ton calcul sur quelqu'un d'autre",
+   "cast": {
+    "hero": "",
+    "zoe": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir même, tu veux être sûr de ton calcul, alors tu testes sur ta petite sœur. Zoé, huit ans, 35 %.",
+     "voir": "Zoé dessine à la table, 35 %"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ouvres le frigo, tu prends son dernier yaourt, et tu le manges en la regardant dans les yeux.",
+     "voir": "tu manges la cuillère bien haut"
+    },
+    {
+     "who": "zoe",
+     "text": "C'était le MIEN !",
+     "voir": "Zoé debout sur sa chaise, furieuse"
+    },
+    {
+     "who": "narr",
+     "text": "Elle hurle, mais son chiffre ne bouge pas d'un point. C'est bizarre, parce que pour un yaourt, d'habitude, elle porte plainte.",
+     "voir": "35 % immobile, tu fronces les sourcils"
+    },
+    {
+     "who": "narr",
+     "text": "Pour que ta mère ne trouve pas le pot vide, tu grimpes sur le tabouret et tu le caches tout en haut du placard. Le tabouret bascule.",
+     "voir": "le tabouret penche, tu t'accroches au placard"
+    },
+    {
+     "who": "zoe",
+     "text": "Descends ! Tu vas tomber !",
+     "voir": "Zoé tient le tabouret à deux mains, son chiffre file à 80 %"
+    },
+    {
+     "who": "hero",
+     "text": "80 ! D'accord. Donc elle s'en fiche du yaourt, mais elle déteste qu'on touche aux tabourets.",
+     "voir": "tu notes dans ton téléphone, très sérieux"
+    }
+   ]
+  },
+  {
+   "set": "entree",
+   "lien": "Zoé se tait si tu descends les poubelles",
+   "cast": {
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Zoé veut bien ne rien dire à ta mère, à une condition : c'est toi qui descends les poubelles à sa place. Et devant la porte, il y a Biscuit. Il est à 100 %.",
+     "voir": "Zoé te tend le sac où dépasse le pot de yaourt ; Biscuit assis devant la porte, 100 %"
+    },
+    {
+     "who": "hero",
+     "text": "Toi aussi ?!",
+     "voir": "toi, trahi, un sac poubelle dans chaque main"
+    },
+    {
+     "who": "narr",
+     "text": "Tu remontes deux minutes plus tard. Il te saute dessus, il te lèche l'oreille, et il est retombé à zéro.",
+     "voir": "0 %, le chien sur toi, tu es par terre"
+    },
+    {
+     "who": "narr",
+     "text": "Donc ton chien te déteste quand tu pars, et il t'adore quand tu reviens. Et tu ne vois toujours pas le problème.",
+     "voir": "tu regardes le chien, le chien te regarde"
+    }
+   ]
+  },
+  {
+   "set": "rue_jour",
+   "lien": "un chien peut se tromper, tu vérifies sur des inconnus",
+   "cast": {
+    "hero": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Un chien, ça peut se tromper. Alors le lendemain matin, en allant travailler, tu vérifies sur des inconnus. Le facteur est à zéro, la dame qui attend le bus aussi.",
+     "voir": "travelling, les zéros au-dessus des passants"
+    },
+    {
+     "who": "narr",
+     "text": "Le problème, c'est que quand on regarde au-dessus des têtes, on ne regarde pas la route.",
+     "voir": "tu descends du trottoir, un scooter arrive"
+    },
+    {
+     "who": "marco",
+     "text": "TU VEUX MOURIR OU QUOI ?!",
+     "voir": "une grande main t'attrape par la capuche, le scooter te frôle"
+    },
+    {
+     "who": "narr",
+     "text": "C'est Marco, ton patron. Il t'a rattrapé par la capuche, et il est à 91 %.",
+     "voir": "tes pieds ne touchent plus le sol"
+    },
+    {
+     "who": "hero",
+     "text": "Bonjour, Marco. J'ai même pas encore commencé, et vous me détestez déjà ?",
+     "voir": "tu pends au bout de son bras"
+    },
+    {
+     "who": "marco",
+     "text": "Je te QUOI ? Allez, au boulot !",
+     "voir": "Marco te repose et te pousse vers la boulangerie"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "Marco te repose devant le vélo",
+   "cast": {
+    "hero": "",
+    "marco": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il te repose devant ton vélo de livraison, parce qu'avant la fac, c'est toi qui portes le pain. Tu mets le pied sur la pédale, et son chiffre remonte d'un coup.",
+     "voir": "tes pieds touchent le sol à côté du vélo, Marco à la porte, 78 %"
+    },
+    {
+     "who": "marco",
+     "text": "Le casque !",
+     "voir": "il te lance le casque"
+    },
+    {
+     "who": "narr",
+     "text": "Tu mets le casque : il redescend à 12. Tu l'enlèves : 78. Tu le remets : 12.",
+     "voir": "trois plans identiques, le chiffre change avec le casque"
+    },
+    {
+     "who": "lea",
+     "text": "Tu fais quoi, là ? Tu l'allumes et tu l'éteins ?",
+     "voir": "Léa, la vendeuse, sort avec les baguettes, 30 %"
+    },
+    {
+     "who": "hero",
+     "text": "Chut, Léa, je fais une expérience.",
+     "voir": "tu enlèves encore le casque"
+    },
+    {
+     "who": "marco",
+     "text": "LE CASQUE, J'AI DIT !",
+     "voir": "78 %, la vitrine tremble"
+    },
+    {
+     "who": "narr",
+     "text": "Tu notes le résultat dans ton téléphone : « Marco déteste mes cheveux. »",
+     "voir": "l'écran du téléphone, lisible"
+    },
+    {
+     "who": "narr",
+     "text": "Et chez toi, qui serait à 100 % ? Écris juste son prénom en commentaire.",
+     "voir": "tu regardes l'écran, le téléphone tendu vers nous"
+    }
+   ]
+  },
+  {
+   "set": "palier",
+   "lien": "le casque sur la tête, tu pars livrer",
+   "cast": {
+    "hero": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu pars faire ta tournée, le casque sur la tête, et tu gardes le plus dur pour la fin : Monsieur Gaston, quatre-vingt-onze ans, au sixième étage sans ascenseur.",
+     "voir": "tu arrives en haut, rouge, le casque de travers, la baguette sous le bras"
+    },
+    {
+     "who": "narr",
+     "text": "La porte est encore fermée, et pourtant tu vois déjà un 74 qui flotte devant toi. Les chiffres traversent les murs.",
+     "voir": "74 % rouge à travers le bois"
+    },
+    {
+     "who": "gaston",
+     "text": "Ah, c'est vous ! Posez-la là, avec les autres.",
+     "voir": "la porte s'ouvre, il montre le buffet"
+    },
+    {
+     "who": "narr",
+     "text": "Sur le buffet, il y a dix-sept baguettes. Il n'en a pas mangé une seule.",
+     "voir": "la pyramide de baguettes"
+    },
+    {
+     "who": "hero",
+     "text": "Vous n'aimez pas le pain ?",
+     "voir": "tu en tapes une sur le buffet, elle sonne comme du bois"
+    },
+    {
+     "who": "gaston",
+     "text": "Pas du tout. Ça se coince dans mon dentier.",
+     "voir": "il tapote son dentier"
+    },
+    {
+     "who": "hero",
+     "text": "Mais alors, pourquoi vous en commandez une tous les jours ?",
+     "voir": "toi, perdu"
+    },
+    {
+     "who": "gaston",
+     "text": "Parce que vous me la montez.",
+     "voir": "il te sourit, il a sorti deux tasses"
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu en conclus qu'il te fait grimper six étages exprès. Celui-là, il te déteste avec de l'organisation.",
+     "voir": "tu recules vers l'escalier sans voir les deux tasses"
+    }
+   ]
+  },
+  {
+   "set": "palier",
+   "lien": "tu sors de chez lui et tu vois le sifflet",
+   "cast": {
+    "hero": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "En partant, tu remarques un sifflet en laiton accroché au mur.",
+     "voir": "gros plan sur le sifflet"
+    },
+    {
+     "who": "gaston",
+     "text": "Quarante ans chef de gare ! Un coup court, le train part. Un coup long, on attend, parce qu'il manque quelqu'un.",
+     "voir": "il mime les deux coups"
+    },
+    {
+     "who": "hero",
+     "text": "Et ça marchait vraiment ?",
+     "voir": "tu touches le sifflet"
+    },
+    {
+     "who": "gaston",
+     "text": "Un contrôleur, ça n'oublie jamais un coup long. Vous revenez demain ?",
+     "voir": "la main sur la porte, 74 %"
+    },
+    {
+     "who": "hero",
+     "text": "Ben oui, c'est mon travail.",
+     "voir": "tu commences à descendre"
+    },
+    {
+     "who": "narr",
+     "text": "Il tombe à 30. Tu te dis qu'il est content, parce que demain, il va pouvoir recommencer.",
+     "voir": "30 % à travers la porte qui se ferme"
+    },
+    {
+     "who": "narr",
+     "text": "En descendant, tu cherches quelqu'un, n'importe qui, qui ne te déteste pas. Et là, tu te tournes vers l'écran. Toi, tu es à zéro. C'est normal, on se connaît pas encore.",
+     "voir": "dans l'escalier, tu te tournes vers nous, un 0 % s'affiche en bas de l'écran"
+    },
+    {
+     "who": "narr",
+     "text": "Abonne-toi, et regarde bien le chiffre. Voilà, il vient de prendre un point.",
+     "voir": "0 devient 1, tu lèves le pouce"
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "lien": "tu fais le compte et tu décides d'être parfait",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "En bas des six étages, tu fais le compte : ta grand-mère, ta sœur, ton chien, ton patron, ton client. Leur seul point commun, c'est toi. Donc tu rentres avec un plan : devenir parfait.",
+     "voir": "tu comptes sur tes doigts, puis tu enfiles les gants de vaisselle comme un chirurgien"
+    },
+    {
+     "who": "narr",
+     "text": "Tu commences par ta mère. Quand elle rentre du travail, toute la vaisselle est faite, et elle passe de 40 à 65.",
+     "voir": "la cuisine brille, ta mère s'arrête à la porte"
+    },
+    {
+     "who": "maman",
+     "text": "Qu'est-ce que tu as cassé ?",
+     "voir": "elle compte les assiettes"
+    },
+    {
+     "who": "hero",
+     "text": "Rien, je voulais t'aider. Tiens, je t'ai aussi acheté des fleurs.",
+     "voir": "le bouquet, 80 %"
+    },
+    {
+     "who": "maman",
+     "text": "Des fleurs ? Montre-moi ta langue.",
+     "voir": "elle pose la main sur ton front"
+    },
+    {
+     "who": "narr",
+     "text": "Il te reste une dernière carte, celle qu'aucune mère ne peut détester.",
+     "voir": "tu respires un grand coup"
+    },
+    {
+     "who": "hero",
+     "text": "Maman, je t'aime.",
+     "voir": "silence, tes yeux brillants"
+    },
+    {
+     "who": "maman",
+     "text": "ZOÉ ! APPORTE LE THERMOMÈTRE !",
+     "voir": "99 %, elle te fait asseoir de force"
+    },
+    {
+     "who": "narr",
+     "text": "Tu as 36,8. Elle recommence trois fois, au cas où ce serait le thermomètre qui soit malade.",
+     "voir": "trois thermomètres dans la bouche"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "ta mère te croit malade et t'envoie au lit",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Elle t'envoie quand même au lit à dix-neuf heures, avec une bouillotte. C'est là que ton téléphone vibre, et c'est ta grand-mère. Tu revois son gâteau et son 100 %, et tu laisses sonner.",
+     "voir": "toi bordé jusqu'au menton, l'écran « Mamie », ton pouce qui hésite"
+    },
+    {
+     "who": "zoe",
+     "text": "C'était qui ?",
+     "voir": "Zoé passe la tête par la porte"
+    },
+    {
+     "who": "hero",
+     "text": "Une pub.",
+     "voir": "tu retournes le téléphone"
+    },
+    {
+     "who": "narr",
+     "text": "Elle te laisse un message, mais toi, tu ne l'écoutes pas. Alors approche, je vais te le dire à toi, derrière l'écran.",
+     "voir": "l'icône du message, la lumière baisse"
+    },
+    {
+     "who": "narr",
+     "text": "Dimanche, à 17 h 42, ta grand-mère prend un train pour aller vivre à mille kilomètres d'ici. Et elle voudrait te voir avant.",
+     "voir": "chez Mamie : des cartons, un billet sur la table, elle repose le téléphone"
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "lien": "tu n'as pas répondu, Mamie a appelé ta mère",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Comme tu n'as pas répondu, Mamie a fini par appeler ta mère. Alors le lendemain, ta mère pose ton chocolat devant toi, et elle te demande doucement :",
+     "voir": "ta mère s'assoit en face de toi, son téléphone à la main"
+    },
+    {
+     "who": "maman",
+     "text": "Tu as eu ta grand-mère au téléphone ?",
+     "voir": "elle cherche ton regard"
+    },
+    {
+     "who": "narr",
+     "text": "Tu n'oses pas dire que tu as laissé sonner, alors tu mens.",
+     "voir": "tes yeux partent à gauche"
+    },
+    {
+     "who": "hero",
+     "text": "Oui, oui. On a parlé.",
+     "voir": "le nez dans ton bol"
+    },
+    {
+     "who": "maman",
+     "text": "Et elle t'a tout dit, pour dimanche ?",
+     "voir": "sa cuillère s'arrête"
+    },
+    {
+     "who": "hero",
+     "text": "Oui, oui. Tout.",
+     "voir": "tu te lèves déjà"
+    },
+    {
+     "who": "maman",
+     "text": "Et ça ne te fait rien ?",
+     "voir": "40, 60, 85 %"
+    },
+    {
+     "who": "hero",
+     "text": "Bah non, pourquoi ?",
+     "voir": "tu pars avec ta tartine"
+    },
+    {
+     "who": "narr",
+     "text": "Tu viens de faire une énorme bêtise. Maintenant, ta mère croit que ta grand-mère peut s'en aller, et que tu t'en fiches.",
+     "voir": "ta mère seule à table, 85 %"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "ta mère est montée à 85, tu vas te confier à Théo",
+   "cast": {
+    "hero": "",
+    "theo": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Elle est montée à 85 pour un simple coup de fil. Tu n'en peux plus, alors à midi, devant la boulangerie, tu racontes tout à Théo, et tu fais deux colonnes sur un sachet à pain.",
+     "voir": "le sachet, deux colonnes ; Théo finit les invendus"
+    },
+    {
+     "who": "hero",
+     "text": "Ceux qui me détestent : ma mère, ma grand-mère, ma sœur, mon patron, un monsieur de quatre-vingt-onze ans, et mon chien.",
+     "voir": "tu écris, la colonne déborde"
+    },
+    {
+     "who": "theo",
+     "text": "Et ceux qui t'aiment bien ?",
+     "voir": "Théo, la bouche pleine de pain au chocolat"
+    },
+    {
+     "who": "hero",
+     "text": "Toi. Tu es à 2.",
+     "voir": "2 % au-dessus de Théo"
+    },
+    {
+     "who": "theo",
+     "text": "Frère, viens en coloc avec nous ! On signe dimanche, à 18 heures. Pas de mère, pas de patron, personne sur ton dos.",
+     "voir": "il ouvre grand les bras, ses deux potes derrière : 0 et 1"
+    },
+    {
+     "who": "narr",
+     "text": "Tu imagines une maison entière sans un seul chiffre rouge. Tu dis oui avant même de demander le prix.",
+     "voir": "bulle de pensée : une maison, des zéros en forme de nuages"
+    },
+    {
+     "who": "narr",
+     "text": "Derrière toi, Léa a arrêté de balayer. Elle vient de passer de 30 à 45.",
+     "voir": "Léa immobile avec son balai, 45 %"
+    },
+    {
+     "who": "hero",
+     "text": "Et voilà. Elle aussi, maintenant.",
+     "voir": "tu ajoutes son prénom dans la colonne"
+    }
+   ]
+  },
+  {
+   "set": "appart",
+   "lien": "tu vas partir, tu es de bonne humeur, tu acceptes de jouer",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Comme tu vas bientôt partir, tu es de très bonne humeur. Alors quand Zoé te propose un cache-cache, tu dis oui, même si elle gagne toujours, parce qu'elle rentre dans les tiroirs.",
+     "voir": "tu rentres en sifflotant, Zoé file se cacher"
+    },
+    {
+     "who": "narr",
+     "text": "Sauf qu'aujourd'hui, tu ouvres les yeux, et tu vois un 35 qui flotte au-dessus du placard à balais.",
+     "voir": "35 % à travers la porte du placard"
+    },
+    {
+     "who": "hero",
+     "text": "Trouvée !",
+     "voir": "tu ouvres le placard, Zoé et trois balais"
+    },
+    {
+     "who": "narr",
+     "text": "Tu la trouves sous le lit, derrière le rideau, et même dans le panier à linge, avec une chaussette sur la tête.",
+     "voir": "trois plans rapides, le 35 au-dessus de chaque cachette"
+    },
+    {
+     "who": "zoe",
+     "text": "T'as triché ! À moi de compter !",
+     "voir": "Zoé, la chaussette encore sur la tête"
+    },
+    {
+     "who": "narr",
+     "text": "Pour lui montrer qui est le patron, tu descends te cacher à la cave, derrière la chaudière. Il y fait tellement bon que tu t'endors.",
+     "voir": "tu ronfles contre la chaudière"
+    },
+    {
+     "who": "narr",
+     "text": "Quand tu te réveilles, il fait nuit, et un chiffre court dans tous les sens au-dessus du plafond. 50, 70, 89.",
+     "voir": "le chiffre passe à travers le plafond de la cave"
+    },
+    {
+     "who": "zoe",
+     "text": "C'est plus drôle ! T'es où ?",
+     "voir": "sa voix, puis la porte de la cave s'ouvre"
+    },
+    {
+     "who": "narr",
+     "text": "Elle te met un coup de pied dans le tibia, puis elle s'accroche à ton cou, et elle ne te lâche plus.",
+     "voir": "89 redescend à 35 pendant le câlin"
+    },
+    {
+     "who": "hero",
+     "text": "Quelle mauvaise perdante.",
+     "voir": "tu lui tapotes le dos, tu n'as rien compris"
+    }
+   ]
+  },
+  {
+   "set": "voiture",
+   "lien": "tu as disparu deux heures, ta mère veut te rendre débrouillard",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quand ta mère apprend que tu as disparu deux heures dans une cave, elle décide que tu dois apprendre à te débrouiller tout seul. Le lendemain, elle t'assoit au volant.",
+     "voir": "elle te met les clés dans la main ; dans la voiture, elle s'agrippe au tableau de bord, 60 %"
+    },
+    {
+     "who": "narr",
+     "text": "Tu n'as pas besoin de compteur, parce que tu as son chiffre. En première, elle est à 60. En deuxième, elle est à 80. En troisième, elle prie.",
+     "voir": "le chiffre suit le levier de vitesse"
+    },
+    {
+     "who": "narr",
+     "text": "Un téléphone sonne dans son sac, et tu regardes de quel côté ça vient.",
+     "voir": "tes yeux quittent la route"
+    },
+    {
+     "who": "maman",
+     "text": "Jamais ! On ne répond jamais au volant ! Même si c'est moi qui t'appelle !",
+     "voir": "95 %, elle te remet la tête droite"
+    },
+    {
+     "who": "narr",
+     "text": "Tu piles, tu cales, et tu te retrouves en travers du carrefour. Onze voitures klaxonnent, et onze conducteurs t'insultent.",
+     "voir": "plongée sur le carrefour bloqué"
+    },
+    {
+     "who": "narr",
+     "text": "Tu lèves les yeux pour voir leurs chiffres : zéro, zéro, zéro, zéro.",
+     "voir": "onze visages furieux, onze zéros"
+    },
+    {
+     "who": "hero",
+     "text": "Eux, ils me traitent de tous les noms, et ils me détestent pas du tout. Ils sont adorables, en fait.",
+     "voir": "tu leur fais coucou, ils klaxonnent plus fort"
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "lien": "les onze zéros te donnent la preuve, tu annonces ton départ",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Pour toi, c'est la preuve qu'il manquait : même des inconnus en colère t'aiment plus que ta famille. Alors le soir, tu attends que tout le monde soit assis pour annoncer la nouvelle.",
+     "voir": "la table, la soupe, les trois chiffres rouges autour de toi"
+    },
+    {
+     "who": "hero",
+     "text": "Dimanche, je pars vivre en coloc avec Théo.",
+     "voir": "tu souris, fier"
+    },
+    {
+     "who": "maman",
+     "text": "Dimanche ? Tu as vraiment choisi dimanche ?",
+     "voir": "la louche s'arrête en l'air"
+    },
+    {
+     "who": "hero",
+     "text": "Bah oui, à 18 heures. Pourquoi, tu avais prévu un truc ?",
+     "voir": "toi, innocent"
+    },
+    {
+     "who": "maman",
+     "text": "Non. C'est très bien. Je suis très contente pour toi.",
+     "voir": "97 %, elle sourit avec la bouche seulement"
+    },
+    {
+     "who": "narr",
+     "text": "Elle prend un torchon et elle essuie une assiette. La même assiette, pendant quatre minutes.",
+     "voir": "l'horloge tourne, l'assiette brille"
+    },
+    {
+     "who": "zoe",
+     "text": "De toute façon, moi, je prends ta chambre !",
+     "voir": "90 %, elle part en claquant la porte"
+    },
+    {
+     "who": "narr",
+     "text": "Quand tu vas faire ton sac, Biscuit est couché dedans. Tu le sors, il y retourne.",
+     "voir": "le chien dans le sac, 100 %"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "tu pars, donc tu démissionnes",
+   "cast": {
+    "hero": "",
+    "marco": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Puisque tu pars, il faut prévenir ton patron. Le vendredi, tu arrives à la boulangerie avec une nouvelle règle : au-dessus de 50, les gens sortent de ta vie.",
+     "voir": "tu pousses la porte, décidé, Biscuit sur les talons"
+    },
+    {
+     "who": "hero",
+     "text": "Marco, j'arrête. Demain, c'est mon dernier jour.",
+     "voir": "tu poses ton tablier sur le comptoir"
+    },
+    {
+     "who": "narr",
+     "text": "Il monte de 12 à 85 sans dire un mot, puis il se retourne vers son four.",
+     "voir": "de dos, il regarde dans le four"
+    },
+    {
+     "who": "marco",
+     "text": "Parfait ! Ça va me faire des vacances !",
+     "voir": "sa voix déraille"
+    },
+    {
+     "who": "lea",
+     "text": "Marco, il est vide, le four.",
+     "voir": "Léa se penche, le four est vide"
+    },
+    {
+     "who": "marco",
+     "text": "JE SAIS QU'IL EST VIDE !",
+     "voir": "il s'essuie les yeux avec son tablier plein de farine"
+    },
+    {
+     "who": "narr",
+     "text": "Tu lui rends le casque. Il le regarde longtemps, et il te le remet sur la tête.",
+     "voir": "il attache lui-même la sangle"
+    },
+    {
+     "who": "marco",
+     "text": "Garde-le. Tu vas bien traverser des rues, là-bas.",
+     "voir": "12 %, il te tape sur le casque"
+    },
+    {
+     "who": "narr",
+     "text": "Dehors, Léa te rattrape avec un sachet. Elle est passée de 45 à 70.",
+     "voir": "Léa court, le sachet à la main"
+    },
+    {
+     "who": "lea",
+     "text": "Tiens, des croissants. Ils étaient trop cuits, on allait les jeter.",
+     "voir": "elle te les met dans les mains et regarde ses chaussures"
+    },
+    {
+     "who": "narr",
+     "text": "Ils sont parfaits, et ils sont encore chauds. Tu penses qu'elle se débarrasse de ses invendus.",
+     "voir": "la vapeur sort du sachet, Léa te regarde partir"
+    }
+   ]
+  },
+  {
+   "set": "coloc",
+   "lien": "tu emportes les croissants de Léa à la coloc",
+   "cast": {
+    "hero": "",
+    "theo": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu emportes le sachet, parce que ce soir, tu visites enfin ta future maison. Théo mange tous les croissants, et il jette le sachet dans l'évier, entre quatorze assiettes et une chaussure.",
+     "voir": "le sachet tombe dans la mousse, la chaussure dépasse"
+    },
+    {
+     "who": "theo",
+     "text": "Ici, il y a une seule règle : personne ne demande rien à personne.",
+     "voir": "il s'écroule dans le canapé"
+    },
+    {
+     "who": "narr",
+     "text": "En échange, il te tend une part de pizza froide. Tu mords dedans, et l'olive part du mauvais côté. Tu deviens rouge, puis bleu.",
+     "voir": "tu te tiens la gorge, tu fais des signes"
+    },
+    {
+     "who": "narr",
+     "text": "Tu regardes leurs chiffres, et ils n'ont pas bougé. 2, zéro, et 1.",
+     "voir": "trois dos devant la télé"
+    },
+    {
+     "who": "theo",
+     "text": "Kevin, monte le son, il tousse.",
+     "voir": "le volume grimpe"
+    },
+    {
+     "who": "narr",
+     "text": "Tu te jettes tout seul sur le dossier du canapé, l'olive ressort, et elle atterrit dans la plante.",
+     "voir": "l'olive traverse la pièce"
+    },
+    {
+     "who": "hero",
+     "text": "Elle est super, cette maison.",
+     "voir": "tu reprends ton souffle, le sourire tordu"
+    },
+    {
+     "who": "narr",
+     "text": "Tu le répètes une deuxième fois, parce que la première, tu n'y as pas trop cru.",
+     "voir": "tu hoches la tête, seul"
+    }
+   ]
+  },
+  {
+   "set": "entree",
+   "lien": "tu rentres la gorge en feu ; Mamie est venue car tu n'as pas répondu",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu rentres chez toi la gorge en feu, et quelqu'un t'attend devant la porte, assis sur les marches. Tu vois le 100 % avant de voir le manteau.",
+     "voir": "la cage d'escalier, tu te tiens la gorge, le chiffre d'abord, Mamie ensuite"
+    },
+    {
+     "who": "mamie",
+     "text": "Je passais juste. J'ai fait trop de gratin.",
+     "voir": "elle lève un sac, le plat est encore tiède"
+    },
+    {
+     "who": "narr",
+     "text": "Elle habite à quarante minutes de bus. Personne ne passe juste, à quarante minutes de bus.",
+     "voir": "son ticket de bus dépasse de sa poche"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu as eu mes messages, mon grand ?",
+     "voir": "elle te regarde par-dessus le sac"
+    },
+    {
+     "who": "narr",
+     "text": "Il y en a trois, et tu n'en as écouté aucun. Là encore, tu pourrais le dire.",
+     "voir": "l'écran : 3 messages"
+    },
+    {
+     "who": "hero",
+     "text": "Oui, oui.",
+     "voir": "tu regardes tes pieds"
+    },
+    {
+     "who": "mamie",
+     "text": "Ah. Et dimanche, tu fais quoi ?",
+     "voir": "elle attend, 100 %"
+    },
+    {
+     "who": "hero",
+     "text": "Je signe pour ma coloc, à 18 heures.",
+     "voir": "tu souris trop fort"
+    },
+    {
+     "who": "mamie",
+     "text": "C'est bien, ça. C'est très bien.",
+     "voir": "elle te remet ta capuche bien droite"
+    },
+    {
+     "who": "narr",
+     "text": "Elle voudrait dire autre chose, mais ton téléphone sonne. C'est Théo, et tu décroches.",
+     "voir": "tu te détournes, elle referme la bouche"
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "lien": "Mamie repart sans avoir parlé",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Elle remonte dans son bus. Comme à chaque fois qu'elle s'en va, elle souffle sur la vitre et elle dessine un petit bonhomme.",
+     "voir": "la buée, son doigt, le bonhomme qui sourit"
+    },
+    {
+     "who": "narr",
+     "text": "D'habitude, toi, tu en dessines un de l'autre côté. Ce soir, tu parles au téléphone, et tu lui tournes le dos.",
+     "voir": "le bonhomme tout seul sur la vitre, le bus s'en va"
+    },
+    {
+     "who": "narr",
+     "text": "Et dans le sac du gratin, elle a oublié son téléphone.",
+     "voir": "gros plan : le téléphone entre le plat et la serviette"
+    }
+   ]
+  },
+  {
+   "set": "palier",
+   "lien": "il te reste une personne à prévenir",
+   "cast": {
+    "hero": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il te reste une seule personne à prévenir, alors le lendemain, tu montes une dernière fois les six étages. Monsieur Gaston a mis une chemise, et il a sorti deux tasses.",
+     "voir": "la table dressée, vingt-deux baguettes derrière"
+    },
+    {
+     "who": "hero",
+     "text": "Lundi, ce sera quelqu'un d'autre qui vous montera le pain.",
+     "voir": "tu restes sur le paillasson"
+    },
+    {
+     "who": "narr",
+     "text": "Il passe de 74 à 99. Il range une des deux tasses.",
+     "voir": "la tasse retourne dans le placard"
+    },
+    {
+     "who": "gaston",
+     "text": "Quelqu'un d'autre. Très bien. Vous avez deux minutes, quand même ?",
+     "voir": "il se tient à la chaise"
+    },
+    {
+     "who": "hero",
+     "text": "Désolé, je suis pressé, j'ai mes cartons à faire.",
+     "voir": "tu regardes l'heure"
+    },
+    {
+     "who": "narr",
+     "text": "Alors il décroche le sifflet du mur, et il te le met dans la main.",
+     "voir": "le clou vide sur le mur"
+    },
+    {
+     "who": "hero",
+     "text": "Mais vous l'avez gardé toute votre vie !",
+     "voir": "le sifflet dans ta paume"
+    },
+    {
+     "who": "gaston",
+     "text": "Il sert à attendre les gens. Moi, je n'attends plus personne.",
+     "voir": "il referme tes doigts dessus"
+    },
+    {
+     "who": "narr",
+     "text": "Tu descends les six étages, et à travers le plafond, le 99 ne bouge pas.",
+     "voir": "tu lèves la tête dans l'escalier"
+    }
+   ]
+  },
+  {
+   "set": "coloc_nuit",
+   "lien": "tu ranges le sifflet, Théo t'invite",
+   "cast": {
+    "hero": "",
+    "theo": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans la rue, tu ranges le sifflet dans ta poche, et ton téléphone vibre : Théo fait une fête à la coloc pour ton arrivée. Il y a quarante personnes, et quarante zéros.",
+     "voir": "le sifflet dans la poche, puis la foule, les zéros comme des ballons"
+    },
+    {
+     "who": "narr",
+     "text": "C'est exactement ce que tu voulais, alors tu montes sur la table pour danser. La table, elle, ne voulait pas.",
+     "voir": "la table se plie, tu disparais"
+    },
+    {
+     "who": "narr",
+     "text": "Ta cheville fait un bruit de chips. Tu fermes les yeux, et tu attends que quelqu'un te crie dessus.",
+     "voir": "toi par terre, les yeux fermés, comme avant la carafe"
+    },
+    {
+     "who": "narr",
+     "text": "Personne ne crie. Tu rouvres les yeux : zéro, zéro, zéro.",
+     "voir": "les gens dansent autour de toi"
+    },
+    {
+     "who": "theo",
+     "text": "Frère, tu peux souffrir un peu plus à gauche ? T'es devant l'enceinte.",
+     "voir": "il t'enjambe avec un verre"
+    },
+    {
+     "who": "narr",
+     "text": "C'est la première fois de ta vie que personne ne te crie dessus. Et tu ne pensais pas que ça te manquerait.",
+     "voir": "toi contre le mur, la main sur la cheville"
+    }
+   ]
+  },
+  {
+   "set": "route_nuit",
+   "lien": "ta cheville cassée et Théo qui ne te ramène pas",
+   "cast": {
+    "hero": "",
+    "marco": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Théo a promis de te ramener « dans cinq minutes ». C'était il y a une heure, alors tu rentres à pied, en sweat, par moins quatre.",
+     "voir": "tu boites sous un lampadaire, de la buée"
+    },
+    {
+     "who": "narr",
+     "text": "Trente voitures te dépassent, et aucune ne ralentit. Sur les trente toits, il y a trente zéros.",
+     "voir": "les phares défilent"
+    },
+    {
+     "who": "narr",
+     "text": "Et puis une camionnette pile juste devant toi, et tu vois un 96 descendre en pantoufles.",
+     "voir": "le 96 % d'abord, puis Marco en pantoufles"
+    },
+    {
+     "who": "marco",
+     "text": "T'ES DEHORS EN SWEAT ?! PAR MOINS QUATRE ?! ET C'EST QUOI, CETTE CHEVILLE ?!",
+     "voir": "il enlève son manteau en criant"
+    },
+    {
+     "who": "narr",
+     "text": "Il allait faire son pain, comme toutes les nuits. Il te met son manteau sur les épaules, et il te hurle dessus pendant onze kilomètres.",
+     "voir": "la camionnette vue de côté, il crie, le chauffage à fond"
+    },
+    {
+     "who": "marco",
+     "text": "ET MANGE CE CROISSANT !",
+     "voir": "le croissant tendu"
+    },
+    {
+     "who": "narr",
+     "text": "Tu regardes le croissant, tu regardes son 96, et pour la première fois, ton calcul ne tombe pas juste.",
+     "voir": "ta tête change"
+    },
+    {
+     "who": "hero",
+     "text": "S'il me déteste autant… pourquoi c'est le seul qui s'est arrêté ?",
+     "voir": "tout bas, vers la vitre"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_nuit",
+   "lien": "Marco te dépose chez toi",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il te dépose à deux heures du matin, et tu rentres sur la pointe d'un seul pied. Derrière la porte de la cuisine, il y a un 94 dans le noir.",
+     "voir": "les phares de la camionnette s'éloignent, 94 % à travers la porte"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ouvres, ta mère te voit entier, et elle retombe à 40.",
+     "voir": "elle allume, le chiffre chute"
+    },
+    {
+     "who": "maman",
+     "text": "Je buvais un verre d'eau.",
+     "voir": "elle est assise en robe de chambre, les mains vides"
+    },
+    {
+     "who": "narr",
+     "text": "Il n'y a pas de verre sur la table.",
+     "voir": "la table vide"
+    },
+    {
+     "who": "narr",
+     "text": "Elle voit ta cheville, elle met des glaçons dans un torchon, et elle le tient dessus jusqu'à ce que les glaçons soient fondus.",
+     "voir": "ses mains sur le torchon, la flaque au sol"
+    },
+    {
+     "who": "maman",
+     "text": "Tu mangeras bien, là-bas ?",
+     "voir": "elle ne lève pas la tête"
+    },
+    {
+     "who": "hero",
+     "text": "Oui, Maman.",
+     "voir": "tu regardes son 40"
+    },
+    {
+     "who": "narr",
+     "text": "Tu vas te coucher avec une question : est-ce qu'on attend quelqu'un jusqu'à deux heures du matin quand on le déteste ?",
+     "voir": "le couloir, la lumière sous la porte"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "la question t'a empêché de dormir",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu n'as pas dormi, tu n'as pas trouvé la réponse, et c'est déjà dimanche, 16 h 40. Tout à l'heure, ta mère t'a dit : « Je l'emmène maintenant. Tu es sûr que tu ne veux pas venir ? »",
+     "voir": "toi entre les cartons ; souvenir : ta mère en manteau à la porte, les clés à la main"
+    },
+    {
+     "who": "narr",
+     "text": "Tu as cru qu'elle parlait de la voiture, au garage. Tu as répondu : « Non, j'ai mes cartons. »",
+     "voir": "toi dans tes cartons, sans lever les yeux"
+    },
+    {
+     "who": "narr",
+     "text": "Il t'en reste un à descendre. Il est beaucoup trop lourd, et au-dessus, il y a écrit 90 %.",
+     "voir": "le carton, 90 % qui flotte"
+    },
+    {
+     "who": "hero",
+     "text": "Zoé, sors de là.",
+     "voir": "les mains sur les hanches"
+    },
+    {
+     "who": "zoe",
+     "text": "Y a pas de Zoé. C'est des livres.",
+     "voir": "la voix dans le carton"
+    },
+    {
+     "who": "hero",
+     "text": "Les livres, ça renifle pas.",
+     "voir": "tu ouvres le carton"
+    },
+    {
+     "who": "narr",
+     "text": "Elle est assise sur tes pulls, avec son pyjama, sa brosse à dents et un yaourt.",
+     "voir": "Zoé en boule, tout serré contre elle"
+    },
+    {
+     "who": "zoe",
+     "text": "Le yaourt, c'est pour toi. C'est le dernier.",
+     "voir": "elle te le tend"
+    },
+    {
+     "who": "narr",
+     "text": "Tu enlèves tes lunettes, parce que tu ne vois plus très bien, d'un coup.",
+     "voir": "tu t'essuies les yeux avec ta manche"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "Zoé prend tes lunettes et grimpe sur tes cartons",
+   "cast": {
+    "hero": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Zoé les met sur son nez, et elle grimpe tout en haut de tes cartons pour jouer à la dame.",
+     "voir": "elle est debout sur quatre cartons empilés, elle prend la pose"
+    },
+    {
+     "who": "narr",
+     "text": "La pile est juste au bord de l'escalier, et elle se met à pencher.",
+     "voir": "les cartons glissent, l'escalier raide derrière"
+    },
+    {
+     "who": "hero",
+     "text": "DESCENDS DE LÀ ! MAIS T'ES MALADE ?!",
+     "voir": "tu plonges et tu l'attrapes par la capuche"
+    },
+    {
+     "who": "narr",
+     "text": "Le carton du dessus dévale tout l'escalier. Zoé, elle, pend au bout de ta main.",
+     "voir": "le carton rebondit de marche en marche, Zoé suspendue par la capuche"
+    },
+    {
+     "who": "zoe",
+     "text": "Hé, t'as un chiffre, toi aussi ! T'es monté à 98 quand t'as crié !",
+     "voir": "vue subjective de Zoé : 98 % au-dessus de toi"
+    },
+    {
+     "who": "hero",
+     "text": "N'importe quoi, je te déteste pas ! J'ai juste eu peur de te…",
+     "voir": "tu t'arrêtes, la bouche ouverte"
+    },
+    {
+     "who": "narr",
+     "text": "Tu viens de crier exactement comme ta mère. Tu viens de l'attraper par la capuche, exactement comme Marco.",
+     "voir": "coupes rapides : la carafe, la main de Marco, ta main"
+    },
+    {
+     "who": "hero",
+     "text": "J'ai eu peur de te perdre.",
+     "voir": "tu la serres contre toi"
+    }
+   ]
+  },
+  {
+   "set": "souvenirs",
+   "lien": "tu as crié comme ta mère, tout se remet à l'endroit",
+   "cast": {
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Alors tout te revient, mais dans le bon sens cette fois.",
+     "voir": "les chiffres défilent et changent de couleur, du rouge au doré"
+    },
+    {
+     "who": "narr",
+     "text": "Marco ne détestait pas tes cheveux, il avait peur pour ce qu'il y a dessous.",
+     "voir": "le casque : 78, 12, 78, 12"
+    },
+    {
+     "who": "narr",
+     "text": "Zoé n'était pas mauvaise perdante, elle t'a cherché toute seule dans le noir pendant deux heures.",
+     "voir": "la cave, 89 %, le câlin"
+    },
+    {
+     "who": "narr",
+     "text": "Monsieur Gaston n'aime pas le pain. Il aime bien que quelqu'un monte.",
+     "voir": "les deux tasses que tu n'avais pas vues"
+    },
+    {
+     "who": "narr",
+     "text": "Ta mère ne buvait pas de verre d'eau, elle t'attendait.",
+     "voir": "la table vide, la chaise face à la porte"
+    },
+    {
+     "who": "narr",
+     "text": "Et les onze conducteurs étaient à zéro, parce que si tu disparaissais demain, ils ne le sauraient même pas.",
+     "voir": "les onze zéros s'éteignent un par un"
+    },
+    {
+     "who": "narr",
+     "text": "Il reste juste une personne que tu ne comprends pas.",
+     "voir": "Mamie et son gâteau, 100 %"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "il reste une seule personne que tu ne comprends pas",
+   "cast": {
+    "hero": "",
+    "zoe": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "Mamie, elle est à cent tout le temps. Même quand je risque rien. Pourquoi elle aurait peur de me perdre ?",
+     "voir": "tu réfléchis à voix haute"
+    },
+    {
+     "who": "zoe",
+     "text": "Bah, parce qu'elle part aujourd'hui.",
+     "voir": "elle remet son bonnet, comme si c'était évident"
+    },
+    {
+     "who": "hero",
+     "text": "Elle part où ?",
+     "voir": "tu te figes"
+    },
+    {
+     "who": "zoe",
+     "text": "Vivre au bord de la mer, chez sa sœur. T'as dit à Maman que tu savais.",
+     "voir": "elle te regarde, étonnée"
+    },
+    {
+     "who": "hero",
+     "text": "J'ai menti. J'avais laissé sonner.",
+     "voir": "tout petit"
+    },
+    {
+     "who": "zoe",
+     "text": "Ah. Nous, on croyait que tu t'en fichais.",
+     "voir": "35, 60, elle baisse les yeux"
+    },
+    {
+     "who": "narr",
+     "text": "Tu prends ton téléphone, et cette fois, tu appuies sur le premier message.",
+     "voir": "ton pouce sur l'écran"
+    },
+    {
+     "who": "mamie",
+     "text": "C'est Mamie. J'ai vendu la maison, l'escalier est trop dur pour moi. Mon train est dimanche, à 17 h 42.",
+     "voir": "Mamie chez elle, entre les cartons"
+    },
+    {
+     "who": "mamie",
+     "text": "C'est encore moi. C'est pas grave si tu es occupé.",
+     "voir": "la même pièce, plus vide"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu dois avoir plein de choses à faire. Je voulais juste te dire au revoir en vrai.",
+     "voir": "la pièce vide, il ne reste que la chaise"
+    },
+    {
+     "who": "narr",
+     "text": "Tu la rappelles, et ça sonne dans ta cuisine, au fond du sac de gratin.",
+     "voir": "le sac qui vibre sur la table"
+    },
+    {
+     "who": "hero",
+     "text": "Je vais appeler Maman !",
+     "voir": "tu composes, le téléphone à l'oreille"
+    },
+    {
+     "who": "zoe",
+     "text": "Elle conduit. Elle répond jamais au volant. Même si c'est toi.",
+     "voir": "vous vous regardez"
+    },
+    {
+     "who": "narr",
+     "text": "Zoé te remet les lunettes sur le nez. Il est 17 h 02, et la gare est à douze kilomètres.",
+     "voir": "les lunettes, puis l'horloge : 17 h 02"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "il faut une voiture, Marco est en face",
+   "cast": {
+    "hero": "",
+    "marco": "",
+    "lea": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu traverses la rue sur une jambe, avec ta sœur, ton chien et un sac de gratin, et tu pousses la porte de Marco.",
+     "voir": "la clochette, tout le monde se retourne"
+    },
+    {
+     "who": "hero",
+     "text": "Marco, j'ai besoin de vous. Ma grand-mère s'en va, et je lui ai pas dit au revoir.",
+     "voir": "essoufflé, il y a douze clients dans la file"
+    },
+    {
+     "who": "narr",
+     "text": "Il ne pose aucune question. Il donne la pince à baguettes au premier client de la file.",
+     "voir": "la pince dans la main du client ébahi"
+    },
+    {
+     "who": "marco",
+     "text": "C'est vous le patron. Un euro dix la tradition. Léa, prends le vélo !",
+     "voir": "il saute par-dessus le comptoir"
+    }
+   ]
+  },
+  {
+   "set": "camionnette",
+   "lien": "Marco vous emmène",
+   "cast": {
+    "hero": "",
+    "marco": "",
+    "lea": "",
+    "zoe": "",
+    "theo": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans la camionnette, ton téléphone sonne. C'est Théo.",
+     "voir": "tous serrés à l'avant, le chien sur les genoux"
+    },
+    {
+     "who": "theo",
+     "text": "Allô, t'es où ? Si t'es pas là à 18 heures, on donne ta chambre à un autre.",
+     "voir": "Théo sur le canapé, au téléphone"
+    },
+    {
+     "who": "hero",
+     "text": "Donne-la.",
+     "voir": "sans hésiter"
+    },
+    {
+     "who": "theo",
+     "text": "OK.",
+     "voir": "il raccroche et reprend sa manette"
+    },
+    {
+     "who": "narr",
+     "text": "Il a raccroché, et il n'a même pas demandé pourquoi.",
+     "voir": "tu regardes l'écran éteint, puis Marco qui double un bus"
+    },
+    {
+     "who": "narr",
+     "text": "À 17 h 24, vous arrivez sur le pont, et tout est bouché, parce qu'un camion s'est mis en travers. La gare est juste de l'autre côté.",
+     "voir": "le pont, les voitures à l'arrêt, l'horloge de la gare au loin"
+    },
+    {
+     "who": "lea",
+     "text": "Le vélo ! Monte derrière !",
+     "voir": "Léa sort le vélo de livraison"
+    },
+    {
+     "who": "narr",
+     "text": "Léa pédale, toi tu es sur le porte-bagages, Zoé est dans le panier à pain, et Biscuit court devant.",
+     "voir": "l'équipage entier file entre les voitures"
+    },
+    {
+     "who": "marco",
+     "text": "LE CAAASQUE !",
+     "voir": "Marco, debout sur le toit de la camionnette, lance le casque"
+    },
+    {
+     "who": "narr",
+     "text": "Tu l'attrapes au vol, tu le mets, et loin derrière toi, tu le vois passer de 97 à 12.",
+     "voir": "le petit 12 % au-dessus de Marco, il lève le poing"
+    }
+   ]
+  },
+  {
+   "set": "gare",
+   "lien": "vous arrivez à la gare",
+   "cast": {
+    "hero": "",
+    "lea": "",
+    "zoe": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "17 h 38. La gare a vingt voies, le grand panneau est en panne, et il y a mille personnes.",
+     "voir": "le hall immense, le panneau noir"
+    },
+    {
+     "who": "zoe",
+     "text": "On la trouvera jamais !",
+     "voir": "Zoé te tire par la manche"
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu repenses au placard à balais. À cache-cache, personne ne pouvait t'échapper.",
+     "voir": "éclair : le 35 à travers la porte du placard"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu grimpes sur un banc, et tu regardes à travers les murs, à travers les trains. Zéro, zéro, 3, zéro.",
+     "voir": "vue subjective : des centaines de zéros"
+    },
+    {
+     "who": "narr",
+     "text": "Et tout au bout de la gare, derrière quatre trains, il y a un 100.",
+     "voir": "le seul chiffre rouge, minuscule"
+    },
+    {
+     "who": "hero",
+     "text": "ELLE EST LÀ !",
+     "voir": "tu sautes du banc, tu atterris sur la mauvaise cheville"
+    },
+    {
+     "who": "lea",
+     "text": "Appuie-toi sur moi !",
+     "voir": "elle passe ton bras sur ses épaules, vous courez"
+    }
+   ]
+  },
+  {
+   "set": "quai",
+   "lien": "tu as trouvé le 100",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "controleur": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "17 h 41. Elle est assise derrière la vitre, et elle regarde l'entrée du quai. Elle est toujours à 100.",
+     "voir": "Mamie à la fenêtre ; dehors, ta mère de dos, un mouchoir à la main"
+    },
+    {
+     "who": "narr",
+     "text": "Elle regarde sa montre, puis elle regarde ses mains. Et son chiffre se met à descendre. 80, 50, 20.",
+     "voir": "le chiffre tombe, elle ne regarde plus dehors"
+    },
+    {
+     "who": "hero",
+     "text": "Non, non, non ! Pourquoi ça baisse ?!",
+     "voir": "tu cours en boitant"
+    },
+    {
+     "who": "narr",
+     "text": "Parce qu'on n'a plus peur de perdre quelqu'un, quand on croit qu'on l'a déjà perdu.",
+     "voir": "20 %, elle tire le petit rideau"
+    },
+    {
+     "who": "narr",
+     "text": "Le contrôleur donne un coup de sifflet, un coup court. Les portes claquent, et le train commence à avancer.",
+     "voir": "le sifflet, les roues"
+    },
+    {
+     "who": "narr",
+     "text": "Il te reste cinquante mètres et une seule jambe. Et dans ta poche, il te reste le sifflet de Monsieur Gaston.",
+     "voir": "ta main sort le sifflet en laiton"
+    },
+    {
+     "who": "narr",
+     "text": "Tu prends ta respiration, et tu souffles. Un coup long.",
+     "voir": "le son traverse la gare, tout le monde se tourne"
+    },
+    {
+     "who": "controleur",
+     "text": "ON ATTEND ! IL MANQUE QUELQU'UN !",
+     "voir": "le contrôleur, réflexe, le bras levé ; le train s'arrête en grinçant"
+    }
+   ]
+  },
+  {
+   "set": "quai",
+   "lien": "le train s'arrête, mais le rideau est tiré",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Ta mère s'écarte pour te laisser la place, mais le rideau est tiré, et Mamie ne t'entend pas.",
+     "voir": "tu tapes à la vitre, le bruit de la gare couvre tout"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu souffles sur la vitre, et avec ton doigt, tu dessines un petit bonhomme.",
+     "voir": "la buée, le bonhomme de travers"
+    },
+    {
+     "who": "narr",
+     "text": "Le rideau s'ouvre. Mamie regarde le bonhomme, puis elle te regarde toi. 20, 60, 100.",
+     "voir": "son visage derrière le dessin"
+    },
+    {
+     "who": "narr",
+     "text": "Et elle en dessine un deuxième, juste à côté.",
+     "voir": "les deux bonshommes côte à côte"
+    }
+   ]
+  },
+  {
+   "set": "train",
+   "lien": "elle ouvre, tu montes",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "Mamie, j'ai pas écouté tes messages. J'ai dit que si, mais c'était faux. Je croyais que tu me détestais.",
+     "voir": "tu es monté, à bout de souffle"
+    },
+    {
+     "who": "mamie",
+     "text": "Te détester ? Mais qui t'a mis une idée pareille dans la tête ?",
+     "voir": "elle prend ton visage dans ses mains"
+    },
+    {
+     "who": "hero",
+     "text": "Les lunettes ! Tu étais à cent !",
+     "voir": "tu montres les lunettes"
+    },
+    {
+     "who": "mamie",
+     "text": "Mais enfin, tu n'as pas lu la notice ?",
+     "voir": "elle rit et pleure en même temps"
+    },
+    {
+     "who": "hero",
+     "text": "Quelle notice ?",
+     "voir": "sur le quai, Biscuit regarde ailleurs"
+    },
+    {
+     "who": "narr",
+     "text": "Tu lui promets de venir le premier dimanche de chaque mois. Elle te regarde longtemps, pour voir si c'est encore un « oui, oui ».",
+     "voir": "ses yeux plissés"
+    },
+    {
+     "who": "hero",
+     "text": "Cette fois, c'est vrai. Demande à ta vitre.",
+     "voir": "tu montres les deux bonshommes"
+    },
+    {
+     "who": "narr",
+     "text": "Elle descend à 70, à 30, et puis à zéro. Pas le zéro de quelqu'un qui s'en fiche. Le zéro de quelqu'un qui sait que tu reviendras.",
+     "voir": "le zéro devient doré"
+    },
+    {
+     "who": "narr",
+     "text": "C'est un très beau moment, et c'est pile à ce moment-là que les portes se ferment.",
+     "voir": "les portes claquent derrière toi"
+    },
+    {
+     "who": "maman",
+     "text": "MAIS T'ES MALADE ?! DESCENDS DE CE TRAIN !",
+     "voir": "sur le quai, ta mère court à côté du wagon, 98 % ; Zoé, Léa et le chien derrière elle"
+    },
+    {
+     "who": "mamie",
+     "text": "Bon. Le prochain arrêt est dans une heure. Il reste du gratin ?",
+     "voir": "elle regarde ton sac"
+    },
+    {
+     "who": "hero",
+     "text": "Il est même encore dans son sac. Avec ton téléphone.",
+     "voir": "tu sors le plat, puis le téléphone"
+    }
+   ]
+  },
+  {
+   "set": "train_nuit",
+   "lien": "les portes se sont fermées sur toi",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dehors, la nuit tombe. Vous mangez le gratin froid, avec une seule fourchette pour deux.",
+     "voir": "la vitre noire, vos reflets"
+    },
+    {
+     "who": "mamie",
+     "text": "Prête-moi ces lunettes, que je te regarde.",
+     "voir": "elle les pose sur son nez"
+    },
+    {
+     "who": "hero",
+     "text": "Alors ? Je suis à combien ?",
+     "voir": "tu te redresses"
+    },
+    {
+     "who": "mamie",
+     "text": "À cent, mon grand.",
+     "voir": "elle sourit, ses yeux brillent"
+    },
+    {
+     "who": "narr",
+     "text": "Elle garde les lunettes, et elle regarde la nuit passer.",
+     "voir": "les lumières défilent sur les verres"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu sais, à l'hôpital, ton Papi les portait encore. Je lui ai demandé : « Alors, je suis à combien ? » Il m'a dit : « À zéro. »",
+     "voir": "souvenir sépia : Papi dans son lit, les lunettes sur le nez"
+    },
+    {
+     "who": "hero",
+     "text": "À zéro ? Et tu l'as mal pris ?",
+     "voir": "la fourchette en l'air"
+    },
+    {
+     "who": "mamie",
+     "text": "Sur le moment, oui ! Mais il a ajouté : « C'est que tu sais que je reste. »",
+     "voir": "sa main sur la vitre"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne trouves rien à répondre, alors tu lui laisses la dernière bouchée.",
+     "voir": "tu lui tends la fourchette"
+    }
+   ]
+  },
+  {
+   "set": "quai_nuit",
+   "lien": "le premier arrêt, une heure plus tard",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Au premier arrêt, il n'y a qu'une seule personne sur le quai. C'est ta mère. Elle a roulé si vite qu'elle est arrivée avant le train.",
+     "voir": "ta mère sous un lampadaire ; Zoé et Biscuit dorment dans la voiture mal garée"
+    },
+    {
+     "who": "hero",
+     "text": "Maman, je suis désolé. Je t'ai dit que je savais, mais je savais rien du tout.",
+     "voir": "tu descends en boitant"
+    },
+    {
+     "who": "narr",
+     "text": "Tu attends qu'elle te crie dessus, et franchement, tu l'aurais mérité. Mais elle te remet ta capuche bien droite, comme Mamie.",
+     "voir": "ses mains sur ta capuche"
+    },
+    {
+     "who": "maman",
+     "text": "On rentre à la maison ?",
+     "voir": "40 %, elle ne demande pas laquelle"
+    },
+    {
+     "who": "hero",
+     "text": "Oui. À la maison.",
+     "voir": "tu montes devant"
+    },
+    {
+     "who": "narr",
+     "text": "Sur la route, à chaque fois qu'elle freine, elle met son bras devant toi. Tu as pourtant une ceinture.",
+     "voir": "le bras, la ceinture"
+    },
+    {
+     "who": "narr",
+     "text": "Avant, tu aurais râlé. Ce soir, tu laisses le bras.",
+     "voir": "tu regardes le bras et tu souris"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "tu répares ce que tu as quitté",
+   "cast": {
+    "hero": "",
+    "marco": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu as aussi quitté deux autres personnes cette semaine. Alors le lendemain, tu commences par la boulangerie.",
+     "voir": "tu respires un grand coup, la clochette"
+    },
+    {
+     "who": "hero",
+     "text": "Marco, je peux revenir travailler ?",
+     "voir": "devant le comptoir"
+    },
+    {
+     "who": "marco",
+     "text": "Trop tard, j'ai déjà quelqu'un ! Un client. Il a vendu quarante baguettes hier, il veut plus partir.",
+     "voir": "le client de dimanche, en tablier, avec la pince"
+    },
+    {
+     "who": "narr",
+     "text": "Mais ton tablier est toujours accroché à son clou. Il l'a même repassé.",
+     "voir": "le tablier, sans un pli"
+    },
+    {
+     "who": "lea",
+     "text": "Tiens, un croissant. Il est trop cuit.",
+     "voir": "elle est à 70, puis à 12 quand tu souris"
+    },
+    {
+     "who": "hero",
+     "text": "Il est parfait, ton croissant. Ils ont toujours été parfaits.",
+     "voir": "elle devient toute rouge"
+    }
+   ]
+  },
+  {
+   "set": "palier",
+   "lien": "il reste le sifflet à rendre",
+   "cast": {
+    "hero": "",
+    "gaston": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "La deuxième personne habite au sixième étage, et tu as un sifflet à lui rapporter.",
+     "voir": "tu arrives en haut avec la baguette et le sifflet"
+    },
+    {
+     "who": "gaston",
+     "text": "Il a servi ?",
+     "voir": "il ouvre avant que tu frappes"
+    },
+    {
+     "who": "hero",
+     "text": "Une seule fois. Mais ça a marché.",
+     "voir": "tu le poses dans sa main"
+    },
+    {
+     "who": "narr",
+     "text": "Il sort une tasse, il te regarde, et cette fois, c'est toi qui sors la deuxième.",
+     "voir": "les deux tasses côte à côte"
+    },
+    {
+     "who": "hero",
+     "text": "C'est ma dernière livraison de la journée. J'ai demandé à Marco de toujours finir par vous.",
+     "voir": "tu t'assois"
+    },
+    {
+     "who": "narr",
+     "text": "74, 30, zéro. Il trempe même un bout de baguette dans son café.",
+     "voir": "le zéro doré, le pain qui trempe"
+    }
+   ]
+  },
+  {
+   "set": "fete",
+   "lien": "un an après, la même table",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": "",
+    "zoe": "",
+    "marco": "",
+    "gaston": "",
+    "lea": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Un an plus tard, ta grand-mère t'apporte ton gâteau. Elle est venue en train, et elle est à zéro.",
+     "voir": "le même plan que la première image, mais 0 % doré"
+    },
+    {
+     "who": "mamie",
+     "text": "Attention à ta manche, mon grand !",
+     "voir": "vingt bougies"
+    },
+    {
+     "who": "narr",
+     "text": "Pas de panique, ta mère a déjà la carafe à la main. Et Marco a l'extincteur.",
+     "voir": "ils sont prêts, côte à côte"
+    },
+    {
+     "who": "mamie",
+     "text": "Au fait, tu l'as retrouvée, cette notice ?",
+     "voir": "elle coupe le gâteau"
+    },
+    {
+     "who": "hero",
+     "text": "Non. Pourquoi, il y avait autre chose dessus ?",
+     "voir": "la bouche pleine"
+    },
+    {
+     "who": "mamie",
+     "text": "Oui, au dos. C'était marqué comment on les éteint.",
+     "voir": "elle dit ça tranquillement"
+    },
+    {
+     "who": "narr",
+     "text": "Tout le monde se tourne vers Biscuit.",
+     "voir": "sept têtes tournent en même temps, le chien recule, 100 %"
+    }
+   ]
+  }
+ ]
+}

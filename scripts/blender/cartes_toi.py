@@ -18,9 +18,14 @@ import math
 import os
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 PX = 0.00196
+# 21/12 Bryan : « on voit parfois que c'est juste un perso en 2D », « quand la caméra se baisse (contre-plongée) on voit
+# bien que c'est du 2D ». Une carte vue de biais se tasse (dessin écrasé, tête plus petite que les pieds) : c'est ce qui
+# trahit le carton. RÈGLE : une carte est toujours vue de face, à ±BIAIS_MAX près, quel que soit l'angle de la caméra.
+INCLINE_MAX = 55.0   # cartes tournées vers la caméra : basculées (autour du point visé par la caméra) jusqu'à 55° pour faire face en plongée/contre-plongée
+BIAIS_MAX = 25.0     # cartes fixes (accrochées, couchées, de dos voulu) : ramenées à 25° max de la caméra, autour de leur pivot
 
 
 def _plan(nom, w, h, z0, plan='XZ'):
@@ -125,8 +130,9 @@ class Cartes:
         droite = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
         for ob in self.cartes:
             if ob.name in self.fixes:
+                self._face(ob, cp)
                 continue
-            base = Vector(ob['base']) if 'avance' in ob else ob.matrix_world.translation
+            base = Vector(ob['base']) if 'avance' in ob else ob.location.copy()   # location : sans le décalage de bascule
             d = cp - base
             ob.rotation_euler.z = math.atan2(d.x, -d.y)   # la face (-Y) regarde la caméra : jamais le dos (image en miroir)
             if 'avance' in ob:   # passe DEVANT un autre perso sans changer à l'écran : glissé vers la caméra le long du rayon
@@ -134,13 +140,100 @@ class Cartes:
                 k = max(0.2, 1 - a / max(0.01, d.length))
                 ob.location = cp + (base - cp) * k
                 ob.scale = (math.copysign(k, ob.scale.x), 1, k)
+            # contre-plongée / plongée : la carte bascule pour rester perpendiculaire au regard. Pieds dans le cadre : autour
+            # des pieds (ils restent au sol). Pieds hors cadre (gros plan) : autour du point que la caméra VISE, pour que ce
+            # qui est cadré ne descende pas et ne sorte pas du net. Passage continu (aucun saut quand les pieds sortent).
+            b = ob.get('boite', [0, 0, 0, 1.7]); sz = abs(ob.scale.z)
+            pos = ob.location.copy(); dp = cp - pos
+            h = self._vise(cam, cp, pos, dp, b[1] * sz, b[3] * sz) * self._pieds_hors(sc, cam, pos)
+            dz = cp.z - (pos.z + h); dh = math.hypot(dp.x, dp.y)
+            th = math.radians(max(-INCLINE_MAX, min(INCLINE_MAX, -math.degrees(math.atan2(dz, max(0.05, dh))))))
+            ob.rotation_euler.x = th
+            Rz = Matrix.Rotation(ob.rotation_euler.z, 3, 'Z'); R = Rz @ Matrix.Rotation(th, 3, 'X')
+            ob.delta_location = Rz @ Vector((0, 0, h)) - R @ Vector((0, 0, h))
+            for ch in ob.children:   # l'ombre au sol reste à plat, sous les pieds d'origine
+                if ch.name.startswith('o_'):
+                    ch.rotation_euler.x = -th
+                    S = Matrix.Diagonal(Vector(ob.scale))
+                    ch.location = (R @ S).inverted() @ (Vector((0, 0, 0.012)) - ob.delta_location)
             if 'sens' in ob:   # orienté par orienter() : retourné quand ce qu'il regarde est à gauche de l'image
                 sens = ob['sens']; i = max(0, min(len(sens) - 1, sc.frame_current - 1))
                 ob.scale.x = abs(ob.scale.x) * (1 if sens[i] >= 0 else -1)
             elif ob.get('miroir', 1):
                 ob.scale.x = -abs(ob.scale.x) if droite.x < 0 else abs(ob.scale.x)
 
-    def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24):
+    @staticmethod
+    def _pieds_hors(sc, cam, pos):
+        """0 = pieds dans le cadre, 1 = pieds sortis d'au moins 30 % de la hauteur d'image (ou derrière la caméra)."""
+        from bpy_extras.object_utils import world_to_camera_view
+        x, y, z = world_to_camera_view(sc, cam, pos)
+        if z <= 0:
+            return 1.0
+        return max(0.0, min(1.0, max(0.0, -y, x - 1, -x) / 0.3))
+
+    @staticmethod
+    def _vise(cam, cp, base, d, bas, haut):
+        """Hauteur (m, depuis les pieds) où l'axe de la caméra croise le plan vertical de la carte, bornée au dessin."""
+        f = cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
+        nh = Vector((d.x, d.y, 0))
+        if nh.length < 1e-6:
+            return (bas + haut) / 2
+        nh.normalize(); k = f.dot(nh)
+        if k > -1e-3:   # la caméra ne regarde pas vers la carte
+            return (bas + haut) / 2
+        t = (base - cp).dot(nh) / k
+        return max(bas, min(haut, cp.z + t * f.z - base.z))
+
+    def pivot(self, nom, x, y, biais_max=None):
+        """Point du dessin (px de cartes_toi.js) qui ne bouge pas quand une carte FIXE est ramenée face à la caméra :
+        la main sur la poignée, le dos posé au plafond… biais_max (°) : 180 = jamais ramenée."""
+        ob = self._ob(nom); ob['pivot'] = [(x - 300) * self.px, 0.0, (975 - y) * self.px]
+        if biais_max is not None:
+            ob['biais_max'] = biais_max
+
+    def _face(self, ob, cp):
+        """Carte fixe : rotation de départ gardée, sauf si la caméra la voit à plus de biais_max (dessin écrasé) : elle
+        tourne alors du surplus, autour de son pivot (par défaut le milieu du dessin)."""
+        if 'rot0' not in ob:
+            ob['rot0'] = list(ob.rotation_euler)
+        anim = ob.animation_data and ob.animation_data.action and any(
+            getattr(fc, 'data_path', '') == 'location' for fc in self._fcs(ob))
+        if not anim:
+            if 'loc0' not in ob:
+                ob['loc0'] = list(ob.location)
+            L0 = Vector(ob['loc0'])
+        else:
+            L0 = Vector(ob.location)   # courbes déjà évaluées pour cette image (frame_change_post)
+            if 'loc_cle' in ob and (Vector(ob['loc_cle']) - ob.location).length < 1e-5:
+                L0 = Vector(ob['loc_dec'])   # même image rappelée : location déjà décalée par nous
+        from mathutils import Euler
+        R0 = Euler(ob['rot0']).to_matrix()
+        S = Matrix.Diagonal(Vector(ob.scale))
+        b = ob.get('boite', [0, 0, 0, 1.7])
+        p = Vector(ob['pivot']) if 'pivot' in ob else Vector(((b[0] + b[2]) / 2, 0, (b[1] + b[3]) / 2))
+        P = L0 + R0 @ (S @ p)
+        n0 = R0 @ Vector((0, -1, 0)); v = (cp - P).normalized()
+        a = math.degrees(n0.angle(v)); amax = ob.get('biais_max', BIAIS_MAX)
+        R = R0
+        if amax < a <= 100.0:   # au-delà de 100° la caméra est derrière : carte de dos voulue, on n'y touche pas
+            ax = n0.cross(v)
+            if ax.length > 1e-6:
+                R = Matrix.Rotation(math.radians(a - amax), 3, ax.normalized()) @ R0
+        ob.rotation_euler = R.to_euler('XYZ')
+        loc = P - R @ (S @ p)
+        if anim:
+            ob['loc_dec'] = list(L0); ob['loc_cle'] = list(loc)
+        ob.location = loc
+        for ch in ob.children:   # l'ombre garde son orientation de départ
+            if ch.name.startswith('o_'):
+                ch.rotation_euler = (R.inverted() @ R0).to_euler('XYZ')
+
+    @staticmethod
+    def _fcs(ob):
+        a = ob.animation_data.action
+        return list(a.fcurves) if hasattr(a, 'fcurves') else [fc for l in a.layers for s in l.strips for bag in s.channelbags for fc in bag.fcurves]
+
+    def orienter(self, cibles, persos_json, nb_images, tete=1.45, fps=24, pas=1, seules=None):
         """RÈGLE (20/12, Bryan : « impressionné mais il ne regarde même pas le piano ») : chaque perso regarde ce qui
         l'intéresse, dans CHAQUE plan. cibles = {nom: cible} ; cible = (x, y, z) fixe, nom d'un autre perso (« c_nom » ou
         « nom »), ou 'marche' (sens de la marche), ou une suite dans le temps [[t, cible], …] (21/12 : il marche, s'arrête,
@@ -150,6 +243,10 @@ class Cartes:
           - k : 0 = la cible est vers la caméra (face), 1 = de côté (profil),
           - dos : la cible est presque dans l'axe derrière lui (plus de 150°) → on le voit de dos.
         Écrit "orient": [[k, dos], …] dans persos_json pour cartes_toi.js et obj['sens'] pour tourner().
+        pas > 1 (longues scènes dans un grand décor, 21/12 : 1 876 images = 13 min) : la frise n'est évaluée qu'une image
+        sur `pas`, plus les deux images de chaque coupe (jamais un regard de l'ancien plan après la coupe) ; les autres
+        reprennent la dernière valeur calculée (≤ 0,1 s de retard sur un mouvement lent, invisible).
+        seules = images à rendre sur cette machine : la frise n'est évaluée que là (et juste autour, pour le sens de marche).
         Renvoie la liste des persos orientés."""
         import json
         cfg = json.load(open(persos_json))
@@ -158,11 +255,30 @@ class Cartes:
         noms = [n for n in cibles if n in par_nom]
         # une seule passe sur la frise (frame_set coûte cher dans un grand décor) : caméra + position de chaque perso
         cams, pos = [], {o.name[2:]: [] for o in self.cartes}
+        calc = set(range(1, nb_images + 1, max(1, pas))) | {nb_images}
+        for m in sc.timeline_markers:
+            calc |= {m.frame - 1, m.frame}
+        if seules:
+            calc = {g for f in seules for g in (f - pas, f, f + pas) if 1 <= g <= nb_images}
+        # morceaux de plan : une même cible dans un même plan → un seul sens de regard (22/12 : cible presque derrière la caméra,
+        # la carte se retournait en plein plan). Le sens est lu à la 1re image du morceau, la même pour toutes les machines.
+        coupes = sorted({1} | {m.frame for m in sc.timeline_markers if 1 <= m.frame <= nb_images}); debut = {}
+        for n in noms:
+            c = cibles[n]; bords = set(coupes)
+            if isinstance(c, list) and c and isinstance(c[0], (list, tuple)) and len(c[0]) == 2 and not isinstance(c[0][1], (int, float)):
+                bords |= {min(nb_images, max(1, math.ceil(tt * fps - 1e-6) + 1)) for tt, _ in c}
+            bords = sorted(bords); debut[n] = [max(b for b in bords if b <= f) for f in range(1, nb_images + 1)]
+            calc |= {debut[n][f - 1] for f in (seules or range(1, nb_images + 1))}
         for f in range(1, nb_images + 1):
-            sc.frame_set(f); self.tourner(sc)
-            cams.append(sc.camera.matrix_world.to_3x3().normalized().transposed() if sc.camera else None)
-            for o in self.cartes:
-                pos[o.name[2:]].append(o.matrix_world.translation.copy())
+            if f in calc or not cams:
+                sc.frame_set(f); self.tourner(sc)
+                cams.append(sc.camera.matrix_world.to_3x3().normalized().transposed() if sc.camera else None)
+                for o in self.cartes:
+                    pos[o.name[2:]].append(o.matrix_world.translation.copy())
+            else:
+                cams.append(cams[-1])
+                for o in self.cartes:
+                    pos[o.name[2:]].append(pos[o.name[2:]][-1])
         res = {n: ([], []) for n in noms}
         for i in range(nb_images):
             R = cams[i]
@@ -174,7 +290,7 @@ class Cartes:
                 if isinstance(c, list) and c and isinstance(c[0], (list, tuple)) and isinstance(c[0][0], (int, float)) and len(c[0]) == 2 and not isinstance(c[0][1], (int, float)):
                     c = [cc for tt, cc in c if tt <= i / fps][-1] if any(tt <= i / fps for tt, _ in c) else c[0][1]
                 if c == 'marche':
-                    q = p + (pos[n][min(i + 1, nb_images - 1)] - pos[n][max(0, i - 1)]) * 10
+                    q = p + (pos[n][min(i + max(1, pas), nb_images - 1)] - pos[n][max(0, i - max(1, pas))]) * 10
                 elif isinstance(c, str):
                     c2 = c[2:] if c.startswith('c_') else c
                     q = (pos[c2][i] if c2 in pos else bpy.data.objects[c].matrix_world.translation) + Vector((0, 0, tete))
@@ -182,12 +298,13 @@ class Cartes:
                     q = Vector(c)
                 v = R @ (q - p)   # repère caméra : x droite, z vers le spectateur
                 a = math.degrees(math.atan2(v.x, v.z))
-                sens.append(1 if v.x >= 0 else -1)
+                k0 = debut[n][i] - 1   # même morceau : on garde le sens du début, sauf vrai demi-tour (plus de 30° de l'autre côté)
+                sens.append(sens[k0] if k0 < i and c != 'marche' and (abs(a) < 30 or abs(a) > 150) else 1 if v.x >= 0 else -1)
                 ori.append([round(min(1.0, abs(a) / 90.0), 3), 1 if abs(a) > 150 else 0])
         sc.frame_set(f0)
         for P in cfg['persos']:
             if P['nom'] in res:
-                P['orient'] = res[P['nom']][0]
+                P['orient'] = res[P['nom']][0]; P['sens'] = res[P['nom']][1]   # sens : pour garder lisible le texte des objets tenus
                 par_nom[P['nom']]['sens'] = res[P['nom']][1]
         json.dump(cfg, open(persos_json, 'w'))
         return list(res)
@@ -229,7 +346,12 @@ class Cartes:
         cfg = json.load(open(persos_json)); sc, f0 = self.sc, self.sc.frame_current
         par = {P['nom']: P for P in cfg['persos']}
         res = {}
-        for f in range(1, nb_images + 1):
+        # seulement les images où un geste est en cours (21/12 : frame_set coûte cher sur une longue scène)
+        utiles = set()
+        for g in gestes:
+            a = max(1, int(g['t0'] * fps)); b = min(nb_images, int((g['t1'] + g.get('montee', 0.3)) * fps) + 3)
+            utiles |= set(range(a, b + 1))
+        for f in sorted(utiles):
             sc.frame_set(f); self.tourner(sc)
             cam = sc.camera
             if not cam:

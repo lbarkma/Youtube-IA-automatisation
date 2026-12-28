@@ -5,7 +5,11 @@
 « À partir de maintenant, on ne fait que des Shorts qui ont ce qu'il faut pour dépasser les 20 000 vues.
 Pour les suites, il faut qu'on comprenne sans avoir vu la partie 1, dès la première image. »
 
-Avant d'écrire, de rendre ou de publier un Short Ifstorm (séries `scripts/short3d_*.py` et Short auto de midi),
+**Règle du 22/12/2026 : tous les Shorts Ifstorm sont faits à la main dans Blender, plan par plan, au niveau de la scène
+« jardin »** (`scripts/blender/exemples/jardin_une_nuit/`). Plus de Short automatique en 2D. Détail dans la section
+« Shorts faits à la main au niveau du jardin » de `docs/regles-shorts-ifstorm.md`.
+
+Avant d'écrire, de rendre ou de publier un Short Ifstorm,
 lis et applique `docs/regles-shorts-ifstorm.md`. En bref :
 
 1. Idée en une phrase, sur « toi » : un pouvoir rêvé ou une situation choc, compréhensible sans contexte.
@@ -18,6 +22,12 @@ lis et applique `docs/regles-shorts-ifstorm.md`. En bref :
 
 Français uniquement. Test avant publication : regarder les 3 premières secondes sans le son, comme un inconnu.
 Si on ne comprend pas l'idée ET le danger, on refait le début.
+
+## Écrire une histoire, longue, Short ou TikTok (28/12/2026, validé par Bryan)
+
+Avant tout script : écrire plusieurs histoires très courtes, éliminer celles qui ne tiennent pas, montrer à Bryan les 2 ou 3 meilleures
+en quelques phrases. Il choisit, puis viennent le script, les voix et les images. Les cinq questions pour trier (titre vrai au mot près, héros
+pas bête, répliques de vraies personnes…) sont au §0 de `docs/methode-longues-ifstorm.md`. Elles passent avant les autres règles d'écriture.
 
 ## Longues Ifstorm (13/12/2026)
 

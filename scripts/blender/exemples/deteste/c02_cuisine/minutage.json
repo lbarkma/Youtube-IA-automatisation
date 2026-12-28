@@ -1,0 +1,602 @@
+{
+ "duration": 32.895999999999994,
+ "lines": [
+  {
+   "who": "zoe",
+   "text": "Y a un truc écrit dedans, sur la branche.",
+   "start": 0.0,
+   "end": 2.412,
+   "words": [
+    {
+     "word": "Y",
+     "start": 0.0,
+     "end": 0.093
+    },
+    {
+     "word": "a",
+     "start": 0.093,
+     "end": 0.186
+    },
+    {
+     "word": "un",
+     "start": 0.186,
+     "end": 0.371
+    },
+    {
+     "word": "truc",
+     "start": 0.371,
+     "end": 0.649
+    },
+    {
+     "word": "écrit",
+     "start": 0.649,
+     "end": 0.997
+    },
+    {
+     "word": "dedans,",
+     "start": 0.997,
+     "end": 1.484
+    },
+    {
+     "word": "sur",
+     "start": 1.484,
+     "end": 1.698
+    },
+    {
+     "word": "la",
+     "start": 1.698,
+     "end": 1.841
+    },
+    {
+     "word": "branche.",
+     "start": 1.841,
+     "end": 2.412
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "C'est la marque, Zoé.",
+   "start": 2.502,
+   "end": 3.737,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 2.502,
+     "end": 2.855
+    },
+    {
+     "word": "la",
+     "start": 2.855,
+     "end": 2.996
+    },
+    {
+     "word": "marque,",
+     "start": 2.996,
+     "end": 3.49
+    },
+    {
+     "word": "Zoé.",
+     "start": 3.49,
+     "end": 3.737
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta petite sœur : 35. Pour vérifier, tu manges son dernier yaourt. Devant elle.",
+   "start": 3.827,
+   "end": 8.415,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 3.827,
+     "end": 3.972
+    },
+    {
+     "word": "petite",
+     "start": 3.972,
+     "end": 4.406
+    },
+    {
+     "word": "sœur :",
+     "start": 4.406,
+     "end": 4.695
+    },
+    {
+     "word": "35.",
+     "start": 4.773,
+     "end": 5.005
+    },
+    {
+     "word": "Pour",
+     "start": 5.005,
+     "end": 5.315
+    },
+    {
+     "word": "vérifier,",
+     "start": 5.315,
+     "end": 5.939
+    },
+    {
+     "word": "tu",
+     "start": 5.939,
+     "end": 6.077
+    },
+    {
+     "word": "manges",
+     "start": 6.077,
+     "end": 6.493
+    },
+    {
+     "word": "son",
+     "start": 6.493,
+     "end": 6.701
+    },
+    {
+     "word": "dernier",
+     "start": 6.701,
+     "end": 7.186
+    },
+    {
+     "word": "yaourt.",
+     "start": 7.186,
+     "end": 7.671
+    },
+    {
+     "word": "Devant",
+     "start": 7.671,
+     "end": 8.077
+    },
+    {
+     "word": "elle.",
+     "start": 8.077,
+     "end": 8.415
+    }
+   ]
+  },
+  {
+   "who": "zoe",
+   "text": "C'était le MIEN !",
+   "start": 8.505,
+   "end": 9.505,
+   "words": [
+    {
+     "word": "C'était",
+     "start": 8.505,
+     "end": 9.01
+    },
+    {
+     "word": "le",
+     "start": 9.01,
+     "end": 9.154
+    },
+    {
+     "word": "MIEN !",
+     "start": 9.154,
+     "end": 9.443
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "35. Même pas un point. Bizarre.",
+   "start": 9.595,
+   "end": 11.419,
+   "words": [
+    {
+     "word": "35.",
+     "start": 9.595,
+     "end": 9.814
+    },
+    {
+     "word": "Même",
+     "start": 9.814,
+     "end": 10.106
+    },
+    {
+     "word": "pas",
+     "start": 10.106,
+     "end": 10.325
+    },
+    {
+     "word": "un",
+     "start": 10.325,
+     "end": 10.461
+    },
+    {
+     "word": "point.",
+     "start": 10.461,
+     "end": 10.872
+    },
+    {
+     "word": "Bizarre.",
+     "start": 10.872,
+     "end": 11.419
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ta mère range les assiettes. Tu tentes, l'air de rien.",
+   "start": 11.509,
+   "end": 14.685,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 11.509,
+     "end": 11.656
+    },
+    {
+     "word": "mère",
+     "start": 11.656,
+     "end": 11.95
+    },
+    {
+     "word": "range",
+     "start": 11.95,
+     "end": 12.318
+    },
+    {
+     "word": "les",
+     "start": 12.318,
+     "end": 12.53
+    },
+    {
+     "word": "assiettes.",
+     "start": 12.53,
+     "end": 13.236
+    },
+    {
+     "word": "Tu",
+     "start": 13.236,
+     "end": 13.377
+    },
+    {
+     "word": "tentes,",
+     "start": 13.377,
+     "end": 13.876
+    },
+    {
+     "word": "l'air",
+     "start": 13.876,
+     "end": 14.231
+    },
+    {
+     "word": "de",
+     "start": 14.231,
+     "end": 14.374
+    },
+    {
+     "word": "rien.",
+     "start": 14.374,
+     "end": 14.685
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Maman. Tu me détestes ?",
+   "start": 14.775,
+   "end": 16.128,
+   "words": [
+    {
+     "word": "Maman.",
+     "start": 14.775,
+     "end": 15.218
+    },
+    {
+     "word": "Tu",
+     "start": 15.218,
+     "end": 15.366
+    },
+    {
+     "word": "me",
+     "start": 15.366,
+     "end": 15.513
+    },
+    {
+     "word": "détestes ?",
+     "start": 15.513,
+     "end": 16.06
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Tu as lavé ma robe blanche avec tes chaussettes. Donc aujourd'hui, un peu.",
+   "start": 16.218,
+   "end": 20.571,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 16.218,
+     "end": 16.374
+    },
+    {
+     "word": "as",
+     "start": 16.374,
+     "end": 16.529
+    },
+    {
+     "word": "lavé",
+     "start": 16.529,
+     "end": 16.84
+    },
+    {
+     "word": "ma",
+     "start": 16.84,
+     "end": 16.984
+    },
+    {
+     "word": "robe",
+     "start": 16.984,
+     "end": 17.271
+    },
+    {
+     "word": "blanche",
+     "start": 17.271,
+     "end": 17.773
+    },
+    {
+     "word": "avec",
+     "start": 17.773,
+     "end": 18.048
+    },
+    {
+     "word": "tes",
+     "start": 18.048,
+     "end": 18.254
+    },
+    {
+     "word": "chaussettes.",
+     "start": 18.254,
+     "end": 19.079
+    },
+    {
+     "word": "Donc",
+     "start": 19.079,
+     "end": 19.355
+    },
+    {
+     "word": "aujourd'hui,",
+     "start": 19.355,
+     "end": 20.184
+    },
+    {
+     "word": "un",
+     "start": 20.184,
+     "end": 20.322
+    },
+    {
+     "word": "peu.",
+     "start": 20.322,
+     "end": 20.571
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "40. Au moins, elle est honnête.",
+   "start": 20.661,
+   "end": 22.485,
+   "words": [
+    {
+     "word": "40.",
+     "start": 20.661,
+     "end": 20.877
+    },
+    {
+     "word": "Au",
+     "start": 20.877,
+     "end": 21.02
+    },
+    {
+     "word": "moins,",
+     "start": 21.02,
+     "end": 21.451
+    },
+    {
+     "word": "elle",
+     "start": 21.451,
+     "end": 21.727
+    },
+    {
+     "word": "est",
+     "start": 21.727,
+     "end": 21.934
+    },
+    {
+     "word": "honnête.",
+     "start": 21.934,
+     "end": 22.485
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Bon. Je descends les poubelles.",
+   "start": 22.575,
+   "end": 24.398,
+   "words": [
+    {
+     "word": "Bon.",
+     "start": 22.575,
+     "end": 22.853
+    },
+    {
+     "word": "Je",
+     "start": 22.853,
+     "end": 22.991
+    },
+    {
+     "word": "descends",
+     "start": 22.991,
+     "end": 23.547
+    },
+    {
+     "word": "les",
+     "start": 23.547,
+     "end": 23.744
+    },
+    {
+     "word": "poubelles.",
+     "start": 23.744,
+     "end": 24.398
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu vois ton chien.",
+   "start": 24.488,
+   "end": 25.959,
+   "words": [
+    {
+     "word": "Et",
+     "start": 24.488,
+     "end": 24.646
+    },
+    {
+     "word": "là,",
+     "start": 24.646,
+     "end": 24.882
+    },
+    {
+     "word": "tu",
+     "start": 24.882,
+     "end": 25.04
+    },
+    {
+     "word": "vois",
+     "start": 25.04,
+     "end": 25.322
+    },
+    {
+     "word": "ton",
+     "start": 25.322,
+     "end": 25.535
+    },
+    {
+     "word": "chien.",
+     "start": 25.535,
+     "end": 25.959
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Biscuit. 100 %.",
+   "start": 26.049,
+   "end": 26.931,
+   "words": [
+    {
+     "word": "Biscuit.",
+     "start": 26.049,
+     "end": 26.592
+    },
+    {
+     "word": "100 %.",
+     "start": 26.592,
+     "end": 26.795
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu remontes deux minutes plus tard. 0 %. Il te lèche l'oreille.",
+   "start": 27.021,
+   "end": 30.727,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 27.021,
+     "end": 27.162
+    },
+    {
+     "word": "remontes",
+     "start": 27.162,
+     "end": 27.727
+    },
+    {
+     "word": "deux",
+     "start": 27.727,
+     "end": 28.009
+    },
+    {
+     "word": "minutes",
+     "start": 28.009,
+     "end": 28.496
+    },
+    {
+     "word": "plus",
+     "start": 28.496,
+     "end": 28.774
+    },
+    {
+     "word": "tard.",
+     "start": 28.774,
+     "end": 29.121
+    },
+    {
+     "word": "0 %.",
+     "start": 29.121,
+     "end": 29.208
+    },
+    {
+     "word": "Il",
+     "start": 29.38,
+     "end": 29.553
+    },
+    {
+     "word": "te",
+     "start": 29.553,
+     "end": 29.691
+    },
+    {
+     "word": "lèche",
+     "start": 29.691,
+     "end": 30.037
+    },
+    {
+     "word": "l'oreille.",
+     "start": 30.037,
+     "end": 30.727
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ce chien est un hypocrite.",
+   "start": 30.817,
+   "end": 32.346,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 30.817,
+     "end": 30.964
+    },
+    {
+     "word": "chien",
+     "start": 30.964,
+     "end": 31.331
+    },
+    {
+     "word": "est",
+     "start": 31.331,
+     "end": 31.551
+    },
+    {
+     "word": "un",
+     "start": 31.551,
+     "end": 31.684
+    },
+    {
+     "word": "hypocrite.",
+     "start": 31.684,
+     "end": 32.346
+    }
+   ]
+  }
+ ]
+}

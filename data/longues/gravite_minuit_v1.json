@@ -1,0 +1,1446 @@
+{
+ "title": "Dans cette VILLE, la GRAVITÉ s'inverse chaque nuit à MINUIT…",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.2
+   },
+   "lila": {
+    "top": "coat",
+    "color": "#f2c12e",
+    "pants": "#3a5a9a",
+    "hair": "ponytail",
+    "hairColor": "#3a2416",
+    "girl": true,
+    "tall": 0.95
+   },
+   "papa": {
+    "top": "jacket",
+    "color": "#2a4a7a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.34,
+    "beard": "rgba(60,40,30,0.6)",
+    "harness": "#d23a3a"
+   },
+   "nils": {
+    "top": "hoodie",
+    "color": "#e04a2e",
+    "pants": "#2a2f45",
+    "hair": "curly",
+    "hairColor": "#c87a2a",
+    "tall": 1.2
+   },
+   "garnier": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "tall": 1.12,
+    "wrinkles": true,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "gerard": {
+    "top": "jacket",
+    "color": "#1a2a5a",
+    "pants": "#1a2a5a",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "tall": 1.3,
+    "mustache": "#2a2a2a",
+    "acc": [
+     "cap"
+    ],
+    "accColor": "#1a2a5a"
+   },
+   "papi": {
+    "top": "cardigan",
+    "color": "#6a4a2a",
+    "pants": "#3a3a4a",
+    "hair": "bald",
+    "tall": 1.18,
+    "wrinkles": true,
+    "acc": [
+     "glasses"
+    ]
+   },
+   "prof": {
+    "top": "tracksuit",
+    "color": "#2ab04a",
+    "pants": "#2ab04a",
+    "hair": "short",
+    "hairColor": "#5a3a22",
+    "tall": 1.3
+   },
+   "maire": {
+    "top": "coat",
+    "color": "#4a4a52",
+    "pants": "#2a2a2a",
+    "hair": "bob",
+    "hairColor": "#8a5a3a",
+    "girl": true,
+    "tall": 1.26,
+    "acc": [
+     "glasses"
+    ]
+   }
+  }
+ },
+ "miniature": {
+  "set": "rue_nuit",
+  "persos": [
+   "hero",
+   "lila"
+  ],
+  "texte": "MINUIT"
+ },
+ "voices": {
+  "lila": "F",
+  "papa": "H",
+  "nils": "G",
+  "garnier": "V",
+  "gerard": "H",
+  "prof": "H",
+  "papi": "V",
+  "maire": "FA"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "garnier": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dans cette ville, la gravité s'inverse chaque nuit à minuit."
+    },
+    {
+     "who": "narr",
+     "text": "23 h 59 et 50 secondes. Ta petite sœur n'est pas attachée."
+    },
+    {
+     "who": "lila",
+     "text": "Mon ballon !"
+    },
+    {
+     "who": "narr",
+     "text": "Toute la rue est accrochée aux poignées des murs. Sauf vous deux."
+    },
+    {
+     "who": "garnier",
+     "text": "Les petits ! Les poignées !"
+    },
+    {
+     "who": "narr",
+     "text": "Trois. Deux. Un."
+    },
+    {
+     "who": "narr",
+     "text": "L'arrosoir de Madame Garnier se vide vers le haut. Dans sa figure."
+    },
+    {
+     "who": "narr",
+     "text": "Lila décolle. Tu attrapes sa cheville d'une main, la poignée 47 de l'autre."
+    },
+    {
+     "who": "lila",
+     "text": "Encore ! Encore !"
+    },
+    {
+     "who": "narr",
+     "text": "Sa glace file vers le Filet, quarante mètres au-dessus des toits."
+    },
+    {
+     "who": "lila",
+     "text": "Ma glace !"
+    }
+   ],
+   "ouverture_directe": true
+  },
+  {
+   "set": "rue_matin",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "garnier": "",
+    "gerard": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Cette nuit-là, Madame Garnier vous tire chez elle par la fenêtre. Vous dormez sur son plafond, entre ses géraniums."
+    },
+    {
+     "who": "narr",
+     "text": "À six heures pile, la gravité revient. Et il pleut."
+    },
+    {
+     "who": "narr",
+     "text": "Des chaussettes. Des ballons. Deux chats. Un trampoline."
+    },
+    {
+     "who": "narr",
+     "text": "Et la glace de Lila, qui atterrit pile sur la casquette du policier Gérard."
+    },
+    {
+     "who": "gerard",
+     "text": "Objet non attaché. Quinze euros."
+    },
+    {
+     "who": "lila",
+     "text": "Elle était attachée à MOI !"
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Six heures cinq. Ton père rentre du travail, son harnais rouge sur l'épaule."
+    },
+    {
+     "who": "narr",
+     "text": "Papa est Gardien du Filet. Le seul métier qui a le droit de sortir après minuit."
+    },
+    {
+     "who": "lila",
+     "text": "Papa, samedi j'ai huit ans. Tu m'emmènes sur le Filet ?"
+    },
+    {
+     "who": "papa",
+     "text": "Samedi, à minuit. Promis."
+    },
+    {
+     "who": "narr",
+     "text": "Il tape deux petits coups sur la table. Chez vous, ça veut dire : je suis là."
+    },
+    {
+     "who": "narr",
+     "text": "Mais à la radio, on annonce la tempête du siècle. Samedi. À minuit pile."
+    }
+   ]
+  },
+  {
+   "set": "gymnase",
+   "cast": {
+    "hero": "",
+    "nils": "",
+    "prof": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À l'école, le premier cours de la journée, c'est le cours d'accrochage."
+    },
+    {
+     "who": "narr",
+     "text": "Le record de la classe, c'est Nils. Attaché en quatre secondes neuf."
+    },
+    {
+     "who": "nils",
+     "text": "Le nœud du pêcheur. Une boucle, deux tours, et tu tires."
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu fais deux tours, une boucle, tu tires. Et tu t'attaches au prof."
+    },
+    {
+     "who": "prof",
+     "text": "On reprend. Sans moi, cette fois."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, à minuit, tu t'accrocherais à quoi ? Dis-le en commentaire."
+    },
+    {
+     "who": "nils",
+     "text": "Moi, au frigo. Comme ça, j'ai à manger."
+    }
+   ]
+  },
+  {
+   "set": "rue_matin",
+   "cast": {
+    "hero": "",
+    "papa": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la sortie, Papa vous montre le Filet, tendu au-dessus des toits."
+    },
+    {
+     "who": "papa",
+     "text": "Vous voyez le trou, là, au-dessus de la boulangerie ? Réparé au scotch."
+    },
+    {
+     "who": "papa",
+     "text": "Ce qui passe par un trou du Filet ne redescend jamais. Jamais."
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, derrière ton écran : à chaque abonné, Papa ajoute un nœud au Filet. On a besoin de nœuds, crois-moi."
+    },
+    {
+     "who": "lila",
+     "text": "Papa, pourquoi il y a de plus en plus de nœuds ?"
+    },
+    {
+     "who": "papa",
+     "text": "Aucune idée. Mais je ne me plains pas."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papi": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mardi soir, 23 h 55. La sirène de la ville sonne."
+    },
+    {
+     "who": "narr",
+     "text": "Chez vous, chaque chambre a deux lits. Un par terre. Et un au plafond."
+    },
+    {
+     "who": "narr",
+     "text": "Papi Raymond, lui, dort au plafond toute l'année. Même l'après-midi. Il dit que c'est meilleur pour le dos."
+    },
+    {
+     "who": "papi",
+     "text": "De mon temps, il n'y avait pas de Filet. On visait la Lune, et on priait."
+    },
+    {
+     "who": "narr",
+     "text": "Minuit. Tu tombes vers le haut, pile sur ton deuxième lit."
+    },
+    {
+     "who": "narr",
+     "text": "Lila a oublié de fermer son dentifrice. Il sort du tube tout seul, comme une fusée."
+    },
+    {
+     "who": "lila",
+     "text": "J'ai les dents propres jusqu'au plafond !"
+    },
+    {
+     "who": "narr",
+     "text": "Par la fenêtre, tu vois une lampe frontale marcher sur le Filet. Papa."
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "hero": "",
+    "nils": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À deux heures du matin, un bruit te réveille. Tu regardes dehors, la tête en bas."
+    },
+    {
+     "who": "narr",
+     "text": "Nils a oublié d'attacher sa trottinette électrique. Elle monte. Toute seule. Phares allumés."
+    },
+    {
+     "who": "nils",
+     "text": "Non non non non !"
+    },
+    {
+     "who": "narr",
+     "text": "Elle tape le Filet, roule sur les cordes… et tombe dans le trou de la boulangerie."
+    },
+    {
+     "who": "narr",
+     "text": "Elle disparaît dans le ciel. On la voit clignoter longtemps. Puis plus rien."
+    },
+    {
+     "who": "narr",
+     "text": "Le lendemain, le trou fait la taille d'un vélo. Le scotch ne suffit plus."
+    }
+   ]
+  },
+  {
+   "set": "ecole",
+   "cast": {
+    "lila": "",
+    "prof": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi matin, dans la classe de Lila, c'est le jour des exposés. Sujet : le métier de mes parents."
+    },
+    {
+     "who": "lila",
+     "text": "Mon papa est Gardien du Filet. Il marche sur le ciel toutes les nuits. Il a un harnais rouge."
+    },
+    {
+     "who": "lila",
+     "text": "Et samedi, pour mes huit ans, il m'emmène là-haut. C'est promis."
+    },
+    {
+     "who": "narr",
+     "text": "Toute la classe fait « ooooh ». Un garçon lève la main."
+    },
+    {
+     "who": "narr",
+     "text": "« Mon papa à moi, il est comptable. » Personne ne fait « ooooh »."
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu attends Lila dans le couloir. Tu as entendu le mot promis. Devant vingt-quatre enfants."
+    }
+   ]
+  },
+  {
+   "set": "tour_horloge",
+   "cast": {
+    "hero": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi après-midi, Papa t'emmène à la tour de l'horloge. En plein jour, la gravité est normale. Le Filet est au-dessus de vous, tranquille."
+    },
+    {
+     "who": "papa",
+     "text": "Tu vois les cordes ? Elles sont toutes reliées. Si tu tapes ici, on t'entend de l'autre côté de la ville."
+    },
+    {
+     "who": "narr",
+     "text": "Il tape trois coups. Au loin, un autre Gardien lève la tête et répond."
+    },
+    {
+     "who": "papa",
+     "text": "Trois coups, ça veut dire : viens m'aider. Deux coups : je suis là."
+    },
+    {
+     "who": "narr",
+     "text": "Il te montre le trou au-dessus de la boulangerie. De près, il est énorme. Et il te montre ses mains, pleines de cloques."
+    },
+    {
+     "who": "papa",
+     "text": "Toutes les nuits, je le répare. Toutes les nuits, il s'agrandit."
+    }
+   ]
+  },
+  {
+   "set": "marche_filet",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "garnier": "",
+    "nils": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi, six heures. Le marché du Filet ouvre."
+    },
+    {
+     "who": "narr",
+     "text": "Tout ce qui est retombé cette nuit est rangé sur des tables. Avec une étiquette."
+    },
+    {
+     "who": "garnier",
+     "text": "Une chaussette gauche, deux euros. La droite est encore là-haut, revenez demain."
+    },
+    {
+     "who": "nils",
+     "text": "Vous n'auriez pas une trottinette ?"
+    },
+    {
+     "who": "garnier",
+     "text": "Mon petit, ce qui passe par le trou, on ne le revoit pas au marché."
+    },
+    {
+     "who": "narr",
+     "text": "Lila, elle, cherche un cadeau d'anniversaire. Pour elle-même."
+    },
+    {
+     "who": "lila",
+     "text": "Je veux le cerf-volant jaune !"
+    },
+    {
+     "who": "narr",
+     "text": "Un cerf-volant. Dans une ville où tout s'envole la nuit. Excellente idée."
+    },
+    {
+     "who": "garnier",
+     "text": "Cinquante mètres de fil. Attachez-le bien, hein."
+    },
+    {
+     "who": "narr",
+     "text": "Tu le lui achètes quand même. Trois euros. Elle ne le lâche plus."
+    }
+   ]
+  },
+  {
+   "set": "cantine",
+   "cast": {
+    "hero": "",
+    "nils": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la cantine, les assiettes sont vissées aux tables. Les fourchettes ont un fil, comme les stylos à la banque."
+    },
+    {
+     "who": "nils",
+     "text": "Pourquoi ta sœur veut tant aller sur le Filet ?"
+    },
+    {
+     "who": "lila",
+     "text": "Parce que d'en haut, il n'y a plus que quelques cordes entre toi et les étoiles."
+    },
+    {
+     "who": "nils",
+     "text": "Elle est plus poétique que toi."
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne réponds pas. Ta purée vient de partir au plafond. Il est midi, pourtant."
+    },
+    {
+     "who": "nils",
+     "text": "Ah non, ça, c'est moi. Pardon. Je m'entraîne à lancer."
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "hero": "",
+    "gerard": "",
+    "garnier": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mercredi soir. Minuit. Le vent est plus fort que la veille."
+    },
+    {
+     "who": "narr",
+     "text": "Le banc du parc s'arrache du sol. Les vis ont lâché. Il monte, il tape le Filet, et il glisse vers le trou."
+    },
+    {
+     "who": "gerard",
+     "text": "Objet non attaché ! Quinze euros !"
+    },
+    {
+     "who": "narr",
+     "text": "Gérard vient de mettre une amende au ciel. Il la scotche sur le lampadaire, pour être sûr."
+    },
+    {
+     "who": "narr",
+     "text": "Le banc passe dans le trou de la boulangerie. Il ne reviendra pas. Le trou fait maintenant la taille d'une voiture."
+    },
+    {
+     "who": "garnier",
+     "text": "C'était mon banc ! Je m'y asseyais depuis quarante ans !"
+    },
+    {
+     "who": "narr",
+     "text": "Là-haut, tu vois la lampe frontale de Papa courir vers le trou. Trop tard."
+    }
+   ]
+  },
+  {
+   "set": "mairie",
+   "cast": {
+    "papa": "",
+    "maire": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi. Papa est convoqué à la mairie. Tu l'attends dans le couloir, la porte est mal fermée."
+    },
+    {
+     "who": "maire",
+     "text": "Le trou de la boulangerie s'agrandit toutes les nuits. Avec la tempête, le Filet peut se déchirer en deux."
+    },
+    {
+     "who": "maire",
+     "text": "Samedi, tous les Gardiens en haut. Toute la nuit. Et pas d'enfants."
+    },
+    {
+     "who": "papa",
+     "text": "Ma fille a huit ans samedi. C'est la tradition de la ville."
+    },
+    {
+     "who": "maire",
+     "text": "La tradition, elle peut attendre dimanche."
+    },
+    {
+     "who": "narr",
+     "text": "Papa sort. Il ne dit rien. Il tape juste deux petits coups sur ton épaule. Ça veut dire : ne dis rien à ta sœur."
+    }
+   ]
+  },
+  {
+   "set": "rue_matin",
+   "cast": {
+    "hero": "",
+    "gerard": "",
+    "garnier": "",
+    "nils": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi après-midi. Toute la rue regarde le ciel. Le trou est visible depuis l'école."
+    },
+    {
+     "who": "gerard",
+     "text": "Circulez ! Il n'y a rien à voir ! C'est juste un trou dans le ciel !"
+    },
+    {
+     "who": "garnier",
+     "text": "Gérard, si le Filet se déchire samedi, tout part. Les toits, les voitures, et vous avec."
+    },
+    {
+     "who": "gerard",
+     "text": "Moi, je suis attaché, Madame Garnier. Depuis 1998."
+    },
+    {
+     "who": "narr",
+     "text": "Il soulève sa chemise. Il a vraiment une corde autour du ventre. Reliée à sa voiture de police."
+    },
+    {
+     "who": "nils",
+     "text": "Et sa voiture, elle est attachée à quoi ?"
+    },
+    {
+     "who": "narr",
+     "text": "Gérard ne répond pas. Il va vérifier."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papi": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Jeudi soir, Lila prépare samedi. Elle a fait une liste."
+    },
+    {
+     "who": "lila",
+     "text": "Un : le cerf-volant. Deux : je l'accroche au Filet. Trois : tout le monde voit que j'y suis allée."
+    },
+    {
+     "who": "narr",
+     "text": "Papi Raymond se penche du plafond, la tête en bas."
+    },
+    {
+     "who": "papi",
+     "text": "Le soir de mes huit ans, mon père m'a emmené là-haut. Par l'échelle de la tour de l'horloge. Deux cents marches."
+    },
+    {
+     "who": "papi",
+     "text": "De mon temps, on comptait les marches à voix haute. Pour ne pas avoir peur."
+    },
+    {
+     "who": "narr",
+     "text": "Tu le sais. Tu l'as fait aussi, à huit ans. C'est le plus beau souvenir de ta vie."
+    },
+    {
+     "who": "narr",
+     "text": "Et c'est toi qui vas devoir lui dire que ce samedi, ce sera non."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "lila": "",
+    "papi": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi après-midi, en rentrant, tu entends des voix dans la chambre. Tu restes derrière la porte."
+    },
+    {
+     "who": "lila",
+     "text": "Papi, comment on fait un nœud qui ne lâche jamais ?"
+    },
+    {
+     "who": "papi",
+     "text": "Le nœud du pêcheur. Une boucle, deux tours, et tu tires. De mon temps, on le faisait les yeux fermés."
+    },
+    {
+     "who": "narr",
+     "text": "Lila essaie. Elle attache son cerf-volant au pied du lit. Puis au lustre. Puis au chat."
+    },
+    {
+     "who": "papi",
+     "text": "Pourquoi tu veux savoir ça, toi ?"
+    },
+    {
+     "who": "lila",
+     "text": "Pour rien."
+    },
+    {
+     "who": "narr",
+     "text": "Pour rien. Elle a huit ans demain. Et elle apprend à s'attacher toute seule. Tu aurais dû comprendre."
+    }
+   ]
+  },
+  {
+   "set": "gymnase",
+   "cast": {
+    "hero": "",
+    "nils": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi matin. Tu arrives en avance au gymnase. Nils est déjà là."
+    },
+    {
+     "who": "hero",
+     "text": "Apprends-moi ton nœud. En vrai."
+    },
+    {
+     "who": "nils",
+     "text": "Pourquoi ? Tu veux me piquer mon record ?"
+    },
+    {
+     "who": "hero",
+     "text": "Je veux juste ne pas rater. Le jour où ça compte."
+    },
+    {
+     "who": "narr",
+     "text": "Une boucle, deux tours, tu tires. Neuf secondes. Sept. Six."
+    },
+    {
+     "who": "nils",
+     "text": "Plus vite. Ne regarde pas tes mains. Regarde ce que tu veux attraper."
+    },
+    {
+     "who": "narr",
+     "text": "Cinq secondes deux."
+    },
+    {
+     "who": "nils",
+     "text": "Encore trois dixièmes, et t'es une légende."
+    },
+    {
+     "who": "narr",
+     "text": "Derrière la vitre, une petite tête t'observe. Lila. Elle compte les tours sur ses doigts."
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "hero": "",
+    "gerard": "",
+    "garnier": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Vendredi, 23 h 58. Le vent souffle déjà fort. Tu sors rejoindre Papa à la tour de l'horloge."
+    },
+    {
+     "who": "gerard",
+     "text": "Toi ! Dedans ! Dans deux minutes, tu fais partie de la météo !"
+    },
+    {
+     "who": "narr",
+     "text": "Madame Garnier attache ses géraniums. Un par un. Avec des lacets."
+    },
+    {
+     "who": "garnier",
+     "text": "L'année dernière, ils sont partis jusqu'à la boulangerie. J'ai dû les racheter au marché. Mes propres géraniums !"
+    },
+    {
+     "who": "narr",
+     "text": "Minuit. Tu t'accroches à la poignée 47. Ta poignée. Celle de toute ta vie."
+    },
+    {
+     "who": "narr",
+     "text": "Au-dessus de la boulangerie, le scotch du Filet claque dans le vent comme un drapeau."
+    }
+   ]
+  },
+  {
+   "set": "tour_horloge",
+   "cast": {
+    "hero": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Papa descend l'échelle de l'horloge, la tête en bas, son harnais rouge accroché au Filet."
+    },
+    {
+     "who": "papa",
+     "text": "Qu'est-ce que tu fais dehors ? Tu veux que Gérard me mette une amende ?"
+    },
+    {
+     "who": "papa",
+     "text": "Le trou a doublé cette nuit. Si la tempête tape dessus, il s'ouvre en deux."
+    },
+    {
+     "who": "narr",
+     "text": "Tu lui demandes pour Lila. Il regarde ses mains."
+    },
+    {
+     "who": "papa",
+     "text": "Dis-lui que je suis désolé. Moi, je n'y arrive pas."
+    },
+    {
+     "who": "narr",
+     "text": "Et pour la première fois de ta vie, ton père ne tape pas deux petits coups."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Six heures. Tu rentres. Tu passes devant la porte de Lila."
+    },
+    {
+     "who": "narr",
+     "text": "Tu voudrais lui dire. Tu lèves la main. Et tu tapes deux petits coups sur sa porte."
+    },
+    {
+     "who": "narr",
+     "text": "Rien. Puis, de l'autre côté, tout doucement, deux petits coups te répondent."
+    },
+    {
+     "who": "lila",
+     "text": "Tu crois que samedi, il y aura beaucoup d'étoiles ?"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne réponds pas. Tu n'arrives pas à mentir à travers une porte."
+    }
+   ]
+  },
+  {
+   "set": "cuisine",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papa": "",
+    "papi": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi matin. Gâteau au chocolat, huit bougies, et un chapeau pointu attaché sous le menton. Par sécurité."
+    },
+    {
+     "who": "narr",
+     "text": "Tu lui dis. Pas de Filet ce soir. La tempête. La mairie. Dimanche, peut-être."
+    },
+    {
+     "who": "lila",
+     "text": "D'accord."
+    },
+    {
+     "who": "narr",
+     "text": "Juste d'accord. Pas de cris. Pas de larmes. Elle souffle ses huit bougies."
+    },
+    {
+     "who": "papa",
+     "text": "Dimanche, ma puce. Promis."
+    },
+    {
+     "who": "lila",
+     "text": "Tu avais déjà promis."
+    },
+    {
+     "who": "papi",
+     "text": "De mon temps, on ne promettait pas deux fois la même chose."
+    },
+    {
+     "who": "narr",
+     "text": "Papa ne répond rien. Lila monte dans sa chambre avec son cerf-volant. Elle ferme la porte doucement. C'est pire que si elle l'avait claquée."
+    }
+   ]
+  },
+  {
+   "set": "mairie",
+   "cast": {
+    "hero": "",
+    "maire": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi après-midi. Tu vas à la mairie, tout seul. Tu frappes au bureau du maire."
+    },
+    {
+     "who": "hero",
+     "text": "Je veux juste que ma sœur monte cinq minutes. Avec Papa. C'est ses huit ans."
+    },
+    {
+     "who": "maire",
+     "text": "Tu sais faire un nœud du pêcheur en moins de cinq secondes ?"
+    },
+    {
+     "who": "hero",
+     "text": "Cinq secondes deux."
+    },
+    {
+     "who": "maire",
+     "text": "Tu sais ce qui se passe si on tombe dans le trou ?"
+    },
+    {
+     "who": "narr",
+     "text": "Tu penses à la trottinette de Nils. Et au banc. Tu ne réponds pas."
+    },
+    {
+     "who": "maire",
+     "text": "Alors c'est non. Je suis désolée. Vraiment."
+    },
+    {
+     "who": "narr",
+     "text": "En sortant, tu croises le regard d'un vieux portrait au mur. Le premier Gardien du Filet. Il a un harnais rouge. Le même que Papa."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, 22 heures. Lila est déjà en pyjama. Elle n'a jamais été couchée aussi tôt."
+    },
+    {
+     "who": "lila",
+     "text": "Bonne nuit. Je t'aime. Tu es le meilleur grand frère du monde."
+    },
+    {
+     "who": "narr",
+     "text": "Elle ne t'a jamais dit ça. Jamais. Même pas à Noël."
+    },
+    {
+     "who": "narr",
+     "text": "Tu aurais dû trouver ça bizarre. Mais tu es trop content pour réfléchir."
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "nils": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Pendant ce temps, à trois maisons de là, Nils ne dort pas non plus."
+    },
+    {
+     "who": "narr",
+     "text": "Il a collé son front à la fenêtre, un chronomètre à la main. Il veut voir la tempête du siècle."
+    },
+    {
+     "who": "nils",
+     "text": "Si quelqu'un tombe ce soir, je veux au moins savoir combien de temps il a mis."
+    },
+    {
+     "who": "narr",
+     "text": "Nils a des priorités bizarres. Mais ce soir, il va servir à quelque chose."
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "hero": "",
+    "papa": "",
+    "gerard": "",
+    "garnier": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Samedi, 23 h 30. La tempête arrive. Les volets claquent dans toute la rue."
+    },
+    {
+     "who": "narr",
+     "text": "Papa part au Filet avec tous les Gardiens. Harnais rouge, lampe frontale, rouleau de corde."
+    },
+    {
+     "who": "papa",
+     "text": "Restez à l'intérieur. Tous les deux. C'est la seule chose que je vous demande."
+    },
+    {
+     "who": "gerard",
+     "text": "Tout le monde à l'intérieur ! Même les chats ! Surtout les chats !"
+    },
+    {
+     "who": "garnier",
+     "text": "Mes géraniums sont attachés, Gérard ! Double lacet !"
+    },
+    {
+     "who": "narr",
+     "text": "Tu fermes la porte. Tu ne sais pas encore que c'est la dernière fois que tu la fermes ce soir."
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "cast": {
+    "hero": "",
+    "papi": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "23 h 54. Tu montes dire bonne nuit à Lila."
+    },
+    {
+     "who": "narr",
+     "text": "Son lit du plafond est vide. Son lit du sol aussi. Le cerf-volant jaune n'est plus là."
+    },
+    {
+     "who": "papi",
+     "text": "Elle est partie il y a cinq minutes. Elle m'a dit qu'elle allait voir son papa. Je croyais qu'il était en bas."
+    },
+    {
+     "who": "narr",
+     "text": "Dans le garage, il reste un harnais. Le vieux harnais rouge de Papa, celui de quand il était apprenti. Trop grand pour toi."
+    },
+    {
+     "who": "narr",
+     "text": "Tu le serres au dernier trou. Et tu cours."
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "hero": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "23 h 58. Le vent te pousse dans le dos. La rue est vide. Toutes les fenêtres sont fermées."
+    },
+    {
+     "who": "narr",
+     "text": "Au bout de la rue, devant la boulangerie, une petite silhouette avec un cerf-volant jaune. Elle marche vers la tour de l'horloge."
+    },
+    {
+     "who": "hero",
+     "text": "Lila ! Une poignée ! Accroche-toi !"
+    },
+    {
+     "who": "narr",
+     "text": "Elle court vers la poignée la plus proche. Le vent la repousse. Elle tend la main. Elle n'y arrive pas."
+    },
+    {
+     "who": "narr",
+     "text": "Trois. Deux. Un."
+    },
+    {
+     "who": "narr",
+     "text": "Minuit."
+    }
+   ]
+  },
+  {
+   "set": "ciel_nuit",
+   "cast": {
+    "hero": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lila tombe vers le ciel. Droit vers le trou du Filet, juste au-dessus de la boulangerie."
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu tiens la poignée 47. Et tu as quatre secondes avant qu'elle passe le trou."
+    },
+    {
+     "who": "narr",
+     "text": "Le fil du cerf-volant traîne derrière elle. Cinquante mètres. Il passe à côté de toi."
+    },
+    {
+     "who": "narr",
+     "text": "Tu l'attrapes. Une boucle. Deux tours. Tu tires. Le fil est attaché à ton harnais."
+    },
+    {
+     "who": "narr",
+     "text": "Quatre secondes huit. Nils, tu es battu. Et derrière sa fenêtre, Nils vient d'arrêter son chronomètre."
+    },
+    {
+     "who": "narr",
+     "text": "Tu lâches la poignée. Et tu tombes vers le haut, toi aussi."
+    },
+    {
+     "who": "lila",
+     "text": "J'ai peur !"
+    },
+    {
+     "who": "hero",
+     "text": "Je suis là !"
+    },
+    {
+     "who": "narr",
+     "text": "Vingt mètres. Trente. Le trou est juste au-dessus d'elle. Le fil se tend."
+    },
+    {
+     "who": "narr",
+     "text": "Mais le fil n'est attaché à rien d'autre qu'à toi. Vous tombez ensemble."
+    }
+   ]
+  },
+  {
+   "set": "ciel_nuit",
+   "cast": {
+    "hero": "",
+    "lila": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Une seconde avant le trou, tu tends le bras. Tu attrapes une corde du Filet. Une seule main."
+    },
+    {
+     "who": "narr",
+     "text": "Lila passe le trou. Le fil se tend d'un coup. Et elle s'arrête. Pendue de l'autre côté, au bout du fil, au-dessus de la ville."
+    },
+    {
+     "who": "lila",
+     "text": "Ne lâche pas !"
+    },
+    {
+     "who": "narr",
+     "text": "Ta main brûle. Le vent tire. Le scotch claque. Personne ne peut vous voir d'en bas."
+    },
+    {
+     "who": "narr",
+     "text": "Alors, avec ton autre main, tu tapes sur la corde du Filet. Trois coups. Viens m'aider."
+    },
+    {
+     "who": "narr",
+     "text": "Silence. Juste le vent."
+    },
+    {
+     "who": "narr",
+     "text": "Puis, à travers toutes les cordes, deux petits coups te répondent. Je suis là."
+    }
+   ]
+  },
+  {
+   "set": "filet",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Une lampe frontale court sur le Filet. Puis un harnais rouge. Papa."
+    },
+    {
+     "who": "papa",
+     "text": "Ne lâche pas ! J'arrive !"
+    },
+    {
+     "who": "narr",
+     "text": "Il plonge le bras dans le trou, attrape le fil, et tire. Une main après l'autre. Comme quand il remonte les chats."
+    },
+    {
+     "who": "narr",
+     "text": "Lila repasse le trou. Papa vous serre si fort qu'elle fait un petit bruit de canard."
+    },
+    {
+     "who": "papa",
+     "text": "Qu'est-ce que vous faites dehors ?"
+    },
+    {
+     "who": "lila",
+     "text": "Tu avais promis."
+    },
+    {
+     "who": "narr",
+     "text": "Papa ne répond rien. Il vous attache tous les deux à son harnais. Avec le nœud du pêcheur. En quatre secondes."
+    }
+   ]
+  },
+  {
+   "set": "filet",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mais la tempête tape encore. Le trou s'ouvre. Une corde casse. Puis une deuxième."
+    },
+    {
+     "who": "papa",
+     "text": "Il n'y a plus de corde de réparation. Si le trou passe la tour, tout le Filet part."
+    },
+    {
+     "who": "narr",
+     "text": "Toi, tu regardes le fil jaune. Cinquante mètres de fil. Le meilleur fil de la ville, à trois euros."
+    },
+    {
+     "who": "hero",
+     "text": "Lila. Je peux prendre ton cerf-volant ?"
+    },
+    {
+     "who": "lila",
+     "text": "Tu me le rends après ?"
+    },
+    {
+     "who": "narr",
+     "text": "Avec Papa, vous cousez le trou. Le fil jaune passe dans les cordes. Une boucle, deux tours, tu tires. Une boucle, deux tours, tu tires."
+    },
+    {
+     "who": "narr",
+     "text": "Quatre-vingt-trois nœuds. Le trou est fermé. Il est jaune, et il est moche. Mais il tient."
+    }
+   ]
+  },
+  {
+   "set": "filet",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et là, d'un coup, le vent s'arrête. L'œil de la tempête passe juste au-dessus de la ville."
+    },
+    {
+     "who": "narr",
+     "text": "Les nuages s'ouvrent en rond. Et au-dessus de vous, il n'y a plus que quelques cordes. Et les étoiles."
+    },
+    {
+     "who": "lila",
+     "text": "Elles sont plus grosses que dans les livres."
+    },
+    {
+     "who": "papa",
+     "text": "Bon anniversaire, ma puce."
+    },
+    {
+     "who": "narr",
+     "text": "Lila accroche son cerf-volant au milieu de la reprise jaune. Pour que tout le monde voie qu'elle y est allée."
+    },
+    {
+     "who": "narr",
+     "text": "Et vous restez là-haut, tous les trois, à compter les étoiles. Papi Raymond aurait compté les marches."
+    }
+   ]
+  },
+  {
+   "set": "rue_matin",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "papa": "",
+    "gerard": "",
+    "garnier": "",
+    "papi": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Cinq heures cinquante. Papa vous redescend par l'échelle de l'horloge. Deux cents marches. Lila les compte à voix haute."
+    },
+    {
+     "who": "narr",
+     "text": "Six heures. Il pleut. Des chaussettes, des volets, et les géraniums de Madame Garnier."
+    },
+    {
+     "who": "garnier",
+     "text": "Mes géraniums ! Double lacet, pourtant !"
+    },
+    {
+     "who": "gerard",
+     "text": "Deux enfants dehors après minuit. Trente euros."
+    },
+    {
+     "who": "narr",
+     "text": "Papa paie. En souriant. Il n'a jamais été aussi content de payer une amende."
+    },
+    {
+     "who": "papi",
+     "text": "De mon temps, c'était vingt-cinq."
+    }
+   ]
+  },
+  {
+   "set": "marche_filet",
+   "cast": {
+    "lila": "",
+    "garnier": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Dimanche, six heures. Le marché du Filet. Sur la table de Madame Garnier, il y a un cerf-volant jaune. Un peu déchiré."
+    },
+    {
+     "who": "lila",
+     "text": "C'est le mien !"
+    },
+    {
+     "who": "garnier",
+     "text": "Trois euros."
+    },
+    {
+     "who": "lila",
+     "text": "Mais c'est le MIEN !"
+    },
+    {
+     "who": "garnier",
+     "text": "Ma petite, j'ai dû racheter mes propres géraniums. Personne n'échappe au marché."
+    },
+    {
+     "who": "narr",
+     "text": "Tu paies. Trois euros. Encore. C'est le cerf-volant le plus cher de l'histoire de la ville."
+    }
+   ]
+  },
+  {
+   "set": "mairie",
+   "cast": {
+    "maire": "",
+    "papa": "",
+    "hero": "",
+    "lila": "",
+    "nils": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lundi, toute la ville regarde la reprise jaune du Filet. Le maire fait un discours."
+    },
+    {
+     "who": "maire",
+     "text": "Le Filet a tenu. Grâce à un fil de cerf-volant, et à quatre-vingt-trois nœuds du pêcheur."
+    },
+    {
+     "who": "maire",
+     "text": "À partir d'aujourd'hui, le soir de leurs huit ans, les enfants de la ville monteront sur le Filet. Avec un Gardien. Même s'il y a du vent."
+    },
+    {
+     "who": "narr",
+     "text": "On appelle ça la nuit de Lila. Elle dit qu'elle n'est pas fière. Elle le dit à tout le monde."
+    },
+    {
+     "who": "nils",
+     "text": "Je t'ai chronométré, de ma fenêtre. Quatre secondes huit. Revanche lundi."
+    },
+    {
+     "who": "hero",
+     "text": "Quatre-vingt-trois nœuds, Nils. Tu veux vraiment une revanche ?"
+    },
+    {
+     "who": "narr",
+     "text": "Et la trottinette de Nils ? Personne ne l'a jamais revue. Sauf peut-être les astronautes."
+    }
+   ]
+  },
+  {
+   "set": "rue_nuit",
+   "cast": {
+    "hero": "",
+    "lila": "",
+    "garnier": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Lundi soir, 23 h 59 et 50 secondes. Toute la rue est accrochée aux poignées."
+    },
+    {
+     "who": "narr",
+     "text": "Toi et Lila, vous êtes à la poignée 47. Bien attachés, cette fois. Nœud du pêcheur."
+    },
+    {
+     "who": "narr",
+     "text": "Là-haut, une lampe frontale vous fait signe. Deux petits coups de lumière."
+    },
+    {
+     "who": "narr",
+     "text": "Minuit. L'arrosoir de Madame Garnier se vide vers le haut. Dans sa figure. Encore."
+    },
+    {
+     "who": "lila",
+     "text": "Encore ! Encore !"
+    },
+    {
+     "who": "garnier",
+     "text": "Ça, ma petite, ça ne s'arrêtera jamais."
+    }
+   ]
+  }
+ ]
+}
