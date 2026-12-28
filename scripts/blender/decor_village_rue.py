@@ -101,7 +101,7 @@ def fumee(pos, fps, duree, n=16, monte=3.2, large=.4, derive=(0, -.6), taille=.3
     """Bouffées rondes qui montent, grossissent, s'effacent en rétrécissant ; tournent en boucle."""
     r = np.random.default_rng(graine); m = [uni(c, .95, 0, e) for c, e in ((coul, .16), ('#a49eb2', .16), ('#6e687e', .14))]
     for i in range(n):
-        o = boule('fumee', (0, 0, 0), 1, m[i % 3], (1, .8, .9), 34); [setattr(v, 'co', v.co * (1 + .10 * math.sin(7 * v.co.x + i) * math.cos(6 * v.co.z))) for v in o.data.vertices]; ph = i / n * vie; dx = r.uniform(-large, large); s = taille * r.uniform(.7, 1.25); t = t0 - vie + ph
+        o = boule('fumee', (0, 0, 0), 1, m[i % 3], (1, .8, .9), 34); [setattr(v, 'co', v.co * (1 + .10 * math.sin(3 * v.co.x + i) * math.cos(2.6 * v.co.z))) for v in o.data.vertices]; ph = i / n * vie; dx = r.uniform(-large, large); s = taille * r.uniform(.7, 1.25); t = t0 - vie + ph
         while t < duree + .1:
             for u, e in ((0, .02), (.18, .55), (.6, 1.0), (.9, .7), (1, .01)): f = int(round((t + u * vie) * fps)) + 1; o.location = (pos[0] + dx * (1 + u) + derive[0] * u, pos[1] + derive[1] * u, pos[2] + monte * u); o.scale = (s * e * (1 + u),) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
             t += vie + 2 / fps
