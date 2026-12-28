@@ -200,8 +200,8 @@ class Lampe:
         tuyau('la_c', [(x - .30, y, 3.05), (x - .16, y, 3.12), (x, y, 3.05), (x + .16, y, 3.12), (x + .30, y, 3.05)], .022, fe, 8)
         cylindre('la_l0', (x, y, 3.26), .13, .15, .05, fe, 6); cylindre('la_t', (x, y, 3.80), .33, .06, .22, fe, 6, .01); boule('la_h', (x, y, 4.06), .055, fe, seg=10)
         for i in range(6): a = i * math.pi / 3; tuyau('la_m', [(x + .14 * math.cos(a), y + .14 * math.sin(a), 3.30), (x + .26 * math.cos(a), y + .26 * math.sin(a), 3.81)], .012, fe, 5)
-        m = bpy.data.materials.new('lampe'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (1, .86, .5, 1); b.inputs['Emission Color'].default_value = (1, .74, .32, 1); self.e = b.inputs['Emission Strength']; b.inputs['Roughness'].default_value = .3
-        self.verre = cylindre('la_v', (x, y, 3.30), .125, .235, .50, m, 6); self.fort = 5.0 if nuit else 1.6; self.watt = 150 if nuit else 0
+        m = bpy.data.materials.new('lampe'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (1, .86, .5, 1); b.inputs['Emission Color'].default_value = (1, .62, .22, 1); self.e = b.inputs['Emission Strength']; b.inputs['Roughness'].default_value = .3
+        self.verre = cylindre('la_v', (x, y, 3.30), .125, .235, .50, m, 6); self.fort = 3.0 if nuit else 1.6; self.watt = 420 if nuit else 0
         self.lum = FAC._lampe('la_lum', self.watt, .25, (1, .70, .36), (x, y, 3.45), genre='POINT') if nuit else None; self.pied = (x, y, 0); self.poser(allume)
         if histoire: self.verre.name = 'lampe_histoire'
 
@@ -296,7 +296,7 @@ def _guirlandes(nuit):
     fil = uni('#3a3f58', .6); C = ('#ff5a4a', '#ffc62e', '#4fb4ff', '#7ed957', '#ff9a3a')
     for k, (a, b) in enumerate((((-5.6, YF, 6.3), (-2.6, -YF, 6.4)), ((4.2, YF, 6.2), (6.0, -YF, 6.3)), ((-13.4, YF, 5.7), (-13.2, -YF, 5.9)), ((14.0, 2.0, 5.4), (4.1, -YF, 6.0)))):
         n = 26; P = [tuple(a[i] + (b[i] - a[i]) * u - (1.1 * 4 * u * (1 - u) if i == 2 else 0) for i in range(3)) for u in np.linspace(0, 1, n + 1)]; tuyau('gu_f', P, .012, fil, 6)
-        for i in range(1, n): cylindre('gu_c', (P[i][0], P[i][1], P[i][2] - .09), .022, .022, .08, fil, 8); boule('gu_a', (P[i][0], P[i][1], P[i][2] - .15), .075, uni('#ffdc8a' if nuit else C[(i + k) % 5], .25, 0, 7 if nuit else .25), (1, 1, 1.15), 10)
+        for i in range(1, n): cylindre('gu_c', (P[i][0], P[i][1], P[i][2] - .09), .022, .022, .08, fil, 8); boule('gu_a', (P[i][0], P[i][1], P[i][2] - .15), .075, uni('#ffc05a' if nuit else C[(i + k) % 5], .25, 0, 2.6 if nuit else .25), (1, 1, 1.15), 10)
 
 
 def _demi_tour(avant, y):
@@ -335,9 +335,8 @@ def _bords(nuit):
     for x0, y0, x1, y1 in ((-14.4, 7.2, -13.5, 9.4), (-14.4, -9.4, -13.5, -7.2), (12.5, 8.6, 14.6, 9.2), (12.7, -9.2, 14.6, -8.6)): boite('bo_m', (x0, y0, 0), (x1, y1, 3.1), m, .03); boite('bo_c', (x0 - .06, y0 - .06, 3.1), (x1 + .06, y1 + .06, 3.24), c, .03)
     for i, (x, y, h) in enumerate(((-15.6, 10.2, 6.6), (-15.4, -10.4, 6.8), (14.8, 11.4, 7.4), (14.6, -11.2, 7.0))): NT.arbre(f'bo_a{i}', (x, y, 0), h, 'automne' if i % 2 else 'ete', i + 3)
     for i, (x, y) in enumerate(((-13.3, 7.9), (13.3, 8.3), (13.4, -8.2), (-13.3, -8.0))): NT.buisson(f'bo_b{i}', (x, y, .1), .62, 'ete', i + 2, ('#ff8a5a', '#ffd23a', '#e8504a'), .2)
-    o = NT.collines(y=(66, 120), large=150, haut=15, graine=4, pal=('#a8702a', '#e0a040'))[0]
+    o = NT.collines(y=(66, 120), large=150, haut=15, graine=4, pal=('#2a2440', '#3e3048') if nuit else ('#a8702a', '#e0a040'))[0]
     q = NT.lier(bpy.data.objects.new('collines_o', o.data)); q.rotation_euler.z = R90   # à l'ouest, au bout de la rue
-    if nuit: pass
 
 
 def _est(nuit):

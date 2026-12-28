@@ -976,19 +976,19 @@
     },
     {
      "who": "rose",
-     "text": "[gravely] Le lendemain, il a téléphoné à monsieur Vasseur. Depuis, il veut cinquante euros par maison, tous les mois, ou il revient brûler le reste.",
+     "text": "[gravely] Depuis, il veut cinquante euros par maison, tous les mois, ou il revient brûler le reste. On porte tout à la mairie, et monsieur Vasseur le lui envoie.",
      "voir": "le maire, plus jeune, le téléphone à la main devant toute la ville",
      "n": 115
     },
     {
      "who": "hero",
-     "text": "[intrigued] Et vous lui donnez comment, l'argent ?",
+     "text": "[curious] Et dimanche, il se passe quoi ?",
      "voir": "toi, penché vers elle",
      "n": 116
     },
     {
      "who": "rose",
-     "text": "[worried] On le porte à la mairie, et monsieur Vasseur le lui envoie. Et hier soir, monsieur Vasseur a téléphoné à tout le monde. Didier est revenu, il est passé le voir à la mairie, et maintenant, il veut mille euros par maison, dimanche.",
+     "text": "[worried] Hier soir, monsieur Vasseur a téléphoné à tout le monde. Didier est revenu, il est passé le voir à la mairie, et maintenant, il veut mille euros par maison.",
      "voir": "elle compte des billets sur la table",
      "n": 117
     },
@@ -1412,39 +1412,45 @@
     },
     {
      "who": "hero",
-     "text": "[embarrassed] Et mardi soir, le maire m'en a proposé vingt mille pour que je parte. Deux minutes après, il voulait que je reste. Je gagne mille quatre cents euros par mois, Inès, j'y pense toutes les nuits.",
-     "voir": "tu t'assois sur un colis, épuisé",
+     "text": "[tired] Et mardi soir, le maire m'en a proposé vingt mille pour que je parte. J'y pense toutes les nuits.",
+     "voir": "toi, debout entre les piles de colis",
      "n": 176
     },
     {
      "who": "ines",
-     "text": "[puzzled] Vingt mille euros ? Pourquoi il te paierait pour partir, si tu es si dangereux et qu'il est si gentil ?",
+     "text": "[suspicious] Vingt mille euros ? On ne paie pas quelqu'un pour partir quand on n'a rien à cacher.",
      "voir": "ses bras se décroisent",
      "n": 177
     },
     {
      "who": "hero",
-     "text": "[serious] Parce qu'il avait peur que je dise la vérité. Et quand il a vu que je ne savais rien, il a préféré se servir de ma tête.",
-     "voir": "tu montres ta tête",
+     "text": "[embarrassed] Oh, pardon.",
+     "voir": "tu recules et tu te cognes dans une pile de colis",
      "n": 178
     },
     {
-     "who": "narr",
-     "text": "[relieved] Inès s'assoit à côté de toi. Ça y est, il y a une personne qui te croit.",
-     "voir": "tous les deux assis, épaule contre épaule",
+     "who": "ines",
+     "text": "[amused] Tu viens de t'excuser à un colis ?",
+     "voir": "Inès, un sourcil levé, puis elle sourit pour la première fois",
      "n": 179
+    },
+    {
+     "who": "narr",
+     "text": "[relieved] Et là, elle s'assoit à côté de toi. Ça y est, il y a une personne qui te croit.",
+     "voir": "tous les deux assis, épaule contre épaule",
+     "n": 180
     },
     {
      "who": "hero",
      "text": "[hopeful] On pourrait appeler la police d'une autre ville.",
      "voir": "tu prends le téléphone",
-     "n": 180
+     "n": 181
     },
     {
      "who": "ines",
-     "text": "[discouraged] Pour leur dire quoi ? Personne n'osera avouer qu'il paie. Ils ont trop peur que ton père brûle leur maison.",
+     "text": "[discouraged] Avec quelles preuves ? Tes trente enveloppes ? Personne n'osera dire que c'est son écriture. Ils ont trop peur que ton père brûle leur maison.",
      "voir": "elle repose le téléphone à sa place",
-     "n": 181
+     "n": 182
     }
    ]
   },
@@ -1462,55 +1468,55 @@
      "who": "ines",
      "text": "[determined] Il faut convaincre maman. Si elle dit que ce n'était pas le maire, dans le feu, tout le monde la croira.",
      "voir": "Inès te tire par la manche vers la boulangerie",
-     "n": 182
+     "n": 183
     },
     {
      "who": "narr",
      "text": "[tense] Alors le vendredi, vous allez voir Sandrine. Mais quand vous arrivez, deux messieurs sont déjà en train de sortir le four.",
      "voir": "le gros four sur un diable, Sandrine qui tient la porte",
-     "n": 183
+     "n": 184
     },
     {
      "who": "hero",
      "text": "[earnestly] Madame, ce n'est pas le maire qui vous a sauvée. C'est mon père. Il a dit pardon à la porte avant de la casser.",
      "voir": "tu fais un pas",
-     "n": 184
+     "n": 185
     },
     {
      "who": "sandrine",
      "text": "[dismissive] C'est Tom qui t'a raconté ça. Il le raconte à tout le monde.",
      "voir": "elle regarde Tom, qui regarde ses pieds",
-     "n": 185
+     "n": 186
     },
     {
      "who": "ines",
      "text": "[pleading] Maman, essaie de te souvenir. Est-ce que tu as vu son visage ?",
      "voir": "Inès lui prend la main",
-     "n": 186
+     "n": 187
     },
     {
      "who": "sandrine",
      "text": "[quietly] Non. J'ai entendu quelqu'un dire pardon, et quand j'ai ouvert les yeux, monsieur Vasseur me tenait la main.",
      "voir": "son poignet, une vieille marque de brûlure",
-     "n": 187
+     "n": 188
     },
     {
      "who": "hero",
      "text": "[earnestly] Alors écoutez la voix de mon père. Je l'appelle.",
      "voir": "tu lui tends le téléphone",
-     "n": 188
+     "n": 189
     },
     {
      "who": "sandrine",
      "text": "[coldly] Non. Je ne parlerai pas à celui qui m'a laissée dans les flammes. Dimanche, je paie, et après, je ne veux plus jamais te voir.",
      "voir": "elle repousse le téléphone, elle tremble",
-     "n": 189
+     "n": 190
     },
     {
      "who": "narr",
      "text": "[sadly] Le camion emporte le four, et à la place, il ne reste qu'un grand carré propre sur le mur. Tom va s'asseoir dedans.",
      "voir": "Tom assis dans le carré vide, les genoux dans les bras",
-     "n": 190
+     "n": 191
     }
    ]
   },
@@ -1526,73 +1532,73 @@
      "who": "narr",
      "text": "[tense] Le samedi soir, vous cherchez encore une solution dans ta chambre, quand Inès entend du bruit en bas.",
      "voir": "Inès à la fenêtre, le chat à côté d'elle, la nuit",
-     "n": 191
+     "n": 192
     },
     {
      "who": "ines",
      "text": "[whispers] Viens voir. C'est le maire.",
      "voir": "elle éteint la lampe",
-     "n": 192
+     "n": 193
     },
     {
      "who": "narr",
      "text": "[tense] En bas, derrière la mairie, monsieur Vasseur charge des cartons dans une remorque, en cachette. Un carton s'ouvre, et des enveloppes tombent par terre.",
      "voir": "vue plongeante : la voiture, la remorque bâchée, les enveloppes blanches sur les pavés",
-     "n": 193
+     "n": 194
     },
     {
      "who": "hero",
      "text": "[whispers] « Pour Lui. » Ce sont les enveloppes. Il les a toutes gardées !",
      "voir": "gros plan : les deux mots, sur chaque enveloppe",
-     "n": 194
+     "n": 195
     },
     {
      "who": "ines",
      "text": "[astonished] Vingt ans d'enveloppes… Bien sûr. S'il avait dépensé l'argent ici, tout le monde lui aurait demandé d'où il venait.",
      "voir": "le maire ramasse vite et tire la bâche",
-     "n": 195
+     "n": 196
     },
     {
      "who": "hero",
      "text": "[alarmed] Et là, il les met dans sa voiture. Il s'en va, Inès. Demain soir, il prend les trois cent mille euros, et on ne le reverra jamais.",
      "voir": "le maire ferme la remorque avec un gros cadenas",
-     "n": 196
+     "n": 197
     },
     {
      "who": "ines",
      "text": "[urgent] On descend, on crie, on réveille tout le monde !",
      "voir": "elle est déjà à la porte",
-     "n": 197
+     "n": 198
     },
     {
      "who": "hero",
      "text": "[frustrated] Jeudi, j'ai crié, et ils ont cru le maire. Il dira que c'est moi qui les ai mises là.",
      "voir": "tu la retiens",
-     "n": 198
+     "n": 199
     },
     {
      "who": "narr",
      "text": "[thoughtful] Alors tu réfléchis, et tu repenses à ces deux mots, sur les enveloppes.",
      "voir": "la lumière du lampadaire sur ton visage",
-     "n": 199
+     "n": 200
     },
     {
      "who": "hero",
      "text": "[slowly] Pour Lui. Le maire répète à tout le monde que cet argent est pour Didier. Et depuis jeudi, toute la ville sait que Didier, c'est mon père.",
      "voir": "tu relèves la tête",
-     "n": 200
+     "n": 201
     },
     {
      "who": "ines",
      "text": "[puzzled] Et alors ?",
      "voir": "Inès",
-     "n": 201
+     "n": 202
     },
     {
      "who": "hero",
      "text": "[determined] Alors demain, devant tout le monde, je viens le chercher à sa place. S'il me le donne, je le rends aux gens. Et s'il refuse, il va devoir expliquer pourquoi.",
      "voir": "tu te lèves",
-     "n": 202
+     "n": 203
     }
    ]
   },
@@ -1608,49 +1614,49 @@
      "who": "ines",
      "text": "[challenging] Ça marche seulement si tu fais vraiment peur. Si tu souris, il va te rire au nez. Vas-y, fais peur.",
      "voir": "elle rallume la lampe et croise les jambes, comme un jury",
-     "n": 203
+     "n": 204
     },
     {
      "who": "hero",
      "text": "[timidly] Bouh.",
      "voir": "toi, les mains en griffes",
-     "n": 204
+     "n": 205
     },
     {
      "who": "narr",
      "text": "[deadpan] Le chat bâille.",
      "voir": "le chat bâille",
-     "n": 205
+     "n": 206
     },
     {
      "who": "ines",
      "text": "[firmly] Non. Tu ne fais rien, tu ne souris pas, et tu attends. C'est quand tu ne faisais rien, lundi, que j'ai eu envie de sauter par la fenêtre.",
      "voir": "elle te baisse les mains",
-     "n": 206
+     "n": 207
     },
     {
      "who": "hero",
      "text": "[sheepishly] Désolé.",
      "voir": "toi",
-     "n": 207
+     "n": 208
     },
     {
      "who": "ines",
      "text": "[strictly] Et tu ne dis plus désolé ! Ni pardon ! À personne, même pas à un meuble !",
      "voir": "elle te pointe du doigt",
-     "n": 208
+     "n": 209
     },
     {
      "who": "narr",
      "text": "[amused] Tu fais un pas en arrière et tu te cognes le petit orteil dans l'armoire. Tu ouvres la bouche, Inès lève un doigt, et tu la refermes.",
      "voir": "ton visage qui devient rouge, puis violet",
-     "n": 209
+     "n": 210
     },
     {
      "who": "ines",
      "text": "[impressed] Voilà. Ça, ça fait très peur.",
      "voir": "elle hoche la tête, satisfaite",
-     "n": 210
+     "n": 211
     }
    ]
   },
@@ -1665,58 +1671,58 @@
      "who": "narr",
      "text": "[warmly] Au même moment, ton père roule vers Valbrume depuis trois jours, et il t'appelle.",
      "voir": "la cabine de nuit, les lignes blanches qui défilent",
-     "n": 211
+     "n": 212
     },
     {
      "who": "papa",
      "text": "[sheepishly] J'ai fait demi-tour deux fois.",
      "voir": "ses deux mains serrées sur le volant",
-     "n": 212
+     "n": 213
     },
     {
      "who": "hero",
      "text": "[gently] Tu n'es pas obligé de venir, papa.",
      "voir": "ta voix dans le haut-parleur",
      "off": true,
-     "n": 213
+     "n": 214
     },
     {
      "who": "papa",
      "text": "[cheerful] Non mais deux fois, c'est bon. Ça veut dire que je suis dans le bon sens.",
      "voir": "il hoche la tête, pas très rassuré",
-     "n": 214
+     "n": 215
     },
     {
      "who": "narr",
      "text": "[curious] Derrière sa voix, tu entends un petit bruit. Ça fait bzzz.",
      "voir": "une guêpe se pose sur le tableau de bord",
-     "n": 215
+     "n": 216
     },
     {
      "who": "hero",
      "text": "[worried] Papa… il y a une guêpe avec toi ?",
      "voir": "ta voix",
      "off": true,
-     "n": 216
+     "n": 217
     },
     {
      "who": "papa",
      "text": "[nervously] Oui.",
      "voir": "il ne la quitte pas des yeux",
-     "n": 217
+     "n": 218
     },
     {
      "who": "hero",
      "text": "[surprised] Et tu t'es arrêté ?",
      "voir": "ta voix",
      "off": true,
-     "n": 218
+     "n": 219
     },
     {
      "who": "papa",
      "text": "[determined] Non. J'ai pas le temps, là. Mon fils m'attend.",
      "voir": "la guêpe marche sur le volant, à côté de sa main ; il accélère",
-     "n": 219
+     "n": 220
     }
    ]
   },
@@ -1737,49 +1743,49 @@
      "who": "narr",
      "text": "[tense] Comme le maire l'a demandé, le dimanche soir, toute la ville fait la queue sur la place, avec mille euros par maison.",
      "voir": "la file en spirale autour de la fontaine, la nuit qui tombe",
-     "n": 220
+     "n": 221
     },
     {
      "who": "narr",
      "text": "[tense] Au bout de la file, le maire remplit un grand sac de sport. Derrière lui, il y a sa voiture, avec la remorque, et le moteur tourne déjà. À la dernière enveloppe, il s'en va.",
      "voir": "le sac ouvert, les enveloppes qui tombent dedans, la remorque bâchée",
-     "n": 221
+     "n": 222
     },
     {
      "who": "vasseur",
      "text": "[smugly] Merci, madame Rose. Je le lui envoie dès demain matin.",
      "voir": "il lui prend son enveloppe des mains",
-     "n": 222
+     "n": 223
     },
     {
      "who": "narr",
      "text": "[dramatic] C'est là que tu arrives. Tu marches lentement, tu ne souris pas, et la foule s'écarte devant toi.",
      "voir": "tes baskets sur les pavés, la foule qui s'ouvre en deux",
-     "n": 223
+     "n": 224
     },
     {
      "who": "narr",
      "text": "[deadpan] Tout se passe très bien, jusqu'au lampadaire. Celui de lundi. Tu te le prends en plein dans l'épaule.",
      "voir": "boum, le lampadaire vibre",
-     "n": 224
+     "n": 225
     },
     {
      "who": "narr",
      "text": "[strained] Tout ton corps veut lui dire pardon, mais au premier rang, Inès secoue la tête.",
      "voir": "ta mâchoire serrée, les yeux d'Inès",
-     "n": 225
+     "n": 226
     },
     {
      "who": "narr",
      "text": "[suspenseful] Alors tu regardes le lampadaire sans rien dire. L'ampoule grésille, et elle s'éteint.",
      "voir": "la lumière meurt au-dessus de toi",
-     "n": 226
+     "n": 227
     },
     {
      "who": "marchand",
      "text": "[horrified whisper] Il a tué le lampadaire…",
      "voir": "le marchand s'évanouit dans ses cageots",
-     "n": 227
+     "n": 228
     }
    ]
   },
@@ -1800,73 +1806,73 @@
      "who": "hero",
      "text": "[coldly] Cet argent, il est pour qui ?",
      "voir": "tu regardes le sac",
-     "n": 228
+     "n": 229
     },
     {
      "who": "vasseur",
      "text": "[nervous] Mais… pour vous. Pour votre père et vous.",
      "voir": "le maire, obligé de répondre devant tout le monde",
-     "n": 229
+     "n": 230
     },
     {
      "who": "hero",
      "text": "[coldly] Très bien. Donne.",
      "voir": "ta main tendue, grande ouverte",
-     "n": 230
+     "n": 231
     },
     {
      "who": "narr",
      "text": "[amused] Le maire regarde sa voiture, puis le sac. Il n'avait pas du tout prévu que tu viennes le chercher.",
      "voir": "ses yeux : la voiture, le sac, toi, la foule",
-     "n": 231
+     "n": 232
     },
     {
      "who": "vasseur",
      "text": "[stammering] C'est que… je dois l'envoyer. Il faut que ça passe par la poste.",
      "voir": "il tire le sac vers lui",
-     "n": 232
+     "n": 233
     },
     {
      "who": "hero",
      "text": "[deadpan] Je suis le facteur.",
      "voir": "tu mets ta casquette, bien droite cette fois",
-     "n": 233
+     "n": 234
     },
     {
      "who": "narr",
      "text": "[suspenseful] Toute la ville attend. S'il refuse, les gens vont comprendre que l'argent n'est pas pour Didier. Alors, très lentement, il te donne le sac.",
      "voir": "ses doigts lâchent la poignée un par un",
-     "n": 234
+     "n": 235
     },
     {
      "who": "narr",
      "text": "Tu l'ouvres, et devant tout le monde, tu rends son enveloppe à madame Rose.",
      "voir": "l'enveloppe dans les gants de madame Rose",
-     "n": 235
+     "n": 236
     },
     {
      "who": "hero",
      "text": "[gently] Tenez. Rallumez votre chauffage.",
      "voir": "tout doucement",
-     "n": 236
+     "n": 237
     },
     {
      "who": "hero",
      "text": "[firmly] Et maintenant, je voudrais les autres. Les enveloppes des vingt dernières années. Elles sont où ?",
      "voir": "tu te retournes vers le maire",
-     "n": 237
+     "n": 238
     },
     {
      "who": "vasseur",
      "text": "[panicked] Je… je les ai envoyées ! À Didier ! Tous les mois !",
      "voir": "sa voix monte",
-     "n": 238
+     "n": 239
     },
     {
      "who": "hero",
      "text": "[coldly] Bizarre. Qu'est-ce qu'il y a dans la remorque ?",
      "voir": "tu montres la bâche",
-     "n": 239
+     "n": 240
     }
    ]
   },
@@ -1888,55 +1894,55 @@
      "who": "narr",
      "text": "[excited] Tout le monde se tourne vers la remorque. Le maire n'essaie même pas de répondre, il saute dans sa voiture et il démarre.",
      "voir": "la portière claque, les pneus fument",
-     "n": 240
+     "n": 241
     },
     {
      "who": "narr",
      "text": "[dramatic] Mais au bout de la rue, il y a deux énormes phares. C'est un camion de trente-huit tonnes, et il prend toute la largeur.",
      "voir": "deux ronds blancs dans la brume, les vitres qui tremblent",
-     "n": 241
+     "n": 242
     },
     {
      "who": "narr",
      "text": "[excited] Le maire freine de toutes ses forces. La voiture s'arrête, sauf que la remorque, elle, continue.",
      "voir": "la remorque se soulève, la bâche se déchire",
-     "n": 242
+     "n": 243
     },
     {
      "who": "narr",
      "text": "[amazed] Elle se renverse, et d'un seul coup, il neige des enveloppes sur toute la place.",
      "voir": "plan aérien : des milliers d'enveloppes blanches tombent sur la place",
-     "n": 243
+     "n": 244
     },
     {
      "who": "tom",
      "text": "[excited] « Pour Lui »… « Pour Lui »… Il y a marqué « Pour Lui » partout !",
      "voir": "Tom en attrape à deux mains",
-     "n": 244
+     "n": 245
     },
     {
      "who": "narr",
      "text": "Sandrine en ramasse une. Elle est pleine de farine.",
      "voir": "ses doigts, l'écriture qu'elle reconnaît",
-     "n": 245
+     "n": 246
     },
     {
      "who": "sandrine",
      "text": "[stunned] C'est la mienne. Elle date de Noël, il y a trois ans. Il ne l'a jamais envoyée.",
      "voir": "elle relève la tête vers le maire",
-     "n": 246
+     "n": 247
     },
     {
      "who": "rose",
      "text": "[indignant] Alors il est où, mon chauffage ? Dans sa remorque ?",
      "voir": "madame Rose s'avance avec sa canne",
-     "n": 247
+     "n": 248
     },
     {
      "who": "vasseur",
      "text": "[desperate] Attendez ! C'est quand même Didier qui a mis le feu ! Et il est là ! Il est dans le camion !",
      "voir": "derrière le pare-brise du camion, on devine une écharpe orange ; le maire la montre du doigt",
-     "n": 248
+     "n": 249
     }
    ]
   },
@@ -1958,79 +1964,79 @@
      "who": "narr",
      "text": "[suspenseful] La portière du camion s'ouvre, et toute la ville recule. Dans la lumière, on voit une silhouette d'un mètre quatre-vingt-dix, et des pompons.",
      "voir": "l'ombre immense sur la mairie, avec les pompons",
-     "n": 249
+     "n": 250
     },
     {
      "who": "papa",
      "text": "[timidly] Bonsoir… Je viens juste chercher mon fils. Je touche à rien.",
      "voir": "ton père, les deux mains en l'air",
-     "n": 250
+     "n": 251
     },
     {
      "who": "narr",
      "text": "[amused] C'est l'homme qui terrorise Valbrume depuis vingt ans. Et de tous les gens qui tremblent sur cette place, c'est lui qui tremble le plus.",
      "voir": "ses genoux, les pompons qui s'agitent",
-     "n": 251
+     "n": 252
     },
     {
      "who": "narr",
      "text": "[amused] Il recule pour laisser passer madame Rose, et il se cogne dans la porte de la boulangerie.",
      "voir": "son dos contre la porte, la clochette qui tinte",
-     "n": 252
+     "n": 253
     },
     {
      "who": "papa",
      "text": "[startled] Oh, pardon.",
      "voir": "il s'excuse auprès de la porte",
-     "n": 253
+     "n": 254
     },
     {
      "who": "narr",
      "text": "[dramatic] Derrière lui, l'enveloppe tombe des mains de Sandrine.",
      "voir": "l'enveloppe pleine de farine sur les pavés",
-     "n": 254
+     "n": 255
     },
     {
      "who": "sandrine",
      "text": "[breathless] Redites-le.",
      "voir": "Sandrine, immobile",
-     "n": 255
+     "n": 256
     },
     {
      "who": "papa",
      "text": "[nervous] J'ai rien cassé, madame, je vous jure. Cette fois, j'ai rien cassé.",
      "voir": "il vérifie la porte",
-     "n": 256
+     "n": 257
     },
     {
      "who": "sandrine",
      "text": "[trembling voice] Ce que vous avez dit. À la porte.",
      "voir": "elle a la main sur son poignet, sur la marque",
-     "n": 257
+     "n": 258
     },
     {
      "who": "papa",
      "text": "[timidly] …Pardon ?",
      "voir": "tout bas, exactement comme la nuit du feu",
-     "n": 258
+     "n": 259
     },
     {
      "who": "narr",
      "text": "[moved] Elle ferme les yeux. C'est la voix qu'elle a entendue dans le feu, il y a vingt ans.",
      "voir": "fondu très court : la porte, la fumée, la même voix",
-     "n": 259
+     "n": 260
     },
     {
      "who": "sandrine",
      "text": "[moved] C'était lui.",
      "voir": "elle le dit à toute la place, et elle se tourne vers le maire",
-     "n": 260
+     "n": 261
     },
     {
      "who": "sandrine",
      "text": "[bitterly] Vingt ans que je te donne du pain. Je ne t'ai jamais entendu dire pardon une seule fois.",
      "voir": "elle le dit calmement",
-     "n": 261
+     "n": 262
     }
    ]
   },
@@ -2053,49 +2059,49 @@
      "who": "narr",
      "text": "[softly] Ton père la regarde mieux, et il baisse enfin les mains.",
      "voir": "ses mains qui descendent",
-     "n": 262
+     "n": 263
     },
     {
      "who": "papa",
      "text": "[gently] C'est vous, la dame du bal. Vous toussiez beaucoup. Ça va mieux ?",
      "voir": "il se penche, inquiet pour de vrai",
-     "n": 263
+     "n": 264
     },
     {
      "who": "sandrine",
      "text": "[moved] Oui. Ça va mieux.",
      "voir": "elle rit et elle pleure en même temps",
-     "n": 264
+     "n": 265
     },
     {
      "who": "narr",
      "text": "[warmly] Elle le serre dans ses bras, et lui, il ne sait pas quoi faire des siens, alors il lui tapote le dos comme à un camion.",
      "voir": "tap, tap, les pompons écrasés entre eux",
-     "n": 265
+     "n": 266
     },
     {
      "who": "narr",
      "text": "[intrigued] Par-dessus son épaule, il voit la remorque renversée. Au milieu des enveloppes, il y a une vieille caisse en métal rouge.",
      "voir": "la caisse rouge, « BAL », la même que la nuit du feu",
-     "n": 266
+     "n": 267
     },
     {
      "who": "papa",
      "text": "[innocent] Ah, vous l'avez toujours, monsieur Vasseur, la caisse du bal !",
      "voir": "il est content pour lui, sans aucune malice",
-     "n": 267
+     "n": 268
     },
     {
      "who": "narr",
      "text": "[triumphant] Tout le monde croyait que Didier l'avait volée. Le maire regarde la caisse, il regarde la ville, et il monte tout seul dans la voiture du gendarme.",
      "voir": "le maire boucle sa ceinture, à l'arrière",
-     "n": 268
+     "n": 269
     },
     {
      "who": "gendarme",
      "text": "[firmly] Pendant vingt ans, j'ai rien dit, parce que j'avais peur pour ma maison. Mais là, monsieur Vasseur, j'ai deux ou trois questions.",
      "voir": "le gendarme, bien droit, sans trembler",
-     "n": 269
+     "n": 270
     }
    ]
   },
@@ -2116,37 +2122,37 @@
      "who": "narr",
      "text": "[cheerful] Tout le monde veut serrer la main de ton père. Le marchand lui offre ses melons, et Tom lui demande quel goût ça a, l'ours.",
      "voir": "la foule autour de lui, Tom accroché à sa jambe",
-     "n": 270
+     "n": 271
     },
     {
      "who": "narr",
      "text": "[mischievous] Et à ce moment-là, une petite chose jaune et noire sort du camion.",
      "voir": "la guêpe se pose sur un pompon",
-     "n": 271
+     "n": 272
     },
     {
      "who": "papa",
      "text": "[screaming] ELLE EST LÀ ! ELLE M'A SUIVI DEPUIS LA GRÈCE !",
      "voir": "il a déjà disparu du cadre, l'écharpe flotte encore",
-     "n": 272
+     "n": 273
     },
     {
      "who": "rose",
      "text": "[confused] Qu'est-ce qui se passe ? Je ne vois rien, moi.",
      "voir": "madame Rose tourne la tête partout",
-     "n": 273
+     "n": 274
     },
     {
      "who": "tom",
      "text": "[deadpan] Il est monté sur le toit du camion. Il y a une guêpe.",
      "voir": "Tom, la main en visière",
-     "n": 274
+     "n": 275
     },
     {
      "who": "rose",
      "text": "[incredulous] C'est de lui qu'on a eu peur pendant vingt ans ?",
      "voir": "tout en haut, ton père agite son écharpe en criant",
-     "n": 275
+     "n": 276
     }
    ]
   },
@@ -2161,45 +2167,45 @@
      "who": "narr",
      "text": "[relieved] Le maire a tout avoué. Il avait volé la caisse, mis le feu pour le cacher, et fermé la salle à clé. Il ne savait pas que Sandrine rangeait encore au fond. Et quand ton père l'a sortie de là, il a eu son coupable.",
      "voir": "le maire au poste, le gendarme qui écrit",
-     "n": 276
+     "n": 277
     },
     {
      "who": "narr",
      "text": "[warmly] Alors tu refais ta tournée avec toutes les enveloppes, et cette fois, il y a un nom sur chacune, parce que tout le monde a reconnu son écriture.",
      "voir": "la remorque accrochée à ton vélo, « Madame Rose », « Sandrine »…",
-     "n": 277
+     "n": 278
     },
     {
      "who": "narr",
      "text": "[cheerful] Les portes s'ouvrent encore avant que tu sonnes, mais maintenant, c'est pour te faire entrer. Le monsieur du premier jour te demande des nouvelles de son chat.",
      "voir": "le chat sort la tête de ta sacoche",
-     "n": 278
+     "n": 279
     },
     {
      "who": "narr",
      "text": "[happy] Brutus te voit, il se lève, il réfléchit, et il te mord. Tu n'as jamais été aussi content.",
      "voir": "les dents du chien dans ton pantalon, ton grand sourire",
-     "n": 279
+     "n": 280
     },
     {
      "who": "maman",
      "text": "[curious] Alors, ils ont encore peur de toi, les gens ?",
      "voir": "la mère au téléphone",
      "off": true,
-     "n": 280
+     "n": 281
     },
     {
      "who": "hero",
      "text": "[relieved] Non, maman. C'est fini.",
      "voir": "tu pédales, Brutus accroché au mollet",
-     "n": 281
+     "n": 282
     },
     {
      "who": "maman",
      "text": "[satisfied] Tu vois. C'était la coiffure.",
      "voir": "elle raccroche, sûre d'elle",
      "off": true,
-     "n": 282
+     "n": 283
     }
    ]
   },
@@ -2215,37 +2221,37 @@
      "who": "narr",
      "text": "[warmly] Tout en haut de la rue, madame Rose t'ouvre, et ses lunettes sont pleines de buée, parce qu'il fait enfin chaud dans sa cuisine.",
      "voir": "le radiateur allumé, le manteau pendu, elle en robe à fleurs",
-     "n": 283
+     "n": 284
     },
     {
      "who": "narr",
      "text": "[tenderly] Au mur, elle a gardé la photo de Didier. Elle a juste accroché un pompon orange dessus.",
      "voir": "le cadre à l'endroit, le pompon",
-     "n": 284
+     "n": 285
     },
     {
      "who": "rose",
      "text": "[curious] Il est reparti, votre père ?",
      "voir": "elle te sert le thé, dans la tasse cette fois",
-     "n": 285
+     "n": 286
     },
     {
      "who": "hero",
      "text": "[amused] Non. Il est chez Sandrine, il remet le four. Ça fait trois fois qu'il dit pardon.",
      "voir": "par la fenêtre, en bas, ton père porte le four, l'écharpe au vent",
-     "n": 286
+     "n": 287
     },
     {
      "who": "rose",
      "text": "[surprised] À Sandrine ?",
      "voir": "madame Rose, attendrie",
-     "n": 287
+     "n": 288
     },
     {
      "who": "hero",
      "text": "[deadpan] Non. Au four.",
      "voir": "tu bois une gorgée",
-     "n": 288
+     "n": 289
     }
    ]
   },
@@ -2264,25 +2270,25 @@
      "who": "narr",
      "text": "[mysterious] Tu redescends sur la place, et les quarante personnes du marché s'arrêtent de parler. Comme lundi dernier.",
      "voir": "quarante têtes se tournent, exactement le même plan qu'au début",
-     "n": 289
+     "n": 290
     },
     {
      "who": "narr",
      "text": "[playful] Tu fais un petit coucou, tu recules, et tu te cognes dans le lampadaire.",
      "voir": "ton dos tape le lampadaire",
-     "n": 290
+     "n": 291
     },
     {
      "who": "hero",
      "text": "[startled] Oh, pardon.",
      "voir": "tu parles au lampadaire",
-     "n": 291
+     "n": 292
     },
     {
      "who": "marchand",
      "text": "[cheerful] Il n'y a pas de mal !",
      "voir": "les quarante personnes te font coucou en même temps, et l'ampoule se rallume",
-     "n": 292
+     "n": 293
     }
    ]
   }

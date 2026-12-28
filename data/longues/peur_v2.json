@@ -862,17 +862,17 @@
     },
     {
      "who": "rose",
-     "text": "Le lendemain, il a téléphoné à monsieur Vasseur. Depuis, il veut cinquante euros par maison, tous les mois, ou il revient brûler le reste.",
+     "text": "Depuis, il veut cinquante euros par maison, tous les mois, ou il revient brûler le reste. On porte tout à la mairie, et monsieur Vasseur le lui envoie.",
      "voir": "le maire, plus jeune, le téléphone à la main devant toute la ville"
     },
     {
      "who": "hero",
-     "text": "Et vous lui donnez comment, l'argent ?",
+     "text": "Et dimanche, il se passe quoi ?",
      "voir": "toi, penché vers elle"
     },
     {
      "who": "rose",
-     "text": "On le porte à la mairie, et monsieur Vasseur le lui envoie. Et hier soir, monsieur Vasseur a téléphoné à tout le monde. Didier est revenu, il est passé le voir à la mairie, et maintenant, il veut mille euros par maison, dimanche.",
+     "text": "Hier soir, monsieur Vasseur a téléphoné à tout le monde. Didier est revenu, il est passé le voir à la mairie, et maintenant, il veut mille euros par maison.",
      "voir": "elle compte des billets sur la table"
     },
     {
@@ -1237,22 +1237,27 @@
     },
     {
      "who": "hero",
-     "text": "Et mardi soir, le maire m'en a proposé vingt mille pour que je parte. Deux minutes après, il voulait que je reste. Je gagne mille quatre cents euros par mois, Inès, j'y pense toutes les nuits.",
-     "voir": "tu t'assois sur un colis, épuisé"
+     "text": "Et mardi soir, le maire m'en a proposé vingt mille pour que je parte. J'y pense toutes les nuits.",
+     "voir": "toi, debout entre les piles de colis"
     },
     {
      "who": "ines",
-     "text": "Vingt mille euros ? Pourquoi il te paierait pour partir, si tu es si dangereux et qu'il est si gentil ?",
+     "text": "Vingt mille euros ? On ne paie pas quelqu'un pour partir quand on n'a rien à cacher.",
      "voir": "ses bras se décroisent"
     },
     {
      "who": "hero",
-     "text": "Parce qu'il avait peur que je dise la vérité. Et quand il a vu que je ne savais rien, il a préféré se servir de ma tête.",
-     "voir": "tu montres ta tête"
+     "text": "Oh, pardon.",
+     "voir": "tu recules et tu te cognes dans une pile de colis"
+    },
+    {
+     "who": "ines",
+     "text": "Tu viens de t'excuser à un colis ?",
+     "voir": "Inès, un sourcil levé, puis elle sourit pour la première fois"
     },
     {
      "who": "narr",
-     "text": "Inès s'assoit à côté de toi. Ça y est, il y a une personne qui te croit.",
+     "text": "Et là, elle s'assoit à côté de toi. Ça y est, il y a une personne qui te croit.",
      "voir": "tous les deux assis, épaule contre épaule"
     },
     {
@@ -1262,7 +1267,7 @@
     },
     {
      "who": "ines",
-     "text": "Pour leur dire quoi ? Personne n'osera avouer qu'il paie. Ils ont trop peur que ton père brûle leur maison.",
+     "text": "Avec quelles preuves ? Tes trente enveloppes ? Personne n'osera dire que c'est son écriture. Ils ont trop peur que ton père brûle leur maison.",
      "voir": "elle repose le téléphone à sa place"
     }
    ]
