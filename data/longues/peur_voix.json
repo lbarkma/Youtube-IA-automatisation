@@ -216,6 +216,7 @@
   },
   {
    "set": "poste",
+   "lien": "la place s'est vidée, alors tu vas là où on t'attend : ton travail",
    "cast": {
     "ines": "",
     "hero": ""
@@ -285,6 +286,7 @@
   },
   {
    "set": "rue",
+   "lien": "tu as la sacoche et le vélo : la tournée commence",
    "cast": {
     "hero": ""
    },
@@ -335,6 +337,7 @@
   },
   {
    "set": "place",
+   "lien": "personne ne te dit rien, alors tu poses la question directement",
    "cast": {
     "hero": "",
     "gendarme": ""
@@ -392,6 +395,7 @@
   },
   {
    "set": "poste",
+   "lien": "après trois cents maisons, tu rapportes la sacoche",
    "cast": {
     "hero": "",
     "ines": ""
@@ -455,6 +459,7 @@
   },
   {
    "set": "chambre",
+   "lien": "tu dors juste au-dessus de la poste, et tu as besoin de raconter ta journée",
    "cast": {
     "hero": ""
    },
@@ -521,6 +526,7 @@
   },
   {
    "set": "place",
+   "lien": "ta mère accuse ta coiffure, alors tu vas vérifier",
    "cast": {
     "coiffeur": "",
     "hero": ""
@@ -584,6 +590,7 @@
   },
   {
    "set": "boulangerie",
+   "lien": "une des enveloppes à rendre est couverte de farine",
    "cast": {
     "sandrine": "",
     "hero": "",
@@ -673,6 +680,7 @@
   },
   {
    "set": "boulangerie",
+   "lien": "pendant que tu parles avec Tom, le maire entre",
    "cast": {
     "hero": "",
     "tom": "",
@@ -737,6 +745,7 @@
   },
   {
    "set": "mairie",
+   "lien": "le maire t'a donné rendez-vous",
    "cast": {
     "vasseur": "",
     "hero": ""
@@ -794,6 +803,7 @@
   },
   {
    "set": "rue",
+   "lien": "le maire a parlé à la ville pendant la nuit, et toi, tu ne le sais pas",
    "cast": {
     "morel": "",
     "hero": "",
@@ -864,6 +874,7 @@
   },
   {
    "set": "rose",
+   "lien": "il ne reste qu'une maison sur ta tournée",
    "cast": {
     "rose": "",
     "hero": ""
@@ -945,6 +956,7 @@
   },
   {
    "set": "rose",
+   "lien": "madame Rose te raconte l'histoire de Didier",
    "cast": {
     "rose": "",
     "hero": ""
@@ -1020,6 +1032,7 @@
   },
   {
    "set": "rose",
+   "lien": "tu viens de reconnaître ton père",
    "cast": {
     "hero": "",
     "rose": ""
@@ -1089,6 +1102,7 @@
   },
   {
    "set": "chambre",
+   "lien": "une seule personne connaît la vérité sur le feu",
    "cast": {
     "hero": ""
    },
@@ -1161,6 +1175,7 @@
   },
   {
    "set": "salle_feu",
+   "lien": "ton père te raconte la nuit du bal",
    "cast": {
     "papa": "",
     "vasseur": ""
@@ -1212,6 +1227,7 @@
   },
   {
    "set": "chambre",
+   "lien": "l'appel continue, et tu comprends ce que le maire a fait",
    "cast": {
     "hero": ""
    },
@@ -1291,6 +1307,7 @@
   },
   {
    "set": "place",
+   "lien": "maintenant que tu sais, tu vas le dire à tout le monde",
    "cast": {
     "hero": "",
     "vasseur": "",
@@ -1357,6 +1374,7 @@
   },
   {
    "set": "poste",
+   "lien": "tout le monde croit le maire, sauf une personne qui se pose une question",
    "cast": {
     "ines": "",
     "hero": ""
@@ -1426,6 +1444,7 @@
   },
   {
    "set": "boulangerie",
+   "lien": "il y a une personne que toute la ville écouterait : Sandrine",
    "cast": {
     "ines": "",
     "hero": "",
@@ -1490,6 +1509,7 @@
   },
   {
    "set": "chambre",
+   "lien": "personne ne vous croit, et dimanche, c'est demain",
    "cast": {
     "ines": "",
     "hero": ""
@@ -1571,6 +1591,7 @@
   },
   {
    "set": "chambre",
+   "lien": "pour que le maire n'ose pas dire non, il faut faire peur",
    "cast": {
     "ines": "",
     "hero": ""
@@ -1628,6 +1649,7 @@
   },
   {
    "set": "camion",
+   "lien": "pendant ce temps, ton père roule vers la ville qui lui fait peur",
    "cast": {
     "papa": ""
    },
@@ -1693,6 +1715,7 @@
   },
   {
    "set": "place",
+   "lien": "dimanche, dix-huit heures : la ville vient payer",
    "cast": {
     "vasseur": "",
     "marchand": "",
@@ -1755,6 +1778,7 @@
   },
   {
    "set": "place",
+   "lien": "tu viens réclamer l'argent, comme prévu",
    "cast": {
     "hero": "",
     "vasseur": "",
@@ -1841,6 +1865,7 @@
   },
   {
    "set": "place",
+   "lien": "le maire est coincé, alors il s'enfuit",
    "cast": {
     "tom": "",
     "sandrine": "",
@@ -1910,6 +1935,7 @@
   },
   {
    "set": "place",
+   "lien": "ton père descend du camion",
    "cast": {
     "papa": "",
     "sandrine": "",
@@ -2003,6 +2029,7 @@
   },
   {
    "set": "place",
+   "lien": "ton père reconnaît la fille du bal",
    "cast": {
     "papa": "",
     "sandrine": "",
@@ -2067,6 +2094,7 @@
   },
   {
    "set": "place",
+   "lien": "la guêpe était encore dans le camion",
    "cast": {
     "papa": "",
     "rose": "",
@@ -2117,6 +2145,7 @@
   },
   {
    "set": "rue",
+   "lien": "il faut rendre les enveloppes, et c'est le travail du facteur",
    "cast": {
     "hero": ""
    },
@@ -2169,6 +2198,7 @@
   },
   {
    "set": "rose",
+   "lien": "la dernière maison de la tournée",
    "cast": {
     "rose": "",
     "hero": ""
@@ -2214,6 +2244,7 @@
   },
   {
    "set": "place",
+   "lien": "tu redescends sur la place, comme le premier jour",
    "cast": {
     "hero": "",
     "marchand": "",

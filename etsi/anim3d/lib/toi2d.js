@@ -413,6 +413,79 @@ function robotTete(g, R, { H, hc, rxH, ryH, turn, back }) {
   shape(g, f, null, LW + 1);
 }
 
+// 28/12 longue « peur à toute la ville » : accessoires des villageois. Écharpe à pompons, sacoche de facteur, moustache fournie, coiffes (képi, casquette, bonnet).
+function pompon(g, x, y, r, col) {
+  const b = (c) => { for (let i = 0; i <= 18; i++) { const a = i * Math.PI / 9, k = r * (i % 2 ? 0.86 : 1.08); i ? c.lineTo(x + k * Math.cos(a), y + k * Math.sin(a)) : c.moveTo(x + k * Math.cos(a), y + k * Math.sin(a)); } c.closePath(); };
+  shape(g, b, col, 5.5, 8);
+  for (const [a, k] of [[0.6, 0.45], [2.4, 0.5], [4.2, 0.4], [5.4, 0.55]]) stroke(g, [[x + r * k * Math.cos(a), y + r * k * Math.sin(a)], [x + r * (k + 0.3) * Math.cos(a), y + r * (k + 0.3) * Math.sin(a)]], 3.5, mul(col, 0.72));
+}
+function echarpe(g, col, { cx, shoulderY, hip, t, seed, back, lean = 0 }) {   // rouleau autour du cou, deux pans, trois pompons au bout de chaque pan ; ils se balancent
+  const y = shoulderY + 4, dk = mul(col, 0.8), L = hip - shoulderY;
+  const pan = (x0, larg, long, ph, k) => {
+    const sw = 7 * Math.sin(t * 2.1 + seed + ph), x1 = x0 + k * 10 + sw, y1 = y + long;
+    const b = (c) => { c.moveTo(x0 - larg, y + 6); c.lineTo(x0 + larg, y + 6); c.quadraticCurveTo(x0 + larg + sw * 0.3, (y + y1) / 2, x1 + larg * 1.12, y1); c.lineTo(x1 - larg * 1.12, y1); c.quadraticCurveTo(x0 - larg + sw * 0.3, (y + y1) / 2, x0 - larg, y + 6); c.closePath(); };
+    shape(g, b, col, 6, 8);
+    for (const u of [0.42, 0.68]) stroke(g, [[x0 + (x1 - x0) * u - larg * 0.9, y + long * u], [x0 + (x1 - x0) * u + larg * 0.9, y + long * u]], 8, dk);
+    for (const j of [-1, 0, 1]) pompon(g, x1 + j * larg * 0.98 + sw * 0.4, y1 + 13 + (j ? 0 : 6), 16, j ? '#fff3dc' : mul(col, 1.12));
+  };
+  if (!back) { pan(cx + 34, 21, L * 0.80, 0, 1); pan(cx - 24, 21, L * 0.52, 1.7, -1); } else pan(cx - 20, 22, L * 0.62, 0.6, -1);
+  const r = (c) => c.ellipse(cx + lean * 0.4, y, 82, 31, 0, 0, Math.PI * 2); shape(g, r, col, 0, 0); celShade(g, r, dk, -8, -12, col, 8); shape(g, r, null, 6.5);
+  for (const k of [-0.62, -0.2, 0.22, 0.64]) quadStroke(g, [cx + k * 82 - 8, y - 22 * Math.sqrt(1 - k * k)], [cx + k * 90, y + 4], [cx + k * 82 - 4, y + 25 * Math.sqrt(1 - k * k)], 5, dk);
+}
+function sacoche(g, col, { cx, shoulderY, hip, S, back }) {   // sacoche jaune de facteur, sangle en travers du buste
+  const s = back ? -1 : 1, x = cx + s * 74, y = hip - 44, L = [[cx - s * 52, shoulderY + 4], [cx + s * 62, hip - 26]];
+  stroke(g, L, 17, INK); stroke(g, L, 9, mul(col, 0.72)); shape(g, c => rrect(c, x - 52, y, x + 52, y + 84, 14), col, 6.5, 12);
+  shape(g, c => { c.moveTo(x - 54, y + 2); c.lineTo(x + 54, y + 2); c.lineTo(x + 46, y + 44); c.quadraticCurveTo(x, y + 58, x - 46, y + 44); c.closePath(); }, mul(col, 1.08), 5.5, 6);
+  shape(g, c => rrect(c, x - 10, y + 40, x + 10, y + 62, 4), '#8a4e28', 4.5);
+}
+function pardessus(g, col, { cx, shoulderY, hip, S, bw, back }) {   // manteau de ville : grand col à revers, chemise au milieu, deux rangs de boutons ; rien de plus (l'étoile de « torse: manteau » fait shérif)
+  if (back) { stroke(g, [[cx, shoulderY + 30], [cx, hip - 8]], 4.5, mul(col, 0.7)); shape(g, c => rrect(c, cx - 46, hip - 62, cx + 46, hip - 42, 8), mul(col, 0.9), 5); return; }
+  const y = shoulderY + 2, b = shoulderY + (hip - shoulderY) * 0.56;
+  shape(g, c => { c.moveTo(cx - 36, y); c.lineTo(cx + 36, y); c.lineTo(cx, b); c.closePath(); }, '#fffaf0', 5);
+  stroke(g, [[cx, b], [cx + 3, hip - 4]], 5.5, mul(col, 0.62));
+  for (const k of [-1, 1]) shape(g, c => { c.moveTo(cx + k * 30, y - 8); c.lineTo(cx + k * 74, y + 10); c.lineTo(cx + k * 66, y + 50); c.lineTo(cx + k * 78, y + 60); c.lineTo(cx, b + 6); c.closePath(); }, mul(col, 1.12), 6, 8);
+  for (const k of [-1, 1]) for (const u of [0.66, 0.84]) ell(g, cx + k * 25, shoulderY + (hip - shoulderY) * u, 8, 8, mul(col, 0.5), 4);
+}
+function tricolore(g, { cx, shoulderY, hip, back }) {   // l'écharpe du maire, de l'épaule à la hanche : on sait qui il est au premier coup d'œil
+  const k = back ? -1 : 1, a = [cx - k * 66, shoulderY + 6], b = [cx + k * 74, hip - 22], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n;
+  const l = (o, w, c0) => stroke(g, [[a[0] + nx * o, a[1] + ny * o], [b[0] + nx * o, b[1] + ny * o]], w, c0);
+  l(0, 50, INK); l(k * 13.5, 14, '#2f5fd0'); l(0, 14, '#ffffff'); l(-k * 13.5, 14, '#e8303a');
+}
+function robeLongue(g, col, { cx, hip, footY, t, seed }) {   // jupe longue à fleurs, par-dessus les jambes : elle s'évase et se balance
+  const sw = 8 * Math.sin(t * 1.7 + seed), y1 = footY - 40, f = (c) => { c.moveTo(cx - 74, hip - 26); c.lineTo(cx + 74, hip - 26); c.quadraticCurveTo(cx + 92, (hip + y1) / 2, cx + 122 + sw, y1); c.quadraticCurveTo(cx + 60 + sw, y1 + 24, cx + sw, y1 + 10); c.quadraticCurveTo(cx - 60 + sw, y1 + 24, cx - 122 + sw, y1); c.quadraticCurveTo(cx - 92, (hip + y1) / 2, cx - 74, hip - 26); c.closePath(); };
+  shape(g, f, col, 0, 0); celShade(g, f, mul(col, 0.8), -22, -10, col, 14); g.save(); g.beginPath(); f(g); g.clip();
+  for (let i = 0; i < 26; i++) { const u = (i * 0.7549 + 0.3) % 1, v = (i * 0.5698 + 0.07) % 1, x = cx + (u - 0.5) * 2 * (76 + 46 * v) + sw * v, y = hip - 10 + v * (y1 - hip + 8); for (let k = 0; k < 5; k++) { const a = k * 1.257 + i; ell(g, x + 7.5 * Math.cos(a), y + 7.5 * Math.sin(a), 5.5, 5.5, i % 3 ? '#fff6e2' : '#ffd23a', 0); } ell(g, x, y, 4.5, 4.5, i % 3 ? '#ffb02e' : '#e8603a', 0); }
+  g.restore(); shape(g, f, null, 7); shape(g, c => rrect(c, cx - 78, hip - 38, cx + 78, hip - 16, 8), mul(col, 0.72), 5.5);
+}
+function moustacheFournie(g, col, fx, y) {
+  shape(g, c => { c.moveTo(fx, y); c.bezierCurveTo(fx - 14, y - 15, fx - 40, y - 12, fx - 52, y + 9); c.bezierCurveTo(fx - 36, y + 15, fx - 18, y + 16, fx, y + 8); c.bezierCurveTo(fx + 18, y + 16, fx + 36, y + 15, fx + 52, y + 9); c.bezierCurveTo(fx + 40, y - 12, fx + 14, y - 15, fx, y); c.closePath(); }, col, 5);
+}
+function coiffe(g, q, { H, hc, rxH, ryH, turn, back }) {   // q = { type: 'kepi' | 'casquette' | 'bonnet', col }
+  const cx = H.cx, top = hc - ryH * 0.86, av = back ? 0 : Math.sign(turn) * Math.min(1, Math.abs(turn)) * 24;
+  const bande = (y, w, c0) => { stroke(g, [[cx - rxH * 0.95, y], [cx, y + 17], [cx + rxH * 0.95, y]], w, c0); };
+  if (q.type === 'kepi') {
+    const c0 = q.col || '#22307a';
+    shape(g, c => { c.moveTo(cx - rxH * 0.96, top + 34); c.lineTo(cx - rxH * 0.90, top - 44); c.quadraticCurveTo(cx, top - 66, cx + rxH * 0.90, top - 44); c.lineTo(cx + rxH * 0.96, top + 34); c.quadraticCurveTo(cx, top + 52, cx - rxH * 0.96, top + 34); c.closePath(); }, c0, 7, 10);
+    shape(g, c => c.ellipse(cx, top - 46, rxH * 0.9, 15, 0, 0, Math.PI * 2), mul(c0, 1.25), 5.5); bande(top + 18, 12, '#ffc62e');
+    if (!back) { shape(g, c => { c.moveTo(cx - rxH * 0.78 + av, top + 34); c.quadraticCurveTo(cx + av, top + 50, cx + rxH * 0.78 + av, top + 34); c.quadraticCurveTo(cx + av * 1.6, top + 88, cx - rxH * 0.78 + av, top + 34); c.closePath(); }, '#171c3c', 6); ell(g, cx + av, top - 12, 15, 17, '#ffc62e', 5); }
+  }
+  if (q.type === 'casquette') {   // casquette de facteur, une enveloppe brodée devant ; « grande » = elle descend sur les sourcils
+    const c0 = q.col || '#2b4fc0', d = q.grande ? 14 : 0;
+    shape(g, c => { c.moveTo(cx - rxH * 1.04, top + 36 + d); c.bezierCurveTo(cx - rxH * 1.04, top - 74, cx + rxH * 1.04, top - 74, cx + rxH * 1.04, top + 36 + d); c.quadraticCurveTo(cx, top + 54 + d, cx - rxH * 1.04, top + 36 + d); c.closePath(); }, c0, 7, 12); bande(top + 26 + d, 13, '#ffd23a');
+    if (!back) {
+      shape(g, c => { c.moveTo(cx - rxH * 0.74 + av, top + 36 + d); c.quadraticCurveTo(cx + av, top + 52 + d, cx + rxH * 0.74 + av, top + 36 + d); c.quadraticCurveTo(cx + av * 1.9, top + 92 + d, cx - rxH * 0.74 + av, top + 36 + d); c.closePath(); }, mul(c0, 0.72), 6);
+      g.save(); g.translate(cx + av, top - 6 + d * 0.6); shape(g, c => rrect(c, -26, -18, 26, 18, 5), '#fff8e4', 4.5); stroke(g, [[-24, -15], [0, 4], [24, -15]], 4.5); g.restore();
+    }
+  }
+  if (q.type === 'bonnet') {
+    const c0 = q.col || '#4fb4a8';
+    shape(g, c => { c.moveTo(cx - rxH * 1.05, top + 46); c.bezierCurveTo(cx - rxH * 1.02, top - 78, cx + rxH * 1.02, top - 78, cx + rxH * 1.05, top + 46); c.quadraticCurveTo(cx, top + 62, cx - rxH * 1.05, top + 46); c.closePath(); }, c0, 7, 12);
+    shape(g, c => { c.moveTo(cx - rxH * 1.1, top + 26); c.quadraticCurveTo(cx, top + 46, cx + rxH * 1.1, top + 26); c.lineTo(cx + rxH * 1.1, top + 54); c.quadraticCurveTo(cx, top + 74, cx - rxH * 1.1, top + 54); c.closePath(); }, mul(c0, 1.18), 6, 6);
+    for (const k of [-0.8, -0.48, -0.16, 0.16, 0.48, 0.8]) stroke(g, [[cx + k * rxH, top + 34 + 8 * (1 - k * k)], [cx + k * rxH, top + 54 + 8 * (1 - k * k)]], 4, mul(c0, 0.72));
+    pompon(g, cx, top - 56, 24, '#fff3dc');
+  }
+}
+
 function robotCoiffe(g, R, { H, hc, rxH, ryH, t, seed, turn, back }) {
   const m = R.metal, top = hc - ryH * (R.forme === 'tv' ? 0.88 : R.forme === 'dome' ? 0.93 : 1), cx = H.cx, sw = 5 * Math.sin(t * 5 + seed), av = Math.sign(turn) * Math.min(1, Math.abs(turn)) * 16;
   if (R.moustache && !back) { const fx = cx + av * 3.2, y = hc + 44; shape(g, c => { c.moveTo(fx, y); c.bezierCurveTo(fx - 16, y - 16, fx - 44, y - 12, fx - 58, y + 10); c.bezierCurveTo(fx - 40, y + 14, fx - 20, y + 16, fx, y + 8); c.bezierCurveTo(fx + 20, y + 16, fx + 40, y + 14, fx + 58, y + 10); c.bezierCurveTo(fx + 44, y - 12, fx + 16, y - 16, fx, y); c.closePath(); }, R.moustache, 5); }
@@ -692,6 +765,11 @@ export function drawTOI(g, o, x, P, opts) {
   const head = (c) => c.ellipse(H.cx, hc, rxH, ryH, 0, 0, Math.PI * 2);
   if (x.carton) cartonTorse(g, x.carton, { cx, shoulderY, hip, S, bw, back: BACK });
   if (!R && x.torse && !BACK) robotTorse(g, { torse: x.torse }, { cx, shoulderY, hip, S, bw, tw, jacket, t, seed, back: false, sit });   // l'inspecteur sans son masque garde son manteau
+  if (x.pardessus) pardessus(g, jacket, { cx, shoulderY, hip, S, bw, back: BACK });
+  if (x.robe) robeLongue(g, jacket, { cx, hip, footY: sole, t, seed });
+  if (x.tricolore) tricolore(g, { cx, shoulderY, hip, back: BACK });
+  if (x.sacoche) sacoche(g, x.sacoche === true ? '#ffc62e' : x.sacoche, { cx, shoulderY, hip, S, back: BACK });
+  if (x.echarpe) echarpe(g, x.echarpe, { cx, shoulderY, hip, t, seed, back: BACK, lean });
   if (x.collier && !BACK) collier(g, x.collier, { cx, shoulderY, t });
   if (R) { robotTete(g, R, { H, hc, rxH, ryH, turn: BACK ? 0 : (opts.turn ?? facing * 0.6), back: BACK, t, seed, parle: P.talkOpen || 0 }); }
   else {
@@ -712,8 +790,10 @@ export function drawTOI(g, o, x, P, opts) {
     } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.8 : ryH * 0.92;   // 21/12 cheveux courts vus de dos : jusqu'à la nuque (à 0,38 le bas blanc ressemblait à un visage sans yeux)
       const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.15, hc - ryH * 1.25, H.cx + rxH * 1.03, hc + low * 0.6); c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
+      if (x.curls) { for (const [u, v, r] of [[-0.98, 0.1, 25], [0.98, 0.1, 25], [-0.98, -0.42, 27], [0.98, -0.42, 27], [-0.62, -0.86, 29], [0.62, -0.86, 29], [0, -1.02, 31], [-0.62, 0.52, 25], [0.62, 0.52, 25], [0, 0.66, 27], [-0.42, -0.3, 27], [0.42, -0.3, 27], [0, 0.16, 28], [-0.05, -0.62, 27]]) ell(g, H.cx + u * rxH, hc + v * ryH, r, r * 0.94, hcol, 5); }   // boucles vues de dos
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
     if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: 0 });
+    if (x.coiffe) coiffe(g, x.coiffe, { H, hc, rxH, ryH, turn: 0, back: true });
     if (opts.extraHead) opts.extraHead(g, { H, hc });
     g.restore(); g.restore(); g.restore(); if (opts.onArms) opts.onArms(armPts); if (opts.onHead) opts.onHead(H.cx, hc, ryH); return;
   }
@@ -809,6 +889,8 @@ export function drawTOI(g, o, x, P, opts) {
       c.lineTo(H.cx + rxH * 1.04, hc - ryH * 0.02); c.lineTo(H.cx + rxH * 0.84, hc - ryH * 0.42); c.lineTo(H.cx + rxH * 0.5, hc - ryH * 0.60); c.lineTo(H.cx + rxH * 0.3, hc - ryH * 0.42); c.lineTo(H.cx + rxH * 0.02, hc - ryH * 0.64); c.lineTo(H.cx - rxH * 0.3, hc - ryH * 0.46); c.lineTo(H.cx - rxH * 0.5, hc - ryH * 0.62); c.lineTo(H.cx - rxH * 0.84, hc - ryH * 0.40); c.closePath(); };
     shape(g, ep, hcol, 0, 0); celShade(g, ep, mul(hcol, 0.76), -20, -12, hcol, 10); shape(g, ep, null, LW); }
   if (x.nezRouge) { const at_ = Math.max(-1, Math.min(1, opts.turn ?? facing * 0.6)), nx = H.cx + at_ * rxH * 0.42, ny = hc + ryH * 0.26; ell(g, nx, ny, 22, 15, 'rgba(255,90,90,.35)', 0); ell(g, nx, ny, 12, 9, '#ff7f7a', 3.5); ell(g, nx - 4, ny - 3, 3.5, 2.5, '#ffd8d2', 0); }
+  if (x.moustache) moustacheFournie(g, x.moustache, fx + turn * 14, hc + 44);
+  if (x.coiffe) coiffe(g, x.coiffe, { H, hc, rxH, ryH, turn: opts.turn ?? facing * 0.6, back: false });
   if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: opts.turn ?? facing * 0.6 });
   if (opts.extraHead) opts.extraHead(g, { H, hc });
   g.restore();
