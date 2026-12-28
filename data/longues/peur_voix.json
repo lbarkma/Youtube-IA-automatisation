@@ -150,12 +150,12 @@
  "music_style": "light_toi",
  "scenes": [
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "cold_open": true,
    "ouverture_directe": true,
    "cast": {
-    "marchand": "",
-    "hero": ""
+    "hero": "a",
+    "marchand": "b"
    },
    "lines": [
     {
@@ -215,11 +215,11 @@
    ]
   },
   {
-   "set": "poste",
+   "set": "plaza_night_real",
    "lien": "la place s'est vidée, alors tu vas là où on t'attend : ton travail",
    "cast": {
-    "ines": "",
-    "hero": ""
+    "hero": "a",
+    "ines": "b"
    },
    "lines": [
     {
@@ -285,10 +285,10 @@
    ]
   },
   {
-   "set": "rue",
+   "set": "plaza_night_real",
    "lien": "tu as la sacoche et le vélo : la tournée commence",
    "cast": {
-    "hero": ""
+    "hero": "a"
    },
    "lines": [
     {
@@ -336,11 +336,11 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "personne ne te dit rien, alors tu poses la question directement",
    "cast": {
-    "hero": "",
-    "gendarme": ""
+    "hero": "a",
+    "gendarme": "b"
    },
    "lines": [
     {
@@ -394,11 +394,11 @@
    ]
   },
   {
-   "set": "poste",
+   "set": "plaza_night_real",
    "lien": "après trois cents maisons, tu rapportes la sacoche",
    "cast": {
-    "hero": "",
-    "ines": ""
+    "hero": "a",
+    "ines": "b"
    },
    "lines": [
     {
@@ -458,10 +458,11 @@
    ]
   },
   {
-   "set": "chambre",
+   "set": "plaza_night_real",
    "lien": "tu dors juste au-dessus de la poste, et tu as besoin de raconter ta journée",
    "cast": {
-    "hero": ""
+    "hero": "a",
+    "maman": "b"
    },
    "lines": [
     {
@@ -525,11 +526,11 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "ta mère accuse ta coiffure, alors tu vas vérifier",
    "cast": {
-    "coiffeur": "",
-    "hero": ""
+    "hero": "a",
+    "coiffeur": "b"
    },
    "lines": [
     {
@@ -589,13 +590,12 @@
    ]
   },
   {
-   "set": "boulangerie",
+   "set": "plaza_night_real",
    "lien": "une des enveloppes à rendre est couverte de farine",
    "cast": {
-    "sandrine": "",
-    "hero": "",
-    "tom": "",
-    "ines": ""
+    "hero": "a",
+    "sandrine": "b",
+    "tom": "c"
    },
    "lines": [
     {
@@ -679,12 +679,12 @@
    ]
   },
   {
-   "set": "boulangerie",
+   "set": "plaza_night_real",
    "lien": "pendant que tu parles avec Tom, le maire entre",
    "cast": {
-    "hero": "",
-    "tom": "",
-    "vasseur": ""
+    "hero": "a",
+    "tom": "b",
+    "vasseur": "c"
    },
    "lines": [
     {
@@ -744,11 +744,11 @@
    ]
   },
   {
-   "set": "mairie",
+   "set": "plaza_night_real",
    "lien": "le maire t'a donné rendez-vous",
    "cast": {
-    "vasseur": "",
-    "hero": ""
+    "hero": "a",
+    "vasseur": "b"
    },
    "lines": [
     {
@@ -802,12 +802,12 @@
    ]
   },
   {
-   "set": "rue",
+   "set": "plaza_night_real",
    "lien": "le maire a parlé à la ville pendant la nuit, et toi, tu ne le sais pas",
    "cast": {
-    "morel": "",
-    "hero": "",
-    "marchand": ""
+    "hero": "a",
+    "morel": "b",
+    "marchand": "c"
    },
    "lines": [
     {
@@ -879,11 +879,11 @@
    ]
   },
   {
-   "set": "rose",
+   "set": "plaza_night_real",
    "lien": "il ne reste qu'une maison sur ta tournée",
    "cast": {
-    "rose": "",
-    "hero": ""
+    "hero": "a",
+    "rose": "b"
    },
    "lines": [
     {
@@ -961,11 +961,11 @@
    ]
   },
   {
-   "set": "rose",
+   "set": "plaza_night_real",
    "lien": "madame Rose te raconte l'histoire de Didier",
    "cast": {
-    "rose": "",
-    "hero": ""
+    "hero": "a",
+    "rose": "b"
    },
    "lines": [
     {
@@ -1037,11 +1037,11 @@
    ]
   },
   {
-   "set": "rose",
+   "set": "plaza_night_real",
    "lien": "tu viens de reconnaître ton père",
    "cast": {
-    "hero": "",
-    "rose": ""
+    "hero": "a",
+    "rose": "b"
    },
    "lines": [
     {
@@ -1107,10 +1107,11 @@
    ]
   },
   {
-   "set": "chambre",
+   "set": "plaza_night_real",
    "lien": "une seule personne connaît la vérité sur le feu",
    "cast": {
-    "hero": ""
+    "hero": "a",
+    "papa": "b"
    },
    "lines": [
     {
@@ -1180,11 +1181,12 @@
    ]
   },
   {
-   "set": "salle_feu",
+   "set": "plaza_night_real",
    "lien": "ton père te raconte la nuit du bal",
    "cast": {
-    "papa": "",
-    "vasseur": ""
+    "hero": "a",
+    "papa": "b",
+    "vasseur": "c"
    },
    "lines": [
     {
@@ -1232,10 +1234,11 @@
    ]
   },
   {
-   "set": "chambre",
+   "set": "plaza_night_real",
    "lien": "l'appel continue, et tu comprends ce que le maire a fait",
    "cast": {
-    "hero": ""
+    "hero": "a",
+    "papa": "b"
    },
    "lines": [
     {
@@ -1312,14 +1315,12 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "maintenant que tu sais, tu vas le dire à tout le monde",
    "cast": {
-    "hero": "",
-    "vasseur": "",
-    "marchand": "",
-    "ines": "",
-    "sandrine": ""
+    "hero": "a",
+    "vasseur": "b",
+    "marchand": "c"
    },
    "lines": [
     {
@@ -1379,11 +1380,11 @@
    ]
   },
   {
-   "set": "poste",
+   "set": "plaza_night_real",
    "lien": "tout le monde croit le maire, sauf une personne qui se pose une question",
    "cast": {
-    "ines": "",
-    "hero": ""
+    "hero": "a",
+    "ines": "b"
    },
    "lines": [
     {
@@ -1455,13 +1456,12 @@
    ]
   },
   {
-   "set": "boulangerie",
+   "set": "plaza_night_real",
    "lien": "il y a une personne que toute la ville écouterait : Sandrine",
    "cast": {
-    "ines": "",
-    "hero": "",
-    "sandrine": "",
-    "tom": ""
+    "hero": "a",
+    "ines": "b",
+    "sandrine": "c"
    },
    "lines": [
     {
@@ -1521,11 +1521,11 @@
    ]
   },
   {
-   "set": "chambre",
+   "set": "plaza_night_real",
    "lien": "personne ne vous croit, et dimanche, c'est demain",
    "cast": {
-    "ines": "",
-    "hero": ""
+    "hero": "a",
+    "ines": "b"
    },
    "lines": [
     {
@@ -1603,11 +1603,11 @@
    ]
   },
   {
-   "set": "chambre",
+   "set": "plaza_night_real",
    "lien": "pour que le maire n'ose pas dire non, il faut faire peur",
    "cast": {
-    "ines": "",
-    "hero": ""
+    "hero": "a",
+    "ines": "b"
    },
    "lines": [
     {
@@ -1661,10 +1661,11 @@
    ]
   },
   {
-   "set": "camion",
+   "set": "plaza_night_real",
    "lien": "pendant ce temps, ton père roule vers la ville qui lui fait peur",
    "cast": {
-    "papa": ""
+    "hero": "a",
+    "papa": "b"
    },
    "lines": [
     {
@@ -1727,16 +1728,12 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "dimanche, dix-huit heures : la ville vient payer",
    "cast": {
-    "vasseur": "",
-    "marchand": "",
-    "ines": "",
-    "rose": "",
-    "sandrine": "",
-    "tom": "",
-    "hero": ""
+    "hero": "a",
+    "vasseur": "b",
+    "marchand": "c"
    },
    "lines": [
     {
@@ -1790,16 +1787,11 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "tu viens réclamer l'argent, comme prévu",
    "cast": {
-    "hero": "",
-    "vasseur": "",
-    "ines": "",
-    "rose": "",
-    "marchand": "",
-    "sandrine": "",
-    "gendarme": ""
+    "hero": "a",
+    "vasseur": "b"
    },
    "lines": [
     {
@@ -1877,17 +1869,14 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "le maire est coincé, alors il s'enfuit",
    "cast": {
-    "tom": "",
-    "sandrine": "",
-    "rose": "",
-    "vasseur": "",
-    "ines": "",
-    "marchand": "",
-    "gendarme": "",
-    "hero": ""
+    "hero": "a",
+    "tom": "b",
+    "sandrine": "c",
+    "rose": "d",
+    "vasseur": "d"
    },
    "lines": [
     {
@@ -1947,17 +1936,12 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "ton père descend du camion",
    "cast": {
-    "papa": "",
-    "sandrine": "",
-    "vasseur": "",
-    "ines": "",
-    "tom": "",
-    "marchand": "",
-    "rose": "",
-    "hero": ""
+    "hero": "a",
+    "papa": "b",
+    "sandrine": "c"
    },
    "lines": [
     {
@@ -2041,18 +2025,13 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "ton père reconnaît la fille du bal",
    "cast": {
-    "papa": "",
-    "sandrine": "",
-    "gendarme": "",
-    "ines": "",
-    "rose": "",
-    "tom": "",
-    "marchand": "",
-    "vasseur": "",
-    "hero": ""
+    "hero": "a",
+    "papa": "b",
+    "sandrine": "c",
+    "gendarme": "d"
    },
    "lines": [
     {
@@ -2106,16 +2085,13 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "la guêpe était encore dans le camion",
    "cast": {
-    "papa": "",
-    "rose": "",
-    "tom": "",
-    "ines": "",
-    "sandrine": "",
-    "marchand": "",
-    "hero": ""
+    "hero": "a",
+    "papa": "b",
+    "rose": "c",
+    "tom": "d"
    },
    "lines": [
     {
@@ -2157,10 +2133,11 @@
    ]
   },
   {
-   "set": "rue",
+   "set": "plaza_night_real",
    "lien": "il faut rendre les enveloppes, et c'est le travail du facteur",
    "cast": {
-    "hero": ""
+    "hero": "a",
+    "maman": "b"
    },
    "lines": [
     {
@@ -2210,11 +2187,11 @@
    ]
   },
   {
-   "set": "rose",
+   "set": "plaza_night_real",
    "lien": "la dernière maison de la tournée",
    "cast": {
-    "rose": "",
-    "hero": ""
+    "hero": "a",
+    "rose": "b"
    },
    "lines": [
     {
@@ -2256,14 +2233,11 @@
    ]
   },
   {
-   "set": "place",
+   "set": "plaza_night_real",
    "lien": "tu redescends sur la place, comme le premier jour",
    "cast": {
-    "hero": "",
-    "marchand": "",
-    "ines": "",
-    "tom": "",
-    "sandrine": ""
+    "hero": "a",
+    "marchand": "b"
    },
    "lines": [
     {

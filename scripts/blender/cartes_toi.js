@@ -306,10 +306,11 @@ async function main() {
     if (dans(P.applaudit, t)) {   // applaudit : les deux mains se rejoignent ~4 fois par seconde
       const k = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 3.6 + sd), a = L(POSES.clap_a, POSES.clap_b, k);
       g_ = [a[0], a[1], a[2], a[3], 1, 0]; d_ = [a[0], a[1], a[2], a[3], 1, 0]; }
-    const cours = P.marche >= 2.5 && (!P.marche_t || dans(P.marche_t, t));   // ≥ 2,5 pas/s = il COURT : grandes foulées, buste en avant, coudes pliés qui pompent
-    if (cours) { const s_ = Math.sin(t * P.marche * Math.PI * 2), a = (k) => [0.10 + 0.22 * k, 0.40, 0.22 + 0.38 * k, 0.22 - 0.26 * k, 1, 1]; g_ = a(-s_); d_ = a(s_); }
+    const pas_ = P.marche_t ? ((q) => q ? q[2] || P.marche || 0 : 0)(P.marche_t.find(([a, c]) => t >= a && t < c)) : P.marche || 0, assis = at(P.mode_t, t, P.mode) === 'sit';   // marche_t : [[t0, t1, pas/s]] ; mode_t : [[t, 'sit'|'stand']]
+    const cours = pas_ >= 2.5;   // ≥ 2,5 pas/s = il COURT : grandes foulées, buste en avant, coudes pliés qui pompent
+    if (cours) { const s_ = Math.sin(t * pas_ * Math.PI * 2), a = (k) => [0.10 + 0.22 * k, 0.40, 0.22 + 0.38 * k, 0.22 - 0.26 * k, 1, 1]; g_ = a(-s_); d_ = a(s_); }
     const talk = dans(P.parle, t) ? Math.max(0, Math.sin(t * 17 + sd) * 0.6 + Math.sin(t * 7.3) * 0.4) : 0;
-    const marche = P.marche && (!P.marche_t || dans(P.marche_t, t));   // pas par seconde (≈ 0,9) ; marche_t = plages de marche
+    const marche = pas_ > 0;   // pas par seconde (≈ 0,9) ; marche_t = plages de marche
     // orient (calculé dans Blender par Cartes.orienter, une valeur par image) : [k, dos] ; k = 0 face caméra … 1 profil.
     // Le perso est dessiné tourné vers la DROITE de l'image (ce qu'il regarde est à droite) ; Blender retourne la carte
     // quand la cible est à gauche. Le corps suit à 80 %, la tête mène, les yeux vont au bout (TOI : on voit qui regarde quoi).
@@ -320,11 +321,11 @@ async function main() {
     // rythme (bpm) : la musique du piano fait bouger la tête et rebondir le corps (spectateurs qui vivent la scène)
     const bpm = P.rythme || 0, ph = bpm ? t * bpm / 60 * Math.PI * 2 + sd : 0;
     const bob = bpm ? Math.abs(Math.sin(ph / 2)) * -10 : 0;
-    const pose2 = { mode: P.mode === 'sit' ? 'sit' : marche ? 'stroll' : undefined, phase: marche ? t * P.marche : 0, expr: at(P.expr, t, 'neutral'), talkOpen: talk,
+    const pose2 = { mode: assis ? 'sit' : marche ? 'stroll' : undefined, phase: marche ? t * pas_ : 0, expr: at(P.expr, t, 'neutral'), talkOpen: talk,
       browLift: dans(P.sourcils, t) ? -6 : 0, sleep: dans(P.dort, t), headTilt: 3 * Math.sin(t * 1.7 + sd) + (bpm ? 7 * Math.sin(ph) : 0), tilt: 1.5 * Math.sin(t * 1.3 + sd * 2) + (bpm ? 1.5 * Math.sin(ph / 2) : 0),
       look: o_ && kO >= 0.06 ? 1 : (P.yeux || 0) };
     let legs, bendJ = 0;
-    if (jk && P.mode !== 'sit') {
+    if (jk && !assis) {
       const v = suite(jk.map(([u, n]) => [u, typeof n === 'string' ? JAMBES[n] || JAMBES.droit : n]), t, fps), nj = at(jk, t, 'droit'), t0 = jk.filter(e => e[0] <= t).slice(-1)[0]?.[0] || 0;
       legs = { plie: Math.max(0, v[0] + 0.03 * Math.sin(t * 2.2 + sd)), decal: v[2] + 5 * Math.sin(t * 0.9 + sd * 2), ecart: v[3] }; bendJ = v[1] + 0.8 * Math.sin(t * 1.4 + sd);
       if (marche) { legs = { plie: 0, decal: 0, ecart: 1 }; bendJ = 5; }

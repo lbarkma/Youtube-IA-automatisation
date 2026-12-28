@@ -12,7 +12,7 @@ def P(nom, haut, x=None, graine=1, o=None, pants='#4a5478', **k):
     return d
 
 
-def hero(nom='hero', sacoche=True, **k): return P(nom, '#2f9a4a', {'strings': '#e8f4e8', **({'sacoche': True} if sacoche else {})}, 1, {'hair': '#3a2416'}, '#3a5088', **k)
+def hero(nom='hero', sacoche=True, casquette=False, **k): return P(nom, '#2f9a4a', {'strings': '#e8f4e8', **({'sacoche': True} if sacoche else {}), **({'coiffe': {'type': 'casquette', 'grande': True}} if casquette else {})}, 1, {'hair': '#3a2416'}, '#3a5088', **k)
 def ines(nom='ines', **k): return P(nom, '#3a6fc8', {'ponytail': True, 'lashes': True, 'cardigan': '#3a6fc8', 'top': '#fff6e2'}, 4, {'hair': '#2a1812'}, '#4a4a68', **k)
 def sandrine(nom='sandrine', jeune=False, **k): return P(nom, '#f4f1ea', {'bun': True, 'lashes': True, 'torse': 'tablier', **({} if jeune else {'wrinkles': True})}, 7, {'hair': '#7a4a2a' if jeune else '#5a3420'}, '#7a5a48', **k)
 def tom(nom='tom', casquette=False, **k): return P(nom, '#f2c12e', {'curls': True, **({'coiffe': {'type': 'casquette', 'grande': True}} if casquette else {})}, 12, {'hair': '#5a3420', 'build': 'kid'}, '#3a5a9a', **k)
@@ -30,6 +30,11 @@ def morel(nom='morel', **k): return P(nom, '#3a3a44', {'topStyle': 'zip', 'stubb
 
 
 TAILLE = {'hero': 1.24, 'ines': 1.20, 'sandrine': 1.22, 'tom': .88, 'vasseur': 1.30, 'rose': 1.06, 'papa': 1.42, 'maman': 1.24, 'gendarme': 1.26, 'marchand': 1.22, 'coiffeur': 1.24, 'morel': 1.40}   # Papa et Morel dépassent tout le monde
+
+
+
+def taille_habitant(i): return .84 if i % 11 == 3 else (1.16, 1.24, 1.20, 1.28, 1.18, 1.26, 1.22)[i % 7]
+
 
 HAUTS = ('#e2604a', '#3f8ed0', '#f2b83a', '#54a868', '#9a6cc8', '#e88aa8', '#4ab0a8', '#d0885a', '#6a7ac8', '#c8b04a', '#b8506a', '#7a9a48')
 CHEVEUX = ('#3a2416', '#8a5a2e', '#2a2a2e', '#c89a4a', '#a84a22', '#b8b8c0', '#5a3420', '#e8e8ec')

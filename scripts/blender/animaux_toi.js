@@ -102,7 +102,16 @@ window.render = (P, f, fps, K, M) => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, M * K, 0);
   if (P.espece === 'chat') { chat(g, P, t, e, q, Object.assign({ poil: '#8f96bd', tache: '#5d6394', clair: '#ffffff', rose: '#ff9db4', oeil: '#ffe36a', collier: '#e8203a' }, P.couleurs)); return cv.toDataURL('image/png'); }
   const wag = Math.sin(t * q * TAU) * (q ? .42 : 0), r = Math.sin(t * 3.4) * 3;
-  if (pose === 'debout') {
+  if (pose === 'mort') {   // 28/12 couché sur le dos, quatre pattes en l'air, la tête à droite ; un œil surveille ("regard" : [[t, -1 à 1]])
+    const v = Math.sin(t * 11) * (q ? 3 : 1), a = 2.55;
+    queue(g, 120, 900, -.9 + wag * .3, c);
+    for (const [x, d, col] of [[196, -30, c.tache], [350, 20, c.tache]]) { tube(g, [[x, 830], [x + d, 740], [x + d + 34 + v, 690]], 44, col); forme(g, ell(g, x + d + 44 + v, 676, 32, 25, -.5), c.clair); }
+    forme(g, () => { g.beginPath(); g.moveTo(96, 900); g.bezierCurveTo(90, 800 + r, 190, 776 + r, 300, 784 + r); g.bezierCurveTo(400, 790 + r, 452, 830, 450, 900); g.bezierCurveTo(446, 968, 380, 976, 280, 976); g.bezierCurveTo(170, 976, 100, 968, 96, 900); g.closePath(); }, c.poil);
+    g.save(); g.beginPath(); g.ellipse(262, 836 + r, 118, 34, .02, 0, TAU); g.fillStyle = c.clair; g.fill(); g.restore();
+    for (const [x, d] of [[168, -20], [336, 34]]) { tube(g, [[x, 850], [x + d, 752], [x + d + 30 - v, 700]], 46, c.poil); forme(g, ell(g, x + d + 40 - v, 684, 34, 27, -.5), c.clair); }
+    tete(g, 500, 848, 'joie', t, c, a); const o = at(P.oeil, t, 0);
+    if (o) { g.save(); g.translate(500, 848); g.rotate(a); g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 8; ell(g, -26, -30, 30, 33)(); g.fill(); g.stroke(); g.fillStyle = INK; ell(g, -26 - 13 * at(P.regard, t, 0), -30, 13, 15)(); g.fill(); g.restore(); }
+  } else if (pose === 'debout') {
     const b = Math.abs(Math.sin(t * 9)) * 7;
     queue(g, 214, 846, -.35 + wag, c); tube(g, [[262, 830], [214, 890], [262, 946]], 46, c.tache); patte(g, 256, 952, c);
     forme(g, () => { g.beginPath(); g.moveTo(206, 850); g.bezierCurveTo(188, 700, 226, 520 - b, 268, 430 - b); g.lineTo(392, 430 - b); g.bezierCurveTo(420, 560 - b, 392, 740, 366, 860); g.bezierCurveTo(340, 936, 218, 930, 206, 850); g.closePath(); }, c.poil);

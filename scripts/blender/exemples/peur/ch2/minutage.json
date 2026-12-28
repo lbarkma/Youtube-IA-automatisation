@@ -1,0 +1,2656 @@
+{
+ "duration": 158.53500000000003,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Ta chambre est juste au-dessus de la poste, alors tu montes et tu appelles ta mère, parce qu'il faut bien le raconter à quelqu'un.",
+   "start": 0.0,
+   "end": 7.647,
+   "words": [
+    {
+     "word": "Ta",
+     "start": 0.0,
+     "end": 0.145
+    },
+    {
+     "word": "chambre",
+     "start": 0.145,
+     "end": 0.653
+    },
+    {
+     "word": "est",
+     "start": 0.653,
+     "end": 0.87
+    },
+    {
+     "word": "juste",
+     "start": 0.87,
+     "end": 1.22
+    },
+    {
+     "word": "au-dessus",
+     "start": 1.22,
+     "end": 1.85
+    },
+    {
+     "word": "de",
+     "start": 1.85,
+     "end": 1.989
+    },
+    {
+     "word": "la",
+     "start": 1.989,
+     "end": 2.133
+    },
+    {
+     "word": "poste,",
+     "start": 2.133,
+     "end": 2.563
+    },
+    {
+     "word": "alors",
+     "start": 2.563,
+     "end": 2.922
+    },
+    {
+     "word": "tu",
+     "start": 2.922,
+     "end": 3.071
+    },
+    {
+     "word": "montes",
+     "start": 3.071,
+     "end": 3.519
+    },
+    {
+     "word": "et",
+     "start": 3.519,
+     "end": 3.668
+    },
+    {
+     "word": "tu",
+     "start": 3.668,
+     "end": 3.813
+    },
+    {
+     "word": "appelles",
+     "start": 3.813,
+     "end": 4.393
+    },
+    {
+     "word": "ta",
+     "start": 4.393,
+     "end": 4.538
+    },
+    {
+     "word": "mère,",
+     "start": 4.538,
+     "end": 4.891
+    },
+    {
+     "word": "parce",
+     "start": 4.891,
+     "end": 5.243
+    },
+    {
+     "word": "qu'il",
+     "start": 5.243,
+     "end": 5.595
+    },
+    {
+     "word": "faut",
+     "start": 5.595,
+     "end": 5.894
+    },
+    {
+     "word": "bien",
+     "start": 5.894,
+     "end": 6.192
+    },
+    {
+     "word": "le",
+     "start": 6.192,
+     "end": 6.341
+    },
+    {
+     "word": "raconter",
+     "start": 6.341,
+     "end": 6.891
+    },
+    {
+     "word": "à",
+     "start": 6.891,
+     "end": 6.96
+    },
+    {
+     "word": "quelqu'un.",
+     "start": 6.96,
+     "end": 7.647
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Les gens ont peur de moi, maman. Un monsieur m'a donné son chat.",
+   "start": 7.897,
+   "end": 11.662,
+   "words": [
+    {
+     "word": "Les",
+     "start": 7.897,
+     "end": 8.123
+    },
+    {
+     "word": "gens",
+     "start": 8.123,
+     "end": 8.424
+    },
+    {
+     "word": "ont",
+     "start": 8.424,
+     "end": 8.65
+    },
+    {
+     "word": "peur",
+     "start": 8.65,
+     "end": 8.951
+    },
+    {
+     "word": "de",
+     "start": 8.951,
+     "end": 9.102
+    },
+    {
+     "word": "moi,",
+     "start": 9.102,
+     "end": 9.403
+    },
+    {
+     "word": "maman.",
+     "start": 9.403,
+     "end": 9.826
+    },
+    {
+     "word": "Un",
+     "start": 9.826,
+     "end": 9.968
+    },
+    {
+     "word": "monsieur",
+     "start": 9.968,
+     "end": 10.532
+    },
+    {
+     "word": "m'a",
+     "start": 10.532,
+     "end": 10.755
+    },
+    {
+     "word": "donné",
+     "start": 10.755,
+     "end": 11.126
+    },
+    {
+     "word": "son",
+     "start": 11.126,
+     "end": 11.348
+    },
+    {
+     "word": "chat.",
+     "start": 11.348,
+     "end": 11.662
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "C'est ta coiffure. Je t'ai dit d'aller chez le coiffeur avant de partir.",
+   "start": 11.912,
+   "end": 16.147,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 11.912,
+     "end": 12.262
+    },
+    {
+     "word": "ta",
+     "start": 12.262,
+     "end": 12.402
+    },
+    {
+     "word": "coiffure.",
+     "start": 12.402,
+     "end": 13.033
+    },
+    {
+     "word": "Je",
+     "start": 13.033,
+     "end": 13.185
+    },
+    {
+     "word": "t'ai",
+     "start": 13.185,
+     "end": 13.49
+    },
+    {
+     "word": "dit",
+     "start": 13.49,
+     "end": 13.718
+    },
+    {
+     "word": "d'aller",
+     "start": 13.718,
+     "end": 14.221
+    },
+    {
+     "word": "chez",
+     "start": 14.221,
+     "end": 14.508
+    },
+    {
+     "word": "le",
+     "start": 14.508,
+     "end": 14.652
+    },
+    {
+     "word": "coiffeur",
+     "start": 14.652,
+     "end": 15.217
+    },
+    {
+     "word": "avant",
+     "start": 15.217,
+     "end": 15.57
+    },
+    {
+     "word": "de",
+     "start": 15.57,
+     "end": 15.711
+    },
+    {
+     "word": "partir.",
+     "start": 15.711,
+     "end": 16.147
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Papa est rentré ?",
+   "start": 16.397,
+   "end": 17.397,
+   "words": [
+    {
+     "word": "Papa",
+     "start": 16.397,
+     "end": 16.685
+    },
+    {
+     "word": "est",
+     "start": 16.685,
+     "end": 16.902
+    },
+    {
+     "word": "rentré ?",
+     "start": 16.902,
+     "end": 17.335
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Non, il est en Grèce avec le camion. Il a perdu quarante minutes ce matin, il y avait une guêpe dans la cabine.",
+   "start": 17.647,
+   "end": 24.176,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 17.647,
+     "end": 17.954
+    },
+    {
+     "word": "il",
+     "start": 17.954,
+     "end": 18.107
+    },
+    {
+     "word": "est",
+     "start": 18.107,
+     "end": 18.338
+    },
+    {
+     "word": "en",
+     "start": 18.338,
+     "end": 18.486
+    },
+    {
+     "word": "Grèce",
+     "start": 18.486,
+     "end": 18.857
+    },
+    {
+     "word": "avec",
+     "start": 18.857,
+     "end": 19.154
+    },
+    {
+     "word": "le",
+     "start": 19.154,
+     "end": 19.302
+    },
+    {
+     "word": "camion.",
+     "start": 19.302,
+     "end": 19.822
+    },
+    {
+     "word": "Il",
+     "start": 19.822,
+     "end": 19.97
+    },
+    {
+     "word": "a",
+     "start": 19.97,
+     "end": 20.042
+    },
+    {
+     "word": "perdu",
+     "start": 20.042,
+     "end": 20.4
+    },
+    {
+     "word": "quarante",
+     "start": 20.4,
+     "end": 20.975
+    },
+    {
+     "word": "minutes",
+     "start": 20.975,
+     "end": 21.473
+    },
+    {
+     "word": "ce",
+     "start": 21.473,
+     "end": 21.615
+    },
+    {
+     "word": "matin,",
+     "start": 21.615,
+     "end": 22.042
+    },
+    {
+     "word": "il",
+     "start": 22.042,
+     "end": 22.199
+    },
+    {
+     "word": "y",
+     "start": 22.199,
+     "end": 22.277
+    },
+    {
+     "word": "avait",
+     "start": 22.277,
+     "end": 22.67
+    },
+    {
+     "word": "une",
+     "start": 22.67,
+     "end": 22.889
+    },
+    {
+     "word": "guêpe",
+     "start": 22.889,
+     "end": 23.256
+    },
+    {
+     "word": "dans",
+     "start": 23.256,
+     "end": 23.549
+    },
+    {
+     "word": "la",
+     "start": 23.549,
+     "end": 23.688
+    },
+    {
+     "word": "cabine.",
+     "start": 23.688,
+     "end": 24.176
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton père mesure un mètre quatre-vingt-dix, il porte une écharpe orange à pompons, il conduit un camion de trente-huit tonnes, et quand une guêpe entre dans la cabine, c'est lui qui sort.",
+   "start": 24.426,
+   "end": 35.368,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 24.426,
+     "end": 24.642
+    },
+    {
+     "word": "père",
+     "start": 24.642,
+     "end": 24.929
+    },
+    {
+     "word": "mesure",
+     "start": 24.929,
+     "end": 25.359
+    },
+    {
+     "word": "un",
+     "start": 25.359,
+     "end": 25.494
+    },
+    {
+     "word": "mètre",
+     "start": 25.494,
+     "end": 25.83
+    },
+    {
+     "word": "quatre-vingt-dix,",
+     "start": 25.83,
+     "end": 26.975
+    },
+    {
+     "word": "il",
+     "start": 26.975,
+     "end": 27.124
+    },
+    {
+     "word": "porte",
+     "start": 27.124,
+     "end": 27.497
+    },
+    {
+     "word": "une",
+     "start": 27.497,
+     "end": 27.721
+    },
+    {
+     "word": "écharpe",
+     "start": 27.721,
+     "end": 28.219
+    },
+    {
+     "word": "orange",
+     "start": 28.219,
+     "end": 28.645
+    },
+    {
+     "word": "à",
+     "start": 28.645,
+     "end": 28.716
+    },
+    {
+     "word": "pompons,",
+     "start": 28.716,
+     "end": 29.272
+    },
+    {
+     "word": "il",
+     "start": 29.272,
+     "end": 29.411
+    },
+    {
+     "word": "conduit",
+     "start": 29.411,
+     "end": 29.897
+    },
+    {
+     "word": "un",
+     "start": 29.897,
+     "end": 30.046
+    },
+    {
+     "word": "camion",
+     "start": 30.046,
+     "end": 30.494
+    },
+    {
+     "word": "de",
+     "start": 30.494,
+     "end": 30.643
+    },
+    {
+     "word": "trente-huit",
+     "start": 30.643,
+     "end": 31.395
+    },
+    {
+     "word": "tonnes,",
+     "start": 31.395,
+     "end": 31.874
+    },
+    {
+     "word": "et",
+     "start": 31.874,
+     "end": 32.011
+    },
+    {
+     "word": "quand",
+     "start": 32.011,
+     "end": 32.369
+    },
+    {
+     "word": "une",
+     "start": 32.369,
+     "end": 32.584
+    },
+    {
+     "word": "guêpe",
+     "start": 32.584,
+     "end": 32.943
+    },
+    {
+     "word": "entre",
+     "start": 32.943,
+     "end": 33.31
+    },
+    {
+     "word": "dans",
+     "start": 33.31,
+     "end": 33.604
+    },
+    {
+     "word": "la",
+     "start": 33.604,
+     "end": 33.751
+    },
+    {
+     "word": "cabine,",
+     "start": 33.751,
+     "end": 34.244
+    },
+    {
+     "word": "c'est",
+     "start": 34.244,
+     "end": 34.597
+    },
+    {
+     "word": "lui",
+     "start": 34.597,
+     "end": 34.808
+    },
+    {
+     "word": "qui",
+     "start": 34.808,
+     "end": 35.018
+    },
+    {
+     "word": "sort.",
+     "start": 35.018,
+     "end": 35.368
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Et c'est où, déjà, ton remplacement ?",
+   "start": 35.618,
+   "end": 37.794,
+   "words": [
+    {
+     "word": "Et",
+     "start": 35.618,
+     "end": 35.767
+    },
+    {
+     "word": "c'est",
+     "start": 35.767,
+     "end": 36.14
+    },
+    {
+     "word": "où,",
+     "start": 36.14,
+     "end": 36.364
+    },
+    {
+     "word": "déjà,",
+     "start": 36.364,
+     "end": 36.706
+    },
+    {
+     "word": "ton",
+     "start": 36.706,
+     "end": 36.911
+    },
+    {
+     "word": "remplacement ?",
+     "start": 36.911,
+     "end": 37.732
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "À Valbrume.",
+   "start": 38.044,
+   "end": 38.691,
+   "words": [
+    {
+     "word": "À",
+     "start": 38.044,
+     "end": 38.109
+    },
+    {
+     "word": "Valbrume.",
+     "start": 38.109,
+     "end": 38.691
+    }
+   ]
+  },
+  {
+   "who": "maman",
+   "text": "Jamais entendu parler. Allez, va chez le coiffeur.",
+   "start": 38.941,
+   "end": 41.882,
+   "words": [
+    {
+     "word": "Jamais",
+     "start": 38.941,
+     "end": 39.345
+    },
+    {
+     "word": "entendu",
+     "start": 39.345,
+     "end": 39.817
+    },
+    {
+     "word": "parler.",
+     "start": 39.817,
+     "end": 40.289
+    },
+    {
+     "word": "Allez,",
+     "start": 40.289,
+     "end": 40.718
+    },
+    {
+     "word": "va",
+     "start": 40.718,
+     "end": 40.861
+    },
+    {
+     "word": "chez",
+     "start": 40.861,
+     "end": 41.147
+    },
+    {
+     "word": "le",
+     "start": 41.147,
+     "end": 41.281
+    },
+    {
+     "word": "coiffeur.",
+     "start": 41.281,
+     "end": 41.882
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le lendemain, comme ta mère a souvent raison, tu t'assois chez le coiffeur de la place. Ses ciseaux tremblent tellement qu'ils font de la musique.",
+   "start": 42.132,
+   "end": 50.72,
+   "words": [
+    {
+     "word": "Le",
+     "start": 42.132,
+     "end": 42.271
+    },
+    {
+     "word": "lendemain,",
+     "start": 42.271,
+     "end": 42.967
+    },
+    {
+     "word": "comme",
+     "start": 42.967,
+     "end": 43.315
+    },
+    {
+     "word": "ta",
+     "start": 43.315,
+     "end": 43.475
+    },
+    {
+     "word": "mère",
+     "start": 43.475,
+     "end": 43.795
+    },
+    {
+     "word": "a",
+     "start": 43.795,
+     "end": 43.875
+    },
+    {
+     "word": "souvent",
+     "start": 43.875,
+     "end": 44.365
+    },
+    {
+     "word": "raison,",
+     "start": 44.365,
+     "end": 44.855
+    },
+    {
+     "word": "tu",
+     "start": 44.855,
+     "end": 44.995
+    },
+    {
+     "word": "t'assois",
+     "start": 44.995,
+     "end": 45.564
+    },
+    {
+     "word": "chez",
+     "start": 45.564,
+     "end": 45.848
+    },
+    {
+     "word": "le",
+     "start": 45.848,
+     "end": 45.991
+    },
+    {
+     "word": "coiffeur",
+     "start": 45.991,
+     "end": 46.572
+    },
+    {
+     "word": "de",
+     "start": 46.572,
+     "end": 46.717
+    },
+    {
+     "word": "la",
+     "start": 46.717,
+     "end": 46.862
+    },
+    {
+     "word": "place.",
+     "start": 46.862,
+     "end": 47.282
+    },
+    {
+     "word": "Ses",
+     "start": 47.282,
+     "end": 47.492
+    },
+    {
+     "word": "ciseaux",
+     "start": 47.492,
+     "end": 47.982
+    },
+    {
+     "word": "tremblent",
+     "start": 47.982,
+     "end": 48.589
+    },
+    {
+     "word": "tellement",
+     "start": 48.589,
+     "end": 49.196
+    },
+    {
+     "word": "qu'ils",
+     "start": 49.196,
+     "end": 49.6
+    },
+    {
+     "word": "font",
+     "start": 49.6,
+     "end": 49.911
+    },
+    {
+     "word": "de",
+     "start": 49.911,
+     "end": 50.067
+    },
+    {
+     "word": "la",
+     "start": 50.067,
+     "end": 50.223
+    },
+    {
+     "word": "musique.",
+     "start": 50.223,
+     "end": 50.72
+    }
+   ]
+  },
+  {
+   "who": "coiffeur",
+   "text": "Alors… comme la dernière fois ?",
+   "start": 50.97,
+   "end": 52.794,
+   "words": [
+    {
+     "word": "Alors…",
+     "start": 50.97,
+     "end": 51.391
+    },
+    {
+     "word": "comme",
+     "start": 51.391,
+     "end": 51.742
+    },
+    {
+     "word": "la",
+     "start": 51.742,
+     "end": 51.882
+    },
+    {
+     "word": "dernière",
+     "start": 51.882,
+     "end": 52.443
+    },
+    {
+     "word": "fois ?",
+     "start": 52.443,
+     "end": 52.724
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Quelle dernière fois ?",
+   "start": 53.044,
+   "end": 54.338,
+   "words": [
+    {
+     "word": "Quelle",
+     "start": 53.044,
+     "end": 53.455
+    },
+    {
+     "word": "dernière",
+     "start": 53.455,
+     "end": 54.003
+    },
+    {
+     "word": "fois ?",
+     "start": 54.003,
+     "end": 54.276
+    }
+   ]
+  },
+  {
+   "who": "coiffeur",
+   "text": "Vous avez raison ! Il n'y a jamais eu de dernière fois !",
+   "start": 54.588,
+   "end": 57.882,
+   "words": [
+    {
+     "word": "Vous",
+     "start": 54.588,
+     "end": 54.878
+    },
+    {
+     "word": "avez",
+     "start": 54.878,
+     "end": 55.167
+    },
+    {
+     "word": "raison !",
+     "start": 55.167,
+     "end": 55.602
+    },
+    {
+     "word": "Il",
+     "start": 55.686,
+     "end": 55.855
+    },
+    {
+     "word": "n'y",
+     "start": 55.855,
+     "end": 56.108
+    },
+    {
+     "word": "a",
+     "start": 56.108,
+     "end": 56.186
+    },
+    {
+     "word": "jamais",
+     "start": 56.186,
+     "end": 56.65
+    },
+    {
+     "word": "eu",
+     "start": 56.65,
+     "end": 56.805
+    },
+    {
+     "word": "de",
+     "start": 56.805,
+     "end": 56.95
+    },
+    {
+     "word": "dernière",
+     "start": 56.95,
+     "end": 57.529
+    },
+    {
+     "word": "fois !",
+     "start": 57.529,
+     "end": 57.819
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Au bout d'une heure, il a coupé un cheveu. Un seul, qu'il range dans du papier de soie.",
+   "start": 58.132,
+   "end": 63.25,
+   "words": [
+    {
+     "word": "Au",
+     "start": 58.132,
+     "end": 58.28
+    },
+    {
+     "word": "bout",
+     "start": 58.28,
+     "end": 58.575
+    },
+    {
+     "word": "d'une",
+     "start": 58.575,
+     "end": 58.944
+    },
+    {
+     "word": "heure,",
+     "start": 58.944,
+     "end": 59.401
+    },
+    {
+     "word": "il",
+     "start": 59.401,
+     "end": 59.554
+    },
+    {
+     "word": "a",
+     "start": 59.554,
+     "end": 59.63
+    },
+    {
+     "word": "coupé",
+     "start": 59.63,
+     "end": 59.987
+    },
+    {
+     "word": "un",
+     "start": 59.987,
+     "end": 60.129
+    },
+    {
+     "word": "cheveu.",
+     "start": 60.129,
+     "end": 60.629
+    },
+    {
+     "word": "Un",
+     "start": 60.629,
+     "end": 60.774
+    },
+    {
+     "word": "seul,",
+     "start": 60.774,
+     "end": 61.138
+    },
+    {
+     "word": "qu'il",
+     "start": 61.138,
+     "end": 61.502
+    },
+    {
+     "word": "range",
+     "start": 61.502,
+     "end": 61.871
+    },
+    {
+     "word": "dans",
+     "start": 61.871,
+     "end": 62.166
+    },
+    {
+     "word": "du",
+     "start": 62.166,
+     "end": 62.314
+    },
+    {
+     "word": "papier",
+     "start": 62.314,
+     "end": 62.746
+    },
+    {
+     "word": "de",
+     "start": 62.746,
+     "end": 62.89
+    },
+    {
+     "word": "soie.",
+     "start": 62.89,
+     "end": 63.25
+    }
+   ]
+  },
+  {
+   "who": "coiffeur",
+   "text": "Vingt ans… et pas une ride.",
+   "start": 63.5,
+   "end": 65.088,
+   "words": [
+    {
+     "word": "Vingt",
+     "start": 63.5,
+     "end": 63.861
+    },
+    {
+     "word": "ans…",
+     "start": 63.861,
+     "end": 64.15
+    },
+    {
+     "word": "et",
+     "start": 64.15,
+     "end": 64.294
+    },
+    {
+     "word": "pas",
+     "start": 64.294,
+     "end": 64.511
+    },
+    {
+     "word": "une",
+     "start": 64.511,
+     "end": 64.727
+    },
+    {
+     "word": "ride.",
+     "start": 64.727,
+     "end": 65.088
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Comment ça, vingt ans ? J'en ai dix-neuf.",
+   "start": 65.338,
+   "end": 67.75,
+   "words": [
+    {
+     "word": "Comment",
+     "start": 65.338,
+     "end": 65.829
+    },
+    {
+     "word": "ça,",
+     "start": 65.829,
+     "end": 66.039
+    },
+    {
+     "word": "vingt",
+     "start": 66.039,
+     "end": 66.389
+    },
+    {
+     "word": "ans ?",
+     "start": 66.389,
+     "end": 66.621
+    },
+    {
+     "word": "J'en",
+     "start": 66.699,
+     "end": 67.008
+    },
+    {
+     "word": "ai",
+     "start": 67.008,
+     "end": 67.143
+    },
+    {
+     "word": "dix-neuf.",
+     "start": 67.143,
+     "end": 67.75
+    }
+   ]
+  },
+  {
+   "who": "coiffeur",
+   "text": "C'est offert ! Tout est offert ! Au revoir !",
+   "start": 68.0,
+   "end": 70.588,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 68.0,
+     "end": 68.368
+    },
+    {
+     "word": "offert !",
+     "start": 68.368,
+     "end": 68.81
+    },
+    {
+     "word": "Tout",
+     "start": 68.884,
+     "end": 69.175
+    },
+    {
+     "word": "est",
+     "start": 69.175,
+     "end": 69.393
+    },
+    {
+     "word": "offert !",
+     "start": 69.393,
+     "end": 69.831
+    },
+    {
+     "word": "Au",
+     "start": 69.908,
+     "end": 70.062
+    },
+    {
+     "word": "revoir !",
+     "start": 70.062,
+     "end": 70.525
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le gendarme aussi t'a parlé de vingt ans. Alors ce n'est pas ta coiffure, il s'est passé quelque chose ici, il y a vingt ans.",
+   "start": 70.838,
+   "end": 78.191,
+   "words": [
+    {
+     "word": "Le",
+     "start": 70.838,
+     "end": 70.981
+    },
+    {
+     "word": "gendarme",
+     "start": 70.981,
+     "end": 71.55
+    },
+    {
+     "word": "aussi",
+     "start": 71.55,
+     "end": 71.906
+    },
+    {
+     "word": "t'a",
+     "start": 71.906,
+     "end": 72.133
+    },
+    {
+     "word": "parlé",
+     "start": 72.133,
+     "end": 72.51
+    },
+    {
+     "word": "de",
+     "start": 72.51,
+     "end": 72.661
+    },
+    {
+     "word": "vingt",
+     "start": 72.661,
+     "end": 73.02
+    },
+    {
+     "word": "ans.",
+     "start": 73.02,
+     "end": 73.307
+    },
+    {
+     "word": "Alors",
+     "start": 73.307,
+     "end": 73.666
+    },
+    {
+     "word": "ce",
+     "start": 73.666,
+     "end": 73.817
+    },
+    {
+     "word": "n'est",
+     "start": 73.817,
+     "end": 74.194
+    },
+    {
+     "word": "pas",
+     "start": 74.194,
+     "end": 74.42
+    },
+    {
+     "word": "ta",
+     "start": 74.42,
+     "end": 74.565
+    },
+    {
+     "word": "coiffure,",
+     "start": 74.565,
+     "end": 75.218
+    },
+    {
+     "word": "il",
+     "start": 75.218,
+     "end": 75.363
+    },
+    {
+     "word": "s'est",
+     "start": 75.363,
+     "end": 75.714
+    },
+    {
+     "word": "passé",
+     "start": 75.714,
+     "end": 76.065
+    },
+    {
+     "word": "quelque",
+     "start": 76.065,
+     "end": 76.557
+    },
+    {
+     "word": "chose",
+     "start": 76.557,
+     "end": 76.928
+    },
+    {
+     "word": "ici,",
+     "start": 76.928,
+     "end": 77.225
+    },
+    {
+     "word": "il",
+     "start": 77.225,
+     "end": 77.374
+    },
+    {
+     "word": "y",
+     "start": 77.374,
+     "end": 77.455
+    },
+    {
+     "word": "a",
+     "start": 77.455,
+     "end": 77.536
+    },
+    {
+     "word": "vingt",
+     "start": 77.536,
+     "end": 77.94
+    },
+    {
+     "word": "ans.",
+     "start": 77.94,
+     "end": 78.191
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Comme personne ne veut t'en parler, tu commences par rendre les enveloppes. La première est pleine de farine, alors tu devines assez vite d'où elle vient.",
+   "start": 78.441,
+   "end": 87.5,
+   "words": [
+    {
+     "word": "Comme",
+     "start": 78.441,
+     "end": 78.793
+    },
+    {
+     "word": "personne",
+     "start": 78.793,
+     "end": 79.355
+    },
+    {
+     "word": "ne",
+     "start": 79.355,
+     "end": 79.496
+    },
+    {
+     "word": "veut",
+     "start": 79.496,
+     "end": 79.777
+    },
+    {
+     "word": "t'en",
+     "start": 79.777,
+     "end": 80.058
+    },
+    {
+     "word": "parler,",
+     "start": 80.058,
+     "end": 80.551
+    },
+    {
+     "word": "tu",
+     "start": 80.551,
+     "end": 80.692
+    },
+    {
+     "word": "commences",
+     "start": 80.692,
+     "end": 81.331
+    },
+    {
+     "word": "par",
+     "start": 81.331,
+     "end": 81.543
+    },
+    {
+     "word": "rendre",
+     "start": 81.543,
+     "end": 81.953
+    },
+    {
+     "word": "les",
+     "start": 81.953,
+     "end": 82.158
+    },
+    {
+     "word": "enveloppes.",
+     "start": 82.158,
+     "end": 82.908
+    },
+    {
+     "word": "La",
+     "start": 82.908,
+     "end": 83.052
+    },
+    {
+     "word": "première",
+     "start": 83.052,
+     "end": 83.624
+    },
+    {
+     "word": "est",
+     "start": 83.624,
+     "end": 83.839
+    },
+    {
+     "word": "pleine",
+     "start": 83.839,
+     "end": 84.261
+    },
+    {
+     "word": "de",
+     "start": 84.261,
+     "end": 84.402
+    },
+    {
+     "word": "farine,",
+     "start": 84.402,
+     "end": 84.894
+    },
+    {
+     "word": "alors",
+     "start": 84.894,
+     "end": 85.248
+    },
+    {
+     "word": "tu",
+     "start": 85.248,
+     "end": 85.39
+    },
+    {
+     "word": "devines",
+     "start": 85.39,
+     "end": 85.887
+    },
+    {
+     "word": "assez",
+     "start": 85.887,
+     "end": 86.245
+    },
+    {
+     "word": "vite",
+     "start": 86.245,
+     "end": 86.531
+    },
+    {
+     "word": "d'où",
+     "start": 86.531,
+     "end": 86.817
+    },
+    {
+     "word": "elle",
+     "start": 86.817,
+     "end": 87.09
+    },
+    {
+     "word": "vient.",
+     "start": 87.09,
+     "end": 87.5
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À la boulangerie, douze clients se collent contre le mur pour te laisser passer. Derrière le comptoir, c'est Sandrine, la mère d'Inès.",
+   "start": 87.75,
+   "end": 95.632,
+   "words": [
+    {
+     "word": "À",
+     "start": 87.75,
+     "end": 87.82
+    },
+    {
+     "word": "la",
+     "start": 87.82,
+     "end": 87.961
+    },
+    {
+     "word": "boulangerie,",
+     "start": 87.961,
+     "end": 88.805
+    },
+    {
+     "word": "douze",
+     "start": 88.805,
+     "end": 89.16
+    },
+    {
+     "word": "clients",
+     "start": 89.16,
+     "end": 89.656
+    },
+    {
+     "word": "se",
+     "start": 89.656,
+     "end": 89.798
+    },
+    {
+     "word": "collent",
+     "start": 89.798,
+     "end": 90.29
+    },
+    {
+     "word": "contre",
+     "start": 90.29,
+     "end": 90.712
+    },
+    {
+     "word": "le",
+     "start": 90.712,
+     "end": 90.853
+    },
+    {
+     "word": "mur",
+     "start": 90.853,
+     "end": 91.081
+    },
+    {
+     "word": "pour",
+     "start": 91.081,
+     "end": 91.384
+    },
+    {
+     "word": "te",
+     "start": 91.384,
+     "end": 91.536
+    },
+    {
+     "word": "laisser",
+     "start": 91.536,
+     "end": 92.01
+    },
+    {
+     "word": "passer.",
+     "start": 92.01,
+     "end": 92.484
+    },
+    {
+     "word": "Derrière",
+     "start": 92.484,
+     "end": 93.025
+    },
+    {
+     "word": "le",
+     "start": 93.025,
+     "end": 93.165
+    },
+    {
+     "word": "comptoir,",
+     "start": 93.165,
+     "end": 93.793
+    },
+    {
+     "word": "c'est",
+     "start": 93.793,
+     "end": 94.143
+    },
+    {
+     "word": "Sandrine,",
+     "start": 94.143,
+     "end": 94.776
+    },
+    {
+     "word": "la",
+     "start": 94.776,
+     "end": 94.916
+    },
+    {
+     "word": "mère",
+     "start": 94.916,
+     "end": 95.198
+    },
+    {
+     "word": "d'Inès.",
+     "start": 95.198,
+     "end": 95.632
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "Un croissant ? Dix croissants ? Vous voulez le four ?",
+   "start": 95.882,
+   "end": 99.0,
+   "words": [
+    {
+     "word": "Un",
+     "start": 95.882,
+     "end": 96.028
+    },
+    {
+     "word": "croissant ?",
+     "start": 96.028,
+     "end": 96.682
+    },
+    {
+     "word": "Dix",
+     "start": 96.755,
+     "end": 96.969
+    },
+    {
+     "word": "croissants ?",
+     "start": 96.969,
+     "end": 97.681
+    },
+    {
+     "word": "Vous",
+     "start": 97.753,
+     "end": 98.044
+    },
+    {
+     "word": "voulez",
+     "start": 98.044,
+     "end": 98.48
+    },
+    {
+     "word": "le",
+     "start": 98.48,
+     "end": 98.626
+    },
+    {
+     "word": "four ?",
+     "start": 98.626,
+     "end": 98.925
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Non, merci. Je viens vous rendre vos cinquante euros.",
+   "start": 99.25,
+   "end": 102.367,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 99.25,
+     "end": 99.535
+    },
+    {
+     "word": "merci.",
+     "start": 99.535,
+     "end": 99.963
+    },
+    {
+     "word": "Je",
+     "start": 99.963,
+     "end": 100.106
+    },
+    {
+     "word": "viens",
+     "start": 100.106,
+     "end": 100.452
+    },
+    {
+     "word": "vous",
+     "start": 100.452,
+     "end": 100.729
+    },
+    {
+     "word": "rendre",
+     "start": 100.729,
+     "end": 101.145
+    },
+    {
+     "word": "vos",
+     "start": 101.145,
+     "end": 101.349
+    },
+    {
+     "word": "cinquante",
+     "start": 101.349,
+     "end": 101.96
+    },
+    {
+     "word": "euros.",
+     "start": 101.96,
+     "end": 102.367
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "C'est pas assez, c'est ça ?",
+   "start": 102.617,
+   "end": 104.206,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 102.617,
+     "end": 102.967
+    },
+    {
+     "word": "pas",
+     "start": 102.967,
+     "end": 103.176
+    },
+    {
+     "word": "assez,",
+     "start": 103.176,
+     "end": 103.595
+    },
+    {
+     "word": "c'est",
+     "start": 103.595,
+     "end": 103.977
+    },
+    {
+     "word": "ça ?",
+     "start": 103.977,
+     "end": 104.129
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mais si ! Enfin, non ! C'est à vous, je vous le rends !",
+   "start": 104.456,
+   "end": 107.691,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 104.456,
+     "end": 104.782
+    },
+    {
+     "word": "si !",
+     "start": 104.782,
+     "end": 104.945
+    },
+    {
+     "word": "Enfin,",
+     "start": 105.027,
+     "end": 105.483
+    },
+    {
+     "word": "non !",
+     "start": 105.483,
+     "end": 105.712
+    },
+    {
+     "word": "C'est",
+     "start": 105.788,
+     "end": 106.163
+    },
+    {
+     "word": "à",
+     "start": 106.163,
+     "end": 106.238
+    },
+    {
+     "word": "vous,",
+     "start": 106.238,
+     "end": 106.613
+    },
+    {
+     "word": "je",
+     "start": 106.613,
+     "end": 106.771
+    },
+    {
+     "word": "vous",
+     "start": 106.771,
+     "end": 107.088
+    },
+    {
+     "word": "le",
+     "start": 107.088,
+     "end": 107.247
+    },
+    {
+     "word": "rends !",
+     "start": 107.247,
+     "end": 107.617
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Maman, c'est lui qui a mangé l'ours ?",
+   "start": 107.941,
+   "end": 110.117,
+   "words": [
+    {
+     "word": "Maman,",
+     "start": 107.941,
+     "end": 108.367
+    },
+    {
+     "word": "c'est",
+     "start": 108.367,
+     "end": 108.723
+    },
+    {
+     "word": "lui",
+     "start": 108.723,
+     "end": 108.936
+    },
+    {
+     "word": "qui",
+     "start": 108.936,
+     "end": 109.164
+    },
+    {
+     "word": "a",
+     "start": 109.164,
+     "end": 109.24
+    },
+    {
+     "word": "mangé",
+     "start": 109.24,
+     "end": 109.62
+    },
+    {
+     "word": "l'ours ?",
+     "start": 109.62,
+     "end": 110.046
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "Tom ! Derrière !",
+   "start": 110.367,
+   "end": 111.309,
+   "words": [
+    {
+     "word": "Tom !",
+     "start": 110.367,
+     "end": 110.587
+    },
+    {
+     "word": "Derrière !",
+     "start": 110.66,
+     "end": 111.246
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Quel ours ?",
+   "start": 111.559,
+   "end": 112.206,
+   "words": [
+    {
+     "word": "Quel",
+     "start": 111.559,
+     "end": 111.846
+    },
+    {
+     "word": "ours ?",
+     "start": 111.846,
+     "end": 112.134
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "À l'école, ils disent que t'as mangé un ours. Avec les poils.",
+   "start": 112.456,
+   "end": 116.044,
+   "words": [
+    {
+     "word": "À",
+     "start": 112.456,
+     "end": 112.528
+    },
+    {
+     "word": "l'école,",
+     "start": 112.528,
+     "end": 113.105
+    },
+    {
+     "word": "ils",
+     "start": 113.105,
+     "end": 113.322
+    },
+    {
+     "word": "disent",
+     "start": 113.322,
+     "end": 113.75
+    },
+    {
+     "word": "que",
+     "start": 113.75,
+     "end": 113.964
+    },
+    {
+     "word": "t'as",
+     "start": 113.964,
+     "end": 114.25
+    },
+    {
+     "word": "mangé",
+     "start": 114.25,
+     "end": 114.611
+    },
+    {
+     "word": "un",
+     "start": 114.611,
+     "end": 114.755
+    },
+    {
+     "word": "ours.",
+     "start": 114.755,
+     "end": 115.116
+    },
+    {
+     "word": "Avec",
+     "start": 115.116,
+     "end": 115.401
+    },
+    {
+     "word": "les",
+     "start": 115.401,
+     "end": 115.616
+    },
+    {
+     "word": "poils.",
+     "start": 115.616,
+     "end": 116.044
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "J'arrive même pas à finir un kebab.",
+   "start": 116.294,
+   "end": 118.353,
+   "words": [
+    {
+     "word": "J'arrive",
+     "start": 116.294,
+     "end": 116.86
+    },
+    {
+     "word": "même",
+     "start": 116.86,
+     "end": 117.142
+    },
+    {
+     "word": "pas",
+     "start": 117.142,
+     "end": 117.354
+    },
+    {
+     "word": "à",
+     "start": 117.354,
+     "end": 117.432
+    },
+    {
+     "word": "finir",
+     "start": 117.432,
+     "end": 117.822
+    },
+    {
+     "word": "un",
+     "start": 117.822,
+     "end": 117.978
+    },
+    {
+     "word": "kebab.",
+     "start": 117.978,
+     "end": 118.353
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Ah.",
+   "start": 118.603,
+   "end": 118.779,
+   "words": [
+    {
+     "word": "Ah.",
+     "start": 118.603,
+     "end": 118.779
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tom a sept ans, et c'est la première personne de cette ville qui te regarde dans les yeux.",
+   "start": 119.029,
+   "end": 124.323,
+   "words": [
+    {
+     "word": "Tom",
+     "start": 119.029,
+     "end": 119.263
+    },
+    {
+     "word": "a",
+     "start": 119.263,
+     "end": 119.341
+    },
+    {
+     "word": "sept",
+     "start": 119.341,
+     "end": 119.652
+    },
+    {
+     "word": "ans,",
+     "start": 119.652,
+     "end": 119.946
+    },
+    {
+     "word": "et",
+     "start": 119.946,
+     "end": 120.094
+    },
+    {
+     "word": "c'est",
+     "start": 120.094,
+     "end": 120.462
+    },
+    {
+     "word": "la",
+     "start": 120.462,
+     "end": 120.6
+    },
+    {
+     "word": "première",
+     "start": 120.6,
+     "end": 121.154
+    },
+    {
+     "word": "personne",
+     "start": 121.154,
+     "end": 121.707
+    },
+    {
+     "word": "de",
+     "start": 121.707,
+     "end": 121.853
+    },
+    {
+     "word": "cette",
+     "start": 121.853,
+     "end": 122.216
+    },
+    {
+     "word": "ville",
+     "start": 122.216,
+     "end": 122.579
+    },
+    {
+     "word": "qui",
+     "start": 122.579,
+     "end": 122.797
+    },
+    {
+     "word": "te",
+     "start": 122.797,
+     "end": 122.943
+    },
+    {
+     "word": "regarde",
+     "start": 122.943,
+     "end": 123.451
+    },
+    {
+     "word": "dans",
+     "start": 123.451,
+     "end": 123.742
+    },
+    {
+     "word": "les",
+     "start": 123.742,
+     "end": 123.96
+    },
+    {
+     "word": "yeux.",
+     "start": 123.96,
+     "end": 124.323
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À ce moment-là, la porte s'ouvre et tout le monde respire, parce que c'est monsieur Vasseur, le maire.",
+   "start": 124.573,
+   "end": 130.573,
+   "words": [
+    {
+     "word": "À",
+     "start": 124.573,
+     "end": 124.645
+    },
+    {
+     "word": "ce",
+     "start": 124.645,
+     "end": 124.787
+    },
+    {
+     "word": "moment-là,",
+     "start": 124.787,
+     "end": 125.501
+    },
+    {
+     "word": "la",
+     "start": 125.501,
+     "end": 125.642
+    },
+    {
+     "word": "porte",
+     "start": 125.642,
+     "end": 125.996
+    },
+    {
+     "word": "s'ouvre",
+     "start": 125.996,
+     "end": 126.491
+    },
+    {
+     "word": "et",
+     "start": 126.491,
+     "end": 126.645
+    },
+    {
+     "word": "tout",
+     "start": 126.645,
+     "end": 126.955
+    },
+    {
+     "word": "le",
+     "start": 126.955,
+     "end": 127.109
+    },
+    {
+     "word": "monde",
+     "start": 127.109,
+     "end": 127.453
+    },
+    {
+     "word": "respire,",
+     "start": 127.453,
+     "end": 128.003
+    },
+    {
+     "word": "parce",
+     "start": 128.003,
+     "end": 128.346
+    },
+    {
+     "word": "que",
+     "start": 128.346,
+     "end": 128.555
+    },
+    {
+     "word": "c'est",
+     "start": 128.555,
+     "end": 128.903
+    },
+    {
+     "word": "monsieur",
+     "start": 128.903,
+     "end": 129.46
+    },
+    {
+     "word": "Vasseur,",
+     "start": 129.46,
+     "end": 130.017
+    },
+    {
+     "word": "le",
+     "start": 130.017,
+     "end": 130.156
+    },
+    {
+     "word": "maire.",
+     "start": 130.156,
+     "end": 130.573
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il pousse Tom pour passer, il ne s'excuse pas, et il prend un croissant sans payer.",
+   "start": 130.823,
+   "end": 135.706,
+   "words": [
+    {
+     "word": "Il",
+     "start": 130.823,
+     "end": 130.971
+    },
+    {
+     "word": "pousse",
+     "start": 130.971,
+     "end": 131.415
+    },
+    {
+     "word": "Tom",
+     "start": 131.415,
+     "end": 131.637
+    },
+    {
+     "word": "pour",
+     "start": 131.637,
+     "end": 131.926
+    },
+    {
+     "word": "passer,",
+     "start": 131.926,
+     "end": 132.431
+    },
+    {
+     "word": "il",
+     "start": 132.431,
+     "end": 132.576
+    },
+    {
+     "word": "ne",
+     "start": 132.576,
+     "end": 132.719
+    },
+    {
+     "word": "s'excuse",
+     "start": 132.719,
+     "end": 133.291
+    },
+    {
+     "word": "pas,",
+     "start": 133.291,
+     "end": 133.577
+    },
+    {
+     "word": "et",
+     "start": 133.577,
+     "end": 133.73
+    },
+    {
+     "word": "il",
+     "start": 133.73,
+     "end": 133.883
+    },
+    {
+     "word": "prend",
+     "start": 133.883,
+     "end": 134.266
+    },
+    {
+     "word": "un",
+     "start": 134.266,
+     "end": 134.408
+    },
+    {
+     "word": "croissant",
+     "start": 134.408,
+     "end": 135.046
+    },
+    {
+     "word": "sans",
+     "start": 135.046,
+     "end": 135.33
+    },
+    {
+     "word": "payer.",
+     "start": 135.33,
+     "end": 135.706
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Il paie pas, lui ?",
+   "start": 135.956,
+   "end": 137.014,
+   "words": [
+    {
+     "word": "Il",
+     "start": 135.956,
+     "end": 136.105
+    },
+    {
+     "word": "paie",
+     "start": 136.105,
+     "end": 136.404
+    },
+    {
+     "word": "pas,",
+     "start": 136.404,
+     "end": 136.703
+    },
+    {
+     "word": "lui ?",
+     "start": 136.703,
+     "end": 136.937
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Non, jamais. Il a sauvé maman d'un feu, avant que je sois né. Il a même dit pardon à la porte avant de la casser.",
+   "start": 137.264,
+   "end": 143.911,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 137.264,
+     "end": 137.557
+    },
+    {
+     "word": "jamais.",
+     "start": 137.557,
+     "end": 138.068
+    },
+    {
+     "word": "Il",
+     "start": 138.068,
+     "end": 138.214
+    },
+    {
+     "word": "a",
+     "start": 138.214,
+     "end": 138.289
+    },
+    {
+     "word": "sauvé",
+     "start": 138.289,
+     "end": 138.663
+    },
+    {
+     "word": "maman",
+     "start": 138.663,
+     "end": 139.037
+    },
+    {
+     "word": "d'un",
+     "start": 139.037,
+     "end": 139.329
+    },
+    {
+     "word": "feu,",
+     "start": 139.329,
+     "end": 139.621
+    },
+    {
+     "word": "avant",
+     "start": 139.621,
+     "end": 139.987
+    },
+    {
+     "word": "que",
+     "start": 139.987,
+     "end": 140.219
+    },
+    {
+     "word": "je",
+     "start": 140.219,
+     "end": 140.373
+    },
+    {
+     "word": "sois",
+     "start": 140.373,
+     "end": 140.683
+    },
+    {
+     "word": "né.",
+     "start": 140.683,
+     "end": 140.936
+    },
+    {
+     "word": "Il",
+     "start": 140.936,
+     "end": 141.105
+    },
+    {
+     "word": "a",
+     "start": 141.105,
+     "end": 141.189
+    },
+    {
+     "word": "même",
+     "start": 141.189,
+     "end": 141.481
+    },
+    {
+     "word": "dit",
+     "start": 141.481,
+     "end": 141.701
+    },
+    {
+     "word": "pardon",
+     "start": 141.701,
+     "end": 142.139
+    },
+    {
+     "word": "à",
+     "start": 142.139,
+     "end": 142.218
+    },
+    {
+     "word": "la",
+     "start": 142.218,
+     "end": 142.376
+    },
+    {
+     "word": "porte",
+     "start": 142.376,
+     "end": 142.772
+    },
+    {
+     "word": "avant",
+     "start": 142.772,
+     "end": 143.159
+    },
+    {
+     "word": "de",
+     "start": 143.159,
+     "end": 143.314
+    },
+    {
+     "word": "la",
+     "start": 143.314,
+     "end": 143.468
+    },
+    {
+     "word": "casser.",
+     "start": 143.468,
+     "end": 143.911
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Pardon à la porte ? Lui ?",
+   "start": 144.161,
+   "end": 145.632,
+   "words": [
+    {
+     "word": "Pardon",
+     "start": 144.161,
+     "end": 144.63
+    },
+    {
+     "word": "à",
+     "start": 144.63,
+     "end": 144.708
+    },
+    {
+     "word": "la",
+     "start": 144.708,
+     "end": 144.865
+    },
+    {
+     "word": "porte ?",
+     "start": 144.865,
+     "end": 145.255
+    },
+    {
+     "word": "Lui ?",
+     "start": 145.334,
+     "end": 145.568
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le maire se retourne avec son grand sourire, il voit ta tête, et le croissant tombe par terre.",
+   "start": 145.882,
+   "end": 151.411,
+   "words": [
+    {
+     "word": "Le",
+     "start": 145.882,
+     "end": 146.034
+    },
+    {
+     "word": "maire",
+     "start": 146.034,
+     "end": 146.414
+    },
+    {
+     "word": "se",
+     "start": 146.414,
+     "end": 146.565
+    },
+    {
+     "word": "retourne",
+     "start": 146.565,
+     "end": 147.129
+    },
+    {
+     "word": "avec",
+     "start": 147.129,
+     "end": 147.41
+    },
+    {
+     "word": "son",
+     "start": 147.41,
+     "end": 147.622
+    },
+    {
+     "word": "grand",
+     "start": 147.622,
+     "end": 147.974
+    },
+    {
+     "word": "sourire,",
+     "start": 147.974,
+     "end": 148.537
+    },
+    {
+     "word": "il",
+     "start": 148.537,
+     "end": 148.678
+    },
+    {
+     "word": "voit",
+     "start": 148.678,
+     "end": 148.971
+    },
+    {
+     "word": "ta",
+     "start": 148.971,
+     "end": 149.118
+    },
+    {
+     "word": "tête,",
+     "start": 149.118,
+     "end": 149.485
+    },
+    {
+     "word": "et",
+     "start": 149.485,
+     "end": 149.629
+    },
+    {
+     "word": "le",
+     "start": 149.629,
+     "end": 149.772
+    },
+    {
+     "word": "croissant",
+     "start": 149.772,
+     "end": 150.417
+    },
+    {
+     "word": "tombe",
+     "start": 150.417,
+     "end": 150.772
+    },
+    {
+     "word": "par",
+     "start": 150.772,
+     "end": 150.985
+    },
+    {
+     "word": "terre.",
+     "start": 150.985,
+     "end": 151.411
+    }
+   ]
+  },
+  {
+   "who": "vasseur",
+   "text": "Vous… vous avez quel âge ?",
+   "start": 151.661,
+   "end": 153.191,
+   "words": [
+    {
+     "word": "Vous…",
+     "start": 151.661,
+     "end": 152.014
+    },
+    {
+     "word": "vous",
+     "start": 152.014,
+     "end": 152.297
+    },
+    {
+     "word": "avez",
+     "start": 152.297,
+     "end": 152.579
+    },
+    {
+     "word": "quel",
+     "start": 152.579,
+     "end": 152.885
+    },
+    {
+     "word": "âge ?",
+     "start": 152.885,
+     "end": 153.114
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Dix-neuf ans.",
+   "start": 153.441,
+   "end": 154.205,
+   "words": [
+    {
+     "word": "Dix-neuf",
+     "start": 153.441,
+     "end": 153.951
+    },
+    {
+     "word": "ans.",
+     "start": 153.951,
+     "end": 154.205
+    }
+   ]
+  },
+  {
+   "who": "vasseur",
+   "text": "Dix-neuf ans. Venez me voir à la mairie, ce soir. Tout seul.",
+   "start": 154.455,
+   "end": 157.985,
+   "words": [
+    {
+     "word": "Dix-neuf",
+     "start": 154.455,
+     "end": 155.009
+    },
+    {
+     "word": "ans.",
+     "start": 155.009,
+     "end": 155.286
+    },
+    {
+     "word": "Venez",
+     "start": 155.286,
+     "end": 155.632
+    },
+    {
+     "word": "me",
+     "start": 155.632,
+     "end": 155.791
+    },
+    {
+     "word": "voir",
+     "start": 155.791,
+     "end": 156.11
+    },
+    {
+     "word": "à",
+     "start": 156.11,
+     "end": 156.189
+    },
+    {
+     "word": "la",
+     "start": 156.189,
+     "end": 156.336
+    },
+    {
+     "word": "mairie,",
+     "start": 156.336,
+     "end": 156.848
+    },
+    {
+     "word": "ce",
+     "start": 156.848,
+     "end": 156.994
+    },
+    {
+     "word": "soir.",
+     "start": 156.994,
+     "end": 157.348
+    },
+    {
+     "word": "Tout",
+     "start": 157.348,
+     "end": 157.631
+    },
+    {
+     "word": "seul.",
+     "start": 157.631,
+     "end": 157.985
+    }
+   ]
+  }
+ ],
+ "premiere": 43
+}
