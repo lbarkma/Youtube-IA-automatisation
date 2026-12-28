@@ -15,11 +15,7 @@ def facade(s, f):
     p = CO.place(s.sc, 'nuit', ((0, '21:10'),), f.fps); DV.lumiere(s.sc, 'nuit'); return p
 
 
-def chambre(s, f):
-    import decor_village_interieurs as VI, json
-    p = VI.chambre(s.sc, 'soir'); VI.lumiere(s.sc, 'soir')
-    js = f'{s.tmp}/chat.json'; json.dump({'fps': 24, 'duree': f.D, 'marge': 250, 'animaux': [{'nom': 'chat', 'espece': 'chat', 'expr': [[0, 'dort'], [f.t('44:chat') - .1, 'juge'], [f.t('E44'), 'dort']], 'queue': [[0, .3]], 'regard': [[0, -1]], 'couleurs': {'poil': '#f2a04a', 'tache': '#c86a1e'}}]}, open(js, 'w'))
-    s.animaux(js, {'chat': (2.02, 1.36, .70)}); s.co('chat').scale = (.62,) * 3; return {**p, 'chat_t': (2.02, 1.36, 1.0)}
+def chambre(s, f): return CO.chambre(s, f, [[0, 'dort'], [f.t('44:chat') - .1, 'juge'], [f.t('E44'), 'dort']])
 
 
 def chez_maman(s, f):
@@ -39,22 +35,22 @@ f.decor('C', chez_maman)
 f.decor('D', parking, places={'fier': (3.9, -1.5, 0)})
 P('A', 43, va((4.6, -1.8, 1.7), (4.9, -1.2, 2.3), (7.2, 8.2, 1.9), 28, vise2=(7.3, 8.2, 4.3), fstop=9))
 P('B', '43:alors', va((-2.2, -2.3, 1.95), (-1.8, -2.0, 1.85), (.9, .9, .95), 24, fstop=8), hero='repos /tired @entre->milieu >lit')
-P('B', '43:appelles', pres('hero', 1.75, -42, lens=32), hero='telephone|repos /neutral +phone| ~assis @lit >g')
-P('B', 44, pres('hero', 1.45, -36, lens=34), hero='telephone|paume /sad >cam')
-P('B', '44:Un', va((-.05, -.35, 1.55), (.15, -.15, 1.5), (1.92, 1.15, .98), 32), hero='telephone|pointe /think >chat_t')
-P('C', 45, pres('maman', 1.8, 4, lens=33, v=-.12), maman='telephone|gobelet /neutral +phone|linge @dev >cam')
-P('C', "45:Je", pres('maman', 1.35, -10, lens=36), maman='telephone|index_haut /stern +phone| >cam')
-P('B', 46, pres('hero', 1.5, -58, lens=34), hero='telephone|menton /think +phone| >d')
-P('C', 47, pres('maman', 1.9, 12, lens=33, v=-.12), maman='telephone|gobelet /neutral +phone|linge >(-.3,1.3,.9)')
-P('C', '47:Il', pres('maman', 1.45, -6, lens=35), maman='telephone|repos /tired +phone| >cam ; [47:guêpe] telephone|facepalm /tired')
+P('B', '43:appelles', pres('hero', 1.75, -42, lens=32), hero='appel|repos /neutral +phone| ~assis @lit >g')
+P('B', 44, pres('hero', 1.45, -36, lens=34), hero='appel|paume /sad >cam')
+P('B', '44:Un', va((-.05, -.35, 1.55), (.15, -.15, 1.5), (1.92, 1.15, .98), 32), hero='appel|pointe /think >chat_t')
+P('C', 45, pres('maman', 1.8, 4, lens=33, v=-.12), maman='appel|gobelet /neutral +phone|linge @dev >cam')
+P('C', "45:Je", pres('maman', 1.35, -10, lens=36), maman='appel|index_haut /stern +phone| >cam')
+P('B', 46, pres('hero', 1.5, -58, lens=34), hero='appel|menton /think +phone| >d')
+P('C', 47, pres('maman', 1.9, 12, lens=33, v=-.12), maman='appel|gobelet /neutral +phone|linge >(-.3,1.3,.9)')
+P('C', '47:Il', pres('maman', 1.45, -6, lens=35), maman='appel|repos /tired +phone| >cam ; [47:guêpe] appel|facepalm /tired')
 P('D', 48, va((2.6, -6.2, .55), (2.9, -5.2, .65), (3.9, -1.2, 1.6), 26), papa='bras_croises /stern @fier >cam')
 P('D', "48:écharpe", pres('papa', 1.35, -14, v=-.22, lens=33), papa='mains_hanches /stern >d')
 P('D', '48:conduit', va((-1.6, -8.6, 1.5), (-.6, -8.4, 1.6), (3.4, .6, 1.9), 24, fstop=9), papa='bras_croises /smug @fier >cam')
 P('D', '48:guêpe-0.1', va((3.7, -1.9, 2.05), (3.4, -1.5, 2.05), (2.4, .8, 1.95), 36, fstop=4), papa=None)
 P('D', "48:lui-0.1", va((4.6, -7.4, 1.5), (5.0, -7.2, 1.5), (4.0, .2, 1.45), 28), papa='victoire /scared @(2.6,.1)=>seul >cam')
-P('C', 49, pres('maman', 1.5, 6, lens=35, v=-.08), maman='telephone|gobelet /think +phone|chaussette >(-.2,1.4,1.0) ; [49:remplacement] telephone|gobelet /neutral >cam')
-P('B', 50, pres('hero', 1.35, -40, lens=35), hero='telephone|bouche /tired +phone| >cam')
-P('C', 51, pres('maman', 1.35, -8, lens=36), maman='telephone|hausse /think +phone| >cam ; [51:Allez] telephone|index_haut /stern')
+P('C', 49, pres('maman', 1.5, 6, lens=35, v=-.08), maman='appel|gobelet /think +phone|chaussette >(-.2,1.4,1.0) ; [49:remplacement] appel|gobelet /neutral >cam')
+P('B', 50, pres('hero', 1.35, -40, lens=35), hero='appel|bouche /tired +phone| >cam')
+P('C', 51, pres('maman', 1.35, -8, lens=36), maman='appel|hausse /think +phone| >cam ; [51:Allez] appel|index_haut /stern')
 P('B', '51:coiffeur', pres('hero', 1.55, -30, lens=34), hero='filme|frotte /think +phone| >g')
 
 

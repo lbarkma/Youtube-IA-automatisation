@@ -7,7 +7,7 @@
 //     "expr": [[0, "juge"], [2, "leche"]],              content (langue, yeux ronds) | juge (paupières mi-closes) | triste (oreilles basses, yeux humides) | joie (yeux fermés, langue) | leche (grande langue qui lèche)
 //     "queue": [[0, 0], [2, 5]] } ] }                   battements par seconde
 // "espece": "chat" (27/12) : chat assis, de face, tête à y ≈ 545-770 → ob['tete'] = (545, 770). expr : juge (blasé, paupières lourdes) | content
-//     (yeux fermés, ronronne) | rond (yeux grands ouverts) | dort ; "regard": [[t, -1 à 1], …] où vont les pupilles ; queue lente (0,3 à 0,6).
+//     (yeux fermés, ronronne) | baille (gueule grande ouverte) | rond (yeux grands ouverts) | dort ; "regard": [[t, -1 à 1], …] où vont les pupilles ; queue lente (0,3 à 0,6).
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 
 const DESSIN = `
@@ -74,10 +74,11 @@ function teteChat(g, x, y, e, t, c, look) {
   if (e === 'juge') { g.moveTo(-24, 62); g.quadraticCurveTo(-10, 50, 0, 50); g.quadraticCurveTo(10, 50, 24, 62); } else { g.moveTo(-26, 50); g.quadraticCurveTo(-12, 66, 0, 48); g.quadraticCurveTo(12, 66, 26, 50); }
   g.stroke(); g.lineWidth = 4.5; for (const s of [-1, 1]) for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(s * 58, 40 + 9 * k); g.quadraticCurveTo(s * 100, 34 + 14 * k, s * 146, 36 + 22 * k + 2 * Math.sin(t * 2 + k)); g.stroke(); } g.restore();
   forme(g, () => { g.beginPath(); g.moveTo(-13, 24); g.quadraticCurveTo(0, 18, 13, 24); g.quadraticCurveTo(8, 38, 0, 40); g.quadraticCurveTo(-8, 38, -13, 24); g.closePath(); }, c.rose, 5);
+  if (e === 'baille') { const o = 30 + 3 * Math.sin(t * 9); forme(g, () => { g.beginPath(); g.ellipse(0, 58 + o * .55, 27, o, 0, 0, TAU); }, '#8a1f3a', 7); forme(g, () => { g.beginPath(); g.ellipse(0, 72 + o * .75, 16, 13, 0, 0, TAU); }, '#ff8fa8', 4); g.fillStyle = '#ffffff'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 17, 40); g.lineTo(s * 9, 38); g.lineTo(s * 12, 52); g.closePath(); g.fill(); } }
   const cl = (t + .4) % 3.4 < .20;
   for (const s of [-1, 1]) {
     const X = s * 50, Y = -4; g.save(); g.strokeStyle = INK; g.lineCap = 'round';
-    if (e === 'content' || e === 'dort' || cl) { g.lineWidth = 8; g.beginPath(); e === 'content' && !cl ? g.arc(X, Y + 14, 22, Math.PI * 1.12, Math.PI * 1.88) : g.arc(X, Y - 10, 22, Math.PI * .15, Math.PI * .85); g.stroke(); }
+    if (e === 'content' || e === 'dort' || e === 'baille' || cl) { g.lineWidth = 8; g.beginPath(); e === 'content' && !cl ? g.arc(X, Y + 14, 22, Math.PI * 1.12, Math.PI * 1.88) : g.arc(X, Y - 10, 22, Math.PI * .15, Math.PI * .85); g.stroke(); }
     else {
       g.beginPath(); g.ellipse(X, Y, 29, 30, 0, 0, TAU); g.save(); g.fillStyle = c.oeil; g.fill(); g.clip(); g.fillStyle = INK; g.beginPath(); g.ellipse(X + look * 11, Y + 3, e === 'rond' ? 17 : 11, 23, 0, 0, TAU); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.ellipse(X + look * 11 - 6, Y - 6, 6, 8, 0, 0, TAU); g.fill();

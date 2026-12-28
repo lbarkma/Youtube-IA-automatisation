@@ -33,6 +33,8 @@ def morel(nom='morel', **k): return P(nom, '#3a3a44', {'topStyle': 'zip', 'stubb
 TAILLE = {'hero': 1.24, 'ombre': 1.40, 'ines': 1.20, 'sandrine': 1.22, 'tom': .88, 'vasseur': 1.30, 'rose': 1.06, 'papa': 1.42, 'maman': 1.24, 'gendarme': 1.26, 'marchand': 1.22, 'coiffeur': 1.24, 'morel': 1.40}   # Papa et Morel dépassent tout le monde
 
 
+def enfant(n): return n.split('_')[0] == 'tom' or n == 'papa_e' or (n[:1] == 'h' and n[1:].isdigit() and int(n[1:]) % 11 == 3)
+
 
 def taille_habitant(i): return .84 if i % 11 == 3 else (1.16, 1.24, 1.20, 1.28, 1.18, 1.26, 1.22)[i % 7]
 

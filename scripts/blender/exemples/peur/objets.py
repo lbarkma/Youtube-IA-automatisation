@@ -64,15 +64,22 @@ def rogner(png):
     return p, (b[2] - b[0]) / (b[3] - b[1])
 
 
-def dessin(nom, pos, large, rot=(0, 0, 0), image='pour_lui', emit=.25):
+def foncer(png, k):
+    """Copie assombrie d'un dessin : ce qui est à plat sous une lampe reçoit bien plus de lumière qu'un perso debout."""
+    p = f'{TMP}/f{int(k * 100)}_{os.path.basename(png)}'; os.makedirs(TMP, exist_ok=True)
+    if not os.path.exists(p): r, g, b, a = Image.open(png).convert('RGBA').split(); Image.merge('RGBA', [c.point(lambda v: int(v * k)) for c in (r, g, b)] + [a]).save(p)
+    return p
+
+
+def dessin(nom, pos, large, rot=(0, 0, 0), image='pour_lui', emit=.25, fonce=None):
     """Un objet de la main des persos (images/…), posé dans le décor : même dessin des deux côtés de la coupe."""
-    p, r = rogner(f'{IMG}/{image}.png'); return decalque(nom, p, large, large / r, pos, rot, emit)
+    p, r = rogner(f'{IMG}/{image}.png'); return decalque(nom, foncer(p, fonce) if fonce else p, large, large / r, pos, rot, emit)
 
 
 def tas_enveloppes(n, pos, r=.18, graine=1, large=.24, farine=0):
     """n enveloppes « Pour Lui » en vrac, à plat, les unes sur les autres."""
     g = np.random.default_rng(graine); av = noms()
-    for i in range(n): dessin('tas', (g.normal(0, r * .6), g.normal(0, r * .45), .004 + .007 * i), large, (g.uniform(-5, 5), g.uniform(-5, 5), g.uniform(-38, 38)), 'pour_lui_farine' if i < farine else 'pour_lui')
+    for i in range(n): dessin('tas', (g.normal(0, r * .6), g.normal(0, r * .45), .004 + .007 * i), large, (g.uniform(-5, 5), g.uniform(-5, 5), g.uniform(-38, 38)), 'pour_lui_farine' if i < farine else 'pour_lui', .10, .74)
     return groupe('tas_enveloppes', av, pos)
 
 
@@ -84,7 +91,7 @@ def _billet():
     return p
 
 
-def billet(nom, pos, rot=(0, 0, 0), large=.17): return decalque(nom, _billet(), large, large * 300 / 560, pos, rot, .3)
+def billet(nom, pos, rot=(0, 0, 0), large=.17): return decalque(nom, foncer(_billet(), .80), large, large * 300 / 560, pos, rot, .12)
 
 
 def tas_billets(n, pos, larg=.42, prof=.22, graine=3):
@@ -98,7 +105,7 @@ def enveloppe_abonne(pos, large=.34, cap=0):
         x = 90; f = _font(s)
         for c in t: d.text((x, 90 + 140 * i + r.uniform(-7, 7)), c, font=f, fill=enc); x += d.textlength(c, font=f)
     P = lambda x, y: (x + r.uniform(-6, 6), y + r.uniform(-6, 6)); B = [P(360, 580), P(700, 566), P(1050, 582), P(1062, 700), P(1048, 806), P(690, 816), P(352, 800), P(346, 690), P(360, 580)]; d.polygon(B, fill='#e8404a'); d.line(B, fill='#8a1a24', width=16, joint='curve'); d.text((704, 692), "S'ABONNER", font=_font(112), fill='#ffffff', anchor='mm'); im.save(p)
-    return decalque('env_abonne', p, large, large * 9 / 14, pos, (0, 0, cap), .3)
+    return decalque('env_abonne', foncer(p, .78), large, large * 9 / 14, pos, (0, 0, cap), .12)
 
 
 # ---------------------------------------------------------------- objets du facteur et de la rue
@@ -156,7 +163,7 @@ def ailes(g, f, a, b):
         for k in range(A, B + 1): w.rotation_euler.x = math.radians((34 if k % 2 else -20) * (1 if i else -1)); w.keyframe_insert('rotation_euler', frame=k)
 
 
-def volet(f, regard, ouvre=16):
+def volet(f, regard, ouvre=42):
     """Gros plan d'un volet entrouvert dans la nuit de la maison : deux yeux ronds dans le noir. regard = [(instant, -1 à 1)…]."""
     mu = MP.matiere('crepi', '#ffd8a0', .8); vb = MP.matiere('planches', '#3f8a7a', .5); no = uni('#0c0a1c', 1); bo = MP.matiere('crepi', '#fff0d0', .5); boite('vo_m', (-3, 0, -2), (-.62, .3, 3), mu, 0); boite('vo_m2', (.62, 0, -2), (3, .3, 3), mu, 0); boite('vo_m3', (-.62, 0, -2), (.62, .3, -.02), mu, 0); boite('vo_m4', (-.62, 0, 1.62), (.62, .3, 3), mu, 0); boite('vo_n', (-.7, .9, -.2), (.7, .95, 1.8), no, 0); [boite('vo_c', a, b, no, 0) for a, b in (((-.7, .3, -.2), (-.62, .95, 1.8)), ((.62, .3, -.2), (.7, .95, 1.8)), ((-.7, .3, 1.62), (.7, .95, 1.8)), ((-.7, .3, -.2), (.7, .95, -.02)))]
     boite('vo_a', (-.78, -.10, -.14), (.78, .06, -.02), bo, .02); boite('vo_l', (-.74, -.05, 1.62), (.74, .06, 1.76), bo, .02)
@@ -164,8 +171,8 @@ def volet(f, regard, ouvre=16):
         av = noms(); boite('vo_v', (0, -.05, 0), (.60, 0, 1.60), vb, .012); [boite('vo_t', (.05, -.075, z), (.55, -.045, z + .10), uni('#2f6a5e', .6), .01) for z in (.22, 1.28)]; [boite('vo_f', (.09 + .11 * i, -.056, .45), (.15 + .11 * i, -.044, 1.15), uni('#2f6a5e', .7), .004) for i in range(4)]; g = groupe('volet', av, (s * .62, 0, 0)); g.scale.x = -s; g.rotation_euler.z = math.radians(ouvre) * s
     bl, pu = uni('#ffffff', .3, 0, .9), uni('#16102c', .3)
     for s in (-1, 1):
-        boule('vo_o', (s * .055 - .005, .46, .84), .062, bl, (.78, .5, 1.1), 24); p = boule('vo_p', (s * .055 - .005, .428, .84), .024, pu, (1, .5, 1.15), 16); x0 = p.location.x
-        for t, v in regard: p.location.x = x0 + .020 * v; p.keyframe_insert('location', frame=int(round(f.t(t) * f.fps)) + 1)
+        boule('vo_o', (s * .068, .20, .92), .072, bl, (.78, .5, 1.1), 24); p = boule('vo_p', (s * .068, .163, .92), .030, pu, (1, .5, 1.15), 16); x0 = p.location.x
+        for t, v in regard: p.location.x = x0 + .024 * v; p.keyframe_insert('location', frame=int(round(f.t(t) * f.fps)) + 1)
         FX._lineaire(p)
 
 
@@ -238,3 +245,30 @@ def classe(f):
     boite('cl_b', (1.3, -1.7, .72), (2.7, -.9, .78), bo, .015); [boite('cl_bp', (x, y, 0), (x + .06, y + .06, .72), bo, .005) for x in (1.36, 2.58) for y in (-1.64, -1.02)]; boule('cl_p', (1.75, -1.35, .85), .07, uni('#e8303a', .3), (1, 1, .92), 20); tuyau('cl_q', [(1.75, -1.35, .90), (1.765, -1.35, .955)], .008, uni('#5a3a1e', .7), 6)
     L = [('A', '#e8503a'), ('B', '#3f8ed0'), ('C', '#ffc62e'), ('D', '#4aa85a'), ('E', '#b06aff')]; [image(f'cl_a{i}', DV.affiche(f'abc{i}', [(t, 190, 130)], 260, 260, '#fffaf0', c, c), .34, .34, (-1.36 + .68 * i, -.012, 3.0), (R90, 0, 0), emit=.15) for i, (t, c) in enumerate(L)]
     import decor_fac as FAC; FAC._lampe('cl_h', 120, 3.0, (1, .92, .78), (0, -1.6, 3.4)); FAC._lampe('cl_d', 90, 3.0, (1, .90, .78), (-1.5, -4.2, 2.8), (58, 0, -14)); return {}
+
+
+# ---------------------------------------------------------------- chapitre 5 : le four qui part, la remorque la nuit
+def diable(pos=(0, 0, 0), cap=0):
+    """Le diable des déménageurs, sous le four."""
+    av = noms(); fe = uni('#e8402e', .35, .4); no = uni('#2b2b40', .5); [tuyau('di_m', [(-.62, s * .30, .06), (-.70, s * .30, 1.55), (-.86, s * .30, 1.72)], .028, fe, 8) for s in (-1, 1)]; [boite('di_t', (-.72, -.30, z), (-.67, .30, z + .05), fe, .01) for z in (.35, .85, 1.35)]; boite('di_p', (-.66, -.36, .02), (.40, .36, .055), fe, .008); [cylindre('di_r', (-.70, s * .42, .15), .15, .15, .08, no, 24, .02, (0, s, 0)) for s in (-1, 1)]
+    return groupe('diable', av, pos, cap)
+
+
+def carton_ouvert(pos, cap=0, n=9, graine=2):
+    """Carton rempli d'enveloppes « Pour Lui », les rabats ouverts."""
+    av = noms(); g = np.random.default_rng(graine); m, m2 = uni('#c8925a', .8), uni('#a87444', .85); a, b, h = .34, .26, .36
+    boite('ct_f', (-a, -b, 0), (a, b, .02), m2, 0); [boite('ct_c', p, q, m, .004) for p, q in (((-a, -b, 0), (a, -b + .02, h)), ((-a, b - .02, 0), (a, b, h)), ((-a, -b, 0), (-a + .02, b, h)), ((a - .02, -b, 0), (a, b, h)))]
+    for s in (-1, 1): DV.quad('ct_r', [(-a, s * b, h), (a, s * b, h), (a, s * (b + .17), h - .10), (-a, s * (b + .17), h - .10)][::s], m)
+    [dessin('ct_e', (g.uniform(-.16, .16), g.uniform(-.14, .14), h - .04 + g.uniform(0, .10)), .24, (90 + g.uniform(-16, 16), g.uniform(-20, 20), g.uniform(-14, 14)), fonce=.9) for _ in range(n)]; return groupe('carton', av, pos, cap)
+
+
+def cour_mairie():
+    """Derrière la mairie, la nuit : une cour pavée, l'entrée de service et sa lampe, des poubelles. Le mur est au nord (y = 4), on filme depuis le sud."""
+    boite('cm_s', (-16, -14, -.1), (16, 4.2, 0), MP.matiere('dalles', '#9a92a8', echelle=1.2), 0); mu = MP.matiere('moellons', '#e8c890', .9); boite('cm_m', (-14, 4, 0), (14, 4.4, 5.4), mu, 0); boite('cm_c', (-14, 3.86, 5.2), (14, 4.4, 5.42), uni('#fbf3e6', .6), .02); boite('cm_b', (-14, 3.92, 0), (14, 4.02, .5), MP.matiere('pierre', '#b8a8a0', .8), 0)
+    bl = MP.matiere('planches', '#2f5fb8', .5); boite('cm_p', (-1.75, 3.90, .10), (-.65, 4.0, 2.35), bl, .012); [boite('cm_pc', a, b, uni('#fbf3e6', .6), .01) for a, b in (((-1.90, 3.88, 0), (-1.75, 4.02, 2.50)), ((-.65, 3.88, 0), (-.50, 4.02, 2.50)), ((-1.90, 3.88, 2.35), (-.50, 4.02, 2.52)))]; boite('cm_ma', (-2.0, 3.45, 0), (-.40, 4.0, .10), MP.matiere('pierre', '#c8b8b0', .8), .01); boule('cm_po', (-.78, 3.86, 1.10), .045, uni('#ffd23a', .25, .8), seg=14)
+    from decor_hall_gare import image; image('cm_e', DV.affiche('service', [('MAIRIE', 110, 80), ('ENTRÉE DE SERVICE', 58, 180)], 900, 250, '#22409a', '#ffffff', '#ffffff'), 1.6, .444, (-1.2, 3.84, 2.92), (R90, 0, 0), emit=.35)
+    for x in (2.6, 5.4, -5.2): boite('cm_v', (x - .55, 3.93, 1.35), (x + .55, 4.01, 2.75), uni('#1c2450', .1, .3), 0); [boite('cm_vc', a, b, uni('#fbf3e6', .6), .008) for a, b in (((x - .62, 3.88, 1.28), (x + .62, 4.0, 1.38)), ((x - .62, 3.88, 2.72), (x + .62, 4.0, 2.82)), ((x - .62, 3.88, 1.3), (x - .52, 4.0, 2.8)), ((x + .52, 3.88, 1.3), (x + .62, 4.0, 2.8)), ((x - .03, 3.9, 1.3), (x + .03, 4.0, 2.8)))]; [boite('cm_vl', (x + s * .98 - .34, 3.88, 1.30), (x + s * .98 + .34, 3.94, 2.78), bl, .012) for s in (-1, 1)]
+    for x, c in ((-4.0, '#2f9a5a'), (-3.2, '#ffc62e')): boite('cm_o', (x - .33, 3.10, .08), (x + .33, 3.75, 1.02), uni(c, .5), .05); boite('cm_ot', (x - .36, 3.05, 1.02), (x + .36, 3.80, 1.12), uni(c, .45), .04)
+    tuyau('cm_l', [(.45, 3.95, 3.35), (.45, 3.45, 3.55), (.45, 3.25, 3.42)], .03, uni('#22304a', .4, .5), 8); cylindre('cm_la', (.45, 3.25, 3.16), .20, .07, .24, uni('#22304a', .4, .5), 24); boule('cm_lb', (.45, 3.25, 3.14), .09, uni('#ffe0a0', .3, 0, 9), seg=16)
+    import decor_fac as FAC; FAC._lampe('cm_1', 330, .5, (1, .78, .46), (.45, 2.9, 3.5), (-14, 0, 0)); FAC._lampe('cm_2', 420, 5.0, (.55, .66, 1), (1, -7, 7.0), (46, 0, 0)); FAC._lampe('cm_3', 150, 3.0, (1, .82, .6), (-5.5, -2.5, 4.2), (38, 0, -50))
+    return {'porte_s': (-1.2, 3.1, 0)}

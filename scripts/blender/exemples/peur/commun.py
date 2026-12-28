@@ -30,3 +30,27 @@ def paquets(n, graine=5):
         c = C[(len(P) // 2) % len(C)] if i % 400 < 300 else g.choice(C); a = g.uniform(0, 6.283); x, y = c[0] + .62 * math.cos(a), c[1] + .62 * math.sin(a); i += 1
         if libre(x, y, P, .72): P.append((x, y))
     return [(x, y, 0) for x, y in P]
+
+
+def chambre(s, f, humeurs, lampe=True):
+    """La chambre au-dessus de la poste, le soir, avec le chat roux sur l'oreiller. humeurs = [[seconde, 'dort' | 'juge' | …]…]."""
+    import json, decor_village_interieurs as VI
+    p = VI.chambre(s.sc, 'soir', lampe); VI.lumiere(s.sc, 'soir'); js = f'{s.tmp}/chat.json'
+    json.dump({'fps': 24, 'duree': f.D, 'marge': 250, 'animaux': [{'nom': 'chat', 'espece': 'chat', 'expr': humeurs, 'queue': [[0, .3]], 'regard': [[0, -1]], 'couleurs': {'poil': '#f2a04a', 'tache': '#c86a1e'}}]}, open(js, 'w'))
+    s.animaux(js, {'chat': (2.02, 1.36, .70)}); s.co('chat').scale = (.62,) * 3; return {**p, 'chat_t': (2.02, 1.36, 1.0)}
+
+
+def bascule(s, f, nom, plages, milieu=.8):
+    """Un perso couché ou porté : plages = [(instant a, instant b, position du milieu du corps ou fonction(t), angle)…] ; hors des plages il est debout. À appeler dans « apres »."""
+    ob = s.co(nom); ob['milieu'] = milieu; ob['roulis'] = 0.0; ob.keyframe_insert('["roulis"]', frame=1)
+    for a, b, pos, angle in plages:
+        i0, i1 = (int(round(f.t(q) * f.fps)) + 1 for q in (a, b)); avant = f.pieds(nom, f.t(a) - .1), f.pieds(nom, f.t(b) + .05)
+        ob['roulis'] = 0.0; ob.keyframe_insert('["roulis"]', frame=i0 - 1); ob.location = avant[0]; ob.keyframe_insert('location', frame=i0 - 1)
+        for i in range(i0, i1): ob['roulis'] = float(angle); ob.keyframe_insert('["roulis"]', frame=i); ob.location = pos((i - 1) / f.fps) if callable(pos) else pos; ob.keyframe_insert('location', frame=i)
+        ob['roulis'] = 0.0; ob.keyframe_insert('["roulis"]', frame=i1); ob.location = avant[1]; ob.keyframe_insert('location', frame=i1)
+
+
+def portes(f, ob, nom, plages, dz=1.0, dy=-.16, dx=0.0):
+    """Un objet 3D porté à deux mains par un perso (poses gobelet|gobelet) : il suit ses pieds. plages = [(a, b)…]. À appeler dans « apres »."""
+    for a, b in plages:
+        for i in range(int(round(f.t(a) * f.fps)) + 1, int(round(f.t(b) * f.fps)) + 1): x, y, z = f.pieds(nom, (i - 1) / f.fps); ob.location = (x + dx, y + dy, z + dz); ob.keyframe_insert('location', frame=i)

@@ -144,11 +144,11 @@ P('C', 25, va((2.7, -11.4, 1.7), (2.6, -10.9, 1.7), (.6, -8.7, 1.35), 30), hero_
 
 def volet(s, f):
     import objets as O, decor_village as DV
-    O.volet(f, [('25', 0), ('25:Il', 0), ('25:revenu', .9), ('25:Ça', -.6)], 24); DV.lumiere(s.sc, 'jour'); return {}
+    O.volet(f, [('25', 0), ('25:Il', 0), ('25:revenu', .9), ('25:Ça', -.9)]); DV.lumiere(s.sc, 'jour'); return {}
 
 
 f.decor('E', volet)
-P('E', '25:quelqu', va((.55, -1.9, .95), (.35, -1.25, .90), (0, .2, .84), 35))
+P('E', '25:quelqu', va((.10, -2.0, 1.0), (.05, -1.35, .96), (0, .2, .90), 35))
 P('C', '25:Ça', pres('hero_c', 1.9, 14, lens=33), hero_c='gobelet|gobelet /scared @sel2 >g')
 
 # ---- 3 : le gendarme n'a peur de rien
@@ -176,25 +176,25 @@ def poste_soir(s, f):
     O.sacoche((x + .62, y - .02, z), 8, pleine=9); O.montrer(O.tas_enveloppes(7, (x + .10, y - .05, z), graine=2), f, ('35', '39')); t = O.tas_enveloppes(16, (x - .30, y + .02, z), .20, 5); O.montrer(t, f, ('39', '42'))
     O.montrer(O.tas_billets(14, (x + .22, y - .05, z + .004), .20, .13), f, ('39:Il', '41:Demain')); e = O.billet('b1', (x + .1, 1.0, 1.0)); O.montrer(e, f, ('39:billet-0.1', '39:Il')); O.bouger(e, f, [('39:billet', (-.40, .95, 1.10)), ('39:cinquante', (-.62, .90, .62)), ('39:euros', (-.36, .92, .28)), ('39:terre', (-.50, .90, .012))]); O.bouger(e, f, [('39:billet', (60, 0, 10)), ('39:cinquante', (-40, 20, 60)), ('39:euros', (35, -20, 120)), ('39:terre', (0, 0, 150))], quoi='rotation_euler')
     O.montrer(O.enveloppe_abonne((x + .02, y - .06, z + .12), .36, -4), f, ('40', '41'))
-    b = O.balai((-.70, 2.02, 1.42), (-.60, .98, 1.40)); O.montrer(b, f, ('36', '43')); O.bouger(b, f, [('42', tuple(b.location)), ('42:baisse', tuple(b.location)), ('E42', (-.70, 2.02, 1.18))]); r = tuple(__import__('math').degrees(a) for a in b.rotation_euler); O.bouger(b, f, [('42', r), ('42:baisse', r), ('E42', (r[0], r[1] + 16, r[2]))], quoi='rotation_euler')
+    b = O.balai((-.70, 2.02, 1.42), (-.60, .98, 1.40)); O.montrer(b, f, ('36', '39:Il'), ('39:chacune', '40'), ('40:Fais', '43')); O.bouger(b, f, [('42', tuple(b.location)), ('42:baisse', tuple(b.location)), ('E42', (-.70, 2.02, 1.18))]); r = tuple(__import__('math').degrees(a) for a in b.rotation_euler); O.bouger(b, f, [('42', r), ('42:baisse', r), ('E42', (r[0], r[1] + 16, r[2]))], quoi='rotation_euler')
     return p
 
 
 f.decor('F', poste_soir, places={'toi': (-.55, .72, 0), 'plan': (-.55, 1.62, 1.07)}, cast={'hero': dict(sacoche=False)})
 P('F', 34, va((2.0, -1.9, 1.95), (1.6, -1.5, 1.85), (-.6, 1.6, 1.25), 25, fstop=8), hero='repos /tired @toi >ines', ines='bras_croises /nervous @guichet >hero')
 P('F', "34:qu'elle", objet((-.13, 1.60, 1.28), 1.15, 12, 24, lens=38, tour=-10))
-P('F', 35, epaule('ines', 'hero', 1, lens=30), hero='repos|gobelet /think +pour_lui >ines', ines='repos /nervous')
+P('F', 35, pres('hero', 1.7, 164, lens=33, v=-.12), hero='repos|gobelet /think +pour_lui >ines', ines=None)
 P('F', '35:sans', objet('plan', .85, 180, 52, lens=40, tour=8), hero='repos /think')
 P('F', '35:Dessus', objet((-.65, 1.57, 1.10), .62, 0, 58, lens=42, av=.12), hero=None)
 P('F', 36, pres('hero', 1.5, 168, lens=35), hero='repos|tend /think +pour_lui @toi >ines')
 P('F', 37, pres('ines', 1.45, 4, lens=36), ines='repos|gobelet /nervous +- >(-.6,1.0,1.2) ; [37:regarde#1] repos|gobelet /shock >hero ; [37:encore] repos|gobelet /nervous >(-.6,1.0,1.2)')
 P('F', 38, duo('ines', 'hero', 2.5, 84, lens=30, v=-.10), ines='tend|porte /think >hero', hero='repos|gobelet /neutral >ines')
-P('F', 39, pres('hero', 1.55, 200, lens=34, v=-.12), hero='gobelet|gobelet /think +|pour_lui >(-.5,1.2,1.1) ; [39:billet] gobelet|gobelet /shock >(-.5,.9,.2)')
+P('F', 39, pres('hero', 1.55, 200, lens=34, v=-.12), hero='gobelet|gobelet /think +|pour_lui >(-.5,1.2,1.1) ; [39:billet] gobelet|gobelet /shock >(-.5,.9,.2)', ines=None)
 P('F', '39:Il', objet((-.53, 1.57, 1.07), 1.0, 0, 50, lens=38, tour=10), hero=None)
 P('F', '39:chacune', duo('hero', 'ines', 2.4, 78, lens=30), hero='joues /shock +- @toi >(-.6,1.6,1.0)', ines='mains_bouche /scared >(-.6,1.6,1.0)')
 P('F', 40, objet((-.73, 1.56, 1.17), .66, 0, 62, lens=40, av=.14), hero=None)
 P('F', '40:Fais', pres('hero', 1.35, 178, lens=36), hero='pouce /nervous @toi >cam')
-P('F', 41, pres('hero', 1.7, 190, lens=34), hero='hausse /think >ines ; [41:Demain] gobelet|gobelet /smile +|liasse')
+P('F', 41, pres('hero', 1.7, 190, lens=34), hero='hausse /think >ines ; [41:Demain] gobelet|gobelet /smile +|liasse50', ines=None)
 P('F', 42, pres('ines', 1.35, 0, lens=37), ines='tend|porte /think >hero')
 P('F', '42:première', duo('ines', 'hero', 2.6, 84, lens=30, v=-.10), ines='tend|porte /smile_closed >hero', hero='pouce /smile >ines')
 f.jouer()

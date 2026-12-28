@@ -31,6 +31,7 @@ ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI)]
 from temps_main import Temps
 
 YEUX = 1.48   # hauteur des yeux d'une carte d'échelle 1
+YEUX_ENFANT = 1.11   # corps d'enfant (build kid) : grosse tête, plus basse
 ASSIS = .245   # de combien la tête descend quand le perso est assis
 HANCHE = .37   # assis : hauteur du siège au-dessus du bas de la carte (une place d'assis = le dessus du siège)
 LARGE = 1.25   # Bryan : « des gros zooms où on voit rien » → toutes les distances de caméra sont un peu plus grandes que l'instinct
@@ -94,7 +95,7 @@ def lire(txt):
 class Film:
     def __init__(self, fichier, roles, avance=.06):
         self.dossier = Path(fichier).resolve().parent; self.m = Temps(fichier); M = json.load(open(self.dossier / 'minutage.json')); self.n0 = M.get('premiere', 0); self.RO = roles; self.av = avance; self.D = self.m.D; self.fps = self.m.FPS
-        self.decors, self.plans, self.groupes, self.P, self.secousses = {}, [], {}, {}, {}
+        self.decors, self.plans, self.groupes, self.P, self.secousses, self.teintes = {}, [], {}, {}, {}, {}
 
     # ------------------------------------------------ temps
     def t(self, q, avance=0.0):
@@ -108,6 +109,10 @@ class Film:
 
     # ------------------------------------------------ définition
     def decor(self, lettre, construire, places=None, cast=None, **rendu): self.decors[lettre] = dict(faire=construire, places=places or {}, cast=cast or {}, rendu=rendu)
+    def teinte(self, dec, nom, cles):
+        """La tête change de couleur : cles = [(instant, 'red' | 'pink' | 'pale' | 'green' | 'violet', force 0 à 1)…]."""
+        self.teintes[(dec, nom)] = cles
+
     def groupe(self, nom, membres, lettres=None): self.groupes[nom] = list(membres)
 
     def plan(self, dec, quand, cam, nom=None, secousse=None, **persos):
@@ -150,6 +155,7 @@ class Film:
             J = [e for e in K['jambes'] if e[1] != 'assis']; k['mode_t'] = [[0, 'stand']] + [[u, 'sit' if v == 'assis' else 'stand'] for u, v in K['jambes']]
             if J: k['jambes'] = [[0, 'droit']] + J
             if not k['marche_t']: k['marche_t'] = [[-2, -1, 1]]
+            if (d, n) in self.teintes: k['teinte'] = [[self.t(q), c, v] for q, c, v in self.teintes[(d, n)]]
             qui = n.split('_')[0]; k['parle'] = [[self.m.T[i] + .03, self.m.E[i] - .05] for i, l in enumerate(self.m.L) if l['who'] == qui and any(a - .5 < self.m.T[i] < b for a, b in K['vu'])]
             g = re.match(r'h(\d+)$', n); base = n.split('_')[0]; P = self.RO.habitant(int(g[1]), n, **k) if g else getattr(self.RO, base)(n, **{**cast.get(n, {}), **k}); lots[n in petits].append(P)
         out = []
@@ -181,9 +187,11 @@ class Film:
 
     def assis(self, n, t): r = [v for u, v in self.pistes[(self.dec, n)]['jambes'] if u <= t + .001]; return bool(r) and r[-1] == 'assis'
 
+    def yeux(self, n): return YEUX_ENFANT if getattr(self.RO, 'enfant', lambda _: False)(n) else YEUX
+
     def oeil(self, q):
         if isinstance(q, str) and (self.dec, q) in self.pistes:
-            x, y, z = self.pieds(q, self.tc); return x, y, z + (YEUX - (ASSIS if self.assis(q, self.tc) else 0)) * self.echelle(q)
+            x, y, z = self.pieds(q, self.tc); return x, y, z + (self.yeux(q) - (ASSIS if self.assis(q, self.tc) else 0)) * self.echelle(q)
         return self.pt(q)
 
     # ------------------------------------------------ exécution
@@ -230,7 +238,7 @@ class Film:
         if (self.dec, v) in self.pistes: return v
         if v == 'voisin': i = self.rang[n] ^ 1; L = [m for g in self.groupes.values() if n in g for m in g]; return L[i] if i < len(L) else L[i - 2]
         if v in ('g', 'd', 'dos', 'gg', 'dd'):   # par rapport à l'image du plan
-            x, y, z = self.pieds(n, t); ux, uy = px - x, py - y; l = math.hypot(ux, uy) or 1; ux, uy = ux / l, uy / l; h = z + YEUX * self.echelle(n)
+            x, y, z = self.pieds(n, t); ux, uy = px - x, py - y; l = math.hypot(ux, uy) or 1; ux, uy = ux / l, uy / l; h = z + self.yeux(n) * self.echelle(n)
             if v == 'dos': return (x - 9 * ux, y - 9 * uy, h)
             k = 1 if v[0] == 'd' else -1; f = .9 if len(v) == 1 else .1; return (x + 6 * (-uy * k + f * ux), y + 6 * (ux * k + f * uy), h)
         return self.pt(v)
@@ -250,7 +258,7 @@ class Film:
                 for n in [n for (d, n) in self.pistes if d == self.dec]:
                     ob = self.s.co(n)
                     if ob.hide_render: continue
-                    c = ob.matrix_world @ Vector((0, 0, (YEUX - (ASSIS if self.assis(n, t) else 0)))); q = vue(sc, cam, c); T[n] = (q, c, (c - O).length)
+                    c = ob.matrix_world @ Vector((0, 0, (self.yeux(n) - (ASSIS if self.assis(n, t) else 0)))); q = vue(sc, cam, c); T[n] = (q, c, (c - O).length)
                 for n in nommes:
                     if n not in T: print('VERIF', p['nom'], n, 'absent'); faux += 1; continue
                     q, c, l = T[n]; e = self.echelle(n); r = .16 * e * cam.data.lens / 36 / max(.1, q.z); dos = n == self.infos.get(p['nom'])
