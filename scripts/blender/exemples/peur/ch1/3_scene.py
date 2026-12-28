@@ -100,7 +100,7 @@ P('B', '18:mais', pres('hero_c', 1.5, 168, lens=35, v=-.2), hero_c='tend|repos /
 def rue(s, f):
     import decor_village as DV, decor_village_rue as VR, decor_vehicules as VE, objets as O
     p = VR.rue(s.sc, portes=(78, 0)); DV.lumiere(s.sc, 'jour'); v = VE.velo((0, 0, 0), 90); v.o.scale = (1.22,) * 3; 
-    O.bouger(v.o, f, [('19', (.4, -17.5, 0)), ('E19+0.16', (.4, -10.5, 0)), ('20', (-1.5, -10.0, 0)), ('25', (.6, -9.0, 0)), ('E25+0.4', (.6, -4.5, 0))], 'LINEAR')
+    O.bouger(v.o, f, [('19', (.4, -17.5, 0)), ('20', (.4, -10.5, 0)), ('20+0.05', (-1.5, -10.0, 0)), ('25-0.05', (-1.5, -10.0, 0)), ('25', (.6, -9.6, 0)), ('25:quelqu', (.6, -8.0, 0))], 'LINEAR')
     b = O.ballon((8.0, 5.6, .25)); O.montrer(b, f, ('22', '23')); O.bouger(b, f, [('22', (6.4, 4.2, .25)), ('22:Tu-0.1', (8.35, 5.35, .25)), ('22:tires', (8.35, 5.35, .25)), ('E22', (13.75, 5.6, .25))], 'LINEAR'); O.bouger(b, f, [('22', (0, 0, 0)), ('22:Tu-0.1', (0, 800, 0)), ('22:tires', (0, 800, 0)), ('E22', (0, 2700, 0))], 'LINEAR', 'rotation_euler')
     import json
     js = f'{s.tmp}/chien.json'; json.dump({'fps': 24, 'duree': f.D, 'marge': 250, 'animaux': [
@@ -110,17 +110,18 @@ def rue(s, f):
     return {**p, 'selle': (.4, -17.7, .55)}
 
 
-f.decor('C', rue, places={'porte_h': (-4.35, -8.0, .10), 'toi_p': (-2.35, -8.0, .10), 'sel0': (.4, -17.65, 1.12), 'sel1': (.4, -10.65, 1.12), 'sel2': (.6, -9.15, 1.12), 'sel3': (.6, -4.65, 1.12), 'tir': (7.75, 5.15, .10), 'gard': (12.8, 5.6, .10), 'gard2': (12.7, 3.5, .10), 'chien_toi': (-5.3, -2.35, .10), 'mord': (-3.5, -1.3, 0)}, cast={'hero_c': dict(casquette=True)})
-P('C', 19, va((1.7, -9.0, 2.3), (1.6, -8.4, 2.2), (.3, -16.0, 1.2), 30), hero_c='gobelet|gobelet /grin ~assis @sel0 >cam')
-P('C', '19:toute', va((2.2, -20.0, 4.2), (2.0, -19.4, 3.9), (0, 6, 1.6), 24, fstop=9), hero_c='gobelet|gobelet /grin @sel0->sel1 >dos')
-P('C', '19:décidé', va((2.6, -9.6, 1.9), (2.4, -7.6, 1.9), (.4, -13.0, 1.55), 30, vise2=(.4, -11.0, 1.55)), hero_c='gobelet|salut /grin >cam')
-P('C', 20, duo('hero_c', 'h05', 2.2, 8, lens=31, v=.06), hero_c='repos|index_haut /smile ~droit @toi_p >h05', h05='tend|repos /scared @(-3.75,-8.05,.10) >hero_c')
-P('C', '20:montre', pres('hero_c', 1.75, 25, lens=33), hero_c='repos|gobelet /shock +montre >h05')
-P('C', '20:grille', pres('hero_c', 1.75, 25, lens=33), hero_c='gobelet|gobelet /nervous +montre|grille_pain >h05')
+f.decor('C', rue, places={'porte_h': (-4.35, -8.0, .10), 'toi_p': (-2.35, -8.0, .10), 'sel0': (.4, -17.65, 1.12), 'sel1': (.4, -10.65, 1.12), 'sel2': (.6, -9.75, 1.12), 'sel3': (.6, -8.15, 1.12), 'tir': (7.75, 5.15, .10), 'gard': (12.8, 5.6, .10), 'gard2': (12.7, 3.5, .10), 'chien_toi': (-5.3, -2.35, .10), 'mord': (-3.5, -1.3, 0)}, cast={'hero_c': dict(casquette=True)})
+SEL = lambda t: f'(.4,{-17.65 + 7 * (f.t(t) - f.t(19)) / (f.t(20) - f.t(19)):.3f},1.12)'   # assis sur le vélo : la même place que la selle, à chaque coupe
+P('C', 19, va((1.7, -9.0, 2.3), (1.6, -8.4, 2.2), (.3, -16.0, 1.2), 30), hero_c=f"gobelet|gobelet /grin ~assis @{SEL(19)}->{SEL('19:toute')} >cam")
+P('C', '19:toute', va((2.2, -20.0, 4.2), (2.0, -19.4, 3.9), (0, 6, 1.6), 24, fstop=9), hero_c=f"gobelet|gobelet /grin @{SEL('19:toute')}->{SEL('19:décidé')} >dos")
+P('C', '19:décidé', va((2.6, -9.6, 1.9), (2.4, -7.6, 1.9), (.4, -13.0, 1.55), 30, vise2=(.4, -11.0, 1.55)), hero_c=f"gobelet|salut /grin @{SEL('19:décidé')}->{SEL(20)} >cam")
+P('C', 20, duo('hero_c', 'h22', 2.2, 8, lens=31, v=.06), hero_c='repos|index_haut /smile ~droit @toi_p >h22', h22='tend|repos /scared @(-3.75,-8.05,.10) >hero_c')
+P('C', '20:montre', pres('hero_c', 1.75, 25, lens=33), hero_c='repos|gobelet /shock +montre >h22')
+P('C', '20:grille', pres('hero_c', 1.75, 25, lens=33), hero_c='gobelet|gobelet /nervous +montre|grille_pain >h22')
 P('C', '20:chat', pres('hero_c', 2.2, 15, lens=32, v=.12), hero_c='gobelet|gobelet /shock >cam')
-P('C', 21, pres('hero_c', 2.3, 34, lens=31, v=.12), hero_c='hausse /nervous >h05', h05='supplie /scared')
-P('C', "21:c'est", pres('hero_c', 1.9, 10, lens=33, v=.10), hero_c='gobelet|gobelet /sad >h05')
-P('C', 22, va((4.0, -1.0, 2.4), (4.6, -.6, 2.3), (9.6, 5.4, .8), 26, fstop=8), hero_c='repos /smile @tir +- >but', h03='repos /scared @gard >hero_c', h05=None, h14='mains_bouche /shock @(10.5,9.8,.1) >hero_c', h25='joues /scared @(9.4,10.2,.1) >hero_c')
+P('C', 21, pres('hero_c', 2.3, 34, lens=31, v=.12), hero_c='hausse /nervous >h22', h22='supplie /scared')
+P('C', "21:c'est", pres('hero_c', 1.9, 10, lens=33, v=.10), hero_c='gobelet|gobelet /sad >h22')
+P('C', 22, va((4.0, -1.0, 2.4), (4.6, -.6, 2.3), (9.6, 5.4, .8), 26, fstop=8), hero_c='repos /smile @tir +- >but', h03='repos /scared @gard >hero_c', h22=None, h14='mains_bouche /shock @(10.5,9.8,.1) >hero_c', h25='joues /scared @(9.4,10.2,.1) >hero_c')
 P('C', '22:Tu', va((6.3, 1.5, 1.35), (6.5, 1.7, 1.3), (8.1, 5.2, 1.12), 27), hero_c='hausse /grin ~hanche >but')
 P('C', '22:avance', va((9.2, 3.6, .5), (9.7, 3.6, .5), (11.2, 5.5, .55), 30, vise2=(12.0, 5.6, .55)), h03='repos /think')
 P('C', '22:gardien', va((9.6, 4.9, 1.5), (9.9, 5.0, 1.45), (13.0, 5.0, .85), 30), h03='tend|repos /nervous @gard->gard2 >but')
@@ -140,7 +141,7 @@ P('D', 24, (lambda f: (lambda a, b: ((a[0] - .3, -3.6, 1.7), (b[0], -3.4, 1.7), 
 P('D', '24:entrée', pres('hero_c', 1.6, -28, lens=33), hero_c='menton|repos /think +- >c1')
 P('D', '24:cadre', lambda f: (lambda c: ((c[0] - .5, -1.2, 1.75), (c[0] - .3, -.7, 1.74), c, c, dict(lens=34, fstop=5.6)))(f.pt('c2')), hero_c=None)
 P('D', '24:retourné', lambda f: (lambda a, c: ((a[0], -4.6, 1.9), (a[0], -4.9, 1.9), (a[0], 1.2, 1.45), (a[0], 1.2, 1.45), dict(lens=24, fstop=9)))(f.pt('c1'), 0), hero_c='gratte /think @e1 >c1')
-P('C', 25, va((2.7, -11.4, 1.7), (2.6, -10.9, 1.7), (.6, -8.7, 1.35), 30), hero_c='gobelet|gobelet /smile ~assis @sel2 >(.6,4,1.4)')
+P('C', 25, va((2.7, -11.4, 1.7), (2.6, -10.9, 1.7), (.6, -8.7, 1.35), 30), hero_c='gobelet|gobelet /smile ~assis @sel2->sel3 >(.6,4,1.4)')
 
 
 def volet(s, f):
@@ -150,7 +151,7 @@ def volet(s, f):
 
 f.decor('E', volet)
 P('E', '25:quelqu', va((.10, -2.0, 1.0), (.05, -1.35, .96), (0, .2, .90), 35))
-P('C', '25:Ça', pres('hero_c', 1.9, 14, lens=33), hero_c='gobelet|gobelet /scared @sel2 >g')
+P('C', '25:Ça', pres('hero_c', 1.9, 14, lens=33), hero_c='gobelet|gobelet /scared @sel3 >g')
 
 # ---- 3 : le gendarme n'a peur de rien
 P('A', 26, va((-1.2, -8.3, 2.1), (-.9, -7.9, 2.0), (3.0, -3.8, 1.2), 28), hero=None, hero_c='repos /think @(1.0,-6.4)->fenetre >siege', gendarme='gobelet|gobelet /neutral ~assis @siege >(-2,-4,1.4)')
@@ -188,9 +189,9 @@ P('F', 35, pres('hero', 1.7, 164, lens=33, v=-.12), hero='repos|gobelet /think +
 P('F', '35:sans', objet('plan', .85, 180, 52, lens=40, tour=8), hero='repos /think')
 P('F', '35:Dessus', objet((-.65, 1.57, 1.10), .62, 0, 58, lens=42, av=.12), hero=None)
 P('F', 36, pres('hero', 1.5, 168, lens=35), hero='repos|tend /think +pour_lui @toi >ines')
-P('F', 37, pres('ines', 1.45, 4, lens=36), ines='repos|gobelet /nervous +- >(-.6,1.0,1.2) ; [37:regarde#1] repos|gobelet /shock >hero ; [37:encore] repos|gobelet /nervous >(-.6,1.0,1.2)')
+P('F', 37, pres('ines', 1.45, 4, lens=36), ines='repos|gobelet /nervous +- >(-.6,1.0,1.2) ; [37:regarde#1] repos|gobelet /shock >hero ; [37:encore] repos|gobelet /nervous >(-.6,1.0,1.2)', hero=None)
 P('F', 38, duo('ines', 'hero', 2.5, 84, lens=30, v=-.10), ines='tend|porte /think >hero', hero='repos|gobelet /neutral >ines')
-P('F', 39, pres('hero', 1.55, 200, lens=34, v=-.12), hero='gobelet|gobelet /think +|pour_lui >(-.5,1.2,1.1) ; [39:billet] gobelet|gobelet /shock >(-.5,.9,.2)', ines=None)
+P('F', 39, pres('hero', 1.55, 200, lens=34, v=-.12), hero='gobelet|gobelet /think +|pour_lui >(-.5,1.2,1.1) ; [39:billet] gobelet|gobelet /shock >g', ines=None)
 P('F', '39:Il', objet((-.53, 1.57, 1.07), 1.0, 0, 50, lens=38, tour=10), hero=None)
 P('F', '39:chacune', duo('hero', 'ines', 2.4, 78, lens=30), hero='joues /shock +- @toi >(-.6,1.6,1.0)', ines='mains_bouche /scared >(-.6,1.6,1.0)')
 P('F', 40, objet((-.73, 1.56, 1.17), .66, 0, 62, lens=40, av=.14), hero=None)

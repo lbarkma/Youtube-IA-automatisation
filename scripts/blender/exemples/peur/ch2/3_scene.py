@@ -30,7 +30,7 @@ def parking(s, f):
 
 
 f.decor('A', facade, places={'poste_f': (7.3, 8.2, 4.4)}, cast=CIVIL)
-f.decor('B', chambre, places={'entre': (-1.75, -1.55, 0)}, cast=CIVIL)
+f.decor('B', chambre, places={'entre': (-1.15, -.95, 0)}, cast=CIVIL)
 f.decor('C', chez_maman)
 f.decor('D', parking, places={'fier': (3.9, -1.5, 0)})
 P('A', 43, va((4.6, -1.8, 1.7), (4.9, -1.2, 2.3), (7.2, 8.2, 1.9), 28, vise2=(7.3, 8.2, 4.3), fstop=9))
@@ -40,7 +40,7 @@ P('B', 44, pres('hero', 1.45, -36, lens=34), hero='appel|paume /sad >cam')
 P('B', '44:Un', va((-.05, -.35, 1.55), (.15, -.15, 1.5), (1.92, 1.15, .98), 32), hero='appel|pointe /think >chat_t')
 P('C', 45, pres('maman', 1.8, 4, lens=33, v=-.12), maman='appel|gobelet /neutral +phone|linge @dev >cam')
 P('C', "45:Je", pres('maman', 1.35, -10, lens=36), maman='appel|index_haut /stern +phone| >cam')
-P('B', 46, pres('hero', 1.5, -58, lens=34), hero='appel|menton /think +phone| >d')
+P('B', 46, pres('hero', 1.5, -58, lens=34), hero='appel|paume /think +phone| >d')
 P('C', 47, pres('maman', 1.9, 12, lens=33, v=-.12), maman='appel|gobelet /neutral +phone|linge >(-.3,1.3,.9)')
 P('C', '47:Il', pres('maman', 1.45, -6, lens=35), maman='appel|repos /tired +phone| >cam')
 P('C', '47:guêpe-0.4', pres('maman', 1.2, 8, lens=37), maman='appel|facepalm /tired +phone| >cam')
@@ -50,7 +50,7 @@ P('D', '48:conduit', va((-1.6, -8.6, 1.5), (-.6, -8.4, 1.6), (3.4, .6, 1.9), 24,
 P('D', '48:guêpe-0.1', va((3.7, -1.9, 2.05), (3.4, -1.5, 2.05), (2.4, .8, 1.95), 36, fstop=4), papa=None)
 P('D', "48:lui-0.1", va((4.6, -7.4, 1.5), (5.0, -7.2, 1.5), (4.0, .2, 1.45), 28), papa='victoire /scared @(2.6,.1)=>seul >cam')
 P('C', 49, pres('maman', 1.5, 6, lens=35, v=-.08), maman='appel|gobelet /think +phone|chaussette >(-.2,1.4,1.0) ; [49:remplacement] appel|gobelet /neutral >cam')
-P('B', 50, pres('hero', 1.35, -40, lens=35), hero='appel|bouche /tired +phone| >cam')
+P('B', 50, pres('hero', 1.35, -40, lens=35), hero='appel|repos /tired +phone| >cam')
 P('C', 51, pres('maman', 1.35, -8, lens=36), maman='appel|hausse /think +phone| >cam ; [51:Allez] appel|index_haut /stern')
 P('B', '51:coiffeur', pres('hero', 1.55, -30, lens=34), hero='filme|frotte /think +phone| >g')
 
@@ -91,10 +91,10 @@ def boulangerie(s, f):
     p = VI.boulangerie(s.sc); VI.lumiere(s.sc, 'jour'); O.dessin('pl', (-1.25, 2.62, 1.20), .52, (90, 0, 0), 'plateau')
     b = O.billet('b50', (-.62, 1.80, 1.12), (18, 0, 6), .24); O.montrer(b, f, ('64:rendre', '67')); A, B = (-.62, 1.78, 1.14), (-.70, 2.72, 1.14)
     O.bouger(b, f, [('64:rendre', (-.62, 1.60, 1.25)), ('E64', A), ('66', A), ('66:si', B), ('66:Enfin', B), ('66:non', A), ('66:C\'est', A), ('66:vous', B), ('66:je', B), ('66:rends', A), ('E66', B)])
-    c = O.croissant3d((0, 0, -3), 1.5); O.montrer(c, f, ('79:croissant-0.35', '83')); O.saute(c, f, [('79:croissant-0.3', (-.42, -1.62, 1.12)), ('E79', (-.36, -1.72, .07))], .9, (0, 60, 40)); return {**p, 'cr': (-.38, -1.68, .55)}
+    c = O.croissant3d((0, 0, -3), 1.5); O.montrer(c, f, ('79:croissant-0.35', '83')); O.saute(c, f, [('79:croissant-0.3', (-.42, -1.62, 1.12)), ('79:croissant+0.35', (-.36, -1.72, .07)), ('79:croissant+0.62', (-.30, -1.70, .07))], 2.2, (0, 60, 40)); return {**p, 'cr': (-.38, -1.68, .42)}
 
 
-FILE = [(2.98 - .16 * (i % 2), -3.35 + .47 * i, 0) for i in range(12)]
+FILE = [(2.50 - .18 * (i % 2), -3.35 + .47 * i, 0) for i in range(12)]
 f.decor('G', boulangerie, places={'filea': FILE, 'toi': (-.62, 1.15, 0), 'toi2': (.95, 1.25, 0), 'tom_c': (-.02, 3.22, .02), 'sand': (-.75, 3.25, .02), 'tom_d': (1.95, 2.35, 0), 'four_v': (-2.2, .0, 1.3), 'panier': (-1.25, 2.6, 1.15), 'entree': (0, -3.0, 0), 'vas1': (-.05, -.6, 0), 'vas2': (-1.30, 1.35, 0), 'vas3': (-.42, -1.75, 0), 'tom_p': (-.35, .35, 0), 'tom_q': (1.15, 1.75, 0), 'porte_v': (.05, -2.95, 0)})
 PEUR = ['joues /shock >hero', 'mains_bouche /scared >hero', 'repos /scared >hero', 'coeur /nervous >hero', 'supplie /scared >hero', 'bras_croises /nervous >hero']
 P('F', 61, va((-2.2, 3.1, 1.6), (-2.7, 3.2, 1.55), (-3.9, 4.8, 1.3), 28), hero='repos|gobelet /think +|pour_lui_farine @(-3.0,4.9)->(-4.5,4.7) >cam', coiffeur=None)
@@ -124,12 +124,12 @@ P('G', 75, va((2.0, -1.2, 1.35), (1.7, -.9, 1.35), (-.35, .3, 1.30), 27), vasseu
 P('G', "75:il#1", pres('tom', 1.25, 160, lens=35), tom='frotte|repos /angry @(.55,.75) >vasseur')
 P('G', '75:prend', pres('vasseur', 1.5, 28, lens=34, v=-.16), vasseur='tend|repos /smug @vas2 >panier ; [75:croissant] gobelet|repos /smug +gros_croissant| >cam')
 P('G', 76, duo('hero', 'tom', 1.75, 30, lens=33, v=-.05), hero='bouche|repos /suspicious ~penche @(.98,1.35) >tom', tom='repos /neutral @(1.75,1.85) >hero')
-P('G', 77, pres('tom', 1.2, 176, lens=36), tom='gobelet|repos /neutral +croissant| >hero ; [77:sauvé] gobelet|pointe /think')
-P('G', '77:Il#1', pres('tom', 1.0, 184, lens=38), tom='gobelet|hausse /neutral +croissant| >cam')
+P('G', 77, pres('tom', 1.2, 146, lens=36), tom='gobelet|repos /neutral +croissant| >hero ; [77:sauvé] gobelet|pointe /think')
+P('G', '77:Il#1', pres('tom', 1.0, 152, lens=38), tom='gobelet|hausse /neutral +croissant| >cam')
 P('G', 78, pres('hero', 1.35, 188, lens=36), hero='menton|repos /think ~droit >tom')
 P('G', '78:Lui', va((.9, .3, 1.5), (.75, -.1, 1.5), (0, -3.1, 1.2), 30), vasseur='gobelet|repos /neutral +gros_croissant| ~choc @porte_v >dos', secousse=[.12, .4, 10], hero=None, tom=None)
 P('G', 79, pres('vasseur', 1.7, 176, lens=34), vasseur='gobelet|salut /grin +gros_croissant| ~droit @vas3 >cam ; [79:tête] gobelet|repos /shock')
-P('G', '79:croissant-0.3', objet('cr', 1.35, 168, 4, lens=36, av=.20), vasseur=None)
+P('G', '79:croissant-0.3', objet('cr', 1.75, 168, 12, lens=36, av=.20), vasseur=None)
 P('G', 80, pres('vasseur', 1.05, 180, lens=40), vasseur='repos /nervous +- @vas3 >cam')
 P('G', 81, pres('hero', 1.4, 12, lens=35), hero='repos /neutral @toi2 >cam', tom='repos /think @tom_q >hero')
 P('G', 82, pres('vasseur', 1.4, 184, lens=36, v=-.10), vasseur='v|index_haut /nervous >(-.6,-.9,1.1)')
