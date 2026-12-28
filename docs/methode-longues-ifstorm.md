@@ -17,7 +17,8 @@ ci-dessous : « D'accord, on va faire comme ça. Désormais pour l'écriture de 
 **L'ordre de travail**
 1. Écrire plusieurs histoires très courtes (moins de dix phrases, avec la fin).
 2. Éliminer soi-même celles qui ne tiennent pas, avec les cinq questions ci-dessous, relues comme quelqu'un qui ne connaît que le titre.
-3. Montrer à Bryan les 2 ou 3 meilleures en quelques phrases, avec un petit essai de dialogue.
+3. Montrer les meilleures à Bryan, chacune sous le titre YouTube exact qu'aura la vidéo, en « Et Si Tu… », avec une ou deux phrases d'histoire (Bryan, 28/12, 6 h 07).
+   Il juge d'abord le titre : on garde ceux sur lesquels on cliquerait sans rien lire d'autre.
 4. Écrire le script de celle qu'il choisit. Les voix et les images viennent après.
 
 **Les cinq questions**
