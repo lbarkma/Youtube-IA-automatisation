@@ -9,6 +9,30 @@
 À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
 `data/veille-longues/concepts-AAAA-MM-JJ.md`.
 
+## 0. D'abord l'histoire (28/12, validé par Bryan). Cette partie passe avant toutes les autres
+
+Bryan : « Il va falloir vraiment retravailler tout ce qui est histoire, script, écriture, texte, dialogue. » Puis, sur l'ordre
+ci-dessous : « D'accord, on va faire comme ça. Désormais pour l'écriture de nos histoires. »
+
+**L'ordre de travail**
+1. Écrire plusieurs histoires très courtes (moins de dix phrases, avec la fin).
+2. Éliminer soi-même celles qui ne tiennent pas, avec les cinq questions ci-dessous, relues comme quelqu'un qui ne connaît que le titre.
+3. Montrer à Bryan les 2 ou 3 meilleures en quelques phrases, avec un petit essai de dialogue.
+4. Écrire le script de celle qu'il choisit. Les voix et les images viennent après.
+
+**Les cinq questions**
+1. **Le titre est-il vrai au mot près, du début à la fin ?** « Déteste » v3 a été rejetée parce que le chiffre mesurait la peur de te perdre.
+2. **L'histoire tient-elle avec un héros intelligent ?** Si une phrase dite au bon moment la termine, il faut une autre histoire. Dans « déteste » v3,
+   le chien mangeait la notice et personne n'écoutait les messages.
+3. **Est-ce qu'une vraie personne dirait cette réplique ?** Les gens disent de petites choses pratiques, l'émotion est dessous. Pas de maxime
+   (« Moi, je n'attends plus personne »), pas de phrase fétiche. Chez TOI, la petite fille qui a peur demande si elle peut finir sa tartine.
+4. **L'émotion passe-t-elle par un objet ou un geste vu deux fois**, dont le sens a changé, plutôt que par une phrase qui l'explique ?
+5. **Creuse-t-on une seule idée** avec les mêmes quelques personnes, et quelque chose qui monte ou qui se rapproche à chaque scène ?
+
+Source : textes entiers de TOI « Et si ta MÈRE t'avait entraîné en secret pendant 20 ANS » (iXuoXLEKPcY, 11 M de vues, 21 min) et « Et Si Tu
+Changeais de Corps avec un Père Violent ? » (YsxaXNWyiwQ, 7,5 M, 17 min), comparés à « déteste » v3 et « Dernier humain » v2. On n'a lu que des succès :
+ce sont de fortes pistes, pas des preuves. Exemple d'histoires écrites puis triées : `data/longues/idees-2026-12-28.md`.
+
 ## 1. Le concept : une règle chiffrée + un objet + un verrou
 
 - Une seule règle, dite en une phrase, avec un chiffre : « de 1 à 20 000 km/h », « 1 pièce = 102 respirations »,
@@ -56,8 +80,8 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
   Gaspard veut faire le gâteau de maman). C'est le cœur de la vidéo.
 - Un rival ou un pote qui fait des blagues (Lucas « l'escargot », Nils, Tom). Il évolue : le rival devient un allié.
 - Une crush légère, en option (Léa, Maë), jamais le sujet principal chez TOI.
-- 2 ou 3 adultes à tic qui reviennent : le policier Gérard, Mme Dupont et son bol de café, mamie en tyrolienne.
-- Chaque perso a un prénom, une manie et une réplique qui revient.
+- Peu de personnages, et chacun veut quelque chose dans l'histoire. Un second rôle drôle peut revenir s'il change ce qui se passe.
+- Un prénom et une façon de réagir, pas une manie ni une réplique fétiche (corrigé le 28/12, voir §0).
 
 ## 4. Le moteur : un objectif avec une heure
 
@@ -88,7 +112,7 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
 2. Un proche en danger de mort (la petite sœur vers le lac, ton âme qui monte).
 3. Tu t'en sors avec TES moyens + une graine plantée avant.
 4. Résolution chaude (tu finis 5e à la force de tes jambes, le gâteau est servi).
-5. Dernière réplique-gag qui retourne tout : papi a la montre (« La boulangerie, elle est fermée »),
+5. Dernière réplique courte, dans le ton de l'histoire, drôle ou tendre (corrigé le 28/12 : le gag n'est plus obligatoire). Exemples drôles : papi a la montre (« La boulangerie, elle est fermée »),
    le géant « Un peu plus à gauche, s'il te plaît ».
    Variante MrCoolBoy : nouvelle règle + cliffhanger (« vos cœurs sont synchronisés, 23:59:59 ») → partie 2.
 
@@ -115,7 +139,7 @@ Ce qui manque :
 1. Le concept. Les nôtres sont des situations (perdus en forêt, coincés dans l'ascenseur), pas des pouvoirs.
 2. La densité de gags. La forêt raconte et décrit ; TOI enchaîne des scènes-gags qui finissent sur une réplique.
 3. La famille. Aucune mission de petit frère ou de petite sœur, donc pas d'émotion au final.
-4. Les seconds rôles à tic qui reviennent.
+4. Les seconds rôles qui reviennent et comptent dans l'histoire.
 5. Les graines : une seule (la boussole) contre 4 à 6.
 6. On récite des faits (règle des 3, écorce de bouleau) : TOI n'en met jamais.
 7. Le Monstre en longue = des Shorts recollés, avec un cliffhanger par minute et pas un seul arc sur 15 min.
@@ -129,7 +153,7 @@ Ce qui manque :
 | 0:30-0:55 | « Revenons à ce matin » | L'objet arrive (offert par un proche), 1re graine plantée. |
 | 0:55-1:30 | La règle en action | Chiffre min/max, verrou, 1er gag domestique. |
 | 1:30-1:45 | Question au public | « Et toi, tu choisirais… ? Dis-le en commentaire. » |
-| 1:45-3:00 | 2 scènes-gags | Le pouvoir dans le quotidien. Un adulte à tic entre en scène. |
+| 1:45-3:00 | 2 scènes-gags | Le pouvoir dans le quotidien. Un second rôle utile à la suite entre en scène. |
 | 3:00-3:30 | Objectif daté | Mission du petit frère ou de la petite sœur, heure fixée. 2e graine. |
 | 3:30-6:00 | 4 scènes-gags | École, sport, cantine. Escalades par 3. Le rival se rapproche. |
 | 6:00-9:00 | Le pouvoir au maximum | Exploit énorme (traverser un pays, sauver un service). 3e et 4e graines. |
@@ -137,7 +161,7 @@ Ce qui manque :
 | 10:00-12:00 | Victoire et prix payé | Tu gagnes grâce au pouvoir, mais ça coûte. Moment tendre. |
 | 12:00-14:00 | Climax | Pouvoir bloqué + proche en danger, sauvetage avec une graine. |
 | 14:00-15:00 | Résolution | Tu réussis à la force de tes jambes. Toutes les graines récoltées. |
-| 15:00-15:30 | Chute | Dernière réplique-gag (ou cliffhanger + nouvelle règle pour une partie 2). |
+| 15:00-15:30 | Chute | Dernière réplique courte, drôle ou tendre (ou cliffhanger + nouvelle règle pour une partie 2). |
 
 Format pour le pipeline : chaque ligne devient une entrée `lines` de `etsi.anim3d.longue_auto`
 (`who` = narr ou le rôle, `badge` = le chiffre de la règle au-dessus de la tête, `show` = l'objet en gros plan).
@@ -515,10 +539,12 @@ Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), la moit
 
 ## 22. Passer un script de 10 à 16 minutes sans le délayer (26/12, « déteste » v1 → v2)
 
-On n'étire aucune scène : on ajoute des scènes qui ont chacune un gag complet ET qui servent plus tard. Exemple `data/longues/deteste_v2.json` :
+Corrigé le 28/12 : ajouter des personnages et des lieux n'a pas sauvé « déteste », l'histoire de départ ne tenait pas. Une histoire de 15 à 20 minutes
+se choisit assez riche dès le résumé (§0) : on l'allonge en creusant la même idée avec les mêmes personnes. Ce qui suit reste utile pour les détails,
+pas comme recette pour gagner des minutes. Exemples tirés de `data/longues/deteste_v2.json` (rejetée) :
 - un nouveau personnage avec sa propre petite histoire (Monsieur Gaston : baguettes, sifflet, tartine) qui sauve le final ;
 - une capacité cachée de l'objet, montrée dans une scène légère (les chiffres traversent les murs : cache-cache), indispensable au climax ;
-- des indices que le héros interprète mal (onze conducteurs l'insultent, tous à 0) : le spectateur comprend avant lui ;
+- des indices que n'importe qui interpréterait mal à la place du héros (sinon il a l'air bête) ;
 - une scène calme juste avant la révélation (la cuisine dans le noir) et une après le climax (Papi et les lunettes) ;
 - tout ce qui est ajouté revient dans le montage souvenir, le climax ou l'épilogue. Une scène qu'on peut retirer sans rien casser est à retirer.
 
@@ -536,7 +562,8 @@ différentes assemblées en une seule ». Comparaison avec TOI « grand-mère »
 | passage d'une scène à l'autre | la scène d'avant provoque la suivante | un nom de jour (« Lundi », « Mardi ») |
 
 Règles :
-1. **Le spectateur connaît le secret avant le héros**, dès la 1re minute. Sinon les répliques des autres semblent absurdes.
+1. **Le spectateur comprend toujours la situation**, dès la 1re minute. Corrigé le 28/12 : il n'a pas besoin de connaître le secret avant le héros. Dans
+   « déteste » v3, ça donnait un héros qui ne comprend rien pendant 15 minutes. S'il y a un secret, le héros a une bonne raison de l'ignorer, et il finit par le trouver lui-même.
 2. **Chaque réplique se comprend sur le moment**, sans connaître la fin. Une phrase codée est à réécrire.
 3. **Une image écrite par réplique** (champ `voir`). Si on ne sait pas quoi montrer, on coupe la réplique.
 4. **Chaque scène est provoquée par une scène d'avant** (champ `lien`). Test : si on peut échanger deux scènes, le lien manque.
@@ -549,7 +576,7 @@ Règles :
    laisse pas de trou entre deux scènes. Même lumière et mêmes couleurs dans un lieu où l'on revient, même si on calcule par morceaux.
 
 Contrôle : `python -m etsi.anim3d.coherence <script.json> --local` (`controle_ecriture`) refuse les points 3, 4 et 5 et le texte haché.
-Les autres points se relisent à la main. Exemple : `data/longues/deteste_v3.json`.
+Les autres points se relisent à la main. Ce contrôle ne juge pas l'histoire : `data/longues/deteste_v3.json` le passait et a été rejetée. L'histoire se juge avec §0.
 
 ## 24. Description et tags d'une longue (28/12, relevé des 38 vidéos de TOI)
 

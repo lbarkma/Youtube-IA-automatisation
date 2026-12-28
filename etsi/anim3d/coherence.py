@@ -70,7 +70,12 @@ Pour chaque réplique, vérifie :
        héros (compteur qui baisse, effet visible, « Bip. Tu viens de payer pour ça. ») ;
    (e) ce que promettent le titre et la miniature n'est pas montré avant 0:30 (mêmes personnages, même lieu) ;
    (f) rien entre 0:45 et 1:00 qui ouvre une nouvelle question (danger plus proche, promesse chiffrée, « tu vas… »).
-Ne signale QUE les vrais problèmes qu'un spectateur remarquerait (pas le style, pas les blagues absurdes assumées, pas ce qui sera
+8. HISTOIRE (28/12, « déteste » v3 rejetée par Bryan alors qu'elle passait ce contrôle). Signale en premier, sur la réplique où ça se voit :
+   (a) le titre n'est pas vrai au mot près du début à la fin (il dit « combien chacun te déteste », le chiffre mesure autre chose) ;
+   (b) l'histoire ne dure que parce que quelqu'un est bête, sourd ou malchanceux : une seule phrase évidente, que rien n'empêche de
+       dire, la terminerait ;
+   (c) une réplique qu'une vraie personne ne dirait pas dans cette situation : maxime, phrase fétiche répétée, émotion expliquée.
+Ne signale QUE les vrais problèmes qu'un spectateur remarquerait (pas le style en dehors du point 8c, pas les blagues absurdes assumées, pas ce qui sera
 expliqué juste après de façon évidente). Pour chacun, propose une correction concrète et courte, dans le ton du script
 (réplique à ajouter AVANT, à déplacer, ou à réécrire). Si tout est clair, renvoie une liste vide."""
 
@@ -292,7 +297,7 @@ def controle(script: dict) -> list[dict]:
     from ..llm import ask_structured
     titre = script.get("title", "")
     prompt = (f"Titre de la vidéo : {titre}\n(Le titre est la promesse : le spectateur le connaît.)\n"
-              f"Script complet, dans l'ordre :\n{_texte(script)}\n\nListe les problèmes de compréhension.")
+              f"Script complet, dans l'ordre :\n{_texte(script)}\n\nListe les problèmes de compréhension et d'histoire.")
     rep = ask_structured(load_config(), SYSTEM, prompt, Rapport)
     res += [p.model_dump() for p in rep.problemes]
     return res
