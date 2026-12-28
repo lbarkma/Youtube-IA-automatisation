@@ -79,6 +79,11 @@ class Scene:
             cles = {1: False}; cles.update({F(b): False for a, b in plages}); cles.update({F(a): True for a, b in plages})
             for f, v in sorted(cles.items()): o.hide_render = not v; o.keyframe_insert('hide_render', frame=f)
 
+    def cacher(self, objs, plages):
+        """Cache des objets du décor (une enseigne derrière un chiffre, …) pendant ces plages."""
+        F = self.t.F; cles = {1: False}; cles.update({F(b): False for a, b in plages}); cles.update({F(a): True for a, b in plages})
+        for o in objs: [(setattr(o, 'hide_render', v), o.keyframe_insert('hide_render', frame=f)) for f, v in sorted(cles.items())]
+
     def plan(self, n, *a, **k): return self.P.shot(self.t.DEB[n], self.t.FIN[n], *a, **k)
 
     def hauteurs(self, chiffres, sortie):

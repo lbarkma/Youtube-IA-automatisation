@@ -1,0 +1,788 @@
+{
+ "duration": 44.58,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu n'avais que CENT mots par jour ?",
+   "start": 0.0,
+   "end": 1.85,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.136
+    },
+    {
+     "word": "si",
+     "start": 0.136,
+     "end": 0.271
+    },
+    {
+     "word": "tu",
+     "start": 0.271,
+     "end": 0.407
+    },
+    {
+     "word": "n'avais",
+     "start": 0.407,
+     "end": 0.792
+    },
+    {
+     "word": "que",
+     "start": 0.792,
+     "end": 0.956
+    },
+    {
+     "word": "CENT",
+     "start": 0.956,
+     "end": 1.176
+    },
+    {
+     "word": "mots",
+     "start": 1.176,
+     "end": 1.384
+    },
+    {
+     "word": "par",
+     "start": 1.384,
+     "end": 1.539
+    },
+    {
+     "word": "jour ?",
+     "start": 1.539,
+     "end": 1.85
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Salut Théo ! Alors, t'as vu le match d'hier soir ?",
+   "start": 2.04,
+   "end": 4.48,
+   "words": [
+    {
+     "word": "Salut",
+     "start": 2.04,
+     "end": 2.323
+    },
+    {
+     "word": "Théo !",
+     "start": 2.323,
+     "end": 2.662
+    },
+    {
+     "word": "Alors,",
+     "start": 2.662,
+     "end": 2.997
+    },
+    {
+     "word": "t'as",
+     "start": 2.997,
+     "end": 3.26
+    },
+    {
+     "word": "vu",
+     "start": 3.26,
+     "end": 3.392
+    },
+    {
+     "word": "le",
+     "start": 3.392,
+     "end": 3.523
+    },
+    {
+     "word": "match",
+     "start": 3.523,
+     "end": 3.805
+    },
+    {
+     "word": "d'hier",
+     "start": 3.805,
+     "end": 4.142
+    },
+    {
+     "word": "soir ?",
+     "start": 4.142,
+     "end": 4.48
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Quatre-vingt-onze. À zéro, plus un son. Même écrits, ils comptent.",
+   "start": 4.77,
+   "end": 9.14,
+   "words": [
+    {
+     "word": "Quatre-vingt-onze.",
+     "start": 4.77,
+     "end": 6.041
+    },
+    {
+     "word": "À",
+     "start": 6.041,
+     "end": 6.158
+    },
+    {
+     "word": "zéro,",
+     "start": 6.158,
+     "end": 6.741
+    },
+    {
+     "word": "plus",
+     "start": 6.741,
+     "end": 7.167
+    },
+    {
+     "word": "un",
+     "start": 7.167,
+     "end": 7.38
+    },
+    {
+     "word": "son.",
+     "start": 7.38,
+     "end": 7.807
+    },
+    {
+     "word": "Même",
+     "start": 7.807,
+     "end": 8.081
+    },
+    {
+     "word": "écrits,",
+     "start": 8.081,
+     "end": 8.562
+    },
+    {
+     "word": "ils",
+     "start": 8.562,
+     "end": 8.706
+    },
+    {
+     "word": "comptent.",
+     "start": 8.706,
+     "end": 9.14
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Une blague nulle : trente.",
+   "start": 9.43,
+   "end": 10.81,
+   "words": [
+    {
+     "word": "Une",
+     "start": 9.43,
+     "end": 9.606
+    },
+    {
+     "word": "blague",
+     "start": 9.606,
+     "end": 9.959
+    },
+    {
+     "word": "nulle :",
+     "start": 9.959,
+     "end": 10.371
+    },
+    {
+     "word": "trente.",
+     "start": 10.371,
+     "end": 10.81
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Une dispute pour des frites : quarante.",
+   "start": 11.05,
+   "end": 12.84,
+   "words": [
+    {
+     "word": "Une",
+     "start": 11.05,
+     "end": 11.235
+    },
+    {
+     "word": "dispute",
+     "start": 11.235,
+     "end": 11.668
+    },
+    {
+     "word": "pour",
+     "start": 11.668,
+     "end": 11.915
+    },
+    {
+     "word": "des",
+     "start": 11.915,
+     "end": 12.035
+    },
+    {
+     "word": "frites :",
+     "start": 12.035,
+     "end": 12.356
+    },
+    {
+     "word": "quarante.",
+     "start": 12.356,
+     "end": 12.84
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Mon train est à vingt heures. Tu viendras ?",
+   "start": 13.23,
+   "end": 14.98,
+   "words": [
+    {
+     "word": "Mon",
+     "start": 13.23,
+     "end": 13.424
+    },
+    {
+     "word": "train",
+     "start": 13.424,
+     "end": 13.746
+    },
+    {
+     "word": "est",
+     "start": 13.746,
+     "end": 13.94
+    },
+    {
+     "word": "à",
+     "start": 13.94,
+     "end": 13.984
+    },
+    {
+     "word": "vingt",
+     "start": 13.984,
+     "end": 14.203
+    },
+    {
+     "word": "heures.",
+     "start": 14.203,
+     "end": 14.511
+    },
+    {
+     "word": "Tu",
+     "start": 14.511,
+     "end": 14.589
+    },
+    {
+     "word": "viendras ?",
+     "start": 14.589,
+     "end": 14.98
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Oui, c'est promis.",
+   "start": 15.22,
+   "end": 16.31,
+   "words": [
+    {
+     "word": "Oui,",
+     "start": 15.22,
+     "end": 15.533
+    },
+    {
+     "word": "c'est",
+     "start": 15.533,
+     "end": 15.857
+    },
+    {
+     "word": "promis.",
+     "start": 15.857,
+     "end": 16.31
+    }
+   ]
+  },
+  {
+   "who": "dame",
+   "text": "Pardon, jeune homme… l'hôpital, c'est par où ?",
+   "start": 16.7,
+   "end": 19.48,
+   "words": [
+    {
+     "word": "Pardon,",
+     "start": 16.7,
+     "end": 17.208
+    },
+    {
+     "word": "jeune",
+     "start": 17.208,
+     "end": 17.583
+    },
+    {
+     "word": "homme…",
+     "start": 17.583,
+     "end": 18.033
+    },
+    {
+     "word": "l'hôpital,",
+     "start": 18.033,
+     "end": 18.645
+    },
+    {
+     "word": "c'est",
+     "start": 18.645,
+     "end": 18.993
+    },
+    {
+     "word": "par",
+     "start": 18.993,
+     "end": 19.202
+    },
+    {
+     "word": "où ?",
+     "start": 19.202,
+     "end": 19.48
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Tout droit, madame. Juste après le pont, à gauche. C'est le grand bâtiment tout blanc.",
+   "start": 19.72,
+   "end": 23.51,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 19.72,
+     "end": 19.937
+    },
+    {
+     "word": "droit,",
+     "start": 19.937,
+     "end": 20.263
+    },
+    {
+     "word": "madame.",
+     "start": 20.263,
+     "end": 20.626
+    },
+    {
+     "word": "Juste",
+     "start": 20.626,
+     "end": 20.915
+    },
+    {
+     "word": "après",
+     "start": 20.915,
+     "end": 21.204
+    },
+    {
+     "word": "le",
+     "start": 21.204,
+     "end": 21.32
+    },
+    {
+     "word": "pont,",
+     "start": 21.32,
+     "end": 21.598
+    },
+    {
+     "word": "à",
+     "start": 21.598,
+     "end": 21.678
+    },
+    {
+     "word": "gauche.",
+     "start": 21.678,
+     "end": 22.241
+    },
+    {
+     "word": "C'est",
+     "start": 22.241,
+     "end": 22.461
+    },
+    {
+     "word": "le",
+     "start": 22.461,
+     "end": 22.549
+    },
+    {
+     "word": "grand",
+     "start": 22.549,
+     "end": 22.769
+    },
+    {
+     "word": "bâtiment",
+     "start": 22.769,
+     "end": 23.099
+    },
+    {
+     "word": "tout",
+     "start": 23.099,
+     "end": 23.263
+    },
+    {
+     "word": "blanc.",
+     "start": 23.263,
+     "end": 23.51
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il en reste trois.",
+   "start": 24.15,
+   "end": 25.06,
+   "words": [
+    {
+     "word": "Il",
+     "start": 24.15,
+     "end": 24.278
+    },
+    {
+     "word": "en",
+     "start": 24.278,
+     "end": 24.405
+    },
+    {
+     "word": "reste",
+     "start": 24.405,
+     "end": 24.725
+    },
+    {
+     "word": "trois.",
+     "start": 24.725,
+     "end": 25.06
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Je pars un an. Sauf si t'as quelque chose à me dire.",
+   "start": 25.5,
+   "end": 28.06,
+   "words": [
+    {
+     "word": "Je",
+     "start": 25.5,
+     "end": 25.723
+    },
+    {
+     "word": "pars",
+     "start": 25.723,
+     "end": 26.169
+    },
+    {
+     "word": "un",
+     "start": 26.169,
+     "end": 26.392
+    },
+    {
+     "word": "an.",
+     "start": 26.392,
+     "end": 26.716
+    },
+    {
+     "word": "Sauf",
+     "start": 26.716,
+     "end": 26.9
+    },
+    {
+     "word": "si",
+     "start": 26.9,
+     "end": 26.992
+    },
+    {
+     "word": "t'as",
+     "start": 26.992,
+     "end": 27.176
+    },
+    {
+     "word": "quelque",
+     "start": 27.176,
+     "end": 27.48
+    },
+    {
+     "word": "chose",
+     "start": 27.48,
+     "end": 27.698
+    },
+    {
+     "word": "à",
+     "start": 27.698,
+     "end": 27.742
+    },
+    {
+     "word": "me",
+     "start": 27.742,
+     "end": 27.833
+    },
+    {
+     "word": "dire.",
+     "start": 27.833,
+     "end": 28.06
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton téléphone sonne. C'est Papa.",
+   "start": 28.45,
+   "end": 29.97,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 28.45,
+     "end": 28.617
+    },
+    {
+     "word": "téléphone",
+     "start": 28.617,
+     "end": 29.116
+    },
+    {
+     "word": "sonne.",
+     "start": 29.116,
+     "end": 29.449
+    },
+    {
+     "word": "C'est",
+     "start": 29.449,
+     "end": 29.71
+    },
+    {
+     "word": "Papa.",
+     "start": 29.71,
+     "end": 29.97
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Ils m'emmènent au bloc. Je voulais juste t'entendre, avant.",
+   "start": 30.41,
+   "end": 33.13,
+   "words": [
+    {
+     "word": "Ils",
+     "start": 30.41,
+     "end": 30.63
+    },
+    {
+     "word": "m'emmènent",
+     "start": 30.63,
+     "end": 31.362
+    },
+    {
+     "word": "au",
+     "start": 31.362,
+     "end": 31.509
+    },
+    {
+     "word": "bloc.",
+     "start": 31.509,
+     "end": 31.555
+    },
+    {
+     "word": "Je",
+     "start": 31.555,
+     "end": 31.661
+    },
+    {
+     "word": "voulais",
+     "start": 31.661,
+     "end": 32.035
+    },
+    {
+     "word": "juste",
+     "start": 32.035,
+     "end": 32.301
+    },
+    {
+     "word": "t'entendre,",
+     "start": 32.301,
+     "end": 32.828
+    },
+    {
+     "word": "avant.",
+     "start": 32.828,
+     "end": 33.13
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le train siffle. L'infirmière tend la main pour prendre son téléphone.",
+   "start": 33.47,
+   "end": 36.94,
+   "words": [
+    {
+     "word": "Le",
+     "start": 33.47,
+     "end": 33.657
+    },
+    {
+     "word": "train",
+     "start": 33.657,
+     "end": 34.124
+    },
+    {
+     "word": "siffle.",
+     "start": 34.124,
+     "end": 34.778
+    },
+    {
+     "word": "L'infirmière",
+     "start": 34.778,
+     "end": 35.338
+    },
+    {
+     "word": "tend",
+     "start": 35.338,
+     "end": 35.525
+    },
+    {
+     "word": "la",
+     "start": 35.525,
+     "end": 35.619
+    },
+    {
+     "word": "main",
+     "start": 35.619,
+     "end": 35.811
+    },
+    {
+     "word": "pour",
+     "start": 35.811,
+     "end": 36.003
+    },
+    {
+     "word": "prendre",
+     "start": 36.003,
+     "end": 36.339
+    },
+    {
+     "word": "son",
+     "start": 36.339,
+     "end": 36.478
+    },
+    {
+     "word": "téléphone.",
+     "start": 36.478,
+     "end": 36.94
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… s'il te restait trois mots, ce serait pour qui ?",
+   "start": 37.33,
+   "end": 40.03,
+   "words": [
+    {
+     "word": "Et",
+     "start": 37.33,
+     "end": 37.561
+    },
+    {
+     "word": "toi…",
+     "start": 37.561,
+     "end": 38.023
+    },
+    {
+     "word": "s'il",
+     "start": 38.023,
+     "end": 38.256
+    },
+    {
+     "word": "te",
+     "start": 38.256,
+     "end": 38.373
+    },
+    {
+     "word": "restait",
+     "start": 38.373,
+     "end": 38.782
+    },
+    {
+     "word": "trois",
+     "start": 38.782,
+     "end": 39.066
+    },
+    {
+     "word": "mots,",
+     "start": 39.066,
+     "end": 39.351
+    },
+    {
+     "word": "ce",
+     "start": 39.351,
+     "end": 39.432
+    },
+    {
+     "word": "serait",
+     "start": 39.432,
+     "end": 39.674
+    },
+    {
+     "word": "pour",
+     "start": 39.674,
+     "end": 39.836
+    },
+    {
+     "word": "qui ?",
+     "start": 39.836,
+     "end": 40.03
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : « Je t'aime, Papa. » B : « Reste avec moi. »",
+   "start": 40.37,
+   "end": 43.78,
+   "words": [
+    {
+     "word": "A : «",
+     "start": 40.37,
+     "end": 40.514
+    },
+    {
+     "word": "Je",
+     "start": 40.56,
+     "end": 40.654
+    },
+    {
+     "word": "t'aime,",
+     "start": 40.654,
+     "end": 40.981
+    },
+    {
+     "word": "Papa. »",
+     "start": 40.981,
+     "end": 42.117
+    },
+    {
+     "word": "B : «",
+     "start": 42.117,
+     "end": 42.603
+    },
+    {
+     "word": "Reste",
+     "start": 42.68,
+     "end": 43.062
+    },
+    {
+     "word": "avec",
+     "start": 43.062,
+     "end": 43.368
+    },
+    {
+     "word": "moi. »",
+     "start": 43.368,
+     "end": 43.78
+    }
+   ]
+  }
+ ]
+}

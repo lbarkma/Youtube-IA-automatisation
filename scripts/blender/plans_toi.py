@@ -17,7 +17,7 @@ S'utilise dans un script de scène (comme short_note.py / gare_piano.py), sans d
     P.raccord_forme(12.0, tasse_xyz, 0.045, puits_xyz, 0.75)           # la tasse devient le puits
 Chaque appel crée une caméra + un marqueur de timeline (coupe), dans l'ordre des temps.
 """
-import math
+import math, os
 import bpy
 from mathutils import Vector
 
@@ -144,3 +144,13 @@ class Plans:
                     kp.interpolation = "LINEAR"   # vitesse constante à travers la coupe
         self._cut(t_cut - avant, camA); self._cut(t_cut, camB)
         return camA, camB
+
+
+def controle(sc, out, pct, vues, format=(720, 1280)):
+    """Rendu rapide d'un décor neuf : vues = [(nom, position, cible, focale), …] → out/nom.jpg (à regarder avant d'écrire les plans)."""
+    from mathutils import Vector
+    os.makedirs(out, exist_ok=True); r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = format; r.resolution_percentage = pct; c = sc.cycles; c.samples = 8; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; r.image_settings.file_format = 'JPEG'
+    for n, p, v, l, *f in vues:
+        ca = bpy.data.objects.new(n, bpy.data.cameras.new(n)); sc.collection.objects.link(ca); ca.location = p; ca.rotation_euler = (Vector(v) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); ca.data.lens = l; ca.data.sensor_fit = 'HORIZONTAL'; ca.data.sensor_width = 24; ca.data.clip_start = .01; sc.camera = ca
+        if f: sc.frame_set(f[0])
+        r.filepath = f'{out}/{n}.jpg'; bpy.ops.render.render(write_still=True)

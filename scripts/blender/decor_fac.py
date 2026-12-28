@@ -203,7 +203,7 @@ def _facade_fac(y):
     p = f'{TMP}/fac.png'; os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (1400, 160), '#f0dcc0'); d = ImageDraw.Draw(im); d.text((700, 80), 'UNIVERSITÉ', font=_font(130), fill='#8a4e28', anchor='mm'); im.save(p); image('fac_nom', p, 2.9, .33, (0, y - 1.265, 3.52), (R90, 0, 0), emit=.15)
 
 
-def campus(sc, fps=24, duree=10):
+def campus(sc, fps=24, duree=10, devant=-1.6):
     """Campus sous la neige au crépuscule : bâtiment de pierre allumé, sapins blancs, lampadaire, banc, guirlandes."""
     ng = uni('#eef3ff', .9); NT.relief('sol_neige', (-12, -5, 12, 9), 120, 90, lambda x, y: .05 * np.sin(x * 1.3) * np.cos(y * 1.1) + .16 * np.clip((np.abs(x) - 1.7) / 2, 0, 1) - .02, lambda x, y, *a: np.broadcast_to(NT.lin('#e4ecff'), (*np.shape(x), 3)))
     boite('allee', (-1.25, -5, -.1), (1.25, 7, .015), MP.matiere('dalles', '#c4c8e6', .8), 0); _facade_fac(7.0)
@@ -215,7 +215,7 @@ def campus(sc, fps=24, duree=10):
     P = [(-1.75 + 3.3 * u, 4.6 - 2.5 * u, 2.85 - .5 * math.sin(math.pi * u)) for u in np.linspace(0, 1, 34)]; tuyau('gl', P, .008, fo); [boule('gl_a', (p[0], p[1], p[2] - .05), .036, uni(('#ffd070', '#ff8a5a', '#8fd0ff', '#ff9ac0')[i % 4], .3, 0, 5), seg=12) for i, p in enumerate(P[1:-1:2])]
     bo = MP.matiere('planches', '#b06a38', .4, (0, 90, 0)); [boite(f'bancn{i}', (-2.9, 1.9 + .14 * i, .44), (-1.5, 2.01 + .14 * i, .48), bo, .01) for i in range(3)]; [boite(f'bancd{i}', (-2.9, 2.36 + .03 * i, .62 + .15 * i), (-1.5, 2.39 + .03 * i, .73 + .15 * i), bo, .01) for i in range(2)]; [boite('banc_p', (x, 1.9, 0), (x + .06, 2.4, .9), fo, .01) for x in (-2.8, -1.66)]; [boule('banc_n', (x, 2.05, .5), .13, uni('#ffffff', .9), (1.4, 1.2, .42), 16) for x in (-2.75, -2.5, -2.22, -1.95, -1.7)]
     x, y = 2.5, 2.7; [boule('bonh', (x, y, z), r, uni('#ffffff', .9), seg=28) for z, r in ((.36, .38), (.92, .28), (1.34, .2))]; [boule('bonh_y', (x + dx, y - .19, 1.4), .025, uni(ENCRE, .4), seg=10) for dx in (-.07, .07)]; cylindre('bonh_n', (x, y - .18, 1.34), .03, .003, .18, uni('#ff8a2a', .6), 12, 0, axe=(.2, -1, 0)); cylindre('bonh_c', (x, y, 1.5), .22, .22, .03, uni('#2b3a6a', .6), 24, .005); cylindre('bonh_h', (x, y, 1.52), .14, .13, .2, uni('#2b3a6a', .6), 24, .01); tuyau('bonh_e', [(x + .2 * math.cos(a), y + .2 * math.sin(a), 1.15) for a in np.linspace(0, 6.4, 24)], .045, uni('#e8203a', .8))
-    neige(sc, fps, duree, ((-4, -1.6, -.1), (4, 6.0, 5.2)), 230)
+    neige(sc, fps, duree, ((-4, devant, -.1), (4, 6.0, 5.2)), 230)
     _lampe('ca_dev', 85, 3.0, (1, .88, .74), (-1.0, -2.4, 3.0), (50, 0, -16)); _lampe('ca_fac', 110, 6, (1, .72, .45), (0, 3.6, 3.4), (-78, 0, 180))
     return {'g': (-.46, 1.35, 0), 'd': (.46, 1.35, 0)}
 

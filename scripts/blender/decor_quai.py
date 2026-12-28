@@ -91,7 +91,7 @@ def part(P, fps, t0, sens=1, dure=4.0, dist=20):
     return x
 
 
-def quai(sc, moment='soir', dest='LYON', heure='18:04', train_=True):
+def quai(sc, moment='soir', dest='LYON', heure='18:04', train_=True, panneau_x=0):
     soir = moment == 'soir'; X = 11; cr, ja, ble, enc = uni('#fff4de', .5), uni('#ffc62e', .35), uni('#2f5fc8', .35, .2), uni('#3a3478', .45); os.makedirs(TMP, exist_ok=True)
     boite('qu', (-X, -6, -.8), (X, YT - .22, 0), MP.matiere('dalles', '#d8b8a0' if soir else '#ffdcb4', .9), .02); boite('qu_j', (-X, YT - .72, -.01), (X, YT - .52, .010), ja, .003); boite('qu_b', (-X, YT - .34, -.02), (X, YT - .215, .012), cr, .004); [boule('qu_c', (x, YT - .62, .010), .020, uni('#e0a010', .5), (1, 1, .5), 8) for x in np.arange(-5, 5, .13)]
     boite('vo', (-40, YT - .22, -1.0), (40, YT + 7, -.80), MP.matiere('gravier', '#a8a0b8' if soir else None, 1.0), 0); [boite('vo_r', (-40, y - .04, -.72), (40, y + .04, -.62), uni('#8a94b8', .25, .8), .005) for y in (YT + .45, YT + 1.75, YT + 4.0, YT + 5.3)]; [boite('vo_t', (x, y, -.80), (x + .24, y + 1.9, -.72), uni('#a8663a', .8), .01) for y in (YT + .15, YT + 3.7) for x in np.arange(-14, 14, .75)]
@@ -104,7 +104,7 @@ def quai(sc, moment='soir', dest='LYON', heure='18:04', train_=True):
         tuyau('la_f', [(x, .75, 3.3), (x, .75, 3.9)], .012, enc, 6); cylindre('la_c', (x, .75, 3.16), .21, .06, .17, ble, 28, .01); boule('la', (x, .75, 3.15), .095, uni('#fff0c0', .3, 0, 7 if soir else 3), seg=16)
         if soir: FAC._lampe('la_l', 62, .3, (1, .80, .48), (x, .65, 2.98), genre='POINT')
     # panneau du départ, pendule, banc, valise, distributeur
-    boite('dp', (-1.52, .95, 2.52), (-.02, 1.05, 3.08), enc, .03); image('dp_i', _depart(dest, heure), 1.42, .497, (-.77, .943, 2.80), (R90, 0, 0), emit=.8); [tuyau('dp_f', [(x, 1.0, 3.05), (x, 1.0, 3.9)], .012, enc, 6) for x in (-1.32, -.22)]
+    dx = panneau_x; boite('dp', (-1.52 + dx, .95, 2.52), (-.02 + dx, 1.05, 3.08), enc, .03); image('dp_i', _depart(dest, heure), 1.42, .497, (-.77 + dx, .943, 2.80), (R90, 0, 0), emit=.8); [tuyau('dp_f', [(x + dx, 1.0, 3.05), (x + dx, 1.0, 3.9)], .012, enc, 6) for x in (-1.32, -.22)]
     h, m = (int(v) for v in heure.split(':')); im = Image.new('RGB', (500, 500), '#fffdf2'); d = ImageDraw.Draw(im); [d.line([250 + r * math.sin(a), 250 - r * math.cos(a), 250 + 228 * math.sin(a), 250 - 228 * math.cos(a)], fill=ENCRE, width=18 if i % 3 == 0 else 9) for i in range(12) for a in [i * math.pi / 6] for r in [178 if i % 3 == 0 else 200]]; [d.line([250, 250, 250 + l * math.sin(a), 250 - l * math.cos(a)], fill=c, width=w) for a, l, w, c in (((h % 12 + m / 60) * math.pi / 6, 125, 26, ENCRE), (m * math.pi / 30, 185, 16, '#e8203a'))]; im.save(f'{TMP}/pend.png')
     cylindre('pe', (.98, 1.05, 2.86), .32, .32, .10, ja, 40, .02, (0, -1, 0)); image('pe_i', f'{TMP}/pend.png', .54, .54, (.98, .942, 2.86), (R90, 0, 0), emit=.5, rond=True); tuyau('pe_f', [(.98, 1.0, 3.1), (.98, 1.0, 3.9)], .014, enc, 6)
     bo = MP.matiere('planches', '#e0853a', .4, (0, 90, 0))
