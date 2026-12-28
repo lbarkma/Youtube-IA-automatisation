@@ -31,6 +31,9 @@ ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI)]
 from temps_main import Temps
 
 YEUX = 1.48   # hauteur des yeux d'une carte d'échelle 1
+ASSIS = .245   # de combien la tête descend quand le perso est assis
+HANCHE = .37   # assis : hauteur du siège au-dessus du bas de la carte (une place d'assis = le dessus du siège)
+LARGE = 1.25   # Bryan : « des gros zooms où on voit rien » → toutes les distances de caméra sont un peu plus grandes que l'instinct
 
 
 # ---------------------------------------------------------------- caméras : chaque fonction rend (p0, p1, vise0, vise1, options)
@@ -40,8 +43,8 @@ def _az(a): a = math.radians(a); return math.sin(a), -math.cos(a)   # azimut 0 :
 def pres(qui, d=1.6, az=0, h=0.0, v=0.0, dx=0.0, av=.10, lens=35, tour=0.0, **k):
     """Un perso (ou un point) de face : caméra à d mètres, à la hauteur de ses yeux + h, visant ses yeux + v, qui s'approche de av et tourne de « tour » degrés."""
     def cam(f):
-        x, y, z = f.oeil(qui); (a, b), (c, e) = _az(az), _az(az + tour); r = _az(az + 90); s = lambda u, w, q: (x + u * q + r[0] * dx, y + w * q + r[1] * dx, z + h); t = (x + r[0] * dx * .6, y + r[1] * dx * .6, z + v - .06)
-        return s(a, b, d), s(c, e, d - av), t, t, dict(lens=lens, qui=qui, **k)
+        P = isinstance(qui, str) and (f.dec, qui) in f.pistes; D, A = (d * LARGE, av * LARGE) if P else (d, av); x, y, z = f.oeil(qui); (a, b), (c, e) = _az(az), _az(az + tour); r = _az(az + 90); s = lambda u, w, q: (x + u * q + r[0] * dx, y + w * q + r[1] * dx, z + h); t = (x + r[0] * dx * .6, y + r[1] * dx * .6, z + v - (.10 if P else .06))
+        return s(a, b, D), s(c, e, D - A), t, t, dict(lens=lens, qui=qui, **k)
     return cam
 
 
@@ -49,11 +52,11 @@ def duo(a, b, d=2.4, az=0, h=0.0, v=-.12, dx=0.0, av=.14, lens=32, tour=0.0, **k
     """Deux persos (ou plus : a peut être une liste) ensemble, vus de l'azimut az."""
     def cam(f):
         P = [f.oeil(q) for q in ([a, b] if b else a)]; n = len(P); x, y, z = (sum(p[i] for p in P) / n for i in range(3)); (u, w), (c, e) = _az(az), _az(az + tour); r = _az(az + 90); k0 = max((p[0] - x) * u + (p[1] - y) * w for p in P)
-        s = lambda g, i, q: (x + g * (q + k0) + r[0] * dx, y + i * (q + k0) + r[1] * dx, z + h); t = (x + r[0] * dx * .6, y + r[1] * dx * .6, z + v); return s(u, w, d), s(c, e, d - av), t, t, dict(lens=lens, fstop=5.6, **k)
+        s = lambda g, i, q: (x + g * (q + k0) + r[0] * dx, y + i * (q + k0) + r[1] * dx, z + h); t = (x + r[0] * dx * .6, y + r[1] * dx * .6, z + v); return s(u, w, d * 1.12), s(c, e, d * 1.12 - av), t, t, dict(lens=lens, fstop=5.6, **k)
     return cam
 
 
-def epaule(dos, sujet, cote=1, recul=.85, ecart=.62, h=.12, lens=32, v=-.05, av=.06, **k):
+def epaule(dos, sujet, cote=1, recul=1.20, ecart=.86, h=.12, lens=32, v=-.05, av=.06, **k):
     """Par-dessus l'épaule de « dos » (en amorce, à droite si cote=1), « sujet » de face."""
     def cam(f):
         a, b = f.oeil(dos), f.oeil(sujet); ux, uy = b[0] - a[0], b[1] - a[1]; l = math.hypot(ux, uy); ux, uy = ux / l, uy / l; p = lambda q: (a[0] - ux * q - uy * ecart * cote, a[1] - uy * q + ux * ecart * cote, max(a[2], b[2]) + h)
@@ -98,7 +101,9 @@ class Film:
         """Instant d'un plan, d'un geste, d'un objet."""
         if isinstance(q, float) and not float(q).is_integer(): return q
         q = str(q); g = re.match(r'^(E?)(\d+)(?::(.+?))?(?:#(\d+))?([+-]\d*\.?\d+)?$', q); assert g, f'instant illisible : {q}'
-        i = int(g[2]) - self.n0; assert 0 <= i < len(self.m.L), f'{q} : réplique hors du chapitre'
+        i = int(g[2]) - self.n0
+        if i == len(self.m.L) and not g[1]: return self.D + self.av   # juste après la dernière réplique
+        assert 0 <= i < len(self.m.L), f'{q} : réplique hors du chapitre'
         return max(0.0, (self.m.E[i] if g[1] else self.m.w(i, g[3], int(g[4] or 0)) if g[3] else self.m.T[i]) + float(g[5] or 0) - avance)
 
     # ------------------------------------------------ définition
@@ -166,18 +171,19 @@ class Film:
     def _lieu(self, n, v): return self.pt(self.lieux[v][self.rang.get(n, 0) % len(self.lieux[v])]) if isinstance(v, str) and v in self.lieux and self.lieux[v] and isinstance(self.lieux[v][0], (tuple, list)) else self.pt(v)
 
     def pieds(self, n, t):
+        """Bas de la carte à l'instant t ; assis : descendu pour que les hanches touchent le siège."""
         r = (0, 0, 0)
         for u, v in self.pistes[(self.dec, n)]['place']:
             if u > t + .001: break
             if isinstance(v, tuple): a, b = self._lieu(n, v[0]), self._lieu(n, v[1]); k = min(1, max(0, (t - u) / max(.01, v[3] - u))); r = tuple(a[i] + (b[i] - a[i]) * k for i in range(3))
             else: r = self._lieu(n, v)
-        return r
+        return (r[0], r[1], r[2] - HANCHE * self.echelle(n)) if self.assis(n, t) else r
 
     def assis(self, n, t): r = [v for u, v in self.pistes[(self.dec, n)]['jambes'] if u <= t + .001]; return bool(r) and r[-1] == 'assis'
 
     def oeil(self, q):
         if isinstance(q, str) and (self.dec, q) in self.pistes:
-            x, y, z = self.pieds(q, self.tc); return x, y, z + YEUX * self.echelle(q)
+            x, y, z = self.pieds(q, self.tc); return x, y, z + (YEUX - (ASSIS if self.assis(q, self.tc) else 0)) * self.echelle(q)
         return self.pt(q)
 
     # ------------------------------------------------ exécution
@@ -193,8 +199,8 @@ class Film:
         for js in self.persos_json(d, tmp): s.cartes(js, {p['nom']: self.pieds(p['nom'], 0) for p in json.load(open(js))['persos']})
         for n in noms:
             ob = s.co(n); e = self.echelle(n); ob.scale = (e, e, e); K = self.pistes[(d, n)]; s.visible(n, K['vu'])
-            for u, v in K['place'] or [[0, (0, 0, 0)]]:
-                for t, p in ([(u, self._lieu(n, v[0])), (v[3] - 1 / self.fps, self._lieu(n, v[1]))] if isinstance(v, tuple) else [(u, self._lieu(n, v))]): ob.location = p; ob.keyframe_insert('location', frame=m.F(t))
+            inst = {u for u, _ in K['place']} | {v[3] - 1 / self.fps for _, v in K['place'] if isinstance(v, tuple)} | {u for u, _ in K['jambes']}
+            for t in sorted(inst or {0}): ob.location = self.pieds(n, t); ob.keyframe_insert('location', frame=m.F(t))
             for fc in s.C._fcs(ob):   # à la coupe on se pose d'un coup ; en marche on avance à vitesse constante
                 if fc.data_path != 'location': continue
                 M = [m.F(u) for u, v in K['place'] if isinstance(v, tuple)]
@@ -244,7 +250,7 @@ class Film:
                 for n in [n for (d, n) in self.pistes if d == self.dec]:
                     ob = self.s.co(n)
                     if ob.hide_render: continue
-                    c = ob.matrix_world @ Vector((0, 0, (YEUX - (.30 if self.assis(n, t) else 0)))); q = vue(sc, cam, c); T[n] = (q, c, (c - O).length)
+                    c = ob.matrix_world @ Vector((0, 0, (YEUX - (ASSIS if self.assis(n, t) else 0)))); q = vue(sc, cam, c); T[n] = (q, c, (c - O).length)
                 for n in nommes:
                     if n not in T: print('VERIF', p['nom'], n, 'absent'); faux += 1; continue
                     q, c, l = T[n]; e = self.echelle(n); r = .16 * e * cam.data.lens / 36 / max(.1, q.z); dos = n == self.infos.get(p['nom'])
