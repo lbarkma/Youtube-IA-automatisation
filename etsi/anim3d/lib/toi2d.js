@@ -813,6 +813,8 @@ export function drawTOI(g, o, x, P, opts) {
     for (const s2 of [-1, 1]) quadStroke(g, [fx + s2 * 30, hc + 40], [fx + s2 * 42, hc + 58], [fx + s2 * 34, hc + 78], 3.5, wc); }
   if (x.oldHair) for (const s2 of [-1, 1]) { if (ts && s2 === ts && at > 0.6) continue; const hx = H.cx + s2 * rxH * 0.93, hy = hc - ryH * 0.05;
     shape(g, c => { c.moveTo(hx, hy - 40); c.quadraticCurveTo(hx + s2 * 34, hy - 30, hx + s2 * 26, hy + 6); c.quadraticCurveTo(hx + s2 * 36, hy + 14, hx + s2 * 14, hy + 34); c.quadraticCurveTo(hx - s2 * 4, hy + 10, hx, hy - 40); c.closePath(); }, x.oldHair, 5); }
+  if (x.meche && !BACK) { const tm = opts.turn ?? facing * 0.6, mx = H.cx + rxH * (0.30 + 0.10 * tm), th = hc - ryH;   // 29/12 une mèche devient blanche (chaque « je t'aime » coûte un an)
+    shape(g, c => { c.moveTo(mx - 26, th - 4); c.quadraticCurveTo(mx + rxH * 0.42, th + 8, mx + rxH * 0.60, hc - ryH * 0.28); c.quadraticCurveTo(mx + rxH * 0.80, hc + ryH * 0.4, mx + rxH * 0.66, hc + ryH * (x.longHair ? 1.30 : 0.2)); c.quadraticCurveTo(mx + rxH * 0.48, hc + ryH * 0.5, mx + rxH * 0.36, hc - ryH * 0.26); c.quadraticCurveTo(mx + rxH * 0.12, th + 40, mx - 26, th - 4); c.closePath(); }, x.meche, 6); }
   if (x.bandage) { g.save(); g.translate(H.cx + 40, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -40, -12, 40, 12, 6), '#f2cfa6', 5); g.restore(); }
   if (R) robotCoiffe(g, R, { H, hc, rxH, ryH, t, seed, turn: opts.turn ?? facing * 0.6, back: false });
   if (x.petard) {   // cheveux en pétard : douze épis dans tous les sens, une mèche sur le front
