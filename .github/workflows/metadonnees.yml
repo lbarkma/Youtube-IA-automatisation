@@ -1,0 +1,31 @@
+name: Descriptions et tags YouTube (relevé, mise à jour)
+
+# Lancé en poussant .github/metadonnees.json sur une branche de travail (format : scripts/metadonnees.py).
+on:
+  push:
+    branches-ignore: [main]   # la fusion d'une branche ne doit pas rejouer une ancienne demande
+    paths: [".github/metadonnees.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metadonnees
+  cancel-in-progress: false
+
+jobs:
+  metadonnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth PyYAML pydantic requests
+      - name: Appliquer la demande
+        if: hashFiles('.github/metadonnees.json') != ''   # demande retirée : rien à faire
+        run: python scripts/metadonnees.py .github/metadonnees.json

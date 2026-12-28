@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from etsi.config import load_config  # noqa: E402
 from etsi.localize import auto_localizations  # noqa: E402
-from etsi.youtube import _client, build_body  # noqa: E402
+from etsi.youtube import _client, build_body, tags_longue  # noqa: E402
 
 IFSTORM_ID = "UCc55yM4YpiYJ27maslVofgA"
 
@@ -40,7 +40,7 @@ def main(meta_path: Path, video: Path) -> None:
     if IFSTORM_ID not in chans:
         raise SystemExit(f"Le jeton n'est pas celui d'Ifstorm (chaînes : {chans}) : rien envoyé.")
     cfg = load_config()
-    body = build_body(cfg, m["title"], m["description"], m.get("tags") or [], "public", short=False)
+    body = build_body(cfg, m["title"], m["description"], tags_longue(cfg, m.get("tags") or []), "public", short=False)
     body["snippet"]["categoryId"] = str(m.get("category_id", "24"))
     body["status"]["containsSyntheticMedia"] = False
     if m.get("publish_at"):
