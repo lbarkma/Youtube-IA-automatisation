@@ -26,7 +26,7 @@ ecrire('E', [
 ecrire('P', [
   theo(mode='sit', parle=parle(1), geste=[[0, ['coeur', 'tend']], [R['b2'], ['supplie', 'supplie']]], expr=[[0, 'content'], [R['b2'], 'laugh']]),
   theo('theo2', {'wrinkles': True, 'meche': '#ffffff'}, mode='sit', geste=[[0, ['joue', 'hausse']], [R['b4'], ['joue', 'joue']]], expr=[[0, 'shock'], [R['b4'], 'nervous']]),
-  hero(mode='sit', geste=[[0, ['repos', 'menton']], [R['b3'], ['repos', 'facepalm']]], expr=[[0, 'nervous'], [R['b3'], 'triste']])])
+  hero(mode='sit', geste=[[0, ['repos', 'joue']], [R['b3'], ['repos', 'facepalm']]], expr=[[0, 'nervous'], [R['b3'], 'triste']])])
 ecrire('G', [
   hero(tient_t=[[0, VIDE], [R['f3'], [None, 'boite_repas']]], parle=parle(7), geste=[[0, ['repos', 'coeur']], [R['c3'], BAS], [R['e1'], ['repos', 'gratte']], [R['e3'], ['repos', 'gratte']], [R['f1'], BAS], [R['f3'], DEVANT]],
        expr=[[0, 'content'], [R['c3'], 'triste'], [R['e1'], 'nervous'], [R['f1'], 'nervous'], [R['f2'], 'sad'], [R['f3'], 'triste']]),

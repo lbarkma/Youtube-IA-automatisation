@@ -62,8 +62,8 @@ if s.dec == 'P':
     # la pizza de Théo : pâte, sauce, fromage qui coule, saucisson, basilic, vapeur
     cylindre('pz_p', (tx, ty, z), .30, .30, .010, uni('#c8905a', .7), 40, .003); cylindre('pz', (tx, ty, z + .010), .262, .262, .022, uni('#f0b45a', .7), 48, .010); cylindre('pz_s', (tx, ty, z + .030), .235, .232, .006, uni('#e8402a', .5), 44, .002); cylindre('pz_f', (tx, ty, z + .034), .222, .215, .008, uni('#ffd866', .35), 40, .004)
     tuyau('pz_b', [(tx + .25 * math.cos(a), ty + .25 * math.sin(a), z + .030) for a in [2 * math.pi * i / 40 for i in range(41)]], .024, uni('#e09a48', .7), 10)
-    for i in range(9): a, r = i * 2.4, .06 + .13 * ((i * .618) % 1); cylindre('pz_r', (tx + r * math.cos(a), ty + r * math.sin(a), z + .041), .036, .034, .006, uni('#d8303a', .4), 22, .002)
-    for i in range(7): a, r = 1 + i * 1.9, .05 + .14 * ((i * .37) % 1); cylindre('pz_v', (tx + r * math.cos(a), ty + r * math.sin(a), z + .047), .018, .008, .004, uni('#3fae4a', .5), 6, 0)
+    for i in range(9): a, r = i * 2.4, .06 + .13 * ((i * .618) % 1); cylindre('pz_r', (tx + r * math.cos(a), ty + r * math.sin(a), z + .041 + i * .0011), .036, .034, .006, uni('#d8303a', .4), 22, .002)
+    for i in range(7): a, r = 1 + i * 1.9, .05 + .14 * ((i * .37) % 1); cylindre('pz_v', (tx + r * math.cos(a), ty + r * math.sin(a), z + .054 + i * .0008), .018, .008, .004, uni('#3fae4a', .5), 6, 0)
     s.cartes(JS, {'theo': TH, 'theo2': TH, 'hero': HE}); vu('theo', ('b1', 'b3')); vu('theo2', ('b3', 'c1')); vu('hero', ('b1', 'b2'), ('b4', 'c1'))
     S('b1', (.0, -1.00, 1.46), (.0, -.84, 1.45), (.0, 1.5, 1.26), lens=26, fstop=9); S('b2', (.34, -.30, 1.40), (.36, -.14, 1.37), (.42, 1.3, 1.10), lens=26, fstop=9); pres('b3', 'theo2', TH, .04, 1.36, 1.26, .22, z=1.18); S('b4', (.0, -.90, 1.46), (.0, -.78, 1.46), (.0, 1.5, 1.36), lens=26, fstop=9)
     chiffres(('theo2', AN(-1), 'an de vie', [(R['b3'], R['c1'])], .95, [(R['b3'], R['b3'] + .4)])); VISE = {'theo': [[0, (.22, .3, .7)]], 'theo2': [[0, (.3, -.6, 1.2)]], 'hero': [[0, 'theo']]}
