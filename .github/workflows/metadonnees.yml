@@ -26,4 +26,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q google-api-python-client google-auth PyYAML pydantic requests
-      - run: python scripts/metadonnees.py .github/metadonnees.json
+      - name: Appliquer la demande
+        if: hashFiles('.github/metadonnees.json') != ''   # demande retirée : rien à faire
+        run: python scripts/metadonnees.py .github/metadonnees.json
