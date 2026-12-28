@@ -64,6 +64,8 @@ ce sont de fortes pistes, pas des preuves. Exemple d'histoires écrites puis tri
   Sans coût, il n'y a pas d'histoire.
 - Pas de concept « coincé avec ta crush » : chez TOI ils font 0,2 à 0,5 fois la médiane (tente, menottés, ascenseur).
   Ce qui marche en ce moment, c'est un pouvoir du quotidien qu'on règle, ou une ville avec une loi absurde.
+  Au 28/12, le plus fort est un secret autour de toi (on te cache quelque chose, ou tu caches qui tu es). « Entraîné en secret »
+  est saturé, et une histoire à secret n'a pas besoin de règle chiffrée. Détail : `data/veille-longues/concepts-2026-12-28.md`.
 
 ### Contrôle de logique (obligatoire, 13/12, Bryan)
 
