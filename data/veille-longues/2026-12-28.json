@@ -4,33 +4,33 @@
  "chaines": {
   "@TOI-Histoire": {
    "nom": "TOI",
-   "abonnes": 617000,
-   "mediane_vues": 1569163,
-   "longues_total": 38
+   "abonnes": 641000,
+   "mediane_vues": 1582500,
+   "longues_total": 39
   },
   "@Ton_Histoire99": {
    "nom": "MrCoolBoy",
-   "abonnes": 37600,
-   "mediane_vues": 79450,
+   "abonnes": 37800,
+   "mediane_vues": 79524,
    "longues_total": 42
   },
   "@MrGoldRush4": {
    "nom": "MrCoolBoy4",
-   "abonnes": 12800,
-   "mediane_vues": 30120,
+   "abonnes": 12900,
+   "mediane_vues": 30198,
    "longues_total": 34
   },
   "@MrCrazyAce2": {
    "nom": "MrCrazyAce",
-   "abonnes": 8010,
-   "mediane_vues": 35482.0,
+   "abonnes": 8030,
+   "mediane_vues": 35702.5,
    "longues_total": 35
   },
   "@MrLuckyGuy3": {
    "nom": "MrLuckyGuy",
-   "abonnes": 7090,
-   "mediane_vues": 41207.0,
-   "longues_total": 35
+   "abonnes": 7120,
+   "mediane_vues": 37216,
+   "longues_total": 36
   }
  },
  "videos": [
@@ -40,10 +40,10 @@
    "titre": "Et si ta GRAND MÈRE t'entraînait en secret depuis 10 ANS… sans que TU le Saches...",
    "publie": "2026-12-20",
    "duree_min": 20.0,
-   "vues": 41094951,
-   "vues_jour": 5262334,
-   "likes": 209018,
-   "commentaires": 2935,
+   "vues": 41518046,
+   "vues_jour": 5119167,
+   "likes": 211827,
+   "commentaires": 2980,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -57,36 +57,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 26.19,
+   "x_mediane": 26.24,
    "nouveau": false,
-   "vues_gagnees": 33391638
-  },
-  {
-   "chaine": "@TOI-Histoire",
-   "id": "irlvsHaVVl4",
-   "titre": "Et Si Tu Étais le SEUL à Comprendre les SECRETS des BÉBÉS ?",
-   "publie": "2026-12-27",
-   "duree_min": 22.0,
-   "vues": 3337518,
-   "vues_jour": 4951746,
-   "likes": 31918,
-   "commentaires": 929,
-   "tags": [
-    "MrCoolBoy",
-    "MrCoolBoy4",
-    "Et si Ta CRUSH",
-    "Histoire Francaise",
-    "Dessin animé France",
-    "Histoire FR",
-    "Et Si tu étais..",
-    "TOI",
-    "Histoire TOI",
-    "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
-    "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
-   ],
-   "x_mediane": 2.13,
-   "nouveau": true,
-   "vues_gagnees": 3337518
+   "vues_gagnees": 30106820
   },
   {
    "chaine": "@TOI-Histoire",
@@ -94,10 +67,10 @@
    "titre": "Et Si Tu étais le CHEF De La MAFIA Mais Tu FAIS comme Si Tu étais Un ÉTUDIANT NORMAL..",
    "publie": "2026-12-26",
    "duree_min": 21.9,
-   "vues": 7753501,
-   "vues_jour": 4602897,
-   "likes": 74550,
-   "commentaires": 1454,
+   "vues": 8811315,
+   "vues_jour": 4437757,
+   "likes": 83896,
+   "commentaires": 1591,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -111,9 +84,36 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 4.94,
+   "x_mediane": 5.57,
    "nouveau": true,
-   "vues_gagnees": 7753501
+   "vues_gagnees": 8811315
+  },
+  {
+   "chaine": "@TOI-Histoire",
+   "id": "irlvsHaVVl4",
+   "titre": "Et Si Tu Étais le SEUL à Comprendre les SECRETS des BÉBÉS ?",
+   "publie": "2026-12-27",
+   "duree_min": 22.0,
+   "vues": 4127573,
+   "vues_jour": 4233152,
+   "likes": 38278,
+   "commentaires": 1091,
+   "tags": [
+    "MrCoolBoy",
+    "MrCoolBoy4",
+    "Et si Ta CRUSH",
+    "Histoire Francaise",
+    "Dessin animé France",
+    "Histoire FR",
+    "Et Si tu étais..",
+    "TOI",
+    "Histoire TOI",
+    "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
+    "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
+   ],
+   "x_mediane": 2.61,
+   "nouveau": true,
+   "vues_gagnees": 4127573
   },
   {
    "chaine": "@TOI-Histoire",
@@ -121,10 +121,10 @@
    "titre": "Tout le monde te croit FAIBLE… mais tu es le plus FORT de l’ÉCOLE !",
    "publie": "2026-12-25",
    "duree_min": 22.3,
-   "vues": 9525765,
-   "vues_jour": 3548730,
-   "likes": 110942,
-   "commentaires": 1502,
+   "vues": 10192810,
+   "vues_jour": 3414305,
+   "likes": 119470,
+   "commentaires": 1567,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -138,9 +138,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 6.07,
+   "x_mediane": 6.44,
    "nouveau": true,
-   "vues_gagnees": 9525765
+   "vues_gagnees": 10192810
   },
   {
    "chaine": "@TOI-Histoire",
@@ -148,10 +148,10 @@
    "titre": "Et si ta MÈRE t'avait entraîné en secret pendant 20 ANS… sans que TU le Saches...",
    "publie": "2026-12-24",
    "duree_min": 21.0,
-   "vues": 11117269,
-   "vues_jour": 3026076,
-   "likes": 51618,
-   "commentaires": 1047,
+   "vues": 11392062,
+   "vues_jour": 2866019,
+   "likes": 53119,
+   "commentaires": 1063,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -165,9 +165,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 7.08,
+   "x_mediane": 7.2,
    "nouveau": true,
-   "vues_gagnees": 11117269
+   "vues_gagnees": 11392062
   },
   {
    "chaine": "@TOI-Histoire",
@@ -175,10 +175,10 @@
    "titre": "Dans cette Ville, il est Interdit de MANGER..",
    "publie": "2026-12-23",
    "duree_min": 21.1,
-   "vues": 7130289,
-   "vues_jour": 1522202,
-   "likes": 25934,
-   "commentaires": 628,
+   "vues": 7263502,
+   "vues_jour": 1457000,
+   "likes": 26504,
+   "commentaires": 640,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -192,36 +192,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 4.54,
+   "x_mediane": 4.59,
    "nouveau": true,
-   "vues_gagnees": 7130289
-  },
-  {
-   "chaine": "@TOI-Histoire",
-   "id": "ANa82p0lQDg",
-   "titre": "Et Si Tu Pouvais Parler aux Animaux ?",
-   "publie": "2026-12-22",
-   "duree_min": 20.3,
-   "vues": 8152670,
-   "vues_jour": 1434264,
-   "likes": 56363,
-   "commentaires": 986,
-   "tags": [
-    "MrCoolBoy",
-    "MrCoolBoy4",
-    "Et si Ta CRUSH",
-    "Histoire Francaise",
-    "Dessin animé France",
-    "Histoire FR",
-    "Et Si tu étais..",
-    "TOI",
-    "Histoire TOI",
-    "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
-    "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
-   ],
-   "x_mediane": 5.2,
-   "nouveau": true,
-   "vues_gagnees": 8152670
+   "vues_gagnees": 7263502
   },
   {
    "chaine": "@TOI-Histoire",
@@ -229,10 +202,10 @@
    "titre": "Et Si Tu pouvais choisir ta VITESSE chaque Matin ?",
    "publie": "2026-12-10",
    "duree_min": 15.8,
-   "vues": 25292924,
-   "vues_jour": 1433634,
-   "likes": 52999,
-   "commentaires": 1751,
+   "vues": 25500679,
+   "vues_jour": 1421159,
+   "likes": 53587,
+   "commentaires": 1766,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -246,9 +219,36 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 16.12,
+   "x_mediane": 16.11,
    "nouveau": false,
-   "vues_gagnees": 6886698
+   "vues_gagnees": 6842132
+  },
+  {
+   "chaine": "@TOI-Histoire",
+   "id": "ANa82p0lQDg",
+   "titre": "Et Si Tu Pouvais Parler aux Animaux ?",
+   "publie": "2026-12-22",
+   "duree_min": 20.3,
+   "vues": 8305960,
+   "vues_jour": 1387734,
+   "likes": 57499,
+   "commentaires": 995,
+   "tags": [
+    "MrCoolBoy",
+    "MrCoolBoy4",
+    "Et si Ta CRUSH",
+    "Histoire Francaise",
+    "Dessin animé France",
+    "Histoire FR",
+    "Et Si tu étais..",
+    "TOI",
+    "Histoire TOI",
+    "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
+    "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
+   ],
+   "x_mediane": 5.25,
+   "nouveau": true,
+   "vues_gagnees": 8305960
   },
   {
    "chaine": "@TOI-Histoire",
@@ -256,10 +256,10 @@
    "titre": "Et Si Personne n'avait JAMAIS VU Ton Visage ?",
    "publie": "2026-12-21",
    "duree_min": 19.8,
-   "vues": 7425758,
-   "vues_jour": 1117912,
-   "likes": 40958,
-   "commentaires": 843,
+   "vues": 7541404,
+   "vues_jour": 1086098,
+   "likes": 41803,
+   "commentaires": 850,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -273,9 +273,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 4.73,
+   "x_mediane": 4.77,
    "nouveau": true,
-   "vues_gagnees": 7425758
+   "vues_gagnees": 7541404
   },
   {
    "chaine": "@TOI-Histoire",
@@ -283,10 +283,10 @@
    "titre": "Et Si Tu Pouvais Comprendre Toutes les Langues ?",
    "publie": "2026-12-13",
    "duree_min": 15.3,
-   "vues": 12969540,
-   "vues_jour": 875758,
-   "likes": 52495,
-   "commentaires": 1457,
+   "vues": 13108236,
+   "vues_jour": 867489,
+   "likes": 53240,
+   "commentaires": 1477,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -300,9 +300,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 8.27,
+   "x_mediane": 8.28,
    "nouveau": false,
-   "vues_gagnees": 4255959
+   "vues_gagnees": 4247291
   },
   {
    "chaine": "@TOI-Histoire",
@@ -310,10 +310,10 @@
    "titre": "Et Si Tu Pouvais REVENIR 60 SECONDES en Arrière ?",
    "publie": "2026-12-19",
    "duree_min": 26.4,
-   "vues": 6604262,
-   "vues_jour": 749667,
-   "likes": 21707,
-   "commentaires": 564,
+   "vues": 6711575,
+   "vues_jour": 736674,
+   "likes": 22118,
+   "commentaires": 572,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -327,9 +327,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 4.21,
+   "x_mediane": 4.24,
    "nouveau": false,
-   "vues_gagnees": 4208955
+   "vues_gagnees": 4116457
   },
   {
    "chaine": "@TOI-Histoire",
@@ -337,10 +337,10 @@
    "titre": "Dans cette Ville, il est INTERDIT de DORMIR…",
    "publie": "2026-12-18",
    "duree_min": 21.7,
-   "vues": 7110460,
-   "vues_jour": 737376,
-   "likes": 16242,
-   "commentaires": 420,
+   "vues": 7201109,
+   "vues_jour": 724168,
+   "likes": 16478,
+   "commentaires": 422,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -354,9 +354,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 4.53,
+   "x_mediane": 4.55,
    "nouveau": false,
-   "vues_gagnees": 3628031
+   "vues_gagnees": 3589835
   },
   {
    "chaine": "@TOI-Histoire",
@@ -364,10 +364,10 @@
    "titre": "Et Si Tu pouvais choisir la HAUTEUR de tes SAUTS ?",
    "publie": "2026-12-16",
    "duree_min": 16.7,
-   "vues": 8022174,
-   "vues_jour": 679315,
-   "likes": 21427,
-   "commentaires": 354,
+   "vues": 8098579,
+   "vues_jour": 668737,
+   "likes": 21691,
+   "commentaires": 359,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -381,9 +381,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 5.11,
+   "x_mediane": 5.12,
    "nouveau": false,
-   "vues_gagnees": 3393673
+   "vues_gagnees": 3298300
   },
   {
    "chaine": "@TOI-Histoire",
@@ -391,10 +391,10 @@
    "titre": "Et Si Tu Changeais de Corps avec un Père Violent ?",
    "publie": "2026-12-15",
    "duree_min": 17.1,
-   "vues": 7590607,
-   "vues_jour": 600397,
-   "likes": 41431,
-   "commentaires": 873,
+   "vues": 7674170,
+   "vues_jour": 592888,
+   "likes": 41823,
+   "commentaires": 879,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -408,9 +408,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 4.84,
+   "x_mediane": 4.85,
    "nouveau": false,
-   "vues_gagnees": 2700345
+   "vues_gagnees": 2640681
   },
   {
    "chaine": "@TOI-Histoire",
@@ -418,10 +418,10 @@
    "titre": "Et si TU Pouvais Respirer sous l'Eau pour Toujours ?",
    "publie": "2026-12-11",
    "duree_min": 14.5,
-   "vues": 8578675,
-   "vues_jour": 515459,
-   "likes": 25246,
-   "commentaires": 336,
+   "vues": 8697582,
+   "vues_jour": 513318,
+   "likes": 25669,
+   "commentaires": 343,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -435,9 +435,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 5.47,
+   "x_mediane": 5.5,
    "nouveau": false,
-   "vues_gagnees": 3445994
+   "vues_gagnees": 3429536
   },
   {
    "chaine": "@TOI-Histoire",
@@ -445,10 +445,10 @@
    "titre": "Et Si Tu Renaissais Avec TOUT Tes Souvenirs ?",
    "publie": "2026-12-17",
    "duree_min": 20.5,
-   "vues": 4439275,
-   "vues_jour": 417112,
-   "likes": 20244,
-   "commentaires": 557,
+   "vues": 4489626,
+   "vues_jour": 410239,
+   "likes": 20501,
+   "commentaires": 561,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -462,9 +462,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 2.83,
+   "x_mediane": 2.84,
    "nouveau": false,
-   "vues_gagnees": 2005387
+   "vues_gagnees": 1972583
   },
   {
    "chaine": "@TOI-Histoire",
@@ -472,10 +472,10 @@
    "titre": "Dans Cette VILLE, Personne ne peut Arrêter de MARCHER...",
    "publie": "2026-12-12",
    "duree_min": 16.0,
-   "vues": 5435067,
-   "vues_jour": 343782,
-   "likes": 15147,
-   "commentaires": 368,
+   "vues": 5490988,
+   "vues_jour": 340829,
+   "likes": 15356,
+   "commentaires": 375,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -489,9 +489,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 3.46,
+   "x_mediane": 3.47,
    "nouveau": false,
-   "vues_gagnees": 2390161
+   "vues_gagnees": 2369920
   },
   {
    "chaine": "@TOI-Histoire",
@@ -499,10 +499,10 @@
    "titre": "Dans Cette VILLE, Personne ne Marche JAMAIS sur le SOL...",
    "publie": "2026-12-09",
    "duree_min": 15.1,
-   "vues": 6432709,
-   "vues_jour": 342060,
-   "likes": 11538,
-   "commentaires": 182,
+   "vues": 6491768,
+   "vues_jour": 339762,
+   "likes": 11674,
+   "commentaires": 185,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -518,7 +518,34 @@
    ],
    "x_mediane": 4.1,
    "nouveau": false,
-   "vues_gagnees": 2286039
+   "vues_gagnees": 2275644
+  },
+  {
+   "chaine": "@TOI-Histoire",
+   "id": "PLCLZe3Wdm4",
+   "titre": "Et Si Tu Gagnais 1 $ à Chaque PAS ?",
+   "publie": "2026-12-28",
+   "duree_min": 22.5,
+   "vues": 153642,
+   "vues_jour": 307284,
+   "likes": 3691,
+   "commentaires": 220,
+   "tags": [
+    "MrCoolBoy",
+    "MrCoolBoy4",
+    "Et si Ta CRUSH",
+    "Histoire Francaise",
+    "Dessin animé France",
+    "Histoire FR",
+    "Et Si tu étais..",
+    "TOI",
+    "Histoire TOI",
+    "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
+    "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
+   ],
+   "x_mediane": 0.1,
+   "nouveau": true,
+   "vues_gagnees": 153642
   },
   {
    "chaine": "@TOI-Histoire",
@@ -526,10 +553,10 @@
    "titre": "NE PAS se LAVER Pendant 10 ANS ?",
    "publie": "2026-12-14",
    "duree_min": 16.1,
-   "vues": 3071323,
-   "vues_jour": 225122,
-   "likes": 8476,
-   "commentaires": 215,
+   "vues": 3100513,
+   "vues_jour": 222355,
+   "likes": 8562,
+   "commentaires": 216,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -545,7 +572,7 @@
    ],
    "x_mediane": 1.96,
    "nouveau": false,
-   "vues_gagnees": 1042998
+   "vues_gagnees": 1041659
   },
   {
    "chaine": "@TOI-Histoire",
@@ -553,10 +580,10 @@
    "titre": "Et Si Tu Devais PAYER pour RESPIRER ?",
    "publie": "2026-11-29",
    "duree_min": 13.5,
-   "vues": 4516806,
-   "vues_jour": 156839,
-   "likes": 6501,
-   "commentaires": 166,
+   "vues": 4568463,
+   "vues_jour": 156991,
+   "likes": 6615,
+   "commentaires": 171,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -570,9 +597,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 2.88,
+   "x_mediane": 2.89,
    "nouveau": false,
-   "vues_gagnees": 1827640
+   "vues_gagnees": 1825649
   },
   {
    "chaine": "@TOI-Histoire",
@@ -580,10 +607,10 @@
    "titre": "Tu As Dormi pendant TOUS les Cours… Et TU AS quand même Battu le NOUVEAU GÉNIE..",
    "publie": "2026-12-05",
    "duree_min": 16.5,
-   "vues": 1569163,
-   "vues_jour": 68805,
-   "likes": 4797,
-   "commentaires": 87,
+   "vues": 1582500,
+   "vues_jour": 68486,
+   "likes": 4840,
+   "commentaires": 88,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -599,7 +626,7 @@
    ],
    "x_mediane": 1.0,
    "nouveau": false,
-   "vues_gagnees": 324247
+   "vues_gagnees": 327259
   },
   {
    "chaine": "@TOI-Histoire",
@@ -607,10 +634,10 @@
    "titre": "Tu as Dormi pendant TOUT le Combat mais Tu as Battu le MEILLEUR COMBATTANT...",
    "publie": "2026-12-06",
    "duree_min": 15.1,
-   "vues": 1490106,
-   "vues_jour": 68335,
-   "likes": 3384,
-   "commentaires": 56,
+   "vues": 1510640,
+   "vues_jour": 68334,
+   "likes": 3442,
+   "commentaires": 57,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -626,7 +653,7 @@
    ],
    "x_mediane": 0.95,
    "nouveau": false,
-   "vues_gagnees": 519928
+   "vues_gagnees": 522948
   },
   {
    "chaine": "@TOI-Histoire",
@@ -634,10 +661,10 @@
    "titre": "Et si Vous Portiez des Poids de 500 KG pendant 10 ans ?",
    "publie": "2026-12-08",
    "duree_min": 15.8,
-   "vues": 1002451,
-   "vues_jour": 51034,
-   "likes": 2856,
-   "commentaires": 116,
+   "vues": 1015357,
+   "vues_jour": 50911,
+   "likes": 2887,
+   "commentaires": 117,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -653,7 +680,7 @@
    ],
    "x_mediane": 0.64,
    "nouveau": false,
-   "vues_gagnees": 332733
+   "vues_gagnees": 334038
   },
   {
    "chaine": "@TOI-Histoire",
@@ -661,37 +688,10 @@
    "titre": "Et si tu était née avec Les Pouvoirs de GOJO et SUKUNA dans la vrai vie..",
    "publie": "2026-12-07",
    "duree_min": 15.2,
-   "vues": 760129,
-   "vues_jour": 36823,
-   "likes": 3013,
-   "commentaires": 122,
-   "tags": [
-    "MrCoolBoy",
-    "MrCoolBoy4",
-    "Et si Ta CRUSH",
-    "Histoire Francaise",
-    "Dessin animé France",
-    "Histoire FR",
-    "Et Si tu étais..",
-    "TOI",
-    "Histoire TOI",
-    "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
-    "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
-   ],
-   "x_mediane": 0.48,
-   "nouveau": false,
-   "vues_gagnees": 203202
-  },
-  {
-   "chaine": "@TOI-Histoire",
-   "id": "a-_df0wolJo",
-   "titre": "Et Si Tu pouvais te TRANSFORMER en N’IMPORTE QUOI ?",
-   "publie": "2026-11-28",
-   "duree_min": 14.9,
-   "vues": 766560,
-   "vues_jour": 25790,
-   "likes": 2363,
-   "commentaires": 98,
+   "vues": 769167,
+   "vues_jour": 36726,
+   "likes": 3036,
+   "commentaires": 123,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -707,7 +707,7 @@
    ],
    "x_mediane": 0.49,
    "nouveau": false,
-   "vues_gagnees": 273535
+   "vues_gagnees": 206603
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -715,14 +715,14 @@
    "titre": "Et si tu étais NÉ en tant que DIEU ?",
    "publie": "2026-12-17",
    "duree_min": 22.5,
-   "vues": 214006,
-   "vues_jour": 20069,
-   "likes": 1811,
+   "vues": 214583,
+   "vues_jour": 19570,
+   "likes": 1818,
    "commentaires": 34,
    "tags": [],
-   "x_mediane": 6.03,
+   "x_mediane": 6.01,
    "nouveau": false,
-   "vues_gagnees": 52560
+   "vues_gagnees": 49949
   },
   {
    "chaine": "@TOI-Histoire",
@@ -730,9 +730,9 @@
    "titre": "Et si TU étais Secrètement Propriétaire de l'Entreprise où TU Travailles ?",
    "publie": "2026-12-03",
    "duree_min": 14.1,
-   "vues": 462229,
-   "vues_jour": 18757,
-   "likes": 2304,
+   "vues": 472736,
+   "vues_jour": 18952,
+   "likes": 2360,
    "commentaires": 53,
    "tags": [
     "MrCoolBoy",
@@ -747,24 +747,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 0.29,
+   "x_mediane": 0.3,
    "nouveau": false,
-   "vues_gagnees": 146135
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "dOlq4ZkHnbs",
-   "titre": "Et si tu étais ÉLEVÉ par les DIEUX ?",
-   "publie": "2026-12-22",
-   "duree_min": 16.9,
-   "vues": 103815,
-   "vues_jour": 18331,
-   "likes": 1000,
-   "commentaires": 15,
-   "tags": [],
-   "x_mediane": 2.93,
-   "nouveau": true,
-   "vues_gagnees": 103815
+   "vues_gagnees": 154192
   },
   {
    "chaine": "@TOI-Histoire",
@@ -772,10 +757,10 @@
    "titre": "Imagine que la Fille du CHEF de la MAFIA a un CRUSH pour TOI !",
    "publie": "2026-12-02",
    "duree_min": 15.8,
-   "vues": 456049,
-   "vues_jour": 17684,
-   "likes": 1935,
-   "commentaires": 40,
+   "vues": 464311,
+   "vues_jour": 17797,
+   "likes": 1975,
+   "commentaires": 44,
    "tags": [
     "MrCoolBoy",
     "MrCoolBoy4",
@@ -791,7 +776,22 @@
    ],
    "x_mediane": 0.29,
    "nouveau": false,
-   "vues_gagnees": 153535
+   "vues_gagnees": 158426
+  },
+  {
+   "chaine": "@MrCrazyAce2",
+   "id": "dOlq4ZkHnbs",
+   "titre": "Et si tu étais ÉLEVÉ par les DIEUX ?",
+   "publie": "2026-12-22",
+   "duree_min": 16.9,
+   "vues": 104700,
+   "vues_jour": 17554,
+   "likes": 1009,
+   "commentaires": 15,
+   "tags": [],
+   "x_mediane": 2.93,
+   "nouveau": true,
+   "vues_gagnees": 104700
   },
   {
    "chaine": "@TOI-Histoire",
@@ -799,9 +799,9 @@
    "titre": "Ton HARCELEUR est Devenu ton PÈRE !",
    "publie": "2026-11-30",
    "duree_min": 13.6,
-   "vues": 466395,
-   "vues_jour": 16898,
-   "likes": 1629,
+   "vues": 472054,
+   "vues_jour": 16918,
+   "likes": 1650,
    "commentaires": 44,
    "tags": [
     "MrCoolBoy",
@@ -818,7 +818,7 @@
    ],
    "x_mediane": 0.3,
    "nouveau": false,
-   "vues_gagnees": 143145
+   "vues_gagnees": 145465
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -826,14 +826,14 @@
    "titre": "Tu VOIS la FORTUNE FUTURE des gens… et la fille la plus PAUVRE de ta fac sera MILLIARDAIRE",
    "publie": "2026-12-12",
    "duree_min": 33.0,
-   "vues": 237028,
-   "vues_jour": 15153,
-   "likes": 1832,
-   "commentaires": 54,
+   "vues": 239929,
+   "vues_jour": 15049,
+   "likes": 1854,
+   "commentaires": 55,
    "tags": [],
-   "x_mediane": 5.75,
+   "x_mediane": 6.45,
    "nouveau": false,
-   "vues_gagnees": 81369
+   "vues_gagnees": 82727
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -841,14 +841,14 @@
    "titre": "Ils te croient FAIBLE… mais tu portes 1 800 KILOS depuis 10 ANS",
    "publie": "2026-12-09",
    "duree_min": 14.3,
-   "vues": 283093,
-   "vues_jour": 15151,
-   "likes": 1095,
+   "vues": 283538,
+   "vues_jour": 14935,
+   "likes": 1096,
    "commentaires": 31,
    "tags": [],
-   "x_mediane": 3.56,
+   "x_mediane": 3.57,
    "nouveau": false,
-   "vues_gagnees": 47525
+   "vues_gagnees": 46341
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -856,14 +856,14 @@
    "titre": "Et si tu était née avec le Sharingan, le Byakugan et le Rinnegan dans la vrai vie ?",
    "publie": "2026-12-02",
    "duree_min": 11.3,
-   "vues": 350701,
-   "vues_jour": 13632,
+   "vues": 350857,
+   "vues_jour": 13480,
    "likes": 1788,
    "commentaires": 36,
    "tags": [],
-   "x_mediane": 9.88,
+   "x_mediane": 9.83,
    "nouveau": false,
-   "vues_gagnees": 13091
+   "vues_gagnees": 12600
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -871,14 +871,14 @@
    "titre": "Et si tu naissais avec des YEUX à 1 chance sur un MILLIARD ?",
    "publie": "2026-12-13",
    "duree_min": 14.4,
-   "vues": 186793,
-   "vues_jour": 12702,
-   "likes": 1120,
+   "vues": 187313,
+   "vues_jour": 12482,
+   "likes": 1121,
    "commentaires": 31,
    "tags": [],
-   "x_mediane": 5.26,
+   "x_mediane": 5.25,
    "nouveau": false,
-   "vues_gagnees": 24299
+   "vues_gagnees": 23927
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -886,14 +886,14 @@
    "titre": "Et si tu était le SEUL GARÇON d'une tribu d'AMAZONES ?",
    "publie": "2026-11-28",
    "duree_min": 14.6,
-   "vues": 373255,
-   "vues_jour": 12574,
-   "likes": 3900,
-   "commentaires": 151,
+   "vues": 373749,
+   "vues_jour": 12464,
+   "likes": 3909,
+   "commentaires": 152,
    "tags": [],
    "x_mediane": 4.7,
    "nouveau": false,
-   "vues_gagnees": 22111
+   "vues_gagnees": 21295
   },
   {
    "chaine": "@TOI-Histoire",
@@ -901,9 +901,9 @@
    "titre": "BLOQUÉ avec Ta VOISINE Dans Un Ascenseur, voici ce qu'il s'est passé...",
    "publie": "2026-12-04",
    "duree_min": 12.5,
-   "vues": 288756,
-   "vues_jour": 12213,
-   "likes": 772,
+   "vues": 295715,
+   "vues_jour": 12350,
+   "likes": 783,
    "commentaires": 43,
    "tags": [
     "MrCoolBoy",
@@ -918,9 +918,9 @@
     "Et si ta CRUSH faisait TOUT ce que tu Fais ?",
     "Et si ta CRUSH ressentait TOUT ce que tu ressens ?"
    ],
-   "x_mediane": 0.18,
+   "x_mediane": 0.19,
    "nouveau": false,
-   "vues_gagnees": 135085
+   "vues_gagnees": 138293
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -928,14 +928,14 @@
    "titre": "Et si tu t'entraînais 10 ans sous une gravité 1 000 fois supérieure ?",
    "publie": "2026-12-16",
    "duree_min": 24.5,
-   "vues": 141903,
-   "vues_jour": 12145,
-   "likes": 1239,
+   "vues": 142203,
+   "vues_jour": 11865,
+   "likes": 1240,
    "commentaires": 31,
    "tags": [],
    "x_mediane": 1.79,
    "nouveau": false,
-   "vues_gagnees": 33640
+   "vues_gagnees": 31830
   },
   {
    "chaine": "@TOI-Histoire",
@@ -943,9 +943,9 @@
    "titre": "Et Si Toi Et Ta CRUSH était Coincé Dans Une TENTE ?",
    "publie": "2026-11-29",
    "duree_min": 14.3,
-   "vues": 327317,
-   "vues_jour": 11429,
-   "likes": 1578,
+   "vues": 334767,
+   "vues_jour": 11567,
+   "likes": 1606,
    "commentaires": 88,
    "tags": [
     "MrCoolBoy",
@@ -962,7 +962,7 @@
    ],
    "x_mediane": 0.21,
    "nouveau": false,
-   "vues_gagnees": 127883
+   "vues_gagnees": 132010
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -970,14 +970,14 @@
    "titre": "Ils la HARCELAIENT parce qu’elle était PAUVRE… Mais elle était secrètement MILLIONNAIRE !",
    "publie": "2026-12-04",
    "duree_min": 10.5,
-   "vues": 231645,
-   "vues_jour": 9763,
-   "likes": 1346,
+   "vues": 233800,
+   "vues_jour": 9731,
+   "likes": 1358,
    "commentaires": 27,
    "tags": [],
-   "x_mediane": 6.53,
+   "x_mediane": 6.55,
    "nouveau": false,
-   "vues_gagnees": 26655
+   "vues_gagnees": 28088
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -985,14 +985,14 @@
    "titre": "Et si la JOROGUMO était ta MÈRE ?",
    "publie": "2026-12-20",
    "duree_min": 10.1,
-   "vues": 74600,
-   "vues_jour": 9682,
-   "likes": 488,
+   "vues": 74804,
+   "vues_jour": 9343,
+   "likes": 493,
    "commentaires": 13,
    "tags": [],
-   "x_mediane": 1.81,
+   "x_mediane": 2.01,
    "nouveau": false,
-   "vues_gagnees": 59434
+   "vues_gagnees": 53049
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1000,29 +1000,14 @@
    "titre": "Et si tu avais une chance INFINIE en prison ?",
    "publie": "2026-12-06",
    "duree_min": 14.3,
-   "vues": 176820,
-   "vues_jour": 8146,
-   "likes": 1010,
+   "vues": 176993,
+   "vues_jour": 8043,
+   "likes": 1012,
    "commentaires": 25,
    "tags": [],
    "x_mediane": 2.23,
    "nouveau": false,
-   "vues_gagnees": 14933
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "CB5ITs2sXAI",
-   "titre": "Et si tu avais un QI infini aux échecs ?",
-   "publie": "2026-12-15",
-   "duree_min": 23.4,
-   "vues": 99240,
-   "vues_jour": 7837,
-   "likes": 754,
-   "commentaires": 46,
-   "tags": [],
-   "x_mediane": 2.8,
-   "nouveau": false,
-   "vues_gagnees": 31513
+   "vues_gagnees": 14765
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1030,14 +1015,29 @@
    "titre": "Et Si Tu Renaissait en le Bébé de ta Prof ?",
    "publie": "2026-12-02",
    "duree_min": 12.9,
-   "vues": 199971,
-   "vues_jour": 7786,
-   "likes": 962,
+   "vues": 200309,
+   "vues_jour": 7708,
+   "likes": 965,
    "commentaires": 13,
    "tags": [],
-   "x_mediane": 6.64,
+   "x_mediane": 6.63,
    "nouveau": false,
-   "vues_gagnees": 20785
+   "vues_gagnees": 20282
+  },
+  {
+   "chaine": "@MrCrazyAce2",
+   "id": "CB5ITs2sXAI",
+   "titre": "Et si tu avais un QI infini aux échecs ?",
+   "publie": "2026-12-15",
+   "duree_min": 23.4,
+   "vues": 99615,
+   "vues_jour": 7684,
+   "likes": 759,
+   "commentaires": 46,
+   "tags": [],
+   "x_mediane": 2.79,
+   "nouveau": false,
+   "vues_gagnees": 30898
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1045,29 +1045,14 @@
    "titre": "Et si tu COMPRENAIS TOUS les ANIMAUX ?",
    "publie": "2026-12-13",
    "duree_min": 14.8,
-   "vues": 111288,
-   "vues_jour": 7557,
-   "likes": 723,
+   "vues": 111407,
+   "vues_jour": 7414,
+   "likes": 725,
    "commentaires": 11,
    "tags": [],
-   "x_mediane": 2.7,
+   "x_mediane": 2.99,
    "nouveau": false,
-   "vues_gagnees": 13652
-  },
-  {
-   "chaine": "@Ton_Histoire99",
-   "id": "0vhPRhxFbiU",
-   "titre": "Et si tu débloquais 1 % de PUISSANCE en plus CHAQUE MATIN ?",
-   "publie": "2026-12-21",
-   "duree_min": 22.5,
-   "vues": 49005,
-   "vues_jour": 7331,
-   "likes": 343,
-   "commentaires": 39,
-   "tags": [],
-   "x_mediane": 0.62,
-   "nouveau": true,
-   "vues_gagnees": 49005
+   "vues_gagnees": 12976
   },
   {
    "chaine": "@TOI-Histoire",
@@ -1075,9 +1060,9 @@
    "titre": "Quand Ta CRUSH te REGARDE, Tu Deviens INVINCIBLE...",
    "publie": "2026-12-01",
    "duree_min": 14.9,
-   "vues": 188419,
-   "vues_jour": 7072,
-   "likes": 678,
+   "vues": 192278,
+   "vues_jour": 7136,
+   "likes": 688,
    "commentaires": 23,
    "tags": [
     "MrCoolBoy",
@@ -1094,7 +1079,22 @@
    ],
    "x_mediane": 0.12,
    "nouveau": false,
-   "vues_gagnees": 80054
+   "vues_gagnees": 82171
+  },
+  {
+   "chaine": "@Ton_Histoire99",
+   "id": "0vhPRhxFbiU",
+   "titre": "Et si tu débloquais 1 % de PUISSANCE en plus CHAQUE MATIN ?",
+   "publie": "2026-12-21",
+   "duree_min": 22.5,
+   "vues": 49325,
+   "vues_jour": 7061,
+   "likes": 349,
+   "commentaires": 26,
+   "tags": [],
+   "x_mediane": 0.62,
+   "nouveau": true,
+   "vues_gagnees": 49325
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1102,14 +1102,14 @@
    "titre": "Et si tu étais le SEUL à avoir encore HONTE ?",
    "publie": "2026-12-05",
    "duree_min": 14.9,
-   "vues": 162201,
-   "vues_jour": 7015,
-   "likes": 1985,
+   "vues": 162404,
+   "vues_jour": 6933,
+   "likes": 1988,
    "commentaires": 91,
    "tags": [],
    "x_mediane": 2.04,
    "nouveau": false,
-   "vues_gagnees": 11861
+   "vues_gagnees": 11755
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1117,29 +1117,14 @@
    "titre": "Il m’a KIDNAPPÉ… Mais ma copine est une SUPER-VILAINE.",
    "publie": "2026-12-18",
    "duree_min": 10.8,
-   "vues": 67766,
-   "vues_jour": 6982,
-   "likes": 457,
+   "vues": 68022,
+   "vues_jour": 6798,
+   "likes": 460,
    "commentaires": 3,
    "tags": [],
-   "x_mediane": 1.64,
+   "x_mediane": 1.83,
    "nouveau": false,
-   "vues_gagnees": 27300
-  },
-  {
-   "chaine": "@MrGoldRush4",
-   "id": "Zw5aLpWfGxA",
-   "titre": "Et si tu étais un DIEU… élevé par des HUMAINS ?",
-   "publie": "2026-12-27",
-   "duree_min": 41.2,
-   "vues": 4321,
-   "vues_jour": 6315,
-   "likes": 90,
-   "commentaires": 5,
-   "tags": [],
-   "x_mediane": 0.14,
-   "nouveau": true,
-   "vues_gagnees": 4321
+   "vues_gagnees": 26106
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1147,14 +1132,14 @@
    "titre": "Et si tu avais des YEUX qu'1 personne sur 1 MILLIARD possède ?",
    "publie": "2026-12-10",
    "duree_min": 10.1,
-   "vues": 110916,
-   "vues_jour": 6272,
+   "vues": 110963,
+   "vues_jour": 6170,
    "likes": 531,
    "commentaires": 37,
    "tags": [],
    "x_mediane": 1.4,
    "nouveau": false,
-   "vues_gagnees": 8094
+   "vues_gagnees": 7741
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1162,14 +1147,14 @@
    "titre": "Et si le garçon le plus MOCHE de l'école revenait MÉCONNAISSABLE ?",
    "publie": "2026-12-08",
    "duree_min": 24.0,
-   "vues": 120546,
-   "vues_jour": 6124,
-   "likes": 1317,
+   "vues": 121635,
+   "vues_jour": 6086,
+   "likes": 1330,
    "commentaires": 30,
    "tags": [],
-   "x_mediane": 4.0,
+   "x_mediane": 4.03,
    "nouveau": false,
-   "vues_gagnees": 23491
+   "vues_gagnees": 23774
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1177,14 +1162,14 @@
    "titre": "Et si ta chambre RÉTRÉCISSAIT chaque NUIT passée avec ta CRUSH ?",
    "publie": "2026-12-07",
    "duree_min": 16.8,
-   "vues": 124906,
-   "vues_jour": 6026,
-   "likes": 1177,
+   "vues": 125267,
+   "vues_jour": 5957,
+   "likes": 1183,
    "commentaires": 32,
    "tags": [],
-   "x_mediane": 3.03,
+   "x_mediane": 3.37,
    "nouveau": false,
-   "vues_gagnees": 11986
+   "vues_gagnees": 12041
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1192,14 +1177,14 @@
    "titre": "Et si la fille que TOUT LE MONDE sauf TOI harcelait devenait la PLUS BELLE de l'école ?",
    "publie": "2026-11-30",
    "duree_min": 13.1,
-   "vues": 165815,
-   "vues_jour": 5999,
-   "likes": 1569,
+   "vues": 166202,
+   "vues_jour": 5948,
+   "likes": 1572,
    "commentaires": 23,
    "tags": [],
-   "x_mediane": 5.51,
+   "x_mediane": 5.5,
    "nouveau": false,
-   "vues_gagnees": 11016
+   "vues_gagnees": 11075
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1207,14 +1192,14 @@
    "titre": "Et si tu te TÉLÉPORTAIS chez ta CRUSH chaque fois que tu DORS ?",
    "publie": "2026-12-17",
    "duree_min": 28.3,
-   "vues": 63823,
-   "vues_jour": 5997,
-   "likes": 683,
+   "vues": 64104,
+   "vues_jour": 5857,
+   "likes": 689,
    "commentaires": 6,
    "tags": [],
    "x_mediane": 2.12,
    "nouveau": false,
-   "vues_gagnees": 20301
+   "vues_gagnees": 19184
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1222,14 +1207,29 @@
    "titre": "Et si tu avait 1% de la force de SAITAMA ?",
    "publie": "2026-12-02",
    "duree_min": 14.6,
-   "vues": 149984,
-   "vues_jour": 5863,
+   "vues": 150026,
+   "vues_jour": 5796,
    "likes": 1011,
    "commentaires": 58,
    "tags": [],
    "x_mediane": 1.89,
    "nouveau": false,
-   "vues_gagnees": 3916
+   "vues_gagnees": 3723
+  },
+  {
+   "chaine": "@MrGoldRush4",
+   "id": "Zw5aLpWfGxA",
+   "titre": "Et si tu étais un DIEU… élevé par des HUMAINS ?",
+   "publie": "2026-12-27",
+   "duree_min": 41.2,
+   "vues": 5517,
+   "vues_jour": 5599,
+   "likes": 126,
+   "commentaires": 6,
+   "tags": [],
+   "x_mediane": 0.18,
+   "nouveau": true,
+   "vues_gagnees": 5517
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1237,14 +1237,14 @@
    "titre": "Et si tu portais des poids de 500 tonnes pendant 10 ans ?",
    "publie": "2026-12-14",
    "duree_min": 30.2,
-   "vues": 72265,
-   "vues_jour": 5305,
-   "likes": 596,
+   "vues": 72476,
+   "vues_jour": 5205,
+   "likes": 598,
    "commentaires": 26,
    "tags": [],
-   "x_mediane": 1.75,
+   "x_mediane": 1.95,
    "nouveau": false,
-   "vues_gagnees": 14686
+   "vues_gagnees": 14044
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1252,14 +1252,14 @@
    "titre": "Et si tu voyais un FIL ROUGE entre ceux qui se sont EMBRASSÉS ?",
    "publie": "2026-12-08",
    "duree_min": 23.5,
-   "vues": 103387,
-   "vues_jour": 5247,
-   "likes": 765,
+   "vues": 103751,
+   "vues_jour": 5186,
+   "likes": 767,
    "commentaires": 28,
    "tags": [],
    "x_mediane": 2.91,
    "nouveau": false,
-   "vues_gagnees": 12422
+   "vues_gagnees": 12472
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1267,29 +1267,14 @@
    "titre": "Et si Toi et Ta CRUSH Renaissait JUMEAUX ?",
    "publie": "2026-11-28",
    "duree_min": 13.2,
-   "vues": 137488,
-   "vues_jour": 4635,
-   "likes": 728,
+   "vues": 137594,
+   "vues_jour": 4592,
+   "likes": 730,
    "commentaires": 16,
    "tags": [],
    "x_mediane": 4.56,
    "nouveau": false,
-   "vues_gagnees": 6291
-  },
-  {
-   "chaine": "@Ton_Histoire99",
-   "id": "XG9CzogF3V0",
-   "titre": "Et si tu devenais le MÉCHANT que l’HUMANITÉ mérite ?",
-   "publie": "2026-12-20",
-   "duree_min": 21.1,
-   "vues": 33677,
-   "vues_jour": 4382,
-   "likes": 578,
-   "commentaires": 22,
-   "tags": [],
-   "x_mediane": 0.42,
-   "nouveau": false,
-   "vues_gagnees": 21530
+   "vues_gagnees": 6085
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1297,14 +1282,29 @@
    "titre": "Et si ta PIRE ENNEMIE ne pouvait plus te MENTIR pendant une NUIT ?",
    "publie": "2026-12-09",
    "duree_min": 19.0,
-   "vues": 80211,
-   "vues_jour": 4298,
-   "likes": 600,
+   "vues": 80291,
+   "vues_jour": 4234,
+   "likes": 601,
    "commentaires": 31,
    "tags": [],
-   "x_mediane": 2.26,
+   "x_mediane": 2.25,
    "nouveau": false,
-   "vues_gagnees": 8217
+   "vues_gagnees": 7831
+  },
+  {
+   "chaine": "@Ton_Histoire99",
+   "id": "XG9CzogF3V0",
+   "titre": "Et si tu devenais le MÉCHANT que l’HUMANITÉ mérite ?",
+   "publie": "2026-12-20",
+   "duree_min": 21.1,
+   "vues": 33741,
+   "vues_jour": 4225,
+   "likes": 581,
+   "commentaires": 22,
+   "tags": [],
+   "x_mediane": 0.42,
+   "nouveau": false,
+   "vues_gagnees": 19174
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1312,14 +1312,14 @@
    "titre": "Et si ta CRUSH ressentait TOUT ce que tu PENSES ?",
    "publie": "2026-11-29",
    "duree_min": 13.6,
-   "vues": 120819,
-   "vues_jour": 4209,
-   "likes": 1082,
+   "vues": 121000,
+   "vues_jour": 4172,
+   "likes": 1085,
    "commentaires": 28,
    "tags": [],
    "x_mediane": 4.01,
    "nouveau": false,
-   "vues_gagnees": 4821
+   "vues_gagnees": 4880
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1327,14 +1327,14 @@
    "titre": "Et si tu étais le seul garçon sur une planète de filles ?",
    "publie": "2026-12-14",
    "duree_min": 16.5,
-   "vues": 55493,
-   "vues_jour": 4055,
-   "likes": 718,
+   "vues": 55844,
+   "vues_jour": 3993,
+   "likes": 724,
    "commentaires": 24,
    "tags": [],
    "x_mediane": 0.7,
    "nouveau": false,
-   "vues_gagnees": 10510
+   "vues_gagnees": 10059
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1342,44 +1342,14 @@
    "titre": "Ta CRUSH te croit FAIBLE mais en réalité tu es le garçon le PLUS FORT du MONDE !",
    "publie": "2026-12-03",
    "duree_min": 13.1,
-   "vues": 97361,
-   "vues_jour": 3934,
-   "likes": 553,
+   "vues": 97392,
+   "vues_jour": 3888,
+   "likes": 554,
    "commentaires": 17,
    "tags": [],
-   "x_mediane": 2.36,
+   "x_mediane": 2.62,
    "nouveau": false,
-   "vues_gagnees": 1631
-  },
-  {
-   "chaine": "@MrGoldRush4",
-   "id": "_g25KMwy2Q0",
-   "titre": "Et si tu étais NÉ avec des POIDS de 450 KILOS ?",
-   "publie": "2026-12-11",
-   "duree_min": 14.5,
-   "vues": 63985,
-   "vues_jour": 3830,
-   "likes": 399,
-   "commentaires": 3,
-   "tags": [],
-   "x_mediane": 2.12,
-   "nouveau": false,
-   "vues_gagnees": 715
-  },
-  {
-   "chaine": "@Ton_Histoire99",
-   "id": "9ul6TMlLLk0",
-   "titre": "Et si tu devenais un SUPER-VILAIN ?",
-   "publie": "2026-12-12",
-   "duree_min": 29.7,
-   "vues": 60097,
-   "vues_jour": 3827,
-   "likes": 719,
-   "commentaires": 27,
-   "tags": [],
-   "x_mediane": 0.76,
-   "nouveau": false,
-   "vues_gagnees": 10009
+   "vues_gagnees": 1593
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1387,29 +1357,44 @@
    "titre": "Et si ta CRUSH pouvait te CUSTOMISER ?",
    "publie": "2026-12-01",
    "duree_min": 14.8,
-   "vues": 101751,
-   "vues_jour": 3813,
-   "likes": 773,
+   "vues": 102035,
+   "vues_jour": 3781,
+   "likes": 775,
    "commentaires": 31,
    "tags": [],
    "x_mediane": 1.28,
    "nouveau": false,
-   "vues_gagnees": 8483
+   "vues_gagnees": 8531
+  },
+  {
+   "chaine": "@MrGoldRush4",
+   "id": "_g25KMwy2Q0",
+   "titre": "Et si tu étais NÉ avec des POIDS de 450 KILOS ?",
+   "publie": "2026-12-11",
+   "duree_min": 14.5,
+   "vues": 63995,
+   "vues_jour": 3763,
+   "likes": 399,
+   "commentaires": 3,
+   "tags": [],
+   "x_mediane": 2.12,
+   "nouveau": false,
+   "vues_gagnees": 697
   },
   {
    "chaine": "@Ton_Histoire99",
-   "id": "tJJBer69x3A",
-   "titre": "Et si tu GRANDISSAIS avec seulement 5 % d’OXYGÈNE ?",
-   "publie": "2026-12-26",
-   "duree_min": 17.5,
-   "vues": 6294,
-   "vues_jour": 3737,
-   "likes": 97,
-   "commentaires": 3,
+   "id": "9ul6TMlLLk0",
+   "titre": "Et si tu devenais un SUPER-VILAIN ?",
+   "publie": "2026-12-12",
+   "duree_min": 29.7,
+   "vues": 60219,
+   "vues_jour": 3762,
+   "likes": 721,
+   "commentaires": 27,
    "tags": [],
-   "x_mediane": 0.08,
-   "nouveau": true,
-   "vues_gagnees": 6294
+   "x_mediane": 0.76,
+   "nouveau": false,
+   "vues_gagnees": 9731
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1417,14 +1402,29 @@
    "titre": "Et Si Tu Pouvais Customiser Ta CRUSH ?",
    "publie": "2026-12-02",
    "duree_min": 13.5,
-   "vues": 94272,
-   "vues_jour": 3659,
-   "likes": 1239,
+   "vues": 94437,
+   "vues_jour": 3623,
+   "likes": 1241,
    "commentaires": 33,
    "tags": [],
-   "x_mediane": 2.29,
+   "x_mediane": 2.54,
    "nouveau": false,
-   "vues_gagnees": 5838
+   "vues_gagnees": 5746
+  },
+  {
+   "chaine": "@Ton_Histoire99",
+   "id": "tJJBer69x3A",
+   "titre": "Et si tu GRANDISSAIS avec seulement 5 % d’OXYGÈNE ?",
+   "publie": "2026-12-26",
+   "duree_min": 17.5,
+   "vues": 6615,
+   "vues_jour": 3332,
+   "likes": 102,
+   "commentaires": 3,
+   "tags": [],
+   "x_mediane": 0.08,
+   "nouveau": true,
+   "vues_gagnees": 6615
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1432,44 +1432,14 @@
    "titre": "Et si la statue de la Liberté prenait vie et te choisissait ?",
    "publie": "2026-12-14",
    "duree_min": 6.0,
-   "vues": 41281,
-   "vues_jour": 3026,
+   "vues": 41313,
+   "vues_jour": 2963,
    "likes": 177,
    "commentaires": 3,
    "tags": [],
    "x_mediane": 1.16,
    "nouveau": false,
-   "vues_gagnees": 11678
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "hl1TySe04Cw",
-   "titre": "J’ai HÉBERGÉ une fille SANS ABRI… elle était MILLIONNAIRE",
-   "publie": "2026-12-27",
-   "duree_min": 16.0,
-   "vues": 1851,
-   "vues_jour": 2790,
-   "likes": 44,
-   "commentaires": 0,
-   "tags": [],
-   "x_mediane": 0.05,
-   "nouveau": true,
-   "vues_gagnees": 1851
-  },
-  {
-   "chaine": "@Ton_Histoire99",
-   "id": "yEJECNeAGFM",
-   "titre": "Et si tu DEVENAIS le MÉCHANT que l’humanité MÉRITE ? (PARTIE 2)",
-   "publie": "2026-12-27",
-   "duree_min": 19.4,
-   "vues": 1753,
-   "vues_jour": 2727,
-   "likes": 61,
-   "commentaires": 6,
-   "tags": [],
-   "x_mediane": 0.02,
-   "nouveau": true,
-   "vues_gagnees": 1753
+   "vues_gagnees": 10919
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1477,14 +1447,14 @@
    "titre": "Et si tu étais inscrit par erreur dans une université pour dieux ?",
    "publie": "2026-12-14",
    "duree_min": 23.6,
-   "vues": 36773,
-   "vues_jour": 2691,
-   "likes": 560,
+   "vues": 36870,
+   "vues_jour": 2640,
+   "likes": 563,
    "commentaires": 22,
    "tags": [],
    "x_mediane": 1.22,
    "nouveau": false,
-   "vues_gagnees": 5868
+   "vues_gagnees": 5506
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1492,29 +1462,14 @@
    "titre": "UN SEUL sac de couchage dans l'ESPACE… avec ta CRUSH",
    "publie": "2026-12-11",
    "duree_min": 11.3,
-   "vues": 44264,
-   "vues_jour": 2656,
-   "likes": 258,
+   "vues": 44323,
+   "vues_jour": 2613,
+   "likes": 259,
    "commentaires": 7,
    "tags": [],
-   "x_mediane": 1.25,
+   "x_mediane": 1.24,
    "nouveau": false,
-   "vues_gagnees": 5529
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "jWbIjd54C5Q",
-   "titre": "Imagine si... TON CHAT se Transformait en FILLE ?",
-   "publie": "2026-11-28",
-   "duree_min": 10.9,
-   "vues": 77591,
-   "vues_jour": 2603,
-   "likes": 921,
-   "commentaires": 31,
-   "tags": [],
-   "x_mediane": 2.19,
-   "nouveau": false,
-   "vues_gagnees": 5826
+   "vues_gagnees": 5265
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1522,29 +1477,14 @@
    "titre": "Et si tu ressentais TOUT ce que ressent ta crush ?",
    "publie": "2026-12-06",
    "duree_min": 13.7,
-   "vues": 55487,
-   "vues_jour": 2564,
-   "likes": 634,
+   "vues": 55559,
+   "vues_jour": 2532,
+   "likes": 636,
    "commentaires": 15,
    "tags": [],
-   "x_mediane": 1.35,
+   "x_mediane": 1.49,
    "nouveau": false,
-   "vues_gagnees": 4139
-  },
-  {
-   "chaine": "@MrGoldRush4",
-   "id": "ZT8Mu8rt5CM",
-   "titre": "Et si tu REMONTAIS le temps pour enfin TENIR TÊTE à ton PÈRE ?",
-   "publie": "2026-12-20",
-   "duree_min": 18.8,
-   "vues": 19482,
-   "vues_jour": 2549,
-   "likes": 182,
-   "commentaires": 4,
-   "tags": [],
-   "x_mediane": 0.65,
-   "nouveau": false,
-   "vues_gagnees": 11087
+   "vues_gagnees": 4102
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1552,14 +1492,59 @@
    "titre": "Et si tu étais MENOTTÉ a ta CRUSH pendant 24 Heures ?\"",
    "publie": "2026-11-29",
    "duree_min": 13.1,
-   "vues": 73150,
-   "vues_jour": 2546,
+   "vues": 73205,
+   "vues_jour": 2522,
    "likes": 806,
    "commentaires": 24,
    "tags": [],
-   "x_mediane": 1.78,
+   "x_mediane": 1.97,
    "nouveau": false,
-   "vues_gagnees": 2209
+   "vues_gagnees": 2240
+  },
+  {
+   "chaine": "@MrCrazyAce2",
+   "id": "hl1TySe04Cw",
+   "titre": "J’ai HÉBERGÉ une fille SANS ABRI… elle était MILLIONNAIRE",
+   "publie": "2026-12-27",
+   "duree_min": 16.0,
+   "vues": 2385,
+   "vues_jour": 2473,
+   "likes": 55,
+   "commentaires": 0,
+   "tags": [],
+   "x_mediane": 0.07,
+   "nouveau": true,
+   "vues_gagnees": 2385
+  },
+  {
+   "chaine": "@MrGoldRush4",
+   "id": "ZT8Mu8rt5CM",
+   "titre": "Et si tu REMONTAIS le temps pour enfin TENIR TÊTE à ton PÈRE ?",
+   "publie": "2026-12-20",
+   "duree_min": 18.8,
+   "vues": 19499,
+   "vues_jour": 2455,
+   "likes": 183,
+   "commentaires": 4,
+   "tags": [],
+   "x_mediane": 0.65,
+   "nouveau": false,
+   "vues_gagnees": 8974
+  },
+  {
+   "chaine": "@Ton_Histoire99",
+   "id": "yEJECNeAGFM",
+   "titre": "Et si tu DEVENAIS le MÉCHANT que l’humanité MÉRITE ? (PARTIE 2)",
+   "publie": "2026-12-27",
+   "duree_min": 19.4,
+   "vues": 2212,
+   "vues_jour": 2343,
+   "likes": 73,
+   "commentaires": 6,
+   "tags": [],
+   "x_mediane": 0.03,
+   "nouveau": true,
+   "vues_gagnees": 2212
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1567,29 +1552,14 @@
    "titre": "Mon MEILLEUR POTE d'Internet était en fait une FILLE",
    "publie": "2026-12-10",
    "duree_min": 10.8,
-   "vues": 40984,
-   "vues_jour": 2315,
-   "likes": 449,
+   "vues": 41083,
+   "vues_jour": 2282,
+   "likes": 450,
    "commentaires": 16,
    "tags": [],
    "x_mediane": 1.36,
    "nouveau": false,
-   "vues_gagnees": 5477
-  },
-  {
-   "chaine": "@MrGoldRush4",
-   "id": "-VMkoocA90Q",
-   "titre": "Et si PERSONNE n’avait jamais vu ton VISAGE ?",
-   "publie": "2026-12-24",
-   "duree_min": 22.4,
-   "vues": 8298,
-   "vues_jour": 2278,
-   "likes": 113,
-   "commentaires": 9,
-   "tags": [],
-   "x_mediane": 0.28,
-   "nouveau": true,
-   "vues_gagnees": 8298
+   "vues_gagnees": 5320
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1597,14 +1567,29 @@
    "titre": "Et si tu avais un QI INFINI enfermé dans un BUNKER ?",
    "publie": "2026-12-08",
    "duree_min": 19.6,
-   "vues": 42816,
-   "vues_jour": 2177,
-   "likes": 340,
+   "vues": 42870,
+   "vues_jour": 2147,
+   "likes": 341,
    "commentaires": 7,
    "tags": [],
    "x_mediane": 0.54,
    "nouveau": false,
-   "vues_gagnees": 2927
+   "vues_gagnees": 2930
+  },
+  {
+   "chaine": "@MrGoldRush4",
+   "id": "-VMkoocA90Q",
+   "titre": "Et si PERSONNE n’avait jamais vu ton VISAGE ?",
+   "publie": "2026-12-24",
+   "duree_min": 22.4,
+   "vues": 8372,
+   "vues_jour": 2123,
+   "likes": 114,
+   "commentaires": 9,
+   "tags": [],
+   "x_mediane": 0.28,
+   "nouveau": true,
+   "vues_gagnees": 8372
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1612,14 +1597,14 @@
    "titre": "Et si ton SAC À DOS pesait 1 KILO de plus CHAQUE JOUR depuis ta naissance ?",
    "publie": "2026-12-19",
    "duree_min": 13.8,
-   "vues": 18602,
-   "vues_jour": 2137,
+   "vues": 18670,
+   "vues_jour": 2073,
    "likes": 89,
    "commentaires": 3,
    "tags": [],
-   "x_mediane": 0.45,
+   "x_mediane": 0.5,
    "nouveau": false,
-   "vues_gagnees": 8533
+   "vues_gagnees": 8106
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1627,14 +1612,14 @@
    "titre": "La fille MILLIONNAIRE est tombée amoureuse de son MAJORDOME",
    "publie": "2026-12-10",
    "duree_min": 17.8,
-   "vues": 37146,
-   "vues_jour": 2096,
-   "likes": 374,
+   "vues": 37216,
+   "vues_jour": 2064,
+   "likes": 375,
    "commentaires": 8,
    "tags": [],
-   "x_mediane": 0.9,
+   "x_mediane": 1.0,
    "nouveau": false,
-   "vues_gagnees": 4522
+   "vues_gagnees": 4459
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1642,59 +1627,14 @@
    "titre": "Et si ta CRUSH était SECRÈTEMENT une PRINCESSE ?",
    "publie": "2026-12-10",
    "duree_min": 15.8,
-   "vues": 36319,
-   "vues_jour": 2056,
-   "likes": 441,
+   "vues": 36420,
+   "vues_jour": 2027,
+   "likes": 442,
    "commentaires": 20,
    "tags": [],
    "x_mediane": 1.02,
    "nouveau": false,
-   "vues_gagnees": 5024
-  },
-  {
-   "chaine": "@MrLuckyGuy3",
-   "id": "zmchWFFKyec",
-   "titre": "Et Si Tu Était Un Bébé Mais Que Tu COMPRENAIT TOUT ?",
-   "publie": "2026-11-28",
-   "duree_min": 11.2,
-   "vues": 58036,
-   "vues_jour": 1952,
-   "likes": 333,
-   "commentaires": 13,
-   "tags": [],
-   "x_mediane": 1.41,
-   "nouveau": false,
-   "vues_gagnees": 1088
-  },
-  {
-   "chaine": "@MrLuckyGuy3",
-   "id": "qRKPz2RC9_c",
-   "titre": "Et si ton GRAND-PÈRE t’avait MENTI sur la FORCE des HUMAINS ?",
-   "publie": "2026-12-27",
-   "duree_min": 11.7,
-   "vues": 1324,
-   "vues_jour": 1877,
-   "likes": 23,
-   "commentaires": 0,
-   "tags": [],
-   "x_mediane": 0.03,
-   "nouveau": true,
-   "vues_gagnees": 1324
-  },
-  {
-   "chaine": "@MrLuckyGuy3",
-   "id": "3BVZ0sZBUnU",
-   "titre": "Et si tu n’entraînais que ton CORPS à l’ÉCOLE DE MAGIE ?",
-   "publie": "2026-12-21",
-   "duree_min": 20.0,
-   "vues": 12559,
-   "vues_jour": 1873,
-   "likes": 136,
-   "commentaires": 5,
-   "tags": [],
-   "x_mediane": 0.3,
-   "nouveau": true,
-   "vues_gagnees": 12559
+   "vues_gagnees": 5006
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1702,14 +1642,29 @@
    "titre": "Et si tu simulais 100 ANS d’entraînement en 1 JOUR ?",
    "publie": "2026-12-18",
    "duree_min": 15.7,
-   "vues": 17992,
-   "vues_jour": 1862,
+   "vues": 18007,
+   "vues_jour": 1807,
    "likes": 173,
    "commentaires": 3,
    "tags": [],
-   "x_mediane": 0.51,
+   "x_mediane": 0.5,
    "nouveau": false,
-   "vues_gagnees": 2938
+   "vues_gagnees": 2698
+  },
+  {
+   "chaine": "@MrLuckyGuy3",
+   "id": "3BVZ0sZBUnU",
+   "titre": "Et si tu n’entraînais que ton CORPS à l’ÉCOLE DE MAGIE ?",
+   "publie": "2026-12-21",
+   "duree_min": 20.0,
+   "vues": 12590,
+   "vues_jour": 1797,
+   "likes": 137,
+   "commentaires": 5,
+   "tags": [],
+   "x_mediane": 0.34,
+   "nouveau": true,
+   "vues_gagnees": 12590
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1717,44 +1672,14 @@
    "titre": "Et si tu ÉVOLUAIS de 10 000 ANS à chaque NUIT ?",
    "publie": "2026-12-19",
    "duree_min": 11.1,
-   "vues": 15879,
-   "vues_jour": 1828,
-   "likes": 161,
+   "vues": 15958,
+   "vues_jour": 1776,
+   "likes": 162,
    "commentaires": 7,
    "tags": [],
    "x_mediane": 0.2,
    "nouveau": false,
-   "vues_gagnees": 4980
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "-DFfWvKu2Y0",
-   "titre": "Et si 2 FILLES GÉANTES se BATTAIENT pour TOI ?",
-   "publie": "2026-12-26",
-   "duree_min": 13.3,
-   "vues": 2856,
-   "vues_jour": 1717,
-   "likes": 46,
-   "commentaires": 1,
-   "tags": [],
-   "x_mediane": 0.08,
-   "nouveau": true,
-   "vues_gagnees": 2856
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "8k2L7SefKIA",
-   "titre": "Et si ta copine était une super-vilaine ?",
-   "publie": "2026-12-16",
-   "duree_min": 16.0,
-   "vues": 19609,
-   "vues_jour": 1681,
-   "likes": 228,
-   "commentaires": 13,
-   "tags": [],
-   "x_mediane": 0.55,
-   "nouveau": false,
-   "vues_gagnees": 4066
+   "vues_gagnees": 4861
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1762,14 +1687,29 @@
    "titre": "Et si ta CRUSH devait passer la NUIT chez TOI ?",
    "publie": "2026-12-07",
    "duree_min": 12.8,
-   "vues": 34645,
-   "vues_jour": 1677,
-   "likes": 366,
+   "vues": 34985,
+   "vues_jour": 1669,
+   "likes": 370,
    "commentaires": 19,
    "tags": [],
    "x_mediane": 0.98,
    "nouveau": false,
-   "vues_gagnees": 9195
+   "vues_gagnees": 9394
+  },
+  {
+   "chaine": "@MrCrazyAce2",
+   "id": "8k2L7SefKIA",
+   "titre": "Et si ta copine était une super-vilaine ?",
+   "publie": "2026-12-16",
+   "duree_min": 16.0,
+   "vues": 19633,
+   "vues_jour": 1641,
+   "likes": 229,
+   "commentaires": 13,
+   "tags": [],
+   "x_mediane": 0.55,
+   "nouveau": false,
+   "vues_gagnees": 3922
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1777,14 +1717,14 @@
    "titre": "Et si tu CUISINAIS mieux que N’IMPORTE QUEL CHEF au monde ?",
    "publie": "2026-12-19",
    "duree_min": 21.2,
-   "vues": 14223,
-   "vues_jour": 1642,
+   "vues": 14237,
+   "vues_jour": 1588,
    "likes": 152,
    "commentaires": 8,
    "tags": [],
    "x_mediane": 0.4,
    "nouveau": false,
-   "vues_gagnees": 4729
+   "vues_gagnees": 4588
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1792,14 +1732,14 @@
    "titre": "Et si tu étais né SANS POUVOIR… mais IMMUNISÉ contre TOUS les pouvoirs ?",
    "publie": "2026-12-22",
    "duree_min": 22.8,
-   "vues": 9260,
-   "vues_jour": 1641,
-   "likes": 131,
+   "vues": 9350,
+   "vues_jour": 1573,
+   "likes": 135,
    "commentaires": 3,
    "tags": [],
    "x_mediane": 0.31,
    "nouveau": true,
-   "vues_gagnees": 9260
+   "vues_gagnees": 9350
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1807,29 +1747,29 @@
    "titre": "Et si tu renaissais en PETIT FRÈRE de ta CRUSH ?",
    "publie": "2026-12-05",
    "duree_min": 14.4,
-   "vues": 34281,
-   "vues_jour": 1513,
-   "likes": 316,
+   "vues": 34308,
+   "vues_jour": 1494,
+   "likes": 317,
    "commentaires": 9,
    "tags": [],
    "x_mediane": 1.14,
    "nouveau": false,
-   "vues_gagnees": 1928
+   "vues_gagnees": 1888
   },
   {
-   "chaine": "@MrGoldRush4",
-   "id": "Ihgj3nnnPF8",
-   "titre": "Et si PERSONNE ne pouvait te dire NON ?",
+   "chaine": "@MrCrazyAce2",
+   "id": "-DFfWvKu2Y0",
+   "titre": "Et si 2 FILLES GÉANTES se BATTAIENT pour TOI ?",
    "publie": "2026-12-26",
-   "duree_min": 10.6,
-   "vues": 2454,
-   "vues_jour": 1494,
-   "likes": 31,
+   "duree_min": 13.3,
+   "vues": 2908,
+   "vues_jour": 1480,
+   "likes": 47,
    "commentaires": 1,
    "tags": [],
    "x_mediane": 0.08,
    "nouveau": true,
-   "vues_gagnees": 2454
+   "vues_gagnees": 2908
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1837,14 +1777,29 @@
    "titre": "Et si ton CORPS s’adaptait à TOUT ce qui te TUE ?",
    "publie": "2026-12-17",
    "duree_min": 25.6,
-   "vues": 15917,
-   "vues_jour": 1490,
+   "vues": 15933,
+   "vues_jour": 1450,
    "likes": 220,
    "commentaires": 14,
    "tags": [],
    "x_mediane": 0.2,
    "nouveau": false,
-   "vues_gagnees": 2629
+   "vues_gagnees": 2479
+  },
+  {
+   "chaine": "@MrLuckyGuy3",
+   "id": "qRKPz2RC9_c",
+   "titre": "Et si ton GRAND-PÈRE t’avait MENTI sur la FORCE des HUMAINS ?",
+   "publie": "2026-12-27",
+   "duree_min": 11.7,
+   "vues": 1421,
+   "vues_jour": 1412,
+   "likes": 26,
+   "commentaires": 0,
+   "tags": [],
+   "x_mediane": 0.04,
+   "nouveau": true,
+   "vues_gagnees": 1421
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -1852,29 +1807,14 @@
    "titre": "Et si une INCONNUE te payait 100 000 $ par MOIS pour l'ÉPOUSER ?",
    "publie": "2026-12-12",
    "duree_min": 12.1,
-   "vues": 22392,
-   "vues_jour": 1428,
+   "vues": 22437,
+   "vues_jour": 1404,
    "likes": 175,
    "commentaires": 5,
    "tags": [],
    "x_mediane": 0.63,
    "nouveau": false,
-   "vues_gagnees": 3488
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "3SDG7lEkcDw",
-   "titre": "Et si tu devenais 3D dans un MONDE à 1 DIMENSION ?",
-   "publie": "2026-12-20",
-   "duree_min": 10.6,
-   "vues": 10802,
-   "vues_jour": 1409,
-   "likes": 72,
-   "commentaires": 5,
-   "tags": [],
-   "x_mediane": 0.3,
-   "nouveau": false,
-   "vues_gagnees": 6863
+   "vues_gagnees": 3391
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1882,14 +1822,14 @@
    "titre": "Et si Tu Renaissais en le Bébé de ton EX ?",
    "publie": "2026-12-04",
    "duree_min": 13.8,
-   "vues": 33332,
-   "vues_jour": 1402,
+   "vues": 33361,
+   "vues_jour": 1386,
    "likes": 336,
    "commentaires": 7,
    "tags": [],
    "x_mediane": 0.42,
    "nouveau": false,
-   "vues_gagnees": 2205
+   "vues_gagnees": 2184
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -1897,14 +1837,14 @@
    "titre": "Et si ton HARCELEUSE était secrètement AMOUREUSE de TOI ?",
    "publie": "2026-11-29",
    "duree_min": 13.4,
-   "vues": 40053,
-   "vues_jour": 1396,
+   "vues": 40096,
+   "vues_jour": 1383,
    "likes": 605,
    "commentaires": 18,
    "tags": [],
    "x_mediane": 0.5,
    "nouveau": false,
-   "vues_gagnees": 2435
+   "vues_gagnees": 2432
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1912,14 +1852,44 @@
    "titre": "Et si ta CRUSH devenait ta baby-sitter ?",
    "publie": "2026-12-06",
    "duree_min": 13.4,
-   "vues": 30120,
-   "vues_jour": 1390,
-   "likes": 394,
+   "vues": 30198,
+   "vues_jour": 1375,
+   "likes": 395,
    "commentaires": 9,
    "tags": [],
    "x_mediane": 1.0,
    "nouveau": false,
-   "vues_gagnees": 2687
+   "vues_gagnees": 2745
+  },
+  {
+   "chaine": "@MrCrazyAce2",
+   "id": "3SDG7lEkcDw",
+   "titre": "Et si tu devenais 3D dans un MONDE à 1 DIMENSION ?",
+   "publie": "2026-12-20",
+   "duree_min": 10.6,
+   "vues": 10837,
+   "vues_jour": 1361,
+   "likes": 72,
+   "commentaires": 5,
+   "tags": [],
+   "x_mediane": 0.3,
+   "nouveau": false,
+   "vues_gagnees": 6445
+  },
+  {
+   "chaine": "@MrGoldRush4",
+   "id": "Ihgj3nnnPF8",
+   "titre": "Et si PERSONNE ne pouvait te dire NON ?",
+   "publie": "2026-12-26",
+   "duree_min": 10.6,
+   "vues": 2543,
+   "vues_jour": 1308,
+   "likes": 33,
+   "commentaires": 1,
+   "tags": [],
+   "x_mediane": 0.08,
+   "nouveau": true,
+   "vues_gagnees": 2543
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1927,44 +1897,14 @@
    "titre": "Et si tu RENAISSAIS dans le corps du BÉBÉ de ton HARCELEUR ?",
    "publie": "2026-12-13",
    "duree_min": 17.2,
-   "vues": 19462,
-   "vues_jour": 1329,
+   "vues": 19480,
+   "vues_jour": 1304,
    "likes": 239,
    "commentaires": 4,
    "tags": [],
    "x_mediane": 0.65,
    "nouveau": false,
-   "vues_gagnees": 4128
-  },
-  {
-   "chaine": "@MrLuckyGuy3",
-   "id": "OAQGz8lNW1I",
-   "titre": "J’ai livré sa PIZZA… elle m’a demandé d’ENTRER",
-   "publie": "2026-12-22",
-   "duree_min": 25.5,
-   "vues": 6604,
-   "vues_jour": 1157,
-   "likes": 106,
-   "commentaires": 7,
-   "tags": [],
-   "x_mediane": 0.16,
-   "nouveau": true,
-   "vues_gagnees": 6604
-  },
-  {
-   "chaine": "@MrLuckyGuy3",
-   "id": "u149kjx1wyA",
-   "titre": "Et si tu DORMAIS à tous les cours… et que tu battais la GÉNIE de la fac ?",
-   "publie": "2026-12-08",
-   "duree_min": 24.2,
-   "vues": 22535,
-   "vues_jour": 1144,
-   "likes": 233,
-   "commentaires": 7,
-   "tags": [],
-   "x_mediane": 0.55,
-   "nouveau": false,
-   "vues_gagnees": 1665
+   "vues_gagnees": 3847
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -1972,14 +1912,29 @@
    "titre": "Et Si Tu Pouvais Recommencer La Journée Jusqu'à Qu'elle Soit Parfaite ?",
    "publie": "2026-12-01",
    "duree_min": 14.7,
-   "vues": 30398,
-   "vues_jour": 1141,
+   "vues": 30432,
+   "vues_jour": 1129,
    "likes": 244,
    "commentaires": 9,
    "tags": [],
-   "x_mediane": 0.74,
+   "x_mediane": 0.82,
    "nouveau": false,
-   "vues_gagnees": 1140
+   "vues_gagnees": 1151
+  },
+  {
+   "chaine": "@MrLuckyGuy3",
+   "id": "u149kjx1wyA",
+   "titre": "Et si tu DORMAIS à tous les cours… et que tu battais la GÉNIE de la fac ?",
+   "publie": "2026-12-08",
+   "duree_min": 24.2,
+   "vues": 22542,
+   "vues_jour": 1127,
+   "likes": 233,
+   "commentaires": 7,
+   "tags": [],
+   "x_mediane": 0.61,
+   "nouveau": false,
+   "vues_gagnees": 1638
   },
   {
    "chaine": "@MrGoldRush4",
@@ -1987,14 +1942,29 @@
    "titre": "Et si ton meilleur pote se transformait en fille ?",
    "publie": "2026-12-15",
    "duree_min": 10.2,
-   "vues": 14343,
-   "vues_jour": 1134,
-   "likes": 181,
+   "vues": 14354,
+   "vues_jour": 1109,
+   "likes": 182,
    "commentaires": 5,
    "tags": [],
    "x_mediane": 0.48,
    "nouveau": false,
-   "vues_gagnees": 1950
+   "vues_gagnees": 1870
+  },
+  {
+   "chaine": "@MrLuckyGuy3",
+   "id": "OAQGz8lNW1I",
+   "titre": "J’ai livré sa PIZZA… elle m’a demandé d’ENTRER",
+   "publie": "2026-12-22",
+   "duree_min": 25.5,
+   "vues": 6627,
+   "vues_jour": 1103,
+   "likes": 109,
+   "commentaires": 7,
+   "tags": [],
+   "x_mediane": 0.18,
+   "nouveau": true,
+   "vues_gagnees": 6627
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2002,14 +1972,14 @@
    "titre": "Et si tu étais NÉ avec des BRANCHIES ?",
    "publie": "2026-12-19",
    "duree_min": 8.9,
-   "vues": 9602,
-   "vues_jour": 1111,
+   "vues": 9613,
+   "vues_jour": 1075,
    "likes": 81,
    "commentaires": 6,
    "tags": [],
    "x_mediane": 0.32,
    "nouveau": false,
-   "vues_gagnees": 2047
+   "vues_gagnees": 1837
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -2017,14 +1987,14 @@
    "titre": "Cette fille MILLONAIRES qui me détestait a l'école est tombé AMOUREUSE de MOI !",
    "publie": "2026-12-03",
    "duree_min": 10.7,
-   "vues": 26323,
-   "vues_jour": 1066,
+   "vues": 26360,
+   "vues_jour": 1055,
    "likes": 288,
    "commentaires": 9,
    "tags": [],
    "x_mediane": 0.74,
    "nouveau": false,
-   "vues_gagnees": 1199
+   "vues_gagnees": 1226
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2032,29 +2002,14 @@
    "titre": "Et si tu devais REPEUPLER la TERRE ?",
    "publie": "2026-12-18",
    "duree_min": 10.8,
-   "vues": 9830,
-   "vues_jour": 1015,
-   "likes": 159,
-   "commentaires": 9,
+   "vues": 9865,
+   "vues_jour": 988,
+   "likes": 160,
+   "commentaires": 8,
    "tags": [],
    "x_mediane": 0.12,
    "nouveau": false,
-   "vues_gagnees": 2274
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "YmMv3id_Xzs",
-   "titre": "Et si DOCTOR DOOM devenait une FILLE et voulait t’ÉPOUSER ?",
-   "publie": "2026-12-25",
-   "duree_min": 6.1,
-   "vues": 2588,
-   "vues_jour": 972,
-   "likes": 41,
-   "commentaires": 4,
-   "tags": [],
-   "x_mediane": 0.07,
-   "nouveau": true,
-   "vues_gagnees": 2588
+   "vues_gagnees": 2189
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2062,14 +2017,14 @@
    "titre": "Et si ton crush était une Baddie des échecs ?",
    "publie": "2026-12-16",
    "duree_min": 10.2,
-   "vues": 11206,
-   "vues_jour": 957,
-   "likes": 135,
+   "vues": 11227,
+   "vues_jour": 935,
+   "likes": 136,
    "commentaires": 3,
    "tags": [],
-   "x_mediane": 0.27,
+   "x_mediane": 0.3,
    "nouveau": false,
-   "vues_gagnees": 2570
+   "vues_gagnees": 2469
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2077,29 +2032,29 @@
    "titre": "Et si tu étais COINCÉ dans l'année où tes PARENTS se sont RENCONTRÉS ?",
    "publie": "2026-12-07",
    "duree_min": 17.4,
-   "vues": 19176,
-   "vues_jour": 927,
+   "vues": 19215,
+   "vues_jour": 916,
    "likes": 169,
    "commentaires": 6,
    "tags": [],
    "x_mediane": 0.24,
    "nouveau": false,
-   "vues_gagnees": 1026
+   "vues_gagnees": 1041
   },
   {
-   "chaine": "@MrLuckyGuy3",
-   "id": "ACIBHQWwFFM",
-   "titre": "Et si tu étais le plus FORT du monde mais faisais semblant d’être FAIBLE ?",
-   "publie": "2026-12-17",
-   "duree_min": 19.9,
-   "vues": 8999,
-   "vues_jour": 841,
-   "likes": 122,
-   "commentaires": 6,
+   "chaine": "@MrCrazyAce2",
+   "id": "YmMv3id_Xzs",
+   "titre": "Et si DOCTOR DOOM devenait une FILLE et voulait t’ÉPOUSER ?",
+   "publie": "2026-12-25",
+   "duree_min": 6.1,
+   "vues": 2619,
+   "vues_jour": 883,
+   "likes": 44,
+   "commentaires": 4,
    "tags": [],
-   "x_mediane": 0.22,
-   "nouveau": false,
-   "vues_gagnees": 2977
+   "x_mediane": 0.07,
+   "nouveau": true,
+   "vues_gagnees": 2619
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2107,14 +2062,29 @@
    "titre": "Et si tu pouvais vivre SOUS L'EAU pour TOUJOURS ?",
    "publie": "2026-12-07",
    "duree_min": 16.9,
-   "vues": 17270,
-   "vues_jour": 837,
+   "vues": 17274,
+   "vues_jour": 825,
    "likes": 139,
    "commentaires": 2,
    "tags": [],
    "x_mediane": 0.57,
    "nouveau": false,
-   "vues_gagnees": 664
+   "vues_gagnees": 639
+  },
+  {
+   "chaine": "@MrLuckyGuy3",
+   "id": "ACIBHQWwFFM",
+   "titre": "Et si tu étais le plus FORT du monde mais faisais semblant d’être FAIBLE ?",
+   "publie": "2026-12-17",
+   "duree_min": 19.9,
+   "vues": 9032,
+   "vues_jour": 821,
+   "likes": 123,
+   "commentaires": 6,
+   "tags": [],
+   "x_mediane": 0.24,
+   "nouveau": false,
+   "vues_gagnees": 2849
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2122,14 +2092,14 @@
    "titre": "Et si les VÊTEMENTS disparaissaient… pendant que tu es ENFERMÉ avec ta CRUSH ?",
    "publie": "2026-12-11",
    "duree_min": 10.1,
-   "vues": 13665,
-   "vues_jour": 819,
+   "vues": 13683,
+   "vues_jour": 806,
    "likes": 151,
    "commentaires": 7,
    "tags": [],
    "x_mediane": 0.17,
    "nouveau": false,
-   "vues_gagnees": 1715
+   "vues_gagnees": 1705
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2137,29 +2107,14 @@
    "titre": "Et si tu avais grandi sous une gravité 100 fois supérieure ?",
    "publie": "2026-12-15",
    "duree_min": 19.4,
-   "vues": 10272,
-   "vues_jour": 808,
+   "vues": 10276,
+   "vues_jour": 790,
    "likes": 88,
    "commentaires": 6,
    "tags": [],
-   "x_mediane": 0.25,
+   "x_mediane": 0.28,
    "nouveau": false,
-   "vues_gagnees": 1304
-  },
-  {
-   "chaine": "@Ton_Histoire99",
-   "id": "T8K51IePhjc",
-   "titre": "Et si tu pouvais te transformer en N’IMPORTE QUEL ANIMAL ?",
-   "publie": "2026-12-24",
-   "duree_min": 12.8,
-   "vues": 2920,
-   "vues_jour": 793,
-   "likes": 35,
-   "commentaires": 2,
-   "tags": [],
-   "x_mediane": 0.04,
-   "nouveau": true,
-   "vues_gagnees": 2920
+   "vues_gagnees": 1280
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2167,29 +2122,29 @@
    "titre": "Et si tu pouvais RESPIRER SOUS L'EAU pour TOUJOURS ?",
    "publie": "2026-12-13",
    "duree_min": 7.3,
-   "vues": 11131,
-   "vues_jour": 758,
+   "vues": 11136,
+   "vues_jour": 743,
    "likes": 125,
    "commentaires": 5,
    "tags": [],
    "x_mediane": 0.14,
    "nouveau": false,
-   "vues_gagnees": 831
+   "vues_gagnees": 804
   },
   {
-   "chaine": "@MrLuckyGuy3",
-   "id": "6YwCivrgmUg",
-   "titre": "Et si tu GRANDISSAIS sous une GRAVITÉ x1 SEXTILLION ?",
-   "publie": "2026-12-26",
-   "duree_min": 11.2,
-   "vues": 1282,
-   "vues_jour": 752,
-   "likes": 29,
-   "commentaires": 1,
+   "chaine": "@Ton_Histoire99",
+   "id": "T8K51IePhjc",
+   "titre": "Et si tu pouvais te transformer en N’IMPORTE QUEL ANIMAL ?",
+   "publie": "2026-12-24",
+   "duree_min": 12.8,
+   "vues": 2951,
+   "vues_jour": 740,
+   "likes": 35,
+   "commentaires": 2,
    "tags": [],
-   "x_mediane": 0.03,
+   "x_mediane": 0.04,
    "nouveau": true,
-   "vues_gagnees": 1282
+   "vues_gagnees": 2951
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2197,14 +2152,14 @@
    "titre": "Imagine si tu pouvais voir le nombre de MENSONGES de TOUT LE MONDE",
    "publie": "2026-11-30",
    "duree_min": 15.5,
-   "vues": 20527,
-   "vues_jour": 740,
+   "vues": 20538,
+   "vues_jour": 733,
    "likes": 249,
    "commentaires": 5,
    "tags": [],
-   "x_mediane": 0.5,
+   "x_mediane": 0.55,
    "nouveau": false,
-   "vues_gagnees": 875
+   "vues_gagnees": 874
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2212,29 +2167,29 @@
    "titre": "Et si tu pouvais cuisiner N'IMPORTE QUEL PLAT à la PERFECTION ?",
    "publie": "2026-12-16",
    "duree_min": 16.4,
-   "vues": 8180,
-   "vues_jour": 703,
+   "vues": 8186,
+   "vues_jour": 685,
    "likes": 83,
    "commentaires": 4,
    "tags": [],
    "x_mediane": 0.27,
    "nouveau": false,
-   "vues_gagnees": 1184
+   "vues_gagnees": 1171
   },
   {
-   "chaine": "@MrGoldRush4",
-   "id": "eqgKeWnAjK4",
-   "titre": "Et si tu devenais PROF dans la PIRE ÉCOLE de France ?",
-   "publie": "2026-12-25",
-   "duree_min": 22.8,
-   "vues": 1823,
-   "vues_jour": 690,
+   "chaine": "@MrLuckyGuy3",
+   "id": "6YwCivrgmUg",
+   "titre": "Et si tu GRANDISSAIS sous une GRAVITÉ x1 SEXTILLION ?",
+   "publie": "2026-12-26",
+   "duree_min": 11.2,
+   "vues": 1317,
+   "vues_jour": 656,
    "likes": 30,
-   "commentaires": 3,
+   "commentaires": 1,
    "tags": [],
-   "x_mediane": 0.06,
+   "x_mediane": 0.04,
    "nouveau": true,
-   "vues_gagnees": 1823
+   "vues_gagnees": 1317
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2242,29 +2197,14 @@
    "titre": "Et si ta MÈRE était une NOPPERA-BO ?",
    "publie": "2026-12-21",
    "duree_min": 10.0,
-   "vues": 4449,
-   "vues_jour": 670,
-   "likes": 44,
+   "vues": 4456,
+   "vues_jour": 642,
+   "likes": 45,
    "commentaires": 1,
    "tags": [],
    "x_mediane": 0.15,
    "nouveau": true,
-   "vues_gagnees": 4449
-  },
-  {
-   "chaine": "@Ton_Histoire99",
-   "id": "us3IT2rIwUo",
-   "titre": "Et si l’EX de ta copine était un DIEU ?",
-   "publie": "2026-12-23",
-   "duree_min": 22.3,
-   "vues": 2986,
-   "vues_jour": 637,
-   "likes": 98,
-   "commentaires": 9,
-   "tags": [],
-   "x_mediane": 0.04,
-   "nouveau": true,
-   "vues_gagnees": 2986
+   "vues_gagnees": 4456
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -2272,14 +2212,44 @@
    "titre": "Et si pouvais RÉTRÉCIR a la taille d'une FOURMIS dans la maison de ta CRUSH ?",
    "publie": "2026-12-01",
    "duree_min": 13.8,
-   "vues": 17016,
-   "vues_jour": 637,
+   "vues": 17052,
+   "vues_jour": 631,
    "likes": 139,
    "commentaires": 4,
    "tags": [],
    "x_mediane": 0.48,
    "nouveau": false,
-   "vues_gagnees": 1738
+   "vues_gagnees": 1754
+  },
+  {
+   "chaine": "@MrGoldRush4",
+   "id": "eqgKeWnAjK4",
+   "titre": "Et si tu devenais PROF dans la PIRE ÉCOLE de France ?",
+   "publie": "2026-12-25",
+   "duree_min": 22.8,
+   "vues": 1837,
+   "vues_jour": 624,
+   "likes": 31,
+   "commentaires": 3,
+   "tags": [],
+   "x_mediane": 0.06,
+   "nouveau": true,
+   "vues_gagnees": 1837
+  },
+  {
+   "chaine": "@Ton_Histoire99",
+   "id": "us3IT2rIwUo",
+   "titre": "Et si l’EX de ta copine était un DIEU ?",
+   "publie": "2026-12-23",
+   "duree_min": 22.3,
+   "vues": 3037,
+   "vues_jour": 609,
+   "likes": 99,
+   "commentaires": 9,
+   "tags": [],
+   "x_mediane": 0.04,
+   "nouveau": true,
+   "vues_gagnees": 3037
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2287,14 +2257,14 @@
    "titre": "Et si tu devenais PROF dans une école pour DIEUX ?",
    "publie": "2026-12-23",
    "duree_min": 9.4,
-   "vues": 2960,
-   "vues_jour": 629,
+   "vues": 2967,
+   "vues_jour": 593,
    "likes": 51,
    "commentaires": 1,
    "tags": [],
-   "x_mediane": 0.07,
+   "x_mediane": 0.08,
    "nouveau": true,
-   "vues_gagnees": 2960
+   "vues_gagnees": 2967
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2302,29 +2272,14 @@
    "titre": "J’ai grandi sous 100x la GRAVITÉ… elle me croit FAIBLE",
    "publie": "2026-12-23",
    "duree_min": 11.8,
-   "vues": 2846,
-   "vues_jour": 613,
+   "vues": 2861,
+   "vues_jour": 579,
    "likes": 49,
    "commentaires": 1,
    "tags": [],
    "x_mediane": 0.09,
    "nouveau": true,
-   "vues_gagnees": 2846
-  },
-  {
-   "chaine": "@Ton_Histoire99",
-   "id": "HLNNd696we4",
-   "titre": "Et si tu naissais avec 1 GÉNÉTIQUE sur 1 MILLIARD ?",
-   "publie": "2026-12-25",
-   "duree_min": 10.8,
-   "vues": 1573,
-   "vues_jour": 586,
-   "likes": 32,
-   "commentaires": 4,
-   "tags": [],
-   "x_mediane": 0.02,
-   "nouveau": true,
-   "vues_gagnees": 1573
+   "vues_gagnees": 2861
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -2332,14 +2287,29 @@
    "titre": "Et si il faisait -100°C pendant 10 ans ?",
    "publie": "2026-11-29",
    "duree_min": 10.8,
-   "vues": 15838,
-   "vues_jour": 550,
-   "likes": 104,
+   "vues": 15859,
+   "vues_jour": 545,
+   "likes": 105,
    "commentaires": 3,
    "tags": [],
-   "x_mediane": 0.45,
+   "x_mediane": 0.44,
    "nouveau": false,
-   "vues_gagnees": 967
+   "vues_gagnees": 981
+  },
+  {
+   "chaine": "@Ton_Histoire99",
+   "id": "HLNNd696we4",
+   "titre": "Et si tu naissais avec 1 GÉNÉTIQUE sur 1 MILLIARD ?",
+   "publie": "2026-12-25",
+   "duree_min": 10.8,
+   "vues": 1596,
+   "vues_jour": 535,
+   "likes": 32,
+   "commentaires": 4,
+   "tags": [],
+   "x_mediane": 0.02,
+   "nouveau": true,
+   "vues_gagnees": 1596
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2347,14 +2317,14 @@
    "titre": "Et si tu pouvais voir les REVES de TOUT LE MONDE ?",
    "publie": "2026-11-30",
    "duree_min": 13.5,
-   "vues": 14428,
-   "vues_jour": 521,
+   "vues": 14448,
+   "vues_jour": 516,
    "likes": 206,
    "commentaires": 6,
    "tags": [],
    "x_mediane": 0.18,
    "nouveau": false,
-   "vues_gagnees": 759
+   "vues_gagnees": 766
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2362,14 +2332,14 @@
    "titre": "Et si tu pouvais te TRANSFORMER en N'IMPORTE QUOI ?",
    "publie": "2026-12-01",
    "duree_min": 19.3,
-   "vues": 13875,
-   "vues_jour": 520,
+   "vues": 13882,
+   "vues_jour": 515,
    "likes": 164,
    "commentaires": 6,
    "tags": [],
    "x_mediane": 0.46,
    "nouveau": false,
-   "vues_gagnees": 651
+   "vues_gagnees": 647
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2377,14 +2347,14 @@
    "titre": "Et si tu te RÉINCARNAIS en ton PROPRE PETIT-FILS ?!",
    "publie": "2026-12-03",
    "duree_min": 13.7,
-   "vues": 12649,
-   "vues_jour": 511,
-   "likes": 104,
+   "vues": 12682,
+   "vues_jour": 506,
+   "likes": 105,
    "commentaires": 4,
    "tags": [],
    "x_mediane": 0.16,
    "nouveau": false,
-   "vues_gagnees": 709
+   "vues_gagnees": 726
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2392,14 +2362,14 @@
    "titre": "Et si tu étais la DERNIÈRE FILLE sur TERRE ?",
    "publie": "2026-12-09",
    "duree_min": 8.4,
-   "vues": 9342,
-   "vues_jour": 502,
-   "likes": 95,
+   "vues": 9352,
+   "vues_jour": 494,
+   "likes": 96,
    "commentaires": 3,
    "tags": [],
    "x_mediane": 0.31,
    "nouveau": false,
-   "vues_gagnees": 681
+   "vues_gagnees": 678
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -2407,14 +2377,14 @@
    "titre": "Et si tes CHAUSSURES prenaient 1 KILO de plus CHAQUE JOUR ?",
    "publie": "2026-12-21",
    "duree_min": 11.8,
-   "vues": 3333,
-   "vues_jour": 500,
+   "vues": 3359,
+   "vues_jour": 482,
    "likes": 24,
    "commentaires": 1,
    "tags": [],
    "x_mediane": 0.09,
    "nouveau": true,
-   "vues_gagnees": 3333
+   "vues_gagnees": 3359
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2422,14 +2392,14 @@
    "titre": "Et si tu t’entraînais en secret en PRISON pendant 1 000 ANS ?",
    "publie": "2026-12-22",
    "duree_min": 10.5,
-   "vues": 2757,
-   "vues_jour": 485,
+   "vues": 2814,
+   "vues_jour": 470,
    "likes": 39,
    "commentaires": 1,
    "tags": [],
-   "x_mediane": 0.03,
+   "x_mediane": 0.04,
    "nouveau": true,
-   "vues_gagnees": 2757
+   "vues_gagnees": 2814
   },
   {
    "chaine": "@Ton_Histoire99",
@@ -2437,14 +2407,14 @@
    "titre": "Et si tu renaissais avec une poche d'argent infinie ?",
    "publie": "2026-12-15",
    "duree_min": 20.8,
-   "vues": 5908,
-   "vues_jour": 466,
-   "likes": 178,
+   "vues": 5915,
+   "vues_jour": 456,
+   "likes": 179,
    "commentaires": 3,
    "tags": [],
    "x_mediane": 0.07,
    "nouveau": false,
-   "vues_gagnees": 817
+   "vues_gagnees": 794
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2452,14 +2422,14 @@
    "titre": "Et si tu étais le SEUL HOMME dans le TEMPLE d'APHRODITE ?",
    "publie": "2026-12-11",
    "duree_min": 11.3,
-   "vues": 7518,
-   "vues_jour": 452,
+   "vues": 7523,
+   "vues_jour": 444,
    "likes": 125,
    "commentaires": 2,
    "tags": [],
-   "x_mediane": 0.18,
+   "x_mediane": 0.2,
    "nouveau": false,
-   "vues_gagnees": 786
+   "vues_gagnees": 776
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2467,14 +2437,14 @@
    "titre": "Et si tu portais 1 000 KILOS sur toi depuis tes 8 ANS ?",
    "publie": "2026-12-24",
    "duree_min": 11.1,
-   "vues": 1613,
-   "vues_jour": 435,
+   "vues": 1619,
+   "vues_jour": 404,
    "likes": 23,
    "commentaires": 2,
    "tags": [],
    "x_mediane": 0.04,
    "nouveau": true,
-   "vues_gagnees": 1613
+   "vues_gagnees": 1619
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2482,14 +2452,14 @@
    "titre": "Et si tu gagnais 1 % des POUVOIRS de DR DOOM chaque MATIN ?",
    "publie": "2026-12-25",
    "duree_min": 19.8,
-   "vues": 1053,
-   "vues_jour": 389,
+   "vues": 1068,
+   "vues_jour": 355,
    "likes": 22,
    "commentaires": 2,
    "tags": [],
    "x_mediane": 0.03,
    "nouveau": true,
-   "vues_gagnees": 1053
+   "vues_gagnees": 1068
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2497,29 +2467,14 @@
    "titre": "Elle ne se sépare JAMAIS de sa TASSE… Mais POURQUOI ?",
    "publie": "2026-12-04",
    "duree_min": 13.5,
-   "vues": 6814,
-   "vues_jour": 288,
+   "vues": 6815,
+   "vues_jour": 284,
    "likes": 58,
    "commentaires": 5,
    "tags": [],
    "x_mediane": 0.23,
    "nouveau": false,
-   "vues_gagnees": 216
-  },
-  {
-   "chaine": "@MrCrazyAce2",
-   "id": "qH4w4d87Rt4",
-   "titre": "Et si tu t’entraînais 10 ANS avec 10 % de SOMMEIL ?",
-   "publie": "2026-12-24",
-   "duree_min": 14.7,
-   "vues": 980,
-   "vues_jour": 268,
-   "likes": 19,
-   "commentaires": 0,
-   "tags": [],
-   "x_mediane": 0.03,
-   "nouveau": true,
-   "vues_gagnees": 980
+   "vues_gagnees": 215
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -2527,14 +2482,29 @@
    "titre": "Et si tu battais TOUS les ARTS MARTIAUX avec ta seule FORCE ?",
    "publie": "2026-12-23",
    "duree_min": 14.6,
-   "vues": 1250,
-   "vues_jour": 268,
+   "vues": 1256,
+   "vues_jour": 253,
    "likes": 17,
    "commentaires": 2,
    "tags": [],
    "x_mediane": 0.04,
    "nouveau": true,
-   "vues_gagnees": 1250
+   "vues_gagnees": 1256
+  },
+  {
+   "chaine": "@MrCrazyAce2",
+   "id": "qH4w4d87Rt4",
+   "titre": "Et si tu t’entraînais 10 ANS avec 10 % de SOMMEIL ?",
+   "publie": "2026-12-24",
+   "duree_min": 14.7,
+   "vues": 998,
+   "vues_jour": 252,
+   "likes": 20,
+   "commentaires": 0,
+   "tags": [],
+   "x_mediane": 0.03,
+   "nouveau": true,
+   "vues_gagnees": 998
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2542,14 +2512,14 @@
    "titre": "Mon PÈRE m’a engagé un GARDE DU CORPS…",
    "publie": "2026-12-04",
    "duree_min": 13.4,
-   "vues": 5069,
-   "vues_jour": 214,
+   "vues": 5070,
+   "vues_jour": 211,
    "likes": 54,
    "commentaires": 2,
    "tags": [],
-   "x_mediane": 0.12,
+   "x_mediane": 0.14,
    "nouveau": false,
-   "vues_gagnees": 252
+   "vues_gagnees": 250
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -2557,14 +2527,14 @@
    "titre": "Et si tu devais t'évader de la prison la plus dangereuse du monde ?",
    "publie": "2026-12-06",
    "duree_min": 11.2,
-   "vues": 3416,
-   "vues_jour": 158,
+   "vues": 3423,
+   "vues_jour": 156,
    "likes": 27,
    "commentaires": 0,
    "tags": [],
    "x_mediane": 0.1,
    "nouveau": false,
-   "vues_gagnees": 235
+   "vues_gagnees": 239
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2572,14 +2542,14 @@
    "titre": "Mon avis sur BLUEY ...",
    "publie": "2026-12-05",
    "duree_min": 13.9,
-   "vues": 3361,
-   "vues_jour": 148,
+   "vues": 3363,
+   "vues_jour": 147,
    "likes": 37,
    "commentaires": 6,
    "tags": [],
-   "x_mediane": 0.08,
+   "x_mediane": 0.09,
    "nouveau": false,
-   "vues_gagnees": 234
+   "vues_gagnees": 231
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2587,14 +2557,14 @@
    "titre": "Et si tu te réveillais dans un ZOO 1 000 ANS dans le futur ?",
    "publie": "2026-12-18",
    "duree_min": 10.3,
-   "vues": 1393,
-   "vues_jour": 144,
+   "vues": 1401,
+   "vues_jour": 141,
    "likes": 28,
    "commentaires": 0,
    "tags": [],
    "x_mediane": 0.05,
    "nouveau": false,
-   "vues_gagnees": 367
+   "vues_gagnees": 369
   },
   {
    "chaine": "@MrGoldRush4",
@@ -2602,14 +2572,14 @@
    "titre": "Et si tu CROISAIS un VÉRITABLE CRYPTIDE ?",
    "publie": "2026-12-03",
    "duree_min": 13.1,
-   "vues": 2832,
-   "vues_jour": 115,
+   "vues": 2833,
+   "vues_jour": 113,
    "likes": 35,
    "commentaires": 0,
    "tags": [],
    "x_mediane": 0.09,
    "nouveau": false,
-   "vues_gagnees": 149
+   "vues_gagnees": 140
   },
   {
    "chaine": "@MrCrazyAce2",
@@ -2617,14 +2587,14 @@
    "titre": "J’ai SURVÉCU 100 JOURS sur un BATEAU DE CROISIÈRE infesté de ZOMBIES…",
    "publie": "2026-12-05",
    "duree_min": 11.0,
-   "vues": 2317,
-   "vues_jour": 102,
+   "vues": 2321,
+   "vues_jour": 101,
    "likes": 21,
    "commentaires": 1,
    "tags": [],
    "x_mediane": 0.07,
    "nouveau": false,
-   "vues_gagnees": 137
+   "vues_gagnees": 141
   },
   {
    "chaine": "@MrLuckyGuy3",
@@ -2633,13 +2603,28 @@
    "publie": "2026-12-09",
    "duree_min": 7.2,
    "vues": 1402,
-   "vues_jour": 75,
+   "vues_jour": 74,
    "likes": 12,
    "commentaires": 2,
    "tags": [],
-   "x_mediane": 0.03,
+   "x_mediane": 0.04,
    "nouveau": false,
-   "vues_gagnees": 286
+   "vues_gagnees": 284
+  },
+  {
+   "chaine": "@MrLuckyGuy3",
+   "id": "iELjA2Rz_c4",
+   "titre": "Et si tu avais été ÉLEVÉ par les meilleurs ASSASSINS du MONDE ?",
+   "publie": "2026-12-28",
+   "duree_min": 14.1,
+   "vues": 6,
+   "vues_jour": 12,
+   "likes": 2,
+   "commentaires": 0,
+   "tags": [],
+   "x_mediane": 0.0,
+   "nouveau": true,
+   "vues_gagnees": 6
   }
  ]
 }
