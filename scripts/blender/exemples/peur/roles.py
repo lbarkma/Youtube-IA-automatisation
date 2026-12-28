@@ -16,9 +16,9 @@ def hero(nom='hero', sacoche=True, casquette=False, **k): return P(nom, '#2f9a4a
 def ines(nom='ines', **k): return P(nom, '#3a6fc8', {'ponytail': True, 'lashes': True, 'cardigan': '#3a6fc8', 'top': '#fff6e2'}, 4, {'hair': '#2a1812'}, '#4a4a68', **k)
 def sandrine(nom='sandrine', jeune=False, **k): return P(nom, '#f4f1ea', {'bun': True, 'lashes': True, 'torse': 'tablier', **({} if jeune else {'wrinkles': True})}, 7, {'hair': '#7a4a2a' if jeune else '#5a3420'}, '#7a5a48', **k)
 def tom(nom='tom', casquette=False, **k): return P(nom, '#f2c12e', {'curls': True, **({'coiffe': {'type': 'casquette', 'grande': True}} if casquette else {})}, 12, {'hair': '#5a3420', 'build': 'kid'}, '#3a5a9a', **k)
-def vasseur(nom='vasseur', jeune=False, **k): return P(nom, '#c8a878', {'pardessus': True, 'moustache': '#5a4a40' if jeune else '#8a8a90', **({} if jeune else {'wrinkles': True, 'tricolore': True})}, 17, {'hair': '#5a4a40' if jeune else '#8a8a90'}, '#4a4a5e', **k)
-def rose(nom='rose', chaud=False, **k):   # chaud=True : la dernière visite, robe à fleurs et plus de bonnet
-    if chaud: return P(nom, '#e8709a', {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, 'robe': True, 'plainTop': True}, 21, {'hair': '#e8e8ec'}, '#e8709a', **k)
+def vasseur(nom='vasseur', jeune=False, echarpe=True, **k): return P(nom, '#c8a878', {'pardessus': True, 'moustache': '#5a4a40' if jeune else '#8a8a90', **({} if jeune else {'wrinkles': True, 'tricolore': echarpe})}, 17, {'hair': '#5a4a40' if jeune else '#8a8a90'}, '#4a4a5e', **k)
+def rose(nom='rose', chaud=False, buee=False, **k):   # chaud=True : la dernière visite, robe à fleurs et plus de bonnet
+    if chaud: return P(nom, '#e8709a', {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, 'robe': True, 'plainTop': True, **({'buee': True} if buee else {})}, 21, {'hair': '#e8e8ec'}, '#e8709a', **k)
     return P(nom, '#a85a7a', {'glasses': True, 'wrinkles': True, 'lashes': True, 'pardessus': True, 'coiffe': {'type': 'bonnet', 'col': '#4fb4a8'}}, 21, {'hair': '#e8e8ec'}, '#6a5478', **k)
 def papa(nom='papa', jeune=False, enfant=False, **k):   # jeune = le visage du héros, à l'identique ; aujourd'hui vingt ans de plus (rides, barbe naissante)
     return P(nom, '#3a4a6a', {'echarpe': ORANGE, **({} if jeune or enfant else {'wrinkles': True, 'stubble': True})}, 1, {'hair': '#3a2416', **({'build': 'kid'} if enfant else {})}, '#3a5088', **k)

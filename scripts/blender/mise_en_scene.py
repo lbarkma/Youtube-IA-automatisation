@@ -100,7 +100,7 @@ class Film:
     # ------------------------------------------------ temps
     def t(self, q, avance=0.0):
         """Instant d'un plan, d'un geste, d'un objet."""
-        if isinstance(q, float) and not float(q).is_integer(): return q
+        if isinstance(q, float): return q
         q = str(q); g = re.match(r'^(E?)(\d+)(?::(.+?))?(?:#(\d+))?([+-]\d*\.?\d+)?$', q); assert g, f'instant illisible : {q}'
         i = int(g[2]) - self.n0
         if i == len(self.m.L) and not g[1]: return self.D + self.av   # juste après la dernière réplique

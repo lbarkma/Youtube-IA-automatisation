@@ -24,7 +24,7 @@ R90 = math.pi / 2; IMG = os.path.join(os.path.dirname(os.path.abspath(__file__))
 # ---------------------------------------------------------------- animer, montrer
 def montrer(ob, f, *plages):
     """plages = (a, b) en instants de Film (n° de réplique, 'n:mot'…) ou en secondes (float)."""
-    P = [(f.t(a) - f.av, f.t(b) - f.av) for a, b in plages]; [V._voir(o, f.fps, P) for o in [ob] + list(ob.children_recursive)]; return ob
+    P = [(max(0.0, f.t(a) - f.av), f.t(b) - f.av) for a, b in plages]; [V._voir(o, f.fps, P) for o in [ob] + list(ob.children_recursive)]; return ob
 
 
 def bouger(ob, f, cles, mode='BEZIER', quoi='location'):
@@ -270,5 +270,66 @@ def cour_mairie():
     for x in (2.6, 5.4, -5.2): boite('cm_v', (x - .55, 3.93, 1.35), (x + .55, 4.01, 2.75), uni('#1c2450', .1, .3), 0); [boite('cm_vc', a, b, uni('#fbf3e6', .6), .008) for a, b in (((x - .62, 3.88, 1.28), (x + .62, 4.0, 1.38)), ((x - .62, 3.88, 2.72), (x + .62, 4.0, 2.82)), ((x - .62, 3.88, 1.3), (x - .52, 4.0, 2.8)), ((x + .52, 3.88, 1.3), (x + .62, 4.0, 2.8)), ((x - .03, 3.9, 1.3), (x + .03, 4.0, 2.8)))]; [boite('cm_vl', (x + s * .98 - .34, 3.88, 1.30), (x + s * .98 + .34, 3.94, 2.78), bl, .012) for s in (-1, 1)]
     for x, c in ((-4.0, '#2f9a5a'), (-3.2, '#ffc62e')): boite('cm_o', (x - .33, 3.10, .08), (x + .33, 3.75, 1.02), uni(c, .5), .05); boite('cm_ot', (x - .36, 3.05, 1.02), (x + .36, 3.80, 1.12), uni(c, .45), .04)
     tuyau('cm_l', [(.45, 3.95, 3.35), (.45, 3.45, 3.55), (.45, 3.25, 3.42)], .03, uni('#22304a', .4, .5), 8); cylindre('cm_la', (.45, 3.25, 3.16), .20, .07, .24, uni('#22304a', .4, .5), 24); boule('cm_lb', (.45, 3.25, 3.14), .09, uni('#ffe0a0', .3, 0, 9), seg=16)
-    import decor_fac as FAC; FAC._lampe('cm_1', 330, .5, (1, .78, .46), (.45, 2.9, 3.5), (-14, 0, 0)); FAC._lampe('cm_2', 420, 5.0, (.55, .66, 1), (1, -7, 7.0), (46, 0, 0)); FAC._lampe('cm_3', 150, 3.0, (1, .82, .6), (-5.5, -2.5, 4.2), (38, 0, -50))
+    import decor_fac as FAC; FAC._lampe('cm_1', 330, .5, (1, .78, .46), (.45, 2.9, 3.5), (-14, 0, 0)); FAC._lampe('cm_2', 420, 5.0, (.55, .66, 1), (1, -7, 7.0), (46, 0, 0)); FAC._lampe('cm_3', 460, 3.0, (1, .82, .6), (-5.5, -2.5, 4.2), (38, 0, -50))
     return {'porte_s': (-1.2, 3.1, 0)}
+
+
+# ---------------------------------------------------------------- chapitre 6 : le dimanche soir sur la place
+def sac_ouvert(pos, cap=0, n=16):
+    """Le grand sac de sport du maire, ouvert, plein d'enveloppes. Origine au fond."""
+    av = noms(); b, b2, cl = uni('#3a56a8', .75), uni('#22356e', .85), uni('#f4f1ea', .6); g = np.random.default_rng(8)
+    cylindre('ss_f', (0, 0, 0), .30, .33, .30, b, 40, .05); bpy.context.view_layer.update(); [setattr(o, 'scale', (1.35, .72, 1)) for o in bpy.data.objects if o.name.startswith('ss_f')]
+    tuyau('ss_b', [(.445 * math.cos(a), .24 * math.sin(a), .31 + .025 * math.cos(2 * a)) for a in np.linspace(0, 2 * math.pi, 33)], .028, b2, 8); boite('ss_i', (-.36, -.17, .20), (.36, .17, .24), b2, .02)
+    [tuyau('ss_a', [(x - .16, s * .235, .14), (x - .13, s * .30, .40), (x, s * .32, .47), (x + .13, s * .30, .40), (x + .16, s * .235, .14)], .018, cl, 8) for s in (-1, 1) for x in (0,)]
+    [dessin('ss_e', (g.uniform(-.24, .24), g.uniform(-.08, .08), .33 + g.uniform(0, .08)), .26, (90 + g.uniform(-18, 18), g.uniform(-26, 26), g.uniform(-14, 14)), fonce=.88) for _ in range(n)]; return groupe('sac_ouvert', av, pos, cap)
+
+
+def table_pliante(pos, cap=0):
+    av = noms(); boite('tp_n', (-.62, -.36, .70), (.62, .36, .745), uni('#e6dcd6', .8), .012); boite('tp_t', (-.63, -.375, .36), (.63, -.362, .74), uni('#2f5fb8', .85), .003); [cylindre('tp_p', (x, y, 0), .022, .022, .70, uni('#c8d0e0', .3, .7), 10) for x in (-.55, .55) for y in (-.28, .28)]; return groupe('table_pliante', av, pos, cap)
+
+
+def cageot(pos, cap=0, fruit='#ff8a2a', n=11, graine=1):
+    """Cageot de marché en lattes, plein de fruits."""
+    av = noms(); bo = MP.matiere('planches', '#d9a05a', .5); g = np.random.default_rng(graine); boite('cg_f', (-.30, -.20, 0), (.30, .20, .02), bo, .004)
+    for z in (.05, .15): [boite('cg_l', p, q, bo, .006) for p, q in (((-.31, -.215, z), (.31, -.20, z + .07)), ((-.31, .20, z), (.31, .215, z + .07)), ((-.315, -.21, z), (-.30, .21, z + .07)), ((.30, -.21, z), (.315, .21, z + .07)))]
+    [boule('cg_o', (g.uniform(-.22, .22), g.uniform(-.13, .13), .20 + g.uniform(0, .05)), .068, uni(fruit, .5), (1, 1, .94), 18) for _ in range(n)]; return groupe('cageot', av, pos, cap)
+
+
+def neige(f, n, zone, t0, duree, haut=7.0, graine=4, large=.30, evite=(), sol=.02):
+    """n enveloppes « Pour Lui » qui tombent en tournoyant sur zone = (x0, y0, x1, y1), entre t0 et t0 + durée, puis restent au sol. t0 = None : déjà tombées. evite = [(x, y, rayon)…]."""
+    g = np.random.default_rng(graine); m = [dessin('nei', (0, 0, -9), large, fonce=.92), dessin('nei', (0, 0, -9), large, image='pour_lui_farine', fonce=.92)]; m[0].hide_render = m[1].hide_render = True; L = []
+    for i in range(n):
+        while True:
+            x, y = g.uniform(zone[0], zone[2]), g.uniform(zone[1], zone[3])
+            if all(math.hypot(x - a, y - b) > r for a, b, r in evite): break
+        o = bpy.data.objects.new('neige', m[i % 9 == 0].data); bpy.context.scene.collection.objects.link(o); z = sol + .004 * (i % 7); lac = g.uniform(0, 6.28); fin = (g.uniform(-.09, .09), g.uniform(-.09, .09), lac); L.append(o)
+        if t0 is None: o.location = (x, y, z); o.rotation_euler = fin; continue
+        t = f.t(t0) + duree * g.random() ** 1.15; v = g.uniform(1.7, 2.6); d = haut * g.uniform(.75, 1.0) / v; ph, w, a = g.uniform(0, 6.28), g.uniform(2.4, 4.0), g.uniform(.25, .55); o.hide_render = True; o.keyframe_insert('hide_render', frame=1); i0 = int(round(t * f.fps)) + 1; o.hide_render = False; o.keyframe_insert('hide_render', frame=i0)
+        for k in range(0, int(d * f.fps) + 3, 3):
+            u = min(k / f.fps, d); r = 1 - u / d; b = min(1, r * 4); o.location = (x + a * b * math.sin(w * u + ph), y + a * .6 * b * math.cos(w * u + ph), z + v * (d - u)); o.rotation_euler = (fin[0] + b * .75 * math.cos(w * u + ph), fin[1] + b * .75 * math.sin(w * u * 1.3 + ph), lac + 1.6 * r * d); o.keyframe_insert('location', frame=i0 + k); o.keyframe_insert('rotation_euler', frame=i0 + k)
+    return L
+
+
+def conducteur_echarpe(c):
+    """Derrière le pare-brise du camion c : une écharpe orange à pompons, et deux grands yeux inquiets."""
+    av = noms(); q = uni('#ff8a2a', .8, 0, .7); y = -.52; tuyau('co_e', [(1.24, y - .26, 1.98), (1.27, y - .12, 1.90), (1.28, y, 1.88), (1.27, y + .12, 1.90), (1.24, y + .26, 1.98)], .062, q, 12); [tuyau('co_p', [(1.27, y + d, 1.90), (1.29, y + d * 1.3, 1.70)], .045, q, 10) for d in (-.07, .07)]; [boule('co_b', (1.31, y + d * 1.4, 1.64), .058, q, seg=16) for d in (-.07, .07)]
+    for s in (-1, 1): boule('co_y', (1.17, y + s * .115, 2.24), .10, uni('#ffffff', .4, 0, 1.3), (.35, .8, 1), 22); boule('co_i', (1.215, y + s * .10 + .02, 2.22), .042, uni('#1c1638', .4), (.35, 1, 1), 16)
+    g = groupe('conducteur', av); g.parent = c.o; return g
+
+
+def verser(r, f, cles):
+    """La remorque r décolle et se couche sur le flanc : cles = [(instant, x, y, hauteur du saut, roulis°, tangage°, cap°)…], posée sur l'arête qui touche le sol."""
+    W, H, k = .98, 1.05, r.o.scale[0]; K = [(f.t(c[0]),) + tuple(c[1:]) for c in cles]; r.o.rotation_mode = 'XYZ'
+    for a, b in zip(K, K[1:]):
+        n = max(1, round((b[0] - a[0]) * f.fps))
+        for i in range(n + 1):
+            u = i / n; e = u * u * (3 - 2 * u); v = [p + (q - p) * e for p, q in zip(a[1:], b[1:])]; ro, ta, ca = (math.radians(q) for q in v[3:]); z = max(0.0, max(-(y * math.sin(ro) + h * math.cos(ro)) for y in (-W, W) for h in (0, H))) * k + 1.3 * k * abs(math.sin(ta))
+            r.o.location = (v[0], v[1], z + v[2]); r.o.rotation_euler = (ro, ta, ca); fr = int(round((a[0] + i / f.fps) * f.fps)) + 1; r.o.keyframe_insert('location', frame=fr); r.o.keyframe_insert('rotation_euler', frame=fr)
+    return r
+
+
+def carre_propre(f, plage):
+    """À la place du four : le mur et le carrelage sont restés neufs, tout le reste a vingt ans de farine et de fumée."""
+    x, y0, y1, z1 = -3.375, -.78, .88, 2.16; av = noms(); quad = DV.quad
+    quad('cp_h', [(x, y1, 1.02), (x, y0, 1.02), (x, y0, z1), (x, y1, z1)], uni('#fff4dc', .8, 0, .22)); quad('cp_b', [(x + .002, y1, .10), (x + .002, y0, .10), (x + .002, y0, 1.0), (x + .002, y1, 1.0)], uni('#4fc4a4', .7, 0, .16)); boite('cp_s', (-3.36, y0, .002), (-2.12, y1, .012), MP.matiere('damier', '#ffffff', .8, varie=.0, clarte=1.25), 0)
+    tuyau('cp_t', [(x + .01, y0, .1), (x + .01, y0, z1), (x + .01, y1, z1), (x + .01, y1, .1)], .012, uni('#8a6a4a', .95), 6); tuyau('cp_t2', [(-3.36, y0, .012), (-2.12, y0, .012), (-2.12, y1, .012), (-3.36, y1, .012)], .010, uni('#8a6a4a', .95), 6); return montrer(groupe('carre_propre', av), f, plage)

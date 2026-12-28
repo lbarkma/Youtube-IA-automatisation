@@ -4,7 +4,7 @@
 // Usage : node animaux_toi.js animaux.json dossier_sortie      (IMAGES=50,51,… : seulement ces images)
 // { "fps": 24, "duree": 3, "animaux": [ { "nom": "biscuit", "couleurs": {"poil": "#e8a85a", "tache": "#a8602e", "clair": "#fff0d6", "collier": "#e8203a"},
 //     "pose": [[0, "assis"], [2, "debout"]],            assis | debout (dressé sur ses pattes arrière, pattes avant posées à droite, haut ≈ 1,45 m)
-//     "expr": [[0, "juge"], [2, "leche"]],              content (langue, yeux ronds) | juge (paupières mi-closes) | triste (oreilles basses, yeux humides) | joie (yeux fermés, langue) | leche (grande langue qui lèche)
+//     "expr": [[0, "juge"], [2, "leche"]],              content (langue, yeux ronds) | juge (paupières mi-closes) | triste (oreilles basses, yeux humides) | joie (yeux fermés, langue) | leche (grande langue qui lèche) | mord (gueule ouverte, dents)
 //     "queue": [[0, 0], [2, 5]] } ] }                   battements par seconde
 // "espece": "chat" (27/12) : chat assis, de face, tête à y ≈ 545-770 → ob['tete'] = (545, 770). expr : juge (blasé, paupières lourdes) | content
 //     (yeux fermés, ronronne) | baille (gueule grande ouverte) | rond (yeux grands ouverts) | dort ; "regard": [[t, -1 à 1], …] où vont les pupilles ; queue lente (0,3 à 0,6).
@@ -39,8 +39,9 @@ function tete(g, x, y, e, t, c, inc) {
   if (leche) { const u = .5 + .5 * Math.sin(t * 13); forme(g, () => { g.beginPath(); g.moveTo(62, 62); g.bezierCurveTo(120, 78, 150 + 16 * u, 40, 172 + 20 * u, -16 - 34 * u); g.bezierCurveTo(196 + 20 * u, -34 - 34 * u, 214 + 18 * u, 0, 196 + 16 * u, 34); g.bezierCurveTo(170, 98, 110, 124, 60, 96); g.closePath(); }, '#ff7f9f'); }
   if (e === 'content' || joie) { const d = 6 * Math.sin(t * 15); forme(g, () => { g.beginPath(); g.moveTo(30, 66); g.bezierCurveTo(28, 112 + d, 40, 136 + d, 56, 136 + d); g.bezierCurveTo(74, 136 + d, 84, 112 + d, 80, 66); g.closePath(); }, '#ff7f9f'); g.save(); g.strokeStyle = '#c84a70'; g.lineWidth = 5; g.beginPath(); g.moveTo(55, 86); g.lineTo(56, 112 + d); g.stroke(); g.restore(); }
   forme(g, ell(g, 52, 42, 66, 46), c.clair);
+  if (e === 'mord') { forme(g, () => { g.beginPath(); g.moveTo(30, 58); g.lineTo(108, 52); g.quadraticCurveTo(112, 92, 76, 98); g.quadraticCurveTo(40, 98, 30, 58); g.closePath(); }, '#a83a5a', 6); g.save(); g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 4; for (let i = 0; i < 5; i++) { const X = 34 + i * 15; g.beginPath(); g.moveTo(X, 58 - i * 1.2); g.lineTo(X + 13, 57 - i * 1.2); g.lineTo(X + 6.5, 76 - i); g.closePath(); g.fill(); g.stroke(); } g.restore(); }
   g.save(); g.strokeStyle = INK; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath();   // gueule
-  if (e === 'juge') { g.moveTo(26, 64); g.quadraticCurveTo(54, 56, 86, 62); } else if (bas) { g.moveTo(26, 72); g.quadraticCurveTo(54, 52, 84, 72); } else { g.moveTo(16, 56); g.quadraticCurveTo(34, 80, 55, 58); g.quadraticCurveTo(74, 80, 96, 54); }
+  if (e === 'juge') { g.moveTo(26, 64); g.quadraticCurveTo(54, 56, 86, 62); } else if (bas) { g.moveTo(26, 72); g.quadraticCurveTo(54, 52, 84, 72); } else if (e !== 'mord') { g.moveTo(16, 56); g.quadraticCurveTo(34, 80, 55, 58); g.quadraticCurveTo(74, 80, 96, 54); }
   g.stroke(); g.restore();
   forme(g, ell(g, 62, 16, 25, 18), '#2b1f45', 5); g.save(); g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse(54, 9, 8, 4.5, -.3, 0, TAU); g.fill(); g.restore();
   const cl = ((t + .7) % 2.7) < .12 && !joie && !leche;

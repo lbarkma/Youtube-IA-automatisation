@@ -174,7 +174,7 @@ P('G', "121:Tu", va((.7, -.45, 1.65), (.35, -.40, 1.65), (-2.9, .45, 1.62), 30),
 P('G', '121:sur', objet('photo_v', 1.15, 90, 0, lens=40, av=.10), hero=None)
 P('G', 122, fixe((-1.05, .62, 1.62), (-2.6, .50, 1.60), 30, fstop=9), hero='repos /smile @(-2.25,.98) >cam')
 P('I', '122:Voilà', pres('marchand', 1.3, 0, lens=36), marchand='victoire /scared @(4.6,2.0) >cam', vasseur_j=None, h02=None)
-P('I', '122:pourquoi', pres('coiffeur', 1.3, 6, lens=36), coiffeur='joues /shock @(-7.6,6.2) >cam')
+P('I', '122:pourquoi', pres('coiffeur', 1.3, 6, lens=36), coiffeur='joues /shock @(-6.6,6.2) >cam')
 P('I', '122:Pour', pres('ines', 1.3, -6, lens=36), ines='mains_bouche /scared @(6.6,6.4) >cam')
 P('G', '122:Didier', duo('hero', 'photo_v', 1.35, 62, lens=32, v=.0), hero='hausse /shock +- @(-2.05,1.02) >photo_v')
 P('G', 123, pres('hero', 1.45, 58, lens=33, dx=-.15), hero='menton|repos /think +- @(-2.10,.95) >g')

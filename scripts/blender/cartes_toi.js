@@ -92,8 +92,11 @@ const COMPTEUR = (g, n) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect
   g.beginPath(); g.moveTo(128, 40); g.lineTo(128, 16); g.stroke(); g.fillStyle = '#ff3a4a'; g.beginPath(); g.arc(128, 14, 12, 0, 7); g.fill(); g.stroke(); };
 const SPR = {
   // 28/12 longue « peur à toute la ville » : enveloppes « Pour Lui » (toujours la même écriture), petits objets du bourg
-  pour_lui: [0.30, (g) => { g.fillStyle = '#d9a866'; g.beginPath(); g.roundRect(18, 62, 220, 152, 8); g.fill(); g.stroke(); g.save(); g.lineWidth = 5; g.strokeStyle = '#a8743a'; g.beginPath(); g.moveTo(24, 68); g.lineTo(128, 116); g.lineTo(232, 68); g.stroke(); g.restore();
-          g.fillStyle = INK_; g.font = 'italic bold 46px "Comic Sans MS", "Comic Neue", cursive'; g.textAlign = 'center'; g.fillText('Pour Lui', 128, 198); }],
+  pour_lui: [0.30, (g, nom = 'Pour Lui') => { g.fillStyle = '#d9a866'; g.beginPath(); g.roundRect(18, 62, 220, 152, 8); g.fill(); g.stroke(); g.save(); g.lineWidth = 5; g.strokeStyle = '#a8743a'; g.beginPath(); g.moveTo(24, 68); g.lineTo(128, 116); g.lineTo(232, 68); g.stroke(); g.restore();
+          g.fillStyle = INK_; g.font = 'italic bold 46px "Comic Sans MS", "Comic Neue", cursive'; g.textAlign = 'center'; g.fillText(nom, 128, 198, 200); }],
+  env_rose: [0.30, (g) => { SPR.pour_lui[1](g, 'Mme Rose'); }],
+  env_sandrine: [0.30, (g) => { SPR.pour_lui[1](g, 'Sandrine'); }],
+  env_gaston: [0.30, (g) => { SPR.pour_lui[1](g, 'M. Brun'); }],
   pour_lui_farine: [0.30, (g) => { SPR.pour_lui[1](g); g.save(); g.fillStyle = '#ffffff'; g.beginPath(); for (const [x, y, r] of [[206, 90, 20], [186, 80, 15], [218, 112, 14], [196, 104, 10], [48, 182, 13], [66, 190, 9]]) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); } g.fill(); g.restore(); }],   // la farine sur le coin : elle vient de la boulangère
   lettre: [0.22, (g) => { g.fillStyle = '#fffdf4'; g.beginPath(); g.roundRect(30, 74, 196, 124, 6); g.fill(); g.stroke(); g.save(); g.lineWidth = 5; g.beginPath(); g.moveTo(34, 80); g.lineTo(128, 140); g.lineTo(222, 80); g.stroke(); g.restore(); g.fillStyle = '#e8303a'; g.beginPath(); g.arc(128, 142, 13, 0, 7); g.fill(); }],
   plateau: [0.52, (g) => { g.fillStyle = '#eda93f'; for (const [x, y] of [[62, 150], [106, 144], [150, 144], [194, 150], [84, 122], [128, 116], [172, 122]]) { g.beginPath(); g.ellipse(x, y, 27, 19, 0, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); g.save(); g.lineWidth = 4; g.strokeStyle = '#b8701e'; for (const d of [-9, 3]) { g.beginPath(); g.moveTo(x + d, y - 13); g.lineTo(x + d + 5, y + 11); g.stroke(); } g.restore(); } g.lineWidth = 9; g.fillStyle = '#c8ced8'; g.beginPath(); g.roundRect(20, 164, 216, 24, 11); g.fill(); g.stroke(); }],

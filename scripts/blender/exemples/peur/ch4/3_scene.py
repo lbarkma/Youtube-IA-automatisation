@@ -21,7 +21,7 @@ def chambre(s, f):
 
 def parking(s, f):
     import decor_village as DV, decor_village_rue as VR, objets as O
-    p = VR.parking(s.sc, 'soir', 72); DV.lumiere(s.sc, 'soir'); g = O.guepe((2.45, .62, 1.62), 3.0); O.montrer(g, f, ('136:une', '137'), ('162:suis', '163')); O.ailes(g, f, '136', '163')
+    p = VR.parking(s.sc, 'soir', 72); DV.lumiere(s.sc, 'soir'); __import__('decor_fac')._lampe('gp', 330, 3.4, (1, .90, .78), (2.6, -6.4, 3.6), (62, 0, 0)); g = O.guepe((2.45, .62, 1.62), 3.0); O.montrer(g, f, ('136:une', '137'), ('162:suis', '163')); O.ailes(g, f, '136', '163')
     O.bouger(g, f, [('136:une', (2.10, .55, 2.15)), ('136:est', (2.35, .72, 1.95)), ('136:entrée', (2.45, .80, 1.90)), ('162:suis', (2.45, .75, 1.80)), ('E162', (2.30, .55, 2.05))]); return p
 
 
@@ -47,7 +47,7 @@ f.decor('D', route, places={'loin': (.4, -10, 0), 'ici': (.4, -1.0, 0)}, cast={'
 P('A', 135, va((-.6, -2.1, 1.75), (-.4, -1.8, 1.7), (-1.6, -1.0, 1.35), 26), hero='repos /neutral @(-1.2,-.9)->dos_porte >(-2.4,-1.8,1.2)')
 P('A', '135:quelqu', pres('hero', 1.6, 82, lens=33), hero='appel|repos /nervous +phone| @dos_porte >cam')
 P('B', 136, va((3.9, -4.6, 1.5), (3.8, -4.0, 1.5), (2.9, .0, 1.35), 28), papa='appel|salut /laugh +phone| @toit->debout >cam')
-P('B', '136:une', va((3.4, -2.2, 2.0), (3.2, -1.9, 2.0), (2.4, .7, 1.75), 34, fstop=5), papa=None)
+P('B', '136:une', va((1.5, -2.2, 2.0), (1.6, -1.8, 2.0), (2.4, .7, 1.85), 36, fstop=5), papa=None)
 P('A', 137, pres('hero', 1.45, 10, lens=35), hero='appel|repos /think +phone| @milieu >cam')
 P('B', 138, pres('papa', 1.35, 8, v=-.12, lens=34), papa='appel|repos /shock +phone| @debout >cam')
 P('B', '138:Tu', va((3.9, -9.8, 1.6), (4.1, -9.4, 1.6), (3.2, -.4, 1.5), 32), papa='appel|repos /sad >g')
@@ -64,7 +64,7 @@ P('A', 144, va((-.9, -1.6, 1.5), (-.7, -1.4, 1.45), (1.5, .75, 1.25), 28), hero=
 P('C', 145, va((-1.0, -6.4, 2.1), (-1.4, -5.6, 2.0), (-1.2, 3.6, 2.0), 24, fstop=9), papa_j='gobelet|gobelet /content +part| @gat >d')
 P('C', '145:Le', pres('papa_j', 1.6, 8, lens=33, v=-.12), papa_j='bouche|gobelet /smile +part| >cam')
 P('C', '145:voit', pres('papa_j', 1.4, -14, lens=35), papa_j='gobelet|repos /shock +part| >(0,4,1)')
-P('C', '145:fumée', objet('bas_p', 1.9, -8, 18, lens=36), papa_j=None)
+P('C', '145:fumée', objet('bas_p', 3.1, -8, 12, lens=34), papa_j=None)
 P('C', 146, va((.5, 1.0, 1.5), (.4, 1.5, 1.45), (.1, 4.0, 1.35), 30))
 P('C', '146:porte', objet('poignee', .75, 14, 6, lens=42, av=.12), secousse=[.1, .9, 7])
 P('C', 147, va((1.3, .1, 1.6), (1.2, .4, 1.55), (-.5, 3.3, 1.35), 30), papa_j='supplie /nervous +- @fum >(.2,4,1.3) ; [147:Pardon] facepalm /pained')
@@ -85,8 +85,8 @@ P('D', '151:premier', va((-1.7, -5.0, 1.5), (-1.5, -4.6, 1.5), (1.0, 7.5, 1.9), 
 P('D', "151:c'est", pres('papa_j', 1.6, 172, lens=33, v=-.10), papa_j='visiere|coeur /shock @ici >cam')
 
 # ---- 16 : ce que le maire a fait
-P('B', 152, va((3.7, -3.4, 1.35), (3.5, -3.0, 1.35), (2.4, .4, 1.25), 29), papa='appel|repos /sad +phone| ~assis @marche >cam')
-P('B', '152:Même', pres('papa', 1.35, 6, lens=35), papa='appel|coeur /sad +phone| >cam')
+P('B', 152, va((1.2, -3.5, 1.4), (1.3, -3.1, 1.4), (2.4, .4, 1.3), 29), papa='appel|repos /sad +phone| ~assis @marche >cam')
+P('B', '152:Même', pres('papa', 1.35, -24, lens=35), papa='appel|coeur /sad +phone| >cam')
 P('A', 153, pres('hero', 1.45, -30, lens=34), hero='appel|gobelet /think +phone|pour_lui ~assis @lit >(1.5,.2,.7)')
 P('A', 154, pres('hero', 1.2, -40, lens=37, av=.16), hero='appel|gobelet /shock +phone|pour_lui >cam')
 P('A', 155, va((.0, -1.75, 1.85), (.2, -1.5, 1.75), (1.6, .55, 1.0), 28), hero='appel|gobelet /shock >(1.4,.2,.6)')
@@ -113,10 +113,10 @@ def nuit(s, f):
 
 
 f.decor('I', nuit)
-P('I', '158:boulangerie', va((-6.6, 1.0, 3.6), (-7.0, 1.8, 3.3), (-10.0, 8.2, 1.9), 28, fstop=9))
-P('B', 159, pres('papa', 1.5, 10, lens=34, v=-.10), papa='appel|repos /cry +phone| ~assis @marche >(2.6,-.6,.8)')
-P('B', "159:l'entends", pres('papa', 1.15, -8, lens=36, v=-.14), papa='appel|bouche /cry_open +phone|')
-P('B', 160, pres('papa', 1.3, 4, lens=36), papa='appel|menton /triste +phone| >cam')
+P('I', '158:boulangerie', va((-12.3, 1.6, 2.3), (-12.0, 2.3, 2.2), (-10.1, 8.6, 1.9), 28, fstop=9))
+P('B', 159, pres('papa', 1.5, -22, lens=34, v=-.10), papa='appel|repos /cry +phone| ~assis @marche >(2.6,-.6,.8)')
+P('B', "159:l'entends", pres('papa', 1.15, -34, lens=36, v=-.14), papa='appel|bouche /cry_open +phone|')
+P('B', 160, pres('papa', 1.3, -26, lens=36), papa='appel|menton /triste +phone| >cam')
 P('A', 161, pres('hero', 1.4, -60, lens=35), hero='appel|repos /smile_closed +phone| @fenetre >cam')
 P('B', 162, va((3.9, -3.0, 1.5), (3.7, -2.6, 1.5), (2.8, .1, 1.45), 29), papa='appel|pouce /smile +phone| ~droit @debout >cam')
 P('B', '162:quatre', pres('papa', 1.5, 0, lens=34, v=-.10), papa='appel|index_haut /neutral +phone| >cam')

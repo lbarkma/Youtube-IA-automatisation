@@ -855,7 +855,7 @@ export function drawTOI(g, o, x, P, opts) {
   if (x.earrings) for (const sd of [-1, 1]) { if (ts && sd === ts && at > 0.35) continue; const ex = H.cx + sd * rxH * (0.98 - (ts && sd === -ts ? 0.22 * at : 0))   /* oreille visible = côté proche (TOI) */, eyy = hc + ryH * 0.32; ell(g, ex, eyy, 7, 7, '#ffffff', 4); shape(g, c => { c.moveTo(ex, eyy + 10); c.lineTo(ex + 7, eyy + 20); c.lineTo(ex, eyy + 30); c.lineTo(ex - 7, eyy + 20); c.closePath(); }, '#ffffff', 4); }
   if (x.bigGlasses) { g.save(); g.lineWidth = 10; g.strokeStyle = x.bigGlasses; for (const s2 of [-1, 1]) { if (ts && s2 === ts && prof > 0.5) continue; g.beginPath(); g.ellipse(eyeX(s2), ey + 2, 38 * eyeK(s2), 36, 0, 0, Math.PI * 2); g.stroke(); }
     if (prof <= 0.5) { g.beginPath(); g.moveTo(eyeX(-1) + 38 * eyeK(-1) - 2, ey - 4); g.lineTo(eyeX(1) - 38 * eyeK(1) + 2, ey - 4); g.stroke(); } g.restore(); }
-  if (x.glasses) for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), ey, 27 * eyeK(s), 25, 'rgba(220,240,255,0.25)', 6); }
+  if (x.glasses) for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), ey, 27 * eyeK(s), 25, x.buee ? 'rgba(246,250,255,0.93)' : 'rgba(220,240,255,0.25)', 6); }
   if (x.glasses && prof <= 0.5) stroke(g, [[fx - 8, ey], [fx + 8, ey]], 6);
   if (x.glassesUp) { const gy = hc - 0.66 * ryH; for (const s of [-1, 1]) { if (ts && s === ts && prof > 0.5) continue; ell(g, eyeX(s), gy, 25 * eyeK(s), 21, 'rgba(220,240,255,0.5)', 6); } if (prof <= 0.5) stroke(g, [[fx - 8, gy], [fx + 8, gy]], 6); }   // 13/12 lunettes relevées sur la tête
   if (x.headband) { const y0 = hc - 0.62 * ryH, y1 = hc - 0.38 * ryH;   // 13/12 bandeau de cuisinier japonais + nœud sur le côté

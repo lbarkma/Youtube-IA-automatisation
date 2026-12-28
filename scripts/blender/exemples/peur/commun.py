@@ -54,3 +54,49 @@ def portes(f, ob, nom, plages, dz=1.0, dy=-.16, dx=0.0):
     """Un objet 3D porté à deux mains par un perso (poses gobelet|gobelet) : il suit ses pieds. plages = [(a, b)…]. À appeler dans « apres »."""
     for a, b in plages:
         for i in range(int(round(f.t(a) * f.fps)) + 1, int(round(f.t(b) * f.fps)) + 1): x, y, z = f.pieds(nom, (i - 1) / f.fps); ob.location = (x + dx, y + dy, z + dz); ob.keyframe_insert('location', frame=i)
+
+
+def a_bord(s, f, nom, veh, siege, plages):
+    """Un perso assis dans un véhicule qui roule (veh = son objet, siege = place dans le repère du véhicule). plages = [(a, b)…]. À appeler dans « apres »."""
+    from mathutils import Euler, Vector
+    ob = s.co(nom); C = {}; k = veh.scale[0]
+    for fc in veh.animation_data.action.layers[0].strips[0].channelbags[0].fcurves: C[fc.data_path, fc.array_index] = fc
+    v = lambda ch, i: [C[ch, j].evaluate(i) if (ch, j) in C else getattr(veh, ch)[j] for j in range(3)]
+    for a, b in plages:
+        for i in range(int(round(f.t(a) * f.fps)) + 1, int(round(f.t(b) * f.fps)) + 1): ob.location = Vector(v('location', i)) + Euler(v('rotation_euler', i)).to_matrix() @ (Vector(siege) * k); ob.keyframe_insert('location', frame=i)
+
+
+# ---------------------------------------------------------------- dimanche soir : la place vidée de son marché, la voiture du maire, la remorque
+KV, AUTO, REM = 1.32, (2.8, 4.7, 0), (8.12, 4.7, 0)          # la voiture du maire, sa remorque attelée derrière elle (elle regarde vers l'ouest)
+V1, R1, CAM1, CAISSE = (-2.6, 4.7, 0), (1.7, 2.25, 0), (-9.2, 0, 0), (1.15, 1.02, .24)
+
+
+def place_vide(s, f, heure, h):
+    import decor_village as DV
+    p = place(s.sc, heure, ((0, h),), f.fps, marche=False); DV.lumiere(s.sc, heure); return p
+
+
+def attelage(phares=True):
+    import decor_vehicules as VE
+    v = VE.voiture(AUTO, 180, 'maire', phares=phares); v.o.scale = (KV,) * 3; r = VE.remorque(REM, 180); r.o.scale = (1.25,) * 3; return v, r
+
+
+def contenu(s, f, t0=None):
+    """Ce que la remorque a vomi : les enveloppes, les cartons et la vieille caisse rouge."""
+    import objets as O
+    L = [O.carton_ouvert((.55, 1.05, 0), 24, 7, 3), O.carton_ouvert((2.55, .75, 0), -32, 8, 5), O.dessin('caisse_r', CAISSE, .62, (78, 0, 14), 'caisse_bal')] + [O.tas_enveloppes(26, p, .36, i, .30) for i, p in enumerate(((1.3, 1.45, 0), (2.2, 1.2, 0), (.2, 1.5, 0), (3.0, 1.55, 0)))]
+    if t0 is not None: [O.montrer(o, f, (t0, 'E249+0.4')) for o in L]
+    return L
+
+
+def apres_coup(s, f, h, porte=1, lampe=0):
+    """La place juste après l'accident : remorque couchée, camion arrêté, le sol couvert d'enveloppes. Rend (places, voiture, remorque, camion)."""
+    import decor_vehicules as VE, objets as O
+    p = place_vide(s, f, 'nuit', h); p['lampe'].etat([(0, lampe)], f.fps); v, r = attelage(); v.o.location = V1; O.verser(r, f, [(.01, *R1[:2], 0, -92, 0, 168), (.1, *R1[:2], 0, -92, 0, 168)]); r.bache.hide_render = True; contenu(s, f)
+    c = VE.camion(CAM1, 0, phares=True, porte=porte); O.neige(f, 300, (-9.5, -6.5, 10.5, 6.8), None, 0, evite=((-3.6, 1.4, 1.8), (2.3, .6, .3))); return p, v, r, c
+
+
+def fond(flancs, n=34):
+    """La foule entre le camion et la remorque, au sud de la fontaine, quand tout se joue devant la boulangerie."""
+    L = [(x * .62 - 3.2, y * .75 - 1.2, 0) for x, y, _ in flancs]; L = [q for q in L if math.hypot(q[0] + 3.6, q[1] - 1.4) > 2.2 and not (q[0] < -5.4 and q[1] > -1.8) and math.hypot(q[0] + 6.9, q[1] + 2.6) > 1.1 and math.hypot(q[0] + 1.4, q[1] + 4.9) > .6 and not (-.6 < q[0] < 3.6 and q[1] > .2)]
+    return L + [(-5.0 + .9 * (i % 6), -4.2 - .8 * (i // 6), 0) for i in range(n - len(L))]

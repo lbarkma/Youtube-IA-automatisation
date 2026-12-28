@@ -97,9 +97,17 @@ def flammes(pos, n, h, fps, duree, large=.5, graine=1, lum=60):
         for k in range(0, int(duree * fps) + 5, 3): o.data.energy = lum * r.uniform(.72, 1.2); o.data.keyframe_insert('energy', frame=k + 1)
 
 
+def _doux(m):
+    """Bords qui s'effacent : une boule devient une bouffée de fumée, sans contour dur."""
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    if b.inputs['Alpha'].links: return m
+    w = nt.nodes.new('ShaderNodeLayerWeight'); w.inputs['Blend'].default_value = .5; r = nt.nodes.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = .25; r.inputs['From Max'].default_value = .92; r.inputs['To Min'].default_value = .88; r.inputs['To Max'].default_value = 0
+    nt.links.new(w.outputs['Facing'], r.inputs['Value']); nt.links.new(r.outputs['Result'], b.inputs['Alpha']); return m
+
+
 def fumee(pos, fps, duree, n=16, monte=3.2, large=.4, derive=(0, -.6), taille=.38, coul='#6a6478', graine=2, t0=0.0, vie=3.2):
     """Bouffées rondes qui montent, grossissent, s'effacent en rétrécissant ; tournent en boucle."""
-    r = np.random.default_rng(graine); m = [uni(c, .95, 0, e) for c, e in ((coul, .16), ('#a49eb2', .16), ('#6e687e', .14))]
+    r = np.random.default_rng(graine); m = [_doux(uni(c, .96, 0, e)) for c, e in ((coul, .161), ('#a49eb2', .161), ('#847e94', .141))]; n = round(n * 1.7)
     for i in range(n):
         o = boule('fumee', (0, 0, 0), 1, m[i % 3], (1, .8, .9), 34); [setattr(v, 'co', v.co * (1 + .10 * math.sin(3 * v.co.x + i) * math.cos(2.6 * v.co.z))) for v in o.data.vertices]; ph = i / n * vie; dx = r.uniform(-large, large); s = taille * r.uniform(.7, 1.25); t = t0 - vie + ph
         while t < duree + .1:
