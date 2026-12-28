@@ -1,0 +1,863 @@
+{
+ "duration": 49.769999999999996,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu gagnais MILLE euros pour chaque LARME que tu fais couler ?",
+   "start": 0.0,
+   "end": 2.94,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.13
+    },
+    {
+     "word": "si",
+     "start": 0.13,
+     "end": 0.259
+    },
+    {
+     "word": "tu",
+     "start": 0.259,
+     "end": 0.389
+    },
+    {
+     "word": "gagnais",
+     "start": 0.389,
+     "end": 0.745
+    },
+    {
+     "word": "MILLE",
+     "start": 0.745,
+     "end": 0.999
+    },
+    {
+     "word": "euros",
+     "start": 0.999,
+     "end": 1.254
+    },
+    {
+     "word": "pour",
+     "start": 1.254,
+     "end": 1.461
+    },
+    {
+     "word": "chaque",
+     "start": 1.461,
+     "end": 1.773
+    },
+    {
+     "word": "LARME",
+     "start": 1.773,
+     "end": 2.032
+    },
+    {
+     "word": "que",
+     "start": 2.032,
+     "end": 2.205
+    },
+    {
+     "word": "tu",
+     "start": 2.205,
+     "end": 2.32
+    },
+    {
+     "word": "fais",
+     "start": 2.32,
+     "end": 2.551
+    },
+    {
+     "word": "couler ?",
+     "start": 2.551,
+     "end": 2.94
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Mais ça pique, ton oignon !",
+   "start": 3.13,
+   "end": 5.08,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 3.13,
+     "end": 3.478
+    },
+    {
+     "word": "ça",
+     "start": 3.478,
+     "end": 3.652
+    },
+    {
+     "word": "pique,",
+     "start": 3.652,
+     "end": 4.175
+    },
+    {
+     "word": "ton",
+     "start": 4.175,
+     "end": 4.422
+    },
+    {
+     "word": "oignon !",
+     "start": 4.422,
+     "end": 5.08
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "L'oignon, ça compte pas. Dommage.",
+   "start": 5.29,
+   "end": 7.19,
+   "words": [
+    {
+     "word": "L'oignon,",
+     "start": 5.29,
+     "end": 5.906
+    },
+    {
+     "word": "ça",
+     "start": 5.906,
+     "end": 6.033
+    },
+    {
+     "word": "compte",
+     "start": 6.033,
+     "end": 6.415
+    },
+    {
+     "word": "pas.",
+     "start": 6.415,
+     "end": 6.67
+    },
+    {
+     "word": "Dommage.",
+     "start": 6.67,
+     "end": 7.19
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Léa, ta série… le chien meurt à la fin.",
+   "start": 7.43,
+   "end": 10.2,
+   "words": [
+    {
+     "word": "Léa,",
+     "start": 7.43,
+     "end": 7.967
+    },
+    {
+     "word": "ta",
+     "start": 7.967,
+     "end": 8.209
+    },
+    {
+     "word": "série…",
+     "start": 8.209,
+     "end": 8.932
+    },
+    {
+     "word": "le",
+     "start": 8.932,
+     "end": 9.059
+    },
+    {
+     "word": "chien",
+     "start": 9.059,
+     "end": 9.376
+    },
+    {
+     "word": "meurt",
+     "start": 9.376,
+     "end": 9.693
+    },
+    {
+     "word": "à",
+     "start": 9.693,
+     "end": 9.765
+    },
+    {
+     "word": "la",
+     "start": 9.765,
+     "end": 9.91
+    },
+    {
+     "word": "fin.",
+     "start": 9.91,
+     "end": 10.2
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Mais j'en suis à l'épisode deux !",
+   "start": 10.54,
+   "end": 12.43,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 10.54,
+     "end": 10.818
+    },
+    {
+     "word": "j'en",
+     "start": 10.818,
+     "end": 11.096
+    },
+    {
+     "word": "suis",
+     "start": 11.096,
+     "end": 11.374
+    },
+    {
+     "word": "à",
+     "start": 11.374,
+     "end": 11.44
+    },
+    {
+     "word": "l'épisode",
+     "start": 11.44,
+     "end": 12.034
+    },
+    {
+     "word": "deux !",
+     "start": 12.034,
+     "end": 12.43
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Dix larmes. Dix mille euros. Tu trouves ça génial.",
+   "start": 12.82,
+   "end": 15.52,
+   "words": [
+    {
+     "word": "Dix",
+     "start": 12.82,
+     "end": 13.06
+    },
+    {
+     "word": "larmes.",
+     "start": 13.06,
+     "end": 13.619
+    },
+    {
+     "word": "Dix",
+     "start": 13.619,
+     "end": 13.79
+    },
+    {
+     "word": "mille",
+     "start": 13.79,
+     "end": 14.076
+    },
+    {
+     "word": "euros.",
+     "start": 14.076,
+     "end": 14.419
+    },
+    {
+     "word": "Tu",
+     "start": 14.419,
+     "end": 14.547
+    },
+    {
+     "word": "trouves",
+     "start": 14.547,
+     "end": 14.992
+    },
+    {
+     "word": "ça",
+     "start": 14.992,
+     "end": 15.12
+    },
+    {
+     "word": "génial.",
+     "start": 15.12,
+     "end": 15.52
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et puis tu passes voir Maman. Son salon de coiffure ferme demain.",
+   "start": 15.81,
+   "end": 18.36,
+   "words": [
+    {
+     "word": "Et",
+     "start": 15.81,
+     "end": 15.94
+    },
+    {
+     "word": "puis",
+     "start": 15.94,
+     "end": 16.2
+    },
+    {
+     "word": "tu",
+     "start": 16.2,
+     "end": 16.33
+    },
+    {
+     "word": "passes",
+     "start": 16.33,
+     "end": 16.618
+    },
+    {
+     "word": "voir",
+     "start": 16.618,
+     "end": 16.81
+    },
+    {
+     "word": "Maman.",
+     "start": 16.81,
+     "end": 17.098
+    },
+    {
+     "word": "Son",
+     "start": 17.098,
+     "end": 17.235
+    },
+    {
+     "word": "salon",
+     "start": 17.235,
+     "end": 17.463
+    },
+    {
+     "word": "de",
+     "start": 17.463,
+     "end": 17.554
+    },
+    {
+     "word": "coiffure",
+     "start": 17.554,
+     "end": 17.876
+    },
+    {
+     "word": "ferme",
+     "start": 17.876,
+     "end": 18.078
+    },
+    {
+     "word": "demain.",
+     "start": 18.078,
+     "end": 18.36
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Il me manque cinquante mille euros. C'est pas grave, va.",
+   "start": 18.9,
+   "end": 22.19,
+   "words": [
+    {
+     "word": "Il",
+     "start": 18.9,
+     "end": 19.048
+    },
+    {
+     "word": "me",
+     "start": 19.048,
+     "end": 19.195
+    },
+    {
+     "word": "manque",
+     "start": 19.195,
+     "end": 19.638
+    },
+    {
+     "word": "cinquante",
+     "start": 19.638,
+     "end": 20.226
+    },
+    {
+     "word": "mille",
+     "start": 20.226,
+     "end": 20.552
+    },
+    {
+     "word": "euros.",
+     "start": 20.552,
+     "end": 20.944
+    },
+    {
+     "word": "C'est",
+     "start": 20.944,
+     "end": 21.304
+    },
+    {
+     "word": "pas",
+     "start": 21.304,
+     "end": 21.52
+    },
+    {
+     "word": "grave,",
+     "start": 21.52,
+     "end": 21.953
+    },
+    {
+     "word": "va.",
+     "start": 21.953,
+     "end": 22.19
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Zéro. Celle-là, c'est pas toi.",
+   "start": 22.58,
+   "end": 24.3,
+   "words": [
+    {
+     "word": "Zéro.",
+     "start": 22.58,
+     "end": 22.868
+    },
+    {
+     "word": "Celle-là,",
+     "start": 22.868,
+     "end": 23.139
+    },
+    {
+     "word": "c'est",
+     "start": 23.139,
+     "end": 23.623
+    },
+    {
+     "word": "pas",
+     "start": 23.623,
+     "end": 23.913
+    },
+    {
+     "word": "toi.",
+     "start": 23.913,
+     "end": 24.3
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Là, ton téléphone vibre. « Mamie, ce soir : cinquante larmes. Il suffit de ne pas venir. »",
+   "start": 24.84,
+   "end": 29.75,
+   "words": [
+    {
+     "word": "Là,",
+     "start": 24.84,
+     "end": 25.299
+    },
+    {
+     "word": "ton",
+     "start": 25.299,
+     "end": 25.438
+    },
+    {
+     "word": "téléphone",
+     "start": 25.438,
+     "end": 25.855
+    },
+    {
+     "word": "vibre. «",
+     "start": 25.855,
+     "end": 26.134
+    },
+    {
+     "word": "Mamie,",
+     "start": 26.185,
+     "end": 26.491
+    },
+    {
+     "word": "ce",
+     "start": 26.491,
+     "end": 26.68
+    },
+    {
+     "word": "soir :",
+     "start": 26.68,
+     "end": 27.244
+    },
+    {
+     "word": "cinquante",
+     "start": 27.244,
+     "end": 28.007
+    },
+    {
+     "word": "larmes.",
+     "start": 28.007,
+     "end": 28.599
+    },
+    {
+     "word": "Il",
+     "start": 28.599,
+     "end": 28.71
+    },
+    {
+     "word": "suffit",
+     "start": 28.71,
+     "end": 29.041
+    },
+    {
+     "word": "de",
+     "start": 29.041,
+     "end": 29.151
+    },
+    {
+     "word": "ne",
+     "start": 29.151,
+     "end": 29.243
+    },
+    {
+     "word": "pas",
+     "start": 29.243,
+     "end": 29.381
+    },
+    {
+     "word": "venir. »",
+     "start": 29.381,
+     "end": 29.75
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Allô mon grand ? J'ai fait le gâteau au chocolat. T'arrives bientôt ?",
+   "start": 30.19,
+   "end": 33.31,
+   "words": [
+    {
+     "word": "Allô",
+     "start": 30.19,
+     "end": 30.469
+    },
+    {
+     "word": "mon",
+     "start": 30.469,
+     "end": 30.678
+    },
+    {
+     "word": "grand ?",
+     "start": 30.678,
+     "end": 31.166
+    },
+    {
+     "word": "J'ai",
+     "start": 31.166,
+     "end": 31.403
+    },
+    {
+     "word": "fait",
+     "start": 31.403,
+     "end": 31.641
+    },
+    {
+     "word": "le",
+     "start": 31.641,
+     "end": 31.76
+    },
+    {
+     "word": "gâteau",
+     "start": 31.76,
+     "end": 32.082
+    },
+    {
+     "word": "au",
+     "start": 32.082,
+     "end": 32.19
+    },
+    {
+     "word": "chocolat.",
+     "start": 32.19,
+     "end": 32.673
+    },
+    {
+     "word": "T'arrives",
+     "start": 32.673,
+     "end": 32.992
+    },
+    {
+     "word": "bientôt ?",
+     "start": 32.992,
+     "end": 33.31
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu es déjà devant chez elle. Dans le noir.",
+   "start": 33.85,
+   "end": 35.88,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 33.85,
+     "end": 34.002
+    },
+    {
+     "word": "es",
+     "start": 34.002,
+     "end": 34.154
+    },
+    {
+     "word": "déjà",
+     "start": 34.154,
+     "end": 34.458
+    },
+    {
+     "word": "devant",
+     "start": 34.458,
+     "end": 34.757
+    },
+    {
+     "word": "chez",
+     "start": 34.757,
+     "end": 34.955
+    },
+    {
+     "word": "elle.",
+     "start": 34.955,
+     "end": 35.204
+    },
+    {
+     "word": "Dans",
+     "start": 35.204,
+     "end": 35.45
+    },
+    {
+     "word": "le",
+     "start": 35.45,
+     "end": 35.573
+    },
+    {
+     "word": "noir.",
+     "start": 35.573,
+     "end": 35.88
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Bon… il a dû rater son bus.",
+   "start": 36.32,
+   "end": 38.15,
+   "words": [
+    {
+     "word": "Bon…",
+     "start": 36.32,
+     "end": 36.647
+    },
+    {
+     "word": "il",
+     "start": 36.647,
+     "end": 36.856
+    },
+    {
+     "word": "a",
+     "start": 36.856,
+     "end": 36.96
+    },
+    {
+     "word": "dû",
+     "start": 36.96,
+     "end": 37.17
+    },
+    {
+     "word": "rater",
+     "start": 37.17,
+     "end": 37.578
+    },
+    {
+     "word": "son",
+     "start": 37.578,
+     "end": 37.823
+    },
+    {
+     "word": "bus.",
+     "start": 37.823,
+     "end": 38.15
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Une larme. Mille euros.",
+   "start": 38.79,
+   "end": 40.45,
+   "words": [
+    {
+     "word": "Une",
+     "start": 38.79,
+     "end": 39.158
+    },
+    {
+     "word": "larme.",
+     "start": 39.158,
+     "end": 39.894
+    },
+    {
+     "word": "Mille",
+     "start": 39.894,
+     "end": 40.147
+    },
+    {
+     "word": "euros.",
+     "start": 40.147,
+     "end": 40.45
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… c'est qui, la dernière personne que tu as fait pleurer ?",
+   "start": 41.29,
+   "end": 44.01,
+   "words": [
+    {
+     "word": "Et",
+     "start": 41.29,
+     "end": 41.393
+    },
+    {
+     "word": "toi…",
+     "start": 41.393,
+     "end": 41.601
+    },
+    {
+     "word": "c'est",
+     "start": 41.601,
+     "end": 41.838
+    },
+    {
+     "word": "qui,",
+     "start": 41.838,
+     "end": 42.028
+    },
+    {
+     "word": "la",
+     "start": 42.028,
+     "end": 42.128
+    },
+    {
+     "word": "dernière",
+     "start": 42.128,
+     "end": 42.53
+    },
+    {
+     "word": "personne",
+     "start": 42.53,
+     "end": 42.933
+    },
+    {
+     "word": "que",
+     "start": 42.933,
+     "end": 43.117
+    },
+    {
+     "word": "tu",
+     "start": 43.117,
+     "end": 43.24
+    },
+    {
+     "word": "as",
+     "start": 43.24,
+     "end": 43.364
+    },
+    {
+     "word": "fait",
+     "start": 43.364,
+     "end": 43.562
+    },
+    {
+     "word": "pleurer ?",
+     "start": 43.562,
+     "end": 44.01
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu entres souffler ses bougies. B : tu restes dehors, et tu sauves Maman.",
+   "start": 44.65,
+   "end": 48.97,
+   "words": [
+    {
+     "word": "A :",
+     "start": 44.65,
+     "end": 45.182
+    },
+    {
+     "word": "tu",
+     "start": 45.182,
+     "end": 45.286
+    },
+    {
+     "word": "entres",
+     "start": 45.286,
+     "end": 45.598
+    },
+    {
+     "word": "souffler",
+     "start": 45.598,
+     "end": 46.014
+    },
+    {
+     "word": "ses",
+     "start": 46.014,
+     "end": 46.169
+    },
+    {
+     "word": "bougies.",
+     "start": 46.169,
+     "end": 46.583
+    },
+    {
+     "word": "B :",
+     "start": 46.583,
+     "end": 46.758
+    },
+    {
+     "word": "tu",
+     "start": 46.758,
+     "end": 46.833
+    },
+    {
+     "word": "restes",
+     "start": 46.833,
+     "end": 47.06
+    },
+    {
+     "word": "dehors,",
+     "start": 47.06,
+     "end": 47.325
+    },
+    {
+     "word": "et",
+     "start": 47.325,
+     "end": 47.539
+    },
+    {
+     "word": "tu",
+     "start": 47.539,
+     "end": 47.753
+    },
+    {
+     "word": "sauves",
+     "start": 47.753,
+     "end": 48.394
+    },
+    {
+     "word": "Maman.",
+     "start": 48.394,
+     "end": 48.97
+    }
+   ]
+  }
+ ]
+}

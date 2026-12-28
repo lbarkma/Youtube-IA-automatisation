@@ -81,7 +81,7 @@ def portes(P, fps, cles, dure=.55):
     """cles = [(seconde, 1 ouverte | 0 fermée)] : le mouvement commence à cette seconde."""
     for e, s in P['battants']:
         v = cles[0][1]; e.location.x = s * .60 * v; e.keyframe_insert('location', index=0, frame=0)
-        for t, w in cles[1:]: e.location.x = s * .60 * v; e.keyframe_insert('location', index=0, frame=round(t * fps)); v = w; e.location.x = s * .60 * v; e.keyframe_insert('location', index=0, frame=round((t + dure) * fps))
+        for t, w in cles[1:]: e.location.x = s * .60 * v; e.keyframe_insert('location', index=0, frame=round(t * fps) + 1); v = w; e.location.x = s * .60 * v; e.keyframe_insert('location', index=0, frame=round((t + dure) * fps))
 
 
 def part(P, fps, t0, sens=1, dure=4.0, dist=20):

@@ -733,6 +733,11 @@ export function drawTOI(g, o, x, P, opts) {
     g.save(); g.globalAlpha = Math.min(0.97, opts.flush.k); g.beginPath(); g.ellipse(H.cx, hc, rxH * 0.985, ryH * 0.985, 0, 0, Math.PI * 2);   // TOI « rouge tomate » : toute la tête
     const gr = g.createRadialGradient(H.cx, hc + ryH * 0.25, rxH * 0.2, H.cx, hc, rxH * 1.05); gr.addColorStop(0, `rgb(${FL})`); gr.addColorStop(1, `rgba(${FL},${0.55 + 0.4 * Math.min(1, opts.flush.k)})`); g.fillStyle = gr; g.fill(); g.restore(); }
   if ((!opts.white || opts.hairOnWhite) && o.hat !== null && !x.petard) hairFront(g, H, hc, o.hair || '#3a2416', o.hat === 'cap' ? 'cap' : (x.hairStyle || (x.curls ? 'curly' : x.bun ? 'bun' : 'short')), { ...x, cap: o.cap }, seed, facing);
+  if (x.chapeauFete) {   // 28/12 chapeau pointu d'anniversaire (Mamie), posé sur le haut du crâne : rayures, pompon, élastique
+    const by = hc - ryH * 0.80, w = rxH * 0.46, h = ryH * 1.02, ti = 0.10; g.save(); g.translate(H.cx, by); g.rotate(ti);
+    const cone = c => { c.moveTo(-w, 0); c.lineTo(0, -h); c.lineTo(w, 0); c.quadraticCurveTo(0, 20, -w, 0); c.closePath(); };
+    g.save(); g.beginPath(); cone(g); g.clip(); g.fillStyle = x.chapeauFete; g.fillRect(-w, -h, 2 * w, h + 30); g.fillStyle = '#ffd23a'; for (let i = 0; i < 4; i++) { const y = -h * 0.08 - i * h * 0.26; g.beginPath(); g.moveTo(-w, y); g.lineTo(w, y - h * 0.16); g.lineTo(w, y - h * 0.27); g.lineTo(-w, y - h * 0.11); g.closePath(); g.fill(); } g.restore();
+    g.beginPath(); cone(g); g.lineWidth = LW; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke(); ell(g, 0, -h, 19, 19, '#ffffff', LW); g.restore(); }
   if (opts.headProp === 'crepe') {   // 16/12 « la crêpe retombe… sur la casquette du facteur » : on la VOIT, posée sur le haut de la tête, les bords qui pendent
     const ty = hc - ryH * 0.9, cw = rxH * 1.02; g.save(); g.lineJoin = 'round';
     g.beginPath(); g.moveTo(H.cx - cw, ty + ryH * 0.08);

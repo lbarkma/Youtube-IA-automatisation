@@ -52,7 +52,7 @@ def _porte(y, dedans=True, chaine=()):
 def ouvrir(P, fps, cles, lisse=True):
     """cles = [(seconde, degrés)]. Dedans, la porte s'ouvre vers nous ; dehors, elle s'ouvre vers l'intérieur."""
     e, s = P['axe'], P['sens']
-    for t, a in cles: e.rotation_euler.z = s * math.radians(a); e.keyframe_insert('rotation_euler', index=2, frame=int(round(t * fps)))
+    for t, a in cles: e.rotation_euler.z = s * math.radians(a); e.keyframe_insert('rotation_euler', index=2, frame=int(round(t * fps)) + 1)
 
 
 def _neige(nom, a, b, z, g=1, h=.10, nx=60, ny=24):

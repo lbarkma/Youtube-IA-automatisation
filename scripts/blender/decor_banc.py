@@ -37,9 +37,9 @@ def dino(d, x, y, s, corps='#4fc06a', trait=ENCRE, crete='#ffc62e', ep=None):
     r = .075; d.ellipse([*P([(.40 - r, -.84 - r)])[0], *P([(.40 + r, -.84 + r)])[0]], fill=trait); d.arc([*P([(.42, -.84)])[0], *P([(.78, -.58)])[0]], 20, 140, fill=trait, width=e)
 
 
-def decalque(nom, im, w, h, loc, rot):
+def decalque(nom, im, w, h, loc, rot, emit=0):
     """Dessin PIL transparent (RGBA) collé sur un objet : gravure, feutre, autocollant."""
-    o = image(nom, _garde(im, nom + '_' + str(abs(hash(im.tobytes())) % 99999)), w, h, loc, rot); m = o.data.materials[0].copy(); o.data.materials[0] = m; nt = m.node_tree; t = next(n for n in nt.nodes if n.type == 'TEX_IMAGE'); b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); nt.links.new(t.outputs['Alpha'], b.inputs['Alpha']); return o
+    o = image(nom, _garde(im, nom + '_' + str(abs(hash(im.tobytes())) % 99999)), w, h, loc, rot, **({"emit": emit} if emit else {})); m = o.data.materials[0].copy(); o.data.materials[0] = m; nt = m.node_tree; t = next(n for n in nt.nodes if n.type == 'TEX_IMAGE'); b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); nt.links.new(t.outputs['Alpha'], b.inputs['Alpha']); return o
 
 
 def banc(x=0, y=YB, larg=1.95):
