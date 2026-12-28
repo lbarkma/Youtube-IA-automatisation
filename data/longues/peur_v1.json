@@ -1,0 +1,2084 @@
+{
+ "title": "Et Si Tu Faisais PEUR À Toute La VILLE… Sans Savoir POURQUOI ?",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "titre choisi par Bryan le 28/12/2026 parmi dix (data/longues/idees-2026-12-28.md) ; histoire à nous",
+ "histoire": "Le père du héros a été accusé d'un incendie il y a vingt ans par le vrai coupable, qui rackette la ville en son nom. Le héros a son visage.",
+ "gestes": {
+  "pardon aux objets": "gag (scène 1) → madame Rose doute (14) → la porte du feu (16) → interdit (23) → Sandrine reconnaît la voix (28) → fin (32)",
+  "la guêpe": "le père sort de la cabine 40 min (6) → il ne s'arrête pas (24) → le toit du camion (30)",
+  "les enveloppes": "drôles (5) → le chauffage de Rose (12) → le piège « je suis le facteur » (26) → rendues avec un nom (31)",
+  "les cadres retournés": "mystère (3) → la photo (13) → le pompon (32)"
+ },
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "ines": {
+    "top": "cardigan",
+    "color": "#3a6fc8",
+    "pants": "#3a3a4a",
+    "hair": "ponytail",
+    "hairColor": "#2a1812",
+    "girl": true,
+    "tall": 1.2
+   },
+   "sandrine": {
+    "top": "cardigan",
+    "color": "#f4f1ea",
+    "pants": "#5a4a3a",
+    "hair": "bun",
+    "hairColor": "#5a3420",
+    "girl": true,
+    "tall": 1.22
+   },
+   "tom": {
+    "top": "tshirt",
+    "color": "#f2c12e",
+    "pants": "#3a5a9a",
+    "hair": "curly",
+    "hairColor": "#5a3420",
+    "tall": 0.88
+   },
+   "vasseur": {
+    "top": "coat",
+    "color": "#c8a878",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#8a8a90",
+    "mustache": true,
+    "tall": 1.3
+   },
+   "rose": {
+    "top": "coat",
+    "color": "#a85a7a",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#e8e8ec",
+    "girl": true,
+    "wrinkles": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.06
+   },
+   "papa": {
+    "top": "coat",
+    "color": "#3a4a6a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.42,
+    "note": "même visage que hero, 20 ans de plus ; écharpe orange à pompons"
+   },
+   "maman": {
+    "top": "cardigan",
+    "color": "#e8763a",
+    "pants": "#3a3a4a",
+    "hair": "long",
+    "hairColor": "#3a2416",
+    "girl": true,
+    "tall": 1.24
+   },
+   "gendarme": {
+    "top": "coat",
+    "color": "#2a3a6a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "tall": 1.26,
+    "note": "képi"
+   },
+   "marchand": {
+    "top": "tshirt",
+    "color": "#d8543a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#c87a2a",
+    "tall": 1.22
+   },
+   "coiffeur": {
+    "top": "tshirt",
+    "color": "#e8a8c8",
+    "pants": "#2a2f45",
+    "hair": "curly",
+    "hairColor": "#2a2a2a",
+    "tall": 1.24
+   },
+   "morel": {
+    "top": "tshirt",
+    "color": "#3a3a3a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "tall": 1.4
+   }
+  }
+ },
+ "miniature": {
+  "set": "place",
+  "persos": [
+   "hero",
+   "marchand"
+  ],
+  "texte": "POURQUOI ?"
+ },
+ "voices": {
+  "maman": "FA",
+  "ines": "F",
+  "sandrine": "FA",
+  "tom": "enfant",
+  "vasseur": "H",
+  "rose": "EMuO6fFLrXKOryHzij6K",
+  "papa": "H",
+  "gendarme": "H",
+  "marchand": "H",
+  "coiffeur": "H",
+  "morel": "H"
+ },
+ "voix_a_choisir": "rien n'est enregistré ; papa et vasseur doivent avoir des voix très différentes ; marchand, coiffeur et morel peuvent partager une voix",
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "place",
+   "cold_open": true,
+   "ouverture_directe": true,
+   "cast": {
+    "marchand": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu faisais PEUR à toute la VILLE… sans savoir POURQUOI ?",
+     "voir": "toi au milieu de la place, sac sur le dos ; tout autour, les gens figés de peur"
+    },
+    {
+     "who": "narr",
+     "text": "Lundi, huit heures. Tu descends du bus à Valbrume, et en trois secondes, les quarante personnes du marché s'arrêtent de parler.",
+     "voir": "quarante têtes se tournent d'un coup vers toi"
+    },
+    {
+     "who": "narr",
+     "text": "Tu fais un petit coucou, pour être poli, et le marchand de fruits lève les mains en l'air.",
+     "voir": "ta main qui salue, puis le marchand mains en l'air derrière ses melons"
+    },
+    {
+     "who": "marchand",
+     "text": "Prenez les melons ! Prenez la caisse ! Prenez mon beau-frère !",
+     "voir": "il pousse un monsieur devant lui"
+    },
+    {
+     "who": "hero",
+     "text": "Euh… je voulais juste dire bonjour.",
+     "voir": "toi, la main encore levée"
+    },
+    {
+     "who": "narr",
+     "text": "Tu recules, tu te cognes dans le lampadaire, et comme toujours, tu t'excuses.",
+     "voir": "ton dos tape le lampadaire"
+    },
+    {
+     "who": "hero",
+     "text": "Oh, pardon.",
+     "voir": "tu parles au lampadaire"
+    },
+    {
+     "who": "narr",
+     "text": "Oui, tu dis pardon aux lampadaires. Dans ta famille, on est comme ça.",
+     "voir": "le lampadaire, puis toi, gêné"
+    },
+    {
+     "who": "narr",
+     "text": "Et quand tu te retournes, il n'y a plus personne. Quarante personnes ont disparu, et il reste juste un monsieur qui revient en courant, parce qu'il a oublié son bébé.",
+     "voir": "la place vide, une orange qui roule ; un papa attrape une poussette et repart"
+    }
+   ]
+  },
+  {
+   "set": "poste",
+   "lien": "la place s'est vidée, alors tu vas là où on t'attend : ton travail",
+   "cast": {
+    "ines": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu te dis que tu as peut-être un truc sur la figure, alors tu te regardes dans la vitre de la poste. Il n'y a pas de tache, et ta braguette est fermée.",
+     "voir": "ton reflet dans la vitre, tu vérifies ton visage puis ton pantalon"
+    },
+    {
+     "who": "narr",
+     "text": "C'est ton premier travail, tu as dix-neuf ans, et tu remplaces le facteur pendant deux semaines. Ta collègue Inès lève la tête, et elle devient blanche comme une enveloppe.",
+     "voir": "Inès derrière le guichet, une lettre à la main, qui pâlit"
+    },
+    {
+     "who": "ines",
+     "text": "On a payé.",
+     "voir": "Inès recule contre les casiers"
+    },
+    {
+     "who": "hero",
+     "text": "Payé quoi ?",
+     "voir": "toi, perdu"
+    },
+    {
+     "who": "ines",
+     "text": "Tout. On a même payé décembre.",
+     "voir": "elle montre un calendrier"
+    },
+    {
+     "who": "narr",
+     "text": "On est en octobre.",
+     "voir": "gros plan du calendrier : octobre"
+    },
+    {
+     "who": "hero",
+     "text": "Moi, je viens remplacer Paul, celui qui s'est cassé la jambe. On m'a dit qu'il y avait un vélo.",
+     "voir": "tu montres ta lettre d'embauche"
+    },
+    {
+     "who": "ines",
+     "text": "Vous êtes revenu… pour distribuer le courrier ?",
+     "voir": "Inès cligne des yeux"
+    },
+    {
+     "who": "hero",
+     "text": "Ben oui, je suis le facteur.",
+     "voir": "tu mets la casquette, trop grande"
+    },
+    {
+     "who": "narr",
+     "text": "Elle te tend la sacoche, mais elle te la tend au bout d'un balai.",
+     "voir": "la sacoche jaune pend au bout du manche"
+    }
+   ]
+  },
+  {
+   "set": "rue",
+   "lien": "tu as la sacoche et le vélo : la tournée commence",
+   "cast": {
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Trois cents boîtes aux lettres, c'est toute la ville, et tu as décidé d'être sympa avec chacune.",
+     "voir": "la rue en pente, les boîtes alignées, toi sur le vélo"
+    },
+    {
+     "who": "narr",
+     "text": "À la première maison, la porte s'ouvre avant que tu sonnes, et un monsieur te donne une montre, un grille-pain et son chat.",
+     "voir": "des bras sortent de la porte et te chargent"
+    },
+    {
+     "who": "hero",
+     "text": "Mais non, monsieur, c'est moi qui apporte les choses !",
+     "voir": "le chat sur la tête, tu tends un colis"
+    },
+    {
+     "who": "narr",
+     "text": "Devant l'école, un ballon roule jusqu'à toi. Tu tires comme un pied, il avance à deux à l'heure, et le gardien s'écarte poliment pour le laisser entrer.",
+     "voir": "le ballon passe la ligne au ralenti, le gardien applaudit"
+    },
+    {
+     "who": "narr",
+     "text": "Même Brutus, le chien qui a mordu les quatre facteurs d'avant, se couche sur le dos et fait le mort.",
+     "voir": "un énorme chien, les quatre pattes en l'air, un œil ouvert"
+    },
+    {
+     "who": "narr",
+     "text": "Et dans chaque maison, tu remarques la même chose bizarre. À l'entrée, il y a un cadre accroché, et il est retourné contre le mur.",
+     "voir": "trois entrées de suite, trois cadres à l'envers"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, si toute une ville avait peur de toi, tu ferais quoi ? Tu partirais, ou tu en profiterais ? Dis-le en commentaire.",
+     "voir": "toi, face à la rue vide, les volets qui se ferment un par un"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "personne ne te dit rien, alors tu poses la question directement",
+   "cast": {
+    "hero": "",
+    "gendarme": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Toi, tu choisis de demander, tout simplement. Et tu demandes au gendarme, parce qu'un gendarme, c'est payé pour ne pas avoir peur.",
+     "voir": "tu frappes à la vitre de la voiture bleue"
+    },
+    {
+     "who": "hero",
+     "text": "Bonjour. Pourquoi tout le monde a peur de moi ?",
+     "voir": "toi, penché à la fenêtre"
+    },
+    {
+     "who": "gendarme",
+     "text": "Personne n'a peur de vous ! Qui a dit ça ? Donnez-moi son nom et je l'arrête !",
+     "voir": "le gendarme au garde-à-vous, assis"
+    },
+    {
+     "who": "hero",
+     "text": "Mais vous, là, vous tremblez.",
+     "voir": "son képi vibre"
+    },
+    {
+     "who": "gendarme",
+     "text": "C'est le café. Il est très fort.",
+     "voir": "il serre le volant"
+    },
+    {
+     "who": "hero",
+     "text": "Vous n'avez pas de café.",
+     "voir": "tu regardes le porte-gobelet vide"
+    },
+    {
+     "who": "gendarme",
+     "text": "C'est un test, c'est ça ? J'ai rien dit, moi ! En vingt ans, j'ai jamais rien dit à personne !",
+     "voir": "il transpire"
+    },
+    {
+     "who": "narr",
+     "text": "Et le seul gendarme de Valbrume remonte sa vitre, verrouille ses portières, et met sa ceinture. La voiture n'a même pas démarré.",
+     "voir": "clac, clac, clic ; il regarde droit devant lui"
+    }
+   ]
+  },
+  {
+   "set": "poste",
+   "lien": "après trois cents maisons, tu rapportes la sacoche",
+   "cast": {
+    "hero": "",
+    "ines": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, tu rapportes ta sacoche, sauf qu'elle est plus pleine que ce matin.",
+     "voir": "la sacoche déborde sur le comptoir"
+    },
+    {
+     "who": "narr",
+     "text": "Pendant que tu distribuais le courrier, des gens y ont glissé des enveloppes, sans timbre et sans adresse. Dessus, il y a juste deux mots : « Pour Lui ».",
+     "voir": "les enveloppes blanches, l'écriture qui tremble"
+    },
+    {
+     "who": "hero",
+     "text": "C'est qui, Lui ?",
+     "voir": "tu en tends une à Inès"
+    },
+    {
+     "who": "narr",
+     "text": "Inès regarde l'enveloppe, puis elle te regarde, toi, et encore l'enveloppe.",
+     "voir": "aller-retour de ses yeux"
+    },
+    {
+     "who": "ines",
+     "text": "C'est une question piège ?",
+     "voir": "le balai entre vous deux"
+    },
+    {
+     "who": "narr",
+     "text": "L'enveloppe n'est pas collée, et un billet de cinquante euros tombe par terre. Il y en a un dans chacune des trente enveloppes.",
+     "voir": "les billets s'étalent sur le comptoir"
+    },
+    {
+     "who": "narr",
+     "text": "Sur la dernière, quelqu'un a écrit : « Abonnez-vous à la chaîne, sinon il va venir vérifier. » Fais-le quand même, on ne sait jamais.",
+     "voir": "l'enveloppe, le bouton d'abonnement dessiné au stylo"
+    },
+    {
+     "who": "hero",
+     "text": "Bon. Je sais pas à qui c'est, mais c'est pas à moi. Demain, je rends tout.",
+     "voir": "tu ranges les billets un par un"
+    },
+    {
+     "who": "narr",
+     "text": "Inès ne répond pas, mais pour la première fois, elle baisse un peu le balai.",
+     "voir": "le balai descend de dix centimètres"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "tu dors juste au-dessus de la poste, et tu as besoin de raconter ta journée",
+   "cast": {
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Ta chambre est juste au-dessus de la poste, alors tu montes et tu appelles ta mère, parce qu'il faut bien le raconter à quelqu'un.",
+     "voir": "petit lit, lampe, toi assis avec le téléphone"
+    },
+    {
+     "who": "hero",
+     "text": "Les gens ont peur de moi, maman. Un monsieur m'a donné son chat.",
+     "voir": "le chat dort sur ton oreiller"
+    },
+    {
+     "who": "maman",
+     "text": "C'est ta coiffure. Je t'ai dit d'aller chez le coiffeur avant de partir.",
+     "voir": "la mère à l'écran du téléphone, elle plie du linge",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Papa est rentré ?",
+     "voir": "toi, allongé"
+    },
+    {
+     "who": "maman",
+     "text": "Non, il est encore au Portugal avec le camion. Il a perdu quarante minutes ce matin, il y avait une guêpe dans la cabine.",
+     "voir": "la mère soupire",
+     "off": true
+    },
+    {
+     "who": "narr",
+     "text": "Ton père mesure un mètre quatre-vingt-dix, il conduit un camion de trente-huit tonnes, et quand une guêpe entre dans la cabine, c'est lui qui sort.",
+     "voir": "souvenir : un grand gars en écharpe orange à pompons attend sur le parking, la portière grande ouverte"
+    },
+    {
+     "who": "maman",
+     "text": "Et c'est où, déjà, ton remplacement ?",
+     "voir": "la mère, une chaussette à la main",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "À Valbrume.",
+     "voir": "tu bâilles"
+    },
+    {
+     "who": "maman",
+     "text": "Jamais entendu parler. Allez, va chez le coiffeur.",
+     "voir": "elle raccroche",
+     "off": true
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "ta mère accuse ta coiffure, alors tu vas vérifier",
+   "cast": {
+    "coiffeur": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le lendemain, comme ta mère a souvent raison, tu t'assois chez le coiffeur de la place. Ses ciseaux tremblent tellement qu'ils font de la musique.",
+     "voir": "le coiffeur derrière toi, les ciseaux qui cliquettent"
+    },
+    {
+     "who": "coiffeur",
+     "text": "Alors… comme la dernière fois ?",
+     "voir": "le coiffeur, tout pâle dans le miroir"
+    },
+    {
+     "who": "hero",
+     "text": "Quelle dernière fois ?",
+     "voir": "tu te retournes"
+    },
+    {
+     "who": "coiffeur",
+     "text": "Vous avez raison ! Il n'y a jamais eu de dernière fois !",
+     "voir": "il brandit un peigne comme un drapeau blanc"
+    },
+    {
+     "who": "narr",
+     "text": "Au bout d'une heure, il a coupé un cheveu. Un seul, qu'il range dans du papier de soie.",
+     "voir": "le cheveu tombe, il le ramasse à la pince"
+    },
+    {
+     "who": "coiffeur",
+     "text": "Vingt ans… et pas une ride.",
+     "voir": "il murmure en te regardant dans le miroir"
+    },
+    {
+     "who": "hero",
+     "text": "Comment ça, vingt ans ? J'en ai dix-neuf.",
+     "voir": "toi, sourcils froncés"
+    },
+    {
+     "who": "coiffeur",
+     "text": "C'est offert ! Tout est offert ! Au revoir !",
+     "voir": "il baisse son rideau, et il reste dehors"
+    },
+    {
+     "who": "narr",
+     "text": "Ça fait deux fois qu'on te parle de vingt ans en deux jours. Alors ce n'est pas ta coiffure.",
+     "voir": "tu comptes sur deux doigts : le gendarme, le coiffeur"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "une des enveloppes à rendre est couverte de farine",
+   "cast": {
+    "sandrine": "",
+    "hero": "",
+    "tom": "",
+    "ines": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il te reste trente enveloppes à rendre. Comme la première est pleine de farine, tu devines assez vite d'où elle vient.",
+     "voir": "l'enveloppe blanche de farine, puis l'enseigne de la boulangerie"
+    },
+    {
+     "who": "narr",
+     "text": "À la boulangerie, douze clients se collent contre le mur pour te laisser passer. Derrière le comptoir, c'est Sandrine, la mère d'Inès.",
+     "voir": "la file plaquée au mur, Sandrine avec ses croissants"
+    },
+    {
+     "who": "sandrine",
+     "text": "Un croissant ? Dix croissants ? Vous voulez le four ?",
+     "voir": "elle te tend tout le plateau"
+    },
+    {
+     "who": "hero",
+     "text": "Non, merci. Je viens vous rendre vos cinquante euros.",
+     "voir": "tu poses le billet"
+    },
+    {
+     "who": "sandrine",
+     "text": "C'est pas assez, c'est ça ?",
+     "voir": "elle ouvre déjà la caisse"
+    },
+    {
+     "who": "hero",
+     "text": "Mais si ! Enfin, non ! C'est à vous, je vous le rends !",
+     "voir": "tu pousses le billet, elle le repousse, il fait trois allers-retours"
+    },
+    {
+     "who": "tom",
+     "text": "Maman, c'est lui qui a mangé l'ours ?",
+     "voir": "Tom, sept ans, sort la tête de derrière le comptoir"
+    },
+    {
+     "who": "sandrine",
+     "text": "Tom ! Derrière !",
+     "voir": "elle le tire par le col"
+    },
+    {
+     "who": "hero",
+     "text": "Quel ours ?",
+     "voir": "tu te baisses à sa hauteur"
+    },
+    {
+     "who": "tom",
+     "text": "À l'école, ils disent que t'as mangé un ours. Avec les poils.",
+     "voir": "il te regarde les dents"
+    },
+    {
+     "who": "hero",
+     "text": "J'arrive même pas à finir un kebab.",
+     "voir": "tu montres ton ventre"
+    },
+    {
+     "who": "tom",
+     "text": "Ah.",
+     "voir": "Tom, terriblement déçu"
+    },
+    {
+     "who": "narr",
+     "text": "Tom a sept ans, et c'est la première personne de cette ville qui te regarde dans les yeux.",
+     "voir": "Tom te fixe, un croissant à la main"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "pendant que tu parles avec Tom, quelqu'un entre",
+   "cast": {
+    "hero": "",
+    "tom": "",
+    "vasseur": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À ce moment-là, la porte s'ouvre et tout le monde respire, parce que c'est monsieur Vasseur, le maire.",
+     "voir": "un homme souriant, manteau beige, la clochette sonne"
+    },
+    {
+     "who": "narr",
+     "text": "Il pousse Tom pour passer, il ne s'excuse pas, et il prend un croissant sans payer.",
+     "voir": "Tom bousculé, la main du maire dans la corbeille"
+    },
+    {
+     "who": "hero",
+     "text": "Il paie pas, lui ?",
+     "voir": "tu chuchotes à Tom"
+    },
+    {
+     "who": "tom",
+     "text": "Non, jamais. Il a sauvé maman d'un feu, avant que je sois né. Il a même dit pardon à la porte avant de la casser.",
+     "voir": "Tom raconte, la bouche pleine"
+    },
+    {
+     "who": "hero",
+     "text": "Pardon à la porte ? Lui ?",
+     "voir": "le maire claque la porte du pied"
+    },
+    {
+     "who": "narr",
+     "text": "Le maire se retourne avec son grand sourire, il te voit, et le croissant tombe par terre.",
+     "voir": "le croissant au ralenti"
+    },
+    {
+     "who": "narr",
+     "text": "Lui, il ne s'enfuit pas. Il te regarde, et il compte quelque chose sur ses doigts.",
+     "voir": "ses doigts se plient un par un"
+    },
+    {
+     "who": "vasseur",
+     "text": "Dites-moi… vous avez quel âge ?",
+     "voir": "gros plan, une goutte de sueur sur sa tempe"
+    },
+    {
+     "who": "hero",
+     "text": "Dix-neuf ans.",
+     "voir": "toi"
+    },
+    {
+     "who": "vasseur",
+     "text": "Dix-neuf. Bien sûr. Passez à la mairie, ce soir. Tout seul.",
+     "voir": "il recule jusqu'à la porte"
+    }
+   ]
+  },
+  {
+   "set": "mairie",
+   "lien": "le maire t'a donné rendez-vous",
+   "cast": {
+    "vasseur": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, le maire ferme la porte à clé, il baisse les stores, et il pose une grosse enveloppe sur son bureau.",
+     "voir": "le bureau sombre, une seule lampe, l'enveloppe kraft"
+    },
+    {
+     "who": "vasseur",
+     "text": "Il y a dix mille euros là-dedans, et un bus dans vingt minutes.",
+     "voir": "il pousse l'enveloppe vers toi"
+    },
+    {
+     "who": "hero",
+     "text": "Vous me donnez dix mille euros pour que je parte ?",
+     "voir": "tes yeux sur l'enveloppe"
+    },
+    {
+     "who": "vasseur",
+     "text": "Vingt mille. Et je vous conduis au bus.",
+     "voir": "une deuxième enveloppe tombe"
+    },
+    {
+     "who": "hero",
+     "text": "Mais qu'est-ce que je vous ai fait, à tous ?",
+     "voir": "tu te lèves"
+    },
+    {
+     "who": "narr",
+     "text": "Le maire s'arrête. Il te regarde longtemps, et petit à petit, son sourire revient, comme quelqu'un qui vient de retrouver ses clés.",
+     "voir": "la sueur disparaît, le sourire monte"
+    },
+    {
+     "who": "vasseur",
+     "text": "Vous ne savez pas. Il ne vous a rien dit.",
+     "voir": "il se rassoit doucement"
+    },
+    {
+     "who": "hero",
+     "text": "Qui ça, il ?",
+     "voir": "toi, penché sur le bureau"
+    },
+    {
+     "who": "vasseur",
+     "text": "Personne. Gardez votre petit travail, jeune homme. Et bonne tournée.",
+     "voir": "il remet les deux enveloppes dans son tiroir"
+    },
+    {
+     "who": "narr",
+     "text": "Te voilà dehors. Tu viens de refuser vingt mille euros, et tu ne sais même pas pourquoi on te les proposait.",
+     "voir": "toi sous le lampadaire, tu regardes tes mains vides"
+    }
+   ]
+  },
+  {
+   "set": "rue",
+   "lien": "puisque personne ne veut t'expliquer, tu décides d'en profiter",
+   "cast": {
+    "morel": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Puisque personne ne veut t'expliquer, le lendemain, tu décides que ta tête va au moins servir à quelque chose.",
+     "voir": "toi qui remontes tes manches sur le vélo"
+    },
+    {
+     "who": "narr",
+     "text": "Un gros 4x4 bloque le trottoir devant une poussette. Tu regardes juste la voiture, et le conducteur la pousse à la main, parce qu'il est trop pressé pour chercher ses clés.",
+     "voir": "le conducteur, rouge, pousse trois tonnes"
+    },
+    {
+     "who": "narr",
+     "text": "Plus loin, les frères Morel, les deux gros bras de la ville, sont en train de prendre le goûter d'un petit. Tu poses ton vélo.",
+     "voir": "deux armoires à glace, un enfant, un pain au chocolat"
+    },
+    {
+     "who": "morel",
+     "text": "On lui gardait ! On lui gardait au chaud !",
+     "voir": "le grand Morel, le goûter serré contre lui"
+    },
+    {
+     "who": "hero",
+     "text": "J'ai rien dit.",
+     "voir": "toi, les mains ouvertes"
+    },
+    {
+     "who": "narr",
+     "text": "Ils rendent le goûter, ils ajoutent les leurs, et le plus grand se met à genoux pour refaire les lacets du petit.",
+     "voir": "le petit, trois goûters dans les bras, ravi"
+    },
+    {
+     "who": "narr",
+     "text": "À midi, plus personne ne se gare mal, plus personne ne double dans les files, et le voisin qui joue de la trompette la nuit t'a offert sa trompette.",
+     "voir": "la ville toute propre et polie, la trompette dans ta sacoche"
+    },
+    {
+     "who": "hero",
+     "text": "Bon. Je pourrais m'habituer.",
+     "voir": "tu mords dans un melon, sur un banc, tout seul"
+    }
+   ]
+  },
+  {
+   "set": "rose",
+   "lien": "il ne reste qu'une maison sur ta tournée",
+   "cast": {
+    "rose": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il ne te reste plus qu'une maison, tout en haut de la rue, chez madame Rose. Elle a quatre-vingt-quatre ans, elle ouvre la porte, et elle ne crie pas.",
+     "voir": "une petite dame en manteau et bonnet, la porte grande ouverte"
+    },
+    {
+     "who": "rose",
+     "text": "Ah, c'est le nouveau facteur ! Entrez, entrez, vous allez attraper froid.",
+     "voir": "elle te prend par la manche"
+    },
+    {
+     "who": "narr",
+     "text": "Tu es très content, jusqu'à ce qu'elle te serve le thé juste à côté de la tasse. Là, tu comprends.",
+     "voir": "le thé coule sur la nappe, ses yeux regardent un peu à côté de toi"
+    },
+    {
+     "who": "rose",
+     "text": "Excusez-moi, je n'y vois presque plus rien. Vous êtes brun ?",
+     "voir": "elle plisse les yeux vers le porte-manteau"
+    },
+    {
+     "who": "hero",
+     "text": "Oui, madame. Mais je suis de l'autre côté.",
+     "voir": "tu lui prends doucement la théière"
+    },
+    {
+     "who": "narr",
+     "text": "Tu souffles sur ton thé, et tu vois ton souffle. Chez elle, il fait douze degrés, et c'est pour ça qu'elle garde son manteau dans sa cuisine.",
+     "voir": "la buée, le thermomètre à 12, ses gants"
+    },
+    {
+     "who": "hero",
+     "text": "Votre chauffage est en panne ?",
+     "voir": "tu touches le radiateur, glacé"
+    },
+    {
+     "who": "rose",
+     "text": "Non, il est coupé. J'ai mon enveloppe à mettre tous les mois, vous savez bien. Alors c'est ça ou le chauffage.",
+     "voir": "elle pose une enveloppe sur la table : « Pour Lui »"
+    },
+    {
+     "who": "narr",
+     "text": "Dans ta sacoche, il y a encore vingt-neuf enveloppes comme la sienne. Lundi, elles t'avaient presque fait rire.",
+     "voir": "ta main se pose sur la sacoche"
+    },
+    {
+     "who": "hero",
+     "text": "Et si vous ne la mettez pas ?",
+     "voir": "tu parles moins fort"
+    },
+    {
+     "who": "rose",
+     "text": "Oh là là. On voit que vous n'êtes pas d'ici, vous. S'il n'a pas son argent, Didier revient.",
+     "voir": "elle regarde la fenêtre"
+    },
+    {
+     "who": "hero",
+     "text": "Didier ?",
+     "voir": "toi"
+    },
+    {
+     "who": "rose",
+     "text": "Chut ! On ne dit pas son prénom !",
+     "voir": "elle met son gant sur ta bouche, enfin, sur ton oreille"
+    }
+   ]
+  },
+  {
+   "set": "rose",
+   "lien": "tu demandes à madame Rose qui est Didier",
+   "cast": {
+    "rose": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Elle vérifie que la fenêtre est fermée, et elle te raconte tout, à voix basse.",
+     "voir": "la bougie sur la table, son visage tout près"
+    },
+    {
+     "who": "rose",
+     "text": "Il y a vingt ans, le soir du bal, il a mis le feu à la salle des fêtes et il est parti avec la caisse. Le lendemain, il a appelé monsieur Vasseur. Cinquante euros par maison, tous les mois, sinon il revient brûler le reste.",
+     "voir": "dessin au crayon sur la nappe : la salle, les flammes, une ombre"
+    },
+    {
+     "who": "hero",
+     "text": "Et c'est qui, qui ramasse l'argent ?",
+     "voir": "tu poses ta tasse"
+    },
+    {
+     "who": "rose",
+     "text": "Monsieur Vasseur, bien sûr. C'est lui qui l'envoie. Heureusement qu'on l'a, celui-là.",
+     "voir": "elle hoche la tête"
+    },
+    {
+     "who": "hero",
+     "text": "Et on est sûr que c'était Didier ?",
+     "voir": "toi"
+    },
+    {
+     "who": "rose",
+     "text": "Monsieur Vasseur l'a vu ! Et puis il faut voir sa tête. Regardez, au mur. Il nous en a donné une à chacun, pour qu'on le reconnaisse s'il revient.",
+     "voir": "elle montre le mur, pas tout à fait au bon endroit"
+    },
+    {
+     "who": "narr",
+     "text": "Dans toutes les autres maisons, on avait retourné le cadre avant de t'ouvrir. Ici, personne n'a dit à madame Rose qui venait d'entrer.",
+     "voir": "le cadre, à l'endroit, dans l'ombre"
+    },
+    {
+     "who": "narr",
+     "text": "Tu t'approches de la photo, et sur la photo, c'est toi.",
+     "voir": "le cadre plein écran : ton visage"
+    },
+    {
+     "who": "narr",
+     "text": "C'est ta tête, tes oreilles et ton sourire un peu bête. Sauf qu'en bas, la date a vingt ans, et que toi, tu n'as jamais eu d'écharpe orange à pompons.",
+     "voir": "la date, puis l'écharpe orange à pompons autour du cou"
+    },
+    {
+     "who": "narr",
+     "text": "Mais tu connais quelqu'un qui en porte une. Il s'appelle Didier, il mesure un mètre quatre-vingt-dix, et il a peur des guêpes.",
+     "voir": "le même visage, vieilli de vingt ans, sur le parking à côté du camion"
+    },
+    {
+     "who": "hero",
+     "text": "Papa ?",
+     "voir": "ton reflet dans la vitre du cadre, exactement par-dessus la photo"
+    }
+   ]
+  },
+  {
+   "set": "rose",
+   "lien": "tu viens de reconnaître ton père",
+   "cast": {
+    "rose": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "rose",
+     "text": "Qu'est-ce que vous dites ?",
+     "voir": "madame Rose tend l'oreille"
+    },
+    {
+     "who": "hero",
+     "text": "Madame Rose… Didier, c'est mon père. Et je lui ressemble beaucoup.",
+     "voir": "tu te tournes vers elle"
+    },
+    {
+     "who": "narr",
+     "text": "Sa tasse s'arrête en l'air. Elle avance une main vers ton visage, elle touche ton nez, tes oreilles, et elle la retire d'un coup.",
+     "voir": "les doigts sur ton visage, puis le recul"
+    },
+    {
+     "who": "rose",
+     "text": "Prenez le sucrier. Il est en argent.",
+     "voir": "elle le pousse vers toi en tremblant"
+    },
+    {
+     "who": "narr",
+     "text": "Même elle. Alors tu te lèves pour partir, et tu te cognes dans la table.",
+     "voir": "la table bouge, la cuillère tinte"
+    },
+    {
+     "who": "hero",
+     "text": "Oh, pardon.",
+     "voir": "tu parles à la table"
+    },
+    {
+     "who": "rose",
+     "text": "Qu'est-ce que vous venez de dire ?",
+     "voir": "elle ne tremble plus"
+    },
+    {
+     "who": "hero",
+     "text": "Rien. J'ai dit pardon à la table.",
+     "voir": "toi, gêné"
+    },
+    {
+     "who": "rose",
+     "text": "Je l'ai eu dans ma classe, votre père. Il disait pardon au tableau quand il l'effaçait.",
+     "voir": "souvenir : un petit garçon à écharpe orange devant un tableau noir"
+    },
+    {
+     "who": "rose",
+     "text": "C'est vrai que pour un pyromane, c'est bizarre.",
+     "voir": "elle remet le sucrier sur la table et te sert un biscuit"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "il n'y a qu'une personne qui peut te répondre",
+   "cast": {
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu remontes dans ta chambre en courant, et tu appelles ton père.",
+     "voir": "tu fermes la porte, le téléphone à l'oreille"
+    },
+    {
+     "who": "papa",
+     "text": "Allô, mon grand ! Attends, je ferme la vitre, il y en a une qui rôde.",
+     "voir": "la cabine du camion, une guêpe dehors, l'écharpe orange",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Papa. C'est quoi, Valbrume ?",
+     "voir": "toi, debout"
+    },
+    {
+     "who": "narr",
+     "text": "Au bout du fil, tu n'entends plus rien, sauf le clignotant du camion.",
+     "voir": "le voyant vert qui clignote, sa main immobile sur la clé"
+    },
+    {
+     "who": "papa",
+     "text": "Pourquoi tu me demandes ça ?",
+     "voir": "sa voix a changé",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Parce que j'y suis. Je remplace le facteur.",
+     "voir": "toi, à la fenêtre, la place en bas"
+    },
+    {
+     "who": "papa",
+     "text": "Sors de là. Tout de suite. S'ils te reconnaissent, ils vont appeler les gendarmes !",
+     "voir": "il se redresse et se cogne au plafond",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Papa, le gendarme s'est enfermé dans sa voiture. Ils ont tous peur de toi.",
+     "voir": "toi"
+    },
+    {
+     "who": "papa",
+     "text": "De moi ? Mais c'est moi qui ai peur d'eux !",
+     "voir": "il est sincèrement perdu",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Qu'est-ce qui s'est passé, au bal ?",
+     "voir": "tu t'assois sur le lit"
+    }
+   ]
+  },
+  {
+   "set": "salle_feu",
+   "lien": "ton père te raconte la nuit du bal",
+   "cast": {
+    "papa": "",
+    "vasseur": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il y a vingt ans, ton père a ton âge, et il est derrière la salle des fêtes, parce qu'il n'ose pas inviter quelqu'un à danser. Le bal est fini, et il voit de la fumée.",
+     "voir": "un grand garçon à écharpe orange, une assiette de gâteau, la fumée sous une porte"
+    },
+    {
+     "who": "narr",
+     "text": "À l'intérieur, quelqu'un tousse, et la porte est fermée à clé.",
+     "voir": "la poignée bloquée, la lumière orange derrière la vitre"
+    },
+    {
+     "who": "papa",
+     "text": "Oh là là… Pardon !",
+     "voir": "il s'excuse auprès de la porte, puis il fonce dedans"
+    },
+    {
+     "who": "narr",
+     "text": "La porte tombe, il entre, et il ressort avec une fille dans les bras. Il la pose dans l'herbe, elle respire.",
+     "voir": "la silhouette sort de la fumée, il la dépose doucement"
+    },
+    {
+     "who": "narr",
+     "text": "Quand il relève la tête, il n'y a qu'une seule personne dehors, monsieur Vasseur, le trésorier de la fête, avec la caisse sous le bras.",
+     "voir": "Vasseur, vingt ans de moins, la caisse en métal"
+    },
+    {
+     "who": "vasseur",
+     "text": "La salle brûle, la porte est cassée, et il n'y a que toi ici, Didier. Tout le monde va croire que c'est toi. Va-t'en, et ne reviens jamais. Je m'occupe de tout.",
+     "voir": "il pose une main sur l'épaule du garçon, la sirène au loin"
+    },
+    {
+     "who": "narr",
+     "text": "Ton père a dix-neuf ans, il n'a plus de famille à Valbrume, et il a peur. Alors il court jusqu'à la route, et le premier qui s'arrête, c'est un camion.",
+     "voir": "l'écharpe orange dans les phares"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "l'appel continue",
+   "cast": {
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "papa",
+     "text": "En vingt ans, personne n'est venu m'arrêter. Je me suis dit qu'ils étaient patients.",
+     "voir": "ton père dans la cabine, il tripote un pompon",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Papa… la porte. Tu lui as dit pardon avant de la casser ?",
+     "voir": "toi, tu repenses à Tom et à son croissant"
+    },
+    {
+     "who": "papa",
+     "text": "Comment tu sais ça ?",
+     "voir": "il s'arrête de bouger",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Parce que la fille, elle s'en souvient. Sauf qu'elle croit que c'était Vasseur.",
+     "voir": "le visage de Sandrine, le maire qui ne paie jamais"
+    },
+    {
+     "who": "papa",
+     "text": "Elle va bien ?",
+     "voir": "tout doucement",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Oui. Elle a une boulangerie, et deux enfants.",
+     "voir": "en bas, la vitrine allumée"
+    },
+    {
+     "who": "narr",
+     "text": "Ton père ne dit plus rien. Tu l'entends juste se moucher dans son écharpe.",
+     "voir": "sa grande main, les pompons"
+    },
+    {
+     "who": "papa",
+     "text": "Et ils sont bons, ses croissants ?",
+     "voir": "il renifle",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Très bons.",
+     "voir": "tu souris"
+    },
+    {
+     "who": "papa",
+     "text": "Bon. C'est bien, ça. Bouge pas de là, je charge et j'arrive. Je serai là dimanche.",
+     "voir": "le moteur démarre",
+     "off": true
+    },
+    {
+     "who": "narr",
+     "text": "Derrière ta porte, il y a un petit bruit de pas. C'est Tom, qui t'apportait un croissant, et qui n'a entendu qu'une seule phrase : Didier arrive dimanche.",
+     "voir": "un croissant abandonné sur le palier, des petits pas dans l'escalier"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "Tom a répété ce qu'il a entendu",
+   "cast": {
+    "tom": "",
+    "hero": "",
+    "vasseur": "",
+    "marchand": "",
+    "ines": ""
+   },
+   "lines": [
+    {
+     "who": "tom",
+     "text": "Il y en a DEUX ! Il y en a un deuxième, encore plus grand, et il arrive dimanche !",
+     "voir": "Tom debout sur un cageot, tout le marché autour"
+    },
+    {
+     "who": "narr",
+     "text": "Tom l'a crié à huit heures. À huit heures dix, il n'y a plus un seul cadenas à vendre dans toute la ville.",
+     "voir": "la file devant la quincaillerie, le vendeur retourne une étagère vide"
+    },
+    {
+     "who": "narr",
+     "text": "Toi, maintenant, tu sais tout. Alors tu fais ce que ferait n'importe qui, tu montes sur la fontaine et tu leur dis la vérité.",
+     "voir": "tu grimpes sur le bord, tout le monde recule"
+    },
+    {
+     "who": "hero",
+     "text": "Écoutez-moi ! Didier, c'est mon père ! Il n'a pas mis le feu, il n'a jamais reçu votre argent, et il a peur des guêpes !",
+     "voir": "toi, les bras écartés, la place entière te regarde"
+    },
+    {
+     "who": "narr",
+     "text": "Le marchand de fruits baisse un peu les bras, et pendant deux secondes, tu crois que ça a marché.",
+     "voir": "des visages qui hésitent, Inès au premier rang"
+    },
+    {
+     "who": "narr",
+     "text": "Et puis quelqu'un applaudit, tout doucement, au fond de la place.",
+     "voir": "les gants du maire qui se rejoignent"
+    },
+    {
+     "who": "vasseur",
+     "text": "Vous avez entendu ? C'est son fils. Didier nous a envoyé son fils.",
+     "voir": "il traverse la foule qui s'écarte"
+    },
+    {
+     "who": "marchand",
+     "text": "Il a fait un PETIT !",
+     "voir": "le marchand relève les bras d'un coup"
+    },
+    {
+     "who": "vasseur",
+     "text": "Il m'a appelé cette nuit. Cette fois, il veut mille euros par maison. Dimanche, dix-huit heures, sur cette place, ou il brûle tout.",
+     "voir": "il montre la mairie, l'école, la boulangerie"
+    },
+    {
+     "who": "hero",
+     "text": "Mais il a jamais dit ça ! C'est lui, le voleur ! C'est LUI !",
+     "voir": "tu montres le maire du doigt"
+    },
+    {
+     "who": "vasseur",
+     "text": "Regardez. Il s'énerve.",
+     "voir": "la foule recule de trois pas"
+    },
+    {
+     "who": "narr",
+     "text": "Trois cents maisons à mille euros, ça fait trois cent mille euros. Et c'est ta tête à toi qui vient de le convaincre, tout ce monde.",
+     "voir": "les gens partent en courant chercher de l'argent, tu restes seul sur la fontaine"
+    }
+   ]
+  },
+  {
+   "set": "poste",
+   "lien": "la vérité n'a pas marché, et tout le monde cherche mille euros",
+   "cast": {
+    "ines": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quand tu rentres à la poste, Inès t'attend, et cette fois, elle a posé le balai. Elle n'a plus peur, elle est furieuse.",
+     "voir": "Inès debout devant le comptoir, les bras croisés"
+    },
+    {
+     "who": "ines",
+     "text": "Ma mère est en train de vendre son four. Alors tu me regardes, et tu me dis si c'est vrai, ce que tu as crié.",
+     "voir": "elle est à trente centimètres de toi"
+    },
+    {
+     "who": "hero",
+     "text": "C'est vrai.",
+     "voir": "toi, droit dans les yeux"
+    },
+    {
+     "who": "ines",
+     "text": "Pourquoi je te croirais ?",
+     "voir": "elle ne bouge pas"
+    },
+    {
+     "who": "hero",
+     "text": "Mardi, il m'a proposé vingt mille euros pour partir. J'ai dit non. Je gagne mille quatre cents euros par mois, Inès, j'y pense toutes les nuits.",
+     "voir": "tu t'assois sur un colis, épuisé"
+    },
+    {
+     "who": "ines",
+     "text": "Qui t'a proposé vingt mille euros ?",
+     "voir": "ses bras se décroisent"
+    },
+    {
+     "who": "hero",
+     "text": "Votre maire.",
+     "voir": "toi"
+    },
+    {
+     "who": "hero",
+     "text": "Il dit qu'il l'envoie, l'argent. Mais il l'envoie comment ?",
+     "voir": "tu regardes les enveloppes"
+    },
+    {
+     "who": "ines",
+     "text": "Par la poste. En recommandé, tous les mois. C'est ce qu'il a toujours dit.",
+     "voir": "elle s'assoit sur le colis d'à côté, elle répond sans réfléchir"
+    },
+    {
+     "who": "hero",
+     "text": "Et tu l'as déjà vu, au guichet ?",
+     "voir": "tu montres le guichet, vide"
+    },
+    {
+     "who": "ines",
+     "text": "Non. Mais je suis là depuis six mois, je croyais qu'il passait avec Paul.",
+     "voir": "elle s'arrête au milieu de sa phrase"
+    },
+    {
+     "who": "narr",
+     "text": "Et Paul, lui, croyait sûrement qu'il passait avec elle. Alors tous les deux, en même temps, vous tournez la tête vers l'étagère du fond.",
+     "voir": "la grande étagère : vingt gros registres poussiéreux, « RECOMMANDÉS »"
+    }
+   ]
+  },
+  {
+   "set": "poste",
+   "lien": "chaque recommandé laisse une ligne dans un registre",
+   "cast": {
+    "ines": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Chaque recommandé laisse une ligne dans un registre. Un par mois pendant vingt ans, ça doit donc faire deux cent quarante lignes au nom du maire.",
+     "voir": "les registres ouverts partout par terre, une lampe, deux tasses"
+    },
+    {
+     "who": "narr",
+     "text": "À minuit, vous avez trouvé onze fromages, un dentier, et une tortue envoyée vivante en 2011.",
+     "voir": "ton doigt qui descend les lignes, Inès qui pouffe"
+    },
+    {
+     "who": "ines",
+     "text": "Elle est arrivée ?",
+     "voir": "elle lit par-dessus ton épaule"
+    },
+    {
+     "who": "hero",
+     "text": "Elle est arrivée en 2013.",
+     "voir": "tu tournes la page"
+    },
+    {
+     "who": "narr",
+     "text": "À quatre heures du matin, Inès ferme le vingtième registre. Au nom du maire, il y a zéro ligne.",
+     "voir": "la page blanche, son doigt posé dessus"
+    },
+    {
+     "who": "ines",
+     "text": "Il n'a jamais rien envoyé.",
+     "voir": "elle chuchote"
+    },
+    {
+     "who": "narr",
+     "text": "Elle prend un feutre, et elle fait le calcul sur un carton. Trois cents maisons, cinquante euros, douze mois, vingt ans.",
+     "voir": "le feutre qui grince, les chiffres sur le carton"
+    },
+    {
+     "who": "ines",
+     "text": "Trois millions six cent mille euros.",
+     "voir": "le carton plein écran : 3 600 000 €"
+    },
+    {
+     "who": "hero",
+     "text": "On appelle les gendarmes d'à côté ?",
+     "voir": "tu prends le téléphone"
+    },
+    {
+     "who": "ines",
+     "text": "Et on leur montre quoi ? Un registre où il n'y a rien écrit, et trois cents personnes qui vont jurer qu'elles n'ont jamais payé.",
+     "voir": "elle repose le téléphone à ta place"
+    }
+   ]
+  },
+  {
+   "set": "boulangerie",
+   "lien": "il y a une personne à convaincre avant toutes les autres",
+   "cast": {
+    "ines": "",
+    "sandrine": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Alors vous commencez par sa mère, parce que c'est elle qui était dans le feu. Sauf que quand vous arrivez, deux messieurs sont en train de sortir le four.",
+     "voir": "le gros four sur un diable, Sandrine qui tient la porte"
+    },
+    {
+     "who": "ines",
+     "text": "Maman, arrête ! Le maire garde l'argent depuis vingt ans ! On a les registres !",
+     "voir": "Inès, le registre dans les bras"
+    },
+    {
+     "who": "sandrine",
+     "text": "Cet homme m'a sauvé la vie, Inès.",
+     "voir": "elle ne lève pas les yeux"
+    },
+    {
+     "who": "hero",
+     "text": "C'était pas lui. C'était mon père. Il a dit pardon à la porte avant de la casser.",
+     "voir": "tu fais un pas"
+    },
+    {
+     "who": "sandrine",
+     "text": "C'est Tom qui t'a raconté ça. Il le raconte à tout le monde.",
+     "voir": "elle regarde Tom, qui regarde ses pieds"
+    },
+    {
+     "who": "hero",
+     "text": "Alors écoutez sa voix, au moins. Je l'appelle.",
+     "voir": "tu lui tends le téléphone"
+    },
+    {
+     "who": "sandrine",
+     "text": "Je ne parle pas à celui qui m'a laissée dans les flammes.",
+     "voir": "elle repousse le téléphone"
+    },
+    {
+     "who": "narr",
+     "text": "Et tu ne peux rien prouver, parce que cette nuit-là, elle n'a pas vu de visage, elle a juste entendu un mot.",
+     "voir": "la main de Sandrine sur le comptoir, une vieille marque de brûlure au poignet"
+    },
+    {
+     "who": "sandrine",
+     "text": "Dimanche, je paie, et après il nous laissera tranquilles. S'il te plaît. Va-t'en.",
+     "voir": "elle a peur de toi, encore, et elle se met devant ses enfants"
+    },
+    {
+     "who": "narr",
+     "text": "Le camion emporte le four, et à la place, il ne reste qu'un grand carré propre sur le mur. Tom va s'asseoir dedans.",
+     "voir": "Tom assis dans le carré vide, les genoux dans les bras"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "toute la ville vend ce qu'elle a pour payer dimanche",
+   "cast": {
+    "marchand": "",
+    "hero": "",
+    "ines": "",
+    "rose": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le samedi, sur la place, tout le monde vend quelque chose pour trouver ses mille euros. Il y a des télés, des vélos d'enfant, et une robe de mariée.",
+     "voir": "la place pleine d'objets posés sur des draps"
+    },
+    {
+     "who": "narr",
+     "text": "Madame Rose vend son radiateur, puisqu'il ne sert plus. Et quand tu passes, chacun te montre ce qu'il a déjà gagné, comme on montre ses devoirs.",
+     "voir": "les mains tendues avec des billets, madame Rose sur une chaise pliante"
+    },
+    {
+     "who": "marchand",
+     "text": "J'en suis à six cents, monsieur ! J'aurai le reste demain, je vous jure !",
+     "voir": "le marchand, une boîte à chaussures pleine de pièces"
+    },
+    {
+     "who": "narr",
+     "text": "Depuis lundi, tu répètes à ces gens qu'ils n'ont pas besoin d'avoir peur de toi, et ça ne marche pas. Alors tu te poses la question dans l'autre sens.",
+     "voir": "toi, immobile au milieu des draps, tu relèves la tête"
+    },
+    {
+     "who": "hero",
+     "text": "Inès, d'après le maire, cet argent, il est pour qui ?",
+     "voir": "tu te tournes vers elle"
+    },
+    {
+     "who": "ines",
+     "text": "Pour ton père. Et pour toi.",
+     "voir": "elle fronce les sourcils"
+    },
+    {
+     "who": "hero",
+     "text": "D'accord. Alors demain, je vais le chercher.",
+     "voir": "toi, très calme"
+    }
+   ]
+  },
+  {
+   "set": "chambre",
+   "lien": "pour aller chercher l'argent, il faut faire peur exprès",
+   "cast": {
+    "ines": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il y a juste un problème, c'est que tu n'as jamais fait peur à quelqu'un exprès.",
+     "voir": "toi devant le miroir de l'armoire, Inès assise sur le lit, le chat à côté"
+    },
+    {
+     "who": "ines",
+     "text": "Vas-y. Fais peur.",
+     "voir": "elle croise les jambes, comme un jury"
+    },
+    {
+     "who": "hero",
+     "text": "Bouh.",
+     "voir": "toi, les mains en griffes"
+    },
+    {
+     "who": "narr",
+     "text": "Le chat bâille.",
+     "voir": "le chat bâille"
+    },
+    {
+     "who": "ines",
+     "text": "Non. Tu ne fais rien, tu ne souris pas, et tu attends. C'est quand tu ne faisais rien, lundi, que j'ai eu envie de sauter par la fenêtre.",
+     "voir": "elle te baisse les mains"
+    },
+    {
+     "who": "hero",
+     "text": "Désolé.",
+     "voir": "toi"
+    },
+    {
+     "who": "ines",
+     "text": "Et tu ne dis plus désolé ! Ni pardon ! À personne, même pas à un meuble !",
+     "voir": "elle te pointe du doigt"
+    },
+    {
+     "who": "narr",
+     "text": "Tu fais un pas en arrière et tu te cognes le petit orteil dans l'armoire. Tu ouvres la bouche, Inès lève un doigt, et tu la refermes.",
+     "voir": "ton visage qui devient rouge, puis violet"
+    },
+    {
+     "who": "ines",
+     "text": "Voilà. Ça, ça fait très peur.",
+     "voir": "elle hoche la tête, satisfaite"
+    }
+   ]
+  },
+  {
+   "set": "camion",
+   "lien": "la nuit avant dimanche, ton père est en route",
+   "cast": {
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À minuit, ton père t'appelle. Il roule depuis ce matin, quelque part dans la nuit, avec ses pompons et ses trente-huit tonnes.",
+     "voir": "la cabine de nuit, les lignes blanches qui défilent"
+    },
+    {
+     "who": "papa",
+     "text": "J'ai fait demi-tour deux fois.",
+     "voir": "ses deux mains serrées sur le volant"
+    },
+    {
+     "who": "hero",
+     "text": "Tu n'es pas obligé de venir, papa.",
+     "voir": "ta voix dans le haut-parleur",
+     "off": true
+    },
+    {
+     "who": "papa",
+     "text": "Non mais deux fois, c'est bon. Ça veut dire que je suis dans le bon sens.",
+     "voir": "il hoche la tête, pas très rassuré"
+    },
+    {
+     "who": "narr",
+     "text": "Derrière sa voix, tu entends un petit bruit. Ça fait bzzz.",
+     "voir": "une guêpe se pose sur le tableau de bord"
+    },
+    {
+     "who": "hero",
+     "text": "Papa… il y a une guêpe avec toi ?",
+     "voir": "ta voix",
+     "off": true
+    },
+    {
+     "who": "papa",
+     "text": "Oui.",
+     "voir": "il ne la quitte pas des yeux"
+    },
+    {
+     "who": "hero",
+     "text": "Et tu t'es arrêté où ?",
+     "voir": "ta voix",
+     "off": true
+    },
+    {
+     "who": "papa",
+     "text": "Je ne me suis pas arrêté. J'ai pas le temps, là.",
+     "voir": "la guêpe marche sur le volant, à côté de sa main ; il accélère"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "dimanche, dix-huit heures, comme le maire l'a annoncé",
+   "cast": {
+    "vasseur": "",
+    "marchand": "",
+    "ines": "",
+    "rose": "",
+    "sandrine": "",
+    "tom": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Comme le maire l'a demandé, le dimanche soir, toute la ville fait la queue sur la place, avec trois cents enveloppes.",
+     "voir": "la file en spirale autour de la fontaine, la nuit qui tombe"
+    },
+    {
+     "who": "narr",
+     "text": "Au bout de la file, il y a le maire, une table et un grand sac de sport. Derrière lui, sa voiture est déjà en marche, avec trois valises sur le toit.",
+     "voir": "le sac ouvert, les enveloppes qui tombent dedans, le pot d'échappement"
+    },
+    {
+     "who": "vasseur",
+     "text": "Courage, mes amis. Je le lui envoie dès demain matin.",
+     "voir": "il tapote la main de madame Rose et prend son enveloppe"
+    },
+    {
+     "who": "narr",
+     "text": "C'est là que tu arrives. Tu marches lentement, tu ne souris pas, et trois cents personnes s'écartent devant toi.",
+     "voir": "tes baskets sur les pavés, la foule qui s'ouvre en deux"
+    },
+    {
+     "who": "narr",
+     "text": "Tout se passe très bien, jusqu'au lampadaire. Celui de lundi. Tu te le prends en plein dans l'épaule.",
+     "voir": "boum, le lampadaire vibre"
+    },
+    {
+     "who": "narr",
+     "text": "Tout ton corps veut lui dire pardon, mais au premier rang, Inès secoue la tête.",
+     "voir": "ta mâchoire serrée, les yeux d'Inès"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu regardes le lampadaire sans rien dire. L'ampoule grésille, et elle s'éteint.",
+     "voir": "la lumière meurt au-dessus de toi"
+    },
+    {
+     "who": "marchand",
+     "text": "Il a tué le lampadaire…",
+     "voir": "le marchand s'évanouit dans ses cageots"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "tu es devant la table du maire",
+   "cast": {
+    "hero": "",
+    "vasseur": "",
+    "ines": "",
+    "rose": "",
+    "marchand": "",
+    "sandrine": "",
+    "gendarme": ""
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "Tout ça, c'est pour moi ?",
+     "voir": "tu regardes le sac"
+    },
+    {
+     "who": "vasseur",
+     "text": "Oui. Enfin… c'est pour votre père.",
+     "voir": "le maire, qui ne comprend pas encore"
+    },
+    {
+     "who": "hero",
+     "text": "Très bien. Donne.",
+     "voir": "ta main tendue, grande ouverte"
+    },
+    {
+     "who": "narr",
+     "text": "On entend une fourchette tomber, et pourtant, personne ne mangeait.",
+     "voir": "trois cents visages, une fourchette sur les pavés"
+    },
+    {
+     "who": "vasseur",
+     "text": "C'est que… je dois l'envoyer. Il faut que ça passe par la poste.",
+     "voir": "il tire le sac vers lui"
+    },
+    {
+     "who": "hero",
+     "text": "Je suis le facteur.",
+     "voir": "tu mets ta casquette, bien droite cette fois"
+    },
+    {
+     "who": "narr",
+     "text": "Le maire ouvre la bouche, et il la referme. S'il garde le sac, il doit expliquer pourquoi. S'il le donne, il perd tout.",
+     "voir": "ses yeux : le sac, toi, la foule, la voiture"
+    },
+    {
+     "who": "narr",
+     "text": "Alors, très lentement, il te donne le sac.",
+     "voir": "ses doigts lâchent la poignée un par un"
+    },
+    {
+     "who": "hero",
+     "text": "Merci. Et maintenant, l'argent d'avant.",
+     "voir": "tu poses le sac derrière toi"
+    },
+    {
+     "who": "vasseur",
+     "text": "Quel argent d'avant ?",
+     "voir": "sa voix monte"
+    },
+    {
+     "who": "hero",
+     "text": "Trois millions six cent mille euros. Tu nous les envoies depuis vingt ans, non ? Eh ben nous, on n'a rien reçu.",
+     "voir": "tu ne cries pas, et c'est ça qui fait peur"
+    },
+    {
+     "who": "vasseur",
+     "text": "Il ment ! Vous voyez bien qu'il ment !",
+     "voir": "il prend la foule à témoin"
+    },
+    {
+     "who": "narr",
+     "text": "Sauf que pendant vingt ans, il leur a appris à avoir trop peur de Didier pour le contredire. Alors personne n'ose dire que tu mens, et tout le monde se tourne vers lui.",
+     "voir": "trois cents têtes pivotent ensemble vers le maire"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "Inès a apporté la preuve",
+   "cast": {
+    "ines": "",
+    "rose": "",
+    "vasseur": "",
+    "sandrine": "",
+    "marchand": "",
+    "gendarme": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Boum. Inès vient de poser vingt registres sur la table.",
+     "voir": "la table plie, la poussière s'envole"
+    },
+    {
+     "who": "ines",
+     "text": "Un recommandé, ça laisse une ligne. J'ai cherché monsieur Vasseur, de la première page à la dernière. Il n'y a rien.",
+     "voir": "elle ouvre un registre, la page face à la foule"
+    },
+    {
+     "who": "rose",
+     "text": "Comment ça, rien ?",
+     "voir": "madame Rose s'avance avec sa canne"
+    },
+    {
+     "who": "ines",
+     "text": "Il n'a jamais envoyé votre argent, madame Rose. Il l'a gardé.",
+     "voir": "elle lui prend la main"
+    },
+    {
+     "who": "narr",
+     "text": "Madame Rose a vingt hivers dans son manteau. Elle s'approche du maire, et elle lui parle presque gentiment.",
+     "voir": "la petite dame en bonnet devant le grand manteau beige"
+    },
+    {
+     "who": "rose",
+     "text": "Alors il est où, mon chauffage ?",
+     "voir": "elle attend vraiment la réponse"
+    },
+    {
+     "who": "narr",
+     "text": "Le maire recule jusqu'à sa voiture, et il essaie une dernière chose.",
+     "voir": "son dos contre la portière"
+    },
+    {
+     "who": "vasseur",
+     "text": "Et le feu, alors ? Il a quand même brûlé la salle ! C'est moi qui t'ai sortie de là, Sandrine, c'est moi ! Et ce soir, il vient finir le travail !",
+     "voir": "il montre le bout de la rue"
+    },
+    {
+     "who": "narr",
+     "text": "L'horloge sonne dix-huit heures. Et au bout de la rue, deux phares s'allument.",
+     "voir": "deux ronds blancs dans la brume, les vitres qui tremblent"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "ton père arrive",
+   "cast": {
+    "papa": "",
+    "sandrine": "",
+    "vasseur": "",
+    "rose": "",
+    "ines": "",
+    "tom": "",
+    "marchand": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Un camion énorme descend vers la place, et il s'arrête pile devant la voiture du maire. Trois cents personnes reculent, et toi aussi, un peu, par habitude.",
+     "voir": "la calandre géante, les freins qui soufflent"
+    },
+    {
+     "who": "narr",
+     "text": "La portière s'ouvre. Dans la lumière, on voit une silhouette d'un mètre quatre-vingt-dix, et des pompons.",
+     "voir": "l'ombre immense sur la mairie, avec les pompons"
+    },
+    {
+     "who": "papa",
+     "text": "Bonsoir… Je viens juste chercher mon fils. Je touche à rien.",
+     "voir": "ton père, les deux mains en l'air"
+    },
+    {
+     "who": "narr",
+     "text": "C'est l'homme qui terrorise Valbrume depuis vingt ans. Et de tous les gens qui tremblent sur cette place, c'est lui qui tremble le plus.",
+     "voir": "ses genoux, les pompons qui s'agitent"
+    },
+    {
+     "who": "narr",
+     "text": "Il recule pour laisser passer madame Rose, et il se cogne dans la porte de la boulangerie.",
+     "voir": "son dos contre la porte, la clochette qui tinte"
+    },
+    {
+     "who": "papa",
+     "text": "Oh, pardon.",
+     "voir": "il s'excuse auprès de la porte"
+    },
+    {
+     "who": "narr",
+     "text": "Derrière lui, un trousseau de clés tombe par terre.",
+     "voir": "les clés de la boulangerie, que Sandrine était en train de fermer"
+    },
+    {
+     "who": "sandrine",
+     "text": "Redites-le.",
+     "voir": "Sandrine, immobile sur le trottoir, les clés à ses pieds"
+    },
+    {
+     "who": "papa",
+     "text": "J'ai rien cassé, madame, je vous jure. Cette fois, j'ai rien cassé.",
+     "voir": "il vérifie la porte"
+    },
+    {
+     "who": "sandrine",
+     "text": "Ce que vous avez dit. À la porte.",
+     "voir": "elle a la main sur son poignet, sur la marque"
+    },
+    {
+     "who": "papa",
+     "text": "…Pardon ?",
+     "voir": "tout bas, exactement comme la nuit du feu"
+    },
+    {
+     "who": "narr",
+     "text": "Elle ferme les yeux une seconde. Puis elle les rouvre, et elle regarde le maire.",
+     "voir": "fondu très court : la porte, la fumée, la même voix"
+    },
+    {
+     "who": "sandrine",
+     "text": "Vingt ans que je te donne du pain. Je ne t'ai jamais entendu dire pardon une seule fois.",
+     "voir": "elle le dit calmement"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "ton père reconnaît la fille du feu",
+   "cast": {
+    "papa": "",
+    "sandrine": "",
+    "gendarme": "",
+    "vasseur": "",
+    "ines": "",
+    "rose": "",
+    "tom": "",
+    "marchand": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Ton père la regarde mieux, et il baisse enfin les mains.",
+     "voir": "ses mains qui descendent"
+    },
+    {
+     "who": "papa",
+     "text": "C'est vous, la dame de la salle des fêtes. Vous toussiez beaucoup. Ça va mieux ?",
+     "voir": "il se penche, inquiet pour de vrai"
+    },
+    {
+     "who": "sandrine",
+     "text": "Oui. Ça va mieux.",
+     "voir": "elle rit et elle pleure en même temps"
+    },
+    {
+     "who": "narr",
+     "text": "Et elle le serre dans ses bras. Lui, il ne sait pas quoi faire des siens, alors il lui tapote le dos comme à un camion.",
+     "voir": "tap, tap, les pompons écrasés entre eux"
+    },
+    {
+     "who": "gendarme",
+     "text": "Et la caisse ? Elle était où, la caisse du bal ?",
+     "voir": "le gendarme sort de sa voiture, un carnet à la main"
+    },
+    {
+     "who": "papa",
+     "text": "Ben, c'est monsieur Vasseur qui l'avait, sous le bras. Il m'a dit qu'il l'avait sauvée du feu.",
+     "voir": "il le dit sans aucune malice"
+    },
+    {
+     "who": "narr",
+     "text": "Toute la place se retourne. Le maire est en train d'essayer d'ouvrir sa voiture, sauf qu'elle est coincée contre trente-huit tonnes.",
+     "voir": "il tire sur la poignée, la portière tape contre le pare-chocs du camion"
+    },
+    {
+     "who": "gendarme",
+     "text": "Monsieur Vasseur, en vingt ans, j'ai jamais rien dit. Mais là, j'ai deux ou trois questions.",
+     "voir": "le gendarme, bien droit, sans trembler"
+    },
+    {
+     "who": "vasseur",
+     "text": "Ne me laissez pas avec eux !",
+     "voir": "il regarde les trois cents personnes, et il monte tout seul à l'arrière"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "la guêpe était encore dans le camion",
+   "cast": {
+    "papa": "",
+    "rose": "",
+    "tom": "",
+    "ines": "",
+    "sandrine": "",
+    "marchand": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tout le monde veut serrer la main de ton père. Le marchand lui offre ses melons, et Tom lui demande combien ils étaient, les ours.",
+     "voir": "la foule autour de lui, Tom accroché à sa jambe"
+    },
+    {
+     "who": "narr",
+     "text": "Et à ce moment-là, une petite chose jaune et noire sort du camion.",
+     "voir": "la guêpe se pose sur un pompon"
+    },
+    {
+     "who": "papa",
+     "text": "ELLE EST LÀ ! ELLE M'A SUIVI DEPUIS LE PORTUGAL !",
+     "voir": "il a déjà disparu du cadre, l'écharpe flotte encore"
+    },
+    {
+     "who": "rose",
+     "text": "Qu'est-ce qui se passe ? Je ne vois rien, moi.",
+     "voir": "madame Rose tourne la tête partout"
+    },
+    {
+     "who": "tom",
+     "text": "Il est monté sur le toit du camion. Il y a une guêpe.",
+     "voir": "Tom, la main en visière"
+    },
+    {
+     "who": "narr",
+     "text": "Madame Rose réfléchit un moment.",
+     "voir": "elle, au milieu de la place, sa canne, son bonnet"
+    },
+    {
+     "who": "rose",
+     "text": "On a payé vingt ans… pour ça ?",
+     "voir": "tout en haut, ton père agite son écharpe en criant"
+    }
+   ]
+  },
+  {
+   "set": "rue",
+   "lien": "on a retrouvé l'argent, et c'est au facteur de le rendre",
+   "cast": {
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le maire a tout avoué, même le feu, qu'il avait allumé pour cacher le vol de la caisse. L'argent était dans la cave de la mairie, rangé par année. Il en manque un peu, parce qu'il s'est acheté un bateau, alors qu'à Valbrume, il n'y a même pas de rivière.",
+     "voir": "les étagères de billets étiquetées 2007, 2008… et une photo de bateau sur une remorque"
+    },
+    {
+     "who": "narr",
+     "text": "Alors, le lundi, tu refais ta tournée avec trois cents enveloppes, et cette fois, il y a un nom sur chacune.",
+     "voir": "la sacoche pleine, « Madame Rose », « Sandrine », « M. Brutus »"
+    },
+    {
+     "who": "narr",
+     "text": "Les portes s'ouvrent encore avant que tu sonnes, mais c'est pour te faire entrer. Le monsieur du premier jour te demande des nouvelles de son chat.",
+     "voir": "le chat sort la tête de ta sacoche"
+    },
+    {
+     "who": "narr",
+     "text": "Brutus te voit, il se lève, il réfléchit, et il te mord. Tu n'as jamais été aussi content.",
+     "voir": "les dents du chien dans ton pantalon, ton grand sourire"
+    },
+    {
+     "who": "maman",
+     "text": "Alors, ils ont encore peur de toi, les gens ?",
+     "voir": "la mère au téléphone",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Non, maman. C'est fini.",
+     "voir": "tu pédales, Brutus accroché au mollet"
+    },
+    {
+     "who": "maman",
+     "text": "Tu vois. C'était la coiffure.",
+     "voir": "elle raccroche, sûre d'elle",
+     "off": true
+    }
+   ]
+  },
+  {
+   "set": "rose",
+   "lien": "la dernière boîte de la tournée",
+   "cast": {
+    "rose": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tout en haut de la rue, madame Rose t'ouvre, et ses lunettes sont pleines de buée, parce qu'il fait chaud dans sa cuisine. Elle a enfin enlevé son manteau.",
+     "voir": "le radiateur revenu à sa place, le manteau pendu, elle en robe à fleurs"
+    },
+    {
+     "who": "narr",
+     "text": "Au mur, elle a laissé la photo de Didier. Elle a juste accroché un pompon orange dessus.",
+     "voir": "le cadre à l'endroit, le pompon"
+    },
+    {
+     "who": "rose",
+     "text": "Il est reparti, votre père ?",
+     "voir": "elle te sert le thé, dans la tasse cette fois"
+    },
+    {
+     "who": "hero",
+     "text": "Non. Il est chez Sandrine, il remet le four. Ça fait trois fois qu'il lui dit pardon.",
+     "voir": "par la fenêtre, en bas, ton père porte le four, l'écharpe au vent"
+    },
+    {
+     "who": "rose",
+     "text": "À Sandrine ?",
+     "voir": "madame Rose, attendrie"
+    },
+    {
+     "who": "hero",
+     "text": "Non. Au four.",
+     "voir": "tu bois une gorgée"
+    }
+   ]
+  },
+  {
+   "set": "place",
+   "lien": "tu redescends sur la place, comme le premier jour",
+   "cast": {
+    "hero": "",
+    "marchand": "",
+    "ines": "",
+    "tom": "",
+    "sandrine": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu redescends sur la place, et les quarante personnes du marché s'arrêtent de parler. Comme lundi dernier.",
+     "voir": "quarante têtes se tournent, exactement le même plan qu'au début"
+    },
+    {
+     "who": "narr",
+     "text": "Tu fais un petit coucou, tu recules, et tu te cognes dans le lampadaire.",
+     "voir": "ton dos tape le lampadaire"
+    },
+    {
+     "who": "hero",
+     "text": "Oh, pardon.",
+     "voir": "tu parles au lampadaire"
+    },
+    {
+     "who": "marchand",
+     "text": "Il n'y a pas de mal !",
+     "voir": "les quarante personnes te font coucou en même temps, et l'ampoule se rallume"
+    }
+   ]
+  }
+ ]
+}
