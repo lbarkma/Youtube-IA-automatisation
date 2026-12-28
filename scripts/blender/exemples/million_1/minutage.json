@@ -1,0 +1,863 @@
+{
+ "duration": 47.23,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si on t'offrait UN MILLION pour ne plus JAMAIS parler à ton meilleur ami ?",
+   "start": 0.0,
+   "end": 3.47,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.135
+    },
+    {
+     "word": "si",
+     "start": 0.135,
+     "end": 0.27
+    },
+    {
+     "word": "on",
+     "start": 0.27,
+     "end": 0.405
+    },
+    {
+     "word": "t'offrait",
+     "start": 0.405,
+     "end": 0.877
+    },
+    {
+     "word": "UN",
+     "start": 0.877,
+     "end": 0.982
+    },
+    {
+     "word": "MILLION",
+     "start": 0.982,
+     "end": 1.35
+    },
+    {
+     "word": "pour",
+     "start": 1.35,
+     "end": 1.584
+    },
+    {
+     "word": "ne",
+     "start": 1.584,
+     "end": 1.701
+    },
+    {
+     "word": "plus",
+     "start": 1.701,
+     "end": 1.935
+    },
+    {
+     "word": "JAMAIS",
+     "start": 1.935,
+     "end": 2.267
+    },
+    {
+     "word": "parler",
+     "start": 2.267,
+     "end": 2.6
+    },
+    {
+     "word": "à",
+     "start": 2.6,
+     "end": 2.655
+    },
+    {
+     "word": "ton",
+     "start": 2.655,
+     "end": 2.808
+    },
+    {
+     "word": "meilleur",
+     "start": 2.808,
+     "end": 3.215
+    },
+    {
+     "word": "ami ?",
+     "start": 3.215,
+     "end": 3.47
+    }
+   ]
+  },
+  {
+   "who": "homme",
+   "text": "Plus un mot entre vous. Jamais. Et c'est à toi.",
+   "start": 3.71,
+   "end": 5.86,
+   "words": [
+    {
+     "word": "Plus",
+     "start": 3.71,
+     "end": 4.011
+    },
+    {
+     "word": "un",
+     "start": 4.011,
+     "end": 4.161
+    },
+    {
+     "word": "mot",
+     "start": 4.161,
+     "end": 4.386
+    },
+    {
+     "word": "entre",
+     "start": 4.386,
+     "end": 4.589
+    },
+    {
+     "word": "vous.",
+     "start": 4.589,
+     "end": 4.792
+    },
+    {
+     "word": "Jamais.",
+     "start": 4.792,
+     "end": 5.277
+    },
+    {
+     "word": "Et",
+     "start": 5.277,
+     "end": 5.377
+    },
+    {
+     "word": "c'est",
+     "start": 5.377,
+     "end": 5.628
+    },
+    {
+     "word": "à",
+     "start": 5.628,
+     "end": 5.678
+    },
+    {
+     "word": "toi.",
+     "start": 5.678,
+     "end": 5.86
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Théo ? Il me doit déjà dix balles. Gardez vos sous.",
+   "start": 6.2,
+   "end": 8.84,
+   "words": [
+    {
+     "word": "Théo ?",
+     "start": 6.2,
+     "end": 7.01
+    },
+    {
+     "word": "Il",
+     "start": 7.01,
+     "end": 7.114
+    },
+    {
+     "word": "me",
+     "start": 7.114,
+     "end": 7.218
+    },
+    {
+     "word": "doit",
+     "start": 7.218,
+     "end": 7.426
+    },
+    {
+     "word": "déjà",
+     "start": 7.426,
+     "end": 7.638
+    },
+    {
+     "word": "dix",
+     "start": 7.638,
+     "end": 7.797
+    },
+    {
+     "word": "balles.",
+     "start": 7.797,
+     "end": 8.167
+    },
+    {
+     "word": "Gardez",
+     "start": 8.167,
+     "end": 8.456
+    },
+    {
+     "word": "vos",
+     "start": 8.456,
+     "end": 8.6
+    },
+    {
+     "word": "sous.",
+     "start": 8.6,
+     "end": 8.84
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Chez toi, pourtant, Maman fait des cartons.",
+   "start": 9.68,
+   "end": 11.78,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 9.68,
+     "end": 9.919
+    },
+    {
+     "word": "toi,",
+     "start": 9.919,
+     "end": 10.157
+    },
+    {
+     "word": "pourtant,",
+     "start": 10.157,
+     "end": 10.635
+    },
+    {
+     "word": "Maman",
+     "start": 10.635,
+     "end": 10.933
+    },
+    {
+     "word": "fait",
+     "start": 10.933,
+     "end": 11.171
+    },
+    {
+     "word": "des",
+     "start": 11.171,
+     "end": 11.35
+    },
+    {
+     "word": "cartons.",
+     "start": 11.35,
+     "end": 11.78
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "C'est rien, on sera très bien chez Tata !",
+   "start": 12.02,
+   "end": 14.13,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 12.02,
+     "end": 12.321
+    },
+    {
+     "word": "rien,",
+     "start": 12.321,
+     "end": 12.623
+    },
+    {
+     "word": "on",
+     "start": 12.623,
+     "end": 12.753
+    },
+    {
+     "word": "sera",
+     "start": 12.753,
+     "end": 13.015
+    },
+    {
+     "word": "très",
+     "start": 13.015,
+     "end": 13.276
+    },
+    {
+     "word": "bien",
+     "start": 13.276,
+     "end": 13.52
+    },
+    {
+     "word": "chez",
+     "start": 13.52,
+     "end": 13.764
+    },
+    {
+     "word": "Tata !",
+     "start": 13.764,
+     "end": 14.13
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le lendemain, tu racontes tout à Théo. Il devient tout blanc.",
+   "start": 14.87,
+   "end": 18.05,
+   "words": [
+    {
+     "word": "Le",
+     "start": 14.87,
+     "end": 15.001
+    },
+    {
+     "word": "lendemain,",
+     "start": 15.001,
+     "end": 15.658
+    },
+    {
+     "word": "tu",
+     "start": 15.658,
+     "end": 15.794
+    },
+    {
+     "word": "racontes",
+     "start": 15.794,
+     "end": 16.341
+    },
+    {
+     "word": "tout",
+     "start": 16.341,
+     "end": 16.614
+    },
+    {
+     "word": "à",
+     "start": 16.614,
+     "end": 16.689
+    },
+    {
+     "word": "Théo.",
+     "start": 16.689,
+     "end": 17.065
+    },
+    {
+     "word": "Il",
+     "start": 17.065,
+     "end": 17.17
+    },
+    {
+     "word": "devient",
+     "start": 17.17,
+     "end": 17.539
+    },
+    {
+     "word": "tout",
+     "start": 17.539,
+     "end": 17.75
+    },
+    {
+     "word": "blanc.",
+     "start": 17.75,
+     "end": 18.05
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et depuis, il ne te parle plus.",
+   "start": 18.69,
+   "end": 20.38,
+   "words": [
+    {
+     "word": "Et",
+     "start": 18.69,
+     "end": 18.819
+    },
+    {
+     "word": "depuis,",
+     "start": 18.819,
+     "end": 19.271
+    },
+    {
+     "word": "il",
+     "start": 19.271,
+     "end": 19.429
+    },
+    {
+     "word": "ne",
+     "start": 19.429,
+     "end": 19.588
+    },
+    {
+     "word": "te",
+     "start": 19.588,
+     "end": 19.746
+    },
+    {
+     "word": "parle",
+     "start": 19.746,
+     "end": 20.063
+    },
+    {
+     "word": "plus.",
+     "start": 20.063,
+     "end": 20.38
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "T'as pris l'argent ? Sérieux, Théo ?!",
+   "start": 20.97,
+   "end": 22.65,
+   "words": [
+    {
+     "word": "T'as",
+     "start": 20.97,
+     "end": 21.147
+    },
+    {
+     "word": "pris",
+     "start": 21.147,
+     "end": 21.323
+    },
+    {
+     "word": "l'argent ?",
+     "start": 21.323,
+     "end": 21.765
+    },
+    {
+     "word": "Sérieux,",
+     "start": 21.765,
+     "end": 22.234
+    },
+    {
+     "word": "Théo ?!",
+     "start": 22.234,
+     "end": 22.65
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il baisse les yeux. Et il fait oui.",
+   "start": 23.04,
+   "end": 25.72,
+   "words": [
+    {
+     "word": "Il",
+     "start": 23.04,
+     "end": 23.214
+    },
+    {
+     "word": "baisse",
+     "start": 23.214,
+     "end": 23.734
+    },
+    {
+     "word": "les",
+     "start": 23.734,
+     "end": 23.994
+    },
+    {
+     "word": "yeux.",
+     "start": 23.994,
+     "end": 24.403
+    },
+    {
+     "word": "Et",
+     "start": 24.403,
+     "end": 24.63
+    },
+    {
+     "word": "il",
+     "start": 24.63,
+     "end": 24.856
+    },
+    {
+     "word": "fait",
+     "start": 24.856,
+     "end": 25.309
+    },
+    {
+     "word": "oui.",
+     "start": 25.309,
+     "end": 25.72
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Alors c'est fini, nous deux.",
+   "start": 26.31,
+   "end": 27.54,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 26.31,
+     "end": 26.59
+    },
+    {
+     "word": "c'est",
+     "start": 26.59,
+     "end": 26.869
+    },
+    {
+     "word": "fini,",
+     "start": 26.869,
+     "end": 27.149
+    },
+    {
+     "word": "nous",
+     "start": 27.149,
+     "end": 27.323
+    },
+    {
+     "word": "deux.",
+     "start": 27.323,
+     "end": 27.54
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Quelqu'un a payé la maison ! Toute la maison !",
+   "start": 27.93,
+   "end": 30.24,
+   "words": [
+    {
+     "word": "Quelqu'un",
+     "start": 27.93,
+     "end": 28.467
+    },
+    {
+     "word": "a",
+     "start": 28.467,
+     "end": 28.527
+    },
+    {
+     "word": "payé",
+     "start": 28.527,
+     "end": 28.766
+    },
+    {
+     "word": "la",
+     "start": 28.766,
+     "end": 28.883
+    },
+    {
+     "word": "maison !",
+     "start": 28.883,
+     "end": 29.355
+    },
+    {
+     "word": "Toute",
+     "start": 29.355,
+     "end": 29.65
+    },
+    {
+     "word": "la",
+     "start": 29.65,
+     "end": 29.768
+    },
+    {
+     "word": "maison !",
+     "start": 29.768,
+     "end": 30.24
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Pas de nom. Juste un petit dinosaure.",
+   "start": 30.53,
+   "end": 32.45,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 30.53,
+     "end": 30.817
+    },
+    {
+     "word": "de",
+     "start": 30.817,
+     "end": 31.008
+    },
+    {
+     "word": "nom.",
+     "start": 31.008,
+     "end": 31.39
+    },
+    {
+     "word": "Juste",
+     "start": 31.39,
+     "end": 31.645
+    },
+    {
+     "word": "un",
+     "start": 31.645,
+     "end": 31.747
+    },
+    {
+     "word": "petit",
+     "start": 31.747,
+     "end": 32.002
+    },
+    {
+     "word": "dinosaure.",
+     "start": 32.002,
+     "end": 32.45
+    }
+   ]
+  },
+  {
+   "who": "homme",
+   "text": "S'il te répond un seul mot, je reprends la maison.",
+   "start": 33.34,
+   "end": 35.86,
+   "words": [
+    {
+     "word": "S'il",
+     "start": 33.34,
+     "end": 33.638
+    },
+    {
+     "word": "te",
+     "start": 33.638,
+     "end": 33.788
+    },
+    {
+     "word": "répond",
+     "start": 33.788,
+     "end": 34.235
+    },
+    {
+     "word": "un",
+     "start": 34.235,
+     "end": 34.39
+    },
+    {
+     "word": "seul",
+     "start": 34.39,
+     "end": 34.701
+    },
+    {
+     "word": "mot,",
+     "start": 34.701,
+     "end": 35.011
+    },
+    {
+     "word": "je",
+     "start": 35.011,
+     "end": 35.103
+    },
+    {
+     "word": "reprends",
+     "start": 35.103,
+     "end": 35.472
+    },
+    {
+     "word": "la",
+     "start": 35.472,
+     "end": 35.565
+    },
+    {
+     "word": "maison.",
+     "start": 35.565,
+     "end": 35.86
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Théo est sur votre banc. Et Théo n'a jamais su se taire.",
+   "start": 36.25,
+   "end": 39.49,
+   "words": [
+    {
+     "word": "Théo",
+     "start": 36.25,
+     "end": 36.543
+    },
+    {
+     "word": "est",
+     "start": 36.543,
+     "end": 36.762
+    },
+    {
+     "word": "sur",
+     "start": 36.762,
+     "end": 36.981
+    },
+    {
+     "word": "votre",
+     "start": 36.981,
+     "end": 37.319
+    },
+    {
+     "word": "banc.",
+     "start": 37.319,
+     "end": 37.656
+    },
+    {
+     "word": "Et",
+     "start": 37.656,
+     "end": 37.809
+    },
+    {
+     "word": "Théo",
+     "start": 37.809,
+     "end": 38.115
+    },
+    {
+     "word": "n'a",
+     "start": 38.115,
+     "end": 38.344
+    },
+    {
+     "word": "jamais",
+     "start": 38.344,
+     "end": 38.791
+    },
+    {
+     "word": "su",
+     "start": 38.791,
+     "end": 38.94
+    },
+    {
+     "word": "se",
+     "start": 38.94,
+     "end": 39.089
+    },
+    {
+     "word": "taire.",
+     "start": 39.089,
+     "end": 39.49
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… ton meilleur ami, il le ferait ?",
+   "start": 39.88,
+   "end": 42.14,
+   "words": [
+    {
+     "word": "Et",
+     "start": 39.88,
+     "end": 40.146
+    },
+    {
+     "word": "toi…",
+     "start": 40.146,
+     "end": 40.679
+    },
+    {
+     "word": "ton",
+     "start": 40.679,
+     "end": 40.862
+    },
+    {
+     "word": "meilleur",
+     "start": 40.862,
+     "end": 41.352
+    },
+    {
+     "word": "ami,",
+     "start": 41.352,
+     "end": 41.597
+    },
+    {
+     "word": "il",
+     "start": 41.597,
+     "end": 41.687
+    },
+    {
+     "word": "le",
+     "start": 41.687,
+     "end": 41.778
+    },
+    {
+     "word": "ferait ?",
+     "start": 41.778,
+     "end": 42.14
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu vas lui dire merci. B : tu le laisses croire que tu le détestes.",
+   "start": 42.48,
+   "end": 46.43,
+   "words": [
+    {
+     "word": "A :",
+     "start": 42.48,
+     "end": 43.042
+    },
+    {
+     "word": "tu",
+     "start": 43.042,
+     "end": 43.169
+    },
+    {
+     "word": "vas",
+     "start": 43.169,
+     "end": 43.36
+    },
+    {
+     "word": "lui",
+     "start": 43.36,
+     "end": 43.551
+    },
+    {
+     "word": "dire",
+     "start": 43.551,
+     "end": 43.774
+    },
+    {
+     "word": "merci.",
+     "start": 43.774,
+     "end": 44.107
+    },
+    {
+     "word": "B :",
+     "start": 44.107,
+     "end": 44.293
+    },
+    {
+     "word": "tu",
+     "start": 44.293,
+     "end": 44.425
+    },
+    {
+     "word": "le",
+     "start": 44.425,
+     "end": 44.558
+    },
+    {
+     "word": "laisses",
+     "start": 44.558,
+     "end": 45.022
+    },
+    {
+     "word": "croire",
+     "start": 45.022,
+     "end": 45.421
+    },
+    {
+     "word": "que",
+     "start": 45.421,
+     "end": 45.62
+    },
+    {
+     "word": "tu",
+     "start": 45.62,
+     "end": 45.752
+    },
+    {
+     "word": "le",
+     "start": 45.752,
+     "end": 45.876
+    },
+    {
+     "word": "détestes.",
+     "start": 45.876,
+     "end": 46.43
+    }
+   ]
+  }
+ ]
+}
