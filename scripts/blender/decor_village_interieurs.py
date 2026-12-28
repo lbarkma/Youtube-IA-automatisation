@@ -25,6 +25,11 @@ from decor_village import affiche, groupe, noms, quad
 R90 = math.pi / 2; ENCRE = '#2b2470'; VUES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exemples', 'peur', 'vues'); _l = FAC._lampe
 
 
+def _vue(o):
+    """La vue par une fenêtre brille d'elle-même et ignore les lampes de la pièce : jamais brûlée."""
+    nt = o.data.materials[0].node_tree; b = nt.nodes['Principled BSDF']; [nt.links.remove(l) for l in list(b.inputs['Base Color'].links)]; b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Specular IOR Level'].default_value = 0; return o
+
+
 def _mur(cap, fn, *a, **k):
     av = noms(); r = fn(*a, **k); groupe('mur', av, (0, 0, 0), cap); return r
 
@@ -40,7 +45,7 @@ def _coque(X, D, H, murs, sol, plafond='#fff2dc', plinthe='#fbf3e6', moulure=Tru
 def _fenetre(D, x0, x1, z0, z1, vue, cadre='#fbf3e6', rideau=None, emit=1.0, petits=True, nb=1):
     """Fenêtre dans le mur nord : image de la place derrière, dormant, petits bois, tablette, rideaux froncés."""
     c = uni(cadre, .5); L, H = x1 - x0, z1 - z0; p = os.path.join(VUES, vue + '.jpg'); r = L / H; im = Image.open(p); w, h = im.size; q = min(w, h * r), min(h, w / r); im = im.crop((int((w - q[0]) / 2), int(h - q[1]) // 2, int((w + q[0]) / 2), int((h + q[1]) / 2))); os.makedirs(DV.TMP, exist_ok=True); f = f'{DV.TMP}/vue_{vue}_{round(r * 100)}.png'; im.save(f)
-    image('fe_vue', f, L, H, ((x0 + x1) / 2, D - .012, (z0 + z1) / 2), (R90, 0, 0), emit=emit)
+    _vue(image('fe_vue', f, L, H, ((x0 + x1) / 2, D - .012, (z0 + z1) / 2), (R90, 0, 0), emit=emit))
     for a, b in (((x0 - .08, D - .08, z0 - .08), (x0, D, z1 + .08)), ((x1, D - .08, z0 - .08), (x1 + .08, D, z1 + .08)), ((x0, D - .08, z1), (x1, D, z1 + .08)), ((x0 - .13, D - .16, z0 - .09), (x1 + .13, D, z0))): boite('fe', a, b, c, .012)
     if petits: [boite('fe_v', (x0 + L * (i + 1) / (nb + 1) - .02, D - .06, z0), (x0 + L * (i + 1) / (nb + 1) + .02, D, z1), c, .006) for i in range(nb)]; boite('fe_h', (x0, D - .055, z0 + H * .5 - .018), (x1, D, z0 + H * .5 + .018), c, .006)
     if rideau:
@@ -58,7 +63,7 @@ def _porte(D, x0, x1, h=2.15, bois='#b8482e', vitre=None, cadre='#fbf3e6', ouver
     if ouverte: boite('po_n', (x0, D - .012, 0), (x1, D - .002, h), uni('#4a3a48', .9), 0)
     av = noms()
     if vitre:
-        [boite('po_m', a, b, m, .012) for a, b in (((0, -.05, .01), (.13, 0, h - .01)), ((L - .13, -.05, .01), (L, 0, h - .01)), ((0, -.05, .01), (L, 0, .62)), ((0, -.05, h - .16), (L, 0, h - .01)))]; im = Image.open(os.path.join(VUES, vitre + '.jpg')); w, H = im.size; q = H * (L - .26) / (h - .78); im = im.crop((int(w * .5 - q / 2), 0, int(w * .5 + q / 2), H)); f = f'{DV.TMP}/porte_{vitre}.png'; os.makedirs(DV.TMP, exist_ok=True); im.save(f); image('po_vue', f, L - .26, h - .78, (L / 2, -.012, .62 + (h - .78) / 2), (R90, 0, 0), emit=1.0); boite('po_b', (.13, -.055, 1.30), (L - .13, -.01, 1.35), m, .006)
+        [boite('po_m', a, b, m, .012) for a, b in (((0, -.05, .01), (.13, 0, h - .01)), ((L - .13, -.05, .01), (L, 0, h - .01)), ((0, -.05, .01), (L, 0, .62)), ((0, -.05, h - .16), (L, 0, h - .01)))]; im = Image.open(os.path.join(VUES, vitre + '.jpg')); w, H = im.size; q = H * (L - .26) / (h - .78); im = im.crop((int(w * .5 - q / 2), 0, int(w * .5 + q / 2), H)); f = f'{DV.TMP}/porte_{vitre}.png'; os.makedirs(DV.TMP, exist_ok=True); im.save(f); _vue(image('po_vue', f, L - .26, h - .78, (L / 2, -.012, .62 + (h - .78) / 2), (R90, 0, 0), emit=1.0)); boite('po_b', (.13, -.055, 1.30), (L - .13, -.01, 1.35), m, .006)
     else: boite('po_m', (0, -.045, .01), (L, 0, h - .01), m, .012); [boite('po_p', (a, -.062, z0), (b, -.04, z1), MP.matiere('planches', bois, .5, clarte=1.15), .014) for a, b in ((.10, L / 2 - .05), (L / 2 + .05, L - .10)) for z0, z1 in ((.18, .92), (1.08, h - .16))]
     boule('po_b', (L - .08, -.09, 1.02), .036, uni('#ffd23a', .25, .8), seg=14); cylindre('po_r', (L - .08, -.045, 1.02), .045, .045, .012, uni('#ffd23a', .25, .8), 18, .002, (0, -1, 0)); return groupe(nom, av, (x0, D - .01, 0), -ouverte)
 
@@ -169,12 +174,12 @@ def mairie(sc, lampe=True):
     boite('ta', (-1.9, -1.9, .002), (1.9, 1.9, .016), uni('#a82a3a', .95), .006); boite('ta2', (-1.7, -1.7, .010), (1.7, 1.7, .020), uni('#ffc88a', .95), .006); boite('ta3', (-1.58, -1.58, .014), (1.58, 1.58, .024), uni('#8a2433', .95), .006)
     y0, y1 = .55, 1.35; [boite('bu_c', (a, y0 + .06, .02), (b, y1 - .04, .74), b2, .015) for a, b in ((-1.15, -.60), (.60, 1.15))]; boite('bu_f', (-.60, y0 + .06, .22), (.60, y0 + .11, .74), bo, .01); boite('bu_h', (-1.25, y0, .74), (1.25, y1, .81), b2, .02); boite('bu_s', (-.55, y0 + .10, .808), (.55, y1 - .10, .816), uni('#2f6a4a', .8), .004); [boite('bu_p', (a, y0 + .038, z), (b, y0 + .062, z + .20), bo, .012) for a, b in ((-1.09, -.66), (.66, 1.09)) for z in (.08, .30, .52)]
     av = noms(); boite('ti', (.64, y1 - .06, .54), (1.11, y1 - .03, .71), bo, .010); boule('ti_b', (.875, y1 - .01, .625), .022, do, seg=12); boite('ti_f', (.66, y1 - .50, .54), (1.09, y1 - .06, .56), b2, .004); [boite('ti_c', (x, y1 - .50, .55), (x + .015, y1 - .06, .68), b2, .003) for x in (.66, 1.075)]; tiroir = groupe('tiroir', av)   # côté du maire : glisse vers +Y
-    cylindre('lb_s', (-.88, .98, .81), .11, .10, .025, do, 28, .006); cylindre('lb_p', (-.88, .98, .83), .012, .012, .30, do, 12); cylindre('lb_a', (-1.04, .98, 1.15), .085, .085, .32, uni('#2f9a5a', .3, 0, 2.6 if lampe else .1), 28, .02, (1, 0, 0)); boite('tel', (.72, .80, .81), (1.02, 1.08, .87), uni('#22202e', .4), .02); tuyau('tel_c', [(.70, .94, .93), (.78, .94, .96), (.96, .94, .96), (1.04, .94, .93)], .024, uni('#22202e', .4), 10); boite('sb', (-.16, .62, .815), (.16, .70, .87), do, .008); image('sb_t', affiche('sb', [('M. VASSEUR', 80, 60)], 520, 120, '#ffd23a', '#4a2418'), .30, .055, (0, .618, .843), (R90, 0, 0), emit=.2)
+    cylindre('lb_s', (-.88, .98, .81), .11, .10, .025, do, 28, .006); cylindre('lb_p', (-.88, .98, .83), .012, .012, .30, do, 12); cylindre('lb_a', (-1.04, .98, 1.15), .085, .085, .32, uni('#2f9a5a', .3, 0, 1.1 if lampe else .1), 28, .02, (1, 0, 0)); boite('tel', (.72, .80, .81), (1.02, 1.08, .87), uni('#22202e', .4), .02); tuyau('tel_c', [(.70, .94, .93), (.78, .94, .96), (.96, .94, .96), (1.04, .94, .93)], .024, uni('#22202e', .4), 10); boite('sb', (-.16, .62, .815), (.16, .70, .87), do, .008); image('sb_t', affiche('sb', [('M. VASSEUR', 80, 60)], 520, 120, '#ffd23a', '#4a2418'), .30, .055, (0, .618, .843), (R90, 0, 0), emit=.2)
     [boite('pa', (.30 + .01 * i, .84, .815 + .006 * i), (.52 + .01 * i, 1.12, .820 + .006 * i), uni('#fff6e2', .9), .001) for i in range(4)]
     boite('fa', (-.36, 1.95, .28), (.36, 2.55, .52), uni('#8a2433', .6), .06); boite('fa_d', (-.38, 2.42, .40), (.38, 2.62, 1.42), uni('#8a2433', .6), .07); [boite('fa_b', (s * .42 - .07, 1.95, .50), (s * .42 + .07, 2.55, .72), uni('#6a1c28', .6), .05) for s in (-1, 1)]; [boule('fa_c', (x, 2.415, z), .014, do, seg=8) for x in (-.2, 0, .2) for z in (.75, .98, 1.21)]; cylindre('fa_p', (0, 2.25, .04), .05, .05, .26, uni('#4a2418', .5), 14)
     chaise('ch', (-.15, -.75, 0), 180, '#8a4a2a', '#8a2433')
-    if lampe: _l('ma_l', 26, .22, (1, .80, .48), (-.88, .98, 1.08), (0, 0, 0)); _l('ma_h', 34, 2.4, (1, .78, .52), (-.3, .2, 3.15))
-    _l('ma_f', 24, 1.5, (.50, .62, 1), (0, 3.1, 1.8), (90, 0, 0)); _l('ma_d', 26, 2.6, (.80, .72, 1), (0, -2.9, 2.6), (52, 0, 0))
+    if lampe: _l('ma_l', 46, .22, (1, .80, .48), (-.88, .98, 1.08), (0, 0, 0)); _l('ma_h', 78, 2.4, (1, .78, .52), (-.3, .2, 3.15))
+    _l('ma_f', 34, 1.5, (.50, .62, 1), (0, 3.1, 1.8), (90, 0, 0)); _l('ma_d', 62, 2.6, (.80, .72, 1), (0, -2.9, 2.6), (52, 0, 0))
     return {'maire': (0, 1.62, 0), 'fauteuil': (0, 2.15, .52), 'toi': (-.15, -.35, 0), 'chaise': (-.15, -.75, .52), 'bureau': (0, .95, .816), 'fenetre': (0, 2.75, 0), 'porte': (0, -2.7, 0), 'tiroir': tiroir}
 
 
@@ -188,7 +193,7 @@ def cuisine(sc, chaud=False, photo=None, envers=False):
     im.save(f'{DV.TMP}/papier.png')
     _coque(X, D, H, uni('#ffe9c8', .9), MP.matiere('damier', None, .7, varie=.05), '#fff2dc'); [_mur(c, lambda c=c: [image(f'pap{c}{k}', f'{DV.TMP}/papier.png', 1.5, 1.72, (-X + .75 + 1.5 * k, D - .004, 1.90), (R90, 0, 0), emit=.05) for k in range(4)] + [boite('so_b', (-X, D - .02, .13), (X, D, 1.0), ve, .004), boite('so_l', (-X, D - .045, 1.0), (X, D, 1.06), cr, .008)] + [boite('so_r', (x, D - .026, .16), (x + .03, D - .016, .98), uni('#8fd0b4', .5), .002) for x in np.arange(-X + .1, X, .24)]) for c in (0, 90, -90, 180)]
     def nord():
-        _fenetre(D, -.55, .85, 1.18, 2.25, 'rose', '#fff0dc', '#e87a8a', 1.0, True, 1); boite('jar', (-.6, D - .30, 1.10), (.9, D - .02, 1.16), cr, .01); [pot(f'ge{i}', (-.35 + .5 * i, D - .17, 1.16), .075, .11, ('#e8402e', '#ff7a50', '#c82a2a'), i + 2, '#c8623a') for i in range(3)]
+        _fenetre(D, -.55, .85, 1.18, 2.25, 'haut_jour', '#fff0dc', '#e87a8a', 1.0, True, 1); boite('jar', (-.6, D - .30, 1.10), (.9, D - .02, 1.16), cr, .01); [pot(f'ge{i}', (-.35 + .5 * i, D - .17, 1.16), .075, .11, ('#e8402e', '#ff7a50', '#c82a2a'), i + 2, '#c8623a') for i in range(3)]
         # radiateur en fonte sous la fenêtre
         fo = uni('#fff6e8', .35, .1) if not chaud else uni('#ffe9d0', .35, .1); [boite('ra', (-.42 + .115 * i, D - .20, .20), (-.33 + .115 * i, D - .06, .92), fo, .035) for i in range(11)]; [tuyau('ra_t', [(-.45, D - .13, z), (.88, D - .13, z)], .024, fo, 10) for z in (.27, .85)]; cylindre('ra_r', (.93, D - .13, .24), .035, .035, .06, uni('#e8503a', .4), 16, .006, (1, 0, 0)); tuyau('ra_p', [(.96, D - .13, .27), (1.02, D - .13, .20), (1.02, D - .13, 0)], .016, uni('#c87a4a', .3, .6), 8)
         # thermomètre
@@ -211,9 +216,9 @@ def cuisine(sc, chaud=False, photo=None, envers=False):
     n = 96; [cylindre('na', (0, .55, .735), .74, .74, .012, uni('#fff6ee', .9), 64, .004)]; V = [];
     for i in range(n + 1): a = 2 * math.pi * i / n; r = .74 + .035 * math.sin(9 * a); V += [(.74 * math.cos(a), .55 + .74 * math.sin(a), .742), (r * 1.03 * math.cos(a), .55 + r * 1.03 * math.sin(a), .50 + .03 * math.sin(9 * a + 1))]
     me = bpy.data.meshes.new('na_b'); me.from_pydata(V, [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)]); me.materials.append(uni('#e87a8a', .9)); me.polygons.foreach_set('use_smooth', [True] * n); NT.lier(bpy.data.objects.new('na_b', me)); [cylindre('na_r', (0, .55, .7475 + .0005 * i), R, R, .0012, uni(c, .9), 64) for i, (R, c) in enumerate(((.68, '#e87a8a'), (.64, '#fff6ee'), (.30, '#e87a8a'), (.27, '#fff6ee')))]; cylindre('ta_p', (0, .55, 0), .07, .05, .72, bo, 20, .01); cylindre('ta_s', (0, .55, 0), .30, .24, .05, bo, 32, .01)
-    chaise('ch_g', (-.98, .62, 0), 90, '#d8985a', '#e87a8a'); chaise('ch_d', (.98, .62, 0), -90, '#d8985a', '#e87a8a'); _suspension(0, .55, H, '#e87a8a', 2.02, 7 if chaud else 2.2); [cylindre('tap', (0, .55, .001 + .003 * i), R, R, .005, uni(c, .95), 64) for i, (R, c) in enumerate(((1.45, '#6fb89a'), (1.30, '#fff0dc'), (1.15, '#e87a8a')))]
-    if chaud: _l('cu_h', 105, 2.2, (1, .84, .58), (0, .4, 2.75)); _l('cu_d', 62, 2.4, (1, .88, .68), (0, -2.6, 2.4), (56, 0, 0)); _l('cu_r', 10, .8, (1, .6, .3), (.2, 2.6, .5), (80, 0, 0))
-    else: _l('cu_h', 74, 2.2, (.82, .90, 1), (0, .4, 2.75)); _l('cu_d', 50, 2.4, (.86, .92, 1), (0, -2.6, 2.4), (56, 0, 0))
+    chaise('ch_g', (-.98, .62, 0), 90, '#d8985a', '#e87a8a'); chaise('ch_d', (.98, .62, 0), -90, '#d8985a', '#e87a8a'); _suspension(0, .55, H, '#e87a8a', 2.02, 4 if chaud else 2.0); [cylindre('tap', (0, .55, .001 + .003 * i), R, R, .005, uni(c, .95), 64) for i, (R, c) in enumerate(((1.45, '#6fb89a'), (1.30, '#fff0dc'), (1.15, '#e87a8a')))]
+    if chaud: _l('cu_h', 72, 2.2, (1, .84, .58), (0, .4, 2.75)); _l('cu_d', 58, 2.4, (1, .88, .68), (0, -2.6, 2.4), (56, 0, 0)); _l('cu_r', 10, .8, (1, .6, .3), (.2, 2.6, .5), (80, 0, 0))
+    else: _l('cu_h', 58, 2.2, (.66, .82, 1), (0, .4, 2.75)); _l('cu_d', 52, 2.4, (.72, .85, 1), (0, -2.6, 2.4), (56, 0, 0))
     _l('cu_f', 40, 1.2, (.80, .92, 1), (.15, 2.8, 1.75), (90, 0, 0)); return {'rose': (-.95, .95, 0), 'toi': (.95, .95, 0), 'chaise_rose': (-.98, .62, .50), 'chaise_toi': (.98, .62, .50), 'table': (0, .55, .752), 'photo': (-2.98, .35, 1.72), 'radiateur': (.2, 2.4, 0), 'porte': (0, -2.4, 0), 'fenetre': (.15, 2.2, 0), 'manteau': (2.45, -.5, 0)}
 
 
@@ -227,7 +232,7 @@ def chambre(sc, heure='soir', lampe=True):
     boite('li_c', (1.52, -.35, .12), (2.56, 1.92, .36), bo, .03); boite('li_t', (1.50, 1.88, .12), (2.58, 1.97, 1.02), bo, .035); boite('li_p', (1.50, -.42, .12), (2.58, -.35, .66), bo, .03); boite('li_m', (1.56, -.30, .36), (2.54, 1.86, .53), uni('#fbf6ff', .9), .05)
     n, k = 26, 14; V = []
     for i in range(n + 1):
-        for j in range(k + 1): u, v = i / n, j / k; x = 1.47 + 1.12 * v; y = -.33 + 1.55 * u; b = min(1, 9 * v) ; z = .33 + .245 * b + .022 * math.sin(6 * u * math.pi) * math.sin(3 * v * math.pi) + .012 * g.random(); V.append((x, y, z))
+        for j in range(k + 1): u, v = i / n, j / k; x = 1.47 + 1.12 * v; y = -.33 + 1.55 * u; b = min(1, 9 * v) ; z = .34 + .275 * b + .022 * math.sin(6 * u * math.pi) * math.sin(3 * v * math.pi) + .012 * g.random(); V.append((x, y, z))
     me = bpy.data.meshes.new('couette'); me.from_pydata(V, [], [(i * (k + 1) + j, (i + 1) * (k + 1) + j, (i + 1) * (k + 1) + j + 1, i * (k + 1) + j + 1) for i in range(n) for j in range(k)]); [me.materials.append(uni(c, .9)) for c in ('#ff8a5a', '#ffd98a')]; me.polygons.foreach_set('material_index', [(i // 4) % 2 for i in range(n) for j in range(k)]); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); NT.lier(bpy.data.objects.new('couette', me)); boule('ore', (2.05, 1.58, .62), .30, uni('#ffffff', .9), (1.2, .68, .38), 26)
     boite('tn', (1.02, 1.55, 0), (1.44, 1.95, .50), uni('#ff8a5a', .5), .02); boite('tn_t', (1.07, 1.53, .24), (1.39, 1.56, .42), uni('#ffa27a', .5), .012); boule('tn_b', (1.23, 1.515, .33), .018, uni('#ffd23a', .3, .6), seg=10); cylindre('la_p', (1.23, 1.76, .50), .07, .05, .03, cr, 24, .005); cylindre('la_t', (1.23, 1.76, .53), .013, .013, .16, cr, 12); cylindre('la_a', (1.23, 1.76, .67), .15, .09, .18, uni('#ffe08a', .6, 0, 3.0 if lampe and soir else .15), 28)
     def ouest():
@@ -253,8 +258,27 @@ def coiffeur(sc):
     _mur(-90, est)
     cylindre('fa_s', (0, .0, 0), .30, .28, .05, ch, 40, .012); cylindre('fa_p', (0, 0, .05), .06, .06, .30, ch, 20); boite('fa_a', (-.32, -.28, .35), (.32, .30, .50), uni('#e8405a', .35), .06); boite('fa_d', (-.31, .24, .48), (.31, .36, 1.05), uni('#e8405a', .35), .06); [boite('fa_b', (s * .38 - .05, -.22, .62), (s * .38 + .05, .28, .70), uni('#e8405a', .35), .035) and tuyau('fa_t', [(s * .38, 0, .42), (s * .38, 0, .64)], .02, ch, 8) for s in (-1, 1)]; boite('fa_r', (-.20, -.52, .16), (.20, -.38, .20), ch, .012)
     cylindre('ch_p', (-1.5, .7, 0), .25, .25, .03, ch, 5, .005); cylindre('ch_t', (-1.5, .7, 0), .02, .02, .75, ch, 12); [boite('ch_b', (-1.72, .5, z), (-1.28, .9, z + .03), tur, .02) for z in (.42, .75)]; [cylindre('ch_f', (-1.65 + .1 * i, .7, .78), .03, .03, .16, uni(('#ff5a8a', '#4fb4ff', '#ffd23a')[i], .2), 14, .005) for i in range(3)]; [tuyau('cv', [(.55 + .09 * math.cos(q * 2.4), .62 + .09 * math.sin(q * 2.4), .012), (.60 + .12 * math.cos(q), .60 + .10 * math.sin(q), .016)], .004, uni('#5a3420', .8), 5) for q in range(5)]
-    [_suspension(x, .3, H, '#3fb0a8', 2.35, 4) for x in (-1.2, 1.2)]; _l('co_h', 110, 2.4, (1, .95, .88), (0, -.2, 2.85)); _l('co_d', 70, 2.4, (1, .95, .90), (0, -2.4, 2.4), (58, 0, 0)); _l('co_f', 55, 1.8, (.88, .95, 1), (-.9, 2.5, 1.8), (88, 0, 0))
+    [_suspension(x, .3, H, '#3fb0a8', 2.35, 4) for x in (-1.2, 1.2)]; _l('co_h', 92, 2.4, (1, .95, .88), (0, -.2, 2.85)); _l('co_d', 70, 2.4, (1, .95, .90), (0, -2.4, 2.4), (58, 0, 0)); _l('co_f', 55, 1.8, (.88, .95, 1), (-.9, 2.5, 1.8), (88, 0, 0))
     return {'fauteuil': (0, .02, .50), 'coiffeur': (.12, .62, 0), 'porte': (1.55, 2.2, 0), 'miroir': (0, -1.4, 1.5)}
+
+
+def boulangerie(sc, four=True, soir=False):
+    """« Chez Sandrine » : comptoir et pains de decor_boulangerie, le gros four à gauche (four=False : un carré propre par terre), la porte au sud, la vraie place par les vitres."""
+    import decor_boulangerie as BO
+    _pan = BO._panneau; BO._panneau = lambda L, n, *a, **k: _pan(['CHEZ SANDRINE'] if L == ['AU BON PAIN'] else L, n, *a, **k)
+    try: P = BO.boulangerie(sc)
+    finally: BO._panneau = _pan
+    for o in list(bpy.data.objects):
+        if o.name.split('.')[0] in ('rue_v', 'tb', 'tb_p', 'tasse', 'cr_t', 'plaf_x') or o.name.startswith(('ne_', 'neige', 'fl_n')): bpy.data.objects.remove(o)
+    X, D, H = 3.4, 4.0, 3.2; mur = MP.matiere('crepi', '#ffdca0', .8, varie=.08); me = uni('#2f8f86', .5); v = 'sol_nuit' if soir else 'sol_jour'
+    im = Image.open(os.path.join(VUES, v + '.jpg')); w, h = im.size; os.makedirs(DV.TMP, exist_ok=True); im.crop((0, 0, w, int(w * 2.6 / 3.5))).save(f'{DV.TMP}/bo_vue.png'); _vue(image('bo_vue', f'{DV.TMP}/bo_vue.png', 3.5, 2.6, (X + .02, 1.55, 1.3), (R90, 0, -R90), emit=1.0))
+    boite('mur_s', (-X, -D - .2, 0), (X, -D, H), mur, 0); boite('lam_s', (-X, -D, 0), (X, -D + .03, 1.1), me, .004)
+    _mur(180, lambda: (_porte(D - .03, -.55, .55, 2.25, '#2f8f86', v), _fenetre(D - .03, 1.2, 3.0, .95, 2.4, v, '#fff6e4', None, 1.0, True, 1), _fenetre(D - .03, -3.0, -1.2, .95, 2.4, v, '#fff6e4', None, 1.0, True, 1), boule('clochette', (.35, D - .16, 2.42), .055, uni('#ffd23a', .2, .8), seg=16)))
+    av = noms(); x0, x1, y0, y1 = -3.28, -2.18, -.75, .85; st, no = uni('#c8d4e4', .22, .6), uni('#2b2b40', .5)   # le four : inox, trois portes vitrées qui rougeoient, manomètre, cheminée
+    boite('fo', (x0, y0, .08), (x1, y1, 2.12), st, .05); [boite('fo_p', (x1 - .01, y0 + .10, .24 + .60 * i), (x1 + .03, y1 - .34, .74 + .60 * i), no, .02) and boite('fo_v', (x1 + .02, y0 + .18, .31 + .60 * i), (x1 + .04, y1 - .42, .67 + .60 * i), uni('#ff7a1a', .3, 0, .55), .01) and tuyau('fo_m', [(x1 + .08, y0 + .16, .70 + .60 * i + .035), (x1 + .08, y1 - .40, .70 + .60 * i + .035)], .016, uni('#ffd23a', .25, .7), 8) for i in range(3)]
+    [cylindre('fo_b', (x1, y1 - .17, z), .05, .042, .04, uni('#e8503a', .4), 18, .006, (1, 0, 0)) for z in (.45, .70, 1.05)]; cylindre('fo_c', (x1, y1 - .17, 1.45), .10, .10, .03, uni('#fffaf0', .3), 28, .006, (1, 0, 0)); tuyau('fo_a', [(x1 + .035, y1 - .17, 1.45), (x1 + .035, y1 - .12, 1.50)], .008, uni('#e8303a', .4), 6); cylindre('fo_t', (-2.75, .05, 2.12), .16, .16, 1.10, st, 24, .01); [cylindre('fo_r', (x, y, 0), .05, .05, .08, no, 14, .004) for x in (x0 + .12, x1 - .12) for y in (y0 + .12, y1 - .12)]; fo = groupe('four', av)
+    if not four: [setattr(o, 'hide_render', True) for o in fo.children]; boite('propre', (x0, y0, .001), (x1, y1, .010), MP.matiere('damier', '#ffffff', .8, varie=.0, clarte=1.25), 0); tuyau('propre_t', [(x0, y0, .012), (x1, y0, .012), (x1, y1, .012), (x0, y1, .012)], .008, uni('#c8a878', .9), 6); cylindre('trou', (-2.75, .05, H - .012), .17, .17, .01, no, 24, 0)
+    _l('bo_sud', 70, 2.6, (1, .92, .80), (0, -2.6, 3.0)); return {**P, 'four': fo, 'carre': (-2.73, .05, .012), 'porte': (0, -3.2, 0), 'mur_file': (2.6, -1.6, 0), 'client': (-.62, 1.15, 0)}
 
 
 def lumiere(sc, heure='jour'):
@@ -263,12 +287,12 @@ def lumiere(sc, heure='jour'):
     vs = sc.view_settings; vs.view_transform = 'Standard'; vs.look = 'None'; vs.exposure = 0
 
 
-VUES_TEST = {'poste': [((.9, -2.9, 1.65), (-.6, 2.6, 1.35), 24), ((-2.6, 2.6, 1.7), (.8, -3, 1.2), 22), ((2.6, -.4, 1.6), (-3.2, .2, 1.3), 24)], 'mairie': [((.9, -2.7, 1.6), (-.2, 2.6, 1.25), 24), ((-1.6, 2.5, 1.7), (.8, -2.4, 1.1), 22)], 'cuisine': [((.4, -2.5, 1.55), (-.1, 2.6, 1.2), 24), ((2.3, -.6, 1.6), (-3, .5, 1.4), 26)], 'chambre': [((-.6, -2.4, 1.6), (.4, 2.4, 1.1), 22), ((1.9, 2.0, 1.6), (-1.8, -1.6, 1.1), 22)], 'coiffeur': [((-.1, -2.3, 1.45), (0, 2.4, 1.3), 24)]}
+VUES_TEST = {'poste': [((.9, -2.9, 1.65), (-.6, 2.6, 1.35), 24), ((-2.6, 2.6, 1.7), (.8, -3, 1.2), 22), ((2.6, -.4, 1.6), (-3.2, .2, 1.3), 24)], 'mairie': [((.9, -2.7, 1.6), (-.2, 2.6, 1.25), 24), ((-1.6, 2.5, 1.7), (.8, -2.4, 1.1), 22)], 'cuisine': [((.4, -2.5, 1.55), (-.1, 2.6, 1.2), 24), ((2.3, -.6, 1.6), (-3, .5, 1.4), 26)], 'chambre': [((-.6, -2.4, 1.6), (.4, 2.4, 1.1), 22), ((1.9, 2.0, 1.6), (-1.8, -1.6, 1.1), 22)], 'boulangerie': [((.6, -3.4, 1.6), (-.7, 3, 1.35), 24), ((-.6, 3.3, 1.7), (.4, -3.8, 1.2), 22), ((2.6, -2.4, 1.6), (-3, .4, 1.1), 26)], 'coiffeur': [((-.1, -2.3, 1.45), (0, 2.4, 1.3), 24)]}
 
 if __name__ == '__main__':   # contrôle : python decor_village_interieurs.py poste|mairie|… sortie [pct] [soir|chaud]
     import sys
     from mathutils import Vector
     q, out = sys.argv[1:3]; op = sys.argv[4] if len(sys.argv) > 4 else ''; os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-    {'poste': lambda: poste(sc, op or 'jour'), 'mairie': lambda: mairie(sc), 'cuisine': lambda: cuisine(sc, op == 'chaud'), 'chambre': lambda: chambre(sc, 'soir', op != 'noir'), 'coiffeur': lambda: coiffeur(sc)}[q](); lumiere(sc, 'soir' if q == 'mairie' or op in ('soir', 'noir') else 'jour')
+    {'poste': lambda: poste(sc, op or 'jour'), 'mairie': lambda: mairie(sc), 'cuisine': lambda: cuisine(sc, op == 'chaud'), 'chambre': lambda: chambre(sc, 'soir', op != 'noir'), 'coiffeur': lambda: coiffeur(sc), 'boulangerie': lambda: boulangerie(sc, op != 'vide')}[q](); lumiere(sc, 'soir' if q == 'mairie' or op in ('soir', 'noir') else 'jour')
     r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1920, 1080; r.resolution_percentage = int(sys.argv[3]) if len(sys.argv) > 3 else 40; c = sc.cycles; c.samples = 6; c.use_denoising = True; c.denoising_quality = 'FAST'; c.max_bounces = 4; c.diffuse_bounces = 2; r.image_settings.file_format = 'JPEG'
     for i, (p, v, l) in enumerate(VUES_TEST[q]): k = bpy.data.cameras.new('c'); k.lens = l; o = NT.lier(bpy.data.objects.new('c', k)); o.location = p; o.rotation_euler = (Vector(v) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.camera = o; r.filepath = f'{out}/{q}{op}{i}.jpg'; bpy.ops.render.render(write_still=True)
