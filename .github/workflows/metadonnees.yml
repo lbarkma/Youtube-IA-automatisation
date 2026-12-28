@@ -27,9 +27,3 @@ jobs:
           python-version: "3.12"
       - run: pip install -q google-api-python-client google-auth PyYAML pydantic requests
       - run: python scripts/metadonnees.py .github/metadonnees.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: metadonnees
-          path: metadonnees_releve.json
-          if-no-files-found: ignore

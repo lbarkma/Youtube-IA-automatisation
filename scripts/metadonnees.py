@@ -5,7 +5,7 @@
 {"releve": [{"chaine": "@TOI-Histoire", "nombre": 30}],
  "maj": [{"video_id": "…", "description": "…", "tags": ["…"], "localizations": {"en": {"title", "description"}}}]}
 
-Le relevé est en lecture seule (sortie : metadonnees_releve.json). La mise à jour ne touche qu'à la description, aux tags et aux
+Le relevé est en lecture seule (sortie : lignes « RELEVE {json} » du journal). La mise à jour ne touche qu'à la description, aux tags et aux
 textes traduits : titre, miniature, heure de sortie, visibilité et pistes audio restent tels quels.
 """
 
@@ -74,8 +74,8 @@ def main(chemin: Path) -> None:
     yt = _client()
     releve = [v for r in demande.get("releve", []) for v in relever(yt, r["chaine"], int(r.get("nombre", 30)))]
     if releve:
-        Path("metadonnees_releve.json").write_text(json.dumps(releve, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(len(releve), "vidéos relevées")
+        for v in releve:   # une vidéo par ligne, à relire dans le journal du job
+            print("RELEVE", json.dumps(v, ensure_ascii=False))
     for m in demande.get("maj", []):
         mettre_a_jour(yt, m)
 
