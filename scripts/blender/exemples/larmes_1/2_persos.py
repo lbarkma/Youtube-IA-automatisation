@@ -15,7 +15,7 @@ VIDE, BAS = [None, None], ['repos', 'repos']; TEL = [.34, .44, .10, .02]
 ecrire('S', [
   lea(mode='sit', parle=parle(4), tient_t=[[0, [None, 'mouchoir']], [R['d1'], [None, 'phone']], [R['e1'], VIDE], [R['f1'], ['mouchoir', 'mouchoir']]], geste=[[0, ['repos', [.30, .34, .16, -.02]]], [R['a2'], ['repos', 'repos']], [R['a3'], ['joue', [.30, .34, .16, -.02]]], [R['d1'], ['repos', TEL]], [R['e1'], 'joues'], [R['e2'], 'hausse'], [R['f1'], [[.30, .34, .16, -.02], [.30, .34, .16, -.02]]]],
       expr=[[0, 'larme'], [R['a3'], 'cry'], [R['d1'], 'grin'], [R['e1'], 'shock'], [R['e1'] + .45, 'cry'], [R['f1'], 'cry']]),
-  hero(mode='sit', parle=parle(3), geste=[[0, ['repos', 'joue']], [R['a1'], 'joues'], [R['a3'], 'victoire'], [R['d1'], ['repos', 'paume']], [R['d2'], ['repos', 'hausse']], [R['e2'], ['repos', 'bouche']], [R['f1'], 'joues'], [R['f2'], 'victoire'], [R['f3'], 'joues']],
+  hero(mode='sit', parle=parle(3), geste=[[0, ['repos', 'joue']], [R['a1'], 'joues'], [R['a3'], 'victoire'], [R['d1'], ['repos', 'paume']], [R['d2'], ['repos', 'coeur']], [R['e2'], ['repos', 'bouche']], [R['f1'], 'joues'], [R['f2'], 'victoire'], [R['f3'], 'joues']],
       expr=[[0, 'laugh'], [R['a1'], 'grin'], [R['a3'], 'laugh'], [R['d1'], 'malin'], [R['e1'], 'grin'], [R['f1'], 'shock'], [R['f2'], 'laugh'], [R['f3'], 'grin']])])
 ecrire('C', [
   theo(parle=parle(1), tient_t=[[0, ['oignon', None]]], geste=[[0, ['paume', 'joue']], [R['c1'], ['paume', 'frotte']]], expr=[[0, 'cry'], [R['c1'], 'larme']]),
