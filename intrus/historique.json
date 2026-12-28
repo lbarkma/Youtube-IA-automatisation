@@ -1118,6 +1118,30 @@
    },
    "desc_id": "crowd0",
    "sig": "lShbkylcg01tiFt3iEpshUdqhlRyf1NvgUxrgz5kki1dkTNgkSZYlTJbo3Z6pouJqXyApXJ6pISFoYSCpYSGo3R6ljJbkSZYix9Sunh/7szK2nmN//352aGO466T/vz4ybCP69vFunZ+ix9SghxKqmxw27Gy24mR7+ze1KOU3KyW7u3fz3OB4a+rqmxwghxKr5mZq7Sdusynu9Ott8ijt8untsupucumudGqt82oqrSgrpiZucPm0Mzhwr7Ctamm6+HmzLm/27qkspSlwaavyqGg3caw+PD2zrWeya2cpnh3eoKIxJKjyZCX06aOxoecyp6wxImM1rSc8+vw0aaj1bOm1J2euKe81Zur3ZqH0amIsbHUvaCyuoyK3r2j8urvsJrNy6uu38S9waS4z8auzLGUoqStiMS8tbOsmn5cu6WW8urv38Kt1K2N0Zqez6y+wcW2trvJiLPSlKKWv8a7maCXrYut8ebq1LW11p+kuoygpJukyqKszsDNqp7CuoyEy7vDwKe06aLB7uDnurTkvrzCxLV0r76Ruq+Qs6a4oZ/G38GqtbXDl5SU0LiY8OvvxLm5jHmvt6HJ0ZWC0J6b0brC07ikhoaJu7Cq1L6p4MGK7eTj3MSwwZNl07CnzaWiy73BrbK6xbu5vXd1roaVxLGz6se17efq3Kyj05aB07bB27Kg16+OwqaVjouZqY+gwK+9o6GfpsWv8unsv8vaq53E0qjKx7y+v4p6vp+Ui3+KrLnNsaOvqaCkpb+q8Onqr8Tcp6vRxLXQ0MTRybW5z73Cx7e9trXKxrnH0MfM0s7L5dvecDFKcTNMbzJMbjFMbzNObzJOcDNOcDJMbzJMbzJMbzFNbC9KWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzWBUzVxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0Vxg0UxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcyUxcy"
+  },
+  {
+   "ep": 61,
+   "date": "2026-12-28",
+   "slot": 11,
+   "seed": 61007,
+   "video_id": "osxuRVn6T0A",
+   "title": "Who Gets The Apple? Can You Trace It? #61",
+   "theme": "",
+   "objects": [
+    "red_apple",
+    "pineapple",
+    "burrito"
+   ],
+   "game": "path",
+   "look": {
+    "hue": 8,
+    "prog": 4,
+    "tempo": 1,
+    "base": 1,
+    "patt": 1
+   },
+   "desc_id": "path0",
+   "sig": "lyNYkixclClclClckixdkylbkytclChblSpdlSxdkS1cky1clC1dhFlwf1Znf1VneFJkfklgfk9lfFRlgllqgVdpe0xmkCdYmRhUlB9OiDlChjVBiC5EiTBEiSlGhTVAiTZCiTRClRxQmhlU2ra72bG50Jao2rK63LS94ba/3bW92rK71qy216+427W727W6+fzq4tbI1LfI8vPm6/Deociy4u3b8ezex6m64NPT+Pvp9/nn9fTk5t7Tw8W86eja5+fYm7ib3uPS8e/fubWw4t7X9fPk9PLj8/Lj9vTm4ObJuMuYtMmTtsmSt8qWtcmV3OTE9vTl8/Lj9PLj9PLj9PLjytau0ty44OTKv9Ci3uTJ2ODAxNOo8fDg9PLk9PLj9PLj7+/dyNWs+PXp+PXo2uHEvs+gxdSpydat9PLj9PLj9PLj9PLk7+/dx9Ss+fXq+fXqz9q2ztmz1d69xtSq8vDg9PLk9PLj9PLj9fLkzNixy9ewyNWtztm0+PXp+vbqzdiy6evW9PLk9PLj9PLj9fLky9ewytauydau0du4+PXp+vbqzNew6evW9PLk9PLj9PLj9PLky9ixz9q22eDBvM2c19+/zNiyytev8vDh9PLk9PLj8/Pj9/Dk5d/Ju8ycu82dtMqXus2cucua2eLC9vTm8/Lj9PLj9fDj4Lyu1aGJ8dLK8O3c0suS9vHi9fTlwb2j19PG9fTl9PLj9u/hzYuV0jha67e17eLO755S7t3A6encvYBx28Sv9fXn9PLi9PPk79fP57u+9OLY5u7ZoLKV3ubQ9fLk5+Ha7uve9PLj9PLj8/Lj9PTl9fbl9/Xn2+nQf6OC0OLH9/Tm9fTl9PPk8/Lj9PLj8/Lj8/Lj8/Lj8/Lj9PLk7vTg9PLk8/Lj8/Lj8/Lj8/Lj9PLj8/Lj8/Li8/Lj8/Lj8/Lj9PLk9PLj8/Lj8/Lj8/Lj8/Lj9PLj9PLj9PLj9PLj9PLj9PLj9PLj9PLi9PLj9PLj9PLj9PLj9fLj"
   }
  ]
 }
