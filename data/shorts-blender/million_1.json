@@ -1,0 +1,132 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si on t'offrait UN MILLION pour ne plus JAMAIS parler à ton meilleur ami ? 💼",
+ "concept_source": "Histoire choisie par Bryan le 28/12/2026 parmi plusieurs résumés courts. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "11/01/2027 à 12h",
+ "vote": "Tu fais quoi ? A : tu vas dire merci à Théo 🦖 / B : tu le laisses croire que tu le détestes 🏠",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "homme": {
+    "top": "shirt",
+    "color": "#2a2a34",
+    "pants": "#1e1e26",
+    "hair": "short",
+    "hairColor": "#1e1e22"
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e08a3a",
+    "pants": "#3a4a6a",
+    "hair": "long",
+    "hairColor": "#5a3a26",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "homme": "H",
+  "mere": "FA"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "un banc de parc (votre banc), la cuisine de Maman avec des cartons, la porte d'entrée et sa boîte aux lettres ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "homme": "door_k",
+    "mere": "chair"
+   },
+   "note": "Le petit dinosaure de Théo se voit deux fois sans qu'on le dise (gravé sur le banc, dessiné sur ton plâtre ou ton sac) avant l'enveloppe. Maman fait des cartons dès sa 1re image. L'homme en noir n'a rien de surnaturel.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si on t'offrait UN MILLION pour ne plus JAMAIS parler à ton meilleur ami ?",
+     "show": "0 s : une valise pleine de billets s'ouvre, Théo te fait signe derrière"
+    },
+    {
+     "who": "homme",
+     "text": "[calm] Plus un mot entre vous. Jamais. Et c'est à toi."
+    },
+    {
+     "who": "hero",
+     "text": "[laughs] Théo ? Il me doit déjà dix balles. Gardez vos sous.",
+     "show": "tu refermes la valise ; le petit dinosaure gravé sur le banc"
+    },
+    {
+     "who": "narr",
+     "text": "Chez toi, pourtant, Maman fait des cartons.",
+     "show": "Maman emballe les assiettes, une lettre « dernier avis » sur la table"
+    },
+    {
+     "who": "mere",
+     "text": "[cheerful] C'est rien, on sera très bien chez Tata !",
+     "show": "elle sourit trop ; toi, tu ne lui dis rien de l'offre"
+    },
+    {
+     "who": "narr",
+     "text": "Le lendemain, tu racontes tout à Théo. Il devient tout blanc.",
+     "show": "sur le banc ; il regarde vers ta maison, vers les cartons"
+    },
+    {
+     "who": "narr",
+     "text": "Et depuis, il ne te parle plus.",
+     "show": "il change de trottoir ; les jours défilent"
+    },
+    {
+     "who": "hero",
+     "text": "[angry] T'as pris l'argent ? Sérieux, Théo ?!"
+    },
+    {
+     "who": "narr",
+     "text": "Il baisse les yeux. Et il fait oui.",
+     "show": "aucun mot, sa mâchoire tremble"
+    },
+    {
+     "who": "hero",
+     "text": "[coldly] Alors c'est fini, nous deux."
+    },
+    {
+     "who": "mere",
+     "text": "[excited] Quelqu'un a payé la maison ! Toute la maison !",
+     "show": "Maman, une enveloppe à la main, les cartons renversés"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Pas de nom. Juste un petit dinosaure.",
+     "show": "l'enveloppe : le même dinosaure que sur le banc"
+    },
+    {
+     "who": "homme",
+     "text": "[calm] S'il te répond un seul mot, je reprends la maison.",
+     "show": "l'homme en noir, au portail"
+    },
+    {
+     "who": "narr",
+     "text": "Théo est sur votre banc. Et Théo n'a jamais su se taire.",
+     "show": "de dos, tout seul, ses baskets trouées"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… ton meilleur ami, il le ferait ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu vas lui dire merci. B : tu le laisses croire que tu le détestes.",
+     "show": "deux boutons, arrêt net"
+    }
+   ]
+  }
+ ]
+}
