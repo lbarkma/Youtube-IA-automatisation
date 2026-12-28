@@ -16,10 +16,10 @@ VIDE, BAS = [None, None], ['repos', 'repos']; DEVANT = [[.20, .46, -.16, .56], [
 ecrire('E', [
   maman('mb', parle=[[.0, 1.02]], geste=[[0, ['coeur', [.40, .20, .72, -.10]]], [R['g5'], ['repos', 'coeur']]], expr=[[0, 'laugh'], [R['g5'], 'triste']]),
   maman('mm', x={'meche': '#ffffff'}, geste=[[0, ['coeur', 'joue']], [R['a3'], ['repos', 'joue']]], expr=[[0, 'shock'], [R['a3'], 'nervous']]),
-  grise(parle=parle(12, 14), tient_t=[[0, BOITE], [R['k1'], VIDE]], geste=[[0, DEVANT], [R['k1'], ['coeur', 'repos']], [R['l1'], VISAGE], [R['v2'], ['repos', VISAGE[1]]]],
+  grise(parle=parle(12, 14), tient_t=[[0, BOITE], [R['k1'], VIDE]], geste=[[0, DEVANT], [R['k1'], ['coeur', 'repos']], [R['l1'], VISAGE], [R['v2'], ['repos', 'coeur']], [R['z'], VISAGE]],
         expr=[[0, 'smile'], [R['j2'], 'content'], [R['k1'], 'triste'], [R['l1'], 'smile'], [R['l2'], 'content'], [R['m1'], 'smile'], [R['m3'], 'larme'], [R['v1'], 'content'], [R['z'], 'smile']]),
   hero(parle=parle(13), tient_t=[[0, VIDE], [R['g1'], [None, 'carnet_rose']], [R['h2'], [None, 'carnet_rose']], [R['i1'], VIDE]],
-       geste=[[0, 'joues'], [R['g1'], ['repos', CARNET]], [R['h2'], ['repos', CARNET]], [R['i1'], BAS], [R['k2'], ['repos', 'gratte']], [R['l1'], BAS], [R['m2'], ['repos', 'coeur']], [R['v2'], ['repos', [.40, .14, .72, -.24]]]],
+       geste=[[0, 'joues'], [R['g1'], ['repos', CARNET]], [R['h2'], ['repos', CARNET]], [R['i1'], BAS], [R['k2'], ['repos', 'gratte']], [R['l1'], BAS], [R['m2'], ['repos', 'coeur']], [R['v2'], ['repos', [.40, .14, .70, -.26]]], [R['z'], ['repos', 'coeur']]],
        expr=[[0, 'shock'], [R['g1'], 'think'], [R['h2'], 'larme'], [R['i1'], 'nervous'], [R['k1'], 'smile'], [R['k2'], 'nervous'], [R['l1'], 'triste'], [R['m2'], 'larme'], [R['v2'], 'scared'], [R['z'], 'larme']]),
   hero('petit', geste=[[0, ['repos', 'coeur']]], expr=[[0, 'larme']]),
   papa(tient=['valise', None], geste=[[0, ['porte', 'repos']]], expr=[[0, 'triste']])])
