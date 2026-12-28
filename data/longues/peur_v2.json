@@ -305,8 +305,8 @@
     },
     {
      "who": "narr",
-     "text": "Et toi, si toute une ville avait peur de toi, tu ferais quoi ? Tu partirais, ou tu en profiterais ? Dis-le en commentaire.",
-     "voir": "toi, face à la rue vide, les volets qui se ferment un par un"
+     "text": "Et quand tu remontes sur ton vélo, quelqu'un chuchote derrière un volet : « Il est revenu. Ça va recommencer. »",
+     "voir": "un volet entrouvert, deux yeux dans le noir ; toi sur ton vélo, qui te retournes"
     }
    ]
   },
@@ -320,7 +320,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Toi, tu choisis de demander, tout simplement. Et tu demandes au gendarme, parce qu'un gendarme, c'est payé pour ne pas avoir peur.",
+     "text": "Revenu ? Tu n'as jamais mis les pieds ici. Alors tu demandes au gendarme, parce qu'un gendarme, c'est payé pour ne pas avoir peur.",
      "voir": "tu frappes à la vitre de la voiture bleue"
     },
     {
@@ -757,6 +757,11 @@
     },
     {
      "who": "narr",
+     "text": "Et toi, si toute une ville avait peur de toi, tu partirais, ou tu en profiterais ? Dis-le en commentaire.",
+     "voir": "toi face à la rue vide ; deux flèches : la sortie de la ville, et un étal plein, sans personne pour le garder"
+    },
+    {
+     "who": "narr",
      "text": "Sauf que tout le long de la rue, il y a des gens qui sortent leurs meubles pour les vendre. Et dès qu'ils te voient, ils te crient la même chose.",
      "voir": "une télé, un vélo d'enfant, un canapé sur le trottoir"
     },
@@ -822,7 +827,7 @@
     },
     {
      "who": "narr",
-     "text": "Dans ta sacoche, il y a encore vingt-neuf enveloppes comme la sienne, parce que personne n'a osé les reprendre. Lundi, elles t'avaient presque fait rire.",
+     "text": "Dans ta sacoche, il y a toujours les trente enveloppes, parce que personne n'a osé les reprendre. Et chacune, c'est le chauffage de quelqu'un.",
      "voir": "ta main se pose sur la sacoche"
     },
     {
@@ -897,7 +902,7 @@
     },
     {
      "who": "narr",
-     "text": "Mais toi, tu n'as jamais eu d'écharpe orange à pompons. Et tu connais quelqu'un qui en porte une. Il s'appelle Didier, il est routier, et il a peur des guêpes.",
+     "text": "Depuis tout à l'heure, tu te dis que des Didier, il y en a plein. Mais sur la photo, il porte une écharpe orange à pompons. Et tu connais quelqu'un qui a la même. Il est routier, il a peur des guêpes, et lui aussi, il s'appelle Didier.",
      "voir": "sur la photo, l'écharpe ; puis la même sur ton père, à côté du camion"
     },
     {
@@ -962,7 +967,7 @@
     },
     {
      "who": "narr",
-     "text": "Dehors, tu réfléchis. Le maire a menti sur hier soir, parce que tu étais là. Et s'il mentait depuis vingt ans ?",
+     "text": "Dehors, tu réfléchis. Le maire a menti sur hier soir. Et Tom t'a raconté que le soir du feu, il avait dit pardon à la porte. Sauf que le maire, il ne dit pardon à personne. Ton père, si. Même aux tableaux.",
      "voir": "toi sur ton vélo, à l'arrêt, la mairie en bas de la rue"
     }
    ]
@@ -976,7 +981,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Pour le savoir, il y a quelqu'un de très simple à appeler.",
+     "text": "Pour en être sûr, il y a quelqu'un de très simple à appeler.",
      "voir": "tu fermes la porte de ta chambre, le téléphone à l'oreille"
     },
     {
@@ -1101,7 +1106,7 @@
     },
     {
      "who": "narr",
-     "text": "Là, tu as tout compris. Le maire a volé la caisse, il a accusé ton père, et depuis vingt ans, il garde les enveloppes de toute la ville.",
+     "text": "Là, tu as tout compris. Le maire a volé la caisse, il a accusé ton père, et depuis vingt ans, c'est lui qui garde l'argent de toute la ville.",
      "voir": "les enveloppes « Pour Lui », étalées sur ton lit"
     },
     {
@@ -1878,7 +1883,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Le maire a tout avoué. Il avait volé la caisse, il avait mis le feu pour le cacher, et il lui fallait un coupable.",
+     "text": "Le maire a tout avoué. Il avait volé la caisse, mis le feu pour le cacher, et fermé la salle à clé. Il ne savait pas que Sandrine rangeait encore au fond. Et quand ton père l'a sortie de là, il a eu son coupable.",
      "voir": "le maire au poste, le gendarme qui écrit"
     },
     {
