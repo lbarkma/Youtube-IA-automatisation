@@ -193,3 +193,5 @@ Contrôles :
 - `python eclair.py <exemple> montage.mp4` signale les éclairs d'une seule image ; les images fautives se remplacent par la précédente au lieu de tout recalculer.
 - Un nombre et son compte doivent tomber juste à l'écran : les 30 lignes du carnet ont 30 cœurs.
 - Avant le rendu : essayer `5_final.py` sur une vidéo unie de la bonne durée. On vérifie le son, les sous-titres, l'horloge et les boutons sans attendre les images.
+- Téléphone tenu à deux mains : rien à lire sous y = 1020 dans l'écran (720 x 1280), les pouces le cachent.
+- Corriger UN plan après le rendu : recalculer ses images (`FR=185,186,… python 3_scene.py <décor> …`, PCT=36 suffit si le fond est flou), monter ce plan seul avec `montage_toi.py`, puis le remettre dans le montage image par image.
