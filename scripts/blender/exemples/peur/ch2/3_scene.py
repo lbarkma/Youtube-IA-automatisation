@@ -114,7 +114,7 @@ P('G', 70, pres('tom', 1.25, -20, lens=36), tom='paume|repos /neutral @tom_d >he
 P('G', '70:Avec', pres('tom', .95, -26, lens=40), tom='index_haut|repos /suspicious >hero')
 P('G', 71, pres('hero', 1.5, 200, lens=34, v=-.12), hero='hausse /nervous ~droit >tom ; [71:finir] frotte|repos /tired')
 P('G', 72, pres('tom', 1.1, -18, lens=37), tom='repos /sad >hero')
-P('G', 73, duo('hero', 'tom', 1.9, 250, lens=32, v=-.10), hero='repos /smile_closed >tom', tom='gobelet|repos /smile +croissant| >hero')
+P('G', 73, duo('hero', 'tom', 1.8, 34, lens=32, v=-.10), file=None, hero='repos /smile_closed >tom', tom='gobelet|repos /smile +croissant| >hero')
 P('G', '73:regarde', pres('tom', 1.15, -10, lens=37), tom='gobelet|repos /smile >cam')
 
 # ---- 8 : le maire
@@ -123,7 +123,7 @@ P('G', "74:c'est", pres('vasseur', 1.75, 172, lens=34), vasseur='salut|repos /gr
 P('G', 75, va((2.0, -1.2, 1.35), (1.7, -.9, 1.35), (-.35, .3, 1.30), 27), vasseur='repos|tend /neutral @vas1->(-.75,.55) >panier', tom='repos /neutral @tom_p >vasseur ; [75:passer-0.2] victoire /shock ~choc @(-.35,.35)=>(.55,.75) >vasseur')
 P('G', "75:il#1", pres('tom', 1.25, 160, lens=35), tom='frotte|repos /angry @(.55,.75) >vasseur')
 P('G', '75:prend', pres('vasseur', 1.5, 28, lens=34, v=-.16), vasseur='tend|repos /smug @vas2 >panier ; [75:croissant] gobelet|repos /smug +gros_croissant| >cam')
-P('G', 76, duo('hero', 'tom', 1.75, 200, lens=33, v=-.05), hero='bouche|repos /suspicious ~penche @(.98,1.35) >tom', tom='repos /neutral @(1.75,1.85) >hero')
+P('G', 76, duo('hero', 'tom', 1.75, 30, lens=33, v=-.05), hero='bouche|repos /suspicious ~penche @(.98,1.35) >tom', tom='repos /neutral @(1.75,1.85) >hero')
 P('G', 77, pres('tom', 1.2, 176, lens=36), tom='gobelet|repos /neutral +croissant| >hero ; [77:sauvé] gobelet|pointe /think')
 P('G', '77:Il#1', pres('tom', 1.0, 184, lens=38), tom='gobelet|hausse /neutral +croissant| >cam')
 P('G', 78, pres('hero', 1.35, 188, lens=36), hero='menton|repos /think ~droit >tom')

@@ -114,7 +114,7 @@ f.decor('C', rue, places={'porte_h': (-4.35, -8.0, .10), 'toi_p': (-2.35, -8.0, 
 P('C', 19, va((1.7, -9.0, 2.3), (1.6, -8.4, 2.2), (.3, -16.0, 1.2), 30), hero_c='gobelet|gobelet /grin ~assis @sel0 >cam')
 P('C', '19:toute', va((2.2, -20.0, 4.2), (2.0, -19.4, 3.9), (0, 6, 1.6), 24, fstop=9), hero_c='gobelet|gobelet /grin @sel0->sel1 >dos')
 P('C', '19:décidé', va((2.6, -9.6, 1.9), (2.4, -7.6, 1.9), (.4, -13.0, 1.55), 30, vise2=(.4, -11.0, 1.55)), hero_c='gobelet|salut /grin >cam')
-P('C', 20, va((.6, -11.0, 1.8), (.3, -10.7, 1.75), (-3.2, -8.0, 1.45), 29), hero_c='repos|index_haut /smile ~droit @toi_p >h05', h05='tend|repos /scared @porte_h >hero_c')
+P('C', 20, duo('hero_c', 'h05', 2.2, 8, lens=31, v=.06), hero_c='repos|index_haut /smile ~droit @toi_p >h05', h05='tend|repos /scared @(-3.75,-8.05,.10) >hero_c')
 P('C', '20:montre', pres('hero_c', 1.75, 25, lens=33), hero_c='repos|gobelet /shock +montre >h05')
 P('C', '20:grille', pres('hero_c', 1.75, 25, lens=33), hero_c='gobelet|gobelet /nervous +montre|grille_pain >h05')
 P('C', '20:chat', pres('hero_c', 2.2, 15, lens=32, v=.12), hero_c='gobelet|gobelet /shock >cam')
@@ -139,7 +139,7 @@ f.decor('D', entrees, cast={'hero_c': dict(casquette=True)})
 P('D', 24, (lambda f: (lambda a, b: ((a[0] - .3, -3.6, 1.7), (b[0], -3.4, 1.7), (a[0], 1.2, 1.55), (b[0], 1.2, 1.55), dict(lens=28, fstop=8)))(f.pt('c0'), f.pt('c1'))), hero_c='repos|gobelet /smile +lettre @e1 >c1')
 P('D', '24:entrée', pres('hero_c', 1.6, -28, lens=33), hero_c='menton|repos /think +- >c1')
 P('D', '24:cadre', lambda f: (lambda c: ((c[0] - .5, -1.2, 1.75), (c[0] - .3, -.7, 1.74), c, c, dict(lens=34, fstop=5.6)))(f.pt('c2')), hero_c=None)
-P('D', '24:retourné', lambda f: (lambda a, c: ((a[0], -4.6, 1.9), (a[0], -4.9, 1.9), (a[0], 1.2, 1.45), (a[0], 1.2, 1.45), dict(lens=24, fstop=9)))(f.pt('c1'), 0), hero_c='gratte /think @e0 >c0')
+P('D', '24:retourné', lambda f: (lambda a, c: ((a[0], -4.6, 1.9), (a[0], -4.9, 1.9), (a[0], 1.2, 1.45), (a[0], 1.2, 1.45), dict(lens=24, fstop=9)))(f.pt('c1'), 0), hero_c='gratte /think @e1 >c1')
 P('C', 25, va((2.7, -11.4, 1.7), (2.6, -10.9, 1.7), (.6, -8.7, 1.35), 30), hero_c='gobelet|gobelet /smile ~assis @sel2 >(.6,4,1.4)')
 
 

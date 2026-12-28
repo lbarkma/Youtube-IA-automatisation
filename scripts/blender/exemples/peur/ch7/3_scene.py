@@ -66,7 +66,7 @@ def rue(s, f):
         {'nom': 'brutus', 'pose': [[0, 'mort'], [f.t('280:lève') - .15, 'assis']], 'expr': [[0, 'juge'], [f.t('280:mord') - .05, 'mord']], 'queue': [[0, 0], [f.t('280:mord'), 3]], 'oeil': [[f.t('280:voit') - .1, 1]], 'regard': [[0, 1]], 'couleurs': {'poil': '#7a7f98', 'tache': '#4a4f68', 'clair': '#e8ecf8'}},
         {'nom': 'chat', 'espece': 'chat', 'expr': [[0, 'rond'], [f.t('279:chat') + .5, 'juge']], 'queue': [[0, .5]], 'regard': [[0, 0], [f.t('279:chat') + .3, 1]], 'couleurs': {'poil': '#f2a04a', 'tache': '#c86a1e'}}]}, open(js, 'w'))
     s.animaux(js, {'brutus': (-6.4, -1.2, .10), 'chat': (-2.95, -8.42, .56)}); T = lambda a, b: (f.t(a) - f.av, f.t(b) - f.av); b, ch = s.co('brutus'), s.co('chat'); b.scale = (1.9,) * 3; ch.scale = (.60,) * 3; s.visible('brutus', [T('280', '281'), T('282', '283')]); s.visible('chat', [T('279:chat', '280')]); [setattr(o, 'hide_render', True) for o in ch.children]; [o.animation_data_clear() for o in ch.children]
-    O.bouger(ch, f, [('279:chat', (-2.95, -8.42, -.10)), ('279:chat+0.12', (-2.95, -8.42, -.10)), ('279:chat+0.4', (-2.95, -8.42, .26))])
+    O.bouger(ch, f, [('279:chat', (-2.95, -8.42, -.10)), ('279:chat+0.12', (-2.95, -8.42, -.10)), ('279:chat+0.4', (-2.95, -8.42, .50))])
     def apres():
         for t0, t1, fn in (('280', '280:mord-0.12', lambda t: (-6.4, -1.2, .10)), ('280:mord-0.12', '281', lambda t: (-5.02, -1.30, .02)), ('282', 'E282+0.1', lambda t: (.55, -14.0 + 7.5 * (t - f.t('282')) / (f.t('E282+0.1') - f.t('282')) - .98, .30 + .06 * abs(math.sin(t * 9))))):
             for i in range(int(f.t(t0) * 24) + 1, int(f.t(t1) * 24) + 1): b.location = fn((i - 1) / 24); b.keyframe_insert('location', frame=i)
