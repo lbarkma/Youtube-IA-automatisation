@@ -1,4 +1,4 @@
-# Short « Et si tu n'avais que CENT mots par jour ? » (9:16) : C = campus, F = fast-food, G = place de la gare (l'hôpital et la gare dans la même image), Q = quai, H = chambre de Papa.
+# Short « Et si tu n'avais que CENT mots par jour ? » (9:16) : C = campus, F = fast-food, G = place de la gare (sans l'hôpital : la dame le cherche), Q = quai, H = chambre de Papa.
 # L'idée se voit sans le son : « 100 mots » en rouge au-dessus de ta tête, tes deux mains sur la bouche ; il baisse d'un à chaque mot que tu dis.
 # Usage : FR=1,2,… python 3_scene.py C|F|G|Q|H <sortie>   (essais : PLAN=a0,e2:.9 PCT=50)
 import sys
@@ -35,7 +35,7 @@ if s.dec == 'F':
 if s.dec == 'G':
     import decor_quai as QU
     import decor_rue_gare as RG
-    P = RG.place(s.sc, FPS, D, heure='19:30', panneau=False); RG.lumiere(s.sc); s.cacher(P['enseigne'], [(R['f1'], R['h1']), (R['i1'], R['i2'])]); s.cacher(P['gare_nom'], [(R['f1'], D)]); HE, LE, DA = (-.42, 1.35, 0), (.44, 1.38, 0), (.52, 1.35, 0); HI = (.34, 1.35, 0); DI = (-.62, 1.42, 0)
+    P = RG.place(s.sc, FPS, D, heure='19:30', panneau=False, hopital=False); RG.lumiere(s.sc); s.cacher(P['gare_nom'], [(R['f1'], D)]); HE, LE, DA = (-.42, 1.35, 0), (.44, 1.38, 0), (.52, 1.35, 0); HI = (.34, 1.35, 0); DI = (-.62, 1.42, 0)
     V = QU.valise((.86, 1.22, 0), '#8a5ad0', .3); [(setattr(o, 'hide_render', h), o.keyframe_insert('hide_render', frame=F(t))) for t, h in ((0, False), (R['h1'], True)) for o in V.children]
     s.cartes(JS, {'hero': HE, 'lea': LE, 'dame': DA}); s.placer('hero', [(0, HE), (R['h1'], HI)]); s.placer('dame', [(0, DI)]); hors('hero', ('f1', 'f2'), ('g1', 'h1'), ('h2', None)); hors('lea', ('f1', 'g1')); hors('dame', ('h1', 'i1'), ('i2', 'i3'), ('i4', None))
     S('f1', (.16, -1.45, 1.55), (.16, -1.28, 1.55), (.28, 2, 1.58), lens=25, fstop=9); pres('f2', 'lea', LE, -.10, 1.60, 1.42, .06); pres('g1', 'hero', HE, .06, 1.95, 1.80, .28)

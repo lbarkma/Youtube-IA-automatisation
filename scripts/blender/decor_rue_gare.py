@@ -4,6 +4,7 @@
     P = RG.place(sc, 24, DUREE, heure='19:40')   # neige qui tombe
     RG.lumiere(sc)
 On filme vers +Y. 'g', 'c', 'd' : sur le trottoir ; P['hopital'], P['gare'] : points à viser. Le chemin « tout droit, après le pont, à gauche » se voit vraiment.
+hopital=False : des maisons et des sapins à sa place, quand quelqu'un le CHERCHE.
 """
 import math, os
 
@@ -48,14 +49,16 @@ def _gare(x, y, heure):
     for dx in (-1.75, 0, 1.75): boite('ga_p', (x + dx - .56, y - .05, .02), (x + dx + .56, y - .01, 2.2), vi, 0); cylindre('ga_a', (x + dx, y - .01, 2.2), .56, .56, .04, vi, 40, 0, (0, -1, 0)); tuyau('ga_ar', [(x + dx + .62 * math.cos(a), y - .06, 2.2 + .62 * math.sin(a)) for a in np.linspace(0, math.pi, 24)], .07, cl, 10); [boite('ga_j', (x + dx + s * .62 - .07, y - .12, 0), (x + dx + s * .62 + .07, y, 2.2), cl, .02) for s in (-1, 1)]; [boite('ga_m', p, q, uni('#8a3a2a', .5), .006) for p, q in (((x + dx - .02, y - .09, .02), (x + dx + .02, y - .04, 2.72)), ((x + dx - .56, y - .09, 2.16), (x + dx + .56, y - .04, 2.24)), ((x + dx - .56, y - .09, .95), (x + dx + .56, y - .04, 1.01)))]
 
 
-def place(sc, fps=24, duree=10, heure='19:40', neige=True, panneau=True):
+def place(sc, fps=24, duree=10, heure='19:40', neige=True, panneau=True, hopital=True):
     ng = uni('#e8eeff', .9); da = MP.matiere('dalles', '#b8bce0', .7); pi = MP.matiere('pierre', '#b8a8c8', .9)
     boite('sol', (-14, -6, -.12), (14, 7.4, 0), da, 0); boite('sol2', (-16, 11.0, -.12), (16, 26, 0), ng, 0); boite('route', (-2.9, 7.3, -.10), (-.5, 20, .01), uni('#6a70a8', .5), 0)
     # la rivière sous le pont
     boite('eau', (-16, 7.4, -.75), (16, 11.0, -.70), uni('#3a56b8', .06, .2, .05), 0); boite('quai1', (-16, 7.2, -.8), (16, 7.42, .0), pi, .02); [boite('gc', (a, 7.12, .0), (b, 7.34, .62), pi, .02) for a, b in ((-14, -3.0), (-.4, 14))]; [boite('gcn', (a, 7.08, .60), (b, 7.38, .70), ng, .04) for a, b in ((-14, -3.0), (-.4, 14))]
     boite('pont', (-3.0, 7.2, -.30), (-.4, 11.3, .02), pi, .02)
     for x in (-3.05, -.55): boite('par', (x, 7.1, 0), (x + .20, 11.3, .72), pi, .03); boite('par_n', (x - .03, 7.05, .70), (x + .23, 11.35, .82), ng, .05); [(boite('pil', (x - .06, y - .16, 0), (x + .26, y + .16, .96), pi, .03), boule('pil_b', (x + .10, y, 1.12), .15, ng, seg=18)) for y in (7.2, 11.2)]
-    _hopital(-3.9, 15.0); _gare(3.3, 6.0, heure)
+    _gare(3.3, 6.0, heure)
+    if hopital: _hopital(-3.9, 15.0)
+    else: [_maison(*q, 7 + i) for i, q in enumerate(((-6.6, 14.6, 3.0, 3.3, '#8fb8e0', '#d8e0fa'), (-3.7, 15.6, 2.7, 3.9, '#e8a070', '#c8d0f0'), (-.6, 17.0, 2.6, 3.2, '#e8c878', '#d8e0fa')))]; [NT.sapin(f'saq{i}', (x, y, 0), h, 5 + i, neige=True) for i, (x, y, h) in enumerate(((-5.2, 12.6, 3.0), (-2.15, 14.2, 2.7), (-3.4, 12.2, 2.0)))]
     [_maison(*q, i) for i, q in enumerate(((2.2, 16.5, 3.2, 3.4, '#e8a070', '#c8d0f0'), (5.8, 15.5, 3.0, 3.0, '#8fb8e0', '#d8e0fa'), (-10.5, 13.5, 3.4, 3.0, '#e8c878', '#c8d0f0'), (-8.2, 5.8, 2.8, 3.3, '#b88ac8', '#d8e0fa'), (-5.2, 6.2, 2.6, 2.8, '#7fc0b0', '#c8d0f0')))]
     _lampadaire(-1.0 - 2.4, 4.6); _lampadaire(1.15, 4.4); [NT.sapin(f'sap{i}', (x, y, 0), h, i, neige=True) for i, (x, y, h) in enumerate(((-4.4, 3.6, 2.6), (-6.4, 12.3, 3.6), (.9, 12.6, 3.8)))]
     # panneau de rue : hôpital à gauche, gare à droite
