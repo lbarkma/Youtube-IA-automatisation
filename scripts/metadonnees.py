@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -62,7 +63,13 @@ def mettre_a_jour(yt, maj: dict) -> None:
         raise SystemExit(f"{maj['video_id']} introuvable sur Ifstorm")
     corps = nouveau_corps(avant[0], maj)
     yt.videos().update(part=",".join(k for k in corps if k != "id"), body=corps).execute()
-    v = lire()[0]
+    for _ in range(12):   # juste après l'envoi, l'API rend encore l'ancienne version (28/12)
+        v = lire()[0]
+        if v["snippet"]["description"].strip() == corps["snippet"]["description"].strip():
+            break
+        time.sleep(10)
+    else:
+        print("ATTENTION : l'API montre encore l'ancienne version, vérifier dans Studio.")
     print(f"{v['id']} : titre inchangé = {v['snippet']['title'] == avant[0]['snippet']['title']}, sortie = "
           f"{v['status'].get('publishAt')} ({v['status']['privacyStatus']}), langues = {sorted(v.get('localizations', {}))}")
     print("tags :", v["snippet"].get("tags"))
