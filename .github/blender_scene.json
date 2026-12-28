@@ -1,1 +1,1 @@
-{"name": "short_derniere", "dossier": "scripts/blender/exemples/derniere_1", "prep": ["python 2_persos.py"], "rendus": {"M": [[1, 44], [185, 1033]], "R": [[45, 144]], "P": [[145, 184]]}, "chunks": 10, "machines": 10, "ech": 5, "debruit": "FAST", "montage": "montage.json"}
+{"name": "short_ouvrir", "dossier": "scripts/blender/exemples/ouvrir_1", "prep": ["python 2_persos.py"], "rendus": {"M": [[1, 1034]]}, "chunks": 10, "machines": 10, "ech": 5, "debruit": "FAST", "montage": "montage.json"}
