@@ -67,6 +67,8 @@ def pendule(im, t, heures, y=235):
 def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix=(), jaune='', bpm=100, fps=24, hauteurs=(), y_choix=(1325, 1455), heures=()):
     """hauteurs = [(t0, t1, y)] : sous-titres placés ailleurs pendant ces plans (jamais sur un visage : souvent entre le chiffre et la tête)."""
     tmp = tempfile.mkdtemp(); ST.ecrire(mixer(voix, D, bruits, ambiances, musiques, bpm), tmp + '/s.wav'); caps = json.load(open(captions))
+    for c, d in zip(caps, caps[1:]):    # un « ouvrant en fin de légende appartient à la suivante
+        if c['w'].rstrip().endswith('«'): c['w'] = c['w'].rstrip()[:-1].rstrip(); d['w'] = '« ' + d['w']
     J = re.compile(rf"^(\d+|{jaune})[!?.…,:»\s]*$" if jaune else r'^\d+$', re.I); vote = (choix[0][0], choix[0][1]) if choix else (1e9, 1e9)
     i = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-'], stdout=subprocess.PIPE)
     o = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', tmp + '/s.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=.80:attack=2:release=60:level=disabled:latency=1', '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-aac_pns', '0', '-aac_tns', '0',   # limiteur + ces réglages : sans eux l'AAC ajoute des pointes au-dessus de 0 dB
