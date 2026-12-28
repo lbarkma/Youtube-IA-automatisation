@@ -185,7 +185,7 @@ def apres_coup(s, f):
     p, v, r, c = CO.apres_coup(s, f, '18:30'); O.bouger(c.portiere, f, [('250', (0, 0, 0)), ("250:s'ouvre-0.2", (0, 0, 4)), ("250:s'ouvre+0.35", (0, 0, 74))], quoi='rotation_euler')
     g = VE.voiture(GV, 180, 'gendarme'); g.o.scale = (KV,) * 3; O.montrer(g.o, f, ('267', '271')); e = O.dessin('env_s', (0, 0, 0), .34, (90, 0, 0), 'pour_lui_farine'); O.montrer(e, f, ('255', '263')); O.saute(e, f, [('255:tombe-0.1', (-7.60, 5.98, 1.05)), ('255:tombe+0.45', (-7.72, 5.72, .04))]); O.bouger(e, f, [('255:tombe-0.1', (90, 0, 0)), ('255:tombe+0.45', (2, 0, -16))], quoi='rotation_euler')
     FX.poussiere(s.sc, f.fps, f.t('255:tombe') + .45, (-7.72, 5.70, .06), 9, .08, .7); FX.choc(s.sc, f.fps, f.t('253:cogne') + .05, (-9.75, 7.7, 1.8), r=.20, vers=(.5, -1, .1))
-    l = FAC._lampe('omb', 1, .10, (1, .93, .78), (-1.25, -3.3, .55), (90, 0, 0)); l.data.spread = math.radians(110); q = FAC._lampe('dpo', 120, 1.6, (1, .84, .62), (-7.2, 3.6, 3.6), (52, 0, 28)); a, b = f.t('250:Dans'), f.t('E250')
+    l = FAC._lampe('omb', 1, .10, (1, .93, .78), (-1.25, -3.3, .55), (90, 0, 0)); l.data.spread = math.radians(110); mur = bpy.data.collections.new('facades'); [mur.objects.link(o) for o in list(bpy.context.scene.objects) if o.type == 'MESH' and min((o.matrix_world @ O.Vector(c)).y for c in o.bound_box) > 7.2]; l.light_linking.receiver_collection = mur; q = FAC._lampe('dpo', 120, 1.6, (1, .84, .62), (-7.2, 3.6, 3.6), (52, 0, 28)); a, b = f.t('250:Dans'), f.t('E250')
     for t, k in ((0, 0), (a - .05, 0), (a, 900), (b, 900), (b + .05, 0)): l.data.energy = k; l.data.keyframe_insert('energy', frame=int(round(t * f.fps)) + 1)
     return {**p, 'env_f': (-7.72, 5.72, .05), 'caisse_v': CAISSE, 'mairie_v': (-1.0, 9, 3.4), 'porte_v': (-10.1, 8.6, 1.6)}
 
@@ -212,7 +212,7 @@ P('D', '252:Et', va((-5.2, -1.9, .75), (-5.4, -1.7, .8), (-7.0, -.1, .75), 31), 
 P('D', "252:c'est#1", pres('papa', 1.15, 48, lens=36, v=-.06), papa='victoire /cry ~droit >cam')
 P('D', 253, va((-9.5, 2.0, 1.7), (-9.4, 2.5, 1.7), (-9.2, 6.9, 1.4), 28), papa='victoire /nervous @papa2->porte_p >rose', rose='mains_hanches /suspicious @rose0->rose1 >papa', foule=None)
 P('D', '253:cogne', va((-7.6, 4.4, 1.7), (-7.8, 4.6, 1.7), (-9.9, 7.9, 1.65), 32), papa='victoire /shock ~choc @porte_p >cam', rose=None, secousse=[.04, .4, 13])
-P('D', 254, va((-8.35, 4.9, 1.65), (-8.5, 5.15, 1.65), (-9.75, 7.5, 1.6), 36), papa='tend|repos /sad ~droit @devant_p >g')
+P('D', 254, va((-8.35, 4.9, 1.65), (-8.5, 5.15, 1.65), (-9.75, 7.5, 1.78), 33), papa='tend|repos /sad ~droit @devant_p >g')
 P('D', 255, pres('sandrine', 1.5, 6, lens=34), sandrine='gobelet|repos /shock +pour_lui_farine| @san >papa ; [255:tombe-0.1] repos /shock +-', papa=None)
 P('D', '255:mains', objet('env_f', 1.15, 4, 34, lens=38), sandrine=None)
 P('D', 256, pres('sandrine', 1.1, 2, lens=37, av=.12), sandrine='repos /shock @san >cam')
@@ -241,7 +241,7 @@ P('D', '267:remorque', va((-1.6, -2.4, 1.6), (-1.2, -2.2, 1.5), (1.5, 1.6, .5), 
 P('D', '267:vieille', objet('caisse_v', 1.35, 6, 16, lens=38, av=.2))
 P('D', 268, pres('papa', 1.3, 30, lens=35, v=-.08), papa='pointe|repos /grin @devant_p >cam')
 P('D', '268:monsieur', pres('vasseur', 1.4, -12, lens=34), vasseur='repos /shock @maire_l >d ; [268:caisse] joues /scared', papa=None)
-P('D', 269, duo('ines', 'tom', 1.8, 30, lens=31, v=-.05), ines='bras_croises /angry @ines >vasseur', tom='mains_hanches /stern @tom >vasseur', vasseur=None)
+P('D', 269, duo('ines', 'tom', 1.8, 4, lens=31, v=-.05), ines='bras_croises /angry @ines >vasseur', tom='mains_hanches /stern @tom >vasseur', vasseur=None)
 P('D', '269:Le', pres('vasseur', 1.4, -6, lens=35), vasseur='repos /shock @maire_l >d ; [269:ville] repos /sad >g', ines=None, tom=None)
 P('D', '269:monte-0.6', va((3.6, -6.2, 1.7), (4.0, -5.8, 1.65), (6.1, -1.4, 1.15), 28), vasseur='repos /sad ~assis @arriere >cam', gendarme='mains_hanches /shock @gend >vasseur')
 P('D', 270, pres('gendarme', 1.4, 8, lens=34), gendarme='salut|repos /stern @gend >cam', vasseur=None)

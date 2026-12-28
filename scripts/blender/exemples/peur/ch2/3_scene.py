@@ -67,7 +67,7 @@ def devant_salon(s, f):
 
 
 f.decor('E', salon, places={'cote': (.72, .52, 0)}, cast=CIVIL)
-f.decor('F', devant_salon, places={'coif_d': (-8.35, 7.25, 0), 'toi_d': (-6.75, 6.75, 0), 'marche0': (-5.6, 4.9, 0), 'marche1': (-3.4, 4.3, 0), 'enseigne': (-10.1, 8.2, 3.0)})
+f.decor('F', devant_salon, places={'coif_d': (-8.35, 7.25, 0), 'toi_d': (-6.75, 6.75, 0), 'marche0': (-5.6, 4.9, 0), 'marche1': (-3.4, 5.2, 0), 'enseigne': (-10.1, 8.2, 3.0)})
 P('E', 52, va((1.7, -2.4, 1.75), (1.2, -2.2, 1.65), (-.1, .7, 1.25), 25, fstop=8), hero='repos /neutral ~assis @fauteuil >cam', coiffeur='gobelet|gobelet /nervous +peigne|ciseaux @cote >hero')
 P('E', '52:Ses', pres('coiffeur', 1.35, 14, lens=36, v=-.10), coiffeur='bouche|repos /scared +ciseaux|peigne >hero', hero='repos /nervous >d', secousse=[.05, 1.6, 2])
 P('E', 53, duo('hero', 'coiffeur', 1.75, -4, lens=32, v=.02), coiffeur='gobelet|gobelet /nervous +peigne|ciseaux >cam', hero='repos /neutral >cam')
@@ -80,8 +80,8 @@ P('E', 57, duo('coiffeur', 'hero', 1.45, 10, lens=35, v=.05), coiffeur='bouche|r
 P('E', 58, pres('hero', 1.3, -8, lens=36), hero='hausse /stern >cam')
 P('E', 59, pres('coiffeur', 1.6, 0, lens=34), coiffeur='supplie /scared ~choc >cam')
 P('F', '59:Au-0.1', va((-7.0, 3.1, 1.7), (-7.1, 3.4, 1.65), (-7.9, 7.6, 1.45), 30), coiffeur='bras_haut /scared @coif_d >hero ; [59:Au+0.5] hanche|frotte /nervous >dos', hero='repos /shock @toi_d >coiffeur')
-P('F', 60, pres('hero', 1.75, 6, lens=33), hero='repos|index_haut /think @marche0->marche1 >cam ; [60:Alors] v|repos /think')
-P('F', '60:il', va((-1.8, -1.6, 1.6), (-2.2, -.9, 1.6), (-3.6, 4.6, 1.35), 28), hero='bras_croises /suspicious @marche1 >cam', coiffeur='mains_bouche /nervous @(-6.9,6.9) >hero')
+P('F', 60, va((-5.0, 3.0, 1.6), (-3.1, 3.2, 1.6), (-5.6, 4.9, 1.4), 30, vise2=(-3.45, 5.2, 1.4)), hero='repos|index_haut /think @marche0->marche1 >cam ; [60:Alors] v|repos /think')
+P('F', '60:il', va((-.4, 3.0, 1.6), (-.8, 3.2, 1.6), (-4.1, 5.35, 1.35), 31), hero='bras_croises /suspicious @marche1 >cam', coiffeur='mains_bouche /nervous @(-6.9,6.9) >hero')
 
 
 # ---- 7 : la farine, Sandrine et Tom
@@ -96,9 +96,9 @@ def boulangerie(s, f):
 FILE = [(2.98 - .16 * (i % 2), -3.35 + .47 * i, 0) for i in range(12)]
 f.decor('G', boulangerie, places={'filea': FILE, 'toi': (-.62, 1.15, 0), 'toi2': (.95, 1.25, 0), 'tom_c': (-.02, 3.22, .02), 'sand': (-.75, 3.25, .02), 'tom_d': (1.95, 2.35, 0), 'four_v': (-2.2, .0, 1.3), 'panier': (-1.25, 2.6, 1.15), 'entree': (0, -3.0, 0), 'vas1': (-.05, -.6, 0), 'vas2': (-1.30, 1.35, 0), 'vas3': (-.42, -1.75, 0), 'tom_p': (-.35, .35, 0), 'tom_q': (1.15, 1.75, 0), 'porte_v': (.05, -2.95, 0)})
 PEUR = ['joues /shock >hero', 'mains_bouche /scared >hero', 'repos /scared >hero', 'coeur /nervous >hero', 'supplie /scared >hero', 'bras_croises /nervous >hero']
-P('F', 61, va((-3.2, -2.0, 1.6), (-3.5, -1.4, 1.55), (-5.6, 3.6, 1.3), 30), hero='repos|gobelet /think +|pour_lui_farine @(-3.0,3.6)->(-5.4,3.9) >(-5.5,3.2,1.0)', coiffeur=None)
+P('F', 61, va((-2.2, 3.1, 1.6), (-2.7, 3.2, 1.55), (-3.9, 4.8, 1.3), 28), hero='repos|gobelet /think +|pour_lui_farine @(-3.0,4.9)->(-4.5,4.7) >cam', coiffeur=None)
 P('F', '61:pleine', pres('hero', 1.35, 0, lens=36, v=-.16), hero='bouche|gobelet /shock @(-5.4,3.9) >(-5.2,3.0,1.0) ; [61:alors] repos|gobelet /think >g')
-P('F', "61:d'où", va((-7.0, 1.6, 1.6), (-7.4, 2.2, 1.7), (-10.0, 8.2, 1.7), 28, vise2=(-10.1, 8.2, 2.7), fstop=8), hero='repos|gobelet /smile @(-7.9,4.4)->(-9.2,6.3) >dos')
+P('F', "61:d'où", va((-5.9, 4.4, 1.6), (-6.3, 4.8, 1.7), (-9.6, 8.2, 1.7), 26, vise2=(-10.1, 8.2, 2.7), fstop=8), hero='repos|gobelet /smile @(-7.9,5.7)->(-9.2,6.6) >dos')
 P('G', 62, va((-1.9, 3.35, 1.85), (-1.5, 3.2, 1.75), (1.2, -2.2, 1.1), 24, fstop=9), file=[x + ' @filea' for x in PEUR], hero='repos /nervous @entree->(-.35,-.2) >cam', sandrine=None, tom=None)
 P('G', '62:contre', va((.3, .9, 1.5), (.2, .1, 1.5), (3.0, -1.4, 1.35), 28), hero=None)
 P('G', '62:Derrière', pres('sandrine', 1.75, 22, lens=34, v=-.12), sandrine='gobelet|gobelet /scared +plateau| @sand >toi', hero=None)
