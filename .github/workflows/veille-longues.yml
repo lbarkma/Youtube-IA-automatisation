@@ -35,4 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/veille-longues
           git commit -m "Veille longues : relevé hebdo" || exit 0
-          git pull --rebase --autostash -q && git push
+          # Le dépôt pèse ~10 Go : ne récupérer que la branche en cours, et seulement si quelqu'un a poussé entre-temps.
+          git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+          git fetch -q --no-tags --depth=20 origin "$GITHUB_REF_NAME"
+          git rebase --onto FETCH_HEAD HEAD~1 && git push origin "HEAD:$GITHUB_REF_NAME"
