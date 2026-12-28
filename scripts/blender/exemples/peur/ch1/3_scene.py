@@ -66,6 +66,7 @@ P('A', '8:bébé', va((3.3, -2.4, 1.5), (3.7, -2.0, 1.5), (2.6, 3.6, .95), 28, v
 
 # ---- 1 : la poste. Inès a peur aussi
 P('A', 9, pres('hero', 1.05, 178, lens=30, dx=.1), hero='joues /think @vitre_poste >cam', h12=None)
+P('A', '9:regardes-0.1', pres('hero', .85, 184, lens=40), hero='frotte|repos /suspicious >cam')
 P('A', '9:pas', pres('hero', 1.0, 180, lens=38), hero='menton|repos /relief >cam')
 P('A', '9:braguette', pres('hero', 1.35, 180, h=.1, v=-.28, lens=32), hero='hanche|hanche /nervous >(7.3,8.3,.2) ; [9:fermée] pouce /grin >cam')
 
@@ -86,7 +87,7 @@ P('B', 11, pres('ines', 1.8, 10, lens=32), ines='supplie /scared +- @guichet->re
 P('B', 12, pres('hero', 1.5, 172, lens=35), hero='hausse /think >ines')
 P('B', 13, epaule('hero', 'ines', 1, lens=30), ines='repos|pointe /nervous >calendrier', hero='repos /think >ines')
 P('B', 14, objet('calendrier', 1.05, 8, 0, lens=40))
-P('B', '14:octobre', pres('hero', 1.45, 150, lens=36), hero='repos /neutral >cam')
+P('B', '14:octobre+0.15', pres('hero', 1.45, 150, lens=36), hero='repos /neutral >cam')
 P('B', 15, pres('hero', 2.0, 168, lens=32), hero='repos|gobelet /smile +lettre >ines', ines='bras_croises /scared @recul >hero')
 P('B', '15:on', pres('hero', 1.6, 190, lens=35), hero='index_haut|gobelet /smile >ines')
 P('B', 16, pres('ines', 1.35, 2, lens=37), ines='coeur /nervous >hero ; [16:distribuer] mains_bouche /shock')
@@ -126,7 +127,7 @@ P('C', '22:gardien', va((9.6, 4.9, 1.5), (9.9, 5.0, 1.45), (13.0, 5.0, .85), 30)
 P('C', '22:laisser', va((10.4, 6.9, 1.6), (10.7, 6.7, 1.5), (13.3, 5.0, .7), 28), h03='victoire /grin @gard2 >cam')
 P('C', 23, va((-2.9, -4.3, 1.8), (-3.2, -4.0, 1.75), (-6.0, -1.3, .95), 26), hero_c='frotte /nervous @chien_toi >(-6.3,-1.2,.5)', h03=None, h14=None, h25=None)
 P('C', '23:couche', va((-5.2, -4.4, .85), (-5.4, -4.1, .80), (-6.2, -1.2, .50), 32), hero_c=None)
-P('C', '23:mort', objet((-5.45, -1.2, .42), 2.1, 0, 6, lens=40, av=.2))
+P('C', '23:fait-0.1', objet((-5.45, -1.2, .42), 2.1, 0, 6, lens=40, av=.2))
 
 
 def entrees(s, f):

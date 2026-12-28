@@ -63,7 +63,7 @@ P('A', 144, va((-.9, -1.6, 1.5), (-.7, -1.4, 1.45), (1.5, .75, 1.25), 28), hero=
 # ---- 15 : la nuit du bal
 P('C', 145, va((-1.0, -6.4, 2.1), (-1.4, -5.6, 2.0), (-1.2, 3.6, 2.0), 24, fstop=9), papa_j='gobelet|gobelet /content +part| @gat >d')
 P('C', '145:Le', pres('papa_j', 1.6, 8, lens=33, v=-.12), papa_j='bouche|gobelet /smile +part| >cam')
-P('C', '145:voit', pres('papa_j', 1.4, -14, lens=35), papa_j='gobelet|repos /shock +part| >(0,4,1)')
+P('C', '145:voit-0.4', pres('papa_j', 1.4, -14, lens=35), papa_j='gobelet|repos /shock +part| >(0,4,1)')
 P('C', '145:fumée', objet('bas_p', 3.1, -8, 12, lens=34), papa_j=None)
 P('C', 146, va((.5, 1.0, 1.5), (.4, 1.5, 1.45), (.1, 4.0, 1.35), 30))
 P('C', '146:porte', objet('poignee', .75, 14, 6, lens=42, av=.12), secousse=[.1, .9, 7])
@@ -148,6 +148,7 @@ P('E', '168:Et', va((-4.7, -3.3, 1.6), (-4.55, -3.1, 1.6), (-2.2, -1.1, 1.6), 27
 P('E', 169, duo('vasseur', 'sandrine', 2.1, 4, lens=30, v=-.10), vasseur='repos|coeur /smile @(-1.9,-2.1) >cam', sandrine='joues /content @(-1.15,-2.3) >vasseur', hero=None, marchand=None, ines=None)
 P('E', '169:autre', pres('hero', 1.6, 0, h=-.15, lens=32), hero='hausse /sad @marge >cam')
 P('E', '169:Toi', va((3.8, -7.0, 3.2), (3.3, -6.6, 3.1), (-1.9, -1.8, 1.2), 25, fstop=9), hero='repos /sad >vasseur', foule=['bras_croises /stern @cercle->derriere_v >hero', 'repos /angry @cercle->derriere_v >hero', 'mains_hanches /stern @cercle->derriere_v >hero'], marchand='bras_croises /stern @(-1.0,-1.3) >hero', ines='repos /sad @ines_d >hero')
+P('E', '169:leur', pres('hero', 1.3, 0, h=-.15, lens=35), hero='repos /sad >cam')
 P('E', 170, va((-3.6, -2.6, 1.5), (-3.3, -2.5, 1.5), (-.9, -2.4, 1.45), 28), vasseur='index_haut|repos /stern >hero', foule=['bras_croises /stern @derriere_v >vasseur', 'repos /neutral @derriere_v >vasseur', 'mains_hanches /content @derriere_v >vasseur'], hero=None, ines=None)
 P('E', '170:Mille', pres('vasseur', 1.25, -40, lens=36), vasseur='index_haut|paume /sly >cam')
 P('E', 171, pres('hero', 1.5, 8, h=-.1, lens=34), hero='joues /shock @marge >cam', vasseur=None, sandrine=None, marchand=None, ines=None, foule=None)

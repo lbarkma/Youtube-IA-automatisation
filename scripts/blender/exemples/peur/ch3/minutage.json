@@ -1,4929 +1,4929 @@
 {
- "duration": 297.594,
+ "duration": 232.13000000000002,
  "lines": [
   {
    "who": "narr",
    "text": "Tu y vas, parce qu'enfin, quelqu'un veut bien te parler. Le maire ferme la porte à clé, et il pose une grosse enveloppe sur son bureau.",
    "start": 0.0,
-   "end": 7.941,
+   "end": 6.0,
    "words": [
     {
      "word": "Tu",
      "start": 0.0,
-     "end": 0.161
+     "end": 0.1
     },
     {
      "word": "y",
-     "start": 0.161,
-     "end": 0.241
+     "start": 0.1,
+     "end": 0.255
     },
     {
      "word": "vas,",
-     "start": 0.241,
-     "end": 0.563
+     "start": 0.255,
+     "end": 0.676
     },
     {
      "word": "parce",
-     "start": 0.563,
-     "end": 0.903
+     "start": 0.676,
+     "end": 0.965
     },
     {
      "word": "qu'enfin,",
-     "start": 0.903,
-     "end": 1.514
+     "start": 0.965,
+     "end": 1.519
     },
     {
      "word": "quelqu'un",
-     "start": 1.514,
-     "end": 2.126
+     "start": 1.519,
+     "end": 2.095
     },
     {
      "word": "veut",
-     "start": 2.126,
-     "end": 2.426
+     "start": 2.095,
+     "end": 2.228
     },
     {
      "word": "bien",
-     "start": 2.426,
-     "end": 2.726
+     "start": 2.228,
+     "end": 2.384
     },
     {
      "word": "te",
-     "start": 2.726,
-     "end": 2.876
+     "start": 2.384,
+     "end": 2.517
     },
     {
      "word": "parler.",
-     "start": 2.876,
-     "end": 3.377
+     "start": 2.517,
+     "end": 2.741
     },
     {
      "word": "Le",
-     "start": 3.377,
-     "end": 3.519
+     "start": 2.741,
+     "end": 3.12
     },
     {
      "word": "maire",
-     "start": 3.519,
-     "end": 3.877
+     "start": 3.12,
+     "end": 3.347
     },
     {
      "word": "ferme",
-     "start": 3.877,
-     "end": 4.242
+     "start": 3.347,
+     "end": 3.669
     },
     {
      "word": "la",
-     "start": 4.242,
-     "end": 4.387
+     "start": 3.669,
+     "end": 3.745
     },
     {
      "word": "porte",
-     "start": 4.387,
-     "end": 4.752
+     "start": 3.745,
+     "end": 3.896
     },
     {
      "word": "à",
-     "start": 4.752,
-     "end": 4.833
+     "start": 3.896,
+     "end": 4.029
     },
     {
      "word": "clé,",
-     "start": 4.833,
-     "end": 5.154
+     "start": 4.029,
+     "end": 4.218
     },
     {
      "word": "et",
-     "start": 5.154,
-     "end": 5.315
+     "start": 4.218,
+     "end": 4.442
     },
     {
      "word": "il",
-     "start": 5.315,
-     "end": 5.468
+     "start": 4.442,
+     "end": 4.554
     },
     {
      "word": "pose",
-     "start": 5.468,
-     "end": 5.774
+     "start": 4.554,
+     "end": 4.74
     },
     {
      "word": "une",
-     "start": 5.774,
-     "end": 6.003
+     "start": 4.74,
+     "end": 4.871
     },
     {
      "word": "grosse",
-     "start": 6.003,
-     "end": 6.42
+     "start": 4.871,
+     "end": 5.17
     },
     {
      "word": "enveloppe",
-     "start": 6.42,
-     "end": 7.045
+     "start": 5.17,
+     "end": 5.543
     },
     {
      "word": "sur",
-     "start": 7.045,
-     "end": 7.253
+     "start": 5.543,
+     "end": 5.655
     },
     {
      "word": "son",
-     "start": 7.253,
-     "end": 7.46
+     "start": 5.655,
+     "end": 5.767
     },
     {
      "word": "bureau.",
-     "start": 7.46,
-     "end": 7.941
+     "start": 5.767,
+     "end": 6.0
     }
    ]
   },
   {
    "who": "vasseur",
    "text": "Il y a vingt mille euros là-dedans, et un bus dans dix minutes. Vous partez, et vous ne revenez jamais.",
-   "start": 8.191,
-   "end": 14.25,
+   "start": 6.25,
+   "end": 10.41,
    "words": [
     {
      "word": "Il",
-     "start": 8.191,
-     "end": 8.379
+     "start": 6.25,
+     "end": 6.341
     },
     {
      "word": "y",
-     "start": 8.379,
-     "end": 8.472
+     "start": 6.341,
+     "end": 6.471
     },
     {
      "word": "a",
-     "start": 8.472,
-     "end": 8.566
+     "start": 6.471,
+     "end": 6.537
     },
     {
      "word": "vingt",
-     "start": 8.566,
-     "end": 8.92
+     "start": 6.537,
+     "end": 6.738
     },
     {
      "word": "mille",
-     "start": 8.92,
-     "end": 9.274
+     "start": 6.738,
+     "end": 6.938
     },
     {
      "word": "euros",
-     "start": 9.274,
-     "end": 9.628
+     "start": 6.938,
+     "end": 7.172
     },
     {
      "word": "là-dedans,",
-     "start": 9.628,
-     "end": 10.342
+     "start": 7.172,
+     "end": 7.486
     },
     {
      "word": "et",
-     "start": 10.342,
-     "end": 10.484
+     "start": 7.486,
+     "end": 7.859
     },
     {
      "word": "un",
-     "start": 10.484,
-     "end": 10.627
+     "start": 7.859,
+     "end": 7.99
     },
     {
      "word": "bus",
-     "start": 10.627,
-     "end": 10.852
+     "start": 7.99,
+     "end": 8.177
     },
     {
      "word": "dans",
-     "start": 10.852,
-     "end": 11.152
+     "start": 8.177,
+     "end": 8.353
     },
     {
      "word": "dix",
-     "start": 11.152,
-     "end": 11.377
+     "start": 8.353,
+     "end": 8.494
     },
     {
      "word": "minutes.",
-     "start": 11.377,
-     "end": 11.929
+     "start": 8.494,
+     "end": 8.796
     },
     {
      "word": "Vous",
-     "start": 11.929,
-     "end": 12.205
+     "start": 8.796,
+     "end": 9.089
     },
     {
      "word": "partez,",
-     "start": 12.205,
-     "end": 12.688
+     "start": 9.089,
+     "end": 9.393
     },
     {
      "word": "et",
-     "start": 12.688,
-     "end": 12.845
+     "start": 9.393,
+     "end": 9.679
     },
     {
      "word": "vous",
-     "start": 12.845,
-     "end": 13.157
+     "start": 9.679,
+     "end": 9.774
     },
     {
      "word": "ne",
-     "start": 13.157,
-     "end": 13.313
+     "start": 9.774,
+     "end": 9.838
     },
     {
      "word": "revenez",
-     "start": 13.313,
-     "end": 13.782
+     "start": 9.838,
+     "end": 10.124
     },
     {
      "word": "jamais.",
-     "start": 13.782,
-     "end": 14.25
+     "start": 10.124,
+     "end": 10.41
     }
    ]
   },
   {
    "who": "hero",
    "text": "Vingt mille euros ? Mais pourquoi ? Qu'est-ce que je vous ai fait, à tous ?",
-   "start": 14.5,
-   "end": 18.912,
+   "start": 10.66,
+   "end": 13.68,
    "words": [
     {
      "word": "Vingt",
-     "start": 14.5,
-     "end": 14.857
+     "start": 10.66,
+     "end": 10.994
     },
     {
      "word": "mille",
-     "start": 14.857,
-     "end": 15.214
+     "start": 10.994,
+     "end": 11.328
     },
     {
      "word": "euros ?",
-     "start": 15.214,
-     "end": 15.571
+     "start": 11.328,
+     "end": 11.635
     },
     {
      "word": "Mais",
-     "start": 15.644,
-     "end": 15.935
+     "start": 11.696,
+     "end": 11.98
     },
     {
      "word": "pourquoi ?",
-     "start": 15.935,
-     "end": 16.517
+     "start": 11.98,
+     "end": 12.344
     },
     {
      "word": "Qu'est-ce",
-     "start": 16.59,
-     "end": 17.244
+     "start": 12.39,
+     "end": 12.805
     },
     {
      "word": "que",
-     "start": 17.244,
-     "end": 17.462
+     "start": 12.805,
+     "end": 12.859
     },
     {
      "word": "je",
-     "start": 17.462,
-     "end": 17.62
+     "start": 12.859,
+     "end": 12.931
     },
     {
      "word": "vous",
-     "start": 17.62,
-     "end": 17.935
+     "start": 12.931,
+     "end": 13.021
     },
     {
      "word": "ai",
-     "start": 17.935,
-     "end": 18.092
+     "start": 13.021,
+     "end": 13.13
     },
     {
      "word": "fait,",
-     "start": 18.092,
-     "end": 18.471
+     "start": 13.13,
+     "end": 13.238
     },
     {
      "word": "à",
-     "start": 18.471,
-     "end": 18.546
+     "start": 13.238,
+     "end": 13.364
     },
     {
      "word": "tous ?",
-     "start": 18.546,
-     "end": 18.849
+     "start": 13.364,
+     "end": 13.617
     }
    ]
   },
   {
    "who": "narr",
    "text": "Le maire te regarde longtemps. Il croyait que tu étais venu pour lui, et il vient de comprendre que tu ne sais rien du tout.",
-   "start": 19.162,
-   "end": 26.456,
+   "start": 13.93,
+   "end": 19.34,
    "words": [
     {
      "word": "Le",
-     "start": 19.162,
-     "end": 19.315
+     "start": 13.93,
+     "end": 14.061
     },
     {
      "word": "maire",
-     "start": 19.315,
-     "end": 19.7
+     "start": 14.061,
+     "end": 14.372
     },
     {
      "word": "te",
-     "start": 19.7,
-     "end": 19.853
+     "start": 14.372,
+     "end": 14.491
     },
     {
      "word": "regarde",
-     "start": 19.853,
-     "end": 20.34
+     "start": 14.491,
+     "end": 14.849
     },
     {
      "word": "longtemps.",
-     "start": 20.34,
-     "end": 21.035
+     "start": 14.849,
+     "end": 15.486
     },
     {
      "word": "Il",
-     "start": 21.035,
-     "end": 21.174
+     "start": 15.486,
+     "end": 15.828
     },
     {
      "word": "croyait",
-     "start": 21.174,
-     "end": 21.687
+     "start": 15.828,
+     "end": 16.112
     },
     {
      "word": "que",
-     "start": 21.687,
-     "end": 21.908
+     "start": 16.112,
+     "end": 16.188
     },
     {
      "word": "tu",
-     "start": 21.908,
-     "end": 22.054
+     "start": 16.188,
+     "end": 16.302
     },
     {
      "word": "étais",
-     "start": 22.054,
-     "end": 22.417
+     "start": 16.302,
+     "end": 16.492
     },
     {
      "word": "venu",
-     "start": 22.417,
-     "end": 22.707
+     "start": 16.492,
+     "end": 16.663
     },
     {
      "word": "pour",
-     "start": 22.707,
-     "end": 22.997
+     "start": 16.663,
+     "end": 16.796
     },
     {
      "word": "lui,",
-     "start": 22.997,
-     "end": 23.312
+     "start": 16.796,
+     "end": 17.138
     },
     {
      "word": "et",
-     "start": 23.312,
-     "end": 23.469
+     "start": 17.138,
+     "end": 17.366
     },
     {
      "word": "il",
-     "start": 23.469,
-     "end": 23.626
+     "start": 17.366,
+     "end": 17.46
     },
     {
      "word": "vient",
-     "start": 23.626,
-     "end": 23.978
+     "start": 17.46,
+     "end": 17.612
     },
     {
      "word": "de",
-     "start": 23.978,
-     "end": 24.118
+     "start": 17.612,
+     "end": 17.707
     },
     {
      "word": "comprendre",
-     "start": 24.118,
-     "end": 24.821
+     "start": 17.707,
+     "end": 18.049
     },
     {
      "word": "que",
-     "start": 24.821,
-     "end": 25.063
+     "start": 18.049,
+     "end": 18.277
     },
     {
      "word": "tu",
-     "start": 25.063,
-     "end": 25.225
+     "start": 18.277,
+     "end": 18.391
     },
     {
      "word": "ne",
-     "start": 25.225,
-     "end": 25.387
+     "start": 18.391,
+     "end": 18.486
     },
     {
      "word": "sais",
-     "start": 25.387,
-     "end": 25.689
+     "start": 18.486,
+     "end": 18.638
     },
     {
      "word": "rien",
-     "start": 25.689,
-     "end": 25.991
+     "start": 18.638,
+     "end": 18.96
     },
     {
      "word": "du",
-     "start": 25.991,
-     "end": 26.141
+     "start": 18.96,
+     "end": 19.112
     },
     {
      "word": "tout.",
-     "start": 26.141,
-     "end": 26.456
+     "start": 19.112,
+     "end": 19.34
     }
    ]
   },
   {
    "who": "vasseur",
    "text": "Rien. Vous ne m'avez rien fait. Vous savez quoi ? Restez.",
-   "start": 26.706,
-   "end": 30.059,
+   "start": 19.59,
+   "end": 22.13,
    "words": [
     {
      "word": "Rien.",
-     "start": 26.706,
-     "end": 27.073
+     "start": 19.59,
+     "end": 20.172
     },
     {
      "word": "Vous",
-     "start": 27.073,
-     "end": 27.366
+     "start": 20.172,
+     "end": 20.502
     },
     {
      "word": "ne",
-     "start": 27.366,
-     "end": 27.513
+     "start": 20.502,
+     "end": 20.58
     },
     {
      "word": "m'avez",
-     "start": 27.513,
-     "end": 27.935
+     "start": 20.58,
+     "end": 20.774
     },
     {
      "word": "rien",
-     "start": 27.935,
-     "end": 28.217
+     "start": 20.774,
+     "end": 21.027
     },
     {
      "word": "fait.",
-     "start": 28.217,
-     "end": 28.569
+     "start": 21.027,
+     "end": 21.233
     },
     {
      "word": "Vous",
-     "start": 28.569,
-     "end": 28.855
+     "start": 21.233,
+     "end": 21.463
     },
     {
      "word": "savez",
-     "start": 28.855,
-     "end": 29.213
+     "start": 21.463,
+     "end": 21.605
     },
     {
      "word": "quoi ?",
-     "start": 29.213,
-     "end": 29.5
+     "start": 21.605,
+     "end": 21.705
     },
     {
      "word": "Restez.",
-     "start": 29.57,
-     "end": 30.059
+     "start": 21.73,
+     "end": 22.13
     }
    ]
   },
   {
    "who": "narr",
    "text": "Tu repars sans les vingt mille euros, et sans ta réponse. Par la fenêtre, toute la place t'a vu sortir de chez lui.",
-   "start": 30.309,
-   "end": 37.073,
+   "start": 22.38,
+   "end": 27.12,
    "words": [
     {
      "word": "Tu",
-     "start": 30.309,
-     "end": 30.455
+     "start": 22.38,
+     "end": 22.5
     },
     {
      "word": "repars",
-     "start": 30.455,
-     "end": 30.893
+     "start": 22.5,
+     "end": 22.98
     },
     {
      "word": "sans",
-     "start": 30.893,
-     "end": 31.186
+     "start": 22.98,
+     "end": 23.247
     },
     {
      "word": "les",
-     "start": 31.186,
-     "end": 31.402
+     "start": 23.247,
+     "end": 23.361
     },
     {
      "word": "vingt",
-     "start": 31.402,
-     "end": 31.764
+     "start": 23.361,
+     "end": 23.53
     },
     {
      "word": "mille",
-     "start": 31.764,
-     "end": 32.125
+     "start": 23.53,
+     "end": 23.701
     },
     {
      "word": "euros,",
-     "start": 32.125,
-     "end": 32.564
+     "start": 23.701,
+     "end": 23.868
     },
     {
      "word": "et",
-     "start": 32.564,
-     "end": 32.71
+     "start": 23.868,
+     "end": 24.299
     },
     {
      "word": "sans",
-     "start": 32.71,
-     "end": 33.002
+     "start": 24.299,
+     "end": 24.514
     },
     {
      "word": "ta",
-     "start": 33.002,
-     "end": 33.147
+     "start": 24.514,
+     "end": 24.622
     },
     {
      "word": "réponse.",
-     "start": 33.147,
-     "end": 33.725
+     "start": 24.622,
+     "end": 24.929
     },
     {
      "word": "Par",
-     "start": 33.725,
-     "end": 33.942
+     "start": 24.929,
+     "end": 25.225
     },
     {
      "word": "la",
-     "start": 33.942,
-     "end": 34.084
+     "start": 25.225,
+     "end": 25.317
     },
     {
      "word": "fenêtre,",
-     "start": 34.084,
-     "end": 34.652
+     "start": 25.317,
+     "end": 25.816
     },
     {
      "word": "toute",
-     "start": 34.652,
-     "end": 35.006
+     "start": 25.816,
+     "end": 25.964
     },
     {
      "word": "la",
-     "start": 35.006,
-     "end": 35.157
+     "start": 25.964,
+     "end": 26.094
     },
     {
      "word": "place",
-     "start": 35.157,
-     "end": 35.533
+     "start": 26.094,
+     "end": 26.279
     },
     {
      "word": "t'a",
-     "start": 35.533,
-     "end": 35.758
+     "start": 26.279,
+     "end": 26.427
     },
     {
      "word": "vu",
-     "start": 35.758,
-     "end": 35.908
+     "start": 26.427,
+     "end": 26.482
     },
     {
      "word": "sortir",
-     "start": 35.908,
-     "end": 36.359
+     "start": 26.482,
+     "end": 26.704
     },
     {
      "word": "de",
-     "start": 36.359,
-     "end": 36.51
+     "start": 26.704,
+     "end": 26.833
     },
     {
      "word": "chez",
-     "start": 36.51,
-     "end": 36.792
+     "start": 26.833,
+     "end": 26.944
     },
     {
      "word": "lui.",
-     "start": 36.792,
-     "end": 37.073
+     "start": 26.944,
+     "end": 27.12
     }
    ]
   },
   {
    "who": "narr",
    "text": "Resté seul, le maire regarde les rideaux qui tremblent, et il a une idée.",
-   "start": 37.323,
-   "end": 41.618,
+   "start": 27.37,
+   "end": 31.04,
    "words": [
     {
      "word": "Resté",
-     "start": 37.323,
-     "end": 37.686
+     "start": 27.37,
+     "end": 27.697
     },
     {
      "word": "seul,",
-     "start": 37.686,
-     "end": 38.05
+     "start": 27.697,
+     "end": 28.32
     },
     {
      "word": "le",
-     "start": 38.05,
-     "end": 38.195
+     "start": 28.32,
+     "end": 28.389
     },
     {
      "word": "maire",
-     "start": 38.195,
-     "end": 38.547
+     "start": 28.389,
+     "end": 28.735
     },
     {
      "word": "regarde",
-     "start": 38.547,
-     "end": 39.041
+     "start": 28.735,
+     "end": 29.242
     },
     {
      "word": "les",
-     "start": 39.041,
-     "end": 39.253
+     "start": 29.242,
+     "end": 29.472
     },
     {
      "word": "rideaux",
-     "start": 39.253,
-     "end": 39.732
+     "start": 29.472,
+     "end": 29.749
     },
     {
      "word": "qui",
-     "start": 39.732,
-     "end": 39.937
+     "start": 29.749,
+     "end": 29.91
     },
     {
      "word": "tremblent,",
-     "start": 39.937,
-     "end": 40.622
+     "start": 29.91,
+     "end": 30.305
     },
     {
      "word": "et",
-     "start": 40.622,
-     "end": 40.796
+     "start": 30.305,
+     "end": 30.571
     },
     {
      "word": "il",
-     "start": 40.796,
-     "end": 40.97
+     "start": 30.571,
+     "end": 30.68
     },
     {
      "word": "a",
-     "start": 40.97,
-     "end": 41.057
+     "start": 30.68,
+     "end": 30.743
     },
     {
      "word": "une",
-     "start": 41.057,
-     "end": 41.268
+     "start": 30.743,
+     "end": 30.852
     },
     {
      "word": "idée.",
-     "start": 41.268,
-     "end": 41.618
+     "start": 30.852,
+     "end": 31.04
     }
    ]
   },
   {
    "who": "vasseur",
    "text": "Ils croient tous que c'est lui. Alors on va leur demander beaucoup plus cher.",
-   "start": 41.868,
-   "end": 46.397,
+   "start": 31.29,
+   "end": 34.91,
    "words": [
     {
      "word": "Ils",
-     "start": 41.868,
-     "end": 42.08
+     "start": 31.29,
+     "end": 31.388
     },
     {
      "word": "croient",
-     "start": 42.08,
-     "end": 42.577
+     "start": 31.388,
+     "end": 31.649
     },
     {
      "word": "tous",
-     "start": 42.577,
-     "end": 42.86
+     "start": 31.649,
+     "end": 31.91
     },
     {
      "word": "que",
-     "start": 42.86,
-     "end": 43.077
+     "start": 31.91,
+     "end": 32.128
     },
     {
      "word": "c'est",
-     "start": 43.077,
-     "end": 43.439
+     "start": 32.128,
+     "end": 32.345
     },
     {
      "word": "lui.",
-     "start": 43.439,
-     "end": 43.729
+     "start": 32.345,
+     "end": 32.751
     },
     {
      "word": "Alors",
-     "start": 43.729,
-     "end": 44.108
+     "start": 32.751,
+     "end": 33.085
     },
     {
      "word": "on",
-     "start": 44.108,
-     "end": 44.26
+     "start": 33.085,
+     "end": 33.32
     },
     {
      "word": "va",
-     "start": 44.26,
-     "end": 44.411
+     "start": 33.32,
+     "end": 33.438
     },
     {
      "word": "leur",
-     "start": 44.411,
-     "end": 44.684
+     "start": 33.438,
+     "end": 33.575
     },
     {
      "word": "demander",
-     "start": 44.684,
-     "end": 45.23
+     "start": 33.575,
+     "end": 33.889
     },
     {
      "word": "beaucoup",
-     "start": 45.23,
-     "end": 45.777
+     "start": 33.889,
+     "end": 34.321
     },
     {
      "word": "plus",
-     "start": 45.777,
-     "end": 46.052
+     "start": 34.321,
+     "end": 34.576
     },
     {
      "word": "cher.",
-     "start": 46.052,
-     "end": 46.397
+     "start": 34.576,
+     "end": 34.91
     }
    ]
   },
   {
    "who": "narr",
    "text": "Le lendemain matin, les gens ont encore plus peur que la veille, et tu ne comprends toujours pas pourquoi. Alors tu décides que ça va au moins servir à quelque chose.",
-   "start": 46.647,
-   "end": 56.412,
+   "start": 35.16,
+   "end": 42.02,
    "words": [
     {
      "word": "Le",
-     "start": 46.647,
-     "end": 46.787
+     "start": 35.16,
+     "end": 35.265
     },
     {
      "word": "lendemain",
-     "start": 46.787,
-     "end": 47.416
+     "start": 35.265,
+     "end": 35.538
     },
     {
      "word": "matin,",
-     "start": 47.416,
-     "end": 47.836
+     "start": 35.538,
+     "end": 36.294
     },
     {
      "word": "les",
-     "start": 47.836,
-     "end": 48.062
+     "start": 36.294,
+     "end": 36.399
     },
     {
      "word": "gens",
-     "start": 48.062,
-     "end": 48.362
+     "start": 36.399,
+     "end": 36.525
     },
     {
      "word": "ont",
-     "start": 48.362,
-     "end": 48.587
+     "start": 36.525,
+     "end": 36.672
     },
     {
      "word": "encore",
-     "start": 48.587,
-     "end": 49.017
+     "start": 36.672,
+     "end": 36.945
     },
     {
      "word": "plus",
-     "start": 49.017,
-     "end": 49.303
+     "start": 36.945,
+     "end": 37.239
     },
     {
      "word": "peur",
-     "start": 49.303,
-     "end": 49.589
+     "start": 37.239,
+     "end": 37.512
     },
     {
      "word": "que",
-     "start": 49.589,
-     "end": 49.808
+     "start": 37.512,
+     "end": 37.638
     },
     {
      "word": "la",
-     "start": 49.808,
-     "end": 49.954
+     "start": 37.638,
+     "end": 37.743
     },
     {
      "word": "veille,",
-     "start": 49.954,
-     "end": 50.465
+     "start": 37.743,
+     "end": 38.163
     },
     {
      "word": "et",
-     "start": 50.465,
-     "end": 50.632
+     "start": 38.163,
+     "end": 38.318
     },
     {
      "word": "tu",
-     "start": 50.632,
-     "end": 50.799
+     "start": 38.318,
+     "end": 38.416
     },
     {
      "word": "ne",
-     "start": 50.799,
-     "end": 50.966
+     "start": 38.416,
+     "end": 38.493
     },
     {
      "word": "comprends",
-     "start": 50.966,
-     "end": 51.586
+     "start": 38.493,
+     "end": 38.901
     },
     {
      "word": "toujours",
-     "start": 51.586,
-     "end": 52.136
+     "start": 38.901,
+     "end": 39.076
     },
     {
      "word": "pas",
-     "start": 52.136,
-     "end": 52.343
+     "start": 39.076,
+     "end": 39.271
     },
     {
      "word": "pourquoi.",
-     "start": 52.343,
-     "end": 52.977
+     "start": 39.271,
+     "end": 39.718
     },
     {
      "word": "Alors",
-     "start": 52.977,
-     "end": 53.329
+     "start": 39.718,
+     "end": 39.918
     },
     {
      "word": "tu",
-     "start": 53.329,
-     "end": 53.47
+     "start": 39.918,
+     "end": 40.058
     },
     {
      "word": "décides",
-     "start": 53.47,
-     "end": 53.981
+     "start": 40.058,
+     "end": 40.399
     },
     {
      "word": "que",
-     "start": 53.981,
-     "end": 54.2
+     "start": 40.399,
+     "end": 40.519
     },
     {
      "word": "ça",
-     "start": 54.2,
-     "end": 54.346
+     "start": 40.519,
+     "end": 40.639
     },
     {
      "word": "va",
-     "start": 54.346,
-     "end": 54.499
+     "start": 40.639,
+     "end": 40.779
     },
     {
      "word": "au",
-     "start": 54.499,
-     "end": 54.652
+     "start": 40.779,
+     "end": 40.959
     },
     {
      "word": "moins",
-     "start": 54.652,
-     "end": 55.035
+     "start": 40.959,
+     "end": 41.119
     },
     {
      "word": "servir",
-     "start": 55.035,
-     "end": 55.464
+     "start": 41.119,
+     "end": 41.419
     },
     {
      "word": "à",
-     "start": 55.464,
-     "end": 55.535
+     "start": 41.419,
+     "end": 41.54
     },
     {
      "word": "quelque",
-     "start": 55.535,
-     "end": 56.036
+     "start": 41.54,
+     "end": 41.7
     },
     {
      "word": "chose.",
-     "start": 56.036,
-     "end": 56.412
+     "start": 41.7,
+     "end": 42.02
     }
    ]
   },
   {
    "who": "narr",
    "text": "Un gros 4x4 bloque le trottoir devant une poussette. Tu regardes juste la voiture, et le conducteur la pousse à la main, parce qu'il est trop pressé pour chercher ses clés.",
-   "start": 56.662,
-   "end": 66.779,
+   "start": 42.27,
+   "end": 49.3,
    "words": [
     {
      "word": "Un",
-     "start": 56.662,
-     "end": 56.814
+     "start": 42.27,
+     "end": 42.603
     },
     {
      "word": "gros",
-     "start": 56.814,
-     "end": 57.12
+     "start": 42.603,
+     "end": 42.768
     },
     {
      "word": "4x4",
-     "start": 57.12,
-     "end": 57.349
+     "start": 42.768,
+     "end": 43.231
     },
     {
      "word": "bloque",
-     "start": 57.349,
-     "end": 57.77
+     "start": 43.231,
+     "end": 43.596
     },
     {
      "word": "le",
-     "start": 57.77,
-     "end": 57.911
+     "start": 43.596,
+     "end": 43.738
     },
     {
      "word": "trottoir",
-     "start": 57.911,
-     "end": 58.473
+     "start": 43.738,
+     "end": 44.082
     },
     {
      "word": "devant",
-     "start": 58.473,
-     "end": 58.887
+     "start": 44.082,
+     "end": 44.224
     },
     {
      "word": "une",
-     "start": 58.887,
-     "end": 59.094
+     "start": 44.224,
+     "end": 44.386
     },
     {
      "word": "poussette.",
-     "start": 59.094,
-     "end": 59.784
+     "start": 44.386,
+     "end": 44.994
     },
     {
      "word": "Tu",
-     "start": 59.784,
-     "end": 59.926
+     "start": 44.994,
+     "end": 45.298
     },
     {
      "word": "regardes",
-     "start": 59.926,
-     "end": 60.492
+     "start": 45.298,
+     "end": 45.562
     },
     {
      "word": "juste",
-     "start": 60.492,
-     "end": 60.846
+     "start": 45.562,
+     "end": 45.703
     },
     {
      "word": "la",
-     "start": 60.846,
-     "end": 60.992
+     "start": 45.703,
+     "end": 45.845
     },
     {
      "word": "voiture,",
-     "start": 60.992,
-     "end": 61.575
+     "start": 45.845,
+     "end": 46.169
     },
     {
      "word": "et",
-     "start": 61.575,
-     "end": 61.72
+     "start": 46.169,
+     "end": 46.453
     },
     {
      "word": "le",
-     "start": 61.72,
-     "end": 61.863
+     "start": 46.453,
+     "end": 46.554
     },
     {
      "word": "conducteur",
-     "start": 61.863,
-     "end": 62.577
+     "start": 46.554,
+     "end": 46.919
     },
     {
      "word": "la",
-     "start": 62.577,
-     "end": 62.72
+     "start": 46.919,
+     "end": 47.041
     },
     {
      "word": "pousse",
-     "start": 62.72,
-     "end": 63.178
+     "start": 47.041,
+     "end": 47.304
     },
     {
      "word": "à",
-     "start": 63.178,
-     "end": 63.254
+     "start": 47.304,
+     "end": 47.405
     },
     {
      "word": "la",
-     "start": 63.254,
-     "end": 63.407
+     "start": 47.405,
+     "end": 47.486
     },
     {
      "word": "main,",
-     "start": 63.407,
-     "end": 63.761
+     "start": 47.486,
+     "end": 47.628
     },
     {
      "word": "parce",
-     "start": 63.761,
-     "end": 64.115
+     "start": 47.628,
+     "end": 47.912
     },
     {
      "word": "qu'il",
-     "start": 64.115,
-     "end": 64.468
+     "start": 47.912,
+     "end": 48.054
     },
     {
      "word": "est",
-     "start": 64.468,
-     "end": 64.685
+     "start": 48.054,
+     "end": 48.115
     },
     {
      "word": "trop",
-     "start": 64.685,
-     "end": 64.973
+     "start": 48.115,
+     "end": 48.256
     },
     {
      "word": "pressé",
-     "start": 64.973,
-     "end": 65.405
+     "start": 48.256,
+     "end": 48.601
     },
     {
      "word": "pour",
-     "start": 65.405,
-     "end": 65.688
+     "start": 48.601,
+     "end": 48.702
     },
     {
      "word": "chercher",
-     "start": 65.688,
-     "end": 66.255
+     "start": 48.702,
+     "end": 48.925
     },
     {
      "word": "ses",
-     "start": 66.255,
-     "end": 66.467
+     "start": 48.925,
+     "end": 49.107
     },
     {
      "word": "clés.",
-     "start": 66.467,
-     "end": 66.779
+     "start": 49.107,
+     "end": 49.3
     }
    ]
   },
   {
    "who": "narr",
    "text": "Plus loin, les frères Morel, les deux gros bras de la ville, prennent le goûter d'un petit. Tu poses ton vélo.",
-   "start": 67.029,
-   "end": 73.5,
+   "start": 49.55,
+   "end": 54.15,
    "words": [
     {
      "word": "Plus",
-     "start": 67.029,
-     "end": 67.32
+     "start": 49.55,
+     "end": 49.688
     },
     {
      "word": "loin,",
-     "start": 67.32,
-     "end": 67.683
+     "start": 49.688,
+     "end": 50.284
     },
     {
      "word": "les",
-     "start": 67.683,
-     "end": 67.9
+     "start": 50.284,
+     "end": 50.348
     },
     {
      "word": "frères",
-     "start": 67.9,
-     "end": 68.323
+     "start": 50.348,
+     "end": 50.582
     },
     {
      "word": "Morel,",
-     "start": 68.323,
-     "end": 68.746
+     "start": 50.582,
+     "end": 51.135
     },
     {
      "word": "les",
-     "start": 68.746,
-     "end": 68.958
+     "start": 51.135,
+     "end": 51.305
     },
     {
      "word": "deux",
-     "start": 68.958,
-     "end": 69.248
+     "start": 51.305,
+     "end": 51.518
     },
     {
      "word": "gros",
-     "start": 69.248,
-     "end": 69.539
+     "start": 51.518,
+     "end": 51.688
     },
     {
      "word": "bras",
-     "start": 69.539,
-     "end": 69.829
+     "start": 51.688,
+     "end": 51.859
     },
     {
      "word": "de",
-     "start": 69.829,
-     "end": 69.978
+     "start": 51.859,
+     "end": 51.944
     },
     {
      "word": "la",
-     "start": 69.978,
-     "end": 70.128
+     "start": 51.944,
+     "end": 52.05
     },
     {
      "word": "ville,",
-     "start": 70.128,
-     "end": 70.576
+     "start": 52.05,
+     "end": 52.391
     },
     {
      "word": "prennent",
-     "start": 70.576,
-     "end": 71.136
+     "start": 52.391,
+     "end": 52.667
     },
     {
      "word": "le",
-     "start": 71.136,
-     "end": 71.276
+     "start": 52.667,
+     "end": 52.752
     },
     {
      "word": "goûter",
-     "start": 71.276,
-     "end": 71.696
+     "start": 52.752,
+     "end": 53.008
     },
     {
      "word": "d'un",
-     "start": 71.696,
-     "end": 71.986
+     "start": 53.008,
+     "end": 53.157
     },
     {
      "word": "petit.",
-     "start": 71.986,
-     "end": 72.421
+     "start": 53.157,
+     "end": 53.396
     },
     {
      "word": "Tu",
-     "start": 72.421,
-     "end": 72.567
+     "start": 53.396,
+     "end": 53.645
     },
     {
      "word": "poses",
-     "start": 72.567,
-     "end": 72.926
+     "start": 53.645,
+     "end": 53.86
     },
     {
      "word": "ton",
-     "start": 72.926,
-     "end": 73.141
+     "start": 53.86,
+     "end": 53.976
     },
     {
      "word": "vélo.",
-     "start": 73.141,
-     "end": 73.5
+     "start": 53.976,
+     "end": 54.15
     }
    ]
   },
   {
    "who": "morel",
    "text": "On lui gardait ! On lui gardait au chaud !",
-   "start": 73.75,
-   "end": 76.22,
+   "start": 54.4,
+   "end": 56.28,
    "words": [
     {
      "word": "On",
-     "start": 73.75,
-     "end": 73.898
+     "start": 54.4,
+     "end": 54.494
     },
     {
      "word": "lui",
-     "start": 73.898,
-     "end": 74.119
+     "start": 54.494,
+     "end": 54.62
     },
     {
      "word": "gardait !",
-     "start": 74.119,
-     "end": 74.637
+     "start": 54.62,
+     "end": 55.043
     },
     {
      "word": "On",
-     "start": 74.721,
-     "end": 74.89
+     "start": 55.104,
+     "end": 55.398
     },
     {
      "word": "lui",
-     "start": 74.89,
-     "end": 75.144
+     "start": 55.398,
+     "end": 55.524
     },
     {
      "word": "gardait",
-     "start": 75.144,
-     "end": 75.65
+     "start": 55.524,
+     "end": 55.839
     },
     {
      "word": "au",
-     "start": 75.65,
-     "end": 75.795
+     "start": 55.839,
+     "end": 55.944
     },
     {
      "word": "chaud !",
-     "start": 75.795,
-     "end": 76.157
+     "start": 55.944,
+     "end": 56.224
     }
    ]
   },
   {
    "who": "hero",
    "text": "J'ai rien dit.",
-   "start": 76.47,
-   "end": 77.294,
+   "start": 56.53,
+   "end": 57.28,
    "words": [
     {
      "word": "J'ai",
-     "start": 76.47,
-     "end": 76.745
+     "start": 56.53,
+     "end": 56.678
     },
     {
      "word": "rien",
-     "start": 76.745,
-     "end": 77.019
+     "start": 56.678,
+     "end": 56.882
     },
     {
      "word": "dit.",
-     "start": 77.019,
-     "end": 77.294
+     "start": 56.882,
+     "end": 57.28
     }
    ]
   },
   {
    "who": "narr",
    "text": "Ils rendent le goûter, ils ajoutent les leurs, et le plus grand se met à genoux pour refaire les lacets du petit.",
-   "start": 77.544,
-   "end": 84.191,
+   "start": 57.53,
+   "end": 62.66,
    "words": [
     {
      "word": "Ils",
-     "start": 77.544,
-     "end": 77.763
+     "start": 57.53,
+     "end": 57.764
     },
     {
      "word": "rendent",
-     "start": 77.763,
-     "end": 78.276
+     "start": 57.764,
+     "end": 58.069
     },
     {
      "word": "le",
-     "start": 78.276,
-     "end": 78.422
+     "start": 58.069,
+     "end": 58.11
     },
     {
      "word": "goûter,",
-     "start": 78.422,
-     "end": 78.91
+     "start": 58.11,
+     "end": 58.782
     },
     {
      "word": "ils",
-     "start": 78.91,
-     "end": 79.119
+     "start": 58.782,
+     "end": 58.843
     },
     {
      "word": "ajoutent",
-     "start": 79.119,
-     "end": 79.676
+     "start": 58.843,
+     "end": 59.189
     },
     {
      "word": "les",
-     "start": 79.676,
-     "end": 79.898
+     "start": 59.189,
+     "end": 59.27
     },
     {
      "word": "leurs,",
-     "start": 79.898,
-     "end": 80.343
+     "start": 59.27,
+     "end": 59.515
     },
     {
      "word": "et",
-     "start": 80.343,
-     "end": 80.491
+     "start": 59.515,
+     "end": 59.902
     },
     {
      "word": "le",
-     "start": 80.491,
-     "end": 80.639
+     "start": 59.902,
+     "end": 60.044
     },
     {
      "word": "plus",
-     "start": 80.639,
-     "end": 80.936
+     "start": 60.044,
+     "end": 60.207
     },
     {
      "word": "grand",
-     "start": 80.936,
-     "end": 81.306
+     "start": 60.207,
+     "end": 60.41
     },
     {
      "word": "se",
-     "start": 81.306,
-     "end": 81.474
+     "start": 60.41,
+     "end": 60.594
     },
     {
      "word": "met",
-     "start": 81.474,
-     "end": 81.725
+     "start": 60.594,
+     "end": 60.736
     },
     {
      "word": "à",
-     "start": 81.725,
-     "end": 81.808
+     "start": 60.736,
+     "end": 60.879
     },
     {
      "word": "genoux",
-     "start": 81.808,
-     "end": 82.229
+     "start": 60.879,
+     "end": 61.225
     },
     {
      "word": "pour",
-     "start": 82.229,
-     "end": 82.509
+     "start": 61.225,
+     "end": 61.428
     },
     {
      "word": "refaire",
-     "start": 82.509,
-     "end": 83.0
+     "start": 61.428,
+     "end": 61.815
     },
     {
      "word": "les",
-     "start": 83.0,
-     "end": 83.222
+     "start": 61.815,
+     "end": 61.917
     },
     {
      "word": "lacets",
-     "start": 83.222,
-     "end": 83.667
+     "start": 61.917,
+     "end": 62.182
     },
     {
      "word": "du",
-     "start": 83.667,
-     "end": 83.815
+     "start": 62.182,
+     "end": 62.304
     },
     {
      "word": "petit.",
-     "start": 83.815,
-     "end": 84.191
+     "start": 62.304,
+     "end": 62.66
     }
    ]
   },
   {
    "who": "hero",
    "text": "Bon. Je pourrais m'habituer.",
-   "start": 84.441,
-   "end": 86.088,
+   "start": 62.91,
+   "end": 64.34,
    "words": [
     {
      "word": "Bon.",
-     "start": 84.441,
-     "end": 84.72
+     "start": 62.91,
+     "end": 63.383
     },
     {
      "word": "Je",
-     "start": 84.72,
-     "end": 84.859
+     "start": 63.383,
+     "end": 63.488
     },
     {
      "word": "pourrais",
-     "start": 84.859,
-     "end": 85.417
+     "start": 63.488,
+     "end": 63.74
     },
     {
      "word": "m'habituer.",
-     "start": 85.417,
-     "end": 86.088
+     "start": 63.74,
+     "end": 64.34
     }
    ]
   },
   {
    "who": "narr",
    "text": "Et toi, si toute une ville avait peur de toi, tu partirais, ou tu en profiterais ? Dis-le en commentaire.",
-   "start": 86.338,
-   "end": 92.515,
+   "start": 64.59,
+   "end": 69.38,
    "words": [
     {
      "word": "Et",
-     "start": 86.338,
-     "end": 86.494
+     "start": 64.59,
+     "end": 64.665
     },
     {
      "word": "toi,",
-     "start": 86.494,
-     "end": 86.806
+     "start": 64.665,
+     "end": 65.204
     },
     {
      "word": "si",
-     "start": 86.806,
-     "end": 86.962
+     "start": 65.204,
+     "end": 65.376
     },
     {
      "word": "toute",
-     "start": 86.962,
-     "end": 87.322
+     "start": 65.376,
+     "end": 65.613
     },
     {
      "word": "une",
-     "start": 87.322,
-     "end": 87.538
+     "start": 65.613,
+     "end": 65.786
     },
     {
      "word": "ville",
-     "start": 87.538,
-     "end": 87.898
+     "start": 65.786,
+     "end": 66.007
     },
     {
      "word": "avait",
-     "start": 87.898,
-     "end": 88.266
+     "start": 66.007,
+     "end": 66.226
     },
     {
      "word": "peur",
-     "start": 88.266,
-     "end": 88.561
+     "start": 66.226,
+     "end": 66.411
     },
     {
      "word": "de",
-     "start": 88.561,
-     "end": 88.709
+     "start": 66.411,
+     "end": 66.518
     },
     {
      "word": "toi,",
-     "start": 88.709,
-     "end": 88.99
+     "start": 66.518,
+     "end": 66.928
     },
     {
      "word": "tu",
-     "start": 88.99,
-     "end": 89.13
+     "start": 66.928,
+     "end": 67.057
     },
     {
      "word": "partirais,",
-     "start": 89.13,
-     "end": 89.832
+     "start": 67.057,
+     "end": 67.531
     },
     {
      "word": "ou",
-     "start": 89.832,
-     "end": 89.998
+     "start": 67.531,
+     "end": 67.806
     },
     {
      "word": "tu",
-     "start": 89.998,
-     "end": 90.165
+     "start": 67.806,
+     "end": 67.953
     },
     {
      "word": "en",
-     "start": 90.165,
-     "end": 90.331
+     "start": 67.953,
+     "end": 68.082
     },
     {
      "word": "profiterais ?",
-     "start": 90.331,
-     "end": 91.093
+     "start": 68.082,
+     "end": 68.473
     },
     {
      "word": "Dis-le",
-     "start": 91.163,
-     "end": 91.579
+     "start": 68.509,
+     "end": 68.822
     },
     {
      "word": "en",
-     "start": 91.579,
-     "end": 91.712
+     "start": 68.822,
+     "end": 68.92
     },
     {
      "word": "commentaire.",
-     "start": 91.712,
-     "end": 92.515
+     "start": 68.92,
+     "end": 69.38
     }
    ]
   },
   {
    "who": "narr",
    "text": "Sauf que tout le long de la rue, il y a des gens qui sortent leurs meubles pour les vendre. Et dès qu'ils te voient, ils te crient la même chose.",
-   "start": 92.765,
-   "end": 101.294,
+   "start": 69.63,
+   "end": 75.39,
    "words": [
     {
      "word": "Sauf",
-     "start": 92.765,
-     "end": 93.063
+     "start": 69.63,
+     "end": 69.876
     },
     {
      "word": "que",
-     "start": 93.063,
-     "end": 93.287
+     "start": 69.876,
+     "end": 70.004
     },
     {
      "word": "tout",
-     "start": 93.287,
-     "end": 93.586
+     "start": 70.004,
+     "end": 70.239
     },
     {
      "word": "le",
-     "start": 93.586,
-     "end": 93.744
+     "start": 70.239,
+     "end": 70.389
     },
     {
      "word": "long",
-     "start": 93.744,
-     "end": 94.06
+     "start": 70.389,
+     "end": 70.517
     },
     {
      "word": "de",
-     "start": 94.06,
-     "end": 94.218
+     "start": 70.517,
+     "end": 70.602
     },
     {
      "word": "la",
-     "start": 94.218,
-     "end": 94.376
+     "start": 70.602,
+     "end": 70.709
     },
     {
      "word": "rue,",
-     "start": 94.376,
-     "end": 94.692
+     "start": 70.709,
+     "end": 71.264
     },
     {
      "word": "il",
-     "start": 94.692,
-     "end": 94.849
+     "start": 71.264,
+     "end": 71.286
     },
     {
      "word": "y",
-     "start": 94.849,
-     "end": 94.938
+     "start": 71.286,
+     "end": 71.371
     },
     {
      "word": "a",
-     "start": 94.938,
-     "end": 95.026
+     "start": 71.371,
+     "end": 71.393
     },
     {
      "word": "des",
-     "start": 95.026,
-     "end": 95.292
+     "start": 71.393,
+     "end": 71.499
     },
     {
      "word": "gens",
-     "start": 95.292,
-     "end": 95.581
+     "start": 71.499,
+     "end": 71.627
     },
     {
      "word": "qui",
-     "start": 95.581,
-     "end": 95.797
+     "start": 71.627,
+     "end": 71.756
     },
     {
      "word": "sortent",
-     "start": 95.797,
-     "end": 96.303
+     "start": 71.756,
+     "end": 72.14
     },
     {
      "word": "leurs",
-     "start": 96.303,
-     "end": 96.658
+     "start": 72.14,
+     "end": 72.268
     },
     {
      "word": "meubles",
-     "start": 96.658,
-     "end": 97.156
+     "start": 72.268,
+     "end": 72.567
     },
     {
      "word": "pour",
-     "start": 97.156,
-     "end": 97.44
+     "start": 72.567,
+     "end": 72.717
     },
     {
      "word": "les",
-     "start": 97.44,
-     "end": 97.661
+     "start": 72.717,
+     "end": 72.845
     },
     {
      "word": "vendre.",
-     "start": 97.661,
-     "end": 98.177
+     "start": 72.845,
+     "end": 73.236
     },
     {
      "word": "Et",
-     "start": 98.177,
-     "end": 98.324
+     "start": 73.236,
+     "end": 73.431
     },
     {
      "word": "dès",
-     "start": 98.324,
-     "end": 98.548
+     "start": 73.431,
+     "end": 73.606
     },
     {
      "word": "qu'ils",
-     "start": 98.548,
-     "end": 98.996
+     "start": 73.606,
+     "end": 73.801
     },
     {
      "word": "te",
-     "start": 98.996,
-     "end": 99.146
+     "start": 73.801,
+     "end": 73.899
     },
     {
      "word": "voient,",
-     "start": 99.146,
-     "end": 99.662
+     "start": 73.899,
+     "end": 74.328
     },
     {
      "word": "ils",
-     "start": 99.662,
-     "end": 99.883
+     "start": 74.328,
+     "end": 74.386
     },
     {
      "word": "te",
-     "start": 99.883,
-     "end": 100.03
+     "start": 74.386,
+     "end": 74.503
     },
     {
      "word": "crient",
-     "start": 100.03,
-     "end": 100.473
+     "start": 74.503,
+     "end": 74.737
     },
     {
      "word": "la",
-     "start": 100.473,
-     "end": 100.62
+     "start": 74.737,
+     "end": 74.815
     },
     {
      "word": "même",
-     "start": 100.62,
-     "end": 100.915
+     "start": 74.815,
+     "end": 74.99
     },
     {
      "word": "chose.",
-     "start": 100.915,
-     "end": 101.294
+     "start": 74.99,
+     "end": 75.39
     }
    ]
   },
   {
    "who": "marchand",
    "text": "Vous l'aurez dimanche, monsieur ! Je vous jure que vous l'aurez !",
-   "start": 101.544,
-   "end": 105.367,
+   "start": 75.64,
+   "end": 78.27,
    "words": [
     {
      "word": "Vous",
-     "start": 101.544,
-     "end": 101.815
+     "start": 75.64,
+     "end": 75.777
     },
     {
      "word": "l'aurez",
-     "start": 101.815,
-     "end": 102.29
+     "start": 75.777,
+     "end": 76.031
     },
     {
      "word": "dimanche,",
-     "start": 102.29,
-     "end": 102.901
+     "start": 76.031,
+     "end": 76.581
     },
     {
      "word": "monsieur !",
-     "start": 102.901,
-     "end": 103.484
+     "start": 76.581,
+     "end": 76.9
     },
     {
      "word": "Je",
-     "start": 103.557,
-     "end": 103.702
+     "start": 76.94,
+     "end": 77.21
     },
     {
      "word": "vous",
-     "start": 103.702,
-     "end": 103.994
+     "start": 77.21,
+     "end": 77.372
     },
     {
      "word": "jure",
-     "start": 103.994,
-     "end": 104.285
+     "start": 77.372,
+     "end": 77.695
     },
     {
      "word": "que",
-     "start": 104.285,
-     "end": 104.504
+     "start": 77.695,
+     "end": 77.816
     },
     {
      "word": "vous",
-     "start": 104.504,
-     "end": 104.792
+     "start": 77.816,
+     "end": 77.937
     },
     {
      "word": "l'aurez !",
-     "start": 104.792,
-     "end": 105.295
+     "start": 77.937,
+     "end": 78.228
     }
    ]
   },
   {
    "who": "hero",
    "text": "J'aurai quoi, dimanche ?",
-   "start": 105.617,
-   "end": 107.029,
+   "start": 78.52,
+   "end": 79.78,
    "words": [
     {
      "word": "J'aurai",
-     "start": 105.617,
-     "end": 106.09
+     "start": 78.52,
+     "end": 78.875
     },
     {
      "word": "quoi,",
-     "start": 106.09,
-     "end": 106.428
+     "start": 78.875,
+     "end": 79.263
     },
     {
      "word": "dimanche ?",
-     "start": 106.428,
-     "end": 106.968
+     "start": 79.263,
+     "end": 79.723
     }
    ]
   },
   {
    "who": "narr",
    "text": "Il ne te reste plus qu'une maison, tout en haut de la rue, chez madame Rose. Elle a quatre-vingt-quatre ans, elle t'ouvre la porte, et elle ne crie pas.",
-   "start": 107.279,
-   "end": 116.22,
+   "start": 80.03,
+   "end": 85.87,
    "words": [
     {
      "word": "Il",
-     "start": 107.279,
-     "end": 107.446
+     "start": 80.03,
+     "end": 80.103
     },
     {
      "word": "ne",
-     "start": 107.446,
-     "end": 107.613
+     "start": 80.103,
+     "end": 80.229
     },
     {
      "word": "te",
-     "start": 107.613,
-     "end": 107.779
+     "start": 80.229,
+     "end": 80.313
     },
     {
      "word": "reste",
-     "start": 107.779,
-     "end": 108.134
+     "start": 80.313,
+     "end": 80.522
     },
     {
      "word": "plus",
-     "start": 108.134,
-     "end": 108.417
+     "start": 80.522,
+     "end": 80.753
     },
     {
      "word": "qu'une",
-     "start": 108.417,
-     "end": 108.842
+     "start": 80.753,
+     "end": 81.025
     },
     {
      "word": "maison,",
-     "start": 108.842,
-     "end": 109.347
+     "start": 81.025,
+     "end": 81.397
     },
     {
      "word": "tout",
-     "start": 109.347,
-     "end": 109.636
+     "start": 81.397,
+     "end": 81.522
     },
     {
      "word": "en",
-     "start": 109.636,
-     "end": 109.78
+     "start": 81.522,
+     "end": 81.689
     },
     {
      "word": "haut",
-     "start": 109.78,
-     "end": 110.093
+     "start": 81.689,
+     "end": 81.793
     },
     {
      "word": "de",
-     "start": 110.093,
-     "end": 110.249
+     "start": 81.793,
+     "end": 81.856
     },
     {
      "word": "la",
-     "start": 110.249,
-     "end": 110.405
+     "start": 81.856,
+     "end": 81.939
     },
     {
      "word": "rue,",
-     "start": 110.405,
-     "end": 110.691
+     "start": 81.939,
+     "end": 82.252
     },
     {
      "word": "chez",
-     "start": 110.691,
-     "end": 110.977
+     "start": 82.252,
+     "end": 82.4
     },
     {
      "word": "madame",
-     "start": 110.977,
-     "end": 111.406
+     "start": 82.4,
+     "end": 82.606
     },
     {
      "word": "Rose.",
-     "start": 111.406,
-     "end": 111.781
+     "start": 82.606,
+     "end": 82.926
     },
     {
      "word": "Elle",
-     "start": 111.781,
-     "end": 112.081
+     "start": 82.926,
+     "end": 83.138
     },
     {
      "word": "a",
-     "start": 112.081,
-     "end": 112.156
+     "start": 83.138,
+     "end": 83.19
     },
     {
      "word": "quatre-vingt-quatre",
-     "start": 112.156,
-     "end": 113.432
+     "start": 83.19,
+     "end": 83.711
     },
     {
      "word": "ans,",
-     "start": 113.432,
-     "end": 113.701
+     "start": 83.711,
+     "end": 84.263
     },
     {
      "word": "elle",
-     "start": 113.701,
-     "end": 113.969
+     "start": 84.263,
+     "end": 84.326
     },
     {
      "word": "t'ouvre",
-     "start": 113.969,
-     "end": 114.465
+     "start": 84.326,
+     "end": 84.623
     },
     {
      "word": "la",
-     "start": 114.465,
-     "end": 114.607
+     "start": 84.623,
+     "end": 84.75
     },
     {
      "word": "porte,",
-     "start": 114.607,
-     "end": 115.032
+     "start": 84.75,
+     "end": 85.09
     },
     {
      "word": "et",
-     "start": 115.032,
-     "end": 115.189
+     "start": 85.09,
+     "end": 85.32
     },
     {
      "word": "elle",
-     "start": 115.189,
-     "end": 115.501
+     "start": 85.32,
+     "end": 85.418
     },
     {
      "word": "ne",
-     "start": 115.501,
-     "end": 115.658
+     "start": 85.418,
+     "end": 85.517
     },
     {
      "word": "crie",
-     "start": 115.658,
-     "end": 115.939
+     "start": 85.517,
+     "end": 85.681
     },
     {
      "word": "pas.",
-     "start": 115.939,
-     "end": 116.22
+     "start": 85.681,
+     "end": 85.87
     }
    ]
   },
   {
    "who": "rose",
    "text": "Ah, c'est le nouveau facteur ! Entrez, entrez, vous allez attraper froid.",
-   "start": 116.47,
-   "end": 120.764,
+   "start": 86.12,
+   "end": 90.08,
    "words": [
     {
      "word": "Ah,",
-     "start": 116.47,
-     "end": 116.691
+     "start": 86.12,
+     "end": 86.6
     },
     {
      "word": "c'est",
-     "start": 116.691,
-     "end": 117.059
+     "start": 86.6,
+     "end": 86.743
     },
     {
      "word": "le",
-     "start": 117.059,
-     "end": 117.206
+     "start": 86.743,
+     "end": 86.846
     },
     {
      "word": "nouveau",
-     "start": 117.206,
-     "end": 117.693
+     "start": 86.846,
+     "end": 87.05
     },
     {
      "word": "facteur !",
-     "start": 117.693,
-     "end": 118.18
+     "start": 87.05,
+     "end": 87.838
     },
     {
      "word": "Entrez,",
-     "start": 118.249,
-     "end": 118.726
+     "start": 87.951,
+     "end": 88.524
     },
     {
      "word": "entrez,",
-     "start": 118.726,
-     "end": 119.204
+     "start": 88.524,
+     "end": 89.056
     },
     {
      "word": "vous",
-     "start": 119.204,
-     "end": 119.476
+     "start": 89.056,
+     "end": 89.179
     },
     {
      "word": "allez",
-     "start": 119.476,
-     "end": 119.815
+     "start": 89.179,
+     "end": 89.384
     },
     {
      "word": "attraper",
-     "start": 119.815,
-     "end": 120.358
+     "start": 89.384,
+     "end": 89.732
     },
     {
      "word": "froid.",
-     "start": 120.358,
-     "end": 120.764
+     "start": 89.732,
+     "end": 90.08
     }
    ]
   },
   {
    "who": "narr",
    "text": "Tu es très content, jusqu'à ce qu'elle te serve le thé juste à côté de la tasse. Elle n'a pas peur de ta tête, parce qu'elle ne la voit pas.",
-   "start": 121.014,
-   "end": 129.25,
+   "start": 90.33,
+   "end": 96.16,
    "words": [
     {
      "word": "Tu",
-     "start": 121.014,
-     "end": 121.172
+     "start": 90.33,
+     "end": 90.446
     },
     {
      "word": "es",
-     "start": 121.172,
-     "end": 121.329
+     "start": 90.446,
+     "end": 90.593
     },
     {
      "word": "très",
-     "start": 121.329,
-     "end": 121.643
+     "start": 90.593,
+     "end": 90.824
     },
     {
      "word": "content,",
-     "start": 121.643,
-     "end": 122.205
+     "start": 90.824,
+     "end": 91.456
     },
     {
      "word": "jusqu'à",
-     "start": 122.205,
-     "end": 122.697
+     "start": 91.456,
+     "end": 91.982
     },
     {
      "word": "ce",
-     "start": 122.697,
-     "end": 122.838
+     "start": 91.982,
+     "end": 92.066
     },
     {
      "word": "qu'elle",
-     "start": 122.838,
-     "end": 123.34
+     "start": 92.066,
+     "end": 92.192
     },
     {
      "word": "te",
-     "start": 123.34,
-     "end": 123.484
+     "start": 92.192,
+     "end": 92.318
     },
     {
      "word": "serve",
-     "start": 123.484,
-     "end": 123.843
+     "start": 92.318,
+     "end": 92.55
     },
     {
      "word": "le",
-     "start": 123.843,
-     "end": 123.994
+     "start": 92.55,
+     "end": 92.697
     },
     {
      "word": "thé",
-     "start": 123.994,
-     "end": 124.221
+     "start": 92.697,
+     "end": 92.823
     },
     {
      "word": "juste",
-     "start": 124.221,
-     "end": 124.598
+     "start": 92.823,
+     "end": 93.181
     },
     {
      "word": "à",
-     "start": 124.598,
-     "end": 124.679
+     "start": 93.181,
+     "end": 93.349
     },
     {
      "word": "côté",
-     "start": 124.679,
-     "end": 125.002
+     "start": 93.349,
+     "end": 93.539
     },
     {
      "word": "de",
-     "start": 125.002,
-     "end": 125.164
+     "start": 93.539,
+     "end": 93.644
     },
     {
      "word": "la",
-     "start": 125.164,
-     "end": 125.31
+     "start": 93.644,
+     "end": 93.77
     },
     {
      "word": "tasse.",
-     "start": 125.31,
-     "end": 125.75
+     "start": 93.77,
+     "end": 94.044
     },
     {
      "word": "Elle",
-     "start": 125.75,
-     "end": 126.044
+     "start": 94.044,
+     "end": 94.273
     },
     {
      "word": "n'a",
-     "start": 126.044,
-     "end": 126.27
+     "start": 94.273,
+     "end": 94.387
     },
     {
      "word": "pas",
-     "start": 126.27,
-     "end": 126.496
+     "start": 94.387,
+     "end": 94.482
     },
     {
      "word": "peur",
-     "start": 126.496,
-     "end": 126.798
+     "start": 94.482,
+     "end": 94.616
     },
     {
      "word": "de",
-     "start": 126.798,
-     "end": 126.952
+     "start": 94.616,
+     "end": 94.73
     },
     {
      "word": "ta",
-     "start": 126.952,
-     "end": 127.105
+     "start": 94.73,
+     "end": 94.826
     },
     {
      "word": "tête,",
-     "start": 127.105,
-     "end": 127.49
+     "start": 94.826,
+     "end": 95.207
     },
     {
      "word": "parce",
-     "start": 127.49,
-     "end": 127.849
+     "start": 95.207,
+     "end": 95.474
     },
     {
      "word": "qu'elle",
-     "start": 127.849,
-     "end": 128.352
+     "start": 95.474,
+     "end": 95.645
     },
     {
      "word": "ne",
-     "start": 128.352,
-     "end": 128.495
+     "start": 95.645,
+     "end": 95.721
     },
     {
      "word": "la",
-     "start": 128.495,
-     "end": 128.646
+     "start": 95.721,
+     "end": 95.817
     },
     {
      "word": "voit",
-     "start": 128.646,
-     "end": 128.948
+     "start": 95.817,
+     "end": 95.931
     },
     {
      "word": "pas.",
-     "start": 128.948,
-     "end": 129.25
+     "start": 95.931,
+     "end": 96.16
     }
    ]
   },
   {
    "who": "rose",
    "text": "Excusez-moi, je n'y vois presque plus rien. Vous êtes brun ?",
-   "start": 129.5,
-   "end": 133.029,
+   "start": 96.41,
+   "end": 99.42,
    "words": [
     {
      "word": "Excusez-moi,",
-     "start": 129.5,
-     "end": 130.33
+     "start": 96.41,
+     "end": 97.436
     },
     {
      "word": "je",
-     "start": 130.33,
-     "end": 130.469
+     "start": 97.436,
+     "end": 97.569
     },
     {
      "word": "n'y",
-     "start": 130.469,
-     "end": 130.676
+     "start": 97.569,
+     "end": 97.768
     },
     {
      "word": "vois",
-     "start": 130.676,
-     "end": 130.957
+     "start": 97.768,
+     "end": 97.856
     },
     {
      "word": "presque",
-     "start": 130.957,
-     "end": 131.448
+     "start": 97.856,
+     "end": 98.276
     },
     {
      "word": "plus",
-     "start": 131.448,
-     "end": 131.729
+     "start": 98.276,
+     "end": 98.519
     },
     {
      "word": "rien.",
-     "start": 131.729,
-     "end": 132.086
+     "start": 98.519,
+     "end": 98.811
     },
     {
      "word": "Vous",
-     "start": 132.086,
-     "end": 132.372
+     "start": 98.811,
+     "end": 99.096
     },
     {
      "word": "êtes",
-     "start": 132.372,
-     "end": 132.658
+     "start": 99.096,
+     "end": 99.238
     },
     {
      "word": "brun ?",
-     "start": 132.658,
-     "end": 132.955
+     "start": 99.238,
+     "end": 99.384
     }
    ]
   },
   {
    "who": "hero",
    "text": "Oui, madame. Mais je suis de l'autre côté.",
-   "start": 133.279,
-   "end": 135.75,
+   "start": 99.67,
+   "end": 101.83,
    "words": [
     {
      "word": "Oui,",
-     "start": 133.279,
-     "end": 133.559
+     "start": 99.67,
+     "end": 100.014
     },
     {
      "word": "madame.",
-     "start": 133.559,
-     "end": 134.049
+     "start": 100.014,
+     "end": 100.368
     },
     {
      "word": "Mais",
-     "start": 134.049,
-     "end": 134.329
+     "start": 100.368,
+     "end": 100.674
     },
     {
      "word": "je",
-     "start": 134.329,
-     "end": 134.484
+     "start": 100.674,
+     "end": 101.075
     },
     {
      "word": "suis",
-     "start": 134.484,
-     "end": 134.792
+     "start": 101.075,
+     "end": 101.228
     },
     {
      "word": "de",
-     "start": 134.792,
-     "end": 134.947
+     "start": 101.228,
+     "end": 101.323
     },
     {
      "word": "l'autre",
-     "start": 134.947,
-     "end": 135.415
+     "start": 101.323,
+     "end": 101.476
     },
     {
      "word": "côté.",
-     "start": 135.415,
-     "end": 135.75
+     "start": 101.476,
+     "end": 101.83
     }
    ]
   },
   {
    "who": "narr",
    "text": "Dans sa cuisine, il fait douze degrés, alors elle garde son manteau.",
-   "start": 136.0,
-   "end": 140.0,
+   "start": 102.08,
+   "end": 105.57,
    "words": [
     {
      "word": "Dans",
-     "start": 136.0,
-     "end": 136.281
+     "start": 102.08,
+     "end": 102.213
     },
     {
      "word": "sa",
-     "start": 136.281,
-     "end": 136.422
+     "start": 102.213,
+     "end": 102.357
     },
     {
      "word": "cuisine,",
-     "start": 136.422,
-     "end": 136.984
+     "start": 102.357,
+     "end": 103.014
     },
     {
      "word": "il",
-     "start": 136.984,
-     "end": 137.13
+     "start": 103.014,
+     "end": 103.075
     },
     {
      "word": "fait",
-     "start": 137.13,
-     "end": 137.421
+     "start": 103.075,
+     "end": 103.299
     },
     {
      "word": "douze",
-     "start": 137.421,
-     "end": 137.784
+     "start": 103.299,
+     "end": 103.568
     },
     {
      "word": "degrés,",
-     "start": 137.784,
-     "end": 138.269
+     "start": 103.568,
+     "end": 104.327
     },
     {
      "word": "alors",
-     "start": 138.269,
-     "end": 138.615
+     "start": 104.327,
+     "end": 104.492
     },
     {
      "word": "elle",
-     "start": 138.615,
-     "end": 138.892
+     "start": 104.492,
+     "end": 104.82
     },
     {
      "word": "garde",
-     "start": 138.892,
-     "end": 139.238
+     "start": 104.82,
+     "end": 105.066
     },
     {
      "word": "son",
-     "start": 139.238,
-     "end": 139.446
+     "start": 105.066,
+     "end": 105.251
     },
     {
      "word": "manteau.",
-     "start": 139.446,
-     "end": 140.0
+     "start": 105.251,
+     "end": 105.57
     }
    ]
   },
   {
    "who": "hero",
    "text": "Votre chauffage est en panne ?",
-   "start": 140.25,
-   "end": 142.014,
+   "start": 105.82,
+   "end": 107.0,
    "words": [
     {
      "word": "Votre",
-     "start": 140.25,
-     "end": 140.59
+     "start": 105.82,
+     "end": 106.091
     },
     {
      "word": "chauffage",
-     "start": 140.59,
-     "end": 141.202
+     "start": 106.091,
+     "end": 106.415
     },
     {
      "word": "est",
-     "start": 141.202,
-     "end": 141.406
+     "start": 106.415,
+     "end": 106.524
     },
     {
      "word": "en",
-     "start": 141.406,
-     "end": 141.558
+     "start": 106.524,
+     "end": 106.675
     },
     {
      "word": "panne ?",
-     "start": 141.558,
-     "end": 141.938
+     "start": 106.675,
+     "end": 106.946
     }
    ]
   },
   {
    "who": "rose",
    "text": "Non, je l'ai coupé. Avec ma retraite, c'est le chauffage ou l'enveloppe. Et il vaut mieux avoir froid que de voir Didier revenir.",
-   "start": 142.264,
-   "end": 149.853,
+   "start": 107.25,
+   "end": 113.58,
    "words": [
     {
      "word": "Non,",
-     "start": 142.264,
-     "end": 142.563
+     "start": 107.25,
+     "end": 107.864
     },
     {
      "word": "je",
-     "start": 142.563,
-     "end": 142.712
+     "start": 107.864,
+     "end": 108.043
     },
     {
      "word": "l'ai",
-     "start": 142.712,
-     "end": 143.011
+     "start": 108.043,
+     "end": 108.222
     },
     {
      "word": "coupé.",
-     "start": 143.011,
-     "end": 143.446
+     "start": 108.222,
+     "end": 108.727
     },
     {
      "word": "Avec",
-     "start": 143.446,
-     "end": 143.736
+     "start": 108.727,
+     "end": 109.051
     },
     {
      "word": "ma",
-     "start": 143.736,
-     "end": 143.882
+     "start": 109.051,
+     "end": 109.209
     },
     {
      "word": "retraite,",
-     "start": 143.882,
-     "end": 144.511
+     "start": 109.209,
+     "end": 109.798
     },
     {
      "word": "c'est",
-     "start": 144.511,
-     "end": 144.861
+     "start": 109.798,
+     "end": 110.093
     },
     {
      "word": "le",
-     "start": 144.861,
-     "end": 145.001
+     "start": 110.093,
+     "end": 110.133
     },
     {
      "word": "chauffage",
-     "start": 145.001,
-     "end": 145.61
+     "start": 110.133,
+     "end": 110.526
     },
     {
      "word": "ou",
-     "start": 145.61,
-     "end": 145.745
+     "start": 110.526,
+     "end": 110.644
     },
     {
      "word": "l'enveloppe.",
-     "start": 145.745,
-     "end": 146.556
+     "start": 110.644,
+     "end": 111.07
     },
     {
      "word": "Et",
-     "start": 146.556,
-     "end": 146.712
+     "start": 111.07,
+     "end": 111.289
     },
     {
      "word": "il",
-     "start": 146.712,
-     "end": 146.867
+     "start": 111.289,
+     "end": 111.407
     },
     {
      "word": "vaut",
-     "start": 146.867,
-     "end": 147.178
+     "start": 111.407,
+     "end": 111.545
     },
     {
      "word": "mieux",
-     "start": 147.178,
-     "end": 147.531
+     "start": 111.545,
+     "end": 111.683
     },
     {
      "word": "avoir",
-     "start": 147.531,
-     "end": 147.883
+     "start": 111.683,
+     "end": 111.899
     },
     {
      "word": "froid",
-     "start": 147.883,
-     "end": 148.235
+     "start": 111.899,
+     "end": 112.292
     },
     {
      "word": "que",
-     "start": 148.235,
-     "end": 148.464
+     "start": 112.292,
+     "end": 112.548
     },
     {
      "word": "de",
-     "start": 148.464,
-     "end": 148.616
+     "start": 112.548,
+     "end": 112.646
     },
     {
      "word": "voir",
-     "start": 148.616,
-     "end": 148.92
+     "start": 112.646,
+     "end": 112.843
     },
     {
      "word": "Didier",
-     "start": 148.92,
-     "end": 149.32
+     "start": 112.843,
+     "end": 113.118
     },
     {
      "word": "revenir.",
-     "start": 149.32,
-     "end": 149.853
+     "start": 113.118,
+     "end": 113.58
     }
    ]
   },
   {
    "who": "narr",
    "text": "Dans ta sacoche, il y a toujours les trente enveloppes, parce que personne n'a osé les reprendre. Et chacune, c'est le chauffage de quelqu'un.",
-   "start": 150.103,
-   "end": 158.456,
+   "start": 113.83,
+   "end": 119.59,
    "words": [
     {
      "word": "Dans",
-     "start": 150.103,
-     "end": 150.385
+     "start": 113.83,
+     "end": 113.97
     },
     {
      "word": "ta",
-     "start": 150.385,
-     "end": 150.527
+     "start": 113.97,
+     "end": 114.099
     },
     {
      "word": "sacoche,",
-     "start": 150.527,
-     "end": 151.093
+     "start": 114.099,
+     "end": 114.916
     },
     {
      "word": "il",
-     "start": 151.093,
-     "end": 151.278
+     "start": 114.916,
+     "end": 114.981
     },
     {
      "word": "y",
-     "start": 151.278,
-     "end": 151.371
+     "start": 114.981,
+     "end": 115.067
     },
     {
      "word": "a",
-     "start": 151.371,
-     "end": 151.464
+     "start": 115.067,
+     "end": 115.11
     },
     {
      "word": "toujours",
-     "start": 151.464,
-     "end": 152.017
+     "start": 115.11,
+     "end": 115.368
     },
     {
      "word": "les",
-     "start": 152.017,
-     "end": 152.225
+     "start": 115.368,
+     "end": 115.509
     },
     {
      "word": "trente",
-     "start": 152.225,
-     "end": 152.639
+     "start": 115.509,
+     "end": 115.755
     },
     {
      "word": "enveloppes,",
-     "start": 152.639,
-     "end": 153.392
+     "start": 115.755,
+     "end": 116.379
     },
     {
      "word": "parce",
-     "start": 153.392,
-     "end": 153.734
+     "start": 116.379,
+     "end": 116.651
     },
     {
      "word": "que",
-     "start": 153.734,
-     "end": 153.939
+     "start": 116.651,
+     "end": 116.756
     },
     {
      "word": "personne",
-     "start": 153.939,
-     "end": 154.505
+     "start": 116.756,
+     "end": 117.154
     },
     {
      "word": "n'a",
-     "start": 154.505,
-     "end": 154.717
+     "start": 117.154,
+     "end": 117.343
     },
     {
      "word": "osé",
-     "start": 154.717,
-     "end": 154.929
+     "start": 117.343,
+     "end": 117.552
     },
     {
      "word": "les",
-     "start": 154.929,
-     "end": 155.139
+     "start": 117.552,
+     "end": 117.636
     },
     {
      "word": "reprendre.",
-     "start": 155.139,
-     "end": 155.84
+     "start": 117.636,
+     "end": 117.883
     },
     {
      "word": "Et",
-     "start": 155.84,
-     "end": 155.981
+     "start": 117.883,
+     "end": 118.155
     },
     {
      "word": "chacune,",
-     "start": 155.981,
-     "end": 156.542
+     "start": 118.155,
+     "end": 118.664
     },
     {
      "word": "c'est",
-     "start": 156.542,
-     "end": 156.892
+     "start": 118.664,
+     "end": 118.882
     },
     {
      "word": "le",
-     "start": 156.892,
-     "end": 157.032
+     "start": 118.882,
+     "end": 118.936
     },
     {
      "word": "chauffage",
-     "start": 157.032,
-     "end": 157.642
+     "start": 118.936,
+     "end": 119.209
     },
     {
      "word": "de",
-     "start": 157.642,
-     "end": 157.778
+     "start": 119.209,
+     "end": 119.299
     },
     {
      "word": "quelqu'un.",
-     "start": 157.778,
-     "end": 158.456
+     "start": 119.299,
+     "end": 119.59
     }
    ]
   },
   {
    "who": "hero",
    "text": "Didier ? Mon père aussi, il s'appelle Didier. C'est qui, le vôtre ?",
-   "start": 158.706,
-   "end": 162.647,
+   "start": 119.84,
+   "end": 122.58,
    "words": [
     {
      "word": "Didier ?",
-     "start": 158.706,
-     "end": 159.156
+     "start": 119.84,
+     "end": 120.263
     },
     {
      "word": "Mon",
-     "start": 159.231,
-     "end": 159.456
+     "start": 120.334,
+     "end": 120.669
     },
     {
      "word": "père",
-     "start": 159.456,
-     "end": 159.748
+     "start": 120.669,
+     "end": 120.807
     },
     {
      "word": "aussi,",
-     "start": 159.748,
-     "end": 160.186
+     "start": 120.807,
+     "end": 121.181
     },
     {
      "word": "il",
-     "start": 160.186,
-     "end": 160.332
+     "start": 121.181,
+     "end": 121.299
     },
     {
      "word": "s'appelle",
-     "start": 160.332,
-     "end": 160.949
+     "start": 121.299,
+     "end": 121.535
     },
     {
      "word": "Didier.",
-     "start": 160.949,
-     "end": 161.428
+     "start": 121.535,
+     "end": 121.857
     },
     {
      "word": "C'est",
-     "start": 161.428,
-     "end": 161.771
+     "start": 121.857,
+     "end": 122.139
     },
     {
      "word": "qui,",
-     "start": 161.771,
-     "end": 162.067
+     "start": 122.139,
+     "end": 122.227
     },
     {
      "word": "le",
-     "start": 162.067,
-     "end": 162.215
+     "start": 122.227,
+     "end": 122.351
     },
     {
      "word": "vôtre ?",
-     "start": 162.215,
-     "end": 162.584
+     "start": 122.351,
+     "end": 122.542
     }
    ]
   },
   {
    "who": "rose",
    "text": "Chut ! C'est interdit d'en parler ! Monsieur Vasseur dit que s'il nous entend, il commencera par notre maison.",
-   "start": 162.897,
-   "end": 169.367,
+   "start": 122.83,
+   "end": 128.34,
    "words": [
     {
      "word": "Chut !",
-     "start": 162.897,
-     "end": 163.195
+     "start": 122.83,
+     "end": 123.262
     },
     {
      "word": "C'est",
-     "start": 163.27,
-     "end": 163.643
+     "start": 123.37,
+     "end": 123.743
     },
     {
      "word": "interdit",
-     "start": 163.643,
-     "end": 164.196
+     "start": 123.743,
+     "end": 124.117
     },
     {
      "word": "d'en",
-     "start": 164.196,
-     "end": 164.473
+     "start": 124.117,
+     "end": 124.303
     },
     {
      "word": "parler !",
-     "start": 164.473,
-     "end": 164.888
+     "start": 124.303,
+     "end": 124.855
     },
     {
      "word": "Monsieur",
-     "start": 164.958,
-     "end": 165.518
+     "start": 124.947,
+     "end": 125.362
     },
     {
      "word": "Vasseur",
-     "start": 165.518,
-     "end": 166.008
+     "start": 125.362,
+     "end": 125.777
     },
     {
      "word": "dit",
-     "start": 166.008,
-     "end": 166.232
+     "start": 125.777,
+     "end": 125.922
     },
     {
      "word": "que",
-     "start": 166.232,
-     "end": 166.456
+     "start": 125.922,
+     "end": 126.067
     },
     {
      "word": "s'il",
-     "start": 166.456,
-     "end": 166.754
+     "start": 126.067,
+     "end": 126.316
     },
     {
      "word": "nous",
-     "start": 166.754,
-     "end": 167.041
+     "start": 126.316,
+     "end": 126.482
     },
     {
      "word": "entend,",
-     "start": 167.041,
-     "end": 167.544
+     "start": 126.482,
+     "end": 126.939
     },
     {
      "word": "il",
-     "start": 167.544,
-     "end": 167.687
+     "start": 126.939,
+     "end": 127.209
     },
     {
      "word": "commencera",
-     "start": 167.687,
-     "end": 168.379
+     "start": 127.209,
+     "end": 127.665
     },
     {
      "word": "par",
-     "start": 168.379,
-     "end": 168.586
+     "start": 127.665,
+     "end": 127.811
     },
     {
      "word": "notre",
-     "start": 168.586,
-     "end": 168.932
+     "start": 127.811,
+     "end": 128.018
     },
     {
      "word": "maison.",
-     "start": 168.932,
-     "end": 169.367
+     "start": 128.018,
+     "end": 128.34
     }
    ]
   },
   {
    "who": "narr",
    "text": "Voilà pourquoi personne ne te répondait. Mais madame Rose est toute seule depuis longtemps, et elle a très envie de parler.",
-   "start": 169.617,
-   "end": 176.853,
+   "start": 128.59,
+   "end": 133.58,
    "words": [
     {
      "word": "Voilà",
-     "start": 169.617,
-     "end": 169.956
+     "start": 128.59,
+     "end": 128.863
     },
     {
      "word": "pourquoi",
-     "start": 169.956,
-     "end": 170.498
+     "start": 128.863,
+     "end": 129.213
     },
     {
      "word": "personne",
-     "start": 170.498,
-     "end": 171.04
+     "start": 129.213,
+     "end": 129.607
     },
     {
      "word": "ne",
-     "start": 171.04,
-     "end": 171.181
+     "start": 129.607,
+     "end": 129.782
     },
     {
      "word": "te",
-     "start": 171.181,
-     "end": 171.322
+     "start": 129.782,
+     "end": 129.892
     },
     {
      "word": "répondait.",
-     "start": 171.322,
-     "end": 172.029
+     "start": 129.892,
+     "end": 130.39
     },
     {
      "word": "Mais",
-     "start": 172.029,
-     "end": 172.312
+     "start": 130.39,
+     "end": 130.658
     },
     {
      "word": "madame",
-     "start": 172.312,
-     "end": 172.736
+     "start": 130.658,
+     "end": 131.033
     },
     {
      "word": "Rose",
-     "start": 172.736,
-     "end": 173.019
+     "start": 131.033,
+     "end": 131.269
     },
     {
      "word": "est",
-     "start": 173.019,
-     "end": 173.233
+     "start": 131.269,
+     "end": 131.398
     },
     {
      "word": "toute",
-     "start": 173.233,
-     "end": 173.589
+     "start": 131.398,
+     "end": 131.548
     },
     {
      "word": "seule",
-     "start": 173.589,
-     "end": 173.946
+     "start": 131.548,
+     "end": 131.827
     },
     {
      "word": "depuis",
-     "start": 173.946,
-     "end": 174.358
+     "start": 131.827,
+     "end": 132.041
     },
     {
      "word": "longtemps,",
-     "start": 174.358,
-     "end": 175.046
+     "start": 132.041,
+     "end": 132.336
     },
     {
      "word": "et",
-     "start": 175.046,
-     "end": 175.183
+     "start": 132.336,
+     "end": 132.644
     },
     {
      "word": "elle",
-     "start": 175.183,
-     "end": 175.485
+     "start": 132.644,
+     "end": 132.746
     },
     {
      "word": "a",
-     "start": 175.485,
-     "end": 175.561
+     "start": 132.746,
+     "end": 132.832
     },
     {
      "word": "très",
-     "start": 175.561,
-     "end": 175.863
+     "start": 132.832,
+     "end": 133.02
     },
     {
      "word": "envie",
-     "start": 175.863,
-     "end": 176.217
+     "start": 133.02,
+     "end": 133.259
     },
     {
      "word": "de",
-     "start": 176.217,
-     "end": 176.358
+     "start": 133.259,
+     "end": 133.328
     },
     {
      "word": "parler.",
-     "start": 176.358,
-     "end": 176.853
+     "start": 133.328,
+     "end": 133.58
     }
    ]
   },
   {
    "who": "rose",
    "text": "Il y a vingt ans, le soir du bal, Didier a mis le feu à la salle des fêtes, et il est parti avec la caisse. Il avait dix-neuf ans.",
-   "start": 177.103,
-   "end": 184.75,
+   "start": 133.83,
+   "end": 140.21,
    "words": [
     {
      "word": "Il",
-     "start": 177.103,
-     "end": 177.292
+     "start": 133.83,
+     "end": 133.924
     },
     {
      "word": "y",
-     "start": 177.292,
-     "end": 177.387
+     "start": 133.924,
+     "end": 134.029
     },
     {
      "word": "a",
-     "start": 177.387,
-     "end": 177.482
+     "start": 134.029,
+     "end": 134.087
     },
     {
      "word": "vingt",
-     "start": 177.482,
-     "end": 177.855
+     "start": 134.087,
+     "end": 134.26
     },
     {
      "word": "ans,",
-     "start": 177.855,
-     "end": 178.154
+     "start": 134.26,
+     "end": 134.911
     },
     {
      "word": "le",
-     "start": 178.154,
-     "end": 178.303
+     "start": 134.911,
+     "end": 134.973
     },
     {
      "word": "soir",
-     "start": 178.303,
-     "end": 178.607
+     "start": 134.973,
+     "end": 135.246
     },
     {
      "word": "du",
-     "start": 178.607,
-     "end": 178.758
+     "start": 135.246,
+     "end": 135.414
     },
     {
      "word": "bal,",
-     "start": 178.758,
-     "end": 179.062
+     "start": 135.414,
+     "end": 135.951
     },
     {
      "word": "Didier",
-     "start": 179.062,
-     "end": 179.517
+     "start": 135.951,
+     "end": 136.308
     },
     {
      "word": "a",
-     "start": 179.517,
-     "end": 179.593
+     "start": 136.308,
+     "end": 136.476
     },
     {
      "word": "mis",
-     "start": 179.593,
-     "end": 179.82
+     "start": 136.476,
+     "end": 136.581
     },
     {
      "word": "le",
-     "start": 179.82,
-     "end": 179.989
+     "start": 136.581,
+     "end": 136.686
     },
     {
      "word": "feu",
-     "start": 179.989,
-     "end": 180.242
+     "start": 136.686,
+     "end": 136.896
     },
     {
      "word": "à",
-     "start": 180.242,
-     "end": 180.326
+     "start": 136.896,
+     "end": 137.022
     },
     {
      "word": "la",
-     "start": 180.326,
-     "end": 180.477
+     "start": 137.022,
+     "end": 137.126
     },
     {
      "word": "salle",
-     "start": 180.477,
-     "end": 180.857
+     "start": 137.126,
+     "end": 137.315
     },
     {
      "word": "des",
-     "start": 180.857,
-     "end": 181.084
+     "start": 137.315,
+     "end": 137.462
     },
     {
      "word": "fêtes,",
-     "start": 181.084,
-     "end": 181.539
+     "start": 137.462,
+     "end": 137.798
     },
     {
      "word": "et",
-     "start": 181.539,
-     "end": 181.691
+     "start": 137.798,
+     "end": 138.17
     },
     {
      "word": "il",
-     "start": 181.691,
-     "end": 181.843
+     "start": 138.17,
+     "end": 138.315
     },
     {
      "word": "est",
-     "start": 181.843,
-     "end": 182.064
+     "start": 138.315,
+     "end": 138.418
     },
     {
      "word": "parti",
-     "start": 182.064,
-     "end": 182.432
+     "start": 138.418,
+     "end": 138.707
     },
     {
      "word": "avec",
-     "start": 182.432,
-     "end": 182.727
+     "start": 138.707,
+     "end": 138.935
     },
     {
      "word": "la",
-     "start": 182.727,
-     "end": 182.877
+     "start": 138.935,
+     "end": 139.1
     },
     {
      "word": "caisse.",
-     "start": 182.877,
-     "end": 183.4
+     "start": 139.1,
+     "end": 139.376
     },
     {
      "word": "Il",
-     "start": 183.4,
-     "end": 183.549
+     "start": 139.376,
+     "end": 139.626
     },
     {
      "word": "avait",
-     "start": 183.549,
-     "end": 183.902
+     "start": 139.626,
+     "end": 139.793
     },
     {
      "word": "dix-neuf",
-     "start": 183.902,
-     "end": 184.467
+     "start": 139.793,
+     "end": 140.043
     },
     {
      "word": "ans.",
-     "start": 184.467,
-     "end": 184.75
+     "start": 140.043,
+     "end": 140.21
     }
    ]
   },
   {
    "who": "rose",
    "text": "Depuis, il veut cinquante euros par maison, tous les mois, ou il revient brûler le reste. On porte tout à la mairie, et monsieur Vasseur le lui envoie.",
-   "start": 185.0,
-   "end": 193.882,
+   "start": 140.46,
+   "end": 147.61,
    "words": [
     {
      "word": "Depuis,",
-     "start": 185.0,
-     "end": 185.505
+     "start": 140.46,
+     "end": 141.08
     },
     {
      "word": "il",
-     "start": 185.505,
-     "end": 185.649
+     "start": 141.08,
+     "end": 141.211
     },
     {
      "word": "veut",
-     "start": 185.649,
-     "end": 185.938
+     "start": 141.211,
+     "end": 141.398
     },
     {
      "word": "cinquante",
-     "start": 185.938,
-     "end": 186.567
+     "start": 141.398,
+     "end": 141.772
     },
     {
      "word": "euros",
-     "start": 186.567,
-     "end": 186.917
+     "start": 141.772,
+     "end": 142.053
     },
     {
      "word": "par",
-     "start": 186.917,
-     "end": 187.126
+     "start": 142.053,
+     "end": 142.233
     },
     {
      "word": "maison,",
-     "start": 187.126,
-     "end": 187.627
+     "start": 142.233,
+     "end": 142.654
     },
     {
      "word": "tous",
-     "start": 187.627,
-     "end": 187.913
+     "start": 142.654,
+     "end": 142.855
     },
     {
      "word": "les",
-     "start": 187.913,
-     "end": 188.127
+     "start": 142.855,
+     "end": 143.015
     },
     {
      "word": "mois,",
-     "start": 188.127,
-     "end": 188.51
+     "start": 143.015,
+     "end": 143.456
     },
     {
      "word": "ou",
-     "start": 188.51,
-     "end": 188.662
+     "start": 143.456,
+     "end": 143.637
     },
     {
      "word": "il",
-     "start": 188.662,
-     "end": 188.815
+     "start": 143.637,
+     "end": 143.757
     },
     {
      "word": "revient",
-     "start": 188.815,
-     "end": 189.312
+     "start": 143.757,
+     "end": 144.037
     },
     {
      "word": "brûler",
-     "start": 189.312,
-     "end": 189.737
+     "start": 144.037,
+     "end": 144.378
     },
     {
      "word": "le",
-     "start": 189.737,
-     "end": 189.879
+     "start": 144.378,
+     "end": 144.478
     },
     {
      "word": "reste.",
-     "start": 189.879,
-     "end": 190.312
+     "start": 144.478,
+     "end": 144.93
     },
     {
      "word": "On",
-     "start": 190.312,
-     "end": 190.456
+     "start": 144.93,
+     "end": 145.106
     },
     {
      "word": "porte",
-     "start": 190.456,
-     "end": 190.817
+     "start": 145.106,
+     "end": 145.418
     },
     {
      "word": "tout",
-     "start": 190.817,
-     "end": 191.139
+     "start": 145.418,
+     "end": 145.706
     },
     {
      "word": "à",
-     "start": 191.139,
-     "end": 191.219
+     "start": 145.706,
+     "end": 145.826
     },
     {
      "word": "la",
-     "start": 191.219,
-     "end": 191.38
+     "start": 145.826,
+     "end": 145.994
     },
     {
      "word": "mairie,",
-     "start": 191.38,
-     "end": 191.869
+     "start": 145.994,
+     "end": 146.282
     },
     {
      "word": "et",
-     "start": 191.869,
-     "end": 192.009
+     "start": 146.282,
+     "end": 146.406
     },
     {
      "word": "monsieur",
-     "start": 192.009,
-     "end": 192.568
+     "start": 146.406,
+     "end": 146.778
     },
     {
      "word": "Vasseur",
-     "start": 192.568,
-     "end": 193.079
+     "start": 146.778,
+     "end": 147.096
     },
     {
      "word": "le",
-     "start": 193.079,
-     "end": 193.225
+     "start": 147.096,
+     "end": 147.185
     },
     {
      "word": "lui",
-     "start": 193.225,
-     "end": 193.444
+     "start": 147.185,
+     "end": 147.327
     },
     {
      "word": "envoie.",
-     "start": 193.444,
-     "end": 193.882
+     "start": 147.327,
+     "end": 147.61
     }
    ]
   },
   {
    "who": "hero",
    "text": "Et dimanche, il se passe quoi ?",
-   "start": 194.132,
-   "end": 195.956,
+   "start": 147.86,
+   "end": 149.47,
    "words": [
     {
      "word": "Et",
-     "start": 194.132,
-     "end": 194.277
+     "start": 147.86,
+     "end": 148.009
     },
     {
      "word": "dimanche,",
-     "start": 194.277,
-     "end": 194.93
+     "start": 148.009,
+     "end": 148.811
     },
     {
      "word": "il",
-     "start": 194.93,
-     "end": 195.075
+     "start": 148.811,
+     "end": 148.983
     },
     {
      "word": "se",
-     "start": 195.075,
-     "end": 195.224
+     "start": 148.983,
+     "end": 149.098
     },
     {
      "word": "passe",
-     "start": 195.224,
-     "end": 195.595
+     "start": 149.098,
+     "end": 149.232
     },
     {
      "word": "quoi ?",
-     "start": 195.595,
-     "end": 195.893
+     "start": 149.232,
+     "end": 149.422
     }
    ]
   },
   {
    "who": "rose",
    "text": "Hier soir, monsieur Vasseur a téléphoné à tout le monde. Didier est revenu, il est passé le voir à la mairie, et maintenant, il veut mille euros par maison.",
-   "start": 196.206,
-   "end": 205.382,
+   "start": 149.72,
+   "end": 157.55,
    "words": [
     {
      "word": "Hier",
-     "start": 196.206,
-     "end": 196.485
+     "start": 149.72,
+     "end": 149.847
     },
     {
      "word": "soir,",
-     "start": 196.485,
-     "end": 196.833
+     "start": 149.847,
+     "end": 150.2
     },
     {
      "word": "monsieur",
-     "start": 196.833,
-     "end": 197.392
+     "start": 150.2,
+     "end": 150.728
     },
     {
      "word": "Vasseur",
-     "start": 197.392,
-     "end": 197.88
+     "start": 150.728,
+     "end": 151.061
     },
     {
      "word": "a",
-     "start": 197.88,
-     "end": 197.95
+     "start": 151.061,
+     "end": 151.139
     },
     {
      "word": "téléphoné",
-     "start": 197.95,
-     "end": 198.578
+     "start": 151.139,
+     "end": 151.589
     },
     {
      "word": "à",
-     "start": 198.578,
-     "end": 198.658
+     "start": 151.589,
+     "end": 151.687
     },
     {
      "word": "tout",
-     "start": 198.658,
-     "end": 198.979
+     "start": 151.687,
+     "end": 151.903
     },
     {
      "word": "le",
-     "start": 198.979,
-     "end": 199.139
+     "start": 151.903,
+     "end": 152.02
     },
     {
      "word": "monde.",
-     "start": 199.139,
-     "end": 199.564
+     "start": 152.02,
+     "end": 152.53
     },
     {
      "word": "Didier",
-     "start": 199.564,
-     "end": 199.988
+     "start": 152.53,
+     "end": 152.962
     },
     {
      "word": "est",
-     "start": 199.988,
-     "end": 200.201
+     "start": 152.962,
+     "end": 153.107
     },
     {
      "word": "revenu,",
-     "start": 200.201,
-     "end": 200.711
+     "start": 153.107,
+     "end": 153.766
     },
     {
      "word": "il",
-     "start": 200.711,
-     "end": 200.856
+     "start": 153.766,
+     "end": 153.849
     },
     {
      "word": "est",
-     "start": 200.856,
-     "end": 201.075
+     "start": 153.849,
+     "end": 153.931
     },
     {
      "word": "passé",
-     "start": 201.075,
-     "end": 201.444
+     "start": 153.931,
+     "end": 154.179
     },
     {
      "word": "le",
-     "start": 201.444,
-     "end": 201.591
+     "start": 154.179,
+     "end": 154.282
     },
     {
      "word": "voir",
-     "start": 201.591,
-     "end": 201.886
+     "start": 154.282,
+     "end": 154.447
     },
     {
      "word": "à",
-     "start": 201.886,
-     "end": 201.961
+     "start": 154.447,
+     "end": 154.591
     },
     {
      "word": "la",
-     "start": 201.961,
-     "end": 202.111
+     "start": 154.591,
+     "end": 154.694
     },
     {
      "word": "mairie,",
-     "start": 202.111,
-     "end": 202.635
+     "start": 154.694,
+     "end": 154.983
     },
     {
      "word": "et",
-     "start": 202.635,
-     "end": 202.777
+     "start": 154.983,
+     "end": 155.457
     },
     {
      "word": "maintenant,",
-     "start": 202.777,
-     "end": 203.555
+     "start": 155.457,
+     "end": 155.849
     },
     {
      "word": "il",
-     "start": 203.555,
-     "end": 203.697
+     "start": 155.849,
+     "end": 156.179
     },
     {
      "word": "veut",
-     "start": 203.697,
-     "end": 203.982
+     "start": 156.179,
+     "end": 156.404
     },
     {
      "word": "mille",
-     "start": 203.982,
-     "end": 204.339
+     "start": 156.404,
+     "end": 156.674
     },
     {
      "word": "euros",
-     "start": 204.339,
-     "end": 204.695
+     "start": 156.674,
+     "end": 156.942
     },
     {
      "word": "par",
-     "start": 204.695,
-     "end": 204.901
+     "start": 156.942,
+     "end": 157.148
     },
     {
      "word": "maison.",
-     "start": 204.901,
-     "end": 205.382
+     "start": 157.148,
+     "end": 157.55
     }
    ]
   },
   {
    "who": "narr",
    "text": "Sauf qu'hier soir, à la mairie, il n'y avait personne. À part toi.",
-   "start": 205.632,
-   "end": 209.514,
+   "start": 157.8,
+   "end": 161.18,
    "words": [
     {
      "word": "Sauf",
-     "start": 205.632,
-     "end": 205.914
+     "start": 157.8,
+     "end": 158.055
     },
     {
      "word": "qu'hier",
-     "start": 205.914,
-     "end": 206.407
+     "start": 158.055,
+     "end": 158.319
     },
     {
      "word": "soir,",
-     "start": 206.407,
-     "end": 206.759
+     "start": 158.319,
+     "end": 158.849
     },
     {
      "word": "à",
-     "start": 206.759,
-     "end": 206.834
+     "start": 158.849,
+     "end": 158.951
     },
     {
      "word": "la",
-     "start": 206.834,
-     "end": 206.985
+     "start": 158.951,
+     "end": 159.073
     },
     {
      "word": "mairie,",
-     "start": 206.985,
-     "end": 207.511
+     "start": 159.073,
+     "end": 159.575
     },
     {
      "word": "il",
-     "start": 207.511,
-     "end": 207.661
+     "start": 159.575,
+     "end": 159.648
     },
     {
      "word": "n'y",
-     "start": 207.661,
-     "end": 207.886
+     "start": 159.648,
+     "end": 159.794
     },
     {
      "word": "avait",
-     "start": 207.886,
-     "end": 208.262
+     "start": 159.794,
+     "end": 159.892
     },
     {
      "word": "personne.",
-     "start": 208.262,
-     "end": 208.906
+     "start": 159.892,
+     "end": 160.637
     },
     {
      "word": "À",
-     "start": 208.906,
-     "end": 208.978
+     "start": 160.637,
+     "end": 160.878
     },
     {
      "word": "part",
-     "start": 208.978,
-     "end": 209.264
+     "start": 160.878,
+     "end": 160.969
     },
     {
      "word": "toi.",
-     "start": 209.264,
-     "end": 209.514
+     "start": 160.969,
+     "end": 161.18
     }
    ]
   },
   {
    "who": "hero",
    "text": "Et il est comment, Didier ?",
-   "start": 209.764,
-   "end": 211.353,
+   "start": 161.43,
+   "end": 162.53,
    "words": [
     {
      "word": "Et",
-     "start": 209.764,
-     "end": 209.921
+     "start": 161.43,
+     "end": 161.506
     },
     {
      "word": "il",
-     "start": 209.921,
-     "end": 210.078
+     "start": 161.506,
+     "end": 161.68
     },
     {
      "word": "est",
-     "start": 210.078,
-     "end": 210.314
+     "start": 161.68,
+     "end": 161.745
     },
     {
      "word": "comment,",
-     "start": 210.314,
-     "end": 210.868
+     "start": 161.745,
+     "end": 162.158
     },
     {
      "word": "Didier ?",
-     "start": 210.868,
-     "end": 211.283
+     "start": 162.158,
+     "end": 162.477
     }
    ]
   },
   {
    "who": "rose",
    "text": "Regardez, au mur. Monsieur Vasseur nous a donné sa photo à chacun, pour qu'on le reconnaisse.",
-   "start": 211.603,
-   "end": 217.073,
+   "start": 162.78,
+   "end": 167.04,
    "words": [
     {
      "word": "Regardez,",
-     "start": 211.603,
-     "end": 212.237
+     "start": 162.78,
+     "end": 163.21
     },
     {
      "word": "au",
-     "start": 212.237,
-     "end": 212.378
+     "start": 163.21,
+     "end": 163.491
     },
     {
      "word": "mur.",
-     "start": 212.378,
-     "end": 212.659
+     "start": 163.491,
+     "end": 163.982
     },
     {
      "word": "Monsieur",
-     "start": 212.659,
-     "end": 213.209
+     "start": 163.982,
+     "end": 164.147
     },
     {
      "word": "Vasseur",
-     "start": 213.209,
-     "end": 213.69
+     "start": 164.147,
+     "end": 164.538
     },
     {
      "word": "nous",
-     "start": 213.69,
-     "end": 213.965
+     "start": 164.538,
+     "end": 164.682
     },
     {
      "word": "a",
-     "start": 213.965,
-     "end": 214.043
+     "start": 164.682,
+     "end": 164.826
     },
     {
      "word": "donné",
-     "start": 214.043,
-     "end": 214.431
+     "start": 164.826,
+     "end": 165.012
     },
     {
      "word": "sa",
-     "start": 214.431,
-     "end": 214.586
+     "start": 165.012,
+     "end": 165.176
     },
     {
      "word": "photo",
-     "start": 214.586,
-     "end": 214.945
+     "start": 165.176,
+     "end": 165.444
     },
     {
      "word": "à",
-     "start": 214.945,
-     "end": 215.017
+     "start": 165.444,
+     "end": 165.568
     },
     {
      "word": "chacun,",
-     "start": 215.017,
-     "end": 215.519
+     "start": 165.568,
+     "end": 165.918
     },
     {
      "word": "pour",
-     "start": 215.519,
-     "end": 215.813
+     "start": 165.918,
+     "end": 166.268
     },
     {
      "word": "qu'on",
-     "start": 215.813,
-     "end": 216.18
+     "start": 166.268,
+     "end": 166.432
     },
     {
      "word": "le",
-     "start": 216.18,
-     "end": 216.327
+     "start": 166.432,
+     "end": 166.535
     },
     {
      "word": "reconnaisse.",
-     "start": 216.327,
-     "end": 217.073
+     "start": 166.535,
+     "end": 167.04
     }
    ]
   },
   {
    "who": "narr",
    "text": "C'est le même cadre que dans toutes les maisons, sauf que les autres l'avaient retourné avant de t'ouvrir. Tu t'approches, et sur la photo, c'est toi.",
-   "start": 217.323,
-   "end": 226.147,
+   "start": 167.29,
+   "end": 173.67,
    "words": [
     {
      "word": "C'est",
-     "start": 217.323,
-     "end": 217.69
+     "start": 167.29,
+     "end": 167.471
     },
     {
      "word": "le",
-     "start": 217.69,
-     "end": 217.837
+     "start": 167.471,
+     "end": 167.556
     },
     {
      "word": "même",
-     "start": 217.837,
-     "end": 218.131
+     "start": 167.556,
+     "end": 167.79
     },
     {
      "word": "cadre",
-     "start": 218.131,
-     "end": 218.493
+     "start": 167.79,
+     "end": 168.131
     },
     {
      "word": "que",
-     "start": 218.493,
-     "end": 218.711
+     "start": 168.131,
+     "end": 168.302
     },
     {
      "word": "dans",
-     "start": 218.711,
-     "end": 219.001
+     "start": 168.302,
+     "end": 168.451
     },
     {
      "word": "toutes",
-     "start": 219.001,
-     "end": 219.418
+     "start": 168.451,
+     "end": 168.664
     },
     {
      "word": "les",
-     "start": 219.418,
-     "end": 219.626
+     "start": 168.664,
+     "end": 168.792
     },
     {
      "word": "maisons,",
-     "start": 219.626,
-     "end": 220.181
+     "start": 168.792,
+     "end": 169.238
     },
     {
      "word": "sauf",
-     "start": 220.181,
-     "end": 220.48
+     "start": 169.238,
+     "end": 169.539
     },
     {
      "word": "que",
-     "start": 220.48,
-     "end": 220.703
+     "start": 169.539,
+     "end": 169.625
     },
     {
      "word": "les",
-     "start": 220.703,
-     "end": 220.927
+     "start": 169.625,
+     "end": 169.754
     },
     {
      "word": "autres",
-     "start": 220.927,
-     "end": 221.332
+     "start": 169.754,
+     "end": 169.991
     },
     {
      "word": "l'avaient",
-     "start": 221.332,
-     "end": 221.94
+     "start": 169.991,
+     "end": 170.335
     },
     {
      "word": "retourné",
-     "start": 221.94,
-     "end": 222.481
+     "start": 170.335,
+     "end": 170.723
     },
     {
      "word": "avant",
-     "start": 222.481,
-     "end": 222.83
+     "start": 170.723,
+     "end": 170.916
     },
     {
      "word": "de",
-     "start": 222.83,
-     "end": 222.97
+     "start": 170.916,
+     "end": 171.045
     },
     {
      "word": "t'ouvrir.",
-     "start": 222.97,
-     "end": 223.599
+     "start": 171.045,
+     "end": 171.394
     },
     {
      "word": "Tu",
-     "start": 223.599,
-     "end": 223.739
+     "start": 171.394,
+     "end": 171.682
     },
     {
      "word": "t'approches,",
-     "start": 223.739,
-     "end": 224.578
+     "start": 171.682,
+     "end": 172.225
     },
     {
      "word": "et",
-     "start": 224.578,
-     "end": 224.717
+     "start": 172.225,
+     "end": 172.484
     },
     {
      "word": "sur",
-     "start": 224.717,
-     "end": 224.938
+     "start": 172.484,
+     "end": 172.765
     },
     {
      "word": "la",
-     "start": 224.938,
-     "end": 225.085
+     "start": 172.765,
+     "end": 172.873
     },
     {
      "word": "photo,",
-     "start": 225.085,
-     "end": 225.525
+     "start": 172.873,
+     "end": 173.203
     },
     {
      "word": "c'est",
-     "start": 225.525,
-     "end": 225.87
+     "start": 173.203,
+     "end": 173.489
     },
     {
      "word": "toi.",
-     "start": 225.87,
-     "end": 226.147
+     "start": 173.489,
+     "end": 173.67
     }
    ]
   },
   {
    "who": "narr",
    "text": "C'est ta tête, tes oreilles et ton sourire un peu bête. Voilà pourquoi ils ont peur. Pour eux, Didier est revenu, et en vingt ans, il n'a pas pris une ride.",
-   "start": 226.397,
-   "end": 235.573,
+   "start": 173.92,
+   "end": 181.06,
    "words": [
     {
      "word": "C'est",
-     "start": 226.397,
-     "end": 226.763
+     "start": 173.92,
+     "end": 174.165
     },
     {
      "word": "ta",
-     "start": 226.763,
-     "end": 226.91
+     "start": 174.165,
+     "end": 174.271
     },
     {
      "word": "tête,",
-     "start": 226.91,
-     "end": 227.277
+     "start": 174.271,
+     "end": 174.824
     },
     {
      "word": "tes",
-     "start": 227.277,
-     "end": 227.494
+     "start": 174.824,
+     "end": 174.973
     },
     {
      "word": "oreilles",
-     "start": 227.494,
-     "end": 228.074
+     "start": 174.973,
+     "end": 175.356
     },
     {
      "word": "et",
-     "start": 228.074,
-     "end": 228.219
+     "start": 175.356,
+     "end": 175.484
     },
     {
      "word": "ton",
-     "start": 228.219,
-     "end": 228.439
+     "start": 175.484,
+     "end": 175.718
     },
     {
      "word": "sourire",
-     "start": 228.439,
-     "end": 228.953
+     "start": 175.718,
+     "end": 176.08
     },
     {
      "word": "un",
-     "start": 228.953,
-     "end": 229.099
+     "start": 176.08,
+     "end": 176.186
     },
     {
      "word": "peu",
-     "start": 229.099,
-     "end": 229.317
+     "start": 176.186,
+     "end": 176.271
     },
     {
      "word": "bête.",
-     "start": 229.317,
-     "end": 229.679
+     "start": 176.271,
+     "end": 176.608
     },
     {
      "word": "Voilà",
-     "start": 229.679,
-     "end": 230.042
+     "start": 176.608,
+     "end": 176.997
     },
     {
      "word": "pourquoi",
-     "start": 230.042,
-     "end": 230.617
+     "start": 176.997,
+     "end": 177.307
     },
     {
      "word": "ils",
-     "start": 230.617,
-     "end": 230.832
+     "start": 177.307,
+     "end": 177.443
     },
     {
      "word": "ont",
-     "start": 230.832,
-     "end": 231.048
+     "start": 177.443,
+     "end": 177.56
     },
     {
      "word": "peur.",
-     "start": 231.048,
-     "end": 231.41
+     "start": 177.56,
+     "end": 177.877
     },
     {
      "word": "Pour",
-     "start": 231.41,
-     "end": 231.7
+     "start": 177.877,
+     "end": 178.075
     },
     {
      "word": "eux,",
-     "start": 231.7,
-     "end": 231.991
+     "start": 178.075,
+     "end": 178.43
     },
     {
      "word": "Didier",
-     "start": 231.991,
-     "end": 232.415
+     "start": 178.43,
+     "end": 178.687
     },
     {
      "word": "est",
-     "start": 232.415,
-     "end": 232.627
+     "start": 178.687,
+     "end": 178.806
     },
     {
      "word": "revenu,",
-     "start": 232.627,
-     "end": 233.122
+     "start": 178.806,
+     "end": 179.162
     },
     {
      "word": "et",
-     "start": 233.122,
-     "end": 233.276
+     "start": 179.162,
+     "end": 179.379
     },
     {
      "word": "en",
-     "start": 233.276,
-     "end": 233.429
+     "start": 179.379,
+     "end": 179.491
     },
     {
      "word": "vingt",
-     "start": 233.429,
-     "end": 233.813
+     "start": 179.491,
+     "end": 179.716
     },
     {
      "word": "ans,",
-     "start": 233.813,
-     "end": 234.121
+     "start": 179.716,
+     "end": 180.111
     },
     {
      "word": "il",
-     "start": 234.121,
-     "end": 234.274
+     "start": 180.111,
+     "end": 180.17
     },
     {
      "word": "n'a",
-     "start": 234.274,
-     "end": 234.505
+     "start": 180.17,
+     "end": 180.328
     },
     {
      "word": "pas",
-     "start": 234.505,
-     "end": 234.731
+     "start": 180.328,
+     "end": 180.467
     },
     {
      "word": "pris",
-     "start": 234.731,
-     "end": 235.033
+     "start": 180.467,
+     "end": 180.665
     },
     {
      "word": "une",
-     "start": 235.033,
-     "end": 235.259
+     "start": 180.665,
+     "end": 180.803
     },
     {
      "word": "ride.",
-     "start": 235.259,
-     "end": 235.573
+     "start": 180.803,
+     "end": 181.06
     }
    ]
   },
   {
    "who": "narr",
    "text": "Des Didier, il y en a plein. Mais sur la photo, il porte une écharpe orange à pompons. Et des Didier avec une écharpe orange à pompons, tu n'en connais qu'un.",
-   "start": 235.823,
-   "end": 245.117,
+   "start": 181.31,
+   "end": 188.17,
    "words": [
     {
      "word": "Des",
-     "start": 235.823,
-     "end": 236.043
+     "start": 181.31,
+     "end": 181.443
     },
     {
      "word": "Didier,",
-     "start": 236.043,
-     "end": 236.556
+     "start": 181.443,
+     "end": 182.122
     },
     {
      "word": "il",
-     "start": 236.556,
-     "end": 236.702
+     "start": 182.122,
+     "end": 182.316
     },
     {
      "word": "y",
-     "start": 236.702,
-     "end": 236.796
+     "start": 182.316,
+     "end": 182.365
     },
     {
      "word": "en",
-     "start": 236.796,
-     "end": 236.985
+     "start": 182.365,
+     "end": 182.437
     },
     {
      "word": "a",
-     "start": 236.985,
-     "end": 237.079
+     "start": 182.437,
+     "end": 182.583
     },
     {
      "word": "plein.",
-     "start": 237.079,
-     "end": 237.514
+     "start": 182.583,
+     "end": 182.798
     },
     {
      "word": "Mais",
-     "start": 237.514,
-     "end": 237.804
+     "start": 182.798,
+     "end": 183.132
     },
     {
      "word": "sur",
-     "start": 237.804,
-     "end": 238.021
+     "start": 183.132,
+     "end": 183.373
     },
     {
      "word": "la",
-     "start": 238.021,
-     "end": 238.172
+     "start": 183.373,
+     "end": 183.465
     },
     {
      "word": "photo,",
-     "start": 238.172,
-     "end": 238.624
+     "start": 183.465,
+     "end": 183.947
     },
     {
      "word": "il",
-     "start": 238.624,
-     "end": 238.775
+     "start": 183.947,
+     "end": 184.003
     },
     {
      "word": "porte",
-     "start": 238.775,
-     "end": 239.13
+     "start": 184.003,
+     "end": 184.17
     },
     {
      "word": "une",
-     "start": 239.13,
-     "end": 239.344
+     "start": 184.17,
+     "end": 184.3
     },
     {
      "word": "écharpe",
-     "start": 239.344,
-     "end": 239.842
+     "start": 184.3,
+     "end": 184.559
     },
     {
      "word": "orange",
-     "start": 239.842,
-     "end": 240.269
+     "start": 184.559,
+     "end": 184.782
     },
     {
      "word": "à",
-     "start": 240.269,
-     "end": 240.34
+     "start": 184.782,
+     "end": 184.948
     },
     {
      "word": "pompons.",
-     "start": 240.34,
-     "end": 240.91
+     "start": 184.948,
+     "end": 185.259
     },
     {
      "word": "Et",
-     "start": 240.91,
-     "end": 241.058
+     "start": 185.259,
+     "end": 185.399
     },
     {
      "word": "des",
-     "start": 241.058,
-     "end": 241.281
+     "start": 185.399,
+     "end": 185.558
     },
     {
      "word": "Didier",
-     "start": 241.281,
-     "end": 241.726
+     "start": 185.558,
+     "end": 185.857
     },
     {
      "word": "avec",
-     "start": 241.726,
-     "end": 242.013
+     "start": 185.857,
+     "end": 186.037
     },
     {
      "word": "une",
-     "start": 242.013,
-     "end": 242.229
+     "start": 186.037,
+     "end": 186.196
     },
     {
      "word": "écharpe",
-     "start": 242.229,
-     "end": 242.731
+     "start": 186.196,
+     "end": 186.475
     },
     {
      "word": "orange",
-     "start": 242.731,
-     "end": 243.158
+     "start": 186.475,
+     "end": 186.734
     },
     {
      "word": "à",
-     "start": 243.158,
-     "end": 243.229
+     "start": 186.734,
+     "end": 186.894
     },
     {
      "word": "pompons,",
-     "start": 243.229,
-     "end": 243.798
+     "start": 186.894,
+     "end": 187.392
     },
     {
      "word": "tu",
-     "start": 243.798,
-     "end": 243.943
+     "start": 187.392,
+     "end": 187.572
     },
     {
      "word": "n'en",
-     "start": 243.943,
-     "end": 244.233
+     "start": 187.572,
+     "end": 187.731
     },
     {
      "word": "connais",
-     "start": 244.233,
-     "end": 244.74
+     "start": 187.731,
+     "end": 187.931
     },
     {
      "word": "qu'un.",
-     "start": 244.74,
-     "end": 245.117
+     "start": 187.931,
+     "end": 188.17
     }
    ]
   },
   {
    "who": "hero",
    "text": "Papa ?",
-   "start": 245.367,
-   "end": 245.72,
+   "start": 188.42,
+   "end": 188.95,
    "words": [
     {
      "word": "Papa ?",
-     "start": 245.367,
-     "end": 245.65
+     "start": 188.42,
+     "end": 188.844
     }
    ]
   },
   {
    "who": "hero",
    "text": "Madame Rose… Didier, c'est mon père. Je lui ressemble beaucoup. Hier soir, c'était moi, à la mairie, et je n'ai jamais demandé d'argent.",
-   "start": 245.97,
-   "end": 253.97,
+   "start": 189.2,
+   "end": 195.87,
    "words": [
     {
      "word": "Madame",
-     "start": 245.97,
-     "end": 246.384
+     "start": 189.2,
+     "end": 189.385
     },
     {
      "word": "Rose…",
-     "start": 246.384,
-     "end": 246.728
+     "start": 189.385,
+     "end": 190.03
     },
     {
      "word": "Didier,",
-     "start": 246.728,
-     "end": 247.21
+     "start": 190.03,
+     "end": 190.725
     },
     {
      "word": "c'est",
-     "start": 247.21,
-     "end": 247.568
+     "start": 190.725,
+     "end": 190.961
     },
     {
      "word": "mon",
-     "start": 247.568,
-     "end": 247.783
+     "start": 190.961,
+     "end": 191.052
     },
     {
      "word": "père.",
-     "start": 247.783,
-     "end": 248.141
+     "start": 191.052,
+     "end": 191.434
     },
     {
      "word": "Je",
-     "start": 248.141,
-     "end": 248.282
+     "start": 191.434,
+     "end": 191.576
     },
     {
      "word": "lui",
-     "start": 248.282,
-     "end": 248.495
+     "start": 191.576,
+     "end": 191.657
     },
     {
      "word": "ressemble",
-     "start": 248.495,
-     "end": 249.133
+     "start": 191.657,
+     "end": 192.001
     },
     {
      "word": "beaucoup.",
-     "start": 249.133,
-     "end": 249.753
+     "start": 192.001,
+     "end": 192.712
     },
     {
      "word": "Hier",
-     "start": 249.753,
-     "end": 250.029
+     "start": 192.712,
+     "end": 192.893
     },
     {
      "word": "soir,",
-     "start": 250.029,
-     "end": 250.373
+     "start": 192.893,
+     "end": 193.416
     },
     {
      "word": "c'était",
-     "start": 250.373,
-     "end": 250.88
+     "start": 193.416,
+     "end": 193.577
     },
     {
      "word": "moi,",
-     "start": 250.88,
-     "end": 251.169
+     "start": 193.577,
+     "end": 193.818
     },
     {
      "word": "à",
-     "start": 251.169,
-     "end": 251.241
+     "start": 193.818,
+     "end": 194.019
     },
     {
      "word": "la",
-     "start": 251.241,
-     "end": 251.388
+     "start": 194.019,
+     "end": 194.12
     },
     {
      "word": "mairie,",
-     "start": 251.388,
-     "end": 251.901
+     "start": 194.12,
+     "end": 194.361
     },
     {
      "word": "et",
-     "start": 251.901,
-     "end": 252.048
+     "start": 194.361,
+     "end": 194.623
     },
     {
      "word": "je",
-     "start": 252.048,
-     "end": 252.192
+     "start": 194.623,
+     "end": 194.764
     },
     {
      "word": "n'ai",
-     "start": 252.192,
-     "end": 252.482
+     "start": 194.764,
+     "end": 194.945
     },
     {
      "word": "jamais",
-     "start": 252.482,
-     "end": 252.916
+     "start": 194.945,
+     "end": 195.246
     },
     {
      "word": "demandé",
-     "start": 252.916,
-     "end": 253.377
+     "start": 195.246,
+     "end": 195.568
     },
     {
      "word": "d'argent.",
-     "start": 253.377,
-     "end": 253.97
+     "start": 195.568,
+     "end": 195.87
     }
    ]
   },
   {
    "who": "narr",
    "text": "Elle avance une main vers ton visage, elle touche ton nez, tes oreilles, et elle la retire d'un coup.",
-   "start": 254.22,
-   "end": 260.161,
+   "start": 196.12,
+   "end": 200.85,
    "words": [
     {
      "word": "Elle",
-     "start": 254.22,
-     "end": 254.509
+     "start": 196.12,
+     "end": 196.287
     },
     {
      "word": "avance",
-     "start": 254.509,
-     "end": 254.942
+     "start": 196.287,
+     "end": 196.563
     },
     {
      "word": "une",
-     "start": 254.942,
-     "end": 255.158
+     "start": 196.563,
+     "end": 196.681
     },
     {
      "word": "main",
-     "start": 255.158,
-     "end": 255.454
+     "start": 196.681,
+     "end": 196.838
     },
     {
      "word": "vers",
-     "start": 255.454,
-     "end": 255.75
+     "start": 196.838,
+     "end": 196.976
     },
     {
      "word": "ton",
-     "start": 255.75,
-     "end": 255.971
+     "start": 196.976,
+     "end": 197.094
     },
     {
      "word": "visage,",
-     "start": 255.971,
-     "end": 256.461
+     "start": 197.094,
+     "end": 197.881
     },
     {
      "word": "elle",
-     "start": 256.461,
-     "end": 256.74
+     "start": 197.881,
+     "end": 197.943
     },
     {
      "word": "touche",
-     "start": 256.74,
-     "end": 257.159
+     "start": 197.943,
+     "end": 198.193
     },
     {
      "word": "ton",
-     "start": 257.159,
-     "end": 257.385
+     "start": 198.193,
+     "end": 198.339
     },
     {
      "word": "nez,",
-     "start": 257.385,
-     "end": 257.685
+     "start": 198.339,
+     "end": 198.86
     },
     {
      "word": "tes",
-     "start": 257.685,
-     "end": 257.91
+     "start": 198.86,
+     "end": 199.006
     },
     {
      "word": "oreilles,",
-     "start": 257.91,
-     "end": 258.548
+     "start": 199.006,
+     "end": 199.402
     },
     {
      "word": "et",
-     "start": 258.548,
-     "end": 258.69
+     "start": 199.402,
+     "end": 199.902
     },
     {
      "word": "elle",
-     "start": 258.69,
-     "end": 258.973
+     "start": 199.902,
+     "end": 200.006
     },
     {
      "word": "la",
-     "start": 258.973,
-     "end": 259.119
+     "start": 200.006,
+     "end": 200.11
     },
     {
      "word": "retire",
-     "start": 259.119,
-     "end": 259.557
+     "start": 200.11,
+     "end": 200.381
     },
     {
      "word": "d'un",
-     "start": 259.557,
-     "end": 259.849
+     "start": 200.381,
+     "end": 200.569
     },
     {
      "word": "coup.",
-     "start": 259.849,
-     "end": 260.161
+     "start": 200.569,
+     "end": 200.85
     }
    ]
   },
   {
    "who": "rose",
    "text": "Prenez le sucrier. Il est en argent.",
-   "start": 260.411,
-   "end": 262.529,
+   "start": 201.1,
+   "end": 203.07,
    "words": [
     {
      "word": "Prenez",
-     "start": 260.411,
-     "end": 260.832
+     "start": 201.1,
+     "end": 201.382
     },
     {
      "word": "le",
-     "start": 260.832,
-     "end": 260.972
+     "start": 201.382,
+     "end": 201.529
     },
     {
      "word": "sucrier.",
-     "start": 260.972,
-     "end": 261.532
+     "start": 201.529,
+     "end": 202.13
     },
     {
      "word": "Il",
-     "start": 261.532,
-     "end": 261.693
+     "start": 202.13,
+     "end": 202.432
     },
     {
      "word": "est",
-     "start": 261.693,
-     "end": 261.933
+     "start": 202.432,
+     "end": 202.579
     },
     {
      "word": "en",
-     "start": 261.933,
-     "end": 262.093
+     "start": 202.579,
+     "end": 202.683
     },
     {
      "word": "argent.",
-     "start": 262.093,
-     "end": 262.529
+     "start": 202.683,
+     "end": 203.07
     }
    ]
   },
   {
    "who": "narr",
    "text": "Même elle, maintenant, elle a peur de toi. Alors tu te lèves pour partir, et tu te cognes dans la table.",
-   "start": 262.779,
-   "end": 268.897,
+   "start": 203.32,
+   "end": 208.13,
    "words": [
     {
      "word": "Même",
-     "start": 262.779,
-     "end": 263.054
+     "start": 203.32,
+     "end": 203.48
     },
     {
      "word": "elle,",
-     "start": 263.054,
-     "end": 263.397
+     "start": 203.48,
+     "end": 204.058
     },
     {
      "word": "maintenant,",
-     "start": 263.397,
-     "end": 264.152
+     "start": 204.058,
+     "end": 204.633
     },
     {
      "word": "elle",
-     "start": 264.152,
-     "end": 264.457
+     "start": 204.633,
+     "end": 204.833
     },
     {
      "word": "a",
-     "start": 264.457,
-     "end": 264.534
+     "start": 204.833,
+     "end": 204.989
     },
     {
      "word": "peur",
-     "start": 264.534,
-     "end": 264.839
+     "start": 204.989,
+     "end": 205.101
     },
     {
      "word": "de",
-     "start": 264.839,
-     "end": 264.987
+     "start": 205.101,
+     "end": 205.257
     },
     {
      "word": "toi.",
-     "start": 264.987,
-     "end": 265.282
+     "start": 205.257,
+     "end": 205.464
     },
     {
      "word": "Alors",
-     "start": 265.282,
-     "end": 265.651
+     "start": 205.464,
+     "end": 205.869
     },
     {
      "word": "tu",
-     "start": 265.651,
-     "end": 265.803
+     "start": 205.869,
+     "end": 206.04
     },
     {
      "word": "te",
-     "start": 265.803,
-     "end": 265.956
+     "start": 206.04,
+     "end": 206.187
     },
     {
      "word": "lèves",
-     "start": 265.956,
-     "end": 266.337
+     "start": 206.187,
+     "end": 206.433
     },
     {
      "word": "pour",
-     "start": 266.337,
-     "end": 266.625
+     "start": 206.433,
+     "end": 206.58
     },
     {
      "word": "partir,",
-     "start": 266.625,
-     "end": 267.129
+     "start": 206.58,
+     "end": 206.976
     },
     {
      "word": "et",
-     "start": 267.129,
-     "end": 267.274
+     "start": 206.976,
+     "end": 207.361
     },
     {
      "word": "tu",
-     "start": 267.274,
-     "end": 267.423
+     "start": 207.361,
+     "end": 207.449
     },
     {
      "word": "te",
-     "start": 267.423,
-     "end": 267.573
+     "start": 207.449,
+     "end": 207.553
     },
     {
      "word": "cognes",
-     "start": 267.573,
-     "end": 268.023
+     "start": 207.553,
+     "end": 207.745
     },
     {
      "word": "dans",
-     "start": 268.023,
-     "end": 268.314
+     "start": 207.745,
+     "end": 207.804
     },
     {
      "word": "la",
-     "start": 268.314,
-     "end": 268.46
+     "start": 207.804,
+     "end": 207.878
     },
     {
      "word": "table.",
-     "start": 268.46,
-     "end": 268.897
+     "start": 207.878,
+     "end": 208.13
     }
    ]
   },
   {
    "who": "hero",
    "text": "Oh, pardon.",
-   "start": 269.147,
-   "end": 269.794,
+   "start": 208.38,
+   "end": 209.36,
    "words": [
     {
      "word": "Oh,",
-     "start": 269.147,
-     "end": 269.341
+     "start": 208.38,
+     "end": 208.928
     },
     {
      "word": "pardon.",
-     "start": 269.341,
-     "end": 269.794
+     "start": 208.928,
+     "end": 209.36
     }
    ]
   },
   {
    "who": "rose",
    "text": "C'est à la table que vous dites pardon ?",
-   "start": 270.044,
-   "end": 272.397,
+   "start": 209.61,
+   "end": 211.31,
    "words": [
     {
      "word": "C'est",
-     "start": 270.044,
-     "end": 270.431
+     "start": 209.61,
+     "end": 209.81
     },
     {
      "word": "à",
-     "start": 270.431,
-     "end": 270.508
+     "start": 209.81,
+     "end": 209.895
     },
     {
      "word": "la",
-     "start": 270.508,
-     "end": 270.663
+     "start": 209.895,
+     "end": 210.001
     },
     {
      "word": "table",
-     "start": 270.663,
-     "end": 271.024
+     "start": 210.001,
+     "end": 210.317
     },
     {
      "word": "que",
-     "start": 271.024,
-     "end": 271.241
+     "start": 210.317,
+     "end": 210.507
     },
     {
      "word": "vous",
-     "start": 271.241,
-     "end": 271.53
+     "start": 210.507,
+     "end": 210.634
     },
     {
      "word": "dites",
-     "start": 271.53,
-     "end": 271.891
+     "start": 210.634,
+     "end": 210.824
     },
     {
      "word": "pardon ?",
-     "start": 271.891,
-     "end": 272.324
+     "start": 210.824,
+     "end": 211.24
     }
    ]
   },
   {
    "who": "hero",
    "text": "Oui. C'est une habitude, mon père fait pareil.",
-   "start": 272.647,
-   "end": 275.352,
+   "start": 211.56,
+   "end": 213.98,
    "words": [
     {
      "word": "Oui.",
-     "start": 272.647,
-     "end": 272.934
+     "start": 211.56,
+     "end": 212.127
     },
     {
      "word": "C'est",
-     "start": 272.934,
-     "end": 273.292
+     "start": 212.127,
+     "end": 212.582
     },
     {
      "word": "une",
-     "start": 273.292,
-     "end": 273.508
+     "start": 212.582,
+     "end": 212.691
     },
     {
      "word": "habitude,",
-     "start": 273.508,
-     "end": 274.13
+     "start": 212.691,
+     "end": 213.134
     },
     {
      "word": "mon",
-     "start": 274.13,
-     "end": 274.338
+     "start": 213.134,
+     "end": 213.404
     },
     {
      "word": "père",
-     "start": 274.338,
-     "end": 274.614
+     "start": 213.404,
+     "end": 213.566
     },
     {
      "word": "fait",
-     "start": 274.614,
-     "end": 274.883
+     "start": 213.566,
+     "end": 213.692
     },
     {
      "word": "pareil.",
-     "start": 274.883,
-     "end": 275.352
+     "start": 213.692,
+     "end": 213.98
     }
    ]
   },
   {
    "who": "rose",
    "text": "Je sais. Je l'ai eu dans ma classe. Il disait pardon au tableau quand il l'effaçait.",
-   "start": 275.602,
-   "end": 280.544,
+   "start": 214.23,
+   "end": 218.43,
    "words": [
     {
      "word": "Je",
-     "start": 275.602,
-     "end": 275.755
+     "start": 214.23,
+     "end": 214.369
     },
     {
      "word": "sais.",
-     "start": 275.755,
-     "end": 276.138
+     "start": 214.369,
+     "end": 214.904
     },
     {
      "word": "Je",
-     "start": 276.138,
-     "end": 276.29
+     "start": 214.904,
+     "end": 215.186
     },
     {
      "word": "l'ai",
-     "start": 276.29,
-     "end": 276.591
+     "start": 215.186,
+     "end": 215.328
     },
     {
      "word": "eu",
-     "start": 276.591,
-     "end": 276.741
+     "start": 215.328,
+     "end": 215.416
     },
     {
      "word": "dans",
-     "start": 276.741,
-     "end": 277.041
+     "start": 215.416,
+     "end": 215.522
     },
     {
      "word": "ma",
-     "start": 277.041,
-     "end": 277.189
+     "start": 215.522,
+     "end": 215.681
     },
     {
      "word": "classe.",
-     "start": 277.189,
-     "end": 277.706
+     "start": 215.681,
+     "end": 216.12
     },
     {
      "word": "Il",
-     "start": 277.706,
-     "end": 277.854
+     "start": 216.12,
+     "end": 216.446
     },
     {
      "word": "disait",
-     "start": 277.854,
-     "end": 278.283
+     "start": 216.446,
+     "end": 216.754
     },
     {
      "word": "pardon",
-     "start": 278.283,
-     "end": 278.712
+     "start": 216.754,
+     "end": 217.104
     },
     {
      "word": "au",
-     "start": 278.712,
-     "end": 278.855
+     "start": 217.104,
+     "end": 217.309
     },
     {
      "word": "tableau",
-     "start": 278.855,
-     "end": 279.355
+     "start": 217.309,
+     "end": 217.618
     },
     {
      "word": "quand",
-     "start": 279.355,
-     "end": 279.713
+     "start": 217.618,
+     "end": 217.782
     },
     {
      "word": "il",
-     "start": 279.713,
-     "end": 279.856
+     "start": 217.782,
+     "end": 217.967
     },
     {
      "word": "l'effaçait.",
-     "start": 279.856,
-     "end": 280.544
+     "start": 217.967,
+     "end": 218.43
     }
    ]
   },
   {
    "who": "rose",
    "text": "C'est vrai que pour quelqu'un qui brûle des maisons, c'est bizarre.",
-   "start": 280.794,
-   "end": 284.735,
+   "start": 218.68,
+   "end": 221.59,
    "words": [
     {
      "word": "C'est",
-     "start": 280.794,
-     "end": 281.153
+     "start": 218.68,
+     "end": 218.793
     },
     {
      "word": "vrai",
-     "start": 281.153,
-     "end": 281.44
+     "start": 218.793,
+     "end": 218.917
     },
     {
      "word": "que",
-     "start": 281.44,
-     "end": 281.656
+     "start": 218.917,
+     "end": 219.082
     },
     {
      "word": "pour",
-     "start": 281.656,
-     "end": 281.933
+     "start": 219.082,
+     "end": 219.289
     },
     {
      "word": "quelqu'un",
-     "start": 281.933,
-     "end": 282.556
+     "start": 219.289,
+     "end": 219.66
     },
     {
      "word": "qui",
-     "start": 282.556,
-     "end": 282.764
+     "start": 219.66,
+     "end": 219.784
     },
     {
      "word": "brûle",
-     "start": 282.764,
-     "end": 283.111
+     "start": 219.784,
+     "end": 220.073
     },
     {
      "word": "des",
-     "start": 283.111,
-     "end": 283.318
+     "start": 220.073,
+     "end": 220.197
     },
     {
      "word": "maisons,",
-     "start": 283.318,
-     "end": 283.873
+     "start": 220.197,
+     "end": 220.795
     },
     {
      "word": "c'est",
-     "start": 283.873,
-     "end": 284.204
+     "start": 220.795,
+     "end": 221.146
     },
     {
      "word": "bizarre.",
-     "start": 284.204,
-     "end": 284.735
+     "start": 221.146,
+     "end": 221.59
     }
    ]
   },
   {
    "who": "narr",
    "text": "Dehors, tu réfléchis. Le maire a menti sur hier soir. Et Tom t'a raconté que le soir du feu, il avait dit pardon à la porte. Sauf que le maire, il ne dit pardon à personne. Ton père, si. Même aux tableaux.",
-   "start": 284.985,
-   "end": 297.044,
+   "start": 221.84,
+   "end": 231.58,
    "words": [
     {
      "word": "Dehors,",
-     "start": 284.985,
-     "end": 285.471
+     "start": 221.84,
+     "end": 222.643
     },
     {
      "word": "tu",
-     "start": 285.471,
-     "end": 285.61
+     "start": 222.643,
+     "end": 222.819
     },
     {
      "word": "réfléchis.",
-     "start": 285.61,
-     "end": 286.304
+     "start": 222.819,
+     "end": 223.649
     },
     {
      "word": "Le",
-     "start": 286.304,
-     "end": 286.461
+     "start": 223.649,
+     "end": 223.965
     },
     {
      "word": "maire",
-     "start": 286.461,
-     "end": 286.853
+     "start": 223.965,
+     "end": 224.182
     },
     {
      "word": "a",
-     "start": 286.853,
-     "end": 286.932
+     "start": 224.182,
+     "end": 224.3
     },
     {
      "word": "menti",
-     "start": 286.932,
-     "end": 287.298
+     "start": 224.3,
+     "end": 224.616
     },
     {
      "word": "sur",
-     "start": 287.298,
-     "end": 287.518
+     "start": 224.616,
+     "end": 224.774
     },
     {
      "word": "hier",
-     "start": 287.518,
-     "end": 287.811
+     "start": 224.774,
+     "end": 224.892
     },
     {
      "word": "soir.",
-     "start": 287.811,
-     "end": 288.188
+     "start": 224.892,
+     "end": 225.316
     },
     {
      "word": "Et",
-     "start": 288.188,
-     "end": 288.339
+     "start": 225.316,
+     "end": 225.632
     },
     {
      "word": "Tom",
-     "start": 288.339,
-     "end": 288.565
+     "start": 225.632,
+     "end": 225.79
     },
     {
      "word": "t'a",
-     "start": 288.565,
-     "end": 288.782
+     "start": 225.79,
+     "end": 225.948
     },
     {
      "word": "raconté",
-     "start": 288.782,
-     "end": 289.289
+     "start": 225.948,
+     "end": 226.263
     },
     {
      "word": "que",
-     "start": 289.289,
-     "end": 289.507
+     "start": 226.263,
+     "end": 226.362
     },
     {
      "word": "le",
-     "start": 289.507,
-     "end": 289.664
+     "start": 226.362,
+     "end": 226.461
     },
     {
      "word": "soir",
-     "start": 289.664,
-     "end": 289.978
+     "start": 226.461,
+     "end": 226.639
     },
     {
      "word": "du",
-     "start": 289.978,
-     "end": 290.135
+     "start": 226.639,
+     "end": 226.777
     },
     {
      "word": "feu,",
-     "start": 290.135,
-     "end": 290.432
+     "start": 226.777,
+     "end": 227.112
     },
     {
      "word": "il",
-     "start": 290.432,
-     "end": 290.58
+     "start": 227.112,
+     "end": 227.29
     },
     {
      "word": "avait",
-     "start": 290.58,
-     "end": 290.951
+     "start": 227.29,
+     "end": 227.428
     },
     {
      "word": "dit",
-     "start": 290.951,
-     "end": 291.177
+     "start": 227.428,
+     "end": 227.547
     },
     {
      "word": "pardon",
-     "start": 291.177,
-     "end": 291.63
+     "start": 227.547,
+     "end": 227.882
     },
     {
      "word": "à",
-     "start": 291.63,
-     "end": 291.705
+     "start": 227.882,
+     "end": 228.02
     },
     {
      "word": "la",
-     "start": 291.705,
-     "end": 291.852
+     "start": 228.02,
+     "end": 228.099
     },
     {
      "word": "porte.",
-     "start": 291.852,
-     "end": 292.291
+     "start": 228.099,
+     "end": 228.343
     },
     {
      "word": "Sauf",
-     "start": 292.291,
-     "end": 292.584
+     "start": 228.343,
+     "end": 228.618
     },
     {
      "word": "que",
-     "start": 292.584,
-     "end": 292.807
+     "start": 228.618,
+     "end": 228.717
     },
     {
      "word": "le",
-     "start": 292.807,
-     "end": 292.955
+     "start": 228.717,
+     "end": 228.815
     },
     {
      "word": "maire,",
-     "start": 292.955,
-     "end": 293.401
+     "start": 228.815,
+     "end": 229.02
     },
     {
      "word": "il",
-     "start": 293.401,
-     "end": 293.562
+     "start": 229.02,
+     "end": 229.286
     },
     {
      "word": "ne",
-     "start": 293.562,
-     "end": 293.724
+     "start": 229.286,
+     "end": 229.364
     },
     {
      "word": "dit",
-     "start": 293.724,
-     "end": 293.966
+     "start": 229.364,
+     "end": 229.463
     },
     {
      "word": "pardon",
-     "start": 293.966,
-     "end": 294.39
+     "start": 229.463,
+     "end": 229.719
     },
     {
      "word": "à",
-     "start": 294.39,
-     "end": 294.461
+     "start": 229.719,
+     "end": 229.837
     },
     {
      "word": "personne.",
-     "start": 294.461,
-     "end": 295.097
+     "start": 229.837,
+     "end": 230.256
     },
     {
      "word": "Ton",
-     "start": 295.097,
-     "end": 295.319
+     "start": 230.256,
+     "end": 230.434
     },
     {
      "word": "père,",
-     "start": 295.319,
-     "end": 295.69
+     "start": 230.434,
+     "end": 230.848
     },
     {
      "word": "si.",
-     "start": 295.69,
-     "end": 295.913
+     "start": 230.848,
+     "end": 230.975
     },
     {
      "word": "Même",
-     "start": 295.913,
-     "end": 296.196
+     "start": 230.975,
+     "end": 231.134
     },
     {
      "word": "aux",
-     "start": 296.196,
-     "end": 296.408
+     "start": 231.134,
+     "end": 231.261
     },
     {
      "word": "tableaux.",
-     "start": 296.408,
-     "end": 297.044
+     "start": 231.261,
+     "end": 231.58
     }
    ]
   }

@@ -65,7 +65,7 @@ def rue(s, f):
     js = f'{s.tmp}/betes.json'; json.dump({'fps': 24, 'duree': f.D, 'marge': 250, 'animaux': [
         {'nom': 'brutus', 'pose': [[0, 'mort'], [f.t('280:lève') - .15, 'assis']], 'expr': [[0, 'juge'], [f.t('280:mord') - .05, 'mord']], 'queue': [[0, 0], [f.t('280:mord'), 3]], 'oeil': [[f.t('280:voit') - .1, 1]], 'regard': [[0, 1]], 'couleurs': {'poil': '#7a7f98', 'tache': '#4a4f68', 'clair': '#e8ecf8'}},
         {'nom': 'chat', 'espece': 'chat', 'expr': [[0, 'rond'], [f.t('279:chat') + .5, 'juge']], 'queue': [[0, .5]], 'regard': [[0, 0], [f.t('279:chat') + .3, 1]], 'couleurs': {'poil': '#f2a04a', 'tache': '#c86a1e'}}]}, open(js, 'w'))
-    s.animaux(js, {'brutus': (-6.4, -1.2, .10), 'chat': (-2.95, -8.42, .34)}); T = lambda a, b: (f.t(a) - f.av, f.t(b) - f.av); b, ch = s.co('brutus'), s.co('chat'); b.scale = (1.9,) * 3; ch.scale = (.60,) * 3; s.visible('brutus', [T('280', '281'), T('282', '283')]); s.visible('chat', [T('279:chat', '280')]); [setattr(o, 'hide_render', True) for o in ch.children]; [o.animation_data_clear() for o in ch.children]
+    s.animaux(js, {'brutus': (-6.4, -1.2, .10), 'chat': (-2.95, -8.42, .56)}); T = lambda a, b: (f.t(a) - f.av, f.t(b) - f.av); b, ch = s.co('brutus'), s.co('chat'); b.scale = (1.9,) * 3; ch.scale = (.60,) * 3; s.visible('brutus', [T('280', '281'), T('282', '283')]); s.visible('chat', [T('279:chat', '280')]); [setattr(o, 'hide_render', True) for o in ch.children]; [o.animation_data_clear() for o in ch.children]
     O.bouger(ch, f, [('279:chat', (-2.95, -8.42, -.10)), ('279:chat+0.12', (-2.95, -8.42, -.10)), ('279:chat+0.4', (-2.95, -8.42, .26))])
     def apres():
         for t0, t1, fn in (('280', '280:mord-0.12', lambda t: (-6.4, -1.2, .10)), ('280:mord-0.12', '281', lambda t: (-5.02, -1.30, .02)), ('282', 'E282+0.1', lambda t: (.55, -14.0 + 7.5 * (t - f.t('282')) / (f.t('E282+0.1') - f.t('282')) - .98, .30 + .06 * abs(math.sin(t * 9))))):
@@ -93,13 +93,13 @@ P('C', '277:coupable-0.6', pres('vasseur_j', 1.3, -8, lens=35), vasseur_j='point
 P('D', 278, va((2.4, -10.2, 1.9), (2.2, -8.6, 1.9), (.4, -14.6, 1.5), 28, vise2=(.4, -11.8, 1.5)), hero_c='gobelet|gobelet /smile ~assis @sel0->sel1 >cam')
 P('D', '278:nom-0.4', va((1.7, -13.9, 2.1), (1.5, -13.5, 2.05), (.4, -12.3, .75), 34, fstop=8), hero_c=None)
 P('D', '278:reconnu-0.5', duo('hero_c', 'h13', 2.2, 10, lens=32, v=.06), hero_c='repos|tend /smile +|env_gaston ~droit @toi_p >h13', h13='mains_bouche /shock @(-3.75,-8.05,.10) >hero_c')
-P('D', 279, va((-1.9, -12.0, 1.75), (-2.1, -11.5, 1.7), (-3.3, -8.0, 1.45), 29), hero_c='repos|salut /smile @toi_p >h05', h05='victoire /laugh @(-3.75,-8.05,.10) >hero_c', h13=None)
+P('D', 279, duo('hero_c', 'h05', 2.1, 8, lens=31, v=.06), hero_c='repos|salut /smile @toi_p >h05', h05='victoire /laugh @(-3.75,-8.05,.10) >hero_c', h13=None)
 P('D', '279:entrer-0.3', pres('h05', 1.5, 14, lens=34, v=.06), h05='tend|repos /smile @porte_h >cam', hero_c=None)
 P('D', '279:chat-0.1', objet('chat_v', 1.5, 16, 12, lens=40, av=.15), h05=None)
 P('D', 280, va((-3.0, -4.4, 1.5), (-3.3, -4.1, 1.45), (-5.6, -1.2, .95), 28), hero_c='repos /nervous @chien_toi >(-6.3,-1.2,.5)', h05=None)
 P('D', '280:réfléchit-0.4', objet('chien_v', 2.1, -4, 4, lens=38, av=.12), hero_c=None)
 P('D', '280:mord-0.12', va((-3.9, -4.0, 1.05), (-4.1, -3.7, 1.0), (-4.75, -1.3, 1.15), 25), hero_c='victoire /shock ~choc @chien_toi >cam', secousse=[.05, .4, 10])
-P('D', '280:Tu', pres('hero_c', 1.35, 8, lens=35, v=.06), hero_c='victoire /laugh ~droit >cam')
+P('D', '280:Tu+0.35', pres('hero_c', 1.35, 8, lens=35, v=.06), hero_c='victoire /laugh ~droit >cam')
 P('E', 281, pres('maman', 1.5, 6, lens=34, v=-.10), maman='appel|gobelet /neutral +phone|linge @dev >cam')
 P('D', 282, va((4.0, -14.2, 1.5), (4.0, -6.8, 1.45), (.4, -14.2, 1.38), 28, vise2=(.4, -6.8, 1.38), fstop=8), hero_c='appel|gobelet /grin +phone| ~assis @sel2->sel3 >cam')
 P('E', 283, pres('maman', 1.35, -8, lens=35, v=-.06), maman='appel|index_haut /smug +phone| @dev >cam ; [E283-0.35] repos|index_haut /content +-')
