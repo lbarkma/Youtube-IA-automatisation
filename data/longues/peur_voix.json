@@ -499,7 +499,7 @@
     },
     {
      "who": "narr",
-     "text": "[amused] Ton père mesure un mètre quatre-vingt-dix, il porte une écharpe orange à pompons, il conduit un camion de trente-huit tonnes, et quand une guêpe entre dans la cabine, c'est lui qui sort.",
+     "text": "[amused] [clearly] Ton père mesure un mètre quatre-vingt-dix, il porte une écharpe orange à pompons, il conduit un camion de trente-huit tonnes, et quand une guêpe entre dans la cabine, c'est lui qui sort.",
      "voir": "souvenir : un grand gars en écharpe orange à pompons attend sur le parking, la portière grande ouverte",
      "n": 48
     },
@@ -1502,7 +1502,7 @@
     },
     {
      "who": "hero",
-     "text": "[earnestly] Alors écoutez la voix de mon père. Je l'appelle.",
+     "text": "[firmly] Alors écoutez la voix de mon père. Je l'appelle.",
      "voir": "tu lui tends le téléphone",
      "n": 189
     },
@@ -1560,7 +1560,7 @@
     },
     {
      "who": "hero",
-     "text": "[alarmed] Et là, il les met dans sa voiture. Il s'en va, Inès. Demain soir, il prend les trois cent mille euros, et on ne le reverra jamais.",
+     "text": "[urgently] Et là, il les met dans sa voiture. Il s'en va, Inès. Demain soir, il prend les trois cent mille euros, et on ne le reverra jamais.",
      "voir": "le maire ferme la remorque avec un gros cadenas",
      "n": 197
     },
@@ -1624,7 +1624,7 @@
     },
     {
      "who": "narr",
-     "text": "[deadpan] Le chat bâille.",
+     "text": "[deadpan] Le chat… bâille.",
      "voir": "le chat bâille",
      "n": 206
     },
@@ -1982,7 +1982,7 @@
     },
     {
      "who": "sandrine",
-     "text": "[breathless] Redites-le.",
+     "text": "[slowly] Redites-le !",
      "voir": "Sandrine, immobile",
      "n": 256
     },

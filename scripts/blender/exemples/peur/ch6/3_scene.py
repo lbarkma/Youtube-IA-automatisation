@@ -68,12 +68,12 @@ f.decor('A', queue, places={'file': spirale(), 'maire': M, 'cote': (3.75, 1.5, 0
 f.decor('B', nuit, places={**NOMS, 'maire': M, 'toi': T, 'loin': (1.35, -6.4, 0), 'mi': (1.45, -2.3, 0), 'dos': (1.86, .30, 0), 'flancs': flancs(), 'centre': CENTRE, 'rose_p': (4.15, 1.15, 0), 'cageots': (.35, 1.45, .3)}, cast={'hero_c': dict(casquette=True)})
 
 # ---- 23 : toute la ville fait la queue
-P('A', 221, va((3.4, -11.6, 9.0), (2.6, -10.6, 8.4), (-1.2, 1.4, .4), 26, fstop=11), foule=[x + ' @file >g' for x in ('tend|repos /sad +pour_lui|', 'repos|tend /scared +|pour_lui', 'coeur|repos /nervous +pour_lui|', 'repos|porte /tired +|pour_lui')], vasseur='paume|repos /smile @maire >g')
+P('A', 221, va((3.6, -8.0, 7.6), (2.8, -7.6, 7.0), (-.2, 1.6, .5), 22, fstop=11), foule=[x + ' @file >g' for x in ('tend|repos /sad +pour_lui|', 'repos|tend /scared +|pour_lui', 'coeur|repos /nervous +pour_lui|', 'repos|porte /tired +|pour_lui')], vasseur='paume|repos /smile @maire >g')
 P('A', '221:toute', va((-1.9, -4.9, 1.5), (-1.0, -4.9, 1.5), (-1.4, -1.5, 1.4), 28))
 P('A', '221:mille', duo('sandrine', 'tom', 1.7, 0, lens=33, v=-.10), sandrine='gobelet|gobelet /sad +liasse50| @s_file >d', tom='repos /scared @t_file >sandrine', foule=None)
 P('A', 222, va((3.4, -2.6, 1.75), (3.8, -2.1, 1.7), (5.2, 1.7, 1.35), 30), vasseur='gobelet|tend /content @maire >d', sandrine=None, tom=None)
 P('A', '222:remplit-0.2', objet('sac_v', 1.55, -14, 22, lens=36, av=.12))
-P('A', '222:Derrière', va((10.6, -2.4, 2.3), (9.6, -2.6, 2.2), (4.8, 4.5, 1.1), 25, fstop=9), vasseur=None)
+P('A', '222:Derrière', va((8.0, -2.6, 2.4), (7.2, -2.7, 2.3), (5.2, 4.5, 1.0), 25, fstop=9), vasseur=None)
 P('A', '222:dernière', pres('vasseur', 1.45, 10, lens=34), vasseur='gobelet|index_haut /sly +pour_lui| @maire >cam')
 P('A', 223, duo('rose', 'vasseur', 1.8, 0, lens=32, v=-.05), rose='tend|repos /sad @cote >vasseur', vasseur='tend|coeur /content +pour_lui| >rose')
 P('A', '223:Je', pres('vasseur', 1.25, -8, lens=36), vasseur='gobelet|coeur /smug +pour_lui| >rose', rose=None)

@@ -46,10 +46,11 @@ const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête dep
   frotte: [0.20, 0.46, -0.36, 0.28], oreille: [0.58, -0.10, 0.10, -0.70], sangle: [0.12, 0.32, 0.00, 0.10],
   index_haut: [0.40, 0.10, 0.44, -0.62], dos: [0.10, 0.50, -0.10, 0.70], tend: [0.36, 0.26, 0.78, 0.20],
   claque: [-0.35, 0.40, -1.80, 0.10],   // 27/12 bras lancé à travers le corps : tape l'objet que tient l'autre main
+  volant: [0.34, 0.42, 0.10, 0.50],   // les deux poings sur le volant (assis, volant devant)
   danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00],
 };
 // forme de la main et poing pour une pose (le reste : main ouverte)
-const FORMES = { poing: ['', 1], hanche: ['', 1], victoire: ['', 1], pointe: ['point', 1], pouce: ['pouce', 1], v: ['v', 0],
+const FORMES = { poing: ['', 1], volant: ['', 1], hanche: ['', 1], victoire: ['', 1], pointe: ['point', 1], pouce: ['pouce', 1], v: ['v', 0],
   chut: ['point', 1], index_haut: ['point', 1], sangle: ['', 1], menton: ['', 1], dos: ['', 1, 0] };   // 3e valeur 0 = bras DERRIÈRE le corps
 // gestes à deux bras : "geste": [[t, "bras_croises"], …] remplace bras_g / bras_d (bras gauche, bras droit de l'IMAGE)
 const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche', 'hanche'], mains_bouche: ['bouche', 'bouche'],

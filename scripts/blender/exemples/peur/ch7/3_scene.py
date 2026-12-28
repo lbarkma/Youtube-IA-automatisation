@@ -27,10 +27,10 @@ def soiree(s, f):
 f.decor('A', soiree, places={'papa': PAPA, 'anneau': ANNEAU, 'march': (-7.25, 4.75, 0), 'tom_j': (-8.15, 4.62, 0), 'rose_a': (-6.9, 5.7, 0), 'tom_v': (-6.1, 5.2, 0), 'gend': (-5.2, 5.75, 0)}, cast={'hero_c': dict(casquette=True)})
 P('A', 271, va((-4.9, -1.4, 2.3), (-5.2, -.6, 2.2), (-8.7, 5.2, 1.2), 28, fstop=8), papa='hausse /nervous @papa >cam', foule=[x + ' @anneau >papa' for x in JOIE], sandrine='coeur|repos /laugh @(-10.0,5.3) >papa')
 P('A', '271:marchand', duo('papa', 'marchand', 1.8, 4, lens=32, v=-.10), marchand='gobelet|gobelet /grin +melon|melon @march >papa', papa='repos|coeur /shock @papa >marchand', foule=None, sandrine=None)
-P('A', '271:Tom', va((-7.5, 2.7, 1.05), (-7.6, 2.95, 1.05), (-8.45, 4.85, 1.15), 30), tom='tend|repos /laugh @tom_j >papa', papa='repos /content >tom', marchand=None)
-P('A', '271:goût', pres('papa', 1.3, 8, lens=35, v=-.08), papa='menton|repos /think >cam', tom=None)
+P('A', '271:Tom', va((-7.5, 2.7, 1.05), (-7.6, 2.95, 1.05), (-8.45, 4.85, 1.15), 30), tom='tend|repos /laugh @tom_j >papa', papa=None, marchand=None)
+P('A', '271:goût', pres('papa', 1.3, 8, lens=35, v=-.08), papa='menton|repos /think @papa >cam', tom=None)
 P('A', 272, va((-6.0, -4.2, 1.6), (-6.4, -3.8, 1.7), (-8.7, -1.0, 2.0), 30, fstop=8), papa=None)
-P('A', '272:jaune-0.1', va((-7.1, -4.0, 2.1), (-7.0, -3.6, 2.1), (-8.35, -1.9, 2.05), 40, fstop=5))
+P('A', '272:jaune-0.1', va((-7.1, -4.0, 2.1), (-7.0, -3.6, 2.1), (-8.35, -1.9, 2.05), 40, fstop=5), papa=None)
 P('A', '272:sort+0.25', objet('pompon', 1.0, 6, 8, lens=40, av=.2), papa='repos /content @papa >cam')
 P('A', 273, pres('papa', 1.35, 4, lens=35, v=-.06), papa='victoire /shock ~choc @papa >cam', secousse=[0, .5, 12])
 P('A', '273:SUIVI', va((-7.6, 1.4, 1.5), (-7.6, 1.6, 1.5), (-8.9, 4.9, 1.25), 28), papa=None)
@@ -90,7 +90,7 @@ P('B', '277:rangeait', pres('vasseur', 1.35, 10, lens=35), vasseur='frotte /sad 
 P('C', '277:quand', va((-2.6, -2.2, 1.6), (-2.4, -1.9, 1.55), (-.9, 1.4, 1.35), 30), papa_j='supplie /pained @pres_s >sandrine_j', sandrine_j='coeur /tired @(-.15,1.55) >papa_j')
 P('C', '277:coupable-0.6', pres('vasseur_j', 1.3, -8, lens=35), vasseur_j='pointe|repos /sly @(1.4,1.2) >g', papa_j=None, sandrine_j=None)
 P('D', 278, va((2.4, -10.2, 1.9), (2.2, -8.6, 1.9), (.4, -14.6, 1.5), 28, vise2=(.4, -11.8, 1.5)), hero_c='gobelet|gobelet /smile ~assis @sel0->sel1 >cam')
-P('D', '278:nom-0.4', va((1.7, -13.9, 2.1), (1.5, -13.5, 2.05), (.4, -12.3, .75), 34, fstop=8), hero_c='gobelet|gobelet /smile ~assis @sel1 >cam')
+P('D', '278:nom-0.4', va((1.7, -13.9, 2.1), (1.5, -13.5, 2.05), (.4, -12.3, .75), 34, fstop=8), hero_c=None)
 P('D', '278:reconnu-0.5', duo('hero_c', 'h13', 1.8, 10, lens=32, v=.06), hero_c='repos|tend /smile +|env_gaston ~droit @toi_p >h13', h13='mains_bouche /shock @(-3.75,-8.05,.10) >hero_c')
 P('D', 279, va((.7, -11.0, 1.8), (.4, -10.6, 1.75), (-3.2, -8.0, 1.45), 29), hero_c='repos|salut /smile @toi_p >h05', h05='victoire /laugh @porte_h >hero_c', h13=None)
 P('D', '279:entrer-0.3', pres('h05', 1.5, 14, lens=34, v=.06), h05='tend|repos /smile @porte_h >cam', hero_c=None)
@@ -121,7 +121,7 @@ def boulangerie(s, f):
 
 
 f.decor('F', cuisine, places={'t': T_, 'r': R_, 'porte_i': (0, -1.9, 0), 'rose_o': (-.35, -.9, 0), 'verse': (-.15, 1.62, 0)}, cast={'rose': dict(chaud=True), 'rose_b': dict(chaud=True, buee=True), 'hero_c': dict(casquette=True, sacoche=False)})
-f.decor('G', boulangerie, places={'pousse': (.05, -.55, 0), 'pousse2': (-1.2, -.35, 0), 'san': (.95, .55, 0), 'four_v': (-2.2, 0, 1.3)})
+f.decor('G', boulangerie, places={'pousse': (.05, -.55, 0), 'pousse2': (-1.2, -.35, 0), 'san': (.95, .55, 0), 'four_p': (-2.2, 0, 1.3)})
 P('F', 284, va((1.8, -2.3, 1.7), (1.5, -2.1, 1.65), (-.2, .4, 1.3), 27), hero_c='salut|repos /smile @(.75,-.75) >rose_b', rose_b='joues /content @rose_o >hero_c')
 P('F', '284:lunettes-0.2', pres('rose_b', 1.2, -8, lens=36), rose_b='repos /smile @rose_o >cam', hero_c=None)
 P('F', '284:fait', va((-1.1, -.4, 1.4), (-.8, 0, 1.3), (.35, 2.6, 1.05), 30), rose_b=None)
@@ -131,10 +131,10 @@ P('F', 286, va((.4, -2.0, 1.55), (.3, -1.7, 1.5), (0, .75, 1.2), 29), rose='tend
 P('F', '286:votre', pres('rose', 1.3, 18, lens=35), rose='menton|repos /smile +- >hero_c', hero_c=None)
 P('F', 287, pres('hero_c', 1.35, -16, lens=35), hero_c='gobelet|repos /smile +tasse| ~assis @t >rose', rose=None)
 P('G', '287:remet-0.2', va((1.9, -3.0, 1.7), (1.6, -2.8, 1.65), (-1.0, .1, 1.25), 27, fstop=8), papa='tend|tend /pained ~penche @pousse->pousse2 >g', sandrine='coeur|repos /laugh @san >papa')
-P('G', '287:trois', pres('papa', 1.35, 20, lens=34, v=-.08), papa='supplie /nervous ~droit @pousse2 >four_v', sandrine=None)
+P('G', '287:trois', pres('papa', 1.35, 20, lens=34, v=-.08), papa='supplie /nervous ~droit @pousse2 >four_p', sandrine=None)
 P('F', 288, pres('rose', 1.2, 12, lens=36), rose='joues /content ~assis @r >cam', hero_c=None)
 P('F', 289, pres('hero_c', 1.35, -10, lens=35), hero_c='gobelet|index_haut /neutral +tasse| ~assis @t >cam', rose=None)
-P('G', '289:four-0.15', duo(['papa', 'four_v'], None, 2.0, 12, lens=30, v=-.05), papa='tend|coeur /sad @pousse2 >four_v')
+P('G', '289:four-0.15', duo(['papa', 'four_p'], None, 2.0, 12, lens=30, v=-.05), papa='tend|coeur /sad @pousse2 >four_p')
 
 
 # ---- 31 : la place, exactement comme au début
@@ -145,7 +145,7 @@ def place(s, f):
     import decor_village as DV, objets as O, effets_toi as FX
     p = CO.place(s.sc, 'jour', ((0, '8:00'),), f.fps); DV.lumiere(s.sc, 'jour'); c = '291:cognes'; p['lampe'].etat([(0, 0), (f.t('293:mal') + .15, 1)], f.fps)
     FX.choc(s.sc, f.fps, f.t(c) + .05, (2.10, .40, 1.75), r=.20, vers=(-.4, -1, .1)); O.bouger(p['lampe'].verre, f, [(.01, (0, 0, 0)), (c + '+0.05', (0, 0, 0)), (c + '+0.12', (2.4, 0, 0)), (c + '+0.24', (-1.8, 0, 0)), (c + '+0.36', (1.0, 0, 0)), (c + '+0.5', (0, 0, 0))], quoi='rotation_euler')
-    return {**p, 'verre': (2.3, .6, 3.5)}
+    return {**p, 'verre': (2.3, .6, 3.5), 'lampe': (2.3, .6, 1.8)}
 
 
 f.decor('H', place, places=dict(toi=TOI, dos=DOS, lampe=(2.3, .6, 1.8), arc=ARC, paquets=PAQ, bus=(-9.0, 1.0, 0), bus1=(-7.0, -.2, 0), derriere=(6.6, 3.34, 0)), cast={'hero': dict(sacoche=False)})
