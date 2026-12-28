@@ -1,0 +1,137 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si ton PÈRE t'appelait pour te dire de ne PAS lui ouvrir ? 🚪",
+ "concept_source": "Histoire choisie par Bryan le 28/12/2026 parmi plusieurs résumés courts. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "9/01/2027 à 12h",
+ "vote": "Tu crois lequel ? A : tu ouvres à celui de la porte 🚪 / B : tu montes rejoindre celui du téléphone 📱",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "tel": {
+    "top": "shirt",
+    "color": "#3f6fb8",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#4a3626"
+   },
+   "porte": {
+    "top": "shirt",
+    "color": "#3f6fb8",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#4a3626"
+   }
+  }
+ },
+ "voices": {
+  "tel": "H",
+  "porte": "H"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "l'entrée la nuit (porte avec judas, interrupteur, bas de l'escalier), le perron sous la pluie, l'escalier sombre vu d'en bas ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "tel": "door_k",
+    "porte": "chair"
+   },
+   "note": "Les deux pères ont le même modèle et la même voix ; la voix du téléphone passe par un filtre téléphone. On ne voit JAMAIS celui du haut. Un indice contre chacun (manteau sec / téléphone perdu), aucun ne tranche. Pas de monstre, pas de sang, pas d'arme.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si ton PÈRE t'appelait pour te dire de ne PAS lui ouvrir ?",
+     "show": "0 s : ton téléphone affiche « PAPA », et Papa est derrière la vitre de la porte, sous la pluie"
+    },
+    {
+     "who": "tel",
+     "text": "[whispers] N'ouvre pas. Je suis en haut, dans ma chambre."
+    },
+    {
+     "who": "porte",
+     "text": "[cheerful] C'est moi ! J'ai oublié mes clés !",
+     "show": "trois coups à la porte, le sac de courses à la main"
+    },
+    {
+     "who": "narr",
+     "text": "Même voix. Même tête. Même manteau.",
+     "show": "l'œil au judas : Papa fait coucou ; le même manteau n'est pas au portemanteau"
+    },
+    {
+     "who": "hero",
+     "text": "[whispers] Papa… t'es devant la porte."
+    },
+    {
+     "who": "tel",
+     "text": "[urgent] C'est pas moi ! Éteins la lumière !",
+     "show": "clic, le noir"
+    },
+    {
+     "who": "porte",
+     "text": "[confused] Pourquoi t'éteins ? Tu parles à qui ?"
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Euh… à toi."
+    },
+    {
+     "who": "porte",
+     "text": "[scared] Raccroche. J'ai perdu mon téléphone ce matin.",
+     "show": "son sourire tombe ; tu regardes ton écran : « PAPA »"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu poses une question. Une seule. Que lui seul connaît."
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Mon doudou, il s'appelait comment ?",
+     "show": "tu parles entre la porte et le téléphone"
+    },
+    {
+     "who": "porte",
+     "text": "Monsieur Carotte !"
+    },
+    {
+     "who": "tel",
+     "text": "[whispers] Monsieur Carotte."
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Dehors, il pleut depuis une heure. Et son manteau est sec.",
+     "show": "gros plan au judas : la pluie derrière, pas une goutte sur le manteau"
+    },
+    {
+     "who": "tel",
+     "text": "[scared] Monte, vite !",
+     "show": "en haut de l'escalier, une porte s'entrouvre, tout est noir"
+    },
+    {
+     "who": "porte",
+     "text": "[scared] Non, ouvre-moi ! Il est chez nous !",
+     "show": "la poignée bouge ; tu es au milieu, entre la porte et l'escalier"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… tu lui demanderais quoi, à ton père, pour être sûr ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu ouvres. B : tu montes.",
+     "show": "deux boutons, la porte d'un côté, l'escalier de l'autre, arrêt net"
+    }
+   ]
+  }
+ ]
+}
