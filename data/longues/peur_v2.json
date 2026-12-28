@@ -832,7 +832,7 @@
     },
     {
      "who": "hero",
-     "text": "C'est qui, Didier ?",
+     "text": "Didier ? Mon père aussi, il s'appelle Didier. C'est qui, le vôtre ?",
      "voir": "tu t'assois en face d'elle"
     },
     {
@@ -1237,12 +1237,12 @@
     },
     {
      "who": "hero",
-     "text": "Et mardi soir, le maire m'en a proposé vingt mille pour que je parte. J'y pense toutes les nuits.",
+     "text": "Et mardi soir, le maire m'en a proposé vingt mille pour que je parte. J'y pense encore.",
      "voir": "toi, debout entre les piles de colis"
     },
     {
      "who": "ines",
-     "text": "Vingt mille euros ? On ne paie pas quelqu'un pour partir quand on n'a rien à cacher.",
+     "text": "Vingt mille euros ? Pour un facteur ? Mais il a peur de quoi ?",
      "voir": "ses bras se décroisent"
     },
     {
