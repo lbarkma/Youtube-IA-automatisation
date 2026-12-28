@@ -60,7 +60,7 @@ P('A', 7, va((1.2, -1.5, 1.1), (1.3, -1.2, 1.3), (2.3, .6, 3.0), 30, vise2=(2.3,
 P('A', '7:Dans', pres('hero', 1.55, 14, lens=35), hero='hausse /smug @dos >cam')
 P('A', 8, pres('hero', 2.1, 0, lens=30, dx=-.3), hero='repos /smile >d ; [8:retournes] repos /shock >g', foule=None, marchand=None, h12=None)
 P('A', '8:plus', va((1.4, -7.6, 3.6), (1.2, -7.2, 3.3), (.3, 2.2, .9), 24, fstop=9), hero='repos /shock @toi >dos')
-P('A', '8:disparu', va((.5, -4.6, .55), (.45, -4.4, .55), (1.0, -1.6, .55), 28), hero='gratte /think >d')
+P('A', '8:disparu', va((.5, -5.3, .55), (.45, -5.1, .55), (1.0, -1.6, 1.0), 26), hero='gratte /think >d')
 P('A', '8:monsieur', va((-.6, -3.0, 1.6), (-.5, -2.8, 1.6), (.4, 3.4, 1.1), 27), hero=None, h12='repos /scared @loin=>landau >landau')
 P('A', '8:bébé', va((3.3, -2.4, 1.5), (3.7, -2.0, 1.5), (2.6, 3.6, .95), 28, vise2=(4.6, 4.1, .95)), h12='tend /grin @landau=>fuite >fuite')
 
@@ -68,7 +68,7 @@ P('A', '8:bébé', va((3.3, -2.4, 1.5), (3.7, -2.0, 1.5), (2.6, 3.6, .95), 28, v
 P('A', 9, pres('hero', 1.05, 178, lens=30, dx=.1), hero='joues /think @vitre_poste >cam', h12=None)
 P('A', '9:regardes-0.1', pres('hero', .85, 184, lens=40), hero='frotte|repos /suspicious >cam')
 P('A', '9:pas', pres('hero', 1.0, 180, lens=38), hero='menton|repos /relief >cam')
-P('A', '9:braguette', pres('hero', 1.35, 180, h=.1, v=-.28, lens=32), hero='hanche|hanche /nervous >(7.3,8.3,.2) ; [9:fermée] pouce /grin >cam')
+P('A', '9:braguette', pres('hero', 1.08, 180, v=-.24, lens=23, av=.04), hero='hanche|hanche /nervous >(7.3,8.3,.2) ; [9:fermée] pouce /grin >cam')
 
 
 def poste(s, f):
