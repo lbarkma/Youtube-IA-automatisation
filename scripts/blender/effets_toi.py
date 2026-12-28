@@ -46,13 +46,22 @@ def trainee(sc, fps, t0, p0, p1, dur=.45, haut=1.55, n=11, couls=('#fff6c8', '#f
         for k, v in ((f0, .95), (f0 + (f1 - f0) // 3, .8), (f1, 0)): f.outputs[0].default_value = v; f.outputs[0].keyframe_insert('default_value', frame=k)
 
 
-def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1, ecart=1.0):
-    """Nuage d'impact. ecart < 1 = boules serrées qui se fondent en un seul nuage : à prendre en gros plan, où des boules écartées se voient une à une."""
-    g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; f1 = f0 + int(dur * fps); m = uni(coul, .9, 0, .45)
+def _contour(coul='#3a3050'):
+    """Encre d'un contour « coque retournée » : seules les faces arrière se voient, donc le trait n'apparaît qu'au bord de l'ensemble, jamais entre deux boules qui se touchent."""
+    n = 'contour_' + coul; m = bpy.data.materials.get(n)
+    if m: return m
+    m = uni(coul, 1, 0, .25).copy(); m.name = n; nt = m.node_tree; g = nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(g.outputs['Backfacing'], nt.nodes['Principled BSDF'].inputs['Alpha']); return m
+
+
+def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#efe2d0', graine=1, ecart=1.0):
+    """Nuage d'impact de dessin animé : boules qui se fondent en un seul nuage au contour d'encre, puis se dégonflent. ecart < 1 = boules serrées, à prendre en gros plan."""
+    g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; f1 = f0 + max(4, int(dur * fps)); m, e = uni(coul, .9, 0, .16), _contour()
     for i in range(n):
-        a = math.pi * 2 * i / n; o = boule('pouf', (0, 0, 0), r * g.uniform(.6, 1.15), m, seg=16); o.visible_shadow = False; d = g.uniform(.22, .48) * ecart
-        for f, k, s in ((f0, .1, .35), (f0 + (f1 - f0) // 3, .75, 1), (f1, 1, 0)): o.location = (pos[0] + d * k * math.cos(a), pos[1] + d * k * math.sin(a) * .6, pos[2] + r * .6 + .16 * k * g.uniform(.4, 1)); o.scale = (s,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
-        _montrer(o, f0, f1)
+        a = math.pi * 2 * i / n; q = r * g.uniform(.6, 1.15); d = g.uniform(.22, .48) * ecart; h = g.uniform(.4, 1)
+        for nom, k0, mt in (('pouf', 1, m), ('pouf_trait', 1 + .014 / q, e)):
+            o = boule(nom, (0, 0, 0), q * k0, mt, seg=20); o.visible_shadow = False
+            for f, k, s in ((f0, .1, .35), (f0 + (f1 - f0) // 3, .75, 1), (f1, 1, 0)): o.location = (pos[0] + d * k * math.cos(a), pos[1] + d * k * math.sin(a) * .6, pos[2] + r * .6 + .16 * k * h); o.scale = (s,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
+            _montrer(o, f0, f1)
 
 
 def _pointes(nom, n, r, creux, m, tour=0.0):

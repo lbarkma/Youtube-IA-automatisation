@@ -89,11 +89,11 @@ def contenu(s, f, t0=None):
     return L
 
 
-def apres_coup(s, f, h, porte=1, lampe=0):
+def apres_coup(s, f, h, porte=1, lampe=0, phares=120):
     """La place juste après l'accident : remorque couchée, camion arrêté, le sol couvert d'enveloppes. Rend (places, voiture, remorque, camion)."""
     import decor_vehicules as VE, objets as O
-    p = place_vide(s, f, 'nuit', h); p['lampe'].etat([(0, lampe)], f.fps); v, r = attelage(); v.o.location = V1; O.verser(r, f, [(.01, *R1[:2], 0, -92, 0, 168), (.1, *R1[:2], 0, -92, 0, 168)]); r.bache.hide_render = True; contenu(s, f)
-    c = VE.camion(CAM1, 0, phares=True, porte=porte); O.neige(f, 300, (-9.5, -6.5, 10.5, 6.8), None, 0, evite=((-3.6, 1.4, 1.8), (2.3, .6, .3))); return p, v, r, c
+    p = place_vide(s, f, 'nuit', h); p['lampe'].etat([(0, lampe)], f.fps); v, r = attelage(22); v.o.location = V1; O.verser(r, f, [(.01, *R1[:2], 0, -92, 0, 168), (.1, *R1[:2], 0, -92, 0, 168)]); r.bache.hide_render = True; contenu(s, f)
+    c = VE.camion(CAM1, 0, phares=phares, porte=porte); O.neige(f, 460, (-9.5, -6.5, 10.5, 6.8), None, 0, evite=((-3.6, 1.4, 1.8), (2.3, .6, .3))); return p, v, r, c
 
 
 def fond(flancs, n=34):

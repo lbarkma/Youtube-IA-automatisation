@@ -1,7 +1,7 @@
 """Son de toute la longue : voix + bruits + ambiances + UN SEUL morceau de musique (sons_ville.musique), du premier au dernier plan.
 
     python 2_son.py --essai               vérifie que chaque instant et chaque bruit existent, sans rien écrire
-    python 2_son.py <dossier voix> <sortie>   dossier voix/chN/voix.wav (1_assembler.py) → sortie/mix.wav, fond.wav (le même sans voix), repliques.json
+    python 2_son.py <dossier voix> <sortie>   dossier voix/chN/voix.wav (1_assembler.py) → sortie/son.m4a (−14 LUFS), fond.m4a (le même sans voix), repliques.json
 Bruits de pas : ajoutés tout seuls pour chaque perso qui marche (@a->b) ou court (@a=>b) dans un plan."""
 import importlib.util, json, re, subprocess, sys, wave
 from pathlib import Path
@@ -70,4 +70,8 @@ if __name__ == '__main__':
     s = ST.moyenne(v ** 2, SR // 50); parle = np.clip(ST.moyenne((s > .0004).astype(np.float32), SR // 4) * 1.5, 0, 1).astype(np.float32)   # voix présente, lissée
     fond = mus * (.62 - .34 * parle)[:, None] + fx * (.62 - .20 * parle)[:, None]; mix = v[:, None] * .95 + fond; k = .89 / float(np.abs(mix).max())
     for x, n in ((mix, 'mix'), (fond, 'fond')): ST.ecrire(x * k, str(out / f'{n}.wav'))
+    lufs = lambda q: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', str(q), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1]); ff = lambda *a: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *map(str, a)], check=True)
+    lim = lambda g: f'volume={g:.2f}dB,aresample=192000,alimiter=limit=.78:level=false:attack=2:release=60,aresample=48000'; g = -14 - lufs(out / 'mix.wav')
+    for _ in range(2): ff('-i', out / 'mix.wav', '-af', lim(g), out / 'm.wav'); g += -14 - lufs(out / 'm.wav')   # même gain pour le fond : il reste juste sous les voix des autres langues
+    ff('-i', out / 'mix.wav', '-af', lim(g), '-c:a', 'aac', '-b:a', '256k', out / 'son.m4a'); ff('-i', out / 'fond.wav', '-af', lim(g), '-c:a', 'aac', '-b:a', '256k', out / 'fond.m4a'); [(out / n).unlink() for n in ('m.wav', 'mix.wav', 'fond.wav')]; print('son.m4a', lufs(out / 'son.m4a'), 'LUFS, gain', round(g, 1), 'dB')
     json.dump(rep, open(out / 'repliques.json', 'w'), ensure_ascii=False, indent=1); q = parle > .9; db = lambda x: round(20 * float(np.log10(np.sqrt((x ** 2).mean()) + 1e-9)), 1); print('voix', db(v[q]), 'musique dessous', db((mus * (.62 - .34 * parle)[:, None])[q]), 'bruits dessous', db((fx * .42)[q]), 'dB')

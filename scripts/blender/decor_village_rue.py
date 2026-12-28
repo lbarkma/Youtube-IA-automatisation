@@ -97,23 +97,31 @@ def flammes(pos, n, h, fps, duree, large=.5, graine=1, lum=60):
         for k in range(0, int(duree * fps) + 5, 3): o.data.energy = lum * r.uniform(.72, 1.2); o.data.keyframe_insert('energy', frame=k + 1)
 
 
-def _doux(m):
-    """Bords qui s'effacent : une boule devient une bouffée de fumée, sans contour dur."""
-    nt = m.node_tree; b = nt.nodes['Principled BSDF']
-    if b.inputs['Alpha'].links: return m
-    w = nt.nodes.new('ShaderNodeLayerWeight'); w.inputs['Blend'].default_value = .5; r = nt.nodes.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = .25; r.inputs['From Max'].default_value = .92; r.inputs['To Min'].default_value = .88; r.inputs['To Max'].default_value = 0
-    nt.links.new(w.outputs['Facing'], r.inputs['Value']); nt.links.new(r.outputs['Result'], b.inputs['Alpha']); return m
+def _bouffees(coul, dossier='/tmp/matieres_peintes'):
+    """Quatre bouffées de fumée dessinées (nuage à festons, deux tons, bord fondu), dans la couleur demandée → matières. La transparence suit la couleur de l'objet (o.color[3])."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    os.makedirs(dossier, exist_ok=True); L = []; T = 512; h = coul.lstrip('#'); base = np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
+    for k in range(4):
+        g = np.random.default_rng(40 + k); C = [(256, 262, 118)] + [(256 + 112 * math.cos(q) * g.uniform(.9, 1.12), 262 + 96 * math.sin(q) * g.uniform(.9, 1.1), g.uniform(62, 92)) for q in np.linspace(0, 2 * math.pi, 9)[:-1] + g.uniform(0, .6)]
+        def nappe(dx, dy, e): i = Image.new('L', (T, T), 0); d = ImageDraw.Draw(i); [d.ellipse((x + dx - r * e, y + dy - r * e, x + dx + r * e, y + dy + r * e), fill=255) for x, y, r in C]; return i
+        corps = nappe(0, 0, 1).filter(ImageFilter.GaussianBlur(7)); clair = ImageChops.multiply(nappe(-14, -30, .86).filter(ImageFilter.GaussianBlur(12)), corps); im = np.zeros((T, T, 4), np.uint8); c = np.asarray(clair, float)[..., None] / 255
+        im[..., :3] = np.clip(base * .78 * (1 - c) + np.clip(base * 1.32 + 14, 0, 255) * c, 0, 255); im[..., 3] = (np.asarray(corps, float) * .90).astype(np.uint8); f = os.path.join(dossier, f'bouffee_{h}_{k}.png'); Image.fromarray(im).save(f)
+        m = bpy.data.materials.new('bouffee'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(f, check_existing=True); o = nt.nodes.new('ShaderNodeObjectInfo'); x = nt.nodes.new('ShaderNodeMath'); x.operation = 'MULTIPLY'
+        nt.links.new(t.outputs['Color'], b.inputs['Base Color']); nt.links.new(t.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .16; b.inputs['Roughness'].default_value = 1; nt.links.new(t.outputs['Alpha'], x.inputs[0]); nt.links.new(o.outputs['Alpha'], x.inputs[1]); nt.links.new(x.outputs[0], b.inputs['Alpha']); L.append(m)
+    return L
 
 
 def fumee(pos, fps, duree, n=16, monte=3.2, large=.4, derive=(0, -.6), taille=.38, coul='#6a6478', graine=2, t0=0.0, vie=3.2):
-    """Bouffées rondes qui montent, grossissent, s'effacent en rétrécissant ; tournent en boucle."""
-    r = np.random.default_rng(graine); m = [_doux(uni(c, .96, 0, e)) for c, e in ((coul, .161), ('#a49eb2', .161), ('#847e94', .141))]; n = round(n * 1.7)
+    """Bouffées dessinées, face à la caméra (sud), qui montent, grossissent et s'effacent ; tournent en boucle. (Des boules en volume se lisent comme des rochers.)"""
+    r = np.random.default_rng(graine); m = _bouffees(coul)
     for i in range(n):
-        o = boule('fumee', (0, 0, 0), 1, m[i % 3], (1, .8, .9), 34); [setattr(v, 'co', v.co * (1 + .10 * math.sin(3 * v.co.x + i) * math.cos(2.6 * v.co.z))) for v in o.data.vertices]; ph = i / n * vie; dx = r.uniform(-large, large); s = taille * r.uniform(.7, 1.25); t = t0 - vie + ph
+        me = bpy.data.meshes.new('fumee'); me.from_pydata([(-1.5, 0, -1.5), (1.5, 0, -1.5), (1.5, 0, 1.5), (-1.5, 0, 1.5)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); [setattr(uv.data[j], 'uv', q) for j, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; me.materials.append(m[i % 4]); o = bpy.data.objects.new('fumee', me); bpy.context.scene.collection.objects.link(o); o.visible_shadow = False
+        ph = i / n * vie; dx = r.uniform(-large, large); s = taille * r.uniform(.75, 1.25); t = t0 - vie + ph; a0 = r.uniform(-.5, .5); w = r.uniform(-.5, .5); prof = .03 * (i % 6)
         while t < duree + .1:
-            for u, e in ((0, .02), (.18, .55), (.6, 1.0), (.9, .7), (1, .01)): f = int(round((t + u * vie) * fps)) + 1; o.location = (pos[0] + dx * (1 + u) + derive[0] * u, pos[1] + derive[1] * u, pos[2] + monte * u); o.scale = (s * e * (1 + u),) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
+            for u, e, al in ((0, .25, 0), (.14, .60, .95), (.6, 1.0, .85), (.85, 1.15, .4), (1, 1.25, 0)):
+                f = int(round((t + u * vie) * fps)) + 1; o.location = (pos[0] + dx * (1 + u) + derive[0] * u, pos[1] + derive[1] * u - prof, pos[2] + monte * u); o.scale = (s * e * (1 + u),) * 3; o.rotation_euler = (0, a0 + w * u, 0); o.color = (1, 1, 1, al)
+                for q in ('location', 'scale', 'rotation_euler', 'color'): o.keyframe_insert(q, frame=f)
             t += vie + 2 / fps
-    return
 
 
 def feu(sc, fps=24, duree=30, porte_tombe=None):

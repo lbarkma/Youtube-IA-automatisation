@@ -58,8 +58,8 @@ def _vitre(P, m): return quad('vh_v', P, m)
 
 
 def voiture(pos=(0, 0, 0), cap=0, genre='maire', nom=None, phares=False):
-    """Berline ronde. gendarme : bleue, bande blanche, gyrophare ; maire : beige, élégante ; conducteur visible (place = siège)."""
-    c, c2 = {'gendarme': ('#2f4fb0', '#f4f7ff'), 'maire': ('#e8d8b0', '#8a5a3a'), 'ville': ('#e8503a', '#fff6e2')}[genre]; av = noms(); ca = uni(c, .25, .1); no = uni('#2b2b40', .5); gr = uni('#c8d0e0', .25, .7); ve = uni('#a8dcf4', .08, 0, .22); W = 1.72
+    """Berline ronde. gendarme : bleue, bande blanche, gyrophare ; maire : bordeaux, élégante ; conducteur visible (place = siège)."""
+    c, c2 = {'gendarme': ('#2f4fb0', '#f4f7ff'), 'maire': ('#a82a48', '#f0d8a8'), 'ville': ('#e8503a', '#fff6e2')}[genre]; av = noms(); ca = uni(c, .25, .1); no = uni('#2b2b40', .5); gr = uni('#c8d0e0', .25, .7); ve = uni('#a8dcf4', .08, 0, .22); W = 1.72
     coque('vh_b', [(-2.05, .34), (2.02, .34), (2.12, .52), (2.08, .80), (1.75, .92), (.95, 1.00), (-1.62, 1.02), (-2.06, .94), (-2.14, .62)], W, ca, .10)
     quoi = [(-1.42, .98), (1.00, .98), (.42, 1.52), (-.92, 1.54)]; mo = uni(c, .25, .1); L = W - .16
     for s in (-1, 1):   # montants, vitres latérales ouvertes sur l'intérieur
@@ -74,7 +74,7 @@ def voiture(pos=(0, 0, 0), cap=0, genre='maire', nom=None, phares=False):
     bl, rg = uni('#fff6d0', .2, 0, 9 if phares else .8), uni('#ff3a3a', .3, 0, 4 if phares else .5)
     for s in (-1, 1):
         boule('vh_ph', (2.06, s * .60, .72), .15, bl, (.45, 1, .9), 18); boite('vh_fr', (-2.15, s * .60 - .20, .66), (-2.08, s * .60 + .20, .84), rg, .02); boule('vh_re', (.78, s * (W / 2 + .06), 1.06), .09, ca, (.7, 1, .8), 12); boite('vh_po', (.05, s * (W / 2 + .005) - .01, .82), (.24, s * (W / 2 + .005) + .02, .86), gr, .006)
-        if phares: q = FAC._lampe('vh_l', 160, .12, (1, .88, .62), (2.2, s * .6, .74), (0, -84, 0)); q.data.spread = math.radians(70)
+        if phares: q = FAC._lampe('vh_l', phares if phares is not True else 160, .12, (1, .88, .62), (2.2, s * .6, .74), (0, -84, 0)); q.data.spread = math.radians(70)
     boite('vh_cal', (2.08, -.38, .50), (2.15, .38, .66), gr, .02); [boite('vh_ca2', (2.14, -.34 + .12 * i, .52), (2.16, -.31 + .12 * i, .64), no, 0) for i in range(6)]; [boite('vh_pc', (x, -W / 2 + .03, .34), (x + .10, W / 2 - .03, .46), gr, .03) for x in (2.05, -2.16)]
     p = affiche('plaque_' + genre, [('GENDARMERIE' if genre == 'gendarme' else 'MAIRE 1', 88, 60)], 520, 120, '#ffffff', '#22308a', '#22308a'); image('vh_pl', p, .46, .106, (2.165, 0, .43), (R90, 0, R90), emit=.2); image('vh_pl2', p, .46, .106, (-2.17, 0, .56), (R90, 0, -R90), emit=.2)
     gy = []

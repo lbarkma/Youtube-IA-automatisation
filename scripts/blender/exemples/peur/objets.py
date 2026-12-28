@@ -295,16 +295,16 @@ def cageot(pos, cap=0, fruit='#ff8a2a', n=11, graine=1):
     [boule('cg_o', (g.uniform(-.22, .22), g.uniform(-.13, .13), .20 + g.uniform(0, .05)), .068, uni(fruit, .5), (1, 1, .94), 18) for _ in range(n)]; return groupe('cageot', av, pos, cap)
 
 
-def neige(f, n, zone, t0, duree, haut=7.0, graine=4, large=.30, evite=(), sol=.02):
+def neige(f, n, zone, t0, duree, haut=7.0, graine=4, large=.38, evite=(), sol=.02):
     """n enveloppes « Pour Lui » qui tombent en tournoyant sur zone = (x0, y0, x1, y1), entre t0 et t0 + durée, puis restent au sol. t0 = None : déjà tombées. evite = [(x, y, rayon)…]."""
-    g = np.random.default_rng(graine); m = [dessin('nei', (0, 0, -9), large, fonce=.92), dessin('nei', (0, 0, -9), large, image='pour_lui_farine', fonce=.92)]; m[0].hide_render = m[1].hide_render = True; L = []
+    g = np.random.default_rng(graine); m = [dessin('nei', (0, 0, -9), large, emit=.5, fonce=.92), dessin('nei', (0, 0, -9), large, image='pour_lui_farine', emit=.5, fonce=.92)]; m[0].hide_render = m[1].hide_render = True; L = []
     for i in range(n):
         while True:
             x, y = g.uniform(zone[0], zone[2]), g.uniform(zone[1], zone[3])
             if all(math.hypot(x - a, y - b) > r for a, b, r in evite): break
         o = bpy.data.objects.new('neige', m[i % 9 == 0].data); bpy.context.scene.collection.objects.link(o); z = sol + .004 * (i % 7); lac = g.uniform(0, 6.28); fin = (g.uniform(-.09, .09), g.uniform(-.09, .09), lac); L.append(o)
         if t0 is None: o.location = (x, y, z); o.rotation_euler = fin; continue
-        t = f.t(t0) + duree * g.random() ** 1.15; v = g.uniform(1.7, 2.6); d = haut * g.uniform(.75, 1.0) / v; ph, w, a = g.uniform(0, 6.28), g.uniform(2.4, 4.0), g.uniform(.25, .55); o.hide_render = True; o.keyframe_insert('hide_render', frame=1); i0 = int(round(t * f.fps)) + 1; o.hide_render = False; o.keyframe_insert('hide_render', frame=i0)
+        t = f.t(t0) + duree * g.random() ** 2; v = g.uniform(1.7, 2.6); d = haut * g.uniform(.75, 1.0) / v; ph, w, a = g.uniform(0, 6.28), g.uniform(2.4, 4.0), g.uniform(.25, .55); o.hide_render = True; o.keyframe_insert('hide_render', frame=1); i0 = int(round(t * f.fps)) + 1; o.hide_render = False; o.keyframe_insert('hide_render', frame=i0)
         for k in range(0, int(d * f.fps) + 3, 3):
             u = min(k / f.fps, d); r = 1 - u / d; b = min(1, r * 4); o.location = (x + a * b * math.sin(w * u + ph), y + a * .6 * b * math.cos(w * u + ph), z + v * (d - u)); o.rotation_euler = (fin[0] + b * .75 * math.cos(w * u + ph), fin[1] + b * .75 * math.sin(w * u * 1.3 + ph), lac + 1.6 * r * d); o.keyframe_insert('location', frame=i0 + k); o.keyframe_insert('rotation_euler', frame=i0 + k)
     return L

@@ -21,25 +21,26 @@ def soiree(s, f):
     p, v, r, c = CO.apres_coup(s, f, '19:10', 75); g = O.guepe((-8.7, -1.5, 2.2), 2.4); O.montrer(g, f, ('272:petite-0.2', 'E276+0.4')); O.ailes(g, f, '272', 'E276'); x, y, z = PAPA; pom = (x + .16, y - .20, 1.02)
     O.bouger(g, f, [('272:petite-0.2', (-8.75, -1.35, 2.3)), ('272:jaune', (-8.45, -2.1, 2.15)), ('272:noire', (-8.2, -1.9, 1.9)), ('272:sort', (-8.1, -.2, 1.7)), ('E272-0.1', pom), ('273', pom), ('273:LÀ', (x + .5, y - .5, 1.7)), ('274', (x + 1.2, y - .4, 2.6)), ('275', (-10.4, -.7, 5.2)), ('276', (-10.5, -.5, 5.6)), ('E276', (-10.9, -.5, 5.35))]); O.bouger(g, f, [('272', (0, 0, 0)), ('E276', (0, 0, 40))], quoi='rotation_euler')
     FX.trainee(s.sc, f.fps, f.t('273:SUIVI'), (x, y - .1, 0), (x - 3.2, y - 2.6, 0), .5, 1.5, 11, ('#ff8a2a', '#ffb02e', '#ffffff', '#ff8a2a')); [FX.poussiere(s.sc, f.fps, f.t('273:SUIVI') + .08 * i, (x - .3 * i, y - .25 * i, .15), 10, .15, .8, graine=i) for i in range(4)]
+    q = O.boule('pp_seul', (0, 0, 0), .10, O.uni('#ff8a2a', .85, 0, .2), seg=20); O.montrer(q, f, ('273:SUIVI', '274')); O.saute(q, f, [('273:SUIVI', (x - .1, y - .5, 1.5)), ('273:SUIVI+0.5', (x - .4, y - .8, .10)), ('273:SUIVI+0.8', (x - .65, y - 1.0, .10)), ('273:SUIVI+1.0', (x - .8, y - 1.1, .10))])
     return {**p, 'pompon': pom, 'porte_c': (-8.6, -1.5, 2.1), 'toit': (-11.6, -.2, 3.88), 'toit_v': (-11.6, -.2, 5.0)}
 
 
 f.decor('A', soiree, places={'papa': PAPA, 'anneau': ANNEAU, 'march': (-7.25, 4.75, 0), 'tom_j': (-8.15, 4.62, 0), 'rose_a': (-6.9, 5.7, 0), 'tom_v': (-6.1, 5.2, 0), 'gend': (-5.2, 5.75, 0)}, cast={'hero_c': dict(casquette=True)})
-P('A', 271, va((-4.9, -1.4, 2.3), (-5.2, -.6, 2.2), (-8.7, 5.2, 1.2), 28, fstop=8), papa='hausse /nervous @papa >cam', foule=[x + ' @anneau >papa' for x in JOIE], sandrine='coeur|repos /laugh @(-10.0,5.3) >papa')
-P('A', '271:marchand', duo('papa', 'marchand', 1.8, 4, lens=32, v=-.10), marchand='gobelet|gobelet /grin +melon|melon @march >papa', papa='repos|coeur /shock @papa >marchand', foule=None, sandrine=None)
-P('A', '271:Tom', va((-7.5, 2.7, 1.05), (-7.6, 2.95, 1.05), (-8.45, 4.85, 1.15), 30), tom='tend|repos /laugh @tom_j >papa', papa=None, marchand=None)
+P('A', 271, va((-11.0, 1.75, 2.3), (-10.7, 2.1, 2.2), (-8.6, 5.3, 1.15), 24, fstop=8), papa='hausse /nervous @papa >cam', foule=[x + ' @anneau >papa' for x in JOIE], sandrine='coeur|repos /laugh @(-10.0,5.3) >papa')
+P('A', '271:marchand', duo('papa', 'marchand', 1.8, -12, lens=32, v=-.10), marchand='gobelet|gobelet /grin +melon|melon @march >papa', papa='repos|coeur /shock @papa >marchand', foule=None, sandrine=None)
+P('A', '271:Tom', va((-9.0, 2.6, 1.05), (-8.9, 2.85, 1.05), (-8.25, 4.85, 1.15), 30), tom='tend|repos /laugh @tom_j >papa', papa=None, marchand=None)
 P('A', '271:goût', pres('papa', 1.3, 8, lens=35, v=-.08), papa='menton|repos /think @papa >cam', tom=None)
 P('A', 272, va((-6.0, -4.2, 1.6), (-6.4, -3.8, 1.7), (-8.7, -1.0, 2.0), 30, fstop=8), papa=None)
 P('A', '272:jaune-0.1', va((-7.1, -4.0, 2.1), (-7.0, -3.6, 2.1), (-8.35, -1.9, 2.05), 40, fstop=5), papa=None)
 P('A', '272:sort+0.25', objet('pompon', 1.0, 6, 8, lens=40, av=.2), papa='repos /content @papa >cam')
 P('A', 273, pres('papa', 1.35, 4, lens=35, v=-.06), papa='victoire /shock ~choc @papa >cam', secousse=[0, .5, 12])
-P('A', '273:SUIVI', va((-7.6, 1.4, 1.5), (-7.6, 1.6, 1.5), (-8.9, 4.9, 1.25), 28), papa=None)
+P('A', '273:SUIVI', va((-8.3, 1.6, 1.5), (-8.3, 1.75, 1.5), (-9.5, 4.5, 1.1), 26), papa=None)
 P('A', 274, pres('rose', 1.35, 4, lens=35), rose='visiere|repos /think @rose_a >gg ; [274:passe] visiere|repos /suspicious >dd ; [274:vois] hausse /neutral >cam')
 P('A', 275, pres('tom', 1.35, 8, lens=34), tom='visiere|repos /think @tom_v >cam', rose=None)
-P('A', '275:toit', va((-6.4, -4.0, 1.3), (-6.7, -3.6, 1.3), (-11.2, -.3, 4.3), 26, fstop=9), papa='victoire /scared @toit >g', tom=None)
+P('A', '275:toit', va((-5.0, -4.6, 1.7), (-5.2, -4.4, 1.75), (-11.0, -.4, 4.3), 32, fstop=9), papa='victoire /scared @toit >g', tom=None)
 P('A', '275:guêpe-0.3', pres('tom', 1.15, -6, lens=36), tom='index_haut|repos /content @tom_v >cam', papa=None)
 P('A', 276, duo('rose', 'gendarme', 1.75, 0, lens=32, v=-.05), rose='mains_hanches /suspicious @rose_a >gendarme', gendarme='hausse /nervous @(-5.9,5.75) >rose', tom=None)
-P('A', '276:peur', va((-8.6, -6.4, 3.0), (-9.0, -5.8, 3.4), (-11.5, -.2, 5.0), 30, fstop=9), papa='bras_haut|bras_haut /cry_open ~danse @toit >cam', rose=None, gendarme=None)
+P('A', '276:peur', va((-11.0, -6.4, 3.0), (-11.3, -5.8, 3.4), (-11.6, -.2, 5.0), 30, fstop=9), papa='bras_haut|bras_haut /cry_open ~danse @toit >cam', rose=None, gendarme=None)
 
 
 # ---- 29 : ce que le maire a avoué (souvenir), puis la dernière tournée
@@ -64,12 +65,12 @@ def rue(s, f):
     js = f'{s.tmp}/betes.json'; json.dump({'fps': 24, 'duree': f.D, 'marge': 250, 'animaux': [
         {'nom': 'brutus', 'pose': [[0, 'mort'], [f.t('280:lève') - .15, 'assis']], 'expr': [[0, 'juge'], [f.t('280:mord') - .05, 'mord']], 'queue': [[0, 0], [f.t('280:mord'), 3]], 'oeil': [[f.t('280:voit') - .1, 1]], 'regard': [[0, 1]], 'couleurs': {'poil': '#7a7f98', 'tache': '#4a4f68', 'clair': '#e8ecf8'}},
         {'nom': 'chat', 'espece': 'chat', 'expr': [[0, 'rond'], [f.t('279:chat') + .5, 'juge']], 'queue': [[0, .5]], 'regard': [[0, 0], [f.t('279:chat') + .3, 1]], 'couleurs': {'poil': '#f2a04a', 'tache': '#c86a1e'}}]}, open(js, 'w'))
-    s.animaux(js, {'brutus': (-6.4, -1.2, .10), 'chat': (-2.95, -8.42, .10)}); T = lambda a, b: (f.t(a) - f.av, f.t(b) - f.av); b, ch = s.co('brutus'), s.co('chat'); b.scale = (1.9,) * 3; ch.scale = (.60,) * 3; s.visible('brutus', [T('280', '281'), T('282', '283')]); s.visible('chat', [T('279:chat', '280')]); [setattr(o, 'hide_render', True) for o in ch.children]; [o.animation_data_clear() for o in ch.children]
+    s.animaux(js, {'brutus': (-6.4, -1.2, .10), 'chat': (-2.95, -8.42, .34)}); T = lambda a, b: (f.t(a) - f.av, f.t(b) - f.av); b, ch = s.co('brutus'), s.co('chat'); b.scale = (1.9,) * 3; ch.scale = (.60,) * 3; s.visible('brutus', [T('280', '281'), T('282', '283')]); s.visible('chat', [T('279:chat', '280')]); [setattr(o, 'hide_render', True) for o in ch.children]; [o.animation_data_clear() for o in ch.children]
     O.bouger(ch, f, [('279:chat', (-2.95, -8.42, -.10)), ('279:chat+0.12', (-2.95, -8.42, -.10)), ('279:chat+0.4', (-2.95, -8.42, .26))])
     def apres():
         for t0, t1, fn in (('280', '280:mord-0.12', lambda t: (-6.4, -1.2, .10)), ('280:mord-0.12', '281', lambda t: (-5.02, -1.30, .02)), ('282', 'E282+0.1', lambda t: (.55, -14.0 + 7.5 * (t - f.t('282')) / (f.t('E282+0.1') - f.t('282')) - .98, .30 + .06 * abs(math.sin(t * 9))))):
             for i in range(int(f.t(t0) * 24) + 1, int(f.t(t1) * 24) + 1): b.location = fn((i - 1) / 24); b.keyframe_insert('location', frame=i)
-    return {**p, 'apres': apres, 'chat_v': (-2.95, -8.42, .72), 'chien_v': (-6.3, -1.2, .75), 'mollet': (-4.75, -1.3, .55)}
+    return {**p, 'apres': apres, 'chat_v': (-2.95, -8.42, .72), 'chien_v': (-6.3, -1.2, 1.25), 'mollet': (-4.75, -1.3, .55)}
 
 
 def chez_maman(s, f):
@@ -81,26 +82,26 @@ f.decor('B', bureau, cast={'vasseur': dict(echarpe=False)})
 f.decor('C', souvenir, places={'v0': (4.6, 1.2, 0), 'v1': (.95, 1.7, 0), 'pres_s': (-1.05, 1.35, 0), 'poignee': (.48, 3.92, 1.02)}, cast={'papa_j': dict(jeune=True), 'vasseur_j': dict(jeune=True), 'sandrine_j': dict(jeune=True)})
 f.decor('D', rue, places={'porte_h': (-4.35, -8.0, .10), 'toi_p': (-2.35, -8.0, .10), 'sel0': (.4, -17.65, 1.12), 'sel1': (.4, -10.15, 1.12), 'sel2': (.4, -14.15, 1.12), 'sel3': (.4, -6.65, 1.12), 'chien_toi': (-4.35, -1.35, .10), 'port_r': (-3.0, -9.0, .10)}, cast={'hero_c': dict(casquette=True, sacoche=False)})
 f.decor('E', chez_maman)
-P('B', 277, va((1.5, -2.7, 1.8), (1.2, -2.3, 1.75), (-.1, 1.1, 1.25), 28), gendarme='gobelet|index_haut /stern +calepin| ~assis @maire >vasseur', vasseur='repos /triste @(.75,-.1) >gendarme')
+P('B', 277, va((-1.9, -2.5, 1.8), (-1.6, -2.1, 1.75), (.25, 1.0, 1.2), 28), gendarme='gobelet|index_haut /stern +calepin| ~assis @maire >vasseur', vasseur='repos /triste @(.75,-.1) >gendarme')
 P('C', '277:Il-0.1', va((2.2, -3.4, 1.6), (2.0, -3.0, 1.6), (3.4, 1.4, 1.35), 28), vasseur_j='gobelet|tend /sly +caisse_bal| @v0->(2.7,.6) >g')
 P('C', '277:feu-0.3', va((1.6, -.2, 1.6), (1.8, .1, 1.6), (2.8, 4.0, 1.7), 30), vasseur_j=None)
-P('C', '277:fermé-0.3', va((-.9, .4, 1.5), (-.6, .8, 1.45), (.45, 3.4, 1.3), 30), vasseur_j='tend|repos /nervous @v1 >(.4,5,1.2)')
+P('C', '277:fermé-0.3', va((-.3, -.3, 1.55), (-.1, .1, 1.5), (.75, 3.4, 1.35), 28), vasseur_j='tend|repos /nervous @v1 >(.4,5,1.2)')
 P('C', '277:Sandrine-0.5', pres('sandrine_j', 1.5, 10, lens=34), sandrine_j='mains_bouche /scared @(-.1,2.9) >cam', vasseur_j=None)
 P('B', '277:rangeait', pres('vasseur', 1.35, 10, lens=35), vasseur='frotte /sad @(.75,-.1) >cam', gendarme=None)
 P('C', '277:quand', va((-2.6, -2.2, 1.6), (-2.4, -1.9, 1.55), (-.9, 1.4, 1.35), 30), papa_j='supplie /pained @pres_s >sandrine_j', sandrine_j='coeur /tired @(-.15,1.55) >papa_j')
 P('C', '277:coupable-0.6', pres('vasseur_j', 1.3, -8, lens=35), vasseur_j='pointe|repos /sly @(1.4,1.2) >g', papa_j=None, sandrine_j=None)
 P('D', 278, va((2.4, -10.2, 1.9), (2.2, -8.6, 1.9), (.4, -14.6, 1.5), 28, vise2=(.4, -11.8, 1.5)), hero_c='gobelet|gobelet /smile ~assis @sel0->sel1 >cam')
 P('D', '278:nom-0.4', va((1.7, -13.9, 2.1), (1.5, -13.5, 2.05), (.4, -12.3, .75), 34, fstop=8), hero_c=None)
-P('D', '278:reconnu-0.5', duo('hero_c', 'h13', 1.8, 10, lens=32, v=.06), hero_c='repos|tend /smile +|env_gaston ~droit @toi_p >h13', h13='mains_bouche /shock @(-3.75,-8.05,.10) >hero_c')
-P('D', 279, va((.7, -11.0, 1.8), (.4, -10.6, 1.75), (-3.2, -8.0, 1.45), 29), hero_c='repos|salut /smile @toi_p >h05', h05='victoire /laugh @porte_h >hero_c', h13=None)
+P('D', '278:reconnu-0.5', duo('hero_c', 'h13', 2.2, 10, lens=32, v=.06), hero_c='repos|tend /smile +|env_gaston ~droit @toi_p >h13', h13='mains_bouche /shock @(-3.75,-8.05,.10) >hero_c')
+P('D', 279, va((-1.9, -12.0, 1.75), (-2.1, -11.5, 1.7), (-3.3, -8.0, 1.45), 29), hero_c='repos|salut /smile @toi_p >h05', h05='victoire /laugh @(-3.75,-8.05,.10) >hero_c', h13=None)
 P('D', '279:entrer-0.3', pres('h05', 1.5, 14, lens=34, v=.06), h05='tend|repos /smile @porte_h >cam', hero_c=None)
-P('D', '279:chat-0.1', objet('chat_v', 1.6, 6, 10, lens=38, av=.15), h05=None)
+P('D', '279:chat-0.1', objet('chat_v', 1.5, 16, 12, lens=40, av=.15), h05=None)
 P('D', 280, va((-3.0, -4.4, 1.5), (-3.3, -4.1, 1.45), (-5.6, -1.2, .95), 28), hero_c='repos /nervous @chien_toi >(-6.3,-1.2,.5)', h05=None)
-P('D', '280:réfléchit-0.4', objet('chien_v', 1.7, -4, 4, lens=38, av=.12), hero_c=None)
-P('D', '280:mord-0.12', va((-3.9, -4.0, 1.05), (-4.1, -3.7, 1.0), (-4.75, -1.3, .95), 29), hero_c='victoire /shock ~choc @chien_toi >cam', secousse=[.05, .4, 10])
+P('D', '280:réfléchit-0.4', objet('chien_v', 2.1, -4, 4, lens=38, av=.12), hero_c=None)
+P('D', '280:mord-0.12', va((-3.9, -4.0, 1.05), (-4.1, -3.7, 1.0), (-4.75, -1.3, 1.15), 25), hero_c='victoire /shock ~choc @chien_toi >cam', secousse=[.05, .4, 10])
 P('D', '280:Tu', pres('hero_c', 1.35, 8, lens=35, v=.06), hero_c='victoire /laugh ~droit >cam')
 P('E', 281, pres('maman', 1.5, 6, lens=34, v=-.10), maman='appel|gobelet /neutral +phone|linge @dev >cam')
-P('D', 282, va((4.0, -14.2, 1.5), (4.0, -6.8, 1.45), (.4, -14.2, 1.15), 30, vise2=(.4, -6.8, 1.15), fstop=8), hero_c='appel|gobelet /grin +phone| ~assis @sel2->sel3 >cam')
+P('D', 282, va((4.0, -14.2, 1.5), (4.0, -6.8, 1.45), (.4, -14.2, 1.38), 28, vise2=(.4, -6.8, 1.38), fstop=8), hero_c='appel|gobelet /grin +phone| ~assis @sel2->sel3 >cam')
 P('E', 283, pres('maman', 1.35, -8, lens=35, v=-.06), maman='appel|index_haut /smug +phone| @dev >cam ; [E283-0.35] repos|index_haut /content +-')
 
 
@@ -134,7 +135,7 @@ P('G', '287:remet-0.2', va((1.9, -3.0, 1.7), (1.6, -2.8, 1.65), (-1.0, .1, 1.25)
 P('G', '287:trois', pres('papa', 1.35, 20, lens=34, v=-.08), papa='supplie /nervous ~droit @pousse2 >four_p', sandrine=None)
 P('F', 288, pres('rose', 1.2, 12, lens=36), rose='joues /content ~assis @r >cam', hero_c=None)
 P('F', 289, pres('hero_c', 1.35, -10, lens=35), hero_c='gobelet|index_haut /neutral +tasse| ~assis @t >cam', rose=None)
-P('G', '289:four-0.15', duo(['papa', 'four_p'], None, 2.0, 12, lens=30, v=-.05), papa='tend|coeur /sad @pousse2 >four_p')
+P('G', '289:four-0.15', duo(['papa', 'four_p'], None, 2.0, 12, lens=30, v=-.05), papa='tend|coeur /sad @pousse2 >(-3.2,-.9,1.2)')
 
 
 # ---- 31 : la place, exactement comme au début

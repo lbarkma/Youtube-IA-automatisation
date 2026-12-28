@@ -384,7 +384,7 @@ def lumiere(sc, heure='jour'):
     """Jour : soleil bas d'octobre, chaud, ombres longues. Soir : ciel orangé. Nuit : bleu, tout vient des fenêtres et des lampes."""
     if heure == 'jour': NT.ciel(sc, 'jour', force=.95); NT.soleil(sc, -38, 40, 4.4, '#ffe0a8', .8); return
     if heure == 'soir': NT.ciel(sc, 'soir', force=1.25); NT.soleil(sc, -64, 18, 3.0, '#ffa060', 1.6); return
-    NT.ciel(sc, 'nuit', force=2.2); NT.soleil(sc, 30, 48, .55, '#8fb0ff', 1.5)
+    NT.ciel(sc, 'nuit', force=2.7); NT.soleil(sc, 30, 48, .55, '#8fb0ff', 1.5)
 
 
 if __name__ == '__main__':   # contrôle : python decor_village.py jour|soir|nuit sortie [pct] [vues]
