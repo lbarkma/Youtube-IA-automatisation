@@ -1,0 +1,854 @@
+{
+ "duration": 43.029999999999994,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu connaissais la DERNIÈRE phrase que chacun te dira ?",
+   "start": 0.0,
+   "end": 2.63,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.129
+    },
+    {
+     "word": "si",
+     "start": 0.129,
+     "end": 0.259
+    },
+    {
+     "word": "tu",
+     "start": 0.259,
+     "end": 0.388
+    },
+    {
+     "word": "connaissais",
+     "start": 0.388,
+     "end": 0.93
+    },
+    {
+     "word": "la",
+     "start": 0.93,
+     "end": 1.029
+    },
+    {
+     "word": "DERNIÈRE",
+     "start": 1.029,
+     "end": 1.423
+    },
+    {
+     "word": "phrase",
+     "start": 1.423,
+     "end": 1.733
+    },
+    {
+     "word": "que",
+     "start": 1.733,
+     "end": 1.888
+    },
+    {
+     "word": "chacun",
+     "start": 1.888,
+     "end": 2.199
+    },
+    {
+     "word": "te",
+     "start": 2.199,
+     "end": 2.307
+    },
+    {
+     "word": "dira ?",
+     "start": 2.307,
+     "end": 2.63
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Regarde, sans les mains !",
+   "start": 2.82,
+   "end": 4.14,
+   "words": [
+    {
+     "word": "Regarde,",
+     "start": 2.82,
+     "end": 3.277
+    },
+    {
+     "word": "sans",
+     "start": 3.277,
+     "end": 3.524
+    },
+    {
+     "word": "les",
+     "start": 3.524,
+     "end": 3.708
+    },
+    {
+     "word": "mains !",
+     "start": 3.708,
+     "end": 4.14
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Pour Théo, c'est celle-là. Donc tu lui as caché son vélo.",
+   "start": 4.78,
+   "end": 7.54,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 4.78,
+     "end": 5.049
+    },
+    {
+     "word": "Théo,",
+     "start": 5.049,
+     "end": 5.384
+    },
+    {
+     "word": "c'est",
+     "start": 5.384,
+     "end": 5.641
+    },
+    {
+     "word": "celle-là.",
+     "start": 5.641,
+     "end": 6.103
+    },
+    {
+     "word": "Donc",
+     "start": 6.103,
+     "end": 6.351
+    },
+    {
+     "word": "tu",
+     "start": 6.351,
+     "end": 6.474
+    },
+    {
+     "word": "lui",
+     "start": 6.474,
+     "end": 6.66
+    },
+    {
+     "word": "as",
+     "start": 6.66,
+     "end": 6.78
+    },
+    {
+     "word": "caché",
+     "start": 6.78,
+     "end": 7.081
+    },
+    {
+     "word": "son",
+     "start": 7.081,
+     "end": 7.262
+    },
+    {
+     "word": "vélo.",
+     "start": 7.262,
+     "end": 7.54
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et pour Mamie…",
+   "start": 7.73,
+   "end": 8.66,
+   "words": [
+    {
+     "word": "Et",
+     "start": 7.73,
+     "end": 7.885
+    },
+    {
+     "word": "pour",
+     "start": 7.885,
+     "end": 8.195
+    },
+    {
+     "word": "Mamie…",
+     "start": 8.195,
+     "end": 8.66
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Rappelle-moi quand t'es arrivé !",
+   "start": 8.85,
+   "end": 10.21,
+   "words": [
+    {
+     "word": "Rappelle-moi",
+     "start": 8.85,
+     "end": 9.415
+    },
+    {
+     "word": "quand",
+     "start": 9.415,
+     "end": 9.651
+    },
+    {
+     "word": "t'es",
+     "start": 9.651,
+     "end": 9.839
+    },
+    {
+     "word": "arrivé !",
+     "start": 9.839,
+     "end": 10.21
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle te le dit chaque dimanche.",
+   "start": 10.45,
+   "end": 11.84,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 10.45,
+     "end": 10.689
+    },
+    {
+     "word": "te",
+     "start": 10.689,
+     "end": 10.808
+    },
+    {
+     "word": "le",
+     "start": 10.808,
+     "end": 10.928
+    },
+    {
+     "word": "dit",
+     "start": 10.928,
+     "end": 11.08
+    },
+    {
+     "word": "chaque",
+     "start": 11.08,
+     "end": 11.384
+    },
+    {
+     "word": "dimanche.",
+     "start": 11.384,
+     "end": 11.84
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors tu as une idée. Si elle ne la dit plus… elle ne peut pas mourir.",
+   "start": 12.03,
+   "end": 15.49,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 12.03,
+     "end": 12.399
+    },
+    {
+     "word": "tu",
+     "start": 12.399,
+     "end": 12.547
+    },
+    {
+     "word": "as",
+     "start": 12.547,
+     "end": 12.694
+    },
+    {
+     "word": "une",
+     "start": 12.694,
+     "end": 12.902
+    },
+    {
+     "word": "idée.",
+     "start": 12.902,
+     "end": 13.248
+    },
+    {
+     "word": "Si",
+     "start": 13.248,
+     "end": 13.394
+    },
+    {
+     "word": "elle",
+     "start": 13.394,
+     "end": 13.687
+    },
+    {
+     "word": "ne",
+     "start": 13.687,
+     "end": 13.833
+    },
+    {
+     "word": "la",
+     "start": 13.833,
+     "end": 13.972
+    },
+    {
+     "word": "dit",
+     "start": 13.972,
+     "end": 14.179
+    },
+    {
+     "word": "plus…",
+     "start": 14.179,
+     "end": 14.525
+    },
+    {
+     "word": "elle",
+     "start": 14.525,
+     "end": 14.726
+    },
+    {
+     "word": "ne",
+     "start": 14.726,
+     "end": 14.826
+    },
+    {
+     "word": "peut",
+     "start": 14.826,
+     "end": 15.027
+    },
+    {
+     "word": "pas",
+     "start": 15.027,
+     "end": 15.166
+    },
+    {
+     "word": "mourir.",
+     "start": 15.166,
+     "end": 15.49
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Rappelle-moi quand…",
+   "start": 15.83,
+   "end": 16.82,
+   "words": [
+    {
+     "word": "Rappelle-moi",
+     "start": 15.83,
+     "end": 16.49
+    },
+    {
+     "word": "quand…",
+     "start": 16.49,
+     "end": 16.82
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "J'ai un train ! Salut, Mamie !",
+   "start": 16.91,
+   "end": 18.46,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 16.91,
+     "end": 17.147
+    },
+    {
+     "word": "un",
+     "start": 17.147,
+     "end": 17.265
+    },
+    {
+     "word": "train !",
+     "start": 17.265,
+     "end": 17.68
+    },
+    {
+     "word": "Salut,",
+     "start": 17.68,
+     "end": 17.733
+    },
+    {
+     "word": "Mamie !",
+     "start": 17.733,
+     "end": 18.46
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et ça marche. Un an. Deux ans.",
+   "start": 19.05,
+   "end": 20.76,
+   "words": [
+    {
+     "word": "Et",
+     "start": 19.05,
+     "end": 19.207
+    },
+    {
+     "word": "ça",
+     "start": 19.207,
+     "end": 19.364
+    },
+    {
+     "word": "marche.",
+     "start": 19.364,
+     "end": 19.913
+    },
+    {
+     "word": "Un",
+     "start": 19.913,
+     "end": 20.076
+    },
+    {
+     "word": "an.",
+     "start": 20.076,
+     "end": 20.319
+    },
+    {
+     "word": "Deux",
+     "start": 20.319,
+     "end": 20.54
+    },
+    {
+     "word": "ans.",
+     "start": 20.54,
+     "end": 20.76
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais ce soir, elle te tend ton manteau sans rien dire.",
+   "start": 21.0,
+   "end": 23.64,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 21.0,
+     "end": 21.244
+    },
+    {
+     "word": "ce",
+     "start": 21.244,
+     "end": 21.367
+    },
+    {
+     "word": "soir,",
+     "start": 21.367,
+     "end": 21.672
+    },
+    {
+     "word": "elle",
+     "start": 21.672,
+     "end": 21.922
+    },
+    {
+     "word": "te",
+     "start": 21.922,
+     "end": 22.046
+    },
+    {
+     "word": "tend",
+     "start": 22.046,
+     "end": 22.296
+    },
+    {
+     "word": "ton",
+     "start": 22.296,
+     "end": 22.471
+    },
+    {
+     "word": "manteau",
+     "start": 22.471,
+     "end": 22.879
+    },
+    {
+     "word": "sans",
+     "start": 22.879,
+     "end": 23.112
+    },
+    {
+     "word": "rien",
+     "start": 23.112,
+     "end": 23.347
+    },
+    {
+     "word": "dire.",
+     "start": 23.347,
+     "end": 23.64
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Je parle trop, hein ?",
+   "start": 23.98,
+   "end": 24.88,
+   "words": [
+    {
+     "word": "Je",
+     "start": 23.98,
+     "end": 24.082
+    },
+    {
+     "word": "parle",
+     "start": 24.082,
+     "end": 24.338
+    },
+    {
+     "word": "trop,",
+     "start": 24.338,
+     "end": 24.594
+    },
+    {
+     "word": "hein ?",
+     "start": 24.594,
+     "end": 24.88
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mais non, Mamie…",
+   "start": 25.22,
+   "end": 26.6,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 25.22,
+     "end": 25.626
+    },
+    {
+     "word": "non,",
+     "start": 25.626,
+     "end": 26.032
+    },
+    {
+     "word": "Mamie…",
+     "start": 26.032,
+     "end": 26.6
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "C'est que moi, je dors pas tant que ça a pas sonné.",
+   "start": 26.89,
+   "end": 29.37,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 26.89,
+     "end": 27.286
+    },
+    {
+     "word": "que",
+     "start": 27.286,
+     "end": 27.523
+    },
+    {
+     "word": "moi,",
+     "start": 27.523,
+     "end": 27.839
+    },
+    {
+     "word": "je",
+     "start": 27.839,
+     "end": 27.95
+    },
+    {
+     "word": "dors",
+     "start": 27.95,
+     "end": 28.17
+    },
+    {
+     "word": "pas",
+     "start": 28.17,
+     "end": 28.336
+    },
+    {
+     "word": "tant",
+     "start": 28.336,
+     "end": 28.556
+    },
+    {
+     "word": "que",
+     "start": 28.556,
+     "end": 28.722
+    },
+    {
+     "word": "ça",
+     "start": 28.722,
+     "end": 28.832
+    },
+    {
+     "word": "a",
+     "start": 28.832,
+     "end": 28.886
+    },
+    {
+     "word": "pas",
+     "start": 28.886,
+     "end": 29.047
+    },
+    {
+     "word": "sonné.",
+     "start": 29.047,
+     "end": 29.37
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Deux ans que tu pars en courant. Deux ans que tu n'as pas appelé.",
+   "start": 29.81,
+   "end": 32.8,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 29.81,
+     "end": 30.072
+    },
+    {
+     "word": "ans",
+     "start": 30.072,
+     "end": 30.268
+    },
+    {
+     "word": "que",
+     "start": 30.268,
+     "end": 30.464
+    },
+    {
+     "word": "tu",
+     "start": 30.464,
+     "end": 30.602
+    },
+    {
+     "word": "pars",
+     "start": 30.602,
+     "end": 30.879
+    },
+    {
+     "word": "en",
+     "start": 30.879,
+     "end": 31.017
+    },
+    {
+     "word": "courant.",
+     "start": 31.017,
+     "end": 31.47
+    },
+    {
+     "word": "Deux",
+     "start": 31.47,
+     "end": 31.679
+    },
+    {
+     "word": "ans",
+     "start": 31.679,
+     "end": 31.836
+    },
+    {
+     "word": "que",
+     "start": 31.836,
+     "end": 31.994
+    },
+    {
+     "word": "tu",
+     "start": 31.994,
+     "end": 32.101
+    },
+    {
+     "word": "n'as",
+     "start": 32.101,
+     "end": 32.316
+    },
+    {
+     "word": "pas",
+     "start": 32.316,
+     "end": 32.477
+    },
+    {
+     "word": "appelé.",
+     "start": 32.477,
+     "end": 32.8
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Allez, laisse-moi finir, pour une fois. Rappelle-moi…",
+   "start": 33.19,
+   "end": 36.35,
+   "words": [
+    {
+     "word": "Allez,",
+     "start": 33.19,
+     "end": 33.591
+    },
+    {
+     "word": "laisse-moi",
+     "start": 33.591,
+     "end": 34.236
+    },
+    {
+     "word": "finir,",
+     "start": 34.236,
+     "end": 34.623
+    },
+    {
+     "word": "pour",
+     "start": 34.623,
+     "end": 34.91
+    },
+    {
+     "word": "une",
+     "start": 34.91,
+     "end": 35.125
+    },
+    {
+     "word": "fois.",
+     "start": 35.125,
+     "end": 35.483
+    },
+    {
+     "word": "Rappelle-moi…",
+     "start": 35.483,
+     "end": 36.35
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… c'est quoi, la phrase que ta mamie te dit toujours ?",
+   "start": 36.79,
+   "end": 39.22,
+   "words": [
+    {
+     "word": "Et",
+     "start": 36.79,
+     "end": 36.885
+    },
+    {
+     "word": "toi…",
+     "start": 36.885,
+     "end": 37.074
+    },
+    {
+     "word": "c'est",
+     "start": 37.074,
+     "end": 37.287
+    },
+    {
+     "word": "quoi,",
+     "start": 37.287,
+     "end": 37.5
+    },
+    {
+     "word": "la",
+     "start": 37.5,
+     "end": 37.607
+    },
+    {
+     "word": "phrase",
+     "start": 37.607,
+     "end": 37.929
+    },
+    {
+     "word": "que",
+     "start": 37.929,
+     "end": 38.091
+    },
+    {
+     "word": "ta",
+     "start": 38.091,
+     "end": 38.203
+    },
+    {
+     "word": "mamie",
+     "start": 38.203,
+     "end": 38.484
+    },
+    {
+     "word": "te",
+     "start": 38.484,
+     "end": 38.597
+    },
+    {
+     "word": "dit",
+     "start": 38.597,
+     "end": 38.741
+    },
+    {
+     "word": "toujours ?",
+     "start": 38.741,
+     "end": 39.22
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu la laisses finir. B : tu l'interromps encore.",
+   "start": 39.56,
+   "end": 42.23,
+   "words": [
+    {
+     "word": "A :",
+     "start": 39.56,
+     "end": 39.89
+    },
+    {
+     "word": "tu",
+     "start": 39.89,
+     "end": 40.036
+    },
+    {
+     "word": "la",
+     "start": 40.036,
+     "end": 40.182
+    },
+    {
+     "word": "laisses",
+     "start": 40.182,
+     "end": 40.694
+    },
+    {
+     "word": "finir.",
+     "start": 40.694,
+     "end": 40.795
+    },
+    {
+     "word": "B :",
+     "start": 40.795,
+     "end": 41.167
+    },
+    {
+     "word": "tu",
+     "start": 41.167,
+     "end": 41.268
+    },
+    {
+     "word": "l'interromps",
+     "start": 41.268,
+     "end": 41.876
+    },
+    {
+     "word": "encore.",
+     "start": 41.876,
+     "end": 42.23
+    }
+   ]
+  }
+ ]
+}

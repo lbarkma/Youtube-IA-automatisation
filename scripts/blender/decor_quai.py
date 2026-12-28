@@ -100,13 +100,13 @@ def quai(sc, moment='soir', dest='LYON', heure='18:04', train_=True):
     for x in (-6.9, -2.3, 2.75, 7.4): cylindre('po', (x, -.55, 0), .085, .070, 3.7, ble, 20, .01); cylindre('po_b', (x, -.55, 0), .17, .11, .34, ble, 20, .02); boule('po_o', (x, -.55, 3.52), .13, ja, seg=16); boite('po_p', (x - .05, -5.5, 3.72), (x + .05, 1.55, 3.88), ble, .01); [tuyau('po_v', [(x, -.55 + s * (.07 + 1.0 * u), 2.8 + .94 * math.sin(u * R90)) for u in np.linspace(0, 1, 9)], .030, ble, 8) for s in (-1, 1)]
     for i, x in enumerate(np.arange(-X, X, .8)): boite('to', (x, -5.6, 3.90), (x + .8, 1.55, 3.96), uni('#ffb878' if i % 2 else '#fff0d4', .6, 0, .10 if soir else .30), 0)
     boite('to_g', (-X, 1.50, 3.74), (X, 1.66, 4.02), cr, .02); [boite('to_d', (x, 1.60, 3.58), (x + .20, 1.655, 3.80), bl if i % 2 else cr, .03) for bl in [uni('#e8304a', .4)] for i, x in enumerate(np.arange(-X, X, .23))]
-    for x in (-4.6, 0.1, 5.0):
+    for x in (-4.6, 0.42, 5.0):
         tuyau('la_f', [(x, .75, 3.3), (x, .75, 3.9)], .012, enc, 6); cylindre('la_c', (x, .75, 3.16), .21, .06, .17, ble, 28, .01); boule('la', (x, .75, 3.15), .095, uni('#fff0c0', .3, 0, 7 if soir else 3), seg=16)
         if soir: FAC._lampe('la_l', 62, .3, (1, .80, .48), (x, .65, 2.98), genre='POINT')
     # panneau du départ, pendule, banc, valise, distributeur
     boite('dp', (-1.52, .95, 2.52), (-.02, 1.05, 3.08), enc, .03); image('dp_i', _depart(dest, heure), 1.42, .497, (-.77, .943, 2.80), (R90, 0, 0), emit=.8); [tuyau('dp_f', [(x, 1.0, 3.05), (x, 1.0, 3.9)], .012, enc, 6) for x in (-1.32, -.22)]
     h, m = (int(v) for v in heure.split(':')); im = Image.new('RGB', (500, 500), '#fffdf2'); d = ImageDraw.Draw(im); [d.line([250 + r * math.sin(a), 250 - r * math.cos(a), 250 + 228 * math.sin(a), 250 - 228 * math.cos(a)], fill=ENCRE, width=18 if i % 3 == 0 else 9) for i in range(12) for a in [i * math.pi / 6] for r in [178 if i % 3 == 0 else 200]]; [d.line([250, 250, 250 + l * math.sin(a), 250 - l * math.cos(a)], fill=c, width=w) for a, l, w, c in (((h % 12 + m / 60) * math.pi / 6, 125, 26, ENCRE), (m * math.pi / 30, 185, 16, '#e8203a'))]; im.save(f'{TMP}/pend.png')
-    cylindre('pe', (2.05, 1.05, 2.82), .32, .32, .10, ja, 40, .02, (0, -1, 0)); image('pe_i', f'{TMP}/pend.png', .54, .54, (2.05, .942, 2.82), (R90, 0, 0), emit=.5, rond=True); tuyau('pe_f', [(2.05, 1.0, 3.1), (2.05, 1.0, 3.9)], .014, enc, 6)
+    cylindre('pe', (.98, 1.05, 2.86), .32, .32, .10, ja, 40, .02, (0, -1, 0)); image('pe_i', f'{TMP}/pend.png', .54, .54, (.98, .942, 2.86), (R90, 0, 0), emit=.5, rond=True); tuyau('pe_f', [(.98, 1.0, 3.1), (.98, 1.0, 3.9)], .014, enc, 6)
     bo = MP.matiere('planches', '#e0853a', .4, (0, 90, 0))
     for bx in (-3.6, 4.6): [boite('bc', (bx - .75, -.15 + .14 * i, .44), (bx + .75, -.03 + .14 * i, .48), bo, .012) for i in range(3)]; [boite('bcd', (bx - .75, .30 + .03 * i, .62 + .16 * i), (bx + .75, .33 + .03 * i, .74 + .16 * i), bo, .012) for i in range(2)]; [boite('bcp', (bx + s * .6 - .03, -.12, 0), (bx + s * .6 + .03, .30, .44), ble, .01) for s in (-1, 1)]
     P = {'g': (-.75, 1.25, 0), 'c': (0, 1.2, 0), 'd': (.95, 1.25, 0), 'porte': (PX, YT + .42, .22), 'siege': (PX - 1.48, YT + .62, .18), 'siege2': (PX + 1.48, YT + .62, .18)}
@@ -122,7 +122,9 @@ def valise(pos, coul='#ff6fa0', rot=0.0):
     e.location = pos; e.rotation_euler.z = rot; return e
 
 
-def lumiere(sc, moment='soir'): FAC.lumiere(sc, moment)
+def lumiere(sc, moment='soir'):
+    FAC.lumiere(sc, moment)
+    if moment != 'soir': NT.ciel(sc, 'jour', force=.8)
 
 
 if __name__ == '__main__':   # contrôle : python decor_quai.py sortie_dir pct soir|jour
