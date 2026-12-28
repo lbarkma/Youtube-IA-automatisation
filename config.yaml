@@ -131,7 +131,9 @@ publish:
   #          à copier pour une mise en ligne à la main (en attendant l'audit de l'API YouTube).
   mode: manual
   upload_short: true
-  category_id: "28"                 # 28 = Science & Technologie, 27 = Éducation
+  category_id: "24"                 # 24 = Divertissement, comme TOI (28/12 ; avant : 28 = Science & Technologie)
+  # 28/12 (Bryan, « comme TOI ») : tags ajoutés à chaque longue, après ceux du sujet. Jamais de nom d'une autre chaîne.
+  tags_longues: [Et si, Et si tu, Histoire Francaise, Dessin animé France, Dessin animé francais, Histoire FR, Histoire animée, Ifstorm, Histoire Ifstorm]
   made_for_kids: false
   contains_synthetic_media: false   # flag « contenu altéré ou synthétique » (vidéos longues) : Non, animation non réaliste
   contains_synthetic_media_short: false  # Shorts : pas de mention IA (animation non réaliste)

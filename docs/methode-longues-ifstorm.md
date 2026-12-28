@@ -550,3 +550,24 @@ Règles :
 
 Contrôle : `python -m etsi.anim3d.coherence <script.json> --local` (`controle_ecriture`) refuse les points 3, 4 et 5 et le texte haché.
 Les autres points se relisent à la main. Exemple : `data/longues/deteste_v3.json`.
+
+## 24. Description et tags d'une longue (28/12, relevé des 38 vidéos de TOI)
+
+Demande de Bryan : faire comme TOI. Ce qu'il fait : aucune vidéo sans description, environ 400 caractères, aucun hashtag, aucun lien,
+catégorie Divertissement, et presque toujours les 11 mêmes tags (les mêmes pour une vidéo à 188 000 vues et une à 41 millions).
+
+Description, dans cet ordre, avec nos mots :
+1. le titre exact de la vidéo, seul sur la 1re ligne ;
+2. un petit mot au public (« J'espère que vous allez adorer… »), qui rappelle une vidéo qui a marché, puis « imagine que… » ;
+3. « Voici mes autres vidéos : » et 3 titres. On ajoute les liens (TOI ne met que les titres) ;
+4. une question, à laquelle on répond en commentaire ;
+5. « Si vous avez aimé cette vidéo, n'hésitez pas à me le dire… Merci à vous ! »
+
+Pas de hashtags. Ne citer que des chiffres vrais et des vidéos publiques.
+
+Tags : 3 à 5 tags du sujet, puis les tags fixes (`publish.tags_longues`, ajoutés tout seuls par `scripts/publier_longue.py`).
+Jamais le nom d'une autre chaîne (MrCoolBoy, TOI) : ça ne décrit pas notre vidéo. D'après l'aide YouTube, les tags jouent un rôle minime,
+derrière le titre, la miniature et la description. Notre longue « ÂGE » avait exactement les 11 tags de TOI : 464 vues en 15 jours.
+
+Corriger une vidéo déjà envoyée : `.github/metadonnees.json` avec `maj` (`scripts/metadonnees.py`), sans toucher à l'heure de sortie.
+Shorts : on garde le titre en 1re ligne et la question A ou B ; TOI n'a pas de Shorts à copier. Seule la catégorie passe à Divertissement.
