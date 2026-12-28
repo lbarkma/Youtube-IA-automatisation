@@ -85,8 +85,8 @@ P('D', '151:premier', va((-1.7, -5.0, 1.5), (-1.5, -4.6, 1.5), (1.0, 7.5, 1.9), 
 P('D', "151:c'est", pres('papa_j', 1.6, 172, lens=33, v=-.10), papa_j='visiere|coeur /shock @ici >cam')
 
 # ---- 16 : ce que le maire a fait
-P('B', 152, va((1.2, -3.5, 1.4), (1.3, -3.1, 1.4), (2.4, .4, 1.3), 29), papa='appel|repos /sad +phone| ~assis @marche >cam')
-P('B', '152:Même', pres('papa', 1.35, -24, lens=35), papa='appel|coeur /sad +phone| >cam')
+P('B', 152, va((1.2, -3.5, 1.4), (1.3, -3.1, 1.4), (2.4, .4, 1.3), 29), papa='appel|repos /sad +phone| ~assis @(2.25,.12,.52) >cam')
+P('B', '152:Même', pres('papa', 1.35, -24, lens=35), papa='appel|coeur /sad +phone| ~assis @marche >cam')
 P('A', 153, pres('hero', 1.45, -30, lens=34), hero='appel|gobelet /think +phone|pour_lui ~assis @lit >(1.5,.2,.7)')
 P('A', 154, pres('hero', 1.2, -40, lens=37, av=.16), hero='appel|gobelet /shock +phone|pour_lui >cam')
 P('A', 155, va((.0, -1.75, 1.85), (.2, -1.5, 1.75), (1.6, .55, 1.0), 28), hero='appel|gobelet /shock >(1.4,.2,.6)')
@@ -130,7 +130,7 @@ def marche(s, f):
 
 
 f.decor('E', marche, places={'pied': (-2.55, -2.1, 0), 'marge': FONT, 'cercle': CERCLE, 'v0': (4.6, -1.9, 0), 'v1': (-1.75, -1.85, 0), 'derriere_v': [(-.9 + .82 * (i % 6) + .4 * (i // 6 % 2), -2.55 - .85 * (i // 6), 0) for i in range(30)], **{k + '_d': v for k, v in DEVANT.items()}}, cast=CIVIL)
-P('E', 163, va((1.4, -7.9, 2.8), (.8, -7.4, 2.7), (-3.0, -1.0, 1.5), 25, fstop=9), hero='repos /stern @pied >(-3.4,1.4,1.5) ; [163:montes] @marge', foule=['repos /neutral @cercle >hero', 'bras_croises /nervous @cercle >hero', 'joues /shock @cercle >hero', 'coeur /scared @cercle >hero'], marchand='victoire /scared @marchand_d >hero', ines='bras_croises /nervous @ines_d >hero', sandrine='repos /nervous @sandrine_d >hero')
+P('E', 163, va((-4.1, -7.7, 2.7), (-4.0, -7.1, 2.6), (-2.8, -1.0, 1.5), 25, fstop=9), hero='repos /stern @pied >(-3.4,1.4,1.5) ; [163:montes] @marge', foule=['repos /neutral @cercle >hero', 'bras_croises /nervous @cercle >hero', 'joues /shock @cercle >hero', 'coeur /scared @cercle >hero'], marchand='victoire /scared @marchand_d >hero', ines='bras_croises /nervous @ines_d >hero', sandrine='repos /nervous @sandrine_d >hero')
 P('E', '163:fontaine', va((-2.4, -3.4, .7), (-2.6, -3.1, .75), (-3.35, -.3, 1.85), 28), hero='mains_hanches /stern @marge >cam', ines=None, sandrine=None)
 P('E', 164, pres('hero', 1.75, -4, h=-.18, lens=31), hero='hausse /shock >cam')
 P('E', '164:Je', va((-1.5, .75, 3.0), (-1.8, .85, 3.0), (-3.8, -3.6, 1.0), 26, fstop=8), hero='coeur|hausse /shock >dos', ines='bras_croises /nervous @ines_d >hero', sandrine='repos /nervous @sandrine_d >hero')
@@ -140,7 +140,7 @@ P('E', 165, pres('marchand', 1.5, 170, lens=34), marchand='victoire /scared >her
 P('E', '165:pendant', duo('ines', 'sandrine', 1.8, 176, lens=31), ines='bras_croises /think >hero', sandrine='repos /suspicious >hero')
 P('E', '165:crois', pres('hero', 1.5, 6, h=-.12, lens=34), hero='supplie /smile >cam')
 P('E', 166, va((-3.3, -1.55, 1.65), (-3.2, -1.6, 1.6), (2.0, -1.95, 1.4), 30), vasseur='paume|repos /smile @v0->v1 >cam', hero=None)
-P('E', '166:Vous', pres('vasseur', 1.4, 60, lens=35), vasseur='pointe|repos /sly @v1 >(-3.4,-.3,2)')
+P('E', '166:Vous', pres('vasseur', 1.4, 195, lens=35), vasseur='pointe|repos /sly @v1 >(-3.4,-.3,2)')
 P('E', 167, pres('marchand', 1.35, 172, lens=35), marchand='victoire /cry_open >hero')
 P('E', 168, pres('vasseur', 1.55, 24, lens=33, v=-.10), vasseur='hausse /triste >cam')
 P('E', '168:vingt', pres('sandrine', 1.35, 176, lens=35), sandrine='coeur /cry >vasseur')
@@ -149,7 +149,7 @@ P('E', 169, duo('vasseur', 'sandrine', 2.1, 4, lens=30, v=-.10), vasseur='repos|
 P('E', '169:autre', pres('hero', 1.6, 0, h=-.15, lens=32), hero='hausse /sad @marge >cam')
 P('E', '169:Toi', va((3.8, -7.0, 3.2), (3.3, -6.6, 3.1), (-1.9, -1.8, 1.2), 25, fstop=9), hero='repos /sad >vasseur', foule=['bras_croises /stern @cercle->derriere_v >hero', 'repos /angry @cercle->derriere_v >hero', 'mains_hanches /stern @cercle->derriere_v >hero'], marchand='bras_croises /stern @(-1.0,-1.3) >hero', ines='repos /sad @ines_d >hero')
 P('E', '169:leur', pres('hero', 1.3, 0, h=-.15, lens=35), hero='repos /sad >cam')
-P('E', 170, va((-3.6, -2.6, 1.5), (-3.3, -2.5, 1.5), (-.9, -2.4, 1.45), 28), vasseur='index_haut|repos /stern >hero', foule=['bras_croises /stern @derriere_v >vasseur', 'repos /neutral @derriere_v >vasseur', 'mains_hanches /content @derriere_v >vasseur'], hero=None, ines=None)
+P('E', 170, va((-3.9, -2.65, 1.6), (-3.65, -2.6, 1.6), (-.9, -2.4, 1.55), 26), vasseur='index_haut|repos /stern >hero', foule=['bras_croises /stern @derriere_v >vasseur', 'repos /neutral @derriere_v >vasseur', 'mains_hanches /content @derriere_v >vasseur'], hero=None, ines=None)
 P('E', '170:Mille', pres('vasseur', 1.25, -40, lens=36), vasseur='index_haut|paume /sly >cam')
 P('E', 171, pres('hero', 1.5, 8, h=-.1, lens=34), hero='joues /shock @marge >cam', vasseur=None, sandrine=None, marchand=None, ines=None, foule=None)
 P('E', "171:c'est", va((-3.0, -6.4, 2.4), (-2.8, -7.2, 2.9), (-3.4, .4, 1.6), 26, fstop=9), hero='repos /sad >(-3.0,-2.4,.2)')

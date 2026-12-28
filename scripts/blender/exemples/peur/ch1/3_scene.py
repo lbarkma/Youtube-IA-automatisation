@@ -113,7 +113,7 @@ def rue(s, f):
 f.decor('C', rue, places={'porte_h': (-4.35, -8.0, .10), 'toi_p': (-2.35, -8.0, .10), 'sel0': (.4, -17.65, 1.12), 'sel1': (.4, -10.65, 1.12), 'sel2': (.6, -9.75, 1.12), 'sel3': (.6, -8.15, 1.12), 'tir': (7.75, 5.15, .10), 'gard': (12.8, 5.6, .10), 'gard2': (12.7, 3.5, .10), 'chien_toi': (-5.3, -2.35, .10), 'mord': (-3.5, -1.3, 0)}, cast={'hero_c': dict(casquette=True)})
 SEL = lambda t: f'(.4,{-17.65 + 7 * (f.t(t) - f.t(19)) / (f.t(20) - f.t(19)):.3f},1.12)'   # assis sur le vélo : la même place que la selle, à chaque coupe
 P('C', 19, va((1.7, -9.0, 2.3), (1.6, -8.4, 2.2), (.3, -16.0, 1.2), 30), hero_c=f"gobelet|gobelet /grin ~assis @{SEL(19)}->{SEL('19:toute')} >cam")
-P('C', '19:toute', va((2.2, -20.0, 4.2), (2.0, -19.4, 3.9), (0, 6, 1.6), 24, fstop=9), hero_c=f"gobelet|gobelet /grin @{SEL('19:toute')}->{SEL('19:décidé')} >dos")
+P('C', '19:toute', va((2.0, -21.2, 3.9), (1.8, -20.4, 3.6), (.2, -4.0, 1.0), 24, fstop=9), hero_c=f"gobelet|gobelet /grin @{SEL('19:toute')}->{SEL('19:décidé')} >dos")
 P('C', '19:décidé', va((2.6, -9.6, 1.9), (2.4, -7.6, 1.9), (.4, -13.0, 1.55), 30, vise2=(.4, -11.0, 1.55)), hero_c=f"gobelet|salut /grin @{SEL('19:décidé')}->{SEL(20)} >cam")
 P('C', 20, duo('hero_c', 'h22', 2.2, 8, lens=31, v=.06), hero_c='repos|index_haut /smile ~droit @toi_p >h22', h22='tend|repos /scared @(-3.75,-8.05,.10) >hero_c')
 P('C', '20:montre', pres('hero_c', 1.75, 25, lens=33), hero_c='repos|gobelet /shock +montre >h22')

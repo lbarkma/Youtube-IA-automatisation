@@ -73,7 +73,7 @@ P('A', '221:toute', va((-1.9, -4.9, 1.5), (-1.0, -4.9, 1.5), (-1.4, -1.5, 1.4), 
 P('A', '221:mille', duo('sandrine', 'tom', 1.7, 0, lens=33, v=-.10), sandrine='gobelet|gobelet /sad +liasse50| @s_file >d', tom='repos /scared @t_file >sandrine', foule=None)
 P('A', 222, va((3.4, -2.6, 1.75), (3.8, -2.1, 1.7), (5.2, 1.7, 1.35), 30), vasseur='gobelet|tend /content @maire >d', sandrine=None, tom=None)
 P('A', '222:remplit-0.2', objet('sac_v', 1.55, -14, 22, lens=36, av=.12))
-P('A', '222:Derrière', va((8.0, -2.6, 2.4), (7.2, -2.7, 2.3), (5.2, 4.5, 1.0), 25, fstop=9), vasseur=None)
+P('A', '222:Derrière', va((8.0, -2.6, 2.4), (7.2, -2.7, 2.3), (5.2, 4.5, 1.0), 25, fstop=9), vasseur='gobelet|repos /content @maire >d')
 P('A', '222:dernière', pres('vasseur', 1.45, 10, lens=34), vasseur='gobelet|index_haut /sly +pour_lui| @maire >cam')
 P('A', 223, duo('rose', 'vasseur', 1.8, 0, lens=32, v=-.05), rose='tend|repos /sad @cote >vasseur', vasseur='tend|coeur /content +pour_lui| >rose')
 P('A', '223:Je', pres('vasseur', 1.25, -8, lens=36), vasseur='gobelet|coeur /smug +pour_lui| >rose', rose=None)
@@ -141,7 +141,7 @@ def fuite(s, f):
     O.montrer(r.bache, f, (0.0, '243:continue')); O.bouger(c.o, f, [(0.0, (-46, 0, 0)), ('242', (-40, 0, 0)), ('242:trente', (-24, 0, 0)), ('243', (-17, 0, 0)), ('244', CAM1)], 'LINEAR'); VE.rouler(c, [(0, 0), (f.t('242'), 6), (f.t('243'), 29), (f.t('244'), 37)], f.fps)
     [FX.poussiere(s.sc, f.fps, f.t(t), q, 14, .22, .9, graine=i) for i, (t, q) in enumerate(((D, (3.9, 3.7, .2)), (D + '+0.25', (4.1, 3.7, .2)), ('243:freine', (1.0, 3.7, .2)), ('243:freine+0.3', (0, 3.7, .2)), ('243:forces', (-1.0, 3.7, .2)), ('244:renverse', (1.8, 1.8, .2)), ('244:renverse+0.1', (.6, 1.8, .2)), ('244:renverse+0.05', (2.9, 1.8, .2))))]
     contenu(s, f, '244:renverse+0.1'); O.neige(f, 900, (-7.5, -6.5, 10.5, 6.6), '244:renverse+0.1', f.t('E246') - f.t('244:renverse') + 2.0, 7.5, evite=((-3.6, 1.4, 1.8), (2.3, .6, .3)))
-    def apres(): CO.a_bord(s, f, 'vasseur', v.o, (-.10, .40, .30), [('241:démarre', '244')])
+    def apres(): CO.a_bord(s, f, 'vasseur', v.o, (-.10, .40, .30), [('241:démarre-0.1', '244')])
     return {**p, 'apres': apres, 'pare_brise': (CAM1[0] + 1.25, -.52, 2.05), 'env_f': (5.35, -.75, .1), 'remorque_v': (8.1, 4.7, 1.25)}
 
 
@@ -183,7 +183,7 @@ GV = (6.4, -1.0, 0)
 def apres_coup(s, f):
     import bpy, decor_vehicules as VE, objets as O, effets_toi as FX, decor_fac as FAC
     p, v, r, c = CO.apres_coup(s, f, '18:30'); O.bouger(c.portiere, f, [('250', (0, 0, 0)), ("250:s'ouvre-0.2", (0, 0, 4)), ("250:s'ouvre+0.35", (0, 0, 74))], quoi='rotation_euler')
-    g = VE.voiture(GV, 180, 'gendarme'); g.o.scale = (KV,) * 3; O.montrer(g.o, f, ('267', '271')); e = O.dessin('env_s', (0, 0, 0), .34, (90, 0, 0), 'pour_lui_farine'); O.montrer(e, f, ('255', '263')); O.saute(e, f, [('255:tombe-0.1', (-7.60, 5.98, 1.05)), ('255:tombe+0.45', (-7.72, 5.72, .04))]); O.bouger(e, f, [('255:tombe-0.1', (90, 0, 0)), ('255:tombe+0.45', (2, 0, -16))], quoi='rotation_euler')
+    g = VE.voiture(GV, 180, 'gendarme'); g.o.scale = (KV,) * 3; O.montrer(g.o, f, ('267', '271')); O.montrer(O.boite('dessous', (GV[0] - 1.1, GV[1] - .80, .06), (GV[0] + 2.1, GV[1] + .5, .44), O.uni('#1c1e2e', .9)), f, ('267', '271')); e = O.dessin('env_s', (0, 0, 0), .34, (90, 0, 0), 'pour_lui_farine'); O.montrer(e, f, ('255', '263')); O.saute(e, f, [('255:tombe-0.1', (-7.60, 5.98, 1.05)), ('255:tombe+0.45', (-7.72, 5.72, .04))]); O.bouger(e, f, [('255:tombe-0.1', (90, 0, 0)), ('255:tombe+0.45', (2, 0, -16))], quoi='rotation_euler')
     FX.poussiere(s.sc, f.fps, f.t('255:tombe') + .45, (-7.72, 5.70, .06), 9, .08, .7); FX.choc(s.sc, f.fps, f.t('253:cogne') + .05, (-9.75, 7.7, 1.8), r=.20, vers=(.5, -1, .1))
     l = FAC._lampe('omb', 1, .10, (1, .93, .78), (-1.25, -3.3, .55), (112, 0, 0)); l.data.spread = math.radians(56); bpy.context.view_layer.update(); mur = bpy.data.collections.new('facades'); [mur.objects.link(o) for o in list(bpy.context.scene.objects) if o.type == 'MESH' and max((o.matrix_world @ O.Vector(c)).y for c in o.bound_box) > 7.8 and max((o.matrix_world @ O.Vector(c)).z for c in o.bound_box) > 1.0]; l.light_linking.receiver_collection = mur; q = FAC._lampe('dpo', 120, 1.6, (1, .84, .62), (-7.2, 3.6, 3.6), (52, 0, 28)); a, b = f.t('250:Dans'), f.t('E250')
     for t, k in ((0, 0), (a - .05, 0), (a, 300), (b, 300), (b + .05, 0)): l.data.energy = k; l.data.keyframe_insert('energy', frame=int(round(t * f.fps)) + 1)
@@ -234,7 +234,7 @@ P('D', 263, pres('papa', 1.5, 34, lens=34, v=-.10), papa='victoire /nervous @dev
 P('D', 264, duo('papa', 'sandrine', 1.75, 22, lens=32, v=-.10), papa='repos|paume /shock ~penche >sandrine', sandrine='coeur|repos /shock @san2 >papa')
 P('D', '264:Ça', pres('papa', 1.2, 28, lens=36, v=-.10), papa='supplie /sad ~penche >cam', sandrine=None)
 P('D', 265, pres('sandrine', 1.15, 4, lens=36), sandrine='joues /laugh @san2 >cam ; [265:mieux-0.2] coeur|repos /cry', papa=None)
-P('D', 266, va((-6.6, 3.6, 1.65), (-6.9, 4.0, 1.65), (-8.9, 7.0, 1.4), 29), papa='victoire /shock ~droit @devant_p >cam', sandrine='tend|tend /relief @(-9.00,7.14) >papa')
+P('D', 266, va((-6.6, 3.6, 1.65), (-6.9, 4.0, 1.65), (-8.9, 7.0, 1.4), 29), papa='victoire /shock ~droit @devant_p >cam', sandrine='tend|tend /relief @(-8.74,7.12) >papa')
 P('D', '266:alors', va((-7.6, 4.8, 1.75), (-7.8, 5.1, 1.75), (-9.1, 6.9, 1.6), 33), papa='tend|tend /nervous @devant_p >cam')
 P('D', 267, pres('papa', 1.35, 40, lens=35, v=.02), papa='tend|tend /think @devant_p >place_v')
 P('D', '267:remorque', va((-1.6, -2.4, 1.6), (-1.2, -2.2, 1.5), (1.5, 1.6, .5), 28, fstop=8), papa=None, sandrine=None)

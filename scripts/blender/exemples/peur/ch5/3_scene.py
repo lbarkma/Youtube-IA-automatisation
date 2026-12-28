@@ -12,8 +12,8 @@ f = Film(__file__, RO); P = f.plan; CIVIL = {'hero': dict(sacoche=False)}
 def fournil(s, f):
     import decor_village_interieurs as VI, objets as O
     p = VI.boulangerie(s.sc, True); VI.lumiere(s.sc, 'jour'); d = O.diable((-2.73, .05, 0), 0); fo = p.pop('four'); x, y, z = fo.location
-    for o, (x, y, z) in ((fo, (x, y, z + .05)), (d, (-2.73, .05, 0))): O.montrer(o, f, ('183', '190:jamais')); O.bouger(o, f, [('184', (x, y, z)), ('184:deux', (x + .35, y - .1, z)), ('E184', (x + 1.25, y - .55, z)), ('E190', (x + 2.0, y - 1.6, z))])
-    O.montrer(O.boite('cag', (-3.15, -.15, .01), (-2.75, .25, .30), O.MP.matiere('planches', '#d9a05a', .5), .01), f, ('190:jamais', 'E191+0.4')); O.carre_propre(f, ('190:jamais', 'E191+0.4')); return p
+    for o, (x, y, z) in ((fo, (x, y, z + .05)), (d, (-2.73, .05, 0))): O.montrer(o, f, ('183', '190:jamais')); O.bouger(o, f, [('184', (x, y, z)), ('184:deux', (x + .35, y - .1, z)), ('E184', (x + 1.25, y - .55, z)), ('E184+0.04', (x, y - 60, z))])
+    O.montrer(O.boite('cag', (-3.15, -.15, .01), (-2.75, .25, .30), O.MP.matiere('planches', '#d9a05a', .5), .01), f, ('190:jamais', 'E191+0.4')); O.carre_propre(f, ('185', 'E191+0.4')); return p
 
 
 def depart(s, f):
@@ -34,7 +34,7 @@ P('A', 186, duo('sandrine', 'tom', 1.75, 6, lens=32, v=-.10), sandrine='bras_cro
 P('A', '186:raconte', pres('tom', 1.15, -8, lens=36), tom='frotte /nervous >(.3,.2,.1)')
 P('A', 187, duo('ines', 'sandrine', 1.7, 0, lens=32, v=-.06), ines='tend|repos /sad @(-1.45,1.0) >sandrine', sandrine='repos|tend /sad >ines', tom=None)
 P('A', 188, pres('sandrine', 1.35, 6, lens=35), sandrine='menton|repos /tired >cam ; [188:entendu] oreille|repos /shock', ines=None)
-P('A', '188:monsieur', pres('sandrine', 1.05, -8, v=-.42, h=-.10, lens=36), sandrine='frotte /sad >(-.6,.4,.8)')
+P('A', '188:monsieur', pres('sandrine', 1.05, -8, v=-.24, h=-.06, lens=36), sandrine='frotte /sad >(-.6,.4,.8)')
 P('A', 189, va((-1.9, -.6, 1.5), (-1.7, -.5, 1.5), (.3, .55, 1.4), 31), hero='tend|repos /nervous +phone| @toi >sandrine', sandrine='repos /neutral >hero')
 P('A', 190, pres('sandrine', 1.5, 20, lens=34), sandrine='hausse /shock >hero ; [190:parlerai] pointe|repos /angry', hero=None)
 P('A', '190:Dimanche', pres('sandrine', 1.2, 4, lens=36), sandrine='mains_hanches /stern >cam')
@@ -62,7 +62,7 @@ def remorque(s, f):
     return {**p, 'apres': apres, 'env_t': (-4.7, -.38, .05), 'cad_v': (-2.35, -.86, 1.10)}
 
 
-f.decor('C', allumee, places={'vit': (-.35, 1.95, 0), 'vit2': (.45, 1.95, 0), 'arm': (-1.72, 1.55, 0), 'jury': (1.60, .55, .56), 'scene': (-.35, .55, 0)}, cast=CIVIL)
+f.decor('C', allumee, places={'vit': (-.35, 1.95, 0), 'vit2': (.45, 1.95, 0), 'arm': (-1.42, 1.28, 0), 'jury': (1.60, .55, .56), 'scene': (-.35, .55, 0)}, cast=CIVIL)
 f.decor('D', eteinte, places={'vit': (-.45, 1.95, 0), 'vit2': (.40, 1.95, 0), 'sortie': (-1.75, -1.25, 0), 'retient': (-1.0, -.65, 0), 'bas': (.2, 9, -4)}, cast=CIVIL)
 f.decor('E', remorque, places={'sortie': (-1.2, 3.0, .10), 'rem': (-4.75, .35, 0), 'cote': (-3.0, -1.35, 0), 'dev': (-2.35, -1.35, 0)})
 P('C', 192, va((-1.2, -2.2, 1.75), (-1.0, -1.9, 1.7), (.1, 1.6, 1.3), 25, fstop=8), hero='menton|repos /think @milieu->(.35,-.1) >d', ines='repos /neutral @vit2 >dos')

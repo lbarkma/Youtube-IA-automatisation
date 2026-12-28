@@ -58,7 +58,7 @@ def souvenir(s, f):
 def rue(s, f):
     import decor_village as DV, decor_village_rue as VR, decor_vehicules as VE, objets as O
     p = VR.rue(s.sc, portes=(78, 0)); DV.lumiere(s.sc, 'jour'); v = VE.velo((0, 0, 0), 90); v.o.scale = (1.22,) * 3; r = VE.remorque((0, 0, 0), 90, False, 'rem_velo'); r.o.scale = (.62,) * 3
-    K = [('278', -17.5), ('278:nom', -10.0), ('279', -10.0), ('282', -14.0), ('E282+0.1', -6.5)]; O.bouger(v.o, f, [(t, (.4, y, 0)) for t, y in K], 'LINEAR'); O.bouger(r.o, f, [(t, (.4, y - 2.28, 0)) for t, y in K], 'LINEAR'); O.montrer(r.o, f, ('278', '279')); av = O.noms(); g = O.np.random.default_rng(5)
+    K = [('278-0.06', -17.5), ('278:nom-0.46', -11.0), ('278:nom', -10.0), ('279', -10.0), ('282-0.06', -14.0), ('283-0.06', -6.5)]; O.bouger(v.o, f, [(t, (.4, y, 0)) for t, y in K], 'LINEAR'); O.bouger(r.o, f, [(t, (.4, y - 2.28, 0)) for t, y in K], 'LINEAR'); O.montrer(r.o, f, ('278', '279')); av = O.noms(); g = O.np.random.default_rng(5)
     for i in range(46): n = ('env_rose', 'env_sandrine', 'env_gaston', 'pour_lui')[i % 4]; k = i / 46; O.dessin('ch', (g.uniform(-1.05, .9), g.uniform(-.55, .55), .72 + .42 * k), .52, (g.uniform(4, 26), g.uniform(-10, 10), 90 + g.uniform(-22, 22)), n, fonce=.95)
     c = O.groupe('charge', av); c.parent = r.o
     sa = O.sacoche((-2.95, -8.42, .10), 0, 0); sa.scale = (1.55,) * 3; O.montrer(sa, f, ('279', '280'))
@@ -68,7 +68,7 @@ def rue(s, f):
     s.animaux(js, {'brutus': (-6.4, -1.2, .10), 'chat': (-2.95, -8.42, .56)}); T = lambda a, b: (f.t(a) - f.av, f.t(b) - f.av); b, ch = s.co('brutus'), s.co('chat'); b.scale = (1.9,) * 3; ch.scale = (.60,) * 3; s.visible('brutus', [T('280', '281'), T('282', '283')]); s.visible('chat', [T('279:chat', '280')]); [setattr(o, 'hide_render', True) for o in ch.children]; [o.animation_data_clear() for o in ch.children]
     O.bouger(ch, f, [('279:chat', (-2.95, -8.42, -.10)), ('279:chat+0.12', (-2.95, -8.42, -.10)), ('279:chat+0.4', (-2.95, -8.42, .50))])
     def apres():
-        for t0, t1, fn in (('280', '280:mord-0.12', lambda t: (-6.4, -1.2, .10)), ('280:mord-0.12', '281', lambda t: (-5.02, -1.30, .02)), ('282', 'E282+0.1', lambda t: (.55, -14.0 + 7.5 * (t - f.t('282')) / (f.t('E282+0.1') - f.t('282')) - .98, .30 + .06 * abs(math.sin(t * 9))))):
+        for t0, t1, fn in (('280', '280:mord-0.12', lambda t: (-6.4, -1.2, .10)), ('280:mord-0.12', '281', lambda t: (-5.02, -1.30, .02)), ('282-0.06', '283', lambda t: (.55, -14.0 + 7.5 * (t - f.t('282') + .06) / (f.t('283') - f.t('282')) - .98, .30 + .06 * abs(math.sin(t * 9))))):
             for i in range(int(f.t(t0) * 24) + 1, int(f.t(t1) * 24) + 1): b.location = fn((i - 1) / 24); b.keyframe_insert('location', frame=i)
     return {**p, 'apres': apres, 'chat_v': (-2.95, -8.42, .72), 'chien_v': (-6.3, -1.2, 1.25), 'mollet': (-4.75, -1.3, .55)}
 
@@ -80,7 +80,7 @@ def chez_maman(s, f):
 
 f.decor('B', bureau, cast={'vasseur': dict(echarpe=False)})
 f.decor('C', souvenir, places={'v0': (4.6, 1.2, 0), 'v1': (.95, 1.7, 0), 'pres_s': (-1.05, 1.35, 0), 'poignee': (.48, 3.92, 1.02)}, cast={'papa_j': dict(jeune=True), 'vasseur_j': dict(jeune=True), 'sandrine_j': dict(jeune=True)})
-f.decor('D', rue, places={'porte_h': (-4.35, -8.0, .10), 'toi_p': (-2.35, -8.0, .10), 'sel0': (.4, -17.65, 1.12), 'sel1': (.4, -10.15, 1.12), 'sel2': (.4, -14.15, 1.12), 'sel3': (.4, -6.65, 1.12), 'chien_toi': (-4.35, -1.35, .10), 'port_r': (-3.0, -9.0, .10)}, cast={'hero_c': dict(casquette=True, sacoche=False)})
+f.decor('D', rue, places={'porte_h': (-4.35, -8.0, .10), 'toi_p': (-2.35, -8.0, .10), 'sel0': (.4, -17.65, 1.12), 'sel1': (.4, -11.15, 1.12), 'sel2': (.4, -14.15, 1.12), 'sel3': (.4, -6.65, 1.12), 'chien_toi': (-4.35, -1.35, .10), 'port_r': (-3.0, -9.0, .10)}, cast={'hero_c': dict(casquette=True, sacoche=False)})
 f.decor('E', chez_maman)
 P('B', 277, va((-1.9, -2.5, 1.8), (-1.6, -2.1, 1.75), (.25, 1.0, 1.2), 28), gendarme='gobelet|index_haut /stern +calepin| ~assis @maire >vasseur', vasseur='repos /triste @(.75,-.1) >gendarme')
 P('C', '277:Il-0.1', va((2.2, -3.4, 1.6), (2.0, -3.0, 1.6), (3.4, 1.4, 1.35), 28), vasseur_j='gobelet|tend /sly +caisse_bal| @v0->(2.7,.6) >g')
@@ -94,7 +94,7 @@ P('D', 278, va((2.4, -10.2, 1.9), (2.2, -8.6, 1.9), (.4, -14.6, 1.5), 28, vise2=
 P('D', '278:nom-0.4', va((1.7, -13.9, 2.1), (1.5, -13.5, 2.05), (.4, -12.3, .75), 34, fstop=8), hero_c=None)
 P('D', '278:reconnu-0.5', duo('hero_c', 'h13', 2.2, 10, lens=32, v=.06), hero_c='repos|tend /smile +|env_gaston ~droit @toi_p >h13', h13='mains_bouche /shock @(-3.75,-8.05,.10) >hero_c')
 P('D', 279, duo('hero_c', 'h22', 2.1, 8, lens=31, v=.06), hero_c='repos|salut /smile @toi_p >h22', h22='victoire /laugh @(-3.75,-8.05,.10) >hero_c', h13=None)
-P('D', '279:entrer-0.3', pres('h22', 1.5, 14, lens=34, v=.06), h22='tend|repos /smile @porte_h >cam', hero_c=None)
+P('D', '279:entrer-0.3', pres('h22', 1.5, 14, lens=34, v=.06), h22='tend|repos /smile @(-3.72,-8.05,.10) >cam', hero_c=None)
 P('D', '279:chat-0.1', objet('chat_v', 1.5, 16, 12, lens=40, av=.15), h22=None)
 P('D', 280, va((-3.0, -4.4, 1.5), (-3.3, -4.1, 1.45), (-5.6, -1.2, .95), 28), hero_c='repos /nervous @chien_toi >(-6.3,-1.2,.5)', h22=None)
 P('D', '280:réfléchit-0.4', objet('chien_v', 2.1, -4, 4, lens=38, av=.12), hero_c=None)
@@ -122,7 +122,7 @@ def boulangerie(s, f):
 
 
 f.decor('F', cuisine, places={'t': T_, 'r': R_, 'porte_i': (0, -1.9, 0), 'rose_o': (-.35, -.9, 0), 'verse': (-.15, 1.62, 0)}, cast={'rose': dict(chaud=True), 'rose_b': dict(chaud=True, buee=True), 'hero_c': dict(casquette=True, sacoche=False)})
-f.decor('G', boulangerie, places={'pousse': (.05, -.55, 0), 'pousse2': (-1.2, -.35, 0), 'san': (.95, .55, 0), 'four_p': (-2.2, 0, 1.3)})
+f.decor('G', boulangerie, places={'pousse': (.05, -.55, 0), 'pousse2': (-.92, -.58, 0), 'san': (.95, .55, 0), 'four_p': (-2.2, 0, 1.3)})
 P('F', 284, va((1.8, -2.3, 1.7), (1.5, -2.1, 1.65), (-.2, .4, 1.3), 27), hero_c='salut|repos /smile @(.75,-.75) >rose_b', rose_b='joues /content @rose_o >hero_c')
 P('F', '284:lunettes-0.2', pres('rose_b', 1.2, -8, lens=36), rose_b='repos /smile @rose_o >cam', hero_c=None)
 P('F', '284:fait', va((-1.1, -.4, 1.4), (-.8, 0, 1.3), (.35, 2.6, 1.05), 30), rose_b=None)

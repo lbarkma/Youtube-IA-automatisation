@@ -278,7 +278,7 @@ def banc(x, y, cap=0):
 
 
 def _arret(x, y):
-    fe = uni('#4a5068', .4, .4); cylindre('ar_p', (x, y, 0), .04, .04, 2.6, fe, 12); p = affiche('bus', [('BUS', 150, 120), ('VALBRUME', 92, 260)], 520, 360, '#2f62c4', '#ffffff', '#ffffff'); boite('ar_c', (x - .37, y - .03, 2.02), (x + .37, y + .03, 2.55), fe, .02); [image(f'ar_i{s}', p, .70, .485, (x, y + s * .036, 2.285), (R90, 0, 0 if s < 0 else math.pi), emit=.25) for s in (-1, 1)]
+    fe = uni('#4a5068', .4, .4); cylindre('ar_p', (x, y, 0), .04, .04, 2.6, fe, 12); p = affiche('bus', [('BUS', 150, 120), ('VALBRUME', 92, 260)], 520, 360, '#2f62c4', '#ffffff', '#ffffff'); boite('ar_c', (x - .37, y - .05, 2.02), (x + .37, y + .05, 2.55), fe, .02); [image(f'ar_i{s}', p, .70, .485, (x, y + s * .056, 2.285), (R90, 0, 0 if s < 0 else math.pi), emit=.25) for s in (-1, 1)]
 
 
 def _feuilles_mortes(n=520, graine=5):
@@ -370,11 +370,11 @@ def place(sc, heure='jour', heures=((0, '8:00'),), fps=24, marche=True, rue=True
     if rue: _rue_ouest(nuit)
     _bords(nuit)
     fontaine(*FONTAINE[:2]); _arret(-11.6, 3.9); banc(-6.9, -2.6, 90); banc(.6, -6.2, 180); banc(11.6, -2.4, -90); _feuilles_mortes(); _guirlandes(nuit)
-    for i, (x, y, h) in enumerate(((-7.4, 3.4, 5.0), (11.4, 5.0, 5.2), (-6.6, -5.6, 4.8), (10.9, -5.4, 5.0), (3.4, -5.9, 4.6))): NT.arbre(f'pl{i}', (x, y, 0), h, 'automne', i + 2); cylindre('pl_g', (x, y, -.01), .62, .62, .05, uni('#4a5068', .5, .4), 24, .01)
+    for i, (x, y, h) in enumerate(((-7.4, 3.4, 5.0), (11.4, 5.0, 5.2), (-6.6, -5.6, 4.8), (10.9, -5.4, 5.0), (3.4, -5.9, 4.6))): NT.arbre(f'pl{i}', (x, y, 0), h, 'automne', i + 2); cylindre(f'pl{i}_g', (x, y, -.01), .62, .62, .05, uni('#4a5068', .5, .4), 24, .01)
     for i, x in enumerate((-12.9, -5.9, 4.5, 12.4)): DM.pot(f'po{i}', (x, YF - .62, .10), .24, .34, (('#ff5a3a', '#ffb02e', '#e8402e'), ('#c86ae0', '#ffffff', '#a04ac0'))[i % 2], i + 1)
     for i, x in enumerate((-9.6, -.2, 8.2)): DM.pot(f'pp{i}', (x, -YF + .62, .10), .24, .34, (('#ffd23a', '#ff8a2a', '#f0a020'), ('#ff5a8a', '#ffffff', '#e8407a'))[i % 2], i + 9)
     bj = uni('#ffc62e', .4); boite('bl', (5.0, YF - .62, .10), (5.5, YF - .22, 1.30), bj, .05); boite('bl_f', (5.08, YF - .64, 1.02), (5.42, YF - .60, 1.08), uni('#22409a', .5), .004); image('bl_l', affiche('boite', [('LETTRES', 90, 70)], 420, 140, '#ffc62e', '#22409a'), .40, .133, (5.25, YF - .625, .82), (R90, 0, 0), emit=.2)   # la boîte jaune devant la poste
-    souder(av0); av1 = noms(); L = [Lampe(x, y, nuit, nuit) for x, y in ((-10.2, -1.9), (9.2, -1.6), (-1.4, -4.9))]; hist = Lampe(*LAMPE[:2], nuit, nuit, histoire=True); souder(av1, garder=('la_v', 'lampe_histoire'))
+    souder(av0, garder=('pl4',)); av1 = noms(); L = [Lampe(x, y, nuit, nuit) for x, y in ((-10.2, -1.9), (9.2, -1.6), (-1.4, -4.9))]; hist = Lampe(*LAMPE[:2], nuit, nuit, histoire=True); souder(av1, garder=('la_v', 'lampe_histoire'))
     E = {g: etal(x, y, g, c, nuit) for g, x, y, c in MARCHE} if marche else {}
     loc = lambda g, dx, dy: tuple(Matrix.Rotation(math.radians(next(m[3] for m in MARCHE if m[0] == g)), 2) @ Vector((dx, dy)) + Vector(next(m[1:3] for m in MARCHE if m[0] == g))) + (0,)
     return {'lampe': hist, 'fontaine': FONTAINE, 'margelle': (FONTAINE[0] + .2, FONTAINE[1] - 1.68, .56), 'etals': E, **({f'derriere_{g}': loc(g, 0, .72) for g in E}), **({f'devant_{g}': loc(g, 0, -1.25) for g in E}), 'bus': (-10.4, 2.2, 0), 'porte_mairie': (-.7, YF - 1.0, .51), 'porte_boulangerie': (-10.1, YF - .75, .10), 'porte_coiffeur': (-8.3, YF - .75, .10), 'porte_poste': (7.3, YF - .75, .10)}
