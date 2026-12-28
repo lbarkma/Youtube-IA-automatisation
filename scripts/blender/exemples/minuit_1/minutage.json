@@ -1,0 +1,775 @@
+{
+ "duration": 48.07,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tout le monde t'OUBLIAIT à minuit… sauf UNE personne ?",
+   "start": 0.0,
+   "end": 3.15,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.149
+    },
+    {
+     "word": "si",
+     "start": 0.149,
+     "end": 0.298
+    },
+    {
+     "word": "tout",
+     "start": 0.298,
+     "end": 0.597
+    },
+    {
+     "word": "le",
+     "start": 0.597,
+     "end": 0.725
+    },
+    {
+     "word": "monde",
+     "start": 0.725,
+     "end": 1.044
+    },
+    {
+     "word": "t'OUBLIAIT",
+     "start": 1.044,
+     "end": 1.682
+    },
+    {
+     "word": "à",
+     "start": 1.682,
+     "end": 1.713
+    },
+    {
+     "word": "minuit…",
+     "start": 1.713,
+     "end": 1.925
+    },
+    {
+     "word": "sauf",
+     "start": 1.925,
+     "end": 2.213
+    },
+    {
+     "word": "UNE",
+     "start": 2.213,
+     "end": 2.429
+    },
+    {
+     "word": "personne ?",
+     "start": 2.429,
+     "end": 3.15
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et c'est toi qui la choisis.",
+   "start": 3.34,
+   "end": 4.51,
+   "words": [
+    {
+     "word": "Et",
+     "start": 3.34,
+     "end": 3.445
+    },
+    {
+     "word": "c'est",
+     "start": 3.445,
+     "end": 3.707
+    },
+    {
+     "word": "toi",
+     "start": 3.707,
+     "end": 3.864
+    },
+    {
+     "word": "qui",
+     "start": 3.864,
+     "end": 4.013
+    },
+    {
+     "word": "la",
+     "start": 4.013,
+     "end": 4.113
+    },
+    {
+     "word": "choisis.",
+     "start": 4.113,
+     "end": 4.51
+    }
+   ]
+  },
+  {
+   "who": "theo",
+   "text": "Pas moi, hein ! J'oublie déjà ton anniversaire !",
+   "start": 4.8,
+   "end": 7.58,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 4.8,
+     "end": 5.019
+    },
+    {
+     "word": "moi,",
+     "start": 5.019,
+     "end": 5.311
+    },
+    {
+     "word": "hein !",
+     "start": 5.311,
+     "end": 5.708
+    },
+    {
+     "word": "J'oublie",
+     "start": 5.708,
+     "end": 6.252
+    },
+    {
+     "word": "déjà",
+     "start": 6.252,
+     "end": 6.525
+    },
+    {
+     "word": "ton",
+     "start": 6.525,
+     "end": 6.729
+    },
+    {
+     "word": "anniversaire !",
+     "start": 6.729,
+     "end": 7.58
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Vingt-trois heures trente. Léa a apporté toutes vos photos.",
+   "start": 8.47,
+   "end": 11.0,
+   "words": [
+    {
+     "word": "Vingt-trois",
+     "start": 8.47,
+     "end": 8.937
+    },
+    {
+     "word": "heures",
+     "start": 8.937,
+     "end": 9.192
+    },
+    {
+     "word": "trente.",
+     "start": 9.192,
+     "end": 9.489
+    },
+    {
+     "word": "Léa",
+     "start": 9.489,
+     "end": 9.664
+    },
+    {
+     "word": "a",
+     "start": 9.664,
+     "end": 9.722
+    },
+    {
+     "word": "apporté",
+     "start": 9.722,
+     "end": 10.13
+    },
+    {
+     "word": "toutes",
+     "start": 10.13,
+     "end": 10.456
+    },
+    {
+     "word": "vos",
+     "start": 10.456,
+     "end": 10.619
+    },
+    {
+     "word": "photos.",
+     "start": 10.619,
+     "end": 11.0
+    }
+   ]
+  },
+  {
+   "who": "lea",
+   "text": "Celle-là, c'est la plage. T'avais perdu ton maillot. Je veux pas l'oublier, moi.",
+   "start": 11.34,
+   "end": 15.75,
+   "words": [
+    {
+     "word": "Celle-là,",
+     "start": 11.34,
+     "end": 12.092
+    },
+    {
+     "word": "c'est",
+     "start": 12.092,
+     "end": 12.555
+    },
+    {
+     "word": "la",
+     "start": 12.555,
+     "end": 12.74
+    },
+    {
+     "word": "plage.",
+     "start": 12.74,
+     "end": 13.295
+    },
+    {
+     "word": "T'avais",
+     "start": 13.295,
+     "end": 13.741
+    },
+    {
+     "word": "perdu",
+     "start": 13.741,
+     "end": 14.06
+    },
+    {
+     "word": "ton",
+     "start": 14.06,
+     "end": 14.252
+    },
+    {
+     "word": "maillot.",
+     "start": 14.252,
+     "end": 14.73
+    },
+    {
+     "word": "Je",
+     "start": 14.73,
+     "end": 14.827
+    },
+    {
+     "word": "veux",
+     "start": 14.827,
+     "end": 15.021
+    },
+    {
+     "word": "pas",
+     "start": 15.021,
+     "end": 15.167
+    },
+    {
+     "word": "l'oublier,",
+     "start": 15.167,
+     "end": 15.568
+    },
+    {
+     "word": "moi.",
+     "start": 15.568,
+     "end": 15.75
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et dans la cuisine, Maman écrit.",
+   "start": 16.14,
+   "end": 17.96,
+   "words": [
+    {
+     "word": "Et",
+     "start": 16.14,
+     "end": 16.286
+    },
+    {
+     "word": "dans",
+     "start": 16.286,
+     "end": 16.578
+    },
+    {
+     "word": "la",
+     "start": 16.578,
+     "end": 16.724
+    },
+    {
+     "word": "cuisine,",
+     "start": 16.724,
+     "end": 17.203
+    },
+    {
+     "word": "Maman",
+     "start": 17.203,
+     "end": 17.547
+    },
+    {
+     "word": "écrit.",
+     "start": 17.547,
+     "end": 17.96
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il y en a partout. « Tu as un fils. » « Il dort avec la lumière. » « Pas de fromage dans ses pâtes. »",
+   "start": 18.45,
+   "end": 23.48,
+   "words": [
+    {
+     "word": "Il",
+     "start": 18.45,
+     "end": 18.608
+    },
+    {
+     "word": "y",
+     "start": 18.608,
+     "end": 18.687
+    },
+    {
+     "word": "en",
+     "start": 18.687,
+     "end": 18.844
+    },
+    {
+     "word": "a",
+     "start": 18.844,
+     "end": 18.905
+    },
+    {
+     "word": "partout. «",
+     "start": 18.905,
+     "end": 19.387
+    },
+    {
+     "word": "Tu",
+     "start": 19.466,
+     "end": 19.624
+    },
+    {
+     "word": "as",
+     "start": 19.624,
+     "end": 19.781
+    },
+    {
+     "word": "un",
+     "start": 19.781,
+     "end": 19.91
+    },
+    {
+     "word": "fils. » «",
+     "start": 19.91,
+     "end": 20.358
+    },
+    {
+     "word": "Il",
+     "start": 20.423,
+     "end": 20.551
+    },
+    {
+     "word": "dort",
+     "start": 20.551,
+     "end": 20.807
+    },
+    {
+     "word": "avec",
+     "start": 20.807,
+     "end": 21.064
+    },
+    {
+     "word": "la",
+     "start": 21.064,
+     "end": 21.185
+    },
+    {
+     "word": "lumière. » «",
+     "start": 21.185,
+     "end": 21.792
+    },
+    {
+     "word": "Pas",
+     "start": 21.853,
+     "end": 22.038
+    },
+    {
+     "word": "de",
+     "start": 22.038,
+     "end": 22.161
+    },
+    {
+     "word": "fromage",
+     "start": 22.161,
+     "end": 22.592
+    },
+    {
+     "word": "dans",
+     "start": 22.592,
+     "end": 22.829
+    },
+    {
+     "word": "ses",
+     "start": 22.829,
+     "end": 23.007
+    },
+    {
+     "word": "pâtes. »",
+     "start": 23.007,
+     "end": 23.48
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Maman… arrête.",
+   "start": 23.77,
+   "end": 25.14,
+   "words": [
+    {
+     "word": "Maman…",
+     "start": 23.77,
+     "end": 24.442
+    },
+    {
+     "word": "arrête.",
+     "start": 24.442,
+     "end": 25.14
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Prends Léa, mon cœur. Moi, je te reconnaîtrai quand même.",
+   "start": 25.63,
+   "end": 28.62,
+   "words": [
+    {
+     "word": "Prends",
+     "start": 25.63,
+     "end": 26.006
+    },
+    {
+     "word": "Léa,",
+     "start": 26.006,
+     "end": 26.257
+    },
+    {
+     "word": "mon",
+     "start": 26.257,
+     "end": 26.453
+    },
+    {
+     "word": "cœur.",
+     "start": 26.453,
+     "end": 26.779
+    },
+    {
+     "word": "Moi,",
+     "start": 26.779,
+     "end": 27.04
+    },
+    {
+     "word": "je",
+     "start": 27.04,
+     "end": 27.161
+    },
+    {
+     "word": "te",
+     "start": 27.161,
+     "end": 27.282
+    },
+    {
+     "word": "reconnaîtrai",
+     "start": 27.282,
+     "end": 28.008
+    },
+    {
+     "word": "quand",
+     "start": 28.008,
+     "end": 28.314
+    },
+    {
+     "word": "même.",
+     "start": 28.314,
+     "end": 28.62
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Et si tu me reconnais pas ?",
+   "start": 29.06,
+   "end": 30.15,
+   "words": [
+    {
+     "word": "Et",
+     "start": 29.06,
+     "end": 29.177
+    },
+    {
+     "word": "si",
+     "start": 29.177,
+     "end": 29.294
+    },
+    {
+     "word": "tu",
+     "start": 29.294,
+     "end": 29.41
+    },
+    {
+     "word": "me",
+     "start": 29.41,
+     "end": 29.503
+    },
+    {
+     "word": "reconnais",
+     "start": 29.503,
+     "end": 29.919
+    },
+    {
+     "word": "pas ?",
+     "start": 29.919,
+     "end": 30.15
+    }
+   ]
+  },
+  {
+   "who": "mere",
+   "text": "Ben… tu sonnes. Je fais toujours trop de pâtes.",
+   "start": 30.69,
+   "end": 33.45,
+   "words": [
+    {
+     "word": "Ben…",
+     "start": 30.69,
+     "end": 31.189
+    },
+    {
+     "word": "tu",
+     "start": 31.189,
+     "end": 31.417
+    },
+    {
+     "word": "sonnes.",
+     "start": 31.417,
+     "end": 32.215
+    },
+    {
+     "word": "Je",
+     "start": 32.215,
+     "end": 32.309
+    },
+    {
+     "word": "fais",
+     "start": 32.309,
+     "end": 32.496
+    },
+    {
+     "word": "toujours",
+     "start": 32.496,
+     "end": 32.871
+    },
+    {
+     "word": "trop",
+     "start": 32.871,
+     "end": 33.064
+    },
+    {
+     "word": "de",
+     "start": 33.064,
+     "end": 33.16
+    },
+    {
+     "word": "pâtes.",
+     "start": 33.16,
+     "end": 33.45
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Minuit moins une. Sur le frigo, l'encre s'efface.",
+   "start": 33.99,
+   "end": 36.78,
+   "words": [
+    {
+     "word": "Minuit",
+     "start": 33.99,
+     "end": 34.393
+    },
+    {
+     "word": "moins",
+     "start": 34.393,
+     "end": 34.729
+    },
+    {
+     "word": "une.",
+     "start": 34.729,
+     "end": 34.998
+    },
+    {
+     "word": "Sur",
+     "start": 34.998,
+     "end": 35.211
+    },
+    {
+     "word": "le",
+     "start": 35.211,
+     "end": 35.352
+    },
+    {
+     "word": "frigo,",
+     "start": 35.352,
+     "end": 35.778
+    },
+    {
+     "word": "l'encre",
+     "start": 35.778,
+     "end": 36.216
+    },
+    {
+     "word": "s'efface.",
+     "start": 36.216,
+     "end": 36.78
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et elle, elle repasse dessus. Encore. Encore.",
+   "start": 37.32,
+   "end": 40.64,
+   "words": [
+    {
+     "word": "Et",
+     "start": 37.32,
+     "end": 37.479
+    },
+    {
+     "word": "elle,",
+     "start": 37.479,
+     "end": 37.878
+    },
+    {
+     "word": "elle",
+     "start": 37.878,
+     "end": 38.167
+    },
+    {
+     "word": "repasse",
+     "start": 38.167,
+     "end": 38.673
+    },
+    {
+     "word": "dessus.",
+     "start": 38.673,
+     "end": 39.18
+    },
+    {
+     "word": "Encore.",
+     "start": 39.18,
+     "end": 40.079
+    },
+    {
+     "word": "Encore.",
+     "start": 40.079,
+     "end": 40.64
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… qui te reconnaîtrait, même sans souvenirs ?",
+   "start": 40.98,
+   "end": 43.57,
+   "words": [
+    {
+     "word": "Et",
+     "start": 40.98,
+     "end": 41.242
+    },
+    {
+     "word": "toi…",
+     "start": 41.242,
+     "end": 41.765
+    },
+    {
+     "word": "qui",
+     "start": 41.765,
+     "end": 41.93
+    },
+    {
+     "word": "te",
+     "start": 41.93,
+     "end": 42.04
+    },
+    {
+     "word": "reconnaîtrait,",
+     "start": 42.04,
+     "end": 42.812
+    },
+    {
+     "word": "même",
+     "start": 42.812,
+     "end": 42.971
+    },
+    {
+     "word": "sans",
+     "start": 42.971,
+     "end": 43.131
+    },
+    {
+     "word": "souvenirs ?",
+     "start": 43.131,
+     "end": 43.57
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu choisis Maman. B : tu choisis Léa.",
+   "start": 44.21,
+   "end": 47.27,
+   "words": [
+    {
+     "word": "A :",
+     "start": 44.21,
+     "end": 44.763
+    },
+    {
+     "word": "tu",
+     "start": 44.763,
+     "end": 44.904
+    },
+    {
+     "word": "choisis",
+     "start": 44.904,
+     "end": 45.398
+    },
+    {
+     "word": "Maman.",
+     "start": 45.398,
+     "end": 45.821
+    },
+    {
+     "word": "B :",
+     "start": 45.821,
+     "end": 46.431
+    },
+    {
+     "word": "tu",
+     "start": 46.431,
+     "end": 46.56
+    },
+    {
+     "word": "choisis",
+     "start": 46.56,
+     "end": 47.012
+    },
+    {
+     "word": "Léa.",
+     "start": 47.012,
+     "end": 47.27
+    }
+   ]
+  }
+ ]
+}

@@ -33,12 +33,15 @@ def sofa(x=0, y=1.95, l=2.1, coul='#ff8a5a', coussins=('#ffd23a', '#7fd0e8')):
 def tuple_fonce(c, k=.78): return '#%02x%02x%02x' % tuple(int(int(c[i:i + 2], 16) * k) for i in (1, 3, 5))
 
 
-def salon(sc, mur='#8f86d8', canape='#ff8a5a', coussins=('#ffd23a', '#7fd0e8'), affiches=((('MON CHIEN', 'ET MOI'), '#ff5a8a'), (('ÉPISODE', '2'), '#3f6ad0')), mouchoirs=0, table=True):
+def salon(sc, mur='#8f86d8', canape='#ff8a5a', coussins=('#ffd23a', '#7fd0e8'), affiches=((('MON CHIEN', 'ET MOI'), '#ff5a8a'), (('ÉPISODE', '2'), '#3f6ad0')), mouchoirs=0, table=True, photos=()):
+    """photos = [(image, x, z, largeur)] : photos encadrées au mur, à la place des affiches (affiches=())."""
     os.makedirs(TMP, exist_ok=True); cr, bo, mu = uni('#fff6e8', .5), MP.matiere('planches', '#c8803f', .45, (0, 90, 0)), MP.matiere('crepi', mur, .8, varie=.08)
     boite('sol', (-X, -4, -.1), (X, Y, 0), MP.matiere('parquet', '#d8a066', .7) if 'parquet' in getattr(MP, 'MATIERES', {}) else bo, 0); boite('mur_f', (-X, Y, 0), (X, Y + .2, H), mu, 0); [boite('mur_c', (min(s * X, s * (X + .2)), -4, 0), (max(s * X, s * (X + .2)), Y, H), mu, 0) for s in (-1, 1)]; boite('plaf', (-X, -4, H), (X, Y, H + .1), uni('#fff0e0', .9, 0, .04), 0); boite('pli', (-X, Y - .03, 0), (X, Y, .14), cr, .01); boite('cor', (-X, Y - .05, H - .09), (X, Y, H), cr, .012)
     cylindre('tapis', (0, 1.15, .001), 1.35, 1.35, .014, uni('#ffd9b0', .95), 60, .004); cylindre('tapis2', (0, 1.15, .010), 1.10, 1.10, .010, uni('#ff9aa8', .95), 60, .003); cylindre('tapis3', (0, 1.15, .014), .82, .82, .010, uni('#ffe9c8', .95), 60, .003)
     ys = sofa(0, 2.02, coul=canape, coussins=coussins)
     for i, (t, c) in enumerate(affiches): x = -.42 + .84 * i; boite('af_c', (x - .30, Y - .035, 1.42), (x + .30, Y - .005, 2.14), bo, .012); image('af', _panneau(list(t), f'af{i}_{t[0]}', c, '#ffffff', 700, 860, 190), .53, .65, (x, Y - .042, 1.78), (R90, 0, 0), emit=.15)
+    PH = []
+    for i, (q, x, z, l) in enumerate(photos): h = l * 780 / 980; boite('ph_c', (x - l / 2 - .035, Y - .04, z - h / 2 - .035), (x + l / 2 + .035, Y - .005, z + h / 2 + .035), bo, .012); PH.append(image(f'ph{i}', q, l, h, (x, Y - .048, z), (R90, 0, 0), emit=.18))
     # fenêtre à gauche, lampadaire à droite, guirlande, plante, table basse
     a, b, z0, z1 = -2.02, -1.12, 1.05, 2.20; image('vue', _dehors(f'{TMP}/dehors_{os.getpid()}.png'), b - a, z1 - z0, ((a + b) / 2, Y - .012, (z0 + z1) / 2), (R90, 0, 0), emit=.95); [boite('fen', p, q, cr, .010) for p, q in (((a - .06, Y - .06, z0 - .06), (a, Y, z1 + .06)), ((b, Y - .06, z0 - .06), (b + .06, Y, z1 + .06)), ((a, Y - .06, z1), (b, Y, z1 + .06)), ((a - .08, Y - .12, z0 - .07), (b + .08, Y, z0)), (((a + b) / 2 - .018, Y - .045, z0), ((a + b) / 2 + .018, Y, z1)))]
     fo = uni('#2b2f5a', .4, .3); cylindre('la_p', (1.55, 2.35, 0), .16, .14, .03, fo, 32, .006); tuyau('la_t', [(1.55, 2.35, .02), (1.55, 2.35, 1.62)], .014, fo, 10); cylindre('la_a', (1.55, 2.35, 1.55), .22, .14, .28, uni('#ffe0a0', .5, 0, 2.6), 36, .008); FAC._lampe('la_l', 26, .3, (1, .78, .46), (1.5, 2.2, 1.55), genre='POINT')
@@ -48,7 +51,7 @@ def salon(sc, mur='#8f86d8', canape='#ff8a5a', coussins=('#ffd23a', '#7fd0e8'), 
     for i in range(mouchoirs): q = r.uniform(0, 6.28); d = r.uniform(.15, 1.0) ** .5; boule('mch', (1.15 * d * math.cos(q), 1.1 + .45 * d * math.sin(q), .05), r.uniform(.045, .07), uni('#ffffff', .95), (1, r.uniform(.8, 1.2), .8), 7)
     if mouchoirs and table: boite('bmo', (-.14, .84, .40), (.14, 1.0, .50), uni('#6fc4f0', .6), .012); boule('bmo_p', (0, .92, .53), .06, uni('#ffffff', .95), (.9, .5, 1.3), 9)
     FAC._lampe('ca_h', 30, 1.6, (1, .86, .66), (0, 1.0, H - .1)); FAC._lampe('ca_d', 58, 2.8, (1, .93, .85), (-.7, -2.6, 2.2), (62, 0, -12)); FAC._lampe('ca_tv', 16, 1.0, (.55, .70, 1), (.6, -.4, .8), (95, 0, 12))
-    return {'g': (-.48, ys - .22, .10), 'c': (0, ys - .22, .10), 'd': (.48, ys - .22, .10), 'debout_g': (-.62, 1.05, 0), 'debout_d': (.62, 1.05, 0)}
+    return {'g': (-.48, ys - .22, .10), 'c': (0, ys - .22, .10), 'd': (.48, ys - .22, .10), 'debout_g': (-.62, 1.05, 0), 'debout_d': (.62, 1.05, 0), 'photos': PH}
 
 
 def billets(n, fps, t0, t1, zone=(-1.0, 1.0, .75, 1.7), haut=2.5, graine=3):
