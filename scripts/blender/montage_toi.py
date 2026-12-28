@@ -70,7 +70,7 @@ def image_plan(P, t, fps, W, H, cache):
     im = src.image(n).convert("RGB")
     im = _cadre(im, W, H, P["cadre"], t / max(1e-6, P["duree"])) if "cadre" in P else im.resize((W, H), Image.LANCZOS)
     if "insert" in P:
-        im = _flou(im, P.get("flou", 26))
+        if P.get("flou", 26): im = _flou(im, P.get("flou", 26))   # flou 0 : le décor reste net derrière un petit téléphone
         if "ecran" in P:   # ce que filme le téléphone, dans le rectangle de l'écran (un peu plus grand : le bord le recouvre)
             e = cache.setdefault(P["ecran"], Source(P["ecran"]))
             x0, y0, x1, y1 = P.get("ecran_rect", [0.12, 0.13, 0.88, 0.87]); m = 12

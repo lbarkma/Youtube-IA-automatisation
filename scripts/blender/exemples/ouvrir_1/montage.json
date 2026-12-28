@@ -1,0 +1,310 @@
+{
+ "fps": 24,
+ "taille": [
+  1080,
+  1920
+ ],
+ "finition": {
+  "halo": 0.05,
+  "sat": 1.05,
+  "contraste": 0.05,
+  "net": 0.4
+ },
+ "plans": [
+  {
+   "src": "rendus/M",
+   "de": 0.0,
+   "duree": 0.79167,
+   "insert": "rendus/inserts/i_a",
+   "flou": 0,
+   "ecran_rect": [
+    0.2777777777777778,
+    0.5260416666666666,
+    0.7222222222222222,
+    0.9708333333333333
+   ],
+   "ecran": "scripts/blender/exemples/ouvrir_1/ecran_papa",
+   "ecran_de": 0,
+   "secousse": [
+    0,
+    0.3,
+    12
+   ]
+  },
+  {
+   "src": "rendus/M",
+   "de": 0.7916666666666666,
+   "duree": 0.45833
+  },
+  {
+   "src": "rendus/M",
+   "de": 1.25,
+   "duree": 0.70833
+  },
+  {
+   "src": "rendus/M",
+   "de": 1.9583333333333333,
+   "duree": 0.54167,
+   "secousse": [
+    0,
+    0.25,
+    12
+   ]
+  },
+  {
+   "src": "rendus/M",
+   "de": 2.5,
+   "duree": 0.75,
+   "insert": "rendus/inserts/i_b",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.11979166666666667,
+    0.8009259259259259,
+    0.721875
+   ],
+   "ecran": "scripts/blender/exemples/ouvrir_1/ecran_papa",
+   "ecran_de": 0
+  },
+  {
+   "src": "rendus/M",
+   "de": 3.25,
+   "duree": 0.91667
+  },
+  {
+   "src": "rendus/M",
+   "de": 4.166666666666667,
+   "duree": 0.5
+  },
+  {
+   "src": "rendus/M",
+   "de": 4.666666666666667,
+   "duree": 1.25,
+   "secousse": [
+    0,
+    0.25,
+    12
+   ]
+  },
+  {
+   "src": "rendus/M",
+   "de": 5.916666666666667,
+   "duree": 1.125
+  },
+  {
+   "src": "rendus/M",
+   "de": 7.041666666666667,
+   "duree": 0.91667
+  },
+  {
+   "src": "rendus/M",
+   "de": 7.958333333333333,
+   "duree": 0.83333,
+   "insert": "rendus/inserts/i_d",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.11979166666666667,
+    0.8009259259259259,
+    0.721875
+   ],
+   "ecran": "scripts/blender/exemples/ouvrir_1/ecran_papa",
+   "ecran_de": 0
+  },
+  {
+   "src": "rendus/M",
+   "de": 8.791666666666666,
+   "duree": 0.875
+  },
+  {
+   "src": "rendus/M",
+   "de": 9.666666666666666,
+   "duree": 1.625
+  },
+  {
+   "src": "rendus/M",
+   "de": 11.291666666666666,
+   "duree": 0.79167
+  },
+  {
+   "src": "rendus/M",
+   "de": 12.083333333333334,
+   "duree": 1.20833
+  },
+  {
+   "src": "rendus/M",
+   "de": 13.291666666666666,
+   "duree": 0.70833,
+   "secousse": [
+    0,
+    0.25,
+    12
+   ]
+  },
+  {
+   "src": "rendus/M",
+   "de": 14.0,
+   "duree": 0.875
+  },
+  {
+   "src": "rendus/M",
+   "de": 14.875,
+   "duree": 1.0
+  },
+  {
+   "src": "rendus/M",
+   "de": 15.875,
+   "duree": 1.75
+  },
+  {
+   "src": "rendus/M",
+   "de": 17.625,
+   "duree": 0.70833
+  },
+  {
+   "src": "rendus/M",
+   "de": 18.333333333333332,
+   "duree": 1.5
+  },
+  {
+   "src": "rendus/M",
+   "de": 19.833333333333332,
+   "duree": 0.45833,
+   "insert": "rendus/inserts/i_c",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.11979166666666667,
+    0.8009259259259259,
+    0.721875
+   ],
+   "ecran": "scripts/blender/exemples/ouvrir_1/ecran_papa",
+   "ecran_de": 0
+  },
+  {
+   "src": "rendus/M",
+   "de": 20.291666666666668,
+   "duree": 0.83333
+  },
+  {
+   "src": "rendus/M",
+   "de": 21.125,
+   "duree": 1.54167
+  },
+  {
+   "src": "rendus/M",
+   "de": 22.666666666666668,
+   "duree": 1.20833
+  },
+  {
+   "src": "rendus/M",
+   "de": 23.875,
+   "duree": 0.75
+  },
+  {
+   "src": "rendus/M",
+   "de": 24.625,
+   "duree": 1.41667
+  },
+  {
+   "src": "rendus/M",
+   "de": 26.041666666666668,
+   "duree": 1.20833
+  },
+  {
+   "src": "rendus/M",
+   "de": 27.25,
+   "duree": 1.08333,
+   "insert": "rendus/inserts/i_m",
+   "flou": 22,
+   "ecran_rect": [
+    0.19907407407407407,
+    0.11979166666666667,
+    0.8009259259259259,
+    0.721875
+   ],
+   "ecran": "scripts/blender/exemples/ouvrir_1/ecran_papa",
+   "ecran_de": 0
+  },
+  {
+   "src": "rendus/M",
+   "de": 28.333333333333332,
+   "duree": 0.41667
+  },
+  {
+   "src": "rendus/M",
+   "de": 28.75,
+   "duree": 2.16667
+  },
+  {
+   "src": "rendus/M",
+   "de": 30.916666666666668,
+   "duree": 0.66667
+  },
+  {
+   "src": "rendus/M",
+   "de": 31.583333333333332,
+   "duree": 0.70833
+  },
+  {
+   "src": "rendus/M",
+   "de": 32.291666666666664,
+   "duree": 1.25
+  },
+  {
+   "src": "rendus/M",
+   "de": 33.541666666666664,
+   "duree": 1.125,
+   "secousse": [
+    0,
+    0.25,
+    12
+   ]
+  },
+  {
+   "src": "rendus/M",
+   "de": 34.666666666666664,
+   "duree": 0.75,
+   "secousse": [
+    0,
+    0.25,
+    12
+   ]
+  },
+  {
+   "src": "rendus/M",
+   "de": 35.416666666666664,
+   "duree": 0.70833
+  },
+  {
+   "src": "rendus/M",
+   "de": 36.125,
+   "duree": 1.875
+  },
+  {
+   "src": "rendus/M",
+   "de": 38.0,
+   "duree": 0.5
+  },
+  {
+   "src": "rendus/M",
+   "de": 38.5,
+   "duree": 0.95833
+  },
+  {
+   "src": "rendus/M",
+   "de": 39.458333333333336,
+   "duree": 1.54167
+  },
+  {
+   "src": "rendus/M",
+   "de": 41.0,
+   "duree": 1.41667
+  },
+  {
+   "src": "rendus/M",
+   "de": 42.416666666666664,
+   "duree": 0.66667
+  }
+ ]
+}

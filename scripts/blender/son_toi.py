@@ -162,9 +162,16 @@ def berceuse(duree, bpm=66):
 # ------------------------------------------------------------------ ambiance
 def ambiance(nom, duree):
     """Ambiances de lieu (21/12) : 'nuit' (rue la nuit : grillons, vent doux, chien au loin), 'aube' (oiseaux, ville qui
-    s'éveille), 'interieur' (pièce calme : frigo qui ronronne, horloge), 'gare'."""
+    s'éveille), 'interieur' (pièce calme : frigo qui ronronne, horloge), 'pluie' (derrière une porte), 'gare'."""
     if nom == 'gare':
         return ambiance_gare(duree)
+    if nom == 'pluie':   # 28/12 pluie derrière une porte : souffle régulier, sourd, et des gouttes sur l'auvent
+        n = int(duree * SR); buf = np.zeros((n, 2)); resp = 0.88 + 0.12 * np.sin(2 * np.pi * 0.11 * _t(duree))
+        for c in range(2):
+            w = _bande(RNG.standard_normal(n), 350, 5200); w /= np.abs(w).max() + 1e-9; g = _bande(RNG.standard_normal(n), 90, 420); g /= np.abs(g).max() + 1e-9; buf[:, c] += (w * 0.20 + g * 0.14) * resp[:n]
+        for _ in range(int(duree * 16)):
+            d = 0.012 + RNG.random() * 0.02; tt = _t(d); f = 700 + RNG.random() * 1900; _place(buf, np.sin(2 * np.pi * f * tt) * np.exp(-tt / d * 4), RNG.random() * max(0.05, duree - 0.1), 0.05 + 0.06 * RNG.random(), RNG.uniform(-0.8, 0.8))
+        return buf
     n = int(duree * SR); buf = np.zeros((n, 2)); t = _t(duree)
     for c in range(2):   # fond : bruit rose très doux (air, ville lointaine)
         w = np.cumsum(RNG.standard_normal(n)); w -= moyenne(w, 6000)

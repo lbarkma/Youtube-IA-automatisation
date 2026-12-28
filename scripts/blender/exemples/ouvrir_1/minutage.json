@@ -1,0 +1,739 @@
+{
+ "duration": 43.099999999999994,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si ton PÈRE t'appelait pour te dire de ne PAS lui ouvrir ?",
+   "start": 0.0,
+   "end": 2.4,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.111
+    },
+    {
+     "word": "si",
+     "start": 0.111,
+     "end": 0.221
+    },
+    {
+     "word": "ton",
+     "start": 0.221,
+     "end": 0.387
+    },
+    {
+     "word": "PÈRE",
+     "start": 0.387,
+     "end": 0.568
+    },
+    {
+     "word": "t'appelait",
+     "start": 0.568,
+     "end": 1.019
+    },
+    {
+     "word": "pour",
+     "start": 1.019,
+     "end": 1.2
+    },
+    {
+     "word": "te",
+     "start": 1.2,
+     "end": 1.306
+    },
+    {
+     "word": "dire",
+     "start": 1.306,
+     "end": 1.519
+    },
+    {
+     "word": "de",
+     "start": 1.519,
+     "end": 1.626
+    },
+    {
+     "word": "ne",
+     "start": 1.626,
+     "end": 1.732
+    },
+    {
+     "word": "PAS",
+     "start": 1.732,
+     "end": 1.892
+    },
+    {
+     "word": "lui",
+     "start": 1.892,
+     "end": 2.052
+    },
+    {
+     "word": "ouvrir ?",
+     "start": 2.052,
+     "end": 2.4
+    }
+   ]
+  },
+  {
+   "who": "tel",
+   "text": "N'ouvre pas. Je suis en haut, dans ma chambre.",
+   "start": 2.61,
+   "end": 4.62,
+   "words": [
+    {
+     "word": "N'ouvre",
+     "start": 2.61,
+     "end": 3.058
+    },
+    {
+     "word": "pas.",
+     "start": 3.058,
+     "end": 3.314
+    },
+    {
+     "word": "Je",
+     "start": 3.314,
+     "end": 3.458
+    },
+    {
+     "word": "suis",
+     "start": 3.458,
+     "end": 3.745
+    },
+    {
+     "word": "en",
+     "start": 3.745,
+     "end": 3.889
+    },
+    {
+     "word": "haut,",
+     "start": 3.889,
+     "end": 4.042
+    },
+    {
+     "word": "dans",
+     "start": 4.042,
+     "end": 4.207
+    },
+    {
+     "word": "ma",
+     "start": 4.207,
+     "end": 4.29
+    },
+    {
+     "word": "chambre.",
+     "start": 4.29,
+     "end": 4.62
+    }
+   ]
+  },
+  {
+   "who": "porte",
+   "text": "C'est moi ! J'ai oublié mes clés !",
+   "start": 5.33,
+   "end": 6.92,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 5.33,
+     "end": 5.657
+    },
+    {
+     "word": "moi !",
+     "start": 5.657,
+     "end": 5.984
+    },
+    {
+     "word": "J'ai",
+     "start": 5.984,
+     "end": 6.185
+    },
+    {
+     "word": "oublié",
+     "start": 6.185,
+     "end": 6.485
+    },
+    {
+     "word": "mes",
+     "start": 6.485,
+     "end": 6.635
+    },
+    {
+     "word": "clés !",
+     "start": 6.635,
+     "end": 6.92
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Même voix. Même tête. Même manteau.",
+   "start": 7.11,
+   "end": 9.47,
+   "words": [
+    {
+     "word": "Même",
+     "start": 7.11,
+     "end": 7.508
+    },
+    {
+     "word": "voix.",
+     "start": 7.508,
+     "end": 8.005
+    },
+    {
+     "word": "Même",
+     "start": 8.005,
+     "end": 8.377
+    },
+    {
+     "word": "tête.",
+     "start": 8.377,
+     "end": 8.842
+    },
+    {
+     "word": "Même",
+     "start": 8.842,
+     "end": 9.051
+    },
+    {
+     "word": "manteau.",
+     "start": 9.051,
+     "end": 9.47
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Papa… t'es devant la porte.",
+   "start": 9.76,
+   "end": 11.18,
+   "words": [
+    {
+     "word": "Papa…",
+     "start": 9.76,
+     "end": 10.301
+    },
+    {
+     "word": "t'es",
+     "start": 10.301,
+     "end": 10.501
+    },
+    {
+     "word": "devant",
+     "start": 10.501,
+     "end": 10.801
+    },
+    {
+     "word": "la",
+     "start": 10.801,
+     "end": 10.9
+    },
+    {
+     "word": "porte.",
+     "start": 10.9,
+     "end": 11.18
+    }
+   ]
+  },
+  {
+   "who": "tel",
+   "text": "C'est pas moi ! Éteins la lumière !",
+   "start": 11.39,
+   "end": 13.04,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 11.39,
+     "end": 11.685
+    },
+    {
+     "word": "pas",
+     "start": 11.685,
+     "end": 11.862
+    },
+    {
+     "word": "moi !",
+     "start": 11.862,
+     "end": 12.158
+    },
+    {
+     "word": "Éteins",
+     "start": 12.158,
+     "end": 12.469
+    },
+    {
+     "word": "la",
+     "start": 12.469,
+     "end": 12.573
+    },
+    {
+     "word": "lumière !",
+     "start": 12.573,
+     "end": 13.04
+    }
+   ]
+  },
+  {
+   "who": "porte",
+   "text": "Pourquoi t'éteins ? Tu parles à qui ?",
+   "start": 14.08,
+   "end": 15.65,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 14.08,
+     "end": 14.47
+    },
+    {
+     "word": "t'éteins ?",
+     "start": 14.47,
+     "end": 14.957
+    },
+    {
+     "word": "Tu",
+     "start": 14.957,
+     "end": 15.059
+    },
+    {
+     "word": "parles",
+     "start": 15.059,
+     "end": 15.368
+    },
+    {
+     "word": "à",
+     "start": 15.368,
+     "end": 15.419
+    },
+    {
+     "word": "qui ?",
+     "start": 15.419,
+     "end": 15.65
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Euh… à toi.",
+   "start": 15.94,
+   "end": 17.39,
+   "words": [
+    {
+     "word": "Euh…",
+     "start": 15.94,
+     "end": 16.544
+    },
+    {
+     "word": "à",
+     "start": 16.544,
+     "end": 16.713
+    },
+    {
+     "word": "toi.",
+     "start": 16.713,
+     "end": 17.39
+    }
+   ]
+  },
+  {
+   "who": "porte",
+   "text": "Raccroche. J'ai perdu mon téléphone ce matin.",
+   "start": 17.73,
+   "end": 19.85,
+   "words": [
+    {
+     "word": "Raccroche.",
+     "start": 17.73,
+     "end": 18.414
+    },
+    {
+     "word": "J'ai",
+     "start": 18.414,
+     "end": 18.619
+    },
+    {
+     "word": "perdu",
+     "start": 18.619,
+     "end": 18.876
+    },
+    {
+     "word": "mon",
+     "start": 18.876,
+     "end": 19.029
+    },
+    {
+     "word": "téléphone",
+     "start": 19.029,
+     "end": 19.464
+    },
+    {
+     "word": "ce",
+     "start": 19.464,
+     "end": 19.56
+    },
+    {
+     "word": "matin.",
+     "start": 19.56,
+     "end": 19.85
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors tu poses une question. Une seule. Que lui seul connaît.",
+   "start": 20.34,
+   "end": 23.75,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 20.34,
+     "end": 20.698
+    },
+    {
+     "word": "tu",
+     "start": 20.698,
+     "end": 20.841
+    },
+    {
+     "word": "poses",
+     "start": 20.841,
+     "end": 21.198
+    },
+    {
+     "word": "une",
+     "start": 21.198,
+     "end": 21.399
+    },
+    {
+     "word": "question.",
+     "start": 21.399,
+     "end": 21.999
+    },
+    {
+     "word": "Une",
+     "start": 21.999,
+     "end": 22.254
+    },
+    {
+     "word": "seule.",
+     "start": 22.254,
+     "end": 22.764
+    },
+    {
+     "word": "Que",
+     "start": 22.764,
+     "end": 22.942
+    },
+    {
+     "word": "lui",
+     "start": 22.942,
+     "end": 23.121
+    },
+    {
+     "word": "seul",
+     "start": 23.121,
+     "end": 23.358
+    },
+    {
+     "word": "connaît.",
+     "start": 23.358,
+     "end": 23.75
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mon doudou, il s'appelait comment ?",
+   "start": 23.96,
+   "end": 25.79,
+   "words": [
+    {
+     "word": "Mon",
+     "start": 23.96,
+     "end": 24.143
+    },
+    {
+     "word": "doudou,",
+     "start": 24.143,
+     "end": 24.57
+    },
+    {
+     "word": "il",
+     "start": 24.57,
+     "end": 24.686
+    },
+    {
+     "word": "s'appelait",
+     "start": 24.686,
+     "end": 25.267
+    },
+    {
+     "word": "comment ?",
+     "start": 25.267,
+     "end": 25.79
+    }
+   ]
+  },
+  {
+   "who": "porte",
+   "text": "Monsieur Carotte !",
+   "start": 26.13,
+   "end": 27.11,
+   "words": [
+    {
+     "word": "Monsieur",
+     "start": 26.13,
+     "end": 26.591
+    },
+    {
+     "word": "Carotte !",
+     "start": 26.591,
+     "end": 27.11
+    }
+   ]
+  },
+  {
+   "who": "tel",
+   "text": "Monsieur Carotte.",
+   "start": 27.35,
+   "end": 28.24,
+   "words": [
+    {
+     "word": "Monsieur",
+     "start": 27.35,
+     "end": 27.795
+    },
+    {
+     "word": "Carotte.",
+     "start": 27.795,
+     "end": 28.24
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Dehors, il pleut depuis une heure. Et son manteau est sec.",
+   "start": 28.83,
+   "end": 32.0,
+   "words": [
+    {
+     "word": "Dehors,",
+     "start": 28.83,
+     "end": 29.55
+    },
+    {
+     "word": "il",
+     "start": 29.55,
+     "end": 29.684
+    },
+    {
+     "word": "pleut",
+     "start": 29.684,
+     "end": 30.02
+    },
+    {
+     "word": "depuis",
+     "start": 30.02,
+     "end": 30.422
+    },
+    {
+     "word": "une",
+     "start": 30.422,
+     "end": 30.622
+    },
+    {
+     "word": "heure.",
+     "start": 30.622,
+     "end": 31.022
+    },
+    {
+     "word": "Et",
+     "start": 31.022,
+     "end": 31.124
+    },
+    {
+     "word": "son",
+     "start": 31.124,
+     "end": 31.277
+    },
+    {
+     "word": "manteau",
+     "start": 31.277,
+     "end": 31.633
+    },
+    {
+     "word": "est",
+     "start": 31.633,
+     "end": 31.79
+    },
+    {
+     "word": "sec.",
+     "start": 31.79,
+     "end": 32.0
+    }
+   ]
+  },
+  {
+   "who": "tel",
+   "text": "Monte, vite !",
+   "start": 32.39,
+   "end": 33.41,
+   "words": [
+    {
+     "word": "Monte,",
+     "start": 32.39,
+     "end": 32.904
+    },
+    {
+     "word": "vite !",
+     "start": 32.904,
+     "end": 33.41
+    }
+   ]
+  },
+  {
+   "who": "porte",
+   "text": "Non, ouvre-moi ! Il est chez nous !",
+   "start": 33.62,
+   "end": 35.38,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 33.62,
+     "end": 34.055
+    },
+    {
+     "word": "ouvre-moi !",
+     "start": 34.055,
+     "end": 34.734
+    },
+    {
+     "word": "Il",
+     "start": 34.734,
+     "end": 34.824
+    },
+    {
+     "word": "est",
+     "start": 34.824,
+     "end": 34.961
+    },
+    {
+     "word": "chez",
+     "start": 34.961,
+     "end": 35.142
+    },
+    {
+     "word": "nous !",
+     "start": 35.142,
+     "end": 35.38
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… tu lui demanderais quoi, à ton père, pour être sûr ?",
+   "start": 36.17,
+   "end": 39.19,
+   "words": [
+    {
+     "word": "Et",
+     "start": 36.17,
+     "end": 36.443
+    },
+    {
+     "word": "toi…",
+     "start": 36.443,
+     "end": 36.988
+    },
+    {
+     "word": "tu",
+     "start": 36.988,
+     "end": 37.09
+    },
+    {
+     "word": "lui",
+     "start": 37.09,
+     "end": 37.241
+    },
+    {
+     "word": "demanderais",
+     "start": 37.241,
+     "end": 37.798
+    },
+    {
+     "word": "quoi,",
+     "start": 37.798,
+     "end": 38.054
+    },
+    {
+     "word": "à",
+     "start": 38.054,
+     "end": 38.111
+    },
+    {
+     "word": "ton",
+     "start": 38.111,
+     "end": 38.281
+    },
+    {
+     "word": "père,",
+     "start": 38.281,
+     "end": 38.565
+    },
+    {
+     "word": "pour",
+     "start": 38.565,
+     "end": 38.757
+    },
+    {
+     "word": "être",
+     "start": 38.757,
+     "end": 38.95
+    },
+    {
+     "word": "sûr ?",
+     "start": 38.95,
+     "end": 39.19
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu ouvres. B : tu montes.",
+   "start": 39.53,
+   "end": 42.3,
+   "words": [
+    {
+     "word": "A :",
+     "start": 39.53,
+     "end": 40.085
+    },
+    {
+     "word": "tu",
+     "start": 40.085,
+     "end": 40.308
+    },
+    {
+     "word": "ouvres.",
+     "start": 40.308,
+     "end": 41.088
+    },
+    {
+     "word": "B :",
+     "start": 41.088,
+     "end": 41.737
+    },
+    {
+     "word": "tu",
+     "start": 41.737,
+     "end": 41.862
+    },
+    {
+     "word": "montes.",
+     "start": 41.862,
+     "end": 42.3
+    }
+   ]
+  }
+ ]
+}

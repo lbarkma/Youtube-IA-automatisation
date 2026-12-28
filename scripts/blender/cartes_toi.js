@@ -84,6 +84,11 @@ const COMPTEUR = (g, n) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect
 const liasse = (valeur) => (g) => { for (let i = 3; i >= 0; i--) { g.save(); g.translate(128, 200); g.rotate(-0.42 + i * 0.28); g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(-44, -178, 88, 178, 8); g.fill(); g.lineWidth = 8; g.stroke();
           g.lineWidth = 4; g.strokeStyle = '#2f8a4c'; g.strokeRect(-32, -166, 64, 150); g.strokeStyle = INK_; g.fillStyle = '#1f6a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText(valeur, 0, -132); g.beginPath(); g.fillStyle = '#f7f3d6'; g.arc(0, -86, 20, 0, 7); g.fill(); g.restore(); } };
 const SPR = {
+  // 28/12 sac de courses en papier (anses dans le gant) : baguette et poireau qui dépassent
+  courses: [0.62, (g) => { g.save(); g.lineWidth = 8; g.fillStyle = '#e8b45a'; g.save(); g.translate(96, 150); g.rotate(-0.22); g.beginPath(); g.roundRect(-15, -92, 30, 120, 15); g.fill(); g.stroke(); g.lineWidth = 5; for (const y of [-68, -44, -20]) { g.beginPath(); g.moveTo(-9, y + 6); g.lineTo(9, y - 6); g.stroke(); } g.restore();
+          g.fillStyle = '#4fb050'; for (const a of [0.05, 0.3, 0.55]) { g.save(); g.translate(160, 150); g.rotate(a); g.beginPath(); g.ellipse(0, -52, 12, 44, 0, 0, 7); g.fill(); g.stroke(); g.restore(); }
+          g.lineWidth = 9; g.beginPath(); g.moveTo(96, 134); g.quadraticCurveTo(128, 56, 160, 134); g.stroke(); g.fillStyle = '#e8c89a'; g.beginPath(); g.moveTo(64, 128); g.lineTo(192, 128); g.lineTo(184, 246); g.lineTo(72, 246); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = '#e8506a'; g.beginPath(); g.arc(128, 190, 22, 0, 7); g.fill(); g.restore(); }],
   // 28/12 manteau tendu par le col (Mamie qui te rend ton manteau) : doudoune jaune qui pend sous le gant
   manteau: [1.5, (g) => { g.save(); g.lineWidth = 7; g.fillStyle = '#f2a81e'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(128 + s * 34, 116); g.quadraticCurveTo(128 + s * 74, 128, 128 + s * 78, 206); g.quadraticCurveTo(128 + s * 66, 214, 128 + s * 52, 206); g.lineTo(128 + s * 40, 150); g.closePath(); g.fill(); g.stroke(); }
           g.fillStyle = '#ffc62e'; g.beginPath(); g.moveTo(92, 112); g.quadraticCurveTo(128, 126, 164, 112); g.lineTo(178, 238); g.quadraticCurveTo(128, 252, 78, 238); g.closePath(); g.fill(); g.stroke();
