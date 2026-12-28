@@ -29,7 +29,7 @@ class Temps:
     def parle(self, *ii): return [[self.T[i] + .03, self.E[i] - .05] for i in ii]
 
     def plans(self, pl):
-        self.PLANS = pl = [(round(t * self.FPS) / self.FPS, s, n) for t, s, n in pl]; assert all(a[0] < b[0] for a, b in zip(pl, pl[1:])), 'plans dans le désordre'
+        self.PLANS = pl = [(round(t * self.FPS) / self.FPS, s, n) for t, s, n in pl]; D = [(a, b) for a, b in zip(pl, pl[1:]) if a[0] >= b[0]]; assert not D, ('plans dans le désordre', D)
         self.DEB = {n: t for t, _, n in pl}; self.FIN = {n: (pl[i + 1][0] if i + 1 < len(pl) else self.D) for i, (_, _, n) in enumerate(pl)}; return pl, self.DEB, self.FIN
 
     def images(self, dec):

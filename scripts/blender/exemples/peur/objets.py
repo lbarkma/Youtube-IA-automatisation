@@ -167,3 +167,74 @@ def volet(f, regard, ouvre=16):
         boule('vo_o', (s * .055 - .005, .46, .84), .062, bl, (.78, .5, 1.1), 24); p = boule('vo_p', (s * .055 - .005, .428, .84), .024, pu, (1, .5, 1.15), 16); x0 = p.location.x
         for t, v in regard: p.location.x = x0 + .020 * v; p.keyframe_insert('location', frame=int(round(f.t(t) * f.fps)) + 1)
         FX._lineaire(p)
+
+
+# ---------------------------------------------------------------- chapitre 2 : la mère, le coiffeur, la boulangerie
+def vue_ville():
+    """Une autre ville au crépuscule, pour la fenêtre de la mère (jamais la place de Valbrume)."""
+    p = f'{TMP}/vue_ville.png'; os.makedirs(TMP, exist_ok=True)
+    if not os.path.exists(p):
+        from PIL import ImageFilter
+        W = 900; t = np.linspace(0, 1, W)[:, None, None]; a, b = np.array([70, 84, 190]), np.array([255, 178, 130]); im = Image.fromarray(np.uint8(np.repeat(a * (1 - t) + b * t, W, 1))); d = ImageDraw.Draw(im); r = np.random.default_rng(8)
+        for k, (c, h0) in enumerate((('#8a78c8', 430), ('#5f58ac', 540), ('#3f3f88', 660))):
+            x = -20
+            while x < W:
+                w = int(r.uniform(70, 130)); h = h0 + int(r.uniform(-70, 60)); d.rectangle([x, h, x + w, W], fill=c); [d.rectangle([x + 14 + 26 * i, h + 20 + 34 * j, x + 28 + 26 * i, h + 38 + 34 * j], fill='#ffe08a') for i in range((w - 20) // 26) for j in range(8) if r.random() < .45]; x += w + int(r.uniform(2, 14))
+        im.filter(ImageFilter.GaussianBlur(2.2)).save(p)
+    return p
+
+
+def pile_linge(pos, n=6, graine=1):
+    g = np.random.default_rng(graine); av = noms(); [boite('li', (-.17 + g.uniform(-.015, .015), -.12, .055 * i), (.17 + g.uniform(-.015, .015), .12, .055 * i + .052), uni(('#8fc8f0', '#ffd98a', '#f2a0b4', '#ffffff', '#9ad8b0', '#e8763a')[(i + graine) % 6], .9), .022) for i in range(n)]; return groupe('pile_linge', av, pos, g.uniform(-8, 8))
+
+
+def cheveu(pos):
+    av = noms(); tuyau('cv', [(-.030, 0, .012), (-.016, 0, -.004), (0, 0, .002), (.014, 0, .014), (.030, 0, .004)], .0022, uni('#3a2416', .6), 8); return groupe('cheveu', av, pos)
+
+
+def rideau_fer(f, x, y, ferme, large=1.5, haut=2.45):
+    """Rideau de fer d'une boutique : descend d'un coup entre les deux instants de « ferme », rebondit."""
+    av = noms(); g1, g2 = uni('#b8c4d4', .4, .5), uni('#8a98ac', .4, .5); [boite('rf', (-large / 2, -.02, .10 * i), (large / 2, .02, .10 * i + .095), (g1, g2)[i % 2], .012) for i in range(int(haut * 10))]; boite('rf_b', (-large / 2 - .03, -.05, -.05), (large / 2 + .03, .05, .05), uni('#5a6478', .5), .02); g = groupe('rideau_fer', av, (x, y, haut))
+    a, b = ferme; bouger(g, f, [(a, (x, y, haut + .02)), (b, (x, y, .06))], 'LINEAR'); T = f.t(b); [(setattr(g, 'location', (x, y, .06 + h)), g.keyframe_insert('location', frame=int(round((T + u) * f.fps)) + 1)) for u, h in ((.08, .07), (.17, 0), (.23, .025), (.29, 0))]; FX._lineaire(g); boite('rf_c', (x - large / 2 - .08, y - .10, haut - .03), (x + large / 2 + .08, y + .12, haut + .28), uni('#5a6478', .5), .03); return g
+
+
+def croissant3d(pos, ech=1.0):
+    """Croissant en volume : il tombe au ralenti, il reste par terre."""
+    av = noms(); m, k = uni('#eda93f', .5), uni('#c8781e', .6)
+    for i in range(9): u = (i - 4) / 4; a = u * 1.35; r = .058 * (1 - .62 * abs(u) ** 1.6); boule('cr', (.13 * math.sin(a), -.10 * (1 - math.cos(a)), 0), r, (m, k)[i % 2], (.72, 1, .92), 18)
+    g = groupe('croissant3d', av, pos); g.scale = (ech,) * 3; return g
+
+
+# ---------------------------------------------------------------- chapitre 3 : la mairie, la rue, la cuisine de Rose, la classe
+def kraft(pos, cap=0):
+    """La grosse enveloppe à vingt mille euros : épaisse, un billet qui dépasse."""
+    av = noms(); boite('kr', (-.20, -.13, 0), (.20, .13, .075), uni('#c8965a', .8), .03); boite('kr_r', (-.19, -.02, .072), (.19, .125, .084), uni('#b07c42', .8), .01); cylindre('kr_c', (0, .0, .080), .022, .022, .010, uni('#e8404a', .5), 18, .003); [billet('kr_b', (-.06 + .05 * i, -.145, .035 + .012 * i), (0, 0, 84 + 9 * i), .15) for i in range(3)]; return groupe('kraft', av, pos, cap)
+
+
+def fleches(pos, cap=0, textes=('PARTIR', 'PROFITER')):
+    """Poteau à deux flèches : la question posée au spectateur."""
+    av = noms(); bo = MP.matiere('planches', '#a8602e', .5); cylindre('fl_p', (0, 0, 0), .05, .045, 2.55, bo, 14, .008); boule('fl_b', (0, 0, 2.58), .075, uni('#ffd23a', .3, .4), seg=18)
+    for i, (t, c, s, z) in enumerate(((textes[0], '#3f8ed0', -1, 2.18), (textes[1], '#e8503a', 1, 1.70))):
+        p = f'{TMP}/fleche{i}.png'; os.makedirs(TMP, exist_ok=True); im = Image.new('RGBA', (1000, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im); Q = [(14, 24), (840, 24), (984, 150), (840, 276), (14, 276)]; Q = Q if s > 0 else [(1000 - x, y) for x, y in Q]; d.polygon(Q, fill=c); d.line(Q + Q[:2], fill='#2b2470', width=22, joint='curve'); d.text((500 - 40 * s, 152), t, font=_font(146), fill='#ffffff', stroke_width=5, stroke_fill='#2b2470', anchor='mm'); im.save(p)
+        decalque('fl_t', p, 1.42, .426, (s * .46, -.07, z), (90, 0, 0), .35)
+    return groupe('fleches', av, pos, cap)
+
+
+def the_verse(pos, table=.752):
+    """Le thé qui coule à côté de la tasse : un filet et la flaque qui s'étale (bouger la flaque avec quoi='scale')."""
+    av = noms(); m = uni('#c8782a', .15, 0, .12); tuyau('th_f', [(0, 0, .30), (.012, 0, .16), (.014, 0, .004)], .010, m, 10); g = groupe('filet_the', av, pos); av = noms(); r = np.random.default_rng(5); n = 40; R = [.13 * (1 + .22 * math.sin(3 * a) + .13 * math.sin(5 * a + 1)) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+    me = bpy.data.meshes.new('flaque'); me.from_pydata([(R[i] * math.cos(2 * math.pi * i / n), R[i] * math.sin(2 * math.pi * i / n), 0) for i in range(n)], [], [tuple(range(n))]); me.materials.append(m); o = bpy.data.objects.new('flaque', me); bpy.context.scene.collection.objects.link(o); o.location = (0, 0, 0); f = groupe('flaque_the', av, (pos[0], pos[1], table + .004)); return g, f
+
+
+def tasse3d(pos):
+    av = noms(); c = uni('#fff6e2', .3); cylindre('ta_s', (0, 0, 0), .085, .095, .012, c, 30, .004); cylindre('ta_t', (0, 0, .012), .040, .062, .075, c, 30, .005); cylindre('ta_i', (0, 0, .084), .055, .055, .004, uni('#b8702e', .2), 26); tuyau('ta_a', [(.055, 0, .070), (.098, 0, .062), (.092, 0, .034), (.050, 0, .028)], .008, c, 8); cylindre('ta_l', (0, 0, .045), .0565, .0595, .012, uni('#e8709a', .4), 30); return groupe('tasse3d', av, pos)
+
+
+def classe(f):
+    """Un coin de classe d'il y a longtemps : tableau vert à moitié effacé, bureau, pomme. L'origine est au pied du tableau, on filme depuis -Y."""
+    p = f'{TMP}/tableau_classe.png'; os.makedirs(TMP, exist_ok=True); im = Image.new('RGB', (1600, 800), '#2f7a5e'); d = ImageDraw.Draw(im); r = np.random.default_rng(2); [d.line([(r.uniform(0, 1600), y), (r.uniform(0, 1600), y + r.uniform(-20, 20))], fill='#36866a', width=26) for y in range(0, 800, 26)]
+    d.text((120, 90), 'Lundi', font=_font(130), fill='#fff6e2'); d.line([(120, 250), (520, 250)], fill='#ffb0c0', width=9); d.text((120, 330), 'Le chien mange', font=_font(120), fill='#fff6e2'); d.text((120, 510), 'la sou', font=_font(120), fill='#d8e8dc'); [d.ellipse([560 + 60 * i, 500 + 18 * (i % 3), 860 + 60 * i, 660 + 18 * (i % 2)], fill='#4a9478') for i in range(9)]; im.save(p)
+    mu = MP.matiere('crepi', '#ffe0a8', .8); bo = MP.matiere('planches', '#c8803f', .45, (0, 90, 0)); boite('cl_m', (-4, 0, 0), (4, .2, 3.4), mu, 0); boite('cl_s', (-4, -5, -.1), (4, .1, 0), MP.matiere('planches', '#d8a060', .8), 0); boite('cl_l', (-4, -.03, 0), (4, .02, .85), uni('#5aa8b8', .5), .004); boite('cl_c', (-1.72, -.06, 1.0), (1.72, .0, 2.72), bo, .03); from decor_hall_gare import image; image('cl_t', p, 3.2, 1.6, (0, -.066, 1.86), (R90, 0, 0), emit=.2); boite('cl_g', (-1.7, -.16, .96), (1.7, -.02, 1.0), bo, .01); [cylindre('cl_cr', (-.9 + .13 * i, -.10, 1.012), .012, .012, .07, uni(('#ffffff', '#ffb0c0', '#ffe08a')[i % 3], .8), 10, 0, (1, .2, 0)) for i in range(4)]
+    boite('cl_b', (1.3, -1.7, .72), (2.7, -.9, .78), bo, .015); [boite('cl_bp', (x, y, 0), (x + .06, y + .06, .72), bo, .005) for x in (1.36, 2.58) for y in (-1.64, -1.02)]; boule('cl_p', (1.75, -1.35, .85), .07, uni('#e8303a', .3), (1, 1, .92), 20); tuyau('cl_q', [(1.75, -1.35, .90), (1.765, -1.35, .955)], .008, uni('#5a3a1e', .7), 6)
+    L = [('A', '#e8503a'), ('B', '#3f8ed0'), ('C', '#ffc62e'), ('D', '#4aa85a'), ('E', '#b06aff')]; [image(f'cl_a{i}', DV.affiche(f'abc{i}', [(t, 190, 130)], 260, 260, '#fffaf0', c, c), .34, .34, (-1.36 + .68 * i, -.012, 3.0), (R90, 0, 0), emit=.15) for i, (t, c) in enumerate(L)]
+    import decor_fac as FAC; FAC._lampe('cl_h', 120, 3.0, (1, .92, .78), (0, -1.6, 3.4)); FAC._lampe('cl_d', 90, 3.0, (1, .90, .78), (-1.5, -4.2, 2.8), (58, 0, -14)); return {}

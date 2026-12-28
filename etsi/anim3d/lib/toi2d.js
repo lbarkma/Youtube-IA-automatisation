@@ -426,7 +426,7 @@ function echarpe(g, col, { cx, shoulderY, hip, t, seed, back, lean = 0 }) {   //
     const b = (c) => { c.moveTo(x0 - larg, y + 6); c.lineTo(x0 + larg, y + 6); c.quadraticCurveTo(x0 + larg + sw * 0.3, (y + y1) / 2, x1 + larg * 1.12, y1); c.lineTo(x1 - larg * 1.12, y1); c.quadraticCurveTo(x0 - larg + sw * 0.3, (y + y1) / 2, x0 - larg, y + 6); c.closePath(); };
     shape(g, b, col, 6, 8);
     for (const u of [0.42, 0.68]) stroke(g, [[x0 + (x1 - x0) * u - larg * 0.9, y + long * u], [x0 + (x1 - x0) * u + larg * 0.9, y + long * u]], 8, dk);
-    for (const j of [-1, 0, 1]) pompon(g, x1 + j * larg * 0.98 + sw * 0.4, y1 + 13 + (j ? 0 : 6), 16, j ? '#fff3dc' : mul(col, 1.12));
+    for (const j of [-1, 0, 1]) pompon(g, x1 + j * larg * 1.05 + sw * 0.4, y1 + 13 + (j ? 0 : 7), 18, j ? '#ffc48a' : col);
   };
   if (!back) { pan(cx + 34, 21, L * 0.80, 0, 1); pan(cx - 24, 21, L * 0.52, 1.7, -1); } else pan(cx - 20, 22, L * 0.62, 0.6, -1);
   const r = (c) => c.ellipse(cx + lean * 0.4, y, 82, 31, 0, 0, Math.PI * 2); shape(g, r, col, 0, 0); celShade(g, r, dk, -8, -12, col, 8); shape(g, r, null, 6.5);
@@ -788,7 +788,7 @@ export function drawTOI(g, o, x, P, opts) {
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
       stroke(g, [[H.cx - rxH * 0.35, hc - ryH * 0.1], [H.cx - rxH * 0.42, hc + ryH * 0.35]], 12, 'rgba(255,255,255,0.28)');   // reflet
     } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.8 : ryH * 0.92;   // 21/12 cheveux courts vus de dos : jusqu'à la nuque (à 0,38 le bas blanc ressemblait à un visage sans yeux)
-      const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.03, hc + low * 0.6);   // 28/12 jusqu'en haut du crâne : plus de liseré blanc c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
+      const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.03, hc + low * 0.6);   /* 28/12 jusqu'en haut du crâne : plus de liseré blanc */ c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
       if (x.curls) { for (const [u, v, r] of [[-0.98, 0.1, 25], [0.98, 0.1, 25], [-0.98, -0.42, 27], [0.98, -0.42, 27], [-0.62, -0.86, 29], [0.62, -0.86, 29], [0, -1.02, 31], [-0.62, 0.52, 25], [0.62, 0.52, 25], [0, 0.66, 27], [-0.42, -0.3, 27], [0.42, -0.3, 27], [0, 0.16, 28], [-0.05, -0.62, 27]]) ell(g, H.cx + u * rxH, hc + v * ryH, r, r * 0.94, hcol, 5); }   // boucles vues de dos
       if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }

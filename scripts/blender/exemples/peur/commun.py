@@ -2,7 +2,13 @@
 import math, random
 
 FOULE = [f'h{i:02d}' for i in range(36)]
-OBSTACLES = [(-3.6, 1.4, 2.7), (6.6, 2.6, 1.7), (9.9, 1.2, 1.7), (-8.6, 5.4, 1.6), (-10.6, -5.2, 1.6), (6.8, -5.2, 1.6), (2.3, .6, .75), (-7.4, 3.4, .9), (11.4, 5.0, .9), (-6.6, -5.6, .9), (10.9, -5.4, .9), (3.4, -5.9, .9), (-1.4, -4.9, .6), (-6.9, -2.6, 1.0), (-10.4, 2.2, 3.2), (-.7, 8.0, 1.3)]
+OBSTACLES = [(-3.6, 1.4, 2.7), (6.6, 2.6, 1.7), (9.9, 1.2, 1.7), (-8.6, 5.4, 1.6), (-10.6, -5.2, 1.6), (6.8, -5.2, 1.6), (2.3, .6, .75), (-7.4, 3.4, .9), (11.4, 5.0, .9), (-6.6, -5.6, .9), (10.9, -5.4, .9), (-1.4, -4.9, .6), (-6.9, -2.6, 1.0), (-10.4, 2.2, 3.2), (-.7, 8.0, 1.3)]
+
+
+def place(sc, *a, **k):
+    """La place de tout le film : sans l'arbre du sud-est, qui faisait de l'ombre à l'endroit où l'on se gare et bouchait les vues."""
+    import bpy, decor_village as DV
+    p = DV.place(sc, *a, **k); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('pl4')]; return p
 
 
 def libre(x, y, pris, ecart=.80): return abs(x) < 11.5 and -8 < y < 7.9 and all(math.hypot(x - a, y - b) > r for a, b, r in OBSTACLES) and all(math.hypot(x - a, y - b) > ecart for a, b in pris)

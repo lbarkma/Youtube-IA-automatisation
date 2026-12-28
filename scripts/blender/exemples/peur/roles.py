@@ -20,8 +20,9 @@ def vasseur(nom='vasseur', jeune=False, **k): return P(nom, '#c8a878', {'pardess
 def rose(nom='rose', chaud=False, **k):   # chaud=True : la dernière visite, robe à fleurs et plus de bonnet
     if chaud: return P(nom, '#e8709a', {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, 'robe': True, 'plainTop': True}, 21, {'hair': '#e8e8ec'}, '#e8709a', **k)
     return P(nom, '#a85a7a', {'glasses': True, 'wrinkles': True, 'lashes': True, 'pardessus': True, 'coiffe': {'type': 'bonnet', 'col': '#4fb4a8'}}, 21, {'hair': '#e8e8ec'}, '#6a5478', **k)
-def papa(nom='papa', jeune=False, **k):   # jeune = le visage du héros, à l'identique ; aujourd'hui vingt ans de plus (rides, barbe naissante)
-    return P(nom, '#3a4a6a', {'echarpe': ORANGE, **({} if jeune else {'wrinkles': True, 'stubble': True})}, 1, {'hair': '#3a2416'}, '#3a5088', **k)
+def papa(nom='papa', jeune=False, enfant=False, **k):   # jeune = le visage du héros, à l'identique ; aujourd'hui vingt ans de plus (rides, barbe naissante)
+    return P(nom, '#3a4a6a', {'echarpe': ORANGE, **({} if jeune or enfant else {'wrinkles': True, 'stubble': True})}, 1, {'hair': '#3a2416', **({'build': 'kid'} if enfant else {})}, '#3a5088', **k)
+def ombre(nom='ombre', **k): return P(nom, '#1c1638', {'topStyle': 'zip'}, 3, {'hair': '#120e26'}, '#16112e', **k)   # le Didier que toute la ville imagine : vu de dos, une silhouette, sans écharpe
 def maman(nom='maman', **k): return P(nom, '#e8763a', {'longHair': True, 'lashes': True, 'cardigan': '#e8763a', 'top': '#fff6e2'}, 25, {'hair': '#3a2416'}, '#4a4a68', **k)
 def gendarme(nom='gendarme', **k): return P(nom, '#2f4486', {'topStyle': 'uniform', 'coiffe': {'type': 'kepi'}}, 31, {'hair': '#2a2a2a'}, '#2a2f55', **k)
 def marchand(nom='marchand', **k): return P(nom, '#d8543a', {'torse': 'tablier', 'mustache': '#c87a2a'}, 36, {'hair': '#c87a2a'}, '#4a4a5e', **k)
@@ -29,7 +30,7 @@ def coiffeur(nom='coiffeur', **k): return P(nom, '#e8a8c8', {'curls': True}, 41,
 def morel(nom='morel', **k): return P(nom, '#3a3a44', {'topStyle': 'zip', 'stubble': True}, 47, {'hair': '#2a2a2a'}, '#2a2f45', **k)
 
 
-TAILLE = {'hero': 1.24, 'ines': 1.20, 'sandrine': 1.22, 'tom': .88, 'vasseur': 1.30, 'rose': 1.06, 'papa': 1.42, 'maman': 1.24, 'gendarme': 1.26, 'marchand': 1.22, 'coiffeur': 1.24, 'morel': 1.40}   # Papa et Morel dépassent tout le monde
+TAILLE = {'hero': 1.24, 'ombre': 1.40, 'ines': 1.20, 'sandrine': 1.22, 'tom': .88, 'vasseur': 1.30, 'rose': 1.06, 'papa': 1.42, 'maman': 1.24, 'gendarme': 1.26, 'marchand': 1.22, 'coiffeur': 1.24, 'morel': 1.40}   # Papa et Morel dépassent tout le monde
 
 
 

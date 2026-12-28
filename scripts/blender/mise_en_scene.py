@@ -56,7 +56,7 @@ def duo(a, b, d=2.4, az=0, h=0.0, v=-.12, dx=0.0, av=.14, lens=32, tour=0.0, **k
     return cam
 
 
-def epaule(dos, sujet, cote=1, recul=1.20, ecart=.86, h=.12, lens=32, v=-.05, av=.06, **k):
+def epaule(dos, sujet, cote=1, recul=1.55, ecart=1.0, h=.12, lens=32, v=-.05, av=.06, **k):
     """Par-dessus l'épaule de « dos » (en amorce, à droite si cote=1), « sujet » de face."""
     def cam(f):
         a, b = f.oeil(dos), f.oeil(sujet); ux, uy = b[0] - a[0], b[1] - a[1]; l = math.hypot(ux, uy); ux, uy = ux / l, uy / l; p = lambda q: (a[0] - ux * q - uy * ecart * cote, a[1] - uy * q + ux * ecart * cote, max(a[2], b[2]) + h)
@@ -168,7 +168,7 @@ class Film:
 
     def echelle(self, n): g = re.match(r'h(\d+)$', n); return self.RO.TAILLE.get(n.split('_')[0], 1.0) if not g else self.RO.taille_habitant(int(g[1])) if hasattr(self.RO, 'taille_habitant') else 1.2
 
-    def _lieu(self, n, v): return self.pt(self.lieux[v][self.rang.get(n, 0) % len(self.lieux[v])]) if isinstance(v, str) and v in self.lieux and self.lieux[v] and isinstance(self.lieux[v][0], (tuple, list)) else self.pt(v)
+    def _lieu(self, n, v): return self.pt(self.lieux[v][self.rang.get(n, 0) % len(self.lieux[v])]) if isinstance(v, str) and v in self.lieux and self.lieux[v] and isinstance(self.lieux[v][0], (tuple, list)) else self.pt(self.lieux[v] if isinstance(v, str) and v in self.lieux else v)
 
     def pieds(self, n, t):
         """Bas de la carte à l'instant t ; assis : descendu pour que les hanches touchent le siège."""
