@@ -36,6 +36,24 @@ Source : textes entiers de TOI « Et si ta MÈRE t'avait entraîné en secret pe
 Changeais de Corps avec un Père Violent ? » (YsxaXNWyiwQ, 7,5 M, 17 min), comparés à « déteste » v3 et « Dernier humain » v2. On n'a lu que des succès :
 ce sont de fortes pistes, pas des preuves. Exemple d'histoires écrites puis triées : `data/longues/idees-2026-12-28.md`.
 
+## 0 bis. Âge des personnages et romance (règle de Bryan, 13/12)
+
+- Tous les personnages principaux ont **18 ans ou plus** : étudiants (fac, BTS, prépa), coloc, premier appart, premier job,
+  permis, soirées étudiantes. Plus de collège ni de lycée. Les enfants n'existent que comme petits frères, petites sœurs
+  ou voisins, jamais dans une scène de romance.
+- Une **romance** est possible et souhaitée dans certaines histoires, façon bon manga : regards, mains qui se frôlent,
+  rougir, dormir sur l'épaule, presque-bisou interrompu, aveu. Rien d'explicite, pas de nudité, pas de langage sexuel :
+  la vidéo doit rester tout public pour YouTube.
+- Miniatures : style TOI, PAS MrCoolBoy (règle de Bryan 13/12 10h55 : celles de TOI marchent mieux que les miniatures
+  sexy de MrCoolBoy). Recette TOI :
+  - le héros à grosse tête blanche ronde (petits yeux noirs), sweat bleu et sac à dos ;
+  - un 2e perso choqué (gouttes de sueur, yeux exorbités) ;
+  - un décor de jour très coloré et ensoleillé ;
+  - 1 ou 2 objets qui racontent le pouvoir ;
+  - des étiquettes façon BD avec flèches rouges (« IL COURT À 300 km/h » / « 60 km/h »), parfois un compteur ;
+  - rien de sexy ni de suggestif.
+  Prompt de référence : `scripts/thumb_toi.py` (variantes AB/AC/AD, branche claude/project-thread-b6jdn7).
+
 ## 1. Le concept : une règle chiffrée + un objet + un verrou
 
 - Une seule règle, dite en une phrase, avec un chiffre : « de 1 à 20 000 km/h », « 1 pièce = 102 respirations »,
@@ -46,6 +64,8 @@ ce sont de fortes pistes, pas des preuves. Exemple d'histoires écrites puis tri
   Sans coût, il n'y a pas d'histoire.
 - Pas de concept « coincé avec ta crush » : chez TOI ils font 0,2 à 0,5 fois la médiane (tente, menottés, ascenseur).
   Ce qui marche en ce moment, c'est un pouvoir du quotidien qu'on règle, ou une ville avec une loi absurde.
+  Au 28/12, le plus fort est un secret autour de toi (on te cache quelque chose, ou tu caches qui tu es). « Entraîné en secret »
+  est saturé, et une histoire à secret n'a pas besoin de règle chiffrée. Détail : `data/veille-longues/concepts-2026-12-28.md`.
 
 ### Contrôle de logique (obligatoire, 13/12, Bryan)
 
@@ -63,6 +83,7 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
    de parler, enlever la montre), la règle le bloque (le cadenas reste fermé même sans la montre) ou on change de règle.
 5. **Le coût reste réel du début à la fin ?** Le verrou ne disparaît pas quand il gêne le scénario.
 6. **Chaque scène respecte la règle ?** Relis le script scène par scène : aucune scène ne la contredit.
+7. **Où est le héros chaque jour, et pourquoi c'est crédible ?** Si le pouvoir l'empêche d'aller en cours, qui le couvre ? (Ex. raté : un enfant inconnu accepté toute la journée en CE2.)
 
 ## 2. L'ouverture (0:00 à 0:55)
 
@@ -169,7 +190,21 @@ Ce qui manque :
 Format pour le pipeline : chaque ligne devient une entrée `lines` de `etsi.anim3d.longue_auto`
 (`who` = narr ou le rôle, `badge` = le chiffre de la règle au-dessus de la tête, `show` = l'objet en gros plan).
 
-## 12. Ce que montre « Et si tu pouvais comprendre TOUTES les langues ? » (TOI, 13/12, 15:17)
+## 12. Leçons du 1er script test (« choisir ton ÂGE chaque matin », 13/12)
+
+Script : `data/longues/age/script_v2.md`, comparaison détaillée : `data/longues/age/comparaison.md`.
+
+1. Ouvrir sur le pouvoir au moment où on l'envie le plus (TOI), puis ajouter la promesse précise du danger à venir (MrCoolBoy) :
+   « Ce soir, à minuit, ce pouvoir va te lâcher au pire endroit possible… ».
+2. Le verrou de la règle tombe pendant le climax. Le héros l'a prévu (sa marge), puis la perd par 3 retards.
+3. La faiblesse du début sauve à la fin (le plus petit de la classe est le seul à passer la grille).
+4. Le rival a une scène humaine au milieu (il avoue pourquoi il est méchant), sinon son changement final ne tient pas.
+5. Compter les scènes : 20 à 25 pour 15 minutes, environ 3 000 à 3 400 mots (pour 20 minutes : 27 à 33 scènes,
+   nombre de mots au §9).
+6. Un proche qui cache un secret donne la chute finale : l'annoncer 3 fois l'air de rien.
+7. Façon MrCoolBoy : un perso qui fait des « tests » de la règle (test n°1, n°2…) l'explique vite et en riant.
+
+## 13. Ce que montre « Et si tu pouvais comprendre TOUTES les langues ? » (TOI, 13/12, 15:17)
 
 Analysée le 13/12 (transcription complète + images). Bryan la trouve « vraiment mieux que nous ».
 Elle corrige trois points de cette méthode.

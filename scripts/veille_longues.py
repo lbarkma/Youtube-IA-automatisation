@@ -80,13 +80,23 @@ def main() -> None:
     videos.sort(key=lambda x: x["vues_jour"], reverse=True)
     OUT.mkdir(parents=True, exist_ok=True)
     jour = now.date().isoformat()
+    # Comparaison avec le relevé précédent : nouvelles vidéos et vues gagnées depuis
+    precedents = sorted(p for p in OUT.glob("20??-??-??.json") if p.stem < jour)
+    avant = {}
+    if precedents:
+        avant = {v["id"]: v["vues"] for v in json.loads(precedents[-1].read_text())["videos"]}
+    for x in videos:
+        x["nouveau"] = x["id"] not in avant
+        x["vues_gagnees"] = x["vues"] - avant.get(x["id"], 0)
     (OUT / f"{jour}.json").write_text(json.dumps({"date": jour, "jours": args.jours, "chaines": chaines,
                                                    "videos": videos}, ensure_ascii=False, indent=1))
     lignes = [f"# Veille longues {jour} ({args.jours} derniers jours)", "",
-              "| # | Chaîne | Titre | Publié | Vues | Vues/jour | x médiane | Durée |", "|---|---|---|---|---|---|---|---|"]
+              "| # | Chaîne | Titre | Publié | Vues | Vues/jour | x médiane | Durée | Nouveau | Vues gagnées |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
     for i, x in enumerate(videos, 1):
         lignes.append(f"| {i} | {x['chaine']} | [{x['titre']}](https://youtu.be/{x['id']}) | {x['publie']} | "
-                      f"{x['vues']:,} | {x['vues_jour']:,} | {x['x_mediane']} | {x['duree_min']} |".replace(",", " "))
+                      f"{x['vues']:,} | {x['vues_jour']:,} | {x['x_mediane']} | {x['duree_min']} | "
+                      f"{'oui' if x['nouveau'] else ''} | {x['vues_gagnees']:,} |".replace(",", " "))
     (OUT / f"{jour}.md").write_text("\n".join(lignes) + "\n")
     (OUT / "derniere.txt").write_text(jour + "\n")
     print("\n".join(lignes[:40]))

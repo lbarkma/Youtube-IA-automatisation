@@ -32,4 +32,4 @@ pas bête, répliques de vraies personnes…) sont au §0 de `docs/methode-longu
 ## Longues Ifstorm (13/12/2026)
 
 Avant d'écrire un script de longue Ifstorm, lis `docs/methode-longues-ifstorm.md` (méthode tirée de TOI et MrCoolBoy)
-et prends le concept dans le dernier `data/veille-longues/concepts-*.md` (relevé chaque lundi par `veille-longues.yml`).
+et prends le concept dans le dernier `data/veille-longues/concepts-*.md`. Persos principaux de 18 ans ou plus, romance douce possible, rien d'explicite (relevé chaque lundi par `veille-longues.yml`).
