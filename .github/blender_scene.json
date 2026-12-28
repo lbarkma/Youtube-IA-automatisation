@@ -1,1 +1,1 @@
-{"name": "short_million", "dossier": "scripts/blender/exemples/million_1", "prep": ["python 2_persos.py"], "rendus": {"B": [[1, 230], [355, 667], [798, 1134]], "K": [[231, 354], [668, 797]]}, "chunks": 10, "machines": 10, "ech": 5, "debruit": "FAST", "montage": "montage.json"}
+{"name": "short_mots", "dossier": "scripts/blender/exemples/mots_1", "prep": ["python 2_persos.py"], "rendus": {"G": [[316, 578]], "Q": [[610, 640]]}, "chunks": 10, "machines": 10, "ech": 5, "debruit": "FAST", "montage": "montage.json", "base": 52243879714}
