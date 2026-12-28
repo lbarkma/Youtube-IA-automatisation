@@ -172,3 +172,24 @@ Modèles les plus récents à copier : `exemples/vitesse_1` (persos qui se dépl
 - Une carte de personnage change d'allure en cours de scène (chapeau, gants ôtés) : une carte par tenue (`RO.inspecteur(nom, chapeau=False, gants=False)`), et `seulement` pour n'en montrer qu'une.
 - Relire le DÉBUT et la FIN de chaque plan, pas seulement le milieu : un bras coupé par une porte ou un pilier devant la caméra n'apparaît souvent qu'à un bout.
 - Les plans s'écrivent dans l'ordre du temps dans `3_scene.py` (sinon « plans dans le désordre »).
+
+## Ajouts du 28/12 (sept Shorts du 8 au 14 janvier)
+
+Décors (chacun explique son usage en tête de fichier) :
+- `decor_porte` : `couloir` et `perron`, la même porte rouge des deux côtés ; `ouvrir`, `oeil` (le cache noir de l'œil de la porte est accroché à la caméra : le cacher hors de ce plan). `decor_entree_vitree` : entrée avec porte vitrée, pluie et escalier noir.
+- `decor_quai` (train, portes, `valise`), `decor_rue_gare` (gare et hôpital dans la même image), `decor_portail` (grille du lycée, façade, horloge), `decor_banc` (square et ta maison, `mallette`, `carton`, `dino`).
+- `decor_hopital`, `decor_fastfood` (vide de ses affiches, il sert de pizzeria), `decor_mamie`, `decor_fenetre_mamie` (vue de dehors), `decor_cuisine_famille` (frigo couvert de mots), `decor_canape` (`photos=[(image, x, z, largeur)]` au mur), `decor_coiffeur`.
+- Une porte qui change d'angle à une coupe : deux clés, `(R[plan] - .06, avant), (R[plan], après)`. Avec moins d'une image d'écart, elle s'ouvre lentement depuis le début du Short.
+
+Outils :
+- `fondu_toi.fondu(objet, image ou '#couleur', FPS, [(t, 0..1)])` : une photo ou un texte s'efface. `larme_toi.larme` : une larme qui tombe en 3D. `decor_banc.decalque(…, emit=)` : dessin transparent posé dans la scène (bulle, main, mots).
+- `final_short.assembler(…, heures=[(t, '23:12')])` : horloge rouge toujours en haut de l'image, qui bat à 23:59.
+- `s.visible(nom, plages)` = visible SEULEMENT pendant ces plages ; `s.cacher(objets, plages)` = caché pendant. Se tromper de sens fait disparaître tous les persos.
+- Objets tenus : `manteau`, `courses`, `plan`, `enveloppe_dino`, `combine`, `ciseaux`, `mouchoir`, `feutre`, `boite_repas`, `carnet_rose`. Un gros objet tenu à deux mains : main vers le milieu du torse (x = -0,36 à -0,40), sinon il sort du cadre.
+- Persos : `chapeauFete` (chapeau pointu), `meche: '#ffffff'` (une mèche blanche), `wrinkles` avec des cheveux gris (vieillir d'un coup : une carte par âge, échangées à la coupe). Enfant : carte à l'échelle 0,72.
+- Orage : lampes de la chambre à 38 %, deux éclairs avec une lampe dont l'énergie change, son `tonnerre`.
+
+Contrôles :
+- `python eclair.py <exemple> montage.mp4` signale les éclairs d'une seule image ; les images fautives se remplacent par la précédente au lieu de tout recalculer.
+- Un nombre et son compte doivent tomber juste à l'écran : les 30 lignes du carnet ont 30 cœurs.
+- Avant le rendu : essayer `5_final.py` sur une vidéo unie de la bonne durée. On vérifie le son, les sous-titres, l'horloge et les boutons sans attendre les images.
