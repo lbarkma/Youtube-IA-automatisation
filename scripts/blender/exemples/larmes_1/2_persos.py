@@ -15,11 +15,11 @@ VIDE, BAS = [None, None], ['repos', 'repos']; TEL = [.34, .44, .10, .02]
 ecrire('S', [
   lea(mode='sit', parle=parle(4), tient_t=[[0, [None, 'mouchoir']], [R['d1'], [None, 'phone']], [R['e1'], VIDE], [R['f1'], ['mouchoir', 'mouchoir']]], geste=[[0, ['repos', [.30, .34, .16, -.02]]], [R['a2'], ['repos', 'repos']], [R['a3'], ['joue', [.30, .34, .16, -.02]]], [R['d1'], ['repos', TEL]], [R['e1'], 'joues'], [R['e2'], 'hausse'], [R['f1'], [[.30, .34, .16, -.02], [.30, .34, .16, -.02]]]],
       expr=[[0, 'larme'], [R['a3'], 'cry'], [R['d1'], 'grin'], [R['e1'], 'shock'], [R['e1'] + .45, 'cry'], [R['f1'], 'cry']]),
-  hero(mode='sit', parle=parle(3), geste=[[0, ['repos', 'joue']], [R['a1'], 'joues'], [R['a3'], 'victoire'], [R['d1'], ['repos', 'paume']], [R['d2'], ['chut', 'repos']], [R['e2'], ['repos', 'bouche']], [R['f1'], 'joues'], [R['f2'], 'victoire'], [R['f3'], 'joues']],
+  hero(mode='sit', parle=parle(3), geste=[[0, ['repos', 'joue']], [R['a1'], 'joues'], [R['a3'], 'victoire'], [R['d1'], ['repos', 'paume']], [R['d2'], ['repos', 'hausse']], [R['e2'], ['repos', 'bouche']], [R['f1'], 'joues'], [R['f2'], 'victoire'], [R['f3'], 'joues']],
       expr=[[0, 'laugh'], [R['a1'], 'grin'], [R['a3'], 'laugh'], [R['d1'], 'malin'], [R['e1'], 'grin'], [R['f1'], 'shock'], [R['f2'], 'laugh'], [R['f3'], 'grin']])])
 ecrire('C', [
   theo(parle=parle(1), tient_t=[[0, ['oignon', None]]], geste=[[0, ['paume', 'joue']], [R['c1'], ['paume', 'frotte']]], expr=[[0, 'cry'], [R['c1'], 'larme']]),
-  hero(geste=[[0, ['tend', 'tend']], [R['c1'], ['repos', 'index_haut']], [R['c2'], ['croise_a', 'croise_b']]], expr=[[0, 'grin'], [R['c1'], 'shock'], [R['c2'], 'annoyed']])])
+  hero(geste=[[0, ['tend', 'tend']], [R['c1'], ['repos', 'paume']], [R['c2'], ['croise_a', 'croise_b']]], expr=[[0, 'grin'], [R['c1'], 'shock'], [R['c2'], 'annoyed']])])
 ecrire('M', [
   maman(parle=parle(7), tient_t=[[0, [None, 'ciseaux']], [R['h1'], VIDE], [R['v4'], [None, 'ciseaux']]], geste=[[0, ['repos', [.34, .26, .34, -.26]]], [R['g3'], ['repos', [.30, .36, .22, .10]]], [R['h1'], ['repos', 'coeur']], [R['h2'], ['paume', 'joue']], [R['i1'], ['repos', 'joue']], [R['v4'], ['coeur', [.30, .36, .22, .10]]]],
         expr=[[0, 'triste'], [R['h1'], 'triste'], [R['h2'], 'larme'], [R['v4'], 'larme']]),

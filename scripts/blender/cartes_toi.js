@@ -89,7 +89,7 @@ const SPR = {
     const s = 50, P = (L) => { g.beginPath(); L.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](128 + a * s, 142 + b * s)); }; g.lineWidth = 5;
     g.fillStyle = '#ffc62e'; for (const [a, b, h] of [[-.62, .20, .20], [-.46, -.08, .24], [-.28, -.34, .26], [-.10, -.62, .26], [.08, -.90, .24]]) { P([[a - .10, b + .14], [a - h, b - h * .7], [a + .14, b - .08]]); g.closePath(); g.fill(); g.stroke(); }
     g.fillStyle = '#4fc06a'; P([[-1.15, .72], [-.70, .42], [-.52, .02], [-.30, -.30], [-.12, -.58], [.02, -.92], [.34, -1.06], [.70, -.96], [.84, -.74], [.74, -.52], [.40, -.46], [.34, -.16], [.42, .16], [.40, .52], [.34, .92], [.10, .92], [.08, .66], [-.16, .66], [-.18, .92], [-.44, .92], [-.46, .60], [-.74, .72]]); g.closePath(); g.fill(); g.stroke();
-    P([[.32, -.10], [.60, -.02], [.62, .10]]); g.stroke(); g.fillStyle = '#2b2470'; g.beginPath(); g.arc(128 + .40 * s, 142 - .84 * s, 4.5, 0, 7); g.fill(); }],
+    P([[.32, -.10], [.60, -.02], [.62, .10]]); g.stroke(); g.fillStyle = '#2b2470'; g.beginPath(); g.arc(128 + .40 * s, 142 - .84 * s, 4.5, 0, 7); g.fill(); }, undefined, 0.49],   // tenue au bord : le pouce ne flotte pas sur le papier
   // 28/12 plan de ville déplié (tenu à l'envers par la vieille dame)
   plan: [0.46, (g) => { g.save(); g.translate(128, 128); g.lineWidth = 8; for (let i = 0; i < 4; i++) { const x = -112 + i * 56, u = i % 2 ? 12 : -4, v = i % 2 ? -4 : 12; g.fillStyle = i % 2 ? '#d8ecc8' : '#eef6dc'; g.beginPath(); g.moveTo(x, -78 + u); g.lineTo(x + 56, -78 + v); g.lineTo(x + 56, 78 + v); g.lineTo(x, 78 + u); g.closePath(); g.fill(); g.stroke(); }
           g.lineWidth = 9; g.strokeStyle = '#5aa8ec'; g.beginPath(); g.moveTo(-104, 30); g.bezierCurveTo(-40, 0, 20, 60, 104, 20); g.stroke(); g.strokeStyle = '#f0a040'; g.lineWidth = 6; g.beginPath(); g.moveTo(-60, -66); g.lineTo(-44, 74); g.moveTo(-104, -24); g.lineTo(104, -34); g.moveTo(40, -62); g.lineTo(52, 72); g.stroke(); g.fillStyle = '#ff2f45'; g.beginPath(); g.arc(66, -48, 12, 0, 7); g.fill(); g.restore(); }],
@@ -321,6 +321,9 @@ async function main() {
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   const fps = cfg.fps || 24, n = Math.round((cfg.duree || 2) * fps), K = cfg.echelle || 2;
   // marge de chaque côté du perso (600 px de dessin) : un bras tendu ou un objet tenu loin ne doit jamais être coupé par le bord de la carte
+  // 28/12 un seul doigt levé face caméra peut passer pour un doigt d'honneur avec nos mains : geste interdit ("doigt_ok": true pour refaire un ancien Short)
+  for (const P of cfg.persos) { const m = JSON.stringify([P.geste, P.bras_g, P.bras_d] ?? '').match(/"(index_haut|chut)"/);
+    if (m && !cfg.doigt_ok) throw new Error(`${P.nom} : geste "${m[1]}" interdit (doigt levé face caméra), prendre "paume", "coeur" ou "hausse"`); }
   const M = cfg.marge ?? 250;
   const src = fs.readFileSync(LIB, 'utf8').replace(/^export /gm, '');
   const b = await chromium.launch(); const p = await b.newPage();

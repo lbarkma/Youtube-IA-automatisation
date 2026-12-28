@@ -195,3 +195,5 @@ Contrôles :
 - Avant le rendu : essayer `5_final.py` sur une vidéo unie de la bonne durée. On vérifie le son, les sous-titres, l'horloge et les boutons sans attendre les images.
 - Téléphone tenu à deux mains : rien à lire sous y = 1020 dans l'écran (720 x 1280), les pouces le cachent.
 - Corriger UN plan après le rendu : recalculer ses images (`FR=185,186,… python 3_scene.py <décor> …`, PCT=36 suffit si le fond est flou), monter ce plan seul avec `montage_toi.py`, puis le remettre dans le montage image par image.
+- **Doigt levé interdit (28/12)** : `index_haut` et `chut` face caméra peuvent passer pour un doigt d'honneur avec nos mains. `cartes_toi.js` s'arrête avec une erreur s'il les trouve ; prendre `paume`, `coeur` ou `hausse`. Pour refaire un ancien Short tel quel : `"doigt_ok": true` dans le JSON des persos.
+- **Papier ou enveloppe tenus** : 4e valeur du dessin (`bord`, 0.49 pour une largeur de 0.62) pour que le pouce morde le bord au lieu de flotter sur la feuille ; garder ~15 cm entre le perso et un meuble, sinon la carte inclinée le traverse.

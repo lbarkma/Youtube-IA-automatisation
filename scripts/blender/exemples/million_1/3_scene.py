@@ -44,7 +44,7 @@ if s.dec == 'B':
 
 if s.dec == 'K':
     import decor_cuisine_famille as CF
-    P = CF.cuisine(s.sc, 'jour', cartons=True); CF.lumiere(s.sc); s.cacher(P['renverses'], [(0, R['k1'])]); s.cacher(P['droits'] + [P['avis']], [(R['e1'], D)]); MA, HE, HF = (.12, 1.80, 0), (.72, 1.90, 0), (.72, 1.35, 0); MK, HK = (-.42, 1.80, 0), (.50, 1.85, 0)
+    P = CF.cuisine(s.sc, 'jour', cartons=True); CF.lumiere(s.sc); s.cacher(P['renverses'], [(0, R['k1'])]); s.cacher(P['droits'] + [P['avis']], [(R['e1'], D)]); MA, HE, HF = (.12, 1.80, 0), (.72, 1.90, 0), (.72, 1.35, 0); MK, HK = (-.42, 1.66, 0), (.50, 1.85, 0)
     s.cartes(JS, {'maman': MA, 'hero': HE}); s.placer('maman', [(0, MA), (R['e1'], (.0, 1.80, 0)), (R['k1'], MK)]); s.placer('hero', [(0, HE), (R['e2'], HF), (R['k1'], HK)]); hors('maman', ('d1', 'd2'), ('e1', 'e2'), ('k1', 'l3')); hors('hero', ('e2', 'f1'), ('k1', 'l1'), ('l3', None))
     S('d1', (-.05, -.85, 1.60), (-.05, -.68, 1.58), (-.05, 1.8, 1.22), lens=23, fstop=9); S('d2', (.24, .10, 1.36), (.28, .26, 1.28), (.28, 1.2, .82), lens=24, fstop=11); pres('e1', 'maman', (.0, 1.80, 0), -.04, 2.0, 1.80, .04); pres('e2', 'hero', HF, .08, 1.70, 1.55, -.06, vx=.16)
     S('k1', (.02, -.55, 1.56), (.02, -.40, 1.56), (.0, 1.8, 1.46), lens=24, fstop=9); S('k2', (.0, -1.25, 1.60), (.0, -1.10, 1.58), (.0, 1.8, 1.30), lens=23, fstop=9); pres('l1', 'maman', MK, .26, 1.55, 1.30, -.16, vx=.24); pres('l2', 'maman', MK, .40, .95, .80, -.24, vx=.40); pres('l3', 'hero', HK, .04, 1.55, 1.36, .04)

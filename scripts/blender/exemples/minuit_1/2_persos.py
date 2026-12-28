@@ -14,7 +14,7 @@ VIDE, BAS = [None, None], ['repos', 'repos']; PHOTO = [[.26, .50, -.06, .44], [.
 ecrire('S', [
   hero(geste=[[0, ['repos', 'repos']], [R['a1'], 'joues'], [R['a2'], BAS]], expr=[[0, 'shock']]),
   hero('hassis', mode='sit', geste=[[0, BAS], [R['c3'], ['repos', 'paume']]], expr=[[0, 'smile'], [R['c3'], 'triste']]),
-  theo(geste=[[0, ['repos', 'index_haut']]], expr=[[0, 'nervous']]),
+  theo(geste=[[0, ['repos', 'gratte']]], expr=[[0, 'nervous']]),
   theo('tassis', mode='sit', parle=parle(2), tient_t=[[0, VIDE], [R['c3'], [None, 'mouchoir']]], geste=[[0, ['repos', 'hausse']], [R['c2'], ['coeur', 'hausse']], [R['c3'], ['repos', [.28, .36, -.30, -.20]]]], expr=[[0, 'laugh'], [R['c3'], 'larme']]),
   lea(geste=[[0, ['repos', 'coeur']]], expr=[[0, 'triste']]), maman(geste=[[0, ['repos', 'repos']]], expr=[[0, 'smile']])])
 ecrire('G', [
