@@ -19,6 +19,8 @@ ci-dessous : « D'accord, on va faire comme ça. Désormais pour l'écriture de 
 2. Éliminer soi-même celles qui ne tiennent pas, avec les cinq questions ci-dessous, relues comme quelqu'un qui ne connaît que le titre.
 3. Montrer les meilleures à Bryan, chacune sous le titre YouTube exact qu'aura la vidéo, en « Et Si Tu… », avec une ou deux phrases d'histoire (Bryan, 28/12, 6 h 07).
    Il juge d'abord le titre : on garde ceux sur lesquels on cliquerait sans rien lire d'autre.
+   Dans un résumé, chaque étape dit pourquoi elle arrive (« donc », « mais », « parce que »). « PEUR » v1 : « tu fais peur exprès pour le piéger » sans dire quel était
+   le piège, et Bryan n'a pas compris (28/12). Le plan du héros est dit clairement AVANT la scène où il l'applique.
 4. Écrire le script de celle qu'il choisit. Les voix et les images viennent après.
 
 **Les cinq questions**
