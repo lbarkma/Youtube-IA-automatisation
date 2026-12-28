@@ -3,6 +3,9 @@
 Règle de Bryan du 11/12/2026 : on ne fait que des Shorts qui ont tout ce qu'il faut pour dépasser 20 000 vues.
 Ces règles viennent de la comparaison des 27 premiers Shorts de la chaîne (5 au-dessus de 20 000 vues, 12 sous 5 000).
 
+**Avant ces règles (28/12)** : on choisit d'abord l'histoire, avec Bryan, et on la trie avec les cinq questions du §0 de
+`docs/methode-longues-ifstorm.md`. Les règles ci-dessous servent ensuite à la mettre en forme.
+
 ## Les 7 règles
 
 1. **Une idée en une phrase, sur « toi ».**
