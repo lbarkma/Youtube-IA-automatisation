@@ -1,0 +1,148 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si dire « JE T'AIME » te coûtait UN AN de vie ? ⏳",
+ "concept_source": "Histoire choisie par Bryan le 28/12/2026 parmi plusieurs résumés courts. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "14/01/2027 à 12h",
+ "vote": "Tu fais quoi ? A : tu laisses Maman le dire ❤️ / B : tu l'arrêtes avant ✋",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "theo": {
+    "top": "shirt",
+    "color": "#7a3fb8",
+    "pants": "#2f3a5a",
+    "hair": "short",
+    "hairColor": "#d8a03a"
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e08a3a",
+    "pants": "#3a4a6a",
+    "hair": "long",
+    "hairColor": "#5a3a26",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "theo": "G",
+  "lea": "F",
+  "mere": "FA"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la grille du lycée, une pizzeria, la chambre du héros petit (orage, lit d'hôpital), l'entrée de la maison avec ta valise ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "theo": "door_k",
+    "lea": "chair",
+    "mere": "stove"
+   },
+   "note": "Le chiffre rouge au-dessus de Maman est l'âge qu'elle fait : 75. Elle a 45 ans et l'a dit 30 fois (45 + 30 = 75). Au portail elle a une boîte repas : on revoit la même dans l'entrée. Maman a les cheveux gris, jamais malade.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si dire « JE T'AIME » te coûtait UN AN de vie ?",
+     "show": "0 s : Maman ouvre la bouche, une mèche de ses cheveux devient blanche"
+    },
+    {
+     "who": "theo",
+     "text": "[excited] Oh, toi… je t'aime !",
+     "show": "Théo parle à sa pizza ; pouf, une ride"
+    },
+    {
+     "who": "narr",
+     "text": "Un an. Pour une pizza."
+    },
+    {
+     "who": "lea",
+     "text": "[shy] Moi, je… je t'aime bien.",
+     "show": "Léa vérifie ses cheveux dans son téléphone, soulagée"
+    },
+    {
+     "who": "narr",
+     "text": "« Bien », c'est gratuit.",
+     "show": "ta tête déçue"
+    },
+    {
+     "who": "narr",
+     "text": "Et là, au portail, il y a Maman. Quarante-cinq ans. Elle en paraît soixante-quinze.",
+     "show": "cheveux gris, une boîte repas dans les mains, « 75 » en rouge"
+    },
+    {
+     "who": "lea",
+     "text": "[whispers] C'est ta grand-mère ?",
+     "show": "Léa ne l'a jamais vue"
+    },
+    {
+     "who": "hero",
+     "text": "[nervous] Euh… ouais. C'est ma grand-mère.",
+     "show": "Maman est juste derrière, elle a entendu"
+    },
+    {
+     "who": "mere",
+     "text": "[warmly] Tiens, ta maman m'a dit de t'apporter ça.",
+     "show": "elle te tend la boîte et joue le jeu ; elle repart sans se retourner"
+    },
+    {
+     "who": "narr",
+     "text": "Le soir, tu trouves son carnet. L'orage : un. L'hôpital : un. Le départ de Papa : deux.",
+     "show": "chaque ligne montre toi, petit, qui as peur, et elle qui te parle à l'oreille"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Trente lignes. Trente nuits où tu avais peur.",
+     "show": "le total en bas de la page : 30"
+    },
+    {
+     "who": "narr",
+     "text": "Et ce soir, tu pars vivre à l'autre bout du monde.",
+     "show": "ta valise dans l'entrée, le taxi dehors"
+    },
+    {
+     "who": "mere",
+     "text": "[warmly] T'as pris ton pull ? Et à manger ?",
+     "show": "la même boîte repas"
+    },
+    {
+     "who": "hero",
+     "text": "[softly] Oui, Maman. J'ai un peu peur, en fait."
+    },
+    {
+     "who": "mere",
+     "text": "[softly] Alors viens là… je…",
+     "show": "elle prend ton visage dans ses mains, le « 75 » tremble"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… tu l'as dit quand, à ta mère, pour la dernière fois ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu la laisses le dire. B : tu l'arrêtes.",
+     "show": "deux boutons, arrêt net"
+    }
+   ]
+  }
+ ]
+}

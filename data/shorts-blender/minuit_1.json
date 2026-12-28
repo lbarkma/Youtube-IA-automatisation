@@ -1,0 +1,136 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tout le monde t'OUBLIAIT à minuit… sauf UNE personne ? 🕛",
+ "concept_source": "Histoire choisie par Bryan le 28/12/2026 parmi plusieurs résumés courts. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "13/01/2027 à 12h",
+ "vote": "Qui se souvient de toi ? A : Maman 🍝 / B : Léa 📸",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "theo": {
+    "top": "shirt",
+    "color": "#7a3fb8",
+    "pants": "#2f3a5a",
+    "hair": "short",
+    "hairColor": "#d8a03a"
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e08a3a",
+    "pants": "#3a4a6a",
+    "hair": "long",
+    "hairColor": "#5a3a26",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "theo": "G",
+  "lea": "F",
+  "mere": "FA"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la cuisine de Maman le soir (frigo couvert de petits mots), un mur de photos, le canapé avec Théo, le perron avec Léa ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "theo": "door_k",
+    "lea": "chair",
+    "mere": "stove"
+   },
+   "note": "L'heure est affichée en permanence. L'oubli n'arrive qu'à minuit : avant, personne n'a rien oublié, seules les photos et l'encre pâlissent. Le frigo couvert de mots se voit au fond dès le début.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tout le monde t'OUBLIAIT à minuit… sauf UNE personne ?",
+     "show": "0 s : une photo de famille, ta silhouette s'efface, « 23:12 » en rouge"
+    },
+    {
+     "who": "narr",
+     "text": "Et c'est toi qui la choisis.",
+     "show": "trois visages : Théo, Léa, Maman"
+    },
+    {
+     "who": "theo",
+     "text": "[laughs] Pas moi, hein ! J'oublie déjà ton anniversaire !",
+     "show": "il rigole, puis il se mouche"
+    },
+    {
+     "who": "narr",
+     "text": "Vingt-trois heures trente. Léa a apporté toutes vos photos.",
+     "show": "une boîte à chaussures pleine, ton visage déjà pâle dessus"
+    },
+    {
+     "who": "lea",
+     "text": "[sad] Celle-là, c'est la plage. T'avais perdu ton maillot. Je veux pas l'oublier, moi."
+    },
+    {
+     "who": "narr",
+     "text": "Et dans la cuisine, Maman écrit.",
+     "show": "de dos ; elle colle un petit mot sur le frigo"
+    },
+    {
+     "who": "narr",
+     "text": "Il y en a partout. « Tu as un fils. » « Il dort avec la lumière. » « Pas de fromage dans ses pâtes. »",
+     "show": "les mots se lisent un par un"
+    },
+    {
+     "who": "hero",
+     "text": "[sad] Maman… arrête."
+    },
+    {
+     "who": "mere",
+     "text": "[warmly] Prends Léa, mon cœur. Moi, je te reconnaîtrai quand même."
+    },
+    {
+     "who": "hero",
+     "text": "[softly] Et si tu me reconnais pas ?"
+    },
+    {
+     "who": "mere",
+     "text": "[softly] Ben… tu sonnes. Je fais toujours trop de pâtes.",
+     "show": "la casserole, deux assiettes déjà sorties"
+    },
+    {
+     "who": "narr",
+     "text": "Minuit moins une. Sur le frigo, l'encre s'efface.",
+     "show": "les mots pâlissent un par un"
+    },
+    {
+     "who": "narr",
+     "text": "Et elle, elle repasse dessus. Encore. Encore.",
+     "show": "sa main qui réécrit « Tu as un fils », le feutre qui s'use"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… qui te reconnaîtrait, même sans souvenirs ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu choisis Maman. B : tu choisis Léa.",
+     "show": "deux boutons, « 23:59 » au milieu, arrêt net"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu gagnais 1 000 € pour chaque LARME que tu fais couler ? 💧",
+ "concept_source": "Histoire choisie par Bryan le 28/12/2026 parmi plusieurs résumés courts. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "12/01/2027 à 12h",
+ "vote": "Tu fais quoi ? A : tu entres souffler les bougies de Mamie 🎂 / B : tu restes dehors et tu sauves le salon de Maman ✂️",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "theo": {
+    "top": "shirt",
+    "color": "#7a3fb8",
+    "pants": "#2f3a5a",
+    "hair": "short",
+    "hairColor": "#d8a03a"
+   },
+   "lea": {
+    "top": "jacket",
+    "color": "#ff5a9a",
+    "pants": "#3a5088",
+    "hair": "long",
+    "hairColor": "#c8702a",
+    "girl": true
+   },
+   "mere": {
+    "top": "cardigan",
+    "color": "#e08a3a",
+    "pants": "#3a4a6a",
+    "hair": "long",
+    "hairColor": "#5a3a26",
+    "girl": true
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "theo": "G",
+  "lea": "F",
+  "mere": "FA",
+  "mamie": "EMuO6fFLrXKOryHzij6K"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la cuisine, le canapé de Léa, le salon de coiffure de Maman avec un panneau « À vendre », la salle à manger de Mamie vue de dehors par la fenêtre ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "theo": "door_k",
+    "lea": "chair",
+    "mere": "stove",
+    "mamie": "table"
+   },
+   "note": "Le total s'affiche en vert et ne monte que pour une larme causée par TOI : oignon 0, Léa 10 000, Maman 0, Mamie + 1 000. Mamie n'a mis que deux assiettes : ça se voit, on ne le dit pas.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu gagnais MILLE euros pour chaque LARME que tu fais couler ?",
+     "show": "0 s : gros plan, une larme tombe, « + 1 000 € » en vert, ton grand sourire"
+    },
+    {
+     "who": "theo",
+     "text": "[laughs] Mais ça pique, ton oignon !",
+     "show": "Théo en larmes devant l'oignon, « 0 € »"
+    },
+    {
+     "who": "narr",
+     "text": "L'oignon, ça compte pas. Dommage."
+    },
+    {
+     "who": "hero",
+     "text": "[mischievously] Léa, ta série… le chien meurt à la fin."
+    },
+    {
+     "who": "lea",
+     "text": "[crying] Mais j'en suis à l'épisode deux !"
+    },
+    {
+     "who": "narr",
+     "text": "Dix larmes. Dix mille euros. Tu trouves ça génial.",
+     "show": "les billets, tes yeux qui brillent, Léa avec ses mouchoirs"
+    },
+    {
+     "who": "narr",
+     "text": "Et puis tu passes voir Maman. Son salon de coiffure ferme demain.",
+     "show": "elle décroche ses ciseaux, le panneau « À vendre »"
+    },
+    {
+     "who": "mere",
+     "text": "[sad] Il me manque cinquante mille euros. C'est pas grave, va.",
+     "show": "une larme coule : « 0 € »"
+    },
+    {
+     "who": "narr",
+     "text": "Zéro. Celle-là, c'est pas toi."
+    },
+    {
+     "who": "narr",
+     "text": "Là, ton téléphone vibre. « Mamie, ce soir : cinquante larmes. Il suffit de ne pas venir. »",
+     "show": "l'écran, « 50 000 € »"
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Allô mon grand ? J'ai fait le gâteau au chocolat. T'arrives bientôt ?",
+     "show": "chapeau pointu sur la tête, téléphone fixe à l'oreille"
+    },
+    {
+     "who": "narr",
+     "text": "Tu es déjà devant chez elle. Dans le noir.",
+     "show": "par la fenêtre : deux assiettes, un gâteau, quatre-vingts bougies"
+    },
+    {
+     "who": "mamie",
+     "text": "[softly] Bon… il a dû rater son bus.",
+     "show": "elle remet le couvercle sur le gâteau"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Une larme. Mille euros.",
+     "show": "« + 1 000 € » en vert sur la vitre ; cette fois tu ne souris pas"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… c'est qui, la dernière personne que tu as fait pleurer ?"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu entres souffler ses bougies. B : tu restes dehors, et tu sauves Maman.",
+     "show": "deux boutons, la fenêtre d'un côté, le salon de l'autre, arrêt net"
+    }
+   ]
+  }
+ ]
+}
