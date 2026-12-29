@@ -36,7 +36,7 @@ P('A', 84, pres('vasseur', 1.6, 10, lens=33, v=-.10), vasseur='paume|repos /smil
 P('A', '84:Vous', va((-1.15, -.75, 1.6), (-1.05, -.55, 1.55), (-.05, 1.35, 1.30), 28), vasseur='tend|repos /stern >hero', hero=None)
 P('A', 85, pres('hero', 1.5, 172, lens=34), hero='hausse /shock @toi >vasseur')
 P('A', "85:Qu'est-ce", pres('hero', 1.2, 184, lens=36), hero='supplie /sad >vasseur')
-P('A', 86, epaule('hero', 'vasseur', 1, lens=28, recul=1.15, ecart=.80), vasseur='menton|repos /suspicious >hero', hero='repos /sad')
+P('A', 86, epaule('hero', 'vasseur', 1, lens=29, recul=1.45, ecart=1.45), vasseur='menton|repos /suspicious >hero', hero='repos /sad')
 P('A', '86:Il', pres('vasseur', 1.45, 6, lens=35), vasseur='repos /think >hero ; [86:comprendre] repos /relief >hero', hero=None)
 P('A', '86:rien', pres('vasseur', 1.15, -4, lens=38, av=.2), vasseur='repos /sly >cam')
 P('A', 87, pres('vasseur', 1.5, 8, lens=34, v=-.08), vasseur='repos|paume /smile >hero ; [87:savez] index_haut|repos /sly')

@@ -62,7 +62,7 @@ P('A', 144, va((-.9, -1.6, 1.5), (-.7, -1.4, 1.45), (1.5, .75, 1.25), 28), hero=
 
 # ---- 15 : la nuit du bal
 P('C', 145, va((-1.0, -6.4, 2.1), (-1.4, -5.6, 2.0), (-1.2, 3.6, 2.0), 24, fstop=9), papa_j='gobelet|gobelet /content +part| @gat >d')
-P('C', '145:Le', pres('papa_j', 1.6, 8, lens=33, v=-.12), papa_j='bouche|gobelet /smile +part| >cam')
+P('C', '145:Le', pres('papa_j', 1.6, 8, lens=33, v=-.12), papa_j='gobelet|paume /grin +part| >cam')
 P('C', '145:voit-0.4', pres('papa_j', 1.4, -14, lens=35), papa_j='gobelet|repos /shock +part| >(0,4,1)')
 P('C', '145:fumée', objet('bas_p', 3.1, -8, 12, lens=34), papa_j=None)
 P('C', 146, va((.5, 1.0, 1.5), (.4, 1.5, 1.45), (.1, 4.0, 1.35), 30))
@@ -92,7 +92,7 @@ P('A', 154, pres('hero', 1.2, -40, lens=37, av=.16), hero='appel|gobelet /shock 
 P('A', 155, va((.0, -1.75, 1.85), (.2, -1.5, 1.75), (1.6, .55, 1.0), 28), hero='appel|gobelet /shock >(1.4,.2,.6)')
 P('C', '155:maire', pres('vasseur_j', 1.4, 0, lens=34, v=-.18), vasseur_j='gobelet|coeur /grin +caisse_bal| @v1 >cam', papa_j=None, sandrine_j=None)
 P('A', '155:depuis', pres('hero', 1.4, -26, lens=35), hero='appel|gobelet /angry +phone|pour_lui >cam')
-P('A', 156, pres('hero', 1.5, -44, lens=34), hero='appel|bouche /nervous +phone| >g')
+P('A', 156, pres('hero', 1.5, -44, lens=34), hero='appel|coeur /nervous +phone| >g')
 
 
 def fournil(s, f):
@@ -115,7 +115,7 @@ def nuit(s, f):
 f.decor('I', nuit)
 P('I', '158:boulangerie', va((-12.3, 1.6, 2.3), (-12.0, 2.3, 2.2), (-10.1, 8.6, 1.9), 28, fstop=9))
 P('B', 159, pres('papa', 1.5, -22, lens=34, v=-.10), papa='appel|repos /cry +phone| ~assis @marche >(2.6,-.6,.8)')
-P('B', "159:l'entends", pres('papa', 1.15, -34, lens=36, v=-.14), papa='appel|bouche /cry_open +phone|')
+P('B', "159:l'entends", pres('papa', 1.15, -34, lens=36, v=-.14), papa='appel|coeur /cry_open +phone|')
 P('B', 160, pres('papa', 1.3, -26, lens=36), papa='appel|menton /triste +phone| >cam')
 P('A', 161, pres('hero', 1.4, -60, lens=35), hero='appel|repos /smile_closed +phone| @fenetre >cam')
 P('B', 162, va((3.9, -3.0, 1.5), (3.7, -2.6, 1.5), (2.8, .1, 1.45), 29), papa='appel|pouce /smile +phone| ~droit @debout >cam')
