@@ -382,7 +382,7 @@
  {
   "qui": "hero",
   "fr": "Il paie pas, lui ?",
-  "trad": "[puzzled] He doesn't pay?"
+  "trad": "[puzzled] Not paying?"
  },
  {
   "qui": "tom",
@@ -837,7 +837,7 @@
  {
   "qui": "marchand",
   "fr": "Il a fait un PETIT !",
-  "trad": "[horrified] He had a BABY one!"
+  "trad": "[horrified] A BABY one!"
  },
  {
   "qui": "vasseur",
@@ -1012,7 +1012,7 @@
  {
   "qui": "ines",
   "fr": "Et alors ?",
-  "trad": "[puzzled] So what?"
+  "trad": "[puzzled] So?"
  },
  {
   "qui": "hero",
@@ -1297,7 +1297,7 @@
  {
   "qui": "papa",
   "fr": "…Pardon ?",
-  "trad": "[timidly] …Sorry?"
+  "trad": "[timidly] Sorry?"
  },
  {
   "qui": "narr",

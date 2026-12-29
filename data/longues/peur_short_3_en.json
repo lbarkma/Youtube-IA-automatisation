@@ -1,0 +1,60 @@
+{
+ "nom": "peur",
+ "lang": "en",
+ "minutage": "data/longues/peur_repliques.json",
+ "lignes": "data/longues/peur_en.json",
+ "voix": {
+  "maman": "8fwYhwfiWkLjR4FKLHSQ",
+  "ines": "vGfq3y2g8QTWjuUhrNYc",
+  "sandrine": "QzgYVYSNBgksoEWDkpKt",
+  "rose": "5u41aNhyCU6hXOcjPPv0",
+  "tom": "Pt5YrLNyu6d2s3s4CVMg",
+  "papa": "rLl4PSDTzX3VHL4wjSFI",
+  "vasseur": "8z82LG47qQ2qjeeQB8lk",
+  "gendarme": "hU9xpIwLBrQ7ueYNjP7b",
+  "marchand": "q0IMILNRPxOgtBTS4taI",
+  "coiffeur": "hU1ratPhBTZNviWitzAh",
+  "morel": "6IwYbsNENZgAB1dtBZDp"
+ },
+ "ecoute": true,
+ "voix_go": true,
+ "fond_asset": "",
+ "fond_pret": true,
+ "segments": [
+  [
+   0,
+   3.25
+  ],
+  [
+   90.3,
+   96.5
+  ],
+  [
+   367,
+   373
+  ],
+  [
+   381,
+   383.25
+  ],
+  [
+   417.35,
+   427.3
+  ],
+  [
+   448.4,
+   450.9
+  ],
+  [
+   454.25,
+   476.1
+  ]
+ ],
+ "court": "photo",
+ "fond_coupe": true,
+ "partielles": {
+  "104": "[amused] She's not scared. She can't see you.",
+  "113": "[warmly] But Miss Rose is lonely. She wants to talk.",
+  "120": "[matter-of-fact] Look, on the wall."
+ }
+}

@@ -311,7 +311,7 @@ def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fon
     entree_fond = ["-i", fond] if fond else ["-f", "lavfi", "-t", f"{duree}", "-i", "anullsrc=r=48000:cl=stereo"]
     voix_f = "".join(f"[{j}:a]" for j in range(n)) + f"amix=inputs={n}:normalize=0,aformat=channel_layouts=stereo"
     fond_f = f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={duree}"
-    limite = "alimiter=limit=0.89:attack=5:release=60:level=disabled"
+    limite = "alimiter=limit=0.79:attack=5:release=60:level=disabled"
     if fond and fond_pret:
         # fond déjà au volume final et déjà baissé sous les voix françaises : on ne règle que les voix, jusqu'à -14 LUFS au total
         gain = 2.5

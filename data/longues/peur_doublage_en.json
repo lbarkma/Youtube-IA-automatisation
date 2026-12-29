@@ -17,7 +17,7 @@
   "morel": "6IwYbsNENZgAB1dtBZDp"
  },
  "ecoute": true,
- "voix_go": false,
- "fond_asset": "",
+ "voix_go": true,
+ "fond_asset": "peur_fond.m4a",
  "fond_pret": true
 }
