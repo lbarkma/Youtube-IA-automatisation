@@ -215,3 +215,7 @@ Outils :
 - Mamie en `smile` a l'air sournoise (yeux mi-clos et cils) : prendre `content` ou `brave`.
 - Image collée à plat loin de l'origine (x = 20) : 5 mm au-dessus du support, pas 1,5 mm, sinon elle disparaît au rendu.
 - Deux décors dans un même fichier : le second posé à x = 20 évite un rendu à part.
+- Personne assise sur un canapé (`mode='sit'`) : poser le carton DEVANT le coussin (`P['canape']` de `decor_salon_papa`), sinon le coussin cache les jambes et coupe les doigts.
+- Tache noire en ovale sur un motif = deux disques superposés à la même profondeur : décaler chacun de 1,5 mm.
+- Refaire quelques plans seulement : `.github/blender_scene.json` avec `rendus` = ces plans et `base` = le numéro du rendu précédent.
+- Voix : `.github/ecoute.json` (workflow « Écouter les voix enregistrées ») réécoute chaque réplique sans crédit ; un mot chuchoté mal compris se vérifie à l'oreille ou à la voyelle avant de refaire la voix.

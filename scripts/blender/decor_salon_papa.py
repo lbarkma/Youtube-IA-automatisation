@@ -72,7 +72,7 @@ def salon(sc, heure='20:00'):
     for s in (-1, 1): [cylindre('rid', ((a + b) / 2 + s * (.52 + .05 * i), Y - .09 - .015 * (i % 2), .95), .040, .036, 1.46, uni('#e8504a', .85), 14) for i in range(4)]
     tuyau('rid_t', [(a - .22, Y - .09, 2.42), (b + .22, Y - .09, 2.42)], .014, or_, 10); pot('pl', (2.26, 2.72, 0), .13, .26, ('#3f9a5a', '#6fc46a', '#9ae07a'), 7, '#ffd23a')
     _lampe('sp_h', 42, 1.7, (1, .86, .66), (.5, 1.0, H - .06)); _lampe('sp_g', 26, 1.0, (1, .86, .66), (-1.5, 1.2, H - .06)); _lampe('sp_d', 22, 1.0, (1, .86, .66), (2.85, 1.2, H - .06)); _lampe('sp_v', 60, 2.8, (1, .93, .85), (-.4, -2.5, 2.2), (64, 0, -8))
-    return {'porte': p1, 'porte_ch': p2, 'entree': (-1.55, 2.55, 0), 'papa': (-.42, 1.55, 0), 'toi': (.46, 1.60, 0), 'canape': (1.18, 2.20, .10), 'commode': (-.30, Y - .30, .90), 'chambre': (2.70, 2.10, 0)}
+    return {'porte': p1, 'porte_ch': p2, 'entree': (-1.55, 2.55, 0), 'papa': (-.42, 1.55, 0), 'toi': (.46, 1.60, 0), 'canape': (1.18, 1.86, .10), 'commode': (-.30, Y - .30, .90), 'chambre': (2.70, 2.10, 0)}
 
 
 def lumiere(sc): _lum(sc, 'jour'); sc.world.node_tree.nodes['Background'].inputs[1].default_value = .34

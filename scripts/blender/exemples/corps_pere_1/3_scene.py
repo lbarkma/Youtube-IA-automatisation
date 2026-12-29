@@ -48,7 +48,7 @@ if s.dec == 'E':
 if s.dec == 'S':
     import decor_salon_papa as SP
     P = SP.salon(s.sc); SP.lumiere(s.sc); SP.ouvrir(P['porte'], FPS, [(0, 0), (R['l1'] - .06, 0), (R['l1'], 84), (R['l3'] - .06, 84), (R['l3'], 0)]); tc = w(17, 'claqué'); SP.ouvrir(P['porte_ch'], FPS, [(0, 0), (R['r1'] - .06, 0), (R['r1'], 78), (tc, 78), (tc + .17, 0)])
-    PA, TO, AS = P['papa'], P['toi'], P['canape']; cx, cy, cz = P['commode']; EV = SP.enveloppe((cx - .02, cy - .02, cz + .086), (R90 - .16, 0, 0), .05); montre([EV], ('r2', 's1')); ED = SP.enveloppe((-.17, .64, .93), (R90, .10, 0), .04, .25); montre([ED], ('q2', 'r1')); ENT = (-1.42, 2.15, 0); PAQ, TOQ = (-.26, .72, 0), (.42, 1.52, 0); TB, PB = (.36, .62, 0), (-.16, 1.70, 0)
+    PA, TO, AS = P['papa'], P['toi'], P['canape']; cx, cy, cz = P['commode']; EV = SP.enveloppe((cx - .02, cy - .02, cz + .086), (R90 - .16, 0, 0), .05); montre([EV], ('r2', 's1')); ED = SP.enveloppe((-.09, .62, .80), (R90, .10, 0), .04, .25); montre([ED], ('q2', 'r1')); ENT = (-1.42, 2.15, 0); PAQ, TOQ = (-.26, .72, 0), (.42, 1.52, 0); TB, PB = (.36, .62, 0), (-.16, 1.70, 0)
     s.cartes(JS, {'pere': PA, 'toi': TO, 'assis': AS}); s.placer('pere', [(0, PA), (R['l1'], (-1.52, 2.62, 0)), (R['l2'], ENT), (R['n1'], PA), (R['p1'], PB), (R['q2'], PAQ), (R['s1'], PA)]); s.placer('toi', [(0, TO), (R['p1'], TB), (R['q2'], TOQ), (R['r1'], (2.98, 4.08, 0)), (R['s1'], TO)])
     vu('pere', ('a2', 'b1'), ('l1', 'l4'), ('l5', 'l6'), ('n1', 'o1'), ('o2', 'r1'), ('s1', None)); vu('toi', ('a2', 'a3'), ('n2', 'o3'), ('p1', 'p2'), ('q2', 'r2'), ('t1', 't2'), ('t3', None)); vu('assis', ('l4', 'l5'), ('l6', 'n1'))
     S('a2', (.02, -.62, 1.52), (.02, -.46, 1.52), (.02, 1.7, 1.44), lens=26, fstop=8); pres('a3', 'pere', PA, .05, 1.62, 1.42, .10)
