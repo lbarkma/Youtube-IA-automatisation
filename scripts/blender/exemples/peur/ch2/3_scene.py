@@ -107,7 +107,7 @@ P('G', 63, pres('sandrine', 1.45, 14, lens=36, v=-.10), sandrine='gobelet|gobele
 P('G', 64, pres('hero', 1.5, 158, lens=34, v=-.10), hero='repos|paume /smile @toi >sandrine ; [64:rendre] tend|repos /smile')
 P('G', 65, pres('sandrine', 1.35, 20, lens=36), sandrine='mains_bouche /scared +- >(-.6,1.9,1.1) ; [65:ça] supplie /cry_open >hero')
 P('G', 66, duo('hero', 'sandrine', 2.0, 74, lens=30, v=-.10), hero='tend|repos /nervous >sandrine ; [66:C\'est] tend|paume /shock', sandrine='repos|tend /scared >hero')
-P('G', 67, va((.10, .80, 1.5), (.0, 1.0, 1.45), (-.42, 3.2, 1.28), 31), tom='repos /think @tom_c >hero', hero=None, sandrine='mains_bouche /shock @(-1.05,3.25,.02) >tom')
+P('G', 67, va((.10, .80, 1.5), (.0, 1.0, 1.45), (-.42, 3.2, 1.28), 31), tom='repos /think @(-.02,3.22,.19) >hero', hero=None, sandrine='coeur|repos /shock @(-1.05,3.25,.02) >tom')
 P('G', 68, duo('tom', 'sandrine', 1.55, 10, lens=33, v=.0), sandrine='tend|repos /shock @(-.75,3.25,.02) >tom', tom='repos /pained >hero')
 P('G', 69, pres('hero', 1.3, 196, lens=35), hero='menton|repos /think ~penche @toi2 >tom_d', sandrine=None, tom=None)
 P('G', 70, pres('tom', 1.25, -20, lens=36), tom='paume|repos /neutral @tom_d >hero ; [70:ours] victoire /shock')
