@@ -65,7 +65,7 @@ const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche
 // [plie 0..1, penche en degrés (+ = vers ce qu'il regarde), décalage des hanches px, écart des pieds]
 // "jambes": [[t, "choc"], …] l'impose ; sinon la posture est DÉDUITE du geste et de l'expression. "jambes": false = ancien corps droit.
 const JAMBES = { droit: [0.05, 0, 0, 1.05], hanche: [0.12, 2, 16, 1.2], choc: [0.42, -9, -14, 1.45], penche: [0.26, 9, 12, 1.4], fier: [0.03, -4, 0, 1.35],
-  effort: [0.6, -16, -30, 1.7], fatigue: [0.2, 7, 6, 1.0], accroupi: [1, 12, 0, 1.5], saute: [0.12, 0, 0, 1.3], danse: [0.3, 0, 0, 1.45] };
+  effort: [0.6, -16, -30, 1.7], fatigue: [0.2, 7, 6, 1.0], accroupi: [1, 12, 0, 1.5], saute: [0.12, 0, 0, 1.3], danse: [0.3, 0, 0, 1.45], quatre: [0, 78, 0, 1] };   // quatre : à quatre pattes, de profil (29/12)
 const DEDUIT = { saute: ['victoire'], danse: ['danse'], penche: ['tend', 'claque', 'montre', 'pointe', 'visiere', 'filme'], hanche: ['hanche', 'mains_hanches', 'index_haut', 'menton', 'reflechit', 'gratte', 'pouce'] };
 const TEINTE_JS = `
 function teinte(L, t) {   // [[instant, couleur, force 0 à 1]…] : la tête rougit, puis passe au violet
@@ -343,8 +343,9 @@ async function main() {
     // quand la cible est à gauche. Le corps suit à 80 %, la tête mène, les yeux vont au bout (TOI : on voit qui regarde quoi).
     const o_ = P.orient ? P.orient[Math.min(f, P.orient.length - 1)] : null;
     const kO = o_ ? o_[0] : 0, dosO = o_ ? !!o_[1] : !!P.dos;
-    const bt = o_ ? Math.min(0.85, kO * 0.95) : (P.corps || 0);
-    const tn = o_ ? (kO < 0.06 ? 0 : Math.min(1, 0.35 + kO * 0.8)) : at(P.regard, t, 0);
+    const quatre = jk && !assis && at(jk, t, 'droit') === 'quatre';
+    const bt = quatre ? 0.85 : o_ ? Math.min(0.85, kO * 0.95) : (P.corps || 0);
+    const tn = quatre ? 0.9 : o_ ? (kO < 0.06 ? 0 : Math.min(1, 0.35 + kO * 0.8)) : at(P.regard, t, 0);
     // rythme (bpm) : la musique du piano fait bouger la tête et rebondir le corps (spectateurs qui vivent la scène)
     const bpm = P.rythme || 0, ph = bpm ? t * bpm / 60 * Math.PI * 2 + sd : 0;
     const bob = bpm ? Math.abs(Math.sin(ph / 2)) * -10 : 0;
@@ -357,6 +358,7 @@ async function main() {
       legs = { plie: Math.max(0, v[0] + 0.03 * Math.sin(t * 2.2 + sd)), decal: v[2] + 5 * Math.sin(t * 0.9 + sd * 2), ecart: v[3] }; bendJ = v[1] + 0.8 * Math.sin(t * 1.4 + sd);
       if (marche) { legs = { plie: 0, decal: 0, ecart: 1 }; bendJ = 5; }
       if (cours) { legs = { plie: 0.22, decal: 0, ecart: 1, foulee: 1.45 }; bendJ = 15; }
+      if (quatre) { legs = { plie: 0, decal: -120, ecart: 1, quatre: 1 }; bendJ = 78; }
       if (nj === 'saute') { const u = ((t - t0) / 0.5) % 1, h = Math.max(0, Math.sin((u - 0.22) / 0.56 * Math.PI)) * (u > 0.22 && u < 0.78 ? 1 : 0);   // saute de joie : s'accroupit, s'envole, retombe en pliant
         legs.plie = h > 0 ? 0.05 : 0.5 * Math.sin(Math.PI * (u >= 0.78 ? (u - 0.78) / 0.44 : 0.5 + u / 0.44)); g.translate(0, -h * 46); }
       if (nj === 'danse') { const w = (t - t0) * Math.PI * 2 * (P.rythme || 110) / 120; legs.decal = 22 * Math.sin(w); legs.plie = 0.18 + 0.16 * Math.abs(Math.cos(w)); bendJ = -5 * Math.sin(w); }

@@ -339,8 +339,8 @@ function jambeSouple(g, top, foot, av, kn, len, S, col, shoe, bande, dir, pitch)
   g.save(); g.translate(foot[0], foot[1]); g.rotate(pitch * sg); g.scale(sg * f, S * 1.15); g.translate(0, -4);
   if (shoe === 'chaussettes' || shoe === 'chaussettes_trou') {   // 29/12 en chaussettes : rayées, et le gros orteil qui sort du trou
     const cs = c => { c.moveTo(-26, 30); c.quadraticCurveTo(-38, 8, -30, -34); c.lineTo(18, -34); c.quadraticCurveTo(20, -8, 46, -4); c.quadraticCurveTo(72, 4, 66, 30); c.closePath(); };
-    shape(g, cs, '#e8506a', LW * 0.8, 9); g.save(); g.beginPath(); cs(g); g.clip(); for (const y of [-26, -10]) stroke(g, [[-40, y], [24, y + 2]], 7, '#ffd23a'); g.restore(); shape(g, cs, null, LW * 0.8);
-    if (shoe === 'chaussettes_trou') { ell(g, 56, 14, 15, 14, '#ffffff', 6); stroke(g, [[62, 4], [68, 8]], 4); }
+    shape(g, cs, '#fff3d8', LW * 0.8, 9); g.save(); g.beginPath(); cs(g); g.clip(); for (const x of [-22, 4, 30]) stroke(g, [[x + 8, -20], [x - 2, 34]], 12, '#e0405a'); ell(g, -30, 24, 14, 14, '#e0405a', 0); g.restore(); shape(g, cs, null, LW * 0.8);
+    if (shoe === 'chaussettes_trou') { ell(g, 58, 12, 19, 17, '#ffffff', 6); stroke(g, [[66, 0], [73, 6]], 4); }
     g.restore();
   } else {
   const haut = c => { c.moveTo(-35, 24); c.lineTo(-34, -6); c.quadraticCurveTo(-32, -26, -6, -26); c.lineTo(16, -24); c.quadraticCurveTo(28, -4, 48, 0); c.quadraticCurveTo(68, 6, 66, 24); c.closePath(); };
@@ -590,7 +590,8 @@ export function drawTOI(g, o, x, P, opts) {
   // repères verticaux
   const legLen = (kid ? 200 : 290) * (sit ? 0 : 1);
   const J = !sit && opts.legs ? opts.legs : null;   // 21/12 jambes souples : { plie 0..1, decal (hanches, px), ecart (pieds) } ; absent = ancien dessin
-  const hip = sit ? sole - 205 : sole - 40 - legLen + bob + (J ? (J.plie + (walk ? 0.12 : 0)) * 74 * S : 0);
+  const Q4 = J && J.quatre;   // 29/12 à quatre pattes (vu de profil) : buste à l'horizontale, genoux et mains au sol, tête redressée
+  const hip = Q4 ? sole - 176 * S - Math.abs(Math.sin((P.phase || 0) * Math.PI * 2)) * 6 : sit ? sole - 205 : sole - 40 - legLen + bob + (J ? (J.plie + (walk ? 0.12 : 0)) * 74 * S : 0);
   const torsoH = (kid ? 230 : 290);
   const shoulderY = hip - torsoH + breathe;
   const rxH = kid ? 118 : 122, ryH = kid ? 112 : 116;
@@ -611,10 +612,14 @@ export function drawTOI(g, o, x, P, opts) {
   g.fillStyle = 'rgba(30,20,50,0.0)';
   // ---- cheveux derrière
   g.save(); if (J && bend) { g.translate(cx, hip); g.rotate(bs * bend); g.translate(-cx, -hip); }
-  hairBack(g, H, hc, o.hair || '#3a2416', x); g.restore();
+  const tete4 = () => { if (Q4) { const a = bs * bend, up = 46 * S; g.translate(H.cx - bs * up * Math.sin(bend), hc - up * Math.cos(bend)); g.rotate(-a * 0.96); g.translate(-H.cx, -hc); } };   // tête droite malgré le buste couché
+  tete4(); hairBack(g, H, hc, o.hair || '#3a2416', x); g.restore();
   // ---- jambes
   const legCol = pants, shoe = o.boots && o.boots !== '#4a3426' ? o.boots : '#f4f4f8';
-  if (J) {
+  if (Q4) {
+    for (const s of [-bs, bs]) { const loin = s === -bs, pas = walk ? Math.sin(((P.phase || 0) + (loin ? 0.5 : 0)) * Math.PI * 2) * 30 : (loin ? -16 : 10), top = [cx + pas * 0.2, hip - 6], foot = [cx - bs * 142 * S + pas, sole - 34 - (loin ? 9 : 0)];
+      jambeSouple(g, top, foot, bs, 1, 316 * (kid ? 0.72 : 1), S, loin ? mul(legCol, 0.82) : legCol, /^chaussettes/.test(shoe) ? (loin ? 'chaussettes' : 'chaussettes_trou') : loin ? mul(o.boots ? shoe : '#e6e9f5', 0.86) : (o.boots ? shoe : '#e6e9f5'), jacket, bs * 0.4, 0.55); }
+  } else if (J) {
     for (const s of [-bs, bs]) {
       const an = ((P.phase || 0) + (s > 0 ? 0.5 : 0)) * Math.PI * 2, ph = walk ? Math.sin(an) : 0, sw = walk ? Math.max(0, Math.cos(an)) : 0;
       const pas = ph * (22 + 66 * ba) * (J.foulee || 1) * (ba > 0.3 ? bs : 1), loin = ba > 0.3 && s === -bs;
@@ -652,8 +657,9 @@ export function drawTOI(g, o, x, P, opts) {
     let ap = opts.armPose ? opts.armPose(s) : null;
     if (!ap && P.wave !== undefined && s > 0) ap = [0.3, -0.32 - 0.1 * P.wave, 0.4 + 0.15 * P.wave, -0.8];
     if (!ap && sit) ap = [0.16, 0.42, 0.3, 0.72];
+    if (Q4) { const k = walk ? Math.sin(((P.phase || 0) + (s === bs ? 0.5 : 0)) * Math.PI * 2) * 0.16 : (s === bs ? -0.05 : 0.06), f = 1 / (ba + s * bs * (1 - ba)); ap = [0.40 * f, 0.02 - k * 0.3 + 0.10, 0.76 * f, 0.02 - k, 1, 0]; }   // les bras descendent jusqu'au sol, l'un après l'autre
     if (!ap) ap = [0.14, 0.46, 0.17 + 0.02 * Math.sin(t * 1.3 + s), 0.88];
-    const S0 = sh(s), sway = walk ? Math.sin(((P.phase || 0) + (s > 0 ? 0 : 0.5)) * Math.PI * 2) * 0.12 : 0;
+    const S0 = sh(s), sway = walk && !Q4 ? Math.sin(((P.phase || 0) + (s > 0 ? 0 : 0.5)) * Math.PI * 2) * 0.12 : 0;
     let e = [S0[0] + ox(s, ap[0]) * HH * S, S0[1] + ap[1] * HH * S], hnd = [S0[0] + ox(s, ap[2]) * HH * S + sway * (40 + 300 * ba) * (ba > 0.3 ? bs : 1), S0[1] + ap[3] * HH * S];
     if (walk && ba > 0.3) e[0] += sway * 150 * ba * bs;   // le coude suit le balancement du bras
     { const wc = Math.max(0, Math.min(1, (-ap[3] - 0.3) / 0.15)) * Math.max(0, Math.min(1, (ap[3] + 0.66) / 0.1)) * Math.max(0, Math.min(1, 1 - Math.abs(ap[2] - 0.08) / 0.04));   // seulement la pose « joues » (pas éventail, bouche, tête)
@@ -780,6 +786,7 @@ export function drawTOI(g, o, x, P, opts) {
   if (x.sacoche) sacoche(g, x.sacoche === true ? '#ffc62e' : x.sacoche, { cx, shoulderY, hip, S, back: BACK });
   if (x.echarpe) echarpe(g, x.echarpe, { cx, shoulderY, hip, t, seed, back: BACK, lean });
   if (x.collier && !BACK) collier(g, x.collier, { cx, shoulderY, t });
+  tete4();
   if (R) { robotTete(g, R, { H, hc, rxH, ryH, turn: BACK ? 0 : (opts.turn ?? facing * 0.6), back: BACK, t, seed, parle: P.talkOpen || 0 }); }
   else {
   shape(g, head, headCol, 0, 0);
