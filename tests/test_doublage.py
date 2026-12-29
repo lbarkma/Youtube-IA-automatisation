@@ -120,3 +120,5 @@ def test_short_tire_d_une_longue(tmp_path, monkeypatch):
     assert pos == [2, 1] and [round(x["t"], 2) for x in gardees] == [0.5, 3.2] and duree == 4.3
     with pytest.raises(SystemExit):
         D.garder(lignes, [[1.0, 5.0]])
+    pos, gardees, _ = D.garder(lignes, [[1.0, 5.0]], {0})
+    assert pos == [0, 1] and gardees[0]["t"] == 0.0 and round(gardees[0]["fin"], 2) == 2.0
