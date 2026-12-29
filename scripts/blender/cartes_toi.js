@@ -297,6 +297,9 @@ const SPR = {
           g.fillStyle = '#fff6d0'; g.fillRect(82, 40, 12, 54); g.fillStyle = '#ffffff'; g.font = 'bold 66px sans-serif'; g.textAlign = 'center'; g.lineWidth = 7; g.strokeText('1', 132, 106); g.fillText('1', 132, 106); g.textAlign = 'left'; }],
   verre: [0.24, (g) => { g.fillStyle = '#e4f6ff'; g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill(); g.fillStyle = '#4fb4ff'; g.beginPath(); g.moveTo(68, 96); g.quadraticCurveTo(98, 82, 128, 96); g.quadraticCurveTo(158, 110, 189, 96); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill();
           g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.moveTo(88, 66); g.lineTo(98, 200); g.stroke(); }],
+  // 29/12 le même verre au sirop de fraise
+  sirop: [0.24, (g) => { g.fillStyle = '#ffe4ea'; g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill(); g.fillStyle = '#ff4a6a'; g.beginPath(); g.moveTo(68, 96); g.quadraticCurveTo(98, 82, 128, 96); g.quadraticCurveTo(158, 110, 189, 96); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(62, 40); g.lineTo(194, 40); g.lineTo(178, 240); g.lineTo(78, 240); g.closePath(); g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.moveTo(88, 66); g.lineTo(98, 200); g.stroke(); }],
   loto: [0.40, (g) => { g.fillStyle = '#fffaf0'; g.beginPath(); g.roundRect(12, 56, 232, 150, 12); g.fill(); g.stroke(); g.fillStyle = '#ffc21e'; g.fillRect(17, 61, 222, 44); g.fillStyle = INK_; g.font = '900 38px sans-serif'; g.textAlign = 'center'; g.fillText('LOTO', 128, 97);
           for (const [i, n] of [7, 12, 25, 31, 49].entries()) { g.lineWidth = 5; g.fillStyle = '#3f8cff'; g.beginPath(); g.arc(44 + i * 42, 134, 18, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.font = '900 20px sans-serif'; g.fillText(n, 44 + i * 42, 141); } g.lineWidth = 9;
           g.fillStyle = '#e8203a'; g.font = '900 38px sans-serif'; g.fillText('GAGNÉ !', 128, 194); }],
@@ -401,6 +404,7 @@ async function main() {
     const at_ = P.atteint ? P.atteint[Math.min(f, P.atteint.length - 1)] : null;   // Cartes.atteindre : la main va à un point précis
     const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3], pose: at_[4] === 1 } : undefined;   // pose : main POSÉE (épaule, bras) : coude levé, doigts qui retombent
     const x_ = P.coule ? Object.assign({}, P.x, { coule: P.coule.filter(([a, c]) => t >= a && t < c).map(([a]) => t - a)[0] }) : Object.assign({}, P.x);   // coule : [[t0, t1]] la peinture du front dégouline
+    if (P.x_t) Object.assign(x_, at(P.x_t, t, {}));   // x_t : [[t, {détail: valeur}], …] un détail du dessin change dans le temps (boutons du manteau fermés un par un)
     if (x_.collier && sens < 0) x_.collier = x_.collier.replace(/_m$/, '') + '_m';   // le numéro de la clé se lit toujours à l'endroit
     drawTOI(g, P.o || {}, x_, pose2, Object.assign({ t, seed: sd, white: true, back: dosO, turn: tn,
       bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, legs, bend: bendJ, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));

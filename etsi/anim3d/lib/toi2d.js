@@ -135,6 +135,7 @@ const FACES = {
   // 21/12 TikTok « combien de fois » : 'sad' (paupière à 45 %, penchée du même côté sur les deux yeux) se lisait « blasé » avec des cils → vrais yeux tristes, sourcils en accent, larme
   triste: { lid: 0.24, chute: 9, brow: [-16, 14], mouth: 'frown' },
   larme: { lid: 0.24, chute: 10, brow: [-16, 15], mouth: 'wave', tear: true },
+  brave: { lid: 0.20, chute: 5, brow: [-13, 11], mouth: 'smile' },   // 29/12 sourit pour ne pas inquiéter : bouche contente, sourcils tristes
   suspicious: { lid: 0.62, slant: -0.5, brow: [8, -2], mouth: 'flat' },   // 14/12 yeux plissés, méfiant (manque relevé par le réalisateur)
 };
 
@@ -656,6 +657,13 @@ export function drawTOI(g, o, x, P, opts) {
       for (let k = 1; k <= 4; k++) quadStroke(g, [cx - bw + 6, shoulderY + k * 34], [cx, shoulderY + k * 34 + 10], [cx + bw - 6, shoulderY + k * 34], 4, dk);
       shape(g, c => { c.ellipse(cx + lean * 0.4, shoulderY + 6, 60 * S, 20, 0, 0, Math.PI * 2); }, mul(jacket, 0.9), 5);
       stroke(g, [[cx, shoulderY + 22], [cx, hip + 2]], 5, dk);
+    } else if (ts2 === 'manteau') {   // 29/12 manteau d'hiver : grand col, 4 gros boutons fermés un par un depuis le bas (x.fermes = 0 à 4), dessous x.inner
+      const nb = x.fermes ?? 4, y0 = shoulderY + 4, pas = (hip - shoulderY - 34) / 4, yb = y0 + 28 + (4 - nb) * pas;
+      if (nb < 4) shape(g, c => { c.moveTo(cx - 34, y0); c.lineTo(cx + 34, y0); c.lineTo(cx + 26, yb - 10); c.lineTo(cx, yb + 8); c.lineTo(cx - 26, yb - 10); c.closePath(); }, x.inner || '#2f9e4a', 5);
+      stroke(g, [[cx, yb + 2], [cx, hip + 2]], 5, dk);
+      for (let k = 0; k < 4; k++) { const f = k >= 4 - nb, X = f ? cx + 13 : cx + 42, Yb = y0 + 40 + k * pas; ell(g, X, Yb, 10, 10, x.bouton || '#7a4a24', 4); ell(g, X, Yb, 2.5, 2.5, INK, 0); }
+      for (const sd of [-1, 1]) { shape(g, c => { c.moveTo(cx + sd * (nb < 4 ? 22 : 3), y0 + 34); c.lineTo(cx + sd * 26, y0 - 12); c.lineTo(cx + sd * 74, y0 - 4); c.lineTo(cx + sd * 62, y0 + 46); c.closePath(); }, mul(jacket, 0.9), 5);
+        stroke(g, [[cx + sd * (bw - 16), hip - 46], [cx + sd * (bw - 62), hip - 40]], 6, dk); }
     } else if (ts2 === 'shirt') {   // chemise : col pointu + boutons
       for (const sd of [-1, 1]) shape(g, c => { c.moveTo(cx, shoulderY + 14); c.lineTo(cx + sd * 40, shoulderY - 2); c.lineTo(cx + sd * 30, shoulderY + 30); c.closePath(); }, mul(jacket, 1.12), 4);
       for (let k = 0; k < 4; k++) ell(g, cx, shoulderY + 44 + k * 32, 4, 4, dk, 0);

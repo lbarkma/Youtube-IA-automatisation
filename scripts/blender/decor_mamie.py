@@ -7,6 +7,7 @@
     PO.ouvrir(P, fps, [(0, 0), (9.1, 88), (9.5, 0)])                # la porte d'entrée (decor_porte.ouvrir)
     P = DM.pente(sc)                                                # une rue en pente, le matin : on est en haut, la ville est en bas
     P = DM.placard(sc)                                              # un placard ouvert plein de manteaux, avec un vélo rouge caché dessous
+    DM.gateau((x, y, z), manque=2) ; DM.part_gateau((x, y, z), rot) ; DM.assiette((x, y, z))   # le gâteau aux fraises, en vraies parts qu'on peut animer
     DM.lumiere(sc, 'entree'|'pente'|'placard')
 On filme vers +Y. entree : 'g', 'c', 'd' (devant la porte), 'tel' (assis sur la chaise), 'dehors' ; 'coin' = ce qu'il faut viser pour le coin téléphone.
 pente : 'g', 'd', 'velo' (en haut de la rue). placard : 'g', 'd' (devant).
@@ -205,6 +206,26 @@ def lumiere(sc, lieu='entree'):
     if lieu != 'pente': FAC.lumiere(sc, 'soir')
     else:
         vs = sc.view_settings; vs.view_transform = 'Standard'; vs.look = 'None'; vs.exposure = 0
+
+
+def part_gateau(pos=(0, 0, 0), rot=0.0, r=.165, angle=44):
+    """Une part de gâteau aux fraises (pointe en pos, tourne avec rot) : biscuit, confiture, crème, fraise. Renvoie l'objet parent (à déplacer ou animer)."""
+    v = NT.lier(bpy.data.objects.new('part', None)); n = 8; A = [math.radians(-angle / 2 + angle * i / n) for i in range(n + 1)]
+    for z0, z1, c, q in ((0, .046, '#e8a45a', 1.0), (.046, .058, '#ff6f9a', 1.012), (.058, .100, '#e8a45a', 1.0), (.100, .128, '#fff3e2', 1.03)):
+        P = [(0, 0)] + [(q * r * math.cos(a), q * r * math.sin(a)) for a in A]; k = len(P); V = [(x, y, z) for z in (z0, z1) for x, y in P]; F = [tuple(range(k))[::-1], tuple(range(k, 2 * k))] + [(i, (i + 1) % k, k + (i + 1) % k, k + i) for i in range(k)]
+        me = bpy.data.meshes.new('part'); me.from_pydata(V, [], F); me.materials.append(uni(c, .6)); o = NT.lier(bpy.data.objects.new('part', me)); b = o.modifiers.new('b', 'BEVEL'); b.width = .004; b.segments = 2; o.parent = v
+    for o in (boule('part_f', (r * .66, 0, .148), .026, uni('#e8203a', .25), (1, 1, 1.15), 18), boule('part_c', (r * .30, 0, .134), .016, uni('#ffffff', .5), seg=12)): o.parent = v
+    v.location = pos; v.rotation_euler.z = rot; return v
+
+
+def gateau(pos, manque=0, assiette=True):
+    """Le gâteau rond de Mamie (8 parts), dont « manque » parts déjà servies, sur son plat à pied."""
+    x, y, z = pos; O = []
+    if assiette: O += [cylindre('plat', (x, y, z), .10, .06, .045, uni('#7fc4ff', .3), 32, .006), cylindre('plat_h', (x, y, z + .045), .215, .225, .016, uni('#f4f7ff', .25), 44, .005)]; z += .061
+    return O + [part_gateau((x + .006 * math.cos(a), y + .006 * math.sin(a), z), a) for a in [math.radians(-90 + 45 * (i + .5)) for i in range(manque, 8)]]
+
+
+def assiette(pos, coul='#7fc4ff', r=.13): x, y, z = pos; return [cylindre('assiette', (x, y, z), r * .65, r, .014, uni(coul, .3), 40, .004), cylindre('assiette_c', (x, y, z + .010), r * .78, r * .80, .005, uni('#ffffff', .3), 40, .001)]
 
 
 if __name__ == '__main__':   # contrôle : python decor_mamie.py sortie_dir pct entree|pente|placard

@@ -129,3 +129,14 @@ def assembler_script(script, out, ici, neuf=None, scenes=None, **k_):
     # "src": n et "mots": [[i, j], …] : la réplique reprend la voix n° n déjà payée, ou seulement ces mots-là (remontage sans crédit).
     S = json.load(open(script))['scenes']; k = scenes or range(len(S)); L = [l for i in k for l in S[i]['lines']]; avant = sum(len(s['lines']) for s in S[:k[0]]); T = [re.sub(r'\[[^\]]*\]\s*', '', l['text']) for l in L]
     assembler([(l['who'], l.get('src', i) if neuf else i) + ((None, l['mots']) if l.get('mots') else ()) for i, l in enumerate(L)], T, None, None, out, ici, neuf, avant, {i: l['pause'] for i, l in enumerate(L) if l.get('pause')}, **k_)
+
+
+def echo_pensees(wav, minutage, qui='pensee', retards=((.055, .30), (.115, .20), (.19, .13), (.28, .08))):
+    """Léger écho sur les répliques pensées (dites « dans la tête ») : 4 reflets courts, plus sourds, sans toucher aux voix parlées ni à la durée."""
+    v = lire(wav); out = v.copy(); sourd = lambda y: np.fft.irfft(np.fft.rfft(y) / (1 + (np.fft.rfftfreq(len(y), 1 / SR) / 3200) ** 4), len(y))
+    for l in json.load(open(minutage))['lines']:
+        if l['who'] != qui: continue
+        i, j = int(l['start'] * SR), int((l['end'] + .02) * SR); x = sourd(v[i:j])
+        for d, g in retards: k = i + int(d * SR); z = x[:max(0, len(out) - k)]; out[k:k + len(z)] += g * z
+    haut = np.abs(v).max(); m = np.abs(out).max(); out *= min(1, haut / m)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', str(wav)], input=out.astype(np.float32).tobytes(), check=True)

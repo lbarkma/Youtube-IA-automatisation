@@ -1,0 +1,1196 @@
+{
+ "duration": 67.02,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu entendais ta MAMIE penser ?",
+   "start": 0.0,
+   "end": 1.71,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.139
+    },
+    {
+     "word": "si",
+     "start": 0.139,
+     "end": 0.277
+    },
+    {
+     "word": "tu",
+     "start": 0.277,
+     "end": 0.416
+    },
+    {
+     "word": "entendais",
+     "start": 0.416,
+     "end": 0.91
+    },
+    {
+     "word": "ta",
+     "start": 0.91,
+     "end": 1.02
+    },
+    {
+     "word": "MAMIE",
+     "start": 1.02,
+     "end": 1.294
+    },
+    {
+     "word": "penser ?",
+     "start": 1.294,
+     "end": 1.71
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Au début, tu te régales. Au marché, avec sa voisine :",
+   "start": 1.88,
+   "end": 4.82,
+   "words": [
+    {
+     "word": "Au",
+     "start": 1.88,
+     "end": 2.057
+    },
+    {
+     "word": "début,",
+     "start": 2.057,
+     "end": 2.587
+    },
+    {
+     "word": "tu",
+     "start": 2.587,
+     "end": 2.735
+    },
+    {
+     "word": "te",
+     "start": 2.735,
+     "end": 2.883
+    },
+    {
+     "word": "régales.",
+     "start": 2.883,
+     "end": 3.476
+    },
+    {
+     "word": "Au",
+     "start": 3.476,
+     "end": 3.616
+    },
+    {
+     "word": "marché,",
+     "start": 3.616,
+     "end": 4.103
+    },
+    {
+     "word": "avec",
+     "start": 4.103,
+     "end": 4.294
+    },
+    {
+     "word": "sa",
+     "start": 4.294,
+     "end": 4.39
+    },
+    {
+     "word": "voisine :",
+     "start": 4.39,
+     "end": 4.82
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Oh, Josiane ! Elle te va bien, cette coupe !",
+   "start": 4.91,
+   "end": 7.82,
+   "words": [
+    {
+     "word": "Oh,",
+     "start": 4.91,
+     "end": 5.339
+    },
+    {
+     "word": "Josiane !",
+     "start": 5.339,
+     "end": 6.31
+    },
+    {
+     "word": "Elle",
+     "start": 6.31,
+     "end": 6.559
+    },
+    {
+     "word": "te",
+     "start": 6.559,
+     "end": 6.683
+    },
+    {
+     "word": "va",
+     "start": 6.683,
+     "end": 6.808
+    },
+    {
+     "word": "bien,",
+     "start": 6.808,
+     "end": 7.111
+    },
+    {
+     "word": "cette",
+     "start": 7.111,
+     "end": 7.407
+    },
+    {
+     "word": "coupe !",
+     "start": 7.407,
+     "end": 7.82
+    }
+   ]
+  },
+  {
+   "who": "pensee",
+   "text": "On dirait mon caniche.",
+   "start": 8.01,
+   "end": 9.11,
+   "words": [
+    {
+     "word": "On",
+     "start": 8.01,
+     "end": 8.132
+    },
+    {
+     "word": "dirait",
+     "start": 8.132,
+     "end": 8.497
+    },
+    {
+     "word": "mon",
+     "start": 8.497,
+     "end": 8.68
+    },
+    {
+     "word": "caniche.",
+     "start": 8.68,
+     "end": 9.11
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Chez elle, elle te sert du gâteau.",
+   "start": 9.75,
+   "end": 11.33,
+   "words": [
+    {
+     "word": "Chez",
+     "start": 9.75,
+     "end": 9.971
+    },
+    {
+     "word": "elle,",
+     "start": 9.971,
+     "end": 10.247
+    },
+    {
+     "word": "elle",
+     "start": 10.247,
+     "end": 10.481
+    },
+    {
+     "word": "te",
+     "start": 10.481,
+     "end": 10.599
+    },
+    {
+     "word": "sert",
+     "start": 10.599,
+     "end": 10.833
+    },
+    {
+     "word": "du",
+     "start": 10.833,
+     "end": 10.944
+    },
+    {
+     "word": "gâteau.",
+     "start": 10.944,
+     "end": 11.33
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Non merci, Mamie. J'ai plus faim !",
+   "start": 11.42,
+   "end": 13.09,
+   "words": [
+    {
+     "word": "Non",
+     "start": 11.42,
+     "end": 11.595
+    },
+    {
+     "word": "merci,",
+     "start": 11.595,
+     "end": 11.945
+    },
+    {
+     "word": "Mamie.",
+     "start": 11.945,
+     "end": 12.279
+    },
+    {
+     "word": "J'ai",
+     "start": 12.279,
+     "end": 12.511
+    },
+    {
+     "word": "plus",
+     "start": 12.511,
+     "end": 12.742
+    },
+    {
+     "word": "faim !",
+     "start": 12.742,
+     "end": 13.09
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Comme tu veux, mon grand !",
+   "start": 13.23,
+   "end": 14.37,
+   "words": [
+    {
+     "word": "Comme",
+     "start": 13.23,
+     "end": 13.494
+    },
+    {
+     "word": "tu",
+     "start": 13.494,
+     "end": 13.599
+    },
+    {
+     "word": "veux,",
+     "start": 13.599,
+     "end": 13.863
+    },
+    {
+     "word": "mon",
+     "start": 13.863,
+     "end": 14.015
+    },
+    {
+     "word": "grand !",
+     "start": 14.015,
+     "end": 14.37
+    }
+   ]
+  },
+  {
+   "who": "pensee",
+   "text": "Il a maigri. Je lui en remets deux.",
+   "start": 14.58,
+   "end": 16.24,
+   "words": [
+    {
+     "word": "Il",
+     "start": 14.58,
+     "end": 14.742
+    },
+    {
+     "word": "a",
+     "start": 14.742,
+     "end": 14.823
+    },
+    {
+     "word": "maigri.",
+     "start": 14.823,
+     "end": 15.391
+    },
+    {
+     "word": "Je",
+     "start": 15.391,
+     "end": 15.496
+    },
+    {
+     "word": "lui",
+     "start": 15.496,
+     "end": 15.654
+    },
+    {
+     "word": "en",
+     "start": 15.654,
+     "end": 15.76
+    },
+    {
+     "word": "remets",
+     "start": 15.76,
+     "end": 16.022
+    },
+    {
+     "word": "deux.",
+     "start": 16.022,
+     "end": 16.24
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu ris tout seul. Et puis tu regardes l'heure.",
+   "start": 16.68,
+   "end": 19.01,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 16.68,
+     "end": 16.854
+    },
+    {
+     "word": "ris",
+     "start": 16.854,
+     "end": 17.114
+    },
+    {
+     "word": "tout",
+     "start": 17.114,
+     "end": 17.462
+    },
+    {
+     "word": "seul.",
+     "start": 17.462,
+     "end": 17.672
+    },
+    {
+     "word": "Et",
+     "start": 17.672,
+     "end": 17.799
+    },
+    {
+     "word": "puis",
+     "start": 17.799,
+     "end": 18.053
+    },
+    {
+     "word": "tu",
+     "start": 18.053,
+     "end": 18.18
+    },
+    {
+     "word": "regardes",
+     "start": 18.18,
+     "end": 18.595
+    },
+    {
+     "word": "l'heure.",
+     "start": 18.595,
+     "end": 19.01
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Bon… faut que j'y aille. Je repasse dimanche !",
+   "start": 19.15,
+   "end": 21.04,
+   "words": [
+    {
+     "word": "Bon…",
+     "start": 19.15,
+     "end": 19.406
+    },
+    {
+     "word": "faut",
+     "start": 19.406,
+     "end": 19.672
+    },
+    {
+     "word": "que",
+     "start": 19.672,
+     "end": 19.871
+    },
+    {
+     "word": "j'y",
+     "start": 19.871,
+     "end": 20.07
+    },
+    {
+     "word": "aille.",
+     "start": 20.07,
+     "end": 20.338
+    },
+    {
+     "word": "Je",
+     "start": 20.338,
+     "end": 20.412
+    },
+    {
+     "word": "repasse",
+     "start": 20.412,
+     "end": 20.671
+    },
+    {
+     "word": "dimanche !",
+     "start": 20.671,
+     "end": 21.04
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Mais oui, file !",
+   "start": 21.18,
+   "end": 22.53,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 21.18,
+     "end": 21.577
+    },
+    {
+     "word": "oui,",
+     "start": 21.577,
+     "end": 21.974
+    },
+    {
+     "word": "file !",
+     "start": 21.974,
+     "end": 22.53
+    }
+   ]
+  },
+  {
+   "who": "pensee",
+   "text": "Douze minutes. La dernière fois, c'était quinze.",
+   "start": 22.77,
+   "end": 25.96,
+   "words": [
+    {
+     "word": "Douze",
+     "start": 22.77,
+     "end": 23.237
+    },
+    {
+     "word": "minutes.",
+     "start": 23.237,
+     "end": 23.984
+    },
+    {
+     "word": "La",
+     "start": 23.984,
+     "end": 24.124
+    },
+    {
+     "word": "dernière",
+     "start": 24.124,
+     "end": 24.682
+    },
+    {
+     "word": "fois,",
+     "start": 24.682,
+     "end": 25.03
+    },
+    {
+     "word": "c'était",
+     "start": 25.03,
+     "end": 25.495
+    },
+    {
+     "word": "quinze.",
+     "start": 25.495,
+     "end": 25.96
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu entends autre chose.",
+   "start": 26.4,
+   "end": 28.05,
+   "words": [
+    {
+     "word": "Et",
+     "start": 26.4,
+     "end": 26.615
+    },
+    {
+     "word": "là,",
+     "start": 26.615,
+     "end": 26.937
+    },
+    {
+     "word": "tu",
+     "start": 26.937,
+     "end": 27.05
+    },
+    {
+     "word": "entends",
+     "start": 27.05,
+     "end": 27.444
+    },
+    {
+     "word": "autre",
+     "start": 27.444,
+     "end": 27.726
+    },
+    {
+     "word": "chose.",
+     "start": 27.726,
+     "end": 28.05
+    }
+   ]
+  },
+  {
+   "who": "pensee",
+   "text": "Son prénom… C'est quoi, son prénom ?",
+   "start": 28.49,
+   "end": 30.78,
+   "words": [
+    {
+     "word": "Son",
+     "start": 28.49,
+     "end": 28.784
+    },
+    {
+     "word": "prénom…",
+     "start": 28.784,
+     "end": 29.47
+    },
+    {
+     "word": "C'est",
+     "start": 29.47,
+     "end": 29.785
+    },
+    {
+     "word": "quoi,",
+     "start": 29.785,
+     "end": 30.099
+    },
+    {
+     "word": "son",
+     "start": 30.099,
+     "end": 30.285
+    },
+    {
+     "word": "prénom ?",
+     "start": 30.285,
+     "end": 30.78
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "C'est vrai, ça. Depuis quand elle t'appelle seulement « mon grand » ?",
+   "start": 31.62,
+   "end": 34.52,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 31.62,
+     "end": 32.001
+    },
+    {
+     "word": "vrai,",
+     "start": 32.001,
+     "end": 32.381
+    },
+    {
+     "word": "ça.",
+     "start": 32.381,
+     "end": 32.635
+    },
+    {
+     "word": "Depuis",
+     "start": 32.635,
+     "end": 32.887
+    },
+    {
+     "word": "quand",
+     "start": 32.887,
+     "end": 33.096
+    },
+    {
+     "word": "elle",
+     "start": 33.096,
+     "end": 33.264
+    },
+    {
+     "word": "t'appelle",
+     "start": 33.264,
+     "end": 33.627
+    },
+    {
+     "word": "seulement «",
+     "start": 33.627,
+     "end": 33.991
+    },
+    {
+     "word": "mon",
+     "start": 34.031,
+     "end": 34.154
+    },
+    {
+     "word": "grand » ?",
+     "start": 34.154,
+     "end": 34.52
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mamie… tout va bien ?",
+   "start": 34.91,
+   "end": 36.23,
+   "words": [
+    {
+     "word": "Mamie…",
+     "start": 34.91,
+     "end": 35.663
+    },
+    {
+     "word": "tout",
+     "start": 35.663,
+     "end": 35.852
+    },
+    {
+     "word": "va",
+     "start": 35.852,
+     "end": 35.946
+    },
+    {
+     "word": "bien ?",
+     "start": 35.946,
+     "end": 36.23
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Très bien, mon grand !",
+   "start": 36.47,
+   "end": 37.63,
+   "words": [
+    {
+     "word": "Très",
+     "start": 36.47,
+     "end": 36.717
+    },
+    {
+     "word": "bien,",
+     "start": 36.717,
+     "end": 37.025
+    },
+    {
+     "word": "mon",
+     "start": 37.025,
+     "end": 37.206
+    },
+    {
+     "word": "grand !",
+     "start": 37.206,
+     "end": 37.63
+    }
+   ]
+  },
+  {
+   "who": "pensee",
+   "text": "Souris. Il faut pas qu'il le voie.",
+   "start": 37.92,
+   "end": 39.94,
+   "words": [
+    {
+     "word": "Souris.",
+     "start": 37.92,
+     "end": 38.697
+    },
+    {
+     "word": "Il",
+     "start": 38.697,
+     "end": 38.82
+    },
+    {
+     "word": "faut",
+     "start": 38.82,
+     "end": 39.065
+    },
+    {
+     "word": "pas",
+     "start": 39.065,
+     "end": 39.249
+    },
+    {
+     "word": "qu'il",
+     "start": 39.249,
+     "end": 39.537
+    },
+    {
+     "word": "le",
+     "start": 39.537,
+     "end": 39.652
+    },
+    {
+     "word": "voie.",
+     "start": 39.652,
+     "end": 39.94
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et tu te rappelles cet été. Elle avait voulu te parler.",
+   "start": 40.43,
+   "end": 42.71,
+   "words": [
+    {
+     "word": "Et",
+     "start": 40.43,
+     "end": 40.587
+    },
+    {
+     "word": "tu",
+     "start": 40.587,
+     "end": 40.745
+    },
+    {
+     "word": "te",
+     "start": 40.745,
+     "end": 40.902
+    },
+    {
+     "word": "rappelles",
+     "start": 40.902,
+     "end": 41.394
+    },
+    {
+     "word": "cet",
+     "start": 41.394,
+     "end": 41.559
+    },
+    {
+     "word": "été.",
+     "start": 41.559,
+     "end": 41.778
+    },
+    {
+     "word": "Elle",
+     "start": 41.778,
+     "end": 41.939
+    },
+    {
+     "word": "avait",
+     "start": 41.939,
+     "end": 42.142
+    },
+    {
+     "word": "voulu",
+     "start": 42.142,
+     "end": 42.344
+    },
+    {
+     "word": "te",
+     "start": 42.344,
+     "end": 42.425
+    },
+    {
+     "word": "parler.",
+     "start": 42.425,
+     "end": 42.71
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "T'as cinq minutes ? J'ai quelque chose à te dire.",
+   "start": 42.85,
+   "end": 44.93,
+   "words": [
+    {
+     "word": "T'as",
+     "start": 42.85,
+     "end": 43.096
+    },
+    {
+     "word": "cinq",
+     "start": 43.096,
+     "end": 43.343
+    },
+    {
+     "word": "minutes ?",
+     "start": 43.343,
+     "end": 43.897
+    },
+    {
+     "word": "J'ai",
+     "start": 43.897,
+     "end": 44.06
+    },
+    {
+     "word": "quelque",
+     "start": 44.06,
+     "end": 44.347
+    },
+    {
+     "word": "chose",
+     "start": 44.347,
+     "end": 44.551
+    },
+    {
+     "word": "à",
+     "start": 44.551,
+     "end": 44.598
+    },
+    {
+     "word": "te",
+     "start": 44.598,
+     "end": 44.693
+    },
+    {
+     "word": "dire.",
+     "start": 44.693,
+     "end": 44.93
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Dimanche, Mamie !",
+   "start": 45.12,
+   "end": 46.37,
+   "words": [
+    {
+     "word": "Dimanche,",
+     "start": 45.12,
+     "end": 45.814
+    },
+    {
+     "word": "Mamie !",
+     "start": 45.814,
+     "end": 46.37
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ce dimanche-là, tu n'es pas venu.",
+   "start": 46.76,
+   "end": 48.44,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 46.76,
+     "end": 46.873
+    },
+    {
+     "word": "dimanche-là,",
+     "start": 46.873,
+     "end": 47.551
+    },
+    {
+     "word": "tu",
+     "start": 47.551,
+     "end": 47.682
+    },
+    {
+     "word": "n'es",
+     "start": 47.682,
+     "end": 47.946
+    },
+    {
+     "word": "pas",
+     "start": 47.946,
+     "end": 48.144
+    },
+    {
+     "word": "venu.",
+     "start": 48.144,
+     "end": 48.44
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Maintenant, elle ferme ton manteau, bouton par bouton. Et dans sa tête, elle cherche.",
+   "start": 49.08,
+   "end": 53.86,
+   "words": [
+    {
+     "word": "Maintenant,",
+     "start": 49.08,
+     "end": 49.729
+    },
+    {
+     "word": "elle",
+     "start": 49.729,
+     "end": 49.962
+    },
+    {
+     "word": "ferme",
+     "start": 49.962,
+     "end": 50.253
+    },
+    {
+     "word": "ton",
+     "start": 50.253,
+     "end": 50.428
+    },
+    {
+     "word": "manteau,",
+     "start": 50.428,
+     "end": 50.847
+    },
+    {
+     "word": "bouton",
+     "start": 50.847,
+     "end": 51.378
+    },
+    {
+     "word": "par",
+     "start": 51.378,
+     "end": 51.644
+    },
+    {
+     "word": "bouton.",
+     "start": 51.644,
+     "end": 52.264
+    },
+    {
+     "word": "Et",
+     "start": 52.264,
+     "end": 52.415
+    },
+    {
+     "word": "dans",
+     "start": 52.415,
+     "end": 52.718
+    },
+    {
+     "word": "sa",
+     "start": 52.718,
+     "end": 52.87
+    },
+    {
+     "word": "tête,",
+     "start": 52.87,
+     "end": 53.201
+    },
+    {
+     "word": "elle",
+     "start": 53.201,
+     "end": 53.42
+    },
+    {
+     "word": "cherche.",
+     "start": 53.42,
+     "end": 53.86
+    }
+   ]
+  },
+  {
+   "who": "pensee",
+   "text": "Paul… non, ça, c'est son père. Cherche. Cherche encore.",
+   "start": 54.2,
+   "end": 57.94,
+   "words": [
+    {
+     "word": "Paul…",
+     "start": 54.2,
+     "end": 54.575
+    },
+    {
+     "word": "non,",
+     "start": 54.575,
+     "end": 54.888
+    },
+    {
+     "word": "ça,",
+     "start": 54.888,
+     "end": 55.247
+    },
+    {
+     "word": "c'est",
+     "start": 55.247,
+     "end": 55.7
+    },
+    {
+     "word": "son",
+     "start": 55.7,
+     "end": 55.972
+    },
+    {
+     "word": "père.",
+     "start": 55.972,
+     "end": 56.425
+    },
+    {
+     "word": "Cherche.",
+     "start": 56.425,
+     "end": 57.115
+    },
+    {
+     "word": "Cherche",
+     "start": 57.115,
+     "end": 57.528
+    },
+    {
+     "word": "encore.",
+     "start": 57.528,
+     "end": 57.94
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Rentre bien… mon grand.",
+   "start": 58.33,
+   "end": 59.79,
+   "words": [
+    {
+     "word": "Rentre",
+     "start": 58.33,
+     "end": 58.936
+    },
+    {
+     "word": "bien…",
+     "start": 58.936,
+     "end": 59.441
+    },
+    {
+     "word": "mon",
+     "start": 59.441,
+     "end": 59.557
+    },
+    {
+     "word": "grand.",
+     "start": 59.557,
+     "end": 59.79
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… ta mamie, elle t'appelle comment ?",
+   "start": 60.48,
+   "end": 62.63,
+   "words": [
+    {
+     "word": "Et",
+     "start": 60.48,
+     "end": 60.588
+    },
+    {
+     "word": "toi…",
+     "start": 60.588,
+     "end": 60.804
+    },
+    {
+     "word": "ta",
+     "start": 60.804,
+     "end": 60.905
+    },
+    {
+     "word": "mamie,",
+     "start": 60.905,
+     "end": 61.208
+    },
+    {
+     "word": "elle",
+     "start": 61.208,
+     "end": 61.467
+    },
+    {
+     "word": "t'appelle",
+     "start": 61.467,
+     "end": 62.048
+    },
+    {
+     "word": "comment ?",
+     "start": 62.048,
+     "end": 62.63
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu lui souffles ton prénom. B : tu fais comme si de rien n'était.",
+   "start": 63.17,
+   "end": 66.22,
+   "words": [
+    {
+     "word": "A :",
+     "start": 63.17,
+     "end": 63.535
+    },
+    {
+     "word": "tu",
+     "start": 63.535,
+     "end": 63.651
+    },
+    {
+     "word": "lui",
+     "start": 63.651,
+     "end": 63.824
+    },
+    {
+     "word": "souffles",
+     "start": 63.824,
+     "end": 64.288
+    },
+    {
+     "word": "ton",
+     "start": 64.288,
+     "end": 64.381
+    },
+    {
+     "word": "prénom.",
+     "start": 64.381,
+     "end": 64.6
+    },
+    {
+     "word": "B :",
+     "start": 64.6,
+     "end": 64.65
+    },
+    {
+     "word": "tu",
+     "start": 64.65,
+     "end": 64.748
+    },
+    {
+     "word": "fais",
+     "start": 64.748,
+     "end": 64.945
+    },
+    {
+     "word": "comme",
+     "start": 64.945,
+     "end": 65.191
+    },
+    {
+     "word": "si",
+     "start": 65.191,
+     "end": 65.332
+    },
+    {
+     "word": "de",
+     "start": 65.332,
+     "end": 65.474
+    },
+    {
+     "word": "rien",
+     "start": 65.474,
+     "end": 65.757
+    },
+    {
+     "word": "n'était.",
+     "start": 65.757,
+     "end": 66.22
+    }
+   ]
+  }
+ ]
+}

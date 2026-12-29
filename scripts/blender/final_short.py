@@ -65,7 +65,7 @@ def pendule(im, t, heures, y=235):
 
 
 def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix=(), jaune='', bpm=100, fps=24, hauteurs=(), y_choix=(1325, 1455), heures=()):
-    """hauteurs = [(t0, t1, y)] : sous-titres placés ailleurs pendant ces plans (jamais sur un visage : souvent entre le chiffre et la tête)."""
+    """hauteurs = [(t0, t1, y)] : sous-titres placés ailleurs pendant ces plans (jamais sur un visage : souvent entre le chiffre et la tête) ; y = 0 : pas de sous-titre."""
     tmp = tempfile.mkdtemp(); ST.ecrire(mixer(voix, D, bruits, ambiances, musiques, bpm), tmp + '/s.wav'); caps = json.load(open(captions))
     for c, d in zip(caps, caps[1:]):    # un « ouvrant en fin de légende appartient à la suivante
         if c['w'].rstrip().endswith('«'): c['w'] = c['w'].rstrip()[:-1].rstrip(); d['w'] = '« ' + d['w']
@@ -80,6 +80,7 @@ def assembler(src, voix, captions, sortie, D, bruits, ambiances, musiques, choix
         t = (n + .5) / fps; im = Image.frombytes('RGB', (W, H), b); c = [c for c in caps if c['s'] - .02 <= t < c['e'] + .10]
         if c:
             y = next((y for a, b, y in hauteurs if a - 1e-6 <= t < b), 1605 if vote[0] - .05 <= t < vote[1] else 1500); nb = sum(k[0] <= t < k[1] for k in choix); haut = min(y_choix[len(y_choix) - nb:], default=9e9)
+            if not y: pendule(im, t, heures); cartouches(im, t, choix, y_choix); o.stdin.write(im.tobytes()); n += 1; continue   # hauteur 0 : pas de sous-titre (la bulle à l'image dit déjà la phrase)
             if nb and abs(y - haut) < 125 or nb and haut < y < max(y_choix) + 125: y = haut - 140   # jamais derrière un bouton de vote
             sous_titre(im, c[-1]['w'], t - c[-1]['s'], J, y)
         pendule(im, t, heures); cartouches(im, t, choix, y_choix); o.stdin.write(im.tobytes()); n += 1

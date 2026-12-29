@@ -12,6 +12,7 @@
 - « jours », « euros »… perdent leur s tout seuls devant 0 et 1 (0 jour, 1 euro).
 - fois = 'secret' : étiquette « SECRET » (texte libre, | = à la ligne) ; couleur(texte) → (clair, foncé) ; clignote = [(t0, t1)] : elle s'allume et s'éteint.
 - Un pourcentage s'écrit « 98 % » (fois=False) ; roule(…, suffixe=' %') le fait défiler.
+- fois = 'pensee' (nuage rouge), 'pensee_b' (nuage blanc) ou 'dit' (bulle de parole) : | = à la ligne, ~mot = le mot s'efface (29/12, « Mamie penser »).
 - cles = [(t, texte), …] ; texte '' = caché. plages = [(t0, t1), …] : visible seulement là (sinon toujours).
 """
 import math
@@ -90,6 +91,29 @@ def dessiner_secret(txt, police, dossier, couleur=None, bandeau='SECRET', encre=
     return p, w / h
 
 
+def dessiner_pensee(txt, police, dossier, genre='pensee'):
+    """Bulle de PENSÉE (nuage + petits ronds qui descendent vers la tête). genre : 'pensee' rouge à texte blanc (celle qu'on suit), 'pensee_b' blanche à texte encre
+    (la foule), 'dit' : bulle de PAROLE blanche à pointe. | = à la ligne ; ~ devant une ligne = mot qui s'efface (~~ presque parti)."""
+    from PIL import Image, ImageDraw, ImageFont
+    p = os.path.join(dossier, f"{genre}_{''.join(c if c.isalnum() else '_%d_' % ord(c) for c in txt)}.png"); L = [(l.lstrip('~'), len(l) - len(l.lstrip('~'))) for l in txt.split('|')]; f = ImageFont.truetype(police, 132)
+    tw, th = max([f.getlength(l) for l, _ in L] + [190]), 146 * len(L); M = 92; w, h = int(tw + 2 * M + 60), int(th + 2 * M - 20 + 150); y1 = h - 150; fond, encre, pale = ('#e8203a', '#ffffff', ('#f58a98', '#ee5a6c')) if genre == 'pensee' else ('#ffffff', '#2b2470', ('#a8a4cc', '#dcdaee'))
+    if not os.path.exists(p):
+        im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cx, cy = w / 2, y1 / 2
+        if genre == 'dit': formes = lambda e: (d.rounded_rectangle([26 - e, 26 - e, w - 26 + e, y1 - 8 + e], 92, fill=C), d.polygon([(cx - 60 - e, y1 - 40), (cx + 44 + e, y1 - 40), (cx - 6, h - 40 + 1.9 * e)], fill=C))
+        else:   # nuage : ronds réguliers posés sur le tour d'un rectangle arrondi
+            R = 62; a, b = w / 2 - R - 20, y1 / 2 - R - 18; tour = 4 * (a + b); n = max(10, int(tour / 92)); P = []
+            for i in range(n):
+                q = tour * (i + .5) / n
+                for dx, dy, l in ((1, 0, 2 * a), (0, 1, 2 * b), (-1, 0, 2 * a), (0, -1, 2 * b)):
+                    if q <= l: P.append((cx + (-a + q if dx > 0 else a - q if dx < 0 else a * dy), cy + (-b + q if dy > 0 else b - q if dy < 0 else -b * dx))); break
+                    q -= l
+            formes = lambda e: ([d.ellipse([x - R - e, y - R - e, x + R + e, y + R + e], fill=C) for x, y in P], d.rounded_rectangle([cx - a - 20, cy - b - 20, cx + a + 20, cy + b + 20], 40, fill=C), [d.ellipse([cx + u - r - e, y1 + v - r - e, cx + u + r + e, y1 + v + r + e], fill=C) for u, v, r in ((-14, 48, 30), (10, 112, 17))])
+        C = '#2b2470'; formes(13); C = fond; formes(0)
+        for i, (l, k) in enumerate(L): d.text((cx, cy + 146 * (i - (len(L) - 1) / 2) - 4), l, font=f, fill=pale[k - 1] if k else encre, anchor='mm')
+        im.save(p)
+    return p, w / h, h / 560
+
+
 class Chiffres:
     def __init__(self, sc, cartes, repo, dossier='/tmp/chiffres', fps=24, taille=0.46, avance=0.0, couleur=None, bandeau='SECRET', encre='#2b2470'):
         self.encre = encre; self.sc, self.C, self.fps, self.taille = sc, cartes, fps, taille
@@ -98,7 +122,9 @@ class Chiffres:
         self.liste = []; self.couleur = couleur; self.bandeau = bandeau   # mot en haut des étiquettes (fois='secret')
 
     def _plan(self, txt, fois):
-        png, r = dessiner_secret(txt, self.police, self.dossier, self.couleur, self.bandeau, self.encre) if fois == 'secret' else dessiner(txt, self.police, self.dossier, fois, self.couleur)
+        k = 1
+        if fois in ('pensee', 'pensee_b', 'dit'): png, r, k = dessiner_pensee(txt, self.police, self.dossier, fois)
+        else: png, r = dessiner_secret(txt, self.police, self.dossier, self.couleur, self.bandeau, self.encre) if fois == 'secret' else dessiner(txt, self.police, self.dossier, fois, self.couleur)
         me = bpy.data.meshes.new('ch_' + txt); me.from_pydata([(-r / 2, 0, 0), (r / 2, 0, 0), (r / 2, 1, 0), (-r / 2, 1, 0)], [], [(0, 1, 2, 3)])
         uv = me.uv_layers.new()
         for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
@@ -109,14 +135,14 @@ class Chiffres:
         L = nt.links.new
         L(tx.outputs['Color'], em.inputs['Color']); L(tx.outputs['Alpha'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs['Surface'])
         me.materials.append(m); o = bpy.data.objects.new('ch_' + txt, me); self.sc.collection.objects.link(o)
-        o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False
+        o['k'] = k; o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False
         return o
 
-    def poser(self, nom, cles, haut=95, plages=None, taille=1.0, fois=True, pulse=(), clignote=()):
-        """haut = y (px du dessin) du sommet de la tête ; pulse = [(t0, t1)] : le chiffre bat (danger)."""
+    def poser(self, nom, cles, haut=95, plages=None, taille=1.0, fois=True, pulse=(), clignote=(), tremble=()):
+        """haut = y (px du dessin) du sommet de la tête ; pulse = [(t0, t1)] : le chiffre bat (danger) ; tremble = [(t0, t1)] : il tremblote (peur)."""
         ob = self.C._ob(nom); cles = sorted((t, str(v)) for t, v in cles)
         obs = {v: self._plan(v, fois) for v in {v for _, v in cles} if v}
-        self.liste.append(dict(ob=ob, cles=cles, obs=obs, haut=haut, plages=plages, taille=taille, pulse=pulse, clignote=clignote, ph=len(self.liste) * 1.7))
+        self.liste.append(dict(ob=ob, cles=cles, obs=obs, haut=haut, plages=plages, taille=taille, pulse=pulse, clignote=clignote, tremble=tremble, ph=len(self.liste) * 1.7))
 
     def maj(self, scene=None, *_):
         sc = scene or self.sc; t = (sc.frame_current - 1) / self.fps; cam = sc.camera
@@ -142,7 +168,8 @@ class Chiffres:
             pop = 1.0 if dt > 0.22 else (1 + 0.4 * (1 - dt / 0.22) ** 2 if rang > 1 else 0.3 + 0.7 * min(1, dt / 0.12) + 0.25 * math.sin(math.pi * dt / 0.22))
             if any(a <= t < b for a, b in c['pulse']):
                 pop *= 1 + 0.13 * max(0.0, math.sin(t * 2 * math.pi * 1.9)) ** 2
-            h1 = h * pop
+            if len(passe) > 1 and v.replace('~', '') == passe[-2][1].replace('~', ''): pop = 1.0   # le mot s'efface : la bulle ne saute pas
+            h1 = h * pop * c['obs'][v]['k']
             base = tete + haut_cam * (0.02 * d ** 0.5 + 0.018 * math.sin(t * 2.4 + c['ph'])) + (cp - tete).normalized() * 0.06
             base = base.lerp(cp, self.avance); h1 *= 1 - self.avance
             o = c['obs'][v]; q = M.inverted() @ base; demi = -q.z * math.tan(cam.data.angle_x / 2) if cam.data.sensor_fit != 'AUTO' or sc.render.resolution_x >= sc.render.resolution_y else -q.z * math.tan(cam.data.angle / 2) * sc.render.resolution_x / sc.render.resolution_y
@@ -154,7 +181,9 @@ class Chiffres:
                 h1 = max(h1 * .8, min(h1, dv * .97 - q.y)); base = base + haut_cam * min(0, dv * .97 - h1 - q.y)
             elif demi > 0:   # tête hors du cadre : pas de bout de chiffre qui dépasse au bord de l'image
                 o.scale = (0, 0, 0); continue
-            o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ Matrix.Diagonal((h1, h1, h1, 1))
+            tr = Matrix.Identity(4)
+            if any(a <= t < b for a, b in c['tremble']): base = base + (Rc @ Vector((math.sin(t * 61), math.sin(t * 47 + 1), 0))) * h1 * .012; tr = Matrix.Rotation(.022 * math.sin(t * 53), 4, 'Z')
+            o.matrix_world = Matrix.Translation(base) @ Rc.to_4x4() @ tr @ Matrix.Diagonal((h1, h1, h1, 1))
 
     def installer(self):
         bpy.app.handlers.frame_change_post.append(self.maj); self.maj(self.sc)
