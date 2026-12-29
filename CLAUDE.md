@@ -27,7 +27,9 @@ Si on ne comprend pas l'idée ET le danger, on refait le début.
 
 Avant tout script : écrire plusieurs histoires très courtes, éliminer celles qui ne tiennent pas, montrer à Bryan les 2 ou 3 meilleures
 en quelques phrases. Il choisit, puis viennent le script, les voix et les images. Le script entier, Claude le relit et le valide lui-même,
-sans le renvoyer à Bryan (29/12 : « Valide toi-même »). Les cinq questions pour trier (titre vrai au mot près, héros
+sans le renvoyer à Bryan (29/12 : « Valide toi-même »).
+**Shorts : Claude choisit aussi l'histoire** (Bryan, 29/12, 16 h 17 : « Je n'ai pas le temps de choisir les histoires, fais-le toi »), en la comparant à nos plus gros Shorts,
+puis tire une leçon de chaque sortie à 24 h (`docs/regles-shorts-ifstorm.md`, « Ce que disent nos 50 derniers Shorts »). Format : 55 à 75 s. Pour les longues, il choisit toujours. Les cinq questions pour trier (titre vrai au mot près, héros
 pas bête, répliques de vraies personnes…) sont au §0 de `docs/methode-longues-ifstorm.md`. Elles passent avant les autres règles d'écriture.
 
 ## Longues Ifstorm (13/12/2026)
