@@ -18,6 +18,6 @@
  },
  "ecoute": true,
  "voix_go": false,
- "fond_asset": "",
+ "fond_asset": "peur_fond.m4a",
  "fond_pret": true
 }
