@@ -1,1 +1,1 @@
-{"name": "peur_ch3", "dossier": "scripts/blender/exemples/peur/ch3", "rendus": {"G": [[4801, 4826], [4930, 5001]]}, "chunks": 4, "montage": "montage.json", "ech": 5, "debruit": "FAST", "machines": 2, "sans_montage": true, "prep": []}
+{"name": "peur_ch4", "dossier": "scripts/blender/exemples/peur/ch4", "rendus": {"G": [[3851, 3867]]}, "chunks": 1, "montage": "montage.json", "ech": 5, "debruit": "FAST", "machines": 1, "sans_montage": true, "prep": []}
