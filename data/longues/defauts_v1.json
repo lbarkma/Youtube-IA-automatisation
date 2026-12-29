@@ -168,12 +168,12 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Revenons à ce matin. Tu es en chaussettes sur ton palier, avec ta poubelle. La porte vient de claquer, et tu as encore perdu tes clés.",
+     "text": "Revenons à ce matin. Tu sors ta poubelle en chaussettes, la porte claque, et tu as encore perdu tes clés.",
      "voir": "toi, la poubelle à la main, une chaussette trouée, devant ta porte fermée"
     },
     {
      "who": "narr",
-     "text": "Heureusement, Malo a l'habitude. C'est ton meilleur ami, et il porte le double de tes clés autour du cou, comme une médaille.",
+     "text": "Heureusement, ton meilleur ami Malo porte ton double autour du cou.",
      "voir": "Malo monte l'escalier, la clé qui brille au bout d'une ficelle rouge"
     },
     {
@@ -188,12 +188,27 @@
     },
     {
      "who": "malo",
-     "text": "Et ton armoire, elle est toujours coincée ?",
+     "text": "Et ça, c'était scotché en bas.",
+     "voir": "Malo décolle un papier de son pouce et te le tend"
+    },
+    {
+     "who": "narr",
+     "text": "C'est ton propriétaire : « Deux mille euros de loyer, lundi à midi, ou je change la serrure. »",
+     "voir": "le papier, plein cadre, écrit au gros feutre rouge"
+    },
+    {
+     "who": "hero",
+     "text": "Au moins, j'aurai plus de clés à perdre.",
+     "voir": "toi, qui hausses les épaules ; Malo, la main sur le visage"
+    },
+    {
+     "who": "malo",
+     "text": "Et ton armoire ?",
      "voir": "il montre du pouce derrière lui"
     },
     {
      "who": "narr",
-     "text": "Ça fait neuf jours que tu essaies de la rentrer chez toi. Elle bloque l'escalier, et tout l'immeuble passe dessous à quatre pattes.",
+     "text": "Ça fait neuf jours que tu essaies de la rentrer, et tout l'immeuble passe dessous à quatre pattes.",
      "voir": "une grosse armoire en travers du palier ; une voisine passe dessous avec ses courses"
     },
     {
@@ -213,7 +228,7 @@
     },
     {
      "who": "narr",
-     "text": "Vous riez si fort que la porte d'en face s'ouvre, et ton voisin te tend une chaussette que tu avais perdue dans l'escalier. Elle est repassée.",
+     "text": "Vous riez si fort que ton voisin ouvre, et te tend une chaussette que tu avais perdue. Il l'a repassée.",
      "voir": "le voisin, chemise impeccable, la chaussette pliée en carré sur la main"
     },
     {
@@ -223,8 +238,8 @@
     },
     {
      "who": "narr",
-     "text": "Monsieur a vingt-deux ans. Il habite là depuis trois ans, et vous ne savez même pas son prénom.",
-     "voir": "le voisin passe sous l'armoire sans se froisser, et personne ne le regarde partir"
+     "text": "Monsieur a vingt-deux ans, il vit en face depuis trois ans, et vous ne savez pas son prénom. Lui, par contre, il entend tout.",
+     "voir": "le voisin referme sa porte tout doucement, et personne ne le regarde ; l'œilleton, un petit rond de lumière"
     }
    ]
   },
@@ -268,8 +283,8 @@
     },
     {
      "who": "narr",
-     "text": "Et là, ton propriétaire t'écrit : « Mes deux mille euros de loyer, lundi à midi, ou je change la serrure. »",
-     "voir": "l'écran de ton téléphone, plein cadre"
+     "text": "Et sans travail, ton loyer, tu peux l'oublier.",
+     "voir": "le papier du propriétaire dépasse de la poche de ton tablier"
     }
    ]
   },
@@ -294,7 +309,7 @@
     {
      "who": "hero",
      "text": "Malo, il me faut deux mille euros pour lundi. Alors huit mille en plus…",
-     "voir": "tu lui montres le message du propriétaire"
+     "voir": "tu déplies le papier du propriétaire"
     },
     {
      "who": "narr",
@@ -428,7 +443,7 @@
     },
     {
      "who": "hero",
-     "text": "J'ai vendu mon retard, Malo. Et ma méfiance avec. Quatre mille euros pour les deux !",
+     "text": "C'est fini, ça. La boutique derrière le camion, elle m'a acheté mon retard, et ma méfiance avec. Quatre mille euros !",
      "voir": "tu sors les billets qui restent"
     },
     {
@@ -481,7 +496,7 @@
     },
     {
      "who": "narr",
-     "text": "À la fin de la partie, vous êtes à égalité avec la table de Karim, et il reste une question.",
+     "text": "À la dernière question, vous êtes à égalité avec la table de Karim.",
      "voir": "le tableau des scores : 14 à 14 ; Karim fait craquer ses doigts"
     },
     {
@@ -541,7 +556,7 @@
     },
     {
      "who": "dame",
-     "text": "Les vôtres, ils partent dans la journée. J'ai un client qui les adore.",
+     "text": "Les deux premiers, ils sont déjà partis. J'ai un client qui veut tous les vôtres.",
      "voir": "sur l'étagère, deux ronds propres dans la poussière ; la dame essuie la place vide"
     },
     {
@@ -976,7 +991,7 @@
     },
     {
      "who": "dame",
-     "text": "Il attendait devant la porte à chaque fois. Vous ne m'avez jamais demandé qui c'était.",
+     "text": "Il est venu le mardi, et il m'a demandé de lui garder tous les vôtres. Vous ne m'avez jamais demandé qui c'était.",
      "voir": "la dame range son cahier"
     },
     {
@@ -986,7 +1001,7 @@
     },
     {
      "who": "dame",
-     "text": "Oui, pendant trente jours, c'est la page trois. Il faut rendre l'argent, et il faut que l'acheteur vienne ici, en personne, souffler dans les bocaux.",
+     "text": "Oui, pendant trente jours, c'est la page trois. L'acheteur vient ici, en personne, il souffle dans les bocaux, et vous lui rendez son argent.",
      "voir": "son doigt suit la ligne, tout en bas"
     },
     {
@@ -996,7 +1011,7 @@
     },
     {
      "who": "dame",
-     "text": "Alors il garde vos défauts pour toute la vie. On est au vingt-septième jour, donc ça se termine dimanche, à vingt heures, quand je ferme.",
+     "text": "Alors il garde vos défauts pour toute la vie. Et vos trente jours, ils se terminent dimanche, à vingt heures, quand je ferme.",
      "voir": "elle montre la grosse horloge, puis le calendrier, un dimanche entouré en rouge"
     }
    ]
@@ -1076,7 +1091,7 @@
     },
     {
      "who": "adrien",
-     "text": "Et quand on sort jamais, on met de l'argent de côté. Alors j'ai essayé ton retard. Et le premier soir où je suis arrivé en retard quelque part, on m'a demandé comment je m'appelais.",
+     "text": "Un soir, je t'ai entendu parler de la boutique. Et quand on sort jamais, on a de l'argent de côté. Alors j'ai essayé ton retard. Et le premier soir où je suis arrivé en retard quelque part, on m'a demandé comment je m'appelais.",
      "voir": "souvenir : Adrien dans la porte du café, essoufflé, Malo qui lui tire une chaise"
     },
     {
@@ -1127,7 +1142,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Comme tu n'y arriveras pas tout seul, tu appelles Malo. Il arrive en cinq minutes, avec Jade, et sans avoir fait ses lacets.",
+     "text": "Comme tu n'y arriveras pas tout seul, tu appelles Malo. Il arrive en cinq minutes, avec Jade, sans avoir fait ses lacets.",
      "voir": "Malo et Jade dans l'entrée, essoufflés"
     },
     {
@@ -1208,7 +1223,7 @@
    "lines": [
     {
      "who": "hero",
-     "text": "Mais oui, tu as raison ! Ses défauts, je les connais par cœur, c'étaient les miens. Il peut pas refuser un pari. Et il a toujours vingt minutes de retard.",
+     "text": "Attends… l'armoire ! C'est mes défauts, je les connais par cœur. Il peut pas refuser un pari. Et il a toujours vingt minutes de retard.",
      "voir": "tu te lèves, tu prends un feutre"
     },
     {
@@ -1258,12 +1273,12 @@
     },
     {
      "who": "malo",
-     "text": "Tu vas rendre le camion ?",
+     "text": "Tu laisses tomber le camion ?",
      "voir": "Malo, sans te regarder"
     },
     {
      "who": "hero",
-     "text": "Je vais rendre le camion.",
+     "text": "Je laisse tomber le camion.",
      "voir": "toi, la main sur le couvercle"
     }
    ]
@@ -1331,7 +1346,7 @@
   },
   {
    "set": "rue",
-   "lien": "il faut garder les huit mille euros jusqu'à dimanche, et le camion est juste en bas",
+   "lien": "il faut garder les huit mille euros jusqu'à dimanche, et le camion est juste devant ton travail",
    "cast": {
     "vendeur": "",
     "malo": "",
@@ -1340,7 +1355,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Mais en bas, le vendeur du camion est rentré de vacances, et il est en train d'enlever la pancarte.",
+     "text": "Ensuite, tu pars travailler avec ta boîte sous le bras. Et devant le café, le vendeur du camion est rentré de vacances, et il enlève la pancarte.",
      "voir": "le vendeur décolle le carton « À VENDRE »"
     },
     {
@@ -1355,7 +1370,7 @@
     },
     {
      "who": "narr",
-     "text": "La boîte est sous ton bras. Malo regarde l'endroit où il voulait faire la pâte.",
+     "text": "Malo regarde l'endroit où il voulait faire la pâte.",
      "voir": "la boîte sous ton bras ; le reflet de Malo dans la vitre du camion"
     },
     {
@@ -1891,7 +1906,7 @@
   },
   {
    "set": "rue",
-   "lien": "tu crois que le camion est vendu, mais en bas, il est toujours là",
+   "lien": "tu crois que le camion est vendu, mais devant le café, il est toujours là",
    "cast": {
     "vendeur": "",
     "hero": "",
@@ -1902,7 +1917,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Sauf que le samedi, le camion jaune est toujours là, et la pancarte aussi.",
+     "text": "Sauf que le samedi, devant le café, le camion jaune est toujours là, et la pancarte aussi.",
      "voir": "le camion, la pancarte recollée de travers"
     },
     {
