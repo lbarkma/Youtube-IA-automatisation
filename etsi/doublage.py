@@ -5,7 +5,7 @@
     … --dry-run                                                      → sans Claude ni ElevenLabs (texte français, voix muette)
 
 Le JSON : {"nom", "lang": "es", "minutage": chemin, "fond": chemin (musique + bruitages SANS voix, durée exacte de la vidéo),
-"voix": {rôle: F|FA|G|H|V|id}, "personnages": {rôle: "qui c'est"}, "lignes": traduction relue (facultatif : [texte, …] ou [{trad}, …])}.
+"voix": {rôle: F|FA|G|H|V|id}, "personnages": {rôle: "qui c'est"}, "lignes": traduction relue (facultatif : [texte, …] ou [{fr, trad}, …], « fr » bloque les voix si l'histoire a changé depuis)}.
 Facultatif : "robots": {rôle: dose} (même effet que la piste française, scripts/blender/voix_robot.py), "robots_sauf": [n° de réplique sans effet],
 "essai": [n° de réplique] (ne paie que ces répliques, pour choisir les voix), "ecoute": true (Whisper réécoute les voix nouvelles, sans crédit).
 "fond_pret": true si le fond sort de 6_longue.py (volume final, déjà baissé sous les voix) : seul le volume des voix est réglé.
@@ -23,6 +23,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -38,7 +39,8 @@ from .subtitles import build_srt
 from .utils import media_duration, run
 from .voice import EMOTIONS, get_voice, strip_emotion_tags
 
-LANGUES = {"es": "espagnol d'Amérique latine neutre (tuteo, jamais « vosotros » ni « vos »)"}
+LANGUES = {"es": "espagnol d'Amérique latine neutre (tuteo, jamais « vosotros » ni « vos »)",
+           "en": "anglais américain parlé, naturel, phrases courtes"}
 # Voix natives par langue. Choisies le 22/12 d'après leur fiche ElevenLabs, PAS ENCORE ÉCOUTÉES : à valider au 1er essai.
 VOIX = {"es": {
     "main": "YKUjKbMlejgvkOZlnnvt",   # Alejandro Ballesteros : Mexicain vif et chaleureux (narrateur + héros)
@@ -47,11 +49,19 @@ VOIX = {"es": {
     "G": "15bJsujCI3tcDWeoZsQP",      # Santiago : jeune Latino-Américain
     "H": "MS8Qo3Hvu9TAfl6zv8lS",      # Ernesto : homme, dessin animé
     "V": "w1rsvPqUG3rlqfR8qlTU",      # Lalo : grand-père
+}, "en": {   # 29/12, d'après leur fiche, PAS ENCORE ÉCOUTÉES
+    "main": "TX3LPaxmHKxFdv7VOQHJ",   # Liam : jeune Américain énergique, créateur vidéo (narrateur + héros)
+    "F": "vGfq3y2g8QTWjuUhrNYc",      # Yuria : jeune femme vive, pleine d'esprit
+    "FA": "8fwYhwfiWkLjR4FKLHSQ",     # Elise Hart : femme d'âge mûr, chaleureuse
+    "G": "6IwYbsNENZgAB1dtBZDp",      # Jett : jeune homme, un peu bagarreur
+    "H": "rLl4PSDTzX3VHL4wjSFI",      # Jesse : homme chaleureux, dessin animé
+    "V": "KTPVrSVAEUSJRClDzBw7",      # Cowboy Bob : homme âgé
 }}
 PRINCIPAUX = {"narr", "hero", "main"}
 ETIRE_MAX = 1.25        # accélération max d'une réplique (au-delà, la voix devient artificielle)
 CAR_PAR_S = 17.0        # débit estimé une fois la vitesse de base appliquée
-RESERVE_JOUR = 2900     # Short Ifstorm (~1 400) + Short Absurville (~1 500) à ne jamais bloquer
+COUT_CAR = 0.52         # crédits par caractère en eleven_v4, mesuré : 0,52 (« Dernier humain » es), 0,46 (« PEUR » fr)
+RESERVE_JOUR = 1500     # Short Ifstorm + Short Absurville (~2 900 caractères par jour) à ne jamais bloquer
 
 
 class Ligne(BaseModel):
@@ -106,10 +116,17 @@ def traduire(cfg: Config, lignes: list[dict], places: list[float], lang: str, pe
 
 
 def devis(textes: list[str], places: list[float], faites: int = 0) -> tuple[int, list[int]]:
-    """(crédits restant à payer, répliques trop longues pour leur créneau). 1 crédit par caractère, prix plein."""
+    """(crédits restant à payer, répliques trop longues pour leur créneau)."""
     longues = [i for i, (t, p) in enumerate(zip(textes, places))
                if len(strip_emotion_tags(t)) / CAR_PAR_S > p * ETIRE_MAX]
-    return sum(map(len, textes)) - faites, longues
+    return math.ceil((sum(map(len, textes)) - faites) * COUT_CAR), longues
+
+
+def perimees(lignes: list[dict], relu: list) -> list[int]:
+    """Répliques dont le texte français a changé depuis la traduction (lignes relues données avec leur « fr »)."""
+    def norme(s: str) -> str:
+        return re.sub(r"\W", "", strip_emotion_tags(s or "").lower())
+    return [x["n"] for x, r in zip(lignes, relu) if isinstance(r, dict) and r.get("fr") and norme(r["fr"]) != norme(x["text"])]
 
 
 def credits_ok(besoin: int, sub: dict, now: float | None = None) -> tuple[bool, str]:
@@ -292,10 +309,13 @@ def main(argv: list[str] | None = None) -> int:
 
     trad = out / f"{nom}.lignes.json"
     relu = Path(d["lignes"]) if d.get("lignes") else trad
+    vieilles: list[int] = []
     if relu.exists():
-        textes = [x["trad"] if isinstance(x, dict) else x for x in json.loads(relu.read_text(encoding="utf-8"))]
+        lu = json.loads(relu.read_text(encoding="utf-8"))
+        textes = [x["trad"] if isinstance(x, dict) else x for x in lu]
         if len(textes) != len(lignes):
             raise SystemExit(f"{relu} : {len(textes)} répliques pour {len(lignes)} dans le minutage.")
+        vieilles = perimees(lignes, lu)
     else:
         textes = [x["text"] for x in lignes] if a.dry_run else traduire(base, lignes, places, lang, d.get("personnages", {}))
     trad.write_text(json.dumps([{**x, "trad": t} for x, t in zip(lignes, textes)], ensure_ascii=False, indent=1), encoding="utf-8")
@@ -313,7 +333,9 @@ def main(argv: list[str] | None = None) -> int:
     neuves = [i for i, f in enumerate(fichiers) if not deja_payee(f)]
     paye = sum(len(t) for t, f in zip(textes, fichiers) if deja_payee(f))
     besoin, longues = devis(textes, places, paye)
-    bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} déjà payés)."]
+    bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} caractères déjà payés)."]
+    if vieilles:
+        bilan.append(f"Texte français modifié depuis la traduction, à retraduire : {vieilles}")
     if longues:
         bilan.append("Trop longues pour leur créneau (à raccourcir) : " + ", ".join(f"{lignes[i]['n']} ({lignes[i]['t']:.1f} s)" for i in longues))
     code = 0
@@ -323,7 +345,10 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"« fond » introuvable : {fond}")
         ok = True
         if not a.dry_run:
-            if longues and not d.get("forcer"):
+            if vieilles:
+                ok = False
+                bilan.append("STOP : la traduction ne correspond plus à l'histoire, aucune voix lancée.")
+            elif longues and not d.get("forcer"):
                 ok = False
                 bilan.append("STOP : raccourcir ces répliques avant de payer les voix.")
             elif besoin:

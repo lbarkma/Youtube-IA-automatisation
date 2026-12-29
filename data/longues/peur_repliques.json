@@ -1,0 +1,1766 @@
+[
+{
+"debut": 0.0,
+"fin": 3.11,
+"qui": "narr",
+"texte": "Et si tu faisais PEUR à toute la VILLE… sans savoir POURQUOI ?"
+},
+{
+"debut": 3.36,
+"fin": 9.05,
+"qui": "narr",
+"texte": "Lundi, huit heures. Tu descends du bus à Valbrume, et en trois secondes, les quarante personnes du marché s'arrêtent de parler."
+},
+{
+"debut": 9.3,
+"fin": 13.36,
+"qui": "narr",
+"texte": "Tu fais un petit coucou, pour être poli, et le marchand de fruits lève les mains en l'air."
+},
+{
+"debut": 13.61,
+"fin": 16.02,
+"qui": "marchand",
+"texte": "Prenez les melons ! Prenez la caisse ! Prenez mon beau-frère !"
+},
+{
+"debut": 16.27,
+"fin": 18.48,
+"qui": "hero",
+"texte": "Euh… je voulais juste dire bonjour."
+},
+{
+"debut": 18.73,
+"fin": 22.67,
+"qui": "narr",
+"texte": "Tu recules, tu te cognes dans le lampadaire, et comme toujours, tu t'excuses."
+},
+{
+"debut": 22.92,
+"fin": 23.9,
+"qui": "hero",
+"texte": "Oh, pardon."
+},
+{
+"debut": 24.15,
+"fin": 27.44,
+"qui": "narr",
+"texte": "Oui, tu dis pardon aux lampadaires. Dans ta famille, on est comme ça."
+},
+{
+"debut": 27.69,
+"fin": 34.53,
+"qui": "narr",
+"texte": "Et quand tu te retournes, il n'y a plus personne. Quarante personnes ont disparu, et il reste juste un monsieur qui revient en courant, parce qu'il a oublié son bébé."
+},
+{
+"debut": 34.78,
+"fin": 41.0,
+"qui": "narr",
+"texte": "Tu te dis que tu as peut-être un truc sur la figure, alors tu te regardes dans la vitre de la poste. Il n'y a pas de tache, et ta braguette est fermée."
+},
+{
+"debut": 41.25,
+"fin": 48.23,
+"qui": "narr",
+"texte": "C'est ton premier travail, tu as dix-neuf ans, et tu remplaces le facteur pendant deux semaines. Ta collègue Inès lève la tête, et elle devient blanche comme une enveloppe."
+},
+{
+"debut": 48.48,
+"fin": 49.15,
+"qui": "ines",
+"texte": "On a payé."
+},
+{
+"debut": 49.4,
+"fin": 50.23,
+"qui": "hero",
+"texte": "Payé quoi ?"
+},
+{
+"debut": 50.48,
+"fin": 52.35,
+"qui": "ines",
+"texte": "Tout. On a même payé décembre."
+},
+{
+"debut": 52.6,
+"fin": 53.57,
+"qui": "narr",
+"texte": "On est en octobre."
+},
+{
+"debut": 53.82,
+"fin": 57.32,
+"qui": "hero",
+"texte": "Moi, je viens remplacer Paul, celui qui s'est cassé la jambe. On m'a dit qu'il y avait un vélo."
+},
+{
+"debut": 57.57,
+"fin": 60.05,
+"qui": "ines",
+"texte": "Vous êtes revenu… pour distribuer le courrier ?"
+},
+{
+"debut": 60.3,
+"fin": 61.82,
+"qui": "hero",
+"texte": "Ben oui, je suis le facteur."
+},
+{
+"debut": 62.07,
+"fin": 64.96,
+"qui": "narr",
+"texte": "Elle te tend la sacoche, mais elle te la tend au bout d'un balai."
+},
+{
+"debut": 65.21,
+"fin": 69.3,
+"qui": "narr",
+"texte": "Trois cents boîtes aux lettres, c'est toute la ville, et tu as décidé d'être sympa avec chacune."
+},
+{
+"debut": 69.55,
+"fin": 75.18,
+"qui": "narr",
+"texte": "À la première maison, la porte s'ouvre avant que tu sonnes, et un monsieur te donne une montre, un grille-pain et son chat."
+},
+{
+"debut": 75.43,
+"fin": 77.71,
+"qui": "hero",
+"texte": "Mais non, monsieur, c'est moi qui apporte les choses !"
+},
+{
+"debut": 77.96,
+"fin": 85.3,
+"qui": "narr",
+"texte": "Devant l'école, un ballon roule jusqu'à toi. Tu tires comme un pied, il avance à deux à l'heure, et le gardien s'écarte poliment pour le laisser entrer."
+},
+{
+"debut": 85.55,
+"fin": 90.11,
+"qui": "narr",
+"texte": "Même Brutus, le chien qui a mordu les quatre facteurs d'avant, se couche sur le dos et fait le mort."
+},
+{
+"debut": 90.36,
+"fin": 96.39,
+"qui": "narr",
+"texte": "Et dans chaque maison, tu remarques la même chose bizarre. À l'entrée, il y a un cadre accroché, et il est retourné contre le mur."
+},
+{
+"debut": 96.64,
+"fin": 101.08,
+"qui": "narr",
+"texte": "Et quand tu remontes sur ton vélo, quelqu'un chuchote derrière un volet : « Il est revenu. Ça va recommencer. »"
+},
+{
+"debut": 101.33,
+"fin": 106.66,
+"qui": "narr",
+"texte": "Revenu ? Tu n'as jamais mis les pieds ici. Alors tu demandes au gendarme, parce qu'un gendarme, c'est payé pour ne pas avoir peur."
+},
+{
+"debut": 106.91,
+"fin": 108.9,
+"qui": "hero",
+"texte": "Bonjour. Pourquoi tout le monde a peur de moi ?"
+},
+{
+"debut": 109.15,
+"fin": 112.36,
+"qui": "gendarme",
+"texte": "Personne n'a peur de vous ! Qui a dit ça ? Donnez-moi son nom et je l'arrête !"
+},
+{
+"debut": 112.61,
+"fin": 114.12,
+"qui": "hero",
+"texte": "Mais vous, là, vous tremblez."
+},
+{
+"debut": 114.37,
+"fin": 116.82,
+"qui": "gendarme",
+"texte": "C'est le café. Il est très fort."
+},
+{
+"debut": 117.07,
+"fin": 118.19,
+"qui": "hero",
+"texte": "Vous n'avez pas de café."
+},
+{
+"debut": 118.44,
+"fin": 122.82,
+"qui": "gendarme",
+"texte": "C'est un test, c'est ça ? J'ai rien dit, moi ! En vingt ans, j'ai jamais rien dit à personne !"
+},
+{
+"debut": 123.07,
+"fin": 128.7,
+"qui": "narr",
+"texte": "Et le seul gendarme de Valbrume remonte sa vitre, verrouille ses portières, et met sa ceinture. La voiture n'a même pas démarré."
+},
+{
+"debut": 128.95,
+"fin": 132.5,
+"qui": "narr",
+"texte": "Le soir, tu rapportes ta sacoche, sauf qu'elle est plus pleine que ce matin."
+},
+{
+"debut": 132.75,
+"fin": 138.95,
+"qui": "narr",
+"texte": "Pendant ta tournée, des gens y ont glissé des enveloppes, sans timbre et sans adresse. Dessus, il y a juste deux mots : « Pour Lui »."
+},
+{
+"debut": 139.2,
+"fin": 140.07,
+"qui": "hero",
+"texte": "C'est qui, Lui ?"
+},
+{
+"debut": 140.32,
+"fin": 144.15,
+"qui": "narr",
+"texte": "Inès regarde l'enveloppe, puis elle te regarde, toi, et encore l'enveloppe."
+},
+{
+"debut": 144.4,
+"fin": 145.53,
+"qui": "ines",
+"texte": "C'est une question piège ?"
+},
+{
+"debut": 145.78,
+"fin": 150.84,
+"qui": "narr",
+"texte": "L'enveloppe n'est pas collée, et un billet de cinquante euros tombe par terre. Il y en a un dans chacune des trente enveloppes."
+},
+{
+"debut": 151.09,
+"fin": 156.33,
+"qui": "narr",
+"texte": "Sur la dernière, quelqu'un a écrit : « Abonnez-vous à la chaîne, sinon il va venir vérifier. » Fais-le quand même, on ne sait jamais."
+},
+{
+"debut": 156.58,
+"fin": 159.96,
+"qui": "hero",
+"texte": "Bon. Je sais pas à qui c'est, mais c'est pas à moi. Demain, je rends tout."
+},
+{
+"debut": 160.21,
+"fin": 163.73,
+"qui": "narr",
+"texte": "Inès ne répond pas, mais pour la première fois, elle baisse un peu le balai."
+},
+{
+"debut": 164.28,
+"fin": 168.98,
+"qui": "narr",
+"texte": "Ta chambre est juste au-dessus de la poste, alors tu montes et tu appelles ta mère, parce qu'il faut bien le raconter à quelqu'un."
+},
+{
+"debut": 169.23,
+"fin": 171.93,
+"qui": "hero",
+"texte": "Les gens ont peur de moi, maman. Un monsieur m'a donné son chat."
+},
+{
+"debut": 172.18,
+"fin": 174.86,
+"qui": "maman",
+"texte": "C'est ta coiffure. Je t'ai dit d'aller chez le coiffeur avant de partir."
+},
+{
+"debut": 175.11,
+"fin": 175.89,
+"qui": "hero",
+"texte": "Papa est rentré ?"
+},
+{
+"debut": 176.14,
+"fin": 180.67,
+"qui": "maman",
+"texte": "Non, il est en Grèce avec le camion. Il a perdu quarante minutes ce matin, il y avait une guêpe dans la cabine."
+},
+{
+"debut": 180.92,
+"fin": 188.9,
+"qui": "narr",
+"texte": "Ton père mesure un mètre quatre-vingt-dix, il porte une écharpe orange à pompons, il conduit un camion de trente-huit tonnes, et quand une guêpe entre dans la cabine, c'est lui qui sort."
+},
+{
+"debut": 189.15,
+"fin": 190.62,
+"qui": "maman",
+"texte": "Et c'est où, déjà, ton remplacement ?"
+},
+{
+"debut": 190.87,
+"fin": 191.55,
+"qui": "hero",
+"texte": "À Valbrume."
+},
+{
+"debut": 191.8,
+"fin": 194.17,
+"qui": "maman",
+"texte": "Jamais entendu parler. Allez, va chez le coiffeur."
+},
+{
+"debut": 194.42,
+"fin": 200.73,
+"qui": "narr",
+"texte": "Le lendemain, comme ta mère a souvent raison, tu t'assois chez le coiffeur de la place. Ses ciseaux tremblent tellement qu'ils font de la musique."
+},
+{
+"debut": 200.98,
+"fin": 202.88,
+"qui": "coiffeur",
+"texte": "Alors… comme la dernière fois ?"
+},
+{
+"debut": 203.13,
+"fin": 204.1,
+"qui": "hero",
+"texte": "Quelle dernière fois ?"
+},
+{
+"debut": 204.35,
+"fin": 206.67,
+"qui": "coiffeur",
+"texte": "Vous avez raison ! Il n'y a jamais eu de dernière fois !"
+},
+{
+"debut": 206.92,
+"fin": 210.38,
+"qui": "narr",
+"texte": "Au bout d'une heure, il a coupé un cheveu. Un seul, qu'il range dans du papier de soie."
+},
+{
+"debut": 210.63,
+"fin": 212.22,
+"qui": "coiffeur",
+"texte": "Vingt ans… et pas une ride."
+},
+{
+"debut": 212.47,
+"fin": 214.53,
+"qui": "hero",
+"texte": "Comment ça, vingt ans ? J'en ai dix-neuf."
+},
+{
+"debut": 214.78,
+"fin": 216.95,
+"qui": "coiffeur",
+"texte": "C'est offert ! Tout est offert ! Au revoir !"
+},
+{
+"debut": 217.2,
+"fin": 222.35,
+"qui": "narr",
+"texte": "Le gendarme aussi t'a parlé de vingt ans. Alors ce n'est pas ta coiffure, il s'est passé quelque chose ici, il y a vingt ans."
+},
+{
+"debut": 222.6,
+"fin": 228.96,
+"qui": "narr",
+"texte": "Comme personne ne veut t'en parler, tu commences par rendre les enveloppes. La première est pleine de farine, alors tu devines assez vite d'où elle vient."
+},
+{
+"debut": 229.21,
+"fin": 234.97,
+"qui": "narr",
+"texte": "À la boulangerie, douze clients se collent contre le mur pour te laisser passer. Derrière le comptoir, c'est Sandrine, la mère d'Inès."
+},
+{
+"debut": 235.22,
+"fin": 237.84,
+"qui": "sandrine",
+"texte": "Un croissant ? Dix croissants ? Vous voulez le four ?"
+},
+{
+"debut": 238.09,
+"fin": 240.47,
+"qui": "hero",
+"texte": "Non, merci. Je viens vous rendre vos cinquante euros."
+},
+{
+"debut": 240.72,
+"fin": 242.16,
+"qui": "sandrine",
+"texte": "C'est pas assez, c'est ça ?"
+},
+{
+"debut": 242.41,
+"fin": 245.3,
+"qui": "hero",
+"texte": "Mais si ! Enfin, non ! C'est à vous, je vous le rends !"
+},
+{
+"debut": 245.55,
+"fin": 247.25,
+"qui": "tom",
+"texte": "Maman, c'est lui qui a mangé l'ours ?"
+},
+{
+"debut": 247.5,
+"fin": 248.52,
+"qui": "sandrine",
+"texte": "Tom ! Derrière !"
+},
+{
+"debut": 248.77,
+"fin": 249.41,
+"qui": "hero",
+"texte": "Quel ours ?"
+},
+{
+"debut": 249.66,
+"fin": 252.31,
+"qui": "tom",
+"texte": "À l'école, ils disent que t'as mangé un ours. Avec les poils."
+},
+{
+"debut": 252.56,
+"fin": 254.25,
+"qui": "hero",
+"texte": "J'arrive même pas à finir un kebab."
+},
+{
+"debut": 254.5,
+"fin": 255.11,
+"qui": "tom",
+"texte": "Ah."
+},
+{
+"debut": 255.36,
+"fin": 258.65,
+"qui": "narr",
+"texte": "Tom a sept ans, et c'est la première personne de cette ville qui te regarde dans les yeux."
+},
+{
+"debut": 258.9,
+"fin": 263.81,
+"qui": "narr",
+"texte": "À ce moment-là, la porte s'ouvre et tout le monde respire, parce que c'est monsieur Vasseur, le maire."
+},
+{
+"debut": 264.06,
+"fin": 268.07,
+"qui": "narr",
+"texte": "Il pousse Tom pour passer, il ne s'excuse pas, et il prend un croissant sans payer."
+},
+{
+"debut": 268.32,
+"fin": 269.12,
+"qui": "hero",
+"texte": "Il paie pas, lui ?"
+},
+{
+"debut": 269.37,
+"fin": 274.01,
+"qui": "tom",
+"texte": "Non, jamais. Il a sauvé maman d'un feu, avant que je sois né. Il a même dit pardon à la porte avant de la casser."
+},
+{
+"debut": 274.26,
+"fin": 275.72,
+"qui": "hero",
+"texte": "Pardon à la porte ? Lui ?"
+},
+{
+"debut": 275.97,
+"fin": 280.59,
+"qui": "narr",
+"texte": "Le maire se retourne avec son grand sourire, il voit ta tête, et le croissant tombe par terre."
+},
+{
+"debut": 280.84,
+"fin": 282.23,
+"qui": "vasseur",
+"texte": "Vous… vous avez quel âge ?"
+},
+{
+"debut": 282.48,
+"fin": 283.44,
+"qui": "hero",
+"texte": "Dix-neuf ans."
+},
+{
+"debut": 283.69,
+"fin": 286.45,
+"qui": "vasseur",
+"texte": "Dix-neuf ans. Venez me voir à la mairie, ce soir. Tout seul."
+},
+{
+"debut": 287.0,
+"fin": 293.0,
+"qui": "narr",
+"texte": "Tu y vas, parce qu'enfin, quelqu'un veut bien te parler. Le maire ferme la porte à clé, et il pose une grosse enveloppe sur son bureau."
+},
+{
+"debut": 293.25,
+"fin": 297.41,
+"qui": "vasseur",
+"texte": "Il y a vingt mille euros là-dedans, et un bus dans dix minutes. Vous partez, et vous ne revenez jamais."
+},
+{
+"debut": 297.66,
+"fin": 300.68,
+"qui": "hero",
+"texte": "Vingt mille euros ? Mais pourquoi ? Qu'est-ce que je vous ai fait, à tous ?"
+},
+{
+"debut": 300.93,
+"fin": 306.34,
+"qui": "narr",
+"texte": "Le maire te regarde longtemps. Il croyait que tu étais venu pour lui, et il vient de comprendre que tu ne sais rien du tout."
+},
+{
+"debut": 306.59,
+"fin": 309.13,
+"qui": "vasseur",
+"texte": "Rien. Vous ne m'avez rien fait. Vous savez quoi ? Restez."
+},
+{
+"debut": 309.38,
+"fin": 314.12,
+"qui": "narr",
+"texte": "Tu repars sans les vingt mille euros, et sans ta réponse. Par la fenêtre, toute la place t'a vu sortir de chez lui."
+},
+{
+"debut": 314.37,
+"fin": 318.04,
+"qui": "narr",
+"texte": "Resté seul, le maire regarde les rideaux qui tremblent, et il a une idée."
+},
+{
+"debut": 318.29,
+"fin": 321.91,
+"qui": "vasseur",
+"texte": "Ils croient tous que c'est lui. Alors on va leur demander beaucoup plus cher."
+},
+{
+"debut": 322.16,
+"fin": 329.02,
+"qui": "narr",
+"texte": "Le lendemain matin, les gens ont encore plus peur que la veille, et tu ne comprends toujours pas pourquoi. Alors tu décides que ça va au moins servir à quelque chose."
+},
+{
+"debut": 329.27,
+"fin": 336.3,
+"qui": "narr",
+"texte": "Un gros 4x4 bloque le trottoir devant une poussette. Tu regardes juste la voiture, et le conducteur la pousse à la main, parce qu'il est trop pressé pour chercher ses clés."
+},
+{
+"debut": 336.55,
+"fin": 341.15,
+"qui": "narr",
+"texte": "Plus loin, les frères Morel, les deux gros bras de la ville, prennent le goûter d'un petit. Tu poses ton vélo."
+},
+{
+"debut": 341.4,
+"fin": 343.28,
+"qui": "morel",
+"texte": "On lui gardait ! On lui gardait au chaud !"
+},
+{
+"debut": 343.53,
+"fin": 344.28,
+"qui": "hero",
+"texte": "J'ai rien dit."
+},
+{
+"debut": 344.53,
+"fin": 349.66,
+"qui": "narr",
+"texte": "Ils rendent le goûter, ils ajoutent les leurs, et le plus grand se met à genoux pour refaire les lacets du petit."
+},
+{
+"debut": 349.91,
+"fin": 351.34,
+"qui": "hero",
+"texte": "Bon. Je pourrais m'habituer."
+},
+{
+"debut": 351.59,
+"fin": 356.38,
+"qui": "narr",
+"texte": "Et toi, si toute une ville avait peur de toi, tu partirais, ou tu en profiterais ? Dis-le en commentaire."
+},
+{
+"debut": 356.63,
+"fin": 362.39,
+"qui": "narr",
+"texte": "Sauf que tout le long de la rue, il y a des gens qui sortent leurs meubles pour les vendre. Et dès qu'ils te voient, ils te crient la même chose."
+},
+{
+"debut": 362.64,
+"fin": 365.27,
+"qui": "marchand",
+"texte": "Vous l'aurez dimanche, monsieur ! Je vous jure que vous l'aurez !"
+},
+{
+"debut": 365.52,
+"fin": 366.78,
+"qui": "hero",
+"texte": "J'aurai quoi, dimanche ?"
+},
+{
+"debut": 367.03,
+"fin": 372.87,
+"qui": "narr",
+"texte": "Il ne te reste plus qu'une maison, tout en haut de la rue, chez madame Rose. Elle a quatre-vingt-quatre ans, elle t'ouvre la porte, et elle ne crie pas."
+},
+{
+"debut": 373.12,
+"fin": 377.08,
+"qui": "rose",
+"texte": "Ah, c'est le nouveau facteur ! Entrez, entrez, vous allez attraper froid."
+},
+{
+"debut": 377.33,
+"fin": 383.16,
+"qui": "narr",
+"texte": "Tu es très content, jusqu'à ce qu'elle te serve le thé juste à côté de la tasse. Elle n'a pas peur de ta tête, parce qu'elle ne la voit pas."
+},
+{
+"debut": 383.41,
+"fin": 386.42,
+"qui": "rose",
+"texte": "Excusez-moi, je n'y vois presque plus rien. Vous êtes brun ?"
+},
+{
+"debut": 386.67,
+"fin": 388.83,
+"qui": "hero",
+"texte": "Oui, madame. Mais je suis de l'autre côté."
+},
+{
+"debut": 389.08,
+"fin": 392.57,
+"qui": "narr",
+"texte": "Dans sa cuisine, il fait douze degrés, alors elle garde son manteau."
+},
+{
+"debut": 392.82,
+"fin": 394.0,
+"qui": "hero",
+"texte": "Votre chauffage est en panne ?"
+},
+{
+"debut": 394.25,
+"fin": 400.58,
+"qui": "rose",
+"texte": "Non, je l'ai coupé. Avec ma retraite, c'est le chauffage ou l'enveloppe. Et il vaut mieux avoir froid que de voir Didier revenir."
+},
+{
+"debut": 400.83,
+"fin": 406.59,
+"qui": "narr",
+"texte": "Dans ta sacoche, il y a toujours les trente enveloppes, parce que personne n'a osé les reprendre. Et chacune, c'est le chauffage de quelqu'un."
+},
+{
+"debut": 406.84,
+"fin": 409.58,
+"qui": "hero",
+"texte": "Didier ? Mon père aussi, il s'appelle Didier. C'est qui, le vôtre ?"
+},
+{
+"debut": 409.83,
+"fin": 415.34,
+"qui": "rose",
+"texte": "Chut ! C'est interdit d'en parler ! Monsieur Vasseur dit que s'il nous entend, il commencera par notre maison."
+},
+{
+"debut": 415.59,
+"fin": 420.58,
+"qui": "narr",
+"texte": "Voilà pourquoi personne ne te répondait. Mais madame Rose est toute seule depuis longtemps, et elle a très envie de parler."
+},
+{
+"debut": 420.83,
+"fin": 427.21,
+"qui": "rose",
+"texte": "Il y a vingt ans, le soir du bal, Didier a mis le feu à la salle des fêtes, et il est parti avec la caisse. Il avait dix-neuf ans."
+},
+{
+"debut": 427.46,
+"fin": 434.61,
+"qui": "rose",
+"texte": "Depuis, il veut cinquante euros par maison, tous les mois, ou il revient brûler le reste. On porte tout à la mairie, et monsieur Vasseur le lui envoie."
+},
+{
+"debut": 434.86,
+"fin": 436.47,
+"qui": "hero",
+"texte": "Et dimanche, il se passe quoi ?"
+},
+{
+"debut": 436.72,
+"fin": 444.55,
+"qui": "rose",
+"texte": "Hier soir, monsieur Vasseur a téléphoné à tout le monde. Didier est revenu, il est passé le voir à la mairie, et maintenant, il veut mille euros par maison."
+},
+{
+"debut": 444.8,
+"fin": 448.18,
+"qui": "narr",
+"texte": "Sauf qu'hier soir, à la mairie, il n'y avait personne. À part toi."
+},
+{
+"debut": 448.43,
+"fin": 449.53,
+"qui": "hero",
+"texte": "Et il est comment, Didier ?"
+},
+{
+"debut": 449.78,
+"fin": 454.04,
+"qui": "rose",
+"texte": "Regardez, au mur. Monsieur Vasseur nous a donné sa photo à chacun, pour qu'on le reconnaisse."
+},
+{
+"debut": 454.29,
+"fin": 460.67,
+"qui": "narr",
+"texte": "C'est le même cadre que dans toutes les maisons, sauf que les autres l'avaient retourné avant de t'ouvrir. Tu t'approches, et sur la photo, c'est toi."
+},
+{
+"debut": 460.92,
+"fin": 468.06,
+"qui": "narr",
+"texte": "C'est ta tête, tes oreilles et ton sourire un peu bête. Voilà pourquoi ils ont peur. Pour eux, Didier est revenu, et en vingt ans, il n'a pas pris une ride."
+},
+{
+"debut": 468.31,
+"fin": 475.17,
+"qui": "narr",
+"texte": "Des Didier, il y en a plein. Mais sur la photo, il porte une écharpe orange à pompons. Et des Didier avec une écharpe orange à pompons, tu n'en connais qu'un."
+},
+{
+"debut": 475.42,
+"fin": 475.95,
+"qui": "hero",
+"texte": "Papa ?"
+},
+{
+"debut": 476.2,
+"fin": 482.87,
+"qui": "hero",
+"texte": "Madame Rose… Didier, c'est mon père. Je lui ressemble beaucoup. Hier soir, c'était moi, à la mairie, et je n'ai jamais demandé d'argent."
+},
+{
+"debut": 483.12,
+"fin": 487.85,
+"qui": "narr",
+"texte": "Elle avance une main vers ton visage, elle touche ton nez, tes oreilles, et elle la retire d'un coup."
+},
+{
+"debut": 488.1,
+"fin": 490.07,
+"qui": "rose",
+"texte": "Prenez le sucrier. Il est en argent."
+},
+{
+"debut": 490.32,
+"fin": 495.13,
+"qui": "narr",
+"texte": "Même elle, maintenant, elle a peur de toi. Alors tu te lèves pour partir, et tu te cognes dans la table."
+},
+{
+"debut": 495.38,
+"fin": 496.36,
+"qui": "hero",
+"texte": "Oh, pardon."
+},
+{
+"debut": 496.61,
+"fin": 498.31,
+"qui": "rose",
+"texte": "C'est à la table que vous dites pardon ?"
+},
+{
+"debut": 498.56,
+"fin": 500.98,
+"qui": "hero",
+"texte": "Oui. C'est une habitude, mon père fait pareil."
+},
+{
+"debut": 501.23,
+"fin": 505.43,
+"qui": "rose",
+"texte": "Je sais. Je l'ai eu dans ma classe. Il disait pardon au tableau quand il l'effaçait."
+},
+{
+"debut": 505.68,
+"fin": 508.59,
+"qui": "rose",
+"texte": "C'est vrai que pour quelqu'un qui brûle des maisons, c'est bizarre."
+},
+{
+"debut": 508.84,
+"fin": 518.58,
+"qui": "narr",
+"texte": "Dehors, tu réfléchis. Le maire a menti sur hier soir. Et Tom t'a raconté que le soir du feu, il avait dit pardon à la porte. Sauf que le maire, il ne dit pardon à personne. Ton père, si. Même aux tableaux."
+},
+{
+"debut": 519.13,
+"fin": 521.71,
+"qui": "narr",
+"texte": "Pour en être sûr, il y a quelqu'un de très simple à appeler."
+},
+{
+"debut": 521.96,
+"fin": 525.25,
+"qui": "papa",
+"texte": "Allô, mon grand ! Attends, je sors du camion, il y en a une qui est entrée."
+},
+{
+"debut": 525.5,
+"fin": 527.3,
+"qui": "hero",
+"texte": "Papa, c'est quoi, Valbrume ?"
+},
+{
+"debut": 527.55,
+"fin": 530.63,
+"qui": "narr",
+"texte": "Ton père ne répond pas. Tu entends juste les camions qui passent derrière lui."
+},
+{
+"debut": 530.88,
+"fin": 532.1,
+"qui": "papa",
+"texte": "Pourquoi tu me demandes ça ?"
+},
+{
+"debut": 532.35,
+"fin": 534.36,
+"qui": "hero",
+"texte": "Parce que j'y suis. Je remplace le facteur."
+},
+{
+"debut": 534.61,
+"fin": 537.86,
+"qui": "papa",
+"texte": "Sors de là tout de suite ! S'ils te reconnaissent, ils vont t'arrêter à ma place !"
+},
+{
+"debut": 538.11,
+"fin": 540.56,
+"qui": "hero",
+"texte": "Personne ne veut m'arrêter, papa. Ils ont tous peur de toi."
+},
+{
+"debut": 540.81,
+"fin": 542.67,
+"qui": "papa",
+"texte": "De moi ? Mais c'est moi qui ai peur d'eux !"
+},
+{
+"debut": 542.92,
+"fin": 544.2,
+"qui": "hero",
+"texte": "Raconte-moi le soir du bal."
+},
+{
+"debut": 544.45,
+"fin": 550.42,
+"qui": "narr",
+"texte": "Il y a vingt ans, ton père a ton âge. Le bal est fini, il est resté derrière la salle pour manger du gâteau, et il voit de la fumée."
+},
+{
+"debut": 550.67,
+"fin": 553.94,
+"qui": "narr",
+"texte": "À l'intérieur, quelqu'un tousse, et la porte est fermée à clé."
+},
+{
+"debut": 554.19,
+"fin": 555.42,
+"qui": "papa",
+"texte": "Oh là là… Pardon !"
+},
+{
+"debut": 555.67,
+"fin": 559.97,
+"qui": "narr",
+"texte": "La porte tombe, et il ressort avec une fille dans les bras. Elle est évanouie, mais elle respire."
+},
+{
+"debut": 560.22,
+"fin": 565.39,
+"qui": "narr",
+"texte": "Quand il relève la tête, monsieur Vasseur est là. C'est lui qui s'occupe de l'argent du bal, et il tient la caisse sous son bras."
+},
+{
+"debut": 565.64,
+"fin": 571.99,
+"qui": "vasseur",
+"texte": "C'est toi qui as cassé cette porte, Didier. Tout le monde va croire que le feu, c'est toi aussi, et tu iras en prison. Va-t'en, et ne reviens jamais."
+},
+{
+"debut": 572.24,
+"fin": 577.27,
+"qui": "narr",
+"texte": "Ton père a dix-neuf ans, et il le croit. Alors il court jusqu'à la route, et le premier qui s'arrête, c'est un camion."
+},
+{
+"debut": 577.52,
+"fin": 580.79,
+"qui": "papa",
+"texte": "Et voilà. Ça fait vingt ans que je me cache. Même ta mère ne le sait pas."
+},
+{
+"debut": 581.04,
+"fin": 583.16,
+"qui": "hero",
+"texte": "Et l'argent, papa ? Les cinquante euros par maison ?"
+},
+{
+"debut": 583.41,
+"fin": 584.09,
+"qui": "papa",
+"texte": "Quel argent ?"
+},
+{
+"debut": 584.34,
+"fin": 590.72,
+"qui": "narr",
+"texte": "Là, tu as tout compris. Le maire a volé la caisse, il a accusé ton père, et depuis vingt ans, c'est lui qui garde l'argent de toute la ville."
+},
+{
+"debut": 590.97,
+"fin": 595.54,
+"qui": "hero",
+"texte": "Papa… la fille du bal, je la connais. C'est Sandrine. Vasseur lui a raconté que c'était lui qui l'avait sauvée."
+},
+{
+"debut": 595.79,
+"fin": 596.45,
+"qui": "papa",
+"texte": "Elle va bien ?"
+},
+{
+"debut": 596.7,
+"fin": 598.73,
+"qui": "hero",
+"texte": "Oui. Elle a une boulangerie, et deux enfants."
+},
+{
+"debut": 598.98,
+"fin": 601.91,
+"qui": "narr",
+"texte": "Ton père ne dit plus rien. Tu l'entends juste se moucher dans son écharpe."
+},
+{
+"debut": 602.16,
+"fin": 604.02,
+"qui": "papa",
+"texte": "Et ils sont bons, ses croissants ?"
+},
+{
+"debut": 604.27,
+"fin": 605.17,
+"qui": "hero",
+"texte": "Très bons."
+},
+{
+"debut": 605.42,
+"fin": 610.3,
+"qui": "papa",
+"texte": "Bon. C'est bien, ça. Écoute, j'en ai pour quatre jours de route. Dimanche soir, je suis là."
+},
+{
+"debut": 610.55,
+"fin": 615.09,
+"qui": "narr",
+"texte": "Maintenant que tu connais la vérité, tu montes sur la fontaine, en plein marché, et tu la dis à tout le monde."
+},
+{
+"debut": 615.34,
+"fin": 621.86,
+"qui": "hero",
+"texte": "Écoutez-moi ! Je ne suis pas Didier, je suis son fils ! Il n'a pas mis le feu, et il n'a jamais reçu votre argent ! C'est le maire qui le garde !"
+},
+{
+"debut": 622.11,
+"fin": 625.94,
+"qui": "narr",
+"texte": "Le marchand de fruits baisse un peu les bras, et pendant deux secondes, tu crois que ça a marché."
+},
+{
+"debut": 626.19,
+"fin": 629.12,
+"qui": "vasseur",
+"texte": "Son fils. Vous avez entendu ? Didier nous a envoyé son fils."
+},
+{
+"debut": 629.37,
+"fin": 630.48,
+"qui": "marchand",
+"texte": "Il a fait un PETIT !"
+},
+{
+"debut": 630.73,
+"fin": 637.3,
+"qui": "vasseur",
+"texte": "Il voudrait qu'on se dispute entre nous. Moi, il y a vingt ans, je suis entré dans le feu pour sortir Sandrine. Et lui, regardez à qui il ressemble."
+},
+{
+"debut": 637.55,
+"fin": 644.84,
+"qui": "narr",
+"texte": "D'un côté, il y a l'homme qui a sauvé Sandrine. De l'autre, il y a toi, avec la tête de celui qui a tout brûlé. Toi aussi, à leur place, tu croirais le maire."
+},
+{
+"debut": 645.09,
+"fin": 649.41,
+"qui": "vasseur",
+"texte": "Dimanche, dix-huit heures, ici. Mille euros par maison, et il nous laissera tranquilles."
+},
+{
+"debut": 649.66,
+"fin": 654.21,
+"qui": "narr",
+"texte": "Il y a trois cents maisons, ça fait trois cent mille euros. Et si les gens vont payer, c'est à cause de ta tête."
+},
+{
+"debut": 654.46,
+"fin": 657.28,
+"qui": "narr",
+"texte": "Quand tu rentres à la poste, Inès t'attend, et elle a rangé le balai."
+},
+{
+"debut": 657.53,
+"fin": 662.83,
+"qui": "ines",
+"texte": "Ma mère est en train de vendre son four pour payer. Alors tu me regardes, et tu me dis si c'est vrai, ce que tu as crié."
+},
+{
+"debut": 663.08,
+"fin": 663.8,
+"qui": "hero",
+"texte": "C'est vrai."
+},
+{
+"debut": 664.05,
+"fin": 669.61,
+"qui": "ines",
+"texte": "Lundi, tu as eu mille cinq cents euros dans ta sacoche, et mardi, tu voulais les rendre. Un voleur, il ne rend pas."
+},
+{
+"debut": 669.86,
+"fin": 673.95,
+"qui": "hero",
+"texte": "Et mardi soir, le maire m'en a proposé vingt mille pour que je parte. J'y pense encore."
+},
+{
+"debut": 674.2,
+"fin": 676.86,
+"qui": "ines",
+"texte": "Vingt mille euros ? Pour un facteur ? Mais il a peur de quoi ?"
+},
+{
+"debut": 677.11,
+"fin": 678.05,
+"qui": "hero",
+"texte": "Oh, pardon."
+},
+{
+"debut": 678.3,
+"fin": 680.02,
+"qui": "ines",
+"texte": "Tu viens de t'excuser à un colis ?"
+},
+{
+"debut": 680.27,
+"fin": 683.84,
+"qui": "narr",
+"texte": "Et là, elle s'assoit à côté de toi. Ça y est, il y a une personne qui te croit."
+},
+{
+"debut": 684.09,
+"fin": 685.75,
+"qui": "hero",
+"texte": "On pourrait appeler la police d'une autre ville."
+},
+{
+"debut": 686.0,
+"fin": 691.799,
+"qui": "ines",
+"texte": "Avec quelles preuves ? Tes trente enveloppes ? Personne n'osera dire que c'est son écriture. Ils ont trop peur que ton père brûle leur maison."
+},
+{
+"debut": 692.349,
+"fin": 696.589,
+"qui": "ines",
+"texte": "Il faut convaincre maman. Si elle dit que ce n'était pas le maire, dans le feu, tout le monde la croira."
+},
+{
+"debut": 696.839,
+"fin": 702.209,
+"qui": "narr",
+"texte": "Alors le vendredi, vous allez voir Sandrine. Mais quand vous arrivez, deux messieurs sont déjà en train de sortir le four."
+},
+{
+"debut": 702.459,
+"fin": 706.939,
+"qui": "hero",
+"texte": "Madame, ce n'est pas le maire qui vous a sauvée. C'est mon père. Il a dit pardon à la porte avant de la casser."
+},
+{
+"debut": 707.189,
+"fin": 709.949,
+"qui": "sandrine",
+"texte": "C'est Tom qui t'a raconté ça. Il le raconte à tout le monde."
+},
+{
+"debut": 710.199,
+"fin": 713.399,
+"qui": "ines",
+"texte": "Maman, essaie de te souvenir. Est-ce que tu as vu son visage ?"
+},
+{
+"debut": 713.649,
+"fin": 718.209,
+"qui": "sandrine",
+"texte": "Non. J'ai entendu quelqu'un dire pardon, et quand j'ai ouvert les yeux, monsieur Vasseur me tenait la main."
+},
+{
+"debut": 718.459,
+"fin": 720.529,
+"qui": "hero",
+"texte": "Alors écoutez la voix de mon père. Je l'appelle."
+},
+{
+"debut": 720.779,
+"fin": 726.689,
+"qui": "sandrine",
+"texte": "Non. Je ne parlerai pas à celui qui m'a laissée dans les flammes. Dimanche, je paie, et après, je ne veux plus jamais te voir."
+},
+{
+"debut": 726.939,
+"fin": 732.469,
+"qui": "narr",
+"texte": "Le camion emporte le four, et à la place, il ne reste qu'un grand carré propre sur le mur. Tom va s'asseoir dedans."
+},
+{
+"debut": 732.719,
+"fin": 737.259,
+"qui": "narr",
+"texte": "Le samedi soir, vous cherchez encore une solution dans ta chambre, quand Inès entend du bruit en bas."
+},
+{
+"debut": 737.509,
+"fin": 738.849,
+"qui": "ines",
+"texte": "Viens voir. C'est le maire."
+},
+{
+"debut": 739.099,
+"fin": 745.649,
+"qui": "narr",
+"texte": "En bas, derrière la mairie, monsieur Vasseur charge des cartons dans une remorque, en cachette. Un carton s'ouvre, et des enveloppes tombent par terre."
+},
+{
+"debut": 745.899,
+"fin": 748.729,
+"qui": "hero",
+"texte": "Pour Lui. » Ce sont les enveloppes. Il les a toutes gardées !"
+},
+{
+"debut": 748.979,
+"fin": 754.169,
+"qui": "ines",
+"texte": "Vingt ans d'enveloppes… Bien sûr. S'il avait dépensé l'argent ici, tout le monde lui aurait demandé d'où il venait."
+},
+{
+"debut": 754.419,
+"fin": 759.889,
+"qui": "hero",
+"texte": "Et là, il les met dans sa voiture. Il s'en va, Inès. Demain soir, il prend les trois cent mille euros, et on ne le reverra jamais."
+},
+{
+"debut": 760.139,
+"fin": 762.459,
+"qui": "ines",
+"texte": "On descend, on crie, on réveille tout le monde !"
+},
+{
+"debut": 762.709,
+"fin": 766.729,
+"qui": "hero",
+"texte": "Jeudi, j'ai crié, et ils ont cru le maire. Il dira que c'est moi qui les ai mises là."
+},
+{
+"debut": 766.979,
+"fin": 770.579,
+"qui": "narr",
+"texte": "Alors tu réfléchis, et tu repenses à ces deux mots, sur les enveloppes."
+},
+{
+"debut": 770.829,
+"fin": 777.399,
+"qui": "hero",
+"texte": "Pour Lui. Le maire répète à tout le monde que cet argent est pour Didier. Et depuis jeudi, toute la ville sait que Didier, c'est mon père."
+},
+{
+"debut": 777.649,
+"fin": 778.159,
+"qui": "ines",
+"texte": "Et alors ?"
+},
+{
+"debut": 778.409,
+"fin": 784.609,
+"qui": "hero",
+"texte": "Alors demain, devant tout le monde, je viens le chercher à sa place. S'il me le donne, je le rends aux gens. Et s'il refuse, il va devoir expliquer pourquoi."
+},
+{
+"debut": 784.859,
+"fin": 789.479,
+"qui": "ines",
+"texte": "Ça marche seulement si tu fais vraiment peur. Si tu souris, il va te rire au nez. Vas-y, fais peur."
+},
+{
+"debut": 789.729,
+"fin": 790.629,
+"qui": "hero",
+"texte": "Bouh."
+},
+{
+"debut": 790.879,
+"fin": 792.389,
+"qui": "narr",
+"texte": "Le chat bâille."
+},
+{
+"debut": 792.639,
+"fin": 798.399,
+"qui": "ines",
+"texte": "Non. Tu ne fais rien, tu ne souris pas, et tu attends. C'est quand tu ne faisais rien, lundi, que j'ai eu envie de sauter par la fenêtre."
+},
+{
+"debut": 798.649,
+"fin": 799.699,
+"qui": "hero",
+"texte": "Désolé."
+},
+{
+"debut": 799.949,
+"fin": 803.349,
+"qui": "ines",
+"texte": "Et tu ne dis plus désolé ! Ni pardon ! À personne, même pas à un meuble !"
+},
+{
+"debut": 803.599,
+"fin": 809.559,
+"qui": "narr",
+"texte": "Tu fais un pas en arrière et tu te cognes le petit orteil dans l'armoire. Tu ouvres la bouche, Inès lève un doigt, et tu la refermes."
+},
+{
+"debut": 809.809,
+"fin": 812.519,
+"qui": "ines",
+"texte": "Voilà. Ça, ça fait très peur."
+},
+{
+"debut": 812.769,
+"fin": 816.309,
+"qui": "narr",
+"texte": "Au même moment, ton père roule vers Valbrume depuis trois jours, et il t'appelle."
+},
+{
+"debut": 816.559,
+"fin": 818.049,
+"qui": "papa",
+"texte": "J'ai fait demi-tour deux fois."
+},
+{
+"debut": 818.299,
+"fin": 819.909,
+"qui": "hero",
+"texte": "Tu n'es pas obligé de venir, papa."
+},
+{
+"debut": 820.159,
+"fin": 823.029,
+"qui": "papa",
+"texte": "Non mais deux fois, c'est bon. Ça veut dire que je suis dans le bon sens."
+},
+{
+"debut": 823.279,
+"fin": 826.709,
+"qui": "narr",
+"texte": "Derrière sa voix, tu entends un petit bruit. Ça fait bzzz."
+},
+{
+"debut": 826.959,
+"fin": 828.769,
+"qui": "hero",
+"texte": "Papa… il y a une guêpe avec toi ?"
+},
+{
+"debut": 829.019,
+"fin": 829.579,
+"qui": "papa",
+"texte": "Oui."
+},
+{
+"debut": 829.829,
+"fin": 830.719,
+"qui": "hero",
+"texte": "Et tu t'es arrêté ?"
+},
+{
+"debut": 830.969,
+"fin": 832.859,
+"qui": "papa",
+"texte": "Non. J'ai pas le temps, là. Mon fils m'attend."
+},
+{
+"debut": 833.409,
+"fin": 838.359,
+"qui": "narr",
+"texte": "Comme le maire l'a demandé, le dimanche soir, toute la ville fait la queue sur la place, avec mille euros par maison."
+},
+{
+"debut": 838.609,
+"fin": 846.339,
+"qui": "narr",
+"texte": "Au bout de la file, le maire remplit un grand sac de sport. Derrière lui, il y a sa voiture, avec la remorque, et le moteur tourne déjà. À la dernière enveloppe, il s'en va."
+},
+{
+"debut": 846.589,
+"fin": 849.469,
+"qui": "vasseur",
+"texte": "Merci, madame Rose. Je le lui envoie dès demain matin."
+},
+{
+"debut": 849.719,
+"fin": 854.419,
+"qui": "narr",
+"texte": "C'est là que tu arrives. Tu marches lentement, tu ne souris pas, et la foule s'écarte devant toi."
+},
+{
+"debut": 854.669,
+"fin": 859.049,
+"qui": "narr",
+"texte": "Tout se passe très bien, jusqu'au lampadaire. Celui de lundi. Tu te le prends en plein dans l'épaule."
+},
+{
+"debut": 859.299,
+"fin": 863.269,
+"qui": "narr",
+"texte": "Tout ton corps veut lui dire pardon, mais au premier rang, Inès secoue la tête."
+},
+{
+"debut": 863.519,
+"fin": 867.329,
+"qui": "narr",
+"texte": "Alors tu regardes le lampadaire sans rien dire. L'ampoule grésille, et elle s'éteint."
+},
+{
+"debut": 867.579,
+"fin": 869.059,
+"qui": "marchand",
+"texte": "Il a tué le lampadaire…"
+},
+{
+"debut": 869.309,
+"fin": 870.509,
+"qui": "hero",
+"texte": "Cet argent, il est pour qui ?"
+},
+{
+"debut": 870.759,
+"fin": 873.159,
+"qui": "vasseur",
+"texte": "Mais… pour vous. Pour votre père et vous."
+},
+{
+"debut": 873.409,
+"fin": 874.289,
+"qui": "hero",
+"texte": "Très bien. Donne."
+},
+{
+"debut": 874.539,
+"fin": 879.339,
+"qui": "narr",
+"texte": "Le maire regarde sa voiture, puis le sac. Il n'avait pas du tout prévu que tu viennes le chercher."
+},
+{
+"debut": 879.589,
+"fin": 883.499,
+"qui": "vasseur",
+"texte": "C'est que… je dois l'envoyer. Il faut que ça passe par la poste."
+},
+{
+"debut": 883.749,
+"fin": 884.729,
+"qui": "hero",
+"texte": "Je suis le facteur."
+},
+{
+"debut": 884.979,
+"fin": 891.179,
+"qui": "narr",
+"texte": "Toute la ville attend. S'il refuse, les gens vont comprendre que l'argent n'est pas pour Didier. Alors, très lentement, il te donne le sac."
+},
+{
+"debut": 891.429,
+"fin": 894.819,
+"qui": "narr",
+"texte": "Tu l'ouvres, et devant tout le monde, tu rends son enveloppe à madame Rose."
+},
+{
+"debut": 895.069,
+"fin": 896.669,
+"qui": "hero",
+"texte": "Tenez. Rallumez votre chauffage."
+},
+{
+"debut": 896.919,
+"fin": 900.539,
+"qui": "hero",
+"texte": "Et maintenant, je voudrais les autres. Les enveloppes des vingt dernières années. Elles sont où ?"
+},
+{
+"debut": 900.789,
+"fin": 903.709,
+"qui": "vasseur",
+"texte": "Je… je les ai envoyées ! À Didier ! Tous les mois !"
+},
+{
+"debut": 903.959,
+"fin": 905.639,
+"qui": "hero",
+"texte": "Bizarre. Qu'est-ce qu'il y a dans la remorque ?"
+},
+{
+"debut": 905.889,
+"fin": 910.919,
+"qui": "narr",
+"texte": "Tout le monde se tourne vers la remorque. Le maire n'essaie même pas de répondre, il saute dans sa voiture et il démarre."
+},
+{
+"debut": 911.169,
+"fin": 916.469,
+"qui": "narr",
+"texte": "Mais au bout de la rue, il y a deux énormes phares. C'est un camion de trente-huit tonnes, et il prend toute la largeur."
+},
+{
+"debut": 916.719,
+"fin": 921.129,
+"qui": "narr",
+"texte": "Le maire freine de toutes ses forces. La voiture s'arrête, sauf que la remorque, elle, continue."
+},
+{
+"debut": 921.379,
+"fin": 925.289,
+"qui": "narr",
+"texte": "Elle se renverse, et d'un seul coup, il neige des enveloppes sur toute la place."
+},
+{
+"debut": 925.539,
+"fin": 928.529,
+"qui": "tom",
+"texte": "Pour Lui »… « Pour Lui »… Il y a marqué « Pour Lui » partout !"
+},
+{
+"debut": 928.779,
+"fin": 931.009,
+"qui": "narr",
+"texte": "Sandrine en ramasse une. Elle est pleine de farine."
+},
+{
+"debut": 931.259,
+"fin": 935.109,
+"qui": "sandrine",
+"texte": "C'est la mienne. Elle date de Noël, il y a trois ans. Il ne l'a jamais envoyée."
+},
+{
+"debut": 935.359,
+"fin": 937.679,
+"qui": "rose",
+"texte": "Alors il est où, mon chauffage ? Dans sa remorque ?"
+},
+{
+"debut": 937.929,
+"fin": 941.879,
+"qui": "vasseur",
+"texte": "Attendez ! C'est quand même Didier qui a mis le feu ! Et il est là ! Il est dans le camion !"
+},
+{
+"debut": 942.129,
+"fin": 948.219,
+"qui": "narr",
+"texte": "La portière du camion s'ouvre, et toute la ville recule. Dans la lumière, on voit une silhouette d'un mètre quatre-vingt-dix, et des pompons."
+},
+{
+"debut": 948.469,
+"fin": 951.879,
+"qui": "papa",
+"texte": "Bonsoir… Je viens juste chercher mon fils. Je touche à rien."
+},
+{
+"debut": 952.129,
+"fin": 958.249,
+"qui": "narr",
+"texte": "C'est l'homme qui terrorise Valbrume depuis vingt ans. Et de tous les gens qui tremblent sur cette place, c'est lui qui tremble le plus."
+},
+{
+"debut": 958.499,
+"fin": 962.509,
+"qui": "narr",
+"texte": "Il recule pour laisser passer madame Rose, et il se cogne dans la porte de la boulangerie."
+},
+{
+"debut": 962.759,
+"fin": 963.629,
+"qui": "papa",
+"texte": "Oh, pardon."
+},
+{
+"debut": 963.879,
+"fin": 966.529,
+"qui": "narr",
+"texte": "Derrière lui, l'enveloppe tombe des mains de Sandrine."
+},
+{
+"debut": 966.779,
+"fin": 968.269,
+"qui": "sandrine",
+"texte": "Redites-le."
+},
+{
+"debut": 968.519,
+"fin": 971.949,
+"qui": "papa",
+"texte": "J'ai rien cassé, madame, je vous jure. Cette fois, j'ai rien cassé."
+},
+{
+"debut": 972.199,
+"fin": 974.759,
+"qui": "sandrine",
+"texte": "Ce que vous avez dit. À la porte."
+},
+{
+"debut": 975.009,
+"fin": 975.489,
+"qui": "papa",
+"texte": "…Pardon ?"
+},
+{
+"debut": 975.739,
+"fin": 978.879,
+"qui": "narr",
+"texte": "Elle ferme les yeux. C'est la voix qu'elle a entendue dans le feu, il y a vingt ans."
+},
+{
+"debut": 979.129,
+"fin": 979.999,
+"qui": "sandrine",
+"texte": "C'était lui."
+},
+{
+"debut": 980.249,
+"fin": 984.579,
+"qui": "sandrine",
+"texte": "Vingt ans que je te donne du pain. Je ne t'ai jamais entendu dire pardon une seule fois."
+},
+{
+"debut": 984.829,
+"fin": 987.089,
+"qui": "narr",
+"texte": "Ton père la regarde mieux, et il baisse enfin les mains."
+},
+{
+"debut": 987.339,
+"fin": 990.469,
+"qui": "papa",
+"texte": "C'est vous, la dame du bal. Vous toussiez beaucoup. Ça va mieux ?"
+},
+{
+"debut": 990.719,
+"fin": 991.959,
+"qui": "sandrine",
+"texte": "Oui. Ça va mieux."
+},
+{
+"debut": 992.209,
+"fin": 997.339,
+"qui": "narr",
+"texte": "Elle le serre dans ses bras, et lui, il ne sait pas quoi faire des siens, alors il lui tapote le dos comme à un camion."
+},
+{
+"debut": 997.589,
+"fin": 1002.959,
+"qui": "narr",
+"texte": "Par-dessus son épaule, il voit la remorque renversée. Au milieu des enveloppes, il y a une vieille caisse en métal rouge."
+},
+{
+"debut": 1003.209,
+"fin": 1005.859,
+"qui": "papa",
+"texte": "Ah, vous l'avez toujours, monsieur Vasseur, la caisse du bal !"
+},
+{
+"debut": 1006.109,
+"fin": 1012.389,
+"qui": "narr",
+"texte": "Tout le monde croyait que Didier l'avait volée. Le maire regarde la caisse, il regarde la ville, et il monte tout seul dans la voiture du gendarme."
+},
+{
+"debut": 1012.639,
+"fin": 1017.919,
+"qui": "gendarme",
+"texte": "Pendant vingt ans, j'ai rien dit, parce que j'avais peur pour ma maison. Mais là, monsieur Vasseur, j'ai deux ou trois questions."
+},
+{
+"debut": 1018.469,
+"fin": 1023.599,
+"qui": "narr",
+"texte": "Tout le monde veut serrer la main de ton père. Le marchand lui offre ses melons, et Tom lui demande quel goût ça a, l'ours."
+},
+{
+"debut": 1023.849,
+"fin": 1027.329,
+"qui": "narr",
+"texte": "Et à ce moment-là, une petite chose jaune et noire sort du camion."
+},
+{
+"debut": 1027.579,
+"fin": 1030.009,
+"qui": "papa",
+"texte": "ELLE EST LÀ ! ELLE M'A SUIVI DEPUIS LA GRÈCE !"
+},
+{
+"debut": 1030.259,
+"fin": 1032.219,
+"qui": "rose",
+"texte": "Qu'est-ce qui se passe ? Je ne vois rien, moi."
+},
+{
+"debut": 1032.469,
+"fin": 1034.529,
+"qui": "tom",
+"texte": "Il est monté sur le toit du camion. Il y a une guêpe."
+},
+{
+"debut": 1034.779,
+"fin": 1036.889,
+"qui": "rose",
+"texte": "C'est de lui qu'on a eu peur pendant vingt ans ?"
+},
+{
+"debut": 1037.139,
+"fin": 1045.499,
+"qui": "narr",
+"texte": "Le maire a tout avoué. Il avait volé la caisse, mis le feu pour le cacher, et fermé la salle à clé. Il ne savait pas que Sandrine rangeait encore au fond. Et quand ton père l'a sortie de là, il a eu son coupable."
+},
+{
+"debut": 1045.749,
+"fin": 1051.629,
+"qui": "narr",
+"texte": "Alors tu refais ta tournée avec toutes les enveloppes, et cette fois, il y a un nom sur chacune, parce que tout le monde a reconnu son écriture."
+},
+{
+"debut": 1051.879,
+"fin": 1057.689,
+"qui": "narr",
+"texte": "Les portes s'ouvrent encore avant que tu sonnes, mais maintenant, c'est pour te faire entrer. Le monsieur du premier jour te demande des nouvelles de son chat."
+},
+{
+"debut": 1057.939,
+"fin": 1062.879,
+"qui": "narr",
+"texte": "Brutus te voit, il se lève, il réfléchit, et il te mord. Tu n'as jamais été aussi content."
+},
+{
+"debut": 1063.129,
+"fin": 1065.069,
+"qui": "maman",
+"texte": "Alors, ils ont encore peur de toi, les gens ?"
+},
+{
+"debut": 1065.319,
+"fin": 1066.829,
+"qui": "hero",
+"texte": "Non, maman. C'est fini."
+},
+{
+"debut": 1067.079,
+"fin": 1068.799,
+"qui": "maman",
+"texte": "Tu vois. C'était la coiffure."
+},
+{
+"debut": 1069.049,
+"fin": 1074.369,
+"qui": "narr",
+"texte": "Tout en haut de la rue, madame Rose t'ouvre, et ses lunettes sont pleines de buée, parce qu'il fait enfin chaud dans sa cuisine."
+},
+{
+"debut": 1074.619,
+"fin": 1078.639,
+"qui": "narr",
+"texte": "Au mur, elle a gardé la photo de Didier. Elle a juste accroché un pompon orange dessus."
+},
+{
+"debut": 1078.889,
+"fin": 1080.119,
+"qui": "rose",
+"texte": "Il est reparti, votre père ?"
+},
+{
+"debut": 1080.369,
+"fin": 1084.449,
+"qui": "hero",
+"texte": "Non. Il est chez Sandrine, il remet le four. Ça fait trois fois qu'il dit pardon."
+},
+{
+"debut": 1084.699,
+"fin": 1085.499,
+"qui": "rose",
+"texte": "À Sandrine ?"
+},
+{
+"debut": 1085.749,
+"fin": 1086.619,
+"qui": "hero",
+"texte": "Non. Au four."
+},
+{
+"debut": 1086.869,
+"fin": 1091.229,
+"qui": "narr",
+"texte": "Tu redescends sur la place, et les quarante personnes du marché s'arrêtent de parler. Comme lundi dernier."
+},
+{
+"debut": 1091.479,
+"fin": 1094.759,
+"qui": "narr",
+"texte": "Tu fais un petit coucou, tu recules, et tu te cognes dans le lampadaire."
+},
+{
+"debut": 1095.009,
+"fin": 1095.989,
+"qui": "hero",
+"texte": "Oh, pardon."
+},
+{
+"debut": 1096.239,
+"fin": 1097.199,
+"qui": "marchand",
+"texte": "Il n'y a pas de mal !"
+}
+]

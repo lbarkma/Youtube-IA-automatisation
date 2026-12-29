@@ -1,0 +1,38 @@
+{
+ "nom": "peur",
+ "lang": "en",
+ "minutage": "data/longues/peur_repliques.json",
+ "lignes": "data/longues/peur_en.json",
+ "voix": {
+  "maman": "8fwYhwfiWkLjR4FKLHSQ",
+  "ines": "vGfq3y2g8QTWjuUhrNYc",
+  "sandrine": "QzgYVYSNBgksoEWDkpKt",
+  "rose": "5u41aNhyCU6hXOcjPPv0",
+  "tom": "Pt5YrLNyu6d2s3s4CVMg",
+  "papa": "rLl4PSDTzX3VHL4wjSFI",
+  "vasseur": "8z82LG47qQ2qjeeQB8lk",
+  "gendarme": "hU9xpIwLBrQ7ueYNjP7b",
+  "marchand": "q0IMILNRPxOgtBTS4taI",
+  "coiffeur": "hU1ratPhBTZNviWitzAh",
+  "morel": "6IwYbsNENZgAB1dtBZDp"
+ },
+ "essai": [
+  7,
+  111,
+  45,
+  209,
+  247,
+  103,
+  245,
+  152,
+  233,
+  28,
+  100,
+  55,
+  94
+ ],
+ "ecoute": true,
+ "voix_go": false,
+ "fond_asset": "",
+ "fond_pret": true
+}

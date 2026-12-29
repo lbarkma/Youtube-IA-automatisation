@@ -573,7 +573,18 @@ jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues
 Longue en chapitres (« Dernier humain ») : `6_longue.py` sort `repliques.json` et `fond.m4a` ; ajouter `"fond_pret": true` (le fond est déjà mixé).
 Ordre qui marche : 1) texte écrit au débit réel (13 à 16 caractères par seconde selon la voix, pas 17) ; 2) `"essai": [une réplique par personnage]`
 + `"ecoute": true` ; 3) toutes les voix ; 4) reprendre seulement les répliques signalées (> ×1,25 ou mal comprises), les autres ne sont jamais repayées.
-Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), la moitié du devis.
+Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), soit 0,52 crédit par caractère. Le devis de l'outil en tient compte depuis le 29/12.
+
+### Anglais ET espagnol maison sur chaque longue (29/12, demande de Bryan : la piste anglaise automatique est « nulle »)
+
+- Même outil, `"lang": "en"` ou `"es"`. Demandes prêtes pour « PEUR » : `data/longues/peur_doublage_en.json` et `peur_doublage_es.json`, à copier dans
+  `.github/doublage.json`. L'essai (une réplique par personnage) est déjà dedans : le retirer pour la piste entière.
+- Traductions en `[{"qui", "fr", "trad"}]`. Si l'histoire change, l'outil compare « fr » au nouveau minutage et refuse de payer les voix tant que
+  les répliques modifiées ne sont pas retraduites. Refaire donc `data/longues/peur_repliques.json` depuis les `minutage.json` des chapitres, puis relancer le devis.
+- Écrire sous 20,5 caractères par seconde de créneau (le narrateur français en dit 20 à 22), sinon la voix accélère.
+- **Ne pas laisser la piste automatique prendre la place** : YouTube la crée toute seule en anglais, et il faut la supprimer (Studio > Langues > Anglais >
+  Audio > Supprimer) avant de pouvoir ajouter la nôtre. Tout faire pendant que la vidéo est encore programmée.
+- Shorts tirés d'une longue : couper la piste espagnole aux mêmes endroits, n'enregistrer en anglais que les répliques gardées, ajouter les deux pistes au Short.
 
 ## 22. Passer un script de 10 à 16 minutes sans le délayer (26/12, « déteste » v1 → v2)
 

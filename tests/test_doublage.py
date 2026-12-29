@@ -27,7 +27,7 @@ def test_formats_de_minutage_et_creneaux():
 def test_credits_gardent_les_shorts_des_deux_chaines():
     sub = {"character_limit": 131000, "character_count": 0, "next_character_count_reset_unix": 30 * 86400}
     assert D.credits_ok(17000, sub, now=1)[0]
-    assert not D.credits_ok(17000, {**sub, "character_count": 30000}, now=1)[0]
+    assert not D.credits_ok(17000, {**sub, "character_count": 80000}, now=1)[0]
 
 
 def test_piste_a_la_duree_exacte_de_la_video(tmp_path, monkeypatch):
@@ -88,3 +88,20 @@ def test_fond_pret_ne_touche_pas_au_fond(tmp_path):
         run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "4", "-i", src, "-t", "3", w])
     assert abs(D.lufs(fin) - D.lufs(avant)) < 0.5
     assert abs(D.lufs(final) + 14) < 1.5
+
+
+def test_anglais_pret_et_traduction_perimee_bloque_les_voix(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "x")
+    monkeypatch.setattr(D, "get_voice", lambda *a: (_ for _ in ()).throw(AssertionError("voix lancée")))
+    p, trad = _demande(tmp_path), tmp_path / "trad.json"
+    trad.write_text(json.dumps([{"fr": "Dans cette ville, tout s'inverse à minuit !", "trad": "In this town, midnight flips everything."},
+                                {"fr": "Mon ancien ballon !", "trad": "My balloon!"}, {"trad": "Three."}]))
+    p.write_text(json.dumps({**json.loads(p.read_text()), "lang": "en", "lignes": str(trad)}))
+    assert D.main([str(p), str(tmp_path / "o"), "--voix"]) == 1
+    assert "à retraduire : [1]" in (tmp_path / "o/essai_en.bilan.md").read_text()
+    assert set(D.VOIX["en"]) == set(D.VOIX["es"])
+
+
+def test_balise_avec_tirets_retiree():
+    assert D.strip_emotion_tags("[matter-of-fact] No, never.") == "No, never."
