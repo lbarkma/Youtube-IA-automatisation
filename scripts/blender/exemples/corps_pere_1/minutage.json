@@ -1,0 +1,1223 @@
+{
+ "duration": 61.58,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu te réveillais dans le corps de ton PÈRE… le jour où tu l'as traité de RATÉ ?",
+   "start": 0.0,
+   "end": 3.81,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.145
+    },
+    {
+     "word": "si",
+     "start": 0.145,
+     "end": 0.289
+    },
+    {
+     "word": "tu",
+     "start": 0.289,
+     "end": 0.434
+    },
+    {
+     "word": "te",
+     "start": 0.434,
+     "end": 0.548
+    },
+    {
+     "word": "réveillais",
+     "start": 0.548,
+     "end": 1.121
+    },
+    {
+     "word": "dans",
+     "start": 1.121,
+     "end": 1.35
+    },
+    {
+     "word": "le",
+     "start": 1.35,
+     "end": 1.478
+    },
+    {
+     "word": "corps",
+     "start": 1.478,
+     "end": 1.8
+    },
+    {
+     "word": "de",
+     "start": 1.8,
+     "end": 1.928
+    },
+    {
+     "word": "ton",
+     "start": 1.928,
+     "end": 2.008
+    },
+    {
+     "word": "PÈRE…",
+     "start": 2.008,
+     "end": 2.14
+    },
+    {
+     "word": "le",
+     "start": 2.14,
+     "end": 2.268
+    },
+    {
+     "word": "jour",
+     "start": 2.268,
+     "end": 2.523
+    },
+    {
+     "word": "où",
+     "start": 2.523,
+     "end": 2.651
+    },
+    {
+     "word": "tu",
+     "start": 2.651,
+     "end": 2.766
+    },
+    {
+     "word": "l'as",
+     "start": 2.766,
+     "end": 2.998
+    },
+    {
+     "word": "traité",
+     "start": 2.998,
+     "end": 3.346
+    },
+    {
+     "word": "de",
+     "start": 3.346,
+     "end": 3.462
+    },
+    {
+     "word": "RATÉ ?",
+     "start": 3.462,
+     "end": 3.81
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Quatre heures trente. Le réveil sonne.",
+   "start": 4.0,
+   "end": 5.51,
+   "words": [
+    {
+     "word": "Quatre",
+     "start": 4.0,
+     "end": 4.247
+    },
+    {
+     "word": "heures",
+     "start": 4.247,
+     "end": 4.495
+    },
+    {
+     "word": "trente.",
+     "start": 4.495,
+     "end": 4.783
+    },
+    {
+     "word": "Le",
+     "start": 4.783,
+     "end": 4.887
+    },
+    {
+     "word": "réveil",
+     "start": 4.887,
+     "end": 5.198
+    },
+    {
+     "word": "sonne.",
+     "start": 5.198,
+     "end": 5.51
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Aïe, mon dos ! … C'est quoi, cette voix ?!",
+   "start": 5.65,
+   "end": 8.5,
+   "words": [
+    {
+     "word": "Aïe,",
+     "start": 5.65,
+     "end": 6.25
+    },
+    {
+     "word": "mon",
+     "start": 6.25,
+     "end": 6.513
+    },
+    {
+     "word": "dos ! …",
+     "start": 6.513,
+     "end": 6.95
+    },
+    {
+     "word": "C'est",
+     "start": 7.089,
+     "end": 7.294
+    },
+    {
+     "word": "quoi,",
+     "start": 7.294,
+     "end": 7.499
+    },
+    {
+     "word": "cette",
+     "start": 7.499,
+     "end": 7.916
+    },
+    {
+     "word": "voix ?!",
+     "start": 7.916,
+     "end": 8.5
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Dans sa poche, il y a une liste. Loyer. Chauffage. Et « son voyage : quatre cents euros ». Le tien.",
+   "start": 8.69,
+   "end": 13.84,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 8.69,
+     "end": 8.964
+    },
+    {
+     "word": "sa",
+     "start": 8.964,
+     "end": 9.101
+    },
+    {
+     "word": "poche,",
+     "start": 9.101,
+     "end": 9.513
+    },
+    {
+     "word": "il",
+     "start": 9.513,
+     "end": 9.705
+    },
+    {
+     "word": "y",
+     "start": 9.705,
+     "end": 9.801
+    },
+    {
+     "word": "a",
+     "start": 9.801,
+     "end": 9.897
+    },
+    {
+     "word": "une",
+     "start": 9.897,
+     "end": 10.035
+    },
+    {
+     "word": "liste.",
+     "start": 10.035,
+     "end": 10.311
+    },
+    {
+     "word": "Loyer.",
+     "start": 10.311,
+     "end": 10.782
+    },
+    {
+     "word": "Chauffage.",
+     "start": 10.782,
+     "end": 11.376
+    },
+    {
+     "word": "Et «",
+     "start": 11.376,
+     "end": 11.456
+    },
+    {
+     "word": "son",
+     "start": 11.496,
+     "end": 11.615
+    },
+    {
+     "word": "voyage :",
+     "start": 11.615,
+     "end": 11.855
+    },
+    {
+     "word": "quatre",
+     "start": 11.855,
+     "end": 12.35
+    },
+    {
+     "word": "cents",
+     "start": 12.35,
+     "end": 12.763
+    },
+    {
+     "word": "euros ».",
+     "start": 12.763,
+     "end": 13.424
+    },
+    {
+     "word": "Le",
+     "start": 13.424,
+     "end": 13.543
+    },
+    {
+     "word": "tien.",
+     "start": 13.543,
+     "end": 13.84
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Six heures, à l'entrepôt.",
+   "start": 14.13,
+   "end": 15.33,
+   "words": [
+    {
+     "word": "Six",
+     "start": 14.13,
+     "end": 14.314
+    },
+    {
+     "word": "heures,",
+     "start": 14.314,
+     "end": 14.745
+    },
+    {
+     "word": "à",
+     "start": 14.745,
+     "end": 14.793
+    },
+    {
+     "word": "l'entrepôt.",
+     "start": 14.793,
+     "end": 15.33
+    }
+   ]
+  },
+  {
+   "who": "chef",
+   "text": "Deux minutes de retard ! T'es vraiment bon à rien, toi !",
+   "start": 15.42,
+   "end": 17.9,
+   "words": [
+    {
+     "word": "Deux",
+     "start": 15.42,
+     "end": 15.703
+    },
+    {
+     "word": "minutes",
+     "start": 15.703,
+     "end": 16.198
+    },
+    {
+     "word": "de",
+     "start": 16.198,
+     "end": 16.339
+    },
+    {
+     "word": "retard !",
+     "start": 16.339,
+     "end": 16.636
+    },
+    {
+     "word": "T'es",
+     "start": 16.636,
+     "end": 16.826
+    },
+    {
+     "word": "vraiment",
+     "start": 16.826,
+     "end": 17.205
+    },
+    {
+     "word": "bon",
+     "start": 17.205,
+     "end": 17.347
+    },
+    {
+     "word": "à",
+     "start": 17.347,
+     "end": 17.4
+    },
+    {
+     "word": "rien,",
+     "start": 17.4,
+     "end": 17.663
+    },
+    {
+     "word": "toi !",
+     "start": 17.663,
+     "end": 17.9
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu serres les poings. Tu vas lui répondre.",
+   "start": 18.04,
+   "end": 19.99,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 18.04,
+     "end": 18.172
+    },
+    {
+     "word": "serres",
+     "start": 18.172,
+     "end": 18.567
+    },
+    {
+     "word": "les",
+     "start": 18.567,
+     "end": 18.765
+    },
+    {
+     "word": "poings.",
+     "start": 18.765,
+     "end": 19.02
+    },
+    {
+     "word": "Tu",
+     "start": 19.02,
+     "end": 19.147
+    },
+    {
+     "word": "vas",
+     "start": 19.147,
+     "end": 19.337
+    },
+    {
+     "word": "lui",
+     "start": 19.337,
+     "end": 19.528
+    },
+    {
+     "word": "répondre.",
+     "start": 19.528,
+     "end": 19.99
+    }
+   ]
+  },
+  {
+   "who": "chef",
+   "text": "Quoi ? T'as un problème ? La porte est là.",
+   "start": 20.13,
+   "end": 21.73,
+   "words": [
+    {
+     "word": "Quoi ?",
+     "start": 20.13,
+     "end": 20.509
+    },
+    {
+     "word": "T'as",
+     "start": 20.509,
+     "end": 20.668
+    },
+    {
+     "word": "un",
+     "start": 20.668,
+     "end": 20.747
+    },
+    {
+     "word": "problème ?",
+     "start": 20.747,
+     "end": 21.142
+    },
+    {
+     "word": "La",
+     "start": 21.142,
+     "end": 21.232
+    },
+    {
+     "word": "porte",
+     "start": 21.232,
+     "end": 21.457
+    },
+    {
+     "word": "est",
+     "start": 21.457,
+     "end": 21.592
+    },
+    {
+     "word": "là.",
+     "start": 21.592,
+     "end": 21.73
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, tu repenses à la liste.",
+   "start": 21.97,
+   "end": 23.62,
+   "words": [
+    {
+     "word": "Et",
+     "start": 21.97,
+     "end": 22.119
+    },
+    {
+     "word": "là,",
+     "start": 22.119,
+     "end": 22.343
+    },
+    {
+     "word": "tu",
+     "start": 22.343,
+     "end": 22.478
+    },
+    {
+     "word": "repenses",
+     "start": 22.478,
+     "end": 23.02
+    },
+    {
+     "word": "à",
+     "start": 23.02,
+     "end": 23.088
+    },
+    {
+     "word": "la",
+     "start": 23.088,
+     "end": 23.221
+    },
+    {
+     "word": "liste.",
+     "start": 23.221,
+     "end": 23.62
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "Non, chef.",
+   "start": 24.01,
+   "end": 24.74,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 24.01,
+     "end": 24.342
+    },
+    {
+     "word": "chef.",
+     "start": 24.342,
+     "end": 24.74
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À midi, les autres vont manger dehors. Dans son sac, il y a une pomme.",
+   "start": 25.18,
+   "end": 28.55,
+   "words": [
+    {
+     "word": "À",
+     "start": 25.18,
+     "end": 25.256
+    },
+    {
+     "word": "midi,",
+     "start": 25.256,
+     "end": 25.638
+    },
+    {
+     "word": "les",
+     "start": 25.638,
+     "end": 25.849
+    },
+    {
+     "word": "autres",
+     "start": 25.849,
+     "end": 26.271
+    },
+    {
+     "word": "vont",
+     "start": 26.271,
+     "end": 26.553
+    },
+    {
+     "word": "manger",
+     "start": 26.553,
+     "end": 26.801
+    },
+    {
+     "word": "dehors.",
+     "start": 26.801,
+     "end": 27.09
+    },
+    {
+     "word": "Dans",
+     "start": 27.09,
+     "end": 27.323
+    },
+    {
+     "word": "son",
+     "start": 27.323,
+     "end": 27.497
+    },
+    {
+     "word": "sac,",
+     "start": 27.497,
+     "end": 27.729
+    },
+    {
+     "word": "il",
+     "start": 27.729,
+     "end": 27.889
+    },
+    {
+     "word": "y",
+     "start": 27.889,
+     "end": 27.968
+    },
+    {
+     "word": "a",
+     "start": 27.968,
+     "end": 28.048
+    },
+    {
+     "word": "une",
+     "start": 28.048,
+     "end": 28.216
+    },
+    {
+     "word": "pomme.",
+     "start": 28.216,
+     "end": 28.55
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Vingt heures. Tu rentres enfin, le dos en miettes. Et sur le canapé, il y a quelqu'un que tu connais bien. Toi.",
+   "start": 28.84,
+   "end": 34.77,
+   "words": [
+    {
+     "word": "Vingt",
+     "start": 28.84,
+     "end": 29.227
+    },
+    {
+     "word": "heures.",
+     "start": 29.227,
+     "end": 29.769
+    },
+    {
+     "word": "Tu",
+     "start": 29.769,
+     "end": 29.905
+    },
+    {
+     "word": "rentres",
+     "start": 29.905,
+     "end": 30.381
+    },
+    {
+     "word": "enfin,",
+     "start": 30.381,
+     "end": 30.789
+    },
+    {
+     "word": "le",
+     "start": 30.789,
+     "end": 30.95
+    },
+    {
+     "word": "dos",
+     "start": 30.95,
+     "end": 31.193
+    },
+    {
+     "word": "en",
+     "start": 31.193,
+     "end": 31.355
+    },
+    {
+     "word": "miettes.",
+     "start": 31.355,
+     "end": 31.864
+    },
+    {
+     "word": "Et",
+     "start": 31.864,
+     "end": 32.02
+    },
+    {
+     "word": "sur",
+     "start": 32.02,
+     "end": 32.253
+    },
+    {
+     "word": "le",
+     "start": 32.253,
+     "end": 32.408
+    },
+    {
+     "word": "canapé,",
+     "start": 32.408,
+     "end": 32.843
+    },
+    {
+     "word": "il",
+     "start": 32.843,
+     "end": 32.995
+    },
+    {
+     "word": "y",
+     "start": 32.995,
+     "end": 33.07
+    },
+    {
+     "word": "a",
+     "start": 33.07,
+     "end": 33.146
+    },
+    {
+     "word": "quelqu'un",
+     "start": 33.146,
+     "end": 33.619
+    },
+    {
+     "word": "que",
+     "start": 33.619,
+     "end": 33.776
+    },
+    {
+     "word": "tu",
+     "start": 33.776,
+     "end": 33.882
+    },
+    {
+     "word": "connais",
+     "start": 33.882,
+     "end": 34.235
+    },
+    {
+     "word": "bien.",
+     "start": 34.235,
+     "end": 34.487
+    },
+    {
+     "word": "Toi.",
+     "start": 34.487,
+     "end": 34.77
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Ah, t'es là. T'as encore raté mon match.",
+   "start": 35.01,
+   "end": 37.31,
+   "words": [
+    {
+     "word": "Ah,",
+     "start": 35.01,
+     "end": 35.365
+    },
+    {
+     "word": "t'es",
+     "start": 35.365,
+     "end": 35.729
+    },
+    {
+     "word": "là.",
+     "start": 35.729,
+     "end": 36.003
+    },
+    {
+     "word": "T'as",
+     "start": 36.003,
+     "end": 36.23
+    },
+    {
+     "word": "encore",
+     "start": 36.23,
+     "end": 36.57
+    },
+    {
+     "word": "raté",
+     "start": 36.57,
+     "end": 36.796
+    },
+    {
+     "word": "mon",
+     "start": 36.796,
+     "end": 36.968
+    },
+    {
+     "word": "match.",
+     "start": 36.968,
+     "end": 37.31
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Cette phrase, tu la connais. Et tu connais la suite.",
+   "start": 37.45,
+   "end": 40.06,
+   "words": [
+    {
+     "word": "Cette",
+     "start": 37.45,
+     "end": 37.792
+    },
+    {
+     "word": "phrase,",
+     "start": 37.792,
+     "end": 38.271
+    },
+    {
+     "word": "tu",
+     "start": 38.271,
+     "end": 38.418
+    },
+    {
+     "word": "la",
+     "start": 38.418,
+     "end": 38.565
+    },
+    {
+     "word": "connais.",
+     "start": 38.565,
+     "end": 39.152
+    },
+    {
+     "word": "Et",
+     "start": 39.152,
+     "end": 39.248
+    },
+    {
+     "word": "tu",
+     "start": 39.248,
+     "end": 39.344
+    },
+    {
+     "word": "connais",
+     "start": 39.344,
+     "end": 39.681
+    },
+    {
+     "word": "la",
+     "start": 39.681,
+     "end": 39.776
+    },
+    {
+     "word": "suite.",
+     "start": 39.776,
+     "end": 40.06
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Moi, je finirai jamais comme toi. T'es qu'un raté !",
+   "start": 40.3,
+   "end": 43.04,
+   "words": [
+    {
+     "word": "Moi,",
+     "start": 40.3,
+     "end": 40.583
+    },
+    {
+     "word": "je",
+     "start": 40.583,
+     "end": 40.719
+    },
+    {
+     "word": "finirai",
+     "start": 40.719,
+     "end": 41.196
+    },
+    {
+     "word": "jamais",
+     "start": 41.196,
+     "end": 41.604
+    },
+    {
+     "word": "comme",
+     "start": 41.604,
+     "end": 41.95
+    },
+    {
+     "word": "toi.",
+     "start": 41.95,
+     "end": 42.227
+    },
+    {
+     "word": "T'es",
+     "start": 42.227,
+     "end": 42.444
+    },
+    {
+     "word": "qu'un",
+     "start": 42.444,
+     "end": 42.715
+    },
+    {
+     "word": "raté !",
+     "start": 42.715,
+     "end": 43.04
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ce soir-là, il n'avait pas crié. Il avait juste demandé :",
+   "start": 43.68,
+   "end": 46.88,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 43.68,
+     "end": 43.871
+    },
+    {
+     "word": "soir-là,",
+     "start": 43.871,
+     "end": 44.636
+    },
+    {
+     "word": "il",
+     "start": 44.636,
+     "end": 44.78
+    },
+    {
+     "word": "n'avait",
+     "start": 44.78,
+     "end": 45.286
+    },
+    {
+     "word": "pas",
+     "start": 45.286,
+     "end": 45.502
+    },
+    {
+     "word": "crié.",
+     "start": 45.502,
+     "end": 45.849
+    },
+    {
+     "word": "Il",
+     "start": 45.849,
+     "end": 45.952
+    },
+    {
+     "word": "avait",
+     "start": 45.952,
+     "end": 46.21
+    },
+    {
+     "word": "juste",
+     "start": 46.21,
+     "end": 46.467
+    },
+    {
+     "word": "demandé :",
+     "start": 46.467,
+     "end": 46.88
+    }
+   ]
+  },
+  {
+   "who": "pere",
+   "text": "T'as mangé ?",
+   "start": 47.17,
+   "end": 47.71,
+   "words": [
+    {
+     "word": "T'as",
+     "start": 47.17,
+     "end": 47.366
+    },
+    {
+     "word": "mangé ?",
+     "start": 47.366,
+     "end": 47.71
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi, tu avais claqué la porte.",
+   "start": 48.35,
+   "end": 50.16,
+   "words": [
+    {
+     "word": "Et",
+     "start": 48.35,
+     "end": 48.492
+    },
+    {
+     "word": "toi,",
+     "start": 48.492,
+     "end": 48.776
+    },
+    {
+     "word": "tu",
+     "start": 48.776,
+     "end": 48.907
+    },
+    {
+     "word": "avais",
+     "start": 48.907,
+     "end": 49.235
+    },
+    {
+     "word": "claqué",
+     "start": 49.235,
+     "end": 49.628
+    },
+    {
+     "word": "la",
+     "start": 49.628,
+     "end": 49.761
+    },
+    {
+     "word": "porte.",
+     "start": 49.761,
+     "end": 50.16
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Maintenant, l'enveloppe est dans ta main. Quatre cents euros. Tout y est.",
+   "start": 50.6,
+   "end": 53.87,
+   "words": [
+    {
+     "word": "Maintenant,",
+     "start": 50.6,
+     "end": 51.244
+    },
+    {
+     "word": "l'enveloppe",
+     "start": 51.244,
+     "end": 51.772
+    },
+    {
+     "word": "est",
+     "start": 51.772,
+     "end": 51.916
+    },
+    {
+     "word": "dans",
+     "start": 51.916,
+     "end": 52.108
+    },
+    {
+     "word": "ta",
+     "start": 52.108,
+     "end": 52.214
+    },
+    {
+     "word": "main.",
+     "start": 52.214,
+     "end": 52.478
+    },
+    {
+     "word": "Quatre",
+     "start": 52.478,
+     "end": 52.814
+    },
+    {
+     "word": "cents",
+     "start": 52.814,
+     "end": 53.093
+    },
+    {
+     "word": "euros.",
+     "start": 53.093,
+     "end": 53.428
+    },
+    {
+     "word": "Tout",
+     "start": 53.428,
+     "end": 53.625
+    },
+    {
+     "word": "y",
+     "start": 53.625,
+     "end": 53.674
+    },
+    {
+     "word": "est.",
+     "start": 53.674,
+     "end": 53.87
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi… ton père, il dit quoi, à la place de « je t'aime » ?",
+   "start": 54.26,
+   "end": 57.09,
+   "words": [
+    {
+     "word": "Et",
+     "start": 54.26,
+     "end": 54.37
+    },
+    {
+     "word": "toi…",
+     "start": 54.37,
+     "end": 54.59
+    },
+    {
+     "word": "ton",
+     "start": 54.59,
+     "end": 54.745
+    },
+    {
+     "word": "père,",
+     "start": 54.745,
+     "end": 55.003
+    },
+    {
+     "word": "il",
+     "start": 55.003,
+     "end": 55.141
+    },
+    {
+     "word": "dit",
+     "start": 55.141,
+     "end": 55.349
+    },
+    {
+     "word": "quoi,",
+     "start": 55.349,
+     "end": 55.696
+    },
+    {
+     "word": "à",
+     "start": 55.696,
+     "end": 55.76
+    },
+    {
+     "word": "la",
+     "start": 55.76,
+     "end": 55.888
+    },
+    {
+     "word": "place",
+     "start": 55.888,
+     "end": 56.207
+    },
+    {
+     "word": "de «",
+     "start": 56.207,
+     "end": 56.356
+    },
+    {
+     "word": "je",
+     "start": 56.43,
+     "end": 56.579
+    },
+    {
+     "word": "t'aime » ?",
+     "start": 56.579,
+     "end": 57.09
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "A : tu lui racontes ta journée. B : tu lui demandes s'il a mangé.",
+   "start": 57.78,
+   "end": 60.78,
+   "words": [
+    {
+     "word": "A :",
+     "start": 57.78,
+     "end": 58.138
+    },
+    {
+     "word": "tu",
+     "start": 58.138,
+     "end": 58.255
+    },
+    {
+     "word": "lui",
+     "start": 58.255,
+     "end": 58.429
+    },
+    {
+     "word": "racontes",
+     "start": 58.429,
+     "end": 58.895
+    },
+    {
+     "word": "ta",
+     "start": 58.895,
+     "end": 58.958
+    },
+    {
+     "word": "journée.",
+     "start": 58.958,
+     "end": 59.21
+    },
+    {
+     "word": "B :",
+     "start": 59.21,
+     "end": 59.262
+    },
+    {
+     "word": "tu",
+     "start": 59.262,
+     "end": 59.369
+    },
+    {
+     "word": "lui",
+     "start": 59.369,
+     "end": 59.529
+    },
+    {
+     "word": "demandes",
+     "start": 59.529,
+     "end": 59.955
+    },
+    {
+     "word": "s'il",
+     "start": 59.955,
+     "end": 60.255
+    },
+    {
+     "word": "a",
+     "start": 60.255,
+     "end": 60.33
+    },
+    {
+     "word": "mangé.",
+     "start": 60.33,
+     "end": 60.78
+    }
+   ]
+  }
+ ]
+}

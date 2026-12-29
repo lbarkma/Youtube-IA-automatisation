@@ -200,3 +200,18 @@ Contrôles :
 - **Bras qui se croisent (28/12)** : deux persos à la même profondeur dont les bras se touchent se traversent, avec une coupe verticale nette. Avancer l'un des deux d'au moins 12 cm (`s.placer`), ou choisir des gestes qui ne se croisent pas. À vérifier sur l'image du vote, qui reste arrêtée.
 - **Papier ou enveloppe tenus** : 4e valeur du dessin (`bord`, 0.49 pour une largeur de 0.62) pour que le pouce morde le bord au lieu de flotter sur la feuille ; garder ~15 cm entre le perso et un meuble, sinon la carte inclinée le traverse.
 - **Objet qui bouge (28/12)** : un objet déplacé pendant une réplique (cloche posée sur le gâteau) doit avoir une main dessus, sinon il a l'air de bouger tout seul.
+
+## Ajouts du 29/12 (Shorts « MAMIE PENSE » et « dans le corps de ton PÈRE »)
+
+Décors :
+- `decor_marche` : marché de village en plein soleil (étals rayés, fruits, façades, fanions), 8 places de foule. `decor_mamie.gateau(pos, manque)`, `part_gateau`, `assiette`.
+- `decor_bains` : `bains(sc)`, salle de bains au miroir. Le miroir est une vraie ouverture : on met devant le héros de dos, et « dans » le miroir un AUTRE corps (`P['reflet']`). C'est l'image qui dit « tu es dans le corps de… » sans le son. `chevet(sc, '4:30')` : chambre la nuit, réveil rouge (`sonne` le fait trembler). `liste(pos)` : feuille écrite à la main, une ligne entourée.
+- `decor_entrepot` : `entrepot(sc, '6:02')` (rayonnages, quai ouvert sur l'aube, horloge rouge), `pause(sc)` (salle de pause à x = 20), `pomme(pos)`.
+- `decor_salon_papa` : `salon(sc, '20:00')`, salon du soir avec porte d'entrée, commode, canapé et porte « PRIVÉ » de ta chambre (`ouvrir`) ; `enveloppe(pos, rot)` « SON VOYAGE », billets qui dépassent.
+
+Outils :
+- Bulles (`chiffres_toi`) : `fois='pensee'` (nuage rouge), `'pensee_b'` (nuage blanc), `'dit'` (bulle blanche de parole) ; `|` = à la ligne, `~` / `~~` = le mot s'efface ; `tremble=[(t0, t1)]`. `voix_main.echo_pensees` : léger écho sur les répliques du personnage « pensee ». Sous-titre à la hauteur 0 dans `hauteurs.json` = pas de sous-titre (la bulle dit déjà la phrase).
+- Persos : manteau à boutons (`topStyle: 'manteau'`, `fermes` 0 à 4), `x_t` = un détail qui change en cours de route, visage `brave` (sourire inquiet), geste `poing_bas` (poing serré le long du corps). Objets tenus : `sirop`, `liste_papa`, `enveloppe_voyage`, `carton`, `pomme`.
+- Mamie en `smile` a l'air sournoise (yeux mi-clos et cils) : prendre `content` ou `brave`.
+- Image collée à plat loin de l'origine (x = 20) : 5 mm au-dessus du support, pas 1,5 mm, sinon elle disparaît au rendu.
+- Deux décors dans un même fichier : le second posé à x = 20 évite un rendu à part.

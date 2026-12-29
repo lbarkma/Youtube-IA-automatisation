@@ -31,7 +31,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête depuis l'épaule (x vers l'extérieur)
-  repos: [0.14, 0.46, 0.17, 0.88], salut: [0.42, 0.30, 0.40, -0.22], montre: [0.58, 0.06, 1.08, -0.02],
+  repos: [0.14, 0.46, 0.17, 0.88], poing_bas: [0.22, 0.42, 0.26, 0.80], salut: [0.42, 0.30, 0.40, -0.22], montre: [0.58, 0.06, 1.08, -0.02],
   telephone: [0.20, 0.50, 0.08, 0.30], filme: [0.42, 0.06, 0.80, -0.12], hanche: [0.45, 0.40, 0.18, 0.62],
   poing: [0.40, 0.25, 0.20, -0.30], paume: [0.30, 0.40, 0.42, 0.30], joue: [0.30, 0.30, 0.08, -0.55],
   boit: [0.32, 0.34, 0.04, -0.42], gobelet: [0.24, 0.48, 0.20, 0.30], lit: [0.30, 0.46, 0.12, 0.16], porte: [0.12, 0.48, 0.26, 0.92],
@@ -47,7 +47,7 @@ const POSES = {   // [coude x, coude y, main x, main y] en hauteurs de tête dep
   danse_a: [0.46, -0.10, 0.70, -0.62], danse_b: [0.40, 0.30, 0.66, 0.00], sur_tete: [0.62, -0.42, -0.14, -1.12], efface: [0.60, -0.40, -0.10, -1.30],
 };
 // forme de la main et poing pour une pose (le reste : main ouverte)
-const FORMES = { poing: ['', 1], hanche: ['', 1], victoire: ['', 1], pointe: ['point', 1], pouce: ['pouce', 1], v: ['v', 0],
+const FORMES = { poing: ['', 1], poing_bas: ['', 1], hanche: ['', 1], victoire: ['', 1], pointe: ['point', 1], pouce: ['pouce', 1], v: ['v', 0],
   chut: ['point', 1], index_haut: ['point', 1], sangle: ['', 1], menton: ['', 1], dos: ['', 1, 0] };   // 3e valeur 0 = bras DERRIÈRE le corps
 // gestes à deux bras : "geste": [[t, "bras_croises"], …] remplace bras_g / bras_d (bras gauche, bras droit de l'IMAGE)
 const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche', 'hanche'], mains_bouche: ['bouche', 'bouche'],
@@ -84,6 +84,13 @@ const COMPTEUR = (g, n) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect
 const liasse = (valeur) => (g) => { for (let i = 3; i >= 0; i--) { g.save(); g.translate(128, 200); g.rotate(-0.42 + i * 0.28); g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(-44, -178, 88, 178, 8); g.fill(); g.lineWidth = 8; g.stroke();
           g.lineWidth = 4; g.strokeStyle = '#2f8a4c'; g.strokeRect(-32, -166, 64, 150); g.strokeStyle = INK_; g.fillStyle = '#1f6a3a'; g.font = '900 34px sans-serif'; g.textAlign = 'center'; g.fillText(valeur, 0, -132); g.beginPath(); g.fillStyle = '#f7f3d6'; g.arc(0, -86, 20, 0, 7); g.fill(); g.restore(); } };
 const SPR = {
+  // 29/12 Short « dans le corps de ton PÈRE » : sa liste écrite à la main (la dernière ligne entourée), l'enveloppe « SON VOYAGE », un carton, une pomme
+  liste_papa: [0.34, (g) => { g.lineWidth = 7; g.fillStyle = '#fffdf4'; g.beginPath(); g.roundRect(50, 14, 156, 226, 8); g.fill(); g.stroke(); g.lineWidth = 9; g.strokeStyle = '#4a5a9a'; for (const [y, l] of [[56, 104], [96, 116], [136, 88]]) { g.beginPath(); g.moveTo(70, y); g.quadraticCurveTo(70 + l / 2, y - 7, 70 + l, y + 2); g.stroke(); }
+    g.beginPath(); g.moveTo(74, 188); g.quadraticCurveTo(128, 180, 180, 190); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#e8182e'; g.beginPath(); g.ellipse(128, 188, 72, 27, -0.05, 0, 7); g.stroke(); }],
+  enveloppe_voyage: [0.38, (g) => { for (let i = 0; i < 3; i++) { g.fillStyle = i % 2 ? '#8fe09a' : '#74cf84'; g.beginPath(); g.roundRect(52 + 12 * i, 28 + 9 * i, 140, 70, 6); g.fill(); g.lineWidth = 6; g.stroke(); } g.lineWidth = 8; g.fillStyle = '#f2c98a'; g.beginPath(); g.roundRect(14, 66, 228, 148, 10); g.fill(); g.stroke();
+    g.fillStyle = '#2b2470'; g.textAlign = 'center'; g.font = '900 46px Fredoka, sans-serif'; g.fillText('SON', 128, 128); g.fillText('VOYAGE', 128, 184); }, undefined, 0.49],
+  carton: [0.62, (g) => { g.lineWidth = 8; g.fillStyle = '#dca868'; g.beginPath(); g.roundRect(20, 62, 216, 168, 8); g.fill(); g.stroke(); g.fillStyle = '#c08a4a'; g.beginPath(); g.moveTo(20, 66); g.lineTo(48, 32); g.lineTo(208, 32); g.lineTo(236, 66); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#f4e2b8'; g.fillRect(110, 34, 36, 74); g.lineWidth = 5; g.strokeRect(110, 34, 36, 74); }],
+  pomme: [0.15, (g) => { g.fillStyle = '#e8182e'; g.beginPath(); g.moveTo(128, 92); g.bezierCurveTo(70, 50, 22, 100, 40, 164); g.bezierCurveTo(56, 232, 104, 246, 128, 230); g.bezierCurveTo(152, 246, 200, 232, 216, 164); g.bezierCurveTo(234, 100, 186, 50, 128, 92); g.closePath(); g.fill(); g.lineWidth = 11; g.stroke(); g.beginPath(); g.moveTo(128, 90); g.quadraticCurveTo(128, 60, 140, 40); g.stroke(); g.fillStyle = '#4ab05a'; g.beginPath(); g.ellipse(168, 52, 30, 14, -0.5, 0, 7); g.fill(); g.lineWidth = 7; g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 12; g.beginPath(); g.moveTo(66, 130); g.quadraticCurveTo(62, 160, 72, 182); g.stroke(); }],
   // 28/12 enveloppe sans nom, un petit dinosaure dessiné au feutre (mêmes points que decor_banc.dino)
   enveloppe_dino: [0.62, (g) => { const e = g.lineWidth; g.lineWidth = e * .8; g.fillStyle = '#fffaf0'; g.beginPath(); g.roundRect(14, 50, 228, 156, 10); g.fill(); g.stroke(); g.lineWidth = e * .5; g.strokeStyle = '#c9b8a0'; g.beginPath(); g.moveTo(20, 56); g.lineTo(128, 100); g.lineTo(236, 56); g.stroke(); g.strokeStyle = '#2b2470'; g.lineJoin = 'round';
     const s = 50, P = (L) => { g.beginPath(); L.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](128 + a * s, 142 + b * s)); }; g.lineWidth = 5;
