@@ -122,7 +122,7 @@
  "music_style": "light_toi",
  "scenes": [
   {
-   "set": "boutique",
+   "set": "plaza_night_real",
    "cold_open": true,
    "cast": {
     "dame": "",
@@ -162,8 +162,7 @@
    ]
   },
   {
-   "set": "palier",
-   "lien": "retour au matin de la vente : pourquoi tu avais besoin d'argent",
+   "set": "plaza_night_real",
    "cast": {
     "malo": "",
     "hero": "",
@@ -263,7 +262,7 @@
    ]
   }
  ],
- "voix_notes": "héros + narrateur = Hugo (~190 Hz, vif) ; malo = Corentin (~160 Hz) ; adrien = Kenzy (~130 Hz, posé, élégant) ; dame = Loulou (60 ans, ~210 Hz)",
+ "voix_notes": "héros + narrateur = Hugo (~190 Hz, vif) ; malo = Corentin (~160 Hz) ; adrien = Kenzy (~130 Hz, posé, élégant) ; dame = Loulou (60 ans, ~210 Hz) ; « set » = décor de remplacement (l'outil de voix ne connaît pas les décors Blender), sans effet sur le son",
  "voix_seules": true,
  "coherence": false
 }

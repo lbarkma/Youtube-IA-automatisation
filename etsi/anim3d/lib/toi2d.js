@@ -135,6 +135,7 @@ const FACES = {
   // 21/12 TikTok « combien de fois » : 'sad' (paupière à 45 %, penchée du même côté sur les deux yeux) se lisait « blasé » avec des cils → vrais yeux tristes, sourcils en accent, larme
   triste: { lid: 0.24, chute: 9, brow: [-16, 14], mouth: 'frown' },
   larme: { lid: 0.24, chute: 10, brow: [-16, 15], mouth: 'wave', tear: true },
+  gonfle: { lid: 1, squeeze: true, brow: [6, -4], mouth: 'souffle', puff: true },   // 29/12 il souffle de toutes ses forces : joues énormes, bouche en cul de poule
   suspicious: { lid: 0.62, slant: -0.5, brow: [8, -2], mouth: 'flat' },   // 14/12 yeux plissés, méfiant (manque relevé par le réalisateur)
 };
 
@@ -180,6 +181,7 @@ function mouthTOI(g, kind, x, y, t) {
     case 'laugh': shape(g, c => { c.moveTo(x - 26, y - 6); c.quadraticCurveTo(x, y + 36, x + 26, y - 6); c.closePath(); }, '#5a1e3a', 6);
       ell(g, x + 2, y + 14, 11, 6, '#e8707e', 0); break;
     case 'wave': { const p = []; for (let i = 0; i <= 10; i++) p.push([x - 15 + i * 3, y + 3 * Math.sin(i * 1.4 + t * 6)]); stroke(g, p, 5); break; }
+    case 'souffle': ell(g, x, y + 3, 8 + 1.5 * Math.sin(t * 30), 9, '#5a1e3a', 6); stroke(g, [[x - 13, y - 9], [x - 9, y - 4]], 4); stroke(g, [[x + 13, y - 9], [x + 9, y - 4]], 4); break;
     case 'teeth': shape(g, c => rrect(c, x - 18, y - 7, x + 18, y + 8, 5), '#ffffff', 5.5); stroke(g, [[x - 16, y], [x + 16, y]], 3); break;
     default: stroke(g, [[x - 9, y], [x + 9, y]], 6);
   }
@@ -335,12 +337,19 @@ function jambeSouple(g, top, foot, av, kn, len, S, col, shoe, bande, dir, pitch)
   // basket (derrière l'ourlet)
   const sg = Math.sign(dir) || 1, f = S * (0.98 + 0.2 * Math.abs(dir));
   g.save(); g.translate(foot[0], foot[1]); g.rotate(pitch * sg); g.scale(sg * f, S * 1.15); g.translate(0, -4);
+  if (shoe === 'chaussettes' || shoe === 'chaussettes_trou') {   // 29/12 en chaussettes : rayées, et le gros orteil qui sort du trou
+    const cs = c => { c.moveTo(-26, 30); c.quadraticCurveTo(-38, 8, -30, -34); c.lineTo(18, -34); c.quadraticCurveTo(20, -8, 46, -4); c.quadraticCurveTo(72, 4, 66, 30); c.closePath(); };
+    shape(g, cs, '#e8506a', LW * 0.8, 9); g.save(); g.beginPath(); cs(g); g.clip(); for (const y of [-26, -10]) stroke(g, [[-40, y], [24, y + 2]], 7, '#ffd23a'); g.restore(); shape(g, cs, null, LW * 0.8);
+    if (shoe === 'chaussettes_trou') { ell(g, 56, 14, 15, 14, '#ffffff', 6); stroke(g, [[62, 4], [68, 8]], 4); }
+    g.restore();
+  } else {
   const haut = c => { c.moveTo(-35, 24); c.lineTo(-34, -6); c.quadraticCurveTo(-32, -26, -6, -26); c.lineTo(16, -24); c.quadraticCurveTo(28, -4, 48, 0); c.quadraticCurveTo(68, 6, 66, 24); c.closePath(); };
   shape(g, haut, shoe, LW * 0.8, 9);
   stroke(g, [[-14, 18], [2, -4]], 8, bande); stroke(g, [[2, 18], [16, -2]], 8, bande);
   for (const k of [0, 1]) stroke(g, [[22 + k * 10, -8 + k * 5], [30 + k * 10, -14 + k * 6]], 4, INK);
   shape(g, c => rrect(c, -39, 15, 70, 32, 8), '#ffffff', LW * 0.7); stroke(g, [[-30, 25], [60, 25]], 3, '#c3c7dc');
   g.restore();
+  }
   const fin = [foot[0] - (foot[0] - ctl[0]) * 0.09, foot[1] - 20 * S];   // le pantalon s'arrête au-dessus de la basket
   { const tx = fin[0] - ctl[0], ty = fin[1] - ctl[1], tl = Math.hypot(tx, ty) || 1; tube(g, [top, ctl, [fin[0] - tx / tl * 30 * S, fin[1] - ty / tl * 30 * S]], 64 * S, col); }   // le bout rond du tube reste caché dans l'ourlet
   // direction du tibia au pied (pour l'ourlet) et plis
@@ -611,7 +620,7 @@ export function drawTOI(g, o, x, P, opts) {
       const pas = ph * (22 + 66 * ba) * (J.foulee || 1) * (ba > 0.3 ? bs : 1), loin = ba > 0.3 && s === -bs;
       const ec = walk ? 1 - 0.6 * ba : J.ecart * (1 - 0.35 * ba);
       const top = [cx + s * 44 * S * (1 - 0.6 * ba), hip - 10], foot = [300 + s * 46 * S * ec + (walk ? pas : 0), sole - 32 - sw * (16 + 20 * ba) * (J.foulee ? J.foulee * 2 : 1) - (loin && !walk ? 7 : 0)];
-      jambeSouple(g, top, foot, ba > 0.3 ? bs : s, 0.2 + 0.8 * ba, 316 * (kid ? 0.72 : 1), S, loin ? mul(legCol, 0.82) : legCol, loin ? mul(o.boots ? shoe : '#e6e9f5', 0.86) : (o.boots ? shoe : '#e6e9f5'), mul(jacket, loin ? 0.8 : 1),
+      jambeSouple(g, top, foot, ba > 0.3 ? bs : s, 0.2 + 0.8 * ba, 316 * (kid ? 0.72 : 1), S, loin ? mul(legCol, 0.82) : legCol, /^chaussettes/.test(shoe) ? (s > 0 ? 'chaussettes_trou' : 'chaussettes') : loin ? mul(o.boots ? shoe : '#e6e9f5', 0.86) : (o.boots ? shoe : '#e6e9f5'), mul(jacket, loin ? 0.8 : 1),
         ba > 0.3 ? bs * (0.4 + 0.6 * ba) : s * 0.3, walk ? -ph * 0.8 * Math.sqrt(sw) * ba : 0);
     }
   } else if (!sit) {
@@ -849,7 +858,9 @@ export function drawTOI(g, o, x, P, opts) {
     g.save(); g.lineWidth = 7; g.strokeStyle = 'rgba(235,90,120,0.9)'; g.fillStyle = 'rgba(255,170,190,0.45)'; g.beginPath(); g.ellipse(gx, gy, 26, 30, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); } }
   if (P.talkOpen > 0.12 && !P.sleep) { const o = P.talkOpen, mx = fx + turn * 14, my = hc + 64;   // 12/12 bouche ouverte au rythme de la voix
     ell(g, mx, my + 3, 10 + 5 * o, 3 + 13 * o, '#5a1e3a', 5.5); if (o > 0.4) ell(g, mx, my + 3 + 7 * o, 5 + 3 * o, 2 + 2.5 * o, '#e0707a', 0); }
-  else mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 64, t);
+  else {
+    if (F.puff) for (const sd of [-1, 1]) { const r = 1 + 0.05 * Math.sin(t * 26 + sd), px = fx + turn * 14 + sd * 47, py = hc + 62; ell(g, px, py, 33 * r, 30 * r, headCol, 0); ell(g, px, py, 27 * r, 24 * r, 'rgba(255,110,140,0.55)', 0); g.save(); g.lineWidth = 6; g.strokeStyle = INK; g.beginPath(); g.ellipse(px, py, 33 * r, 30 * r, 0, sd > 0 ? -1.25 : 1.7, sd > 0 ? 1.45 : 4.4); g.stroke(); g.restore(); }   // joues gonflées
+    mouthTOI(g, P.sleep ? 'dash' : F.mouth, fx + turn * 14, hc + 64, t); }
   if (x.eyeDots && lid < 0.9) for (const sd of [-1, 1]) for (const [dx, dy] of [[-6, 6], [5, 9], [-1, 14], [7, 2]]) ell(g, eyeX(sd) + dx * eyeK(sd) + look * 5, ey + dy, 2.6, 2.6, '#ff8fb8', 0);   // yeux pailletés (rouquin TOI)
   if (x.clip) { g.save(); g.translate(H.cx - rxH * 0.45, hc - ryH * 0.62); g.rotate(-0.5); shape(g, c => rrect(c, -26, -7, 26, 7, 6), x.clip, 4); g.restore(); }
   if (x.earrings) for (const sd of [-1, 1]) { if (ts && sd === ts && at > 0.35) continue; const ex = H.cx + sd * rxH * (0.98 - (ts && sd === -ts ? 0.22 * at : 0))   /* oreille visible = côté proche (TOI) */, eyy = hc + ryH * 0.32; ell(g, ex, eyy, 7, 7, '#ffffff', 4); shape(g, c => { c.moveTo(ex, eyy + 10); c.lineTo(ex + 7, eyy + 20); c.lineTo(ex, eyy + 30); c.lineTo(ex - 7, eyy + 20); c.closePath(); }, '#ffffff', 4); }
