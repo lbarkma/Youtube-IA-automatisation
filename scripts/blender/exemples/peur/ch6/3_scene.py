@@ -124,7 +124,7 @@ P('B', '238:Les', va((2.4, -2.2, 1.6), (2.7, -1.8, 1.55), (4.0, 1.5, 1.35), 30),
 P('B', '238:Elles', epaule('vasseur', 'hero_c', 1, lens=30, recul=1.0), hero_c='hausse /stern')
 P('B', 239, pres('vasseur', 1.35, -6, lens=35), vasseur='hausse /nervous >cam ; [239:À] supplie /scared', hero_c=None)
 P('B', '239:Tous', pres('vasseur', 1.05, 8, lens=37, av=.15), vasseur='frotte /cry_open >cam')
-P('B', 240, pres('hero_c', 1.4, 12, lens=35), hero_c='menton|repos /suspicious >cam', vasseur=None)
+P('B', 240, pres('hero_c', 1.4, 12, lens=35), hero_c='bras_croises /suspicious >cam', vasseur=None)
 P('B', "240:dans", va((4.6, -.6, 1.6), (5.2, .2, 1.6), (8.1, 4.7, 1.2), 28), hero_c=None)
 
 

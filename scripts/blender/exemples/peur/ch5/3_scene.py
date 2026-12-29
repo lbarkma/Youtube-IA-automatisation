@@ -79,7 +79,7 @@ P('D', 197, pres('hero', 1.4, -40, lens=35), hero='paume|repos /angry @vit >bas'
 P('E', '197:Demain-0.1', objet('cad_v', 1.05, -10, 10, lens=40, av=.12), vasseur=None)
 P('E', '197:soir+0.4', pres('vasseur', 1.35, 8, lens=35, v=-.08), vasseur='repos|index_haut /sly @dev >cam')
 P('D', '197:reverra', pres('hero', 1.25, -30, lens=36, av=.18), hero='repos /shock >cam')
-P('D', 198, va((-.2, .55, 1.55), (-.35, .30, 1.55), (-1.7, -1.3, 1.4), 30), ines='tend|bras_haut /angry @(-.6,-.1)=>sortie >hero', hero=None)
+P('D', 198, va((.05, .95, 1.6), (-.10, .70, 1.6), (-1.7, -1.3, 1.5), 27), ines='tend|bras_haut /angry @(-.6,-.1)=>sortie >hero', hero=None)
 P('D', 199, duo('hero', 'ines', 1.75, 39, lens=32, v=.0), hero='tend|repos /nervous @retient >ines', ines='repos /shock @sortie >hero')
 P('D', '199:Il', pres('hero', 1.35, 168, lens=35), hero='hausse /sad >cam', ines=None)
 P('D', 200, pres('hero', 1.45, -62, lens=34, av=.22), hero='menton|repos /think @vit >(-.4,4,1.6)')
@@ -91,7 +91,7 @@ P('D', 203, duo('hero', 'ines', 1.8, 0, lens=31, v=-.06), hero='mains_hanches /s
 P('D', "203:S'il", pres('hero', 1.3, -8, lens=36, av=.18), hero='poing|repos /stern >cam', ines=None)
 P('D', '203:refuse', pres('hero', 1.15, 4, lens=37), hero='index_haut|repos /sly >cam')
 
-P('C', 204, va((-1.7, -1.5, 1.6), (-1.5, -1.35, 1.55), (1.4, .6, 1.15), 28), ines='bras_croises /think ~assis @jury >hero', hero='repos /smile @scene >ines')
+P('C', 204, va((-2.05, -1.75, 1.75), (-1.85, -1.6, 1.72), (1.4, .6, 1.35), 26), ines='bras_croises /think ~assis @jury >hero', hero='repos /smile @scene >ines')
 P('C', '204:Vas', pres('ines', 1.35, -56, lens=35), ines='pointe|repos /stern >hero', hero=None)
 P('C', 205, pres('hero', 1.45, 58, lens=35, v=-.06), hero='victoire /grin ~penche @scene >cam', secousse=[.05, .25, 6])
 P('C', '206:chat', objet('chat_t', 1.25, -46, 4, lens=40, av=.10), hero=None, ines=None)
