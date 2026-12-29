@@ -1,18 +1,18 @@
 {
  "nom": "dernier_humain",
- "lang": "en",
+ "lang": "es",
  "minutage": "data/longues/dernier_humain_repliques.json",
- "lignes": "data/longues/dernier_humain_en.json",
+ "lignes": "data/longues/dernier_humain_es.json",
  "voix": {
-  "maman": "8fwYhwfiWkLjR4FKLHSQ",
-  "puce": "pPdl9cQBQq4p6mRkZy2Z",
-  "turbine": "5u41aNhyCU6hXOcjPPv0",
-  "lea": "QzgYVYSNBgksoEWDkpKt",
-  "klaxon": "CeNX9CMwmxDxUF5Q2Inm",
-  "inspecteur": "8z82LG47qQ2qjeeQB8lk",
-  "boulon": "rLl4PSDTzX3VHL4wjSFI",
-  "ampoule": "yjJ45q8TVCrtMhEKurxY",
-  "cric": "YEkUdc7PezGaXaRslSHB"
+  "maman": "4SvoAvHFF1wAZU7uCg9D",
+  "puce": "iV6xDQ4wcM3ZcXDx30GB",
+  "turbine": "WtRYgQbAJ4i0AckgdVbq",
+  "lea": "zJtOCbdQjTZt7YZtkRDP",
+  "klaxon": "R2Pq3ERXfDMQB548iPNB",
+  "inspecteur": "OLmSqlYzB06EIKJRy5b0",
+  "boulon": "MS8Qo3Hvu9TAfl6zv8lS",
+  "ampoule": "pmbvTcigLSLJPZPWD6QD",
+  "cric": "w1rsvPqUG3rlqfR8qlTU"
  },
  "robots": {
   "maman": 0.9,
@@ -100,10 +100,10 @@
  ],
  "court": "portique",
  "partielles": {
-  "147": "[tense] Your stomach growls.",
-  "151": "[tense] The screen turns red.",
-  "153": "[panicked] A frozen pea slides up your sleeve. And your nose itches.",
-  "173": "[emotional] Nineteen years hiding from them. They were hiding you."
+  "147": "[tense] Te gruñe la panza.",
+  "151": "[tense] La pantalla: roja.",
+  "153": "[panicked] Un guisante helado sube por tu manga. Te pica la nariz."
  },
- "fond_coupe": true
+ "fond_coupe": true,
+ "forcer": true
 }
