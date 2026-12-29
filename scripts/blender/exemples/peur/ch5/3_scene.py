@@ -111,7 +111,7 @@ f.teinte('C', 'hero', [('210:cognes', 'red', 0), ('210:cognes+0.6', 'red', .55),
 def cabine(s, f):
     import decor_village_rue as VR, objets as O
     p = VR.cabine(s.sc, f.fps, f.D, 14.0); VR.lumiere_cabine(s.sc); g = O.guepe((.30, -.62, 1.16), 1.35); O.montrer(g, f, ('216:petit', 'E220+0.4')); O.ailes(g, f, '216:petit', '217')
-    O.bouger(g, f, [('216:petit', (.75, -.30, 1.70)), ('216:bruit', (.35, -.45, 1.45)), ('216:bzzz', (.24, -.66, 1.13)), ('219', (.24, -.66, 1.13)), ('220', (.17, -.50, 1.15)), ('E220', (.10, -.38, 1.20))]); return {**p, 'guepe_v': (.24, -.66, 1.15), 'volant_v': (0, -.30, 1.10)}
+    O.bouger(g, f, [('216:petit', (.75, -.30, 1.70)), ('216:bruit', (.35, -.45, 1.45)), ('216:bzzz', (.24, -.66, 1.13)), ('219', (.24, -.66, 1.13)), ('220', (.225, -.65, 1.15)), ('E220', (.21, -.63, 1.16))]); return {**p, 'guepe_v': (.24, -.66, 1.15), 'volant_v': (0, -.30, 1.10)}
 
 
 f.decor('F', cabine)
@@ -122,7 +122,7 @@ P('F', 214, pres('papa', 1.23, -10, lens=35, v=-.04), papa='volant|volant /sad >
 P('F', 215, pres('papa', 1.33, 6, lens=34, v=-.04), papa='index_haut|volant /neutral >cam ; [215:bon] volant|volant /nervous')
 P('F', 216, pres('papa', 1.18, -4, lens=36, v=-.04), papa='volant|volant /neutral >cam ; [216:petit] volant|volant /suspicious >d')
 P('F', '216:bzzz-0.4', objet('guepe_v', .55, 6, 14, lens=42, av=.05), papa='volant|volant /scared >guepe_v')
-P('F', 217, va((.62, -1.15, 1.42), (.58, -1.05, 1.42), (.02, .35, 1.42), 30), papa='volant|volant /scared >guepe_v')
+P('F', 217, va((-.30, -1.62, 1.50), (-.22, -1.50, 1.48), (.10, .35, 1.32), 27), papa='volant|volant /scared >guepe_v')
 P('F', 218, pres('papa', 1.13, 0, lens=37, v=-.04), papa='volant|volant /scared >guepe_v')
 P('F', 219, objet('guepe_v', .48, -8, 16, lens=44, av=.05), papa='volant|volant /scared >guepe_v')
 P('F', 220, pres('papa', 1.28, 6, lens=34, v=-.04), papa='volant|volant /scared >guepe_v ; [220:Mon] volant|volant /stern >cam')
