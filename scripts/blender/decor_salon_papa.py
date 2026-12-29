@@ -40,10 +40,10 @@ def ouvrir(axe, fps, cles):
     for t, a in cles: axe.rotation_euler.z = math.radians(a); axe.keyframe_insert('rotation_euler', index=2, frame=int(round(t * fps)) + 1)
 
 
-def enveloppe(pos, rot=(R90, 0, 0), dehors=.05, l=.26, mot=('SON', 'VOYAGE')):
+def enveloppe(pos, rot=(R90, 0, 0), dehors=.05, l=.26, mot=('SON', 'VOYAGE'), emit=.05):
     """Enveloppe kraft écrite à la main, billets verts qui dépassent en haut."""
     os.makedirs(TMP, exist_ok=True); W, HH = 900, 600; im = Image.new('RGB', (W, HH), '#f2c98a'); d = ImageDraw.Draw(im); d.line([(0, 0), (W / 2, 210), (W, 0)], fill='#c8965a', width=10); [d.text((W / 2, 330 + 150 * i), t, font=_font(160), fill=ENCRE, anchor='mm') for i, t in enumerate(mot)]; im.save(f'{TMP}/env.png')
-    h = l * HH / W; r = NT.lier(bpy.data.objects.new('env', None)); O = [boite('env_b', (-l / 2, -h / 2, -.008), (l / 2, h / 2, 0), uni('#e0b070', .8), .002), image('env_i', f'{TMP}/env.png', l * .985, h * .98, (0, 0, .005), (0, 0, 0), emit=.05)]
+    h = l * HH / W; r = NT.lier(bpy.data.objects.new('env', None)); O = [boite('env_b', (-l / 2, -h / 2, -.008), (l / 2, h / 2, 0), uni('#e0b070', .8), .002), image('env_i', f'{TMP}/env.png', l * .985, h * .98, (0, 0, .005), (0, 0, 0), emit=emit)]
     for k in range(4): a, b = -.085 + .012 * k, h / 2 - .06 + dehors - .009 * k; O += [boite('env_bi', (a, b - .06, -.006 + .0012 * k), (a + .15, b + .05, -.0052 + .0012 * k), uni(('#6ac86a', '#7fd67a')[k % 2], .7), .001), boite('env_bj', (a + .055, b + .012, -.0051 + .0012 * k), (a + .095, b + .038, -.0048 + .0012 * k), uni('#eafbe0', .7), 0)]
     for o in O: o.parent = r
     r.location = pos; r.rotation_euler = rot; return r
