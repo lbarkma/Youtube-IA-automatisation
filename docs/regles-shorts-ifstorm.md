@@ -178,6 +178,16 @@ Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet c
 
 Décors, gestes, objets et étapes déjà prêts : `docs/bibliotheque-blender.md`. À compléter à chaque Short.
 
+## Shorts tirés des longues, sortie à 18 h (29/12/2026, demande de Bryan)
+
+Chaque longue publiée donne quelques Shorts (3 pour « Dernier humain »), sans rendu ni voix à payer. Mieux vaut peu de Shorts que des extraits faibles.
+
+- Outil : `scripts/blender/extrait_longue.py`, une fiche par Short dans `scripts/blender/exemples/extraits/`.
+- Structure : la phrase du titre de la longue, le danger en 4 s, une seule scène complète, puis 3 s de vote A/B. L'extrait se comprend sans avoir vu la longue.
+- Cadre : au moins un visage entier par plan, personne coupé en deux au moment où il parle ; sous-titres jamais sur un visage ni sur un panneau (`hauteurs`).
+- Aucun doigt seul levé face caméra. Si la longue en contient un, remplacer les images du passage (`images` dans le segment) sans toucher à la voix.
+- Après l'envoi : « Vidéo similaire » = la longue dans Studio, pistes anglaise et espagnole (le fond sans voix est `fond.m4a`), vote épinglé. Une vidéo qui a reçu ses pistes n'est plus remplacée.
+
 ## TikTok : une histoire avant une idée (27/12/2026)
 
 Demande de Bryan : jouer sur les émotions, avec une bonne histoire. Textes de 24 TikTok français lus en entier (22 au-dessus d'un million de vues).
