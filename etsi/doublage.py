@@ -62,7 +62,7 @@ VOIX = {"es": {
 }}
 PRINCIPAUX = {"narr", "hero", "main"}
 ETIRE_MAX = 1.25        # accélération max d'une réplique (au-delà, la voix devient artificielle)
-CAR_PAR_S = 17.0        # débit estimé une fois la vitesse de base appliquée
+CAR_PAR_S = 13.0        # débit réel mesuré le 29/12 (« Dernier humain » : es 13,3 ; en 12,0 à 15) ; 17 laissait passer des répliques à ×1,5
 COUT_CAR = 0.52         # crédits par caractère en eleven_v4, mesuré : 0,52 (« Dernier humain » es), 0,46 (« PEUR » fr)
 RESERVE_JOUR = 1500     # Short Ifstorm + Short Absurville (~2 900 caractères par jour) à ne jamais bloquer
 
@@ -372,6 +372,7 @@ def main(argv: list[str] | None = None) -> int:
     neuves = [i for i, f in enumerate(fichiers) if not deja_payee(f)]
     paye = sum(len(t) for t, f in zip(textes, fichiers) if deja_payee(f))
     besoin, longues = devis(textes, places, paye)
+    longues = [i for i in longues if i in neuves]   # une voix déjà payée a sa vraie durée, contrôlée au montage
     bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} caractères déjà payés)."]
     if vieilles:
         bilan.append(f"Texte français modifié depuis la traduction, à retraduire : {vieilles}")

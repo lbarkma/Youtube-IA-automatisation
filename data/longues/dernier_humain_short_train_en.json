@@ -71,5 +71,16 @@
   ]
  ],
  "court": "train",
- "fond_coupe": true
+ "fond_coupe": true,
+ "partielles": {
+  "22": "Your mom's a nanny bot. She does three things: soup, hugs, and lying for you.",
+  "62": "[coldly] Friday, 6 p.m., everyone goes through. Whoever hides the human is wiped.",
+  "63": "[sad] Wiped. She'd forget you.",
+  "131": "[sad] Tomorrow, if you beep, she'll forget your name.",
+  "132": "[sad] Unless you're gone.",
+  "133": "[sad] 11:50 p.m. Empty station. A bag, a colander, and a ticket to anywhere.",
+  "134": "[softly] Locker 12. She found you here nineteen years ago, in an old incubator.",
+  "138": "[tenderly] You fit in my hand. I was made for children. There were none left."
+ },
+ "forcer": true
 }

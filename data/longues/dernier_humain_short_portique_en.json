@@ -101,9 +101,17 @@
  "court": "portique",
  "partielles": {
   "147": "[tense] Your stomach growls.",
-  "151": "[tense] The screen turns red.",
+  "151": "[tense] Red screen.",
   "153": "[panicked] A frozen pea slides up your sleeve. And your nose itches.",
-  "173": "[emotional] Nineteen years hiding from them. They were hiding you."
+  "173": "[emotional] Nineteen years hiding from them. They were hiding you.",
+  "145": "[tense] Under your cardboard: frozen peas. Around your neck: tick, tock.",
+  "155": "ACHOO!",
+  "156": "[whispers] 412 heads turn. Your colander falls, and rolls away.",
+  "158": "[deadpan] That was me.",
+  "159": "[shouting] A-choo! HONK! Me!",
+  "160": "[cheerful] A-choo! No, me!",
+  "164": "[amused] The whole line joins in. 412 robots fake-sneezing. Badly."
  },
- "fond_coupe": true
+ "fond_coupe": true,
+ "forcer": true
 }
