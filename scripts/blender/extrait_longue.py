@@ -109,6 +109,7 @@ def sons(fiche, voix, out):
             A += [[round(max(p[0] + o0, a) - a + t, 3), round(min(p[1] + o0, b) - a + t, 3), *p[2:]] for p in al if min(p[1] + o0, b) - max(p[0] + o0, a) > .3]
     B = [q for q in B if not any(abs(q[0] - t) < .25 and q[1] == n for t, n in fiche.get('sans_bruits', []))] + fiche.get('bruits', [])
     with wave.open(str(out / 'voix.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(v[:int(D * SR)], -1, 1) * 32767).astype('<i2').tobytes())
+    caps.sort(key=lambda k: k['s'])   # les morceaux peuvent être pris dans le désordre de la longue
     json.dump(caps, open(out / 'captions.json', 'w'), ensure_ascii=False); json.dump({'duree': round(D, 3), 'segments': [dict(de=a, a=b, dans_le_short=round(t, 3)) for a, b, t in seg]}, open(out / 'segments.json', 'w'), indent=1)
     return B, A, D, caps
 
