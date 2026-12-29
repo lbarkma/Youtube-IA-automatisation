@@ -4,9 +4,12 @@
     python extrait_longue.py final  fiche.json <longue.mp4> <dossier_voix> <sortie>     → le Short, son fond sans voix et segments.json (autres langues)
 
 dossier_voix : <chapitre>/voix.wav et captions.json refaits par exemples/<longue>/0_bande.py puis <chapitre>/1_assembler.py.
-fiche.json : {"longue": "dernier_humain", "chapitres": [...], "segments": [{"de", "a", "images": [[de, a], …]?}], "cadres": {"n° du plan": [x, …] ou {"x": […], "l": 864}},
+fiche.json : {"longue": "dernier_humain", "chapitres": [...], "segments": [{"de", "a", "images": [[de, a] ou [de, a, {"x": […], "l": …}], …]?}], "cadres": {"n° du plan": [x, …] ou {"x": […], "l": 864}},
               "musiques": [...], "bruits": [...], "choix": [...], "jaune", "hauteurs", "fin": {"images": [de, a], "x": …, "duree": 2.6}}
-Tous les temps de « segments » sont ceux de la longue. x = centre du cadre dans l'image de 1920 px (plusieurs valeurs = le cadre glisse), l = largeur gardée (700 par défaut).
+Tous les temps de « segments » sont ceux de la longue. Un cadre donné dans « images » remplace celui du plan (un doigt levé hors champ, deux cadrages d'un même plan).
+Longue dont le son est écrit dans exemples/<longue>/2_son.py (« peur ») : mêmes bruits, pas et ambiances ; "humeurs": [[t, nom], …] remplace "musiques" (sons_ville.musique).
+"decalages": {"n° du plan": 1} si sa première image arrive une image plus tard dans le film (sinon : une image au cadre du voisin).
+x = centre du cadre dans l'image de 1920 px (plusieurs valeurs = le cadre glisse), l = largeur gardée (700 par défaut).
 Le son n'est pas découpé dans la longue : voix seules + bruitages recalés + UNE musique continue, donc aucune coupe audible.
 Un morceau de plan de moins de 3 images au bord d'une coupe est remplacé par l'image voisine (sinon : éclair)."""
 import importlib.util, json, re, subprocess, sys, wave
@@ -24,18 +27,19 @@ def plans(fiche):
     for c in fiche['chapitres']:
         OFF[c] = o
         for p in json.load(open(X / c / 'montage.json'))['plans']: n = round(p['duree'] * FPS); P.append((round(o * FPS), round(o * FPS) + n)); o += n / FPS
+    for i, k in fiche.get('decalages', {}).items(): i = int(i); P[i] = (P[i][0] + k, P[i][1]); P[i - 1] = (P[i - 1][0], P[i][0])   # coupe réelle du film à k images du montage.json (arrondi)
     return P, OFF
 
 
 def suite(fiche, P):
-    """Liste des images du Short : (n° d'image de la longue, n° du plan, avancée 0..1 dans le bout de plan gardé)."""
+    """Liste des images du Short : (n° d'image de la longue, cadre, avancée 0..1 dans le bout de plan gardé)."""
     out, seg, t = [], [], 0
-    quel = lambda f: next(i for i, (a, b) in enumerate(P) if a <= f < b)
+    quel, C = lambda f: next(i for i, (a, b) in enumerate(P) if a <= f < b), fiche['cadres']
     for s in fiche['segments'] + ([dict(fiche['fin'], fin=True)] if 'fin' in fiche else []):
         N = round(s['duree'] * FPS) if s.get('fin') else round(s['a'] * FPS) - round(s['de'] * FPS); F = []
-        for a, b in ([s['images']] if s.get('fin') else s.get('images', [[s['de'], s['a']]])): F += list(range(round(a * FPS), round(b * FPS)))
+        for a, b, *c in ([s['images']] if s.get('fin') else s.get('images', [[s['de'], s['a']]])): F += [(f, json.dumps(c[0]) if c else None) for f in range(round(a * FPS), round(b * FPS))]
         F = [F[min(len(F) - 1, int(k * len(F) / N))] for k in range(N)] if s.get('fin') else (F + [F[-1]] * N)[:N]
-        Q = [quel(f) for f in F]; blocs = []
+        Q = [(quel(f), c) for f, c in F]; F = [f for f, _ in F]; blocs = []
         for k, q in enumerate(Q):
             if blocs and blocs[-1][0] == q: blocs[-1][2] = k + 1
             else: blocs.append([q, k, k + 1])
@@ -68,7 +72,7 @@ def _cadre(b, x, l): return cadre(Image.frombytes('RGB', (1920, 1080), b), x, l)
 
 
 def images(fiche, longue, out):
-    P, OFF = plans(fiche); R, seg, D = suite(fiche, P); C = fiche['cadres']; manque = sorted({q for _, q, _ in R if str(q) not in C}); assert not manque, ('plans sans cadre', manque)
+    P, OFF = plans(fiche); R, seg, D = suite(fiche, P); C = fiche['cadres']; manque = sorted({q for _, (q, c), _ in R if not c and str(q) not in C}); assert not manque, ('plans sans cadre', manque)
     e = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '8', '-pix_fmt', 'yuv420p', str(out / 'images.mp4')], stdin=subprocess.PIPE)
     d, pos, cache = None, None, None; pool, file = Pool(), []
     for f, q, u in R:
@@ -78,7 +82,7 @@ def images(fiche, longue, out):
                 d = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-ss', f'{max(0, f - .5) / FPS:.5f}', '-i', str(longue), '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE); pos = f
             while pos <= f: b = d.stdout.read(1920 * 1080 * 3); pos += 1
             cache = (f, Image.frombytes('RGB', (1920, 1080), b))
-        c = C[str(q)]; c = c if isinstance(c, dict) else {'x': c}; X = c['x']; x = float(np.interp(u, np.linspace(0, 1, len(X)), X)) if len(X) > 1 else X[0]
+        c = json.loads(q[1]) if q[1] else C[str(q[0])]; c = c if isinstance(c, dict) else {'x': c}; X = c['x']; x = float(np.interp(u, np.linspace(0, 1, len(X)), X)) if len(X) > 1 else X[0]
         file.append(pool.apply_async(_cadre, (cache[1].tobytes(), x, c.get('l', L0))))
         while len(file) > 24: e.stdin.write(file.pop(0).get())
     for r in file: e.stdin.write(r.get())
@@ -87,22 +91,41 @@ def images(fiche, longue, out):
 
 def sons(fiche, voix, out):
     P, OFF = plans(fiche); R, seg, D = suite(fiche, P); X = ICI / 'exemples' / fiche['longue']; sys.path.insert(0, str(X)); SR = ST.SR; v = np.zeros(int(D * SR) + SR, np.float32); caps, B, A = [], [], []
+    son = None
+    if (X / '2_son.py').exists(): sp = importlib.util.spec_from_file_location('deux_son', X / '2_son.py'); son = importlib.util.module_from_spec(sp); sp.loader.exec_module(son); h = son.Heures(); BL = son.bruits(h) + son.pas(h); AL = [(h(q), n, vol) for q, n, vol in son.S.AMBIANCES]; AL = [(q[0], z, *q[1:]) for q, z in zip(AL, [q[0] for q in AL[1:]] + [h.D])]
     ordre = sorted(OFF.items(), key=lambda z: z[1]); fins = [o for _, o in ordre[1:]] + [1e9]
     for (c, o), z in zip(ordre, fins):
-        S = [s for s in seg if o - .02 <= s[0] < z - .02]
+        S = [(max(a, o), min(b, z), t + max(0, o - a)) for a, b, t in seg if min(b, z) - max(a, o) > .04]   # un morceau peut courir sur deux chapitres
         if not S: continue
         raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(Path(voix) / c / 'voix.wav'), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout; x = np.frombuffer(raw, np.float32)
-        for k in ('temps', 'sons'): sys.modules.pop(k, None)
-        sys.path.insert(0, str(X / c)); sp = importlib.util.spec_from_file_location('sons', X / c / 'sons.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); sys.path.pop(0)
+        if son: bl, al, o0 = BL, AL, 0
+        else:
+            for k in ('temps', 'sons'): sys.modules.pop(k, None)
+            sys.path.insert(0, str(X / c)); sp = importlib.util.spec_from_file_location('sons', X / c / 'sons.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); sys.path.pop(0); bl, al, o0 = m.B, m.AMB, o
         for a, b, t in S:
             y = x[int((a - o) * SR):int((b - o) * SR)].copy(); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); v[int(t * SR):int(t * SR) + len(y)] += y
             caps += [dict(w=k['w'], s=round(k['s'] + o - a + t, 3), e=round(min(k['e'] + o, b) - a + t, 3)) for k in json.load(open(Path(voix) / c / 'captions.json')) if a - .03 <= (k['s'] + k['e']) / 2 + o < b]
-            B += [[round(max(0, q[0] + o - a) + t, 3), *q[1:]] for q in m.B if a - .3 <= q[0] + o < b - .05]
-            A += [[round(max(p[0] + o, a) - a + t, 3), round(min(p[1] + o, b) - a + t, 3), *p[2:]] for p in m.AMB if min(p[1] + o, b) - max(p[0] + o, a) > .3]
+            B += [[round(max(0, q[0] + o0 - a) + t, 3), *q[1:]] for q in bl if a - (.12 if son else .3) <= q[0] + o0 < b - .05]
+            A += [[round(max(p[0] + o0, a) - a + t, 3), round(min(p[1] + o0, b) - a + t, 3), *p[2:]] for p in al if min(p[1] + o0, b) - max(p[0] + o0, a) > .3]
     B = [q for q in B if not any(abs(q[0] - t) < .25 and q[1] == n for t, n in fiche.get('sans_bruits', []))] + fiche.get('bruits', [])
     with wave.open(str(out / 'voix.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(v[:int(D * SR)], -1, 1) * 32767).astype('<i2').tobytes())
     json.dump(caps, open(out / 'captions.json', 'w'), ensure_ascii=False); json.dump({'duree': round(D, 3), 'segments': [dict(de=a, a=b, dans_le_short=round(t, 3)) for a, b, t in seg]}, open(out / 'segments.json', 'w'), indent=1)
     return B, A, D, caps
+
+
+def pistes(B, A, D, humeurs):
+    """Bruits + ambiances et musique d'une longue à 2_son.py, recalés sur le Short : {'fx', 'mus'} pour final_short.mixer."""
+    import sons_ville as SV
+    SR = ST.SR; n = int(D * SR) + 1; fx = np.zeros((n, 2), np.float32)
+    for t, nom, vol, d in B:
+        b = np.asarray(SV.bruit(nom, d), float); e = min(len(b) // 4, int(.004 * SR)); r = np.linspace(0, 1, e); b[:e] = (b[:e].T * r).T; b[-e:] = (b[-e:].T * r[::-1]).T; ST._place(fx, b, t, vol)
+    L = []   # un même lieu sur deux morceaux de suite = une seule ambiance
+    for a in sorted(A):
+        if L and L[-1][2] == a[2] and a[0] - L[-1][1] < .05: L[-1][1] = a[1]
+        else: L.append(list(a))
+    for t0, t1, nom, vol in L:
+        x = SV.ambiance(nom, t1 - t0); g = min(len(x) // 3, int(.12 * SR)); x[:g] *= np.linspace(0, 1, g)[:, None]; x[-g:] *= np.linspace(1, 0, g)[:, None]; ST._place(fx, x, t0, vol)
+    return dict(fx=fx, mus=SV.musique(D + .1, [tuple(q) for q in humeurs], 100))
 
 
 if __name__ == '__main__':
@@ -110,7 +133,7 @@ if __name__ == '__main__':
     if quoi == 'images': images(fiche, longue, out)
     B, A, D, caps = sons(fiche, voix, out); print(round(D, 2), 's ;', ' '.join(c['w'] for c in caps))
     if quoi == 'final':
-        M = fiche['musiques']; T = fiche.get('hauteurs', []); choix = [tuple([*c[:4], getattr(FS, c[4])]) for c in fiche.get('choix', [])]
+        M = pistes([[*q, None][:4] for q in B], A, D, fiche['humeurs']) if 'humeurs' in fiche else fiche['musiques']; T = fiche.get('hauteurs', []); choix = [tuple([*c[:4], getattr(FS, c[4])]) for c in fiche.get('choix', [])]
         FS.assembler(str(out / 'images.mp4'), str(out / 'voix.wav'), str(out / 'captions.json'), str(out / 'short.mp4'), D, B, A, M, choix, fiche.get('jaune', ''), fiche.get('bpm', 104), hauteurs=T, miroir=False)
         # fond sans voix pour les autres langues : même durée que le Short, même gain final (−14 LUFS avec la voix)
         mix, fond = FS.mixer(str(out / 'voix.wav'), D, B, A, M, fiche.get('bpm', 104), fond=True); ST.ecrire(mix, str(out / 'mix.wav')); ST.ecrire(fond, str(out / 'fond.wav'))

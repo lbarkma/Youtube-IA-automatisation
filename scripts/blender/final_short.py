@@ -19,12 +19,13 @@ FT = lambda n: ImageFont.truetype(str(Path(__file__).resolve().parents[2] / 'ass
 
 def mixer(voix, D, bruits, ambiances, musiques, bpm=100, fond=False):
     """Voix + musique (qui s'efface sous la voix) + bruitages → signal stéréo. fond=True : (mélange, même mélange sans la voix), pour les autres langues."""
-    fx = ST.mixer({'duree': D, 'bpm': bpm, 'reverb': .1, 'bruits': [[x if isinstance(x, str) else float(x) for x in b] for b in sorted(bruits, key=lambda b: b[0])], 'ambiances': ambiances})
-    mus = ST.mixer({'duree': D, 'bpm': bpm, 'reverb': .15, 'musiques': musiques}); n = int(D * SR); fx, mus = fx[:n], mus[:n]
+    pret = isinstance(musiques, dict)   # {'fx', 'mus'} déjà calculés (longues à sons_ville)
+    fx = musiques['fx'] if pret else ST.mixer({'duree': D, 'bpm': bpm, 'reverb': .1, 'bruits': [[x if isinstance(x, str) else float(x) for x in b] for b in sorted(bruits, key=lambda b: b[0])], 'ambiances': ambiances})
+    mus = musiques['mus'] if pret else ST.mixer({'duree': D, 'bpm': bpm, 'reverb': .15, 'musiques': musiques}); n = int(D * SR); fx, mus = fx[:n], mus[:n]
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', voix, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.float32).astype(float); v = np.pad(v, (0, max(0, n - len(v))))[:n]; v /= np.abs(v).max() + 1e-9
     pas = SR // 50; e = np.sqrt(np.maximum(ST.moyenne(v ** 2, pas), 0)); a = np.clip(ST.moyenne((e > .02).astype(float), SR // 4) * 1.5, 0, 1)   # voix présente (lissée)
-    f = mus * (.24 - .12 * a)[:, None] + fx * (.62 - .2 * a)[:, None]; s = v[:, None] * .95 + f; k = .89 / (np.abs(s).max() + 1e-9)
+    f = mus * ((.62 - .34 * a) if pret else (.24 - .12 * a))[:, None] + fx * (.62 - .2 * a)[:, None]; s = v[:, None] * .95 + f; k = .89 / (np.abs(s).max() + 1e-9)
     return (s * k, f * k) if fond else s * k
 
 
