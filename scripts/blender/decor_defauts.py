@@ -14,6 +14,7 @@ import os
 import bpy
 import numpy as np
 
+import decor_village as DV
 import decor_village_interieurs as VI
 import matieres_peintes as MP
 from decor_hall_gare import image
@@ -128,9 +129,26 @@ def armoire(pos=(0, 0, 0), cap=0):
     return groupe('armoire', av, pos, cap)
 
 
-def _porte_palier(D, x0, coul, nom, num, ouverte=0, oeil=True):
+def _couloir(nom, mur, sol, porte, bazar):
+    """Ce qu'on voit par une porte ouverte : l'entrée de l'appartement en perspective (murs, parquet, porte du fond) ; bazar = manteaux, cartons et chaussures en tas. Rend le chemin de l'image."""
+    from PIL import Image, ImageDraw, ImageFilter
+    p = os.path.join(DV.TMP, f'couloir_{nom}.png'); os.makedirs(DV.TMP, exist_ok=True); W, H = 530, 1250; im = Image.new('RGB', (W, H), mur); d = ImageDraw.Draw(im); f = lambda c, k: tuple(max(0, min(255, int(int(c[i:i + 2], 16) * k))) for i in (1, 3, 5))
+    a, b, t, z = 150, 380, 300, 900; d.polygon([(0, 0), (W, 0), (b, t), (a, t)], fill=f('#fff2dc', .80)); d.polygon([(0, 0), (a, t), (a, z), (0, H)], fill=f(mur, .72)); d.polygon([(W, 0), (b, t), (b, z), (W, H)], fill=f(mur, .86)); d.rectangle([a, t, b, z], fill=f(mur, .95)); d.polygon([(0, H), (a, z), (b, z), (W, H)], fill=f(sol, .85))
+    for i in range(1, 6): d.line([(W * i / 6, H), (a + (b - a) * i / 6, z)], fill=f(sol, .62), width=4)
+    for q in ((0, 0, a, t), (W, 0, b, t), (0, H, a, z), (W, H, b, z), (a, t, b, t), (a, z, b, z), (a, t, a, z), (b, t, b, z)): d.line(q, fill=ENCRE, width=6)
+    d.rectangle([215, 470, 330, z], fill=porte, outline=ENCRE, width=6); d.ellipse([306, 690, 320, 704], fill='#ffd23a', outline=ENCRE, width=3)
+    if bazar:
+        for x, y, c in ((40, 420, '#e8503a'), (74, 440, '#3f8ed0'), (104, 455, '#ffc62e')): d.polygon([(x, y), (x + 40, y + 24), (x + 36, y + 300), (x - 14, y + 330)], fill=c, outline=ENCRE, width=5)
+        for x, y, w, h in ((395, 900, 125, 150), (410, 800, 95, 102), (372, 850, 60, 60)): d.rectangle([x, y, x + w, y + h], fill='#d9a062', outline=ENCRE, width=6); d.line([(x, y + h * .3), (x + w, y + h * .3)], fill='#b87c42', width=6)
+        for x, y, c in ((150, 1110, '#e8503a'), (240, 1070, '#fff6e2'), (290, 1140, '#3f9a94')): d.ellipse([x, y, x + 86, y + 38], fill=c, outline=ENCRE, width=5)
+    im.filter(ImageFilter.GaussianBlur(1.2)).save(p); return p
+
+
+def _porte_palier(D, x0, coul, nom, num, ouverte=0, oeil=True, dedans=None):
     """Porte d'appartement à la taille des persos (2,3 m) : œilleton, numéro, sonnette, paillasson. Sur le mur nord ; rend l'objet qui pivote."""
-    x1 = x0 + 1.06; av = noms(); p = _porte(D, x0, x1, 2.50, coul, ouverte=ouverte, nom=nom); av2 = noms(); m = .53
+    x1 = x0 + 1.06
+    if dedans: image('po_dedans', dedans, 1.06, 2.50, ((x0 + x1) / 2, D - .008, 1.25), (R90, 0, 0), emit=.35)
+    av = noms(); p = _porte(D, x0, x1, 2.50, coul, ouverte=ouverte, nom=nom); av2 = noms(); m = .53
     if oeil: cylindre('oeil', (m, -.050, 1.82), .046, .042, .022, uni('#ffd23a', .22, .85), 28, .004, (0, -1, 0)); boule('oeil_v', (m, -.074, 1.82), .025, uni('#22183a', .08), (1, .4, 1), 16)
     image('nu', affiche('num' + num, [(num, 150, 100)], 200, 200, '#fff6e2', ENCRE, ENCRE), .17, .17, (m, -.066, 2.08), (R90, 0, 0), emit=.2)
     for o in list(bpy.data.objects):
@@ -147,9 +165,9 @@ def palier(sc, ouverte_toi=0, ouverte_adrien=0, avec_armoire=True):
     bl = uni('#3f9a94', .5)
     def bas(X_, D_, a=None, b=None): a = -X_ if a is None else a; b = X_ if b is None else b; boite('so_b', (a, D_ - .02, 0), (b, D_, 1.04), bl, .004); boite('so_l', (a, D_ - .045, 1.04), (b, D_, 1.10), cr, .008); boite('so_p', (a, D_ - .035, 0), (b, D_, .13), cr, .008)
     _mur(0, lambda: bas(X, D, GA, X)); T = {}
-    def ouest(): bas(D, X, -D, -.63); bas(D, X, .63, D); T['toi'] = _porte_palier(X, -.53, '#2f9a4a', 'porte_toi', '12', ouverte_toi); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#c8503a', .95), .006); 
+    def ouest(): bas(D, X, -D, -.63); bas(D, X, .63, D); T['toi'] = _porte_palier(X, -.53, '#2f9a4a', 'porte_toi', '12', ouverte_toi, dedans=_couloir('toi', '#ffd27a', '#c8803f', '#e8875a', True)); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#c8503a', .95), .006); 
     _mur(90, ouest)
-    def est(): bas(D, X, -D, -.63); bas(D, X, .63, D); T['adrien'] = _porte_palier(X, -.53, '#3f6fd0', 'porte_adrien', '13', ouverte_adrien); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#5a6a9a', .95), .006)
+    def est(): bas(D, X, -D, -.63); bas(D, X, .63, D); T['adrien'] = _porte_palier(X, -.53, '#3f6fd0', 'porte_adrien', '13', ouverte_adrien, dedans=_couloir('adrien', '#c4d8ea', '#b0a08c', '#f4f1ea', False)); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#5a6a9a', .95), .006)
     _mur(-90, est)
     # escalier : il monte vers la droite et descend vers la gauche
     n, g_, h_ = 11, .27, .18

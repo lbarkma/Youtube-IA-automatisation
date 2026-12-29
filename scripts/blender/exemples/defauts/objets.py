@@ -35,3 +35,11 @@ def mot_proprio():
         c = Image.new('RGBA', (1400, 320), (0, 0, 0, 0)); ImageDraw.Draw(c).text((700, 160), t, font=_font(s), fill=R, anchor='mm', stroke_width=3, stroke_fill=R); c = c.rotate(a, resample=Image.BICUBIC); im.alpha_composite(c, (0, y - 160))
     d = ImageDraw.Draw(im); d.line([(330, 556), (1080, 530)], fill=R, width=20); d.line([(380, 584), (1030, 562)], fill=R, width=14); d.polygon([(560, 0), (850, 0), (844, 84), (566, 88)], fill=(255, 226, 130, 235))
     p = os.path.join(OP.TMP, 'mot_proprio.png'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return p
+
+
+def rangees_billets(pos, rangees=2, par=7, large=.25, cap=0):
+    """Des billets bien étalés en éventail sur un comptoir, comme on compte une grosse somme devant quelqu'un."""
+    g = np.random.default_rng(5); av = noms()
+    for j in range(rangees):
+        for i in range(par): billet('rb', ((i - (par - 1) / 2) * large * .36, (j - (rangees - 1) / 2) * large * .60, .004 + .0035 * i + .001 * j), (0, -1.2, g.uniform(-4, 4) + (i - par / 2) * 1.5), large)
+    return groupe('rangees', av, pos, cap)
