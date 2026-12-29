@@ -51,7 +51,7 @@ def bocal(coul='violet', pos=(0, 0, 0), h=.30, bete=True, nom=None, cap=0, grain
 def bocal_vide(pos=(0, 0, 0), h=.42, cap=0, nom=None):
     """Grand bocal transparent et ouvert. Couvercle posé à côté."""
     av = noms(); r = h * .34; v = _verre(); cylindre('bv', (0, 0, 0), r, r, h * .86, v, 48, h * .04); cylindre('bv_f', (0, 0, .002), r * .95, r * .95, h * .035, uni('#a8d4e8', .12), 48, .004)
-    n = 40; tuyau('bv_b', [(r * .97 * math.cos(2 * math.pi * i / n), r * .97 * math.sin(2 * math.pi * i / n), h * .87) for i in range(n + 1)], h * .022, uni('#bfe2f2', .10), 10); boite('bv_r', (-r * .70, -r * .80, h * .20), (-r * .63, -r * .73, h * .66), uni('#ffffff', .2, 0, .35), .005)
+    n = 40; tuyau('bv_b', [(r * .97 * math.cos(2 * math.pi * i / n), r * .97 * math.sin(2 * math.pi * i / n), h * .87) for i in range(n + 1)], h * .022, uni('#bfe2f2', .10), 10); boite('bv_r', (-r * .685, -r * .78, h * .34), (-r * .645, -r * .74, h * .66), uni('#ffffff', .2, 0, .25), .004)
     cylindre('bv_k', (r * 2.1, -r * .3, 0), r * .98, r * .94, h * .11, uni('#e0a040', .28, .7), 32, .008)
     if nom: image('bv_e', affiche('bocal_' + nom, [(nom, 120, 105)], 640, 210, '#fff6e2', ENCRE, ENCRE), r * 1.5, r * .49, (0, -r * 1.02, h * .20), (R90, 0, 0), emit=.25)
     return groupe('bocal_vide', av, pos, cap)
@@ -77,13 +77,13 @@ def _etagere(D, x0, x1, zs, bo, g, mod, trou=()):
     boite('et_c', (x0 - .05, D - .42, zs[-1] - .02), (x1 + .05, D, zs[-1] + .06), bo, .02)
 
 
-def boutique(sc):
+def boutique(sc, trou=()):
     """« J'achète vos défauts » : murs entiers de bocaux colorés, comptoir en bois, balance en cuivre, vitraux, échelle."""
     X, D, H = 3.1, 3.0, 3.2; bo = MP.matiere('planches', '#b8683a', .45, (0, 90, 0)); b2 = MP.matiere('planches', '#d8904a', .5); mu = MP.matiere('crepi', '#3f8f94', .8, varie=.07); cu = uni('#e8923a', .22, .85); g = np.random.default_rng(4)
     _coque(X, D, H, mu, MP.matiere('planches', '#d09a5c', .6), '#fff0d8', '#8a4a2a'); [boite('po', (-X, y - .08, H - .16), (X, y + .08, H + .02), bo, .015) for y in (-1.7, 0, 1.7)]
     mod = [bocal(c, (0, 0, -9), .30, graine=i) for i, c in enumerate(COULEURS)] + [bocal(c, (0, 0, -9), .30, bete=False) for c in ('violet', 'rose', 'jaune')]; zs = (.12, .58, 1.02, 1.46, 1.90, 2.34, 2.76)
     def nord():
-        _etagere(D, -2.95, 2.95, zs, bo, g, mod); image('ens', affiche('enseigne_b', [('J’ACHÈTE VOS DÉFAUTS', 150, 95)], 1800, 190, '#5a2f6a', '#ffd86a', '#ffd86a'), 2.9, .306, (0, D - .43, 2.96), (R90, 0, 0), emit=.35)
+        _etagere(D, -2.95, 2.95, zs, bo, g, mod, trou); image('ens', affiche('enseigne_b', [('J’ACHÈTE VOS DÉFAUTS', 150, 95)], 1800, 190, '#5a2f6a', '#ffd86a', '#ffd86a'), 2.9, .306, (0, D - .43, 2.96), (R90, 0, 0), emit=.35)
     _mur(0, nord); _mur(90, lambda: _etagere(D + .1, -2.4, 2.4, zs, bo, g, mod))
     def est():
         E = X; _etagere(E, .55, 2.4, zs, bo, g, mod)
@@ -129,27 +129,27 @@ def armoire(pos=(0, 0, 0), cap=0):
 
 
 def _porte_palier(D, x0, coul, nom, num, ouverte=0, oeil=True):
-    """Porte d'appartement : œilleton, numéro, sonnette, paillasson. Construite sur le mur nord ; rend l'objet qui pivote."""
-    x1 = x0 + .92; av = noms(); p = _porte(D, x0, x1, 2.12, coul, ouverte=ouverte, nom=nom); m = (x0 + x1) / 2; av2 = noms()
-    if oeil: cylindre('oeil', (.46, -.050, 1.52), .040, .036, .022, uni('#ffd23a', .22, .85), 28, .004, (0, -1, 0)); boule('oeil_v', (.46, -.074, 1.52), .021, uni('#22183a', .08), (1, .4, 1), 16)
-    image('nu', affiche('num' + num, [(num, 150, 100)], 200, 200, '#fff6e2', ENCRE, ENCRE), .15, .15, (.46, -.066, 1.74), (R90, 0, 0), emit=.2)
+    """Porte d'appartement à la taille des persos (2,3 m) : œilleton, numéro, sonnette, paillasson. Sur le mur nord ; rend l'objet qui pivote."""
+    x1 = x0 + 1.06; av = noms(); p = _porte(D, x0, x1, 2.50, coul, ouverte=ouverte, nom=nom); av2 = noms(); m = .53
+    if oeil: cylindre('oeil', (m, -.050, 1.82), .046, .042, .022, uni('#ffd23a', .22, .85), 28, .004, (0, -1, 0)); boule('oeil_v', (m, -.074, 1.82), .025, uni('#22183a', .08), (1, .4, 1), 16)
+    image('nu', affiche('num' + num, [(num, 150, 100)], 200, 200, '#fff6e2', ENCRE, ENCRE), .17, .17, (m, -.066, 2.08), (R90, 0, 0), emit=.2)
     for o in list(bpy.data.objects):
         if o.name not in av2 and o.parent is None: o.parent = p
-    boite('son', (x1 + .20, D - .03, 1.16), (x1 + .29, D, 1.30), uni('#fff6e2', .4), .008); boule('son_b', (x1 + .245, D - .036, 1.24), .020, uni('#e8503a', .3), seg=12); return p
+    boite('son', (x1 + .20, D - .03, 1.26), (x1 + .30, D, 1.41), uni('#fff6e2', .4), .008); boule('son_b', (x1 + .25, D - .036, 1.345), .022, uni('#e8503a', .3), seg=12); return p
 
 
 def palier(sc, ouverte_toi=0, ouverte_adrien=0, avec_armoire=True):
     """Le palier du troisième : ta porte à gauche (12), celle d'Adrien à droite (13), l'escalier au fond, l'armoire coincée en travers."""
-    X, D, H = 2.7, 2.5, 3.0; mu = MP.matiere('crepi', '#ffd9a0', .8, varie=.08); bo = MP.matiere('planches', '#b8683a', .45, (0, 90, 0)); ba = uni('#c8503a', .5); cr = uni('#fff6e2', .5); so = MP.matiere('damier', None, .8, varie=.05); ma = MP.matiere('planches', '#e0a05a', .5, (0, 90, 0)); fer = uni('#2f4a8a', .4, .3); ye, GA, MO = 1.20, -.78, .34
+    X, D, H = 2.7, 2.5, 3.35; mu = MP.matiere('crepi', '#ffd9a0', .8, varie=.08); bo = MP.matiere('planches', '#b8683a', .45, (0, 90, 0)); ba = uni('#c8503a', .5); cr = uni('#fff6e2', .5); so = MP.matiere('damier', None, .8, varie=.05); ma = MP.matiere('planches', '#e0a05a', .5, (0, 90, 0)); fer = uni('#2f4a8a', .4, .3); ye, GA, MO = 1.20, -.78, .34
     # sol en deux morceaux (le trou de l'escalier qui descend), murs, plafond
     boite('sol', (-X, -D, -.12), (X, ye, 0), so, 0); boite('sol2', (GA, ye, -.12), (X, D, 0), so, 0); boite('plafond', (-X - .2, -D - .2, H), (X + .2, D + .2, H + .1), uni('#fff2dc', .9, 0, .12), 0)
     [boite('m', a, b, mu, 0) for a, b in (((-X, D, -2.2), (X, D + .2, H)), ((-X, -D - .2, 0), (X, -D, H)), ((X, -D, 0), (X + .2, D, H)), ((-X - .2, -D, -2.2), (-X, D, H)))]; boite('bas', (-X, ye - .02, -2.2), (GA, ye, -.12), mu, 0)
     bl = uni('#3f9a94', .5)
     def bas(X_, D_, a=None, b=None): a = -X_ if a is None else a; b = X_ if b is None else b; boite('so_b', (a, D_ - .02, 0), (b, D_, 1.04), bl, .004); boite('so_l', (a, D_ - .045, 1.04), (b, D_, 1.10), cr, .008); boite('so_p', (a, D_ - .035, 0), (b, D_, .13), cr, .008)
     _mur(0, lambda: bas(X, D, GA, X)); T = {}
-    def ouest(): bas(D, X, -D, -.55); bas(D, X, .57, D); T['toi'] = _porte_palier(X, -.45, '#2f9a4a', 'porte_toi', '12', ouverte_toi); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#c8503a', .95), .006); boite('noir', (-.45, X + .001, 0), (.47, X + .01, 2.12), uni('#ffe0a0', .9, 0, .5), 0) if ouverte_toi else None
+    def ouest(): bas(D, X, -D, -.63); bas(D, X, .63, D); T['toi'] = _porte_palier(X, -.53, '#2f9a4a', 'porte_toi', '12', ouverte_toi); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#c8503a', .95), .006); 
     _mur(90, ouest)
-    def est(): bas(D, X, -D, -.55); bas(D, X, .57, D); T['adrien'] = _porte_palier(X, -.45, '#3f6fd0', 'porte_adrien', '13', ouverte_adrien); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#5a6a9a', .95), .006)
+    def est(): bas(D, X, -D, -.63); bas(D, X, .63, D); T['adrien'] = _porte_palier(X, -.53, '#3f6fd0', 'porte_adrien', '13', ouverte_adrien); boite('pai', (-.42, X - .62, .0), (.44, X - .12, .018), uni('#5a6a9a', .95), .006)
     _mur(-90, est)
     # escalier : il monte vers la droite et descend vers la gauche
     n, g_, h_ = 11, .27, .18
@@ -161,17 +161,17 @@ def palier(sc, ouverte_toi=0, ouverte_adrien=0, avec_armoire=True):
     # rampes : montante, et garde-corps au-dessus du trou
     a_, b_ = MO - .05, GA - .06; boule('ra_p', (a_, ye, 1.02), .070, uni('#ffd23a', .25, .8), seg=20); cylindre('ra_c', (a_, ye, 0), .045, .038, .96, bo, 18, .008); tuyau('ra_h', [(a_, ye, .90), (MO + .20, ye, 1.03), (2.68, ye, 1.03 + (2.48 - MO) * h_ / g_)], .032, bo, 12); [cylindre('ra_b', (MO + .20 + g_ * i, ye, h_ * (i + 1)), .013, .013, .84, fer, 10) for i in range(8)]
     cylindre('ga_c', (b_, ye, 0), .045, .038, .90, bo, 18, .008); boule('ga_p', (b_, ye, .95), .062, uni('#ffd23a', .25, .8), seg=20); tuyau('ga_h', [(-X, ye, .83), (b_, ye, .83)], .032, bo, 12); [cylindre('ga_b', (x, ye, 0), .013, .013, .83, fer, 10) for x in np.arange(-X + .16, b_ - .06, .17)]
-    _mur(0, lambda: _fenetre(D, -1.95, -.55, 1.55, 2.68, 'haut_jour', '#fff6e2', None, 1.0, True, 1))
-    image('et', affiche('etage', [('3', 260, 170)], 340, 340, '#c8503a', '#fff6e2', '#fff6e2'), .42, .42, (.10, D - .012, 2.30), (R90, 0, 0), emit=.25)
+    _mur(0, lambda: _fenetre(D, -1.95, -.55, 1.75, 2.95, 'haut_jour', '#fff6e2', None, 1.0, True, 1))
+    image('et', affiche('etage', [('3', 260, 170)], 340, 340, '#c8503a', '#fff6e2', '#fff6e2'), .42, .42, (.12, D - .012, 2.62), (R90, 0, 0), emit=.25)
     pot('pl', (2.35, -2.1, 0), .22, .38, ('#58ae50', '#3f8f2c', '#8fd06a'), 5, '#ffc62e'); pot('pl2', (-2.40, .92, 0), .15, .26, ('#e8402e', '#ff7a50', '#ffc62e'), 8, '#3f8ed0')
     def sud():   # troisième porte (la voisine aux courses), tableau, porte-parapluies, avis
-        bas(X, D, -X, -1.55); bas(X, D, -.45, X); T['voisine'] = _porte_palier(D, -1.46, '#f0a020', 'porte_voisine', '14'); boite('pai', (-1.42, D - .62, 0), (-.56, D - .12, .018), uni('#3f9a94', .95), .006)
-        image('avis', affiche('avis', [('MERCI DE NE PAS', 60, 80), ('COURIR', 110, 190), ('DANS L’ESCALIER', 60, 300)], 560, 380, '#fff6e2', '#c8503a', '#c8503a'), .62, .42, (.45, D - .012, 1.72), (R90, -.03, 0), emit=.2)
+        bas(X, D, -X, -1.62); bas(X, D, -.36, X); T['voisine'] = _porte_palier(D, -1.52, '#f0a020', 'porte_voisine', '14'); boite('pai', (-1.42, D - .62, 0), (-.56, D - .12, .018), uni('#3f9a94', .95), .006)
+        image('avis', affiche('avis', [('MERCI DE NE PAS', 60, 80), ('COURIR', 110, 190), ('DANS L’ESCALIER', 60, 300)], 560, 380, '#fff6e2', '#c8503a', '#c8503a'), .66, .45, (.55, D - .012, 1.92), (R90, -.03, 0), emit=.2)
         cylindre('pp', (1.35, D - .24, 0), .13, .16, .46, uni('#3f6fd0', .35), 28, .012); [(tuyau('pp_t', [(1.35 + dx, D - .24, .10), (1.35 + dx * 2.2, D - .22, .86)], .030, uni(c, .6), 10), tuyau('pp_m', [(1.35 + dx * 2.2, D - .22, .84), (1.35 + dx * 2.4, D - .22, .97), (1.35 + dx * 2.4 + .05, D - .22, 1.01), (1.35 + dx * 2.4 + .09, D - .22, .97)], .013, uni('#8a4a2a', .4), 8)) for dx, c in ((-.05, '#e8503a'), (.01, '#ffc62e'), (.06, '#7a3a9a'))]
-        cylindre('ap', (1.35, D - .03, 2.05), .05, .05, .10, uni('#ffd23a', .25, .8), 20, .006, (0, -1, 0)); boule('ap_b', (1.35, D - .20, 2.08), .11, uni('#fff2c8', .4, 0, 2.2), seg=20)
+        cylindre('ap', (1.45, D - .03, 2.3), .05, .05, .10, uni('#ffd23a', .25, .8), 20, .006, (0, -1, 0)); boule('ap_b', (1.45, D - .20, 2.33), .11, uni('#fff2c8', .4, 0, 2.2), seg=20)
     _mur(180, sud); T['armoire'] = None
     if avec_armoire: T['armoire'] = a = armoire((-.44, ye + .02, 1.055)); a.rotation_euler = (0, math.radians(-3.6), math.radians(-3))
-    _suspension(0, -.2, H, '#ff8a3a', 2.35, 5); _l('p_h', 96, 2.4, (1, .92, .78), (0, -.2, 2.9)); _l('p_f', 46, 1.2, (.86, .94, 1), (-1.15, 2.3, 2.0), (-78, 0, 0)); _l('p_d', 66, 2.6, (1, .93, .84), (0, -2.3, 2.5), (56, 0, 0))
+    _suspension(.6, -.9, H, '#ff8a3a', 2.80, 5); _l('p_h', 96, 2.4, (1, .92, .78), (0, -.2, 3.25)); _l('p_f', 46, 1.2, (.86, .94, 1), (-1.15, 2.3, 2.0), (-78, 0, 0)); _l('p_d', 66, 2.6, (1, .93, .84), (0, -2.3, 2.9), (56, 0, 0))
     return dict(T, porte12=(-2.05, 0, 0), porte13=(2.05, 0, 0), milieu=(0, -.35, 0), sous=(-.22, 1.2, 0), escalier=(-.22, 1.85, 0), haut=(1.5, 1.85, h_ * 6))
 
 

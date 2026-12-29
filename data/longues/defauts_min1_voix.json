@@ -125,8 +125,8 @@
    "set": "plaza_night_real",
    "cold_open": true,
    "cast": {
-    "dame": "",
-    "hero": ""
+    "dame": "a",
+    "hero": "b"
    },
    "lines": [
     {
@@ -164,9 +164,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "malo": "",
-    "hero": "",
-    "adrien": ""
+    "malo": "a",
+    "hero": "b",
+    "adrien": "c"
    },
    "lines": [
     {
