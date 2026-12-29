@@ -208,7 +208,7 @@
     },
     {
      "who": "narr",
-     "text": "Ça fait neuf jours que tu essaies de la rentrer, et tout l'immeuble passe dessous à quatre pattes.",
+     "text": "Tu essaies de la rentrer depuis neuf jours, et tout l'immeuble passe dessous à quatre pattes.",
      "voir": "une grosse armoire en travers du palier ; une voisine passe dessous avec ses courses"
     },
     {
@@ -228,7 +228,7 @@
     },
     {
      "who": "narr",
-     "text": "Vous riez si fort que ton voisin ouvre, et te tend une chaussette que tu avais perdue. Il l'a repassée.",
+     "text": "Vous riez si fort que ton voisin ouvre, et te rend une chaussette perdue. Il l'a repassée.",
      "voir": "le voisin, chemise impeccable, la chaussette pliée en carré sur la main"
     },
     {
@@ -238,7 +238,7 @@
     },
     {
      "who": "narr",
-     "text": "Monsieur a vingt-deux ans, il vit en face depuis trois ans, et vous ne savez pas son prénom. Lui, par contre, il entend tout.",
+     "text": "Monsieur a vingt-deux ans, il vit en face depuis trois ans, et vous ne savez pas son prénom. Mais lui, il entend tout.",
      "voir": "le voisin referme sa porte tout doucement, et personne ne le regarde ; l'œilleton, un petit rond de lumière"
     }
    ]
