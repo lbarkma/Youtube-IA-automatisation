@@ -1,0 +1,155 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu te réveillais dans le corps de ton PÈRE… le jour où tu l'as traité de RATÉ ? 😨",
+ "concept_source": "Choisie par Claude le 29/12/2026 (Bryan : « fais le toi et compare avec nos plus grosse réussite ») : le MONSTRE (« Tu te réveilles dans le corps de… », 86 k et 59 k) croisé avec l'émotion familiale de MAMIE. Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "11/01/2027 à 12h",
+ "vote": "Tu fais quoi ? A : tu lui racontes ta journée 💬 / B : tu lui demandes juste « T'as mangé ? » 🍝",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "pere": {
+    "top": "shirt",
+    "color": "#3f6fb8",
+    "pants": "#4a4468",
+    "hair": "short",
+    "hairColor": "#4a3626"
+   },
+   "chef": {
+    "top": "jacket",
+    "color": "#c0392b",
+    "pants": "#2f3a5a",
+    "hair": "short",
+    "hairColor": "#1c1c22"
+   }
+  }
+ },
+ "voices": {
+  "pere": "H"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la salle de bains (miroir), un entrepôt de cartons à l'aube, la salle de pause, le salon le soir ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "pere": "door_k",
+    "chef": "stove"
+   },
+   "note": "60 à 75 s, 42 à 46 plans par minute après les 3 premières secondes. À l'image, TU es dans le corps du père du début à la fin : dans les miroirs et les reflets on voit son corps avec tes yeux écarquillés. Quand ce corps parle à voix haute, c'est la voix du père. Au salon, « hero » est l'autre toi, celui de ce soir-là, sweat vert. Donner au chef une voix d'homme différente de celle du père, de Hugo et de Théo (sans voix indiquée, il reçoit une voix de garçon). Aucune violence. L'enveloppe et la liste se voient dès le matin.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu te réveillais dans le corps de ton PÈRE… le jour où tu l'as traité de RATÉ ?",
+     "show": "0 s : le miroir, le visage du père en grand, tes yeux affolés, tes mains sur sa moustache ; étiquette rouge « RATÉ » au-dessus. Avant 2 s : l'entrepôt, puis le salon où ton double le montre de la main ouverte"
+    },
+    {
+     "who": "narr",
+     "text": "Quatre heures trente. Le réveil sonne.",
+     "show": "chiffres rouges dans le noir, la main qui tâtonne"
+    },
+    {
+     "who": "pere",
+     "text": "[groans] Aïe, mon dos ! … C'est quoi, cette voix ?!"
+    },
+    {
+     "who": "narr",
+     "text": "Dans sa poche, il y a une liste. Loyer. Chauffage. Et « son voyage : quatre cents euros ». Le tien.",
+     "show": "la liste écrite à la main, la dernière ligne entourée ; à côté, une enveloppe"
+    },
+    {
+     "who": "narr",
+     "text": "Six heures, à l'entrepôt.",
+     "show": "des cartons jusqu'au plafond"
+    },
+    {
+     "who": "chef",
+     "text": "[angry] Deux minutes de retard ! T'es vraiment bon à rien, toi !"
+    },
+    {
+     "who": "narr",
+     "text": "Tu serres les poings. Tu vas lui répondre.",
+     "show": "tes poings, le visage du père tout rouge"
+    },
+    {
+     "who": "chef",
+     "text": "[coldly] Quoi ? T'as un problème ? La porte est là."
+    },
+    {
+     "who": "narr",
+     "text": "Et là, tu repenses à la liste.",
+     "show": "la ligne « son voyage »"
+    },
+    {
+     "who": "pere",
+     "text": "[softly] Non, chef.",
+     "show": "les poings s'ouvrent, il prend un carton"
+    },
+    {
+     "who": "narr",
+     "text": "À midi, les autres vont manger dehors. Dans son sac, il y a une pomme.",
+     "show": "la salle de pause vide, la pomme ; il range un billet dans l'enveloppe"
+    },
+    {
+     "who": "narr",
+     "text": "Vingt heures. Tu rentres enfin, le dos en miettes. Et sur le canapé, il y a quelqu'un que tu connais bien. Toi.",
+     "show": "la porte s'ouvre ; ton double de dos, puis de face"
+    },
+    {
+     "who": "hero",
+     "text": "[annoyed] Ah, t'es là. T'as encore raté mon match."
+    },
+    {
+     "who": "narr",
+     "text": "Cette phrase, tu la connais. Et tu connais la suite.",
+     "show": "le visage du père, tes yeux qui comprennent"
+    },
+    {
+     "who": "hero",
+     "text": "[angry] Moi, je finirai jamais comme toi. T'es qu'un raté !",
+     "show": "le mot « RATÉ » revient en rouge, comme dans la 1re image"
+    },
+    {
+     "who": "narr",
+     "text": "[whispers] Ce soir-là, il n'avait pas crié. Il avait juste demandé :",
+     "show": "le souvenir, vu de ta place à toi"
+    },
+    {
+     "who": "pere",
+     "text": "[warmly] T'as mangé ?",
+     "show": "il pose l'enveloppe derrière lui, sans la montrer"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, tu avais claqué la porte.",
+     "show": "la porte ; l'enveloppe reste sur le meuble"
+    },
+    {
+     "who": "narr",
+     "text": "Maintenant, l'enveloppe est dans ta main. Quatre cents euros. Tout y est.",
+     "show": "retour au présent : la main du père, ton double qui attend"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… ton père, il dit quoi, à la place de « je t'aime » ?",
+     "show": "les deux face à face"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu lui racontes ta journée. B : tu lui demandes s'il a mangé.",
+     "show": "vote, deux boutons, 3 à 4 s, coupe nette"
+    }
+   ]
+  }
+ ]
+}

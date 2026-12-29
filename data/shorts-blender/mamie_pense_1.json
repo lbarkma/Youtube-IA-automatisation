@@ -1,0 +1,174 @@
+{
+ "format": "short",
+ "short": true,
+ "title": "Et si tu entendais ta MAMIE penser ? 💭",
+ "concept_source": "Choisie par Claude le 29/12/2026 (Bryan : « fais le toi et compare avec nos plus grosse réussite ») : MAMIE (126 k) croisée avec les Shorts « entendre penser » (prof 32 k, parents 25,5 k, toutes ses pensées 21,8 k). Texte original.",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "coherence": false,
+ "sortie_conseillee": "8/01/2027 à 12h",
+ "vote": "Tu fais quoi ? A : tu lui souffles ton prénom 💬 / B : tu fais comme si de rien n'était 🤫",
+ "spec": {
+  "real": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9e4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#a85aa0",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true
+   }
+  }
+ },
+ "voices": {
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "pensee": "EMuO6fFLrXKOryHzij6K"
+ },
+ "scenes": [
+  {
+   "set": "kitchen_real",
+   "decor": "la maison de Mamie en pierre avec ses volets (celle de fois_1), un marché ensoleillé, la cuisine de Mamie, son entrée ; mise en scène à la main dans Blender",
+   "cast": {
+    "hero": "table",
+    "mamie": "stove"
+   },
+   "note": "Même format que MAMIE : 60 à 75 s, 42 à 46 plans par minute après les 3 premières secondes. « pensee » = la voix de Mamie, bouche FERMÉE à l'image, avec un léger écho au montage ; la phrase s'écrit dans une bulle de pensée rouge au-dessus d'elle. Ses phrases dites à voix haute n'ont jamais de bulle. Mamie sourit presque tout le temps : c'est la bulle qui fait mal, pas son visage. Jamais malade à l'image. On n'entend jamais ton prénom.",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu entendais ta MAMIE penser ?",
+     "show": "0 s : Mamie en grand à sa fenêtre fleurie, grand sourire, un gâteau dans les mains, elle te fait coucou ; au-dessus d'elle, bulle rouge « C'est quoi, son prénom ? ». Avant 2 s : le marché, plein de gens avec leur bulle ; puis toi, mains sur la tête"
+    },
+    {
+     "who": "narr",
+     "text": "Au début, tu te régales. Au marché, avec sa voisine :",
+     "show": "étals colorés, deux mamies face à face"
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Oh, Josiane ! Elle te va bien, cette coupe !"
+    },
+    {
+     "who": "pensee",
+     "text": "[deadpan] On dirait mon caniche.",
+     "show": "Josiane frisée, toute fière ; toi, tu pouffes derrière un cageot"
+    },
+    {
+     "who": "narr",
+     "text": "Chez elle, elle te sert du gâteau.",
+     "show": "la cuisine de Mamie, la table mise"
+    },
+    {
+     "who": "hero",
+     "text": "Non merci, Mamie. J'ai plus faim !"
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Comme tu veux, mon grand !"
+    },
+    {
+     "who": "pensee",
+     "text": "[whispers] Il a maigri. Je lui en remets deux.",
+     "show": "deux parts de plus tombent dans ton assiette, elle regarde ailleurs"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ris tout seul. Et puis tu regardes l'heure.",
+     "show": "ton téléphone, l'horloge"
+    },
+    {
+     "who": "hero",
+     "text": "Bon… faut que j'y aille. Je repasse dimanche !"
+    },
+    {
+     "who": "mamie",
+     "text": "[cheerful] Mais oui, file !"
+    },
+    {
+     "who": "pensee",
+     "text": "[sad] Douze minutes. La dernière fois, c'était quinze.",
+     "show": "l'horloge de la cuisine ; la bulle devient plus petite"
+    },
+    {
+     "who": "narr",
+     "text": "Et là, tu entends autre chose.",
+     "show": "tu as déjà la main sur la porte, tu te figes"
+    },
+    {
+     "who": "pensee",
+     "text": "[nervous] Son prénom… C'est quoi, son prénom ?",
+     "show": "Mamie sourit toujours ; la bulle tremble"
+    },
+    {
+     "who": "narr",
+     "text": "C'est vrai, ça. Depuis quand elle t'appelle seulement « mon grand » ?",
+     "show": "trois « mon grand » en très court : au téléphone, à table, à la porte"
+    },
+    {
+     "who": "hero",
+     "text": "[worried] Mamie… tout va bien ?"
+    },
+    {
+     "who": "mamie",
+     "text": "[cheerful] Très bien, mon grand !"
+    },
+    {
+     "who": "pensee",
+     "text": "[scared] Souris. Il faut pas qu'il le voie."
+    },
+    {
+     "who": "narr",
+     "text": "Et tu te rappelles cet été. Elle avait voulu te parler.",
+     "show": "le jardin, l'été, Mamie avec deux verres de sirop"
+    },
+    {
+     "who": "mamie",
+     "text": "[softly] T'as cinq minutes ? J'ai quelque chose à te dire."
+    },
+    {
+     "who": "hero",
+     "text": "[distracted] Dimanche, Mamie !",
+     "show": "toi, déjà de dos, sur ton téléphone ; les deux verres restent pleins"
+    },
+    {
+     "who": "narr",
+     "text": "Ce dimanche-là, tu n'es pas venu.",
+     "show": "la chaise vide, les deux verres"
+    },
+    {
+     "who": "narr",
+     "text": "Maintenant, elle ferme ton manteau, bouton par bouton. Et dans sa tête, elle cherche.",
+     "show": "ses mains sur les boutons, très près"
+    },
+    {
+     "who": "pensee",
+     "text": "[whispers] Paul… non, ça, c'est son père. Cherche. Cherche encore.",
+     "show": "les prénoms passent dans la bulle et s'effacent"
+    },
+    {
+     "who": "mamie",
+     "text": "[softly] Rentre bien… mon grand.",
+     "show": "son sourire tremble à peine"
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Et toi… ta mamie, elle t'appelle comment ?",
+     "show": "Mamie et toi face à face sur le pas de la porte"
+    },
+    {
+     "who": "narr",
+     "text": "A : tu lui souffles ton prénom. B : tu fais comme si de rien n'était.",
+     "show": "vote, deux boutons, 3 à 4 s, coupe nette"
+    }
+   ]
+  }
+ ]
+}

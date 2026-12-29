@@ -171,6 +171,40 @@ Relevé Studio du 24/12 vers 14h20 :
 
 Scripts prêts dans ce format : `data/shorts-blender/appel_1.json` (Papa attend ton appel, soir du 31/12) et `data/shorts-blender/chien_1.json` (combien de promenades avec ton chien).
 
+## Ce que disent nos 50 derniers Shorts (29/12), et la boucle des 24 h
+
+Bryan (29/12) : « Je n'ai pas le temps de choisir les histoires, fais-le toi et compare avec nos plus grosses réussites. À chaque sortie
+de Short, tu regardes les premières 24 h pour apprendre de tes erreurs ou de tes réussites. L'objectif : 80 k à 150 k vues sur chaque Short. »
+**Claude choisit donc seul les histoires des Shorts.**
+
+Relevé : Studio, mode avancé, 1er au 28 décembre. « Vu » = durée de visionnage divisée par toutes les vues.
+
+| Durée | Shorts | À 10 k ou plus | Médiane |
+|---|---|---|---|
+| moins de 35 s | 15 | 0 | 2,9 k |
+| 35 à 44 s | 17 | 8 | 6,5 k |
+| 45 à 59 s | 11 | 4 | 6,6 k |
+| 60 s et plus | 7 | 4 | 22,3 k |
+
+- **Secondes regardées** : tous les Shorts à 10 k ou plus dépassent 20 s vues par vue (MAMIE 45, MONSTRE 3 42, QI 1 40, MONSTRE 1 35, NOTE 26). Sous 20 s, aucun n'a dépassé 7 k.
+- **Sujets qui reviennent dans les réussites** : ce que tes proches pensent ou te cachent (MAMIE 127 k, NOTE 60 k, pensées du prof 32 k, des parents 25,5 k, « toutes ses pensées » 22 k,
+  CHANCES 22 k, MENSONGES 21 k) ; être dans le corps de quelqu'un en danger (MONSTRE 86 k et 59 k).
+- **Sujets qui ratent** : les pouvoirs sans proche blessé (vitesse, langues, chance infinie, maquette : 2 à 3 k), les galeries courtes (SECRET 1,6 k), les dangers qui touchent des inconnus (bus 2 k).
+- **Même idée, format trop court** : POURCENTAGE (34 s, 4 k) et « combien de FOIS on pense à toi » (32 s, 5 k) ressemblent à NOTE (44 s, 60 k).
+- **Notre erreur** : la règle « 60 à 75 s » était écrite depuis le 24/12, et tous les Shorts faits ensuite durent 31 à 50 s, coupés 61 à 75 fois par minute (MAMIE : 75 s, 42 plans par minute).
+- Démenti : changer de lieu avant 2 s dans un décor coloré ne suffit pas (CHIEN, 34 s : 64,6 % de « continué » et 1,2 k vues à 4 h ; à relire à 24 h).
+- Limites : ce sont des liens, pas des preuves. Le sujet, le jour et le hasard jouent aussi.
+
+**Avant d'écrire** : 1) le sujet appartient à une famille qui a déjà réussi, ou en croise deux ; 2) l'histoire tient 55 à 75 s sans remplissage ;
+3) 42 à 46 plans par minute après les 3 premières secondes ; 4) la première image sourit et son étiquette fait mal (Mamie, son gâteau et « 1 fois ») ;
+5) pas toujours « Léa t'attend » : le choix final change d'un Short à l'autre.
+
+**La boucle, à chaque Short, 24 h après la sortie**
+1. Relever vues, « continué », durée vue, abonnés, commentaires ; 48 h après, la courbe.
+2. Comparer au Short le plus proche par le sujet et par la durée.
+3. Écrire UNE leçon : ce qu'on garde ou ce qu'on arrête, avec le chiffre qui le dit.
+4. L'appliquer tout de suite aux scripts pas encore enregistrés. Un Short déjà programmé n'est refait que si l'écart est net.
+
 ## Décors des Shorts Blender (21/12)
 
 Même niveau d'image que les longues : matières peintes, vraies plantes, soleil bas (`docs/methode-longues-ifstorm.md` §20).
