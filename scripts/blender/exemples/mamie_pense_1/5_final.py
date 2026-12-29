@@ -12,6 +12,6 @@ B += [[R['j1'] + .15 + .32 * k, 'pas', .35] for k in range(4)] + [[R['j4'] + .2,
 M = lambda k, a, b, v=.5: {'type': k, 'debut': a, 'fin': b, 'volume': v}
 FS.assembler(*sys.argv[1:5], D, B, [[0, R['d1'], 'aube', .16], [R['d1'], R['j1'], 'interieur', .14], [R['j1'], R['k1'], 'aube', .18], [R['k1'], D, 'interieur', .13]],
              [M('marimba', 0, R['f2'], .44), M('marimba_mineur', R['f2'], R['g1'], .38), M('marimba_mineur', R['g3'], R['k1'], .42), M('marimba_mineur', R['k1'], D, .46)],
-             [(w(26, 'A') - .05, R['z'] + 9, 'A', 'Tu lui souffles', FS.ROUGE), (w(26, 'B') - .05, R['z'] + 9, 'B', 'Tu fais semblant', FS.BLEU)],
+             [(w(26, 'A') - .05, R['z'] + 9, 'A', 'Tu souffles ton prénom', FS.ROUGE), (w(26, 'B') - .05, R['z'] + 9, 'B', 'Tu fais semblant', FS.BLEU)],
              "mamie|penser|régales|josiane|coupe|gâteau|faim|deux|seul|l'heure|dimanche|file|autre|chose|appelle|t'appelle|grand|bien|été|parler|minutes|dire|venu|bouton|cherche|souffles|prénom|rien|comment",
              hauteurs=[(R[n], FIN[n], y) for n, y in json.load(open(ICI / 'hauteurs.json')).items()], y_choix=(1500, 1630))
