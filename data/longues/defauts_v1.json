@@ -147,12 +147,12 @@
     },
     {
      "who": "narr",
-     "text": "Vingt minutes plus tard, une petite chose violette tombe au fond, essoufflée. La dame la pèse, et pose deux mille euros devant toi.",
+     "text": "Vingt minutes plus tard, une petite chose violette tombe au fond, essoufflée. Et la dame pose deux mille euros devant toi.",
      "voir": "la petite créature violette, la langue pendante ; la balance ; les billets"
     },
     {
      "who": "narr",
-     "text": "Ce qu'elle ne te dit pas, c'est que la même personne va acheter tous tes défauts. Et dans un mois, cette personne sera assise à ta place.",
+     "text": "Ce qu'elle ne te dit pas, c'est que la même personne va acheter tous tes défauts. Et dans un mois, cette personne aura ta place, ta blague et ton meilleur ami.",
      "voir": "une main inconnue prend le bocal violet sur l'étagère"
     }
    ]
@@ -168,7 +168,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Revenons à ce matin. Tu es en chaussettes sur ton palier, avec ta poubelle, la porte vient de claquer, et tu as encore perdu tes clés.",
+     "text": "Revenons à ce matin. Tu es en chaussettes sur ton palier, avec ta poubelle. La porte vient de claquer, et tu as encore perdu tes clés.",
      "voir": "toi, la poubelle à la main, une chaussette trouée, devant ta porte fermée"
     },
     {
@@ -258,7 +258,7 @@
     },
     {
      "who": "narr",
-     "text": "Tout le café rigole, même Jade, qui révise ici tous les matins. Bruno, lui, ne rigole pas.",
+     "text": "Tout le café rigole, même Jade, qui révise ici tous les matins. Sauf Bruno.",
      "voir": "Jade cache son sourire derrière un gros livre ; Bruno, immobile"
     },
     {
@@ -363,12 +363,12 @@
     },
     {
      "who": "narr",
-     "text": "Tu réfléchis. Hier, Jade t'a écrit : « Salut, le serveur aux excuses ! Tu fais équipe avec moi, jeudi, au quiz ? » Et tu n'as pas répondu, parce que tu t'es dit que c'était sûrement un piège.",
+     "text": "Tu réfléchis. Il y a trois jours, Jade t'a écrit : « Salut, le serveur aux excuses ! Tu fais équipe avec moi, au quiz de jeudi prochain ? » Et tu n'as pas répondu, parce que tu t'es dit que c'était sûrement un piège.",
      "voir": "le message de Jade sur ton téléphone, avec un cœur ; toi, qui regardes derrière toi"
     },
     {
      "who": "narr",
-     "text": "Alors tu souffles, et ta méfiance tombe dans le bocal. Elle a deux gros yeux, et elle vérifie le couvercle.",
+     "text": "Alors tu souffles, et ta méfiance tombe dans le bocal. Elle vérifie le couvercle.",
      "voir": "une petite créature verte aux yeux immenses tâte le couvercle"
     },
     {
@@ -398,7 +398,7 @@
     },
     {
      "who": "narr",
-     "text": "Le soir, Malo t'a donné rendez-vous à dix-neuf heures pour pousser l'armoire. Tu es là, et lui, il n'arrive qu'une demi-heure après, les mains dans les poches.",
+     "text": "Le soir, Malo t'a donné rendez-vous à dix-neuf heures pour pousser l'armoire. Et lui, il n'arrive qu'une demi-heure après.",
      "voir": "toi, debout, bien droit ; Malo qui monte en sifflant, puis sursaute"
     },
     {
@@ -521,14 +521,14 @@
     },
     {
      "who": "narr",
-     "text": "C'est la bonne réponse, alors tu lèves les bras pour fêter ça. Douze assiettes à dix-huit euros, ça fait deux cent seize euros, et Bruno les prend sur ta paie.",
+     "text": "C'est la bonne réponse, alors tu lèves les bras pour fêter ça. Et Bruno prend les douze assiettes sur ta paie.",
      "voir": "les assiettes en l'air, au ralenti ; puis Bruno, une calculatrice à la main"
     }
    ]
   },
   {
    "set": "boutique",
-   "lien": "les paris viennent de te coûter deux cent seize euros",
+   "lien": "les paris viennent de te coûter douze assiettes",
    "cast": {
     "dame": "",
     "hero": ""
@@ -540,14 +540,9 @@
      "voir": "deux dés avec des pattes tapent contre le verre"
     },
     {
-     "who": "narr",
-     "text": "Sur l'étagère, la place de tes deux premiers bocaux est déjà vide.",
-     "voir": "deux ronds propres dans la poussière"
-    },
-    {
      "who": "dame",
      "text": "Les vôtres, ils partent dans la journée. J'ai un client qui les adore.",
-     "voir": "la dame essuie la place vide"
+     "voir": "sur l'étagère, deux ronds propres dans la poussière ; la dame essuie la place vide"
     },
     {
      "who": "narr",
@@ -566,7 +561,7 @@
     },
     {
      "who": "narr",
-     "text": "La dame aussi, elle compte. Elle te regarde de haut en bas, et elle s'arrête sur tes mains. Tu as un pansement à chaque doigt, à cause de l'armoire.",
+     "text": "La dame aussi, elle compte. Et elle voit tes mains : tu as un pansement à chaque doigt, à cause de l'armoire.",
      "voir": "tes dix doigts, dix pansements"
     },
     {
@@ -591,7 +586,8 @@
    "lien": "tu viens de vendre ton entêtement, et l'armoire est toujours là",
    "cast": {
     "hero": "",
-    "malo": ""
+    "malo": "",
+    "adrien": ""
    },
    "lines": [
     {
@@ -621,6 +617,11 @@
     },
     {
      "who": "narr",
+     "text": "Là, ton voisin passe en courant, la chemise boutonnée de travers, lui qui est toujours impeccable. Et toi, tu lui souris.",
+     "voir": "le voisin saute par-dessus l'armoire, une chaussure à la main ; toi, un sourire tout simple"
+    },
+    {
+     "who": "narr",
      "text": "Tu laisses l'armoire sur le palier avec un papier : « À donner. » Et le lendemain matin, elle a disparu.",
      "voir": "le papier par terre, le palier vide, et une longue rayure qui va jusqu'à la porte d'en face"
     }
@@ -631,24 +632,49 @@
    "lien": "tu n'as plus que des qualités, alors tout te réussit",
    "cast": {
     "bruno": "",
-    "jade": "",
-    "hero": ""
+    "hero": "",
+    "jade": ""
    },
    "lines": [
     {
      "who": "narr",
-     "text": "Après ça, tout devient facile. Tu es à l'heure, tu ne casses plus rien, et Bruno accroche ta photo au mur avec écrit dessous : « employé du mois ».",
+     "text": "Après ça, tout devient facile. Tu es à l'heure, tu ne casses plus rien, et Bruno accroche ta photo au mur : « employé du mois ».",
      "voir": "ta photo encadrée ; toi, à côté, la même pose"
     },
     {
      "who": "bruno",
-     "text": "J'ai rien à te reprocher. C'est bizarre. Du coup, je sais plus quoi te dire.",
-     "voir": "Bruno, ses deux montres rangées, qui se gratte la tête"
+     "text": "Tu peux faire l'ouverture, demain ?",
+     "voir": "Bruno, ses deux montres rangées, un planning à la main"
+    },
+    {
+     "who": "hero",
+     "text": "D'accord.",
+     "voir": "tu souris"
+    },
+    {
+     "who": "bruno",
+     "text": "Et la fermeture ?",
+     "voir": "il coche une case"
+    },
+    {
+     "who": "hero",
+     "text": "D'accord.",
+     "voir": "le même sourire"
+    },
+    {
+     "who": "bruno",
+     "text": "Et entre les deux ?",
+     "voir": "il n'y croit pas, il coche toute la ligne"
+    },
+    {
+     "who": "hero",
+     "text": "D'accord.",
+     "voir": "encore le même sourire"
     },
     {
      "who": "narr",
-     "text": "Alors tu vas voir Jade à sa table, et tu lui proposes d'aller au cinéma ce soir.",
-     "voir": "toi, le plateau sous le bras"
+     "text": "Sans ton entêtement, tu dis d'accord à tout. Le même jour, tu proposes à Jade d'aller au cinéma ce soir.",
+     "voir": "ton planning entièrement coché ; puis toi, le plateau sous le bras, devant la table de Jade"
     },
     {
      "who": "jade",
@@ -662,7 +688,7 @@
     },
     {
      "who": "narr",
-     "text": "Elle attend la suite. Avant, tu aurais demandé pour demain, puis pour samedi, et tu aurais fini par lui proposer un petit déjeuner. Là, tu retournes essuyer tes verres.",
+     "text": "Elle attend la suite. Avant, tu aurais demandé pour demain, pour samedi, et même pour un petit déjeuner. Là, tu retournes essuyer tes verres.",
      "voir": "Jade, le doigt en l'air ; toi, déjà de dos"
     },
     {
@@ -682,7 +708,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Il te manque encore deux mille euros pour le camion, donc un seul défaut à trouver. Et tu le trouves un soir à minuit, devant ta porte, parce que tes clés ont encore disparu.",
+     "text": "Pour le camion, il manque encore un défaut. Et tu le trouves un soir à minuit, devant ta porte, parce que tes clés ont encore disparu.",
      "voir": "toi, sur le palier, tes poches retournées"
     },
     {
@@ -697,7 +723,7 @@
     },
     {
      "who": "narr",
-     "text": "Il ouvre ta porte, mais il ne repart pas tout de suite. Il ne repart jamais tout de suite. À deux heures du matin, vous êtes encore sur les marches, à vous demander si le roquefort va avec le chocolat.",
+     "text": "Il ouvre ta porte, mais il ne repart jamais tout de suite. À deux heures du matin, vous êtes encore sur les marches, à vous demander si le roquefort va avec le chocolat.",
      "voir": "vous deux assis, une assiette de crêpes entre vous, la porte grande ouverte derrière"
     },
     {
@@ -742,7 +768,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Ton cinquième défaut, c'est un petit nuage. Il flotte dans le bocal, il se retourne, et on voit bien qu'il a oublié ce qu'il cherchait.",
+     "text": "Ton cinquième défaut, c'est un petit nuage. Il tourne dans le bocal, et on voit bien qu'il a oublié ce qu'il cherchait.",
      "voir": "un petit nuage bleu tourne en rond dans le verre"
     },
     {
@@ -752,12 +778,12 @@
     },
     {
      "who": "narr",
-     "text": "Deux mille sont déjà partis chez ton propriétaire. Les huit mille autres, tu les ranges dans une boîte à chaussures, et sur le couvercle, tu écris : « camion ».",
+     "text": "Deux mille sont déjà partis chez ton propriétaire. Les huit mille autres, tu les ranges dans une boîte à chaussures, et tu écris dessus : « camion ».",
      "voir": "la boîte, les billets bien alignés, l'étiquette écrite au feutre"
     },
     {
      "who": "narr",
-     "text": "Puis tu mets tes clés dans ta poche droite. Et dix minutes après, elles y sont encore. C'est une sensation incroyable.",
+     "text": "Et le soir, tes clés sont encore dans ta poche. C'est une sensation incroyable.",
      "voir": "toi, dans la rue, qui vérifies ta poche, ému"
     }
    ]
@@ -772,12 +798,12 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Comme tu es devenu très organisé, tu prépares le camion tout seul, le soir, et tu ne vas même plus au quiz du jeudi.",
+     "text": "Le vendeur du camion est en vacances jusqu'à la fin du mois. Alors en attendant, tu prépares tout, tout seul, le soir, et tu ne vas même plus au quiz du jeudi.",
      "voir": "ton bureau, des dossiers de toutes les couleurs, une lampe"
     },
     {
      "who": "narr",
-     "text": "Malo passe quand même, un dimanche. Il lève la main pour frapper, et tu ouvres avant, parce que tu l'as entendu dans l'escalier.",
+     "text": "Malo passe quand même, un dimanche. Il lève la main pour frapper, et tu ouvres avant.",
      "voir": "Malo, le poing en l'air devant la porte ouverte"
     },
     {
@@ -845,7 +871,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Après ça, personne ne sonne chez toi pendant onze jours. Un soir, tu entends rire sur le palier, et tu mets des bouchons d'oreilles, pour bien dormir. Alors le jeudi, tu retournes au quiz.",
+     "text": "Après ça, personne ne sonne chez toi pendant onze jours. Un soir, tu entends rire sur le palier, et tu mets des bouchons d'oreilles. Alors le jeudi, tu retournes au quiz.",
      "voir": "toi, dans ton lit bien fait, deux bouchons dans les oreilles ; puis l'enseigne du café"
     },
     {
@@ -870,7 +896,7 @@
     },
     {
      "who": "narr",
-     "text": "À dix-neuf heures vingt, la porte s'ouvre d'un coup, et un garçon arrive, tout essoufflé.",
+     "text": "À dix-neuf heures vingt, un garçon arrive, tout essoufflé.",
      "voir": "l'horloge à 19 h 20 ; une silhouette dans la porte"
     },
     {
@@ -905,7 +931,7 @@
     },
     {
      "who": "narr",
-     "text": "Il finit le pot en pleurant, et tout le monde crie son prénom : Adrien. Puis il fouille ses poches, et il devient encore plus rouge.",
+     "text": "Il finit le pot en pleurant, et tout le monde crie son prénom : Adrien. Puis il fouille ses poches.",
      "voir": "la salle debout ; Adrien retourne ses poches une par une"
     },
     {
@@ -940,7 +966,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Tu cours à la boutique, et cette fois, tu regardes les étiquettes. Il y a cinq bocaux vides, et sur les cinq, c'est le même nom : Adrien, troisième étage, porte gauche.",
+     "text": "Tu cours à la boutique, et cette fois, tu regardes les étiquettes. Sur tes cinq bocaux vides, il y a le même nom : Adrien, troisième étage, porte gauche.",
      "voir": "cinq bocaux alignés, cinq fois la même étiquette"
     },
     {
@@ -955,7 +981,7 @@
     },
     {
      "who": "hero",
-     "text": "Je veux les reprendre. C'est possible ?",
+     "text": "Il a mes défauts, et il a ma place. Je veux les reprendre. C'est possible ?",
      "voir": "tu poses les bocaux"
     },
     {
@@ -985,7 +1011,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Alors le vendredi soir, tu sonnes en face. Derrière la porte, tu entends des tiroirs, un verre qui tombe, et quelqu'un qui se cogne.",
+     "text": "Alors le vendredi soir, tu sonnes en face. Derrière la porte, tu entends quelqu'un qui se cogne.",
      "voir": "la porte d'en face, qui tremble un peu"
     },
     {
@@ -1005,7 +1031,7 @@
     },
     {
      "who": "narr",
-     "text": "Il finit par la retrouver dans le beurre, et il t'ouvre.",
+     "text": "Il la retrouve dans le beurre, et il t'ouvre.",
      "voir": "la porte s'ouvre ; Adrien, une clé pleine de beurre à la main"
     }
    ]
@@ -1036,12 +1062,12 @@
     {
      "who": "hero",
      "text": "Adrien, pourquoi t'as acheté mes défauts ?",
-     "voir": "tu t'assois sur l'unique chaise, lui reste debout"
+     "voir": "tu t'assois sur l'unique chaise"
     },
     {
      "who": "narr",
-     "text": "Il va jusqu'à sa porte, et il pose le doigt sur l'œilleton.",
-     "voir": "son doigt sur le petit rond de lumière"
+     "text": "Lui, il reste debout, parce qu'il n'a qu'une chaise. Il va jusqu'à la porte, et il pose le doigt sur l'œilleton.",
+     "voir": "la chaise unique, toi dessus ; son doigt sur le petit rond de lumière"
     },
     {
      "who": "adrien",
@@ -1050,7 +1076,7 @@
     },
     {
      "who": "adrien",
-     "text": "Alors j'ai essayé ton retard. Et le premier soir où je suis arrivé en retard quelque part, on m'a demandé comment je m'appelais.",
+     "text": "Et quand on sort jamais, on met de l'argent de côté. Alors j'ai essayé ton retard. Et le premier soir où je suis arrivé en retard quelque part, on m'a demandé comment je m'appelais.",
      "voir": "souvenir : Adrien dans la porte du café, essoufflé, Malo qui lui tire une chaise"
     },
     {
@@ -1060,12 +1086,22 @@
     },
     {
      "who": "hero",
-     "text": "Il faut quand même que tu me les rendes. Avant dimanche.",
+     "text": "Il faut quand même que tu me les rendes. Avant dimanche, vingt heures.",
      "voir": "tu te lèves"
     },
     {
      "who": "adrien",
-     "text": "Non.",
+     "text": "Et lundi, je mange avec qui ?",
+     "voir": "Adrien montre la chaise, toute seule devant la table"
+    },
+    {
+     "who": "narr",
+     "text": "Tu ne trouves rien à répondre.",
+     "voir": "la chaise, l'assiette, le verre"
+    },
+    {
+     "who": "adrien",
+     "text": "Alors c'est non.",
      "voir": "Adrien, les bras croisés"
     },
     {
@@ -1075,7 +1111,7 @@
     },
     {
      "who": "narr",
-     "text": "Et tu te retrouves dehors, parce que tu n'as pas insisté. Ton entêtement, c'est lui qui l'a. Tu sonnes encore neuf fois, il dit non neuf fois, et tu réponds neuf fois « d'accord ».",
+     "text": "Et tu te retrouves dehors, parce que ton entêtement, c'est lui qui l'a. Tu sonnes encore neuf fois, il dit non neuf fois, et tu réponds neuf fois « d'accord ».",
      "voir": "neuf petites images : la porte s'ouvre, non, d'accord, la porte se ferme"
     }
    ]
@@ -1116,7 +1152,7 @@
     },
     {
      "who": "narr",
-     "text": "Il s'arrête, parce qu'il vient d'entendre ce qu'il est en train de dire.",
+     "text": "Il s'arrête, parce qu'il vient de s'entendre.",
      "voir": "Malo, un doigt en l'air, te regarde"
     },
     {
@@ -1141,13 +1177,8 @@
     },
     {
      "who": "hero",
-     "text": "Non. C'est vrai.",
+     "text": "C'est vrai. Mais ce soir, si.",
      "voir": "toi, tout bas"
-    },
-    {
-     "who": "narr",
-     "text": "Pendant un moment, on entend seulement le frigo.",
-     "voir": "la cuisine rangée, vous trois autour de la table"
     },
     {
      "who": "jade",
@@ -1211,8 +1242,18 @@
      "voir": "tu poses la boîte à chaussures sur la table"
     },
     {
+     "who": "jade",
+     "text": "Lequel ?",
+     "voir": "Jade regarde les cinq noms de défauts sur le contrat"
+    },
+    {
+     "who": "hero",
+     "text": "Je sais pas encore.",
+     "voir": "ton feutre s'arrête au-dessus de la feuille"
+    },
+    {
      "who": "narr",
-     "text": "Malo tourne la boîte vers lui, et il lit l'étiquette. « Camion. »",
+     "text": "Malo lit l'étiquette sur la boîte.",
      "voir": "les doigts de Malo sur l'étiquette"
     },
     {
@@ -1268,7 +1309,7 @@
     },
     {
      "who": "narr",
-     "text": "Il se met les deux mains sur la bouche, il devient rouge, puis violet, et ça sort quand même.",
+     "text": "Il se met les deux mains sur la bouche, et ça sort quand même.",
      "voir": "ses joues gonflent"
     },
     {
@@ -1299,7 +1340,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Mais en bas, un monsieur est en train d'enlever la pancarte du camion jaune.",
+     "text": "Mais en bas, le vendeur du camion est rentré de vacances, et il est en train d'enlever la pancarte.",
      "voir": "le vendeur décolle le carton « À VENDRE »"
     },
     {
@@ -1309,7 +1350,12 @@
     },
     {
      "who": "narr",
-     "text": "Tu allais porter les huit mille euros à la boutique, alors la boîte est sous ton bras. Malo regarde le comptoir, et l'endroit où il voulait faire la pâte.",
+     "text": "Et toi, tu le crois, parce que tu crois tout le monde.",
+     "voir": "tes yeux ronds ; le vendeur, un petit sourire en coin"
+    },
+    {
+     "who": "narr",
+     "text": "La boîte est sous ton bras. Malo regarde l'endroit où il voulait faire la pâte.",
      "voir": "la boîte sous ton bras ; le reflet de Malo dans la vitre du camion"
     },
     {
@@ -1329,13 +1375,23 @@
     },
     {
      "who": "narr",
-     "text": "Tu regardes Malo, et tu refermes la boîte.",
-     "voir": "le couvercle qui se referme sur les billets"
+     "text": "Depuis trois semaines, tu dis d'accord à tout le monde. Et le vendeur tend déjà la main vers la boîte.",
+     "voir": "la main du vendeur, tes doigts sur le couvercle"
+    },
+    {
+     "who": "hero",
+     "text": "Non.",
+     "voir": "toi, tout petit, les deux bras autour de la boîte"
+    },
+    {
+     "who": "narr",
+     "text": "C'est un tout petit non. Mais c'est le premier, et Malo relève la tête.",
+     "voir": "Malo relève la tête ; le vendeur, la main vide"
     },
     {
      "who": "hero",
      "text": "Vendez-le, monsieur.",
-     "voir": "toi, au vendeur ; Malo relève la tête"
+     "voir": "toi, au vendeur, un peu plus fort"
     }
    ]
   },
@@ -1348,7 +1404,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Le dimanche, Adrien veut absolument être à l'heure. La boutique est à dix minutes à pied, alors il décide de partir deux heures avant.",
+     "text": "Le dimanche, Adrien veut être sûr de gagner. La boutique est à dix minutes, alors il part deux heures avant.",
      "voir": "six réveils en rang ; Adrien, les chaussures aux pieds, assis au bord du lit"
     },
     {
@@ -1368,7 +1424,7 @@
     },
     {
      "who": "narr",
-     "text": "Il regarde dans l'armoire, dans le beurre, partout. Et quand il a tout retourné, il est dix-neuf heures passées.",
+     "text": "Il regarde partout, même dans le beurre. Et quand il a tout retourné, il est dix-neuf heures passées.",
      "voir": "l'appartement sens dessus dessous, l'horloge à 19 h 05"
     },
     {
@@ -1378,13 +1434,23 @@
     },
     {
      "who": "narr",
-     "text": "S'il ne vient pas, à vingt heures, il garde tout. Le canard, le quiz, Malo, et la chaise du fond. Il n'a même pas besoin de mentir, il a juste à ne rien dire.",
+     "text": "S'il ne vient pas, à vingt heures, il garde tout. Le canard, le quiz, Malo, et la chaise du fond. Il a juste à ne rien dire.",
      "voir": "sur le frigo, une photo du quiz : Malo, Jade et lui, la moutarde au milieu"
     },
     {
      "who": "narr",
-     "text": "Alors il repose le téléphone sur la table, et il s'assoit devant.",
+     "text": "Alors il repose le téléphone sur la table, et il s'assoit devant, sur sa seule chaise.",
      "voir": "Adrien, seul sur son unique chaise, face au téléphone"
+    },
+    {
+     "who": "adrien",
+     "text": "Il y avait un canard dans l'ascenseur.",
+     "voir": "Adrien, tout bas, vers le frigo"
+    },
+    {
+     "who": "narr",
+     "text": "Le frigo ne rit pas.",
+     "voir": "le frigo, plein cadre, très longtemps"
     }
    ]
   },
@@ -1392,21 +1458,16 @@
    "set": "boutique",
    "lien": "pendant ce temps, vous attendez Adrien pour dix-neuf heures vingt",
    "cast": {
-    "hero": "",
     "malo": "",
+    "hero": "",
     "jade": "",
     "dame": ""
    },
    "lines": [
     {
      "who": "narr",
-     "text": "À la boutique, vous ne savez rien de tout ça. Il est dix-neuf heures, il n'est pas là, donc il a perdu.",
+     "text": "À la boutique, à dix-neuf heures, Adrien n'est pas là, donc il a perdu.",
      "voir": "l'horloge à 19 h ; vous vous tapez dans les mains"
-    },
-    {
-     "who": "hero",
-     "text": "Maintenant, il arrive à dix-neuf heures vingt.",
-     "voir": "tu ouvres déjà le couvercle de la boîte"
     },
     {
      "who": "narr",
@@ -1457,7 +1518,7 @@
     },
     {
      "who": "narr",
-     "text": "Il lui suffisait de se taire encore une demi-heure, et il t'appelle pour te dire de te dépêcher. Malo est déjà dans la rue, la ficelle bleue à la main.",
+     "text": "Malo est déjà dans la rue, la ficelle bleue à la main.",
      "voir": "Malo qui court, la clé d'Adrien au bout de la ficelle"
     }
    ]
@@ -1482,12 +1543,22 @@
     },
     {
      "who": "hero",
-     "text": "On a vingt minutes, et c'est à dix minutes à pied. C'est bon, on marche vite.",
+     "text": "On a vingt minutes, et c'est à dix minutes à pied.",
      "voir": "tu le tires par la manche"
     },
     {
+     "who": "hero",
+     "text": "T'avais qu'à te taire, et tu gardais tout ! Pourquoi t'as appelé ?",
+     "voir": "vous descendez l'escalier, tu te retournes vers lui"
+    },
+    {
+     "who": "adrien",
+     "text": "J'ai raconté le canard à mon frigo. Il a pas ri.",
+     "voir": "Adrien, qui saute sur un pied pour remettre sa chaussure"
+    },
+    {
      "who": "narr",
-     "text": "Ça devrait suffire. Sauf que ton retard, c'est Adrien qui l'a.",
+     "text": "Et vous seriez à l'heure, sauf que ton retard, c'est Adrien qui l'a.",
      "voir": "Adrien, un pied dans le vide au-dessus de la première marche"
     }
    ]
@@ -1519,7 +1590,7 @@
     },
     {
      "who": "narr",
-     "text": "Dix-neuf heures cinquante-deux. Et là, tu comprends. Tant qu'Adrien marche, il arrivera à vingt heures vingt, et vous avec.",
+     "text": "Dix-neuf heures cinquante-deux. Là, tu comprends : tant qu'Adrien marche, il arrivera à vingt heures vingt.",
      "voir": "l'horloge de la pharmacie ; les pieds d'Adrien"
     },
     {
@@ -1612,7 +1683,7 @@
     },
     {
      "who": "narr",
-     "text": "La petite chèvre rouge retombe dans son bocal. Tu respires un grand coup au-dessus, et tu la sens qui revient cogner dans ta tête, comme avant.",
+     "text": "La petite chèvre retombe dans son bocal. Tu respires un grand coup au-dessus, et elle revient cogner dans ta tête, comme avant.",
      "voir": "la chèvre s'envole en fumée vers ton nez ; ton menton se relève"
     },
     {
@@ -1670,7 +1741,7 @@
     },
     {
      "who": "narr",
-     "text": "Hier encore, tu aurais dit d'accord. Mais ton entêtement est revenu, et ta méfiance aussi. Alors tu prends le contrat, et tu lis enfin la page trois.",
+     "text": "Il y a une heure, tu aurais dit d'accord. Mais ton entêtement est revenu, et ta méfiance aussi. Alors tu lis enfin la page trois.",
      "voir": "tes yeux qui se plissent ; la page trois, plein cadre"
     },
     {
@@ -1685,7 +1756,7 @@
     },
     {
      "who": "hero",
-     "text": "Depuis deux minutes. Et c'est vous qui me l'avez dit, le premier jour : les retards, ça arrive toujours après.",
+     "text": "Depuis deux minutes. Et vous me l'avez dit, le premier jour : les retards, ça arrive toujours après.",
      "voir": "tu ne lâches pas la feuille"
     },
     {
@@ -1722,7 +1793,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Quatre défauts, huit mille euros : le compte est bon, et Adrien repart avec la boîte. Il a remis sa chemise dans son pantalon, il vous dit bonsoir, très poliment, et il s'en va tout seul.",
+     "text": "Quatre défauts, huit mille euros : le compte est bon, et Adrien repart avec la boîte. Il vous dit bonsoir, très poliment, et il s'en va tout seul.",
      "voir": "la nuit, les lampadaires ; Adrien, bien droit, qui s'éloigne avec la boîte à chaussures sous le bras"
     },
     {
@@ -1737,7 +1808,7 @@
     },
     {
      "who": "narr",
-     "text": "Adrien s'arrête. Il cherche dans sa poche droite, dans sa poche gauche, et dans sa chaussure.",
+     "text": "Adrien s'arrête. Il cherche dans ses poches, puis dans sa chaussure.",
      "voir": "Adrien sur un pied, la chaussure à la main"
     },
     {
@@ -1757,7 +1828,8 @@
    "lien": "tu as retrouvé tes défauts, et Malo a retrouvé le chemin",
    "cast": {
     "malo": "",
-    "hero": ""
+    "hero": "",
+    "adrien": ""
    },
    "lines": [
     {
@@ -1787,7 +1859,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu ne trouves rien à répondre, alors tu prends une assiette. Malo te lance la ficelle bleue, celle d'Adrien, parce que c'est toi qui habites en face.",
+     "text": "Alors tu prends une assiette. Malo te lance la ficelle bleue, celle d'Adrien, parce que c'est toi qui habites en face.",
      "voir": "tu attrapes la ficelle bleue au vol"
     },
     {
@@ -1799,6 +1871,21 @@
      "who": "hero",
      "text": "Fais la carte comme tu veux. De toute façon, on n'a plus de camion.",
      "voir": "tu jettes ton dossier à la poubelle"
+    },
+    {
+     "who": "narr",
+     "text": "Là, on frappe. On est lundi, et c'est Adrien, avec sa chaise sous le bras.",
+     "voir": "la porte s'ouvre : Adrien, bien coiffé, son unique chaise contre lui"
+    },
+    {
+     "who": "adrien",
+     "text": "Malo m'a dit qu'on mangeait ici. Je savais pas s'il y aurait assez de places.",
+     "voir": "Adrien, sur le paillasson"
+    },
+    {
+     "who": "narr",
+     "text": "Tu prends la chaise, et tu la poses à côté des autres.",
+     "voir": "trois chaises autour de la table, la sienne au milieu"
     }
    ]
   },
@@ -1845,7 +1932,7 @@
     },
     {
      "who": "narr",
-     "text": "Il ne connaît pas encore ton entêtement. Trois heures après, il a froid, il a faim, et il te supplie.",
+     "text": "Il ne connaît pas encore ton entêtement. Trois heures après, il te supplie.",
      "voir": "le soleil se couche derrière le camion ; toi, dans la même position"
     },
     {
@@ -1870,7 +1957,7 @@
     },
     {
      "who": "narr",
-     "text": "Alors Adrien paie, et le vendeur, soulagé, lui tend les clés du camion.",
+     "text": "Alors Adrien paie, et le vendeur lui tend les clés du camion.",
      "voir": "les clés s'approchent de la main d'Adrien, au ralenti"
     },
     {
@@ -1918,7 +2005,7 @@
     },
     {
      "who": "narr",
-     "text": "Tu notes l'heure sur ta main. Et Malo se penche vers elle, tout doucement.",
+     "text": "Tu notes l'heure sur ta main, et Malo se penche vers elle.",
      "voir": "dix-huit heures trente écrit au stylo sur ta paume"
     },
     {
@@ -1975,7 +2062,7 @@
     },
     {
      "who": "narr",
-     "text": "Ils rient tellement que tu finis assis par terre avec eux, et personne n'ouvre la porte. C'est là qu'une voisine passe avec ses courses. Elle dit bonjour tout bas, et elle continue à monter.",
+     "text": "Ils rient tellement que tu finis assis par terre avec eux. C'est là qu'une voisine passe avec ses courses. Elle dit bonjour tout bas, et elle continue à monter.",
      "voir": "la voisine du début, celle qui passait sous l'armoire ; personne ne la regarde, sauf Adrien"
     },
     {
