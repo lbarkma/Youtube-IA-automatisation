@@ -1,0 +1,67 @@
+{
+ "nom": "dernier_humain",
+ "lang": "es",
+ "minutage": "data/longues/dernier_humain_repliques.json",
+ "lignes": "data/longues/dernier_humain_es.json",
+ "voix": {
+  "maman": "4SvoAvHFF1wAZU7uCg9D",
+  "puce": "iV6xDQ4wcM3ZcXDx30GB",
+  "turbine": "WtRYgQbAJ4i0AckgdVbq",
+  "lea": "zJtOCbdQjTZt7YZtkRDP",
+  "klaxon": "R2Pq3ERXfDMQB548iPNB",
+  "inspecteur": "OLmSqlYzB06EIKJRy5b0",
+  "boulon": "MS8Qo3Hvu9TAfl6zv8lS",
+  "ampoule": "pmbvTcigLSLJPZPWD6QD",
+  "cric": "w1rsvPqUG3rlqfR8qlTU"
+ },
+ "robots": {
+  "maman": 0.9,
+  "puce": 0.9,
+  "turbine": 1.0,
+  "klaxon": 1.1,
+  "inspecteur": 1.4,
+  "boulon": 1.0,
+  "ampoule": 1.0,
+  "cric": 1.1,
+  "lea": 0.35
+ },
+ "robots_sauf": [
+  182,
+  183,
+  184,
+  193,
+  195
+ ],
+ "ecoute": true,
+ "voix_go": true,
+ "fond_asset": "",
+ "fond_pret": true,
+ "segments": [
+  [
+   0,
+   2.71
+  ],
+  [
+   9.83,
+   13.5
+  ],
+  [
+   52.35,
+   55.6
+  ],
+  [
+   295.3,
+   305.1
+  ],
+  [
+   310.9,
+   332.95
+  ],
+  [
+   333.1,
+   337.1
+  ]
+ ],
+ "court": "trois",
+ "fond_coupe": true
+}
