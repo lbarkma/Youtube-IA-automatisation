@@ -580,7 +580,22 @@ jusqu'au renouvellement. Écouter la piste, puis l'ajouter dans Studio > Langues
 Longue en chapitres (« Dernier humain ») : `6_longue.py` sort `repliques.json` et `fond.m4a` ; ajouter `"fond_pret": true` (le fond est déjà mixé).
 Ordre qui marche : 1) texte écrit au débit réel (13 à 16 caractères par seconde selon la voix, pas 17) ; 2) `"essai": [une réplique par personnage]`
 + `"ecoute": true` ; 3) toutes les voix ; 4) reprendre seulement les répliques signalées (> ×1,25 ou mal comprises), les autres ne sont jamais repayées.
-Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), la moitié du devis.
+Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), soit 0,52 crédit par caractère. Le devis de l'outil en tient compte depuis le 29/12.
+
+### Anglais ET espagnol maison sur chaque longue (29/12, demande de Bryan : la piste anglaise automatique est « nulle »)
+
+- Même outil, `"lang": "en"` ou `"es"`. « PEUR » : extraits d'écoute `data/longues/peur_extrait_*.json`, pistes entières `data/longues/peur_doublage_*.json`.
+  Plusieurs pistes en un lancement : `.github/doublage.json` = `{"demandes": ["data/longues/….json", …]}` ; remettre `[]` avant de fusionner.
+- Une voix dit 13 à 15 caractères par seconde. L'outil resserre d'abord les pauses, puis accélère (×1,25 au plus) : au-delà, raccourcir le texte.
+- Traductions en `[{"qui", "fr", "trad"}]`. Si l'histoire change, l'outil compare « fr » au nouveau minutage et refuse de payer les voix tant que
+  les répliques modifiées ne sont pas retraduites. Refaire donc `data/longues/peur_repliques.json` depuis les `minutage.json` des chapitres, puis relancer le devis.
+- Écrire sous 17 caractères par seconde de créneau, sinon la voix accélère trop.
+- **Ne pas laisser la piste automatique prendre la place** : YouTube la crée toute seule en anglais, et il faut la supprimer (Studio > Langues > Anglais >
+  Audio > Supprimer) avant de pouvoir ajouter la nôtre. Tout faire pendant que la vidéo est encore programmée.
+- Shorts tirés d'une longue : même demande que la longue, plus `"segments": [[début, fin], …]` (secondes de la longue, dans l'ordre du Short) et `"court": "nom"`.
+  L'outil ne paie que les répliques gardées et jamais deux fois la même (l'espagnol de « Dernier humain » est déjà payé : 0 crédit). Si le Short a un son
+  à lui, donner son fond déjà monté avec `"fond_coupe": true`. Anglais de « Dernier humain » : `data/longues/dernier_humain_doublage_en.json`.
+  Réplique coupée au mot par le Short : `"partielles": {"n°": "texte"}`. Exemple complet : `dernier_humain_short_portique_en.json`.
 
 ## 22. Passer un script de 10 à 16 minutes sans le délayer (26/12, « déteste » v1 → v2)
 
