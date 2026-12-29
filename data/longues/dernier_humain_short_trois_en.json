@@ -66,5 +66,6 @@
  "fond_coupe": true,
  "partielles": {
   "25": "Pixel, your little sister. Knows nothing, tells all."
- }
+ },
+ "forcer": true
 }
