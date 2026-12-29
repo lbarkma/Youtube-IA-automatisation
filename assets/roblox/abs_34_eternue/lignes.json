@@ -1,0 +1,101 @@
+{
+ "dossier": "assets/roblox/abs_34_eternue",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88",
+  "PAPA": "papd083UqIoSWdSkh3fG",
+  "SOEUR": "PSVUmed8NvS8aUA3d5oO"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, quand quelqu'un pense à toi, tu éternues. Et moi, tous les soirs, à vingt heures pile, j'éternue. Très fort."
+  ],
+  [
+   "02",
+   "MAMAN",
+   "[deadpan] Vingt heures. Tenez vos assiettes."
+  ],
+  [
+   "03",
+   "NARR",
+   "[amused] La star du quartier vit dans un carton de mouchoirs. Notre directeur, lui, éternue surtout le dimanche soir."
+  ],
+  [
+   "04",
+   "NARR",
+   "[curious] Mais moi, qui peut bien penser à moi, tous les soirs ? J'ai fait une liste."
+  ],
+  [
+   "05",
+   "NARR",
+   "Maman ? À vingt heures, elle pense à la vaisselle. Ma sœur ? À son téléphone."
+  ],
+  [
+   "06",
+   "NARR",
+   "[nervous] Chloé, de ma classe ? Je lui ai demandé. Elle m'a dit : c'est quoi ton prénom, déjà ?"
+  ],
+  [
+   "07",
+   "NARR",
+   "Et papa, impossible. À vingt heures, papa lit son journal. Il ne lève jamais les yeux."
+  ],
+  [
+   "08",
+   "PAPA",
+   "[distracted] Mmh."
+  ],
+  [
+   "09",
+   "NARR",
+   "[determined] Alors hier, j'ai mis tout le monde au salon. J'ai fermé la porte. Et j'ai attendu vingt heures."
+  ],
+  [
+   "10",
+   "NARR",
+   "[sneezes] Atchoum !"
+  ],
+  [
+   "11",
+   "NARR",
+   "[softly] Le journal s'est envolé. Derrière, papa me regardait. Et son journal était à l'envers. Depuis des mois."
+  ],
+  [
+   "12",
+   "PAPA",
+   "[embarrassed] Je ne sais pas dire ces choses-là. Alors je les pense."
+  ],
+  [
+   "13",
+   "NARR",
+   "[warmly] Je n'ai rien répondu. J'ai juste pensé à lui. Très fort."
+  ],
+  [
+   "14",
+   "PAPA",
+   "[sneezes] Atchoum !"
+  ],
+  [
+   "15",
+   "SOEUR",
+   "[disgusted] Vous êtes dégoûtants."
+  ],
+  [
+   "16",
+   "NARR",
+   "[whispers] Mais cette nuit, à trois heures, j'ai fait le tour. Papa dormait. Maman dormait. Toute la maison dormait. Et moi, j'ai éternué."
+  ],
+  [
+   "17",
+   "NARR",
+   "[curious] À ton avis, qui pensait à moi ?"
+  ]
+ ]
+}
