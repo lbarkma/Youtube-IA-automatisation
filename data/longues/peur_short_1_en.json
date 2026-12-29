@@ -1,0 +1,50 @@
+{
+ "nom": "peur",
+ "lang": "en",
+ "minutage": "data/longues/peur_repliques.json",
+ "lignes": "data/longues/peur_en.json",
+ "voix": {
+  "maman": "8fwYhwfiWkLjR4FKLHSQ",
+  "ines": "vGfq3y2g8QTWjuUhrNYc",
+  "sandrine": "QzgYVYSNBgksoEWDkpKt",
+  "rose": "5u41aNhyCU6hXOcjPPv0",
+  "tom": "Pt5YrLNyu6d2s3s4CVMg",
+  "papa": "rLl4PSDTzX3VHL4wjSFI",
+  "vasseur": "8z82LG47qQ2qjeeQB8lk",
+  "gendarme": "hU9xpIwLBrQ7ueYNjP7b",
+  "marchand": "q0IMILNRPxOgtBTS4taI",
+  "coiffeur": "hU1ratPhBTZNviWitzAh",
+  "morel": "6IwYbsNENZgAB1dtBZDp"
+ },
+ "ecoute": true,
+ "voix_go": true,
+ "fond_asset": "",
+ "fond_pret": true,
+ "segments": [
+  [
+   0,
+   3.25
+  ],
+  [
+   9.25,
+   18.6
+  ],
+  [
+   41.21,
+   45.04
+  ],
+  [
+   69.5,
+   77.8
+  ],
+  [
+   329.21,
+   356.5
+  ]
+ ],
+ "court": "ville",
+ "fond_coupe": true,
+ "partielles": {
+  "10": "[playful] You're nineteen, first job: mailman, for two weeks."
+ }
+}

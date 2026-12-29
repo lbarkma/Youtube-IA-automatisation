@@ -1,0 +1,50 @@
+{
+ "nom": "peur",
+ "lang": "es",
+ "minutage": "data/longues/peur_repliques.json",
+ "lignes": "data/longues/peur_es.json",
+ "voix": {
+  "maman": "4SvoAvHFF1wAZU7uCg9D",
+  "ines": "zJtOCbdQjTZt7YZtkRDP",
+  "sandrine": "p5EUznrYaWnafKvUkNiR",
+  "rose": "wAYEahsBfCwardPsJGC0",
+  "tom": "iV6xDQ4wcM3ZcXDx30GB",
+  "papa": "YExhVa4bZONzeingloMX",
+  "vasseur": "YqZLNYWZm98oKaaLZkUA",
+  "gendarme": "Wl3O9lmFSMgGFTTwuS6f",
+  "marchand": "MS8Qo3Hvu9TAfl6zv8lS",
+  "coiffeur": "pmbvTcigLSLJPZPWD6QD",
+  "morel": "15bJsujCI3tcDWeoZsQP"
+ },
+ "ecoute": true,
+ "voix_go": true,
+ "fond_asset": "",
+ "fond_pret": true,
+ "segments": [
+  [
+   0,
+   3.25
+  ],
+  [
+   9.25,
+   18.6
+  ],
+  [
+   41.21,
+   45.04
+  ],
+  [
+   69.5,
+   77.8
+  ],
+  [
+   329.21,
+   356.5
+  ]
+ ],
+ "court": "ville",
+ "fond_coupe": true,
+ "partielles": {
+  "10": "[playful] Diecinueve años y primer trabajo: cartero, dos semanas."
+ }
+}
