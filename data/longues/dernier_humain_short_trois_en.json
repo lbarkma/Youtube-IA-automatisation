@@ -1,0 +1,72 @@
+{
+ "nom": "dernier_humain",
+ "lang": "en",
+ "minutage": "data/longues/dernier_humain_repliques.json",
+ "lignes": "data/longues/dernier_humain_en.json",
+ "voix": {
+  "maman": "8fwYhwfiWkLjR4FKLHSQ",
+  "puce": "pPdl9cQBQq4p6mRkZy2Z",
+  "turbine": "5u41aNhyCU6hXOcjPPv0",
+  "lea": "QzgYVYSNBgksoEWDkpKt",
+  "klaxon": "CeNX9CMwmxDxUF5Q2Inm",
+  "inspecteur": "8z82LG47qQ2qjeeQB8lk",
+  "boulon": "rLl4PSDTzX3VHL4wjSFI",
+  "ampoule": "yjJ45q8TVCrtMhEKurxY",
+  "cric": "YEkUdc7PezGaXaRslSHB"
+ },
+ "robots": {
+  "maman": 0.9,
+  "puce": 0.9,
+  "turbine": 1.0,
+  "klaxon": 1.1,
+  "inspecteur": 1.4,
+  "boulon": 1.0,
+  "ampoule": 1.0,
+  "cric": 1.1,
+  "lea": 0.35
+ },
+ "robots_sauf": [
+  182,
+  183,
+  184,
+  193,
+  195
+ ],
+ "ecoute": true,
+ "voix_go": true,
+ "fond_asset": "",
+ "fond_pret": true,
+ "segments": [
+  [
+   0,
+   2.71
+  ],
+  [
+   9.83,
+   13.5
+  ],
+  [
+   52.35,
+   55.6
+  ],
+  [
+   295.3,
+   305.1
+  ],
+  [
+   310.9,
+   332.95
+  ],
+  [
+   333.1,
+   337.1
+  ]
+ ],
+ "court": "trois",
+ "fond_coupe": true,
+ "partielles": {
+  "25": "Pixel, your little sister. Knows nothing, tells all.",
+  "124": "[amused] Eleven customers, eleven boom booms. An epidemic."
+ },
+ "forcer": true
+}

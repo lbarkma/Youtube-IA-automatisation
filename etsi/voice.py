@@ -20,7 +20,7 @@ API = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
 # 12/12 (Bryan : « la voix off n'a pas assez d'émotion ») : Eleven v4 joue les balises d'émotion écrites dans le
 # texte, en anglais minuscule entre crochets : « [curious] Dans ton garage… [whispers] Tu regardes… [gasps] [shouting]
 # Ta rue est INONDÉE ! ». Elles ne sont ni affichées (sous-titres) ni envoyées aux anciens modèles.
-EMO_TAG_RE = re.compile(r"\[[a-z][a-z ']*\]\s*")
+EMO_TAG_RE = re.compile(r"\[[a-z][a-z '-]*\]\s*")
 TAG_MODELS = ("eleven_v3", "eleven_v4")
 
 

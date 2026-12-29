@@ -1,0 +1,117 @@
+{
+ "nom": "dernier_humain",
+ "lang": "en",
+ "minutage": "data/longues/dernier_humain_repliques.json",
+ "lignes": "data/longues/dernier_humain_en.json",
+ "voix": {
+  "maman": "8fwYhwfiWkLjR4FKLHSQ",
+  "puce": "pPdl9cQBQq4p6mRkZy2Z",
+  "turbine": "5u41aNhyCU6hXOcjPPv0",
+  "lea": "QzgYVYSNBgksoEWDkpKt",
+  "klaxon": "CeNX9CMwmxDxUF5Q2Inm",
+  "inspecteur": "8z82LG47qQ2qjeeQB8lk",
+  "boulon": "rLl4PSDTzX3VHL4wjSFI",
+  "ampoule": "yjJ45q8TVCrtMhEKurxY",
+  "cric": "YEkUdc7PezGaXaRslSHB"
+ },
+ "robots": {
+  "maman": 0.9,
+  "puce": 0.9,
+  "turbine": 1.0,
+  "klaxon": 1.1,
+  "inspecteur": 1.4,
+  "boulon": 1.0,
+  "ampoule": 1.0,
+  "cric": 1.1,
+  "lea": 0.35
+ },
+ "robots_sauf": [
+  182,
+  183,
+  184,
+  193,
+  195
+ ],
+ "ecoute": true,
+ "voix_go": true,
+ "fond_asset": "",
+ "fond_pret": true,
+ "segments": [
+  [
+   0,
+   7.25
+  ],
+  [
+   9.83,
+   13.5
+  ],
+  [
+   403.21,
+   407.29
+  ],
+  [
+   409.5,
+   414.67
+  ],
+  [
+   415.21,
+   420.54
+  ],
+  [
+   426.5,
+   434.08
+  ],
+  [
+   434.88,
+   439.17
+  ],
+  [
+   440.12,
+   441.08
+  ],
+  [
+   441.75,
+   443.08
+  ],
+  [
+   443.58,
+   447.46
+  ],
+  [
+   453.08,
+   455.96
+  ],
+  [
+   456.33,
+   460.96
+  ],
+  [
+   461.62,
+   465.38
+  ],
+  [
+   483.75,
+   486.96
+  ],
+  [
+   492.17,
+   495.71
+  ]
+ ],
+ "court": "portique",
+ "partielles": {
+  "147": "[tense] Your stomach growls.",
+  "151": "[tense] Red screen.",
+  "153": "[panicked] A frozen pea slides up your sleeve. And your nose itches.",
+  "173": "[emotional] Nineteen years hiding from them. They were hiding you.",
+  "145": "[tense] Under your cardboard: frozen peas. Around your neck: tick, tock.",
+  "155": "ACHOO!",
+  "156": "[whispers] 412 heads turn. Your colander falls, and rolls away.",
+  "158": "[deadpan] That was me.",
+  "159": "[shouting] A-choo! HONK! Me!",
+  "160": "[cheerful] A-choo! No, me!",
+  "164": "[amused] The whole line joins in. 412 robots fake-sneezing. Badly."
+ },
+ "fond_coupe": true,
+ "forcer": true
+}

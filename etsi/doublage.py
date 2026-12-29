@@ -5,10 +5,13 @@
     … --dry-run                                                      → sans Claude ni ElevenLabs (texte français, voix muette)
 
 Le JSON : {"nom", "lang": "es", "minutage": chemin, "fond": chemin (musique + bruitages SANS voix, durée exacte de la vidéo),
-"voix": {rôle: F|FA|G|H|V|id}, "personnages": {rôle: "qui c'est"}, "lignes": traduction relue (facultatif : [texte, …] ou [{trad}, …])}.
+"voix": {rôle: F|FA|G|H|V|id}, "personnages": {rôle: "qui c'est"}, "lignes": traduction relue (facultatif : [texte, …] ou [{fr, trad}, …], « fr » bloque les voix si l'histoire a changé depuis)}.
 Facultatif : "robots": {rôle: dose} (même effet que la piste française, scripts/blender/voix_robot.py), "robots_sauf": [n° de réplique sans effet],
 "essai": [n° de réplique] (ne paie que ces répliques, pour choisir les voix), "ecoute": true (Whisper réécoute les voix nouvelles, sans crédit).
 "fond_pret": true si le fond sort de 6_longue.py (volume final, déjà baissé sous les voix) : seul le volume des voix est réglé.
+"segments": [[début, fin], …] (secondes de la longue, dans l'ordre du Short) + "court": nom → piste d'un Short tiré de la longue :
+seules ses répliques sont payées (celles déjà dites pour la longue ou un autre Short ne coûtent rien) ; le fond est coupé pareil,
+sauf "fond_coupe": true (fond du Short déjà monté). "partielles": {n° de réplique: texte} pour une réplique coupée au mot par le Short.
 Sans « fond » : la piste sort avec les voix seules, pour contrôle ; relancée avec le fond, elle ne repaie rien.
 Minutage accepté : liste [{t, dur, who, text}] (longue_auto), {"duree", "lignes": [{t0, t1, qui, texte}]} (Blender),
 {"duration", "lines": [{start, end, who, text}]} (voix_main) ou [{debut, fin, qui, texte}] (repliques.json des longues par chapitres).
@@ -23,6 +26,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -38,7 +42,8 @@ from .subtitles import build_srt
 from .utils import media_duration, run
 from .voice import EMOTIONS, get_voice, strip_emotion_tags
 
-LANGUES = {"es": "espagnol d'Amérique latine neutre (tuteo, jamais « vosotros » ni « vos »)"}
+LANGUES = {"es": "espagnol d'Amérique latine neutre (tuteo, jamais « vosotros » ni « vos »)",
+           "en": "anglais américain parlé, naturel, phrases courtes"}
 # Voix natives par langue. Choisies le 22/12 d'après leur fiche ElevenLabs, PAS ENCORE ÉCOUTÉES : à valider au 1er essai.
 VOIX = {"es": {
     "main": "YKUjKbMlejgvkOZlnnvt",   # Alejandro Ballesteros : Mexicain vif et chaleureux (narrateur + héros)
@@ -47,11 +52,20 @@ VOIX = {"es": {
     "G": "15bJsujCI3tcDWeoZsQP",      # Santiago : jeune Latino-Américain
     "H": "MS8Qo3Hvu9TAfl6zv8lS",      # Ernesto : homme, dessin animé
     "V": "w1rsvPqUG3rlqfR8qlTU",      # Lalo : grand-père
+}, "en": {   # 29/12, d'après leur fiche, PAS ENCORE ÉCOUTÉES
+    "main": "TX3LPaxmHKxFdv7VOQHJ",   # Liam : jeune Américain énergique, créateur vidéo (narrateur + héros)
+    "F": "vGfq3y2g8QTWjuUhrNYc",      # Yuria : jeune femme vive, pleine d'esprit
+    "FA": "8fwYhwfiWkLjR4FKLHSQ",     # Elise Hart : femme d'âge mûr, chaleureuse
+    "G": "6IwYbsNENZgAB1dtBZDp",      # Jett : jeune homme, un peu bagarreur
+    "H": "rLl4PSDTzX3VHL4wjSFI",      # Jesse : homme chaleureux, dessin animé
+    "V": "KTPVrSVAEUSJRClDzBw7",      # Cowboy Bob : homme âgé
 }}
 PRINCIPAUX = {"narr", "hero", "main"}
 ETIRE_MAX = 1.25        # accélération max d'une réplique (au-delà, la voix devient artificielle)
-CAR_PAR_S = 17.0        # débit estimé une fois la vitesse de base appliquée
-RESERVE_JOUR = 2900     # Short Ifstorm (~1 400) + Short Absurville (~1 500) à ne jamais bloquer
+CAR_PAR_S = 14.5        # débit réel mesuré le 29/12, pauses resserrées (en 14,8 ; es 16,2) ; 17 laissait passer des répliques à ×1,5
+PAUSE_MIN = 0.14        # silence gardé entre deux phrases quand une réplique déborde de son plan
+COUT_CAR = 0.52         # crédits par caractère en eleven_v4, mesuré : 0,52 (« Dernier humain » es), 0,46 (« PEUR » fr)
+RESERVE_JOUR = 1500     # Short Ifstorm + Short Absurville (~2 900 caractères par jour) à ne jamais bloquer
 
 
 class Ligne(BaseModel):
@@ -106,10 +120,17 @@ def traduire(cfg: Config, lignes: list[dict], places: list[float], lang: str, pe
 
 
 def devis(textes: list[str], places: list[float], faites: int = 0) -> tuple[int, list[int]]:
-    """(crédits restant à payer, répliques trop longues pour leur créneau). 1 crédit par caractère, prix plein."""
+    """(crédits restant à payer, répliques trop longues pour leur créneau)."""
     longues = [i for i, (t, p) in enumerate(zip(textes, places))
                if len(strip_emotion_tags(t)) / CAR_PAR_S > p * ETIRE_MAX]
-    return sum(map(len, textes)) - faites, longues
+    return math.ceil((sum(map(len, textes)) - faites) * COUT_CAR), longues
+
+
+def perimees(lignes: list[dict], relu: list) -> list[int]:
+    """Répliques dont le texte français a changé depuis la traduction (lignes relues données avec leur « fr »)."""
+    def norme(s: str) -> str:
+        return re.sub(r"\W", "", strip_emotion_tags(s or "").lower())
+    return [x["n"] for x, r in zip(lignes, relu) if isinstance(r, dict) and r.get("fr") and norme(r["fr"]) != norme(x["text"])]
 
 
 def credits_ok(besoin: int, sub: dict, now: float | None = None) -> tuple[bool, str]:
@@ -122,6 +143,32 @@ def credits_ok(besoin: int, sub: dict, now: float | None = None) -> tuple[bool, 
     ok = reste >= marge + reserve
     return ok, (f"Crédits : {reste} restants ; piste ≈ {besoin} (+10 % de marge) ; réserve des Shorts {jours} j × "
                 f"{RESERVE_JOUR} = {reserve}. " + ("OK." if ok else f"STOP : il manque {marge + reserve - reste}, aucune voix lancée."))
+
+
+def garder(lignes: list[dict], segments: list[list[float]], partielles: set[int] = frozenset()) -> tuple[list[int], list[dict], float]:
+    """Short tiré d'une longue : (positions gardées, répliques recalées sur le temps du Short, durée du Short)."""
+    pos, out, t0 = [], [], 0.0
+    for a, b in segments:
+        if b <= a:
+            raise SystemExit(f"Segment invalide : {a} → {b}")
+        for i, x in enumerate(lignes):
+            dedans = min(b, x["fin"]) - max(a, x["t"])
+            if dedans > 0.15:
+                if (x["t"] < a - 0.15 or x["fin"] > b + 0.15) and x["n"] not in partielles:
+                    raise SystemExit(f"La coupe {a} → {b} tombe au milieu de la réplique {x['n']} ({x['t']:.2f} → {x['fin']:.2f}).")
+                pos.append(i)
+                out.append({**x, "t": max(t0, t0 + x["t"] - a), "fin": t0 + min(b, x["fin"]) - a})
+        t0 += b - a
+    return pos, out, round(t0, 3)
+
+
+def couper(fond: Path, segments: list[list[float]], out: Path) -> Path:
+    """Même coupe que l'image, avec 8 ms de fondu à chaque raccord (pas de clic)."""
+    f = [f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={b - a - 0.008:.3f}:d=0.008[s{i}]"
+         for i, (a, b) in enumerate(segments)]
+    f.append("".join(f"[s{i}]" for i in range(len(segments))) + f"concat=n={len(segments)}:v=0:a=1[o]")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", fond, "-filter_complex", ";".join(f), "-map", "[o]", "-ar", "48000", out])
+    return out
 
 
 def id_voix(who: str, voix: dict, lang: str) -> str:
@@ -161,6 +208,24 @@ def bords(path: str, duree: float) -> tuple[float, float]:
     a = f[0] if s and f and s[0] <= 0.01 else 0.0
     b = s[-1] if s and (len(f) < len(s) or f[-1] >= duree - 0.03) and s[-1] > a else duree
     return (max(0.0, a - 0.02), min(duree, b + 0.04)) if b - a > 0.1 else (0.0, duree)
+
+
+def pauses(path: str, a: float, b: float, trop: float) -> list[tuple[float, float]]:
+    """Morceaux à garder pour gagner « trop » secondes en raccourcissant d'abord les silences : moins de voix accélérée."""
+    if trop <= 0.02:
+        return [(a, b)]
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "silencedetect=noise=-38dB:d=0.15", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    s = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", err)]
+    f = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    trous = [(p, q) for p, q in zip(s, f) if a < p and q < b and q - p > PAUSE_MIN]
+    part = min(1.0, trop / max(1e-6, sum(q - p - PAUSE_MIN for p, q in trous)))
+    out, debut = [], a
+    for p, q in trous:
+        ote = (q - p - PAUSE_MIN) * part / 2
+        out.append((debut, (p + q) / 2 - ote))
+        debut = (p + q) / 2 + ote
+    return out + [(debut, b)]
 
 
 def en_robot(wav: Path, dose: float) -> None:
@@ -215,17 +280,21 @@ def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fon
     mots, soucis, entrees, filtres = [], [], [], []
     for i, (seg, x, place) in enumerate(zip(segs, lignes, places)):
         a, b = bords(seg.path, media_duration(seg.path))
-        vite = max(1.0, (b - a) / place)
+        bouts = pauses(seg.path, a, b, b - a - place)
+        vite = max(1.0, sum(q - p for p, q in bouts) / place)
         if vite > ETIRE_MAX:
             soucis.append(f"réplique {x['n']} ({x['t']:.1f} s) : ×{vite:.2f}, texte à raccourcir")
         w = calees / f"{i:03d}.wav"
         tempo = ",".join(["atempo=2.0"] * int(vite > 2) + [f"atempo={vite / (2 if vite > 2 else 1):.4f}"])
-        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", seg.path, "-af",
-             f"{tempo},loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,atrim=0:{place:.3f}", "-ac", "1", w])
+        choix = "+".join(f"between(t,{p:.4f},{q:.4f})" for p, q in bouts)
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", seg.path, "-af",
+             f"asetnsamples=64,aselect='{choix}',asetpts=N/SR/TB,{tempo},loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,atrim=0:{place:.3f}", "-ac", "1", w])
         if (robots or {}).get(x["n"]):
             en_robot(w, robots[x["n"]])
-        mots += [WordTiming(word=m.word, start=round(x["t"] + max(0, m.start - a) / vite, 3),
-                            end=round(x["t"] + max(0.05, m.end - a) / vite, 3)) for m in seg.words]
+        def ou(s: float, bouts=bouts) -> float:   # instant du fichier → instant dans la réplique montée
+            return sum(max(0.0, min(s, q) - p) for p, q in bouts)
+        mots += [WordTiming(word=m.word, start=round(x["t"] + ou(m.start) / vite, 3),
+                            end=round(x["t"] + max(0.05, ou(m.end)) / vite, 3)) for m in seg.words]
         entrees.append((w, x["t"]))
     # voix posées par paquets : une seule commande à 240 entrées serait lente et fragile
     bandes = []
@@ -282,7 +351,8 @@ def main(argv: list[str] | None = None) -> int:
     if lang not in VOIX:
         raise SystemExit(f"Langue « {lang} » pas encore prête : ajouter ses voix dans etsi/doublage.py.")
     lignes, duree = lire_minutage(json.loads(Path(d["minutage"]).read_text(encoding="utf-8")))
-    if d.get("fond") and Path(d["fond"]).exists():
+    segments, partielles = d.get("segments"), {int(k): v for k, v in d.get("partielles", {}).items()}
+    if d.get("fond") and Path(d["fond"]).exists() and not (segments and d.get("fond_coupe")):
         duree = media_duration(d["fond"])   # le fond a la durée exacte de la vidéo publiée
     duree = duree or lignes[-1]["fin"] + 0.5
     places = creneaux(lignes, duree)
@@ -292,16 +362,28 @@ def main(argv: list[str] | None = None) -> int:
 
     trad = out / f"{nom}.lignes.json"
     relu = Path(d["lignes"]) if d.get("lignes") else trad
+    vieilles: list[int] = []
     if relu.exists():
-        textes = [x["trad"] if isinstance(x, dict) else x for x in json.loads(relu.read_text(encoding="utf-8"))]
+        lu = json.loads(relu.read_text(encoding="utf-8"))
+        textes = [x["trad"] if isinstance(x, dict) else x for x in lu]
         if len(textes) != len(lignes):
             raise SystemExit(f"{relu} : {len(textes)} répliques pour {len(lignes)} dans le minutage.")
+        vieilles = perimees(lignes, lu)
     else:
         textes = [x["text"] for x in lignes] if a.dry_run else traduire(base, lignes, places, lang, d.get("personnages", {}))
     trad.write_text(json.dumps([{**x, "trad": t} for x, t in zip(lignes, textes)], ensure_ascii=False, indent=1), encoding="utf-8")
 
+    if segments:
+        choix, lignes, duree = garder(lignes, segments, set(partielles))
+        if d.get("fond_coupe") and d.get("fond") and Path(d["fond"]).exists():
+            duree = media_duration(d["fond"])   # le Short finit souvent par un vote sans voix
+        textes, places = [partielles.get(x["n"], textes[i]) for i, x in zip(choix, lignes)], creneaux(lignes, duree)
+        vieilles = [n for n in vieilles if n in {x["n"] for x in lignes}]
+        nom += f"_{re.sub(r'[^a-z0-9]+', '-', str(d.get('court', 'short')).lower())}"
+        if d.get("fond") and Path(d["fond"]).exists() and not d.get("fond_coupe"):
+            d["fond"] = str(couper(Path(d["fond"]), segments, out / "fond_court.wav"))
     if d.get("essai"):
-        choix = [i for i in d["essai"] if 0 <= i < len(lignes)]
+        choix = [i for i, x in enumerate(lignes) if x["n"] in set(d["essai"])]
         lignes, textes, places = ([y[i] for i in choix] for y in (lignes, textes, places))
         nom += "_essai"
     sauf = set(d.get("robots_sauf", []))
@@ -313,7 +395,10 @@ def main(argv: list[str] | None = None) -> int:
     neuves = [i for i, f in enumerate(fichiers) if not deja_payee(f)]
     paye = sum(len(t) for t, f in zip(textes, fichiers) if deja_payee(f))
     besoin, longues = devis(textes, places, paye)
-    bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} déjà payés)."]
+    longues = [i for i in longues if i in neuves]   # une voix déjà payée a sa vraie durée, contrôlée au montage
+    bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} caractères déjà payés)."]
+    if vieilles:
+        bilan.append(f"Texte français modifié depuis la traduction, à retraduire : {vieilles}")
     if longues:
         bilan.append("Trop longues pour leur créneau (à raccourcir) : " + ", ".join(f"{lignes[i]['n']} ({lignes[i]['t']:.1f} s)" for i in longues))
     code = 0
@@ -323,7 +408,10 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"« fond » introuvable : {fond}")
         ok = True
         if not a.dry_run:
-            if longues and not d.get("forcer"):
+            if vieilles:
+                ok = False
+                bilan.append("STOP : la traduction ne correspond plus à l'histoire, aucune voix lancée.")
+            elif longues and not d.get("forcer"):
                 ok = False
                 bilan.append("STOP : raccourcir ces répliques avant de payer les voix.")
             elif besoin:
