@@ -278,6 +278,7 @@ const SPR = {
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
+const ANSES = { poubelle: [0.5, 0.27], courses: [0.5, 0.22] };   // sacs qui pendent sous la main : point tenu (0 à 1 dans le dessin)
 const TEXTES = new Set(Object.keys(SPR).filter((k) => ['fillText', 'COMPTEUR(', 'SPR.pour_lui'].some((m) => String(SPR[k][1]).includes(m))));
 // « nom_m » = même objet dessiné en miroir : à demander quand la carte du perso est retournée (il regarde à gauche), pour que le texte reste lisible.
 window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
@@ -285,7 +286,7 @@ window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
   if (CACHE_.has(n)) return CACHE_.get(n); if (!(n in SPR)) return null;
   const r = SPR[n][2] ? 4 : 1, cv = document.createElement('canvas'); cv.width = cv.height = 256 * r; const g = cv.getContext('2d'); g.scale(r, r);   // 3e valeur = taille max en px de dessin (objet plus grand que le perso, ex. laisse)
   g.strokeStyle = INK_; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; SPR[n][1](g);
-  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2], bord: SPR[n][3] }; CACHE_.set(n, o); return o; } };
+  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2], bord: SPR[n][3], anse: ANSES[n] }; CACHE_.set(n, o); return o; } };
 `;
 
 const LIB = path.join(__dirname, '..', '..', 'etsi', 'anim3d', 'lib', 'toi2d.js');

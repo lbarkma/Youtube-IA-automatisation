@@ -16,7 +16,7 @@ def boutique(s, f):
     p = DD.boutique(s.sc, trou=((1.22, 1.46), (1.05, 1.46), (1.38, 1.46))); DD.lumiere(s.sc, 'jour'); DD.bocal_vide(BOC, HB)
     r = O.retard((BOC[0], BOC[1], 1.012), 1.28, 0); O.montrer(r, f, ('3:petite', 'E4')); z = 1.012
     O.saute(r, f, [('3:petite', (BOC[0], BOC[1], 1.95)), ('3:petite+0.42', (BOC[0], BOC[1], z)), ('3:petite+0.70', (BOC[0], BOC[1], z)), ('3:petite+0.86', (BOC[0], BOC[1], z))]); O.souffle_court(r, f, '3:petite+0.9', 'E4', 1.28)
-    b = O.rangees_billets((.40, .835, .995), 1, 9, .25, cap=180); O.montrer(b, f, ('3:deux', 'E4'))
+    b = O.rangees_billets((.40, .835, .995), 1, 9, .25, cap=0); O.montrer(b, f, ('3:deux', 'E4'))
     q = DD.bocal('violet', ETA, .36, True, 'RETARD'); O.montrer(q, f, ('4', '4:acheter'))
     return {**p, 'boc': (BOC[0], BOC[1], BOC[2] + .22), 'eta': (ETA[0], ETA[1], ETA[2] + .18), 'client': (-.18, .28, 0), 'bas': (-.18, .34, -.62), 'derr': (.10, 1.86, 0), 'main': (1.86, 2.02, 0), 'mur': (1.75, 7, 1.6)}
 
@@ -39,7 +39,7 @@ P('A', '3:deux', va((.50, .22, 1.70), (.47, .34, 1.62), (.36, .92, 1.02), 36), h
 P('A', '3:euros', pres('hero', 1.45, 168, lens=36), hero='joues /laugh @client >cam', dame=None)
 P('A', 4, pres('dame', 1.25, 6, lens=38), dame='chut /smile @derr >cam', hero=None)
 P('A', "4:c'est", va((.95, -.10, 1.95), (1.00, .15, 1.92), (1.30, 2.50, 1.62), 30), dame=None, inconnu='repos|tend /neutral @main >mur ; [4:acheter-0.1] repos|tend +-|bocal_retard')
-P('A', '4:défauts', va((1.00, .70, 1.80), (1.02, .95, 1.76), (1.25, 2.70, 1.62), 32))
+P('A', '4:défauts', va((1.00, .70, 1.80), (1.02, .95, 1.76), (1.25, 2.70, 1.62), 32), inconnu='repos|tend @(1.78,1.80) >mur')
 
 
 def palier(s, f):
@@ -57,27 +57,27 @@ def palier(s, f):
 
 f.decor('B', palier, cast={'hero': dict(chaussettes=True)})
 P('B', '4:Et', va((-1.75, -1.75, 1.95), (-1.62, -1.66, 1.93), (.45, -.20, 1.50), 30), inconnu='repos|repos /neutral @(-.70,-.55) >malo', malo='coeur /laugh @(.75,-.05) >inconnu')
-P('B', '4:meilleur', va((.9, -1.9, 1.75), (.6, -1.75, 1.72), (-1.55, -.75, 1.45), 32), hero='repos /triste @fond >malo', malo=None, inconnu=None)
+P('B', '4:meilleur', va((.9, -1.9, 1.75), (.6, -1.75, 1.72), (-1.35, -.85, 1.45), 32), hero='repos /triste @(-1.32,-1.02) >malo', malo=None, inconnu=None)
 # ---- 1 : le palier, ce matin-là
-P('B', 5, va((1.70, -1.05, 1.75), (1.35, -.98, 1.72), (-1.7, .02, 1.28), 25, fstop=8), hero='repos|gobelet /tired +poubelle @p12->(-1.25,-.25) >cam')
-P('B', '5:chaussettes', va((-.60, -1.75, .42), (-.72, -1.60, .40), (-1.25, -.25, .18), 34), hero='repos|gobelet @(-1.25,-.25) >cam')
-P('B', '5:porte', va((-.10, -1.9, 1.75), (-.2, -1.8, 1.75), (-1.55, .0, 1.55), 30), hero='victoire|gobelet /shock ~choc @(-1.25,-.25) >p12', secousse=[.05, .3, 12])
+P('B', 5, va((1.70, -1.05, 1.75), (1.35, -.98, 1.72), (-1.7, .02, 1.28), 25, fstop=8), hero='repos|repos /tired +poubelle @p12->(-1.25,-.25) >cam')
+P('B', '5:chaussettes', va((-.60, -1.75, .42), (-.72, -1.60, .40), (-1.25, -.25, .18), 34), hero='repos|repos @(-1.25,-.25) >cam')
+P('B', '5:porte', va((-.10, -1.9, 1.75), (-.2, -1.8, 1.75), (-1.55, .0, 1.55), 30), hero='victoire|repos /shock ~choc @(-1.25,-.25) >p12', secousse=[.05, .3, 12])
 P('B', '5:encore', pres('hero', 1.6, 12, lens=34), hero='frotte /nervous +- @(-1.25,-.25) >cam')
 P('B', 6, va((-.15, -2.42, 1.75), (-.10, -2.28, 1.73), (-.40, .40, 1.30), 23, fstop=8), hero='repos /smile @(-1.55,-.5) >malo', malo='repos|salut /grin @(-.22,.45)->(.1,-.35) >hero')
 P('B', '6:double', pres('malo', 1.0, 4, v=-.45, h=-.30, lens=40), malo='repos|repos /smile @(.1,-.35) >cam', hero=None)
 P('B', 7, pres('malo', 1.6, -8, lens=34), malo='index_haut|repos /tired >hero')
 P('B', 8, pres('hero', 1.5, 14, lens=35), hero='mains_hanches /smug @(-1.05,-.5) >malo', malo=None)
-P('B', 9, va((-.55, -2.42, 1.75), (-.50, -2.32, 1.74), (-.45, -.45, 1.42), 25), malo='repos|tend /tired +-|proprio @(.1,-.4) >hero', hero='repos /think @(-1.05,-.5) >malo')
+P('B', 9, va((-.55, -2.42, 1.75), (-.50, -2.32, 1.74), (-.45, -.45, 1.42), 25), malo='repos|tend /tired +-|proprio @(.1,-.4) >hero', hero='repos /think @(-1.27,-.5) >malo')
 P('B', 10, va((0, -2.42, 1.70), (0, -2.36, 1.70), (0, -1.30, 1.70), 35), hero=None, malo=None)
 P('B', '10:lundi', va((0, -2.22, 1.74), (0, -2.16, 1.74), (.02, -1.30, 1.76), 40))
 P('B', '10:ou', pres('hero', 1.35, 8, lens=36), hero='joues /shock @(-1.05,-.5) >cam')
 P('B', 11, pres('hero', 1.55, 10, lens=35), hero='hausse /smile @(-1.05,-.5) >cam')
 P('B', '11:perdre-0.25', pres('malo', 1.5, -6, lens=35), malo='facepalm /tired +- @(.1,-.4) >cam', hero=None)
 P('B', 12, va((-.40, -2.42, 1.78), (-.36, -2.32, 1.77), (-.30, .10, 1.45), 25), malo='repos|pouce /think +- >hero', hero='repos /smile @(-1.05,-.5) >arm')
-P('B', 13, va((.55, -2.42, 1.95), (.50, -2.25, 1.92), (.10, 1.0, 1.35), 23, fstop=9), hero='tend|tend /pained ~penche @(1.02,.55) >arm', malo='bras_croises /tired +- @(-1.45,-.25) >hero')
-P('B', '13:depuis', va((.10, -1.35, 1.62), (.18, -1.20, 1.62), (.95, .55, 1.52), 34), hero='tend|tend /dazed ~fatigue >arm', malo=None)
-P('B', '13:tout', va((-.30, -2.35, .95), (-.34, -2.15, .92), (-.45, .9, .72), 25, fstop=8), hero=None, h09='gobelet|gobelet /pained ~quatre @(.35,.95)->(-1.75,.95) >porte12', h04='gobelet|gobelet /stern ~quatre @(1.75,1.0)->(-.30,1.0) >porte12')
-P('B', 14, va((.95, -2.40, 1.70), (.90, -2.22, 1.68), (.55, .55, 1.45), 25), h09=None, h04=None, hero='tend|tend /pained ~penche @(1.02,.55) >arm', malo=None)
+P('B', 13, va((.55, -2.42, 1.95), (.50, -2.25, 1.92), (.10, 1.0, 1.35), 23, fstop=9), hero='tend|tend /pained ~penche @(1.22,.42) >arm', malo='bras_croises /tired +- @(-1.45,-.25) >hero')
+P('B', '13:depuis', va((.10, -1.35, 1.62), (.18, -1.20, 1.62), (.95, .55, 1.52), 34), hero='tend|tend /dazed ~fatigue @(1.02,.55) >arm', malo=None)
+P('B', '13:tout', va((-.30, -2.35, .95), (-.34, -2.15, .92), (-.45, .9, .72), 25, fstop=8), hero=None, h09='gobelet|gobelet /pained ~quatre @(.30,.90)->(-1.50,.90) >porte12', h04='gobelet|gobelet /stern ~quatre @(1.52,.60)->(-.18,.80) >porte12')
+P('B', 14, va((.95, -2.40, 1.70), (.90, -2.22, 1.68), (.55, .55, 1.45), 25), h09=None, h04=None, hero='tend|tend /pained ~penche @(1.24,.42) >arm', malo=None)
 P('B', 15, pres('malo', 1.7, -14, lens=32), malo='hausse /think +- @(1.85,-.10) >hero', hero=None)
 P('B', 16, va((1.05, -2.20, 1.62), (.95, -2.0, 1.62), (.45, .60, 1.45), 27), hero='tend|tend /angry ~penche @(1.02,.55) >arm', malo=None)
 P('B', '16:dis', va((.45, -2.42, 1.65), (.45, -2.25, 1.64), (.42, -.1, 1.42), 26), hero='mains_hanches /laugh ~droit @(-.12,-.1) >malo', malo='coeur /laugh +- @(.98,-.1) >hero')
