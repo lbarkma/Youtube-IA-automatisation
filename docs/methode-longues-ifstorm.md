@@ -584,7 +584,9 @@ Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), soit 0,
 - Écrire sous 20,5 caractères par seconde de créneau (le narrateur français en dit 20 à 22), sinon la voix accélère.
 - **Ne pas laisser la piste automatique prendre la place** : YouTube la crée toute seule en anglais, et il faut la supprimer (Studio > Langues > Anglais >
   Audio > Supprimer) avant de pouvoir ajouter la nôtre. Tout faire pendant que la vidéo est encore programmée.
-- Shorts tirés d'une longue : couper la piste espagnole aux mêmes endroits, n'enregistrer en anglais que les répliques gardées, ajouter les deux pistes au Short.
+- Shorts tirés d'une longue : même demande que la longue, plus `"segments": [[début, fin], …]` (secondes de la longue, dans l'ordre du Short) et `"court": "nom"`.
+  L'outil ne paie que les répliques gardées et jamais deux fois la même (l'espagnol de « Dernier humain » est déjà payé : 0 crédit). Si le Short a un son
+  à lui, donner son fond déjà monté avec `"fond_coupe": true`. Anglais de « Dernier humain » : `data/longues/dernier_humain_doublage_en.json`.
 
 ## 22. Passer un script de 10 à 16 minutes sans le délayer (26/12, « déteste » v1 → v2)
 

@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from etsi import doublage as D
 from etsi.utils import media_duration, run
 
@@ -105,3 +107,16 @@ def test_anglais_pret_et_traduction_perimee_bloque_les_voix(tmp_path, monkeypatc
 
 def test_balise_avec_tirets_retiree():
     assert D.strip_emotion_tags("[matter-of-fact] No, never.") == "No, never."
+
+
+def test_short_tire_d_une_longue(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    p = _demande(tmp_path)
+    p.write_text(json.dumps({**json.loads(p.read_text()), "segments": [[5.5, 8.5], [3.2, 4.5]], "court": "Portique 1"}))
+    assert D.main([str(p), str(tmp_path / "o"), "--dry-run"]) == 0
+    assert abs(media_duration(tmp_path / "o/essai_es_portique-1.m4a") - 4.3) < 0.05
+    lignes, _ = D.lire_minutage(json.loads((tmp_path / "minutage.json").read_text()))
+    pos, gardees, duree = D.garder(lignes, [[5.5, 8.5], [3.2, 4.5]])
+    assert pos == [2, 1] and [round(x["t"], 2) for x in gardees] == [0.5, 3.2] and duree == 4.3
+    with pytest.raises(SystemExit):
+        D.garder(lignes, [[1.0, 5.0]])

@@ -9,6 +9,9 @@ Le JSON : {"nom", "lang": "es", "minutage": chemin, "fond": chemin (musique + br
 Facultatif : "robots": {rôle: dose} (même effet que la piste française, scripts/blender/voix_robot.py), "robots_sauf": [n° de réplique sans effet],
 "essai": [n° de réplique] (ne paie que ces répliques, pour choisir les voix), "ecoute": true (Whisper réécoute les voix nouvelles, sans crédit).
 "fond_pret": true si le fond sort de 6_longue.py (volume final, déjà baissé sous les voix) : seul le volume des voix est réglé.
+"segments": [[début, fin], …] (secondes de la longue, dans l'ordre du Short) + "court": nom → piste d'un Short tiré de la longue :
+seules ses répliques sont payées (celles déjà dites pour la longue ou un autre Short ne coûtent rien) ; le fond est coupé pareil,
+sauf "fond_coupe": true (fond du Short déjà monté).
 Sans « fond » : la piste sort avec les voix seules, pour contrôle ; relancée avec le fond, elle ne repaie rien.
 Minutage accepté : liste [{t, dur, who, text}] (longue_auto), {"duree", "lignes": [{t0, t1, qui, texte}]} (Blender),
 {"duration", "lines": [{start, end, who, text}]} (voix_main) ou [{debut, fin, qui, texte}] (repliques.json des longues par chapitres).
@@ -139,6 +142,32 @@ def credits_ok(besoin: int, sub: dict, now: float | None = None) -> tuple[bool, 
     ok = reste >= marge + reserve
     return ok, (f"Crédits : {reste} restants ; piste ≈ {besoin} (+10 % de marge) ; réserve des Shorts {jours} j × "
                 f"{RESERVE_JOUR} = {reserve}. " + ("OK." if ok else f"STOP : il manque {marge + reserve - reste}, aucune voix lancée."))
+
+
+def garder(lignes: list[dict], segments: list[list[float]]) -> tuple[list[int], list[dict], float]:
+    """Short tiré d'une longue : (positions gardées, répliques recalées sur le temps du Short, durée du Short)."""
+    pos, out, t0 = [], [], 0.0
+    for a, b in segments:
+        if b <= a:
+            raise SystemExit(f"Segment invalide : {a} → {b}")
+        for i, x in enumerate(lignes):
+            milieu = (x["t"] + x["fin"]) / 2
+            if a <= milieu < b:
+                if x["t"] < a - 0.15 or x["fin"] > b + 0.15:
+                    raise SystemExit(f"La coupe {a} → {b} tombe au milieu de la réplique {x['n']} ({x['t']:.2f} → {x['fin']:.2f}).")
+                pos.append(i)
+                out.append({**x, "t": max(t0, t0 + x["t"] - a), "fin": t0 + min(b, x["fin"]) - a})
+        t0 += b - a
+    return pos, out, round(t0, 3)
+
+
+def couper(fond: Path, segments: list[list[float]], out: Path) -> Path:
+    """Même coupe que l'image, avec 8 ms de fondu à chaque raccord (pas de clic)."""
+    f = [f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={b - a - 0.008:.3f}:d=0.008[s{i}]"
+         for i, (a, b) in enumerate(segments)]
+    f.append("".join(f"[s{i}]" for i in range(len(segments))) + f"concat=n={len(segments)}:v=0:a=1[o]")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", fond, "-filter_complex", ";".join(f), "-map", "[o]", "-ar", "48000", out])
+    return out
 
 
 def id_voix(who: str, voix: dict, lang: str) -> str:
@@ -299,7 +328,8 @@ def main(argv: list[str] | None = None) -> int:
     if lang not in VOIX:
         raise SystemExit(f"Langue « {lang} » pas encore prête : ajouter ses voix dans etsi/doublage.py.")
     lignes, duree = lire_minutage(json.loads(Path(d["minutage"]).read_text(encoding="utf-8")))
-    if d.get("fond") and Path(d["fond"]).exists():
+    segments = d.get("segments")
+    if d.get("fond") and Path(d["fond"]).exists() and not (segments and d.get("fond_coupe")):
         duree = media_duration(d["fond"])   # le fond a la durée exacte de la vidéo publiée
     duree = duree or lignes[-1]["fin"] + 0.5
     places = creneaux(lignes, duree)
@@ -320,8 +350,15 @@ def main(argv: list[str] | None = None) -> int:
         textes = [x["text"] for x in lignes] if a.dry_run else traduire(base, lignes, places, lang, d.get("personnages", {}))
     trad.write_text(json.dumps([{**x, "trad": t} for x, t in zip(lignes, textes)], ensure_ascii=False, indent=1), encoding="utf-8")
 
+    if segments:
+        choix, lignes, duree = garder(lignes, segments)
+        textes, places = [textes[i] for i in choix], creneaux(lignes, duree)
+        vieilles = [n for n in vieilles if n in {x["n"] for x in lignes}]
+        nom += f"_{re.sub(r'[^a-z0-9]+', '-', str(d.get('court', 'short')).lower())}"
+        if d.get("fond") and Path(d["fond"]).exists() and not d.get("fond_coupe"):
+            d["fond"] = str(couper(Path(d["fond"]), segments, out / "fond_court.wav"))
     if d.get("essai"):
-        choix = [i for i in d["essai"] if 0 <= i < len(lignes)]
+        choix = [i for i, x in enumerate(lignes) if x["n"] in set(d["essai"])]
         lignes, textes, places = ([y[i] for i in choix] for y in (lignes, textes, places))
         nom += "_essai"
     sauf = set(d.get("robots_sauf", []))

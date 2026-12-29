@@ -57,7 +57,7 @@
  {
   "qui": "narr",
   "fr": "Et ils font tout comme nous. Sans savoir pourquoi.",
-  "trad": "They copy everything we did. No clue why."
+  "trad": "They copy us. They don't know why."
  },
  {
   "qui": "narr",
@@ -267,7 +267,7 @@
  {
   "qui": "narr",
   "fr": "Il n'y a pas un nuage.",
-  "trad": "[deadpan] There isn't a single cloud."
+  "trad": "[deadpan] Not a cloud in the sky."
  },
  {
   "qui": "narr",
@@ -287,7 +287,7 @@
  {
   "qui": "puce",
   "fr": "Et il sort quand ?",
-  "trad": "[curious] When does he get out?"
+  "trad": "[curious] When's he let out?"
  },
  {
   "qui": "inspecteur",
@@ -327,7 +327,7 @@
  {
   "qui": "narr",
   "fr": "Lundi midi, à la fac. Les robots branchent leur câble au mur. Toi, tu branches le tien. Dans ta poche.",
-  "trad": "Monday noon, at college. Robots plug their cables into the wall. You plug yours into your pocket."
+  "trad": "Monday noon, at college. Robots plug into the wall. You plug your cable into your pocket."
  },
  {
   "qui": "lea",
@@ -427,7 +427,7 @@
  {
   "qui": "ampoule",
   "fr": "Il fait un peu chaud, non ?",
-  "trad": "[innocently] Bit warm in here, isn't it?"
+  "trad": "[innocently] Bit warm, isn't it?"
  },
  {
   "qui": "narr",
@@ -672,7 +672,7 @@
  {
   "qui": "narr",
   "fr": "Tu passes devant les consignes. La 12. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée.",
-  "trad": "[softly] You pass the lockers. Number 12. She found you there nineteen years ago. In a forgotten incubator."
+  "trad": "[softly] You pass locker 12. She found you there nineteen years ago. In a forgotten incubator."
  },
  {
   "qui": "narr",
