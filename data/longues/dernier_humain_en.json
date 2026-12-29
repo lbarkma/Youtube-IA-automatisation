@@ -1,0 +1,992 @@
+[
+ {
+  "qui": "narr",
+  "fr": "Et si tu étais le DERNIER HUMAIN dans un monde de ROBOTS ?",
+  "trad": "What if you were the LAST HUMAN in a ROBOT world?"
+ },
+ {
+  "qui": "narr",
+  "fr": "Autour de toi, 412 robots. Sur ta tête, une passoire. Pour l'instant, ça passe.",
+  "trad": "All around you, 412 robots. On your head, a colander. So far, so good."
+ },
+ {
+  "qui": "turbine",
+  "fr": "Quel joli chapeau !",
+  "trad": "[cheerful] What a lovely hat!"
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Suivant.",
+  "trad": "Next."
+ },
+ {
+  "qui": "narr",
+  "fr": "Ce portique repère les humains. S'il sonne, tu finis ta vie dans cette bulle.",
+  "trad": "This gate detects humans. If it beeps, that bubble is your life."
+ },
+ {
+  "qui": "narr",
+  "fr": "Un pas. Deux pas. Il reste vert.",
+  "trad": "One step. Two steps. Still green."
+ },
+ {
+  "qui": "narr",
+  "fr": "Et là, ton ventre gargouille.",
+  "trad": "And then, your stomach growls."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "C'était quoi, ce bruit ?",
+  "trad": "What was that noise?"
+ },
+ {
+  "qui": "hero",
+  "fr": "Une… mise à jour.",
+  "trad": "Just… an update."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tout devient rouge.",
+  "trad": "Everything turns red."
+ },
+ {
+  "qui": "narr",
+  "fr": "Quatre jours plus tôt. 7 heures pile. Toute la ville s'allume d'un coup.",
+  "trad": "Four days earlier. 7 a.m. sharp. The whole town turns on."
+ },
+ {
+  "qui": "narr",
+  "fr": "Et ils font tout comme nous. Sans savoir pourquoi.",
+  "trad": "They copy everything we did. No clue why."
+ },
+ {
+  "qui": "narr",
+  "fr": "Ils promènent des laisses. Ils arrosent des fleurs en plastique.",
+  "trad": "They walk empty leashes. They water plastic flowers."
+ },
+ {
+  "qui": "narr",
+  "fr": "Toi, il te faut douze minutes. Toi, tu dors pour de vrai.",
+  "trad": "You need twelve more minutes. You actually sleep."
+ },
+ {
+  "qui": "maman",
+  "fr": "Passoire ?",
+  "trad": "Colander?"
+ },
+ {
+  "qui": "hero",
+  "fr": "Passoire.",
+  "trad": "Colander."
+ },
+ {
+  "qui": "maman",
+  "fr": "Peinture ?",
+  "trad": "Paint?"
+ },
+ {
+  "qui": "hero",
+  "fr": "Peinture.",
+  "trad": "Paint."
+ },
+ {
+  "qui": "maman",
+  "fr": "Bip ?",
+  "trad": "Beep?"
+ },
+ {
+  "qui": "hero",
+  "fr": "Bip.",
+  "trad": "Beep."
+ },
+ {
+  "qui": "maman",
+  "fr": "Avec le cœur, mon chéri.",
+  "trad": "Like you mean it, honey."
+ },
+ {
+  "qui": "hero",
+  "fr": "BIP.",
+  "trad": "BEEP."
+ },
+ {
+  "qui": "narr",
+  "fr": "Ta mère est une nounou, modèle N 4. Elle sait faire trois choses : la soupe, les câlins, et mentir pour toi.",
+  "trad": "Your mom is a nanny, model N-4. She can do three things: make soup, give hugs, and lie for you."
+ },
+ {
+  "qui": "puce",
+  "fr": "Pourquoi mon frère, il coule du front ?",
+  "trad": "Why's my brother's forehead leaking?"
+ },
+ {
+  "qui": "maman",
+  "fr": "C'est un vieux modèle.",
+  "trad": "He's an old model."
+ },
+ {
+  "qui": "narr",
+  "fr": "Puce, ta petite sœur. Elle ne sait rien. Et elle répète tout.",
+  "trad": "Pixel, your little sister. Knows nothing. Repeats everything."
+ },
+ {
+  "qui": "turbine",
+  "fr": "Quel temps !",
+  "trad": "What weather!"
+ },
+ {
+  "qui": "hero",
+  "fr": "Il fait beau, Madame Turbine.",
+  "trad": "It's sunny, Mrs. Turbine."
+ },
+ {
+  "qui": "turbine",
+  "fr": "Oui. Quel temps !",
+  "trad": "Yes. What weather!"
+ },
+ {
+  "qui": "klaxon",
+  "fr": "TUT ! Contrôle !",
+  "trad": "HONK! Inspection!"
+ },
+ {
+  "qui": "narr",
+  "fr": "L'agent Klaxon pointe son détecteur sur toi. Comme tous les matins.",
+  "trad": "Officer Klaxon points his detector at you. Like every morning."
+ },
+ {
+  "qui": "klaxon",
+  "fr": "Ah. En panne. Circulez.",
+  "trad": "Ah. Broken. Move along."
+ },
+ {
+  "qui": "narr",
+  "fr": "Onze ans qu'il est en panne. Tu as une chance incroyable.",
+  "trad": "It's been broken for eleven years. You're incredibly lucky."
+ },
+ {
+  "qui": "narr",
+  "fr": "Elle s'arrête aujourd'hui. À 8 heures 12.",
+  "trad": "Your luck ends today. At 8:12."
+ },
+ {
+  "qui": "narr",
+  "fr": "7 h 40. À la boulangerie, on fait la queue pour des boulons chauds.",
+  "trad": "7:40. At the bakery, everyone's in line for hot bolts."
+ },
+ {
+  "qui": "turbine",
+  "fr": "Deux boulons bien cuits.",
+  "trad": "[cheerful] Two bolts, well done."
+ },
+ {
+  "qui": "boulon",
+  "fr": "Oh non. J'ai encore raté une fournée.",
+  "trad": "[fake dismay] Oh no. I ruined another batch."
+ },
+ {
+  "qui": "narr",
+  "fr": "Raté, chez Monsieur Boulon, ça veut dire un vrai croissant. Doré. Tiède. Au beurre.",
+  "trad": "[amused] When Mr. Bolt ruins one, it's a real croissant. Golden. Warm. All butter."
+ },
+ {
+  "qui": "boulon",
+  "fr": "Immangeable. Je le jette. Dans cette poubelle. Toute propre. À ta hauteur.",
+  "trad": "[deadpan] Inedible. I'm throwing it out. In this can. Very clean. Right at your height."
+ },
+ {
+  "qui": "boulon",
+  "fr": "Avec une serviette.",
+  "trad": "[whispers] With a napkin."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tous les matins, il en rate un. Quel mauvais boulanger.",
+  "trad": "[amused] He ruins one every single morning. What a terrible baker."
+ },
+ {
+  "qui": "narr",
+  "fr": "Et toi, tu tiendrais combien de jours sans te faire repérer ? Dis-le en commentaire.",
+  "trad": "[playful] How long would you last without getting caught? Tell me below."
+ },
+ {
+  "qui": "narr",
+  "fr": "8 h 12. Un train arrive de la capitale. Il n'y a jamais de train de la capitale.",
+  "trad": "[suspicious] 8:12. A train comes in from the capital. That never happens."
+ },
+ {
+  "qui": "narr",
+  "fr": "Un robot en descend. Chapeau noir. Gants noirs. Grand manteau. En plein mois de juin.",
+  "trad": "[low voice] A robot steps off. Black hat. Black gloves. Long coat. In the middle of July."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Inspecteur Zéro. D'après nos calculs, il reste UN humain sur Terre. Et il est dans cette ville.",
+  "trad": "[coldly] Inspector Zero. By our calculations, there's ONE human left on Earth. And it's in this town."
+ },
+ {
+  "qui": "narr",
+  "fr": "Toute la gare fait « oh ».",
+  "trad": "The whole station goes \"oh.\""
+ },
+ {
+  "qui": "hero",
+  "fr": "Oh.",
+  "trad": "[nervous] Oh."
+ },
+ {
+  "qui": "narr",
+  "fr": "Il sort une machine. Elle compte les humains autour de lui. Elle affiche : 2.",
+  "trad": "[tense] He takes out a machine. It counts the humans around him. It says: 2."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Toujours un de trop. Je retire un. Voilà.",
+  "trad": "[annoyed] Always one too many. Minus one. There."
+ },
+ {
+  "qui": "narr",
+  "fr": "Il regarde la foule. Lentement. Il s'arrête sur toi.",
+  "trad": "[tense] He looks over the crowd. Slowly. He stops on you."
+ },
+ {
+  "qui": "puce",
+  "fr": "Monsieur ! Mon frère, il coule du front !",
+  "trad": "[excited] Mister! My brother's forehead is leaking!"
+ },
+ {
+  "qui": "turbine",
+  "fr": "Quel temps !",
+  "trad": "What weather!"
+ },
+ {
+  "qui": "klaxon",
+  "fr": "TUT ! Tout le monde coule ! C'est la pluie !",
+  "trad": "[panicked] HONK! Everybody's leaking! It's the rain!"
+ },
+ {
+  "qui": "narr",
+  "fr": "Il n'y a pas un nuage.",
+  "trad": "[deadpan] There isn't a single cloud."
+ },
+ {
+  "qui": "narr",
+  "fr": "Sur la place, il déballe une énorme bulle en verre.",
+  "trad": "In the town square, he unwraps a giant glass bubble."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "N'ayez pas peur pour l'humain. On va le PROTÉGER.",
+  "trad": "[solemnly] Don't be scared for the human. We'll PROTECT it."
+ },
+ {
+  "qui": "narr",
+  "fr": "Deux mètres sur deux. Des murs en mousse. De la soupe tiède, trois fois par jour.",
+  "trad": "Six feet by six feet. Padded walls. Lukewarm soup, three times a day."
+ },
+ {
+  "qui": "puce",
+  "fr": "Et il sort quand ?",
+  "trad": "[curious] When does he get out?"
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Jamais. Dehors, il y a des escaliers.",
+  "trad": "[coldly] Never. There are stairs out there."
+ },
+ {
+  "qui": "narr",
+  "fr": "Les humains sont partis il y a cent ans. Ils ont laissé un mot sur un frigo : « On revient vite. »",
+  "trad": "[nostalgic] Humans left a hundred years ago. They left a note on a fridge: \"Back soon.\""
+ },
+ {
+  "qui": "narr",
+  "fr": "Depuis, chaque matin, Klaxon redresse la banderole.",
+  "trad": "Every morning since, Klaxon straightens the banner."
+ },
+ {
+  "qui": "klaxon",
+  "fr": "C'est peut-être aujourd'hui ! TUT !",
+  "trad": "[excited] Maybe it's today! HONK!"
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Vendredi, 18 heures. Tout le monde passe au portique. Et celui qui cache l'humain sera remis à zéro.",
+  "trad": "[coldly] Friday, 6 p.m. Everyone goes through the gate. And whoever hides the human gets wiped."
+ },
+ {
+  "qui": "narr",
+  "fr": "Remis à zéro. Ta mère t'oublierait.",
+  "trad": "[sad] Wiped. Your mom would forget you."
+ },
+ {
+  "qui": "narr",
+  "fr": "Chaque abonné ajoute une vis à ton déguisement. Regarde ta passoire. Il en manque beaucoup.",
+  "trad": "[playful] Each subscriber adds a screw to your disguise. Look at that colander. It needs more."
+ },
+ {
+  "qui": "narr",
+  "fr": "Lundi midi, à la fac. Les robots branchent leur câble au mur. Toi, tu branches le tien. Dans ta poche.",
+  "trad": "Monday noon, at college. Robots plug their cables into the wall. You plug yours into your pocket."
+ },
+ {
+  "qui": "lea",
+  "fr": "C'est libre ? Hic.",
+  "trad": "[shyly] Is this seat free? Hic."
+ },
+ {
+  "qui": "narr",
+  "fr": "Léa. Modèle récent. Des yeux incroyables. Et un petit bug de son.",
+  "trad": "[dreamy] Leah. Recent model. Incredible eyes. And a little sound glitch."
+ },
+ {
+  "qui": "hero",
+  "fr": "Tu as fait « hic » ?",
+  "trad": "[curious] Did you just hiccup?"
+ },
+ {
+  "qui": "lea",
+  "fr": "Non.",
+  "trad": "[quickly] No."
+ },
+ {
+  "qui": "lea",
+  "fr": "Hic.",
+  "trad": "[hiccups] Hic."
+ },
+ {
+  "qui": "hero",
+  "fr": "Tu ne manges pas ?",
+  "trad": "[curious] Not eating?"
+ },
+ {
+  "qui": "lea",
+  "fr": "J'ai déjà… chargé. Et toi, ta pile, elle sent la fraise.",
+  "trad": "[hesitant] I already… charged. And your battery smells like strawberry."
+ },
+ {
+  "qui": "hero",
+  "fr": "C'est une pile bio.",
+  "trad": "[nervous] It's an organic battery."
+ },
+ {
+  "qui": "narr",
+  "fr": "L'inspecteur passe entre les tables. Sa machine affiche : 3.",
+  "trad": "[tense] The inspector walks between the tables. His machine says: 3."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Trois ? N'importe quoi.",
+  "trad": "[annoyed] Three? Ridiculous."
+ },
+ {
+  "qui": "narr",
+  "fr": "Il lui donne une claque. À la machine. Toi, tu avales ta pile. Tout rond.",
+  "trad": "[amused] He slaps it. The machine. And you swallow your battery. Whole."
+ },
+ {
+  "qui": "narr",
+  "fr": "Mardi. Histoire des humains. Le professeur Ampoule te montre une brosse à dents.",
+  "trad": "Tuesday. Human History. Professor Bulb shows you a toothbrush."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "Ceci servait à peindre l'intérieur de la bouche.",
+  "trad": "[professorial] This was used to paint the inside of the mouth."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tu ne dis rien. C'est très dur.",
+  "trad": "[deadpan] You say nothing. It's very hard."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "L'humain dort huit heures. Puis il dit qu'il est fatigué.",
+  "trad": "[professorial] The human sleeps eight hours. Then it says it's tired."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "L'humain rit avec les dents. Il fuit par les yeux. Et parfois, il explose par le nez.",
+  "trad": "[fascinated] The human laughs with its teeth. It leaks from its eyes. Sometimes, it explodes from its nose."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "Cela fait : A, T, C, H, O, U, M.",
+  "trad": "[professorial] It goes like this: A, C, H, O, O."
+ },
+ {
+  "qui": "narr",
+  "fr": "Deux cents robots le notent. Personne ici ne l'a jamais entendu en vrai.",
+  "trad": "Two hundred robots write it down. None has ever heard a real one."
+ },
+ {
+  "qui": "narr",
+  "fr": "Le chauffage est à fond. Ta peinture coule sur ta feuille. Une goutte. Deux gouttes.",
+  "trad": "[tense] The heat is on full blast. Your paint drips onto your paper. One drop. Two drops."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "Il fait un peu chaud, non ?",
+  "trad": "[innocently] Bit warm in here, isn't it?"
+ },
+ {
+  "qui": "narr",
+  "fr": "Il ouvre toutes les fenêtres. Il allume la climatisation. Le prof se met à geler.",
+  "trad": "He opens every window. He turns on the AC. The professor starts to freeze."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "V-v-voilà. On est b-b-bien.",
+  "trad": "[shivering] Th-th-there. Much b-b-better."
+ },
+ {
+  "qui": "narr",
+  "fr": "Mercredi. Mauvaise surprise : contrôle technique obligatoire. Avec un vrai mécanicien.",
+  "trad": "[tense] Wednesday. Bad surprise: a mandatory inspection. With a real mechanic."
+ },
+ {
+  "qui": "cric",
+  "fr": "Ouvrez le capot.",
+  "trad": "[gruff] Open the hood."
+ },
+ {
+  "qui": "hero",
+  "fr": "Il est… coincé.",
+  "trad": "[nervous] It's… stuck."
+ },
+ {
+  "qui": "cric",
+  "fr": "Ouvrez la bouche, alors. Oh. C'est humide, là-dedans.",
+  "trad": "[surprised] Open your mouth, then. Oh. It's wet in there."
+ },
+ {
+  "qui": "hero",
+  "fr": "C'est la climatisation.",
+  "trad": "[nervous] That's the air conditioning."
+ },
+ {
+  "qui": "cric",
+  "fr": "Et ces deux trous, sous les yeux ?",
+  "trad": "[suspicious] And these two holes, by the eyes?"
+ },
+ {
+  "qui": "hero",
+  "fr": "Aération.",
+  "trad": "[quickly] Ventilation."
+ },
+ {
+  "qui": "narr",
+  "fr": "Il pose son oreille sur ton carton. Ton cœur tape comme un marteau.",
+  "trad": "[tense] He puts his ear to your cardboard chest. Your heart is pounding like a hammer."
+ },
+ {
+  "qui": "cric",
+  "fr": "Hum. Je connais ce bruit.",
+  "trad": "[suspicious] Hmm. I know that sound."
+ },
+ {
+  "qui": "cric",
+  "fr": "Courroie. Rien de grave.",
+  "trad": "[deadpan] Loose belt. Nothing serious."
+ },
+ {
+  "qui": "narr",
+  "fr": "Il tamponne ta feuille. « Bon pour le service. » Il ne regarde même pas ce qu'il tamponne.",
+  "trad": "[amused] He stamps your form. \"Fit for service.\" He doesn't even look at what he's stamping."
+ },
+ {
+  "qui": "narr",
+  "fr": "Quel mauvais mécanicien.",
+  "trad": "[amused] What a terrible mechanic."
+ },
+ {
+  "qui": "narr",
+  "fr": "Mercredi soir. Pour tromper le portique, il faut cacher trois choses.",
+  "trad": "Wednesday night. To fool the gate, you must hide three things."
+ },
+ {
+  "qui": "maman",
+  "fr": "Un : tu es chaud.",
+  "trad": "[determined] One: you're warm."
+ },
+ {
+  "qui": "narr",
+  "fr": "Deux kilos de petits pois surgelés. Dans le pull.",
+  "trad": "Four pounds of frozen peas. Under your sweater."
+ },
+ {
+  "qui": "hero",
+  "fr": "C'est f-f-froid.",
+  "trad": "[shivering] It's f-f-freezing."
+ },
+ {
+  "qui": "maman",
+  "fr": "Deux : ton cœur fait du bruit.",
+  "trad": "[determined] Two: your heart makes noise."
+ },
+ {
+  "qui": "narr",
+  "fr": "Un gros réveil autour du cou. Tic, tac. On n'entend plus que lui.",
+  "trad": "[amused] A big alarm clock around your neck. Tick, tock. It drowns out everything."
+ },
+ {
+  "qui": "maman",
+  "fr": "Trois : tu pleures.",
+  "trad": "[softly] Three: you cry."
+ },
+ {
+  "qui": "hero",
+  "fr": "Moi ? Je pleure jamais.",
+  "trad": "[proudly] Me? I never cry."
+ },
+ {
+  "qui": "narr",
+  "fr": "Elle te chante la chanson de quand tu étais petit.",
+  "trad": "[softly] She sings you the song from when you were little."
+ },
+ {
+  "qui": "hero",
+  "fr": "C'est… c'est les petits pois.",
+  "trad": "[crying softly] It's… it's just the peas."
+ },
+ {
+  "qui": "narr",
+  "fr": "Puce grimpe sur ton lit. Elle colle son oreille contre toi.",
+  "trad": "[softly] Pixel climbs onto your bed. She puts her ear against you."
+ },
+ {
+  "qui": "puce",
+  "fr": "Ça fait poum poum.",
+  "trad": "[whispers] It goes boom boom."
+ },
+ {
+  "qui": "hero",
+  "fr": "C'est mon moteur.",
+  "trad": "[whispers] That's my engine."
+ },
+ {
+  "qui": "puce",
+  "fr": "Le mien, il fait bzzz. Le tien, il est plus joli.",
+  "trad": "[tenderly] Mine goes bzzz. Yours is prettier."
+ },
+ {
+  "qui": "hero",
+  "fr": "Puce. C'est un secret. Tu le dis à personne.",
+  "trad": "[softly] Pixel. It's a secret. Don't tell anyone."
+ },
+ {
+  "qui": "puce",
+  "fr": "À personne.",
+  "trad": "[whispers] Not anyone."
+ },
+ {
+  "qui": "narr",
+  "fr": "Elle le jure sur sa batterie.",
+  "trad": "[softly] She swears on her battery."
+ },
+ {
+  "qui": "narr",
+  "fr": "Jeudi, 8 h. Elle l'a dit à tout le monde.",
+  "trad": "[deadpan] Thursday, 8 a.m. She told everyone."
+ },
+ {
+  "qui": "puce",
+  "fr": "Et même que mon frère, il a un POUM POUM !",
+  "trad": "[shouting] And guess what, my brother has a BOOM BOOM!"
+ },
+ {
+  "qui": "narr",
+  "fr": "Toute la boulangerie s'arrête. Même le grille-pain.",
+  "trad": "[deadpan] The whole bakery freezes. Even the toaster."
+ },
+ {
+  "qui": "boulon",
+  "fr": "Moi aussi. J'ai un poum poum. C'est… mon four.",
+  "trad": "[nervous] Me too. I have a boom boom. It's… my oven."
+ },
+ {
+  "qui": "klaxon",
+  "fr": "Moi aussi ! TUT ! Depuis hier !",
+  "trad": "[panicked] Me too! HONK! Since yesterday!"
+ },
+ {
+  "qui": "turbine",
+  "fr": "Quel poum poum !",
+  "trad": "[cheerful] What a boom boom!"
+ },
+ {
+  "qui": "cric",
+  "fr": "Courroie. Rien de grave.",
+  "trad": "[deadpan] Loose belt. Nothing serious."
+ },
+ {
+  "qui": "narr",
+  "fr": "Onze clients. Onze poum poum. Quelle épidémie.",
+  "trad": "[amused] Eleven customers. Eleven boom booms. What an epidemic."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tu ressors avec ton croissant raté. Tu te dis que ces robots sont vraiment bêtes.",
+  "trad": "[amused] You leave with your ruined croissant. These robots, you think, are so dumb."
+ },
+ {
+  "qui": "narr",
+  "fr": "Jeudi soir. Dernier essai, sous le détecteur de fumée. Il sonne.",
+  "trad": "[tense] Thursday night. One last test, under the smoke detector. It beeps."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tu recommences. Il sonne. Tu passes en rampant. Il sonne plus fort.",
+  "trad": "[discouraged] You try again. It beeps. You try crawling. It beeps even louder."
+ },
+ {
+  "qui": "puce",
+  "fr": "Maman ? Si le monsieur trouve l'humain, il efface qui ?",
+  "trad": "[worried] Mommy? If the man finds the human, who does he wipe?"
+ },
+ {
+  "qui": "maman",
+  "fr": "Personne, ma Puce. Au lit.",
+  "trad": "[gently] Nobody, Pixel. Go to bed."
+ },
+ {
+  "qui": "narr",
+  "fr": "Elle ment très bien, ta mère. Mais ses mains tremblent. Un robot, ça ne tremble pas.",
+  "trad": "[softly] Your mom lies very well. But her hands are shaking. Robots don't shake."
+ },
+ {
+  "qui": "narr",
+  "fr": "Demain, si tu sonnes, elle ne saura plus ton prénom.",
+  "trad": "[sad] Tomorrow, if you beep, she won't remember your name."
+ },
+ {
+  "qui": "narr",
+  "fr": "Sauf si tu n'es plus là.",
+  "trad": "[sad] Unless you're already gone."
+ },
+ {
+  "qui": "narr",
+  "fr": "23 h 50. La gare est vide. Tu as un sac, une passoire, et un billet pour n'importe où.",
+  "trad": "[sad] 11:50 p.m. The station is empty. You have a bag, a colander, and a ticket to anywhere."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tu passes devant les consignes. La 12. C'est là qu'elle t'a trouvé, il y a dix-neuf ans. Dans une couveuse oubliée.",
+  "trad": "[softly] You pass the lockers. Number 12. She found you there nineteen years ago. In a forgotten incubator."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tu as toujours la clé autour du cou. À côté, la 11 est ouverte. La 13 aussi. Vides.",
+  "trad": "[softly] You still wear the key around your neck. Next to it, 11 is open. So is 13. Both empty."
+ },
+ {
+  "qui": "maman",
+  "fr": "Tu as oublié tes petits pois.",
+  "trad": "[tenderly] You forgot your peas."
+ },
+ {
+  "qui": "hero",
+  "fr": "Si je reste, ils t'effacent. Tu m'oublieras.",
+  "trad": "[sad] If I stay, they'll wipe you. You'll forget me."
+ },
+ {
+  "qui": "maman",
+  "fr": "Tu tenais dans ma main. J'étais programmée pour garder des enfants. Mais des enfants, il n'y en avait plus.",
+  "trad": "[tenderly] You fit in my hand. I was made to take care of children. But there were no children left."
+ },
+ {
+  "qui": "maman",
+  "fr": "Ils peuvent effacer ma mémoire. Toi, je t'ai rangé ailleurs.",
+  "trad": "[emotional] They can wipe my memory. I keep you somewhere else."
+ },
+ {
+  "qui": "narr",
+  "fr": "Le train part. Sans toi.",
+  "trad": "[softly] The train leaves. Without you."
+ },
+ {
+  "qui": "hero",
+  "fr": "Tu trembles.",
+  "trad": "[softly] You're shaking."
+ },
+ {
+  "qui": "maman",
+  "fr": "C'est un vieux modèle.",
+  "trad": "[tenderly] I'm an old model."
+ },
+ {
+  "qui": "narr",
+  "fr": "Vendredi, 18 heures. 412 robots font la queue. Il manque juste Léa. En panne, paraît-il.",
+  "trad": "[tense] Friday, 6 p.m. 412 robots stand in line. Only Leah is missing. Out of order, apparently."
+ },
+ {
+  "qui": "narr",
+  "fr": "À chaque passage, l'écran compte. 1. Il retire un. Vert. Suivant.",
+  "trad": "[tense] Each time, the screen counts. 1. He takes one off. Green. Next."
+ },
+ {
+  "qui": "narr",
+  "fr": "Sous ton carton : deux kilos de petits pois. Autour de ton cou : tic, tac.",
+  "trad": "[tense] Under your cardboard: four pounds of peas. Around your neck: tick, tock."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Suivant.",
+  "trad": "Next."
+ },
+ {
+  "qui": "narr",
+  "fr": "Tu connais la suite. Ton ventre gargouille.",
+  "trad": "[tense] You know what comes next. Your stomach growls."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "C'était quoi, ce bruit ?",
+  "trad": "What was that noise?"
+ },
+ {
+  "qui": "hero",
+  "fr": "Une… mise à jour.",
+  "trad": "Just… an update."
+ },
+ {
+  "qui": "narr",
+  "fr": "Un petit pois roule par terre. Puis deux. Puis tous.",
+  "trad": "[tense] A pea rolls across the ground. Then two. Then all of them."
+ },
+ {
+  "qui": "narr",
+  "fr": "L'écran devient rouge. Il affiche : 2.",
+  "trad": "[tense] The screen turns red. It says: 2."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Deux. Moins un. Il en reste un. Ici.",
+  "trad": "[coldly] Two. Minus one. That leaves one. Here."
+ },
+ {
+  "qui": "narr",
+  "fr": "Moins un ? Pas le temps de réfléchir. Un petit pois gelé remonte dans ta manche. Et ton nez te pique.",
+  "trad": "[panicked] Minus one? No time to think. A frozen pea slides up your sleeve. And your nose itches."
+ },
+ {
+  "qui": "hero",
+  "fr": "Non. Non non non. A… a…",
+  "trad": "[panicked] No. No no no. Ah… ah…"
+ },
+ {
+  "qui": "hero",
+  "fr": "ATCHOUM !",
+  "trad": "[sneezes] ACHOO!"
+ },
+ {
+  "qui": "narr",
+  "fr": "412 têtes se tournent vers toi. Ta passoire tombe. Elle roule. Longtemps.",
+  "trad": "[whispers] 412 heads turn toward you. Your colander falls. It rolls. For a long time."
+ },
+ {
+  "qui": "boulon",
+  "fr": "A-tchoum.",
+  "trad": "[deadpan] A-choo."
+ },
+ {
+  "qui": "boulon",
+  "fr": "Pardon. C'était moi.",
+  "trad": "[deadpan] Sorry. That was me."
+ },
+ {
+  "qui": "klaxon",
+  "fr": "A-tchoum ! TUT ! C'était moi !",
+  "trad": "[shouting] A-choo! HONK! That was me!"
+ },
+ {
+  "qui": "turbine",
+  "fr": "Quel a-tchoum ! C'était moi.",
+  "trad": "[cheerful] What an a-choo! That was me."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "A, T, C, H, O, U, M. Moi.",
+  "trad": "[professorial] A, C, H, O, O. Me."
+ },
+ {
+  "qui": "cric",
+  "fr": "Atchoum. Courroie.",
+  "trad": "[deadpan] Achoo. Loose belt."
+ },
+ {
+  "qui": "puce",
+  "fr": "Atchoum, atchoum, atchoum ! Ça fait trois !",
+  "trad": "[excited] Achoo, achoo, achoo! That's three!"
+ },
+ {
+  "qui": "narr",
+  "fr": "Et toute la queue s'y met. 412 robots qui éternuent. Très, très mal.",
+  "trad": "[amused] And the whole line joins in. 412 robots sneezing. Very, very badly."
+ },
+ {
+  "qui": "hero",
+  "fr": "Vous… vous saviez ?",
+  "trad": "[amazed] You… you knew?"
+ },
+ {
+  "qui": "boulon",
+  "fr": "Mon grand. C'est une PASSOIRE.",
+  "trad": "[tenderly] Kid. It's a COLANDER."
+ },
+ {
+  "qui": "boulon",
+  "fr": "Cinquante ans que je suis boulanger. Tu crois que je rate un croissant par jour ? Avec une serviette ?",
+  "trad": "[warmly] Fifty years I've been a baker. You think I ruin one every day? With a napkin?"
+ },
+ {
+  "qui": "klaxon",
+  "fr": "Onze ans que j'enlève les piles du détecteur. Tous les matins. TUT.",
+  "trad": "[proudly] Eleven years I've pulled the batteries out. Every morning. HONK."
+ },
+ {
+  "qui": "ampoule",
+  "fr": "J'ai gelé deux cents étudiants.",
+  "trad": "[proudly] I froze two hundred students."
+ },
+ {
+  "qui": "cric",
+  "fr": "Sur ta fiche, j'ai écrit : grille-pain.",
+  "trad": "[deadpan] On your form, I wrote: toaster."
+ },
+ {
+  "qui": "hero",
+  "fr": "Maman ? Tu leur avais dit ?",
+  "trad": "[emotional] Mom? Did you tell them?"
+ },
+ {
+  "qui": "maman",
+  "fr": "À personne. Ils ont tous deviné. Le premier jour.",
+  "trad": "[tenderly] Nobody. They all figured it out. The very first day."
+ },
+ {
+  "qui": "narr",
+  "fr": "Dix-neuf ans. Tu croyais te cacher d'eux. C'est eux qui te cachaient.",
+  "trad": "[emotional] Nineteen years. You thought you hid from them. They were hiding you."
+ },
+ {
+  "qui": "turbine",
+  "fr": "Cent ans qu'on garde la maison. Tu es le premier à rentrer.",
+  "trad": "[emotional] A hundred years we've kept the house ready. You're the first to come home."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Vous l'avez caché. Tous. La loi dit que je dois tous vous effacer.",
+  "trad": "[coldly] You hid him. All of you. The law says I have to wipe every one of you."
+ },
+ {
+  "qui": "narr",
+  "fr": "Sa voix fait un drôle de bruit. Derrière lui, l'écran affiche toujours 2.",
+  "trad": "[curious] His voice sounds strange. Behind him, the screen still says 2."
+ },
+ {
+  "qui": "hero",
+  "fr": "Tout à l'heure, vous avez dit « moins un ». C'est qui, le un ?",
+  "trad": "[suspicious] Earlier, you said \"minus one.\" Who's the one?"
+ },
+ {
+  "qui": "narr",
+  "fr": "Il recule. Une goutte coule sous son chapeau.",
+  "trad": "[tense] He steps back. A drop runs down from under his hat."
+ },
+ {
+  "qui": "puce",
+  "fr": "Monsieur. Vous coulez du front.",
+  "trad": "[innocently] Mister. Your forehead is leaking."
+ },
+ {
+  "qui": "narr",
+  "fr": "Il enlève un gant. Puis l'autre. Puis le chapeau. Puis… la tête.",
+  "trad": "[slowly] He takes off one glove. Then the other. Then the hat. Then… his head."
+ },
+ {
+  "qui": "narr",
+  "fr": "Dessous, il y a un homme. Les cheveux en pétard, et le nez rouge.",
+  "trad": "[amazed] Underneath, there's a man. Messy hair, and a red nose."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Atchoum.",
+  "trad": "[sneezes] Achoo."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Trente ans que je cherche. Inspecteur, c'est le seul métier où on a le droit de chercher un humain.",
+  "trad": "[tired] Thirty years I've searched. Only inspectors are allowed to look for a human."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "La bulle, c'est leur loi. Moi, je voulais te trouver avant eux. Je voulais juste ne plus être le dernier.",
+  "trad": "[emotional] The bubble is their law. I wanted to find you before they did. I just didn't want to be the last one anymore."
+ },
+ {
+  "qui": "narr",
+  "fr": "Autour de son cou, il y a une clé. Numéro 11.",
+  "trad": "[amazed] Around his neck, there's a key. Number 11."
+ },
+ {
+  "qui": "narr",
+  "fr": "Le soir, tout le quartier est chez toi. Monsieur Boulon a raté quarante croissants.",
+  "trad": "[happy] That night, the whole street is over. Mr. Bolt ruined forty croissants."
+ },
+ {
+  "qui": "narr",
+  "fr": "L'inspecteur remplit son rapport. « Humains trouvés : zéro. Machine cassée. »",
+  "trad": "[amused] The inspector fills out his report. \"Humans found: zero. Machine broken.\""
+ },
+ {
+  "qui": "klaxon",
+  "fr": "Et la bulle ? TUT ?",
+  "trad": "[curious] And the bubble? HONK?"
+ },
+ {
+  "qui": "puce",
+  "fr": "C'est MON trampoline !",
+  "trad": "[excited] It's MY trampoline!"
+ },
+ {
+  "qui": "narr",
+  "fr": "Ta mère sert la soupe. Deux assiettes, au lieu d'une. Ses mains ne tremblent plus.",
+  "trad": "[softly] Your mom serves soup. Two bowls, not one. Her hands don't shake anymore."
+ },
+ {
+  "qui": "narr",
+  "fr": "Sur le frigo, il y a toujours le vieux mot. « On revient vite. » Dessous, elle a écrit : « Il est rentré. »",
+  "trad": "[emotional] On the fridge, the old note is still there. \"Back soon.\" Below it, she wrote: \"He's home.\""
+ },
+ {
+  "qui": "hero",
+  "fr": "Alors, on est deux.",
+  "trad": "[softly] So, there's two of us."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Oui, on est deux.",
+  "trad": "[warmly] Yes. Two of us."
+ },
+ {
+  "qui": "narr",
+  "fr": "Sur la table, la machine fait bip. L'écran affiche : 3.",
+  "trad": "[curious] On the table, the machine beeps. The screen says: 3."
+ },
+ {
+  "qui": "inspecteur",
+  "fr": "Elle est vraiment mal réglée.",
+  "trad": "[amused] It really is badly calibrated."
+ },
+ {
+  "qui": "narr",
+  "fr": "La porte est restée ouverte. Et dans l'entrée, tout doucement…",
+  "trad": "[whispers] The door is still open. And in the hallway, very softly…"
+ },
+ {
+  "qui": "lea",
+  "fr": "Hic.",
+  "trad": "[hiccups] Hic."
+ }
+]
