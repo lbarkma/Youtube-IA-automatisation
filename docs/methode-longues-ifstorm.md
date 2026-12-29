@@ -22,6 +22,13 @@ ci-dessous : « D'accord, on va faire comme ça. Désormais pour l'écriture de 
    Dans un résumé, chaque étape dit pourquoi elle arrive (« donc », « mais », « parce que »). « PEUR » v1 : « tu fais peur exprès pour le piéger » sans dire quel était
    le piège, et Bryan n'a pas compris (28/12). Le plan du héros est dit clairement AVANT la scène où il l'applique.
 4. Écrire le script de celle qu'il choisit. Les voix et les images viennent après.
+5. **Claude relit et valide le script lui-même.** Bryan, 29/12, 2 h 23 : « J'ai la flemme de relire toute une histoire à chaque fois. Valide toi-même. »
+   Il choisit l'idée (titre et quelques phrases), et on ne lui renvoie plus de script entier. La publication d'une longue attend toujours son feu vert.
+   Relire comme un spectateur qui ne connaît rien, et réécrire les scènes faibles au lieu de seulement les corriger. À chercher dans « DÉFAUTS » (29/12) :
+   - une décision que l'on raconte au lieu de la montrer (pourquoi le voisin appelle : il raconte la blague à son frigo, qui ne rit pas) ;
+   - un sacrifice trop facile (le héros dit d'accord à tout, donc son premier « non » compte) ;
+   - une question que tout le monde se pose et que personne ne dit (« Et lundi, je mange avec qui ? ») ;
+   - un trou pratique (pourquoi ne pas acheter le camion tout de suite, d'où vient l'argent du voisin).
 
 **Les cinq questions**
 1. **Le titre est-il vrai au mot près, du début à la fin ?** « Déteste » v3 a été rejetée parce que le chiffre mesurait la peur de te perdre.

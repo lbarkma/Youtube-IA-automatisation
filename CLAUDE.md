@@ -26,7 +26,8 @@ Si on ne comprend pas l'idée ET le danger, on refait le début.
 ## Écrire une histoire, longue, Short ou TikTok (28/12/2026, validé par Bryan)
 
 Avant tout script : écrire plusieurs histoires très courtes, éliminer celles qui ne tiennent pas, montrer à Bryan les 2 ou 3 meilleures
-en quelques phrases. Il choisit, puis viennent le script, les voix et les images. Les cinq questions pour trier (titre vrai au mot près, héros
+en quelques phrases. Il choisit, puis viennent le script, les voix et les images. Le script entier, Claude le relit et le valide lui-même,
+sans le renvoyer à Bryan (29/12 : « Valide toi-même »). Les cinq questions pour trier (titre vrai au mot près, héros
 pas bête, répliques de vraies personnes…) sont au §0 de `docs/methode-longues-ifstorm.md`. Elles passent avant les autres règles d'écriture.
 
 ## Longues Ifstorm (13/12/2026)
