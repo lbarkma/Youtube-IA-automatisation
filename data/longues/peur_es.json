@@ -487,7 +487,7 @@
  {
   "qui": "hero",
   "fr": "Bon. Je pourrais m'habituer.",
-  "trad": "[smugly] Bueno. Podría acostumbrarme."
+  "trad": "[smugly] Bueno. Me gusta."
  },
  {
   "qui": "narr",
@@ -1092,7 +1092,7 @@
  {
   "qui": "papa",
   "fr": "Oui.",
-  "trad": "[nervously] Sí."
+  "trad": "[quickly] Sí."
  },
  {
   "qui": "hero",
@@ -1282,7 +1282,7 @@
  {
   "qui": "sandrine",
   "fr": "Redites-le.",
-  "trad": "[slowly] ¡Dígalo otra vez!"
+  "trad": "[slowly] ¡Repítalo!"
  },
  {
   "qui": "papa",
