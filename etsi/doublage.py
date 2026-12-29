@@ -62,7 +62,8 @@ VOIX = {"es": {
 }}
 PRINCIPAUX = {"narr", "hero", "main"}
 ETIRE_MAX = 1.25        # accélération max d'une réplique (au-delà, la voix devient artificielle)
-CAR_PAR_S = 13.0        # débit réel mesuré le 29/12 (« Dernier humain » : es 13,3 ; en 12,0 à 15) ; 17 laissait passer des répliques à ×1,5
+CAR_PAR_S = 14.5        # débit réel mesuré le 29/12, pauses resserrées (en 14,8 ; es 16,2) ; 17 laissait passer des répliques à ×1,5
+PAUSE_MIN = 0.14        # silence gardé entre deux phrases quand une réplique déborde de son plan
 COUT_CAR = 0.52         # crédits par caractère en eleven_v4, mesuré : 0,52 (« Dernier humain » es), 0,46 (« PEUR » fr)
 RESERVE_JOUR = 1500     # Short Ifstorm + Short Absurville (~2 900 caractères par jour) à ne jamais bloquer
 
@@ -209,6 +210,24 @@ def bords(path: str, duree: float) -> tuple[float, float]:
     return (max(0.0, a - 0.02), min(duree, b + 0.04)) if b - a > 0.1 else (0.0, duree)
 
 
+def pauses(path: str, a: float, b: float, trop: float) -> list[tuple[float, float]]:
+    """Morceaux à garder pour gagner « trop » secondes en raccourcissant d'abord les silences : moins de voix accélérée."""
+    if trop <= 0.02:
+        return [(a, b)]
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "silencedetect=noise=-38dB:d=0.15", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    s = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", err)]
+    f = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    trous = [(p, q) for p, q in zip(s, f) if a < p and q < b and q - p > PAUSE_MIN]
+    part = min(1.0, trop / max(1e-6, sum(q - p - PAUSE_MIN for p, q in trous)))
+    out, debut = [], a
+    for p, q in trous:
+        ote = (q - p - PAUSE_MIN) * part / 2
+        out.append((debut, (p + q) / 2 - ote))
+        debut = (p + q) / 2 + ote
+    return out + [(debut, b)]
+
+
 def en_robot(wav: Path, dose: float) -> None:
     """Même voix de robot que la piste française (scripts/blender/voix_robot.py), posée sur une réplique déjà calée."""
     dossier = str(Path(__file__).resolve().parents[1] / "scripts/blender")
@@ -261,17 +280,21 @@ def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fon
     mots, soucis, entrees, filtres = [], [], [], []
     for i, (seg, x, place) in enumerate(zip(segs, lignes, places)):
         a, b = bords(seg.path, media_duration(seg.path))
-        vite = max(1.0, (b - a) / place)
+        bouts = pauses(seg.path, a, b, b - a - place)
+        vite = max(1.0, sum(q - p for p, q in bouts) / place)
         if vite > ETIRE_MAX:
             soucis.append(f"réplique {x['n']} ({x['t']:.1f} s) : ×{vite:.2f}, texte à raccourcir")
         w = calees / f"{i:03d}.wav"
         tempo = ",".join(["atempo=2.0"] * int(vite > 2) + [f"atempo={vite / (2 if vite > 2 else 1):.4f}"])
-        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", seg.path, "-af",
-             f"{tempo},loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,atrim=0:{place:.3f}", "-ac", "1", w])
+        choix = "+".join(f"between(t,{p:.4f},{q:.4f})" for p, q in bouts)
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", seg.path, "-af",
+             f"asetnsamples=64,aselect='{choix}',asetpts=N/SR/TB,{tempo},loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,atrim=0:{place:.3f}", "-ac", "1", w])
         if (robots or {}).get(x["n"]):
             en_robot(w, robots[x["n"]])
-        mots += [WordTiming(word=m.word, start=round(x["t"] + max(0, m.start - a) / vite, 3),
-                            end=round(x["t"] + max(0.05, m.end - a) / vite, 3)) for m in seg.words]
+        def ou(s: float, bouts=bouts) -> float:   # instant du fichier → instant dans la réplique montée
+            return sum(max(0.0, min(s, q) - p) for p, q in bouts)
+        mots += [WordTiming(word=m.word, start=round(x["t"] + ou(m.start) / vite, 3),
+                            end=round(x["t"] + max(0.05, ou(m.end)) / vite, 3)) for m in seg.words]
         entrees.append((w, x["t"]))
     # voix posées par paquets : une seule commande à 240 entrées serait lente et fragile
     bandes = []
