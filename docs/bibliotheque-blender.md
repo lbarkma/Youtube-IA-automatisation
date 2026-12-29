@@ -199,6 +199,8 @@ distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = main
 
 ## Longue « Vendre tes défauts » (29/12) : ce qui est réutilisable
 
+- Sacs qui pendent au bout du bras : `ANSES` dans `scripts/blender/cartes_toi.js` (poubelle, courses). Le héros garde le bras en bas (`repos`) et le sac pend à la main, il ne flotte plus à côté.
+
 | Décor | Fonction | Notes |
 |---|---|---|
 | Boutique aux bocaux | `decor_defauts.boutique(sc, trou=())` | étagères de bocaux à yeux, comptoir, balance, échelle ; `trou` = places laissées vides |

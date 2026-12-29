@@ -1,1 +1,1 @@
-{"name": "defauts_min1", "dossier": "scripts/blender/exemples/defauts/ch1", "rendus": {"A": [[331, 341], [434, 445]], "B": [[512, 623], [800, 846], [1022, 1048], [1074, 1153]]}, "chunks": 18, "machines": 18, "montage": "montage.json", "ech": 5, "debruit": "FAST", "base": 52526242186}
+{"name": "defauts_min1", "dossier": "scripts/blender/exemples/defauts/ch1", "rendus": {"B": [[818, 834]]}, "chunks": 6, "machines": 6, "montage": "montage.json", "ech": 5, "debruit": "FAST", "base": [52526242186, 52544957151]}
