@@ -1,0 +1,27 @@
+name: Relire un script (cohérence)
+
+# Relecture d'un script de longue par quelqu'un qui n'a aucun contexte, à faire AVANT les voix (0 crédit ElevenLabs).
+# Lancé en poussant .github/relire.json : {"script": "data/longues/defauts_v1.json", "fois": 2}
+on:
+  push:
+    paths: [".github/relire.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  relire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Relecture
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          S=$(python3 -c "import json;print(json.load(open('.github/relire.json'))['script'])")
+          N=$(python3 -c "import json;print(int(json.load(open('.github/relire.json')).get('fois',1)))")
+          for i in $(seq 1 "$N"); do echo "=== relecture $i"; python -m etsi.anim3d.coherence "$S" || true; done

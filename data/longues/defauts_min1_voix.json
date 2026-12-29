@@ -1,0 +1,268 @@
+{
+ "title": "Et Si Tu Pouvais VENDRE Tes DÉFAUTS ?",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "titre n° 3 de data/veille-longues/concepts-2026-12-28.md, choisi par Bryan le 28/12/2026 ; histoire à nous (data/longues/idees-2026-12-28.md)",
+ "histoire": "Un seul voisin a acheté les cinq défauts du héros, parce qu'il l'entendait rire avec son ami à travers la porte. Pour les reprendre, le héros se sert de ce qu'il sait d'eux.",
+ "calendrier": "jour 1 = samedi (retard, méfiance) ; 3 = lundi (loyer) ; 6 = jeudi (quiz) ; 7 = vendredi (paris, entêtement) ; 15 = samedi (clés) ; 16 = dimanche (Malo rend le double) ; 27 = jeudi (Adrien) ; 28 = vendredi (le refus, le plan) ; 29 = samedi (le pari, le camion) ; 30 = dimanche, 20 h",
+ "argent": "5 x 2 000 = 10 000 €. 2 000 € au propriétaire, 8 000 € dans la boîte « camion », rendus à Adrien contre 4 défauts. Le camion est acheté 5 000 € avec l'argent d'Adrien.",
+ "creatures": {
+  "retard": "violette, essoufflée, arrive toujours 20 minutes après",
+  "méfiance": "verte, deux yeux immenses",
+  "paris": "deux dés à pattes",
+  "entêtement": "petite chèvre rouge qui fonce dans le verre",
+  "clés perdues": "petit nuage bleu qui a oublié ce qu'il cherchait"
+ },
+ "gestes": {
+  "le double des clés": "ficelle rouge au cou de Malo → posé sur la table → deuxième crochet → ficelle bleue pour Adrien → c'est toi qui la portes",
+  "le retard arrive après": "gag de l'ouverture → gagne le contrat → même plan qu'au début",
+  "l'armoire": "« elle va passer » → abandonnée → chez Adrien → Adrien porté comme elle → « je vais passer »",
+  "le canard": "ton excuse → la même dans la bouche d'Adrien → un vrai canard → la fin",
+  "l'œilleton": "noir quand vous riez → Adrien explique",
+  "la chaussette repassée": "gag → la preuve qu'Adrien tiendra parole",
+  "l'heure avancée d'une demi-heure": "Malo depuis la sixième → Jade à la fin",
+  "onze euros et un bouton": "début → devant le camion",
+  "le prénom": "personne ne connaît celui d'Adrien → Adrien demande celui de la dame"
+ },
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "malo": {
+    "top": "tshirt",
+    "color": "#e8763a",
+    "pants": "#3a5088",
+    "hair": "curly",
+    "hairColor": "#5a3420",
+    "tall": 1.26,
+    "note": "ficelle rouge avec une clé autour du cou, puis ficelle bleue"
+   },
+   "jade": {
+    "top": "cardigan",
+    "color": "#8a5ac8",
+    "pants": "#3a3a4a",
+    "hair": "bob",
+    "hairColor": "#1f1a24",
+    "girl": true,
+    "tall": 1.2
+   },
+   "adrien": {
+    "top": "shirt",
+    "color": "#f4f1ea",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#8a5a2a",
+    "tall": 1.3,
+    "note": "22 ans ; impeccable au début, chemise de travers quand il a tes défauts"
+   },
+   "dame": {
+    "top": "cardigan",
+    "color": "#2f7a7a",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#c8c8d0",
+    "girl": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.14
+   },
+   "bruno": {
+    "top": "tshirt",
+    "color": "#3a3a3a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "mustache": true,
+    "tall": 1.32
+   },
+   "karim": {
+    "top": "tshirt",
+    "color": "#c83a4a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#1a1a1a",
+    "tall": 1.26
+   },
+   "vendeur": {
+    "top": "coat",
+    "color": "#8a7a5a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#9a9aa0",
+    "tall": 1.24
+   }
+  }
+ },
+ "miniature": {
+  "set": "boutique",
+  "persos": [
+   "hero",
+   "dame"
+  ],
+  "texte": "2 000 €"
+ },
+ "voices": {
+  "malo": "IHngRooVccHyPqB4uQkG",
+  "adrien": "xclXfpLYbMIBNgiHTm8S",
+  "dame": "1T2MOlQA0Xp3hNv1dBxp",
+  "jade": "F",
+  "bruno": "H",
+  "karim": "H",
+  "vendeur": "H"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "plaza_night_real",
+   "cold_open": true,
+   "cast": {
+    "dame": "a",
+    "hero": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[mysterious] Et si tu pouvais VENDRE tes DÉFAUTS ?",
+     "voir": "toi, les joues gonflées, au-dessus d'un bocal ouvert ; derrière, des murs entiers de bocaux colorés",
+     "n": 0
+    },
+    {
+     "who": "narr",
+     "text": "[playful] Tu souffles dans un bocal pour y mettre ton retard, sauf qu'il ne se passe rien.",
+     "voir": "le bocal vide, ton œil collé contre le verre",
+     "n": 1
+    },
+    {
+     "who": "dame",
+     "text": "[calmly] Attendez un peu. Les retards, ça arrive toujours après.",
+     "voir": "la dame de la boutique, les bras croisés, tranquille",
+     "n": 2
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Vingt minutes plus tard, une petite chose violette tombe au fond, essoufflée. Et la dame pose deux mille euros devant toi.",
+     "voir": "la petite créature violette, la langue pendante ; la balance ; les billets",
+     "n": 3
+    },
+    {
+     "who": "narr",
+     "text": "[suspenseful] Ce qu'elle ne te dit pas, c'est que la même personne va acheter tous tes défauts. Et dans un mois, cette personne aura ta place, ta blague et ton meilleur ami.",
+     "voir": "une main inconnue prend le bocal violet sur l'étagère",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "malo": "a",
+    "hero": "b",
+    "adrien": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[playful] Revenons à ce matin. Tu sors ta poubelle en chaussettes, la porte claque, et tu as encore perdu tes clés.",
+     "voir": "toi, la poubelle à la main, une chaussette trouée, devant ta porte fermée",
+     "n": 5
+    },
+    {
+     "who": "narr",
+     "text": "[cheerful] Heureusement, ton meilleur ami Malo porte ton double autour du cou.",
+     "voir": "Malo monte l'escalier, la clé qui brille au bout d'une ficelle rouge",
+     "n": 6
+    },
+    {
+     "who": "malo",
+     "text": "[deadpan] Trois fois cette semaine.",
+     "voir": "il compte sur ses doigts",
+     "n": 7
+    },
+    {
+     "who": "hero",
+     "text": "[smugly] On est samedi, ça va.",
+     "voir": "toi, très sûr de toi",
+     "n": 8
+    },
+    {
+     "who": "malo",
+     "text": "[casual] Et ça, c'était scotché en bas.",
+     "voir": "Malo décolle un papier de son pouce et te le tend",
+     "n": 9
+    },
+    {
+     "who": "narr",
+     "text": "[serious] C'est ton propriétaire : « Deux mille euros de loyer, lundi à midi, ou je change la serrure. »",
+     "voir": "le papier, plein cadre, écrit au gros feutre rouge",
+     "n": 10
+    },
+    {
+     "who": "hero",
+     "text": "[cheerful] Au moins, j'aurai plus de clés à perdre.",
+     "voir": "toi, qui hausses les épaules ; Malo, la main sur le visage",
+     "n": 11
+    },
+    {
+     "who": "malo",
+     "text": "[amused] Et ton armoire ?",
+     "voir": "il montre du pouce derrière lui",
+     "n": 12
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Tu essaies de la rentrer depuis neuf jours, et tout l'immeuble passe dessous à quatre pattes.",
+     "voir": "une grosse armoire en travers du palier ; une voisine passe dessous avec ses courses",
+     "n": 13
+    },
+    {
+     "who": "hero",
+     "text": "[determined] Elle va passer.",
+     "voir": "tu pousses de l'épaule, tes doigts couverts de pansements",
+     "n": 14
+    },
+    {
+     "who": "malo",
+     "text": "[deadpan] Elle est plus large que la porte.",
+     "voir": "il mesure avec ses bras",
+     "n": 15
+    },
+    {
+     "who": "hero",
+     "text": "[protesting] Elle va passer, je te dis !",
+     "voir": "l'armoire ne bouge pas d'un millimètre, vous éclatez de rire",
+     "n": 16
+    },
+    {
+     "who": "narr",
+     "text": "[playful] Vous riez si fort que ton voisin ouvre, et te rend une chaussette perdue. Il l'a repassée.",
+     "voir": "le voisin, chemise impeccable, la chaussette pliée en carré sur la main",
+     "n": 17
+    },
+    {
+     "who": "malo",
+     "text": "[politely] Merci, monsieur.",
+     "voir": "Malo, soudain très poli",
+     "n": 18
+    },
+    {
+     "who": "narr",
+     "text": "[thoughtful] Monsieur a vingt-deux ans, il vit en face depuis trois ans, et vous ne savez pas son prénom. Mais lui, il entend tout.",
+     "voir": "le voisin referme sa porte tout doucement, et personne ne le regarde ; l'œilleton, un petit rond de lumière",
+     "n": 19
+    }
+   ]
+  }
+ ],
+ "voix_notes": "héros + narrateur = Hugo (~190 Hz, vif) ; malo = Corentin (~160 Hz) ; adrien = Kenzy (~130 Hz, posé, élégant) ; dame = Loulou (60 ans, ~210 Hz) ; « set » = décor de remplacement (l'outil de voix ne connaît pas les décors Blender), sans effet sur le son",
+ "voix_seules": true,
+ "coherence": false
+}

@@ -1,6 +1,6 @@
 """Une seule bande voix pour toute la longue « peur », dans l'ordre du script (0 crédit).
 
-    python 0_bande.py <dossier_release> <sortie>      → sortie/voix.wav, minutage.json, captions.json
+    python 0_bande.py <dossier_release> <sortie> [NOM_VOIX script.json]      → sortie/voix.wav, minutage.json, captions.json
 
 dossier_release : peur_voix.voix.m4a, .minutage.json, .plan.spec.json, .ecoute.json (release rendus-3d). Les mots sont datés par la réécoute.
 Posé ici, réplique par réplique : Tom remonté de trois demi-tons (c'est un enfant), l'effet téléphone (TEL), les silences trop longs raccourcis."""
@@ -34,8 +34,9 @@ def serrer(x, lim=.50, garde=.32):
     bouts.append(x[pos:]); P.append((len(x) / SR + 9, len(x) / SR + 9 - retire)); X, Y = zip(*P); return np.concatenate(bouts), (lambda t: float(np.interp(t, X, Y))), retire
 
 
-rel, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); f = str(rel / 'peur_voix')
-V = json.load(open(ICI.parents[3] / 'data/longues/peur_v2.json'))['scenes']; L = [(i, k, l) for i, s in enumerate(V) for k, l in enumerate(s['lines'])]
+rel, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); NOM, SCRIPT = (sys.argv[3:5] + ['peur_voix', 'peur_v2'])[:2] if len(sys.argv) > 4 else ('peur_voix', 'peur_v2'); f = str(rel / NOM); TEL = TEL if NOM == 'peur_voix' else set()
+V = json.load(open(ICI.parents[3] / f'data/longues/{SCRIPT}.json'))['scenes']; L = [(i, k, l) for i, s in enumerate(V) for k, l in enumerate(s['lines'])]; L = L[:len(json.load(open(f + '.minutage.json')))]   # un extrait (première minute) n'a que les premières répliques
+
 subprocess.run([sys.executable, str(ICI.parents[1] / 'prep_short.py'), f + '.minutage.json', f + '.plan.spec.json', str(out / 'brut')], check=True)
 v, M, EC = lire(f + '.voix.m4a'), json.load(open(out / 'brut/minutage.json'))['lines'], json.load(open(f + '.ecoute.json')); assert len(M) == len(L) == len(EC), (len(M), len(L), len(EC))
 signes = lambda s: re.sub(r'« (?=\S)', '«\u00a0', re.sub(r' (?=[^\w\s«]+(\s|$))', '\u00a0', s)).split(' ')

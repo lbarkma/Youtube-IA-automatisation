@@ -65,7 +65,7 @@ const GESTES = { bras_croises: ['croise_a', 'croise_b'], mains_hanches: ['hanche
 // [plie 0..1, penche en degrés (+ = vers ce qu'il regarde), décalage des hanches px, écart des pieds]
 // "jambes": [[t, "choc"], …] l'impose ; sinon la posture est DÉDUITE du geste et de l'expression. "jambes": false = ancien corps droit.
 const JAMBES = { droit: [0.05, 0, 0, 1.05], hanche: [0.12, 2, 16, 1.2], choc: [0.42, -9, -14, 1.45], penche: [0.26, 9, 12, 1.4], fier: [0.03, -4, 0, 1.35],
-  effort: [0.6, -16, -30, 1.7], fatigue: [0.2, 7, 6, 1.0], accroupi: [1, 12, 0, 1.5], saute: [0.12, 0, 0, 1.3], danse: [0.3, 0, 0, 1.45] };
+  effort: [0.6, -16, -30, 1.7], fatigue: [0.2, 7, 6, 1.0], accroupi: [1, 12, 0, 1.5], saute: [0.12, 0, 0, 1.3], danse: [0.3, 0, 0, 1.45], quatre: [0, 78, 0, 1] };   // quatre : à quatre pattes, de profil (29/12)
 const DEDUIT = { saute: ['victoire'], danse: ['danse'], penche: ['tend', 'claque', 'montre', 'pointe', 'visiere', 'filme'], hanche: ['hanche', 'mains_hanches', 'index_haut', 'menton', 'reflechit', 'gratte', 'pouce'] };
 const TEINTE_JS = `
 function teinte(L, t) {   // [[instant, couleur, force 0 à 1]…] : la tête rougit, puis passe au violet
@@ -92,6 +92,14 @@ const COMPTEUR = (g, n) => { g.fillStyle = '#3a3478'; g.beginPath(); g.roundRect
   g.fillStyle = '#16203a'; g.beginPath(); g.roundRect(54, 62, 122, 112, 14); g.fill(); g.stroke(); g.fillStyle = n > 1 ? '#ff5a5a' : '#8ff5b0'; g.font = '900 104px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText(String(n), 114, 156); for (const [y, c] of [[84, '#ff5a6e'], [118, '#5ac8e8'], [152, '#7ed98a']]) { g.fillStyle = c; g.beginPath(); g.arc(199, y, 10, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); g.lineWidth = 9; }
   g.beginPath(); g.moveTo(128, 40); g.lineTo(128, 16); g.stroke(); g.fillStyle = '#ff3a4a'; g.beginPath(); g.arc(128, 14, 12, 0, 7); g.fill(); g.stroke(); };
 const SPR = {
+  // 29/12 longue « vendre tes défauts » : le mot du propriétaire au gros feutre rouge, la chaussette repassée pliée en carré, le bocal au retard, un sac de courses
+  proprio: [0.34, (g) => { g.fillStyle = '#fffdf4'; g.beginPath(); g.moveTo(34, 16); g.lineTo(222, 22); g.lineTo(218, 240); g.lineTo(38, 236); g.closePath(); g.fill(); g.stroke(); g.save(); g.fillStyle = '#e01e2e'; g.textAlign = 'center'; g.font = '900 58px "Comic Sans MS", "Comic Neue", Fredoka, sans-serif'; g.fillText('2 000 €', 128, 88, 168); g.font = '900 40px "Comic Sans MS", "Comic Neue", Fredoka, sans-serif'; g.fillText('LUNDI', 128, 142, 160); g.fillText('MIDI !!!', 128, 188, 160);
+          g.lineWidth = 8; g.strokeStyle = '#e01e2e'; g.beginPath(); g.moveTo(58, 208); g.quadraticCurveTo(128, 196, 200, 210); g.stroke(); g.fillStyle = 'rgba(255,230,140,.9)'; g.fillRect(104, 6, 50, 26); g.restore(); }],
+  chaussette_carre: [0.26, (g) => { g.fillStyle = '#e8506a'; g.beginPath(); g.roundRect(46, 70, 164, 150, 10); g.fill(); g.stroke(); g.save(); g.beginPath(); g.roundRect(46, 70, 164, 150, 10); g.clip(); g.fillStyle = '#ffd23a'; g.fillRect(46, 96, 164, 18); g.fillRect(46, 134, 164, 18); g.restore(); g.lineWidth = 6; g.beginPath(); g.moveTo(50, 186); g.lineTo(206, 186); g.stroke(); g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(70, 170); g.lineTo(120, 170); g.stroke();
+          g.strokeStyle = '#ffffff'; for (const [x, y, r] of [[226, 60, 18], [30, 52, 12]]) { g.lineWidth = 7; g.beginPath(); g.moveTo(x - r, y); g.lineTo(x + r, y); g.moveTo(x, y - r); g.lineTo(x, y + r); g.stroke(); } }],
+  bocal_retard: [0.40, (g) => { g.fillStyle = '#9a5ae0'; g.beginPath(); g.roundRect(52, 66, 152, 180, 26); g.fill(); g.stroke(); g.fillStyle = '#e0a040'; g.beginPath(); g.roundRect(46, 28, 164, 42, 10); g.fill(); g.stroke(); for (const s of [-1, 1]) { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(128 + s * 26, 118, 20, 23, 0, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); g.fillStyle = INK_; g.beginPath(); g.arc(128 + s * 26 + 4, 122, 9, 0, 7); g.fill(); }
+          g.fillStyle = '#fff6e2'; g.lineWidth = 7; g.beginPath(); g.roundRect(62, 168, 132, 48, 5); g.fill(); g.stroke(); g.fillStyle = INK_; g.font = '900 32px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('RETARD', 128, 203, 118); g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.roundRect(64, 88, 11, 66, 5); g.fill(); }],
+  courses: [0.50, (g) => { g.lineWidth = 10; g.beginPath(); g.moveTo(92, 96); g.quadraticCurveTo(128, 20, 164, 96); g.stroke(); g.lineWidth = 9; g.fillStyle = '#4fae5a'; g.beginPath(); g.moveTo(150, 110); g.lineTo(176, 40); g.lineTo(198, 44); g.lineTo(188, 112); g.fill(); g.stroke(); g.fillStyle = '#e8b060'; g.beginPath(); g.moveTo(62, 110); g.lineTo(46, 42); g.lineTo(76, 34); g.lineTo(104, 110); g.fill(); g.stroke(); g.fillStyle = '#ff8a3a'; g.beginPath(); g.moveTo(44, 98); g.lineTo(212, 98); g.lineTo(198, 246); g.lineTo(58, 246); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#fff6e2'; g.beginPath(); g.arc(128, 172, 30, 0, 7); g.fill(); g.stroke(); }],
   // 28/12 longue « peur à toute la ville » : enveloppes « Pour Lui » (toujours la même écriture), petits objets du bourg
   pour_lui: [0.30, (g, nom = 'Pour Lui') => { g.fillStyle = '#d9a866'; g.beginPath(); g.roundRect(18, 62, 220, 152, 8); g.fill(); g.stroke(); g.save(); g.lineWidth = 5; g.strokeStyle = '#a8743a'; g.beginPath(); g.moveTo(24, 68); g.lineTo(128, 116); g.lineTo(232, 68); g.stroke(); g.restore();
           g.fillStyle = INK_; g.font = 'italic bold 46px "Comic Sans MS", "Comic Neue", cursive'; g.textAlign = 'center'; g.fillText(nom, 128, 198, 200); }],
@@ -270,6 +278,7 @@ const SPR = {
   billet: [0.12, (g) => { g.fillStyle = '#f4f0dc'; g.fillRect(40, 150, 176, 90); g.strokeRect(40, 150, 176, 90); g.fillStyle = '#d85a3a'; g.fillRect(52, 162, 60, 18); g.fillStyle = '#9aa0b4'; g.fillRect(52, 196, 150, 8); g.fillRect(52, 214, 110, 8); }],
 };
 const CACHE_ = new Map();
+const ANSES = { poubelle: [0.5, 0.27], courses: [0.5, 0.22] };   // sacs qui pendent sous la main : point tenu (0 à 1 dans le dessin)
 const TEXTES = new Set(Object.keys(SPR).filter((k) => ['fillText', 'COMPTEUR(', 'SPR.pour_lui'].some((m) => String(SPR[k][1]).includes(m))));
 // « nom_m » = même objet dessiné en miroir : à demander quand la carte du perso est retournée (il regarde à gauche), pour que le texte reste lisible.
 window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
@@ -277,7 +286,7 @@ window.__propSprite = { has: (n) => n.replace(/_m$/, '') in SPR, get(n) {
   if (CACHE_.has(n)) return CACHE_.get(n); if (!(n in SPR)) return null;
   const r = SPR[n][2] ? 4 : 1, cv = document.createElement('canvas'); cv.width = cv.height = 256 * r; const g = cv.getContext('2d'); g.scale(r, r);   // 3e valeur = taille max en px de dessin (objet plus grand que le perso, ex. laisse)
   g.strokeStyle = INK_; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; SPR[n][1](g);
-  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2], bord: SPR[n][3] }; CACHE_.set(n, o); return o; } };
+  const o = { img: cv, w: SPR[n][0], h: SPR[n][0], max: SPR[n][2], bord: SPR[n][3], anse: ANSES[n] }; CACHE_.set(n, o); return o; } };
 `;
 
 const LIB = path.join(__dirname, '..', '..', 'etsi', 'anim3d', 'lib', 'toi2d.js');
@@ -335,8 +344,9 @@ async function main() {
     // quand la cible est à gauche. Le corps suit à 80 %, la tête mène, les yeux vont au bout (TOI : on voit qui regarde quoi).
     const o_ = P.orient ? P.orient[Math.min(f, P.orient.length - 1)] : null;
     const kO = o_ ? o_[0] : 0, dosO = o_ ? !!o_[1] : !!P.dos;
-    const bt = o_ ? Math.min(0.85, kO * 0.95) : (P.corps || 0);
-    const tn = o_ ? (kO < 0.06 ? 0 : Math.min(1, 0.35 + kO * 0.8)) : at(P.regard, t, 0);
+    const quatre = jk && !assis && at(jk, t, 'droit') === 'quatre';
+    const bt = quatre ? 0.85 : o_ ? Math.min(0.85, kO * 0.95) : (P.corps || 0);
+    const tn = quatre ? 0.9 : o_ ? (kO < 0.06 ? 0 : Math.min(1, 0.35 + kO * 0.8)) : at(P.regard, t, 0);
     // rythme (bpm) : la musique du piano fait bouger la tête et rebondir le corps (spectateurs qui vivent la scène)
     const bpm = P.rythme || 0, ph = bpm ? t * bpm / 60 * Math.PI * 2 + sd : 0;
     const bob = bpm ? Math.abs(Math.sin(ph / 2)) * -10 : 0;
@@ -349,6 +359,7 @@ async function main() {
       legs = { plie: Math.max(0, v[0] + 0.03 * Math.sin(t * 2.2 + sd)), decal: v[2] + 5 * Math.sin(t * 0.9 + sd * 2), ecart: v[3] }; bendJ = v[1] + 0.8 * Math.sin(t * 1.4 + sd);
       if (marche) { legs = { plie: 0, decal: 0, ecart: 1 }; bendJ = 5; }
       if (cours) { legs = { plie: 0.22, decal: 0, ecart: 1, foulee: 1.45 }; bendJ = 15; }
+      if (quatre) { legs = { plie: 0, decal: -120, ecart: 1, quatre: 1 }; bendJ = 78; }
       if (nj === 'saute') { const u = ((t - t0) / 0.5) % 1, h = Math.max(0, Math.sin((u - 0.22) / 0.56 * Math.PI)) * (u > 0.22 && u < 0.78 ? 1 : 0);   // saute de joie : s'accroupit, s'envole, retombe en pliant
         legs.plie = h > 0 ? 0.05 : 0.5 * Math.sin(Math.PI * (u >= 0.78 ? (u - 0.78) / 0.44 : 0.5 + u / 0.44)); g.translate(0, -h * 46); }
       if (nj === 'danse') { const w = (t - t0) * Math.PI * 2 * (P.rythme || 110) / 120; legs.decal = 22 * Math.sin(w); legs.plie = 0.18 + 0.16 * Math.abs(Math.cos(w)); bendJ = -5 * Math.sin(w); }

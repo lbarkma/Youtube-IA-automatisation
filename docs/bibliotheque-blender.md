@@ -197,6 +197,27 @@ tendre, action, triomphe). Les repères sont dans `exemples/peur/sons.py`, `2_so
 personnage d'un groupe placé entre la caméra et le héros → zone interdite dans le tirage des places ; duo de deux persos écartés →
 distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = mains en l'air → geste `volant`.
 
+## Longue « Vendre tes défauts » (29/12) : ce qui est réutilisable
+
+- Sacs qui pendent au bout du bras : `ANSES` dans `scripts/blender/cartes_toi.js` (poubelle, courses). Le héros garde le bras en bas (`repos`) et le sac pend à la main, il ne flotte plus à côté.
+
+| Décor | Fonction | Notes |
+|---|---|---|
+| Boutique aux bocaux | `decor_defauts.boutique(sc, trou=())` | étagères de bocaux à yeux, comptoir, balance, échelle ; `trou` = places laissées vides |
+| Palier d'immeuble | `decor_defauts.palier(sc, ouverte_toi, ouverte_adrien, avec_armoire)` | deux portes qui s'ouvrent (intérieur dessiné derrière, `_couloir`), escalier, armoire ; caméra à garder dans la pièce (x < 2,7 m, y < 2,5 m) |
+
+- **Bocaux** : `bocal(coul, pos, h)`, `bocal_vide`. **Créature** `retard` (`exemples/defauts/objets.py`) : le défaut qui sort de la bouche et tombe
+  dans le bocal ; `souffle_court`, `mot_proprio`, `rangees_billets`.
+- **Persos** : posture `~quatre` (à quatre pattes, de profil, marche avec `@a->b`), expression `gonfle` (joues gonflées),
+  `boots: 'chaussettes'` (rayées, orteil dans le trou).
+- **Œil derrière la porte** : trois boules aplaties sur l'œilleton, montrées à la fin du dernier plan.
+- **Voix d'un autre script** : `peur/0_bande.py rel sortie NOM_VOIX SCRIPT` ; **son** : `defauts/2_son.py` relance le mélange de « peur » avec
+  les chapitres et le `sons.py` du dossier (à copier pour la prochaine longue).
+- **Pièges** : une image posée derrière une porte doit être créée avant le groupe de la porte, sinon elle tourne avec ; une porte qui se ferme
+  devant un perso le coupe → la fermer dans un plan à part, sans lui.
+- **Miniature** : ChatGPT gratuit, UNE planche en référence (notre miniature « peur » pour le style, la boutique, la dame, la créature),
+  une seule image demandée : `assets/miniatures/defauts_reference.jpg` → `defauts.jpg`.
+
 ## Miniature d'une longue (27/12, « dernier humain »)
 
 - `exemples/dernier_humain/miniature/` : `1_image.py` (vrai décor, vrais persos, une image + une 2e passe des deux persos
