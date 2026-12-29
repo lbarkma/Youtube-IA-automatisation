@@ -12,6 +12,7 @@ name: Blender — scène faite main façon TOI (rendu en parallèle → montage 
 #  "montage_v": "montage_v.json",   # option : 2e montage, 9:16 (Shorts), à partir d'une autre caméra de la même scène → NAME_v.mp4
 #  "machines": 10,                  # option : jamais plus de 10 machines à la fois (20 par défaut), pour en laisser à un autre rendu
 #  "ech": 5, "debruit": "FAST",     # option : presque 2 fois plus rapide, écart invisible (comparé le 27/12) ; sans : 8 échantillons, HIGH
+#  "pct": 30,                       # option : images réduites (30 %), pour un contrôle rapide de beaucoup de plans avant le vrai rendu
 #  "sans_montage": true,            # option : seulement des images (un lot d'un long chapitre) ; le montage vient avec un dernier rendu "completer" + "base": [tous les lots]
 #  "completer": true,               # option, avec "base" : ne rend que les images de "rendus" absentes des runs de base (machine coupée en route)
 #  "base": 50703843584}    # option : reprend les images de ce run (ou d'une liste de runs, du plus ancien au plus récent) ; "rendus" ne liste alors que les plans refaits ([[a, b], [c, d]])
@@ -112,6 +113,7 @@ jobs:
           done
           export ECH=$(python3 -c "import json; print(json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('ech', 8))")
           export DEBRUIT=$(python3 -c "import json; print(json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('debruit', 'HIGH'))")
+          export PCT=$(python3 -c "import json; print(json.load(open('$GITHUB_WORKSPACE/.github/blender_scene.json')).get('pct', 100))")
           IFS=';' read -ra parts <<< "${{ matrix.morceau }}"
           for p in "${parts[@]}"; do
             cam="${p%%:*}"; fr="${p#*:}"

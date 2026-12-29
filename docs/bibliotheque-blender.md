@@ -171,6 +171,32 @@ Le schéma est dans `docs/regles-shorts-ifstorm.md`, « TikTok : une histoire av
 - Relire le DÉBUT et la FIN de chaque plan, pas seulement le milieu : un bras coupé par une porte ou un pilier devant la caméra n'apparaît souvent qu'à un bout.
 - Les plans s'écrivent dans l'ordre du temps dans `3_scene.py` (sinon « plans dans le désordre »).
 
+## Longue « Peur à toute la ville » (28/12) : ce qui est réutilisable
+
+**Écrire les plans d'une longue** : `scripts/blender/mise_en_scene.py`, UNE ligne par plan (notation en tête du fichier). 614 plans
+écrits en une journée. Tout est calé sur les mots : quand les vraies voix remplacent le minutage estimé, rien n'est à refaire.
+Toujours lancer `VERIF=1 python 3_scene.py A x` (têtes hors cadre ou cachées) avant de calculer une image.
+
+| Décors | Fonction | À savoir |
+|---|---|---|
+| Place de village (fontaine, mairie, boutiques, marché, guirlandes) | `decor_village.place(sc, heure, heures, marche=)` | jour, soir, nuit ; visible de tous les côtés ; horloge de la mairie à l'heure ; lampadaire qui s'éteint (`.etat`) |
+| Intérieurs du village | `decor_village_interieurs` : `poste`, `mairie`, `cuisine(chaud=, photo=)`, `chambre`, `coiffeur`, `boulangerie(four=, soir=)` | rend un dictionnaire de places (comptoir, porte, fenêtre…) |
+| Rue, incendie, parking, route, cabine de camion, entrées de maisons | `decor_village_rue` : `rue`, `feu`, `parking`, `route`, `cabine`, `entrees` | route et cabine défilent toutes seules |
+| Véhicules | `decor_vehicules` : `voiture`, `remorque`, `camion(texte=, cabine=)`, `velo`, `bus`, `rouler` | un objet vide à déplacer, places conducteur et selle |
+| Cour de nuit | `exemples/peur/objets.cour_mairie` | mur au nord, on filme depuis le sud |
+
+**Objets** (`exemples/peur/objets.py`) : enveloppes en tas ou en pluie (`neige`), billets, sac ouvert, table pliante, cageots, landau,
+guêpe, volet entrouvert, carton, diable, remorque qui se renverse (`verser`), rideau de fer, croissant, thé qui coule. `montrer`,
+`bouger` et `saute` les animent avec les mêmes instants que les plans.
+
+**Sons** : `sons_ville.py` ajoute 40 bruits (guêpe, poteau, papiers, moteur, klaxon, freins, fracas, ampoule, serrure, clochette…) et
+`musique(durée, humeurs)`, UN SEUL morceau pour toute la vidéo : même thème, l'humeur change à la mesure (leger, curieux, tension,
+tendre, action, triomphe). Les repères sont dans `exemples/peur/sons.py`, `2_son.py --essai` les vérifie tous.
+
+**Pièges trouvés** : fumée en boules = « rochers » → matière à bords doux ; façade et voiture de la même couleur = la voiture disparaît ;
+personnage d'un groupe placé entre la caméra et le héros → zone interdite dans le tirage des places ; duo de deux persos écartés →
+distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = mains en l'air → geste `volant`.
+
 ## Miniature d'une longue (27/12, « dernier humain »)
 
 - `exemples/dernier_humain/miniature/` : `1_image.py` (vrai décor, vrais persos, une image + une 2e passe des deux persos

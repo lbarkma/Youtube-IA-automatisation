@@ -1,0 +1,3831 @@
+{
+ "duration": 185.06,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Comme le maire l'a demandé, le dimanche soir, toute la ville fait la queue sur la place, avec mille euros par maison.",
+   "start": 0.0,
+   "end": 4.95,
+   "words": [
+    {
+     "word": "Comme",
+     "start": 0.0,
+     "end": 0.202
+    },
+    {
+     "word": "le",
+     "start": 0.202,
+     "end": 0.303
+    },
+    {
+     "word": "maire",
+     "start": 0.303,
+     "end": 0.484
+    },
+    {
+     "word": "l'a",
+     "start": 0.484,
+     "end": 0.585
+    },
+    {
+     "word": "demandé,",
+     "start": 0.585,
+     "end": 1.392
+    },
+    {
+     "word": "le",
+     "start": 1.392,
+     "end": 1.433
+    },
+    {
+     "word": "dimanche",
+     "start": 1.433,
+     "end": 1.735
+    },
+    {
+     "word": "soir,",
+     "start": 1.735,
+     "end": 2.26
+    },
+    {
+     "word": "toute",
+     "start": 2.26,
+     "end": 2.386
+    },
+    {
+     "word": "la",
+     "start": 2.386,
+     "end": 2.554
+    },
+    {
+     "word": "ville",
+     "start": 2.554,
+     "end": 2.722
+    },
+    {
+     "word": "fait",
+     "start": 2.722,
+     "end": 2.869
+    },
+    {
+     "word": "la",
+     "start": 2.869,
+     "end": 2.995
+    },
+    {
+     "word": "queue",
+     "start": 2.995,
+     "end": 3.1
+    },
+    {
+     "word": "sur",
+     "start": 3.1,
+     "end": 3.268
+    },
+    {
+     "word": "la",
+     "start": 3.268,
+     "end": 3.352
+    },
+    {
+     "word": "place,",
+     "start": 3.352,
+     "end": 3.776
+    },
+    {
+     "word": "avec",
+     "start": 3.776,
+     "end": 4.039
+    },
+    {
+     "word": "mille",
+     "start": 4.039,
+     "end": 4.353
+    },
+    {
+     "word": "euros",
+     "start": 4.353,
+     "end": 4.532
+    },
+    {
+     "word": "par",
+     "start": 4.532,
+     "end": 4.711
+    },
+    {
+     "word": "maison.",
+     "start": 4.711,
+     "end": 4.95
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Au bout de la file, le maire remplit un grand sac de sport. Derrière lui, il y a sa voiture, avec la remorque, et le moteur tourne déjà. À la dernière enveloppe, il s'en va.",
+   "start": 5.2,
+   "end": 12.93,
+   "words": [
+    {
+     "word": "Au",
+     "start": 5.2,
+     "end": 5.274
+    },
+    {
+     "word": "bout",
+     "start": 5.274,
+     "end": 5.379
+    },
+    {
+     "word": "de",
+     "start": 5.379,
+     "end": 5.464
+    },
+    {
+     "word": "la",
+     "start": 5.464,
+     "end": 5.591
+    },
+    {
+     "word": "file,",
+     "start": 5.591,
+     "end": 6.224
+    },
+    {
+     "word": "le",
+     "start": 6.224,
+     "end": 6.287
+    },
+    {
+     "word": "maire",
+     "start": 6.287,
+     "end": 6.54
+    },
+    {
+     "word": "remplit",
+     "start": 6.54,
+     "end": 6.878
+    },
+    {
+     "word": "un",
+     "start": 6.878,
+     "end": 6.984
+    },
+    {
+     "word": "grand",
+     "start": 6.984,
+     "end": 7.216
+    },
+    {
+     "word": "sac",
+     "start": 7.216,
+     "end": 7.427
+    },
+    {
+     "word": "de",
+     "start": 7.427,
+     "end": 7.554
+    },
+    {
+     "word": "sport.",
+     "start": 7.554,
+     "end": 7.956
+    },
+    {
+     "word": "Derrière",
+     "start": 7.956,
+     "end": 8.339
+    },
+    {
+     "word": "lui,",
+     "start": 8.339,
+     "end": 8.721
+    },
+    {
+     "word": "il",
+     "start": 8.721,
+     "end": 8.862
+    },
+    {
+     "word": "y",
+     "start": 8.862,
+     "end": 8.923
+    },
+    {
+     "word": "a",
+     "start": 8.923,
+     "end": 8.963
+    },
+    {
+     "word": "sa",
+     "start": 8.963,
+     "end": 9.064
+    },
+    {
+     "word": "voiture,",
+     "start": 9.064,
+     "end": 9.728
+    },
+    {
+     "word": "avec",
+     "start": 9.728,
+     "end": 9.809
+    },
+    {
+     "word": "la",
+     "start": 9.809,
+     "end": 9.93
+    },
+    {
+     "word": "remorque,",
+     "start": 9.93,
+     "end": 10.433
+    },
+    {
+     "word": "et",
+     "start": 10.433,
+     "end": 10.554
+    },
+    {
+     "word": "le",
+     "start": 10.554,
+     "end": 10.655
+    },
+    {
+     "word": "moteur",
+     "start": 10.655,
+     "end": 10.957
+    },
+    {
+     "word": "tourne",
+     "start": 10.957,
+     "end": 11.198
+    },
+    {
+     "word": "déjà.",
+     "start": 11.198,
+     "end": 11.472
+    },
+    {
+     "word": "À",
+     "start": 11.472,
+     "end": 11.66
+    },
+    {
+     "word": "la",
+     "start": 11.66,
+     "end": 11.754
+    },
+    {
+     "word": "dernière",
+     "start": 11.754,
+     "end": 11.961
+    },
+    {
+     "word": "enveloppe,",
+     "start": 11.961,
+     "end": 12.469
+    },
+    {
+     "word": "il",
+     "start": 12.469,
+     "end": 12.582
+    },
+    {
+     "word": "s'en",
+     "start": 12.582,
+     "end": 12.751
+    },
+    {
+     "word": "va.",
+     "start": 12.751,
+     "end": 12.93
+    }
+   ]
+  },
+  {
+   "who": "vasseur",
+   "text": "Merci, madame Rose. Je le lui envoie dès demain matin.",
+   "start": 13.18,
+   "end": 16.06,
+   "words": [
+    {
+     "word": "Merci,",
+     "start": 13.18,
+     "end": 13.561
+    },
+    {
+     "word": "madame",
+     "start": 13.561,
+     "end": 13.943
+    },
+    {
+     "word": "Rose.",
+     "start": 13.943,
+     "end": 14.509
+    },
+    {
+     "word": "Je",
+     "start": 14.509,
+     "end": 14.755
+    },
+    {
+     "word": "le",
+     "start": 14.755,
+     "end": 14.868
+    },
+    {
+     "word": "lui",
+     "start": 14.868,
+     "end": 14.982
+    },
+    {
+     "word": "envoie",
+     "start": 14.982,
+     "end": 15.284
+    },
+    {
+     "word": "dès",
+     "start": 15.284,
+     "end": 15.474
+    },
+    {
+     "word": "demain",
+     "start": 15.474,
+     "end": 15.72
+    },
+    {
+     "word": "matin.",
+     "start": 15.72,
+     "end": 16.06
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "C'est là que tu arrives. Tu marches lentement, tu ne souris pas, et la foule s'écarte devant toi.",
+   "start": 16.31,
+   "end": 21.01,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 16.31,
+     "end": 16.607
+    },
+    {
+     "word": "là",
+     "start": 16.607,
+     "end": 16.725
+    },
+    {
+     "word": "que",
+     "start": 16.725,
+     "end": 16.939
+    },
+    {
+     "word": "tu",
+     "start": 16.939,
+     "end": 17.081
+    },
+    {
+     "word": "arrives.",
+     "start": 17.081,
+     "end": 17.522
+    },
+    {
+     "word": "Tu",
+     "start": 17.522,
+     "end": 17.773
+    },
+    {
+     "word": "marches",
+     "start": 17.773,
+     "end": 18.096
+    },
+    {
+     "word": "lentement,",
+     "start": 18.096,
+     "end": 18.57
+    },
+    {
+     "word": "tu",
+     "start": 18.57,
+     "end": 18.837
+    },
+    {
+     "word": "ne",
+     "start": 18.837,
+     "end": 18.97
+    },
+    {
+     "word": "souris",
+     "start": 18.97,
+     "end": 19.437
+    },
+    {
+     "word": "pas,",
+     "start": 19.437,
+     "end": 19.507
+    },
+    {
+     "word": "et",
+     "start": 19.507,
+     "end": 19.921
+    },
+    {
+     "word": "la",
+     "start": 19.921,
+     "end": 20.028
+    },
+    {
+     "word": "foule",
+     "start": 20.028,
+     "end": 20.228
+    },
+    {
+     "word": "s'écarte",
+     "start": 20.228,
+     "end": 20.596
+    },
+    {
+     "word": "devant",
+     "start": 20.596,
+     "end": 20.765
+    },
+    {
+     "word": "toi.",
+     "start": 20.765,
+     "end": 21.01
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tout se passe très bien, jusqu'au lampadaire. Celui de lundi. Tu te le prends en plein dans l'épaule.",
+   "start": 21.26,
+   "end": 25.64,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 21.26,
+     "end": 21.335
+    },
+    {
+     "word": "se",
+     "start": 21.335,
+     "end": 21.464
+    },
+    {
+     "word": "passe",
+     "start": 21.464,
+     "end": 21.615
+    },
+    {
+     "word": "très",
+     "start": 21.615,
+     "end": 21.787
+    },
+    {
+     "word": "bien,",
+     "start": 21.787,
+     "end": 22.003
+    },
+    {
+     "word": "jusqu'au",
+     "start": 22.003,
+     "end": 22.734
+    },
+    {
+     "word": "lampadaire.",
+     "start": 22.734,
+     "end": 23.272
+    },
+    {
+     "word": "Celui",
+     "start": 23.272,
+     "end": 23.705
+    },
+    {
+     "word": "de",
+     "start": 23.705,
+     "end": 23.77
+    },
+    {
+     "word": "lundi.",
+     "start": 23.77,
+     "end": 24.095
+    },
+    {
+     "word": "Tu",
+     "start": 24.095,
+     "end": 24.349
+    },
+    {
+     "word": "te",
+     "start": 24.349,
+     "end": 24.422
+    },
+    {
+     "word": "le",
+     "start": 24.422,
+     "end": 24.495
+    },
+    {
+     "word": "prends",
+     "start": 24.495,
+     "end": 24.677
+    },
+    {
+     "word": "en",
+     "start": 24.677,
+     "end": 24.877
+    },
+    {
+     "word": "plein",
+     "start": 24.877,
+     "end": 25.186
+    },
+    {
+     "word": "dans",
+     "start": 25.186,
+     "end": 25.295
+    },
+    {
+     "word": "l'épaule.",
+     "start": 25.295,
+     "end": 25.64
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tout ton corps veut lui dire pardon, mais au premier rang, Inès secoue la tête.",
+   "start": 25.89,
+   "end": 29.86,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 25.89,
+     "end": 25.987
+    },
+    {
+     "word": "ton",
+     "start": 25.987,
+     "end": 26.224
+    },
+    {
+     "word": "corps",
+     "start": 26.224,
+     "end": 26.527
+    },
+    {
+     "word": "veut",
+     "start": 26.527,
+     "end": 26.742
+    },
+    {
+     "word": "lui",
+     "start": 26.742,
+     "end": 26.872
+    },
+    {
+     "word": "dire",
+     "start": 26.872,
+     "end": 27.088
+    },
+    {
+     "word": "pardon,",
+     "start": 27.088,
+     "end": 27.843
+    },
+    {
+     "word": "mais",
+     "start": 27.843,
+     "end": 28.061
+    },
+    {
+     "word": "au",
+     "start": 28.061,
+     "end": 28.189
+    },
+    {
+     "word": "premier",
+     "start": 28.189,
+     "end": 28.425
+    },
+    {
+     "word": "rang,",
+     "start": 28.425,
+     "end": 28.774
+    },
+    {
+     "word": "Inès",
+     "start": 28.774,
+     "end": 29.087
+    },
+    {
+     "word": "secoue",
+     "start": 29.087,
+     "end": 29.4
+    },
+    {
+     "word": "la",
+     "start": 29.4,
+     "end": 29.526
+    },
+    {
+     "word": "tête.",
+     "start": 29.526,
+     "end": 29.86
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors tu regardes le lampadaire sans rien dire. L'ampoule grésille, et elle s'éteint.",
+   "start": 30.11,
+   "end": 33.92,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 30.11,
+     "end": 30.319
+    },
+    {
+     "word": "tu",
+     "start": 30.319,
+     "end": 30.516
+    },
+    {
+     "word": "regardes",
+     "start": 30.516,
+     "end": 30.912
+    },
+    {
+     "word": "le",
+     "start": 30.912,
+     "end": 31.0
+    },
+    {
+     "word": "lampadaire",
+     "start": 31.0,
+     "end": 31.483
+    },
+    {
+     "word": "sans",
+     "start": 31.483,
+     "end": 31.703
+    },
+    {
+     "word": "rien",
+     "start": 31.703,
+     "end": 31.901
+    },
+    {
+     "word": "dire.",
+     "start": 31.901,
+     "end": 32.286
+    },
+    {
+     "word": "L'ampoule",
+     "start": 32.286,
+     "end": 32.923
+    },
+    {
+     "word": "grésille,",
+     "start": 32.923,
+     "end": 33.285
+    },
+    {
+     "word": "et",
+     "start": 33.285,
+     "end": 33.606
+    },
+    {
+     "word": "elle",
+     "start": 33.606,
+     "end": 33.692
+    },
+    {
+     "word": "s'éteint.",
+     "start": 33.692,
+     "end": 33.92
+    }
+   ]
+  },
+  {
+   "who": "marchand",
+   "text": "Il a tué le lampadaire…",
+   "start": 34.17,
+   "end": 35.65,
+   "words": [
+    {
+     "word": "Il",
+     "start": 34.17,
+     "end": 34.287
+    },
+    {
+     "word": "a",
+     "start": 34.287,
+     "end": 34.415
+    },
+    {
+     "word": "tué",
+     "start": 34.415,
+     "end": 34.756
+    },
+    {
+     "word": "le",
+     "start": 34.756,
+     "end": 34.905
+    },
+    {
+     "word": "lampadaire…",
+     "start": 34.905,
+     "end": 35.65
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Cet argent, il est pour qui ?",
+   "start": 35.9,
+   "end": 37.1,
+   "words": [
+    {
+     "word": "Cet",
+     "start": 35.9,
+     "end": 36.107
+    },
+    {
+     "word": "argent,",
+     "start": 36.107,
+     "end": 36.562
+    },
+    {
+     "word": "il",
+     "start": 36.562,
+     "end": 36.783
+    },
+    {
+     "word": "est",
+     "start": 36.783,
+     "end": 36.831
+    },
+    {
+     "word": "pour",
+     "start": 36.831,
+     "end": 36.91
+    },
+    {
+     "word": "qui ?",
+     "start": 36.91,
+     "end": 37.052
+    }
+   ]
+  },
+  {
+   "who": "vasseur",
+   "text": "Mais… pour vous. Pour votre père et vous.",
+   "start": 37.35,
+   "end": 39.75,
+   "words": [
+    {
+     "word": "Mais…",
+     "start": 37.35,
+     "end": 38.066
+    },
+    {
+     "word": "pour",
+     "start": 38.066,
+     "end": 38.536
+    },
+    {
+     "word": "vous.",
+     "start": 38.536,
+     "end": 38.634
+    },
+    {
+     "word": "Pour",
+     "start": 38.634,
+     "end": 38.971
+    },
+    {
+     "word": "votre",
+     "start": 38.971,
+     "end": 39.132
+    },
+    {
+     "word": "père",
+     "start": 39.132,
+     "end": 39.389
+    },
+    {
+     "word": "et",
+     "start": 39.389,
+     "end": 39.565
+    },
+    {
+     "word": "vous.",
+     "start": 39.565,
+     "end": 39.75
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Très bien. Donne.",
+   "start": 40.0,
+   "end": 40.88,
+   "words": [
+    {
+     "word": "Très",
+     "start": 40.0,
+     "end": 40.145
+    },
+    {
+     "word": "bien.",
+     "start": 40.145,
+     "end": 40.502
+    },
+    {
+     "word": "Donne.",
+     "start": 40.502,
+     "end": 40.88
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le maire regarde sa voiture, puis le sac. Il n'avait pas du tout prévu que tu viennes le chercher.",
+   "start": 41.13,
+   "end": 45.93,
+   "words": [
+    {
+     "word": "Le",
+     "start": 41.13,
+     "end": 41.465
+    },
+    {
+     "word": "maire",
+     "start": 41.465,
+     "end": 41.73
+    },
+    {
+     "word": "regarde",
+     "start": 41.73,
+     "end": 42.036
+    },
+    {
+     "word": "sa",
+     "start": 42.036,
+     "end": 42.199
+    },
+    {
+     "word": "voiture,",
+     "start": 42.199,
+     "end": 42.811
+    },
+    {
+     "word": "puis",
+     "start": 42.811,
+     "end": 42.994
+    },
+    {
+     "word": "le",
+     "start": 42.994,
+     "end": 43.137
+    },
+    {
+     "word": "sac.",
+     "start": 43.137,
+     "end": 43.626
+    },
+    {
+     "word": "Il",
+     "start": 43.626,
+     "end": 43.932
+    },
+    {
+     "word": "n'avait",
+     "start": 43.932,
+     "end": 44.156
+    },
+    {
+     "word": "pas",
+     "start": 44.156,
+     "end": 44.34
+    },
+    {
+     "word": "du",
+     "start": 44.34,
+     "end": 44.544
+    },
+    {
+     "word": "tout",
+     "start": 44.544,
+     "end": 44.727
+    },
+    {
+     "word": "prévu",
+     "start": 44.727,
+     "end": 45.094
+    },
+    {
+     "word": "que",
+     "start": 45.094,
+     "end": 45.196
+    },
+    {
+     "word": "tu",
+     "start": 45.196,
+     "end": 45.298
+    },
+    {
+     "word": "viennes",
+     "start": 45.298,
+     "end": 45.481
+    },
+    {
+     "word": "le",
+     "start": 45.481,
+     "end": 45.563
+    },
+    {
+     "word": "chercher.",
+     "start": 45.563,
+     "end": 45.93
+    }
+   ]
+  },
+  {
+   "who": "vasseur",
+   "text": "C'est que… je dois l'envoyer. Il faut que ça passe par la poste.",
+   "start": 46.18,
+   "end": 50.09,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 46.18,
+     "end": 46.572
+    },
+    {
+     "word": "que…",
+     "start": 46.572,
+     "end": 46.724
+    },
+    {
+     "word": "je",
+     "start": 46.724,
+     "end": 47.378
+    },
+    {
+     "word": "dois",
+     "start": 47.378,
+     "end": 47.639
+    },
+    {
+     "word": "l'envoyer.",
+     "start": 47.639,
+     "end": 48.38
+    },
+    {
+     "word": "Il",
+     "start": 48.38,
+     "end": 48.685
+    },
+    {
+     "word": "faut",
+     "start": 48.685,
+     "end": 48.925
+    },
+    {
+     "word": "que",
+     "start": 48.925,
+     "end": 49.077
+    },
+    {
+     "word": "ça",
+     "start": 49.077,
+     "end": 49.186
+    },
+    {
+     "word": "passe",
+     "start": 49.186,
+     "end": 49.382
+    },
+    {
+     "word": "par",
+     "start": 49.382,
+     "end": 49.534
+    },
+    {
+     "word": "la",
+     "start": 49.534,
+     "end": 49.643
+    },
+    {
+     "word": "poste.",
+     "start": 49.643,
+     "end": 50.09
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Je suis le facteur.",
+   "start": 50.34,
+   "end": 51.32,
+   "words": [
+    {
+     "word": "Je",
+     "start": 50.34,
+     "end": 50.461
+    },
+    {
+     "word": "suis",
+     "start": 50.461,
+     "end": 50.615
+    },
+    {
+     "word": "le",
+     "start": 50.615,
+     "end": 50.725
+    },
+    {
+     "word": "facteur.",
+     "start": 50.725,
+     "end": 51.32
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Toute la ville attend. S'il refuse, les gens vont comprendre que l'argent n'est pas pour Didier. Alors, très lentement, il te donne le sac.",
+   "start": 51.57,
+   "end": 57.77,
+   "words": [
+    {
+     "word": "Toute",
+     "start": 51.57,
+     "end": 51.812
+    },
+    {
+     "word": "la",
+     "start": 51.812,
+     "end": 52.004
+    },
+    {
+     "word": "ville",
+     "start": 52.004,
+     "end": 52.387
+    },
+    {
+     "word": "attend.",
+     "start": 52.387,
+     "end": 52.678
+    },
+    {
+     "word": "S'il",
+     "start": 52.678,
+     "end": 53.012
+    },
+    {
+     "word": "refuse,",
+     "start": 53.012,
+     "end": 53.837
+    },
+    {
+     "word": "les",
+     "start": 53.837,
+     "end": 53.936
+    },
+    {
+     "word": "gens",
+     "start": 53.936,
+     "end": 54.014
+    },
+    {
+     "word": "vont",
+     "start": 54.014,
+     "end": 54.171
+    },
+    {
+     "word": "comprendre",
+     "start": 54.171,
+     "end": 54.505
+    },
+    {
+     "word": "que",
+     "start": 54.505,
+     "end": 54.702
+    },
+    {
+     "word": "l'argent",
+     "start": 54.702,
+     "end": 54.977
+    },
+    {
+     "word": "n'est",
+     "start": 54.977,
+     "end": 55.134
+    },
+    {
+     "word": "pas",
+     "start": 55.134,
+     "end": 55.233
+    },
+    {
+     "word": "pour",
+     "start": 55.233,
+     "end": 55.409
+    },
+    {
+     "word": "Didier.",
+     "start": 55.409,
+     "end": 55.767
+    },
+    {
+     "word": "Alors,",
+     "start": 55.767,
+     "end": 56.253
+    },
+    {
+     "word": "très",
+     "start": 56.253,
+     "end": 56.444
+    },
+    {
+     "word": "lentement,",
+     "start": 56.444,
+     "end": 56.947
+    },
+    {
+     "word": "il",
+     "start": 56.947,
+     "end": 57.032
+    },
+    {
+     "word": "te",
+     "start": 57.032,
+     "end": 57.161
+    },
+    {
+     "word": "donne",
+     "start": 57.161,
+     "end": 57.332
+    },
+    {
+     "word": "le",
+     "start": 57.332,
+     "end": 57.503
+    },
+    {
+     "word": "sac.",
+     "start": 57.503,
+     "end": 57.77
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tu l'ouvres, et devant tout le monde, tu rends son enveloppe à madame Rose.",
+   "start": 58.02,
+   "end": 61.41,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 58.02,
+     "end": 58.112
+    },
+    {
+     "word": "l'ouvres,",
+     "start": 58.112,
+     "end": 58.503
+    },
+    {
+     "word": "et",
+     "start": 58.503,
+     "end": 58.811
+    },
+    {
+     "word": "devant",
+     "start": 58.811,
+     "end": 59.099
+    },
+    {
+     "word": "tout",
+     "start": 59.099,
+     "end": 59.283
+    },
+    {
+     "word": "le",
+     "start": 59.283,
+     "end": 59.407
+    },
+    {
+     "word": "monde,",
+     "start": 59.407,
+     "end": 59.838
+    },
+    {
+     "word": "tu",
+     "start": 59.838,
+     "end": 59.9
+    },
+    {
+     "word": "rends",
+     "start": 59.9,
+     "end": 60.229
+    },
+    {
+     "word": "son",
+     "start": 60.229,
+     "end": 60.29
+    },
+    {
+     "word": "enveloppe",
+     "start": 60.29,
+     "end": 60.701
+    },
+    {
+     "word": "à",
+     "start": 60.701,
+     "end": 60.824
+    },
+    {
+     "word": "madame",
+     "start": 60.824,
+     "end": 60.968
+    },
+    {
+     "word": "Rose.",
+     "start": 60.968,
+     "end": 61.41
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Tenez. Rallumez votre chauffage.",
+   "start": 61.66,
+   "end": 63.26,
+   "words": [
+    {
+     "word": "Tenez.",
+     "start": 61.66,
+     "end": 62.175
+    },
+    {
+     "word": "Rallumez",
+     "start": 62.175,
+     "end": 62.54
+    },
+    {
+     "word": "votre",
+     "start": 62.54,
+     "end": 62.669
+    },
+    {
+     "word": "chauffage.",
+     "start": 62.669,
+     "end": 63.26
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Et maintenant, je voudrais les autres. Les enveloppes des vingt dernières années. Elles sont où ?",
+   "start": 63.51,
+   "end": 67.13,
+   "words": [
+    {
+     "word": "Et",
+     "start": 63.51,
+     "end": 63.565
+    },
+    {
+     "word": "maintenant,",
+     "start": 63.565,
+     "end": 64.254
+    },
+    {
+     "word": "je",
+     "start": 64.254,
+     "end": 64.343
+    },
+    {
+     "word": "voudrais",
+     "start": 64.343,
+     "end": 64.61
+    },
+    {
+     "word": "les",
+     "start": 64.61,
+     "end": 64.765
+    },
+    {
+     "word": "autres.",
+     "start": 64.765,
+     "end": 65.102
+    },
+    {
+     "word": "Les",
+     "start": 65.102,
+     "end": 65.355
+    },
+    {
+     "word": "enveloppes",
+     "start": 65.355,
+     "end": 65.725
+    },
+    {
+     "word": "des",
+     "start": 65.725,
+     "end": 65.842
+    },
+    {
+     "word": "vingt",
+     "start": 65.842,
+     "end": 66.017
+    },
+    {
+     "word": "dernières",
+     "start": 66.017,
+     "end": 66.348
+    },
+    {
+     "word": "années.",
+     "start": 66.348,
+     "end": 66.598
+    },
+    {
+     "word": "Elles",
+     "start": 66.598,
+     "end": 66.766
+    },
+    {
+     "word": "sont",
+     "start": 66.766,
+     "end": 66.915
+    },
+    {
+     "word": "où ?",
+     "start": 66.915,
+     "end": 67.058
+    }
+   ]
+  },
+  {
+   "who": "vasseur",
+   "text": "Je… je les ai envoyées ! À Didier ! Tous les mois !",
+   "start": 67.38,
+   "end": 70.3,
+   "words": [
+    {
+     "word": "Je…",
+     "start": 67.38,
+     "end": 67.527
+    },
+    {
+     "word": "je",
+     "start": 67.527,
+     "end": 67.638
+    },
+    {
+     "word": "les",
+     "start": 67.638,
+     "end": 68.071
+    },
+    {
+     "word": "ai",
+     "start": 68.071,
+     "end": 68.186
+    },
+    {
+     "word": "envoyées !",
+     "start": 68.186,
+     "end": 68.561
+    },
+    {
+     "word": "À",
+     "start": 68.608,
+     "end": 69.041
+    },
+    {
+     "word": "Didier !",
+     "start": 69.041,
+     "end": 69.519
+    },
+    {
+     "word": "Tous",
+     "start": 69.598,
+     "end": 69.846
+    },
+    {
+     "word": "les",
+     "start": 69.846,
+     "end": 69.99
+    },
+    {
+     "word": "mois !",
+     "start": 69.99,
+     "end": 70.238
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Bizarre. Qu'est-ce qu'il y a dans la remorque ?",
+   "start": 70.55,
+   "end": 72.23,
+   "words": [
+    {
+     "word": "Bizarre.",
+     "start": 70.55,
+     "end": 71.219
+    },
+    {
+     "word": "Qu'est-ce",
+     "start": 71.219,
+     "end": 71.481
+    },
+    {
+     "word": "qu'il",
+     "start": 71.481,
+     "end": 71.631
+    },
+    {
+     "word": "y",
+     "start": 71.631,
+     "end": 71.668
+    },
+    {
+     "word": "a",
+     "start": 71.668,
+     "end": 71.724
+    },
+    {
+     "word": "dans",
+     "start": 71.724,
+     "end": 71.799
+    },
+    {
+     "word": "la",
+     "start": 71.799,
+     "end": 71.874
+    },
+    {
+     "word": "remorque ?",
+     "start": 71.874,
+     "end": 72.19
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tout le monde se tourne vers la remorque. Le maire n'essaie même pas de répondre, il saute dans sa voiture et il démarre.",
+   "start": 72.48,
+   "end": 77.51,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 72.48,
+     "end": 72.571
+    },
+    {
+     "word": "le",
+     "start": 72.571,
+     "end": 72.714
+    },
+    {
+     "word": "monde",
+     "start": 72.714,
+     "end": 72.836
+    },
+    {
+     "word": "se",
+     "start": 72.836,
+     "end": 72.999
+    },
+    {
+     "word": "tourne",
+     "start": 72.999,
+     "end": 73.284
+    },
+    {
+     "word": "vers",
+     "start": 73.284,
+     "end": 73.386
+    },
+    {
+     "word": "la",
+     "start": 73.386,
+     "end": 73.529
+    },
+    {
+     "word": "remorque.",
+     "start": 73.529,
+     "end": 74.058
+    },
+    {
+     "word": "Le",
+     "start": 74.058,
+     "end": 74.302
+    },
+    {
+     "word": "maire",
+     "start": 74.302,
+     "end": 74.506
+    },
+    {
+     "word": "n'essaie",
+     "start": 74.506,
+     "end": 74.812
+    },
+    {
+     "word": "même",
+     "start": 74.812,
+     "end": 74.995
+    },
+    {
+     "word": "pas",
+     "start": 74.995,
+     "end": 75.178
+    },
+    {
+     "word": "de",
+     "start": 75.178,
+     "end": 75.28
+    },
+    {
+     "word": "répondre,",
+     "start": 75.28,
+     "end": 75.85
+    },
+    {
+     "word": "il",
+     "start": 75.85,
+     "end": 75.952
+    },
+    {
+     "word": "saute",
+     "start": 75.952,
+     "end": 76.176
+    },
+    {
+     "word": "dans",
+     "start": 76.176,
+     "end": 76.298
+    },
+    {
+     "word": "sa",
+     "start": 76.298,
+     "end": 76.441
+    },
+    {
+     "word": "voiture",
+     "start": 76.441,
+     "end": 76.746
+    },
+    {
+     "word": "et",
+     "start": 76.746,
+     "end": 76.97
+    },
+    {
+     "word": "il",
+     "start": 76.97,
+     "end": 77.113
+    },
+    {
+     "word": "démarre.",
+     "start": 77.113,
+     "end": 77.51
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais au bout de la rue, il y a deux énormes phares. C'est un camion de trente-huit tonnes, et il prend toute la largeur.",
+   "start": 77.76,
+   "end": 83.06,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 77.76,
+     "end": 77.877
+    },
+    {
+     "word": "au",
+     "start": 77.877,
+     "end": 78.025
+    },
+    {
+     "word": "bout",
+     "start": 78.025,
+     "end": 78.132
+    },
+    {
+     "word": "de",
+     "start": 78.132,
+     "end": 78.259
+    },
+    {
+     "word": "la",
+     "start": 78.259,
+     "end": 78.365
+    },
+    {
+     "word": "rue,",
+     "start": 78.365,
+     "end": 78.875
+    },
+    {
+     "word": "il",
+     "start": 78.875,
+     "end": 78.918
+    },
+    {
+     "word": "y",
+     "start": 78.918,
+     "end": 79.045
+    },
+    {
+     "word": "a",
+     "start": 79.045,
+     "end": 79.13
+    },
+    {
+     "word": "deux",
+     "start": 79.13,
+     "end": 79.343
+    },
+    {
+     "word": "énormes",
+     "start": 79.343,
+     "end": 80.022
+    },
+    {
+     "word": "phares.",
+     "start": 80.022,
+     "end": 80.37
+    },
+    {
+     "word": "C'est",
+     "start": 80.37,
+     "end": 80.643
+    },
+    {
+     "word": "un",
+     "start": 80.643,
+     "end": 80.721
+    },
+    {
+     "word": "camion",
+     "start": 80.721,
+     "end": 80.975
+    },
+    {
+     "word": "de",
+     "start": 80.975,
+     "end": 81.08
+    },
+    {
+     "word": "trente-huit",
+     "start": 81.08,
+     "end": 81.501
+    },
+    {
+     "word": "tonnes,",
+     "start": 81.501,
+     "end": 81.774
+    },
+    {
+     "word": "et",
+     "start": 81.774,
+     "end": 82.028
+    },
+    {
+     "word": "il",
+     "start": 82.028,
+     "end": 82.145
+    },
+    {
+     "word": "prend",
+     "start": 82.145,
+     "end": 82.34
+    },
+    {
+     "word": "toute",
+     "start": 82.34,
+     "end": 82.613
+    },
+    {
+     "word": "la",
+     "start": 82.613,
+     "end": 82.75
+    },
+    {
+     "word": "largeur.",
+     "start": 82.75,
+     "end": 83.06
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le maire freine de toutes ses forces. La voiture s'arrête, sauf que la remorque, elle, continue.",
+   "start": 83.31,
+   "end": 87.72,
+   "words": [
+    {
+     "word": "Le",
+     "start": 83.31,
+     "end": 83.467
+    },
+    {
+     "word": "maire",
+     "start": 83.467,
+     "end": 83.76
+    },
+    {
+     "word": "freine",
+     "start": 83.76,
+     "end": 84.011
+    },
+    {
+     "word": "de",
+     "start": 84.011,
+     "end": 84.179
+    },
+    {
+     "word": "toutes",
+     "start": 84.179,
+     "end": 84.409
+    },
+    {
+     "word": "ses",
+     "start": 84.409,
+     "end": 84.576
+    },
+    {
+     "word": "forces.",
+     "start": 84.576,
+     "end": 85.1
+    },
+    {
+     "word": "La",
+     "start": 85.1,
+     "end": 85.26
+    },
+    {
+     "word": "voiture",
+     "start": 85.26,
+     "end": 85.481
+    },
+    {
+     "word": "s'arrête,",
+     "start": 85.481,
+     "end": 85.983
+    },
+    {
+     "word": "sauf",
+     "start": 85.983,
+     "end": 86.244
+    },
+    {
+     "word": "que",
+     "start": 86.244,
+     "end": 86.345
+    },
+    {
+     "word": "la",
+     "start": 86.345,
+     "end": 86.425
+    },
+    {
+     "word": "remorque,",
+     "start": 86.425,
+     "end": 86.806
+    },
+    {
+     "word": "elle,",
+     "start": 86.806,
+     "end": 87.228
+    },
+    {
+     "word": "continue.",
+     "start": 87.228,
+     "end": 87.72
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle se renverse, et d'un seul coup, il neige des enveloppes sur toute la place.",
+   "start": 87.97,
+   "end": 91.88,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 87.97,
+     "end": 88.164
+    },
+    {
+     "word": "se",
+     "start": 88.164,
+     "end": 88.329
+    },
+    {
+     "word": "renverse,",
+     "start": 88.329,
+     "end": 88.881
+    },
+    {
+     "word": "et",
+     "start": 88.881,
+     "end": 89.126
+    },
+    {
+     "word": "d'un",
+     "start": 89.126,
+     "end": 89.352
+    },
+    {
+     "word": "seul",
+     "start": 89.352,
+     "end": 89.536
+    },
+    {
+     "word": "coup,",
+     "start": 89.536,
+     "end": 90.007
+    },
+    {
+     "word": "il",
+     "start": 90.007,
+     "end": 90.109
+    },
+    {
+     "word": "neige",
+     "start": 90.109,
+     "end": 90.416
+    },
+    {
+     "word": "des",
+     "start": 90.416,
+     "end": 90.518
+    },
+    {
+     "word": "enveloppes",
+     "start": 90.518,
+     "end": 90.928
+    },
+    {
+     "word": "sur",
+     "start": 90.928,
+     "end": 91.092
+    },
+    {
+     "word": "toute",
+     "start": 91.092,
+     "end": 91.337
+    },
+    {
+     "word": "la",
+     "start": 91.337,
+     "end": 91.481
+    },
+    {
+     "word": "place.",
+     "start": 91.481,
+     "end": 91.88
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Pour Lui »… « Pour Lui »… Il y a marqué « Pour Lui » partout !",
+   "start": 92.13,
+   "end": 95.12,
+   "words": [
+    {
+     "word": "Pour",
+     "start": 92.152,
+     "end": 92.241
+    },
+    {
+     "word": "Lui »… «",
+     "start": 92.241,
+     "end": 92.475
+    },
+    {
+     "word": "Pour",
+     "start": 92.669,
+     "end": 92.82
+    },
+    {
+     "word": "Lui »…",
+     "start": 92.82,
+     "end": 92.85
+    },
+    {
+     "word": "Il",
+     "start": 92.87,
+     "end": 93.28
+    },
+    {
+     "word": "y",
+     "start": 93.28,
+     "end": 93.362
+    },
+    {
+     "word": "a",
+     "start": 93.362,
+     "end": 93.42
+    },
+    {
+     "word": "marqué «",
+     "start": 93.42,
+     "end": 93.71
+    },
+    {
+     "word": "Pour",
+     "start": 93.776,
+     "end": 94.039
+    },
+    {
+     "word": "Lui »",
+     "start": 94.039,
+     "end": 94.244
+    },
+    {
+     "word": "partout !",
+     "start": 94.312,
+     "end": 95.019
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Sandrine en ramasse une. Elle est pleine de farine.",
+   "start": 95.37,
+   "end": 97.6,
+   "words": [
+    {
+     "word": "Sandrine",
+     "start": 95.37,
+     "end": 95.729
+    },
+    {
+     "word": "en",
+     "start": 95.729,
+     "end": 95.85
+    },
+    {
+     "word": "ramasse",
+     "start": 95.85,
+     "end": 96.318
+    },
+    {
+     "word": "une.",
+     "start": 96.318,
+     "end": 96.53
+    },
+    {
+     "word": "Elle",
+     "start": 96.53,
+     "end": 96.766
+    },
+    {
+     "word": "est",
+     "start": 96.766,
+     "end": 96.874
+    },
+    {
+     "word": "pleine",
+     "start": 96.874,
+     "end": 97.146
+    },
+    {
+     "word": "de",
+     "start": 97.146,
+     "end": 97.255
+    },
+    {
+     "word": "farine.",
+     "start": 97.255,
+     "end": 97.6
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "C'est la mienne. Elle date de Noël, il y a trois ans. Il ne l'a jamais envoyée.",
+   "start": 97.85,
+   "end": 101.7,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 97.85,
+     "end": 98.145
+    },
+    {
+     "word": "la",
+     "start": 98.145,
+     "end": 98.274
+    },
+    {
+     "word": "mienne.",
+     "start": 98.274,
+     "end": 98.86
+    },
+    {
+     "word": "Elle",
+     "start": 98.86,
+     "end": 99.216
+    },
+    {
+     "word": "date",
+     "start": 99.216,
+     "end": 99.395
+    },
+    {
+     "word": "de",
+     "start": 99.395,
+     "end": 99.513
+    },
+    {
+     "word": "Noël,",
+     "start": 99.513,
+     "end": 100.028
+    },
+    {
+     "word": "il",
+     "start": 100.028,
+     "end": 100.127
+    },
+    {
+     "word": "y",
+     "start": 100.127,
+     "end": 100.187
+    },
+    {
+     "word": "a",
+     "start": 100.187,
+     "end": 100.286
+    },
+    {
+     "word": "trois",
+     "start": 100.286,
+     "end": 100.424
+    },
+    {
+     "word": "ans.",
+     "start": 100.424,
+     "end": 100.61
+    },
+    {
+     "word": "Il",
+     "start": 100.61,
+     "end": 100.871
+    },
+    {
+     "word": "ne",
+     "start": 100.871,
+     "end": 100.959
+    },
+    {
+     "word": "l'a",
+     "start": 100.959,
+     "end": 101.063
+    },
+    {
+     "word": "jamais",
+     "start": 101.063,
+     "end": 101.307
+    },
+    {
+     "word": "envoyée.",
+     "start": 101.307,
+     "end": 101.7
+    }
+   ]
+  },
+  {
+   "who": "rose",
+   "text": "Alors il est où, mon chauffage ? Dans sa remorque ?",
+   "start": 101.95,
+   "end": 104.27,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 101.95,
+     "end": 102.115
+    },
+    {
+     "word": "il",
+     "start": 102.115,
+     "end": 102.336
+    },
+    {
+     "word": "est",
+     "start": 102.336,
+     "end": 102.424
+    },
+    {
+     "word": "où,",
+     "start": 102.424,
+     "end": 102.645
+    },
+    {
+     "word": "mon",
+     "start": 102.645,
+     "end": 102.866
+    },
+    {
+     "word": "chauffage ?",
+     "start": 102.866,
+     "end": 103.409
+    },
+    {
+     "word": "Dans",
+     "start": 103.47,
+     "end": 103.693
+    },
+    {
+     "word": "sa",
+     "start": 103.693,
+     "end": 103.842
+    },
+    {
+     "word": "remorque ?",
+     "start": 103.842,
+     "end": 104.222
+    }
+   ]
+  },
+  {
+   "who": "vasseur",
+   "text": "Attendez ! C'est quand même Didier qui a mis le feu ! Et il est là ! Il est dans le camion !",
+   "start": 104.52,
+   "end": 108.47,
+   "words": [
+    {
+     "word": "Attendez !",
+     "start": 104.52,
+     "end": 104.993
+    },
+    {
+     "word": "C'est",
+     "start": 105.053,
+     "end": 105.258
+    },
+    {
+     "word": "quand",
+     "start": 105.258,
+     "end": 105.347
+    },
+    {
+     "word": "même",
+     "start": 105.347,
+     "end": 105.458
+    },
+    {
+     "word": "Didier",
+     "start": 105.458,
+     "end": 105.924
+    },
+    {
+     "word": "qui",
+     "start": 105.924,
+     "end": 106.057
+    },
+    {
+     "word": "a",
+     "start": 106.057,
+     "end": 106.19
+    },
+    {
+     "word": "mis",
+     "start": 106.19,
+     "end": 106.279
+    },
+    {
+     "word": "le",
+     "start": 106.279,
+     "end": 106.346
+    },
+    {
+     "word": "feu !",
+     "start": 106.346,
+     "end": 106.679
+    },
+    {
+     "word": "Et",
+     "start": 106.79,
+     "end": 106.974
+    },
+    {
+     "word": "il",
+     "start": 106.974,
+     "end": 107.118
+    },
+    {
+     "word": "est",
+     "start": 107.118,
+     "end": 107.22
+    },
+    {
+     "word": "là !",
+     "start": 107.22,
+     "end": 107.493
+    },
+    {
+     "word": "Il",
+     "start": 107.63,
+     "end": 107.773
+    },
+    {
+     "word": "est",
+     "start": 107.773,
+     "end": 107.855
+    },
+    {
+     "word": "dans",
+     "start": 107.855,
+     "end": 107.937
+    },
+    {
+     "word": "le",
+     "start": 107.937,
+     "end": 108.019
+    },
+    {
+     "word": "camion !",
+     "start": 108.019,
+     "end": 108.405
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "La portière du camion s'ouvre, et toute la ville recule. Dans la lumière, on voit une silhouette d'un mètre quatre-vingt-dix, et des pompons.",
+   "start": 108.72,
+   "end": 114.81,
+   "words": [
+    {
+     "word": "La",
+     "start": 108.72,
+     "end": 108.818
+    },
+    {
+     "word": "portière",
+     "start": 108.818,
+     "end": 109.191
+    },
+    {
+     "word": "du",
+     "start": 109.191,
+     "end": 109.301
+    },
+    {
+     "word": "camion",
+     "start": 109.301,
+     "end": 109.564
+    },
+    {
+     "word": "s'ouvre,",
+     "start": 109.564,
+     "end": 110.046
+    },
+    {
+     "word": "et",
+     "start": 110.046,
+     "end": 110.441
+    },
+    {
+     "word": "toute",
+     "start": 110.441,
+     "end": 110.726
+    },
+    {
+     "word": "la",
+     "start": 110.726,
+     "end": 110.901
+    },
+    {
+     "word": "ville",
+     "start": 110.901,
+     "end": 111.032
+    },
+    {
+     "word": "recule.",
+     "start": 111.032,
+     "end": 111.5
+    },
+    {
+     "word": "Dans",
+     "start": 111.5,
+     "end": 111.852
+    },
+    {
+     "word": "la",
+     "start": 111.852,
+     "end": 111.955
+    },
+    {
+     "word": "lumière,",
+     "start": 111.955,
+     "end": 112.534
+    },
+    {
+     "word": "on",
+     "start": 112.534,
+     "end": 112.741
+    },
+    {
+     "word": "voit",
+     "start": 112.741,
+     "end": 112.866
+    },
+    {
+     "word": "une",
+     "start": 112.866,
+     "end": 112.99
+    },
+    {
+     "word": "silhouette",
+     "start": 112.99,
+     "end": 113.342
+    },
+    {
+     "word": "d'un",
+     "start": 113.342,
+     "end": 113.611
+    },
+    {
+     "word": "mètre",
+     "start": 113.611,
+     "end": 113.859
+    },
+    {
+     "word": "quatre-vingt-dix,",
+     "start": 113.859,
+     "end": 114.33
+    },
+    {
+     "word": "et",
+     "start": 114.33,
+     "end": 114.582
+    },
+    {
+     "word": "des",
+     "start": 114.582,
+     "end": 114.658
+    },
+    {
+     "word": "pompons.",
+     "start": 114.658,
+     "end": 114.81
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "Bonsoir… Je viens juste chercher mon fils. Je touche à rien.",
+   "start": 115.06,
+   "end": 118.47,
+   "words": [
+    {
+     "word": "Bonsoir…",
+     "start": 115.06,
+     "end": 116.0
+    },
+    {
+     "word": "Je",
+     "start": 116.0,
+     "end": 116.108
+    },
+    {
+     "word": "viens",
+     "start": 116.108,
+     "end": 116.302
+    },
+    {
+     "word": "juste",
+     "start": 116.302,
+     "end": 116.604
+    },
+    {
+     "word": "chercher",
+     "start": 116.604,
+     "end": 116.927
+    },
+    {
+     "word": "mon",
+     "start": 116.927,
+     "end": 117.143
+    },
+    {
+     "word": "fils.",
+     "start": 117.143,
+     "end": 117.725
+    },
+    {
+     "word": "Je",
+     "start": 117.725,
+     "end": 117.941
+    },
+    {
+     "word": "touche",
+     "start": 117.941,
+     "end": 118.2
+    },
+    {
+     "word": "à",
+     "start": 118.2,
+     "end": 118.286
+    },
+    {
+     "word": "rien.",
+     "start": 118.286,
+     "end": 118.47
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "C'est l'homme qui terrorise Valbrume depuis vingt ans. Et de tous les gens qui tremblent sur cette place, c'est lui qui tremble le plus.",
+   "start": 118.72,
+   "end": 124.84,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 118.72,
+     "end": 119.049
+    },
+    {
+     "word": "l'homme",
+     "start": 119.049,
+     "end": 119.249
+    },
+    {
+     "word": "qui",
+     "start": 119.249,
+     "end": 119.388
+    },
+    {
+     "word": "terrorise",
+     "start": 119.388,
+     "end": 119.867
+    },
+    {
+     "word": "Valbrume",
+     "start": 119.867,
+     "end": 120.246
+    },
+    {
+     "word": "depuis",
+     "start": 120.246,
+     "end": 120.526
+    },
+    {
+     "word": "vingt",
+     "start": 120.526,
+     "end": 120.765
+    },
+    {
+     "word": "ans.",
+     "start": 120.765,
+     "end": 121.204
+    },
+    {
+     "word": "Et",
+     "start": 121.204,
+     "end": 121.544
+    },
+    {
+     "word": "de",
+     "start": 121.544,
+     "end": 121.663
+    },
+    {
+     "word": "tous",
+     "start": 121.663,
+     "end": 121.843
+    },
+    {
+     "word": "les",
+     "start": 121.843,
+     "end": 121.983
+    },
+    {
+     "word": "gens",
+     "start": 121.983,
+     "end": 122.123
+    },
+    {
+     "word": "qui",
+     "start": 122.123,
+     "end": 122.242
+    },
+    {
+     "word": "tremblent",
+     "start": 122.242,
+     "end": 122.582
+    },
+    {
+     "word": "sur",
+     "start": 122.582,
+     "end": 122.681
+    },
+    {
+     "word": "cette",
+     "start": 122.681,
+     "end": 122.841
+    },
+    {
+     "word": "place,",
+     "start": 122.841,
+     "end": 123.44
+    },
+    {
+     "word": "c'est",
+     "start": 123.44,
+     "end": 123.612
+    },
+    {
+     "word": "lui",
+     "start": 123.612,
+     "end": 123.806
+    },
+    {
+     "word": "qui",
+     "start": 123.806,
+     "end": 124.0
+    },
+    {
+     "word": "tremble",
+     "start": 124.0,
+     "end": 124.323
+    },
+    {
+     "word": "le",
+     "start": 124.323,
+     "end": 124.452
+    },
+    {
+     "word": "plus.",
+     "start": 124.452,
+     "end": 124.84
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il recule pour laisser passer madame Rose, et il se cogne dans la porte de la boulangerie.",
+   "start": 125.09,
+   "end": 129.1,
+   "words": [
+    {
+     "word": "Il",
+     "start": 125.09,
+     "end": 125.345
+    },
+    {
+     "word": "recule",
+     "start": 125.345,
+     "end": 125.713
+    },
+    {
+     "word": "pour",
+     "start": 125.713,
+     "end": 125.856
+    },
+    {
+     "word": "laisser",
+     "start": 125.856,
+     "end": 126.081
+    },
+    {
+     "word": "passer",
+     "start": 126.081,
+     "end": 126.388
+    },
+    {
+     "word": "madame",
+     "start": 126.388,
+     "end": 126.531
+    },
+    {
+     "word": "Rose,",
+     "start": 126.531,
+     "end": 126.879
+    },
+    {
+     "word": "et",
+     "start": 126.879,
+     "end": 127.289
+    },
+    {
+     "word": "il",
+     "start": 127.289,
+     "end": 127.432
+    },
+    {
+     "word": "se",
+     "start": 127.432,
+     "end": 127.718
+    },
+    {
+     "word": "cogne",
+     "start": 127.718,
+     "end": 127.923
+    },
+    {
+     "word": "dans",
+     "start": 127.923,
+     "end": 128.005
+    },
+    {
+     "word": "la",
+     "start": 128.005,
+     "end": 128.128
+    },
+    {
+     "word": "porte",
+     "start": 128.128,
+     "end": 128.353
+    },
+    {
+     "word": "de",
+     "start": 128.353,
+     "end": 128.476
+    },
+    {
+     "word": "la",
+     "start": 128.476,
+     "end": 128.598
+    },
+    {
+     "word": "boulangerie.",
+     "start": 128.598,
+     "end": 129.1
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "Oh, pardon.",
+   "start": 129.35,
+   "end": 130.22,
+   "words": [
+    {
+     "word": "Oh,",
+     "start": 129.35,
+     "end": 129.739
+    },
+    {
+     "word": "pardon.",
+     "start": 129.739,
+     "end": 130.22
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Derrière lui, l'enveloppe tombe des mains de Sandrine.",
+   "start": 130.47,
+   "end": 133.12,
+   "words": [
+    {
+     "word": "Derrière",
+     "start": 130.47,
+     "end": 130.853
+    },
+    {
+     "word": "lui,",
+     "start": 130.853,
+     "end": 131.391
+    },
+    {
+     "word": "l'enveloppe",
+     "start": 131.391,
+     "end": 131.846
+    },
+    {
+     "word": "tombe",
+     "start": 131.846,
+     "end": 132.219
+    },
+    {
+     "word": "des",
+     "start": 132.219,
+     "end": 132.323
+    },
+    {
+     "word": "mains",
+     "start": 132.323,
+     "end": 132.468
+    },
+    {
+     "word": "de",
+     "start": 132.468,
+     "end": 132.592
+    },
+    {
+     "word": "Sandrine.",
+     "start": 132.592,
+     "end": 133.12
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "Redites-le.",
+   "start": 133.37,
+   "end": 134.86,
+   "words": [
+    {
+     "word": "Redites-le.",
+     "start": 133.37,
+     "end": 134.86
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "J'ai rien cassé, madame, je vous jure. Cette fois, j'ai rien cassé.",
+   "start": 135.11,
+   "end": 138.54,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 135.11,
+     "end": 135.325
+    },
+    {
+     "word": "rien",
+     "start": 135.325,
+     "end": 135.469
+    },
+    {
+     "word": "cassé,",
+     "start": 135.469,
+     "end": 135.88
+    },
+    {
+     "word": "madame,",
+     "start": 135.88,
+     "end": 136.27
+    },
+    {
+     "word": "je",
+     "start": 136.27,
+     "end": 136.332
+    },
+    {
+     "word": "vous",
+     "start": 136.332,
+     "end": 136.496
+    },
+    {
+     "word": "jure.",
+     "start": 136.496,
+     "end": 137.092
+    },
+    {
+     "word": "Cette",
+     "start": 137.092,
+     "end": 137.318
+    },
+    {
+     "word": "fois,",
+     "start": 137.318,
+     "end": 137.708
+    },
+    {
+     "word": "j'ai",
+     "start": 137.708,
+     "end": 137.954
+    },
+    {
+     "word": "rien",
+     "start": 137.954,
+     "end": 138.16
+    },
+    {
+     "word": "cassé.",
+     "start": 138.16,
+     "end": 138.54
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "Ce que vous avez dit. À la porte.",
+   "start": 138.79,
+   "end": 141.35,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 138.79,
+     "end": 139.048
+    },
+    {
+     "word": "que",
+     "start": 139.048,
+     "end": 139.193
+    },
+    {
+     "word": "vous",
+     "start": 139.193,
+     "end": 139.38
+    },
+    {
+     "word": "avez",
+     "start": 139.38,
+     "end": 139.587
+    },
+    {
+     "word": "dit.",
+     "start": 139.587,
+     "end": 139.794
+    },
+    {
+     "word": "À",
+     "start": 139.794,
+     "end": 140.728
+    },
+    {
+     "word": "la",
+     "start": 140.728,
+     "end": 140.852
+    },
+    {
+     "word": "porte.",
+     "start": 140.852,
+     "end": 141.35
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "…Pardon ?",
+   "start": 141.6,
+   "end": 142.08,
+   "words": [
+    {
+     "word": "…Pardon ?",
+     "start": 141.6,
+     "end": 142.02
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle ferme les yeux. C'est la voix qu'elle a entendue dans le feu, il y a vingt ans.",
+   "start": 142.33,
+   "end": 145.47,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 142.33,
+     "end": 142.486
+    },
+    {
+     "word": "ferme",
+     "start": 142.486,
+     "end": 142.87
+    },
+    {
+     "word": "les",
+     "start": 142.87,
+     "end": 142.967
+    },
+    {
+     "word": "yeux.",
+     "start": 142.967,
+     "end": 143.42
+    },
+    {
+     "word": "C'est",
+     "start": 143.42,
+     "end": 143.791
+    },
+    {
+     "word": "la",
+     "start": 143.791,
+     "end": 143.853
+    },
+    {
+     "word": "voix",
+     "start": 143.853,
+     "end": 144.019
+    },
+    {
+     "word": "qu'elle",
+     "start": 144.019,
+     "end": 144.205
+    },
+    {
+     "word": "a",
+     "start": 144.205,
+     "end": 144.308
+    },
+    {
+     "word": "entendue",
+     "start": 144.308,
+     "end": 144.576
+    },
+    {
+     "word": "dans",
+     "start": 144.576,
+     "end": 144.68
+    },
+    {
+     "word": "le",
+     "start": 144.68,
+     "end": 144.762
+    },
+    {
+     "word": "feu,",
+     "start": 144.762,
+     "end": 144.89
+    },
+    {
+     "word": "il",
+     "start": 144.89,
+     "end": 145.149
+    },
+    {
+     "word": "y",
+     "start": 145.149,
+     "end": 145.195
+    },
+    {
+     "word": "a",
+     "start": 145.195,
+     "end": 145.233
+    },
+    {
+     "word": "vingt",
+     "start": 145.233,
+     "end": 145.348
+    },
+    {
+     "word": "ans.",
+     "start": 145.348,
+     "end": 145.47
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "C'était lui.",
+   "start": 145.72,
+   "end": 146.59,
+   "words": [
+    {
+     "word": "C'était",
+     "start": 145.72,
+     "end": 146.065
+    },
+    {
+     "word": "lui.",
+     "start": 146.065,
+     "end": 146.59
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "Vingt ans que je te donne du pain. Je ne t'ai jamais entendu dire pardon une seule fois.",
+   "start": 146.84,
+   "end": 151.17,
+   "words": [
+    {
+     "word": "Vingt",
+     "start": 146.84,
+     "end": 147.217
+    },
+    {
+     "word": "ans",
+     "start": 147.217,
+     "end": 147.38
+    },
+    {
+     "word": "que",
+     "start": 147.38,
+     "end": 147.564
+    },
+    {
+     "word": "je",
+     "start": 147.564,
+     "end": 147.646
+    },
+    {
+     "word": "te",
+     "start": 147.646,
+     "end": 147.748
+    },
+    {
+     "word": "donne",
+     "start": 147.748,
+     "end": 147.952
+    },
+    {
+     "word": "du",
+     "start": 147.952,
+     "end": 148.115
+    },
+    {
+     "word": "pain.",
+     "start": 148.115,
+     "end": 148.647
+    },
+    {
+     "word": "Je",
+     "start": 148.647,
+     "end": 148.973
+    },
+    {
+     "word": "ne",
+     "start": 148.973,
+     "end": 149.035
+    },
+    {
+     "word": "t'ai",
+     "start": 149.035,
+     "end": 149.198
+    },
+    {
+     "word": "jamais",
+     "start": 149.198,
+     "end": 149.505
+    },
+    {
+     "word": "entendu",
+     "start": 149.505,
+     "end": 149.811
+    },
+    {
+     "word": "dire",
+     "start": 149.811,
+     "end": 150.036
+    },
+    {
+     "word": "pardon",
+     "start": 150.036,
+     "end": 150.363
+    },
+    {
+     "word": "une",
+     "start": 150.363,
+     "end": 150.669
+    },
+    {
+     "word": "seule",
+     "start": 150.669,
+     "end": 150.853
+    },
+    {
+     "word": "fois.",
+     "start": 150.853,
+     "end": 151.17
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ton père la regarde mieux, et il baisse enfin les mains.",
+   "start": 151.42,
+   "end": 153.68,
+   "words": [
+    {
+     "word": "Ton",
+     "start": 151.42,
+     "end": 151.66
+    },
+    {
+     "word": "père",
+     "start": 151.66,
+     "end": 151.942
+    },
+    {
+     "word": "la",
+     "start": 151.942,
+     "end": 152.139
+    },
+    {
+     "word": "regarde",
+     "start": 152.139,
+     "end": 152.506
+    },
+    {
+     "word": "mieux,",
+     "start": 152.506,
+     "end": 152.71
+    },
+    {
+     "word": "et",
+     "start": 152.71,
+     "end": 153.048
+    },
+    {
+     "word": "il",
+     "start": 153.048,
+     "end": 153.151
+    },
+    {
+     "word": "baisse",
+     "start": 153.151,
+     "end": 153.298
+    },
+    {
+     "word": "enfin",
+     "start": 153.298,
+     "end": 153.474
+    },
+    {
+     "word": "les",
+     "start": 153.474,
+     "end": 153.562
+    },
+    {
+     "word": "mains.",
+     "start": 153.562,
+     "end": 153.68
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "C'est vous, la dame du bal. Vous toussiez beaucoup. Ça va mieux ?",
+   "start": 153.93,
+   "end": 157.06,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 153.93,
+     "end": 154.151
+    },
+    {
+     "word": "vous,",
+     "start": 154.151,
+     "end": 154.759
+    },
+    {
+     "word": "la",
+     "start": 154.759,
+     "end": 154.922
+    },
+    {
+     "word": "dame",
+     "start": 154.922,
+     "end": 155.109
+    },
+    {
+     "word": "du",
+     "start": 155.109,
+     "end": 155.249
+    },
+    {
+     "word": "bal.",
+     "start": 155.249,
+     "end": 155.55
+    },
+    {
+     "word": "Vous",
+     "start": 155.55,
+     "end": 155.889
+    },
+    {
+     "word": "toussiez",
+     "start": 155.889,
+     "end": 156.172
+    },
+    {
+     "word": "beaucoup.",
+     "start": 156.172,
+     "end": 156.56
+    },
+    {
+     "word": "Ça",
+     "start": 156.56,
+     "end": 156.806
+    },
+    {
+     "word": "va",
+     "start": 156.806,
+     "end": 156.904
+    },
+    {
+     "word": "mieux ?",
+     "start": 156.904,
+     "end": 157.034
+    }
+   ]
+  },
+  {
+   "who": "sandrine",
+   "text": "Oui. Ça va mieux.",
+   "start": 157.31,
+   "end": 158.55,
+   "words": [
+    {
+     "word": "Oui.",
+     "start": 157.31,
+     "end": 157.89
+    },
+    {
+     "word": "Ça",
+     "start": 157.89,
+     "end": 158.154
+    },
+    {
+     "word": "va",
+     "start": 158.154,
+     "end": 158.277
+    },
+    {
+     "word": "mieux.",
+     "start": 158.277,
+     "end": 158.55
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle le serre dans ses bras, et lui, il ne sait pas quoi faire des siens, alors il lui tapote le dos comme à un camion.",
+   "start": 158.8,
+   "end": 163.93,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 158.8,
+     "end": 158.901
+    },
+    {
+     "word": "le",
+     "start": 158.901,
+     "end": 159.081
+    },
+    {
+     "word": "serre",
+     "start": 159.081,
+     "end": 159.329
+    },
+    {
+     "word": "dans",
+     "start": 159.329,
+     "end": 159.419
+    },
+    {
+     "word": "ses",
+     "start": 159.419,
+     "end": 159.599
+    },
+    {
+     "word": "bras,",
+     "start": 159.599,
+     "end": 160.05
+    },
+    {
+     "word": "et",
+     "start": 160.05,
+     "end": 160.247
+    },
+    {
+     "word": "lui,",
+     "start": 160.247,
+     "end": 160.563
+    },
+    {
+     "word": "il",
+     "start": 160.563,
+     "end": 160.78
+    },
+    {
+     "word": "ne",
+     "start": 160.78,
+     "end": 160.879
+    },
+    {
+     "word": "sait",
+     "start": 160.879,
+     "end": 161.017
+    },
+    {
+     "word": "pas",
+     "start": 161.017,
+     "end": 161.155
+    },
+    {
+     "word": "quoi",
+     "start": 161.155,
+     "end": 161.294
+    },
+    {
+     "word": "faire",
+     "start": 161.294,
+     "end": 161.491
+    },
+    {
+     "word": "des",
+     "start": 161.491,
+     "end": 161.629
+    },
+    {
+     "word": "siens,",
+     "start": 161.629,
+     "end": 161.965
+    },
+    {
+     "word": "alors",
+     "start": 161.965,
+     "end": 162.182
+    },
+    {
+     "word": "il",
+     "start": 162.182,
+     "end": 162.439
+    },
+    {
+     "word": "lui",
+     "start": 162.439,
+     "end": 162.557
+    },
+    {
+     "word": "tapote",
+     "start": 162.557,
+     "end": 162.913
+    },
+    {
+     "word": "le",
+     "start": 162.913,
+     "end": 163.031
+    },
+    {
+     "word": "dos",
+     "start": 163.031,
+     "end": 163.189
+    },
+    {
+     "word": "comme",
+     "start": 163.189,
+     "end": 163.396
+    },
+    {
+     "word": "à",
+     "start": 163.396,
+     "end": 163.466
+    },
+    {
+     "word": "un",
+     "start": 163.466,
+     "end": 163.584
+    },
+    {
+     "word": "camion.",
+     "start": 163.584,
+     "end": 163.93
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Par-dessus son épaule, il voit la remorque renversée. Au milieu des enveloppes, il y a une vieille caisse en métal rouge.",
+   "start": 164.18,
+   "end": 169.55,
+   "words": [
+    {
+     "word": "Par-dessus",
+     "start": 164.18,
+     "end": 164.554
+    },
+    {
+     "word": "son",
+     "start": 164.554,
+     "end": 164.758
+    },
+    {
+     "word": "épaule,",
+     "start": 164.758,
+     "end": 165.37
+    },
+    {
+     "word": "il",
+     "start": 165.37,
+     "end": 165.577
+    },
+    {
+     "word": "voit",
+     "start": 165.577,
+     "end": 165.743
+    },
+    {
+     "word": "la",
+     "start": 165.743,
+     "end": 165.888
+    },
+    {
+     "word": "remorque",
+     "start": 165.888,
+     "end": 166.281
+    },
+    {
+     "word": "renversée.",
+     "start": 166.281,
+     "end": 166.81
+    },
+    {
+     "word": "Au",
+     "start": 166.81,
+     "end": 167.009
+    },
+    {
+     "word": "milieu",
+     "start": 167.009,
+     "end": 167.192
+    },
+    {
+     "word": "des",
+     "start": 167.192,
+     "end": 167.308
+    },
+    {
+     "word": "enveloppes,",
+     "start": 167.308,
+     "end": 167.84
+    },
+    {
+     "word": "il",
+     "start": 167.84,
+     "end": 167.903
+    },
+    {
+     "word": "y",
+     "start": 167.903,
+     "end": 167.988
+    },
+    {
+     "word": "a",
+     "start": 167.988,
+     "end": 168.031
+    },
+    {
+     "word": "une",
+     "start": 168.031,
+     "end": 168.158
+    },
+    {
+     "word": "vieille",
+     "start": 168.158,
+     "end": 168.498
+    },
+    {
+     "word": "caisse",
+     "start": 168.498,
+     "end": 168.732
+    },
+    {
+     "word": "en",
+     "start": 168.732,
+     "end": 168.838
+    },
+    {
+     "word": "métal",
+     "start": 168.838,
+     "end": 169.114
+    },
+    {
+     "word": "rouge.",
+     "start": 169.114,
+     "end": 169.55
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "Ah, vous l'avez toujours, monsieur Vasseur, la caisse du bal !",
+   "start": 169.8,
+   "end": 172.45,
+   "words": [
+    {
+     "word": "Ah,",
+     "start": 169.8,
+     "end": 170.14
+    },
+    {
+     "word": "vous",
+     "start": 170.14,
+     "end": 170.306
+    },
+    {
+     "word": "l'avez",
+     "start": 170.306,
+     "end": 170.513
+    },
+    {
+     "word": "toujours,",
+     "start": 170.513,
+     "end": 171.01
+    },
+    {
+     "word": "monsieur",
+     "start": 171.01,
+     "end": 171.114
+    },
+    {
+     "word": "Vasseur,",
+     "start": 171.114,
+     "end": 171.673
+    },
+    {
+     "word": "la",
+     "start": 171.673,
+     "end": 171.818
+    },
+    {
+     "word": "caisse",
+     "start": 171.818,
+     "end": 172.025
+    },
+    {
+     "word": "du",
+     "start": 172.025,
+     "end": 172.149
+    },
+    {
+     "word": "bal !",
+     "start": 172.149,
+     "end": 172.375
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Tout le monde croyait que Didier l'avait volée. Le maire regarde la caisse, il regarde la ville, et il monte tout seul dans la voiture du gendarme.",
+   "start": 172.7,
+   "end": 178.98,
+   "words": [
+    {
+     "word": "Tout",
+     "start": 172.7,
+     "end": 172.802
+    },
+    {
+     "word": "le",
+     "start": 172.802,
+     "end": 172.962
+    },
+    {
+     "word": "monde",
+     "start": 172.962,
+     "end": 173.145
+    },
+    {
+     "word": "croyait",
+     "start": 173.145,
+     "end": 173.533
+    },
+    {
+     "word": "que",
+     "start": 173.533,
+     "end": 173.67
+    },
+    {
+     "word": "Didier",
+     "start": 173.67,
+     "end": 174.035
+    },
+    {
+     "word": "l'avait",
+     "start": 174.035,
+     "end": 174.486
+    },
+    {
+     "word": "volée.",
+     "start": 174.486,
+     "end": 174.54
+    },
+    {
+     "word": "Le",
+     "start": 174.54,
+     "end": 174.849
+    },
+    {
+     "word": "maire",
+     "start": 174.849,
+     "end": 175.089
+    },
+    {
+     "word": "regarde",
+     "start": 175.089,
+     "end": 175.415
+    },
+    {
+     "word": "la",
+     "start": 175.415,
+     "end": 175.57
+    },
+    {
+     "word": "caisse,",
+     "start": 175.57,
+     "end": 176.02
+    },
+    {
+     "word": "il",
+     "start": 176.02,
+     "end": 176.108
+    },
+    {
+     "word": "regarde",
+     "start": 176.108,
+     "end": 176.49
+    },
+    {
+     "word": "la",
+     "start": 176.49,
+     "end": 176.726
+    },
+    {
+     "word": "ville,",
+     "start": 176.726,
+     "end": 176.95
+    },
+    {
+     "word": "et",
+     "start": 176.95,
+     "end": 177.27
+    },
+    {
+     "word": "il",
+     "start": 177.27,
+     "end": 177.377
+    },
+    {
+     "word": "monte",
+     "start": 177.377,
+     "end": 177.573
+    },
+    {
+     "word": "tout",
+     "start": 177.573,
+     "end": 177.769
+    },
+    {
+     "word": "seul",
+     "start": 177.769,
+     "end": 178.036
+    },
+    {
+     "word": "dans",
+     "start": 178.036,
+     "end": 178.214
+    },
+    {
+     "word": "la",
+     "start": 178.214,
+     "end": 178.303
+    },
+    {
+     "word": "voiture",
+     "start": 178.303,
+     "end": 178.517
+    },
+    {
+     "word": "du",
+     "start": 178.517,
+     "end": 178.606
+    },
+    {
+     "word": "gendarme.",
+     "start": 178.606,
+     "end": 178.98
+    }
+   ]
+  },
+  {
+   "who": "gendarme",
+   "text": "Pendant vingt ans, j'ai rien dit, parce que j'avais peur pour ma maison. Mais là, monsieur Vasseur, j'ai deux ou trois questions.",
+   "start": 179.23,
+   "end": 184.51,
+   "words": [
+    {
+     "word": "Pendant",
+     "start": 179.23,
+     "end": 179.533
+    },
+    {
+     "word": "vingt",
+     "start": 179.533,
+     "end": 179.76
+    },
+    {
+     "word": "ans,",
+     "start": 179.76,
+     "end": 180.081
+    },
+    {
+     "word": "j'ai",
+     "start": 180.081,
+     "end": 180.451
+    },
+    {
+     "word": "rien",
+     "start": 180.451,
+     "end": 180.722
+    },
+    {
+     "word": "dit,",
+     "start": 180.722,
+     "end": 180.84
+    },
+    {
+     "word": "parce",
+     "start": 180.84,
+     "end": 181.201
+    },
+    {
+     "word": "que",
+     "start": 181.201,
+     "end": 181.296
+    },
+    {
+     "word": "j'avais",
+     "start": 181.296,
+     "end": 181.467
+    },
+    {
+     "word": "peur",
+     "start": 181.467,
+     "end": 181.695
+    },
+    {
+     "word": "pour",
+     "start": 181.695,
+     "end": 181.847
+    },
+    {
+     "word": "ma",
+     "start": 181.847,
+     "end": 181.961
+    },
+    {
+     "word": "maison.",
+     "start": 181.961,
+     "end": 182.06
+    },
+    {
+     "word": "Mais",
+     "start": 182.06,
+     "end": 182.596
+    },
+    {
+     "word": "là,",
+     "start": 182.596,
+     "end": 182.784
+    },
+    {
+     "word": "monsieur",
+     "start": 182.784,
+     "end": 183.086
+    },
+    {
+     "word": "Vasseur,",
+     "start": 183.086,
+     "end": 183.45
+    },
+    {
+     "word": "j'ai",
+     "start": 183.45,
+     "end": 183.784
+    },
+    {
+     "word": "deux",
+     "start": 183.784,
+     "end": 183.916
+    },
+    {
+     "word": "ou",
+     "start": 183.916,
+     "end": 184.01
+    },
+    {
+     "word": "trois",
+     "start": 184.01,
+     "end": 184.142
+    },
+    {
+     "word": "questions.",
+     "start": 184.142,
+     "end": 184.51
+    }
+   ]
+  }
+ ],
+ "premiere": 221
+}

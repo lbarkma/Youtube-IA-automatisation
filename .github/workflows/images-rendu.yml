@@ -1,0 +1,38 @@
+name: Images d'un rendu Blender → release (pour les regarder avant le montage)
+
+# Les images de blender-scene.yml sont des artefacts d'un run. Pour les contrôler une par une sans attendre le montage,
+# on les range dans une archive de la release rendus-3d : .github/images_rendu.json = {"runs": {"NOM": id, "NOM2": [id, id]}}
+# → NOM_images.tar (dossiers <décor>/fNNNN.jpg ; quand plusieurs runs sont donnés, les plus récents écrasent les plus anciens).
+# "largeur": 640 (option) réduit les images.
+on:
+  push:
+    paths: [".github/images_rendu.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          import glob, json, os, shutil, subprocess
+          from PIL import Image
+          c = json.load(open('.github/images_rendu.json')); L = c.get('largeur')
+          for nom, runs in c['runs'].items():
+              d = f'/tmp/{nom}'; os.makedirs(d, exist_ok=True)
+              for r in runs if isinstance(runs, list) else [runs]:
+                  shutil.rmtree('/tmp/b', ignore_errors=True); subprocess.run(['gh', 'run', 'download', str(r), '-p', 'images-*', '-D', '/tmp/b'], check=True)
+                  for a in glob.glob('/tmp/b/images-*'): shutil.copytree(a, d, dirs_exist_ok=True)
+              F = glob.glob(d + '/**/*.jpg', recursive=True); print(nom, len(F), 'images')
+              for p in F if L else []:
+                  im = Image.open(p); im.resize((L, round(im.height * L / im.width)), Image.LANCZOS).save(p, quality=88)
+              subprocess.run(['tar', 'cf', f'/tmp/{nom}_images.tar', '-C', d, '.'], check=True)
+              subprocess.run(['gh', 'release', 'upload', 'rendus-3d', f'/tmp/{nom}_images.tar', '--clobber'], check=True)
+          PY

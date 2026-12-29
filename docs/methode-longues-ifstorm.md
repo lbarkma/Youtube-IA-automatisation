@@ -30,6 +30,12 @@ ci-dessous : « D'accord, on va faire comme ça. Désormais pour l'écriture de 
    - une question que tout le monde se pose et que personne ne dit (« Et lundi, je mange avec qui ? ») ;
    - un trou pratique (pourquoi ne pas acheter le camion tout de suite, d'où vient l'argent du voisin).
 
+**Ensuite, dès « VENDRE Tes DÉFAUTS » : miniature et première minute d'abord** (28/12, proposition de Claude annoncée à Bryan, pas une consigne de lui)
+Une fois le script choisi : 1. la miniature et le titre, regardés en taille téléphone à côté de ceux de TOI ; 2. la première minute entièrement terminée
+(voix, images, son) ; 3. Bryan regarde les deux ; 4. le reste de la vidéo seulement si elles donnent envie de continuer.
+Pourquoi : « Dernier humain » a été montrée 8 900 fois en 3 h 35 pour 2,3 % de clics et environ 2 minutes regardées, comme « talent » (253 vues au même âge)
+malgré le passage à Blender. Une image plus belle ne retient donc pas à elle seule, et 17 h de calcul ne se rattrapent pas.
+
 **Les cinq questions**
 1. **Le titre est-il vrai au mot près, du début à la fin ?** « Déteste » v3 a été rejetée parce que le chiffre mesurait la peur de te perdre.
 2. **L'histoire tient-elle avec un héros intelligent ?** Si une phrase dite au bon moment la termine, il faut une autre histoire. Dans « déteste » v3,

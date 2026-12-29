@@ -7,6 +7,7 @@
     FX.fumee(sc, fps, [(t0, t1)], (x, y, z))                         # volutes qui montent (feuille brûlante, plat chaud…)
 """
 import math
+import os
 
 import bpy
 import numpy as np
@@ -46,12 +47,34 @@ def trainee(sc, fps, t0, p0, p1, dur=.45, haut=1.55, n=11, couls=('#fff6c8', '#f
         for k, v in ((f0, .95), (f0 + (f1 - f0) // 3, .8), (f1, 0)): f.outputs[0].default_value = v; f.outputs[0].keyframe_insert('default_value', frame=k)
 
 
-def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#fff6e8', graine=1, ecart=1.0):
-    """Nuage d'impact. ecart < 1 = boules serrées qui se fondent en un seul nuage : à prendre en gros plan, où des boules écartées se voient une à une."""
-    g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; f1 = f0 + int(dur * fps); m = uni(coul, .9, 0, .45)
+def bouffees(coul, dossier='/tmp/matieres_peintes'):
+    """Quatre bouffées de fumée dessinées (nuage à festons, deux tons, bord fondu), dans la couleur demandée → matières. La transparence suit la couleur de l'objet (o.color[3])."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    os.makedirs(dossier, exist_ok=True); L = []; T = 512; h = coul.lstrip('#'); base = np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
+    for k in range(4):
+        g = np.random.default_rng(40 + k); C = [(256, 262, 118)] + [(256 + 112 * math.cos(q) * g.uniform(.9, 1.12), 262 + 96 * math.sin(q) * g.uniform(.9, 1.1), g.uniform(62, 92)) for q in np.linspace(0, 2 * math.pi, 9)[:-1] + g.uniform(0, .6)]
+        def nappe(dx, dy, e): i = Image.new('L', (T, T), 0); d = ImageDraw.Draw(i); [d.ellipse((x + dx - r * e, y + dy - r * e, x + dx + r * e, y + dy + r * e), fill=255) for x, y, r in C]; return i
+        corps = nappe(0, 0, 1).filter(ImageFilter.GaussianBlur(7)); clair = ImageChops.multiply(nappe(-14, -30, .86).filter(ImageFilter.GaussianBlur(12)), corps); im = np.zeros((T, T, 4), np.uint8); c = np.asarray(clair, float)[..., None] / 255
+        im[..., :3] = np.clip(base * .78 * (1 - c) + np.clip(base * 1.32 + 14, 0, 255) * c, 0, 255); im[..., 3] = (np.asarray(corps, float) * .90).astype(np.uint8); f = os.path.join(dossier, f'bouffee_{h}_{k}.png'); Image.fromarray(im).save(f)
+        m = bpy.data.materials.new('bouffee'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(f, check_existing=True); o = nt.nodes.new('ShaderNodeObjectInfo'); x = nt.nodes.new('ShaderNodeMath'); x.operation = 'MULTIPLY'
+        nt.links.new(t.outputs['Color'], b.inputs['Base Color']); nt.links.new(t.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .16; b.inputs['Roughness'].default_value = 1; nt.links.new(t.outputs['Alpha'], x.inputs[0]); nt.links.new(o.outputs['Alpha'], x.inputs[1]); nt.links.new(x.outputs[0], b.inputs['Alpha']); L.append(m)
+    return L
+
+
+def _bouffee(m, larg=3.0):
+    """Une bouffée dessinée, verticale, face au sud (−Y) ; o.color[3] règle sa transparence."""
+    k = larg / 2; me = bpy.data.meshes.new('bouffee'); me.from_pydata([(-k, 0, -k), (k, 0, -k), (k, 0, k), (-k, 0, k)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); [setattr(uv.data[j], 'uv', q) for j, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]
+    me.materials.append(m); o = NT.lier(bpy.data.objects.new('bouffee', me)); o.visible_shadow = False; return o
+
+
+def poussiere(sc, fps, t0, pos, n=9, r=.13, dur=.55, coul='#e8dcc8', graine=1, ecart=1.0):
+    """Nuage d'impact : bouffées dessinées qui gonflent, s'écartent et s'effacent (des boules en volume se lisent comme des œufs). ecart < 1 = serrées, à prendre en gros plan."""
+    g = np.random.default_rng(graine); f0 = int(round(t0 * fps)) + 1; f1 = f0 + max(6, int(dur * fps * 1.25)); m = bouffees(coul)
     for i in range(n):
-        a = math.pi * 2 * i / n; o = boule('pouf', (0, 0, 0), r * g.uniform(.6, 1.15), m, seg=16); o.visible_shadow = False; d = g.uniform(.22, .48) * ecart
-        for f, k, s in ((f0, .1, .35), (f0 + (f1 - f0) // 3, .75, 1), (f1, 1, 0)): o.location = (pos[0] + d * k * math.cos(a), pos[1] + d * k * math.sin(a) * .6, pos[2] + r * .6 + .16 * k * g.uniform(.4, 1)); o.scale = (s,) * 3; o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
+        a = math.pi * 2 * i / n; q = r * g.uniform(.8, 1.35); d = g.uniform(.25, .62) * ecart; h = g.uniform(.4, 1); o = _bouffee(m[i % 4]); a0, w = g.uniform(-.6, .6), g.uniform(-.7, .7)
+        for u, k, s, al in ((0, .1, .35, .9), (.3, .72, 1.0, .95), (.65, .92, 1.25, .6), (1, 1.05, 1.4, 0)):
+            f = int(round(f0 + (f1 - f0) * u)); o.location = (pos[0] + d * k * math.cos(a), pos[1] + d * k * math.sin(a) * .5, pos[2] + q + (.10 + .30 * u) * k * h); o.scale = (q * s,) * 3; o.rotation_euler = (-.12, a0 + w * u, 0); o.color = (1, 1, 1, al)
+            for c in ('location', 'scale', 'rotation_euler', 'color'): o.keyframe_insert(c, frame=f)
         _montrer(o, f0, f1)
 
 

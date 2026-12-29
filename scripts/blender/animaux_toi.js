@@ -4,10 +4,10 @@
 // Usage : node animaux_toi.js animaux.json dossier_sortie      (IMAGES=50,51,… : seulement ces images)
 // { "fps": 24, "duree": 3, "animaux": [ { "nom": "biscuit", "couleurs": {"poil": "#e8a85a", "tache": "#a8602e", "clair": "#fff0d6", "collier": "#e8203a"},
 //     "pose": [[0, "assis"], [2, "debout"]],            assis | debout (dressé sur ses pattes arrière, pattes avant posées à droite, haut ≈ 1,45 m)
-//     "expr": [[0, "juge"], [2, "leche"]],              content (langue, yeux ronds) | juge (paupières mi-closes) | triste (oreilles basses, yeux humides) | joie (yeux fermés, langue) | leche (grande langue qui lèche)
+//     "expr": [[0, "juge"], [2, "leche"]],              content (langue, yeux ronds) | juge (paupières mi-closes) | triste (oreilles basses, yeux humides) | joie (yeux fermés, langue) | leche (grande langue qui lèche) | mord (gueule ouverte, dents)
 //     "queue": [[0, 0], [2, 5]] } ] }                   battements par seconde
 // "espece": "chat" (27/12) : chat assis, de face, tête à y ≈ 545-770 → ob['tete'] = (545, 770). expr : juge (blasé, paupières lourdes) | content
-//     (yeux fermés, ronronne) | rond (yeux grands ouverts) | dort ; "regard": [[t, -1 à 1], …] où vont les pupilles ; queue lente (0,3 à 0,6).
+//     (yeux fermés, ronronne) | baille (gueule grande ouverte) | rond (yeux grands ouverts) | dort ; "regard": [[t, -1 à 1], …] où vont les pupilles ; queue lente (0,3 à 0,6).
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 
 const DESSIN = `
@@ -39,8 +39,9 @@ function tete(g, x, y, e, t, c, inc) {
   if (leche) { const u = .5 + .5 * Math.sin(t * 13); forme(g, () => { g.beginPath(); g.moveTo(62, 62); g.bezierCurveTo(120, 78, 150 + 16 * u, 40, 172 + 20 * u, -16 - 34 * u); g.bezierCurveTo(196 + 20 * u, -34 - 34 * u, 214 + 18 * u, 0, 196 + 16 * u, 34); g.bezierCurveTo(170, 98, 110, 124, 60, 96); g.closePath(); }, '#ff7f9f'); }
   if (e === 'content' || joie) { const d = 6 * Math.sin(t * 15); forme(g, () => { g.beginPath(); g.moveTo(30, 66); g.bezierCurveTo(28, 112 + d, 40, 136 + d, 56, 136 + d); g.bezierCurveTo(74, 136 + d, 84, 112 + d, 80, 66); g.closePath(); }, '#ff7f9f'); g.save(); g.strokeStyle = '#c84a70'; g.lineWidth = 5; g.beginPath(); g.moveTo(55, 86); g.lineTo(56, 112 + d); g.stroke(); g.restore(); }
   forme(g, ell(g, 52, 42, 66, 46), c.clair);
+  if (e === 'mord') { forme(g, () => { g.beginPath(); g.moveTo(30, 58); g.lineTo(108, 52); g.quadraticCurveTo(112, 92, 76, 98); g.quadraticCurveTo(40, 98, 30, 58); g.closePath(); }, '#a83a5a', 6); g.save(); g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 4; for (let i = 0; i < 5; i++) { const X = 34 + i * 15; g.beginPath(); g.moveTo(X, 58 - i * 1.2); g.lineTo(X + 13, 57 - i * 1.2); g.lineTo(X + 6.5, 76 - i); g.closePath(); g.fill(); g.stroke(); } g.restore(); }
   g.save(); g.strokeStyle = INK; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath();   // gueule
-  if (e === 'juge') { g.moveTo(26, 64); g.quadraticCurveTo(54, 56, 86, 62); } else if (bas) { g.moveTo(26, 72); g.quadraticCurveTo(54, 52, 84, 72); } else { g.moveTo(16, 56); g.quadraticCurveTo(34, 80, 55, 58); g.quadraticCurveTo(74, 80, 96, 54); }
+  if (e === 'juge') { g.moveTo(26, 64); g.quadraticCurveTo(54, 56, 86, 62); } else if (bas) { g.moveTo(26, 72); g.quadraticCurveTo(54, 52, 84, 72); } else if (e !== 'mord') { g.moveTo(16, 56); g.quadraticCurveTo(34, 80, 55, 58); g.quadraticCurveTo(74, 80, 96, 54); }
   g.stroke(); g.restore();
   forme(g, ell(g, 62, 16, 25, 18), '#2b1f45', 5); g.save(); g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse(54, 9, 8, 4.5, -.3, 0, TAU); g.fill(); g.restore();
   const cl = ((t + .7) % 2.7) < .12 && !joie && !leche;
@@ -74,10 +75,11 @@ function teteChat(g, x, y, e, t, c, look) {
   if (e === 'juge') { g.moveTo(-24, 62); g.quadraticCurveTo(-10, 50, 0, 50); g.quadraticCurveTo(10, 50, 24, 62); } else { g.moveTo(-26, 50); g.quadraticCurveTo(-12, 66, 0, 48); g.quadraticCurveTo(12, 66, 26, 50); }
   g.stroke(); g.lineWidth = 4.5; for (const s of [-1, 1]) for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(s * 58, 40 + 9 * k); g.quadraticCurveTo(s * 100, 34 + 14 * k, s * 146, 36 + 22 * k + 2 * Math.sin(t * 2 + k)); g.stroke(); } g.restore();
   forme(g, () => { g.beginPath(); g.moveTo(-13, 24); g.quadraticCurveTo(0, 18, 13, 24); g.quadraticCurveTo(8, 38, 0, 40); g.quadraticCurveTo(-8, 38, -13, 24); g.closePath(); }, c.rose, 5);
+  if (e === 'baille') { const o = 30 + 3 * Math.sin(t * 9); forme(g, () => { g.beginPath(); g.ellipse(0, 58 + o * .55, 27, o, 0, 0, TAU); }, '#8a1f3a', 7); forme(g, () => { g.beginPath(); g.ellipse(0, 72 + o * .75, 16, 13, 0, 0, TAU); }, '#ff8fa8', 4); g.fillStyle = '#ffffff'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 17, 40); g.lineTo(s * 9, 38); g.lineTo(s * 12, 52); g.closePath(); g.fill(); } }
   const cl = (t + .4) % 3.4 < .20;
   for (const s of [-1, 1]) {
     const X = s * 50, Y = -4; g.save(); g.strokeStyle = INK; g.lineCap = 'round';
-    if (e === 'content' || e === 'dort' || cl) { g.lineWidth = 8; g.beginPath(); e === 'content' && !cl ? g.arc(X, Y + 14, 22, Math.PI * 1.12, Math.PI * 1.88) : g.arc(X, Y - 10, 22, Math.PI * .15, Math.PI * .85); g.stroke(); }
+    if (e === 'content' || e === 'dort' || e === 'baille' || cl) { g.lineWidth = 8; g.beginPath(); e === 'content' && !cl ? g.arc(X, Y + 14, 22, Math.PI * 1.12, Math.PI * 1.88) : g.arc(X, Y - 10, 22, Math.PI * .15, Math.PI * .85); g.stroke(); }
     else {
       g.beginPath(); g.ellipse(X, Y, 29, 30, 0, 0, TAU); g.save(); g.fillStyle = c.oeil; g.fill(); g.clip(); g.fillStyle = INK; g.beginPath(); g.ellipse(X + look * 11, Y + 3, e === 'rond' ? 17 : 11, 23, 0, 0, TAU); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.ellipse(X + look * 11 - 6, Y - 6, 6, 8, 0, 0, TAU); g.fill();
@@ -102,7 +104,16 @@ window.render = (P, f, fps, K, M) => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, M * K, 0);
   if (P.espece === 'chat') { chat(g, P, t, e, q, Object.assign({ poil: '#8f96bd', tache: '#5d6394', clair: '#ffffff', rose: '#ff9db4', oeil: '#ffe36a', collier: '#e8203a' }, P.couleurs)); return cv.toDataURL('image/png'); }
   const wag = Math.sin(t * q * TAU) * (q ? .42 : 0), r = Math.sin(t * 3.4) * 3;
-  if (pose === 'debout') {
+  if (pose === 'mort') {   // 28/12 couché sur le dos, quatre pattes en l'air, la tête à droite ; un œil surveille ("regard" : [[t, -1 à 1]])
+    const v = Math.sin(t * 11) * (q ? 3 : 1), a = 2.55;
+    queue(g, 120, 900, -.9 + wag * .3, c);
+    for (const [x, d, col] of [[196, -30, c.tache], [350, 20, c.tache]]) { tube(g, [[x, 830], [x + d, 740], [x + d + 34 + v, 690]], 44, col); forme(g, ell(g, x + d + 44 + v, 676, 32, 25, -.5), c.clair); }
+    forme(g, () => { g.beginPath(); g.moveTo(96, 900); g.bezierCurveTo(90, 800 + r, 190, 776 + r, 300, 784 + r); g.bezierCurveTo(400, 790 + r, 452, 830, 450, 900); g.bezierCurveTo(446, 968, 380, 976, 280, 976); g.bezierCurveTo(170, 976, 100, 968, 96, 900); g.closePath(); }, c.poil);
+    g.save(); g.beginPath(); g.ellipse(262, 836 + r, 118, 34, .02, 0, TAU); g.fillStyle = c.clair; g.fill(); g.restore();
+    for (const [x, d] of [[168, -20], [336, 34]]) { tube(g, [[x, 850], [x + d, 752], [x + d + 30 - v, 700]], 46, c.poil); forme(g, ell(g, x + d + 40 - v, 684, 34, 27, -.5), c.clair); }
+    tete(g, 500, 848, 'joie', t, c, a); const o = at(P.oeil, t, 0);
+    if (o) { g.save(); g.translate(500, 848); g.rotate(a); g.fillStyle = '#ffffff'; g.strokeStyle = INK; g.lineWidth = 8; ell(g, -26, -30, 30, 33)(); g.fill(); g.stroke(); g.fillStyle = INK; ell(g, -26 - 13 * at(P.regard, t, 0), -30, 13, 15)(); g.fill(); g.restore(); }
+  } else if (pose === 'debout') {
     const b = Math.abs(Math.sin(t * 9)) * 7;
     queue(g, 214, 846, -.35 + wag, c); tube(g, [[262, 830], [214, 890], [262, 946]], 46, c.tache); patte(g, 256, 952, c);
     forme(g, () => { g.beginPath(); g.moveTo(206, 850); g.bezierCurveTo(188, 700, 226, 520 - b, 268, 430 - b); g.lineTo(392, 430 - b); g.bezierCurveTo(420, 560 - b, 392, 740, 366, 860); g.bezierCurveTo(340, 936, 218, 930, 206, 850); g.closePath(); }, c.poil);

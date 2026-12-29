@@ -148,10 +148,13 @@ class Cartes:
             h = self._vise(cam, cp, pos, dp, b[1] * sz, b[3] * sz) * self._pieds_hors(sc, cam, pos)
             dz = cp.z - (pos.z + h); dh = math.hypot(dp.x, dp.y)
             th = math.radians(max(-INCLINE_MAX, min(INCLINE_MAX, -math.degrees(math.atan2(dz, max(0.05, dh))))))
-            ob.rotation_euler.x = th
+            ob.rotation_euler.x = th; ob.rotation_euler.y = 0; ro = ob.get('roulis', 0)
             Rz = Matrix.Rotation(ob.rotation_euler.z, 3, 'Z'); R = Rz @ Matrix.Rotation(th, 3, 'X')
             ob.delta_location = Rz @ Vector((0, 0, h)) - R @ Vector((0, 0, h))
-            for ch in ob.children:   # l'ombre au sol reste à plat, sous les pieds d'origine
+            if abs(ro) > .5:   # couché ou porté dans les bras : le dessin tourne dans le plan de l'image autour de son milieu, et location = ce milieu
+                R = R @ Matrix.Rotation(math.radians(ro), 3, 'Y'); ob.rotation_euler = R.to_euler('XYZ'); ob.delta_location = -(R @ Vector((0, 0, ob.get('milieu', .8) * sz)))
+                for ch in ob.children: ch.location.z = -50
+            for ch in ob.children if abs(ro) <= .5 else ():   # l'ombre au sol reste à plat, sous les pieds d'origine
                 if ch.name.startswith('o_'):
                     ch.rotation_euler.x = -th
                     S = Matrix.Diagonal(Vector(ob.scale))
