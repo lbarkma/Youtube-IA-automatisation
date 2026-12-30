@@ -1,0 +1,33 @@
+name: Regarder une vidéo (skill Watch + Gemini)
+
+# Gemini regarde la vidéo entière, image ET son, et répond avec l'heure de chaque remarque (skill .claude/skills/watch).
+# Sert à : juger nos voix à l'oreille avant une sortie, étudier une vidéo de TOI (YouTube est bloqué dans le conteneur).
+# Lancement : pousser .github/regarder.json
+# {"videos": [{"nom": "peur_voix", "source": "https://youtu.be/ID", "question": "…", "debut": "0:00", "fin": "2:00"}]}
+# source = adresse YouTube PUBLIQUE, ou nom d'un fichier de la release rendus-3d (vidéo pas encore sortie).
+# debut / fin facultatifs. Réponse → release rendus-3d : NOM.regard.md. Secret nécessaire : GEMINI_API_KEY.
+# Version gratuite de Gemini : 8 h de YouTube par jour, et Google peut réutiliser ce qu'on lui envoie.
+on:
+  push:
+    paths: [".github/regarder.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  regarder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: La clé est-elle là ?
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Le secret GEMINI_API_KEY n'existe pas dans ce dépôt (Settings > Secrets and variables > Actions)"; exit 1; fi
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 scripts/regarder_video.py .github/regarder.json sortie
+      - if: always()
+        run: |
+          ls sortie/*.md && gh release upload rendus-3d sortie/*.md --clobber

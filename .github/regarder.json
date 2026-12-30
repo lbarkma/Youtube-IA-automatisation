@@ -1,0 +1,23 @@
+{
+ "videos": [
+  {
+   "nom": "peur_voix",
+   "source": "https://youtu.be/NeTMw89B-K4",
+   "question": "Tu es un spectateur français exigeant. ÉCOUTE cette vidéo avec attention, surtout les voix. Pour chaque problème donne l'heure, la réplique entendue et ce qui ne va pas : mot mal prononcé, accent ou mot étranger, intonation qui ne colle pas à la phrase, émotion fausse, voix robotique, phrase coupée, blanc trop long, musique ou bruitage qui couvre la voix, deux personnages qui ont la même voix. Puis dis quelles voix sont les plus naturelles, et note l'ensemble sur 10. Ne cite que ce que tu as vraiment entendu."
+  },
+  {
+   "nom": "peur_debut",
+   "source": "https://youtu.be/NeTMw89B-K4",
+   "question": "Regarde seulement cette partie comme un spectateur qui vient de cliquer. Seconde par seconde : ce qu'on voit, ce qu'on entend, ce qu'on comprend, et à quel moment tu aurais envie de partir et pourquoi. Dis à quelle heure on comprend : qui est le héros, son pouvoir, ce qu'il risque, ce qu'on attend. Compte les plans et dis lesquels sont confus.",
+   "debut": "0:00",
+   "fin": "1:30"
+  },
+  {
+   "nom": "toi_mere_debut",
+   "source": "https://youtu.be/iXuoXLEKPcY",
+   "question": "Regarde seulement cette partie comme un spectateur qui vient de cliquer. Seconde par seconde : ce qu'on voit, ce qu'on entend, ce qu'on comprend, et à quel moment tu aurais envie de partir et pourquoi. Dis à quelle heure on comprend : qui est le héros, son pouvoir, ce qu'il risque, ce qu'on attend. Compte les plans et dis lesquels sont confus.",
+   "debut": "0:00",
+   "fin": "1:30"
+  }
+ ]
+}
