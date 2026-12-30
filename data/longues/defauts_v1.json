@@ -179,7 +179,8 @@
     {
      "who": "bruno",
      "text": "Elles sont cassées.",
-     "voir": "Bruno, une montre collée à l'oreille"
+     "voir": "Bruno, une montre collée à l'oreille",
+     "pause": 0.3
     },
     {
      "who": "narr",
@@ -204,7 +205,8 @@
     {
      "who": "hero",
      "text": "Justement, il était perdu.",
-     "voir": "toi, sérieux comme un pape"
+     "voir": "toi, sérieux comme un pape",
+     "pause": 0.25
     },
     {
      "who": "narr",
@@ -219,7 +221,8 @@
     {
      "who": "narr",
      "text": "Sauf que le treizième, tu viens de le vendre.",
-     "voir": "toi, très fier"
+     "voir": "toi, très fier",
+     "pause": 0.15
     }
    ]
   },

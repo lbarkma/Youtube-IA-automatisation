@@ -1,1086 +1,1086 @@
 {
- "duration": 67.359,
+ "duration": 52.879999999999995,
  "lines": [
   {
    "who": "narr",
    "text": "Et si tu pouvais VENDRE tes DÉFAUTS ?",
    "start": 0.0,
-   "end": 2.176,
+   "end": 2.26,
    "words": [
     {
      "word": "Et",
      "start": 0.0,
-     "end": 0.166
+     "end": 0.073
     },
     {
      "word": "si",
-     "start": 0.166,
-     "end": 0.332
+     "start": 0.073,
+     "end": 0.281
     },
     {
      "word": "tu",
-     "start": 0.332,
-     "end": 0.497
+     "start": 0.281,
+     "end": 0.427
     },
     {
      "word": "pouvais",
-     "start": 0.497,
-     "end": 0.987
+     "start": 0.427,
+     "end": 0.906
     },
     {
      "word": "VENDRE",
-     "start": 0.987,
-     "end": 1.407
+     "start": 0.906,
+     "end": 1.677
     },
     {
      "word": "tes",
-     "start": 1.407,
-     "end": 1.617
+     "start": 1.677,
+     "end": 1.823
     },
     {
      "word": "DÉFAUTS ?",
-     "start": 1.617,
-     "end": 2.107
+     "start": 1.823,
+     "end": 2.205
     }
    ]
   },
   {
    "who": "narr",
    "text": "Tu souffles dans un bocal pour y mettre ton retard, sauf qu'il ne se passe rien.",
-   "start": 2.426,
-   "end": 7.132,
+   "start": 2.37,
+   "end": 6.02,
    "words": [
     {
      "word": "Tu",
-     "start": 2.426,
-     "end": 2.57
+     "start": 2.37,
+     "end": 2.462
     },
     {
      "word": "souffles",
-     "start": 2.57,
-     "end": 3.144
+     "start": 2.462,
+     "end": 2.831
     },
     {
      "word": "dans",
-     "start": 3.144,
-     "end": 3.43
+     "start": 2.831,
+     "end": 2.934
     },
     {
      "word": "un",
-     "start": 3.43,
-     "end": 3.579
+     "start": 2.934,
+     "end": 3.077
     },
     {
      "word": "bocal",
-     "start": 3.579,
-     "end": 3.949
+     "start": 3.077,
+     "end": 3.406
     },
     {
      "word": "pour",
-     "start": 3.949,
-     "end": 4.246
+     "start": 3.406,
+     "end": 3.611
     },
     {
      "word": "y",
-     "start": 4.246,
-     "end": 4.321
+     "start": 3.611,
+     "end": 3.713
     },
     {
      "word": "mettre",
-     "start": 4.321,
-     "end": 4.773
+     "start": 3.713,
+     "end": 3.877
     },
     {
      "word": "ton",
-     "start": 4.773,
-     "end": 4.999
+     "start": 3.877,
+     "end": 4.082
     },
     {
      "word": "retard,",
-     "start": 4.999,
-     "end": 5.493
+     "start": 4.082,
+     "end": 4.8
     },
     {
      "word": "sauf",
-     "start": 5.493,
-     "end": 5.775
+     "start": 4.8,
+     "end": 5.046
     },
     {
      "word": "qu'il",
-     "start": 5.775,
-     "end": 6.128
+     "start": 5.046,
+     "end": 5.231
     },
     {
      "word": "ne",
-     "start": 6.128,
-     "end": 6.282
+     "start": 5.231,
+     "end": 5.333
     },
     {
      "word": "se",
-     "start": 6.282,
-     "end": 6.435
+     "start": 5.333,
+     "end": 5.477
     },
     {
      "word": "passe",
-     "start": 6.435,
-     "end": 6.819
+     "start": 5.477,
+     "end": 5.661
     },
     {
      "word": "rien.",
-     "start": 6.819,
-     "end": 7.132
+     "start": 5.661,
+     "end": 6.02
     }
    ]
   },
   {
    "who": "dame",
    "text": "Attendez un peu. Les retards, ça arrive toujours après.",
-   "start": 7.382,
-   "end": 10.618,
+   "start": 6.13,
+   "end": 8.99,
    "words": [
     {
      "word": "Attendez",
-     "start": 7.382,
-     "end": 7.94
+     "start": 6.13,
+     "end": 6.537
     },
     {
      "word": "un",
-     "start": 7.94,
-     "end": 8.08
+     "start": 6.537,
+     "end": 6.685
     },
     {
      "word": "peu.",
-     "start": 8.08,
-     "end": 8.359
+     "start": 6.685,
+     "end": 7.041
     },
     {
      "word": "Les",
-     "start": 8.359,
-     "end": 8.57
+     "start": 7.041,
+     "end": 7.324
     },
     {
      "word": "retards,",
-     "start": 8.57,
-     "end": 9.134
+     "start": 7.324,
+     "end": 7.851
     },
     {
      "word": "ça",
-     "start": 9.134,
-     "end": 9.275
+     "start": 7.851,
+     "end": 8.115
     },
     {
      "word": "arrive",
-     "start": 9.275,
-     "end": 9.678
+     "start": 8.115,
+     "end": 8.34
     },
     {
      "word": "toujours",
-     "start": 9.678,
-     "end": 10.215
+     "start": 8.34,
+     "end": 8.623
     },
     {
      "word": "après.",
-     "start": 10.215,
-     "end": 10.618
+     "start": 8.623,
+     "end": 8.99
     }
    ]
   },
   {
    "who": "narr",
    "text": "Vingt minutes plus tard, une petite chose violette tombe au fond, essoufflée. Et la dame pose deux mille euros devant toi.",
-   "start": 10.868,
-   "end": 18.044,
+   "start": 9.1,
+   "end": 14.47,
    "words": [
     {
      "word": "Vingt",
-     "start": 10.868,
-     "end": 11.216
+     "start": 9.1,
+     "end": 9.428
     },
     {
      "word": "minutes",
-     "start": 11.216,
-     "end": 11.703
+     "start": 9.428,
+     "end": 9.662
     },
     {
      "word": "plus",
-     "start": 11.703,
-     "end": 11.981
+     "start": 9.662,
+     "end": 9.874
     },
     {
      "word": "tard,",
-     "start": 11.981,
-     "end": 12.335
+     "start": 9.874,
+     "end": 10.512
     },
     {
      "word": "une",
-     "start": 12.335,
-     "end": 12.547
+     "start": 10.512,
+     "end": 10.596
     },
     {
      "word": "petite",
-     "start": 12.547,
-     "end": 12.971
+     "start": 10.596,
+     "end": 10.894
     },
     {
      "word": "chose",
-     "start": 12.971,
-     "end": 13.315
+     "start": 10.894,
+     "end": 11.128
     },
     {
      "word": "violette",
-     "start": 13.315,
-     "end": 13.865
+     "start": 11.128,
+     "end": 11.552
     },
     {
      "word": "tombe",
-     "start": 13.865,
-     "end": 14.208
+     "start": 11.552,
+     "end": 11.892
     },
     {
      "word": "au",
-     "start": 14.208,
-     "end": 14.346
+     "start": 11.892,
+     "end": 11.935
     },
     {
      "word": "fond,",
-     "start": 14.346,
-     "end": 14.69
+     "start": 11.935,
+     "end": 12.253
     },
     {
      "word": "essoufflée.",
-     "start": 14.69,
-     "end": 15.446
+     "start": 12.253,
+     "end": 12.748
     },
     {
      "word": "Et",
-     "start": 15.446,
-     "end": 15.6
+     "start": 12.748,
+     "end": 12.989
     },
     {
      "word": "la",
-     "start": 15.6,
-     "end": 15.755
+     "start": 12.989,
+     "end": 13.1
     },
     {
      "word": "dame",
-     "start": 15.755,
-     "end": 16.064
+     "start": 13.1,
+     "end": 13.267
     },
     {
      "word": "pose",
-     "start": 16.064,
-     "end": 16.35
+     "start": 13.267,
+     "end": 13.434
     },
     {
      "word": "deux",
-     "start": 16.35,
-     "end": 16.635
+     "start": 13.434,
+     "end": 13.603
     },
     {
      "word": "mille",
-     "start": 16.635,
-     "end": 16.992
+     "start": 13.603,
+     "end": 13.803
     },
     {
      "word": "euros",
-     "start": 16.992,
-     "end": 17.343
+     "start": 13.803,
+     "end": 14.007
     },
     {
      "word": "devant",
-     "start": 17.343,
-     "end": 17.764
+     "start": 14.007,
+     "end": 14.211
     },
     {
      "word": "toi.",
-     "start": 17.764,
-     "end": 18.044
+     "start": 14.211,
+     "end": 14.47
     }
    ]
   },
   {
    "who": "narr",
    "text": "C'est pile ton loyer, et ton propriétaire change la serrure lundi à midi. Donc tu prends l'argent, et tu files travailler.",
-   "start": 18.294,
-   "end": 25.471,
+   "start": 14.58,
+   "end": 19.6,
    "words": [
     {
      "word": "C'est",
-     "start": 18.294,
-     "end": 18.655
+     "start": 14.58,
+     "end": 14.694
     },
     {
      "word": "pile",
-     "start": 18.655,
-     "end": 18.944
+     "start": 14.694,
+     "end": 14.772
     },
     {
      "word": "ton",
-     "start": 18.944,
-     "end": 19.16
+     "start": 14.772,
+     "end": 14.827
     },
     {
      "word": "loyer,",
-     "start": 19.16,
-     "end": 19.599
+     "start": 14.827,
+     "end": 14.945
     },
     {
      "word": "et",
-     "start": 19.599,
-     "end": 19.745
+     "start": 14.945,
+     "end": 15.338
     },
     {
      "word": "ton",
-     "start": 19.745,
-     "end": 19.964
+     "start": 15.338,
+     "end": 15.522
     },
     {
      "word": "propriétaire",
-     "start": 19.964,
-     "end": 20.781
+     "start": 15.522,
+     "end": 16.178
     },
     {
      "word": "change",
-     "start": 20.781,
-     "end": 21.189
+     "start": 16.178,
+     "end": 16.44
     },
     {
      "word": "la",
-     "start": 21.189,
-     "end": 21.326
+     "start": 16.44,
+     "end": 16.571
     },
     {
      "word": "serrure",
-     "start": 21.326,
-     "end": 21.825
+     "start": 16.571,
+     "end": 16.938
     },
     {
      "word": "lundi",
-     "start": 21.825,
-     "end": 22.182
+     "start": 16.938,
+     "end": 17.436
     },
     {
      "word": "à",
-     "start": 22.182,
-     "end": 22.254
+     "start": 17.436,
+     "end": 17.567
     },
     {
      "word": "midi.",
-     "start": 22.254,
-     "end": 22.619
+     "start": 17.567,
+     "end": 17.899
     },
     {
      "word": "Donc",
-     "start": 22.619,
-     "end": 22.912
+     "start": 17.899,
+     "end": 18.2
     },
     {
      "word": "tu",
-     "start": 22.912,
-     "end": 23.058
+     "start": 18.2,
+     "end": 18.328
     },
     {
      "word": "prends",
-     "start": 23.058,
-     "end": 23.473
+     "start": 18.328,
+     "end": 18.521
     },
     {
      "word": "l'argent,",
-     "start": 23.473,
-     "end": 24.095
+     "start": 18.521,
+     "end": 18.842
     },
     {
      "word": "et",
-     "start": 24.095,
-     "end": 24.233
+     "start": 18.842,
+     "end": 19.078
     },
     {
      "word": "tu",
-     "start": 24.233,
-     "end": 24.371
+     "start": 19.078,
+     "end": 19.153
     },
     {
      "word": "files",
-     "start": 24.371,
-     "end": 24.714
+     "start": 19.153,
+     "end": 19.302
     },
     {
      "word": "travailler.",
-     "start": 24.714,
-     "end": 25.471
+     "start": 19.302,
+     "end": 19.6
     }
    ]
   },
   {
    "who": "narr",
    "text": "Tu es serveur au café d'en face, et tu commences à quatorze heures. À treize heures cinquante-neuf, tu es déjà là, avec le tablier dans le bon sens.",
-   "start": 25.721,
-   "end": 34.426,
+   "start": 19.71,
+   "end": 25.69,
    "words": [
     {
      "word": "Tu",
-     "start": 25.721,
-     "end": 25.869
+     "start": 19.71,
+     "end": 19.784
     },
     {
      "word": "es",
-     "start": 25.869,
-     "end": 26.017
+     "start": 19.784,
+     "end": 19.912
     },
     {
      "word": "serveur",
-     "start": 26.017,
-     "end": 26.535
+     "start": 19.912,
+     "end": 20.295
     },
     {
      "word": "au",
-     "start": 26.535,
-     "end": 26.685
+     "start": 20.295,
+     "end": 20.401
     },
     {
      "word": "café",
-     "start": 26.685,
-     "end": 26.986
+     "start": 20.401,
+     "end": 20.614
     },
     {
      "word": "d'en",
-     "start": 26.986,
-     "end": 27.286
+     "start": 20.614,
+     "end": 20.763
     },
     {
      "word": "face,",
-     "start": 27.286,
-     "end": 27.669
+     "start": 20.763,
+     "end": 21.061
     },
     {
      "word": "et",
-     "start": 27.669,
-     "end": 27.822
+     "start": 21.061,
+     "end": 21.316
     },
     {
      "word": "tu",
-     "start": 27.822,
-     "end": 27.975
+     "start": 21.316,
+     "end": 21.444
     },
     {
      "word": "commences",
-     "start": 27.975,
-     "end": 28.602
+     "start": 21.444,
+     "end": 21.763
     },
     {
      "word": "à",
-     "start": 28.602,
-     "end": 28.671
+     "start": 21.763,
+     "end": 21.857
     },
     {
      "word": "quatorze",
-     "start": 28.671,
-     "end": 29.228
+     "start": 21.857,
+     "end": 22.28
     },
     {
      "word": "heures.",
-     "start": 29.228,
-     "end": 29.729
+     "start": 22.28,
+     "end": 22.367
     },
     {
      "word": "À",
-     "start": 29.729,
-     "end": 29.801
+     "start": 22.367,
+     "end": 22.443
     },
     {
      "word": "treize",
-     "start": 29.801,
-     "end": 30.23
+     "start": 22.443,
+     "end": 22.709
     },
     {
      "word": "heures",
-     "start": 30.23,
-     "end": 30.639
+     "start": 22.709,
+     "end": 22.976
     },
     {
      "word": "cinquante-neuf,",
-     "start": 30.639,
-     "end": 31.66
+     "start": 22.976,
+     "end": 23.586
     },
     {
      "word": "tu",
-     "start": 31.66,
-     "end": 31.796
+     "start": 23.586,
+     "end": 23.645
     },
     {
      "word": "es",
-     "start": 31.796,
-     "end": 31.949
+     "start": 23.645,
+     "end": 23.745
     },
     {
      "word": "déjà",
-     "start": 31.949,
-     "end": 32.255
+     "start": 23.745,
+     "end": 24.025
     },
     {
      "word": "là,",
-     "start": 32.255,
-     "end": 32.485
+     "start": 24.025,
+     "end": 24.205
     },
     {
      "word": "avec",
-     "start": 32.485,
-     "end": 32.774
+     "start": 24.205,
+     "end": 24.508
     },
     {
      "word": "le",
-     "start": 32.774,
-     "end": 32.918
+     "start": 24.508,
+     "end": 24.621
     },
     {
      "word": "tablier",
-     "start": 32.918,
-     "end": 33.424
+     "start": 24.621,
+     "end": 24.924
     },
     {
      "word": "dans",
-     "start": 33.424,
-     "end": 33.731
+     "start": 24.924,
+     "end": 25.075
     },
     {
      "word": "le",
-     "start": 33.731,
-     "end": 33.884
+     "start": 25.075,
+     "end": 25.151
     },
     {
      "word": "bon",
-     "start": 33.884,
-     "end": 34.113
+     "start": 25.151,
+     "end": 25.302
     },
     {
      "word": "sens.",
-     "start": 34.113,
-     "end": 34.426
+     "start": 25.302,
+     "end": 25.69
     }
    ]
   },
   {
    "who": "narr",
    "text": "Ton patron, Bruno, t'attendait avec une montre dans chaque main. Il les secoue toutes les deux.",
-   "start": 34.676,
-   "end": 40.265,
+   "start": 25.8,
+   "end": 30.18,
    "words": [
     {
      "word": "Ton",
-     "start": 34.676,
-     "end": 34.886
+     "start": 25.8,
+     "end": 26.172
     },
     {
      "word": "patron,",
-     "start": 34.886,
-     "end": 35.375
+     "start": 26.172,
+     "end": 26.704
     },
     {
      "word": "Bruno,",
-     "start": 35.375,
-     "end": 35.794
+     "start": 26.704,
+     "end": 27.322
     },
     {
      "word": "t'attendait",
-     "start": 35.794,
-     "end": 36.553
+     "start": 27.322,
+     "end": 27.727
     },
     {
      "word": "avec",
-     "start": 36.553,
-     "end": 36.829
+     "start": 27.727,
+     "end": 27.876
     },
     {
      "word": "une",
-     "start": 36.829,
-     "end": 37.036
+     "start": 27.876,
+     "end": 28.068
     },
     {
      "word": "montre",
-     "start": 37.036,
-     "end": 37.455
+     "start": 28.068,
+     "end": 28.366
     },
     {
      "word": "dans",
-     "start": 37.455,
-     "end": 37.734
+     "start": 28.366,
+     "end": 28.515
     },
     {
      "word": "chaque",
-     "start": 37.734,
-     "end": 38.154
+     "start": 28.515,
+     "end": 28.771
     },
     {
      "word": "main.",
-     "start": 38.154,
-     "end": 38.526
+     "start": 28.771,
+     "end": 28.996
     },
     {
      "word": "Il",
-     "start": 38.526,
-     "end": 38.675
+     "start": 28.996,
+     "end": 29.287
     },
     {
      "word": "les",
-     "start": 38.675,
-     "end": 38.899
+     "start": 29.287,
+     "end": 29.397
     },
     {
      "word": "secoue",
-     "start": 38.899,
-     "end": 39.321
+     "start": 29.397,
+     "end": 29.688
     },
     {
      "word": "toutes",
-     "start": 39.321,
-     "end": 39.743
+     "start": 29.688,
+     "end": 29.888
     },
     {
      "word": "les",
-     "start": 39.743,
-     "end": 39.954
+     "start": 29.888,
+     "end": 30.016
     },
     {
      "word": "deux.",
-     "start": 39.954,
-     "end": 40.265
+     "start": 30.016,
+     "end": 30.18
     }
    ]
   },
   {
    "who": "bruno",
    "text": "Elles sont cassées.",
-   "start": 40.515,
-   "end": 41.632,
+   "start": 30.29,
+   "end": 31.09,
    "words": [
     {
      "word": "Elles",
-     "start": 40.515,
-     "end": 40.843
+     "start": 30.29,
+     "end": 30.459
     },
     {
      "word": "sont",
-     "start": 40.843,
-     "end": 41.106
+     "start": 30.459,
+     "end": 30.572
     },
     {
      "word": "cassées.",
-     "start": 41.106,
-     "end": 41.632
+     "start": 30.572,
+     "end": 31.09
     }
    ]
   },
   {
    "who": "narr",
    "text": "Au fond, Jade lève le nez de son gros livre, parce que d'habitude, c'est son moment préféré.",
-   "start": 41.882,
-   "end": 47.294,
+   "start": 31.5,
+   "end": 35.59,
    "words": [
     {
      "word": "Au",
-     "start": 41.882,
-     "end": 42.029
+     "start": 31.5,
+     "end": 31.592
     },
     {
      "word": "fond,",
-     "start": 42.029,
-     "end": 42.397
+     "start": 31.592,
+     "end": 32.206
     },
     {
      "word": "Jade",
-     "start": 42.397,
-     "end": 42.691
+     "start": 32.206,
+     "end": 32.349
     },
     {
      "word": "lève",
-     "start": 42.691,
-     "end": 42.995
+     "start": 32.349,
+     "end": 32.655
     },
     {
      "word": "le",
-     "start": 42.995,
-     "end": 43.147
+     "start": 32.655,
+     "end": 32.758
     },
     {
      "word": "nez",
-     "start": 43.147,
-     "end": 43.375
+     "start": 32.758,
+     "end": 32.86
     },
     {
      "word": "de",
-     "start": 43.375,
-     "end": 43.527
+     "start": 32.86,
+     "end": 32.921
     },
     {
      "word": "son",
-     "start": 43.527,
-     "end": 43.755
+     "start": 32.921,
+     "end": 33.044
     },
     {
      "word": "gros",
-     "start": 43.755,
-     "end": 44.059
+     "start": 33.044,
+     "end": 33.208
     },
     {
      "word": "livre,",
-     "start": 44.059,
-     "end": 44.486
+     "start": 33.208,
+     "end": 33.637
     },
     {
      "word": "parce",
-     "start": 44.486,
-     "end": 44.841
+     "start": 33.637,
+     "end": 33.862
     },
     {
      "word": "que",
-     "start": 44.841,
-     "end": 45.055
+     "start": 33.862,
+     "end": 33.964
     },
     {
      "word": "d'habitude,",
-     "start": 45.055,
-     "end": 45.811
+     "start": 33.964,
+     "end": 34.578
     },
     {
      "word": "c'est",
-     "start": 45.811,
-     "end": 46.155
+     "start": 34.578,
+     "end": 34.68
     },
     {
      "word": "son",
-     "start": 46.155,
-     "end": 46.361
+     "start": 34.68,
+     "end": 34.803
     },
     {
      "word": "moment",
-     "start": 46.361,
-     "end": 46.761
+     "start": 34.803,
+     "end": 35.048
     },
     {
      "word": "préféré.",
-     "start": 46.761,
-     "end": 47.294
+     "start": 35.048,
+     "end": 35.59
     }
    ]
   },
   {
    "who": "jade",
    "text": "Et l'excuse ? Hier, c'était quoi, déjà ?",
-   "start": 47.544,
-   "end": 49.897,
+   "start": 35.7,
+   "end": 38.01,
    "words": [
     {
      "word": "Et",
-     "start": 47.544,
-     "end": 47.69
+     "start": 35.7,
+     "end": 35.791
     },
     {
      "word": "l'excuse ?",
-     "start": 47.69,
-     "end": 48.276
+     "start": 35.791,
+     "end": 36.514
     },
     {
      "word": "Hier,",
-     "start": 48.349,
-     "end": 48.695
+     "start": 36.604,
+     "end": 37.235
     },
     {
      "word": "c'était",
-     "start": 48.695,
-     "end": 49.179
+     "start": 37.235,
+     "end": 37.523
     },
     {
      "word": "quoi,",
-     "start": 49.179,
-     "end": 49.525
+     "start": 37.523,
+     "end": 37.74
     },
     {
      "word": "déjà ?",
-     "start": 49.525,
-     "end": 49.823
+     "start": 37.74,
+     "end": 37.956
     }
    ]
   },
   {
    "who": "hero",
    "text": "Il y avait un canard dans l'ascenseur !",
-   "start": 50.147,
-   "end": 52.441,
+   "start": 38.12,
+   "end": 39.77,
    "words": [
     {
      "word": "Il",
-     "start": 50.147,
-     "end": 50.302
+     "start": 38.12,
+     "end": 38.342
     },
     {
      "word": "y",
-     "start": 50.302,
-     "end": 50.379
+     "start": 38.342,
+     "end": 38.406
     },
     {
      "word": "avait",
-     "start": 50.379,
-     "end": 50.767
+     "start": 38.406,
+     "end": 38.511
     },
     {
      "word": "un",
-     "start": 50.767,
-     "end": 50.912
+     "start": 38.511,
+     "end": 38.681
     },
     {
      "word": "canard",
-     "start": 50.912,
-     "end": 51.346
+     "start": 38.681,
+     "end": 39.061
     },
     {
      "word": "dans",
-     "start": 51.346,
-     "end": 51.635
+     "start": 39.061,
+     "end": 39.188
     },
     {
      "word": "l'ascenseur !",
-     "start": 51.635,
-     "end": 52.374
+     "start": 39.188,
+     "end": 39.722
     }
    ]
   },
   {
    "who": "bruno",
    "text": "Il n'y a pas d'ascenseur dans ton immeuble.",
-   "start": 52.691,
-   "end": 55.22,
+   "start": 39.88,
+   "end": 41.59,
    "words": [
     {
      "word": "Il",
-     "start": 52.691,
-     "end": 52.856
+     "start": 39.88,
+     "end": 39.954
     },
     {
      "word": "n'y",
-     "start": 52.856,
-     "end": 53.102
+     "start": 39.954,
+     "end": 40.102
     },
     {
      "word": "a",
-     "start": 53.102,
-     "end": 53.185
+     "start": 40.102,
+     "end": 40.144
     },
     {
      "word": "pas",
-     "start": 53.185,
-     "end": 53.39
+     "start": 40.144,
+     "end": 40.292
     },
     {
      "word": "d'ascenseur",
-     "start": 53.39,
-     "end": 54.144
+     "start": 40.292,
+     "end": 40.883
     },
     {
      "word": "dans",
-     "start": 54.144,
-     "end": 54.418
+     "start": 40.883,
+     "end": 41.009
     },
     {
      "word": "ton",
-     "start": 54.418,
-     "end": 54.619
+     "start": 41.009,
+     "end": 41.199
     },
     {
      "word": "immeuble.",
-     "start": 54.619,
-     "end": 55.22
+     "start": 41.199,
+     "end": 41.59
     }
    ]
   },
   {
    "who": "hero",
    "text": "Justement, il était perdu.",
-   "start": 55.47,
-   "end": 57.0,
+   "start": 41.7,
+   "end": 43.37,
    "words": [
     {
      "word": "Justement,",
-     "start": 55.47,
-     "end": 56.154
+     "start": 41.7,
+     "end": 42.513
     },
     {
      "word": "il",
-     "start": 56.154,
-     "end": 56.291
+     "start": 42.513,
+     "end": 42.781
     },
     {
      "word": "était",
-     "start": 56.291,
-     "end": 56.633
+     "start": 42.781,
+     "end": 42.924
     },
     {
      "word": "perdu.",
-     "start": 56.633,
-     "end": 57.0
+     "start": 42.924,
+     "end": 43.37
     }
    ]
   },
   {
    "who": "narr",
    "text": "Tout le café rigole, sauf Bruno.",
-   "start": 57.25,
-   "end": 59.132,
+   "start": 43.73,
+   "end": 46.35,
    "words": [
     {
      "word": "Tout",
-     "start": 57.25,
-     "end": 57.541
+     "start": 43.73,
+     "end": 44.731
     },
     {
      "word": "le",
-     "start": 57.541,
-     "end": 57.687
+     "start": 44.731,
+     "end": 44.876
     },
     {
      "word": "café",
-     "start": 57.687,
-     "end": 57.979
+     "start": 44.876,
+     "end": 45.145
     },
     {
      "word": "rigole,",
-     "start": 57.979,
-     "end": 58.454
+     "start": 45.145,
+     "end": 45.65
     },
     {
      "word": "sauf",
-     "start": 58.454,
-     "end": 58.725
+     "start": 45.65,
+     "end": 46.019
     },
     {
      "word": "Bruno.",
-     "start": 58.725,
-     "end": 59.132
+     "start": 46.019,
+     "end": 46.35
     }
    ]
   },
   {
    "who": "bruno",
    "text": "C'était ton douzième retard du mois. Au treizième, tu me rendais ton tablier.",
-   "start": 59.382,
-   "end": 63.912,
+   "start": 46.46,
+   "end": 49.99,
    "words": [
     {
      "word": "C'était",
-     "start": 59.382,
-     "end": 59.865
+     "start": 46.46,
+     "end": 46.72
     },
     {
      "word": "ton",
-     "start": 59.865,
-     "end": 60.072
+     "start": 46.72,
+     "end": 46.907
     },
     {
      "word": "douzième",
-     "start": 60.072,
-     "end": 60.623
+     "start": 46.907,
+     "end": 47.406
     },
     {
      "word": "retard",
-     "start": 60.623,
-     "end": 61.053
+     "start": 47.406,
+     "end": 47.635
     },
     {
      "word": "du",
-     "start": 61.053,
-     "end": 61.196
+     "start": 47.635,
+     "end": 47.842
     },
     {
      "word": "mois.",
-     "start": 61.196,
-     "end": 61.554
+     "start": 47.842,
+     "end": 48.141
     },
     {
      "word": "Au",
-     "start": 61.554,
-     "end": 61.696
+     "start": 48.141,
+     "end": 48.261
     },
     {
      "word": "treizième,",
-     "start": 61.696,
-     "end": 62.405
+     "start": 48.261,
+     "end": 48.902
     },
     {
      "word": "tu",
-     "start": 62.405,
-     "end": 62.547
+     "start": 48.902,
+     "end": 49.024
     },
     {
      "word": "me",
-     "start": 62.547,
-     "end": 62.691
+     "start": 49.024,
+     "end": 49.146
     },
     {
      "word": "rendais",
-     "start": 62.691,
-     "end": 63.198
+     "start": 49.146,
+     "end": 49.471
     },
     {
      "word": "ton",
-     "start": 63.198,
-     "end": 63.415
+     "start": 49.471,
+     "end": 49.593
     },
     {
      "word": "tablier.",
-     "start": 63.415,
-     "end": 63.912
+     "start": 49.593,
+     "end": 49.99
     }
    ]
   },
   {
    "who": "narr",
    "text": "Sauf que le treizième, tu viens de le vendre.",
-   "start": 64.162,
-   "end": 66.809,
+   "start": 50.1,
+   "end": 52.33,
    "words": [
     {
      "word": "Sauf",
-     "start": 64.162,
-     "end": 64.463
+     "start": 50.1,
+     "end": 50.36
     },
     {
      "word": "que",
-     "start": 64.463,
-     "end": 64.688
+     "start": 50.36,
+     "end": 50.486
     },
     {
      "word": "le",
-     "start": 64.688,
-     "end": 64.839
+     "start": 50.486,
+     "end": 50.664
     },
     {
      "word": "treizième,",
-     "start": 64.839,
-     "end": 65.527
+     "start": 50.664,
+     "end": 51.319
     },
     {
      "word": "tu",
-     "start": 65.527,
-     "end": 65.664
+     "start": 51.319,
+     "end": 51.569
     },
     {
      "word": "viens",
-     "start": 65.664,
-     "end": 66.008
+     "start": 51.569,
+     "end": 51.736
     },
     {
      "word": "de",
-     "start": 66.008,
-     "end": 66.154
+     "start": 51.736,
+     "end": 51.819
     },
     {
      "word": "le",
-     "start": 66.154,
-     "end": 66.299
+     "start": 51.819,
+     "end": 51.903
     },
     {
      "word": "vendre.",
-     "start": 66.299,
-     "end": 66.809
+     "start": 51.903,
+     "end": 52.33
     }
    ]
   }
