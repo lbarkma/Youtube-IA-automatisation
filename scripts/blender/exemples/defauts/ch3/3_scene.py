@@ -34,7 +34,7 @@ P('B', '43:fièvre', pres('proprio', 1.4, -20, lens=35), proprio='gratte /think 
 def palier_soir(s, f):
     import objets as O
     from decor_maison_campagne import cylindre, uni
-    p = L.palier(s, f, 'soir'); l = cylindre('oeil_l', (2.603, 0, 1.82), .026, .026, .004, uni('#fff0b0', .3, 0, 5), 24, 0, (-1, 0, 0)); O.montrer(l, f, ('44', '52:noir')); return {**p, 'arm': (-.44, .85, 1.55)}
+    p = L.palier(s, f, 'soir'); l = cylindre('oeil_l', (2.603, 0, 1.82), .026, .026, .004, uni('#fff0b0', .3, 0, 5), 24, 0, (-1, 0, 0)); O.montrer(l, f, ('44', '52:noir')); gb = O.bocal_plein('#b8b4a4', (.10, -.62, 1.00), .86); g = O.gratuit((.10, -.62, 1.022), 1.28); [O.montrer(o, f, ('53:regarder-0.3', '53:celui-là')) for o in (gb, g)]; return {**p, 'grat': (.10, -.62, 1.22), 'arm': (-.44, .85, 1.55)}
 
 
 f.decor('C', palier_soir)
@@ -50,7 +50,7 @@ P('C', 48, pres('hero', 1.35, 12, lens=36), hero='menton /think >malo', malo=Non
 P('C', 49, pres('malo', 1.4, -10, lens=35), malo='hausse /calm >hero', hero=None)
 P('C', 50, pres('hero', 1.55, 10, lens=33), hero='index_haut /laugh >malo', malo=None)
 P('C', '50:boutique', va((.55, -2.3, 1.74), (.42, -2.15, 1.72), (-.38, -.35, 1.48), 28), hero='hausse|repos /grin @(-1.0,-.40) >malo', malo='repos /think @(.25,-.45) >hero')
-P('C', '50:Quatre', pres('hero', 1.35, 4, v=-.12, lens=35), hero='gobelet|gobelet /laugh +liasse50|liasse50 >cam', malo=None)
+P('C', '50:Deux', pres('hero', 1.35, 4, v=-.12, lens=35), hero='gobelet|gobelet /laugh +liasse50|liasse50 >cam', malo=None)
 P('C', 51, pres('malo', 1.45, -12, lens=35), malo='reflechit /think @(.35,-.40) >hero', hero=None)
 P('C', '51:payer', pres('malo', 1.3, -4, lens=36), malo='coeur /laugh ~penche >hero')
 P('C', 52, va((-.35, -2.35, 1.70), (-.32, -2.12, 1.68), (-.32, -.35, 1.42), 28), malo='coeur /laugh ~penche @(.25,-.40) >hero', hero='coeur /laugh +- ~penche @(-.90,-.40) >malo')
@@ -59,6 +59,8 @@ P('C', '52:porte', va((.45, -.55, 1.72), (.75, -.40, 1.74), (2.7, .0, 1.62), 28)
 P('C', "52:l'œilleton", objet('oeil13', .92, -90, 2, lens=46, av=.34))
 P('C', 53, va((-.55, -2.3, 1.68), (-.52, -2.1, 1.67), (-.40, -.4, 1.55), 30), hero='repos|gobelet /smile +-|bocal_v @(-.40,-.40) >cam')
 P('C', '53:Dis-le', pres('hero', 1.25, 2, lens=36), hero='pointe|gobelet /laugh +-|bocal_v >cam')
+P('C', '53:regarder-0.3', objet('grat', .95, -14, 12, lens=38, av=.10), hero=None)
+P('C', '53:celui-là', pres('hero', 1.35, 6, lens=36), hero='index_haut|gobelet /smug +-|bocal_v @(-.40,-.40) >cam')
 
 
 def quiz(s, f):

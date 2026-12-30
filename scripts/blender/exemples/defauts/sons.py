@@ -22,117 +22,116 @@ BRUITS = """
 3:deux papiers .50 .5
 3:euros piece .50
 3:euros+0.25 piece .40
-4 pop .25
-4:c'est whoosh .30
-4:acheter-0.1 verre .50
-4:Et boum .30
-4:meilleur gliss .28
-# 1. le palier
-5-0.1 whoosh .28
-5:sors porte .40
-5:sors+0.5 papier .30
-5:chaussettes pop .38
-5:claque+0.08 boum .85
-5:claque+0.10 porte .60
-5:encore toc .20
-6 pop .28
-6:double serrure .45
-7 tic .25
-9 papier .50
-10 papier .35
-10:lundi tampon .50
-10:lundi+0.45 tampon .30
-10:ou boum .45
-11 pop .22
-11:perdre-0.2 toc .45
-12 whoosh .18
-13 grincement .45
-13:essaies+0.2 bois .35
-13:depuis grincement .35
-13:tout boing .28
-13:tout+0.45 bois .18
-13:tout+0.95 bois .16
-14 grincement .50
-14:passer bois .45
-15:large pop .25
-16 grincement .55
-16:passer bois .60
-16:dis pop .35
-17:voisin-0.35 serrure .35
-17:voisin-0.15 porte .35
-17:chaussette-0.05 pop .38
-17:repassée clochette .22
-18 pop .20
-19:depuis whoosh .18
-19:Mais-0.65 grincement .30
-19:Mais-0.22 porte .45
-19:Mais-0.15 serrure .40
-19:entend boum .22
-# 2. le café, douzième retard
-20-0.05 whoosh .25
-20:café clochette .40
-20:montre tic .35
-20:montre+0.35 tic .35
-21 porte .30
-21:canard pop .30
-22 toc .20
-24 pop .22
-24:Jade papier .25
-24:Sauf boum .25
-25-0.2 tic .25
-25:douzième gliss .22
-25:treizième toc .45
-26:loyer papier .35
-# 3. le camion jaune
-27-0.05 whoosh .28
-27:camion revele .30
-27:vendre toc .25
-28 toc .25
-28:pâte pop .22
-28:clients pop .22
-29 papier .45
-30:poches papier .30
-30:onze piece .55
-30:onze+0.22 piece .45
-30:onze+0.44 piece .40
-30:bouton toc .30
-31:ramassant gliss .25
-31:boutique revele .28
-31:écrit grincement .25
-31:Je piece .30
-32 whoosh .22
-# 4. la boutique pleine
-33-0.05 clochette .40
-33:souffler souffle .50 .8
-33:gens verre .30
-34:papa boing .25
-34:cent verre .35
-34:bain plop .30
-35 toc .30
-35:Regarde bip .25
-35:abonne-toi clochette .40
-35:étiquettes papier .30
-# 5. la méfiance
-36 papier .45
-36:un papier .35
-36:un+0.35 papier .35
-37 papier .30
-37:trois papiers .35 .6
-37:allumettes tic .25
-38 pop .22
-38:deux verre .45
-39:Jade bip .45
-39:Salut pop .25
-39:piège boum .22
-40:souffles souffle .60 1.0
-40:méfiance pop .40
-40:méfiance+0.25 verre .35
-40:vérifie toc .30
-40:vérifie+0.3 toc .28
-41 papiers .30 .7
-42:lu tic .20
-42:signes papier .30
-42:signes+0.25 tampon .45
+4 papiers .30 .5
+4:propriétaire-0.1 papier .50
+4:lundi tampon .50
+4:midi boum .40
+4:prends papiers .30 .5
+4:files pas_suite .35 .8
+# 1. en avance
+5-0.05 whoosh .25
+5:café clochette .40
+5:treize tic .30
+5:treize+0.45 tic .28
+5:tablier pop .28
+6 tic .25
+6:montre tic .35
+6:montre+0.35 tic .35
+6:secoue tic .30
+6:secoue+0.25 toc .22
+7 toc .28
+8 papier .25
+8:habitude pop .22
+9 pop .20
+10:canard pop .30
+11 toc .20
+13 pop .22
+13:sauf boum .25
+14-0.2 tic .25
+14:retard gliss .22
+14:treizième toc .45
+15 pop .22
+15:vendre piece .40
+# 2. le camion jaune
+16-0.05 clochette .35
+16:camion revele .30
+16:vendre toc .25
+17 toc .25
+17:pâte pop .22
+17:clients pop .22
+18:onze piece .55
+18:onze+0.22 piece .45
+18:onze+0.44 piece .40
+18:bouton toc .30
+18:poses papiers .50 .6
+18:bouton#1 toc .22
+19 pop .30
+20:boutique revele .28
+20:achète grincement .25
+21:toi whoosh .22
+22 papier .30
+22:camion revele .30
+# 3. la méfiance
+23:papa boing .25
+23:cent verre .35
+23:bain plop .30
+24 papier .30
+24:trois papiers .35 .6
+24:allumettes tic .25
+25 pop .22
+25:deux verre .45
+26:écrit bip .45
+26:Salut pop .25
+26:piège boum .22
+27:souffles souffle .60 1.0
+27:méfiance pop .40
+27:méfiance+0.25 verre .35
+27:vérifie toc .30
+27:vérifie+0.3 toc .28
+28 papiers .30 .7
+29:lu tic .20
+29:signes papier .30
+29:signes+0.25 tampon .45
+30 pop .25
+30:c'est whoosh .30
+30:acheter-0.1 verre .50
+30:Et boum .30
+30:meilleur gliss .28
+# 4. le palier
+31-0.1 whoosh .28
+31:sors porte .40
+31:sors+0.5 papier .30
+31:chaussettes pop .38
+31:claque+0.08 boum .85
+31:claque+0.10 porte .60
+31:encore toc .20
+31:Parce toc .22
+32 pop .28
+32:double serrure .45
+33 tic .25
+35 whoosh .18
+36 grincement .45
+36:essaies+0.2 bois .35
+36:depuis grincement .35
+36:tout boing .28
+36:tout+0.45 bois .18
+36:tout+0.95 bois .16
+37 grincement .50
+37:passer bois .45
+38:large pop .25
+39 grincement .55
+39:passer bois .60
+39:dis pop .35
+40:voisin-0.35 serrure .35
+40:voisin-0.15 porte .35
+40:chaussette-0.05 pop .38
+40:repassée clochette .22
+41 pop .20
+42:depuis whoosh .18
+42:Mais-0.65 grincement .30
+42:Mais-0.22 porte .45
+42:Mais-0.15 serrure .40
+42:entend boum .22
 # 6. sans retard
 43:réveilles pop .28
 43:minute tic .30
@@ -147,7 +146,7 @@ BRUITS = """
 46 tic .30
 49 toc .22
 50 papier .45
-50:Quatre papiers .40 .7
+50:Deux papiers .40 .7
 51 pop .25
 52:résonne bois .25
 52:œilleton gliss .22
@@ -601,12 +600,12 @@ BRUITS = """
 319 pop .25
 319:prénom clochette .28
 """
-AMBIANCES = [('0', 'poste', .28), ('4:Et', 'poste', .24), ('5', 'cuisine', .24), ('20', 'poste', .24), ('27', 'village', .28), ('33', 'poste', .26), ('43', 'cuisine', .24), ('54', 'poste', .24), ('67', 'poste', .26), ('76', 'cuisine', .24), ('83', 'poste', .24), ('95', 'nuit', .20), ('98', 'cuisine', .22),
+AMBIANCES = [('0', 'poste', .28), ('5', 'poste', .24), ('16', 'village', .28), ('23', 'poste', .26), ('31', 'cuisine', .24), ('43', 'cuisine', .24), ('54', 'poste', .24), ('67', 'poste', .26), ('76', 'cuisine', .24), ('83', 'poste', .24), ('95', 'nuit', .20), ('98', 'cuisine', .22),
              ('105', 'poste', .26), ('108', 'fontaine_soir', .26), ('109', 'cuisine', .22), ('121:quiz', 'poste', .24), ('138', 'poste', .24), ('145', 'cuisine', .22), ('200', 'village', .28), ('211', 'cuisine', .22), ('221', 'poste', .24), ('228', 'cuisine', .20), ('231', 'village', .24), ('232', 'cuisine', .22), ('238', 'village', .30),
              ('247', 'village', .22), ('251', 'poste', .24), ('274', 'fontaine_soir', .28), ('280', 'cuisine', .24), ('291', 'village', .28), ('297:Trois', 'fontaine_soir', .26), ('304', 'poste', .24), ('312', 'cuisine', .24)]
-HUMEURS = [('0', 'curieux'), ('1', 'leger'), ('4', 'tension'), ('5', 'leger'), ('10', 'tension'), ('11', 'leger'), ('19:Mais', 'curieux'), ('20', 'leger'), ('25', 'tension'), ('27', 'tendre'), ('30', 'leger'), ('31', 'curieux'), ('33', 'leger'), ('36', 'curieux'), ('39', 'tendre'), ('40', 'curieux'), ('43', 'leger'), ('52:Et', 'curieux'),
+HUMEURS = [('0', 'curieux'), ('1', 'leger'), ('4', 'tension'), ('4:Donc', 'action'), ('5', 'leger'), ('14', 'tension'), ('15', 'triomphe'), ('16', 'tendre'), ('18', 'leger'), ('20:La', 'curieux'), ('21', 'leger'), ('22:quatre', 'triomphe'), ('23', 'leger'), ('24', 'curieux'), ('26', 'tendre'), ('27', 'curieux'), ('30', 'tension'), ('31', 'leger'), ('42:Mais', 'curieux'), ('43', 'leger'), ('52:Et', 'curieux'),
            ('54', 'leger'), ('58', 'action'), ('66:fêter', 'leger'), ('68', 'curieux'), ('70', 'leger'), ('75', 'curieux'), ('78', 'tendre'), ('81', 'curieux'), ('83', 'leger'), ('90:Le', 'tendre'), ('95', 'leger'), ('98', 'tendre'), ('104', 'tension'), ('105', 'curieux'), ('107', 'triomphe'), ('109', 'leger'), ('115', 'tendre'), ('121', 'tendre'), ('126', 'leger'),
            ('130:Tu', 'tension'), ('131', 'leger'), ('135:La', 'tendre'), ('136', 'tension'), ('145', 'curieux'), ('150', 'curieux'), ('155', 'tendre'), ('161', 'leger'), ('164', 'action'), ('169', 'tendre'), ('175', 'curieux'), ('178', 'action'), ('187', 'tendre'), ('190', 'curieux'), ('193', 'action'), ('198', 'curieux'), ('200', 'tension'), ('203', 'tendre'), ('207', 'tension'), ('209', 'triomphe'),
            ('211', 'leger'), ('215', 'tension'), ('217', 'tendre'), ('221', 'triomphe'), ('222:Et', 'tension'), ('231', 'action'), ('239', 'curieux'), ('241', 'tension'), ('245', 'action'), ('252', 'curieux'), ('256', 'action'), ('259', 'tendre'), ('263', 'tension'), ('266', 'curieux'), ('267', 'triomphe'), ('270', 'leger'), ('274', 'tendre'), ('276', 'leger'),
            ('280', 'leger'), ('288', 'tendre'), ('291', 'curieux'), ('297', 'leger'), ('302', 'action'), ('304', 'tendre'), ('312', 'leger'), ('316', 'triomphe'), ('318:une', 'tendre')]
-SILENCES = [('5:claque', '5:et'), ('19:Mais-0.75', '19:Mais'), ('52:noir', '53'), ('130:tienne', '131'), ('138:Adrien', '139'), ('157', '158'), ('160', '161'), ('172', '173'), ('208', '209'), ('219', '221'), ('263:passe', '264'), ('312:claquer', '312:encore')]
+SILENCES = [('31:claque', '31:et'), ('42:Mais-0.75', '42:Mais'), ('52:noir', '53'), ('130:tienne', '131'), ('138:Adrien', '139'), ('157', '158'), ('160', '161'), ('172', '173'), ('208', '209'), ('219', '221'), ('263:passe', '264'), ('312:claquer', '312:encore')]

@@ -152,6 +152,171 @@
     },
     {
      "who": "narr",
+     "text": "C'est pile ton loyer, et ton propriétaire change la serrure lundi à midi. Donc tu prends l'argent, et tu files travailler.",
+     "voir": "le papier au gros feutre rouge ; toi, les billets dans la main"
+    }
+   ]
+  },
+  {
+   "set": "cafe",
+   "lien": "tu viens de vendre ton retard, donc tu arrives en avance au travail",
+   "cast": {
+    "hero": "",
+    "bruno": "",
+    "jade": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Tu es serveur au café d'en face, et tu commences à quatorze heures. À treize heures cinquante-neuf, tu es déjà là, avec le tablier dans le bon sens.",
+     "voir": "l'horloge, puis toi, bien droit, le tablier impeccable"
+    },
+    {
+     "who": "narr",
+     "text": "Ton patron, Bruno, t'attendait avec une montre dans chaque main. Il les secoue toutes les deux.",
+     "voir": "Bruno, une montre dans chaque main"
+    },
+    {
+     "who": "bruno",
+     "text": "Elles sont cassées.",
+     "voir": "Bruno, une montre collée à l'oreille",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "text": "Au fond, Jade lève le nez de son gros livre, parce que d'habitude, c'est son moment préféré.",
+     "voir": "Jade, assise, qui baisse son livre"
+    },
+    {
+     "who": "jade",
+     "text": "Et l'excuse ? Hier, c'était quoi, déjà ?",
+     "voir": "Jade, le menton dans la main"
+    },
+    {
+     "who": "hero",
+     "text": "Il y avait un canard dans l'ascenseur !",
+     "voir": "toi, essoufflé, le tablier à l'envers"
+    },
+    {
+     "who": "bruno",
+     "text": "Il n'y a pas d'ascenseur dans ton immeuble.",
+     "voir": "Bruno, le sourcil levé"
+    },
+    {
+     "who": "hero",
+     "text": "Justement, il était perdu.",
+     "voir": "toi, sérieux comme un pape",
+     "pause": 0.25
+    },
+    {
+     "who": "narr",
+     "text": "Tout le café rigole, sauf Bruno.",
+     "voir": "les clients pliés en deux ; Bruno, immobile"
+    },
+    {
+     "who": "bruno",
+     "text": "C'était ton douzième retard du mois. Au treizième, tu me rendais ton tablier.",
+     "voir": "il montre l'ardoise et ses douze barres"
+    },
+    {
+     "who": "narr",
+     "text": "Sauf que le treizième, tu viens de le vendre.",
+     "voir": "toi, très fier",
+     "pause": 0.15
+    }
+   ]
+  },
+  {
+   "set": "rue",
+   "lien": "ton retard t'a rapporté deux mille euros, et Malo t'attend à la sortie",
+   "cast": {
+    "malo": "",
+    "hero": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À la fin du service, ton meilleur ami Malo t'attend dehors, devant un camion jaune. C'est un vieux camion à crêpes, à vendre huit mille euros, et vous en rêvez tous les deux.",
+     "voir": "le camion jaune, un peu rouillé, une crêpe géante peinte dessus ; un carton « À VENDRE 8 000 € »"
+    },
+    {
+     "who": "malo",
+     "text": "Moi, je ferais la pâte ici. Et toi, tu parlerais aux clients là, parce que tu dis n'importe quoi et que ça les fait rester.",
+     "voir": "Malo mime, le nez contre la vitre du camion"
+    },
+    {
+     "who": "narr",
+     "text": "Ce matin, à vous deux, vous aviez onze euros et un bouton. Là, tu poses deux mille euros à côté du bouton.",
+     "voir": "les pièces et le bouton, vus d'en haut, puis les billets"
+    },
+    {
+     "who": "malo",
+     "text": "T'as braqué qui ?",
+     "voir": "Malo, les mains sur les joues"
+    },
+    {
+     "who": "hero",
+     "text": "Personne. J'ai vendu mon retard. La boutique, là, elle achète les défauts.",
+     "voir": "la petite boutique aux vitres colorées, la pancarte qui se balance"
+    },
+    {
+     "who": "malo",
+     "text": "Les défauts ? Mais alors, toi, t'es millionnaire !",
+     "voir": "Malo, plié en deux"
+    },
+    {
+     "who": "narr",
+     "text": "Ces deux mille euros-là, c'est pour ton loyer. Mais quatre défauts de plus, et le camion est à vous.",
+     "voir": "vous deux, les bras en l'air devant le camion"
+    }
+   ]
+  },
+  {
+   "set": "boutique",
+   "lien": "il faut quatre défauts de plus, donc tu retournes à la boutique",
+   "cast": {
+    "hero": "",
+    "dame": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Donc tu retournes à la boutique. Devant toi, un papa de sept enfants demande cent grammes d'égoïsme, pour pouvoir prendre un bain ce soir.",
+     "voir": "un papa épuisé, un enfant sur les épaules, un autre accroché à la jambe"
+    },
+    {
+     "who": "hero",
+     "text": "C'est quoi, l'arnaque ? Il y a trois pages de contrat, et moi, je lis tout. Même la notice des allumettes.",
+     "voir": "toi, le contrat contre la poitrine"
+    },
+    {
+     "who": "dame",
+     "text": "Ah, vous êtes méfiant, en plus. Celui-là aussi, je vous le prends deux mille.",
+     "voir": "la dame sort déjà un bocal vide"
+    },
+    {
+     "who": "narr",
+     "text": "Tu réfléchis. Il y a trois jours, Jade t'a écrit : « Salut, le serveur aux excuses ! Tu fais équipe avec moi, au quiz de jeudi prochain ? » Et tu n'as pas répondu, parce que c'était sûrement un piège.",
+     "voir": "le message de Jade sur ton téléphone, avec un cœur ; toi, qui regardes derrière toi"
+    },
+    {
+     "who": "narr",
+     "text": "Alors tu souffles, et ta méfiance tombe dans le bocal. Elle vérifie le couvercle.",
+     "voir": "une petite créature verte aux yeux immenses tâte le couvercle"
+    },
+    {
+     "who": "dame",
+     "text": "C'est le même contrat pour tous vos défauts. Tout est expliqué page trois.",
+     "voir": "elle tourne les pages jusqu'à la signature"
+    },
+    {
+     "who": "narr",
+     "text": "D'habitude, tu aurais lu la page trois. Mais elle a l'air gentille, alors tu signes.",
+     "voir": "ta main signe, la page trois se referme"
+    },
+    {
+     "who": "narr",
      "text": "Ce qu'elle ne te dit pas, c'est que la même personne va acheter tous tes défauts. Et dans un mois, cette personne aura ta place, ta blague et ton meilleur ami.",
      "voir": "une main inconnue prend le bocal violet sur l'étagère"
     }
@@ -159,7 +324,7 @@
   },
   {
    "set": "palier",
-   "lien": "retour au matin de la vente : pourquoi tu avais besoin d'argent",
+   "lien": "tu rentres chez toi, et il te reste encore des défauts",
    "cast": {
     "malo": "",
     "hero": "",
@@ -168,12 +333,12 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Revenons à ce matin. Tu sors ta poubelle en chaussettes, la porte claque, et tu as encore perdu tes clés.",
+     "text": "En rentrant, tu sors ta poubelle en chaussettes, la porte claque, et tu as encore perdu tes clés. Parce que ça, tu ne l'as pas vendu.",
      "voir": "toi, la poubelle à la main, une chaussette trouée, devant ta porte fermée"
     },
     {
      "who": "narr",
-     "text": "Heureusement, ton meilleur ami Malo porte ton double autour du cou.",
+     "text": "Heureusement, Malo porte ton double autour du cou.",
      "voir": "Malo monte l'escalier, la clé qui brille au bout d'une ficelle rouge"
     },
     {
@@ -185,21 +350,6 @@
      "who": "hero",
      "text": "On est samedi, ça va.",
      "voir": "toi, très sûr de toi"
-    },
-    {
-     "who": "malo",
-     "text": "Et ça, c'était scotché en bas.",
-     "voir": "Malo décolle un papier de son pouce et te le tend"
-    },
-    {
-     "who": "narr",
-     "text": "C'est ton propriétaire : « Deux mille euros de loyer, lundi à midi, ou je change la serrure. »",
-     "voir": "le papier, plein cadre, écrit au gros feutre rouge"
-    },
-    {
-     "who": "hero",
-     "text": "Au moins, j'aurai plus de clés à perdre.",
-     "voir": "toi, qui hausses les épaules ; Malo, la main sur le visage"
     },
     {
      "who": "malo",
@@ -240,161 +390,6 @@
      "who": "narr",
      "text": "Monsieur a vingt-deux ans, il vit en face depuis trois ans, et vous ne savez pas son prénom. Mais lui, il entend tout.",
      "voir": "le voisin referme sa porte tout doucement, et personne ne le regarde ; l'œilleton, un petit rond de lumière"
-    }
-   ]
-  },
-  {
-   "set": "cafe",
-   "lien": "tu as perdu vingt minutes sur le palier, donc tu arrives en retard au travail",
-   "cast": {
-    "hero": "",
-    "bruno": ""
-   },
-   "lines": [
-    {
-     "who": "narr",
-     "text": "À cause des clés, tu arrives à neuf heures vingt au café où tu es serveur. Ton patron, Bruno, t'attend depuis neuf heures avec une montre dans chaque main.",
-     "voir": "l'horloge, puis Bruno, une montre dans chaque main"
-    },
-    {
-     "who": "hero",
-     "text": "Il y avait un canard dans l'ascenseur !",
-     "voir": "toi, essoufflé, le tablier à l'envers"
-    },
-    {
-     "who": "bruno",
-     "text": "Il n'y a pas d'ascenseur dans ton immeuble.",
-     "voir": "Bruno, le sourcil levé"
-    },
-    {
-     "who": "hero",
-     "text": "Justement, il était perdu.",
-     "voir": "toi, sérieux comme un pape"
-    },
-    {
-     "who": "narr",
-     "text": "Tout le café rigole, même Jade, qui révise ici tous les matins. Sauf Bruno.",
-     "voir": "Jade cache son sourire derrière un gros livre ; Bruno, immobile"
-    },
-    {
-     "who": "bruno",
-     "text": "C'est ton douzième retard du mois. Au treizième, tu me rends ton tablier.",
-     "voir": "il trace une douzième barre sur l'ardoise"
-    },
-    {
-     "who": "narr",
-     "text": "Et sans travail, ton loyer, tu peux l'oublier.",
-     "voir": "le papier du propriétaire dépasse de la poche de ton tablier"
-    }
-   ]
-  },
-  {
-   "set": "rue",
-   "lien": "il te faut deux mille euros avant lundi, et Malo t'attend devant le café",
-   "cast": {
-    "malo": "",
-    "hero": ""
-   },
-   "lines": [
-    {
-     "who": "narr",
-     "text": "À midi, Malo t'attend dehors, devant le camion jaune. C'est un vieux camion à crêpes, à vendre huit mille euros, et vous en rêvez tous les deux.",
-     "voir": "le camion jaune, un peu rouillé, une crêpe géante peinte dessus ; un carton « À VENDRE 8 000 € »"
-    },
-    {
-     "who": "malo",
-     "text": "Moi, je ferais la pâte ici. Et toi, tu parlerais aux clients là, parce que tu dis n'importe quoi et que ça les fait rester.",
-     "voir": "Malo mime, le nez contre la vitre du camion"
-    },
-    {
-     "who": "hero",
-     "text": "Malo, il me faut deux mille euros pour lundi. Alors huit mille en plus…",
-     "voir": "tu déplies le papier du propriétaire"
-    },
-    {
-     "who": "narr",
-     "text": "Vous videz vos poches sur le trottoir, et vous avez onze euros et un bouton.",
-     "voir": "les pièces et le bouton, vus d'en haut"
-    },
-    {
-     "who": "narr",
-     "text": "C'est en ramassant le bouton que tu vois la boutique, juste derrière le camion. Sur la porte, il y a écrit : « J'achète vos défauts. Je paie tout de suite. »",
-     "voir": "la petite boutique aux vitres colorées, la pancarte qui se balance"
-    },
-    {
-     "who": "malo",
-     "text": "Vas-y. Toi, t'es millionnaire.",
-     "voir": "Malo te pousse dans le dos"
-    }
-   ]
-  },
-  {
-   "set": "boutique",
-   "lien": "tu es entré, et tu viens de vendre ton retard",
-   "cast": {
-    "dame": "",
-    "hero": ""
-   },
-   "lines": [
-    {
-     "who": "narr",
-     "text": "Voilà comment tu t'es retrouvé à souffler dans un bocal. Et tu n'es pas tout seul, parce que des gens viennent ici exprès pour en acheter.",
-     "voir": "la boutique pleine : des clients avec des paniers, des bocaux qui bougent"
-    },
-    {
-     "who": "narr",
-     "text": "Devant toi, un papa de sept enfants demande cent grammes d'égoïsme, pour pouvoir prendre un bain ce soir.",
-     "voir": "un papa épuisé, un enfant sur les épaules, un autre accroché à la jambe"
-    },
-    {
-     "who": "narr",
-     "text": "Et tout en bas, il y a un bocal gratuit dont personne ne veut : « Regarde les vidéos sans s'abonner. » Si c'est le tien, abonne-toi vite, elle fait les étiquettes ce soir.",
-     "voir": "le bocal poussiéreux, une petite créature qui regarde un téléphone"
-    }
-   ]
-  },
-  {
-   "set": "boutique",
-   "lien": "deux mille euros pour un souffle, ça te paraît louche",
-   "cast": {
-    "hero": "",
-    "dame": ""
-   },
-   "lines": [
-    {
-     "who": "narr",
-     "text": "Toi, tu regardes tes billets à la lumière, un par un, parce que tu n'y crois pas.",
-     "voir": "un billet devant la lampe, ton œil plissé"
-    },
-    {
-     "who": "hero",
-     "text": "C'est quoi, l'arnaque ? Il y a trois pages de contrat, et moi, je lis tout. Je lis même la notice des allumettes.",
-     "voir": "toi, le contrat contre la poitrine"
-    },
-    {
-     "who": "dame",
-     "text": "Ah, vous êtes méfiant, en plus. Celui-là aussi, je vous le prends deux mille.",
-     "voir": "la dame sort déjà un bocal vide"
-    },
-    {
-     "who": "narr",
-     "text": "Tu réfléchis. Il y a trois jours, Jade t'a écrit : « Salut, le serveur aux excuses ! Tu fais équipe avec moi, au quiz de jeudi prochain ? » Et tu n'as pas répondu, parce que tu t'es dit que c'était sûrement un piège.",
-     "voir": "le message de Jade sur ton téléphone, avec un cœur ; toi, qui regardes derrière toi"
-    },
-    {
-     "who": "narr",
-     "text": "Alors tu souffles, et ta méfiance tombe dans le bocal. Elle vérifie le couvercle.",
-     "voir": "une petite créature verte aux yeux immenses tâte le couvercle"
-    },
-    {
-     "who": "dame",
-     "text": "C'est le même contrat pour tous vos défauts. Tout est expliqué page trois.",
-     "voir": "elle tourne les pages jusqu'à la signature"
-    },
-    {
-     "who": "narr",
-     "text": "D'habitude, tu aurais lu la page trois. Mais elle a l'air gentille, alors tu signes.",
-     "voir": "ta main signe, la page trois se referme"
     }
    ]
   },
@@ -443,7 +438,7 @@
     },
     {
      "who": "hero",
-     "text": "C'est fini, ça. La boutique derrière le camion, elle m'a acheté mon retard, et ma méfiance avec. Quatre mille euros !",
+     "text": "C'est fini, ça. La boutique derrière le camion, elle l'a vraiment gardé, mon retard. Deux mille euros !",
      "voir": "tu sors les billets qui restent"
     },
     {
@@ -458,8 +453,8 @@
     },
     {
      "who": "narr",
-     "text": "Et toi, tu vendrais quel défaut en premier ? Dis-le en commentaire.",
-     "voir": "toi, face à nous, un bocal vide à la main"
+     "text": "Et toi, tu vendrais quel défaut en premier ? Dis-le en commentaire. Et si ton défaut, c'est de regarder les vidéos sans t'abonner, celui-là, je te l'achète tout de suite.",
+     "voir": "toi, face à nous, un bocal vide à la main ; puis la petite créature grise qui regarde un téléphone"
     }
    ]
   },

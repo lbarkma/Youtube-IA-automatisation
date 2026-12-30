@@ -9,7 +9,7 @@ def _sc(n_mots, **kw):
 def test_ouverture_calme_refusee():
     pb = controle_retention(dict(scenes=[_sc(270), _sc(100)]))
     assert any("cold_open" in p["probleme"] for p in pb)
-    assert any("79 s" in p["probleme"] for p in pb)
+    assert any("68 s" in p["probleme"] for p in pb)
 
 
 def test_teaser_puis_retour_accepte():
@@ -76,7 +76,7 @@ def test_longue_trop_courte_signalee():
 
 
 def test_ouverture_directe_acceptee():
-    sc = [_sc(100, ouverture_directe=True)] + [_sc(140) for _ in range(23)]   # ~16 min, scènes de 41 s
+    sc = [_sc(100, ouverture_directe=True)] + [_sc(165) for _ in range(23)]   # ~16 min, scènes de 41 s
     assert controle_retention(dict(miniature={"set": "x", "persos": ["hero"]}, scenes=sc)) == []
 
 
@@ -86,6 +86,16 @@ def test_voix_au_telephone_sans_etre_dans_la_scene():
     assert controle_local({"scenes": [scene]})
     ligne["off"] = True
     assert not controle_local({"scenes": [scene]})
+
+
+
+def test_debut_hache_ou_trop_peuple_refuse():
+    from etsi.anim3d.coherence import controle_debut
+    gens = [dict(who=w, text="Il monte. Six étages. Encore.") for w in "abcde" * 6]
+    pb = [p["probleme"] for p in controle_debut(dict(scenes=[dict(set=x, lines=gens[i * 6:i * 6 + 6]) for i, x in enumerate("wxyz")]))]
+    assert any("hachée" in p for p in pb) and any("personnages" in p for p in pb) and any("lieux" in p for p in pb)
+    calme = dict(who="narr", text="Tu arrives en avance au café, alors ton patron secoue ses deux montres.")
+    assert controle_debut(dict(scenes=[dict(set="cafe", lines=[calme] * 20)])) == []
 
 
 from etsi.anim3d.coherence import controle_ecriture

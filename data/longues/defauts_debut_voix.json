@@ -1,0 +1,244 @@
+{
+ "title": "Et Si Tu Pouvais VENDRE Tes DÉFAUTS ?",
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "titre n° 3 de data/veille-longues/concepts-2026-12-28.md, choisi par Bryan le 28/12/2026 ; histoire à nous (data/longues/idees-2026-12-28.md)",
+ "histoire": "Un seul voisin a acheté les cinq défauts du héros, parce qu'il l'entendait rire avec son ami à travers la porte. Pour les reprendre, le héros se sert de ce qu'il sait d'eux.",
+ "calendrier": "jour 1 = samedi (retard, méfiance) ; 3 = lundi (loyer) ; 6 = jeudi (quiz) ; 7 = vendredi (paris, entêtement) ; 15 = samedi (clés) ; 16 = dimanche (Malo rend le double) ; 27 = jeudi (Adrien) ; 28 = vendredi (le refus, le plan) ; 29 = samedi (le pari, le camion) ; 30 = dimanche, 20 h",
+ "argent": "5 x 2 000 = 10 000 €. 2 000 € au propriétaire, 8 000 € dans la boîte « camion », rendus à Adrien contre 4 défauts. Le camion est acheté 5 000 € avec l'argent d'Adrien.",
+ "creatures": {
+  "retard": "violette, essoufflée, arrive toujours 20 minutes après",
+  "méfiance": "verte, deux yeux immenses",
+  "paris": "deux dés à pattes",
+  "entêtement": "petite chèvre rouge qui fonce dans le verre",
+  "clés perdues": "petit nuage bleu qui a oublié ce qu'il cherchait"
+ },
+ "gestes": {
+  "le double des clés": "ficelle rouge au cou de Malo → posé sur la table → deuxième crochet → ficelle bleue pour Adrien → c'est toi qui la portes",
+  "le retard arrive après": "gag de l'ouverture → gagne le contrat → même plan qu'au début",
+  "l'armoire": "« elle va passer » → abandonnée → chez Adrien → Adrien porté comme elle → « je vais passer »",
+  "le canard": "ton excuse → la même dans la bouche d'Adrien → un vrai canard → la fin",
+  "l'œilleton": "noir quand vous riez → Adrien explique",
+  "la chaussette repassée": "gag → la preuve qu'Adrien tiendra parole",
+  "l'heure avancée d'une demi-heure": "Malo depuis la sixième → Jade à la fin",
+  "onze euros et un bouton": "début → devant le camion",
+  "le prénom": "personne ne connaît celui d'Adrien → Adrien demande celui de la dame"
+ },
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "malo": {
+    "top": "tshirt",
+    "color": "#e8763a",
+    "pants": "#3a5088",
+    "hair": "curly",
+    "hairColor": "#5a3420",
+    "tall": 1.26,
+    "note": "ficelle rouge avec une clé autour du cou, puis ficelle bleue"
+   },
+   "jade": {
+    "top": "cardigan",
+    "color": "#8a5ac8",
+    "pants": "#3a3a4a",
+    "hair": "bob",
+    "hairColor": "#1f1a24",
+    "girl": true,
+    "tall": 1.2
+   },
+   "adrien": {
+    "top": "shirt",
+    "color": "#f4f1ea",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#8a5a2a",
+    "tall": 1.3,
+    "note": "22 ans ; impeccable au début, chemise de travers quand il a tes défauts"
+   },
+   "dame": {
+    "top": "cardigan",
+    "color": "#2f7a7a",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#c8c8d0",
+    "girl": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.14
+   },
+   "bruno": {
+    "top": "tshirt",
+    "color": "#3a3a3a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#2a2a2a",
+    "mustache": true,
+    "tall": 1.32
+   },
+   "karim": {
+    "top": "tshirt",
+    "color": "#c83a4a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#1a1a1a",
+    "tall": 1.26
+   },
+   "vendeur": {
+    "top": "coat",
+    "color": "#8a7a5a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#9a9aa0",
+    "tall": 1.24
+   }
+  }
+ },
+ "miniature": {
+  "set": "boutique",
+  "persos": [
+   "hero",
+   "dame"
+  ],
+  "texte": "2 000 €"
+ },
+ "voices": {
+  "malo": "IHngRooVccHyPqB4uQkG",
+  "adrien": "xclXfpLYbMIBNgiHTm8S",
+  "dame": "1T2MOlQA0Xp3hNv1dBxp",
+  "jade": "F",
+  "bruno": "H",
+  "karim": "H",
+  "vendeur": "H"
+ },
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "plaza_night_real",
+   "cold_open": true,
+   "cast": {
+    "dame": "a",
+    "hero": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[mysterious] Et si tu pouvais VENDRE tes DÉFAUTS ?",
+     "voir": "toi, les joues gonflées, au-dessus d'un bocal ouvert ; derrière, des murs entiers de bocaux colorés",
+     "n": 0
+    },
+    {
+     "who": "narr",
+     "text": "[playful] Tu souffles dans un bocal pour y mettre ton retard, sauf qu'il ne se passe rien.",
+     "voir": "le bocal vide, ton œil collé contre le verre",
+     "n": 1
+    },
+    {
+     "who": "dame",
+     "text": "[calmly] Attendez un peu. Les retards, ça arrive toujours après.",
+     "voir": "la dame de la boutique, les bras croisés, tranquille",
+     "n": 2
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Vingt minutes plus tard, une petite chose violette tombe au fond, essoufflée. Et la dame pose deux mille euros devant toi.",
+     "voir": "la petite créature violette, la langue pendante ; la balance ; les billets",
+     "n": 3
+    },
+    {
+     "who": "narr",
+     "text": "[excited] C'est pile ton loyer, et ton propriétaire change la serrure lundi à midi. Donc tu prends l'argent, et tu files travailler.",
+     "voir": "le papier au gros feutre rouge ; toi, les billets dans la main",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "bruno": "a",
+    "hero": "b",
+    "jade": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[proud] Tu es serveur au café d'en face, et tu commences à quatorze heures. À treize heures cinquante-neuf, tu es déjà là, avec le tablier dans le bon sens.",
+     "voir": "l'horloge, puis toi, bien droit, le tablier impeccable",
+     "n": 5
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Ton patron, Bruno, t'attendait avec une montre dans chaque main. Il les secoue toutes les deux.",
+     "voir": "Bruno, une montre dans chaque main",
+     "n": 6
+    },
+    {
+     "who": "bruno",
+     "text": "[deadpan] Elles sont cassées.",
+     "voir": "Bruno, une montre collée à l'oreille",
+     "n": 7
+    },
+    {
+     "who": "narr",
+     "text": "[playful] Au fond, Jade lève le nez de son gros livre, parce que d'habitude, c'est son moment préféré.",
+     "voir": "Jade, assise, qui baisse son livre",
+     "n": 8
+    },
+    {
+     "who": "jade",
+     "text": "[teasing] Et l'excuse ? Hier, c'était quoi, déjà ?",
+     "voir": "Jade, le menton dans la main",
+     "n": 9
+    },
+    {
+     "who": "hero",
+     "text": "[breathless, very serious] Il y avait un canard dans l'ascenseur !",
+     "voir": "toi, essoufflé, le tablier à l'envers",
+     "n": 10
+    },
+    {
+     "who": "bruno",
+     "text": "[suspicious] Il n'y a pas d'ascenseur dans ton immeuble.",
+     "voir": "Bruno, le sourcil levé",
+     "n": 11
+    },
+    {
+     "who": "hero",
+     "text": "[very seriously] Justement, il était perdu.",
+     "voir": "toi, sérieux comme un pape",
+     "n": 12
+    },
+    {
+     "who": "narr",
+     "text": "[laughing] Tout le café rigole, sauf Bruno.",
+     "voir": "les clients pliés en deux ; Bruno, immobile",
+     "n": 13
+    },
+    {
+     "who": "bruno",
+     "text": "[stern] C'était ton douzième retard du mois. Au treizième, tu me rendais ton tablier.",
+     "voir": "il montre l'ardoise et ses douze barres",
+     "n": 14
+    },
+    {
+     "who": "narr",
+     "text": "[smug] Sauf que le treizième, tu viens de le vendre.",
+     "voir": "toi, très fier",
+     "n": 15
+    }
+   ]
+  }
+ ],
+ "voix_notes": "héros + narrateur = Hugo (~190 Hz, vif) ; malo = Corentin (~160 Hz) ; adrien = Kenzy (~130 Hz, posé, élégant) ; dame = Loulou (60 ans, ~210 Hz) ; « set » = décor de remplacement (l'outil de voix ne connaît pas les décors Blender), sans effet sur le son",
+ "voix_seules": true,
+ "coherence": false
+}

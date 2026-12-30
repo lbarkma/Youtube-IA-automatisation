@@ -12,7 +12,7 @@ Deux niveaux :
   geste qui a un effet dans l'histoire alors que le texte n'en parle pas).
 - controle_ecriture(script) : phrases reliées, une image par réplique, chaque scène provoquée par une autre (27/12).
   Champs attendus dans une longue : « voir » sur chaque réplique (ce qu'on voit), « lien » sur chaque scène sauf la 1re (sa cause) ;
-- controle_retention(script) : rythme mesurable (17/12) : ouverture sur le moment le plus fort, puis retour en arrière ;
+- controle_retention(script) : rythme mesurable (17/12) : ouverture sur le pouvoir en action ;
   aucune scène de plus de 45 s dans les 2:30 premières.
 - controle(script) : Claude relit tout le script comme un spectateur et liste les vrais problèmes (avec une correction).
 longue_auto refuse de lancer les voix tant qu'il reste un problème (script "coherence": false pour forcer).
@@ -123,12 +123,11 @@ def controle_local(script: dict) -> list[dict]:
     return res
 
 
-MOTS_PAR_S = 3.4          # débit mesuré sur « talent » (1 838 mots en 9:03)
-TEASER_MAX_S = 25         # ouverture : le moment le plus fort de l'histoire, puis le retour en arrière
+MOTS_PAR_S = 4.0          # débit mesuré sur « PEUR » (4 386 mots en 18:18) ; « talent » : 3,4 (1 838 mots en 9:03)
+TEASER_MAX_S = 25         # ouverture : le moment le plus fort de l'histoire, la suite peut être dans l'ordre ou revenir en arrière (30/12)
 SCENE_MAX_S = 45          # dans les 2:30 premières, une scène plus longue est découpée (nouveau lieu ou nouvel événement)
 DEBUT_S = 150
 DUREE_MIN_S = 15 * 60     # 20/12, Bryan : « ses vidéos sont beaucoup plus longues que les nôtres » (TOI 15-20 min, nous 9)
-RETOUR = re.compile(r"plus tôt|revenons|avant[- ]hier|la veille|ce matin|il y a \w+ (jours?|heures?|semaines?)", re.I)
 
 
 def _mots(sc: dict) -> int:
@@ -138,7 +137,8 @@ def _mots(sc: dict) -> int:
 def controle_retention(script: dict) -> list[dict]:
     """17/12 : la longue « âge » (1:58 de durée moyenne) et la longue « talent » (1:57) perdent les gens au même endroit.
     Les deux ouvrent sur une scène calme qui explique la règle (talent : 79 s de crêperie avant la 1re action), alors que
-    TOI ouvre en plein pouvoir, puis « Revenons à ce matin ». Règles de rythme mesurables, sans IA."""
+    TOI ouvre en plein pouvoir. 30/12 : le retour en arrière n'est plus exigé (« talent » et « Dernier humain » en avaient un, et perdaient
+    les gens pareil). Règles de rythme mesurables, sans IA."""
     res, scenes = [], script.get("scenes", [])
     if script.get("short") or not scenes:
         return res
@@ -152,15 +152,12 @@ def controle_retention(script: dict) -> list[dict]:
     elif not s0.get("cold_open"):
         res.append(dict(scene=0, ligne=0, texte=(s0.get("lines") or [{}])[0].get("text", ""),
                         probleme="la vidéo n'ouvre ni sur le moment le plus fort (\"cold_open\"), ni directement sur le concept en action (\"ouverture_directe\").",
-                        correction=f"ajouter une scène 0 \"cold_open\": true de {TEASER_MAX_S} s max = le pouvoir au maximum + la conséquence, puis « 3 jours plus tôt »"))
+                        correction=f"ajouter une scène 0 \"cold_open\": true de {TEASER_MAX_S} s max = le pouvoir déjà vendu, gagné ou utilisé + ce que ça change tout de suite"))
     else:
         d = _mots(s0) / MOTS_PAR_S
         if d > TEASER_MAX_S:
             res.append(dict(scene=0, ligne=0, texte=s0["lines"][0].get("text", ""), probleme=f"ouverture de {d:.0f} s (max {TEASER_MAX_S} s).",
                             correction="garder seulement le moment le plus fort et sa chute"))
-        if len(scenes) > 1 and not RETOUR.search(" ".join(str(l.get("text", "")) for l in scenes[1].get("lines", [])[:2])):
-            res.append(dict(scene=1, ligne=0, texte=(scenes[1].get("lines") or [{}])[0].get("text", ""),
-                            probleme="après l'ouverture, rien ne dit qu'on revient en arrière.", correction="1re phrase : « 3 jours plus tôt. » ou « Revenons à ce matin. »"))
     t = 0.0
     for si, sc in enumerate(scenes):
         d = _mots(sc) / MOTS_PAR_S
@@ -169,11 +166,13 @@ def controle_retention(script: dict) -> list[dict]:
                             probleme=f"scène de {d:.0f} s dans les {DEBUT_S // 60}:{DEBUT_S % 60:02d} premières (max {SCENE_MAX_S} s) : on perd les gens ici.",
                             correction="découper : nouveau lieu ou nouvel événement (danger, gag, pouvoir) toutes les 30-45 s, règle montrée en action"))
         t += d
-    res += controle_premiere_minute(script)
+    res += controle_premiere_minute(script) + controle_debut(script)
     return res
 
 
 PREMIERE_MIN_S = 60
+VOIX_DEBUT_MAX = 3        # 30/12, six débuts de TOI (4,5 à 41 M) : une petite scène suivie, pas une présentation de personnages
+LIEUX_DEBUT_MAX = 2       # les deux avant 0:45
 PROMESSE_S = 30           # ce que montre la miniature doit être à l'écran avant 0:30
 _NB = r"(?:\d+|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|vingt(?:[- ]quatre)?|trente|cent|mille)"
 REGLE = re.compile(r"\bsi tu\b|\bà la fois\b|\bpour toujours\b|\bil faut\b|\btu dois\b|\btu ne peux\b|\btant que\b|\binterdit|\brègle"
@@ -235,6 +234,32 @@ def controle_premiere_minute(script: dict) -> list[dict]:
             res.append(dict(scene=si, ligne=li, texte=txt,
                             probleme=f"à {int(t) // 60}:{int(t) % 60:02d}, deux phrases d'explication de règle d'affilée dans la 1re minute.",
                             correction="garder une seule phrase, la suivante montre ce qui arrive (gag, danger)"))
+    return res
+
+
+def controle_debut(script: dict) -> list[dict]:
+    """30/12 : « Dernier humain » a gardé 34 % des gens à 1:00, comme « talent » (38 %), avec un autre moteur et une autre ouverture.
+    Six débuts de TOI lus en entier : des phrases longues et reliées, un ou deux lieux, peu de voix, une seule petite scène suivie.
+    Mesures sur la 1re minute ; le reste (avantage secret, conséquence montrée) se relit à la main, voir §25 de la méthode."""
+    if script.get("short") or not script.get("scenes"):
+        return []
+    debut = [(si, li, ln) for si, li, t, ln in _minutage(script) if t < PREMIERE_MIN_S]
+    texte = " ".join(str(ln.get("text", "")) for _, _, ln in debut)
+    n = [len(p.split()) for p in re.split(r"(?<=[.!?…])\s+", texte) if p.strip()]
+    if len(n) < 6:
+        return []
+    premier, res = str(debut[0][2].get("text", "")), []
+    moyenne, courtes = sum(n) / len(n), sum(x <= 3 for x in n) / len(n)
+    if moyenne < MOTS_PAR_PHRASE_MIN or courtes > PHRASES_COURTES_MAX:
+        res.append(dict(scene=0, ligne=0, texte=premier, probleme=f"1re minute hachée : {moyenne:.1f} mots par phrase, {courtes:.0%} de phrases de 3 mots ou moins (« Dernier humain » : 4,2 mots).",
+                        correction="une seule petite scène suivie : action, réaction, chute, avec des phrases reliées"))
+    voix = {ln.get("who") for _, _, t, ln in _minutage(script) if t < SCENE_MAX_S} - {"narr", "hero", None}
+    if len(voix) > VOIX_DEBUT_MAX:
+        res.append(dict(scene=0, ligne=0, texte=premier, probleme=f"{len(voix)} personnages parlent avant 0:45 (max {VOIX_DEBUT_MAX}) : {', '.join(sorted(voix))}.",
+                        correction="garder ceux de la petite scène, les autres arrivent quand l'histoire a besoin d'eux"))
+    lieux = {script["scenes"][si].get("set") for si, _, t, _ in _minutage(script) if t < SCENE_MAX_S}
+    if len(lieux) > LIEUX_DEBUT_MAX:
+        res.append(dict(scene=0, ligne=0, texte=premier, probleme=f"{len(lieux)} lieux avant 0:45 (max {LIEUX_DEBUT_MAX}).", correction="rester dans la scène du pouvoir jusqu'à sa chute"))
     return res
 
 
