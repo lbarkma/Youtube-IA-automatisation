@@ -9,10 +9,10 @@ Demande de Bryan (30/12) : « Trouve une solution pour absurville c'est plus pos
 - Le genre marche encore : chaîne médiane à 7 500 vues par Short. Des chaînes de moins de 60 vidéos ont des Shorts à 100 k et plus.
 - Ce n'est pas le rendu Roblox simple : « tout le monde connaît la date de sa mort » fait 1 M avec une image très proche de la nôtre (mairie, passants, carte d'identité). « La mer monte d'un étage » : 871 k avec un rendu simple. Et beaucoup de chaînes très jolies plafonnent à 1-2 k.
 - Même chaîne, même image, mêmes voix : 1,6 k pour un Short, 436 k pour un autre (eliottville) ; 2,3 k et 1 M (EtSiDansMaVille). Chez la moitié des chaînes, le meilleur Short fait au moins 9 fois le Short habituel. C'est donc l'idée qui fait l'écart.
-- Notre niveau : médiane 2 450 vues. Pour les chaînes entre 1 500 et 4 000 vues, 0,8 % des Shorts atteignent 80 k. Entre 10 k et 30 k : 11 %. Seules 6 chaînes sur 141 font 80 k et plus sur un Short normal. « 80 k sur chaque Short » ne s'atteint donc pas d'un coup : il faut d'abord un niveau habituel de 10 k.
+- Notre niveau : médiane 2 550 vues. Pour les chaînes entre 1 500 et 4 000 vues, 0,8 % des Shorts atteignent 80 k. Entre 10 k et 30 k : 11 %. Seules 6 chaînes sur 141 font 80 k et plus sur un Short normal. « 80 k sur chaque Short » ne s'atteint donc pas d'un coup : il faut d'abord un niveau habituel de 10 k.
 
 ## Chez nous
-- Titres « Dans cette ville, tu… » (10 Shorts) : médiane 4 550. Tous les autres (16) : 2 300. Écart moyen x2,7. Nos 3 meilleurs en font partie, et 8 de nos 9 meilleurs.
+- Titres « tu peux », « tu vois », « tu reçois » (10 Shorts) : médiane 4 550. Tous les autres (16) : 2 300. Écart moyen x2,7. Nos 3 meilleurs en font partie, et 8 de nos 9 meilleurs.
 - La v9 (« ma mère… », « mon père… », anecdote dans une pièce) devait être jugée sur 3 épisodes : 2,7 k, 1,4 k, 1,1 k. Test raté. Il en restait 4 dans la file.
 - Leçon du 28/12 CORRIGÉE : « aucun inconnu avant 20 s » était faux. « Années de vie », notre meilleure courbe, montre trois habitants dans les 11 premières secondes. Le problème de « démission » : les inconnus REMPLACENT maman au milieu de l'histoire ; dans « années » ils servent d'exemples de la règle, avant l'histoire.
 
@@ -28,9 +28,9 @@ Cause principale : la v9 a remplacé une règle que le spectateur s'applique («
 6. Titre : « Dans cette ville, tu… ».
 
 ## File
-- 30/12 : 24_puni remonté sans tournage (exemples du voisin et du directeur dès la 3e seconde), nouveau titre.
-- Ensuite 32_douleur, 35_dix (nouveau), 33_pouvoir, 34_eternue (réplique 03 remise).
-- 25, 26, 27 (v9) : réserve seulement, si rien d'autre n'est prêt.
+- 30/12 : 32_douleur, filmé ce matin (dossier 23b_douleur), avec une ouverture dans la rue si elle est prête à temps.
+- Ensuite 35_dix (nouveau), 34_eternue (réplique 03 remise, ouverture dans la rue), 33_pouvoir.
+- 24, 25, 26, 27 (v9) : réserve seulement, avec un titre qui dit la règle.
 
 ## Jugement
 4 épisodes v11, à 24 h : continué ≥ 75 %, et au moins 2 sur 4 au-dessus de 5 k. Sinon, on arrête la cadence d'un Short par jour et on pose à Bryan la question de la chaîne.
