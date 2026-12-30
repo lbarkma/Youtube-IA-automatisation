@@ -708,3 +708,25 @@ La vidéo a trois pistes audio (français, anglais, espagnol) : la miniature doi
 2. Mots courts et parlés, pas une traduction mot à mot (« BONJOUR ? » → « HELLO? » / « ¿HOLA? », « TON RETARD » → « BEING LATE » / « LLEGAR TARDE »).
 3. Comparer les versions à 300 px de large à côté de l'originale.
 4. Dans Studio : Langues > clic sur la langue > Miniature > Ajouter > Mettre à jour. Sur une vidéo déjà publiée, seulement avec l'accord de Bryan.
+
+## 27. Ce que disent les 30 dernières vidéos de TOI et leurs commentaires (30/12)
+
+Lu : 30 titres avec leurs vues, plus de 130 commentaires sous MAFIA, GRAND-MÈRE, VITESSE et une vidéo ancienne peu vue. Pas de courbe de rétention : ce sont des pistes.
+
+| Sujet (vidéos depuis le 9/12) | Vues | Médiane |
+|---|---|---|
+| Une force ou une identité que les autres ignorent (grand-mère, mafia, plus FORT, mère, chaussures) | 45, 15, 14, 13, 8 M | environ 14 M |
+| Un pouvoir choisi (vitesse, langues, animaux, eau, sauts, 60 secondes) | 27, 14, 9,7, 9,6, 8,8, 7,6 M | environ 9,6 M |
+| Une ville à règle, une renaissance | 3 à 8 M | 6 à 7 M |
+
+Les vidéos ont de 1 à 21 jours, donc les vues ne sont pas au même âge. Celles d'avant le 8/12 font 0,2 à 1,6 M, mais la chaîne était alors toute petite : ne rien en conclure sur leurs sujets.
+
+**Ce que les gens recopient dans les commentaires :** un gag qui se VOIT, fait par un personnage secondaire (le sac dinosaure de Marco), et la révélation tendre de la fin.
+Puis ils racontent l'idée en une phrase et s'imaginent à la place de « tu ». Ils écrivent surtout en anglais, espagnol, portugais, turc, arabe : d'où les pistes et miniatures par langue.
+
+**À vérifier avant les voix :**
+1. Le sujet a un « les autres ne savent pas », visible dès la première scène.
+2. Au moins trois gags compréhensibles sans le son, dont deux par des personnages secondaires.
+3. Aucune victoire seulement racontée. « Tout devient facile, tu ne casses plus rien » = résumé. Karim parie, « tu » réponds « non merci », tout le café se retourne = scène.
+4. Miniature à 168 × 94 pixels, en couleurs puis en noir et blanc, à côté de celles de TOI : une action, un ou deux objets, 0 à 4 mots qui ne répètent pas le titre,
+   rien d'important en bas à droite (la durée s'y affiche).

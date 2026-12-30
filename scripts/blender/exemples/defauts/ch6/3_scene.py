@@ -36,12 +36,12 @@ P('A', 171, pres('malo', 1.45, -4, lens=34), malo='repos|tend /nervous >d', hero
 P('A', 172, pres('hero', 1.35, 16, lens=35), hero='repos /triste >malo', malo=None)
 P('A', 173, pres('malo', 1.35, 0, lens=35), malo='repos /triste ~fatigue @(.55,.85) >(.55,0,.2)', hero=None)
 P('A', 174, pres('hero', 1.25, 10, lens=36), hero='repos /smile >malo', malo=None)
-P('A', 175, va((1.05, -1.95, 1.62), (1.12, -1.80, 1.60), (1.35, .1, 1.24), 32), hero='menton|repos /tired +- >jade', jade='tend|gobelet /think +-|contrat ~assis @a_e >hero', malo='repos /triste +- ~assis @a_n >jade')
+P('A', 175, va((1.05, -1.95, 1.62), (1.12, -1.80, 1.60), (1.35, .1, 1.24), 32), hero=None, jade='tend|gobelet /think +-|contrat ~assis @a_e >hero', malo='repos /triste +- ~assis @a_n >jade')
 P('A', 176, pres('hero', 1.40, 14, lens=35), hero='menton|repos /tired +- >jade', malo=None, jade=None)
 P('A', 177, pres('malo', 1.50, 0, lens=34), malo='facepalm /tired ~assis @a_n >cam', hero=None)
 P('A', '177:poussé', va((-1.15, -1.55, 1.62), (-1.05, -1.45, 1.60), (.55, .45, 1.25), 28), malo='joues /tired >hero', hero='repos /tired >malo', jade='repos|gobelet /triste ~assis @a_e >malo')
 # ---- 19 : le pari
-P('A', 178, va((.55, -2.75, 1.70), (.45, -2.45, 1.70), (.15, .3, 1.42), 27), hero='index_haut|gobelet /shock +-|feutre ~droit @(-.55,-.10) >cam', malo='repos /shock >hero', jade='repos /shock >hero')
+P('A', 178, va((.55, -2.75, 1.70), (.50, -2.60, 1.70), (.24, .3, 1.42), 25), hero='index_haut|gobelet /shock +-|feutre ~droit @(-.55,-.10) >cam', malo='repos /shock >hero', jade='repos /shock >hero')
 P('A', "178:C'est", pres('hero', 1.40, 8, lens=35), hero='index_haut|gobelet /grin >cam', malo=None, jade=None)
 P('A', '178:Il', va((-1.25, -1.9, 1.70), (-1.1, -1.75, 1.68), (.45, .3, 1.32), 28), hero='tend|gobelet /grin >malo', malo='repos /think >hero', jade='repos|gobelet /think >hero')
 P('A', '178:vingt', pres('hero', 1.25, 2, lens=36), hero='v|gobelet /laugh >cam', malo=None, jade=None)
@@ -104,8 +104,8 @@ def rue(s, f):
 
 f.decor('C', rue, cast={'malo': dict(cle=None)})
 # ---- 21 : le vendeur du camion
-P('C', 200, va((-1.9, 1.0, 1.85), (-1.5, 1.25, 1.82), (.2, 4.6, 1.55), 24, fstop=9), hero='repos|gobelet /calm +-|boite @(-1.6,3.2)->(-.35,3.15) >camion_c', malo='hanche|repos /triste @(-2.35,3.75)->(-1.30,3.55) >camion_c', vendeur='bras_haut|bras_haut /smile @(3.30,3.75) >panneau')
-P('C', '200:devant', va((.6, .7, 1.75), (.9, .9, 1.74), (2.2, 4.4, 1.70), 26, fstop=9), hero='repos|gobelet /shock @(.35,3.05) >vendeur', malo='repos /shock @(-.55,3.35) >vendeur')
+P('C', 200, va((-1.9, .9, 1.85), (-1.7, 1.05, 1.82), (.1, 4.6, 1.55), 22, fstop=9), hero='repos|gobelet /calm +-|boite @(-1.6,3.2)->(-.35,3.15) >camion_c', malo='hanche|repos /triste @(-2.35,3.75)->(-1.30,3.55) >camion_c', vendeur='bras_haut|bras_haut /smile @(3.30,3.75) >panneau')
+P('C', '200:devant', va((.6, .6, 1.75), (.75, .7, 1.74), (1.95, 4.4, 1.70), 24, fstop=9), hero='repos|gobelet /shock @(.72,3.10) >vendeur', malo=None)
 P('C', '200:enlève', va((2.2, 1.55, 1.75), (2.35, 1.72, 1.74), (3.15, 4.0, 1.68), 30), vendeur='repos|gobelet /smile +-|pancarte @(3.05,3.35) >cam', hero=None, malo=None)
 P('C', 201, pres('vendeur', 1.50, -14, lens=34), vendeur='gobelet|repos /smile +cle_camion|- @(1.75,3.10) >hero')
 P('C', "201:c'est", pres('vendeur', 1.30, -6, lens=36), vendeur='gobelet|tend /smug >hero')

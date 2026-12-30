@@ -9,14 +9,20 @@ from mise_en_scene import Film, duo, epaule, fixe, objet, pres, va
 f = Film(__file__, RO); P = f.plan
 
 
-def cafe(s, f): return L.cafe(s, f, photo=True, barres=12)
+def cafe(s, f):   # la photo n'est au mur qu'à partir du moment où Bruno l'accroche
+    import objets as O
+    p = L.cafe(s, f, photo=True, barres=12); O.montrer(p['photo'], f, ('83:Bruno', 999.0)); return p
 
 
 f.decor('A', cafe, cast={'hero': dict(tablier=True)})
 f.groupe('salle', ['h05', 'h06', 'h08'])
 # ---- 10 : « d'accord »
-P('A', 83, va((-2.3, -2.3, 1.85), (-1.95, -2.1, 1.80), (-.35, 1.2, 1.35), 25, fstop=9), hero='gobelet|gobelet /smile +assiettes|assiettes @(-1.5,.55)->(.4,.25) >cam', h08='repos /smile @(.95,1.0) >hero')
-P('A', '83:Bruno', va((.35, .35, 1.70), (.60, .55, 1.78), (1.42, 3.0, 1.98), 29), hero=None, h08=None, bruno='bras_haut|bras_haut /smile @(.72,2.45) >pho')
+P('A', 83, va((-2.3, -2.3, 1.85), (-1.95, -2.1, 1.80), (-.35, 1.2, 1.35), 25, fstop=9), hero='gobelet|gobelet /smile +assiettes|assiettes @(-1.5,.55)->(.4,.25) >cam', h08='repos /smile @(1.45,1.05) >hero')
+P('A', '83:Karim', pres('karim', 1.45, 24, lens=34), karim='pointe|repos /smug ~assis @a_k_e >hero', hero=None, h08=None)
+P('A', '83:quinze', pres('hero', 1.60, -10, v=-.10, lens=32), hero='gobelet|gobelet /think +assiettes|assiettes @(.4,.25) >karim', karim=None, h06=None)
+P('A', '83:toi', pres('hero', 1.25, 8, lens=36), hero='gobelet|gobelet /smile_closed +assiettes|assiettes >cam')
+P('A', '83:Tout#1', va((1.15, -3.0, 1.80), (1.12, -2.92, 1.78), (-.72, .55, 1.32), 19.5, fstop=9), karim='joues /shock ~assis @a_k_e >hero', h06='repos /shock ~assis @a_k_o >hero', h08='repos /shock @(1.45,1.05) >hero', hero='gobelet|gobelet /smile +assiettes|assiettes @(.4,.25) >cam')
+P('A', '83:Bruno', va((.35, .35, 1.70), (.60, .55, 1.78), (1.42, 3.0, 1.98), 29), hero=None, h08=None, h06=None, karim=None, bruno='bras_haut|bras_haut /smile @(.72,2.45) >pho')
 P('A', '83:employé', va((1.95, .45, 1.88), (1.95, .72, 1.90), (1.95, 3.0, 1.95), 31), bruno=None, hero='repos /smile +- @(2.22,2.45) >cam')
 P('A', 84, va((-.95, -1.75, 1.72), (-.92, -1.6, 1.71), (-.85, .7, 1.46), 29), bruno='repos|gobelet /smile +-|planning @(-1.35,.65) >hero', hero='repos /smile +- @(-.25,.65) >bruno')
 P('A', 85, pres('hero', 1.30, 10, lens=36), hero='repos /smile_closed >bruno', bruno=None)

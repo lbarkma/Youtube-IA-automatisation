@@ -28,7 +28,7 @@ def cafe(s, f):
 
 f.decor('A', cafe, cast={'malo': dict(cle=None)})
 f.groupe('salle', ['h02', 'h05', 'h06', 'h08', 'h10'])
-P('A', '121:Alors', va((-2.9, -1.6, 1.85), (-2.6, -1.5, 1.82), (.3, .6, 1.40), 24, fstop=9), hero='repos|gobelet /smile +-|verre ~droit @(-.9,-.55)->(.45,.55) >jade', malo='repos /laugh ~assis @a_e >jade', jade='coeur|repos /laugh ~assis @a_n >malo', h05='repos /smile ~assis @a_t3_e >hero')
+P('A', '121:Alors', va((-2.9, -1.6, 1.85), (-2.6, -1.5, 1.82), (.3, .6, 1.40), 24, fstop=9), hero='repos|gobelet /smile +-|verre ~droit @(-.9,-.55)->(.45,.55) >jade', malo='repos /laugh ~assis @a_e >jade', jade='coeur|repos /laugh ~assis @a_n >malo', h05=None)
 P('A', 122, va((.55, -.35, 1.72), (.75, -.20, 1.68), (2.30, 1.75, 1.28), 29), hero=None, malo='repos /grin >jade', jade='clap_a|clap_b /laugh >malo', h05=None)
 P('A', '122:veste', objet('ves', 1.75, -52, 4, lens=38, av=.12), malo=None, jade=None)
 P('A', 123, pres('hero', 1.40, -24, lens=35), hero='repos|gobelet /think +-|verre @(1.05,.75) >d')
@@ -43,10 +43,10 @@ P('A', '127:canard', pres('adrien', 1.40, 184, lens=34), adrien='pointe|hausse /
 P('A', 128, pres('malo', 1.45, -24, lens=34), malo='pointe|coeur /laugh >adrien', adrien=None)
 P('A', '128:immeuble', va((.80, -.45, 1.62), (.90, -.32, 1.60), (2.30, 1.75, 1.28), 28), malo='coeur /laugh ~assis >jade', jade='joues /laugh >malo')
 P('A', 129, pres('adrien', 1.50, 180, lens=33), adrien='bras_haut|bras_haut /triste >cam', malo=None, jade=None)
-P('A', 130, va((.20, -3.0, 2.05), (.15, -2.85, 2.00), (.05, 1.2, 1.22), 19, fstop=9), adrien='hausse /smile @(-.75,-.05) >karim', hero='repos|gobelet /calm +-|verre @(.75,.35) >cam', malo='coeur /laugh ~assis @a_e >adrien', jade='joues /laugh ~assis @a_n >adrien', karim='pointe|repos /laugh ~assis @a_k_e >adrien', h06='coeur /laugh ~assis @a_k_o >adrien')
+P('A', 130, va((.62, -3.05, 2.05), (.58, -2.95, 2.00), (-.18, 1.2, 1.22), 18, fstop=9), adrien='hausse /smile @(-.75,-.05) >karim', hero='repos|gobelet /calm +-|verre @(.75,.35) >cam', malo='coeur /laugh ~assis @a_e >adrien', jade='joues /laugh ~assis @a_n >adrien', karim='pointe|repos /laugh ~assis @a_k_e >adrien', h06=None)
 P('A', '130:Tu', va((.75, -1.55, 1.70), (.75, -1.05, 1.68), (.75, .55, 1.56), 33), hero='repos|gobelet /think +-|verre >cam', adrien=None, karim=None, h06=None, malo=None, jade=None)
 P('A', "130:C'est", pres('hero', 1.15, 0, lens=38), hero='repos|gobelet /triste +-|verre >cam')
-P('A', 131, pres('karim', 1.55, 24, lens=33), karim='gobelet|repos /grin +moutarde|- >cam', hero=None, h06='repos /grin ~assis @a_k_o >karim')
+P('A', 131, pres('karim', 1.55, 24, lens=33), karim='gobelet|repos /grin +moutarde|- >cam', hero=None, h06=None)
 P('A', 132, pres('adrien', 1.40, 8, lens=35), adrien='gobelet|gobelet /grin +cuillere|moutarde @(-.55,-.35) >cam', karim=None, h06=None)
 P('A', 133, pres('adrien', 1.40, 2, lens=35), adrien='bouche|gobelet /pained +cuillere|moutarde >cam')
 P('A', '133:monde', va((.2, -2.75, 1.60), (.1, -2.6, 1.58), (-.45, .3, 1.55), 23, fstop=9), adrien='bras_haut|bras_haut /laugh +moutarde|- >cam', karim='bras_haut|bras_haut /shock ~droit @(-1.75,.30) >adrien', h02='clap_a|clap_b /laugh @(-2.45,.75) >adrien', malo='victoire /laugh ~saute @(.35,.45) >adrien', jade='clap_a|clap_b /laugh ~droit @(1.10,.75) >adrien', h10='bras_haut|bras_haut /laugh @(-1.15,1.05) >adrien')
@@ -77,7 +77,7 @@ def boutique(s, f):
 
 f.decor('B', boutique, cast={'hero': {}})
 # ---- 15 : page trois
-P('B', 138, va((-1.0, -2.45, 1.75), (-.8, -1.7, 1.70), (-.20, 1.0, 1.32), 27, fstop=8), hero='repos /pained @(.95,-2.1)=>(.55,-.10) >boc5', dame='repos /calm @derr_g >hero')
+P('B', 138, va((-1.0, -2.45, 1.75), (-.85, -2.1, 1.72), (.02, 1.0, 1.32), 25, fstop=8), hero='repos /pained @(.35,-1.0)->(.55,-.10) >boc5', dame='repos /calm @derr_g >hero')
 P('B', '138:tes', va((-.95, .02, 1.42), (-.35, .02, 1.40), (-.22, .98, 1.17), 31), hero=None, dame=None)
 P('B', '138:Adrien', objet((-.22, .86, 1.13), .56, 0, 4, lens=42, av=.06))
 P('B', 139, pres('hero', 1.45, 188, lens=34), hero='gobelet|gobelet /shock +bocal_v|bocal_v @client >dame')
@@ -127,7 +127,7 @@ def chez_lui(s, f):
 f.decor('D', chez_lui, cast={'adrien': dict(pansements=True)})
 # ---- 17 : une chaise, une assiette, un verre
 P('D', 150, va((.55, -2.5, 1.70), (.70, -2.35, 1.66), (1.10, -.5, .92), 30))
-P('D', '150:milieu', va((1.8, -2.55, 1.55), (1.45, -2.35, 1.60), (.15, 1.1, 1.38), 22, fstop=9), hero='repos /shock @(-1.35,-.45)->(-.70,-.15) >arm', adrien='repos /nervous @(-1.95,-.70) >hero')
+P('D', '150:milieu', va((1.8, -2.55, 1.55), (1.60, -2.45, 1.60), (-.30, 1.1, 1.38), 20, fstop=9), hero='repos /shock @(-1.35,-.45)->(-.70,-.15) >arm', adrien='repos /nervous @(-1.95,-.70) >hero')
 P('D', 151, pres('hero', 1.50, 12, lens=33), hero='tend|repos /shock @(-.55,.25) >arm', adrien=None)
 P('D', 152, pres('adrien', 1.45, 0, lens=34), adrien='gobelet|gobelet /smile @(-1.60,-.40) >cam', hero=None)
 P('D', '152:démonté', pres('adrien', 1.25, 8, lens=36), adrien='repos|hausse /smile_closed >hero')

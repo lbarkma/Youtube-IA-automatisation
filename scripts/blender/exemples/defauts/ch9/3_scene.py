@@ -146,7 +146,7 @@ P('P', 317, pres('hero', 1.30, 8, lens=36), hero='bras_haut|repos /shock ~droit 
 P('P', 318, va((-.05, -2.35, 1.55), (.0, -2.2, 1.50), (.35, .75, 1.0), 25), hero='coeur|repos /laugh ~accroupi @(-.95,.25) >cam', adrien='coeur|repos /laugh ~accroupi @(-.20,.05) >cam', malo='bras_haut|repos /laugh ~assis +- @m_m >cam', jade='joues /laugh ~assis @m_j >cam')
 P('P', '318:voisine', va((.95, -1.55, 1.72), (.85, -1.40, 1.71), (-.95, 1.2, 1.35), 28), malo=None, jade=None, adrien=None, hero='coeur|repos /laugh ~accroupi @(.55,.15) >cam', h09='repos|repos /triste +courses|courses @(-1.45,1.35)->(-.80,1.30) >d')
 P('P', '318:bonjour', pres('h09', 1.40, 0, lens=35), hero=None, h09='repos|repos /triste +courses|courses @(-.35,1.05) >cam')
-P('P', '318:continue', va((-1.35, -1.05, 1.72), (-1.20, -.95, 1.71), (.55, 1.4, 1.42), 28), h09='repos|repos /triste +courses|courses @(.05,1.55)->(.62,1.80,.36) >d', adrien='repos /think ~accroupi @(.10,-.15) >d', malo=None, hero='joues /laugh ~accroupi @(-1.08,.40) >cam')
+P('P', '318:continue', va((-1.35, -1.15, 1.72), (-1.28, -1.10, 1.71), (.42, 1.4, 1.42), 25), h09='repos|repos /triste +courses|courses @(.05,1.55)->(.62,1.80,.36) >d', adrien='repos /think ~accroupi @(.10,-.15) >d', malo=None, hero='joues /laugh ~accroupi @(-1.08,.40) >cam')
 P('P', 319, va((-.75, -.85, 1.72), (-.62, -.72, 1.72), (.45, 1.35, 1.62), 30), hero=None, adrien='salut|gobelet /smile ~droit +-|courses @(-.42,.80) >cam', h09='repos|repos /shock +-|courses @(.80,1.80,.36) >adrien')
 P('P', '319:prénom', pres('h09', 1.15, -28, lens=38), adrien=None, h09='repos|repos /smile +-|courses >cam')
 f.jouer()
