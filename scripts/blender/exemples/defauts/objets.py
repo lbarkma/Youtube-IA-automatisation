@@ -285,3 +285,9 @@ def paume(texte=None):
     [d.arc([a * S, c * S, g * S, h * S], p, q, fill=o, width=9 * S) for a, c, g, h, p, q in ((250, 700, 560, 1080, 200, 290), (330, 500, 800, 640, 20, 160))]
     for i, l in enumerate(texte or ()): t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(t).text((520 * S, (720 + 150 * i) * S), l, font=_font(150 * S), fill='#2a48c0', anchor='mm'); im.alpha_composite(t.rotate(4, center=(W // 2, 760 * S), resample=Image.BICUBIC))
     p = os.path.join(OP.TMP, f'paume_{len(texte or ())}.png'); os.makedirs(OP.TMP, exist_ok=True); im.resize((1000, 1300), Image.LANCZOS).save(p); return p
+
+
+def poubelle(pos=(0, 0, 0), coul='#e8b030', ech=1.0):
+    """Une corbeille de cuisine ouverte, avec son sac blanc qui dépasse du bord (0,62 m de haut)."""
+    av = noms(); c, b, n = uni(coul, .4), uni('#f4f2fb', .5), uni('#1b1638', .9); cylindre('pb', (0, 0, 0), .17, .21, .60, c, 40, .01); cylindre('pb_b', (0, 0, .565), .222, .222, .055, b, 40, .02); cylindre('pb_n', (0, 0, .616), .185, .185, .006, n, 40)
+    o = groupe('poubelle', av, pos, 0); o.scale = (ech,) * 3; return o
