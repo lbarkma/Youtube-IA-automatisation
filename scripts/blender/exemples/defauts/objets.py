@@ -177,13 +177,13 @@ def bocal_plein(coul, pos, ech=1.0, cap=0, etiq=None):
     o = groupe('bocal_plein', av, pos, cap); o.scale = (ech,) * 3; return o
 
 
-def telephone(nom, titre, bulles, coul='#8a5ac8', heure='21:14', appel=False):
+def telephone(nom, titre, bulles, coul='#8a5ac8', heure='21:14', appel=False, cheveux='#a8743a'):
     """Un écran de téléphone plein cadre. bulles = [(texte en lignes, 'g'|'d')…] ; appel = l'écran d'un appel de « titre » avec son visage."""
     from PIL import Image, ImageDraw
     from decor_hall_gare import _font
     W, H = 900, 1500; im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([6, 6, W - 7, H - 7], 110, fill='#2b2b45', outline='#17122e', width=12); d.rounded_rectangle([44, 48, W - 45, H - 49], 76, fill='#6ac0ee' if appel else '#fbf4ff'); d.rounded_rectangle([340, 66, 560, 104], 19, fill='#2b2b45')
     if appel:
-        x, y, r = 450, 560, 210; d.ellipse([x - r, y - r, x + r, y + r], fill='#fff6e2', outline='#2b2470', width=14); d.ellipse([x - 120, y - 120, x + 120, y + 130], fill='#ffffff', outline='#2b2470', width=12); d.pieslice([x - 128, y - 150, x + 128, y + 70], 180, 360, fill='#a8743a', outline='#2b2470', width=12); [d.ellipse([x + s * 46 - 17, y + 6, x + s * 46 + 17, y + 46], fill='#2b2470') for s in (-1, 1)]; d.arc([x - 40, y + 40, x + 40, y + 96], 20, 160, fill='#2b2470', width=11)
+        x, y, r = 450, 560, 210; d.ellipse([x - r, y - r, x + r, y + r], fill='#fff6e2', outline='#2b2470', width=14); d.ellipse([x - 120, y - 120, x + 120, y + 130], fill='#ffffff', outline='#2b2470', width=12); d.pieslice([x - 128, y - 150, x + 128, y + 70], 180, 360, fill=cheveux, outline='#2b2470', width=12); [d.ellipse([x + s * 46 - 17, y + 6, x + s * 46 + 17, y + 46], fill='#2b2470') for s in (-1, 1)]; d.arc([x - 40, y + 40, x + 40, y + 96], 20, 160, fill='#2b2470', width=11)
         d.text((450, 250), titre, font=_font(140), fill='#17325a', anchor='mm'); d.text((450, 880), 'appel entrant…' if appel is True else appel, font=_font(62), fill='#17325a', anchor='mm'); [d.ellipse([a - 92, 1130, a + 92, 1314], fill=c) for a, c in ((250, '#e8303a'), (650, '#2fae4a'))]
         for a, q in ((250, 135), (650, 0)): t = Image.new('RGBA', (200, 200), (0, 0, 0, 0)); e = ImageDraw.Draw(t); e.arc([34, 34, 230, 230], 180, 270, fill='#ffffff', width=30); e.ellipse([22, 112, 74, 164], fill='#ffffff'); e.ellipse([112, 22, 164, 74], fill='#ffffff'); t = t.rotate(q + 90, resample=Image.BICUBIC); im.alpha_composite(t, (a - 100, 1122))
     else:
@@ -238,5 +238,36 @@ def papier_adonner():
 
 def veste(pos=(0, 0, 0), cap=0, coul='#f4f1ea', ech=1.24):
     """Une veste posée sur le dossier d'une chaise (mêmes pos, cap et ech que la chaise)."""
-    av = noms(); c, d = uni(coul, .9), uni('#c9c2b4', .9); boite('ve_d', (-.235, .145, .46), (.235, .262, .985), c, .045); boule('ve_e', (0, .205, .955), .15, c, (1.55, .52, .42), 20); [(tuyau('ve_m', [(s * .23, .205, .92), (s * .275, .205, .74), (s * .265, .19, .52)], .044, c, 14), tuyau('ve_p', [(s * .265, .19, .535), (s * .264, .188, .50)], .049, d, 14)) for s in (-1, 1)]
+    av = noms(); c, d = uni(coul, .9), uni('#c9c2b4', .9); boite('ve_d', (-.245, .125, .46), (.245, .285, .985), c, .045); boule('ve_e', (0, .205, .955), .15, c, (1.55, .52, .42), 20); [(tuyau('ve_m', [(s * .23, .205, .92), (s * .275, .205, .74), (s * .265, .19, .52)], .044, c, 14), tuyau('ve_p', [(s * .265, .19, .535), (s * .264, .188, .50)], .049, d, 14)) for s in (-1, 1)]
     boite('ve_c', (-.10, .13, .93), (.10, .27, 1.02), d, .03); [boule('ve_b', (0, .140, z), .014, uni('#3a4468', .4), seg=10) for z in (.60, .70, .80)]; o = groupe('veste', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def adrien_raide(expr='shock', pos=(0, 0, 0), cap=0, nom=None):
+    """Adrien porté comme un meuble : à l'horizontale, raide, la tête vers la droite de qui regarde (cap 0 = vu du sud ; 90 = vu de l'est, tête au nord). Le redresser : rotation y de -90 (debout) à 0."""
+    return decalque(nom or 'raide_' + expr, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images', f'perso_raide_{expr}.png'), 2.28, .972, pos, (90, 0, cap), .22)
+
+
+def raide_parle(f, a, b, mots, expr='shock', cap=0, nom='rp'):
+    """Adrien porté, visible de a à b, qui parle pendant les répliques « mots » = [(a, b)…] : la bouche s'ouvre et se ferme. Rend le parent à placer et à animer."""
+    import bpy
+    pr = bpy.data.objects.new(nom, None); bpy.context.scene.collection.objects.link(pr); A, B = (adrien_raide(e, nom=nom + e) for e in (expr, expr + '_b')); t0, t1 = f.t(a), f.t(b); F1, F2 = [], []; t = t0; i = 0
+    parle = lambda u: any(f.t(x) - .02 <= u < f.t(y) for x, y in mots)
+    while t < t1 - 1e-4:
+        u = min(t1, t + (.125 if parle(t) else .25)); (F2 if parle(t) and i % 2 else F1).append((t + f.av, u + f.av)); t = u; i += 1
+    for o, P in ((A, F1), (B, F2)): o.parent = pr; P and montrer(o, f, *P)
+    if not F2: B.hide_render = True
+    pr.rotation_euler = (0, 0, math.radians(cap)); return pr
+
+
+def dehors(vue='sol_jour', w=1.10, h=2.25, pos=(0, -2.985, 1.125), rot=(90, 0, 180), emit=.9, nom='dehors'):
+    """Ce qu'on voit par une porte grande ouverte : la rue, recadrée à la taille du passage."""
+    from PIL import Image
+    import decor_village_interieurs as VI
+    im = Image.open(os.path.join(VI.VUES, vue + '.jpg')).convert('RGB'); W, H = im.size; q = H * w / h; im = im.crop((int(W / 2 - q / 2), 0, int(W / 2 + q / 2), H)); p = os.path.join(OP.TMP, f'dehors_{vue}.png'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return decalque(nom, p, w, h, pos, rot, emit)
+
+
+def doigt():
+    """Le pouce ganté qui hésite, dessiné comme les mains des persos."""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGBA', (400, 800), (0, 0, 0, 0)); d = ImageDraw.Draw(im); e = '#2b2470'; d.rounded_rectangle([90, 20, 310, 800], 110, fill=e); d.rounded_rectangle([112, 42, 288, 800], 88, fill='#fbf8ff'); d.rounded_rectangle([90, 330, 310, 470], 16, fill=e); d.rounded_rectangle([104, 344, 296, 456], 10, fill='#f2ac78'); d.rounded_rectangle([160, 366, 240, 434], 8, fill='#fbdcc0'); d.arc([140, 60, 260, 200], 200, 340, fill='#c8c4e0', width=8)
+    p = os.path.join(OP.TMP, 'pouce.png'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return p

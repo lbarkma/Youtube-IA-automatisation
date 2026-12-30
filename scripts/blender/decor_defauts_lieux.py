@@ -120,11 +120,11 @@ def cafe(sc, barres=12, photo=None, score=None, chaises=3, heure='jour'):
         cadre('ta2', (-.55, X, 2.10), .42, .54, affiche('tab2', [('CRÊPE', 70, 60)], 340, 440, '#ffc62e', ENCRE, dessin=lambda d, w, h: (d.ellipse([50, 140, 290, 380], fill='#f0b860', outline=ENCRE, width=8), d.ellipse([140, 230, 200, 290], fill='#fff6b0'))), bois='#6a3420', emit=.15)
     _mur(-90, est)
     TX, TY = 2.35, 1.55; table_ronde(TX, TY, .56, .96, '#a8542a'); [cylindre('nap', (TX, TY, .961 + .0006 * i), r, r, .001, uni(c, .9), 40) for i, (r, c) in enumerate(((.42, '#e8503a'), (.38, '#fff6e2')))]
-    lampe_table((TX + .34, TY + .30, .96)); PL = ((-.98, .05, -90), (.02, .98, 0), (.98, -.05, 90), (-.05, -.98, 180)); R['chaises'] = [siege(f'ch{i}', (TX + dx, TY + dy, 0), cap, '#a8542a', ('#e8503a', '#3f9a72', '#ffc62e', '#3f8ed0')[i]) for i, (dx, dy, cap) in enumerate(PL[:chaises])]
+    lampe_table((TX + .34, TY + .30, .96)); PL = ((-.98, .05, 90), (.02, .98, 0), (.98, -.05, -90), (-.05, -.98, 180)); R['chaises'] = [siege(f'ch{i}', (TX + dx, TY + dy, 0), cap, '#a8542a', ('#e8503a', '#3f9a72', '#ffc62e', '#3f8ed0')[i]) for i, (dx, dy, cap) in enumerate(PL[:chaises])]
     # les autres tables
     T = ((-2.3, -1.15), (.35, -1.75))
     for k, (x, y) in enumerate(T):
-        table_ronde(x, y, .50, .96, '#d8904a'); [siege(f'cs{k}{i}', (x + dx, y + dy, 0), cap, '#a8542a', '#e8503a') for i, (dx, dy, cap) in enumerate(((-.90, .1, -90), (.90, -.1, 90)))]; cylindre('vs', (x, y + .10, .96), .032, .045, .12, uni('#3f8ed0', .2), 16, .006); [boule('fl', (x + .04 * math.cos(a), y + .10 + .04 * math.sin(a), 1.15 + .02 * math.sin(2 * a)), .032, uni(('#ff7ab0', '#ffd23a')[k], .6), seg=10) for a in (0, 1.3, 2.6, 3.9, 5.2)]
+        table_ronde(x, y, .50, .96, '#d8904a'); [siege(f'cs{k}{i}', (x + dx, y + dy, 0), cap, '#a8542a', '#e8503a') for i, (dx, dy, cap) in enumerate(((-.90, .1, 90), (.90, -.1, -90)))]; cylindre('vs', (x, y + .10, .96), .032, .045, .12, uni('#3f8ed0', .2), 16, .006); [boule('fl', (x + .04 * math.cos(a), y + .10 + .04 * math.sin(a), 1.15 + .02 * math.sin(2 * a)), .032, uni(('#ff7ab0', '#ffd23a')[k], .6), seg=10) for a in (0, 1.3, 2.6, 3.9, 5.2)]
     def ouest():
         lambris(X, -D, D); boite('sb', (-1.5, X - .05, 1.55), (.55, X - .01, 2.75), bo, .02); t = 'QUIZ' if score else 'MENU'
         L = [(t, 130, 90), ('NOUS      EUX', 74, 215), (f'{score[0]}   -   {score[1]}', 210, 385)] if score else [(t, 130, 90), ('CAFÉ  2 €', 84, 220), ('CROQUE  6 €', 84, 330), ('TARTE  4 €', 84, 440)]
@@ -394,7 +394,7 @@ def chez_toi(sc, crochets_=2, cles=(True, True), chaises=2, bureau=True, crepes=
     _mur(180, sud)
     # la table au milieu
     TX, TY = .55, .05; ta = MP.matiere('planches', '#e0a05a', .5, (0, 90, 0)); boite('tb', (TX - .82, TY - .50, .90), (TX + .82, TY + .50, .96), ta, .02); [cylindre('tb_p', (TX + a * .72, TY + b * .40, 0), .035, .045, .90, bo, 14, .005) for a in (-1, 1) for b in (-1, 1)]; [boite('tb_t', (TX - .74, TY + s * .42 - .015, .78), (TX + .74, TY + s * .42 + .015, .90), bo, .006) for s in (-1, 1)]
-    PL = ((-1.10, .0, -90), (1.10, .0, 90), (0, .84, 0)); R['chaises'] = [siege(f'ch{i}', (TX + dx, TY + dy, 0), c, '#c8803f', ('#ffc62e', '#e8503a', '#3f9a72')[i]) for i, (dx, dy, c) in enumerate(PL[:chaises])]
+    PL = ((-1.10, .0, 90), (1.10, .0, -90), (0, .84, 0)); R['chaises'] = [siege(f'ch{i}', (TX + dx, TY + dy, 0), c, '#c8803f', ('#ffc62e', '#e8503a', '#3f9a72')[i]) for i, (dx, dy, c) in enumerate(PL[:chaises])]
     if bureau:
         lampe_table((TX + .62, TY + .30, .96), '#ffd86a'); [boite('dos', (TX - .74 + .02 * (i % 2), TY + .02, .96 + .045 * i), (TX - .34 + .02 * (i % 2), TY + .40, .998 + .045 * i), uni(c, .5), .008) for i, c in enumerate(('#e8503a', '#3f8ed0', '#ffc62e', '#3fae5a', '#8a5ad0'))]; cylindre('cra', (TX + .30, TY + .34, .96), .045, .05, .12, uni('#3f9a94', .4), 18, .005); [tuyau('cra_c', [(TX + .30, TY + .34, 1.02), (TX + .30 + .05 * math.cos(a), TY + .34 + .04 * math.sin(a), 1.19)], .008, uni(c, .5), 6) for a, c in ((0, '#e8503a'), (2, '#ffc62e'), (4, '#3f8ed0'))]
         R['dossier'] = dossier((TX + .05, TY - .12, .962), -6)
@@ -443,7 +443,7 @@ def chez_adrien(sc, desordre=False, photo=False, reveils=False, avec_armoire=Tru
     _mur(90, ouest)
     TX, TY = 1.35, -.55; ta = MP.matiere('planches', '#d8c0a0', .5, (0, 90, 0)); boite('tb', (TX - .50, TY - .38, .90), (TX + .50, TY + .38, .95), ta, .015); [cylindre('tb_p', (TX + a * .42, TY + b * .30, 0), .028, .034, .90, bo, 12, .004) for a in (-1, 1) for b in (-1, 1)]
     cylindre('as', (TX - .06, TY, .95), .15, .15, .012, uni('#ffffff', .3), 32, .004); cylindre('as2', (TX - .06, TY, .962), .10, .10, .002, uni('#e4eef6', .3), 32); cylindre('ve', (TX + .22, TY + .12, .95), .034, .044, .13, uni('#a8d4e8', .12), 20, .004); [boite('cou', (TX - .06 + s * .21 - .008, TY - .10, .951), (TX - .06 + s * .21 + .008, TY + .10, .957), uni('#c8d0e0', .25, .8), .003) for s in (-1, 1)]
-    if chaise_: R['chaise'] = siege('la_chaise', (TX - .78, TY, 0), -90, '#b89a78', '#8fb0d8')
+    if chaise_: R['chaise'] = siege('la_chaise', (TX - .78, TY, 0), 90, '#b89a78', '#8fb0d8')
     if avec_armoire: a = DD.armoire((0, 0, 0)); a.rotation_euler = (0, -R90, 0); a.location = (.0 - .25 + .46, 1.35, 1.25); R['armoire'] = a
     def est(): boite('et', (-1.8, X - .30, 1.55), (.2, X, 1.60), bo, .01); [boite('li', (-1.72 + .062 * i, X - .24, 1.60), (-1.67 + .062 * i, X - .05, 1.86), uni('#e8e0d0' if i % 3 else '#a8c4e4', .8), .003) for i in range(14)]; cadre('vide', (1.35, X, 1.95), .60, .46, affiche('mer', [], 600, 460, '#cfe6f4', dessin=lambda d, w, h: (d.rectangle([0, 270, w, h], fill='#8fb8d8'), d.line([(0, 270), (w, 270)], fill='#fbf6ee', width=6))), bois='#b89a78', emit=.12)
     _mur(-90, est)
