@@ -271,3 +271,17 @@ def doigt():
     from PIL import Image, ImageDraw
     im = Image.new('RGBA', (400, 800), (0, 0, 0, 0)); d = ImageDraw.Draw(im); e = '#2b2470'; d.rounded_rectangle([90, 20, 310, 800], 110, fill=e); d.rounded_rectangle([112, 42, 288, 800], 88, fill='#fbf8ff'); d.rounded_rectangle([90, 330, 310, 470], 16, fill=e); d.rounded_rectangle([104, 344, 296, 456], 10, fill='#f2ac78'); d.rounded_rectangle([160, 366, 240, 434], 8, fill='#fbdcc0'); d.arc([140, 60, 260, 200], 200, 340, fill='#c8c4e0', width=8)
     p = os.path.join(OP.TMP, 'pouce.png'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return p
+
+
+def paume(texte=None):
+    """Ta main gantée grande ouverte, paume vers nous ; texte = ce que tu y as noté au stylo (lignes)."""
+    from PIL import Image, ImageDraw
+    from decor_hall_gare import _font
+    S = 2; W, H = 1000 * S, 1300 * S; e, b, o = '#2b2470', '#fbf8ff', '#dcd8f0'; im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    def doigts(k, c, dx=0):
+        for x, y, l, a, w in ((290, 560, 330, 12, 150), (445, 520, 400, 4, 156), (605, 520, 385, -4, 156), (755, 570, 310, -13, 146), (200, 840, 245, 50, 160)):
+            t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t); w2 = (w / 2 - k) * S; d.rounded_rectangle([x * S - w2, (y - l + k) * S, x * S + w2, (y + 130 - k) * S], int(w2), fill=c); im.alpha_composite(t.rotate(a, center=(x * S, y * S), resample=Image.BICUBIC))
+    d = ImageDraw.Draw(im); doigts(0, e); d.rounded_rectangle([190 * S, 470 * S, 850 * S, 1080 * S], 210 * S, fill=e); d.rounded_rectangle([300 * S, 960 * S, 740 * S, 1300 * S], 60 * S, fill=e); doigts(24, b); d = ImageDraw.Draw(im); d.rounded_rectangle([214 * S, 494 * S, 826 * S, 1056 * S], 190 * S, fill=b); d.rounded_rectangle([270 * S, 1050 * S, 770 * S, 1160 * S], 50 * S, fill=e); d.rounded_rectangle([294 * S, 1074 * S, 746 * S, 1136 * S], 30 * S, fill=o); d.rounded_rectangle([324 * S, 1160 * S, 716 * S, 1300 * S], 10 * S, fill='#2f9a4a')
+    [d.arc([a * S, c * S, g * S, h * S], p, q, fill=o, width=9 * S) for a, c, g, h, p, q in ((250, 700, 560, 1080, 200, 290), (330, 500, 800, 640, 20, 160))]
+    for i, l in enumerate(texte or ()): t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(t).text((520 * S, (720 + 150 * i) * S), l, font=_font(150 * S), fill='#2a48c0', anchor='mm'); im.alpha_composite(t.rotate(4, center=(W // 2, 760 * S), resample=Image.BICUBIC))
+    p = os.path.join(OP.TMP, f'paume_{len(texte or ())}.png'); os.makedirs(OP.TMP, exist_ok=True); im.resize((1000, 1300), Image.LANCZOS).save(p); return p
