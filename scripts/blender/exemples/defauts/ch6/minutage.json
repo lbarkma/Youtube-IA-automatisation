@@ -1,0 +1,3082 @@
+{
+ "duration": 182.461,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Comme tu n'y arriveras pas tout seul, tu appelles Malo. Il arrive en cinq minutes, avec Jade, sans avoir fait ses lacets.",
+   "start": 0.0,
+   "end": 7.118,
+   "words": [
+    {
+     "word": "Comme",
+     "start": 0.0,
+     "end": 0.375
+    },
+    {
+     "word": "tu",
+     "start": 0.375,
+     "end": 0.524
+    },
+    {
+     "word": "n'y",
+     "start": 0.524,
+     "end": 0.749
+    },
+    {
+     "word": "arriveras",
+     "start": 0.749,
+     "end": 1.381
+    },
+    {
+     "word": "pas",
+     "start": 1.381,
+     "end": 1.592
+    },
+    {
+     "word": "tout",
+     "start": 1.592,
+     "end": 1.873
+    },
+    {
+     "word": "seul,",
+     "start": 1.873,
+     "end": 2.227
+    },
+    {
+     "word": "tu",
+     "start": 2.227,
+     "end": 2.368
+    },
+    {
+     "word": "appelles",
+     "start": 2.368,
+     "end": 2.934
+    },
+    {
+     "word": "Malo.",
+     "start": 2.934,
+     "end": 3.295
+    },
+    {
+     "word": "Il",
+     "start": 3.295,
+     "end": 3.439
+    },
+    {
+     "word": "arrive",
+     "start": 3.439,
+     "end": 3.871
+    },
+    {
+     "word": "en",
+     "start": 3.871,
+     "end": 4.014
+    },
+    {
+     "word": "cinq",
+     "start": 4.014,
+     "end": 4.299
+    },
+    {
+     "word": "minutes,",
+     "start": 4.299,
+     "end": 4.87
+    },
+    {
+     "word": "avec",
+     "start": 4.87,
+     "end": 5.158
+    },
+    {
+     "word": "Jade,",
+     "start": 5.158,
+     "end": 5.518
+    },
+    {
+     "word": "sans",
+     "start": 5.518,
+     "end": 5.807
+    },
+    {
+     "word": "avoir",
+     "start": 5.807,
+     "end": 6.171
+    },
+    {
+     "word": "fait",
+     "start": 6.171,
+     "end": 6.462
+    },
+    {
+     "word": "ses",
+     "start": 6.462,
+     "end": 6.681
+    },
+    {
+     "word": "lacets.",
+     "start": 6.681,
+     "end": 7.118
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "T'as perdu tes clés ?",
+   "start": 7.368,
+   "end": 8.603,
+   "words": [
+    {
+     "word": "T'as",
+     "start": 7.368,
+     "end": 7.656
+    },
+    {
+     "word": "perdu",
+     "start": 7.656,
+     "end": 8.016
+    },
+    {
+     "word": "tes",
+     "start": 8.016,
+     "end": 8.232
+    },
+    {
+     "word": "clés ?",
+     "start": 8.232,
+     "end": 8.529
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Non. C'est Adrien. C'est lui qui a acheté mes défauts, tous les cinq.",
+   "start": 8.853,
+   "end": 12.912,
+   "words": [
+    {
+     "word": "Non.",
+     "start": 8.853,
+     "end": 9.134
+    },
+    {
+     "word": "C'est",
+     "start": 9.134,
+     "end": 9.485
+    },
+    {
+     "word": "Adrien.",
+     "start": 9.485,
+     "end": 9.977
+    },
+    {
+     "word": "C'est",
+     "start": 9.977,
+     "end": 10.346
+    },
+    {
+     "word": "lui",
+     "start": 10.346,
+     "end": 10.567
+    },
+    {
+     "word": "qui",
+     "start": 10.567,
+     "end": 10.789
+    },
+    {
+     "word": "a",
+     "start": 10.789,
+     "end": 10.864
+    },
+    {
+     "word": "acheté",
+     "start": 10.864,
+     "end": 11.313
+    },
+    {
+     "word": "mes",
+     "start": 11.313,
+     "end": 11.538
+    },
+    {
+     "word": "défauts,",
+     "start": 11.538,
+     "end": 12.104
+    },
+    {
+     "word": "tous",
+     "start": 12.104,
+     "end": 12.387
+    },
+    {
+     "word": "les",
+     "start": 12.387,
+     "end": 12.6
+    },
+    {
+     "word": "cinq.",
+     "start": 12.6,
+     "end": 12.912
+    }
+   ]
+  },
+  {
+   "who": "jade",
+   "text": "Alors le canard, c'était le tien.",
+   "start": 13.162,
+   "end": 15.103,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 13.162,
+     "end": 13.508
+    },
+    {
+     "word": "le",
+     "start": 13.508,
+     "end": 13.647
+    },
+    {
+     "word": "canard,",
+     "start": 13.647,
+     "end": 14.132
+    },
+    {
+     "word": "c'était",
+     "start": 14.132,
+     "end": 14.618
+    },
+    {
+     "word": "le",
+     "start": 14.618,
+     "end": 14.756
+    },
+    {
+     "word": "tien.",
+     "start": 14.756,
+     "end": 15.103
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Je me disais aussi ! Il est jamais à l'heure, il perd tout, il raconte n'importe quoi, je l'adore, ce mec…",
+   "start": 15.353,
+   "end": 21.588,
+   "words": [
+    {
+     "word": "Je",
+     "start": 15.353,
+     "end": 15.503
+    },
+    {
+     "word": "me",
+     "start": 15.503,
+     "end": 15.652
+    },
+    {
+     "word": "disais",
+     "start": 15.652,
+     "end": 16.101
+    },
+    {
+     "word": "aussi !",
+     "start": 16.101,
+     "end": 16.491
+    },
+    {
+     "word": "Il",
+     "start": 16.569,
+     "end": 16.725
+    },
+    {
+     "word": "est",
+     "start": 16.725,
+     "end": 16.949
+    },
+    {
+     "word": "jamais",
+     "start": 16.949,
+     "end": 17.398
+    },
+    {
+     "word": "à",
+     "start": 17.398,
+     "end": 17.473
+    },
+    {
+     "word": "l'heure,",
+     "start": 17.473,
+     "end": 18.043
+    },
+    {
+     "word": "il",
+     "start": 18.043,
+     "end": 18.186
+    },
+    {
+     "word": "perd",
+     "start": 18.186,
+     "end": 18.471
+    },
+    {
+     "word": "tout,",
+     "start": 18.471,
+     "end": 18.827
+    },
+    {
+     "word": "il",
+     "start": 18.827,
+     "end": 18.969
+    },
+    {
+     "word": "raconte",
+     "start": 18.969,
+     "end": 19.468
+    },
+    {
+     "word": "n'importe",
+     "start": 19.468,
+     "end": 20.1
+    },
+    {
+     "word": "quoi,",
+     "start": 20.1,
+     "end": 20.45
+    },
+    {
+     "word": "je",
+     "start": 20.45,
+     "end": 20.591
+    },
+    {
+     "word": "l'adore,",
+     "start": 20.591,
+     "end": 21.161
+    },
+    {
+     "word": "ce",
+     "start": 21.161,
+     "end": 21.303
+    },
+    {
+     "word": "mec…",
+     "start": 21.303,
+     "end": 21.588
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il s'arrête, parce qu'il vient de s'entendre.",
+   "start": 21.838,
+   "end": 24.485,
+   "words": [
+    {
+     "word": "Il",
+     "start": 21.838,
+     "end": 21.977
+    },
+    {
+     "word": "s'arrête,",
+     "start": 21.977,
+     "end": 22.6
+    },
+    {
+     "word": "parce",
+     "start": 22.6,
+     "end": 22.946
+    },
+    {
+     "word": "qu'il",
+     "start": 22.946,
+     "end": 23.305
+    },
+    {
+     "word": "vient",
+     "start": 23.305,
+     "end": 23.664
+    },
+    {
+     "word": "de",
+     "start": 23.664,
+     "end": 23.808
+    },
+    {
+     "word": "s'entendre.",
+     "start": 23.808,
+     "end": 24.485
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "C'était vous, l'autre soir, qui riiez sur le palier ?",
+   "start": 24.735,
+   "end": 27.853,
+   "words": [
+    {
+     "word": "C'était",
+     "start": 24.735,
+     "end": 25.218
+    },
+    {
+     "word": "vous,",
+     "start": 25.218,
+     "end": 25.562
+    },
+    {
+     "word": "l'autre",
+     "start": 25.562,
+     "end": 26.045
+    },
+    {
+     "word": "soir,",
+     "start": 26.045,
+     "end": 26.404
+    },
+    {
+     "word": "qui",
+     "start": 26.404,
+     "end": 26.62
+    },
+    {
+     "word": "riiez",
+     "start": 26.62,
+     "end": 26.98
+    },
+    {
+     "word": "sur",
+     "start": 26.98,
+     "end": 27.201
+    },
+    {
+     "word": "le",
+     "start": 27.201,
+     "end": 27.348
+    },
+    {
+     "word": "palier ?",
+     "start": 27.348,
+     "end": 27.791
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Il avait perdu ses clés. J'ai failli sonner chez toi, après.",
+   "start": 28.103,
+   "end": 31.632,
+   "words": [
+    {
+     "word": "Il",
+     "start": 28.103,
+     "end": 28.247
+    },
+    {
+     "word": "avait",
+     "start": 28.247,
+     "end": 28.609
+    },
+    {
+     "word": "perdu",
+     "start": 28.609,
+     "end": 28.97
+    },
+    {
+     "word": "ses",
+     "start": 28.97,
+     "end": 29.186
+    },
+    {
+     "word": "clés.",
+     "start": 29.186,
+     "end": 29.548
+    },
+    {
+     "word": "J'ai",
+     "start": 29.548,
+     "end": 29.837
+    },
+    {
+     "word": "failli",
+     "start": 29.837,
+     "end": 30.255
+    },
+    {
+     "word": "sonner",
+     "start": 30.255,
+     "end": 30.673
+    },
+    {
+     "word": "chez",
+     "start": 30.673,
+     "end": 30.951
+    },
+    {
+     "word": "toi,",
+     "start": 30.951,
+     "end": 31.224
+    },
+    {
+     "word": "après.",
+     "start": 31.224,
+     "end": 31.632
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Pourquoi t'as pas sonné ?",
+   "start": 31.882,
+   "end": 33.353,
+   "words": [
+    {
+     "word": "Pourquoi",
+     "start": 31.882,
+     "end": 32.438
+    },
+    {
+     "word": "t'as",
+     "start": 32.438,
+     "end": 32.716
+    },
+    {
+     "word": "pas",
+     "start": 32.716,
+     "end": 32.924
+    },
+    {
+     "word": "sonné ?",
+     "start": 32.924,
+     "end": 33.281
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "T'avais plus besoin que je vienne.",
+   "start": 33.603,
+   "end": 35.603,
+   "words": [
+    {
+     "word": "T'avais",
+     "start": 33.603,
+     "end": 34.077
+    },
+    {
+     "word": "plus",
+     "start": 34.077,
+     "end": 34.348
+    },
+    {
+     "word": "besoin",
+     "start": 34.348,
+     "end": 34.754
+    },
+    {
+     "word": "que",
+     "start": 34.754,
+     "end": 34.967
+    },
+    {
+     "word": "je",
+     "start": 34.967,
+     "end": 35.108
+    },
+    {
+     "word": "vienne.",
+     "start": 35.108,
+     "end": 35.603
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "C'est vrai. Mais ce soir, si.",
+   "start": 35.853,
+   "end": 37.559,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 35.853,
+     "end": 36.201
+    },
+    {
+     "word": "vrai.",
+     "start": 36.201,
+     "end": 36.549
+    },
+    {
+     "word": "Mais",
+     "start": 36.549,
+     "end": 36.828
+    },
+    {
+     "word": "ce",
+     "start": 36.828,
+     "end": 36.974
+    },
+    {
+     "word": "soir,",
+     "start": 36.974,
+     "end": 37.339
+    },
+    {
+     "word": "si.",
+     "start": 37.339,
+     "end": 37.559
+    }
+   ]
+  },
+  {
+   "who": "jade",
+   "text": "Bon. Et il veut pas te les rendre ?",
+   "start": 37.809,
+   "end": 39.868,
+   "words": [
+    {
+     "word": "Bon.",
+     "start": 37.809,
+     "end": 38.121
+    },
+    {
+     "word": "Et",
+     "start": 38.121,
+     "end": 38.277
+    },
+    {
+     "word": "il",
+     "start": 38.277,
+     "end": 38.433
+    },
+    {
+     "word": "veut",
+     "start": 38.433,
+     "end": 38.738
+    },
+    {
+     "word": "pas",
+     "start": 38.738,
+     "end": 38.966
+    },
+    {
+     "word": "te",
+     "start": 38.966,
+     "end": 39.119
+    },
+    {
+     "word": "les",
+     "start": 39.119,
+     "end": 39.344
+    },
+    {
+     "word": "rendre ?",
+     "start": 39.344,
+     "end": 39.793
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Il dira toujours non. Il a mon entêtement.",
+   "start": 40.118,
+   "end": 42.588,
+   "words": [
+    {
+     "word": "Il",
+     "start": 40.118,
+     "end": 40.259
+    },
+    {
+     "word": "dira",
+     "start": 40.259,
+     "end": 40.541
+    },
+    {
+     "word": "toujours",
+     "start": 40.541,
+     "end": 41.106
+    },
+    {
+     "word": "non.",
+     "start": 41.106,
+     "end": 41.423
+    },
+    {
+     "word": "Il",
+     "start": 41.423,
+     "end": 41.582
+    },
+    {
+     "word": "a",
+     "start": 41.582,
+     "end": 41.662
+    },
+    {
+     "word": "mon",
+     "start": 41.662,
+     "end": 41.86
+    },
+    {
+     "word": "entêtement.",
+     "start": 41.86,
+     "end": 42.588
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Alors c'est foutu. T'as poussé une armoire pendant quinze jours, toi.",
+   "start": 42.838,
+   "end": 46.897,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 42.838,
+     "end": 43.184
+    },
+    {
+     "word": "c'est",
+     "start": 43.184,
+     "end": 43.53
+    },
+    {
+     "word": "foutu.",
+     "start": 43.53,
+     "end": 43.945
+    },
+    {
+     "word": "T'as",
+     "start": 43.945,
+     "end": 44.229
+    },
+    {
+     "word": "poussé",
+     "start": 44.229,
+     "end": 44.655
+    },
+    {
+     "word": "une",
+     "start": 44.655,
+     "end": 44.868
+    },
+    {
+     "word": "armoire",
+     "start": 44.868,
+     "end": 45.341
+    },
+    {
+     "word": "pendant",
+     "start": 45.341,
+     "end": 45.815
+    },
+    {
+     "word": "quinze",
+     "start": 45.815,
+     "end": 46.22
+    },
+    {
+     "word": "jours,",
+     "start": 46.22,
+     "end": 46.626
+    },
+    {
+     "word": "toi.",
+     "start": 46.626,
+     "end": 46.897
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Attends… l'armoire ! C'est mes défauts, je les connais par cœur. Il peut pas refuser un pari. Et il a toujours vingt minutes de retard.",
+   "start": 47.147,
+   "end": 55.088,
+   "words": [
+    {
+     "word": "Attends…",
+     "start": 47.147,
+     "end": 47.703
+    },
+    {
+     "word": "l'armoire !",
+     "start": 47.703,
+     "end": 48.328
+    },
+    {
+     "word": "C'est",
+     "start": 48.398,
+     "end": 48.749
+    },
+    {
+     "word": "mes",
+     "start": 48.749,
+     "end": 48.96
+    },
+    {
+     "word": "défauts,",
+     "start": 48.96,
+     "end": 49.523
+    },
+    {
+     "word": "je",
+     "start": 49.523,
+     "end": 49.669
+    },
+    {
+     "word": "les",
+     "start": 49.669,
+     "end": 49.888
+    },
+    {
+     "word": "connais",
+     "start": 49.888,
+     "end": 50.398
+    },
+    {
+     "word": "par",
+     "start": 50.398,
+     "end": 50.624
+    },
+    {
+     "word": "cœur.",
+     "start": 50.624,
+     "end": 50.999
+    },
+    {
+     "word": "Il",
+     "start": 50.999,
+     "end": 51.149
+    },
+    {
+     "word": "peut",
+     "start": 51.149,
+     "end": 51.435
+    },
+    {
+     "word": "pas",
+     "start": 51.435,
+     "end": 51.649
+    },
+    {
+     "word": "refuser",
+     "start": 51.649,
+     "end": 52.149
+    },
+    {
+     "word": "un",
+     "start": 52.149,
+     "end": 52.302
+    },
+    {
+     "word": "pari.",
+     "start": 52.302,
+     "end": 52.684
+    },
+    {
+     "word": "Et",
+     "start": 52.684,
+     "end": 52.837
+    },
+    {
+     "word": "il",
+     "start": 52.837,
+     "end": 52.985
+    },
+    {
+     "word": "a",
+     "start": 52.985,
+     "end": 53.059
+    },
+    {
+     "word": "toujours",
+     "start": 53.059,
+     "end": 53.65
+    },
+    {
+     "word": "vingt",
+     "start": 53.65,
+     "end": 54.007
+    },
+    {
+     "word": "minutes",
+     "start": 54.007,
+     "end": 54.508
+    },
+    {
+     "word": "de",
+     "start": 54.508,
+     "end": 54.65
+    },
+    {
+     "word": "retard.",
+     "start": 54.65,
+     "end": 55.088
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Donc je lui parie que dimanche, à dix-neuf heures, il sera pas à la boutique. S'il est à l'heure, il garde tout. S'il est en retard, il me rend tout.",
+   "start": 55.338,
+   "end": 64.103,
+   "words": [
+    {
+     "word": "Donc",
+     "start": 55.338,
+     "end": 55.644
+    },
+    {
+     "word": "je",
+     "start": 55.644,
+     "end": 55.797
+    },
+    {
+     "word": "lui",
+     "start": 55.797,
+     "end": 56.027
+    },
+    {
+     "word": "parie",
+     "start": 56.027,
+     "end": 56.377
+    },
+    {
+     "word": "que",
+     "start": 56.377,
+     "end": 56.587
+    },
+    {
+     "word": "dimanche,",
+     "start": 56.587,
+     "end": 57.216
+    },
+    {
+     "word": "à",
+     "start": 57.216,
+     "end": 57.287
+    },
+    {
+     "word": "dix-neuf",
+     "start": 57.287,
+     "end": 57.85
+    },
+    {
+     "word": "heures,",
+     "start": 57.85,
+     "end": 58.343
+    },
+    {
+     "word": "il",
+     "start": 58.343,
+     "end": 58.496
+    },
+    {
+     "word": "sera",
+     "start": 58.496,
+     "end": 58.802
+    },
+    {
+     "word": "pas",
+     "start": 58.802,
+     "end": 59.032
+    },
+    {
+     "word": "à",
+     "start": 59.032,
+     "end": 59.105
+    },
+    {
+     "word": "la",
+     "start": 59.105,
+     "end": 59.251
+    },
+    {
+     "word": "boutique.",
+     "start": 59.251,
+     "end": 59.908
+    },
+    {
+     "word": "S'il",
+     "start": 59.908,
+     "end": 60.221
+    },
+    {
+     "word": "est",
+     "start": 60.221,
+     "end": 60.456
+    },
+    {
+     "word": "à",
+     "start": 60.456,
+     "end": 60.534
+    },
+    {
+     "word": "l'heure,",
+     "start": 60.534,
+     "end": 61.102
+    },
+    {
+     "word": "il",
+     "start": 61.102,
+     "end": 61.244
+    },
+    {
+     "word": "garde",
+     "start": 61.244,
+     "end": 61.599
+    },
+    {
+     "word": "tout.",
+     "start": 61.599,
+     "end": 61.964
+    },
+    {
+     "word": "S'il",
+     "start": 61.964,
+     "end": 62.256
+    },
+    {
+     "word": "est",
+     "start": 62.256,
+     "end": 62.475
+    },
+    {
+     "word": "en",
+     "start": 62.475,
+     "end": 62.623
+    },
+    {
+     "word": "retard,",
+     "start": 62.623,
+     "end": 63.141
+    },
+    {
+     "word": "il",
+     "start": 63.141,
+     "end": 63.289
+    },
+    {
+     "word": "me",
+     "start": 63.289,
+     "end": 63.437
+    },
+    {
+     "word": "rend",
+     "start": 63.437,
+     "end": 63.733
+    },
+    {
+     "word": "tout.",
+     "start": 63.733,
+     "end": 64.103
+    }
+   ]
+  },
+  {
+   "who": "jade",
+   "text": "Il arrive à dix-neuf heures vingt, il a perdu, et il reste encore quarante minutes avant la fermeture. C'est pas bête.",
+   "start": 64.353,
+   "end": 71.294,
+   "words": [
+    {
+     "word": "Il",
+     "start": 64.353,
+     "end": 64.504
+    },
+    {
+     "word": "arrive",
+     "start": 64.504,
+     "end": 64.959
+    },
+    {
+     "word": "à",
+     "start": 64.959,
+     "end": 65.035
+    },
+    {
+     "word": "dix-neuf",
+     "start": 65.035,
+     "end": 65.58
+    },
+    {
+     "word": "heures",
+     "start": 65.58,
+     "end": 65.989
+    },
+    {
+     "word": "vingt,",
+     "start": 65.989,
+     "end": 66.398
+    },
+    {
+     "word": "il",
+     "start": 66.398,
+     "end": 66.549
+    },
+    {
+     "word": "a",
+     "start": 66.549,
+     "end": 66.625
+    },
+    {
+     "word": "perdu,",
+     "start": 66.625,
+     "end": 67.08
+    },
+    {
+     "word": "et",
+     "start": 67.08,
+     "end": 67.231
+    },
+    {
+     "word": "il",
+     "start": 67.231,
+     "end": 67.383
+    },
+    {
+     "word": "reste",
+     "start": 67.383,
+     "end": 67.761
+    },
+    {
+     "word": "encore",
+     "start": 67.761,
+     "end": 68.169
+    },
+    {
+     "word": "quarante",
+     "start": 68.169,
+     "end": 68.712
+    },
+    {
+     "word": "minutes",
+     "start": 68.712,
+     "end": 69.187
+    },
+    {
+     "word": "avant",
+     "start": 69.187,
+     "end": 69.533
+    },
+    {
+     "word": "la",
+     "start": 69.533,
+     "end": 69.672
+    },
+    {
+     "word": "fermeture.",
+     "start": 69.672,
+     "end": 70.364
+    },
+    {
+     "word": "C'est",
+     "start": 70.364,
+     "end": 70.722
+    },
+    {
+     "word": "pas",
+     "start": 70.722,
+     "end": 70.936
+    },
+    {
+     "word": "bête.",
+     "start": 70.936,
+     "end": 71.294
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Et s'il part très en avance ?",
+   "start": 71.544,
+   "end": 73.25,
+   "words": [
+    {
+     "word": "Et",
+     "start": 71.544,
+     "end": 71.696
+    },
+    {
+     "word": "s'il",
+     "start": 71.696,
+     "end": 71.999
+    },
+    {
+     "word": "part",
+     "start": 71.999,
+     "end": 72.302
+    },
+    {
+     "word": "très",
+     "start": 72.302,
+     "end": 72.597
+    },
+    {
+     "word": "en",
+     "start": 72.597,
+     "end": 72.744
+    },
+    {
+     "word": "avance ?",
+     "start": 72.744,
+     "end": 73.187
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "J'ai essayé pendant dix-neuf ans. Ça marche pas.",
+   "start": 73.5,
+   "end": 76.323,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 73.5,
+     "end": 73.774
+    },
+    {
+     "word": "essayé",
+     "start": 73.774,
+     "end": 74.186
+    },
+    {
+     "word": "pendant",
+     "start": 74.186,
+     "end": 74.666
+    },
+    {
+     "word": "dix-neuf",
+     "start": 74.666,
+     "end": 75.227
+    },
+    {
+     "word": "ans.",
+     "start": 75.227,
+     "end": 75.508
+    },
+    {
+     "word": "Ça",
+     "start": 75.508,
+     "end": 75.648
+    },
+    {
+     "word": "marche",
+     "start": 75.648,
+     "end": 76.053
+    },
+    {
+     "word": "pas.",
+     "start": 76.053,
+     "end": 76.323
+    }
+   ]
+  },
+  {
+   "who": "jade",
+   "text": "Et l'argent ? Il faut lui rendre dix mille euros.",
+   "start": 76.573,
+   "end": 79.456,
+   "words": [
+    {
+     "word": "Et",
+     "start": 76.573,
+     "end": 76.721
+    },
+    {
+     "word": "l'argent ?",
+     "start": 76.721,
+     "end": 77.314
+    },
+    {
+     "word": "Il",
+     "start": 77.388,
+     "end": 77.541
+    },
+    {
+     "word": "faut",
+     "start": 77.541,
+     "end": 77.847
+    },
+    {
+     "word": "lui",
+     "start": 77.847,
+     "end": 78.077
+    },
+    {
+     "word": "rendre",
+     "start": 78.077,
+     "end": 78.507
+    },
+    {
+     "word": "dix",
+     "start": 78.507,
+     "end": 78.722
+    },
+    {
+     "word": "mille",
+     "start": 78.722,
+     "end": 79.08
+    },
+    {
+     "word": "euros.",
+     "start": 79.08,
+     "end": 79.456
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "J'en ai huit mille. Les deux mille qui manquent, c'est le loyer, je les ai plus. Donc j'en reprends quatre, et il en garde un.",
+   "start": 79.706,
+   "end": 87.117,
+   "words": [
+    {
+     "word": "J'en",
+     "start": 79.706,
+     "end": 80.007
+    },
+    {
+     "word": "ai",
+     "start": 80.007,
+     "end": 80.158
+    },
+    {
+     "word": "huit",
+     "start": 80.158,
+     "end": 80.459
+    },
+    {
+     "word": "mille.",
+     "start": 80.459,
+     "end": 80.894
+    },
+    {
+     "word": "Les",
+     "start": 80.894,
+     "end": 81.112
+    },
+    {
+     "word": "deux",
+     "start": 81.112,
+     "end": 81.402
+    },
+    {
+     "word": "mille",
+     "start": 81.402,
+     "end": 81.753
+    },
+    {
+     "word": "qui",
+     "start": 81.753,
+     "end": 81.963
+    },
+    {
+     "word": "manquent,",
+     "start": 81.963,
+     "end": 82.595
+    },
+    {
+     "word": "c'est",
+     "start": 82.595,
+     "end": 82.957
+    },
+    {
+     "word": "le",
+     "start": 82.957,
+     "end": 83.102
+    },
+    {
+     "word": "loyer,",
+     "start": 83.102,
+     "end": 83.537
+    },
+    {
+     "word": "je",
+     "start": 83.537,
+     "end": 83.699
+    },
+    {
+     "word": "les",
+     "start": 83.699,
+     "end": 83.941
+    },
+    {
+     "word": "ai",
+     "start": 83.941,
+     "end": 84.103
+    },
+    {
+     "word": "plus.",
+     "start": 84.103,
+     "end": 84.465
+    },
+    {
+     "word": "Donc",
+     "start": 84.465,
+     "end": 84.755
+    },
+    {
+     "word": "j'en",
+     "start": 84.755,
+     "end": 85.045
+    },
+    {
+     "word": "reprends",
+     "start": 85.045,
+     "end": 85.606
+    },
+    {
+     "word": "quatre,",
+     "start": 85.606,
+     "end": 86.098
+    },
+    {
+     "word": "et",
+     "start": 86.098,
+     "end": 86.238
+    },
+    {
+     "word": "il",
+     "start": 86.238,
+     "end": 86.392
+    },
+    {
+     "word": "en",
+     "start": 86.392,
+     "end": 86.545
+    },
+    {
+     "word": "garde",
+     "start": 86.545,
+     "end": 86.929
+    },
+    {
+     "word": "un.",
+     "start": 86.929,
+     "end": 87.117
+    }
+   ]
+  },
+  {
+   "who": "jade",
+   "text": "Lequel ?",
+   "start": 87.367,
+   "end": 87.838,
+   "words": [
+    {
+     "word": "Lequel ?",
+     "start": 87.367,
+     "end": 87.771
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Je sais pas encore.",
+   "start": 88.088,
+   "end": 89.206,
+   "words": [
+    {
+     "word": "Je",
+     "start": 88.088,
+     "end": 88.24
+    },
+    {
+     "word": "sais",
+     "start": 88.24,
+     "end": 88.543
+    },
+    {
+     "word": "pas",
+     "start": 88.543,
+     "end": 88.771
+    },
+    {
+     "word": "encore.",
+     "start": 88.771,
+     "end": 89.206
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Malo lit l'étiquette sur la boîte.",
+   "start": 89.456,
+   "end": 91.456,
+   "words": [
+    {
+     "word": "Malo",
+     "start": 89.456,
+     "end": 89.725
+    },
+    {
+     "word": "lit",
+     "start": 89.725,
+     "end": 89.927
+    },
+    {
+     "word": "l'étiquette",
+     "start": 89.927,
+     "end": 90.668
+    },
+    {
+     "word": "sur",
+     "start": 90.668,
+     "end": 90.883
+    },
+    {
+     "word": "la",
+     "start": 90.883,
+     "end": 91.026
+    },
+    {
+     "word": "boîte.",
+     "start": 91.026,
+     "end": 91.456
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Tu laisses tomber le camion ?",
+   "start": 91.706,
+   "end": 93.412,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 91.706,
+     "end": 91.844
+    },
+    {
+     "word": "laisses",
+     "start": 91.844,
+     "end": 92.327
+    },
+    {
+     "word": "tomber",
+     "start": 92.327,
+     "end": 92.741
+    },
+    {
+     "word": "le",
+     "start": 92.741,
+     "end": 92.89
+    },
+    {
+     "word": "camion ?",
+     "start": 92.89,
+     "end": 93.337
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Je laisse tomber le camion.",
+   "start": 93.662,
+   "end": 95.25,
+   "words": [
+    {
+     "word": "Je",
+     "start": 93.662,
+     "end": 93.801
+    },
+    {
+     "word": "laisse",
+     "start": 93.801,
+     "end": 94.22
+    },
+    {
+     "word": "tomber",
+     "start": 94.22,
+     "end": 94.639
+    },
+    {
+     "word": "le",
+     "start": 94.639,
+     "end": 94.775
+    },
+    {
+     "word": "camion.",
+     "start": 94.775,
+     "end": 95.25
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le samedi matin, tu sonnes donc en face, pendant que les autres se cachent dans l'escalier.",
+   "start": 95.5,
+   "end": 100.853,
+   "words": [
+    {
+     "word": "Le",
+     "start": 95.5,
+     "end": 95.642
+    },
+    {
+     "word": "samedi",
+     "start": 95.642,
+     "end": 96.069
+    },
+    {
+     "word": "matin,",
+     "start": 96.069,
+     "end": 96.496
+    },
+    {
+     "word": "tu",
+     "start": 96.496,
+     "end": 96.641
+    },
+    {
+     "word": "sonnes",
+     "start": 96.641,
+     "end": 97.077
+    },
+    {
+     "word": "donc",
+     "start": 97.077,
+     "end": 97.367
+    },
+    {
+     "word": "en",
+     "start": 97.367,
+     "end": 97.509
+    },
+    {
+     "word": "face,",
+     "start": 97.509,
+     "end": 97.865
+    },
+    {
+     "word": "pendant",
+     "start": 97.865,
+     "end": 98.363
+    },
+    {
+     "word": "que",
+     "start": 98.363,
+     "end": 98.581
+    },
+    {
+     "word": "les",
+     "start": 98.581,
+     "end": 98.799
+    },
+    {
+     "word": "autres",
+     "start": 98.799,
+     "end": 99.234
+    },
+    {
+     "word": "se",
+     "start": 99.234,
+     "end": 99.378
+    },
+    {
+     "word": "cachent",
+     "start": 99.378,
+     "end": 99.881
+    },
+    {
+     "word": "dans",
+     "start": 99.881,
+     "end": 100.168
+    },
+    {
+     "word": "l'escalier.",
+     "start": 100.168,
+     "end": 100.853
+    }
+   ]
+  },
+  {
+   "who": "adrien",
+   "text": "C'est non.",
+   "start": 101.103,
+   "end": 101.691,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 101.103,
+     "end": 101.43
+    },
+    {
+     "word": "non.",
+     "start": 101.43,
+     "end": 101.691
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Je viens pas te demander. Je viens parier.",
+   "start": 101.941,
+   "end": 104.412,
+   "words": [
+    {
+     "word": "Je",
+     "start": 101.941,
+     "end": 102.089
+    },
+    {
+     "word": "viens",
+     "start": 102.089,
+     "end": 102.46
+    },
+    {
+     "word": "pas",
+     "start": 102.46,
+     "end": 102.682
+    },
+    {
+     "word": "te",
+     "start": 102.682,
+     "end": 102.825
+    },
+    {
+     "word": "demander.",
+     "start": 102.825,
+     "end": 103.466
+    },
+    {
+     "word": "Je",
+     "start": 103.466,
+     "end": 103.609
+    },
+    {
+     "word": "viens",
+     "start": 103.609,
+     "end": 103.943
+    },
+    {
+     "word": "parier.",
+     "start": 103.943,
+     "end": 104.412
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Adrien devient tout blanc, et il essaie de refermer la porte. Sauf que sa main la rouvre toute seule.",
+   "start": 104.662,
+   "end": 110.603,
+   "words": [
+    {
+     "word": "Adrien",
+     "start": 104.662,
+     "end": 105.081
+    },
+    {
+     "word": "devient",
+     "start": 105.081,
+     "end": 105.57
+    },
+    {
+     "word": "tout",
+     "start": 105.57,
+     "end": 105.85
+    },
+    {
+     "word": "blanc,",
+     "start": 105.85,
+     "end": 106.3
+    },
+    {
+     "word": "et",
+     "start": 106.3,
+     "end": 106.45
+    },
+    {
+     "word": "il",
+     "start": 106.45,
+     "end": 106.6
+    },
+    {
+     "word": "essaie",
+     "start": 106.6,
+     "end": 107.022
+    },
+    {
+     "word": "de",
+     "start": 107.022,
+     "end": 107.163
+    },
+    {
+     "word": "refermer",
+     "start": 107.163,
+     "end": 107.726
+    },
+    {
+     "word": "la",
+     "start": 107.726,
+     "end": 107.872
+    },
+    {
+     "word": "porte.",
+     "start": 107.872,
+     "end": 108.31
+    },
+    {
+     "word": "Sauf",
+     "start": 108.31,
+     "end": 108.601
+    },
+    {
+     "word": "que",
+     "start": 108.601,
+     "end": 108.831
+    },
+    {
+     "word": "sa",
+     "start": 108.831,
+     "end": 108.984
+    },
+    {
+     "word": "main",
+     "start": 108.984,
+     "end": 109.289
+    },
+    {
+     "word": "la",
+     "start": 109.289,
+     "end": 109.434
+    },
+    {
+     "word": "rouvre",
+     "start": 109.434,
+     "end": 109.867
+    },
+    {
+     "word": "toute",
+     "start": 109.867,
+     "end": 110.227
+    },
+    {
+     "word": "seule.",
+     "start": 110.227,
+     "end": 110.603
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Je te parie que demain, à dix-neuf heures, t'es pas à la boutique. Si t'es à l'heure, tu gardes tout, et je te demande plus jamais rien. Si t'es en retard, tu viens souffler, et tu me les rends.",
+   "start": 110.853,
+   "end": 122.264,
+   "words": [
+    {
+     "word": "Je",
+     "start": 110.853,
+     "end": 111.006
+    },
+    {
+     "word": "te",
+     "start": 111.006,
+     "end": 111.159
+    },
+    {
+     "word": "parie",
+     "start": 111.159,
+     "end": 111.542
+    },
+    {
+     "word": "que",
+     "start": 111.542,
+     "end": 111.765
+    },
+    {
+     "word": "demain,",
+     "start": 111.765,
+     "end": 112.283
+    },
+    {
+     "word": "à",
+     "start": 112.283,
+     "end": 112.358
+    },
+    {
+     "word": "dix-neuf",
+     "start": 112.358,
+     "end": 112.912
+    },
+    {
+     "word": "heures,",
+     "start": 112.912,
+     "end": 113.397
+    },
+    {
+     "word": "t'es",
+     "start": 113.397,
+     "end": 113.674
+    },
+    {
+     "word": "pas",
+     "start": 113.674,
+     "end": 113.925
+    },
+    {
+     "word": "à",
+     "start": 113.925,
+     "end": 114.009
+    },
+    {
+     "word": "la",
+     "start": 114.009,
+     "end": 114.176
+    },
+    {
+     "word": "boutique.",
+     "start": 114.176,
+     "end": 114.815
+    },
+    {
+     "word": "Si",
+     "start": 114.815,
+     "end": 114.958
+    },
+    {
+     "word": "t'es",
+     "start": 114.958,
+     "end": 115.242
+    },
+    {
+     "word": "à",
+     "start": 115.242,
+     "end": 115.316
+    },
+    {
+     "word": "l'heure,",
+     "start": 115.316,
+     "end": 115.909
+    },
+    {
+     "word": "tu",
+     "start": 115.909,
+     "end": 116.057
+    },
+    {
+     "word": "gardes",
+     "start": 116.057,
+     "end": 116.491
+    },
+    {
+     "word": "tout,",
+     "start": 116.491,
+     "end": 116.853
+    },
+    {
+     "word": "et",
+     "start": 116.853,
+     "end": 116.998
+    },
+    {
+     "word": "je",
+     "start": 116.998,
+     "end": 117.146
+    },
+    {
+     "word": "te",
+     "start": 117.146,
+     "end": 117.294
+    },
+    {
+     "word": "demande",
+     "start": 117.294,
+     "end": 117.813
+    },
+    {
+     "word": "plus",
+     "start": 117.813,
+     "end": 118.097
+    },
+    {
+     "word": "jamais",
+     "start": 118.097,
+     "end": 118.523
+    },
+    {
+     "word": "rien.",
+     "start": 118.523,
+     "end": 118.879
+    },
+    {
+     "word": "Si",
+     "start": 118.879,
+     "end": 119.035
+    },
+    {
+     "word": "t'es",
+     "start": 119.035,
+     "end": 119.349
+    },
+    {
+     "word": "en",
+     "start": 119.349,
+     "end": 119.506
+    },
+    {
+     "word": "retard,",
+     "start": 119.506,
+     "end": 120.007
+    },
+    {
+     "word": "tu",
+     "start": 120.007,
+     "end": 120.151
+    },
+    {
+     "word": "viens",
+     "start": 120.151,
+     "end": 120.509
+    },
+    {
+     "word": "souffler,",
+     "start": 120.509,
+     "end": 121.16
+    },
+    {
+     "word": "et",
+     "start": 121.16,
+     "end": 121.305
+    },
+    {
+     "word": "tu",
+     "start": 121.305,
+     "end": 121.449
+    },
+    {
+     "word": "me",
+     "start": 121.449,
+     "end": 121.598
+    },
+    {
+     "word": "les",
+     "start": 121.598,
+     "end": 121.82
+    },
+    {
+     "word": "rends.",
+     "start": 121.82,
+     "end": 122.264
+    }
+   ]
+  },
+  {
+   "who": "adrien",
+   "text": "C'est un piège ! Je le sais, j'ai ta méfiance ! Hier, j'ai relu trois fois la notice du grille-pain !",
+   "start": 122.514,
+   "end": 128.456,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 122.514,
+     "end": 122.879
+    },
+    {
+     "word": "un",
+     "start": 122.879,
+     "end": 123.025
+    },
+    {
+     "word": "piège !",
+     "start": 123.025,
+     "end": 123.39
+    },
+    {
+     "word": "Je",
+     "start": 123.478,
+     "end": 123.653
+    },
+    {
+     "word": "le",
+     "start": 123.653,
+     "end": 123.828
+    },
+    {
+     "word": "sais,",
+     "start": 123.828,
+     "end": 124.197
+    },
+    {
+     "word": "j'ai",
+     "start": 124.197,
+     "end": 124.493
+    },
+    {
+     "word": "ta",
+     "start": 124.493,
+     "end": 124.641
+    },
+    {
+     "word": "méfiance !",
+     "start": 124.641,
+     "end": 125.213
+    },
+    {
+     "word": "Hier,",
+     "start": 125.284,
+     "end": 125.641
+    },
+    {
+     "word": "j'ai",
+     "start": 125.641,
+     "end": 125.93
+    },
+    {
+     "word": "relu",
+     "start": 125.93,
+     "end": 126.219
+    },
+    {
+     "word": "trois",
+     "start": 126.219,
+     "end": 126.579
+    },
+    {
+     "word": "fois",
+     "start": 126.579,
+     "end": 126.871
+    },
+    {
+     "word": "la",
+     "start": 126.871,
+     "end": 127.017
+    },
+    {
+     "word": "notice",
+     "start": 127.017,
+     "end": 127.455
+    },
+    {
+     "word": "du",
+     "start": 127.455,
+     "end": 127.598
+    },
+    {
+     "word": "grille-pain !",
+     "start": 127.598,
+     "end": 128.384
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Il se met les deux mains sur la bouche, et ça sort quand même.",
+   "start": 128.706,
+   "end": 132.353,
+   "words": [
+    {
+     "word": "Il",
+     "start": 128.706,
+     "end": 128.867
+    },
+    {
+     "word": "se",
+     "start": 128.867,
+     "end": 129.029
+    },
+    {
+     "word": "met",
+     "start": 129.029,
+     "end": 129.272
+    },
+    {
+     "word": "les",
+     "start": 129.272,
+     "end": 129.492
+    },
+    {
+     "word": "deux",
+     "start": 129.492,
+     "end": 129.785
+    },
+    {
+     "word": "mains",
+     "start": 129.785,
+     "end": 130.152
+    },
+    {
+     "word": "sur",
+     "start": 130.152,
+     "end": 130.372
+    },
+    {
+     "word": "la",
+     "start": 130.372,
+     "end": 130.519
+    },
+    {
+     "word": "bouche,",
+     "start": 130.519,
+     "end": 131.032
+    },
+    {
+     "word": "et",
+     "start": 131.032,
+     "end": 131.189
+    },
+    {
+     "word": "ça",
+     "start": 131.189,
+     "end": 131.347
+    },
+    {
+     "word": "sort",
+     "start": 131.347,
+     "end": 131.661
+    },
+    {
+     "word": "quand",
+     "start": 131.661,
+     "end": 132.007
+    },
+    {
+     "word": "même.",
+     "start": 132.007,
+     "end": 132.353
+    }
+   ]
+  },
+  {
+   "who": "adrien",
+   "text": "TENU !",
+   "start": 132.603,
+   "end": 132.956,
+   "words": [
+    {
+     "word": "TENU !",
+     "start": 132.603,
+     "end": 132.885
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Et s'il perd et qu'il vient pas souffler ?",
+   "start": 133.206,
+   "end": 135.676,
+   "words": [
+    {
+     "word": "Et",
+     "start": 133.206,
+     "end": 133.354
+    },
+    {
+     "word": "s'il",
+     "start": 133.354,
+     "end": 133.65
+    },
+    {
+     "word": "perd",
+     "start": 133.65,
+     "end": 133.947
+    },
+    {
+     "word": "et",
+     "start": 133.947,
+     "end": 134.091
+    },
+    {
+     "word": "qu'il",
+     "start": 134.091,
+     "end": 134.451
+    },
+    {
+     "word": "vient",
+     "start": 134.451,
+     "end": 134.811
+    },
+    {
+     "word": "pas",
+     "start": 134.811,
+     "end": 135.028
+    },
+    {
+     "word": "souffler ?",
+     "start": 135.028,
+     "end": 135.604
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Il m'a rendu une chaussette, Malo. Repassée. Ça, c'est pas un de mes défauts.",
+   "start": 135.926,
+   "end": 140.456,
+   "words": [
+    {
+     "word": "Il",
+     "start": 135.926,
+     "end": 136.075
+    },
+    {
+     "word": "m'a",
+     "start": 136.075,
+     "end": 136.298
+    },
+    {
+     "word": "rendu",
+     "start": 136.298,
+     "end": 136.671
+    },
+    {
+     "word": "une",
+     "start": 136.671,
+     "end": 136.876
+    },
+    {
+     "word": "chaussette,",
+     "start": 136.876,
+     "end": 137.631
+    },
+    {
+     "word": "Malo.",
+     "start": 137.631,
+     "end": 137.974
+    },
+    {
+     "word": "Repassée.",
+     "start": 137.974,
+     "end": 138.598
+    },
+    {
+     "word": "Ça,",
+     "start": 138.598,
+     "end": 138.806
+    },
+    {
+     "word": "c'est",
+     "start": 138.806,
+     "end": 139.153
+    },
+    {
+     "word": "pas",
+     "start": 139.153,
+     "end": 139.392
+    },
+    {
+     "word": "un",
+     "start": 139.392,
+     "end": 139.551
+    },
+    {
+     "word": "de",
+     "start": 139.551,
+     "end": 139.711
+    },
+    {
+     "word": "mes",
+     "start": 139.711,
+     "end": 139.914
+    },
+    {
+     "word": "défauts.",
+     "start": 139.914,
+     "end": 140.456
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ensuite, tu pars travailler avec ta boîte sous le bras. Et devant le café, le vendeur du camion est rentré de vacances, et il enlève la pancarte.",
+   "start": 140.706,
+   "end": 149.235,
+   "words": [
+    {
+     "word": "Ensuite,",
+     "start": 140.706,
+     "end": 141.275
+    },
+    {
+     "word": "tu",
+     "start": 141.275,
+     "end": 141.417
+    },
+    {
+     "word": "pars",
+     "start": 141.417,
+     "end": 141.702
+    },
+    {
+     "word": "travailler",
+     "start": 141.702,
+     "end": 142.402
+    },
+    {
+     "word": "avec",
+     "start": 142.402,
+     "end": 142.682
+    },
+    {
+     "word": "ta",
+     "start": 142.682,
+     "end": 142.822
+    },
+    {
+     "word": "boîte",
+     "start": 142.822,
+     "end": 143.19
+    },
+    {
+     "word": "sous",
+     "start": 143.19,
+     "end": 143.485
+    },
+    {
+     "word": "le",
+     "start": 143.485,
+     "end": 143.632
+    },
+    {
+     "word": "bras.",
+     "start": 143.632,
+     "end": 143.991
+    },
+    {
+     "word": "Et",
+     "start": 143.991,
+     "end": 144.135
+    },
+    {
+     "word": "devant",
+     "start": 144.135,
+     "end": 144.566
+    },
+    {
+     "word": "le",
+     "start": 144.566,
+     "end": 144.718
+    },
+    {
+     "word": "café,",
+     "start": 144.718,
+     "end": 145.098
+    },
+    {
+     "word": "le",
+     "start": 145.098,
+     "end": 145.25
+    },
+    {
+     "word": "vendeur",
+     "start": 145.25,
+     "end": 145.744
+    },
+    {
+     "word": "du",
+     "start": 145.744,
+     "end": 145.885
+    },
+    {
+     "word": "camion",
+     "start": 145.885,
+     "end": 146.309
+    },
+    {
+     "word": "est",
+     "start": 146.309,
+     "end": 146.53
+    },
+    {
+     "word": "rentré",
+     "start": 146.53,
+     "end": 146.971
+    },
+    {
+     "word": "de",
+     "start": 146.971,
+     "end": 147.118
+    },
+    {
+     "word": "vacances,",
+     "start": 147.118,
+     "end": 147.765
+    },
+    {
+     "word": "et",
+     "start": 147.765,
+     "end": 147.908
+    },
+    {
+     "word": "il",
+     "start": 147.908,
+     "end": 148.052
+    },
+    {
+     "word": "enlève",
+     "start": 148.052,
+     "end": 148.47
+    },
+    {
+     "word": "la",
+     "start": 148.47,
+     "end": 148.609
+    },
+    {
+     "word": "pancarte.",
+     "start": 148.609,
+     "end": 149.235
+    }
+   ]
+  },
+  {
+   "who": "vendeur",
+   "text": "J'ai un autre acheteur qui vient ce soir. Si vous le voulez, c'est maintenant.",
+   "start": 149.485,
+   "end": 154.073,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 149.485,
+     "end": 149.778
+    },
+    {
+     "word": "un",
+     "start": 149.778,
+     "end": 149.925
+    },
+    {
+     "word": "autre",
+     "start": 149.925,
+     "end": 150.291
+    },
+    {
+     "word": "acheteur",
+     "start": 150.291,
+     "end": 150.849
+    },
+    {
+     "word": "qui",
+     "start": 150.849,
+     "end": 151.058
+    },
+    {
+     "word": "vient",
+     "start": 151.058,
+     "end": 151.407
+    },
+    {
+     "word": "ce",
+     "start": 151.407,
+     "end": 151.559
+    },
+    {
+     "word": "soir.",
+     "start": 151.559,
+     "end": 151.938
+    },
+    {
+     "word": "Si",
+     "start": 151.938,
+     "end": 152.089
+    },
+    {
+     "word": "vous",
+     "start": 152.089,
+     "end": 152.375
+    },
+    {
+     "word": "le",
+     "start": 152.375,
+     "end": 152.518
+    },
+    {
+     "word": "voulez,",
+     "start": 152.518,
+     "end": 153.019
+    },
+    {
+     "word": "c'est",
+     "start": 153.019,
+     "end": 153.349
+    },
+    {
+     "word": "maintenant.",
+     "start": 153.349,
+     "end": 154.073
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi, tu le crois, parce que tu crois tout le monde.",
+   "start": 154.323,
+   "end": 157.5,
+   "words": [
+    {
+     "word": "Et",
+     "start": 154.323,
+     "end": 154.479
+    },
+    {
+     "word": "toi,",
+     "start": 154.479,
+     "end": 154.79
+    },
+    {
+     "word": "tu",
+     "start": 154.79,
+     "end": 154.946
+    },
+    {
+     "word": "le",
+     "start": 154.946,
+     "end": 155.09
+    },
+    {
+     "word": "crois,",
+     "start": 155.09,
+     "end": 155.521
+    },
+    {
+     "word": "parce",
+     "start": 155.521,
+     "end": 155.88
+    },
+    {
+     "word": "que",
+     "start": 155.88,
+     "end": 156.105
+    },
+    {
+     "word": "tu",
+     "start": 156.105,
+     "end": 156.254
+    },
+    {
+     "word": "crois",
+     "start": 156.254,
+     "end": 156.628
+    },
+    {
+     "word": "tout",
+     "start": 156.628,
+     "end": 156.918
+    },
+    {
+     "word": "le",
+     "start": 156.918,
+     "end": 157.064
+    },
+    {
+     "word": "monde.",
+     "start": 157.064,
+     "end": 157.5
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Malo regarde l'endroit où il voulait faire la pâte.",
+   "start": 157.75,
+   "end": 160.75,
+   "words": [
+    {
+     "word": "Malo",
+     "start": 157.75,
+     "end": 158.019
+    },
+    {
+     "word": "regarde",
+     "start": 158.019,
+     "end": 158.49
+    },
+    {
+     "word": "l'endroit",
+     "start": 158.49,
+     "end": 159.097
+    },
+    {
+     "word": "où",
+     "start": 159.097,
+     "end": 159.241
+    },
+    {
+     "word": "il",
+     "start": 159.241,
+     "end": 159.386
+    },
+    {
+     "word": "voulait",
+     "start": 159.386,
+     "end": 159.893
+    },
+    {
+     "word": "faire",
+     "start": 159.893,
+     "end": 160.25
+    },
+    {
+     "word": "la",
+     "start": 160.25,
+     "end": 160.393
+    },
+    {
+     "word": "pâte.",
+     "start": 160.393,
+     "end": 160.75
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Prends-le. T'es à l'heure, tu casses plus rien. Franchement, t'es mieux comme ça.",
+   "start": 161.0,
+   "end": 165.764,
+   "words": [
+    {
+     "word": "Prends-le.",
+     "start": 161.0,
+     "end": 161.701
+    },
+    {
+     "word": "T'es",
+     "start": 161.701,
+     "end": 161.981
+    },
+    {
+     "word": "à",
+     "start": 161.981,
+     "end": 162.052
+    },
+    {
+     "word": "l'heure,",
+     "start": 162.052,
+     "end": 162.609
+    },
+    {
+     "word": "tu",
+     "start": 162.609,
+     "end": 162.748
+    },
+    {
+     "word": "casses",
+     "start": 162.748,
+     "end": 163.165
+    },
+    {
+     "word": "plus",
+     "start": 163.165,
+     "end": 163.437
+    },
+    {
+     "word": "rien.",
+     "start": 163.437,
+     "end": 163.775
+    },
+    {
+     "word": "Franchement,",
+     "start": 163.775,
+     "end": 164.589
+    },
+    {
+     "word": "t'es",
+     "start": 164.589,
+     "end": 164.872
+    },
+    {
+     "word": "mieux",
+     "start": 164.872,
+     "end": 165.225
+    },
+    {
+     "word": "comme",
+     "start": 165.225,
+     "end": 165.579
+    },
+    {
+     "word": "ça.",
+     "start": 165.579,
+     "end": 165.764
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Et toi, tu fais quoi, dedans ?",
+   "start": 166.014,
+   "end": 167.779,
+   "words": [
+    {
+     "word": "Et",
+     "start": 166.014,
+     "end": 166.172
+    },
+    {
+     "word": "toi,",
+     "start": 166.172,
+     "end": 166.487
+    },
+    {
+     "word": "tu",
+     "start": 166.487,
+     "end": 166.645
+    },
+    {
+     "word": "fais",
+     "start": 166.645,
+     "end": 166.93
+    },
+    {
+     "word": "quoi,",
+     "start": 166.93,
+     "end": 167.287
+    },
+    {
+     "word": "dedans ?",
+     "start": 167.287,
+     "end": 167.716
+    }
+   ]
+  },
+  {
+   "who": "malo",
+   "text": "Rien. T'as tout prévu.",
+   "start": 168.029,
+   "end": 169.323,
+   "words": [
+    {
+     "word": "Rien.",
+     "start": 168.029,
+     "end": 168.385
+    },
+    {
+     "word": "T'as",
+     "start": 168.385,
+     "end": 168.669
+    },
+    {
+     "word": "tout",
+     "start": 168.669,
+     "end": 168.953
+    },
+    {
+     "word": "prévu.",
+     "start": 168.953,
+     "end": 169.323
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Depuis trois semaines, tu dis d'accord à tout le monde. Et le vendeur tend déjà la main vers la boîte.",
+   "start": 169.573,
+   "end": 175.573,
+   "words": [
+    {
+     "word": "Depuis",
+     "start": 169.573,
+     "end": 169.986
+    },
+    {
+     "word": "trois",
+     "start": 169.986,
+     "end": 170.329
+    },
+    {
+     "word": "semaines,",
+     "start": 170.329,
+     "end": 170.948
+    },
+    {
+     "word": "tu",
+     "start": 170.948,
+     "end": 171.092
+    },
+    {
+     "word": "dis",
+     "start": 171.092,
+     "end": 171.309
+    },
+    {
+     "word": "d'accord",
+     "start": 171.309,
+     "end": 171.886
+    },
+    {
+     "word": "à",
+     "start": 171.886,
+     "end": 171.966
+    },
+    {
+     "word": "tout",
+     "start": 171.966,
+     "end": 172.287
+    },
+    {
+     "word": "le",
+     "start": 172.287,
+     "end": 172.448
+    },
+    {
+     "word": "monde.",
+     "start": 172.448,
+     "end": 172.898
+    },
+    {
+     "word": "Et",
+     "start": 172.898,
+     "end": 173.048
+    },
+    {
+     "word": "le",
+     "start": 173.048,
+     "end": 173.198
+    },
+    {
+     "word": "vendeur",
+     "start": 173.198,
+     "end": 173.694
+    },
+    {
+     "word": "tend",
+     "start": 173.694,
+     "end": 173.977
+    },
+    {
+     "word": "déjà",
+     "start": 173.977,
+     "end": 174.261
+    },
+    {
+     "word": "la",
+     "start": 174.261,
+     "end": 174.411
+    },
+    {
+     "word": "main",
+     "start": 174.411,
+     "end": 174.711
+    },
+    {
+     "word": "vers",
+     "start": 174.711,
+     "end": 175.011
+    },
+    {
+     "word": "la",
+     "start": 175.011,
+     "end": 175.151
+    },
+    {
+     "word": "boîte.",
+     "start": 175.151,
+     "end": 175.573
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Non.",
+   "start": 175.823,
+   "end": 176.058,
+   "words": [
+    {
+     "word": "Non.",
+     "start": 175.823,
+     "end": 176.058
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "C'est un tout petit non. Mais c'est le premier, et Malo relève la tête.",
+   "start": 176.308,
+   "end": 180.485,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 176.308,
+     "end": 176.677
+    },
+    {
+     "word": "un",
+     "start": 176.677,
+     "end": 176.824
+    },
+    {
+     "word": "tout",
+     "start": 176.824,
+     "end": 177.119
+    },
+    {
+     "word": "petit",
+     "start": 177.119,
+     "end": 177.478
+    },
+    {
+     "word": "non.",
+     "start": 177.478,
+     "end": 177.766
+    },
+    {
+     "word": "Mais",
+     "start": 177.766,
+     "end": 178.054
+    },
+    {
+     "word": "c'est",
+     "start": 178.054,
+     "end": 178.407
+    },
+    {
+     "word": "le",
+     "start": 178.407,
+     "end": 178.548
+    },
+    {
+     "word": "premier,",
+     "start": 178.548,
+     "end": 179.114
+    },
+    {
+     "word": "et",
+     "start": 179.114,
+     "end": 179.259
+    },
+    {
+     "word": "Malo",
+     "start": 179.259,
+     "end": 179.55
+    },
+    {
+     "word": "relève",
+     "start": 179.55,
+     "end": 179.986
+    },
+    {
+     "word": "la",
+     "start": 179.986,
+     "end": 180.129
+    },
+    {
+     "word": "tête.",
+     "start": 180.129,
+     "end": 180.485
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Vendez-le, monsieur.",
+   "start": 180.735,
+   "end": 181.911,
+   "words": [
+    {
+     "word": "Vendez-le,",
+     "start": 180.735,
+     "end": 181.354
+    },
+    {
+     "word": "monsieur.",
+     "start": 181.354,
+     "end": 181.911
+    }
+   ]
+  }
+ ],
+ "premiere": 164
+}

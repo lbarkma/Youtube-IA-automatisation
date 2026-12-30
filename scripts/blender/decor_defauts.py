@@ -78,8 +78,9 @@ def _etagere(D, x0, x1, zs, bo, g, mod, trou=()):
     boite('et_c', (x0 - .05, D - .42, zs[-1] - .02), (x1 + .05, D, zs[-1] + .06), bo, .02)
 
 
-def boutique(sc, trou=()):
-    """« J'achète vos défauts » : murs entiers de bocaux colorés, comptoir en bois, balance en cuivre, vitraux, échelle."""
+def boutique(sc, trou=(), pendule=None, calendrier=False, porte=0, gratuit=True):
+    """« J'achète vos défauts » : murs entiers de bocaux colorés, comptoir en bois, balance en cuivre, vitraux, échelle.
+    pendule = 'HH:MM' : la grosse horloge au-dessus de la porte (P['horloge'].regler) ; calendrier = le dimanche entouré en rouge ; porte = degrés d'ouverture (P['porte_ob'] pivote)."""
     X, D, H = 3.1, 3.0, 3.2; bo = MP.matiere('planches', '#b8683a', .45, (0, 90, 0)); b2 = MP.matiere('planches', '#d8904a', .5); mu = MP.matiere('crepi', '#3f8f94', .8, varie=.07); cu = uni('#e8923a', .22, .85); g = np.random.default_rng(4)
     _coque(X, D, H, mu, MP.matiere('planches', '#d09a5c', .6), '#fff0d8', '#8a4a2a'); [boite('po', (-X, y - .08, H - .16), (X, y + .08, H + .02), bo, .015) for y in (-1.7, 0, 1.7)]
     mod = [bocal(c, (0, 0, -9), .30, graine=i) for i, c in enumerate(COULEURS)] + [bocal(c, (0, 0, -9), .30, bete=False) for c in ('violet', 'rose', 'jaune')]; zs = (.12, .58, 1.02, 1.46, 1.90, 2.34, 2.76)
@@ -91,9 +92,11 @@ def boutique(sc, trou=()):
         # rideau de l'arrière-boutique
         ri = uni('#a83a6a', .9); tuyau('ri_t', [(-2.3, E - .14, 2.35), (-.2, E - .14, 2.35)], .02, cu, 10); [cylindre('ri', (-2.2 + .115 * i, E - .13, .03), .072, .060, 2.31, ri, 12, .01) for i in range(18)]
         image('rg', affiche('regle', [('NI REPRIS', 100, 90), ('NI ÉCHANGÉ', 100, 210), ('(voir page 3)', 54, 310)], 640, 380, '#fff6e2', '#a83a6a', '#a83a6a'), .74, .44, (.18, E - .012, 1.75), (R90, .03, 0), emit=.2)
+        if calendrier: image('cal', _calendrier(), .56, .60, (.18, E - .012, 1.16), (R90, -.02, 0), emit=.25)
     _mur(-90, est)
+    T = {}
     def sud():
-        _porte(D, -.55, .55, 2.25, '#7a3a6a', 'sol_jour')
+        T['porte_ob'] = _porte(D, -.55, .55, 2.25, '#7a3a6a', 'sol_jour', ouverte=porte)
         for a, b in ((-2.75, -1.05), (1.05, 2.75)):   # vitraux : des carreaux de couleur qui brillent
             nx, nz = 5, 5; L, Z = b - a, 1.55; boite('vi_c', (a - .09, D - .08, .76), (b + .09, D, .85), bo, .012); boite('vi_c', (a - .09, D - .08, 2.40), (b + .09, D, 2.49), bo, .012); [boite('vi_c', (x - .045, D - .08, .8), (x + .045, D, 2.45), bo, .012) for x in (a - .045, b + .045)]
             for i in range(nx):
@@ -110,10 +113,21 @@ def boutique(sc, trou=()):
     # échelle de bibliothèque contre les bocaux, tapis, sellette, lampes
     [tuyau('ec', [(x, 1.95, 0), (x, 2.55, 2.45)], .024, b2, 10) for x in (1.75, 2.20)]; [tuyau('ec_b', [(1.75, 1.95 + .6 * t, 2.45 * t), (2.20, 1.95 + .6 * t, 2.45 * t)], .017, b2, 8) for t in np.linspace(.10, .92, 8)]
     [cylindre('tap', (0, -.75, .001 + .003 * i), R, R, .005, uni(c, .95), 64) for i, (R, c) in enumerate(((1.30, '#5a2f6a'), (1.16, '#ffc62e'), (1.02, '#a83a6a')))]; pot('pl', (2.65, -2.5, 0), .24, .42, ('#58ae50', '#3f8f2c', '#8fd06a'), 5, '#ffc62e')
-    bq = bocal('#c8c8b8', (-2.35, -2.35, 0), .34, True, 'GRATUIT', 150, 3)
+    if gratuit: bocal('#c8c8b8', (-2.35, -2.35, 0), .34, True, 'GRATUIT', 150, 3)
     for (x, y), c in (((-1.3, .5), '#ffc62e'), ((1.3, .5), '#ff7ab0'), ((0, -1.2), '#38c0b0')): _suspension(x, y, H, c, 2.42, 5)
     _l('b_h', 125, 2.6, (1, .93, .80), (0, .1, 3.05)); _l('b_n', 46, 2.4, (1, .90, .74), (0, 2.0, 3.0), (18, 0, 0)); _l('b_s', 74, 2.6, (1, .92, .84), (0, -2.6, 2.6), (54, 0, 0)); _l('b_v', 30, 1.6, (1, .78, .88), (-1.9, -2.7, 1.7), (88, 0, 0))
-    return {'dame': (0, 1.78, 0), 'toi': (0, -.05, 0), 'comptoir': (0, 1.02, .99), 'bocal': (-.18, .98, .99), 'balance': (-1.05, 1.06, 1.25), 'porte': (0, -2.4, 0), 'client_g': (-1.5, -.9, 0), 'client_d': (1.5, -.8, 0), 'gratuit': (-2.35, -2.35, 0)}
+    if pendule: from decor_defauts_lieux import horloge; T['horloge'] = horloge((0, -D + .04, 2.76), .30, '#8a4a2a', (0, 1)); T['horloge'].mettre(pendule)
+    return {**T, 'pendule': (0, -D + .1, 2.76), 'calendrier': (X - .02, -.18, 1.16), 'dame': (0, 1.78, 0), 'toi': (0, -.05, 0), 'comptoir': (0, 1.02, .99), 'bocal': (-.18, .98, .99), 'balance': (-1.05, 1.06, 1.25), 'porte': (0, -2.4, 0), 'client_g': (-1.5, -.9, 0), 'client_d': (1.5, -.8, 0), 'gratuit': (-2.35, -2.35, 0)}
+
+
+def _calendrier():
+    """La page du mois : le dernier dimanche entouré deux fois au feutre rouge."""
+    from PIL import Image, ImageDraw
+    from decor_hall_gare import _font
+    p = os.path.join(DV.TMP, 'calendrier.png'); os.makedirs(DV.TMP, exist_ok=True); im = Image.new('RGB', (840, 900), '#fffdf2'); d = ImageDraw.Draw(im); d.rectangle([0, 0, 840, 190], fill='#e8503a'); d.text((420, 98), 'JUIN', font=_font(130), fill='#fffdf2', anchor='mm')
+    for i, t in enumerate('LMMJVSD'): d.text((90 + 110 * i, 245), t, font=_font(58), fill='#e8503a' if i == 6 else '#8a84a0', anchor='mm')
+    for n in range(1, 31): i = n + 1; x, y = 90 + 110 * (i % 7), 335 + 112 * (i // 7); d.text((x, y), str(n), font=_font(62), fill='#e8503a' if i % 7 == 6 else ENCRE, anchor='mm')
+    x, y = 90 + 110 * 6, 335 + 112 * 3; [d.ellipse([x - 62 - k, y - 56 + k, x + 60 + k, y + 58 - k], outline='#d8102a', width=11) for k in (0, 9)]; im.save(p); return p
 
 
 def armoire(pos=(0, 0, 0), cap=0):
@@ -156,8 +170,9 @@ def _porte_palier(D, x0, coul, nom, num, ouverte=0, oeil=True, dedans=None):
     boite('son', (x1 + .20, D - .03, 1.26), (x1 + .30, D, 1.41), uni('#fff6e2', .4), .008); boule('son_b', (x1 + .25, D - .036, 1.345), .022, uni('#e8503a', .3), seg=12); return p
 
 
-def palier(sc, ouverte_toi=0, ouverte_adrien=0, avec_armoire=True):
-    """Le palier du troisième : ta porte à gauche (12), celle d'Adrien à droite (13), l'escalier au fond, l'armoire coincée en travers."""
+def palier(sc, ouverte_toi=0, ouverte_adrien=0, avec_armoire=True, vue='haut_jour', rayure=False, ouverte_voisine=0):
+    """Le palier du troisième : ta porte à gauche (12), celle d'Adrien à droite (13), l'escalier au fond, l'armoire coincée en travers.
+    vue = image de la fenêtre ('haut_nuit' le soir, avec decor_defauts_lieux.nuit) ; rayure = la longue trace de l'armoire traînée jusqu'à la porte 13."""
     X, D, H = 2.7, 2.5, 3.35; mu = MP.matiere('crepi', '#ffd9a0', .8, varie=.08); bo = MP.matiere('planches', '#b8683a', .45, (0, 90, 0)); ba = uni('#c8503a', .5); cr = uni('#fff6e2', .5); so = MP.matiere('damier', None, .8, varie=.05); ma = MP.matiere('planches', '#e0a05a', .5, (0, 90, 0)); fer = uni('#2f4a8a', .4, .3); ye, GA, MO = 1.20, -.78, .34
     # sol en deux morceaux (le trou de l'escalier qui descend), murs, plafond
     boite('sol', (-X, -D, -.12), (X, ye, 0), so, 0); boite('sol2', (GA, ye, -.12), (X, D, 0), so, 0); boite('plafond', (-X - .2, -D - .2, H), (X + .2, D + .2, H + .1), uni('#fff2dc', .9, 0, .12), 0)
@@ -179,7 +194,7 @@ def palier(sc, ouverte_toi=0, ouverte_adrien=0, avec_armoire=True):
     # rampes : montante, et garde-corps au-dessus du trou
     a_, b_ = MO - .05, GA - .06; boule('ra_p', (a_, ye, 1.02), .070, uni('#ffd23a', .25, .8), seg=20); cylindre('ra_c', (a_, ye, 0), .045, .038, .96, bo, 18, .008); tuyau('ra_h', [(a_, ye, .90), (MO + .20, ye, 1.03), (2.68, ye, 1.03 + (2.48 - MO) * h_ / g_)], .032, bo, 12); [cylindre('ra_b', (MO + .20 + g_ * i, ye, h_ * (i + 1)), .013, .013, .84, fer, 10) for i in range(8)]
     cylindre('ga_c', (b_, ye, 0), .045, .038, .90, bo, 18, .008); boule('ga_p', (b_, ye, .95), .062, uni('#ffd23a', .25, .8), seg=20); tuyau('ga_h', [(-X, ye, .83), (b_, ye, .83)], .032, bo, 12); [cylindre('ga_b', (x, ye, 0), .013, .013, .83, fer, 10) for x in np.arange(-X + .16, b_ - .06, .17)]
-    _mur(0, lambda: _fenetre(D, -1.95, -.55, 1.75, 2.95, 'haut_jour', '#fff6e2', None, 1.0, True, 1))
+    _mur(0, lambda: _fenetre(D, -1.95, -.55, 1.75, 2.95, vue, '#fff6e2', None, 1.0, True, 1))
     image('et', affiche('etage', [('3', 260, 170)], 340, 340, '#c8503a', '#fff6e2', '#fff6e2'), .42, .42, (.12, D - .012, 2.62), (R90, 0, 0), emit=.25)
     pot('pl', (2.35, -2.1, 0), .22, .38, ('#58ae50', '#3f8f2c', '#8fd06a'), 5, '#ffc62e'); pot('pl2', (-2.40, .92, 0), .15, .26, ('#e8402e', '#ff7a50', '#ffc62e'), 8, '#3f8ed0')
     def sud():   # troisième porte (la voisine aux courses), tableau, porte-parapluies, avis
@@ -189,6 +204,10 @@ def palier(sc, ouverte_toi=0, ouverte_adrien=0, avec_armoire=True):
         cylindre('ap', (1.45, D - .03, 2.3), .05, .05, .10, uni('#ffd23a', .25, .8), 20, .006, (0, -1, 0)); boule('ap_b', (1.45, D - .20, 2.33), .11, uni('#fff2c8', .4, 0, 2.2), seg=20)
     _mur(180, sud); T['armoire'] = None
     if avec_armoire: T['armoire'] = a = armoire((-.44, ye + .02, 1.055)); a.rotation_euler = (0, math.radians(-3.6), math.radians(-3))
+    if rayure:
+        q = uni('#5a3a30', .9); g = np.random.default_rng(8)
+        for dy in (-.26, .22): tuyau('ry', [(x, y + dy + .012 * math.sin(9 * x), .004) for x, y in ((-.75, .92), (-.3, .80), (.4, .52), (1.1, .22), (1.8, .06), (2.62, .02))], .011, q, 6)
+        [boite('ry_c', (x, y, .001), (x + g.uniform(.02, .05), y + .012, .012), uni('#c06a34', .8), .002) for x, y in zip(g.uniform(-.5, 2.3, 9), g.uniform(-.1, .7, 9))]
     _suspension(.6, -.9, H, '#ff8a3a', 2.80, 5); _l('p_h', 96, 2.4, (1, .92, .78), (0, -.2, 3.25)); _l('p_f', 46, 1.2, (.86, .94, 1), (-1.15, 2.3, 2.0), (-78, 0, 0)); _l('p_d', 66, 2.6, (1, .93, .84), (0, -2.3, 2.9), (56, 0, 0))
     return dict(T, porte12=(-2.05, 0, 0), porte13=(2.05, 0, 0), milieu=(0, -.35, 0), sous=(-.22, 1.2, 0), escalier=(-.22, 1.85, 0), haut=(1.5, 1.85, h_ * 6))
 

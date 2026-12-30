@@ -250,7 +250,8 @@ function _hairFront(g, H, hc, col, style, x, seed, facing) {
  */
 // 11/12 gant blanc à 4 doigts façon TOI (paume + 3 doigts visibles + pouce, poignet à revers), orienté dans l'axe de l'avant-bras
 // forme (21/12, poses façon TOI) : 'point' (index tendu), 'pouce' (pouce levé), 'v' (deux doigts), sinon main ouverte / poing
-export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
+export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme, pans) {   // pans : un pansement à chaque doigt (30/12)
+  const sparadrap = (k, y, w = 21) => { if (!pans) return; g.save(); g.translate(0, y); shape(g, c => rrect(c, -w / 2 * k, -7 * k, w / 2 * k, 7 * k, 3 * k), '#f0a878', 4); shape(g, c => rrect(c, -4 * k, -4 * k, 4 * k, 4 * k, 1.5 * k), '#ffe2c8', 0); g.restore(); };
   if (forme === 'point' || forme === 'pouce' || forme === 'v') fist = true;
   const ang = Math.atan2(hy - elbow[1], hx - elbow[0]);
   g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2); const k = S * 1.4;
@@ -271,7 +272,7 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   if (!fist) {   // doigts (derrière la paume), légèrement écartés
     for (const [dx, len, rot] of [[-17, 34, 0.22], [-2, 40, 0.04], [13, 36, -0.14]]) {
       g.save(); g.translate(dx * k * side, 10 * k); g.rotate(rot * side);
-      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, len * k, 8.5 * k), col, 6, 5 * k); g.restore(); }
+      shape(g, c => rrect(c, -8.5 * k, 0, 8.5 * k, len * k, 8.5 * k), col, 6, 5 * k); sparadrap(k, (len - 11) * k); g.restore(); }
   }
   // paume
   const palm = c => c.ellipse(0, 6 * k, 25 * k, 22 * k, 0, 0, Math.PI * 2);
@@ -286,6 +287,7 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   g.fillStyle = shade; g.beginPath(); g.ellipse(side * 14 * k, 14 * k, 18 * k, 20 * k, 0, 0, Math.PI * 2); g.fill(); g.restore();
   shape(g, palm, null, 6); }
   if (fist && forme !== 'point' && forme !== 'pouce') for (const dx of [-11, 0, 11]) stroke(g, [[dx * k, 12 * k], [dx * k, 26 * k]], 3, mul(col, 0.6));
+  if (fist && pans) for (const dx of [-13, 3]) { g.save(); g.translate(dx * k, 0); sparadrap(k, 17 * k, 14); g.restore(); }
   if (typeof held === 'string' && !['juice_bottle', 'pen', 'phone', 'coin', 'alarm_clock'].includes(held) && typeof window !== 'undefined' && window.__propSprite) {
     const sp = window.__propSprite.get(held);   // 14/12 objet de la bibliothèque dessiné DANS la main (doigts refermés dessus, toujours droit)
     if (sp) { fist = true; g.save(); g.rotate(-(ang - Math.PI / 2)); const u = Math.max(90, Math.min(sp.max || 330, sp.h / 0.00216 * 1.5)) * S;   // un peu plus gros que nature (lisible), jamais minuscule
@@ -324,7 +326,7 @@ export function glove(g, hx, hy, elbow, side, S, col, fist, held, forme) {
   } else {   // pouce
     const L = forme === 'point';
     g.save(); g.translate(-side * 22 * k, L ? 4 * k : 0); g.rotate(side * (L ? 1.05 : 0.9));
-    shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, (L ? 29 : 26) * k, 8 * k), col, 6, 5 * k); g.restore(); }
+    shape(g, c => rrect(c, -8 * k, -4 * k, 8 * k, (L ? 29 : 26) * k, 8 * k), col, 6, 5 * k); sparadrap(k, 13 * k, 19); g.restore(); }
   g.restore();
 }
 
@@ -561,8 +563,8 @@ function passoire(g, col, { H, hc, rxH, ryH, turn }) {
 
 // Au bout d'un cordon : une clé de consigne et son étiquette (collier = '12') ou un gros réveil qui tremble (collier = 'reveil').
 function collier(g, q, { cx, shoulderY, t }) {
-  const m = /_m$/.test(q); q = q.replace(/_m$/, '');   // « 12_m » : carte retournée, le numéro est écrit en miroir pour se lire à l'endroit
-  const y = shoulderY + (q === 'reveil' ? 104 : 74); for (const s of [-1, 1]) { stroke(g, [[cx + s * 44, shoulderY - 2], [cx, y - 14]], 11, INK); stroke(g, [[cx + s * 44, shoulderY - 2], [cx, y - 14]], 5, q === 'reveil' ? '#ff5a6e' : '#e8203a'); }
+  const m = /_m$/.test(q); q = q.replace(/_m$/, ''); const fic = q.split('@')[1] || '#e8203a'; q = q.split('@')[0];   // « 13@#3f8cff » : couleur de la ficelle ; « 12_m » : carte retournée, le numéro est écrit en miroir pour se lire à l'endroit
+  const y = shoulderY + (q === 'reveil' ? 104 : 74); for (const s of [-1, 1]) { stroke(g, [[cx + s * 44, shoulderY - 2], [cx, y - 14]], 11, INK); stroke(g, [[cx + s * 44, shoulderY - 2], [cx, y - 14]], 5, q === 'reveil' ? '#ff5a6e' : fic); }
   if (q === 'reveil') { const k = 3 * Math.sin(t * 40); g.save(); g.translate(cx + k * 0.5, y); g.rotate(k * 0.012); for (const s of [-1, 1]) { stroke(g, [[s * 26, 38], [s * 38, 56]], 12, INK); shape(g, c => c.ellipse(s * 30, -44, 21, 15, s * 0.6, 0, Math.PI * 2), '#ffc62e', 5); }
     ell(g, 0, 0, 52, 52, '#ff5a6e', 7); ell(g, 0, 0, 39, 39, '#fffdf2', 5); for (let i = 0; i < 12; i += 3) { const a = i * Math.PI / 6; stroke(g, [[28 * Math.cos(a), 28 * Math.sin(a)], [34 * Math.cos(a), 34 * Math.sin(a)]], 5, INK); }
     const a = Math.floor(t * 2) * Math.PI / 6; stroke(g, [[0, 0], [28 * Math.cos(a), 28 * Math.sin(a)]], 5, INK); stroke(g, [[0, 0], [-6, -20]], 7, INK); g.restore(); return; }
@@ -696,7 +698,7 @@ export function drawTOI(g, o, x, P, opts) {
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
     if (R) robotBras(g, a, S, a.far ? mul(sleeve, 0.85) : sleeve);
     const hcol = R ? (R.gant || mul(R.metal, 1.12)) : opts.white ? '#ffffff' : headCol;
-    glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX, a.forme);
+    glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX, a.forme, x.pansements);
   };
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)
   const armOn = (a) => !(opts.armOff && opts.armOff[a.side < 0 ? 0 : 1]);   // 14/12 bras caché : c'est le bras 3D d'un objet qui joue (la mère verse le jus)
@@ -707,6 +709,7 @@ export function drawTOI(g, o, x, P, opts) {
     c.quadraticCurveTo(cx + bw + 14, (shoulderY + hip) / 2, cx + bw, hip + 6); c.quadraticCurveTo(cx, hip + 20, cx - bw, hip + 6); c.quadraticCurveTo(cx - bw - 14, (shoulderY + hip) / 2, cx - tw + lean * 0.3, shoulderY + 18); c.closePath(); };
   shape(g, torso, jacket, 0, 0);
   celShade(g, torso, mul(jacket, 0.78), -34, 0, jacket, 26);
+  if (x.rayures && !R) { g.save(); g.beginPath(); torso(g); g.clip(); for (let i = -4; i <= 4; i++) quadStroke(g, [cx + i * 27, shoulderY - 20], [cx + i * 29, (shoulderY + hip) / 2], [cx + i * 27, hip + 26], 9, x.rayures); g.restore(); }   // pyjama (30/12)
   shape(g, torso, null);
   if (J && !o.dress && !R) {   // 21/12 bas du sweat côtelé et plis (taille, aisselles) : le tissu vit, ce n'est plus un aplat
     const pc = shadeCol(jacket, 0.5), yb = hip - 18;
