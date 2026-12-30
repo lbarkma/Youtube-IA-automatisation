@@ -22,7 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from intrus import anti_doublon
+from intrus import anti_doublon, rythme
 from intrus.anti_doublon import base_title, title_hook
 
 HISTORY = Path(__file__).with_name("historique.json")
@@ -331,6 +331,9 @@ def main() -> int:
         return 0
     if not a.dry_run and not a.force and not is_due(history, now):
         summary("Hors créneau de publication : rien à faire.")
+        return 0
+    if not a.dry_run and (why := rythme.blocked("short", now, yt, CHANNEL_ID)):
+        summary(why)
         return 0
     episode = a.episode or max((e["ep"] for e in history["episodes"]), default=0) + 1
     from intrus import short  # numpy/cairo : seulement pour le rendu
