@@ -217,6 +217,11 @@ BRUITS = """
 82:disparu gliss .30
 # 10. d'accord
 83 clochette .30
+83:Karim pop .25
+83:quinze verre .36
+83:merci pop .22
+83:Tout#1 boum .22
+83:retourne gliss .22
 83:accroche bois .40
 83:employé tampon .40
 84 papier .25
