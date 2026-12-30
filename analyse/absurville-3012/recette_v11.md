@@ -48,7 +48,7 @@ Relevé sur YouTube : 1 034 Shorts « Dans cette ville », et les premiers comme
 
 - Mécanisme probable : le spectateur calcule SA réponse et la donne. Sous « tout le monde connaît la date de sa mort » (1 M) : « le 14 c'est mon anniversaire », « 3 juin mon anniversaire ». Sous « ton métier se lit à l'envers » (1,4 M) : « et moi à l'envers ça donne quoi, Anna ». Sous nos « années de vie » : « 30 ans », « 200 000 ».
 - Les autres très gros succès jouent surtout sur le rire et l'absurde.
-- Ce n'est pas une garantie : 3 Shorts sur 4 de ce groupe restent sous 80 k, et la plupart des chaînes du dessus sont plus grosses que nous.
+- Ce n'est pas une garantie : 3 Shorts sur 4 de ce groupe restent sous 80 k, et la taille des chaînes n'a pas été vérifiée dans ce tri.
 - La famille seule n'aide pas à être montré. Elle reste notre histoire (règle de Bryan), mais la RÈGLE doit toucher l'identité du spectateur.
 
 ### Premières phrases notées (écart, précision, vérité, format, voix, envie ; sur 12)
