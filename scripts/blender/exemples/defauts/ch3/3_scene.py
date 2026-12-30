@@ -15,9 +15,9 @@ def matin(s, f):
 
 f.decor('A', matin, cast={'hero': dict(pyjama=True)})
 # ---- 6 : tu n'as plus ton retard
-P('A', 43, va((.35, .2, 1.55), (.05, .5, 1.50), (-1.75, 1.8, 1.15), 28), hero='bras_croises /calm ~droit @(-1.05,1.75) >rev')
+P('A', 43, va((.35, .2, 1.55), (.05, .5, 1.50), (-1.55, 1.8, 1.36), 28), hero='bras_croises /calm ~droit @(-1.05,1.75) >g')
 P('A', '43:réveilles', objet(REV, .78, -8, 6, lens=40, av=.10), hero=None)
-P('A', '43:attends', pres('hero', 1.35, 40, lens=35), hero='index_haut|repos /smug ~droit @(-1.05,1.75) >rev')
+P('A', '43:attends', pres('hero', 1.35, 40, lens=35), hero='index_haut|repos /smug ~droit @(-1.05,1.75) >cam')
 
 
 def palier(s, f):
@@ -72,7 +72,7 @@ f.teinte('D', 'hero', [('54', 'pink', 0), ('56', 'pink', 0), ('56+0.5', 'pink', 
 # ---- 7 : le quiz
 P('D', 54, va((-.2, -1.2, 1.85), (.05, -1.0, 1.80), (2.2, 1.6, 1.22), 25, fstop=8), jade='salut|repos /smile ~assis @a_n >hero', malo='repos /grin ~assis @a_e >hero', hero='repos|salut /smile @(-.4,1.75)->(1.0,1.60) >jade', h05='repos /neutral ~assis @a_t3_e >karim')
 P('D', '54:répondu', pres('hero', 1.35, -22, lens=35), hero='telephone|repos /smile +tel|- @(1.0,1.15) >cam', h05=None, jade=None, malo=None)
-P('D', '54:équipe', va((.85, -.95, 1.62), (.98, -.80, 1.58), (2.30, 1.60, 1.30), 27), hero='repos /smile +- ~assis @a_o >jade', jade='clap_a|clap_b /laugh ~assis @a_n >hero', malo='pouce /laugh ~assis @a_e >hero')
+P('D', '54:équipe', va((.85, -.95, 1.62), (.98, -.80, 1.58), (2.30, 1.60, 1.30), 27), hero='repos /smile +- ~assis @a_o >d', jade='clap_a|clap_b /laugh ~assis @a_n >hero', malo='pouce /laugh ~assis @a_e >hero')
 P('D', 55, pres('jade', 1.45, -14, lens=35), jade='reflechit /smug >hero', hero=None, malo=None)
 P('D', "55:J'ai", va((1.35, .0, 1.50), (1.50, .12, 1.50), (2.35, 2.35, 1.40), 34), jade='menton|repos /grin >hero')
 P('D', 56, pres('hero', 1.45, -20, lens=34), hero='gratte /nervous >cam', jade=None)
@@ -106,7 +106,7 @@ def boutique(s, f):
     ch = O.chevre((x, y, z + .022), 1.05, -70); O.montrer(ch, f, ('75', 'E75+2')); K = []; t = f.t('75')
     while t < f.t('E75') + 1: K += [(t, (x - .035, y, z + .022)), (t + .16, (x + .045, y, z + .022)), (t + .26, (x + .040, y, z + .022))]; t += .52
     O.bouger(ch, f, K, 'LINEAR')
-    pou = uni('#cdbfa8', .95); boite('pou', (1.06, 2.64, 1.4605), (1.66, 2.96, 1.4625), pou, 0); [cylindre('rond', (a, 2.78, 1.4626), .085, .085, .0012, uni('#8a3f22', .5), 40) for a in (1.22, 1.48)]
+    pou = uni('#c08a62', .95); boite('pou', (.96, 2.64, 1.4605), (1.76, 2.96, 1.4625), pou, 0); [cylindre('rond', (a, 2.78, 1.4626), .085, .085, .0012, uni('#7a3218', .4), 40) for a in (1.22, 1.48)]
     return {**p, 'eta': (1.35, 2.78, 1.48)}
 
 

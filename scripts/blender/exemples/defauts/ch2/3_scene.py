@@ -55,7 +55,7 @@ P('B', '28:Et', va((.2, .7, 1.7), (.35, .95, 1.7), (1.0, 3.3, 1.55), 29), malo='
 P('B', '28:parce', pres('hero', 1.35, 12, lens=36), hero='hausse /laugh @(.25,3.05) >malo', malo=None)
 P('B', '28:fait', pres('malo', 1.4, -10, lens=35), malo='pouce /grin >hero', hero=None)
 P('B', 29, epaule('malo', 'hero', 1, lens=31), hero='repos|tend /nervous +-|proprio @(.25,3.05) >malo', malo='repos /think @(1.75,3.05) >hero')
-P('B', '29:Alors', pres('malo', 1.35, -16, lens=36), malo='repos /triste ~fatigue >(1.0,6,2.2)', hero=None)
+P('B', '29:Alors', pres('malo', 1.35, -16, lens=36), malo='repos /triste ~fatigue >cam', hero=None)
 P('B', 30, va((-.6, .7, 1.45), (-.6, .95, 1.35), (-.6, 3.2, 1.05), 29), hero='tend|repos /think +- ~accroupi @(-1.10,3.35) >pieces', malo='repos|tend /think ~accroupi @(-.05,3.35) >pieces')
 P('B', '30:onze-0.3', objet('pieces', .95, 0, 66, lens=36, av=.10), hero=None, malo=None)
 P('B', '30:bouton', objet((-.35, 3.05, .02), .50, 0, 52, lens=40, av=.05))
@@ -75,7 +75,7 @@ def boutique(s, f):
     import matieres_peintes as MP
     gx, gy = -2.35, -2.05; boite('gc', (gx - .42, gy - .26, 0), (gx + .42, gy + .26, .30), MP.matiere('planches', '#b8885a', .5, (0, 90, 0)), .015); b = O.bocal_plein('#b8b4a4', (gx, gy, .30), .86); g = O.gratuit((gx, gy, .322), 1.28)
     for o in (b, g): o.rotation_euler[2] = 2.55 if o is b else 2.55
-    import math; e = O.feuille_img('etiq_gratuit', [('GRATUIT', 120, 500, 92, '#c8202e', 'mm'), ('« Regarde les vidéos', 74, 500, 215, '#2b2470', 'mm'), ('sans s’abonner »', 74, 500, 305, '#2b2470', 'mm')], (1000, 390), '#fff6e2'); L.ecran('gr_e', e, .62, .242, (gx + .16, gy + .30, .16), (gx + 1.0, gy + 1.6, .55), .25)
+    import math; e = O.feuille_img('etiq_gratuit', [('GRATUIT', 120, 500, 92, '#c8202e', 'mm'), ('« Regarde les vidéos', 74, 500, 215, '#2b2470', 'mm'), ('sans s’abonner »', 74, 500, 305, '#2b2470', 'mm')], (1000, 390), '#fff6e2'); L.ecran('gr_e', e, .86, .336, (gx + .36, gy + .56, .20), (gx + 1.0, gy + 1.6, .55), .25)
     c = (.62, -.50, 1.62); w = (.62, .40, 1.40); t = L.ecran('sms', O.coeur(O.telephone('jade', 'Jade', [('Salut, le serveur\naux excuses !', 'g'), ('Tu fais équipe avec moi,\nau quiz de jeudi\nprochain ?', 'g')]), 180, 1060, 62), .30, .50, w, c, .5); O.montrer(t, f, ('39:Jade', '39:Et'))
     pg = O.decalque('page', O.page_trois(), .34, .442, (.22, .99, 1.00), (0, 0, -6), .2); O.montrer(pg, f, ('41:Tout', '42+9')); k = O.decalque('sign', O.feuille_img('sign', [('ton nom', 150, 400, 100, '#22409a', 'mm')], (800, 200), (0, 0, 0, 0), (0, 0, 0, 0)), .16, .04, (.27, .825, 1.004), (0, 0, -6), .2); O.montrer(k, f, ('42:signes-0.15', '42+9'))
     return {**p, 'grat': (gx, gy, .55), 'sms': w, 'sms_c': c, 'page': (.22, .99, 1.0), 'papa_p': (.95, -.75, 0)}
@@ -91,13 +91,13 @@ P('C', '33:exprès', va((-.6, -2.3, 1.7), (-.8, -2.1, 1.7), (-2.3, -.6, 1.55), 3
 P('C', 34, va((.2, -2.85, 1.75), (.35, -2.7, 1.74), (.95, -.3, 1.84), 19, fstop=8), papa='repos /tired ~fatigue @(.95,-.55) >cam', gosse_0='bras_haut|bras_haut /laugh ~assis @(.95,-.50,2.02) >cam', gosse_1='tend|repos /laugh @(.40,-.62) >papa', gosse_2='repos|tend /grin @(1.55,-.60) >papa', h02=None)
 P('C', '34:grammes', pres('papa', 1.75, 0, v=.30, lens=26), papa='index_haut|repos /dazed @(.95,-.55) >cam', gosse_0='joue|joue /grin ~assis @(.95,-.50,2.02) >cam')
 P('C', '34:bain', va((1.5, -2.88, 1.75), (1.4, -2.75, 1.75), (.95, -.3, 1.86), 20), papa='supplie /triste @(.95,-.55) >cam', gosse_0='salut|salut /laugh', gosse_1='repos|tend ~saute /laugh @(.36,-.62) >papa', gosse_2='tend|repos ~saute /laugh @(1.58,-.60) >papa')
-P('C', 35, va((-.6, .3, 1.9), (-1.0, -.3, 1.5), (-2.3, -2.0, .55), 30), papa=None, gosse_0=None, gosse_1=None, gosse_2=None)
+P('C', 35, va((-.6, .3, 1.9), (-1.0, -.3, 1.5), (-2.25, -1.9, .42), 28), papa=None, gosse_0=None, gosse_1=None, gosse_2=None)
 P('C', '35:personne', va((-1.55, -1.05, .72), (-1.70, -1.25, .66), (-2.33, -2.03, .46), 36))
 P('C', "35:s'abonner", va((-1.75, -1.35, .62), (-1.85, -1.48, .60), (-2.30, -2.0, .40), 40))
 P('C', '35:elle', pres('dame', 1.5, 0, lens=34), dame='repos|gobelet /smug +cahier|feutre @derr >cam')
 # ---- 5 : la méfiance
-P('C', 36, pres('hero', 1.7, 24, h=-.10, v=.12, lens=32), hero='bras_haut|repos /think +billet|liasse50 @(-.95,-.35) >(-1.3,.5,2.6)', dame=None)
-P('C', '36:un', pres('hero', 1.5, 8, v=.14, lens=33), hero='bras_haut|repos /stern')
+P('C', 36, pres('hero', 1.7, 24, h=-.10, v=.12, lens=32), hero='montre|repos /think +liasse50|- @(-.95,-.35) >g', dame=None)
+P('C', '36:un', pres('hero', 1.5, 8, v=.14, lens=33), hero='gobelet|repos /stern +liasse50|- >cam')
 P('C', 37, va((1.15, 2.32, 1.78), (1.05, 2.22, 1.75), (-.12, .3, 1.55), 27), hero='repos|coeur /stern +-|contrat @client >dame', dame=None)
 P('C', '37:trois', pres('hero', 1.5, 192, lens=34), hero='lit|lit /think +-|contrat >dame', dame=None)
 P('C', '37:notice', pres('hero', 1.15, 176, lens=38), hero='index_haut|repos /smug >cam')

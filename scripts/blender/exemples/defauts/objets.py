@@ -236,10 +236,24 @@ def papier_adonner():
     return feuille_img('a_donner', [('À DONNER', 210, 600, 230, '#22409a', 'mm'), ('(très lourd)', 84, 600, 400, '#22409a', 'mm')], (1200, 520), '#fffdf2')
 
 
-def veste(pos=(0, 0, 0), cap=0, coul='#f4f1ea', ech=1.24):
-    """Une veste posée sur le dossier d'une chaise (mêmes pos, cap et ech que la chaise)."""
-    av = noms(); c, d = uni(coul, .9), uni('#c9c2b4', .9); boite('ve_d', (-.245, .125, .46), (.245, .285, .985), c, .045); boule('ve_e', (0, .205, .955), .15, c, (1.55, .52, .42), 20); [(tuyau('ve_m', [(s * .23, .205, .92), (s * .275, .205, .74), (s * .265, .19, .52)], .044, c, 14), tuyau('ve_p', [(s * .265, .19, .535), (s * .264, .188, .50)], .049, d, 14)) for s in (-1, 1)]
-    boite('ve_c', (-.10, .13, .93), (.10, .27, 1.02), d, .03); [boule('ve_b', (0, .140, z), .014, uni('#3a4468', .4), seg=10) for z in (.60, .70, .80)]; o = groupe('veste', av, pos, cap); o.scale = (ech,) * 3; return o
+def veste(dos, vers, w=.78, nom='veste'):
+    """La veste crème posée sur un dossier de chaise : un dessin au trait, comme les vêtements des personnages. dos = milieu du dossier (x, y, z) ; vers = d'où on la regarde (azimut en degrés, 0 = du sud, -90 = de l'ouest)."""
+    from PIL import Image, ImageDraw
+    p = os.path.join(OP.TMP, 'veste.png'); os.makedirs(OP.TMP, exist_ok=True); W, H = 900, 960; im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); E = '#2b2470'; C, O_, D = '#f6efdf', '#dccfb4', '#c9b894'
+    def courbe(P, n=14):   # Catmull-Rom fermé : contours souples
+        q = []; m = len(P)
+        for k in range(m):
+            a, b, c, e = (np.array(P[(k + z) % m], float) for z in (-1, 0, 1, 2)); q += [tuple(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - e) * t * t + (3 * b - a - 3 * c + e) * t ** 3)) for t in np.linspace(0, 1, n, endpoint=False)]
+        return q
+    def forme(P, c, l=20): q = courbe(P); d.polygon(q, fill=c); d.line(q + q[:2], fill=E, width=l, joint='curve')
+    for s_ in (-1, 1):   # les manches pendent de chaque côté
+        X = lambda x: W / 2 + s_ * x
+        forme([(X(250), 150), (X(345), 210), (X(385), 420), (X(398), 700), (X(300), 716), (X(270), 470), (X(236), 260)], O_); forme([(X(402), 690), (X(404), 756), (X(294), 768), (X(292), 704)], D, 16)
+    forme([(180, 128), (330, 84), (450, 76), (570, 84), (720, 128), (742, 330), (736, 620), (756, 884), (600, 906), (450, 898), (300, 906), (144, 884), (164, 620), (158, 330)], C)
+    d.line([(450, 330), (446, 600), (450, 892)], fill=E, width=13); [forme([(450 + s_ * a, b) for a, b in ((40, 96), (150, 86), (196, 190), (120, 250), (150, 288), (8, 440))], O_, 15) for s_ in (-1, 1)]; forme([(330, 78), (450, 50), (570, 78), (540, 132), (450, 116), (360, 132)], D, 16)
+    for y in (500, 620, 740): d.ellipse([478, y - 17, 512, y + 17], fill='#8a5a34', outline=E, width=7)
+    for s_ in (-1, 1): d.line([(450 + s_ * 110, 668), (450 + s_ * 232, 650)], fill=E, width=13)
+    im.save(p); a = math.radians(vers); return OP.decalque(nom, p, w, w * H / W, (dos[0] + .36 * math.sin(a), dos[1] - .36 * math.cos(a), dos[2]), (90, 0, vers), .16)
 
 
 def adrien_raide(expr='shock', pos=(0, 0, 0), cap=0, nom=None):

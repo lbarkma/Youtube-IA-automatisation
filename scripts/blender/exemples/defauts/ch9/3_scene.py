@@ -35,7 +35,7 @@ P('A', "283:J'ai", pres('hero', 1.25, 0, lens=36), hero='index_haut|repos /smug 
 P('A', 284, va((-1.35, -2.35, 1.30), (-1.35, -2.20, 1.36), (-1.70, -.55, 2.12), 21), hero=None, malo='poing|index_haut /laugh +poele|- @(-2.10,-.50) >cam')
 P('A', 285, va((1.35, -2.1, 1.72), (1.2, -2.0, 1.70), (-.35, -.4, 1.42), 28), hero='gobelet|repos /smile +as_vide|- @(.15,-.85) >malo', malo='repos /smile +- @(-1.75,-.55) >hero')
 P('A', '285:lance', va((-.75, -2.65, 1.70), (-.72, -2.55, 1.70), (-.75, -.5, 1.50), 25), hero='gobelet|bras_haut /shock +as_vide|- @(.20,-.75) >malo', malo='bras_haut|repos /laugh @(-1.75,-.55) >hero')
-P('A', '285:parce', pres('hero', 1.50, 6, v=-.26, lens=32), hero='gobelet|gobelet /smile +as_vide|cle_b @(.20,-.75) >cam', malo=None)
+P('A', '285:parce', pres('hero', 1.68, 6, v=-.38, lens=30), hero='gobelet|gobelet /smile +as_vide|cle_b @(.20,-.75) >cam', malo=None)
 P('A', '285:face', pres('hero', 1.25, -4, lens=36), hero='pouce|repos /smile_closed +- >cam')
 P('A', 286, pres('malo', 1.45, 34, lens=34), hero=None, malo='gobelet|repos /smile +ratures|- @(-1.65,-.60) >cam')
 P('A', '286:manque', pres('malo', 1.25, 28, lens=36), malo='repos|index_haut /grin +- >cam')

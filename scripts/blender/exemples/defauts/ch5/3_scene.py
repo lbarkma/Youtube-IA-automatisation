@@ -23,14 +23,14 @@ P('F', '121:bouchons', pres('hero', 1.35, 0, lens=35), hero='oreille /stern >cam
 def cafe(s, f):
     import objets as O
     p = L.cafe(s, f, heure='soir', barres=12); h = p['horloge']; h.regler([('121', '19:19'), ('126:garçon-0.1', '19:19'), ('126:garçon', '19:20')], f); x, y = 2.35 - .98, 1.60
-    v = O.veste((x, y, 0), 90); O.montrer(v, f, ('121', '126:garçon')); return {**p, 'ves': (x - .22, y, 1.12), 'tab': (2.35, 1.55, 1.05)}
+    D_ = (x - .26, y, .93); v = O.veste(D_, -14); O.montrer(v, f, ('121', '122:veste'), ('123', '126:garçon')); v2 = O.veste(D_, -52, nom='veste2'); O.montrer(v2, f, ('122:veste', '123')); return {**p, 'ves': (x - .22, y, 1.12), 'tab': (2.35, 1.55, 1.05)}
 
 
 f.decor('A', cafe, cast={'malo': dict(cle=None)})
 f.groupe('salle', ['h02', 'h05', 'h06', 'h08', 'h10'])
 P('A', '121:Alors', va((-2.9, -1.6, 1.85), (-2.6, -1.5, 1.82), (.3, .6, 1.40), 24, fstop=9), hero='repos|gobelet /smile +-|verre ~droit @(-.9,-.55)->(.45,.55) >jade', malo='repos /laugh ~assis @a_e >jade', jade='coeur|repos /laugh ~assis @a_n >malo', h05='repos /smile ~assis @a_t3_e >hero')
 P('A', 122, va((.55, -.35, 1.72), (.75, -.20, 1.68), (2.30, 1.75, 1.28), 29), hero=None, malo='repos /grin >jade', jade='clap_a|clap_b /laugh >malo', h05=None)
-P('A', '122:veste', objet('ves', 1.25, -52, 6, lens=38, av=.12), malo=None, jade=None)
+P('A', '122:veste', objet('ves', 1.75, -52, 4, lens=38, av=.12), malo=None, jade=None)
 P('A', 123, pres('hero', 1.40, -24, lens=35), hero='repos|gobelet /think +-|verre @(1.05,.75) >d')
 P('A', 124, pres('jade', 1.45, -10, lens=34), jade='joues /nervous >hero', hero=None)
 P('A', '124:Mais', va((.80, -.55, 1.66), (.92, -.42, 1.64), (2.30, 1.75, 1.30), 28), jade='repos|tend /smile >hero', malo='repos /smile >hor')
@@ -53,8 +53,8 @@ P('A', '133:monde', va((.2, -2.75, 1.60), (.1, -2.6, 1.58), (-.45, .3, 1.55), 23
 P('A', '133:Puis', pres('adrien', 1.60, 10, v=-.10, lens=32), adrien='hanche|hanche /think +- >cam', karim=None, h02=None, malo=None, jade=None, h10=None)
 P('A', 134, pres('adrien', 1.45, 4, lens=34), adrien='hausse /triste >cam')
 P('A', 135, pres('malo', 1.50, -10, lens=34), malo='coeur|repos /laugh ~droit @(.45,-.20) >adrien', adrien=None)
-P('A', '135:ficelle', pres('malo', 1.45, -4, v=-.16, lens=33), malo='repos|gobelet /grin +-|cle_b >cam')
-P('A', '135:bleue', pres('malo', 1.15, 4, h=-.42, v=-.36, lens=36), malo='repos|gobelet /smile >adrien')
+P('A', '135:ficelle', pres('malo', 1.60, -4, v=-.32, lens=33), malo='repos|gobelet /grin +-|cle_b >cam')
+P('A', '135:bleue', pres('malo', 1.15, 4, h=-.30, v=-.62, lens=36), malo='repos|gobelet /smile >adrien')
 
 
 def crochets(s, f):
@@ -100,8 +100,9 @@ def palier(s, f):
     import objets as O
     p = L.palier(s, f, 'nuit', avec_armoire=False, rayure=True); A = p['adrien']; z = math.degrees(A.rotation_euler.z); x0, y0, z0 = A.location; k = 'rotation_euler'
     N = [(f'145:cogne+{.09 * i:.2f}', (x0 + (.018 if i % 2 else 0), y0, z0)) for i in range(7)] + [('E145', (x0, y0, z0)), ('148', (x0, y0, z0))] + [(f'148:tour+{.10 * i:.2f}', (x0 + (.012 if i % 2 else 0), y0, z0)) for i in range(7)] + [('E148', (x0, y0, z0))]; O.bouger(A, f, [('145', (x0, y0, z0))] + N, 'LINEAR')
-    K = [('145', 0), ('149:ouvre-0.15', 0), ('149:ouvre+0.35', PORTE), ('E149', PORTE), ('163', 0)]
-    for a in ('163:sonnes', '163:dit', '163:réponds'): K += [(a, 0), (a + '+0.18', PORTE * .55), (a + '+0.62', PORTE * .55), (a + '+0.76', 0)]
+    K = [('145', 0), ('149:ouvre-0.35', 0), ('149:ouvre+0.12', PORTE), ('E149', PORTE), ('163', 0)]
+    for a, b in (('163:sonnes', '163:dit'), ('163:dit', '163:réponds')): K += [(a, PORTE * .30), (a + '+0.16', PORTE * .85), (b + '-0.04', PORTE * .85)]   # la porte s'ouvre à chaque plan, « non »
+    K += [('163:réponds', PORTE * .6), ('163:réponds+0.25', 0)]
     O.bouger(A, f, [(t, (0, 0, z + d)) for t, d in K], 'LINEAR', k); return {**p, 'dev': (1.35, -.10, 0), 'm_h': (.98, 1.50, .60), 'm_m': (.98, 2.20, .60)}
 
 
@@ -116,7 +117,7 @@ P('C', 147, va((.95, -1.35, 1.66), (1.05, -1.25, 1.65), (2.05, -.10, 1.55), 35),
 P('C', 148, objet((2.55, .10, 1.40), 1.30, -86, 3, lens=32, av=.12), hero=None)
 P('C', '148:avant', va((.55, -1.45, 1.70), (.68, -1.38, 1.70), (2.05, -.25, 1.56), 32), hero='menton /triste @(1.75,-.42) >d')
 P('C', '149', va((1.0, -1.7, 1.66), (1.1, -1.55, 1.65), (2.1, -.05, 1.52), 31), hero='repos /think @(1.75,-.30) >oeil13')
-P('C', '149:ouvre', va((.05, -.50, 1.70), (.25, -.42, 1.69), (2.45, .02, 1.52), 32), adrien='gobelet|repos /triste +cle_beurre|- @(2.45,.0) >hero', hero=None)
+P('C', '149:ouvre', va((.05, -.50, 1.70), (.25, -.42, 1.69), (2.45, .02, 1.52), 32), adrien='gobelet|repos /triste +cle_beurre|- @(2.32,-.05) >hero', hero=None)
 
 
 def chez_lui(s, f):
@@ -143,7 +144,7 @@ def judas(s, f):
 
 
 f.decor('G', judas, cast={'hero': {}, 'malo': dict(pyjama=True)})
-P('G', '155:rire', fixe('c', 'v', 20), hero='gobelet|coeur /laugh +as_crepes|- @(-1.35,.15) >malo', malo='coeur /laugh @(-.70,.35) >hero')
+P('G', '155:rire', fixe('c', 'v', 20), hero='gobelet|coeur /laugh +as_crepes|- @(-1.25,-.30) >malo', malo='coeur /laugh @(-1.05,.62) >hero')
 P('D', '155:Moi', pres('adrien', 1.30, 28, lens=36), adrien='coeur|repos /triste >cam')
 P('D', "155:J'ai", pres('hero', 1.45, -30, lens=34), hero='repos /triste ~assis @a_c >adrien', adrien=None)
 P('D', 156, pres('adrien', 1.35, 22, lens=35), adrien='oreille|repos /think @(-2.05,-.40) >cam', hero=None)
@@ -161,8 +162,8 @@ P('D', '160', va((.35, -2.25, 1.60), (.45, -1.95, 1.50), (1.05, -.5, .90), 32), 
 P('D', 161, pres('adrien', 1.35, -6, lens=35), adrien='bras_croises /stern >hero')
 P('D', 162, pres('hero', 1.30, 10, lens=36), hero='repos /smile_closed @(.35,-.75) >adrien', adrien=None)
 P('C', 163, va((-.35, -1.55, 1.72), (-.15, -1.48, 1.71), (1.9, -.1, 1.52), 29), hero='repos /dazed @(1.25,-.30) >cam', adrien=None)
-P('C', '163:sonnes', va((.05, -1.85, 1.70), (.15, -1.75, 1.70), (1.85, -.10, 1.50), 28), hero='tend|repos /calm @(1.12,-.02) >d', adrien='index_haut|repos /stern +-|- @(2.52,-.28) >hero')
-P('C', '163:dit', va((.95, -1.45, 1.70), (1.02, -1.38, 1.70), (2.50, -.26, 1.60), 36), adrien='index_haut|repos /angry >hero', hero=None)
+P('C', '163:sonnes', va((.05, -1.85, 1.70), (.15, -1.75, 1.70), (1.85, -.10, 1.50), 28), hero='tend|repos /calm @(1.12,-.02) >d', adrien='index_haut|repos /stern +-|- @(2.30,-.05) >hero')
+P('C', '163:dit', va((.95, -1.45, 1.70), (1.02, -1.38, 1.70), (2.30, -.06, 1.60), 34), adrien='index_haut|repos /angry >hero', hero=None)
 P('C', '163:réponds', pres('hero', 1.35, 20, lens=35), hero='repos /smile_closed @(1.25,-.35) >adrien', adrien=None)
 P('C', "163:d'accord", pres('hero', 1.20, 6, lens=36), hero='repos /dazed >cam')
 f.jouer()

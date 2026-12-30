@@ -74,7 +74,7 @@ P('A', 258, pres('adrien', 1.45, 180, lens=34), adrien='repos|hausse /smile @c_a
 P('A', '258:Prends', va((1.05, .15, 1.60), (.95, .25, 1.56), (.10, YB, 1.14), 34), adrien=None)
 P('A', '258:tu', pres('adrien', 1.30, 186, lens=35), adrien='salut|repos /smile_closed >cam')
 P('A', 259, pres('hero', 1.40, 170, lens=35), hero='repos /think ~droit >d', adrien=None)
-P('A', '259:toujours', pres('malo', 1.45, 184, v=-.10, lens=33), malo='gobelet|repos /smile +cle_b|- @c_m >cam', hero=None)
+P('A', '259:toujours', pres('malo', 1.90, 184, v=-.38, lens=33), malo='gobelet|repos /smile +cle_b|- @c_m >cam', hero=None)
 P('A', 260, pres('hero', 1.35, 180, lens=35), hero='repos /calm >cam', malo=None)
 P('A', '260:perdues', va((-1.05, 2.0, 1.66), (-.95, 1.88, 1.64), (.0, .3, 1.42), 31), hero='repos|tend /smile @(-.25,.12) >b3', adrien='repos /shock @(.62,.05) >hero')
 P('A', 261, pres('adrien', 1.35, 178, lens=35), adrien='joues /shock @c_a >cam', hero=None)
@@ -85,7 +85,7 @@ P('A', '263:reprends', pres('hero', 1.40, 178, lens=35), hero='index_haut|hanche
 P('A', '263:cinquante-neuf', objet('pendule', 1.55, 180, -4, lens=36, av=.14), hero=None)
 P('A', '263:reste', va((.95, .02, 1.42), (.82, .12, 1.36), 'b4', 36))
 P('A', '263:Adrien', va((-.65, 2.0, 1.60), (-.50, 1.9, 1.58), (.36, .4, 1.44), 34), adrien='gobelet|gobelet /gonfle ~penche @(.36,.18) >b4')
-P('A', '263:passe', va((.05, 2.50, 1.75), (.05, 2.28, 1.68), (.05, .10, 1.40), 27), adrien='gobelet|gobelet /shock ~penche @(.38,.10) >b4', hero='repos /shock ~penche @(-.28,.10) >b4', malo='repos /shock ~penche @(-.90,.04) >b4', jade='joues /shock ~penche @(1.02,.04) >b4')
+P('A', '263:passe', va((.05, 2.50, 1.75), (.05, 2.28, 1.68), (.05, .10, 1.40), 27), adrien='gobelet|gobelet /shock ~penche @(.42,.10) >b4', hero='repos /shock ~penche @(-.36,.10) >b4', malo='repos /shock ~penche @(-1.08,.04) >b4', jade='joues /shock ~penche @(1.20,.04) >b4')
 
 # ================================================================ 27 : vingt heures
 P('A', 264, objet('pendule', 1.25, 180, -4, lens=38, av=.10), adrien=None, hero=None, malo=None, jade=None)
@@ -107,12 +107,12 @@ P('A', '269:retards', pres('hero', 1.20, 184, lens=37), hero='index_haut|gobelet
 P('A', 270, pres('dame_m', 1.40, 0, lens=35), dame_m='frotte /tired @derr >cam', hero=None)
 P('A', 271, va((.65, .15, 1.72), (.55, -.05, 1.66), (.0, -2.1, 1.05), 27), dame_m=None, hero='bras_croises /stern ~assis +- @(.0,-2.05,.42) >cam')
 P('A', "271:J'ai#1", pres('hero', 1.35, 178, lens=35), hero='bras_croises /smile_closed ~assis >cam')
-P('A', 272, objet('pendule', 1.75, 180, -4, lens=34, av=.12), hero=None)
+P('A', 272, objet('pendule', 1.50, 180, -4, lens=34, av=.12), hero=None)
 P('A', '272:soupire', pres('dame_m', 1.40, 0, lens=35), dame_m='repos /tired @derr >cam')
 P('A', '272:enlève', va((-.35, .10, 1.72), (-.25, .20, 1.70), (.35, 1.9, 1.52), 31), dame_m=None, dame='repos|paume /smile +-|manteau @(.30,1.80) >d')
 P('A', 273, va((-.55, .55, 1.70), (-.45, .42, 1.68), (0, -2.7, 1.72), 24), dame=None, hero='bras_croises /tired ~assis @(.0,-2.05,.42) >cam')
 P('A', '273:petite-0.12', objet((BOC[0], BOC[1], 1.26), 1.25, 8, 6, lens=36, av=.10), hero=None)
-P('A', '273:essoufflée', va((-.18, -.95, 1.52), (-.18, -.62, 1.44), (-.18, 1.3, 1.36), 31), hero='joues /laugh ~penche @(-.55,1.72) >boc', adrien='repos /shock ~penche @(.18,1.72) >boc', malo='bras_haut|repos /laugh ~penche @(-1.15,1.80) >boc', jade='clap_a|clap_b /laugh ~penche @(.80,1.80) >boc')
+P('A', '273:essoufflée', va((-.18, -.95, 1.52), (-.18, -.62, 1.44), (-.18, 1.3, 1.36), 31), hero='joues /laugh ~penche @(-.54,1.72) >boc', adrien='repos /shock ~penche @(.24,1.76) >boc', malo='bras_haut|repos /laugh ~penche @(-1.24,1.80) >boc', jade='clap_a|clap_b /laugh ~penche @(.96,1.80) >boc')
 
 
 # ================================================================ 28 : la rue, la nuit
@@ -132,6 +132,6 @@ P('N', 277, pres('adrien', 1.60, 16, v=-.10, lens=32), malo=None, adrien='repos|
 P('N', '277:cherche', pres('adrien', 1.45, 4, v=-.12, lens=33), adrien='hanche|gobelet /nervous +-|boite >cam')
 P('N', '277:chaussure', va((-7.9, .85, 1.55), (-7.85, 1.05, 1.52), (-7.4, 3.6, 1.28), 32), adrien='gobelet|gobelet /think ~saute +chaussure|boite >cam')
 P('N', 278, pres('adrien', 1.35, -10, lens=35), adrien='hausse /nervous ~droit +- >cam')
-P('N', 279, pres('malo', 1.50, 6, v=-.24, lens=33), adrien=None, malo='gobelet|repos /smug +cle_b|- @(-.45,3.75) >cam')
-P('N', '279:monte', va((-9.6, 2.4, 1.72), (-9.4, 2.6, 1.70), (-3.0, 3.9, 1.38), 27, fstop=9), malo='gobelet|repos /laugh +cle_b|- @(-3.6,4.0)=>(-5.9,3.9) >cam', hero='repos /laugh @(-2.9,3.3)=>(-5.1,3.3) >cam', jade='repos /laugh @(-2.3,4.75)=>(-4.5,4.75) >cam', adrien='hausse /smile @(-7.3,4.6) >malo')
+P('N', 279, pres('malo', 1.90, 6, v=-.38, lens=33), adrien=None, malo='gobelet|repos /smug +cle_b|- @(-.45,3.75) >cam')
+P('N', '279:monte', va((-9.6, 2.4, 1.72), (-9.4, 2.6, 1.70), (-3.0, 3.9, 1.38), 27, fstop=9), malo='gobelet|repos /laugh +cle_b|- @(-3.6,4.0)=>(-5.9,3.9) >cam', hero='repos /laugh @(-2.9,3.3)=>(-5.1,3.3) >cam', jade='repos /laugh @(-2.5,5.4)=>(-4.7,5.4) >cam', adrien='hausse /smile @(-7.3,4.6) >malo')
 f.jouer()

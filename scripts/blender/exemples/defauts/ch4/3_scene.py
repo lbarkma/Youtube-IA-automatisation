@@ -41,7 +41,7 @@ def palier_nuit(s, f):
     p = L.palier(s, f, 'nuit', avec_armoire=False, rayure=True); z = math.degrees(p['toi'].rotation_euler.z)
     import objets as O
     O.bouger(p['toi'], f, [('98:ouvre-0.10', (0, 0, z)), ('98:ouvre+0.35', (0, 0, z - 102))], 'BEZIER', 'rotation_euler')
-    return {**p, 'm_h': (.98, 1.50, .60), 'm_m': (.98, 2.20, .60), 'cr': (.80, 1.84, .70)}
+    return {**p, 'm_h': (.98, 1.42, .60), 'm_m': (.98, 2.07, .60), 'cr': (.80, 1.76, .70)}
 
 
 f.decor('B', palier_nuit, cast={'malo': dict(pyjama=True)})

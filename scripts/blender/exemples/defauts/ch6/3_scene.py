@@ -12,9 +12,9 @@ PLAN = (.62, -.12, .975)
 
 def chez_toi(s, f):
     import objets as O
-    p = L.chez_toi(s, f, heure='soir', bureau=False); c = O.decalque('ctr', O.page_trois(), .30, .39, (.30, -.10, .966), (0, 0, 12), .2); O.montrer(c, f, ('166', 'E177'), ('183', 'E189'))
+    p = L.chez_toi(s, f, heure='soir', bureau=False); c = O.decalque('ctr', O.page_trois(), .30, .39, (.30, -.10, .966), (0, 0, 12), .2); O.montrer(c, f, ('166', 'E177'), ('183', 'E189+1'))
     for k, a, b in ((1, '179', '179:boutique'), (2, '179:boutique', '180:perdu'), (3, '180:perdu', 'E183')): d = O.decalque(f'plan{k}', O.plan_dessin(k), .54, .36, PLAN, (0, 0, -3), .22); O.montrer(d, f, (a, b))
-    b = O.boite_camion((.98, -.10, .972), 1.15, -5); O.montrer(b, f, ('184', 'E189')); return {**p, 'plan': PLAN, 'boi': (.98, -.10, 1.05), 'con': (.30, -.10, .98)}
+    b = O.boite_camion((.98, -.10, .972), 1.15, -5); O.montrer(b, f, ('184', 'E189+1')); return {**p, 'plan': PLAN, 'boi': (.98, -.10, 1.05), 'con': (.30, -.10, .98)}
 
 
 f.decor('A', chez_toi, cast={'malo': dict(cle=None)})
@@ -39,11 +39,11 @@ P('A', 174, pres('hero', 1.25, 10, lens=36), hero='repos /smile >malo', malo=Non
 P('A', 175, va((1.05, -1.95, 1.62), (1.12, -1.80, 1.60), (1.35, .1, 1.24), 32), hero='menton|repos /tired +- >jade', jade='tend|gobelet /think +-|contrat ~assis @a_e >hero', malo='repos /triste +- ~assis @a_n >jade')
 P('A', 176, pres('hero', 1.40, 14, lens=35), hero='menton|repos /tired +- >jade', malo=None, jade=None)
 P('A', 177, pres('malo', 1.50, 0, lens=34), malo='facepalm /tired ~assis @a_n >cam', hero=None)
-P('A', '177:poussé', va((-1.15, -1.55, 1.62), (-1.05, -1.45, 1.60), (.55, .45, 1.25), 28), malo='joues /tired >hero', hero='repos /tired >malo', jade='menton /triste ~assis @a_e >malo')
+P('A', '177:poussé', va((-1.15, -1.55, 1.62), (-1.05, -1.45, 1.60), (.55, .45, 1.25), 28), malo='joues /tired >hero', hero='repos /tired >malo', jade='repos|gobelet /triste ~assis @a_e >malo')
 # ---- 19 : le pari
 P('A', 178, va((.55, -2.75, 1.70), (.45, -2.45, 1.70), (.15, .3, 1.42), 27), hero='index_haut|gobelet /shock +-|feutre ~droit @(-.55,-.10) >cam', malo='repos /shock >hero', jade='repos /shock >hero')
 P('A', "178:C'est", pres('hero', 1.40, 8, lens=35), hero='index_haut|gobelet /grin >cam', malo=None, jade=None)
-P('A', '178:Il', va((-1.25, -1.9, 1.70), (-1.1, -1.75, 1.68), (.45, .3, 1.32), 28), hero='tend|gobelet /grin >malo', malo='repos /think >hero', jade='menton /think >hero')
+P('A', '178:Il', va((-1.25, -1.9, 1.70), (-1.1, -1.75, 1.68), (.45, .3, 1.32), 28), hero='tend|gobelet /grin >malo', malo='repos /think >hero', jade='repos|gobelet /think >hero')
 P('A', '178:vingt', pres('hero', 1.25, 2, lens=36), hero='v|gobelet /laugh >cam', malo=None, jade=None)
 P('A', 179, va((.62, -.86, 1.72), (.62, -.72, 1.64), (.62, -.10, .97), 34), hero=None)
 P('A', '179:boutique', va((.72, -.66, 1.50), (.74, -.56, 1.44), (.70, -.10, .97), 36))
@@ -68,31 +68,31 @@ P('A', 189, va((.30, -1.85, 1.62), (.35, -1.72, 1.60), (.30, .2, 1.40), 31), her
 
 def palier(s, f):
     import objets as O
-    p = L.palier(s, f, avec_armoire=False, rayure=True); A = p['adrien']; z = math.degrees(A.rotation_euler.z); t0 = f.t('193:Sauf'); K = [('190', 0), ('191-0.25', 0), ('191+0.05', -46), ('193:refermer', -46), ('193:refermer+0.30', -14)]
+    p = L.palier(s, f, avec_armoire=False, rayure=True); A = p['adrien']; z = math.degrees(A.rotation_euler.z); t0 = f.t('193:Sauf'); K = [('190', 0), ('191-0.25', 0), ('191+0.05', -70), ('193:refermer', -70), ('193:refermer+0.30', -14)]
     K += [(t0 + .22 * i, -52 if i % 2 else -16) for i in range(1, 8)] + [(t0 + 1.9, -80), ('197:tenu+0.55', -80), ('197:tenu+0.72', 0)]
-    O.bouger(A, f, [(t, (0, 0, z + d)) for t, d in K], 'LINEAR', 'rotation_euler'); return {**p, 'dev': (1.35, -.30, 0), 'e1': (1.00, 1.72, .395), 'e2': (1.62, 1.72, .755), 'chez': (2.52, -.28, 0)}
+    O.bouger(A, f, [(t, (0, 0, z + d)) for t, d in K], 'LINEAR', 'rotation_euler'); return {**p, 'dev': (1.35, -.30, 0), 'e1': (1.00, 1.72, .395), 'e2': (1.89, 1.72, .935), 'chez': (2.34, -.06, 0)}
 
 
 f.decor('B', palier, cast={'adrien': dict(pansements=True), 'malo': dict(cle=None)})
 # ---- 20 : « je viens parier »
 P('B', 190, va((-1.10, -1.95, 1.80), (-.85, -1.85, 1.78), (1.75, .3, 1.42), 26, fstop=8), hero='repos|tend /calm @(.75,-.35)->(1.70,-.30) >oeil13', malo='repos /grin ~accroupi @e1 >hero', jade='chut|repos /smile ~accroupi @e2 >hero')
 P('B', '190:cachent', va((.55, -.75, 1.62), (.62, -.60, 1.62), (1.32, 1.72, 1.72), 31), hero=None, malo='chut|repos /grin >oeil13', jade='repos /smile_closed >malo')
-P('B', 191, va((.65, -1.60, 1.70), (.80, -1.48, 1.70), (2.40, -.22, 1.56), 34), adrien='repos /stern @chez >hero', malo=None, jade=None, hero=None)
+P('B', 191, va((.65, -1.60, 1.70), (.80, -1.48, 1.70), (2.36, -.08, 1.56), 34), adrien='repos /stern @chez >hero', malo=None, jade=None, hero=None)
 P('B', 192, va((2.15, -1.95, 1.68), (2.05, -1.85, 1.67), (1.45, -.25, 1.50), 34), hero='hanche|hanche /smug @(1.40,-.25) >adrien', adrien=None)
 P('B', '192:parier', pres('hero', 1.25, 20, lens=36), hero='hanche|hanche /grin >adrien')
-P('B', 193, va((.85, -1.50, 1.70), (.98, -1.40, 1.70), (2.45, -.25, 1.58), 36), adrien='joues /shock >hero', hero=None)
-P('B', '193:Sauf', va((.40, -1.85, 1.66), (.50, -1.75, 1.66), (1.98, -.15, 1.48), 28), adrien='tend|tend /pained >cam', hero='repos /smile @(1.30,-.35) >adrien')
+P('B', 193, va((.85, -1.50, 1.70), (.98, -1.40, 1.70), (2.40, -.08, 1.58), 36), adrien='joues /shock @(2.24,-.04) >hero', hero=None)
+P('B', '193:Sauf', va((.40, -1.85, 1.66), (.50, -1.75, 1.66), (1.98, -.15, 1.48), 28), adrien='tend|tend /pained @chez >cam', hero='repos /smile @(1.30,-.35) >adrien')
 P('B', 194, pres('hero', 1.45, 18, lens=34), hero='index_haut|montre /stern @(1.40,-.25) >adrien', adrien=None)
 P('B', '194:pas', pres('hero', 1.30, 10, lens=36), hero='repos|gobelet /calm +-|montre >adrien')
-P('B', "194:l'heure", va((.25, -1.95, 1.70), (.36, -1.85, 1.69), (1.95, -.25, 1.50), 29), hero='tend|repos /stern +- @(1.25,-.35) >adrien', adrien='bouche|repos /nervous >hero')
+P('B', "194:l'heure", va((.25, -1.95, 1.70), (.36, -1.85, 1.69), (1.95, -.25, 1.50), 29), hero='tend|repos /stern +- @(1.02,-.40) >adrien', adrien='bouche|repos /nervous >hero')
 P('B', '194:retard', pres('hero', 1.25, 14, lens=36), hero='index_haut|repos /grin >adrien', adrien=None)
 P('B', 195, pres('adrien', 1.40, -84, lens=36), adrien='bouche|tend /pained >hero', hero=None)
 P('B', '195:Hier', pres('adrien', 1.25, -90, lens=38), adrien='index_haut|bouche /nervous >cam')
-P('B', 196, pres('adrien', 1.40, -72, lens=34), adrien='mains_bouche /gonfle @(2.45,-.28) >hero')
-P('B', '196:sort', va((1.30, -1.25, 1.64), (1.40, -1.16, 1.64), (2.48, -.27, 1.62), 36), adrien='mains_bouche /pained >cam')
+P('B', 196, pres('adrien', 1.40, -72, lens=34), adrien='mains_bouche /gonfle @chez >hero')
+P('B', '196:sort', va((1.30, -1.25, 1.64), (1.40, -1.16, 1.64), (2.34, -.06, 1.69), 34), adrien='mains_bouche /pained >cam')
 P('B', 197, va((.05, -1.95, 1.72), (.15, -1.82, 1.72), (1.95, -.15, 1.48), 27), adrien='bras_haut|bras_haut /angry >cam', hero='joues /smile @(1.10,-.30) >adrien', secousse=[.0, .6, 14])
 P('B', 198, pres('malo', 1.55, -6, lens=33), malo='hausse /nervous ~droit @e1 >hero', hero=None, adrien=None)
-P('B', 199, va((-.05, -1.85, 1.70), (.05, -1.72, 1.69), (.85, .35, 1.46), 28), hero='gobelet|repos /smile +chaussette_carre|- @(.55,-.10) >malo', malo='repos /think >hero')
+P('B', 199, va((-.05, -1.85, 1.70), (.05, -1.72, 1.69), (.50, .35, 1.46), 28), hero='gobelet|repos /smile +chaussette_carre|- @(-.10,-.05) >d', malo='repos /think >hero')
 P('B', '199:Repassée', pres('hero', 1.35, 8, lens=35), hero='gobelet|index_haut /smile >cam', malo=None)
 P('B', "199:c'est", pres('hero', 1.20, 0, lens=36), hero='gobelet|coeur /smile_closed >cam')
 

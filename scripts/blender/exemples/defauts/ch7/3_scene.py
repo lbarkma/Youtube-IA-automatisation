@@ -8,7 +8,7 @@ import roles as RO
 from mise_en_scene import Film, duo, epaule, fixe, objet, pres, va
 f = Film(__file__, RO); P = f.plan
 ROT = 'rotation_euler'
-VERROU, FRIGO, PHOTO, MUR_H = (-3.19, .40, 1.17), (2.15, 2.3, 1.12), (2.05, 2.30, 1.17), (1.48, 2.93, 2.42)
+VERROU, FRIGO, PHOTO, MUR_H = (-3.19, .40, 1.17), (2.15, 2.3, 1.12), (2.05, 2.30, 1.17), (1.76, 2.93, 2.42)
 
 
 # ================================================================ 22 : la journée d'Adrien
@@ -107,7 +107,7 @@ def rue(s, f):
 
 f.decor('R', rue, cast={'malo': dict(cle=None), 'adrien': dict(pansements=True)})
 P('R', "222:l'accueillir", va((2.35, 6.85, 1.74), (2.55, 6.92, 1.73), (4.1, 7.95, 1.52), 29), hero='bras_haut|bras_haut /laugh @(4.1,7.85) >cam')
-P('R', '222:personne', va((1.35, 7.0, 1.85), (1.05, 6.95, 1.82), (-8, 3.9, 1.15), 25, fstop=9), hero=None)
+P('R', '222:personne', va((.55, 6.6, 1.85), (.25, 6.5, 1.82), (-8, 3.9, 1.15), 25, fstop=9), hero=None)
 P('R', 223, va((2.45, 6.85, 1.72), (2.60, 6.95, 1.71), (4.25, 7.95, 1.56), 29), hero='repos|tend /dazed @(3.85,7.70) >cam', malo='menton|repos /think @(4.45,7.40) >hero')
 P('R', 224, pres('hero', 1.20, -58, lens=33), hero='joues /shock >cam', malo=None)
 P('R', "224:J'ai", pres('hero', 1.10, -50, lens=35), hero='index_haut|repos /stern >cam')
