@@ -422,14 +422,22 @@ async function main() {
     const reach = at_ ? { i: at_[0], x: at_[1], y: at_[2] - bob, w: at_[3], pose: at_[4] === 1 } : undefined;   // pose : main POSÉE (épaule, bras) : coude levé, doigts qui retombent
     const x_ = P.coule ? Object.assign({}, P.x, { coule: P.coule.filter(([a, c]) => t >= a && t < c).map(([a]) => t - a)[0] }) : Object.assign({}, P.x);   // coule : [[t0, t1]] la peinture du front dégouline
     if (x_.collier && sens < 0) x_.collier = x_.collier.replace(/_m$/, '') + '_m';   // le numéro de la clé se lit toujours à l'endroit
+    if (window.TETE) { const e0 = g.ellipse; window.TETE = [0]; g.ellipse = function (x, y, rx, ry, ...r) {   // la grande ellipse du dessin = la tête : sa vraie place, posture et inclinaison comprises
+      if (rx > 110 && rx < 130 && Math.abs(rx - ry - 6) < .01) { const m = g.getTransform(), k = Math.hypot(m.a, m.b); window.TETE = [(m.a * x + m.c * y + m.e) / ${K} - ${M}, (m.b * x + m.d * y + m.f) / ${K}, rx * k / ${K}, ry * k / ${K}]; } return e0.call(this, x, y, rx, ry, ...r); }; }
     drawTOI(g, P.o || {}, x_, pose2, Object.assign({ t, seed: sd, white: true, flush: teinte(P.teinte, t), back: dosO, turn: tn,
       bodyTurn: bt, blink: cligne ? 1 : 0, held, reach, legs, bend: bendJ, armPose: s => s < 0 ? g_ : d_ }, P.opts || {}));
+    if (window.TETE) { delete g.ellipse; return window.TETE; }
     return cv.toDataURL('image/png');
   };` });
   const seules = process.env.IMAGES ? new Set(process.env.IMAGES.split(',').map(Number)) : null;
   for (const P of cfg.persos) for (const [u, n] of P.geste || []) {   // un nom de geste mal écrit : message clair, avant de dessiner
     const bras = Array.isArray(n) ? n : GESTES[n] || [n], faux = bras.filter((b) => typeof b === 'string' && !POSES[b]);
     if (faux.length || (typeof n === 'string' && !GESTES[n] && !POSES[n])) throw new Error(`${P.nom} à ${u} s : geste inconnu ${JSON.stringify(n)} (deux bras : ${Object.keys(GESTES).join(', ')} ; un par bras : ${Object.keys(POSES).join(', ')})`);
+  }
+  if (process.env.TETES) {   // TETES=1 : ne dessine rien sur le disque, écrit OUT = {perso: {image: [centre x, centre y, demi-largeur, demi-hauteur] en px de dessin}} (contrôle de cadrage)
+    const r = {}; await p.evaluate(() => { window.TETE = [0]; });
+    for (const P of cfg.persos) r[P.nom] = await p.evaluate(([P, L, fps]) => Object.fromEntries(L.map((f) => [f, window.render(P, f - 1, fps)]).filter(([, v]) => v.length === 4)), [P, [...seules].filter((f) => f <= n), fps]);
+    fs.writeFileSync(out, JSON.stringify(r)); await b.close(); return;
   }
   for (const P of cfg.persos) {
     const dir = path.join(out, P.nom); fs.mkdirSync(dir, { recursive: true });

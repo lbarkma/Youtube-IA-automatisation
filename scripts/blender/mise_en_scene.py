@@ -14,7 +14,7 @@ bouches, montage) en est déduit. Un chapitre = un dossier avec minutage.json et
     python 3_scene.py A sortie        rendu (variables de scene_main.py : FR, PLAN, PCT, ECH, DEBRUIT)
     python 3_scene.py --liste         plans, durées, rythme
     python 3_scene.py --montage NOM   écrit montage.json et affiche la demande .github/blender_scene.json
-    VERIF=1 python 3_scene.py A x     sans rendu : têtes hors cadre, cachées par le décor ou par un autre perso
+    VERIF=1 python 3_scene.py A x     sans rendu : têtes hors cadre, cachées par le décor ou par un autre perso, ou coupées pendant le plan
 
 INSTANT : 12 = début de la réplique 12 (numéro dans TOUT le script) ; '12:mot' = quand ce mot est dit (12:mot#1 = la 2e fois) ;
 'E12' = fin de la réplique ; +0.3 / -0.2 à la suite. Un plan coupe un peu avant l'instant donné (l'image devance la voix).
@@ -34,6 +34,7 @@ YEUX = 1.48   # hauteur des yeux d'une carte d'échelle 1
 YEUX_ENFANT = 1.11   # corps d'enfant (build kid) : grosse tête, plus basse
 ASSIS = .245   # de combien la tête descend quand le perso est assis
 HANCHE = .37   # assis : hauteur du siège au-dessus du bas de la carte (une place d'assis = le dessus du siège)
+COUPE = .25   # part de la tête qui peut sortir de l’image avant d’être un défaut (en dessous : gros plan voulu, seuls des cheveux dépassent)
 LARGE = 1.25   # Bryan : « des gros zooms où on voit rien » → toutes les distances de caméra sont un peu plus grandes que l'instinct
 
 
@@ -274,7 +275,40 @@ class Film:
                         if n2 != n and l2 < l - .02 and q2.z > 0:
                             r2 = .17 * self.echelle(n2) * cam.data.lens / 36 / max(.1, q2.z); dx, dy = abs(q2.x - q.x), (q.y - q2.y) * 9 / 16
                             if (math.hypot(dx, dy) < .75 * (r + r2)) or (dx < .6 * r2 and dy < 0 and n in dits): print('VERIF', p['nom'], f'{k:.2f}', n, 'derrière', n2); faux += 1
+        faux += self.tetes_coupees()
         print('VERIF', self.dec, faux, 'défauts')
+
+    def tetes_coupees(self, pas=3):
+        """La tête reste dans l'image pendant TOUT le plan (1 image sur 3), pas seulement son centre à 3 instants. La place de la tête vient du
+        dessin lui-même (posture, inclinaison). Idée du skill blender-camera-framing ; son outil prend la carte vide autour du dessin."""
+        import bpy, subprocess
+        from bpy_extras.object_utils import world_to_camera_view as vue
+        from mathutils import Vector
+        from scene_main import sans_decor
+        sc, px = self.s.sc, self.s.C.px; faux = 0; L = []
+        for p in self.plans:
+            if p['dec'] != self.dec: continue
+            noms = [n for n, x in p['persos'].items() if x is not None and n not in self.groupes and '*' not in x and n != self.infos.get(p['nom'])]; a, b = self.m.F(self.DEB[p['nom']]) + 1, self.m.F(self.FIN[p['nom']]) - 1
+            if noms: L.append((p['nom'], noms, sorted({*range(a, b, pas), b})))
+        T = {}
+        for i, js in enumerate(self.s.js):
+            o = f'{self.s.tmp}/tetes_{self.dec}{i}.json'; subprocess.run(['node', str(ICI / 'cartes_toi.js'), js, o], env=dict(os.environ, TETES='1', IMAGES=','.join(str(f) for f in sorted({f for _, _, F in L for f in F}))), check=True); T.update(json.load(open(o)))
+        with sans_decor(sc, {}):
+            for nom, noms, F in L:
+                pire = {}
+                for f in F:
+                    sc.frame_set(f); self.s.C.tourner(sc); bpy.context.view_layer.update()
+                    for n in noms:
+                        ob, h = self.s.co(n), T.get(n, {}).get(str(f))
+                        if ob.hide_render or not h: continue
+                        q = [vue(sc, sc.camera, ob.matrix_world @ Vector((x * px, 0, (975 - y) * px))) for x in (-h[2], h[2]) for y in (h[1] - h[3], h[1] + h[3])]   # centrée : le côté où elle penche dépend du regard, pas encore connu
+                        if min(v.z for v in q) < .05: continue
+                        x0, x1, y0, y1 = min(v.x for v in q), max(v.x for v in q), min(v.y for v in q), max(v.y for v in q)
+                        c = max((('en haut', (y1 - 1) / (y1 - y0)), ('en bas', -y0 / (y1 - y0)), ('à gauche', -x0 / (x1 - x0)), ('à droite', (x1 - 1) / (x1 - x0))), key=lambda e: e[1])
+                        if c[1] > COUPE: d = pire.setdefault(n, [c, f, f]); d[0] = max(d[0], c, key=lambda e: e[1]); d[2] = f
+                for n, (c, f0, f1) in pire.items():
+                    print('VERIF', nom, n, f'tête coupée {c[0]}', f'{min(1, c[1]) * 100:.0f} %', f'de {(f0 - 1) / self.fps:.1f} à {(f1 - 1) / self.fps:.1f} s'); faux += 1
+        return faux
 
     def liste(self):
         for t, s, n in self.PLANS: print(f'{t:7.2f} {self.FIN[n] - t:5.2f} {s} {n}')

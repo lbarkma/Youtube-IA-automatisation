@@ -36,3 +36,8 @@ pas bête, répliques de vraies personnes…) sont au §0 de `docs/methode-longu
 
 Avant d'écrire un script de longue Ifstorm, lis `docs/methode-longues-ifstorm.md` (méthode tirée de TOI et MrCoolBoy)
 et prends le concept dans le dernier `data/veille-longues/concepts-*.md`. Persos principaux de 18 ans ou plus, romance douce possible, rien d'explicite (relevé chaque lundi par `veille-longues.yml`).
+
+## Skills (30/12/2026, choix de Bryan)
+
+Première phrase d'un Short : `hook-writer`. Comprendre un succès : `viral-reverse-engineering`. Miniature : `thumbnail-design`.
+Écouter ou étudier une vidéo entière : `watch`. Blender : `blender-*`. Mode d'emploi : `docs/skills-video.md`.
