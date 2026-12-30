@@ -18,7 +18,7 @@ def boutique(s, f):
     r = O.retard((BOC[0], BOC[1], 1.012), 1.28, 0); O.montrer(r, f, ('3:petite', 'E4')); z = 1.012
     O.saute(r, f, [('3:petite', (BOC[0], BOC[1], 1.95)), ('3:petite+0.42', (BOC[0], BOC[1], z)), ('3:petite+0.70', (BOC[0], BOC[1], z)), ('3:petite+0.86', (BOC[0], BOC[1], z))]); O.souffle_court(r, f, '3:petite+0.9', 'E4', 1.28)
     b = O.rangees_billets((.40, .835, .995), 1, 9, .25, cap=0); O.montrer(b, f, ('3:deux', 'E3'))
-    w2, c2 = (.62, .40, 1.40), (.62, -.50, 1.52); mp = L.ecran('mot', O.mot_proprio(), .62, .465, w2, c2, .4); O.montrer(mp, f, ('4:propriétaire-0.1', '4:Donc'))
+    w2, c2 = (.62, .40, 1.40), (.62, -.50, 1.52); mp = L.ecran('mot', O.mot_proprio(), .62, .465, w2, c2, .4); O.montrer(mp, f, ('4:propriétaire-0.1', '4:lundi-0.1'))
     return {**p, 'mot': w2, 'mot_c': c2, 'boc': (BOC[0], BOC[1], BOC[2] + .22), 'eta': (ETA[0], ETA[1], ETA[2] + .18), 'client': (-.18, .28, 0), 'bas': (-.18, .34, -.62), 'derr': (.10, 1.86, 0), 'main': (1.86, 2.02, 0), 'mur': (1.75, 7, 1.6)}
 
 
@@ -40,7 +40,8 @@ P('A', '3:Et', duo('dame', 'hero', 2.3, 62, lens=29, v=-.18), dame='tend|repos /
 P('A', '3:deux', va((.50, .22, 1.70), (.47, .34, 1.62), (.36, .92, 1.02), 36), hero=None, dame=None)
 P('A', '3:devant', pres('hero', 1.45, 168, lens=36), hero='joues /laugh @client >cam', dame=None)
 P('A', 4, pres('hero', 1.45, 16, h=-.05, lens=34), hero='gobelet|gobelet /smile +liasse50|proprio @(-.95,-.35) >g', dame=None, inconnu=None)
-P('A', '4:propriétaire-0.1', fixe('mot_c', 'mot', 44), hero=None)
+P('A', '4:propriétaire-0.1', va((.62, -.62, 1.54), (.62, -.50, 1.52), (.62, .40, 1.40), 44), hero=None)
+P('A', '4:lundi-0.1', va((.95, 2.0, 1.72), (.85, 1.85, 1.70), (-.95, -.35, 1.52), 38), hero='joues /shock ~choc +-|- @(-.95,-.35) >cam')
 P('A', '4:Donc', pres('hero', 1.35, 6, lens=36), hero='gobelet|pouce /grin +liasse50|- @(-.95,-.35) >cam')
 P('A', '4:files-0.1', va((.95, 1.9, 2.0), (.75, 1.7, 1.95), (-.4, -1.3, 1.15), 24, fstop=8), hero='gobelet|repos /laugh +liasse50|- @(-.30,-.35)=>(-.85,-2.1) >d')
 
@@ -57,9 +58,9 @@ P('B', '5:déjà-0.15', pres('hero', 1.5, 186, lens=34), hero='mains_hanches /sm
 P('B', '5:tablier-0.1', pres('hero', 1.6, 178, v=-.30, lens=33), hero='pouce|pouce /grin >cam')
 P('B', 6, va((-1.55, -.9, 1.75), (-1.35, -.6, 1.75), (-.75, 1.0, 1.55), 30), hero=None, bruno='gobelet|gobelet /stern +montre|montre ~droit @(-.75,.72) >cam')
 P('B', '6:montre', pres('bruno', 1.2, 8, lens=36, v=-.24), bruno='gobelet|gobelet /shock')
-P('B', '6:secoue-0.2', pres('bruno', 1.4, -6, lens=35, v=-.10), bruno='oreille|gobelet /think +montre|montre >cam')
+P('B', '6:secoue-0.2', pres('bruno', 1.4, -6, lens=35, v=-.10), bruno='oreille|gobelet /think +montre|montre >cam ; [6:secoue+0.10] gobelet|oreille /shock +montre|montre ; [6:secoue+0.42] oreille|gobelet /stern +montre|montre ; [6:secoue+0.72] gobelet|oreille /shock +montre|montre')
 P('B', 7, pres('bruno', 1.2, 4, lens=37), bruno='gobelet|gobelet /stern +montre|montre >cam')
-P('B', 8, va((.55, .35, 1.62), (.75, .50, 1.60), (2.35, 1.95, 1.50), 34), jade='lit|lit /neutral +-|livre ~assis @a_n >hero', bruno=None)
+P('B', 8, va((.55, .35, 1.62), (.75, .50, 1.60), (2.35, 1.95, 1.50), 34), jade='lit|lit /neutral +-|livre ~assis @a_n >(2.0,1.2,.9) ; [8:lève+0.1] repos|lit /shock +-|livre >hero', bruno=None)
 P('B', '8:habitude-0.2', va((.75, .60, 1.62), (.85, .70, 1.60), (2.35, 1.95, 1.52), 38), jade='repos|lit /grin +-|livre ~assis @a_n >hero')
 P('B', 9, va((.95, .75, 1.60), (1.02, .82, 1.59), (2.35, 1.95, 1.54), 40), jade='menton|repos /smile +-|livre ~assis @a_n >hero')
 P('B', 10, pres('hero', 1.5, 196, lens=34), hero='hausse /grin ~droit @(-.65,-.55) >bruno', bruno=None, jade=None)
