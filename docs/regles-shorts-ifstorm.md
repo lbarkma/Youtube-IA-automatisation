@@ -192,7 +192,7 @@ Relevé : Studio, mode avancé, 1er au 28 décembre. « Vu » = durée de vision
 - **Sujets qui ratent** : les pouvoirs sans proche blessé (vitesse, langues, chance infinie, maquette : 2 à 3 k), les galeries courtes (SECRET 1,6 k), les dangers qui touchent des inconnus (bus 2 k).
 - **Même idée, format trop court** : POURCENTAGE (34 s, 4 k) et « combien de FOIS on pense à toi » (32 s, 5 k) ressemblent à NOTE (44 s, 60 k).
 - **Notre erreur** : la règle « 60 à 75 s » était écrite depuis le 24/12, et tous les Shorts faits ensuite durent 31 à 50 s, coupés 61 à 75 fois par minute (MAMIE : 75 s, 42 plans par minute).
-- Démenti : changer de lieu avant 2 s dans un décor coloré ne suffit pas (CHIEN, 34 s : 64,6 % de « continué » et 1,2 k vues à 4 h ; à relire à 24 h).
+- CHIEN (34 s) : 64,6 % de « continué » et 1,2 k vues à 4 h, puis 76,8 % et 6,2 k à 24 h, 9,7 k à 30 h. Il paraissait raté et ne l'était pas : on ne juge qu'à 24 h.
 - Limites : ce sont des liens, pas des preuves. Le sujet, le jour et le hasard jouent aussi.
 
 **Avant d'écrire** : 1) le sujet appartient à une famille qui a déjà réussi, ou en croise deux ; 2) l'histoire tient 55 à 75 s sans remplissage ;
@@ -204,6 +204,46 @@ Relevé : Studio, mode avancé, 1er au 28 décembre. « Vu » = durée de vision
 2. Comparer au Short le plus proche par le sujet et par la durée.
 3. Écrire UNE leçon : ce qu'on garde ou ce qu'on arrête, avec le chiffre qui le dit.
 4. L'appliquer tout de suite aux scripts pas encore enregistrés. Un Short déjà programmé n'est refait que si l'écart est net.
+
+## La première phrase : pourquoi MAMIE et CHIEN retiennent, et comment l'écrire (30/12)
+
+Bryan (30/12) demande d'utiliser deux outils : `social-media-skills:viral-reverse-engineering` pour comprendre les succès,
+`social-media-skills:hook-writer` pour la première phrase. **Quand leurs conseils contredisent nos chiffres, nos chiffres gagnent.**
+
+**Ce qui porte ces Shorts** (test : si on l'enlève, est-ce que ça tient encore ?)
+
+| Élément | MAMIE (127 k) | CHIEN (9,7 k à 30 h) | TRAHISON (1,3 k) | Verdict |
+|---|---|---|---|---|
+| Un être que tout le monde aime, nommé dans la 1re phrase | ta mamie | ton chien | « chacun » | porte le Short |
+| Une perte qu'on peut compter | combien de fois il te reste | combien de promenades il te reste | un prix, rien à perdre | porte le Short |
+| Le retournement « c'est à cause de toi » | c'est toi qui ne viendras plus | « Ce n'est pas lui qui s'en va. C'est toi. » | c'est Théo, puis un malentendu | porte le Short |
+| Le vote | deux choix défendables | 9 votes lus, 9 fois A | peu de votes | aide les commentaires |
+| Le décor, la coupe à 0,5 s | cuisine | entrée, parc | amphi | aide, ne suffit pas |
+
+Limites : deux réussites seulement, et ÂGE MENTAL (79,4 % ont continué, 11 k) marche avec « chacun » et sans perte, par le rire. C'est une piste forte, pas une loi.
+L'outil dit que tout vient des partages. Chez nous, non vérifié : Studio affiche 0 partage, et 96 % des vues viennent du flux Shorts.
+
+**Écrire la première phrase**
+1. Écrire 8 à 10 phrases sur des mécanismes différents : perte, prix à payer, chiffre précis, scène déjà commencée, danger.
+2. Éliminer d'office : la phrase que l'histoire ne paie pas mot pour mot, et celle après laquelle un inconnu n'a pas besoin de la suite.
+3. Noter le reste de 0 à 2 : question ouverte, détail précis, proche nommé, perte ou danger, moins de 4 s à voix haute.
+4. Garder la meilleure et écrire avec elle la 1re image et son étiquette. Sans le son, l'image et l'étiquette disent la même perte.
+5. Garder « Et si… » dès 0 s : SECRET, qui ouvrait sur une réplique, a perdu 40 % des gens. L'outil conseille parfois l'inverse.
+
+**Premier tri (30/12), pour les Shorts à partir du 14/01**
+
+| Première phrase | Étiquette de la 1re image | Note sur 10 | Décision |
+|---|---|---|---|
+| Et si tu pouvais appeler ta MAMIE… trois ans après sa MORT ? | « 60 secondes » | 10 | gardée |
+| Et si tu te réveillais dans le corps de ton CHIEN… le jour où on l'ABANDONNE ? | la voiture qui s'éloigne | 10 | gardée |
+| Et si ta MAMIE rajeunissait d'UN AN à chaque visite ? | « 82 ans » | 9 | gardée |
+| Et si ta MÈRE oubliait un souvenir de toi à chaque MENSONGE ? | « 1 souvenir » | 9 | gardée, loin de PAPI (8/01) |
+| Et si tu voyais l'heure où ta MÈRE arrêtera de t'ATTENDRE ? | « 23:47 » | 8 | en réserve |
+| Et si le chiffre de ta MAMIE tombait à ZÉRO ? | « 0 » | 6 | écartée : on ne sait pas quel chiffre |
+| Et si crier sur ta MÈRE lui coûtait UN AN de vie ? | « - 1 an » | 7 | écartée : trop proche de JE T'AIME |
+| Et si ton PETIT FRÈRE copiait tout ce que tu fais… en PIRE ? | | 5 | écartée : rien à perdre |
+
+L'histoire passe encore les cinq questions du §0 de `docs/methode-longues-ifstorm.md` avant le script. Une bonne phrase ne sauve pas une histoire qui ne tient pas.
 
 ## Décors des Shorts Blender (21/12)
 
