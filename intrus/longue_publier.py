@@ -19,7 +19,7 @@ import time
 import sys
 from pathlib import Path
 
-from intrus import doublons, formats, longue, themes_longue
+from intrus import doublons, formats, longue, rythme, themes_longue
 from intrus.formats import commun
 from intrus.quotidien import CHANNEL_ID, summary
 
@@ -354,6 +354,10 @@ def main() -> int:
         seed, at = auto_slot(hist)
         if seed is None:
             summary("Longue du jour déjà publiée : rien à faire.")
+            return 0
+        now = dt.datetime.now(dt.timezone.utc)
+        if not a.dry_run and (why := rythme.blocked("longue", now, yt_client(), CHANNEL_ID)):
+            summary(why)
             return 0
         a.seed, a.publish_at = seed, at
     if a.replace and not a.dry_run:
