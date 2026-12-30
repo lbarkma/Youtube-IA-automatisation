@@ -698,3 +698,13 @@ On n'a lu que des succès, et la cause exacte du départ des gens n'est pas mesu
 
 **Exemple, « VENDRE Tes DÉFAUTS »** : avant, tu vendais ton retard, puis « revenons à ce matin » (loyer, clés, armoire, voisin). Maintenant, tu le vends, et à 0:25
 tu arrives au travail avec une minute d'avance. Ton patron croit que ses montres sont cassées. Le camion à acheter, le contrat et le voisin viennent ensuite, dans l'ordre.
+
+## 26. Une miniature par langue (30/12, remarque de Bryan sur « PEUR »)
+
+La vidéo a trois pistes audio (français, anglais, espagnol) : la miniature doit exister dans les trois langues aussi. Sur « Dernier humain »,
+20 % des vues seulement venaient de France.
+
+1. Dessiner la miniature SANS texte d'abord et la garder (`<nom>_sans_mots.jpg`), puis poser les mots avec `scripts/miniatures/textes.py`.
+2. Mots courts et parlés, pas une traduction mot à mot (« BONJOUR ? » → « HELLO? » / « ¿HOLA? », « TON RETARD » → « BEING LATE » / « LLEGAR TARDE »).
+3. Comparer les versions à 300 px de large à côté de l'originale.
+4. Dans Studio : Langues > clic sur la langue > Miniature > Ajouter > Mettre à jour. Sur une vidéo déjà publiée, seulement avec l'accord de Bryan.
