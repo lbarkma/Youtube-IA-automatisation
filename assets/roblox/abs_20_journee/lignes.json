@@ -1,0 +1,94 @@
+{
+ "dossier": "assets/roblox/abs_20_journee",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "[curious] Dans cette ville, tu peux revivre une journée avec quelqu'un qui est mort. Une seule. Et moi, j'ai choisi ma mère."
+  ],
+  [
+   "02",
+   "NARR",
+   "Le boulanger revit un dimanche avec son grand-père. Ils ratent le pain exprès, pour rire."
+  ],
+  [
+   "03",
+   "NARR",
+   "[softly] Madame Lucie revit son mariage. Elle danse toute la journée. Elle a quatre-vingt-dix ans."
+  ],
+  [
+   "04",
+   "NARR",
+   "Le petit Noé revit une journée avec son hamster. Il lui construit un château. Le hamster dort."
+  ],
+  [
+   "05",
+   "NARR",
+   "[sad] Ma mère est partie quand j'avais six ans. Je ne me souviens même plus de sa voix."
+  ],
+  [
+   "06",
+   "NARR",
+   "Alors le matin de mes douze ans, j'ai poussé la porte de la maison bleue. Et elle était là. Dans la cuisine."
+  ],
+  [
+   "07",
+   "MAMAN",
+   "[warmly] Tu as grandi… Viens là. Tu as faim ?"
+  ],
+  [
+   "08",
+   "NARR",
+   "[softly] J'avais préparé une liste. Le parc. La glace à la fraise. La fête foraine. On a tout fait."
+  ],
+  [
+   "09",
+   "NARR",
+   "Mais elle regardait sans arrêt l'horloge. Comme si elle avait peur de quelque chose."
+  ],
+  [
+   "10",
+   "NARR",
+   "[nervous] À onze heures du soir, elle m'a tendu une enveloppe. Avec mon nom. Écrit de sa main."
+  ],
+  [
+   "11",
+   "MAMAN",
+   "[softly] Ouvre-la quand je serai partie. Promis ?"
+  ],
+  [
+   "12",
+   "NARR",
+   "[sad] Minuit. Elle a disparu. Et j'ai ouvert l'enveloppe."
+  ],
+  [
+   "13",
+   "NARR",
+   "[whispers] Dedans, il y avait un ticket. Une journée. À mon nom. Elle n'avait jamais utilisé la sienne."
+  ],
+  [
+   "14",
+   "NARR",
+   "[crying softly] Elle avait gardé sa journée pendant six ans. Pour me la donner. Pour que je puisse revenir la voir."
+  ],
+  [
+   "15",
+   "NARR",
+   "[softly] L'année prochaine, j'y retourne. Et cette fois, je lui demanderai de chanter."
+  ],
+  [
+   "16",
+   "NARR",
+   "[curious] Et toi, tu passerais ta journée avec qui ? Dis-le en commentaire."
+  ]
+ ]
+}

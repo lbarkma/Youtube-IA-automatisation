@@ -1,0 +1,1566 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, il ne pleut pas de l'eau. Il pleut des objets. Et la météo te dit lesquels.",
+  "duree": 4.643991,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "cette",
+    "debut": 0.221,
+    "fin": 0.383
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.418,
+    "fin": 0.708
+   },
+   {
+    "mot": "il",
+    "debut": 0.743,
+    "fin": 0.848
+   },
+   {
+    "mot": "ne",
+    "debut": 0.882,
+    "fin": 0.952
+   },
+   {
+    "mot": "pleut",
+    "debut": 0.987,
+    "fin": 1.231
+   },
+   {
+    "mot": "pas",
+    "debut": 1.254,
+    "fin": 1.37
+   },
+   {
+    "mot": "de",
+    "debut": 1.393,
+    "fin": 1.451
+   },
+   {
+    "mot": "l'eau.",
+    "debut": 1.486,
+    "fin": 1.741
+   },
+   {
+    "mot": "Il",
+    "debut": 1.892,
+    "fin": 1.985
+   },
+   {
+    "mot": "pleut",
+    "debut": 2.032,
+    "fin": 2.31
+   },
+   {
+    "mot": "des",
+    "debut": 2.334,
+    "fin": 2.45
+   },
+   {
+    "mot": "objets.",
+    "debut": 2.485,
+    "fin": 2.833
+   },
+   {
+    "mot": "Et",
+    "debut": 3.17,
+    "fin": 3.286
+   },
+   {
+    "mot": "la",
+    "debut": 3.32,
+    "fin": 3.39
+   },
+   {
+    "mot": "météo",
+    "debut": 3.448,
+    "fin": 3.75
+   },
+   {
+    "mot": "te",
+    "debut": 3.785,
+    "fin": 3.855
+   },
+   {
+    "mot": "dit",
+    "debut": 3.889,
+    "fin": 3.994
+   },
+   {
+    "mot": "lesquels.",
+    "debut": 4.017,
+    "fin": 4.644
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Lundi, il a plu des chaussettes. Toutes dépareillées. Mardi, des pizzas. Tout le monde est sorti avec une assiette.",
+  "duree": 5.804989,
+  "mots": [
+   {
+    "mot": "Lundi,",
+    "debut": 0.0,
+    "fin": 0.488
+   },
+   {
+    "mot": "il",
+    "debut": 0.522,
+    "fin": 0.627
+   },
+   {
+    "mot": "a",
+    "debut": 0.685,
+    "fin": 0.708
+   },
+   {
+    "mot": "plu",
+    "debut": 0.766,
+    "fin": 0.906
+   },
+   {
+    "mot": "des",
+    "debut": 0.94,
+    "fin": 1.022
+   },
+   {
+    "mot": "chaussettes.",
+    "debut": 1.045,
+    "fin": 1.509
+   },
+   {
+    "mot": "Toutes",
+    "debut": 1.567,
+    "fin": 1.869
+   },
+   {
+    "mot": "dépareillées.",
+    "debut": 1.997,
+    "fin": 2.589
+   },
+   {
+    "mot": "Mardi,",
+    "debut": 2.74,
+    "fin": 3.158
+   },
+   {
+    "mot": "des",
+    "debut": 3.193,
+    "fin": 3.297
+   },
+   {
+    "mot": "pizzas.",
+    "debut": 3.32,
+    "fin": 3.692
+   },
+   {
+    "mot": "Tout",
+    "debut": 3.878,
+    "fin": 4.052
+   },
+   {
+    "mot": "le",
+    "debut": 4.075,
+    "fin": 4.133
+   },
+   {
+    "mot": "monde",
+    "debut": 4.156,
+    "fin": 4.365
+   },
+   {
+    "mot": "est",
+    "debut": 4.389,
+    "fin": 4.47
+   },
+   {
+    "mot": "sorti",
+    "debut": 4.493,
+    "fin": 4.865
+   },
+   {
+    "mot": "avec",
+    "debut": 4.934,
+    "fin": 5.132
+   },
+   {
+    "mot": "une",
+    "debut": 5.178,
+    "fin": 5.259
+   },
+   {
+    "mot": "assiette.",
+    "debut": 5.283,
+    "fin": 5.805
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Mercredi, des chatons. Le refuge a débordé. Jeudi, des briques. On a refait l'école en une matinée.",
+  "duree": 5.944308,
+  "mots": [
+   {
+    "mot": "Mercredi,",
+    "debut": 0.0,
+    "fin": 0.662
+   },
+   {
+    "mot": "des",
+    "debut": 0.789,
+    "fin": 0.894
+   },
+   {
+    "mot": "chatons.",
+    "debut": 0.929,
+    "fin": 1.37
+   },
+   {
+    "mot": "Le",
+    "debut": 1.614,
+    "fin": 1.73
+   },
+   {
+    "mot": "refuge",
+    "debut": 1.765,
+    "fin": 2.055
+   },
+   {
+    "mot": "a",
+    "debut": 2.078,
+    "fin": 2.101
+   },
+   {
+    "mot": "débordé.",
+    "debut": 2.148,
+    "fin": 2.682
+   },
+   {
+    "mot": "Jeudi,",
+    "debut": 2.926,
+    "fin": 3.379
+   },
+   {
+    "mot": "des",
+    "debut": 3.506,
+    "fin": 3.634
+   },
+   {
+    "mot": "briques.",
+    "debut": 3.669,
+    "fin": 4.052
+   },
+   {
+    "mot": "On",
+    "debut": 4.203,
+    "fin": 4.342
+   },
+   {
+    "mot": "a",
+    "debut": 4.4,
+    "fin": 4.423
+   },
+   {
+    "mot": "refait",
+    "debut": 4.458,
+    "fin": 4.679
+   },
+   {
+    "mot": "l'école",
+    "debut": 4.702,
+    "fin": 5.004
+   },
+   {
+    "mot": "en",
+    "debut": 5.027,
+    "fin": 5.085
+   },
+   {
+    "mot": "une",
+    "debut": 5.201,
+    "fin": 5.306
+   },
+   {
+    "mot": "matinée.",
+    "debut": 5.341,
+    "fin": 5.944
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Les parapluies sont en acier. Les toits sont en trampoline. Et le facteur porte un casque de chantier.",
+  "duree": 4.829751,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "parapluies",
+    "debut": 0.174,
+    "fin": 0.58
+   },
+   {
+    "mot": "sont",
+    "debut": 0.604,
+    "fin": 0.755
+   },
+   {
+    "mot": "en",
+    "debut": 0.789,
+    "fin": 0.848
+   },
+   {
+    "mot": "acier.",
+    "debut": 0.906,
+    "fin": 1.242
+   },
+   {
+    "mot": "Les",
+    "debut": 1.393,
+    "fin": 1.509
+   },
+   {
+    "mot": "toits",
+    "debut": 1.544,
+    "fin": 1.834
+   },
+   {
+    "mot": "sont",
+    "debut": 1.858,
+    "fin": 1.985
+   },
+   {
+    "mot": "en",
+    "debut": 2.02,
+    "fin": 2.067
+   },
+   {
+    "mot": "trampoline.",
+    "debut": 2.101,
+    "fin": 2.624
+   },
+   {
+    "mot": "Et",
+    "debut": 2.775,
+    "fin": 2.868
+   },
+   {
+    "mot": "le",
+    "debut": 2.902,
+    "fin": 2.972
+   },
+   {
+    "mot": "facteur",
+    "debut": 3.03,
+    "fin": 3.425
+   },
+   {
+    "mot": "porte",
+    "debut": 3.483,
+    "fin": 3.715
+   },
+   {
+    "mot": "un",
+    "debut": 3.738,
+    "fin": 3.785
+   },
+   {
+    "mot": "casque",
+    "debut": 3.831,
+    "fin": 4.133
+   },
+   {
+    "mot": "de",
+    "debut": 4.168,
+    "fin": 4.226
+   },
+   {
+    "mot": "chantier.",
+    "debut": 4.261,
+    "fin": 4.83
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Ma grand-mère, Mamie Rose, collectionnait tout ce qui tombait. Sa maison était un vrai musée.",
+  "duree": 4.736871,
+  "mots": [
+   {
+    "mot": "Ma",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "grand-mère,",
+    "debut": 0.186,
+    "fin": 0.673
+   },
+   {
+    "mot": "Mamie",
+    "debut": 0.755,
+    "fin": 1.01
+   },
+   {
+    "mot": "Rose,",
+    "debut": 1.045,
+    "fin": 1.428
+   },
+   {
+    "mot": "collectionnait",
+    "debut": 1.544,
+    "fin": 2.009
+   },
+   {
+    "mot": "tout",
+    "debut": 2.078,
+    "fin": 2.218
+   },
+   {
+    "mot": "ce",
+    "debut": 2.241,
+    "fin": 2.299
+   },
+   {
+    "mot": "qui",
+    "debut": 2.334,
+    "fin": 2.426
+   },
+   {
+    "mot": "tombait.",
+    "debut": 2.461,
+    "fin": 2.786
+   },
+   {
+    "mot": "Sa",
+    "debut": 2.972,
+    "fin": 3.088
+   },
+   {
+    "mot": "maison",
+    "debut": 3.146,
+    "fin": 3.379
+   },
+   {
+    "mot": "était",
+    "debut": 3.448,
+    "fin": 3.704
+   },
+   {
+    "mot": "un",
+    "debut": 3.762,
+    "fin": 3.82
+   },
+   {
+    "mot": "vrai",
+    "debut": 3.924,
+    "fin": 4.168
+   },
+   {
+    "mot": "musée.",
+    "debut": 4.203,
+    "fin": 4.737
+   }
+  ]
+ },
+ "06": {
+  "perso": "MAMIE",
+  "texte": "Un jour, il pleuvra exactement ce dont tu as besoin. Il suffit d'attendre.",
+  "duree": 3.761633,
+  "mots": [
+   {
+    "mot": "Un",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "jour,",
+    "debut": 0.163,
+    "fin": 0.464
+   },
+   {
+    "mot": "il",
+    "debut": 0.546,
+    "fin": 0.662
+   },
+   {
+    "mot": "pleuvra",
+    "debut": 0.697,
+    "fin": 0.998
+   },
+   {
+    "mot": "exactement",
+    "debut": 1.045,
+    "fin": 1.602
+   },
+   {
+    "mot": "ce",
+    "debut": 1.637,
+    "fin": 1.707
+   },
+   {
+    "mot": "dont",
+    "debut": 1.741,
+    "fin": 1.869
+   },
+   {
+    "mot": "tu",
+    "debut": 1.892,
+    "fin": 1.962
+   },
+   {
+    "mot": "as",
+    "debut": 1.997,
+    "fin": 2.043
+   },
+   {
+    "mot": "besoin.",
+    "debut": 2.067,
+    "fin": 2.438
+   },
+   {
+    "mot": "Il",
+    "debut": 2.624,
+    "fin": 2.717
+   },
+   {
+    "mot": "suffit",
+    "debut": 2.752,
+    "fin": 3.042
+   },
+   {
+    "mot": "d'attendre.",
+    "debut": 3.065,
+    "fin": 3.762
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "Mais cette semaine, la météo a annoncé quelque chose d'impossible. Vendredi, il pleuvra des enclumes.",
+  "duree": 4.829751,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "cette",
+    "debut": 0.186,
+    "fin": 0.348
+   },
+   {
+    "mot": "semaine,",
+    "debut": 0.372,
+    "fin": 0.766
+   },
+   {
+    "mot": "la",
+    "debut": 0.801,
+    "fin": 0.882
+   },
+   {
+    "mot": "météo",
+    "debut": 0.94,
+    "fin": 1.277
+   },
+   {
+    "mot": "a",
+    "debut": 1.358,
+    "fin": 1.44
+   },
+   {
+    "mot": "annoncé",
+    "debut": 1.474,
+    "fin": 1.753
+   },
+   {
+    "mot": "quelque",
+    "debut": 1.788,
+    "fin": 1.997
+   },
+   {
+    "mot": "chose",
+    "debut": 2.032,
+    "fin": 2.218
+   },
+   {
+    "mot": "d'impossible.",
+    "debut": 2.252,
+    "fin": 2.902
+   },
+   {
+    "mot": "Vendredi,",
+    "debut": 3.111,
+    "fin": 3.599
+   },
+   {
+    "mot": "il",
+    "debut": 3.634,
+    "fin": 3.715
+   },
+   {
+    "mot": "pleuvra",
+    "debut": 3.785,
+    "fin": 4.11
+   },
+   {
+    "mot": "des",
+    "debut": 4.145,
+    "fin": 4.238
+   },
+   {
+    "mot": "enclumes.",
+    "debut": 4.284,
+    "fin": 4.83
+   }
+  ]
+ },
+ "08": {
+  "perso": "MAIRE",
+  "texte": "Tout le monde aux abris ! Personne dehors ! Je répète : des enclumes !",
+  "duree": 4.551111,
+  "mots": [
+   {
+    "mot": "Tout",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "le",
+    "debut": 0.244,
+    "fin": 0.302
+   },
+   {
+    "mot": "monde",
+    "debut": 0.36,
+    "fin": 0.58
+   },
+   {
+    "mot": "aux",
+    "debut": 0.604,
+    "fin": 0.685
+   },
+   {
+    "mot": "abris",
+    "debut": 0.813,
+    "fin": 1.173
+   },
+   {
+    "mot": "!",
+    "debut": 1.231,
+    "fin": 1.277
+   },
+   {
+    "mot": "Personne",
+    "debut": 1.463,
+    "fin": 1.927
+   },
+   {
+    "mot": "dehors",
+    "debut": 1.962,
+    "fin": 2.252
+   },
+   {
+    "mot": "!",
+    "debut": 2.299,
+    "fin": 2.368
+   },
+   {
+    "mot": "Je",
+    "debut": 2.659,
+    "fin": 2.798
+   },
+   {
+    "mot": "répète",
+    "debut": 2.844,
+    "fin": 3.332
+   },
+   {
+    "mot": ":",
+    "debut": 3.367,
+    "fin": 3.39
+   },
+   {
+    "mot": "des",
+    "debut": 3.576,
+    "fin": 3.75
+   },
+   {
+    "mot": "enclumes",
+    "debut": 3.82,
+    "fin": 4.319
+   },
+   {
+    "mot": "!",
+    "debut": 4.342,
+    "fin": 4.551
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Toute la ville s'est enfermée. Sauf Mamie Rose. Elle était partie chercher son chat. Et le ciel devenait noir.",
+  "duree": 5.572789,
+  "mots": [
+   {
+    "mot": "Toute",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "la",
+    "debut": 0.267,
+    "fin": 0.337
+   },
+   {
+    "mot": "ville",
+    "debut": 0.406,
+    "fin": 0.569
+   },
+   {
+    "mot": "s'est",
+    "debut": 0.604,
+    "fin": 0.731
+   },
+   {
+    "mot": "enfermée.",
+    "debut": 0.778,
+    "fin": 1.265
+   },
+   {
+    "mot": "Sauf",
+    "debut": 1.416,
+    "fin": 1.649
+   },
+   {
+    "mot": "Mamie",
+    "debut": 1.718,
+    "fin": 1.904
+   },
+   {
+    "mot": "Rose.",
+    "debut": 1.939,
+    "fin": 2.287
+   },
+   {
+    "mot": "Elle",
+    "debut": 2.415,
+    "fin": 2.577
+   },
+   {
+    "mot": "était",
+    "debut": 2.601,
+    "fin": 2.763
+   },
+   {
+    "mot": "partie",
+    "debut": 2.798,
+    "fin": 3.077
+   },
+   {
+    "mot": "chercher",
+    "debut": 3.1,
+    "fin": 3.379
+   },
+   {
+    "mot": "son",
+    "debut": 3.413,
+    "fin": 3.518
+   },
+   {
+    "mot": "chat.",
+    "debut": 3.564,
+    "fin": 3.82
+   },
+   {
+    "mot": "Et",
+    "debut": 4.005,
+    "fin": 4.122
+   },
+   {
+    "mot": "le",
+    "debut": 4.156,
+    "fin": 4.226
+   },
+   {
+    "mot": "ciel",
+    "debut": 4.261,
+    "fin": 4.54
+   },
+   {
+    "mot": "devenait",
+    "debut": 4.609,
+    "fin": 4.888
+   },
+   {
+    "mot": "noir.",
+    "debut": 4.934,
+    "fin": 5.573
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "J'ai pris le seul objet de son musée qui pouvait servir. Un parapluie tombé il y a cinquante ans. Le jour de ma naissance.",
+  "duree": 5.619229,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "pris",
+    "debut": 0.221,
+    "fin": 0.36
+   },
+   {
+    "mot": "le",
+    "debut": 0.383,
+    "fin": 0.453
+   },
+   {
+    "mot": "seul",
+    "debut": 0.499,
+    "fin": 0.662
+   },
+   {
+    "mot": "objet",
+    "debut": 0.708,
+    "fin": 0.917
+   },
+   {
+    "mot": "de",
+    "debut": 0.94,
+    "fin": 0.998
+   },
+   {
+    "mot": "son",
+    "debut": 1.033,
+    "fin": 1.149
+   },
+   {
+    "mot": "musée",
+    "debut": 1.184,
+    "fin": 1.405
+   },
+   {
+    "mot": "qui",
+    "debut": 1.44,
+    "fin": 1.544
+   },
+   {
+    "mot": "pouvait",
+    "debut": 1.579,
+    "fin": 1.776
+   },
+   {
+    "mot": "servir.",
+    "debut": 1.8,
+    "fin": 2.252
+   },
+   {
+    "mot": "Un",
+    "debut": 2.438,
+    "fin": 2.519
+   },
+   {
+    "mot": "parapluie",
+    "debut": 2.554,
+    "fin": 2.972
+   },
+   {
+    "mot": "tombé",
+    "debut": 2.995,
+    "fin": 3.262
+   },
+   {
+    "mot": "il",
+    "debut": 3.297,
+    "fin": 3.355
+   },
+   {
+    "mot": "y",
+    "debut": 3.413,
+    "fin": 3.437
+   },
+   {
+    "mot": "a",
+    "debut": 3.471,
+    "fin": 3.495
+   },
+   {
+    "mot": "cinquante",
+    "debut": 3.553,
+    "fin": 3.936
+   },
+   {
+    "mot": "ans.",
+    "debut": 3.959,
+    "fin": 4.203
+   },
+   {
+    "mot": "Le",
+    "debut": 4.389,
+    "fin": 4.481
+   },
+   {
+    "mot": "jour",
+    "debut": 4.563,
+    "fin": 4.76
+   },
+   {
+    "mot": "de",
+    "debut": 4.807,
+    "fin": 4.865
+   },
+   {
+    "mot": "ma",
+    "debut": 4.899,
+    "fin": 4.969
+   },
+   {
+    "mot": "naissance.",
+    "debut": 5.004,
+    "fin": 5.619
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "La première enclume est tombée à deux mètres de moi. Puis dix. Puis cent.",
+  "duree": 4.504671,
+  "mots": [
+   {
+    "mot": "La",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "première",
+    "debut": 0.197,
+    "fin": 0.499
+   },
+   {
+    "mot": "enclume",
+    "debut": 0.522,
+    "fin": 0.813
+   },
+   {
+    "mot": "est",
+    "debut": 0.859,
+    "fin": 0.952
+   },
+   {
+    "mot": "tombée",
+    "debut": 0.975,
+    "fin": 1.219
+   },
+   {
+    "mot": "à",
+    "debut": 1.254,
+    "fin": 1.289
+   },
+   {
+    "mot": "deux",
+    "debut": 1.416,
+    "fin": 1.544
+   },
+   {
+    "mot": "mètres",
+    "debut": 1.567,
+    "fin": 1.811
+   },
+   {
+    "mot": "de",
+    "debut": 1.834,
+    "fin": 1.904
+   },
+   {
+    "mot": "moi.",
+    "debut": 1.939,
+    "fin": 2.171
+   },
+   {
+    "mot": "Puis",
+    "debut": 2.276,
+    "fin": 2.717
+   },
+   {
+    "mot": "dix.",
+    "debut": 2.868,
+    "fin": 3.355
+   },
+   {
+    "mot": "Puis",
+    "debut": 3.564,
+    "fin": 3.936
+   },
+   {
+    "mot": "cent.",
+    "debut": 4.063,
+    "fin": 4.505
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "J'ai couru. J'ai ouvert le parapluie au-dessus de Mamie et du chat. Et les enclumes ont rebondi. Comme des balles en caoutchouc.",
+  "duree": 5.944308,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "couru.",
+    "debut": 0.209,
+    "fin": 0.592
+   },
+   {
+    "mot": "J'ai",
+    "debut": 0.743,
+    "fin": 0.871
+   },
+   {
+    "mot": "ouvert",
+    "debut": 0.906,
+    "fin": 1.103
+   },
+   {
+    "mot": "le",
+    "debut": 1.126,
+    "fin": 1.184
+   },
+   {
+    "mot": "parapluie",
+    "debut": 1.219,
+    "fin": 1.602
+   },
+   {
+    "mot": "au-dessus",
+    "debut": 1.637,
+    "fin": 1.974
+   },
+   {
+    "mot": "de",
+    "debut": 2.009,
+    "fin": 2.078
+   },
+   {
+    "mot": "Mamie",
+    "debut": 2.136,
+    "fin": 2.392
+   },
+   {
+    "mot": "et",
+    "debut": 2.426,
+    "fin": 2.519
+   },
+   {
+    "mot": "du",
+    "debut": 2.554,
+    "fin": 2.647
+   },
+   {
+    "mot": "chat.",
+    "debut": 2.682,
+    "fin": 2.914
+   },
+   {
+    "mot": "Et",
+    "debut": 3.042,
+    "fin": 3.135
+   },
+   {
+    "mot": "les",
+    "debut": 3.17,
+    "fin": 3.262
+   },
+   {
+    "mot": "enclumes",
+    "debut": 3.309,
+    "fin": 3.646
+   },
+   {
+    "mot": "ont",
+    "debut": 3.68,
+    "fin": 3.796
+   },
+   {
+    "mot": "rebondi.",
+    "debut": 3.866,
+    "fin": 4.4
+   },
+   {
+    "mot": "Comme",
+    "debut": 4.551,
+    "fin": 4.783
+   },
+   {
+    "mot": "des",
+    "debut": 4.818,
+    "fin": 4.911
+   },
+   {
+    "mot": "balles",
+    "debut": 4.946,
+    "fin": 5.155
+   },
+   {
+    "mot": "en",
+    "debut": 5.19,
+    "fin": 5.248
+   },
+   {
+    "mot": "caoutchouc.",
+    "debut": 5.283,
+    "fin": 5.944
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Ce n'était pas un parapluie normal. Sur le manche, il y avait écrit : pour le jour où tu en auras besoin.",
+  "duree": 5.06195,
+  "mots": [
+   {
+    "mot": "Ce",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "n'était",
+    "debut": 0.151,
+    "fin": 0.36
+   },
+   {
+    "mot": "pas",
+    "debut": 0.395,
+    "fin": 0.499
+   },
+   {
+    "mot": "un",
+    "debut": 0.546,
+    "fin": 0.592
+   },
+   {
+    "mot": "parapluie",
+    "debut": 0.639,
+    "fin": 0.964
+   },
+   {
+    "mot": "normal.",
+    "debut": 0.987,
+    "fin": 1.428
+   },
+   {
+    "mot": "Sur",
+    "debut": 1.579,
+    "fin": 1.753
+   },
+   {
+    "mot": "le",
+    "debut": 1.788,
+    "fin": 1.858
+   },
+   {
+    "mot": "manche,",
+    "debut": 1.892,
+    "fin": 2.229
+   },
+   {
+    "mot": "il",
+    "debut": 2.264,
+    "fin": 2.38
+   },
+   {
+    "mot": "y",
+    "debut": 2.438,
+    "fin": 2.461
+   },
+   {
+    "mot": "avait",
+    "debut": 2.496,
+    "fin": 2.67
+   },
+   {
+    "mot": "écrit",
+    "debut": 2.705,
+    "fin": 3.065
+   },
+   {
+    "mot": ":",
+    "debut": 3.123,
+    "fin": 3.158
+   },
+   {
+    "mot": "pour",
+    "debut": 3.274,
+    "fin": 3.425
+   },
+   {
+    "mot": "le",
+    "debut": 3.46,
+    "fin": 3.529
+   },
+   {
+    "mot": "jour",
+    "debut": 3.576,
+    "fin": 3.855
+   },
+   {
+    "mot": "où",
+    "debut": 3.901,
+    "fin": 4.04
+   },
+   {
+    "mot": "tu",
+    "debut": 4.075,
+    "fin": 4.18
+   },
+   {
+    "mot": "en",
+    "debut": 4.214,
+    "fin": 4.284
+   },
+   {
+    "mot": "auras",
+    "debut": 4.319,
+    "fin": 4.493
+   },
+   {
+    "mot": "besoin.",
+    "debut": 4.516,
+    "fin": 5.062
+   }
+  ]
+ },
+ "14": {
+  "perso": "MAMIE",
+  "texte": "Je te l'avais dit. Il suffisait d'attendre.",
+  "duree": 2.554195,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "te",
+    "debut": 0.232,
+    "fin": 0.302
+   },
+   {
+    "mot": "l'avais",
+    "debut": 0.348,
+    "fin": 0.58
+   },
+   {
+    "mot": "dit.",
+    "debut": 0.604,
+    "fin": 0.848
+   },
+   {
+    "mot": "Il",
+    "debut": 1.01,
+    "fin": 1.138
+   },
+   {
+    "mot": "suffisait",
+    "debut": 1.184,
+    "fin": 1.649
+   },
+   {
+    "mot": "d'attendre.",
+    "debut": 1.672,
+    "fin": 2.554
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Le lendemain, la ville a construit un nouveau toit avec toutes les enclumes. Le plus solide du monde.",
+  "duree": 4.551111,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "lendemain,",
+    "debut": 0.151,
+    "fin": 0.511
+   },
+   {
+    "mot": "la",
+    "debut": 0.615,
+    "fin": 0.708
+   },
+   {
+    "mot": "ville",
+    "debut": 0.766,
+    "fin": 0.952
+   },
+   {
+    "mot": "a",
+    "debut": 0.975,
+    "fin": 1.01
+   },
+   {
+    "mot": "construit",
+    "debut": 1.068,
+    "fin": 1.428
+   },
+   {
+    "mot": "un",
+    "debut": 1.463,
+    "fin": 1.509
+   },
+   {
+    "mot": "nouveau",
+    "debut": 1.544,
+    "fin": 1.776
+   },
+   {
+    "mot": "toit",
+    "debut": 1.823,
+    "fin": 2.067
+   },
+   {
+    "mot": "avec",
+    "debut": 2.09,
+    "fin": 2.299
+   },
+   {
+    "mot": "toutes",
+    "debut": 2.368,
+    "fin": 2.589
+   },
+   {
+    "mot": "les",
+    "debut": 2.612,
+    "fin": 2.694
+   },
+   {
+    "mot": "enclumes.",
+    "debut": 2.74,
+    "fin": 3.111
+   },
+   {
+    "mot": "Le",
+    "debut": 3.297,
+    "fin": 3.39
+   },
+   {
+    "mot": "plus",
+    "debut": 3.437,
+    "fin": 3.599
+   },
+   {
+    "mot": "solide",
+    "debut": 3.657,
+    "fin": 3.971
+   },
+   {
+    "mot": "du",
+    "debut": 4.005,
+    "fin": 4.087
+   },
+   {
+    "mot": "monde.",
+    "debut": 4.122,
+    "fin": 4.551
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Mais la météo du soir a encore annoncé quelque chose. Demain, il ne pleuvra rien. Demain... il pleuvra vers le haut.",
+  "duree": 6.455147,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "la",
+    "debut": 0.163,
+    "fin": 0.221
+   },
+   {
+    "mot": "météo",
+    "debut": 0.29,
+    "fin": 0.673
+   },
+   {
+    "mot": "du",
+    "debut": 0.72,
+    "fin": 0.801
+   },
+   {
+    "mot": "soir",
+    "debut": 0.836,
+    "fin": 1.103
+   },
+   {
+    "mot": "a",
+    "debut": 1.173,
+    "fin": 1.207
+   },
+   {
+    "mot": "encore",
+    "debut": 1.254,
+    "fin": 1.521
+   },
+   {
+    "mot": "annoncé",
+    "debut": 1.556,
+    "fin": 1.892
+   },
+   {
+    "mot": "quelque",
+    "debut": 1.927,
+    "fin": 2.148
+   },
+   {
+    "mot": "chose.",
+    "debut": 2.183,
+    "fin": 2.554
+   },
+   {
+    "mot": "Demain,",
+    "debut": 2.891,
+    "fin": 3.251
+   },
+   {
+    "mot": "il",
+    "debut": 3.297,
+    "fin": 3.402
+   },
+   {
+    "mot": "ne",
+    "debut": 3.437,
+    "fin": 3.518
+   },
+   {
+    "mot": "pleuvra",
+    "debut": 3.553,
+    "fin": 3.808
+   },
+   {
+    "mot": "rien.",
+    "debut": 3.855,
+    "fin": 4.203
+   },
+   {
+    "mot": "Demain...",
+    "debut": 4.447,
+    "fin": 4.865
+   },
+   {
+    "mot": "il",
+    "debut": 5.074,
+    "fin": 5.213
+   },
+   {
+    "mot": "pleuvra",
+    "debut": 5.271,
+    "fin": 5.642
+   },
+   {
+    "mot": "vers",
+    "debut": 5.712,
+    "fin": 5.875
+   },
+   {
+    "mot": "le",
+    "debut": 5.898,
+    "fin": 5.968
+   },
+   {
+    "mot": "haut.",
+    "debut": 6.049,
+    "fin": 6.455
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Et toi, tu voudrais qu'il pleuve quoi ? Dis-le en commentaire.",
+  "duree": 2.554195,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.151,
+    "fin": 0.302
+   },
+   {
+    "mot": "tu",
+    "debut": 0.325,
+    "fin": 0.406
+   },
+   {
+    "mot": "voudrais",
+    "debut": 0.441,
+    "fin": 0.673
+   },
+   {
+    "mot": "qu'il",
+    "debut": 0.697,
+    "fin": 0.824
+   },
+   {
+    "mot": "pleuve",
+    "debut": 0.882,
+    "fin": 1.138
+   },
+   {
+    "mot": "quoi",
+    "debut": 1.173,
+    "fin": 1.335
+   },
+   {
+    "mot": "?",
+    "debut": 1.405,
+    "fin": 1.44
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 1.591,
+    "fin": 1.823
+   },
+   {
+    "mot": "en",
+    "debut": 1.858,
+    "fin": 1.916
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 1.95,
+    "fin": 2.554
+   }
+  ]
+ }
+}

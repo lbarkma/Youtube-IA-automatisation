@@ -1,0 +1,5 @@
+# Absurville — Dans cette ville, tu vois combien de mensonges tes parents t'ont dit 🤥 (~120 s, 9:16)
+Recette v5 + v4, voix Eleven v4 avec balises. Ne pas confondre avec l'ép. 13 (mensonges qui font rétrécir) : ici rien ne rétrécit, c'est un compteur.
+IMAGE 1 : gros plan papa (40 ans, chemise, sourire forcé) avec bulle blanche « 🤥 214 » au-dessus de la tête, le fils au premier plan qui le fixe, méfiant. Puis voisine « 3 », père de Lucas « 1000 ».
+Compteurs : papa 214 → 215 (ding ligne 06) ; héros 0 → 1 (ding ligne 19, gros plan sur SA bulle).
+Plans : 07 fouille (tiroir, poches, voiture) ; 08 carnet jauni « je ne suis pas inquiet » + photo couveuse ; 09 table, une seule assiette ; 10 relevé « 0,00 € » et sapin sans cadeau ; 11 photo de famille déchirée ; 12 héros assis par terre entouré des papiers ; 14 usine, chaîne, pancarte LIQUIDATION ; 15 papa en costume sur un banc, mallette sur les genoux, horloge ; COUPURE MUSIQUE avant 15 ; 16-20 banc, ils se regardent ; 21 coucher de soleil, deux silhouettes sur le banc ; fin question écrite « COMBIEN AU-DESSUS DE TES PARENTS ? 👇 ».

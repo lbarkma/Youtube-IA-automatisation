@@ -1,0 +1,1470 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Trois mille pigeons attendaient devant ma fenêtre. Et le plus gros a dit : tu nous dois un service.",
+  "duree": 4.690431,
+  "mots": [
+   {
+    "mot": "Trois",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "mille",
+    "debut": 0.29,
+    "fin": 0.499
+   },
+   {
+    "mot": "pigeons",
+    "debut": 0.534,
+    "fin": 0.906
+   },
+   {
+    "mot": "attendaient",
+    "debut": 0.94,
+    "fin": 1.37
+   },
+   {
+    "mot": "devant",
+    "debut": 1.405,
+    "fin": 1.625
+   },
+   {
+    "mot": "ma",
+    "debut": 1.649,
+    "fin": 1.707
+   },
+   {
+    "mot": "fenêtre.",
+    "debut": 1.753,
+    "fin": 2.171
+   },
+   {
+    "mot": "Et",
+    "debut": 2.357,
+    "fin": 2.461
+   },
+   {
+    "mot": "le",
+    "debut": 2.496,
+    "fin": 2.554
+   },
+   {
+    "mot": "plus",
+    "debut": 2.589,
+    "fin": 2.717
+   },
+   {
+    "mot": "gros",
+    "debut": 2.752,
+    "fin": 2.972
+   },
+   {
+    "mot": "a",
+    "debut": 3.007,
+    "fin": 3.053
+   },
+   {
+    "mot": "dit",
+    "debut": 3.111,
+    "fin": 3.297
+   },
+   {
+    "mot": ":",
+    "debut": 3.344,
+    "fin": 3.367
+   },
+   {
+    "mot": "tu",
+    "debut": 3.483,
+    "fin": 3.576
+   },
+   {
+    "mot": "nous",
+    "debut": 3.611,
+    "fin": 3.738
+   },
+   {
+    "mot": "dois",
+    "debut": 3.762,
+    "fin": 3.936
+   },
+   {
+    "mot": "un",
+    "debut": 3.959,
+    "fin": 4.052
+   },
+   {
+    "mot": "service.",
+    "debut": 4.087,
+    "fin": 4.69
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, à douze ans, tu reçois un pouvoir au hasard. Moi, c'était parler aux pigeons. Et grâce à eux, j'avais battu Kévin, le caïd à la super-vitesse.",
+  "duree": 8.498503,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "cette",
+    "debut": 0.209,
+    "fin": 0.383
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.418,
+    "fin": 0.708
+   },
+   {
+    "mot": "à",
+    "debut": 0.743,
+    "fin": 0.801
+   },
+   {
+    "mot": "douze",
+    "debut": 0.882,
+    "fin": 1.149
+   },
+   {
+    "mot": "ans,",
+    "debut": 1.173,
+    "fin": 1.335
+   },
+   {
+    "mot": "tu",
+    "debut": 1.44,
+    "fin": 1.579
+   },
+   {
+    "mot": "reçois",
+    "debut": 1.637,
+    "fin": 1.892
+   },
+   {
+    "mot": "un",
+    "debut": 1.916,
+    "fin": 1.962
+   },
+   {
+    "mot": "pouvoir",
+    "debut": 2.009,
+    "fin": 2.31
+   },
+   {
+    "mot": "au",
+    "debut": 2.334,
+    "fin": 2.403
+   },
+   {
+    "mot": "hasard.",
+    "debut": 2.438,
+    "fin": 2.902
+   },
+   {
+    "mot": "Moi,",
+    "debut": 3.181,
+    "fin": 3.495
+   },
+   {
+    "mot": "c'était",
+    "debut": 3.553,
+    "fin": 3.843
+   },
+   {
+    "mot": "parler",
+    "debut": 3.878,
+    "fin": 4.133
+   },
+   {
+    "mot": "aux",
+    "debut": 4.156,
+    "fin": 4.226
+   },
+   {
+    "mot": "pigeons.",
+    "debut": 4.261,
+    "fin": 4.725
+   },
+   {
+    "mot": "Et",
+    "debut": 4.934,
+    "fin": 5.039
+   },
+   {
+    "mot": "grâce",
+    "debut": 5.074,
+    "fin": 5.329
+   },
+   {
+    "mot": "à",
+    "debut": 5.364,
+    "fin": 5.399
+   },
+   {
+    "mot": "eux,",
+    "debut": 5.433,
+    "fin": 5.631
+   },
+   {
+    "mot": "j'avais",
+    "debut": 5.747,
+    "fin": 5.979
+   },
+   {
+    "mot": "battu",
+    "debut": 6.014,
+    "fin": 6.246
+   },
+   {
+    "mot": "Kévin,",
+    "debut": 6.304,
+    "fin": 6.769
+   },
+   {
+    "mot": "le",
+    "debut": 6.92,
+    "fin": 7.001
+   },
+   {
+    "mot": "caïd",
+    "debut": 7.047,
+    "fin": 7.338
+   },
+   {
+    "mot": "à",
+    "debut": 7.372,
+    "fin": 7.396
+   },
+   {
+    "mot": "la",
+    "debut": 7.43,
+    "fin": 7.488
+   },
+   {
+    "mot": "super-vitesse.",
+    "debut": 7.546,
+    "fin": 8.499
+   }
+  ]
+ },
+ "03": {
+  "perso": "GRAND_PIGEON",
+  "texte": "Ton Kévin s'est vengé. Regarde les toits.",
+  "duree": 2.600635,
+  "mots": [
+   {
+    "mot": "Ton",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "Kévin",
+    "debut": 0.244,
+    "fin": 0.58
+   },
+   {
+    "mot": "s'est",
+    "debut": 0.639,
+    "fin": 0.801
+   },
+   {
+    "mot": "vengé.",
+    "debut": 0.836,
+    "fin": 1.347
+   },
+   {
+    "mot": "Regarde",
+    "debut": 1.591,
+    "fin": 1.974
+   },
+   {
+    "mot": "les",
+    "debut": 2.009,
+    "fin": 2.113
+   },
+   {
+    "mot": "toits.",
+    "debut": 2.148,
+    "fin": 2.601
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "En une nuit, Kévin avait couvert toute la ville de pics anti-pigeons. Les toits, les statues, les fontaines. Partout.",
+  "duree": 5.990748,
+  "mots": [
+   {
+    "mot": "En",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "une",
+    "debut": 0.325,
+    "fin": 0.406
+   },
+   {
+    "mot": "nuit,",
+    "debut": 0.43,
+    "fin": 0.743
+   },
+   {
+    "mot": "Kévin",
+    "debut": 0.848,
+    "fin": 1.126
+   },
+   {
+    "mot": "avait",
+    "debut": 1.161,
+    "fin": 1.312
+   },
+   {
+    "mot": "couvert",
+    "debut": 1.335,
+    "fin": 1.625
+   },
+   {
+    "mot": "toute",
+    "debut": 1.66,
+    "fin": 1.834
+   },
+   {
+    "mot": "la",
+    "debut": 1.869,
+    "fin": 1.939
+   },
+   {
+    "mot": "ville",
+    "debut": 1.985,
+    "fin": 2.148
+   },
+   {
+    "mot": "de",
+    "debut": 2.171,
+    "fin": 2.229
+   },
+   {
+    "mot": "pics",
+    "debut": 2.276,
+    "fin": 2.45
+   },
+   {
+    "mot": "anti-pigeons.",
+    "debut": 2.473,
+    "fin": 3.077
+   },
+   {
+    "mot": "Les",
+    "debut": 3.181,
+    "fin": 3.309
+   },
+   {
+    "mot": "toits,",
+    "debut": 3.355,
+    "fin": 3.715
+   },
+   {
+    "mot": "les",
+    "debut": 3.75,
+    "fin": 3.855
+   },
+   {
+    "mot": "statues,",
+    "debut": 3.889,
+    "fin": 4.423
+   },
+   {
+    "mot": "les",
+    "debut": 4.54,
+    "fin": 4.632
+   },
+   {
+    "mot": "fontaines.",
+    "debut": 4.667,
+    "fin": 5.201
+   },
+   {
+    "mot": "Partout.",
+    "debut": 5.317,
+    "fin": 5.991
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Plus un seul endroit pour se poser. Les pigeons tombaient de fatigue.",
+  "duree": 3.343673,
+  "mots": [
+   {
+    "mot": "Plus",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "un",
+    "debut": 0.337,
+    "fin": 0.406
+   },
+   {
+    "mot": "seul",
+    "debut": 0.441,
+    "fin": 0.604
+   },
+   {
+    "mot": "endroit",
+    "debut": 0.65,
+    "fin": 0.882
+   },
+   {
+    "mot": "pour",
+    "debut": 0.906,
+    "fin": 1.01
+   },
+   {
+    "mot": "se",
+    "debut": 1.045,
+    "fin": 1.115
+   },
+   {
+    "mot": "poser.",
+    "debut": 1.149,
+    "fin": 1.509
+   },
+   {
+    "mot": "Les",
+    "debut": 1.753,
+    "fin": 1.869
+   },
+   {
+    "mot": "pigeons",
+    "debut": 1.904,
+    "fin": 2.241
+   },
+   {
+    "mot": "tombaient",
+    "debut": 2.287,
+    "fin": 2.612
+   },
+   {
+    "mot": "de",
+    "debut": 2.647,
+    "fin": 2.717
+   },
+   {
+    "mot": "fatigue.",
+    "debut": 2.752,
+    "fin": 3.344
+   }
+  ]
+ },
+ "06": {
+  "perso": "KEVIN",
+  "texte": "Plus de pigeons, plus de pouvoir. T'es plus rien !",
+  "duree": 2.832834,
+  "mots": [
+   {
+    "mot": "Plus",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "de",
+    "debut": 0.244,
+    "fin": 0.313
+   },
+   {
+    "mot": "pigeons,",
+    "debut": 0.36,
+    "fin": 0.766
+   },
+   {
+    "mot": "plus",
+    "debut": 1.045,
+    "fin": 1.196
+   },
+   {
+    "mot": "de",
+    "debut": 1.231,
+    "fin": 1.3
+   },
+   {
+    "mot": "pouvoir.",
+    "debut": 1.347,
+    "fin": 1.869
+   },
+   {
+    "mot": "T'es",
+    "debut": 2.02,
+    "fin": 2.194
+   },
+   {
+    "mot": "plus",
+    "debut": 2.229,
+    "fin": 2.38
+   },
+   {
+    "mot": "rien",
+    "debut": 2.415,
+    "fin": 2.589
+   },
+   {
+    "mot": "!",
+    "debut": 2.647,
+    "fin": 2.833
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "Il avait raison. Sans eux, j'étais juste un garçon qui parle tout seul.",
+  "duree": 3.157914,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "avait",
+    "debut": 0.151,
+    "fin": 0.29
+   },
+   {
+    "mot": "raison.",
+    "debut": 0.313,
+    "fin": 0.592
+   },
+   {
+    "mot": "Sans",
+    "debut": 0.778,
+    "fin": 1.045
+   },
+   {
+    "mot": "eux,",
+    "debut": 1.091,
+    "fin": 1.242
+   },
+   {
+    "mot": "j'étais",
+    "debut": 1.347,
+    "fin": 1.579
+   },
+   {
+    "mot": "juste",
+    "debut": 1.614,
+    "fin": 1.834
+   },
+   {
+    "mot": "un",
+    "debut": 1.858,
+    "fin": 1.904
+   },
+   {
+    "mot": "garçon",
+    "debut": 1.939,
+    "fin": 2.229
+   },
+   {
+    "mot": "qui",
+    "debut": 2.276,
+    "fin": 2.368
+   },
+   {
+    "mot": "parle",
+    "debut": 2.403,
+    "fin": 2.577
+   },
+   {
+    "mot": "tout",
+    "debut": 2.612,
+    "fin": 2.74
+   },
+   {
+    "mot": "seul.",
+    "debut": 2.763,
+    "fin": 3.158
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Enlever des millions de pics avant ce soir ? Impossible. Kévin, lui, les avait posés en une seconde.",
+  "duree": 5.10839,
+  "mots": [
+   {
+    "mot": "Enlever",
+    "debut": 0.0,
+    "fin": 0.372
+   },
+   {
+    "mot": "des",
+    "debut": 0.406,
+    "fin": 0.488
+   },
+   {
+    "mot": "millions",
+    "debut": 0.522,
+    "fin": 0.848
+   },
+   {
+    "mot": "de",
+    "debut": 0.871,
+    "fin": 0.94
+   },
+   {
+    "mot": "pics",
+    "debut": 0.987,
+    "fin": 1.173
+   },
+   {
+    "mot": "avant",
+    "debut": 1.196,
+    "fin": 1.347
+   },
+   {
+    "mot": "ce",
+    "debut": 1.37,
+    "fin": 1.44
+   },
+   {
+    "mot": "soir",
+    "debut": 1.474,
+    "fin": 1.718
+   },
+   {
+    "mot": "?",
+    "debut": 1.823,
+    "fin": 1.95
+   },
+   {
+    "mot": "Impossible.",
+    "debut": 2.055,
+    "fin": 2.659
+   },
+   {
+    "mot": "Kévin,",
+    "debut": 2.81,
+    "fin": 3.228
+   },
+   {
+    "mot": "lui,",
+    "debut": 3.274,
+    "fin": 3.576
+   },
+   {
+    "mot": "les",
+    "debut": 3.622,
+    "fin": 3.727
+   },
+   {
+    "mot": "avait",
+    "debut": 3.785,
+    "fin": 3.936
+   },
+   {
+    "mot": "posés",
+    "debut": 3.959,
+    "fin": 4.191
+   },
+   {
+    "mot": "en",
+    "debut": 4.214,
+    "fin": 4.284
+   },
+   {
+    "mot": "une",
+    "debut": 4.412,
+    "fin": 4.505
+   },
+   {
+    "mot": "seconde.",
+    "debut": 4.54,
+    "fin": 5.108
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Alors j'ai eu une idée. S'il pouvait les poser en une seconde... il pouvait aussi les enlever.",
+  "duree": 4.458231,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.244,
+    "fin": 0.383
+   },
+   {
+    "mot": "eu",
+    "debut": 0.488,
+    "fin": 0.627
+   },
+   {
+    "mot": "une",
+    "debut": 0.813,
+    "fin": 0.952
+   },
+   {
+    "mot": "idée.",
+    "debut": 0.975,
+    "fin": 1.3
+   },
+   {
+    "mot": "S'il",
+    "debut": 1.486,
+    "fin": 1.637
+   },
+   {
+    "mot": "pouvait",
+    "debut": 1.683,
+    "fin": 1.881
+   },
+   {
+    "mot": "les",
+    "debut": 1.904,
+    "fin": 1.985
+   },
+   {
+    "mot": "poser",
+    "debut": 2.009,
+    "fin": 2.252
+   },
+   {
+    "mot": "en",
+    "debut": 2.276,
+    "fin": 2.334
+   },
+   {
+    "mot": "une",
+    "debut": 2.438,
+    "fin": 2.531
+   },
+   {
+    "mot": "seconde...",
+    "debut": 2.554,
+    "fin": 3.007
+   },
+   {
+    "mot": "il",
+    "debut": 3.193,
+    "fin": 3.297
+   },
+   {
+    "mot": "pouvait",
+    "debut": 3.344,
+    "fin": 3.576
+   },
+   {
+    "mot": "aussi",
+    "debut": 3.599,
+    "fin": 3.773
+   },
+   {
+    "mot": "les",
+    "debut": 3.82,
+    "fin": 3.913
+   },
+   {
+    "mot": "enlever.",
+    "debut": 3.971,
+    "fin": 4.458
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "Les pigeons ont fait courir une rumeur dans toutes les cours de récré.",
+  "duree": 2.972154,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "pigeons",
+    "debut": 0.151,
+    "fin": 0.488
+   },
+   {
+    "mot": "ont",
+    "debut": 0.522,
+    "fin": 0.604
+   },
+   {
+    "mot": "fait",
+    "debut": 0.627,
+    "fin": 0.743
+   },
+   {
+    "mot": "courir",
+    "debut": 0.778,
+    "fin": 1.068
+   },
+   {
+    "mot": "une",
+    "debut": 1.103,
+    "fin": 1.207
+   },
+   {
+    "mot": "rumeur",
+    "debut": 1.242,
+    "fin": 1.567
+   },
+   {
+    "mot": "dans",
+    "debut": 1.625,
+    "fin": 1.753
+   },
+   {
+    "mot": "toutes",
+    "debut": 1.788,
+    "fin": 1.997
+   },
+   {
+    "mot": "les",
+    "debut": 2.02,
+    "fin": 2.101
+   },
+   {
+    "mot": "cours",
+    "debut": 2.136,
+    "fin": 2.322
+   },
+   {
+    "mot": "de",
+    "debut": 2.357,
+    "fin": 2.426
+   },
+   {
+    "mot": "récré.",
+    "debut": 2.461,
+    "fin": 2.972
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Celui qui enlève le plus de pics devient officiellement le garçon le plus rapide de la ville.",
+  "duree": 3.947392,
+  "mots": [
+   {
+    "mot": "Celui",
+    "debut": 0.0,
+    "fin": 0.267
+   },
+   {
+    "mot": "qui",
+    "debut": 0.302,
+    "fin": 0.395
+   },
+   {
+    "mot": "enlève",
+    "debut": 0.43,
+    "fin": 0.639
+   },
+   {
+    "mot": "le",
+    "debut": 0.662,
+    "fin": 0.72
+   },
+   {
+    "mot": "plus",
+    "debut": 0.755,
+    "fin": 0.94
+   },
+   {
+    "mot": "de",
+    "debut": 0.975,
+    "fin": 1.045
+   },
+   {
+    "mot": "pics",
+    "debut": 1.08,
+    "fin": 1.289
+   },
+   {
+    "mot": "devient",
+    "debut": 1.312,
+    "fin": 1.567
+   },
+   {
+    "mot": "officiellement",
+    "debut": 1.637,
+    "fin": 2.183
+   },
+   {
+    "mot": "le",
+    "debut": 2.218,
+    "fin": 2.276
+   },
+   {
+    "mot": "garçon",
+    "debut": 2.322,
+    "fin": 2.624
+   },
+   {
+    "mot": "le",
+    "debut": 2.659,
+    "fin": 2.717
+   },
+   {
+    "mot": "plus",
+    "debut": 2.775,
+    "fin": 2.926
+   },
+   {
+    "mot": "rapide",
+    "debut": 2.949,
+    "fin": 3.262
+   },
+   {
+    "mot": "de",
+    "debut": 3.286,
+    "fin": 3.344
+   },
+   {
+    "mot": "la",
+    "debut": 3.379,
+    "fin": 3.448
+   },
+   {
+    "mot": "ville.",
+    "debut": 3.495,
+    "fin": 3.947
+   }
+  ]
+ },
+ "12": {
+  "perso": "KEVIN",
+  "texte": "Le plus rapide, c'est moi !",
+  "duree": 1.300317,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "plus",
+    "debut": 0.174,
+    "fin": 0.325
+   },
+   {
+    "mot": "rapide,",
+    "debut": 0.372,
+    "fin": 0.685
+   },
+   {
+    "mot": "c'est",
+    "debut": 0.708,
+    "fin": 0.848
+   },
+   {
+    "mot": "moi",
+    "debut": 0.882,
+    "fin": 1.01
+   },
+   {
+    "mot": "!",
+    "debut": 1.045,
+    "fin": 1.3
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Il en a enlevé dix mille. Puis cent mille. Puis tous.",
+  "duree": 2.925714,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "en",
+    "debut": 0.221,
+    "fin": 0.267
+   },
+   {
+    "mot": "a",
+    "debut": 0.325,
+    "fin": 0.348
+   },
+   {
+    "mot": "enlevé",
+    "debut": 0.383,
+    "fin": 0.627
+   },
+   {
+    "mot": "dix",
+    "debut": 0.673,
+    "fin": 0.824
+   },
+   {
+    "mot": "mille.",
+    "debut": 0.848,
+    "fin": 1.196
+   },
+   {
+    "mot": "Puis",
+    "debut": 1.312,
+    "fin": 1.533
+   },
+   {
+    "mot": "cent",
+    "debut": 1.567,
+    "fin": 1.741
+   },
+   {
+    "mot": "mille.",
+    "debut": 1.776,
+    "fin": 2.09
+   },
+   {
+    "mot": "Puis",
+    "debut": 2.194,
+    "fin": 2.403
+   },
+   {
+    "mot": "tous.",
+    "debut": 2.438,
+    "fin": 2.926
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "Le soir, la ville était libre. Les pigeons se sont posés sur les toits, sur les statues... et sur Kévin.",
+  "duree": 5.572789,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "soir,",
+    "debut": 0.197,
+    "fin": 0.627
+   },
+   {
+    "mot": "la",
+    "debut": 0.685,
+    "fin": 0.766
+   },
+   {
+    "mot": "ville",
+    "debut": 0.824,
+    "fin": 0.998
+   },
+   {
+    "mot": "était",
+    "debut": 1.022,
+    "fin": 1.173
+   },
+   {
+    "mot": "libre.",
+    "debut": 1.207,
+    "fin": 1.533
+   },
+   {
+    "mot": "Les",
+    "debut": 1.776,
+    "fin": 1.881
+   },
+   {
+    "mot": "pigeons",
+    "debut": 1.904,
+    "fin": 2.206
+   },
+   {
+    "mot": "se",
+    "debut": 2.229,
+    "fin": 2.287
+   },
+   {
+    "mot": "sont",
+    "debut": 2.322,
+    "fin": 2.461
+   },
+   {
+    "mot": "posés",
+    "debut": 2.485,
+    "fin": 2.763
+   },
+   {
+    "mot": "sur",
+    "debut": 2.786,
+    "fin": 2.902
+   },
+   {
+    "mot": "les",
+    "debut": 2.937,
+    "fin": 3.019
+   },
+   {
+    "mot": "toits,",
+    "debut": 3.053,
+    "fin": 3.39
+   },
+   {
+    "mot": "sur",
+    "debut": 3.471,
+    "fin": 3.646
+   },
+   {
+    "mot": "les",
+    "debut": 3.68,
+    "fin": 3.762
+   },
+   {
+    "mot": "statues...",
+    "debut": 3.785,
+    "fin": 4.412
+   },
+   {
+    "mot": "et",
+    "debut": 4.621,
+    "fin": 4.725
+   },
+   {
+    "mot": "sur",
+    "debut": 4.772,
+    "fin": 4.899
+   },
+   {
+    "mot": "Kévin.",
+    "debut": 4.946,
+    "fin": 5.573
+   }
+  ]
+ },
+ "15": {
+  "perso": "KEVIN",
+  "texte": "Hé ! Pas sur la casquette !",
+  "duree": 1.393197,
+  "mots": [
+   {
+    "mot": "Hé",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "!",
+    "debut": 0.232,
+    "fin": 0.267
+   },
+   {
+    "mot": "Pas",
+    "debut": 0.418,
+    "fin": 0.557
+   },
+   {
+    "mot": "sur",
+    "debut": 0.592,
+    "fin": 0.685
+   },
+   {
+    "mot": "la",
+    "debut": 0.72,
+    "fin": 0.789
+   },
+   {
+    "mot": "casquette",
+    "debut": 0.836,
+    "fin": 1.219
+   },
+   {
+    "mot": "!",
+    "debut": 1.254,
+    "fin": 1.393
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Le grand pigeon m'a fait un signe de l'aile. Service rendu.",
+  "duree": 2.739955,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "grand",
+    "debut": 0.186,
+    "fin": 0.36
+   },
+   {
+    "mot": "pigeon",
+    "debut": 0.395,
+    "fin": 0.65
+   },
+   {
+    "mot": "m'a",
+    "debut": 0.685,
+    "fin": 0.766
+   },
+   {
+    "mot": "fait",
+    "debut": 0.813,
+    "fin": 0.94
+   },
+   {
+    "mot": "un",
+    "debut": 0.964,
+    "fin": 1.01
+   },
+   {
+    "mot": "signe",
+    "debut": 1.045,
+    "fin": 1.242
+   },
+   {
+    "mot": "de",
+    "debut": 1.265,
+    "fin": 1.335
+   },
+   {
+    "mot": "l'aile.",
+    "debut": 1.37,
+    "fin": 1.683
+   },
+   {
+    "mot": "Service",
+    "debut": 1.892,
+    "fin": 2.229
+   },
+   {
+    "mot": "rendu.",
+    "debut": 2.264,
+    "fin": 2.74
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Mais cette nuit-là, un pigeon blessé est tombé sur mon bureau. Avec un message attaché à la patte.",
+  "duree": 4.551111,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "cette",
+    "debut": 0.163,
+    "fin": 0.337
+   },
+   {
+    "mot": "nuit-là,",
+    "debut": 0.372,
+    "fin": 0.766
+   },
+   {
+    "mot": "un",
+    "debut": 0.894,
+    "fin": 0.975
+   },
+   {
+    "mot": "pigeon",
+    "debut": 1.022,
+    "fin": 1.254
+   },
+   {
+    "mot": "blessé",
+    "debut": 1.289,
+    "fin": 1.625
+   },
+   {
+    "mot": "est",
+    "debut": 1.695,
+    "fin": 1.776
+   },
+   {
+    "mot": "tombé",
+    "debut": 1.811,
+    "fin": 2.032
+   },
+   {
+    "mot": "sur",
+    "debut": 2.067,
+    "fin": 2.183
+   },
+   {
+    "mot": "mon",
+    "debut": 2.218,
+    "fin": 2.299
+   },
+   {
+    "mot": "bureau.",
+    "debut": 2.334,
+    "fin": 2.659
+   },
+   {
+    "mot": "Avec",
+    "debut": 2.81,
+    "fin": 3.042
+   },
+   {
+    "mot": "un",
+    "debut": 3.1,
+    "fin": 3.146
+   },
+   {
+    "mot": "message",
+    "debut": 3.181,
+    "fin": 3.529
+   },
+   {
+    "mot": "attaché",
+    "debut": 3.553,
+    "fin": 3.843
+   },
+   {
+    "mot": "à",
+    "debut": 3.878,
+    "fin": 3.901
+   },
+   {
+    "mot": "la",
+    "debut": 3.936,
+    "fin": 3.994
+   },
+   {
+    "mot": "patte.",
+    "debut": 4.04,
+    "fin": 4.551
+   }
+  ]
+ },
+ "18": {
+  "perso": "PIGEON",
+  "texte": "Ils arrivent... Les corbeaux.",
+  "duree": 2.461315,
+  "mots": [
+   {
+    "mot": "Ils",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "arrivent...",
+    "debut": 0.313,
+    "fin": 0.813
+   },
+   {
+    "mot": "Les",
+    "debut": 1.451,
+    "fin": 1.637
+   },
+   {
+    "mot": "corbeaux.",
+    "debut": 1.672,
+    "fin": 2.461
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "Et toi, tu serais dans le camp des pigeons ou des corbeaux ? Dis-le en commentaire.",
+  "duree": 3.529433,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.174,
+    "fin": 0.418
+   },
+   {
+    "mot": "tu",
+    "debut": 0.522,
+    "fin": 0.627
+   },
+   {
+    "mot": "serais",
+    "debut": 0.673,
+    "fin": 0.836
+   },
+   {
+    "mot": "dans",
+    "debut": 0.859,
+    "fin": 0.964
+   },
+   {
+    "mot": "le",
+    "debut": 0.987,
+    "fin": 1.045
+   },
+   {
+    "mot": "camp",
+    "debut": 1.091,
+    "fin": 1.231
+   },
+   {
+    "mot": "des",
+    "debut": 1.265,
+    "fin": 1.347
+   },
+   {
+    "mot": "pigeons",
+    "debut": 1.37,
+    "fin": 1.672
+   },
+   {
+    "mot": "ou",
+    "debut": 1.707,
+    "fin": 1.776
+   },
+   {
+    "mot": "des",
+    "debut": 1.823,
+    "fin": 1.904
+   },
+   {
+    "mot": "corbeaux",
+    "debut": 1.927,
+    "fin": 2.252
+   },
+   {
+    "mot": "?",
+    "debut": 2.287,
+    "fin": 2.334
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.543,
+    "fin": 2.775
+   },
+   {
+    "mot": "en",
+    "debut": 2.81,
+    "fin": 2.868
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.914,
+    "fin": 3.529
+   }
+  ]
+ }
+}

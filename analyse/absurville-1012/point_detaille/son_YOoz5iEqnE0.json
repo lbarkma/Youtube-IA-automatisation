@@ -1,0 +1,107 @@
+{
+ "id": "YOoz5iEqnE0",
+ "duree": 136.44,
+ "voix_db": -16.3,
+ "fond_pendant_voix_db": -32.8,
+ "fond_hors_voix_db": -31.4,
+ "ecart_voix_fond_db": 16.5,
+ "trous_fond": [
+  [
+   75.7,
+   0.6
+  ]
+ ],
+ "f0_mediane_hz": 174.7,
+ "f0_p10_p90": [
+  109.4,
+  271.0
+ ],
+ "f0_variation_demi_tons": 15.7,
+ "bruitages": [
+  {
+   "t": 3.84,
+   "fin": 4.32,
+   "son": "Meow",
+   "p": 0.48,
+   "db": -27.5
+  },
+  {
+   "t": 20.16,
+   "fin": 20.64,
+   "son": "Meow",
+   "p": 0.549,
+   "db": -29.1
+  },
+  {
+   "t": 40.32,
+   "fin": 40.32,
+   "son": "Meow",
+   "p": 0.19,
+   "db": -30.0
+  },
+  {
+   "t": 72.96,
+   "fin": 72.96,
+   "son": "Whistling",
+   "p": 0.21,
+   "db": -30.0
+  },
+  {
+   "t": 98.88,
+   "fin": 98.88,
+   "son": "Meow",
+   "p": 0.24,
+   "db": -29.0
+  },
+  {
+   "t": 101.28,
+   "fin": 101.76,
+   "son": "Whistling",
+   "p": 0.18,
+   "db": -28.7
+  },
+  {
+   "t": 135.36,
+   "fin": 135.36,
+   "son": "White noise",
+   "p": 0.17,
+   "db": -38.9
+  }
+ ],
+ "bruitages_par_min": 3.1,
+ "bruitages_types": [
+  [
+   "Meow",
+   4
+  ],
+  [
+   "Whistling",
+   2
+  ],
+  [
+   "White noise",
+   1
+  ]
+ ],
+ "humeur_par_10s": {},
+ "instruments": [
+  "Flute",
+  "Wind instrument, woodwind instrument",
+  "Violin, fiddle",
+  "Clarinet",
+  "Keyboard (musical)",
+  "Singing",
+  "Piano",
+  "Guitar"
+ ],
+ "voix_etiquettes": {
+  "Male speech, man speaking": 0.097,
+  "Female speech, woman speaking": 0.0,
+  "Child speech, kid speaking": 0.0,
+  "Speech synthesizer": 0.027,
+  "Narration, monologue": 0.044
+ },
+ "mots_par_s": 3.7,
+ "pauses_sup_0_5s": 86,
+ "pause_max_s": 1.44
+}

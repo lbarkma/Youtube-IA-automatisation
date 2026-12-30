@@ -1,0 +1,2952 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, on vit au fond d'un aquarium géant. Et un matin, l'œil qui nous regardait n'est plus venu.",
+  "duree": 5.479909,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "cette",
+    "debut": 0.197,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.395,
+    "fin": 0.685
+   },
+   {
+    "mot": "on",
+    "debut": 0.72,
+    "fin": 0.813
+   },
+   {
+    "mot": "vit",
+    "debut": 0.859,
+    "fin": 0.975
+   },
+   {
+    "mot": "au",
+    "debut": 1.022,
+    "fin": 1.068
+   },
+   {
+    "mot": "fond",
+    "debut": 1.138,
+    "fin": 1.3
+   },
+   {
+    "mot": "d'un",
+    "debut": 1.324,
+    "fin": 1.451
+   },
+   {
+    "mot": "aquarium",
+    "debut": 1.533,
+    "fin": 1.95
+   },
+   {
+    "mot": "géant.",
+    "debut": 2.055,
+    "fin": 2.45
+   },
+   {
+    "mot": "Et",
+    "debut": 2.659,
+    "fin": 2.775
+   },
+   {
+    "mot": "un",
+    "debut": 2.81,
+    "fin": 2.868
+   },
+   {
+    "mot": "matin,",
+    "debut": 2.902,
+    "fin": 3.297
+   },
+   {
+    "mot": "l'œil",
+    "debut": 3.506,
+    "fin": 3.715
+   },
+   {
+    "mot": "qui",
+    "debut": 3.75,
+    "fin": 3.855
+   },
+   {
+    "mot": "nous",
+    "debut": 3.889,
+    "fin": 4.005
+   },
+   {
+    "mot": "regardait",
+    "debut": 4.04,
+    "fin": 4.493
+   },
+   {
+    "mot": "n'est",
+    "debut": 4.563,
+    "fin": 4.714
+   },
+   {
+    "mot": "plus",
+    "debut": 4.748,
+    "fin": 4.981
+   },
+   {
+    "mot": "venu.",
+    "debut": 5.016,
+    "fin": 5.48
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Un œil énorme, qui passe derrière la vitre tous les matins à huit heures. Tout le monde lui fait coucou.",
+  "duree": 4.597551,
+  "mots": [
+   {
+    "mot": "Un",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "œil",
+    "debut": 0.221,
+    "fin": 0.325
+   },
+   {
+    "mot": "énorme,",
+    "debut": 0.372,
+    "fin": 0.952
+   },
+   {
+    "mot": "qui",
+    "debut": 0.987,
+    "fin": 1.103
+   },
+   {
+    "mot": "passe",
+    "debut": 1.138,
+    "fin": 1.324
+   },
+   {
+    "mot": "derrière",
+    "debut": 1.347,
+    "fin": 1.602
+   },
+   {
+    "mot": "la",
+    "debut": 1.625,
+    "fin": 1.695
+   },
+   {
+    "mot": "vitre",
+    "debut": 1.741,
+    "fin": 1.997
+   },
+   {
+    "mot": "tous",
+    "debut": 2.043,
+    "fin": 2.194
+   },
+   {
+    "mot": "les",
+    "debut": 2.218,
+    "fin": 2.31
+   },
+   {
+    "mot": "matins",
+    "debut": 2.334,
+    "fin": 2.589
+   },
+   {
+    "mot": "à",
+    "debut": 2.624,
+    "fin": 2.659
+   },
+   {
+    "mot": "huit",
+    "debut": 2.728,
+    "fin": 2.891
+   },
+   {
+    "mot": "heures.",
+    "debut": 2.914,
+    "fin": 3.193
+   },
+   {
+    "mot": "Tout",
+    "debut": 3.402,
+    "fin": 3.564
+   },
+   {
+    "mot": "le",
+    "debut": 3.587,
+    "fin": 3.634
+   },
+   {
+    "mot": "monde",
+    "debut": 3.669,
+    "fin": 3.843
+   },
+   {
+    "mot": "lui",
+    "debut": 3.866,
+    "fin": 3.947
+   },
+   {
+    "mot": "fait",
+    "debut": 3.982,
+    "fin": 4.098
+   },
+   {
+    "mot": "coucou.",
+    "debut": 4.122,
+    "fin": 4.598
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Les maisons sont des châteaux en plastique. Le collège est un coffre au trésor qui fait des bulles.",
+  "duree": 4.411791,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "maisons",
+    "debut": 0.197,
+    "fin": 0.476
+   },
+   {
+    "mot": "sont",
+    "debut": 0.499,
+    "fin": 0.627
+   },
+   {
+    "mot": "des",
+    "debut": 0.662,
+    "fin": 0.743
+   },
+   {
+    "mot": "châteaux",
+    "debut": 0.766,
+    "fin": 1.057
+   },
+   {
+    "mot": "en",
+    "debut": 1.091,
+    "fin": 1.138
+   },
+   {
+    "mot": "plastique.",
+    "debut": 1.173,
+    "fin": 1.718
+   },
+   {
+    "mot": "Le",
+    "debut": 1.997,
+    "fin": 2.101
+   },
+   {
+    "mot": "collège",
+    "debut": 2.148,
+    "fin": 2.45
+   },
+   {
+    "mot": "est",
+    "debut": 2.485,
+    "fin": 2.577
+   },
+   {
+    "mot": "un",
+    "debut": 2.635,
+    "fin": 2.682
+   },
+   {
+    "mot": "coffre",
+    "debut": 2.728,
+    "fin": 2.984
+   },
+   {
+    "mot": "au",
+    "debut": 3.007,
+    "fin": 3.065
+   },
+   {
+    "mot": "trésor",
+    "debut": 3.1,
+    "fin": 3.471
+   },
+   {
+    "mot": "qui",
+    "debut": 3.576,
+    "fin": 3.68
+   },
+   {
+    "mot": "fait",
+    "debut": 3.738,
+    "fin": 3.855
+   },
+   {
+    "mot": "des",
+    "debut": 3.878,
+    "fin": 3.959
+   },
+   {
+    "mot": "bulles.",
+    "debut": 3.982,
+    "fin": 4.412
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Le boulanger cuit son pain dans une bulle d'air. Il faut le manger avant qu'elle éclate.",
+  "duree": 4.458231,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "boulanger",
+    "debut": 0.151,
+    "fin": 0.569
+   },
+   {
+    "mot": "cuit",
+    "debut": 0.615,
+    "fin": 0.824
+   },
+   {
+    "mot": "son",
+    "debut": 0.859,
+    "fin": 0.998
+   },
+   {
+    "mot": "pain",
+    "debut": 1.045,
+    "fin": 1.173
+   },
+   {
+    "mot": "dans",
+    "debut": 1.207,
+    "fin": 1.324
+   },
+   {
+    "mot": "une",
+    "debut": 1.428,
+    "fin": 1.509
+   },
+   {
+    "mot": "bulle",
+    "debut": 1.544,
+    "fin": 1.741
+   },
+   {
+    "mot": "d'air.",
+    "debut": 1.765,
+    "fin": 2.125
+   },
+   {
+    "mot": "Il",
+    "debut": 2.276,
+    "fin": 2.38
+   },
+   {
+    "mot": "faut",
+    "debut": 2.438,
+    "fin": 2.566
+   },
+   {
+    "mot": "le",
+    "debut": 2.589,
+    "fin": 2.647
+   },
+   {
+    "mot": "manger",
+    "debut": 2.682,
+    "fin": 2.995
+   },
+   {
+    "mot": "avant",
+    "debut": 3.181,
+    "fin": 3.448
+   },
+   {
+    "mot": "qu'elle",
+    "debut": 3.471,
+    "fin": 3.657
+   },
+   {
+    "mot": "éclate.",
+    "debut": 3.727,
+    "fin": 4.458
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Le dimanche, une pluie de paillettes tombe du ciel. On appelle ça les flocons. Ça a un goût de poisson.",
+  "duree": 5.665669,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "dimanche,",
+    "debut": 0.209,
+    "fin": 0.697
+   },
+   {
+    "mot": "une",
+    "debut": 0.731,
+    "fin": 0.848
+   },
+   {
+    "mot": "pluie",
+    "debut": 0.882,
+    "fin": 1.091
+   },
+   {
+    "mot": "de",
+    "debut": 1.126,
+    "fin": 1.196
+   },
+   {
+    "mot": "paillettes",
+    "debut": 1.231,
+    "fin": 1.602
+   },
+   {
+    "mot": "tombe",
+    "debut": 1.672,
+    "fin": 1.904
+   },
+   {
+    "mot": "du",
+    "debut": 1.927,
+    "fin": 2.032
+   },
+   {
+    "mot": "ciel.",
+    "debut": 2.067,
+    "fin": 2.496
+   },
+   {
+    "mot": "On",
+    "debut": 2.682,
+    "fin": 2.786
+   },
+   {
+    "mot": "appelle",
+    "debut": 2.833,
+    "fin": 3.03
+   },
+   {
+    "mot": "ça",
+    "debut": 3.065,
+    "fin": 3.309
+   },
+   {
+    "mot": "les",
+    "debut": 3.46,
+    "fin": 3.611
+   },
+   {
+    "mot": "flocons.",
+    "debut": 3.669,
+    "fin": 4.145
+   },
+   {
+    "mot": "Ça",
+    "debut": 4.354,
+    "fin": 4.563
+   },
+   {
+    "mot": "a",
+    "debut": 4.586,
+    "fin": 4.609
+   },
+   {
+    "mot": "un",
+    "debut": 4.679,
+    "fin": 4.737
+   },
+   {
+    "mot": "goût",
+    "debut": 4.772,
+    "fin": 4.923
+   },
+   {
+    "mot": "de",
+    "debut": 4.946,
+    "fin": 5.016
+   },
+   {
+    "mot": "poisson.",
+    "debut": 5.074,
+    "fin": 5.666
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Et le plus vieux de la ville, c'est Bernard. Un poisson rouge de trois mètres qui fait le taxi.",
+  "duree": 4.318912,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "le",
+    "debut": 0.163,
+    "fin": 0.221
+   },
+   {
+    "mot": "plus",
+    "debut": 0.255,
+    "fin": 0.406
+   },
+   {
+    "mot": "vieux",
+    "debut": 0.441,
+    "fin": 0.627
+   },
+   {
+    "mot": "de",
+    "debut": 0.662,
+    "fin": 0.731
+   },
+   {
+    "mot": "la",
+    "debut": 0.766,
+    "fin": 0.836
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.894,
+    "fin": 1.207
+   },
+   {
+    "mot": "c'est",
+    "debut": 1.254,
+    "fin": 1.44
+   },
+   {
+    "mot": "Bernard.",
+    "debut": 1.486,
+    "fin": 2.009
+   },
+   {
+    "mot": "Un",
+    "debut": 2.252,
+    "fin": 2.357
+   },
+   {
+    "mot": "poisson",
+    "debut": 2.392,
+    "fin": 2.647
+   },
+   {
+    "mot": "rouge",
+    "debut": 2.682,
+    "fin": 2.856
+   },
+   {
+    "mot": "de",
+    "debut": 2.879,
+    "fin": 2.937
+   },
+   {
+    "mot": "trois",
+    "debut": 2.972,
+    "fin": 3.135
+   },
+   {
+    "mot": "mètres",
+    "debut": 3.158,
+    "fin": 3.379
+   },
+   {
+    "mot": "qui",
+    "debut": 3.402,
+    "fin": 3.495
+   },
+   {
+    "mot": "fait",
+    "debut": 3.529,
+    "fin": 3.634
+   },
+   {
+    "mot": "le",
+    "debut": 3.657,
+    "fin": 3.715
+   },
+   {
+    "mot": "taxi.",
+    "debut": 3.75,
+    "fin": 4.319
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "Et une fois par an, une main géante plonge dans l'eau. Personne ne sait pourquoi. Ce jour-là, tout le monde se cache dans le sable.",
+  "duree": 5.944308,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "une",
+    "debut": 0.197,
+    "fin": 0.279
+   },
+   {
+    "mot": "fois",
+    "debut": 0.313,
+    "fin": 0.453
+   },
+   {
+    "mot": "par",
+    "debut": 0.476,
+    "fin": 0.604
+   },
+   {
+    "mot": "an,",
+    "debut": 0.639,
+    "fin": 0.824
+   },
+   {
+    "mot": "une",
+    "debut": 0.906,
+    "fin": 1.045
+   },
+   {
+    "mot": "main",
+    "debut": 1.08,
+    "fin": 1.207
+   },
+   {
+    "mot": "géante",
+    "debut": 1.265,
+    "fin": 1.66
+   },
+   {
+    "mot": "plonge",
+    "debut": 1.718,
+    "fin": 2.032
+   },
+   {
+    "mot": "dans",
+    "debut": 2.055,
+    "fin": 2.171
+   },
+   {
+    "mot": "l'eau.",
+    "debut": 2.194,
+    "fin": 2.461
+   },
+   {
+    "mot": "Personne",
+    "debut": 2.612,
+    "fin": 2.995
+   },
+   {
+    "mot": "ne",
+    "debut": 3.019,
+    "fin": 3.088
+   },
+   {
+    "mot": "sait",
+    "debut": 3.135,
+    "fin": 3.239
+   },
+   {
+    "mot": "pourquoi.",
+    "debut": 3.262,
+    "fin": 3.669
+   },
+   {
+    "mot": "Ce",
+    "debut": 3.855,
+    "fin": 3.959
+   },
+   {
+    "mot": "jour-là,",
+    "debut": 4.017,
+    "fin": 4.377
+   },
+   {
+    "mot": "tout",
+    "debut": 4.458,
+    "fin": 4.621
+   },
+   {
+    "mot": "le",
+    "debut": 4.644,
+    "fin": 4.702
+   },
+   {
+    "mot": "monde",
+    "debut": 4.737,
+    "fin": 4.888
+   },
+   {
+    "mot": "se",
+    "debut": 4.911,
+    "fin": 4.992
+   },
+   {
+    "mot": "cache",
+    "debut": 5.039,
+    "fin": 5.236
+   },
+   {
+    "mot": "dans",
+    "debut": 5.259,
+    "fin": 5.352
+   },
+   {
+    "mot": "le",
+    "debut": 5.375,
+    "fin": 5.445
+   },
+   {
+    "mot": "sable.",
+    "debut": 5.48,
+    "fin": 5.944
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Les enfants font la course sur le dos des escargots qui nettoient les vitres. Le plus lent gagne, parce qu'il nettoie le mieux.",
+  "duree": 5.479909,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "enfants",
+    "debut": 0.209,
+    "fin": 0.453
+   },
+   {
+    "mot": "font",
+    "debut": 0.476,
+    "fin": 0.615
+   },
+   {
+    "mot": "la",
+    "debut": 0.639,
+    "fin": 0.697
+   },
+   {
+    "mot": "course",
+    "debut": 0.755,
+    "fin": 1.022
+   },
+   {
+    "mot": "sur",
+    "debut": 1.045,
+    "fin": 1.149
+   },
+   {
+    "mot": "le",
+    "debut": 1.184,
+    "fin": 1.254
+   },
+   {
+    "mot": "dos",
+    "debut": 1.3,
+    "fin": 1.405
+   },
+   {
+    "mot": "des",
+    "debut": 1.428,
+    "fin": 1.521
+   },
+   {
+    "mot": "escargots",
+    "debut": 1.567,
+    "fin": 1.974
+   },
+   {
+    "mot": "qui",
+    "debut": 1.997,
+    "fin": 2.101
+   },
+   {
+    "mot": "nettoient",
+    "debut": 2.148,
+    "fin": 2.473
+   },
+   {
+    "mot": "les",
+    "debut": 2.531,
+    "fin": 2.612
+   },
+   {
+    "mot": "vitres.",
+    "debut": 2.635,
+    "fin": 2.949
+   },
+   {
+    "mot": "Le",
+    "debut": 3.158,
+    "fin": 3.251
+   },
+   {
+    "mot": "plus",
+    "debut": 3.297,
+    "fin": 3.471
+   },
+   {
+    "mot": "lent",
+    "debut": 3.495,
+    "fin": 3.657
+   },
+   {
+    "mot": "gagne,",
+    "debut": 3.727,
+    "fin": 4.203
+   },
+   {
+    "mot": "parce",
+    "debut": 4.284,
+    "fin": 4.481
+   },
+   {
+    "mot": "qu'il",
+    "debut": 4.505,
+    "fin": 4.644
+   },
+   {
+    "mot": "nettoie",
+    "debut": 4.69,
+    "fin": 4.981
+   },
+   {
+    "mot": "le",
+    "debut": 5.004,
+    "fin": 5.062
+   },
+   {
+    "mot": "mieux.",
+    "debut": 5.108,
+    "fin": 5.48
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Ma meilleure amie s'appelle Lina. Elle ne fait jamais coucou à l'œil. Elle dit qu'il nous observe.",
+  "duree": 4.179592,
+  "mots": [
+   {
+    "mot": "Ma",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "meilleure",
+    "debut": 0.174,
+    "fin": 0.453
+   },
+   {
+    "mot": "amie",
+    "debut": 0.476,
+    "fin": 0.639
+   },
+   {
+    "mot": "s'appelle",
+    "debut": 0.662,
+    "fin": 0.975
+   },
+   {
+    "mot": "Lina.",
+    "debut": 0.998,
+    "fin": 1.358
+   },
+   {
+    "mot": "Elle",
+    "debut": 1.393,
+    "fin": 1.521
+   },
+   {
+    "mot": "ne",
+    "debut": 1.544,
+    "fin": 1.614
+   },
+   {
+    "mot": "fait",
+    "debut": 1.66,
+    "fin": 1.776
+   },
+   {
+    "mot": "jamais",
+    "debut": 1.823,
+    "fin": 2.09
+   },
+   {
+    "mot": "coucou",
+    "debut": 2.113,
+    "fin": 2.345
+   },
+   {
+    "mot": "à",
+    "debut": 2.392,
+    "fin": 2.415
+   },
+   {
+    "mot": "l'œil.",
+    "debut": 2.438,
+    "fin": 2.682
+   },
+   {
+    "mot": "Elle",
+    "debut": 2.833,
+    "fin": 3.042
+   },
+   {
+    "mot": "dit",
+    "debut": 3.065,
+    "fin": 3.193
+   },
+   {
+    "mot": "qu'il",
+    "debut": 3.216,
+    "fin": 3.344
+   },
+   {
+    "mot": "nous",
+    "debut": 3.379,
+    "fin": 3.506
+   },
+   {
+    "mot": "observe.",
+    "debut": 3.553,
+    "fin": 4.18
+   }
+  ]
+ },
+ "10": {
+  "perso": "LINA",
+  "texte": "Un jour, il ne viendra plus. Et personne ne sait ce qui se passera.",
+  "duree": 3.157914,
+  "mots": [
+   {
+    "mot": "Un",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "jour,",
+    "debut": 0.209,
+    "fin": 0.488
+   },
+   {
+    "mot": "il",
+    "debut": 0.557,
+    "fin": 0.639
+   },
+   {
+    "mot": "ne",
+    "debut": 0.708,
+    "fin": 0.766
+   },
+   {
+    "mot": "viendra",
+    "debut": 0.801,
+    "fin": 1.068
+   },
+   {
+    "mot": "plus.",
+    "debut": 1.115,
+    "fin": 1.324
+   },
+   {
+    "mot": "Et",
+    "debut": 1.451,
+    "fin": 1.556
+   },
+   {
+    "mot": "personne",
+    "debut": 1.591,
+    "fin": 1.916
+   },
+   {
+    "mot": "ne",
+    "debut": 1.939,
+    "fin": 2.009
+   },
+   {
+    "mot": "sait",
+    "debut": 2.055,
+    "fin": 2.194
+   },
+   {
+    "mot": "ce",
+    "debut": 2.218,
+    "fin": 2.287
+   },
+   {
+    "mot": "qui",
+    "debut": 2.31,
+    "fin": 2.415
+   },
+   {
+    "mot": "se",
+    "debut": 2.45,
+    "fin": 2.508
+   },
+   {
+    "mot": "passera.",
+    "debut": 2.543,
+    "fin": 3.158
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Elle avait raison. Un matin, à huit heures, l'œil n'est pas venu. Ni le lendemain. Ni la semaine d'après.",
+  "duree": 7.012426,
+  "mots": [
+   {
+    "mot": "Elle",
+    "debut": 0.0,
+    "fin": 0.267
+   },
+   {
+    "mot": "avait",
+    "debut": 0.29,
+    "fin": 0.488
+   },
+   {
+    "mot": "raison.",
+    "debut": 0.534,
+    "fin": 0.987
+   },
+   {
+    "mot": "Un",
+    "debut": 1.416,
+    "fin": 1.579
+   },
+   {
+    "mot": "matin,",
+    "debut": 1.614,
+    "fin": 2.055
+   },
+   {
+    "mot": "à",
+    "debut": 2.183,
+    "fin": 2.229
+   },
+   {
+    "mot": "huit",
+    "debut": 2.322,
+    "fin": 2.543
+   },
+   {
+    "mot": "heures,",
+    "debut": 2.589,
+    "fin": 2.949
+   },
+   {
+    "mot": "l'œil",
+    "debut": 3.146,
+    "fin": 3.402
+   },
+   {
+    "mot": "n'est",
+    "debut": 3.448,
+    "fin": 3.576
+   },
+   {
+    "mot": "pas",
+    "debut": 3.611,
+    "fin": 3.762
+   },
+   {
+    "mot": "venu.",
+    "debut": 3.785,
+    "fin": 4.203
+   },
+   {
+    "mot": "Ni",
+    "debut": 4.563,
+    "fin": 4.748
+   },
+   {
+    "mot": "le",
+    "debut": 4.795,
+    "fin": 4.853
+   },
+   {
+    "mot": "lendemain.",
+    "debut": 4.899,
+    "fin": 5.445
+   },
+   {
+    "mot": "Ni",
+    "debut": 5.759,
+    "fin": 5.944
+   },
+   {
+    "mot": "la",
+    "debut": 5.991,
+    "fin": 6.06
+   },
+   {
+    "mot": "semaine",
+    "debut": 6.107,
+    "fin": 6.327
+   },
+   {
+    "mot": "d'après.",
+    "debut": 6.351,
+    "fin": 7.012
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Plus de flocons. L'eau est devenue verte. Les bulles du collège se sont arrêtées.",
+  "duree": 3.947392,
+  "mots": [
+   {
+    "mot": "Plus",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "de",
+    "debut": 0.255,
+    "fin": 0.313
+   },
+   {
+    "mot": "flocons.",
+    "debut": 0.348,
+    "fin": 0.731
+   },
+   {
+    "mot": "L'eau",
+    "debut": 1.01,
+    "fin": 1.207
+   },
+   {
+    "mot": "est",
+    "debut": 1.312,
+    "fin": 1.393
+   },
+   {
+    "mot": "devenue",
+    "debut": 1.428,
+    "fin": 1.707
+   },
+   {
+    "mot": "verte.",
+    "debut": 1.741,
+    "fin": 2.171
+   },
+   {
+    "mot": "Les",
+    "debut": 2.322,
+    "fin": 2.45
+   },
+   {
+    "mot": "bulles",
+    "debut": 2.485,
+    "fin": 2.74
+   },
+   {
+    "mot": "du",
+    "debut": 2.763,
+    "fin": 2.821
+   },
+   {
+    "mot": "collège",
+    "debut": 2.856,
+    "fin": 3.146
+   },
+   {
+    "mot": "se",
+    "debut": 3.17,
+    "fin": 3.228
+   },
+   {
+    "mot": "sont",
+    "debut": 3.262,
+    "fin": 3.379
+   },
+   {
+    "mot": "arrêtées.",
+    "debut": 3.413,
+    "fin": 3.947
+   }
+  ]
+ },
+ "13": {
+  "perso": "MAIRE",
+  "texte": "Restez calmes ! L'œil reviendra ! Il revient toujours !",
+  "duree": 4.179592,
+  "mots": [
+   {
+    "mot": "Restez",
+    "debut": 0.0,
+    "fin": 0.43
+   },
+   {
+    "mot": "calmes",
+    "debut": 0.464,
+    "fin": 0.94
+   },
+   {
+    "mot": "!",
+    "debut": 0.975,
+    "fin": 1.045
+   },
+   {
+    "mot": "L'œil",
+    "debut": 1.335,
+    "fin": 1.649
+   },
+   {
+    "mot": "reviendra",
+    "debut": 1.707,
+    "fin": 2.322
+   },
+   {
+    "mot": "!",
+    "debut": 2.485,
+    "fin": 2.566
+   },
+   {
+    "mot": "Il",
+    "debut": 2.752,
+    "fin": 2.902
+   },
+   {
+    "mot": "revient",
+    "debut": 2.984,
+    "fin": 3.309
+   },
+   {
+    "mot": "toujours",
+    "debut": 3.344,
+    "fin": 3.866
+   },
+   {
+    "mot": "!",
+    "debut": 3.913,
+    "fin": 4.18
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "Mais l'eau baissait. Chaque jour, un étage de plus sortait de l'eau. Le château du maire était déjà à sec.",
+  "duree": 5.712109,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "l'eau",
+    "debut": 0.174,
+    "fin": 0.325
+   },
+   {
+    "mot": "baissait.",
+    "debut": 0.372,
+    "fin": 0.789
+   },
+   {
+    "mot": "Chaque",
+    "debut": 1.173,
+    "fin": 1.416
+   },
+   {
+    "mot": "jour,",
+    "debut": 1.44,
+    "fin": 1.765
+   },
+   {
+    "mot": "un",
+    "debut": 1.869,
+    "fin": 1.985
+   },
+   {
+    "mot": "étage",
+    "debut": 2.09,
+    "fin": 2.334
+   },
+   {
+    "mot": "de",
+    "debut": 2.368,
+    "fin": 2.438
+   },
+   {
+    "mot": "plus",
+    "debut": 2.473,
+    "fin": 2.67
+   },
+   {
+    "mot": "sortait",
+    "debut": 2.728,
+    "fin": 3.053
+   },
+   {
+    "mot": "de",
+    "debut": 3.088,
+    "fin": 3.158
+   },
+   {
+    "mot": "l'eau.",
+    "debut": 3.193,
+    "fin": 3.471
+   },
+   {
+    "mot": "Le",
+    "debut": 3.622,
+    "fin": 3.75
+   },
+   {
+    "mot": "château",
+    "debut": 3.785,
+    "fin": 4.017
+   },
+   {
+    "mot": "du",
+    "debut": 4.052,
+    "fin": 4.122
+   },
+   {
+    "mot": "maire",
+    "debut": 4.168,
+    "fin": 4.377
+   },
+   {
+    "mot": "était",
+    "debut": 4.4,
+    "fin": 4.632
+   },
+   {
+    "mot": "déjà",
+    "debut": 4.667,
+    "fin": 4.957
+   },
+   {
+    "mot": "à",
+    "debut": 5.016,
+    "fin": 5.074
+   },
+   {
+    "mot": "sec.",
+    "debut": 5.178,
+    "fin": 5.712
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Les escargots ont arrêté de nettoyer. Les vitres sont devenues opaques. On ne voyait plus rien du dehors.",
+  "duree": 4.96907,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "escargots",
+    "debut": 0.209,
+    "fin": 0.662
+   },
+   {
+    "mot": "ont",
+    "debut": 0.697,
+    "fin": 0.813
+   },
+   {
+    "mot": "arrêté",
+    "debut": 0.848,
+    "fin": 1.103
+   },
+   {
+    "mot": "de",
+    "debut": 1.138,
+    "fin": 1.196
+   },
+   {
+    "mot": "nettoyer.",
+    "debut": 1.219,
+    "fin": 1.73
+   },
+   {
+    "mot": "Les",
+    "debut": 1.881,
+    "fin": 1.997
+   },
+   {
+    "mot": "vitres",
+    "debut": 2.02,
+    "fin": 2.334
+   },
+   {
+    "mot": "sont",
+    "debut": 2.357,
+    "fin": 2.485
+   },
+   {
+    "mot": "devenues",
+    "debut": 2.519,
+    "fin": 2.81
+   },
+   {
+    "mot": "opaques.",
+    "debut": 2.856,
+    "fin": 3.274
+   },
+   {
+    "mot": "On",
+    "debut": 3.379,
+    "fin": 3.495
+   },
+   {
+    "mot": "ne",
+    "debut": 3.518,
+    "fin": 3.564
+   },
+   {
+    "mot": "voyait",
+    "debut": 3.599,
+    "fin": 3.808
+   },
+   {
+    "mot": "plus",
+    "debut": 3.843,
+    "fin": 4.005
+   },
+   {
+    "mot": "rien",
+    "debut": 4.029,
+    "fin": 4.249
+   },
+   {
+    "mot": "du",
+    "debut": 4.284,
+    "fin": 4.365
+   },
+   {
+    "mot": "dehors.",
+    "debut": 4.4,
+    "fin": 4.969
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Alors Lina et moi, on a fait ce que personne n'avait jamais fait. On a escaladé la vitre.",
+  "duree": 4.690431,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.36
+   },
+   {
+    "mot": "Lina",
+    "debut": 0.43,
+    "fin": 0.697
+   },
+   {
+    "mot": "et",
+    "debut": 0.743,
+    "fin": 0.789
+   },
+   {
+    "mot": "moi,",
+    "debut": 0.813,
+    "fin": 1.103
+   },
+   {
+    "mot": "on",
+    "debut": 1.207,
+    "fin": 1.335
+   },
+   {
+    "mot": "a",
+    "debut": 1.405,
+    "fin": 1.428
+   },
+   {
+    "mot": "fait",
+    "debut": 1.498,
+    "fin": 1.637
+   },
+   {
+    "mot": "ce",
+    "debut": 1.66,
+    "fin": 1.73
+   },
+   {
+    "mot": "que",
+    "debut": 1.776,
+    "fin": 1.869
+   },
+   {
+    "mot": "personne",
+    "debut": 1.939,
+    "fin": 2.345
+   },
+   {
+    "mot": "n'avait",
+    "debut": 2.38,
+    "fin": 2.577
+   },
+   {
+    "mot": "jamais",
+    "debut": 2.682,
+    "fin": 2.972
+   },
+   {
+    "mot": "fait.",
+    "debut": 3.007,
+    "fin": 3.251
+   },
+   {
+    "mot": "On",
+    "debut": 3.437,
+    "fin": 3.553
+   },
+   {
+    "mot": "a",
+    "debut": 3.599,
+    "fin": 3.622
+   },
+   {
+    "mot": "escaladé",
+    "debut": 3.68,
+    "fin": 4.122
+   },
+   {
+    "mot": "la",
+    "debut": 4.145,
+    "fin": 4.203
+   },
+   {
+    "mot": "vitre.",
+    "debut": 4.238,
+    "fin": 4.69
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Mille mètres de verre glissant. Bernard nous a portés jusqu'au milieu. Après, on a grimpé à mains nues.",
+  "duree": 5.29415,
+  "mots": [
+   {
+    "mot": "Mille",
+    "debut": 0.0,
+    "fin": 0.267
+   },
+   {
+    "mot": "mètres",
+    "debut": 0.302,
+    "fin": 0.569
+   },
+   {
+    "mot": "de",
+    "debut": 0.592,
+    "fin": 0.662
+   },
+   {
+    "mot": "verre",
+    "debut": 0.708,
+    "fin": 0.882
+   },
+   {
+    "mot": "glissant.",
+    "debut": 0.906,
+    "fin": 1.393
+   },
+   {
+    "mot": "Bernard",
+    "debut": 1.776,
+    "fin": 2.125
+   },
+   {
+    "mot": "nous",
+    "debut": 2.148,
+    "fin": 2.252
+   },
+   {
+    "mot": "a",
+    "debut": 2.31,
+    "fin": 2.334
+   },
+   {
+    "mot": "portés",
+    "debut": 2.368,
+    "fin": 2.589
+   },
+   {
+    "mot": "jusqu'au",
+    "debut": 2.612,
+    "fin": 2.879
+   },
+   {
+    "mot": "milieu.",
+    "debut": 2.914,
+    "fin": 3.32
+   },
+   {
+    "mot": "Après,",
+    "debut": 3.425,
+    "fin": 3.889
+   },
+   {
+    "mot": "on",
+    "debut": 3.947,
+    "fin": 4.04
+   },
+   {
+    "mot": "a",
+    "debut": 4.122,
+    "fin": 4.145
+   },
+   {
+    "mot": "grimpé",
+    "debut": 4.191,
+    "fin": 4.505
+   },
+   {
+    "mot": "à",
+    "debut": 4.551,
+    "fin": 4.574
+   },
+   {
+    "mot": "mains",
+    "debut": 4.621,
+    "fin": 4.783
+   },
+   {
+    "mot": "nues.",
+    "debut": 4.807,
+    "fin": 5.294
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "Et en haut, on est sortis de l'eau. Pour la première fois de notre vie.",
+  "duree": 3.575873,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "en",
+    "debut": 0.163,
+    "fin": 0.244
+   },
+   {
+    "mot": "haut,",
+    "debut": 0.29,
+    "fin": 0.557
+   },
+   {
+    "mot": "on",
+    "debut": 0.639,
+    "fin": 0.778
+   },
+   {
+    "mot": "est",
+    "debut": 0.848,
+    "fin": 0.917
+   },
+   {
+    "mot": "sortis",
+    "debut": 0.964,
+    "fin": 1.324
+   },
+   {
+    "mot": "de",
+    "debut": 1.358,
+    "fin": 1.428
+   },
+   {
+    "mot": "l'eau.",
+    "debut": 1.463,
+    "fin": 1.695
+   },
+   {
+    "mot": "Pour",
+    "debut": 1.846,
+    "fin": 2.009
+   },
+   {
+    "mot": "la",
+    "debut": 2.043,
+    "fin": 2.125
+   },
+   {
+    "mot": "première",
+    "debut": 2.171,
+    "fin": 2.577
+   },
+   {
+    "mot": "fois",
+    "debut": 2.612,
+    "fin": 2.775
+   },
+   {
+    "mot": "de",
+    "debut": 2.798,
+    "fin": 2.868
+   },
+   {
+    "mot": "notre",
+    "debut": 2.902,
+    "fin": 3.135
+   },
+   {
+    "mot": "vie.",
+    "debut": 3.17,
+    "fin": 3.576
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "On s'est assis au bord, les jambes dans le vide. Le monde était sec, froid, et silencieux. Lina me serrait la main.",
+  "duree": 6.176508,
+  "mots": [
+   {
+    "mot": "On",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "s'est",
+    "debut": 0.174,
+    "fin": 0.302
+   },
+   {
+    "mot": "assis",
+    "debut": 0.36,
+    "fin": 0.546
+   },
+   {
+    "mot": "au",
+    "debut": 0.569,
+    "fin": 0.639
+   },
+   {
+    "mot": "bord,",
+    "debut": 0.673,
+    "fin": 1.022
+   },
+   {
+    "mot": "les",
+    "debut": 1.126,
+    "fin": 1.231
+   },
+   {
+    "mot": "jambes",
+    "debut": 1.265,
+    "fin": 1.533
+   },
+   {
+    "mot": "dans",
+    "debut": 1.556,
+    "fin": 1.66
+   },
+   {
+    "mot": "le",
+    "debut": 1.683,
+    "fin": 1.741
+   },
+   {
+    "mot": "vide.",
+    "debut": 1.776,
+    "fin": 2.125
+   },
+   {
+    "mot": "Le",
+    "debut": 2.334,
+    "fin": 2.426
+   },
+   {
+    "mot": "monde",
+    "debut": 2.461,
+    "fin": 2.647
+   },
+   {
+    "mot": "était",
+    "debut": 2.67,
+    "fin": 2.833
+   },
+   {
+    "mot": "sec,",
+    "debut": 2.868,
+    "fin": 3.297
+   },
+   {
+    "mot": "froid,",
+    "debut": 3.425,
+    "fin": 3.808
+   },
+   {
+    "mot": "et",
+    "debut": 3.936,
+    "fin": 4.04
+   },
+   {
+    "mot": "silencieux.",
+    "debut": 4.075,
+    "fin": 4.632
+   },
+   {
+    "mot": "Lina",
+    "debut": 5.016,
+    "fin": 5.271
+   },
+   {
+    "mot": "me",
+    "debut": 5.329,
+    "fin": 5.387
+   },
+   {
+    "mot": "serrait",
+    "debut": 5.445,
+    "fin": 5.666
+   },
+   {
+    "mot": "la",
+    "debut": 5.689,
+    "fin": 5.747
+   },
+   {
+    "mot": "main.",
+    "debut": 5.793,
+    "fin": 6.177
+   }
+  ]
+ },
+ "20": {
+  "perso": "NARR",
+  "texte": "Dehors, il y avait une chambre d'enfant. Immense. Et sur le lit, un garçon. Malade.",
+  "duree": 6.455147,
+  "mots": [
+   {
+    "mot": "Dehors,",
+    "debut": 0.0,
+    "fin": 0.499
+   },
+   {
+    "mot": "il",
+    "debut": 0.569,
+    "fin": 0.697
+   },
+   {
+    "mot": "y",
+    "debut": 0.743,
+    "fin": 0.766
+   },
+   {
+    "mot": "avait",
+    "debut": 0.789,
+    "fin": 0.964
+   },
+   {
+    "mot": "une",
+    "debut": 1.057,
+    "fin": 1.138
+   },
+   {
+    "mot": "chambre",
+    "debut": 1.173,
+    "fin": 1.486
+   },
+   {
+    "mot": "d'enfant.",
+    "debut": 1.521,
+    "fin": 2.02
+   },
+   {
+    "mot": "Immense.",
+    "debut": 2.287,
+    "fin": 3.111
+   },
+   {
+    "mot": "Et",
+    "debut": 3.379,
+    "fin": 3.553
+   },
+   {
+    "mot": "sur",
+    "debut": 3.587,
+    "fin": 3.75
+   },
+   {
+    "mot": "le",
+    "debut": 3.785,
+    "fin": 3.855
+   },
+   {
+    "mot": "lit,",
+    "debut": 3.901,
+    "fin": 4.261
+   },
+   {
+    "mot": "un",
+    "debut": 4.4,
+    "fin": 4.528
+   },
+   {
+    "mot": "garçon.",
+    "debut": 4.574,
+    "fin": 5.12
+   },
+   {
+    "mot": "Malade.",
+    "debut": 5.608,
+    "fin": 6.455
+   }
+  ]
+ },
+ "21": {
+  "perso": "NARR",
+  "texte": "À côté de lui, des dessins. Des centaines. Notre ville. Nos maisons. Bernard. Et moi, en train de faire coucou.",
+  "duree": 6.083628,
+  "mots": [
+   {
+    "mot": "À",
+    "debut": 0.0,
+    "fin": 0.093
+   },
+   {
+    "mot": "côté",
+    "debut": 0.151,
+    "fin": 0.348
+   },
+   {
+    "mot": "de",
+    "debut": 0.383,
+    "fin": 0.441
+   },
+   {
+    "mot": "lui,",
+    "debut": 0.464,
+    "fin": 0.731
+   },
+   {
+    "mot": "des",
+    "debut": 0.882,
+    "fin": 0.987
+   },
+   {
+    "mot": "dessins.",
+    "debut": 1.022,
+    "fin": 1.358
+   },
+   {
+    "mot": "Des",
+    "debut": 1.463,
+    "fin": 1.614
+   },
+   {
+    "mot": "centaines.",
+    "debut": 1.649,
+    "fin": 2.171
+   },
+   {
+    "mot": "Notre",
+    "debut": 2.322,
+    "fin": 2.577
+   },
+   {
+    "mot": "ville.",
+    "debut": 2.624,
+    "fin": 2.961
+   },
+   {
+    "mot": "Nos",
+    "debut": 3.065,
+    "fin": 3.193
+   },
+   {
+    "mot": "maisons.",
+    "debut": 3.216,
+    "fin": 3.622
+   },
+   {
+    "mot": "Bernard.",
+    "debut": 3.773,
+    "fin": 4.331
+   },
+   {
+    "mot": "Et",
+    "debut": 4.481,
+    "fin": 4.598
+   },
+   {
+    "mot": "moi,",
+    "debut": 4.632,
+    "fin": 4.888
+   },
+   {
+    "mot": "en",
+    "debut": 4.923,
+    "fin": 5.05
+   },
+   {
+    "mot": "train",
+    "debut": 5.085,
+    "fin": 5.236
+   },
+   {
+    "mot": "de",
+    "debut": 5.259,
+    "fin": 5.306
+   },
+   {
+    "mot": "faire",
+    "debut": 5.341,
+    "fin": 5.503
+   },
+   {
+    "mot": "coucou.",
+    "debut": 5.526,
+    "fin": 6.084
+   }
+  ]
+ },
+ "22": {
+  "perso": "NARR",
+  "texte": "C'était lui, l'œil. Tous les matins, avant l'école, il venait nous regarder. Et il nous dessinait.",
+  "duree": 6.780227,
+  "mots": [
+   {
+    "mot": "C'était",
+    "debut": 0.0,
+    "fin": 0.395
+   },
+   {
+    "mot": "lui,",
+    "debut": 0.441,
+    "fin": 0.906
+   },
+   {
+    "mot": "l'œil.",
+    "debut": 1.138,
+    "fin": 1.695
+   },
+   {
+    "mot": "Tous",
+    "debut": 2.264,
+    "fin": 2.473
+   },
+   {
+    "mot": "les",
+    "debut": 2.496,
+    "fin": 2.577
+   },
+   {
+    "mot": "matins,",
+    "debut": 2.601,
+    "fin": 3.123
+   },
+   {
+    "mot": "avant",
+    "debut": 3.193,
+    "fin": 3.483
+   },
+   {
+    "mot": "l'école,",
+    "debut": 3.506,
+    "fin": 4.052
+   },
+   {
+    "mot": "il",
+    "debut": 4.133,
+    "fin": 4.284
+   },
+   {
+    "mot": "venait",
+    "debut": 4.412,
+    "fin": 4.644
+   },
+   {
+    "mot": "nous",
+    "debut": 4.667,
+    "fin": 4.772
+   },
+   {
+    "mot": "regarder.",
+    "debut": 4.795,
+    "fin": 5.433
+   },
+   {
+    "mot": "Et",
+    "debut": 5.573,
+    "fin": 5.712
+   },
+   {
+    "mot": "il",
+    "debut": 5.747,
+    "fin": 5.793
+   },
+   {
+    "mot": "nous",
+    "debut": 5.863,
+    "fin": 5.991
+   },
+   {
+    "mot": "dessinait.",
+    "debut": 6.026,
+    "fin": 6.78
+   }
+  ]
+ },
+ "23": {
+  "perso": "LINA",
+  "texte": "Il ne nous surveillait pas. Il nous aimait.",
+  "duree": 2.321995,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "ne",
+    "debut": 0.209,
+    "fin": 0.267
+   },
+   {
+    "mot": "nous",
+    "debut": 0.337,
+    "fin": 0.476
+   },
+   {
+    "mot": "surveillait",
+    "debut": 0.499,
+    "fin": 0.998
+   },
+   {
+    "mot": "pas.",
+    "debut": 1.045,
+    "fin": 1.289
+   },
+   {
+    "mot": "Il",
+    "debut": 1.335,
+    "fin": 1.463
+   },
+   {
+    "mot": "nous",
+    "debut": 1.533,
+    "fin": 1.683
+   },
+   {
+    "mot": "aimait.",
+    "debut": 1.753,
+    "fin": 2.322
+   }
+  ]
+ },
+ "24": {
+  "perso": "NARR",
+  "texte": "On a poussé de toutes nos forces le pot de nourriture jusqu'au bord. Il est tombé. Pluie de flocons sur toute la ville.",
+  "duree": 5.433469,
+  "mots": [
+   {
+    "mot": "On",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "a",
+    "debut": 0.232,
+    "fin": 0.255
+   },
+   {
+    "mot": "poussé",
+    "debut": 0.313,
+    "fin": 0.557
+   },
+   {
+    "mot": "de",
+    "debut": 0.592,
+    "fin": 0.65
+   },
+   {
+    "mot": "toutes",
+    "debut": 0.72,
+    "fin": 0.929
+   },
+   {
+    "mot": "nos",
+    "debut": 0.952,
+    "fin": 1.033
+   },
+   {
+    "mot": "forces",
+    "debut": 1.068,
+    "fin": 1.335
+   },
+   {
+    "mot": "le",
+    "debut": 1.358,
+    "fin": 1.428
+   },
+   {
+    "mot": "pot",
+    "debut": 1.463,
+    "fin": 1.567
+   },
+   {
+    "mot": "de",
+    "debut": 1.591,
+    "fin": 1.649
+   },
+   {
+    "mot": "nourriture",
+    "debut": 1.683,
+    "fin": 2.067
+   },
+   {
+    "mot": "jusqu'au",
+    "debut": 2.101,
+    "fin": 2.461
+   },
+   {
+    "mot": "bord.",
+    "debut": 2.496,
+    "fin": 2.81
+   },
+   {
+    "mot": "Il",
+    "debut": 2.961,
+    "fin": 3.077
+   },
+   {
+    "mot": "est",
+    "debut": 3.123,
+    "fin": 3.193
+   },
+   {
+    "mot": "tombé.",
+    "debut": 3.228,
+    "fin": 3.611
+   },
+   {
+    "mot": "Pluie",
+    "debut": 3.762,
+    "fin": 4.029
+   },
+   {
+    "mot": "de",
+    "debut": 4.052,
+    "fin": 4.122
+   },
+   {
+    "mot": "flocons",
+    "debut": 4.156,
+    "fin": 4.493
+   },
+   {
+    "mot": "sur",
+    "debut": 4.516,
+    "fin": 4.656
+   },
+   {
+    "mot": "toute",
+    "debut": 4.714,
+    "fin": 4.888
+   },
+   {
+    "mot": "la",
+    "debut": 4.923,
+    "fin": 4.981
+   },
+   {
+    "mot": "ville.",
+    "debut": 5.016,
+    "fin": 5.433
+   }
+  ]
+ },
+ "25": {
+  "perso": "NARR",
+  "texte": "Puis Lina a pris un crayon plus grand qu'elle. Et elle a écrit sur son dessin : guéris vite. On t'attend.",
+  "duree": 5.804989,
+  "mots": [
+   {
+    "mot": "Puis",
+    "debut": 0.0,
+    "fin": 0.348
+   },
+   {
+    "mot": "Lina",
+    "debut": 0.592,
+    "fin": 0.871
+   },
+   {
+    "mot": "a",
+    "debut": 0.917,
+    "fin": 0.94
+   },
+   {
+    "mot": "pris",
+    "debut": 0.975,
+    "fin": 1.149
+   },
+   {
+    "mot": "un",
+    "debut": 1.173,
+    "fin": 1.219
+   },
+   {
+    "mot": "crayon",
+    "debut": 1.254,
+    "fin": 1.509
+   },
+   {
+    "mot": "plus",
+    "debut": 1.544,
+    "fin": 1.707
+   },
+   {
+    "mot": "grand",
+    "debut": 1.73,
+    "fin": 1.869
+   },
+   {
+    "mot": "qu'elle.",
+    "debut": 1.904,
+    "fin": 2.252
+   },
+   {
+    "mot": "Et",
+    "debut": 2.589,
+    "fin": 2.728
+   },
+   {
+    "mot": "elle",
+    "debut": 2.752,
+    "fin": 2.868
+   },
+   {
+    "mot": "a",
+    "debut": 2.891,
+    "fin": 2.926
+   },
+   {
+    "mot": "écrit",
+    "debut": 2.961,
+    "fin": 3.17
+   },
+   {
+    "mot": "sur",
+    "debut": 3.204,
+    "fin": 3.32
+   },
+   {
+    "mot": "son",
+    "debut": 3.355,
+    "fin": 3.46
+   },
+   {
+    "mot": "dessin",
+    "debut": 3.495,
+    "fin": 3.75
+   },
+   {
+    "mot": ":",
+    "debut": 3.855,
+    "fin": 3.924
+   },
+   {
+    "mot": "guéris",
+    "debut": 4.203,
+    "fin": 4.505
+   },
+   {
+    "mot": "vite.",
+    "debut": 4.54,
+    "fin": 4.923
+   },
+   {
+    "mot": "On",
+    "debut": 5.108,
+    "fin": 5.224
+   },
+   {
+    "mot": "t'attend.",
+    "debut": 5.271,
+    "fin": 5.805
+   }
+  ]
+ },
+ "26": {
+  "perso": "NARR",
+  "texte": "Le garçon s'est réveillé. Il nous a vus, minuscules, sur le bord de son aquarium. Et pour la première fois depuis des semaines, il a ri.",
+  "duree": 6.640907,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "garçon",
+    "debut": 0.139,
+    "fin": 0.372
+   },
+   {
+    "mot": "s'est",
+    "debut": 0.406,
+    "fin": 0.534
+   },
+   {
+    "mot": "réveillé.",
+    "debut": 0.569,
+    "fin": 1.022
+   },
+   {
+    "mot": "Il",
+    "debut": 1.08,
+    "fin": 1.184
+   },
+   {
+    "mot": "nous",
+    "debut": 1.231,
+    "fin": 1.347
+   },
+   {
+    "mot": "a",
+    "debut": 1.405,
+    "fin": 1.428
+   },
+   {
+    "mot": "vus,",
+    "debut": 1.474,
+    "fin": 1.73
+   },
+   {
+    "mot": "minuscules,",
+    "debut": 1.834,
+    "fin": 2.461
+   },
+   {
+    "mot": "sur",
+    "debut": 2.577,
+    "fin": 2.705
+   },
+   {
+    "mot": "le",
+    "debut": 2.728,
+    "fin": 2.798
+   },
+   {
+    "mot": "bord",
+    "debut": 2.844,
+    "fin": 3.007
+   },
+   {
+    "mot": "de",
+    "debut": 3.03,
+    "fin": 3.088
+   },
+   {
+    "mot": "son",
+    "debut": 3.123,
+    "fin": 3.239
+   },
+   {
+    "mot": "aquarium.",
+    "debut": 3.286,
+    "fin": 3.738
+   },
+   {
+    "mot": "Et",
+    "debut": 3.889,
+    "fin": 3.994
+   },
+   {
+    "mot": "pour",
+    "debut": 4.029,
+    "fin": 4.145
+   },
+   {
+    "mot": "la",
+    "debut": 4.18,
+    "fin": 4.238
+   },
+   {
+    "mot": "première",
+    "debut": 4.284,
+    "fin": 4.598
+   },
+   {
+    "mot": "fois",
+    "debut": 4.632,
+    "fin": 4.83
+   },
+   {
+    "mot": "depuis",
+    "debut": 4.865,
+    "fin": 5.085
+   },
+   {
+    "mot": "des",
+    "debut": 5.12,
+    "fin": 5.259
+   },
+   {
+    "mot": "semaines,",
+    "debut": 5.294,
+    "fin": 5.724
+   },
+   {
+    "mot": "il",
+    "debut": 6.002,
+    "fin": 6.142
+   },
+   {
+    "mot": "a",
+    "debut": 6.2,
+    "fin": 6.223
+   },
+   {
+    "mot": "ri.",
+    "debut": 6.269,
+    "fin": 6.641
+   }
+  ]
+ },
+ "27": {
+  "perso": "NARR",
+  "texte": "Une semaine plus tard, à huit heures pile, l'œil est revenu. Et toute la ville lui a fait coucou. Même Lina.",
+  "duree": 6.919546,
+  "mots": [
+   {
+    "mot": "Une",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "semaine",
+    "debut": 0.255,
+    "fin": 0.499
+   },
+   {
+    "mot": "plus",
+    "debut": 0.534,
+    "fin": 0.662
+   },
+   {
+    "mot": "tard,",
+    "debut": 0.697,
+    "fin": 1.115
+   },
+   {
+    "mot": "à",
+    "debut": 1.254,
+    "fin": 1.335
+   },
+   {
+    "mot": "huit",
+    "debut": 1.44,
+    "fin": 1.66
+   },
+   {
+    "mot": "heures",
+    "debut": 1.695,
+    "fin": 1.858
+   },
+   {
+    "mot": "pile,",
+    "debut": 1.881,
+    "fin": 2.357
+   },
+   {
+    "mot": "l'œil",
+    "debut": 2.589,
+    "fin": 2.879
+   },
+   {
+    "mot": "est",
+    "debut": 3.007,
+    "fin": 3.146
+   },
+   {
+    "mot": "revenu.",
+    "debut": 3.181,
+    "fin": 3.669
+   },
+   {
+    "mot": "Et",
+    "debut": 4.017,
+    "fin": 4.168
+   },
+   {
+    "mot": "toute",
+    "debut": 4.214,
+    "fin": 4.412
+   },
+   {
+    "mot": "la",
+    "debut": 4.447,
+    "fin": 4.516
+   },
+   {
+    "mot": "ville",
+    "debut": 4.563,
+    "fin": 4.923
+   },
+   {
+    "mot": "lui",
+    "debut": 5.05,
+    "fin": 5.213
+   },
+   {
+    "mot": "a",
+    "debut": 5.236,
+    "fin": 5.259
+   },
+   {
+    "mot": "fait",
+    "debut": 5.317,
+    "fin": 5.433
+   },
+   {
+    "mot": "coucou.",
+    "debut": 5.457,
+    "fin": 5.944
+   },
+   {
+    "mot": "Même",
+    "debut": 6.072,
+    "fin": 6.339
+   },
+   {
+    "mot": "Lina.",
+    "debut": 6.362,
+    "fin": 6.92
+   }
+  ]
+ },
+ "28": {
+  "perso": "NARR",
+  "texte": "Le garçon a souri. Il a collé contre la vitre un dessin tout neuf. Un dessin de nous deux.",
+  "duree": 4.226032,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "garçon",
+    "debut": 0.163,
+    "fin": 0.43
+   },
+   {
+    "mot": "a",
+    "debut": 0.464,
+    "fin": 0.488
+   },
+   {
+    "mot": "souri.",
+    "debut": 0.534,
+    "fin": 0.871
+   },
+   {
+    "mot": "Il",
+    "debut": 0.975,
+    "fin": 1.115
+   },
+   {
+    "mot": "a",
+    "debut": 1.173,
+    "fin": 1.196
+   },
+   {
+    "mot": "collé",
+    "debut": 1.254,
+    "fin": 1.463
+   },
+   {
+    "mot": "contre",
+    "debut": 1.498,
+    "fin": 1.707
+   },
+   {
+    "mot": "la",
+    "debut": 1.73,
+    "fin": 1.8
+   },
+   {
+    "mot": "vitre",
+    "debut": 1.858,
+    "fin": 2.125
+   },
+   {
+    "mot": "un",
+    "debut": 2.159,
+    "fin": 2.264
+   },
+   {
+    "mot": "dessin",
+    "debut": 2.31,
+    "fin": 2.566
+   },
+   {
+    "mot": "tout",
+    "debut": 2.635,
+    "fin": 2.786
+   },
+   {
+    "mot": "neuf.",
+    "debut": 2.81,
+    "fin": 3.158
+   },
+   {
+    "mot": "Un",
+    "debut": 3.274,
+    "fin": 3.367
+   },
+   {
+    "mot": "dessin",
+    "debut": 3.402,
+    "fin": 3.646
+   },
+   {
+    "mot": "de",
+    "debut": 3.669,
+    "fin": 3.727
+   },
+   {
+    "mot": "nous",
+    "debut": 3.75,
+    "fin": 3.866
+   },
+   {
+    "mot": "deux.",
+    "debut": 3.889,
+    "fin": 4.226
+   }
+  ]
+ },
+ "29": {
+  "perso": "NARR",
+  "texte": "Mais derrière lui, dans le reflet de la fenêtre, on a vu un autre œil. Encore plus grand. Qui le regardait, lui.",
+  "duree": 7.616145,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "derrière",
+    "debut": 0.197,
+    "fin": 0.627
+   },
+   {
+    "mot": "lui,",
+    "debut": 0.65,
+    "fin": 0.975
+   },
+   {
+    "mot": "dans",
+    "debut": 1.068,
+    "fin": 1.265
+   },
+   {
+    "mot": "le",
+    "debut": 1.289,
+    "fin": 1.347
+   },
+   {
+    "mot": "reflet",
+    "debut": 1.428,
+    "fin": 1.811
+   },
+   {
+    "mot": "de",
+    "debut": 1.834,
+    "fin": 1.892
+   },
+   {
+    "mot": "la",
+    "debut": 1.927,
+    "fin": 1.985
+   },
+   {
+    "mot": "fenêtre,",
+    "debut": 2.055,
+    "fin": 2.566
+   },
+   {
+    "mot": "on",
+    "debut": 2.833,
+    "fin": 2.972
+   },
+   {
+    "mot": "a",
+    "debut": 3.053,
+    "fin": 3.077
+   },
+   {
+    "mot": "vu",
+    "debut": 3.146,
+    "fin": 3.32
+   },
+   {
+    "mot": "un",
+    "debut": 3.355,
+    "fin": 3.413
+   },
+   {
+    "mot": "autre",
+    "debut": 3.506,
+    "fin": 3.738
+   },
+   {
+    "mot": "œil.",
+    "debut": 3.843,
+    "fin": 4.11
+   },
+   {
+    "mot": "Encore",
+    "debut": 4.272,
+    "fin": 4.807
+   },
+   {
+    "mot": "plus",
+    "debut": 4.83,
+    "fin": 5.027
+   },
+   {
+    "mot": "grand.",
+    "debut": 5.05,
+    "fin": 5.329
+   },
+   {
+    "mot": "Qui",
+    "debut": 5.596,
+    "fin": 5.84
+   },
+   {
+    "mot": "le",
+    "debut": 5.886,
+    "fin": 5.933
+   },
+   {
+    "mot": "regardait,",
+    "debut": 6.002,
+    "fin": 6.606
+   },
+   {
+    "mot": "lui.",
+    "debut": 7.036,
+    "fin": 7.616
+   }
+  ]
+ },
+ "30": {
+  "perso": "NARR",
+  "texte": "Et toi, tu crois qu'on est observés ? Dis-le en commentaire.",
+  "duree": 2.879274,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.151,
+    "fin": 0.372
+   },
+   {
+    "mot": "tu",
+    "debut": 0.453,
+    "fin": 0.569
+   },
+   {
+    "mot": "crois",
+    "debut": 0.615,
+    "fin": 0.789
+   },
+   {
+    "mot": "qu'on",
+    "debut": 0.813,
+    "fin": 0.94
+   },
+   {
+    "mot": "est",
+    "debut": 0.998,
+    "fin": 1.08
+   },
+   {
+    "mot": "observés",
+    "debut": 1.126,
+    "fin": 1.602
+   },
+   {
+    "mot": "?",
+    "debut": 1.625,
+    "fin": 1.649
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 1.834,
+    "fin": 2.067
+   },
+   {
+    "mot": "en",
+    "debut": 2.113,
+    "fin": 2.171
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.218,
+    "fin": 2.879
+   }
+  ]
+ }
+}

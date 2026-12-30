@@ -1,0 +1,124 @@
+{
+ "dossier": "assets/roblox/abs_19_mensonges_papa",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "[curious] Dans cette ville, au-dessus de la tête de tes parents, il y a le nombre de mensonges qu'ils t'ont dit. Et mon père en a deux cent quatorze."
+  ],
+  [
+   "02",
+   "NARR",
+   "La voisine en a trois. Elle a dit à son fils que le chien était parti vivre à la ferme."
+  ],
+  [
+   "03",
+   "NARR",
+   "[excited] Le père de Lucas en a mille. Lucas pense toujours que les brocolis font voler."
+  ],
+  [
+   "04",
+   "NARR",
+   "[sad] Moi, je ne parlais plus à mon père. Deux cent quatorze mensonges. Je ne croyais plus rien de ce qu'il disait."
+  ],
+  [
+   "05",
+   "PAPA",
+   "[warmly] Tout va bien, mon grand. Le travail se passe super bien."
+  ],
+  [
+   "06",
+   "NARR",
+   "[nervous] Ding. Deux cent quinze."
+  ],
+  [
+   "07",
+   "NARR",
+   "Alors j'ai décidé de trouver chaque mensonge. Un par un. J'ai fouillé ses tiroirs. Ses poches. Sa voiture."
+  ],
+  [
+   "08",
+   "NARR",
+   "[curious] Mensonge numéro un, trouvé dans un vieux carnet : le jour de ma naissance, il avait écrit « je ne suis pas inquiet ». J'étais né deux mois trop tôt."
+  ],
+  [
+   "09",
+   "NARR",
+   "Mensonge numéro quarante : « je n'ai pas faim ». Le soir où il n'y avait qu'une assiette. La mienne."
+  ],
+  [
+   "10",
+   "NARR",
+   "[sad] Mensonge cent : « le père Noël a oublié la console ». Sur son relevé de banque, ce mois-là : zéro euro."
+  ],
+  [
+   "11",
+   "NARR",
+   "[sad] [softly] Mensonge cent quatre-vingts : « ta mère reviendra bientôt »."
+  ],
+  [
+   "12",
+   "NARR",
+   "[whispers] J'ai arrêté de lire. Tous ses mensonges… c'était pour moi."
+  ],
+  [
+   "13",
+   "NARR",
+   "[nervous] Mais il en restait un. Le deux cent quinzième. Celui de ce matin. « Le travail se passe super bien. »"
+  ],
+  [
+   "14",
+   "NARR",
+   "Je suis allé à son usine. Elle était fermée. Une chaîne sur la porte. Une pancarte : « Liquidation »."
+  ],
+  [
+   "15",
+   "NARR",
+   "[gasps] Et je l'ai vu. Sur un banc, en face. En costume. Avec sa mallette. Il attendait que la journée passe. Pour rentrer à l'heure."
+  ],
+  [
+   "16",
+   "PAPA",
+   "[nervous] Qu'est-ce que tu fais là ? Tu devrais être au collège !"
+  ],
+  [
+   "17",
+   "NARR",
+   "[softly] Je me suis assis à côté de lui. Et pour la première fois… c'est moi qui ai menti."
+  ],
+  [
+   "18",
+   "NARR",
+   "[warmly] J'ai dit : « Je séchais. Je voulais passer la journée avec toi. »"
+  ],
+  [
+   "19",
+   "NARR",
+   "[gasps] Ding. Au-dessus de MA tête. Un. Mon premier mensonge."
+  ],
+  [
+   "20",
+   "PAPA",
+   "[crying softly] Tu mens très mal. Comme moi."
+  ],
+  [
+   "21",
+   "NARR",
+   "[softly] On a passé la journée sur ce banc. À se dire la vérité. Pour une fois. Son compteur n'a pas bougé."
+  ],
+  [
+   "22",
+   "NARR",
+   "[curious] Et toi, au-dessus de tes parents, il y en aurait combien ? Et combien pour toi ? Dis-le en commentaire."
+  ]
+ ]
+}

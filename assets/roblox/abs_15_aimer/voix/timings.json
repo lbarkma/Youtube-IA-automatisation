@@ -1,0 +1,2317 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, au-dessus de ta tête, il y a le nombre de personnes qui t'aiment. Et mon grand-père, lui, a zéro.",
+  "duree": 5.804989,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "cette",
+    "debut": 0.221,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.395,
+    "fin": 0.731
+   },
+   {
+    "mot": "au-dessus",
+    "debut": 0.755,
+    "fin": 1.173
+   },
+   {
+    "mot": "de",
+    "debut": 1.196,
+    "fin": 1.254
+   },
+   {
+    "mot": "ta",
+    "debut": 1.3,
+    "fin": 1.37
+   },
+   {
+    "mot": "tête,",
+    "debut": 1.405,
+    "fin": 1.788
+   },
+   {
+    "mot": "il",
+    "debut": 1.904,
+    "fin": 2.043
+   },
+   {
+    "mot": "y",
+    "debut": 2.09,
+    "fin": 2.113
+   },
+   {
+    "mot": "a",
+    "debut": 2.136,
+    "fin": 2.159
+   },
+   {
+    "mot": "le",
+    "debut": 2.194,
+    "fin": 2.252
+   },
+   {
+    "mot": "nombre",
+    "debut": 2.287,
+    "fin": 2.519
+   },
+   {
+    "mot": "de",
+    "debut": 2.554,
+    "fin": 2.612
+   },
+   {
+    "mot": "personnes",
+    "debut": 2.647,
+    "fin": 2.984
+   },
+   {
+    "mot": "qui",
+    "debut": 3.007,
+    "fin": 3.1
+   },
+   {
+    "mot": "t'aiment.",
+    "debut": 3.146,
+    "fin": 3.448
+   },
+   {
+    "mot": "Et",
+    "debut": 3.599,
+    "fin": 3.692
+   },
+   {
+    "mot": "mon",
+    "debut": 3.727,
+    "fin": 3.82
+   },
+   {
+    "mot": "grand-père,",
+    "debut": 3.855,
+    "fin": 4.4
+   },
+   {
+    "mot": "lui,",
+    "debut": 4.551,
+    "fin": 4.934
+   },
+   {
+    "mot": "a",
+    "debut": 5.05,
+    "fin": 5.108
+   },
+   {
+    "mot": "zéro.",
+    "debut": 5.213,
+    "fin": 5.805
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Le boulanger en a trois mille quatre cents. Il met un croissant gratuit dans chaque sac.",
+  "duree": 3.900952,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "boulanger",
+    "debut": 0.151,
+    "fin": 0.546
+   },
+   {
+    "mot": "en",
+    "debut": 0.58,
+    "fin": 0.65
+   },
+   {
+    "mot": "a",
+    "debut": 0.72,
+    "fin": 0.743
+   },
+   {
+    "mot": "trois",
+    "debut": 0.801,
+    "fin": 1.01
+   },
+   {
+    "mot": "mille",
+    "debut": 1.045,
+    "fin": 1.196
+   },
+   {
+    "mot": "quatre",
+    "debut": 1.219,
+    "fin": 1.451
+   },
+   {
+    "mot": "cents.",
+    "debut": 1.498,
+    "fin": 1.73
+   },
+   {
+    "mot": "Il",
+    "debut": 1.916,
+    "fin": 2.032
+   },
+   {
+    "mot": "met",
+    "debut": 2.067,
+    "fin": 2.159
+   },
+   {
+    "mot": "un",
+    "debut": 2.194,
+    "fin": 2.241
+   },
+   {
+    "mot": "croissant",
+    "debut": 2.276,
+    "fin": 2.577
+   },
+   {
+    "mot": "gratuit",
+    "debut": 2.601,
+    "fin": 2.984
+   },
+   {
+    "mot": "dans",
+    "debut": 3.007,
+    "fin": 3.123
+   },
+   {
+    "mot": "chaque",
+    "debut": 3.146,
+    "fin": 3.355
+   },
+   {
+    "mot": "sac.",
+    "debut": 3.379,
+    "fin": 3.901
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Le maire en a douze. Après trente ans de discours. Il porte une casquette très très grande.",
+  "duree": 4.690431,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "maire",
+    "debut": 0.174,
+    "fin": 0.418
+   },
+   {
+    "mot": "en",
+    "debut": 0.441,
+    "fin": 0.534
+   },
+   {
+    "mot": "a",
+    "debut": 0.592,
+    "fin": 0.615
+   },
+   {
+    "mot": "douze.",
+    "debut": 0.662,
+    "fin": 1.057
+   },
+   {
+    "mot": "Après",
+    "debut": 1.265,
+    "fin": 1.533
+   },
+   {
+    "mot": "trente",
+    "debut": 1.567,
+    "fin": 1.811
+   },
+   {
+    "mot": "ans",
+    "debut": 1.834,
+    "fin": 1.916
+   },
+   {
+    "mot": "de",
+    "debut": 1.939,
+    "fin": 1.997
+   },
+   {
+    "mot": "discours.",
+    "debut": 2.032,
+    "fin": 2.496
+   },
+   {
+    "mot": "Il",
+    "debut": 2.647,
+    "fin": 2.763
+   },
+   {
+    "mot": "porte",
+    "debut": 2.81,
+    "fin": 2.984
+   },
+   {
+    "mot": "une",
+    "debut": 3.007,
+    "fin": 3.088
+   },
+   {
+    "mot": "casquette",
+    "debut": 3.111,
+    "fin": 3.483
+   },
+   {
+    "mot": "très",
+    "debut": 3.587,
+    "fin": 3.913
+   },
+   {
+    "mot": "très",
+    "debut": 3.947,
+    "fin": 4.11
+   },
+   {
+    "mot": "grande.",
+    "debut": 4.133,
+    "fin": 4.69
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Un bébé qui vient de naître en a deux. Puis la famille arrive à la maternité. Dix. Vingt. Quarante-sept.",
+  "duree": 5.990748,
+  "mots": [
+   {
+    "mot": "Un",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "bébé",
+    "debut": 0.151,
+    "fin": 0.395
+   },
+   {
+    "mot": "qui",
+    "debut": 0.441,
+    "fin": 0.534
+   },
+   {
+    "mot": "vient",
+    "debut": 0.569,
+    "fin": 0.731
+   },
+   {
+    "mot": "de",
+    "debut": 0.755,
+    "fin": 0.824
+   },
+   {
+    "mot": "naître",
+    "debut": 0.871,
+    "fin": 1.126
+   },
+   {
+    "mot": "en",
+    "debut": 1.161,
+    "fin": 1.3
+   },
+   {
+    "mot": "a",
+    "debut": 1.37,
+    "fin": 1.393
+   },
+   {
+    "mot": "deux.",
+    "debut": 1.463,
+    "fin": 1.695
+   },
+   {
+    "mot": "Puis",
+    "debut": 1.881,
+    "fin": 2.206
+   },
+   {
+    "mot": "la",
+    "debut": 2.276,
+    "fin": 2.368
+   },
+   {
+    "mot": "famille",
+    "debut": 2.426,
+    "fin": 2.705
+   },
+   {
+    "mot": "arrive",
+    "debut": 2.74,
+    "fin": 3.088
+   },
+   {
+    "mot": "à",
+    "debut": 3.123,
+    "fin": 3.158
+   },
+   {
+    "mot": "la",
+    "debut": 3.204,
+    "fin": 3.262
+   },
+   {
+    "mot": "maternité.",
+    "debut": 3.297,
+    "fin": 3.889
+   },
+   {
+    "mot": "Dix.",
+    "debut": 4.075,
+    "fin": 4.574
+   },
+   {
+    "mot": "Vingt.",
+    "debut": 4.679,
+    "fin": 5.027
+   },
+   {
+    "mot": "Quarante-sept.",
+    "debut": 5.155,
+    "fin": 5.991
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Et quand deux amoureux se rencontrent, leurs compteurs font ding. En même temps. Toute la rue applaudit.",
+  "duree": 5.479909,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "quand",
+    "debut": 0.209,
+    "fin": 0.36
+   },
+   {
+    "mot": "deux",
+    "debut": 0.418,
+    "fin": 0.546
+   },
+   {
+    "mot": "amoureux",
+    "debut": 0.615,
+    "fin": 0.917
+   },
+   {
+    "mot": "se",
+    "debut": 0.952,
+    "fin": 1.033
+   },
+   {
+    "mot": "rencontrent,",
+    "debut": 1.08,
+    "fin": 1.591
+   },
+   {
+    "mot": "leurs",
+    "debut": 1.741,
+    "fin": 1.916
+   },
+   {
+    "mot": "compteurs",
+    "debut": 1.939,
+    "fin": 2.334
+   },
+   {
+    "mot": "font",
+    "debut": 2.368,
+    "fin": 2.554
+   },
+   {
+    "mot": "ding.",
+    "debut": 2.624,
+    "fin": 3.042
+   },
+   {
+    "mot": "En",
+    "debut": 3.228,
+    "fin": 3.367
+   },
+   {
+    "mot": "même",
+    "debut": 3.402,
+    "fin": 3.553
+   },
+   {
+    "mot": "temps.",
+    "debut": 3.587,
+    "fin": 3.82
+   },
+   {
+    "mot": "Toute",
+    "debut": 4.156,
+    "fin": 4.4
+   },
+   {
+    "mot": "la",
+    "debut": 4.435,
+    "fin": 4.493
+   },
+   {
+    "mot": "rue",
+    "debut": 4.563,
+    "fin": 4.76
+   },
+   {
+    "mot": "applaudit.",
+    "debut": 4.795,
+    "fin": 5.48
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Moi, j'en ai trois. Maman, papa, et mon chien. Je ne me plains pas.",
+  "duree": 4.040272,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.441
+   },
+   {
+    "mot": "j'en",
+    "debut": 0.569,
+    "fin": 0.72
+   },
+   {
+    "mot": "ai",
+    "debut": 0.766,
+    "fin": 0.813
+   },
+   {
+    "mot": "trois.",
+    "debut": 0.859,
+    "fin": 1.196
+   },
+   {
+    "mot": "Maman,",
+    "debut": 1.347,
+    "fin": 1.776
+   },
+   {
+    "mot": "papa,",
+    "debut": 1.811,
+    "fin": 2.287
+   },
+   {
+    "mot": "et",
+    "debut": 2.322,
+    "fin": 2.45
+   },
+   {
+    "mot": "mon",
+    "debut": 2.485,
+    "fin": 2.589
+   },
+   {
+    "mot": "chien.",
+    "debut": 2.624,
+    "fin": 2.926
+   },
+   {
+    "mot": "Je",
+    "debut": 3.135,
+    "fin": 3.262
+   },
+   {
+    "mot": "ne",
+    "debut": 3.297,
+    "fin": 3.344
+   },
+   {
+    "mot": "me",
+    "debut": 3.367,
+    "fin": 3.437
+   },
+   {
+    "mot": "plains",
+    "debut": 3.471,
+    "fin": 3.646
+   },
+   {
+    "mot": "pas.",
+    "debut": 3.669,
+    "fin": 4.04
+   }
+  ]
+ },
+ "07": {
+  "perso": "NARR",
+  "texte": "Mais Papi Paul, lui, affiche un énorme zéro rouge. Depuis vingt ans. Les gens changent de trottoir quand il passe.",
+  "duree": 5.944308,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "Papi",
+    "debut": 0.209,
+    "fin": 0.441
+   },
+   {
+    "mot": "Paul,",
+    "debut": 0.488,
+    "fin": 0.743
+   },
+   {
+    "mot": "lui,",
+    "debut": 0.778,
+    "fin": 1.196
+   },
+   {
+    "mot": "affiche",
+    "debut": 1.242,
+    "fin": 1.579
+   },
+   {
+    "mot": "un",
+    "debut": 1.602,
+    "fin": 1.683
+   },
+   {
+    "mot": "énorme",
+    "debut": 1.788,
+    "fin": 2.206
+   },
+   {
+    "mot": "zéro",
+    "debut": 2.241,
+    "fin": 2.426
+   },
+   {
+    "mot": "rouge.",
+    "debut": 2.461,
+    "fin": 2.821
+   },
+   {
+    "mot": "Depuis",
+    "debut": 3.007,
+    "fin": 3.297
+   },
+   {
+    "mot": "vingt",
+    "debut": 3.379,
+    "fin": 3.599
+   },
+   {
+    "mot": "ans.",
+    "debut": 3.669,
+    "fin": 3.878
+   },
+   {
+    "mot": "Les",
+    "debut": 4.087,
+    "fin": 4.214
+   },
+   {
+    "mot": "gens",
+    "debut": 4.249,
+    "fin": 4.423
+   },
+   {
+    "mot": "changent",
+    "debut": 4.447,
+    "fin": 4.679
+   },
+   {
+    "mot": "de",
+    "debut": 4.702,
+    "fin": 4.748
+   },
+   {
+    "mot": "trottoir",
+    "debut": 4.783,
+    "fin": 5.12
+   },
+   {
+    "mot": "quand",
+    "debut": 5.155,
+    "fin": 5.283
+   },
+   {
+    "mot": "il",
+    "debut": 5.341,
+    "fin": 5.399
+   },
+   {
+    "mot": "passe.",
+    "debut": 5.457,
+    "fin": 5.944
+   }
+  ]
+ },
+ "08": {
+  "perso": "PAPA",
+  "texte": "N'y va pas. Cet homme n'aime personne. Et personne ne l'aime.",
+  "duree": 4.736871,
+  "mots": [
+   {
+    "mot": "N'y",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "va",
+    "debut": 0.232,
+    "fin": 0.313
+   },
+   {
+    "mot": "pas.",
+    "debut": 0.372,
+    "fin": 0.731
+   },
+   {
+    "mot": "Cet",
+    "debut": 1.37,
+    "fin": 1.614
+   },
+   {
+    "mot": "homme",
+    "debut": 1.66,
+    "fin": 1.811
+   },
+   {
+    "mot": "n'aime",
+    "debut": 1.834,
+    "fin": 2.032
+   },
+   {
+    "mot": "personne.",
+    "debut": 2.055,
+    "fin": 2.682
+   },
+   {
+    "mot": "Et",
+    "debut": 3.019,
+    "fin": 3.181
+   },
+   {
+    "mot": "personne",
+    "debut": 3.228,
+    "fin": 3.704
+   },
+   {
+    "mot": "ne",
+    "debut": 3.738,
+    "fin": 3.831
+   },
+   {
+    "mot": "l'aime.",
+    "debut": 3.901,
+    "fin": 4.737
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Papa ne parle plus à son propre père. Je n'ai jamais su pourquoi.",
+  "duree": 3.157914,
+  "mots": [
+   {
+    "mot": "Papa",
+    "debut": 0.0,
+    "fin": 0.279
+   },
+   {
+    "mot": "ne",
+    "debut": 0.325,
+    "fin": 0.395
+   },
+   {
+    "mot": "parle",
+    "debut": 0.43,
+    "fin": 0.615
+   },
+   {
+    "mot": "plus",
+    "debut": 0.662,
+    "fin": 0.824
+   },
+   {
+    "mot": "à",
+    "debut": 0.859,
+    "fin": 0.882
+   },
+   {
+    "mot": "son",
+    "debut": 0.917,
+    "fin": 1.022
+   },
+   {
+    "mot": "propre",
+    "debut": 1.068,
+    "fin": 1.37
+   },
+   {
+    "mot": "père.",
+    "debut": 1.405,
+    "fin": 1.753
+   },
+   {
+    "mot": "Je",
+    "debut": 1.881,
+    "fin": 1.95
+   },
+   {
+    "mot": "n'ai",
+    "debut": 1.985,
+    "fin": 2.078
+   },
+   {
+    "mot": "jamais",
+    "debut": 2.183,
+    "fin": 2.45
+   },
+   {
+    "mot": "su",
+    "debut": 2.473,
+    "fin": 2.577
+   },
+   {
+    "mot": "pourquoi.",
+    "debut": 2.612,
+    "fin": 3.158
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "Alors un jour, en cachette, j'ai sonné chez lui. Il a ouvert. Il a regardé mon compteur. Puis le sien.",
+  "duree": 6.269388,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.267
+   },
+   {
+    "mot": "un",
+    "debut": 0.302,
+    "fin": 0.36
+   },
+   {
+    "mot": "jour,",
+    "debut": 0.406,
+    "fin": 0.743
+   },
+   {
+    "mot": "en",
+    "debut": 0.789,
+    "fin": 0.917
+   },
+   {
+    "mot": "cachette,",
+    "debut": 0.964,
+    "fin": 1.498
+   },
+   {
+    "mot": "j'ai",
+    "debut": 1.625,
+    "fin": 1.765
+   },
+   {
+    "mot": "sonné",
+    "debut": 1.8,
+    "fin": 1.997
+   },
+   {
+    "mot": "chez",
+    "debut": 2.032,
+    "fin": 2.171
+   },
+   {
+    "mot": "lui.",
+    "debut": 2.194,
+    "fin": 2.45
+   },
+   {
+    "mot": "Il",
+    "debut": 2.601,
+    "fin": 2.74
+   },
+   {
+    "mot": "a",
+    "debut": 2.798,
+    "fin": 2.821
+   },
+   {
+    "mot": "ouvert.",
+    "debut": 2.926,
+    "fin": 3.448
+   },
+   {
+    "mot": "Il",
+    "debut": 3.634,
+    "fin": 3.762
+   },
+   {
+    "mot": "a",
+    "debut": 3.82,
+    "fin": 3.843
+   },
+   {
+    "mot": "regardé",
+    "debut": 3.913,
+    "fin": 4.238
+   },
+   {
+    "mot": "mon",
+    "debut": 4.272,
+    "fin": 4.365
+   },
+   {
+    "mot": "compteur.",
+    "debut": 4.389,
+    "fin": 4.888
+   },
+   {
+    "mot": "Puis",
+    "debut": 5.097,
+    "fin": 5.48
+   },
+   {
+    "mot": "le",
+    "debut": 5.608,
+    "fin": 5.735
+   },
+   {
+    "mot": "sien.",
+    "debut": 5.805,
+    "fin": 6.269
+   }
+  ]
+ },
+ "11": {
+  "perso": "PAPI",
+  "texte": "Tu es le fils de Marc ? Entre. Mais ne touche à rien.",
+  "duree": 3.482993,
+  "mots": [
+   {
+    "mot": "Tu",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "es",
+    "debut": 0.255,
+    "fin": 0.302
+   },
+   {
+    "mot": "le",
+    "debut": 0.337,
+    "fin": 0.383
+   },
+   {
+    "mot": "fils",
+    "debut": 0.464,
+    "fin": 0.662
+   },
+   {
+    "mot": "de",
+    "debut": 0.731,
+    "fin": 0.813
+   },
+   {
+    "mot": "Marc",
+    "debut": 0.871,
+    "fin": 1.184
+   },
+   {
+    "mot": "?",
+    "debut": 1.3,
+    "fin": 1.335
+   },
+   {
+    "mot": "Entre.",
+    "debut": 1.544,
+    "fin": 1.939
+   },
+   {
+    "mot": "Mais",
+    "debut": 2.218,
+    "fin": 2.392
+   },
+   {
+    "mot": "ne",
+    "debut": 2.426,
+    "fin": 2.508
+   },
+   {
+    "mot": "touche",
+    "debut": 2.554,
+    "fin": 2.786
+   },
+   {
+    "mot": "à",
+    "debut": 2.821,
+    "fin": 2.844
+   },
+   {
+    "mot": "rien.",
+    "debut": 2.902,
+    "fin": 3.483
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Sa maison était vide. Pas une photo. Juste une boîte à chaussures sur la table, fermée avec du scotch.",
+  "duree": 5.29415,
+  "mots": [
+   {
+    "mot": "Sa",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "maison",
+    "debut": 0.221,
+    "fin": 0.488
+   },
+   {
+    "mot": "était",
+    "debut": 0.546,
+    "fin": 0.743
+   },
+   {
+    "mot": "vide.",
+    "debut": 0.801,
+    "fin": 1.254
+   },
+   {
+    "mot": "Pas",
+    "debut": 1.382,
+    "fin": 1.567
+   },
+   {
+    "mot": "une",
+    "debut": 1.602,
+    "fin": 1.707
+   },
+   {
+    "mot": "photo.",
+    "debut": 1.73,
+    "fin": 2.125
+   },
+   {
+    "mot": "Juste",
+    "debut": 2.276,
+    "fin": 2.554
+   },
+   {
+    "mot": "une",
+    "debut": 2.577,
+    "fin": 2.659
+   },
+   {
+    "mot": "boîte",
+    "debut": 2.682,
+    "fin": 2.868
+   },
+   {
+    "mot": "à",
+    "debut": 2.891,
+    "fin": 2.914
+   },
+   {
+    "mot": "chaussures",
+    "debut": 2.949,
+    "fin": 3.286
+   },
+   {
+    "mot": "sur",
+    "debut": 3.39,
+    "fin": 3.495
+   },
+   {
+    "mot": "la",
+    "debut": 3.529,
+    "fin": 3.587
+   },
+   {
+    "mot": "table,",
+    "debut": 3.634,
+    "fin": 3.971
+   },
+   {
+    "mot": "fermée",
+    "debut": 4.098,
+    "fin": 4.4
+   },
+   {
+    "mot": "avec",
+    "debut": 4.423,
+    "fin": 4.563
+   },
+   {
+    "mot": "du",
+    "debut": 4.598,
+    "fin": 4.667
+   },
+   {
+    "mot": "scotch.",
+    "debut": 4.69,
+    "fin": 5.294
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Toutes les semaines, je suis revenu. On jouait aux cartes. Il trichait. Je faisais semblant de ne pas voir.",
+  "duree": 5.479909,
+  "mots": [
+   {
+    "mot": "Toutes",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "les",
+    "debut": 0.279,
+    "fin": 0.36
+   },
+   {
+    "mot": "semaines,",
+    "debut": 0.395,
+    "fin": 0.824
+   },
+   {
+    "mot": "je",
+    "debut": 0.952,
+    "fin": 1.033
+   },
+   {
+    "mot": "suis",
+    "debut": 1.08,
+    "fin": 1.242
+   },
+   {
+    "mot": "revenu.",
+    "debut": 1.3,
+    "fin": 1.753
+   },
+   {
+    "mot": "On",
+    "debut": 1.904,
+    "fin": 2.043
+   },
+   {
+    "mot": "jouait",
+    "debut": 2.09,
+    "fin": 2.31
+   },
+   {
+    "mot": "aux",
+    "debut": 2.334,
+    "fin": 2.415
+   },
+   {
+    "mot": "cartes.",
+    "debut": 2.45,
+    "fin": 2.902
+   },
+   {
+    "mot": "Il",
+    "debut": 3.03,
+    "fin": 3.17
+   },
+   {
+    "mot": "trichait.",
+    "debut": 3.251,
+    "fin": 3.738
+   },
+   {
+    "mot": "Je",
+    "debut": 3.924,
+    "fin": 3.994
+   },
+   {
+    "mot": "faisais",
+    "debut": 4.029,
+    "fin": 4.261
+   },
+   {
+    "mot": "semblant",
+    "debut": 4.296,
+    "fin": 4.586
+   },
+   {
+    "mot": "de",
+    "debut": 4.609,
+    "fin": 4.667
+   },
+   {
+    "mot": "ne",
+    "debut": 4.702,
+    "fin": 4.76
+   },
+   {
+    "mot": "pas",
+    "debut": 4.795,
+    "fin": 4.899
+   },
+   {
+    "mot": "voir.",
+    "debut": 4.934,
+    "fin": 5.48
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "Et un mercredi, il s'est endormi dans son fauteuil. J'ai ouvert la boîte.",
+  "duree": 4.551111,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "un",
+    "debut": 0.232,
+    "fin": 0.348
+   },
+   {
+    "mot": "mercredi,",
+    "debut": 0.383,
+    "fin": 1.068
+   },
+   {
+    "mot": "il",
+    "debut": 1.115,
+    "fin": 1.242
+   },
+   {
+    "mot": "s'est",
+    "debut": 1.312,
+    "fin": 1.451
+   },
+   {
+    "mot": "endormi",
+    "debut": 1.521,
+    "fin": 1.904
+   },
+   {
+    "mot": "dans",
+    "debut": 1.95,
+    "fin": 2.055
+   },
+   {
+    "mot": "son",
+    "debut": 2.078,
+    "fin": 2.171
+   },
+   {
+    "mot": "fauteuil.",
+    "debut": 2.241,
+    "fin": 2.74
+   },
+   {
+    "mot": "J'ai",
+    "debut": 3.053,
+    "fin": 3.286
+   },
+   {
+    "mot": "ouvert",
+    "debut": 3.355,
+    "fin": 3.738
+   },
+   {
+    "mot": "la",
+    "debut": 3.762,
+    "fin": 3.831
+   },
+   {
+    "mot": "boîte.",
+    "debut": 3.901,
+    "fin": 4.551
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Dedans, il y avait des lettres. Des centaines. Toutes adressées à mon père. Aucune envoyée.",
+  "duree": 4.87619,
+  "mots": [
+   {
+    "mot": "Dedans,",
+    "debut": 0.0,
+    "fin": 0.453
+   },
+   {
+    "mot": "il",
+    "debut": 0.488,
+    "fin": 0.627
+   },
+   {
+    "mot": "y",
+    "debut": 0.673,
+    "fin": 0.697
+   },
+   {
+    "mot": "avait",
+    "debut": 0.731,
+    "fin": 0.882
+   },
+   {
+    "mot": "des",
+    "debut": 0.906,
+    "fin": 0.998
+   },
+   {
+    "mot": "lettres.",
+    "debut": 1.033,
+    "fin": 1.393
+   },
+   {
+    "mot": "Des",
+    "debut": 1.544,
+    "fin": 1.718
+   },
+   {
+    "mot": "centaines.",
+    "debut": 1.765,
+    "fin": 2.345
+   },
+   {
+    "mot": "Toutes",
+    "debut": 2.531,
+    "fin": 2.786
+   },
+   {
+    "mot": "adressées",
+    "debut": 2.821,
+    "fin": 3.17
+   },
+   {
+    "mot": "à",
+    "debut": 3.193,
+    "fin": 3.216
+   },
+   {
+    "mot": "mon",
+    "debut": 3.251,
+    "fin": 3.344
+   },
+   {
+    "mot": "père.",
+    "debut": 3.379,
+    "fin": 3.68
+   },
+   {
+    "mot": "Aucune",
+    "debut": 3.889,
+    "fin": 4.261
+   },
+   {
+    "mot": "envoyée.",
+    "debut": 4.284,
+    "fin": 4.876
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Mon fils, pardon de ne pas être venu à l'hôpital le jour où ta mère est partie. J'avais trop peur de la voir mourir.",
+  "duree": 5.29415,
+  "mots": [
+   {
+    "mot": "Mon",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "fils,",
+    "debut": 0.209,
+    "fin": 0.592
+   },
+   {
+    "mot": "pardon",
+    "debut": 0.697,
+    "fin": 0.964
+   },
+   {
+    "mot": "de",
+    "debut": 0.998,
+    "fin": 1.057
+   },
+   {
+    "mot": "ne",
+    "debut": 1.091,
+    "fin": 1.138
+   },
+   {
+    "mot": "pas",
+    "debut": 1.161,
+    "fin": 1.277
+   },
+   {
+    "mot": "être",
+    "debut": 1.335,
+    "fin": 1.474
+   },
+   {
+    "mot": "venu",
+    "debut": 1.509,
+    "fin": 1.672
+   },
+   {
+    "mot": "à",
+    "debut": 1.707,
+    "fin": 1.73
+   },
+   {
+    "mot": "l'hôpital",
+    "debut": 1.753,
+    "fin": 2.113
+   },
+   {
+    "mot": "le",
+    "debut": 2.159,
+    "fin": 2.218
+   },
+   {
+    "mot": "jour",
+    "debut": 2.264,
+    "fin": 2.403
+   },
+   {
+    "mot": "où",
+    "debut": 2.438,
+    "fin": 2.485
+   },
+   {
+    "mot": "ta",
+    "debut": 2.519,
+    "fin": 2.589
+   },
+   {
+    "mot": "mère",
+    "debut": 2.635,
+    "fin": 2.775
+   },
+   {
+    "mot": "est",
+    "debut": 2.798,
+    "fin": 2.879
+   },
+   {
+    "mot": "partie.",
+    "debut": 2.949,
+    "fin": 3.344
+   },
+   {
+    "mot": "J'avais",
+    "debut": 3.495,
+    "fin": 3.727
+   },
+   {
+    "mot": "trop",
+    "debut": 3.762,
+    "fin": 4.017
+   },
+   {
+    "mot": "peur",
+    "debut": 4.04,
+    "fin": 4.214
+   },
+   {
+    "mot": "de",
+    "debut": 4.249,
+    "fin": 4.307
+   },
+   {
+    "mot": "la",
+    "debut": 4.342,
+    "fin": 4.4
+   },
+   {
+    "mot": "voir",
+    "debut": 4.435,
+    "fin": 4.563
+   },
+   {
+    "mot": "mourir.",
+    "debut": 4.609,
+    "fin": 5.294
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Une lettre par semaine. Pendant vingt ans. Et la dernière disait : je n'ai pas le droit qu'on m'aime. Alors je ne l'envoie pas.",
+  "duree": 6.315828,
+  "mots": [
+   {
+    "mot": "Une",
+    "debut": 0.0,
+    "fin": 0.244
+   },
+   {
+    "mot": "lettre",
+    "debut": 0.279,
+    "fin": 0.569
+   },
+   {
+    "mot": "par",
+    "debut": 0.604,
+    "fin": 0.708
+   },
+   {
+    "mot": "semaine.",
+    "debut": 0.743,
+    "fin": 1.173
+   },
+   {
+    "mot": "Pendant",
+    "debut": 1.324,
+    "fin": 1.637
+   },
+   {
+    "mot": "vingt",
+    "debut": 1.695,
+    "fin": 1.904
+   },
+   {
+    "mot": "ans.",
+    "debut": 1.974,
+    "fin": 2.159
+   },
+   {
+    "mot": "Et",
+    "debut": 2.287,
+    "fin": 2.392
+   },
+   {
+    "mot": "la",
+    "debut": 2.426,
+    "fin": 2.485
+   },
+   {
+    "mot": "dernière",
+    "debut": 2.543,
+    "fin": 2.891
+   },
+   {
+    "mot": "disait",
+    "debut": 2.914,
+    "fin": 3.228
+   },
+   {
+    "mot": ":",
+    "debut": 3.297,
+    "fin": 3.344
+   },
+   {
+    "mot": "je",
+    "debut": 3.495,
+    "fin": 3.587
+   },
+   {
+    "mot": "n'ai",
+    "debut": 3.646,
+    "fin": 3.738
+   },
+   {
+    "mot": "pas",
+    "debut": 3.808,
+    "fin": 3.947
+   },
+   {
+    "mot": "le",
+    "debut": 3.982,
+    "fin": 4.052
+   },
+   {
+    "mot": "droit",
+    "debut": 4.087,
+    "fin": 4.331
+   },
+   {
+    "mot": "qu'on",
+    "debut": 4.354,
+    "fin": 4.493
+   },
+   {
+    "mot": "m'aime.",
+    "debut": 4.54,
+    "fin": 4.876
+   },
+   {
+    "mot": "Alors",
+    "debut": 5.062,
+    "fin": 5.329
+   },
+   {
+    "mot": "je",
+    "debut": 5.352,
+    "fin": 5.41
+   },
+   {
+    "mot": "ne",
+    "debut": 5.468,
+    "fin": 5.538
+   },
+   {
+    "mot": "l'envoie",
+    "debut": 5.584,
+    "fin": 5.886
+   },
+   {
+    "mot": "pas.",
+    "debut": 5.921,
+    "fin": 6.316
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "J'ai pris la boîte. J'ai couru jusqu'à la maison. Et je l'ai posée devant papa.",
+  "duree": 3.715193,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "pris",
+    "debut": 0.174,
+    "fin": 0.302
+   },
+   {
+    "mot": "la",
+    "debut": 0.325,
+    "fin": 0.383
+   },
+   {
+    "mot": "boîte.",
+    "debut": 0.418,
+    "fin": 0.801
+   },
+   {
+    "mot": "J'ai",
+    "debut": 0.929,
+    "fin": 1.057
+   },
+   {
+    "mot": "couru",
+    "debut": 1.091,
+    "fin": 1.335
+   },
+   {
+    "mot": "jusqu'à",
+    "debut": 1.37,
+    "fin": 1.637
+   },
+   {
+    "mot": "la",
+    "debut": 1.66,
+    "fin": 1.718
+   },
+   {
+    "mot": "maison.",
+    "debut": 1.753,
+    "fin": 2.09
+   },
+   {
+    "mot": "Et",
+    "debut": 2.241,
+    "fin": 2.345
+   },
+   {
+    "mot": "je",
+    "debut": 2.38,
+    "fin": 2.426
+   },
+   {
+    "mot": "l'ai",
+    "debut": 2.461,
+    "fin": 2.554
+   },
+   {
+    "mot": "posée",
+    "debut": 2.601,
+    "fin": 2.949
+   },
+   {
+    "mot": "devant",
+    "debut": 2.984,
+    "fin": 3.228
+   },
+   {
+    "mot": "papa.",
+    "debut": 3.251,
+    "fin": 3.715
+   }
+  ]
+ },
+ "19": {
+  "perso": "NARR",
+  "texte": "Il a lu la première. Puis la deuxième. À la dixième, il pleurait.",
+  "duree": 5.479909,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "a",
+    "debut": 0.337,
+    "fin": 0.36
+   },
+   {
+    "mot": "lu",
+    "debut": 0.418,
+    "fin": 0.534
+   },
+   {
+    "mot": "la",
+    "debut": 0.58,
+    "fin": 0.65
+   },
+   {
+    "mot": "première.",
+    "debut": 0.708,
+    "fin": 1.486
+   },
+   {
+    "mot": "Puis",
+    "debut": 1.649,
+    "fin": 2.136
+   },
+   {
+    "mot": "la",
+    "debut": 2.299,
+    "fin": 2.426
+   },
+   {
+    "mot": "deuxième.",
+    "debut": 2.508,
+    "fin": 3.123
+   },
+   {
+    "mot": "À",
+    "debut": 3.471,
+    "fin": 3.529
+   },
+   {
+    "mot": "la",
+    "debut": 3.622,
+    "fin": 3.692
+   },
+   {
+    "mot": "dixième,",
+    "debut": 3.75,
+    "fin": 4.423
+   },
+   {
+    "mot": "il",
+    "debut": 4.551,
+    "fin": 4.737
+   },
+   {
+    "mot": "pleurait.",
+    "debut": 4.818,
+    "fin": 5.48
+   }
+  ]
+ },
+ "20": {
+  "perso": "NARR",
+  "texte": "Il a pris sa veste. Il a traversé la ville en courant, sous la pluie. Il a frappé chez Papi Paul.",
+  "duree": 5.06195,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "a",
+    "debut": 0.232,
+    "fin": 0.255
+   },
+   {
+    "mot": "pris",
+    "debut": 0.302,
+    "fin": 0.499
+   },
+   {
+    "mot": "sa",
+    "debut": 0.522,
+    "fin": 0.604
+   },
+   {
+    "mot": "veste.",
+    "debut": 0.65,
+    "fin": 1.115
+   },
+   {
+    "mot": "Il",
+    "debut": 1.219,
+    "fin": 1.335
+   },
+   {
+    "mot": "a",
+    "debut": 1.382,
+    "fin": 1.405
+   },
+   {
+    "mot": "traversé",
+    "debut": 1.451,
+    "fin": 1.8
+   },
+   {
+    "mot": "la",
+    "debut": 1.834,
+    "fin": 1.892
+   },
+   {
+    "mot": "ville",
+    "debut": 1.95,
+    "fin": 2.148
+   },
+   {
+    "mot": "en",
+    "debut": 2.183,
+    "fin": 2.276
+   },
+   {
+    "mot": "courant,",
+    "debut": 2.334,
+    "fin": 2.752
+   },
+   {
+    "mot": "sous",
+    "debut": 2.902,
+    "fin": 3.088
+   },
+   {
+    "mot": "la",
+    "debut": 3.111,
+    "fin": 3.17
+   },
+   {
+    "mot": "pluie.",
+    "debut": 3.204,
+    "fin": 3.495
+   },
+   {
+    "mot": "Il",
+    "debut": 3.599,
+    "fin": 3.715
+   },
+   {
+    "mot": "a",
+    "debut": 3.773,
+    "fin": 3.796
+   },
+   {
+    "mot": "frappé",
+    "debut": 3.855,
+    "fin": 4.18
+   },
+   {
+    "mot": "chez",
+    "debut": 4.214,
+    "fin": 4.342
+   },
+   {
+    "mot": "Papi",
+    "debut": 4.377,
+    "fin": 4.574
+   },
+   {
+    "mot": "Paul.",
+    "debut": 4.621,
+    "fin": 5.062
+   }
+  ]
+ },
+ "21": {
+  "perso": "PAPA",
+  "texte": "Papa. C'est moi.",
+  "duree": 2.321995,
+  "mots": [
+   {
+    "mot": "Papa.",
+    "debut": 0.0,
+    "fin": 0.639
+   },
+   {
+    "mot": "C'est",
+    "debut": 1.416,
+    "fin": 1.66
+   },
+   {
+    "mot": "moi.",
+    "debut": 1.683,
+    "fin": 2.322
+   }
+  ]
+ },
+ "22": {
+  "perso": "NARR",
+  "texte": "Le zéro rouge a clignoté. Puis il est devenu un un. Puis un deux. Et Papi Paul m'a regardé. Il a compris que le premier, c'était moi.",
+  "duree": 8.126984,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "zéro",
+    "debut": 0.163,
+    "fin": 0.441
+   },
+   {
+    "mot": "rouge",
+    "debut": 0.488,
+    "fin": 0.743
+   },
+   {
+    "mot": "a",
+    "debut": 0.778,
+    "fin": 0.824
+   },
+   {
+    "mot": "clignoté.",
+    "debut": 0.871,
+    "fin": 1.533
+   },
+   {
+    "mot": "Puis",
+    "debut": 1.66,
+    "fin": 1.95
+   },
+   {
+    "mot": "il",
+    "debut": 2.159,
+    "fin": 2.299
+   },
+   {
+    "mot": "est",
+    "debut": 2.345,
+    "fin": 2.426
+   },
+   {
+    "mot": "devenu",
+    "debut": 2.461,
+    "fin": 2.833
+   },
+   {
+    "mot": "un",
+    "debut": 2.879,
+    "fin": 2.995
+   },
+   {
+    "mot": "un.",
+    "debut": 3.123,
+    "fin": 3.367
+   },
+   {
+    "mot": "Puis",
+    "debut": 3.518,
+    "fin": 3.947
+   },
+   {
+    "mot": "un",
+    "debut": 3.982,
+    "fin": 4.145
+   },
+   {
+    "mot": "deux.",
+    "debut": 4.214,
+    "fin": 4.47
+   },
+   {
+    "mot": "Et",
+    "debut": 4.574,
+    "fin": 4.702
+   },
+   {
+    "mot": "Papi",
+    "debut": 4.76,
+    "fin": 5.004
+   },
+   {
+    "mot": "Paul",
+    "debut": 5.062,
+    "fin": 5.236
+   },
+   {
+    "mot": "m'a",
+    "debut": 5.283,
+    "fin": 5.375
+   },
+   {
+    "mot": "regardé.",
+    "debut": 5.422,
+    "fin": 5.968
+   },
+   {
+    "mot": "Il",
+    "debut": 6.095,
+    "fin": 6.211
+   },
+   {
+    "mot": "a",
+    "debut": 6.258,
+    "fin": 6.281
+   },
+   {
+    "mot": "compris",
+    "debut": 6.316,
+    "fin": 6.571
+   },
+   {
+    "mot": "que",
+    "debut": 6.594,
+    "fin": 6.676
+   },
+   {
+    "mot": "le",
+    "debut": 6.711,
+    "fin": 6.78
+   },
+   {
+    "mot": "premier,",
+    "debut": 6.815,
+    "fin": 7.221
+   },
+   {
+    "mot": "c'était",
+    "debut": 7.326,
+    "fin": 7.628
+   },
+   {
+    "mot": "moi.",
+    "debut": 7.663,
+    "fin": 8.127
+   }
+  ]
+ },
+ "23": {
+  "perso": "NARR",
+  "texte": "Le dimanche suivant, on a mangé tous les quatre. Papi a triché aux cartes. Papa aussi. C'est de famille.",
+  "duree": 5.34059,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.128
+   },
+   {
+    "mot": "dimanche",
+    "debut": 0.163,
+    "fin": 0.453
+   },
+   {
+    "mot": "suivant,",
+    "debut": 0.476,
+    "fin": 0.824
+   },
+   {
+    "mot": "on",
+    "debut": 0.871,
+    "fin": 0.975
+   },
+   {
+    "mot": "a",
+    "debut": 1.033,
+    "fin": 1.057
+   },
+   {
+    "mot": "mangé",
+    "debut": 1.103,
+    "fin": 1.335
+   },
+   {
+    "mot": "tous",
+    "debut": 1.405,
+    "fin": 1.533
+   },
+   {
+    "mot": "les",
+    "debut": 1.556,
+    "fin": 1.637
+   },
+   {
+    "mot": "quatre.",
+    "debut": 1.672,
+    "fin": 1.997
+   },
+   {
+    "mot": "Papi",
+    "debut": 2.206,
+    "fin": 2.485
+   },
+   {
+    "mot": "a",
+    "debut": 2.519,
+    "fin": 2.543
+   },
+   {
+    "mot": "triché",
+    "debut": 2.577,
+    "fin": 2.81
+   },
+   {
+    "mot": "aux",
+    "debut": 2.833,
+    "fin": 2.914
+   },
+   {
+    "mot": "cartes.",
+    "debut": 2.949,
+    "fin": 3.402
+   },
+   {
+    "mot": "Papa",
+    "debut": 3.553,
+    "fin": 3.808
+   },
+   {
+    "mot": "aussi.",
+    "debut": 3.843,
+    "fin": 4.226
+   },
+   {
+    "mot": "C'est",
+    "debut": 4.377,
+    "fin": 4.551
+   },
+   {
+    "mot": "de",
+    "debut": 4.574,
+    "fin": 4.644
+   },
+   {
+    "mot": "famille.",
+    "debut": 4.702,
+    "fin": 5.341
+   }
+  ]
+ },
+ "24": {
+  "perso": "NARR",
+  "texte": "Mais ce soir-là, en me brossant les dents, j'ai regardé mon compteur dans le miroir. Il n'affichait plus trois. Il affichait deux.",
+  "duree": 7.383946,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "ce",
+    "debut": 0.186,
+    "fin": 0.29
+   },
+   {
+    "mot": "soir-là,",
+    "debut": 0.337,
+    "fin": 0.894
+   },
+   {
+    "mot": "en",
+    "debut": 0.917,
+    "fin": 1.068
+   },
+   {
+    "mot": "me",
+    "debut": 1.138,
+    "fin": 1.231
+   },
+   {
+    "mot": "brossant",
+    "debut": 1.3,
+    "fin": 1.776
+   },
+   {
+    "mot": "les",
+    "debut": 1.8,
+    "fin": 1.892
+   },
+   {
+    "mot": "dents,",
+    "debut": 1.927,
+    "fin": 2.194
+   },
+   {
+    "mot": "j'ai",
+    "debut": 2.357,
+    "fin": 2.496
+   },
+   {
+    "mot": "regardé",
+    "debut": 2.543,
+    "fin": 2.972
+   },
+   {
+    "mot": "mon",
+    "debut": 3.019,
+    "fin": 3.146
+   },
+   {
+    "mot": "compteur",
+    "debut": 3.216,
+    "fin": 3.622
+   },
+   {
+    "mot": "dans",
+    "debut": 3.669,
+    "fin": 3.785
+   },
+   {
+    "mot": "le",
+    "debut": 3.808,
+    "fin": 3.855
+   },
+   {
+    "mot": "miroir.",
+    "debut": 3.901,
+    "fin": 4.516
+   },
+   {
+    "mot": "Il",
+    "debut": 4.783,
+    "fin": 4.934
+   },
+   {
+    "mot": "n'affichait",
+    "debut": 4.969,
+    "fin": 5.41
+   },
+   {
+    "mot": "plus",
+    "debut": 5.457,
+    "fin": 5.619
+   },
+   {
+    "mot": "trois.",
+    "debut": 5.654,
+    "fin": 6.037
+   },
+   {
+    "mot": "Il",
+    "debut": 6.2,
+    "fin": 6.362
+   },
+   {
+    "mot": "affichait",
+    "debut": 6.455,
+    "fin": 6.838
+   },
+   {
+    "mot": "deux.",
+    "debut": 6.92,
+    "fin": 7.384
+   }
+  ]
+ },
+ "25": {
+  "perso": "NARR",
+  "texte": "À ton avis, qui a arrêté de m'aimer ? Dis-le en commentaire.",
+  "duree": 3.250794,
+  "mots": [
+   {
+    "mot": "À",
+    "debut": 0.0,
+    "fin": 0.093
+   },
+   {
+    "mot": "ton",
+    "debut": 0.163,
+    "fin": 0.279
+   },
+   {
+    "mot": "avis,",
+    "debut": 0.337,
+    "fin": 0.65
+   },
+   {
+    "mot": "qui",
+    "debut": 0.778,
+    "fin": 0.964
+   },
+   {
+    "mot": "a",
+    "debut": 1.022,
+    "fin": 1.08
+   },
+   {
+    "mot": "arrêté",
+    "debut": 1.138,
+    "fin": 1.486
+   },
+   {
+    "mot": "de",
+    "debut": 1.521,
+    "fin": 1.591
+   },
+   {
+    "mot": "m'aimer",
+    "debut": 1.625,
+    "fin": 1.881
+   },
+   {
+    "mot": "?",
+    "debut": 1.927,
+    "fin": 1.974
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.159,
+    "fin": 2.403
+   },
+   {
+    "mot": "en",
+    "debut": 2.438,
+    "fin": 2.496
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.531,
+    "fin": 3.251
+   }
+  ]
+ }
+}

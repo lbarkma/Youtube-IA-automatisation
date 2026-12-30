@@ -1,0 +1,90 @@
+{
+ "dossier": "assets/roblox/abs_27_demission",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, maman, c'est un métier. Et hier, la mienne a démissionné."
+  ],
+  [
+   "02",
+   "MAMAN",
+   "[deadpan] Je vous laisse les clés. Et la machine à laver."
+  ],
+  [
+   "03",
+   "NARR",
+   "Elle a rendu son badge, son tablier, et elle est partie avec son carton."
+  ],
+  [
+   "04",
+   "PAPA",
+   "[confident] Pas de panique. On recrute."
+  ],
+  [
+   "05",
+   "NARR",
+   "Le premier candidat était pompier. Il nous a réveillés à cinq heures. À la lance."
+  ],
+  [
+   "06",
+   "NARR",
+   "La deuxième était catcheuse. Elle bordait les lits. Très, très fort."
+  ],
+  [
+   "07",
+   "NARR",
+   "Le troisième a tenu quatre minutes. Il a demandé : elle faisait tout ça, tous les jours ?"
+  ],
+  [
+   "08",
+   "NARR",
+   "[amused] Alors papa a postulé. Refusé. Pas assez d'expérience."
+  ],
+  [
+   "09",
+   "NARR",
+   "[curious] Le soir, j'ai ouvert son dossier. Onze ans de travail. Jours de congé : zéro. Salaire : un collier de nouilles."
+  ],
+  [
+   "10",
+   "NARR",
+   "[nervous] J'ai couru jusqu'à l'agence des mamans. Elle était là, toute seule, avec son carton."
+  ],
+  [
+   "11",
+   "NARR",
+   "[softly] Je croyais qu'elle avait pris ses affaires. Dedans, il n'y avait que mes dessins."
+  ],
+  [
+   "12",
+   "MAMAN",
+   "[softly] Ce n'est pas toi que je quitte. Je suis juste fatiguée."
+  ],
+  [
+   "13",
+   "NARR",
+   "Le patron m'a tendu deux papiers. Un : elle rentre ce soir. Deux : un mois de vacances. Les premières de sa vie."
+  ],
+  [
+   "14",
+   "MAMAN",
+   "[warmly] C'est toi qui signes."
+  ],
+  [
+   "15",
+   "NARR",
+   "[curious] Je signe quoi ? Écris maison, ou vacances."
+  ]
+ ]
+}

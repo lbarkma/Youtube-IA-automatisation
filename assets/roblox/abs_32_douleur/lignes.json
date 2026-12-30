@@ -1,0 +1,105 @@
+{
+ "dossier": "assets/roblox/abs_32_douleur",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "SOEUR": "PSVUmed8NvS8aUA3d5oO",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, tu peux prendre la douleur de quelqu'un, à sa place. Et moi, je n'ai jamais eu mal. Jamais."
+  ],
+  [
+   "02",
+   "NARR",
+   "Tu lui tiens la main, tu dis : je prends. La boulangère a pris la rage de dents de son mari. Elle regrette encore."
+  ],
+  [
+   "03",
+   "NARR",
+   "[proud] Moi, je tombe de vélo, rien. Chez le dentiste, je m'endors. Le docteur dit que je suis en pierre."
+  ],
+  [
+   "04",
+   "NARR",
+   "Ma grande sœur Léna, c'est l'inverse. Toujours un pansement quelque part. Et toujours de mauvaise humeur."
+  ],
+  [
+   "05",
+   "SOEUR",
+   "[annoyed] Nino, descends de cet arbre."
+  ],
+  [
+   "06",
+   "NARR",
+   "[amused] Je suis descendu. D'un coup. Je me suis relevé, normal. Et dans la maison, quelqu'un a crié."
+  ],
+  [
+   "07",
+   "SOEUR",
+   "[in pain] Aïe !"
+  ],
+  [
+   "08",
+   "NARR",
+   "[suspicious] Bizarre. Alors, pour vérifier, j'ai croqué un piment. Entier. Rien du tout."
+  ],
+  [
+   "09",
+   "SOEUR",
+   "[shouting] De l'eau ! De l'eau !"
+  ],
+  [
+   "10",
+   "NARR",
+   "[softly] Maman a sorti une photo. Moi, bébé. Et Léna, six ans, qui me tient la main."
+  ],
+  [
+   "11",
+   "MAMAN",
+   "[softly] Tu pleurais toutes les nuits. Un soir, elle t'a pris la main, et tu t'es endormi. On n'a jamais su pourquoi."
+  ],
+  [
+   "12",
+   "NARR",
+   "[softly] Moi, je savais. Onze ans de genoux, de dents, de vaccins. C'était elle."
+  ],
+  [
+   "13",
+   "NARR",
+   "[softly] Pourquoi tu ne me l'as jamais dit ?"
+  ],
+  [
+   "14",
+   "SOEUR",
+   "[warmly] Tu aurais arrêté de grimper aux arbres."
+  ],
+  [
+   "15",
+   "NARR",
+   "[determined] Alors je lui ai pris la main. Et j'ai dit : je prends."
+  ],
+  [
+   "16",
+   "NARR",
+   "[pained] J'ai eu mal aux genoux. Aux dents. À la langue. Et puis là, dans la poitrine. Et ça, ce n'était pas un bleu."
+  ],
+  [
+   "17",
+   "NARR",
+   "[whispers] Ma sœur était triste. Depuis longtemps. Et personne ne l'avait vu."
+  ],
+  [
+   "18",
+   "NARR",
+   "[curious] Et toi, tu prendrais la douleur de qui ?"
+  ]
+ ]
+}

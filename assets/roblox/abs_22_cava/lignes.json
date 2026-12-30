@@ -1,0 +1,104 @@
+{
+ "dossier": "assets/roblox/abs_22_cava",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, quand tu dis « ça va », un panneau dit la vérité. Et ma mère cache le sien sous un parapluie."
+  ],
+  [
+   "02",
+   "NARR",
+   "Le boulanger : ça va. Panneau : j'ai éternué dans la pâte."
+  ],
+  [
+   "03",
+   "NARR",
+   "La maîtresse : ça va. Panneau : plus que cent douze jours."
+  ],
+  [
+   "04",
+   "NARR",
+   "Papa : ça va. Panneau : les clés sont dans les toilettes."
+  ],
+  [
+   "05",
+   "NARR",
+   "Moi, c'est Nino. Depuis trois semaines, maman garde son parapluie ouvert. À table. Sous la douche. Au lit. Papa dort avec un casque de vélo."
+  ],
+  [
+   "06",
+   "NARR",
+   "[curious] Alors j'ai enquêté. Indice un : elle chuchote au téléphone."
+  ],
+  [
+   "07",
+   "NARR",
+   "Indice deux : une valise, cachée sous son lit."
+  ],
+  [
+   "08",
+   "NARR",
+   "Indice trois : papa. Ça va ! Panneau : je suis mort de trouille."
+  ],
+  [
+   "09",
+   "NARR",
+   "[sad] Kévin m'a dit : une valise cachée, c'est quelqu'un qui part."
+  ],
+  [
+   "10",
+   "NARR",
+   "[nervous] Alors j'ai mis le plus gros ventilateur de l'école dans le salon. Et j'ai demandé : maman… ça va ?"
+  ],
+  [
+   "11",
+   "MAMAN",
+   "[nervous] Ça va, mon cœur."
+  ],
+  [
+   "12",
+   "NARR",
+   "[gasps] Le parapluie s'est envolé."
+  ],
+  [
+   "13",
+   "NARR",
+   "[whispers] J'attends un bébé. Et j'ai peur que tu te sentes remplacé."
+  ],
+  [
+   "14",
+   "NARR",
+   "La valise, c'était pour la maternité. Le téléphone, le docteur. Et papa… toujours mort de trouille."
+  ],
+  [
+   "15",
+   "NARR",
+   "[softly] Elle m'a dit : et toi, ça va ? J'ai dit oui. Et mon panneau s'est allumé : j'ai cru que tu partais."
+  ],
+  [
+   "16",
+   "NARR",
+   "[softly] Elle n'a plus jamais ouvert ce parapluie."
+  ],
+  [
+   "17",
+   "NARR",
+   "[excited] Et hier, ma petite sœur a dit ses premiers mots : ça va. Panneau : ton doudou est dans les toilettes."
+  ],
+  [
+   "18",
+   "NARR",
+   "[curious] Et toi, si tu dis « ça va », là, maintenant… il y a écrit quoi sur ton panneau ?"
+  ]
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "dossier": "assets/roblox/abs_31_yeux",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, les mamans ont des yeux dans le dos. Pour de vrai. Et hier, ils m'ont vu voler un gâteau."
+  ],
+  [
+   "02",
+   "MAMAN",
+   "[deadpan] Repose ça, Nino."
+  ],
+  [
+   "03",
+   "NARR",
+   "Elle ne s'est même pas retournée."
+  ],
+  [
+   "04",
+   "NARR",
+   "J'ai attendu qu'ils clignent. Ils clignent chacun leur tour."
+  ],
+  [
+   "05",
+   "NARR",
+   "J'ai lâché le pigeon dans la cuisine. Un œil sur le pigeon. Un œil sur moi."
+  ],
+  [
+   "06",
+   "NARR",
+   "[amused] Papa était jaloux. Il s'en est dessiné deux, au feutre. Il a foncé dans la porte."
+  ],
+  [
+   "07",
+   "NARR",
+   "Même la nuit, elle dort en me tournant le dos. Je croyais qu'elle boudait."
+  ],
+  [
+   "08",
+   "NARR",
+   "[mischievous] Alors je lui ai offert un bonnet. Un grand. Bien épais."
+  ],
+  [
+   "09",
+   "MAMAN",
+   "[touched] Oh... Il est magnifique."
+  ],
+  [
+   "10",
+   "NARR",
+   "[excited] J'ai mangé tout le gâteau. Tranquille."
+  ],
+  [
+   "11",
+   "NARR",
+   "[nervous] Mais cette nuit, j'ai fait un cauchemar. D'habitude, elle arrive avant que je crie. Là, personne."
+  ],
+  [
+   "12",
+   "NARR",
+   "[softly] Elle dormait, avec mon bonnet. Le dos tourné vers ma porte. Elle ne boudait pas. Elle me gardait."
+  ],
+  [
+   "13",
+   "NARR",
+   "[whispers] J'ai enlevé le bonnet."
+  ],
+  [
+   "14",
+   "MAMAN",
+   "[sleepy] Un cauchemar ? Allez, viens là."
+  ],
+  [
+   "15",
+   "NARR",
+   "[happy] Le lendemain, il restait un gâteau."
+  ],
+  [
+   "16",
+   "NARR",
+   "[curious] Et toi, tu lui remets le bonnet ? Écris oui, ou non."
+  ]
+ ]
+}

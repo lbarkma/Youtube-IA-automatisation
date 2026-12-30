@@ -1,0 +1,107 @@
+{
+ "dossier": "assets/roblox/abs_36_prenom",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG",
+  "MAMIE": "EMuO6fFLrXKOryHzij6K",
+  "SOEUR": "PSVUmed8NvS8aUA3d5oO",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, si personne ne dit ton prénom, il s'efface. Lettre par lettre."
+  ],
+  [
+   "02",
+   "NARR",
+   "[amused] Alors le facteur crie le sien tout seul, dans la rue. Et Kévin l'a appris à un perroquet."
+  ],
+  [
+   "03",
+   "NARR",
+   "[deadpan] Léo est parti trois jours, sans téléphone. Il est revenu sans rien."
+  ],
+  [
+   "04",
+   "NARR",
+   "Moi, c'est Nino. On m'appelle quarante fois par jour. Surtout quand je casse quelque chose."
+  ],
+  [
+   "05",
+   "NARR",
+   "[suspicious] Mais au-dessus de ma mère, il ne reste qu'une lettre. Un I. Tout gris."
+  ],
+  [
+   "06",
+   "MAMAN",
+   "[distracted] Ce n'est rien. Mange, ça va refroidir."
+  ],
+  [
+   "07",
+   "NARR",
+   "[curious] Rien ? J'ai pris un carnet. Et toute la journée, j'ai compté ceux qui l'appelaient."
+  ],
+  [
+   "08",
+   "SOEUR",
+   "[shouting] Maman ! Mon chargeur !"
+  ],
+  [
+   "09",
+   "PAPA",
+   "[calling out] Chérie, t'as vu mes clés ?"
+  ],
+  [
+   "10",
+   "MAMIE",
+   "[grumbling] Ma fille, mes lunettes."
+  ],
+  [
+   "11",
+   "NARR",
+   "[softly] Cent douze fois. Et pas une seule fois, son prénom."
+  ],
+  [
+   "12",
+   "NARR",
+   "[softly] Et le pire, dans mon carnet, c'était moi. Soixante fois. Maman. Maman. Maman."
+  ],
+  [
+   "13",
+   "NARR",
+   "[nervous] Alors je suis entré dans la cuisine. Et je l'ai dit. Isabelle ?"
+  ],
+  [
+   "14",
+   "NARR",
+   "[softly] Elle s'est retournée tout doucement. Comme si on parlait à quelqu'un qu'elle avait connu, avant."
+  ],
+  [
+   "15",
+   "MAMAN",
+   "[whispers] Redis-le."
+  ],
+  [
+   "16",
+   "NARR",
+   "[warmly] Je l'ai redit. Papa aussi. Même mamie. Et les lettres se sont rallumées. Une par une."
+  ],
+  [
+   "17",
+   "NARR",
+   "[whispers] Et ce matin, juste au-dessus de son ventre, une toute petite lettre s'est allumée. Un M."
+  ],
+  [
+   "18",
+   "NARR",
+   "[curious] À ton avis, c'est quoi, le prénom ?"
+  ]
+ ]
+}

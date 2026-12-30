@@ -1,0 +1,26 @@
+{
+ "dossier": "assets/roblox/abs_05_dessins",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "KEVIN": "mQS95w8LbLFsF6QihxDH",
+  "LILY": "Yx2a8qp2EqI9c5i8MzBo"
+ },
+ "lignes": [
+  ["01", "NARR", "Tout ce que je dessine devient réel. Le problème ? Je dessine super mal."],
+  ["02", "NARR", "Dans cette ville, à douze ans, la roue te donne un pouvoir. Moi, je suis tombé sur : tes dessins prennent vie."],
+  ["03", "NARR", "J'ai dessiné un chien. Il est arrivé. Une saucisse avec six pattes. Il s'appelle Patate."],
+  ["04", "NARR", "J'ai dessiné une voiture pour aller à l'école. Elle avait des roues carrées."],
+  ["05", "KEVIN", "Hé, Picasso ! Dessine-toi des muscles !"],
+  ["06", "NARR", "Kévin, le caïd à la super-vitesse. Ce jour-là, il a volé le vélo de Lily."],
+  ["07", "LILY", "Rends-le-moi ! C'est le vélo de mon grand-père !", "triste"],
+  ["08", "NARR", "J'ai dessiné une cage autour de lui. Elle est sortie toute tordue. Il est passé entre les barreaux."],
+  ["09", "NARR", "Alors j'ai dessiné le truc le plus terrifiant possible. Un dragon."],
+  ["10", "NARR", "Ça a donné... une pomme de terre avec des ailes. Toute la cour a explosé de rire."],
+  ["11", "KEVIN", "C'est ça ton monstre ? Une frite ?"],
+  ["12", "NARR", "Et là, la patate a éternué. Une énorme boule de feu. Pile sur les baskets de Kévin."],
+  ["13", "NARR", "Il est parti en courant pieds nus. Sans le vélo."],
+  ["14", "LILY", "T'es le meilleur dessinateur de la ville !"],
+  ["15", "NARR", "Le soir, ma petite sœur a trouvé mon carnet. Et elle dessine encore pire que moi."],
+  ["16", "NARR", "Et toi, qu'est-ce que tu dessinerais ? Dis-le en commentaire."]
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "dossier": "assets/roblox/abs_35_dix",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG",
+  "MAMIE": "EMuO6fFLrXKOryHzij6K"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, tu as dix « je t'aime » pour toute ta vie. Après le dernier, plus un son ne sort."
+  ],
+  [
+   "02",
+   "NARR",
+   "[amused] Mon voisin en a donné trois à une pizza. La boulangère garde le sien pour son chat."
+  ],
+  [
+   "03",
+   "NARR",
+   "[deadpan] Kévin a tout dit à sa console. En une soirée. Maintenant, avec sa mère, il fait des signes."
+  ],
+  [
+   "04",
+   "NARR",
+   "Moi, c'est Nino. Il m'en reste sept. Et mon père ? Zéro."
+  ],
+  [
+   "05",
+   "NARR",
+   "[suspicious] Sauf qu'à moi, il ne l'a jamais dit. Alors, à qui il a donné les dix ?"
+  ],
+  [
+   "06",
+   "NARR",
+   "[curious] Maman en a eu un, le jour du mariage. Il en restait neuf."
+  ],
+  [
+   "07",
+   "MAMIE",
+   "[grumbling] Moi, j'attends toujours le mien."
+  ],
+  [
+   "08",
+   "NARR",
+   "[nervous] Et puis, dans le garage, j'ai trouvé une vieille cassette. Dessus, c'était écrit : la première nuit de Nino."
+  ],
+  [
+   "09",
+   "NARR",
+   "[softly] Un bébé minuscule, dans une boîte en verre. Et papa, la main collée dessus."
+  ],
+  [
+   "10",
+   "PAPA",
+   "[whispers] Je t'aime. Je t'aime. Je t'aime."
+  ],
+  [
+   "11",
+   "NARR",
+   "[softly] Neuf fois. Jusqu'au matin. J'étais né trop petit, et il avait peur de ne plus avoir le temps."
+  ],
+  [
+   "12",
+   "NARR",
+   "[softly] Je me suis retourné. Papa était là. Il a ouvert la bouche. Aucun son. Alors il a remonté ma fermeture."
+  ],
+  [
+   "13",
+   "PAPA",
+   "[warmly] Mets ton manteau. Il fait froid."
+  ],
+  [
+   "14",
+   "NARR",
+   "[emotional] Il me dit ça tous les matins. Depuis onze ans. Et moi, je répondais : c'est bon, papa."
+  ],
+  [
+   "15",
+   "NARR",
+   "[warmly] Alors je lui en ai donné un. Il m'en reste six."
+  ],
+  [
+   "16",
+   "NARR",
+   "[whispers] Mais ce matin, au-dessus de la tête de papa, ce n'était plus zéro. C'était un."
+  ],
+  [
+   "17",
+   "NARR",
+   "[curious] À ton avis, il va le dire à qui ?"
+  ]
+ ]
+}

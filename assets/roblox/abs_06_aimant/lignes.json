@@ -1,0 +1,33 @@
+{
+ "dossier": "assets/roblox/abs_06_aimant",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "KEVIN": "mQS95w8LbLFsF6QihxDH",
+  "LILY": "Yx2a8qp2EqI9c5i8MzBo",
+  "PROF": "PSVUmed8NvS8aUA3d5oO",
+  "DIRECTEUR": "GFj5Qf6cNQ3Lgp8VKBwc"
+ },
+ "lignes": [
+  ["01", "NARR", "Ce matin, toutes les fourchettes de la cantine me sont collées dessus. Et ce n'est que le début."],
+  ["02", "NARR", "Dans cette ville, à douze ans, la roue te donne un pouvoir. Moi : je suis un aimant humain. Et je ne sais pas l'éteindre."],
+  ["03", "NARR", "En allant à l'école, trois trottinettes, un caddie et une boîte aux lettres m'ont suivi jusqu'au portail."],
+  ["04", "NARR", "En classe, toutes les agrafeuses ont volé vers moi. Puis le radiateur."],
+  ["05", "PROF", "Toi ! Au fond de la classe ! Et rends-moi mes lunettes !"],
+  ["06", "NARR", "À midi, je me suis assis à l'écart. Seul. Avec quarante fourchettes sur le dos."],
+  ["07", "KEVIN", "Regardez, c'est le frigo ! On peut te coller des magnets ?"],
+  ["08", "NARR", "Kévin, le caïd à la super-vitesse. Il a lancé une poignée de pièces. Elles se sont toutes collées sur mon front."],
+  ["09", "NARR", "Toute la cantine riait. Même Lily a baissé les yeux."],
+  ["10", "NARR", "Puis l'alarme a sonné. Le grand portail de l'école s'est bloqué. Avec tout le monde à l'intérieur."],
+  ["11", "DIRECTEUR", "Fumée dans les cuisines ! Il faut ouvrir ce portail, vite !", "peur"],
+  ["12", "NARR", "Kévin a couru vers le portail. Une fois. Dix fois. Cent fois. Il ne bougeait pas d'un millimètre."],
+  ["13", "KEVIN", "C'est trop lourd ! Même pour moi !", "peur"],
+  ["14", "NARR", "Alors j'ai fait l'inverse de ce que je faisais depuis une semaine. Je ne me suis pas caché. J'ai tendu les bras."],
+  ["15", "NARR", "Le portail a tremblé. Les gonds ont grincé. Et il s'est arraché d'un coup. Six tonnes de métal, droit sur moi."],
+  ["16", "NARR", "Je me suis retrouvé collé sous le portail. Mais toute l'école est sortie. Trois cents élèves."],
+  ["17", "LILY", "Il nous a sauvés ! L'aimant nous a sauvés !"],
+  ["18", "NARR", "Le soir, la ville m'a donné une médaille. En fer. Elle s'est collée sur mon nez."],
+  ["19", "NARR", "Et Kévin m'a tendu la main. Pour la première fois."],
+  ["20", "NARR", "Mais cette nuit-là, quelque chose d'énorme a quitté son orbite. Et il fonce droit vers moi."],
+  ["21", "NARR", "Et toi, tu voudrais être un aimant humain ? Dis-le en commentaire."]
+ ]
+}

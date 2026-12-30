@@ -1,0 +1,1728 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, ton ombre vit sa propre vie. Elle marche à côté de toi. Elle a ses goûts. Et parfois, elle part sans toi.",
+  "duree": 6.222948,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "cette",
+    "debut": 0.197,
+    "fin": 0.36
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.383,
+    "fin": 0.662
+   },
+   {
+    "mot": "ton",
+    "debut": 0.697,
+    "fin": 0.848
+   },
+   {
+    "mot": "ombre",
+    "debut": 0.952,
+    "fin": 1.173
+   },
+   {
+    "mot": "vit",
+    "debut": 1.219,
+    "fin": 1.358
+   },
+   {
+    "mot": "sa",
+    "debut": 1.382,
+    "fin": 1.474
+   },
+   {
+    "mot": "propre",
+    "debut": 1.521,
+    "fin": 1.869
+   },
+   {
+    "mot": "vie.",
+    "debut": 1.904,
+    "fin": 2.125
+   },
+   {
+    "mot": "Elle",
+    "debut": 2.334,
+    "fin": 2.531
+   },
+   {
+    "mot": "marche",
+    "debut": 2.566,
+    "fin": 2.798
+   },
+   {
+    "mot": "à",
+    "debut": 2.821,
+    "fin": 2.844
+   },
+   {
+    "mot": "côté",
+    "debut": 2.879,
+    "fin": 3.053
+   },
+   {
+    "mot": "de",
+    "debut": 3.088,
+    "fin": 3.146
+   },
+   {
+    "mot": "toi.",
+    "debut": 3.181,
+    "fin": 3.425
+   },
+   {
+    "mot": "Elle",
+    "debut": 3.506,
+    "fin": 3.704
+   },
+   {
+    "mot": "a",
+    "debut": 3.727,
+    "fin": 3.75
+   },
+   {
+    "mot": "ses",
+    "debut": 3.808,
+    "fin": 3.924
+   },
+   {
+    "mot": "goûts.",
+    "debut": 3.959,
+    "fin": 4.203
+   },
+   {
+    "mot": "Et",
+    "debut": 4.389,
+    "fin": 4.505
+   },
+   {
+    "mot": "parfois,",
+    "debut": 4.539,
+    "fin": 4.981
+   },
+   {
+    "mot": "elle",
+    "debut": 5.166,
+    "fin": 5.364
+   },
+   {
+    "mot": "part",
+    "debut": 5.399,
+    "fin": 5.608
+   },
+   {
+    "mot": "sans",
+    "debut": 5.642,
+    "fin": 5.828
+   },
+   {
+    "mot": "toi.",
+    "debut": 5.863,
+    "fin": 6.223
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "L'ombre du boulanger fait la sieste pendant qu'il pétrit. L'ombre du maire danse pendant ses discours. Et celle de Mamie Odette joue au foot avec les enfants.",
+  "duree": 7.105306,
+  "mots": [
+   {
+    "mot": "L'ombre",
+    "debut": 0.0,
+    "fin": 0.302
+   },
+   {
+    "mot": "du",
+    "debut": 0.325,
+    "fin": 0.395
+   },
+   {
+    "mot": "boulanger",
+    "debut": 0.43,
+    "fin": 0.766
+   },
+   {
+    "mot": "fait",
+    "debut": 0.801,
+    "fin": 0.894
+   },
+   {
+    "mot": "la",
+    "debut": 0.917,
+    "fin": 0.975
+   },
+   {
+    "mot": "sieste",
+    "debut": 1.022,
+    "fin": 1.277
+   },
+   {
+    "mot": "pendant",
+    "debut": 1.312,
+    "fin": 1.509
+   },
+   {
+    "mot": "qu'il",
+    "debut": 1.533,
+    "fin": 1.66
+   },
+   {
+    "mot": "pétrit.",
+    "debut": 1.707,
+    "fin": 2.125
+   },
+   {
+    "mot": "L'ombre",
+    "debut": 2.31,
+    "fin": 2.577
+   },
+   {
+    "mot": "du",
+    "debut": 2.612,
+    "fin": 2.694
+   },
+   {
+    "mot": "maire",
+    "debut": 2.728,
+    "fin": 2.926
+   },
+   {
+    "mot": "danse",
+    "debut": 2.961,
+    "fin": 3.204
+   },
+   {
+    "mot": "pendant",
+    "debut": 3.239,
+    "fin": 3.46
+   },
+   {
+    "mot": "ses",
+    "debut": 3.483,
+    "fin": 3.564
+   },
+   {
+    "mot": "discours.",
+    "debut": 3.587,
+    "fin": 4.098
+   },
+   {
+    "mot": "Et",
+    "debut": 4.435,
+    "fin": 4.551
+   },
+   {
+    "mot": "celle",
+    "debut": 4.586,
+    "fin": 4.783
+   },
+   {
+    "mot": "de",
+    "debut": 4.818,
+    "fin": 4.888
+   },
+   {
+    "mot": "Mamie",
+    "debut": 4.923,
+    "fin": 5.12
+   },
+   {
+    "mot": "Odette",
+    "debut": 5.143,
+    "fin": 5.538
+   },
+   {
+    "mot": "joue",
+    "debut": 5.642,
+    "fin": 5.851
+   },
+   {
+    "mot": "au",
+    "debut": 5.886,
+    "fin": 5.968
+   },
+   {
+    "mot": "foot",
+    "debut": 6.037,
+    "fin": 6.258
+   },
+   {
+    "mot": "avec",
+    "debut": 6.293,
+    "fin": 6.467
+   },
+   {
+    "mot": "les",
+    "debut": 6.502,
+    "fin": 6.594
+   },
+   {
+    "mot": "enfants.",
+    "debut": 6.641,
+    "fin": 7.105
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "Les ombres rentrent toujours avant la nuit. C'est la règle. Une ombre qui ne rentre pas... on ne la revoit jamais.",
+  "duree": 5.758549,
+  "mots": [
+   {
+    "mot": "Les",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "ombres",
+    "debut": 0.221,
+    "fin": 0.441
+   },
+   {
+    "mot": "rentrent",
+    "debut": 0.464,
+    "fin": 0.72
+   },
+   {
+    "mot": "toujours",
+    "debut": 0.755,
+    "fin": 1.103
+   },
+   {
+    "mot": "avant",
+    "debut": 1.126,
+    "fin": 1.277
+   },
+   {
+    "mot": "la",
+    "debut": 1.3,
+    "fin": 1.347
+   },
+   {
+    "mot": "nuit.",
+    "debut": 1.405,
+    "fin": 1.672
+   },
+   {
+    "mot": "C'est",
+    "debut": 1.858,
+    "fin": 2.009
+   },
+   {
+    "mot": "la",
+    "debut": 2.032,
+    "fin": 2.09
+   },
+   {
+    "mot": "règle.",
+    "debut": 2.136,
+    "fin": 2.485
+   },
+   {
+    "mot": "Une",
+    "debut": 2.821,
+    "fin": 3.03
+   },
+   {
+    "mot": "ombre",
+    "debut": 3.065,
+    "fin": 3.251
+   },
+   {
+    "mot": "qui",
+    "debut": 3.286,
+    "fin": 3.367
+   },
+   {
+    "mot": "ne",
+    "debut": 3.402,
+    "fin": 3.471
+   },
+   {
+    "mot": "rentre",
+    "debut": 3.541,
+    "fin": 3.831
+   },
+   {
+    "mot": "pas...",
+    "debut": 3.866,
+    "fin": 4.214
+   },
+   {
+    "mot": "on",
+    "debut": 4.365,
+    "fin": 4.493
+   },
+   {
+    "mot": "ne",
+    "debut": 4.528,
+    "fin": 4.586
+   },
+   {
+    "mot": "la",
+    "debut": 4.621,
+    "fin": 4.69
+   },
+   {
+    "mot": "revoit",
+    "debut": 4.772,
+    "fin": 5.085
+   },
+   {
+    "mot": "jamais.",
+    "debut": 5.213,
+    "fin": 5.759
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "Moi, mon ombre et moi, on était inséparables. On faisait tout ensemble. Elle me battait même aux jeux vidéo.",
+  "duree": 5.387029,
+  "mots": [
+   {
+    "mot": "Moi,",
+    "debut": 0.0,
+    "fin": 0.325
+   },
+   {
+    "mot": "mon",
+    "debut": 0.406,
+    "fin": 0.557
+   },
+   {
+    "mot": "ombre",
+    "debut": 0.662,
+    "fin": 0.871
+   },
+   {
+    "mot": "et",
+    "debut": 0.894,
+    "fin": 0.94
+   },
+   {
+    "mot": "moi,",
+    "debut": 0.964,
+    "fin": 1.254
+   },
+   {
+    "mot": "on",
+    "debut": 1.289,
+    "fin": 1.428
+   },
+   {
+    "mot": "était",
+    "debut": 1.498,
+    "fin": 1.672
+   },
+   {
+    "mot": "inséparables.",
+    "debut": 1.73,
+    "fin": 2.461
+   },
+   {
+    "mot": "On",
+    "debut": 2.647,
+    "fin": 2.74
+   },
+   {
+    "mot": "faisait",
+    "debut": 2.775,
+    "fin": 2.995
+   },
+   {
+    "mot": "tout",
+    "debut": 3.042,
+    "fin": 3.193
+   },
+   {
+    "mot": "ensemble.",
+    "debut": 3.228,
+    "fin": 3.646
+   },
+   {
+    "mot": "Elle",
+    "debut": 3.855,
+    "fin": 3.994
+   },
+   {
+    "mot": "me",
+    "debut": 4.017,
+    "fin": 4.075
+   },
+   {
+    "mot": "battait",
+    "debut": 4.122,
+    "fin": 4.365
+   },
+   {
+    "mot": "même",
+    "debut": 4.423,
+    "fin": 4.621
+   },
+   {
+    "mot": "aux",
+    "debut": 4.644,
+    "fin": 4.714
+   },
+   {
+    "mot": "jeux",
+    "debut": 4.748,
+    "fin": 4.865
+   },
+   {
+    "mot": "vidéo.",
+    "debut": 4.888,
+    "fin": 5.387
+   }
+  ]
+ },
+ "05": {
+  "perso": "NARR",
+  "texte": "Jusqu'au soir où elle n'est pas rentrée.",
+  "duree": 1.904036,
+  "mots": [
+   {
+    "mot": "Jusqu'au",
+    "debut": 0.0,
+    "fin": 0.383
+   },
+   {
+    "mot": "soir",
+    "debut": 0.418,
+    "fin": 0.731
+   },
+   {
+    "mot": "où",
+    "debut": 0.789,
+    "fin": 0.906
+   },
+   {
+    "mot": "elle",
+    "debut": 0.94,
+    "fin": 1.033
+   },
+   {
+    "mot": "n'est",
+    "debut": 1.057,
+    "fin": 1.173
+   },
+   {
+    "mot": "pas",
+    "debut": 1.207,
+    "fin": 1.358
+   },
+   {
+    "mot": "rentrée.",
+    "debut": 1.382,
+    "fin": 1.904
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Sans ombre, plus personne ne me voyait vraiment. Le soleil me traversait. Ma mère mettait trois assiettes au lieu de quatre.",
+  "duree": 6.269388,
+  "mots": [
+   {
+    "mot": "Sans",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "ombre,",
+    "debut": 0.313,
+    "fin": 0.592
+   },
+   {
+    "mot": "plus",
+    "debut": 0.743,
+    "fin": 0.929
+   },
+   {
+    "mot": "personne",
+    "debut": 0.964,
+    "fin": 1.324
+   },
+   {
+    "mot": "ne",
+    "debut": 1.347,
+    "fin": 1.416
+   },
+   {
+    "mot": "me",
+    "debut": 1.451,
+    "fin": 1.521
+   },
+   {
+    "mot": "voyait",
+    "debut": 1.567,
+    "fin": 1.811
+   },
+   {
+    "mot": "vraiment.",
+    "debut": 1.858,
+    "fin": 2.322
+   },
+   {
+    "mot": "Le",
+    "debut": 2.601,
+    "fin": 2.717
+   },
+   {
+    "mot": "soleil",
+    "debut": 2.752,
+    "fin": 3.007
+   },
+   {
+    "mot": "me",
+    "debut": 3.042,
+    "fin": 3.1
+   },
+   {
+    "mot": "traversait.",
+    "debut": 3.135,
+    "fin": 3.68
+   },
+   {
+    "mot": "Ma",
+    "debut": 3.831,
+    "fin": 3.936
+   },
+   {
+    "mot": "mère",
+    "debut": 3.971,
+    "fin": 4.133
+   },
+   {
+    "mot": "mettait",
+    "debut": 4.156,
+    "fin": 4.377
+   },
+   {
+    "mot": "trois",
+    "debut": 4.423,
+    "fin": 4.69
+   },
+   {
+    "mot": "assiettes",
+    "debut": 4.748,
+    "fin": 5.201
+   },
+   {
+    "mot": "au",
+    "debut": 5.236,
+    "fin": 5.422
+   },
+   {
+    "mot": "lieu",
+    "debut": 5.457,
+    "fin": 5.573
+   },
+   {
+    "mot": "de",
+    "debut": 5.619,
+    "fin": 5.689
+   },
+   {
+    "mot": "quatre.",
+    "debut": 5.759,
+    "fin": 6.269
+   }
+  ]
+ },
+ "07": {
+  "perso": "LILY",
+  "texte": "Tu es tout pâle... On dirait que tu disparais.",
+  "duree": 2.600635,
+  "mots": [
+   {
+    "mot": "Tu",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "es",
+    "debut": 0.197,
+    "fin": 0.244
+   },
+   {
+    "mot": "tout",
+    "debut": 0.267,
+    "fin": 0.395
+   },
+   {
+    "mot": "pâle...",
+    "debut": 0.43,
+    "fin": 0.836
+   },
+   {
+    "mot": "On",
+    "debut": 1.173,
+    "fin": 1.335
+   },
+   {
+    "mot": "dirait",
+    "debut": 1.37,
+    "fin": 1.602
+   },
+   {
+    "mot": "que",
+    "debut": 1.637,
+    "fin": 1.718
+   },
+   {
+    "mot": "tu",
+    "debut": 1.753,
+    "fin": 1.834
+   },
+   {
+    "mot": "disparais.",
+    "debut": 1.881,
+    "fin": 2.601
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "Alors cette nuit-là, j'ai suivi les traces sombres sur les murs. Jusqu'à la vieille tour de l'horloge.",
+  "duree": 5.06195,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.29
+   },
+   {
+    "mot": "cette",
+    "debut": 0.313,
+    "fin": 0.488
+   },
+   {
+    "mot": "nuit-là,",
+    "debut": 0.511,
+    "fin": 0.871
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.987,
+    "fin": 1.115
+   },
+   {
+    "mot": "suivi",
+    "debut": 1.149,
+    "fin": 1.405
+   },
+   {
+    "mot": "les",
+    "debut": 1.44,
+    "fin": 1.521
+   },
+   {
+    "mot": "traces",
+    "debut": 1.556,
+    "fin": 1.811
+   },
+   {
+    "mot": "sombres",
+    "debut": 1.916,
+    "fin": 2.31
+   },
+   {
+    "mot": "sur",
+    "debut": 2.334,
+    "fin": 2.473
+   },
+   {
+    "mot": "les",
+    "debut": 2.508,
+    "fin": 2.589
+   },
+   {
+    "mot": "murs.",
+    "debut": 2.612,
+    "fin": 2.937
+   },
+   {
+    "mot": "Jusqu'à",
+    "debut": 3.181,
+    "fin": 3.529
+   },
+   {
+    "mot": "la",
+    "debut": 3.564,
+    "fin": 3.622
+   },
+   {
+    "mot": "vieille",
+    "debut": 3.68,
+    "fin": 4.029
+   },
+   {
+    "mot": "tour",
+    "debut": 4.052,
+    "fin": 4.238
+   },
+   {
+    "mot": "de",
+    "debut": 4.296,
+    "fin": 4.365
+   },
+   {
+    "mot": "l'horloge.",
+    "debut": 4.4,
+    "fin": 5.062
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "En haut, il y avait des milliers d'ombres. Toutes celles qui n'étaient jamais rentrées. Et au milieu, un vieux monsieur, sans ombre.",
+  "duree": 6.501587,
+  "mots": [
+   {
+    "mot": "En",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "haut,",
+    "debut": 0.255,
+    "fin": 0.441
+   },
+   {
+    "mot": "il",
+    "debut": 0.499,
+    "fin": 0.592
+   },
+   {
+    "mot": "y",
+    "debut": 0.639,
+    "fin": 0.662
+   },
+   {
+    "mot": "avait",
+    "debut": 0.685,
+    "fin": 0.848
+   },
+   {
+    "mot": "des",
+    "debut": 0.882,
+    "fin": 0.975
+   },
+   {
+    "mot": "milliers",
+    "debut": 1.033,
+    "fin": 1.44
+   },
+   {
+    "mot": "d'ombres.",
+    "debut": 1.474,
+    "fin": 1.834
+   },
+   {
+    "mot": "Toutes",
+    "debut": 2.02,
+    "fin": 2.264
+   },
+   {
+    "mot": "celles",
+    "debut": 2.287,
+    "fin": 2.531
+   },
+   {
+    "mot": "qui",
+    "debut": 2.554,
+    "fin": 2.624
+   },
+   {
+    "mot": "n'étaient",
+    "debut": 2.659,
+    "fin": 2.914
+   },
+   {
+    "mot": "jamais",
+    "debut": 2.972,
+    "fin": 3.204
+   },
+   {
+    "mot": "rentrées.",
+    "debut": 3.228,
+    "fin": 3.599
+   },
+   {
+    "mot": "Et",
+    "debut": 3.808,
+    "fin": 3.936
+   },
+   {
+    "mot": "au",
+    "debut": 3.971,
+    "fin": 4.029
+   },
+   {
+    "mot": "milieu,",
+    "debut": 4.063,
+    "fin": 4.447
+   },
+   {
+    "mot": "un",
+    "debut": 4.656,
+    "fin": 4.76
+   },
+   {
+    "mot": "vieux",
+    "debut": 4.818,
+    "fin": 5.004
+   },
+   {
+    "mot": "monsieur,",
+    "debut": 5.039,
+    "fin": 5.445
+   },
+   {
+    "mot": "sans",
+    "debut": 5.631,
+    "fin": 5.886
+   },
+   {
+    "mot": "ombre.",
+    "debut": 5.956,
+    "fin": 6.502
+   }
+  ]
+ },
+ "10": {
+  "perso": "VIEUX",
+  "texte": "Elles viennent ici quand leur humain ne les regarde plus. Quand il passe ses journées les yeux sur un écran.",
+  "duree": 6.501587,
+  "mots": [
+   {
+    "mot": "Elles",
+    "debut": 0.0,
+    "fin": 0.221
+   },
+   {
+    "mot": "viennent",
+    "debut": 0.244,
+    "fin": 0.511
+   },
+   {
+    "mot": "ici",
+    "debut": 0.604,
+    "fin": 0.929
+   },
+   {
+    "mot": "quand",
+    "debut": 0.998,
+    "fin": 1.184
+   },
+   {
+    "mot": "leur",
+    "debut": 1.219,
+    "fin": 1.358
+   },
+   {
+    "mot": "humain",
+    "debut": 1.393,
+    "fin": 1.695
+   },
+   {
+    "mot": "ne",
+    "debut": 1.73,
+    "fin": 1.811
+   },
+   {
+    "mot": "les",
+    "debut": 1.858,
+    "fin": 1.95
+   },
+   {
+    "mot": "regarde",
+    "debut": 1.997,
+    "fin": 2.45
+   },
+   {
+    "mot": "plus.",
+    "debut": 2.519,
+    "fin": 2.926
+   },
+   {
+    "mot": "Quand",
+    "debut": 3.413,
+    "fin": 3.622
+   },
+   {
+    "mot": "il",
+    "debut": 3.715,
+    "fin": 3.785
+   },
+   {
+    "mot": "passe",
+    "debut": 3.866,
+    "fin": 4.168
+   },
+   {
+    "mot": "ses",
+    "debut": 4.203,
+    "fin": 4.354
+   },
+   {
+    "mot": "journées",
+    "debut": 4.423,
+    "fin": 4.888
+   },
+   {
+    "mot": "les",
+    "debut": 4.923,
+    "fin": 5.085
+   },
+   {
+    "mot": "yeux",
+    "debut": 5.19,
+    "fin": 5.364
+   },
+   {
+    "mot": "sur",
+    "debut": 5.399,
+    "fin": 5.608
+   },
+   {
+    "mot": "un",
+    "debut": 5.677,
+    "fin": 5.735
+   },
+   {
+    "mot": "écran.",
+    "debut": 5.828,
+    "fin": 6.502
+   }
+  ]
+ },
+ "11": {
+  "perso": "NARR",
+  "texte": "Je me suis souvenu. Depuis un mois, je ne jouais plus dehors. Je ne la regardais même plus.",
+  "duree": 4.551111,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.104
+   },
+   {
+    "mot": "me",
+    "debut": 0.139,
+    "fin": 0.197
+   },
+   {
+    "mot": "suis",
+    "debut": 0.221,
+    "fin": 0.36
+   },
+   {
+    "mot": "souvenu.",
+    "debut": 0.383,
+    "fin": 0.789
+   },
+   {
+    "mot": "Depuis",
+    "debut": 1.068,
+    "fin": 1.358
+   },
+   {
+    "mot": "un",
+    "debut": 1.405,
+    "fin": 1.486
+   },
+   {
+    "mot": "mois,",
+    "debut": 1.521,
+    "fin": 1.776
+   },
+   {
+    "mot": "je",
+    "debut": 1.881,
+    "fin": 1.974
+   },
+   {
+    "mot": "ne",
+    "debut": 2.009,
+    "fin": 2.055
+   },
+   {
+    "mot": "jouais",
+    "debut": 2.078,
+    "fin": 2.252
+   },
+   {
+    "mot": "plus",
+    "debut": 2.276,
+    "fin": 2.415
+   },
+   {
+    "mot": "dehors.",
+    "debut": 2.438,
+    "fin": 2.821
+   },
+   {
+    "mot": "Je",
+    "debut": 3.158,
+    "fin": 3.251
+   },
+   {
+    "mot": "ne",
+    "debut": 3.286,
+    "fin": 3.344
+   },
+   {
+    "mot": "la",
+    "debut": 3.367,
+    "fin": 3.425
+   },
+   {
+    "mot": "regardais",
+    "debut": 3.448,
+    "fin": 3.808
+   },
+   {
+    "mot": "même",
+    "debut": 3.866,
+    "fin": 4.122
+   },
+   {
+    "mot": "plus.",
+    "debut": 4.156,
+    "fin": 4.551
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "J'ai cherché la mienne dans la foule. Elle était assise dans un coin. Toute petite.",
+  "duree": 3.390113,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "cherché",
+    "debut": 0.163,
+    "fin": 0.395
+   },
+   {
+    "mot": "la",
+    "debut": 0.43,
+    "fin": 0.488
+   },
+   {
+    "mot": "mienne",
+    "debut": 0.534,
+    "fin": 0.708
+   },
+   {
+    "mot": "dans",
+    "debut": 0.731,
+    "fin": 0.836
+   },
+   {
+    "mot": "la",
+    "debut": 0.859,
+    "fin": 0.917
+   },
+   {
+    "mot": "foule.",
+    "debut": 0.975,
+    "fin": 1.277
+   },
+   {
+    "mot": "Elle",
+    "debut": 1.347,
+    "fin": 1.498
+   },
+   {
+    "mot": "était",
+    "debut": 1.521,
+    "fin": 1.683
+   },
+   {
+    "mot": "assise",
+    "debut": 1.718,
+    "fin": 1.95
+   },
+   {
+    "mot": "dans",
+    "debut": 1.974,
+    "fin": 2.09
+   },
+   {
+    "mot": "un",
+    "debut": 2.136,
+    "fin": 2.183
+   },
+   {
+    "mot": "coin.",
+    "debut": 2.218,
+    "fin": 2.496
+   },
+   {
+    "mot": "Toute",
+    "debut": 2.566,
+    "fin": 2.775
+   },
+   {
+    "mot": "petite.",
+    "debut": 2.81,
+    "fin": 3.39
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Je ne lui ai pas dit viens. Je lui ai dit pardon. Et je lui ai proposé une partie de foot. Dehors. Au clair de lune.",
+  "duree": 5.665669,
+  "mots": [
+   {
+    "mot": "Je",
+    "debut": 0.0,
+    "fin": 0.139
+   },
+   {
+    "mot": "ne",
+    "debut": 0.186,
+    "fin": 0.232
+   },
+   {
+    "mot": "lui",
+    "debut": 0.255,
+    "fin": 0.348
+   },
+   {
+    "mot": "ai",
+    "debut": 0.383,
+    "fin": 0.43
+   },
+   {
+    "mot": "pas",
+    "debut": 0.464,
+    "fin": 0.557
+   },
+   {
+    "mot": "dit",
+    "debut": 0.58,
+    "fin": 0.708
+   },
+   {
+    "mot": "viens.",
+    "debut": 0.743,
+    "fin": 1.057
+   },
+   {
+    "mot": "Je",
+    "debut": 1.335,
+    "fin": 1.428
+   },
+   {
+    "mot": "lui",
+    "debut": 1.463,
+    "fin": 1.579
+   },
+   {
+    "mot": "ai",
+    "debut": 1.602,
+    "fin": 1.649
+   },
+   {
+    "mot": "dit",
+    "debut": 1.683,
+    "fin": 1.776
+   },
+   {
+    "mot": "pardon.",
+    "debut": 1.8,
+    "fin": 2.148
+   },
+   {
+    "mot": "Et",
+    "debut": 2.252,
+    "fin": 2.345
+   },
+   {
+    "mot": "je",
+    "debut": 2.38,
+    "fin": 2.45
+   },
+   {
+    "mot": "lui",
+    "debut": 2.485,
+    "fin": 2.589
+   },
+   {
+    "mot": "ai",
+    "debut": 2.612,
+    "fin": 2.659
+   },
+   {
+    "mot": "proposé",
+    "debut": 2.694,
+    "fin": 3.042
+   },
+   {
+    "mot": "une",
+    "debut": 3.077,
+    "fin": 3.17
+   },
+   {
+    "mot": "partie",
+    "debut": 3.193,
+    "fin": 3.46
+   },
+   {
+    "mot": "de",
+    "debut": 3.483,
+    "fin": 3.541
+   },
+   {
+    "mot": "foot.",
+    "debut": 3.576,
+    "fin": 3.959
+   },
+   {
+    "mot": "Dehors.",
+    "debut": 4.203,
+    "fin": 4.632
+   },
+   {
+    "mot": "Au",
+    "debut": 4.737,
+    "fin": 4.876
+   },
+   {
+    "mot": "clair",
+    "debut": 4.911,
+    "fin": 5.074
+   },
+   {
+    "mot": "de",
+    "debut": 5.12,
+    "fin": 5.178
+   },
+   {
+    "mot": "lune.",
+    "debut": 5.213,
+    "fin": 5.666
+   }
+  ]
+ },
+ "14": {
+  "perso": "NARR",
+  "texte": "Elle a hésité. Puis elle a tiré. Et elle a marqué. Évidemment.",
+  "duree": 3.715193,
+  "mots": [
+   {
+    "mot": "Elle",
+    "debut": 0.0,
+    "fin": 0.209
+   },
+   {
+    "mot": "a",
+    "debut": 0.232,
+    "fin": 0.267
+   },
+   {
+    "mot": "hésité.",
+    "debut": 0.313,
+    "fin": 0.871
+   },
+   {
+    "mot": "Puis",
+    "debut": 0.975,
+    "fin": 1.207
+   },
+   {
+    "mot": "elle",
+    "debut": 1.254,
+    "fin": 1.393
+   },
+   {
+    "mot": "a",
+    "debut": 1.416,
+    "fin": 1.44
+   },
+   {
+    "mot": "tiré.",
+    "debut": 1.474,
+    "fin": 1.869
+   },
+   {
+    "mot": "Et",
+    "debut": 1.985,
+    "fin": 2.101
+   },
+   {
+    "mot": "elle",
+    "debut": 2.159,
+    "fin": 2.276
+   },
+   {
+    "mot": "a",
+    "debut": 2.299,
+    "fin": 2.322
+   },
+   {
+    "mot": "marqué.",
+    "debut": 2.403,
+    "fin": 2.891
+   },
+   {
+    "mot": "Évidemment.",
+    "debut": 3.077,
+    "fin": 3.715
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Le lendemain, toute la ville a joué dehors. Et des centaines d'ombres sont rentrées chez elles.",
+  "duree": 4.086712,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.093
+   },
+   {
+    "mot": "lendemain,",
+    "debut": 0.128,
+    "fin": 0.453
+   },
+   {
+    "mot": "toute",
+    "debut": 0.499,
+    "fin": 0.755
+   },
+   {
+    "mot": "la",
+    "debut": 0.789,
+    "fin": 0.848
+   },
+   {
+    "mot": "ville",
+    "debut": 0.894,
+    "fin": 1.08
+   },
+   {
+    "mot": "a",
+    "debut": 1.138,
+    "fin": 1.173
+   },
+   {
+    "mot": "joué",
+    "debut": 1.242,
+    "fin": 1.393
+   },
+   {
+    "mot": "dehors.",
+    "debut": 1.428,
+    "fin": 1.846
+   },
+   {
+    "mot": "Et",
+    "debut": 1.997,
+    "fin": 2.101
+   },
+   {
+    "mot": "des",
+    "debut": 2.136,
+    "fin": 2.241
+   },
+   {
+    "mot": "centaines",
+    "debut": 2.287,
+    "fin": 2.752
+   },
+   {
+    "mot": "d'ombres",
+    "debut": 2.775,
+    "fin": 3.065
+   },
+   {
+    "mot": "sont",
+    "debut": 3.088,
+    "fin": 3.204
+   },
+   {
+    "mot": "rentrées",
+    "debut": 3.228,
+    "fin": 3.495
+   },
+   {
+    "mot": "chez",
+    "debut": 3.518,
+    "fin": 3.692
+   },
+   {
+    "mot": "elles.",
+    "debut": 3.75,
+    "fin": 4.087
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Même celle du vieux monsieur. Après quarante ans d'attente.",
+  "duree": 2.693515,
+  "mots": [
+   {
+    "mot": "Même",
+    "debut": 0.0,
+    "fin": 0.255
+   },
+   {
+    "mot": "celle",
+    "debut": 0.279,
+    "fin": 0.511
+   },
+   {
+    "mot": "du",
+    "debut": 0.534,
+    "fin": 0.615
+   },
+   {
+    "mot": "vieux",
+    "debut": 0.662,
+    "fin": 0.801
+   },
+   {
+    "mot": "monsieur.",
+    "debut": 0.836,
+    "fin": 1.207
+   },
+   {
+    "mot": "Après",
+    "debut": 1.358,
+    "fin": 1.625
+   },
+   {
+    "mot": "quarante",
+    "debut": 1.66,
+    "fin": 1.974
+   },
+   {
+    "mot": "ans",
+    "debut": 1.997,
+    "fin": 2.078
+   },
+   {
+    "mot": "d'attente.",
+    "debut": 2.113,
+    "fin": 2.694
+   }
+  ]
+ },
+ "17": {
+  "perso": "NARR",
+  "texte": "Mais en rentrant, j'ai vu une ombre sur le mur de ma chambre. Ce n'était pas la mienne. Et elle me faisait signe.",
+  "duree": 5.479909,
+  "mots": [
+   {
+    "mot": "Mais",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "en",
+    "debut": 0.186,
+    "fin": 0.244
+   },
+   {
+    "mot": "rentrant,",
+    "debut": 0.279,
+    "fin": 0.697
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.801,
+    "fin": 0.929
+   },
+   {
+    "mot": "vu",
+    "debut": 0.964,
+    "fin": 1.08
+   },
+   {
+    "mot": "une",
+    "debut": 1.161,
+    "fin": 1.324
+   },
+   {
+    "mot": "ombre",
+    "debut": 1.347,
+    "fin": 1.533
+   },
+   {
+    "mot": "sur",
+    "debut": 1.567,
+    "fin": 1.695
+   },
+   {
+    "mot": "le",
+    "debut": 1.73,
+    "fin": 1.8
+   },
+   {
+    "mot": "mur",
+    "debut": 1.834,
+    "fin": 1.985
+   },
+   {
+    "mot": "de",
+    "debut": 2.02,
+    "fin": 2.078
+   },
+   {
+    "mot": "ma",
+    "debut": 2.113,
+    "fin": 2.183
+   },
+   {
+    "mot": "chambre.",
+    "debut": 2.218,
+    "fin": 2.589
+   },
+   {
+    "mot": "Ce",
+    "debut": 2.775,
+    "fin": 2.891
+   },
+   {
+    "mot": "n'était",
+    "debut": 2.926,
+    "fin": 3.123
+   },
+   {
+    "mot": "pas",
+    "debut": 3.158,
+    "fin": 3.274
+   },
+   {
+    "mot": "la",
+    "debut": 3.309,
+    "fin": 3.367
+   },
+   {
+    "mot": "mienne.",
+    "debut": 3.413,
+    "fin": 3.762
+   },
+   {
+    "mot": "Et",
+    "debut": 4.04,
+    "fin": 4.203
+   },
+   {
+    "mot": "elle",
+    "debut": 4.389,
+    "fin": 4.574
+   },
+   {
+    "mot": "me",
+    "debut": 4.598,
+    "fin": 4.656
+   },
+   {
+    "mot": "faisait",
+    "debut": 4.69,
+    "fin": 4.923
+   },
+   {
+    "mot": "signe.",
+    "debut": 4.957,
+    "fin": 5.48
+   }
+  ]
+ },
+ "18": {
+  "perso": "NARR",
+  "texte": "Et toi, ton ombre, elle serait encore avec toi ? Dis-le en commentaire.",
+  "duree": 3.575873,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.221,
+    "fin": 0.418
+   },
+   {
+    "mot": "ton",
+    "debut": 0.453,
+    "fin": 0.604
+   },
+   {
+    "mot": "ombre,",
+    "debut": 0.65,
+    "fin": 0.964
+   },
+   {
+    "mot": "elle",
+    "debut": 1.091,
+    "fin": 1.231
+   },
+   {
+    "mot": "serait",
+    "debut": 1.265,
+    "fin": 1.509
+   },
+   {
+    "mot": "encore",
+    "debut": 1.567,
+    "fin": 1.846
+   },
+   {
+    "mot": "avec",
+    "debut": 1.881,
+    "fin": 2.02
+   },
+   {
+    "mot": "toi",
+    "debut": 2.078,
+    "fin": 2.241
+   },
+   {
+    "mot": "?",
+    "debut": 2.299,
+    "fin": 2.345
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 2.496,
+    "fin": 2.775
+   },
+   {
+    "mot": "en",
+    "debut": 2.81,
+    "fin": 2.868
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.914,
+    "fin": 3.576
+   }
+  ]
+ }
+}

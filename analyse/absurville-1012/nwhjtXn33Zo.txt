@@ -1,0 +1,564 @@
+Story en blocs | Dans cette ville on vit sur le dos d'un caméléon géant
+
+[  0.00] Dans
+[  0.16] cette
+[  0.38] ville,
+[  0.94] on
+[  1.02] vit
+[  1.16] sur
+[  1.34] le
+[  1.48] dos
+[  1.66] d
+[  1.76] 'un
+[  1.86] caméléon
+[  2.40] géant,
+[  3.02] perché
+[  3.38] en
+[  3.52] haut
+[  3.64] d
+[  3.74] 'un
+[  3.82] arbre.
+[  4.42] Et
+[  4.50] si
+[  4.64] tu
+[  4.76] n
+[  4.82] 'es
+[  4.88] pas
+[  5.02] habillé
+[  5.36] de
+[  5.46] sa
+[  5.60] couleur,
+[  6.26] il
+[  6.40] te
+[  6.54] prend
+[  6.74] pour
+[  6.92] une
+[  7.06] mouche,
+[  7.70] gobé.
+[  8.30] Et
+[  8.38] quand
+[  8.50] il
+[  8.66] est
+[  8.76] content,
+[  9.30] il
+[  9.40] devient
+[  9.72] tout
+[  9.96] rose.
+[ 10.56] Alors
+[ 10.72] le
+[ 10.96] maire
+[ 11.18] sort
+[ 11.40] son
+[ 11.60] tutu.
+[ 12.22] Le
+[ 12.30] caméléon
+[ 12.88] a
+[ 13.04] un
+[ 13.14] œil
+[ 13.34] sur
+[ 13.50] toi,
+[ 14.02] et
+[ 14.10] l
+[ 14.22] 'autre
+[ 14.38] sur
+[ 14.64] ta
+[ 14.78] voisine.
+[ 15.50] Le
+[ 15.60] maire
+[ 15.84] habite
+[ 16.18] tout
+[ 16.42] en
+[ 16.60] haut,
+[ 16.88] sur
+[ 17.00] la
+[ 17.14] grande
+[ 17.38] corne.
+[ 18.04] Sa
+[ 18.16] nouvelle
+[ 18.36] écharpe
+[ 18.82] verte
+[ 19.10] brille.
+[ 19.90] Il
+[ 20.08] dit
+[ 20.26] qu
+[ 20.38] 'elle
+[ 20.44] lui
+[ 20.60] va
+[ 20.80] à
+[ 21.02] ravir.
+[ 21.80] Moi,
+[ 22.30] à
+[ 22.40] 10
+[ 22.60] ans,
+[ 23.00] c
+[ 23.08] 'est
+[ 23.12] encore
+[ 23.38] maman
+[ 23.70] qui
+[ 23.88] m
+[ 23.98] 'habille.
+[ 24.46] Je
+[ 24.62] suis
+[ 24.78] d
+[ 24.90] 'Altonien,
+[ 25.54] je
+[ 25.64] confonds
+[ 25.98] le
+[ 26.12] rouge
+[ 26.38] et
+[ 26.58] le
+[ 26.72] vert.
+[ 27.20] Le
+[ 27.32] jour
+[ 27.50] où
+[ 27.64] j
+[ 27.72] 'ai
+[ 27.76] choisi
+[ 28.04] tout
+[ 28.20] seul,
+[ 28.74] j
+[ 28.86] 'ai
+[ 28.88] mis
+[ 28.98] les
+[ 29.12] deux.
+[ 29.30] Le
+[ 29.70] caméléon
+[ 30.20] m
+[ 30.32] 'a
+[ 30.34] raté
+[ 30.66] de
+[ 30.76] peu.
+[ 31.32] Depuis,
+[ 31.84] on
+[ 31.96] appelle
+[ 32.22] l
+[ 32.60] 'attache.
+[ 33.32] Maman
+[ 33.48] me
+[ 33.68] dit,
+[ 34.22] toi,
+[ 34.64] tu
+[ 34.72] vois
+[ 34.88] le
+[ 35.02] monde
+[ 35.22] autrement.
+[ 36.02] Mais
+[ 36.10] depuis
+[ 36.34] un
+[ 36.58] mois,
+[ 37.04] notre
+[ 37.18] caméléon
+[ 37.76] devient
+[ 38.00] tout
+[ 38.30] noir,
+[ 38.70] sans
+[ 38.94] prévenir.
+[ 39.70] Toute
+[ 39.82] la
+[ 40.04] ville
+[ 40.20] court
+[ 40.44] se
+[ 40.62] changer.
+[ 41.28] Le
+[ 41.38] maire
+[ 41.62] rigole.
+[ 42.30] Notre
+[ 42.44] caméléon
+[ 43.06] broie
+[ 43.36] du
+[ 43.46] noir.
+[ 44.02] Il
+[ 44.14] est
+[ 44.24] triste,
+[ 44.94] il
+[ 45.06] lui
+[ 45.16] faut
+[ 45.34] une
+[ 45.46] fête.
+[ 46.10] Hier
+[ 46.26] soir,
+[ 46.80] le
+[ 46.92] caméléon
+[ 47.40] est
+[ 47.50] devenu
+[ 47.78] noir
+[ 48.04] d
+[ 48.26] 'un
+[ 48.30] coup.
+[ 48.86] Ma
+[ 48.92] petite
+[ 49.14] soeur,
+[ 49.68] en
+[ 49.78] rose,
+[ 50.26] a
+[ 50.34] failli
+[ 50.66] être
+[ 50.86] gobé.
+[ 51.56] Et
+[ 51.62] demain,
+[ 52.14] elle
+[ 52.20] chante
+[ 52.50] à
+[ 52.62] la
+[ 52.68] fête
+[ 52.86] du
+[ 53.04] maire,
+[ 53.40] au
+[ 53.52] bout
+[ 53.64] de
+[ 53.72] la
+[ 53.80] branche.
+[ 54.42] Je
+[ 54.54] dois
+[ 54.80] savoir
+[ 55.18] pourquoi
+[ 55.52] il
+[ 55.70] devient
+[ 55.94] noir.
+[ 56.52] Avant
+[ 56.74] de
+[ 56.94] main.
+[ 57.32] Moi,
+[ 57.80] je
+[ 57.88] ne
+[ 57.98] vois
+[ 58.10] pas
+[ 58.24] bien
+[ 58.44] les
+[ 58.56] couleurs.
+[ 58.88] Mais
+[ 59.34] je
+[ 59.44] vois
+[ 59.58] les
+[ 59.72] formes.
+[ 60.40] Et
+[ 60.44] l
+[ 60.54] 'écharpe
+[ 60.86] du
+[ 61.04] maire
+[ 61.34] a
+[ 61.52] des
+[ 61.70] écailles.
+[ 62.32] Cette
+[ 62.48] nuit,
+[ 62.94] je
+[ 63.10] pars
+[ 63.28] seul
+[ 63.54] dans
+[ 63.68] la
+[ 63.82] forêt.
+[ 64.36] Tout
+[ 64.48] est
+[ 64.68] vert.
+[ 65.18] On
+[ 65.26] s
+[ 65.40] 'y
+[ 65.46] perd.
+[ 66.06] Soudain,
+[ 66.72] un
+[ 66.82] arbre
+[ 67.08] bouge.
+[ 67.70] Sans
+[ 67.96] un
+[ 68.18] souffle
+[ 68.44] devant.
+[ 69.00] Il
+[ 69.08] n
+[ 69.20] 'a
+[ 69.22] pas
+[ 69.34] d
+[ 69.44] 'écorce.
+[ 70.06] Il
+[ 70.18] a
+[ 70.26] des
+[ 70.42] écailles.
+[ 71.18] Et
+[ 71.24] dans
+[ 71.36] les
+[ 71.50] feuilles,
+[ 72.10] un
+[ 72.24] œil
+[ 72.48] s
+[ 72.68] 'ouvre.
+[ 73.14] Cet
+[ 73.38] arbre,
+[ 73.86] c
+[ 74.02] 'est
+[ 74.06] un
+[ 74.20] serpent.
+[ 75.02] Enroulé
+[ 75.42] autour
+[ 75.62] de
+[ 75.82] notre
+[ 75.92] branche.
+[ 76.70] Il
+[ 76.78] a
+[ 76.88] la
+[ 76.98] couleur
+[ 77.16] des
+[ 77.38] feuilles.
+[ 77.90] Personne
+[ 78.30] ne
+[ 78.40] peut
+[ 78.52] le
+[ 78.64] voir.
+[ 79.16] Sauf
+[ 79.42] moi.
+[ 79.98] Et
+[ 80.02] la
+[ 80.14] belle
+[ 80.24] écharpe
+[ 80.60] du
+[ 80.76] maire,
+[ 81.26] une
+[ 81.46] peau
+[ 81.76] que
+[ 81.88] le
+[ 82.02] serpent
+[ 82.32] a
+[ 82.54] laissé
+[ 82.84] en
+[ 82.96] grandissant.
+[ 83.72] Le
+[ 83.84] maire
+[ 84.08] le
+[ 84.20] savait.
+[ 84.84] Mais
+[ 84.94] il
+[ 85.04] tenait
+[ 85.28] trop
+[ 85.52] à
+[ 85.66] son
+[ 85.80] écharpe.
+[ 86.28] Notre
+[ 86.62] caméléon
+[ 87.14] n
+[ 87.26] 'est
+[ 87.28] pas
+[ 87.40] triste.
+[ 88.10] Il
+[ 88.20] a
+[ 88.30] peur.
+[ 89.06] Maman
+[ 89.18] avait
+[ 89.42] raison.
+[ 90.06] Je
+[ 90.18] vois
+[ 90.40] le
+[ 90.56] monde
+[ 90.76] autrement.
+[ 91.56] À
+[ 91.64] la
+[ 91.72] fête,
+[ 92.18] je
+[ 92.30] cri.
+[ 92.78] Un
+[ 92.92] serpent.
+[ 93.76] Le
+[ 93.88] maire
+[ 94.12] Rickane.
+[ 94.76] Tu
+[ 94.92] confonds
+[ 95.32] tout,
+[ 95.66] la
+[ 95.80] tâche.
+[ 96.58] Mais
+[ 96.68] au
+[ 96.92] -dessus
+[ 97.14] de
+[ 97.28] ma
+[ 97.36] petite
+[ 97.62] sœur,
+[ 98.26] la
+[ 98.38] forêt
+[ 98.82] ouvre
+[ 99.20] la
+[ 99.36] gueule.
+[ 99.92] La
+[100.08] foule
+[100.32] hurle.
+[101.12] Et
+[101.26] le
+[101.40] serpent
+[101.66] disparaît.
+[102.66] Même
+[102.88] le
+[103.06] caméléon
+[103.58] ne
+[103.68] le
+[103.76] voit
+[103.84] plus.
+[104.42] Lui,
+[104.92] il
+[105.04] gobe
+[105.32] tout
+[105.54] ce
+[105.68] qui
+[105.78] n
+[105.86] 'a
+[105.88] pas
+[106.00] sa
+[106.16] couleur.
+[106.88] Alors
+[107.06] je
+[107.26] cri.
+[107.78] Lancez
+[108.08] du
+[108.18] rouge.
+[108.70] Là
+[108.80] où
+[108.92] je
+[109.02] montre.
+[109.66] Mais
+[109.80] moi,
+[110.24] je
+[110.38] ne
+[110.48] vois
+[110.62] pas
+[110.84] le
+[111.00] rouge.
+[111.68] Alors
+[111.88] maman
+[112.20] trie
+[112.52] les
+[112.64] guirlandes.
+[113.30] Et
+[113.38] je
+[113.50] montre
+[113.76] où
+[113.92] viser.
+[114.44] Toute
+[114.60] la
+[114.78] ville
+[114.96] lance
+[115.20] ses
+[115.44] guirlandes.
+[115.90] Ses
+[116.16] bonnets,
+[116.70] ses
+[116.80] écharpes.
+[117.60] Le
+[117.70] premier
+[118.04] anneau
+[118.32] du
+[118.44] serpent
+[118.72] devient
+[119.10] rouge.
+[119.70] Puis
+[120.00] le
+[120.30] deuxième.
+[121.04] Pour
+[121.12] le
+[121.24] dernier,
+[121.86] il
+[121.92] ne
+[122.04] reste
+[122.24] que
+[122.52] le
+[122.68] tutu
+[122.88] du
+[123.08] maire.
+[123.58] Je
+[123.74] le
+[123.86] chip
+[124.06] et
+[124.48] je
+[124.62] le
+[124.74] lance.
+[125.34] Le
+[125.46] maire
+[125.64] saute
+[125.90] pour
+[126.12] le
+[126.22] rattraper
+[126.66] et
+[127.08] atterrit
+[127.64] sur
+[127.80] le
+[127.92] serpent.
+[128.56] Le
+[128.64] caméléon
+[129.20] tourne
+[129.50] un
+[129.58] œil.
+[130.08] Et
+[130.20] sa
+[130.36] langue
+[130.60] part
+[130.88] comme
+[131.18] l
+[131.30] 'éclair.
+[131.86] Le
+[132.08] serpent
+[132.34] s
+[132.68] 'envole
+[132.94] au
+[133.04] fond
+[133.16] de
+[133.24] la
+[133.34] forêt.
+[133.86] Avec
+[134.06] le
+[134.32] maire
+[134.52] dessus.
+[135.22] Ce
+[135.34] matin,
+[135.96] maman
+[136.12] ne
+[136.28] m
+[136.38] 'habille
+[136.52] pas.
+[137.04] Elle
+[137.14] me
+[137.26] laisse
+[137.38] choisir.
+[138.18] Je
+[138.26] mets
+[138.40] du
+[138.50] rouge
+[138.82] et
+[139.08] du
+[139.24] vert.
+[139.80] Et
+[139.90] le
+[140.02] caméléon,
+[140.66] pour
+[140.84] la
+[140.98] première
+[141.34] fois,
+[142.00] prend
+[142.14] mes
+[142.30] couleurs.
+[142.90] Et
+[143.00] toute
+[143.22] la
+[143.44] ville
+[143.62] s
+[143.80] 'habille
+[143.94] pareil.
+[144.60] Pour
+[144.76] moi.
+[144.98] Mais
+[145.42] entre
+[145.80] deux
+[146.06] guirlandes,
+[146.84] j
+[146.86] 'ai
+[146.94] vu
+[147.06] une
+[147.18] forme
+[147.44] très
+[147.84] longue.
+[148.48] Le
+[148.58] serpent
+[148.84] n
+[149.06] 'est
+[149.12] pas
+[149.26] parti.
+[150.02] Il
+[150.12] a
+[150.26] appris
+[150.68] à
+[150.90] changer
+[151.24] de
+[151.44] couleur.

@@ -1,0 +1,30 @@
+{
+ "dossier": "assets/roblox/abs_03_anniversaire",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "GRISARD": "GFj5Qf6cNQ3Lgp8VKBwc",
+  "MAMIE": "PSVUmed8NvS8aUA3d5oO",
+  "MAIRE": "papd083UqIoSWdSkh3fG"
+ },
+ "lignes": [
+  ["01", "NARR", "Dans cette ville, le jour de ton anniversaire, tout ce que tu demandes est gratuit. Tout."],
+  ["02", "NARR", "Sami a demandé une piscine. Le soir même, elle était dans son salon."],
+  ["03", "NARR", "Inès a demandé un poney. Elle en a reçu trois, parce qu'elle a dit poney trois fois."],
+  ["04", "NARR", "Papi Marcel a demandé d'avoir vingt ans. Ça, ça n'a pas marché. Alors on lui a offert un skate."],
+  ["05", "NARR", "Moi, je suis né un vingt-neuf février. Mon anniversaire ne tombe que tous les quatre ans."],
+  ["06", "NARR", "Et cette année, je savais exactement quoi demander."],
+  ["07", "NARR", "Mamie Rose tenait la boulangerie du quartier depuis cinquante ans. Les meilleurs croissants de la ville."],
+  ["08", "NARR", "Mais monsieur Grisard, l'homme le plus riche du quartier, voulait la raser pour construire un parking."],
+  ["09", "GRISARD", "Vendredi, je rase tout !"],
+  ["10", "MAMIE", "Cinquante ans de croissants... et il me reste trois jours.", "triste"],
+  ["11", "NARR", "Le vingt-neuf février, à minuit pile, j'ai couru à la mairie. En pyjama."],
+  ["12", "NARR", "Toute la ville attendait ma demande. Une console ? Un jet privé ?"],
+  ["13", "NARR", "J'ai demandé la boulangerie de Mamie Rose. À elle. Pour toujours."],
+  ["14", "MAIRE", "Accordé !"],
+  ["15", "NARR", "Grisard est devenu tout rouge. Ses bulldozers sont repartis à vide."],
+  ["16", "NARR", "Mamie Rose a pleuré dans son tablier. Et toute la ville a mangé des croissants gratuits."],
+  ["17", "NARR", "Mais en partant, Grisard m'a glissé un petit papier dans la main."],
+  ["18", "GRISARD", "Joyeux anniversaire, petit. Le mien... c'est demain.", "froid"],
+  ["19", "NARR", "Et toi, qu'est-ce que tu demanderais le jour de ton anniversaire ? Dis-le en commentaire."]
+ ]
+}

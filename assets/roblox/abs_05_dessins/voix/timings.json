@@ -1,0 +1,1164 @@
+{
+ "01": {
+  "perso": "NARR",
+  "texte": "Tout ce que je dessine devient réel. Le problème ? Je dessine super mal.",
+  "duree": 3.436553,
+  "mots": [
+   {
+    "mot": "Tout",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "ce",
+    "debut": 0.197,
+    "fin": 0.255
+   },
+   {
+    "mot": "que",
+    "debut": 0.279,
+    "fin": 0.36
+   },
+   {
+    "mot": "je",
+    "debut": 0.395,
+    "fin": 0.453
+   },
+   {
+    "mot": "dessine",
+    "debut": 0.488,
+    "fin": 0.778
+   },
+   {
+    "mot": "devient",
+    "debut": 0.801,
+    "fin": 1.068
+   },
+   {
+    "mot": "réel.",
+    "debut": 1.103,
+    "fin": 1.463
+   },
+   {
+    "mot": "Le",
+    "debut": 1.649,
+    "fin": 1.73
+   },
+   {
+    "mot": "problème",
+    "debut": 1.765,
+    "fin": 2.078
+   },
+   {
+    "mot": "?",
+    "debut": 2.113,
+    "fin": 2.148
+   },
+   {
+    "mot": "Je",
+    "debut": 2.299,
+    "fin": 2.38
+   },
+   {
+    "mot": "dessine",
+    "debut": 2.415,
+    "fin": 2.694
+   },
+   {
+    "mot": "super",
+    "debut": 2.717,
+    "fin": 2.972
+   },
+   {
+    "mot": "mal.",
+    "debut": 3.019,
+    "fin": 3.437
+   }
+  ]
+ },
+ "02": {
+  "perso": "NARR",
+  "texte": "Dans cette ville, à douze ans, la roue te donne un pouvoir. Moi, je suis tombé sur : tes dessins prennent vie.",
+  "duree": 5.526349,
+  "mots": [
+   {
+    "mot": "Dans",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "cette",
+    "debut": 0.209,
+    "fin": 0.372
+   },
+   {
+    "mot": "ville,",
+    "debut": 0.406,
+    "fin": 0.708
+   },
+   {
+    "mot": "à",
+    "debut": 0.778,
+    "fin": 0.813
+   },
+   {
+    "mot": "douze",
+    "debut": 0.894,
+    "fin": 1.115
+   },
+   {
+    "mot": "ans,",
+    "debut": 1.138,
+    "fin": 1.312
+   },
+   {
+    "mot": "la",
+    "debut": 1.521,
+    "fin": 1.602
+   },
+   {
+    "mot": "roue",
+    "debut": 1.66,
+    "fin": 1.8
+   },
+   {
+    "mot": "te",
+    "debut": 1.823,
+    "fin": 1.892
+   },
+   {
+    "mot": "donne",
+    "debut": 1.927,
+    "fin": 2.078
+   },
+   {
+    "mot": "un",
+    "debut": 2.101,
+    "fin": 2.148
+   },
+   {
+    "mot": "pouvoir.",
+    "debut": 2.183,
+    "fin": 2.81
+   },
+   {
+    "mot": "Moi,",
+    "debut": 3.193,
+    "fin": 3.39
+   },
+   {
+    "mot": "je",
+    "debut": 3.425,
+    "fin": 3.495
+   },
+   {
+    "mot": "suis",
+    "debut": 3.529,
+    "fin": 3.657
+   },
+   {
+    "mot": "tombé",
+    "debut": 3.692,
+    "fin": 3.878
+   },
+   {
+    "mot": "sur",
+    "debut": 3.913,
+    "fin": 4.203
+   },
+   {
+    "mot": ":",
+    "debut": 4.238,
+    "fin": 4.261
+   },
+   {
+    "mot": "tes",
+    "debut": 4.296,
+    "fin": 4.447
+   },
+   {
+    "mot": "dessins",
+    "debut": 4.481,
+    "fin": 4.807
+   },
+   {
+    "mot": "prennent",
+    "debut": 4.83,
+    "fin": 5.097
+   },
+   {
+    "mot": "vie.",
+    "debut": 5.12,
+    "fin": 5.526
+   }
+  ]
+ },
+ "03": {
+  "perso": "NARR",
+  "texte": "J'ai dessiné un chien. Il est arrivé. Une saucisse avec six pattes. Il s'appelle Patate.",
+  "duree": 4.504671,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.174
+   },
+   {
+    "mot": "dessiné",
+    "debut": 0.209,
+    "fin": 0.511
+   },
+   {
+    "mot": "un",
+    "debut": 0.546,
+    "fin": 0.592
+   },
+   {
+    "mot": "chien.",
+    "debut": 0.639,
+    "fin": 0.952
+   },
+   {
+    "mot": "Il",
+    "debut": 1.138,
+    "fin": 1.242
+   },
+   {
+    "mot": "est",
+    "debut": 1.3,
+    "fin": 1.37
+   },
+   {
+    "mot": "arrivé.",
+    "debut": 1.416,
+    "fin": 1.834
+   },
+   {
+    "mot": "Une",
+    "debut": 1.939,
+    "fin": 2.09
+   },
+   {
+    "mot": "saucisse",
+    "debut": 2.113,
+    "fin": 2.45
+   },
+   {
+    "mot": "avec",
+    "debut": 2.473,
+    "fin": 2.612
+   },
+   {
+    "mot": "six",
+    "debut": 2.659,
+    "fin": 2.81
+   },
+   {
+    "mot": "pattes.",
+    "debut": 2.833,
+    "fin": 3.17
+   },
+   {
+    "mot": "Il",
+    "debut": 3.274,
+    "fin": 3.367
+   },
+   {
+    "mot": "s'appelle",
+    "debut": 3.413,
+    "fin": 3.75
+   },
+   {
+    "mot": "Patate.",
+    "debut": 3.82,
+    "fin": 4.505
+   }
+  ]
+ },
+ "04": {
+  "perso": "NARR",
+  "texte": "J'ai dessiné une voiture pour aller à l'école. Elle avait des roues carrées.",
+  "duree": 3.343673,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "dessiné",
+    "debut": 0.221,
+    "fin": 0.499
+   },
+   {
+    "mot": "une",
+    "debut": 0.522,
+    "fin": 0.615
+   },
+   {
+    "mot": "voiture",
+    "debut": 0.65,
+    "fin": 1.022
+   },
+   {
+    "mot": "pour",
+    "debut": 1.045,
+    "fin": 1.173
+   },
+   {
+    "mot": "aller",
+    "debut": 1.207,
+    "fin": 1.347
+   },
+   {
+    "mot": "à",
+    "debut": 1.37,
+    "fin": 1.393
+   },
+   {
+    "mot": "l'école.",
+    "debut": 1.416,
+    "fin": 1.788
+   },
+   {
+    "mot": "Elle",
+    "debut": 1.997,
+    "fin": 2.171
+   },
+   {
+    "mot": "avait",
+    "debut": 2.194,
+    "fin": 2.357
+   },
+   {
+    "mot": "des",
+    "debut": 2.38,
+    "fin": 2.485
+   },
+   {
+    "mot": "roues",
+    "debut": 2.554,
+    "fin": 2.717
+   },
+   {
+    "mot": "carrées.",
+    "debut": 2.752,
+    "fin": 3.344
+   }
+  ]
+ },
+ "05": {
+  "perso": "KEVIN",
+  "texte": "Hé, Picasso ! Dessine-toi des muscles !",
+  "duree": 1.996916,
+  "mots": [
+   {
+    "mot": "Hé,",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "Picasso",
+    "debut": 0.186,
+    "fin": 0.685
+   },
+   {
+    "mot": "!",
+    "debut": 0.72,
+    "fin": 0.743
+   },
+   {
+    "mot": "Dessine-toi",
+    "debut": 0.778,
+    "fin": 1.289
+   },
+   {
+    "mot": "des",
+    "debut": 1.324,
+    "fin": 1.416
+   },
+   {
+    "mot": "muscles",
+    "debut": 1.451,
+    "fin": 1.765
+   },
+   {
+    "mot": "!",
+    "debut": 1.8,
+    "fin": 1.997
+   }
+  ]
+ },
+ "06": {
+  "perso": "NARR",
+  "texte": "Kévin, le caïd à la super-vitesse. Ce jour-là, il a volé le vélo de Lily.",
+  "duree": 3.947392,
+  "mots": [
+   {
+    "mot": "Kévin,",
+    "debut": 0.0,
+    "fin": 0.499
+   },
+   {
+    "mot": "le",
+    "debut": 0.627,
+    "fin": 0.697
+   },
+   {
+    "mot": "caïd",
+    "debut": 0.743,
+    "fin": 0.987
+   },
+   {
+    "mot": "à",
+    "debut": 1.022,
+    "fin": 1.045
+   },
+   {
+    "mot": "la",
+    "debut": 1.068,
+    "fin": 1.126
+   },
+   {
+    "mot": "super-vitesse.",
+    "debut": 1.161,
+    "fin": 1.927
+   },
+   {
+    "mot": "Ce",
+    "debut": 2.113,
+    "fin": 2.206
+   },
+   {
+    "mot": "jour-là,",
+    "debut": 2.252,
+    "fin": 2.589
+   },
+   {
+    "mot": "il",
+    "debut": 2.624,
+    "fin": 2.728
+   },
+   {
+    "mot": "a",
+    "debut": 2.786,
+    "fin": 2.81
+   },
+   {
+    "mot": "volé",
+    "debut": 2.856,
+    "fin": 3.065
+   },
+   {
+    "mot": "le",
+    "debut": 3.1,
+    "fin": 3.158
+   },
+   {
+    "mot": "vélo",
+    "debut": 3.193,
+    "fin": 3.355
+   },
+   {
+    "mot": "de",
+    "debut": 3.402,
+    "fin": 3.46
+   },
+   {
+    "mot": "Lily.",
+    "debut": 3.495,
+    "fin": 3.947
+   }
+  ]
+ },
+ "07": {
+  "perso": "LILY",
+  "texte": "Rends-le-moi ! C'est le vélo de mon grand-père !",
+  "duree": 2.832834,
+  "mots": [
+   {
+    "mot": "Rends-le-moi",
+    "debut": 0.0,
+    "fin": 0.65
+   },
+   {
+    "mot": "!",
+    "debut": 0.743,
+    "fin": 0.789
+   },
+   {
+    "mot": "C'est",
+    "debut": 1.103,
+    "fin": 1.324
+   },
+   {
+    "mot": "le",
+    "debut": 1.347,
+    "fin": 1.428
+   },
+   {
+    "mot": "vélo",
+    "debut": 1.474,
+    "fin": 1.695
+   },
+   {
+    "mot": "de",
+    "debut": 1.741,
+    "fin": 1.811
+   },
+   {
+    "mot": "mon",
+    "debut": 1.858,
+    "fin": 1.962
+   },
+   {
+    "mot": "grand-père",
+    "debut": 2.009,
+    "fin": 2.485
+   },
+   {
+    "mot": "!",
+    "debut": 2.554,
+    "fin": 2.833
+   }
+  ]
+ },
+ "08": {
+  "perso": "NARR",
+  "texte": "J'ai dessiné une cage autour de lui. Elle est sortie toute tordue. Il est passé entre les barreaux.",
+  "duree": 4.551111,
+  "mots": [
+   {
+    "mot": "J'ai",
+    "debut": 0.0,
+    "fin": 0.151
+   },
+   {
+    "mot": "dessiné",
+    "debut": 0.186,
+    "fin": 0.453
+   },
+   {
+    "mot": "une",
+    "debut": 0.476,
+    "fin": 0.557
+   },
+   {
+    "mot": "cage",
+    "debut": 0.592,
+    "fin": 0.801
+   },
+   {
+    "mot": "autour",
+    "debut": 0.824,
+    "fin": 1.01
+   },
+   {
+    "mot": "de",
+    "debut": 1.045,
+    "fin": 1.103
+   },
+   {
+    "mot": "lui.",
+    "debut": 1.138,
+    "fin": 1.405
+   },
+   {
+    "mot": "Elle",
+    "debut": 1.556,
+    "fin": 1.718
+   },
+   {
+    "mot": "est",
+    "debut": 1.741,
+    "fin": 1.823
+   },
+   {
+    "mot": "sortie",
+    "debut": 1.846,
+    "fin": 2.218
+   },
+   {
+    "mot": "toute",
+    "debut": 2.299,
+    "fin": 2.519
+   },
+   {
+    "mot": "tordue.",
+    "debut": 2.543,
+    "fin": 2.902
+   },
+   {
+    "mot": "Il",
+    "debut": 3.053,
+    "fin": 3.181
+   },
+   {
+    "mot": "est",
+    "debut": 3.239,
+    "fin": 3.309
+   },
+   {
+    "mot": "passé",
+    "debut": 3.344,
+    "fin": 3.634
+   },
+   {
+    "mot": "entre",
+    "debut": 3.692,
+    "fin": 3.889
+   },
+   {
+    "mot": "les",
+    "debut": 3.913,
+    "fin": 4.005
+   },
+   {
+    "mot": "barreaux.",
+    "debut": 4.04,
+    "fin": 4.551
+   }
+  ]
+ },
+ "09": {
+  "perso": "NARR",
+  "texte": "Alors j'ai dessiné le truc le plus terrifiant possible. Un dragon.",
+  "duree": 3.297234,
+  "mots": [
+   {
+    "mot": "Alors",
+    "debut": 0.0,
+    "fin": 0.232
+   },
+   {
+    "mot": "j'ai",
+    "debut": 0.29,
+    "fin": 0.395
+   },
+   {
+    "mot": "dessiné",
+    "debut": 0.43,
+    "fin": 0.72
+   },
+   {
+    "mot": "le",
+    "debut": 0.755,
+    "fin": 0.824
+   },
+   {
+    "mot": "truc",
+    "debut": 0.871,
+    "fin": 1.033
+   },
+   {
+    "mot": "le",
+    "debut": 1.103,
+    "fin": 1.173
+   },
+   {
+    "mot": "plus",
+    "debut": 1.207,
+    "fin": 1.347
+   },
+   {
+    "mot": "terrifiant",
+    "debut": 1.393,
+    "fin": 1.846
+   },
+   {
+    "mot": "possible.",
+    "debut": 1.881,
+    "fin": 2.368
+   },
+   {
+    "mot": "Un",
+    "debut": 2.612,
+    "fin": 2.705
+   },
+   {
+    "mot": "dragon.",
+    "debut": 2.74,
+    "fin": 3.297
+   }
+  ]
+ },
+ "10": {
+  "perso": "NARR",
+  "texte": "Ça a donné... une pomme de terre avec des ailes. Toute la cour a explosé de rire.",
+  "duree": 4.133152,
+  "mots": [
+   {
+    "mot": "Ça",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "a",
+    "debut": 0.232,
+    "fin": 0.255
+   },
+   {
+    "mot": "donné...",
+    "debut": 0.29,
+    "fin": 0.673
+   },
+   {
+    "mot": "une",
+    "debut": 0.708,
+    "fin": 0.882
+   },
+   {
+    "mot": "pomme",
+    "debut": 0.917,
+    "fin": 1.115
+   },
+   {
+    "mot": "de",
+    "debut": 1.149,
+    "fin": 1.207
+   },
+   {
+    "mot": "terre",
+    "debut": 1.254,
+    "fin": 1.498
+   },
+   {
+    "mot": "avec",
+    "debut": 1.533,
+    "fin": 1.718
+   },
+   {
+    "mot": "des",
+    "debut": 1.765,
+    "fin": 1.869
+   },
+   {
+    "mot": "ailes.",
+    "debut": 1.927,
+    "fin": 2.159
+   },
+   {
+    "mot": "Toute",
+    "debut": 2.496,
+    "fin": 2.705
+   },
+   {
+    "mot": "la",
+    "debut": 2.74,
+    "fin": 2.798
+   },
+   {
+    "mot": "cour",
+    "debut": 2.844,
+    "fin": 3.065
+   },
+   {
+    "mot": "a",
+    "debut": 3.1,
+    "fin": 3.123
+   },
+   {
+    "mot": "explosé",
+    "debut": 3.158,
+    "fin": 3.599
+   },
+   {
+    "mot": "de",
+    "debut": 3.634,
+    "fin": 3.692
+   },
+   {
+    "mot": "rire.",
+    "debut": 3.727,
+    "fin": 4.133
+   }
+  ]
+ },
+ "11": {
+  "perso": "KEVIN",
+  "texte": "C'est ça ton monstre ? Une frite ?",
+  "duree": 1.625397,
+  "mots": [
+   {
+    "mot": "C'est",
+    "debut": 0.0,
+    "fin": 0.197
+   },
+   {
+    "mot": "ça",
+    "debut": 0.221,
+    "fin": 0.313
+   },
+   {
+    "mot": "ton",
+    "debut": 0.36,
+    "fin": 0.476
+   },
+   {
+    "mot": "monstre",
+    "debut": 0.511,
+    "fin": 0.813
+   },
+   {
+    "mot": "?",
+    "debut": 0.836,
+    "fin": 0.871
+   },
+   {
+    "mot": "Une",
+    "debut": 0.906,
+    "fin": 1.08
+   },
+   {
+    "mot": "frite",
+    "debut": 1.126,
+    "fin": 1.393
+   },
+   {
+    "mot": "?",
+    "debut": 1.451,
+    "fin": 1.625
+   }
+  ]
+ },
+ "12": {
+  "perso": "NARR",
+  "texte": "Et là, la patate a éternué. Une énorme boule de feu. Pile sur les baskets de Kévin.",
+  "duree": 5.01551,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.163
+   },
+   {
+    "mot": "là,",
+    "debut": 0.197,
+    "fin": 0.488
+   },
+   {
+    "mot": "la",
+    "debut": 0.592,
+    "fin": 0.673
+   },
+   {
+    "mot": "patate",
+    "debut": 0.72,
+    "fin": 1.057
+   },
+   {
+    "mot": "a",
+    "debut": 1.08,
+    "fin": 1.115
+   },
+   {
+    "mot": "éternué.",
+    "debut": 1.219,
+    "fin": 1.834
+   },
+   {
+    "mot": "Une",
+    "debut": 1.985,
+    "fin": 2.229
+   },
+   {
+    "mot": "énorme",
+    "debut": 2.264,
+    "fin": 2.612
+   },
+   {
+    "mot": "boule",
+    "debut": 2.647,
+    "fin": 2.821
+   },
+   {
+    "mot": "de",
+    "debut": 2.856,
+    "fin": 2.914
+   },
+   {
+    "mot": "feu.",
+    "debut": 2.984,
+    "fin": 3.216
+   },
+   {
+    "mot": "Pile",
+    "debut": 3.425,
+    "fin": 3.68
+   },
+   {
+    "mot": "sur",
+    "debut": 3.704,
+    "fin": 3.831
+   },
+   {
+    "mot": "les",
+    "debut": 3.866,
+    "fin": 3.947
+   },
+   {
+    "mot": "baskets",
+    "debut": 3.994,
+    "fin": 4.331
+   },
+   {
+    "mot": "de",
+    "debut": 4.354,
+    "fin": 4.423
+   },
+   {
+    "mot": "Kévin.",
+    "debut": 4.47,
+    "fin": 5.016
+   }
+  ]
+ },
+ "13": {
+  "perso": "NARR",
+  "texte": "Il est parti en courant pieds nus. Sans le vélo.",
+  "duree": 2.461315,
+  "mots": [
+   {
+    "mot": "Il",
+    "debut": 0.0,
+    "fin": 0.116
+   },
+   {
+    "mot": "est",
+    "debut": 0.174,
+    "fin": 0.244
+   },
+   {
+    "mot": "parti",
+    "debut": 0.267,
+    "fin": 0.534
+   },
+   {
+    "mot": "en",
+    "debut": 0.569,
+    "fin": 0.615
+   },
+   {
+    "mot": "courant",
+    "debut": 0.662,
+    "fin": 0.894
+   },
+   {
+    "mot": "pieds",
+    "debut": 0.929,
+    "fin": 1.126
+   },
+   {
+    "mot": "nus.",
+    "debut": 1.196,
+    "fin": 1.393
+   },
+   {
+    "mot": "Sans",
+    "debut": 1.637,
+    "fin": 1.834
+   },
+   {
+    "mot": "le",
+    "debut": 1.869,
+    "fin": 1.927
+   },
+   {
+    "mot": "vélo.",
+    "debut": 1.974,
+    "fin": 2.461
+   }
+  ]
+ },
+ "14": {
+  "perso": "LILY",
+  "texte": "T'es le meilleur dessinateur de la ville !",
+  "duree": 1.950476,
+  "mots": [
+   {
+    "mot": "T'es",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "le",
+    "debut": 0.209,
+    "fin": 0.279
+   },
+   {
+    "mot": "meilleur",
+    "debut": 0.348,
+    "fin": 0.627
+   },
+   {
+    "mot": "dessinateur",
+    "debut": 0.673,
+    "fin": 1.196
+   },
+   {
+    "mot": "de",
+    "debut": 1.242,
+    "fin": 1.289
+   },
+   {
+    "mot": "la",
+    "debut": 1.335,
+    "fin": 1.405
+   },
+   {
+    "mot": "ville",
+    "debut": 1.463,
+    "fin": 1.683
+   },
+   {
+    "mot": "!",
+    "debut": 1.788,
+    "fin": 1.95
+   }
+  ]
+ },
+ "15": {
+  "perso": "NARR",
+  "texte": "Le soir, ma petite sœur a trouvé mon carnet. Et elle dessine encore pire que moi.",
+  "duree": 3.482993,
+  "mots": [
+   {
+    "mot": "Le",
+    "debut": 0.0,
+    "fin": 0.093
+   },
+   {
+    "mot": "soir,",
+    "debut": 0.128,
+    "fin": 0.441
+   },
+   {
+    "mot": "ma",
+    "debut": 0.499,
+    "fin": 0.569
+   },
+   {
+    "mot": "petite",
+    "debut": 0.604,
+    "fin": 0.848
+   },
+   {
+    "mot": "sœur",
+    "debut": 0.871,
+    "fin": 0.998
+   },
+   {
+    "mot": "a",
+    "debut": 1.033,
+    "fin": 1.057
+   },
+   {
+    "mot": "trouvé",
+    "debut": 1.091,
+    "fin": 1.3
+   },
+   {
+    "mot": "mon",
+    "debut": 1.335,
+    "fin": 1.428
+   },
+   {
+    "mot": "carnet.",
+    "debut": 1.463,
+    "fin": 1.788
+   },
+   {
+    "mot": "Et",
+    "debut": 1.939,
+    "fin": 2.043
+   },
+   {
+    "mot": "elle",
+    "debut": 2.067,
+    "fin": 2.183
+   },
+   {
+    "mot": "dessine",
+    "debut": 2.218,
+    "fin": 2.508
+   },
+   {
+    "mot": "encore",
+    "debut": 2.531,
+    "fin": 2.775
+   },
+   {
+    "mot": "pire",
+    "debut": 2.798,
+    "fin": 2.995
+   },
+   {
+    "mot": "que",
+    "debut": 3.019,
+    "fin": 3.1
+   },
+   {
+    "mot": "moi.",
+    "debut": 3.135,
+    "fin": 3.483
+   }
+  ]
+ },
+ "16": {
+  "perso": "NARR",
+  "texte": "Et toi, qu'est-ce que tu dessinerais ? Dis-le en commentaire.",
+  "duree": 2.832834,
+  "mots": [
+   {
+    "mot": "Et",
+    "debut": 0.0,
+    "fin": 0.186
+   },
+   {
+    "mot": "toi,",
+    "debut": 0.221,
+    "fin": 0.43
+   },
+   {
+    "mot": "qu'est-ce",
+    "debut": 0.58,
+    "fin": 0.824
+   },
+   {
+    "mot": "que",
+    "debut": 0.848,
+    "fin": 0.917
+   },
+   {
+    "mot": "tu",
+    "debut": 0.952,
+    "fin": 1.022
+   },
+   {
+    "mot": "dessinerais",
+    "debut": 1.057,
+    "fin": 1.498
+   },
+   {
+    "mot": "?",
+    "debut": 1.521,
+    "fin": 1.544
+   },
+   {
+    "mot": "Dis-le",
+    "debut": 1.753,
+    "fin": 2.032
+   },
+   {
+    "mot": "en",
+    "debut": 2.067,
+    "fin": 2.125
+   },
+   {
+    "mot": "commentaire.",
+    "debut": 2.159,
+    "fin": 2.833
+   }
+  ]
+ }
+}

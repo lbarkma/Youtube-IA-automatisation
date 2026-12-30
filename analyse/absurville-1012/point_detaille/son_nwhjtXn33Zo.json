@@ -1,0 +1,264 @@
+{
+ "id": "nwhjtXn33Zo",
+ "duree": 154.42,
+ "voix_db": -16.2,
+ "fond_pendant_voix_db": -33.6,
+ "fond_hors_voix_db": -32.3,
+ "ecart_voix_fond_db": 17.4,
+ "trous_fond": [
+  [
+   117.6,
+   13.0
+  ],
+  [
+   145.2,
+   3.4
+  ],
+  [
+   148.8,
+   1.2
+  ],
+  [
+   150.3,
+   0.9
+  ],
+  [
+   151.4,
+   0.6
+  ],
+  [
+   153.9,
+   0.6
+  ]
+ ],
+ "f0_mediane_hz": 167.8,
+ "f0_p10_p90": [
+  107.5,
+  263.2
+ ],
+ "f0_variation_demi_tons": 15.5,
+ "bruitages": [
+  {
+   "t": 19.2,
+   "fin": 19.68,
+   "son": "Whistling",
+   "p": 0.19,
+   "db": -28.5
+  },
+  {
+   "t": 47.04,
+   "fin": 47.04,
+   "son": "Meow",
+   "p": 0.38,
+   "db": -31.2
+  },
+  {
+   "t": 79.68,
+   "fin": 79.68,
+   "son": "Meow",
+   "p": 0.19,
+   "db": -29.2
+  },
+  {
+   "t": 80.64,
+   "fin": 80.64,
+   "son": "Whistling",
+   "p": 0.12,
+   "db": -29.2
+  },
+  {
+   "t": 81.12,
+   "fin": 81.12,
+   "son": "Meow",
+   "p": 0.14,
+   "db": -29.9
+  },
+  {
+   "t": 96.0,
+   "fin": 96.0,
+   "son": "Meow",
+   "p": 0.15,
+   "db": -27.8
+  },
+  {
+   "t": 97.92,
+   "fin": 97.92,
+   "son": "Squeak",
+   "p": 0.12,
+   "db": -29.6
+  },
+  {
+   "t": 98.88,
+   "fin": 98.88,
+   "son": "Meow",
+   "p": 0.13,
+   "db": -29.1
+  },
+  {
+   "t": 102.24,
+   "fin": 102.24,
+   "son": "Ice cream truck, ice cream van",
+   "p": 0.23,
+   "db": -28.9
+  },
+  {
+   "t": 106.56,
+   "fin": 106.56,
+   "son": "Meow",
+   "p": 0.3,
+   "db": -27.3
+  },
+  {
+   "t": 114.24,
+   "fin": 114.24,
+   "son": "Meow",
+   "p": 0.34,
+   "db": -29.3
+  },
+  {
+   "t": 116.64,
+   "fin": 117.12,
+   "son": "Meow",
+   "p": 0.34,
+   "db": -29.1
+  },
+  {
+   "t": 118.56,
+   "fin": 118.56,
+   "son": "Zipper (clothing)",
+   "p": 0.2,
+   "db": -53.5
+  },
+  {
+   "t": 122.88,
+   "fin": 122.88,
+   "son": "Zipper (clothing)",
+   "p": 0.14,
+   "db": -55.5
+  },
+  {
+   "t": 123.36,
+   "fin": 123.36,
+   "son": "Crunch",
+   "p": 0.12,
+   "db": -57.7
+  },
+  {
+   "t": 124.8,
+   "fin": 124.8,
+   "son": "Sigh",
+   "p": 0.17,
+   "db": -55.6
+  },
+  {
+   "t": 125.28,
+   "fin": 125.28,
+   "son": "Tearing",
+   "p": 0.14,
+   "db": -54.5
+  },
+  {
+   "t": 127.68,
+   "fin": 127.68,
+   "son": "Zipper (clothing)",
+   "p": 0.13,
+   "db": -56.0
+  },
+  {
+   "t": 135.84,
+   "fin": 135.84,
+   "son": "Bleat",
+   "p": 0.21,
+   "db": -29.7
+  },
+  {
+   "t": 142.08,
+   "fin": 142.08,
+   "son": "Whistling",
+   "p": 0.14,
+   "db": -27.9
+  },
+  {
+   "t": 148.8,
+   "fin": 149.76,
+   "son": "Gasp",
+   "p": 0.22,
+   "db": -57.1
+  },
+  {
+   "t": 153.12,
+   "fin": 153.12,
+   "son": "Ding",
+   "p": 0.37,
+   "db": -37.8
+  }
+ ],
+ "bruitages_par_min": 8.5,
+ "bruitages_types": [
+  [
+   "Meow",
+   8
+  ],
+  [
+   "Whistling",
+   3
+  ],
+  [
+   "Zipper (clothing)",
+   3
+  ],
+  [
+   "Squeak",
+   1
+  ],
+  [
+   "Ice cream truck, ice cream van",
+   1
+  ],
+  [
+   "Crunch",
+   1
+  ],
+  [
+   "Sigh",
+   1
+  ],
+  [
+   "Tearing",
+   1
+  ],
+  [
+   "Bleat",
+   1
+  ],
+  [
+   "Gasp",
+   1
+  ],
+  [
+   "Ding",
+   1
+  ]
+ ],
+ "humeur_par_10s": {},
+ "instruments": [
+  "Flute",
+  "Wind instrument, woodwind instrument",
+  "Keyboard (musical)",
+  "Violin, fiddle",
+  "Singing",
+  "Piano",
+  "Clarinet",
+  "Organ"
+ ],
+ "voix_etiquettes": {
+  "Male speech, man speaking": 0.111,
+  "Female speech, woman speaking": 0.0,
+  "Child speech, kid speaking": 0.0,
+  "Speech synthesizer": 0.056,
+  "Narration, monologue": 0.057
+ },
+ "mots_par_s": 3.71,
+ "pauses_sup_0_5s": 99,
+ "pause_max_s": 1.0
+}

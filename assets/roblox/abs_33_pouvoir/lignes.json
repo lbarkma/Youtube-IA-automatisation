@@ -1,0 +1,99 @@
+{
+ "dossier": "assets/roblox/abs_33_pouvoir",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "NARR",
+   "Dans cette ville, à onze ans, tu reçois un pouvoir. Un seul, pour toute ta vie. Mon voisin vole. Ma cousine parle aux chats. Moi ? Je retrouve les chaussettes."
+  ],
+  [
+   "02",
+   "NARR",
+   "[deadpan] Dès qu'un truc est perdu, mon doigt se lève tout seul. Et il tire."
+  ],
+  [
+   "03",
+   "PAPA",
+   "[laughing] Au moins, on va faire des économies."
+  ],
+  [
+   "04",
+   "NARR",
+   "[amused] En une semaine, j'ai retrouvé quarante chaussettes, les clés du facteur, et le dentier de mamie. Dans le gâteau."
+  ],
+  [
+   "05",
+   "NARR",
+   "[suspicious] Et puis, chez nous, des choses ont disparu. Les chaussures de papa. Son manteau. Sa valise."
+  ],
+  [
+   "06",
+   "PAPA",
+   "[worried] Quelqu'un a vu ma valise ? Je pars demain matin."
+  ],
+  [
+   "07",
+   "NARR",
+   "[softly] Papa avait trouvé du travail. Loin. Pour six mois."
+  ],
+  [
+   "08",
+   "NARR",
+   "[curious] Alors j'ai laissé faire mon doigt. Il a traversé le couloir. Et il s'est arrêté devant la chambre de ma petite sœur."
+  ],
+  [
+   "09",
+   "NARR",
+   "[softly] Tout était sous son lit. Et elle aussi. Elle a dit : sans chaussures, il peut pas partir."
+  ],
+  [
+   "10",
+   "NARR",
+   "[softly] Papa n'a pas crié. Il s'est couché par terre, et il a regardé sous le lit."
+  ],
+  [
+   "11",
+   "PAPA",
+   "[warmly] Il reste de la place, là-dessous ?"
+  ],
+  [
+   "12",
+   "NARR",
+   "[warmly] On a dormi là. Tous. Les pieds dépassaient."
+  ],
+  [
+   "13",
+   "NARR",
+   "[softly] Le matin, papa est parti quand même. Mais avec une seule chaussure. L'autre, il l'a laissée sous le lit. Exprès."
+  ],
+  [
+   "14",
+   "NARR",
+   "[warmly] Parce qu'une chaussure sans l'autre, c'est perdu. Et depuis, tous les soirs, mon doigt nous montre où est papa."
+  ],
+  [
+   "15",
+   "NARR",
+   "[whispers] Toujours vers le nord. Toujours très loin. Mais ce soir, il a bougé."
+  ],
+  [
+   "16",
+   "NARR",
+   "[whispers] Il montre la porte d'entrée."
+  ],
+  [
+   "17",
+   "NARR",
+   "[curious] Tu ouvres ?"
+  ]
+ ]
+}

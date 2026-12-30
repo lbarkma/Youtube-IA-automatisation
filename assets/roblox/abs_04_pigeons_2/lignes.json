@@ -1,0 +1,30 @@
+{
+ "dossier": "assets/roblox/abs_04_pigeons_2",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "KEVIN": "mQS95w8LbLFsF6QihxDH",
+  "PIGEON": "papd083UqIoSWdSkh3fG",
+  "GRAND_PIGEON": "GFj5Qf6cNQ3Lgp8VKBwc"
+ },
+ "lignes": [
+  ["01", "NARR", "Trois mille pigeons attendaient devant ma fenêtre. Et le plus gros a dit : tu nous dois un service."],
+  ["02", "NARR", "Dans cette ville, à douze ans, tu reçois un pouvoir au hasard. Moi, c'était parler aux pigeons. Et grâce à eux, j'avais battu Kévin, le caïd à la super-vitesse."],
+  ["03", "GRAND_PIGEON", "Ton Kévin s'est vengé. Regarde les toits."],
+  ["04", "NARR", "En une nuit, Kévin avait couvert toute la ville de pics anti-pigeons. Les toits, les statues, les fontaines. Partout."],
+  ["05", "NARR", "Plus un seul endroit pour se poser. Les pigeons tombaient de fatigue."],
+  ["06", "KEVIN", "Plus de pigeons, plus de pouvoir. T'es plus rien !"],
+  ["07", "NARR", "Il avait raison. Sans eux, j'étais juste un garçon qui parle tout seul."],
+  ["08", "NARR", "Enlever des millions de pics avant ce soir ? Impossible. Kévin, lui, les avait posés en une seconde."],
+  ["09", "NARR", "Alors j'ai eu une idée. S'il pouvait les poser en une seconde... il pouvait aussi les enlever."],
+  ["10", "NARR", "Les pigeons ont fait courir une rumeur dans toutes les cours de récré."],
+  ["11", "NARR", "Celui qui enlève le plus de pics devient officiellement le garçon le plus rapide de la ville."],
+  ["12", "KEVIN", "Le plus rapide, c'est moi !"],
+  ["13", "NARR", "Il en a enlevé dix mille. Puis cent mille. Puis tous."],
+  ["14", "NARR", "Le soir, la ville était libre. Les pigeons se sont posés sur les toits, sur les statues... et sur Kévin."],
+  ["15", "KEVIN", "Hé ! Pas sur la casquette !"],
+  ["16", "NARR", "Le grand pigeon m'a fait un signe de l'aile. Service rendu."],
+  ["17", "NARR", "Mais cette nuit-là, un pigeon blessé est tombé sur mon bureau. Avec un message attaché à la patte."],
+  ["18", "PIGEON", "Ils arrivent... Les corbeaux.", "peur"],
+  ["19", "NARR", "Et toi, tu serais dans le camp des pigeons ou des corbeaux ? Dis-le en commentaire."]
+ ]
+}

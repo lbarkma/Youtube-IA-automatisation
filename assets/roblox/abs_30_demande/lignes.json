@@ -1,0 +1,105 @@
+{
+ "dossier": "assets/roblox/abs_30_demande",
+ "voix": {
+  "NARR": "3Tp5mYhT9wrfnry9pzvV",
+  "MAMAN": "d3AXX0BlgJHYFCuH9X88",
+  "PAPA": "papd083UqIoSWdSkh3fG"
+ },
+ "reglages": {
+  "NARR": {
+   "stability": 0.4
+  }
+ },
+ "lignes": [
+  [
+   "01",
+   "MAMAN",
+   "[distracted] Demande à ton père."
+  ],
+  [
+   "02",
+   "PAPA",
+   "[distracted] Demande à ta mère."
+  ],
+  [
+   "03",
+   "NARR",
+   "Dans cette ville, pour tout, il te faut deux oui. Un de chaque parent. Et moi, je fais l'aller-retour depuis lundi."
+  ],
+  [
+   "04",
+   "NARR",
+   "Je n'arrive même pas à finir ma question. Papa, est-ce qu'on peut..."
+  ],
+  [
+   "05",
+   "PAPA",
+   "[absent-minded] Vois ça avec ta mère."
+  ],
+  [
+   "06",
+   "NARR",
+   "[tired] Mardi, j'ai usé le tapis. Mercredi, j'ai usé le parquet."
+  ],
+  [
+   "07",
+   "NARR",
+   "Jeudi, j'ai pris le bus. Ligne un. Maman, papa, maman, papa."
+  ],
+  [
+   "08",
+   "NARR",
+   "[amused] Le chauffeur aussi attend sa réponse. Depuis ses huit ans."
+  ],
+  [
+   "09",
+   "NARR",
+   "[determined] Alors je les ai appelés tous les deux. En même temps."
+  ],
+  [
+   "10",
+   "NARR",
+   "[tired] Vendredi soir, je me suis endormi au milieu du couloir. Ma feuille dans la main."
+  ],
+  [
+   "11",
+   "MAMAN",
+   "[whispers] Il voulait quoi, au fait ?"
+  ],
+  [
+   "12",
+   "PAPA",
+   "[whispers] Je croyais que tu savais."
+  ],
+  [
+   "13",
+   "NARR",
+   "[softly] Alors ils ont déplié ma feuille. Est-ce qu'on peut manger tous les trois ?"
+  ],
+  [
+   "14",
+   "NARR",
+   "[warmly] Pour une fois, ils ont répondu en même temps."
+  ],
+  [
+   "15",
+   "PAPA",
+   "[emotional] Oui."
+  ],
+  [
+   "16",
+   "MAMAN",
+   "[emotional] Oui."
+  ],
+  [
+   "17",
+   "NARR",
+   "[happy] On a mangé des pâtes, à minuit, en pyjama. Ils étaient de bonne humeur. Alors j'ai demandé un chien."
+  ],
+  [
+   "18",
+   "NARR",
+   "[curious] Et chez toi, qui disait oui ? Écris papa, ou maman."
+  ]
+ ]
+}

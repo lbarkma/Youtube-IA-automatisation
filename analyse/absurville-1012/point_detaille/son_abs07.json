@@ -1,0 +1,150 @@
+{
+ "id": "abs07",
+ "duree": 77.7,
+ "voix_db": -19.5,
+ "fond_pendant_voix_db": -35.0,
+ "fond_hors_voix_db": -34.9,
+ "ecart_voix_fond_db": 15.5,
+ "trous_fond": [],
+ "f0_mediane_hz": 127.9,
+ "f0_p10_p90": [
+  98.0,
+  207.7
+ ],
+ "f0_variation_demi_tons": 13.0,
+ "bruitages": [
+  {
+   "t": 0.48,
+   "fin": 0.48,
+   "son": "Ice cream truck, ice cream van",
+   "p": 0.16,
+   "db": -33.5
+  },
+  {
+   "t": 2.88,
+   "fin": 2.88,
+   "son": "Ding-dong",
+   "p": 0.28,
+   "db": -33.4
+  },
+  {
+   "t": 5.28,
+   "fin": 6.24,
+   "son": "Bicycle bell",
+   "p": 0.421,
+   "db": -33.3
+  },
+  {
+   "t": 7.68,
+   "fin": 7.68,
+   "son": "Ding-dong",
+   "p": 0.12,
+   "db": -33.9
+  },
+  {
+   "t": 12.0,
+   "fin": 12.0,
+   "son": "Chink, clink",
+   "p": 0.19,
+   "db": -36.7
+  },
+  {
+   "t": 12.96,
+   "fin": 12.96,
+   "son": "Chink, clink",
+   "p": 0.19,
+   "db": -36.5
+  },
+  {
+   "t": 21.12,
+   "fin": 21.6,
+   "son": "Chink, clink",
+   "p": 0.152,
+   "db": -32.8
+  },
+  {
+   "t": 38.88,
+   "fin": 38.88,
+   "son": "Crunch",
+   "p": 0.19,
+   "db": -29.8
+  },
+  {
+   "t": 42.24,
+   "fin": 42.24,
+   "son": "Tick",
+   "p": 0.19,
+   "db": -31.5
+  },
+  {
+   "t": 53.28,
+   "fin": 53.28,
+   "son": "Ding",
+   "p": 0.12,
+   "db": -29.6
+  },
+  {
+   "t": 54.24,
+   "fin": 54.24,
+   "son": "Tick-tock",
+   "p": 0.32,
+   "db": -29.7
+  }
+ ],
+ "bruitages_par_min": 8.5,
+ "bruitages_types": [
+  [
+   "Chink, clink",
+   3
+  ],
+  [
+   "Ding-dong",
+   2
+  ],
+  [
+   "Ice cream truck, ice cream van",
+   1
+  ],
+  [
+   "Bicycle bell",
+   1
+  ],
+  [
+   "Crunch",
+   1
+  ],
+  [
+   "Tick",
+   1
+  ],
+  [
+   "Ding",
+   1
+  ],
+  [
+   "Tick-tock",
+   1
+  ]
+ ],
+ "humeur_par_10s": {},
+ "instruments": [
+  "Marimba, xylophone",
+  "Bell",
+  "Organ",
+  "Flute",
+  "Chime",
+  "Ambient music",
+  "Keyboard (musical)",
+  "New-age music"
+ ],
+ "voix_etiquettes": {
+  "Male speech, man speaking": 0.108,
+  "Female speech, woman speaking": 0.0,
+  "Child speech, kid speaking": 0.0,
+  "Speech synthesizer": 0.041,
+  "Narration, monologue": 0.051
+ },
+ "mots_par_s": 4.6,
+ "pauses_sup_0_5s": 26,
+ "pause_max_s": 0.88
+}
