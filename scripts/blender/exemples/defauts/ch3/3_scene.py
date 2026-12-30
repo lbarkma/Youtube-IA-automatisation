@@ -81,7 +81,7 @@ P('D', 56, pres('hero', 1.45, -20, lens=34), hero='gratte /nervous >cam', jade=N
 P('D', 57, pres('jade', 1.45, -8, lens=35), jade='repos|gobelet /smile +-|tel_jade >cam', hero=None)
 P('D', '57:excuses', va((1.25, -.85, 1.58), (1.38, -.72, 1.56), (2.32, 1.65, 1.32), 27), jade='joues /laugh +- >hero', hero='facepalm /triste >cam', malo='coeur /laugh >hero')
 P('D', 58, objet('sco', 1.75, 90, 0, lens=34, av=.18), jade=None, hero=None, malo=None)
-P('D', '58:Karim', pres('karim', 1.55, 24, lens=34), karim='frotte /smug ~assis @a_k_e >cam', h06='repos /grin ~assis @a_k_o >karim')
+P('D', '58:Karim', pres('karim', 1.55, 24, lens=34), karim='frotte /smug ~assis @a_k_e >cam', h06=None)
 P('D', 59, pres('karim', 1.35, 34, lens=35), karim='pointe|repos /grin >(2.0,1.2,1.4)')
 P('D', '59:douze', pres('hero', 1.35, -36, lens=35), hero='repos /shock ~assis @a_o >karim', karim=None, h06=None)
 P('D', 60, pres('malo', 1.4, -30, lens=35), malo='joues /shock ~assis @a_e >hero', hero=None)

@@ -130,7 +130,7 @@ P('E', 232, va((-.35, -1.95, 1.75), (-.15, -1.85, 1.74), (1.75, .0, 1.40), 27), 
 P('E', '232:tombe', va((.30, -2.35, 1.70), (.38, -2.2, 1.68), (1.55, -.25, 1.32), 27), adrien='bras_haut|gobelet /shock ~penche +-|chaussure @(2.45,-.25)->(1.85,-.30) >malo', malo='tend|tend /shock +-|- @(1.10,-.10) >adrien', hero='tend|tend /shock @(.62,-.60) >adrien')
 P('E', '232:chaussure', pres('adrien', 1.45, -14, v=-.08, lens=33), adrien='repos|gobelet /laugh ~droit +-|chaussure @(1.75,-.35) >cam', malo=None, hero=None)
 P('E', 233, pres('adrien', 1.35, -20, lens=35), adrien='index_haut|gobelet /laugh +-|chaussure @(1.55,-.55) >cam')
-P('E', '233:chaussure', va((.70, -2.15, 1.20), (.78, -2.02, 1.10), (1.30, -.6, .88), 25), adrien='gobelet|repos /laugh +chaussure|- @(1.55,-.35) >cam')
+P('E', '233:chaussure', va((.62, -2.45, 1.35), (.68, -2.36, 1.28), (1.32, -.6, 1.02), 23), adrien='gobelet|repos /laugh +chaussure|- @(1.55,-.35) >cam')
 P('E', 234, pres('hero', 1.40, 6, lens=35), hero='index_haut|repos /shock +- @(.45,-.65) >cam', adrien=None)
 P('E', "234:c'est", va((-.6, -2.45, 1.72), (-.75, -2.3, 1.70), (.75, -.5, 1.42), 28), hero='tend|repos /stern @(.55,-.60)->(.05,-.35) >adrien', adrien='repos|gobelet /nervous ~droit +-|chaussure @(1.45,-.50)->(.95,-.35) >hero')
 P('E', 235, va((-.15, -1.35, 1.72), (-.22, -1.15, 1.70), (-.85, 1.45, 1.40), 30), hero='hausse /stern @(-.92,1.35) >cam', adrien=None)
