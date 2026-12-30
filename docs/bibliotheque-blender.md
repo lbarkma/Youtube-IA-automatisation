@@ -70,7 +70,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 1. Script dans `data/shorts-blender/`, voix par `.github/rendu3d.json` (`audio_only`). Voix déjà payées : `voix_main.py` mélange une ancienne bande et des phrases neuves.
 2. `temps.py` (avec `temps_main.py`) : découpage en plans calé sur les mots.
 3. `2_persos.py` : gestes, expressions, objets. `3_scene.py` (avec `scene_main.py`) : décor, caméras, regards, chiffres.
-4. Images d'essai : `PLAN=a1,b2:.9 PCT=40 python 3_scene.py A sortie`. Regarder TOUS les plans, puis `verifier_plans.py`.
+4. Images d'essai : `PLAN=a1,b2:.9 PCT=40 python 3_scene.py A sortie`. Regarder TOUS les plans, puis `verifier_plans.py`. Outils des skills Blender : `docs/skills-video.md`.
 5. `4_montage.py`, puis rendu GitHub par `.github/blender_scene.json`. `5_final.py` (avec `final_short.py`) : musique, bruitages, sous-titres, choix A/B, −14 LUFS.
    Avant : `HAUT=hauteurs.json python 3_scene.py A x` mesure où poser les sous-titres de chaque plan pour qu'ils ne couvrent jamais un visage
    (quelques secondes, rien n'est rendu) ; `5_final.py` lit ce fichier.

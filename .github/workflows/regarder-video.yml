@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   regarder:
+    if: ${{ !github.event.deleted }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -23,11 +24,15 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - id: demande
+        run: '[ -f .github/regarder.json ] && echo "ok=1" >> "$GITHUB_OUTPUT" || echo "Demande retirée : rien à regarder"'
       - name: La clé est-elle là ?
+        if: steps.demande.outputs.ok
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Le secret GEMINI_API_KEY n'existe pas dans ce dépôt (Settings > Secrets and variables > Actions)"; exit 1; fi
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: python3 scripts/regarder_video.py .github/regarder.json sortie
-      - if: always()
-        run: |
-          ls sortie/*.md && gh release upload rendus-3d sortie/*.md --clobber
+      - if: steps.demande.outputs.ok
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - if: steps.demande.outputs.ok
+        run: python3 scripts/regarder_video.py .github/regarder.json sortie
+      - if: ${{ !cancelled() && hashFiles('sortie/*.md') != '' }}
+        run: gh release upload rendus-3d sortie/*.md --clobber
