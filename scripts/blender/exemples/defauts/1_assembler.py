@@ -4,7 +4,7 @@ import json, os, sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parents[1]))
 from voix_main import assembler_script
-CHAPITRES = {'ch1': range(0, 2), 'ch2': range(2, 6), 'ch3': range(6, 10), 'ch4': range(10, 14), 'ch5': range(14, 18), 'ch6': range(18, 22), 'ch7': range(22, 26), 'ch8': range(26, 29), 'ch9': range(29, 33)}
+CHAPITRES = {'ch1': range(0, 2), 'ch2': range(2, 5), 'ch3': range(5, 9), 'ch4': range(9, 13), 'ch5': range(13, 17), 'ch6': range(17, 21), 'ch7': range(21, 25), 'ch8': range(25, 28), 'ch9': range(28, 32)}
 if __name__ == '__main__':
     ch, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True); (ICI / ch).mkdir(exist_ok=True); script = ICI.parents[3] / 'data/longues/defauts_v1.json'
     assembler_script(script, out, ICI / ch, sys.argv[3:5] or None, scenes=list(CHAPITRES[ch]), complete=True, souffle=.16)

@@ -106,8 +106,8 @@ Un seul « non » ou « je ne sais pas » = on corrige la règle ou on jette le 
 3. De 0:05 à 0:30, une mini-scène qui se finit sur une réplique drôle d'un autre perso (le rival humilié, la voisine).
 4. Variante MrCoolBoy : promesse au futur précis (« dans 7 minutes, tu vas faire un truc qui va lui donner envie
    de traverser la ville pour te tuer », « avant demain soir, vous allez découvrir 3 choses »).
-5. Puis « Revenons à ce matin » (entre 0:20 et 0:55) : l'objet arrive, la règle s'explique EN ACTION,
-   jamais en cours magistral.
+5. La règle se découvre EN ACTION, jamais en cours magistral. L'histoire peut continuer dans l'ordre ou revenir en arrière
+   (« Revenons à ce matin ») : corrigé le 30/12, le retour en arrière n'est plus demandé. Voir §25.
 6. Vers 1:30-1:45 : question au public. « Et toi, tu choisirais quelle vitesse ? Dis-le en commentaire. »
 
 ## 3. La distribution (toujours la même recette)
@@ -187,7 +187,7 @@ Ce qui manque :
 |---|---|---|
 | 0:00-0:08 | Titre + pouvoir en action | 1re phrase = titre. 2e = chiffre + gag ou danger. |
 | 0:08-0:30 | Mini-scène | Le rival ou un voisin, chute sur une réplique. |
-| 0:30-0:55 | « Revenons à ce matin » | L'objet arrive (offert par un proche), 1re graine plantée. |
+| 0:30-0:55 | Ce que ça change tout de suite | Suite de la même petite scène, le gag monte et revient. 1re graine plantée. Retour en arrière seulement s'il est utile (§25). |
 | 0:55-1:30 | La règle en action | Chiffre min/max, verrou, 1er gag domestique. |
 | 1:30-1:45 | Question au public | « Et toi, tu choisirais… ? Dis-le en commentaire. » |
 | 1:45-3:00 | 2 scènes-gags | Le pouvoir dans le quotidien. Un second rôle utile à la suite entre en scène. |
@@ -284,7 +284,7 @@ Où ça casse, script en main (~3,4 mots/s) :
 
 Règles (vérifiées par `coherence.controle_retention` + la relecture « RYTHME » de `coherence.controle`, avant les voix) :
 1. Scène 0 `"cold_open": true`, 25 s max : le pouvoir au maximum + sa conséquence (le moment le plus fort de l'histoire).
-2. Scène 1 commence par le retour en arrière (« 3 jours plus tôt. », « Revenons à ce matin. »).
+2. Scène 1 montre la conséquence du pouvoir (30/12 : le retour en arrière n'est plus demandé, §25).
 3. Dans les 2:30 premières, aucune scène de plus de 45 s : nouveau lieu ou nouvel événement toutes les 30-45 s.
 4. Jamais plus de 2 répliques d'explication de règle d'affilée : la règle se découvre en action (le héros la subit).
 5. Entre 1:30 et 2:00 : nouvelle menace qui redit l'enjeu (« 15 000 € avant le 31 », plus proche, plus grave).
@@ -664,3 +664,37 @@ derrière le titre, la miniature et la description. Notre longue « ÂGE » avai
 
 Corriger une vidéo déjà envoyée : `.github/metadonnees.json` avec `maj` (`scripts/metadonnees.py`), sans toucher à l'heure de sortie.
 Shorts : on garde le titre en 1re ligne et la question A ou B ; TOI n'a pas de Shorts à copier. Seule la catégorie passe à Divertissement.
+
+## 25. Pourquoi les gens partent dans la 1re minute (30/12, à relire avant de payer les voix)
+
+Demande de Bryan : « beaucoup partaient dès la première minute, arrange ça pour les prochaines longues ». Puis : « tu es sûr que c'est le début le problème ? »
+
+| Encore là à | 0:10 environ | 0:30 | 0:45 | 1:00 | 1:30 | 2:00 | clics |
+|---|---|---|---|---|---|---|---|
+| « talent » (322 vues) | 73 % | 57 % | 50 % | 38 % | 31 % | 26 % | 3,7 % |
+| « Dernier humain » (712 vues) | 70 % | 56 % | 44 % | 34 % | 25 % | 21 % | 2,6 % |
+
+Deux moteurs, deux ouvertures, presque la même courbe : ce n'est ni le rendu, ni le retour en arrière à lui seul (deux TOI à 8,8 et 25 M en ont un vers 0:41-0:46).
+Six débuts de TOI lus en entier (grand-mère 41 M, VITESSE 25 M, Langues 13 M, Plus FORT de l'école 10 M, Chef de la MAFIA 8,8 M, Renaissais 4,5 M).
+On n'a lu que des succès, et la cause exacte du départ des gens n'est pas mesurable : ce sont de fortes pistes.
+
+**Ce qu'ils ont tous et que nous n'avions pas :**
+1. **Un avantage que « tu » as déjà**, et dont on profite dès 0:05. Pas un monde à expliquer, pas un problème à subir.
+2. **Un lieu que tout le monde connaît** : l'avion, l'école, le bus, la cuisine. La seule chose bizarre est celle du titre.
+3. **Les autres ne savent pas, le spectateur sait.** Le plaisir vient de leur tête : le patron qui secoue ses deux montres.
+4. **Une seule petite scène suivie de 30 s environ** : action, réaction, chute, et le même gag qui monte puis revient.
+5. **La conséquence avant l'explication.** On vend le défaut, et on voit tout de suite la vie sans ce défaut. L'argent, le contrat et le but viennent après.
+6. **Presque aucun prénom et des phrases reliées** : 200 à 230 mots dans la 1re minute, 9 mots par phrase (« Dernier humain » : 191 mots, 4 par phrase).
+
+**Le contrôle, dans l'ordre, AVANT les voix :**
+1. `python -m etsi.anim3d.coherence <script.json> --local` : aucun problème (`controle_debut` : phrases, voix, lieux).
+2. Répondre par écrit, avec l'heure dans la vidéo : quel avantage a « tu » à 0:05 ? Qui se fait avoir avant 0:30, et par quelle réplique ?
+   Quelle conséquence voit-on avant 0:45 ? Quel gag revient avant 1:30 ? Qu'est-ce qu'on attend encore à 1:00 et à 2:00 ? Une réponse vide = on réécrit.
+3. Couper chaque phrase qui explique une chose que l'image suivante montre.
+4. Pour CHAQUE pouvoir gagné ou défaut vendu dans la suite : d'abord le plaisir ou la victoire, puis le prix. Pas seulement au début.
+5. Regarder la miniature en 170 pixels de large : dire l'idée sans lire. Sinon on la refait avant la sortie, jamais après sans l'accord de Bryan.
+6. Terminer la 1re minute (voix, images, son) et la montrer à Bryan avant de payer le reste.
+7. Après la sortie : relever la courbe à 0:10, 0:30, 1:00 et 2:00, et l'ajouter au tableau. Objectif de Bryan : 80 % à 1:00.
+
+**Exemple, « VENDRE Tes DÉFAUTS »** : avant, tu vendais ton retard, puis « revenons à ce matin » (loyer, clés, armoire, voisin). Maintenant, tu le vends, et à 0:25
+tu arrives au travail avec une minute d'avance. Ton patron croit que ses montres sont cassées. Le camion à acheter, le contrat et le voisin viennent ensuite, dans l'ordre.
