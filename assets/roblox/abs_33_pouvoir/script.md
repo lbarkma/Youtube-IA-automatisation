@@ -32,3 +32,8 @@ Règles v10 (29/12, tirées de nos 25 Shorts) : 1) la règle dite et VUE dès la
 Image : AUCUN chiffre ni bulle au-dessus des têtes, AUCUN titre incrusté, textes seulement sur des OBJETS et jamais cachés. Aucun visage qui parle coupé par un bord ou par un bras. Un sujet clair par plan, coupe toutes les 1 à 2,5 s, 4 plans dans les 6 premières secondes, aucun plan figé plus de 1,5 s. Murs jaune chaud (~250,200,40, jamais fluo ni orange foncé), damier rose/crème, meubles turquoise doux, ciel bleu. Attendre 5 s après chaque bascule jour/nuit. garde_dragger, audit corrigé, planche d'images fixes contrôlée AVANT la prise. Mêmes Nino, maman et papa que dans « puni » et « yeux ».
 LÉNA (nouvelle, reviendra souvent) : grande sœur, 17 ans, plus grande que Nino, cheveux roux de la famille en queue de cheval, veste violette, jean clair, visage expressif. À fabriquer et valider en image fixe d'abord.
 Voix : égaliser ligne par ligne à -18 LUFS, mix final -13. Musique Enchanted Garden seulement.
+
+## Changement du 30/12 (première phrase et enchaînement)
+- Réplique 01 réécrite : « … tu reçois un pouvoir. Un seul, pour toute ta vie. Mon voisin vole. Ma cousine parle aux chats. Moi ? Je retrouve les chaussettes. » À « un seul, pour toute ta vie » : une rue d'habitants, chacun coincé avec son pouvoir.
+- Image 0 : le voisin est DÉJÀ en l'air et la cousine déjà au milieu de ses chats, dans le même cadre.
+- Réplique 13 : commence sur la chaussure sous le lit (même endroit que la 12), puis seulement la porte.

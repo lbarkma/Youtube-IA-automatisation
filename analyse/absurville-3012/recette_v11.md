@@ -34,3 +34,27 @@ Cause principale : la v9 a remplacé une règle que le spectateur s'applique («
 
 ## Jugement
 4 épisodes v11, à 24 h : continué ≥ 75 %, et au moins 2 sur 4 au-dessus de 5 k. Sinon, on arrête la cadence d'un Short par jour et on pose à Bryan la question de la chaîne.
+
+## Ajout du 30/12 au soir : ce que les gros succès ont en commun (Viral Reverse Engineering + Hook Writer)
+Relevé sur YouTube : 1 034 Shorts « Dans cette ville », et les premiers commentaires d'une vingtaine de succès.
+
+| Règle qui parle de… | Shorts | Médiane | 80 k et plus | 500 k et plus |
+|---|---|---|---|---|
+| ton prénom, ta naissance, ton anniversaire | 114 | 7 000 | 26 % | 12 sur 114 (11 %) |
+| la famille | 118 | 4 200 | 12 % | 4 sur 118 (3 %) |
+| tout le reste | 920 | 4 100 | 14 % | 38 sur 920 (4 %) |
+
+(« la famille » est comptée aussi dans « tout le reste ». Tri fait par les mots du titre ; la recherche YouTube montre plutôt les vidéos qui marchent, mais le même biais touche les trois lignes.)
+
+- Mécanisme probable : le spectateur calcule SA réponse et la donne. Sous « tout le monde connaît la date de sa mort » (1 M) : « le 14 c'est mon anniversaire », « 3 juin mon anniversaire ». Sous « ton métier se lit à l'envers » (1,4 M) : « et moi à l'envers ça donne quoi, Anna ». Sous nos « années de vie » : « 30 ans », « 200 000 ».
+- Les autres très gros succès jouent surtout sur le rire et l'absurde.
+- Ce n'est pas une garantie : 3 Shorts sur 4 de ce groupe restent sous 80 k, et la plupart des chaînes du dessus sont plus grosses que nous.
+- La famille seule n'aide pas à être montré. Elle reste notre histoire (règle de Bryan), mais la RÈGLE doit toucher l'identité du spectateur.
+
+### Premières phrases notées (écart, précision, vérité, format, voix, envie ; sur 12)
+- 34 éternue : « quand quelqu'un pense à toi, tu éternues. Et moi, tous les soirs, à vingt heures pile, j'éternue » : 12, gardée.
+- 33 pouvoir : l'ancienne 9 (« au hasard » n'ouvre rien) ; « Un seul, pour toute ta vie » : 11, choisie.
+- 36 prénom, 5 essais : « si personne ne dit ton prénom, il s'efface. Lettre par lettre » 12, choisie ; « ton prénom s'use, chaque fois qu'on t'appelle il perd une lettre » 9 (illogique : tout le monde l'aurait perdu à 5 ans) ; « ma mère a perdu son prénom » 7 (ne parle pas de toi) ; « combien de fois on a dit ton prénom aujourd'hui ? » 9 ; « il me reste quatre lettres, à ma mère une seule » 8 (règle pas comprise).
+
+### File
+31/12 dix, 01/01 éternue, 02/01 pouvoir, 03/01 prénom (nouveau).
