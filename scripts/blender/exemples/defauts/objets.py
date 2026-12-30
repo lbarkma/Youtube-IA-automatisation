@@ -144,7 +144,7 @@ def etiquette_adrien():
 def boite_camion(pos=(0, 0, 0), ech=1.0, cap=0, ouverte=False, etiq=True):
     """La boîte à chaussures « camion » : 34 cm. ouverte = billets bien alignés, couvercle posé derrière."""
     av = noms(); c, k = uni('#d8904a', .75), uni('#c87a34', .75); L, W, H = .17, .10, .12; [boite('bc_p', a, b, c, .003) for a, b in (((-L, -W, 0), (L, W, .006)), ((-L, -W, 0), (L, -W + .006, H)), ((-L, W - .006, 0), (L, W, H)), ((-L, -W, 0), (-L + .006, W, H)), ((L - .006, -W, 0), (L, W, H)))]
-    if etiq: p = feuille_img('etiq_camion', [('CAMION', 210, 450, 170, '#e0202e', 'mm')], (900, 340), '#fff6e2'); decalque('bc_e', p, .19, .072, (0, -W - .002, .055), (90, 0, 0), .2)
+    if etiq: p = feuille_img('etiq_camion', [('CAMION', 210, 450, 170, '#e0202e', 'mm')], (900, 340), '#fff6e2'); decalque('bc_e', p, .20, .076, (0, -W - .010, .050), (90, 0, 0), .2)
     if ouverte:
         for j, y in enumerate((-.055, 0, .055)):
             for i, x in enumerate((-.105, 0, .105)): [billet('bc_b', (x, y, .070 + .006 * q), (0, 0, 1.5 * q), .098) for q in range(3)]
@@ -175,3 +175,68 @@ def bocal_plein(coul, pos, ech=1.0, cap=0, etiq=None):
     av = noms(); h = .46; r = h * .34; v = DD._verre(); cylindre('bv', (0, 0, 0), r, r, h * .86, v, 48, h * .04); cylindre('bv_f', (0, 0, .002), r * .95, r * .95, h * .035, uni(coul or '#a8d4e8', .15, 0, .2 if coul else 0), 48, .004); cylindre('bv_k', (0, 0, h * .85), r * 1.0, r * .96, h * .11, uni('#e0a040', .28, .7), 32, .008); boite('bv_r', (-r * .685, -r * .78, h * .34), (-r * .645, -r * .74, h * .66), uni('#ffffff', .2, 0, .25), .004)
     if etiq: decalque('bv_e', etiq, r * 1.55, r * .81, (0, -r * 1.02, h * .22), (90, 0, 0), .2)
     o = groupe('bocal_plein', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def telephone(nom, titre, bulles, coul='#8a5ac8', heure='21:14', appel=False):
+    """Un écran de téléphone plein cadre. bulles = [(texte en lignes, 'g'|'d')…] ; appel = l'écran d'un appel de « titre » avec son visage."""
+    from PIL import Image, ImageDraw
+    from decor_hall_gare import _font
+    W, H = 900, 1500; im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([6, 6, W - 7, H - 7], 110, fill='#2b2b45', outline='#17122e', width=12); d.rounded_rectangle([44, 48, W - 45, H - 49], 76, fill='#6ac0ee' if appel else '#fbf4ff'); d.rounded_rectangle([340, 66, 560, 104], 19, fill='#2b2b45')
+    if appel:
+        x, y, r = 450, 560, 210; d.ellipse([x - r, y - r, x + r, y + r], fill='#fff6e2', outline='#2b2470', width=14); d.ellipse([x - 120, y - 120, x + 120, y + 130], fill='#ffffff', outline='#2b2470', width=12); d.pieslice([x - 128, y - 150, x + 128, y + 70], 180, 360, fill='#a8743a', outline='#2b2470', width=12); [d.ellipse([x + s * 46 - 17, y + 6, x + s * 46 + 17, y + 46], fill='#2b2470') for s in (-1, 1)]; d.arc([x - 40, y + 40, x + 40, y + 96], 20, 160, fill='#2b2470', width=11)
+        d.text((450, 250), titre, font=_font(140), fill='#17325a', anchor='mm'); d.text((450, 880), 'appel entrant…' if appel is True else appel, font=_font(62), fill='#17325a', anchor='mm'); [d.ellipse([a - 92, 1130, a + 92, 1314], fill=c) for a, c in ((250, '#e8303a'), (650, '#2fae4a'))]
+        for a, q in ((250, 135), (650, 0)): t = Image.new('RGBA', (200, 200), (0, 0, 0, 0)); e = ImageDraw.Draw(t); e.arc([34, 34, 230, 230], 180, 270, fill='#ffffff', width=30); e.ellipse([22, 112, 74, 164], fill='#ffffff'); e.ellipse([112, 22, 164, 74], fill='#ffffff'); t = t.rotate(q + 90, resample=Image.BICUBIC); im.alpha_composite(t, (a - 100, 1122))
+    else:
+        d.rounded_rectangle([44, 48, W - 45, 300], 76, fill=coul); d.rectangle([44, 200, W - 45, 300], fill=coul); d.text((450, 210), titre, font=_font(110), fill='#ffffff', anchor='mm'); y = 350
+        for t, c in bulles:
+            L = t.split('\n'); h = 60 + 74 * len(L); w = max(d.textlength(l, font=_font(58)) for l in L) + 80; x0 = 84 if c == 'g' else W - 84 - w; d.rounded_rectangle([x0, y, x0 + w, y + h], 44, fill='#e4d4fb' if c == 'g' else '#bfeec8'); [d.text((x0 + 40, y + 34 + 74 * i), l, font=_font(58), fill='#2b2470') for i, l in enumerate(L)]; y += h + 34
+    p = os.path.join(OP.TMP, f'tel_{nom}.png'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return p
+
+
+def coeur(im_chemin, x, y, r, coul='#ff4a7a'):
+    """Ajoute un cœur sur une image."""
+    from PIL import Image, ImageDraw
+    im = Image.open(im_chemin); d = ImageDraw.Draw(im); d.polygon([(x + r * .0625 * 16 * math.sin(t) ** 3, y - r * .0625 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in np.linspace(0, 2 * math.pi, 60)], fill=coul); im.save(im_chemin); return im_chemin
+
+
+def assiette(pos=(0, 0, 0), coul='#ffffff', ech=1.0, cap=0):
+    av = noms(); cylindre('as_a', (0, 0, 0), .075, .135, .020, uni(coul, .25), 36, .005); cylindre('as_b', (0, 0, .020), .092, .092, .002, uni('#e4eaf6', .3), 32); o = groupe('assiette', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def assiettes_en_l_air(f, t0, centre, n=12, duree=1.25, haut=1.5, graine=2, sol=.03):
+    """n assiettes lancées en l'air, qui tournent au ralenti et retombent ; rend les objets (à montrer)."""
+    g = np.random.default_rng(graine); R = []; T = f.t(t0)
+    for i in range(n):
+        o = assiette(centre, ('#ffffff', '#ffd9a0', '#bfe4ff', '#ffffff')[i % 4], 1.15); a = 2 * math.pi * i / n + g.uniform(-.2, .2); r = g.uniform(.75, 1.7); x, y, z = centre; r0 = (g.uniform(-60, 60), g.uniform(-60, 60), 0); o.rotation_euler = tuple(math.radians(q) for q in r0)
+        saute(o, f, [(T + .03 * (i % 4), (x + .1 * math.cos(a), y + .1 * math.sin(a), z)), (T + duree + g.uniform(0, .25), (x + r * math.cos(a), y + r * math.sin(a) * .7, sol))], g=2 * 4 * (haut + g.uniform(-.3, .2)) / duree ** 2 / 2, tour=(g.uniform(-240, 240), g.uniform(-240, 240), 90)); R.append(o)
+    return R
+
+
+def eclats(pos, n=26, r=.8, graine=4):
+    """Des morceaux d'assiettes par terre."""
+    g = np.random.default_rng(graine); av = noms()
+    for i in range(n):
+        q, d = g.uniform(0, 6.28), r * math.sqrt(g.random()); a = .03 + .05 * g.random(); me = _tri('ec', a, g); me.data.materials.append(uni(('#ffffff', '#ffd9a0', '#bfe4ff')[i % 3], .25)); me.location = (d * math.cos(q), d * math.sin(q) * .7, .004 + .02 * g.random()); me.rotation_euler = (g.uniform(-.3, .3), g.uniform(-.3, .3), g.uniform(0, 6))
+    return groupe('eclats', av, pos)
+
+
+def _tri(nom, a, g):
+    import bpy
+    k = int(g.integers(3, 6)); P = [(a * math.cos(2 * math.pi * i / k + g.uniform(-.3, .3)) * g.uniform(.6, 1.2), a * math.sin(2 * math.pi * i / k) * g.uniform(.6, 1.2)) for i in range(k)]; me = bpy.data.meshes.new(nom); V = [(x, y, 0) for x, y in P] + [(x, y, .010) for x, y in P]; me.from_pydata(V, [], [tuple(range(k))[::-1], tuple(range(k, 2 * k))] + [(i, (i + 1) % k, k + (i + 1) % k, k + i) for i in range(k)]); o = bpy.data.objects.new(nom, me); bpy.context.scene.collection.objects.link(o); return o
+
+
+def dans_bocal(f, creature, a, b, x, y, z, force=.05, rythme=.55, cote=.0):
+    """La créature vit dans son bocal fermé entre a et b : petits sauts contre le verre."""
+    t, fin, i = f.t(a), f.t(b), 0; K = []
+    while t < fin: d = cote * (-1) ** i; K += [(t, (x + d, y, z)), (t + rythme * .62, (x - d, y, z + .001))]; t += rythme; i += 1
+    saute(creature, f, K, g=8 * force / (rythme * .62) ** 2); return creature
+
+
+def papier_adonner():
+    return feuille_img('a_donner', [('À DONNER', 210, 600, 230, '#22409a', 'mm'), ('(très lourd)', 84, 600, 400, '#22409a', 'mm')], (1200, 520), '#fffdf2')
+
+
+def veste(pos=(0, 0, 0), cap=0, coul='#f4f1ea', ech=1.24):
+    """Une veste posée sur le dossier d'une chaise (mêmes pos, cap et ech que la chaise)."""
+    av = noms(); c, d = uni(coul, .9), uni('#c9c2b4', .9); boite('ve_d', (-.235, .145, .46), (.235, .262, .985), c, .045); boule('ve_e', (0, .205, .955), .15, c, (1.55, .52, .42), 20); [(tuyau('ve_m', [(s * .23, .205, .92), (s * .275, .205, .74), (s * .265, .19, .52)], .044, c, 14), tuyau('ve_p', [(s * .265, .19, .535), (s * .264, .188, .50)], .049, d, 14)) for s in (-1, 1)]
+    boite('ve_c', (-.10, .13, .93), (.10, .27, 1.02), d, .03); [boule('ve_b', (0, .140, z), .014, uni('#3a4468', .4), seg=10) for z in (.60, .70, .80)]; o = groupe('veste', av, pos, cap); o.scale = (ech,) * 3; return o

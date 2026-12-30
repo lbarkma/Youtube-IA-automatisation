@@ -78,7 +78,7 @@ def _etagere(D, x0, x1, zs, bo, g, mod, trou=()):
     boite('et_c', (x0 - .05, D - .42, zs[-1] - .02), (x1 + .05, D, zs[-1] + .06), bo, .02)
 
 
-def boutique(sc, trou=(), pendule=None, calendrier=False, porte=0):
+def boutique(sc, trou=(), pendule=None, calendrier=False, porte=0, gratuit=True):
     """« J'achète vos défauts » : murs entiers de bocaux colorés, comptoir en bois, balance en cuivre, vitraux, échelle.
     pendule = 'HH:MM' : la grosse horloge au-dessus de la porte (P['horloge'].regler) ; calendrier = le dimanche entouré en rouge ; porte = degrés d'ouverture (P['porte_ob'] pivote)."""
     X, D, H = 3.1, 3.0, 3.2; bo = MP.matiere('planches', '#b8683a', .45, (0, 90, 0)); b2 = MP.matiere('planches', '#d8904a', .5); mu = MP.matiere('crepi', '#3f8f94', .8, varie=.07); cu = uni('#e8923a', .22, .85); g = np.random.default_rng(4)
@@ -113,7 +113,7 @@ def boutique(sc, trou=(), pendule=None, calendrier=False, porte=0):
     # échelle de bibliothèque contre les bocaux, tapis, sellette, lampes
     [tuyau('ec', [(x, 1.95, 0), (x, 2.55, 2.45)], .024, b2, 10) for x in (1.75, 2.20)]; [tuyau('ec_b', [(1.75, 1.95 + .6 * t, 2.45 * t), (2.20, 1.95 + .6 * t, 2.45 * t)], .017, b2, 8) for t in np.linspace(.10, .92, 8)]
     [cylindre('tap', (0, -.75, .001 + .003 * i), R, R, .005, uni(c, .95), 64) for i, (R, c) in enumerate(((1.30, '#5a2f6a'), (1.16, '#ffc62e'), (1.02, '#a83a6a')))]; pot('pl', (2.65, -2.5, 0), .24, .42, ('#58ae50', '#3f8f2c', '#8fd06a'), 5, '#ffc62e')
-    bq = bocal('#c8c8b8', (-2.35, -2.35, 0), .34, True, 'GRATUIT', 150, 3)
+    if gratuit: bocal('#c8c8b8', (-2.35, -2.35, 0), .34, True, 'GRATUIT', 150, 3)
     for (x, y), c in (((-1.3, .5), '#ffc62e'), ((1.3, .5), '#ff7ab0'), ((0, -1.2), '#38c0b0')): _suspension(x, y, H, c, 2.42, 5)
     _l('b_h', 125, 2.6, (1, .93, .80), (0, .1, 3.05)); _l('b_n', 46, 2.4, (1, .90, .74), (0, 2.0, 3.0), (18, 0, 0)); _l('b_s', 74, 2.6, (1, .92, .84), (0, -2.6, 2.6), (54, 0, 0)); _l('b_v', 30, 1.6, (1, .78, .88), (-1.9, -2.7, 1.7), (88, 0, 0))
     if pendule: from decor_defauts_lieux import horloge; T['horloge'] = horloge((0, -D + .04, 2.76), .30, '#8a4a2a', (0, 1)); T['horloge'].mettre(pendule)

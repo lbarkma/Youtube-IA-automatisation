@@ -14,7 +14,7 @@ def jade(nom='jade', **k): return P(nom, '#8a5ac8', {'hairStyle': 'bob', 'lashes
 def bruno(nom='bruno', **k): return P(nom, '#3a3a4a', {'moustache': '#2a2a2a', 'torse': 'tablier'}, 52, {'hair': '#2a2a2a'}, '#4a4a5e', **k)
 def inconnu(nom='inconnu', **k): return P(nom, '#1c1638', {'topStyle': 'shirt'}, 3, {'hair': '#120e26'}, '#16112e', **k)   # celui qui achète tout : une silhouette, vue de dos
 
-def karim(nom='karim', **k): return P(nom, '#f2b81e', {'topStyle': 'zip', 'inner': '#3a3a4a', 'coiffe': {'type': 'casquette'}}, 63, {'hair': '#1e1a22'}, '#2a2f55', **k)
+def karim(nom='karim', **k): return P(nom, '#f2b81e', {'topStyle': 'zip', 'inner': '#3a3a4a', 'coiffe': {'type': 'bonnet', 'col': '#d8402e'}}, 63, {'hair': '#1e1a22'}, '#2a2f55', **k)
 def vendeur(nom='vendeur', **k): return P(nom, '#a8543a', {'pardessus': True, 'mustache': '#3a2a22', 'coiffe': {'type': 'paille'}}, 71, {'hair': '#3a2a22'}, '#5a4a3a', **k)
 def proprio(nom='proprio', **k): return P(nom, '#6a4a8a', {'topStyle': 'uniform', 'glasses': True, 'wrinkles': True, 'mustache': '#d8d8e0'}, 77, {'hair': '#d8d8e0'}, '#3a3448', **k)
 def papa(nom='papa', **k): return P(nom, '#5a9ac8', {'stubble': True, 'topStyle': 'sweater', 'stripe': '#fff6e2'}, 81, {'hair': '#6a4a2a'}, '#5a4a48', **k)   # le papa de sept enfants

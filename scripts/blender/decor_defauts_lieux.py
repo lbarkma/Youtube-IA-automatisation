@@ -56,22 +56,26 @@ def _ardoise(barres, titre='RETARDS'):
     im.save(p); return p
 
 
+def _perso(nom, haut):
+    """Un vrai perso (dessin rangé dans exemples/defauts/images) à la hauteur voulue, pour les photos encadrées."""
+    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exemples', 'defauts', 'images', f'perso_{nom}.png')).convert('RGBA'); return im.resize((round(im.width * haut / im.height), haut), Image.LANCZOS)
+
+
 def photo_quiz():
     """La photo du quiz, sur le frigo d'Adrien : Malo, Jade et Adrien, le pot de moutarde au milieu."""
-    os.makedirs(DV.TMP, exist_ok=True); p = f'{DV.TMP}/photo_quiz.png'; im = Image.new('RGB', (900, 760), '#fffdf2'); d = ImageDraw.Draw(im); d.rectangle([40, 40, 860, 620], fill='#ffcf8a'); d.rectangle([40, 470, 860, 620], fill='#a8602e')
-    for x, peau, ch, ha, sou in ((210, '#ffd9c0', '#5a3420', '#f07a2a', 1), (690, '#ffd9c0', '#a8743a', '#f4f1ea', 1), (450, '#ffe2cc', '#2a1f34', '#8a5ac8', 1)):
-        d.ellipse([x - 120, 400, x + 120, 700], fill=ha, outline=ENCRE, width=8); d.ellipse([x - 105, 150, x + 105, 390], fill=ch, outline=ENCRE, width=8); d.ellipse([x - 88, 190, x + 88, 385], fill=peau, outline=ENCRE, width=8); d.pieslice([x - 96, 160, x + 96, 330], 180, 360, fill=ch)
-        [d.arc([x + s * 40 - 24, 262, x + s * 40 + 24, 306], 180, 360, fill=ENCRE, width=9) for s in (-1, 1)]; d.chord([x - 38, 296, x + 38, 366], 0, 180, fill='#a8323a', outline=ENCRE, width=6)
-    d.rectangle([40, 540, 860, 620], fill='#a8602e'); d.rounded_rectangle([400, 430, 500, 575], 16, fill='#ffc62e', outline=ENCRE, width=8); d.rectangle([396, 420, 504, 452], fill='#e8503a', outline=ENCRE, width=8); d.text((450, 516), 'M', font=_font(58), fill=ENCRE, anchor='mm'); d.text((450, 690), 'QUIZ DU JEUDI', font=_font(74), fill='#e8503a', anchor='mm'); im.save(p); return p
+    os.makedirs(DV.TMP, exist_ok=True); p = f'{DV.TMP}/photo_quiz.png'; im = Image.new('RGB', (900, 760), '#fffdf2'); f = Image.new('RGB', (820, 580), '#ffcf8a'); d = ImageDraw.Draw(f)
+    [d.rectangle([x, 0, x + 60, 580], fill='#ffc478') for x in range(0, 820, 120)]; [d.ellipse([x - 26, 34, x + 26, 86], fill='#fff2c0', outline=ENCRE, width=6) for x in range(60, 820, 140)]; d.line([(0, 30), (820, 30)], fill=ENCRE, width=6)
+    for nom, x, y in (('malo', 148, 150), ('adrien', 668, 130), ('jade', 412, 185)): q = _perso(nom, 790); f.paste(q, (x - q.width // 2, y), q)
+    d.rectangle([0, 505, 820, 580], fill='#a8602e'); d.line([(0, 505), (820, 505)], fill=ENCRE, width=8); d.rounded_rectangle([525, 410, 615, 540], 16, fill='#ffc62e', outline=ENCRE, width=8); d.rectangle([519, 398, 621, 428], fill='#e8503a', outline=ENCRE, width=8); d.text((570, 487), 'M', font=_font(58), fill=ENCRE, anchor='mm')
+    im.paste(f, (40, 40)); ImageDraw.Draw(im).text((450, 690), 'QUIZ DU JEUDI', font=_font(74), fill='#e8503a', anchor='mm'); im.save(p); return p
 
 
 def employe():
     """La photo d'employé du mois : ton visage, sourire parfait, étoile dorée."""
-    os.makedirs(DV.TMP, exist_ok=True); p = f'{DV.TMP}/employe.png'; im = Image.new('RGB', (600, 760), '#8fd0f4'); d = ImageDraw.Draw(im); d.ellipse([90, 430, 510, 900], fill='#2f9a4a', outline=ENCRE, width=9); d.polygon([(230, 470), (370, 470), (400, 760), (200, 760)], fill='#fff6e2', outline=ENCRE)
-    d.ellipse([140, 130, 460, 490], fill='#3a2416', outline=ENCRE, width=9); d.ellipse([170, 190, 430, 480], fill='#ffd9c0', outline=ENCRE, width=9); d.pieslice([150, 140, 450, 380], 180, 360, fill='#3a2416')
-    [(d.ellipse([300 + s * 62 - 34, 290, 300 + s * 62 + 34, 366], fill='#ffffff', outline=ENCRE, width=7), d.ellipse([300 + s * 62 - 15, 308, 300 + s * 62 + 15, 350], fill=ENCRE)) for s in (-1, 1)]; d.chord([230, 360, 370, 452], 0, 180, fill='#ffffff', outline=ENCRE, width=8)
-    d.rectangle([0, 620, 600, 760], fill='#e8503a'); d.text((300, 660), 'EMPLOYÉ', font=_font(62), fill='#ffffff', anchor='mm'); d.text((300, 722), 'DU MOIS', font=_font(54), fill='#ffe08a', anchor='mm')
-    S = [(500 + (66 if i % 2 == 0 else 28) * math.sin(i * math.pi / 5), 90 - (66 if i % 2 == 0 else 28) * math.cos(i * math.pi / 5)) for i in range(10)]; d.polygon(S, fill='#ffd23a', outline=ENCRE); im.save(p); return p
+    os.makedirs(DV.TMP, exist_ok=True); p = f'{DV.TMP}/employe.png'; im = Image.new('RGB', (600, 760), '#8fd0f4'); d = ImageDraw.Draw(im); [d.polygon([(300, 330), (300 + 900 * math.cos(a), 330 + 900 * math.sin(a)), (300 + 900 * math.cos(a + .2), 330 + 900 * math.sin(a + .2))], fill='#b4e2fa') for a in np.arange(0, 6.28, .4)]
+    q = _perso('hero', 1120); im.paste(q, (300 - q.width // 2, 95), q)
+    d.rectangle([0, 620, 600, 760], fill='#e8503a'); d.line([(0, 620), (600, 620)], fill=ENCRE, width=8); d.text((300, 660), 'EMPLOYÉ', font=_font(62), fill='#ffffff', anchor='mm'); d.text((300, 722), 'DU MOIS', font=_font(54), fill='#ffe08a', anchor='mm')
+    S = [(505 + (70 if i % 2 == 0 else 30) * math.sin(i * math.pi / 5), 90 - (70 if i % 2 == 0 else 30) * math.cos(i * math.pi / 5)) for i in range(10)]; d.polygon(S, fill='#ffd23a', outline=ENCRE); im.save(p); return p
 
 
 def table_ronde(x, y, r=.46, h=.92, plateau='#c8503a', pied='#3a3f58'):
@@ -372,7 +376,7 @@ def chez_toi(sc, crochets_=2, cles=(True, True), chaises=2, bureau=True, crepes=
     if lit: _lit(-3.10, .55, 2.25, 1.25, '#c8803f', ('#ff8a5a', '#ffd98a')); boite('tn', (-1.78, 2.30, 0), (-1.30, 2.80, .62), uni('#ff8a5a', .5), .02); boite('tn_t', (-1.73, 2.28, .30), (-1.35, 2.31, .52), uni('#ffa27a', .5), .012); boule('tn_b', (-1.54, 2.265, .41), .02, uni('#ffd23a', .3, .6), seg=10); R['reveil'], R['reveil_h'] = reveil((-1.54, 2.50, .62), '#e8503a', 1.15, '6:59', cap=-20)
     def est():   # la porte du palier et la planchette aux clés
         R['porte'] = _porte(D_ := X, -1.35, -.29, 2.50, '#2f9a4a', ouverte=porte, nom='porte_entree')
-        if porte: image('po_vue', _palier_vu(), 1.06, 2.50, (-.82, X - .008, 1.25), (R90, 0, 0), emit=.35)
+        if porte: image('po_vue', _palier_vu(), 1.06, 2.50, (-.82, X - .018, 1.25), (R90, 0, 0), emit=.35)
         if crochets_: R['cles'] = crochets(X, .42, 1.72)
         tuyau('pt', [(1.35, X - .06, 1.95), (2.5, X - .06, 1.95)], .02, bo, 8); [(tuyau('pt_c', [(1.5 + .3 * i, X - .06, 1.95), (1.5 + .3 * i, X - .16, 1.93), (1.5 + .3 * i, X - .17, 1.99)], .012, uni('#ffd23a', .3, .6), 8), cylindre('pt_v', (1.5 + .3 * i, X - .15, 1.06), .15, .07, .86, uni(c, .9), 16, .03)) for i, c in enumerate(('#2f7a4a', '#e8a03a', '#7a5ac8', '#e8503a'))]
     _mur(-90, est)
@@ -399,7 +403,7 @@ def chez_toi(sc, crochets_=2, cles=(True, True), chaises=2, bureau=True, crepes=
         pile_crepes((TX + .05, TY + .12, .962), 9); g2 = crepe3d((-1.55, -.55, H - .012), .27); g2.rotation_euler.x = math.pi; R['crepe_plafond'] = g2; [cylindre('as_t', (TX + dx, TY + dy, .962), .15, .15, .012, uni('#ffffff', .3), 28, .004) for dx, dy in ((-.56, -.05), (.56, .02), (-.05, -.32))]
     [cylindre('tap', (TX, TY, .001 + .003 * i), R_, R_, .005, uni(c, .95), 64) for i, (R_, c) in enumerate(((1.62, '#5a4ab8'), (1.46, '#ff8a5a'), (1.28, '#ffd98a')))]; pot('pl', (2.95, 2.65, 0), .22, .40, ('#58ae50', '#3f8f2c', '#8fd06a'), 5, '#e8503a')
     _suspension(TX, TY, H, '#ff8a5a', 2.45, 6 if soir else 4); e = (1, .85, .62) if soir else (1, .96, .88); k = .82 if soir else 1; _l('ct_h', 118 * k, 2.4, e, (.2, 0, 3.0)); _l('ct_n', 34 * k, 2.0, e, (-1.6, 1.9, 2.9)); _l('ct_f', 12 if soir else 58, 1.4, (.55, .66, 1) if soir else (.9, .96, 1), (.25, 2.8, 1.9), (88, 0, 0)); _l('ct_d', 66 * k, 2.4, e, (0, -2.6, 2.6), (56, 0, 0))
-    return {**R, 'milieu': (.4, -1.2, 0), 'entree': (2.45, -.82, 0), 'table': (TX, TY, .97), 't_o': (TX - 1.05, TY, 0), 't_e': (TX + 1.05, TY, 0), 't_n': (TX, TY + .80, 0), 't_s': (TX, TY - .92, 0), 'lit': (-2.45, 1.45, .66), 'cote_lit': (-1.55, 1.0, 0), 'cuisine': (-2.05, -1.05, 0), 'crochets': (X - .08, .42 * -1, 1.72), 'crochet_dev': (2.55, -.42, 0), 'poubelle': (-X + .3, -2.6, 0), 'fenetre': (.25, 2.3, 0)}
+    return {**R, 'milieu': (.4, -1.2, 0), 'entree': (2.45, .82, 0), 'table': (TX, TY, .97), 't_o': (TX - 1.05, TY, 0), 't_e': (TX + 1.05, TY, 0), 't_n': (TX, TY + .80, 0), 't_s': (TX, TY - .92, 0), 'lit': (-2.45, 1.45, .66), 'cote_lit': (-1.55, 1.0, 0), 'cuisine': (-2.05, -1.05, 0), 'crochets': (X - .08, .42 * -1, 1.72), 'crochet_dev': (2.55, -.42, 0), 'poubelle': (-X + .3, -2.6, 0), 'fenetre': (.25, 2.3, 0)}
 
 
 def _palier_vu():
