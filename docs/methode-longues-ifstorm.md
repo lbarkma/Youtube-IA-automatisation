@@ -730,3 +730,6 @@ Puis ils racontent l'idée en une phrase et s'imaginent à la place de « tu ».
 3. Aucune victoire seulement racontée. « Tout devient facile, tu ne casses plus rien » = résumé. Karim parie, « tu » réponds « non merci », tout le café se retourne = scène.
 4. Miniature à 168 × 94 pixels, en couleurs puis en noir et blanc, à côté de celles de TOI : une action, un ou deux objets, 0 à 4 mots qui ne répètent pas le titre,
    rien d'important en bas à droite (la durée s'y affiche).
+5. Fond simple : décor flou, plus sombre et d'une autre couleur que les persos. Taux de clic à nombre d'affichages voisin : « âge » 4,0 %, « talent » 3,7 %, « Monstre » 3,7 %,
+   puis « Dernier humain » 2,3 % et « PEUR » 1,7 % (à 6 h 35, environ 31 clics, à confirmer), les deux au décor le plus chargé. C'est une piste, pas une preuve.
+   « Défauts » : les étagères de bocaux à visages ont été floutées et bleuies le 30/12, `defauts_sans_mots.jpg` sert de base pour les autres langues.
