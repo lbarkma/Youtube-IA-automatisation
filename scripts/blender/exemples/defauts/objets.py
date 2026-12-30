@@ -43,3 +43,135 @@ def rangees_billets(pos, rangees=2, par=7, large=.25, cap=0):
     for j in range(rangees):
         for i in range(par): billet('rb', ((i - (par - 1) / 2) * large * .36, (j - (rangees - 1) / 2) * large * .60, .004 + .0035 * i + .001 * j), (0, -1.2, g.uniform(-4, 4) + (i - par / 2) * 1.5), large)
     return groupe('rangees', av, pos, cap)
+
+
+# ---------------------------------------------------------------- 30/12 : les quatre autres défauts, vivants (origine = sous les pattes ; même taille que « retard »)
+def _oeil(x, y, z, r, regard=(0, 0), paupiere=None):
+    boule('de_y', (x, y, z), r, uni('#ffffff', .22, 0, .18), (1, .6, 1.08), 24); boule('de_p', (x + regard[0] * r, y - r * .50, z + regard[1] * r), r * .48, uni('#22183a', .25), (1, .5, 1.05), 16); boule('de_r', (x + regard[0] * r - r * .16, y - r * .72, z + regard[1] * r + r * .20), r * .13, uni('#ffffff', .2, 0, .8), seg=8)
+    if paupiere: boule('de_l', (x, y - r * .02, z + r * .26), r * 1.05, uni(paupiere, .6), (1.04, .66, .84), 20)
+
+
+def mefiance(pos=(0, 0, 0), ech=1.0, cap=0, plisse=False):
+    """Ta méfiance : verte, deux yeux immenses qui regardent de côté, deux petites mains prêtes à tout vérifier. plisse = elle ferme les yeux à moitié."""
+    av = noms(); v, f = uni('#4fc05a', .55, 0, .10), uni('#36963f', .6); boule('me_c', (0, 0, .085), .080, v, (1.0, .88, 1.05), 32); boule('me_v', (0, -.028, .062), .055, uni('#a8ec9a', .6, 0, .08), (1, .85, .8), 24)
+    for s in (-1, 1):
+        _oeil(s * .054, -.058, .152, .050, (.34, .02), '#3aa446' if plisse else None); boule('me_s', (s * .052, -.092, .206 if not plisse else .190), .030, f, (1.25, .4, .30), 14); boule('me_f', (s * .040, -.026, .012), .024, f, (1.1, 1.5, .55), 14)
+        tuyau('me_b', [(s * .074, -.020, .080), (s * .098, -.045, .096), (s * .088, -.080, .112)], .011, v, 10); boule('me_m', (s * .086, -.086, .116), .018, f, seg=14)
+    boite('me_g', (-.020, -.087, .072), (.020, -.080, .079), uni('#22183a', .4), .003); tuyau('me_a', [(0, 0, .165), (.004, -.004, .225), (.022, -.008, .245)], .006, f, 8); boule('me_a2', (.026, -.008, .248), .013, uni('#ffd23a', .4), seg=12)
+    o = groupe('mefiance', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def de(pos=(0, 0, 0), n=5, coul='#e8203a', ech=1.0, cap=0):
+    """Un dé qui a des pattes et une bouche ravie (tes paris : il y en a deux, qui sautent partout)."""
+    av = noms(); b, p = uni('#fffdf6', .3, 0, .10), uni(coul, .35); a, z0 = .058, .040; boite('dd_c', (-a, -a, z0), (a, a, z0 + 2 * a), b, .016); zc = z0 + a; F = {3: [(-1, 1), (0, 0), (1, -1)], 5: [(-1, 1), (1, 1), (0, 0), (-1, -1), (1, -1)], 2: [(-1, 1), (1, -1)], 6: [(s, t) for s in (-1, 1) for t in (-1, 0, 1)]}
+    [boule('dd_h', (x * .030, y * .030, z0 + 2 * a), .011, p, (1, 1, .35), 12) for x, y in F[n]]; [boule('dd_d', (a, x * .030, zc + y * .030), .011, p, (.35, 1, 1), 12) for x, y in F[3]]; [boule('dd_g', (-a, x * .030, zc + y * .030), .011, p, (.35, 1, 1), 12) for x, y in F[2]]
+    [_oeil(s * .026, -a - .002, zc + .020, .019, (.1, .1)) for s in (-1, 1)]; boule('dd_b', (0, -a - .001, zc - .024), .022, uni('#7a1e3a', .5), (1.15, .3, .75), 16); boule('dd_t', (0, -a - .005, zc - .032), .012, uni('#ff6f8f', .4), (1, .3, .6), 12)
+    for s in (-1, 1): tuyau('dd_j', [(s * .030, 0, z0 + .004), (s * .036, -.004, .022), (s * .034, -.012, .010)], .009, uni('#22183a', .5), 8); boule('dd_p', (s * .036, -.020, .010), .017, p, (1, 1.45, .6), 12)
+    o = groupe('de', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def chevre(pos=(0, 0, 0), ech=1.0, cap=0):
+    """Ton entêtement : une minuscule chèvre rouge, tête baissée, sourcils froncés. Elle regarde vers -Y et charge tout droit."""
+    av = noms(); r, f, c, m = uni('#e8452e', .6, 0, .10), uni('#b82e1c', .6), uni('#fff2d8', .5, 0, .06), uni('#ffb49a', .5, 0, .06); n = uni('#22183a', .3); boule('ch_c', (0, .030, .092), .058, r, (.88, 1.35, .92), 28)
+    [boule('ch_l', (.030 * math.cos(q) * 1.1, .030 + .060 * math.sin(q), .128), .024, r, seg=14) for q in np.linspace(0, 2 * math.pi, 8)[:-1]]; boule('ch_q', (0, .112, .135), .016, c, (1, 1.2, 1.3), 12)
+    for x in (-1, 1):
+        for y in (-.018, .078): cylindre('ch_j', (x * .030, y, .010), .011, .013, .055, f, 12, .003); cylindre('ch_s', (x * .030, y, 0), .015, .013, .014, n, 12, .003)
+    boule('ch_t', (0, -.058, .128), .046, r, (.95, .95, 1.10), 24); boule('ch_m', (0, -.092, .108), .029, m, (1.05, .95, .80), 20); [boule('ch_n', (s * .010, -.118, .113), .005, n, seg=8) for s in (-1, 1)]; cylindre('ch_ba', (0, -.090, .052), .003, .015, .040, c, 12, .002)
+    for s in (-1, 1):
+        _oeil(s * .021, -.092, .146, .017, (-s * .12, -.05)); tuyau('ch_so', [(s * .042, -.098, .176), (s * .008, -.108, .160)], .006, n, 8); tuyau('ch_co', [(s * .018, -.045, .166), (s * .030, -.030, .200), (s * .046, -.004, .208), (s * .052, .016, .194)], .010, c, 10); boule('ch_o', (s * .056, -.046, .134), .017, f, (1.5, .5, .75), 12)
+    o = groupe('chevre', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def nuage(pos=(0, 0, 0), ech=1.0, cap=0):
+    """Tes clés perdues : un petit nuage bleu qui flotte (origine = son centre), l'air d'avoir oublié ce qu'il cherchait."""
+    av = noms(); b, h = uni('#5aa8f4', .75, 0, .16), uni('#8fcaff', .75, 0, .16); [boule('nu_c', p, r, b if i % 2 else h, seg=24) for i, (p, r) in enumerate((((0, 0, .020), .068), ((-.066, .004, -.008), .048), ((.066, .004, -.008), .048), ((-.032, .010, .052), .046), ((.036, .010, .048), .050), ((-.104, .006, -.020), .030), ((.104, .006, -.020), .030), ((0, .004, -.030), .056)))]
+    for s in (-1, 1): _oeil(s * .030, -.062, .024, .021, (.25, .42)); boule('nu_j', (s * .062, -.050, -.004), .012, uni('#ff9ac0', .7), (1, .5, .7), 10); tuyau('nu_s', [(s * .018, -.076, .058 + (.006 if s > 0 else 0)), (s * .044, -.070, .062 + (.010 if s > 0 else 0))], .004, uni('#22406a', .5), 6)
+    boule('nu_b', (.004, -.070, -.018), .009, uni('#22406a', .4), (1, .5, 1.15), 12); o = groupe('nuage', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def gratuit(pos=(0, 0, 0), ech=1.0, cap=0):
+    """Le défaut gratuit dont personne ne veut : une créature grise de poussière, affalée, qui regarde une vidéo sur son téléphone."""
+    av = noms(); g, f = uni('#b8b4a4', .85, 0, .06), uni('#8f8a7a', .85); boule('gr_c', (0, .010, .075), .080, g, (1.15, .92, .95), 28); boule('gr_v', (0, -.018, .055), .058, uni('#d8d4c4', .85, 0, .05), (1.05, .85, .8), 20)
+    for s in (-1, 1): _oeil(s * .032, -.055, .118, .026, (.05, -.45), '#a8a494'); boule('gr_f', (s * .055, -.060, .014), .024, f, (.9, 1.5, .7), 12); tuyau('gr_b', [(s * .080, -.015, .080), (s * .078, -.070, .060), (s * .034, -.098, .070)], .012, g, 8)
+    boite('gr_t', (-.036, -.120, .040), (.036, -.108, .104), uni('#2b2b40', .3), .006); boite('gr_e', (-.031, -.1075, .045), (.031, -.1065, .099), uni('#8fe0ff', .2, 0, 1.6), .001); boule('gr_m', (0, -.079, .090), .010, uni('#5a5648', .5), (1.3, .4, .6), 10)
+    o = groupe('gratuit', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def fumee(pos, coul, n=7, r=.05, graine=1):
+    """Une bouffée de couleur : petites boules lumineuses (le défaut qui sort du bocal ou revient dans le nez)."""
+    g = np.random.default_rng(graine); av = noms(); m = uni(coul, .9, 0, .35); [boule('fu', (g.normal(0, r), g.normal(0, r), g.normal(0, r)), r * g.uniform(.45, 1.0), m, seg=14) for _ in range(n)]; return groupe('fumee', av, pos)
+
+
+def feuille_img(nom, lignes, taille=(1000, 1300), fond='#fffdf2', bord='#2b2470', scotch=False):
+    """Une feuille pour un très gros plan : lignes = [(texte, corps, x, y, couleur, ancre)] ; rend le chemin."""
+    from PIL import Image, ImageDraw
+    from decor_hall_gare import _font
+    im = Image.new('RGBA', taille, (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([8, 8, taille[0] - 9, taille[1] - 9], 14, fill=fond, outline=bord, width=10)
+    for t, s, x, y, c, a in lignes: d.text((x, y), t, font=_font(s), fill=c, anchor=a)
+    p = os.path.join(OP.TMP, nom + '.png'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return p
+
+
+def page_trois(surligne=False):
+    """La page trois du contrat, plein cadre : ce que personne ne lit. surligne = la ligne que ton doigt suit."""
+    from PIL import Image, ImageDraw
+    v = '#5a2f6a'; n = '#3a3358'; g = '#8a84a0'; L = [('CONTRAT DE VENTE', 74, 500, 96, v, 'mm'), ('page 3 sur 3', 38, 500, 158, g, 'mm')]
+    T = [('Reprise possible pendant', 240), ('30 jours.', 296), ('L’acheteur vient ici, en personne.', 392), ('L’acheteur doit SOUFFLER', 520), ('avant 20 heures.', 584), ('Le vendeur rend l’argent', 712), ('de chaque défaut repris.', 768), ('Après 30 jours : l’acheteur garde', 864), ('le défaut toute la vie.', 920)]
+    for t, y in T: gr = 520 <= y <= 584; L.append((t, 62 if gr else 50, 90, y, '#c8202e' if gr and surligne else n, 'lm'))
+    p = feuille_img('page3' + ('s' if surligne else ''), L + [('Signature :', 44, 90, 1130, g, 'lm')]); im = Image.open(p); d = ImageDraw.Draw(im); d.line([(90, 196), (910, 196)], fill=v, width=6); d.line([(330, 1150), (900, 1150)], fill=g, width=5)
+    if surligne: q = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(q).rounded_rectangle([74, 480, 890, 626], 18, fill=(255, 226, 74, 120)); im.alpha_composite(q)
+    im.save(p); return p
+
+
+def plan_dessin(etape=3):
+    """Ton plan au feutre rouge, au dos du dossier : 1 l'horloge à 19 h ; 2 la boutique et le bonhomme qui court ; 3 « 19 h 20 » ajouté par Jade."""
+    from PIL import Image, ImageDraw
+    from decor_hall_gare import _font
+    im = Image.new('RGBA', (1500, 1000), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([8, 8, 1491, 991], 16, fill='#cfe4f6', outline='#2b2470', width=12); R, V = '#e0202e', '#7a3fc4'; w = 14
+    def horl(x, y, r, h, m, c): d.ellipse([x - r, y - r, x + r, y + r], outline=c, width=w); a = math.radians(h * 30 + m / 2); b = math.radians(m * 6); d.line([(x, y), (x + r * .5 * math.sin(a), y - r * .5 * math.cos(a))], fill=c, width=w + 4); d.line([(x, y), (x + r * .8 * math.sin(b), y - r * .8 * math.cos(b))], fill=c, width=w); [d.line([(x + r * .86 * math.sin(k * math.pi / 2), y - r * .86 * math.cos(k * math.pi / 2)), (x + r * .97 * math.sin(k * math.pi / 2), y - r * .97 * math.cos(k * math.pi / 2))], fill=c, width=w) for k in range(4)]
+    horl(260, 270, 170, 19, 0, R); d.text((260, 520), '19 h', font=_font(120), fill=R, anchor='mm')
+    if etape > 1:
+        d.rectangle([1010, 330, 1370, 700], outline=R, width=w); d.line([(980, 330), (1190, 170), (1400, 330)], fill=R, width=w, joint='curve'); d.rectangle([1130, 480, 1250, 700], outline=R, width=w); d.text((1190, 408), 'DÉFAUTS', font=_font(64), fill=R, anchor='mm')
+        x, y = 690, 560; d.ellipse([x - 52, y - 190, x + 52, y - 86], outline=R, width=w); d.line([(x, y - 86), (x - 24, y + 60)], fill=R, width=w); [d.line(q, fill=R, width=w, joint='curve') for q in ([(x - 6, y - 50), (x + 80, y - 20), (x + 120, y - 80)], [(x - 6, y - 50), (x - 90, y - 60), (x - 130, y + 10)], [(x - 24, y + 60), (x + 60, y + 90), (x + 50, y + 190)], [(x - 24, y + 60), (x - 70, y + 140), (x - 160, y + 130)])]; [d.line([(x - 300 + 18 * i, y - 90 + 70 * i), (x - 190 + 10 * i, y - 90 + 70 * i)], fill=R, width=10) for i in range(3)]; d.line([(840, 700), (960, 700)], fill=R, width=w); d.line([(930, 672), (962, 700), (930, 728)], fill=R, width=w, joint='curve')
+    if etape > 2: d.text((690, 850), '19 h 20', font=_font(170), fill=V, anchor='mm'); d.line([(420, 945), (960, 935)], fill=V, width=w)
+    p = os.path.join(OP.TMP, f'plan{etape}.png'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return p
+
+
+def etiquette_adrien():
+    """L'étiquette écrite à la main sur tes cinq bocaux vides."""
+    return feuille_img('etiq_adrien', [('ADRIEN', 190, 450, 130, '#22409a', 'mm'), ('3e étage', 104, 450, 270, '#22409a', 'mm'), ('porte gauche', 104, 450, 380, '#22409a', 'mm')], (900, 470), '#fff6e2')
+
+
+def boite_camion(pos=(0, 0, 0), ech=1.0, cap=0, ouverte=False, etiq=True):
+    """La boîte à chaussures « camion » : 34 cm. ouverte = billets bien alignés, couvercle posé derrière."""
+    av = noms(); c, k = uni('#d8904a', .75), uni('#c87a34', .75); L, W, H = .17, .10, .12; [boite('bc_p', a, b, c, .003) for a, b in (((-L, -W, 0), (L, W, .006)), ((-L, -W, 0), (L, -W + .006, H)), ((-L, W - .006, 0), (L, W, H)), ((-L, -W, 0), (-L + .006, W, H)), ((L - .006, -W, 0), (L, W, H)))]
+    if etiq: p = feuille_img('etiq_camion', [('CAMION', 210, 450, 170, '#e0202e', 'mm')], (900, 340), '#fff6e2'); decalque('bc_e', p, .19, .072, (0, -W - .002, .055), (90, 0, 0), .2)
+    if ouverte:
+        for j, y in enumerate((-.055, 0, .055)):
+            for i, x in enumerate((-.105, 0, .105)): [billet('bc_b', (x, y, .070 + .006 * q), (0, 0, 1.5 * q), .098) for q in range(3)]
+        boite('bc_c', (-L - .01, W + .02, 0), (L + .01, W + .05, .20), k, .006)
+    else: boite('bc_c', (-L - .008, -W - .008, H - .022), (L + .008, W + .008, H + .012), k, .006)
+    o = groupe('boite_camion', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def onze_euros(pos=(0, 0, 0), ech=1.0, cap=0):
+    """Onze euros et un bouton, éparpillés : cinq pièces de deux, une de un, un bouton rouge à quatre trous."""
+    av = noms(); or_, ar = uni('#e8b030', .25, .85), uni('#d8dce8', .25, .85); P = ((-.10, .03), (-.045, -.045), (.02, .055), (.075, -.03), (.13, .04), (-.15, -.05))
+    for i, (x, y) in enumerate(P):
+        z = .002 * (i % 2); a, b = (or_, ar) if i < 5 else (ar, or_); cylindre('oe', (x, y, z), .027, .027, .006, a if i == 5 else ar, 32, .001); cylindre('oe2', (x, y, z + .0062), .019, .019, .0012, or_ if i < 5 else or_, 28, .0004)
+        decalque('oe_n', feuille_chiffre('2' if i < 5 else '1'), .026, .026, (x, y, z + .0082), (0, 0, (i * 47) % 60 - 30), .1)
+    r = uni('#e0304a', .35); x, y = .185, -.045; cylindre('bt', (x, y, 0), .026, .026, .007, r, 32, .002); cylindre('bt2', (x, y, .0065), .019, .019, .0015, uni('#b81e38', .4), 28, .0004); [cylindre('bt3', (x + a, y + b, .008), .0036, .0036, .001, uni('#22183a', .6), 12) for a in (-.007, .007) for b in (-.007, .007)]
+    o = groupe('onze_euros', av, pos, cap); o.scale = (ech,) * 3; return o
+
+
+def feuille_chiffre(t):
+    from PIL import Image, ImageDraw
+    from decor_hall_gare import _font
+    p = os.path.join(OP.TMP, f'chiffre{t}.png'); im = Image.new('RGBA', (200, 200), (0, 0, 0, 0)); ImageDraw.Draw(im).text((100, 100), t, font=_font(170), fill='#5a4010', anchor='mm'); os.makedirs(OP.TMP, exist_ok=True); im.save(p); return p
+
+
+def bocal_plein(coul, pos, ech=1.0, cap=0, etiq=None):
+    """Un grand bocal en verre FERMÉ, pour montrer une créature dedans (posée à part) ; etiq = chemin d'une étiquette."""
+    import decor_defauts as DD
+    av = noms(); h = .46; r = h * .34; v = DD._verre(); cylindre('bv', (0, 0, 0), r, r, h * .86, v, 48, h * .04); cylindre('bv_f', (0, 0, .002), r * .95, r * .95, h * .035, uni(coul or '#a8d4e8', .15, 0, .2 if coul else 0), 48, .004); cylindre('bv_k', (0, 0, h * .85), r * 1.0, r * .96, h * .11, uni('#e0a040', .28, .7), 32, .008); boite('bv_r', (-r * .685, -r * .78, h * .34), (-r * .645, -r * .74, h * .66), uni('#ffffff', .2, 0, .25), .004)
+    if etiq: decalque('bv_e', etiq, r * 1.55, r * .81, (0, -r * 1.02, h * .22), (90, 0, 0), .2)
+    o = groupe('bocal_plein', av, pos, cap); o.scale = (ech,) * 3; return o

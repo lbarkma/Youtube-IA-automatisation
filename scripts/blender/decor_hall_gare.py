@@ -171,6 +171,7 @@ def image(nom, path, w, h, loc, rot, emit=0.0):
     m = bpy.data.materials.new(nom); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path)
     nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+    if t.image.depth == 32: nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])   # fond transparent : sans ça, il devient noir
     if emit:
         nt.links.new(t.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = emit
     b.inputs['Roughness'].default_value = 0.5
