@@ -205,7 +205,17 @@ distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = main
 |---|---|---|
 | Boutique aux bocaux | `decor_defauts.boutique(sc, trou=())` | étagères de bocaux à yeux, comptoir, balance, échelle ; `trou` = places laissées vides |
 | Palier d'immeuble | `decor_defauts.palier(sc, ouverte_toi, ouverte_adrien, avec_armoire)` | deux portes qui s'ouvrent (intérieur dessiné derrière, `_couloir`), escalier, armoire ; caméra à garder dans la pièce (x < 2,7 m, y < 2,5 m) |
+| Café Chez Bruno | `decor_defauts_lieux.cafe(sc, barres, photo, score, chaises, heure)` | comptoir, ardoise des retards, table du fond (3 ou 4 chaises), micro, photo encadrée (`photo='mur'` ou `'dos'`) |
+| Rue du camion à crêpes | `decor_defauts_lieux.rue(...)` (`lieux.rue(s, f, 'jour'/'soir'/'nuit')`) | camion jaune ouvert, pancarte, café, boutique, marchepied ; le camion occupe x 1 à 5,5 et y 4,2 à 6,5 : pas de caméra dedans |
+| Studio du héros | `decor_defauts_lieux.chez_toi(...)` | lit, table, cuisine, crochets à clés, crêpe au plafond, porte à l'est |
+| Chez Adrien | `decor_defauts_lieux.chez_adrien(...)` | une seule chaise, armoire, frigo, porte avec œilleton |
+| Carrefour | décor S de `defauts/ch7` | passage piéton, canard et neuf canetons, voitures arrêtées |
 
+- **Contrôle sans crédit** : `scripts/blender/controle.sh verif|plans|github` (placements, images choisies, début et fin de chaque plan).
+- **Objets** (`exemples/defauts/objets.py`) : créatures `mefiance`, `de`, `chevre`, `nuage`, `gratuit` ; `telephone`, `page_trois`, `paume` (main ouverte, texte au stylo),
+  `boite_camion`, `onze_euros`, `assiettes_en_l_air`, `poubelle`, `veste`, `dehors` (la rue vue par une porte ouverte), `adrien_raide` et `raide_parle` (perso porté comme un meuble).
+- **Cadrage** : regarder vers plus loin = perso dessiné de dos → `>cam`, `>g` ou `>d` pour voir le visage ; `mains_bouche` et `facepalm` cachent la bouche ;
+  un perso assis de face a besoin d'un siège visible (chaise, banc) sinon il a l'air debout ; caméra plus basse (`v=-.20`) pour montrer un objet tenu.
 - **Bocaux** : `bocal(coul, pos, h)`, `bocal_vide`. **Créature** `retard` (`exemples/defauts/objets.py`) : le défaut qui sort de la bouche et tombe
   dans le bocal ; `souffle_court`, `mot_proprio`, `rangees_billets`.
 - **Persos** : posture `~quatre` (à quatre pattes, de profil, marche avec `@a->b`), expression `gonfle` (joues gonflées),

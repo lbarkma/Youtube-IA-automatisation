@@ -38,6 +38,14 @@ def bruit(nom, duree=None):
         d = d or 2.0; x = np.zeros(int((d + .4) * SR))
         for t0 in np.sort(G.random(int(26 * d))) * d: g = bruit('papier', .1 + .14 * G.random()); i = int(t0 * SR); x[i:i + len(g)] += g * (.3 + .7 * G.random())
         return _n(x) * .8
+    if nom == 'coin':   # canard : deux coin-coin nasillards
+        d = d or .42; t = _t(d); o = np.zeros(len(t))
+        for t0, f in ((0, 270), (.21, 245)):
+            i = t >= t0; u = t[i] - t0; f0 = f * (1 - .22 * np.clip(u / .16, 0, 1)); v = np.sign(np.sin(2 * np.pi * np.cumsum(f0) / SR)) * np.clip(u / .008, 0, 1) * np.exp(-np.maximum(u - .07, 0) * 34); o[i] += v
+        return _n(_bande(o, 850, 1500) + .6 * _bande(o, 2300, 3300)) * .75
+    if nom == 'chevre':   # bêlement court et têtu
+        d = d or .7; t = _t(d); f0 = 430 + 40 * np.sin(np.pi * t / d); v = sum(np.sin(2 * np.pi * np.cumsum(f0) / SR * h) / h ** .7 for h in range(1, 9)) * (.45 + .55 * (.5 + .5 * np.sin(2 * np.pi * 11 * t)))
+        return _n(_bande(v, 600, 3000)) * _bords(t, d, .03, .16) * .6
     if nom == 'grille':   # ampoule qui grésille
         d = d or .8; t = _t(d); m = (_bande(G.standard_normal(len(t)), 4, 40) > 0).astype(float); return _n(_bande((np.sign(np.sin(2 * np.pi * 100 * t)) + .6 * G.standard_normal(len(t))) * m, 700, 7000)) * _bords(t, d, .004, .02) * .6
     if nom == 'ampoule':   # l'ampoule claque : petit choc de verre, puis plus rien
