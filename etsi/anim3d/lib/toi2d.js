@@ -816,8 +816,12 @@ export function drawTOI(g, o, x, P, opts) {
     } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.8 : ryH * 0.92;   // 21/12 cheveux courts vus de dos : jusqu'à la nuque (à 0,38 le bas blanc ressemblait à un visage sans yeux)
       const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.03, hc + low * 0.6);   /* 28/12 jusqu'en haut du crâne : plus de liseré blanc */ c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
+      if (!x.curls && o.hat !== 'cap') {   // 31/12 mèches vues de dos, comme de face : sans elles des cheveux blancs ressemblaient à un casque
+        const ny = hc + low * 0.62, ty = hc - ryH * (x.bun ? 0.92 : 0.98); g.save(); g.beginPath(); hb(g); g.clip();
+        for (const u of [-0.86, -0.56, -0.28, 0, 0.28, 0.56, 0.86]) { g.beginPath(); g.moveTo(H.cx + u * rxH * 0.22, ty); g.bezierCurveTo(H.cx + u * rxH * 1.05, hc - ryH * 0.85, H.cx + u * rxH * 1.22, hc - ryH * 0.1, H.cx + u * rxH * (x.bun ? 0.72 : 1.0), ny + (1 - u * u) * low * 0.26 - (x.bun ? 0 : 14 + 10 * Math.abs(Math.round(u * 10) % 3))); g.lineWidth = 5; g.lineCap = 'round'; g.strokeStyle = mul(hcol, 0.72); g.stroke(); }
+        g.beginPath(); g.ellipse(H.cx - rxH * 0.12, hc - ryH * 0.2, rxH * 0.72, ryH * 0.62, 0, Math.PI * 1.12, Math.PI * 1.42); g.lineWidth = 13; g.strokeStyle = 'rgba(255,255,255,0.30)'; g.stroke(); g.restore(); }
       if (x.curls) { for (const [u, v, r] of [[-0.98, 0.1, 25], [0.98, 0.1, 25], [-0.98, -0.42, 27], [0.98, -0.42, 27], [-0.62, -0.86, 29], [0.62, -0.86, 29], [0, -1.02, 31], [-0.62, 0.52, 25], [0.62, 0.52, 25], [0, 0.66, 27], [-0.42, -0.3, 27], [0.42, -0.3, 27], [0, 0.16, 28], [-0.05, -0.62, 27]]) ell(g, H.cx + u * rxH, hc + v * ryH, r, r * 0.94, hcol, 5); }   // boucles vues de dos
-      if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
+      if (x.bun) { ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); for (const k of [0.45, 0.8]) { g.beginPath(); g.ellipse(H.cx + 3, hc - ryH * 0.95 + 2, 34 * k * 0.8, 30 * k * 0.8, 0, 0.5, 4.6); g.lineWidth = 4; g.strokeStyle = mul(hcol, 0.72); g.stroke(); } } }
     if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: 0 });
     if (x.coiffe) coiffe(g, x.coiffe, { H, hc, rxH, ryH, turn: 0, back: true });
     if (opts.extraHead) opts.extraHead(g, { H, hc });
