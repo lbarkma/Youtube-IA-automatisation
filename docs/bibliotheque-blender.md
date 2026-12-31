@@ -31,6 +31,12 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 
 ## Persos, objets, étiquettes
 
+**LÉO, héros unique (règle de Bryan, 31/12)** : toutes les longues et tous les Shorts ont le même héros, Léo. Il est défini une
+seule fois dans `scripts/blender/leo.py` (`leo.leo('adulte' | 'petit' | 'bebe', nom, {accessoires}, …)`) ; planche :
+`assets/persos/leo_reference.png`. Sweat à capuche vert à cordons clairs, pantalon bleu nuit, cheveux bruns au bol, visage blanc rond.
+Voix : Hugo adulte et narrateur, Lucie remontée enfant (`VOIX_ENFANT`). Ne jamais recopier ses couleurs ni lui donner un autre haut.
+Miniatures : ce Léo-là aussi (donner la planche en référence au générateur d'images).
+
 - `cartes_toi.js` : gestes (`POSES`, `GESTES`), jambes (`JAMBES`), objets tenus (`SPR` : téléphone, billet, cadeau, yaourt, loto, piment, verre, coupe, ballon de basket, baguette…).
   Une pose sur mesure s'écrit `[[4 nombres], [4 nombres]]` (bras gauche, bras droit de l'image).
   Le texte d'un objet tenu (facture, tickets, console) se lit toujours à l'endroit, même quand le perso regarde à gauche. Un geste mal écrit arrête le dessin avec la liste des gestes possibles.

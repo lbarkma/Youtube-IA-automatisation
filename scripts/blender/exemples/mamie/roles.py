@@ -1,15 +1,17 @@
 """Persos de la longue « MAMIE » (31/12) : la même allure dans tous les chapitres. « _ » = le même perso à un autre moment (leo_b, papi_v…)."""
-import importlib.util, os
+import importlib.util, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 _P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'peur')
 _s = importlib.util.spec_from_file_location('roles_peur', os.path.join(_P, 'roles.py')); RP = importlib.util.module_from_spec(_s); _s.loader.exec_module(RP)
 P, ecrire = RP.P, RP.ecrire
-VERT, BRUN = '#2f9a4a', '#3a2416'   # Léo : le même vert et les mêmes cheveux à tous les âges
+import leo as LEO   # Léo : défini une seule fois pour toutes les vidéos
+VERT, BRUN = LEO.VERT, LEO.BRUN
 CASQUETTE = '#8a5a34'   # la casquette de Papi : jamais une autre couleur
 
 
 def bas(n): return {'opts': {**RP.BLANC, 'genoux': n}} if n else {}
-def hero(nom='hero', casquette=False, gilet=False, **k): return P(nom, VERT, {'strings': '#e8f4e8', **({'coiffe': {'type': 'gavroche', 'col': CASQUETTE}} if casquette else {}), **({'cardigan': '#c8566a', 'top': VERT} if gilet else {})}, 1, {'hair': BRUN}, '#3a5088', **k)
-def leo3(nom='leo3', cartable=False, bebe=False, **k): return P(nom, '#8fd0f0' if bebe else VERT, {'plainTop': True, **({'puree': True} if bebe else {'topStyle': 'sweater', 'stripe': '#fff6e2'}), **({'backpack': '#e8503a'} if cartable else {})}, 1, {'hair': BRUN, 'build': 'kid'}, '#3a5088', **k)
+def hero(nom='hero', casquette=False, gilet=False, **k): return LEO.leo('adulte', nom, {**({'coiffe': {'type': 'gavroche', 'col': CASQUETTE}} if casquette else {}), **({'cardigan': '#c8566a', 'top': VERT} if gilet else {})}, **k)
+def leo3(nom='leo3', cartable=False, bebe=False, **k): return LEO.leo('bebe' if bebe else 'petit', nom, {**({'puree': True} if bebe else {}), **({'backpack': '#e8503a'} if cartable else {})}, **k)
 def mamie(nom='mamie', jeune=False, **k): return P(nom, '#c8566a', {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, 'cardigan': '#c8566a', 'top': '#fff0e0'}, 5, {'hair': '#b8a8a0' if jeune else '#dcdce4'}, '#4a4a68', **k)
 def papi(nom='papi', bas=False, **k): return P(nom, '#4a7ab0', {'topStyle': 'shirt', 'wrinkles': True, 'moustache': '#c8c8d0', 'coiffe': {'type': 'gavroche', 'col': CASQUETTE, **({'bas': True} if bas else {})}}, 9, {'hair': '#c8c8d0'}, '#6a5a4a', **k)
 def maitresse(nom='maitresse', **k): return P(nom, '#ff8a5a', {'ponytail': True, 'lashes': True, 'cardigan': '#ff8a5a', 'top': '#fff6e2', 'earrings': True}, 25, {'hair': '#c8702a'}, '#3a5a9a', **k)

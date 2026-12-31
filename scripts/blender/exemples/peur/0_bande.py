@@ -9,12 +9,12 @@ from pathlib import Path
 import numpy as np
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI.parents[1]), str(ICI.parent / 'dernier_humain')]
 from voix_main import SR, lire
-import importlib.util
+import importlib.util, leo
 src = (ICI.parent / 'dernier_humain/0_bande.py').read_text().split('\nrel, out =')[0]; ns = {'__file__': str(ICI.parent / 'dernier_humain/0_bande.py')}; exec(compile(src, 'bande', 'exec'), ns); dater = ns['dater']
 TEL = {45, 47, 49, 51, 139, 154, 157, 214, 217, 219, 281, 283}   # voix entendue dans le téléphone (celui qui parle n'est pas à l'image)
 PAUSE = {0: .5}   # respiration après une réplique (défaut .34) ; un changement de scène prend .75
 SOUFFLE, SCENE = .34, .75
-ENFANTS = {'tom': 3, 'leo3': 4.5}   # demi-tons : 7 ans depuis une voix de garçon, 3 ans depuis une voix de jeune fille
+ENFANTS = {'tom': 3, **leo.VOIX_ENFANT}   # demi-tons : 7 ans depuis une voix de garçon, 3 ans depuis une voix de jeune fille
 
 
 def ff(x, af):
