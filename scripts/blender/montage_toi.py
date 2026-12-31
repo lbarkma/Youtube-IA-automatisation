@@ -64,6 +64,24 @@ def _flou(im, r):
     return p.resize(im.size, Image.BILINEAR)
 
 
+def _secousse(im, W, H, S, t, duree):
+    """[t0, t1, px] : choc qui s'éteint. [[i0, i1, hz, m, 0], …] : même chose en images et en mètres (≈ 600 px par mètre) ;
+    au-delà d'une seconde, c'est un tangage régulier (vertige, ronflement) qui monte et redescend en douceur."""
+    if isinstance(S[0], (int, float)):
+        a, b, px = S
+        if not a <= t < b: return im
+        k = 1 - (t - a) / (b - a); dx, dy, m = px * k * math.sin(t * 90), px * k * math.cos(t * 71), math.ceil(px)
+    else:
+        dx = dy = m = 0
+        for i0, i1, hz, amp, *_ in S:
+            a, b = i0 / 24, min(duree, max(i1, i0 + 9) / 24); px = min(44, amp * 600) * W / 1920; m += math.ceil(px) + 1
+            if not a <= t < b: continue
+            k = 1 - (t - a) / (b - a) if b - a < 1 else min(1, (t - a) / .4, (b - t) / .4) if a > 0 or b < duree - .01 else 1
+            w = 2 * math.pi * hz * (t - a); dx += px * k * math.sin(w); dy += px * k * .6 * math.sin(w * .8 + 1)
+    x, y = m + dx, m * H / W + dy * H / W   # le cadre bouge au dixième de pixel près : pas d'à-coups sur un tangage lent
+    z = (W + 2 * m) / W; return im.transform((W, H), Image.AFFINE, (1 / z, 0, x / z, 0, 1 / z, y / z), Image.BICUBIC)
+
+
 def image_plan(P, t, fps, W, H, cache):
     src = cache.setdefault(P["src"], Source(P["src"]))
     n = math.floor((P["de"] + (0 if P.get("fige") else t)) * fps + 1e-6) + 1   # "fige" : le fond tient son image ; image affichée à l'instant t (jamais une de trop en fin de source)
@@ -80,11 +98,7 @@ def image_plan(P, t, fps, W, H, cache):
         ins = cache.setdefault(P["insert"], Source(P["insert"]))
         cal = ins.image(math.floor(t * fps + 1e-6) + 1, tenir=True).convert("RGBA").resize((W, H), Image.LANCZOS)
         im = im.convert("RGBA"); im.alpha_composite(cal); im = im.convert("RGB")
-    if "secousse" in P:
-        a, b, px = P["secousse"]
-        if a <= t < b:
-            k = 1 - (t - a) / (b - a); dx = round(px * k * math.sin(t * 90)); dy = round(px * k * math.cos(t * 71))
-            z = im.resize((W + 2 * px, H + 2 * px), Image.BILINEAR); im = z.crop((px + dx, px + dy, px + dx + W, px + dy + H))
+    if "secousse" in P: im = _secousse(im, W, H, P["secousse"], t, P["duree"])
     return im
 
 
