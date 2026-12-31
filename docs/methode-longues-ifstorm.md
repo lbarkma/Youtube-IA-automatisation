@@ -595,7 +595,9 @@ Coût constaté : environ 4 800 crédits pour 9 min 31 (198 répliques), soit 0,
 - Une voix dit 13 à 15 caractères par seconde. L'outil resserre d'abord les pauses, puis accélère (×1,25 au plus) : au-delà, raccourcir le texte.
 - Traductions en `[{"qui", "fr", "trad"}]`. Si l'histoire change, l'outil compare « fr » au nouveau minutage et refuse de payer les voix tant que
   les répliques modifiées ne sont pas retraduites. Refaire donc `data/longues/peur_repliques.json` depuis les `minutage.json` des chapitres, puis relancer le devis.
-- Écrire sous 17 caractères par seconde de créneau, sinon la voix accélère trop.
+- Débit mesuré sur les 588 voix de « PEUR » (31/12), pauses resserrées : 18 caractères par seconde pour le narrateur, 13 à 17 pour les autres. Le devis en tient compte
+  (17,5 et 14,5). Viser ×1,2 au plus par réplique, surtout pour les dialogues courts. Les nombres se comptent comme ils se disent.
+- Enfant : une voix jeune (`F`) remontée avec `"tons": {"leo3": 4.5, "leo8": 2.5}`, comme en français. « MAMIE » : `data/longues/mamie_doublage_{en,es}.json`.
 - **Ne pas laisser la piste automatique prendre la place** : YouTube la crée toute seule en anglais, et il faut la supprimer (Studio > Langues > Anglais >
   Audio > Supprimer) avant de pouvoir ajouter la nôtre. Tout faire pendant que la vidéo est encore programmée.
 - Shorts tirés d'une longue : même demande que la longue, plus `"segments": [[début, fin], …]` (secondes de la longue, dans l'ordre du Short) et `"court": "nom"`.

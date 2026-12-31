@@ -1,0 +1,1502 @@
+[
+{
+"qui": "narr",
+"fr": "Et si tu voyais combien de FOIS tu reverras ta MAMIE ?",
+"trad": "[mysterious] ¿Y si vieras cuántas VECES más verás a tu ABUELA?"
+},
+{
+"qui": "narr",
+"fr": "Moi, je le vois. C'est écrit au-dessus de sa tête… et il reste 3.",
+"trad": "[softly] Yo sí lo veo. Está escrito sobre su cabeza… y quedan tres."
+},
+{
+"qui": "mamie",
+"fr": "Mange, ça refroidit.",
+"trad": "[warmly] Come, que se enfría."
+},
+{
+"qui": "narr",
+"fr": "Moi, c'est Léo, et ces chiffres, je les vois depuis que je suis né. Au début, je ne pouvais pas demander à quoi ils servaient, parce que je ne savais pas parler.",
+"trad": "[playful] Yo soy Léo, y veo estos números desde que nací. Al principio no podía preguntar para qué servían, porque no sabía hablar."
+},
+{
+"qui": "narr",
+"fr": "Alors le jour de ma rentrée en maternelle, j'ai levé le doigt.",
+"trad": "[amused] Así que mi primer día de preescolar, levanté la mano."
+},
+{
+"qui": "leo3",
+"fr": "Maîtresse, c'est quoi, les chiffres au-dessus de ta tête ?",
+"trad": "[curious] Maestra, ¿y los números sobre tu cabeza?"
+},
+{
+"qui": "maitresse",
+"fr": "Quels chiffres, Léo ?",
+"trad": "[warmly] ¿Qué números, Léo?"
+},
+{
+"qui": "leo3",
+"fr": "Là. Un bâton, un escargot et un rond.",
+"trad": "[confident] Ahí. Un palito, un caracol y un círculo."
+},
+{
+"qui": "narr",
+"fr": "La maîtresse a regardé le plafond. Et derrière moi, toute la classe s'est mise en file, parce que tout le monde voulait savoir le sien.",
+"trad": "[amused] La maestra miró al techo. Y detrás de mí, toda la clase hizo fila, porque todos querían saber el suyo."
+},
+{
+"qui": "narr",
+"fr": "Je les ai dessinés au tableau. Il y avait un petit avec un chiffre tellement long que j'ai dû finir sur le mur. Il s'appelait Karim, et il a décidé qu'on était meilleurs amis.",
+"trad": "[playful] Los dibujé en el pizarrón. El de un niño era tan largo que lo terminé en la pared. Se llamaba Karim, y decidió que éramos mejores amigos."
+},
+{
+"qui": "narr",
+"fr": "Enzo, lui, il avait juste un bâton, tout seul. Il a pleuré, parce que c'était pas juste. Et le lendemain, Enzo n'est pas revenu à l'école.",
+"trad": "[calmly] Enzo solo tenía un palito, solito. Lloró, porque no era justo. Y al día siguiente, Enzo no volvió a la escuela."
+},
+{
+"qui": "maitresse",
+"fr": "Enzo a déménagé, les enfants. Il a une nouvelle école !",
+"trad": "[cheerfully] Enzo se mudó, niños. ¡Tiene una escuela nueva!"
+},
+{
+"qui": "narr",
+"fr": "Personne n'a fait le rapprochement avec son petit bâton. Même pas moi.",
+"trad": "[thoughtful] Nadie lo relacionó con su palito. Ni siquiera yo."
+},
+{
+"qui": "narr",
+"fr": "Le soir, la maîtresse a convoqué mes parents. Comme il n'y avait que des petites chaises, ils avaient les genoux à la hauteur des oreilles.",
+"trad": "[amused] Esa tarde, la maestra citó a mis papás. Como solo había sillas chiquitas, tenían las rodillas a la altura de las orejas."
+},
+{
+"qui": "maitresse",
+"fr": "Il voit des chiffres au-dessus des gens.",
+"trad": "[worried] [softly] Ve números encima de la gente."
+},
+{
+"qui": "papa",
+"fr": "Et… il compte bien ?",
+"trad": "[hopeful] Y… ¿cuenta bien?"
+},
+{
+"qui": "narr",
+"fr": "On m'a d'abord emmené chez le docteur des yeux. J'avais dix sur dix. Maman aurait préféré que j'aie besoin de lunettes.",
+"trad": "[amused] Primero, el doctor de los ojos. Veía perfecto. Mamá hubiera preferido lentes."
+},
+{
+"qui": "narr",
+"fr": "Comme mes yeux allaient très bien, mes parents ont décidé de m'emmener voir un psychologue. Un docteur, mais pour ce qu'on a dans la tête.",
+"trad": "[warmly] Como mis ojos estaban bien, mis papás me llevaron con un psicólogo. Un doctor, pero para la cabeza."
+},
+{
+"qui": "psy",
+"fr": "Alors, Léo. Et moi, j'ai combien ?",
+"trad": "[kindly] A ver, Léo. ¿Y yo, cuánto tengo?"
+},
+{
+"qui": "leo3",
+"fr": "Un bâton et un canard.",
+"trad": "[confident] Un palito y un pato."
+},
+{
+"qui": "narr",
+"fr": "Il a écrit « beaucoup d'imagination ». La semaine d'après, il avait deux bâtons, et celle d'après, un bâton et un rond. Lui, il trouvait que je faisais des progrès.",
+"trad": "[amused] Él escribió «mucha imaginación». A la semana siguiente tenía dos palitos, y a la otra, un palito y un círculo. Él creía que yo mejoraba."
+},
+{
+"qui": "narr",
+"fr": "Moi, je voyais surtout que chaque mercredi, dans la voiture, maman avait les yeux rouges. Et que c'était toujours quand je parlais des chiffres.",
+"trad": "[softly] Yo solo veía que cada miércoles, en el auto, mamá tenía los ojos rojos. Siempre que hablaba de los números."
+},
+{
+"qui": "narr",
+"fr": "Alors un jour, j'ai trouvé le remède tout seul.",
+"trad": "[thoughtful] Así que un día, encontré la cura yo solo."
+},
+{
+"qui": "leo3",
+"fr": "Je les vois plus.",
+"trad": "[quietly] Ya no los veo."
+},
+{
+"qui": "psy",
+"fr": "Plus du tout ?",
+"trad": "[surprised] ¿Nada de nada?"
+},
+{
+"qui": "narr",
+"fr": "C'était la douzième séance. Sur le parking, mes parents m'ont serré très fort, j'ai eu deux boules de glace, et je n'ai jamais revu ce monsieur.",
+"trad": "[warmly] La sesión doce. En el estacionamiento, mis papás me abrazaron fuerte, me dieron dos bolas de helado, y nunca volví a ver al señor."
+},
+{
+"qui": "narr",
+"fr": "Et le dimanche, chez ma mamie, papa l'a annoncé à toute la famille.",
+"trad": "[amused] Y el domingo, en casa de mi abuela, papá se lo contó a toda la familia."
+},
+{
+"qui": "papa",
+"fr": "Ça y est, il ne voit plus rien !",
+"trad": "[cheerfully] ¡Listo, ya no ve nada!"
+},
+{
+"qui": "narr",
+"fr": "Tout le monde a applaudi, sauf mon papi, qui a avalé sa soupe de travers. Papi, il portait une casquette, même à table. Et chaque fois que je levais les yeux vers lui, il tirait dessus.",
+"trad": "[amused] Todos aplaudieron, menos mi abuelo, que se atragantó con la sopa. Él usaba gorra, hasta en la mesa. Y cada vez que yo lo miraba, se la bajaba."
+},
+{
+"qui": "narr",
+"fr": "Et quand la cuisine s'est vidée, ma mamie s'est accroupie devant moi.",
+"trad": "[softly] Y ya a solas, mi abuela se agachó frente a mí."
+},
+{
+"qui": "mamie",
+"fr": "Le mien, tu me le dis pas. D'accord ?",
+"trad": "[whispers] El mío no me lo digas. ¿Sí?"
+},
+{
+"qui": "narr",
+"fr": "C'est la seule qui ne m'a jamais demandé si j'en étais sûr.",
+"trad": "[warmly] Es la única que nunca me preguntó si estaba seguro."
+},
+{
+"qui": "narr",
+"fr": "Après ça, je n'ai plus parlé des chiffres à personne. À huit ans, je passais tous mes dimanches dans le garage de Papi, au volant de sa petite voiture verte, à faire le bruit du moteur.",
+"trad": "[warmly] Después de eso, no hablé más de los números. A los ocho años, pasaba los domingos en el garaje de mi abuelo, en su autito verde, haciendo el ruido del motor."
+},
+{
+"qui": "narr",
+"fr": "Et un soir, devant le portail, il m'a regardé. Pas dans les yeux. Un peu plus haut. Il n'a rien dit pendant un long moment.",
+"trad": "[softly] Y una tarde, en el portón, me miró. No a los ojos. Un poco más arriba. Y se quedó callado."
+},
+{
+"qui": "papi",
+"fr": "Tiens. Elle te servira plus qu'à moi.",
+"trad": "[warmly] Ten. Te servirá más a ti."
+},
+{
+"qui": "leo8",
+"fr": "Elle est trop grande, je vois rien !",
+"trad": "[playful] ¡Me queda grande, no veo nada!"
+},
+{
+"qui": "papi",
+"fr": "C'est pour ça que je te la donne.",
+"trad": "[softly] Por eso te la doy."
+},
+{
+"qui": "narr",
+"fr": "Il m'a serré dans ses bras, beaucoup plus longtemps que d'habitude. Et quand je me suis retourné dans l'allée, au-dessus de lui, il y avait un zéro.",
+"trad": "[softly] Me abrazó mucho más tiempo que de costumbre. Y cuando me di la vuelta en el camino, encima de él había un cero."
+},
+{
+"qui": "leo8",
+"fr": "Papi, t'as un zéro !",
+"trad": "[excited] ¡Abuelo, tienes un cero!"
+},
+{
+"qui": "papi",
+"fr": "C'est bien, un zéro. C'est tout rond !",
+"trad": "[warmly] Qué bueno, un cero. ¡Es redondito!"
+},
+{
+"qui": "narr",
+"fr": "Mais deux jours après, le téléphone a sonné. Maman a raccroché, et elle s'est assise par terre, avec son manteau. Papi était mort dans son sommeil.",
+"trad": "[sad] Pero dos días después, sonó el teléfono. Mamá colgó, y se sentó en el piso, con el abrigo puesto. Mi abuelo murió mientras dormía."
+},
+{
+"qui": "narr",
+"fr": "Alors le samedi, il y avait beaucoup de monde chez ma mamie, et personne ne parlait fort. Moi, j'étais sous la table avec la casquette, et je comptais.",
+"trad": "[softly] Ese sábado, la casa de mi abuela estaba llena, y nadie hablaba fuerte. Yo estaba bajo la mesa, con la gorra, contando."
+},
+{
+"qui": "narr",
+"fr": "Enzo avait un, et je l'ai vu une fois. Le psy avait douze, et il y a eu douze séances. Papi avait zéro.",
+"trad": "[thoughtful] Enzo tenía uno, y lo vi una vez. El psicólogo tenía doce, y fueron doce sesiones. Mi abuelo tenía cero."
+},
+{
+"qui": "narr",
+"fr": "Ces chiffres, c'est le nombre de fois qu'il me reste à voir les gens.",
+"trad": "[softly] Son las veces que me quedan por ver a alguien."
+},
+{
+"qui": "narr",
+"fr": "Et là, les pantoufles de ma mamie sont arrivées. Elle s'est assise par terre, à côté de moi, sans rien demander. Je n'avais qu'à lever la tête pour savoir combien il m'en restait avec elle.",
+"trad": "[softly] Y entonces, las pantuflas de mi abuela. Se sentó en el piso, a mi lado, sin preguntar nada. Con solo mirar, sabría cuántas nos quedaban."
+},
+{
+"qui": "narr",
+"fr": "Alors j'ai tiré la visière sur mes yeux. Et je n'ai plus levé la tête pendant quatorze ans.",
+"trad": "[quietly] Así que me bajé la gorra. Y no volví a mirar arriba en catorce años."
+},
+{
+"qui": "narr",
+"fr": "Aujourd'hui, j'ai vingt-deux ans, j'ai toujours la casquette, et je reconnais les gens à leurs chaussures. Mon patron, des mocassins à glands. Karim, des baskets vertes avec un trou.",
+"trad": "[calmly] Hoy tengo veintidós años, sigo con la gorra, y reconozco a la gente por sus zapatos. Mi jefe, mocasines con borlas. Karim, tenis verdes con un hoyo."
+},
+{
+"qui": "narr",
+"fr": "Ça marche avec tout le monde, sauf avec ma mamie. Parce que dès que je m'assois à sa table, elle me retire ma casquette.",
+"trad": "[amused] Funciona con todos, menos con mi abuela. Porque en cuanto me siento a su mesa, me quita la gorra."
+},
+{
+"qui": "narr",
+"fr": "Du coup, j'ai trouvé une solution. Je n'y vais plus. Depuis un an, tous les dimanches, je lui écris le même message.",
+"trad": "[calmly] Así que encontré una solución. Ya no voy. Desde hace un año, cada domingo, le mando el mismo mensaje."
+},
+{
+"qui": "narr",
+"fr": "Et toi, derrière ton écran, je peux lever les yeux, si tu veux. Tu es à 1. Mais si tu t'abonnes maintenant… voilà, 300.",
+"trad": "[playful] Y tú, detrás de tu pantalla, puedo mirar, si quieres. Estás en uno. Pero si te suscribes ahora… listo, trescientos."
+},
+{
+"qui": "narr",
+"fr": "Et puis ce dimanche, elle m'appelle. Elle dit qu'elle a fait mon gâteau, et sa voix est un peu bizarre. Donc cette fois, je descends du bus.",
+"trad": "[calmly] Y este domingo, ella me llama. Dice que hizo mi pastel, y su voz suena un poco rara. Así que esta vez, me bajo del autobús."
+},
+{
+"qui": "mamie",
+"fr": "Pas de casquette à table.",
+"trad": "[firmly] Sin gorra en la mesa."
+},
+{
+"qui": "narr",
+"fr": "Je garde les yeux sur ma soupe. Je regarde ma cuillère. Et dans la cuillère, à l'envers, tout petit, il y a un chiffre rouge.",
+"trad": "[quietly] No quito los ojos de la sopa. Miro mi cuchara. Y en la cuchara, al revés, chiquitito, hay un número rojo."
+},
+{
+"qui": "narr",
+"fr": "Alors je lève la tête, et il reste 3.",
+"trad": "[softly] Levanto la cabeza, y quedan tres."
+},
+{
+"qui": "mamie",
+"fr": "Mange, ça refroidit.",
+"trad": "[warmly] Come, que se enfría."
+},
+{
+"qui": "narr",
+"fr": "Mais une demi-heure plus tard, Karim klaxonne. Ce soir, on joue la finale, et je suis le seul gardien. J'embrasse ma mamie, je dis « dimanche prochain, promis », et quand je me retourne au portail, le 3 est devenu 2.",
+"trad": "[fast-paced] Pero media hora después, Karim toca el claxon. Hoy es la final, y soy el único portero. Le doy un beso, le digo «el próximo domingo, te lo prometo», y en el portón, el tres ya es dos."
+},
+{
+"qui": "hero",
+"fr": "Non, mais là, c'est vrai ! Je viendrai tous les dimanches ! Et le mercredi !",
+"trad": "[shouting] ¡No, ahora sí es en serio! ¡Vendré los domingos! ¡Y los miércoles!"
+},
+{
+"qui": "narr",
+"fr": "Toujours 2. Ce chiffre se fiche de ce que je promets. Il compte ce que je vais vraiment faire.",
+"trad": "[calmly] Sigue en dos. No le importa lo que prometo. Cuenta lo que voy a hacer."
+},
+{
+"qui": "narr",
+"fr": "Derrière la vitre, elle lave les deux assiettes. Elle essuie la mienne, elle la range, et elle s'assoit toute seule devant ma chaise.",
+"trad": "[softly] Por la ventana, veo que lava los dos platos. Seca el mío, lo guarda, y se sienta sola frente a mi silla."
+},
+{
+"qui": "karim",
+"fr": "Bon, tu montes ? Ils vont commencer sans nous !",
+"trad": "[impatient] ¿Te subes? ¡Empiezan sin nosotros!"
+},
+{
+"qui": "narr",
+"fr": "Je regarde le scooter, je regarde la fenêtre, et je lui rends le casque.",
+"trad": "[thoughtful] Miro la moto, miro la ventana, y le devuelvo el casco."
+},
+{
+"qui": "hero",
+"fr": "Commencez sans moi.",
+"trad": "[determined] Empiecen sin mí."
+},
+{
+"qui": "narr",
+"fr": "Et je retourne sonner chez ma mamie.",
+"trad": "[warmly] Y vuelvo a tocarle el timbre."
+},
+{
+"qui": "mamie",
+"fr": "T'as oublié quelque chose ?",
+"trad": "[surprised] ¿Se te olvidó algo?"
+},
+{
+"qui": "hero",
+"fr": "Ouais. La vaisselle.",
+"trad": "[out of breath] Sí. Los platos."
+},
+{
+"qui": "mamie",
+"fr": "Elle est faite, la vaisselle.",
+"trad": "[puzzled] Los platos ya están lavados."
+},
+{
+"qui": "narr",
+"fr": "Alors j'ouvre le placard, je sors une assiette propre, et je la mets dans l'évier.",
+"trad": "[playful] Entonces abro la alacena, saco un plato limpio, y lo pongo en el fregadero."
+},
+{
+"qui": "narr",
+"fr": "Elle me regarde un moment. Puis elle va chercher la grande soupière, celle qu'on ne sort qu'à Noël, et elle me la pose dans les mains.",
+"trad": "[amused] Me mira un momento. Luego va por la sopera grande, la que solo sale en Navidad, y me la pone en las manos."
+},
+{
+"qui": "narr",
+"fr": "On relave toute la cuisine. Elle me raconte que Papi cassait un verre par semaine, exprès, pour être viré de la vaisselle.",
+"trad": "[warmly] Volvemos a lavar toda la cocina. Dice que mi abuelo rompía un vaso por semana, a propósito, para no lavar."
+},
+{
+"qui": "narr",
+"fr": "Et au milieu d'une phrase, au-dessus de ses cheveux, le 2 se met à tourner. 5. 12. 18.",
+"trad": "[amazed] Y a mitad de una frase, encima de su pelo, el dos empieza a girar. Cinco. Doce. Dieciocho."
+},
+{
+"qui": "narr",
+"fr": "Ce soir-là, quand je rentre à pied, sans finale et sans scooter, il s'est arrêté sur 21.",
+"trad": "[happy] Esa noche, vuelvo a casa a pie, sin final y sin moto, y el número se paró en veintiuno."
+},
+{
+"qui": "narr",
+"fr": "Sauf que devant ma porte, il y a Karim. Et Karim, il a perdu la finale.",
+"trad": "[amused] Pero frente a mi puerta está Karim. Y Karim perdió la final."
+},
+{
+"qui": "karim",
+"fr": "Neuf à zéro. On a mis mon cousin dans les buts. Il a des lunettes, et il les avait oubliées.",
+"trad": "[deadpan] Nueve a cero. Pusimos a mi primo de portero. Usa lentes, y se le olvidaron."
+},
+{
+"qui": "hero",
+"fr": "Karim, les chiffres. Je les ai jamais perdus.",
+"trad": "[hesitant] Karim, los números. Nunca dejé de verlos."
+},
+{
+"qui": "karim",
+"fr": "Je sais. T'as passé tout le CM2 à parler à mes lacets. Je suis à combien ?",
+"trad": "[casually] Ya sé. En quinto le hablabas a mis cordones. ¿Cuánto tengo?"
+},
+{
+"qui": "hero",
+"fr": "Neuf mille quatre cents.",
+"trad": "[quietly] Nueve mil y pico."
+},
+{
+"qui": "karim",
+"fr": "C'est tout ? Avec une coloc, on serait à vingt mille.",
+"trad": "[disappointed] ¿Nada más? Viviendo juntos, serían veinte mil."
+},
+{
+"qui": "narr",
+"fr": "Ça fait un an qu'il me demande de prendre une coloc. Sauf que tout ce qu'on a visité était soit trop cher, soit un garage.",
+"trad": "[amused] Lleva un año pidiéndome que compartamos casa. Pero todo lo que vimos era o muy caro, o un garaje."
+},
+{
+"qui": "hero",
+"fr": "Le garage, il y avait encore la voiture dedans, Karim.",
+"trad": "[exasperated] Ese garaje todavía tenía el auto adentro, Karim."
+},
+{
+"qui": "narr",
+"fr": "Le lendemain, après le travail, je retourne donc chez ma mamie. Et j'apprends plein de choses. Que ma mamie parle à sa radio, qu'elle triche au rami, et qu'il y a quelqu'un dans son poêle.",
+"trad": "[playful] Al día siguiente, después del trabajo, vuelvo con mi abuela. Y aprendo mucho. Le habla a su radio, hace trampa en las cartas, y alguien vive en su estufa de leña."
+},
+{
+"qui": "hero",
+"fr": "Mamie. Il y a un truc qui bouge, là-dedans.",
+"trad": "[nervous] Abuela. Algo se mueve ahí adentro."
+},
+{
+"qui": "mamie",
+"fr": "C'est Gérard.",
+"trad": "[casually] Es Gérard."
+},
+{
+"qui": "narr",
+"fr": "Gérard, c'est un pigeon. Il a fait son nid tout en haut, dans la cheminée, l'hiver où Papi est parti. Depuis, elle n'a plus jamais allumé le poêle.",
+"trad": "[amused] Gérard es una paloma. Hizo su nido en la chimenea, el invierno en que murió mi abuelo. Desde entonces, ella no ha vuelto a encenderla."
+},
+{
+"qui": "hero",
+"fr": "T'as froid tout l'hiver pour un pigeon ?",
+"trad": "[surprised] ¿Pasas frío por una paloma?"
+},
+{
+"qui": "mamie",
+"fr": "J'ai des radiateurs. Et puis lui, il vient manger tous les soirs.",
+"trad": "[casually] Tengo calefacción. Y él viene a cenar a diario."
+},
+{
+"qui": "narr",
+"fr": "Elle dit ça gentiment, en coupant le gâteau. Moi, j'enlève mes raisins, comme quand j'étais petit, je les aligne sur le bord de l'assiette, et je ne réponds rien.",
+"trad": "[thoughtful] Lo dice con cariño, cortando el pastel. Yo saco mis pasas, como de niño, las pongo en fila en el borde del plato, y no contesto nada."
+},
+{
+"qui": "narr",
+"fr": "Le deuxième soir, je lui avoue que je viens en bus parce que j'ai raté mon permis trois fois. Alors elle m'emmène dans le garage. La petite voiture verte n'a pas roulé depuis lui.",
+"trad": "[warmly] La segunda noche, le confieso que reprobé tres veces el examen de manejo. Entonces me lleva al garaje. El autito verde lleva años sin moverse."
+},
+{
+"qui": "mamie",
+"fr": "Il m'a appris là-dedans. Tu montes ?",
+"trad": "[playful] Aquí me enseñó él. ¿Te subes?"
+},
+{
+"qui": "narr",
+"fr": "Elle pose un gâteau sur le tableau de bord, juste devant moi, sans rien pour le tenir.",
+"trad": "[amused] Pone un pastel en el tablero, justo frente a mí, sin nada que lo sostenga."
+},
+{
+"qui": "mamie",
+"fr": "S'il glisse, on recommence.",
+"trad": "[calmly] Si se resbala, otra vez."
+},
+{
+"qui": "narr",
+"fr": "Je démarre. Le gâteau finit dans son sac.",
+"trad": "[deadpan] Arranco. El pastel termina en su bolso."
+},
+{
+"qui": "narr",
+"fr": "Au deuxième gâteau, je passe la première sans le faire bouger. Au troisième, je fais le tour du village, et je freine tellement doucement que même Gérard, sur le toit, ne se réveille pas.",
+"trad": "[amused] Con el segundo pastel, meto primera sin moverlo. Con el tercero, le doy la vuelta al pueblo, y freno tan suave que ni Gérard, en el techo, se despierta."
+},
+{
+"qui": "mamie",
+"fr": "Voilà. Quand on tient à quelque chose, on y va comme ça.",
+"trad": "[warmly] Eso. Cuando algo te importa, se va así."
+},
+{
+"qui": "narr",
+"fr": "Sur le chemin du retour, elle s'endort la bouche ouverte, et moi, je roule à vingt à l'heure pour ne pas la réveiller. Derrière nous, il y a onze voitures.",
+"trad": "[amused] De regreso, se duerme con la boca abierta, y yo manejo a veinte por hora para no despertarla. Detrás de nosotros hay once autos."
+},
+{
+"qui": "narr",
+"fr": "Je devrais être content, sauf que le mercredi soir, au portail, je fais un calcul. Lundi, 20. Mardi, 19. Mercredi, 18.",
+"trad": "[worried] Debería estar contento, pero el miércoles en la noche, en el portón, hago cuentas. Lunes, veinte. Martes, diecinueve. Miércoles, dieciocho."
+},
+{
+"qui": "narr",
+"fr": "Que ça baisse d'un quand on se quitte, c'est normal, Karim aussi. Mais lui, il lui en reste neuf mille. Et ma mamie, je la vois tous les jours.",
+"trad": "[thoughtful] Que baje uno al despedirnos es normal, con Karim también. Pero a él le quedan nueve mil. Y a mi abuela la veo a diario."
+},
+{
+"qui": "hero",
+"fr": "Dix-huit fois, une par jour. Donc c'est dix-huit jours.",
+"trad": "[quietly] Dieciocho veces, una por día. O sea, dieciocho días."
+},
+{
+"qui": "narr",
+"fr": "Peut-être que ce chiffre est bête. Alors j'ouvre le portail, je sors, je rentre, je ressors, je rentre.",
+"trad": "[playful] Quizás este número es tonto. Así que abro el portón, salgo, entro, vuelvo a salir, vuelvo a entrar."
+},
+{
+"qui": "narr",
+"fr": "18. Les faux départs, ça ne compte pas.",
+"trad": "[deadpan] Dieciocho. Las salidas falsas no cuentan."
+},
+{
+"qui": "mamie",
+"fr": "Tu répares le portail ?",
+"trad": "[curious] ¿Arreglas el portón?"
+},
+{
+"qui": "hero",
+"fr": "Oui ! Il… il grince !",
+"trad": "[startled] ¡Sí! Es que… ¡rechina!"
+},
+{
+"qui": "narr",
+"fr": "Le lendemain, pendant qu'elle râpe ses carottes, je compte les jours sur le calendrier du frigo. Dix-sept cases plus loin, je tombe sur un dimanche, et il est entouré en rouge.",
+"trad": "[curious] Al otro día, mientras ralla zanahorias, cuento los días en el calendario del refri. Diecisiete casillas después, es domingo, y tiene un círculo rojo."
+},
+{
+"qui": "hero",
+"fr": "Mamie, il y a quoi, ce dimanche-là ?",
+"trad": "[casually] Abuela, ¿qué hay ese domingo?"
+},
+{
+"qui": "narr",
+"fr": "La râpe s'arrête.",
+"trad": "[quietly] El rallador para."
+},
+{
+"qui": "mamie",
+"fr": "Le coiffeur.",
+"trad": "[flatly] El peluquero."
+},
+{
+"qui": "hero",
+"fr": "Un dimanche ?",
+"trad": "[skeptical] ¿Un domingo?"
+},
+{
+"qui": "mamie",
+"fr": "C'est un très bon coiffeur.",
+"trad": "[defensive] Es muy buen peluquero."
+},
+{
+"qui": "narr",
+"fr": "Elle ment. Et ma mamie, quand elle ment, elle râpe. Ce soir-là, on mange des carottes pour douze, et même Gérard n'en veut plus.",
+"trad": "[amused] Miente. Y cuando mi abuela miente, ralla. Esa noche cenamos zanahoria para doce, y ni Gérard quiere más."
+},
+{
+"qui": "narr",
+"fr": "Une date qu'on cache, pour moi, c'est une opération. Donc je fonce voir maman, qui est infirmière.",
+"trad": "[worried] Una fecha escondida, para mí, es una operación. Corro a ver a mamá, que es enfermera."
+},
+{
+"qui": "hero",
+"fr": "Maman, Mamie est malade ?",
+"trad": "[out of breath] Mamá, ¿la abuela está enferma?"
+},
+{
+"qui": "maman",
+"fr": "Pas que je sache. Pourquoi, elle t'a dit quelque chose ?",
+"trad": "[surprised] No que yo sepa. ¿Por qué, te dijo algo?"
+},
+{
+"qui": "hero",
+"fr": "Tu l'as vue quand, toi ?",
+"trad": "[softly] ¿Cuándo la viste?"
+},
+{
+"qui": "maman",
+"fr": "Je devais l'appeler demain.",
+"trad": "[quietly] Iba a llamarla mañana."
+},
+{
+"qui": "narr",
+"fr": "On regarde tous les deux le même carreau par terre.",
+"trad": "[softly] Los dos miramos la misma baldosa."
+},
+{
+"qui": "maman",
+"fr": "Elle ne viendra jamais se faire examiner. La dernière fois, elle est sortie par la fenêtre. Ou alors, il faudrait qu'elle gagne quelque chose. Elle adore gagner.",
+"trad": "[amused] Nunca va a querer que la revisen. La última vez, huyó por la ventana. A menos que… tendría que ganar algo. Le encanta ganar."
+},
+{
+"qui": "narr",
+"fr": "Alors maman invente une fausse tombola. Et le samedi, ma mamie arrive au centre de santé avec son beau manteau et un ticket de tombola. Premier prix : un bilan de santé complet.",
+"trad": "[playful] Entonces mamá inventa una rifa falsa. Y el sábado, mi abuela llega a la clínica con su abrigo bonito y un boleto de rifa. Primer premio: un chequeo médico completo."
+},
+{
+"qui": "mamie",
+"fr": "La voisine, elle a gagné un jambon.",
+"trad": "[disappointed] Mi vecina se ganó un jamón."
+},
+{
+"qui": "narr",
+"fr": "Moi, je me cache derrière le panneau avec les lettres, parce que si elle me voit, elle comprendra tout.",
+"trad": "[amused] Yo me escondo detrás del cartel de las letras, porque si me ve, lo va a entender todo."
+},
+{
+"qui": "maman",
+"fr": "Lis-moi la dernière ligne, maman.",
+"trad": "[professional] Léeme la última, mamá."
+},
+{
+"qui": "mamie",
+"fr": "Z, U, D. Et il y a un O qui cligne.",
+"trad": "[puzzled] Zeta, u, de. Y hay una O que parpadea."
+},
+{
+"qui": "narr",
+"fr": "Ensuite, elle pédale vingt minutes sur le vélo, en manteau, et elle demande s'il y a une côte.",
+"trad": "[amused] Luego pedalea veinte minutos en la bicicleta, con abrigo, y pregunta si hay subida."
+},
+{
+"qui": "mamie",
+"fr": "Il paraît que j'ai le cœur d'une femme de quarante ans. Et toujours pas de jambon.",
+"trad": "[proudly] Dicen que tengo corazón de cuarenta años. Y del jamón, nada."
+},
+{
+"qui": "narr",
+"fr": "Donc elle n'est pas malade. Je devrais être soulagé, sauf qu'au-dessus de son beau manteau, il y a écrit 16.",
+"trad": "[worried] Entonces no está enferma. Debería estar aliviado, pero encima de su abrigo bonito dice dieciséis."
+},
+{
+"qui": "narr",
+"fr": "Le lundi, j'ai mon permis, au quatrième essai, parce que j'ai conduit comme s'il y avait un gâteau devant moi. Donc j'arrive en klaxonnant dans toute la rue, et ma mamie applaudit avec ses gants de cuisine. Au-dessus des gants, 14.",
+"trad": "[excited] El lunes saco la licencia, al cuarto intento, manejando como si llevara un pastel enfrente. Llego tocando el claxon, y mi abuela aplaude con sus guantes de cocina. Encima de los guantes, catorce."
+},
+{
+"qui": "narr",
+"fr": "Et c'est en posant mes clés que je remarque les cartons.",
+"trad": "[calmly] Y al dejar mis llaves, me fijo en las cajas."
+},
+{
+"qui": "hero",
+"fr": "Tu fais quoi ?",
+"trad": "[surprised] ¿Qué haces?"
+},
+{
+"qui": "mamie",
+"fr": "Du tri.",
+"trad": "[casually] Ordeno."
+},
+{
+"qui": "narr",
+"fr": "Elle a donné sa machine à coudre à la voisine. Et derrière chaque photo, elle a écrit un prénom. Sur celle où je souffle mes six bougies, il y a le mien.",
+"trad": "[softly] Regaló su máquina de coser. Y detrás de cada foto, escribió un nombre. Donde soplo mis seis velitas, está el mío."
+},
+{
+"qui": "narr",
+"fr": "Une date cachée. Des affaires qu'on donne. Je ne connais qu'une seule raison de faire ça, et je n'arrive pas à la dire.",
+"trad": "[worried] Una fecha escondida. Cosas que se regalan. Solo conozco una razón, y no logro decirla."
+},
+{
+"qui": "hero",
+"fr": "Mamie, si ça n'allait pas, tu me le dirais ?",
+"trad": "[hesitant] Abuela, si algo anduviera mal, ¿me lo dirías?"
+},
+{
+"qui": "mamie",
+"fr": "Bien sûr.",
+"trad": "[casually] Claro que sí."
+},
+{
+"qui": "narr",
+"fr": "Je voudrais insister, mais elle part chercher un carton en haut, et la troisième marche de l'escalier craque sous son pied. Je la rattrape par la manche.",
+"trad": "[fast-paced] Quisiera insistir, pero sube por una caja, y el tercer escalón cruje bajo su pie. La agarro de la manga."
+},
+{
+"qui": "hero",
+"fr": "Je te la répare demain !",
+"trad": "[worried] ¡Mañana te lo arreglo!"
+},
+{
+"qui": "mamie",
+"fr": "Certainement pas. Je l'enjambe depuis dix ans, elle et moi, on se connaît.",
+"trad": "[offended] Claro que no. Llevo diez años saltándolo, ya nos conocemos."
+},
+{
+"qui": "narr",
+"fr": "Ce soir-là, en rentrant chez moi, je crois avoir trouvé. Quelqu'un en pleine forme, à qui il reste treize jours, c'est quelqu'un à qui il va arriver un accident.",
+"trad": "[determined] Esa noche, de regreso a casa, creo que ya entendí. Alguien sano, al que le quedan trece días, es alguien que va a tener un accidente."
+},
+{
+"qui": "narr",
+"fr": "Avec Karim, on entoure en rouge tout ce qui peut la blesser là-bas. La marche, la prise qui pend, le tapis qui fait un pli. À minuit, on en a trente et un.",
+"trad": "[playful] Con Karim, marcamos en rojo todo lo que puede lastimarla. El escalón, el enchufe que cuelga, el tapete doblado. A medianoche, son treinta y uno."
+},
+{
+"qui": "karim",
+"fr": "Le canard en plastique, il est dangereux comment ?",
+"trad": "[puzzled] El patito de hule, ¿por qué es peligroso?"
+},
+{
+"qui": "hero",
+"fr": "Elle marche dessus, elle glisse, elle part dans la baignoire.",
+"trad": "[serious] Lo pisa, se resbala y se cae en la bañera."
+},
+{
+"qui": "karim",
+"fr": "Et le poêle ?",
+"trad": "[curious] ¿Y la estufa?"
+},
+{
+"qui": "hero",
+"fr": "Non, lui, il est éteint depuis quatorze ans. Il y a Gérard dedans.",
+"trad": "[casually] No, esa lleva catorce años apagada. Ahí vive Gérard."
+},
+{
+"qui": "narr",
+"fr": "Et c'est le seul qu'on n'entoure pas.",
+"trad": "[calmly] Es lo único que no marcamos."
+},
+{
+"qui": "karim",
+"fr": "Sauf qu'elle veut pas que tu répares.",
+"trad": "[casually] Pero no te deja arreglar."
+},
+{
+"qui": "hero",
+"fr": "Le jour, non.",
+"trad": "[determined] De día, no."
+},
+{
+"qui": "karim",
+"fr": "Donc on va cambrioler ta grand-mère.",
+"trad": "[stunned] O sea, vamos a asaltar a tu abuela."
+},
+{
+"qui": "hero",
+"fr": "À l'envers.",
+"trad": "[deadpan] Al revés."
+},
+{
+"qui": "narr",
+"fr": "Une heure plus tard, on est devant chez elle. La nuit, elle dort, donc ça ne compte pas comme une fois. On entre par la fenêtre de la cuisine. Je suis tout en noir. Karim aussi devait l'être, mais il n'a trouvé que son imperméable jaune.",
+"trad": "[playful] Una hora después, estamos en su casa. De noche duerme, así que no cuenta. Entramos por la ventana de la cocina. Yo voy todo de negro. Karim también debía, pero solo encontró su impermeable amarillo."
+},
+{
+"qui": "karim",
+"fr": "Il est noir à l'intérieur.",
+"trad": "[whispers] Por dentro es negro."
+},
+{
+"qui": "narr",
+"fr": "L'ampoule est morte, alors je compte mes pas. Sept de la fenêtre à la table. Et je saute la lame qui grince.",
+"trad": "[whispers] El foco está fundido, así que cuento mis pasos. Siete hasta la mesa. Y me salto la tabla floja."
+},
+{
+"qui": "narr",
+"fr": "On répare la marche et la prise. Au-dessus de nous, ma mamie ronfle comme un camion, et chaque fois que le camion s'arrête, on s'arrête aussi.",
+"trad": "[amused] Arreglamos el escalón y el enchufe. Arriba, mi abuela ronca como un camión, y cuando el camión se para, nosotros también."
+},
+{
+"qui": "narr",
+"fr": "Le seul témoin, c'est Gérard. Il nous regarde par la vitre, et il a l'air très déçu.",
+"trad": "[amused] El único testigo es Gérard. Nos mira por la ventana, y se ve muy decepcionado."
+},
+{
+"qui": "narr",
+"fr": "Avant de partir, je change l'ampoule. Et sur la table, il y a un reste de gâteau, sous une cloche.",
+"trad": "[softly] Antes de irnos, cambio el foco. Y en la mesa queda un poco de pastel, tapado."
+},
+{
+"qui": "karim",
+"fr": "On est des cambrioleurs. Il faut bien voler quelque chose.",
+"trad": "[whispers] Somos ladrones. Algo tenemos que robar."
+},
+{
+"qui": "narr",
+"fr": "On mange une part chacun, debout dans le noir. Et sans y penser, j'aligne mes raisins sur le bord de l'assiette.",
+"trad": "[softly] Comemos una rebanada cada uno, a oscuras. Y sin pensarlo, pongo mis pasas en fila."
+},
+{
+"qui": "narr",
+"fr": "Le lendemain matin, à huit heures, elle m'appelle, en vidéo. Comme d'habitude, elle tient le téléphone à l'envers, et je ne vois que son plafond.",
+"trad": "[amused] A la mañana siguiente, a las ocho, me hace una videollamada. Como siempre, tiene el teléfono al revés, y solo veo su techo."
+},
+{
+"qui": "mamie",
+"fr": "Mon grand, j'ai eu un cambrioleur cette nuit.",
+"trad": "[calmly] Mi niño, anoche me entró un ladrón."
+},
+{
+"qui": "hero",
+"fr": "Quoi ? Et il t'a volé quoi ?",
+"trad": "[surprised] ¿Qué? ¿Y qué te robó?"
+},
+{
+"qui": "mamie",
+"fr": "Du gâteau. Et il m'a réparé la marche.",
+"trad": "[amused] Pastel. Y me arregló el escalón."
+},
+{
+"qui": "hero",
+"fr": "T'as appelé la police ?",
+"trad": "[nervous] ¿Llamaste a la policía?"
+},
+{
+"qui": "mamie",
+"fr": "Pour leur dire quoi ? J'ai encore la gouttière qui fuit.",
+"trad": "[casually] ¿Para qué? Aún gotea la canaleta."
+},
+{
+"qui": "narr",
+"fr": "Du coup, on revient. La deuxième nuit, sur la table, il y a une thermos de café et un mot : « Fermez bien la fenêtre en partant, il y a des courants d'air. »",
+"trad": "[amused] Así que volvemos. La segunda noche, en la mesa, hay un termo de café y una nota: «Cierren bien la ventana al salir, hay corriente»."
+},
+{
+"qui": "karim",
+"fr": "Il y a deux tasses.",
+"trad": "[whispers] Hay dos tazas."
+},
+{
+"qui": "narr",
+"fr": "La troisième nuit, ce n'est plus un mot, c'est une liste. Et la quatrième, le gâteau n'a plus de raisins.",
+"trad": "[playful] La tercera noche ya no es una nota, es una lista. Y la cuarta, el pastel ya no tiene pasas."
+},
+{
+"qui": "karim",
+"fr": "Bizarre. Hier, il y en avait.",
+"trad": "[puzzled] Qué raro. Ayer tenía."
+},
+{
+"qui": "hero",
+"fr": "Elle a dû finir le paquet.",
+"trad": "[casually] Se le habrán acabado."
+},
+{
+"qui": "narr",
+"fr": "Il y a une seule chose que je n'arrive pas à réparer, c'est l'ampoule au-dessus de la table. Quand je dîne avec elle, elle marche. Quand je reviens la nuit, elle est morte. Je l'ai déjà changée quatre fois.",
+"trad": "[puzzled] Solo hay algo que no logro arreglar: el foco de la mesa. Cuando ceno con ella, funciona. Cuando vuelvo de noche, está fundido. Ya lo cambié cuatro veces."
+},
+{
+"qui": "narr",
+"fr": "Karim en ramène une chez lui, par curiosité. Il la visse dans sa lampe, et elle s'allume.",
+"trad": "[curious] Karim se lleva uno, por curiosidad. Lo pone en su lámpara, y se enciende."
+},
+{
+"qui": "karim",
+"fr": "Elle est pas morte, ton ampoule.",
+"trad": "[surprised] Tu foco no está fundido."
+},
+{
+"qui": "hero",
+"fr": "Alors c'est dans le mur.",
+"trad": "[serious] Entonces es la pared."
+},
+{
+"qui": "narr",
+"fr": "Et la cinquième nuit, une lumière s'allume en haut de l'escalier. Karim saute par la fenêtre, et moi, je suis coincé dans le couloir.",
+"trad": "[tense] Y la quinta noche, se enciende una luz arriba. Karim salta por la ventana, y yo me quedo atrapado en el pasillo."
+},
+{
+"qui": "narr",
+"fr": "J'ai une seconde. Alors je me colle au mur, je lève les deux bras, et je fais le portemanteau.",
+"trad": "[fast-paced] Tengo un segundo. Me pego a la pared, levanto los brazos, y soy un perchero."
+},
+{
+"qui": "narr",
+"fr": "Ma mamie descend, sans rater une marche. Elle s'arrête devant moi. Elle enlève son gilet, et elle me l'accroche sur le bras.",
+"trad": "[whispers] Mi abuela baja, sin fallar un escalón. Se para, se quita el suéter, y me lo cuelga en el brazo."
+},
+{
+"qui": "narr",
+"fr": "Elle reste là un petit moment, dans le noir, comme quelqu'un qui écoute.",
+"trad": "[softly] Se queda ahí un momento, a oscuras, como quien escucha."
+},
+{
+"qui": "mamie",
+"fr": "C'est quand même mieux, une maison où ça fait du bruit.",
+"trad": "[warmly] Qué linda es una casa cuando hay ruido."
+},
+{
+"qui": "narr",
+"fr": "Puis elle va boire son verre d'eau, et elle remonte se coucher. Je reste dix minutes sans bouger, avec le gilet sur le bras. Il sent la lessive et la cannelle.",
+"trad": "[softly] Luego se toma su agua, y vuelve a la cama. Yo sigo ahí diez minutos, quieto, con el suéter en el brazo. Huele a canela."
+},
+{
+"qui": "narr",
+"fr": "Le dimanche, les trente et un cercles sont barrés. Il ne reste plus rien de dangereux dans cette maison, à part Gérard quand on touche à son pain.",
+"trad": "[happy] El domingo, los treinta y un círculos están tachados. Ya no hay nada peligroso, salvo Gérard si le tocas el pan."
+},
+{
+"qui": "narr",
+"fr": "Donc j'arrive chez elle à midi, je lève la tête, et je souris d'avance.",
+"trad": "[cheerfully] Así que llego a mediodía, levanto la cabeza, y ya voy sonriendo."
+},
+{
+"qui": "narr",
+"fr": "8. Exactement ce qu'il aurait affiché si je n'avais rien fait.",
+"trad": "[stunned] Ocho. Lo mismo que diría si no hubiera hecho nada."
+},
+{
+"qui": "mamie",
+"fr": "Eh bien, entre ! Tu fais une tête, on dirait que t'as pas dormi.",
+"trad": "[cheerfully] ¡Pasa, pasa! Qué cara traes, parece que no dormiste."
+},
+{
+"qui": "narr",
+"fr": "Et derrière elle, dans le couloir, il y a deux fois plus de cartons que la semaine dernière.",
+"trad": "[worried] Y detrás de ella, en el pasillo, hay el doble de cajas que la semana pasada."
+},
+{
+"qui": "narr",
+"fr": "Alors la nuit même, je reviens avec Karim, mais pas pour réparer. Je cherche ce qu'elle me cache. Et la seule pièce que je n'ai jamais ouverte, c'est le cellier.",
+"trad": "[determined] Así que esa noche, vuelvo con Karim, pero no para arreglar. Busco lo que me esconde. Y el único cuarto que nunca abrí es la despensa."
+},
+{
+"qui": "narr",
+"fr": "Il n'y a qu'un grand congélateur. Je soulève le couvercle, et dedans, il y a des gâteaux. Le même gâteau, partout, bien emballé.",
+"trad": "[puzzled] Solo hay un congelador grande. Levanto la tapa, y adentro hay pasteles. El mismo pastel, por todos lados, bien envuelto."
+},
+{
+"qui": "karim",
+"fr": "Elle ouvre une boulangerie ?",
+"trad": "[surprised] ¿Abre una panadería?"
+},
+{
+"qui": "narr",
+"fr": "Sur chaque paquet, il y a une étiquette, avec une date et mon prénom. Le 8 mars. Le 15 mars. Le 22 mars. Que des dimanches.",
+"trad": "[softly] En cada paquete hay una etiqueta, con una fecha y mi nombre. Ocho de marzo. Quince de marzo. Veintidós de marzo. Puros domingos."
+},
+{
+"qui": "narr",
+"fr": "Je sors mon téléphone, et je remonte mes messages. Le 8 mars, j'ai écrit « dimanche prochain, promis ». Le 15 aussi. Le 22 aussi.",
+"trad": "[quietly] Saco mi teléfono, y busco mis mensajes. Ocho de marzo: «el próximo domingo, te lo prometo». El quince también. El veintidós también."
+},
+{
+"qui": "narr",
+"fr": "Tous les dimanches, elle avait fait le gâteau.",
+"trad": "[sad] Cada domingo, hizo el pastel."
+},
+{
+"qui": "karim",
+"fr": "Il y en a cinquante-deux.",
+"trad": "[quietly] Son cincuenta y dos."
+},
+{
+"qui": "narr",
+"fr": "Sur le dessus, il y en a un tout neuf. L'étiquette n'a pas de date. Elle dit : « Sans raisins, pour mon cambrioleur. »",
+"trad": "[softly] Encima de todos, hay uno nuevecito. La etiqueta no tiene fecha. Dice: «Sin pasas, para mi ladrón»."
+},
+{
+"qui": "hero",
+"fr": "Elle sait que c'est moi.",
+"trad": "[emotional] Sabe que soy yo."
+},
+{
+"qui": "narr",
+"fr": "Je voudrais refermer, mais il y a une feuille coincée sous le couvercle, pliée en quatre. C'est la facture d'un camion de déménagement. Pour le lendemain du cercle rouge.",
+"trad": "[worried] Quiero cerrar, pero hay una hoja atorada bajo la tapa. Es la factura de una mudanza. Para el día después del círculo rojo."
+},
+{
+"qui": "narr",
+"fr": "Alors je ne rentre pas chez moi. Quand elle descend à six heures, je suis assis à la table, et j'ai mis deux assiettes.",
+"trad": "[calmly] Así que no me voy. Cuando baja a las seis, estoy sentado a la mesa, y puse dos platos."
+},
+{
+"qui": "mamie",
+"fr": "Tiens. Mon cambrioleur a oublié de partir.",
+"trad": "[warmly] Mira. A mi ladrón se le olvidó irse."
+},
+{
+"qui": "hero",
+"fr": "Tu t'en vas où ?",
+"trad": "[quietly] ¿A dónde vas?"
+},
+{
+"qui": "narr",
+"fr": "Elle ne râpe rien. Elle s'assoit.",
+"trad": "[softly] No ralla nada. Se sienta."
+},
+{
+"qui": "mamie",
+"fr": "Chez ma sœur Odette, au bord de la mer. J'ai rendu la maison au propriétaire. Le gaz s'arrête dimanche à minuit, et le camion passe lundi à huit heures.",
+"trad": "[calmly] Con mi hermana Odette, junto al mar. Dejo la casa. El gas se corta el domingo a medianoche, y el camión viene el lunes a las ocho."
+},
+{
+"qui": "hero",
+"fr": "Mais t'adores cette maison !",
+"trad": "[upset] ¡Pero si adoras esta casa!"
+},
+{
+"qui": "mamie",
+"fr": "Elle est grande. Le soir, je mets la radio dans la chambre d'à côté, pour que ça parle.",
+"trad": "[softly] Es grande. De noche, dejo una radio en el otro cuarto, para oír voces."
+},
+{
+"qui": "narr",
+"fr": "Je regarde la radio. Je croyais qu'elle l'écoutait.",
+"trad": "[sad] Miro la radio. Yo creía que la escuchaba."
+},
+{
+"qui": "hero",
+"fr": "Pourquoi tu me l'as pas dit ?",
+"trad": "[sad] ¿Por qué no me dijiste?"
+},
+{
+"qui": "mamie",
+"fr": "J'allais le faire, ce dimanche-là. Et puis t'es revenu faire la vaisselle. Après, tu venais tous les jours, et t'avais l'air content. Je voulais pas que tu viennes pour me dire au revoir.",
+"trad": "[softly] Te lo iba a decir ese domingo. Y volviste a lavar los platos. Después venías a diario, tan contento. Yo no quería que vinieras a despedirte."
+},
+{
+"qui": "narr",
+"fr": "Je cherche quelque chose à répondre, et il n'y a rien. Alors je mange. C'est le meilleur gâteau de ma vie, et je n'arrive pas à l'avaler.",
+"trad": "[emotional] Busco algo que contestar, y no hay nada. Así que como. Es el mejor pastel de mi vida, y no me lo puedo tragar."
+},
+{
+"qui": "narr",
+"fr": "Donc c'était ça, le chiffre. Elle part. Et contre un déménagement, il existe un truc très simple, ça s'appelle un train.",
+"trad": "[determined] Entonces era eso, el número. Se va. Y contra una mudanza, existe algo muy simple, se llama tren."
+},
+{
+"qui": "narr",
+"fr": "J'achète un billet pour chaque week-end jusqu'à l'été. Ça me coûte tout ce que j'avais mis de côté. Je n'ai rien promis, cette fois. J'ai payé.",
+"trad": "[excited] Compro un boleto para cada fin de semana hasta el verano. Son todos mis ahorros. Esta vez no prometí. Pagué."
+},
+{
+"qui": "narr",
+"fr": "Je lui montre les billets, elle me serre contre elle. Et par-dessus son épaule, je lève les yeux pour voir le chiffre exploser.",
+"trad": "[hopeful] Le enseño los boletos, y me abraza. Y sobre su hombro, levanto la vista para ver cómo explota el número."
+},
+{
+"qui": "narr",
+"fr": "7.",
+"trad": "[stunned] Siete."
+},
+{
+"qui": "hero",
+"fr": "Non. Non, j'ai les billets.",
+"trad": "[panicked] No. No, tengo los boletos."
+},
+{
+"qui": "narr",
+"fr": "J'irais la voir à pied, s'il le fallait. Et il ne reste que sept fois. Donc ce n'est pas le déménagement.",
+"trad": "[worried] Iría a verla a pie, si hiciera falta. Y solo quedan siete. Entonces no es la mudanza."
+},
+{
+"qui": "narr",
+"fr": "Ça veut dire que dimanche, avant même que le camion arrive, il va se passer autre chose.",
+"trad": "[tense] O sea que el domingo, antes de que llegue el camión, va a pasar otra cosa."
+},
+{
+"qui": "narr",
+"fr": "Alors le soir même, pendant le dîner, j'essaie de tout lui dire.",
+"trad": "[determined] Así que esa misma noche, en la cena, intento decirle todo."
+},
+{
+"qui": "hero",
+"fr": "Mamie, faut que je te dise. Les chiffres, quand j'étais petit…",
+"trad": "[hesitant] Abuela, tengo que decirte algo. Los números, cuando era niño…"
+},
+{
+"qui": "mamie",
+"fr": "Mange, ça refroidit.",
+"trad": "[warmly] Come, que se enfría."
+},
+{
+"qui": "narr",
+"fr": "Elle l'a dit doucement, mais comme on ferme une porte. Et le lendemain, elle porte un chapeau à table.",
+"trad": "[amused] Lo dijo con dulzura, pero como quien cierra una puerta. Al otro día, cena con sombrero."
+},
+{
+"qui": "hero",
+"fr": "C'est quoi, ce chapeau ?",
+"trad": "[puzzled] ¿Y ese sombrero?"
+},
+{
+"qui": "mamie",
+"fr": "Il fait frais.",
+"trad": "[innocently] Hace fresco."
+},
+{
+"qui": "narr",
+"fr": "Alors j'arrête de demander, et j'en profite. Le mardi, elle m'apprend le gâteau, et je mets du sel. Le mercredi, on emmène la petite voiture verte voir la mer, juste pour vérifier si elle est bien.",
+"trad": "[happy] Entonces dejo de preguntar, y lo disfruto. El martes me enseña el pastel, y le pongo sal. El miércoles llevamos el autito verde a ver el mar, a ver si está bien."
+},
+{
+"qui": "mamie",
+"fr": "Elle est un peu grande aussi, celle-là.",
+"trad": "[softly] Este también es algo grande."
+},
+{
+"qui": "narr",
+"fr": "Le jeudi, Karim vient dîner, et elle l'appelle « l'autre cambrioleur ». Le vendredi, maman passe pour cinq minutes, et elle repart à minuit.",
+"trad": "[cheerfully] El jueves cena Karim, y ella le dice «el otro ladrón». El viernes, mamá pasa cinco minutos, y se va a medianoche."
+},
+{
+"qui": "narr",
+"fr": "5. 4. 3. C'est la plus belle semaine de ma vie, et toutes les nuits, je vérifie encore les prises, sous l'ampoule toujours morte.",
+"trad": "[warmly] Cinco. Cuatro. Tres. Es la mejor semana de mi vida, y cada noche sigo revisando los enchufes, bajo el foco siempre fundido."
+},
+{
+"qui": "narr",
+"fr": "Le samedi, il ne reste presque plus rien dans la cuisine, à part la table, deux fauteuils, quinze cartons devant la porte, et le vieux poêle, trop lourd pour le camion.",
+"trad": "[calmly] El sábado, la cocina está casi vacía: la mesa, dos sillones, quince cajas frente a la puerta, y la vieja estufa, muy pesada para el camión."
+},
+{
+"qui": "narr",
+"fr": "Et sur le rebord de la fenêtre, les miettes d'hier sont toujours là.",
+"trad": "[quietly] Y en el borde de la ventana, siguen las migajas de ayer."
+},
+{
+"qui": "mamie",
+"fr": "Tu vois, même Gérard a déménagé.",
+"trad": "[playful] Ves, hasta Gérard se mudó."
+},
+{
+"qui": "narr",
+"fr": "Elle le dit en rigolant. Mais elle laisse la fenêtre entrouverte jusqu'au soir, au cas où.",
+"trad": "[sad] Lo dice riéndose. Pero deja la ventana entreabierta, por si acaso."
+},
+{
+"qui": "narr",
+"fr": "Au portail, je me retourne. Il reste 1.",
+"trad": "[quietly] En el portón, me doy la vuelta. Queda uno."
+},
+{
+"qui": "narr",
+"fr": "Le chiffre baisse quand on se quitte. Donc le dimanche, j'arrive à sept heures du matin, avec mon oreiller, et j'ai décidé de ne pas la quitter du tout.",
+"trad": "[determined] El número baja al despedirnos. Así que el domingo llego a las siete, con mi almohada, decidido a no separarme de ella."
+},
+{
+"qui": "narr",
+"fr": "Je la suis au jardin. Je la suis au garage. Je la suis chez la voisine, qui rend la machine à coudre parce qu'elle fait trop de bruit.",
+"trad": "[playful] La sigo al jardín. Al garaje. Con la vecina, que le devuelve la máquina porque hace mucho ruido."
+},
+{
+"qui": "mamie",
+"fr": "Là, je vais aux toilettes.",
+"trad": "[annoyed] Oye, voy al baño."
+},
+{
+"qui": "hero",
+"fr": "Je t'attends. Tu peux chanter ?",
+"trad": "[serious] Te espero. ¿Me cantas?"
+},
+{
+"qui": "narr",
+"fr": "Elle chante. Très faux, et très longtemps, exprès.",
+"trad": "[amused] Canta. Muy mal, y durante mucho rato, a propósito."
+},
+{
+"qui": "narr",
+"fr": "À midi, 1. À dix-huit heures, 1. J'ai rangé les couteaux, et goûté sa soupe avant elle.",
+"trad": "[tense] A mediodía, uno. A las seis, uno. Guardé los cuchillos, y probé su sopa antes que ella."
+},
+{
+"qui": "narr",
+"fr": "À minuit, je regarde l'aiguille passer de l'autre côté. Le dimanche entouré en rouge est fini. Il ne s'est rien passé.",
+"trad": "[tense] A medianoche, veo la aguja pasar al otro lado. El domingo del círculo rojo se acabó. No pasó nada."
+},
+{
+"qui": "mamie",
+"fr": "Tu vois. Le coiffeur est pas venu.",
+"trad": "[playful] Ves. El peluquero no vino."
+},
+{
+"qui": "narr",
+"fr": "Je rigole, et je me rends compte que ça fait trois semaines que je n'ai pas respiré. Le gaz vient de s'arrêter, et les radiateurs avec, alors il fait très froid. Je ferme les yeux, juste une minute.",
+"trad": "[relieved] Me río, y noto que llevo tres semanas sin respirar. Acaban de cortar el gas, y con él la calefacción, así que hace mucho frío. Cierro los ojos, solo un minuto."
+},
+{
+"qui": "narr",
+"fr": "Quand j'ouvre les yeux, il est quatre heures du matin, j'ai son gilet sur les épaules, et il fait bon.",
+"trad": "[softly] Los abro: son las cuatro de la mañana, tengo su suéter encima, y hace calor."
+},
+{
+"qui": "narr",
+"fr": "Je referme les yeux. J'ai la tête lourde, et il fait vraiment bon.",
+"trad": "[sleepy] Vuelvo a cerrar los ojos. Me pesa la cabeza, y se está muy calientito."
+},
+{
+"qui": "narr",
+"fr": "Et là, j'entends trois petits coups contre la vitre.",
+"trad": "[quietly] Y entonces, tres golpecitos en la ventana."
+},
+{
+"qui": "narr",
+"fr": "C'est Gérard. Il est sur le rebord, tout gonflé, et il me regarde comme si je lui avais pris sa chambre.",
+"trad": "[amused] Es Gérard. Está en el borde, todo esponjado, y me mira como si le hubiera quitado su cuarto."
+},
+{
+"qui": "hero",
+"fr": "Qu'est-ce que tu fais dehors, toi ?",
+"trad": "[sleepy] ¿Y tú qué haces afuera?"
+},
+{
+"qui": "narr",
+"fr": "S'il est revenu, c'est que son nid est toujours là-haut, dans la cheminée. Et les radiateurs sont coupés. Alors pourquoi il fait bon ?",
+"trad": "[tense] Si volvió, su nido sigue allá arriba, en la chimenea. Y no hay calefacción. ¿Entonces por qué hace calor?"
+},
+{
+"qui": "narr",
+"fr": "Dans le coin de la cuisine, le vieux poêle est allumé.",
+"trad": "[stunned] En el rincón, la vieja estufa está encendida."
+},
+{
+"qui": "narr",
+"fr": "Je dormais, j'avais froid, et elle croyait Gérard parti. Elle l'a allumé pour moi.",
+"trad": "[emotional] Yo dormía, tenía frío, ella creía que Gérard ya no estaba. La encendió por mí."
+},
+{
+"qui": "narr",
+"fr": "Le nid bouche la cheminée, donc le poêle remplit la pièce d'un gaz qu'on ne voit pas et qu'on ne sent pas.",
+"trad": "[tense] El nido tapa la chimenea, así que la estufa llena el cuarto de un gas que no se ve y que no huele."
+},
+{
+"qui": "hero",
+"fr": "Mamie ?",
+"trad": "[worried] ¿Abuela?"
+},
+{
+"qui": "narr",
+"fr": "Elle dort, et elle ne répond pas. Au-dessus de sa tête, le 1 s'éteint, se rallume, s'éteint, comme une ampoule qui va lâcher.",
+"trad": "[panicked] Duerme, y no contesta. Sobre su cabeza, el uno se apaga, se enciende, se apaga, como un foco a punto de fundirse."
+},
+{
+"qui": "narr",
+"fr": "Mes jambes ne me tiennent pas. La pièce tourne, je ne vois presque plus rien, et la porte est derrière quinze cartons qui attendent le camion.",
+"trad": "[struggling] Las piernas no me sostienen. Todo da vueltas, ya casi no veo nada, y la puerta está detrás de quince cajas que esperan el camión."
+},
+{
+"qui": "narr",
+"fr": "Mais cette cuisine, je l'ai traversée toutes les nuits dans le noir. Sept pas de la table à la fenêtre.",
+"trad": "[determined] Pero esta cocina la crucé cada noche a oscuras. Siete pasos hasta la ventana."
+},
+{
+"qui": "narr",
+"fr": "Un. Deux. Trois. Je saute la lame qui grince, sans même y penser. Six. Sept. Et ma main tombe sur la poignée que j'ai réparée moi-même.",
+"trad": "[tense] Uno. Dos. Tres. Me salto la tabla que rechina, sin pensarlo. Seis. Siete. Y mi mano cae en la manija que yo mismo arreglé."
+},
+{
+"qui": "narr",
+"fr": "La fenêtre s'ouvre du premier coup. L'air glacé entre d'un coup, et Gérard me passe au-dessus de la tête.",
+"trad": "[out of breath] La ventana se abre a la primera. El aire helado entra de golpe, y Gérard me pasa por encima de la cabeza."
+},
+{
+"qui": "narr",
+"fr": "Je respire un grand coup, je bloque, et j'y retourne. Je passe un bras sous ses genoux, un bras derrière son dos. Elle ne pèse rien.",
+"trad": "[determined] Respiro hondo, aguanto, y regreso. Le paso un brazo bajo las rodillas, otro por la espalda. No pesa nada."
+},
+{
+"qui": "narr",
+"fr": "J'ai envie de courir, mais mes jambes tremblent, et si je tombe, je ne me relèverai pas.",
+"trad": "[tense] Quiero correr, pero me tiemblan las piernas, y si me caigo, ya no me levanto."
+},
+{
+"qui": "narr",
+"fr": "Alors je pense au gâteau sur le tableau de bord, et j'y vais tout doucement, comme quand on tient à quelque chose.",
+"trad": "[softly] Entonces pienso en el pastel del tablero, y voy despacito, como cuando algo te importa."
+},
+{
+"qui": "narr",
+"fr": "Je cherche le mur pour me guider, mon coude touche l'interrupteur, et au-dessus de la table, l'ampoule s'allume.",
+"trad": "[tense] Busco la pared para guiarme, mi codo toca el interruptor, y sobre la mesa, el foco se enciende."
+},
+{
+"qui": "narr",
+"fr": "La nuit, elle n'avait jamais marché. Et cette nuit, je vois la fenêtre.",
+"trad": "[emotional] De noche, nunca había funcionado. Y esta noche, veo la ventana."
+},
+{
+"qui": "narr",
+"fr": "Je la pose dans l'herbe, j'appelle les pompiers, et je lui remets son gilet sur les épaules.",
+"trad": "[out of breath] La acuesto en el pasto, llamo a los bomberos, y le pongo su suéter en los hombros."
+},
+{
+"qui": "narr",
+"fr": "Je ne regarde pas au-dessus de sa tête. J'ai huit ans, je suis sous la table, et je ne veux pas savoir.",
+"trad": "[emotional] No miro encima de su cabeza. Tengo ocho años, estoy debajo de la mesa, y no quiero saber."
+},
+{
+"qui": "hero",
+"fr": "Mamie, j'ai pas fini mon assiette. Allez. Ça refroidit.",
+"trad": "[pleading] Abuela, no me acabé el plato. Vamos. Se enfría."
+},
+{
+"qui": "narr",
+"fr": "Au loin, j'entends la sirène. Et dans ma main, un doigt bouge.",
+"trad": "[softly] A lo lejos, oigo la sirena. Y en mi mano, se mueve un dedo."
+},
+{
+"qui": "mamie",
+"fr": "T'as laissé la fenêtre ouverte. Il y a des courants d'air.",
+"trad": "[weakly] Dejaste la ventana abierta. Hay corriente."
+},
+{
+"qui": "narr",
+"fr": "Je ris, et je pleure en même temps, tellement fort que les voisins allument. Et là seulement, je lève les yeux.",
+"trad": "[emotional] Me río y lloro a la vez, tan fuerte que los vecinos encienden la luz. Y solo entonces, levanto la vista."
+},
+{
+"qui": "narr",
+"fr": "Le 1 est toujours là. Il hésite. Et puis il devient 2.",
+"trad": "[softly] El uno sigue ahí. Duda. Y luego se vuelve dos."
+},
+{
+"qui": "narr",
+"fr": "Quelques heures plus tard, on se réveille à l'hôpital, dans la même chambre. Le pompier a été très clair : une cheminée, ça se fait ramoner avant d'allumer. Il l'a répété trois fois, en regardant ma mamie.",
+"trad": "[amused] Unas horas después, despertamos en el hospital, en el mismo cuarto. El bombero fue muy claro: una chimenea se limpia antes de encenderla. Lo repitió tres veces, mirando a mi abuela."
+},
+{
+"qui": "narr",
+"fr": "Maman est assise entre nos deux lits. Elle a une main sur chacun, et sa montre est posée sur la table de nuit.",
+"trad": "[softly] Mamá está entre las dos camas. Tiene una mano en cada uno, y no lleva su reloj."
+},
+{
+"qui": "maman",
+"fr": "Tu les vois toujours, les chiffres. Hein ?",
+"trad": "[softly] ¿Todavía ves los números, verdad?"
+},
+{
+"qui": "hero",
+"fr": "Oui.",
+"trad": "[quietly] Sí."
+},
+{
+"qui": "maman",
+"fr": "T'aurais dû me le dire.",
+"trad": "[softly] Debiste decírmelo."
+},
+{
+"qui": "hero",
+"fr": "T'avais les yeux rouges, dans la voiture.",
+"trad": "[quietly] Llorabas, en el auto."
+},
+{
+"qui": "narr",
+"fr": "Elle se lève, elle va regarder par la fenêtre, et elle y reste un bon moment. Alors je me tourne vers l'autre lit.",
+"trad": "[softly] Se levanta, mira por la ventana, y se queda ahí un buen rato. Yo volteo hacia la otra cama."
+},
+{
+"qui": "hero",
+"fr": "Mamie, il avait quoi, le mur ? L'ampoule, elle marche, maintenant.",
+"trad": "[curious] Abuela, ¿qué tenía la pared? El foco ya funciona."
+},
+{
+"qui": "mamie",
+"fr": "Il avait rien, le mur. La première était morte. Les autres, je les dévissais.",
+"trad": "[calmly] No tenía nada. El primero estaba fundido. Los otros, yo los aflojaba."
+},
+{
+"qui": "hero",
+"fr": "Mais pourquoi ?",
+"trad": "[surprised] ¿Pero por qué?"
+},
+{
+"qui": "mamie",
+"fr": "Si elle marchait, t'avais plus de raison de revenir.",
+"trad": "[softly] Si servía, ya no tenías por qué volver."
+},
+{
+"qui": "hero",
+"fr": "Et cette nuit ?",
+"trad": "[softly] ¿Y anoche?"
+},
+{
+"qui": "mamie",
+"fr": "Cette nuit, t'étais déjà là.",
+"trad": "[warmly] Anoche ya estabas aquí."
+},
+{
+"qui": "narr",
+"fr": "Il reste un problème. Quand on rentre à la maison, le camion attend devant le portail, avec tous les cartons dedans, et le propriétaire est là pour récupérer les clés.",
+"trad": "[playful] Queda un problema. Cuando volvemos a casa, el camión espera frente al portón, con todas las cajas adentro, y el dueño vino por las llaves."
+},
+{
+"qui": "proprio",
+"fr": "Je suis embêté, madame. Je n'ai toujours personne pour la reprendre. Quatre chambres, plus personne ne veut ça.",
+"trad": "[annoyed] Qué problema, señora. Sigo sin encontrar a nadie. Cuatro cuartos, ya nadie quiere eso."
+},
+{
+"qui": "narr",
+"fr": "Je regarde la maison. Je regarde Karim, qui est venu en imperméable jaune pour porter les cartons. Et on pense exactement à la même chose.",
+"trad": "[amused] Miro la casa. Miro a Karim, que vino con su impermeable amarillo a cargar las cajas. Y pensamos exactamente lo mismo."
+},
+{
+"qui": "karim",
+"fr": "Il y a un garage ?",
+"trad": "[hopeful] ¿Hay garaje?"
+},
+{
+"qui": "hero",
+"fr": "Avec une vraie voiture dedans.",
+"trad": "[proudly] Con un auto de verdad."
+},
+{
+"qui": "narr",
+"fr": "Alors je prends le stylo du propriétaire, je signe, je passe la feuille à Karim, qui signe aussi. Et on tend le stylo à ma mamie.",
+"trad": "[excited] Entonces tomo la pluma del dueño, firmo, le paso la hoja a Karim, que también firma. Y ahora, mi abuela."
+},
+{
+"qui": "hero",
+"fr": "On cherche une troisième coloc. Il faut aimer le bruit.",
+"trad": "[playful] Buscamos a alguien más. Que le guste el ruido."
+},
+{
+"qui": "mamie",
+"fr": "Et mon camion ?",
+"trad": "[surprised] ¿Y mi camión?"
+},
+{
+"qui": "narr",
+"fr": "Le déménageur soupire, il ouvre les portes, et il ressort le premier carton.",
+"trad": "[amused] El de la mudanza suspira, abre las puertas, y vuelve a sacar la primera caja."
+},
+{
+"qui": "narr",
+"fr": "Le dimanche suivant, il y a quatre assiettes sur la table, la cheminée est ramonée, et Gérard a une boîte à lui, sur le rebord de la fenêtre, avec son nom dessus.",
+"trad": "[cheerfully] El domingo siguiente, hay cuatro platos en la mesa, la chimenea está limpia, y Gérard tiene su propia cajita, con su nombre."
+},
+{
+"qui": "narr",
+"fr": "En dessert, on attaque le congélateur. Cinquante-deux gâteaux, un par dimanche, on en a pour un an.",
+"trad": "[amused] De postre, empezamos con el congelador. Cincuenta y dos pasteles, uno por domingo, tenemos para un año."
+},
+{
+"qui": "narr",
+"fr": "J'aligne mes raisins sur le bord. Et en face, ma mamie tend le bras, et elle me les mange un par un, sans regarder.",
+"trad": "[warmly] Pongo mis pasas en fila. Y enfrente, mi abuela estira el brazo, y se las come una por una, sin mirar."
+},
+{
+"qui": "narr",
+"fr": "Alors je lève les yeux, juste une fois, pour voir où en est le chiffre.",
+"trad": "[softly] Entonces levanto la vista, una vez, para ver el número."
+},
+{
+"qui": "mamie",
+"fr": "Arrête de regarder au-dessus de ma tête.",
+"trad": "[playful] Deja de mirar sobre mi cabeza."
+},
+{
+"qui": "hero",
+"fr": "Tu m'as toujours cru, toi. Pourquoi ?",
+"trad": "[curious] Tú siempre me creíste. ¿Por qué?"
+},
+{
+"qui": "mamie",
+"fr": "À ton avis, il portait une casquette à table pour quoi, ton grand-père ?",
+"trad": "[warmly] ¿Por qué crees que tu abuelo usaba gorra en la mesa?"
+},
+{
+"qui": "narr",
+"fr": "Je regarde la casquette. Et je revois le portail.",
+"trad": "[softly] Miro la gorra. Y vuelvo a ver el portón."
+},
+{
+"qui": "narr",
+"fr": "Il ne regardait pas mes cheveux. Il lisait.",
+"trad": "[stunned] No me miraba el pelo. Estaba leyendo."
+},
+{
+"qui": "hero",
+"fr": "Il savait que c'était la dernière fois.",
+"trad": "[emotional] Sabía que era la última vez."
+},
+{
+"qui": "mamie",
+"fr": "Il est rentré sans sa casquette. Il m'a dit : « C'est le petit qui l'a, maintenant. » Et il a fait la vaisselle. Il a rien cassé.",
+"trad": "[emotional] Volvió sin su gorra. Me dijo: «Ahora la tiene el niño». Y lavó los platos. No rompió nada."
+},
+{
+"qui": "hero",
+"fr": "Et toi, t'étais à combien, pour lui ?",
+"trad": "[softly] ¿Y tú, qué número tenías?"
+},
+{
+"qui": "mamie",
+"fr": "Il a jamais voulu me le dire. Il me disait : mange, ça refroidit.",
+"trad": "[warmly] Nunca me lo quiso decir. Me decía: come, que se enfría."
+},
+{
+"qui": "narr",
+"fr": "Alors je ne regarde pas. Je mange, et c'est encore chaud.",
+"trad": "[emotional] Así que no miro. Como, y todavía está caliente."
+},
+{
+"qui": "narr",
+"fr": "Et à ce moment-là, quelqu'un sonne à la porte.",
+"trad": "[curious] Y en ese momento, alguien toca el timbre."
+},
+{
+"qui": "narr",
+"fr": "Sur le pas de la porte, il y a une petite dame avec un chapeau de paille, trois valises et un perroquet.",
+"trad": "[amused] En la puerta hay una señora bajita con sombrero de paja, tres maletas y un perico."
+},
+{
+"qui": "odette",
+"fr": "Ça fait une semaine que je t'attends sur le quai de la gare !",
+"trad": "[furious] ¡Llevo una semana esperándote en la estación!"
+},
+{
+"qui": "mamie",
+"fr": "J'ai oublié d'appeler Odette.",
+"trad": "[awkward] Se me olvidó avisarle a Odette."
+},
+{
+"qui": "odette",
+"fr": "Puisque tu viens pas, je viens. C'est laquelle, ma chambre ?",
+"trad": "[bossy] Como no vienes, vengo yo. ¿Cuál es mi cuarto?"
+},
+{
+"qui": "narr",
+"fr": "Au-dessus de son chapeau, il y a écrit 6 000. Alors je vais chercher une cinquième assiette.",
+"trad": "[warmly] Encima de su sombrero dice seis mil. Así que voy por un quinto plato."
+}
+]

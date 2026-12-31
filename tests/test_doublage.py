@@ -122,3 +122,22 @@ def test_short_tire_d_une_longue(tmp_path, monkeypatch):
         D.garder(lignes, [[1.0, 5.0]])
     pos, gardees, _ = D.garder(lignes, [[1.0, 5.0]], {0})
     assert pos == [0, 1] and gardees[0]["t"] == 0.0 and round(gardees[0]["fin"], 2) == 2.0
+
+
+def test_voix_d_enfant_plus_haute_sans_changer_la_duree(tmp_path):
+    from etsi.models import AudioSegment
+
+    son = tmp_path / "v.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=300:r=44100", "-t", "1.5", son])
+    for ton, hz in ((0, 300), (4.5, 389)):
+        out = tmp_path / str(ton)
+        out.mkdir()
+        D.piste([AudioSegment(path=str(son), duration=1.5, words=[])], [{"n": 0, "t": 0.0}], [2.0], None, 2.0, out, "x", tons={0: ton})
+        w = out / "calees/000.wav"
+        assert abs(media_duration(w) - 1.5) < 0.08
+        import subprocess
+
+        import numpy as np
+        x = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", w, "-f", "f32le", "-ac", "1", "-ar", "48000", "-"],
+                                         capture_output=True, check=True).stdout, np.float32)
+        assert abs(np.abs(np.fft.rfft(x)).argmax() * 48000 / len(x) - hz) < 6
