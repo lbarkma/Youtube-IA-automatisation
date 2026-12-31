@@ -97,7 +97,7 @@ P('A', '56:Je-0.1', va((.72, -4.05, 1.72), (.80, -4.2, 1.72), (.99, -6.0, 1.50),
 P('A', '56:mercredi-0.35', pres('hero', 1.30, 172, v=.04, lens=34), voisin=None, hero='victoire|bras_haut /grin >cam')
 P('A', 57, va((-1.6, -2.4, 1.86), (-1.75, -2.0, 1.90), (-2.4, .3, 2.05), 34), hero=None, mamie_f='repos|repos /calm +torchon|- @fen_m >(-.5,-3,1.2)')
 P('A', '57:Ce-0.1', pres('hero', 1.35, 176, v=.04, lens=34), mamie_f=None, hero='repos|repos /sad >tete')
-P('A', '57:Il-0.1', va((-1.2, -1.55, 1.95), (-1.35, -1.35, 1.98), (-2.42, .4, 2.12), 38), hero=None, mamie_f='repos|repos /calm +torchon|- @fen_m >cam')
+P('A', '57:Il-0.1', va((-2.15, -1.55, 1.95), (-2.2, -1.35, 1.98), (-2.42, .4, 2.12), 38), hero=None, mamie_f='repos|repos /calm +torchon|- @fen_m >cam')
 P('B', 58, va((-.2, .55, 1.62), (-.45, .75, 1.62), (-1.60, 2.10, 1.42), 28), hero=None, mamie_f=None, mamie='gobelet|repos /sad +assiette_propre|torchon ~droit @ev_s >(-1.0,1.0,.9)')
 P('B', '58:range-0.2', va((-.5, -.9, 1.65), (-.6, -.7, 1.65), (-1.7, 2.1, 1.55), 27), mamie='tend|repos /triste +assiette_propre|- @ev_s >dos')
 P('B', "58:s'assoit-0.4", va((-2.05, -.10, 1.62), (-1.95, .0, 1.60), (.60, .66, 1.20), 25), mamie=None, mamie_a='repos|repos /triste ~assis @mamie_s >chaise_l')
