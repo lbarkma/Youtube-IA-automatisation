@@ -1,0 +1,2086 @@
+{
+ "title": "Et Si Tu Voyais Combien De FOIS Tu Reverras Ta MAMIE… Et Que Ça S'ARRÊTE Dans 21 JOURS ?",
+ "titres_possibles": [
+  "Et Si Tu Voyais Combien De FOIS Tu Reverras Ta MAMIE ? (titre aimé par Bryan le 31/12, presque celui du Short)"
+ ],
+ "rendu": "blender_main",
+ "realisateur": false,
+ "concept_source": "idée de Bryan du 31/12/2026, d'après le Short MAMIE (126 000 vues) ; histoire neuve, aucune scène reprise du Short",
+ "histoire": "Léo voit depuis sa naissance un chiffre au-dessus des gens. Personne ne le croit sauf Mamie. À 8 ans, le zéro de Papi lui apprend que c'est le nombre de fois qu'il reverra quelqu'un, et il ne lève plus les yeux. À 22 ans, il voit 3 au-dessus de Mamie, revient tous les jours, et le chiffre s'arrête quand même dans 21 jours. Ni maladie, ni accident, ni déménagement : la dernière nuit, le gaz est coupé, Mamie allume pour lui le vieux poêle, dont la cheminée est bouchée par le nid de Gérard le pigeon. À la fin, on apprend que Papi voyait les chiffres aussi.",
+ "regle": "Une fois = un jour où vous vous voyez et où vous vous quittez. Le chiffre ne compte pas ce que tu promets, il compte ce que tu vas vraiment faire. La nuit, elle dort, donc ça ne compte pas. Les faux départs non plus.",
+ "calendrier": "jour 0 = dimanche (3, 2, puis 21 après la vaisselle) ; 1-3 = lundi à mercredi (20, 19, 18 en partant) ; 4 = jeudi (cercle rouge, 17 cases plus loin) ; 6 = samedi (bilan, 16) ; 8 = lundi (permis, 14 ; il reste 13 jours) ; nuits 1 à 5 = lundi à vendredi ; 14 = dimanche (8), congélateur la nuit ; 15 = lundi (7, vérité, billets) ; 16-19 = 6, 5, 4, 3 ; 20 = samedi (2 puis 1) ; 21 = dimanche (1) ; nuit : 4 h, le poêle",
+ "gestes": {
+  "mange, ça refroidit": "1re scène → elle lui coupe la parole → il le lui dit dans le jardin → elle le tenait de Papi",
+  "Gérard le pigeon": "bruit dans le poêle → miettes et trois coups de bec → endormi sur la voiture → carottes → témoin déçu du cambriolage → pince Karim → le poêle n'est pas entouré → il a disparu → trois coups à la vitre, Léo comprend → sa boîte à son nom → le perroquet",
+  "l'ampoule": "morte toutes les nuits → marche chez Karim → s'allume pendant le sauvetage → Mamie la dévissait pour que tu reviennes",
+  "le gâteau sur le tableau de bord": "leçon de conduite → permis → porter Mamie sans tomber",
+  "sept pas, la lame qui grince": "première nuit → sauvetage à l'aveugle",
+  "les raisins": "bord de l'assiette → première nuit → gâteau sans raisins → étiquette → elle les mange",
+  "le gilet": "portemanteau → sur tes épaules la dernière nuit → sur les siennes dans le jardin",
+  "la râpe": "elle râpe quand elle ment → elle ne râpe rien quand elle dit la vérité",
+  "la montre de maman": "elle la regarde → elle est posée sur la table de nuit",
+  "la coloc et le garage": "gag → la solution",
+  "regarder au-dessus de la tête": "« Le mien, tu me le dis pas » → chapeau de paille à table → « Arrête de regarder au-dessus de ma tête »",
+  "courants d'air": "petit mot → sa première phrase en se réveillant",
+  "la casquette": "Papi baisse sa visière devant bébé Léo → il la donne à Léo le dernier dimanche → 14 ans sans lever les yeux → Mamie la retire à table → accrochée au clou → « il portait une casquette à table pour quoi ? »",
+  "le dernier câlin": "Papi regarde un peu trop haut → même plan vu par Papi : le 1 au-dessus de Léo",
+  "les yeux rouges de maman": "dans la voiture après le psy → « T'avais les yeux rouges, dans la voiture »",
+  "Papi cassait un verre par semaine": "gag de la vaisselle → le dernier soir, il n'a rien cassé",
+  "Enzo et le psy": "1 puis disparu, 12 puis douze séances → Léo comprend la règle sous la table"
+ },
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24,
+    "note": "Léo, 22 ans, narrateur ; casquette marron de Papi seulement dans la scène « chaussures » et à l'arrivée du dimanche"
+   },
+   "mamie": {
+    "top": "cardigan",
+    "color": "#c8566a",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.08,
+    "note": "gilet qu'elle prête ; chapeau de paille à partir du jour 16"
+   },
+   "karim": {
+    "top": "tshirt",
+    "color": "#e8a23a",
+    "pants": "#2f3a4a",
+    "hair": "curly",
+    "hairColor": "#1f1712",
+    "tall": 1.26,
+    "note": "22 ans ; imperméable jaune la nuit"
+   },
+   "maman": {
+    "top": "shirt",
+    "color": "#7ab8d8",
+    "pants": "#7ab8d8",
+    "hair": "bob",
+    "hairColor": "#5a3420",
+    "girl": true,
+    "tall": 1.18,
+    "note": "blouse d'infirmière"
+   },
+   "proprio": {
+    "top": "shirt",
+    "color": "#5a4a6a",
+    "pants": "#2a2a36",
+    "hair": "short",
+    "hairColor": "#8a8a8a",
+    "tall": 1.22
+   },
+   "odette": {
+    "top": "cardigan",
+    "color": "#3a8a9a",
+    "pants": "#4a4a52",
+    "hair": "bun",
+    "hairColor": "#d8d8de",
+    "girl": true,
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.08,
+    "note": "même visage que Mamie, chapeau de paille, perroquet"
+   },
+   "leo3": {
+    "top": "tshirt",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 0.62,
+    "note": "Léo à 3 ans ; bébé dans l'image de la chaise haute"
+   },
+   "leo8": {
+    "top": "tshirt",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 0.86,
+    "note": "Léo à 8 ans, puis casquette trop grande"
+   },
+   "karim3": {
+    "top": "tshirt",
+    "color": "#e8a23a",
+    "pants": "#2f3a4a",
+    "hair": "curly",
+    "hairColor": "#1f1712",
+    "tall": 0.6,
+    "note": "muet, morve au nez"
+   },
+   "maitresse": {
+    "top": "cardigan",
+    "color": "#8a5ac8",
+    "pants": "#3a3a4a",
+    "hair": "bun",
+    "hairColor": "#7a4a24",
+    "girl": true,
+    "tall": 1.18
+   },
+   "psy": {
+    "top": "shirt",
+    "color": "#6a8a7a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#8a8a8a",
+    "acc": [
+     "glasses"
+    ],
+    "tall": 1.22
+   },
+   "papa": {
+    "top": "shirt",
+    "color": "#4a6a9a",
+    "pants": "#2a2f45",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.32
+   },
+   "maman3": {
+    "top": "cardigan",
+    "color": "#7ab8d8",
+    "pants": "#3a3a4a",
+    "hair": "bob",
+    "hairColor": "#5a3420",
+    "girl": true,
+    "tall": 1.18,
+    "note": "maman à 32 ans, muette dans l'enfance"
+   },
+   "papi": {
+    "top": "cardigan",
+    "color": "#8a6a3a",
+    "pants": "#4a4a52",
+    "hair": "short",
+    "hairColor": "#d8d8de",
+    "tall": 1.2,
+    "note": "casquette marron, même à table"
+   }
+  }
+ },
+ "miniature": {
+  "set": "cuisine_mamie",
+  "persos": [
+   "hero",
+   "mamie"
+  ],
+  "texte": ""
+ },
+ "voices": {
+  "mamie": "VF",
+  "karim": "H",
+  "maman": "F",
+  "maitresse": "F",
+  "papa": "H",
+  "psy": "H",
+  "papi": "V",
+  "leo3": "G",
+  "leo8": "G",
+  "proprio": "H",
+  "odette": "VF"
+ },
+ "voix_a_choisir": "rien n'est enregistré ; papa, psy et propriétaire peuvent partager une voix, maîtresse et Odette aussi avec un autre ton",
+ "music_style": "light_toi",
+ "scenes": [
+  {
+   "set": "cuisine_mamie",
+   "cold_open": true,
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et si tu voyais combien de FOIS tu reverras ta MAMIE ?",
+     "voir": "la cuisine de Mamie, chaude et pleine d'objets ; Mamie de dos, un chiffre rouge qui s'allume au-dessus de ses cheveux",
+     "ton": "posé, presque un secret"
+    },
+    {
+     "who": "narr",
+     "text": "Moi, je le vois. C'est écrit au-dessus de sa tête, et il reste 3.",
+     "voir": "Mamie se retourne, une assiette fumante dans les mains : le grand 3 rouge ; Léo, 22 ans, la fourchette arrêtée en l'air",
+     "ton": "simple, sans dramatiser, un petit temps avant « il reste 3 »"
+    },
+    {
+     "who": "mamie",
+     "text": "Mange, ça refroidit.",
+     "voir": "Mamie qui s'arrête une seconde, puis pousse l'assiette vers Léo",
+     "ton": "tendre et pressée, une minuscule hésitation avant"
+    }
+   ]
+  },
+  {
+   "set": "maternelle",
+   "lien": "ces chiffres, Léo les voit depuis toujours, donc il raconte comment il l'a découvert",
+   "cast": {
+    "leo3": "",
+    "maitresse": "",
+    "karim3": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Moi, c'est Léo, et ces chiffres, je les vois depuis que je suis né. Au début, je ne pouvais pas demander à quoi ils servaient, parce que je ne savais pas parler.",
+     "voir": "Léo bébé, de la purée sur le nez, qui essaie d'attraper des chiffres rouges au-dessus de sa famille ; tout le monde croit qu'il fait coucou et lui fait coucou",
+     "ton": "complice, on raconte à un ami"
+    },
+    {
+     "who": "narr",
+     "text": "Alors le jour de ma rentrée en maternelle, j'ai levé le doigt.",
+     "voir": "la classe colorée ; un doigt levé si haut que Léo, 3 ans, décolle de sa chaise",
+     "ton": "amusé, on prend son élan"
+    },
+    {
+     "who": "leo3",
+     "text": "Maîtresse, c'est quoi, les chiffres au-dessus de ta tête ?",
+     "voir": "Léo, minuscule, debout au milieu de vingt enfants assis",
+     "ton": "voix de tout petit, très sérieux, articule trop"
+    },
+    {
+     "who": "maitresse",
+     "text": "Quels chiffres, Léo ?",
+     "voir": "la maîtresse, un grand sourire patient ; au-dessus d'elle, 160",
+     "ton": "patiente, sourire dans la voix"
+    },
+    {
+     "who": "leo3",
+     "text": "Là. Un bâton, un escargot et un rond.",
+     "voir": "son doigt qui dessine les chiffres en l'air",
+     "ton": "voix de tout petit, sûr de lui"
+    },
+    {
+     "who": "narr",
+     "text": "La maîtresse a regardé le plafond. Et derrière moi, toute la classe s'est mise en file, parce que tout le monde voulait savoir le sien.",
+     "voir": "la maîtresse, la tête en l'air ; vingt enfants en rang",
+     "ton": "amusé, un peu plus vite"
+    },
+    {
+     "who": "narr",
+     "text": "Je les ai dessinés au tableau. Il y avait un petit avec un chiffre tellement long que j'ai dû finir sur le mur. Il s'appelait Karim, et il a décidé qu'on était meilleurs amis.",
+     "voir": "la craie qui passe du tableau au mur ; Karim, 3 ans, la morve au nez, très fier",
+     "ton": "amusé, chaleureux"
+    },
+    {
+     "who": "narr",
+     "text": "Enzo, lui, il avait juste un bâton, tout seul. Il a pleuré, parce que c'était pas juste. Et le lendemain, Enzo n'est pas revenu à l'école.",
+     "voir": "un petit garçon, le 1 au-dessus de lui ; puis son portemanteau vide",
+     "ton": "ralentit ; la dernière phrase plus basse"
+    },
+    {
+     "who": "narr",
+     "text": "Personne n'a fait le rapprochement. Même pas moi.",
+     "voir": "le prénom « Enzo » qu'on décolle du portemanteau ; Léo qui regarde",
+     "ton": "bas, presque pour soi, puis un silence"
+    }
+   ]
+  },
+  {
+   "set": "maternelle",
+   "lien": "Léo a écrit des chiffres sur le mur, donc la maîtresse convoque ses parents",
+   "cast": {
+    "leo3": "",
+    "maitresse": "",
+    "papa": "",
+    "maman3": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le soir, la maîtresse a convoqué mes parents. Comme il n'y avait que des petites chaises, ils avaient les genoux à la hauteur des oreilles.",
+     "voir": "les parents pliés en deux sur des chaises de maternelle ; derrière eux, le mur couvert de chiffres",
+     "ton": "amusé de nouveau"
+    },
+    {
+     "who": "maitresse",
+     "text": "Il voit des chiffres au-dessus des gens.",
+     "voir": "la maîtresse, à voix basse, les mains jointes",
+     "ton": "à voix basse, inquiète"
+    },
+    {
+     "who": "papa",
+     "text": "Et… il compte bien ?",
+     "voir": "le père, plein d'espoir ; la mère qui le regarde",
+     "ton": "plein d'espoir, un temps après « Et… »"
+    },
+    {
+     "who": "narr",
+     "text": "On m'a d'abord emmené chez le docteur des yeux. J'avais dix sur dix. Maman aurait préféré que j'aie besoin de lunettes.",
+     "voir": "Léo, une énorme paire de lunettes d'essai ; maman qui serre son sac sur ses genoux"
+    }
+   ]
+  },
+  {
+   "set": "cabinet_psy",
+   "lien": "ses yeux vont bien, donc ses parents l'emmènent chez un psy",
+   "cast": {
+    "leo3": "",
+    "psy": ""
+   },
+   "lines": [
+    {
+     "who": "psy",
+     "text": "Alors, Léo. Et moi, j'ai combien ?",
+     "voir": "un monsieur très doux, un carnet sur les genoux"
+    },
+    {
+     "who": "leo3",
+     "text": "Un bâton et un canard.",
+     "voir": "Léo au fond d'un énorme fauteuil ; au-dessus du psy, 12"
+    },
+    {
+     "who": "narr",
+     "text": "Il a écrit « beaucoup d'imagination ». La semaine d'après, il avait deux bâtons, et celle d'après, un bâton et un rond. Lui, il trouvait que je faisais des progrès.",
+     "voir": "le carnet ; 11, puis 10 ; le psy qui hoche la tête"
+    },
+    {
+     "who": "narr",
+     "text": "Moi, je voyais surtout que chaque mercredi, dans la voiture, maman avait les yeux rouges. Et que c'était toujours quand je parlais des chiffres.",
+     "voir": "le rétroviseur, les yeux de maman ; Léo derrière, dans son siège"
+    },
+    {
+     "who": "narr",
+     "text": "Alors un jour, j'ai trouvé le remède tout seul.",
+     "voir": "Léo qui prend une grande inspiration"
+    },
+    {
+     "who": "leo3",
+     "text": "Je les vois plus.",
+     "voir": "Léo, le regard fixé juste au-dessus du psy"
+    },
+    {
+     "who": "psy",
+     "text": "Plus du tout ?",
+     "voir": "le psy, le stylo levé ; au-dessus de lui, 1"
+    },
+    {
+     "who": "narr",
+     "text": "C'était la douzième séance. Sur le parking, mes parents m'ont serré très fort, j'ai eu deux boules de glace, et je n'ai jamais revu ce monsieur.",
+     "voir": "les parents qui rient ; Léo, sa glace, le regard par-dessus leurs épaules : leurs chiffres sont toujours là"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "ses parents le croient guéri, donc ils l'annoncent à toute la famille",
+   "cast": {
+    "leo3": "",
+    "mamie": "",
+    "papi": "",
+    "papa": ""
+   },
+   "lines": [
+    {
+     "who": "papa",
+     "text": "Ça y est, il ne voit plus rien !",
+     "voir": "le père, le verre levé, toute la table qui applaudit"
+    },
+    {
+     "who": "narr",
+     "text": "Tout le monde a applaudi, sauf mon papi, qui a avalé sa soupe de travers. Papi, il portait une casquette, même à table. Et chaque fois que je levais les yeux vers lui, il tirait dessus.",
+     "voir": "Papi qui tousse, Mamie qui lui tape dans le dos sans quitter Léo des yeux ; la visière qui descend"
+    },
+    {
+     "who": "narr",
+     "text": "Et quand la cuisine s'est vidée, ma mamie s'est accroupie devant moi.",
+     "voir": "Mamie à la hauteur de Léo, tout près"
+    },
+    {
+     "who": "mamie",
+     "text": "Le mien, tu me le dis pas. D'accord ?",
+     "voir": "Mamie, un doigt sur la bouche"
+    },
+    {
+     "who": "narr",
+     "text": "C'est la seule qui ne m'a jamais demandé si j'en étais sûr.",
+     "voir": "Léo qui hoche la tête très fort"
+    }
+   ]
+  },
+  {
+   "set": "jardin_mamie",
+   "lien": "Papi a toujours eu l'air d'en savoir plus que les autres, et c'est leur dernier dimanche",
+   "cast": {
+    "leo8": "",
+    "papi": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À huit ans, je passais tous mes dimanches dans le garage de Papi, au volant de sa petite voiture verte, à faire le bruit du moteur.",
+     "voir": "Léo, 8 ans, le menton à peine plus haut que le volant ; Papi à côté, qui fait semblant d'avoir peur dans les virages"
+    },
+    {
+     "who": "narr",
+     "text": "Et un soir, devant le portail, il m'a regardé. Pas dans les yeux. Un peu plus haut. Il n'a rien dit pendant un long moment.",
+     "voir": "Papi à genoux devant Léo, le regard juste au-dessus de ses cheveux"
+    },
+    {
+     "who": "papi",
+     "text": "Tiens. Elle te servira plus qu'à moi.",
+     "voir": "Papi qui enlève sa casquette et la pose sur la tête de Léo"
+    },
+    {
+     "who": "leo8",
+     "text": "Elle est trop grande, je vois rien !",
+     "voir": "Léo, la visière jusqu'au nez"
+    },
+    {
+     "who": "papi",
+     "text": "C'est pour ça que je te la donne.",
+     "voir": "Papi, sans casquette pour la première fois, qui sourit"
+    },
+    {
+     "who": "narr",
+     "text": "Il m'a serré dans ses bras, beaucoup plus longtemps que d'habitude. Et quand je me suis retourné dans l'allée, au-dessus de lui, il y avait un zéro.",
+     "voir": "le câlin ; Léo qui s'éloigne à reculons ; Papi au portail, le 0"
+    },
+    {
+     "who": "leo8",
+     "text": "Papi, t'as un zéro !",
+     "voir": "Léo qui crie depuis la rue, tout content"
+    },
+    {
+     "who": "papi",
+     "text": "C'est bien, un zéro. C'est tout rond !",
+     "voir": "Papi, la main levée, jusqu'à ce que Léo tourne au coin"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "Papi avait un zéro au-dessus de la tête",
+   "cast": {
+    "leo8": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le mardi, maman a raccroché le téléphone, et elle s'est assise par terre, avec son manteau.",
+     "voir": "maman au sol, le téléphone encore dans la main"
+    },
+    {
+     "who": "narr",
+     "text": "Alors le samedi, il y avait beaucoup de monde chez ma mamie, et personne ne parlait fort. Moi, j'étais sous la table avec la casquette, et je comptais.",
+     "voir": "des chaussures noires tout autour ; la nappe comme une cabane"
+    },
+    {
+     "who": "narr",
+     "text": "Enzo avait un, et je l'ai vu une fois. Le psy avait douze, et il y a eu douze séances. Papi avait zéro.",
+     "voir": "trois dessins à la craie qui apparaissent sur le bois de la table : 1, 12, 0"
+    },
+    {
+     "who": "narr",
+     "text": "Ces chiffres, c'est le nombre de fois qu'il me reste à voir les gens.",
+     "voir": "le visage d'enfant, immobile"
+    },
+    {
+     "who": "narr",
+     "text": "Et là, les pantoufles de ma mamie sont arrivées. Elle s'est assise par terre, à côté de moi, sans rien demander. Je n'avais qu'à lever la tête pour savoir combien il m'en restait avec elle.",
+     "voir": "deux pantoufles, puis Mamie assise sous la table ; une lueur rouge juste au-dessus du bord de l'image"
+    },
+    {
+     "who": "narr",
+     "text": "Alors j'ai tiré la visière sur mes yeux. Et je n'ai plus levé la tête pendant quatorze ans.",
+     "voir": "les deux mains sur la casquette ; noir"
+    }
+   ]
+  },
+  {
+   "set": "rue_mamie",
+   "lien": "Léo a décidé de ne plus jamais lever les yeux",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Aujourd'hui, j'ai vingt-deux ans, j'ai toujours la casquette, et je reconnais les gens à leurs chaussures. Mon patron, des mocassins à glands. Karim, des baskets vertes avec un trou.",
+     "voir": "des chaussures qui défilent au ras du trottoir ; Léo adulte, la visière baissée"
+    },
+    {
+     "who": "narr",
+     "text": "Ça marche avec tout le monde, sauf avec ma mamie. Parce que dès que je m'assois à sa table, elle me retire ma casquette.",
+     "voir": "deux pantoufles sur un paillasson ; une main qui s'approche de la visière"
+    },
+    {
+     "who": "narr",
+     "text": "Du coup, j'ai trouvé une solution. Je n'y vais plus. Depuis un an, tous les dimanches, je lui écris le même message.",
+     "voir": "le téléphone : « Dimanche prochain, promis », la même bulle, encore et encore ; Léo dans le bus, qui passe devant la maison sans descendre"
+    },
+    {
+     "who": "narr",
+     "text": "Et toi, derrière ton écran, je peux lever les yeux, si tu veux. Tu es à 1. Mais si tu t'abonnes maintenant… voilà, 300.",
+     "voir": "Léo qui relève un peu sa visière vers la caméra ; un petit 1, le bouton s'abonner, puis 300"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "Mamie appelle, et cette fois Léo n'a pas d'excuse",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et puis ce dimanche, elle m'appelle. Elle dit qu'elle a fait mon gâteau, et sa voix est un peu bizarre. Donc cette fois, je descends du bus.",
+     "voir": "Léo, son sac de foot sur l'épaule, devant la porte"
+    },
+    {
+     "who": "mamie",
+     "text": "Pas de casquette à table.",
+     "voir": "la main de Mamie qui attrape la visière ; la lumière qui tombe sur le visage de Léo"
+    },
+    {
+     "who": "narr",
+     "text": "Je garde les yeux sur ma soupe. Je regarde ma cuillère. Et dans la cuillère, à l'envers, tout petit, il y a un chiffre rouge.",
+     "voir": "très gros plan : le reflet dans la cuillère"
+    },
+    {
+     "who": "narr",
+     "text": "Alors je lève la tête, et il reste 3.",
+     "voir": "le même plan qu'au tout début : Mamie, l'assiette fumante, le grand 3 rouge ; la fourchette arrêtée en l'air ; la casquette posée à côté de l'assiette"
+    },
+    {
+     "who": "mamie",
+     "text": "Mange, ça refroidit.",
+     "voir": "Mamie qui s'arrête une seconde, puis pousse l'assiette vers Léo"
+    }
+   ]
+  },
+  {
+   "set": "rue_mamie",
+   "lien": "Léo a vu le 3, et il doit partir jouer sa finale",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "karim": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mais une demi-heure plus tard, Karim klaxonne. Ce soir, on joue la finale, et je suis le seul gardien. J'embrasse ma mamie, je dis « dimanche prochain, promis », et quand je me retourne au portail, le 3 est devenu 2.",
+     "voir": "Karim sur son scooter ; Mamie à sa fenêtre, son torchon à la main, le 3 qui devient 2 ; derrière elle, la casquette oubliée sur la table"
+    },
+    {
+     "who": "hero",
+     "text": "Non, mais là, c'est vrai ! Je viendrai tous les dimanches ! Et le mercredi !",
+     "voir": "Léo au milieu du trottoir, la main levée, un passant qui le regarde"
+    },
+    {
+     "who": "narr",
+     "text": "Toujours 2. Ce chiffre se fiche de ce que je promets. Il compte ce que je vais vraiment faire.",
+     "voir": "le 2 en gros, immobile, derrière la vitre"
+    },
+    {
+     "who": "narr",
+     "text": "Derrière la vitre, elle lave les deux assiettes. Elle essuie la mienne, elle la range, et elle s'assoit toute seule devant ma chaise.",
+     "voir": "les gestes lents de Mamie, la chaise vide en face d'elle"
+    },
+    {
+     "who": "karim",
+     "text": "Bon, tu montes ? Ils vont commencer sans nous !",
+     "voir": "Karim, qui tend un casque"
+    },
+    {
+     "who": "narr",
+     "text": "Je regarde le scooter, je regarde la fenêtre, et je lui rends le casque.",
+     "voir": "le casque qui repasse dans les mains de Karim"
+    },
+    {
+     "who": "hero",
+     "text": "Commencez sans moi.",
+     "voir": "Léo, déjà de dos"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "Léo a laissé tomber sa finale pour retourner la voir",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "mamie",
+     "text": "T'as oublié quelque chose ?",
+     "voir": "la porte qui s'ouvre, Mamie surprise, son torchon sur l'épaule"
+    },
+    {
+     "who": "hero",
+     "text": "Ouais. La vaisselle.",
+     "voir": "Léo, essoufflé, qui remonte ses manches"
+    },
+    {
+     "who": "mamie",
+     "text": "Elle est faite, la vaisselle.",
+     "voir": "Mamie qui montre l'évier vide"
+    },
+    {
+     "who": "narr",
+     "text": "Alors j'ouvre le placard, je sors une assiette propre, et je la mets dans l'évier.",
+     "voir": "Léo, très sérieux, qui mouille une assiette propre"
+    },
+    {
+     "who": "narr",
+     "text": "Elle me regarde un moment. Puis elle va chercher la grande soupière, celle qu'on ne sort qu'à Noël, et elle me la pose dans les mains.",
+     "voir": "Mamie qui essaie de ne pas sourire ; l'énorme soupière"
+    },
+    {
+     "who": "narr",
+     "text": "On relave toute la cuisine. Elle me raconte que Papi cassait un verre par semaine, exprès, pour être viré de la vaisselle.",
+     "voir": "eux deux de dos, épaule contre épaule, la mousse partout"
+    },
+    {
+     "who": "narr",
+     "text": "Et au milieu d'une phrase, au-dessus de ses cheveux, le 2 se met à tourner. 5. 12. 18.",
+     "voir": "le chiffre qui défile, son reflet rouge dans les bulles"
+    },
+    {
+     "who": "narr",
+     "text": "Ce soir-là, quand je rentre à pied, sans finale et sans scooter, il s'est arrêté sur 21.",
+     "voir": "Léo dans la rue, tout sourire ; Mamie à la fenêtre, 21"
+    }
+   ]
+  },
+  {
+   "set": "chez_leo",
+   "lien": "Léo a abandonné son équipe, et Karim vient le lui dire",
+   "cast": {
+    "hero": "",
+    "karim": ""
+   },
+   "lines": [
+    {
+     "who": "karim",
+     "text": "Neuf à zéro. On a mis mon cousin dans les buts. Il a des lunettes, et il les avait oubliées.",
+     "voir": "Karim sur le canapé de Léo, un sachet de glace sur le genou"
+    },
+    {
+     "who": "hero",
+     "text": "Karim, les chiffres. Je les ai jamais perdus.",
+     "voir": "Léo, sans casquette, qui le regarde un peu trop haut"
+    },
+    {
+     "who": "karim",
+     "text": "Je sais. T'as passé tout le CM2 à parler à mes lacets. Je suis à combien ?",
+     "voir": "Karim qui se redresse, sans être étonné"
+    },
+    {
+     "who": "hero",
+     "text": "Neuf mille quatre cents.",
+     "voir": "Léo qui lit au-dessus de sa tête"
+    },
+    {
+     "who": "karim",
+     "text": "C'est tout ? Avec une coloc, on serait à vingt mille.",
+     "voir": "Karim qui ouvre grand les bras dans l'appartement minuscule"
+    },
+    {
+     "who": "narr",
+     "text": "Ça fait un an qu'il me demande de prendre une coloc. Sauf que tout ce qu'on a visité était soit trop cher, soit un garage.",
+     "voir": "trois photos sur son téléphone, dont un garage avec un lit"
+    },
+    {
+     "who": "hero",
+     "text": "Le garage, il y avait encore la voiture dedans, Karim.",
+     "voir": "Léo, la tête dans les mains"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "le chiffre est monté parce que Léo est revenu, donc il revient",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le lendemain, je reviens donc après le travail. Et j'apprends plein de choses. Que ma mamie parle à sa radio, qu'elle triche au rami, et qu'il y a quelqu'un dans son poêle.",
+     "voir": "Mamie qui ouvre avant qu'il sonne ; une carte qui sort de sa manche ; un bruit dans le conduit du vieux poêle"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie. Il y a un truc qui bouge, là-dedans.",
+     "voir": "Léo, reculé contre le mur, une cuillère en bois comme une épée"
+    },
+    {
+     "who": "mamie",
+     "text": "C'est Gérard.",
+     "voir": "Mamie qui ne lève pas les yeux de ses cartes"
+    },
+    {
+     "who": "narr",
+     "text": "Gérard, c'est un pigeon. Il a fait son nid tout en haut, dans la cheminée, l'hiver où Papi est parti. Depuis, elle n'a plus jamais allumé le poêle.",
+     "voir": "le toit : un très gros pigeon qui sort la tête de la cheminée, l'air dérangé ; en bas, le poêle en fonte couvert de cadres photo"
+    },
+    {
+     "who": "hero",
+     "text": "T'as froid tout l'hiver pour un pigeon ?",
+     "voir": "Léo, la main sur le poêle glacé"
+    },
+    {
+     "who": "mamie",
+     "text": "J'ai des radiateurs. Et puis lui, il vient manger tous les soirs.",
+     "voir": "Mamie qui pose des miettes sur le rebord de la fenêtre ; trois petits coups de bec contre la vitre, Gérard qui attend"
+    },
+    {
+     "who": "narr",
+     "text": "Elle dit ça gentiment, en coupant le gâteau. Moi, j'enlève mes raisins, comme quand j'étais petit, je les aligne sur le bord de l'assiette, et je ne réponds rien.",
+     "voir": "cinq raisins bien rangés ; le regard baissé de Léo ; Gérard qui les fixe à travers la vitre"
+    }
+   ]
+  },
+  {
+   "set": "voiture_papi",
+   "lien": "Mamie apprend que Léo vient en bus parce qu'il a raté son permis",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quand elle apprend que j'ai raté mon permis trois fois, elle ouvre le garage. La petite voiture verte n'a pas roulé depuis lui.",
+     "voir": "la bâche qui tombe, la petite voiture vert amande, la poussière dans la lumière"
+    },
+    {
+     "who": "mamie",
+     "text": "Il m'a appris là-dedans. Tu montes ?",
+     "voir": "Mamie, déjà assise, son sac sur les genoux"
+    },
+    {
+     "who": "narr",
+     "text": "Elle pose un gâteau sur le tableau de bord, juste devant moi, sans rien pour le tenir.",
+     "voir": "l'assiette et le gâteau derrière le pare-brise"
+    },
+    {
+     "who": "mamie",
+     "text": "S'il glisse, on recommence.",
+     "voir": "Mamie qui attache sa ceinture très lentement"
+    },
+    {
+     "who": "narr",
+     "text": "Je démarre. Le gâteau finit dans son sac.",
+     "voir": "la voiture qui bondit, le gâteau qui disparaît, le clic du sac"
+    },
+    {
+     "who": "narr",
+     "text": "Au deuxième gâteau, je passe la première sans le faire bouger. Au troisième, je fais le tour du village, et je freine tellement doucement que même Gérard, sur le toit, ne se réveille pas.",
+     "voir": "la petite voiture dans les rues du village ; Gérard endormi sur le toit de la voiture, en boule"
+    },
+    {
+     "who": "mamie",
+     "text": "Voilà. Quand on tient à quelque chose, on y va comme ça.",
+     "voir": "Mamie qui regarde la route, la main sur le tableau de bord"
+    },
+    {
+     "who": "narr",
+     "text": "Sur le chemin du retour, elle s'endort la bouche ouverte, et moi, je roule à vingt à l'heure pour ne pas la réveiller. Derrière nous, il y a onze voitures.",
+     "voir": "Mamie endormie contre la vitre ; la file de phares dans le rétroviseur"
+    }
+   ]
+  },
+  {
+   "set": "rue_mamie",
+   "lien": "Léo vient tous les jours, donc il s'attend à voir le chiffre grimper",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Je devrais être content, sauf que ce soir-là, au portail, je fais un calcul. Lundi, 20. Mardi, 19. Mercredi, 18.",
+     "voir": "Léo sous le lampadaire, qui compte sur ses doigts ; Mamie à la fenêtre, 18"
+    },
+    {
+     "who": "narr",
+     "text": "Que ça baisse d'un quand on se quitte, c'est normal, Karim aussi. Mais lui, il lui en reste neuf mille. Et ma mamie, je la vois tous les jours.",
+     "voir": "Karim et son grand nombre dans une bulle, à côté du petit 18"
+    },
+    {
+     "who": "hero",
+     "text": "Dix-huit fois, une par jour. Donc c'est dix-huit jours.",
+     "voir": "le sourire de Léo qui disparaît"
+    },
+    {
+     "who": "narr",
+     "text": "Peut-être que ce chiffre est bête. Alors j'ouvre le portail, je sors, je rentre, je ressors, je rentre.",
+     "voir": "Léo qui passe et repasse le portail ; un voisin et son chien qui le regardent"
+    },
+    {
+     "who": "narr",
+     "text": "18. Les faux départs, ça ne compte pas.",
+     "voir": "le 18, immobile"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu répares le portail ?",
+     "voir": "Mamie qui ouvre la fenêtre"
+    },
+    {
+     "who": "hero",
+     "text": "Oui ! Il… il grince !",
+     "voir": "Léo le secoue, il ne fait aucun bruit"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "dans dix-huit jours, quelque chose s'arrête, donc Léo cherche la date",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le lendemain, pendant qu'elle râpe ses carottes, je compte les jours sur le calendrier du frigo. Dix-sept cases plus loin, je tombe sur un dimanche, et il est entouré en rouge.",
+     "voir": "le doigt de Léo qui glisse de case en case ; le cercle rouge"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, il y a quoi, ce dimanche-là ?",
+     "voir": "la voix trop légère de Léo"
+    },
+    {
+     "who": "narr",
+     "text": "La râpe s'arrête.",
+     "voir": "les mains de Mamie immobiles au-dessus du bol"
+    },
+    {
+     "who": "mamie",
+     "text": "Le coiffeur.",
+     "voir": "Mamie, sans se retourner"
+    },
+    {
+     "who": "hero",
+     "text": "Un dimanche ?",
+     "voir": "Léo, les sourcils levés"
+    },
+    {
+     "who": "mamie",
+     "text": "C'est un très bon coiffeur.",
+     "voir": "la râpe qui repart, deux fois plus vite"
+    },
+    {
+     "who": "narr",
+     "text": "Elle ment. Et ma mamie, quand elle ment, elle râpe. Ce soir-là, on mange des carottes pour douze, et même Gérard n'en veut plus.",
+     "voir": "la montagne de carottes ; derrière la vitre, Gérard qui repousse un bout de carotte avec son bec"
+    }
+   ]
+  },
+  {
+   "set": "centre_sante",
+   "lien": "Mamie cache une date, donc Léo pense à une opération et va voir sa mère, infirmière",
+   "cast": {
+    "hero": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Une date qu'on cache, pour moi, c'est une opération. Donc je fonce voir maman, qui est infirmière.",
+     "voir": "le couloir du centre de santé ; maman, vingt ans de plus, un sandwich dans la poche de sa blouse"
+    },
+    {
+     "who": "hero",
+     "text": "Maman, Mamie est malade ?",
+     "voir": "Léo, essoufflé, qui bloque son chariot"
+    },
+    {
+     "who": "maman",
+     "text": "Pas que je sache. Pourquoi, elle t'a dit quelque chose ?",
+     "voir": "maman qui pose son plateau"
+    },
+    {
+     "who": "hero",
+     "text": "Tu l'as vue quand, toi ?",
+     "voir": "Léo, plus doucement"
+    },
+    {
+     "who": "maman",
+     "text": "Je devais l'appeler demain.",
+     "voir": "maman, tout bas, qui regarde sa montre comme si la réponse était dessus"
+    },
+    {
+     "who": "narr",
+     "text": "On regarde tous les deux le même carreau par terre.",
+     "voir": "leurs quatre chaussures et le carreau"
+    },
+    {
+     "who": "maman",
+     "text": "Elle ne viendra jamais se faire examiner. La dernière fois, elle est sortie par la fenêtre. Ou alors, il faudrait qu'elle gagne quelque chose. Elle adore gagner.",
+     "voir": "maman qui mime une petite dame qui enjambe ; puis son sourcil qui se lève"
+    }
+   ]
+  },
+  {
+   "set": "centre_sante",
+   "lien": "Mamie ne vient que si elle gagne, donc ils lui font gagner un bilan de santé",
+   "cast": {
+    "hero": "",
+    "maman": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "C'est comme ça que samedi, ma mamie arrive avec son beau manteau et un ticket de tombola. Premier prix : un bilan de santé complet.",
+     "voir": "Mamie qui montre son ticket à toute la salle d'attente"
+    },
+    {
+     "who": "mamie",
+     "text": "La voisine, elle a gagné un jambon.",
+     "voir": "Mamie, un peu déçue, qui s'assoit"
+    },
+    {
+     "who": "narr",
+     "text": "Moi, je me cache derrière le panneau avec les lettres, parce que si elle me voit, elle comprendra tout.",
+     "voir": "les chaussures de Léo qui dépassent sous le panneau, son œil dans le trou du O"
+    },
+    {
+     "who": "maman",
+     "text": "Lis-moi la dernière ligne, maman.",
+     "voir": "maman, une baguette à la main"
+    },
+    {
+     "who": "mamie",
+     "text": "Z, U, D. Et il y a un O qui cligne.",
+     "voir": "Mamie qui plisse les yeux ; l'œil dans le O"
+    },
+    {
+     "who": "narr",
+     "text": "Ensuite, elle pédale vingt minutes sur le vélo, en manteau, et elle demande s'il y a une côte.",
+     "voir": "Mamie tranquille sur le vélo, son sac sur le guidon"
+    },
+    {
+     "who": "mamie",
+     "text": "Il paraît que j'ai le cœur d'une femme de quarante ans. Et toujours pas de jambon.",
+     "voir": "Mamie qui annonce ses résultats à toute la salle ; Léo qui ferme les yeux derrière le panneau"
+    },
+    {
+     "who": "narr",
+     "text": "Donc elle n'est pas malade. Je devrais être soulagé, sauf qu'au-dessus de son beau manteau, il y a écrit 16.",
+     "voir": "Mamie qui s'éloigne dans le couloir, le 16"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "Léo a enfin son permis et vient le fêter, et la maison a changé",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le lundi, j'ai mon permis, au quatrième essai, parce que j'ai conduit comme s'il y avait un gâteau devant moi. Donc j'arrive en klaxonnant dans toute la rue, et ma mamie applaudit avec ses gants de cuisine. Au-dessus des gants, 14.",
+     "voir": "la petite voiture verte, les voisins aux fenêtres ; Mamie, ses gros gants, le 14"
+    },
+    {
+     "who": "narr",
+     "text": "Et c'est en posant mes clés que je remarque les cartons.",
+     "voir": "des cartons empilés au fond de la cuisine, un mur plus clair là où il y avait un cadre"
+    },
+    {
+     "who": "hero",
+     "text": "Tu fais quoi ?",
+     "voir": "Léo, un carton ouvert devant lui"
+    },
+    {
+     "who": "mamie",
+     "text": "Du tri.",
+     "voir": "Mamie qui emballe un verre dans du journal"
+    },
+    {
+     "who": "narr",
+     "text": "Elle a donné sa machine à coudre à la voisine. Et derrière chaque photo, elle a écrit un prénom. Sur celle où je souffle mes six bougies, il y a le mien.",
+     "voir": "la photo retournée, « Léo » au feutre"
+    },
+    {
+     "who": "narr",
+     "text": "Une date cachée. Des affaires qu'on donne. Je ne connais qu'une seule raison de faire ça, et je n'arrive pas à la dire.",
+     "voir": "Léo, la photo dans la main ; Mamie qui chantonne"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, si ça n'allait pas, tu me le dirais ?",
+     "voir": "Léo, sans oser la regarder"
+    },
+    {
+     "who": "mamie",
+     "text": "Bien sûr.",
+     "voir": "Mamie prend une carotte et se met à la râper"
+    },
+    {
+     "who": "narr",
+     "text": "Je voudrais insister, mais elle part chercher un carton en haut, et la troisième marche de l'escalier craque sous son pied. Je la rattrape par la manche.",
+     "voir": "la marche qui casse, la main de Léo sur son gilet, le carton qui dévale"
+    },
+    {
+     "who": "hero",
+     "text": "Je te la répare demain !",
+     "voir": "Léo, tout pâle"
+    },
+    {
+     "who": "mamie",
+     "text": "Certainement pas. Je l'enjambe depuis dix ans, elle et moi, on se connaît.",
+     "voir": "Mamie qui remet son gilet, vexée"
+    }
+   ]
+  },
+  {
+   "set": "chez_leo",
+   "lien": "elle n'est pas malade mais elle a failli tomber, donc Léo croit avoir compris le danger",
+   "cast": {
+    "hero": "",
+    "karim": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Alors je crois avoir trouvé. Quelqu'un en pleine forme, à qui il reste treize jours, c'est quelqu'un à qui il va arriver un accident.",
+     "voir": "le mur de Léo couvert d'un grand plan de la maison"
+    },
+    {
+     "who": "narr",
+     "text": "Avec Karim, on entoure en rouge tout ce qui peut la blesser là-bas. La marche, la prise qui pend, le tapis qui fait un pli. À minuit, on en a trente et un.",
+     "voir": "les cercles rouges qui se multiplient"
+    },
+    {
+     "who": "karim",
+     "text": "Le canard en plastique, il est dangereux comment ?",
+     "voir": "Karim, le nez sur le plan"
+    },
+    {
+     "who": "hero",
+     "text": "Elle marche dessus, elle glisse, elle part dans la baignoire.",
+     "voir": "Léo qui mime toute la scène"
+    },
+    {
+     "who": "karim",
+     "text": "Et le poêle ?",
+     "voir": "Karim, le feutre au-dessus du dessin du vieux poêle"
+    },
+    {
+     "who": "hero",
+     "text": "Non, lui, il est éteint depuis quatorze ans. Il y a Gérard dedans.",
+     "voir": "Léo qui lui retire le feutre des mains"
+    },
+    {
+     "who": "narr",
+     "text": "Et c'est le seul qu'on n'entoure pas.",
+     "voir": "le plan entier : trente et un cercles, et le petit poêle, avec un pigeon dessiné dessus, sans rien autour"
+    },
+    {
+     "who": "karim",
+     "text": "Sauf qu'elle veut pas que tu répares.",
+     "voir": "Karim qui s'assoit"
+    },
+    {
+     "who": "hero",
+     "text": "Le jour, non.",
+     "voir": "Léo, qui enfile un bonnet noir trop grand"
+    },
+    {
+     "who": "karim",
+     "text": "Donc on va cambrioler ta grand-mère.",
+     "voir": "Karim, la bouche ouverte"
+    },
+    {
+     "who": "hero",
+     "text": "À l'envers.",
+     "voir": "le bonnet qui lui tombe sur les yeux"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie_nuit",
+   "lien": "première nuit : ils entrent réparer la maison en cachette",
+   "cast": {
+    "hero": "",
+    "karim": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "La nuit, elle dort, donc ça ne compte pas comme une fois. À une heure du matin, on entre par la fenêtre de la cuisine. Je suis tout en noir. Karim aussi devait l'être, mais il n'a trouvé que son imperméable jaune.",
+     "voir": "la fenêtre qui s'ouvre ; Léo en noir, puis Karim, jaune fluo"
+    },
+    {
+     "who": "karim",
+     "text": "Il est noir à l'intérieur.",
+     "voir": "Karim qui retourne un pan de son imperméable"
+    },
+    {
+     "who": "narr",
+     "text": "L'ampoule est morte, alors je compte mes pas. Sept de la fenêtre à la table. Et je saute la lame qui grince.",
+     "voir": "les pieds de Léo dans le noir, une petite lampe entre les dents, le parquet"
+    },
+    {
+     "who": "narr",
+     "text": "On répare la marche et la prise. Au-dessus de nous, ma mamie ronfle comme un camion, et chaque fois que le camion s'arrête, on s'arrête aussi.",
+     "voir": "les gestes rapides ; eux deux figés, un pied en l'air ; le plafond qui vibre"
+    },
+    {
+     "who": "narr",
+     "text": "Le seul témoin, c'est Gérard. Il nous regarde par la vitre, et il a l'air très déçu.",
+     "voir": "Gérard sur le rebord, immobile, qui juge"
+    },
+    {
+     "who": "narr",
+     "text": "Avant de partir, je change l'ampoule. Et sur la table, il y a un reste de gâteau, sous une cloche.",
+     "voir": "l'ampoule neuve qui s'allume une seconde ; la cloche en verre"
+    },
+    {
+     "who": "karim",
+     "text": "On est des cambrioleurs. Il faut bien voler quelque chose.",
+     "voir": "Karim, une fourchette déjà à la main"
+    },
+    {
+     "who": "narr",
+     "text": "On mange une part chacun, debout dans le noir. Et sans y penser, j'aligne mes raisins sur le bord de l'assiette.",
+     "voir": "cinq raisins bien rangés ; l'assiette laissée sur la table"
+    }
+   ]
+  },
+  {
+   "set": "chez_leo",
+   "lien": "elle a découvert les réparations, donc elle appelle Léo",
+   "cast": {
+    "hero": "",
+    "karim": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "À huit heures, elle m'appelle, en vidéo. Comme d'habitude, elle tient le téléphone à l'envers, et je ne vois que son plafond.",
+     "voir": "Léo, les yeux cernés, de la colle dans les cheveux ; l'écran : un plafond et un bout de chignon"
+    },
+    {
+     "who": "mamie",
+     "text": "Mon grand, j'ai eu un cambrioleur cette nuit.",
+     "voir": "le plafond qui bouge",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "Quoi ? Et il t'a volé quoi ?",
+     "voir": "Léo, qui joue très mal la surprise"
+    },
+    {
+     "who": "mamie",
+     "text": "Du gâteau. Et il m'a réparé la marche.",
+     "voir": "Karim, derrière Léo, le pouce levé",
+     "off": true
+    },
+    {
+     "who": "hero",
+     "text": "T'as appelé la police ?",
+     "voir": "le sourire de Léo qui se bloque"
+    },
+    {
+     "who": "mamie",
+     "text": "Pour leur dire quoi ? J'ai encore la gouttière qui fuit.",
+     "voir": "la tête de Léo, puis celle de Karim",
+     "off": true
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie_nuit",
+   "lien": "elle n'a pas prévenu la police, donc ils reviennent chaque nuit",
+   "cast": {
+    "hero": "",
+    "karim": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Du coup, on revient. La deuxième nuit, sur la table, il y a une thermos de café et un mot : « Fermez bien la fenêtre en partant, il y a des courants d'air. »",
+     "voir": "le mot écrit au gros feutre, la thermos"
+    },
+    {
+     "who": "karim",
+     "text": "Il y a deux tasses.",
+     "voir": "Karim, qui montre les tasses sans les toucher"
+    },
+    {
+     "who": "narr",
+     "text": "La troisième nuit, ce n'est plus un mot, c'est une liste. Et la quatrième, le gâteau n'a plus de raisins.",
+     "voir": "la liste qui se déplie jusqu'au sol ; une part de gâteau toute lisse"
+    },
+    {
+     "who": "karim",
+     "text": "Bizarre. Hier, il y en avait.",
+     "voir": "Karim qui retourne sa part"
+    },
+    {
+     "who": "hero",
+     "text": "Elle a dû finir le paquet.",
+     "voir": "Léo, la tête sous l'évier"
+    },
+    {
+     "who": "narr",
+     "text": "Il y a une seule chose que je n'arrive pas à réparer, c'est l'ampoule au-dessus de la table. Quand je dîne avec elle, elle marche. Quand je reviens la nuit, elle est morte. Je l'ai déjà changée quatre fois.",
+     "voir": "quatre ampoules alignées à côté de l'évier"
+    },
+    {
+     "who": "narr",
+     "text": "Karim en ramène une chez lui, par curiosité. Il la visse dans sa lampe, et elle s'allume.",
+     "voir": "Karim dans sa chambre, ébloui"
+    },
+    {
+     "who": "karim",
+     "text": "Elle est pas morte, ton ampoule.",
+     "voir": "Karim au téléphone, l'ampoule allumée devant lui"
+    },
+    {
+     "who": "hero",
+     "text": "Alors c'est dans le mur.",
+     "voir": "Léo, l'oreille collée au mur de la cuisine, qui tapote ; Gérard, dehors, l'oreille collée à la vitre"
+    }
+   ]
+  },
+  {
+   "set": "couloir_mamie",
+   "lien": "cinquième nuit : Mamie se lève, et Léo n'est pas encore ressorti",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Et la cinquième nuit, une lumière s'allume en haut de l'escalier. Karim saute par la fenêtre, et moi, je suis coincé dans le couloir.",
+     "voir": "la lumière en haut des marches ; l'imperméable jaune qui disparaît"
+    },
+    {
+     "who": "narr",
+     "text": "J'ai une seconde. Alors je me colle au mur, je lève les deux bras, et je fais le portemanteau.",
+     "voir": "Léo, raide, les bras en l'air, un chapeau dans chaque main"
+    },
+    {
+     "who": "narr",
+     "text": "Ma mamie descend, sans rater une marche. Elle s'arrête devant moi. Elle enlève son gilet, et elle me l'accroche sur le bras.",
+     "voir": "le gilet qui se pose, l'œil de Léo qui tremble"
+    },
+    {
+     "who": "narr",
+     "text": "Elle reste là un petit moment, dans le noir, comme quelqu'un qui écoute.",
+     "voir": "Mamie de profil, tranquille"
+    },
+    {
+     "who": "mamie",
+     "text": "C'est quand même mieux, une maison où ça fait du bruit.",
+     "voir": "Mamie, au mur"
+    },
+    {
+     "who": "narr",
+     "text": "Puis elle va boire son verre d'eau, et elle remonte se coucher. Je reste dix minutes sans bouger, avec le gilet sur le bras. Il sent la lessive et la cannelle.",
+     "voir": "Léo seul dans le couloir, le nez dans la laine"
+    }
+   ]
+  },
+  {
+   "set": "rue_mamie",
+   "lien": "tout est réparé, donc Léo attend que le chiffre remonte",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le dimanche, les trente et un cercles sont barrés. Il ne reste plus rien de dangereux dans cette maison, à part Gérard quand on touche à son pain.",
+     "voir": "le plan, trente et une croix vertes ; Gérard qui pince un doigt de Karim"
+    },
+    {
+     "who": "narr",
+     "text": "Donc j'arrive chez elle à midi, je lève la tête, et je souris d'avance.",
+     "voir": "Léo au portail, un bouquet dans la main"
+    },
+    {
+     "who": "narr",
+     "text": "8. Exactement ce qu'il aurait affiché si je n'avais rien fait.",
+     "voir": "Mamie qui ouvre la porte, le 8"
+    },
+    {
+     "who": "mamie",
+     "text": "Eh bien, entre ! Tu fais une tête, on dirait que t'as pas dormi.",
+     "voir": "Mamie qui lui enlève une trace de peinture sur la joue"
+    },
+    {
+     "who": "narr",
+     "text": "Et derrière elle, dans le couloir, il y a deux fois plus de cartons que la semaine dernière.",
+     "voir": "les murs nus, les cartons jusqu'au plafond"
+    }
+   ]
+  },
+  {
+   "set": "cellier_mamie",
+   "lien": "Léo n'a plus d'idée, donc il revient la nuit chercher ce que Mamie lui cache",
+   "cast": {
+    "hero": "",
+    "karim": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Cette nuit-là, je ne viens rien réparer. Je cherche ce qu'elle me cache. Et la seule pièce que je n'ai jamais ouverte, c'est le cellier.",
+     "voir": "Léo devant une petite porte au fond de la cuisine, la lampe à la main"
+    },
+    {
+     "who": "narr",
+     "text": "Il n'y a qu'un grand congélateur. Je soulève le couvercle, et dedans, il y a des gâteaux. Le même gâteau, partout, bien emballé.",
+     "voir": "la lumière bleue sur le visage de Léo ; des rangées de paquets ronds"
+    },
+    {
+     "who": "karim",
+     "text": "Elle ouvre une boulangerie ?",
+     "voir": "Karim, par-dessus son épaule"
+    },
+    {
+     "who": "narr",
+     "text": "Sur chaque paquet, il y a une étiquette, avec une date et mon prénom. Le 8 mars. Le 15 mars. Le 22 mars. Que des dimanches.",
+     "voir": "les doigts de Léo qui frottent le givre ; les étiquettes, une par une"
+    },
+    {
+     "who": "narr",
+     "text": "Je sors mon téléphone, et je remonte mes messages. Le 8 mars, j'ai écrit « dimanche prochain, promis ». Le 15 aussi. Le 22 aussi.",
+     "voir": "l'écran à côté du paquet, la même date"
+    },
+    {
+     "who": "narr",
+     "text": "Tous les dimanches, elle avait fait le gâteau.",
+     "voir": "Léo, accroupi, un paquet sur les genoux"
+    },
+    {
+     "who": "karim",
+     "text": "Il y en a cinquante-deux.",
+     "voir": "Karim, qui a compté, et qui ne rigole plus"
+    },
+    {
+     "who": "narr",
+     "text": "Sur le dessus, il y en a un tout neuf. L'étiquette n'a pas de date. Elle dit : « Sans raisins, pour mon cambrioleur. »",
+     "voir": "la petite étiquette, l'écriture au feutre"
+    },
+    {
+     "who": "hero",
+     "text": "Elle sait que c'est moi.",
+     "voir": "Léo, la voix cassée"
+    },
+    {
+     "who": "narr",
+     "text": "Je voudrais refermer, mais il y a une feuille coincée sous le couvercle, pliée en quatre. C'est la facture d'un camion de déménagement. Pour le lendemain du cercle rouge.",
+     "voir": "la feuille dépliée, la date, le dessin d'un petit camion"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "Léo sait qu'elle déménage et elle sait qu'il est le cambrioleur, donc ils parlent enfin",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Alors je ne rentre pas chez moi. Quand elle descend à six heures, je suis assis à la table, et j'ai mis deux assiettes.",
+     "voir": "l'aube par la fenêtre ; Léo, ses habits noirs, le gâteau sans raisins au milieu"
+    },
+    {
+     "who": "mamie",
+     "text": "Tiens. Mon cambrioleur a oublié de partir.",
+     "voir": "Mamie en robe de chambre, une main sur la rampe"
+    },
+    {
+     "who": "hero",
+     "text": "Tu t'en vas où ?",
+     "voir": "Léo pousse la feuille vers elle"
+    },
+    {
+     "who": "narr",
+     "text": "Elle ne râpe rien. Elle s'assoit.",
+     "voir": "Mamie qui tire la chaise, les mains à plat sur la table"
+    },
+    {
+     "who": "mamie",
+     "text": "Chez ma sœur Odette, au bord de la mer. J'ai rendu la maison au propriétaire. Le gaz s'arrête dimanche à minuit, et le camion passe lundi à huit heures.",
+     "voir": "Mamie qui lisse la feuille"
+    },
+    {
+     "who": "hero",
+     "text": "Mais t'adores cette maison !",
+     "voir": "Léo, les deux mains sur la table"
+    },
+    {
+     "who": "mamie",
+     "text": "Elle est grande. Le soir, je mets la radio dans la chambre d'à côté, pour que ça parle.",
+     "voir": "Mamie, simplement, comme on parle du temps"
+    },
+    {
+     "who": "narr",
+     "text": "Je regarde la radio. Je croyais qu'elle l'écoutait.",
+     "voir": "la petite radio au bout du couloir, posée devant une porte vide"
+    },
+    {
+     "who": "hero",
+     "text": "Pourquoi tu me l'as pas dit ?",
+     "voir": "Léo, presque sans voix"
+    },
+    {
+     "who": "mamie",
+     "text": "J'allais le faire, ce dimanche-là. Et puis t'es revenu faire la vaisselle. Après, tu venais tous les jours, et t'avais l'air content. Je voulais pas que tu viennes pour me dire au revoir.",
+     "voir": "Mamie qui coupe le gâteau, la plus grosse part pour Léo"
+    },
+    {
+     "who": "narr",
+     "text": "Je cherche quelque chose à répondre, et il n'y a rien. Alors je mange. C'est le meilleur gâteau de ma vie, et je n'arrive pas à l'avaler.",
+     "voir": "la fourchette, les yeux brillants de Léo ; Mamie qui lui sert du lait comme à un enfant"
+    }
+   ]
+  },
+  {
+   "set": "rue_mamie",
+   "lien": "Léo connaît enfin la date et la raison, donc il a une solution",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Donc c'était ça, le chiffre. Elle part. Et contre un déménagement, il existe un truc très simple, ça s'appelle un train.",
+     "voir": "Léo qui sort en courant avec son téléphone"
+    },
+    {
+     "who": "narr",
+     "text": "J'achète un billet pour chaque week-end jusqu'à l'été. Ça me coûte tout ce que j'avais mis de côté. Je n'ai rien promis, cette fois. J'ai payé.",
+     "voir": "l'écran : vingt billets l'un sous l'autre ; son compte qui tombe à onze euros"
+    },
+    {
+     "who": "narr",
+     "text": "Je lui montre les billets, elle me serre contre elle. Et par-dessus son épaule, je lève les yeux pour voir le chiffre exploser.",
+     "voir": "Mamie, les bras autour de Léo, sa tête qui dépasse"
+    },
+    {
+     "who": "narr",
+     "text": "7.",
+     "voir": "le 7, immobile"
+    },
+    {
+     "who": "hero",
+     "text": "Non. Non, j'ai les billets.",
+     "voir": "Léo, le visage qui se vide ; elle ne voit rien"
+    },
+    {
+     "who": "narr",
+     "text": "J'irais la voir à pied, s'il le fallait. Et il ne reste que sept fois. Donc ce n'est pas le déménagement.",
+     "voir": "les yeux grands ouverts de Léo par-dessus son épaule"
+    },
+    {
+     "who": "narr",
+     "text": "Ça veut dire que dimanche, avant même que le camion arrive, il va se passer autre chose.",
+     "voir": "le calendrier du frigo par la fenêtre, le cercle rouge"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "Léo ne sait pas ce qui va arriver, donc il essaie de le lui dire, puis il ne la quitte plus",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "hero",
+     "text": "Mamie, faut que je te dise. Les chiffres, quand j'étais petit…",
+     "voir": "Léo qui se lance, debout au milieu des cartons"
+    },
+    {
+     "who": "mamie",
+     "text": "Mange, ça refroidit.",
+     "voir": "Mamie qui pose l'assiette devant lui, un peu trop vite"
+    },
+    {
+     "who": "narr",
+     "text": "Elle l'a dit doucement, mais comme on ferme une porte. Et le lendemain, elle porte un chapeau à table.",
+     "voir": "Mamie avec un grand chapeau de paille au-dessus de sa soupe"
+    },
+    {
+     "who": "hero",
+     "text": "C'est quoi, ce chapeau ?",
+     "voir": "Léo, la cuillère arrêtée"
+    },
+    {
+     "who": "mamie",
+     "text": "Il fait frais.",
+     "voir": "le 6 qui flotte tranquillement au-dessus du chapeau"
+    },
+    {
+     "who": "narr",
+     "text": "Alors j'arrête de demander, et j'en profite. Le mardi, elle m'apprend le gâteau, et je mets du sel. Le mercredi, on emmène la petite voiture verte voir la mer, juste pour vérifier si elle est bien.",
+     "voir": "la pâte qui déborde ; la petite voiture devant une plage grise, eux deux avec des frites"
+    },
+    {
+     "who": "mamie",
+     "text": "Elle est un peu grande aussi, celle-là.",
+     "voir": "Mamie devant la mer, son chapeau tenu à deux mains"
+    },
+    {
+     "who": "narr",
+     "text": "Le jeudi, Karim vient dîner, et elle l'appelle « l'autre cambrioleur ». Le vendredi, maman passe pour cinq minutes, et elle repart à minuit.",
+     "voir": "la petite table pleine, l'imperméable jaune sur une chaise ; maman qui rit"
+    },
+    {
+     "who": "narr",
+     "text": "5. 4. 3. C'est la plus belle semaine de ma vie, et toutes les nuits, je vérifie encore les prises, sous l'ampoule toujours morte.",
+     "voir": "les rires, puis Léo à quatre pattes sous un meuble, une lampe entre les dents"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "c'est la veille du dernier jour, et la maison se vide",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le samedi, il ne reste presque plus rien dans la cuisine, à part la table, deux fauteuils, quinze cartons devant la porte, et le vieux poêle, trop lourd pour le camion.",
+     "voir": "la cuisine nue, les traces des cadres sur les murs"
+    },
+    {
+     "who": "narr",
+     "text": "Et sur le rebord de la fenêtre, les miettes d'hier sont toujours là.",
+     "voir": "les miettes, que personne n'a touchées"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu vois, même Gérard a déménagé.",
+     "voir": "Mamie, la tête près du conduit silencieux"
+    },
+    {
+     "who": "narr",
+     "text": "Elle le dit en rigolant. Mais elle laisse la fenêtre entrouverte jusqu'au soir, au cas où.",
+     "voir": "Mamie de dos, un châle sur les épaules, la fenêtre et le ciel vide"
+    },
+    {
+     "who": "narr",
+     "text": "Au portail, je me retourne. Il reste 1.",
+     "voir": "Mamie à la fenêtre de sa cuisine vide, le 1"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "il ne reste qu'une fois, donc Léo décide de ne plus la quitter",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le chiffre baisse quand on se quitte. Donc le dimanche, j'arrive à sept heures du matin, avec mon oreiller, et j'ai décidé de ne pas la quitter du tout.",
+     "voir": "Léo au portail, l'oreiller sous le bras, l'air très décidé"
+    },
+    {
+     "who": "narr",
+     "text": "Je la suis au jardin. Je la suis au garage. Je la suis chez la voisine, qui rend la machine à coudre parce qu'elle fait trop de bruit.",
+     "voir": "Mamie qui marche, Léo collé derrière elle, trois fois"
+    },
+    {
+     "who": "mamie",
+     "text": "Là, je vais aux toilettes.",
+     "voir": "Mamie qui s'arrête net, la main sur une porte"
+    },
+    {
+     "who": "hero",
+     "text": "Je t'attends. Tu peux chanter ?",
+     "voir": "Léo, assis par terre devant la porte"
+    },
+    {
+     "who": "narr",
+     "text": "Elle chante. Très faux, et très longtemps, exprès.",
+     "voir": "la porte fermée, Léo qui sourit malgré lui"
+    },
+    {
+     "who": "narr",
+     "text": "À midi, 1. À dix-huit heures, 1. J'ai rangé les couteaux, et goûté sa soupe avant elle.",
+     "voir": "les heures qui passent sur la pendule ; Léo qui goûte, très concentré"
+    },
+    {
+     "who": "narr",
+     "text": "À minuit, je regarde l'aiguille passer de l'autre côté. Le dimanche entouré en rouge est fini. Il ne s'est rien passé.",
+     "voir": "les aiguilles, le souffle retenu de Léo, le calendrier"
+    },
+    {
+     "who": "mamie",
+     "text": "Tu vois. Le coiffeur est pas venu.",
+     "voir": "Mamie dans son fauteuil, une couverture sur les genoux"
+    },
+    {
+     "who": "narr",
+     "text": "Je rigole, et je me rends compte que ça fait trois semaines que je n'ai pas respiré. Le gaz vient de s'arrêter, et les radiateurs avec, alors il fait très froid. Je ferme les yeux, juste une minute.",
+     "voir": "la buée ; le radiateur qui se tait ; Léo recroquevillé dans l'autre fauteuil"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie_nuit",
+   "lien": "Léo s'est endormi dans la maison froide, à côté d'elle",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Quand j'ouvre les yeux, il est quatre heures du matin, j'ai son gilet sur les épaules, et il fait bon.",
+     "voir": "la cuisine dans une lumière orange ; le gilet sur Léo"
+    },
+    {
+     "who": "narr",
+     "text": "Je referme les yeux. J'ai la tête lourde, et il fait vraiment bon.",
+     "voir": "le visage paisible de Léo"
+    },
+    {
+     "who": "narr",
+     "text": "Et là, j'entends trois petits coups contre la vitre.",
+     "voir": "un bec sur la fenêtre, dehors, dans le noir"
+    },
+    {
+     "who": "narr",
+     "text": "C'est Gérard. Il est sur le rebord, tout gonflé, et il me regarde comme si je lui avais pris sa chambre.",
+     "voir": "le gros pigeon indigné derrière la vitre"
+    },
+    {
+     "who": "hero",
+     "text": "Qu'est-ce que tu fais dehors, toi ?",
+     "voir": "Léo, la voix pâteuse"
+    },
+    {
+     "who": "narr",
+     "text": "S'il est revenu, c'est que son nid est toujours là-haut, dans la cheminée. Et les radiateurs sont coupés. Alors pourquoi il fait bon ?",
+     "voir": "le regard de Léo qui glisse lentement de la fenêtre vers la lumière orange"
+    },
+    {
+     "who": "narr",
+     "text": "Dans le coin de la cuisine, le vieux poêle est allumé.",
+     "voir": "le poêle en fonte, la braise derrière la petite vitre"
+    },
+    {
+     "who": "narr",
+     "text": "Je dormais, j'avais froid, et elle croyait Gérard parti. Elle l'a allumé pour moi.",
+     "voir": "Mamie dans son fauteuil, la boîte d'allumettes sur les genoux, qui a l'air de dormir"
+    },
+    {
+     "who": "narr",
+     "text": "Le nid bouche la cheminée, donc le poêle remplit la pièce d'un gaz qu'on ne voit pas et qu'on ne sent pas.",
+     "voir": "la cheminée vue en coupe : le nid, l'air qui ne sort plus et redescend"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie ?",
+     "voir": "Léo, qui se lève trop vite et se rattrape au fauteuil"
+    },
+    {
+     "who": "narr",
+     "text": "Elle dort, et elle ne répond pas. Au-dessus de sa tête, le 1 s'éteint, se rallume, s'éteint, comme une ampoule qui va lâcher.",
+     "voir": "Mamie paisible ; le 1 qui clignote"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie_nuit",
+   "lien": "le poêle les endort, donc Léo doit la sortir",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Mes jambes ne me tiennent pas. La pièce tourne, je ne vois presque plus rien, et la porte est derrière quinze cartons qui attendent le camion.",
+     "voir": "l'image floue qui penche ; les genoux de Léo par terre ; les cartons devant la porte"
+    },
+    {
+     "who": "narr",
+     "text": "Mais cette cuisine, je l'ai traversée toutes les nuits dans le noir. Sept pas de la table à la fenêtre.",
+     "voir": "les mains de Léo à plat sur le parquet, son regard qui se fixe"
+    },
+    {
+     "who": "narr",
+     "text": "Un. Deux. Trois. Je saute la lame qui grince, sans même y penser. Six. Sept. Et ma main tombe sur la poignée que j'ai réparée moi-même.",
+     "voir": "les mains et les genoux dans le noir ; la lame ; les doigts sur la poignée"
+    },
+    {
+     "who": "narr",
+     "text": "La fenêtre s'ouvre du premier coup. L'air glacé entre d'un coup, et Gérard me passe au-dessus de la tête.",
+     "voir": "la fenêtre grande ouverte, la nuit bleue, le pigeon qui s'envole"
+    },
+    {
+     "who": "narr",
+     "text": "Je respire un grand coup, je bloque, et j'y retourne. Je passe un bras sous ses genoux, un bras derrière son dos. Elle ne pèse rien.",
+     "voir": "Léo qui replonge dans la lumière orange ; Mamie dans ses bras"
+    },
+    {
+     "who": "narr",
+     "text": "J'ai envie de courir, mais mes jambes tremblent, et si je tombe, je ne me relèverai pas.",
+     "voir": "les pieds de Léo qui vacillent"
+    },
+    {
+     "who": "narr",
+     "text": "Alors je pense au gâteau sur le tableau de bord, et j'y vais tout doucement, comme quand on tient à quelque chose.",
+     "voir": "les pas lents, la tête de Mamie contre son épaule, rien ne glisse"
+    },
+    {
+     "who": "narr",
+     "text": "Je cherche le mur pour me guider, mon coude touche l'interrupteur, et au-dessus de la table, l'ampoule s'allume.",
+     "voir": "le clic ; la lumière franche, d'un coup, sur toute la cuisine"
+    },
+    {
+     "who": "narr",
+     "text": "La nuit, elle n'avait jamais marché. Et cette nuit, je vois la fenêtre.",
+     "voir": "la fenêtre bien éclairée, à deux pas, et eux deux qui la passent"
+    }
+   ]
+  },
+  {
+   "set": "jardin_mamie",
+   "lien": "Léo l'a sortie par la fenêtre, et elle ne se réveille pas",
+   "cast": {
+    "hero": "",
+    "mamie": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Je la pose dans l'herbe, j'appelle les pompiers, et je lui remets son gilet sur les épaules.",
+     "voir": "le jardin blanc de givre ; Léo à genoux, le téléphone par terre sur haut-parleur"
+    },
+    {
+     "who": "narr",
+     "text": "Je ne regarde pas au-dessus de sa tête. J'ai huit ans, je suis sous la table, et je ne veux pas savoir.",
+     "voir": "Léo qui cherche sa visière sur son front et ne trouve que ses cheveux ; une lueur rouge hors de l'image"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, j'ai pas fini mon assiette. Allez. Ça refroidit.",
+     "voir": "Léo, le front contre ses doigts"
+    },
+    {
+     "who": "narr",
+     "text": "Au loin, j'entends la sirène. Et dans ma main, un doigt bouge.",
+     "voir": "la rue au loin, une lumière bleue ; le petit doigt de Mamie"
+    },
+    {
+     "who": "mamie",
+     "text": "T'as laissé la fenêtre ouverte. Il y a des courants d'air.",
+     "voir": "Mamie, les yeux à peine ouverts"
+    },
+    {
+     "who": "narr",
+     "text": "Je ris, et je pleure en même temps, tellement fort que les voisins allument. Et là seulement, je lève les yeux.",
+     "voir": "les fenêtres de la rue qui s'allument une à une ; le visage de Léo qui se lève"
+    },
+    {
+     "who": "narr",
+     "text": "Le 1 est toujours là. Il hésite. Et puis il devient 2.",
+     "voir": "le 1, longtemps ; puis le 2, tout simple, dans la nuit"
+    }
+   ]
+  },
+  {
+   "set": "centre_sante",
+   "lien": "les pompiers les ont soignés, et il reste une question",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le matin, on est dans la même chambre. Le pompier a été très clair : une cheminée, ça se fait ramoner avant d'allumer. Il l'a répété trois fois, en regardant ma mamie.",
+     "voir": "deux lits côte à côte ; le pompier, trois doigts levés"
+    },
+    {
+     "who": "narr",
+     "text": "Maman est assise entre nos deux lits. Elle a une main sur chacun, et sa montre est posée sur la table de nuit.",
+     "voir": "maman, ses deux mains ; la montre, à l'envers"
+    },
+    {
+     "who": "maman",
+     "text": "Tu les vois toujours, les chiffres. Hein ?",
+     "voir": "maman, sans le regarder"
+    },
+    {
+     "who": "hero",
+     "text": "Oui.",
+     "voir": "Léo, tout bas"
+    },
+    {
+     "who": "maman",
+     "text": "T'aurais dû me le dire.",
+     "voir": "maman qui serre sa main"
+    },
+    {
+     "who": "hero",
+     "text": "T'avais les yeux rouges, dans la voiture.",
+     "voir": "Léo ; flash très court : le rétroviseur, le petit siège"
+    },
+    {
+     "who": "narr",
+     "text": "Elle se lève, elle va regarder par la fenêtre, et elle y reste un bon moment. Alors je me tourne vers l'autre lit.",
+     "voir": "maman de dos, l'épaule qui tremble"
+    },
+    {
+     "who": "hero",
+     "text": "Mamie, il avait quoi, le mur ? L'ampoule, elle marche, maintenant.",
+     "voir": "Léo, la tête sur l'oreiller"
+    },
+    {
+     "who": "mamie",
+     "text": "Il avait rien, le mur. La première était morte. Les autres, je les dévissais.",
+     "voir": "Mamie, qui regarde le plafond"
+    },
+    {
+     "who": "hero",
+     "text": "Mais pourquoi ?",
+     "voir": "Léo, assis d'un coup"
+    },
+    {
+     "who": "mamie",
+     "text": "Si elle marchait, t'avais plus de raison de revenir.",
+     "voir": "Mamie qui lisse son drap"
+    },
+    {
+     "who": "hero",
+     "text": "Et cette nuit ?",
+     "voir": "Léo, tout doucement ; flash : la cuisine éclairée d'un coup, la fenêtre"
+    },
+    {
+     "who": "mamie",
+     "text": "Cette nuit, t'étais déjà là.",
+     "voir": "Mamie tourne la tête vers lui"
+    }
+   ]
+  },
+  {
+   "set": "rue_mamie",
+   "lien": "Mamie va mieux, mais la maison est rendue et le camion est là",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "karim": "",
+    "proprio": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Il reste un problème. Quand on rentre, le camion attend devant le portail, avec tous les cartons dedans, et le propriétaire est là pour récupérer les clés.",
+     "voir": "le camion plein, un monsieur en costume ; la petite voiture verte qui arrive très doucement"
+    },
+    {
+     "who": "proprio",
+     "text": "Je suis embêté, madame. Je n'ai toujours personne pour la reprendre. Quatre chambres, plus personne ne veut ça.",
+     "voir": "le propriétaire, les bras ballants devant la maison"
+    },
+    {
+     "who": "narr",
+     "text": "Je regarde la maison. Je regarde Karim, qui est venu en imperméable jaune pour porter les cartons. Et on pense exactement à la même chose.",
+     "voir": "Léo, Karim, leurs têtes qui se tournent en même temps"
+    },
+    {
+     "who": "karim",
+     "text": "Il y a un garage ?",
+     "voir": "Karim, plein d'espoir"
+    },
+    {
+     "who": "hero",
+     "text": "Avec une vraie voiture dedans.",
+     "voir": "Léo, qui lance les clés de la voiture verte"
+    },
+    {
+     "who": "narr",
+     "text": "Alors je prends le stylo du propriétaire, je signe, je passe la feuille à Karim, qui signe aussi. Et on tend le stylo à ma mamie.",
+     "voir": "la feuille sur le capot de la voiture, deux signatures"
+    },
+    {
+     "who": "hero",
+     "text": "On cherche une troisième coloc. Il faut aimer le bruit.",
+     "voir": "Léo, le stylo tendu"
+    },
+    {
+     "who": "mamie",
+     "text": "Et mon camion ?",
+     "voir": "Mamie, qui regarde le camion, puis eux deux"
+    },
+    {
+     "who": "narr",
+     "text": "Le déménageur soupire, il ouvre les portes, et il ressort le premier carton.",
+     "voir": "le déménageur, vaincu ; le carton « CUISINE » qui rentre dans la maison"
+    }
+   ]
+  },
+  {
+   "set": "cuisine_mamie",
+   "lien": "ils habitent ensemble, et c'est dimanche",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "karim": "",
+    "maman": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Le dimanche suivant, il y a quatre assiettes sur la table, la cheminée est ramonée, et Gérard a une boîte à lui, sur le rebord de la fenêtre, avec son nom dessus.",
+     "voir": "la cuisine pleine de cadres, de bruit et de vapeur ; Gérard dans sa boîte, très fier"
+    },
+    {
+     "who": "narr",
+     "text": "En dessert, on attaque le congélateur. Cinquante-deux gâteaux, un par dimanche, on en a pour un an.",
+     "voir": "le gâteau du 8 mars au milieu de la table, l'étiquette encore collée"
+    },
+    {
+     "who": "narr",
+     "text": "J'aligne mes raisins sur le bord. Et en face, ma mamie tend le bras, et elle me les mange un par un, sans regarder.",
+     "voir": "les raisins ; la main de Mamie qui les prend"
+    },
+    {
+     "who": "narr",
+     "text": "Alors je lève les yeux, juste une fois, pour voir où en est le chiffre.",
+     "voir": "le regard de Léo qui monte lentement"
+    },
+    {
+     "who": "mamie",
+     "text": "Arrête de regarder au-dessus de ma tête.",
+     "voir": "Mamie, sans lever le nez de son assiette"
+    },
+    {
+     "who": "hero",
+     "text": "Tu m'as toujours cru, toi. Pourquoi ?",
+     "voir": "Léo, la fourchette en l'air, comme au premier plan"
+    },
+    {
+     "who": "mamie",
+     "text": "À ton avis, il portait une casquette à table pour quoi, ton grand-père ?",
+     "voir": "Mamie regarde la vieille casquette marron, accrochée au clou"
+    },
+    {
+     "who": "narr",
+     "text": "Je regarde la casquette. Et je revois le portail.",
+     "voir": "la casquette ; Papi à genoux, le regard juste au-dessus des cheveux de Léo"
+    },
+    {
+     "who": "narr",
+     "text": "Il ne regardait pas mes cheveux. Il lisait.",
+     "voir": "le même plan qu'à huit ans, vu cette fois par Papi : au-dessus du petit Léo, un 1 ; puis le long câlin"
+    },
+    {
+     "who": "hero",
+     "text": "Il savait que c'était la dernière fois.",
+     "voir": "Léo, qui n'arrive plus à avaler"
+    },
+    {
+     "who": "mamie",
+     "text": "Il est rentré sans sa casquette. Il m'a dit : « C'est le petit qui l'a, maintenant. » Et il a fait la vaisselle. Il a rien cassé.",
+     "voir": "Mamie, qui sourit et qui a les yeux mouillés ; Papi devant l'évier, un verre intact dans les mains"
+    },
+    {
+     "who": "hero",
+     "text": "Et toi, t'étais à combien, pour lui ?",
+     "voir": "Léo, tout bas"
+    },
+    {
+     "who": "mamie",
+     "text": "Il a jamais voulu me le dire. Il me disait : mange, ça refroidit.",
+     "voir": "Mamie, qui pousse l'assiette vers Léo"
+    },
+    {
+     "who": "narr",
+     "text": "Alors je ne regarde pas. Je mange, et c'est encore chaud.",
+     "voir": "Léo, le visage baissé, la vapeur ; une lueur rouge hors de l'image"
+    },
+    {
+     "who": "narr",
+     "text": "Et à ce moment-là, quelqu'un sonne à la porte.",
+     "voir": "toutes les têtes qui se tournent, la bouche pleine ; Gérard aussi"
+    }
+   ]
+  },
+  {
+   "set": "rue_mamie",
+   "lien": "quelqu'un sonne pendant le repas de dimanche",
+   "cast": {
+    "hero": "",
+    "mamie": "",
+    "odette": ""
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "Sur le pas de la porte, il y a une petite dame avec un chapeau de paille, trois valises et un perroquet.",
+     "voir": "Odette, le même visage que Mamie, le même chapeau, un perroquet sur l'épaule"
+    },
+    {
+     "who": "odette",
+     "text": "Ça fait une semaine que je t'attends sur le quai de la gare !",
+     "voir": "Odette, furieuse, les poings sur les hanches"
+    },
+    {
+     "who": "mamie",
+     "text": "J'ai oublié d'appeler Odette.",
+     "voir": "Mamie, la main devant la bouche"
+    },
+    {
+     "who": "odette",
+     "text": "Puisque tu viens pas, je viens. C'est laquelle, ma chambre ?",
+     "voir": "Odette qui entre, ses valises dans les bras de Léo"
+    },
+    {
+     "who": "narr",
+     "text": "Au-dessus de son chapeau, il y a écrit 6 000. Alors je vais chercher une cinquième assiette.",
+     "voir": "le nombre énorme qui se cogne au cadre de la porte ; Gérard et le perroquet qui se regardent ; Léo qui ouvre le placard"
+    }
+   ]
+  }
+ ],
+ "narration": "Léo, 22 ans, raconte en « je » (choix de Bryan, 31/12). Enfance au passé, 22 ans au présent.",
+ "a_verifier_au_rendu": [
+  "Le chiffre de Mamie n'est jamais montré quand Léo est petit, ni dans la dernière scène.",
+  "Le poêle est éteint et couvert de photos dans toutes les scènes avant la dernière nuit.",
+  "La scène 0 et la scène « Pas de casquette à table » ont le même plan sur le 3.",
+  "Le gaz n'est jamais montré comme une agonie : elle a l'air de dormir, il a la tête lourde et la vue floue."
+ ]
+}
