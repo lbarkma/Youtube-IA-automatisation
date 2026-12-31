@@ -54,7 +54,10 @@ def nouveau_corps(video: dict, maj: dict) -> dict:
         raise SystemExit("Tags trop longs : 500 caractères au plus.")
     corps = {"id": video["id"], "snippet": snippet}
     if maj.get("localizations"):
-        corps["localizations"] = {**video.get("localizations", {}), **maj["localizations"]}
+        en_ligne, neuf = video.get("localizations", {}), dict(maj["localizations"])
+        if "en" in neuf and "en-US" in en_ligne:   # copie ajoutée par YouTube avec le doublage auto : elle garderait l'ancien titre (31/12)
+            neuf.setdefault("en-US", neuf["en"])
+        corps["localizations"] = {**en_ligne, **neuf}
     return corps
 
 

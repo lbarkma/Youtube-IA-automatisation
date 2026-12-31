@@ -30,3 +30,9 @@ def test_titre_change_seulement_si_demande():
     assert nouveau_corps(EN_LIGNE, dict(title="Nouveau"))["snippet"]["title"] == "Nouveau"
     with pytest.raises(SystemExit):
         nouveau_corps(EN_LIGNE, dict(title="x" * 101))
+
+
+def test_anglais_des_etats_unis_suit_l_anglais():
+    en_ligne = dict(EN_LIGNE, localizations={"en-US": dict(title="vieux", description="v")})
+    neuf = dict(title="T2", description="d2")
+    assert nouveau_corps(en_ligne, dict(localizations=dict(en=neuf)))["localizations"]["en-US"] == neuf
