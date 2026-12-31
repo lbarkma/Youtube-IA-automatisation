@@ -1,0 +1,33 @@
+name: Test méthode IA (illustrations + image→vidéo)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-mo2g3r]
+    paths: [.github/test_methode_ia.json]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Générer
+        env:
+          RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+        run: python scripts/test_methode_ia.py
+      - name: Publier dans la release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd assets/test_ia || exit 0
+          for f in *; do [ "$f" = miniature.png ] && continue; cp "$f" "/tmp/iatest_$f"; gh release upload rendus-3d "/tmp/iatest_$f" --clobber -R "$GITHUB_REPOSITORY" || true; done
+          cat rapport_*.txt 2>/dev/null || true
