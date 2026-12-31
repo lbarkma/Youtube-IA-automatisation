@@ -44,7 +44,7 @@ P('A', "188:C'est-0.1", va((.0, -1.42, 1.50), (.0, -1.32, 1.49), (.0, -.55, 1.45
 def cuis(s, f):
     import objets as O, decor_mamie as DM
     p = cuisine(s, f, 'adulte', couvert=False, chaud=False, cercle=28, barres=20, cartons=2, nu=True, gateau=False)
-    g = O.gateau((.0, .72, T), 1.0); O.montrer(g, f, ('189', '200')); a = [DM.assiette((x, .55, T), False) for x in (-.46, .46)]; [O.montrer(o, f, ('189', '200')) for o in a]
+    g = O.gateau((.0, .72, T), 1.0, raisins=False); O.montrer(g, f, ('189', '200')); a = [DM.assiette((x, .55, T), False) for x in (-.46, .46)]; [O.montrer(o, f, ('189', '200')) for o in a]
     h = O.decalque('fact2', O.facture_camion(), .24, .288, (.10, .30, T + .004), (0, 0, 12), .2); O.montrer(h, f, ('191', '198')); O.bouger(h, f, [('191', (-.30, .34, T + .004)), ('191+0.1', (-.30, .34, T + .004)), ('191+0.6', (.36, .36, T + .004))])
     b = O.saladier((.0, .45, T)); O.montrer(b, f, ('213', '215')); lampe(s, f, (-.1, -1.6, 2.4), 10, 1.5, '#ffd8b0')
     p['apres'] = lambda: nombres(f, [('mamie', [('190', '7'), ('213', '6')], CHI, dict(taille=.85)), ('mamie_a', [('190', '7')], CHI + ASS, dict(taille=.8))])
@@ -139,7 +139,7 @@ P('F', '216:et-0.1', va((-.9, -2.7, 1.35), (-.75, -2.5, 1.30), (.15, -.3, 1.10),
 # ---------------------------------------------------------------- G : le samedi, la cuisine vide
 def vide(s, f):
     import objets as O
-    p = cuisine(s, f, 'adulte', heure='soir' if 0 else 'jour', couvert=False, chaud=False, cartons=3, nu=True, gateau=False, vide=True); O.miettes((.42, 2.80, 1.185)); p['apres'] = lambda: nombres(f, [('mamie', [('217', '2')], CHI, dict(taille=.9))]); return {k: v for k, v in {**p, 'mi': (.42, 2.80, 1.20), 'pd': (-1.55, .55, 0), 'cond': (-2.55, .3, 1.7), 'fm': (.15, 2.10, 0), 'fv': (.1, 3.0, 1.75)}.items() if isinstance(v, tuple) or callable(v)}
+    p = cuisine(s, f, 'adulte', heure='jour', couvert=False, chaud=False, cartons=3, nu=True, gateau=False, vide=True); O.miettes((.42, 2.80, 1.185)); p['apres'] = lambda: nombres(f, [('mamie', [('217', '2')], CHI, dict(taille=.9))]); return {k: v for k, v in {**p, 'mi': (.42, 2.80, 1.20), 'pd': (-1.55, .55, 0), 'cond': (-2.55, .3, 1.7), 'fm': (.15, 2.10, 0), 'fv': (.1, 3.0, 1.75)}.items() if isinstance(v, tuple) or callable(v)}
 
 
 f.decor('G', vide)

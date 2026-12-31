@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI.parents[2]), str(ICI.parent), str(ICI.parents[1] / 'peur')]
 import roles as RO
-from commun import ASS, CHI, KID, cuisine, defauts, gerard, lampe, lieu, nombres
+from commun import ASS, CHI, KID, cuisine, cuisine_eteinte, defauts, gerard, lampe, lieu, nombres
 from mise_en_scene import Film, duo, epaule, fixe, objet, pres, va
 f = Film(__file__, RO); P = f.plan
 
@@ -11,7 +11,7 @@ f = Film(__file__, RO); P = f.plan
 # ---------------------------------------------------------------- A : dehors, la nuit
 def dehors(s, f):
     import objets as O
-    p = lieu(s, f, 'dehors', heure='nuit')
+    p = lieu(s, f, 'dehors', heure='nuit'); cuisine_eteinte()
     for i, sg in ((0, -1), (1, 1)): b = p[f'battant{i}']; r = 0 if i == 0 else 180; O.bouger(b, f, [('145', (0, 0, r)), ('145:entre-0.3', (0, 0, r)), ('145:entre+0.15', (0, 0, r + sg * 82))], 'LINEAR', 'rotation_euler')
     lampe(s, f, (-1.6, -3.4, 2.6), 26, 1.2); return {**p, 'sf': (-2.45, -.62, 0), 'sf2': (-1.45, -.85, 0), 'haut': (-2.3, 0, 4.4), 'fv': (-2.0, .5, 1.6)}
 
@@ -35,14 +35,15 @@ f.decor('C', couloir, cast={'hero': dict(noir=True), 'karim': dict(cire=True), '
 def nuit(s, f):
     import objets as O, decor_mamie as DM
     p = cuisine(s, f, 'adulte', heure='nuit', ampoule=False, couvert=False, chaud=False, gateau=False); L = defauts('lieux'); T = .752
-    lampe(s, f, (-.4, -1.4, 2.3), 24, 1.4); lampe(s, f, (.10, .55, 1.15), 5, .35, '#ffd890')
-    g = O.gateau((.05, .60, T + .01), 1.0); O.montrer(g, f, ('145', '152:mange'), ('161', '164')); c = O.cloche((.05, .60, T), .21); O.montrer(c, f, ('145', '151'))
-    r = O.assiette_raisins((-.42, .55, T)); O.montrer(r, f, ('152:mange', '153')); t = O.tasses_thermos((-.50, .66, T)); O.montrer(t, f, ('159', '161'))
+    lampe(s, f, (-.4, -1.4, 2.3), 15, 1.4)
+    import bpy; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.split('.')[0] == 've']
+    g = O.gateau((.05, .60, T + .01), 1.0); O.montrer(g, f, ('145', '152:mange')); g2 = O.gateau((.05, .60, T + .01), 1.0, raisins=False); O.montrer(g2, f, ('161', '164')); c = O.cloche((.05, .60, T), .21); O.montrer(c, f, ('145', '151'))
+    r = O.assiette_raisins((.36, .38, T)); O.montrer(r, f, ('152:mange', '153')); t = O.tasses_thermos((-.50, .66, T)); O.montrer(t, f, ('159', '161'))
     m = L.ecran('mot', O.mot_mamie(), .70, .525, (-.10, .20, 1.45), (-.10, -.75, 1.55), .3); O.montrer(m, f, ('159:un-0.1', '160'))
     li = O.decalque('liste', O.liste_longue(), .30, 1.26, (.0, -.28, .62), (90, 0, 0), .3); O.montrer(li, f, ('161', '161:Et-0.1'))
     for i in range(4): a = O.ampoule3d((-.98 + .15 * i, 2.52, .95), 1.35, False, 20 * i); O.montrer(a, f, ('164', '168'))
-    gerard(s, f, (.38, 2.885, 1.17), (('149', 'juge'), ('149:air', 'triste'), ('167', 'surprise' if 0 else 'juge')), .34, [('149', '150'), ('167:mur-0.05', '168')], regard=[('149', .4), ('149:air', -.4), ('167', .8)])
-    return {**p, 'fe': (.12, 2.05, 0), 'fe2': (.95, 2.0, 0), 'gat': (.05, .60, .86), 'ch': (-.42, .55, .77), 'th': (-.35, .66, .87), 'pl_n': (.45, -1.0, 0), 'pl_l': (-.72, -.65, 0), 'pl_k': (.72, -.60, 0), 'mur': (.95, 2.25, 0), 'mur_v': (1.35, 2.9, 1.4), 'so': (-1.30, 2.05, 0), 'amp': (-.75, 2.52, 1.0), 'susp': (.0, .5, 2.4), 'gv': (.38, 2.9, 1.36), 'li': (0, -.28, .62)}
+    gerard(s, f, (.38, 2.885, 1.17), (('149', 'juge'), ('149:air', 'triste'), ('167', 'juge')), .34, [('149', '150'), ('167:mur-0.05', '168')], regard=[('149', .4), ('149:air', -.4), ('167', .8)])
+    return {**p, 'fe': (.12, 2.05, 0), 'fe2': (.95, 2.0, 0), 'gat': (.05, .60, .86), 'ch': (.36, .38, .77), 'th': (-.35, .66, .87), 'pl_n': (.45, -1.0, 0), 'pl_l': (-.72, -.65, 0), 'pl_k': (.72, -.60, 0), 'mur': (.95, 2.25, 0), 'mur_v': (1.35, 2.9, 1.4), 'so': (-1.30, 2.05, 0), 'amp': (-.75, 2.52, 1.0), 'susp': (.0, .5, 2.4), 'gv': (.38, 2.9, 1.36), 'li': (0, -.28, .62)}
 
 
 f.decor('B', nuit, cast={'hero': dict(noir=True), 'karim': dict(cire=True)})
@@ -50,10 +51,10 @@ P('B', '145:Je#0-0.1', pres('hero', 1.50, 0, v=.04, lens=32), hero='hanche|repos
 P('B', '145:Karim-0.1', va((.85, .25, 1.62), (.80, .40, 1.62), (.55, 2.0, 1.45), 27), hero='repos|facepalm /tired +- @(-.05,1.9) >karim', karim='bras_haut|bras_haut /grin ~droit @fe2 >cam')
 P('B', 146, pres('karim', 1.45, 4, v=.02, lens=33), hero=None, karim='tend|repos /smile @fe2 >cam')
 P('B', 147, va((-.2, -2.4, 1.55), (-.1, -2.1, 1.55), (.0, .9, 1.25), 27), karim=None, hero='repos /nervous +-|lampe_t @fe->(.55,1.05) >cam')
-P('B', '147:Et-0.1', va((-1.2, -2.5, 1.40), (-1.1, -2.3, 1.40), (-.2, -.7, 1.10), 28), hero='bras_haut|bras_haut /shock +-|lampe_t ~saute @(.35,-.75)->(-.55,-.8) >(-1.5,-1.2,1)')
-P('C', 148, va((-1.15, -2.9, 1.55), (-1.0, -2.75, 1.52), (.75, -1.1, 1.05), 27), hero='poing|repos /stern +marteau|- ~accroupi @k >m3_v', karim='poing|repos /think +tournevis|- ~accroupi @(-.35,-1.45) >m3_v')
+P('B', '147:Et-0.1', va((-1.2, -2.5, 1.40), (-1.1, -2.4, 1.45), (-.2, -.7, 1.38), 25), hero='bras_haut|bras_haut /shock +-|lampe_t ~saute @(.35,-.75)->(-.55,-.8) >(-1.5,-1.2,1)')
+P('C', 148, va((-1.15, -2.9, 1.55), (-1.05, -2.8, 1.55), (.55, -1.1, 1.28), 24), hero='poing|repos /stern +marteau|- ~accroupi @k >m3_v', karim='poing|repos /think +tournevis|- ~accroupi @(-.35,-1.45) >m3_v')
 P('B', '148:Au-0.1', va((.0, -2.2, 1.35), (.0, -2.0, 1.32), (.0, .6, 2.35), 26), hero=None, secousse=[(0, 60, 5, .02, 0)])
-P('B', '148:s\'arrête-0.35', va((.1, -2.55, 1.60), (.1, -2.45, 1.60), (.05, -.6, 1.36), 27), hero='bras_haut|repos /scared +marteau|- ~quatre @pl_l >(0,.3,2.7)' if 0 else 'bras_haut|repos /scared +marteau|- ~choc @pl_l >(0,.3,2.7)', karim='tend|repos /scared +tournevis|- ~choc @pl_k >(0,.3,2.7)')
+P('B', '148:s\'arrête-0.35', va((.1, -2.55, 1.60), (.1, -2.45, 1.60), (.05, -.6, 1.36), 27), hero='bras_haut|repos /scared +marteau|- ~choc @pl_l >(0,.3,2.7)', karim='tend|repos /scared +tournevis|- ~choc @pl_k >(0,.3,2.7)')
 P('B', 149, va((.05, 1.2, 1.52), (.10, 1.55, 1.50), (.38, 2.95, 1.42), 34), hero=None, karim=None)
 P('B', '149:et-0.1', va((.28, 1.95, 1.47), (.32, 2.15, 1.45), (.38, 2.95, 1.40), 36))
 P('B', 150, va((-.15, -2.2, 1.62), (-.10, -1.9, 1.62), (.0, .3, 1.80), 27), hero='bras_haut|repos /think +ampoule|- ~droit @(-.45,-.35) >susp')
@@ -85,11 +86,11 @@ P('D', '158:encore-0.2', pres('karim', 1.45, 0, v=.03, lens=33), hero=None, kari
 # ---------------------------------------------------------------- les nuits suivantes
 P('B', 159, va((-.2, -2.45, 1.62), (-.2, -2.2, 1.62), (-.05, .3, 1.35), 27), hero='repos|repos /suspicious +-|lampe_t ~droit @(-.80,-.40) >th', karim='repos|repos /suspicious +- ~droit @(.70,-.40) >th')
 P('B', '159:un-0.1', va((-.10, -.68, 1.54), (-.10, -.58, 1.53), (-.10, .20, 1.45), 37), hero=None, karim=None)
-P('B', 160, va((.35, -1.65, 1.55), (.30, -1.45, 1.55), (.10, .35, 1.26), 31), karim='tend|repos /shock ~droit @(.72,-.25) >th')
-P('B', 161, va((-.4, -2.6, 1.50), (-.3, -2.35, 1.42), (.0, -.28, .95), 28), karim=None, hero='bras_haut|repos /shock +- ~droit @(-.72,-.45) >li')
+P('B', 160, va((.45, -2.0, 1.58), (.42, -1.85, 1.58), (.30, .35, 1.36), 28), karim='tend|repos /shock ~droit @(.72,-.25) >th')
+P('B', 161, va((-.4, -2.6, 1.50), (-.35, -2.5, 1.46), (-.1, -.28, 1.22), 26), karim=None, hero='bras_haut|repos /shock +- ~droit @(-.72,-.45) >li')
 P('B', '161:Et-0.1', objet('gat', 1.0, 6, 30, lens=36, av=.12), hero=None)
 P('B', 162, pres('karim', 1.40, 0, v=.03, lens=34), karim='gobelet|repos /suspicious +part|- ~droit @(.45,-.45) >gg')
-P('B', 163, va((-.4, .55, 1.35), (-.5, .7, 1.30), (-1.45, 2.05, 1.05), 28), karim=None, hero='poing|tend /calm +tournevis|- ~accroupi @so >cam')
+P('B', 163, va((-.4, .55, 1.35), (-.45, .62, 1.34), (-1.45, 2.05, 1.22), 26), karim=None, hero='poing|tend /calm +tournevis|- ~accroupi @so >cam')
 P('B', 164, va((.0, -2.3, 1.62), (.0, -2.05, 1.62), (-.1, .3, 1.75), 27), hero='tend|repos /tired +ampoule|- ~droit @(-.55,-.35) >susp')
 P('B', '164:Quand-0.1', pres('hero', 1.40, 2, v=.03, lens=34), hero='tend|repos /suspicious +ampoule|- >gg')
 P('B', '164:Je#3-0.1', objet('amp', 1.0, 4, 34, lens=34, av=.12), hero=None)
@@ -139,7 +140,7 @@ def couloir2(s, f):
 
 f.decor('G', couloir2)
 P('G', '176-0.35', pres('mamie', 1.50, 0, v=.16, lens=33), hero=None, mamie='repos|salut /smile @(-.35,-.45) >cam')
-P('G', '176:Exactement-0.1', pres('hero', 1.35, 6, v=.03, lens=34), mamie=None, hero='tend|repos /shock +bouquet|- @(-.35,-1.0) >cam')
-P('G', 177, duo('hero', 'mamie', 2.15, 0, v=.04, lens=30), hero='repos|repos /tired +bouquet|- @(-.95,-1.1) >mamie', mamie='tend|repos /smile @(-.12,-1.1) >hero')
-P('G', 178, va((-.25, -2.95, 1.62), (-.25, -2.8, 1.70), (-.5, 1.0, 1.45), 23), hero=None, mamie=None)
+P('G', '176:Exactement+0.15', pres('hero', 1.35, 6, v=.03, lens=34), mamie=None, hero='tend|repos /shock +bouquet|- @(-.35,-1.0) >cam')
+P('G', 177, duo('hero', 'mamie', 1.75, 0, v=.10, lens=25), hero='repos|repos /tired +bouquet|- @(-.95,-.62) >mamie', mamie='tend|repos /smile @(-.12,-.62) >hero')
+P('G', 178, va((-.25, -2.35, 1.62), (-.25, -2.15, 1.70), (-.7, 1.0, 1.35), 21), hero=None, mamie=None)
 f.jouer()

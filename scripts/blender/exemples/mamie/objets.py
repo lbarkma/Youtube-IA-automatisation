@@ -55,12 +55,12 @@ def mousse(pos, n=40, r=.42, graine=3, bulles=0, f=None, quand=None):
     return T
 
 
-def gateau(pos, e=1.0, cap=0, entame=False):
+def gateau(pos, e=1.0, cap=0, raisins=True):
     """Le gâteau aux raisins de Mamie, sur son assiette."""
     from decor_maison_campagne import cylindre, uni
     from decor_salon_noel import boule
     from decor_village import groupe, noms
-    av = noms(); cylindre('gx_a', (0, 0, 0), .20, .21, .016, uni('#ffffff', .3), 44, .004); cylindre('gx', (0, 0, .016), .145, .138, .10, uni('#b86a30', .7), 40, .016); cylindre('gx_h', (0, 0, .108), .138, .128, .024, uni('#fff0d0', .6), 40, .008); [boule('gx_r', (.088 * math.cos(a), .088 * math.sin(a), .135), .017, uni('#6a3a5a', .5), seg=10) for a in (0, .8, 1.6, 2.4, 3.2, 4.0, 4.8, 5.6)]; boule('gx_c', (0, 0, .142), .024, uni('#e8303a', .3), seg=14)
+    av = noms(); cylindre('gx_a', (0, 0, 0), .20, .21, .016, uni('#ffffff', .3), 44, .004); cylindre('gx', (0, 0, .016), .145, .138, .10, uni('#b86a30', .7), 40, .016); cylindre('gx_h', (0, 0, .108), .138, .128, .024, uni('#fff0d0', .6), 40, .008); [boule('gx_r', (.088 * math.cos(a), .088 * math.sin(a), .135), .017, uni('#6a3a5a', .5), seg=10) for a in (0, .8, 1.6, 2.4, 3.2, 4.0, 4.8, 5.6) if raisins]; boule('gx_c', (0, 0, .142), .024, uni('#e8303a', .3), seg=14)
     o = groupe('gateau', av, pos, cap); o.scale = (e,) * 3; return o
 
 

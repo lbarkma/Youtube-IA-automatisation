@@ -62,6 +62,16 @@ def defauts(nom):
     q = importlib.util.spec_from_file_location('def_' + nom, str(Path(__file__).resolve().parents[1] / 'defauts' / f'{nom}.py')); m = importlib.util.module_from_spec(q); q.loader.exec_module(m); return m
 
 
+def cuisine_eteinte():
+    """Vue du dehors, la nuit : la fenêtre de la cuisine n'est plus éclairée (l'ampoule est « morte »)."""
+    import bpy
+    from decor_maison_campagne import uni
+    for o in bpy.data.objects:
+        n = o.name.split('.')[0]
+        if n in ('ki_l', 'ki_l2'): o.data.energy, o.data.color = 2.5, (.50, .60, 1)
+        elif n in ('ki_f', 'ki_c', 'su_a'): o.data.materials.clear(); o.data.materials.append(uni('#5a608c' if n != 'su_a' else '#b8b4c0', .9))
+
+
 def lampe(s, f, pos, force, taille=.6, coul='#a8c0ff', plages=None):
     """Une petite source douce (lune, lampe torche, ampoule) ; plages = instants où elle est allumée."""
     import bpy
