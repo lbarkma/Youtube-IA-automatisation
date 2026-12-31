@@ -18,7 +18,7 @@ def chez_leo(s, f):
     import objets as O
     L = defauts('lieux'); p = L.chez_toi(s, f, lum='soir', heure='soir', crochets_=1, cles=(False,), bureau=False); c, w = (.62, -1.60, 1.62), (.62, -.72, 1.46)
     t = L.ecran('visites', O.visites(), .30, .50, w, c, .5); O.montrer(t, f, ('77:tout-0.1', '78'))
-    p['apres'] = lambda: nombres(f, [('karim_a', [('72', '9400'), ('E94', '9399')], 95 + ASS, dict(taille=.9, plages=[('73', '78')], pulse=[('75', '76')]))]); return p
+    p['apres'] = lambda: nombres(f, [('karim_a', [('72', '9400'), ('E94', '9399')], 72 + ASS, dict(taille=.9, plages=[('73', '78')], pulse=[('75', '76')]))]); return p
 
 
 f.decor('B', chez_leo, cast={'karim_a': dict(foot=True), 'karim_d': dict()})
@@ -29,7 +29,7 @@ P('B', 74, duo('karim_a', 'hero', 2.55, 0, v=.04, lens=30), karim_a='paume|repos
 P('B', '74:Je#1-0.1', pres('karim_a', 1.50, -4, h=.02, v=.20, lens=34), hero=None, karim_a='coeur|index_haut /think ~assis >cam')
 P('B', 75, pres('hero', 1.25, 6, v=.02, lens=35), karim_a=None, hero='repos|pointe /smile ~assis >(-.4,.05,2.35)')
 P('B', 76, pres('karim_a', 1.75, -4, h=.02, v=.20, lens=31), hero=None, karim_a='bras_haut|bras_haut /shock ~assis >cam ; [76:coloc] tend|tend /grin')
-P('B', 77, va((-.35, -2.0, 1.70), (-.25, -1.85, 1.68), (.45, .05, 1.42), 26), hero='repos|menton /tired ~assis >cam', karim_a='tend|repos /grin +tel|- ~assis >hero')
+P('B', 77, va((-.35, -2.2, 1.76), (-.25, -2.05, 1.74), (.40, .05, 1.56), 25), hero='repos|menton /tired ~assis >cam', karim_a='tend|repos /grin +tel|- ~assis >hero')
 P('B', '77:tout-0.1', va((.62, -1.58, 1.62), (.62, -1.50, 1.61), (.62, -.72, 1.46), 38), hero=None, karim_a=None)
 P('B', 78, duo('karim_a', 'hero', 2.45, 0, v=.04, lens=30), hero='repos|facepalm /tired ~assis >cam', karim_a='hausse|repos /smirk ~assis >hero')
 

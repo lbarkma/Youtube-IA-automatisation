@@ -21,7 +21,7 @@ def rue(s, f):
     for i, (g, c, b, a, e, d) in enumerate((('noir', '#22202e', '#4a4a5e', '46:chaussures-0.3', '46:Mon-0.1', 1), ('noir', '#8a3a2a', '#5a4a48', '46:chaussures-0.3', '46:Mon-0.1', -1), ('mocassin', '#7a4424', '#3a3f58', '46:Mon-0.1', '46:Karim-0.1', 1), ('baskets', '#3fae5a', '#2f5a8a', '46:Karim-0.1', '47', 1))):
         o = ML.souliers((0, -6.2, z), 90 * d, c, genre=g, bas=b); O.montrer(o, f, (a, e)); y = -6.2 + .45 * (i == 1); O.marche(o, f, a, e, ((-1.15 if i < 2 else -.62) * d, y, z), (.95 * d if i < 2 else .62, y, z))
     q = ML.souliers((.96, -.52, .37), 0, '#c86ae0', genre='pantoufles', bas='#4a4a68'); O.montrer(q, f, ('47', '47:Parce-0.1'))
-    sc = ML.scooter((.6, -8.0, 0), 0); O.montrer(sc, f, ('55', '63')); O.bouger(sc, f, [('55', (-3.2, -8.0, 0)), ('55:klaxonne', (.6, -8.0, 0)), ('62', (.6, -8.0, 0)), ('E62', (7.5, -8.0, 0))])
+    sc = ML.scooter((.6, -8.0, 0), 0); O.montrer(sc, f, ('55', '63')); O.bouger(sc, f, [('55', (-3.2, -8.0, 0)), ('55:Ce-0.1', (.6, -8.0, 0)), ('62:sonner', (.6, -8.0, 0)), ('63', (7.5, -8.0, 0))], 'LINEAR')
     r = p['porte'].rotation_euler.z; O.bouger(p['porte'], f, [('55', (0, 0, 0)), ('63', (0, 0, 0)), ('63+0.35', (0, 0, -100))], quoi='rotation_euler')
     p['apres'] = lambda: nombres(f, [('mamie_f', [('55', '3'), ('55:devenu-0.15', '2'), ('63', '2')], CHI, dict(fois=False, taille=1.0, pulse=[('55:devenu-0.15', '55:devenu+0.8'), ('57', '57:Ce')])), ('mamie', [('55', '3'), ('62', '2')], CHI, dict(taille=1.0))])
     return {**p, 'pas': (.96, -1.35, .05), 'q': (.96, -5.9, .10), 'm1': (1.6, -6.5, .10), 'm2': (.2, -6.5, .10), 'selle': (.24, -8.0, .93), 'pres_s': (1.55, -7.35, 0), 'tete': (-2.46, .62, 2.25), 'arret': (-2.6, -6.3, .10)}
@@ -107,7 +107,7 @@ P('A', '60:fenêtre-0.35', pres('hero', 1.35, 166, v=.04, lens=34), hero='gobele
 P('A', '60:et-0.1', duo('karim', 'hero', 2.2, 0, v=-.02, lens=31), karim='tend|repos /shock +- ~assis @selle >hero', hero='tend|repos /smile +casque|- @pres_s >karim')
 P('A', 61, va((1.7, -10.9, 1.6), (1.6, -10.6, 1.6), (.85, -6.8, 1.35), 30), karim='repos|gobelet /shock +casque|- ~assis @selle >hero', hero='repos|salut /neutral +- @(1.2,-6.3,.10)->(.96,-4.6,.05) >dos')
 P('A', 62, va((2.45, -3.25, 1.85), (2.35, -3.0, 1.85), (1.15, -.75, 1.72), 28), hero='tend|repos /nervous +- ~droit @(.92,-.95,.20) >(1.7,-.1,1.55)', karim='volant|volant /sad +- ~assis @selle')
-P('A', '62:sonner', va((1.6, -3.2, 1.8), (1.9, -3.2, 1.8), (2.2, -8.0, 1.15), 24), hero=None, karim='volant|salut /smile ~assis @selle->(7.1,-8.0,.93) >g')
+P('A', '62:sonner', va((1.6, -3.2, 1.8), (1.9, -3.2, 1.8), (2.2, -8.0, 1.15), 24), hero=None, karim='volant|salut /smile ~assis @selle->(7.14,-8.0,.93) >g')
 
 
 # ---------------------------------------------------------------- la vaisselle
