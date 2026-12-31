@@ -20,9 +20,9 @@ def cellier(s, f):
 
 
 f.decor('A', cellier, cast={'hero': dict(noir=True), 'karim': dict(cire=True), 'hero_s': dict(noir=True, sol=1)})
-P('A', 179, va((-.2, -1.45, 1.62), (-.15, -1.38, 1.62), (.05, .4, 1.30), 21), hero='repos|repos /stern +-|lampe_t @(-.55,-.25) >cam', karim='repos|chut /nervous @(.55,-.20) >hero')
+P('A', 179, va((-.2, -1.45, 1.62), (-.15, -1.38, 1.62), (.05, .4, 1.44), 20), hero='repos|repos /stern +-|lampe_t @(-.55,-.25) >cam', karim='repos|chut /nervous @(.55,-.20) >hero')
 P('A', '179:Et-0.1', pres('hero', 1.25, 6, v=.03, lens=33), karim=None, hero='repos|menton /suspicious +-|- @(-.35,-.05) >d')
-P('A', 180, va((.05, 1.02, 1.62), (.05, 1.10, 1.60), (-.30, -.35, 1.52), 24), hero='bras_haut|repos /think @l2 >dedans')
+P('A', 180, va((.05, 1.02, 1.62), (.05, 1.10, 1.60), (-.30, -.35, 1.58), 23), hero='bras_haut|repos /think @l2 >dedans')
 P('A', '180:dedans-0.1', va((-.35, -.35, 1.72), (.25, -.25, 1.68), (-.15, .75, .55), 25), hero=None)
 P('A', 181, va((.05, 1.00, 1.60), (.10, 1.02, 1.60), (.06, -.10, 1.54), 21), hero='repos|repos /shock @l2 >dedans', karim='repos|pointe /think @(.52,-.22) >dedans')
 P('A', 182, va((-.95, .12, 1.32), (-.35, .12, 1.32), (-.95, .62, .60), 30, vise2=(-.35, .62, .60)), hero=None, karim=None)
@@ -30,9 +30,9 @@ P('A', '182:Le#1-0.1', va((.25, .12, 1.30), (.80, .12, 1.30), (.25, .62, .60), 3
 P('A', '182:Que-0.1', va((.05, 1.02, 1.58), (.05, 1.06, 1.57), (-.38, .0, 1.52), 32), hero='repos|repos /sad @l2 >dedans')
 P('A', 183, va((-.10, -1.42, 1.50), (-.10, -1.34, 1.49), (-.12, -.53, 1.42), 34), hero=None)
 P('A', '183:Le#1-0.1', va((.06, -1.20, 1.44), (.06, -1.12, 1.44), (.06, -.53, 1.40), 37))
-P('A', '183:Le#2-0.1', va((-.30, 1.02, 1.56), (-.32, .95, 1.56), (-.50, .02, 1.52), 36), hero='repos|bouche /shock @l2 >cam')
+P('A', '183:Le#2-0.1', va((-.30, 1.02, 1.56), (-.32, .95, 1.56), (-.42, .02, 1.58), 31), hero='repos|coeur /shock @l2 >cam')
 P('A', 184, va((.35, -1.42, 1.15), (.25, -1.30, 1.10), (-.35, -.25, .82), 27), hero_s='gobelet|gobelet /triste +gateau_froid|- ~assis @(-.40,-.18,.05) >d')
-P('A', 185, va((.12, 1.05, 1.58), (.18, .98, 1.58), (.50, -.02, 1.52), 30), hero_s=None, karim='repos|repos /sad @k2 >cam')
+P('A', 185, va((.12, 1.05, 1.58), (.18, .98, 1.60), (.50, -.02, 1.60), 26), hero_s=None, karim='repos|repos /sad @k2 >cam')
 P('A', 186, objet('neuf', .78, -6, 52, lens=34, av=.1), karim=None)
 P('A', '186:Elle-0.1', objet('neuf', .56, 6, 58, lens=34, av=.06))
 P('A', 187, va((.10, 1.05, 1.56), (.0, .98, 1.56), (-.36, .02, 1.52), 33), hero='repos|coeur /larme @l2 >cam')
@@ -44,6 +44,7 @@ P('A', "188:C'est-0.1", va((.0, -1.42, 1.50), (.0, -1.32, 1.49), (.0, -.55, 1.45
 def cuis(s, f):
     import objets as O, decor_mamie as DM
     p = cuisine(s, f, 'adulte', couvert=False, chaud=False, cercle=28, barres=20, cartons=2, nu=True, gateau=False)
+    import bpy; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.split('.')[0] == 've']
     g = O.gateau((.0, .72, T), 1.0, raisins=False); O.montrer(g, f, ('189', '200')); a = [DM.assiette((x, .55, T), False) for x in (-.46, .46)]; [O.montrer(o, f, ('189', '200')) for o in a]
     h = O.decalque('fact2', O.facture_camion(), .24, .288, (.10, .30, T + .004), (0, 0, 12), .2); O.montrer(h, f, ('191', '198')); O.bouger(h, f, [('191', (-.30, .34, T + .004)), ('191+0.1', (-.30, .34, T + .004)), ('191+0.6', (.36, .36, T + .004))])
     b = O.saladier((.0, .45, T)); O.montrer(b, f, ('213', '215')); lampe(s, f, (-.1, -1.6, 2.4), 10, 1.5, '#ffd8b0')
@@ -84,10 +85,10 @@ P('C', 200, va((2.3, -8.3, 1.68), (2.1, -8.0, 1.68), (.96, -4.8, 1.40), 28), her
 P('C', '200:Et-0.1', pres('hero', 1.35, 6, v=.03, lens=34), hero='index_haut|montre /grin +-|tel @(.96,-6.0,.10) >cam')
 P('C', 201, va((.62, -6.72, 1.55), (.62, -6.66, 1.55), (.62, -5.9, 1.46), 36), hero=None)
 P('C', '201:Je-0.1', pres('hero', 1.35, 4, v=.03, lens=34), hero='pouce|montre /smile +-|tel @(.96,-6.0,.10) >cam')
-P('C', 202, va((.7, -3.2, 1.72), (.75, -2.9, 1.74), (.92, -.6, 1.66), 31), hero='tend|montre /smile +-|tel @pas_h >mamie', mamie='tend|tend /smile_closed @pas_m >hero')
-P('C', '202:Et-0.1', va((.75, -2.45, 1.80), (.80, -2.25, 1.84), (.92, -.65, 1.80), 32), hero='tend|repos /grin +-|- @(.72,-.66,.30) >ciel', mamie='tend|coeur /smile_closed @(1.12,-.70,.30) >hero')
+P('C', 202, va((.7, -3.2, 1.72), (.75, -2.9, 1.74), (.92, -.6, 1.66), 31), hero='tend|montre /smile +-|tel @(.56,-.66,.30) >mamie', mamie='tend|tend /smile_closed @(1.22,-.70,.30) >hero')
+P('C', '202:Et-0.1', va((.75, -2.45, 1.80), (.80, -2.25, 1.84), (.92, -.65, 1.80), 32), hero='tend|repos /grin +-|- @(.56,-.66,.30) >ciel', mamie='tend|coeur /smile_closed @(1.20,-.70,.30) >hero')
 P('C', '203-0.1', va((.95, -2.3, 1.95), (.98, -2.1, 1.98), (1.10, -.65, 1.95), 36), hero='tend|repos /shock >mamie')
-P('C', 204, pres('hero', 1.30, 2, v=.03, lens=34), mamie=None, hero='repos|repos /scared @(.72,-.66,.30) >(1.2,-.7,2.3)')
+P('C', 204, pres('hero', 1.30, 2, v=.03, lens=34), mamie=None, hero='repos|repos /scared @(.56,-.66,.30) >(1.2,-.7,2.3)')
 P('C', 205, pres('hero', 1.15, 4, v=.03, lens=35), hero='repos|repos /sad >cam')
 P('C', '205:Donc-0.1', pres('hero', 1.0, -12, v=.02, lens=35), hero='repos|repos /scared >cam')
 P('B', 206, va((1.45, 1.44, 1.04), (1.78, 1.44, 1.0), (2.30, 1.44, .985), 36), hero_a=None, mamie_a=None)
@@ -121,8 +122,8 @@ def plage(s, f):
 
 f.decor('E', plage, cast={'mamie_m': dict(paille=True, manteau=True)})
 P('E', '213:on-0.1', va((.6, -2.9, 1.75), (.3, -2.4, 1.72), (-1.2, 1.2, 1.40), 27), hero='gobelet|repos /smile +frites|- ~assis @leo >cam', mamie_m='gobelet|repos /smile +frites|- ~assis @mamie >hero')
-P('E', 214, pres('mamie_m', 1.55, 4, v=.14, lens=32), hero=None, mamie_m='deux_pouces /smile_closed +-|- @m2 >(8,14,1.6)' if 0 else 'bras_haut|repos /smile +-|- ~assis @mamie >(5,-1,1.6)')
-P('D', 215, va((.0, -2.45, 1.68), (.0, -2.25, 1.67), (.0, .8, 1.40), 26), hero_a='repos|repos /laugh ~assis @leo >karim', mamie_c='index_haut|repos /laugh ~assis @mamie_s >karim', karim='bras_haut|bras_haut /grin @n1 >mamie_c')
+P('E', 214, pres('mamie_m', 1.55, 4, v=.14, lens=32), hero=None, mamie_m='bras_haut|repos /smile +-|- ~assis @mamie >(5,-1,1.6)')
+P('D', 215, va((.0, -2.45, 1.68), (.0, -2.25, 1.67), (.0, .8, 1.40), 26), mamie_p=None, hero_a='repos|repos /laugh ~assis @leo >karim', mamie_c='index_haut|repos /laugh ~assis @mamie_s >karim', karim='bras_haut|bras_haut /grin @n1 >mamie_c')
 P('D', '215:Le#1-0.1', va((.25, -2.3, 1.68), (.15, -2.05, 1.67), (.0, .8, 1.42), 27), karim=None, hero_a='repos|repos /grin ~assis @leo >maman', mamie_c='repos|repos /laugh ~assis @mamie_s >maman', maman='coeur|repos /laugh @n2 >mamie_c')
 P('D', '216-0.05', pres('mamie_c', 1.55, -8, v=.18, lens=32), hero_a=None, maman=None, mamie_c='clap_a|clap_b /laugh ~assis @mamie_s >cam')
 P('D', "216:C'est-0.1", pres('hero_a', 1.35, 12, v=.02, lens=34), mamie_c=None, hero_a='repos|coeur /laugh ~assis @leo >(.9,.6,1.4)')
