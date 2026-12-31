@@ -24,3 +24,9 @@ def test_mise_a_jour_garde_le_reste():
 def test_tags_trop_longs_refuses():
     with pytest.raises(SystemExit):
         nouveau_corps(EN_LIGNE, dict(tags=["x" * 30] * 20))
+
+
+def test_titre_change_seulement_si_demande():
+    assert nouveau_corps(EN_LIGNE, dict(title="Nouveau"))["snippet"]["title"] == "Nouveau"
+    with pytest.raises(SystemExit):
+        nouveau_corps(EN_LIGNE, dict(title="x" * 101))

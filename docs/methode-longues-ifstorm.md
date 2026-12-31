@@ -699,15 +699,17 @@ On n'a lu que des succès, et la cause exacte du départ des gens n'est pas mesu
 **Exemple, « VENDRE Tes DÉFAUTS »** : avant, tu vendais ton retard, puis « revenons à ce matin » (loyer, clés, armoire, voisin). Maintenant, tu le vends, et à 0:25
 tu arrives au travail avec une minute d'avance. Ton patron croit que ses montres sont cassées. Le camion à acheter, le contrat et le voisin viennent ensuite, dans l'ordre.
 
-## 26. Une miniature par langue (30/12, remarque de Bryan sur « PEUR »)
+## 26. Une seule miniature SANS TEXTE pour toutes les langues (31/12, règle de Bryan)
 
-La vidéo a trois pistes audio (français, anglais, espagnol) : la miniature doit exister dans les trois langues aussi. Sur « Dernier humain »,
-20 % des vues seulement venaient de France.
+Remplace « une miniature par langue » (30/12). La même image sert en français, anglais, espagnol et partout ailleurs : rien à refaire, rien à dépenser.
 
-1. Dessiner la miniature SANS texte d'abord et la garder (`<nom>_sans_mots.jpg`), puis poser les mots avec `scripts/miniatures/textes.py`.
-2. Mots courts et parlés, pas une traduction mot à mot (« BONJOUR ? » → « HELLO? » / « ¿HOLA? », « TON RETARD » → « BEING LATE » / « LLEGAR TARDE »).
-3. Comparer les versions à 300 px de large à côté de l'originale.
-4. Dans Studio : Langues > clic sur la langue > Miniature > Ajouter > Mettre à jour. Sur une vidéo déjà publiée, seulement avec l'accord de Bryan.
+1. Aucun mot, aucun chiffre, aucune bulle. L'idée se comprend par ce qui se passe.
+2. La faire avec ChatGPT gratuit : 1 miniature de TOI (style seulement) + 1 image avec nos persos. Une image à la fois, 0 crédit Runware.
+3. Vérifier le nombre de bras et de doigts (première version de « PEUR » : un gendarme à trois bras), puis regarder à 168 × 94 pixels, en couleurs et en noir et blanc.
+4. Sur une vidéo publiée : d'abord l'accord de Bryan, puis `.github/miniature_longue.json`, et retirer les miniatures par langue dans Studio
+   (Langues > langue > Miniature > Supprimer), sinon elles restent affichées à la place de la nouvelle.
+
+Modèles : `assets/miniatures/peur_unique.jpg`, `assets/miniatures/defauts_unique.jpg`.
 
 ## 27. Ce que disent les 30 dernières vidéos de TOI et leurs commentaires (30/12)
 
@@ -722,14 +724,36 @@ Lu : 30 titres avec leurs vues, plus de 130 commentaires sous MAFIA, GRAND-MÈRE
 Les vidéos ont de 1 à 21 jours, donc les vues ne sont pas au même âge. Celles d'avant le 8/12 font 0,2 à 1,6 M, mais la chaîne était alors toute petite : ne rien en conclure sur leurs sujets.
 
 **Ce que les gens recopient dans les commentaires :** un gag qui se VOIT, fait par un personnage secondaire (le sac dinosaure de Marco), et la révélation tendre de la fin.
-Puis ils racontent l'idée en une phrase et s'imaginent à la place de « tu ». Ils écrivent surtout en anglais, espagnol, portugais, turc, arabe : d'où les pistes et miniatures par langue.
+Puis ils racontent l'idée en une phrase et s'imaginent à la place de « tu ». Ils écrivent surtout en anglais, espagnol, portugais, turc, arabe : d'où les pistes par langue.
 
 **À vérifier avant les voix :**
 1. Le sujet a un « les autres ne savent pas », visible dès la première scène.
 2. Au moins trois gags compréhensibles sans le son, dont deux par des personnages secondaires.
 3. Aucune victoire seulement racontée. « Tout devient facile, tu ne casses plus rien » = résumé. Karim parie, « tu » réponds « non merci », tout le café se retourne = scène.
 4. Miniature à 168 × 94 pixels, en couleurs puis en noir et blanc, à côté de celles de TOI : une action, un ou deux objets, 0 à 4 mots qui ne répètent pas le titre,
-   rien d'important en bas à droite (la durée s'y affiche).
+   rien d'important en bas à droite (la durée s'y affiche). Depuis le 31/12 : 0 mot (§26).
 5. Fond simple : décor flou, plus sombre et d'une autre couleur que les persos. Taux de clic à nombre d'affichages voisin : « âge » 4,0 %, « talent » 3,7 %, « Monstre » 3,7 %,
    puis « Dernier humain » 2,3 % et « PEUR » 1,7 % (à 6 h 35, environ 31 clics, à confirmer), les deux au décor le plus chargé. C'est une piste, pas une preuve.
    « Défauts » : les étagères de bocaux à visages ont été floutées et bleuies le 30/12, `defauts_sans_mots.jpg` sert de base pour les autres langues.
+
+## 28. Titres et miniatures qui font cliquer (31/12, demande de Bryan)
+
+Relevé dans la recherche YouTube (« ce mois », triée par vues) : 31 vidéos de TOI et 41 vidéos d'autres chaînes au-dessus de 400 000 vues. On ne voit que des
+succès, et pas leurs taux de clic : ce sont de fortes pistes, pas des preuves.
+
+**Titres qui reviennent en haut :**
+1. « Tu » reçois quelque chose d'enviable (argent, force, victoire), et les autres le cachent, le savent ou en ont peur.
+2. Un chiffre ou une durée quand il y en a un (« 1 $ à chaque PAS », « depuis 10 ANS »).
+3. Les mots forts dans les 45 premiers caractères : la fin est souvent coupée sur téléphone.
+4. Vrai au mot près (§0) : ne promettre que ce que la vidéo montre, tôt.
+
+« PEUR À Toute La VILLE… Sans Savoir POURQUOI ? » décrivait un problème, pas une envie. Nouveau : « Et Si Toute La VILLE Te Donnait Son ARGENT… Parce Qu'elle A PEUR De Toi ? ».
+« VENDRE Tes DÉFAUTS ? » devient « Et Si Tu Pouvais VENDRE Tes DÉFAUTS 2 000 € Pièce ? ».
+
+**Miniatures qui reviennent en haut :** un héros énorme et tranquille qui fait un geste banal, les autres qui paniquent ou qui forcent, UN objet impossible, un fond simple.
+TOI met parfois un nombre ou 2 à 4 mots ; ses images se comprennent sans.
+
+**Pourquoi les nôtres font moins cliquer :** l'ancienne « PEUR » avait une dizaine d'éléments (foule, melons, chien, mairie, tonneau, lettre), deux textes, et rien d'impossible à voir.
+On ne savait pas pourquoi le marchand avait peur. « Dernier humain » avait le même défaut. Les plus simples (« âge » 4,0 %, « talent » 3,7 %) font mieux.
+
+**Contrôle avant de publier :** cacher le titre et dire l'idée en une phrase ; compter les éléments (trois au plus : héros, réaction, objet) ; poser l'image à côté de trois TOI.

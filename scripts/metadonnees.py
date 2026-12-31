@@ -3,10 +3,10 @@
     python scripts/metadonnees.py .github/metadonnees.json
 
 {"releve": [{"chaine": "@TOI-Histoire", "nombre": 30}],
- "maj": [{"video_id": "…", "description": "…", "tags": ["…"], "localizations": {"en": {"title", "description"}}}]}
+ "maj": [{"video_id": "…", "title": "… (facultatif)", "description": "…", "tags": ["…"], "localizations": {"en": {"title", "description"}}}]}
 
-Le relevé est en lecture seule (sortie : lignes « RELEVE {json} » du journal). La mise à jour ne touche qu'à la description, aux tags et aux
-textes traduits : titre, miniature, heure de sortie, visibilité et pistes audio restent tels quels.
+Le relevé est en lecture seule (sortie : lignes « RELEVE {json} » du journal). La mise à jour ne touche qu'à la description, aux tags, aux
+textes traduits et, seulement si « title » est donné, au titre : miniature, heure de sortie, visibilité et pistes audio restent tels quels.
 """
 
 from __future__ import annotations
@@ -47,7 +47,9 @@ def relever(yt, chaine: str, nombre: int) -> list[dict]:
 def nouveau_corps(video: dict, maj: dict) -> dict:
     """Corps complet de videos.update : l'API efface tout champ absent, donc on repart de ce qui est en ligne."""
     snippet = {k: video["snippet"][k] for k in MODIFIABLES if k in video["snippet"]}
-    snippet.update({k: maj[k] for k in ("description", "tags") if k in maj})
+    snippet.update({k: maj[k] for k in ("title", "description", "tags") if k in maj})
+    if not 0 < len(snippet["title"]) <= 100:
+        raise SystemExit("Titre vide ou trop long : 100 caractères au plus.")
     if sum(len(t) + (2 if " " in t else 0) + 1 for t in snippet.get("tags", [])) > 500:
         raise SystemExit("Tags trop longs : 500 caractères au plus.")
     corps = {"id": video["id"], "snippet": snippet}
@@ -65,12 +67,12 @@ def mettre_a_jour(yt, maj: dict) -> None:
     yt.videos().update(part=",".join(k for k in corps if k != "id"), body=corps).execute()
     for _ in range(12):   # juste après l'envoi, l'API rend encore l'ancienne version (28/12)
         v = lire()[0]
-        if v["snippet"]["description"].strip() == corps["snippet"]["description"].strip():
+        if all(v["snippet"][k].strip() == corps["snippet"][k].strip() for k in ("title", "description")):
             break
         time.sleep(10)
     else:
         print("ATTENTION : l'API montre encore l'ancienne version, vérifier dans Studio.")
-    print(f"{v['id']} : titre inchangé = {v['snippet']['title'] == avant[0]['snippet']['title']}, sortie = "
+    print(f"{v['id']} : titre = « {v['snippet']['title']} » (avant : « {avant[0]['snippet']['title']} »), sortie = "
           f"{v['status'].get('publishAt')} ({v['status']['privacyStatus']}), langues = {sorted(v.get('localizations', {}))}")
     print("tags :", v["snippet"].get("tags"))
     print(v["snippet"]["description"])
