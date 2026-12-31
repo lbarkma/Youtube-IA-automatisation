@@ -23,6 +23,9 @@ lis et applique `docs/regles-shorts-ifstorm.md`. En bref :
 Français uniquement. Test avant publication : regarder les 3 premières secondes sans le son, comme un inconnu.
 Si on ne comprend pas l'idée ET le danger, on refait le début.
 
+**Règle du 31/12/2026 (Bryan) : UN SEUL Short par jour, à midi, extraits de longues compris. Toute l'énergie va dans les longues.**
+Héros toujours Léo (longues et Shorts), même ton, même genre de miniature, et seulement des sujets qui ont déjà gagné (chez nous ou ailleurs).
+
 ## Écrire une histoire, longue, Short ou TikTok (28/12/2026, validé par Bryan)
 
 Avant tout script : écrire plusieurs histoires très courtes, éliminer celles qui ne tiennent pas, montrer à Bryan les 2 ou 3 meilleures
