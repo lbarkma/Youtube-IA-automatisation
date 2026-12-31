@@ -337,6 +337,11 @@
    },
    "lines": [
     {
+     "who": "narr",
+     "text": "Comme mes yeux allaient très bien, mes parents ont décidé de m'emmener voir un psychologue. Un docteur, mais pour ce qu'on a dans la tête.",
+     "voir": "la main de maman qui tient celle de Léo dans une salle d'attente ; une porte avec une plaque dorée qui s'ouvre"
+    },
+    {
      "who": "psy",
      "text": "Alors, Léo. Et moi, j'ai combien ?",
      "voir": "un monsieur très doux, un carnet sur les genoux"
@@ -389,6 +394,11 @@
    },
    "lines": [
     {
+     "who": "narr",
+     "text": "Et le dimanche, chez ma mamie, papa l'a annoncé à toute la famille.",
+     "voir": "la cuisine de Mamie pleine de monde, la grande table, Léo entre ses parents"
+    },
+    {
      "who": "papa",
      "text": "Ça y est, il ne voit plus rien !",
      "voir": "le père, le verre levé, toute la table qui applaudit"
@@ -425,7 +435,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "À huit ans, je passais tous mes dimanches dans le garage de Papi, au volant de sa petite voiture verte, à faire le bruit du moteur.",
+     "text": "Après ça, je n'ai plus parlé des chiffres à personne. À huit ans, je passais tous mes dimanches dans le garage de Papi, au volant de sa petite voiture verte, à faire le bruit du moteur.",
      "voir": "Léo, 8 ans, le menton à peine plus haut que le volant ; Papi à côté, qui fait semblant d'avoir peur dans les virages"
     },
     {
@@ -475,7 +485,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Le mardi, maman a raccroché le téléphone, et elle s'est assise par terre, avec son manteau.",
+     "text": "Mais deux jours après, le téléphone a sonné. Maman a raccroché, et elle s'est assise par terre, avec son manteau. Papi était mort dans son sommeil.",
      "voir": "maman au sol, le téléphone encore dans la main"
     },
     {
@@ -613,6 +623,11 @@
      "who": "hero",
      "text": "Commencez sans moi.",
      "voir": "Léo, déjà de dos"
+    },
+    {
+     "who": "narr",
+     "text": "Et je retourne sonner chez ma mamie.",
+     "voir": "le doigt de Léo sur la sonnette, le scooter qui s'éloigne derrière lui"
     }
    ]
   },
@@ -675,9 +690,14 @@
    },
    "lines": [
     {
+     "who": "narr",
+     "text": "Sauf que devant ma porte, il y a Karim. Et Karim, il a perdu la finale.",
+     "voir": "Karim assis sur le paillasson de Léo, encore en maillot, un sachet de glace sur le genou"
+    },
+    {
      "who": "karim",
      "text": "Neuf à zéro. On a mis mon cousin dans les buts. Il a des lunettes, et il les avait oubliées.",
-     "voir": "Karim sur le canapé de Léo, un sachet de glace sur le genou"
+     "voir": "Karim s'est affalé sur le canapé de Léo, le même sachet de glace sur le genou"
     },
     {
      "who": "hero",
@@ -721,7 +741,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Le lendemain, je reviens donc après le travail. Et j'apprends plein de choses. Que ma mamie parle à sa radio, qu'elle triche au rami, et qu'il y a quelqu'un dans son poêle.",
+     "text": "Le lendemain, après le travail, je retourne donc chez ma mamie. Et j'apprends plein de choses. Que ma mamie parle à sa radio, qu'elle triche au rami, et qu'il y a quelqu'un dans son poêle.",
      "voir": "Mamie qui ouvre avant qu'il sonne ; une carte qui sort de sa manche ; un bruit dans le conduit du vieux poêle"
     },
     {
@@ -766,7 +786,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Quand elle apprend que j'ai raté mon permis trois fois, elle ouvre le garage. La petite voiture verte n'a pas roulé depuis lui.",
+     "text": "Le deuxième soir, je lui avoue que je viens en bus parce que j'ai raté mon permis trois fois. Alors elle m'emmène dans le garage. La petite voiture verte n'a pas roulé depuis lui.",
      "voir": "la bâche qui tombe, la petite voiture vert amande, la poussière dans la lumière"
     },
     {
@@ -816,7 +836,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Je devrais être content, sauf que ce soir-là, au portail, je fais un calcul. Lundi, 20. Mardi, 19. Mercredi, 18.",
+     "text": "Je devrais être content, sauf que le mercredi soir, au portail, je fais un calcul. Lundi, 20. Mardi, 19. Mercredi, 18.",
      "voir": "Léo sous le lampadaire, qui compte sur ses doigts ; Mamie à la fenêtre, 18"
     },
     {
@@ -952,7 +972,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "C'est comme ça que samedi, ma mamie arrive avec son beau manteau et un ticket de tombola. Premier prix : un bilan de santé complet.",
+     "text": "Alors maman invente une fausse tombola. Et le samedi, ma mamie arrive au centre de santé avec son beau manteau et un ticket de tombola. Premier prix : un bilan de santé complet.",
      "voir": "Mamie qui montre son ticket à toute la salle d'attente"
     },
     {
@@ -1067,7 +1087,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Alors je crois avoir trouvé. Quelqu'un en pleine forme, à qui il reste treize jours, c'est quelqu'un à qui il va arriver un accident.",
+     "text": "Ce soir-là, en rentrant chez moi, je crois avoir trouvé. Quelqu'un en pleine forme, à qui il reste treize jours, c'est quelqu'un à qui il va arriver un accident.",
      "voir": "le mur de Léo couvert d'un grand plan de la maison"
     },
     {
@@ -1132,7 +1152,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "La nuit, elle dort, donc ça ne compte pas comme une fois. À une heure du matin, on entre par la fenêtre de la cuisine. Je suis tout en noir. Karim aussi devait l'être, mais il n'a trouvé que son imperméable jaune.",
+     "text": "Une heure plus tard, on est devant chez elle. La nuit, elle dort, donc ça ne compte pas comme une fois. On entre par la fenêtre de la cuisine. Je suis tout en noir. Karim aussi devait l'être, mais il n'a trouvé que son imperméable jaune.",
      "voir": "la fenêtre qui s'ouvre ; Léo en noir, puis Karim, jaune fluo"
     },
     {
@@ -1182,7 +1202,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "À huit heures, elle m'appelle, en vidéo. Comme d'habitude, elle tient le téléphone à l'envers, et je ne vois que son plafond.",
+     "text": "Le lendemain matin, à huit heures, elle m'appelle, en vidéo. Comme d'habitude, elle tient le téléphone à l'envers, et je ne vois que son plafond.",
      "voir": "Léo, les yeux cernés, de la colle dans les cheveux ; l'écran : un plafond et un bout de chignon"
     },
     {
@@ -1355,7 +1375,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Cette nuit-là, je ne viens rien réparer. Je cherche ce qu'elle me cache. Et la seule pièce que je n'ai jamais ouverte, c'est le cellier.",
+     "text": "Alors la nuit même, je reviens avec Karim, mais pas pour réparer. Je cherche ce qu'elle me cache. Et la seule pièce que je n'ai jamais ouverte, c'est le cellier.",
      "voir": "Léo devant une petite porte au fond de la cuisine, la lampe à la main"
     },
     {
@@ -1523,6 +1543,11 @@
     "mamie": ""
    },
    "lines": [
+    {
+     "who": "narr",
+     "text": "Alors le soir même, pendant le dîner, j'essaie de tout lui dire.",
+     "voir": "la petite table au milieu des cartons, deux bols de soupe"
+    },
     {
      "who": "hero",
      "text": "Mamie, faut que je te dise. Les chiffres, quand j'étais petit…",
@@ -1836,7 +1861,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Le matin, on est dans la même chambre. Le pompier a été très clair : une cheminée, ça se fait ramoner avant d'allumer. Il l'a répété trois fois, en regardant ma mamie.",
+     "text": "Quelques heures plus tard, on se réveille à l'hôpital, dans la même chambre. Le pompier a été très clair : une cheminée, ça se fait ramoner avant d'allumer. Il l'a répété trois fois, en regardant ma mamie.",
      "voir": "deux lits côte à côte ; le pompier, trois doigts levés"
     },
     {
@@ -1913,7 +1938,7 @@
    "lines": [
     {
      "who": "narr",
-     "text": "Il reste un problème. Quand on rentre, le camion attend devant le portail, avec tous les cartons dedans, et le propriétaire est là pour récupérer les clés.",
+     "text": "Il reste un problème. Quand on rentre à la maison, le camion attend devant le portail, avec tous les cartons dedans, et le propriétaire est là pour récupérer les clés.",
      "voir": "le camion plein, un monsieur en costume ; la petite voiture verte qui arrive très doucement"
     },
     {
