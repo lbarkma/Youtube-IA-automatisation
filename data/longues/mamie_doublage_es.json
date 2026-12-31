@@ -1,0 +1,27 @@
+{
+ "nom": "mamie",
+ "lang": "es",
+ "minutage": "data/longues/mamie_repliques.json",
+ "lignes": "data/longues/mamie_es.json",
+ "voix": {
+  "mamie": "wAYEahsBfCwardPsJGC0",
+  "karim": "15bJsujCI3tcDWeoZsQP",
+  "maman": "4SvoAvHFF1wAZU7uCg9D",
+  "papa": "YExhVa4bZONzeingloMX",
+  "papi": "w1rsvPqUG3rlqfR8qlTU",
+  "psy": "YqZLNYWZm98oKaaLZkUA",
+  "maitresse": "p5EUznrYaWnafKvUkNiR",
+  "odette": "aYQAm4rWuigkeuRA5i92",
+  "proprio": "MS8Qo3Hvu9TAfl6zv8lS",
+  "leo3": "F",
+  "leo8": "F"
+ },
+ "tons": {
+  "leo3": 4.5,
+  "leo8": 2.5
+ },
+ "ecoute": true,
+ "voix_go": false,
+ "fond_asset": "mamie_fond.m4a",
+ "fond_pret": true
+}

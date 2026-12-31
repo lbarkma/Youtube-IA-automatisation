@@ -1,0 +1,1802 @@
+[
+{
+"qui": "narr",
+"texte": "Et si tu voyais combien de FOIS tu reverras ta MAMIE ?",
+"debut": 0.0,
+"fin": 2.53
+},
+{
+"qui": "narr",
+"texte": "Moi, je le vois. C'est écrit au-dessus de sa tête… et il reste 3.",
+"debut": 2.76,
+"fin": 5.8
+},
+{
+"qui": "mamie",
+"texte": "Mange, ça refroidit.",
+"debut": 6.26,
+"fin": 7.67
+},
+{
+"qui": "narr",
+"texte": "Moi, c'est Léo, et ces chiffres, je les vois depuis que je suis né. Au début, je ne pouvais pas demander à quoi ils servaient, parce que je ne savais pas parler.",
+"debut": 8.18,
+"fin": 14.39
+},
+{
+"qui": "narr",
+"texte": "Alors le jour de ma rentrée en maternelle, j'ai levé le doigt.",
+"debut": 14.62,
+"fin": 17.4
+},
+{
+"qui": "leo3",
+"texte": "Maîtresse, c'est quoi, les chiffres au-dessus de ta tête ?",
+"debut": 17.66,
+"fin": 20.08
+},
+{
+"qui": "maitresse",
+"texte": "Quels chiffres, Léo ?",
+"debut": 20.31,
+"fin": 21.31
+},
+{
+"qui": "leo3",
+"texte": "Là. Un bâton, un escargot et un rond.",
+"debut": 21.54,
+"fin": 23.93
+},
+{
+"qui": "narr",
+"texte": "La maîtresse a regardé le plafond. Et derrière moi, toute la classe s'est mise en file, parce que tout le monde voulait savoir le sien.",
+"debut": 24.29,
+"fin": 29.98
+},
+{
+"qui": "narr",
+"texte": "Je les ai dessinés au tableau. Il y avait un petit avec un chiffre tellement long que j'ai dû finir sur le mur. Il s'appelait Karim, et il a décidé qu'on était meilleurs amis.",
+"debut": 30.24,
+"fin": 37.39
+},
+{
+"qui": "narr",
+"texte": "Enzo, lui, il avait juste un bâton, tout seul. Il a pleuré, parce que c'était pas juste. Et le lendemain, Enzo n'est pas revenu à l'école.",
+"debut": 37.75,
+"fin": 43.84
+},
+{
+"qui": "maitresse",
+"texte": "Enzo a déménagé, les enfants. Il a une nouvelle école !",
+"debut": 44.35,
+"fin": 47.11
+},
+{
+"qui": "narr",
+"texte": "Personne n'a fait le rapprochement avec son petit bâton. Même pas moi.",
+"debut": 47.47,
+"fin": 50.39
+},
+{
+"qui": "narr",
+"texte": "Le soir, la maîtresse a convoqué mes parents. Comme il n'y avait que des petites chaises, ils avaient les genoux à la hauteur des oreilles.",
+"debut": 51.5,
+"fin": 57.37
+},
+{
+"qui": "maitresse",
+"texte": "Il voit des chiffres au-dessus des gens.",
+"debut": 57.63,
+"fin": 59.07
+},
+{
+"qui": "papa",
+"texte": "Et… il compte bien ?",
+"debut": 59.63,
+"fin": 60.94
+},
+{
+"qui": "narr",
+"texte": "On m'a d'abord emmené chez le docteur des yeux. J'avais dix sur dix. Maman aurait préféré que j'aie besoin de lunettes.",
+"debut": 61.5,
+"fin": 66.45
+},
+{
+"qui": "narr",
+"texte": "Comme mes yeux allaient très bien, mes parents ont décidé de m'emmener voir un psychologue. Un docteur, mais pour ce qu'on a dans la tête.",
+"debut": 66.7,
+"fin": 72.16
+},
+{
+"qui": "psy",
+"texte": "Alors, Léo. Et moi, j'ai combien ?",
+"debut": 72.41,
+"fin": 74.58
+},
+{
+"qui": "leo3",
+"texte": "Un bâton et un canard.",
+"debut": 74.83,
+"fin": 76.1
+},
+{
+"qui": "narr",
+"texte": "Il a écrit « beaucoup d'imagination ». La semaine d'après, il avait deux bâtons, et celle d'après, un bâton et un rond. Lui, il trouvait que je faisais des progrès.",
+"debut": 76.35,
+"fin": 83.77
+},
+{
+"qui": "narr",
+"texte": "Moi, je voyais surtout que chaque mercredi, dans la voiture, maman avait les yeux rouges. Et que c'était toujours quand je parlais des chiffres.",
+"debut": 84.02,
+"fin": 89.53
+},
+{
+"qui": "narr",
+"texte": "Alors un jour, j'ai trouvé le remède tout seul.",
+"debut": 89.78,
+"fin": 92.28
+},
+{
+"qui": "leo3",
+"texte": "Je les vois plus.",
+"debut": 92.53,
+"fin": 93.3
+},
+{
+"qui": "psy",
+"texte": "Plus du tout ?",
+"debut": 93.55,
+"fin": 94.21
+},
+{
+"qui": "narr",
+"texte": "C'était la douzième séance. Sur le parking, mes parents m'ont serré très fort, j'ai eu deux boules de glace, et je n'ai jamais revu ce monsieur.",
+"debut": 94.46,
+"fin": 100.87
+},
+{
+"qui": "narr",
+"texte": "Et le dimanche, chez ma mamie, papa l'a annoncé à toute la famille.",
+"debut": 101.12,
+"fin": 104.63
+},
+{
+"qui": "papa",
+"texte": "Ça y est, il ne voit plus rien !",
+"debut": 104.88,
+"fin": 106.62
+},
+{
+"qui": "narr",
+"texte": "Tout le monde a applaudi, sauf mon papi, qui a avalé sa soupe de travers. Papi, il portait une casquette, même à table. Et chaque fois que je levais les yeux vers lui, il tirait dessus.",
+"debut": 106.87,
+"fin": 115.07
+},
+{
+"qui": "narr",
+"texte": "Et quand la cuisine s'est vidée, ma mamie s'est accroupie devant moi.",
+"debut": 115.32,
+"fin": 117.92
+},
+{
+"qui": "mamie",
+"texte": "Le mien, tu me le dis pas. D'accord ?",
+"debut": 118.17,
+"fin": 120.09
+},
+{
+"qui": "narr",
+"texte": "C'est la seule qui ne m'a jamais demandé si j'en étais sûr.",
+"debut": 120.34,
+"fin": 122.89
+},
+{
+"qui": "narr",
+"texte": "Après ça, je n'ai plus parlé des chiffres à personne. À huit ans, je passais tous mes dimanches dans le garage de Papi, au volant de sa petite voiture verte, à faire le bruit du moteur.",
+"debut": 123.14,
+"fin": 131.09
+},
+{
+"qui": "narr",
+"texte": "Et un soir, devant le portail, il m'a regardé. Pas dans les yeux. Un peu plus haut. Il n'a rien dit pendant un long moment.",
+"debut": 131.34,
+"fin": 136.16
+},
+{
+"qui": "papi",
+"texte": "Tiens. Elle te servira plus qu'à moi.",
+"debut": 136.41,
+"fin": 138.11
+},
+{
+"qui": "leo8",
+"texte": "Elle est trop grande, je vois rien !",
+"debut": 138.36,
+"fin": 140.21
+},
+{
+"qui": "papi",
+"texte": "C'est pour ça que je te la donne.",
+"debut": 140.46,
+"fin": 141.68
+},
+{
+"qui": "narr",
+"texte": "Il m'a serré dans ses bras, beaucoup plus longtemps que d'habitude. Et quand je me suis retourné dans l'allée, au-dessus de lui, il y avait un zéro.",
+"debut": 141.93,
+"fin": 147.45
+},
+{
+"qui": "leo8",
+"texte": "Papi, t'as un zéro !",
+"debut": 147.7,
+"fin": 149.09
+},
+{
+"qui": "papi",
+"texte": "C'est bien, un zéro. C'est tout rond !",
+"debut": 149.34,
+"fin": 151.59
+},
+{
+"qui": "narr",
+"texte": "Mais deux jours après, le téléphone a sonné. Maman a raccroché, et elle s'est assise par terre, avec son manteau. Papi était mort dans son sommeil.",
+"debut": 151.84,
+"fin": 158.41
+},
+{
+"qui": "narr",
+"texte": "Alors le samedi, il y avait beaucoup de monde chez ma mamie, et personne ne parlait fort. Moi, j'étais sous la table avec la casquette, et je comptais.",
+"debut": 158.66,
+"fin": 164.79
+},
+{
+"qui": "narr",
+"texte": "Enzo avait un, et je l'ai vu une fois. Le psy avait douze, et il y a eu douze séances. Papi avait zéro.",
+"debut": 165.04,
+"fin": 170.62
+},
+{
+"qui": "narr",
+"texte": "Ces chiffres, c'est le nombre de fois qu'il me reste à voir les gens.",
+"debut": 170.87,
+"fin": 173.45
+},
+{
+"qui": "narr",
+"texte": "Et là, les pantoufles de ma mamie sont arrivées. Elle s'est assise par terre, à côté de moi, sans rien demander. Je n'avais qu'à lever la tête pour savoir combien il m'en restait avec elle.",
+"debut": 173.7,
+"fin": 180.81
+},
+{
+"qui": "narr",
+"texte": "Alors j'ai tiré la visière sur mes yeux. Et je n'ai plus levé la tête pendant quatorze ans.",
+"debut": 181.06,
+"fin": 184.58
+},
+{
+"qui": "narr",
+"texte": "Aujourd'hui, j'ai vingt-deux ans, j'ai toujours la casquette, et je reconnais les gens à leurs chaussures. Mon patron, des mocassins à glands. Karim, des baskets vertes avec un trou.",
+"debut": 185.125,
+"fin": 192.915
+},
+{
+"qui": "narr",
+"texte": "Ça marche avec tout le monde, sauf avec ma mamie. Parce que dès que je m'assois à sa table, elle me retire ma casquette.",
+"debut": 193.165,
+"fin": 198.375
+},
+{
+"qui": "narr",
+"texte": "Du coup, j'ai trouvé une solution. Je n'y vais plus. Depuis un an, tous les dimanches, je lui écris le même message.",
+"debut": 198.625,
+"fin": 203.705
+},
+{
+"qui": "narr",
+"texte": "Et toi, derrière ton écran, je peux lever les yeux, si tu veux. Tu es à 1. Mais si tu t'abonnes maintenant… voilà, 300.",
+"debut": 203.955,
+"fin": 210.035
+},
+{
+"qui": "narr",
+"texte": "Et puis ce dimanche, elle m'appelle. Elle dit qu'elle a fait mon gâteau, et sa voix est un peu bizarre. Donc cette fois, je descends du bus.",
+"debut": 210.285,
+"fin": 216.315
+},
+{
+"qui": "mamie",
+"texte": "Pas de casquette à table.",
+"debut": 216.565,
+"fin": 217.855
+},
+{
+"qui": "narr",
+"texte": "Je garde les yeux sur ma soupe. Je regarde ma cuillère. Et dans la cuillère, à l'envers, tout petit, il y a un chiffre rouge.",
+"debut": 218.105,
+"fin": 223.735
+},
+{
+"qui": "narr",
+"texte": "Alors je lève la tête, et il reste 3.",
+"debut": 223.985,
+"fin": 225.965
+},
+{
+"qui": "mamie",
+"texte": "Mange, ça refroidit.",
+"debut": 226.215,
+"fin": 227.625
+},
+{
+"qui": "narr",
+"texte": "Mais une demi-heure plus tard, Karim klaxonne. Ce soir, on joue la finale, et je suis le seul gardien. J'embrasse ma mamie, je dis « dimanche prochain, promis », et quand je me retourne au portail, le 3 est devenu 2.",
+"debut": 227.875,
+"fin": 237.175
+},
+{
+"qui": "hero",
+"texte": "Non, mais là, c'est vrai ! Je viendrai tous les dimanches ! Et le mercredi !",
+"debut": 237.425,
+"fin": 240.815
+},
+{
+"qui": "narr",
+"texte": "Toujours 2. Ce chiffre se fiche de ce que je promets. Il compte ce que je vais vraiment faire.",
+"debut": 241.065,
+"fin": 244.985
+},
+{
+"qui": "narr",
+"texte": "Derrière la vitre, elle lave les deux assiettes. Elle essuie la mienne, elle la range, et elle s'assoit toute seule devant ma chaise.",
+"debut": 245.235,
+"fin": 250.565
+},
+{
+"qui": "karim",
+"texte": "Bon, tu montes ? Ils vont commencer sans nous !",
+"debut": 250.815,
+"fin": 252.635
+},
+{
+"qui": "narr",
+"texte": "Je regarde le scooter, je regarde la fenêtre, et je lui rends le casque.",
+"debut": 252.885,
+"fin": 256.835
+},
+{
+"qui": "hero",
+"texte": "Commencez sans moi.",
+"debut": 257.085,
+"fin": 258.015
+},
+{
+"qui": "narr",
+"texte": "Et je retourne sonner chez ma mamie.",
+"debut": 258.265,
+"fin": 259.815
+},
+{
+"qui": "mamie",
+"texte": "T'as oublié quelque chose ?",
+"debut": 260.065,
+"fin": 261.195
+},
+{
+"qui": "hero",
+"texte": "Ouais. La vaisselle.",
+"debut": 261.445,
+"fin": 263.595
+},
+{
+"qui": "mamie",
+"texte": "Elle est faite, la vaisselle.",
+"debut": 263.845,
+"fin": 265.295
+},
+{
+"qui": "narr",
+"texte": "Alors j'ouvre le placard, je sors une assiette propre, et je la mets dans l'évier.",
+"debut": 265.545,
+"fin": 269.295
+},
+{
+"qui": "narr",
+"texte": "Elle me regarde un moment. Puis elle va chercher la grande soupière, celle qu'on ne sort qu'à Noël, et elle me la pose dans les mains.",
+"debut": 269.545,
+"fin": 275.105
+},
+{
+"qui": "narr",
+"texte": "On relave toute la cuisine. Elle me raconte que Papi cassait un verre par semaine, exprès, pour être viré de la vaisselle.",
+"debut": 275.355,
+"fin": 280.735
+},
+{
+"qui": "narr",
+"texte": "Et au milieu d'une phrase, au-dessus de ses cheveux, le 2 se met à tourner. 5. 12. 18.",
+"debut": 280.985,
+"fin": 286.305
+},
+{
+"qui": "narr",
+"texte": "Ce soir-là, quand je rentre à pied, sans finale et sans scooter, il s'est arrêté sur 21.",
+"debut": 286.555,
+"fin": 290.965
+},
+{
+"qui": "narr",
+"texte": "Sauf que devant ma porte, il y a Karim. Et Karim, il a perdu la finale.",
+"debut": 291.5,
+"fin": 295.79
+},
+{
+"qui": "karim",
+"texte": "Neuf à zéro. On a mis mon cousin dans les buts. Il a des lunettes, et il les avait oubliées.",
+"debut": 296.04,
+"fin": 300.33
+},
+{
+"qui": "hero",
+"texte": "Karim, les chiffres. Je les ai jamais perdus.",
+"debut": 300.58,
+"fin": 303.2
+},
+{
+"qui": "karim",
+"texte": "Je sais. T'as passé tout le CM2 à parler à mes lacets. Je suis à combien ?",
+"debut": 303.45,
+"fin": 306.67
+},
+{
+"qui": "hero",
+"texte": "Neuf mille quatre cents.",
+"debut": 306.92,
+"fin": 307.85
+},
+{
+"qui": "karim",
+"texte": "C'est tout ? Avec une coloc, on serait à vingt mille.",
+"debut": 308.1,
+"fin": 310.73
+},
+{
+"qui": "narr",
+"texte": "Ça fait un an qu'il me demande de prendre une coloc. Sauf que tout ce qu'on a visité était soit trop cher, soit un garage.",
+"debut": 310.98,
+"fin": 316.67
+},
+{
+"qui": "hero",
+"texte": "Le garage, il y avait encore la voiture dedans, Karim.",
+"debut": 316.92,
+"fin": 319.39
+},
+{
+"qui": "narr",
+"texte": "Le lendemain, après le travail, je retourne donc chez ma mamie. Et j'apprends plein de choses. Que ma mamie parle à sa radio, qu'elle triche au rami, et qu'il y a quelqu'un dans son poêle.",
+"debut": 319.64,
+"fin": 328.0
+},
+{
+"qui": "hero",
+"texte": "Mamie. Il y a un truc qui bouge, là-dedans.",
+"debut": 328.25,
+"fin": 330.68
+},
+{
+"qui": "mamie",
+"texte": "C'est Gérard.",
+"debut": 330.93,
+"fin": 331.52
+},
+{
+"qui": "narr",
+"texte": "Gérard, c'est un pigeon. Il a fait son nid tout en haut, dans la cheminée, l'hiver où Papi est parti. Depuis, elle n'a plus jamais allumé le poêle.",
+"debut": 331.77,
+"fin": 338.7
+},
+{
+"qui": "hero",
+"texte": "T'as froid tout l'hiver pour un pigeon ?",
+"debut": 338.95,
+"fin": 340.54
+},
+{
+"qui": "mamie",
+"texte": "J'ai des radiateurs. Et puis lui, il vient manger tous les soirs.",
+"debut": 340.79,
+"fin": 343.72
+},
+{
+"qui": "narr",
+"texte": "Elle dit ça gentiment, en coupant le gâteau. Moi, j'enlève mes raisins, comme quand j'étais petit, je les aligne sur le bord de l'assiette, et je ne réponds rien.",
+"debut": 343.97,
+"fin": 350.89
+},
+{
+"qui": "narr",
+"texte": "Le deuxième soir, je lui avoue que je viens en bus parce que j'ai raté mon permis trois fois. Alors elle m'emmène dans le garage. La petite voiture verte n'a pas roulé depuis lui.",
+"debut": 351.14,
+"fin": 358.14
+},
+{
+"qui": "mamie",
+"texte": "Il m'a appris là-dedans. Tu montes ?",
+"debut": 358.39,
+"fin": 359.88
+},
+{
+"qui": "narr",
+"texte": "Elle pose un gâteau sur le tableau de bord, juste devant moi, sans rien pour le tenir.",
+"debut": 360.13,
+"fin": 364.1
+},
+{
+"qui": "mamie",
+"texte": "S'il glisse, on recommence.",
+"debut": 364.35,
+"fin": 366.16
+},
+{
+"qui": "narr",
+"texte": "Je démarre. Le gâteau finit dans son sac.",
+"debut": 366.41,
+"fin": 368.61
+},
+{
+"qui": "narr",
+"texte": "Au deuxième gâteau, je passe la première sans le faire bouger. Au troisième, je fais le tour du village, et je freine tellement doucement que même Gérard, sur le toit, ne se réveille pas.",
+"debut": 368.86,
+"fin": 377.29
+},
+{
+"qui": "mamie",
+"texte": "Voilà. Quand on tient à quelque chose, on y va comme ça.",
+"debut": 377.54,
+"fin": 380.56
+},
+{
+"qui": "narr",
+"texte": "Sur le chemin du retour, elle s'endort la bouche ouverte, et moi, je roule à vingt à l'heure pour ne pas la réveiller. Derrière nous, il y a onze voitures.",
+"debut": 380.81,
+"fin": 387.59
+},
+{
+"qui": "narr",
+"texte": "Je devrais être content, sauf que le mercredi soir, au portail, je fais un calcul. Lundi, 20. Mardi, 19. Mercredi, 18.",
+"debut": 387.84,
+"fin": 395.59
+},
+{
+"qui": "narr",
+"texte": "Que ça baisse d'un quand on se quitte, c'est normal, Karim aussi. Mais lui, il lui en reste neuf mille. Et ma mamie, je la vois tous les jours.",
+"debut": 395.84,
+"fin": 401.96
+},
+{
+"qui": "hero",
+"texte": "Dix-huit fois, une par jour. Donc c'est dix-huit jours.",
+"debut": 402.21,
+"fin": 404.71
+},
+{
+"qui": "narr",
+"texte": "Peut-être que ce chiffre est bête. Alors j'ouvre le portail, je sors, je rentre, je ressors, je rentre.",
+"debut": 404.96,
+"fin": 410.61
+},
+{
+"qui": "narr",
+"texte": "18. Les faux départs, ça ne compte pas.",
+"debut": 410.86,
+"fin": 413.12
+},
+{
+"qui": "mamie",
+"texte": "Tu répares le portail ?",
+"debut": 413.37,
+"fin": 414.44
+},
+{
+"qui": "hero",
+"texte": "Oui ! Il… il grince !",
+"debut": 414.69,
+"fin": 416.37
+},
+{
+"qui": "narr",
+"texte": "Le lendemain, pendant qu'elle râpe ses carottes, je compte les jours sur le calendrier du frigo. Dix-sept cases plus loin, je tombe sur un dimanche, et il est entouré en rouge.",
+"debut": 416.62,
+"fin": 424.08
+},
+{
+"qui": "hero",
+"texte": "Mamie, il y a quoi, ce dimanche-là ?",
+"debut": 424.33,
+"fin": 425.82
+},
+{
+"qui": "narr",
+"texte": "La râpe s'arrête.",
+"debut": 426.07,
+"fin": 426.91
+},
+{
+"qui": "mamie",
+"texte": "Le coiffeur.",
+"debut": 427.16,
+"fin": 427.87
+},
+{
+"qui": "hero",
+"texte": "Un dimanche ?",
+"debut": 428.12,
+"fin": 428.99
+},
+{
+"qui": "mamie",
+"texte": "C'est un très bon coiffeur.",
+"debut": 429.24,
+"fin": 430.46
+},
+{
+"qui": "narr",
+"texte": "Elle ment. Et ma mamie, quand elle ment, elle râpe. Ce soir-là, on mange des carottes pour douze, et même Gérard n'en veut plus.",
+"debut": 430.71,
+"fin": 437.08
+},
+{
+"qui": "narr",
+"texte": "Une date qu'on cache, pour moi, c'est une opération. Donc je fonce voir maman, qui est infirmière.",
+"debut": 437.625,
+"fin": 441.905
+},
+{
+"qui": "hero",
+"texte": "Maman, Mamie est malade ?",
+"debut": 442.155,
+"fin": 444.265
+},
+{
+"qui": "maman",
+"texte": "Pas que je sache. Pourquoi, elle t'a dit quelque chose ?",
+"debut": 444.515,
+"fin": 447.015
+},
+{
+"qui": "hero",
+"texte": "Tu l'as vue quand, toi ?",
+"debut": 447.265,
+"fin": 448.185
+},
+{
+"qui": "maman",
+"texte": "Je devais l'appeler demain.",
+"debut": 448.435,
+"fin": 449.585
+},
+{
+"qui": "narr",
+"texte": "On regarde tous les deux le même carreau par terre.",
+"debut": 449.835,
+"fin": 451.755
+},
+{
+"qui": "maman",
+"texte": "Elle ne viendra jamais se faire examiner. La dernière fois, elle est sortie par la fenêtre. Ou alors, il faudrait qu'elle gagne quelque chose. Elle adore gagner.",
+"debut": 452.005,
+"fin": 459.305
+},
+{
+"qui": "narr",
+"texte": "Alors maman invente une fausse tombola. Et le samedi, ma mamie arrive au centre de santé avec son beau manteau et un ticket de tombola. Premier prix : un bilan de santé complet.",
+"debut": 459.555,
+"fin": 467.865
+},
+{
+"qui": "mamie",
+"texte": "La voisine, elle a gagné un jambon.",
+"debut": 468.115,
+"fin": 470.395
+},
+{
+"qui": "narr",
+"texte": "Moi, je me cache derrière le panneau avec les lettres, parce que si elle me voit, elle comprendra tout.",
+"debut": 470.645,
+"fin": 475.125
+},
+{
+"qui": "maman",
+"texte": "Lis-moi la dernière ligne, maman.",
+"debut": 475.375,
+"fin": 476.755
+},
+{
+"qui": "mamie",
+"texte": "Z, U, D. Et il y a un O qui cligne.",
+"debut": 477.005,
+"fin": 480.195
+},
+{
+"qui": "narr",
+"texte": "Ensuite, elle pédale vingt minutes sur le vélo, en manteau, et elle demande s'il y a une côte.",
+"debut": 480.445,
+"fin": 484.985
+},
+{
+"qui": "mamie",
+"texte": "Il paraît que j'ai le cœur d'une femme de quarante ans. Et toujours pas de jambon.",
+"debut": 485.235,
+"fin": 489.035
+},
+{
+"qui": "narr",
+"texte": "Donc elle n'est pas malade. Je devrais être soulagé, sauf qu'au-dessus de son beau manteau, il y a écrit 16.",
+"debut": 489.285,
+"fin": 494.755
+},
+{
+"qui": "narr",
+"texte": "Le lundi, j'ai mon permis, au quatrième essai, parce que j'ai conduit comme s'il y avait un gâteau devant moi. Donc j'arrive en klaxonnant dans toute la rue, et ma mamie applaudit avec ses gants de cuisine. Au-dessus des gants, 14.",
+"debut": 495.005,
+"fin": 504.945
+},
+{
+"qui": "narr",
+"texte": "Et c'est en posant mes clés que je remarque les cartons.",
+"debut": 505.195,
+"fin": 507.415
+},
+{
+"qui": "hero",
+"texte": "Tu fais quoi ?",
+"debut": 507.665,
+"fin": 508.315
+},
+{
+"qui": "mamie",
+"texte": "Du tri.",
+"debut": 508.565,
+"fin": 509.125
+},
+{
+"qui": "narr",
+"texte": "Elle a donné sa machine à coudre à la voisine. Et derrière chaque photo, elle a écrit un prénom. Sur celle où je souffle mes six bougies, il y a le mien.",
+"debut": 509.375,
+"fin": 515.115
+},
+{
+"qui": "narr",
+"texte": "Une date cachée. Des affaires qu'on donne. Je ne connais qu'une seule raison de faire ça, et je n'arrive pas à la dire.",
+"debut": 515.365,
+"fin": 520.195
+},
+{
+"qui": "hero",
+"texte": "Mamie, si ça n'allait pas, tu me le dirais ?",
+"debut": 520.445,
+"fin": 523.295
+},
+{
+"qui": "mamie",
+"texte": "Bien sûr.",
+"debut": 523.545,
+"fin": 524.125
+},
+{
+"qui": "narr",
+"texte": "Je voudrais insister, mais elle part chercher un carton en haut, et la troisième marche de l'escalier craque sous son pied. Je la rattrape par la manche.",
+"debut": 524.375,
+"fin": 529.805
+},
+{
+"qui": "hero",
+"texte": "Je te la répare demain !",
+"debut": 530.055,
+"fin": 531.245
+},
+{
+"qui": "mamie",
+"texte": "Certainement pas. Je l'enjambe depuis dix ans, elle et moi, on se connaît.",
+"debut": 531.495,
+"fin": 535.045
+},
+{
+"qui": "narr",
+"texte": "Ce soir-là, en rentrant chez moi, je crois avoir trouvé. Quelqu'un en pleine forme, à qui il reste treize jours, c'est quelqu'un à qui il va arriver un accident.",
+"debut": 535.295,
+"fin": 542.045
+},
+{
+"qui": "narr",
+"texte": "Avec Karim, on entoure en rouge tout ce qui peut la blesser là-bas. La marche, la prise qui pend, le tapis qui fait un pli. À minuit, on en a trente et un.",
+"debut": 542.295,
+"fin": 549.545
+},
+{
+"qui": "karim",
+"texte": "Le canard en plastique, il est dangereux comment ?",
+"debut": 549.795,
+"fin": 552.035
+},
+{
+"qui": "hero",
+"texte": "Elle marche dessus, elle glisse, elle part dans la baignoire.",
+"debut": 552.285,
+"fin": 554.945
+},
+{
+"qui": "karim",
+"texte": "Et le poêle ?",
+"debut": 555.195,
+"fin": 555.785
+},
+{
+"qui": "hero",
+"texte": "Non, lui, il est éteint depuis quatorze ans. Il y a Gérard dedans.",
+"debut": 556.035,
+"fin": 559.025
+},
+{
+"qui": "narr",
+"texte": "Et c'est le seul qu'on n'entoure pas.",
+"debut": 559.275,
+"fin": 560.725
+},
+{
+"qui": "karim",
+"texte": "Sauf qu'elle veut pas que tu répares.",
+"debut": 560.975,
+"fin": 562.345
+},
+{
+"qui": "hero",
+"texte": "Le jour, non.",
+"debut": 562.595,
+"fin": 563.695
+},
+{
+"qui": "karim",
+"texte": "Donc on va cambrioler ta grand-mère.",
+"debut": 563.945,
+"fin": 565.945
+},
+{
+"qui": "hero",
+"texte": "À l'envers.",
+"debut": 566.195,
+"fin": 566.975
+},
+{
+"qui": "narr",
+"texte": "Une heure plus tard, on est devant chez elle. La nuit, elle dort, donc ça ne compte pas comme une fois. On entre par la fenêtre de la cuisine. Je suis tout en noir. Karim aussi devait l'être, mais il n'a trouvé que son imperméable jaune.",
+"debut": 567.542,
+"fin": 577.522
+},
+{
+"qui": "karim",
+"texte": "Il est noir à l'intérieur.",
+"debut": 577.772,
+"fin": 579.122
+},
+{
+"qui": "narr",
+"texte": "L'ampoule est morte, alors je compte mes pas. Sept de la fenêtre à la table. Et je saute la lame qui grince.",
+"debut": 579.372,
+"fin": 584.132
+},
+{
+"qui": "narr",
+"texte": "On répare la marche et la prise. Au-dessus de nous, ma mamie ronfle comme un camion, et chaque fois que le camion s'arrête, on s'arrête aussi.",
+"debut": 584.382,
+"fin": 590.522
+},
+{
+"qui": "narr",
+"texte": "Le seul témoin, c'est Gérard. Il nous regarde par la vitre, et il a l'air très déçu.",
+"debut": 590.772,
+"fin": 595.642
+},
+{
+"qui": "narr",
+"texte": "Avant de partir, je change l'ampoule. Et sur la table, il y a un reste de gâteau, sous une cloche.",
+"debut": 595.892,
+"fin": 600.242
+},
+{
+"qui": "karim",
+"texte": "On est des cambrioleurs. Il faut bien voler quelque chose.",
+"debut": 600.492,
+"fin": 603.202
+},
+{
+"qui": "narr",
+"texte": "On mange une part chacun, debout dans le noir. Et sans y penser, j'aligne mes raisins sur le bord de l'assiette.",
+"debut": 603.452,
+"fin": 607.982
+},
+{
+"qui": "narr",
+"texte": "Le lendemain matin, à huit heures, elle m'appelle, en vidéo. Comme d'habitude, elle tient le téléphone à l'envers, et je ne vois que son plafond.",
+"debut": 608.232,
+"fin": 614.462
+},
+{
+"qui": "mamie",
+"texte": "Mon grand, j'ai eu un cambrioleur cette nuit.",
+"debut": 614.712,
+"fin": 617.182
+},
+{
+"qui": "hero",
+"texte": "Quoi ? Et il t'a volé quoi ?",
+"debut": 617.432,
+"fin": 618.822
+},
+{
+"qui": "mamie",
+"texte": "Du gâteau. Et il m'a réparé la marche.",
+"debut": 619.072,
+"fin": 621.692
+},
+{
+"qui": "hero",
+"texte": "T'as appelé la police ?",
+"debut": 621.942,
+"fin": 623.072
+},
+{
+"qui": "mamie",
+"texte": "Pour leur dire quoi ? J'ai encore la gouttière qui fuit.",
+"debut": 623.322,
+"fin": 625.562
+},
+{
+"qui": "narr",
+"texte": "Du coup, on revient. La deuxième nuit, sur la table, il y a une thermos de café et un mot : « Fermez bien la fenêtre en partant, il y a des courants d'air. »",
+"debut": 625.812,
+"fin": 632.942
+},
+{
+"qui": "karim",
+"texte": "Il y a deux tasses.",
+"debut": 633.192,
+"fin": 634.312
+},
+{
+"qui": "narr",
+"texte": "La troisième nuit, ce n'est plus un mot, c'est une liste. Et la quatrième, le gâteau n'a plus de raisins.",
+"debut": 634.562,
+"fin": 639.352
+},
+{
+"qui": "karim",
+"texte": "Bizarre. Hier, il y en avait.",
+"debut": 639.602,
+"fin": 641.302
+},
+{
+"qui": "hero",
+"texte": "Elle a dû finir le paquet.",
+"debut": 641.552,
+"fin": 642.782
+},
+{
+"qui": "narr",
+"texte": "Il y a une seule chose que je n'arrive pas à réparer, c'est l'ampoule au-dessus de la table. Quand je dîne avec elle, elle marche. Quand je reviens la nuit, elle est morte. Je l'ai déjà changée quatre fois.",
+"debut": 643.032,
+"fin": 651.022
+},
+{
+"qui": "narr",
+"texte": "Karim en ramène une chez lui, par curiosité. Il la visse dans sa lampe, et elle s'allume.",
+"debut": 651.272,
+"fin": 655.062
+},
+{
+"qui": "karim",
+"texte": "Elle est pas morte, ton ampoule.",
+"debut": 655.312,
+"fin": 656.792
+},
+{
+"qui": "hero",
+"texte": "Alors c'est dans le mur.",
+"debut": 657.042,
+"fin": 658.112
+},
+{
+"qui": "narr",
+"texte": "Et la cinquième nuit, une lumière s'allume en haut de l'escalier. Karim saute par la fenêtre, et moi, je suis coincé dans le couloir.",
+"debut": 658.362,
+"fin": 664.292
+},
+{
+"qui": "narr",
+"texte": "J'ai une seconde. Alors je me colle au mur, je lève les deux bras, et je fais le portemanteau.",
+"debut": 664.542,
+"fin": 668.212
+},
+{
+"qui": "narr",
+"texte": "Ma mamie descend, sans rater une marche. Elle s'arrête devant moi. Elle enlève son gilet, et elle me l'accroche sur le bras.",
+"debut": 668.462,
+"fin": 673.332
+},
+{
+"qui": "narr",
+"texte": "Elle reste là un petit moment, dans le noir, comme quelqu'un qui écoute.",
+"debut": 673.582,
+"fin": 676.562
+},
+{
+"qui": "mamie",
+"texte": "C'est quand même mieux, une maison où ça fait du bruit.",
+"debut": 676.812,
+"fin": 679.242
+},
+{
+"qui": "narr",
+"texte": "Puis elle va boire son verre d'eau, et elle remonte se coucher. Je reste dix minutes sans bouger, avec le gilet sur le bras. Il sent la lessive et la cannelle.",
+"debut": 679.492,
+"fin": 685.902
+},
+{
+"qui": "narr",
+"texte": "Le dimanche, les trente et un cercles sont barrés. Il ne reste plus rien de dangereux dans cette maison, à part Gérard quand on touche à son pain.",
+"debut": 686.152,
+"fin": 691.952
+},
+{
+"qui": "narr",
+"texte": "Donc j'arrive chez elle à midi, je lève la tête, et je souris d'avance.",
+"debut": 692.202,
+"fin": 695.802
+},
+{
+"qui": "narr",
+"texte": "8. Exactement ce qu'il aurait affiché si je n'avais rien fait.",
+"debut": 696.052,
+"fin": 698.972
+},
+{
+"qui": "mamie",
+"texte": "Eh bien, entre ! Tu fais une tête, on dirait que t'as pas dormi.",
+"debut": 699.222,
+"fin": 702.322
+},
+{
+"qui": "narr",
+"texte": "Et derrière elle, dans le couloir, il y a deux fois plus de cartons que la semaine dernière.",
+"debut": 702.572,
+"fin": 706.502
+},
+{
+"qui": "narr",
+"texte": "Alors la nuit même, je reviens avec Karim, mais pas pour réparer. Je cherche ce qu'elle me cache. Et la seule pièce que je n'ai jamais ouverte, c'est le cellier.",
+"debut": 707.042,
+"fin": 713.852
+},
+{
+"qui": "narr",
+"texte": "Il n'y a qu'un grand congélateur. Je soulève le couvercle, et dedans, il y a des gâteaux. Le même gâteau, partout, bien emballé.",
+"debut": 714.102,
+"fin": 720.192
+},
+{
+"qui": "karim",
+"texte": "Elle ouvre une boulangerie ?",
+"debut": 720.442,
+"fin": 721.512
+},
+{
+"qui": "narr",
+"texte": "Sur chaque paquet, il y a une étiquette, avec une date et mon prénom. Le 8 mars. Le 15 mars. Le 22 mars. Que des dimanches.",
+"debut": 721.762,
+"fin": 728.422
+},
+{
+"qui": "narr",
+"texte": "Je sors mon téléphone, et je remonte mes messages. Le 8 mars, j'ai écrit « dimanche prochain, promis ». Le 15 aussi. Le 22 aussi.",
+"debut": 728.672,
+"fin": 735.112
+},
+{
+"qui": "narr",
+"texte": "Tous les dimanches, elle avait fait le gâteau.",
+"debut": 735.362,
+"fin": 737.192
+},
+{
+"qui": "karim",
+"texte": "Il y en a cinquante-deux.",
+"debut": 737.442,
+"fin": 738.452
+},
+{
+"qui": "narr",
+"texte": "Sur le dessus, il y en a un tout neuf. L'étiquette n'a pas de date. Elle dit : « Sans raisins, pour mon cambrioleur. »",
+"debut": 738.702,
+"fin": 743.922
+},
+{
+"qui": "hero",
+"texte": "Elle sait que c'est moi.",
+"debut": 744.172,
+"fin": 745.282
+},
+{
+"qui": "narr",
+"texte": "Je voudrais refermer, mais il y a une feuille coincée sous le couvercle, pliée en quatre. C'est la facture d'un camion de déménagement. Pour le lendemain du cercle rouge.",
+"debut": 745.532,
+"fin": 751.982
+},
+{
+"qui": "narr",
+"texte": "Alors je ne rentre pas chez moi. Quand elle descend à six heures, je suis assis à la table, et j'ai mis deux assiettes.",
+"debut": 752.232,
+"fin": 757.042
+},
+{
+"qui": "mamie",
+"texte": "Tiens. Mon cambrioleur a oublié de partir.",
+"debut": 757.292,
+"fin": 759.482
+},
+{
+"qui": "hero",
+"texte": "Tu t'en vas où ?",
+"debut": 759.732,
+"fin": 760.392
+},
+{
+"qui": "narr",
+"texte": "Elle ne râpe rien. Elle s'assoit.",
+"debut": 760.642,
+"fin": 762.092
+},
+{
+"qui": "mamie",
+"texte": "Chez ma sœur Odette, au bord de la mer. J'ai rendu la maison au propriétaire. Le gaz s'arrête dimanche à minuit, et le camion passe lundi à huit heures.",
+"debut": 762.342,
+"fin": 769.872
+},
+{
+"qui": "hero",
+"texte": "Mais t'adores cette maison !",
+"debut": 770.122,
+"fin": 771.462
+},
+{
+"qui": "mamie",
+"texte": "Elle est grande. Le soir, je mets la radio dans la chambre d'à côté, pour que ça parle.",
+"debut": 771.712,
+"fin": 775.682
+},
+{
+"qui": "narr",
+"texte": "Je regarde la radio. Je croyais qu'elle l'écoutait.",
+"debut": 775.932,
+"fin": 778.242
+},
+{
+"qui": "hero",
+"texte": "Pourquoi tu me l'as pas dit ?",
+"debut": 778.492,
+"fin": 779.642
+},
+{
+"qui": "mamie",
+"texte": "J'allais le faire, ce dimanche-là. Et puis t'es revenu faire la vaisselle. Après, tu venais tous les jours, et t'avais l'air content. Je voulais pas que tu viennes pour me dire au revoir.",
+"debut": 779.892,
+"fin": 787.842
+},
+{
+"qui": "narr",
+"texte": "Je cherche quelque chose à répondre, et il n'y a rien. Alors je mange. C'est le meilleur gâteau de ma vie, et je n'arrive pas à l'avaler.",
+"debut": 788.092,
+"fin": 793.952
+},
+{
+"qui": "narr",
+"texte": "Donc c'était ça, le chiffre. Elle part. Et contre un déménagement, il existe un truc très simple, ça s'appelle un train.",
+"debut": 794.202,
+"fin": 799.642
+},
+{
+"qui": "narr",
+"texte": "J'achète un billet pour chaque week-end jusqu'à l'été. Ça me coûte tout ce que j'avais mis de côté. Je n'ai rien promis, cette fois. J'ai payé.",
+"debut": 799.892,
+"fin": 805.592
+},
+{
+"qui": "narr",
+"texte": "Je lui montre les billets, elle me serre contre elle. Et par-dessus son épaule, je lève les yeux pour voir le chiffre exploser.",
+"debut": 805.842,
+"fin": 811.502
+},
+{
+"qui": "narr",
+"texte": "7.",
+"debut": 811.752,
+"fin": 812.692
+},
+{
+"qui": "hero",
+"texte": "Non. Non, j'ai les billets.",
+"debut": 812.942,
+"fin": 814.632
+},
+{
+"qui": "narr",
+"texte": "J'irais la voir à pied, s'il le fallait. Et il ne reste que sept fois. Donc ce n'est pas le déménagement.",
+"debut": 814.882,
+"fin": 819.402
+},
+{
+"qui": "narr",
+"texte": "Ça veut dire que dimanche, avant même que le camion arrive, il va se passer autre chose.",
+"debut": 819.652,
+"fin": 823.532
+},
+{
+"qui": "narr",
+"texte": "Alors le soir même, pendant le dîner, j'essaie de tout lui dire.",
+"debut": 823.782,
+"fin": 826.782
+},
+{
+"qui": "hero",
+"texte": "Mamie, faut que je te dise. Les chiffres, quand j'étais petit…",
+"debut": 827.032,
+"fin": 830.492
+},
+{
+"qui": "mamie",
+"texte": "Mange, ça refroidit.",
+"debut": 830.742,
+"fin": 832.152
+},
+{
+"qui": "narr",
+"texte": "Elle l'a dit doucement, mais comme on ferme une porte. Et le lendemain, elle porte un chapeau à table.",
+"debut": 832.402,
+"fin": 837.132
+},
+{
+"qui": "hero",
+"texte": "C'est quoi, ce chapeau ?",
+"debut": 837.382,
+"fin": 838.592
+},
+{
+"qui": "mamie",
+"texte": "Il fait frais.",
+"debut": 838.842,
+"fin": 839.562
+},
+{
+"qui": "narr",
+"texte": "Alors j'arrête de demander, et j'en profite. Le mardi, elle m'apprend le gâteau, et je mets du sel. Le mercredi, on emmène la petite voiture verte voir la mer, juste pour vérifier si elle est bien.",
+"debut": 839.812,
+"fin": 848.342
+},
+{
+"qui": "mamie",
+"texte": "Elle est un peu grande aussi, celle-là.",
+"debut": 848.592,
+"fin": 850.132
+},
+{
+"qui": "narr",
+"texte": "Le jeudi, Karim vient dîner, et elle l'appelle « l'autre cambrioleur ». Le vendredi, maman passe pour cinq minutes, et elle repart à minuit.",
+"debut": 850.382,
+"fin": 856.532
+},
+{
+"qui": "narr",
+"texte": "5. 4. 3. C'est la plus belle semaine de ma vie, et toutes les nuits, je vérifie encore les prises, sous l'ampoule toujours morte.",
+"debut": 856.782,
+"fin": 863.362
+},
+{
+"qui": "narr",
+"texte": "Le samedi, il ne reste presque plus rien dans la cuisine, à part la table, deux fauteuils, quinze cartons devant la porte, et le vieux poêle, trop lourd pour le camion.",
+"debut": 863.612,
+"fin": 871.042
+},
+{
+"qui": "narr",
+"texte": "Et sur le rebord de la fenêtre, les miettes d'hier sont toujours là.",
+"debut": 871.292,
+"fin": 874.172
+},
+{
+"qui": "mamie",
+"texte": "Tu vois, même Gérard a déménagé.",
+"debut": 874.422,
+"fin": 876.432
+},
+{
+"qui": "narr",
+"texte": "Elle le dit en rigolant. Mais elle laisse la fenêtre entrouverte jusqu'au soir, au cas où.",
+"debut": 876.682,
+"fin": 880.592
+},
+{
+"qui": "narr",
+"texte": "Au portail, je me retourne. Il reste 1.",
+"debut": 880.842,
+"fin": 882.892
+},
+{
+"qui": "narr",
+"texte": "Le chiffre baisse quand on se quitte. Donc le dimanche, j'arrive à sept heures du matin, avec mon oreiller, et j'ai décidé de ne pas la quitter du tout.",
+"debut": 883.458,
+"fin": 889.898
+},
+{
+"qui": "narr",
+"texte": "Je la suis au jardin. Je la suis au garage. Je la suis chez la voisine, qui rend la machine à coudre parce qu'elle fait trop de bruit.",
+"debut": 890.148,
+"fin": 895.368
+},
+{
+"qui": "mamie",
+"texte": "Là, je vais aux toilettes.",
+"debut": 895.618,
+"fin": 897.128
+},
+{
+"qui": "hero",
+"texte": "Je t'attends. Tu peux chanter ?",
+"debut": 897.378,
+"fin": 898.598
+},
+{
+"qui": "narr",
+"texte": "Elle chante. Très faux, et très longtemps, exprès.",
+"debut": 898.848,
+"fin": 902.408
+},
+{
+"qui": "narr",
+"texte": "À midi, 1. À dix-huit heures, 1. J'ai rangé les couteaux, et goûté sa soupe avant elle.",
+"debut": 902.658,
+"fin": 907.208
+},
+{
+"qui": "narr",
+"texte": "À minuit, je regarde l'aiguille passer de l'autre côté. Le dimanche entouré en rouge est fini. Il ne s'est rien passé.",
+"debut": 907.458,
+"fin": 912.598
+},
+{
+"qui": "mamie",
+"texte": "Tu vois. Le coiffeur est pas venu.",
+"debut": 912.848,
+"fin": 914.568
+},
+{
+"qui": "narr",
+"texte": "Je rigole, et je me rends compte que ça fait trois semaines que je n'ai pas respiré. Le gaz vient de s'arrêter, et les radiateurs avec, alors il fait très froid. Je ferme les yeux, juste une minute.",
+"debut": 914.818,
+"fin": 922.918
+},
+{
+"qui": "narr",
+"texte": "Quand j'ouvre les yeux, il est quatre heures du matin, j'ai son gilet sur les épaules, et il fait bon.",
+"debut": 923.168,
+"fin": 927.258
+},
+{
+"qui": "narr",
+"texte": "Je referme les yeux. J'ai la tête lourde, et il fait vraiment bon.",
+"debut": 927.508,
+"fin": 931.478
+},
+{
+"qui": "narr",
+"texte": "Et là, j'entends trois petits coups contre la vitre.",
+"debut": 931.728,
+"fin": 933.828
+},
+{
+"qui": "narr",
+"texte": "C'est Gérard. Il est sur le rebord, tout gonflé, et il me regarde comme si je lui avais pris sa chambre.",
+"debut": 934.078,
+"fin": 938.848
+},
+{
+"qui": "hero",
+"texte": "Qu'est-ce que tu fais dehors, toi ?",
+"debut": 939.098,
+"fin": 940.688
+},
+{
+"qui": "narr",
+"texte": "S'il est revenu, c'est que son nid est toujours là-haut, dans la cheminée. Et les radiateurs sont coupés. Alors pourquoi il fait bon ?",
+"debut": 940.938,
+"fin": 946.358
+},
+{
+"qui": "narr",
+"texte": "Dans le coin de la cuisine, le vieux poêle est allumé.",
+"debut": 946.608,
+"fin": 949.048
+},
+{
+"qui": "narr",
+"texte": "Je dormais, j'avais froid, et elle croyait Gérard parti. Elle l'a allumé pour moi.",
+"debut": 949.298,
+"fin": 953.238
+},
+{
+"qui": "narr",
+"texte": "Le nid bouche la cheminée, donc le poêle remplit la pièce d'un gaz qu'on ne voit pas et qu'on ne sent pas.",
+"debut": 953.488,
+"fin": 958.458
+},
+{
+"qui": "hero",
+"texte": "Mamie ?",
+"debut": 958.708,
+"fin": 959.378
+},
+{
+"qui": "narr",
+"texte": "Elle dort, et elle ne répond pas. Au-dessus de sa tête, le 1 s'éteint, se rallume, s'éteint, comme une ampoule qui va lâcher.",
+"debut": 959.628,
+"fin": 965.418
+},
+{
+"qui": "narr",
+"texte": "Mes jambes ne me tiennent pas. La pièce tourne, je ne vois presque plus rien, et la porte est derrière quinze cartons qui attendent le camion.",
+"debut": 965.668,
+"fin": 972.318
+},
+{
+"qui": "narr",
+"texte": "Mais cette cuisine, je l'ai traversée toutes les nuits dans le noir. Sept pas de la table à la fenêtre.",
+"debut": 972.568,
+"fin": 976.768
+},
+{
+"qui": "narr",
+"texte": "Un. Deux. Trois. Je saute la lame qui grince, sans même y penser. Six. Sept. Et ma main tombe sur la poignée que j'ai réparée moi-même.",
+"debut": 977.018,
+"fin": 984.118
+},
+{
+"qui": "narr",
+"texte": "La fenêtre s'ouvre du premier coup. L'air glacé entre d'un coup, et Gérard me passe au-dessus de la tête.",
+"debut": 984.368,
+"fin": 989.828
+},
+{
+"qui": "narr",
+"texte": "Je respire un grand coup, je bloque, et j'y retourne. Je passe un bras sous ses genoux, un bras derrière son dos. Elle ne pèse rien.",
+"debut": 990.078,
+"fin": 996.028
+},
+{
+"qui": "narr",
+"texte": "J'ai envie de courir, mais mes jambes tremblent, et si je tombe, je ne me relèverai pas.",
+"debut": 996.278,
+"fin": 1000.408
+},
+{
+"qui": "narr",
+"texte": "Alors je pense au gâteau sur le tableau de bord, et j'y vais tout doucement, comme quand on tient à quelque chose.",
+"debut": 1000.658,
+"fin": 1004.978
+},
+{
+"qui": "narr",
+"texte": "Je cherche le mur pour me guider, mon coude touche l'interrupteur, et au-dessus de la table, l'ampoule s'allume.",
+"debut": 1005.228,
+"fin": 1010.458
+},
+{
+"qui": "narr",
+"texte": "La nuit, elle n'avait jamais marché. Et cette nuit, je vois la fenêtre.",
+"debut": 1010.708,
+"fin": 1014.298
+},
+{
+"qui": "narr",
+"texte": "Je la pose dans l'herbe, j'appelle les pompiers, et je lui remets son gilet sur les épaules.",
+"debut": 1014.548,
+"fin": 1018.708
+},
+{
+"qui": "narr",
+"texte": "Je ne regarde pas au-dessus de sa tête. J'ai huit ans, je suis sous la table, et je ne veux pas savoir.",
+"debut": 1018.958,
+"fin": 1023.648
+},
+{
+"qui": "hero",
+"texte": "Mamie, j'ai pas fini mon assiette. Allez. Ça refroidit.",
+"debut": 1023.898,
+"fin": 1027.468
+},
+{
+"qui": "narr",
+"texte": "Au loin, j'entends la sirène. Et dans ma main, un doigt bouge.",
+"debut": 1027.718,
+"fin": 1030.678
+},
+{
+"qui": "mamie",
+"texte": "T'as laissé la fenêtre ouverte. Il y a des courants d'air.",
+"debut": 1030.928,
+"fin": 1033.358
+},
+{
+"qui": "narr",
+"texte": "Je ris, et je pleure en même temps, tellement fort que les voisins allument. Et là seulement, je lève les yeux.",
+"debut": 1033.608,
+"fin": 1038.858
+},
+{
+"qui": "narr",
+"texte": "Le 1 est toujours là. Il hésite. Et puis il devient 2.",
+"debut": 1039.108,
+"fin": 1042.408
+},
+{
+"qui": "narr",
+"texte": "Quelques heures plus tard, on se réveille à l'hôpital, dans la même chambre. Le pompier a été très clair : une cheminée, ça se fait ramoner avant d'allumer. Il l'a répété trois fois, en regardant ma mamie.",
+"debut": 1042.958,
+"fin": 1052.508
+},
+{
+"qui": "narr",
+"texte": "Maman est assise entre nos deux lits. Elle a une main sur chacun, et sa montre est posée sur la table de nuit.",
+"debut": 1052.758,
+"fin": 1056.908
+},
+{
+"qui": "maman",
+"texte": "Tu les vois toujours, les chiffres. Hein ?",
+"debut": 1057.158,
+"fin": 1059.128
+},
+{
+"qui": "hero",
+"texte": "Oui.",
+"debut": 1059.378,
+"fin": 1059.688
+},
+{
+"qui": "maman",
+"texte": "T'aurais dû me le dire.",
+"debut": 1059.938,
+"fin": 1061.008
+},
+{
+"qui": "hero",
+"texte": "T'avais les yeux rouges, dans la voiture.",
+"debut": 1061.258,
+"fin": 1062.908
+},
+{
+"qui": "narr",
+"texte": "Elle se lève, elle va regarder par la fenêtre, et elle y reste un bon moment. Alors je me tourne vers l'autre lit.",
+"debut": 1063.158,
+"fin": 1067.818
+},
+{
+"qui": "hero",
+"texte": "Mamie, il avait quoi, le mur ? L'ampoule, elle marche, maintenant.",
+"debut": 1068.068,
+"fin": 1070.928
+},
+{
+"qui": "mamie",
+"texte": "Il avait rien, le mur. La première était morte. Les autres, je les dévissais.",
+"debut": 1071.178,
+"fin": 1075.308
+},
+{
+"qui": "hero",
+"texte": "Mais pourquoi ?",
+"debut": 1075.558,
+"fin": 1076.318
+},
+{
+"qui": "mamie",
+"texte": "Si elle marchait, t'avais plus de raison de revenir.",
+"debut": 1076.568,
+"fin": 1078.698
+},
+{
+"qui": "hero",
+"texte": "Et cette nuit ?",
+"debut": 1078.948,
+"fin": 1079.528
+},
+{
+"qui": "mamie",
+"texte": "Cette nuit, t'étais déjà là.",
+"debut": 1079.778,
+"fin": 1081.258
+},
+{
+"qui": "narr",
+"texte": "Il reste un problème. Quand on rentre à la maison, le camion attend devant le portail, avec tous les cartons dedans, et le propriétaire est là pour récupérer les clés.",
+"debut": 1081.508,
+"fin": 1088.798
+},
+{
+"qui": "proprio",
+"texte": "Je suis embêté, madame. Je n'ai toujours personne pour la reprendre. Quatre chambres, plus personne ne veut ça.",
+"debut": 1089.048,
+"fin": 1093.988
+},
+{
+"qui": "narr",
+"texte": "Je regarde la maison. Je regarde Karim, qui est venu en imperméable jaune pour porter les cartons. Et on pense exactement à la même chose.",
+"debut": 1094.238,
+"fin": 1100.788
+},
+{
+"qui": "karim",
+"texte": "Il y a un garage ?",
+"debut": 1101.038,
+"fin": 1101.868
+},
+{
+"qui": "hero",
+"texte": "Avec une vraie voiture dedans.",
+"debut": 1102.118,
+"fin": 1103.688
+},
+{
+"qui": "narr",
+"texte": "Alors je prends le stylo du propriétaire, je signe, je passe la feuille à Karim, qui signe aussi. Et on tend le stylo à ma mamie.",
+"debut": 1103.938,
+"fin": 1109.648
+},
+{
+"qui": "hero",
+"texte": "On cherche une troisième coloc. Il faut aimer le bruit.",
+"debut": 1109.898,
+"fin": 1112.228
+},
+{
+"qui": "mamie",
+"texte": "Et mon camion ?",
+"debut": 1112.478,
+"fin": 1113.188
+},
+{
+"qui": "narr",
+"texte": "Le déménageur soupire, il ouvre les portes, et il ressort le premier carton.",
+"debut": 1113.438,
+"fin": 1117.578
+},
+{
+"qui": "narr",
+"texte": "Le dimanche suivant, il y a quatre assiettes sur la table, la cheminée est ramonée, et Gérard a une boîte à lui, sur le rebord de la fenêtre, avec son nom dessus.",
+"debut": 1117.828,
+"fin": 1124.648
+},
+{
+"qui": "narr",
+"texte": "En dessert, on attaque le congélateur. Cinquante-deux gâteaux, un par dimanche, on en a pour un an.",
+"debut": 1124.898,
+"fin": 1130.278
+},
+{
+"qui": "narr",
+"texte": "J'aligne mes raisins sur le bord. Et en face, ma mamie tend le bras, et elle me les mange un par un, sans regarder.",
+"debut": 1130.528,
+"fin": 1135.718
+},
+{
+"qui": "narr",
+"texte": "Alors je lève les yeux, juste une fois, pour voir où en est le chiffre.",
+"debut": 1135.968,
+"fin": 1138.818
+},
+{
+"qui": "mamie",
+"texte": "Arrête de regarder au-dessus de ma tête.",
+"debut": 1139.068,
+"fin": 1140.938
+},
+{
+"qui": "hero",
+"texte": "Tu m'as toujours cru, toi. Pourquoi ?",
+"debut": 1141.188,
+"fin": 1142.848
+},
+{
+"qui": "mamie",
+"texte": "À ton avis, il portait une casquette à table pour quoi, ton grand-père ?",
+"debut": 1143.098,
+"fin": 1146.298
+},
+{
+"qui": "narr",
+"texte": "Je regarde la casquette. Et je revois le portail.",
+"debut": 1146.548,
+"fin": 1148.958
+},
+{
+"qui": "narr",
+"texte": "Il ne regardait pas mes cheveux. Il lisait.",
+"debut": 1149.208,
+"fin": 1151.338
+},
+{
+"qui": "hero",
+"texte": "Il savait que c'était la dernière fois.",
+"debut": 1151.588,
+"fin": 1153.258
+},
+{
+"qui": "mamie",
+"texte": "Il est rentré sans sa casquette. Il m'a dit : « C'est le petit qui l'a, maintenant. » Et il a fait la vaisselle. Il a rien cassé.",
+"debut": 1153.508,
+"fin": 1159.568
+},
+{
+"qui": "hero",
+"texte": "Et toi, t'étais à combien, pour lui ?",
+"debut": 1159.818,
+"fin": 1161.438
+},
+{
+"qui": "mamie",
+"texte": "Il a jamais voulu me le dire. Il me disait : mange, ça refroidit.",
+"debut": 1161.688,
+"fin": 1165.528
+},
+{
+"qui": "narr",
+"texte": "Alors je ne regarde pas. Je mange, et c'est encore chaud.",
+"debut": 1165.778,
+"fin": 1168.818
+},
+{
+"qui": "narr",
+"texte": "Et à ce moment-là, quelqu'un sonne à la porte.",
+"debut": 1169.068,
+"fin": 1171.188
+},
+{
+"qui": "narr",
+"texte": "Sur le pas de la porte, il y a une petite dame avec un chapeau de paille, trois valises et un perroquet.",
+"debut": 1171.438,
+"fin": 1176.078
+},
+{
+"qui": "odette",
+"texte": "Ça fait une semaine que je t'attends sur le quai de la gare !",
+"debut": 1176.328,
+"fin": 1178.748
+},
+{
+"qui": "mamie",
+"texte": "J'ai oublié d'appeler Odette.",
+"debut": 1178.998,
+"fin": 1180.678
+},
+{
+"qui": "odette",
+"texte": "Puisque tu viens pas, je viens. C'est laquelle, ma chambre ?",
+"debut": 1180.928,
+"fin": 1183.368
+},
+{
+"qui": "narr",
+"texte": "Au-dessus de son chapeau, il y a écrit 6 000. Alors je vais chercher une cinquième assiette.",
+"debut": 1183.618,
+"fin": 1187.428
+}
+]
