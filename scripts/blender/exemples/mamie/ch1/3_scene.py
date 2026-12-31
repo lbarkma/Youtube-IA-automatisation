@@ -21,7 +21,7 @@ def nombres(f, L):
 def cuisine(s, f):
     import decor_mamie as DM, decor_village_interieurs as VI, objets as O
     p = DM.cuisine(s.sc, 'adulte'); VI.lumiere(s.sc, 'jour'); a = DM.assiette((-.44, .62, .752), True); O.montrer(a, f, ('2:refroidit-0.05', '3'))
-    p['apres'] = lambda: nombres(f, [('mamie', [('0-0.6', '3')], 118, dict(fois=True, taille=1.2, pulse=[('0:FOIS', '1'), ('1:écrit', '1:reste')], plages=[('0', '1:reste-0.1'), ('2', '2:refroidit')])), ('mamie', [('0', '3')], 80, dict(fois=True, taille=.95, pulse=[('1:reste', '2')], plages=[('1:reste-0.1', '2')]))])
+    p['apres'] = lambda: nombres(f, [('mamie', [('0-0.6', '3')], 118, dict(fois=True, taille=1.2, pulse=[('0:FOIS', '1'), ('1:écrit', '1:reste')], plages=[('0', '1:reste-0.1'), ('2', '2:refroidit-0.05')])), ('mamie', [('0', '3')], 80, dict(fois=True, taille=.95, pulse=[('1:reste', '2')], plages=[('1:reste-0.1', '2')])), ('mamie', [('0', '3')], 112, dict(fois=True, taille=.8, plages=[('2:refroidit-0.05', '3')]))])
     return {**p, 'sert': (-.40, 1.50, 0), 'table_n': (.92, 1.42, 0), 'chaud': (1.55, 1.72, 0), 'tete_leo': (-.98, .62, 2.3)}
 
 
@@ -32,7 +32,7 @@ P('A', 1, pres('hero', 1.45, 78, lens=34), hero='repos|gobelet /shock +-|fourche
 P('A', '1:écrit-0.1', va((.02, .30, 1.60), (.12, .42, 1.62), (1.55, 1.72, 1.64), 30), mamie='repos|repos /smile @chaud >dos', hero=None)
 P('A', '1:reste-0.1', pres('mamie', 1.62, -48, h=.02, v=.24, lens=34, av=.34), mamie='paume|repos /smile +assiette_chaude|- >cam')
 P('A', 2, epaule('hero', 'mamie', -1, recul=1.35, ecart=1.35, h=.10, lens=30), hero='repos|gobelet /shock +-|fourchette ~assis @leo >mamie', mamie='repos|paume /calm +-|assiette_chaude @sert >tete_leo ; [2:Mange] repos|paume /smile +-|assiette_chaude >hero')
-P('A', '2:refroidit-0.05', va((1.10, -.12, 1.74), (.94, -.02, 1.70), (-.70, .98, 1.30), 28), hero='repos|gobelet /nervous +-|fourchette ~assis @leo >mamie', mamie='tend|repos /smile_closed +-|- @sert >hero ; [2:refroidit+0.35] repos|coeur /smile_closed')
+P('A', '2:refroidit-0.05', va((1.26, -.24, 1.74), (1.10, -.14, 1.72), (-.70, .98, 1.47), 27), hero='repos|gobelet /nervous +-|fourchette ~assis @leo >mamie', mamie='tend|repos /smile_closed +-|- @sert >hero ; [2:refroidit+0.35] repos|coeur /smile_closed')
 
 
 # ---------------------------------------------------------------- B : la même cuisine, vingt-deux ans plus tôt
@@ -47,7 +47,7 @@ f.decor('B', cuisine_bebe, cast={'leo3_b': dict(bebe=True), 'mamie_j': dict(jeun
 P('B', 3, va((.10, .72, 1.42), (.06, .58, 1.40), (0, -.55, 1.12), 34), leo3_b='gobelet|repos /laugh +cuillere_puree|- ~assis @bebe >cam')
 P('B', '3:ces-0.1', va((-.42, -.62, 1.52), (-.34, -.50, 1.52), (.80, 1.02, 1.46), 26), leo3_b=None, maman='repos|salut /smile_closed ~assis @maman >cam', papa='salut|repos /grin ~assis @papa >cam')
 P('B', '3:Au-0.1', va((-.35, .62, 1.38), (-.28, .50, 1.36), (0, -.55, 1.14), 34), maman=None, papa=None, leo3_b='victoire|bras_haut /shock +-|- ~assis @bebe >(.5,1.2,2.2) ; [3:demander] bras_haut|victoire /laugh >(-.5,1.2,2.2)')
-P('B', '3:quoi-0.1', va((.82, -.02, 1.30), (.74, .04, 1.29), (-.82, .93, 1.05), 32), leo3_b=None, mamie_j='repos|salut /smile_closed ~assis @mamie >cam', papi='repos|repos /smile ~assis @papi >cam ; [3:servaient] repos|visiere /smile')
+P('B', '3:quoi-0.1', va((.96, -.13, 1.36), (.88, -.07, 1.35), (-.82, .93, 1.22), 30), leo3_b=None, mamie_j='repos|salut /smile_closed ~assis @mamie >cam', papi='repos|repos /smile ~assis @papi >cam ; [3:quoi+0.12] repos|visiere /smile')
 P('B', '3:parce-0.1', va((.02, .60, 1.36), (.0, .46, 1.34), (0, -.55, 1.16), 33), mamie_j=None, papi=None, leo3_b='pointe|repos /talk ~assis @bebe >(.6,1.2,1.7) ; [3:savais] hausse|hausse /grin >cam')
 
 # ---------------------------------------------------------------- C : la maternelle, le jour de la rentrée
