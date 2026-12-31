@@ -115,7 +115,7 @@ class Film:
         self.teintes[(dec, nom)] = cles
 
     def insert(self, nom, a, b, fond=None):
-        """Mains géantes de inserts_toi.js (chN/inserts/<nom>.json) entre deux instants, sur l'image floutée du plan en cours (ou de l'instant « fond »)."""
+        """Mains géantes de inserts_toi.js (chN/inserts/<nom>.json) entre deux instants, sur l'image floutée du plan en cours (ou de l'instant « fond », alors tenu : rien n'y bouge)."""
         self.inserts.append((nom, a, b, fond))
 
     def groupe(self, nom, membres, lettres=None): self.groupes[nom] = list(membres)
@@ -334,7 +334,7 @@ class Film:
                 if y - x < .02: out.append(p)
                 else:
                     if x - u > .02: out.append({**p, 'duree': round(x - u, 5)})
-                    if abs(x - a) < .02: de = p['de'] + x - u; out.append({'src': p['src'], 'de': round(de, 5), 'duree': round(b - a, 5), 'insert': 'rendus/inserts/' + q, 'flou': 26, **({'src': 'rendus/' + max((z for z in self.PLANS if z[0] <= im(fond) + 1e-6), key=lambda z: z[0])[1], 'de': round(im(fond), 5)} if fond else {})})
+                    if abs(x - a) < .02: de = p['de'] + x - u; out.append({'src': p['src'], 'de': round(de, 5), 'duree': round(b - a, 5), 'insert': 'rendus/inserts/' + q, 'flou': 26, **({'src': 'rendus/' + max((z for z in self.PLANS if z[0] <= im(fond) + 1e-6), key=lambda z: z[0])[1], 'de': round(im(fond), 5), 'fige': True} if fond else {})})
                     if v - y > .02: out.append({**p, 'de': round(p['de'] + y - u, 5), 'duree': round(v - y, 5)})
                 u = v
             plans = out

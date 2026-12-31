@@ -133,10 +133,11 @@
   },
   {
    "src": "rendus/C",
-   "de": 33.70833,
+   "de": 34.20833,
    "duree": 0.79167,
    "insert": "rendus/inserts/craie0",
-   "flou": 26
+   "flou": 26,
+   "fige": true
   },
   {
    "src": "rendus/C",
@@ -155,10 +156,11 @@
   },
   {
    "src": "rendus/C",
-   "de": 31.125,
+   "de": 31.625,
    "duree": 0.66667,
    "insert": "rendus/inserts/craie1",
-   "flou": 26
+   "flou": 26,
+   "fige": true
   },
   {
    "src": "rendus/C",

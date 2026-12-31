@@ -141,6 +141,6 @@ P('E', 14, pres('maitresse', 1.25, -6, lens=36), maitresse='supplie /nervous ~pe
 P('E', '14:au-0.1', duo('maman', 'papa', 1.75, 0, v=.10, lens=31), maitresse=None, maman='repos /think ~assis @ma >(.35,1.9,4)', papa='repos /think ~assis @pa >(1.42,1.9,4)')
 P('E', 15, pres('papa', 1.35, -10, lens=35), papa='repos /think ~assis @pa >maitresse ; [15:il] repos /grin', maman=None)
 P('E', '15:bien', duo('maman', 'papa', 1.55, -6, v=-.02, lens=34), maman='repos /stern ~assis @ma >papa', papa='repos /grin ~assis @pa >maitresse')
-f.insert('craie0', '9:fini+0.10', "9:s'appelait-0.1", '9:que-0.05')   # la main finit le dernier zéro sur le mur
-f.insert('craie1', '10:juste', '10:tout+0.02', '9:tableau')   # « juste un bâton »
+f.insert('craie0', '9:fini+0.10', "9:s'appelait-0.1", '9:fini+0.06')   # la main finit le dernier zéro sur le mur
+f.insert('craie1', '10:juste', '10:tout+0.02', '9:tableau+0.5')   # « juste un bâton »
 f.jouer()

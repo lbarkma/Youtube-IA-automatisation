@@ -66,7 +66,7 @@ def _flou(im, r):
 
 def image_plan(P, t, fps, W, H, cache):
     src = cache.setdefault(P["src"], Source(P["src"]))
-    n = math.floor((P["de"] + t) * fps + 1e-6) + 1   # image affichée à l'instant t (jamais une de trop en fin de source)
+    n = math.floor((P["de"] + (0 if P.get("fige") else t)) * fps + 1e-6) + 1   # "fige" : le fond tient son image ; image affichée à l'instant t (jamais une de trop en fin de source)
     im = src.image(n).convert("RGB")
     im = _cadre(im, W, H, P["cadre"], t / max(1e-6, P["duree"])) if "cadre" in P else im.resize((W, H), Image.LANCZOS)
     if "insert" in P:
