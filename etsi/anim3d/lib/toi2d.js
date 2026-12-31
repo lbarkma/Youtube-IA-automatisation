@@ -929,14 +929,16 @@ export function drawTOI(g, o, x, P, opts) {
   if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: opts.turn ?? facing * 0.6 });
   if (opts.extraHead) opts.extraHead(g, { H, hc });
   g.restore();
-  if (sit && opts.genoux && !BACK) {   // 31/12 adulte plié sur une chaise de maternelle : les genoux à la hauteur des oreilles (genoux = de combien le sol est plus haut que d'habitude, en px)
-    for (const s of [-bs, bs]) {
-      const kx = cx + s * (rxH + 34 * S) * (1 - 0.35 * ba) + bs * ba * 46, ky = hc + ryH * 0.42 + 3 * Math.sin(t * 1.9 + s), fx_ = cx + s * 96 * S * (1 - 0.4 * ba) + bs * ba * 70, fy = sole - 30 - opts.genoux;
-      tube(g, [[cx + s * 50 * S, hip + 4], [(cx + s * 50 * S + kx) / 2 + s * 8, (hip + ky) / 2 + 16], [kx, ky]], 60 * S, mul(legCol, 0.9)); tube(g, [[kx, ky], [(kx + fx_) / 2 + s * 14, (ky + fy) / 2], [fx_, fy]], 58 * S, legCol); ell(g, kx, ky, 36 * S, 34 * S, legCol);
-      shape(g, c => rrect(c, fx_ - 38 * S, fy - 8, fx_ + 38 * S, fy + 32, 16), shoe, LW, 10); stroke(g, [[fx_ - 30 * S, fy + 20], [fx_ + 30 * S, fy + 20]], 4, mul(shoe, 0.6)); }
-  }
   // ---- bras devant (gestes)
   for (const a of armPts) if (a.front && armOn(a)) drawArm(a);
+  if (sit && opts.genoux && !BACK) {   // 31/12 adulte plié sur une chaise de maternelle : les genoux à la hauteur des oreilles, cuisses devant les bras (genoux = de combien le sol est plus haut que d'habitude, en px)
+    for (const s of [-bs, bs]) {
+      const kx = cx + s * (rxH + 62 * S) * (1 - 0.35 * ba) + bs * ba * 46, ky = hc + ryH * 0.50 + 3 * Math.sin(t * 1.9 + s), fx_ = cx + s * (rxH + 84 * S) * (1 - 0.4 * ba) + bs * ba * 70, fy = sole - 30 - opts.genoux, hx = cx + s * 44 * S, hy = hip + 2;
+      tube(g, [[hx, hy], [(hx + kx) / 2 - s * 4, (hy + ky) / 2 + 12], [kx - s * 6, ky + 6]], 74 * S, mul(legCol, 0.86));
+      tube(g, [[kx, ky], [(kx + fx_) / 2 + s * 10, (ky + fy) / 2], [fx_, fy]], 62 * S, legCol);
+      const pl = mul(legCol, 0.6); stroke(g, [[kx - s * 26 * S, ky + 26], [kx - s * 6 * S, ky + 34], [kx + s * 14 * S, ky + 30]], 4, pl); stroke(g, [[kx - s * 20 * S, ky + 44], [kx - s * 4 * S, ky + 50]], 4, pl);   // plis du pantalon derrière le genou
+      shape(g, c => rrect(c, fx_ - 44 * S, fy - 10, fx_ + 44 * S, fy + 32, 16), shoe, LW, 10); stroke(g, [[fx_ - 34 * S, fy + 20], [fx_ + 34 * S, fy + 20]], 4, mul(shoe, 0.6)); }
+  }
   if (P.phone && armPts[1]) { const [px, py] = armPts[1].pts[2]; shape(g, c => rrect(c, px - 20, py - 66, px + 20, py + 4, 8), '#3a3f5a', 5);   // 12/12 Bryan : téléphone tenu = on voit le DOS (l'écran est tourné vers le perso)
     shape(g, c => rrect(c, px - 15, py - 60, px, py - 40, 5), '#23263a', 0); ell(g, px - 10, py - 55, 3.5, 3.5, '#7a86b8', 0); ell(g, px - 5, py - 46, 3.5, 3.5, '#7a86b8', 0); }
   g.restore();

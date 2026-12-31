@@ -193,7 +193,7 @@ def maternelle(sc, enzo='etiquette', soir=False, rentree=True):
     for y, dec in ((-1.7, 0), (1.5, 3)):
         G = [(-X + .1 + (2 * X - .2) * u, y, H - .12 - .20 * abs(math.sin(4 * math.pi * u))) for u in np.linspace(0, 1, 65)]; tuyau('gui', G, .006, uni('#fff6e2', .8)); [DV.quad('fan', [(q[0] - .10, y, q[2] - .005), (q[0] + .10, y, q[2] - .005), (q[0], y + .004, q[2] - .20)], uni(VIFS[(i + dec) % 8], .8)) for i, q in enumerate(G[1:-1:2])]
     [_suspension(x, y, H, VIFS[(3 * i + 2) % 8], 2.38, 1.6 if not soir else 4) for i, (x, y) in enumerate(((-2.3, .1), (2.3, .1)))]
-    S = [(x, y, SIEGE) for x, y, a in P]; R.update(sieges=[p for i, p in enumerate(S) if i not in (5, 7, 16)], leo=S[7], karim=S[5], enzo=S[16], leo_t=(.55, 1.0, 0), maitresse=(-1.05, 2.95, 0), maitresse_d=(1.55, 2.75, 0), chaises=[(x, y, SIEGE) for x, y, a in P], file=[(1.2 - .10 * (i % 2) + .0 * i, 2.35 - .33 * i, 0) if i < 16 else (.6, -2.6 + .3 * i, 0) for i in range(18)], alphabet=(0, D, 2.4), porte_i=(3.4, -3.3, 0), bureau=(3.2, 2.7, 0)); return R
+    S = [(x, y, SIEGE) for x, y, a in P]; R.update(sieges=[p for i, p in enumerate(S) if i not in (5, 7, 8, 9, 16)], leo=S[7], karim=S[5], enzo=S[16], leo_t=(.55, 1.0, 0), maitresse=(-1.05, 2.95, 0), maitresse_d=(1.55, 2.75, 0), chaises=[(x, y, SIEGE) for x, y, a in P], file=[(1.2 - .10 * (i % 2) + .0 * i, 2.35 - .33 * i, 0) if i < 16 else (.6, -2.6 + .3 * i, 0) for i in range(18)], alphabet=(0, D, 2.4), porte_i=(3.4, -3.3, 0), bureau=(3.2, 2.7, 0)); return R
 
 
 def lumiere(sc, heure='jour'):
