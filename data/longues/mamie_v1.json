@@ -280,10 +280,16 @@
      "ton": "ralentit ; la dernière phrase plus basse"
     },
     {
+     "who": "maitresse",
+     "text": "Enzo a déménagé, les enfants. Il a une nouvelle école !",
+     "voir": "la maîtresse, souriante, qui décolle le prénom « Enzo » du portemanteau ; dessin d'une maison et d'un camion au tableau",
+     "ton": "joyeuse, rassurante"
+    },
+    {
      "who": "narr",
-     "text": "Personne n'a fait le rapprochement. Même pas moi.",
-     "voir": "le prénom « Enzo » qu'on décolle du portemanteau ; Léo qui regarde",
-     "ton": "bas, presque pour soi, puis un silence"
+     "text": "Personne n'a fait le rapprochement avec son petit bâton. Même pas moi.",
+     "voir": "Léo, 3 ans, qui regarde le portemanteau vide, puis le 1 resté au tableau",
+     "ton": "bas, intrigué, sans tristesse, puis un silence"
     }
    ]
   },
