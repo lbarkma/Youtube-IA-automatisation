@@ -112,7 +112,7 @@ def portail(s, f):
 f.decor('H', portail, cast={'papi_n': dict(nu=True), 'leo8_b': dict(basse=True), 'leo8_c': dict(casquette=True), 'papi': dict(bas=True)})
 P('H', 33, va((1.35, -10.4, 1.75), (1.15, -9.9, 1.70), (.85, -5.6, 1.45), 27), papi='repos|repos /calm ~accroupi @pa >leo8', leo8='repos /smile @le >papi')
 P('H', '33:Pas-0.1', pres('papi', 1.35, 12, v=.0, lens=35), leo8=None, papi='repos /calm ~accroupi @pa >haut_l')
-P('H', '33:Un#1-0.1', epaule('papi', 'leo8', 1, recul=1.5, ecart=1.0, h=.0, lens=27, av=.6), papi='repos /calm ~accroupi @pa >leo8', leo8='repos /think @le >papi')
+P('H', '33:Un#1-0.1', epaule('papi', 'leo8', -1, recul=1.5, ecart=1.0, h=.0, lens=27, av=.6), papi='repos /calm ~accroupi @pa >leo8', leo8='repos /think @le >papi')
 P('H', '33:long-0.2', duo('papi', 'leo8', 2.2, 0, v=.02, lens=31), papi='repos /triste ~accroupi @pa >haut_l', leo8='repos|gratte /neutral @le >papi')
 P('H', 34, pres('papi_n', 1.75, 8, v=-.16, lens=32), papi=None, leo8=None, papi_n='gobelet|repos /smile +gavroche|- ~accroupi @pa >leo8')
 P('H', '34:plus-0.1', duo('papi_n', 'leo8_b', 2.1, 0, v=.02, lens=32), papi_n='repos|tend /smile +- ~accroupi @pa >leo8_b', leo8_b='repos /shock ~choc @le >cam')
@@ -143,7 +143,7 @@ def table(s, f):
     p = lieu(s, f, 'sous_table'); z = 1.352
     for t, x, a, c in (('1', -.80, '42', '#ffffff'), ('12', -.05, '42:psy-0.1', '#ffe27a'), ('0', .80, '42:Papi-0.1', '#ff9ab8')):
         o = DE.craie('st' + t, t, 0, 0, .46, c, graine=5, y=0); o.rotation_euler = (3.14159, 0, 0); o.location = (x, .05, z); O.montrer(o, f, (a, '43'))
-    q = ML.souliers((1.02, 1.05, 0), 0, '#c86ae0', genre='pantoufles', bas='#4a4a68'); O.bouger(q, f, [('44', (1.30, 1.95, 0)), ('44:arrivées', (.72, .80, 0))]); O.montrer(q, f, ('44-0.2', '44:assise-0.15')); r = _l('lueur', 7, .30, (1, .06, .06), (.52, -.22, 1.30), (0, 0, 0)); O.montrer(r, f, ('44:Elle-0.1', '45:mes'))
+    q = ML.souliers((1.02, 1.05, 0), 0, '#c86ae0', genre='pantoufles', bas='#4a4a68'); O.bouger(q, f, [('44', (1.30, 1.95, 0)), ('44:arrivées', (.72, .80, 0))]); O.montrer(q, f, ('44-0.2', '44:Elle-0.1')); r = _l('lueur', 7, .30, (1, .06, .06), (.52, -.22, 1.30), (0, 0, 0)); O.montrer(r, f, ('44:Elle-0.1', '45:mes'))
     return {**p, 'l': (-.36, .22, .06), 'm': (.52, .20, .06), 'bois': (0, .05, z)}
 
 
