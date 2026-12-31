@@ -6,7 +6,7 @@
 - TOI « Et si tu devais PAYER pour RESPIRER ? » (13:30, 1,0 M)
 - MrCoolBoy « Et si ta CRUSH ressentait TOUT ce que tu ressens ? » (13:18, 966 k)
 
-À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
+**Le héros est toujours Léo : `docs/heros-leo.md` (31/12).** À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
 `data/veille-longues/concepts-AAAA-MM-JJ.md`.
 
 ## 0. D'abord l'histoire (28/12, validé par Bryan). Cette partie passe avant toutes les autres
@@ -684,7 +684,7 @@ On n'a lu que des succès, et la cause exacte du départ des gens n'est pas mesu
 3. **Les autres ne savent pas, le spectateur sait.** Le plaisir vient de leur tête : le patron qui secoue ses deux montres.
 4. **Une seule petite scène suivie de 30 s environ** : action, réaction, chute, et le même gag qui monte puis revient.
 5. **La conséquence avant l'explication.** On vend le défaut, et on voit tout de suite la vie sans ce défaut. L'argent, le contrat et le but viennent après.
-6. **Presque aucun prénom et des phrases reliées** : 200 à 230 mots dans la 1re minute, 9 mots par phrase (« Dernier humain » : 191 mots, 4 par phrase).
+6. **Peu de prénoms (le héros en a un depuis le 31/12, voir §30) et des phrases reliées** : 200 à 230 mots dans la 1re minute, 9 mots par phrase (« Dernier humain » : 191 mots, 4 par phrase).
 
 **Le contrôle, dans l'ordre, AVANT les voix :**
 1. `python -m etsi.anim3d.coherence <script.json> --local` : aucun problème (`controle_debut` : phrases, voix, lieux).
@@ -767,3 +767,25 @@ TOI met parfois un nombre ou 2 à 4 mots ; ses images se comprennent sans.
 On ne savait pas pourquoi le marchand avait peur. « Dernier humain » avait le même défaut. Les plus simples (« âge » 4,0 %, « talent » 3,7 %) font mieux.
 
 **Contrôle avant de publier :** cacher le titre et dire l'idée en une phrase ; compter les éléments (trois au plus : héros, réaction, objet) ; poser l'image à côté de trois TOI.
+
+## 30. Une vraie histoire de film (31/12, règle de Bryan pour TOUTES les longues)
+
+Bryan, sur MAMIE : « il faut aussi raconter comment il s'en est aperçu, par exemple "Moi c'est Léo et depuis que je suis tout petit je vois un chiffre…" », puis « je veux que ça soit
+toujours comme ça pour les longues, qu'il y ait une vraie histoire de film ». Ses autres critères du même jour : jouer sur l'émotion, un personnage auquel on s'attache, une curiosité (la suite,
+le pourquoi, le comment) qui fait rester, aucune incohérence, un spectateur jamais perdu. Cette partie passe avant les conseils plus anciens sur les prénoms et la présentation.
+
+1. **Un héros avec un nom et un passé.** Il raconte lui-même (« Moi, c'est Léo »). On le voit découvrir son pouvoir enfant, dans une scène drôle avec d'autres gens, pas dans une explication.
+2. **Le prix de ce pouvoir.** On ne le croit pas, ou il doit mentir, ou il perd quelqu'un. C'est ce qui explique sa façon de vivre aujourd'hui.
+3. **Un proche qu'on voit AVEC lui**, tôt et souvent. Dans la 1re version de MAMIE, on la regardait par la fenêtre pendant 15 minutes. La GRAND-MÈRE de TOI (41,5 M de vues) est dans presque toutes les scènes du début.
+4. **Une question par chapitre**, dont la réponse en ouvre une autre : maladie ? non. Accident ? non. Déménagement ? non plus. Alors quoi ?
+5. **Le danger de la fin est caché dans un gag du début** (le pigeon Gérard dans la cheminée, la carpe dans le puits chez TOI). Écrire en deux phrases quel est le danger, pourquoi il tombe ce jour-là et pourquoi personne ne l'a vu.
+6. **Le sauvetage ressert des gestes appris dans des scènes légères** (les sept pas dans le noir, le gâteau sur le tableau de bord).
+7. **À la fin, une scène du début change de sens** (le dernier câlin de Papi). On la remontre avec le même cadrage, vue par l'autre personnage.
+8. L'enfance dure 2 à 4 minutes, et l'enjeu d'aujourd'hui est montré dans les 7 premières secondes (« il reste 3 »).
+9. **Chaque changement de lieu ou de jour est DIT à voix haute** (Bryan, 31/12, 3 h 54, sur le passage du docteur des yeux au psy : « la transition est trop raide, on ne comprend pas, ça passe du tout au tout »).
+   Le champ `lien` ne s'entend pas : la 1re phrase de la scène dit où on est et pourquoi (« Comme mes yeux allaient très bien, mes parents ont décidé de m'emmener voir un psychologue »).
+   Contrôle : lire à la suite la dernière phrase de chaque scène et la première de la suivante, sans regarder les titres des scènes.
+
+10. **Le héros est toujours Léo**, et le sujet a déjà fait ses preuves (Bryan, 31/12, 4 h 33) : `docs/heros-leo.md`, à lire avant chaque script. Le pouvoir et sa découverte changent à chaque fois.
+
+Exemple : `data/longues/mamie_v1.json`.

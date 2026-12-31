@@ -23,6 +23,13 @@ lis et applique `docs/regles-shorts-ifstorm.md`. En bref :
 Français uniquement. Test avant publication : regarder les 3 premières secondes sans le son, comme un inconnu.
 Si on ne comprend pas l'idée ET le danger, on refait le début.
 
+**Règle du 31/12/2026 (Bryan) : UN SEUL Short par jour, à midi, extraits de longues compris. Toute l'énergie va dans les longues.**
+
+## Léo, héros de toutes les vidéos Ifstorm (31/12/2026, règle de Bryan)
+
+Longues et Shorts : toujours Léo, le même ton, le même genre de miniature, et seulement des sujets qui ont déjà gagné (chez nous ou ailleurs).
+**Lire `docs/heros-leo.md` avant chaque script.**
+
 ## Écrire une histoire, longue, Short ou TikTok (28/12/2026, validé par Bryan)
 
 Avant tout script : écrire plusieurs histoires très courtes, éliminer celles qui ne tiennent pas, montrer à Bryan les 2 ou 3 meilleures
@@ -35,7 +42,9 @@ pas bête, répliques de vraies personnes…) sont au §0 de `docs/methode-longu
 ## Longues Ifstorm (13/12/2026)
 
 Avant d'écrire un script de longue Ifstorm, lis `docs/methode-longues-ifstorm.md` (méthode tirée de TOI et MrCoolBoy)
-et prends le concept dans le dernier `data/veille-longues/concepts-*.md`. Persos principaux de 18 ans ou plus, romance douce possible, rien d'explicite (relevé chaque lundi par `veille-longues.yml`).
+et prends le concept dans le dernier `data/veille-longues/concepts-*.md`.
+**Toutes les longues sont une vraie histoire de film** (Bryan, 31/12) : un héros avec un nom et un passé, comment il a découvert son pouvoir, un proche auquel on s'attache (§30).
+ Persos principaux de 18 ans ou plus, romance douce possible, rien d'explicite (relevé chaque lundi par `veille-longues.yml`).
 
 ## Skills (30/12/2026, choix de Bryan)
 

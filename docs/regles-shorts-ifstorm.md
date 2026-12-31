@@ -3,7 +3,13 @@
 Règle de Bryan du 11/12/2026 : on ne fait que des Shorts qui ont tout ce qu'il faut pour dépasser 20 000 vues.
 Ces règles viennent de la comparaison des 27 premiers Shorts de la chaîne (5 au-dessus de 20 000 vues, 12 sous 5 000).
 
-**Avant ces règles (28/12)** : on choisit d'abord l'histoire, avec Bryan, et on la trie avec les cinq questions du §0 de
+**Règle du 31/12 (Bryan), avant toutes les autres** : un seul Short par jour, à midi. L'énergie va dans les longues ; le Short sert à faire connaître la chaîne.
+1. Seulement un sujet qui a déjà gagné : un de nos Shorts qui a percé (MAMIE, CHIEN, ÂGE MENTAL, MENSONGES) ou un succès d'une autre chaîne. Écrire lequel dans le script (`concept_source`).
+2. Le héros s'appelle toujours Léo, avec la même allure et la même voix que dans les longues (`scripts/blender/leo.py` dès qu'il est sur main). Les Shorts déjà finis restent tels quels.
+   Son caractère, sa façon de parler et comment le présenter dans un Short : `docs/heros-leo.md`.
+3. Un extrait de longue prend la place du Short du jour, il ne s'ajoute pas.
+
+**Avant ces règles** : on choisit d'abord l'histoire (Claude seul depuis le 29/12), et on la trie avec les cinq questions du §0 de
 `docs/methode-longues-ifstorm.md`. Les règles ci-dessous servent ensuite à la mettre en forme.
 
 ## Les 7 règles
@@ -252,7 +258,9 @@ Le Short a ses propres cadrages 9:16 : le sujet remplit la hauteur, et l'objet c
 
 Décors, gestes, objets et étapes déjà prêts : `docs/bibliotheque-blender.md`. À compléter à chaque Short.
 
-## Shorts tirés des longues, sortie à 18 h (29/12/2026, demande de Bryan)
+## Shorts tirés des longues (29/12/2026, demande de Bryan)
+
+Depuis le 31/12 : plus de sortie à 18 h. L'extrait sort à midi, à la place du Short du jour.
 
 Chaque longue publiée donne quelques Shorts (3 pour « Dernier humain »), sans rendu ni voix à payer. Mieux vaut peu de Shorts que des extraits faibles.
 
