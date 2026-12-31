@@ -29,9 +29,12 @@ P('A', 182, va((-.95, .12, 1.32), (-.35, .12, 1.32), (-.95, .62, .60), 30, vise2
 P('A', '182:Le#1-0.1', va((-.20, .10, 1.16), (.75, .10, 1.16), (-.20, .55, .60), 32, vise2=(.75, .55, .60)))
 P('A', '182:Que-0.1', va((.05, 1.02, 1.58), (.05, 1.06, 1.57), (-.38, .0, 1.52), 32), hero='repos|repos /sad @l2 >dedans')
 P('A', 183, va((-.10, -1.42, 1.50), (-.10, -1.34, 1.49), (-.12, -.53, 1.42), 34), hero=None)
+P('A', '183:Le#1-0.1', va((-.12, -1.16, 1.46), (-.12, -1.10, 1.46), (-.12, -.53, 1.42), 38))
+P('A', '183:Le#2-0.1', va((.10, 1.05, 1.56), (.0, .98, 1.56), (-.36, .02, 1.52), 33), hero='repos|bouche /shock @l2 >cam')
 P('A', 184, va((.35, -1.42, 1.15), (.25, -1.30, 1.10), (-.35, -.25, .82), 27), hero_s='gobelet|gobelet /triste +gateau_froid|- ~assis @(-.40,-.18,.05) >d')
 P('A', 185, pres('karim', 1.35, 178, v=.03, lens=31), hero_s=None, karim='repos|repos /sad @k2 >cam')
 P('A', 186, objet('neuf', .78, -6, 52, lens=34, av=.1), karim=None)
+P('A', '186:Elle-0.1', objet('neuf', .56, 6, 58, lens=34, av=.06))
 P('A', 187, va((.10, 1.05, 1.56), (.0, .98, 1.56), (-.36, .02, 1.52), 33), hero='repos|coeur /larme @l2 >cam')
 P('A', 188, va((-.1, -1.45, 1.60), (-.1, -1.38, 1.60), (-.1, .2, 1.35), 24), hero='bras_haut|montre /suspicious +-|facture @(-.35,-.15) >d')
 P('A', "188:C'est-0.1", va((.0, -1.42, 1.50), (.0, -1.32, 1.49), (.0, -.55, 1.45), 33), hero=None)
@@ -85,7 +88,8 @@ P('C', 202, va((.7, -3.2, 1.72), (.75, -2.9, 1.74), (.92, -.6, 1.66), 31), hero=
 P('C', '202:Et-0.1', va((.75, -2.45, 1.80), (.80, -2.25, 1.84), (.92, -.65, 1.80), 32), hero='tend|repos /grin +-|- @(.72,-.66,.30) >ciel', mamie='tend|coeur /smile_closed @(1.12,-.70,.30) >hero')
 P('C', '203-0.1', va((.95, -2.3, 1.95), (.98, -2.1, 1.98), (1.10, -.65, 1.95), 36), hero='tend|repos /shock >mamie')
 P('C', 204, pres('hero', 1.30, 2, v=.03, lens=34), mamie=None, hero='repos|repos /scared @(.72,-.66,.30) >(1.2,-.7,2.3)')
-P('C', 205, pres('hero', 1.15, 4, v=.03, lens=35), hero='repos|repos /sad >cam ; [205:Donc] repos|repos /scared')
+P('C', 205, pres('hero', 1.15, 4, v=.03, lens=35), hero='repos|repos /sad >cam')
+P('C', '205:Donc-0.1', pres('hero', 1.0, -12, v=.02, lens=35), hero='repos|repos /scared >cam')
 P('B', 206, va((1.45, 1.44, 1.04), (1.78, 1.44, 1.0), (2.30, 1.44, .985), 36), hero_a=None, mamie_a=None)
 
 
@@ -108,6 +112,7 @@ P('D', '210:Et-0.1', pres('mamie_p', 1.60, -8, v=.20, lens=32), hero_a=None, mam
 P('D', 211, pres('hero_a', 1.35, 14, v=.02, lens=34), mamie_p=None, hero_a='gobelet|repos /suspicious +cuillere|- ~assis @leo >chapeau_v')
 P('D', 212, pres('mamie_p', 1.50, -10, v=.20, lens=33), hero_a=None, mamie_p='gobelet|repos /smile_closed +cuillere|- ~assis @mamie_s >cam')
 P('B', 213, va((.1, -1.9, 1.62), (.05, -1.65, 1.62), (.0, .85, 1.42), 28), hero='tend|repos /grin +sel|- @(-.42,1.42) >bol', mamie_t='index_haut|repos /shock @(.45,1.42) >hero')
+P('B', '213:et#1-0.1', pres('hero', 1.30, 6, v=.03, lens=33), hero='tend|repos /laugh +sel|- >bol')
 
 
 def plage(s, f):

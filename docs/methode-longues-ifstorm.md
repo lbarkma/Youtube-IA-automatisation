@@ -673,6 +673,7 @@ Demande de Bryan : « beaucoup partaient dès la première minute, arrange ça p
 |---|---|---|---|---|---|---|---|
 | « talent » (322 vues) | 73 % | 57 % | 50 % | 38 % | 31 % | 26 % | 3,7 % |
 | « Dernier humain » (712 vues) | 70 % | 56 % | 44 % | 34 % | 25 % | 21 % | 2,6 % |
+| « PEUR » à 24 h (290 vues, 8 300 affichages, 2 min 56 en moyenne sur 18) | courbe pas encore donnée par YouTube le 31/12 | | | | | | 2,1 % |
 
 Deux moteurs, deux ouvertures, presque la même courbe : ce n'est ni le rendu, ni le retour en arrière à lui seul (deux TOI à 8,8 et 25 M en ont un vers 0:41-0:46).
 Six débuts de TOI lus en entier (grand-mère 41 M, VITESSE 25 M, Langues 13 M, Plus FORT de l'école 10 M, Chef de la MAFIA 8,8 M, Renaissais 4,5 M).

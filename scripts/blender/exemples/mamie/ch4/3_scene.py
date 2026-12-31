@@ -37,10 +37,10 @@ P('B', 78, duo('karim_a', 'hero', 2.45, 0, v=.04, lens=30), hero='repos|facepalm
 # ---------------------------------------------------------------- C : chez Mamie, le lendemain soir : la radio, le rami, le poêle
 def cuis(s, f):
     import objets as O
-    p = cuisine(s, f, 'adulte', heure='soir', couvert=False, chaud=True); gerard(s, f, (.16, 2.955, 1.17), (('79', 'juge'), ('84', 'rond'), ('85', 'juge')), .31, [('84', '86')], toque=[('84:tous', '84:tous+0.16'), ('84:tous+0.3', '84:tous+0.46'), ('84:tous+0.6', '84:tous+0.76')], regard=[('84', -.6)], haut=[('84', -.5)])
+    p = cuisine(s, f, 'adulte', heure='soir', couvert=False, chaud=True); gerard(s, f, (.38, 2.885, 1.17), (('79', 'juge'), ('84', 'rond'), ('85', 'juge')), .31, [('84', '86')], toque=[('84:tous', '84:tous+0.16'), ('84:tous+0.3', '84:tous+0.46'), ('84:tous+0.6', '84:tous+0.76')], regard=[('84', -.6)], haut=[('84', -.5)])
     a = O.part_raisins((-.42, .60, .752)); O.montrer(a, f, ('85', '86')); g = O.gateau((.10, .55, .752)); O.montrer(g, f, ('81', '86'))
     p['apres'] = lambda: nombres(f, [('mamie', [('79', '21')], CHI, dict(taille=.9)), ('mamie_a', [('79', '21')], CHI + ASS, dict(taille=.85))])
-    return {**p, 'radio': (-2.7, -1.70, 1.1), 'pres_r': (-1.95, -1.55, 0), 'po': (-1.62, -.45, 0), 'po_v': (-2.5, .35, 1.1), 'fen': (.30, 2.15, 0), 'reb': (.16, 2.9, 1.3), 'part': (-.42, .60, .77), 'mur': (-1.2, -.35, 0)}
+    return {**p, 'radio': (-2.7, -1.70, 1.1), 'pres_r': (-1.95, -1.55, 0), 'po': (-1.62, -.45, 0), 'po_v': (-2.5, .35, 1.1), 'fen': (.30, 2.15, 0), 'reb': (.38, 2.9, 1.3), 'part': (-.42, .60, .77), 'mur': (-1.2, -.35, 0)}
 
 
 f.decor('C', cuis)
@@ -76,12 +76,12 @@ def garage(s, f):
     import effets_toi as FX, objets as O
     p = dans_voiture(lieu(s, f, 'garage', bache=True), haut=.12); b = p.pop('bache'); O.montrer(b, f, ('86', '86:petite+0.9')); O.bouger(b, f, [('86', (0, 0, 0)), ('86:petite', (0, 0, 0)), ('86:petite+0.35', (-2.4, -.2, .45)), ('86:petite+0.9', (-6.5, -.6, -.4))], 'LINEAR'); FX.poussiere(s.sc, f.fps, f.t('86:petite') + .15, (.6, -1.5, 1.2), 12, .2, .8)
     g = O.gateau((*p['bord'][:2], p['bord'][2] + .02), 1.0); O.montrer(g, f, ('88:pose+0.15', '90'))
-    p['apres'] = lambda: nombres(f, [('mamie_g', [('86', '20')], CHI, dict(taille=.9)), ('mamie', [('86', '20')], CHI + ASS, dict(taille=.7))]); return {**p, 'cote': (-.6, -2.0, 0), 'cote2': (1.0, -2.05, 0), 'gat': (*p['bord'][:2], p['bord'][2] + .08)}
+    p['apres'] = lambda: nombres(f, [('mamie_g', [('86', '20')], CHI, dict(taille=.9))]); return {**p, 'cote': (-.6, -2.0, 0), 'cote2': (1.0, -2.05, 0), 'gat': (*p['bord'][:2], p['bord'][2] + .08)}
 
 
 f.decor('E', garage)
 P('E', 86, va((3.2, -2.95, 1.72), (2.95, -2.85, 1.70), (.2, -1.4, 1.38), 27), hero='repos|gratte /nervous @cote >mamie_g', mamie_g='mains_hanches /suspicious @cote2 >hero')
-P('E', "86:raté-0.1", pres('hero', 1.40, 4, v=.03, lens=34), mamie_g=None, hero='v|repos /sad @cote >cam')
+P('E', "86:raté-0.1", pres('hero', 1.40, 62, v=.03, lens=34), mamie_g=None, hero='v|repos /sad @cote >cam')
 P('E', '86:Alors-0.1', va((3.4, -2.8, 1.85), (3.2, -2.7, 1.80), (-.2, -.2, 1.05), 24), hero='repos|repos /shock @(-1.9,-2.3) >mamie_g', mamie_g='tend|repos /smile @(2.0,-2.1) >hero')
 P('E', '86:petite-0.1', va((3.6, -2.7, 1.75), (3.35, -2.6, 1.70), (.1, .0, 1.05), 24), hero=None, mamie_g=None)
 P('E', 87, va((3.55, -2.35, 1.72), (3.35, -2.25, 1.70), (.1, -.2, 1.42), 32), mamie='tend|repos /smile ~assis @passager >cam ; [87:Tu] coeur|coeur /grin +-|sac')
@@ -146,7 +146,7 @@ P('H', 100, va((2.2, -8.0, 1.62), (2.1, -7.7, 1.62), (.95, -5.6, 1.35), 30), mam
 def cal(s, f):
     import objets as O
     p = cuisine(s, f, 'adulte', heure='jour', couvert=False, casq=True, cercle=28, barres=10); c = O.carottes((-.02, .58, .752)); O.montrer(c, f, ('107:mange-0.3', '108')); d = O.carottes((-1.70, 2.62, .94), 60, .22, .16); O.montrer(d, f, ('101', '107:mange-0.3'))
-    gerard(s, f, (.16, 2.955, 1.17), (('107', 'juge'), ('107:même', 'indigne')), .31, [('107:même-0.2', '108')], toque=[('107:même', '107:même+0.2')], regard=[('107', -.7)], haut=[('107', -.6)])
+    gerard(s, f, (.38, 2.885, 1.17), (('107', 'juge'), ('107:même', 'indigne')), .31, [('107:même-0.2', '108')], toque=[('107:même', '107:même+0.2')], regard=[('107', -.7)], haut=[('107', -.6)])
     ob = DO_doigt(p); O.montrer(ob, f, ('101:Dix-0.05', '102')); y = lambda i: 1.74 - (66 + 78 * (i % 7)) * .36 / 600; z = lambda i: 1.182 - (178 + 74 * (i // 7)) * .324 / 540; K = [10, 11, 12, 13, 14, 17, 20, 24, 27]; a, b = f.t('101:Dix'), f.t('101:dimanche'); O.bouger(ob, f, [(a + (b - a) * i / (len(K) - 1), (2.27, y(k), z(k) - .060)) for i, k in enumerate(K)], 'LINEAR')
     p['apres'] = lambda: nombres(f, [('mamie', [('101', '18')], CHI, dict(taille=.9)), ('mamie_a', [('101', '18')], CHI + ASS, dict(taille=.85))])
     return {**p, 'ev': (-1.62, 2.04, 0), 'fr': (1.80, .95, 0), 'cal': (2.29, 1.56, 1.02), 'cal_v': (2.29, 1.38, 1.0), 'rond': (2.29, 1.74 - (66 + 78 * 6) * .36 / 600, 1.182 - (178 + 74 * 3) * .324 / 540)}

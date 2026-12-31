@@ -77,7 +77,7 @@ P('A', '50:Donc-0.1', va((-.9, -9.0, 1.5), (-.4, -8.7, 1.5), (-.3, -5.6, 1.35), 
 P('B', 51, duo('hero_c', 'mamie', 1.95, -20, v=.02, h=.04, lens=30), hero_c='repos|repos /nervous ~assis @leo >cam', mamie='tend|repos /stern ~penche @(-1.55,.95,0) >hero_c', hero_b=None)
 P('B', '51:casquette+0.5', pres('hero', 1.35, 60, v=.02, lens=34), hero_c=None, mamie=None, hero='repos|repos /shock ~assis @leo >cam')
 P('B', 52, va((.05, -.75, 1.62), (-.05, -.60, 1.62), (-.93, .62, 1.42), 29), hero='repos|gobelet /nervous +-|cuillere ~assis @leo >bol')
-P('B', '52:cuillère-0.1', pres('hero', 1.15, 48, v=-.02, lens=36), hero='repos|gobelet /think +-|cuillere ~assis @leo >g')
+P('B', '52:cuillère-0.3', pres('hero', 1.15, 48, v=-.02, lens=36), hero='repos|gobelet /think +-|cuillere ~assis @leo >g')
 P('B', '52:Et-0.1', va((-.10, -.52, 1.55), (-.10, -.42, 1.55), (-.10, .40, 1.50), 40), hero=None)
 P('B', 53, pres('hero', 1.45, 78, lens=34), hero='repos|gobelet /shock +-|fourchette ~assis @leo >(.92,1.42,1.7)', mamie=None)
 P('B', '53:reste-0.35', va((.30, .52, 1.60), (.50, .72, 1.61), (1.55, 1.72, 1.66), 30), hero=None, mamie='repos|coeur /smile ~droit @chaud >cam')

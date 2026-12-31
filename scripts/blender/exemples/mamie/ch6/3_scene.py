@@ -41,8 +41,8 @@ def nuit(s, f):
     m = L.ecran('mot', O.mot_mamie(), .70, .525, (-.10, .20, 1.45), (-.10, -.75, 1.55), .3); O.montrer(m, f, ('159:un-0.1', '160'))
     li = O.decalque('liste', O.liste_longue(), .30, 1.26, (.0, -.28, .62), (90, 0, 0), .3); O.montrer(li, f, ('161', '161:Et-0.1'))
     for i in range(4): a = O.ampoule3d((-.98 + .15 * i, 2.52, .95), 1.35, False, 20 * i); O.montrer(a, f, ('164', '168'))
-    gerard(s, f, (.16, 2.955, 1.17), (('149', 'juge'), ('149:air', 'triste'), ('167', 'surprise' if 0 else 'juge')), .34, [('149', '150'), ('167:mur+0.3', '168')], regard=[('149', .4), ('149:air', -.4), ('167', .8)])
-    return {**p, 'fe': (.12, 2.05, 0), 'fe2': (.95, 2.0, 0), 'gat': (.05, .60, .86), 'ch': (-.42, .55, .77), 'th': (-.35, .66, .87), 'pl_n': (.45, -1.0, 0), 'pl_l': (-.72, -.65, 0), 'pl_k': (.72, -.60, 0), 'mur': (.95, 2.25, 0), 'mur_v': (1.35, 2.9, 1.4), 'so': (-1.30, 2.05, 0), 'amp': (-.75, 2.52, 1.0), 'susp': (.0, .5, 2.4), 'gv': (.16, 2.9, 1.36), 'li': (0, -.28, .62)}
+    gerard(s, f, (.38, 2.885, 1.17), (('149', 'juge'), ('149:air', 'triste'), ('167', 'surprise' if 0 else 'juge')), .34, [('149', '150'), ('167:mur-0.05', '168')], regard=[('149', .4), ('149:air', -.4), ('167', .8)])
+    return {**p, 'fe': (.12, 2.05, 0), 'fe2': (.95, 2.0, 0), 'gat': (.05, .60, .86), 'ch': (-.42, .55, .77), 'th': (-.35, .66, .87), 'pl_n': (.45, -1.0, 0), 'pl_l': (-.72, -.65, 0), 'pl_k': (.72, -.60, 0), 'mur': (.95, 2.25, 0), 'mur_v': (1.35, 2.9, 1.4), 'so': (-1.30, 2.05, 0), 'amp': (-.75, 2.52, 1.0), 'susp': (.0, .5, 2.4), 'gv': (.38, 2.9, 1.36), 'li': (0, -.28, .62)}
 
 
 f.decor('B', nuit, cast={'hero': dict(noir=True), 'karim': dict(cire=True)})
@@ -54,7 +54,8 @@ P('B', '147:Et-0.1', va((-1.2, -2.5, 1.40), (-1.1, -2.3, 1.40), (-.2, -.7, 1.10)
 P('C', 148, va((-1.15, -2.9, 1.55), (-1.0, -2.75, 1.52), (.75, -1.1, 1.05), 27), hero='poing|repos /stern +marteau|- ~accroupi @k >m3_v', karim='poing|repos /think +tournevis|- ~accroupi @(-.35,-1.45) >m3_v')
 P('B', '148:Au-0.1', va((.0, -2.2, 1.35), (.0, -2.0, 1.32), (.0, .6, 2.35), 26), hero=None, secousse=[(0, 60, 5, .02, 0)])
 P('B', '148:s\'arrête-0.35', va((.1, -2.55, 1.60), (.1, -2.45, 1.60), (.05, -.6, 1.36), 27), hero='bras_haut|repos /scared +marteau|- ~quatre @pl_l >(0,.3,2.7)' if 0 else 'bras_haut|repos /scared +marteau|- ~choc @pl_l >(0,.3,2.7)', karim='tend|repos /scared +tournevis|- ~choc @pl_k >(0,.3,2.7)')
-P('B', 149, va((.05, 1.2, 1.52), (.10, 1.55, 1.50), (.16, 2.95, 1.42), 34), hero=None, karim=None)
+P('B', 149, va((.05, 1.2, 1.52), (.10, 1.55, 1.50), (.38, 2.95, 1.42), 34), hero=None, karim=None)
+P('B', '149:et-0.1', va((.28, 1.95, 1.47), (.32, 2.15, 1.45), (.38, 2.95, 1.40), 36))
 P('B', 150, va((-.15, -2.2, 1.62), (-.10, -1.9, 1.62), (.0, .3, 1.80), 27), hero='bras_haut|repos /think +ampoule|- ~droit @(-.45,-.35) >susp')
 P('B', '150:Et-0.1', objet('gat', 1.15, 8, 26, lens=34, av=.12), hero=None)
 P('B', 151, pres('karim', 1.45, 0, v=.03, lens=33), karim='repos|gobelet /sly +-|fourchette ~droit @(.45,-.45) >cam')
@@ -74,6 +75,7 @@ def chez_leo(s, f):
 f.decor('D', chez_leo, cast={'hero': dict(), 'karim': dict(foot=True)})
 P('D', 153, va((-.35, -2.0, 1.70), (-.25, -1.85, 1.68), (-.35, .05, 1.42), 27), hero='montre|repos /tired +tel|- ~assis @a_o >gg', karim=None)
 P('D', '153:elle#1-0.1', va((.62, -1.75, 1.62), (.62, -1.66, 1.61), (.62, -.85, 1.50), 36), hero=None)
+P('D', '153:et-0.1', pres('hero', 1.30, 8, v=.04, lens=34), hero='montre|repos /tired +tel|- ~assis @a_o >cam')
 P('D', 155, pres('hero', 1.40, 4, v=.05, lens=33), hero='montre|bras_haut /shock +tel|- ~assis @a_o >gg')
 P('D', 156, va((-.15, -2.0, 1.70), (-.10, -1.85, 1.70), (.05, .3, 1.46), 26), hero='montre|repos /nervous +tel|- ~assis @a_o >gg', karim='repos|pouce /grin ~droit @(.55,1.05) >cam')
 P('D', 157, pres('hero', 1.35, 2, v=.05, lens=34), karim=None, hero='montre|gratte /nervous +tel|- ~assis >gg')
@@ -102,7 +104,7 @@ f.decor('E', chez_karim, cast={'karim': dict(foot=True)})
 P('E', 165, pres('karim', 1.65, 0, v=.05, lens=31), karim='tend|repos /think +ampoule|- ~assis @a_c >gg ; [165:s\'allume] tend|bras_haut /shock +ampoule_on|-')
 P('E', 166, pres('karim', 1.40, -4, v=.05, lens=33), karim='repos|telephone /suspicious +-|tel ~assis @a_c >cam')
 P('B', 167, pres('hero', 1.45, 8, v=.03, lens=33), hero='poing|oreille /think +- ~droit @mur >mur_v')
-P('B', '167:mur+0.3', va((.15, 1.35, 1.50), (.16, 1.6, 1.48), (.16, 2.95, 1.42), 35), hero=None)
+P('B', '167:mur-0.05', va((.15, 1.35, 1.50), (.16, 1.6, 1.48), (.38, 2.95, 1.42), 35), hero=None)
 
 # ---------------------------------------------------------------- la cinquième nuit : le portemanteau
 P('C', 168, va((-.9, -2.7, 1.45), (-.75, -2.5, 1.50), (1.25, .9, 2.35), 25), hero=None, karim=None)

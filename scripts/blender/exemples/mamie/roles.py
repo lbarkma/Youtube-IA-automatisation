@@ -33,6 +33,7 @@ def karim(nom='karim', cire=False, foot=False, casque=False, sol=0, **k): return
 def odette(nom='odette', paille=False, **k): return P(nom, '#3a8a9a', {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, 'cardigan': '#3a8a9a', 'top': '#fff0e0', **({'coiffe': {'type': 'paille'}} if paille else {})}, 5, {'hair': '#dcdce4'}, '#4a4a68', **k)
 def proprio(nom='proprio', **k): return P(nom, '#5a4a6a', {'tie': '#e8a23a', 'cardigan': '#5a4a6a', 'top': '#ffffff', 'wrinkles': True}, 71, {'hair': '#9a9aa8'}, '#4a3e58', **k)
 def pompier(nom='pompier', **k): return P(nom, '#2f3a6a', {'topStyle': 'zip', 'mustache': '#5a3a24', 'stripe': '#ffe04a'}, 77, {'hair': '#5a3a24'}, '#2a2f55', **k)
+def demenageur(nom='demenageur', **k): return P(nom, '#2f6fd0', {'topStyle': 'zip', 'stubble': True, 'coiffe': {'type': 'bonnet', 'col': '#ff8a2a'}}, 79, {'hair': '#3a2a20'}, '#2a3a68', **k)
 def voisin(nom='voisin', **k): return P(nom, '#c86a3a', {'topStyle': 'shirt', 'wrinkles': True}, 81, {'hair': '#7a6a5a'}, '#4a5478', **k)
 def voisine(nom='voisine', **k): return P(nom, '#8a5ad0', {'longHair': True, 'lashes': True, 'cardigan': '#8a5ad0', 'top': '#fff6e2'}, 85, {'hair': '#a84a22'}, '#4a4a68', **k)
 def maitresse(nom='maitresse', **k): return P(nom, '#ff8a5a', {'ponytail': True, 'lashes': True, 'cardigan': '#ff8a5a', 'top': '#fff6e2', 'earrings': True}, 25, {'hair': '#c8702a'}, '#3a5a9a', **k)
@@ -58,6 +59,6 @@ def habitant(i, nom=None, **k):
 
 
 TAILLE = {'hero': 1.24, 'leo3': .72, 'mamie': 1.08, 'papi': 1.20, 'maitresse': 1.18, 'maman': 1.18, 'papa': 1.32, 'karim3': .76, 'enzo': .70,
-          'leo8': .86, 'psy': 1.26, 'karim': 1.26, 'odette': 1.08, 'proprio': 1.24, 'pompier': 1.32, 'voisin': 1.24, 'voisine': 1.18}
+          'leo8': .86, 'psy': 1.26, 'karim': 1.26, 'odette': 1.08, 'proprio': 1.24, 'pompier': 1.32, 'demenageur': 1.34, 'voisin': 1.24, 'voisine': 1.18}
 def taille_habitant(i): return (.74, .78, .72, .76, .80)[i % 5]
 def enfant(n): return n.split('_')[0] in ('leo3', 'leo8', 'karim3', 'enzo') or (n[:1] == 'h' and n[1:].isdigit())

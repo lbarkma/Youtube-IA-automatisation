@@ -43,12 +43,14 @@ def dans_voiture(R, haut=.17, enfant=()):
 
 def gerard(s, f, pos, expr=((0, 'juge'),), ech=.40, plages=None, nom='gerard', **k):
     """Gérard le pigeon, posé comme une carte. expr = [(instant, 'juge|rond|dort|fier|triste|indigne')…] ; k = toque / vole [(a, b)…], gonfle / regard / haut [(t, v)…], instants de Film ; plages = quand on le voit."""
-    if 2.9 < pos[1] < 3:   # à la fenêtre de la cuisine : le pot de géraniums du milieu lui laisse la place
+    if 2.8 < pos[1] < 3 and 1 < pos[2] < 1.4:   # à la fenêtre de la cuisine : le pot de géraniums du milieu lui laisse la place
         import bpy
         [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.split('.')[0] in ('ge1', 'ge1b', 'ge1p', 'ge1p_1')]
+        for o in bpy.data.objects:   # la lumière de la fenêtre l'éblouissait
+            if o.type == 'LIGHT' and o.name.split('.')[0] == 'cu_f': o.location.y = 2.3; o.data.energy *= .45
     import json
     T = lambda t: f.t(t) if isinstance(t, str) else t
-    d = {'nom': nom, 'espece': 'pigeon', 'expr': [[T(t), e] for t, e in expr], **{q: [[T(a), T(b)] for a, b in v] if q in ('toque', 'vole') else [[T(a), b] for a, b in v] for q, v in k.items()}}
+    d = {'nom': nom, 'espece': 'pigeon', 'expr': [[T(t), e] for t, e in expr], **{q: v if isinstance(v, (str, dict)) else [[T(a), T(b)] for a, b in v] if q in ('toque', 'vole') else [[T(a), b] for a, b in v] for q, v in k.items()}}
     js = f'{s.tmp}/{nom}.json'; json.dump({'fps': 24, 'duree': f.D, 'marge': 250, 'animaux': [d]}, open(js, 'w')); s.animaux(js, {nom: pos}); o = s.co(nom); o.scale = (ech,) * 3
     if plages: s.visible(nom, [(f.t(a) - f.av, f.t(b) - f.av) for a, b in plages])
     return o
