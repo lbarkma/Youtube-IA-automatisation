@@ -25,8 +25,8 @@ On prend que des sujet gagnant qui fonctionne soit chez d'autres chaines soit da
 ## Sa tête et sa voix (fixées par le fil de fabrication)
 - Visage blanc et rond, cheveux bruns courts, **sweat vert à capuche** (`#2f9a4a`), jean bleu. Le même vert à tous les âges et sur toutes les miniatures.
 - Un costume seulement si l'histoire le demande (facteur dans « PEUR »), par-dessus le sweat vert.
-- Voix : **Hugo**, pour Léo adulte et pour ce qu'il raconte. Léo à 3 ans : Lucie, remontée au montage. Toujours les mêmes.
-- Dessin : `scripts/blender/leo.py` dès qu'il est sur main, commun aux longues et aux Shorts. Miniature : §26 et §29 de `docs/methode-longues-ifstorm.md`.
+- Voix : **Hugo**, pour Léo adulte et pour ce qu'il raconte. Léo à 3 ans : Lucie, remontée au montage (demi-tons dans `leo.py`). Toujours les mêmes.
+- Dessin : `scripts/blender/leo.py` (une seule définition, commune aux longues et aux Shorts), planche `assets/persos/leo_reference.png`. Miniature : §26 et §29 de `docs/methode-longues-ifstorm.md`.
 
 ## Sa famille et son ami
 
