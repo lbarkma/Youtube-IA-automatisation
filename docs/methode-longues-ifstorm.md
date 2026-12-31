@@ -736,7 +736,17 @@ Puis ils racontent l'idée en une phrase et s'imaginent à la place de « tu ».
    puis « Dernier humain » 2,3 % et « PEUR » 1,7 % (à 6 h 35, environ 31 clics, à confirmer), les deux au décor le plus chargé. C'est une piste, pas une preuve.
    « Défauts » : les étagères de bocaux à visages ont été floutées et bleuies le 30/12, `defauts_sans_mots.jpg` sert de base pour les autres langues.
 
-## 28. Titres et miniatures qui font cliquer (31/12, demande de Bryan)
+## 28. Partir d'un proche que tout le monde a (31/12, à la place d'un monde à expliquer)
+
+Bryan : « on arrive pas à faire une histoire intéressante ». Comparé : MAMIE (126 000 vues) et CHIEN (11 600), nos longues, et la longue MÈRE de TOI (15 M) lue en entier. Piste solide, pas une preuve.
+
+- Nos longues partent d'une idée ou d'une ville et d'inconnus : il faut une minute pour s'attacher. MAMIE, CHIEN, la GRAND-MÈRE et la MÈRE de TOI partent d'un lien que le spectateur a déjà.
+- Un proche ne suffit pas : « entendre MAMIE penser » était à 1 100 vues et 61 % à 7 h 35. Il faut aussi un chiffre ou un secret qui bouge **à cause de toi**.
+- La MÈRE de TOI tient 21 minutes avec **une seule mécanique** (elle alourdit ta vie en cachette) dans des gestes de tous les jours, qui reviennent plus forts à chaque âge. Le danger de la fin se règle avec tous ces gestes, puis vient une phrase tendre, puis une dernière surprise.
+- Donc : un proche, une mécanique, des objets du quotidien, une erreur qu'on comprend, un final qui ressert tout.
+- Tirer une longue d'un Short qui a marché : garder l'idée, écrire une histoire neuve (voir `data/longues/idees-2026-12-31.md`, qui explique aussi « Le monstre »).
+
+## 29. Titres et miniatures qui font cliquer (31/12, demande de Bryan)
 
 Relevé dans la recherche YouTube (« ce mois », triée par vues) : 31 vidéos de TOI et 41 vidéos d'autres chaînes au-dessus de 400 000 vues. On ne voit que des
 succès, et pas leurs taux de clic : ce sont de fortes pistes, pas des preuves.
