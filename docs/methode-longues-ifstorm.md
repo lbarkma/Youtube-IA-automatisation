@@ -705,12 +705,13 @@ tu arrives au travail avec une minute d'avance. Ton patron croit que ses montres
 Remplace « une miniature par langue » (30/12). La même image sert en français, anglais, espagnol et partout ailleurs : rien à refaire, rien à dépenser.
 
 1. Aucun mot, aucun chiffre, aucune bulle. L'idée se comprend par ce qui se passe.
+   Exception : UN nombre géant quand il est le pouvoir lui-même (« MAMIE » : le 3 rouge au-dessus d'elle). Un nombre se lit dans toutes les langues.
 2. La faire avec ChatGPT gratuit : 1 miniature de TOI (style seulement) + 1 image avec nos persos. Une image à la fois, 0 crédit Runware.
 3. Vérifier le nombre de bras et de doigts (première version de « PEUR » : un gendarme à trois bras), puis regarder à 168 × 94 pixels, en couleurs et en noir et blanc.
 4. Sur une vidéo publiée : d'abord l'accord de Bryan, puis `.github/miniature_longue.json`, et retirer les miniatures par langue dans Studio
    (Langues > langue > Miniature > Supprimer), sinon elles restent affichées à la place de la nouvelle.
 
-Modèles : `assets/miniatures/peur_unique.jpg`, `assets/miniatures/defauts_unique.jpg`.
+Modèles : `assets/miniatures/peur_unique.jpg`, `assets/miniatures/defauts_unique.jpg`, `assets/miniatures/mamie.jpg` (planche de référence `mamie_reference.jpg` : deux de nos miniatures pour le style, deux images de la vidéo pour les persos).
 
 ## 27. Ce que disent les 30 dernières vidéos de TOI et leurs commentaires (30/12)
 
