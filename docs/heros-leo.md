@@ -26,7 +26,7 @@ On prend que des sujet gagnant qui fonctionne soit chez d'autres chaines soit da
 - Visage blanc et rond, cheveux bruns courts, **sweat vert à capuche** (`#2f9a4a`), jean bleu. Le même vert à tous les âges et sur toutes les miniatures.
 - Un costume seulement si l'histoire le demande (facteur dans « PEUR »), par-dessus le sweat vert.
 - Voix : **Hugo**, pour Léo adulte et pour ce qu'il raconte. Léo à 3 ans : Lucie, remontée au montage. Toujours les mêmes.
-- Dessin : `scripts/blender/exemples/mamie/roles.py`. Miniature : §26 et §29 de `docs/methode-longues-ifstorm.md`.
+- Dessin : `scripts/blender/leo.py` dès qu'il est sur main, commun aux longues et aux Shorts. Miniature : §26 et §29 de `docs/methode-longues-ifstorm.md`.
 
 ## Sa famille et son ami
 
@@ -73,7 +73,7 @@ Les Shorts déjà finis restent comme ils sont.
 
 ## Seulement des sujets qui ont fait leurs preuves
 Avant d'écrire, noter dans `concept_source` la vidéo qui prouve le sujet, avec ses vues et la date du relevé. Sans preuve, pas de script. Seuils choisis par Claude :
-- **chez nous** : un Short à 20 000 vues ou plus ;
+- **chez nous** : un Short à 20 000 vues ou plus, ou qui retient au moins 75 % des gens et monte encore à 24 h (CHIEN, ÂGE MENTAL) ;
 - **ailleurs** : une vidéo de moins de six mois à 1 million de vues ou plus, ou au moins trois fois la médiane de sa chaîne.
 
 **On prend le sujet, jamais l'histoire** (Bryan, 28/12 : « J'aime pas les histoires refait »). Le personnage, les scènes, les gags et la fin sont à nous.

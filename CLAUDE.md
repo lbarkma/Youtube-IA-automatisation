@@ -23,10 +23,12 @@ lis et applique `docs/regles-shorts-ifstorm.md`. En bref :
 Français uniquement. Test avant publication : regarder les 3 premières secondes sans le son, comme un inconnu.
 Si on ne comprend pas l'idée ET le danger, on refait le début.
 
+**Règle du 31/12/2026 (Bryan) : UN SEUL Short par jour, à midi, extraits de longues compris. Toute l'énergie va dans les longues.**
+
 ## Léo, héros de toutes les vidéos Ifstorm (31/12/2026, règle de Bryan)
 
-Longues et Shorts : toujours Léo, le même ton, le même genre de miniature, et seulement des sujets qui ont déjà percé (chez nous ou sur d'autres chaînes).
-Priorité aux longues, un seul Short par jour. **Lire `docs/heros-leo.md` avant chaque script.**
+Longues et Shorts : toujours Léo, le même ton, le même genre de miniature, et seulement des sujets qui ont déjà gagné (chez nous ou ailleurs).
+**Lire `docs/heros-leo.md` avant chaque script.**
 
 ## Écrire une histoire, longue, Short ou TikTok (28/12/2026, validé par Bryan)
 
