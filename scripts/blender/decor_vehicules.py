@@ -59,7 +59,7 @@ def _vitre(P, m): return quad('vh_v', P, m)
 
 def voiture(pos=(0, 0, 0), cap=0, genre='maire', nom=None, phares=False):
     """Berline ronde. gendarme : bleue, bande blanche, gyrophare ; maire : bordeaux, élégante ; conducteur visible (place = siège)."""
-    c, c2 = {'gendarme': ('#2f4fb0', '#f4f7ff'), 'maire': ('#a82a48', '#f0d8a8'), 'ville': ('#e8503a', '#fff6e2'), 'verte': ('#8fcf8a', '#fff6e2')}[genre]; av = noms(); ca = uni(c, .25, .1); no = uni('#2b2b40', .5); gr = uni('#c8d0e0', .25, .7); ve = uni('#a8dcf4', .08, 0, .22); W = 1.72
+    c, c2 = {'gendarme': ('#2f4fb0', '#f4f7ff'), 'maire': ('#a82a48', '#f0d8a8'), 'ville': ('#e8503a', '#fff6e2'), 'verte': ('#8fcf8a', '#fff6e2'), 'bleue': ('#5aa8e8', '#fff6e2'), 'jaune': ('#ffc62e', '#fff6e2')}[genre]; av = noms(); ca = uni(c, .25, .1); no = uni('#2b2b40', .5); gr = uni('#c8d0e0', .25, .7); ve = uni('#a8dcf4', .08, 0, .22); W = 1.72
     coque('vh_b', [(-2.05, .34), (2.02, .34), (2.12, .52), (2.08, .80), (1.75, .92), (.95, 1.00), (-1.62, 1.02), (-2.06, .94), (-2.14, .62)], W, ca, .10)
     quoi = [(-1.42, .98), (1.00, .98), (.42, 1.52), (-.92, 1.54)]; mo = uni(c, .25, .1); L = W - .16
     for s in (-1, 1):   # montants, vitres latérales ouvertes sur l'intérieur

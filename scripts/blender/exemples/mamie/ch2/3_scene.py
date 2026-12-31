@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI.parents[2]), str(ICI.parent), str(ICI.parents[1] / 'peur')]
 import roles as RO
-from commun import ASS, CHI, KID, cuisine, lieu, nombres
+from commun import ASS, CHI, KID, cuisine, dans_voiture, lieu, nombres
 from mise_en_scene import Film, duo, epaule, fixe, objet, pres, va
 f = Film(__file__, RO); P = f.plan
 
@@ -27,9 +27,9 @@ P('A', '17:Un#1-0.1', pres('leo3', 1.40, 2, v=.05, lens=34), leo3='repos|gratte 
 # ---------------------------------------------------------------- B : chez le psychologue, douze séances
 def psy(s, f):
     import objets as O, decor_village as DV
-    p = lieu(s, f, 'psy'); page = O.decalque('page', DV.affiche('imagination', [('Léo', 70, 60), ("beaucoup d'imagination", 62, 170), ('!!!', 80, 270)], 760, 340, '#fffdf4', '#22308a', '#c8d0f0'), .40, .179, (0, -.10, .546), (0, 0, -4), .15); O.montrer(page, f, ('20', '20:semaine-0.1'))
+    p = lieu(s, f, 'psy'); page = O.decalque('page', DV.affiche('imagination', [('Léo', 70, 60), ("beaucoup d'imagination", 62, 170), ('!!!', 80, 270)], 760, 340, '#fffdf4', '#22308a', '#c8d0f0'), .40, .179, (0, -.17, .546), (0, 0, -4), .15); O.montrer(page, f, ('20', '20:semaine-0.1'))
     p['apres'] = lambda: nombres(f, [('psy', [('18', '12'), ('20:semaine-0.1', '11'), ('20:bâton-0.1', '10'), ('22', '1')], 95 + ASS, dict(taille=.95))])
-    return {**p, 'page': (0, -.10, .55), 'dessus': (1.02, .36, 2.25)}
+    return {**p, 'page': (0, -.15, .55), 'dessus': (1.02, .36, 2.25)}
 
 
 f.decor('B', psy)
@@ -43,13 +43,13 @@ P('B', '20:Lui-0.1', pres('psy', 1.45, -4, v=.14, lens=35), leo3=None, psy='repo
 
 
 # ---------------------------------------------------------------- C : la voiture du mercredi
-def voiture(s, f): return lieu(s, f, 'roule', f.fps, [(0, 0), (8, 60)], genre='ville')
+def voiture(s, f): return dans_voiture(lieu(s, f, 'roule', f.fps, [(0, 0), (8, 60)], genre='bleue'))
 
 
 f.decor('C', voiture)
-P('C', 21, va((3.55, -4.0, 1.62), (3.40, -3.9, 1.62), (.05, -1.55, 1.28), 30), maman='volant /sad ~assis @siege >(9,-1.5,1.4)', leo3='repos /neutral ~assis @arriere >(3,-3.4,1.5)')
-P('C', '21:maman-0.1', va((2.35, -1.30, 1.60), (2.22, -1.28, 1.60), (-.2, -1.12, 1.38), 38), maman='volant /larme >cam', leo3=None)
-P('C', '21:toujours-0.1', va((-.55, -4.15, 1.45), (-.70, -4.0, 1.44), (-1.2, -1.6, 1.16), 34), maman='volant /larme >(9,-1.5,1.4)', leo3='repos|menton /sad ~assis @arriere >cam')
+P('C', 21, va((2.75, -3.75, 2.0), (2.60, -3.65, 1.98), (-.25, -1.5, 1.42), 30), maman='volant /sad ~assis @siege >(9,-1.5,1.4)', leo3='repos /neutral ~assis @arriere >(3,-3.4,1.5)')
+P('C', '21:maman-0.1', va((1.75, -1.75, 1.90), (1.62, -1.70, 1.88), (-.2, -1.12, 1.50), 36), maman='volant /larme >cam', leo3=None)
+P('C', '21:toujours-0.1', va((-.72, -4.0, 1.62), (-.80, -3.8, 1.61), (-1.15, -1.6, 1.36), 40), maman='volant /larme >(9,-1.5,1.4)', leo3='repos|menton /sad ~assis @arriere >cam')
 P('B', 22, pres('leo3', 1.30, 14, v=.02, lens=35), leo3='poing|poing /think ~assis @leo >(-.9,-2,2.4) ; [22:remède] poing|poing /gonfle >cam')
 P('B', 23, pres('leo3', 1.15, 10, v=.0, lens=36), leo3='repos|repos /neutral ~assis @leo >dessus')
 P('B', 24, pres('psy', 1.50, -8, v=.16, lens=34), leo3=None, psy='repos|index_haut /shock +calepin_psy|- ~assis @psy >leo3')
@@ -70,25 +70,25 @@ P('D', '25:je-0.1', pres('leo3', 1.10, -6, v=.04, lens=36), leo3='repos|gobelet 
 # ---------------------------------------------------------------- E : le dimanche chez Mamie
 def dimanche(s, f):
     p = cuisine(s, f, 'bebe', haute=False)
-    p['apres'] = lambda: nombres(f, [('maman', [('26', '20600')], 95 + ASS, dict(taille=.62, plages=[('26', '27')])), ('papa', [('26', '19400')], 95 + ASS, dict(taille=.62, plages=[('26', '27')]))])   # Papi cache le sien, celui de Mamie n'est jamais montré
-    return {**p, 'l_d': (.42, -1.45, 0), 'm_d': (-.42, -1.42, 0)}
+    p['apres'] = lambda: nombres(f, [('maman', [('26', '20600')], 95 + ASS, dict(taille=.5, plages=[('26', '27')])), ('papa', [('26', '19400')], 160 + ASS, dict(taille=.5, plages=[('26', '27')]))])   # Papi cache le sien, celui de Mamie n'est jamais montré
+    return {**p, 'l_d': (.40, -1.05, 0), 'm_d': (-.42, -1.02, 0)}
 
 
 f.decor('E', dimanche, cast={'maman': dict(manteau=False), 'papi_v': dict(bas=True)})
 P('E', 26, va((1.0, -3.0, 1.95), (.75, -2.75, 1.88), (.0, .8, 1.10), 23, fstop=10), papi_v='gobelet|gobelet /smile +fourchette|- ~assis @papi >papa', mamie='repos|gobelet /smile ~assis @mamie >leo3', maman='repos|coeur /smile ~assis @maman >papa', papa='repos|gobelet /grin +-|verre ~assis @papa >maman', leo3='repos /neutral ~assis @leo >dos')
 P('E', 27, pres('papa', 1.45, -30, v=.06, lens=34), papa='index_haut|bras_haut /laugh +-|verre ~assis @papa >cam', papi_v=None, mamie=None, maman=None, leo3=None)
-P('E', 28, va((.30, -1.75, 1.55), (.22, -1.55, 1.53), (-.05, 1.0, 1.24), 27), papa='clap_a|clap_b /laugh +- ~assis @papa >leo3', maman='clap_a|clap_b /laugh ~assis @maman >leo3', mamie='repos|coeur /think ~assis @mamie >leo3', papi_v='gobelet|gobelet /neutral +cuillere|- ~assis @papi >mamie')
+P('E', 28, va((.30, -1.75, 1.55), (.22, -1.55, 1.53), (-.05, 1.0, 1.24), 27), papa='clap_a|clap_b /laugh +- ~assis @papa >leo3', maman='clap_a|clap_b /laugh ~assis @maman >leo3', mamie='repos|coeur /think ~assis @mamie >leo3', papi_v='gobelet|gobelet /neutral +cuillere|- ~assis @papi >leo3')
 P('E', '28:sauf-0.1', pres('papi_v', 1.45, 34, lens=34), papi_v='poing|poing /shock +- ~choc ~assis @papi >cam', papa=None, maman=None, mamie=None)
 P('E', '28:avalé-0.1', duo('papi_v', 'mamie', 1.65, 22, v=.0, lens=33), papi_v='poing|poing /pained ~assis @papi >cam', mamie='tend|repos /stern ~assis @mamie >leo')
 P('E', '28:Papi#1-0.1', pres('papi', 1.40, 30, lens=34), papi_v=None, mamie=None, papi='gobelet|repos /smile +fourchette|- ~assis @papi >cam')
-P('E', '28:chaque-0.1', va((.05, .98, 1.48), (.04, .84, 1.46), (0, -.30, 1.14), 33), papi=None, leo3='repos /think ~assis @leo >(-1.0,.6,2.0)')
+P('E', '28:chaque-0.1', va((.05, .98, 1.48), (.04, .84, 1.40), (0, -.30, 1.02), 31), papi=None, leo3='repos /think ~assis @leo >(-1.0,.6,2.0)')
 P('E', '28:lui-0.1', pres('papi_v', 1.30, 30, lens=35), leo3=None, papi_v='repos|visiere /nervous ~assis @papi >cam')
-P('E', 29, duo('mamie', 'leo3', 1.95, 0, v=-.02, lens=32), papi_v=None, mamie='repos|repos /calm ~accroupi @m_d >leo3', leo3='repos /neutral @l_d >mamie')
+P('E', 29, duo('mamie', 'leo3', 1.72, 0, v=-.02, lens=26), papi_v=None, mamie='repos|repos /calm ~accroupi @m_d >leo3', leo3='repos /neutral ~droit @l_d >mamie')
 P('E', '29:accroupie-0.1', epaule('leo3', 'mamie', 1, recul=1.2, ecart=1.0, h=.12, lens=33, v=-.02), leo3='repos /neutral @l_d >mamie', mamie='repos|repos /smile ~accroupi @m_d >leo3')
 P('E', 30, pres('mamie', 1.10, 12, v=-.06, lens=36), leo3=None, mamie='repos|chut /calm ~accroupi @m_d >cam')
 P('E', "30:D'accord-0.1", pres('mamie', 1.0, 8, v=-.06, lens=37), mamie='repos|coeur /smile ~accroupi @m_d >leo3')
-P('E', 31, pres('leo3', 1.15, -8, v=.02, lens=36), mamie=None, leo3='repos /shock @l_d >mamie ; [31:jamais] coeur|repos /smile_closed')
-P('E', '31:sûr-0.35', duo('mamie', 'leo3', 1.75, 0, v=-.04, lens=33), mamie='repos|tend /smile_closed ~accroupi @m_d >leo3', leo3='repos /smile @l_d >mamie')
+P('E', 31, pres('leo3', 1.15, -8, v=.02, lens=36), mamie=None, leo3='repos /shock ~droit @l_d >mamie ; [31:jamais] coeur|repos /smile_closed')
+P('E', '31:sûr-0.35', duo('mamie', 'leo3', 1.62, 0, v=-.04, lens=26), mamie='repos|tend /smile_closed ~accroupi @m_d >leo3', leo3='repos /smile @l_d >mamie')
 
 
 # ---------------------------------------------------------------- G : le garage de Papi

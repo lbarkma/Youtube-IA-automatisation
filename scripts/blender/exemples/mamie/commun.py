@@ -31,3 +31,11 @@ def lieu(s, f, nom, *a, heure='jour', **k):
     if nom in ('dehors', 'toit_gerard', 'roule', 'plage', 'parking'): DV.lumiere(s.sc, heure)
     else: VI.lumiere(s.sc, 'jour' if heure == 'jour' else 'soir')
     return p
+
+
+def dans_voiture(R, haut=.16):
+    """Pour voir les gens dans la voiture : pare-brise et lunette retirés, tout le monde assis un peu plus haut. À passer sur le retour de lieu('roule' ou 'garage')."""
+    import bpy
+    for o in bpy.data.objects:
+        if o.name.split('.')[0] == 'vh_v': o.hide_render = True
+    return {**R, **{k: (R[k][0], R[k][1], R[k][2] + haut * (1.6 if k == 'arriere' else 1)) for k in ('siege', 'passager', 'arriere')}}
