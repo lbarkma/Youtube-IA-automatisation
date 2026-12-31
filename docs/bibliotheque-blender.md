@@ -36,6 +36,7 @@ seule fois dans `scripts/blender/leo.py` (`leo.leo('adulte' | 'petit' | 'bebe', 
 `assets/persos/leo_reference.png`. Sweat à capuche vert à cordons clairs, pantalon bleu nuit, cheveux bruns au bol, visage blanc rond.
 Voix : Hugo adulte et narrateur, Lucie remontée enfant (`VOIX_ENFANT`). Ne jamais recopier ses couleurs ni lui donner un autre haut.
 Miniatures : ce Léo-là aussi (donner la planche en référence au générateur d'images).
+Son caractère, sa façon de parler, sa famille et ses voix : `docs/heros-leo.md` (y ajouter chaque voix dès qu'elle est fixée).
 
 - `cartes_toi.js` : gestes (`POSES`, `GESTES`), jambes (`JAMBES`), objets tenus (`SPR` : téléphone, billet, cadeau, yaourt, loto, piment, verre, coupe, ballon de basket, baguette…).
   Une pose sur mesure s'écrit `[[4 nombres], [4 nombres]]` (bras gauche, bras droit de l'image).
