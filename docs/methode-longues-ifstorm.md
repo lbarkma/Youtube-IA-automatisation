@@ -782,5 +782,8 @@ le pourquoi, le comment) qui fait rester, aucune incohérence, un spectateur jam
 6. **Le sauvetage ressert des gestes appris dans des scènes légères** (les sept pas dans le noir, le gâteau sur le tableau de bord).
 7. **À la fin, une scène du début change de sens** (le dernier câlin de Papi). On la remontre avec le même cadrage, vue par l'autre personnage.
 8. L'enfance dure 2 à 4 minutes, et l'enjeu d'aujourd'hui est montré dans les 7 premières secondes (« il reste 3 »).
+9. **Chaque changement de lieu ou de jour est DIT à voix haute** (Bryan, 31/12, 3 h 54, sur le passage du docteur des yeux au psy : « la transition est trop raide, on ne comprend pas, ça passe du tout au tout »).
+   Le champ `lien` ne s'entend pas : la 1re phrase de la scène dit où on est et pourquoi (« Comme mes yeux allaient très bien, mes parents ont décidé de m'emmener voir un psychologue »).
+   Contrôle : lire à la suite la dernière phrase de chaque scène et la première de la suivante, sans regarder les titres des scènes.
 
 Exemple : `data/longues/mamie_v1.json`.
