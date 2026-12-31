@@ -14,6 +14,7 @@ src = (ICI.parent / 'dernier_humain/0_bande.py').read_text().split('\nrel, out =
 TEL = {45, 47, 49, 51, 139, 154, 157, 214, 217, 219, 281, 283}   # voix entendue dans le téléphone (celui qui parle n'est pas à l'image)
 PAUSE = {0: .5}   # respiration après une réplique (défaut .34) ; un changement de scène prend .75
 SOUFFLE, SCENE = .34, .75
+ENFANTS = {'tom': 3, 'leo3': 4.5}   # demi-tons : 7 ans depuis une voix de garçon, 3 ans depuis une voix de jeune fille
 
 
 def ff(x, af):
@@ -46,7 +47,7 @@ for i, (sc, k, l) in enumerate(L):
     dit, ecrit = signes(re.sub(r'\[[^\]]*\]\s*', '', EC[i]['texte'])), signes(l['text'])
     if len(dit) != len(ecrit): print('mots différents', i, dit, ecrit); dit = ecrit
     cs = dater(dit, ecrit, EC[i], m['start'], m['end'])
-    if l['who'] == 'tom': n0 = len(x); x = ff(x, f'asetrate={int(SR * 2 ** (3 / 12))},aresample={SR},atempo={2 ** (-3 / 12):.5f}'); x = np.pad(x, (0, max(0, n0 - len(x))))[:n0]
+    if l['who'] in ENFANTS: q = ENFANTS[l['who']] / 12; n0 = len(x); x = ff(x, f'asetrate={int(SR * 2 ** q)},aresample={SR},atempo={2 ** -q:.5f}'); x = np.pad(x, (0, max(0, n0 - len(x))))[:n0]
     if i in TEL: x = ff(x, 'highpass=f=330,lowpass=f=3300,acompressor=threshold=-20dB:ratio=4:attack=5:release=60,volume=2.2')
     x, nv, r = serrer(x); gagne += r; z = int(.01 * SR); x[:z] *= np.linspace(0, 1, z); x[-z:] *= np.linspace(1, 0, z)
     ici = lambda u: round(nv(u - a) + t, 3); cs = [dict(c, s=ici(c['s']), e=ici(c['e'])) for c in cs]; caps += cs; ws = []
