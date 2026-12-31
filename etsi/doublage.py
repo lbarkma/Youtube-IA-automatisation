@@ -67,7 +67,7 @@ CAR_PAR_S = 14.5        # débit réel mesuré le 29/12, pauses resserrées (en 
 CAR_PAR_S_RECIT = 17.5  # phrases d'au moins 40 caractères du narrateur : 18 mesuré le 31/12 sur « PEUR », en et es ; les autres voix 13 à 17
 PAUSE_MIN = 0.14        # silence gardé entre deux phrases quand une réplique déborde de son plan
 COUT_CAR = 0.52         # crédits par caractère en eleven_v4, mesuré : 0,52 (« Dernier humain » es), 0,46 (« PEUR » fr)
-RESERVE_JOUR = 1500     # Short Ifstorm + Short Absurville (~2 900 caractères par jour) à ne jamais bloquer
+RESERVE_JOUR = 850      # 1 Short Ifstorm par jour depuis le 31/12 : 1 200 caractères × 0,52 = 640 crédits, plus les reprises
 
 
 class Ligne(BaseModel):

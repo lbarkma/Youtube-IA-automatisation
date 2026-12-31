@@ -29,7 +29,7 @@ def test_formats_de_minutage_et_creneaux():
 def test_credits_gardent_les_shorts_des_deux_chaines():
     sub = {"character_limit": 131000, "character_count": 0, "next_character_count_reset_unix": 30 * 86400}
     assert D.credits_ok(17000, sub, now=1)[0]
-    assert not D.credits_ok(17000, {**sub, "character_count": 80000}, now=1)[0]
+    assert not D.credits_ok(17000, {**sub, "character_count": 90000}, now=1)[0]
 
 
 def test_piste_a_la_duree_exacte_de_la_video(tmp_path, monkeypatch):
