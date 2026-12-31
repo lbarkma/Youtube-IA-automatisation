@@ -489,6 +489,10 @@ function coiffe(g, q, { H, hc, rxH, ryH, turn, back }) {   // q = { type: 'kepi'
       g.save(); g.translate(cx + av, top - 6 + d * 0.6); shape(g, c => rrect(c, -26, -18, 26, 18, 5), '#fff8e4', 4.5); stroke(g, [[-24, -15], [0, 4], [24, -15]], 4.5); g.restore();
     }
   }
+  if (q.type === 'paille') {   // 31/12 le chapeau de paille du dimanche (Mamie)
+    shape(g, c => c.ellipse(cx + av * 0.3, top + 30, rxH * 1.62, 30, 0, 0, Math.PI * 2), '#ffd98a', 7, 8); shape(g, c => { c.moveTo(cx - rxH * 0.86, top + 24); c.bezierCurveTo(cx - rxH * 0.84, top - 78, cx + rxH * 0.84, top - 78, cx + rxH * 0.86, top + 24); c.quadraticCurveTo(cx, top + 46, cx - rxH * 0.86, top + 24); c.closePath(); }, '#ffe2a0', 7, 10);
+    stroke(g, [[cx - rxH * 0.84, top + 8], [cx, top + 28], [cx + rxH * 0.84, top + 8]], 18, '#c8566a'); if (!back) { const fx = cx + rxH * 0.56, fy = top + 6; for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + 0.3; ell(g, fx + 17 * Math.cos(a), fy + 17 * Math.sin(a), 12, 12, '#ffffff', 4); } ell(g, fx, fy, 10, 10, '#ffc62e', 4); }
+  }
   if (q.type === 'gavroche') {   // 31/12 casquette plate de papi, trop grande pour tout le monde ; « bas » = visière baissée sur les yeux
     const c0 = q.col || '#8a5a34', d = (q.bas ? 58 : 6);
     shape(g, c => { c.moveTo(cx - rxH * 1.05, top + 34 + d); c.bezierCurveTo(cx - rxH * 1.34, top - 34 + d * 0.5, cx - rxH * 0.7, top - 72 + d * 0.5, cx + av * 0.4, top - 64 + d * 0.5); c.bezierCurveTo(cx + rxH * 0.8, top - 72 + d * 0.5, cx + rxH * 1.34, top - 30 + d * 0.5, cx + rxH * 1.05, top + 34 + d); c.quadraticCurveTo(cx, top + 52 + d, cx - rxH * 1.05, top + 34 + d); c.closePath(); }, c0, 7, 12);
@@ -931,7 +935,12 @@ export function drawTOI(g, o, x, P, opts) {
   g.restore();
   // ---- bras devant (gestes)
   for (const a of armPts) if (a.front && armOn(a)) drawArm(a);
-  if (sit && opts.genoux && !BACK) {   // 31/12 adulte plié sur une chaise de maternelle : les genoux à la hauteur des oreilles, cuisses devant les bras (genoux = de combien le sol est plus haut que d'habitude, en px)
+  if (sit && opts.tailleur && !BACK) {   // 31/12 assis par terre, en tailleur (sous la table, sur le carrelage)
+    for (const s of [bs, -bs]) {
+      const kx = cx + s * (rxH + 34 * S), ky = hip + 4 + 2 * Math.sin(t * 1.9 + s), fx_ = cx - s * 34 * S, fy = hip + 34;
+      tube(g, [[cx + s * 40 * S, hip - 4], [(cx + s * 40 * S + kx) / 2, hip - 10], [kx, ky]], 70 * S, mul(legCol, 0.92)); tube(g, [[kx, ky + 6], [(kx + fx_) / 2, ky + 34], [fx_, fy]], 58 * S, legCol);
+      shape(g, c => rrect(c, fx_ - 46 * S - (s < 0 ? 0 : 14), fy - 20, fx_ + 46 * S + (s < 0 ? 14 : 0), fy + 24, 18), shoe, LW, 10); }
+  } else if (sit && opts.genoux && !BACK) {   // 31/12 adulte plié sur une chaise de maternelle : les genoux à la hauteur des oreilles, cuisses devant les bras (genoux = de combien le sol est plus haut que d'habitude, en px)
     for (const s of [-bs, bs]) {
       const kx = cx + s * (rxH + 62 * S) * (1 - 0.35 * ba) + bs * ba * 46, ky = hc + ryH * 0.50 + 3 * Math.sin(t * 1.9 + s), fx_ = cx + s * (rxH + 84 * S) * (1 - 0.4 * ba) + bs * ba * 70, fy = sole - 30 - opts.genoux, hx = cx + s * 44 * S, hy = hip + 2;
       tube(g, [[hx, hy], [(hx + kx) / 2 - s * 4, (hy + ky) / 2 + 12], [kx - s * 6, ky + 6]], 74 * S, mul(legCol, 0.86));

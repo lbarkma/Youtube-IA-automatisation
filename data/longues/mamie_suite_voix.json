@@ -147,8 +147,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "psy": "a",
-    "leo3": "b"
+    "hero": "a",
+    "psy": "b",
+    "leo3": "c"
    },
    "lines": [
     {
@@ -210,8 +211,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "papa": "a",
-    "mamie": "b"
+    "hero": "a",
+    "papa": "b",
+    "mamie": "c"
    },
    "lines": [
     {
@@ -255,8 +257,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "papi": "a",
-    "leo8": "b"
+    "hero": "a",
+    "papi": "b",
+    "leo8": "c"
    },
    "lines": [
     {
@@ -388,7 +391,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -483,8 +487,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a",
-    "hero": "b"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -540,8 +544,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "karim": "a",
-    "hero": "b"
+    "hero": "a",
+    "karim": "b"
    },
    "lines": [
     {
@@ -648,7 +652,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -857,8 +862,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a",
-    "maman": "b"
+    "hero": "a",
+    "mamie": "b",
+    "maman": "c"
    },
    "lines": [
     {
@@ -989,8 +995,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "karim": "a",
-    "hero": "b"
+    "hero": "a",
+    "karim": "b"
    },
    "lines": [
     {
@@ -1064,7 +1070,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "karim": "a"
+    "hero": "a",
+    "karim": "b"
    },
    "lines": [
     {
@@ -1120,8 +1127,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a",
-    "hero": "b"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -1165,8 +1172,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "karim": "a",
-    "hero": "b"
+    "hero": "a",
+    "karim": "b"
    },
    "lines": [
     {
@@ -1228,7 +1235,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -1272,7 +1280,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -1310,8 +1319,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "karim": "a",
-    "hero": "b"
+    "hero": "a",
+    "karim": "b"
    },
    "lines": [
     {
@@ -1379,8 +1388,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a",
-    "hero": "b"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -1573,7 +1582,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -1611,8 +1621,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a",
-    "hero": "b"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -1861,8 +1871,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "maman": "a",
-    "hero": "b",
+    "hero": "a",
+    "maman": "b",
     "mamie": "c"
    },
    "lines": [
@@ -1949,9 +1959,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "proprio": "a",
-    "karim": "b",
-    "hero": "c",
+    "hero": "a",
+    "proprio": "b",
+    "karim": "c",
     "mamie": "d"
    },
    "lines": [
@@ -2014,8 +2024,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a",
-    "hero": "b"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -2113,8 +2123,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "odette": "a",
-    "mamie": "b"
+    "hero": "a",
+    "odette": "b",
+    "mamie": "c"
    },
    "lines": [
     {

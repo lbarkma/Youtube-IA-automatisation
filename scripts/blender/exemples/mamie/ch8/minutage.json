@@ -1,0 +1,3354 @@
+{
+ "duration": 199.53500000000003,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Le chiffre baisse quand on se quitte. Donc le dimanche, j'arrive à sept heures du matin, avec mon oreiller, et j'ai décidé de ne pas la quitter du tout.",
+   "start": 0.0,
+   "end": 8.941,
+   "words": [
+    {
+     "word": "Le",
+     "start": 0.0,
+     "end": 0.142
+    },
+    {
+     "word": "chiffre",
+     "start": 0.142,
+     "end": 0.638
+    },
+    {
+     "word": "baisse",
+     "start": 0.638,
+     "end": 1.063
+    },
+    {
+     "word": "quand",
+     "start": 1.063,
+     "end": 1.445
+    },
+    {
+     "word": "on",
+     "start": 1.445,
+     "end": 1.598
+    },
+    {
+     "word": "se",
+     "start": 1.598,
+     "end": 1.751
+    },
+    {
+     "word": "quitte.",
+     "start": 1.751,
+     "end": 2.256
+    },
+    {
+     "word": "Donc",
+     "start": 2.256,
+     "end": 2.544
+    },
+    {
+     "word": "le",
+     "start": 2.544,
+     "end": 2.689
+    },
+    {
+     "word": "dimanche,",
+     "start": 2.689,
+     "end": 3.314
+    },
+    {
+     "word": "j'arrive",
+     "start": 3.314,
+     "end": 3.87
+    },
+    {
+     "word": "à",
+     "start": 3.87,
+     "end": 3.939
+    },
+    {
+     "word": "sept",
+     "start": 3.939,
+     "end": 4.231
+    },
+    {
+     "word": "heures",
+     "start": 4.231,
+     "end": 4.669
+    },
+    {
+     "word": "du",
+     "start": 4.669,
+     "end": 4.814
+    },
+    {
+     "word": "matin,",
+     "start": 4.814,
+     "end": 5.247
+    },
+    {
+     "word": "avec",
+     "start": 5.247,
+     "end": 5.536
+    },
+    {
+     "word": "mon",
+     "start": 5.536,
+     "end": 5.752
+    },
+    {
+     "word": "oreiller,",
+     "start": 5.752,
+     "end": 6.39
+    },
+    {
+     "word": "et",
+     "start": 6.39,
+     "end": 6.532
+    },
+    {
+     "word": "j'ai",
+     "start": 6.532,
+     "end": 6.815
+    },
+    {
+     "word": "décidé",
+     "start": 6.815,
+     "end": 7.265
+    },
+    {
+     "word": "de",
+     "start": 7.265,
+     "end": 7.416
+    },
+    {
+     "word": "ne",
+     "start": 7.416,
+     "end": 7.566
+    },
+    {
+     "word": "pas",
+     "start": 7.566,
+     "end": 7.784
+    },
+    {
+     "word": "la",
+     "start": 7.784,
+     "end": 7.93
+    },
+    {
+     "word": "quitter",
+     "start": 7.93,
+     "end": 8.441
+    },
+    {
+     "word": "du",
+     "start": 8.441,
+     "end": 8.584
+    },
+    {
+     "word": "tout.",
+     "start": 8.584,
+     "end": 8.941
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je la suis au jardin. Je la suis au garage. Je la suis chez la voisine, qui rend la machine à coudre parce qu'elle fait trop de bruit.",
+   "start": 9.191,
+   "end": 17.073,
+   "words": [
+    {
+     "word": "Je",
+     "start": 9.191,
+     "end": 9.349
+    },
+    {
+     "word": "la",
+     "start": 9.349,
+     "end": 9.506
+    },
+    {
+     "word": "suis",
+     "start": 9.506,
+     "end": 9.822
+    },
+    {
+     "word": "au",
+     "start": 9.822,
+     "end": 9.971
+    },
+    {
+     "word": "jardin.",
+     "start": 9.971,
+     "end": 10.492
+    },
+    {
+     "word": "Je",
+     "start": 10.492,
+     "end": 10.642
+    },
+    {
+     "word": "la",
+     "start": 10.642,
+     "end": 10.799
+    },
+    {
+     "word": "suis",
+     "start": 10.799,
+     "end": 11.114
+    },
+    {
+     "word": "au",
+     "start": 11.114,
+     "end": 11.272
+    },
+    {
+     "word": "garage.",
+     "start": 11.272,
+     "end": 11.794
+    },
+    {
+     "word": "Je",
+     "start": 11.794,
+     "end": 11.943
+    },
+    {
+     "word": "la",
+     "start": 11.943,
+     "end": 12.092
+    },
+    {
+     "word": "suis",
+     "start": 12.092,
+     "end": 12.395
+    },
+    {
+     "word": "chez",
+     "start": 12.395,
+     "end": 12.697
+    },
+    {
+     "word": "la",
+     "start": 12.697,
+     "end": 12.849
+    },
+    {
+     "word": "voisine,",
+     "start": 12.849,
+     "end": 13.42
+    },
+    {
+     "word": "qui",
+     "start": 13.42,
+     "end": 13.635
+    },
+    {
+     "word": "rend",
+     "start": 13.635,
+     "end": 13.921
+    },
+    {
+     "word": "la",
+     "start": 13.921,
+     "end": 14.072
+    },
+    {
+     "word": "machine",
+     "start": 14.072,
+     "end": 14.602
+    },
+    {
+     "word": "à",
+     "start": 14.602,
+     "end": 14.677
+    },
+    {
+     "word": "coudre",
+     "start": 14.677,
+     "end": 15.098
+    },
+    {
+     "word": "parce",
+     "start": 15.098,
+     "end": 15.448
+    },
+    {
+     "word": "qu'elle",
+     "start": 15.448,
+     "end": 15.938
+    },
+    {
+     "word": "fait",
+     "start": 15.938,
+     "end": 16.241
+    },
+    {
+     "word": "trop",
+     "start": 16.241,
+     "end": 16.544
+    },
+    {
+     "word": "de",
+     "start": 16.544,
+     "end": 16.695
+    },
+    {
+     "word": "bruit.",
+     "start": 16.695,
+     "end": 17.073
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Là, je vais aux toilettes.",
+   "start": 17.323,
+   "end": 18.853,
+   "words": [
+    {
+     "word": "Là,",
+     "start": 17.323,
+     "end": 17.548
+    },
+    {
+     "word": "je",
+     "start": 17.548,
+     "end": 17.697
+    },
+    {
+     "word": "vais",
+     "start": 17.697,
+     "end": 17.996
+    },
+    {
+     "word": "aux",
+     "start": 17.996,
+     "end": 18.194
+    },
+    {
+     "word": "toilettes.",
+     "start": 18.194,
+     "end": 18.853
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Je t'attends. Tu peux chanter ?",
+   "start": 19.103,
+   "end": 20.926,
+   "words": [
+    {
+     "word": "Je",
+     "start": 19.103,
+     "end": 19.242
+    },
+    {
+     "word": "t'attends.",
+     "start": 19.242,
+     "end": 19.937
+    },
+    {
+     "word": "Tu",
+     "start": 19.937,
+     "end": 20.075
+    },
+    {
+     "word": "peux",
+     "start": 20.075,
+     "end": 20.359
+    },
+    {
+     "word": "chanter ?",
+     "start": 20.359,
+     "end": 20.856
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle chante. Très faux, et très longtemps, exprès.",
+   "start": 21.176,
+   "end": 24.118,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 21.176,
+     "end": 21.454
+    },
+    {
+     "word": "chante.",
+     "start": 21.454,
+     "end": 21.94
+    },
+    {
+     "word": "Très",
+     "start": 21.94,
+     "end": 22.218
+    },
+    {
+     "word": "faux,",
+     "start": 22.218,
+     "end": 22.58
+    },
+    {
+     "word": "et",
+     "start": 22.58,
+     "end": 22.725
+    },
+    {
+     "word": "très",
+     "start": 22.725,
+     "end": 23.015
+    },
+    {
+     "word": "longtemps,",
+     "start": 23.015,
+     "end": 23.663
+    },
+    {
+     "word": "exprès.",
+     "start": 23.663,
+     "end": 24.118
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À midi, 1. À dix-huit heures, 1. J'ai rangé les couteaux, et goûté sa soupe avant elle.",
+   "start": 24.368,
+   "end": 29.485,
+   "words": [
+    {
+     "word": "À",
+     "start": 24.368,
+     "end": 24.446
+    },
+    {
+     "word": "midi,",
+     "start": 24.446,
+     "end": 24.836
+    },
+    {
+     "word": "1.",
+     "start": 24.836,
+     "end": 24.992
+    },
+    {
+     "word": "À",
+     "start": 24.992,
+     "end": 25.062
+    },
+    {
+     "word": "dix-huit",
+     "start": 25.062,
+     "end": 25.624
+    },
+    {
+     "word": "heures,",
+     "start": 25.624,
+     "end": 26.115
+    },
+    {
+     "word": "1.",
+     "start": 26.115,
+     "end": 26.263
+    },
+    {
+     "word": "J'ai",
+     "start": 26.263,
+     "end": 26.558
+    },
+    {
+     "word": "rangé",
+     "start": 26.558,
+     "end": 26.926
+    },
+    {
+     "word": "les",
+     "start": 26.926,
+     "end": 27.14
+    },
+    {
+     "word": "couteaux,",
+     "start": 27.14,
+     "end": 27.782
+    },
+    {
+     "word": "et",
+     "start": 27.782,
+     "end": 27.925
+    },
+    {
+     "word": "goûté",
+     "start": 27.925,
+     "end": 28.289
+    },
+    {
+     "word": "sa",
+     "start": 28.289,
+     "end": 28.435
+    },
+    {
+     "word": "soupe",
+     "start": 28.435,
+     "end": 28.799
+    },
+    {
+     "word": "avant",
+     "start": 28.799,
+     "end": 29.142
+    },
+    {
+     "word": "elle.",
+     "start": 29.142,
+     "end": 29.485
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "À minuit, je regarde l'aiguille passer de l'autre côté. Le dimanche entouré en rouge est fini. Il ne s'est rien passé.",
+   "start": 29.735,
+   "end": 36.676,
+   "words": [
+    {
+     "word": "À",
+     "start": 29.735,
+     "end": 29.81
+    },
+    {
+     "word": "minuit,",
+     "start": 29.81,
+     "end": 30.33
+    },
+    {
+     "word": "je",
+     "start": 30.33,
+     "end": 30.479
+    },
+    {
+     "word": "regarde",
+     "start": 30.479,
+     "end": 30.95
+    },
+    {
+     "word": "l'aiguille",
+     "start": 30.95,
+     "end": 31.624
+    },
+    {
+     "word": "passer",
+     "start": 31.624,
+     "end": 32.028
+    },
+    {
+     "word": "de",
+     "start": 32.028,
+     "end": 32.17
+    },
+    {
+     "word": "l'autre",
+     "start": 32.17,
+     "end": 32.666
+    },
+    {
+     "word": "côté.",
+     "start": 32.666,
+     "end": 33.02
+    },
+    {
+     "word": "Le",
+     "start": 33.02,
+     "end": 33.158
+    },
+    {
+     "word": "dimanche",
+     "start": 33.158,
+     "end": 33.713
+    },
+    {
+     "word": "entouré",
+     "start": 33.713,
+     "end": 34.197
+    },
+    {
+     "word": "en",
+     "start": 34.197,
+     "end": 34.346
+    },
+    {
+     "word": "rouge",
+     "start": 34.346,
+     "end": 34.718
+    },
+    {
+     "word": "est",
+     "start": 34.718,
+     "end": 34.941
+    },
+    {
+     "word": "fini.",
+     "start": 34.941,
+     "end": 35.32
+    },
+    {
+     "word": "Il",
+     "start": 35.32,
+     "end": 35.471
+    },
+    {
+     "word": "ne",
+     "start": 35.471,
+     "end": 35.623
+    },
+    {
+     "word": "s'est",
+     "start": 35.623,
+     "end": 35.974
+    },
+    {
+     "word": "rien",
+     "start": 35.974,
+     "end": 36.255
+    },
+    {
+     "word": "passé.",
+     "start": 36.255,
+     "end": 36.676
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Tu vois. Le coiffeur est pas venu.",
+   "start": 36.926,
+   "end": 38.926,
+   "words": [
+    {
+     "word": "Tu",
+     "start": 36.926,
+     "end": 37.079
+    },
+    {
+     "word": "vois.",
+     "start": 37.079,
+     "end": 37.461
+    },
+    {
+     "word": "Le",
+     "start": 37.461,
+     "end": 37.614
+    },
+    {
+     "word": "coiffeur",
+     "start": 37.614,
+     "end": 38.185
+    },
+    {
+     "word": "est",
+     "start": 38.185,
+     "end": 38.4
+    },
+    {
+     "word": "pas",
+     "start": 38.4,
+     "end": 38.614
+    },
+    {
+     "word": "venu.",
+     "start": 38.614,
+     "end": 38.926
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je rigole, et je me rends compte que ça fait trois semaines que je n'ai pas respiré. Le gaz vient de s'arrêter, et les radiateurs avec, alors il fait très froid. Je ferme les yeux, juste une minute.",
+   "start": 39.176,
+   "end": 50.823,
+   "words": [
+    {
+     "word": "Je",
+     "start": 39.176,
+     "end": 39.324
+    },
+    {
+     "word": "rigole,",
+     "start": 39.324,
+     "end": 39.842
+    },
+    {
+     "word": "et",
+     "start": 39.842,
+     "end": 39.99
+    },
+    {
+     "word": "je",
+     "start": 39.99,
+     "end": 40.144
+    },
+    {
+     "word": "me",
+     "start": 40.144,
+     "end": 40.297
+    },
+    {
+     "word": "rends",
+     "start": 40.297,
+     "end": 40.679
+    },
+    {
+     "word": "compte",
+     "start": 40.679,
+     "end": 41.123
+    },
+    {
+     "word": "que",
+     "start": 41.123,
+     "end": 41.345
+    },
+    {
+     "word": "ça",
+     "start": 41.345,
+     "end": 41.493
+    },
+    {
+     "word": "fait",
+     "start": 41.493,
+     "end": 41.773
+    },
+    {
+     "word": "trois",
+     "start": 41.773,
+     "end": 42.123
+    },
+    {
+     "word": "semaines",
+     "start": 42.123,
+     "end": 42.683
+    },
+    {
+     "word": "que",
+     "start": 42.683,
+     "end": 42.913
+    },
+    {
+     "word": "je",
+     "start": 42.913,
+     "end": 43.066
+    },
+    {
+     "word": "n'ai",
+     "start": 43.066,
+     "end": 43.372
+    },
+    {
+     "word": "pas",
+     "start": 43.372,
+     "end": 43.589
+    },
+    {
+     "word": "respiré.",
+     "start": 43.589,
+     "end": 44.167
+    },
+    {
+     "word": "Le",
+     "start": 44.167,
+     "end": 44.311
+    },
+    {
+     "word": "gaz",
+     "start": 44.311,
+     "end": 44.537
+    },
+    {
+     "word": "vient",
+     "start": 44.537,
+     "end": 44.912
+    },
+    {
+     "word": "de",
+     "start": 44.912,
+     "end": 45.063
+    },
+    {
+     "word": "s'arrêter,",
+     "start": 45.063,
+     "end": 45.772
+    },
+    {
+     "word": "et",
+     "start": 45.772,
+     "end": 45.914
+    },
+    {
+     "word": "les",
+     "start": 45.914,
+     "end": 46.127
+    },
+    {
+     "word": "radiateurs",
+     "start": 46.127,
+     "end": 46.816
+    },
+    {
+     "word": "avec,",
+     "start": 46.816,
+     "end": 47.16
+    },
+    {
+     "word": "alors",
+     "start": 47.16,
+     "end": 47.505
+    },
+    {
+     "word": "il",
+     "start": 47.505,
+     "end": 47.655
+    },
+    {
+     "word": "fait",
+     "start": 47.655,
+     "end": 47.956
+    },
+    {
+     "word": "très",
+     "start": 47.956,
+     "end": 48.256
+    },
+    {
+     "word": "froid.",
+     "start": 48.256,
+     "end": 48.69
+    },
+    {
+     "word": "Je",
+     "start": 48.69,
+     "end": 48.834
+    },
+    {
+     "word": "ferme",
+     "start": 48.834,
+     "end": 49.195
+    },
+    {
+     "word": "les",
+     "start": 49.195,
+     "end": 49.412
+    },
+    {
+     "word": "yeux,",
+     "start": 49.412,
+     "end": 49.773
+    },
+    {
+     "word": "juste",
+     "start": 49.773,
+     "end": 50.135
+    },
+    {
+     "word": "une",
+     "start": 50.135,
+     "end": 50.341
+    },
+    {
+     "word": "minute.",
+     "start": 50.341,
+     "end": 50.823
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Quand j'ouvre les yeux, il est quatre heures du matin, j'ai son gilet sur les épaules, et il fait bon.",
+   "start": 51.073,
+   "end": 57.073,
+   "words": [
+    {
+     "word": "Quand",
+     "start": 51.073,
+     "end": 51.428
+    },
+    {
+     "word": "j'ouvre",
+     "start": 51.428,
+     "end": 51.923
+    },
+    {
+     "word": "les",
+     "start": 51.923,
+     "end": 52.136
+    },
+    {
+     "word": "yeux,",
+     "start": 52.136,
+     "end": 52.511
+    },
+    {
+     "word": "il",
+     "start": 52.511,
+     "end": 52.661
+    },
+    {
+     "word": "est",
+     "start": 52.661,
+     "end": 52.886
+    },
+    {
+     "word": "quatre",
+     "start": 52.886,
+     "end": 53.315
+    },
+    {
+     "word": "heures",
+     "start": 53.315,
+     "end": 53.743
+    },
+    {
+     "word": "du",
+     "start": 53.743,
+     "end": 53.886
+    },
+    {
+     "word": "matin,",
+     "start": 53.886,
+     "end": 54.319
+    },
+    {
+     "word": "j'ai",
+     "start": 54.319,
+     "end": 54.607
+    },
+    {
+     "word": "son",
+     "start": 54.607,
+     "end": 54.823
+    },
+    {
+     "word": "gilet",
+     "start": 54.823,
+     "end": 55.193
+    },
+    {
+     "word": "sur",
+     "start": 55.193,
+     "end": 55.414
+    },
+    {
+     "word": "les",
+     "start": 55.414,
+     "end": 55.636
+    },
+    {
+     "word": "épaules,",
+     "start": 55.636,
+     "end": 56.219
+    },
+    {
+     "word": "et",
+     "start": 56.219,
+     "end": 56.365
+    },
+    {
+     "word": "il",
+     "start": 56.365,
+     "end": 56.511
+    },
+    {
+     "word": "fait",
+     "start": 56.511,
+     "end": 56.792
+    },
+    {
+     "word": "bon.",
+     "start": 56.792,
+     "end": 57.073
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je referme les yeux. J'ai la tête lourde, et il fait vraiment bon.",
+   "start": 57.323,
+   "end": 61.206,
+   "words": [
+    {
+     "word": "Je",
+     "start": 57.323,
+     "end": 57.47
+    },
+    {
+     "word": "referme",
+     "start": 57.47,
+     "end": 57.981
+    },
+    {
+     "word": "les",
+     "start": 57.981,
+     "end": 58.2
+    },
+    {
+     "word": "yeux.",
+     "start": 58.2,
+     "end": 58.57
+    },
+    {
+     "word": "J'ai",
+     "start": 58.57,
+     "end": 58.866
+    },
+    {
+     "word": "la",
+     "start": 58.866,
+     "end": 59.014
+    },
+    {
+     "word": "tête",
+     "start": 59.014,
+     "end": 59.303
+    },
+    {
+     "word": "lourde,",
+     "start": 59.303,
+     "end": 59.809
+    },
+    {
+     "word": "et",
+     "start": 59.809,
+     "end": 59.953
+    },
+    {
+     "word": "il",
+     "start": 59.953,
+     "end": 60.097
+    },
+    {
+     "word": "fait",
+     "start": 60.097,
+     "end": 60.383
+    },
+    {
+     "word": "vraiment",
+     "start": 60.383,
+     "end": 60.955
+    },
+    {
+     "word": "bon.",
+     "start": 60.955,
+     "end": 61.206
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et là, j'entends trois petits coups contre la vitre.",
+   "start": 61.456,
+   "end": 64.515,
+   "words": [
+    {
+     "word": "Et",
+     "start": 61.456,
+     "end": 61.596
+    },
+    {
+     "word": "là,",
+     "start": 61.596,
+     "end": 61.805
+    },
+    {
+     "word": "j'entends",
+     "start": 61.805,
+     "end": 62.435
+    },
+    {
+     "word": "trois",
+     "start": 62.435,
+     "end": 62.779
+    },
+    {
+     "word": "petits",
+     "start": 62.779,
+     "end": 63.192
+    },
+    {
+     "word": "coups",
+     "start": 63.192,
+     "end": 63.536
+    },
+    {
+     "word": "contre",
+     "start": 63.536,
+     "end": 63.955
+    },
+    {
+     "word": "la",
+     "start": 63.955,
+     "end": 64.095
+    },
+    {
+     "word": "vitre.",
+     "start": 64.095,
+     "end": 64.515
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "C'est Gérard. Il est sur le rebord, tout gonflé, et il me regarde comme si je lui avais pris sa chambre.",
+   "start": 64.765,
+   "end": 70.882,
+   "words": [
+    {
+     "word": "C'est",
+     "start": 64.765,
+     "end": 65.121
+    },
+    {
+     "word": "Gérard.",
+     "start": 65.121,
+     "end": 65.621
+    },
+    {
+     "word": "Il",
+     "start": 65.621,
+     "end": 65.763
+    },
+    {
+     "word": "est",
+     "start": 65.763,
+     "end": 65.997
+    },
+    {
+     "word": "sur",
+     "start": 65.997,
+     "end": 66.232
+    },
+    {
+     "word": "le",
+     "start": 66.232,
+     "end": 66.388
+    },
+    {
+     "word": "rebord,",
+     "start": 66.388,
+     "end": 66.873
+    },
+    {
+     "word": "tout",
+     "start": 66.873,
+     "end": 67.151
+    },
+    {
+     "word": "gonflé,",
+     "start": 67.151,
+     "end": 67.636
+    },
+    {
+     "word": "et",
+     "start": 67.636,
+     "end": 67.803
+    },
+    {
+     "word": "il",
+     "start": 67.803,
+     "end": 67.969
+    },
+    {
+     "word": "me",
+     "start": 67.969,
+     "end": 68.136
+    },
+    {
+     "word": "regarde",
+     "start": 68.136,
+     "end": 68.635
+    },
+    {
+     "word": "comme",
+     "start": 68.635,
+     "end": 68.992
+    },
+    {
+     "word": "si",
+     "start": 68.992,
+     "end": 69.134
+    },
+    {
+     "word": "je",
+     "start": 69.134,
+     "end": 69.284
+    },
+    {
+     "word": "lui",
+     "start": 69.284,
+     "end": 69.509
+    },
+    {
+     "word": "avais",
+     "start": 69.509,
+     "end": 69.883
+    },
+    {
+     "word": "pris",
+     "start": 69.883,
+     "end": 70.169
+    },
+    {
+     "word": "sa",
+     "start": 70.169,
+     "end": 70.311
+    },
+    {
+     "word": "chambre.",
+     "start": 70.311,
+     "end": 70.882
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Qu'est-ce que tu fais dehors, toi ?",
+   "start": 71.132,
+   "end": 73.191,
+   "words": [
+    {
+     "word": "Qu'est-ce",
+     "start": 71.132,
+     "end": 71.774
+    },
+    {
+     "word": "que",
+     "start": 71.774,
+     "end": 71.988
+    },
+    {
+     "word": "tu",
+     "start": 71.988,
+     "end": 72.13
+    },
+    {
+     "word": "fais",
+     "start": 72.13,
+     "end": 72.416
+    },
+    {
+     "word": "dehors,",
+     "start": 72.416,
+     "end": 72.915
+    },
+    {
+     "word": "toi ?",
+     "start": 72.915,
+     "end": 73.129
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "S'il est revenu, c'est que son nid est toujours là-haut, dans la cheminée. Et les radiateurs sont coupés. Alors pourquoi il fait bon ?",
+   "start": 73.441,
+   "end": 81.323,
+   "words": [
+    {
+     "word": "S'il",
+     "start": 73.441,
+     "end": 73.725
+    },
+    {
+     "word": "est",
+     "start": 73.725,
+     "end": 73.938
+    },
+    {
+     "word": "revenu,",
+     "start": 73.938,
+     "end": 74.434
+    },
+    {
+     "word": "c'est",
+     "start": 74.434,
+     "end": 74.801
+    },
+    {
+     "word": "que",
+     "start": 74.801,
+     "end": 75.021
+    },
+    {
+     "word": "son",
+     "start": 75.021,
+     "end": 75.241
+    },
+    {
+     "word": "nid",
+     "start": 75.241,
+     "end": 75.454
+    },
+    {
+     "word": "est",
+     "start": 75.454,
+     "end": 75.667
+    },
+    {
+     "word": "toujours",
+     "start": 75.667,
+     "end": 76.234
+    },
+    {
+     "word": "là-haut,",
+     "start": 76.234,
+     "end": 76.801
+    },
+    {
+     "word": "dans",
+     "start": 76.801,
+     "end": 77.085
+    },
+    {
+     "word": "la",
+     "start": 77.085,
+     "end": 77.227
+    },
+    {
+     "word": "cheminée.",
+     "start": 77.227,
+     "end": 77.865
+    },
+    {
+     "word": "Et",
+     "start": 77.865,
+     "end": 78.007
+    },
+    {
+     "word": "les",
+     "start": 78.007,
+     "end": 78.22
+    },
+    {
+     "word": "radiateurs",
+     "start": 78.22,
+     "end": 78.9
+    },
+    {
+     "word": "sont",
+     "start": 78.9,
+     "end": 79.172
+    },
+    {
+     "word": "coupés.",
+     "start": 79.172,
+     "end": 79.648
+    },
+    {
+     "word": "Alors",
+     "start": 79.648,
+     "end": 79.999
+    },
+    {
+     "word": "pourquoi",
+     "start": 79.999,
+     "end": 80.562
+    },
+    {
+     "word": "il",
+     "start": 80.562,
+     "end": 80.703
+    },
+    {
+     "word": "fait",
+     "start": 80.703,
+     "end": 81.013
+    },
+    {
+     "word": "bon ?",
+     "start": 81.013,
+     "end": 81.246
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Dans le coin de la cuisine, le vieux poêle est allumé.",
+   "start": 81.573,
+   "end": 84.75,
+   "words": [
+    {
+     "word": "Dans",
+     "start": 81.573,
+     "end": 81.872
+    },
+    {
+     "word": "le",
+     "start": 81.872,
+     "end": 82.022
+    },
+    {
+     "word": "coin",
+     "start": 82.022,
+     "end": 82.321
+    },
+    {
+     "word": "de",
+     "start": 82.321,
+     "end": 82.466
+    },
+    {
+     "word": "la",
+     "start": 82.466,
+     "end": 82.611
+    },
+    {
+     "word": "cuisine,",
+     "start": 82.611,
+     "end": 83.193
+    },
+    {
+     "word": "le",
+     "start": 83.193,
+     "end": 83.338
+    },
+    {
+     "word": "vieux",
+     "start": 83.338,
+     "end": 83.701
+    },
+    {
+     "word": "poêle",
+     "start": 83.701,
+     "end": 84.065
+    },
+    {
+     "word": "est",
+     "start": 84.065,
+     "end": 84.27
+    },
+    {
+     "word": "allumé.",
+     "start": 84.27,
+     "end": 84.75
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je dormais, j'avais froid, et elle croyait Gérard parti. Elle l'a allumé pour moi.",
+   "start": 85.0,
+   "end": 89.823,
+   "words": [
+    {
+     "word": "Je",
+     "start": 85.0,
+     "end": 85.138
+    },
+    {
+     "word": "dormais,",
+     "start": 85.138,
+     "end": 85.691
+    },
+    {
+     "word": "j'avais",
+     "start": 85.691,
+     "end": 86.175
+    },
+    {
+     "word": "froid,",
+     "start": 86.175,
+     "end": 86.608
+    },
+    {
+     "word": "et",
+     "start": 86.608,
+     "end": 86.752
+    },
+    {
+     "word": "elle",
+     "start": 86.752,
+     "end": 87.041
+    },
+    {
+     "word": "croyait",
+     "start": 87.041,
+     "end": 87.519
+    },
+    {
+     "word": "Gérard",
+     "start": 87.519,
+     "end": 87.929
+    },
+    {
+     "word": "parti.",
+     "start": 87.929,
+     "end": 88.339
+    },
+    {
+     "word": "Elle",
+     "start": 88.339,
+     "end": 88.625
+    },
+    {
+     "word": "l'a",
+     "start": 88.625,
+     "end": 88.839
+    },
+    {
+     "word": "allumé",
+     "start": 88.839,
+     "end": 89.267
+    },
+    {
+     "word": "pour",
+     "start": 89.267,
+     "end": 89.545
+    },
+    {
+     "word": "moi.",
+     "start": 89.545,
+     "end": 89.823
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le nid bouche la cheminée, donc le poêle remplit la pièce d'un gaz qu'on ne voit pas et qu'on ne sent pas.",
+   "start": 90.073,
+   "end": 96.309,
+   "words": [
+    {
+     "word": "Le",
+     "start": 90.073,
+     "end": 90.222
+    },
+    {
+     "word": "nid",
+     "start": 90.222,
+     "end": 90.446
+    },
+    {
+     "word": "bouche",
+     "start": 90.446,
+     "end": 90.892
+    },
+    {
+     "word": "la",
+     "start": 90.892,
+     "end": 91.035
+    },
+    {
+     "word": "cheminée,",
+     "start": 91.035,
+     "end": 91.677
+    },
+    {
+     "word": "donc",
+     "start": 91.677,
+     "end": 91.963
+    },
+    {
+     "word": "le",
+     "start": 91.963,
+     "end": 92.107
+    },
+    {
+     "word": "poêle",
+     "start": 92.107,
+     "end": 92.467
+    },
+    {
+     "word": "remplit",
+     "start": 92.467,
+     "end": 92.971
+    },
+    {
+     "word": "la",
+     "start": 92.971,
+     "end": 93.119
+    },
+    {
+     "word": "pièce",
+     "start": 93.119,
+     "end": 93.492
+    },
+    {
+     "word": "d'un",
+     "start": 93.492,
+     "end": 93.789
+    },
+    {
+     "word": "gaz",
+     "start": 93.789,
+     "end": 94.016
+    },
+    {
+     "word": "qu'on",
+     "start": 94.016,
+     "end": 94.394
+    },
+    {
+     "word": "ne",
+     "start": 94.394,
+     "end": 94.545
+    },
+    {
+     "word": "voit",
+     "start": 94.545,
+     "end": 94.853
+    },
+    {
+     "word": "pas",
+     "start": 94.853,
+     "end": 95.084
+    },
+    {
+     "word": "et",
+     "start": 95.084,
+     "end": 95.238
+    },
+    {
+     "word": "qu'on",
+     "start": 95.238,
+     "end": 95.61
+    },
+    {
+     "word": "ne",
+     "start": 95.61,
+     "end": 95.759
+    },
+    {
+     "word": "sent",
+     "start": 95.759,
+     "end": 96.057
+    },
+    {
+     "word": "pas.",
+     "start": 96.057,
+     "end": 96.309
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mamie ?",
+   "start": 96.559,
+   "end": 96.97,
+   "words": [
+    {
+     "word": "Mamie ?",
+     "start": 96.559,
+     "end": 96.902
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle dort, et elle ne répond pas. Au-dessus de sa tête, le 1 s'éteint, se rallume, s'éteint, comme une ampoule qui va lâcher.",
+   "start": 97.22,
+   "end": 104.573,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 97.22,
+     "end": 97.515
+    },
+    {
+     "word": "dort,",
+     "start": 97.515,
+     "end": 97.883
+    },
+    {
+     "word": "et",
+     "start": 97.883,
+     "end": 98.03
+    },
+    {
+     "word": "elle",
+     "start": 98.03,
+     "end": 98.321
+    },
+    {
+     "word": "ne",
+     "start": 98.321,
+     "end": 98.467
+    },
+    {
+     "word": "répond",
+     "start": 98.467,
+     "end": 98.903
+    },
+    {
+     "word": "pas.",
+     "start": 98.903,
+     "end": 99.185
+    },
+    {
+     "word": "Au-dessus",
+     "start": 99.185,
+     "end": 99.821
+    },
+    {
+     "word": "de",
+     "start": 99.821,
+     "end": 99.962
+    },
+    {
+     "word": "sa",
+     "start": 99.962,
+     "end": 100.114
+    },
+    {
+     "word": "tête,",
+     "start": 100.114,
+     "end": 100.495
+    },
+    {
+     "word": "le",
+     "start": 100.495,
+     "end": 100.648
+    },
+    {
+     "word": "1",
+     "start": 100.648,
+     "end": 100.72
+    },
+    {
+     "word": "s'éteint,",
+     "start": 100.72,
+     "end": 101.375
+    },
+    {
+     "word": "se",
+     "start": 101.375,
+     "end": 101.52
+    },
+    {
+     "word": "rallume,",
+     "start": 101.52,
+     "end": 102.064
+    },
+    {
+     "word": "s'éteint,",
+     "start": 102.064,
+     "end": 102.676
+    },
+    {
+     "word": "comme",
+     "start": 102.676,
+     "end": 103.016
+    },
+    {
+     "word": "une",
+     "start": 103.016,
+     "end": 103.231
+    },
+    {
+     "word": "ampoule",
+     "start": 103.231,
+     "end": 103.735
+    },
+    {
+     "word": "qui",
+     "start": 103.735,
+     "end": 103.95
+    },
+    {
+     "word": "va",
+     "start": 103.95,
+     "end": 104.089
+    },
+    {
+     "word": "lâcher.",
+     "start": 104.089,
+     "end": 104.573
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mes jambes ne me tiennent pas. La pièce tourne, je ne vois presque plus rien, et la porte est derrière quinze cartons qui attendent le camion.",
+   "start": 104.823,
+   "end": 113.176,
+   "words": [
+    {
+     "word": "Mes",
+     "start": 104.823,
+     "end": 105.044
+    },
+    {
+     "word": "jambes",
+     "start": 105.044,
+     "end": 105.486
+    },
+    {
+     "word": "ne",
+     "start": 105.486,
+     "end": 105.634
+    },
+    {
+     "word": "me",
+     "start": 105.634,
+     "end": 105.776
+    },
+    {
+     "word": "tiennent",
+     "start": 105.776,
+     "end": 106.346
+    },
+    {
+     "word": "pas.",
+     "start": 106.346,
+     "end": 106.631
+    },
+    {
+     "word": "La",
+     "start": 106.631,
+     "end": 106.774
+    },
+    {
+     "word": "pièce",
+     "start": 106.774,
+     "end": 107.13
+    },
+    {
+     "word": "tourne,",
+     "start": 107.13,
+     "end": 107.628
+    },
+    {
+     "word": "je",
+     "start": 107.628,
+     "end": 107.784
+    },
+    {
+     "word": "ne",
+     "start": 107.784,
+     "end": 107.94
+    },
+    {
+     "word": "vois",
+     "start": 107.94,
+     "end": 108.252
+    },
+    {
+     "word": "presque",
+     "start": 108.252,
+     "end": 108.743
+    },
+    {
+     "word": "plus",
+     "start": 108.743,
+     "end": 109.023
+    },
+    {
+     "word": "rien,",
+     "start": 109.023,
+     "end": 109.374
+    },
+    {
+     "word": "et",
+     "start": 109.374,
+     "end": 109.526
+    },
+    {
+     "word": "la",
+     "start": 109.526,
+     "end": 109.679
+    },
+    {
+     "word": "porte",
+     "start": 109.679,
+     "end": 110.06
+    },
+    {
+     "word": "est",
+     "start": 110.06,
+     "end": 110.269
+    },
+    {
+     "word": "derrière",
+     "start": 110.269,
+     "end": 110.826
+    },
+    {
+     "word": "quinze",
+     "start": 110.826,
+     "end": 111.244
+    },
+    {
+     "word": "cartons",
+     "start": 111.244,
+     "end": 111.726
+    },
+    {
+     "word": "qui",
+     "start": 111.726,
+     "end": 111.933
+    },
+    {
+     "word": "attendent",
+     "start": 111.933,
+     "end": 112.553
+    },
+    {
+     "word": "le",
+     "start": 112.553,
+     "end": 112.691
+    },
+    {
+     "word": "camion.",
+     "start": 112.691,
+     "end": 113.176
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais cette cuisine, je l'ai traversée toutes les nuits dans le noir. Sept pas de la table à la fenêtre.",
+   "start": 113.426,
+   "end": 119.485,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 113.426,
+     "end": 113.706
+    },
+    {
+     "word": "cette",
+     "start": 113.706,
+     "end": 114.055
+    },
+    {
+     "word": "cuisine,",
+     "start": 114.055,
+     "end": 114.613
+    },
+    {
+     "word": "je",
+     "start": 114.613,
+     "end": 114.755
+    },
+    {
+     "word": "l'ai",
+     "start": 114.755,
+     "end": 115.038
+    },
+    {
+     "word": "traversée",
+     "start": 115.038,
+     "end": 115.675
+    },
+    {
+     "word": "toutes",
+     "start": 115.675,
+     "end": 116.103
+    },
+    {
+     "word": "les",
+     "start": 116.103,
+     "end": 116.317
+    },
+    {
+     "word": "nuits",
+     "start": 116.317,
+     "end": 116.674
+    },
+    {
+     "word": "dans",
+     "start": 116.674,
+     "end": 116.97
+    },
+    {
+     "word": "le",
+     "start": 116.97,
+     "end": 117.117
+    },
+    {
+     "word": "noir.",
+     "start": 117.117,
+     "end": 117.486
+    },
+    {
+     "word": "Sept",
+     "start": 117.486,
+     "end": 117.792
+    },
+    {
+     "word": "pas",
+     "start": 117.792,
+     "end": 118.021
+    },
+    {
+     "word": "de",
+     "start": 118.021,
+     "end": 118.173
+    },
+    {
+     "word": "la",
+     "start": 118.173,
+     "end": 118.33
+    },
+    {
+     "word": "table",
+     "start": 118.33,
+     "end": 118.72
+    },
+    {
+     "word": "à",
+     "start": 118.72,
+     "end": 118.798
+    },
+    {
+     "word": "la",
+     "start": 118.798,
+     "end": 118.935
+    },
+    {
+     "word": "fenêtre.",
+     "start": 118.935,
+     "end": 119.485
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Un. Deux. Trois. Je saute la lame qui grince, sans même y penser. Six. Sept. Et ma main tombe sur la poignée que j'ai réparée moi-même.",
+   "start": 119.735,
+   "end": 127.676,
+   "words": [
+    {
+     "word": "Un.",
+     "start": 119.735,
+     "end": 119.949
+    },
+    {
+     "word": "Deux.",
+     "start": 119.949,
+     "end": 120.307
+    },
+    {
+     "word": "Trois.",
+     "start": 120.307,
+     "end": 120.736
+    },
+    {
+     "word": "Je",
+     "start": 120.736,
+     "end": 120.888
+    },
+    {
+     "word": "saute",
+     "start": 120.888,
+     "end": 121.271
+    },
+    {
+     "word": "la",
+     "start": 121.271,
+     "end": 121.423
+    },
+    {
+     "word": "lame",
+     "start": 121.423,
+     "end": 121.709
+    },
+    {
+     "word": "qui",
+     "start": 121.709,
+     "end": 121.924
+    },
+    {
+     "word": "grince,",
+     "start": 121.924,
+     "end": 122.424
+    },
+    {
+     "word": "sans",
+     "start": 122.424,
+     "end": 122.73
+    },
+    {
+     "word": "même",
+     "start": 122.73,
+     "end": 123.035
+    },
+    {
+     "word": "y",
+     "start": 123.035,
+     "end": 123.112
+    },
+    {
+     "word": "penser.",
+     "start": 123.112,
+     "end": 123.604
+    },
+    {
+     "word": "Six.",
+     "start": 123.604,
+     "end": 123.885
+    },
+    {
+     "word": "Sept.",
+     "start": 123.885,
+     "end": 124.237
+    },
+    {
+     "word": "Et",
+     "start": 124.237,
+     "end": 124.393
+    },
+    {
+     "word": "ma",
+     "start": 124.393,
+     "end": 124.55
+    },
+    {
+     "word": "main",
+     "start": 124.55,
+     "end": 124.862
+    },
+    {
+     "word": "tombe",
+     "start": 124.862,
+     "end": 125.238
+    },
+    {
+     "word": "sur",
+     "start": 125.238,
+     "end": 125.463
+    },
+    {
+     "word": "la",
+     "start": 125.463,
+     "end": 125.613
+    },
+    {
+     "word": "poignée",
+     "start": 125.613,
+     "end": 126.113
+    },
+    {
+     "word": "que",
+     "start": 126.113,
+     "end": 126.327
+    },
+    {
+     "word": "j'ai",
+     "start": 126.327,
+     "end": 126.613
+    },
+    {
+     "word": "réparée",
+     "start": 126.613,
+     "end": 127.078
+    },
+    {
+     "word": "moi-même.",
+     "start": 127.078,
+     "end": 127.676
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "La fenêtre s'ouvre du premier coup. L'air glacé entre d'un coup, et Gérard me passe au-dessus de la tête.",
+   "start": 127.926,
+   "end": 134.103,
+   "words": [
+    {
+     "word": "La",
+     "start": 127.926,
+     "end": 128.067
+    },
+    {
+     "word": "fenêtre",
+     "start": 128.067,
+     "end": 128.558
+    },
+    {
+     "word": "s'ouvre",
+     "start": 128.558,
+     "end": 129.049
+    },
+    {
+     "word": "du",
+     "start": 129.049,
+     "end": 129.192
+    },
+    {
+     "word": "premier",
+     "start": 129.192,
+     "end": 129.691
+    },
+    {
+     "word": "coup.",
+     "start": 129.691,
+     "end": 130.047
+    },
+    {
+     "word": "L'air",
+     "start": 130.047,
+     "end": 130.401
+    },
+    {
+     "word": "glacé",
+     "start": 130.401,
+     "end": 130.755
+    },
+    {
+     "word": "entre",
+     "start": 130.755,
+     "end": 131.108
+    },
+    {
+     "word": "d'un",
+     "start": 131.108,
+     "end": 131.403
+    },
+    {
+     "word": "coup,",
+     "start": 131.403,
+     "end": 131.772
+    },
+    {
+     "word": "et",
+     "start": 131.772,
+     "end": 131.919
+    },
+    {
+     "word": "Gérard",
+     "start": 131.919,
+     "end": 132.351
+    },
+    {
+     "word": "me",
+     "start": 132.351,
+     "end": 132.495
+    },
+    {
+     "word": "passe",
+     "start": 132.495,
+     "end": 132.855
+    },
+    {
+     "word": "au-dessus",
+     "start": 132.855,
+     "end": 133.503
+    },
+    {
+     "word": "de",
+     "start": 133.503,
+     "end": 133.647
+    },
+    {
+     "word": "la",
+     "start": 133.647,
+     "end": 133.791
+    },
+    {
+     "word": "tête.",
+     "start": 133.791,
+     "end": 134.103
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je respire un grand coup, je bloque, et j'y retourne. Je passe un bras sous ses genoux, un bras derrière son dos. Elle ne pèse rien.",
+   "start": 134.353,
+   "end": 142.117,
+   "words": [
+    {
+     "word": "Je",
+     "start": 134.353,
+     "end": 134.501
+    },
+    {
+     "word": "respire",
+     "start": 134.501,
+     "end": 135.019
+    },
+    {
+     "word": "un",
+     "start": 135.019,
+     "end": 135.167
+    },
+    {
+     "word": "grand",
+     "start": 135.167,
+     "end": 135.532
+    },
+    {
+     "word": "coup,",
+     "start": 135.532,
+     "end": 135.897
+    },
+    {
+     "word": "je",
+     "start": 135.897,
+     "end": 136.043
+    },
+    {
+     "word": "bloque,",
+     "start": 136.043,
+     "end": 136.555
+    },
+    {
+     "word": "et",
+     "start": 136.555,
+     "end": 136.701
+    },
+    {
+     "word": "j'y",
+     "start": 136.701,
+     "end": 136.92
+    },
+    {
+     "word": "retourne.",
+     "start": 136.92,
+     "end": 137.554
+    },
+    {
+     "word": "Je",
+     "start": 137.554,
+     "end": 137.695
+    },
+    {
+     "word": "passe",
+     "start": 137.695,
+     "end": 138.047
+    },
+    {
+     "word": "un",
+     "start": 138.047,
+     "end": 138.197
+    },
+    {
+     "word": "bras",
+     "start": 138.197,
+     "end": 138.498
+    },
+    {
+     "word": "sous",
+     "start": 138.498,
+     "end": 138.799
+    },
+    {
+     "word": "ses",
+     "start": 138.799,
+     "end": 139.018
+    },
+    {
+     "word": "genoux,",
+     "start": 139.018,
+     "end": 139.529
+    },
+    {
+     "word": "un",
+     "start": 139.529,
+     "end": 139.675
+    },
+    {
+     "word": "bras",
+     "start": 139.675,
+     "end": 139.959
+    },
+    {
+     "word": "derrière",
+     "start": 139.959,
+     "end": 140.527
+    },
+    {
+     "word": "son",
+     "start": 140.527,
+     "end": 140.74
+    },
+    {
+     "word": "dos.",
+     "start": 140.74,
+     "end": 141.04
+    },
+    {
+     "word": "Elle",
+     "start": 141.04,
+     "end": 141.341
+    },
+    {
+     "word": "ne",
+     "start": 141.341,
+     "end": 141.491
+    },
+    {
+     "word": "pèse",
+     "start": 141.491,
+     "end": 141.77
+    },
+    {
+     "word": "rien.",
+     "start": 141.77,
+     "end": 142.117
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "J'ai envie de courir, mais mes jambes tremblent, et si je tombe, je ne me relèverai pas.",
+   "start": 142.367,
+   "end": 147.544,
+   "words": [
+    {
+     "word": "J'ai",
+     "start": 142.367,
+     "end": 142.662
+    },
+    {
+     "word": "envie",
+     "start": 142.662,
+     "end": 143.031
+    },
+    {
+     "word": "de",
+     "start": 143.031,
+     "end": 143.178
+    },
+    {
+     "word": "courir,",
+     "start": 143.178,
+     "end": 143.677
+    },
+    {
+     "word": "mais",
+     "start": 143.677,
+     "end": 143.962
+    },
+    {
+     "word": "mes",
+     "start": 143.962,
+     "end": 144.176
+    },
+    {
+     "word": "jambes",
+     "start": 144.176,
+     "end": 144.592
+    },
+    {
+     "word": "tremblent,",
+     "start": 144.592,
+     "end": 145.285
+    },
+    {
+     "word": "et",
+     "start": 145.285,
+     "end": 145.423
+    },
+    {
+     "word": "si",
+     "start": 145.423,
+     "end": 145.573
+    },
+    {
+     "word": "je",
+     "start": 145.573,
+     "end": 145.723
+    },
+    {
+     "word": "tombe,",
+     "start": 145.723,
+     "end": 146.172
+    },
+    {
+     "word": "je",
+     "start": 146.172,
+     "end": 146.338
+    },
+    {
+     "word": "ne",
+     "start": 146.338,
+     "end": 146.504
+    },
+    {
+     "word": "me",
+     "start": 146.504,
+     "end": 146.671
+    },
+    {
+     "word": "relèverai",
+     "start": 146.671,
+     "end": 147.275
+    },
+    {
+     "word": "pas.",
+     "start": 147.275,
+     "end": 147.544
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors je pense au gâteau sur le tableau de bord, et j'y vais tout doucement, comme quand on tient à quelque chose.",
+   "start": 147.794,
+   "end": 154.5,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 147.794,
+     "end": 148.159
+    },
+    {
+     "word": "je",
+     "start": 148.159,
+     "end": 148.306
+    },
+    {
+     "word": "pense",
+     "start": 148.306,
+     "end": 148.671
+    },
+    {
+     "word": "au",
+     "start": 148.671,
+     "end": 148.819
+    },
+    {
+     "word": "gâteau",
+     "start": 148.819,
+     "end": 149.264
+    },
+    {
+     "word": "sur",
+     "start": 149.264,
+     "end": 149.486
+    },
+    {
+     "word": "le",
+     "start": 149.486,
+     "end": 149.634
+    },
+    {
+     "word": "tableau",
+     "start": 149.634,
+     "end": 150.153
+    },
+    {
+     "word": "de",
+     "start": 150.153,
+     "end": 150.301
+    },
+    {
+     "word": "bord,",
+     "start": 150.301,
+     "end": 150.677
+    },
+    {
+     "word": "et",
+     "start": 150.677,
+     "end": 150.827
+    },
+    {
+     "word": "j'y",
+     "start": 150.827,
+     "end": 151.053
+    },
+    {
+     "word": "vais",
+     "start": 151.053,
+     "end": 151.331
+    },
+    {
+     "word": "tout",
+     "start": 151.331,
+     "end": 151.61
+    },
+    {
+     "word": "doucement,",
+     "start": 151.61,
+     "end": 152.306
+    },
+    {
+     "word": "comme",
+     "start": 152.306,
+     "end": 152.672
+    },
+    {
+     "word": "quand",
+     "start": 152.672,
+     "end": 153.037
+    },
+    {
+     "word": "on",
+     "start": 153.037,
+     "end": 153.184
+    },
+    {
+     "word": "tient",
+     "start": 153.184,
+     "end": 153.545
+    },
+    {
+     "word": "à",
+     "start": 153.545,
+     "end": 153.618
+    },
+    {
+     "word": "quelque",
+     "start": 153.618,
+     "end": 154.124
+    },
+    {
+     "word": "chose.",
+     "start": 154.124,
+     "end": 154.5
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je cherche le mur pour me guider, mon coude touche l'interrupteur, et au-dessus de la table, l'ampoule s'allume.",
+   "start": 154.75,
+   "end": 161.338,
+   "words": [
+    {
+     "word": "Je",
+     "start": 154.75,
+     "end": 154.895
+    },
+    {
+     "word": "cherche",
+     "start": 154.895,
+     "end": 155.405
+    },
+    {
+     "word": "le",
+     "start": 155.405,
+     "end": 155.55
+    },
+    {
+     "word": "mur",
+     "start": 155.55,
+     "end": 155.776
+    },
+    {
+     "word": "pour",
+     "start": 155.776,
+     "end": 156.077
+    },
+    {
+     "word": "me",
+     "start": 156.077,
+     "end": 156.227
+    },
+    {
+     "word": "guider,",
+     "start": 156.227,
+     "end": 156.716
+    },
+    {
+     "word": "mon",
+     "start": 156.716,
+     "end": 156.925
+    },
+    {
+     "word": "coude",
+     "start": 156.925,
+     "end": 157.274
+    },
+    {
+     "word": "touche",
+     "start": 157.274,
+     "end": 157.676
+    },
+    {
+     "word": "l'interrupteur,",
+     "start": 157.676,
+     "end": 158.68
+    },
+    {
+     "word": "et",
+     "start": 158.68,
+     "end": 158.814
+    },
+    {
+     "word": "au-dessus",
+     "start": 158.814,
+     "end": 159.453
+    },
+    {
+     "word": "de",
+     "start": 159.453,
+     "end": 159.595
+    },
+    {
+     "word": "la",
+     "start": 159.595,
+     "end": 159.737
+    },
+    {
+     "word": "table,",
+     "start": 159.737,
+     "end": 160.137
+    },
+    {
+     "word": "l'ampoule",
+     "start": 160.137,
+     "end": 160.738
+    },
+    {
+     "word": "s'allume.",
+     "start": 160.738,
+     "end": 161.338
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "La nuit, elle n'avait jamais marché. Et cette nuit, je vois la fenêtre.",
+   "start": 161.588,
+   "end": 165.764,
+   "words": [
+    {
+     "word": "La",
+     "start": 161.588,
+     "end": 161.735
+    },
+    {
+     "word": "nuit,",
+     "start": 161.735,
+     "end": 162.104
+    },
+    {
+     "word": "elle",
+     "start": 162.104,
+     "end": 162.398
+    },
+    {
+     "word": "n'avait",
+     "start": 162.398,
+     "end": 162.878
+    },
+    {
+     "word": "jamais",
+     "start": 162.878,
+     "end": 163.29
+    },
+    {
+     "word": "marché.",
+     "start": 163.29,
+     "end": 163.77
+    },
+    {
+     "word": "Et",
+     "start": 163.77,
+     "end": 163.915
+    },
+    {
+     "word": "cette",
+     "start": 163.915,
+     "end": 164.279
+    },
+    {
+     "word": "nuit,",
+     "start": 164.279,
+     "end": 164.642
+    },
+    {
+     "word": "je",
+     "start": 164.642,
+     "end": 164.798
+    },
+    {
+     "word": "vois",
+     "start": 164.798,
+     "end": 165.11
+    },
+    {
+     "word": "la",
+     "start": 165.11,
+     "end": 165.266
+    },
+    {
+     "word": "fenêtre.",
+     "start": 165.266,
+     "end": 165.764
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je la pose dans l'herbe, j'appelle les pompiers, et je lui remets son gilet sur les épaules.",
+   "start": 166.014,
+   "end": 171.426,
+   "words": [
+    {
+     "word": "Je",
+     "start": 166.014,
+     "end": 166.17
+    },
+    {
+     "word": "la",
+     "start": 166.17,
+     "end": 166.325
+    },
+    {
+     "word": "pose",
+     "start": 166.325,
+     "end": 166.636
+    },
+    {
+     "word": "dans",
+     "start": 166.636,
+     "end": 166.909
+    },
+    {
+     "word": "l'herbe,",
+     "start": 166.909,
+     "end": 167.454
+    },
+    {
+     "word": "j'appelle",
+     "start": 167.454,
+     "end": 168.067
+    },
+    {
+     "word": "les",
+     "start": 168.067,
+     "end": 168.28
+    },
+    {
+     "word": "pompiers,",
+     "start": 168.28,
+     "end": 168.92
+    },
+    {
+     "word": "et",
+     "start": 168.92,
+     "end": 169.062
+    },
+    {
+     "word": "je",
+     "start": 169.062,
+     "end": 169.209
+    },
+    {
+     "word": "lui",
+     "start": 169.209,
+     "end": 169.43
+    },
+    {
+     "word": "remets",
+     "start": 169.43,
+     "end": 169.871
+    },
+    {
+     "word": "son",
+     "start": 169.871,
+     "end": 170.092
+    },
+    {
+     "word": "gilet",
+     "start": 170.092,
+     "end": 170.459
+    },
+    {
+     "word": "sur",
+     "start": 170.459,
+     "end": 170.68
+    },
+    {
+     "word": "les",
+     "start": 170.68,
+     "end": 170.883
+    },
+    {
+     "word": "épaules.",
+     "start": 170.883,
+     "end": 171.426
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je ne regarde pas au-dessus de sa tête. J'ai huit ans, je suis sous la table, et je ne veux pas savoir.",
+   "start": 171.676,
+   "end": 177.735,
+   "words": [
+    {
+     "word": "Je",
+     "start": 171.676,
+     "end": 171.825
+    },
+    {
+     "word": "ne",
+     "start": 171.825,
+     "end": 171.975
+    },
+    {
+     "word": "regarde",
+     "start": 171.975,
+     "end": 172.497
+    },
+    {
+     "word": "pas",
+     "start": 172.497,
+     "end": 172.713
+    },
+    {
+     "word": "au-dessus",
+     "start": 172.713,
+     "end": 173.362
+    },
+    {
+     "word": "de",
+     "start": 173.362,
+     "end": 173.506
+    },
+    {
+     "word": "sa",
+     "start": 173.506,
+     "end": 173.656
+    },
+    {
+     "word": "tête.",
+     "start": 173.656,
+     "end": 174.029
+    },
+    {
+     "word": "J'ai",
+     "start": 174.029,
+     "end": 174.327
+    },
+    {
+     "word": "huit",
+     "start": 174.327,
+     "end": 174.63
+    },
+    {
+     "word": "ans,",
+     "start": 174.63,
+     "end": 174.933
+    },
+    {
+     "word": "je",
+     "start": 174.933,
+     "end": 175.084
+    },
+    {
+     "word": "suis",
+     "start": 175.084,
+     "end": 175.387
+    },
+    {
+     "word": "sous",
+     "start": 175.387,
+     "end": 175.69
+    },
+    {
+     "word": "la",
+     "start": 175.69,
+     "end": 175.842
+    },
+    {
+     "word": "table,",
+     "start": 175.842,
+     "end": 176.296
+    },
+    {
+     "word": "et",
+     "start": 176.296,
+     "end": 176.447
+    },
+    {
+     "word": "je",
+     "start": 176.447,
+     "end": 176.599
+    },
+    {
+     "word": "ne",
+     "start": 176.599,
+     "end": 176.753
+    },
+    {
+     "word": "veux",
+     "start": 176.753,
+     "end": 177.062
+    },
+    {
+     "word": "pas",
+     "start": 177.062,
+     "end": 177.293
+    },
+    {
+     "word": "savoir.",
+     "start": 177.293,
+     "end": 177.735
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Mamie, j'ai pas fini mon assiette. Allez. Ça refroidit.",
+   "start": 177.985,
+   "end": 181.22,
+   "words": [
+    {
+     "word": "Mamie,",
+     "start": 177.985,
+     "end": 178.408
+    },
+    {
+     "word": "j'ai",
+     "start": 178.408,
+     "end": 178.689
+    },
+    {
+     "word": "pas",
+     "start": 178.689,
+     "end": 178.901
+    },
+    {
+     "word": "fini",
+     "start": 178.901,
+     "end": 179.175
+    },
+    {
+     "word": "mon",
+     "start": 179.175,
+     "end": 179.381
+    },
+    {
+     "word": "assiette.",
+     "start": 179.381,
+     "end": 179.999
+    },
+    {
+     "word": "Allez.",
+     "start": 179.999,
+     "end": 180.406
+    },
+    {
+     "word": "Ça",
+     "start": 180.406,
+     "end": 180.542
+    },
+    {
+     "word": "refroidit.",
+     "start": 180.542,
+     "end": 181.22
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Au loin, j'entends la sirène. Et dans ma main, un doigt bouge.",
+   "start": 181.47,
+   "end": 185.117,
+   "words": [
+    {
+     "word": "Au",
+     "start": 181.47,
+     "end": 181.609
+    },
+    {
+     "word": "loin,",
+     "start": 181.609,
+     "end": 181.957
+    },
+    {
+     "word": "j'entends",
+     "start": 181.957,
+     "end": 182.583
+    },
+    {
+     "word": "la",
+     "start": 182.583,
+     "end": 182.729
+    },
+    {
+     "word": "sirène.",
+     "start": 182.729,
+     "end": 183.24
+    },
+    {
+     "word": "Et",
+     "start": 183.24,
+     "end": 183.387
+    },
+    {
+     "word": "dans",
+     "start": 183.387,
+     "end": 183.679
+    },
+    {
+     "word": "ma",
+     "start": 183.679,
+     "end": 183.825
+    },
+    {
+     "word": "main,",
+     "start": 183.825,
+     "end": 184.19
+    },
+    {
+     "word": "un",
+     "start": 184.19,
+     "end": 184.333
+    },
+    {
+     "word": "doigt",
+     "start": 184.333,
+     "end": 184.689
+    },
+    {
+     "word": "bouge.",
+     "start": 184.689,
+     "end": 185.117
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "T'as laissé la fenêtre ouverte. Il y a des courants d'air.",
+   "start": 185.367,
+   "end": 188.779,
+   "words": [
+    {
+     "word": "T'as",
+     "start": 185.367,
+     "end": 185.657
+    },
+    {
+     "word": "laissé",
+     "start": 185.657,
+     "end": 186.091
+    },
+    {
+     "word": "la",
+     "start": 186.091,
+     "end": 186.236
+    },
+    {
+     "word": "fenêtre",
+     "start": 186.236,
+     "end": 186.721
+    },
+    {
+     "word": "ouverte.",
+     "start": 186.721,
+     "end": 187.276
+    },
+    {
+     "word": "Il",
+     "start": 187.276,
+     "end": 187.414
+    },
+    {
+     "word": "y",
+     "start": 187.414,
+     "end": 187.501
+    },
+    {
+     "word": "a",
+     "start": 187.501,
+     "end": 187.588
+    },
+    {
+     "word": "des",
+     "start": 187.588,
+     "end": 187.849
+    },
+    {
+     "word": "courants",
+     "start": 187.849,
+     "end": 188.38
+    },
+    {
+     "word": "d'air.",
+     "start": 188.38,
+     "end": 188.779
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je ris, et je pleure en même temps, tellement fort que les voisins allument. Et là seulement, je lève les yeux.",
+   "start": 189.029,
+   "end": 195.558,
+   "words": [
+    {
+     "word": "Je",
+     "start": 189.029,
+     "end": 189.185
+    },
+    {
+     "word": "ris,",
+     "start": 189.185,
+     "end": 189.495
+    },
+    {
+     "word": "et",
+     "start": 189.495,
+     "end": 189.651
+    },
+    {
+     "word": "je",
+     "start": 189.651,
+     "end": 189.8
+    },
+    {
+     "word": "pleure",
+     "start": 189.8,
+     "end": 190.248
+    },
+    {
+     "word": "en",
+     "start": 190.248,
+     "end": 190.397
+    },
+    {
+     "word": "même",
+     "start": 190.397,
+     "end": 190.672
+    },
+    {
+     "word": "temps,",
+     "start": 190.672,
+     "end": 191.084
+    },
+    {
+     "word": "tellement",
+     "start": 191.084,
+     "end": 191.703
+    },
+    {
+     "word": "fort",
+     "start": 191.703,
+     "end": 192.001
+    },
+    {
+     "word": "que",
+     "start": 192.001,
+     "end": 192.225
+    },
+    {
+     "word": "les",
+     "start": 192.225,
+     "end": 192.449
+    },
+    {
+     "word": "voisins",
+     "start": 192.449,
+     "end": 192.933
+    },
+    {
+     "word": "allument.",
+     "start": 192.933,
+     "end": 193.555
+    },
+    {
+     "word": "Et",
+     "start": 193.555,
+     "end": 193.693
+    },
+    {
+     "word": "là",
+     "start": 193.693,
+     "end": 193.835
+    },
+    {
+     "word": "seulement,",
+     "start": 193.835,
+     "end": 194.546
+    },
+    {
+     "word": "je",
+     "start": 194.546,
+     "end": 194.688
+    },
+    {
+     "word": "lève",
+     "start": 194.688,
+     "end": 194.978
+    },
+    {
+     "word": "les",
+     "start": 194.978,
+     "end": 195.196
+    },
+    {
+     "word": "yeux.",
+     "start": 195.196,
+     "end": 195.558
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le 1 est toujours là. Il hésite. Et puis il devient 2.",
+   "start": 195.808,
+   "end": 198.985,
+   "words": [
+    {
+     "word": "Le",
+     "start": 195.808,
+     "end": 195.975
+    },
+    {
+     "word": "1",
+     "start": 195.975,
+     "end": 196.058
+    },
+    {
+     "word": "est",
+     "start": 196.058,
+     "end": 196.307
+    },
+    {
+     "word": "toujours",
+     "start": 196.307,
+     "end": 196.882
+    },
+    {
+     "word": "là.",
+     "start": 196.882,
+     "end": 197.097
+    },
+    {
+     "word": "Il",
+     "start": 197.097,
+     "end": 197.241
+    },
+    {
+     "word": "hésite.",
+     "start": 197.241,
+     "end": 197.744
+    },
+    {
+     "word": "Et",
+     "start": 197.744,
+     "end": 197.888
+    },
+    {
+     "word": "puis",
+     "start": 197.888,
+     "end": 198.175
+    },
+    {
+     "word": "il",
+     "start": 198.175,
+     "end": 198.322
+    },
+    {
+     "word": "devient",
+     "start": 198.322,
+     "end": 198.838
+    },
+    {
+     "word": "2.",
+     "start": 198.838,
+     "end": 198.985
+    }
+   ]
+  }
+ ],
+ "premiere": 222
+}
