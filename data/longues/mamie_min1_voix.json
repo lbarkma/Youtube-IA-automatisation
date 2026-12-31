@@ -1,0 +1,197 @@
+{
+ "rendu": "blender_main",
+ "realisateur": false,
+ "music_style": "light_toi",
+ "voix_seules": true,
+ "coherence": false,
+ "title": "Et Si Tu Voyais Combien De FOIS Tu Reverras Ta MAMIE… Et Que Ça S'ARRÊTE Dans 21 JOURS ?",
+ "spec": {
+  "real": true,
+  "film": true,
+  "roles": {
+   "hero": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.24
+   },
+   "leo3": {
+    "top": "hoodie",
+    "color": "#2f9a4a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 0.72
+   },
+   "mamie": {
+    "top": "hoodie",
+    "color": "#c8566a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.08
+   },
+   "maitresse": {
+    "top": "hoodie",
+    "color": "#ffb21e",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.18
+   },
+   "papa": {
+    "top": "hoodie",
+    "color": "#7a8a5a",
+    "pants": "#3a5088",
+    "hair": "short",
+    "hairColor": "#3a2416",
+    "tall": 1.32
+   }
+  }
+ },
+ "voices": {
+  "mamie": "EMuO6fFLrXKOryHzij6K",
+  "leo3": "F",
+  "maitresse": "FA",
+  "papa": "uiBIiK50BWgTLqKfaBFo"
+ },
+ "voix_notes": "narrateur + Léo = Hugo ; mamie = la voix du Short MAMIE ; leo3 = Lucie remontée au montage (3 ans) ; maitresse = Emilie ; papa = Voxan",
+ "miniature": {
+  "set": "boutique",
+  "persos": [
+   "hero",
+   "dame"
+  ],
+  "texte": "2 000 €"
+ },
+ "scenes": [
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "mamie": "b"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[mysterious] Et si tu voyais combien de FOIS tu reverras ta MAMIE ?",
+     "voir": "la cuisine de Mamie, chaude et pleine d'objets ; Mamie de dos, un chiffre rouge qui s'allume au-dessus de ses cheveux",
+     "n": 0
+    },
+    {
+     "who": "narr",
+     "text": "[softly] Moi, je le vois. C'est écrit au-dessus de sa tête… et il reste 3.",
+     "voir": "Mamie se retourne, une assiette fumante dans les mains : le grand 3 rouge ; Léo, 22 ans, la fourchette arrêtée en l'air",
+     "n": 1
+    },
+    {
+     "who": "mamie",
+     "text": "[warmly] Mange, ça refroidit.",
+     "voir": "Mamie qui s'arrête une seconde, puis pousse l'assiette vers Léo",
+     "n": 2
+    }
+   ],
+   "cold_open": true
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "leo3": "b",
+    "maitresse": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[playful] Moi, c'est Léo, et ces chiffres, je les vois depuis que je suis né. Au début, je ne pouvais pas demander à quoi ils servaient, parce que je ne savais pas parler.",
+     "voir": "Léo bébé, de la purée sur le nez, qui essaie d'attraper des chiffres rouges au-dessus de sa famille ; tout le monde croit qu'il fait coucou et lui fait coucou",
+     "n": 3
+    },
+    {
+     "who": "narr",
+     "text": "[amused] Alors le jour de ma rentrée en maternelle, j'ai levé le doigt.",
+     "voir": "la classe colorée ; un doigt levé si haut que Léo, 3 ans, décolle de sa chaise",
+     "n": 4
+    },
+    {
+     "who": "leo3",
+     "text": "[curious] Maîtresse, c'est quoi, les chiffres au-dessus de ta tête ?",
+     "voir": "Léo, minuscule, debout au milieu de vingt enfants assis",
+     "n": 5
+    },
+    {
+     "who": "maitresse",
+     "text": "[warmly] Quels chiffres, Léo ?",
+     "voir": "la maîtresse, un grand sourire patient ; au-dessus d'elle, 160",
+     "n": 6
+    },
+    {
+     "who": "leo3",
+     "text": "[confident] Là. Un bâton, un escargot et un rond.",
+     "voir": "son doigt qui dessine les chiffres en l'air",
+     "n": 7
+    },
+    {
+     "who": "narr",
+     "text": "[amused] La maîtresse a regardé le plafond. Et derrière moi, toute la classe s'est mise en file, parce que tout le monde voulait savoir le sien.",
+     "voir": "la maîtresse, la tête en l'air ; vingt enfants en rang",
+     "n": 8
+    },
+    {
+     "who": "narr",
+     "text": "[playful] Je les ai dessinés au tableau. Il y avait un petit avec un chiffre tellement long que j'ai dû finir sur le mur. Il s'appelait Karim, et il a décidé qu'on était meilleurs amis.",
+     "voir": "la craie qui passe du tableau au mur ; Karim, 3 ans, la morve au nez, très fier",
+     "n": 9
+    },
+    {
+     "who": "narr",
+     "text": "[calmly] Enzo, lui, il avait juste un bâton, tout seul. Il a pleuré, parce que c'était pas juste. Et le lendemain, Enzo n'est pas revenu à l'école.",
+     "voir": "un petit garçon, le 1 au-dessus de lui ; puis son portemanteau vide",
+     "n": 10
+    },
+    {
+     "who": "maitresse",
+     "text": "[cheerfully] Enzo a déménagé, les enfants. Il a une nouvelle école !",
+     "voir": "la maîtresse, souriante, qui décolle le prénom « Enzo » du portemanteau ; dessin d'une maison et d'un camion au tableau",
+     "n": 11
+    },
+    {
+     "who": "narr",
+     "text": "[thoughtful] Personne n'a fait le rapprochement avec son petit bâton. Même pas moi.",
+     "voir": "Léo, 3 ans, qui regarde le portemanteau vide, puis le 1 resté au tableau",
+     "n": 12
+    }
+   ]
+  },
+  {
+   "set": "plaza_night_real",
+   "cast": {
+    "hero": "a",
+    "maitresse": "b",
+    "papa": "c"
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "[amused] Le soir, la maîtresse a convoqué mes parents. Comme il n'y avait que des petites chaises, ils avaient les genoux à la hauteur des oreilles.",
+     "voir": "les parents pliés en deux sur des chaises de maternelle ; derrière eux, le mur couvert de chiffres",
+     "n": 13
+    },
+    {
+     "who": "maitresse",
+     "text": "[worried] [softly] Il voit des chiffres au-dessus des gens.",
+     "voir": "la maîtresse, à voix basse, les mains jointes",
+     "n": 14
+    },
+    {
+     "who": "papa",
+     "text": "[hopeful] Et… il compte bien ?",
+     "voir": "le père, plein d'espoir ; la mère qui le regarde",
+     "n": 15
+    }
+   ]
+  }
+ ]
+}

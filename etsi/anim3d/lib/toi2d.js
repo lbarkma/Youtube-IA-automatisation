@@ -489,6 +489,12 @@ function coiffe(g, q, { H, hc, rxH, ryH, turn, back }) {   // q = { type: 'kepi'
       g.save(); g.translate(cx + av, top - 6 + d * 0.6); shape(g, c => rrect(c, -26, -18, 26, 18, 5), '#fff8e4', 4.5); stroke(g, [[-24, -15], [0, 4], [24, -15]], 4.5); g.restore();
     }
   }
+  if (q.type === 'gavroche') {   // 31/12 casquette plate de papi, trop grande pour tout le monde ; « bas » = visière baissée sur les yeux
+    const c0 = q.col || '#8a5a34', d = (q.bas ? 58 : 6);
+    shape(g, c => { c.moveTo(cx - rxH * 1.05, top + 34 + d); c.bezierCurveTo(cx - rxH * 1.34, top - 34 + d * 0.5, cx - rxH * 0.7, top - 72 + d * 0.5, cx + av * 0.4, top - 64 + d * 0.5); c.bezierCurveTo(cx + rxH * 0.8, top - 72 + d * 0.5, cx + rxH * 1.34, top - 30 + d * 0.5, cx + rxH * 1.05, top + 34 + d); c.quadraticCurveTo(cx, top + 52 + d, cx - rxH * 1.05, top + 34 + d); c.closePath(); }, c0, 7, 12);
+    for (const k of [-0.55, 0, 0.55]) quadStroke(g, [cx + k * rxH * 0.3, top - 56 + d * 0.5], [cx + k * rxH * 0.9, top - 26 + d * 0.5], [cx + k * rxH * 1.1, top + 26 + d], 4, mul(c0, 0.78)); ell(g, cx + av * 0.4, top - 63 + d * 0.5, 11, 8, mul(c0, 1.2), 5);
+    if (!back) shape(g, c => { c.moveTo(cx - rxH * 0.80 + av, top + 34 + d); c.quadraticCurveTo(cx + av, top + 48 + d, cx + rxH * 0.80 + av, top + 34 + d); c.quadraticCurveTo(cx + av * 1.9, top + 94 + d, cx - rxH * 0.80 + av, top + 34 + d); c.closePath(); }, mul(c0, 0.74), 6);
+  }
   if (q.type === 'bonnet') {
     const c0 = q.col || '#4fb4a8';
     shape(g, c => { c.moveTo(cx - rxH * 1.05, top + 46); c.bezierCurveTo(cx - rxH * 1.02, top - 78, cx + rxH * 1.02, top - 78, cx + rxH * 1.05, top + 46); c.quadraticCurveTo(cx, top + 62, cx - rxH * 1.05, top + 46); c.closePath(); }, c0, 7, 12);
@@ -643,7 +649,7 @@ export function drawTOI(g, o, x, P, opts) {
       stroke(g, [[foot[0] - sl + 8 + sx, foot[1] + 20], [foot[0] + sl - 8 + sx, foot[1] + 20]], 4, mul(shoe, 0.6));
     }
   } else {
-    for (const s of [-bs, bs]) {   // assis, vu de face : genoux en avant, tibias, baskets
+    if (!opts.genoux || opts.back) for (const s of [-bs, bs]) {   // assis, vu de face : genoux en avant, tibias, baskets
       const knee = [cx + s * 50 * S * (1 - 0.6 * ba) + bs * ba * 60, hip + 30], foot = [cx + s * 56 * S * (1 - 0.6 * ba) + bs * ba * 70, sole - 30];
       tube(g, [knee, [knee[0] + s * 2, (knee[1] + foot[1]) / 2], foot], 60 * S, legCol);
       ell(g, knee[0], knee[1], 40 * S, 34, legCol);
@@ -810,8 +816,12 @@ export function drawTOI(g, o, x, P, opts) {
     } else if (hasHair) { const low = x.longHair || x.pigtails ? ryH * 1.25 : x.bun ? ryH * 0.8 : ryH * 0.92;   // 21/12 cheveux courts vus de dos : jusqu'à la nuque (à 0,38 le bas blanc ressemblait à un visage sans yeux)
       const hb = (c) => { c.moveTo(H.cx - rxH * 1.03, hc + low * 0.6); c.bezierCurveTo(H.cx - rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.30, hc - ryH * 1.62, H.cx + rxH * 1.03, hc + low * 0.6);   /* 28/12 jusqu'en haut du crâne : plus de liseré blanc */ c.quadraticCurveTo(H.cx, hc + low * 1.1, H.cx - rxH * 1.03, hc + low * 0.6); c.closePath(); };
       shape(g, hb, hcol, 0); celShade(g, hb, mul(hcol, 0.78), -20, -10, hcol); shape(g, hb, null, LW);
+      if (!x.curls && o.hat !== 'cap') {   // 31/12 mèches vues de dos, comme de face : sans elles des cheveux blancs ressemblaient à un casque
+        const ny = hc + low * 0.62, ty = hc - ryH * (x.bun ? 0.92 : 0.98); g.save(); g.beginPath(); hb(g); g.clip();
+        for (const u of [-0.86, -0.56, -0.28, 0, 0.28, 0.56, 0.86]) { g.beginPath(); g.moveTo(H.cx + u * rxH * 0.22, ty); g.bezierCurveTo(H.cx + u * rxH * 1.05, hc - ryH * 0.85, H.cx + u * rxH * 1.22, hc - ryH * 0.1, H.cx + u * rxH * (x.bun ? 0.72 : 1.0), ny + (1 - u * u) * low * 0.26 - (x.bun ? 0 : 14 + 10 * Math.abs(Math.round(u * 10) % 3))); g.lineWidth = 5; g.lineCap = 'round'; g.strokeStyle = mul(hcol, 0.72); g.stroke(); }
+        g.beginPath(); g.ellipse(H.cx - rxH * 0.12, hc - ryH * 0.2, rxH * 0.72, ryH * 0.62, 0, Math.PI * 1.12, Math.PI * 1.42); g.lineWidth = 13; g.strokeStyle = 'rgba(255,255,255,0.30)'; g.stroke(); g.restore(); }
       if (x.curls) { for (const [u, v, r] of [[-0.98, 0.1, 25], [0.98, 0.1, 25], [-0.98, -0.42, 27], [0.98, -0.42, 27], [-0.62, -0.86, 29], [0.62, -0.86, 29], [0, -1.02, 31], [-0.62, 0.52, 25], [0.62, 0.52, 25], [0, 0.66, 27], [-0.42, -0.3, 27], [0.42, -0.3, 27], [0, 0.16, 28], [-0.05, -0.62, 27]]) ell(g, H.cx + u * rxH, hc + v * ryH, r, r * 0.94, hcol, 5); }   // boucles vues de dos
-      if (x.bun) ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); }
+      if (x.bun) { ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); for (const k of [0.45, 0.8]) { g.beginPath(); g.ellipse(H.cx + 3, hc - ryH * 0.95 + 2, 34 * k * 0.8, 30 * k * 0.8, 0, 0.5, 4.6); g.lineWidth = 4; g.strokeStyle = mul(hcol, 0.72); g.stroke(); } } }
     if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: 0 });
     if (x.coiffe) coiffe(g, x.coiffe, { H, hc, rxH, ryH, turn: 0, back: true });
     if (opts.extraHead) opts.extraHead(g, { H, hc });
@@ -911,6 +921,9 @@ export function drawTOI(g, o, x, P, opts) {
       c.lineTo(H.cx + rxH * 1.04, hc - ryH * 0.02); c.lineTo(H.cx + rxH * 0.84, hc - ryH * 0.42); c.lineTo(H.cx + rxH * 0.5, hc - ryH * 0.60); c.lineTo(H.cx + rxH * 0.3, hc - ryH * 0.42); c.lineTo(H.cx + rxH * 0.02, hc - ryH * 0.64); c.lineTo(H.cx - rxH * 0.3, hc - ryH * 0.46); c.lineTo(H.cx - rxH * 0.5, hc - ryH * 0.62); c.lineTo(H.cx - rxH * 0.84, hc - ryH * 0.40); c.closePath(); };
     shape(g, ep, hcol, 0, 0); celShade(g, ep, mul(hcol, 0.76), -20, -12, hcol, 10); shape(g, ep, null, LW); }
   if (x.nezRouge) { const at_ = Math.max(-1, Math.min(1, opts.turn ?? facing * 0.6)), nx = H.cx + at_ * rxH * 0.42, ny = hc + ryH * 0.26; ell(g, nx, ny, 22, 15, 'rgba(255,90,90,.35)', 0); ell(g, nx, ny, 12, 9, '#ff7f7a', 3.5); ell(g, nx - 4, ny - 3, 3.5, 2.5, '#ffd8d2', 0); }
+  // 31/12 longue « Mamie » : morve: true (petit au nez qui coule), puree: true (bébé barbouillé : nez, joue, menton)
+  if (x.morve) { const nx = fx + turn * 14 - 9, ny = hc + 28, l = 25 + 7 * Math.sin(t * 2.4 + seed); shape(g, c => { c.moveTo(nx - 6, ny); c.quadraticCurveTo(nx - 11, ny + l, nx, ny + l + 7); c.quadraticCurveTo(nx + 11, ny + l, nx + 6, ny); c.closePath(); }, '#b4e05a', 4); ell(g, nx - 2, ny + l - 2, 2.6, 4, '#eeffc0', 0); }
+  if (x.puree) { const nx = fx + turn * 14, P_ = (dx, dy, r, r2) => { ell(g, nx + dx, hc + dy, r, r2, '#ff9a2e', 4); ell(g, nx + dx - r * 0.3, hc + dy - r2 * 0.35, r * 0.3, r2 * 0.25, '#ffd08a', 0); }; P_(0, 34, 19, 13); P_(-52, 58, 13, 10); P_(46, 74, 10, 8); P_(14, 96, 15, 8); }
   if (x.moustache) moustacheFournie(g, x.moustache, fx + turn * 14, hc + 44);
   if (x.coiffe) coiffe(g, x.coiffe, { H, hc, rxH, ryH, turn: opts.turn ?? facing * 0.6, back: false });
   if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: opts.turn ?? facing * 0.6 });
@@ -918,6 +931,14 @@ export function drawTOI(g, o, x, P, opts) {
   g.restore();
   // ---- bras devant (gestes)
   for (const a of armPts) if (a.front && armOn(a)) drawArm(a);
+  if (sit && opts.genoux && !BACK) {   // 31/12 adulte plié sur une chaise de maternelle : les genoux à la hauteur des oreilles, cuisses devant les bras (genoux = de combien le sol est plus haut que d'habitude, en px)
+    for (const s of [-bs, bs]) {
+      const kx = cx + s * (rxH + 62 * S) * (1 - 0.35 * ba) + bs * ba * 46, ky = hc + ryH * 0.50 + 3 * Math.sin(t * 1.9 + s), fx_ = cx + s * (rxH + 84 * S) * (1 - 0.4 * ba) + bs * ba * 70, fy = sole - 30 - opts.genoux, hx = cx + s * 44 * S, hy = hip + 2;
+      tube(g, [[hx, hy], [(hx + kx) / 2 - s * 4, (hy + ky) / 2 + 12], [kx - s * 6, ky + 6]], 74 * S, mul(legCol, 0.86));
+      tube(g, [[kx, ky], [(kx + fx_) / 2 + s * 10, (ky + fy) / 2], [fx_, fy]], 62 * S, legCol);
+      const pl = mul(legCol, 0.6); stroke(g, [[kx - s * 26 * S, ky + 26], [kx - s * 6 * S, ky + 34], [kx + s * 14 * S, ky + 30]], 4, pl); stroke(g, [[kx - s * 20 * S, ky + 44], [kx - s * 4 * S, ky + 50]], 4, pl);   // plis du pantalon derrière le genou
+      shape(g, c => rrect(c, fx_ - 44 * S, fy - 10, fx_ + 44 * S, fy + 32, 16), shoe, LW, 10); stroke(g, [[fx_ - 34 * S, fy + 20], [fx_ + 34 * S, fy + 20]], 4, mul(shoe, 0.6)); }
+  }
   if (P.phone && armPts[1]) { const [px, py] = armPts[1].pts[2]; shape(g, c => rrect(c, px - 20, py - 66, px + 20, py + 4, 8), '#3a3f5a', 5);   // 12/12 Bryan : téléphone tenu = on voit le DOS (l'écran est tourné vers le perso)
     shape(g, c => rrect(c, px - 15, py - 60, px, py - 40, 5), '#23263a', 0); ell(g, px - 10, py - 55, 3.5, 3.5, '#7a86b8', 0); ell(g, px - 5, py - 46, 3.5, 3.5, '#7a86b8', 0); }
   g.restore();

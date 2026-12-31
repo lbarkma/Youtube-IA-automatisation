@@ -34,6 +34,10 @@ def bruit(nom, duree=None):
         x = sum(np.sin(2 * np.pi * ph * h) / h ** .8 for h in range(1, 9)); return _n(x) * (.55 + .45 * np.sin(2 * np.pi * 1.7 * t + .5)) * _bords(t, d, .08, .12) * .8
     if nom == 'papier':   # enveloppe qu'on prend, qu'on ouvre
         d = d or .28; t = _t(d); x = _bande(G.standard_normal(len(t)), 1800, 9000); m = _bande(G.standard_normal(len(t)), 6, 60); return _n(x * np.clip(_n(m) + .25, 0, 1)) * _bords(t, d, .01, .1) * .7
+    if nom == 'craie':   # trait de craie au tableau : le petit choc de la pose, puis le frottement
+        d = d or .24; t = _t(d); x = _bande(G.standard_normal(len(t)), 2200, 6500) * (.6 + .4 * np.sin(2 * np.pi * 38 * t)); k = np.sin(2 * np.pi * 1150 * t) * np.exp(-t * 130); return (_n(x) * _bords(t, d, .012, .07) * .55 + k * .8) * .8
+    if nom == 'mijote':   # une poêle qui grésille doucement
+        d = d or 2.0; t = _t(d); x = _n(_bande(G.standard_normal(len(t)), 3000, 11000)) * .35; g = np.zeros(len(t)); q = G.integers(0, len(t) - 400, int(38 * d)); g[q] = G.random(len(q)); return _n(x + _n(_bande(np.convolve(g, np.exp(-np.arange(300) / 45.), 'same'), 900, 8000)) * .9) * _bords(t, d, .15, .3) * .7
     if nom == 'papiers':   # avalanche d'enveloppes
         d = d or 2.0; x = np.zeros(int((d + .4) * SR))
         for t0 in np.sort(G.random(int(26 * d))) * d: g = bruit('papier', .1 + .14 * G.random()); i = int(t0 * SR); x[i:i + len(g)] += g * (.3 + .7 * G.random())
@@ -123,13 +127,17 @@ def bruit(nom, duree=None):
 
 
 def ambiance(nom, d):
-    """'village' (oiseaux, fontaine au loin), 'fontaine_soir' (grillons, fontaine), 'cabine' (moteur du camion étouffé), 'feu', 'poste' et 'cuisine' (pièces calmes), sinon celles de son_toi."""
+    """'village' (oiseaux, fontaine au loin), 'fontaine_soir' (grillons, fontaine), 'cabine' (moteur du camion étouffé), 'feu', 'classe' (maternelle), 'poste' et 'cuisine' (pièces calmes), sinon celles de son_toi."""
     n = int(d * SR); t = _t(d)
     eau = lambda v: v * np.stack([_n(_bande(G.standard_normal(n), 500, 4200)) for _ in (0, 1)], 1) * (.8 + .2 * np.sin(2 * np.pi * .31 * t))[:, None]
     if nom == 'village': return ST.ambiance('aube', d)[:n] + eau(.06)
     if nom == 'fontaine_soir': return ST.ambiance('nuit', d)[:n] * .8 + eau(.05)
     if nom == 'cabine': return np.stack([_n(_bande(np.cumsum(G.standard_normal(n)), 35, 240))] * 2, 1) * .5
     if nom == 'feu': return np.stack([bruit('feu', d)[:n]] * 2, 1) * .8
+    if nom == 'classe':   # maternelle : oiseaux par la fenêtre, crayons et cubes posés sur les tables (aucune voix)
+        x = ST.ambiance('interieur', d)[:n] * .8 + ST.ambiance('aube', d)[:n] * .45
+        for q in np.arange(.4, max(.5, d - .6), .9): b = bruit(('toc', 'tic', 'bois')[int(G.integers(3))]) * float(.05 + .07 * G.random()); i = int((q + .5 * G.random()) * SR); b = np.asarray(b, float)[:max(0, n - i)]; b = b if b.ndim == 2 else np.stack([b * .8, b], 1); x[i:i + len(b)] += b
+        return x
     return ST.ambiance({'poste': 'interieur', 'cuisine': 'interieur'}.get(nom, nom), d)[:n]
 
 

@@ -96,7 +96,7 @@ def lire(txt):
 class Film:
     def __init__(self, fichier, roles, avance=.06):
         self.dossier = Path(fichier).resolve().parent; self.m = Temps(fichier); M = json.load(open(self.dossier / 'minutage.json')); self.n0 = M.get('premiere', 0); self.RO = roles; self.av = avance; self.D = self.m.D; self.fps = self.m.FPS
-        self.decors, self.plans, self.groupes, self.P, self.secousses, self.teintes = {}, [], {}, {}, {}, {}
+        self.decors, self.plans, self.groupes, self.P, self.secousses, self.teintes = {}, [], {}, {}, {}, {}; self.inserts = []
 
     # ------------------------------------------------ temps
     def t(self, q, avance=0.0):
@@ -113,6 +113,10 @@ class Film:
     def teinte(self, dec, nom, cles):
         """La tête change de couleur : cles = [(instant, 'red' | 'pink' | 'pale' | 'green' | 'violet', force 0 à 1)…]."""
         self.teintes[(dec, nom)] = cles
+
+    def insert(self, nom, a, b, fond=None):
+        """Mains géantes de inserts_toi.js (chN/inserts/<nom>.json) entre deux instants, sur l'image floutée du plan en cours (ou de l'instant « fond », alors tenu : rien n'y bouge)."""
+        self.inserts.append((nom, a, b, fond))
 
     def groupe(self, nom, membres, lettres=None): self.groupes[nom] = list(membres)
 
@@ -322,5 +326,17 @@ class Film:
             plans.append(p); a, b = int(t0 * fps + 1e-6) + 1, int((self.FIN[n] - 1e-4) * fps) + 1; v = rendus.setdefault(s, [])
             if v and a <= v[-1][1] + 1: v[-1][1] = max(b, v[-1][1])
             else: v.append([a, b])
+        for q, a, b, fond in self.inserts:   # le plan couvert est coupé en deux, le gros plan de main passe au milieu
+            im = lambda t: round((self.t(t) - self.av) * fps) / fps
+            a, b = im(a), im(b); u = 0.; out = []; assert (self.dossier / f'inserts/{q}.json').exists(), q
+            for p in plans:
+                v = u + p['duree']; x, y = max(a, u), min(b, v)
+                if y - x < .02: out.append(p)
+                else:
+                    if x - u > .02: out.append({**p, 'duree': round(x - u, 5)})
+                    if abs(x - a) < .02: de = p['de'] + x - u; out.append({'src': p['src'], 'de': round(de, 5), 'duree': round(b - a, 5), 'insert': 'rendus/inserts/' + q, 'flou': 26, **({'src': 'rendus/' + max((z for z in self.PLANS if z[0] <= im(fond) + 1e-6), key=lambda z: z[0])[1], 'de': round(im(fond), 5), 'fige': True} if fond else {})})
+                    if v - y > .02: out.append({**p, 'de': round(p['de'] + y - u, 5), 'duree': round(v - y, 5)})
+                u = v
+            plans = out
         json.dump({'fps': fps, 'taille': [1920, 1080], 'finition': {'halo': .05, 'sat': 1.08, 'contraste': .12, 'net': .4}, 'plans': plans, 'habillage': []}, open(self.dossier / 'montage.json', 'w'), ensure_ascii=False, indent=1)
         print(json.dumps({'name': nom, 'dossier': str(self.dossier.relative_to(ICI.parents[1])), 'rendus': rendus, 'chunks': 20, 'montage': 'montage.json', 'ech': 5, 'debruit': 'FAST'}))
