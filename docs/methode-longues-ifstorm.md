@@ -711,7 +711,14 @@ Remplace « une miniature par langue » (30/12). La même image sert en françai
 4. Sur une vidéo publiée : d'abord l'accord de Bryan, puis `.github/miniature_longue.json`, et retirer les miniatures par langue dans Studio
    (Langues > langue > Miniature > Supprimer), sinon elles restent affichées à la place de la nouvelle.
 
-Modèles : `assets/miniatures/peur_unique.jpg`, `assets/miniatures/defauts_unique.jpg`, `assets/miniatures/mamie.jpg` (planche de référence `mamie_reference.jpg` : deux de nos miniatures pour le style, deux images de la vidéo pour les persos).
+Modèle : `assets/miniatures/mamie.jpg` (2e version du 31/12). La 1re avait été jugée par Bryan « vraiment moins bien que celle de TOI ».
+
+**Ce qui faisait la différence avec TOI (9 de ses miniatures, 7 à 46 M de vues, regardées en grand) :**
+- Références données à ChatGPT : QUATRE vraies miniatures de TOI pour le style, jamais les nôtres (elles donnaient un dessin « autocollant », plat, visages d'émoji) + une planche de nos persos et du vrai lieu (`mamie_persos.jpg`).
+- Un vrai lieu de jour, complet et détaillé (façade, fleurs, ciel, ombres du soleil), pas un fond bleu flou. Remplace le conseil « décor flou et sombre » du §27 point 5.
+- Des corps entiers en plein mouvement (il plonge, il court, une semelle vers nous), pas deux bustes face à face.
+- Une seule action qui raconte tout, et un contraste : l'un sait et panique, l'autre ne sait rien et sourit.
+- Demander dans l'ordre : dessin, persos, scène ; puis UNE correction de jeu ; puis UNE retouche de détail en écrivant « garde tout identique ».
 
 ## 27. Ce que disent les 30 dernières vidéos de TOI et leurs commentaires (30/12)
 
