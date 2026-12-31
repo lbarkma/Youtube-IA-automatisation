@@ -70,8 +70,8 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "mamie": "a",
-    "hero": "b"
+    "hero": "a",
+    "mamie": "b"
    },
    "lines": [
     {
@@ -98,8 +98,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "leo3": "a",
-    "maitresse": "b"
+    "hero": "a",
+    "leo3": "b",
+    "maitresse": "c"
    },
    "lines": [
     {
@@ -167,8 +168,9 @@
   {
    "set": "plaza_night_real",
    "cast": {
-    "maitresse": "a",
-    "papa": "b"
+    "hero": "a",
+    "maitresse": "b",
+    "papa": "c"
    },
    "lines": [
     {

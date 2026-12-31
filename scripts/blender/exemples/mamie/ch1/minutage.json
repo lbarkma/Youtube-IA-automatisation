@@ -1,0 +1,1309 @@
+{
+ "duration": 75.729,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Et si tu voyais combien de FOIS tu reverras ta MAMIE ?",
+   "start": 0.0,
+   "end": 3.176,
+   "words": [
+    {
+     "word": "Et",
+     "start": 0.0,
+     "end": 0.166
+    },
+    {
+     "word": "si",
+     "start": 0.166,
+     "end": 0.332
+    },
+    {
+     "word": "tu",
+     "start": 0.332,
+     "end": 0.498
+    },
+    {
+     "word": "voyais",
+     "start": 0.498,
+     "end": 0.922
+    },
+    {
+     "word": "combien",
+     "start": 0.922,
+     "end": 1.416
+    },
+    {
+     "word": "de",
+     "start": 1.416,
+     "end": 1.557
+    },
+    {
+     "word": "FOIS",
+     "start": 1.557,
+     "end": 1.842
+    },
+    {
+     "word": "tu",
+     "start": 1.842,
+     "end": 1.984
+    },
+    {
+     "word": "reverras",
+     "start": 1.984,
+     "end": 2.554
+    },
+    {
+     "word": "ta",
+     "start": 2.554,
+     "end": 2.709
+    },
+    {
+     "word": "MAMIE ?",
+     "start": 2.709,
+     "end": 3.099
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Moi, je le vois. C'est écrit au-dessus de sa tête… et il reste 3.",
+   "start": 3.286,
+   "end": 7.11,
+   "words": [
+    {
+     "word": "Moi,",
+     "start": 3.286,
+     "end": 3.6
+    },
+    {
+     "word": "je",
+     "start": 3.6,
+     "end": 3.757
+    },
+    {
+     "word": "le",
+     "start": 3.757,
+     "end": 3.913
+    },
+    {
+     "word": "vois.",
+     "start": 3.913,
+     "end": 4.268
+    },
+    {
+     "word": "C'est",
+     "start": 4.268,
+     "end": 4.624
+    },
+    {
+     "word": "écrit",
+     "start": 4.624,
+     "end": 4.979
+    },
+    {
+     "word": "au-dessus",
+     "start": 4.979,
+     "end": 5.63
+    },
+    {
+     "word": "de",
+     "start": 5.63,
+     "end": 5.774
+    },
+    {
+     "word": "sa",
+     "start": 5.774,
+     "end": 5.919
+    },
+    {
+     "word": "tête…",
+     "start": 5.919,
+     "end": 6.302
+    },
+    {
+     "word": "et",
+     "start": 6.302,
+     "end": 6.455
+    },
+    {
+     "word": "il",
+     "start": 6.455,
+     "end": 6.609
+    },
+    {
+     "word": "reste",
+     "start": 6.609,
+     "end": 6.967
+    },
+    {
+     "word": "3.",
+     "start": 6.967,
+     "end": 7.11
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Mange, ça refroidit.",
+   "start": 7.22,
+   "end": 8.396,
+   "words": [
+    {
+     "word": "Mange,",
+     "start": 7.22,
+     "end": 7.612
+    },
+    {
+     "word": "ça",
+     "start": 7.612,
+     "end": 7.743
+    },
+    {
+     "word": "refroidit.",
+     "start": 7.743,
+     "end": 8.396
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Moi, c'est Léo, et ces chiffres, je les vois depuis que je suis né. Au début, je ne pouvais pas demander à quoi ils servaient, parce que je ne savais pas parler.",
+   "start": 8.506,
+   "end": 17.977,
+   "words": [
+    {
+     "word": "Moi,",
+     "start": 8.506,
+     "end": 8.796
+    },
+    {
+     "word": "c'est",
+     "start": 8.796,
+     "end": 9.158
+    },
+    {
+     "word": "Léo,",
+     "start": 9.158,
+     "end": 9.447
+    },
+    {
+     "word": "et",
+     "start": 9.447,
+     "end": 9.591
+    },
+    {
+     "word": "ces",
+     "start": 9.591,
+     "end": 9.806
+    },
+    {
+     "word": "chiffres,",
+     "start": 9.806,
+     "end": 10.451
+    },
+    {
+     "word": "je",
+     "start": 10.451,
+     "end": 10.604
+    },
+    {
+     "word": "les",
+     "start": 10.604,
+     "end": 10.834
+    },
+    {
+     "word": "vois",
+     "start": 10.834,
+     "end": 11.141
+    },
+    {
+     "word": "depuis",
+     "start": 11.141,
+     "end": 11.585
+    },
+    {
+     "word": "que",
+     "start": 11.585,
+     "end": 11.808
+    },
+    {
+     "word": "je",
+     "start": 11.808,
+     "end": 11.956
+    },
+    {
+     "word": "suis",
+     "start": 11.956,
+     "end": 12.263
+    },
+    {
+     "word": "né.",
+     "start": 12.263,
+     "end": 12.493
+    },
+    {
+     "word": "Au",
+     "start": 12.493,
+     "end": 12.646
+    },
+    {
+     "word": "début,",
+     "start": 12.646,
+     "end": 13.097
+    },
+    {
+     "word": "je",
+     "start": 13.097,
+     "end": 13.248
+    },
+    {
+     "word": "ne",
+     "start": 13.248,
+     "end": 13.399
+    },
+    {
+     "word": "pouvais",
+     "start": 13.399,
+     "end": 13.886
+    },
+    {
+     "word": "pas",
+     "start": 13.886,
+     "end": 14.095
+    },
+    {
+     "word": "demander",
+     "start": 14.095,
+     "end": 14.653
+    },
+    {
+     "word": "à",
+     "start": 14.653,
+     "end": 14.731
+    },
+    {
+     "word": "quoi",
+     "start": 14.731,
+     "end": 15.045
+    },
+    {
+     "word": "ils",
+     "start": 15.045,
+     "end": 15.28
+    },
+    {
+     "word": "servaient,",
+     "start": 15.28,
+     "end": 15.977
+    },
+    {
+     "word": "parce",
+     "start": 15.977,
+     "end": 16.325
+    },
+    {
+     "word": "que",
+     "start": 16.325,
+     "end": 16.534
+    },
+    {
+     "word": "je",
+     "start": 16.534,
+     "end": 16.685
+    },
+    {
+     "word": "ne",
+     "start": 16.685,
+     "end": 16.836
+    },
+    {
+     "word": "savais",
+     "start": 16.836,
+     "end": 17.287
+    },
+    {
+     "word": "pas",
+     "start": 17.287,
+     "end": 17.494
+    },
+    {
+     "word": "parler.",
+     "start": 17.494,
+     "end": 17.977
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors le jour de ma rentrée en maternelle, j'ai levé le doigt.",
+   "start": 18.087,
+   "end": 21.734,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 18.087,
+     "end": 18.452
+    },
+    {
+     "word": "le",
+     "start": 18.452,
+     "end": 18.598
+    },
+    {
+     "word": "jour",
+     "start": 18.598,
+     "end": 18.891
+    },
+    {
+     "word": "de",
+     "start": 18.891,
+     "end": 19.037
+    },
+    {
+     "word": "ma",
+     "start": 19.037,
+     "end": 19.183
+    },
+    {
+     "word": "rentrée",
+     "start": 19.183,
+     "end": 19.694
+    },
+    {
+     "word": "en",
+     "start": 19.694,
+     "end": 19.832
+    },
+    {
+     "word": "maternelle,",
+     "start": 19.832,
+     "end": 20.592
+    },
+    {
+     "word": "j'ai",
+     "start": 20.592,
+     "end": 20.869
+    },
+    {
+     "word": "levé",
+     "start": 20.869,
+     "end": 21.157
+    },
+    {
+     "word": "le",
+     "start": 21.157,
+     "end": 21.301
+    },
+    {
+     "word": "doigt.",
+     "start": 21.301,
+     "end": 21.734
+    }
+   ]
+  },
+  {
+   "who": "leo3",
+   "text": "Maîtresse, c'est quoi, les chiffres au-dessus de ta tête ?",
+   "start": 21.844,
+   "end": 25.256,
+   "words": [
+    {
+     "word": "Maîtresse,",
+     "start": 21.844,
+     "end": 22.526
+    },
+    {
+     "word": "c'est",
+     "start": 22.526,
+     "end": 22.868
+    },
+    {
+     "word": "quoi,",
+     "start": 22.868,
+     "end": 23.209
+    },
+    {
+     "word": "les",
+     "start": 23.209,
+     "end": 23.413
+    },
+    {
+     "word": "chiffres",
+     "start": 23.413,
+     "end": 23.959
+    },
+    {
+     "word": "au-dessus",
+     "start": 23.959,
+     "end": 24.573
+    },
+    {
+     "word": "de",
+     "start": 24.573,
+     "end": 24.729
+    },
+    {
+     "word": "ta",
+     "start": 24.729,
+     "end": 24.884
+    },
+    {
+     "word": "tête ?",
+     "start": 24.884,
+     "end": 25.194
+    }
+   ]
+  },
+  {
+   "who": "maitresse",
+   "text": "Quels chiffres, Léo ?",
+   "start": 25.366,
+   "end": 26.601,
+   "words": [
+    {
+     "word": "Quels",
+     "start": 25.366,
+     "end": 25.711
+    },
+    {
+     "word": "chiffres,",
+     "start": 25.711,
+     "end": 26.332
+    },
+    {
+     "word": "Léo ?",
+     "start": 26.332,
+     "end": 26.539
+    }
+   ]
+  },
+  {
+   "who": "leo3",
+   "text": "Là. Un bâton, un escargot et un rond.",
+   "start": 26.711,
+   "end": 28.888,
+   "words": [
+    {
+     "word": "Là.",
+     "start": 26.711,
+     "end": 26.932
+    },
+    {
+     "word": "Un",
+     "start": 26.932,
+     "end": 27.079
+    },
+    {
+     "word": "bâton,",
+     "start": 27.079,
+     "end": 27.52
+    },
+    {
+     "word": "un",
+     "start": 27.52,
+     "end": 27.665
+    },
+    {
+     "word": "escargot",
+     "start": 27.665,
+     "end": 28.245
+    },
+    {
+     "word": "et",
+     "start": 28.245,
+     "end": 28.39
+    },
+    {
+     "word": "un",
+     "start": 28.39,
+     "end": 28.532
+    },
+    {
+     "word": "rond.",
+     "start": 28.532,
+     "end": 28.888
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "La maîtresse a regardé le plafond. Et derrière moi, toute la classe s'est mise en file, parce que tout le monde voulait savoir le sien.",
+   "start": 28.998,
+   "end": 36.939,
+   "words": [
+    {
+     "word": "La",
+     "start": 28.998,
+     "end": 29.143
+    },
+    {
+     "word": "maîtresse",
+     "start": 29.143,
+     "end": 29.8
+    },
+    {
+     "word": "a",
+     "start": 29.8,
+     "end": 29.873
+    },
+    {
+     "word": "regardé",
+     "start": 29.873,
+     "end": 30.362
+    },
+    {
+     "word": "le",
+     "start": 30.362,
+     "end": 30.502
+    },
+    {
+     "word": "plafond.",
+     "start": 30.502,
+     "end": 31.061
+    },
+    {
+     "word": "Et",
+     "start": 31.061,
+     "end": 31.204
+    },
+    {
+     "word": "derrière",
+     "start": 31.204,
+     "end": 31.776
+    },
+    {
+     "word": "moi,",
+     "start": 31.776,
+     "end": 32.061
+    },
+    {
+     "word": "toute",
+     "start": 32.061,
+     "end": 32.422
+    },
+    {
+     "word": "la",
+     "start": 32.422,
+     "end": 32.567
+    },
+    {
+     "word": "classe",
+     "start": 32.567,
+     "end": 32.999
+    },
+    {
+     "word": "s'est",
+     "start": 32.999,
+     "end": 33.369
+    },
+    {
+     "word": "mise",
+     "start": 33.369,
+     "end": 33.664
+    },
+    {
+     "word": "en",
+     "start": 33.664,
+     "end": 33.812
+    },
+    {
+     "word": "file,",
+     "start": 33.812,
+     "end": 34.173
+    },
+    {
+     "word": "parce",
+     "start": 34.173,
+     "end": 34.534
+    },
+    {
+     "word": "que",
+     "start": 34.534,
+     "end": 34.75
+    },
+    {
+     "word": "tout",
+     "start": 34.75,
+     "end": 35.046
+    },
+    {
+     "word": "le",
+     "start": 35.046,
+     "end": 35.194
+    },
+    {
+     "word": "monde",
+     "start": 35.194,
+     "end": 35.563
+    },
+    {
+     "word": "voulait",
+     "start": 35.563,
+     "end": 36.059
+    },
+    {
+     "word": "savoir",
+     "start": 36.059,
+     "end": 36.484
+    },
+    {
+     "word": "le",
+     "start": 36.484,
+     "end": 36.626
+    },
+    {
+     "word": "sien.",
+     "start": 36.626,
+     "end": 36.939
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je les ai dessinés au tableau. Il y avait un petit avec un chiffre tellement long que j'ai dû finir sur le mur. Il s'appelait Karim, et il a décidé qu'on était meilleurs amis.",
+   "start": 37.049,
+   "end": 47.343,
+   "words": [
+    {
+     "word": "Je",
+     "start": 37.049,
+     "end": 37.21
+    },
+    {
+     "word": "les",
+     "start": 37.21,
+     "end": 37.452
+    },
+    {
+     "word": "ai",
+     "start": 37.452,
+     "end": 37.614
+    },
+    {
+     "word": "dessinés",
+     "start": 37.614,
+     "end": 38.172
+    },
+    {
+     "word": "au",
+     "start": 38.172,
+     "end": 38.311
+    },
+    {
+     "word": "tableau.",
+     "start": 38.311,
+     "end": 38.869
+    },
+    {
+     "word": "Il",
+     "start": 38.869,
+     "end": 39.026
+    },
+    {
+     "word": "y",
+     "start": 39.026,
+     "end": 39.104
+    },
+    {
+     "word": "avait",
+     "start": 39.104,
+     "end": 39.497
+    },
+    {
+     "word": "un",
+     "start": 39.497,
+     "end": 39.645
+    },
+    {
+     "word": "petit",
+     "start": 39.645,
+     "end": 40.016
+    },
+    {
+     "word": "avec",
+     "start": 40.016,
+     "end": 40.313
+    },
+    {
+     "word": "un",
+     "start": 40.313,
+     "end": 40.452
+    },
+    {
+     "word": "chiffre",
+     "start": 40.452,
+     "end": 40.94
+    },
+    {
+     "word": "tellement",
+     "start": 40.94,
+     "end": 41.568
+    },
+    {
+     "word": "long",
+     "start": 41.568,
+     "end": 41.865
+    },
+    {
+     "word": "que",
+     "start": 41.865,
+     "end": 42.087
+    },
+    {
+     "word": "j'ai",
+     "start": 42.087,
+     "end": 42.384
+    },
+    {
+     "word": "dû",
+     "start": 42.384,
+     "end": 42.535
+    },
+    {
+     "word": "finir",
+     "start": 42.535,
+     "end": 42.911
+    },
+    {
+     "word": "sur",
+     "start": 42.911,
+     "end": 43.137
+    },
+    {
+     "word": "le",
+     "start": 43.137,
+     "end": 43.294
+    },
+    {
+     "word": "mur.",
+     "start": 43.294,
+     "end": 43.608
+    },
+    {
+     "word": "Il",
+     "start": 43.608,
+     "end": 43.765
+    },
+    {
+     "word": "s'appelait",
+     "start": 43.765,
+     "end": 44.462
+    },
+    {
+     "word": "Karim,",
+     "start": 44.462,
+     "end": 44.881
+    },
+    {
+     "word": "et",
+     "start": 44.881,
+     "end": 45.02
+    },
+    {
+     "word": "il",
+     "start": 45.02,
+     "end": 45.174
+    },
+    {
+     "word": "a",
+     "start": 45.174,
+     "end": 45.251
+    },
+    {
+     "word": "décidé",
+     "start": 45.251,
+     "end": 45.711
+    },
+    {
+     "word": "qu'on",
+     "start": 45.711,
+     "end": 46.058
+    },
+    {
+     "word": "était",
+     "start": 46.058,
+     "end": 46.405
+    },
+    {
+     "word": "meilleurs",
+     "start": 46.405,
+     "end": 47.029
+    },
+    {
+     "word": "amis.",
+     "start": 47.029,
+     "end": 47.343
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Enzo, lui, il avait juste un bâton, tout seul. Il a pleuré, parce que c'était pas juste. Et le lendemain, Enzo n'est pas revenu à l'école.",
+   "start": 47.453,
+   "end": 55.57,
+   "words": [
+    {
+     "word": "Enzo,",
+     "start": 47.453,
+     "end": 47.822
+    },
+    {
+     "word": "lui,",
+     "start": 47.822,
+     "end": 48.117
+    },
+    {
+     "word": "il",
+     "start": 48.117,
+     "end": 48.265
+    },
+    {
+     "word": "avait",
+     "start": 48.265,
+     "end": 48.629
+    },
+    {
+     "word": "juste",
+     "start": 48.629,
+     "end": 48.993
+    },
+    {
+     "word": "un",
+     "start": 48.993,
+     "end": 49.139
+    },
+    {
+     "word": "bâton,",
+     "start": 49.139,
+     "end": 49.563
+    },
+    {
+     "word": "tout",
+     "start": 49.563,
+     "end": 49.846
+    },
+    {
+     "word": "seul.",
+     "start": 49.846,
+     "end": 50.2
+    },
+    {
+     "word": "Il",
+     "start": 50.2,
+     "end": 50.35
+    },
+    {
+     "word": "a",
+     "start": 50.35,
+     "end": 50.425
+    },
+    {
+     "word": "pleuré,",
+     "start": 50.425,
+     "end": 50.95
+    },
+    {
+     "word": "parce",
+     "start": 50.95,
+     "end": 51.304
+    },
+    {
+     "word": "que",
+     "start": 51.304,
+     "end": 51.516
+    },
+    {
+     "word": "c'était",
+     "start": 51.516,
+     "end": 52.011
+    },
+    {
+     "word": "pas",
+     "start": 52.011,
+     "end": 52.233
+    },
+    {
+     "word": "juste.",
+     "start": 52.233,
+     "end": 52.675
+    },
+    {
+     "word": "Et",
+     "start": 52.675,
+     "end": 52.823
+    },
+    {
+     "word": "le",
+     "start": 52.823,
+     "end": 52.963
+    },
+    {
+     "word": "lendemain,",
+     "start": 52.963,
+     "end": 53.666
+    },
+    {
+     "word": "Enzo",
+     "start": 53.666,
+     "end": 53.947
+    },
+    {
+     "word": "n'est",
+     "start": 53.947,
+     "end": 54.304
+    },
+    {
+     "word": "pas",
+     "start": 54.304,
+     "end": 54.518
+    },
+    {
+     "word": "revenu",
+     "start": 54.518,
+     "end": 54.946
+    },
+    {
+     "word": "à",
+     "start": 54.946,
+     "end": 55.015
+    },
+    {
+     "word": "l'école.",
+     "start": 55.015,
+     "end": 55.57
+    }
+   ]
+  },
+  {
+   "who": "maitresse",
+   "text": "Enzo a déménagé, les enfants. Il a une nouvelle école !",
+   "start": 55.68,
+   "end": 58.916,
+   "words": [
+    {
+     "word": "Enzo",
+     "start": 55.68,
+     "end": 55.965
+    },
+    {
+     "word": "a",
+     "start": 55.965,
+     "end": 56.036
+    },
+    {
+     "word": "déménagé,",
+     "start": 56.036,
+     "end": 56.676
+    },
+    {
+     "word": "les",
+     "start": 56.676,
+     "end": 56.891
+    },
+    {
+     "word": "enfants.",
+     "start": 56.891,
+     "end": 57.466
+    },
+    {
+     "word": "Il",
+     "start": 57.466,
+     "end": 57.609
+    },
+    {
+     "word": "a",
+     "start": 57.609,
+     "end": 57.682
+    },
+    {
+     "word": "une",
+     "start": 57.682,
+     "end": 57.9
+    },
+    {
+     "word": "nouvelle",
+     "start": 57.9,
+     "end": 58.48
+    },
+    {
+     "word": "école !",
+     "start": 58.48,
+     "end": 58.843
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Personne n'a fait le rapprochement avec son petit bâton. Même pas moi.",
+   "start": 59.026,
+   "end": 63.143,
+   "words": [
+    {
+     "word": "Personne",
+     "start": 59.026,
+     "end": 59.583
+    },
+    {
+     "word": "n'a",
+     "start": 59.583,
+     "end": 59.792
+    },
+    {
+     "word": "fait",
+     "start": 59.792,
+     "end": 60.071
+    },
+    {
+     "word": "le",
+     "start": 60.071,
+     "end": 60.206
+    },
+    {
+     "word": "rapprochement",
+     "start": 60.206,
+     "end": 61.089
+    },
+    {
+     "word": "avec",
+     "start": 61.089,
+     "end": 61.361
+    },
+    {
+     "word": "son",
+     "start": 61.361,
+     "end": 61.572
+    },
+    {
+     "word": "petit",
+     "start": 61.572,
+     "end": 61.923
+    },
+    {
+     "word": "bâton.",
+     "start": 61.923,
+     "end": 62.344
+    },
+    {
+     "word": "Même",
+     "start": 62.344,
+     "end": 62.635
+    },
+    {
+     "word": "pas",
+     "start": 62.635,
+     "end": 62.853
+    },
+    {
+     "word": "moi.",
+     "start": 62.853,
+     "end": 63.143
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Le soir, la maîtresse a convoqué mes parents. Comme il n'y avait que des petites chaises, ils avaient les genoux à la hauteur des oreilles.",
+   "start": 63.253,
+   "end": 71.43,
+   "words": [
+    {
+     "word": "Le",
+     "start": 63.253,
+     "end": 63.406
+    },
+    {
+     "word": "soir,",
+     "start": 63.406,
+     "end": 63.787
+    },
+    {
+     "word": "la",
+     "start": 63.787,
+     "end": 63.94
+    },
+    {
+     "word": "maîtresse",
+     "start": 63.94,
+     "end": 64.564
+    },
+    {
+     "word": "a",
+     "start": 64.564,
+     "end": 64.633
+    },
+    {
+     "word": "convoqué",
+     "start": 64.633,
+     "end": 65.188
+    },
+    {
+     "word": "mes",
+     "start": 65.188,
+     "end": 65.399
+    },
+    {
+     "word": "parents.",
+     "start": 65.399,
+     "end": 65.961
+    },
+    {
+     "word": "Comme",
+     "start": 65.961,
+     "end": 66.312
+    },
+    {
+     "word": "il",
+     "start": 66.312,
+     "end": 66.462
+    },
+    {
+     "word": "n'y",
+     "start": 66.462,
+     "end": 66.686
+    },
+    {
+     "word": "avait",
+     "start": 66.686,
+     "end": 67.061
+    },
+    {
+     "word": "que",
+     "start": 67.061,
+     "end": 67.277
+    },
+    {
+     "word": "des",
+     "start": 67.277,
+     "end": 67.493
+    },
+    {
+     "word": "petites",
+     "start": 67.493,
+     "end": 67.997
+    },
+    {
+     "word": "chaises,",
+     "start": 67.997,
+     "end": 68.552
+    },
+    {
+     "word": "ils",
+     "start": 68.552,
+     "end": 68.76
+    },
+    {
+     "word": "avaient",
+     "start": 68.76,
+     "end": 69.245
+    },
+    {
+     "word": "les",
+     "start": 69.245,
+     "end": 69.47
+    },
+    {
+     "word": "genoux",
+     "start": 69.47,
+     "end": 69.919
+    },
+    {
+     "word": "à",
+     "start": 69.919,
+     "end": 69.994
+    },
+    {
+     "word": "la",
+     "start": 69.994,
+     "end": 70.14
+    },
+    {
+     "word": "hauteur",
+     "start": 70.14,
+     "end": 70.65
+    },
+    {
+     "word": "des",
+     "start": 70.65,
+     "end": 70.868
+    },
+    {
+     "word": "oreilles.",
+     "start": 70.868,
+     "end": 71.43
+    }
+   ]
+  },
+  {
+   "who": "maitresse",
+   "text": "Il voit des chiffres au-dessus des gens.",
+   "start": 71.54,
+   "end": 73.893,
+   "words": [
+    {
+     "word": "Il",
+     "start": 71.54,
+     "end": 71.691
+    },
+    {
+     "word": "voit",
+     "start": 71.691,
+     "end": 71.994
+    },
+    {
+     "word": "des",
+     "start": 71.994,
+     "end": 72.221
+    },
+    {
+     "word": "chiffres",
+     "start": 72.221,
+     "end": 72.766
+    },
+    {
+     "word": "au-dessus",
+     "start": 72.766,
+     "end": 73.379
+    },
+    {
+     "word": "des",
+     "start": 73.379,
+     "end": 73.583
+    },
+    {
+     "word": "gens.",
+     "start": 73.583,
+     "end": 73.893
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "Et… il compte bien ?",
+   "start": 74.003,
+   "end": 75.179,
+   "words": [
+    {
+     "word": "Et…",
+     "start": 74.003,
+     "end": 74.222
+    },
+    {
+     "word": "il",
+     "start": 74.222,
+     "end": 74.369
+    },
+    {
+     "word": "compte",
+     "start": 74.369,
+     "end": 74.808
+    },
+    {
+     "word": "bien ?",
+     "start": 74.808,
+     "end": 75.105
+    }
+   ]
+  }
+ ],
+ "premiere": 0
+}

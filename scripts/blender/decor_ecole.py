@@ -95,6 +95,20 @@ def craie(nom, texte, x, z, h=.36, coul='#ffffff', graine=1, y=None, tourne=0):
 
 
 # ---------------------------------------------------------------- mobilier
+def dessin_craie(nom, x, z, h=.62):
+    """Le dessin de la maîtresse à la craie : une maison, une flèche, un camion de déménagement."""
+    os.makedirs(DV.TMP, exist_ok=True); p = f'{DV.TMP}/craie_maison.png'; g = np.random.default_rng(4); W, Hh = 1500, 620; im = Image.new('RGBA', (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    def tr(P, c, w=15, ferme=False):
+        P = P + P[:1] if ferme else P
+        for (a, b), (e, f) in zip(P, P[1:]):
+            n = max(2, int(math.hypot(e - a, f - b) / 9)); Q = [(a + (e - a) * k / n + g.normal(0, 1.6), b + (f - b) * k / n + g.normal(0, 1.6)) for k in range(n + 1)]; d.line(Q, fill=c, width=w, joint='curve'); [d.ellipse([q[0] - w / 2, q[1] - w / 2, q[0] + w / 2, q[1] + w / 2], fill=c) for q in Q]
+    rond = lambda x, y, r: [(x + r * math.cos(q), y + r * math.sin(q)) for q in np.linspace(0, 6.28, 22)]; B, J, R_, V, C = '#ffffff', '#ffd23a', '#ff8ab0', '#9be37a', '#8fd8ff'
+    tr([(60, 260), (60, 560), (440, 560), (440, 260)], B, 15, True); tr([(20, 270), (250, 60), (480, 270)], R_, 20); tr([(200, 560), (200, 400), (300, 400), (300, 560)], J); tr([(95, 320), (165, 320), (165, 390), (95, 390)], C, 12, True); tr([(335, 320), (405, 320), (405, 390), (335, 390)], C, 12, True); tr(rond(278, 485, 8), J, 8); tr([(360, 150), (360, 80), (400, 80), (400, 185)], B, 12)
+    tr([(560, 400), (760, 400)], J, 20); tr([(700, 340), (770, 400), (700, 460)], J, 20)
+    tr([(850, 200), (850, 500), (1220, 500), (1220, 200)], V, 16, True); tr([(1220, 300), (1340, 300), (1430, 400), (1430, 500), (1220, 500)], B, 16); tr([(1255, 330), (1325, 330), (1380, 395), (1255, 395)], C, 12, True); [tr(rond(x, 520, 46), B, 17) for x in (950, 1330)]; tr(rond(1035, 330, 52), J, 12); tr([(1018, 320), (1018, 322)], J, 14); tr([(1052, 320), (1052, 322)], J, 14); tr([(1010, 348), (1035, 362), (1060, 348)], J, 10)
+    im.save(p); return image(nom, p, h * W / Hh, h, (x, D - .0625, z), (R90, 0, 0), emit=.35)
+
+
 def petite_chaise(nom, pos, cap=0, coul='#e8503a'):
     av = noms(); m = uni(coul, .45); b = MP.matiere('planches', '#e8b878', .5, (0, 90, 0)); [cylindre('pc_p', (x, y, 0), .014, .018, SIEGE - .03, b, 12, .003) for x in (-.125, .125) for y in (-.12, .12)]; boite('pc_a', (-.155, -.15, SIEGE - .035), (.155, .15, SIEGE), m, .018); [cylindre('pc_m', (x, .135, SIEGE - .02), .014, .014, .27, b, 12, .003) for x in (-.125, .125)]; boite('pc_d', (-.15, .122, SIEGE + .12), (.15, .150, SIEGE + .26), m, .016); return groupe(nom, av, pos, cap)
 
@@ -138,7 +152,7 @@ def maternelle(sc, enzo='etiquette', soir=False, rentree=True):
     def nord():
         x0, x1, z0, z1 = -2.75, .95, .72, 1.98; boite('tb_c', (x0 - .09, D - .05, z0 - .09), (x1 + .09, D, z1 + .09), bo, .02); boite('tb', (x0, D - .058, z0), (x1, D - .045, z1), MP.matiere('crepi', '#2f7a5c', .5, varie=.10), 0); boite('tb_r', (x0 - .05, D - .16, z0 - .10), (x1 + .05, D - .04, z0 - .06), bo, .01); [cylindre('tb_cr', (x0 + .3 + .16 * i, D - .10, z0 - .05), .013, .013, .08, uni(('#ffffff', '#ffd23a', '#ff8ab0', '#8fd8ff')[i % 4], .8), 10, .003, (1, .2, 0)) for i in range(6)]; boite('tb_e', (x1 - .55, D - .13, z0 - .06), (x1 - .37, D - .07, z0 - .01), uni('#e8503a', .8), .01)
         for i, c in enumerate('ABCDEFGHIJKLMNOPQ'): image('alp', affiche('alp_' + c, [(c, 190, 118)], 220, 230, VIFS[(i * 3) % 8], '#ffffff', '#ffffff'), .30, .314, (-4.2 + .36 * i, D - .012, 2.42 + .02 * (i % 2)), (R90, (.05, -.04, .02)[i % 3], 0), emit=.12)
-        boite('ho', (3.34, D - .06, 2.0), (3.36, D, 2.02), cr, 0); cylindre('hor', (3.95, D - .06, 1.98), .25, .25, .055, uni('#e8503a', .4), 44, .01, (0, -1, 0)); cylindre('hor_c', (3.95, D - .112, 1.98), .205, .205, .012, uni('#fffdf4', .5), 44, .002, (0, -1, 0)); h, m = ((8, 40) if not soir else (16, 45)); [tuyau('hor_a', [(3.95, D - .128, 1.98), (3.95 + l * math.sin(a), D - .128, 1.98 + l * math.cos(a))], e, uni(ENCRE, .4), 8) for a, l, e in ((2 * math.pi * (h + m / 60) / 12, .10, .012), (2 * math.pi * m / 60, .155, .009))]; [boule('hor_p', (3.95 + .175 * math.sin(q), D - .122, 1.98 + .175 * math.cos(q)), .009, uni(ENCRE, .4), seg=8) for q in np.arange(0, 6.2, math.pi / 6)]
+        cylindre('hor', (3.95, D - .06, 1.98), .25, .25, .055, uni('#e8503a', .4), 44, .01, (0, -1, 0)); cylindre('hor_c', (3.95, D - .112, 1.98), .205, .205, .012, uni('#fffdf4', .5), 44, .002, (0, -1, 0)); h, m = ((8, 40) if not soir else (16, 45)); [tuyau('hor_a', [(3.95, D - .128, 1.98), (3.95 + l * math.sin(a), D - .128, 1.98 + l * math.cos(a))], e, uni(ENCRE, .4), 8) for a, l, e in ((2 * math.pi * (h + m / 60) / 12, .10, .012), (2 * math.pi * m / 60, .155, .009))]; [boule('hor_p', (3.95 + .175 * math.sin(q), D - .122, 1.98 + .175 * math.cos(q)), .009, uni(ENCRE, .4), seg=8) for q in np.arange(0, 6.2, math.pi / 6)]
         if rentree: image('ren', affiche('rentree', [('BIENVENUE EN PETITE SECTION', 74, 62)], 1240, 128, '#fff6e2', '#e8503a', '#ffc62e'), 2.05, .21, (-.9, D - .014, 2.16), (R90, 0, 0), emit=.15)
         R['tableau'] = (-.9, D - .06, 1.35); R['mur_d'] = (1.75, D - .03, 1.30)
     X_ = D; _mur(0, nord)
@@ -179,7 +193,7 @@ def maternelle(sc, enzo='etiquette', soir=False, rentree=True):
     for y, dec in ((-1.7, 0), (1.5, 3)):
         G = [(-X + .1 + (2 * X - .2) * u, y, H - .12 - .20 * abs(math.sin(4 * math.pi * u))) for u in np.linspace(0, 1, 65)]; tuyau('gui', G, .006, uni('#fff6e2', .8)); [DV.quad('fan', [(q[0] - .10, y, q[2] - .005), (q[0] + .10, y, q[2] - .005), (q[0], y + .004, q[2] - .20)], uni(VIFS[(i + dec) % 8], .8)) for i, q in enumerate(G[1:-1:2])]
     [_suspension(x, y, H, VIFS[(3 * i + 2) % 8], 2.38, 1.6 if not soir else 4) for i, (x, y) in enumerate(((-2.3, .1), (2.3, .1)))]
-    R.update(maitresse=(-1.05, 2.95, 0), maitresse_d=(1.55, 2.75, 0), chaises=[(x, y, SIEGE) for x, y, a in P], file=[(1.2 - .10 * (i % 2) + .0 * i, 2.35 - .33 * i, 0) if i < 16 else (.6, -2.6 + .3 * i, 0) for i in range(18)], alphabet=(0, D, 2.4), porte_i=(3.4, -3.3, 0), bureau=(3.2, 2.7, 0)); return R
+    S = [(x, y, SIEGE) for x, y, a in P]; R.update(sieges=[p for i, p in enumerate(S) if i not in (5, 7, 16)], leo=S[7], karim=S[5], enzo=S[16], leo_t=(.55, 1.0, 0), maitresse=(-1.05, 2.95, 0), maitresse_d=(1.55, 2.75, 0), chaises=[(x, y, SIEGE) for x, y, a in P], file=[(1.2 - .10 * (i % 2) + .0 * i, 2.35 - .33 * i, 0) if i < 16 else (.6, -2.6 + .3 * i, 0) for i in range(18)], alphabet=(0, D, 2.4), porte_i=(3.4, -3.3, 0), bureau=(3.2, 2.7, 0)); return R
 
 
 def lumiere(sc, heure='jour'):
