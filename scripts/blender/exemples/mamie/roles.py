@@ -14,7 +14,7 @@ def bas(n): return {'opts': {**RP.BLANC, 'genoux': n}} if n else {}
 def coif(basse=False): return {'coiffe': {'type': 'gavroche', 'col': CASQUETTE, **({'bas': True} if basse else {})}}
 def hero(nom='hero', casquette=False, basse=False, gilet=False, noir=False, sac=False, sol=0, **k):
     """Léo à 22 ans. casquette (basse = visière sur les yeux) ; gilet = celui de Mamie sur son sweat ; noir = tout en noir avec un bonnet (la nuit de garde) ; sol = assis par terre."""
-    d = LEO.leo('adulte', nom, {**(coif(basse) if casquette or basse else {}), **({'cardigan': '#c8566a', 'top': VERT} if gilet else {}), **({'coiffe': {'type': 'bonnet', 'col': '#2a2840'}, 'topStyle': 'zip'} if noir else {}), **({'backpack': '#3f8ed0'} if sac else {})}, **({'haut': '#26243a'} if noir else {}), **k)
+    d = LEO.leo('adulte', nom, {**(coif(basse) if casquette or basse else {}), **({'cardigan': '#c8566a', 'top': VERT} if gilet else {}), **({'coiffe': {'type': 'bonnet', 'col': '#2a2840'}, 'topStyle': 'zip'} if noir else {}), **({'backpack': '#3f8ed0'} if sac else {})}, **({'haut': '#26243a'} if noir else {'haut': '#c8566a'} if gilet else {}), **k)
     if sol: d['opts'] = {**d['opts'], **TAILLEUR}
     return d
 def leo8(nom='leo8', casquette=False, basse=False, sol=0, **k):
@@ -22,13 +22,14 @@ def leo8(nom='leo8', casquette=False, basse=False, sol=0, **k):
     if sol: d['opts'] = {**d['opts'], **TAILLEUR}
     return d
 def leo3(nom='leo3', cartable=False, bebe=False, essai=False, **k): return LEO.leo('bebe' if bebe else 'petit', nom, {**({'puree': True} if bebe else {}), **({'bigGlasses': '#3a3f58'} if essai else {}), **({'backpack': '#e8503a'} if cartable else {})}, **k)
-def mamie(nom='mamie', jeune=False, paille=False, robe=False, manteau=False, deuil=False, sol=0, couvert=False, **k):
+def mamie(nom='mamie', jeune=False, paille=False, robe=False, manteau=False, deuil=False, sol=0, couvert=False, gants=False, chemise=False, **k):
     """paille = chapeau de paille ; robe = robe de chambre (la nuit) ; manteau = pour sortir ; deuil = gilet sombre ; sol = assise par terre."""
     c, t = ('#8a6ac8', '#f4e4ff') if robe else ('#3a4a7a', '#c8566a') if manteau else ('#3a3a50', '#5a5a70') if deuil else ('#c8566a', '#fff0e0')
-    return P(nom, c, {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, 'cardigan': c, 'top': t, **({'coiffe': {'type': 'paille'}} if paille else {})}, 5, {'hair': '#b8a8a0' if jeune else '#dcdce4'}, '#4a4a68', **({'opts': {**RP.BLANC, **TAILLEUR}} if sol else {}), **k)
+    if chemise: c = '#fff0e0'   # son gilet est sur les épaules de Léo
+    return P(nom, c, {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, **({'plainTop': True} if chemise else {'cardigan': c, 'top': t}), **({'coiffe': {'type': 'paille'}} if paille else {}), **({'gants': '#ffa23a'} if gants else {})}, 5, {'hair': '#b8a8a0' if jeune else '#dcdce4'}, '#4a4a68', **({'opts': {**RP.BLANC, **TAILLEUR}} if sol else {}), **k)
 def papi(nom='papi', bas=False, nu=False, **k): return P(nom, '#4a7ab0', {'topStyle': 'shirt', 'wrinkles': True, 'moustache': '#c8c8d0', **({} if nu else {'coiffe': {'type': 'gavroche', 'col': CASQUETTE, **({'bas': True} if bas else {})}})}, 9, {'hair': '#c8c8d0'}, '#6a5a4a', **k)
 def psy(nom='psy', **k): return P(nom, '#6a8a5a', {'glasses': True, 'mustache': '#8a6a4a', 'cardigan': '#6a8a5a', 'top': '#fff6e2'}, 51, {'hair': '#8a6a4a'}, '#5a5048', **k)
-def karim(nom='karim', cire=False, foot=False, casque=False, **k): return P(nom, '#ffc62e' if cire else '#3fa0e8' if foot else '#e8a23a', {'curls': True, **({'topStyle': 'sweater', 'stripe': '#ffffff'} if foot else {'plainTop': True} if cire else {'strings': '#fff6e2'})}, 63, {'hair': '#1e1a22'}, '#2f5a8a', **k)
+def karim(nom='karim', cire=False, foot=False, casque=False, sol=0, **k): return P(nom, '#ffc62e' if cire else '#3fa0e8' if foot else '#e8a23a', {'curls': True, **({'topStyle': 'sweater', 'stripe': '#ffffff'} if foot else {'plainTop': True} if cire else {'strings': '#fff6e2'})}, 63, {'hair': '#1e1a22'}, '#2f5a8a', **({'opts': {**RP.BLANC, **TAILLEUR}} if sol else {}), **k)
 def odette(nom='odette', paille=False, **k): return P(nom, '#3a8a9a', {'bun': True, 'glasses': True, 'wrinkles': True, 'lashes': True, 'cardigan': '#3a8a9a', 'top': '#fff0e0', **({'coiffe': {'type': 'paille'}} if paille else {})}, 5, {'hair': '#dcdce4'}, '#4a4a68', **k)
 def proprio(nom='proprio', **k): return P(nom, '#5a4a6a', {'tie': '#e8a23a', 'cardigan': '#5a4a6a', 'top': '#ffffff', 'wrinkles': True}, 71, {'hair': '#9a9aa8'}, '#4a3e58', **k)
 def pompier(nom='pompier', **k): return P(nom, '#2f3a6a', {'topStyle': 'zip', 'mustache': '#5a3a24', 'stripe': '#ffe04a'}, 77, {'hair': '#5a3a24'}, '#2a2f55', **k)

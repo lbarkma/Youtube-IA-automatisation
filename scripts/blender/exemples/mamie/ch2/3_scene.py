@@ -43,7 +43,7 @@ P('B', '20:Lui-0.1', pres('psy', 1.45, -4, v=.14, lens=35), leo3=None, psy='repo
 
 
 # ---------------------------------------------------------------- C : la voiture du mercredi
-def voiture(s, f): return dans_voiture(lieu(s, f, 'roule', f.fps, [(0, 0), (8, 60)], genre='bleue'))
+def voiture(s, f): return dans_voiture(lieu(s, f, 'roule', f.fps, [(0, 0), (8, 60)], genre='bleue'), enfant=('arriere',))
 
 
 f.decor('C', voiture)
@@ -92,7 +92,7 @@ P('E', '31:sûr-0.35', duo('mamie', 'leo3', 1.62, 0, v=-.04, lens=26), mamie='re
 
 
 # ---------------------------------------------------------------- G : le garage de Papi
-def garage(s, f): p = lieu(s, f, 'garage'); return {**p, 'vol': p['siege'], 'cot': p['passager']}
+def garage(s, f): p = dans_voiture(lieu(s, f, 'garage'), enfant=('siege',)); return {**p, 'vol': p['siege'], 'cot': p['passager']}
 
 
 f.decor('G', garage, cast={'papi': dict(bas=True)})
@@ -112,9 +112,9 @@ def portail(s, f):
 f.decor('H', portail, cast={'papi_n': dict(nu=True), 'leo8_b': dict(basse=True), 'leo8_c': dict(casquette=True), 'papi': dict(bas=True)})
 P('H', 33, va((1.35, -10.4, 1.75), (1.15, -9.9, 1.70), (.85, -5.6, 1.45), 27), papi='repos|repos /calm ~accroupi @pa >leo8', leo8='repos /smile @le >papi')
 P('H', '33:Pas-0.1', pres('papi', 1.35, 12, v=.0, lens=35), leo8=None, papi='repos /calm ~accroupi @pa >haut_l')
-P('H', '33:Un#1-0.1', epaule('papi', 'leo8', -1, recul=1.3, ecart=1.05, h=.14, lens=32), papi='repos /calm ~accroupi @pa >leo8', leo8='repos /think @le >papi')
+P('H', '33:Un#1-0.1', epaule('papi', 'leo8', 1, recul=1.5, ecart=1.0, h=.0, lens=27, av=.6), papi='repos /calm ~accroupi @pa >leo8', leo8='repos /think @le >papi')
 P('H', '33:long-0.2', duo('papi', 'leo8', 2.2, 0, v=.02, lens=31), papi='repos /triste ~accroupi @pa >haut_l', leo8='repos|gratte /neutral @le >papi')
-P('H', 34, pres('papi_n', 1.45, 8, v=.0, lens=34), papi=None, leo8=None, papi_n='gobelet|repos /smile +gavroche|- ~accroupi @pa >leo8')
+P('H', 34, pres('papi_n', 1.75, 8, v=-.16, lens=32), papi=None, leo8=None, papi_n='gobelet|repos /smile +gavroche|- ~accroupi @pa >leo8')
 P('H', '34:plus-0.1', duo('papi_n', 'leo8_b', 2.1, 0, v=.02, lens=32), papi_n='repos|tend /smile +- ~accroupi @pa >leo8_b', leo8_b='repos /shock ~choc @le >cam')
 P('H', 35, pres('leo8_b', 1.20, -4, v=.04, lens=35), papi_n=None, leo8_b='tend|tend /talk ~choc @le >cam')
 P('H', 36, pres('papi_n', 1.25, 10, v=-.02, lens=36), leo8_b=None, papi_n='repos|coeur /smile ~accroupi @pa >leo8_b ; [36:pour] repos|repos /triste')
@@ -124,7 +124,7 @@ P('H', '37:Et-0.1', va((6.4, -8.6, 1.45), (6.1, -8.4, 1.42), (3.6, -6.35, 1.05),
 P('H', '37:dessus-0.15', pres('papi_n', 2.0, 0, v=.26, lens=32), leo8_c=None, papi_n='repos|salut /smile ~droit @portail_h >cam')
 P('H', 38, pres('leo8_c', 1.35, 6, v=.08, lens=34), papi_n=None, leo8_c='repos|pointe /laugh ~saute @loin >g')
 P('H', 39, pres('papi_n', 1.85, 0, v=.26, lens=33), leo8_c=None, papi_n='repos|bras_haut /smile ~droit @portail_h >cam')
-P('H', '39:tout-0.1', va((4.9, -8.7, 1.55), (5.2, -8.5, 1.55), (1.0, -5.9, 1.45), 30), leo8_c='repos|salut /smile @(4.4,-7.0)->(4.9,-7.3) >dos', papi_n='repos|bras_haut /smile ~droit @portail_h >leo8_c')
+P('H', '39:tout-0.1', va((4.9, -8.7, 1.55), (5.2, -8.5, 1.55), (1.0, -5.9, 1.45), 30), papi_n='repos|bras_haut /smile ~droit @portail_h >(4.6,-7.2,1.2)')
 
 
 # ---------------------------------------------------------------- I : le téléphone ; puis le garage sans lui
@@ -143,24 +143,24 @@ def table(s, f):
     p = lieu(s, f, 'sous_table'); z = 1.352
     for t, x, a, c in (('1', -.80, '42', '#ffffff'), ('12', -.05, '42:psy-0.1', '#ffe27a'), ('0', .80, '42:Papi-0.1', '#ff9ab8')):
         o = DE.craie('st' + t, t, 0, 0, .46, c, graine=5, y=0); o.rotation_euler = (3.14159, 0, 0); o.location = (x, .05, z); O.montrer(o, f, (a, '43'))
-    q = ML.souliers((1.02, 1.05, 0), 0, '#c86ae0', genre='pantoufles', bas='#4a4a68'); O.bouger(q, f, [('44', (1.02, 1.95, 0)), ('44:arrivées', (.62, 1.10, 0))]); O.montrer(q, f, ('44-0.2', '44:assise-0.15')); r = _l('lueur', 7, .30, (1, .06, .06), (.52, -.22, 1.30), (0, 0, 0)); O.montrer(r, f, ('44:Elle-0.1', '45:mes'))
+    q = ML.souliers((1.02, 1.05, 0), 0, '#c86ae0', genre='pantoufles', bas='#4a4a68'); O.bouger(q, f, [('44', (1.30, 1.95, 0)), ('44:arrivées', (.72, .80, 0))]); O.montrer(q, f, ('44-0.2', '44:assise-0.15')); r = _l('lueur', 7, .30, (1, .06, .06), (.52, -.22, 1.30), (0, 0, 0)); O.montrer(r, f, ('44:Elle-0.1', '45:mes'))
     return {**p, 'l': (-.36, .22, .06), 'm': (.52, .20, .06), 'bois': (0, .05, z)}
 
 
 f.decor('J', table, cast={'leo8': dict(casquette=True, sol=1), 'leo8_b': dict(basse=True, sol=1), 'mamie': dict(deuil=True, sol=1)})
 P('J', 41, va((.30, -3.1, .82), (.20, -2.75, .80), (-.05, .5, .72), 27), leo8='repos /neutral ~assis @l >cam')
 P('J', '41:personne-0.1', va((-1.0, -.9, .42), (.9, -.9, .42), (.1, 1.5, .28), 30), leo8=None)
-P('J', '41:Moi-0.1', pres('leo8', 1.25, 4, v=.0, lens=35), leo8='index_haut|repos /think ~assis @l >cam ; [41:comptais] v|repos /think >(0,-.4,1.3)')
+P('J', '41:Moi-0.1', pres('leo8', 1.30, 4, v=.12, lens=34), leo8='index_haut|repos /think ~assis @l >cam ; [41:comptais] v|repos /think >(0,-.4,1.3)')
 P('J', 42, va((-.35, -1.15, .30), (-.40, -1.05, .32), (-.55, .10, 1.35), 26), leo8=None)
 P('J', '42:psy-0.1', va((-.10, -1.15, .30), (-.10, -1.05, .32), (-.10, .10, 1.35), 26))
 P('J', '42:Papi-0.1', va((.45, -1.10, .32), (.60, -.90, .38), (.80, .08, 1.35), 28))
-P('J', 43, pres('leo8', 1.10, 0, v=.0, lens=37), leo8='repos /neutral ~assis @l >cam')
-P('J', '43:reste-0.1', pres('leo8', .90, -4, v=.0, lens=39), leo8='repos /triste ~assis @l >cam')
-P('J', 44, va((.15, -1.05, .42), (.25, -.75, .42), (.62, 1.2, .22), 32), leo8=None)
+P('J', 43, pres('leo8', 1.20, 0, v=.16, lens=36), leo8='repos /neutral ~assis @l >cam')
+P('J', '43:reste-0.1', pres('leo8', 1.0, -4, v=.17, lens=37), leo8='repos /triste ~assis @l >cam')
+P('J', 44, va((.15, -1.05, .42), (.25, -.75, .42), (.66, 1.0, .20), 32), leo8=None)
 P('J', '44:Elle-0.1', va((.20, -2.75, .80), (.16, -2.45, .78), (.10, .25, .64), 31), leo8='repos /triste ~assis @l >(-.4,-1.2,.4)', mamie='repos /triste ~assis @m >leo8')
-P('J', '44:sans-0.1', pres('mamie', 1.05, 0, v=-.12, lens=37), leo8=None, mamie='repos /smile_closed ~assis @m >leo')
-P('J', '44:Je-0.1', pres('leo8', 1.05, 8, v=.02, lens=36), mamie=None, leo8='repos /nervous ~assis @l >(-.4,-1.2,.3)')
+P('J', '44:sans-0.1', pres('mamie', 1.15, 0, v=.04, lens=35), leo8=None, mamie='repos /smile_closed ~assis @m >leo')
+P('J', '44:Je-0.1', pres('leo8', 1.15, 8, v=.16, lens=35), mamie=None, leo8='repos /nervous ~assis @l >(-.4,-1.2,.3)')
 P('J', '44:savoir-0.1', va((.20, -2.20, .62), (.16, -2.05, .60), (.10, .25, .56), 35), leo8='repos /triste ~assis @l >(-.3,-1.2,.3)', mamie='repos /calm ~assis @m >leo8')
-P('J', 45, pres('leo8_b', 1.05, 4, v=.0, lens=36), leo8=None, mamie=None, leo8_b='visiere|visiere /triste ~assis @l >cam')
-P('J', '45:quatorze-0.5', pres('leo8_b', .80, 0, v=.06, lens=40), leo8_b='visiere|visiere /triste ~assis @l >cam')
+P('J', 45, pres('leo8_b', 1.15, 4, v=.17, lens=35), leo8=None, mamie=None, leo8_b='visiere|visiere /triste ~assis @l >cam')
+P('J', '45:quatorze-0.5', pres('leo8_b', .95, 0, v=.18, lens=37), leo8_b='visiere|visiere /triste ~assis @l >cam')
 f.jouer()

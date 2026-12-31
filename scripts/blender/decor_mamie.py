@@ -125,6 +125,11 @@ def cuisine(sc, epoque='adulte', casq=True, couvert=True, chaud=True, heure='jou
     if cartons:
         import decor_mamie_lieux as ML
         ML.cartons((ML.pile(-2.62, -1.05, 2, 90) + ML.pile(-2.60, -1.75, 3, 88, 1)) + (ML.pile(2.55, -1.35, 3, 92) + ML.pile(-1.95, -1.80, 2, 5, 1) if cartons > 1 else []) + (ML.pile(2.55, -2.05, 4, 88, 1) + ML.pile(-2.60, -2.45, 4, 90) + ML.pile(-1.9, -2.5, 4, 3) if cartons > 2 else []))
+    if vide:   # tout ce qui part dans les cartons : il reste l'évier, la cuisinière, la table, les deux chaises et le vieux poêle
+        S = {'bo', 'bo_c', 'as', 'eh', 'eh2', 'gi', 'gi_b', 'gi_m', 'rec', 'ail', 'ail_t', 'kt', 'kt_r', 'kt_t', 'kt_t2', 'tap', 'pn', 'pn_p', 'jar', 'tor', 'tor_r', 'ho_a', 'ho_c', 'ho_p', 'ca_i', 'ca_m', 'ca_b', 'ca_c', 'ca'}
+        for o in list(bpy.data.objects):
+            b = o.name.split('.')[0]; x = (o.matrix_world @ o.data.vertices[0].co).x if o.type == 'MESH' and o.data.vertices else 0
+            if b in S or b.split('_')[0] in ('bf', 'gt', 'rd', 'cs', 'co', 'fr', 'pm', 'po', 'cq', 'sl', 've', 'na') or (b == 'ho' and x < 0): bpy.data.objects.remove(o)
     _heure(heure, ampoule, feu); z = .752; R = dict(P); bas = epoque == 'bebe'
     cylindre('pn', (.18, .92, z), .13, .15, .05, uni('#d8a860', .9), 28, .01); [boule('pn_p', (.12 + .10 * i, .92 + .03 * (i % 2), z + .07), .055, uni('#d88a3a', .7), (1.4, .8, .7), 18) for i in range(2)]; cylindre('ve_c', (.02, .28, z), .055, .07, .20, uni('#d8f0ff', .1), 28, .004); [cylindre('ve', (x, y, z), .032, .038, .10, uni('#c8ecff', .1), 20, .004) for x, y in ((-.30, .84), (.36, .24))]; [cylindre('sl', (.02 + .07 * i, 1.12, z), .022, .026, .07, uni(c, .4), 16, .006) for i, c in enumerate(('#ffffff', '#6a4a38'))]
     if not bas:

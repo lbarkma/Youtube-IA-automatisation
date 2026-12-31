@@ -707,7 +707,7 @@ export function drawTOI(g, o, x, P, opts) {
         stroke(g, [[p0[0] + ox + ux * 6 * S, p0[1] + oy + uy * 6 * S], [p1[0] + ox - ux * 2 * S, p1[1] + oy - uy * 2 * S]], 2.2, shadeCol(cc, 0.5)); } }
     // moufle + pouce (gant blanc pour la tête blanche, peau sinon)
     if (R) robotBras(g, a, S, a.far ? mul(sleeve, 0.85) : sleeve);
-    const hcol = R ? (R.gant || mul(R.metal, 1.12)) : opts.white ? '#ffffff' : headCol;
+    const hcol = R ? (R.gant || mul(R.metal, 1.12)) : x.gants || (opts.white ? '#ffffff' : headCol);   // x.gants : gants de cuisine de couleur (31/12)
     glove(g, hx, hy, a.pts[1], s, S, hcol, P.fist || a.fist, (opts.held && opts.held[s < 0 ? 0 : 1]) || a.heldX, a.forme, x.pansements);
   };
   const BACK = !!opts.back;   // 11/12 vu de dos (caméra au fond de la classe / vue subjective vers le tableau)

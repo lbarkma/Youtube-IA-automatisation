@@ -33,9 +33,38 @@ def lieu(s, f, nom, *a, heure='jour', **k):
     return p
 
 
-def dans_voiture(R, haut=.16):
-    """Pour voir les gens dans la voiture : pare-brise et lunette retirés, tout le monde assis un peu plus haut. À passer sur le retour de lieu('roule' ou 'garage')."""
+def dans_voiture(R, haut=.17, enfant=()):
+    """Pour voir les gens dans la voiture : pare-brise et lunette retirés, chacun un peu plus haut et devant son dossier. enfant = places des petits (rehausseur)."""
     import bpy
     for o in bpy.data.objects:
         if o.name.split('.')[0] == 'vh_v': o.hide_render = True
-    return {**R, **{k: (R[k][0], R[k][1], R[k][2] + haut * (1.6 if k == 'arriere' else 1)) for k in ('siege', 'passager', 'arriere')}}
+    return {**R, **{k: (R[k][0] + (.26 if k != 'arriere' else .10), R[k][1], R[k][2] + haut + (.32 if k in enfant else 0)) for k in ('siege', 'passager', 'arriere')}}
+
+
+def gerard(s, f, pos, expr=((0, 'juge'),), ech=.40, plages=None, nom='gerard', **k):
+    """Gérard le pigeon, posé comme une carte. expr = [(instant, 'juge|rond|dort|fier|triste|indigne')…] ; k = toque / vole [(a, b)…], gonfle / regard / haut [(t, v)…], instants de Film ; plages = quand on le voit."""
+    if 2.9 < pos[1] < 3:   # à la fenêtre de la cuisine : le pot de géraniums du milieu lui laisse la place
+        import bpy
+        [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.split('.')[0] in ('ge1', 'ge1b', 'ge1p', 'ge1p_1')]
+    import json
+    T = lambda t: f.t(t) if isinstance(t, str) else t
+    d = {'nom': nom, 'espece': 'pigeon', 'expr': [[T(t), e] for t, e in expr], **{q: [[T(a), T(b)] for a, b in v] if q in ('toque', 'vole') else [[T(a), b] for a, b in v] for q, v in k.items()}}
+    js = f'{s.tmp}/{nom}.json'; json.dump({'fps': 24, 'duree': f.D, 'marge': 250, 'animaux': [d]}, open(js, 'w')); s.animaux(js, {nom: pos}); o = s.co(nom); o.scale = (ech,) * 3
+    if plages: s.visible(nom, [(f.t(a) - f.av, f.t(b) - f.av) for a, b in plages])
+    return o
+
+
+def defauts(nom):
+    """Un module de la longue « DÉFAUTS » (lieux : l'appartement et le palier ; objets : écran de téléphone, mains…)."""
+    import importlib.util
+    q = importlib.util.spec_from_file_location('def_' + nom, str(Path(__file__).resolve().parents[1] / 'defauts' / f'{nom}.py')); m = importlib.util.module_from_spec(q); q.loader.exec_module(m); return m
+
+
+def lampe(s, f, pos, force, taille=.6, coul='#a8c0ff', plages=None):
+    """Une petite source douce (lune, lampe torche, ampoule) ; plages = instants où elle est allumée."""
+    import bpy
+    L = bpy.data.lights.new('lampe_p', 'AREA'); L.energy, L.size = force, taille; L.color = tuple((int(coul[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5)); o = bpy.data.objects.new('lampe_p', L); s.sc.collection.objects.link(o); o.location = pos; import mathutils; o.rotation_euler = (mathutils.Vector((0, .6, .9)) - mathutils.Vector(pos)).to_track_quat('-Z', 'Y').to_euler() if pos[2] < 2.0 else (0, 0, 0)
+    if plages:
+        import objets as O
+        O.montrer(o, f, *plages)
+    return o
