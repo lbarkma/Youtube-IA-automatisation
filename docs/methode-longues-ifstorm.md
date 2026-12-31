@@ -6,7 +6,7 @@
 - TOI « Et si tu devais PAYER pour RESPIRER ? » (13:30, 1,0 M)
 - MrCoolBoy « Et si ta CRUSH ressentait TOUT ce que tu ressens ? » (13:18, 966 k)
 
-À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
+**Le héros est toujours Léo : `docs/heros-leo.md` (31/12).** À lire avant d'écrire TOUT script de longue Ifstorm. Les concepts de la semaine sont dans
 `data/veille-longues/concepts-AAAA-MM-JJ.md`.
 
 ## 0. D'abord l'histoire (28/12, validé par Bryan). Cette partie passe avant toutes les autres
@@ -785,5 +785,7 @@ le pourquoi, le comment) qui fait rester, aucune incohérence, un spectateur jam
 9. **Chaque changement de lieu ou de jour est DIT à voix haute** (Bryan, 31/12, 3 h 54, sur le passage du docteur des yeux au psy : « la transition est trop raide, on ne comprend pas, ça passe du tout au tout »).
    Le champ `lien` ne s'entend pas : la 1re phrase de la scène dit où on est et pourquoi (« Comme mes yeux allaient très bien, mes parents ont décidé de m'emmener voir un psychologue »).
    Contrôle : lire à la suite la dernière phrase de chaque scène et la première de la suivante, sans regarder les titres des scènes.
+
+10. **Le héros est toujours Léo**, et le sujet a déjà fait ses preuves (Bryan, 31/12, 4 h 33) : `docs/heros-leo.md`, à lire avant chaque script. Le pouvoir et sa découverte changent à chaque fois.
 
 Exemple : `data/longues/mamie_v1.json`.
