@@ -104,7 +104,7 @@ P('D', '244:Et-0.1', va((.95, .35, 1.55), (.85, .5, 1.55), (.0, 2.2, 1.55), 28),
 # ---------------------------------------------------------------- E : dehors, la fenêtre, puis l'herbe
 def jardin(s, f):
     import objets as O
-    p = lieu(s, f, 'dehors', heure='nuit'); [O.montrer(o, f, (f'256:tellement+{.1 + .3 * i:.2f}', 'E257')) for i, o in enumerate(p['fenetres'])]
+    p = lieu(s, f, 'dehors', 'nuit', heure='nuit', voisins=True); [O.montrer(o, f, (f'256:tellement+{.1 + .3 * i:.2f}', 'E257')) for i, o in enumerate(p['fenetres'])]
     for i, sg in ((0, -1), (1, 1)): b = p[f'battant{i}']; r = 0 if i == 0 else 180; O.bouger(b, f, [('242', (0, 0, r)), ('245+0.1', (0, 0, r)), ('245+0.35', (0, 0, r + sg * 88))], 'LINEAR', 'rotation_euler')
     gerard(s, f, (-2.0, -.10, 1.30), (('245', 'indigne'),), .42, [('245', '246')], vole=[("245:L'air", '246')]); g = s.co('gerard'); O.bouger(g, f, [('245', (-2.0, -.10, 1.30)), ("245:L'air", (-2.0, -.10, 1.30)), ("245:L'air+0.9", (-1.5, -1.6, 2.5)), ('246', (.3, -4.2, 4.2))])
     m = O.couchee(f, 'mamie_c', 1.30, (-2.0, -.12, 1.42), 90); O.montrer(m, f, ('250:et', '251')); O.bouger(m, f, [('250:et', (-2.0, .30, 1.30)), ('251-0.4', (-2.0, -.55, 1.18))])

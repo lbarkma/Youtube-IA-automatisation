@@ -188,7 +188,7 @@ def roule(sc, fps, cles, heure='jour', file=0, genre='verte'):
     for t in T:
         d = float(np.interp(t, [a for a, _ in cles], [b for _, b in cles])); f = int(round(t * fps)) + 1
         for o, k in zip(C, (0, -1, 1)): o.location.x = -((d + 20) % LG) + 14 + k * LG; o.keyframe_insert('location', frame=f)
-    for o in C: FX._lineaire(o, 'CONSTANT')
+    for o in C: FX._lineaire(o, 'CONSTANT'); [setattr(e, 'visible_shadow', False) for e in o.children_recursive]   # maisons et arbres ne mettent plus la voiture à l'ombre
     v, q = verte((0, -1.6, 0), 0, phares=lu, genre=genre); VE.rouler(v, cles, fps); R.update(q, v=v)
     for i in range(file): VE.voiture((-5.6 * (i + 1), -1.6 + .1 * (-1) ** i, 0), 0, ('ville', 'maire')[i % 2], f'file{i}', phares=lu).o.scale = (1.15,) * 3
     NT.collines(y=(45, 110), large=130, haut=13, graine=4, pal=('#3f8f2c', '#7cc044')); R['route'] = (30, -1.6, 1.4); return R

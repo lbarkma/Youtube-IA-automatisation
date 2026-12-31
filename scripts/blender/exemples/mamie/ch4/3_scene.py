@@ -93,7 +93,7 @@ P('E', 89, va((2.75, -1.25, 1.72), (2.60, -1.2, 1.71), (.2, -.46, 1.45), 36), he
 # ---------------------------------------------------------------- F : dans les rues du village ; G : le retour, la nuit tombe
 def route(s, f):
     import objets as O
-    t = f.t; p = dans_voiture(lieu(s, f, 'roule', f.fps, [(t('90'), 0), (t('90:démarre'), 0), (t('90:démarre') + .35, 2.2), (t('90:démarre') + .7, 2.5), (t('91'), 2.6), (t('91:première'), 2.8), (t('91:première') + 1.6, 7), (t('91:Troisième') if 0 else t('91:tour'), 16), (t('91:freine'), 36), (t('91:doucement') + .5, 41), (t('93'), 41.5)]), haut=.12)
+    t = f.t; p = dans_voiture(lieu(s, f, 'roule', f.fps, [(t('90'), 0), (t('90:démarre'), 0), (t('90:démarre') + .35, 2.2), (t('90:démarre') + .7, 2.5), (t('91'), 2.6), (t('91:première'), 2.8), (t('91:première') + 1.6, 7), (t('91:tour'), 16), (t('91:freine'), 36), (t('91:doucement') + .5, 41), (t('93'), 41.5)]), haut=.12)
     b = p['bord']; g = O.gateau((b[0], b[1] - .25, b[2] + .02), 1.0); O.montrer(g, f, ('90', '90:finit+0.05'), ('91', '92:Quand')); O.saute(g, f, [('90', (b[0], b[1] - .25, b[2] + .02)), ('90:démarre+0.1', (b[0], b[1] - .25, b[2] + .02)), ('90:finit+0.05', (b[0] - .75, b[1] - .45, b[2] + .02))], g=9.0); O.bouger(g, f, [('91-0.05', (b[0], b[1], b[2] + .02))]); [setattr(k, 'interpolation', 'CONSTANT') for k in ()]
     x, y, z = p['toit_v']; gerard(s, f, (x - .1, y, z - .01), (('91', 'dort'),), .46, [('91', '93')], gonfle=[('91', .5)])
     return {**p, 'gat': (b[0], b[1], b[2] + .1), 'gg': (x - .1, y, z + .28), 'loin': (30, -1.6, 1.3)}
@@ -103,17 +103,17 @@ f.decor('F', route)
 P('F', 90, va((3.35, -1.60, 2.0), (3.25, -1.60, 2.0), (.2, -1.6, 1.50), 33), hero='volant|volant /gonfle ~assis @siege >loin', mamie='gobelet|repos /calm +-|sac ~assis @passager >loin', secousse=[(8, 12, 16, .05, 0)])
 P('F', '90:finit-0.05', va((2.7, -2.75, 1.85), (2.55, -2.7, 1.84), (.2, -2.05, 1.45), 36), hero=None, mamie='repos|gobelet /smug +-|sac ~assis @passager >cam')
 P('F', 91, va((3.0, -.55, 1.85), (2.85, -.60, 1.84), (.35, -1.45, 1.45), 32), hero='volant|volant /tired ~assis @siege >gat', mamie='index_haut|repos /smile ~assis @passager >gat')
-P('F', '91:Au-0.1' if 0 else '91:troisième-0.25', va((6.6, -2.3, 1.95), (6.0, -2.2, 1.90), (.1, -1.5, 1.25), 29), hero='volant|volant /smile ~assis @siege >loin', mamie='repos|repos /smile ~assis @passager >loin')
-P('F', '91:même-0.1', va((2.9, -4.3, 2.35), (2.6, -4.0, 2.32), (-.25, -1.6, 2.10), 32))
+P('F', '91:troisième-0.25', va((6.6, -2.3, 1.95), (6.0, -2.2, 1.90), (.1, -1.5, 1.25), 29), hero='volant|volant /smile ~assis @siege >loin', mamie='repos|repos /smile ~assis @passager >loin')
+P('F', '91:même-0.1', va((2.7, -3.15, 2.30), (2.45, -3.0, 2.28), (-.25, -1.6, 2.10), 30))
 P('F', 92, va((2.6, -2.6, 1.78), (2.45, -2.5, 1.77), (.2, -2.05, 1.46), 35), hero=None, mamie='repos|coeur /calm ~assis @passager >loin ; [92:comme] repos|coeur /smile_closed >cam')
 
 
 def retour(s, f):
-    p = dans_voiture(lieu(s, f, 'roule', f.fps, [(f.t('93'), 0), (f.t('E93') + .5, 26)], heure='soir', file=3), haut=.12); return {**p, 'loin': (30, -1.6, 1.3)}
+    p = dans_voiture(lieu(s, f, 'roule', f.fps, [(f.t('93'), 0), (f.t('E93') + .5, 26)], heure='soir', file=6), haut=.12); return {**p, 'loin': (30, -1.6, 1.3)}
 
 
-f.decor('G', retour, heure='soir') if 0 else f.decor('G', retour)
-P('G', 93, va((3.0, -2.75, 1.85), (2.8, -2.6, 1.84), (.2, -1.75, 1.45), 32), mamie='repos|repos /dort ~assis @passager >cam' if 0 else 'repos|repos /content ~assis @passager >(1.2,-3.4,1.2)', hero='volant|volant /smile ~assis @siege >mamie')
+f.decor('G', retour)
+P('G', 93, va((3.0, -2.75, 1.85), (2.8, -2.6, 1.84), (.2, -1.75, 1.45), 32), mamie='repos|repos /content ~assis @passager >(1.2,-3.4,1.2)', hero='volant|volant /smile ~assis @siege >mamie')
 P('G', '93:roule-0.1', va((3.1, -.95, 1.85), (2.95, -.95, 1.84), (.2, -1.15, 1.48), 36), mamie=None, hero='volant|volant /nervous ~assis @siege >loin')
 P('G', '93:Derrière-0.1', va((4.4, -2.0, 2.2), (6.0, -2.2, 2.9), (-3.0, -1.6, 1.0), 25), hero='volant|volant /smile ~assis @siege >loin', mamie='repos|repos /content ~assis @passager >loin')
 
@@ -123,7 +123,7 @@ def portail(s, f):
     import objets as O
     p = lieu(s, f, 'dehors', 'soir', heure='soir'); po = p['portail']; T = ['97:ouvre', '97:sors', '97:rentre', '97:ressors', '97:rentre#1']; O.bouger(po, f, [('94', (0, 0, 0))] + [(f.t(t) + d, (0, 0, a)) for i, t in enumerate(T) for d, a in ((-.12, 0 if i % 2 == 0 else 70), (.12, 70 if i % 2 == 0 else 15))] + [('98', (0, 0, 0)), ('100', (0, 0, 0))] + [(f.t('100') + .12 * i, (0, 0, (0, 26, -8)[i % 3])) for i in range(16)] + [('101', (0, 0, 0))], 'LINEAR', 'rotation_euler')
     for i, sg in ((0, -1), (1, 1)): b = p[f'battant{i}']; r = 0 if i == 0 else 180; O.bouger(b, f, [('94', (0, 0, r)), ('99-0.05', (0, 0, r)), ('99+0.25', (0, 0, r + sg * 82))], 'LINEAR', 'rotation_euler')
-    p['apres'] = lambda: nombres(f, [('mamie_f', [('94', '20'), ('94:Mardi', '19'), ('94:Mercredi#1', '18')], CHI, dict(taille=1.0, pulse=[('94:Lundi', '95'), ('98', '98:Les')]))]); return {**p, 'dedans_p': (.96, -4.55, .05), 'dehors_p': (.96, -6.15, .10), 'tete': (-2.46, .62, 2.25), 'pp': (1.02, -5.95, .10), 'fen_a': (-2.40, .40, .34)}
+    p['apres'] = lambda: nombres(f, [('mamie_f', [('94', '20'), ('94:Mardi', '19'), ('94:Mercredi#1', '18')], CHI, dict(taille=1.0, pulse=[('94:Lundi', '95'), ('98', '98:Les')]))]); return {**p, 'fen_m': (-2.60, .62, .34), 'dedans_p': (.96, -4.55, .05), 'dehors_p': (.96, -6.15, .10), 'tete': (-2.46, .62, 2.25), 'pp': (1.02, -5.95, .10), 'fen_a': (-2.40, .40, .34)}
 
 
 f.decor('H', portail)
