@@ -5,7 +5,7 @@
 // ombre en aplat, sur un décor très flou.
 //
 // Usage : node scripts/blender/inserts_toi.js insert.json dossier_sortie   → PNG transparents 0001.png… (1920 × 1080)
-// insert.json = { "type": "touches" | "piece" | "telephone" | "toque" | "poignee" | "planter" | "bague" | "recu" | "etiquette", "fps": 24, "duree": 1.0, "manche": "#a0522d",
+// insert.json = { "type": "touches" | "piece" | "telephone" | "toque" | "poignee" | "planter" | "bague" | "recu" | "etiquette" | "craie", "fps": 24, "duree": 1.0, "manche": "#a0522d",
 //                 "bpm": 104,                                    // touches : les doigts tapent en rythme
 //                 "lache": 0.35, "chute": [x, y0, y1],           // piece : instant où la main s'ouvre, chute de la pièce (px)
 //                 "objet": "graine" | "argent", "lache": 0.4,     // planter : la main lâche l'objet dans le trou
@@ -138,6 +138,18 @@ window.dessine = (P, f) => {
       forme(g, c => c.ellipse(0, -150, 20, 26, 0, 0, 7), '#eceaf8', 0);   // bout du pouce
       g.restore(); }
     g.restore();
+  }
+  if (P.type === 'craie') {   // 31/12 la main écrit un chiffre à la craie, plein cadre : P.chiffre '0' | '1' | '6', P.couleur, P.de → P.a = durée du trait, P.x = centre, P.taille = hauteur (px)
+    const T = { '0': Array.from({ length: 49 }, (_, i) => { const q = -Math.PI / 2 - 0.25 - i / 48 * 6.5; return [0.33 * Math.cos(q), 0.5 * Math.sin(q)]; }), '1': [[-0.20, -0.28], [0.02, -0.5], [0.02, 0], [0.0, 0.5]],
+      '6': Array.from({ length: 60 }, (_, i) => { const k = i / 59; if (k < 0.4) { const q = k / 0.4; return [0.26 - 0.56 * Math.sin(q * 1.45), -0.5 + 0.68 * q]; } const q = Math.PI - (k - 0.4) / 0.6 * 6.4; return [0.30 * Math.cos(q), 0.20 + 0.30 * Math.sin(q)]; }) }[P.chiffre || '0'];
+    const X = P.x ?? W * 0.5, Y = P.y ?? H * 0.47, h = P.taille || 640, pts = []; for (let i = 1; i < T.length; i++) for (let j = 0; j < 24; j++) { const u = j / 24; pts.push([X + h * (T[i - 1][0] * (1 - u) + T[i][0] * u), Y + h * (T[i - 1][1] * (1 - u) + T[i][1] * u)]); }
+    const k = Math.max(0, Math.min(1, (t - (P.de || 0)) / ((P.a ?? 0.6) - (P.de || 0)))), e = k * k * (3 - 2 * k), L_ = [0]; for (let i = 1; i < pts.length; i++) L_.push(L_[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const fin = e * L_[L_.length - 1], r0 = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); }, col = P.couleur || '#ffe27a'; let bout = pts[0];
+    for (let i = 0; i < pts.length && L_[i] <= fin; i++) { bout = pts[i]; for (let m = 0; m < 5; m++) { const a = r0(i * 7 + m) * 6.3, d = 30 * Math.sqrt(r0(i * 11 + m * 3)); g.globalAlpha = 0.45 + 0.5 * r0(i * 5 + m); forme(g, c => c.arc(bout[0] + Math.cos(a) * d, bout[1] + Math.sin(a) * d, 9 + 9 * r0(i * 3 + m), 0, 7), m ? col : mul(col, 0.93), 0); } }
+    g.globalAlpha = 1; if (k > 0 && k < 1) for (let i = 0; i < 7; i++) { const u = (t * 2.3 + r0(i)) % 1; g.globalAlpha = 0.8 * (1 - u); forme(g, c => c.arc(bout[0] + (r0(i + 40) - 0.5) * 120, bout[1] + 20 + 190 * u, 7 * (1 - u) + 2, 0, 7), col, 0); } g.globalAlpha = 1;   // poussière de craie
+    const parti = Math.max(0, t - (P.a ?? 0.6) - 0.05), ang = -0.52 + 0.05 * Math.sin(t * 21) * (k < 1 ? 1 : 0), s = 1.75, lx = -74 * s, ly = -330 * s, ca = Math.cos(ang), sa = Math.sin(ang), px = bout[0] + parti * 900, py = bout[1] + parti * 700;   // la main suit le trait, puis s'écarte
+    g.save(); g.translate(px, py); g.rotate(ang); g.translate(0, 0); const C = c => c.roundRect(-24, -6, 48, 190, 12); forme(g, C, col, 0); relief(g, C, mul(col, 0.72), 12); forme(g, C, null, 10); g.restore();
+    grandeMain(g, px - (lx * ca - ly * sa), py - (lx * sa + ly * ca) + 34, ang, s, { manche: P.manche, cote: 1, doigts: [0.30, 0.95, 0.95, 0.95], pouce: 0.12 });
   }
   if (P.type === 'toque') {   // 21/12 deux petits coups sur la table (code de la famille « je suis là ») : le poing tombe d'en haut
     const yt = H * 0.5, coups = P.coups || [0.35, 0.75];

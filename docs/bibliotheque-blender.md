@@ -228,6 +228,20 @@ distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = main
 - **Miniature** : ChatGPT gratuit, UNE planche en référence (notre miniature « peur » pour le style, la boutique, la dame, la créature),
   une seule image demandée : `assets/miniatures/defauts_reference.jpg` → `defauts.jpg`.
 
+## Longue « MAMIE » (31/12) : ce qui est réutilisable
+| Quoi | Où | Notes |
+|---|---|---|
+| Cuisine de Mamie | `decor_mamie.cuisine(sc, epoque, casq, couvert, chaud)` | `epoque='adulte'` (table pour deux, vieux poêle froid couvert de photos, frigo au calendrier, casquette sur la table) ou `'bebe'` (chaise haute, toute la famille) ; même pièce aux deux époques |
+| Classe de maternelle | `decor_ecole.maternelle(sc, enzo=, soir=)` + `lumiere(sc, 'jour'/'soir')` | tableau, porte-manteaux à étiquettes, tables rondes, `sieges`, `file` (17 enfants en file), `craie(nom, texte, x, z, h, coul)` écrit au tableau OU sur le mur, `dessin_craie`, `petite_chaise` |
+
+- Persos : `exemples/mamie/roles.py` (Léo adulte et petit, bébé avec purée, Mamie jeune ou âgée, Papi en casquette, parents, maîtresse, Karim, Enzo, 17 élèves tous différents). Voix d'enfant : Lucie remontée de 4,5 demi-tons (`ENFANTS` dans `peur/0_bande.py`).
+- `opts.genoux` (`papa(basse=75)`) : adulte plié sur une chaise de maternelle, genoux aux oreilles. La petite chaise se pose 0,19 DERRIÈRE le perso, sinon elle est dessinée devant ses jambes.
+- Cartes : cheveux dessinés (mèches, reflet, chignon) aussi de DOS ; objets tenus `assiette_chaude`, `fourchette`, `craie`, `cuillere_puree`, `etiquette_enzo`.
+- `Chiffres.poser(haut=)` : 95 adulte, 118 avec un chignon, +125 assis, ~330 petit. Deux têtes côte à côte : `taille=.68`, sinon les nombres se touchent. Clé `'0-0.6'` = déjà là à la 1re image.
+- Gros plan de main (TOI en met un toutes les ~10 s) : `f.insert('craie0', '9:fini+0.10', "9:s'appelait-0.1", fond='9:que')` avec `chN/inserts/craie0.json` (`inserts_toi.js`, type `craie` : la main écrit 0, 1 ou 6). Posé au montage, sans refaire d'image 3D.
+- Sons : `craie` (un trait), `mijote` (la poêle), ambiance `classe`.
+- Première image : un visage qui nous regarde, jamais deux persos de dos.
+
 ## Miniature d'une longue (27/12, « dernier humain »)
 
 - `exemples/dernier_humain/miniature/` : `1_image.py` (vrai décor, vrais persos, une image + une 2e passe des deux persos

@@ -129,7 +129,14 @@
   {
    "src": "rendus/C",
    "de": 33.66667,
-   "duree": 1.375
+   "duree": 0.58331
+  },
+  {
+   "src": "rendus/C",
+   "de": 33.70833,
+   "duree": 0.79167,
+   "insert": "rendus/inserts/craie0",
+   "flou": 26
   },
   {
    "src": "rendus/C",
@@ -144,7 +151,19 @@
   {
    "src": "rendus/C",
    "de": 37.70833,
-   "duree": 2.70833
+   "duree": 1.45834
+  },
+  {
+   "src": "rendus/C",
+   "de": 31.125,
+   "duree": 0.66667,
+   "insert": "rendus/inserts/craie1",
+   "flou": 26
+  },
+  {
+   "src": "rendus/C",
+   "de": 39.83333,
+   "duree": 0.58333
   },
   {
    "src": "rendus/C",
