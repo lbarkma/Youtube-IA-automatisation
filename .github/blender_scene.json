@@ -1,1 +1,1 @@
-{"name": "mamie_ch3", "dossier": "scripts/blender/exemples/mamie/ch3", "rendus": {"A": [[1026, 1072], [1769, 1797]], "B": [[2058, 2136]]}, "chunks": 2, "montage": "montage.json", "ech": 5, "debruit": "FAST", "machines": 2, "base": [52965633123]}
+{"name": "mamie_ch4", "dossier": "scripts/blender/exemples/mamie/ch4", "rendus": {"B": [[467, 535]]}, "chunks": 1, "montage": "montage.json", "ech": 5, "debruit": "FAST", "machines": 1, "base": [52965658519]}
