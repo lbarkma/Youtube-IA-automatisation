@@ -240,6 +240,13 @@ distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = main
 |---|---|---|
 | Cuisine de Mamie | `decor_mamie.cuisine(sc, epoque, casq, couvert, chaud)` | `epoque='adulte'` (table pour deux, vieux poêle froid couvert de photos, frigo au calendrier, casquette sur la table) ou `'bebe'` (chaise haute, toute la famille) ; même pièce aux deux époques |
 | Classe de maternelle | `decor_ecole.maternelle(sc, enzo=, soir=)` + `lumiere(sc, 'jour'/'soir')` | tableau, porte-manteaux à étiquettes, tables rondes, `sieges`, `file` (17 enfants en file), `craie(nom, texte, x, z, h, coul)` écrit au tableau OU sur le mur, `dessin_craie`, `petite_chaise` |
+| Maison de Mamie, dehors | `decor_mamie_lieux.dehors(sc, heure, garage=, porte=, fen=, cartons_=, gerard=, voisins=)` | jour, soir ou nuit ; la 2e valeur règle l'heure du décor (fenêtres allumées), `heure=` seulement la lumière ; `voisins=True` : la rue entière qui s'allume |
+| Couloir et escalier | `couloir(sc, cartons_=, marche='cassee', nu=, haut_allume=)` | cartons au sud : caméra à y ≥ −2,4 |
+| Garage, toit, cellier | `garage`, `toit_gerard` (nid du pigeon), `cellier` (congélateur et gâteaux datés) | |
+| Voiture qui roule | `roule(sc, fps, [(t, m)…], file=, genre=)` | la voiture reste sur place, le village défile ; maisons et arbres sans ombre, sinon l'intérieur est noir |
+| Santé et psy | `sante`, `psy`, `hopital`, `parking` | panneau de lettres percé, deux gros fauteuils, deux lits |
+| Autres lieux | `plage`, `entree`, `bus_dedans`, `sous_table` | sous la table : nappe en cabane, `souliers(genre='pantoufles')` tout autour |
+| Objets | `exemples/mamie/objets.py` | gâteau (avec ou sans raisins), cartons, plan de la maison, téléphone et billets de train, cheminée en coupe (`coupe_cheminee`), pendule réglable, facture, `couchee` (perso allongé ou porté) |
 
 - Persos : `exemples/mamie/roles.py` (Léo adulte et petit, bébé avec purée, Mamie jeune ou âgée, Papi en casquette, parents, maîtresse, Karim, Enzo, 17 élèves tous différents). Voix d'enfant : Lucie remontée de 4,5 demi-tons (`ENFANTS` dans `peur/0_bande.py`).
 - `opts.genoux` (`papa(basse=75)`) : adulte plié sur une chaise de maternelle, genoux aux oreilles. La petite chaise se pose 0,19 DERRIÈRE le perso, sinon elle est dessinée devant ses jambes.
@@ -248,6 +255,15 @@ distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = main
 - Gros plan de main (TOI en met un toutes les ~10 s) : `f.insert('craie0', '9:fini+0.10', "9:s'appelait-0.1", fond='9:fini+0.06')` avec `chN/inserts/craie0.json` (`inserts_toi.js`, type `craie` : la main écrit 0, 1 ou 6). Le fond est l'image floutée de l'instant `fond`, tenue : le choisir quand le décor est déjà dans l'état que le spectateur vient de voir. Posé au montage, sans refaire d'image 3D.
 - Sons : `craie` (un trait), `mijote` (la poêle), ambiance `classe`.
 - Première image : un visage qui nous regarde, jamais deux persos de dos.
+- Secousse d'un plan : `secousse=[(image début, image fin, fréquence, amplitude en m, 0)]` ; moins d'une seconde = choc, plus = tangage (vertige, ronflement).
+- Regarder les images finales avant le montage : `.github/images_rendu.json`, puis début et fin de chaque plan en planches ; un objet caché trop tard ou trop tôt se voit à la coupe (les pantoufles restées derrière Mamie, partie 2).
+
+**Pièges trouvés en regardant les images finales (1/01)** : caméra posée à l'intérieur d'une pile de cartons = images noires → cacher
+l'objet pendant le plan (`O.montrer`) ; objet du couvert (carafe, verre) resté à la place du gâteau → le retirer quand on pose le gâteau ;
+perso couché ou porté trop sombre (gris, l'air mort) → `O.couchee(..., emit=.5)` ; un chiffre qui change sur la dernière réplique d'un
+chapitre a besoin d'une plage qui va jusqu'à la réplique suivante, sinon il disparaît au lieu de changer ; un perso ne doit pas
+traverser le champ devant celui qui parle. Regarder une image par seconde du chapitre monté, puis 3 images/s sur les plans repris.
+**Montage entier** : `.github/monter_longue.json` avec `"legere"` dépose aussi une copie 720p à regarder et à envoyer.
 
 ## Miniature d'une longue (27/12, « dernier humain »)
 

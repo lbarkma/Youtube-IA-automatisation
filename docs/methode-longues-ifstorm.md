@@ -675,6 +675,7 @@ Demande de Bryan : « beaucoup partaient dès la première minute, arrange ça p
 |---|---|---|---|---|---|---|---|
 | « talent » (322 vues) | 73 % | 57 % | 50 % | 38 % | 31 % | 26 % | 3,7 % |
 | « Dernier humain » (712 vues) | 70 % | 56 % | 44 % | 34 % | 25 % | 21 % | 2,6 % |
+| « PEUR » à 24 h (290 vues, 8 300 affichages, 2 min 56 en moyenne sur 18) | courbe pas encore donnée par YouTube le 31/12 | | | | | | 2,1 % |
 
 Deux moteurs, deux ouvertures, presque la même courbe : ce n'est ni le rendu, ni le retour en arrière à lui seul (deux TOI à 8,8 et 25 M en ont un vers 0:41-0:46).
 Six débuts de TOI lus en entier (grand-mère 41 M, VITESSE 25 M, Langues 13 M, Plus FORT de l'école 10 M, Chef de la MAFIA 8,8 M, Renaissais 4,5 M).
@@ -706,12 +707,20 @@ tu arrives au travail avec une minute d'avance. Ton patron croit que ses montres
 Remplace « une miniature par langue » (30/12). La même image sert en français, anglais, espagnol et partout ailleurs : rien à refaire, rien à dépenser.
 
 1. Aucun mot, aucun chiffre, aucune bulle. L'idée se comprend par ce qui se passe.
+   Exception : UN nombre géant quand il est le pouvoir lui-même (« MAMIE » : le 3 rouge au-dessus d'elle). Un nombre se lit dans toutes les langues.
 2. La faire avec ChatGPT gratuit : 1 miniature de TOI (style seulement) + 1 image avec nos persos. Une image à la fois, 0 crédit Runware.
 3. Vérifier le nombre de bras et de doigts (première version de « PEUR » : un gendarme à trois bras), puis regarder à 168 × 94 pixels, en couleurs et en noir et blanc.
 4. Sur une vidéo publiée : d'abord l'accord de Bryan, puis `.github/miniature_longue.json`, et retirer les miniatures par langue dans Studio
    (Langues > langue > Miniature > Supprimer), sinon elles restent affichées à la place de la nouvelle.
 
-Modèles : `assets/miniatures/peur_unique.jpg`, `assets/miniatures/defauts_unique.jpg`.
+Modèle : `assets/miniatures/mamie.jpg` (2e version du 31/12). La 1re avait été jugée par Bryan « vraiment moins bien que celle de TOI ».
+
+**Ce qui faisait la différence avec TOI (9 de ses miniatures, 7 à 46 M de vues, regardées en grand) :**
+- Références données à ChatGPT : QUATRE vraies miniatures de TOI pour le style, jamais les nôtres (elles donnaient un dessin « autocollant », plat, visages d'émoji) + une planche de nos persos et du vrai lieu (`mamie_persos.jpg`).
+- Un vrai lieu de jour, complet et détaillé (façade, fleurs, ciel, ombres du soleil), pas un fond bleu flou. Remplace le conseil « décor flou et sombre » du §27 point 5.
+- Des corps entiers en plein mouvement (il plonge, il court, une semelle vers nous), pas deux bustes face à face.
+- Une seule action qui raconte tout, et un contraste : l'un sait et panique, l'autre ne sait rien et sourit.
+- Demander dans l'ordre : dessin, persos, scène ; puis UNE correction de jeu ; puis UNE retouche de détail en écrivant « garde tout identique ».
 
 ## 27. Ce que disent les 30 dernières vidéos de TOI et leurs commentaires (30/12)
 

@@ -4,7 +4,7 @@
 
 dossier_release : peur_voix.voix.m4a, .minutage.json, .plan.spec.json, .ecoute.json (release rendus-3d). Les mots sont datés par la réécoute.
 Posé ici, réplique par réplique : Tom remonté de trois demi-tons (c'est un enfant), l'effet téléphone (TEL), les silences trop longs raccourcis."""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI.parents[1]), str(ICI.parent / 'dernier_humain')]
@@ -13,7 +13,7 @@ import importlib.util, leo
 src = (ICI.parent / 'dernier_humain/0_bande.py').read_text().split('\nrel, out =')[0]; ns = {'__file__': str(ICI.parent / 'dernier_humain/0_bande.py')}; exec(compile(src, 'bande', 'exec'), ns); dater = ns['dater']
 TEL = {45, 47, 49, 51, 139, 154, 157, 214, 217, 219, 281, 283}   # voix entendue dans le téléphone (celui qui parle n'est pas à l'image)
 PAUSE = {0: .5}   # respiration après une réplique (défaut .34) ; un changement de scène prend .75
-SOUFFLE, SCENE = .34, .75
+SOUFFLE, SCENE = float(os.environ.get('SOUFFLE', .34)), float(os.environ.get('SCENE', .75))
 ENFANTS = {'tom': 3, **leo.VOIX_ENFANT}   # demi-tons : 7 ans depuis une voix de garçon, 3 ans depuis une voix de jeune fille
 
 
@@ -44,7 +44,7 @@ signes = lambda s: re.sub(r'« (?=\S)', '«\u00a0', re.sub(r' (?=[^\w\s«]+(\s|$
 son, lignes, caps, t, gagne = [], [], [], .3, 0
 for i, (sc, k, l) in enumerate(L):
     m = M[i]; assert m['who'] == l['who'], (i, m['text'], l['text']); a, b = max(0, m['start'] - .04), m['end'] + .08; x = v[int(a * SR):int(b * SR)].copy()
-    dit, ecrit = signes(re.sub(r'\[[^\]]*\]\s*', '', EC[i]['texte'])), signes(l['text'])
+    dit, ecrit = signes(re.sub(r'\[[^\]]*\]\s*', '', EC[i]['texte'])), signes(re.sub(r'\[[^\]]*\]\s*', '', l['text']))   # les balises d'émotion ne se lisent pas
     if len(dit) != len(ecrit): print('mots différents', i, dit, ecrit); dit = ecrit
     cs = dater(dit, ecrit, EC[i], m['start'], m['end'])
     if l['who'] in ENFANTS: q = ENFANTS[l['who']] / 12; n0 = len(x); x = ff(x, f'asetrate={int(SR * 2 ** q)},aresample={SR},atempo={2 ** -q:.5f}'); x = np.pad(x, (0, max(0, n0 - len(x))))[:n0]

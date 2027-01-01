@@ -1,0 +1,2226 @@
+{
+ "duration": 106.39,
+ "lines": [
+  {
+   "who": "narr",
+   "text": "Aujourd'hui, j'ai vingt-deux ans, j'ai toujours la casquette, et je reconnais les gens à leurs chaussures. Mon patron, des mocassins à glands. Karim, des baskets vertes avec un trou.",
+   "start": 0.0,
+   "end": 7.79,
+   "words": [
+    {
+     "word": "Aujourd'hui,",
+     "start": 0.0,
+     "end": 0.772
+    },
+    {
+     "word": "j'ai",
+     "start": 0.772,
+     "end": 0.89
+    },
+    {
+     "word": "vingt-deux",
+     "start": 0.89,
+     "end": 1.153
+    },
+    {
+     "word": "ans,",
+     "start": 1.153,
+     "end": 1.603
+    },
+    {
+     "word": "j'ai",
+     "start": 1.603,
+     "end": 1.878
+    },
+    {
+     "word": "toujours",
+     "start": 1.878,
+     "end": 2.069
+    },
+    {
+     "word": "la",
+     "start": 2.069,
+     "end": 2.217
+    },
+    {
+     "word": "casquette,",
+     "start": 2.217,
+     "end": 2.852
+    },
+    {
+     "word": "et",
+     "start": 2.852,
+     "end": 3.089
+    },
+    {
+     "word": "je",
+     "start": 3.089,
+     "end": 3.287
+    },
+    {
+     "word": "reconnais",
+     "start": 3.287,
+     "end": 3.623
+    },
+    {
+     "word": "les",
+     "start": 3.623,
+     "end": 3.722
+    },
+    {
+     "word": "gens",
+     "start": 3.722,
+     "end": 3.86
+    },
+    {
+     "word": "à",
+     "start": 3.86,
+     "end": 3.939
+    },
+    {
+     "word": "leurs",
+     "start": 3.939,
+     "end": 4.058
+    },
+    {
+     "word": "chaussures.",
+     "start": 4.058,
+     "end": 4.41
+    },
+    {
+     "word": "Mon",
+     "start": 4.41,
+     "end": 4.599
+    },
+    {
+     "word": "patron,",
+     "start": 4.599,
+     "end": 5.034
+    },
+    {
+     "word": "des",
+     "start": 5.034,
+     "end": 5.223
+    },
+    {
+     "word": "mocassins",
+     "start": 5.223,
+     "end": 5.638
+    },
+    {
+     "word": "à",
+     "start": 5.638,
+     "end": 5.752
+    },
+    {
+     "word": "glands.",
+     "start": 5.752,
+     "end": 5.991
+    },
+    {
+     "word": "Karim,",
+     "start": 5.991,
+     "end": 6.446
+    },
+    {
+     "word": "des",
+     "start": 6.446,
+     "end": 6.611
+    },
+    {
+     "word": "baskets",
+     "start": 6.611,
+     "end": 6.839
+    },
+    {
+     "word": "vertes",
+     "start": 6.839,
+     "end": 7.335
+    },
+    {
+     "word": "avec",
+     "start": 7.335,
+     "end": 7.48
+    },
+    {
+     "word": "un",
+     "start": 7.48,
+     "end": 7.625
+    },
+    {
+     "word": "trou.",
+     "start": 7.625,
+     "end": 7.79
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ça marche avec tout le monde, sauf avec ma mamie. Parce que dès que je m'assois à sa table, elle me retire ma casquette.",
+   "start": 8.04,
+   "end": 13.25,
+   "words": [
+    {
+     "word": "Ça",
+     "start": 8.04,
+     "end": 8.334
+    },
+    {
+     "word": "marche",
+     "start": 8.334,
+     "end": 8.599
+    },
+    {
+     "word": "avec",
+     "start": 8.599,
+     "end": 8.782
+    },
+    {
+     "word": "tout",
+     "start": 8.782,
+     "end": 8.945
+    },
+    {
+     "word": "le",
+     "start": 8.945,
+     "end": 9.067
+    },
+    {
+     "word": "monde,",
+     "start": 9.067,
+     "end": 9.25
+    },
+    {
+     "word": "sauf",
+     "start": 9.25,
+     "end": 9.759
+    },
+    {
+     "word": "avec",
+     "start": 9.759,
+     "end": 9.942
+    },
+    {
+     "word": "ma",
+     "start": 9.942,
+     "end": 10.085
+    },
+    {
+     "word": "mamie.",
+     "start": 10.085,
+     "end": 10.777
+    },
+    {
+     "word": "Parce",
+     "start": 10.777,
+     "end": 10.858
+    },
+    {
+     "word": "que",
+     "start": 10.858,
+     "end": 10.96
+    },
+    {
+     "word": "dès",
+     "start": 10.96,
+     "end": 11.143
+    },
+    {
+     "word": "que",
+     "start": 11.143,
+     "end": 11.245
+    },
+    {
+     "word": "je",
+     "start": 11.245,
+     "end": 11.286
+    },
+    {
+     "word": "m'assois",
+     "start": 11.286,
+     "end": 11.571
+    },
+    {
+     "word": "à",
+     "start": 11.571,
+     "end": 11.652
+    },
+    {
+     "word": "sa",
+     "start": 11.652,
+     "end": 11.754
+    },
+    {
+     "word": "table,",
+     "start": 11.754,
+     "end": 12.222
+    },
+    {
+     "word": "elle",
+     "start": 12.222,
+     "end": 12.283
+    },
+    {
+     "word": "me",
+     "start": 12.283,
+     "end": 12.426
+    },
+    {
+     "word": "retire",
+     "start": 12.426,
+     "end": 12.711
+    },
+    {
+     "word": "ma",
+     "start": 12.711,
+     "end": 12.853
+    },
+    {
+     "word": "casquette.",
+     "start": 12.853,
+     "end": 13.25
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Du coup, j'ai trouvé une solution. Je n'y vais plus. Depuis un an, tous les dimanches, je lui écris le même message.",
+   "start": 13.5,
+   "end": 18.58,
+   "words": [
+    {
+     "word": "Du",
+     "start": 13.5,
+     "end": 13.633
+    },
+    {
+     "word": "coup,",
+     "start": 13.633,
+     "end": 14.021
+    },
+    {
+     "word": "j'ai",
+     "start": 14.021,
+     "end": 14.307
+    },
+    {
+     "word": "trouvé",
+     "start": 14.307,
+     "end": 14.47
+    },
+    {
+     "word": "une",
+     "start": 14.47,
+     "end": 14.613
+    },
+    {
+     "word": "solution.",
+     "start": 14.613,
+     "end": 15.12
+    },
+    {
+     "word": "Je",
+     "start": 15.12,
+     "end": 15.25
+    },
+    {
+     "word": "n'y",
+     "start": 15.25,
+     "end": 15.402
+    },
+    {
+     "word": "vais",
+     "start": 15.402,
+     "end": 15.467
+    },
+    {
+     "word": "plus.",
+     "start": 15.467,
+     "end": 15.857
+    },
+    {
+     "word": "Depuis",
+     "start": 15.857,
+     "end": 16.148
+    },
+    {
+     "word": "un",
+     "start": 16.148,
+     "end": 16.276
+    },
+    {
+     "word": "an,",
+     "start": 16.276,
+     "end": 16.695
+    },
+    {
+     "word": "tous",
+     "start": 16.695,
+     "end": 16.757
+    },
+    {
+     "word": "les",
+     "start": 16.757,
+     "end": 16.901
+    },
+    {
+     "word": "dimanches,",
+     "start": 16.901,
+     "end": 17.395
+    },
+    {
+     "word": "je",
+     "start": 17.395,
+     "end": 17.498
+    },
+    {
+     "word": "lui",
+     "start": 17.498,
+     "end": 17.622
+    },
+    {
+     "word": "écris",
+     "start": 17.622,
+     "end": 17.849
+    },
+    {
+     "word": "le",
+     "start": 17.849,
+     "end": 17.972
+    },
+    {
+     "word": "même",
+     "start": 17.972,
+     "end": 18.137
+    },
+    {
+     "word": "message.",
+     "start": 18.137,
+     "end": 18.58
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et toi, derrière ton écran, je peux lever les yeux, si tu veux. Tu es à 1. Mais si tu t'abonnes maintenant… voilà, 300.",
+   "start": 18.83,
+   "end": 24.91,
+   "words": [
+    {
+     "word": "Et",
+     "start": 18.83,
+     "end": 18.969
+    },
+    {
+     "word": "toi,",
+     "start": 18.969,
+     "end": 19.375
+    },
+    {
+     "word": "derrière",
+     "start": 19.375,
+     "end": 19.588
+    },
+    {
+     "word": "ton",
+     "start": 19.588,
+     "end": 19.823
+    },
+    {
+     "word": "écran,",
+     "start": 19.823,
+     "end": 20.421
+    },
+    {
+     "word": "je",
+     "start": 20.421,
+     "end": 20.549
+    },
+    {
+     "word": "peux",
+     "start": 20.549,
+     "end": 20.699
+    },
+    {
+     "word": "lever",
+     "start": 20.699,
+     "end": 20.87
+    },
+    {
+     "word": "les",
+     "start": 20.87,
+     "end": 21.019
+    },
+    {
+     "word": "yeux,",
+     "start": 21.019,
+     "end": 21.212
+    },
+    {
+     "word": "si",
+     "start": 21.212,
+     "end": 21.361
+    },
+    {
+     "word": "tu",
+     "start": 21.361,
+     "end": 21.489
+    },
+    {
+     "word": "veux.",
+     "start": 21.489,
+     "end": 21.671
+    },
+    {
+     "word": "Tu",
+     "start": 21.671,
+     "end": 21.937
+    },
+    {
+     "word": "es",
+     "start": 21.937,
+     "end": 22.06
+    },
+    {
+     "word": "à",
+     "start": 22.06,
+     "end": 22.245
+    },
+    {
+     "word": "1.",
+     "start": 22.245,
+     "end": 22.445
+    },
+    {
+     "word": "Mais",
+     "start": 22.445,
+     "end": 22.74
+    },
+    {
+     "word": "si",
+     "start": 22.74,
+     "end": 22.869
+    },
+    {
+     "word": "tu",
+     "start": 22.869,
+     "end": 22.98
+    },
+    {
+     "word": "t'abonnes",
+     "start": 22.98,
+     "end": 23.33
+    },
+    {
+     "word": "maintenant…",
+     "start": 23.33,
+     "end": 23.891
+    },
+    {
+     "word": "voilà,",
+     "start": 23.891,
+     "end": 24.436
+    },
+    {
+     "word": "300.",
+     "start": 24.436,
+     "end": 24.91
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et puis ce dimanche, elle m'appelle. Elle dit qu'elle a fait mon gâteau, et sa voix est un peu bizarre. Donc cette fois, je descends du bus.",
+   "start": 25.16,
+   "end": 31.19,
+   "words": [
+    {
+     "word": "Et",
+     "start": 25.16,
+     "end": 25.24
+    },
+    {
+     "word": "puis",
+     "start": 25.24,
+     "end": 25.376
+    },
+    {
+     "word": "ce",
+     "start": 25.376,
+     "end": 25.558
+    },
+    {
+     "word": "dimanche,",
+     "start": 25.558,
+     "end": 26.217
+    },
+    {
+     "word": "elle",
+     "start": 26.217,
+     "end": 26.421
+    },
+    {
+     "word": "m'appelle.",
+     "start": 26.421,
+     "end": 26.853
+    },
+    {
+     "word": "Elle",
+     "start": 26.853,
+     "end": 27.21
+    },
+    {
+     "word": "dit",
+     "start": 27.21,
+     "end": 27.357
+    },
+    {
+     "word": "qu'elle",
+     "start": 27.357,
+     "end": 27.525
+    },
+    {
+     "word": "a",
+     "start": 27.525,
+     "end": 27.609
+    },
+    {
+     "word": "fait",
+     "start": 27.609,
+     "end": 27.693
+    },
+    {
+     "word": "mon",
+     "start": 27.693,
+     "end": 27.819
+    },
+    {
+     "word": "gâteau,",
+     "start": 27.819,
+     "end": 28.156
+    },
+    {
+     "word": "et",
+     "start": 28.156,
+     "end": 28.499
+    },
+    {
+     "word": "sa",
+     "start": 28.499,
+     "end": 28.633
+    },
+    {
+     "word": "voix",
+     "start": 28.633,
+     "end": 28.805
+    },
+    {
+     "word": "est",
+     "start": 28.805,
+     "end": 28.995
+    },
+    {
+     "word": "un",
+     "start": 28.995,
+     "end": 29.129
+    },
+    {
+     "word": "peu",
+     "start": 29.129,
+     "end": 29.224
+    },
+    {
+     "word": "bizarre.",
+     "start": 29.224,
+     "end": 29.593
+    },
+    {
+     "word": "Donc",
+     "start": 29.593,
+     "end": 29.897
+    },
+    {
+     "word": "cette",
+     "start": 29.897,
+     "end": 30.05
+    },
+    {
+     "word": "fois,",
+     "start": 30.05,
+     "end": 30.354
+    },
+    {
+     "word": "je",
+     "start": 30.354,
+     "end": 30.535
+    },
+    {
+     "word": "descends",
+     "start": 30.535,
+     "end": 30.797
+    },
+    {
+     "word": "du",
+     "start": 30.797,
+     "end": 30.898
+    },
+    {
+     "word": "bus.",
+     "start": 30.898,
+     "end": 31.19
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Pas de casquette à table.",
+   "start": 31.44,
+   "end": 32.73,
+   "words": [
+    {
+     "word": "Pas",
+     "start": 31.44,
+     "end": 31.537
+    },
+    {
+     "word": "de",
+     "start": 31.537,
+     "end": 31.666
+    },
+    {
+     "word": "casquette",
+     "start": 31.666,
+     "end": 32.139
+    },
+    {
+     "word": "à",
+     "start": 32.139,
+     "end": 32.354
+    },
+    {
+     "word": "table.",
+     "start": 32.354,
+     "end": 32.73
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je garde les yeux sur ma soupe. Je regarde ma cuillère. Et dans la cuillère, à l'envers, tout petit, il y a un chiffre rouge.",
+   "start": 32.98,
+   "end": 38.61,
+   "words": [
+    {
+     "word": "Je",
+     "start": 32.98,
+     "end": 33.074
+    },
+    {
+     "word": "garde",
+     "start": 33.074,
+     "end": 33.345
+    },
+    {
+     "word": "les",
+     "start": 33.345,
+     "end": 33.47
+    },
+    {
+     "word": "yeux",
+     "start": 33.47,
+     "end": 33.637
+    },
+    {
+     "word": "sur",
+     "start": 33.637,
+     "end": 33.783
+    },
+    {
+     "word": "ma",
+     "start": 33.783,
+     "end": 33.929
+    },
+    {
+     "word": "soupe.",
+     "start": 33.929,
+     "end": 34.446
+    },
+    {
+     "word": "Je",
+     "start": 34.446,
+     "end": 34.597
+    },
+    {
+     "word": "regarde",
+     "start": 34.597,
+     "end": 34.856
+    },
+    {
+     "word": "ma",
+     "start": 34.856,
+     "end": 35.007
+    },
+    {
+     "word": "cuillère.",
+     "start": 35.007,
+     "end": 35.442
+    },
+    {
+     "word": "Et",
+     "start": 35.442,
+     "end": 35.633
+    },
+    {
+     "word": "dans",
+     "start": 35.633,
+     "end": 35.747
+    },
+    {
+     "word": "la",
+     "start": 35.747,
+     "end": 35.862
+    },
+    {
+     "word": "cuillère,",
+     "start": 35.862,
+     "end": 36.454
+    },
+    {
+     "word": "à",
+     "start": 36.454,
+     "end": 36.53
+    },
+    {
+     "word": "l'envers,",
+     "start": 36.53,
+     "end": 36.988
+    },
+    {
+     "word": "tout",
+     "start": 36.988,
+     "end": 37.122
+    },
+    {
+     "word": "petit,",
+     "start": 37.122,
+     "end": 37.584
+    },
+    {
+     "word": "il",
+     "start": 37.584,
+     "end": 37.71
+    },
+    {
+     "word": "y",
+     "start": 37.71,
+     "end": 37.814
+    },
+    {
+     "word": "a",
+     "start": 37.814,
+     "end": 37.856
+    },
+    {
+     "word": "un",
+     "start": 37.856,
+     "end": 37.94
+    },
+    {
+     "word": "chiffre",
+     "start": 37.94,
+     "end": 38.275
+    },
+    {
+     "word": "rouge.",
+     "start": 38.275,
+     "end": 38.61
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors je lève la tête, et il reste 3.",
+   "start": 38.86,
+   "end": 40.84,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 38.86,
+     "end": 39.118
+    },
+    {
+     "word": "je",
+     "start": 39.118,
+     "end": 39.36
+    },
+    {
+     "word": "lève",
+     "start": 39.36,
+     "end": 39.633
+    },
+    {
+     "word": "la",
+     "start": 39.633,
+     "end": 39.815
+    },
+    {
+     "word": "tête,",
+     "start": 39.815,
+     "end": 40.04
+    },
+    {
+     "word": "et",
+     "start": 40.04,
+     "end": 40.379
+    },
+    {
+     "word": "il",
+     "start": 40.379,
+     "end": 40.447
+    },
+    {
+     "word": "reste",
+     "start": 40.447,
+     "end": 40.709
+    },
+    {
+     "word": "3.",
+     "start": 40.709,
+     "end": 40.84
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Mange, ça refroidit.",
+   "start": 41.09,
+   "end": 42.5,
+   "words": [
+    {
+     "word": "Mange,",
+     "start": 41.09,
+     "end": 41.677
+    },
+    {
+     "word": "ça",
+     "start": 41.677,
+     "end": 41.912
+    },
+    {
+     "word": "refroidit.",
+     "start": 41.912,
+     "end": 42.5
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Mais une demi-heure plus tard, Karim klaxonne. Ce soir, on joue la finale, et je suis le seul gardien. J'embrasse ma mamie, je dis « dimanche prochain, promis », et quand je me retourne au portail, le 3 est devenu 2.",
+   "start": 42.75,
+   "end": 52.05,
+   "words": [
+    {
+     "word": "Mais",
+     "start": 42.75,
+     "end": 42.844
+    },
+    {
+     "word": "une",
+     "start": 42.844,
+     "end": 42.991
+    },
+    {
+     "word": "demi-heure",
+     "start": 42.991,
+     "end": 43.284
+    },
+    {
+     "word": "plus",
+     "start": 43.284,
+     "end": 43.472
+    },
+    {
+     "word": "tard,",
+     "start": 43.472,
+     "end": 43.912
+    },
+    {
+     "word": "Karim",
+     "start": 43.912,
+     "end": 44.163
+    },
+    {
+     "word": "klaxonne.",
+     "start": 44.163,
+     "end": 44.812
+    },
+    {
+     "word": "Ce",
+     "start": 44.812,
+     "end": 45.017
+    },
+    {
+     "word": "soir,",
+     "start": 45.017,
+     "end": 45.366
+    },
+    {
+     "word": "on",
+     "start": 45.366,
+     "end": 45.51
+    },
+    {
+     "word": "joue",
+     "start": 45.51,
+     "end": 45.654
+    },
+    {
+     "word": "la",
+     "start": 45.654,
+     "end": 45.777
+    },
+    {
+     "word": "finale,",
+     "start": 45.777,
+     "end": 46.023
+    },
+    {
+     "word": "et",
+     "start": 46.023,
+     "end": 46.29
+    },
+    {
+     "word": "je",
+     "start": 46.29,
+     "end": 46.413
+    },
+    {
+     "word": "suis",
+     "start": 46.413,
+     "end": 46.557
+    },
+    {
+     "word": "le",
+     "start": 46.557,
+     "end": 46.659
+    },
+    {
+     "word": "seul",
+     "start": 46.659,
+     "end": 46.885
+    },
+    {
+     "word": "gardien.",
+     "start": 46.885,
+     "end": 47.209
+    },
+    {
+     "word": "J'embrasse",
+     "start": 47.209,
+     "end": 47.673
+    },
+    {
+     "word": "ma",
+     "start": 47.673,
+     "end": 47.814
+    },
+    {
+     "word": "mamie,",
+     "start": 47.814,
+     "end": 48.258
+    },
+    {
+     "word": "je",
+     "start": 48.258,
+     "end": 48.339
+    },
+    {
+     "word": "dis «",
+     "start": 48.339,
+     "end": 48.501
+    },
+    {
+     "word": "dimanche",
+     "start": 48.55,
+     "end": 48.945
+    },
+    {
+     "word": "prochain,",
+     "start": 48.945,
+     "end": 49.389
+    },
+    {
+     "word": "promis »,",
+     "start": 49.389,
+     "end": 49.564
+    },
+    {
+     "word": "et",
+     "start": 49.622,
+     "end": 49.834
+    },
+    {
+     "word": "quand",
+     "start": 49.834,
+     "end": 49.95
+    },
+    {
+     "word": "je",
+     "start": 49.95,
+     "end": 50.046
+    },
+    {
+     "word": "me",
+     "start": 50.046,
+     "end": 50.123
+    },
+    {
+     "word": "retourne",
+     "start": 50.123,
+     "end": 50.354
+    },
+    {
+     "word": "au",
+     "start": 50.354,
+     "end": 50.431
+    },
+    {
+     "word": "portail,",
+     "start": 50.431,
+     "end": 51.009
+    },
+    {
+     "word": "le",
+     "start": 51.009,
+     "end": 51.087
+    },
+    {
+     "word": "3",
+     "start": 51.087,
+     "end": 51.298
+    },
+    {
+     "word": "est",
+     "start": 51.298,
+     "end": 51.549
+    },
+    {
+     "word": "devenu",
+     "start": 51.549,
+     "end": 51.857
+    },
+    {
+     "word": "2.",
+     "start": 51.857,
+     "end": 52.05
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Non, mais là, c'est vrai ! Je viendrai tous les dimanches ! Et le mercredi !",
+   "start": 52.3,
+   "end": 55.69,
+   "words": [
+    {
+     "word": "Non,",
+     "start": 52.3,
+     "end": 52.724
+    },
+    {
+     "word": "mais",
+     "start": 52.724,
+     "end": 52.79
+    },
+    {
+     "word": "là,",
+     "start": 52.79,
+     "end": 52.92
+    },
+    {
+     "word": "c'est",
+     "start": 52.92,
+     "end": 53.182
+    },
+    {
+     "word": "vrai !",
+     "start": 53.182,
+     "end": 53.548
+    },
+    {
+     "word": "Je",
+     "start": 53.64,
+     "end": 53.88
+    },
+    {
+     "word": "viendrai",
+     "start": 53.88,
+     "end": 54.207
+    },
+    {
+     "word": "tous",
+     "start": 54.207,
+     "end": 54.425
+    },
+    {
+     "word": "les",
+     "start": 54.425,
+     "end": 54.556
+    },
+    {
+     "word": "dimanches !",
+     "start": 54.556,
+     "end": 54.948
+    },
+    {
+     "word": "Et",
+     "start": 54.992,
+     "end": 55.227
+    },
+    {
+     "word": "le",
+     "start": 55.227,
+     "end": 55.312
+    },
+    {
+     "word": "mercredi !",
+     "start": 55.312,
+     "end": 55.648
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Toujours 2. Ce chiffre se fiche de ce que je promets. Il compte ce que je vais vraiment faire.",
+   "start": 55.94,
+   "end": 59.86,
+   "words": [
+    {
+     "word": "Toujours",
+     "start": 55.94,
+     "end": 56.63
+    },
+    {
+     "word": "2.",
+     "start": 56.63,
+     "end": 56.672
+    },
+    {
+     "word": "Ce",
+     "start": 56.672,
+     "end": 56.973
+    },
+    {
+     "word": "chiffre",
+     "start": 56.973,
+     "end": 57.274
+    },
+    {
+     "word": "se",
+     "start": 57.274,
+     "end": 57.434
+    },
+    {
+     "word": "fiche",
+     "start": 57.434,
+     "end": 57.717
+    },
+    {
+     "word": "de",
+     "start": 57.717,
+     "end": 57.824
+    },
+    {
+     "word": "ce",
+     "start": 57.824,
+     "end": 57.895
+    },
+    {
+     "word": "que",
+     "start": 57.895,
+     "end": 57.966
+    },
+    {
+     "word": "je",
+     "start": 57.966,
+     "end": 58.036
+    },
+    {
+     "word": "promets.",
+     "start": 58.036,
+     "end": 58.408
+    },
+    {
+     "word": "Il",
+     "start": 58.408,
+     "end": 58.515
+    },
+    {
+     "word": "compte",
+     "start": 58.515,
+     "end": 58.771
+    },
+    {
+     "word": "ce",
+     "start": 58.771,
+     "end": 58.899
+    },
+    {
+     "word": "que",
+     "start": 58.899,
+     "end": 59.006
+    },
+    {
+     "word": "je",
+     "start": 59.006,
+     "end": 59.091
+    },
+    {
+     "word": "vais",
+     "start": 59.091,
+     "end": 59.198
+    },
+    {
+     "word": "vraiment",
+     "start": 59.198,
+     "end": 59.518
+    },
+    {
+     "word": "faire.",
+     "start": 59.518,
+     "end": 59.86
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Derrière la vitre, elle lave les deux assiettes. Elle essuie la mienne, elle la range, et elle s'assoit toute seule devant ma chaise.",
+   "start": 60.11,
+   "end": 65.44,
+   "words": [
+    {
+     "word": "Derrière",
+     "start": 60.11,
+     "end": 60.429
+    },
+    {
+     "word": "la",
+     "start": 60.429,
+     "end": 60.561
+    },
+    {
+     "word": "vitre,",
+     "start": 60.561,
+     "end": 61.176
+    },
+    {
+     "word": "elle",
+     "start": 61.176,
+     "end": 61.242
+    },
+    {
+     "word": "lave",
+     "start": 61.242,
+     "end": 61.484
+    },
+    {
+     "word": "les",
+     "start": 61.484,
+     "end": 61.594
+    },
+    {
+     "word": "deux",
+     "start": 61.594,
+     "end": 61.704
+    },
+    {
+     "word": "assiettes.",
+     "start": 61.704,
+     "end": 62.165
+    },
+    {
+     "word": "Elle",
+     "start": 62.165,
+     "end": 62.436
+    },
+    {
+     "word": "essuie",
+     "start": 62.436,
+     "end": 62.648
+    },
+    {
+     "word": "la",
+     "start": 62.648,
+     "end": 62.726
+    },
+    {
+     "word": "mienne,",
+     "start": 62.726,
+     "end": 63.197
+    },
+    {
+     "word": "elle",
+     "start": 63.197,
+     "end": 63.313
+    },
+    {
+     "word": "la",
+     "start": 63.313,
+     "end": 63.487
+    },
+    {
+     "word": "range,",
+     "start": 63.487,
+     "end": 63.738
+    },
+    {
+     "word": "et",
+     "start": 63.738,
+     "end": 64.067
+    },
+    {
+     "word": "elle",
+     "start": 64.067,
+     "end": 64.183
+    },
+    {
+     "word": "s'assoit",
+     "start": 64.183,
+     "end": 64.512
+    },
+    {
+     "word": "toute",
+     "start": 64.512,
+     "end": 64.647
+    },
+    {
+     "word": "seule",
+     "start": 64.647,
+     "end": 64.86
+    },
+    {
+     "word": "devant",
+     "start": 64.86,
+     "end": 65.034
+    },
+    {
+     "word": "ma",
+     "start": 65.034,
+     "end": 65.208
+    },
+    {
+     "word": "chaise.",
+     "start": 65.208,
+     "end": 65.44
+    }
+   ]
+  },
+  {
+   "who": "karim",
+   "text": "Bon, tu montes ? Ils vont commencer sans nous !",
+   "start": 65.69,
+   "end": 67.51,
+   "words": [
+    {
+     "word": "Bon,",
+     "start": 65.69,
+     "end": 66.029
+    },
+    {
+     "word": "tu",
+     "start": 66.029,
+     "end": 66.169
+    },
+    {
+     "word": "montes ?",
+     "start": 66.169,
+     "end": 66.551
+    },
+    {
+     "word": "Ils",
+     "start": 66.615,
+     "end": 66.786
+    },
+    {
+     "word": "vont",
+     "start": 66.786,
+     "end": 66.863
+    },
+    {
+     "word": "commencer",
+     "start": 66.863,
+     "end": 67.129
+    },
+    {
+     "word": "sans",
+     "start": 67.129,
+     "end": 67.262
+    },
+    {
+     "word": "nous !",
+     "start": 67.262,
+     "end": 67.46
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Je regarde le scooter, je regarde la fenêtre, et je lui rends le casque.",
+   "start": 67.76,
+   "end": 71.71,
+   "words": [
+    {
+     "word": "Je",
+     "start": 67.76,
+     "end": 67.893
+    },
+    {
+     "word": "regarde",
+     "start": 67.893,
+     "end": 68.18
+    },
+    {
+     "word": "le",
+     "start": 68.18,
+     "end": 68.343
+    },
+    {
+     "word": "scooter,",
+     "start": 68.343,
+     "end": 69.305
+    },
+    {
+     "word": "je",
+     "start": 69.305,
+     "end": 69.408
+    },
+    {
+     "word": "regarde",
+     "start": 69.408,
+     "end": 69.674
+    },
+    {
+     "word": "la",
+     "start": 69.674,
+     "end": 69.796
+    },
+    {
+     "word": "fenêtre,",
+     "start": 69.796,
+     "end": 70.431
+    },
+    {
+     "word": "et",
+     "start": 70.431,
+     "end": 70.717
+    },
+    {
+     "word": "je",
+     "start": 70.717,
+     "end": 70.942
+    },
+    {
+     "word": "lui",
+     "start": 70.942,
+     "end": 71.065
+    },
+    {
+     "word": "rends",
+     "start": 71.065,
+     "end": 71.29
+    },
+    {
+     "word": "le",
+     "start": 71.29,
+     "end": 71.311
+    },
+    {
+     "word": "casque.",
+     "start": 71.311,
+     "end": 71.71
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Commencez sans moi.",
+   "start": 71.96,
+   "end": 72.89,
+   "words": [
+    {
+     "word": "Commencez",
+     "start": 71.96,
+     "end": 72.392
+    },
+    {
+     "word": "sans",
+     "start": 72.392,
+     "end": 72.547
+    },
+    {
+     "word": "moi.",
+     "start": 72.547,
+     "end": 72.89
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et je retourne sonner chez ma mamie.",
+   "start": 73.14,
+   "end": 74.69,
+   "words": [
+    {
+     "word": "Et",
+     "start": 73.14,
+     "end": 73.214
+    },
+    {
+     "word": "je",
+     "start": 73.214,
+     "end": 73.363
+    },
+    {
+     "word": "retourne",
+     "start": 73.363,
+     "end": 73.745
+    },
+    {
+     "word": "sonner",
+     "start": 73.745,
+     "end": 74.042
+    },
+    {
+     "word": "chez",
+     "start": 74.042,
+     "end": 74.149
+    },
+    {
+     "word": "ma",
+     "start": 74.149,
+     "end": 74.34
+    },
+    {
+     "word": "mamie.",
+     "start": 74.34,
+     "end": 74.69
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "T'as oublié quelque chose ?",
+   "start": 74.94,
+   "end": 76.07,
+   "words": [
+    {
+     "word": "T'as",
+     "start": 74.94,
+     "end": 75.059
+    },
+    {
+     "word": "oublié",
+     "start": 75.059,
+     "end": 75.342
+    },
+    {
+     "word": "quelque",
+     "start": 75.342,
+     "end": 75.603
+    },
+    {
+     "word": "chose ?",
+     "start": 75.603,
+     "end": 75.992
+    }
+   ]
+  },
+  {
+   "who": "hero",
+   "text": "Ouais. La vaisselle.",
+   "start": 76.32,
+   "end": 78.47,
+   "words": [
+    {
+     "word": "Ouais.",
+     "start": 76.32,
+     "end": 77.583
+    },
+    {
+     "word": "La",
+     "start": 77.583,
+     "end": 78.033
+    },
+    {
+     "word": "vaisselle.",
+     "start": 78.033,
+     "end": 78.47
+    }
+   ]
+  },
+  {
+   "who": "mamie",
+   "text": "Elle est faite, la vaisselle.",
+   "start": 78.72,
+   "end": 80.17,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 78.72,
+     "end": 78.837
+    },
+    {
+     "word": "est",
+     "start": 78.837,
+     "end": 79.008
+    },
+    {
+     "word": "faite,",
+     "start": 79.008,
+     "end": 79.52
+    },
+    {
+     "word": "la",
+     "start": 79.52,
+     "end": 79.712
+    },
+    {
+     "word": "vaisselle.",
+     "start": 79.712,
+     "end": 80.17
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Alors j'ouvre le placard, je sors une assiette propre, et je la mets dans l'évier.",
+   "start": 80.42,
+   "end": 84.17,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 80.42,
+     "end": 80.608
+    },
+    {
+     "word": "j'ouvre",
+     "start": 80.608,
+     "end": 81.073
+    },
+    {
+     "word": "le",
+     "start": 81.073,
+     "end": 81.183
+    },
+    {
+     "word": "placard,",
+     "start": 81.183,
+     "end": 82.002
+    },
+    {
+     "word": "je",
+     "start": 82.002,
+     "end": 82.179
+    },
+    {
+     "word": "sors",
+     "start": 82.179,
+     "end": 82.489
+    },
+    {
+     "word": "une",
+     "start": 82.489,
+     "end": 82.599
+    },
+    {
+     "word": "assiette",
+     "start": 82.599,
+     "end": 82.909
+    },
+    {
+     "word": "propre,",
+     "start": 82.909,
+     "end": 83.285
+    },
+    {
+     "word": "et",
+     "start": 83.285,
+     "end": 83.55
+    },
+    {
+     "word": "je",
+     "start": 83.55,
+     "end": 83.632
+    },
+    {
+     "word": "la",
+     "start": 83.632,
+     "end": 83.699
+    },
+    {
+     "word": "mets",
+     "start": 83.699,
+     "end": 83.798
+    },
+    {
+     "word": "dans",
+     "start": 83.798,
+     "end": 83.88
+    },
+    {
+     "word": "l'évier.",
+     "start": 83.88,
+     "end": 84.17
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Elle me regarde un moment. Puis elle va chercher la grande soupière, celle qu'on ne sort qu'à Noël, et elle me la pose dans les mains.",
+   "start": 84.42,
+   "end": 89.98,
+   "words": [
+    {
+     "word": "Elle",
+     "start": 84.42,
+     "end": 84.727
+    },
+    {
+     "word": "me",
+     "start": 84.727,
+     "end": 84.876
+    },
+    {
+     "word": "regarde",
+     "start": 84.876,
+     "end": 85.174
+    },
+    {
+     "word": "un",
+     "start": 85.174,
+     "end": 85.301
+    },
+    {
+     "word": "moment.",
+     "start": 85.301,
+     "end": 85.854
+    },
+    {
+     "word": "Puis",
+     "start": 85.854,
+     "end": 86.237
+    },
+    {
+     "word": "elle",
+     "start": 86.237,
+     "end": 86.364
+    },
+    {
+     "word": "va",
+     "start": 86.364,
+     "end": 86.449
+    },
+    {
+     "word": "chercher",
+     "start": 86.449,
+     "end": 86.704
+    },
+    {
+     "word": "la",
+     "start": 86.704,
+     "end": 86.874
+    },
+    {
+     "word": "grande",
+     "start": 86.874,
+     "end": 87.193
+    },
+    {
+     "word": "soupière,",
+     "start": 87.193,
+     "end": 87.874
+    },
+    {
+     "word": "celle",
+     "start": 87.874,
+     "end": 88.065
+    },
+    {
+     "word": "qu'on",
+     "start": 88.065,
+     "end": 88.235
+    },
+    {
+     "word": "ne",
+     "start": 88.235,
+     "end": 88.278
+    },
+    {
+     "word": "sort",
+     "start": 88.278,
+     "end": 88.405
+    },
+    {
+     "word": "qu'à",
+     "start": 88.405,
+     "end": 88.639
+    },
+    {
+     "word": "Noël,",
+     "start": 88.639,
+     "end": 88.923
+    },
+    {
+     "word": "et",
+     "start": 88.923,
+     "end": 89.162
+    },
+    {
+     "word": "elle",
+     "start": 89.162,
+     "end": 89.264
+    },
+    {
+     "word": "me",
+     "start": 89.264,
+     "end": 89.349
+    },
+    {
+     "word": "la",
+     "start": 89.349,
+     "end": 89.434
+    },
+    {
+     "word": "pose",
+     "start": 89.434,
+     "end": 89.673
+    },
+    {
+     "word": "dans",
+     "start": 89.673,
+     "end": 89.758
+    },
+    {
+     "word": "les",
+     "start": 89.758,
+     "end": 89.844
+    },
+    {
+     "word": "mains.",
+     "start": 89.844,
+     "end": 89.98
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "On relave toute la cuisine. Elle me raconte que Papi cassait un verre par semaine, exprès, pour être viré de la vaisselle.",
+   "start": 90.23,
+   "end": 95.61,
+   "words": [
+    {
+     "word": "On",
+     "start": 90.23,
+     "end": 90.355
+    },
+    {
+     "word": "relave",
+     "start": 90.355,
+     "end": 90.719
+    },
+    {
+     "word": "toute",
+     "start": 90.719,
+     "end": 90.969
+    },
+    {
+     "word": "la",
+     "start": 90.969,
+     "end": 91.151
+    },
+    {
+     "word": "cuisine.",
+     "start": 91.151,
+     "end": 91.644
+    },
+    {
+     "word": "Elle",
+     "start": 91.644,
+     "end": 91.851
+    },
+    {
+     "word": "me",
+     "start": 91.851,
+     "end": 91.975
+    },
+    {
+     "word": "raconte",
+     "start": 91.975,
+     "end": 92.252
+    },
+    {
+     "word": "que",
+     "start": 92.252,
+     "end": 92.439
+    },
+    {
+     "word": "Papi",
+     "start": 92.439,
+     "end": 92.675
+    },
+    {
+     "word": "cassait",
+     "start": 92.675,
+     "end": 92.933
+    },
+    {
+     "word": "un",
+     "start": 92.933,
+     "end": 93.154
+    },
+    {
+     "word": "verre",
+     "start": 93.154,
+     "end": 93.393
+    },
+    {
+     "word": "par",
+     "start": 93.393,
+     "end": 93.467
+    },
+    {
+     "word": "semaine,",
+     "start": 93.467,
+     "end": 93.964
+    },
+    {
+     "word": "exprès,",
+     "start": 93.964,
+     "end": 94.451
+    },
+    {
+     "word": "pour",
+     "start": 94.451,
+     "end": 94.538
+    },
+    {
+     "word": "être",
+     "start": 94.538,
+     "end": 94.692
+    },
+    {
+     "word": "viré",
+     "start": 94.692,
+     "end": 95.085
+    },
+    {
+     "word": "de",
+     "start": 95.085,
+     "end": 95.173
+    },
+    {
+     "word": "la",
+     "start": 95.173,
+     "end": 95.238
+    },
+    {
+     "word": "vaisselle.",
+     "start": 95.238,
+     "end": 95.61
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Et au milieu d'une phrase, au-dessus de ses cheveux, le 2 se met à tourner. 5. 12. 18.",
+   "start": 95.86,
+   "end": 101.18,
+   "words": [
+    {
+     "word": "Et",
+     "start": 95.86,
+     "end": 95.93
+    },
+    {
+     "word": "au",
+     "start": 95.93,
+     "end": 96.05
+    },
+    {
+     "word": "milieu",
+     "start": 96.05,
+     "end": 96.349
+    },
+    {
+     "word": "d'une",
+     "start": 96.349,
+     "end": 96.569
+    },
+    {
+     "word": "phrase,",
+     "start": 96.569,
+     "end": 97.168
+    },
+    {
+     "word": "au-dessus",
+     "start": 97.168,
+     "end": 97.488
+    },
+    {
+     "word": "de",
+     "start": 97.488,
+     "end": 97.608
+    },
+    {
+     "word": "ses",
+     "start": 97.608,
+     "end": 97.748
+    },
+    {
+     "word": "cheveux,",
+     "start": 97.748,
+     "end": 98.227
+    },
+    {
+     "word": "le",
+     "start": 98.227,
+     "end": 98.341
+    },
+    {
+     "word": "2",
+     "start": 98.341,
+     "end": 98.548
+    },
+    {
+     "word": "se",
+     "start": 98.548,
+     "end": 98.776
+    },
+    {
+     "word": "met",
+     "start": 98.776,
+     "end": 98.914
+    },
+    {
+     "word": "à",
+     "start": 98.914,
+     "end": 99.074
+    },
+    {
+     "word": "tourner.",
+     "start": 99.074,
+     "end": 99.531
+    },
+    {
+     "word": "5.",
+     "start": 99.531,
+     "end": 100.07
+    },
+    {
+     "word": "12.",
+     "start": 100.07,
+     "end": 100.6
+    },
+    {
+     "word": "18.",
+     "start": 100.6,
+     "end": 101.18
+    }
+   ]
+  },
+  {
+   "who": "narr",
+   "text": "Ce soir-là, quand je rentre à pied, sans finale et sans scooter, il s'est arrêté sur 21.",
+   "start": 101.43,
+   "end": 105.84,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 101.43,
+     "end": 101.582
+    },
+    {
+     "word": "soir-là,",
+     "start": 101.582,
+     "end": 102.151
+    },
+    {
+     "word": "quand",
+     "start": 102.151,
+     "end": 102.232
+    },
+    {
+     "word": "je",
+     "start": 102.232,
+     "end": 102.334
+    },
+    {
+     "word": "rentre",
+     "start": 102.334,
+     "end": 102.597
+    },
+    {
+     "word": "à",
+     "start": 102.597,
+     "end": 102.658
+    },
+    {
+     "word": "pied,",
+     "start": 102.658,
+     "end": 103.024
+    },
+    {
+     "word": "sans",
+     "start": 103.024,
+     "end": 103.186
+    },
+    {
+     "word": "finale",
+     "start": 103.186,
+     "end": 103.491
+    },
+    {
+     "word": "et",
+     "start": 103.491,
+     "end": 103.714
+    },
+    {
+     "word": "sans",
+     "start": 103.714,
+     "end": 103.917
+    },
+    {
+     "word": "scooter,",
+     "start": 103.917,
+     "end": 104.567
+    },
+    {
+     "word": "il",
+     "start": 104.567,
+     "end": 104.67
+    },
+    {
+     "word": "s'est",
+     "start": 104.67,
+     "end": 104.836
+    },
+    {
+     "word": "arrêté",
+     "start": 104.836,
+     "end": 105.167
+    },
+    {
+     "word": "sur",
+     "start": 105.167,
+     "end": 105.354
+    },
+    {
+     "word": "21.",
+     "start": 105.354,
+     "end": 105.84
+    }
+   ]
+  }
+ ],
+ "premiere": 46
+}

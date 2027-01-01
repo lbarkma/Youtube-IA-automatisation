@@ -25,7 +25,7 @@ On prend que des sujet gagnant qui fonctionne soit chez d'autres chaines soit da
 ## Sa tête et sa voix (fixées par le fil de fabrication)
 - Visage blanc et rond, cheveux bruns courts, **sweat vert à capuche** (`#2f9a4a`), jean bleu. Le même vert à tous les âges et sur toutes les miniatures.
 - Un costume seulement si l'histoire le demande (facteur dans « PEUR »), par-dessus le sweat vert.
-- Voix : **Hugo**, pour Léo adulte et pour ce qu'il raconte. Léo à 3 ans : Lucie, remontée au montage (demi-tons dans `leo.py`). Toujours les mêmes.
+- Voix : **Hugo**, pour Léo adulte et pour ce qu'il raconte. Léo à 3 ans et à 8 ans : Lucie, remontée au montage de 4,5 et 2,5 demi-tons (`leo.py`). Toujours les mêmes.
 - Dessin : `scripts/blender/leo.py` (une seule définition, commune aux longues et aux Shorts), planche `assets/persos/leo_reference.png`. Miniature : §26 et §29 de `docs/methode-longues-ifstorm.md`.
 
 ## Sa famille et son ami
@@ -33,10 +33,10 @@ On prend que des sujet gagnant qui fonctionne soit chez d'autres chaines soit da
 | Qui | Ce qui ne change pas | Voix |
 |---|---|---|
 | **Mamie** | La mère de sa mère. Chignon gris, lunettes, gilet rose. Fait des gâteaux, triche aux cartes, devine tout et ne dit rien : elle fait un geste. « Mange, ça refroidit. » | celle du Short MAMIE |
-| **Maman** | Infirmière, toujours pressée, regarde sa montre. S'inquiète en silence. | à fixer, puis garder |
+| **Maman** | Infirmière, toujours pressée, regarde sa montre. S'inquiète en silence. | Corinne |
 | **Papa** | Gentil, à côté de la question (« Et… il compte bien ? »). Pull jaune, barbe de trois jours. | Voxan |
-| **Papi** | Casquette marron, même à table. Parle peu, casse les verres exprès. | à fixer, puis garder |
-| **Karim** | Son meilleur ami depuis la maternelle, 22 ans, cheveux bouclés. Dit oui aux pires idées et pose la question que tout le monde se pose. Veut une coloc avec un vrai garage. | à fixer, puis garder |
+| **Papi** | Casquette marron, même à table. Parle peu, casse les verres exprès. | Peter |
+| **Karim** | Son meilleur ami depuis la maternelle, 22 ans, cheveux bouclés. Dit oui aux pires idées et pose la question que tout le monde se pose. Veut une coloc avec un vrai garage. | Corentin |
 
 ## Ce qui reste vrai partout, ce qui change
 

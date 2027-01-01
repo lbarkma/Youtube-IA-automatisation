@@ -6,6 +6,7 @@
 //     "pose": [[0, "assis"], [2, "debout"]],            assis | debout (dressé sur ses pattes arrière, pattes avant posées à droite, haut ≈ 1,45 m)
 //     "expr": [[0, "juge"], [2, "leche"]],              content (langue, yeux ronds) | juge (paupières mi-closes) | triste (oreilles basses, yeux humides) | joie (yeux fermés, langue) | leche (grande langue qui lèche) | mord (gueule ouverte, dents)
 //     "queue": [[0, 0], [2, 5]] } ] }                   battements par seconde
+// "espece": "pigeon" (31/12) : Gérard. expr juge | rond | dort | fier | triste | indigne ; "gonfle", "toque", "vole", "regard", "haut" ; "bec": "crochu" = perroquet. À poser à l'échelle ~.36.
 // "espece": "chat" (27/12) : chat assis, de face, tête à y ≈ 545-770 → ob['tete'] = (545, 770). expr : juge (blasé, paupières lourdes) | content
 //     (yeux fermés, ronronne) | baille (gueule grande ouverte) | rond (yeux grands ouverts) | dort ; "regard": [[t, -1 à 1], …] où vont les pupilles ; queue lente (0,3 à 0,6).
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
@@ -90,6 +91,29 @@ function teteChat(g, x, y, e, t, c, look) {
   }
   g.restore();
 }
+function pigeon(g, P, t, e, c) {   // 31/12 Gérard : gros pigeon de trois quarts, tourné vers la droite ; tête à y ≈ 560. "gonfle": [[t, 0 à 1]], "toque": [[t0, t1], …] (coups de bec), "vole": [[t0, t1]] ; "bec": "crochu" = perroquet (huppe, longue queue)
+  const perro = P.bec === 'crochu', G = at(P.gonfle, t, 0), vole = (P.vole || []).some(([a, b]) => a <= t && t < b), tq = (P.toque || []).find(([a, b]) => a <= t && t < b), k = tq ? Math.max(0, Math.sin((t - tq[0]) / Math.max(.05, tq[1] - tq[0]) * Math.PI)) : 0, r = Math.sin(t * 2.6) * 4, L = 1 + .16 * G;
+  if (!vole) for (const x of [250, 330]) { tube(g, [[x, 890], [x + 4, 950]], 15, c.pattes); for (const d of [-26, 4, 34]) tube(g, [[x + 4, 952], [x + 4 + d, 966]], 11, c.pattes); }
+  forme(g, () => { g.beginPath(); g.moveTo(150, 800); g.lineTo(perro ? 20 : 34, perro ? 962 : 846); g.lineTo(perro ? 62 : 48, perro ? 975 : 902); g.lineTo(200, 890); g.closePath(); }, c.aile);
+  forme(g, () => { g.beginPath(); g.moveTo(330, 610 + r); g.bezierCurveTo(430 * L, 640 + r, 470 * L, 800, 396 * L, 872); g.bezierCurveTo(330, 930, 190, 922, 140 / L, 846); g.bezierCurveTo(110 / L, 770, 180, 650 + r, 330, 610 + r); g.closePath(); }, c.corps);
+  g.save(); g.beginPath(); g.ellipse(372, 770, 52 * L, 88, -.12, 0, TAU); g.fillStyle = c.clair; g.globalAlpha = .55; g.fill(); g.restore();
+  if (vole) { const w = Math.sin(t * 34) * .9; for (const s of [0, 1]) { g.save(); g.translate(250 + 40 * s, 730); g.rotate(-.5 - w - s * .25); forme(g, () => { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-60, -140, -170, -240, -290, -250); g.lineTo(-250, -190); g.lineTo(-250, -130); g.lineTo(-190, -90); g.lineTo(-180, -30); g.bezierCurveTo(-110, 20, -50, 40, 0, 0); g.closePath(); }, s ? c.aile : c.corps); g.restore(); } }
+  else { forme(g, () => { g.beginPath(); g.moveTo(286, 706); g.bezierCurveTo(330, 770, 290, 868, 206, 880); g.lineTo(80, 884); g.bezierCurveTo(130, 810, 180, 712, 286, 706); g.closePath(); }, c.aile); g.save(); g.strokeStyle = c.raie; g.lineWidth = 17; g.lineCap = 'round'; for (const d of [0, 42]) { g.beginPath(); g.moveTo(262 - d, 764); g.quadraticCurveTo(266 - d, 820, 224 - d, 858); g.stroke(); } g.restore(); }
+  g.save(); g.translate(352 + 46 * k, 610 + r + 34 * k); g.rotate((e === 'juge' ? .03 : e === 'triste' ? .18 : e === 'fier' ? -.10 : 0) + .42 * k + Math.sin(t * 1.7) * .03);
+  forme(g, () => { g.beginPath(); g.moveTo(-92, 86); g.bezierCurveTo(-96, 20, -80, -20, -70, -50); g.lineTo(66, -50); g.bezierCurveTo(74, 0, 96, 40, 92, 96); g.bezierCurveTo(40, 128, -50, 122, -92, 86); g.closePath(); }, c.cou); g.save(); g.globalAlpha = .75; g.fillStyle = c.cou2; g.beginPath(); g.ellipse(0, 78, 74, 26, .05, 0, TAU); g.fill(); g.restore();
+  if (perro) for (const a of [-.9, -.45, 0]) { g.save(); g.translate(-10, -150); g.rotate(a); forme(g, ell(g, 0, -34, 17, 46), a ? c.raie : c.clair); g.restore(); }
+  forme(g, () => { g.beginPath(); g.moveTo(-104, -76); g.bezierCurveTo(-104, -152, -50, -178, 4, -178); g.bezierCurveTo(66, -178, 108, -140, 108, -74); g.bezierCurveTo(108, -14, 60, 14, 2, 14); g.bezierCurveTo(-60, 14, -104, -14, -104, -76); g.closePath(); }, c.tete);
+  if (perro) { forme(g, () => { g.beginPath(); g.moveTo(64, -86); g.bezierCurveTo(128, -98, 160, -50, 132, 14); g.bezierCurveTo(122, -16, 96, -22, 66, -20); g.closePath(); }, c.bec); }
+  else { const o = e === 'indigne' || k > .3 ? 13 : 0; forme(g, () => { g.beginPath(); g.moveTo(74, -34 + o * .4); g.lineTo(134, -20 + o); g.lineTo(76, -8 + o); g.closePath(); }, c.bec, 7); forme(g, () => { g.beginPath(); g.moveTo(70, -58); g.quadraticCurveTo(128, -60, 158, -28); g.lineTo(74, -26); g.closePath(); }, c.bec, 7); forme(g, ell(g, 84, -60, 21, 14, -.15), '#fffaf0', 6); }
+  const cl = ((t + 1.1) % 3.1) < .11, dort = e === 'dort' || e === 'fier';
+  for (const X of [-30, 44]) { const Y = -86, R = e === 'rond' || e === 'indigne' ? 37 : 33; g.save(); g.strokeStyle = INK; g.lineCap = 'round';
+    if (dort || cl) { g.lineWidth = 9; g.beginPath(); e === 'fier' ? g.arc(X, Y + 12, 22, Math.PI * 1.1, Math.PI * 1.9) : g.arc(X, Y - 8, 24, Math.PI * .12, Math.PI * .88); g.stroke(); }
+    else { ell(g, X, Y, R, R + 3)(); g.fillStyle = '#ffffff'; g.fill(); g.save(); g.clip(); const u = at(P.regard, t, .35), v = at(P.haut, t, 0); g.fillStyle = c.oeil; ell(g, X + 13 * u, Y - 10 * v + 3, 23, 25)(); g.fill(); g.fillStyle = INK; ell(g, X + 14 * u, Y - 10 * v + 3, 14, 16)(); g.fill(); g.fillStyle = '#fff'; ell(g, X + 14 * u - 5, Y - 10 * v - 5, 5, 6)(); g.fill();
+      if (e === 'juge' || e === 'indigne') { g.fillStyle = c.tete; g.save(); g.translate(X, Y); g.rotate(e === 'indigne' ? (X < 0 ? .32 : -.32) : 0); g.fillRect(-60, -70, 120, e === 'indigne' ? 48 : 66); g.lineWidth = 9; g.beginPath(); g.moveTo(-44, e === 'indigne' ? -22 : -4); g.lineTo(44, e === 'indigne' ? -22 : -4); g.stroke(); g.restore(); } g.restore();
+      g.lineWidth = 7; ell(g, X, Y, R, R + 3)(); g.stroke(); if (e === 'triste') { g.lineWidth = 8; g.beginPath(); const s = X < 0 ? 1 : -1; g.moveTo(X - 24, Y - 46 + 10 * s); g.lineTo(X + 24, Y - 46 - 10 * s); g.stroke(); } }
+    g.restore(); }
+  g.restore();
+}
 function chat(g, P, t, e, q, c) {   // assis de face, la queue enroulée dont le bout bat
   const r = Math.sin(t * 2.6) * 3, b = Math.sin(t * q * TAU), look = at(P.regard, t, 0);
   tube(g, [[388, 930], [478, 936], [506, 868 - 10 * b], [470 + 26 * b, 800 - 12 * b]], 34, c.poil); tube(g, [[486 + 8 * b, 836 - 11 * b], [470 + 26 * b, 798 - 12 * b]], 32, c.tache);
@@ -102,6 +126,7 @@ function chat(g, P, t, e, q, c) {   // assis de face, la queue enroulée dont le
 window.render = (P, f, fps, K, M) => {
   const cv = document.getElementById('c'), g = cv.getContext('2d'), t = f / fps, e = at(P.expr, t, 'content'), pose = at(P.pose, t, 'assis'), q = at(P.queue, t, 2), c = Object.assign({ poil: '#eeb066', tache: '#a8602e', clair: '#fff0d6', collier: '#e8203a' }, P.couleurs);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, M * K, 0);
+  if (P.espece === 'pigeon') { pigeon(g, P, t, e, Object.assign({ corps: '#93a3c8', aile: '#7482b0', clair: '#d5ddf2', raie: '#4a5488', tete: '#6f7db2', cou: '#43b79a', cou2: '#a46ad8', bec: '#ffb347', pattes: '#ff7a5c', oeil: '#ff8a2a' }, P.couleurs)); return cv.toDataURL('image/png'); }
   if (P.espece === 'chat') { chat(g, P, t, e, q, Object.assign({ poil: '#8f96bd', tache: '#5d6394', clair: '#ffffff', rose: '#ff9db4', oeil: '#ffe36a', collier: '#e8203a' }, P.couleurs)); return cv.toDataURL('image/png'); }
   const wag = Math.sin(t * q * TAU) * (q ? .42 : 0), r = Math.sin(t * 3.4) * 3;
   if (pose === 'mort') {   // 28/12 couché sur le dos, quatre pattes en l'air, la tête à droite ; un œil surveille ("regard" : [[t, -1 à 1]])

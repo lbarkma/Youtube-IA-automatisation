@@ -35,3 +35,7 @@ if __name__ == '__main__':
     assert abs(v[0] - a[0]) < .15, 'le son et les images ne durent pas pareil'
     cmd('ffmpeg', '-v', 'error', '-xerror', '-i', out, '-f', 'null', '-')   # relecture complète : aucune image abîmée
     cmd('gh', 'release', 'upload', 'rendus-3d', out, '--clobber'); print('déposé', c['nom'], out.stat().st_size // 1000000, 'Mo')
+    if c.get('legere'):   # copie 720p pour téléphone : celle qu'on regarde en entier et qu'on envoie avant la sortie
+        leg = t / c['legere']
+        cmd('ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-vf', 'scale=-2:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'medium', '-crf', '25', '-maxrate', '1800k', '-bufsize', '3600k', '-c:a', 'aac', '-b:a', '128k', '-map_metadata', '-1', '-movflags', '+faststart', leg)
+        cmd('gh', 'release', 'upload', 'rendus-3d', leg, '--clobber'); print('déposé', c['legere'], leg.stat().st_size // 1000000, 'Mo')
