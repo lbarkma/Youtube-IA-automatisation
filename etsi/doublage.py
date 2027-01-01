@@ -7,6 +7,7 @@
 Le JSON : {"nom", "lang": "es", "minutage": chemin, "fond": chemin (musique + bruitages SANS voix, durée exacte de la vidéo),
 "voix": {rôle: F|FA|G|H|V|id}, "personnages": {rôle: "qui c'est"}, "lignes": traduction relue (facultatif : [texte, …] ou [{fr, trad}, …], « fr » bloque les voix si l'histoire a changé depuis)}.
 Facultatif : "robots": {rôle: dose} (même effet que la piste française, scripts/blender/voix_robot.py), "robots_sauf": [n° de réplique sans effet],
+"tons": {rôle: demi-tons} (voix d'enfant : une voix jeune remontée, comme VOIX_ENFANT de scripts/blender/leo.py ; ne change pas la durée),
 "essai": [n° de réplique] (ne paie que ces répliques, pour choisir les voix), "ecoute": true (Whisper réécoute les voix nouvelles, sans crédit).
 "fond_pret": true si le fond sort de 6_longue.py (volume final, déjà baissé sous les voix) : seul le volume des voix est réglé.
 "segments": [[début, fin], …] (secondes de la longue, dans l'ordre du Short) + "court": nom → piste d'un Short tiré de la longue :
@@ -63,9 +64,10 @@ VOIX = {"es": {
 PRINCIPAUX = {"narr", "hero", "main"}
 ETIRE_MAX = 1.25        # accélération max d'une réplique (au-delà, la voix devient artificielle)
 CAR_PAR_S = 14.5        # débit réel mesuré le 29/12, pauses resserrées (en 14,8 ; es 16,2) ; 17 laissait passer des répliques à ×1,5
+CAR_PAR_S_RECIT = 17.5  # phrases d'au moins 40 caractères du narrateur : 18 mesuré le 31/12 sur « PEUR », en et es ; les autres voix 13 à 17
 PAUSE_MIN = 0.14        # silence gardé entre deux phrases quand une réplique déborde de son plan
 COUT_CAR = 0.52         # crédits par caractère en eleven_v4, mesuré : 0,52 (« Dernier humain » es), 0,46 (« PEUR » fr)
-RESERVE_JOUR = 1500     # Short Ifstorm + Short Absurville (~2 900 caractères par jour) à ne jamais bloquer
+RESERVE_JOUR = 850      # 1 Short Ifstorm par jour depuis le 31/12 : 1 200 caractères × 0,52 = 640 crédits, plus les reprises
 
 
 class Ligne(BaseModel):
@@ -119,10 +121,14 @@ def traduire(cfg: Config, lignes: list[dict], places: list[float], lang: str, pe
     return [res[x["n"]] for x in lignes]
 
 
-def devis(textes: list[str], places: list[float], faites: int = 0) -> tuple[int, list[int]]:
+def debit(texte: str, qui: str | None) -> float:
+    return CAR_PAR_S_RECIT if qui in PRINCIPAUX and len(strip_emotion_tags(texte)) >= 40 else CAR_PAR_S
+
+
+def devis(textes: list[str], places: list[float], faites: int = 0, qui: list[str] | None = None) -> tuple[int, list[int]]:
     """(crédits restant à payer, répliques trop longues pour leur créneau)."""
-    longues = [i for i, (t, p) in enumerate(zip(textes, places))
-               if len(strip_emotion_tags(t)) / CAR_PAR_S > p * ETIRE_MAX]
+    longues = [i for i, (t, p, w) in enumerate(zip(textes, places, qui or [None] * len(textes)))
+               if len(strip_emotion_tags(t)) / debit(t, w) > p * ETIRE_MAX]
     return math.ceil((sum(map(len, textes)) - faites) * COUT_CAR), longues
 
 
@@ -273,7 +279,7 @@ def ecouter(segs: list[AudioSegment], textes: list[str], ns: list[int], lang: st
 
 
 def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fond: Path | None, duree: float,
-          out: Path, nom: str, robots: dict[int, float] | None = None, fond_pret: bool = False) -> tuple[Path, list[WordTiming], list[str]]:
+          out: Path, nom: str, robots: dict[int, float] | None = None, fond_pret: bool = False, tons: dict[int, float] | None = None) -> tuple[Path, list[WordTiming], list[str]]:
     """Pose chaque voix à l'instant de la réplique française, ajoute le fond, renvoie (piste, mots, avertissements)."""
     calees = out / "calees"
     calees.mkdir(exist_ok=True)
@@ -285,7 +291,9 @@ def piste(segs: list[AudioSegment], lignes: list[dict], places: list[float], fon
         if vite > ETIRE_MAX:
             soucis.append(f"réplique {x['n']} ({x['t']:.1f} s) : ×{vite:.2f}, texte à raccourcir")
         w = calees / f"{i:03d}.wav"
-        tempo = ",".join(["atempo=2.0"] * int(vite > 2) + [f"atempo={vite / (2 if vite > 2 else 1):.4f}"])
+        k = 2 ** ((tons or {}).get(x["n"], 0) / 12)
+        hauteur = f"aresample=48000,asetrate={round(48000 * k)},aresample=48000,atempo={1 / k:.5f}," if k != 1 else ""
+        tempo = hauteur + ",".join(["atempo=2.0"] * int(vite > 2) + [f"atempo={vite / (2 if vite > 2 else 1):.4f}"])
         choix = "+".join(f"between(t,{p:.4f},{q:.4f})" for p, q in bouts)
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", seg.path, "-af",
              f"asetnsamples=64,aselect='{choix}',asetpts=N/SR/TB,{tempo},loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,atrim=0:{place:.3f}", "-ac", "1", w])
@@ -394,7 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     fichiers = [cache_voix(out / "voix", t, v, x["emo"], modele) for t, v, x in zip(textes, ids, lignes)]
     neuves = [i for i, f in enumerate(fichiers) if not deja_payee(f)]
     paye = sum(len(t) for t, f in zip(textes, fichiers) if deja_payee(f))
-    besoin, longues = devis(textes, places, paye)
+    besoin, longues = devis(textes, places, paye, [x["who"] for x in lignes])
     longues = [i for i in longues if i in neuves]   # une voix déjà payée a sa vraie durée, contrôlée au montage
     bilan = [f"{len(lignes)} répliques, {duree:.0f} s, {lang} : ≈ {besoin} crédits à dépenser ({paye} caractères déjà payés)."]
     if vieilles:
@@ -422,7 +430,8 @@ def main(argv: list[str] | None = None) -> int:
         if ok:
             voice = get_voice(cfg, a.dry_run)
             segs = [dire(voice, t, v, x["emo"], f) for t, v, x, f in zip(textes, ids, lignes, fichiers)]
-            final, mots, soucis = piste(segs, lignes, places, fond, duree, out, nom, robots, d.get("fond_pret") is True)
+            final, mots, soucis = piste(segs, lignes, places, fond, duree, out, nom, robots, d.get("fond_pret") is True,
+                                       {x["n"]: float(d.get("tons", {}).get(x["who"], 0)) for x in lignes})
             build_srt([m.model_copy(update={"word": strip_emotion_tags(m.word)}) for m in mots if strip_emotion_tags(m.word).strip()],
                       out / f"{nom}.srt")
             bilan.append(f"Piste prête : {final.name} ({media_duration(final):.2f} s pour {duree:.2f} s).")
