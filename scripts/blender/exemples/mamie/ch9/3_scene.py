@@ -143,6 +143,7 @@ P('C', 294, va((.05, -2.1, 1.75), (.05, -1.9, 1.72), (0, .85, 1.18), 26), hero='
 def porte(s, f):
     p = lieu(s, f, 'dehors', porte=85); p['apres'] = lambda: nombres(f, [('odette', [('295', '6000')], 95 + 45, dict(taille=1.15, plages=[('299-0.1', '299:Alors')], pulse=[('299:écrit', '299:Alors')]))])
     gerard(s, f, (1.36, -1.72, 1.24), (('295', 'fier'), ('296', 'indigne'), ('298', 'juge')), .26, plages=[('295-0.1', '299:Alors-0.05')], nom='perroquet', bec='crochu', regard=[('295', 0)], couleurs={'corps': '#3ab04a', 'aile': '#2f8ad8', 'clair': '#ffe04a', 'raie': '#e8503a', 'tete': '#e8503a', 'cou': '#ffc62e', 'cou2': '#ff8a2a', 'bec': '#fff0c0', 'pattes': '#7a7a8a'})
+    import decor_mamie_lieux as ML; ML.valise((1.74, -1.58, .02), -10)   # la troisième, celle qui ne tient pas dans ses mains
     return {**places(p), 'od': (1.10, -1.62, .02), 'v1': (1.95, -1.75, .02), 'mm': (.05, -1.50, .02), 'll': (-.85, -1.50, .02)}
 
 

@@ -58,7 +58,7 @@ def bus(s, f):
     c, w = (.55, -1.35, 1.50), (.55, -.45, 1.42); T = ['48:écris-0.1', '48:le-0.05', '48:même+0.1', '48:message+0.1', '49']
     for i in range(4): t = L.ecran(f'sms{i}', OD.telephone(f'mamie{i}', 'Mamie', [('Dimanche prochain,\npromis', 'd')] * (i + 1) if 0 else sum([[('Tu viens dimanche ?', 'g'), ('Dimanche prochain,\npromis', 'd')]] * (i + 1), [])[-6:], heure='18:02'), .30, .50, w, c, .5); O.montrer(t, f, (T[i], T[i + 1]))
     ca = (-.45, -1.30, 1.60)   # la caméra du regard au spectateur
-    for nom, png, l, h, pos, a, b in (('un', O.chiffre('1')[0], .30 * O.chiffre('1')[1], .30, (.12, -.20, 1.80), '49:es-0.1', '49:voilà'), ('trois', O.chiffre('300')[0], .30 * O.chiffre('300')[1], .30, (.12, -.20, 1.80), '49:voilà', '50'), ('bt', O.bouton(), .42, .121, (.12, -.20, 1.54), "49:si#1-0.1", '49:voilà'), ('bt2', O.bouton(True), .42, .121, (.12, -.20, 1.54), '49:voilà', '50')): o = L.ecran(nom, png, l, h, pos, ca, .6); O.montrer(o, f, (a, b)); O.bouger(o, f, [(a, .6), (f.t(a) + .14, 1.15), (f.t(a) + .24, 1.0)], quoi='scale')
+    for nom, png, l, h, pos, a, b in (('un', O.chiffre('1')[0], .30 * O.chiffre('1')[1], .30, (.12, -.20, 1.80), '49:es-0.1', '49:voilà'), ('trois', O.chiffre('300')[0], .26 * O.chiffre('300')[1], .26, (.10, -.20, 1.80), '49:voilà', '50'), ('bt', O.bouton(), .42, .121, (.12, -.20, 1.54), "49:si#1-0.1", '49:voilà'), ('bt2', O.bouton(True), .42, .121, (.105, -.20, 1.54), '49:voilà', '50')): o = L.ecran(nom, png, l, h, pos, ca, .6); O.montrer(o, f, (a, b)); O.bouger(o, f, [(a, .6), (f.t(a) + .14, 1.15), (f.t(a) + .24, 1.0)], quoi='scale')
     p.pop('vue'); return {**p, 'vue_p': (1.4, 1.0, 1.45), 'l': (-.45, .52, .60), 'ecran': w}
 
 

@@ -31,7 +31,7 @@ def cuillere_reflet(nb='3'):
 
 def bouton(abonne=False):
     """Le bouton S'ABONNER (rouge), puis ABONNÉ (gris, coché)."""
-    im = Image.new('RGBA', (900, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([8, 22, 892, 252], 115, fill=ENCRE); d.rounded_rectangle([8, 8, 892, 238], 115, fill='#8a90a8' if abonne else '#ff2a3a', outline=ENCRE, width=14); d.text((450, 120), 'ABONNÉ' if abonne else "S'ABONNER", font=_police(122), fill='#ffffff', anchor='mm'); p = f'{TMP}/bouton_{int(abonne)}.png'; im.save(p); return p
+    im = Image.new('RGBA', (900, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([8, 22, 892, 252], 115, fill=ENCRE); d.rounded_rectangle([8, 8, 892, 238], 115, fill='#3d4566' if abonne else '#ff2a3a', outline=ENCRE, width=14); d.text((450, 120), 'ABONNÉ' if abonne else "S'ABONNER", font=_police(122), fill='#ffffff', anchor='mm'); p = f'{TMP}/bouton_{int(abonne)}.png'; im.save(p); return p
 
 
 def marche(ob, f, a, b, p0, p1, pas=.26, h=.045):

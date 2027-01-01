@@ -49,6 +49,12 @@ def cartons(L, textes=('CUISINE', 'PHOTOS', 'LIVRES', 'VAISSELLE', 'LINGE', 'FRA
 def pile(x, y, n, cap=0, g=0): return [(x + .03 * ((i + g) % 3 - 1), y + .02 * ((i + g) % 2), .465 * i, cap + 5 * (-1) ** (i + g)) for i in range(n)]
 
 
+def valise(pos, cap=0, coul='#2f7ad8', sangle='#ffd23a'):
+    """Valise posée debout (.46 x .17 x .36), deux sangles et une poignée, aux couleurs de la valise dessinée dans la main."""
+    av = noms(); boite('val', (-.23, -.085, .02), (.23, .085, .36), uni(coul, .45), .03); [boite('val_s', (x - .028, -.089, .017), (x + .028, .089, .364), uni(sangle, .5), .006) for x in (-.11, .11)]
+    tuyau('val_p', [(-.07, 0, .355), (-.06, 0, .41), (.06, 0, .41), (.07, 0, .355)], .013, uni('#1c3f8a', .5), 8); return groupe('valise_k', av, pos, cap)
+
+
 def nid(pos, e=1.0):
     """Le nid de Gérard : un gros paquet de brindilles, de laine et de plumes."""
     av = noms(); r = np.random.default_rng(4); m = [uni(c, .9) for c in ('#a8743a', '#8a5a2e', '#c8984a', '#6a4224')]

@@ -70,7 +70,7 @@ P('D', '25:je-0.1', pres('leo3', 1.10, -6, v=.04, lens=36), leo3='repos|gobelet 
 # ---------------------------------------------------------------- E : le dimanche chez Mamie
 def dimanche(s, f):
     p = cuisine(s, f, 'bebe', haute=False)
-    p['apres'] = lambda: nombres(f, [('maman', [('26', '20600')], 95 + ASS, dict(taille=.5, plages=[('26', '27')])), ('papa', [('26', '19400')], 160 + ASS, dict(taille=.5, plages=[('26', '27')]))])   # Papi cache le sien, celui de Mamie n'est jamais montré
+    p['apres'] = lambda: nombres(f, [('maman', [('26', '20600')], 95 + ASS - 150, dict(taille=.5, plages=[('26', '27')])), ('papa', [('26', '19400')], 160 + ASS, dict(taille=.5, plages=[('26', '27')]))])   # Papi cache le sien, celui de Mamie n'est jamais montré
     return {**p, 'l_d': (.40, -1.05, 0), 'm_d': (-.42, -1.02, 0)}
 
 
