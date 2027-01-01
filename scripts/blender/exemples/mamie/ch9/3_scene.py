@@ -1,4 +1,5 @@
 # Chapitre 9 (répliques 258 à 299) : l'hôpital, le camion, la troisième coloc, le dimanche à quatre assiettes, Odette. Voir scripts/blender/mise_en_scene.py.
+import math
 import sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI.parents[2]), str(ICI.parent), str(ICI.parents[1] / 'peur')]
@@ -76,6 +77,9 @@ P('B', '279:il#1-0.1', va((-.6, -9.4, 1.70), (-.7, -9.1, 1.70), (1.3, -5.6, 1.40
 def dimanche(s, f):
     import decor_mamie as DM, decor_mamie_lieux as ML, objets as O
     p = cuisine(s, f, 'adulte', couvert=False, chaud=True, casq=False, gateau=False)
+    import bpy; from mathutils import Vector
+    for o in list(bpy.data.objects):   # le verre du milieu : la place du gâteau
+        if o.name.split('.')[0] in ('ve', 've_c') and math.hypot(*[(b := o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8)).x, b.y - .30]) < .2: bpy.data.objects.remove(o)
     for x, y, a in ((-.62, 1.32, 18), (.62, 1.32, -18)): DM.chaise('chf', (x, y + .07, 0), a, '#d8985a', '#e87a8a')
     for i, (x, y, pl) in enumerate(((-.44, .58, 0), (.46, .62, 1), (-.28, 1.0, 1), (.28, 1.0, 1))):
         a = DM.assiette((x, y, .752), bool(pl), .85) if pl else O.assiette_raisins((x, y, .752))
@@ -146,10 +150,10 @@ f.decor('F', porte, cast={'odette': dict(paille=True)})
 P('F', 295, va((1.6, -5.0, 1.60), (1.45, -4.5, 1.58), (1.05, -1.4, 1.22), 28), mamie=None, maman=None, karim=None, hero=None, odette='repos|repos /smug +valise|valise @od >cam')
 P('F', '295:trois-0.2', pres('odette', 1.55, 4, v=.10, lens=33), odette='repos|repos /smug +valise|valise @od >cam')
 P('F', 296, pres('odette', 1.40, -4, v=.12, lens=34), odette='mains_hanches /angry +-|- @od >cam')
-P('F', 297, pres('mamie', 1.35, 6, v=.12, lens=34), odette=None, mamie='repos|bouche /shock @mm >cam')
+P('F', 297, pres('mamie', 1.35, 6, v=.12, lens=38), odette=None, mamie='repos|bouche /shock @mm >cam')
 P('F', 298, va((.2, -4.4, 1.60), (.1, -4.1, 1.58), (.15, -1.5, 1.28), 27), mamie='repos|gratte /nervous @mm >odette', odette='tend|repos /stern +valise|- @od >mamie', hero='tend|tend /nervous @ll >odette')
 P('F', "298:C'est-0.1", pres('hero', 2.1, 6, v=-.16, lens=31), mamie=None, odette=None, hero='repos|repos /pained +valise|valise ~effort @ll >cam')
 P('F', 299, pres('odette', 1.75, 0, v=.34, lens=30), hero=None, odette='mains_hanches /smug +-|- @od >cam')
-P('C', '299:Alors-0.1', va((.30, 1.15, 1.55), (.36, 1.45, 1.50), (.45, 2.95, 1.38), 32))
+P('C', '299:Alors-0.1', va((.30, 1.15, 1.55), (.36, 1.45, 1.50), (.45, 2.95, 1.38), 32), karim=None, maman=None)
 P('C', '299:chercher-0.1', va((.6, -2.6, 1.72), (.55, -2.3, 1.70), (.30, .4, 1.28), 26), hero='repos|repos /smile_closed +assiette_propre|- ~droit @mv >cam', mamie='repos|repos /laugh ~assis @mamie_s >maman', maman='repos|croise_b /laugh ~assis @mam >karim', karim='repos|gobelet /grin ~assis @kar >maman')
 f.jouer()

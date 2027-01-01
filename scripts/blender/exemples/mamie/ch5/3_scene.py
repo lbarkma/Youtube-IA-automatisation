@@ -88,7 +88,9 @@ P('D', 130, va((.5, -1.3, 1.62), (.35, -1.0, 1.60), (.05, 1.4, 1.30), 32), hero=
 # ---------------------------------------------------------------- E : l'escalier, la troisième marche
 def esc(s, f):
     import decor_mamie_lieux as ML, objets as O
-    p = lieu(s, f, 'couloir', cartons_=1, marche='cassee'); m = p.pop('marches'); c = ML.cartons([(1.30, -.80, 1.0, 10)], ('CUISINE',)); c = c[0] if isinstance(c, (list, tuple)) else c
+    p = lieu(s, f, 'couloir', cartons_=1, marche='cassee'); m = p.pop('marches')
+    import bpy; [O.montrer(o, f, ('131', '131:craque-0.25'), ('131:Je#1-0.1', '132'), ('133', '134')) for o in list(bpy.data.objects) if o.name.startswith('carton_k') and o.location.y < -2.7]  # la pile où se tient la caméra
+    c = ML.cartons([(1.30, -.80, 1.0, 10)], ('CUISINE',)); c = c[0] if isinstance(c, (list, tuple)) else c
     if c is not None: O.montrer(c, f, ('131:craque', '133')); O.saute(c, f, [('131:craque', (1.30, -.7, 1.45)), ('131:craque+0.45', (.62, -1.5, .75)), ('131:craque+0.8', (.25, -2.05, .02)), ('131:craque+1.1', (-.05, -2.35, .02))], tour=(0, 160, 0) if 0 else (0, 0, 60))
     p['apres'] = lambda: nombres(f, [('mamie', [('123', '14')], CHI, dict(taille=.9))]); return {k: v for k, v in {**p, 'm2': (1.28, -1.10, .47), 'm3': (1.26, -.85, .66), 'bas': (.28, -1.35, 0), 'm3_v': (1.30, -.80, .70), 'bas2': (-.15, -1.10, 0), 'mam': (.42, -.75, 0)}.items() if isinstance(v, tuple) or callable(v)}
 

@@ -246,7 +246,7 @@ def coupe_cheminee(k=0):
     d.pieslice([264, 500, 396, 640], 180, 360, fill='#dcdce4', outline=E, width=9); d.pieslice([494, 500, 626, 640], 180, 360, fill='#5a3a24', outline=E, width=9); p = f'{TMP}/coupe_{k}.png'; im.save(p); return p
 
 
-def couchee(f, nom='mamie_c', haut=1.30, pos=(0, 0, .3), angle=-90, emit=.12):
+def couchee(f, nom='mamie_c', haut=1.30, pos=(0, 0, .3), angle=-90, emit=.5):
     """Mamie allongée ou portée dans les bras : son dessin debout, les yeux fermés, couché sur le côté. angle = rotation dans le plan de l'image."""
     q = f'{ICI}/images/{nom}_debout.png'; w, h = Image.open(q).size; o = decalque(nom + '_l', q, haut * w / h, haut, tuple(pos), (90, 0, 0), emit); o.rotation_euler = (math.pi / 2, math.radians(angle), 0); return o
 

@@ -117,7 +117,7 @@ P('B', 65, va((-.1, .45, 1.62), (-.22, .60, 1.62), (-1.5, 2.1, 1.50), 27), mamie
 P('B', 66, va((-.45, .35, 1.65), (-.6, .5, 1.65), (-2.0, 2.0, 1.55), 30), hero='tend|repos /think +assiette_propre|- ~droit @ev_l >cam')
 P('B', '66:mets-0.1', objet((-1.60, 2.52, .96), 1.15, 12, 44, lens=34), hero=None)
 P('B', 67, pres('mamie', 1.35, -14, v=.03, lens=34), mamie='mains_hanches /suspicious ~droit @ev_m >hero ; [67:moment] mains_hanches /smile')
-P('B', '67:Puis-0.1', va((1.7, -1.4, 1.65), (1.5, -1.2, 1.64), (-.3, 1.2, 1.40), 27), mamie='tend|tend /smile +-|soupiere @buffet=>(-1.1,1.55,0) >hero', hero='repos /shock ~droit @(-1.9,1.75,0) >mamie')
+P('B', '67:Puis-0.1', va((1.7, -1.4, 1.65), (1.5, -1.2, 1.64), (-.3, 1.2, 1.40), 27), mamie='tend|tend /smile +-|soupiere @buffet=>(-2.15,1.30,0) >hero', hero='repos /shock ~droit @(-1.35,1.85,0) >mamie')
 P('B', '67:elle#2-0.1', pres('hero', 1.45, 10, v=-.04, lens=32), mamie=None, hero='gobelet|gobelet /shock +soupiere|- ~choc @ev_l >cam')
 P('B', 68, va((-1.65, -.95, 1.72), (-1.65, -.60, 1.70), (-1.6, 2.2, 1.40), 27), hero='repos /smile +- ~droit @ev_l >dos', mamie='repos /smile ~droit @ev_m >dos')
 P('B', '68:Elle-0.1', va((-.3, .35, 1.66), (-.45, .45, 1.66), (-1.6, 2.05, 1.52), 29), mamie='paume|gobelet /laugh +-|verre @ev_m >hero', hero='repos|repos /smile +- @ev_l >mamie')

@@ -115,8 +115,8 @@ P('C', 170, va((-1.2, -2.85, 1.62), (-1.05, -2.65, 1.62), (.6, -.55, 1.45), 26),
 P('C', '170:Elle#1-0.1', duo('hero_p', 'mamie', 2.35, 14, v=.0, lens=29), hero_p='bras_haut|bras_haut /nervous +chapeau|chapeau >cam', mamie='tend|repos /calm +gilet|- @dvt >hero_p')
 P('C', '170:accroche-0.1', pres('hero_p', 1.45, 20, v=.0, lens=33), mamie=None, hero_p='bras_haut|tend /nervous +chapeau|gilet >cam')
 P('C', 171, pres('mamie', 1.45, 10, v=.12, lens=33), hero_p=None, mamie='repos|repos /calm @dvt >(-2,-.8,1.4)')
-P('C', 172, duo('hero_p', 'mamie', 2.2, 10, v=.02, lens=31), hero_p='bras_haut|tend /triste +chapeau|gilet >cam', mamie='repos|coeur /smile_closed @dvt >(-2,-1.4,1.4)')
-P('C', 173, va((-1.2, -2.85, 1.62), (-1.05, -2.65, 1.62), (.5, -.5, 1.55), 26), hero_p='bras_haut|tend /nervous +chapeau|gilet >cam', mamie='repos|repos /smile_closed @(.55,-1.7)->(1.28,-1.10,.47) >(1.3,2,2.5)')
+P('C', 172, duo('hero_p', 'mamie', 2.2, 10, v=.02, lens=31), hero_p='bras_haut|tend /triste +chapeau|gilet >cam', mamie='repos|coeur /smile_closed +-|- @dvt >(-2,-1.4,1.4)')
+P('C', 173, va((-1.2, -2.85, 1.62), (-1.05, -2.65, 1.62), (.5, -.5, 1.55), 26), hero_p='bras_haut|tend /nervous +chapeau|gilet >cam', mamie='repos|repos /smile_closed +-|- @(.55,-1.7)->(1.28,-1.10,.47) >(1.3,2,2.5)')
 P('C', '173:Je-0.1', pres('hero_p', 1.70, 18, v=-.02, lens=31), mamie=None, hero_p='repos|coeur /sad +-|gilet >d ; [173:Il] repos|coeur /smile_closed')
 
 
