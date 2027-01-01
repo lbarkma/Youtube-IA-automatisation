@@ -89,10 +89,19 @@ def images(fiche, longue, out):
     pool.close(); e.stdin.close(); assert e.wait() == 0; d.kill(); print(len(R), 'images', round(D, 3), 's')
 
 
+def deux_son(X):
+    """Le 2_son.py d'une longue ; celui de « mamie » n'est qu'un relais vers peur/2_son.py, à charger sans le lancer."""
+    import types
+    f = X / '2_son.py'; t = f.read_text().replace("'__name__': '__main__'}", "'__name__': 'deux_son'}"); relais = 'exec(compile(code, str(SRC)' in t
+    if relais: t = t.replace("'exec'), {'__file__'", "'exec'), M := {'__file__'")
+    m = types.ModuleType('deux_son'); m.__file__ = str(f); sys.path.insert(0, str(X)); exec(compile(t, str(f), 'exec'), m.__dict__)
+    return types.SimpleNamespace(**m.M) if relais else m
+
+
 def sons(fiche, voix, out):
     P, OFF = plans(fiche); R, seg, D = suite(fiche, P); X = ICI / 'exemples' / fiche['longue']; sys.path.insert(0, str(X)); SR = ST.SR; v = np.zeros(int(D * SR) + SR, np.float32); caps, B, A = [], [], []
     son = None
-    if (X / '2_son.py').exists(): sp = importlib.util.spec_from_file_location('deux_son', X / '2_son.py'); son = importlib.util.module_from_spec(sp); sp.loader.exec_module(son); h = son.Heures(); BL = son.bruits(h) + son.pas(h); AL = [(h(q), n, vol) for q, n, vol in son.S.AMBIANCES]; AL = [(q[0], z, *q[1:]) for q, z in zip(AL, [q[0] for q in AL[1:]] + [h.D])]
+    if (X / '2_son.py').exists(): son = deux_son(X); h = son.Heures(); BL = son.bruits(h) + son.pas(h); AL = [(h(q), n, vol) for q, n, vol in son.S.AMBIANCES]; AL = [(q[0], z, *q[1:]) for q, z in zip(AL, [q[0] for q in AL[1:]] + [h.D])]
     ordre = sorted(OFF.items(), key=lambda z: z[1]); fins = [o for _, o in ordre[1:]] + [1e9]
     for (c, o), z in zip(ordre, fins):
         S = [(max(a, o), min(b, z), t + max(0, o - a)) for a, b, t in seg if min(b, z) - max(a, o) > .04]   # un morceau peut courir sur deux chapitres
