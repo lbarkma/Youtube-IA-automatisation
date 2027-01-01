@@ -113,7 +113,7 @@ def jardin(s, f):
     ch = O.decalque('lu', O.chiffre('1')[0], .001, .001, (0, 0, -5)); lampe(s, f, (-2.9, -2.6, 1.9), 40, .4, '#ff3040', plages=[('252', '254')])
     for i in range(14): a = f'254+{.32 * i:.2f}'; lampe(s, f, (1.2 + 1.6 * (i % 2), -9.2, 2.6), 320, 1.0, '#3a6aff', plages=[(a, f'254+{.32 * i + .16:.2f}')])
     [lampe(s, f, (x, -10.6, 2.6 + .8 * (i % 2)), 60, .8, '#ffd890', plages=[(f'256:tellement+{.1 + .4 * i:.2f}', 'E257')]) for i, x in enumerate((-3.6, -.6, 2.4, 5.0))]
-    p['apres'] = lambda: nombres(f, [('mamie_s', [('251', '1'), ('257:devient+0.45', '2')], CHI + 40, dict(taille=1.15, plages=[('257-0.1', 'E257')], pulse=[('257:hésite', 'E257')]))])
+    p['apres'] = lambda: nombres(f, [('mamie_s', [('251', '1'), ('257:devient+0.15', '2')], CHI + 40, dict(taille=1.15, plages=[('257-0.1', '258')], pulse=[('257:hésite', '258')]))])
     return {**{k: v for k, v in p.items() if isinstance(v, tuple) or callable(v)}, 'dedf': (-2.0, .50, .34), 'hh': (-1.30, -2.20, .02), 'ms': (-2.30, -2.30, .05), 'hs': (-1.45, -2.28, .05), 'haut_m': (-2.3, -2.3, 1.9), 'doigt': (-2.0, -2.6, .4)}
 
 
