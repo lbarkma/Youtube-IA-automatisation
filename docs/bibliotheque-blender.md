@@ -258,6 +258,13 @@ distance 2,1 au lieu de 1,75 ; deux gestes `gobelet` sans objet au volant = main
 - Secousse d'un plan : `secousse=[(image début, image fin, fréquence, amplitude en m, 0)]` ; moins d'une seconde = choc, plus = tangage (vertige, ronflement).
 - Regarder les images finales avant le montage : `.github/images_rendu.json`, puis début et fin de chaque plan en planches ; un objet caché trop tard ou trop tôt se voit à la coupe (les pantoufles restées derrière Mamie, partie 2).
 
+**Pièges trouvés en regardant les images finales (1/01)** : caméra posée à l'intérieur d'une pile de cartons = images noires → cacher
+l'objet pendant le plan (`O.montrer`) ; objet du couvert (carafe, verre) resté à la place du gâteau → le retirer quand on pose le gâteau ;
+perso couché ou porté trop sombre (gris, l'air mort) → `O.couchee(..., emit=.5)` ; un chiffre qui change sur la dernière réplique d'un
+chapitre a besoin d'une plage qui va jusqu'à la réplique suivante, sinon il disparaît au lieu de changer ; un perso ne doit pas
+traverser le champ devant celui qui parle. Regarder une image par seconde du chapitre monté, puis 3 images/s sur les plans repris.
+**Montage entier** : `.github/monter_longue.json` avec `"legere"` dépose aussi une copie 720p à regarder et à envoyer.
+
 ## Miniature d'une longue (27/12, « dernier humain »)
 
 - `exemples/dernier_humain/miniature/` : `1_image.py` (vrai décor, vrais persos, une image + une 2e passe des deux persos
