@@ -826,6 +826,8 @@ export function drawTOI(g, o, x, P, opts) {
         g.beginPath(); g.ellipse(H.cx - rxH * 0.12, hc - ryH * 0.2, rxH * 0.72, ryH * 0.62, 0, Math.PI * 1.12, Math.PI * 1.42); g.lineWidth = 13; g.strokeStyle = 'rgba(255,255,255,0.30)'; g.stroke(); g.restore(); }
       if (x.curls) { for (const [u, v, r] of [[-0.98, 0.1, 25], [0.98, 0.1, 25], [-0.98, -0.42, 27], [0.98, -0.42, 27], [-0.62, -0.86, 29], [0.62, -0.86, 29], [0, -1.02, 31], [-0.62, 0.52, 25], [0.62, 0.52, 25], [0, 0.66, 27], [-0.42, -0.3, 27], [0.42, -0.3, 27], [0, 0.16, 28], [-0.05, -0.62, 27]]) ell(g, H.cx + u * rxH, hc + v * ryH, r, r * 0.94, hcol, 5); }   // boucles vues de dos
       if (x.bun) { ell(g, H.cx, hc - ryH * 0.95, 34, 30, hcol, LW); for (const k of [0.45, 0.8]) { g.beginPath(); g.ellipse(H.cx + 3, hc - ryH * 0.95 + 2, 34 * k * 0.8, 30 * k * 0.8, 0, 0.5, 4.6); g.lineWidth = 4; g.strokeStyle = mul(hcol, 0.72); g.stroke(); } } }
+    if (opts.white && !hasHair) for (const [v, w] of [[0.66, 0.30], [0.80, 0.22]]) {   // 02/01 Léo chauve vu de dos : deux plis à la nuque, sinon la boule blanche ressemble à un visage vide
+      g.beginPath(); g.moveTo(H.cx - rxH * w, hc + ryH * v); g.quadraticCurveTo(H.cx, hc + ryH * (v + 0.07), H.cx + rxH * w, hc + ryH * v); g.lineWidth = 5; g.lineCap = 'round'; g.strokeStyle = 'rgba(43,30,90,0.45)'; g.stroke(); }
     if (x.passoire) passoire(g, x.passoire, { H, hc, rxH, ryH, turn: 0 });
     if (x.coiffe) coiffe(g, x.coiffe, { H, hc, rxH, ryH, turn: 0, back: true });
     if (opts.extraHead) opts.extraHead(g, { H, hc });
