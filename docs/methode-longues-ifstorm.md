@@ -716,6 +716,7 @@ Remplace « une miniature par langue » (30/12). La même image sert en françai
 Modèle : `assets/miniatures/mamie.jpg` (2e version du 31/12). La 1re avait été jugée par Bryan « vraiment moins bien que celle de TOI ».
 
 **Ce qui faisait la différence avec TOI (9 de ses miniatures, 7 à 46 M de vues, regardées en grand) :**
+- **Léo est chauve, avec son sweat vert, sur toutes les miniatures** (Bryan, 02/01/2027 : « chauve comme le personnage dans TOI […] toujours le même personnage »). Donner `assets/persos/leo_reference.png` au générateur et écrire dans la demande « tête blanche ronde, aucun cheveu » ; vérifier qu'il n'en a pas ajouté.
 - Références données à ChatGPT : QUATRE vraies miniatures de TOI pour le style, jamais les nôtres (elles donnaient un dessin « autocollant », plat, visages d'émoji) + une planche de nos persos et du vrai lieu (`mamie_persos.jpg`).
 - Un vrai lieu de jour, complet et détaillé (façade, fleurs, ciel, ombres du soleil), pas un fond bleu flou. Remplace le conseil « décor flou et sombre » du §27 point 5.
 - Des corps entiers en plein mouvement (il plonge, il court, une semelle vers nous), pas deux bustes face à face.

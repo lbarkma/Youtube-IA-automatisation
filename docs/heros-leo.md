@@ -23,10 +23,13 @@ On prend que des sujet gagnant qui fonctionne soit chez d'autres chaines soit da
 - **Le ton de la chaîne** : on rit toutes les 10 à 15 secondes, et une fois ou deux on a la gorge serrée. Jamais sombre longtemps.
 
 ## Sa tête et sa voix (fixées par le fil de fabrication)
-- Visage blanc et rond, cheveux bruns courts, **sweat vert à capuche** (`#2f9a4a`), jean bleu. Le même vert à tous les âges et sur toutes les miniatures.
+- Bryan, 02/01/2027, 20 h 23 : « pour les prochaines miniatures je veux que le personnage soit **chauve** comme le personnage dans TOI on garde le sweet vert il faut que ça soit **toujours le même personnage** dans nos histoire ».
+- Tête blanche, ronde et **chauve à tous les âges**, **sweat vert à capuche** (`#2f9a4a`, pull vert enfant, body bleu ciel bébé), jean bleu. Le même dans les longues, les Shorts et les miniatures.
+- **Personne d'autre n'est chauve**, et personne d'autre ne porte ce vert : c'est à ça qu'on le reconnaît. Dans un texte, jamais « ses cheveux », « il se recoiffe ».
+- Ce qui est sorti ou programmé avant le 02/01/2027 garde l'ancien Léo aux cheveux bruns (« MAMIE » et ses extraits, « PEUR »), miniatures comprises.
 - Un costume seulement si l'histoire le demande (facteur dans « PEUR »), par-dessus le sweat vert.
 - Voix : **Hugo**, pour Léo adulte et pour ce qu'il raconte. Léo à 3 ans et à 8 ans : Lucie, remontée au montage de 4,5 et 2,5 demi-tons (`leo.py`). Toujours les mêmes.
-- Dessin : `scripts/blender/leo.py` (une seule définition, commune aux longues et aux Shorts), planche `assets/persos/leo_reference.png`. Miniature : §26 et §29 de `docs/methode-longues-ifstorm.md`.
+- Dessin : `scripts/blender/leo.py` (une seule définition, commune aux longues et aux Shorts), planche `assets/persos/leo_reference.png` (refaite par `scripts/blender/planche_leo.py`), à donner au générateur d'images pour chaque miniature. Miniature : §26 et §29 de `docs/methode-longues-ifstorm.md`.
 
 ## Sa famille et son ami
 

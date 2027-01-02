@@ -27,7 +27,7 @@ Si on ne comprend pas l'idée ET le danger, on refait le début.
 
 ## Léo, héros de toutes les vidéos Ifstorm (31/12/2026, règle de Bryan)
 
-Longues et Shorts : toujours Léo, le même ton, le même genre de miniature, et seulement des sujets qui ont déjà gagné (chez nous ou ailleurs).
+Longues, Shorts et miniatures : toujours Léo, **chauve avec son sweat vert** (02/01/2027), le même ton, le même genre de miniature, et seulement des sujets qui ont déjà gagné (chez nous ou ailleurs).
 **Lire `docs/heros-leo.md` avant chaque script.**
 
 ## Écrire une histoire, longue, Short ou TikTok (28/12/2026, validé par Bryan)

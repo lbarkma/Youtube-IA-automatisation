@@ -33,7 +33,7 @@ Contrôle rapide d'un décor vide : `python decor_fac.py cantine sortie 50`, `py
 
 **LÉO, héros unique (règle de Bryan, 31/12)** : toutes les longues et tous les Shorts ont le même héros, Léo. Il est défini une
 seule fois dans `scripts/blender/leo.py` (`leo.leo('adulte' | 'petit' | 'bebe', nom, {accessoires}, …)`) ; planche :
-`assets/persos/leo_reference.png`. Sweat à capuche vert à cordons clairs, pantalon bleu nuit, cheveux bruns au bol, visage blanc rond.
+`assets/persos/leo_reference.png`. Sweat à capuche vert à cordons clairs, pantalon bleu nuit, tête blanche ronde et CHAUVE (Bryan, 02/01/2027).
 Voix : Hugo adulte et narrateur, Lucie remontée enfant (`VOIX_ENFANT`). Ne jamais recopier ses couleurs ni lui donner un autre haut.
 Miniatures : ce Léo-là aussi (donner la planche en référence au générateur d'images).
 Son caractère, sa façon de parler, sa famille et ses voix : `docs/heros-leo.md` (y ajouter chaque voix dès qu'elle est fixée).

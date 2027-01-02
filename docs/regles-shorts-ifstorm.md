@@ -5,7 +5,7 @@ Ces règles viennent de la comparaison des 27 premiers Shorts de la chaîne (5 a
 
 **Règle du 31/12 (Bryan), avant toutes les autres** : un seul Short par jour, à midi. L'énergie va dans les longues ; le Short sert à faire connaître la chaîne.
 1. Seulement un sujet qui a déjà gagné : un de nos Shorts qui a percé (MAMIE, CHIEN, ÂGE MENTAL, MENSONGES) ou un succès d'une autre chaîne. Écrire lequel dans le script (`concept_source`).
-2. Le héros s'appelle toujours Léo, avec la même allure et la même voix que dans les longues (`scripts/blender/leo.py` dès qu'il est sur main). Les Shorts déjà finis restent tels quels.
+2. Le héros s'appelle toujours Léo, avec la même allure (chauve, sweat vert) et la même voix que dans les longues (`scripts/blender/leo.py` dès qu'il est sur main). Les Shorts déjà finis restent tels quels.
    Son caractère, sa façon de parler et comment le présenter dans un Short : `docs/heros-leo.md`.
 3. Un extrait de longue prend la place du Short du jour, il ne s'ajoute pas.
 

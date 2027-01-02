@@ -5,6 +5,7 @@ _P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'peur')
 _s = importlib.util.spec_from_file_location('roles_peur', os.path.join(_P, 'roles.py')); RP = importlib.util.module_from_spec(_s); _s.loader.exec_module(RP)
 P, ecrire = RP.P, RP.ecrire
 import leo as LEO   # Léo : défini une seule fois pour toutes les vidéos
+LEO.CHAUVE = False   # vidéo publiée le 02/01/2027, avant « Léo est chauve » : ici il garde ses cheveux. Ne pas recopier cette ligne ailleurs
 VERT, BRUN = LEO.VERT, LEO.BRUN
 CASQUETTE = '#8a5a34'   # la casquette de Papi : jamais une autre couleur
 
