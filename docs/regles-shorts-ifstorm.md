@@ -211,6 +211,28 @@ Relevé : Studio, mode avancé, 1er au 28 décembre. « Vu » = durée de vision
 3. Écrire UNE leçon : ce qu'on garde ou ce qu'on arrête, avec le chiffre qui le dit.
 4. L'appliquer tout de suite aux scripts pas encore enregistrés. Un Short déjà programmé n'est refait que si l'écart est net.
 
+## Ce qui sépare nos 3 meilleurs Shorts des ratés récents (2/01/2027, demande de Bryan)
+
+Comparés en entier, image et son : MAMIE (127 k), LE MONSTRE partie 1 (86 k), LA NOTE (60 k), contre TRAHISON, MAMIE PENSE, APPEL, VILLE et maman robot (1,2 à 3,3 k).
+
+**1. Ce que TOI tu fais change tout pour un proche, au moins deux fois, et ça se voit.**
+MAMIE : 1, puis 500, puis 1. LA NOTE : Léa passe de 2 à 7, Théo de 10 à 0. LE MONSTRE : ta fille a peur, tu la nourris, elle fait quand même son sac.
+Dans les ratés, tu regardes ou tu écoutes : le « 212 » d'APPEL ne bouge jamais. CHIEN (15 k) suit la règle, ÂGE MENTAL (11 k) non.
+
+**2. L'ouverture se comprend seule, tout de suite.**
+72 à 77 % continuent, contre 53 à 65 % pour quatre ratés sur cinq (MAMIE PENSE, 73 % dans la comparaison, montre que ça ne suffit pas).
+« 2/10 » sur un front se lit sans rien expliquer ; « 212 jours » ou « 20 euros » demandent une phrase.
+
+**Ne sépare pas** : le volume du son (de -13,5 à -14,7 LUFS partout), le rythme des coupes, un chiffre à l'écran, le vote A/B.
+
+**Avant d'écrire, remplir ces trois lignes.** Si l'une est vide, on change d'histoire.
+- Premier geste de toi → ce qui change pour le proche (visage ou chiffre, à l'image).
+- Second geste de toi → ce que ça renverse.
+- Première image sans le son : ce qu'un inconnu comprend en une seconde.
+
+Varier aussi l'ouverture : « Et si tu voyais… » est sorti presque tous les jours depuis le 19/12, et l'usure est un soupçon, pas une preuve.
+Réserve : le hasard compte. POURCENTAGE racontait presque LA NOTE trois jours après et a fait 4 k ; 4 Shorts sur une cinquantaine ont passé 50 k en décembre.
+
 ## La première phrase : pourquoi MAMIE et CHIEN retiennent, et comment l'écrire (30/12)
 
 Bryan (30/12) demande d'utiliser deux outils : `social-media-skills:viral-reverse-engineering` pour comprendre les succès,
@@ -266,6 +288,7 @@ Chaque longue publiée donne quelques Shorts (3 pour « Dernier humain »), sans
 
 - Outil : `scripts/blender/extrait_longue.py`, une fiche par Short dans `scripts/blender/exemples/extraits/`.
 - Structure : la phrase du titre de la longue, le danger en 4 s, une seule scène complète, puis 3 s de vote A/B. L'extrait se comprend sans avoir vu la longue.
+- **Plein écran (2/01/2027)** : `l` à 606 px, 700 au plus. Au-delà, l'outil ajoute des bandes floues en haut et en bas ; les extraits sortis avec ces bandes ont fait 1,2 à 3,3 k, et aucun de nos gagnants n'en a.
 - Cadre : au moins un visage entier par plan, personne coupé en deux au moment où il parle ; sous-titres jamais sur un visage ni sur un panneau (`hauteurs`).
 - Aucun doigt seul levé face caméra. Si la longue en contient un, remplacer les images du passage (`images` dans le segment) sans toucher à la voix.
 - Après l'envoi : « Vidéo similaire » = la longue dans Studio, pistes anglaise et espagnole (le fond sans voix est `fond.m4a`), vote épinglé. Une vidéo qui a reçu ses pistes n'est plus remplacée.
