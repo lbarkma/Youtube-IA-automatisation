@@ -11,7 +11,6 @@
  ],
  "thumbnail": "assets/miniatures/mamie.jpg",
  "category_id": "24",
- "a_faire": "titre à confirmer avec Bryan (les 13 traductions suivent la version avec « 21 JOURS »), puis publish_at ; retirer cette ligne",
  "localizations": {
   "en": {
    "title": "What If You Could See How Many TIMES You'll See Your GRANDMA Again… And It STOPS In 21 DAYS?",
@@ -65,5 +64,6 @@
    "title": "Paano Kung Nakikita Mo Kung Ilang BESES Mo Pa Makikita Si LOLA… At TITIGIL Sa 21 ARAW?",
    "description": "Paano Kung Nakikita Mo Kung Ilang BESES Mo Pa Makikita Si LOLA… At TITIGIL Sa 21 ARAW?\n\nMula pagkabata, nakakakita si Léo ng numero sa ibabaw ng ulo ng mga tao. Walang naniniwala sa kanya, maliban kay Lola. Isang Linggo, sa hapag, tumingala siya: 3 na lang ang natitira. Wala siyang sakit at hindi siya lilipat, kaya bakit titigil sa loob ng 21 araw?\n\nKung makita mo ang numerong iyon sa mga mahal mo, sasabihin mo ba o ililihim? Sabihin mo sa comments!"
   }
- }
+ },
+ "publish_at": "2027-01-02T12:00:00Z"
 }
